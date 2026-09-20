@@ -9220,5 +9220,78 @@
     ],
     "slug": "course/12-training-systems/data-parallel-training",
     "link": "/zh-cn/course/12-training-systems/data-parallel-training"
+  },
+  {
+    "id": "course-sharded-training-state",
+    "title": "把训练状态分开存，怎样完成同一次更新",
+    "description": "从重复的Adam统计出发，推导ZeRO三阶段的状态与通信账，再看FSDP2的逐组聚集、共享参数、CPU卸载和分片检查点。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1211,
+    "prerequisites": [
+      {
+        "id": "course-training-memory-lifecycle",
+        "title": "为什么能加载，却不能完成一次更新",
+        "link": "/zh-cn/course/12-training-systems/training-memory-lifecycle"
+      },
+      {
+        "id": "course-distributed-collectives",
+        "title": "多个进程怎样交换结果",
+        "link": "/zh-cn/course/12-training-systems/distributed-collectives"
+      },
+      {
+        "id": "course-data-parallel-training",
+        "title": "两份数据，怎样合成同一次更新",
+        "link": "/zh-cn/course/12-training-systems/data-parallel-training"
+      }
+    ],
+    "related": [
+      "course-training-precision",
+      "course-compute-and-bandwidth",
+      "course-training-profiling",
+      "course-checkpoints-resume"
+    ],
+    "goals": [
+      "说明参数、梯度和优化器状态分别由谁保存、何时需要完整值",
+      "在明确精度与副本假设后推导ZeRO三个阶段的每rank状态载荷",
+      "解释FSDP2分组、root保留、子组重分片和padding怎样改变临时载荷",
+      "区分共享参数的名字、对象身份与梯度贡献",
+      "分开核算rank间通信、CPU搬运与实际时间",
+      "为一次分片更新和状态往返设计独立参照与逐坐标检查"
+    ],
+    "sources": [
+      {
+        "title": "ZeRO — Memory Optimizations Toward Training Trillion Parameter Models",
+        "url": "https://arxiv.org/abs/1910.02054v3",
+        "version": "2020-05-13；三阶段状态分析、通信模型与当时实现范围"
+      },
+      {
+        "title": "Getting Started with Fully Sharded Data Parallel — FSDP2",
+        "url": "https://github.com/pytorch/tutorials/blob/b5637fab3b5a7a0d5687ca8c865b9045428e03f0/intermediate_source/FSDP_tutorial.rst",
+        "version": "2025-07-24固定提交；分组、DTensor、精度和状态字典教程"
+      },
+      {
+        "title": "PyTorch fully_shard implementation",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/distributed/fsdp/_fully_shard/_fully_shard.py",
+        "version": "v2.8.0；主函数、分组、重分片与梯度同步的采用范围"
+      },
+      {
+        "title": "PyTorch FSDP2 parameter lifecycle and collectives",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/distributed/fsdp/_fully_shard/_fsdp_param_group.py",
+        "version": "v2.8.0；结合同提交参数与集合实现的采用范围"
+      },
+      {
+        "title": "PyTorch checkpoint state dict interfaces",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/distributed/checkpoint/state_dict.py",
+        "version": "v2.8.0；分片与全量表示、加载入口和优化器状态初始化"
+      },
+      {
+        "title": "PyTorch Distributed Checkpoint",
+        "url": "https://docs.pytorch.org/docs/2.8/distributed.checkpoint.html",
+        "version": "2.8版本文档，2026-09-20资料快照；同步save/load的接口条件"
+      }
+    ],
+    "slug": "course/12-training-systems/sharded-training-state",
+    "link": "/zh-cn/course/12-training-systems/sharded-training-state"
   }
 ]

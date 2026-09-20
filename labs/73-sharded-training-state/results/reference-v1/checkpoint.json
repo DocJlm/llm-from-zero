@@ -1,0 +1,283 @@
+{
+  "schema": "lab73-checkpoint-v1",
+  "world_size": 2,
+  "step": 3,
+  "update": {
+    "algorithm": "Adam_no_weight_decay_no_amsgrad",
+    "new_step": 3,
+    "beta1": [
+      1,
+      2
+    ],
+    "beta2": [
+      3,
+      4
+    ],
+    "learning_rate": [
+      1,
+      16
+    ],
+    "epsilon": [
+      1,
+      1024
+    ]
+  },
+  "parameter_specs": [
+    {
+      "name": "E",
+      "shape": [
+        3,
+        2
+      ],
+      "canonical_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "aliases": [
+        "token_embedding.weight",
+        "output_head.weight"
+      ],
+      "group": "root",
+      "local_padded_shape": [
+        2,
+        2
+      ],
+      "rank_valid_indices": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "W",
+      "shape": [
+        2,
+        2
+      ],
+      "canonical_indices": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "aliases": [
+        "transform.weight"
+      ],
+      "group": "child",
+      "local_padded_shape": [
+        1,
+        2
+      ],
+      "rank_valid_indices": [
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "b",
+      "shape": [
+        3
+      ],
+      "canonical_indices": [
+        10,
+        11,
+        12
+      ],
+      "aliases": [
+        "output_head.bias"
+      ],
+      "group": "root",
+      "local_padded_shape": [
+        2
+      ],
+      "rank_valid_indices": [
+        [
+          10,
+          11
+        ],
+        [
+          12
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "labs/73-sharded-training-state/run_lab.py": {
+      "bytes": 10744,
+      "sha256": "e83626e131a55357a1a2dcd5cc67e042eb6ce282be502f25fbf106b7ba972253"
+    },
+    "labs/73-sharded-training-state/mechanisms.py": {
+      "bytes": 10658,
+      "sha256": "de767618eddb933cffacbbc5bb7a911fe9b68d0d52b34d521014aa835736b73e"
+    },
+    "labs/73-sharded-training-state/reference.py": {
+      "bytes": 2703,
+      "sha256": "49480a60f1b7fdbb5b84c4e24297bcd75d57320d3c0a3536f862beaf40d24add"
+    },
+    "labs/73-sharded-training-state/checks.py": {
+      "bytes": 10995,
+      "sha256": "cebaa3814d14d8272292482e71ce1b2a522b9ac74ef33cdf75733dcbd8ffc107"
+    },
+    "labs/73-sharded-training-state/protocol.py": {
+      "bytes": 6119,
+      "sha256": "bd154ab1573c66b2b4688e11c221d9a1eb4e257340fd36f1ffbe8c974741d9db"
+    },
+    "labs/73-sharded-training-state/config.json": {
+      "bytes": 7925,
+      "sha256": "517995412e2520fe9b370a2216ad9b885bbe7b299ff739c8cc3e61c9c5d63505"
+    },
+    "research/reading/training-systems-sharding-design.md": {
+      "bytes": 11628,
+      "sha256": "156502acc83e61b87af75f8246ee304f81aacc760e45be9d1514597de2ef5963"
+    },
+    "research/reading/training-systems-sharding-design.json": {
+      "bytes": 4290,
+      "sha256": "464f734272f17e2c9ec519762aee550d30c52f3e1909cd2ecdf855c228540ef8"
+    },
+    "research/reading/training-systems-sharding-notes.md": {
+      "bytes": 15470,
+      "sha256": "5b4e00dde8bb69fa62372808217f4244ccf5e166116562adea0dd1ea29fd4b64"
+    }
+  },
+  "ranks": [
+    {
+      "rank": 0,
+      "parameters": {
+        "E": {
+          "indices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "p": [
+            -0.7526729138649374,
+            -0.6382564780483526,
+            -0.5200526022068759,
+            -0.3843176585854475
+          ],
+          "m": [
+            0.0078125,
+            0.0546875,
+            0.1015625,
+            0.0546875
+          ],
+          "v": [
+            0.02496337890625,
+            0.04986572265625,
+            0.07525634765625,
+            0.10113525390625
+          ]
+        },
+        "W": {
+          "indices": [
+            6,
+            7
+          ],
+          "p": [
+            0.006382666659688327,
+            0.1291351473998781
+          ],
+          "m": [
+            -0.03125,
+            -0.0234375
+          ],
+          "v": [
+            0.0703125,
+            0.09429931640625
+          ]
+        },
+        "b": {
+          "indices": [
+            10,
+            11
+          ],
+          "p": [
+            0.5015949764836595,
+            0.6153513227336177
+          ],
+          "m": [
+            -0.0078125,
+            0.0546875
+          ],
+          "v": [
+            0.07037353515625,
+            0.09429931640625
+          ]
+        }
+      }
+    },
+    {
+      "rank": 1,
+      "parameters": {
+        "E": {
+          "indices": [
+            4,
+            5
+          ],
+          "p": [
+            -0.2799028029380916,
+            -0.15764779917310753
+          ],
+          "m": [
+            0.1015625,
+            0.1484375
+          ],
+          "v": [
+            0.03375244140625,
+            0.06060791015625
+          ]
+        },
+        "W": {
+          "indices": [
+            8,
+            9
+          ],
+          "p": [
+            0.23353628808261118,
+            0.392299177060249
+          ],
+          "m": [
+            0.046875,
+            -0.0703125
+          ],
+          "v": [
+            0.023681640625,
+            0.04840087890625
+          ]
+        },
+        "b": {
+          "indices": [
+            12
+          ],
+          "p": [
+            0.7716214035631049
+          ],
+          "m": [
+            -0.0625
+          ],
+          "v": [
+            0.0244140625
+          ]
+        }
+      }
+    }
+  ]
+}

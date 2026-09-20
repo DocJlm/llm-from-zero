@@ -1,0 +1,6827 @@
+{
+  "schema": "lab73-report-v1",
+  "complete": true,
+  "stage": "complete",
+  "started_utc": "2026-09-20T16:36:38.428535+00:00",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\___________\\Desktop\\零基础入门大模型\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cwd": "C:\\Users\\___________\\Desktop\\零基础入门大模型"
+  },
+  "sources": {
+    "labs/73-sharded-training-state/run_lab.py": {
+      "bytes": 10744,
+      "sha256": "e83626e131a55357a1a2dcd5cc67e042eb6ce282be502f25fbf106b7ba972253"
+    },
+    "labs/73-sharded-training-state/mechanisms.py": {
+      "bytes": 10658,
+      "sha256": "de767618eddb933cffacbbc5bb7a911fe9b68d0d52b34d521014aa835736b73e"
+    },
+    "labs/73-sharded-training-state/reference.py": {
+      "bytes": 2703,
+      "sha256": "49480a60f1b7fdbb5b84c4e24297bcd75d57320d3c0a3536f862beaf40d24add"
+    },
+    "labs/73-sharded-training-state/checks.py": {
+      "bytes": 10995,
+      "sha256": "cebaa3814d14d8272292482e71ce1b2a522b9ac74ef33cdf75733dcbd8ffc107"
+    },
+    "labs/73-sharded-training-state/protocol.py": {
+      "bytes": 6119,
+      "sha256": "bd154ab1573c66b2b4688e11c221d9a1eb4e257340fd36f1ffbe8c974741d9db"
+    },
+    "labs/73-sharded-training-state/config.json": {
+      "bytes": 7925,
+      "sha256": "517995412e2520fe9b370a2216ad9b885bbe7b299ff739c8cc3e61c9c5d63505"
+    },
+    "research/reading/training-systems-sharding-design.md": {
+      "bytes": 11628,
+      "sha256": "156502acc83e61b87af75f8246ee304f81aacc760e45be9d1514597de2ef5963"
+    },
+    "research/reading/training-systems-sharding-design.json": {
+      "bytes": 4290,
+      "sha256": "464f734272f17e2c9ec519762aee550d30c52f3e1909cd2ecdf855c228540ef8"
+    },
+    "research/reading/training-systems-sharding-notes.md": {
+      "bytes": 15470,
+      "sha256": "5b4e00dde8bb69fa62372808217f4244ccf5e166116562adea0dd1ea29fd4b64"
+    }
+  },
+  "checks": [
+    {
+      "id": 1,
+      "name": "fixed_input",
+      "status": "passed",
+      "details": [
+        {
+          "label": "world_size",
+          "passed": true
+        },
+        {
+          "label": "shapes",
+          "passed": true
+        },
+        {
+          "label": "canonical coordinates",
+          "passed": true
+        },
+        {
+          "label": "rank order",
+          "passed": true
+        },
+        {
+          "label": "E_input contribution shape",
+          "passed": true
+        },
+        {
+          "label": "E_input finite rational",
+          "passed": true
+        },
+        {
+          "label": "E_output contribution shape",
+          "passed": true
+        },
+        {
+          "label": "E_output finite rational",
+          "passed": true
+        },
+        {
+          "label": "W contribution shape",
+          "passed": true
+        },
+        {
+          "label": "W finite rational",
+          "passed": true
+        },
+        {
+          "label": "b contribution shape",
+          "passed": true
+        },
+        {
+          "label": "b finite rational",
+          "passed": true
+        },
+        {
+          "label": "rank order",
+          "passed": true
+        },
+        {
+          "label": "E_input contribution shape",
+          "passed": true
+        },
+        {
+          "label": "E_input finite rational",
+          "passed": true
+        },
+        {
+          "label": "E_output contribution shape",
+          "passed": true
+        },
+        {
+          "label": "E_output finite rational",
+          "passed": true
+        },
+        {
+          "label": "W contribution shape",
+          "passed": true
+        },
+        {
+          "label": "W finite rational",
+          "passed": true
+        },
+        {
+          "label": "b contribution shape",
+          "passed": true
+        },
+        {
+          "label": "b finite rational",
+          "passed": true
+        },
+        {
+          "label": "38 prescribed contributions",
+          "passed": true,
+          "observed": 38
+        },
+        {
+          "label": "p initial shape and finite",
+          "passed": true
+        },
+        {
+          "label": "m initial shape and finite",
+          "passed": true
+        },
+        {
+          "label": "v initial shape and finite",
+          "passed": true
+        },
+        {
+          "label": "logical initial step",
+          "passed": true
+        },
+        {
+          "label": "new step",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "partition_and_alias",
+      "status": "passed",
+      "details": [
+        {
+          "label": "initial real tied is identity",
+          "passed": true
+        },
+        {
+          "label": "initial coordinate addresses E",
+          "passed": true
+        },
+        {
+          "label": "initial state lengths E",
+          "passed": true
+        },
+        {
+          "label": "initial coordinate addresses W",
+          "passed": true
+        },
+        {
+          "label": "initial state lengths W",
+          "passed": true
+        },
+        {
+          "label": "initial coordinate addresses b",
+          "passed": true
+        },
+        {
+          "label": "initial state lengths b",
+          "passed": true
+        },
+        {
+          "label": "initial real tied is identity",
+          "passed": true
+        },
+        {
+          "label": "initial coordinate addresses E",
+          "passed": true
+        },
+        {
+          "label": "initial state lengths E",
+          "passed": true
+        },
+        {
+          "label": "initial zero padding",
+          "passed": true
+        },
+        {
+          "label": "initial zero padding",
+          "passed": true
+        },
+        {
+          "label": "initial coordinate addresses W",
+          "passed": true
+        },
+        {
+          "label": "initial state lengths W",
+          "passed": true
+        },
+        {
+          "label": "initial coordinate addresses b",
+          "passed": true
+        },
+        {
+          "label": "initial state lengths b",
+          "passed": true
+        },
+        {
+          "label": "initial zero padding",
+          "passed": true
+        },
+        {
+          "label": "initial unique coordinate coverage",
+          "passed": true
+        },
+        {
+          "label": "initial valid and padded counts",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "collective_structure",
+      "status": "passed",
+      "details": [
+        {
+          "label": "collective order",
+          "passed": true
+        },
+        {
+          "label": "three AG phases",
+          "passed": true
+        },
+        {
+          "label": "completed collective",
+          "passed": true
+        },
+        {
+          "label": "packed global coordinates",
+          "passed": true
+        },
+        {
+          "label": "coordinate owner plus local address",
+          "passed": true
+        },
+        {
+          "label": "rank output complete",
+          "passed": true
+        },
+        {
+          "label": "AG all slots from canonical initial input",
+          "passed": true
+        },
+        {
+          "label": "rank output complete",
+          "passed": true
+        },
+        {
+          "label": "AG all slots from canonical initial input",
+          "passed": true
+        },
+        {
+          "label": "completed collective",
+          "passed": true
+        },
+        {
+          "label": "packed global coordinates",
+          "passed": true
+        },
+        {
+          "label": "coordinate owner plus local address",
+          "passed": true
+        },
+        {
+          "label": "rank output complete",
+          "passed": true
+        },
+        {
+          "label": "AG all slots from canonical initial input",
+          "passed": true
+        },
+        {
+          "label": "rank output complete",
+          "passed": true
+        },
+        {
+          "label": "AG all slots from canonical initial input",
+          "passed": true
+        },
+        {
+          "label": "completed collective",
+          "passed": true
+        },
+        {
+          "label": "packed global coordinates",
+          "passed": true
+        },
+        {
+          "label": "coordinate owner plus local address",
+          "passed": true
+        },
+        {
+          "label": "rank output complete",
+          "passed": true
+        },
+        {
+          "label": "AG all slots from canonical initial input",
+          "passed": true
+        },
+        {
+          "label": "rank output complete",
+          "passed": true
+        },
+        {
+          "label": "AG all slots from canonical initial input",
+          "passed": true
+        },
+        {
+          "label": "completed collective",
+          "passed": true
+        },
+        {
+          "label": "packed global coordinates",
+          "passed": true
+        },
+        {
+          "label": "coordinate owner plus local address",
+          "passed": true
+        },
+        {
+          "label": "rank output complete",
+          "passed": true
+        },
+        {
+          "label": "RS owner coordinate slice",
+          "passed": true
+        },
+        {
+          "label": "RS mean plus zero padding",
+          "passed": true
+        },
+        {
+          "label": "rank output complete",
+          "passed": true
+        },
+        {
+          "label": "RS owner coordinate slice",
+          "passed": true
+        },
+        {
+          "label": "RS mean plus zero padding",
+          "passed": true
+        },
+        {
+          "label": "RS each rank input address/value",
+          "passed": true
+        },
+        {
+          "label": "RS each rank input address/value",
+          "passed": true
+        },
+        {
+          "label": "completed collective",
+          "passed": true
+        },
+        {
+          "label": "packed global coordinates",
+          "passed": true
+        },
+        {
+          "label": "coordinate owner plus local address",
+          "passed": true
+        },
+        {
+          "label": "rank output complete",
+          "passed": true
+        },
+        {
+          "label": "RS owner coordinate slice",
+          "passed": true
+        },
+        {
+          "label": "RS mean plus zero padding",
+          "passed": true
+        },
+        {
+          "label": "rank output complete",
+          "passed": true
+        },
+        {
+          "label": "RS owner coordinate slice",
+          "passed": true
+        },
+        {
+          "label": "RS mean plus zero padding",
+          "passed": true
+        },
+        {
+          "label": "RS each rank input address/value",
+          "passed": true
+        },
+        {
+          "label": "RS each rank input address/value",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "full_state_comparison",
+      "status": "passed",
+      "details": [
+        {
+          "label": "one completed update per coordinate",
+          "passed": true
+        },
+        {
+          "label": "one completed update per coordinate",
+          "passed": true
+        },
+        {
+          "label": "one completed update per coordinate",
+          "passed": true
+        },
+        {
+          "label": "one completed update per coordinate",
+          "passed": true
+        },
+        {
+          "label": "one completed update per coordinate",
+          "passed": true
+        },
+        {
+          "label": "one completed update per coordinate",
+          "passed": true
+        },
+        {
+          "label": "one completed update per coordinate",
+          "passed": true
+        },
+        {
+          "label": "one completed update per coordinate",
+          "passed": true
+        },
+        {
+          "label": "one completed update per coordinate",
+          "passed": true
+        },
+        {
+          "label": "one completed update per coordinate",
+          "passed": true
+        },
+        {
+          "label": "one completed update per coordinate",
+          "passed": true
+        },
+        {
+          "label": "one completed update per coordinate",
+          "passed": true
+        },
+        {
+          "label": "one completed update per coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "actual owner state unique coordinate",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "g coordinate 0",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "g coordinate 1",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "g coordinate 2",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "g coordinate 3",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "g coordinate 4",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "g coordinate 5",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "g coordinate 6",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "g coordinate 7",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "g coordinate 8",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "g coordinate 9",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "g coordinate 10",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "g coordinate 11",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "g coordinate 12",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "p coordinate 0",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "p coordinate 1",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "p coordinate 2",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "p coordinate 3",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "p coordinate 4",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "p coordinate 5",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "p coordinate 6",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "p coordinate 7",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "p coordinate 8",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "p coordinate 9",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "p coordinate 10",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "p coordinate 11",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "p coordinate 12",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "m coordinate 0",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "m coordinate 1",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "m coordinate 2",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "m coordinate 3",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "m coordinate 4",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "m coordinate 5",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "m coordinate 6",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "m coordinate 7",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "m coordinate 8",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "m coordinate 9",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "m coordinate 10",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "m coordinate 11",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "m coordinate 12",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "v coordinate 0",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "v coordinate 1",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "v coordinate 2",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "v coordinate 3",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "v coordinate 4",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "v coordinate 5",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "v coordinate 6",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "v coordinate 7",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "v coordinate 8",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "v coordinate 9",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "v coordinate 10",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "v coordinate 11",
+          "passed": true
+        },
+        {
+          "label": "finite comparison inputs",
+          "passed": true
+        },
+        {
+          "label": "v coordinate 12",
+          "passed": true
+        },
+        {
+          "label": "52 compared values",
+          "passed": true
+        },
+        {
+          "label": "final logical step",
+          "passed": true
+        }
+      ],
+      "max_absolute_error": 0.0
+    },
+    {
+      "id": 5,
+      "name": "payload_lifetimes",
+      "status": "passed",
+      "details": [
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "live snapshot has no duplicated IDs",
+          "passed": true
+        },
+        {
+          "label": "event replay matches live snapshot",
+          "passed": true
+        },
+        {
+          "label": "snapshot payload bytes",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "live snapshot has no duplicated IDs",
+          "passed": true
+        },
+        {
+          "label": "event replay matches live snapshot",
+          "passed": true
+        },
+        {
+          "label": "snapshot payload bytes",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "live snapshot has no duplicated IDs",
+          "passed": true
+        },
+        {
+          "label": "event replay matches live snapshot",
+          "passed": true
+        },
+        {
+          "label": "snapshot payload bytes",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "live snapshot has no duplicated IDs",
+          "passed": true
+        },
+        {
+          "label": "event replay matches live snapshot",
+          "passed": true
+        },
+        {
+          "label": "snapshot payload bytes",
+          "passed": true
+        },
+        {
+          "label": "root retained across child",
+          "passed": true
+        },
+        {
+          "label": "child forward full parameters released",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "live snapshot has no duplicated IDs",
+          "passed": true
+        },
+        {
+          "label": "event replay matches live snapshot",
+          "passed": true
+        },
+        {
+          "label": "snapshot payload bytes",
+          "passed": true
+        },
+        {
+          "label": "root retained across child",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "live snapshot has no duplicated IDs",
+          "passed": true
+        },
+        {
+          "label": "event replay matches live snapshot",
+          "passed": true
+        },
+        {
+          "label": "snapshot payload bytes",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "live snapshot has no duplicated IDs",
+          "passed": true
+        },
+        {
+          "label": "event replay matches live snapshot",
+          "passed": true
+        },
+        {
+          "label": "snapshot payload bytes",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "live snapshot has no duplicated IDs",
+          "passed": true
+        },
+        {
+          "label": "event replay matches live snapshot",
+          "passed": true
+        },
+        {
+          "label": "snapshot payload bytes",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "live snapshot has no duplicated IDs",
+          "passed": true
+        },
+        {
+          "label": "event replay matches live snapshot",
+          "passed": true
+        },
+        {
+          "label": "snapshot payload bytes",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "never reused storage identity",
+          "passed": true
+        },
+        {
+          "label": "live snapshot has no duplicated IDs",
+          "passed": true
+        },
+        {
+          "label": "event replay matches live snapshot",
+          "passed": true
+        },
+        {
+          "label": "snapshot payload bytes",
+          "passed": true
+        },
+        {
+          "label": "RS peak buffers",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "live snapshot has no duplicated IDs",
+          "passed": true
+        },
+        {
+          "label": "event replay matches live snapshot",
+          "passed": true
+        },
+        {
+          "label": "snapshot payload bytes",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "release currently live buffer",
+          "passed": true
+        },
+        {
+          "label": "live snapshot has no duplicated IDs",
+          "passed": true
+        },
+        {
+          "label": "event replay matches live snapshot",
+          "passed": true
+        },
+        {
+          "label": "snapshot payload bytes",
+          "passed": true
+        },
+        {
+          "label": "all events replayed",
+          "passed": true
+        },
+        {
+          "label": "baseline payload",
+          "passed": true
+        },
+        {
+          "label": "declared model peak",
+          "passed": true,
+          "observed": [
+            352,
+            304
+          ]
+        },
+        {
+          "label": "final payload returns to state only",
+          "passed": true
+        }
+      ],
+      "replayed_peak_bytes": [
+        352,
+        304
+      ],
+      "not_device_or_python_memory": true
+    },
+    {
+      "id": 6,
+      "name": "call_budget",
+      "status": "passed",
+      "details": [
+        {
+          "label": "exact cost fields",
+          "passed": true
+        },
+        {
+          "label": "all_gather attempts and completions",
+          "passed": true,
+          "observed": {
+            "attempted": 3,
+            "completed": 3
+          }
+        },
+        {
+          "label": "mean_reduce_scatter attempts and completions",
+          "passed": true,
+          "observed": {
+            "attempted": 2,
+            "completed": 2
+          }
+        },
+        {
+          "label": "reference_coordinate_update attempts and completions",
+          "passed": true,
+          "observed": {
+            "attempted": 13,
+            "completed": 13
+          }
+        },
+        {
+          "label": "candidate_coordinate_update attempts and completions",
+          "passed": true,
+          "observed": {
+            "attempted": 13,
+            "completed": 13
+          }
+        },
+        {
+          "label": "sqrt attempts and completions",
+          "passed": true,
+          "observed": {
+            "attempted": 26,
+            "completed": 26
+          }
+        },
+        {
+          "label": "checkpoint_write attempts and completions",
+          "passed": true,
+          "observed": {
+            "attempted": 1,
+            "completed": 1
+          }
+        },
+        {
+          "label": "checkpoint_read attempts and completions",
+          "passed": true,
+          "observed": {
+            "attempted": 1,
+            "completed": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "checkpoint_roundtrip",
+      "status": "passed",
+      "details": [
+        {
+          "label": "39 saved state values",
+          "passed": true,
+          "observed": 39
+        },
+        {
+          "label": "gradient-free update boundary",
+          "passed": true
+        },
+        {
+          "label": "checkpoint byte identity",
+          "passed": true
+        },
+        {
+          "label": "complete loaded layout and state",
+          "passed": true
+        },
+        {
+          "label": "restored real tied is identity",
+          "passed": true
+        },
+        {
+          "label": "restored coordinate addresses E",
+          "passed": true
+        },
+        {
+          "label": "restored state lengths E",
+          "passed": true
+        },
+        {
+          "label": "restored coordinate addresses W",
+          "passed": true
+        },
+        {
+          "label": "restored state lengths W",
+          "passed": true
+        },
+        {
+          "label": "restored coordinate addresses b",
+          "passed": true
+        },
+        {
+          "label": "restored state lengths b",
+          "passed": true
+        },
+        {
+          "label": "restored real tied is identity",
+          "passed": true
+        },
+        {
+          "label": "restored coordinate addresses E",
+          "passed": true
+        },
+        {
+          "label": "restored state lengths E",
+          "passed": true
+        },
+        {
+          "label": "restored zero padding",
+          "passed": true
+        },
+        {
+          "label": "restored zero padding",
+          "passed": true
+        },
+        {
+          "label": "restored coordinate addresses W",
+          "passed": true
+        },
+        {
+          "label": "restored state lengths W",
+          "passed": true
+        },
+        {
+          "label": "restored coordinate addresses b",
+          "passed": true
+        },
+        {
+          "label": "restored state lengths b",
+          "passed": true
+        },
+        {
+          "label": "restored zero padding",
+          "passed": true
+        },
+        {
+          "label": "restored unique coordinate coverage",
+          "passed": true
+        },
+        {
+          "label": "restored valid and padded counts",
+          "passed": true
+        },
+        {
+          "label": "same-layout state and metadata roundtrip",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "saved_identity",
+      "status": "passed",
+      "details": [
+        {
+          "label": "sources unchanged during run",
+          "passed": true
+        },
+        {
+          "label": "roundtrip file read matches intended bytes",
+          "passed": true
+        },
+        {
+          "label": "output directory exclusively created",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "costs": {
+    "all_gather": {
+      "attempted": 3,
+      "completed": 3
+    },
+    "mean_reduce_scatter": {
+      "attempted": 2,
+      "completed": 2
+    },
+    "reference_coordinate_update": {
+      "attempted": 13,
+      "completed": 13
+    },
+    "candidate_coordinate_update": {
+      "attempted": 13,
+      "completed": 13
+    },
+    "sqrt": {
+      "attempted": 26,
+      "completed": 26
+    },
+    "checkpoint_write": {
+      "attempted": 1,
+      "completed": 1
+    },
+    "checkpoint_read": {
+      "attempted": 1,
+      "completed": 1
+    }
+  },
+  "zero_work": {
+    "model_forward": 0,
+    "model_backward": 0,
+    "torch": 0,
+    "real_communication": 0,
+    "workers": 0,
+    "timing": 0
+  },
+  "reference": {
+    "complete": true,
+    "gradient_rows": [
+      {
+        "coordinate": 0,
+        "rank_values": [
+          0.0,
+          0.15625
+        ],
+        "complete": true,
+        "mean": 0.078125
+      },
+      {
+        "coordinate": 1,
+        "rank_values": [
+          0.03125,
+          0.1875
+        ],
+        "complete": true,
+        "mean": 0.109375
+      },
+      {
+        "coordinate": 2,
+        "rank_values": [
+          0.0625,
+          0.21875
+        ],
+        "complete": true,
+        "mean": 0.140625
+      },
+      {
+        "coordinate": 3,
+        "rank_values": [
+          0.09375,
+          0.25
+        ],
+        "complete": true,
+        "mean": 0.171875
+      },
+      {
+        "coordinate": 4,
+        "rank_values": [
+          0.125,
+          0.28125
+        ],
+        "complete": true,
+        "mean": 0.203125
+      },
+      {
+        "coordinate": 5,
+        "rank_values": [
+          0.15625,
+          0.3125
+        ],
+        "complete": true,
+        "mean": 0.234375
+      },
+      {
+        "coordinate": 6,
+        "rank_values": [
+          0.0625,
+          -0.0625
+        ],
+        "complete": true,
+        "mean": 0.0
+      },
+      {
+        "coordinate": 7,
+        "rank_values": [
+          -0.125,
+          0.03125
+        ],
+        "complete": true,
+        "mean": -0.046875
+      },
+      {
+        "coordinate": 8,
+        "rank_values": [
+          0.1875,
+          -0.125
+        ],
+        "complete": true,
+        "mean": 0.03125
+      },
+      {
+        "coordinate": 9,
+        "rank_values": [
+          -0.25,
+          0.09375
+        ],
+        "complete": true,
+        "mean": -0.078125
+      },
+      {
+        "coordinate": 10,
+        "rank_values": [
+          0.03125,
+          -0.0625
+        ],
+        "complete": true,
+        "mean": -0.015625
+      },
+      {
+        "coordinate": 11,
+        "rank_values": [
+          -0.03125,
+          0.125
+        ],
+        "complete": true,
+        "mean": 0.046875
+      },
+      {
+        "coordinate": 12,
+        "rank_values": [
+          0.0625,
+          -0.1875
+        ],
+        "complete": true,
+        "mean": -0.0625
+      }
+    ],
+    "update_rows": [
+      {
+        "coordinate": 0,
+        "complete": true,
+        "old": {
+          "p": -0.75,
+          "m": -0.0625,
+          "v": 0.03125
+        },
+        "m": 0.0078125,
+        "v": 0.02496337890625,
+        "m_hat": 0.008928571428571428,
+        "v_hat": 0.04317989864864865,
+        "sqrt": 0.20779773494590514,
+        "p": -0.7526729138649374
+      },
+      {
+        "coordinate": 1,
+        "complete": true,
+        "old": {
+          "p": -0.625,
+          "m": 0.0,
+          "v": 0.0625
+        },
+        "m": 0.0546875,
+        "v": 0.04986572265625,
+        "m_hat": 0.0625,
+        "v_hat": 0.08625422297297297,
+        "sqrt": 0.2936906926904102,
+        "p": -0.6382564780483526
+      },
+      {
+        "coordinate": 2,
+        "complete": true,
+        "old": {
+          "p": -0.5,
+          "m": 0.0625,
+          "v": 0.09375
+        },
+        "m": 0.1015625,
+        "v": 0.07525634765625,
+        "m_hat": 0.11607142857142858,
+        "v_hat": 0.13017314189189189,
+        "sqrt": 0.3607951522566398,
+        "p": -0.5200526022068759
+      },
+      {
+        "coordinate": 3,
+        "complete": true,
+        "old": {
+          "p": -0.375,
+          "m": -0.0625,
+          "v": 0.125
+        },
+        "m": 0.0546875,
+        "v": 0.10113525390625,
+        "m_hat": 0.0625,
+        "v_hat": 0.1749366554054054,
+        "sqrt": 0.41825429514280593,
+        "p": -0.3843176585854475
+      },
+      {
+        "coordinate": 4,
+        "complete": true,
+        "old": {
+          "p": -0.25,
+          "m": 0.0,
+          "v": 0.03125
+        },
+        "m": 0.1015625,
+        "v": 0.03375244140625,
+        "m_hat": 0.11607142857142858,
+        "v_hat": 0.05838260135135135,
+        "sqrt": 0.2416249187301495,
+        "p": -0.2799028029380916
+      },
+      {
+        "coordinate": 5,
+        "complete": true,
+        "old": {
+          "p": -0.125,
+          "m": 0.0625,
+          "v": 0.0625
+        },
+        "m": 0.1484375,
+        "v": 0.06060791015625,
+        "m_hat": 0.16964285714285715,
+        "v_hat": 0.10483530405405406,
+        "sqrt": 0.3237828038269699,
+        "p": -0.15764779917310753
+      },
+      {
+        "coordinate": 6,
+        "complete": true,
+        "old": {
+          "p": 0.0,
+          "m": -0.0625,
+          "v": 0.09375
+        },
+        "m": -0.03125,
+        "v": 0.0703125,
+        "m_hat": -0.03571428571428571,
+        "v_hat": 0.12162162162162163,
+        "sqrt": 0.34874291623145787,
+        "p": 0.006382666659688327
+      },
+      {
+        "coordinate": 7,
+        "complete": true,
+        "old": {
+          "p": 0.125,
+          "m": 0.0,
+          "v": 0.125
+        },
+        "m": -0.0234375,
+        "v": 0.09429931640625,
+        "m_hat": -0.026785714285714284,
+        "v_hat": 0.16311233108108109,
+        "sqrt": 0.40387167650267464,
+        "p": 0.1291351473998781
+      },
+      {
+        "coordinate": 8,
+        "complete": true,
+        "old": {
+          "p": 0.25,
+          "m": 0.0625,
+          "v": 0.03125
+        },
+        "m": 0.046875,
+        "v": 0.023681640625,
+        "m_hat": 0.05357142857142857,
+        "v_hat": 0.040962837837837836,
+        "sqrt": 0.20239278109121836,
+        "p": 0.23353628808261118
+      },
+      {
+        "coordinate": 9,
+        "complete": true,
+        "old": {
+          "p": 0.375,
+          "m": -0.0625,
+          "v": 0.0625
+        },
+        "m": -0.0703125,
+        "v": 0.04840087890625,
+        "m_hat": -0.08035714285714286,
+        "v_hat": 0.08372043918918919,
+        "sqrt": 0.28934484476000116,
+        "p": 0.392299177060249
+      },
+      {
+        "coordinate": 10,
+        "complete": true,
+        "old": {
+          "p": 0.5,
+          "m": 0.0,
+          "v": 0.09375
+        },
+        "m": -0.0078125,
+        "v": 0.07037353515625,
+        "m_hat": -0.008928571428571428,
+        "v_hat": 0.12172719594594594,
+        "sqrt": 0.34889424751054,
+        "p": 0.5015949764836595
+      },
+      {
+        "coordinate": 11,
+        "complete": true,
+        "old": {
+          "p": 0.625,
+          "m": 0.0625,
+          "v": 0.125
+        },
+        "m": 0.0546875,
+        "v": 0.09429931640625,
+        "m_hat": 0.0625,
+        "v_hat": 0.16311233108108109,
+        "sqrt": 0.40387167650267464,
+        "p": 0.6153513227336177
+      },
+      {
+        "coordinate": 12,
+        "complete": true,
+        "old": {
+          "p": 0.75,
+          "m": -0.0625,
+          "v": 0.03125
+        },
+        "m": -0.0625,
+        "v": 0.0244140625,
+        "m_hat": -0.07142857142857142,
+        "v_hat": 0.04222972972972973,
+        "sqrt": 0.20549873413169661,
+        "p": 0.7716214035631049
+      }
+    ],
+    "g": [
+      0.078125,
+      0.109375,
+      0.140625,
+      0.171875,
+      0.203125,
+      0.234375,
+      0.0,
+      -0.046875,
+      0.03125,
+      -0.078125,
+      -0.015625,
+      0.046875,
+      -0.0625
+    ],
+    "p": [
+      -0.7526729138649374,
+      -0.6382564780483526,
+      -0.5200526022068759,
+      -0.3843176585854475,
+      -0.2799028029380916,
+      -0.15764779917310753,
+      0.006382666659688327,
+      0.1291351473998781,
+      0.23353628808261118,
+      0.392299177060249,
+      0.5015949764836595,
+      0.6153513227336177,
+      0.7716214035631049
+    ],
+    "m": [
+      0.0078125,
+      0.0546875,
+      0.1015625,
+      0.0546875,
+      0.1015625,
+      0.1484375,
+      -0.03125,
+      -0.0234375,
+      0.046875,
+      -0.0703125,
+      -0.0078125,
+      0.0546875,
+      -0.0625
+    ],
+    "v": [
+      0.02496337890625,
+      0.04986572265625,
+      0.07525634765625,
+      0.10113525390625,
+      0.03375244140625,
+      0.06060791015625,
+      0.0703125,
+      0.09429931640625,
+      0.023681640625,
+      0.04840087890625,
+      0.07037353515625,
+      0.09429931640625,
+      0.0244140625
+    ],
+    "step": 3
+  },
+  "candidate": {
+    "step": 3,
+    "ranks": [
+      {
+        "rank": 0,
+        "parameters": {
+          "E": {
+            "name": "E",
+            "ids": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "p": [
+              -0.7526729138649374,
+              -0.6382564780483526,
+              -0.5200526022068759,
+              -0.3843176585854475
+            ],
+            "m": [
+              0.0078125,
+              0.0546875,
+              0.1015625,
+              0.0546875
+            ],
+            "v": [
+              0.02496337890625,
+              0.04986572265625,
+              0.07525634765625,
+              0.10113525390625
+            ]
+          },
+          "W": {
+            "name": "W",
+            "ids": [
+              6,
+              7
+            ],
+            "p": [
+              0.006382666659688327,
+              0.1291351473998781
+            ],
+            "m": [
+              -0.03125,
+              -0.0234375
+            ],
+            "v": [
+              0.0703125,
+              0.09429931640625
+            ]
+          },
+          "b": {
+            "name": "b",
+            "ids": [
+              10,
+              11
+            ],
+            "p": [
+              0.5015949764836595,
+              0.6153513227336177
+            ],
+            "m": [
+              -0.0078125,
+              0.0546875
+            ],
+            "v": [
+              0.07037353515625,
+              0.09429931640625
+            ]
+          }
+        },
+        "aliases": {
+          "token_embedding.weight": {
+            "name": "E",
+            "ids": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "p": [
+              -0.7526729138649374,
+              -0.6382564780483526,
+              -0.5200526022068759,
+              -0.3843176585854475
+            ],
+            "m": [
+              0.0078125,
+              0.0546875,
+              0.1015625,
+              0.0546875
+            ],
+            "v": [
+              0.02496337890625,
+              0.04986572265625,
+              0.07525634765625,
+              0.10113525390625
+            ]
+          },
+          "output_head.weight": {
+            "name": "E",
+            "ids": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "p": [
+              -0.7526729138649374,
+              -0.6382564780483526,
+              -0.5200526022068759,
+              -0.3843176585854475
+            ],
+            "m": [
+              0.0078125,
+              0.0546875,
+              0.1015625,
+              0.0546875
+            ],
+            "v": [
+              0.02496337890625,
+              0.04986572265625,
+              0.07525634765625,
+              0.10113525390625
+            ]
+          },
+          "transform.weight": {
+            "name": "W",
+            "ids": [
+              6,
+              7
+            ],
+            "p": [
+              0.006382666659688327,
+              0.1291351473998781
+            ],
+            "m": [
+              -0.03125,
+              -0.0234375
+            ],
+            "v": [
+              0.0703125,
+              0.09429931640625
+            ]
+          },
+          "output_head.bias": {
+            "name": "b",
+            "ids": [
+              10,
+              11
+            ],
+            "p": [
+              0.5015949764836595,
+              0.6153513227336177
+            ],
+            "m": [
+              -0.0078125,
+              0.0546875
+            ],
+            "v": [
+              0.07037353515625,
+              0.09429931640625
+            ]
+          }
+        },
+        "gradient_buffers": {}
+      },
+      {
+        "rank": 1,
+        "parameters": {
+          "E": {
+            "name": "E",
+            "ids": [
+              4,
+              5,
+              null,
+              null
+            ],
+            "p": [
+              -0.2799028029380916,
+              -0.15764779917310753,
+              0.0,
+              0.0
+            ],
+            "m": [
+              0.1015625,
+              0.1484375
+            ],
+            "v": [
+              0.03375244140625,
+              0.06060791015625
+            ]
+          },
+          "W": {
+            "name": "W",
+            "ids": [
+              8,
+              9
+            ],
+            "p": [
+              0.23353628808261118,
+              0.392299177060249
+            ],
+            "m": [
+              0.046875,
+              -0.0703125
+            ],
+            "v": [
+              0.023681640625,
+              0.04840087890625
+            ]
+          },
+          "b": {
+            "name": "b",
+            "ids": [
+              12,
+              null
+            ],
+            "p": [
+              0.7716214035631049,
+              0.0
+            ],
+            "m": [
+              -0.0625
+            ],
+            "v": [
+              0.0244140625
+            ]
+          }
+        },
+        "aliases": {
+          "token_embedding.weight": {
+            "name": "E",
+            "ids": [
+              4,
+              5,
+              null,
+              null
+            ],
+            "p": [
+              -0.2799028029380916,
+              -0.15764779917310753,
+              0.0,
+              0.0
+            ],
+            "m": [
+              0.1015625,
+              0.1484375
+            ],
+            "v": [
+              0.03375244140625,
+              0.06060791015625
+            ]
+          },
+          "output_head.weight": {
+            "name": "E",
+            "ids": [
+              4,
+              5,
+              null,
+              null
+            ],
+            "p": [
+              -0.2799028029380916,
+              -0.15764779917310753,
+              0.0,
+              0.0
+            ],
+            "m": [
+              0.1015625,
+              0.1484375
+            ],
+            "v": [
+              0.03375244140625,
+              0.06060791015625
+            ]
+          },
+          "transform.weight": {
+            "name": "W",
+            "ids": [
+              8,
+              9
+            ],
+            "p": [
+              0.23353628808261118,
+              0.392299177060249
+            ],
+            "m": [
+              0.046875,
+              -0.0703125
+            ],
+            "v": [
+              0.023681640625,
+              0.04840087890625
+            ]
+          },
+          "output_head.bias": {
+            "name": "b",
+            "ids": [
+              12,
+              null
+            ],
+            "p": [
+              0.7716214035631049,
+              0.0
+            ],
+            "m": [
+              -0.0625
+            ],
+            "v": [
+              0.0244140625
+            ]
+          }
+        },
+        "gradient_buffers": {}
+      }
+    ],
+    "update_rows": [
+      {
+        "rank": 0,
+        "coordinate": 0,
+        "parameter": "E",
+        "local_slot": 0,
+        "gradient_slot": 0,
+        "complete": true,
+        "gradient": 0.078125,
+        "old": {
+          "p": -0.75,
+          "m": -0.0625,
+          "v": 0.03125
+        },
+        "m": 0.0078125,
+        "v": 0.02496337890625,
+        "corrected_m": 0.008928571428571428,
+        "corrected_v": 0.04317989864864865,
+        "sqrt": 0.20779773494590514,
+        "p": -0.7526729138649374
+      },
+      {
+        "rank": 0,
+        "coordinate": 1,
+        "parameter": "E",
+        "local_slot": 1,
+        "gradient_slot": 1,
+        "complete": true,
+        "gradient": 0.109375,
+        "old": {
+          "p": -0.625,
+          "m": 0.0,
+          "v": 0.0625
+        },
+        "m": 0.0546875,
+        "v": 0.04986572265625,
+        "corrected_m": 0.0625,
+        "corrected_v": 0.08625422297297297,
+        "sqrt": 0.2936906926904102,
+        "p": -0.6382564780483526
+      },
+      {
+        "rank": 0,
+        "coordinate": 2,
+        "parameter": "E",
+        "local_slot": 2,
+        "gradient_slot": 2,
+        "complete": true,
+        "gradient": 0.140625,
+        "old": {
+          "p": -0.5,
+          "m": 0.0625,
+          "v": 0.09375
+        },
+        "m": 0.1015625,
+        "v": 0.07525634765625,
+        "corrected_m": 0.11607142857142858,
+        "corrected_v": 0.13017314189189189,
+        "sqrt": 0.3607951522566398,
+        "p": -0.5200526022068759
+      },
+      {
+        "rank": 0,
+        "coordinate": 3,
+        "parameter": "E",
+        "local_slot": 3,
+        "gradient_slot": 3,
+        "complete": true,
+        "gradient": 0.171875,
+        "old": {
+          "p": -0.375,
+          "m": -0.0625,
+          "v": 0.125
+        },
+        "m": 0.0546875,
+        "v": 0.10113525390625,
+        "corrected_m": 0.0625,
+        "corrected_v": 0.1749366554054054,
+        "sqrt": 0.41825429514280593,
+        "p": -0.3843176585854475
+      },
+      {
+        "rank": 0,
+        "coordinate": 10,
+        "parameter": "b",
+        "local_slot": 0,
+        "gradient_slot": 4,
+        "complete": true,
+        "gradient": -0.015625,
+        "old": {
+          "p": 0.5,
+          "m": 0.0,
+          "v": 0.09375
+        },
+        "m": -0.0078125,
+        "v": 0.07037353515625,
+        "corrected_m": -0.008928571428571428,
+        "corrected_v": 0.12172719594594594,
+        "sqrt": 0.34889424751054,
+        "p": 0.5015949764836595
+      },
+      {
+        "rank": 0,
+        "coordinate": 11,
+        "parameter": "b",
+        "local_slot": 1,
+        "gradient_slot": 5,
+        "complete": true,
+        "gradient": 0.046875,
+        "old": {
+          "p": 0.625,
+          "m": 0.0625,
+          "v": 0.125
+        },
+        "m": 0.0546875,
+        "v": 0.09429931640625,
+        "corrected_m": 0.0625,
+        "corrected_v": 0.16311233108108109,
+        "sqrt": 0.40387167650267464,
+        "p": 0.6153513227336177
+      },
+      {
+        "rank": 0,
+        "coordinate": 6,
+        "parameter": "W",
+        "local_slot": 0,
+        "gradient_slot": 0,
+        "complete": true,
+        "gradient": 0.0,
+        "old": {
+          "p": 0.0,
+          "m": -0.0625,
+          "v": 0.09375
+        },
+        "m": -0.03125,
+        "v": 0.0703125,
+        "corrected_m": -0.03571428571428571,
+        "corrected_v": 0.12162162162162163,
+        "sqrt": 0.34874291623145787,
+        "p": 0.006382666659688327
+      },
+      {
+        "rank": 0,
+        "coordinate": 7,
+        "parameter": "W",
+        "local_slot": 1,
+        "gradient_slot": 1,
+        "complete": true,
+        "gradient": -0.046875,
+        "old": {
+          "p": 0.125,
+          "m": 0.0,
+          "v": 0.125
+        },
+        "m": -0.0234375,
+        "v": 0.09429931640625,
+        "corrected_m": -0.026785714285714284,
+        "corrected_v": 0.16311233108108109,
+        "sqrt": 0.40387167650267464,
+        "p": 0.1291351473998781
+      },
+      {
+        "rank": 1,
+        "coordinate": 4,
+        "parameter": "E",
+        "local_slot": 0,
+        "gradient_slot": 0,
+        "complete": true,
+        "gradient": 0.203125,
+        "old": {
+          "p": -0.25,
+          "m": 0.0,
+          "v": 0.03125
+        },
+        "m": 0.1015625,
+        "v": 0.03375244140625,
+        "corrected_m": 0.11607142857142858,
+        "corrected_v": 0.05838260135135135,
+        "sqrt": 0.2416249187301495,
+        "p": -0.2799028029380916
+      },
+      {
+        "rank": 1,
+        "coordinate": 5,
+        "parameter": "E",
+        "local_slot": 1,
+        "gradient_slot": 1,
+        "complete": true,
+        "gradient": 0.234375,
+        "old": {
+          "p": -0.125,
+          "m": 0.0625,
+          "v": 0.0625
+        },
+        "m": 0.1484375,
+        "v": 0.06060791015625,
+        "corrected_m": 0.16964285714285715,
+        "corrected_v": 0.10483530405405406,
+        "sqrt": 0.3237828038269699,
+        "p": -0.15764779917310753
+      },
+      {
+        "rank": 1,
+        "coordinate": 12,
+        "parameter": "b",
+        "local_slot": 0,
+        "gradient_slot": 4,
+        "complete": true,
+        "gradient": -0.0625,
+        "old": {
+          "p": 0.75,
+          "m": -0.0625,
+          "v": 0.03125
+        },
+        "m": -0.0625,
+        "v": 0.0244140625,
+        "corrected_m": -0.07142857142857142,
+        "corrected_v": 0.04222972972972973,
+        "sqrt": 0.20549873413169661,
+        "p": 0.7716214035631049
+      },
+      {
+        "rank": 1,
+        "coordinate": 8,
+        "parameter": "W",
+        "local_slot": 0,
+        "gradient_slot": 0,
+        "complete": true,
+        "gradient": 0.03125,
+        "old": {
+          "p": 0.25,
+          "m": 0.0625,
+          "v": 0.03125
+        },
+        "m": 0.046875,
+        "v": 0.023681640625,
+        "corrected_m": 0.05357142857142857,
+        "corrected_v": 0.040962837837837836,
+        "sqrt": 0.20239278109121836,
+        "p": 0.23353628808261118
+      },
+      {
+        "rank": 1,
+        "coordinate": 9,
+        "parameter": "W",
+        "local_slot": 1,
+        "gradient_slot": 1,
+        "complete": true,
+        "gradient": -0.078125,
+        "old": {
+          "p": 0.375,
+          "m": -0.0625,
+          "v": 0.0625
+        },
+        "m": -0.0703125,
+        "v": 0.04840087890625,
+        "corrected_m": -0.08035714285714286,
+        "corrected_v": 0.08372043918918919,
+        "sqrt": 0.28934484476000116,
+        "p": 0.392299177060249
+      }
+    ],
+    "rank_gradients": [
+      {
+        "rank": 0,
+        "values": {
+          "0": 0.0,
+          "1": 0.03125,
+          "2": 0.0625,
+          "3": 0.09375,
+          "4": 0.125,
+          "5": 0.15625,
+          "6": 0.0625,
+          "7": -0.125,
+          "8": 0.1875,
+          "9": -0.25,
+          "10": 0.03125,
+          "11": -0.03125,
+          "12": 0.0625
+        },
+        "paths": {
+          "E_input": [
+            0.0625,
+            0.125,
+            0.1875,
+            0.25,
+            0.3125,
+            0.375
+          ],
+          "E_output": [
+            -0.0625,
+            -0.09375,
+            -0.125,
+            -0.15625,
+            -0.1875,
+            -0.21875
+          ],
+          "W": [
+            0.0625,
+            -0.125,
+            0.1875,
+            -0.25
+          ],
+          "b": [
+            0.03125,
+            -0.03125,
+            0.0625
+          ]
+        },
+        "complete": true
+      },
+      {
+        "rank": 1,
+        "values": {
+          "0": 0.15625,
+          "1": 0.1875,
+          "2": 0.21875,
+          "3": 0.25,
+          "4": 0.28125,
+          "5": 0.3125,
+          "6": -0.0625,
+          "7": 0.03125,
+          "8": -0.125,
+          "9": 0.09375,
+          "10": -0.0625,
+          "11": 0.125,
+          "12": -0.1875
+        },
+        "paths": {
+          "E_input": [
+            -0.03125,
+            -0.0625,
+            -0.09375,
+            -0.125,
+            -0.15625,
+            -0.1875
+          ],
+          "E_output": [
+            0.1875,
+            0.25,
+            0.3125,
+            0.375,
+            0.4375,
+            0.5
+          ],
+          "W": [
+            -0.0625,
+            0.03125,
+            -0.125,
+            0.09375
+          ],
+          "b": [
+            -0.0625,
+            0.125,
+            -0.1875
+          ]
+        },
+        "complete": true
+      }
+    ]
+  },
+  "operations": [
+    {
+      "kind": "all_gather",
+      "group": "root",
+      "phase": "forward",
+      "complete": true,
+      "layout": [
+        {
+          "parameter_owner": 0,
+          "parameter": "E",
+          "local_slot": 0,
+          "coordinate": 0
+        },
+        {
+          "parameter_owner": 0,
+          "parameter": "E",
+          "local_slot": 1,
+          "coordinate": 1
+        },
+        {
+          "parameter_owner": 0,
+          "parameter": "E",
+          "local_slot": 2,
+          "coordinate": 2
+        },
+        {
+          "parameter_owner": 0,
+          "parameter": "E",
+          "local_slot": 3,
+          "coordinate": 3
+        },
+        {
+          "parameter_owner": 0,
+          "parameter": "b",
+          "local_slot": 0,
+          "coordinate": 10
+        },
+        {
+          "parameter_owner": 0,
+          "parameter": "b",
+          "local_slot": 1,
+          "coordinate": 11
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "E",
+          "local_slot": 0,
+          "coordinate": 4
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "E",
+          "local_slot": 1,
+          "coordinate": 5
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "E",
+          "local_slot": 2,
+          "coordinate": null
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "E",
+          "local_slot": 3,
+          "coordinate": null
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "b",
+          "local_slot": 0,
+          "coordinate": 12
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "b",
+          "local_slot": 1,
+          "coordinate": null
+        }
+      ],
+      "outputs": [
+        {
+          "rank": 0,
+          "values": [
+            -0.75,
+            -0.625,
+            -0.5,
+            -0.375,
+            0.5,
+            0.625,
+            -0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.75,
+            0.0
+          ],
+          "complete": true,
+          "storage_id": "r0:storage7"
+        },
+        {
+          "rank": 1,
+          "values": [
+            -0.75,
+            -0.625,
+            -0.5,
+            -0.375,
+            0.5,
+            0.625,
+            -0.25,
+            -0.125,
+            0.0,
+            0.0,
+            0.75,
+            0.0
+          ],
+          "complete": true,
+          "storage_id": "r1:storage8"
+        }
+      ]
+    },
+    {
+      "kind": "all_gather",
+      "group": "child",
+      "phase": "forward",
+      "complete": true,
+      "layout": [
+        {
+          "parameter_owner": 0,
+          "parameter": "W",
+          "local_slot": 0,
+          "coordinate": 6
+        },
+        {
+          "parameter_owner": 0,
+          "parameter": "W",
+          "local_slot": 1,
+          "coordinate": 7
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "W",
+          "local_slot": 0,
+          "coordinate": 8
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "W",
+          "local_slot": 1,
+          "coordinate": 9
+        }
+      ],
+      "outputs": [
+        {
+          "rank": 0,
+          "values": [
+            0.0,
+            0.125,
+            0.25,
+            0.375
+          ],
+          "complete": true,
+          "storage_id": "r0:storage9"
+        },
+        {
+          "rank": 1,
+          "values": [
+            0.0,
+            0.125,
+            0.25,
+            0.375
+          ],
+          "complete": true,
+          "storage_id": "r1:storage10"
+        }
+      ]
+    },
+    {
+      "kind": "all_gather",
+      "group": "child",
+      "phase": "backward",
+      "complete": true,
+      "layout": [
+        {
+          "parameter_owner": 0,
+          "parameter": "W",
+          "local_slot": 0,
+          "coordinate": 6
+        },
+        {
+          "parameter_owner": 0,
+          "parameter": "W",
+          "local_slot": 1,
+          "coordinate": 7
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "W",
+          "local_slot": 0,
+          "coordinate": 8
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "W",
+          "local_slot": 1,
+          "coordinate": 9
+        }
+      ],
+      "outputs": [
+        {
+          "rank": 0,
+          "values": [
+            0.0,
+            0.125,
+            0.25,
+            0.375
+          ],
+          "complete": true,
+          "storage_id": "r0:storage11"
+        },
+        {
+          "rank": 1,
+          "values": [
+            0.0,
+            0.125,
+            0.25,
+            0.375
+          ],
+          "complete": true,
+          "storage_id": "r1:storage12"
+        }
+      ]
+    },
+    {
+      "kind": "mean_reduce_scatter",
+      "group": "child",
+      "complete": true,
+      "layout": [
+        {
+          "parameter_owner": 0,
+          "parameter": "W",
+          "local_slot": 0,
+          "coordinate": 6
+        },
+        {
+          "parameter_owner": 0,
+          "parameter": "W",
+          "local_slot": 1,
+          "coordinate": 7
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "W",
+          "local_slot": 0,
+          "coordinate": 8
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "W",
+          "local_slot": 1,
+          "coordinate": 9
+        }
+      ],
+      "inputs": [
+        {
+          "rank": 0,
+          "values": [
+            0.0625,
+            -0.125,
+            0.1875,
+            -0.25
+          ],
+          "complete": true,
+          "storage_id": "r0:storage13"
+        },
+        {
+          "rank": 1,
+          "values": [
+            -0.0625,
+            0.03125,
+            -0.125,
+            0.09375
+          ],
+          "complete": true,
+          "storage_id": "r1:storage14"
+        }
+      ],
+      "outputs": [
+        {
+          "rank": 0,
+          "values": [
+            0.0,
+            -0.046875
+          ],
+          "coordinates": [
+            6,
+            7
+          ],
+          "complete": true,
+          "storage_id": "r0:storage15"
+        },
+        {
+          "rank": 1,
+          "values": [
+            0.03125,
+            -0.078125
+          ],
+          "coordinates": [
+            8,
+            9
+          ],
+          "complete": true,
+          "storage_id": "r1:storage16"
+        }
+      ]
+    },
+    {
+      "kind": "mean_reduce_scatter",
+      "group": "root",
+      "complete": true,
+      "layout": [
+        {
+          "parameter_owner": 0,
+          "parameter": "E",
+          "local_slot": 0,
+          "coordinate": 0
+        },
+        {
+          "parameter_owner": 0,
+          "parameter": "E",
+          "local_slot": 1,
+          "coordinate": 1
+        },
+        {
+          "parameter_owner": 0,
+          "parameter": "E",
+          "local_slot": 2,
+          "coordinate": 2
+        },
+        {
+          "parameter_owner": 0,
+          "parameter": "E",
+          "local_slot": 3,
+          "coordinate": 3
+        },
+        {
+          "parameter_owner": 0,
+          "parameter": "b",
+          "local_slot": 0,
+          "coordinate": 10
+        },
+        {
+          "parameter_owner": 0,
+          "parameter": "b",
+          "local_slot": 1,
+          "coordinate": 11
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "E",
+          "local_slot": 0,
+          "coordinate": 4
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "E",
+          "local_slot": 1,
+          "coordinate": 5
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "E",
+          "local_slot": 2,
+          "coordinate": null
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "E",
+          "local_slot": 3,
+          "coordinate": null
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "b",
+          "local_slot": 0,
+          "coordinate": 12
+        },
+        {
+          "parameter_owner": 1,
+          "parameter": "b",
+          "local_slot": 1,
+          "coordinate": null
+        }
+      ],
+      "inputs": [
+        {
+          "rank": 0,
+          "values": [
+            0.0,
+            0.03125,
+            0.0625,
+            0.09375,
+            0.03125,
+            -0.03125,
+            0.125,
+            0.15625,
+            0.0,
+            0.0,
+            0.0625,
+            0.0
+          ],
+          "complete": true,
+          "storage_id": "r0:storage17"
+        },
+        {
+          "rank": 1,
+          "values": [
+            0.15625,
+            0.1875,
+            0.21875,
+            0.25,
+            -0.0625,
+            0.125,
+            0.28125,
+            0.3125,
+            0.0,
+            0.0,
+            -0.1875,
+            0.0
+          ],
+          "complete": true,
+          "storage_id": "r1:storage18"
+        }
+      ],
+      "outputs": [
+        {
+          "rank": 0,
+          "values": [
+            0.078125,
+            0.109375,
+            0.140625,
+            0.171875,
+            -0.015625,
+            0.046875
+          ],
+          "coordinates": [
+            0,
+            1,
+            2,
+            3,
+            10,
+            11
+          ],
+          "complete": true,
+          "storage_id": "r0:storage19"
+        },
+        {
+          "rank": 1,
+          "values": [
+            0.203125,
+            0.234375,
+            0.0,
+            0.0,
+            -0.0625,
+            0.0
+          ],
+          "coordinates": [
+            4,
+            5,
+            null,
+            null,
+            12,
+            null
+          ],
+          "complete": true,
+          "storage_id": "r1:storage20"
+        }
+      ]
+    }
+  ],
+  "payload": {
+    "events": [
+      {
+        "action": "allocate",
+        "storage_id": "r0:storage1",
+        "rank": 0,
+        "label": "sharded_parameters",
+        "slots": 8,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r0:storage2",
+        "rank": 0,
+        "label": "optimizer_m",
+        "slots": 8,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r0:storage3",
+        "rank": 0,
+        "label": "optimizer_v",
+        "slots": 8,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r1:storage4",
+        "rank": 1,
+        "label": "sharded_parameters",
+        "slots": 8,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r1:storage5",
+        "rank": 1,
+        "label": "optimizer_m",
+        "slots": 5,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r1:storage6",
+        "rank": 1,
+        "label": "optimizer_v",
+        "slots": 5,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r0:storage7",
+        "rank": 0,
+        "label": "root_ag_forward",
+        "slots": 12,
+        "aliases": [
+          "embedding",
+          "head"
+        ]
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r1:storage8",
+        "rank": 1,
+        "label": "root_ag_forward",
+        "slots": 12,
+        "aliases": [
+          "embedding",
+          "head"
+        ]
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r0:storage9",
+        "rank": 0,
+        "label": "child_ag_forward",
+        "slots": 4,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r1:storage10",
+        "rank": 1,
+        "label": "child_ag_forward",
+        "slots": 4,
+        "aliases": []
+      },
+      {
+        "action": "release",
+        "storage_id": "r0:storage9",
+        "rank": 0,
+        "label": "child_ag_forward",
+        "slots": 4,
+        "aliases": []
+      },
+      {
+        "action": "release",
+        "storage_id": "r1:storage10",
+        "rank": 1,
+        "label": "child_ag_forward",
+        "slots": 4,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r0:storage11",
+        "rank": 0,
+        "label": "child_ag_backward",
+        "slots": 4,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r1:storage12",
+        "rank": 1,
+        "label": "child_ag_backward",
+        "slots": 4,
+        "aliases": []
+      },
+      {
+        "action": "release",
+        "storage_id": "r0:storage11",
+        "rank": 0,
+        "label": "child_ag_backward",
+        "slots": 4,
+        "aliases": []
+      },
+      {
+        "action": "release",
+        "storage_id": "r1:storage12",
+        "rank": 1,
+        "label": "child_ag_backward",
+        "slots": 4,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r0:storage13",
+        "rank": 0,
+        "label": "child_rs_input",
+        "slots": 4,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r1:storage14",
+        "rank": 1,
+        "label": "child_rs_input",
+        "slots": 4,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r0:storage15",
+        "rank": 0,
+        "label": "child_gradient",
+        "slots": 2,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r1:storage16",
+        "rank": 1,
+        "label": "child_gradient",
+        "slots": 2,
+        "aliases": []
+      },
+      {
+        "action": "release",
+        "storage_id": "r0:storage13",
+        "rank": 0,
+        "label": "child_rs_input",
+        "slots": 4,
+        "aliases": []
+      },
+      {
+        "action": "release",
+        "storage_id": "r1:storage14",
+        "rank": 1,
+        "label": "child_rs_input",
+        "slots": 4,
+        "aliases": []
+      },
+      {
+        "action": "release",
+        "storage_id": "r0:storage7",
+        "rank": 0,
+        "label": "root_ag_forward",
+        "slots": 12,
+        "aliases": [
+          "embedding",
+          "head"
+        ]
+      },
+      {
+        "action": "release",
+        "storage_id": "r1:storage8",
+        "rank": 1,
+        "label": "root_ag_forward",
+        "slots": 12,
+        "aliases": [
+          "embedding",
+          "head"
+        ]
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r0:storage17",
+        "rank": 0,
+        "label": "root_rs_input",
+        "slots": 12,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r1:storage18",
+        "rank": 1,
+        "label": "root_rs_input",
+        "slots": 12,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r0:storage19",
+        "rank": 0,
+        "label": "root_gradient",
+        "slots": 6,
+        "aliases": []
+      },
+      {
+        "action": "allocate",
+        "storage_id": "r1:storage20",
+        "rank": 1,
+        "label": "root_gradient",
+        "slots": 6,
+        "aliases": []
+      },
+      {
+        "action": "release",
+        "storage_id": "r0:storage17",
+        "rank": 0,
+        "label": "root_rs_input",
+        "slots": 12,
+        "aliases": []
+      },
+      {
+        "action": "release",
+        "storage_id": "r1:storage18",
+        "rank": 1,
+        "label": "root_rs_input",
+        "slots": 12,
+        "aliases": []
+      },
+      {
+        "action": "release",
+        "storage_id": "r0:storage15",
+        "rank": 0,
+        "label": "child_gradient",
+        "slots": 2,
+        "aliases": []
+      },
+      {
+        "action": "release",
+        "storage_id": "r0:storage19",
+        "rank": 0,
+        "label": "root_gradient",
+        "slots": 6,
+        "aliases": []
+      },
+      {
+        "action": "release",
+        "storage_id": "r1:storage16",
+        "rank": 1,
+        "label": "child_gradient",
+        "slots": 2,
+        "aliases": []
+      },
+      {
+        "action": "release",
+        "storage_id": "r1:storage20",
+        "rank": 1,
+        "label": "root_gradient",
+        "slots": 6,
+        "aliases": []
+      }
+    ],
+    "snapshots": [
+      {
+        "phase": "sharded_initial",
+        "after_events": 6,
+        "live": [
+          {
+            "storage_id": "r0:storage1",
+            "rank": 0,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage2",
+            "rank": 0,
+            "label": "optimizer_m",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage3",
+            "rank": 0,
+            "label": "optimizer_v",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage4",
+            "rank": 1,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage5",
+            "rank": 1,
+            "label": "optimizer_m",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage6",
+            "rank": 1,
+            "label": "optimizer_v",
+            "slots": 5,
+            "aliases": []
+          }
+        ],
+        "bytes_per_rank": [
+          192,
+          144
+        ]
+      },
+      {
+        "phase": "root_ag_forward",
+        "after_events": 8,
+        "live": [
+          {
+            "storage_id": "r0:storage1",
+            "rank": 0,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage2",
+            "rank": 0,
+            "label": "optimizer_m",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage3",
+            "rank": 0,
+            "label": "optimizer_v",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage4",
+            "rank": 1,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage5",
+            "rank": 1,
+            "label": "optimizer_m",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage6",
+            "rank": 1,
+            "label": "optimizer_v",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage7",
+            "rank": 0,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          },
+          {
+            "storage_id": "r1:storage8",
+            "rank": 1,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          }
+        ],
+        "bytes_per_rank": [
+          288,
+          240
+        ]
+      },
+      {
+        "phase": "child_ag_forward",
+        "after_events": 10,
+        "live": [
+          {
+            "storage_id": "r0:storage1",
+            "rank": 0,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage2",
+            "rank": 0,
+            "label": "optimizer_m",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage3",
+            "rank": 0,
+            "label": "optimizer_v",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage4",
+            "rank": 1,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage5",
+            "rank": 1,
+            "label": "optimizer_m",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage6",
+            "rank": 1,
+            "label": "optimizer_v",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage7",
+            "rank": 0,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          },
+          {
+            "storage_id": "r1:storage8",
+            "rank": 1,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          },
+          {
+            "storage_id": "r0:storage9",
+            "rank": 0,
+            "label": "child_ag_forward",
+            "slots": 4,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage10",
+            "rank": 1,
+            "label": "child_ag_forward",
+            "slots": 4,
+            "aliases": []
+          }
+        ],
+        "bytes_per_rank": [
+          320,
+          272
+        ]
+      },
+      {
+        "phase": "child_forward_released",
+        "after_events": 12,
+        "live": [
+          {
+            "storage_id": "r0:storage1",
+            "rank": 0,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage2",
+            "rank": 0,
+            "label": "optimizer_m",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage3",
+            "rank": 0,
+            "label": "optimizer_v",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage4",
+            "rank": 1,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage5",
+            "rank": 1,
+            "label": "optimizer_m",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage6",
+            "rank": 1,
+            "label": "optimizer_v",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage7",
+            "rank": 0,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          },
+          {
+            "storage_id": "r1:storage8",
+            "rank": 1,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          }
+        ],
+        "bytes_per_rank": [
+          288,
+          240
+        ]
+      },
+      {
+        "phase": "child_ag_backward",
+        "after_events": 14,
+        "live": [
+          {
+            "storage_id": "r0:storage1",
+            "rank": 0,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage2",
+            "rank": 0,
+            "label": "optimizer_m",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage3",
+            "rank": 0,
+            "label": "optimizer_v",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage4",
+            "rank": 1,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage5",
+            "rank": 1,
+            "label": "optimizer_m",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage6",
+            "rank": 1,
+            "label": "optimizer_v",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage7",
+            "rank": 0,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          },
+          {
+            "storage_id": "r1:storage8",
+            "rank": 1,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          },
+          {
+            "storage_id": "r0:storage11",
+            "rank": 0,
+            "label": "child_ag_backward",
+            "slots": 4,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage12",
+            "rank": 1,
+            "label": "child_ag_backward",
+            "slots": 4,
+            "aliases": []
+          }
+        ],
+        "bytes_per_rank": [
+          320,
+          272
+        ]
+      },
+      {
+        "phase": "child_backward_released",
+        "after_events": 16,
+        "live": [
+          {
+            "storage_id": "r0:storage1",
+            "rank": 0,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage2",
+            "rank": 0,
+            "label": "optimizer_m",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage3",
+            "rank": 0,
+            "label": "optimizer_v",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage4",
+            "rank": 1,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage5",
+            "rank": 1,
+            "label": "optimizer_m",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage6",
+            "rank": 1,
+            "label": "optimizer_v",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage7",
+            "rank": 0,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          },
+          {
+            "storage_id": "r1:storage8",
+            "rank": 1,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          }
+        ],
+        "bytes_per_rank": [
+          288,
+          240
+        ]
+      },
+      {
+        "phase": "child_rs_input_and_output",
+        "after_events": 20,
+        "live": [
+          {
+            "storage_id": "r0:storage1",
+            "rank": 0,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage2",
+            "rank": 0,
+            "label": "optimizer_m",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage3",
+            "rank": 0,
+            "label": "optimizer_v",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage4",
+            "rank": 1,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage5",
+            "rank": 1,
+            "label": "optimizer_m",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage6",
+            "rank": 1,
+            "label": "optimizer_v",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage7",
+            "rank": 0,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          },
+          {
+            "storage_id": "r1:storage8",
+            "rank": 1,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          },
+          {
+            "storage_id": "r0:storage13",
+            "rank": 0,
+            "label": "child_rs_input",
+            "slots": 4,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage14",
+            "rank": 1,
+            "label": "child_rs_input",
+            "slots": 4,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage15",
+            "rank": 0,
+            "label": "child_gradient",
+            "slots": 2,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage16",
+            "rank": 1,
+            "label": "child_gradient",
+            "slots": 2,
+            "aliases": []
+          }
+        ],
+        "bytes_per_rank": [
+          336,
+          288
+        ]
+      },
+      {
+        "phase": "child_gradient_retained",
+        "after_events": 22,
+        "live": [
+          {
+            "storage_id": "r0:storage1",
+            "rank": 0,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage2",
+            "rank": 0,
+            "label": "optimizer_m",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage3",
+            "rank": 0,
+            "label": "optimizer_v",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage4",
+            "rank": 1,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage5",
+            "rank": 1,
+            "label": "optimizer_m",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage6",
+            "rank": 1,
+            "label": "optimizer_v",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage7",
+            "rank": 0,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          },
+          {
+            "storage_id": "r1:storage8",
+            "rank": 1,
+            "label": "root_ag_forward",
+            "slots": 12,
+            "aliases": [
+              "embedding",
+              "head"
+            ]
+          },
+          {
+            "storage_id": "r0:storage15",
+            "rank": 0,
+            "label": "child_gradient",
+            "slots": 2,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage16",
+            "rank": 1,
+            "label": "child_gradient",
+            "slots": 2,
+            "aliases": []
+          }
+        ],
+        "bytes_per_rank": [
+          304,
+          256
+        ]
+      },
+      {
+        "phase": "root_backward_released",
+        "after_events": 24,
+        "live": [
+          {
+            "storage_id": "r0:storage1",
+            "rank": 0,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage2",
+            "rank": 0,
+            "label": "optimizer_m",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage3",
+            "rank": 0,
+            "label": "optimizer_v",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage4",
+            "rank": 1,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage5",
+            "rank": 1,
+            "label": "optimizer_m",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage6",
+            "rank": 1,
+            "label": "optimizer_v",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage15",
+            "rank": 0,
+            "label": "child_gradient",
+            "slots": 2,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage16",
+            "rank": 1,
+            "label": "child_gradient",
+            "slots": 2,
+            "aliases": []
+          }
+        ],
+        "bytes_per_rank": [
+          208,
+          160
+        ]
+      },
+      {
+        "phase": "root_rs_input_and_output",
+        "after_events": 28,
+        "live": [
+          {
+            "storage_id": "r0:storage1",
+            "rank": 0,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage2",
+            "rank": 0,
+            "label": "optimizer_m",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage3",
+            "rank": 0,
+            "label": "optimizer_v",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage4",
+            "rank": 1,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage5",
+            "rank": 1,
+            "label": "optimizer_m",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage6",
+            "rank": 1,
+            "label": "optimizer_v",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage15",
+            "rank": 0,
+            "label": "child_gradient",
+            "slots": 2,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage16",
+            "rank": 1,
+            "label": "child_gradient",
+            "slots": 2,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage17",
+            "rank": 0,
+            "label": "root_rs_input",
+            "slots": 12,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage18",
+            "rank": 1,
+            "label": "root_rs_input",
+            "slots": 12,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage19",
+            "rank": 0,
+            "label": "root_gradient",
+            "slots": 6,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage20",
+            "rank": 1,
+            "label": "root_gradient",
+            "slots": 6,
+            "aliases": []
+          }
+        ],
+        "bytes_per_rank": [
+          352,
+          304
+        ]
+      },
+      {
+        "phase": "root_gradient_retained",
+        "after_events": 30,
+        "live": [
+          {
+            "storage_id": "r0:storage1",
+            "rank": 0,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage2",
+            "rank": 0,
+            "label": "optimizer_m",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage3",
+            "rank": 0,
+            "label": "optimizer_v",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage4",
+            "rank": 1,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage5",
+            "rank": 1,
+            "label": "optimizer_m",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage6",
+            "rank": 1,
+            "label": "optimizer_v",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage15",
+            "rank": 0,
+            "label": "child_gradient",
+            "slots": 2,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage16",
+            "rank": 1,
+            "label": "child_gradient",
+            "slots": 2,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage19",
+            "rank": 0,
+            "label": "root_gradient",
+            "slots": 6,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage20",
+            "rank": 1,
+            "label": "root_gradient",
+            "slots": 6,
+            "aliases": []
+          }
+        ],
+        "bytes_per_rank": [
+          256,
+          208
+        ]
+      },
+      {
+        "phase": "step_complete_gradients_released",
+        "after_events": 34,
+        "live": [
+          {
+            "storage_id": "r0:storage1",
+            "rank": 0,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage2",
+            "rank": 0,
+            "label": "optimizer_m",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r0:storage3",
+            "rank": 0,
+            "label": "optimizer_v",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage4",
+            "rank": 1,
+            "label": "sharded_parameters",
+            "slots": 8,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage5",
+            "rank": 1,
+            "label": "optimizer_m",
+            "slots": 5,
+            "aliases": []
+          },
+          {
+            "storage_id": "r1:storage6",
+            "rank": 1,
+            "label": "optimizer_v",
+            "slots": 5,
+            "aliases": []
+          }
+        ],
+        "bytes_per_rank": [
+          192,
+          144
+        ]
+      }
+    ],
+    "meaning": "declared_payload_only"
+  },
+  "comparisons": [
+    {
+      "field": "g",
+      "coordinate": 0,
+      "candidate": 0.078125,
+      "reference": 0.078125,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.078125e-12
+    },
+    {
+      "field": "g",
+      "coordinate": 1,
+      "candidate": 0.109375,
+      "reference": 0.109375,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.109375e-12
+    },
+    {
+      "field": "g",
+      "coordinate": 2,
+      "candidate": 0.140625,
+      "reference": 0.140625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.1406249999999999e-12
+    },
+    {
+      "field": "g",
+      "coordinate": 3,
+      "candidate": 0.171875,
+      "reference": 0.171875,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.171875e-12
+    },
+    {
+      "field": "g",
+      "coordinate": 4,
+      "candidate": 0.203125,
+      "reference": 0.203125,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.2031249999999999e-12
+    },
+    {
+      "field": "g",
+      "coordinate": 5,
+      "candidate": 0.234375,
+      "reference": 0.234375,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.234375e-12
+    },
+    {
+      "field": "g",
+      "coordinate": 6,
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "g",
+      "coordinate": 7,
+      "candidate": -0.046875,
+      "reference": -0.046875,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.046875e-12
+    },
+    {
+      "field": "g",
+      "coordinate": 8,
+      "candidate": 0.03125,
+      "reference": 0.03125,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.03125e-12
+    },
+    {
+      "field": "g",
+      "coordinate": 9,
+      "candidate": -0.078125,
+      "reference": -0.078125,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.078125e-12
+    },
+    {
+      "field": "g",
+      "coordinate": 10,
+      "candidate": -0.015625,
+      "reference": -0.015625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.015625e-12
+    },
+    {
+      "field": "g",
+      "coordinate": 11,
+      "candidate": 0.046875,
+      "reference": 0.046875,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.046875e-12
+    },
+    {
+      "field": "g",
+      "coordinate": 12,
+      "candidate": -0.0625,
+      "reference": -0.0625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0625e-12
+    },
+    {
+      "field": "p",
+      "coordinate": 0,
+      "candidate": -0.7526729138649374,
+      "reference": -0.7526729138649374,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.7526729138649374e-12
+    },
+    {
+      "field": "p",
+      "coordinate": 1,
+      "candidate": -0.6382564780483526,
+      "reference": -0.6382564780483526,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.6382564780483527e-12
+    },
+    {
+      "field": "p",
+      "coordinate": 2,
+      "candidate": -0.5200526022068759,
+      "reference": -0.5200526022068759,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.520052602206876e-12
+    },
+    {
+      "field": "p",
+      "coordinate": 3,
+      "candidate": -0.3843176585854475,
+      "reference": -0.3843176585854475,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.3843176585854475e-12
+    },
+    {
+      "field": "p",
+      "coordinate": 4,
+      "candidate": -0.2799028029380916,
+      "reference": -0.2799028029380916,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.2799028029380916e-12
+    },
+    {
+      "field": "p",
+      "coordinate": 5,
+      "candidate": -0.15764779917310753,
+      "reference": -0.15764779917310753,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.1576477991731075e-12
+    },
+    {
+      "field": "p",
+      "coordinate": 6,
+      "candidate": 0.006382666659688327,
+      "reference": 0.006382666659688327,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0063826666596883e-12
+    },
+    {
+      "field": "p",
+      "coordinate": 7,
+      "candidate": 0.1291351473998781,
+      "reference": 0.1291351473998781,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.1291351473998781e-12
+    },
+    {
+      "field": "p",
+      "coordinate": 8,
+      "candidate": 0.23353628808261118,
+      "reference": 0.23353628808261118,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.2335362880826111e-12
+    },
+    {
+      "field": "p",
+      "coordinate": 9,
+      "candidate": 0.392299177060249,
+      "reference": 0.392299177060249,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.392299177060249e-12
+    },
+    {
+      "field": "p",
+      "coordinate": 10,
+      "candidate": 0.5015949764836595,
+      "reference": 0.5015949764836595,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.5015949764836594e-12
+    },
+    {
+      "field": "p",
+      "coordinate": 11,
+      "candidate": 0.6153513227336177,
+      "reference": 0.6153513227336177,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.6153513227336175e-12
+    },
+    {
+      "field": "p",
+      "coordinate": 12,
+      "candidate": 0.7716214035631049,
+      "reference": 0.7716214035631049,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.7716214035631048e-12
+    },
+    {
+      "field": "m",
+      "coordinate": 0,
+      "candidate": 0.0078125,
+      "reference": 0.0078125,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0078125e-12
+    },
+    {
+      "field": "m",
+      "coordinate": 1,
+      "candidate": 0.0546875,
+      "reference": 0.0546875,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0546875e-12
+    },
+    {
+      "field": "m",
+      "coordinate": 2,
+      "candidate": 0.1015625,
+      "reference": 0.1015625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.1015625e-12
+    },
+    {
+      "field": "m",
+      "coordinate": 3,
+      "candidate": 0.0546875,
+      "reference": 0.0546875,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0546875e-12
+    },
+    {
+      "field": "m",
+      "coordinate": 4,
+      "candidate": 0.1015625,
+      "reference": 0.1015625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.1015625e-12
+    },
+    {
+      "field": "m",
+      "coordinate": 5,
+      "candidate": 0.1484375,
+      "reference": 0.1484375,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.1484375e-12
+    },
+    {
+      "field": "m",
+      "coordinate": 6,
+      "candidate": -0.03125,
+      "reference": -0.03125,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.03125e-12
+    },
+    {
+      "field": "m",
+      "coordinate": 7,
+      "candidate": -0.0234375,
+      "reference": -0.0234375,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0234374999999999e-12
+    },
+    {
+      "field": "m",
+      "coordinate": 8,
+      "candidate": 0.046875,
+      "reference": 0.046875,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.046875e-12
+    },
+    {
+      "field": "m",
+      "coordinate": 9,
+      "candidate": -0.0703125,
+      "reference": -0.0703125,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0703125e-12
+    },
+    {
+      "field": "m",
+      "coordinate": 10,
+      "candidate": -0.0078125,
+      "reference": -0.0078125,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0078125e-12
+    },
+    {
+      "field": "m",
+      "coordinate": 11,
+      "candidate": 0.0546875,
+      "reference": 0.0546875,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0546875e-12
+    },
+    {
+      "field": "m",
+      "coordinate": 12,
+      "candidate": -0.0625,
+      "reference": -0.0625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0625e-12
+    },
+    {
+      "field": "v",
+      "coordinate": 0,
+      "candidate": 0.02496337890625,
+      "reference": 0.02496337890625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.02496337890625e-12
+    },
+    {
+      "field": "v",
+      "coordinate": 1,
+      "candidate": 0.04986572265625,
+      "reference": 0.04986572265625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.04986572265625e-12
+    },
+    {
+      "field": "v",
+      "coordinate": 2,
+      "candidate": 0.07525634765625,
+      "reference": 0.07525634765625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0752563476562499e-12
+    },
+    {
+      "field": "v",
+      "coordinate": 3,
+      "candidate": 0.10113525390625,
+      "reference": 0.10113525390625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.10113525390625e-12
+    },
+    {
+      "field": "v",
+      "coordinate": 4,
+      "candidate": 0.03375244140625,
+      "reference": 0.03375244140625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0337524414062499e-12
+    },
+    {
+      "field": "v",
+      "coordinate": 5,
+      "candidate": 0.06060791015625,
+      "reference": 0.06060791015625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.06060791015625e-12
+    },
+    {
+      "field": "v",
+      "coordinate": 6,
+      "candidate": 0.0703125,
+      "reference": 0.0703125,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0703125e-12
+    },
+    {
+      "field": "v",
+      "coordinate": 7,
+      "candidate": 0.09429931640625,
+      "reference": 0.09429931640625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.09429931640625e-12
+    },
+    {
+      "field": "v",
+      "coordinate": 8,
+      "candidate": 0.023681640625,
+      "reference": 0.023681640625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.023681640625e-12
+    },
+    {
+      "field": "v",
+      "coordinate": 9,
+      "candidate": 0.04840087890625,
+      "reference": 0.04840087890625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.04840087890625e-12
+    },
+    {
+      "field": "v",
+      "coordinate": 10,
+      "candidate": 0.07037353515625,
+      "reference": 0.07037353515625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.07037353515625e-12
+    },
+    {
+      "field": "v",
+      "coordinate": 11,
+      "candidate": 0.09429931640625,
+      "reference": 0.09429931640625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.09429931640625e-12
+    },
+    {
+      "field": "v",
+      "coordinate": 12,
+      "candidate": 0.0244140625,
+      "reference": 0.0244140625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.0244140625e-12
+    }
+  ],
+  "checkpoint": {
+    "complete": true,
+    "saved_state": {
+      "schema": "lab73-checkpoint-v1",
+      "world_size": 2,
+      "step": 3,
+      "update": {
+        "algorithm": "Adam_no_weight_decay_no_amsgrad",
+        "new_step": 3,
+        "beta1": [
+          1,
+          2
+        ],
+        "beta2": [
+          3,
+          4
+        ],
+        "learning_rate": [
+          1,
+          16
+        ],
+        "epsilon": [
+          1,
+          1024
+        ]
+      },
+      "parameter_specs": [
+        {
+          "name": "E",
+          "shape": [
+            3,
+            2
+          ],
+          "canonical_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "aliases": [
+            "token_embedding.weight",
+            "output_head.weight"
+          ],
+          "group": "root",
+          "local_padded_shape": [
+            2,
+            2
+          ],
+          "rank_valid_indices": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "W",
+          "shape": [
+            2,
+            2
+          ],
+          "canonical_indices": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "aliases": [
+            "transform.weight"
+          ],
+          "group": "child",
+          "local_padded_shape": [
+            1,
+            2
+          ],
+          "rank_valid_indices": [
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              9
+            ]
+          ]
+        },
+        {
+          "name": "b",
+          "shape": [
+            3
+          ],
+          "canonical_indices": [
+            10,
+            11,
+            12
+          ],
+          "aliases": [
+            "output_head.bias"
+          ],
+          "group": "root",
+          "local_padded_shape": [
+            2
+          ],
+          "rank_valid_indices": [
+            [
+              10,
+              11
+            ],
+            [
+              12
+            ]
+          ]
+        }
+      ],
+      "sources": {
+        "labs/73-sharded-training-state/run_lab.py": {
+          "bytes": 10744,
+          "sha256": "e83626e131a55357a1a2dcd5cc67e042eb6ce282be502f25fbf106b7ba972253"
+        },
+        "labs/73-sharded-training-state/mechanisms.py": {
+          "bytes": 10658,
+          "sha256": "de767618eddb933cffacbbc5bb7a911fe9b68d0d52b34d521014aa835736b73e"
+        },
+        "labs/73-sharded-training-state/reference.py": {
+          "bytes": 2703,
+          "sha256": "49480a60f1b7fdbb5b84c4e24297bcd75d57320d3c0a3536f862beaf40d24add"
+        },
+        "labs/73-sharded-training-state/checks.py": {
+          "bytes": 10995,
+          "sha256": "cebaa3814d14d8272292482e71ce1b2a522b9ac74ef33cdf75733dcbd8ffc107"
+        },
+        "labs/73-sharded-training-state/protocol.py": {
+          "bytes": 6119,
+          "sha256": "bd154ab1573c66b2b4688e11c221d9a1eb4e257340fd36f1ffbe8c974741d9db"
+        },
+        "labs/73-sharded-training-state/config.json": {
+          "bytes": 7925,
+          "sha256": "517995412e2520fe9b370a2216ad9b885bbe7b299ff739c8cc3e61c9c5d63505"
+        },
+        "research/reading/training-systems-sharding-design.md": {
+          "bytes": 11628,
+          "sha256": "156502acc83e61b87af75f8246ee304f81aacc760e45be9d1514597de2ef5963"
+        },
+        "research/reading/training-systems-sharding-design.json": {
+          "bytes": 4290,
+          "sha256": "464f734272f17e2c9ec519762aee550d30c52f3e1909cd2ecdf855c228540ef8"
+        },
+        "research/reading/training-systems-sharding-notes.md": {
+          "bytes": 15470,
+          "sha256": "5b4e00dde8bb69fa62372808217f4244ccf5e166116562adea0dd1ea29fd4b64"
+        }
+      },
+      "ranks": [
+        {
+          "rank": 0,
+          "parameters": {
+            "E": {
+              "indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "p": [
+                -0.7526729138649374,
+                -0.6382564780483526,
+                -0.5200526022068759,
+                -0.3843176585854475
+              ],
+              "m": [
+                0.0078125,
+                0.0546875,
+                0.1015625,
+                0.0546875
+              ],
+              "v": [
+                0.02496337890625,
+                0.04986572265625,
+                0.07525634765625,
+                0.10113525390625
+              ]
+            },
+            "W": {
+              "indices": [
+                6,
+                7
+              ],
+              "p": [
+                0.006382666659688327,
+                0.1291351473998781
+              ],
+              "m": [
+                -0.03125,
+                -0.0234375
+              ],
+              "v": [
+                0.0703125,
+                0.09429931640625
+              ]
+            },
+            "b": {
+              "indices": [
+                10,
+                11
+              ],
+              "p": [
+                0.5015949764836595,
+                0.6153513227336177
+              ],
+              "m": [
+                -0.0078125,
+                0.0546875
+              ],
+              "v": [
+                0.07037353515625,
+                0.09429931640625
+              ]
+            }
+          }
+        },
+        {
+          "rank": 1,
+          "parameters": {
+            "E": {
+              "indices": [
+                4,
+                5
+              ],
+              "p": [
+                -0.2799028029380916,
+                -0.15764779917310753
+              ],
+              "m": [
+                0.1015625,
+                0.1484375
+              ],
+              "v": [
+                0.03375244140625,
+                0.06060791015625
+              ]
+            },
+            "W": {
+              "indices": [
+                8,
+                9
+              ],
+              "p": [
+                0.23353628808261118,
+                0.392299177060249
+              ],
+              "m": [
+                0.046875,
+                -0.0703125
+              ],
+              "v": [
+                0.023681640625,
+                0.04840087890625
+              ]
+            },
+            "b": {
+              "indices": [
+                12
+              ],
+              "p": [
+                0.7716214035631049
+              ],
+              "m": [
+                -0.0625
+              ],
+              "v": [
+                0.0244140625
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "written_identity": {
+      "bytes": 5519,
+      "sha256": "15c067d370c9a57c192878d42a3dd75efe070c8b9cd8c991f326f02c886e406b"
+    },
+    "read_identity": {
+      "bytes": 5519,
+      "sha256": "15c067d370c9a57c192878d42a3dd75efe070c8b9cd8c991f326f02c886e406b"
+    },
+    "loaded_state": {
+      "schema": "lab73-checkpoint-v1",
+      "world_size": 2,
+      "step": 3,
+      "update": {
+        "algorithm": "Adam_no_weight_decay_no_amsgrad",
+        "new_step": 3,
+        "beta1": [
+          1,
+          2
+        ],
+        "beta2": [
+          3,
+          4
+        ],
+        "learning_rate": [
+          1,
+          16
+        ],
+        "epsilon": [
+          1,
+          1024
+        ]
+      },
+      "parameter_specs": [
+        {
+          "name": "E",
+          "shape": [
+            3,
+            2
+          ],
+          "canonical_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "aliases": [
+            "token_embedding.weight",
+            "output_head.weight"
+          ],
+          "group": "root",
+          "local_padded_shape": [
+            2,
+            2
+          ],
+          "rank_valid_indices": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "W",
+          "shape": [
+            2,
+            2
+          ],
+          "canonical_indices": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "aliases": [
+            "transform.weight"
+          ],
+          "group": "child",
+          "local_padded_shape": [
+            1,
+            2
+          ],
+          "rank_valid_indices": [
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              9
+            ]
+          ]
+        },
+        {
+          "name": "b",
+          "shape": [
+            3
+          ],
+          "canonical_indices": [
+            10,
+            11,
+            12
+          ],
+          "aliases": [
+            "output_head.bias"
+          ],
+          "group": "root",
+          "local_padded_shape": [
+            2
+          ],
+          "rank_valid_indices": [
+            [
+              10,
+              11
+            ],
+            [
+              12
+            ]
+          ]
+        }
+      ],
+      "sources": {
+        "labs/73-sharded-training-state/run_lab.py": {
+          "bytes": 10744,
+          "sha256": "e83626e131a55357a1a2dcd5cc67e042eb6ce282be502f25fbf106b7ba972253"
+        },
+        "labs/73-sharded-training-state/mechanisms.py": {
+          "bytes": 10658,
+          "sha256": "de767618eddb933cffacbbc5bb7a911fe9b68d0d52b34d521014aa835736b73e"
+        },
+        "labs/73-sharded-training-state/reference.py": {
+          "bytes": 2703,
+          "sha256": "49480a60f1b7fdbb5b84c4e24297bcd75d57320d3c0a3536f862beaf40d24add"
+        },
+        "labs/73-sharded-training-state/checks.py": {
+          "bytes": 10995,
+          "sha256": "cebaa3814d14d8272292482e71ce1b2a522b9ac74ef33cdf75733dcbd8ffc107"
+        },
+        "labs/73-sharded-training-state/protocol.py": {
+          "bytes": 6119,
+          "sha256": "bd154ab1573c66b2b4688e11c221d9a1eb4e257340fd36f1ffbe8c974741d9db"
+        },
+        "labs/73-sharded-training-state/config.json": {
+          "bytes": 7925,
+          "sha256": "517995412e2520fe9b370a2216ad9b885bbe7b299ff739c8cc3e61c9c5d63505"
+        },
+        "research/reading/training-systems-sharding-design.md": {
+          "bytes": 11628,
+          "sha256": "156502acc83e61b87af75f8246ee304f81aacc760e45be9d1514597de2ef5963"
+        },
+        "research/reading/training-systems-sharding-design.json": {
+          "bytes": 4290,
+          "sha256": "464f734272f17e2c9ec519762aee550d30c52f3e1909cd2ecdf855c228540ef8"
+        },
+        "research/reading/training-systems-sharding-notes.md": {
+          "bytes": 15470,
+          "sha256": "5b4e00dde8bb69fa62372808217f4244ccf5e166116562adea0dd1ea29fd4b64"
+        }
+      },
+      "ranks": [
+        {
+          "rank": 0,
+          "parameters": {
+            "E": {
+              "indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "p": [
+                -0.7526729138649374,
+                -0.6382564780483526,
+                -0.5200526022068759,
+                -0.3843176585854475
+              ],
+              "m": [
+                0.0078125,
+                0.0546875,
+                0.1015625,
+                0.0546875
+              ],
+              "v": [
+                0.02496337890625,
+                0.04986572265625,
+                0.07525634765625,
+                0.10113525390625
+              ]
+            },
+            "W": {
+              "indices": [
+                6,
+                7
+              ],
+              "p": [
+                0.006382666659688327,
+                0.1291351473998781
+              ],
+              "m": [
+                -0.03125,
+                -0.0234375
+              ],
+              "v": [
+                0.0703125,
+                0.09429931640625
+              ]
+            },
+            "b": {
+              "indices": [
+                10,
+                11
+              ],
+              "p": [
+                0.5015949764836595,
+                0.6153513227336177
+              ],
+              "m": [
+                -0.0078125,
+                0.0546875
+              ],
+              "v": [
+                0.07037353515625,
+                0.09429931640625
+              ]
+            }
+          }
+        },
+        {
+          "rank": 1,
+          "parameters": {
+            "E": {
+              "indices": [
+                4,
+                5
+              ],
+              "p": [
+                -0.2799028029380916,
+                -0.15764779917310753
+              ],
+              "m": [
+                0.1015625,
+                0.1484375
+              ],
+              "v": [
+                0.03375244140625,
+                0.06060791015625
+              ]
+            },
+            "W": {
+              "indices": [
+                8,
+                9
+              ],
+              "p": [
+                0.23353628808261118,
+                0.392299177060249
+              ],
+              "m": [
+                0.046875,
+                -0.0703125
+              ],
+              "v": [
+                0.023681640625,
+                0.04840087890625
+              ]
+            },
+            "b": {
+              "indices": [
+                12
+              ],
+              "p": [
+                0.7716214035631049
+              ],
+              "m": [
+                -0.0625
+              ],
+              "v": [
+                0.0244140625
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "restored": {
+      "step": 3,
+      "ranks": [
+        {
+          "rank": 0,
+          "parameters": {
+            "E": {
+              "name": "E",
+              "ids": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "p": [
+                -0.7526729138649374,
+                -0.6382564780483526,
+                -0.5200526022068759,
+                -0.3843176585854475
+              ],
+              "m": [
+                0.0078125,
+                0.0546875,
+                0.1015625,
+                0.0546875
+              ],
+              "v": [
+                0.02496337890625,
+                0.04986572265625,
+                0.07525634765625,
+                0.10113525390625
+              ]
+            },
+            "W": {
+              "name": "W",
+              "ids": [
+                6,
+                7
+              ],
+              "p": [
+                0.006382666659688327,
+                0.1291351473998781
+              ],
+              "m": [
+                -0.03125,
+                -0.0234375
+              ],
+              "v": [
+                0.0703125,
+                0.09429931640625
+              ]
+            },
+            "b": {
+              "name": "b",
+              "ids": [
+                10,
+                11
+              ],
+              "p": [
+                0.5015949764836595,
+                0.6153513227336177
+              ],
+              "m": [
+                -0.0078125,
+                0.0546875
+              ],
+              "v": [
+                0.07037353515625,
+                0.09429931640625
+              ]
+            }
+          },
+          "aliases": {
+            "token_embedding.weight": {
+              "name": "E",
+              "ids": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "p": [
+                -0.7526729138649374,
+                -0.6382564780483526,
+                -0.5200526022068759,
+                -0.3843176585854475
+              ],
+              "m": [
+                0.0078125,
+                0.0546875,
+                0.1015625,
+                0.0546875
+              ],
+              "v": [
+                0.02496337890625,
+                0.04986572265625,
+                0.07525634765625,
+                0.10113525390625
+              ]
+            },
+            "output_head.weight": {
+              "name": "E",
+              "ids": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "p": [
+                -0.7526729138649374,
+                -0.6382564780483526,
+                -0.5200526022068759,
+                -0.3843176585854475
+              ],
+              "m": [
+                0.0078125,
+                0.0546875,
+                0.1015625,
+                0.0546875
+              ],
+              "v": [
+                0.02496337890625,
+                0.04986572265625,
+                0.07525634765625,
+                0.10113525390625
+              ]
+            },
+            "transform.weight": {
+              "name": "W",
+              "ids": [
+                6,
+                7
+              ],
+              "p": [
+                0.006382666659688327,
+                0.1291351473998781
+              ],
+              "m": [
+                -0.03125,
+                -0.0234375
+              ],
+              "v": [
+                0.0703125,
+                0.09429931640625
+              ]
+            },
+            "output_head.bias": {
+              "name": "b",
+              "ids": [
+                10,
+                11
+              ],
+              "p": [
+                0.5015949764836595,
+                0.6153513227336177
+              ],
+              "m": [
+                -0.0078125,
+                0.0546875
+              ],
+              "v": [
+                0.07037353515625,
+                0.09429931640625
+              ]
+            }
+          },
+          "gradient_buffers": {}
+        },
+        {
+          "rank": 1,
+          "parameters": {
+            "E": {
+              "name": "E",
+              "ids": [
+                4,
+                5,
+                null,
+                null
+              ],
+              "p": [
+                -0.2799028029380916,
+                -0.15764779917310753,
+                0.0,
+                0.0
+              ],
+              "m": [
+                0.1015625,
+                0.1484375
+              ],
+              "v": [
+                0.03375244140625,
+                0.06060791015625
+              ]
+            },
+            "W": {
+              "name": "W",
+              "ids": [
+                8,
+                9
+              ],
+              "p": [
+                0.23353628808261118,
+                0.392299177060249
+              ],
+              "m": [
+                0.046875,
+                -0.0703125
+              ],
+              "v": [
+                0.023681640625,
+                0.04840087890625
+              ]
+            },
+            "b": {
+              "name": "b",
+              "ids": [
+                12,
+                null
+              ],
+              "p": [
+                0.7716214035631049,
+                0.0
+              ],
+              "m": [
+                -0.0625
+              ],
+              "v": [
+                0.0244140625
+              ]
+            }
+          },
+          "aliases": {
+            "token_embedding.weight": {
+              "name": "E",
+              "ids": [
+                4,
+                5,
+                null,
+                null
+              ],
+              "p": [
+                -0.2799028029380916,
+                -0.15764779917310753,
+                0.0,
+                0.0
+              ],
+              "m": [
+                0.1015625,
+                0.1484375
+              ],
+              "v": [
+                0.03375244140625,
+                0.06060791015625
+              ]
+            },
+            "output_head.weight": {
+              "name": "E",
+              "ids": [
+                4,
+                5,
+                null,
+                null
+              ],
+              "p": [
+                -0.2799028029380916,
+                -0.15764779917310753,
+                0.0,
+                0.0
+              ],
+              "m": [
+                0.1015625,
+                0.1484375
+              ],
+              "v": [
+                0.03375244140625,
+                0.06060791015625
+              ]
+            },
+            "transform.weight": {
+              "name": "W",
+              "ids": [
+                8,
+                9
+              ],
+              "p": [
+                0.23353628808261118,
+                0.392299177060249
+              ],
+              "m": [
+                0.046875,
+                -0.0703125
+              ],
+              "v": [
+                0.023681640625,
+                0.04840087890625
+              ]
+            },
+            "output_head.bias": {
+              "name": "b",
+              "ids": [
+                12,
+                null
+              ],
+              "p": [
+                0.7716214035631049,
+                0.0
+              ],
+              "m": [
+                -0.0625
+              ],
+              "v": [
+                0.0244140625
+              ]
+            }
+          },
+          "gradient_buffers": {}
+        }
+      ],
+      "update_rows": [],
+      "rank_gradients": []
+    },
+    "restored_alias_is": [
+      true,
+      true
+    ],
+    "reexported_state": {
+      "schema": "lab73-checkpoint-v1",
+      "world_size": 2,
+      "step": 3,
+      "update": {
+        "algorithm": "Adam_no_weight_decay_no_amsgrad",
+        "new_step": 3,
+        "beta1": [
+          1,
+          2
+        ],
+        "beta2": [
+          3,
+          4
+        ],
+        "learning_rate": [
+          1,
+          16
+        ],
+        "epsilon": [
+          1,
+          1024
+        ]
+      },
+      "parameter_specs": [
+        {
+          "name": "E",
+          "shape": [
+            3,
+            2
+          ],
+          "canonical_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "aliases": [
+            "token_embedding.weight",
+            "output_head.weight"
+          ],
+          "group": "root",
+          "local_padded_shape": [
+            2,
+            2
+          ],
+          "rank_valid_indices": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "name": "W",
+          "shape": [
+            2,
+            2
+          ],
+          "canonical_indices": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "aliases": [
+            "transform.weight"
+          ],
+          "group": "child",
+          "local_padded_shape": [
+            1,
+            2
+          ],
+          "rank_valid_indices": [
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              9
+            ]
+          ]
+        },
+        {
+          "name": "b",
+          "shape": [
+            3
+          ],
+          "canonical_indices": [
+            10,
+            11,
+            12
+          ],
+          "aliases": [
+            "output_head.bias"
+          ],
+          "group": "root",
+          "local_padded_shape": [
+            2
+          ],
+          "rank_valid_indices": [
+            [
+              10,
+              11
+            ],
+            [
+              12
+            ]
+          ]
+        }
+      ],
+      "sources": {
+        "labs/73-sharded-training-state/run_lab.py": {
+          "bytes": 10744,
+          "sha256": "e83626e131a55357a1a2dcd5cc67e042eb6ce282be502f25fbf106b7ba972253"
+        },
+        "labs/73-sharded-training-state/mechanisms.py": {
+          "bytes": 10658,
+          "sha256": "de767618eddb933cffacbbc5bb7a911fe9b68d0d52b34d521014aa835736b73e"
+        },
+        "labs/73-sharded-training-state/reference.py": {
+          "bytes": 2703,
+          "sha256": "49480a60f1b7fdbb5b84c4e24297bcd75d57320d3c0a3536f862beaf40d24add"
+        },
+        "labs/73-sharded-training-state/checks.py": {
+          "bytes": 10995,
+          "sha256": "cebaa3814d14d8272292482e71ce1b2a522b9ac74ef33cdf75733dcbd8ffc107"
+        },
+        "labs/73-sharded-training-state/protocol.py": {
+          "bytes": 6119,
+          "sha256": "bd154ab1573c66b2b4688e11c221d9a1eb4e257340fd36f1ffbe8c974741d9db"
+        },
+        "labs/73-sharded-training-state/config.json": {
+          "bytes": 7925,
+          "sha256": "517995412e2520fe9b370a2216ad9b885bbe7b299ff739c8cc3e61c9c5d63505"
+        },
+        "research/reading/training-systems-sharding-design.md": {
+          "bytes": 11628,
+          "sha256": "156502acc83e61b87af75f8246ee304f81aacc760e45be9d1514597de2ef5963"
+        },
+        "research/reading/training-systems-sharding-design.json": {
+          "bytes": 4290,
+          "sha256": "464f734272f17e2c9ec519762aee550d30c52f3e1909cd2ecdf855c228540ef8"
+        },
+        "research/reading/training-systems-sharding-notes.md": {
+          "bytes": 15470,
+          "sha256": "5b4e00dde8bb69fa62372808217f4244ccf5e166116562adea0dd1ea29fd4b64"
+        }
+      },
+      "ranks": [
+        {
+          "rank": 0,
+          "parameters": {
+            "E": {
+              "indices": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "p": [
+                -0.7526729138649374,
+                -0.6382564780483526,
+                -0.5200526022068759,
+                -0.3843176585854475
+              ],
+              "m": [
+                0.0078125,
+                0.0546875,
+                0.1015625,
+                0.0546875
+              ],
+              "v": [
+                0.02496337890625,
+                0.04986572265625,
+                0.07525634765625,
+                0.10113525390625
+              ]
+            },
+            "W": {
+              "indices": [
+                6,
+                7
+              ],
+              "p": [
+                0.006382666659688327,
+                0.1291351473998781
+              ],
+              "m": [
+                -0.03125,
+                -0.0234375
+              ],
+              "v": [
+                0.0703125,
+                0.09429931640625
+              ]
+            },
+            "b": {
+              "indices": [
+                10,
+                11
+              ],
+              "p": [
+                0.5015949764836595,
+                0.6153513227336177
+              ],
+              "m": [
+                -0.0078125,
+                0.0546875
+              ],
+              "v": [
+                0.07037353515625,
+                0.09429931640625
+              ]
+            }
+          }
+        },
+        {
+          "rank": 1,
+          "parameters": {
+            "E": {
+              "indices": [
+                4,
+                5
+              ],
+              "p": [
+                -0.2799028029380916,
+                -0.15764779917310753
+              ],
+              "m": [
+                0.1015625,
+                0.1484375
+              ],
+              "v": [
+                0.03375244140625,
+                0.06060791015625
+              ]
+            },
+            "W": {
+              "indices": [
+                8,
+                9
+              ],
+              "p": [
+                0.23353628808261118,
+                0.392299177060249
+              ],
+              "m": [
+                0.046875,
+                -0.0703125
+              ],
+              "v": [
+                0.023681640625,
+                0.04840087890625
+              ]
+            },
+            "b": {
+              "indices": [
+                12
+              ],
+              "p": [
+                0.7716214035631049
+              ],
+              "m": [
+                -0.0625
+              ],
+              "v": [
+                0.0244140625
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "roundtrip_equal": true
+  },
+  "stages": [
+    {
+      "name": "check_1",
+      "complete": true
+    },
+    {
+      "name": "construct_two_owners",
+      "complete": true
+    },
+    {
+      "name": "check_2",
+      "complete": true
+    },
+    {
+      "name": "independent_full_reference",
+      "complete": true
+    },
+    {
+      "name": "initialize_payload_ledger",
+      "complete": true
+    },
+    {
+      "name": "root_forward_ag",
+      "complete": true
+    },
+    {
+      "name": "child_forward_ag",
+      "complete": true
+    },
+    {
+      "name": "release_child_forward",
+      "complete": true
+    },
+    {
+      "name": "child_backward_ag",
+      "complete": true
+    },
+    {
+      "name": "read_prescribed_gradient_contributions",
+      "complete": true
+    },
+    {
+      "name": "release_child_backward",
+      "complete": true
+    },
+    {
+      "name": "child_mean_rs",
+      "complete": true
+    },
+    {
+      "name": "release_root_backward",
+      "complete": true
+    },
+    {
+      "name": "root_mean_rs",
+      "complete": true
+    },
+    {
+      "name": "check_3",
+      "complete": true
+    },
+    {
+      "name": "one_owner_update",
+      "complete": true
+    },
+    {
+      "name": "check_4",
+      "complete": true
+    },
+    {
+      "name": "release_gradients",
+      "complete": true
+    },
+    {
+      "name": "check_5",
+      "complete": true
+    },
+    {
+      "name": "check_7",
+      "complete": true
+    },
+    {
+      "name": "check_6",
+      "complete": true
+    },
+    {
+      "name": "check_8",
+      "complete": true
+    }
+  ],
+  "scope": "Prescribed gradients, logical payload simulation; no model, network or memory measurement.",
+  "fixture": {
+    "schema": "training-systems-sharding-design-v1",
+    "status": "design_only_not_executed",
+    "world_size": 2,
+    "arithmetic": "python_float_binary64_no_torch",
+    "canonical_parameters": [
+      {
+        "name": "E",
+        "shape": [
+          3,
+          2
+        ],
+        "canonical_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "aliases": [
+          "token_embedding.weight",
+          "output_head.weight"
+        ],
+        "group": "root",
+        "local_padded_shape": [
+          2,
+          2
+        ],
+        "rank_valid_indices": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "name": "W",
+        "shape": [
+          2,
+          2
+        ],
+        "canonical_indices": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "aliases": [
+          "transform.weight"
+        ],
+        "group": "child",
+        "local_padded_shape": [
+          1,
+          2
+        ],
+        "rank_valid_indices": [
+          [
+            6,
+            7
+          ],
+          [
+            8,
+            9
+          ]
+        ]
+      },
+      {
+        "name": "b",
+        "shape": [
+          3
+        ],
+        "canonical_indices": [
+          10,
+          11,
+          12
+        ],
+        "aliases": [
+          "output_head.bias"
+        ],
+        "group": "root",
+        "local_padded_shape": [
+          2
+        ],
+        "rank_valid_indices": [
+          [
+            10,
+            11
+          ],
+          [
+            12
+          ]
+        ]
+      }
+    ],
+    "initial_state": {
+      "completed_step": 2,
+      "p": {
+        "numerators": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "denominator": 8
+      },
+      "m": {
+        "numerators": [
+          -1,
+          0,
+          1,
+          -1,
+          0,
+          1,
+          -1,
+          0,
+          1,
+          -1,
+          0,
+          1,
+          -1
+        ],
+        "denominator": 16
+      },
+      "v": {
+        "numerators": [
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1
+        ],
+        "denominator": 32
+      }
+    },
+    "prescribed_gradient_contributions": [
+      {
+        "rank": 0,
+        "E_input": {
+          "numerators": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "denominator": 16
+        },
+        "E_output": {
+          "numerators": [
+            -2,
+            -3,
+            -4,
+            -5,
+            -6,
+            -7
+          ],
+          "denominator": 32
+        },
+        "W": {
+          "numerators": [
+            1,
+            -2,
+            3,
+            -4
+          ],
+          "denominator": 16
+        },
+        "b": {
+          "numerators": [
+            1,
+            -1,
+            2
+          ],
+          "denominator": 32
+        }
+      },
+      {
+        "rank": 1,
+        "E_input": {
+          "numerators": [
+            -1,
+            -2,
+            -3,
+            -4,
+            -5,
+            -6
+          ],
+          "denominator": 32
+        },
+        "E_output": {
+          "numerators": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "denominator": 16
+        },
+        "W": {
+          "numerators": [
+            -2,
+            1,
+            -4,
+            3
+          ],
+          "denominator": 32
+        },
+        "b": {
+          "numerators": [
+            -1,
+            2,
+            -3
+          ],
+          "denominator": 16
+        }
+      }
+    ],
+    "gradient_contract": "sum E usage paths on each rank, then mean of the two prescribed rank gradients; no model loss or token-denominator claim",
+    "update": {
+      "algorithm": "Adam_no_weight_decay_no_amsgrad",
+      "new_step": 3,
+      "beta1": [
+        1,
+        2
+      ],
+      "beta2": [
+        3,
+        4
+      ],
+      "learning_rate": [
+        1,
+        16
+      ],
+      "epsilon": [
+        1,
+        1024
+      ]
+    },
+    "schedule": {
+      "root_reshard_after_forward": false,
+      "child_reshard_after_forward": true,
+      "all_gathers": [
+        {
+          "group": "root",
+          "phase": "forward",
+          "output_slots_per_rank": 12
+        },
+        {
+          "group": "child",
+          "phase": "forward",
+          "output_slots_per_rank": 4
+        },
+        {
+          "group": "child",
+          "phase": "backward",
+          "output_slots_per_rank": 4
+        }
+      ],
+      "mean_reduce_scatters": [
+        {
+          "group": "child",
+          "input_slots_per_rank": 4,
+          "output_slots_per_rank": 2
+        },
+        {
+          "group": "root",
+          "input_slots_per_rank": 12,
+          "output_slots_per_rank": 6
+        }
+      ],
+      "release_parameters_before_gradient_rs": true,
+      "rs_outputs_live_until_update": true
+    },
+    "payload_accounting": {
+      "slot_bytes": 8,
+      "local_parameter_padded_slots": [
+        8,
+        8
+      ],
+      "local_moment_valid_slots_each": [
+        8,
+        5
+      ],
+      "ag_output_is_one_buffer_with_coordinate_views": true,
+      "rs_input_and_output_are_distinct_buffers": true,
+      "root_rs_already_retained_child_gradient_slots": 2,
+      "expected_logical_baseline_bytes": [
+        192,
+        144
+      ],
+      "expected_logical_peak_bytes": [
+        352,
+        304
+      ],
+      "values_are_hand_derived_not_measured": true,
+      "excluded": [
+        "fixture",
+        "reference",
+        "logs",
+        "JSON",
+        "Python object overhead",
+        "allocator",
+        "stream buffering",
+        "real FSDP copy in/out temporaries",
+        "activations"
+      ]
+    },
+    "budget": {
+      "fixtures": 1,
+      "logical_all_gathers": 3,
+      "logical_mean_reduce_scatters": 2,
+      "reference_coordinate_updates": 13,
+      "candidate_coordinate_updates": 13,
+      "sqrt_calls": 26,
+      "numerical_value_pairs": 52,
+      "checkpoint_writes": 1,
+      "checkpoint_reads": 1,
+      "check_groups": 8,
+      "model_forwards": 0,
+      "model_backwards": 0,
+      "torch_imports": 0,
+      "processes_started": 0,
+      "real_communications": 0,
+      "timing_runs": 0,
+      "fault_injections": 0
+    },
+    "comparison": {
+      "absolute_tolerance": 1e-12,
+      "relative_tolerance": 1e-12,
+      "finite_required": true,
+      "layout_coverage_alias_padding_step_exact": true
+    },
+    "checkpoint": {
+      "boundary": "after completed step3 and gradient release",
+      "numeric_values": 39,
+      "same_world_size": true,
+      "reconstruct_padding_zero": true,
+      "reconstruct_and_check_alias_identity": true,
+      "additional_update_after_restore": false
+    },
+    "run_contract": {
+      "reject_existing_output_before_computation": true,
+      "append_incomplete_stage_before_work": true,
+      "retain_completed_groups_on_failure": true,
+      "record_attempted_and_completed_costs": true,
+      "no_automatic_retries": true,
+      "readonly_verify_reexecutes_mechanisms": false
+    }
+  },
+  "initial_shards": {
+    "step": 2,
+    "ranks": [
+      {
+        "rank": 0,
+        "parameters": {
+          "E": {
+            "name": "E",
+            "ids": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "p": [
+              -0.75,
+              -0.625,
+              -0.5,
+              -0.375
+            ],
+            "m": [
+              -0.0625,
+              0.0,
+              0.0625,
+              -0.0625
+            ],
+            "v": [
+              0.03125,
+              0.0625,
+              0.09375,
+              0.125
+            ]
+          },
+          "W": {
+            "name": "W",
+            "ids": [
+              6,
+              7
+            ],
+            "p": [
+              0.0,
+              0.125
+            ],
+            "m": [
+              -0.0625,
+              0.0
+            ],
+            "v": [
+              0.09375,
+              0.125
+            ]
+          },
+          "b": {
+            "name": "b",
+            "ids": [
+              10,
+              11
+            ],
+            "p": [
+              0.5,
+              0.625
+            ],
+            "m": [
+              0.0,
+              0.0625
+            ],
+            "v": [
+              0.09375,
+              0.125
+            ]
+          }
+        },
+        "aliases": {
+          "token_embedding.weight": {
+            "name": "E",
+            "ids": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "p": [
+              -0.75,
+              -0.625,
+              -0.5,
+              -0.375
+            ],
+            "m": [
+              -0.0625,
+              0.0,
+              0.0625,
+              -0.0625
+            ],
+            "v": [
+              0.03125,
+              0.0625,
+              0.09375,
+              0.125
+            ]
+          },
+          "output_head.weight": {
+            "name": "E",
+            "ids": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "p": [
+              -0.75,
+              -0.625,
+              -0.5,
+              -0.375
+            ],
+            "m": [
+              -0.0625,
+              0.0,
+              0.0625,
+              -0.0625
+            ],
+            "v": [
+              0.03125,
+              0.0625,
+              0.09375,
+              0.125
+            ]
+          },
+          "transform.weight": {
+            "name": "W",
+            "ids": [
+              6,
+              7
+            ],
+            "p": [
+              0.0,
+              0.125
+            ],
+            "m": [
+              -0.0625,
+              0.0
+            ],
+            "v": [
+              0.09375,
+              0.125
+            ]
+          },
+          "output_head.bias": {
+            "name": "b",
+            "ids": [
+              10,
+              11
+            ],
+            "p": [
+              0.5,
+              0.625
+            ],
+            "m": [
+              0.0,
+              0.0625
+            ],
+            "v": [
+              0.09375,
+              0.125
+            ]
+          }
+        },
+        "gradient_buffers": {}
+      },
+      {
+        "rank": 1,
+        "parameters": {
+          "E": {
+            "name": "E",
+            "ids": [
+              4,
+              5,
+              null,
+              null
+            ],
+            "p": [
+              -0.25,
+              -0.125,
+              0.0,
+              0.0
+            ],
+            "m": [
+              0.0,
+              0.0625
+            ],
+            "v": [
+              0.03125,
+              0.0625
+            ]
+          },
+          "W": {
+            "name": "W",
+            "ids": [
+              8,
+              9
+            ],
+            "p": [
+              0.25,
+              0.375
+            ],
+            "m": [
+              0.0625,
+              -0.0625
+            ],
+            "v": [
+              0.03125,
+              0.0625
+            ]
+          },
+          "b": {
+            "name": "b",
+            "ids": [
+              12,
+              null
+            ],
+            "p": [
+              0.75,
+              0.0
+            ],
+            "m": [
+              -0.0625
+            ],
+            "v": [
+              0.03125
+            ]
+          }
+        },
+        "aliases": {
+          "token_embedding.weight": {
+            "name": "E",
+            "ids": [
+              4,
+              5,
+              null,
+              null
+            ],
+            "p": [
+              -0.25,
+              -0.125,
+              0.0,
+              0.0
+            ],
+            "m": [
+              0.0,
+              0.0625
+            ],
+            "v": [
+              0.03125,
+              0.0625
+            ]
+          },
+          "output_head.weight": {
+            "name": "E",
+            "ids": [
+              4,
+              5,
+              null,
+              null
+            ],
+            "p": [
+              -0.25,
+              -0.125,
+              0.0,
+              0.0
+            ],
+            "m": [
+              0.0,
+              0.0625
+            ],
+            "v": [
+              0.03125,
+              0.0625
+            ]
+          },
+          "transform.weight": {
+            "name": "W",
+            "ids": [
+              8,
+              9
+            ],
+            "p": [
+              0.25,
+              0.375
+            ],
+            "m": [
+              0.0625,
+              -0.0625
+            ],
+            "v": [
+              0.03125,
+              0.0625
+            ]
+          },
+          "output_head.bias": {
+            "name": "b",
+            "ids": [
+              12,
+              null
+            ],
+            "p": [
+              0.75,
+              0.0
+            ],
+            "m": [
+              -0.0625
+            ],
+            "v": [
+              0.03125
+            ]
+          }
+        },
+        "gradient_buffers": {}
+      }
+    ],
+    "update_rows": [],
+    "rank_gradients": []
+  },
+  "finished_utc": "2026-09-20T16:36:38.727455+00:00"
+}
