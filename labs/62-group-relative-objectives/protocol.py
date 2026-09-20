@@ -16,7 +16,10 @@ SOURCE_NAMES=["fixture.json","mechanisms.py","oracle.py","checks.py","protocol.p
 PROVENANCE={"design_freeze":"research/reading/grpo-course-design-freeze-v2.json",
  "fixture_design":"research/reading/grpo-course-design-fixture.json",
  "approval":"research/reading/grpo-course-root-approval.md",
- "run_plan":"research/reading/grpo-course-run-plan.json"}
+ "run_plan":"research/reading/grpo-course-maintenance-run-plan-v2.json"}
+LEGACY_PLAN="research/reading/grpo-course-run-plan.json"
+LEGACY_PLAN_SHA="573096adada13f28145c50c0b0f3a0d9d1549327812ee482594d54704c710f7e"
+LEGACY_ARCHIVED={"protocol.py","run_lab.py"}
 PHASES=["input_identity","ordered_groups","counted_groups","objectives_and_gradients",
         "finite_differences","dynamic_and_length_metadata","storage_contract"]
 SCOPE={"kind":"exact-finite-groups-not-training","parameters":2,"group_size":4,"ordered_groups":81,
@@ -38,6 +41,34 @@ def identity(path):
 
 def identities():
     return [identity(HERE/n) for n in SOURCE_NAMES],{k:identity(ROOT/p) for k,p in PROVENANCE.items()}
+
+def legacy_identities():
+    """Only the fixed first-run inventory; archive locations are never report supplied."""
+    plan_path=ROOT/LEGACY_PLAN
+    if identity(plan_path)["sha256"]!=LEGACY_PLAN_SHA:raise ValueError("Known legacy run-plan bytes")
+    plan=json.loads(plan_path.read_text(encoding="utf-8"))
+    sources=plan["generation_sources"]
+    expected_paths=[(HERE/n).relative_to(ROOT).as_posix() for n in SOURCE_NAMES]
+    if [row["path"] for row in sources]!=expected_paths:raise ValueError("Legacy source inventory")
+    for name,row in zip(SOURCE_NAMES,sources):
+        actual=identity(HERE/"archived-source"/"cpu-formal-v1"/name if name in LEGACY_ARCHIVED else HERE/name)
+        bound={"path":row["path"],"bytes":actual["bytes"],"sha256":actual["sha256"]}
+        if canonical(bound)!=canonical(row):raise ValueError("Known legacy source bytes: "+name)
+    provenance={k:identity(ROOT/(LEGACY_PLAN if k=="run_plan" else p)) for k,p in PROVENANCE.items()}
+    if canonical(provenance["approval"])!=canonical(plan["approval"]):raise ValueError("Known legacy approval identity")
+    return sources,provenance
+
+def accepted_generation(report):
+    current_sources,current_provenance=identities()
+    if canonical(report["generation_sources"])==canonical(current_sources):
+        if canonical(report["provenance"])!=canonical(current_provenance):raise ValueError("Current provenance inventory/identity")
+        plan=json.loads((ROOT/PROVENANCE["run_plan"]).read_text(encoding="utf-8"))
+        if canonical(plan["generation_sources"])!=canonical(current_sources):raise ValueError("Current source plan changed")
+        return "current-source-plan"
+    old_sources,old_provenance=legacy_identities()
+    if canonical(report["generation_sources"])!=canonical(old_sources):raise ValueError("Generation source inventory/identity")
+    if canonical(report["provenance"])!=canonical(old_provenance):raise ValueError("Legacy provenance inventory/identity")
+    return "known-cpu-formal-v1-archived-source"
 
 def fixture():
     if identity(HERE/"fixture.json")["sha256"]!=FIXTURE_SHA:raise ValueError("Fixed fixture bytes")
@@ -76,9 +107,7 @@ def validate_report(report):
     keys={"schema","status","generation_sources","provenance","fixture","scope","results","verification","execution"}
     if type(report)!=dict or set(report)!=keys:raise ValueError("Report schema")
     if report["schema"]!="group-relative-report-v1" or report["status"]!="numeric-complete":raise ValueError("Report version/status")
-    sources,provenance=identities()
-    if canonical(report["generation_sources"])!=canonical(sources):raise ValueError("Generation source inventory/identity")
-    if canonical(report["provenance"])!=canonical(provenance):raise ValueError("Provenance inventory/identity")
+    accepted_generation(report)
     cfg=fixture()
     if canonical(report["fixture"])!=canonical(cfg):raise ValueError("Fixed fixture content")
     if canonical(report["scope"])!=canonical(SCOPE):raise ValueError("Scope/budget contract")
@@ -140,11 +169,18 @@ def audit_snapshots(report,storage,output):
             checks.close(state["counters"],report["execution"]["counters"])
             checks.close(state["results"],report["results"])
 
-def storage_contract(report,output):
-    records=[]
+def storage_contract(report,output,state):
+    records=state["storage_checks"]
+    progress=state["available_partial"]
+    rejections=progress["variants"]
+    state["current_unit"]=checks.LABELS[25]
+    progress["checks_started"]+=1
     saved=json.loads((output/"report.json").read_text(encoding="utf-8"))
     validate_report(saved)
     records.append({"name":checks.LABELS[25],"status":"passed"})
+    progress["checks_completed"]+=1
+    state["current_unit"]=checks.LABELS[26]
+    progress["checks_started"]+=1
     mutants=[
      ("old-probability",lambda r:r["fixture"]["model"]["old_probabilities"].__setitem__(0,"1/3")),
      ("epsilon",lambda r:r["fixture"]["statistics"].__setitem__("epsilon","1/1000")),
@@ -152,14 +188,19 @@ def storage_contract(report,output):
      ("dynamic-budget",lambda r:r["results"]["metadata"]["flow"]["budget"]["generated"].__setitem__("response_tokens",77)),
      ("gradient",lambda r:r["results"]["evaluations"][0]["gradient"].__setitem__(0,123.0)),
      ("source-inventory",lambda r:r["generation_sources"][0].__setitem__("path","other/fixture.json"))]
-    rejections=[]
     for name,mutate in mutants:
+        state["current_unit"]={"check":checks.LABELS[26],"variant":name}
+        progress["variants_started"]+=1
         changed=copy.deepcopy(saved);mutate(changed)
         try:validate_report(changed)
         except (ValueError,AssertionError,KeyError,TypeError) as error:
             rejections.append({"name":name,"rejected":True,"exception":type(error).__name__})
+            progress["variants_completed"]+=1
         else:raise AssertionError("Accepted tampered report "+name)
     records.append({"name":checks.LABELS[26],"status":"passed","variants":rejections})
+    progress["checks_completed"]+=1
+    state["current_unit"]=checks.LABELS[27]
+    progress["checks_started"]+=1
     if identity(output/"report.json")!=identity((output/"report.json").relative_to(ROOT)):raise AssertionError("Relative/absolute identity")
     before=identity(output/"report.json")
     try:output_directory(output)
@@ -167,4 +208,5 @@ def storage_contract(report,output):
     else:raise AssertionError("Existing output accepted")
     if identity(output/"report.json")!=before:raise AssertionError("Overwrite changed original")
     records.append({"name":checks.LABELS[27],"status":"passed"})
+    progress["checks_completed"]+=1
     return records

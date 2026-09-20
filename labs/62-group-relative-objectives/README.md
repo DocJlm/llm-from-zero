@@ -2,7 +2,7 @@
 
 这个实验枚举同题四份回答的所有81个有序组，用独立的15种计数组核对结果。两参数控制A/B/C分支，后续确定性输出到EOS。它检查数学目标与统计分母，不训练语言模型。
 
-Python 3.12，只有标准库。仓库根目录运行：
+Python 3.12，只有标准库。仓库根目录运行；不要启用 `-O`、`-OO` 或非零 `PYTHONOPTIMIZE`，两个入口会在导入数值模块和创建输出目录前明确拒绝这些模式：
 
 ```bash
 python labs/62-group-relative-objectives/run_lab.py --output-dir labs/62-group-relative-objectives/outputs/my-run
@@ -47,7 +47,10 @@ report.json保存25项数值完成状态；storage-checks.json绑定原报告、
 
 保存核验在新进程会重算同样4个差分坐标。它是重建已有机制的审计，不是新配方或新训练。原报告不回写；生成源码若变更，须保留受审的原版本，不能自动接受未知映射。
 
+当前入口已修复优化模式保护和存储阶段部分记录的即时保留。`cpu-formal-v1` 的原 protocol/run/verify 字节保存在 `archived-source/cpu-formal-v1/`；旧报告通过固定旧 run-plan、完整六来源/四 provenance 及准确归档字节核验。当前 driver 对应新的维护 run-plan，不能用旧计划静默接受新源码。两套身份都使用同一 CLI，未另设长期并存的旧入口。
+
+原正常数值运行不变。维护检查只重建旧结果一次，并做两个优化模式拒绝、一个存储单元受控后续失败；后者实际保留了正例、前两拒绝变体、当前第三变体与已开始/完成计数，没有重跑整段数值生成。当前 driver 的全新生成流程未在这次维护中重新执行。旧 numerical-freeze 的三个 live 源路径改版后，应使用 `research/reading/grpo-course-maintenance-check.json` 的精确归档映射核其历史字节，不能声称旧原地冻结检查仍适用。
+
 ## 不包含的实验
 
 没有检验真实长回答增长、熵坍塌、准确率、泛化、遗忘或硬件性能；没有导入Oat/verl，也不下载权重、数据或调用API。0更新不能产生收敛曲线。研究设计与真实阅读范围见 research/reading/grpo-course-*。
-

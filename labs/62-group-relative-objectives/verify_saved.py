@@ -1,4 +1,7 @@
 """One saved-audit CLI; current verification tool identity is separate from generation."""
+if not __debug__:
+    raise RuntimeError("Lab62 requires normal Python; -O/-OO/PYTHONOPTIMIZE disable required checks.")
+
 import argparse
 import json
 from pathlib import Path
@@ -31,6 +34,7 @@ def main():
     protocol.audit_snapshots(report,storage,output)
     print(json.dumps({"status":"verified","report":protocol.identity(path),"checks":28,
         "verification_tool":protocol.identity(Path(__file__).resolve()),
+        "generation_identity_mode":protocol.accepted_generation(report),
         "generation_sources":report["generation_sources"],"audit_counters_this_process":protocol.AUDIT.copy(),
         "mode":"stdlib-reconstruction-four-fixed-FD-coordinates-no-training",
         "autograd_calls":0,"optimizer_steps":0,"max_fd_error":verified["max_finite_difference_error"]},ensure_ascii=False))

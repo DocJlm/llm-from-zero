@@ -1,4 +1,7 @@
 """One approved run: exact finite groups, four FD coordinates, no training."""
+if not __debug__:
+    raise RuntimeError("Lab62 requires normal Python; -O/-OO/PYTHONOPTIMIZE disable required checks.")
+
 import argparse
 from datetime import datetime,timezone
 import json
@@ -53,7 +56,10 @@ def main():
                 "stage_snapshots":snapshots.copy()}}
         protocol.write_new(output/"report.json",report)
         state["current_stage"]="storage_contract"
-        state["storage_checks"]=protocol.storage_contract(report,output)
+        state["storage_checks"]=[]
+        state["available_partial"]={"kind":"storage-contract","variants":[],
+            "checks_started":0,"checks_completed":0,"variants_started":0,"variants_completed":0}
+        protocol.storage_contract(report,output,state)
         storage_stage=protocol.finish_stage(output,state,"storage_contract")
         storage={"schema":"group-relative-storage-v1","status":"passed","checks":state["storage_checks"],
             "check_count":3,"named_check_total":28,"report":protocol.identity(output/"report.json"),
@@ -73,4 +79,3 @@ def main():
         raise
 
 if __name__=="__main__":main()
-
