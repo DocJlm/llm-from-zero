@@ -1,0 +1,449 @@
+{
+  "kind": "original scalar mechanism/source probes, not model performance reproduction",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "source_sha256": "8254578774972384be6acca82fd51f65cca165f14d150f208e6456a21ada6014",
+  "script_sha256": "fcc568711e2f569f7c982eb7790efae8024bb3cc59ddd794ae1a612a1528e902",
+  "selected_functions": [
+    "disjoint_merge",
+    "resolve_sign",
+    "resolve_zero_signs",
+    "topk_values_mask"
+  ],
+  "checks": [
+    "mass_not_vote_source_equals_fraction",
+    "different_coordinate_denominators_source_equals_fraction",
+    "tie_with_positive_elsewhere_source_equals_fraction",
+    "tie_with_negative_elsewhere_source_equals_fraction",
+    "tie_global_still_zero_source_equals_fraction",
+    "tie_single_coordinate_source_equals_fraction",
+    "all_zero_source_equals_fraction",
+    "mass_majority_negative_but_sum_positive",
+    "denominators_are_2_1_2",
+    "global_tie_goes_negative_in_fixed_source",
+    "other_coordinate_changes_zero_sum_choice",
+    "threshold_0_source_equals_sorted_oracle",
+    "threshold_1_source_equals_sorted_oracle",
+    "threshold_2_source_equals_sorted_oracle",
+    "threshold_3_source_equals_sorted_oracle",
+    "threshold_4_source_equals_sorted_oracle",
+    "keep50_retains_three_of_four",
+    "keep0_still_retains_largest",
+    "mask_density_is_not_nonzero_density",
+    "K1.0_zero_rank_is_rejected_by_torch",
+    "K100.0_zero_rank_is_rejected_by_torch",
+    "one_dimensional_reduction_error_observed",
+    "shared_coordinate_permutation_commutes",
+    "task_order_permutation_commutes",
+    "plain_average_is_different",
+    "scale_delta_only_hand_value",
+    "scaling_whole_checkpoint_is_different",
+    "hidden_permutation_same_function_but_naive_merge_changes_it"
+  ],
+  "count": 28,
+  "cases": {
+    "mass_not_vote": {
+      "input": [
+        [
+          4
+        ],
+        [
+          -1
+        ],
+        [
+          -1
+        ]
+      ],
+      "initial_signs": [
+        1
+      ],
+      "resolved_signs": [
+        1
+      ],
+      "nonzero_aligned_counts": [
+        1
+      ],
+      "merged_delta_exact": [
+        "4"
+      ],
+      "source_result": [
+        4.0
+      ]
+    },
+    "different_coordinate_denominators": {
+      "input": [
+        [
+          4,
+          0,
+          -2
+        ],
+        [
+          2,
+          3,
+          -4
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "initial_signs": [
+        1,
+        1,
+        -1
+      ],
+      "resolved_signs": [
+        1,
+        1,
+        -1
+      ],
+      "nonzero_aligned_counts": [
+        2,
+        1,
+        2
+      ],
+      "merged_delta_exact": [
+        "3",
+        "3",
+        "-3"
+      ],
+      "source_result": [
+        3.0,
+        3.0,
+        -3.0
+      ]
+    },
+    "tie_with_positive_elsewhere": {
+      "input": [
+        [
+          2,
+          3
+        ],
+        [
+          -2,
+          1
+        ]
+      ],
+      "initial_signs": [
+        0,
+        1
+      ],
+      "resolved_signs": [
+        1,
+        1
+      ],
+      "nonzero_aligned_counts": [
+        1,
+        2
+      ],
+      "merged_delta_exact": [
+        "2",
+        "2"
+      ],
+      "source_result": [
+        2.0,
+        2.0
+      ]
+    },
+    "tie_with_negative_elsewhere": {
+      "input": [
+        [
+          2,
+          -3
+        ],
+        [
+          -2,
+          -1
+        ]
+      ],
+      "initial_signs": [
+        0,
+        -1
+      ],
+      "resolved_signs": [
+        -1,
+        -1
+      ],
+      "nonzero_aligned_counts": [
+        1,
+        2
+      ],
+      "merged_delta_exact": [
+        "-2",
+        "-2"
+      ],
+      "source_result": [
+        -2.0,
+        -2.0
+      ]
+    },
+    "tie_global_still_zero": {
+      "input": [
+        [
+          2,
+          1,
+          -1
+        ],
+        [
+          -2,
+          1,
+          -1
+        ]
+      ],
+      "initial_signs": [
+        0,
+        1,
+        -1
+      ],
+      "resolved_signs": [
+        0,
+        1,
+        -1
+      ],
+      "nonzero_aligned_counts": [
+        1,
+        2,
+        2
+      ],
+      "merged_delta_exact": [
+        "-2",
+        "1",
+        "-1"
+      ],
+      "source_result": [
+        -2.0,
+        1.0,
+        -1.0
+      ]
+    },
+    "tie_single_coordinate": {
+      "input": [
+        [
+          2
+        ],
+        [
+          -2
+        ]
+      ],
+      "initial_signs": [
+        0
+      ],
+      "resolved_signs": [
+        0
+      ],
+      "nonzero_aligned_counts": [
+        1
+      ],
+      "merged_delta_exact": [
+        "-2"
+      ],
+      "source_result": [
+        -2.0
+      ]
+    },
+    "all_zero": {
+      "input": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "initial_signs": [
+        0,
+        0
+      ],
+      "resolved_signs": [
+        0,
+        0
+      ],
+      "nonzero_aligned_counts": [
+        0,
+        0
+      ],
+      "merged_delta_exact": [
+        "0",
+        "0"
+      ],
+      "source_result": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "trim_cases": [
+    {
+      "input": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "K": "0.5",
+      "kth_rank": 2,
+      "actual": [
+        [
+          0.0,
+          2.0,
+          3.0,
+          4.0
+        ]
+      ],
+      "mask_density": [
+        0.75
+      ],
+      "nonzero_count": 3,
+      "exact_count_alternative": [
+        "0",
+        "0",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "input": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "K": "50",
+      "kth_rank": 2,
+      "actual": [
+        [
+          0.0,
+          2.0,
+          3.0,
+          4.0
+        ]
+      ],
+      "mask_density": [
+        0.75
+      ],
+      "nonzero_count": 3,
+      "exact_count_alternative": [
+        "0",
+        "0",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "input": [
+        1,
+        -2,
+        2,
+        -2
+      ],
+      "K": "0.5",
+      "kth_rank": 2,
+      "actual": [
+        [
+          0.0,
+          -2.0,
+          2.0,
+          -2.0
+        ]
+      ],
+      "mask_density": [
+        0.75
+      ],
+      "nonzero_count": 3,
+      "exact_count_alternative": [
+        "0",
+        "-2",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "input": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "K": "0",
+      "kth_rank": 4,
+      "actual": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          4.0
+        ]
+      ],
+      "mask_density": [
+        0.25
+      ],
+      "nonzero_count": 1,
+      "exact_count_alternative": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "input": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "K": "0.5",
+      "kth_rank": 2,
+      "actual": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "mask_density": [
+        1.0
+      ],
+      "nonzero_count": 0,
+      "exact_count_alternative": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "expected_source_failures": {
+    "1.0": "kthvalue(): selected number k out of range for dimension 1",
+    "100.0": "kthvalue(): selected number k out of range for dimension 1",
+    "one_dimensional": "Dimension out of range (expected to be in range of [-1, 0], but got 1)"
+  },
+  "lambda_example": {
+    "theta0": [
+      "10",
+      "-2",
+      "7"
+    ],
+    "lambda": "1/2",
+    "result": [
+      "23/2",
+      "-1/2",
+      "11/2"
+    ]
+  },
+  "printed_table_recalculations": {
+    "table1_69.7_minus_73.2": "-7/2",
+    "table7_67.7_minus_66.4": "13/10",
+    "table9_TA_no_validation_seven_printed_cells_mean": 73.94285714285714,
+    "table14_TA_six_printed_cells_mean": 33.28333333333333,
+    "caveat": "Printed-cell arithmetic does not reconstruct hidden unrounded scores or author selection."
+  }
+}
