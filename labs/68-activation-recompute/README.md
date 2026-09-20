@@ -1,6 +1,6 @@
 # Lab68：把一段中间结果留到反向时重算
 
-状态：**代码已写，尚未执行。** 当前没有数值对照、保存槽统计或通过数量。作者只做静态阅读、AST与配置身份检查；root接收静态审查后负责首次固定执行。设计为`research/reading/training-systems-recompute-design.md`。
+状态：**首次固定对照已完成，8类检查通过。** 参考结果保存在 `results/reference-v1/`；总共两次更新、16次有效目标呈现，没有重试或额外验证前向。设计为`research/reading/training-systems-recompute-design.md`，执行与只读审查范围见`research/reading/training-systems-recompute-root-results.md`。
 
 这个实验继续使用Lab28的1936参数小解码器和两条已见教学符号序列，只检查一次更新的机制，不是新盲测，也不评价语言能力。旧Lab32已经做过梯度累积；这里不再增加累积路径。
 
@@ -61,12 +61,12 @@ early_stop可能在所需Tensor已重建后提前结束，因此额外进入不�
 
 无Dropout的结果不能验证随机mask重放；`preserve_rng_state=True`也不回滚任意Python对象、NumPy或模块buffer。课程用固定mask的符号导数解释该边界，不另跑随机种子或第三条路径。
 
-## 将来首次运行的入口
+## 运行这份对照
 
-要求Python **3.12**、PyTorch **2.8.0+cpu**，沿用已有环境，不安装新依赖。以下命令尚未执行：
+要求Python **3.12**、PyTorch **2.8.0+cpu**。参考结果采用固定配置；你可以把自己的复现写进另一个全新目录：
 
 ```bash
-python -B -X utf8 labs/68-activation-recompute/run_lab.py --output labs/68-activation-recompute/results/reference-v1
+python -B -X utf8 labs/68-activation-recompute/run_lab.py --output labs/68-activation-recompute/results/reproduction-v1
 ```
 
 输出目录必须不存在。CLI没有改变seed、模型、精度、两路更新数或GPU的参数。原decoder、封版设计与固定config启动前核SHA，源码身份保存前后核对。环境/CPU标识只保存在维护结果中。
@@ -81,4 +81,20 @@ python -B -X utf8 labs/68-activation-recompute/run_lab.py --output labs/68-activ
 
 若数值更新完成而保存失败，完成数仍照录；已经保存的文件保留。进程强杀、断电或磁盘不可写时不保证完整保存。
 
-最终最多8类检查使用已有证据：身份/输入/初态、有限调用、输出/loss、全部参数梯度、一步参数/optimizer、RNG/buffer、同点外层槽/别名、保存身份/可读性。当前这些运行检查均未执行，不预填通过或内存节省结果。
+最终8类检查使用已有证据：身份/输入/初态、有限调用、输出/loss、全部参数梯度、一步参数/optimizer、RNG/buffer、同点外层槽/别名、保存身份/可读性。首次固定执行全部通过；它们不覆盖本页已说明的随机算子、多设备和真实峰值边界。
+
+## 参考结果怎样读
+
+| F时点的外层观察 | 普通路径 | checkpoint路径 |
+| --- | ---: | ---: |
+| 历史pack槽 | 63 | 15 |
+| 此时仍可达的packed槽 | 63 | 15 |
+| 槽逻辑载荷合计/byte | 34,568 | 3,304 |
+| 非空storage组数 | 60 | 13 |
+| 同时点去重storage容量/byte | 33,096 | 2,856 |
+
+checkpoint的槽号2是一个容量为0的管理槽，仍属于15个槽之一。这里两组集合容量的差额30,240 byte，不是释放的总内存，更不是峰值节省：外层hooks看不到全部内部保存，部分storage还由参数或边界张量持有。
+
+已保存的数值比较显示，两路原输出/loss（2个Tensor）、29个参数梯度、一步后模型/optimizer/buffer（118个Tensor）逐位相同，最大绝对差为0。两路均实际更新参数，Adam状态的step均为1；没有测更新后的新loss，所以不据此判断语言能力是否改善。
+
+普通路径只在原前向进入region；checkpoint路径在反向再进入一次，Block 0完整返回，Block 1进入后没有正常返回标记，region尾部也没有。这是本次early-stop轨迹，不能写成“额外完整执行了两层的所有运算”。完整事件、槽元信息、比较结论及文件SHA均保留在report.json中。

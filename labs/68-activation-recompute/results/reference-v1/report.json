@@ -1,0 +1,7335 @@
+{
+  "schema": "lab68-report-v1",
+  "status": "complete",
+  "complete": true,
+  "new_output_directory": true,
+  "started_utc": "2026-09-20T13:37:07.359995+00:00",
+  "current": {
+    "stage": "complete",
+    "arm": "checkpoint",
+    "math_phase": "no_model_calls"
+  },
+  "config": {
+    "schema": "lab68-config-v1",
+    "python": "3.12",
+    "torch": "2.8.0+cpu",
+    "device": "cpu",
+    "dtype": "float64",
+    "initial_default_dtype": "float32",
+    "seed": 20261206,
+    "threads": 1,
+    "deterministic_algorithms": true,
+    "model": {
+      "vocab_size": 7,
+      "context": 8,
+      "width": 8,
+      "heads": 2,
+      "hidden": 32,
+      "layers": 2,
+      "eps": 1e-05,
+      "tie_weights": false
+    },
+    "optimizer": {
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0,
+      "foreach": false,
+      "fused": false,
+      "amsgrad": false,
+      "capturable": false
+    },
+    "sequences": [
+      [
+        0,
+        1,
+        3,
+        4,
+        6
+      ],
+      [
+        0,
+        2,
+        3,
+        4,
+        6
+      ]
+    ],
+    "arms": [
+      "ordinary",
+      "checkpoint"
+    ],
+    "checkpoint": {
+      "use_reentrant": false,
+      "preserve_rng_state": true,
+      "determinism_check": "default",
+      "debug": false,
+      "early_stop_context": true,
+      "context_fn": "default noop contexts",
+      "region": "both original Transformer blocks"
+    },
+    "comparison": {
+      "rtol": 1e-10,
+      "atol": 1e-12
+    },
+    "budget": {
+      "original_forwards": 2,
+      "losses": 2,
+      "backwards": 2,
+      "optimizer_steps": 2,
+      "valid_targets": 16,
+      "maximum_total_region_entries": 3,
+      "maximum_total_block_entries": 6,
+      "finite_difference_coordinates": 0,
+      "validation_forwards": 0
+    },
+    "measurement": "outer saved slots and one forward-end reachable packed storage set per arm; no timing or memory peak"
+  },
+  "sources": [
+    {
+      "path": "labs/68-activation-recompute/config.json",
+      "bytes": 1249,
+      "sha256": "748b33b2fc312a6023c1f227478cfb8e1ef8bc5e3abd97ae005f402946822447"
+    },
+    {
+      "path": "labs/68-activation-recompute/mechanism.py",
+      "bytes": 8747,
+      "sha256": "f2e2b3025a2ba69a83d43bdb0359ca4afa7e38f9ece2cd7d6b65b0b480a8387a"
+    },
+    {
+      "path": "labs/68-activation-recompute/run_lab.py",
+      "bytes": 20971,
+      "sha256": "9e6327a6729c0a32567497c7f1c9588ea10ad49a7f0840e06e00080cfdf5ac80"
+    },
+    {
+      "path": "labs/28-transformer-block/decoder.py",
+      "bytes": 12945,
+      "sha256": "446c6f866c3ca20fd4d690a1d5c24c73248e7bb90e9beac49ddb19dc589510b1"
+    },
+    {
+      "path": "research/reading/training-systems-recompute-design.md",
+      "bytes": 18337,
+      "sha256": "ddc3fecd4fa09b46027e860b35938402f71d63db6fab0a65d97e8f5c46262b1a"
+    }
+  ],
+  "arms": {
+    "ordinary": {
+      "counts": {
+        "original_forward": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "loss": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "backward": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "optimizer": {
+          "attempted": 1,
+          "completed": 1
+        }
+      },
+      "valid_targets": 8,
+      "region_events": [
+        {
+          "event": "region_enter",
+          "phase": "original_forward"
+        },
+        {
+          "event": "block_enter",
+          "block": 0,
+          "phase": "original_forward"
+        },
+        {
+          "event": "block_return",
+          "block": 0,
+          "phase": "original_forward"
+        },
+        {
+          "event": "block_enter",
+          "block": 1,
+          "phase": "original_forward"
+        },
+        {
+          "event": "block_return",
+          "block": 1,
+          "phase": "original_forward"
+        },
+        {
+          "event": "region_return",
+          "phase": "original_forward"
+        }
+      ],
+      "observation": {
+        "pack_history": [
+          {
+            "slot": 0,
+            "stage": "embedding",
+            "shape": [
+              2,
+              4
+            ],
+            "dtype": "torch.int64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616512,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 1,
+            "stage": "embedding",
+            "shape": [
+              4
+            ],
+            "dtype": "torch.int64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 4,
+            "element_size": 8,
+            "logical_bytes": 32,
+            "storage_data_ptr": 5639124488000,
+            "storage_nbytes": 32
+          },
+          {
+            "slot": 2,
+            "stage": "blocks",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615680,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 3,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124948480,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 4,
+            "stage": "blocks",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615616,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 5,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124618816,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 6,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124618752,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 7,
+            "stage": "blocks",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124948992,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 8,
+            "stage": "blocks",
+            "shape": [
+              8,
+              24
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 192,
+            "element_size": 8,
+            "logical_bytes": 1536,
+            "storage_data_ptr": 5639125008384,
+            "storage_nbytes": 1536
+          },
+          {
+            "slot": 9,
+            "stage": "blocks",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124950016,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 10,
+            "stage": "blocks",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124949504,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 11,
+            "stage": "blocks",
+            "shape": [
+              4,
+              4
+            ],
+            "dtype": "torch.bool",
+            "device": "cpu",
+            "stride": [
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 16,
+            "element_size": 1,
+            "logical_bytes": 16,
+            "storage_data_ptr": 5639125205760,
+            "storage_nbytes": 16
+          },
+          {
+            "slot": 12,
+            "stage": "blocks",
+            "shape": [
+              2,
+              2,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124947968,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 13,
+            "stage": "blocks",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124951040,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 14,
+            "stage": "blocks",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124947968,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 15,
+            "stage": "blocks",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124952064,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 16,
+            "stage": "blocks",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124943872,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 17,
+            "stage": "blocks",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615872,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 18,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124953088,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 19,
+            "stage": "blocks",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615808,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 20,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615488,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 21,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615360,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 22,
+            "stage": "blocks",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124953600,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 23,
+            "stage": "blocks",
+            "shape": [
+              8,
+              32
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125139456,
+            "storage_nbytes": 2048
+          },
+          {
+            "slot": 24,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              32
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              128,
+              32,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125164032,
+            "storage_nbytes": 2048
+          },
+          {
+            "slot": 25,
+            "stage": "blocks",
+            "shape": [
+              8,
+              32
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125166080,
+            "storage_nbytes": 2048
+          },
+          {
+            "slot": 26,
+            "stage": "blocks",
+            "shape": [
+              32,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              32
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125141504,
+            "storage_nbytes": 2048
+          },
+          {
+            "slot": 27,
+            "stage": "blocks",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616064,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 28,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124954624,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 29,
+            "stage": "blocks",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616000,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 30,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124618688,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 31,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124618944,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 32,
+            "stage": "blocks",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124955136,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 33,
+            "stage": "blocks",
+            "shape": [
+              8,
+              24
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 192,
+            "element_size": 8,
+            "logical_bytes": 1536,
+            "storage_data_ptr": 5639125009920,
+            "storage_nbytes": 1536
+          },
+          {
+            "slot": 34,
+            "stage": "blocks",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124952576,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 35,
+            "stage": "blocks",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124954112,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 36,
+            "stage": "blocks",
+            "shape": [
+              4,
+              4
+            ],
+            "dtype": "torch.bool",
+            "device": "cpu",
+            "stride": [
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 16,
+            "element_size": 1,
+            "logical_bytes": 16,
+            "storage_data_ptr": 5639125205440,
+            "storage_nbytes": 16
+          },
+          {
+            "slot": 37,
+            "stage": "blocks",
+            "shape": [
+              2,
+              2,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124951552,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 38,
+            "stage": "blocks",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124955648,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 39,
+            "stage": "blocks",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124951552,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 40,
+            "stage": "blocks",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124956672,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 41,
+            "stage": "blocks",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124944384,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 42,
+            "stage": "blocks",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616256,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 43,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124957696,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 44,
+            "stage": "blocks",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616192,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 45,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124618880,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 46,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124619008,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 47,
+            "stage": "blocks",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124958208,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 48,
+            "stage": "blocks",
+            "shape": [
+              8,
+              32
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125143552,
+            "storage_nbytes": 2048
+          },
+          {
+            "slot": 49,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              32
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              128,
+              32,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125168128,
+            "storage_nbytes": 2048
+          },
+          {
+            "slot": 50,
+            "stage": "blocks",
+            "shape": [
+              8,
+              32
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125170176,
+            "storage_nbytes": 2048
+          },
+          {
+            "slot": 51,
+            "stage": "blocks",
+            "shape": [
+              32,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              32
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125145600,
+            "storage_nbytes": 2048
+          },
+          {
+            "slot": 52,
+            "stage": "final_norm_and_head",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616448,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 53,
+            "stage": "final_norm_and_head",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124959232,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 54,
+            "stage": "final_norm_and_head",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616384,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 55,
+            "stage": "final_norm_and_head",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124619072,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 56,
+            "stage": "final_norm_and_head",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124619200,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 57,
+            "stage": "final_norm_and_head",
+            "shape": [
+              8,
+              7
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 56,
+            "element_size": 8,
+            "logical_bytes": 448,
+            "storage_data_ptr": 5639124878464,
+            "storage_nbytes": 448
+          },
+          {
+            "slot": 58,
+            "stage": "final_norm_and_head",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124958720,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 59,
+            "stage": "loss",
+            "shape": [
+              8,
+              7
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              7,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 56,
+            "element_size": 8,
+            "logical_bytes": 448,
+            "storage_data_ptr": 5639124881152,
+            "storage_nbytes": 448
+          },
+          {
+            "slot": 60,
+            "stage": "loss",
+            "shape": [
+              8,
+              7
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              7,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 56,
+            "element_size": 8,
+            "logical_bytes": 448,
+            "storage_data_ptr": 5639124881152,
+            "storage_nbytes": 448
+          },
+          {
+            "slot": 61,
+            "stage": "loss",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.int64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616576,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 62,
+            "stage": "loss",
+            "shape": [],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [],
+            "storage_offset": 0,
+            "numel": 1,
+            "element_size": 8,
+            "logical_bytes": 8,
+            "storage_data_ptr": 5639125206720,
+            "storage_nbytes": 8
+          }
+        ],
+        "unpack_history": [
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              7
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              7,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 56,
+            "element_size": 8,
+            "logical_bytes": 448,
+            "storage_data_ptr": 5639124881152,
+            "storage_nbytes": 448
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.int64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616576,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [],
+            "storage_offset": 0,
+            "numel": 1,
+            "element_size": 8,
+            "logical_bytes": 8,
+            "storage_data_ptr": 5639125206720,
+            "storage_nbytes": 8
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              7
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              7,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 56,
+            "element_size": 8,
+            "logical_bytes": 448,
+            "storage_data_ptr": 5639124881152,
+            "storage_nbytes": 448
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              7
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 56,
+            "element_size": 8,
+            "logical_bytes": 448,
+            "storage_data_ptr": 5639124878464,
+            "storage_nbytes": 448
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124958720,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616448,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124959232,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616384,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124619072,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124619200,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              32
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125170176,
+            "storage_nbytes": 2048
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              32,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              32
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125145600,
+            "storage_nbytes": 2048
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              32
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              128,
+              32,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125168128,
+            "storage_nbytes": 2048
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124958208,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              32
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125143552,
+            "storage_nbytes": 2048
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616256,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124957696,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616192,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124618880,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124619008,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124956672,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124944384,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124955648,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124951552,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              2,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124951552,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              4,
+              4
+            ],
+            "dtype": "torch.bool",
+            "device": "cpu",
+            "stride": [
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 16,
+            "element_size": 1,
+            "logical_bytes": 16,
+            "storage_data_ptr": 5639125205440,
+            "storage_nbytes": 16
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124952576,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124954112,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124955136,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              24
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 192,
+            "element_size": 8,
+            "logical_bytes": 1536,
+            "storage_data_ptr": 5639125009920,
+            "storage_nbytes": 1536
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616064,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124954624,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616000,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124618688,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124618944,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              32
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125166080,
+            "storage_nbytes": 2048
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              32,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              32
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125141504,
+            "storage_nbytes": 2048
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              32
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              128,
+              32,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125164032,
+            "storage_nbytes": 2048
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124953600,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              32
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 256,
+            "element_size": 8,
+            "logical_bytes": 2048,
+            "storage_data_ptr": 5639125139456,
+            "storage_nbytes": 2048
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615872,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124953088,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615808,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615488,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615360,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124952064,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124943872,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124951040,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124947968,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              2,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124947968,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              4,
+              4
+            ],
+            "dtype": "torch.bool",
+            "device": "cpu",
+            "stride": [
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 16,
+            "element_size": 1,
+            "logical_bytes": 16,
+            "storage_data_ptr": 5639125205760,
+            "storage_nbytes": 16
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124950016,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              4,
+              4,
+              4
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              16,
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124949504,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124948992,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              24
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 192,
+            "element_size": 8,
+            "logical_bytes": 1536,
+            "storage_data_ptr": 5639125008384,
+            "storage_nbytes": 1536
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615680,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124948480,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615616,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124618816,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124618752,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              4
+            ],
+            "dtype": "torch.int64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 4,
+            "element_size": 8,
+            "logical_bytes": 32,
+            "storage_data_ptr": 5639124488000,
+            "storage_nbytes": 32
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4
+            ],
+            "dtype": "torch.int64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124616512,
+            "storage_nbytes": 64
+          }
+        ],
+        "at_F": {
+          "status": "complete",
+          "reachable_slots": [
+            {
+              "slot": 0,
+              "shape": [
+                2,
+                4
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616512,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 1,
+              "shape": [
+                4
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 4,
+              "element_size": 8,
+              "logical_bytes": 32,
+              "storage_data_ptr": 5639124488000,
+              "storage_nbytes": 32
+            },
+            {
+              "slot": 2,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615680,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 3,
+              "shape": [
+                2,
+                4,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124948480,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 4,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615616,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 5,
+              "shape": [
+                2,
+                4,
+                1
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124618816,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 6,
+              "shape": [
+                2,
+                4,
+                1
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124618752,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 7,
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124948992,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 8,
+              "shape": [
+                8,
+                24
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1,
+                8
+              ],
+              "storage_offset": 0,
+              "numel": 192,
+              "element_size": 8,
+              "logical_bytes": 1536,
+              "storage_data_ptr": 5639125008384,
+              "storage_nbytes": 1536
+            },
+            {
+              "slot": 9,
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                16,
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124950016,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 10,
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                16,
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124949504,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 11,
+              "shape": [
+                4,
+                4
+              ],
+              "dtype": "torch.bool",
+              "device": "cpu",
+              "stride": [
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 16,
+              "element_size": 1,
+              "logical_bytes": 16,
+              "storage_data_ptr": 5639125205760,
+              "storage_nbytes": 16
+            },
+            {
+              "slot": 12,
+              "shape": [
+                2,
+                2,
+                4,
+                4
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                16,
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124947968,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 13,
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                16,
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124951040,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 14,
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                16,
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124947968,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 15,
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124952064,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 16,
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1,
+                8
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124943872,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 17,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615872,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 18,
+              "shape": [
+                2,
+                4,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124953088,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 19,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615808,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 20,
+              "shape": [
+                2,
+                4,
+                1
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615488,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 21,
+              "shape": [
+                2,
+                4,
+                1
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615360,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 22,
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124953600,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 23,
+              "shape": [
+                8,
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1,
+                8
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125139456,
+              "storage_nbytes": 2048
+            },
+            {
+              "slot": 24,
+              "shape": [
+                2,
+                4,
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                128,
+                32,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125164032,
+              "storage_nbytes": 2048
+            },
+            {
+              "slot": 25,
+              "shape": [
+                8,
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125166080,
+              "storage_nbytes": 2048
+            },
+            {
+              "slot": 26,
+              "shape": [
+                32,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1,
+                32
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125141504,
+              "storage_nbytes": 2048
+            },
+            {
+              "slot": 27,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616064,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 28,
+              "shape": [
+                2,
+                4,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124954624,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 29,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616000,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 30,
+              "shape": [
+                2,
+                4,
+                1
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124618688,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 31,
+              "shape": [
+                2,
+                4,
+                1
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124618944,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 32,
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124955136,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 33,
+              "shape": [
+                8,
+                24
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1,
+                8
+              ],
+              "storage_offset": 0,
+              "numel": 192,
+              "element_size": 8,
+              "logical_bytes": 1536,
+              "storage_data_ptr": 5639125009920,
+              "storage_nbytes": 1536
+            },
+            {
+              "slot": 34,
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                16,
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124952576,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 35,
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                16,
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124954112,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 36,
+              "shape": [
+                4,
+                4
+              ],
+              "dtype": "torch.bool",
+              "device": "cpu",
+              "stride": [
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 16,
+              "element_size": 1,
+              "logical_bytes": 16,
+              "storage_data_ptr": 5639125205440,
+              "storage_nbytes": 16
+            },
+            {
+              "slot": 37,
+              "shape": [
+                2,
+                2,
+                4,
+                4
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                16,
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124951552,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 38,
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                16,
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124955648,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 39,
+              "shape": [
+                4,
+                4,
+                4
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                16,
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124951552,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 40,
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124956672,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 41,
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1,
+                8
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124944384,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 42,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616256,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 43,
+              "shape": [
+                2,
+                4,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124957696,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 44,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616192,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 45,
+              "shape": [
+                2,
+                4,
+                1
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124618880,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 46,
+              "shape": [
+                2,
+                4,
+                1
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124619008,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 47,
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124958208,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 48,
+              "shape": [
+                8,
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1,
+                8
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125143552,
+              "storage_nbytes": 2048
+            },
+            {
+              "slot": 49,
+              "shape": [
+                2,
+                4,
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                128,
+                32,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125168128,
+              "storage_nbytes": 2048
+            },
+            {
+              "slot": 50,
+              "shape": [
+                8,
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125170176,
+              "storage_nbytes": 2048
+            },
+            {
+              "slot": 51,
+              "shape": [
+                32,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1,
+                32
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125145600,
+              "storage_nbytes": 2048
+            },
+            {
+              "slot": 52,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616448,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 53,
+              "shape": [
+                2,
+                4,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124959232,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 54,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616384,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 55,
+              "shape": [
+                2,
+                4,
+                1
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124619072,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 56,
+              "shape": [
+                2,
+                4,
+                1
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124619200,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 57,
+              "shape": [
+                8,
+                7
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1,
+                8
+              ],
+              "storage_offset": 0,
+              "numel": 56,
+              "element_size": 8,
+              "logical_bytes": 448,
+              "storage_data_ptr": 5639124878464,
+              "storage_nbytes": 448
+            },
+            {
+              "slot": 58,
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124958720,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 59,
+              "shape": [
+                8,
+                7
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                7,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 56,
+              "element_size": 8,
+              "logical_bytes": 448,
+              "storage_data_ptr": 5639124881152,
+              "storage_nbytes": 448
+            },
+            {
+              "slot": 60,
+              "shape": [
+                8,
+                7
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                7,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 56,
+              "element_size": 8,
+              "logical_bytes": 448,
+              "storage_data_ptr": 5639124881152,
+              "storage_nbytes": 448
+            },
+            {
+              "slot": 61,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616576,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 62,
+              "shape": [],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [],
+              "storage_offset": 0,
+              "numel": 1,
+              "element_size": 8,
+              "logical_bytes": 8,
+              "storage_data_ptr": 5639125206720,
+              "storage_nbytes": 8
+            }
+          ],
+          "dead_slots": [],
+          "empty_storage_slots": [],
+          "storage_groups": [
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124616512,
+              "storage_nbytes": 64,
+              "slots": [
+                0
+              ],
+              "also_named_by": [
+                "ids"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124488000,
+              "storage_nbytes": 32,
+              "slots": [
+                1
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124615680,
+              "storage_nbytes": 64,
+              "slots": [
+                2
+              ],
+              "also_named_by": [
+                "parameter.blocks.0.norm1.bias"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124948480,
+              "storage_nbytes": 512,
+              "slots": [
+                3
+              ],
+              "also_named_by": [
+                "boundary_input"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124615616,
+              "storage_nbytes": 64,
+              "slots": [
+                4
+              ],
+              "also_named_by": [
+                "parameter.blocks.0.norm1.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124618816,
+              "storage_nbytes": 64,
+              "slots": [
+                5
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124618752,
+              "storage_nbytes": 64,
+              "slots": [
+                6
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124948992,
+              "storage_nbytes": 512,
+              "slots": [
+                7
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125008384,
+              "storage_nbytes": 1536,
+              "slots": [
+                8
+              ],
+              "also_named_by": [
+                "parameter.blocks.0.attention.qkv.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124950016,
+              "storage_nbytes": 512,
+              "slots": [
+                9
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124949504,
+              "storage_nbytes": 512,
+              "slots": [
+                10
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125205760,
+              "storage_nbytes": 16,
+              "slots": [
+                11
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124947968,
+              "storage_nbytes": 512,
+              "slots": [
+                12,
+                14
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124951040,
+              "storage_nbytes": 512,
+              "slots": [
+                13
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124952064,
+              "storage_nbytes": 512,
+              "slots": [
+                15
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124943872,
+              "storage_nbytes": 512,
+              "slots": [
+                16
+              ],
+              "also_named_by": [
+                "parameter.blocks.0.attention.out.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124615872,
+              "storage_nbytes": 64,
+              "slots": [
+                17
+              ],
+              "also_named_by": [
+                "parameter.blocks.0.norm2.bias"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124953088,
+              "storage_nbytes": 512,
+              "slots": [
+                18
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124615808,
+              "storage_nbytes": 64,
+              "slots": [
+                19
+              ],
+              "also_named_by": [
+                "parameter.blocks.0.norm2.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124615488,
+              "storage_nbytes": 64,
+              "slots": [
+                20
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124615360,
+              "storage_nbytes": 64,
+              "slots": [
+                21
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124953600,
+              "storage_nbytes": 512,
+              "slots": [
+                22
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125139456,
+              "storage_nbytes": 2048,
+              "slots": [
+                23
+              ],
+              "also_named_by": [
+                "parameter.blocks.0.ffn.up.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125164032,
+              "storage_nbytes": 2048,
+              "slots": [
+                24
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125166080,
+              "storage_nbytes": 2048,
+              "slots": [
+                25
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125141504,
+              "storage_nbytes": 2048,
+              "slots": [
+                26
+              ],
+              "also_named_by": [
+                "parameter.blocks.0.ffn.down.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124616064,
+              "storage_nbytes": 64,
+              "slots": [
+                27
+              ],
+              "also_named_by": [
+                "parameter.blocks.1.norm1.bias"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124954624,
+              "storage_nbytes": 512,
+              "slots": [
+                28
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124616000,
+              "storage_nbytes": 64,
+              "slots": [
+                29
+              ],
+              "also_named_by": [
+                "parameter.blocks.1.norm1.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124618688,
+              "storage_nbytes": 64,
+              "slots": [
+                30
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124618944,
+              "storage_nbytes": 64,
+              "slots": [
+                31
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124955136,
+              "storage_nbytes": 512,
+              "slots": [
+                32
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125009920,
+              "storage_nbytes": 1536,
+              "slots": [
+                33
+              ],
+              "also_named_by": [
+                "parameter.blocks.1.attention.qkv.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124952576,
+              "storage_nbytes": 512,
+              "slots": [
+                34
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124954112,
+              "storage_nbytes": 512,
+              "slots": [
+                35
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125205440,
+              "storage_nbytes": 16,
+              "slots": [
+                36
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124951552,
+              "storage_nbytes": 512,
+              "slots": [
+                37,
+                39
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124955648,
+              "storage_nbytes": 512,
+              "slots": [
+                38
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124956672,
+              "storage_nbytes": 512,
+              "slots": [
+                40
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124944384,
+              "storage_nbytes": 512,
+              "slots": [
+                41
+              ],
+              "also_named_by": [
+                "parameter.blocks.1.attention.out.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124616256,
+              "storage_nbytes": 64,
+              "slots": [
+                42
+              ],
+              "also_named_by": [
+                "parameter.blocks.1.norm2.bias"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124957696,
+              "storage_nbytes": 512,
+              "slots": [
+                43
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124616192,
+              "storage_nbytes": 64,
+              "slots": [
+                44
+              ],
+              "also_named_by": [
+                "parameter.blocks.1.norm2.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124618880,
+              "storage_nbytes": 64,
+              "slots": [
+                45
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124619008,
+              "storage_nbytes": 64,
+              "slots": [
+                46
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124958208,
+              "storage_nbytes": 512,
+              "slots": [
+                47
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125143552,
+              "storage_nbytes": 2048,
+              "slots": [
+                48
+              ],
+              "also_named_by": [
+                "parameter.blocks.1.ffn.up.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125168128,
+              "storage_nbytes": 2048,
+              "slots": [
+                49
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125170176,
+              "storage_nbytes": 2048,
+              "slots": [
+                50
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125145600,
+              "storage_nbytes": 2048,
+              "slots": [
+                51
+              ],
+              "also_named_by": [
+                "parameter.blocks.1.ffn.down.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124616448,
+              "storage_nbytes": 64,
+              "slots": [
+                52
+              ],
+              "also_named_by": [
+                "parameter.final_norm.bias"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124959232,
+              "storage_nbytes": 512,
+              "slots": [
+                53
+              ],
+              "also_named_by": [
+                "block_output"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124616384,
+              "storage_nbytes": 64,
+              "slots": [
+                54
+              ],
+              "also_named_by": [
+                "parameter.final_norm.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124619072,
+              "storage_nbytes": 64,
+              "slots": [
+                55
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124619200,
+              "storage_nbytes": 64,
+              "slots": [
+                56
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124878464,
+              "storage_nbytes": 448,
+              "slots": [
+                57
+              ],
+              "also_named_by": [
+                "parameter.head.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124958720,
+              "storage_nbytes": 512,
+              "slots": [
+                58
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124881152,
+              "storage_nbytes": 448,
+              "slots": [
+                59,
+                60
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124616576,
+              "storage_nbytes": 64,
+              "slots": [
+                61
+              ],
+              "also_named_by": [
+                "targets"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125206720,
+              "storage_nbytes": 8,
+              "slots": [
+                62
+              ],
+              "also_named_by": []
+            }
+          ],
+          "named_objects": [
+            {
+              "name": "parameter.token_embedding.weight",
+              "shape": [
+                7,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 56,
+              "element_size": 8,
+              "logical_bytes": 448,
+              "storage_data_ptr": 5639124878016,
+              "storage_nbytes": 448
+            },
+            {
+              "name": "parameter.position_embedding.weight",
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124943360,
+              "storage_nbytes": 512
+            },
+            {
+              "name": "parameter.blocks.0.norm1.weight",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615616,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.0.norm1.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615680,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.0.attention.qkv.weight",
+              "shape": [
+                24,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 192,
+              "element_size": 8,
+              "logical_bytes": 1536,
+              "storage_data_ptr": 5639125008384,
+              "storage_nbytes": 1536
+            },
+            {
+              "name": "parameter.blocks.0.attention.qkv.bias",
+              "shape": [
+                24
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 24,
+              "element_size": 8,
+              "logical_bytes": 192,
+              "storage_data_ptr": 5639125074240,
+              "storage_nbytes": 192
+            },
+            {
+              "name": "parameter.blocks.0.attention.out.weight",
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124943872,
+              "storage_nbytes": 512
+            },
+            {
+              "name": "parameter.blocks.0.attention.out.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615744,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.0.norm2.weight",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615808,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.0.norm2.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615872,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.0.ffn.up.weight",
+              "shape": [
+                32,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125139456,
+              "storage_nbytes": 2048
+            },
+            {
+              "name": "parameter.blocks.0.ffn.up.bias",
+              "shape": [
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 32,
+              "element_size": 8,
+              "logical_bytes": 256,
+              "storage_data_ptr": 5639124419584,
+              "storage_nbytes": 256
+            },
+            {
+              "name": "parameter.blocks.0.ffn.down.weight",
+              "shape": [
+                8,
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125141504,
+              "storage_nbytes": 2048
+            },
+            {
+              "name": "parameter.blocks.0.ffn.down.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615936,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.1.norm1.weight",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616000,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.1.norm1.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616064,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.1.attention.qkv.weight",
+              "shape": [
+                24,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 192,
+              "element_size": 8,
+              "logical_bytes": 1536,
+              "storage_data_ptr": 5639125009920,
+              "storage_nbytes": 1536
+            },
+            {
+              "name": "parameter.blocks.1.attention.qkv.bias",
+              "shape": [
+                24
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 24,
+              "element_size": 8,
+              "logical_bytes": 192,
+              "storage_data_ptr": 5639125074432,
+              "storage_nbytes": 192
+            },
+            {
+              "name": "parameter.blocks.1.attention.out.weight",
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124944384,
+              "storage_nbytes": 512
+            },
+            {
+              "name": "parameter.blocks.1.attention.out.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616128,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.1.norm2.weight",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616192,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.1.norm2.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616256,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.1.ffn.up.weight",
+              "shape": [
+                32,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125143552,
+              "storage_nbytes": 2048
+            },
+            {
+              "name": "parameter.blocks.1.ffn.up.bias",
+              "shape": [
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 32,
+              "element_size": 8,
+              "logical_bytes": 256,
+              "storage_data_ptr": 5639124419840,
+              "storage_nbytes": 256
+            },
+            {
+              "name": "parameter.blocks.1.ffn.down.weight",
+              "shape": [
+                8,
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125145600,
+              "storage_nbytes": 2048
+            },
+            {
+              "name": "parameter.blocks.1.ffn.down.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616320,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.final_norm.weight",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616384,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.final_norm.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616448,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.head.weight",
+              "shape": [
+                7,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 56,
+              "element_size": 8,
+              "logical_bytes": 448,
+              "storage_data_ptr": 5639124878464,
+              "storage_nbytes": 448
+            },
+            {
+              "name": "buffer.blocks.0.attention.allowed",
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.bool",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 1,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615424,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "buffer.blocks.1.attention.allowed",
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.bool",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 1,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615552,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "ids",
+              "shape": [
+                2,
+                4
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616512,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "targets",
+              "shape": [
+                2,
+                4
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616576,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "boundary_input",
+              "shape": [
+                2,
+                4,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124948480,
+              "storage_nbytes": 512
+            },
+            {
+              "name": "block_output",
+              "shape": [
+                2,
+                4,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124959232,
+              "storage_nbytes": 512
+            },
+            {
+              "name": "logits",
+              "shape": [
+                2,
+                4,
+                7
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                28,
+                7,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 56,
+              "element_size": 8,
+              "logical_bytes": 448,
+              "storage_data_ptr": 5639124881600,
+              "storage_nbytes": 448
+            },
+            {
+              "name": "loss",
+              "shape": [],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [],
+              "storage_offset": 0,
+              "numel": 1,
+              "element_size": 8,
+              "logical_bytes": 8,
+              "storage_data_ptr": 5639125206528,
+              "storage_nbytes": 8
+            }
+          ],
+          "historical_slot_count": 63,
+          "historical_logical_bytes": 34568,
+          "reachable_slot_count": 63,
+          "reachable_logical_bytes": 34568,
+          "reachable_storage_bytes": 33096
+        }
+      },
+      "completed_update": true,
+      "inputs": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          0,
+          2,
+          3,
+          4
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          3,
+          4,
+          6
+        ],
+        [
+          2,
+          3,
+          4,
+          6
+        ]
+      ],
+      "input_shape": [
+        2,
+        4
+      ],
+      "parameter_objects": 29,
+      "parameter_numel": 1936,
+      "initial_comparison": {
+        "passed": true,
+        "tensor_count": 32,
+        "exact_tensor_count": 32,
+        "max_absolute_error": 0.0,
+        "mismatches": []
+      },
+      "evidence_complete": true
+    },
+    "checkpoint": {
+      "counts": {
+        "original_forward": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "loss": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "backward": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "optimizer": {
+          "attempted": 1,
+          "completed": 1
+        }
+      },
+      "valid_targets": 8,
+      "region_events": [
+        {
+          "event": "region_enter",
+          "phase": "original_forward"
+        },
+        {
+          "event": "block_enter",
+          "block": 0,
+          "phase": "original_forward"
+        },
+        {
+          "event": "block_return",
+          "block": 0,
+          "phase": "original_forward"
+        },
+        {
+          "event": "block_enter",
+          "block": 1,
+          "phase": "original_forward"
+        },
+        {
+          "event": "block_return",
+          "block": 1,
+          "phase": "original_forward"
+        },
+        {
+          "event": "region_return",
+          "phase": "original_forward"
+        },
+        {
+          "event": "region_enter",
+          "phase": "backward"
+        },
+        {
+          "event": "block_enter",
+          "block": 0,
+          "phase": "backward"
+        },
+        {
+          "event": "block_return",
+          "block": 0,
+          "phase": "backward"
+        },
+        {
+          "event": "block_enter",
+          "block": 1,
+          "phase": "backward"
+        }
+      ],
+      "observation": {
+        "pack_history": [
+          {
+            "slot": 0,
+            "stage": "embedding",
+            "shape": [
+              2,
+              4
+            ],
+            "dtype": "torch.int64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615744,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 1,
+            "stage": "embedding",
+            "shape": [
+              4
+            ],
+            "dtype": "torch.int64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 4,
+            "element_size": 8,
+            "logical_bytes": 32,
+            "storage_data_ptr": 5639124484608,
+            "storage_nbytes": 32
+          },
+          {
+            "slot": 2,
+            "stage": "blocks",
+            "shape": [
+              0
+            ],
+            "dtype": "torch.float32",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 0,
+            "element_size": 4,
+            "logical_bytes": 0,
+            "storage_data_ptr": 0,
+            "storage_nbytes": 0
+          },
+          {
+            "slot": 3,
+            "stage": "blocks",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124954624,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 4,
+            "stage": "final_norm_and_head",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615680,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 5,
+            "stage": "final_norm_and_head",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124958720,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 6,
+            "stage": "final_norm_and_head",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615616,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 7,
+            "stage": "final_norm_and_head",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124622336,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 8,
+            "stage": "final_norm_and_head",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124622272,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 9,
+            "stage": "final_norm_and_head",
+            "shape": [
+              8,
+              7
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 56,
+            "element_size": 8,
+            "logical_bytes": 448,
+            "storage_data_ptr": 5639124878016,
+            "storage_nbytes": 448
+          },
+          {
+            "slot": 10,
+            "stage": "final_norm_and_head",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124955136,
+            "storage_nbytes": 512
+          },
+          {
+            "slot": 11,
+            "stage": "loss",
+            "shape": [
+              8,
+              7
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              7,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 56,
+            "element_size": 8,
+            "logical_bytes": 448,
+            "storage_data_ptr": 5639124885632,
+            "storage_nbytes": 448
+          },
+          {
+            "slot": 12,
+            "stage": "loss",
+            "shape": [
+              8,
+              7
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              7,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 56,
+            "element_size": 8,
+            "logical_bytes": 448,
+            "storage_data_ptr": 5639124885632,
+            "storage_nbytes": 448
+          },
+          {
+            "slot": 13,
+            "stage": "loss",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.int64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615808,
+            "storage_nbytes": 64
+          },
+          {
+            "slot": 14,
+            "stage": "loss",
+            "shape": [],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [],
+            "storage_offset": 0,
+            "numel": 1,
+            "element_size": 8,
+            "logical_bytes": 8,
+            "storage_data_ptr": 5639125205376,
+            "storage_nbytes": 8
+          }
+        ],
+        "unpack_history": [
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              7
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              7,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 56,
+            "element_size": 8,
+            "logical_bytes": 448,
+            "storage_data_ptr": 5639124885632,
+            "storage_nbytes": 448
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.int64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615808,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [],
+            "storage_offset": 0,
+            "numel": 1,
+            "element_size": 8,
+            "logical_bytes": 8,
+            "storage_data_ptr": 5639125205376,
+            "storage_nbytes": 8
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              7
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              7,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 56,
+            "element_size": 8,
+            "logical_bytes": 448,
+            "storage_data_ptr": 5639124885632,
+            "storage_nbytes": 448
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              7
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1,
+              8
+            ],
+            "storage_offset": 0,
+            "numel": 56,
+            "element_size": 8,
+            "logical_bytes": 448,
+            "storage_data_ptr": 5639124878016,
+            "storage_nbytes": 448
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124955136,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615680,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124958720,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615616,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124622336,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              1
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124622272,
+            "storage_nbytes": 64
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              0
+            ],
+            "dtype": "torch.float32",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 0,
+            "element_size": 4,
+            "logical_bytes": 0,
+            "storage_data_ptr": 0,
+            "storage_nbytes": 0
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4,
+              8
+            ],
+            "dtype": "torch.float64",
+            "device": "cpu",
+            "stride": [
+              32,
+              8,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 64,
+            "element_size": 8,
+            "logical_bytes": 512,
+            "storage_data_ptr": 5639124954624,
+            "storage_nbytes": 512
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              4
+            ],
+            "dtype": "torch.int64",
+            "device": "cpu",
+            "stride": [
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 4,
+            "element_size": 8,
+            "logical_bytes": 32,
+            "storage_data_ptr": 5639124484608,
+            "storage_nbytes": 32
+          },
+          {
+            "stage": "backward",
+            "shape": [
+              2,
+              4
+            ],
+            "dtype": "torch.int64",
+            "device": "cpu",
+            "stride": [
+              4,
+              1
+            ],
+            "storage_offset": 0,
+            "numel": 8,
+            "element_size": 8,
+            "logical_bytes": 64,
+            "storage_data_ptr": 5639124615744,
+            "storage_nbytes": 64
+          }
+        ],
+        "at_F": {
+          "status": "complete",
+          "reachable_slots": [
+            {
+              "slot": 0,
+              "shape": [
+                2,
+                4
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615744,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 1,
+              "shape": [
+                4
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 4,
+              "element_size": 8,
+              "logical_bytes": 32,
+              "storage_data_ptr": 5639124484608,
+              "storage_nbytes": 32
+            },
+            {
+              "slot": 2,
+              "shape": [
+                0
+              ],
+              "dtype": "torch.float32",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 0,
+              "element_size": 4,
+              "logical_bytes": 0,
+              "storage_data_ptr": 0,
+              "storage_nbytes": 0
+            },
+            {
+              "slot": 3,
+              "shape": [
+                2,
+                4,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124954624,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 4,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615680,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 5,
+              "shape": [
+                2,
+                4,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124958720,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 6,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615616,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 7,
+              "shape": [
+                2,
+                4,
+                1
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124622336,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 8,
+              "shape": [
+                2,
+                4,
+                1
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124622272,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 9,
+              "shape": [
+                8,
+                7
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1,
+                8
+              ],
+              "storage_offset": 0,
+              "numel": 56,
+              "element_size": 8,
+              "logical_bytes": 448,
+              "storage_data_ptr": 5639124878016,
+              "storage_nbytes": 448
+            },
+            {
+              "slot": 10,
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124955136,
+              "storage_nbytes": 512
+            },
+            {
+              "slot": 11,
+              "shape": [
+                8,
+                7
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                7,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 56,
+              "element_size": 8,
+              "logical_bytes": 448,
+              "storage_data_ptr": 5639124885632,
+              "storage_nbytes": 448
+            },
+            {
+              "slot": 12,
+              "shape": [
+                8,
+                7
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                7,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 56,
+              "element_size": 8,
+              "logical_bytes": 448,
+              "storage_data_ptr": 5639124885632,
+              "storage_nbytes": 448
+            },
+            {
+              "slot": 13,
+              "shape": [
+                8
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615808,
+              "storage_nbytes": 64
+            },
+            {
+              "slot": 14,
+              "shape": [],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [],
+              "storage_offset": 0,
+              "numel": 1,
+              "element_size": 8,
+              "logical_bytes": 8,
+              "storage_data_ptr": 5639125205376,
+              "storage_nbytes": 8
+            }
+          ],
+          "dead_slots": [],
+          "empty_storage_slots": [
+            2
+          ],
+          "storage_groups": [
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124615744,
+              "storage_nbytes": 64,
+              "slots": [
+                0
+              ],
+              "also_named_by": [
+                "ids"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124484608,
+              "storage_nbytes": 32,
+              "slots": [
+                1
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124954624,
+              "storage_nbytes": 512,
+              "slots": [
+                3
+              ],
+              "also_named_by": [
+                "boundary_input"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124615680,
+              "storage_nbytes": 64,
+              "slots": [
+                4
+              ],
+              "also_named_by": [
+                "parameter.final_norm.bias"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124958720,
+              "storage_nbytes": 512,
+              "slots": [
+                5
+              ],
+              "also_named_by": [
+                "block_output"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124615616,
+              "storage_nbytes": 64,
+              "slots": [
+                6
+              ],
+              "also_named_by": [
+                "parameter.final_norm.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124622336,
+              "storage_nbytes": 64,
+              "slots": [
+                7
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124622272,
+              "storage_nbytes": 64,
+              "slots": [
+                8
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124878016,
+              "storage_nbytes": 448,
+              "slots": [
+                9
+              ],
+              "also_named_by": [
+                "parameter.head.weight"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124955136,
+              "storage_nbytes": 512,
+              "slots": [
+                10
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124885632,
+              "storage_nbytes": 448,
+              "slots": [
+                11,
+                12
+              ],
+              "also_named_by": []
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639124615808,
+              "storage_nbytes": 64,
+              "slots": [
+                13
+              ],
+              "also_named_by": [
+                "targets"
+              ]
+            },
+            {
+              "device": "cpu",
+              "storage_data_ptr": 5639125205376,
+              "storage_nbytes": 8,
+              "slots": [
+                14
+              ],
+              "also_named_by": []
+            }
+          ],
+          "named_objects": [
+            {
+              "name": "parameter.token_embedding.weight",
+              "shape": [
+                7,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 56,
+              "element_size": 8,
+              "logical_bytes": 448,
+              "storage_data_ptr": 5639124886080,
+              "storage_nbytes": 448
+            },
+            {
+              "name": "parameter.position_embedding.weight",
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124961792,
+              "storage_nbytes": 512
+            },
+            {
+              "name": "parameter.blocks.0.norm1.weight",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124627136,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.0.norm1.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124627200,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.0.attention.qkv.weight",
+              "shape": [
+                24,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 192,
+              "element_size": 8,
+              "logical_bytes": 1536,
+              "storage_data_ptr": 5639125008384,
+              "storage_nbytes": 1536
+            },
+            {
+              "name": "parameter.blocks.0.attention.qkv.bias",
+              "shape": [
+                24
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 24,
+              "element_size": 8,
+              "logical_bytes": 192,
+              "storage_data_ptr": 5639125078848,
+              "storage_nbytes": 192
+            },
+            {
+              "name": "parameter.blocks.0.attention.out.weight",
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124962304,
+              "storage_nbytes": 512
+            },
+            {
+              "name": "parameter.blocks.0.attention.out.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124627264,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.0.norm2.weight",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124627328,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.0.norm2.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124627392,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.0.ffn.up.weight",
+              "shape": [
+                32,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125139456,
+              "storage_nbytes": 2048
+            },
+            {
+              "name": "parameter.blocks.0.ffn.up.bias",
+              "shape": [
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 32,
+              "element_size": 8,
+              "logical_bytes": 256,
+              "storage_data_ptr": 5639124426752,
+              "storage_nbytes": 256
+            },
+            {
+              "name": "parameter.blocks.0.ffn.down.weight",
+              "shape": [
+                8,
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125141504,
+              "storage_nbytes": 2048
+            },
+            {
+              "name": "parameter.blocks.0.ffn.down.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124627456,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.1.norm1.weight",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124627520,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.1.norm1.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124627584,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.1.attention.qkv.weight",
+              "shape": [
+                24,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 192,
+              "element_size": 8,
+              "logical_bytes": 1536,
+              "storage_data_ptr": 5639125009920,
+              "storage_nbytes": 1536
+            },
+            {
+              "name": "parameter.blocks.1.attention.qkv.bias",
+              "shape": [
+                24
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 24,
+              "element_size": 8,
+              "logical_bytes": 192,
+              "storage_data_ptr": 5639125079040,
+              "storage_nbytes": 192
+            },
+            {
+              "name": "parameter.blocks.1.attention.out.weight",
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124962816,
+              "storage_nbytes": 512
+            },
+            {
+              "name": "parameter.blocks.1.attention.out.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124627008,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.1.norm2.weight",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124626880,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.1.norm2.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616576,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.blocks.1.ffn.up.weight",
+              "shape": [
+                32,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125143552,
+              "storage_nbytes": 2048
+            },
+            {
+              "name": "parameter.blocks.1.ffn.up.bias",
+              "shape": [
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 32,
+              "element_size": 8,
+              "logical_bytes": 256,
+              "storage_data_ptr": 5639124426496,
+              "storage_nbytes": 256
+            },
+            {
+              "name": "parameter.blocks.1.ffn.down.weight",
+              "shape": [
+                8,
+                32
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 256,
+              "element_size": 8,
+              "logical_bytes": 2048,
+              "storage_data_ptr": 5639125145600,
+              "storage_nbytes": 2048
+            },
+            {
+              "name": "parameter.blocks.1.ffn.down.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124616512,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.final_norm.weight",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615616,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.final_norm.bias",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615680,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "parameter.head.weight",
+              "shape": [
+                7,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 56,
+              "element_size": 8,
+              "logical_bytes": 448,
+              "storage_data_ptr": 5639124878016,
+              "storage_nbytes": 448
+            },
+            {
+              "name": "buffer.blocks.0.attention.allowed",
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.bool",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 1,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124626944,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "buffer.blocks.1.attention.allowed",
+              "shape": [
+                8,
+                8
+              ],
+              "dtype": "torch.bool",
+              "device": "cpu",
+              "stride": [
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 1,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124627072,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "ids",
+              "shape": [
+                2,
+                4
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615744,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "targets",
+              "shape": [
+                2,
+                4
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu",
+              "stride": [
+                4,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 8,
+              "element_size": 8,
+              "logical_bytes": 64,
+              "storage_data_ptr": 5639124615808,
+              "storage_nbytes": 64
+            },
+            {
+              "name": "boundary_input",
+              "shape": [
+                2,
+                4,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124954624,
+              "storage_nbytes": 512
+            },
+            {
+              "name": "block_output",
+              "shape": [
+                2,
+                4,
+                8
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                32,
+                8,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 64,
+              "element_size": 8,
+              "logical_bytes": 512,
+              "storage_data_ptr": 5639124958720,
+              "storage_nbytes": 512
+            },
+            {
+              "name": "logits",
+              "shape": [
+                2,
+                4,
+                7
+              ],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [
+                28,
+                7,
+                1
+              ],
+              "storage_offset": 0,
+              "numel": 56,
+              "element_size": 8,
+              "logical_bytes": 448,
+              "storage_data_ptr": 5639124881600,
+              "storage_nbytes": 448
+            },
+            {
+              "name": "loss",
+              "shape": [],
+              "dtype": "torch.float64",
+              "device": "cpu",
+              "stride": [],
+              "storage_offset": 0,
+              "numel": 1,
+              "element_size": 8,
+              "logical_bytes": 8,
+              "storage_data_ptr": 5639125205312,
+              "storage_nbytes": 8
+            }
+          ],
+          "historical_slot_count": 15,
+          "historical_logical_bytes": 3304,
+          "reachable_slot_count": 15,
+          "reachable_logical_bytes": 3304,
+          "reachable_storage_bytes": 2856
+        }
+      },
+      "completed_update": true,
+      "inputs": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          0,
+          2,
+          3,
+          4
+        ]
+      ],
+      "targets": [
+        [
+          1,
+          3,
+          4,
+          6
+        ],
+        [
+          2,
+          3,
+          4,
+          6
+        ]
+      ],
+      "input_shape": [
+        2,
+        4
+      ],
+      "parameter_objects": 29,
+      "parameter_numel": 1936,
+      "initial_comparison": {
+        "passed": true,
+        "tensor_count": 32,
+        "exact_tensor_count": 32,
+        "max_absolute_error": 0.0,
+        "mismatches": []
+      },
+      "evidence_complete": true
+    }
+  },
+  "actual_counts": {
+    "original_forward": {
+      "attempted": 2,
+      "completed": 2
+    },
+    "loss": {
+      "attempted": 2,
+      "completed": 2
+    },
+    "backward": {
+      "attempted": 2,
+      "completed": 2
+    },
+    "optimizer": {
+      "attempted": 2,
+      "completed": 2
+    },
+    "original_forward_completed_targets": 16,
+    "region_entries": 3,
+    "block_entries": 6
+  },
+  "saves": {
+    "initial": {
+      "file": "initial.pt",
+      "attempted": true,
+      "completed": true,
+      "evidence_keys": [
+        "schema",
+        "config",
+        "sources",
+        "state"
+      ],
+      "error": null,
+      "bytes": 34051,
+      "sha256": "0c1f70d4d5461b2dcd27c548f9a4efd9d88df7a1c54a7cc6f510ef1ca5a7db54"
+    },
+    "ordinary": {
+      "file": "ordinary.pt",
+      "attempted": true,
+      "completed": true,
+      "evidence_keys": [
+        "schema",
+        "arm",
+        "config",
+        "sources",
+        "initial_restored",
+        "forward",
+        "after_backward",
+        "after_update"
+      ],
+      "error": null,
+      "bytes": 203607,
+      "sha256": "a0adb039fd7b8a50ec864c734d240c108b8c10b447ace78185452f8171cd15da"
+    },
+    "checkpoint": {
+      "file": "checkpoint.pt",
+      "attempted": true,
+      "completed": true,
+      "evidence_keys": [
+        "schema",
+        "arm",
+        "config",
+        "sources",
+        "initial_restored",
+        "forward",
+        "after_backward",
+        "after_update"
+      ],
+      "error": null,
+      "bytes": 203607,
+      "sha256": "52a2b7eba2f07c2ccbe4a6f9c4df16e1bcf3faac70c09764bbca22bf86d9e110"
+    }
+  },
+  "checks": [
+    {
+      "name": "identity_initial_state_and_targets",
+      "passed": true,
+      "detail": "fixed source/config; common model/buffers/optimizer/RNG; 8 targets per arm"
+    },
+    {
+      "name": "finite_budget_and_recompute_entries",
+      "passed": true,
+      "detail": {
+        "counts": {
+          "original_forward": {
+            "attempted": 2,
+            "completed": 2
+          },
+          "loss": {
+            "attempted": 2,
+            "completed": 2
+          },
+          "backward": {
+            "attempted": 2,
+            "completed": 2
+          },
+          "optimizer": {
+            "attempted": 2,
+            "completed": 2
+          },
+          "original_forward_completed_targets": 16,
+          "region_entries": 3,
+          "block_entries": 6
+        },
+        "regions": {
+          "ordinary": {
+            "passed": true,
+            "events": [
+              {
+                "event": "region_enter",
+                "phase": "original_forward"
+              },
+              {
+                "event": "block_enter",
+                "block": 0,
+                "phase": "original_forward"
+              },
+              {
+                "event": "block_return",
+                "block": 0,
+                "phase": "original_forward"
+              },
+              {
+                "event": "block_enter",
+                "block": 1,
+                "phase": "original_forward"
+              },
+              {
+                "event": "block_return",
+                "block": 1,
+                "phase": "original_forward"
+              },
+              {
+                "event": "region_return",
+                "phase": "original_forward"
+              }
+            ]
+          },
+          "checkpoint": {
+            "passed": true,
+            "events": [
+              {
+                "event": "region_enter",
+                "phase": "original_forward"
+              },
+              {
+                "event": "block_enter",
+                "block": 0,
+                "phase": "original_forward"
+              },
+              {
+                "event": "block_return",
+                "block": 0,
+                "phase": "original_forward"
+              },
+              {
+                "event": "block_enter",
+                "block": 1,
+                "phase": "original_forward"
+              },
+              {
+                "event": "block_return",
+                "block": 1,
+                "phase": "original_forward"
+              },
+              {
+                "event": "region_return",
+                "phase": "original_forward"
+              },
+              {
+                "event": "region_enter",
+                "phase": "backward"
+              },
+              {
+                "event": "block_enter",
+                "block": 0,
+                "phase": "backward"
+              },
+              {
+                "event": "block_return",
+                "block": 0,
+                "phase": "backward"
+              },
+              {
+                "event": "block_enter",
+                "block": 1,
+                "phase": "backward"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "forward_and_loss",
+      "passed": true,
+      "detail": {
+        "passed": true,
+        "tensor_count": 2,
+        "exact_tensor_count": 2,
+        "max_absolute_error": 0.0,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "all_parameter_gradients",
+      "passed": true,
+      "detail": {
+        "passed": true,
+        "tensor_count": 29,
+        "exact_tensor_count": 29,
+        "max_absolute_error": 0.0,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "one_update_parameters_and_optimizer",
+      "passed": true,
+      "detail": {
+        "comparison": {
+          "passed": true,
+          "tensor_count": 118,
+          "exact_tensor_count": 118,
+          "max_absolute_error": 0.0,
+          "mismatches": []
+        },
+        "both_changed_parameters": true,
+        "all_adam_steps_one": true
+      }
+    },
+    {
+      "name": "cpu_rng_and_buffers",
+      "passed": true,
+      "detail": "no random forward op in this fixture; this does not validate Dropout or device RNG replay"
+    },
+    {
+      "name": "outer_slots_same_point_aliases",
+      "passed": true,
+      "detail": {
+        "ordinary": true,
+        "checkpoint": true
+      }
+    },
+    {
+      "name": "new_output_and_readable_evidence",
+      "passed": true,
+      "detail": {
+        "initial": {
+          "passed": true,
+          "tensor_count": 32,
+          "exact_tensor_count": 32,
+          "max_absolute_error": 0.0,
+          "mismatches": []
+        },
+        "ordinary": {
+          "passed": true,
+          "tensor_count": 244,
+          "exact_tensor_count": 244,
+          "max_absolute_error": 0.0,
+          "mismatches": []
+        },
+        "checkpoint": {
+          "passed": true,
+          "tensor_count": 244,
+          "exact_tensor_count": 244,
+          "max_absolute_error": 0.0,
+          "mismatches": []
+        }
+      }
+    }
+  ],
+  "error": null,
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows",
+    "os_release": "11",
+    "machine": "AMD64",
+    "cpu_identifier": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "torch": "2.8.0+cpu",
+    "threads": 1,
+    "interop_threads": 20,
+    "initial_default_dtype": "torch.float32",
+    "deterministic_algorithms": true
+  },
+  "observation_comparison": {
+    "ordinary": {
+      "historical_slot_count": 63,
+      "historical_logical_bytes": 34568,
+      "reachable_slot_count": 63,
+      "reachable_logical_bytes": 34568,
+      "reachable_storage_bytes": 33096
+    },
+    "checkpoint": {
+      "historical_slot_count": 15,
+      "historical_logical_bytes": 3304,
+      "reachable_slot_count": 15,
+      "reachable_logical_bytes": 3304,
+      "reachable_storage_bytes": 2856
+    }
+  },
+  "finished_utc": "2026-09-20T13:37:10.134639+00:00",
+  "artifacts_excluding_report": [
+    {
+      "file": "checkpoint.pt",
+      "bytes": 203607,
+      "sha256": "52a2b7eba2f07c2ccbe4a6f9c4df16e1bcf3faac70c09764bbca22bf86d9e110"
+    },
+    {
+      "file": "initial.pt",
+      "bytes": 34051,
+      "sha256": "0c1f70d4d5461b2dcd27c548f9a4efd9d88df7a1c54a7cc6f510ef1ca5a7db54"
+    },
+    {
+      "file": "ordinary.pt",
+      "bytes": 203607,
+      "sha256": "a0adb039fd7b8a50ec864c734d240c108b8c10b447ace78185452f8171cd15da"
+    },
+    {
+      "file": "run-start.json",
+      "bytes": 3761,
+      "sha256": "66df0582e0a74327279b9ab4fcc34a8a8e4384f769ac4a458c639491e3421ad9"
+    }
+  ]
+}

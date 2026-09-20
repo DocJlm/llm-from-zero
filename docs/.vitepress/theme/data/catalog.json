@@ -8741,5 +8741,132 @@
     ],
     "slug": "course/12-training-systems/compute-and-bandwidth",
     "link": "/zh-cn/course/12-training-systems/compute-and-bandwidth"
+  },
+  {
+    "id": "course-training-profiling",
+    "title": "一次更新慢在哪里，怎样把时间量清楚",
+    "description": "从10毫秒的更新为什么能加出21毫秒开始，读懂计时边界、嵌套事件、算子聚合和Profiler的采集周期。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1204,
+    "prerequisites": [
+      {
+        "id": "course-training-step-execution",
+        "title": "一次参数更新，程序到底做了什么",
+        "link": "/zh-cn/course/12-training-systems/training-step-execution"
+      },
+      {
+        "id": "course-compute-and-bandwidth",
+        "title": "算得少，为什么不一定更快",
+        "link": "/zh-cn/course/12-training-systems/compute-and-bandwidth"
+      },
+      {
+        "id": "course-moving-training-to-gpu",
+        "title": "把同一训练任务搬到GPU：设备、精度、分母和计时",
+        "link": "/zh-cn/course/07-first-training/moving-training-to-gpu"
+      }
+    ],
+    "related": [
+      "course-training-memory-lifecycle",
+      "course-architecture-budgets",
+      "course-rl-resource-costs"
+    ],
+    "goals": [
+      "给一次计时划定边界，并说明预热、更新、日志和保存是否在内",
+      "从嵌套区间推导self与total，读懂按shape聚合后的调用次数和平均值",
+      "分开保存正常速度样本和带Profiler的诊断记录",
+      "根据真实证据提出下一项检查，而不是凭算子排名承诺加速"
+    ],
+    "sources": [
+      {
+        "title": "PyTorch Profiler",
+        "url": "https://docs.pytorch.org/docs/2.8/profiler.html",
+        "version": "2.8；采用profile、schedule、record_function、events、key_averages和Chrome trace接口"
+      },
+      {
+        "title": "PyTorch Benchmark Utils",
+        "url": "https://docs.pytorch.org/docs/2.8/benchmark_utils.html",
+        "version": "2.8；Timer.timeit、autorange和Measurement的调用/计量合同"
+      },
+      {
+        "title": "PyTorch Profiler与Timer固定实现",
+        "url": "https://github.com/pytorch/pytorch/tree/ba56102387ef21a3b04b357e5b183d48f0afefc7",
+        "version": "v2.8.0；采用范围见研究台账，不代表通读整个框架"
+      }
+    ],
+    "slug": "course/12-training-systems/training-profiling",
+    "link": "/zh-cn/course/12-training-systems/training-profiling"
+  },
+  {
+    "id": "course-training-precision",
+    "title": "把数存得更短，更新为什么还能积起来",
+    "description": "从一个被舍入吞掉的小更新开始，分清浮点范围与间距、参数与算子精度，再把缩放、累积、裁剪、跳步和恢复连成一次更新。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1205,
+    "prerequisites": [
+      {
+        "id": "course-moving-training-to-gpu",
+        "title": "把同一训练任务搬到GPU：设备、精度、分母和计时",
+        "link": "/zh-cn/course/07-first-training/moving-training-to-gpu"
+      },
+      {
+        "id": "course-training-memory-lifecycle",
+        "title": "为什么能加载，却不能完成一次更新",
+        "link": "/zh-cn/course/12-training-systems/training-memory-lifecycle"
+      },
+      {
+        "id": "course-training-profiling",
+        "title": "一次更新慢在哪里，怎样把时间量清楚",
+        "link": "/zh-cn/course/12-training-systems/training-profiling"
+      }
+    ],
+    "related": [
+      "course-compute-and-bandwidth",
+      "course-architecture-budgets",
+      "course-rl-resource-costs"
+    ],
+    "goals": [
+      "用浮点数间距解释非零更新为什么仍可能消失",
+      "区分参数存储、算子输入、乘加累积、输出、梯度与优化器状态",
+      "按同一个有效目标分母完成缩放、累积、反缩放和裁剪",
+      "说明跳过优化器更新时哪些计数和状态仍会改变",
+      "为精度对照和中断恢复写明设备、状态与比较条件"
+    ],
+    "code": "labs/32-training-upgrade/training_upgrade.py",
+    "sources": [
+      {
+        "title": "Mixed Precision Training",
+        "url": "https://arxiv.org/abs/1710.03740v3",
+        "version": "v3，2018-02-15；FP32主权重、FP16工作副本、loss scaling与累加精度的历史方案"
+      },
+      {
+        "title": "PyTorch Automatic Mixed Precision",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/docs/source/amp.md",
+        "version": "v2.8.0，固定算子规则与autocast/GradScaler实现"
+      },
+      {
+        "title": "PyTorch AMP examples",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/docs/source/notes/amp_examples.rst",
+        "version": "v2.8.0；普通更新、反缩放后裁剪、累积与多个optimizer"
+      },
+      {
+        "title": "BFloat16 semantics",
+        "url": "https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus",
+        "version": "2019-08-23；采用格式字段与范围说明，不采用TPU性能数字"
+      },
+      {
+        "title": "PyTorch CUDA precision controls",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/docs/source/notes/cuda.rst",
+        "version": "v2.8.0；TF32与低精度中间归约相关范围"
+      },
+      {
+        "title": "PyTorch CUDA AMP kernels",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/aten/src/ATen/native/cuda/AmpKernels.cu",
+        "version": "v2.8.0；反缩放前的非有限值检查与乘法顺序"
+      }
+    ],
+    "slug": "course/12-training-systems/training-precision",
+    "link": "/zh-cn/course/12-training-systems/training-precision"
   }
 ]
