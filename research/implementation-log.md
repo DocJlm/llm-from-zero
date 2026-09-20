@@ -691,3 +691,9 @@ FA设计独立审查后root补明确14F/2B、两扰动、容差、空行防NaN�
 1208完整页通过root与独立正文审查、213公式/6详解/链接图静态检查、最终39.85秒构建和390/1440px验收。LSE合法求和域与七处宽公式已修，加入原始真实结果表；搜索锚点、书签刷新、前后/首页、复制反馈和深色数学均完成，见training-systems-flash-attention-site-review。181内容+7导航；预览和浏览器已关闭。
 
 DDP限定研究已封版，root全文接收notes/design.md/json/handoff，并逐条核51项freeze身份一致，见ddp-root-intake。论文原作者14页全读与root笔记接收分开记录，不预填2rank实验成绩。1209通信正文/独立设计审查、1210 DDP独立设计审查并行推进；仓库仍私有，goal保持active，首版完整条件未达到。
+
+## 后续章节草稿仍在制作中同步（2026-09-20）
+
+1208验收、Lab70首次结果与DDP最终研究已push e368245，核远端main一致。DDP独立设计审查已完成，无数学/预算阻塞；root接收四项最小实现细节另写execution-design，仍无Torch/worker/通信/F/B执行。1209候选目前只完成前六节，后续异步/性能口径/实验设计与六题仍在写，本批按未完成草稿备份，不计新验收页。1210候选另在写作，完整交接后继续推送。
+
+认可后续接线路径：1209“多个进程怎样交换结果”，id course-distributed-collectives，拟路径/zh-cn/course/12-training-systems/distributed-collectives；1210“两份数据，怎样合成同一次更新”，id course-data-parallel-training，拟路径/zh-cn/course/12-training-systems/data-parallel-training。它们尚未进入docs或catalog，当前已验收内容数仍181。
