@@ -1,6 +1,6 @@
 # 1208 FlashAttention 原始资料阅读台账
 
-状态：进行中；逐批落盘，未记录的页不能视为已读。2026-09-20。
+状态：本轮采用范围阅读完成；阶段记录保留先后，未列范围不视为已读。2026-09-20。
 
 ## 盘点与范围
 
@@ -75,4 +75,35 @@
 | 13 | 全文＋整页 PNG，图7，参考1–2 | H10080 SXM5四组F+B图采用指定head维度/因果条件；2023展望不能当2026仍未实现。CUTLASS等为依赖来源，不表示已阅读所有相关仓库。 |
 | 14 | 全文＋整页 PNG，参考3–20 | 逐条读引用入口，未把被引论文计成已全文通读；没有另一个未读附录。 |
 
-截至阶段二，两论文共48页正文/参考/附录TXT和48张整页PNG已实际阅读。FA2图1–7、表1、算法1–2均在上述页范围内。数值是原文条件记录和纸面复核，没有运行论文程序。源码采用范围和当代后续版本仍待下阶段完成。
+截至阶段二，两论文共48页正文/参考/附录TXT和48张整页PNG已实际阅读。FA2图1–7、表1、算法1–2均在上述页范围内。数值是原文条件记录和纸面复核，没有运行论文程序。当时源码采用范围和当代后续版本尚待下一阶段。
+
+## 阶段三：固定官方实现，限于本章采用的路径
+
+固定提交 `edb5c76ee329b18ed95d1f7ea9aa522a1331ab7d`；小文本保存于 `.references/training-systems-flash-attention/official/<commit>/`。GitHub commits API返回403限流后，以只读`git ls-remote URL HEAD`核身份，没有操作本项目Git。原文/代码只是资料，没有执行它们的安装、测试或其它指令。
+
+| 文件 | 全长/本次实际读行 | 采用证据与不作主张的部分 |
+|---|---|---|
+| README.md | 全589行文本 | 完整阅读功能/版本/环境/示例/变更/性能说明/测试/引用；其中远端图片未另看像素，不把读Markdown图片链接当图像阅读。FA2论文原图已单独读。2.1长方形causal右下对齐、空行零输出；当前FA3与FA4入口；安装文字未执行。 |
+| csrc/flash_attn/src/softmax.h | 全189行 | 完整看thread/quad归约、exp2、row_max/row_sum/acc_o缩放和normalize；157行指数方向没有倒数，零sum的LSE哨兵分Split/nonSplit。外部CUTLASS/Allreduce等依赖没有追全，未做CUDA正确性复现。 |
+| csrc/flash_attn/src/mask.h | 全214行 | padding、causal/local与主Mask模板；合法边界包含Nk−Nq偏移，不能把矩阵上三角图当所有长方形语义。读了ALiBi相关分支但本章实验不采用。 |
+| csrc/flash_attn/src/flash_fwd_kernel.h | 全长1301行；实际50–135、274–445 | 早退空块O=0/LSE=+∞；倒序K/V块遍历、mask步数、Check_inf、P转低精度、P@V与最终normalize。其余行只rg定位命中，不计全文；未审其它splitKV、KVcache、全部搬运布局或backward CUDA。 |
+| flash_attn/flash_attn_interface.py | 全长1627行；实际1156–1245，其中flash_attn_func完整至1230 | 接口/参数/右下mask/空行/scale/deterministic/返回注意力仅测试用途；1233–1245只是下一个函数签名，不算其完整实现。没有全文读autograd包装器和扩展分发。 |
+| tests/test_flash_attn.py | 全长2688行；实际182–308、1460–1587 | construct_local_mask完整与attention_ref完整至304；test_flash_attn_causal完整1482–1560。参考先升FP32，再显式mask/softmax；全mask局部行置零；与改算序低精度基线的2×误差+1e−5判据。两端装饰器/相邻签名只是片段，不计其它测试已读/已跑。 |
+
+第一次README+大量rg输出合并出现截断，随后另读400–589以覆盖被截尾的README。检索命中不计全文。源码SHA和字节数见获取清单。本轮没有import Torch、执行上游Python、编译CUDA或运行测试。
+
+## 阶段四：当前后续发展入口
+
+2026-09-20实际打开并读作者博客的网页文本：
+
+- `https://tridao.me/blog/2024/flash3/`：正文从导语到Discussion，包含硬件、异步重叠、低精度、benchmark说明及内嵌脚注文字。只采用硬件依赖、矩阵乘/softmax/数据搬运重叠和量化精度边界。博客图像未查看像素；没有阅读其链接的完整FA3论文，也不在本轮使用图上成绩。
+- `https://tridao.me/blog/2026/flash4/`：正文从导语到Acknowledgements，包含forward/backward/scheduling/CuTeDSL和benchmark说明，全文文本已读。仅采用FA4存在、目标硬件和不均衡资源增长的定性边界。未查看博客图像像素；没有完整阅读FA4论文/实现，未采用软件exp多项式、条件缩放、2-CTA具体公式或速度数字作课程证据。
+
+两篇HTML原字节和标准库HTMLParser抽取TXT保存于followups；网页文本阅读而非网页像素验收，相关引用论文/推荐文章不计已读。当前官方README另独立证实FA4 CuTeDSL、Hopper/Blackwell入口。完整FA3/4论文不属于本轮采用范围，无须为课程只需的短延伸扩张研究。
+
+## 完成边界
+
+- 已完成：两核心论文48页全文＋48张完整PNG、全部图表算法；固定6文件按上表全文或片段；两个后续作者博客全文文本、限定采用。
+- 再次视觉核查FA2物理p3/p4/p6，确认notes中的逆、转置和因果措辞确实出现在原PNG，非仅TXT丢符号。p5/p7等页也已在逐页阶段实际看图。
+- 未做：FA3/4论文全文、博客图像像素、全CUDA仓库/所有测试、安装/运行上游、Torch/GPU/训练/benchmark。没有CPU机制程序新执行，notes算例是纸面代数；design仍是候选。
+- 产出为研究依据与实验设计，不是1208已完成正文或实验成绩。缓存不提交；root可备份研究文件。

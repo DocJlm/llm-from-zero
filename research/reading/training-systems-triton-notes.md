@@ -1,6 +1,6 @@
 # 1207 Triton：先找出一行数据去了哪里
 
-状态：限定来源阅读与机制笔记已完成，待本轮交接冻结。固定官方 3.4.0 `c817b9b63d40ead1ed023b7663f5ea14f676f4bc`；实际逐文件范围见 reading.md，下载身份见 acquisition.json。0 GPU／Triton／模型／benchmark 执行。
+状态：限定来源阅读与机制笔记已完成，交接/身份见 handoff.md 和 freeze.json。固定官方 3.4.0 `c817b9b63d40ead1ed023b7663f5ea14f676f4bc`；实际逐文件范围见 reading.md，下载身份见 acquisition.json。0 GPU／Triton／模型／benchmark 执行。
 
 ## 从具体问题进入
 
