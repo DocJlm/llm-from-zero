@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab75 · 四张流水线调度模拟图</title>
+  <style>
+    :root{color-scheme:light;--ink:#183033;--muted:#506669;--line:#cedddb;--paper:#f5f7f4;--card:#fff;--f:#287b90;--b:#ad6423;--focus:#7b2bb9}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{max-width:1240px;margin:auto;padding:36px 24px 60px}h1{font-size:clamp(26px,4vw,42px);line-height:1.2;letter-spacing:-.025em;margin:8px 0 18px}h2{font-size:21px;margin:0 0 12px}p{max-width:86ch}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.06em}.muted,.note{color:var(--muted)}.note{font-size:14px}.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:20px 0}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px}label{font-weight:650}select,button{font:inherit;border:1px solid #9eafad;border-radius:7px;background:white;color:var(--ink);padding:8px 12px}button{cursor:pointer}button:hover{background:#eef4f1}select{max-width:100%}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.stat{border-left:3px solid #9abfbd;padding-left:13px}.stat span{display:block;font-size:13px;color:var(--muted)}.stat strong{font-size:27px;font-weight:650}.chart-wrap{overflow-x:auto;padding:8px 0}svg{display:block;width:100%;min-width:710px;height:auto}svg text{font:12px system-ui,sans-serif;fill:var(--ink)}svg .bar-label{fill:#fff;font-size:10px;pointer-events:none}svg .event{cursor:pointer;stroke-width:0}svg .event:hover,svg .event:focus{stroke:var(--focus);stroke-width:3;outline:none}svg .selected{stroke:var(--focus);stroke-width:3}.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}.swatch{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px}.forward{background:var(--f)}.backward{background:var(--b)}.event-info{min-height:126px;background:#f1f6f4;border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:16px}.event-info p{margin:4px 0}#event-title{font-weight:750}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}th{font-size:13px;color:var(--muted);white-space:nowrap}td.nowrap{white-space:nowrap}tbody tr.selected-row{background:#f1e9f8}.event-button{padding:2px 6px;font-size:13px}code{font:13px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}details{margin:20px 0}summary{cursor:pointer;font-weight:650;padding:6px 0}.error{color:#963919;background:#fff0e8;padding:18px;border-radius:8px}.no-js{display:block}
+    @media(max-width:620px){main{padding:24px 14px 40px}.panel{padding:16px}.stats{grid-template-columns:1fr;gap:12px}.stat strong{font-size:22px}.controls{align-items:flex-start;flex-direction:column}select{width:100%}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">LAB75 / 已保存事件查看器</div>
+  <h1>同样 8 个微批，换一种排法</h1>
+  <p>这里有四张<strong>模拟图</strong>：两种固定阶段耗时，各用先填满后排空、同步 1F1B 排一次。横轴是事先指定的抽象时间单位，不是秒。F、B 是模拟事件标签，没有执行模型或真实通信。</p>
+  <p class="note">页面只读取报告内已有的起止时间、前驱和活动区间。切换、悬停和键盘查看都不会重新调度，也不会推算硬件吞吐或显存。</p>
+  <noscript><p class="error">请启用 JavaScript 查看已保存图表；完整原始数组也保存在同目录 report.json。此页面没有联网请求。</p></noscript>
+  <div id="error" class="error" hidden></div>
+  <section class="panel" aria-labelledby="chart-title">
+    <div class="controls"><label for="case-select">选择一张图</label><select id="case-select"></select></div>
+    <h2 id="chart-title" style="margin-top:22px"></h2>
+    <p id="durations" class="note"></p>
+    <div class="stats">
+      <div class="stat"><span>最后一个事件完成时间 T</span><strong id="makespan">—</strong></div>
+      <div class="stat"><span>四阶段忙碌时间之和</span><strong id="total-busy">—</strong></div>
+      <div class="stat"><span>四阶段空闲时间之和</span><strong id="total-idle">—</strong></div>
+    </div>
+    <p class="note">后两项是阶段时间之和，不能当成一次运行的经过时间；每阶段都独占一台假想设备。</p>
+    <div class="legend"><span><i class="swatch forward"></i>F：前向事件</span><span><i class="swatch backward"></i>B：反向事件</span><span>白色：该阶段未执行事件</span></div>
+    <div class="chart-wrap"><svg id="timeline" viewBox="0 0 1100 350" role="group" aria-label="四阶段模拟时间线；每个事件可用 Tab 键选择"></svg></div>
+    <div class="controls"><button id="previous" type="button">上一个事件</button><button id="next" type="button">下一个事件</button><span class="note">图内可用 ← / →、Home / End 查看；Tab 可依次进入各事件。</span></div>
+    <div id="event-info" class="event-info" aria-live="polite" aria-atomic="true">
+      <p id="event-title"></p><p id="event-time"></p><p id="event-pred"></p><p id="event-active"></p>
+    </div>
+    <p id="ratio-note" class="note"></p>
+  </section>
+  <section class="panel" aria-labelledby="stage-title">
+    <h2 id="stage-title">阶段账本</h2>
+    <div class="table-wrap"><table><thead><tr><th>阶段</th><th>忙碌</th><th>空闲</th><th>忙碌 / T</th><th>在途微批峰值</th><th>单微批声明载荷</th><th>声明载荷峰值</th></tr></thead><tbody id="stage-body"></tbody></table></div>
+    <p class="note">声明载荷只覆盖本实验约定保存的激活字节，区间为 [F 开始, B 结束)。它不包含参数、梯度、通信缓冲、输出回传或分配器；各阶段峰值也未必同时发生，不能相加称为整机显存峰值。同一时刻先完成全部结束事件并释放，再处理开始事件。</p>
+  </section>
+  <section class="panel" aria-labelledby="events-title">
+    <h2 id="events-title">64 个事件逐项查看</h2>
+    <p class="note">按保存的开始时间、阶段和 ID 展示。排序仅改变表格顺序；起止时间全部来自已有报告。点 ID 可在图中定位。</p>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>阶段 / 微批</th><th>类型</th><th>开始</th><th>结束</th><th>耗时</th><th>必须先完成</th><th>权重逻辑版本</th></tr></thead><tbody id="events-body"></tbody></table></div>
+  </section>
+  <details class="panel"><summary>查看每个变化时刻保存的活动快照</summary>
+    <p class="note">这里直接显示模拟器保存的快照。独立检查器已经按半开区间归属核对，页面不另生成活动事件。</p>
+    <div class="table-wrap"><table><thead><tr><th>时刻</th><th>阶段 0：微批 / 字节</th><th>阶段 1</th><th>阶段 2</th><th>阶段 3</th></tr></thead><tbody id="snapshots-body"></tbody></table></div>
+  </details>
+  <details class="panel"><summary>查看活动区间与来源身份</summary>
+    <div class="table-wrap"><table><thead><tr><th>阶段 / 微批</th><th>F 开始</th><th>B 结束（不含此点）</th><th>声明字节</th></tr></thead><tbody id="intervals-body"></tbody></table></div>
+    <p id="saved-checks" class="note"></p>
+    <div class="table-wrap"><table><thead><tr><th>固定源 / 合同</th><th>字节</th><th>SHA-256</th></tr></thead><tbody id="sources-body"></tbody></table></div>
+    <p class="note">SHA 用于核对文件字节一致，并非数字签名。只读 verify 会核目录里的结果和现行固定源码身份；此页面不执行 Python 或验证报告中的代码。</p>
+  </details>
+</main>
+<script id="saved-data" type="application/json">__LAB75_SAVED_JSON__</script>
+<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const ns = "http://www.w3.org/2000/svg";
+  const svgElement = (name, attrs = {}, text) => {
+    const element = document.createElementNS(ns, name);
+    Object.entries(attrs).forEach(([key, value]) => element.setAttribute(key, String(value)));
+    if (text !== undefined) element.textContent = text;
+    return element;
+  };
+  const cell = (row, text, className = "") => {
+    const element = document.createElement("td"); element.textContent = String(text);
+    element.className = className; row.appendChild(element); return element;
+  };
+  try {
+    const saved = JSON.parse($("saved-data").textContent);
+    if (saved.schema !== "lab75-viewer-v1" || saved.cases.length !== 4) throw new Error("保存的数据不是 Lab75 四图记录。");
+    const labels = {balanced: "阶段耗时均衡", slow_stage_1: "阶段 1 耗时加倍",
+      fill_drain_fifo_backward: "先填满后排空（反向按微批顺序）", synchronous_1f1b: "同步 1F1B"};
+    const select = $("case-select");
+    saved.cases.forEach((item, index) => {
+      const option = document.createElement("option"); option.value = String(index);
+      option.textContent = `${labels[item.case_id]} · ${labels[item.schedule]}`; select.appendChild(option);
+    });
+    for (const [path, identity] of Object.entries(saved.sources)) {
+      const row = document.createElement("tr"); cell(row, path); cell(row, identity.bytes);
+      const code = document.createElement("code"); code.textContent = identity.sha256;
+      cell(row, "").appendChild(code); $("sources-body").appendChild(row);
+    }
+    let current, events = [], selectedIndex = 0, bars = new Map(), rows = new Map();
+    function choose(index, focus = false) {
+      selectedIndex = Math.max(0, Math.min(events.length - 1, index));
+      const event = events[selectedIndex];
+      bars.forEach((bar, id) => {bar.classList.toggle("selected", id === event.id); bar.setAttribute("aria-pressed", String(id === event.id));});
+      rows.forEach((row, id) => row.classList.toggle("selected-row", id === event.id));
+      $("event-title").textContent = `${selectedIndex + 1} / ${events.length} · ${event.id} · 阶段 ${event.stage}，微批 ${event.microbatch}，${event.phase === "F" ? "前向" : "反向"}`;
+      $("event-time").textContent = `保存区间 [${event.start}, ${event.end})，耗时 ${event.duration} 个抽象单位；状态 ${event.status}；逻辑版本 ${event.logical_version}。`;
+      const predecessors = event.predecessors.map(id => {
+        const prior = events.find(e => e.id === id); return `${id}（结束 ${prior.end}）`;
+      });
+      $("event-pred").textContent = predecessors.length ? `前驱：${predecessors.join("；")}。` : "前驱：无，本事件从抽象时刻 0 开始。";
+      const interval = current.timeline.activation_intervals.find(x => x.stage === event.stage && x.microbatch === event.microbatch);
+      $("event-active").textContent = `该微批在本阶段的声明载荷：${interval.bytes} B，保存区间 [${interval.start}, ${interval.end})。`;
+      $("previous").disabled = selectedIndex === 0; $("next").disabled = selectedIndex === events.length - 1;
+      if (focus) bars.get(event.id).focus();
+    }
+    function showCase() {
+      current = saved.cases[Number(select.value)];
+      events = current.timeline.events.slice().sort((a,b) => a.start - b.start || a.stage - b.stage || a.id.localeCompare(b.id));
+      bars = new Map(); rows = new Map();
+      const stats = current.timeline.stats;
+      const durations = saved.fixture.cases.find(c => c.id === current.case_id);
+      $("chart-title").textContent = `${labels[current.case_id]} · ${labels[current.schedule]}`;
+      $("durations").textContent = `阶段 0 → 3：F 固定耗时 [${durations.forward_duration.join(", ")}]，B 固定耗时 [${durations.backward_duration.join(", ")}]；通信耗时在这个模型中设为 0。`;
+      $("makespan").textContent = stats.makespan;
+      $("total-busy").textContent = stats.total_device_busy;
+      $("total-idle").textContent = stats.total_device_idle;
+      $("ratio-note").textContent = current.case_id === "balanced"
+        ? `均衡例中的两个分母：空闲 / 理想忙碌 = ${saved.fixture.paper_expected_balanced.bubble_over_ideal.join(" / ")}；空闲 / 总经过时间 = ${saved.fixture.paper_expected_balanced.idle_over_total.join(" / ")}。不要把这两个比值混用。`
+        : "负载不均时，空闲还包含等待较慢阶段的时间。此处只展示保存的实际模拟账本，不套用均衡例的气泡比例。";
+      const svg = $("timeline"); svg.replaceChildren();
+      const left = 76, right = 1068, top = 54, rowHeight = 56, x = value => left + (right-left) * value / stats.makespan;
+      svg.appendChild(svgElement("title", {}, $("chart-title").textContent));
+      svg.appendChild(svgElement("desc", {}, "已保存模拟事件。横轴为抽象时间，每行是一台假想设备；蓝色前向，棕色反向。"));
+      for (let tick = 0; tick <= 8; tick++) {
+        const value = stats.makespan * tick / 8, at = x(value);
+        svg.appendChild(svgElement("line", {x1:at,x2:at,y1:top-16,y2:top+4*rowHeight-8,stroke:"#dfe7e3"}));
+        svg.appendChild(svgElement("text", {x:at,y:top+4*rowHeight+14,"text-anchor":"middle"}, String(Number(value.toFixed(2)))));
+      }
+      for (let stage=0; stage<4; stage++) {
+        svg.appendChild(svgElement("text", {x:8,y:top+stage*rowHeight+24}, `阶段 ${stage}`));
+      }
+      events.forEach((event, index) => {
+        const y = top + event.stage * rowHeight;
+        const description = `${event.id}，开始 ${event.start}，结束 ${event.end}，耗时 ${event.duration}`;
+        const bar = svgElement("rect", {x:x(event.start), y, width:x(event.end)-x(event.start), height:38,rx:3,
+          fill:event.phase === "F" ? "#287b90" : "#ad6423",class:"event",tabindex:0,role:"button","aria-label":description,"aria-pressed":"false"});
+        bar.appendChild(svgElement("title", {}, description));
+        bar.addEventListener("pointerenter", () => choose(index));
+        bar.addEventListener("focus", () => choose(index));
+        bar.addEventListener("click", () => choose(index, true));
+        bar.addEventListener("keydown", e => {
+          let target;
+          if (e.key === "ArrowLeft") target = index - 1;
+          if (e.key === "ArrowRight") target = index + 1;
+          if (e.key === "Home") target = 0;
+          if (e.key === "End") target = events.length - 1;
+          if (e.key === "Enter" || e.key === " ") target = index;
+          if (target !== undefined) {e.preventDefault(); choose(target, true);}
+        });
+        bars.set(event.id, bar); svg.appendChild(bar);
+        if (x(event.end)-x(event.start)>18) svg.appendChild(svgElement("text", {x:(x(event.start)+x(event.end))/2,y:y+24,"text-anchor":"middle",class:"bar-label"}, `${event.phase}${event.microbatch}`));
+      });
+      svg.appendChild(svgElement("text", {x:right,y:326,"text-anchor":"end"}, "抽象时间单位（非秒）"));
+      $("stage-body").replaceChildren();
+      for (let stage=0; stage<4; stage++) {
+        const row = document.createElement("tr");
+        [stage,stats.busy_by_stage[stage],stats.idle_by_stage[stage],stats.utilization_fractions[stage].join(" / "),
+          stats.inflight_peaks[stage],`${saved.fixture.saved_activation_bytes_per_microbatch_by_stage[stage]} B`,`${stats.payload_peaks_bytes[stage]} B`].forEach(value=>cell(row,value));
+        $("stage-body").appendChild(row);
+      }
+      $("events-body").replaceChildren();
+      events.forEach((event,index) => {
+        const row = document.createElement("tr"), button = document.createElement("button");
+        button.type = "button"; button.className = "event-button"; button.textContent = event.id;
+        button.addEventListener("click", () => {choose(index, true); $("event-info").scrollIntoView({block:"nearest"});});
+        cell(row, "").appendChild(button); cell(row,`${event.stage} / ${event.microbatch}`,"nowrap");
+        [event.phase,event.start,event.end,event.duration,event.predecessors.join(", ") || "无",event.logical_version].forEach(value=>cell(row,value));
+        rows.set(event.id,row); $("events-body").appendChild(row);
+      });
+      $("snapshots-body").replaceChildren();
+      current.timeline.activation_snapshots.forEach(snap => {
+        const row=document.createElement("tr"); cell(row,snap.time);
+        for(let stage=0;stage<4;stage++) cell(row,`[${snap.active_microbatches[stage].join(", ")}] / ${snap.bytes[stage]} B`);
+        $("snapshots-body").appendChild(row);
+      });
+      $("intervals-body").replaceChildren();
+      current.timeline.activation_intervals.slice().sort((a,b)=>a.stage-b.stage || a.microbatch-b.microbatch).forEach(interval => {
+        const row=document.createElement("tr"); [`${interval.stage} / ${interval.microbatch}`,interval.start,interval.end,interval.bytes].forEach(value=>cell(row,value));
+        $("intervals-body").appendChild(row);
+      });
+      $("saved-checks").textContent = `保存的关系检查：${current.checks.map(check=>`${check.name} (${check.status})`).join("；")}。`;
+      choose(0);
+    }
+    $("previous").addEventListener("click", () => choose(selectedIndex - 1, true));
+    $("next").addEventListener("click", () => choose(selectedIndex + 1, true));
+    select.addEventListener("change", showCase);
+    showCase();
+  } catch (error) {
+    $("error").hidden = false;
+    $("error").textContent = `无法显示保存的图表：${error.message}。请查看同目录 report.json，并用只读 verify 核对结果身份。`;
+  }
+})();
+</script>
+</body>
+</html>
