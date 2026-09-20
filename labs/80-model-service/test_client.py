@@ -114,6 +114,15 @@ class ClientTests(unittest.TestCase):
             {"index": 0, "message": {"content": "人工片段"}, "finish_reason": "length"}], "usage": USAGE}
         self.assertEqual(nonstream_result(json.dumps(item))["status"], "completed_length")
         self.assertEqual(nonstream_result('{"error":{"code":400}}')["status"], "server_error")
+        for field in ("id", "model"):
+            missing = dict(item)
+            del missing[field]
+            with self.assertRaises(ProtocolError):
+                nonstream_result(json.dumps(missing))
+        with self.assertRaises(ProtocolError):
+            nonstream_result(json.dumps(dict(item, usage="not-an-object")))
+        with self.assertRaises(ProtocolError):
+            nonstream_result('{"error":null}')
 
     def test_local_stop_preserves_prefix_and_closes_no_retry(self):
         response = FakeResponse(STREAM)

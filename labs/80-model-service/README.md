@@ -66,4 +66,4 @@ python -X utf8 labs/80-model-service/client.py --request labs/80-model-service/r
 python -X utf8 -m unittest discover -s labs/80-model-service -p test_client.py -v
 ```
 
-本批制作状态：源码已通过AST与JSON静态检查，独立审查和上述七项测试尚待执行；真实服务往返另按课程步骤进行。实际维护结果见`research/reading/inference-service-client-author-note.md`。整个实验目录中的`labs/runs/`受Git忽略规则排除；若要保留自己的记录，请另选备份位置。
+源码经独立静态审查后完成一轮上述七项测试，全部通过。实际执行只有人工字节解析和两个内存HTTP替身，没有建立网络连接或运行模型。真实服务往返另按课程步骤进行；维护记录见`research/reading/inference-service-client-author-note.md`。整个实验目录中的`labs/runs/`受Git忽略规则排除；若要保留自己的记录，请另选备份位置。

@@ -1,6 +1,6 @@
 # Lab80：作者检查与执行预算
 
-2026-09-21，root。初版路径为`labs/80-model-service/`，当前只完成代码、请求清单、静态AST与JSON解析；尚未进行单元测试，也未发送真实HTTP请求。研究依据及严格UTF-8、EOF、超时合同见inference-service-client-design.md。
+2026-09-21，root。初版路径为`labs/80-model-service/`。初次写本文时仅完成代码、请求清单、静态AST与JSON解析；后续独立审查与一轮测试已经完成，具体修订与实际结果追加在末节，不回改历史身份。没有发送真实HTTP请求。研究依据及严格UTF-8、EOF、超时合同见inference-service-client-design.md。
 
 ## 首次静态身份
 
@@ -28,4 +28,14 @@
 
 主动停止测试的FakeResponse一次交回整个短STREAM，所以保存body包含比已经解析显示更多的事件。这正好检验“已收字节”和“已消费事件”不能混为一谈；不将它作为服务器确实被取消的证据。原始fixture内的文字和usage都是人工设定，源码注释明确标记。
 
-测试范围不覆盖真实TCP、HTTP chunking实现、CUDA安装、服务端取消/KV释放或实际生成质量；这些有固定来源和完整读者设计，但不能由内存替身测试推出已运行通过。最终结果在实际运行后追加，不预写成功。
+测试范围不覆盖真实TCP、HTTP chunking实现、CUDA安装、服务端取消/KV释放或实际生成质量；这些有固定来源和完整读者设计，但不能由内存替身测试推出已运行通过。
+
+## 独立修订与唯一实际测试
+
+独立静态审查发现非流式response缺少与流式一致的id/model、usage及error对象检查。作者补足这些检查，在原有test_nonstream_length_and_error方法内加缺id、缺model、usage字符串、error:null四个拒绝断言，仍然七个测试方法。独立代理只定点回读并核身份，随后root全文接收初审及闭合记录。
+
+执行时client.py为13,122 B/SHA dfd38d34eb6473bb0a9ce759c5032ba83617315ca00c96b32c95b8c540a8e45a；test_client.py为6,832 B/SHA d1bdc728f9b55f41b8a26781006312f4b942a194c487ffab066f53bf188bc9d8。request.json未变。实际运行前再次AST/JSON检查这些文件，未导入任何模型依赖。
+
+唯一一轮unittest开始于2026-09-20T21:44:52.916626+00:00，七项全部通过，unittest报告0.012s，子进程退出0。完整命令、stdout/stderr、起止与输入SHA在`research/inference-service-client-test.json`。这0.012s只是一轮人工协议测试耗时，不是服务延迟或模型速度。
+
+实际范围与事前预算一致：两个内存HTTP替身各登记一次request，其余为短bytes/JSON；0真实HTTP、0socket、0服务、0模型、0旧Lab执行。测试后代码和请求清单冻结，没有反复重跑成功套件。README仅更新真实验证状态。

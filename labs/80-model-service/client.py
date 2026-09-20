@@ -152,7 +152,14 @@ def nonstream_result(body):
     if not isinstance(item, dict):
         raise ProtocolError("response must be a JSON object")
     if "error" in item:
+        if not isinstance(item["error"], dict):
+            raise ProtocolError("invalid error envelope")
         return {"status": "server_error", "error": item["error"], "text": ""}
+    for field in ("id", "model"):
+        if not isinstance(item.get(field), str) or not item[field]:
+            raise ProtocolError("missing response identity: " + field)
+    if item.get("usage") is not None and not isinstance(item["usage"], dict):
+        raise ProtocolError("usage must be an object or null")
     choices = item.get("choices")
     if not isinstance(choices, list) or len(choices) != 1:
         raise ProtocolError("this lab requires one text choice")

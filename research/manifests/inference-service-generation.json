@@ -1,0 +1,927 @@
+{
+  "schema": "llm-from-zero.fixed-source-reading.v1",
+  "topic": "1310 Chat generation, template, and terminal-state chain",
+  "status": "bounded_reading_complete; no runtime validation",
+  "local_date": "2026-09-21",
+  "timezone": "Asia/Shanghai",
+  "recorded_utc": "2026-09-20T21:35:04.860580+00:00",
+  "upstream": {
+    "repository": "https://github.com/vllm-project/vllm",
+    "tag": "v0.29.0",
+    "commit": "98dff2a81d747d1dba01a47f939f48c3526d4206",
+    "version_evidence": "Inherited fixed intake, not a new latest-version query"
+  },
+  "adopted_scope": {
+    "model": "Qwen/Qwen3-0.6B",
+    "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "protocol": "raw HTTP Chat Completions",
+    "n": 1,
+    "thinking_template_flag": false,
+    "tools": false,
+    "reasoning_parser": false,
+    "lora": false,
+    "remote_kv_connector": false,
+    "single_engine": true,
+    "purpose": "course-source explanation, not a tested deployment claim"
+  },
+  "reading_summary": {
+    "new_source_files": 19,
+    "full_short_files": 5,
+    "partial_large_files": 14,
+    "reused_source_or_model_metadata_files": 3,
+    "reading_jsonl_records": 22,
+    "complete_repository_read": false,
+    "source_retrieval_counts_as_read": false
+  },
+  "sources": [
+    {
+      "repo_path": "vllm/entrypoints/openai/chat_completion/serving.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/entrypoints/openai/chat_completion/serving.py",
+      "retrieved_utc": "2026-09-20T21:20:59.300790+00:00",
+      "path": ".references/inference-service/generation/source/vllm/entrypoints/openai/chat_completion/serving.py",
+      "bytes": 56242,
+      "sha256": "ea1f76074a9587c8054f54d30a6ba748b6a5fc4d90dd82c801504505c1da1f92",
+      "lines": 1305,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          1,
+          1213
+        ]
+      ],
+      "selected_complete_functions": {
+        "create_chat_completion": [
+          242,
+          256
+        ],
+        "_create_chat_completion": [
+          258,
+          415
+        ],
+        "chat_completion_stream_generator": [
+          450,
+          910
+        ],
+        "chat_completion_full_generator": [
+          912,
+          1212
+        ],
+        "render_chat_request": [
+          219,
+          240
+        ],
+        "_effective_chat_template_kwargs": [
+          189,
+          199
+        ]
+      },
+      "observation": "create/_create、render、全部stream/full generator及邻接短helpers实际逐段读取；1214–1305 logprob helper未读。采用n1、无tools/parser/LoRA，已读同函数其它分支不等于追完其下游。"
+    },
+    {
+      "repo_path": "vllm/entrypoints/openai/sse_keep_alive.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/entrypoints/openai/sse_keep_alive.py",
+      "retrieved_utc": "2026-09-20T21:20:59.707579+00:00",
+      "path": ".references/inference-service/generation/source/vllm/entrypoints/openai/sse_keep_alive.py",
+      "bytes": 2633,
+      "sha256": "2b68ae72d9beac7aa9c1fd5f6b44a1f12a24d8f61206dce7724e7a67ec632d9f",
+      "lines": 65,
+      "reading_status": "full",
+      "actual_line_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "selected_complete_functions": {
+        "with_sse_keep_alive": [
+          21,
+          33
+        ],
+        "_keep_alive_stream": [
+          36,
+          65
+        ]
+      },
+      "observation": "字面全文；默认不包装，启用保活时单个anext task、注释、不取消待完成advance，finally cancel/await/aclose；未执行异步程序。"
+    },
+    {
+      "repo_path": "vllm/entrypoints/generate/base/serving.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/entrypoints/generate/base/serving.py",
+      "retrieved_utc": "2026-09-20T21:22:02.914049+00:00",
+      "path": ".references/inference-service/generation/source/vllm/entrypoints/generate/base/serving.py",
+      "bytes": 13850,
+      "sha256": "35ec53f63e86a8c1725728911db0df44eb3101d8cd65e9b2f39d048956977bad",
+      "lines": 388,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          1,
+          65
+        ],
+        [
+          174,
+          222
+        ],
+        [
+          289,
+          323
+        ]
+      ],
+      "selected_complete_functions": {
+        "_preflight": [
+          174,
+          185
+        ],
+        "create_streaming_error_response": [
+          187,
+          202
+        ],
+        "_raise_if_error": [
+          204,
+          211
+        ],
+        "_convert_generation_error_to_streaming_response": [
+          213,
+          221
+        ],
+        "_with_kv_transfer_rejection_cleanup": [
+          289,
+          321
+        ]
+      },
+      "observation": "preflight、流错误转换、远程KV rejection cleanup完整；50–65仅时序helper开头，未读完整指标函数；普通无connector走直接await。"
+    },
+    {
+      "repo_path": "vllm/renderers/online_renderer.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/renderers/online_renderer.py",
+      "retrieved_utc": "2026-09-20T21:22:03.414712+00:00",
+      "path": ".references/inference-service/generation/source/vllm/renderers/online_renderer.py",
+      "bytes": 19046,
+      "sha256": "643e974eae3b48a711ed55b9178922222b4a8ffa0d5f761c1406ba248af71afe",
+      "lines": 477,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          1,
+          219
+        ],
+        [
+          310,
+          330
+        ],
+        [
+          379,
+          477
+        ]
+      ],
+      "selected_complete_functions": {
+        "render_chat": [
+          117,
+          218
+        ],
+        "validate_chat_template": [
+          310,
+          329
+        ],
+        "preprocess_chat": [
+          379,
+          477
+        ]
+      },
+      "observation": "构造/普通render_chat、validate_chat_template、preprocess_chat完整；Harmony/completion主体未读，warmup正文读取但未运行。"
+    },
+    {
+      "repo_path": "vllm/v1/engine/async_llm.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/v1/engine/async_llm.py",
+      "retrieved_utc": "2026-09-20T21:22:03.761211+00:00",
+      "path": ".references/inference-service/generation/source/vllm/v1/engine/async_llm.py",
+      "bytes": 50371,
+      "sha256": "46b1df9cb7466552e9ebd52f896eecc7e9e81bbf966077171f320366b7fcbbad",
+      "lines": 1241,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          1,
+          65
+        ],
+        [
+          348,
+          515
+        ],
+        [
+          625,
+          739
+        ],
+        [
+          824,
+          837
+        ]
+      ],
+      "selected_complete_functions": {
+        "add_request": [
+          348,
+          492
+        ],
+        "_add_request": [
+          494,
+          514
+        ],
+        "generate": [
+          625,
+          738
+        ],
+        "abort": [
+          824,
+          836
+        ]
+      },
+      "observation": "完整add_request/_add_request/generate/abort；只跟n1。generate q None边界、普通/CancelledError重抛、abort发送与queue关闭分清。未读output_handler全体/其它方法。"
+    },
+    {
+      "repo_path": "vllm/renderers/__init__.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/renderers/__init__.py",
+      "retrieved_utc": "2026-09-20T21:22:49.622267+00:00",
+      "path": ".references/inference-service/generation/source/vllm/renderers/__init__.py",
+      "bytes": 408,
+      "sha256": "4530bc00333f03bbdc58ee56bd78626eb4c171327f2734acfec41df3ed1a06a0",
+      "lines": 15,
+      "reading_status": "full",
+      "actual_line_ranges": [
+        [
+          1,
+          15
+        ]
+      ],
+      "selected_complete_functions": {},
+      "observation": "字面全文，仅确认BaseRenderer/ChatParams/registry具体定义路径，未执行导入。"
+    },
+    {
+      "repo_path": "vllm/entrypoints/serve/engine/serving.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/entrypoints/serve/engine/serving.py",
+      "retrieved_utc": "2026-09-20T21:22:50.009964+00:00",
+      "path": ".references/inference-service/generation/source/vllm/entrypoints/serve/engine/serving.py",
+      "bytes": 7253,
+      "sha256": "70143311acc2230b925e7f3603b8b9314f029ff5e98d5af990b3bdca691331f1",
+      "lines": 197,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          108,
+          139
+        ]
+      ],
+      "selected_complete_functions": {
+        "_base_request_id": [
+          117,
+          126
+        ]
+      },
+      "observation": "117–126完整_base_request_id：头优先default其次；相邻_log_inputs尾和_get_message_types头不计完整函数。"
+    },
+    {
+      "repo_path": "vllm/v1/engine/core_client.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/v1/engine/core_client.py",
+      "retrieved_utc": "2026-09-20T21:22:50.444851+00:00",
+      "path": ".references/inference-service/generation/source/vllm/v1/engine/core_client.py",
+      "bytes": 77608,
+      "sha256": "969832582303057621f5c3ced4561a6bcc2ecc73d4d79b4dd97da0e84cb43e6c",
+      "lines": 1887,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          65,
+          139
+        ],
+        [
+          1108,
+          1161
+        ]
+      ],
+      "selected_complete_functions": {
+        "make_client": [
+          90,
+          112
+        ],
+        "make_async_mp_client": [
+          116,
+          139
+        ],
+        "_send_input": [
+          1108,
+          1118
+        ],
+        "_send_input_message": [
+          1120,
+          1127
+        ],
+        "abort_requests_async": [
+          1154,
+          1156
+        ]
+      },
+      "observation": "完整make_client/make_async_mp_client确认单DP AsyncMPClient；选定发送/ABORT函数只是发送await，无utility式完成future。其它client实现未读。"
+    },
+    {
+      "repo_path": "vllm/v1/engine/output_processor.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/v1/engine/output_processor.py",
+      "retrieved_utc": "2026-09-20T21:22:50.850653+00:00",
+      "path": ".references/inference-service/generation/source/vllm/v1/engine/output_processor.py",
+      "bytes": 34469,
+      "sha256": "80a01067f4b3b351239506a3a1754dafdfc83cd162352d95545ba8ebed44c447",
+      "lines": 875,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          494,
+          573
+        ]
+      ],
+      "selected_complete_functions": {
+        "abort_requests": [
+          494,
+          555
+        ]
+      },
+      "observation": "494–555完整abort_requests含external/internal映射、队列abort输出；557后add_request只读开头，未读输出处理主循环。"
+    },
+    {
+      "repo_path": "vllm/v1/engine/core.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/v1/engine/core.py",
+      "retrieved_utc": "2026-09-20T21:22:51.218509+00:00",
+      "path": ".references/inference-service/generation/source/vllm/v1/engine/core.py",
+      "bytes": 106720,
+      "sha256": "f990e260cebf0826d08cfd30955c0c7a85b9af00504841b91759ca5bc7b036f6",
+      "lines": 2585,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          498,
+          516
+        ],
+        [
+          1534,
+          1577
+        ],
+        [
+          1770,
+          1805
+        ]
+      ],
+      "selected_complete_functions": {
+        "abort_requests": [
+          498,
+          504
+        ],
+        "_handle_client_request": [
+          1540,
+          1573
+        ]
+      },
+      "observation": "完整abort_requests与_handle_client_request，输入socket中ABORT双队列片段；未读整个IO/engine step/执行器。"
+    },
+    {
+      "repo_path": "vllm/v1/core/sched/scheduler.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/v1/core/sched/scheduler.py",
+      "retrieved_utc": "2026-09-20T21:22:51.590959+00:00",
+      "path": ".references/inference-service/generation/source/vllm/v1/core/sched/scheduler.py",
+      "bytes": 145701,
+      "sha256": "abca7134821e2fb5cc8572df5c4a0b570ecf702646254327bc786fc452074983",
+      "lines": 3096,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          2417,
+          2542
+        ],
+        [
+          2548,
+          2565
+        ],
+        [
+          2758,
+          2805
+        ]
+      ],
+      "selected_complete_functions": {
+        "finish_requests": [
+          2417,
+          2478
+        ],
+        "_free_request": [
+          2480,
+          2507
+        ],
+        "_free_blocks": [
+          2509,
+          2512
+        ],
+        "_free_request_blocks": [
+          2522,
+          2535
+        ],
+        "_drain_deferred_frees": [
+          2548,
+          2561
+        ],
+        "_connector_finished": [
+          2758,
+          2793
+        ]
+      },
+      "observation": "只跟finish/free/延后归还/connector结束；未读调度主算法、分配算法、GPU性能。相邻cow/free/request_remaining片段不当完整函数。"
+    },
+    {
+      "repo_path": "vllm/renderers/params.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/renderers/params.py",
+      "retrieved_utc": "2026-09-20T21:23:57.839059+00:00",
+      "path": ".references/inference-service/generation/source/vllm/renderers/params.py",
+      "bytes": 20056,
+      "sha256": "30104415b818465eb1114852104a9b52b9792a4eed9bc3f32a355d8cf33dd8e0",
+      "lines": 525,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          1,
+          144
+        ]
+      ],
+      "selected_complete_functions": {
+        "merge_kwargs": [
+          28,
+          40
+        ],
+        "ChatParams.with_defaults": [
+          99,
+          130
+        ],
+        "ChatParams.get_apply_chat_template_kwargs": [
+          132,
+          137
+        ]
+      },
+      "observation": "merge_kwargs/ChatParams方法完整；None与auto视缺省，false保留；TokenizeParams仅开头，不称其长度检查已读。"
+    },
+    {
+      "repo_path": "vllm/renderers/base.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/renderers/base.py",
+      "retrieved_utc": "2026-09-20T21:23:58.254657+00:00",
+      "path": ".references/inference-service/generation/source/vllm/renderers/base.py",
+      "bytes": 39328,
+      "sha256": "c3248fe16b7e499eab8a580a4c8581809d730681821990757ceeecf5148e33f4",
+      "lines": 1103,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          403,
+          436
+        ],
+        [
+          1065,
+          1103
+        ]
+      ],
+      "selected_complete_functions": {
+        "render_chat_async": [
+          1065,
+          1103
+        ],
+        "render_messages_async": [
+          422,
+          427
+        ]
+      },
+      "observation": "render_chat_async完整：arrival先于render/tokenize，后传process_for_engine；其余tokenization/processor内部未读；414–427抽象/默认方法读取。"
+    },
+    {
+      "repo_path": "vllm/renderers/registry.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/renderers/registry.py",
+      "retrieved_utc": "2026-09-20T21:23:58.654752+00:00",
+      "path": ".references/inference-service/generation/source/vllm/renderers/registry.py",
+      "bytes": 2849,
+      "sha256": "a08f893773e22d4b249726f2cec930ea70eb508f32a4903bacffba37b07fdf5b",
+      "lines": 88,
+      "reading_status": "full",
+      "actual_line_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "selected_complete_functions": {
+        "renderer_from_config": [
+          82,
+          88
+        ]
+      },
+      "observation": "字面全文，hf指HfRenderer；renderer_mode来自tokenizer_args_from_config，未追所有自动选择分支。"
+    },
+    {
+      "repo_path": "vllm/v1/core/kv_cache_manager.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/v1/core/kv_cache_manager.py",
+      "retrieved_utc": "2026-09-20T21:23:58.988378+00:00",
+      "path": ".references/inference-service/generation/source/vllm/v1/core/kv_cache_manager.py",
+      "bytes": 38462,
+      "sha256": "2213a68ea1a2f05b1d99de25a3f1daf4040d8d7fdd0e271d80b7ba9e1977a08d",
+      "lines": 879,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          566,
+          627
+        ]
+      ],
+      "selected_complete_functions": {
+        "free": [
+          566,
+          574
+        ],
+        "pop_blocks_for_free": [
+          595,
+          606
+        ]
+      },
+      "observation": "free与pop_blocks_for_free完整，转coordinator或只弹出登记；不等于清零或归还显存。其它相邻接口只读显式范围，reset_prefix_cache后半未读。"
+    },
+    {
+      "repo_path": "vllm/parser/__init__.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/parser/__init__.py",
+      "retrieved_utc": "2026-09-20T21:23:59.349098+00:00",
+      "path": ".references/inference-service/generation/source/vllm/parser/__init__.py",
+      "bytes": 380,
+      "sha256": "6a6283e16fde98f8c7c8b5c7da33ad8b788139e7403f40b44f186b3ee088ab9a",
+      "lines": 16,
+      "reading_status": "full",
+      "actual_line_ranges": [
+        [
+          1,
+          16
+        ]
+      ],
+      "selected_complete_functions": {},
+      "observation": "字面全文，定位ParserManager；不因imports算已读Harmony/DelegatingParser。"
+    },
+    {
+      "repo_path": "vllm/renderers/hf.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/renderers/hf.py",
+      "retrieved_utc": "2026-09-20T21:25:21.475555+00:00",
+      "path": ".references/inference-service/generation/source/vllm/renderers/hf.py",
+      "bytes": 48680,
+      "sha256": "2b24612a7163f176f205f9a976ebabafc2ac7840ed5516574b0776272c02ed26",
+      "lines": 1343,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          215,
+          315
+        ],
+        [
+          605,
+          803
+        ],
+        [
+          903,
+          930
+        ],
+        [
+          1056,
+          1176
+        ]
+      ],
+      "selected_complete_functions": {
+        "_try_get_processor_chat_template": [
+          218,
+          259
+        ],
+        "resolve_chat_template": [
+          262,
+          313
+        ],
+        "resolve_chat_template_kwargs": [
+          640,
+          668
+        ],
+        "safe_apply_chat_template": [
+          706,
+          801
+        ],
+        "render_messages_async": [
+          1056,
+          1174
+        ]
+      },
+      "observation": "processor/template优先级、kwargs变量筛选、safe_apply、HfRenderer构造与async messages完整；未读内容格式探测/消息多模态解析/helpers及所有fallback；未运行Jinja或Tokenizer。"
+    },
+    {
+      "repo_path": "vllm/parser/parser_manager.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/parser/parser_manager.py",
+      "retrieved_utc": "2026-09-20T21:25:21.893876+00:00",
+      "path": ".references/inference-service/generation/source/vllm/parser/parser_manager.py",
+      "bytes": 4623,
+      "sha256": "296e291ee2f640279faa4dbfc1550286785c9151348c64521d3bacc3b1813336",
+      "lines": 138,
+      "reading_status": "full",
+      "actual_line_ranges": [
+        [
+          1,
+          138
+        ]
+      ],
+      "selected_complete_functions": {
+        "get_parser": [
+          75,
+          138
+        ]
+      },
+      "observation": "字面全文；无tool/reasoning名字直接None，实际各parser实现未读。"
+    },
+    {
+      "repo_path": "vllm/entrypoints/openai/models/serving.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/entrypoints/openai/models/serving.py",
+      "retrieved_utc": "2026-09-20T21:25:22.313504+00:00",
+      "path": ".references/inference-service/generation/source/vllm/entrypoints/openai/models/serving.py",
+      "bytes": 13329,
+      "sha256": "2028c0f57d27cd8bb02ab25449855fbd5ae46818b4fb13217369f8feb0abd029",
+      "lines": 344,
+      "reading_status": "partial",
+      "actual_line_ranges": [
+        [
+          31,
+          78
+        ],
+        [
+          141,
+          165
+        ]
+      ],
+      "selected_complete_functions": {
+        "OpenAIServingModels.model_name": [
+          144,
+          147
+        ],
+        "OpenAIModelRegistry.show_available_models": [
+          64,
+          77
+        ],
+        "OpenAIServingModels.show_available_models": [
+          149,
+          165
+        ]
+      },
+      "observation": "基座registry名称/检查/列表与OpenAIServingModels model_name/show_available_models完整；data卡id为别名、root为model_path、max_model_len来自配置，附加LoRA卡另列；生成响应无LoRA时取第一个别名。adapter操作和完整HTTP路由未读。"
+    }
+  ],
+  "cache_files": [
+    {
+      "path": ".references/inference-service/generation/acquisition-1.json",
+      "bytes": 1131,
+      "sha256": "71d97a5f379568dc6fec6f1c95bf033f4b8ede61819b93029bb26173c0a37293"
+    },
+    {
+      "path": ".references/inference-service/generation/acquisition-2.json",
+      "bytes": 1590,
+      "sha256": "579a1b3ae7db9ca3708839ebde971945e444c2ea0c1730ebd58f91295f66bd2e"
+    },
+    {
+      "path": ".references/inference-service/generation/acquisition-3.json",
+      "bytes": 3114,
+      "sha256": "39857f13fffed9ad544e21fde5c3db42745294b06dd64fb03ff9074ce039b4c1"
+    },
+    {
+      "path": ".references/inference-service/generation/acquisition-4.json",
+      "bytes": 2517,
+      "sha256": "7cbaa6ce62ff371ebf1fd977140f0194d3d7235eea1739117107ff7a5ce4fba6"
+    },
+    {
+      "path": ".references/inference-service/generation/acquisition-5.json",
+      "bytes": 1556,
+      "sha256": "9b156234c9cb593c5e65564dc671b9ca53ad77d058323314fe12c148e1a77e5b"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/entrypoints/generate/base/serving.py",
+      "bytes": 13850,
+      "sha256": "35ec53f63e86a8c1725728911db0df44eb3101d8cd65e9b2f39d048956977bad"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/entrypoints/openai/chat_completion/serving.py",
+      "bytes": 56242,
+      "sha256": "ea1f76074a9587c8054f54d30a6ba748b6a5fc4d90dd82c801504505c1da1f92"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/entrypoints/openai/models/serving.py",
+      "bytes": 13329,
+      "sha256": "2028c0f57d27cd8bb02ab25449855fbd5ae46818b4fb13217369f8feb0abd029"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/entrypoints/openai/sse_keep_alive.py",
+      "bytes": 2633,
+      "sha256": "2b68ae72d9beac7aa9c1fd5f6b44a1f12a24d8f61206dce7724e7a67ec632d9f"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/entrypoints/serve/engine/serving.py",
+      "bytes": 7253,
+      "sha256": "70143311acc2230b925e7f3603b8b9314f029ff5e98d5af990b3bdca691331f1"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/parser/__init__.py",
+      "bytes": 380,
+      "sha256": "6a6283e16fde98f8c7c8b5c7da33ad8b788139e7403f40b44f186b3ee088ab9a"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/parser/parser_manager.py",
+      "bytes": 4623,
+      "sha256": "296e291ee2f640279faa4dbfc1550286785c9151348c64521d3bacc3b1813336"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/renderers/__init__.py",
+      "bytes": 408,
+      "sha256": "4530bc00333f03bbdc58ee56bd78626eb4c171327f2734acfec41df3ed1a06a0"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/renderers/base.py",
+      "bytes": 39328,
+      "sha256": "c3248fe16b7e499eab8a580a4c8581809d730681821990757ceeecf5148e33f4"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/renderers/hf.py",
+      "bytes": 48680,
+      "sha256": "2b24612a7163f176f205f9a976ebabafc2ac7840ed5516574b0776272c02ed26"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/renderers/online_renderer.py",
+      "bytes": 19046,
+      "sha256": "643e974eae3b48a711ed55b9178922222b4a8ffa0d5f761c1406ba248af71afe"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/renderers/params.py",
+      "bytes": 20056,
+      "sha256": "30104415b818465eb1114852104a9b52b9792a4eed9bc3f32a355d8cf33dd8e0"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/renderers/registry.py",
+      "bytes": 2849,
+      "sha256": "a08f893773e22d4b249726f2cec930ea70eb508f32a4903bacffba37b07fdf5b"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/v1/core/kv_cache_manager.py",
+      "bytes": 38462,
+      "sha256": "2213a68ea1a2f05b1d99de25a3f1daf4040d8d7fdd0e271d80b7ba9e1977a08d"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/v1/core/sched/scheduler.py",
+      "bytes": 145701,
+      "sha256": "abca7134821e2fb5cc8572df5c4a0b570ecf702646254327bc786fc452074983"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/v1/engine/async_llm.py",
+      "bytes": 50371,
+      "sha256": "46b1df9cb7466552e9ebd52f896eecc7e9e81bbf966077171f320366b7fcbbad"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/v1/engine/core.py",
+      "bytes": 106720,
+      "sha256": "f990e260cebf0826d08cfd30955c0c7a85b9af00504841b91759ca5bc7b036f6"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/v1/engine/core_client.py",
+      "bytes": 77608,
+      "sha256": "969832582303057621f5c3ced4561a6bcc2ecc73d4d79b4dd97da0e84cb43e6c"
+    },
+    {
+      "path": ".references/inference-service/generation/source/vllm/v1/engine/output_processor.py",
+      "bytes": 34469,
+      "sha256": "80a01067f4b3b351239506a3a1754dafdfc83cd162352d95545ba8ebed44c447"
+    }
+  ],
+  "reused_files": [
+    {
+      "path": ".references/inference-service/vllm-intake/source/vllm/entrypoints/openai/chat_completion/protocol.py",
+      "bytes": 48040,
+      "sha256": "8a1f1138f79557aa5b5add12e81b9745fd5e286fa35f0502a97f2a377d41665b",
+      "kind": "reused_fixed_upstream",
+      "reading_status": "partial",
+      "observation": "本轮完整to_sampling_params661–750确认DELTA/FINAL_ONLY与参数传递；build_chat_params只继承上一批明确已读函数，不称本轮再次全文。",
+      "actual_line_ranges": [
+        [
+          650,
+          751
+        ]
+      ],
+      "inherited_prior_reading_ranges": [
+        [
+          570,
+          605
+        ]
+      ]
+    },
+    {
+      "path": ".references/inference-service/vllm-intake/source/vllm/entrypoints/serve/utils/api_utils.py",
+      "bytes": 13685,
+      "sha256": "2a489ca888e0ab1803f5561e29fb8c1f0c30149b56f0ae5f10917ae570596ee0",
+      "kind": "reused_fixed_upstream",
+      "reading_status": "partial",
+      "observation": "本轮完整should_include_usage289–301；with_cancellation只继承上一批全文片段。",
+      "actual_line_ranges": [
+        [
+          289,
+          303
+        ]
+      ],
+      "inherited_prior_reading_ranges": [
+        [
+          1,
+          147
+        ]
+      ]
+    },
+    {
+      "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer_config.json",
+      "bytes": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "kind": "reused_fixed_model_metadata",
+      "reading_status": "json_subfield_partial",
+      "observation": "模板尾部enable_thinking is false时加入闭合think块，属于输入前缀。仅JSON/短模板文本，不读取权重，不执行渲染。",
+      "actual_scope": {
+        "json_pointers": [
+          "/tokenizer_class",
+          "/chat_template"
+        ],
+        "decoded_template_line_ranges": [
+          [
+            81,
+            89
+          ]
+        ],
+        "decoded_template_total_lines": 89
+      }
+    }
+  ],
+  "unchanged_prior_package": [
+    {
+      "path": "research/reading/inference-service-vllm-intake.md",
+      "bytes": 21204,
+      "sha256": "77e535c8f9a997343051e52e3f685a687b22640a511211da9fc701ba3c6be91e",
+      "scope": "Inherited prior completed intake; exact bytes checked unchanged, not a new claim of rereading every underlying file."
+    },
+    {
+      "path": "research/reading/inference-service-vllm-intake-reading.jsonl",
+      "bytes": 20337,
+      "sha256": "b0eb2b464f7ffda42266863e80372d4cb7e449ceb2e75c643c94fa6ffda9e2aa",
+      "scope": "Inherited prior completed intake; exact bytes checked unchanged, not a new claim of rereading every underlying file."
+    },
+    {
+      "path": "research/manifests/inference-service-vllm-intake.json",
+      "bytes": 33997,
+      "sha256": "b529c323fb1679291d56b75f5ac9949c2ea614e6ba5885dc38176e1b9dea5e65",
+      "scope": "Inherited prior completed intake; exact bytes checked unchanged, not a new claim of rereading every underlying file."
+    }
+  ],
+  "products": [
+    {
+      "path": "research/reading/inference-service-generation-notes.md",
+      "bytes": 20695,
+      "sha256": "f66a8bb1cd0e1ff009ad5b0bf580fed0ad9580ce0e5ea8e09480554b6530f6e9",
+      "lines": 215
+    },
+    {
+      "path": "research/reading/inference-service-generation-reading.jsonl",
+      "bytes": 19903,
+      "sha256": "d07aecd74763987014d082163ff32fc05a2fe2fbe0cacc161f769042412936f6",
+      "lines": 22
+    }
+  ],
+  "findings_for_authors": [
+    "Request kwargs non-None/non-auto override server defaults; explicit false is preserved. Formal ChatCompletionRequest control fields remain a separate merge layer.",
+    "Original Qwen template adds a closed think block to the input prefix when enable_thinking is false; this is not model-generated reasoning.",
+    "Without tool/reasoning parser names, ParserManager returns None; plain path emits content from engine output text.",
+    "Body response id prefixes base id with chatcmpl-; request header takes precedence over body request_id. Internal engine id is distinct.",
+    "Without LoRA, response.model is the first base-model name; model-list data enumerates aliases with root=model_path and configured max_model_len.",
+    "Stream role-empty chunk, content delta, terminal delta+finish_reason, optional empty-choices usage, and DONE must be classified separately.",
+    "Caught stream errors may be followed by DONE, so DONE alone is not successful completion; canceled transport may have neither usage nor DONE.",
+    "AsyncLLM cancellation with a returned collector invokes internal-id abort. ABORT send completion is not a scheduler/KV-cleanup acknowledgment.",
+    "Scheduler can defer block return until in-flight writes finish. KV-manager release is not a measured GPU-memory drop."
+  ],
+  "explicit_limits": [
+    "No complete Transformers or Starlette implementation audit; actual renderer selection and transport cancellation timing remain unexecuted.",
+    "The q-is-None cancellation interval during add_request is not proven fully cleaned; no race or leak reproduced.",
+    "No full scheduler, output-handler, coordinator/refcount/allocator, remote connector, or backend audit.",
+    "HTTP error schema and TTFT statistics are separate bounded protocol-agent work; only already-read locations shared.",
+    "No all-stop-criteria proof, quality guarantee, GPU performance, service-capacity result, or invented output."
+  ],
+  "execution": {
+    "upstream_imports": 0,
+    "tokenizer_or_jinja_evaluations": 0,
+    "models": 0,
+    "services": 0,
+    "http_generation_requests": 0,
+    "vllm_cli_calls": 0,
+    "new_labs": 0,
+    "benchmarks": 0,
+    "cancellation_simulations": 0,
+    "weight_or_binary_downloads": 0,
+    "installations": 0,
+    "git_mutations": 0,
+    "permitted_operations": "fixed text download, passive file/JSON inspection, line-range bookkeeping, SHA identity checks"
+  },
+  "validation": "Successful downloaded text identities match acquisition metadata. Ledger ranges fit files and marked complete functions lie inside read ranges. All cache, products, reused files, and prior intake identities checked from disk bytes. No algorithm/API/runtime test.",
+  "self_hash_policy": "Manifest does not include its own hash; final handoff reports the read_bytes identity."
+}

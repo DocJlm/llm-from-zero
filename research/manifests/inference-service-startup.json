@@ -1,0 +1,601 @@
+{
+  "schema": "llm-from-zero.inference-service-startup.v1",
+  "status": "bounded_source_and_metadata_research_complete_installation_design_unexecuted",
+  "created_utc": "2026-09-20T21:36:43.781310+00:00",
+  "vllm_version": "0.29.0",
+  "commit": "98dff2a81d747d1dba01a47f939f48c3526d4206",
+  "source_scope": "normal single API frontend startup, adopted CLI/config fields, Qwen3 native registration; selected metadata and installation conditions",
+  "execution_counts": {
+    "wheel_body_downloads": 0,
+    "model_body_downloads": 0,
+    "package_installs": 0,
+    "resolver_runs": 0,
+    "torch_or_vllm_imports": 0,
+    "cli_or_help_runs": 0,
+    "service_starts": 0,
+    "model_or_benchmark_calls": 0
+  },
+  "research_artifacts": [
+    {
+      "path": "research/reading/inference-service-startup-notes.md",
+      "bytes": 17749,
+      "sha256": "404885e3762e511bcf869f2751707fb0023e784b50a7f899b4732b9573b6d76b"
+    },
+    {
+      "path": "research/reading/inference-service-startup-reading.jsonl",
+      "bytes": 21212,
+      "sha256": "f83e16fd41edbc5823b15fb3a5feda754ef8643f56839f576d04a04c849cf9d5"
+    }
+  ],
+  "reading_records": 29,
+  "source_records": [
+    {
+      "id": "S01",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/source/vllm/entrypoints/cli/main.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/entrypoints/cli/main.py",
+      "status": "full_file",
+      "actual_scope": "1–103",
+      "teaching_observation": "console main registers subcommands, parses, validates and dispatches; not an inference loop",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 3510,
+      "sha256": "70f8b27493fd62b8675434b08a90c7379a8c4732a68b505fd08b43c35c60ecbb",
+      "file_lines": 103
+    },
+    {
+      "id": "S02",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/source/vllm/entrypoints/launchers/api_server/entry.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/entrypoints/launchers/api_server/entry.py",
+      "status": "full_file",
+      "actual_scope": "1–230",
+      "teaching_observation": "normal run_server -> setup socket -> engine async context -> application -> serve_http; shutdown calls observed, no all-failure guarantee",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 7748,
+      "sha256": "db689f8486e5d2c9eb59d347e03a27ce837d014f8d3d7f84d55a0e382813ca84",
+      "file_lines": 230
+    },
+    {
+      "id": "S03",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/source/vllm/model_executor/models/qwen3.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/model_executor/models/qwen3.py",
+      "status": "full_file",
+      "actual_scope": "1–339",
+      "teaching_observation": "native Qwen3 attention/decoder/CausalLM with QK norm, RoPE, inherited Qwen2 pieces, optional tied head; registry support is not load validation",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 12609,
+      "sha256": "6ade9b12f4c7a4d670fe2e4dd778049bbe0a94fe2ba61a149d9706587a280e28",
+      "file_lines": 339
+    },
+    {
+      "id": "S04",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/source/requirements/common.txt",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/requirements/common.txt",
+      "status": "full_file",
+      "actual_scope": "1–58",
+      "teaching_observation": "current Transformers/HF hub and API dependencies differ from earlier textbook environment",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 3221,
+      "sha256": "aa482a5d01a5e71158bca06f3772fc6d9bceaf68ab47e96fb7f45f46fc87eb1b",
+      "file_lines": 58
+    },
+    {
+      "id": "S05",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/source/requirements/cuda.txt",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/requirements/cuda.txt",
+      "status": "full_file",
+      "actual_scope": "1–36",
+      "teaching_observation": "torch2.13/vision.28/audio2.11 and cu13 DSL requirements; requirements extra-index/cubin list is not identical to published wheel metadata",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 1245,
+      "sha256": "1bcca767ba1e8de38aacc19755e20bc2fca2da77e1b0b25ef68be021d96ebfc1",
+      "file_lines": 36
+    },
+    {
+      "id": "S06",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/source/pyproject.toml",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/pyproject.toml",
+      "status": "selected_ranges",
+      "actual_scope": "1–90, adopted packaging/entry 1–48",
+      "teaching_observation": "Requires-Python>=3.10,<3.15 and vllm console entry; linter tail not adopted",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 5388,
+      "sha256": "d45403b9cf0657df2ee5e659723fc386c31f6a688cca5d886db514881d53ee4b",
+      "file_lines": 195
+    },
+    {
+      "id": "S07",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/source/vllm/engine/arg_utils.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/engine/arg_utils.py",
+      "status": "selected_ranges",
+      "actual_scope": "885–919;949–969;1264–1281;1585–1603;1788–1907;2075–2119;2400–2455;2872–2998",
+      "teaching_observation": "adopted CLI options pass to model/cache/scheduler; max-num-seqs CLI None is resolved dynamically; enable-log-requests False",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 129077,
+      "sha256": "950cb3b650c081d6d36d43d73e3ecd669b44eabd4fe8395b92e399c7a89b8011",
+      "file_lines": 2998,
+      "complete_functions_or_classes_read": [
+        "from_cli_args 1789–1797",
+        "create_model_config 1799–1878",
+        "_set_default_max_num_seqs_and_batched_tokens_args 2872–2961",
+        "AsyncEngineArgs class 2964–2990"
+      ]
+    },
+    {
+      "id": "S08",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/source/vllm/config/model.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/config/model.py",
+      "status": "selected_ranges",
+      "actual_scope": "55–226;290–346;517–566;727–771;907–947;1680–1768;1998–2022;2167–2179;2222–2357;2384–2521",
+      "teaching_observation": "model alias/dtype/context constraints; generation-config=vllm skips model sampling defaults but special tokens can still be read",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 105476,
+      "sha256": "de2309f4f710f04588ac0835e1cfd215e1310bcb136bf53142685c926256a27c",
+      "file_lines": 2521,
+      "complete_functions_or_classes_read": [
+        "validators 909–947",
+        "try_get_generation_config 1680–1713",
+        "get_diff_sampling_param 1715–1768",
+        "ModelConfig.get_and_verify_max_len 1998–2022",
+        "get_served_model_name 2167–2179",
+        "str_dtype_to_torch_dtype 2238–2239",
+        "dtype validation/resolution helpers 2251–2357",
+        "_get_and_verify_max_len 2384–2521"
+      ]
+    },
+    {
+      "id": "S09",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/source/vllm/config/cache.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/config/cache.py",
+      "status": "selected_ranges",
+      "actual_scope": "106–124;228–242",
+      "teaching_observation": "GPU utilization actual default .92 with (0,1] constraint; explicit KV bytes take precedence; budget not guarantee",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 16565,
+      "sha256": "3ddbd0eae79ba62fd9cbc5131532030133b9b3c038595eb838276369a115810b",
+      "file_lines": 351
+    },
+    {
+      "id": "S10",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/source/vllm/config/scheduler.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/config/scheduler.py",
+      "status": "selected_ranges",
+      "actual_scope": "35–77;262–320",
+      "teaching_observation": "max-num-seqs per iteration, distinct queued-request cap; batch token/model length validations",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 14186,
+      "sha256": "f1f70b83527ee2ccc78bf186d418739d2616de1f96834ad0bbb65f42b6a41787",
+      "file_lines": 320,
+      "complete_functions_or_classes_read": [
+        "__post_init__ 262–282",
+        "verify_max_model_len 284–320"
+      ]
+    },
+    {
+      "id": "S11",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/source/vllm/model_executor/models/registry.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/model_executor/models/registry.py",
+      "status": "selected_ranges",
+      "actual_scope": "194–204;878–955;1057–1081;1165–1189;1275–1402;1476–1500",
+      "teaching_observation": "Qwen3 mapping, lazy class lookup, native resolve route; did not audit all model registrations or inspect cache implementation",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 63102,
+      "sha256": "fef8293fe19cef01768a4c5bd8adc05e120202f1c1597eb264d090672894fbd7",
+      "file_lines": 1547,
+      "complete_functions_or_classes_read": [
+        "_BaseRegisteredModel 891–898",
+        "_RegisteredModel 901–921",
+        "_LazyRegisteredModel.load_model_cls 1058–1060",
+        "module _try_load_model_cls 1063–1075",
+        "registry _try_load_model_cls 1177–1181",
+        "registry _try_inspect_model_cls 1183–1187",
+        "inspect_model_cls 1285–1335",
+        "resolve_model_cls 1337–1389",
+        "_resolve_module_name 1480–1486"
+      ]
+    },
+    {
+      "id": "S12",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/vllm-intake/source/docs/getting_started/installation/gpu.cuda.inc.md",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/docs/getting_started/installation/gpu.cuda.inc.md",
+      "status": "reread_selected_ranges_from_existing_fixed_cache",
+      "actual_scope": "1–48",
+      "teaching_observation": "fixed source doc says CUDA12.9/CC>=7.5; preserve discrepancy with wheel dependencies",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 27729,
+      "sha256": "3650ca986a19aa2bf882ab21795de6880235e8bc47f0838ba53242c6b0e0ea19",
+      "file_lines": 528
+    },
+    {
+      "id": "S13",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/vllm-intake/source/vllm/entrypoints/cli/serve.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/entrypoints/cli/serve.py",
+      "status": "reread_selected_ranges_from_existing_fixed_cache",
+      "actual_scope": "1–177",
+      "teaching_observation": "positional model takes priority; normal single API front-end path; not full file or headless/multiprocess internals",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 15963,
+      "sha256": "1eacebf2b301302d91e4244a7c3846cb5954778a49e0f3a6789216b2751697e0",
+      "file_lines": 410,
+      "complete_functions_or_classes_read": [
+        "ServeSubcommand 45–171",
+        "cmd_init 174–175"
+      ]
+    },
+    {
+      "id": "S14",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/vllm-intake/source/vllm/entrypoints/launchers/launcher.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/entrypoints/launchers/launcher.py",
+      "status": "reread_selected_ranges_from_existing_fixed_cache",
+      "actual_scope": "228–282",
+      "teaching_observation": "socket binds args.host or empty host before engine init; full normal setup read",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 9361,
+      "sha256": "393c213ea68e12936e2ed018d4b6bc9368049bf0c26ab135790ac4fee15772ed",
+      "file_lines": 282,
+      "complete_functions_or_classes_read": [
+        "validate_api_server_args 229–243",
+        "setup_server 248–282"
+      ]
+    },
+    {
+      "id": "S15",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/vllm-intake/source/vllm/entrypoints/launchers/cli_args.py",
+      "url": "https://raw.githubusercontent.com/vllm-project/vllm/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/entrypoints/launchers/cli_args.py",
+      "status": "reread_selected_ranges_from_existing_fixed_cache",
+      "actual_scope": "1–150;209–257;318–327;373–447",
+      "teaching_observation": "request-ID flag field plus generic underscore->hyphen registration; host/port defaults; validation tail not completed",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 20866,
+      "sha256": "7f4388428da9a2b2922153816b8f48f3ed1bca4be1a436c6a6f6e6820291c14c",
+      "file_lines": 463,
+      "complete_functions_or_classes_read": [
+        "BaseFrontendArgs.add_cli_args 224–246",
+        "make_arg_parser 373–417"
+      ]
+    },
+    {
+      "id": "S16",
+      "read_date": "2026-09-21",
+      "path": "research/reading/inference-service-vllm-intake.md",
+      "url": null,
+      "status": "full_local_intake",
+      "actual_scope": "whole local note",
+      "teaching_observation": "inherit tag resolution and bounded prior reading; not counted as rereading all upstream",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 21204,
+      "sha256": "77e535c8f9a997343051e52e3f685a687b22640a511211da9fc701ba3c6be91e",
+      "file_lines": 163
+    },
+    {
+      "id": "S17",
+      "read_date": "2026-09-21",
+      "path": "research/manifests/inference-local-qwen-artifacts.json",
+      "url": null,
+      "status": "selected_json_fields",
+      "actual_scope": "schema/status/scope; original identity and all_file_metadata_reported_by_hf; derivative header incidentally shown",
+      "teaching_observation": "original revision and ten-file metadata inherited; no weight download or conversion provenance inference",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 16470,
+      "sha256": "7ccb5cf9a35ee49f1563d0f93a9afe54c57d672472e05a4180ab8bb03d80bc48"
+    },
+    {
+      "id": "S18",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-local/qwen-artifacts/base-pinned-api.json",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-0.6B/revision/c1899de289a04d12100db370d81485cdf75e47ca?blobs=true",
+      "status": "selected_json_fields",
+      "actual_scope": "/id,/sha,/pipeline_tag,/config/architectures,/config/model_type",
+      "teaching_observation": "original API declares Qwen3ForCausalLM/qwen3, matching native registry; not downloaded config.json byte verification",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 9940,
+      "sha256": "19169f9c9fe1f02cc1841c2a2e0ddb8f709405776968a4ce8d6cdc3c783a3f1b"
+    },
+    {
+      "id": "S19",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/pypi-vllm-0.29.0.json",
+      "url": "https://pypi.org/pypi/vllm/0.29.0/json",
+      "status": "selected_json_fields",
+      "actual_scope": "info name/version/requires_python/requires_dist; urls distribution filenames, tags, digests, sizes, yanked state; descriptions not read in full",
+      "teaching_observation": "cp38-abi3 manylinux2_28 wheels; actual Python bound >=3.10,<3.15",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 13197,
+      "sha256": "273f4fcb8f313f8f48554a9ec56a55415bfbe579ee34d7146673a0926e287af9"
+    },
+    {
+      "id": "S20",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/pypi-torch-2.13.0.json",
+      "url": "https://pypi.org/pypi/torch/2.13.0/json",
+      "status": "selected_json_fields",
+      "actual_scope": "info name/version/requires_python/requires_dist; urls distribution filenames, tags, digests, sizes, yanked state; descriptions not read in full",
+      "teaching_observation": "Linux cp312 direct CUDA toolkit13.0.3 dependency",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 58732,
+      "sha256": "c0e4cf7af1f61c444f3d26746fd929b377bfb809d126af2dc64fcf33b33b0f79"
+    },
+    {
+      "id": "S21",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/pypi-torchaudio-2.11.0.json",
+      "url": "https://pypi.org/pypi/torchaudio/2.11.0/json",
+      "status": "selected_json_fields",
+      "actual_scope": "info name/version/requires_python/requires_dist; urls distribution filenames, tags, digests, sizes, yanked state; descriptions not read in full",
+      "teaching_observation": "null PyPI dependency field does not prove ABI compatibility",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 31522,
+      "sha256": "68db88b7093fcc0698a5171ef65a2bf7427a472b378a796bad943618714f7cef"
+    },
+    {
+      "id": "S22",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/pypi-torchvision-0.28.0.json",
+      "url": "https://pypi.org/pypi/torchvision/0.28.0/json",
+      "status": "selected_json_fields",
+      "actual_scope": "info name/version/requires_python/requires_dist; urls distribution filenames, tags, digests, sizes, yanked state; descriptions not read in full",
+      "teaching_observation": "cp312 metadata pins torch2.13.0, matches vLLM declared torch",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 27341,
+      "sha256": "d4dc1744c6de980e514490f80a3432f6d0b7c5e5d84e0bce8de1773f11462cac"
+    },
+    {
+      "id": "S23",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/vllm-wheel-x86_64.metadata",
+      "url": "https://files.pythonhosted.org/packages/ca/09/7f79450e21bd1c2a0897ab946a544816a4f7e04c54f0ca49849b14b12d6a/vllm-0.29.0-cp38-abi3-manylinux_2_28_x86_64.whl.metadata",
+      "status": "complete_metadata_header_only",
+      "actual_scope": "header lines 1–140, every Requires-Dist and extra marker; body/project description not read in full",
+      "teaching_observation": "PEP658 sidecar fetched, never wheel archive; declared compatibility is not resolver/ABI success",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 11466,
+      "sha256": "0ac8fa9c37e274b48142fd8d185e347fe368a4a3cd92fb793baa05403193eb44"
+    },
+    {
+      "id": "S24",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/torch-cp312-x86_64.metadata",
+      "url": "https://files.pythonhosted.org/packages/f3/82/fea946351658e6534db52d2cc12bc53087cbf87f9440c5f180f367c1950b/torch-2.13.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata",
+      "status": "complete_metadata_header_only",
+      "actual_scope": "header lines 1–151, every Requires-Dist and extra marker; body/project description not read in full",
+      "teaching_observation": "PEP658 sidecar fetched, never wheel archive; declared compatibility is not resolver/ABI success",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 38460,
+      "sha256": "63e791c950d477e7107e22f186e91ae81fbca5beec545c013a71edbde72f6c00"
+    },
+    {
+      "id": "S25",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/torchaudio-cp312-x86_64.metadata",
+      "url": "https://files.pythonhosted.org/packages/88/d8/d6d0f896e064aa67377484efef4911cdcc07bce2929474e1417cc0af18c2/torchaudio-2.11.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata",
+      "status": "complete_metadata_header_only",
+      "actual_scope": "header lines 1–37, every Requires-Dist and extra marker; body/project description not read in full",
+      "teaching_observation": "PEP658 sidecar fetched, never wheel archive; declared compatibility is not resolver/ABI success",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 6861,
+      "sha256": "1ac77b6a77750febc5fe4921ac29d43b3cebf5b191d03c0e1413cab7e343ac31"
+    },
+    {
+      "id": "S26",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/torchvision-cp312-x86_64.metadata",
+      "url": "https://files.pythonhosted.org/packages/93/e4/e9b2495d0d57b9f60d63c57d0a910410a81b4b073bf70917bef815291119/torchvision-0.28.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata",
+      "status": "complete_metadata_header_only",
+      "actual_scope": "header lines 1–18, every Requires-Dist and extra marker; body/project description not read in full",
+      "teaching_observation": "PEP658 sidecar fetched, never wheel archive; declared compatibility is not resolver/ABI success",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 5608,
+      "sha256": "ae92651b9b70a45a22f299c355a779d75e7705089cb33164a35722e7a73dc581"
+    },
+    {
+      "id": "S27",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/nvidia-cuda-13.0.3-release-notes.html",
+      "url": "https://docs.nvidia.com/cuda/archive/13.0.3/cuda-toolkit-release-notes/index.html",
+      "status": "selected_rendered_sections",
+      "actual_scope": "web rendered driver section lines75–115 and196–207; tables2/3 adopted; other printed library sections not counted as full reading",
+      "teaching_observation": "CUDA13 minor family R580 differs from Update3 corresponding >=580.126.20; new functionality may require newer driver",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 91796,
+      "sha256": "3555785090045be6ed393cfc5696321b4971ec57af10b99d6629f348b38f7c5b"
+    },
+    {
+      "id": "S28",
+      "read_date": "2026-09-21",
+      "path": ".references/inference-service/startup/nvidia-cuda-minor-compatibility.html",
+      "url": "https://docs.nvidia.com/deploy/cuda-compatibility/minor-version-compatibility.html",
+      "status": "selected_rendered_sections_with_html_cache",
+      "actual_scope": "rendered lines15–89 text and tables, not Figure3 image; cached HTML title confirmed during final inventory",
+      "teaching_observation": "R580 minor compatibility lower bound has new-feature/PTX caveats, not complete workload guarantee",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service",
+      "bytes": 28913,
+      "sha256": "b07e04eedefee03faf62d1a27141f0cc80cc44655769280b2099c7dd8269f2ee"
+    },
+    {
+      "id": "S29",
+      "read_date": "2026-09-21",
+      "path": null,
+      "url": "https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/",
+      "status": "selected_web_rendered_sections_no_html_cache",
+      "actual_scope": "ABI section and manylinux section rendered lines137–177; urllib403",
+      "teaching_observation": "abi3 means CPython stable ABI; manylinux2_28 requires glibc2.28+ and architecture match",
+      "execution": "text/metadata reading only; no package import, CLI, resolver, model or service"
+    }
+  ],
+  "cache_inventory": [
+    {
+      "path": ".references/inference-service/startup/acquisition-compatibility.json",
+      "bytes": 1260,
+      "sha256": "389ad025f26650796037544396782096b8ffe27c9865311f6ed62a25e72c60f1"
+    },
+    {
+      "path": ".references/inference-service/startup/acquisition-direct-dependency-metadata.json",
+      "bytes": 1971,
+      "sha256": "8f4eb5a56d3de1d6188e517d8e7db6fa7625cd13445ae4ced9945d649ca48887"
+    },
+    {
+      "path": ".references/inference-service/startup/acquisition-metadata.json",
+      "bytes": 1586,
+      "sha256": "55d8674b3c7a118bbda694436d086629ebd8d7221b0e499c29fa4e5c782cb925"
+    },
+    {
+      "path": ".references/inference-service/startup/acquisition-scheduler.json",
+      "bytes": 295,
+      "sha256": "14eb8aac627392acc9220f2aee04c37d1e527552645049e5438e49b86ee4e1a1"
+    },
+    {
+      "path": ".references/inference-service/startup/acquisition.json",
+      "bytes": 5841,
+      "sha256": "e63152a8811219d5dc9f0bd2d01ff9a50007c4157eb2884ba557b13a5c13498a"
+    },
+    {
+      "path": ".references/inference-service/startup/nvidia-cuda-13.0.3-release-notes.html",
+      "bytes": 91796,
+      "sha256": "3555785090045be6ed393cfc5696321b4971ec57af10b99d6629f348b38f7c5b"
+    },
+    {
+      "path": ".references/inference-service/startup/nvidia-cuda-minor-compatibility.html",
+      "bytes": 28913,
+      "sha256": "b07e04eedefee03faf62d1a27141f0cc80cc44655769280b2099c7dd8269f2ee"
+    },
+    {
+      "path": ".references/inference-service/startup/pypi-torch-2.13.0.json",
+      "bytes": 58732,
+      "sha256": "c0e4cf7af1f61c444f3d26746fd929b377bfb809d126af2dc64fcf33b33b0f79"
+    },
+    {
+      "path": ".references/inference-service/startup/pypi-torchaudio-2.11.0.json",
+      "bytes": 31522,
+      "sha256": "68db88b7093fcc0698a5171ef65a2bf7427a472b378a796bad943618714f7cef"
+    },
+    {
+      "path": ".references/inference-service/startup/pypi-torchvision-0.28.0.json",
+      "bytes": 27341,
+      "sha256": "d4dc1744c6de980e514490f80a3432f6d0b7c5e5d84e0bce8de1773f11462cac"
+    },
+    {
+      "path": ".references/inference-service/startup/pypi-vllm-0.29.0.json",
+      "bytes": 13197,
+      "sha256": "273f4fcb8f313f8f48554a9ec56a55415bfbe579ee34d7146673a0926e287af9"
+    },
+    {
+      "path": ".references/inference-service/startup/source/pyproject.toml",
+      "bytes": 5388,
+      "sha256": "d45403b9cf0657df2ee5e659723fc386c31f6a688cca5d886db514881d53ee4b"
+    },
+    {
+      "path": ".references/inference-service/startup/source/requirements/common.txt",
+      "bytes": 3221,
+      "sha256": "aa482a5d01a5e71158bca06f3772fc6d9bceaf68ab47e96fb7f45f46fc87eb1b"
+    },
+    {
+      "path": ".references/inference-service/startup/source/requirements/cuda.txt",
+      "bytes": 1245,
+      "sha256": "1bcca767ba1e8de38aacc19755e20bc2fca2da77e1b0b25ef68be021d96ebfc1"
+    },
+    {
+      "path": ".references/inference-service/startup/source/vllm/config/cache.py",
+      "bytes": 16565,
+      "sha256": "3ddbd0eae79ba62fd9cbc5131532030133b9b3c038595eb838276369a115810b"
+    },
+    {
+      "path": ".references/inference-service/startup/source/vllm/config/model.py",
+      "bytes": 105476,
+      "sha256": "de2309f4f710f04588ac0835e1cfd215e1310bcb136bf53142685c926256a27c"
+    },
+    {
+      "path": ".references/inference-service/startup/source/vllm/config/scheduler.py",
+      "bytes": 14186,
+      "sha256": "f1f70b83527ee2ccc78bf186d418739d2616de1f96834ad0bbb65f42b6a41787"
+    },
+    {
+      "path": ".references/inference-service/startup/source/vllm/engine/arg_utils.py",
+      "bytes": 129077,
+      "sha256": "950cb3b650c081d6d36d43d73e3ecd669b44eabd4fe8395b92e399c7a89b8011"
+    },
+    {
+      "path": ".references/inference-service/startup/source/vllm/entrypoints/cli/main.py",
+      "bytes": 3510,
+      "sha256": "70f8b27493fd62b8675434b08a90c7379a8c4732a68b505fd08b43c35c60ecbb"
+    },
+    {
+      "path": ".references/inference-service/startup/source/vllm/entrypoints/launchers/api_server/entry.py",
+      "bytes": 7748,
+      "sha256": "db689f8486e5d2c9eb59d347e03a27ce837d014f8d3d7f84d55a0e382813ca84"
+    },
+    {
+      "path": ".references/inference-service/startup/source/vllm/model_executor/models/qwen3.py",
+      "bytes": 12609,
+      "sha256": "6ade9b12f4c7a4d670fe2e4dd778049bbe0a94fe2ba61a149d9706587a280e28"
+    },
+    {
+      "path": ".references/inference-service/startup/source/vllm/model_executor/models/registry.py",
+      "bytes": 63102,
+      "sha256": "fef8293fe19cef01768a4c5bd8adc05e120202f1c1597eb264d090672894fbd7"
+    },
+    {
+      "path": ".references/inference-service/startup/torch-cp312-x86_64.metadata",
+      "bytes": 38460,
+      "sha256": "63e791c950d477e7107e22f186e91ae81fbca5beec545c013a71edbde72f6c00"
+    },
+    {
+      "path": ".references/inference-service/startup/torchaudio-cp312-x86_64.metadata",
+      "bytes": 6861,
+      "sha256": "1ac77b6a77750febc5fe4921ac29d43b3cebf5b191d03c0e1413cab7e343ac31"
+    },
+    {
+      "path": ".references/inference-service/startup/torchvision-cp312-x86_64.metadata",
+      "bytes": 5608,
+      "sha256": "ae92651b9b70a45a22f299c355a779d75e7705089cb33164a35722e7a73dc581"
+    },
+    {
+      "path": ".references/inference-service/startup/vllm-wheel-x86_64.metadata",
+      "bytes": 11466,
+      "sha256": "0ac8fa9c37e274b48142fd8d185e347fe368a4a3cd92fb793baa05403193eb44"
+    }
+  ],
+  "wheel_identity_from_pypi_not_locally_downloaded": {
+    "filename": "vllm-0.29.0-cp38-abi3-manylinux_2_28_x86_64.whl",
+    "url": "https://files.pythonhosted.org/packages/ca/09/7f79450e21bd1c2a0897ab946a544816a4f7e04c54f0ca49849b14b12d6a/vllm-0.29.0-cp38-abi3-manylinux_2_28_x86_64.whl",
+    "size": 315961042,
+    "digests": {
+      "blake2b_256": "ca097f79450e21bd1c2a0897ab946a544816a4f7e04c54f0ca49849b14b12d6a",
+      "md5": "d0ee6996f4c6ce7301c6183a45213fcc",
+      "sha256": "09d48617fc2be9c6cdcd5db480651ab0d84817b257204f2cc2e3ecbb70bbb635"
+    },
+    "requires_python": "<3.15,>=3.10",
+    "yanked": false
+  },
+  "unresolved": [
+    "fixed install docs say CUDA12.9 while selected direct PyTorch wheel metadata requires CUDA13.0.3",
+    "complete transitive resolution and native ABI not tested",
+    "no original model load, GPU kernel/memory/backend or HTTP verification"
+  ],
+  "acquisition_notes": [
+    "acquisition logs preserve initial acquired_not_yet_read states; final scope in reading ledger",
+    "one local default-GBK UnicodeDecodeError corrected by explicit UTF-8; no algorithm ran",
+    "one mistaken existing launcher cache path corrected using rg",
+    "first compatibility GET batch HTTP403 after saved minor page; corrected initial wrong error attribution by final byte inventory; PyPA urllib403 remains, selected page read through web with no local HTML SHA"
+  ],
+  "static_validation": {
+    "json_and_jsonl_parse": "passed",
+    "all_research_artifact_and_cache_inventory_byte_sha_pairs": "passed",
+    "record_count": 29,
+    "cache_file_count": 26,
+    "notes_fenced_blocks": 2,
+    "validation_only": "standard-library JSON parsing and byte SHA; no source import or package/CLI execution"
+  }
+}
