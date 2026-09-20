@@ -1,0 +1,90 @@
+{
+  "schema": "training-systems-expert-parallel-design-v1",
+  "status": "design_only_not_executed",
+  "source_commit": "0d7e02bd26d3eb347ad8d1bef625002babfa6df7",
+  "fixture_count": 1,
+  "fixed_routes_linear_experts": {
+    "num_tokens": 4,
+    "hidden_in": 2,
+    "hidden_out": 2,
+    "num_experts": 4,
+    "owner_count": 2,
+    "topk": 2,
+    "dtype": "float64",
+    "parameter_orientation": "W[expert][out][in]",
+    "token_owner": [0, 0, 1, 1],
+    "expert_owner": [0, 0, 1, 1],
+    "X": [[1, 2], [-1, 3], [2, -2], [3, 1]],
+    "W": [[[1, 2], [-1, 1]], [[2, -1], [1, 3]], [[-2, 1], [2, 1]], [[3, 2], [1, -2]]],
+    "upstream_G": [[1, -1], [2, 1], [-1, 2], [1, 3]],
+    "expert_ids": [[0, 2], [1, 2], [0, 1], [0, 2]],
+    "route_weights": [[0.25, 0.75], [0.5, 0.5], [0.75, 0.25], [0.5, 0.5]],
+    "independent_reference_P": [[0.25, 0, 0.75, 0], [0, 0.5, 0.5, 0], [0.75, 0.25, 0, 0], [0.5, 0, 0.5, 0]],
+    "loss": "sum_tj upstream_G[t,j] * Y[t,j]",
+    "gradients_requested": ["X", "W"],
+    "weights_fixed_no_router_grad": true,
+    "bias": false,
+    "shared_expert": false,
+    "capacity_factor": null,
+    "padding": false,
+    "residual": false
+  },
+  "planned_paths": {
+    "reference": {"forward": 1, "backward": 1, "autograd_calls": 1, "token_expert_row_products": 16, "implementation": "independent_torch_float64_full_experts"},
+    "candidate": {"forward": 1, "backward": 1, "analytic_backward_calls": 1, "token_expert_row_products": 8, "implementation": "original_standard_library_owner_dispatch_combine"}
+  },
+  "planned_totals": {
+    "forward": 2, "backward": 2, "updates": 0, "rng_calls": 0,
+    "router_or_topk_calls": 0, "finite_differences": 0, "special_function_calls": 0,
+    "actual_communication_calls": 0, "benchmark_calls": 0,
+    "scalar_comparisons": 33,
+    "verify_new_forward_backward": 0
+  },
+  "paper_expected_metadata_not_results": {
+    "route_id": "2*token+slot",
+    "route_count": 8,
+    "expert_load": [3, 2, 3, 0],
+    "owner_load": [5, 3],
+    "source_destination_counts": [[2, 2], [3, 1]],
+    "destination_receive_splits": [[2, 3], [2, 1]],
+    "source_packed_route_ids": [[0, 2, 1, 3], [4, 6, 5, 7]],
+    "destination_received_route_ids": [[0, 2, 4, 6, 5], [1, 3, 7]],
+    "expert_sorted_route_ids": [[0, 4, 6, 2, 5], [1, 3, 7]],
+    "local_routes": 3,
+    "remote_routes": 5,
+    "empty_experts": [3],
+    "empty_owners_tested": [],
+    "unique_parameter_scalars": 16
+  },
+  "comparison": {
+    "Y_scalars": 8, "loss_scalars": 1, "dX_scalars": 8, "dW_scalars": 16,
+    "atol": 1e-12, "rtol": 1e-12,
+    "require_finite": true, "structure_exact": true
+  },
+  "logical_remote_send_payload_not_network_measurement": {
+    "bytes_per_float64": 8,
+    "forward_hidden_bytes": 80,
+    "forward_fixed_weight_bytes": 40,
+    "forward_return_weighted_output_bytes": 80,
+    "backward_upstream_bytes": 80,
+    "backward_return_input_gradient_bytes": 80,
+    "total_bytes": 360,
+    "excluded": ["local_paths", "receiver_recount", "indices", "split_metadata", "protocol", "buffers", "router_gradients", "expert_dp_sync"]
+  },
+  "planned_check_groups": [
+    "configuration_and_independent_P",
+    "route_identity_permutations_and_inverse",
+    "loads_splits_and_empty_expert",
+    "forward_Y_and_loss",
+    "backward_dX_and_dW",
+    "work_and_logical_payload_accounting",
+    "saved_source_and_result_identity"
+  ],
+  "execution_status": {
+    "current_model_calls": 0,
+    "current_dispatch_simulation_calls": 0,
+    "current_matrix_calls": 0,
+    "current_torch_imports": 0,
+    "gpu_status": "conditional_future_design_not_in_budget"
+  }
+}

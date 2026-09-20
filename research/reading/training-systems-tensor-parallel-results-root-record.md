@@ -30,3 +30,9 @@ MLP参照L=`0.5132453269009875`，TP和TP+SP均=`0.5132453269009873`；attention
 随后只运行一次只读verify：cwd为 `C:/Users/___________`，解释器、脚本和结果均用绝对路径。退出0，`readonly_identity_and_saved_structure`，0Torch导入、0F/B/autograd/special。它核保存身份和结构，不再次求解机制，不替代正在进行的独立结果审查。
 
 没有真实TP/SP/CP后端或通信/内存/速度结论；LayerNorm、dropout、随机流、任意shape/mask、混合精度、DP+CP权重同步及容错均未扩成已验收。未来网站构建/浏览器检查也不计作新数值实验。
+
+## 独立结果审查接收
+
+root已全文读取 `training-systems-tensor-parallel-results-independent-review.md`（11027 B，SHA256 `f467b3d2924a770338bd915690fac45e92f7e31cbfea709f184b022988834f3c`）。其只读核对四产物和11来源、207对实际数组/坐标/误差/容差、TP/SP切片/部分和、CP全局mask与dKV归还及远端质量，无阻塞。没有第二次矩阵/非线性/反向或verify。无需重跑。
+
+原始结果与本记录初版已在 `b47dc5e4307d93a85721441f63bb54bd46ffd14a` 私有push并远端核同；此追加与正式正文结果解读、网站验收另批备份。源/输入/四产物始终不改，README允许补结果说明。

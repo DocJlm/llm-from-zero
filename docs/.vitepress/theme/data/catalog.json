@@ -9293,5 +9293,78 @@
     ],
     "slug": "course/12-training-systems/sharded-training-state",
     "link": "/zh-cn/course/12-training-systems/sharded-training-state"
+  },
+  {
+    "id": "course-tensor-sequence-context-parallel",
+    "title": "一层太宽，怎样拆开算同一个结果",
+    "description": "从两层MLP的矩阵切片推导TP前后向，再看SP的激活归属、CP的远端KV依赖，以及同一rank为什么参加不同通信组。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1212,
+    "prerequisites": [
+      {
+        "id": "course-flash-attention",
+        "title": "不用存下整张表，怎样算出同一个Attention",
+        "link": "/zh-cn/course/12-training-systems/flash-attention"
+      },
+      {
+        "id": "course-data-parallel-training",
+        "title": "两份数据，怎样合成同一次更新",
+        "link": "/zh-cn/course/12-training-systems/data-parallel-training"
+      },
+      {
+        "id": "course-sharded-training-state",
+        "title": "把训练状态分开存，怎样完成同一次更新",
+        "link": "/zh-cn/course/12-training-systems/sharded-training-state"
+      }
+    ],
+    "related": [
+      "course-distributed-collectives",
+      "course-compute-and-bandwidth",
+      "course-training-memory-lifecycle",
+      "course-training-profiling"
+    ],
+    "goals": [
+      "按逻辑坐标解释两层MLP的列切片、行切片、bias和输入梯度",
+      "区分同一输出的复制视图与重复计算的多个损失",
+      "说明所选Megatron版本中SP怎样改变激活与复制参数梯度的归属",
+      "从注意力前后向推导CP为什么需要远端KV和梯度汇总",
+      "按固定rank映射列出TP、CP、DP和DP+CP组",
+      "设计两份小例子的独立参照，说明它们能够与不能够验证什么"
+    ],
+    "sources": [
+      {
+        "title": "Megatron-LM — Training Multi-Billion Parameter Language Models Using Model Parallelism",
+        "url": "https://arxiv.org/abs/1909.08053v4",
+        "version": "2020-03-13；层内MLP/注意力分片、f/g边界与有条件的历史实验"
+      },
+      {
+        "title": "Megatron Core tensor parallel layers",
+        "url": "https://github.com/NVIDIA/Megatron-LM/blob/0d7e02bd26d3eb347ad8d1bef625002babfa6df7/megatron/core/tensor_parallel/layers.py",
+        "version": "core_v0.15.0固定提交；列/行线性层、初始化与SP前后向采用范围"
+      },
+      {
+        "title": "Megatron Core tensor and sequence mappings",
+        "url": "https://github.com/NVIDIA/Megatron-LM/blob/0d7e02bd26d3eb347ad8d1bef625002babfa6df7/megatron/core/tensor_parallel/mappings.py",
+        "version": "core_v0.15.0；逻辑张量布局与自定义反向的采用范围"
+      },
+      {
+        "title": "Megatron Core gradient finalization",
+        "url": "https://github.com/NVIDIA/Megatron-LM/blob/0d7e02bd26d3eb347ad8d1bef625002babfa6df7/megatron/core/distributed/finalize_model_grads.py",
+        "version": "core_v0.15.0；SP复制参数SUM与独立AVG标记的区别"
+      },
+      {
+        "title": "Megatron Core Context Parallelism",
+        "url": "https://docs.nvidia.com/megatron-core/developer-guide/0.15.0/user-guide/features/context_parallel.html",
+        "version": "0.15.0版本文档，2026-09-21研究快照；KV通信语义与后端边界"
+      },
+      {
+        "title": "Megatron Core parallel state",
+        "url": "https://github.com/NVIDIA/Megatron-LM/blob/0d7e02bd26d3eb347ad8d1bef625002babfa6df7/megatron/core/parallel_state.py",
+        "version": "core_v0.15.0；dense EP=1的rank映射和TP/CP/DP组采用范围"
+      }
+    ],
+    "slug": "course/12-training-systems/tensor-sequence-context-parallel",
+    "link": "/zh-cn/course/12-training-systems/tensor-sequence-context-parallel"
   }
 ]
