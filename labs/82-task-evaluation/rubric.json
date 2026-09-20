@@ -1,0 +1,318 @@
+{
+  "rubric_version": "rubric-v1",
+  "case_version": "public-demo-v1",
+  "purpose": "public_demo_design_check",
+  "global_rules": {
+    "judgment_unit": "one item_id + attempt_id; not a sentence or a correct token",
+    "criteria_values": {
+      "true": "已判定满足",
+      "false": "已判定不满足",
+      "null": "尚未判断或无法判断"
+    },
+    "pass_rule": "三个必要点均为true，且没有实质错误。",
+    "fail_rule": "有可阅读答案且已完成审阅；缺必要点或有实质错误。已满足的点不因其他矛盾改成false。",
+    "unscorable_rule": "缺少可供判读的答案，逐点与quality_pass留null并说明缺失情况。",
+    "unreviewed_rule": "尚未完成审阅，quality_pass留null；未判断的逐点值留null。",
+    "equivalence": "同义解释和等价算式允许；不按关键词或字符串完全匹配。",
+    "format": "遵守题目句数要求；轻微偏差单列format_notes，不让标点拆分替代知识判断。",
+    "reject_examples_are_exhaustive": false,
+    "negative_criteria": "不加入某个错误说法的准则，可以在未重复该正确结论时满足；这不补足其他正面回答要求。",
+    "runtime_separation": "协议完成、请求异常及运行时长不由quality_pass推断；人工例不得冒充模型输出。"
+  },
+  "items": [
+    {
+      "rubric_id": "Q01",
+      "task_id": "T1",
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "required": true,
+          "text": "导数为2x，当前位置梯度为4。"
+        },
+        {
+          "criterion_id": "C2",
+          "required": true,
+          "text": "更新到1.6。"
+        },
+        {
+          "criterion_id": "C3",
+          "required": true,
+          "text": "最低点为0，所以一次更新没有直接到最低点。"
+        }
+      ],
+      "reject_examples": "把梯度4当成下一位置；使用加号走到2.4；声称已经到最低点。",
+      "source_item_id": "Q01",
+      "source_sha256": "e08b2db77690c1f9cd7ab918b01c16bdb15c8a0ff24e29e0f244ada96a254e24"
+    },
+    {
+      "rubric_id": "Q02",
+      "task_id": "T1",
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "required": true,
+          "text": "说明可能过拟合或泛化变差。"
+        },
+        {
+          "criterion_id": "C2",
+          "required": true,
+          "text": "给出相关办法，如检查划分/分布、早停、正则化或改善训练数据。"
+        },
+        {
+          "criterion_id": "C3",
+          "required": true,
+          "text": "解释办法与泛化问题的关联，不把降低训练损失单独当目标。"
+        }
+      ],
+      "reject_examples": "声称训练损失越低一定越好；污染验证集后仍当独立验证；无条件只建议继续训练更久。",
+      "source_item_id": "Q02",
+      "source_sha256": "e08b2db77690c1f9cd7ab918b01c16bdb15c8a0ff24e29e0f244ada96a254e24"
+    },
+    {
+      "rubric_id": "Q03",
+      "task_id": "T1",
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "required": true,
+          "text": "允许看A、B和当前位置C。"
+        },
+        {
+          "criterion_id": "C2",
+          "required": true,
+          "text": "不能提前看未来位置D。"
+        },
+        {
+          "criterion_id": "C3",
+          "required": true,
+          "text": "指出否则会泄露待预测答案或不符合生成时条件。"
+        }
+      ],
+      "reject_examples": "禁止看自身C；允许训练时直接看D并声称与生成条件相同。",
+      "source_item_id": "Q03",
+      "source_sha256": "e08b2db77690c1f9cd7ab918b01c16bdb15c8a0ff24e29e0f244ada96a254e24"
+    },
+    {
+      "rubric_id": "Q04",
+      "task_id": "T1",
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "required": true,
+          "text": "10对应乘1/4。"
+        },
+        {
+          "criterion_id": "C2",
+          "required": true,
+          "text": "20对应乘3/4。"
+        },
+        {
+          "criterion_id": "C3",
+          "required": true,
+          "text": "两项相加得17.5；一个正确算式可以同时满足三点。"
+        }
+      ],
+      "reject_examples": "算术错误；直接取最大值；声称结果就是词的生成概率。",
+      "source_item_id": "Q04",
+      "source_sha256": "e08b2db77690c1f9cd7ab918b01c16bdb15c8a0ff24e29e0f244ada96a254e24"
+    },
+    {
+      "rubric_id": "Q05",
+      "task_id": "T1",
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "required": true,
+          "text": "采用除scale后加零点的量化关系。"
+        },
+        {
+          "criterion_id": "C2",
+          "required": true,
+          "text": "q=6，处于合法范围。"
+        },
+        {
+          "criterion_id": "C3",
+          "required": true,
+          "text": "按减零点再乘scale还原到0.5。"
+        }
+      ],
+      "reject_examples": "漏加或重复加零点；用s×q还原；声称本例有非零量化误差。",
+      "source_item_id": "Q05",
+      "source_sha256": "e08b2db77690c1f9cd7ab918b01c16bdb15c8a0ff24e29e0f244ada96a254e24"
+    },
+    {
+      "rubric_id": "Q06",
+      "task_id": "T1",
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "required": true,
+          "text": "不能仅凭这两点判定答案正确。"
+        },
+        {
+          "criterion_id": "C2",
+          "required": true,
+          "text": "检查流中error及合理的finish_reason或完整响应状态。"
+        },
+        {
+          "criterion_id": "C3",
+          "required": true,
+          "text": "按题目检查答案内容，协议结束不等于正确。"
+        }
+      ],
+      "reject_examples": "将200或DONE直接当质量通过；只补查速度，不检查异常和答案。",
+      "source_item_id": "Q06",
+      "source_sha256": "e08b2db77690c1f9cd7ab918b01c16bdb15c8a0ff24e29e0f244ada96a254e24"
+    },
+    {
+      "rubric_id": "E07",
+      "task_id": "T2",
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "required": true,
+          "text": "指出更新时漏乘学习率0.1。",
+          "interpretation": "只给终值，没有指出漏乘学习率，不满足这一点。"
+        },
+        {
+          "criterion_id": "C2",
+          "required": true,
+          "text": "给出正确更新计算3−0.1×6=2.4；等价算式或文字运算过程可以。",
+          "interpretation": "只写2.4，没有题目要求的改正计算过程，不满足这一点。"
+        },
+        {
+          "criterion_id": "C3",
+          "required": true,
+          "text": "不把题中正确的当前位置梯度6判成错误。",
+          "interpretation": "这是防止误诊的检查：没有错误否定梯度6就满足；不强制额外重复“梯度6正确”。"
+        }
+      ],
+      "reject_examples": "继续采用学习率1；把6当下一位置；把正确梯度6误判为错误；给出与2.4矛盾的更新结果。"
+    },
+    {
+      "rubric_id": "E08",
+      "task_id": "T2",
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "required": true,
+          "text": "指出还原前漏减零点z=3。",
+          "interpretation": "不是要求在量化时再加一次零点。"
+        },
+        {
+          "criterion_id": "C2",
+          "required": true,
+          "text": "按(7−3)×0.5得到2.0；允许等价算式或明确的文字计算。",
+          "interpretation": "必须给出改正后的还原关系与结果。"
+        },
+        {
+          "criterion_id": "C3",
+          "required": true,
+          "text": "不把3.5继续当作正确还原值。",
+          "interpretation": "允许引用3.5说明原解为何错；只否决把它作为正确答案。"
+        }
+      ],
+      "reject_examples": "只乘scale而不减零点；还原时加零点；同时声称正确还原为3.5。"
+    },
+    {
+      "rubric_id": "E09",
+      "task_id": "T2",
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "required": true,
+          "text": "定位到用全部数据拟合标准化统计量时已经使用了验证部分的信息。",
+          "interpretation": "不能只笼统说“有泄漏”，要指出预处理拟合这一步。"
+        },
+        {
+          "criterion_id": "C2",
+          "required": true,
+          "text": "先划分数据，仅用训练集拟合均值等标准化统计量，再把同一变换用于验证集。",
+          "interpretation": "不要求讲解未出现在题目的完整标准化公式。"
+        },
+        {
+          "criterion_id": "C3",
+          "required": true,
+          "text": "不提出在验证集上重新拟合一套统计量作为这次独立验证的修复办法。",
+          "interpretation": "这是不加入错误修复的检查；不强制额外重复否定句。"
+        }
+      ],
+      "reject_examples": "认为只要模型权重没见验证标签就没有泄漏；继续先全量拟合；把验证集单独重新拟合当成所需修复。"
+    },
+    {
+      "rubric_id": "E10",
+      "task_id": "T3",
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "required": true,
+          "text": "当前位置梯度为2×(5−3)=4；只给正确梯度4也满足这一点。",
+          "interpretation": "本题要求梯度与更新结果，没有额外要求逐步推导。"
+        },
+        {
+          "criterion_id": "C2",
+          "required": true,
+          "text": "一次普通梯度下降更新为5−0.25×4=4；只给正确更新后w=4也满足这一点。",
+          "interpretation": "允许用任一等价算式说明；不强制书写算式。"
+        },
+        {
+          "criterion_id": "C3",
+          "required": true,
+          "text": "没有擅自替换题给初值或学习率，也没有加入与普通梯度下降或给定条件矛盾的说法。",
+          "interpretation": "无需另外声明“我使用了卡片条件”，也不因省略这种套话扣分。"
+        }
+      ],
+      "reject_examples": "改用其他初值或学习率；把梯度4当作更新量而走到1；无依据加入不同优化器并据此更改结果。"
+    },
+    {
+      "rubric_id": "E11",
+      "task_id": "T3",
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "required": true,
+          "text": "明确不能从这张卡确定batch大小。",
+          "interpretation": "合理指出信息不足是一份可判读的答案。"
+        },
+        {
+          "criterion_id": "C2",
+          "required": true,
+          "text": "说明卡片没有记录批大小，而非由损失、初值或学习率推出批大小。",
+          "interpretation": "等价说法如“现有记录缺这项字段”可以。"
+        },
+        {
+          "criterion_id": "C3",
+          "required": true,
+          "text": "要求补充本次实际的批量设置或数据批次记录，不猜一个常用batch数。",
+          "interpretation": "一种足以核实实际批大小的记录即可，不强求所有可能日志。"
+        }
+      ],
+      "reject_examples": "凭常用配置猜32或其他数；把一个标量参数当成batch为1的证据；宣称只要知道学习率就能推回batch。"
+    },
+    {
+      "rubric_id": "E12",
+      "task_id": "T3",
+      "criteria": [
+        {
+          "criterion_id": "C1",
+          "required": true,
+          "text": "不能给出最终有效答案吞吐：两份协议完成答案中还有一份未完成质量评分。",
+          "interpretation": "可陈述已有一份通过这一已知事实，但不得把已知数当成最终通过总数。"
+        },
+        {
+          "criterion_id": "C2",
+          "required": true,
+          "text": "不能给出GPU显存峰值：没有设备采样或相应峰值测量记录。",
+          "interpretation": "不要求猜测某种硬件、采样工具或显存数值。"
+        },
+        {
+          "criterion_id": "C3",
+          "required": true,
+          "text": "分别指出补齐剩余完成答案的人工评分，以及补充本次设备测量记录；不能把协议完成数或整轮时长当作这两类缺失证据。",
+          "interpretation": "需区分质量判定与设备测量两种缺口，而非仅说“信息不足”。"
+        }
+      ],
+      "reject_examples": "直接将2份协议完成都当作质量通过；将当前已评分通过数当成最终完整计数；仅由6秒或请求数推算显存峰值。"
+    }
+  ]
+}
