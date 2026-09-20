@@ -525,3 +525,6 @@ Let's Verify Step by Step协作者逐阶段落盘，root已读前两阶段笔记
 ## 过程验证器完整研究备份（2026-09-20）
 
 1105接入和阶段研究已push `c8c3a466ce51423e6f7c2e77a4b6e4d532f0b00e`，本地远端相同。Let's Verify Step by Step v1的29页及官方4小文件阅读完成，13产物/74来源冻结核验通过；root直接抽核6页TXT/1页PNG、eval全文及README末段，范围见 `reading/process-verifier-primary-root-intake.md`。保留修改后的MATH划分、失败候选槽位、有限池子集方差和原版未闭合数字的边界，不声称复现成绩。1106设计正补保存及分母合同，独立静态审查后另批备份；本批无网站修改，不重复构建。
+## 1106固定设计先行备份（2026-09-20）
+
+过程验证器研究已push `69ae74fa2bacd56353c14697c3b3591894cdb195`，远端相同。1106完整章节/机制设计与fixture完成，root全文审、独立静态手核并收紧失败保存、分母和LOO条件；v2清单14产物/14笔记/4freeze依赖身份通过。root分配Lab62并批准原固定范围有限实现，详见 `reading/grpo-course-root-approval.md`。此时尚无新数值程序、训练或采样，不把设计备份当实验验收。README同步166篇内容的实际集成数，继续私有push。
