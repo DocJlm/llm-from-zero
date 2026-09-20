@@ -8868,5 +8868,68 @@
     ],
     "slug": "course/12-training-systems/training-precision",
     "link": "/zh-cn/course/12-training-systems/training-precision"
+  },
+  {
+    "id": "course-activation-recompute",
+    "title": "少留一些中间结果，反向时再算回来",
+    "description": "从一笔需要中间值的导数开始，推导分段重计算的保存与计算取舍，再用两条相同更新路径理解PyTorch非重入checkpoint、早停和正确性边界。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1206,
+    "prerequisites": [
+      {
+        "id": "course-training-step-execution",
+        "title": "一次参数更新，程序到底做了什么",
+        "link": "/zh-cn/course/12-training-systems/training-step-execution"
+      },
+      {
+        "id": "course-training-memory-lifecycle",
+        "title": "为什么能加载，却不能完成一次更新",
+        "link": "/zh-cn/course/12-training-systems/training-memory-lifecycle"
+      },
+      {
+        "id": "course-training-precision",
+        "title": "把数存得更短，更新为什么还能积起来",
+        "link": "/zh-cn/course/12-training-systems/training-precision"
+      }
+    ],
+    "related": [
+      "course-training-profiling",
+      "course-compute-and-bandwidth",
+      "course-moving-training-to-gpu",
+      "course-checkpoints-resume"
+    ],
+    "goals": [
+      "根据具体导数判断哪些中间信息要保存或重新计算",
+      "从段入口与当前段内部两项费用推导平方根方案及其限制",
+      "读懂固定PyTorch版本的non-reentrant与early_stop调用",
+      "检查随机状态、闭包和可变状态是否使重建偏离原计算",
+      "区分数值等价、外层保存槽、设备峰值与实际时间"
+    ],
+    "code": "labs/68-activation-recompute/run_lab.py",
+    "sources": [
+      {
+        "title": "Training Deep Nets with Sublinear Memory Cost",
+        "url": "https://arxiv.org/abs/1604.06174v2",
+        "version": "v2，2016-04-22；第3—8页的依赖、分段与递归，第8—10页的测量边界"
+      },
+      {
+        "title": "Mixed Precision Training",
+        "url": "https://arxiv.org/abs/1710.03740v3",
+        "version": "v3，2018-02-15；第3—5页，与前章的精度位置衔接"
+      },
+      {
+        "title": "PyTorch activation checkpoint",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/utils/checkpoint.py",
+        "version": "v2.8.0；non-reentrant公共接口、输入保存、early_stop、RNG与context相关范围"
+      },
+      {
+        "title": "PyTorch saved_tensors_hooks",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/autograd/graph.py#L239-L328",
+        "version": "v2.8.0；pack/unpack、引用与最内层hooks合同"
+      }
+    ],
+    "slug": "course/12-training-systems/activation-recompute",
+    "link": "/zh-cn/course/12-training-systems/activation-recompute"
   }
 ]
