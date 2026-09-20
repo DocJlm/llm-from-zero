@@ -1,0 +1,1120 @@
+{
+  "schema": "ppo-clipping-report-v1",
+  "status": "passed",
+  "started_utc": "2026-09-20T08:47:39.166166+00:00",
+  "finished_utc": "2026-09-20T08:47:39.204964+00:00",
+  "command": [
+    "labs/61-ppo-clipping/run_lab.py",
+    "--output-dir",
+    "labs/61-ppo-clipping/outputs/cpu-formal-v1"
+  ],
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "device": "cpu",
+    "dtype": "float64",
+    "threads": 1
+  },
+  "sources": [
+    {
+      "path": "labs/61-ppo-clipping/fixture.json",
+      "bytes": 1932,
+      "sha256": "a3bd953f5b36fce844a7b282d5b2ecd18c72b7d0567a08af44bc434f81a00ef0"
+    },
+    {
+      "path": "labs/61-ppo-clipping/mechanisms.py",
+      "bytes": 6357,
+      "sha256": "5e207017eb67c145596764b815e3bd72e4f0c13207f6ee1f7f2e957c90d63660"
+    },
+    {
+      "path": "labs/61-ppo-clipping/oracle.py",
+      "bytes": 6297,
+      "sha256": "1c2d9b12db0ad1c47056a1e2220a310289a9b19365e3af6da8b3b6fa5f667ac9"
+    },
+    {
+      "path": "labs/61-ppo-clipping/checks.py",
+      "bytes": 6887,
+      "sha256": "9e98bc46a118ee988a3dbbbcda70ab4ebc88a7ed41d08aa1bca7aa167f266e04"
+    },
+    {
+      "path": "labs/61-ppo-clipping/protocol.py",
+      "bytes": 5729,
+      "sha256": "0a90ae6c4babe50ee1e6d75d23815cf2cf14fa6816b61ee160bab18dfee44111"
+    },
+    {
+      "path": "labs/61-ppo-clipping/run_lab.py",
+      "bytes": 2539,
+      "sha256": "33c66436bf495c3d0f4f869f2a6a40ed798357bc95332461447b884bb0e3f8cf"
+    },
+    {
+      "path": "labs/61-ppo-clipping/verify_saved.py",
+      "bytes": 1316,
+      "sha256": "beafe261bfcd035e582186ef03eb4c8115d6997c858c8dc72c838c68a94096bc"
+    }
+  ],
+  "provenance": {
+    "design": {
+      "path": "research/reading/ppo-course-lab61-design.md",
+      "bytes": 10567,
+      "sha256": "7c94b3791d3da9359138a4a013c5eb789076162aa8c3af9ce1822749eb67190b"
+    },
+    "fixture_design": {
+      "path": "research/reading/ppo-course-lab61-fixture.json",
+      "bytes": 1932,
+      "sha256": "a3bd953f5b36fce844a7b282d5b2ecd18c72b7d0567a08af44bc434f81a00ef0"
+    },
+    "approval": {
+      "path": "research/reading/ppo-course-lab61-approval.md",
+      "bytes": 1054,
+      "sha256": "4586892be7a34cdaa5fc82ef79678c267e670f7726f761b98b6decf6a43cd17d"
+    },
+    "design_freeze": {
+      "path": "research/reading/ppo-course-design-freeze.json",
+      "bytes": 5539,
+      "sha256": "794872a0c609fd18a0463065a222ec465beffa09de19f5e6ad60dea848941f28"
+    }
+  },
+  "fixture": {
+    "id": "ppo-clipping-mechanisms-v1",
+    "model": {
+      "kind": "shared-bernoulli-linear-logit",
+      "parameters": [
+        "b",
+        "w"
+      ],
+      "logit": "b+w*x",
+      "actions": [
+        "B",
+        "A"
+      ]
+    },
+    "data_kind": "enumerated-complete-context-action-distribution-not-rollout-samples",
+    "context_probability": [
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "contexts": [
+      -1,
+      0,
+      1
+    ],
+    "rewards_A_B": [
+      [
+        2,
+        -2
+      ],
+      [
+        2,
+        -2
+      ],
+      [
+        -1,
+        1
+      ]
+    ],
+    "old_parameters": [
+      0,
+      0
+    ],
+    "packed": {
+      "x": [
+        [
+          -1,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "action_A_is_one": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      "advantages": [
+        [
+          2,
+          -2,
+          2,
+          0
+        ],
+        [
+          -2,
+          -1,
+          1,
+          0
+        ]
+      ],
+      "valid": [
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "pad_log_probability": "log(1/2)",
+      "denominator": 6,
+      "rows_are_episodes": false
+    },
+    "current_snapshots": [
+      {
+        "name": "old_point",
+        "parameters": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "name": "inside",
+        "parameters": [
+          "1/10",
+          "-1/10"
+        ]
+      },
+      {
+        "name": "mixed",
+        "parameters": [
+          "log(3)",
+          "log(3)"
+        ]
+      }
+    ],
+    "reference_parameters": [
+      "-log(3)",
+      "0"
+    ],
+    "epsilon": [
+      1,
+      5
+    ],
+    "scalar_advantages": [
+      2,
+      -2
+    ],
+    "scalar_ratios": [
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "zero_advantage_ratios": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "aggregate_min_counterexample": {
+      "advantages": [
+        2,
+        -2
+      ],
+      "ratios": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "hard_bound_counterexample": {
+      "old_p": [
+        1,
+        2
+      ],
+      "advantage_A_B": [
+        1,
+        -1
+      ],
+      "current_p": [
+        [
+          3,
+          5
+        ],
+        [
+          99,
+          100
+        ]
+      ]
+    },
+    "negative_sample_kl": {
+      "old_p": [
+        1,
+        2
+      ],
+      "current_p": [
+        3,
+        4
+      ],
+      "action": "A"
+    },
+    "target_kl": [
+      1,
+      100
+    ],
+    "early_stop_multiplier": [
+      3,
+      2
+    ],
+    "advantage_normalization": "none",
+    "gamma": 1,
+    "actor_loss": "negative-valid-mean-of-elementwise-min",
+    "value_loss_coefficient": 0,
+    "entropy_loss_coefficient": 0,
+    "reference_kl_loss_coefficient": 0,
+    "device": "cpu",
+    "dtype": "float64",
+    "threads": 1,
+    "optimizer_steps": 0,
+    "critic_fit_steps": 0,
+    "rollout_samples": 0,
+    "max_autograd_calls": 5,
+    "finite_difference_coordinates": 6,
+    "finite_difference_h": 1e-06,
+    "finite_difference_tolerance": 2e-08,
+    "array_tolerance": 1e-12,
+    "planned_named_checks": 32,
+    "max_named_checks": 35
+  },
+  "results": {
+    "points": [
+      {
+        "name": "old_point",
+        "parameters": [
+          0.0,
+          0.0
+        ],
+        "shape": [
+          2,
+          4
+        ],
+        "valid_count": 6,
+        "probability_a": [
+          [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        ],
+        "log_probability": [
+          [
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453
+          ],
+          [
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453
+          ]
+        ],
+        "old_log_probability": [
+          [
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453
+          ],
+          [
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453
+          ]
+        ],
+        "ratio": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "unclipped": [
+          [
+            2.0,
+            -2.0,
+            2.0,
+            0.0
+          ],
+          [
+            -2.0,
+            -1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "bounded": [
+          [
+            2.0,
+            -2.0,
+            2.0,
+            0.0
+          ],
+          [
+            -2.0,
+            -1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "objective_terms": [
+          [
+            2.0,
+            -2.0,
+            2.0,
+            0.0
+          ],
+          [
+            -2.0,
+            -1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "outside": [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        "plateau": [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        "loss": -0.0,
+        "loss_gradient": [
+          -0.49999999999999994,
+          0.49999999999999994
+        ],
+        "clip_fraction": 0.0,
+        "plateau_fraction": 0.0,
+        "diagnostics": {
+          "full_old_current_kl": 0.0,
+          "sampled_k1": 0.0,
+          "entropy": 0.6931471805599453,
+          "full_current_reference_kl": 0.14384103622589042,
+          "exceeds_1_5_target": false
+        }
+      },
+      {
+        "name": "inside",
+        "parameters": [
+          0.1,
+          -0.1
+        ],
+        "shape": [
+          2,
+          4
+        ],
+        "valid_count": 6,
+        "probability_a": [
+          [
+            0.549833997312478,
+            0.549833997312478,
+            0.52497918747894,
+            0.52497918747894
+          ],
+          [
+            0.52497918747894,
+            0.5,
+            0.5,
+            0.52497918747894
+          ]
+        ],
+        "log_probability": [
+          [
+            -0.5981388693815918,
+            -0.7981388693815918,
+            -0.6443966600735709,
+            -0.7443966600735709
+          ],
+          [
+            -0.7443966600735709,
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.7443966600735709
+          ]
+        ],
+        "old_log_probability": [
+          [
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453
+          ],
+          [
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453
+          ]
+        ],
+        "ratio": [
+          [
+            1.099667994624956,
+            0.9003320053750442,
+            1.04995837495788,
+            0.9500416250421201
+          ],
+          [
+            0.9500416250421201,
+            1.0,
+            1.0,
+            0.9500416250421201
+          ]
+        ],
+        "unclipped": [
+          [
+            2.199335989249912,
+            -1.8006640107500884,
+            2.09991674991576,
+            0.0
+          ],
+          [
+            -1.9000832500842402,
+            -1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "bounded": [
+          [
+            2.199335989249912,
+            -1.8006640107500884,
+            2.09991674991576,
+            0.0
+          ],
+          [
+            -1.9000832500842402,
+            -1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "objective_terms": [
+          [
+            2.199335989249912,
+            -1.8006640107500884,
+            2.09991674991576,
+            0.0
+          ],
+          [
+            -1.9000832500842402,
+            -1.0,
+            1.0,
+            0.0
+          ]
+        ],
+        "outside": [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        "plateau": [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        "loss": -0.09975091305522395,
+        "loss_gradient": [
+          -0.4958568172063359,
+          0.49668876361581327
+        ],
+        "clip_fraction": 0.0,
+        "plateau_fraction": 0.0,
+        "diagnostics": {
+          "full_old_current_kl": 0.0020803894450907114,
+          "sampled_k1": 0.0020803894450907023,
+          "entropy": 0.6910726639349062,
+          "full_current_reference_kl": 0.17331244757301292,
+          "exceeds_1_5_target": false
+        }
+      },
+      {
+        "name": "mixed",
+        "parameters": [
+          1.0986122886681098,
+          1.0986122886681098
+        ],
+        "shape": [
+          2,
+          4
+        ],
+        "valid_count": 6,
+        "probability_a": [
+          [
+            0.5,
+            0.5,
+            0.75,
+            0.75
+          ],
+          [
+            0.75,
+            0.8999999999999999,
+            0.8999999999999999,
+            0.75
+          ]
+        ],
+        "log_probability": [
+          [
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.2876820724517809,
+            -1.3862943611198908
+          ],
+          [
+            -1.3862943611198908,
+            -0.10536051565782628,
+            -2.302585092994046,
+            -1.3862943611198908
+          ]
+        ],
+        "old_log_probability": [
+          [
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453
+          ],
+          [
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453,
+            -0.6931471805599453
+          ]
+        ],
+        "ratio": [
+          [
+            1.0,
+            1.0,
+            1.5,
+            0.4999999999999999
+          ],
+          [
+            0.4999999999999999,
+            1.8,
+            0.19999999999999998,
+            0.4999999999999999
+          ]
+        ],
+        "unclipped": [
+          [
+            2.0,
+            -2.0,
+            3.0,
+            0.0
+          ],
+          [
+            -0.9999999999999998,
+            -1.8,
+            0.19999999999999998,
+            0.0
+          ]
+        ],
+        "bounded": [
+          [
+            2.0,
+            -2.0,
+            2.4,
+            0.0
+          ],
+          [
+            -1.6,
+            -1.2,
+            0.8,
+            0.0
+          ]
+        ],
+        "objective_terms": [
+          [
+            2.0,
+            -2.0,
+            2.4,
+            0.0
+          ],
+          [
+            -1.6,
+            -1.8,
+            0.19999999999999998,
+            0.0
+          ]
+        ],
+        "outside": [
+          [
+            false,
+            false,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            false
+          ]
+        ],
+        "plateau": [
+          [
+            false,
+            false,
+            true,
+            false
+          ],
+          [
+            true,
+            false,
+            false,
+            false
+          ]
+        ],
+        "loss": 0.1333333333333333,
+        "loss_gradient": [
+          -0.2733333333333334,
+          0.39333333333333326
+        ],
+        "clip_fraction": 0.6666666666666666,
+        "plateau_fraction": 0.3333333333333333,
+        "diagnostics": {
+          "full_old_current_kl": 0.21822221999729355,
+          "sampled_k1": 0.21822221999729377,
+          "entropy": 0.5268550995234006,
+          "full_current_reference_kl": 0.5481657798071922,
+          "exceeds_1_5_target": true
+        }
+      }
+    ],
+    "scalar": {
+      "table": [
+        {
+          "advantage": "2",
+          "ratio": "1/2",
+          "raw": "1",
+          "bounded": "8/5",
+          "minimum": "1",
+          "piecewise": "1"
+        },
+        {
+          "advantage": "2",
+          "ratio": "4/5",
+          "raw": "8/5",
+          "bounded": "8/5",
+          "minimum": "8/5",
+          "piecewise": "8/5"
+        },
+        {
+          "advantage": "2",
+          "ratio": "1",
+          "raw": "2",
+          "bounded": "2",
+          "minimum": "2",
+          "piecewise": "2"
+        },
+        {
+          "advantage": "2",
+          "ratio": "6/5",
+          "raw": "12/5",
+          "bounded": "12/5",
+          "minimum": "12/5",
+          "piecewise": "12/5"
+        },
+        {
+          "advantage": "2",
+          "ratio": "3/2",
+          "raw": "3",
+          "bounded": "12/5",
+          "minimum": "12/5",
+          "piecewise": "12/5"
+        },
+        {
+          "advantage": "-2",
+          "ratio": "1/2",
+          "raw": "-1",
+          "bounded": "-8/5",
+          "minimum": "-8/5",
+          "piecewise": "-8/5"
+        },
+        {
+          "advantage": "-2",
+          "ratio": "4/5",
+          "raw": "-8/5",
+          "bounded": "-8/5",
+          "minimum": "-8/5",
+          "piecewise": "-8/5"
+        },
+        {
+          "advantage": "-2",
+          "ratio": "1",
+          "raw": "-2",
+          "bounded": "-2",
+          "minimum": "-2",
+          "piecewise": "-2"
+        },
+        {
+          "advantage": "-2",
+          "ratio": "6/5",
+          "raw": "-12/5",
+          "bounded": "-12/5",
+          "minimum": "-12/5",
+          "piecewise": "-12/5"
+        },
+        {
+          "advantage": "-2",
+          "ratio": "3/2",
+          "raw": "-3",
+          "bounded": "-12/5",
+          "minimum": "-3",
+          "piecewise": "-3"
+        }
+      ],
+      "zero_advantage": [
+        {
+          "ratio": "1/2",
+          "value": "0"
+        },
+        {
+          "ratio": "3/2",
+          "value": "0"
+        }
+      ],
+      "one_sided_slopes": [
+        {
+          "advantage": "2",
+          "ratio": "4/5",
+          "left": "2",
+          "right": "2",
+          "differentiable": true
+        },
+        {
+          "advantage": "2",
+          "ratio": "6/5",
+          "left": "2",
+          "right": "0",
+          "differentiable": false
+        },
+        {
+          "advantage": "-2",
+          "ratio": "4/5",
+          "left": "0",
+          "right": "-2",
+          "differentiable": false
+        },
+        {
+          "advantage": "-2",
+          "ratio": "6/5",
+          "left": "-2",
+          "right": "-2",
+          "differentiable": true
+        }
+      ],
+      "clip_only_wrong": [
+        {
+          "advantage": "2",
+          "ratio": "1/2",
+          "correct": "1",
+          "wrong": "8/5"
+        },
+        {
+          "advantage": "-2",
+          "ratio": "3/2",
+          "correct": "-3",
+          "wrong": "-12/5"
+        }
+      ],
+      "aggregate_min_wrong": {
+        "elementwise_sum": "-3/5",
+        "min_after_sums": "0"
+      }
+    },
+    "counterexamples": {
+      "hard_bound": [
+        {
+          "p": 0.6,
+          "ratios": [
+            1.2,
+            0.8
+          ],
+          "objective": 0.19999999999999996,
+          "full_old_current_kl": 0.020410997260127586
+        },
+        {
+          "p": 0.99,
+          "ratios": [
+            1.98,
+            0.020000000000000018
+          ],
+          "objective": 0.19999999999999996,
+          "full_old_current_kl": 1.6144630803608506
+        }
+      ],
+      "negative_sample": {
+        "k1": -0.40546510810816444,
+        "full_kl": 0.14384103622589042
+      },
+      "reference_roles": {
+        "old_parameters": [
+          0.0,
+          0.0
+        ],
+        "current_parameters": [
+          0.0,
+          0.0
+        ],
+        "reference_parameters": [
+          -1.0986122886681098,
+          0.0
+        ],
+        "ratio": 1.0,
+        "old_current_kl": 0.0,
+        "current_reference_kl": 0.14384103622589042
+      }
+    },
+    "shared_plateau": {
+      "self_loss_gradient": [
+        0.0,
+        0.0
+      ],
+      "total_objective_gradient": [
+        0.2733333333333334,
+        -0.39333333333333326
+      ],
+      "probability_directional_derivative": 0.051250000000000004
+    },
+    "detach": {
+      "old_log_probability_gradient": null,
+      "advantage_gradient": null,
+      "parameter_gradient": [
+        -0.2733333333333334,
+        0.39333333333333326
+      ]
+    },
+    "roles": {
+      "old_parameters": [
+        0.0,
+        0.0
+      ],
+      "old_log_probability": -0.6931471805599453,
+      "reference_parameters": [
+        -1.0986122886681098,
+        0.0
+      ],
+      "advantage_normalization": "none"
+    },
+    "budget": {
+      "autograd_calls": 5,
+      "optimizer_steps": 0,
+      "critic_fit_steps": 0,
+      "rollout_samples": 0
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "check_count": 32,
+    "checks": [
+      "fixed-schema-support-six-events",
+      "old-probabilities-and-logp",
+      "ratio-two-calculations",
+      "positive-advantage-table",
+      "negative-advantage-table",
+      "zero-advantage",
+      "exact-one-sided-slopes",
+      "clip-only-counterexamples",
+      "aggregate-min-counterexample",
+      "old-point-arrays-gradient",
+      "inside-arrays-gradient",
+      "mixed-arrays-gradient",
+      "six-fixed-finite-differences",
+      "old-point-policy-gradient",
+      "old-data-stays-fixed",
+      "old-advantage-detached",
+      "shared-platform-direction",
+      "outside-versus-platform",
+      "padding-and-denominator",
+      "clip-is-not-hard-bound",
+      "kl-entropy-threshold-diagnostics",
+      "negative-sample-kl",
+      "old-current-reference-roles",
+      "saved-positive-reconstruction",
+      "reject-fixture-change",
+      "reject-old-parameter-change",
+      "reject-old-logp-change",
+      "reject-saved-gradient-change",
+      "reject-runtime-budget-change",
+      "reject-source-schema-change",
+      "reject-mask-denominator-change",
+      "refuse-output-overwrite"
+    ],
+    "finite_differences": [
+      {
+        "snapshot": "old_point",
+        "coordinate": 0,
+        "h": 1e-06,
+        "derivative": -0.49999999990335553,
+        "analytic": -0.49999999999999994,
+        "absolute_error": 9.66444146932588e-11
+      },
+      {
+        "snapshot": "old_point",
+        "coordinate": 1,
+        "h": 1e-06,
+        "derivative": 0.49999999990335553,
+        "analytic": 0.49999999999999994,
+        "absolute_error": 9.66444146932588e-11
+      },
+      {
+        "snapshot": "inside",
+        "coordinate": 0,
+        "h": 1e-06,
+        "derivative": -0.4958568172452882,
+        "analytic": -0.49585681720633584,
+        "absolute_error": 3.895234135242731e-11
+      },
+      {
+        "snapshot": "inside",
+        "coordinate": 1,
+        "h": 1e-06,
+        "derivative": 0.496688763590436,
+        "analytic": 0.4966887636158132,
+        "absolute_error": 2.5377200341125672e-11
+      },
+      {
+        "snapshot": "mixed",
+        "coordinate": 0,
+        "h": 1e-06,
+        "derivative": -0.27333333330048504,
+        "analytic": -0.27333333333333326,
+        "absolute_error": 3.284822414073574e-11
+      },
+      {
+        "snapshot": "mixed",
+        "coordinate": 1,
+        "h": 1e-06,
+        "derivative": 0.39333333323732234,
+        "analytic": 0.39333333333333337,
+        "absolute_error": 9.601103245771014e-11
+      }
+    ],
+    "max_finite_difference_error": 9.66444146932588e-11,
+    "optimizer_steps": 0,
+    "critic_fit_steps": 0,
+    "rollout_samples": 0,
+    "autograd_calls": 5,
+    "finite_difference_coordinates": 6
+  },
+  "scope": {
+    "kind": "fixed-mechanism-probes-not-training",
+    "valid_actions": 6,
+    "parameter_count": 2,
+    "snapshots": 3,
+    "optimizer_steps": 0,
+    "critic_fit_steps": 0,
+    "rollout_samples": 0,
+    "autograd_calls": 5,
+    "finite_difference_coordinates": 6,
+    "named_checks": 32
+  }
+}

@@ -1,0 +1,13 @@
+# Lab61 稳定数值包先行接收
+
+2026-09-20，root。18产物及1设计冻结依赖逐大小/SHA核验通过，`ppo-course-numerical-freeze.json` SHA为`6131700cfadf621aa2a189ec263dfc036b8d4ef86d09f757589363b06010c3ee`。此时1105正文仍在写，独立数值审校正在进行；先私有push避免进度丢失，不把备份记为整章完成。
+
+设计与fixture已先全文审读批准。本轮root全文读mechanisms.py、protocol.py、run_lab.py、现行verify_saved.py、README、数值交接、路径失败、修复计划/结果与冻结清单。未在本轮全文再读oracle/checks/全部23514字节报告，不冒称第二次独立全代码核算；独立代理正负责该部分。
+
+原报告SHA`7c6b0147fcf7028bd3c34e85c9dd48b77085c0fd5a32f26e4dad647d5ddfff3b`不变。作者首次正式运行通过32项（包含9项存储合同），5次自动求导、6不同差分坐标、0优化/critic/rollout。保存核验进程会重复同一6坐标的标准库差分；它不是0算术调用，也不新增不同实验参数。root这次只核身份/读源码，没有再跑数值或求导。
+
+旧CLI相对路径错误发生在数值核验后的storage报告身份计算；原traceback保留。现行入口先resolve输入，再只对准确匹配旧验证工具path/bytes/SHA的一行核归档并作内存映射，其余六来源仍交原protocol严格核。旧归档SHA`beafe261bfcd035e582186ef03eb4c8115d6997c858c8dc72c838c68a94096bc`、新入口SHA`047d1eacc9d328c45c43edf39e1bf3ea4332650d469ab0853efab21e648a1cbb`；原report与storage绑定不改。相对/绝对路径均作者复核通过，root采用保存证据而非重复执行。
+
+已看见的维护边界：若`mechanisms.compute`内部在返回前抛错，调用层data仍为None，failure.json有context/traceback/counter，但不保证已形成的所有rows保存。若compute已返回，后续失败可保存data。原设计的更强中间数组保存承诺尚未全部实现；现有正式运行成功没有丢失实际失败数据，不重跑来掩盖这一实现范围。独立审校也指出同一边界，将在后续课程交接保留。
+
+保存核验对software使用所声明Python 3.12/Torch 2.8系列与CPU/float64/单线程合同，不对运行设备真实性提供签名；它与Lab60完全相同本地版本元数据的核法不同。当前机制实验没有性能/任务准确率结论，不扩大为真实LLM训练验证。待办为独立审校完成、1105全文编辑与网站接入。
