@@ -1,0 +1,637 @@
+{
+  "scope": "tokenization and template mechanics only; no model loaded or trained",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "transformers": "4.57.6",
+  "script_sha256": "e937fd1fb6be60a09d019f0aff7b167b7875bdab5aebf8805607d0682507c21c",
+  "manifest_sha256": "e0549b58361d51cf86d0205b0141e53e0a3194c20adc4a216665461075edbfa4",
+  "toy_template": "{{- bos_token -}}\n{%- for message in messages -%}\n{%- if message.role == 'user' -%}\n{{- '<USER>' + message.content + eos_token -}}\n{%- elif message.role == 'assistant' -%}\n{{- '<ASSISTANT>' -}}\n{% generation %}{{- message.content + eos_token -}}{% endgeneration %}\n{%- else -%}{{- raise_exception('Only user and assistant supported') -}}{%- endif -%}\n{%- endfor -%}\n{%- if add_generation_prompt -%}{{- '<ASSISTANT>' -}}{%- endif -%}",
+  "toy_rendered": "<BOS><USER>甲<EOT><ASSISTANT>乙<EOT><USER>丙<EOT><ASSISTANT>丁<EOT>",
+  "toy_tokens": [
+    2,
+    3,
+    6,
+    5,
+    4,
+    7,
+    5,
+    3,
+    8,
+    5,
+    4,
+    9,
+    5
+  ],
+  "toy_assistant_masks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+  ],
+  "labels_unshifted": [
+    -100,
+    -100,
+    -100,
+    -100,
+    -100,
+    7,
+    5,
+    -100,
+    -100,
+    -100,
+    -100,
+    9,
+    5
+  ],
+  "scored_next_token_rows": [
+    {
+      "predictor_position": 4,
+      "input_id": 4,
+      "target_id": 7
+    },
+    {
+      "predictor_position": 5,
+      "input_id": 7,
+      "target_id": 5
+    },
+    {
+      "predictor_position": 10,
+      "input_id": 4,
+      "target_id": 9
+    },
+    {
+      "predictor_position": 11,
+      "input_id": 9,
+      "target_id": 5
+    }
+  ],
+  "double_bos_tokens": [
+    2,
+    2,
+    3,
+    6,
+    5,
+    4,
+    7,
+    5,
+    3,
+    8,
+    5,
+    4,
+    9,
+    5
+  ],
+  "truncation": {
+    "5": {
+      "input_ids": [
+        2,
+        3,
+        6,
+        5,
+        4
+      ],
+      "token_type_ids": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "attention_mask": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "assistant_masks": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "6": {
+      "input_ids": [
+        2,
+        3,
+        6,
+        5,
+        4,
+        7
+      ],
+      "token_type_ids": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "attention_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "assistant_masks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "7": {
+      "input_ids": [
+        2,
+        3,
+        6,
+        5,
+        4,
+        7,
+        5
+      ],
+      "token_type_ids": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "attention_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "assistant_masks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "12": {
+      "input_ids": [
+        2,
+        3,
+        6,
+        5,
+        4,
+        7,
+        5,
+        3,
+        8,
+        5,
+        4,
+        9
+      ],
+      "token_type_ids": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "attention_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "assistant_masks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "13": {
+      "input_ids": [
+        2,
+        3,
+        6,
+        5,
+        4,
+        7,
+        5,
+        3,
+        8,
+        5,
+        4,
+        9,
+        5
+      ],
+      "token_type_ids": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "attention_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "assistant_masks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  "shared_pad_eot_batch": {
+    "input_ids": [
+      [
+        2,
+        3,
+        6,
+        5,
+        4,
+        7,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        2,
+        3,
+        6,
+        5,
+        4,
+        7,
+        5,
+        3,
+        8,
+        5,
+        4,
+        9,
+        5
+      ]
+    ],
+    "token_type_ids": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "attention_mask": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "assistant_masks": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    ]
+  },
+  "correct_labels": [
+    [
+      -100,
+      -100,
+      -100,
+      -100,
+      -100,
+      7,
+      5,
+      -100,
+      -100,
+      -100,
+      -100,
+      -100,
+      -100
+    ],
+    [
+      -100,
+      -100,
+      -100,
+      -100,
+      -100,
+      7,
+      5,
+      -100,
+      -100,
+      -100,
+      -100,
+      9,
+      5
+    ]
+  ],
+  "wrong_id_based_padding_labels": [
+    [
+      -100,
+      -100,
+      -100,
+      -100,
+      -100,
+      7,
+      -100,
+      -100,
+      -100,
+      -100,
+      -100,
+      -100,
+      -100
+    ],
+    [
+      -100,
+      -100,
+      -100,
+      -100,
+      -100,
+      7,
+      -100,
+      -100,
+      -100,
+      -100,
+      -100,
+      9,
+      -100
+    ]
+  ],
+  "exceptions": {
+    "generation_and_continue": "continue_final_message and add_generation_prompt are not compatible. Use continue_final_message when you want the model to continue the final message, and add_generation_prompt when you want to add a header that will prompt it to start a new assistant message instead.",
+    "mask_without_dict": "`return_assistant_tokens_mask=True` is incompatible with `return_dict=False`",
+    "mask_with_continue": "continue_final_message is not compatible with return_assistant_tokens_mask."
+  },
+  "qwen_rendered_training": "<|im_start|>user\n解释梯度。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n梯度指向函数增长最快的方向。<|im_end|>\n",
+  "qwen_encoded": {
+    "input_ids": [
+      151644,
+      872,
+      198,
+      104136,
+      100546,
+      26381,
+      1773,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      151667,
+      271,
+      151668,
+      271,
+      100546,
+      26381,
+      111585,
+      32804,
+      100023,
+      103293,
+      105933,
+      1773,
+      151645,
+      198
+    ],
+    "attention_mask": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "assistant_masks": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "qwen_non_thinking_generation_prefix": "<|im_start|>user\n解释梯度。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "qwen_json_prefill": "<|im_start|>user\n解释梯度。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n{\"答案\": \"",
+  "versioned_writing_guide_syntax": [
+    {
+      "block": 1,
+      "compiled": false,
+      "error": "unexpected '|'"
+    },
+    {
+      "block": 2,
+      "compiled": true
+    },
+    {
+      "block": 3,
+      "compiled": true
+    },
+    {
+      "block": 4,
+      "compiled": true
+    },
+    {
+      "block": 5,
+      "compiled": false,
+      "error": "Encountered unknown tag 'endif'. You probably made a nesting mistake. Jinja is expecting this tag, but currently looking for 'endfor' or 'else'. The innermost block that needs to be closed is 'for'."
+    },
+    {
+      "block": 6,
+      "compiled": false,
+      "error": "Encountered unknown tag 'endif'. You probably made a nesting mistake. Jinja is expecting this tag, but currently looking for 'endfor' or 'else'. The innermost block that needs to be closed is 'for'."
+    },
+    {
+      "block": 7,
+      "compiled": true
+    }
+  ]
+}

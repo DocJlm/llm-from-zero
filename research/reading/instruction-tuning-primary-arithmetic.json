@@ -1,0 +1,135 @@
+{
+  "scope": "Original deterministic arithmetic/finite differences, not trained weights or measured quality/cost.",
+  "source_script_sha256": "3a889af15a7ab4d80c1178513bba775e183a0e816028e3d193a2922b69aedc47",
+  "paper_pages": {
+    "instructgpt": "33 (Table 6), 8 (Eq 1), 17 (compute), 42 (PPO), 56 (Table 14)",
+    "lima": "2 (Table 1), 4 (epochs), 5 (Fig 1), 8 (Fig 7)"
+  },
+  "toy_causal_assistant_mask": {
+    "target_positions": [
+      "prompt1",
+      "prompt2",
+      "answer1",
+      "answer2",
+      "EOT",
+      "PAD"
+    ],
+    "correct_target_probabilities": [
+      0.1,
+      0.2,
+      0.8,
+      0.5,
+      0.9,
+      0.01
+    ],
+    "assistant_mask": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "assistant_mean_ce": 0.34055041584399376,
+    "full_nonpad_mean_ce": 0.9867348505920255,
+    "wrong_division_by_five": 0.20433024950639625,
+    "gradient": [
+      -0.0,
+      -0.0,
+      -0.06666666666666665,
+      -0.16666666666666666,
+      -0.033333333333333326,
+      -0.0
+    ],
+    "direction": [
+      0.7,
+      -0.2,
+      0.3,
+      -0.9,
+      0.4,
+      0.8
+    ],
+    "directional_analytic": 0.11666666666666667,
+    "directional_finite_difference": 0.11666666668852521,
+    "directional_error": 2.1858542753605548e-11,
+    "ignored_logits_invariant": true,
+    "duplicate_mean_invariant": true
+  },
+  "reward_pairs": {
+    "candidates": [
+      4,
+      9
+    ],
+    "pairs": [
+      6,
+      36
+    ],
+    "max_pairs_64_prompts": 2304,
+    "equal_prompt_mean": 2.0,
+    "pooled_pair_mean": 2.7142857142857144,
+    "loss_when_margin_log3": 0.28768207245178085
+  },
+  "instructgpt": {
+    "counts": {
+      "sft_train": 12725,
+      "sft_valid": 1653,
+      "rm_train": 33207,
+      "rm_valid": 17887,
+      "ppo_unique_train": 31144,
+      "ppo_valid": 16185
+    },
+    "nominal_256000_episodes": {
+      "episodes_per_unique_prompt_average": 8.219881839198562,
+      "rollout_batches": 500,
+      "single_inner_epoch_minibatches": 8,
+      "nominal_policy_optimizer_steps": 4000,
+      "nominal_pretrain_examples": 2048000,
+      "qualification": "256k interpreted as 256000; counts are derived, not released training logs; examples are not tokens."
+    },
+    "phase_compute_ratio_to_3640_pf_days": {
+      "sft": 0.0013461538461538463,
+      "ppo_ptx": 0.016483516483516484
+    },
+    "drop_175b_fewshot": {
+      "gpt3": 35.27,
+      "ppo": 27.78,
+      "ppo_ptx": 33.34,
+      "ptx_gain_over_ppo_points": 5.560000000000002,
+      "remaining_gap_to_gpt3_points": 1.9299999999999997
+    }
+  },
+  "lima": {
+    "table1_rounded_mean_estimate": {
+      "samples": 1000,
+      "prompt_tokens": 74500,
+      "answer_tokens": 685300,
+      "all_tokens": 759800,
+      "qualification": "Derived from rounded per-source means, before unknown exact trimming/special-token/loss-mask effects."
+    },
+    "nominal_full_pass_example_exposures": {
+      "15_epochs": 15000,
+      "selected_5_to_10_epochs": [
+        5000,
+        10000
+      ]
+    },
+    "human_gpt4_comparison_percent": {
+      "win": 18,
+      "tie": 25,
+      "lose": 57,
+      "win_or_tie": 43,
+      "qualification": "Published rounded percentages; not reconstructed individual votes."
+    },
+    "dialogue_turn_rates": {
+      "base_fail": 0.35714285714285715,
+      "with30_fail": 0.021739130434782608,
+      "base_excellent": 0.4523809523809524,
+      "with30_excellent": 0.7608695652173914,
+      "qualification": "10 conversations; correlated turns and small sample, not independent Bernoulli trials."
+    },
+    "format_ablation_totals": [
+      994,
+      1000
+    ]
+  }
+}
