@@ -1,0 +1,169 @@
+{
+  "status": "passed",
+  "kind": "original_finite_space_arithmetic_not_training",
+  "python": "3.12.10",
+  "plan_sha256": "ffcf96e9badc2d86bd641015d2e275a348f35d4cece7da466f35043d69352be2",
+  "script_sha256": "734ce7fd470a8062359566d80fe73bb788ae038b720b3cf93cb77da6a98a1ea2",
+  "inputs": {
+    "current": [
+      0.75,
+      0.25
+    ],
+    "reference": [
+      0.25,
+      0.75
+    ],
+    "old": [
+      0.5,
+      0.5
+    ],
+    "logit": 1.0986122886681098
+  },
+  "count": 10,
+  "finite_difference_coordinates": 4,
+  "h": 1e-06,
+  "tolerance": 2e-08,
+  "checks": [
+    {
+      "name": "k3_nonnegative_and_equality_case",
+      "passed": true,
+      "values": {
+        "values": [
+          0.43194562200144304,
+          0.9013877113318902
+        ],
+        "equal_distribution_value": 0
+      }
+    },
+    {
+      "name": "current_weighted_k3_matches_full_KL",
+      "passed": true,
+      "values": {
+        "current_mean": 0.5493061443340548,
+        "full_KL": 0.5493061443340548
+      }
+    },
+    {
+      "name": "old_weighted_k3_is_a_different_expectation",
+      "passed": true,
+      "values": {
+        "old_mean": 0.6666666666666666,
+        "full_KL": 0.5493061443340548
+      }
+    },
+    {
+      "name": "explicit_importance_ratio_recovers_fixed_state_value",
+      "passed": true,
+      "values": {
+        "corrected": 0.5493061443340548,
+        "scope": "one fixed prefix only"
+      }
+    },
+    {
+      "name": "fixed_sample_gradient_differs_from_complete_KL_gradient",
+      "passed": true,
+      "values": {
+        "full_KL_gradient": 0.41197960825054114,
+        "current_fixed_weight_gradient": 0.5,
+        "old_fixed_weight_gradient": 0.8333333333333334
+      }
+    },
+    {
+      "name": "distribution_derivative_supplies_missing_term",
+      "passed": true,
+      "values": {
+        "fixed_sample_term": 0.5,
+        "distribution_term": -0.08802039174945886,
+        "sum": 0.41197960825054114
+      }
+    },
+    {
+      "name": "four_finite_differences_match_their_own_objectives",
+      "passed": true,
+      "values": [
+        {
+          "name": "full_KL",
+          "analytic": 0.41197960825054114,
+          "finite_difference": 0.4119796083168481,
+          "absolute_error": 6.630695992271285e-11
+        },
+        {
+          "name": "fixed_current_weights",
+          "analytic": 0.5,
+          "finite_difference": 0.500000000069889,
+          "absolute_error": 6.988898348936345e-11
+        },
+        {
+          "name": "fixed_old_weights",
+          "analytic": 0.8333333333333334,
+          "finite_difference": 0.833333333449815,
+          "absolute_error": 1.1648160214150494e-10
+        },
+        {
+          "name": "differentiable_importance_correction",
+          "analytic": 0.41197960825054114,
+          "finite_difference": 0.4119796083168481,
+          "absolute_error": 6.630695992271285e-11
+        }
+      ]
+    },
+    {
+      "name": "std_conventions_produce_different_advantages",
+      "passed": true,
+      "values": {
+        "rewards": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "population_std": 0.5,
+        "sample_std": 0.5773502691896257,
+        "population_advantages": [
+          -1.0,
+          -1.0,
+          1.0,
+          1.0
+        ],
+        "sample_advantages": [
+          -0.8660254037844387,
+          -0.8660254037844387,
+          0.8660254037844387,
+          0.8660254037844387
+        ]
+      }
+    },
+    {
+      "name": "chosen_epsilon_convention_handles_equal_rewards",
+      "passed": true,
+      "values": {
+        "advantages": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "epsilon": 1e-06,
+        "scope": "chosen teaching implementation; not specified by original paper"
+      }
+    },
+    {
+      "name": "sequence_and_token_averages_weight_lengths_differently",
+      "passed": true,
+      "values": {
+        "token_contributions": [
+          [
+            2.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "sequence_mean": 1.0,
+        "token_mean": 0.5
+      }
+    }
+  ]
+}
