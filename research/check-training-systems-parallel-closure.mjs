@@ -10,7 +10,7 @@ import { checkMathOutput } from '../docs/.vitepress/math-output.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const docs=path.join(root,'docs');
-const names=['pipeline-parallel-training','expert-parallel-training'].map(n=>'course/12-training-systems/'+n);
+const names=['pipeline-parallel-training','expert-parallel-training','training-plan-and-recovery'].map(n=>'course/12-training-systems/'+n);
 const pages=[];
 function walk(folder) {
   for(const entry of fs.readdirSync(folder,{withFileTypes:true})) {
@@ -74,7 +74,7 @@ function visit(id) {
   visiting.delete(id);done.add(id);
 }
 for(const id of byId.keys())visit(id);
-const report={scope:'Integrated pipeline and expert chapters: metadata, local links, prerequisite DAG, strict and rendered math, six exercise answers each. Browser acceptance is separate.',allPassed:true,rows};
+const report={scope:'Integrated pipeline, expert and recovery chapters: metadata, local links, prerequisite DAG, strict and rendered math, six exercise answers each. Browser acceptance is separate.',allPassed:true,rows};
 if(!process.argv[2])throw Error('Pass fresh output file');
 fs.writeFileSync(path.resolve(process.argv[2]),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify(report,null,2));
