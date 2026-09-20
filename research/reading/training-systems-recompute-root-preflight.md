@@ -1,0 +1,9 @@
+# Lab68 首次执行前的接收记录
+
+2026-09-20。root已全文读4份实现文件、作者check/handoff、独立设计审查与独立代码审查；设计全文阅读继承上一批记录。本轮另定点回读Lab28 decoder的Block、构造、embed/forward和loss（101–175行附近），确认仍是先FP32初始化后CPU float64。没有把这些局部回读登记为新的全文通读。
+
+四份待执行文件与作者交接一致：config `748b33b2fc312a6023c1f227478cfb8e1ef8bc5e3abd97ae005f402946822447`；mechanism `f2e2b3025a2ba69a83d43bdb0359ca4afa7e38f9ece2cd7d6b65b0b480a8387a`；driver `9e6327a6729c0a32567497c7f1c9588ea10ad49a7f0840e06e00080cfdf5ac80`；README `4cdd4ebc20195d87f4923a8b80be51a940a4180f47f8a9d44b2894c1f141ebe1`。固定设计ddc3fecd…62b1a及Lab28原源没有修改。完整身份见作者implementation-check。
+
+静态接收结论：两路每路一份原前向、loss、反向、AdamW step，总2更新/16目标。第二路构造、加载后最后恢复共同RNG；F观察早于logits/loss证据clone。观察器只保存元信息和packed对象弱引用，checkpoint内层hook遮盖如实说明。已有证据检查不新增模型前向/反向，不要求未设计的boundary_input逐位置梯度、第三条无hook路径或Dropout探针。失败只保留已完成证据组及共享事件；组内clone异常不保证所有临时对象落盘，step未返回不等于状态没有部分变化。
+
+独立代码审查dceaa188…f94fd无阻塞项，root同意按这一固定入口首次执行；这不是要求用户另行授权。当前8类最终检查没有运行结果，本文不预填通过、不预期具体槽数或节省比例。执行前先随已完成候选与审校成果push私有备份；运行将另写实际成本、退出状态及产物身份。
