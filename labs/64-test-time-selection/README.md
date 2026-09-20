@@ -17,7 +17,7 @@ python labs/64-test-time-selection/run.py --out labs/64-test-time-selection/outp
 python labs/64-test-time-selection/verify_saved.py --run-dir labs/64-test-time-selection/outputs/my-run --record labs/64-test-time-selection/outputs/my-verification.json
 ```
 
-两个CLI显式拒绝`python -O/-OO`。复核会重新进行有限枚举和23组机制检查，计为一次report重放与一次检查套件；它不会执行模型，也不读取/执行报告目录里的Python源码。保存的源码只用于字节身份核对，重放来自当前可信模块；可选`--source-dir`只做额外字节核对，不授予执行权。当前版本不接受任意历史代码；若今后修改数值源，需明确可信历史映射或保留旧受信任入口，不能让旧报告盖上新身份。
+两个CLI显式拒绝`python -O/-OO`。复核会重新进行有限枚举和23组机制检查，计为一次report重放与一次检查套件；它不会执行模型，也不导入/执行报告目录里的Python源码（会读取其字节以核对身份）。保存的源码只用于字节身份核对，重放来自当前可信模块；可选`--source-dir`只做额外字节核对，不授予执行权。当前版本不接受任意历史代码；若今后修改数值源，需明确可信历史映射或保留旧受信任入口，不能让旧报告盖上新身份。
 
 ## 看哪些文件
 

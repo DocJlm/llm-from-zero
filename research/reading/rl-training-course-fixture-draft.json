@@ -1,0 +1,38 @@
+{
+  "schema": "rl-training-course-design-v1",
+  "status": "design_only_awaiting_review_no_model_execution",
+  "provenance": "Original symbolic exercises; fresh model weights; existing Labs supply code patterns only.",
+  "vocabulary": ["<pad>", "<bos>", "<eos>", "<user>", "<assistant>", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "+", "=", "?", "Y", "N", "C", ":"],
+  "equation_groups": {
+    "train": [[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5],[3,4]],
+    "validation": [[0,5],[1,6],[2,6],[3,5]],
+    "test": [[0,6],[1,7],[2,7],[3,6]]
+  },
+  "equation_group_rule": {
+    "id": "add:a:b with a<b; the unordered addend pair stays in one split",
+    "ordered_variants": ["a+b=sum? -> Y", "a+b=((sum+1)%10)? -> N", "b+a=sum? -> Y", "b+a=((sum+1)%10)? -> N"],
+    "correct_sum": "ordinary integer a+b, not modular addition",
+    "wrong_claim": "only the distractor uses (sum+1)%10; never equal to the true sum",
+    "question_length_chars": 6,
+    "variants_per_group": 4
+  },
+  "copy_groups": {"train": [0,1,2,3,4,5], "validation": [6,7], "test": [8,9]},
+  "copy_rule": {"id": "copy:d", "prompt": "C:d", "answer": "d", "question_length_chars": 3, "variants_per_group": 1},
+  "counts_planned": {
+    "train": {"equation_groups":12,"equations":48,"copy_groups":6,"copies":6,"total_examples":54,"assistant_targets":108,"true_input_positions":522},
+    "validation": {"equation_groups":4,"equations":16,"copy_groups":2,"copies":2,"total_examples":18,"assistant_targets":36},
+    "test": {"equation_groups":4,"equations":16,"copy_groups":2,"copies":2,"total_examples":18,"assistant_targets":36}
+  },
+  "model": {"vocab_size":22,"context":16,"width":32,"heads":4,"hidden":128,"layers":2,"eps":0.00001,"tie_weights":false,"parameters_hand_count":27392,"dropout":0,"kv_cache":false},
+  "cpu": {"python":"3.12","torch":"2.8.0+cpu","dtype":"float64","threads":1,"deterministic_algorithms":true},
+  "seeds": {"initialization":20261108,"sft_shuffle":110801,"rl_shuffle":110802,"rollout_generator":110803},
+  "sft": {"steps":90,"batch_size":6,"epochs":10,"learning_rate":0.003,"betas":[0.9,0.95],"epsilon":0.00000001,"weight_decay":0,"foreach":false,"clip_norm":1,"assistant_targets_per_example":2,"total_target_presentations":1080,"total_input_presentations":5220,"selection":"fixed final90; no validation selection in warmup"},
+  "rollout": {"outer_batches":12,"prompts_per_batch":4,"group_size":4,"max_new_tokens":3,"temperature":1,"top_k":null,"top_p":null,"vocabulary_filtering":false,"stop_id":2,"sampled_pad_is_real_action":true,"responses_main":192,"response_tokens_main_upper_bound":576,"rng":"independent CPU torch.Generator"},
+  "reward": {"correct_complete_answer":1,"other":0,"required_token_sequence":"[correct Y/N id, EOS]","truncation":"no EOS within3 tokens -> reward0","redraw_on_equal_group_rewards":false},
+  "rl": {"inner_updates_per_rollout":2,"optimizer_steps_main":24,"learning_rate":0.0003,"betas":[0.9,0.95],"epsilon":0.00000001,"weight_decay":0,"foreach":false,"clip_norm":1,"advantage":"reward minus self-inclusive group mean, detached","std_normalization":false,"clip_lower":0.2,"clip_upper":0.2,"reference_beta":0.02,"reference_kl":"full22-class current||fixed-SFT-reference on stored old prefixes; differentiate current probabilities","loss_denominator":48,"old_logprob":"fixed per sampled batch across both updates","reference":"fixed SFT final90; new RL optimizer"},
+  "selection": {"scheduled_completed_outer_batches":[0,4,8,12],"rank":["higher validation equation strict-correct count","lower validation equation assistant NLL","earlier outer batch"],"copy_probe_in_selection":false,"test_gate":"selection identities saved after full training and resume validation; then warmup and chosen model once, deduplicate identical model"},
+  "resume": {"checkpoint_outer_batch_1based":5,"checkpoint_inner_completed":1,"completed_rl_updates":9,"remaining_rl_updates":15,"additional_new_rollout_batches":7,"additional_responses":112,"additional_response_tokens_upper_bound":336,"regenerate_pending_batch":false,"retain_fixed_advantages":true,"compare_next_update":10,"compare_next_rollout_batch":6,"compare_final_update":24},
+  "total_execution_budget_if_approved": {"sft_optimizer_steps":90,"rl_optimizer_steps_main":24,"rl_optimizer_steps_resume_replay":15,"total_backward_optimizer_steps":129,"finite_differences":0,"autograd_outside_training":0,"model_downloads":0,"api_calls":0,"gpu_runs":0,"hyperparameter_trials":1},
+  "expected_numeric_equivalence": {"old_logprob_abs_tolerance":0.000000000001,"same_environment_resume_tensors":"torch.equal","timestamps_and_output_paths":"excluded from logical equality"},
+  "gpu_status": "optional same-model float32 device-port design only; original decoder is CPU/float64; no GPU execution or speed claim"
+}
