@@ -7,3 +7,5 @@
 正式文件 `docs/zh-cn/course/12-training-systems/training-plan-and-recovery.md`，30772 B，SHA256 `83723bd02e2504615ec5a5f870b0114b49939d74605b6c3d0e19608f9661ff6e`。42公式、6答案、4正文站内链接及先修DAG静态检查通过。与1213/1214一同全站build 37.46秒通过，188文章+7导航；只有既有chunk大小提示，没有构建错误。
 
 TS-H仍是三份明示假设资源题，没有新增数值汇总实现、训练、恢复或性能实测。浏览器验收正在进行，结果单独写site-review，整合和push不等同于整书验收。
+
+后续接收：手机首轮两处长公式改成对齐多行，最终30858 B / SHA256 `0279561cf3f98aaef49b71b55be9add36686722545d9361d72f9e679c6260f91`，42公式总数及数值不变。新构建37.81秒通过，390手机与1440桌面最终无过宽公式；搜索/收藏/继续阅读/跳转和代码复制反馈等实际结果及限制见 `research/training-systems-parallel-closure-site-review.md`。上述旧身份和首轮状态保留为过程记录。
