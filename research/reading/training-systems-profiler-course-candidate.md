@@ -323,6 +323,106 @@ Timer默认测量期间使用一个PyTorch线程，结束后恢复；默认时�
 
 本章实验不让Timer调用训练更新。这里学它，是为了以后看到benchmark脚本时，能把计时结果和背后实际做过的工作一起读出来。
 
+## 8. 实验：把两种输入长度放到同一套观察方法里
+
+[Lab67完整代码](https://github.com/DocJlm/llm-from-zero/tree/main/labs/67-training-profiling)沿用前面实现过的1936参数小解码器。它有两层、宽度8、两个注意力头，词表只有7个符号。这样可以很快看完一次更新，不用先下载一个大模型。
+
+实验固定CPU float64、单个PyTorch计算线程、无dropout，AdamW的学习率为0.001。模型按原实现先在FP32初始化，再转成float64。float64在这里服务小程序的状态对照，不是给大模型训练推荐默认精度。
+
+两种输入只改变序列长度，每批都有两条。输入来自原序列去掉最后一个符号，标签来自同一序列去掉第一个符号：
+
+| 条件 | 原始序列 | 输入/标签shape | 每次有效目标 |
+| --- | --- | --- | ---: |
+| T4 | 0,1,3,4,6；0,2,3,4,6 | [2,4] | 8 |
+| T8 | 0,1,3,4,5,1,3,4,6；0,2,3,4,5,2,3,4,6 | [2,8] | 16 |
+
+T指输入长度，S3、S5中的S指更新完成后的状态；两套编号各管一件事。两种输入都从同一模型初值开始，而不是先训练T4再接着训练T8。输入固定重复使用，这些目标呈现不代表新增了同样数量的独立样本，也不用于评价学习助手的问答能力。
+
+### 8.1 先看清这条命令会做多少工作
+
+每种shape先预热3次，再计时10次；随后从S3恢复，做1次Profiler预热和1次正式采集。两个shape总计：
+
+$$
+2(3+10+1+1)=30\quad\text{次更新}.
+$$
+
+对应目标呈现为：
+
+$$
+15\times8+15\times16=360.
+$$
+
+其中正式计时20次，处理240个目标；正式trace只包含两次更新，处理24个目标。剩余工作是明确计入的预热。所有比较都使用已经得到的状态，不再额外前向一次来检查。
+
+在仓库根目录运行，使用Python 3.12与固定PyTorch 2.8.0+cpu环境：
+
+~~~bash
+python -B -X utf8 labs/67-training-profiling/run_lab.py --output labs/67-training-profiling/results/my-first-run
+~~~
+
+输出目录必须不存在；上面的my-first-run是你为这次记录取的名字。程序不接受新的seed、反复次数或GPU参数，以便先完整读懂这一份固定条件。源码中的环境检查会在版本或CPU采集能力不符时给出错误，而不是悄悄换一条路径。
+
+这份CPU程序只演示计时与诊断。换GPU需要另适配原模型的设备限制，明确精度与同步边界，并确认实际采集到了设备kernel；不能仅把命令里的名字换成cuda。
+
+### 8.2 从更新函数走到采集窗口
+
+核心调用分成两段。下面是精简后的流程示意，省略文件保存和错误处理；完整可执行入口以上面的Lab为准。
+
+~~~python
+# A：普通计时。model与optimizer已经完成3次预热，处于S3。
+samples_ns = []
+for index in range(10):
+    start = time.perf_counter_ns()
+    update(model, optimizer, ids, targets)  # 完成更新、清理局部输出、返回None
+    stop = time.perf_counter_ns()
+    samples_ns.append(stop - start)
+    if index == 1:
+        save_independent_S5()              # 在计时区间外保存独立副本
+
+# B：新对象恢复S3；构造/load之后，最后恢复CPU RNG。
+with torch.profiler.profile(
+    activities=[torch.profiler.ProfilerActivity.CPU],
+    schedule=torch.profiler.schedule(wait=0, warmup=1, active=1, repeat=1),
+    record_shapes=True,
+    profile_memory=True,
+    with_flops=True,
+    with_stack=False,
+    with_modules=False,
+    acc_events=False,
+    on_trace_ready=save_trace_and_events,
+) as profiler:
+    for index in range(2):
+        update_with_stage_labels()
+        record_completed_update()          # 仅记计数；此处不复制checkpoint
+        profiler.step()
+# 窗口关闭，再保存并比较诊断S5。
+~~~
+
+示意里的save_independent_S5、update_with_stage_labels等名字用来说明职责，不是另一个可以复制后直接运行的脚本。实际函数名、输入和全部检查在run_lab.py与workload.py里。两条路线共用同一更新函数；普通路线也包含少量阶段计数和空上下文包装成本，诊断路线才创建record_function标签。
+
+第二个普通样本后保存S5虽在计时外，仍可能影响之后的缓存条件。十个样本是这次连续更新的真实观测，不是十次完全独立、环境绝对相同的试验。
+
+### 8.3 保存后，不用再训练就能继续读
+
+每种shape都有一份trace.json，以及S3、普通S5、诊断S5。顶层report.json保留原始纳秒、摘要、所有原始事件和所有按shape聚合的行。run-start.json记录这次使用的来源和运行环境。
+
+可以只读JSON查看数据，下面这段标准库代码不会导入模型或重新更新参数：
+
+~~~python
+import json
+from pathlib import Path
+
+folder = Path("labs/67-training-profiling/results/reference-v1")
+report = json.loads((folder / "report.json").read_text(encoding="utf-8"))
+for label, result in report["shapes"].items():
+    print(label, "raw ms:", [n / 1_000_000 for n in result["samples_ns"]])
+    print("summary:", result["summary"])
+    print("states:", result["state_checks"])
+    print("one interval:", result["self_interval"])
+~~~
+
+想追查某个区间，可以用self_interval里的parent_index进入diagnostic.events，再沿cpu_child_indices找它的直接子事件。输入shape、线程、同步标记、起止和total/self都在原始行中，不用拿显示时四舍五入的表格反推。
+
 ## 9. 看完一张表，怎样决定下一步
 
 假如某次诊断中，矩阵乘法位居CPU self榜首，可以先沿输入shape和父区间去查：哪个前向或反向阶段调用了它？调用次数是否合理？输入有没有反复变换布局？
