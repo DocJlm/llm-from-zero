@@ -16,6 +16,9 @@ prerequisites:
     title: 把一个数存成4位，究竟怎样还原
     link: /zh-cn/course/13-inference-deployment/affine-quantization
 related:
+  - model-qwen3
+  - paper-qwen3
+  - lab-qwen3
   - course-inference-quantization-methods
   - course-inference-prefill-decode
   - course-inference-serving-schedule
@@ -60,7 +63,7 @@ sources:
 | 推理程序 | 加载权重，执行算子，维护缓存并选择下一个token | 文件扩展名相同也不保证所有程序都支持 |
 | 运行配置 | 指定设备、上下文、输出预算、采样等 | 改配置可能同时改变占用、速度和输出分布 |
 
-本章用llama.cpp作为推理程序，沿用课程已经研究过的Qwen3-0.6B作为模型。这里选它，是为了把前面读过的配置、模板和小模型问题接起来。不同模型的能力与规模取舍，仍要回到任务评测中判断。
+本章用llama.cpp作为推理程序，沿用课程已经研究过的Qwen3-0.6B作为模型。这里选它，是为了把前面读过的配置、模板和小模型问题接起来。它在家族中的位置见[Qwen3专题](/zh-cn/models/qwen3)，配置核算见[对应实验](/zh-cn/labs/qwen3)。不同模型的能力与规模取舍，仍要回到任务评测中判断。
 
 llama.cpp这个名字不表示它只能运行Llama。它支持哪些模型，要看具体版本的实现。反过来，电脑能安装这个程序，也不表示某个刚发布的新架构已经能被它正确加载。
 
@@ -78,7 +81,7 @@ b29c606e28a01b1bc8c1351026a0fa6e616bf6c4
 
 一个常见的Hugging Face模型目录把权重、`config.json`、tokenizer文件、生成配置分别保存。GGUF则是另一种文件格式：头部说明格式版本和条目数；元数据保存架构名称、词表、特殊token等信息；张量目录描述每个张量的名称、形状、存储类型和位置；后面存实际张量数据。聊天模板也可以作为元数据写进去。
 
-可以把它想成“数字和读取说明放在同一个包里”。但包的内容能否被理解，仍取决于程序：它要认识架构，知道怎样解释这些张量，还要有对应类型的计算实现。
+可以把它想成“数字和读取说明放在同一个包里”。但包的内容能否被理解，仍取决于程序：它要认识架构，知道怎样解释这些张量，还要有对应类型的计算实现。GGUF不自动携带任意PyTorch程序的完整计算图，运行时仍要实现对应架构。[GGUF固定规范](https://github.com/ggml-org/ggml/blob/456172ec733a135778adcd32d00e576a58232e45/docs/gguf.md)
 
 **GGUF是容器格式，Q8_0、Q4_K_M是文件内张量采用的量化方案相关名称。** 看到`.gguf`不能推出它一定是4位，更不能推出所有张量都是4位。一个模型文件可以混合保存不同类型的张量。把BF16权重改名为`.gguf`，没有改变内容，也没有完成转换。
 
@@ -165,7 +168,7 @@ Linux/macOS用：
 mv -n models/Qwen3-0.6B-Q8_0.gguf.part models/Qwen3-0.6B-Q8_0.gguf
 ```
 
-这里没有把模型文件加入Git仓库。`labs/runs/`用于个人运行产物，源码和记录清单可以版本管理，大权重另存。模型本身采用Apache-2.0许可；若再分发模型或转换产物，应同时保留适用的许可、来源和修改说明。[固定模型许可](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/23749fefcc72300e3a2ad315e1317431b06b590a/LICENSE)
+这里没有把模型文件加入Git仓库。本书默认忽略整个`labs/runs/`，因此本次`records/`也不会自动随本书提交。需要备份时，把不含大权重的配置、来源清单和实验记录另存到你自己的受版本管理目录，再检查Git确实跟踪了它们；大权重另存。模型本身采用Apache-2.0许可；若再分发模型或转换产物，应同时保留适用的许可、来源和修改说明。[固定模型许可](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/23749fefcc72300e3a2ad315e1317431b06b590a/LICENSE)
 
 ## 4．把源码变成CPU能执行的程序
 
@@ -209,7 +212,7 @@ CMake太旧、生成器不匹配或编译器找不到，发生在模型读取之
 在Linux/macOS中运行：
 
 ```bash
-./build-cpu/bin/llama-cli -m models/Qwen3-0.6B-Q8_0.gguf --device none -c 2048 -n 256 -t 4 -st --reasoning off --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0 --presence-penalty 1.5 --repeat-penalty 1.0 -sys "你是一位中文学习助手。说明依据，不确定时直接说明。" -p "梯度是不是每次都指向最低点？请用一元函数的例子解释，最多写三句话。"
+./build-cpu/bin/llama-cli --verbosity 3 --log-file records/cpu-info.log -o records/cpu-answer.txt -m models/Qwen3-0.6B-Q8_0.gguf --device none -c 2048 -n 256 -t 4 -st --reasoning off --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0 --presence-penalty 1.5 --repeat-penalty 1.0 -sys "你是一位中文学习助手。说明依据，不确定时直接说明。" -p "梯度是不是每次都指向最低点？请用一元函数的例子解释，最多写三句话。"
 ```
 
 Windows PowerShell把开头的程序路径改成：
@@ -219,6 +222,8 @@ Windows PowerShell把开头的程序路径改成：
 ```
 
 其余参数接在同一条命令后面。不要只执行程序路径后按回车，再把参数逐条当命令运行。
+
+这次是功能检查，所以显式开启`--verbosity 3`并将程序日志写到`records/cpu-info.log`，将生成内容另存为`records/cpu-answer.txt`。新版CLI默认只显示较高严重度的日志；不打开相应日志级别，就可能看不到需要核对的加载信息。日志文件不代替问题与参数记录，回答文件也不是完整对话档案。每次新实验使用新文件名，避免覆盖之前的回答。后续测时间时记录日志级别，不把大量日志输出的耗时混成纯模型计算。
 
 先挑几个和请求直接相关的参数解释：
 
@@ -264,7 +269,12 @@ cmake --build build-metal --config Release --target llama-cli --parallel 4
 ./build-metal/bin/llama-cli --list-devices
 ```
 
-之后使用这个程序路径，保持模型、问题、上下文和采样参数相同；去掉`--device none`，选择设备列表里的Metal设备，并设置需要卸载的层数。首次可以用`-ngl 99`请求将可卸载层尽量放到GPU；99不是对模型层数的描述，实际放过去多少层要看加载信息。若程序版本支持用设备名选择，就复制列表里的实际名称，不要把其他电脑的名称写成通用值。
+之后使用这个程序路径，保持模型、问题、上下文和采样参数相同；去掉`--device none`，选择设备列表里的Metal设备，并设置需要卸载的层数。固定版本支持`-ngl all`，表示请求卸载全部可卸载层，仍要看实际加载信息和容量条件。下面把`从设备列表复制的名称`替换为刚才显示的名称，再运行完整的一轮：
+
+```bash
+device_name='从设备列表复制的名称'
+./build-metal/bin/llama-cli --verbosity 3 --log-file records/metal-info.log -o records/metal-answer.txt -m models/Qwen3-0.6B-Q8_0.gguf --device "$device_name" -ngl all -c 2048 -n 256 -t 4 -st --reasoning off --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0 --presence-penalty 1.5 --repeat-penalty 1.0 -sys "你是一位中文学习助手。说明依据，不确定时直接说明。" -p "梯度是不是每次都指向最低点？请用一元函数的例子解释，最多写三句话。"
+```
 
 Apple Silicon的CPU和GPU使用统一内存。它减少了部分独立显存系统中的数据搬运问题，但不意味着模型可以独占标称内存：操作系统、其他应用、权重、KV、工作区都要占空间。发生大量交换时，即使没有立即报错，交互速度也可能变差。
 
@@ -280,11 +290,26 @@ cmake --build build-cuda --config Release --target llama-cli --parallel 4
 ./build-cuda/bin/llama-cli --list-devices
 ```
 
-Windows在Developer PowerShell中沿用前面的Visual Studio生成器与`-A x64`，把构建目录改成`build-cuda`、CUDA开关改成ON；构建后程序在`build-cuda/bin/Release/`。不要在CPU构建命令尾部同时留下一个OFF和一个ON，然后猜最终采用哪个。
+Windows在Developer PowerShell中执行：
+
+```powershell
+cmake -S llama.cpp -B build-cuda -G "Visual Studio 17 2022" -A x64 -DLLAMA_BUILD_IS_DEV=OFF -DLLAMA_BUILD_APP=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DGGML_CUDA=ON
+cmake --build build-cuda --config Release --target llama-cli --parallel 4
+.\build-cuda\bin\Release\llama-cli.exe --list-devices
+```
+
+不要在CPU构建命令尾部同时留下一个CUDA的OFF和一个ON，然后猜最终采用哪个。
 
 如果编译器不能自动识别目标架构，需要根据实际GPU的compute capability设置`CMAKE_CUDA_ARCHITECTURES`。这是编译目标，不是显存大小；例如“8GB显存”推不出该填哪个架构编号。[固定CUDA构建说明](https://github.com/ggml-org/llama.cpp/blob/b29c606e28a01b1bc8c1351026a0fa6e616bf6c4/docs/build.md#cuda)
 
-运行时同样去掉`--device none`，选择列表中的GPU，先尝试将模型层卸载到该设备。若容量不足，可以减少上下文，或只卸载一部分层。部分层在CPU、部分层在GPU，并不一定按层数比例得到加速：两边计算速度、数据传输、同步和内存带宽都可能成为限制。
+Linux运行时沿用Metal一节的完整请求，把程序路径改为`./build-cuda/bin/llama-cli`，日志和回答路径分别改为`records/cuda-info.log`、`records/cuda-answer.txt`，设备变量填入这次CUDA列表中的实际名称。Windows也可以先保存设备名，再运行：
+
+```powershell
+$deviceName = '从设备列表复制的名称'
+.\build-cuda\bin\Release\llama-cli.exe --verbosity 3 --log-file records/cuda-info.log -o records/cuda-answer.txt -m models/Qwen3-0.6B-Q8_0.gguf --device $deviceName -ngl all -c 2048 -n 256 -t 4 -st --reasoning off --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0 --presence-penalty 1.5 --repeat-penalty 1.0 -sys "你是一位中文学习助手。说明依据，不确定时直接说明。" -p "梯度是不是每次都指向最低点？请用一元函数的例子解释，最多写三句话。"
+```
+
+若容量不足，可以减少上下文，或把`-ngl all`改为明确的层数，例如`-ngl 8`，再核实际分配。部分层在CPU、部分层在GPU，并不一定按层数比例得到加速：两边计算速度、数据传输、同步和内存带宽都可能成为限制。
 
 **`-ngl 0`不能作为本书纯CPU对照的保证。** 固定构建文档明确指出，即使卸载层数为0，GPU仍可能参与部分计算；完整禁用GPU用`--device none`。记录里要区分“层数设成0”和“实际只用了CPU”。[GPU后端说明](https://github.com/ggml-org/llama.cpp/blob/b29c606e28a01b1bc8c1351026a0fa6e616bf6c4/docs/build.md#notes-about-gpu-accelerated-backends)
 
@@ -349,7 +374,17 @@ cmake --build build-cpu --config Release --target llama-quantize --parallel 4
 
 Windows的量化程序使用`build-cpu/bin/Release/llama-quantize.exe`。这三条是转换步骤，执行前还需要取得完整原模型目录和安装对应转换依赖，不能只把官方Q8_0文件放进那个目录。本章的预制文件路线不需要运行它们。
 
-F16表示主要输出精度，不等于文件里每一个张量都被强制变成F16；归一化等一维张量可能保留F32。Q4_K_M也不是“每个参数严格四位”：这是混合方案，部分张量会采用更高精度。转换器的`--outtype`不直接接受Q4_K_M，不能省略第二步量化，或用一个相似的参数名碰运气。
+F16表示主要输出精度，不等于文件里每一个张量都被强制变成F16；归一化等一维张量可能保留F32。原始BF16变为F16也涉及浮点格式转换，并非逐位复制。Q4_K_M也不是“每个参数严格四位”：这是混合方案，部分张量会采用Q6_K等更高精度。转换器的`--outtype`不直接接受Q4_K_M，不能省略第二步量化，或用一个相似的参数名碰运气。
+
+可以把一个Q4_K块的存储账算清楚。它保存256个权重，其中128字节放四位编码，12字节存打包的尺度等信息，还有两个2字节的浮点数。因此一个块需要：
+
+$$
+128+12+2\times2=144\ \text{bytes}.
+$$
+
+每个权重平均是 $144\times8/256=4.5$ 位。这个4.5还只是Q4_K块本身，整个Q4_K_M文件另有更高精度张量、词表、模板、目录与对齐空间。现在就能看出，简单用“参数量乘4位”既算不出精确文件大小，也算不出运行时总占用。[固定块结构](https://github.com/ggml-org/llama.cpp/blob/b29c606e28a01b1bc8c1351026a0fa6e616bf6c4/ggml/src/ggml-common.h#L323-L338)
+
+转换代码还会改写张量名称，例如把`model.layers.0.self_attn.q_proj.weight`对应到`blk.0.attn_q.weight`，同时保存架构需要的配置。模板写入器保存模板文字，推理时再由引擎解释；“转换时保存了模板”不等于“已经用它生成过正确回答”。甚至F16阶段也会写`general.quantization_version`，因此不能仅凭出现这个键就判定权重已经低位量化，应检查实际张量类型。[Qwen3转换类](https://github.com/ggml-org/llama.cpp/blob/b29c606e28a01b1bc8c1351026a0fa6e616bf6c4/conversion/qwen.py#L159-L255)、[写入流程](https://github.com/ggml-org/llama.cpp/blob/b29c606e28a01b1bc8c1351026a0fa6e616bf6c4/conversion/base.py#L1123-L1168)
 
 自行转换得到的文件不应默认与官方预制文件逐字节相同。来源权重、模板、工具版本、张量类型和元数据都可能影响结果。也不要拿“自行F16与自行Q4”的比较，冒充“官方Q8与同一转换链Q4”的严格单因素实验。
 
@@ -381,7 +416,7 @@ F16表示主要输出精度，不等于文件里每一个张量都被强制变�
 
 先固定官方Q8_0文件、短问题集、模板控制、上下文和输出预算。每个配置先完成一次功能检查：能加载、能处理消息、能正确停止。通过后再测时间。首次读取文件、设备初始化和随后重复请求的状态不同，记录时分开；不要把下载时间算进token生成速度，也不要只挑最快的一条展示。
 
-此版本默认还会做warmup：用少量token执行适用的模型计算，再清理缓存并重置部分性能状态。因此“一轮用户问答”不等于“总共只执行了一次模型计算”。记录是否保留默认warmup，区分初始化和用户请求；如果为了研究冷启动而改变它，应把这个改变写进条件。
+此版本默认还会做warmup：用少量token执行适用的模型计算，再清理缓存并重置部分性能状态。因此“一轮用户问答”不等于“总共只执行了一次模型计算”。每次新启动CLI都会重新经历初始化；第二次新开进程，即使受益于系统文件缓存，也不能直接当作同一进程里的热请求。记录是否保留默认warmup，区分初始化和用户请求；如果为了研究冷启动而改变它，应把这个改变写进条件。
 
 可以使用下面的记录表。留空的数值要由实际运行填写：
 
