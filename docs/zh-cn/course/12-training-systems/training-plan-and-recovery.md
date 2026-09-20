@@ -65,7 +65,11 @@ sources:
 令 $U$ 为更新数，$B$ 为每次更新的全局序列数，$L$ 为每条序列的有效目标数，则总工作量是：
 
 $$
-Q=UBL=10\times32\times128=40\,960\text{ 个有效目标}.
+\begin{aligned}
+Q&=UBL\\
+ &=10\times32\times128\\
+ &=40\,960\text{ 个有效目标}.
+\end{aligned}
 $$
 
 loss 也统一：先把全部有效目标的交叉熵相加，再除以全局有效目标数。两张设备分别处理一半数据时，局部缩放与梯度归约必须组合成这个目标。不能把 batch 改大一倍，得到更高吞吐，再说只是换了并行方式。
@@ -304,8 +308,12 @@ checkpoint的CPU staging、训练时CPUOffloadPolicy、最终写到磁盘，是�
 按节点计算时，应累加这个节点上的rank及其缓冲区，不能把整个world size当作每台机器的进程数。本题保存边界已清理梯度，仅模型和Adam状态的逻辑载荷为：
 
 $$
-S_A=S_B=3bN+bK=12\text{ MiB}+64\text{ B},
-\qquad S_C=\frac{3bN}{P}+bK=6\text{ MiB}+64\text{ B}.
+\begin{aligned}
+S_A=S_B&=3bN+bK\\
+       &=12\text{ MiB}+64\text{ B},\\
+S_C&=\frac{3bN}{P}+bK\\
+   &=6\text{ MiB}+64\text{ B}.
+\end{aligned}
 $$
 
 这不是实际文件长度，也不是自动去重后的全局磁盘占用。数据/RNG/应用元数据仍必需，只是题目没有给它们的大小。若GPU训练状态和CPU快照同时存在，它们分别占各自资源，不能用一个“总模型大小”把二者抹平。

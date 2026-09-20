@@ -9,6 +9,7 @@ p.add_argument('--port',type=int,default=4278)
 p.add_argument('--label',default='pass1')
 p.add_argument('--width',type=int,default=390)
 p.add_argument('--height',type=int,default=844)
+p.add_argument('--page',choices=('pipeline-parallel-training','expert-parallel-training','training-plan-and-recovery'))
 a=p.parse_args()
 assert a.label.replace('-','').isalnum()
 def ab(*items,stdin=None):
@@ -17,7 +18,7 @@ def ab(*items,stdin=None):
     return r.stdout.strip()
 ab('set','viewport',str(a.width),str(a.height))
 rows=[]
-for name in tuple('course/12-training-systems/'+n for n in ('pipeline-parallel-training','expert-parallel-training','training-plan-and-recovery')):
+for name in tuple('course/12-training-systems/'+n for n in ((a.page,) if a.page else ('pipeline-parallel-training','expert-parallel-training','training-plan-and-recovery'))):
     ab('open',f'http://127.0.0.1:{a.port}/llm-from-zero/zh-cn/{name}.html')
     opened=int(ab('eval','--stdin',stdin='(() => {const ds=[...document.querySelectorAll(".vp-doc details:not(.diagram-source)")];for(const d of ds){if(d.open)d.querySelector("summary").click();d.querySelector("summary").click();}return ds.filter(d=>d.open).length;})()'))
     row=json.loads(ab('eval','--stdin',stdin=(ROOT/'research/browser-article-check.js').read_text(encoding='utf-8')))

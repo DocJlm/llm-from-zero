@@ -9366,5 +9366,215 @@
     ],
     "slug": "course/12-training-systems/tensor-sequence-context-parallel",
     "link": "/zh-cn/course/12-training-systems/tensor-sequence-context-parallel"
+  },
+  {
+    "id": "course-pipeline-parallel-training",
+    "title": "把不同层放到不同设备，为什么仍有空等",
+    "description": "跟着一批数据穿过四段模型，推导fill-drain与同步1F1B的依赖、保存状态和更新边界，再分清异步旧权重、气泡分母与真实系统限制。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1213,
+    "prerequisites": [
+      {
+        "id": "course-activation-recompute",
+        "title": "少留一些中间结果，反向时再算回来",
+        "link": "/zh-cn/course/12-training-systems/activation-recompute"
+      },
+      {
+        "id": "course-distributed-collectives",
+        "title": "多个进程怎样交换结果",
+        "link": "/zh-cn/course/12-training-systems/distributed-collectives"
+      },
+      {
+        "id": "course-tensor-sequence-context-parallel",
+        "title": "一层太宽，怎样拆开算同一个结果",
+        "link": "/zh-cn/course/12-training-systems/tensor-sequence-context-parallel"
+      }
+    ],
+    "related": [
+      "course-data-parallel-training",
+      "course-sharded-training-state",
+      "course-training-memory-lifecycle",
+      "course-training-profiling"
+    ],
+    "goals": [
+      "解释切层与切microbatch分别改变什么，以及边界上为何要发送激活和返回梯度",
+      "从本地队列与跨stage依赖理解fill-drain、同步1F1B和flush",
+      "推导指定条件下的气泡比例、在途状态峰值和负载不均的限制",
+      "分清同步累积、weight stashing、vertical sync与旧梯度的更新语义",
+      "核对有效token分母、参数更新、重计算和真实张量持有的边界",
+      "设计四张有独立检查的时间图，并说明它们不能证明的真实系统性质"
+    ],
+    "sources": [
+      {
+        "title": "GPipe — Easy Scaling with Micro-Batch Pipeline Parallelism",
+        "url": "https://arxiv.org/abs/1811.06965v5",
+        "version": "2019-07-25；固定v5页内题名，同步累积、切批与重计算；网页题名存在版本差别"
+      },
+      {
+        "title": "Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM",
+        "url": "https://arxiv.org/abs/2104.04473v5",
+        "version": "2021-08-23；同步flush、1F1B、气泡分母、interleaving与通信条件"
+      },
+      {
+        "title": "PipeDream — Fast and Efficient Pipeline Parallel DNN Training",
+        "url": "https://arxiv.org/abs/1806.03377v1",
+        "version": "2018-06-08；原始1F1B、weight stashing与vertical sync，不自动并入后续会议版本"
+      },
+      {
+        "title": "PyTorch pipeline schedules",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/distributed/pipelining/schedules.py",
+        "version": "PyTorch 2.8固定提交；单stage构造/step、GPipe及1F1B采用范围"
+      },
+      {
+        "title": "PyTorch pipeline stage",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/distributed/pipelining/stage.py",
+        "version": "PyTorch 2.8固定提交；forward/backward缓存、状态清理与scale_grads采用范围"
+      }
+    ],
+    "slug": "course/12-training-systems/pipeline-parallel-training",
+    "link": "/zh-cn/course/12-training-systems/pipeline-parallel-training"
+  },
+  {
+    "id": "course-expert-parallel-training",
+    "title": "专家分开存，token 怎样送去又收回",
+    "description": "从四个token的八条派工记录讲清专家归属、两层重排、all-to-all、门权与反向SUM，再核容量、空专家、通信载荷和EP折叠的版本条件。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1214,
+    "prerequisites": [
+      {
+        "id": "course-mixture-of-experts",
+        "title": "一个 token 找几位专家：MoE 的路由、容量与参数账",
+        "link": "/zh-cn/course/09-modern-architectures/mixture-of-experts"
+      },
+      {
+        "id": "course-sharded-training-state",
+        "title": "把训练状态分开存，怎样完成同一次更新",
+        "link": "/zh-cn/course/12-training-systems/sharded-training-state"
+      },
+      {
+        "id": "course-tensor-sequence-context-parallel",
+        "title": "一层太宽，怎样拆开算同一个结果",
+        "link": "/zh-cn/course/12-training-systems/tensor-sequence-context-parallel"
+      }
+    ],
+    "related": [
+      "course-pipeline-parallel-training",
+      "course-distributed-collectives",
+      "course-data-parallel-training",
+      "course-training-profiling"
+    ],
+    "goals": [
+      "保留token、expert、owner、route_id与缓冲位置之间的对应",
+      "根据固定路由写出发送split、接收split、两层排列及返回顺序",
+      "区分普通逆置换与重复token的SUM回填，说明门权为什么不能再乘一次",
+      "按W[out,in]推导固定路由线性专家的输入与参数梯度",
+      "分清空专家、空owner、容量丢弃与两类padding",
+      "在固定版本组表中区分EP和expert-DP，核对一个有界实验的资源与证据范围"
+    ],
+    "sources": [
+      {
+        "title": "Megatron Core MoE",
+        "url": "https://docs.nvidia.com/megatron-core/developer-guide/0.15.0/api-guide/moe.html",
+        "version": "0.15.0页面的2026-09-21研究快照；页面后续字段与固定源码分开核对"
+      },
+      {
+        "title": "Megatron Core token dispatcher",
+        "url": "https://github.com/NVIDIA/Megatron-LM/blob/0d7e02bd26d3eb347ad8d1bef625002babfa6df7/megatron/core/transformer/moe/token_dispatcher.py",
+        "version": "core_v0.15.0固定提交；AlltoAll派发、split、两层重排与combine采用范围"
+      },
+      {
+        "title": "Megatron Core MoE utilities",
+        "url": "https://github.com/NVIDIA/Megatron-LM/blob/0d7e02bd26d3eb347ad8d1bef625002babfa6df7/megatron/core/transformer/moe/moe_utils.py",
+        "version": "固定提交；permute/unpermute、capacity与drop/pad采用范围"
+      },
+      {
+        "title": "Megatron Core expert and MLP implementation",
+        "url": "https://github.com/NVIDIA/Megatron-LM/blob/0d7e02bd26d3eb347ad8d1bef625002babfa6df7/megatron/core/transformer/moe/experts.py",
+        "version": "固定提交；SequentialMLP、GroupedMLP空输入分支及关联MLP.forward采用范围"
+      },
+      {
+        "title": "Megatron Core parallel state",
+        "url": "https://github.com/NVIDIA/Megatron-LM/blob/0d7e02bd26d3eb347ad8d1bef625002babfa6df7/megatron/core/parallel_state.py",
+        "version": "固定提交；dense/expert双generator与专家组采用范围，不代表所有版本组网"
+      },
+      {
+        "title": "Megatron Core all-to-all autograd mapping",
+        "url": "https://github.com/NVIDIA/Megatron-LM/blob/0d7e02bd26d3eb347ad8d1bef625002babfa6df7/megatron/core/tensor_parallel/mappings.py",
+        "version": "固定提交；_AllToAll反向交换split的实现"
+      }
+    ],
+    "slug": "course/12-training-systems/expert-parallel-training",
+    "link": "/zh-cn/course/12-training-systems/expert-parallel-training"
+  },
+  {
+    "id": "course-training-plan-and-recovery",
+    "title": "选一套能训练、也能接着训练的方案",
+    "description": "固定同一份工作，逐项核内存、通信、墙钟和设备秒，再从更新边界说明分片保存、异步完成与改变设备数后的恢复条件。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1215,
+    "prerequisites": [
+      {
+        "id": "course-sharded-training-state",
+        "title": "把训练状态分开存，怎样完成同一次更新",
+        "link": "/zh-cn/course/12-training-systems/sharded-training-state"
+      },
+      {
+        "id": "course-data-parallel-training",
+        "title": "两份数据，怎样合成同一次更新",
+        "link": "/zh-cn/course/12-training-systems/data-parallel-training"
+      },
+      {
+        "id": "course-training-profiling",
+        "title": "一次更新慢在哪里，怎样把时间量清楚",
+        "link": "/zh-cn/course/12-training-systems/training-profiling"
+      }
+    ],
+    "related": [
+      "course-training-memory-lifecycle",
+      "course-activation-recompute",
+      "course-tensor-sequence-context-parallel",
+      "course-pipeline-parallel-training",
+      "course-checkpoints-resume"
+    ],
+    "goals": [
+      "在相同目标与工作量下比较三份明确假设的训练配置",
+      "分开每设备状态容量、通信载荷、墙钟时间与设备占用时间",
+      "区分权重可用、逻辑训练状态完整与有限轨迹重放",
+      "解释分布式保存的参与者、目标布局和完成条件",
+      "正确区分异步保存的staging完成与最终保存成功",
+      "为改变设备数后的数据、随机性与更新语义制定检查方法"
+    ],
+    "sources": [
+      {
+        "title": "Getting Started with Distributed Checkpoint",
+        "url": "https://github.com/pytorch/tutorials/blob/b5637fab3b5a7a0d5687ca8c865b9045428e03f0/recipes_source/distributed_checkpoint_recipe.rst",
+        "version": "固定教程提交；完整AppState、保存和加载示例，需保留名称层级"
+      },
+      {
+        "title": "Asynchronous Saving with Distributed Checkpoint",
+        "url": "https://github.com/pytorch/tutorials/blob/b5637fab3b5a7a0d5687ca8c865b9045428e03f0/recipes_source/distributed_async_checkpoint_recipe.rst",
+        "version": "固定教程提交；正文采用经审读修正的Future收尾原则"
+      },
+      {
+        "title": "PyTorch 2.8 Distributed Checkpoint",
+        "url": "https://docs.pytorch.org/docs/2.8/distributed.checkpoint.html",
+        "version": "2.8版本页面快照，save、async_save、load和Stateful采用条目"
+      },
+      {
+        "title": "PyTorch checkpoint saver and staging",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/distributed/checkpoint/state_dict_saver.py",
+        "version": "2.8固定实现，结合同提交staging.py与线程executor"
+      },
+      {
+        "title": "PyTorch filesystem checkpoint writer",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/distributed/checkpoint/filesystem.py",
+        "version": "2.8固定实现，写入完成、metadata与覆盖条件"
+      }
+    ],
+    "slug": "course/12-training-systems/training-plan-and-recovery",
+    "link": "/zh-cn/course/12-training-systems/training-plan-and-recovery"
   }
 ]
