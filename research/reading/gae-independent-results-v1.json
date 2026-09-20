@@ -1,0 +1,636 @@
+{
+  "schema": "gae-independent-check-v1",
+  "created_utc": "2026-09-20T08:17:53.779805+00:00",
+  "status": "passed-with-three-guard-findings",
+  "design": {
+    "path": "research/reading/gae-independent-design.md",
+    "bytes": 4278,
+    "sha256": "83b5e86481f5e3db5cfe13f37514538d95559e9c5d6b7a623de4d11fd2cc2d2c"
+  },
+  "script": {
+    "path": "research/gae-independent-check.py",
+    "bytes": 15803,
+    "sha256": "92f81dd374df9e506d764a37948412128c98c1159ca804a1ebac9fbb2bd4e0c8"
+  },
+  "verifier": {
+    "path": "labs/59-advantage-estimators/verify_saved.py",
+    "bytes": 1583,
+    "sha256": "467aa84748369f862613e1418f6e93a087296f2047ffa58b2bee5bf0f277c230"
+  },
+  "report": {
+    "path": "labs/59-advantage-estimators/outputs/cpu-formal-v2/report.json",
+    "bytes": 49042,
+    "sha256": "2b601124b150a6fa5baa60438757ba7e6cdd91144f80655f23513d6ae298308b"
+  },
+  "check_count": 18,
+  "checks": [
+    {
+      "number": 1,
+      "name": "alternate-baseline-mean-and-variance",
+      "status": "passed",
+      "rows": [
+        {
+          "baseline": "0",
+          "mean": "-24/25",
+          "variance": "54/625"
+        },
+        {
+          "baseline": "7/5",
+          "mean": "-24/25",
+          "variance": "96/625"
+        },
+        {
+          "baseline": "3/5",
+          "mean": "-24/25",
+          "variance": "0"
+        }
+      ],
+      "optimum": "3/5"
+    },
+    {
+      "number": 2,
+      "name": "three-iid-self-mean-and-loo",
+      "status": "passed",
+      "batches": [
+        {
+          "batch": [
+            0,
+            0,
+            0
+          ],
+          "probability": "8/125",
+          "self_mean": "0",
+          "loo": "0"
+        },
+        {
+          "batch": [
+            0,
+            0,
+            1
+          ],
+          "probability": "12/125",
+          "self_mean": "-8/9",
+          "loo": "-4/3"
+        },
+        {
+          "batch": [
+            0,
+            1,
+            0
+          ],
+          "probability": "12/125",
+          "self_mean": "-8/9",
+          "loo": "-4/3"
+        },
+        {
+          "batch": [
+            0,
+            1,
+            1
+          ],
+          "probability": "18/125",
+          "self_mean": "-8/9",
+          "loo": "-4/3"
+        },
+        {
+          "batch": [
+            1,
+            0,
+            0
+          ],
+          "probability": "12/125",
+          "self_mean": "-8/9",
+          "loo": "-4/3"
+        },
+        {
+          "batch": [
+            1,
+            0,
+            1
+          ],
+          "probability": "18/125",
+          "self_mean": "-8/9",
+          "loo": "-4/3"
+        },
+        {
+          "batch": [
+            1,
+            1,
+            0
+          ],
+          "probability": "18/125",
+          "self_mean": "-8/9",
+          "loo": "-4/3"
+        },
+        {
+          "batch": [
+            1,
+            1,
+            1
+          ],
+          "probability": "27/125",
+          "self_mean": "0",
+          "loo": "0"
+        }
+      ],
+      "self_mean": "-16/25",
+      "loo": "-24/25"
+    },
+    {
+      "number": 3,
+      "name": "action-dependent-baseline-and-n1",
+      "status": "passed",
+      "expectation": 0,
+      "loo_n1": "undefined"
+    },
+    {
+      "number": 4,
+      "name": "three-step-residual-sum",
+      "status": "passed",
+      "delta": [
+        "57/50",
+        "2/25",
+        "111/50"
+      ],
+      "advantage": [
+        "52809/31250",
+        "716/625",
+        "111/50"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "finite-lambda-tail-weight",
+      "status": "passed",
+      "rows": [
+        {
+          "start": 0,
+          "weights": [
+            "2/5",
+            "6/25",
+            "9/25"
+          ],
+          "k_step_advantages": [
+            "57/50",
+            "301/250",
+            "3281/1250"
+          ],
+          "mixture": "52809/31250"
+        },
+        {
+          "start": 1,
+          "weights": [
+            "2/5",
+            "3/5"
+          ],
+          "k_step_advantages": [
+            "2/25",
+            "232/125"
+          ],
+          "mixture": "716/625"
+        },
+        {
+          "start": 2,
+          "weights": [
+            "1"
+          ],
+          "k_step_advantages": [
+            "111/50"
+          ],
+          "mixture": "111/50"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "name": "lambda-endpoints-and-nonzero-tail",
+      "status": "passed",
+      "td": [
+        "57/50",
+        "2/25",
+        "111/50"
+      ],
+      "far": [
+        "3281/1250",
+        "232/125",
+        "111/50"
+      ],
+      "terminal": [
+        "121/50",
+        "8/5",
+        "19/10"
+      ],
+      "retained_tail": "128/625"
+    },
+    {
+      "number": 7,
+      "name": "finite-value-error-identity",
+      "status": "passed",
+      "rows": [
+        {
+          "lambda": "3/5",
+          "difference": [
+            "-10807/31250",
+            "1339/1250",
+            "11/25"
+          ],
+          "formula": [
+            "-10807/31250",
+            "1339/1250",
+            "11/25"
+          ]
+        },
+        {
+          "lambda": "1",
+          "difference": [
+            "137/1250",
+            "303/250",
+            "11/25"
+          ],
+          "formula": [
+            "137/1250",
+            "303/250",
+            "11/25"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "name": "terminal-truncation-two-mask",
+      "status": "passed",
+      "correct": [
+        "52809/31250",
+        "716/625",
+        "111/50",
+        "79"
+      ],
+      "wrong_trace": [
+        "325833/31250",
+        "12092/625",
+        "2007/50",
+        "79"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "padding-and-valid-denominator",
+      "status": "passed",
+      "padded": [
+        "52809/31250",
+        "716/625",
+        "111/50",
+        "79",
+        "0"
+      ],
+      "valid_actions": 4,
+      "note": "Independent scalar contract; not a general variable-length implementation test"
+    },
+    {
+      "number": 10,
+      "name": "shared-parameter-analytic-and-fd",
+      "status": "passed",
+      "stopped": -3.4865581297297976,
+      "attached": -5.319139593478107,
+      "differences": [
+        -3.4865581293175296,
+        -5.319139593229494
+      ],
+      "extra_derivative": -1.8325814637483098
+    },
+    {
+      "number": 11,
+      "name": "chapter-table-transcription",
+      "status": "passed",
+      "baseline_variances": [
+        "125/81",
+        "53/81",
+        "1/2",
+        "1145/81"
+      ],
+      "nine_rows": [
+        {
+          "critic": "exact",
+          "lambda": "0",
+          "mean": "0.522222",
+          "variance": "0.136358"
+        },
+        {
+          "critic": "common-child-error",
+          "lambda": "0",
+          "mean": "0.522222",
+          "variance": "1.158580"
+        },
+        {
+          "critic": "asymmetric-error",
+          "lambda": "0",
+          "mean": "1.122222",
+          "variance": "0.425247"
+        },
+        {
+          "critic": "exact",
+          "lambda": "4/5",
+          "mean": "0.522222",
+          "variance": "0.395558"
+        },
+        {
+          "critic": "common-child-error",
+          "lambda": "4/5",
+          "mean": "0.522222",
+          "variance": "0.417247"
+        },
+        {
+          "critic": "asymmetric-error",
+          "lambda": "4/5",
+          "mean": "0.642222",
+          "variance": "0.356980"
+        },
+        {
+          "critic": "exact",
+          "lambda": "1",
+          "mean": "0.522222",
+          "variance": "0.541358"
+        },
+        {
+          "critic": "common-child-error",
+          "lambda": "1",
+          "mean": "0.522222",
+          "variance": "0.456914"
+        },
+        {
+          "critic": "asymmetric-error",
+          "lambda": "1",
+          "mean": "0.522222",
+          "variance": "0.456914"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "name": "saved-actor-independent-score-sum",
+      "status": "passed",
+      "loss": 0.41897056060444404,
+      "gradient": [
+        -0.44986111111111116,
+        -0.30937500000000007,
+        -0.2953125
+      ],
+      "note": "Consumes saved advantages; no fresh whole-tree oracle or backward"
+    },
+    {
+      "number": 13,
+      "name": "author-freeze-identities",
+      "status": "passed",
+      "products": 26,
+      "dependencies": 1,
+      "identities": [
+        {
+          "path": "labs/59-advantage-estimators/checks.py",
+          "bytes": 3967,
+          "sha256": "c6052a4699ebb643cbea5a58d85ee686fff7891526550ac7459cef8cfe55de6a"
+        },
+        {
+          "path": "labs/59-advantage-estimators/fixture.json",
+          "bytes": 1285,
+          "sha256": "5ea1021f4462cd3a893594f4d446715e9f790587dfc7acf1608b5bca87e4ccee"
+        },
+        {
+          "path": "labs/59-advantage-estimators/mechanisms.py",
+          "bytes": 8437,
+          "sha256": "fbf773f55ca4fcf755bc70af4c3c454972c6542d869e09ecc7bca4249ac64387"
+        },
+        {
+          "path": "labs/59-advantage-estimators/oracle.py",
+          "bytes": 6224,
+          "sha256": "4ed5a5b8e3a931424893c2fc612e25f1353123330998c030e9d85312f3b03df9"
+        },
+        {
+          "path": "labs/59-advantage-estimators/outputs/cpu-formal-v1/failure.json",
+          "bytes": 6596,
+          "sha256": "88d2694e018069c712852a29eddd7397d1c236b4823a894380f30ddd41d36df7"
+        },
+        {
+          "path": "labs/59-advantage-estimators/outputs/cpu-formal-v1/sources/checks.py",
+          "bytes": 3967,
+          "sha256": "c6052a4699ebb643cbea5a58d85ee686fff7891526550ac7459cef8cfe55de6a"
+        },
+        {
+          "path": "labs/59-advantage-estimators/outputs/cpu-formal-v1/sources/fixture.json",
+          "bytes": 1285,
+          "sha256": "5ea1021f4462cd3a893594f4d446715e9f790587dfc7acf1608b5bca87e4ccee"
+        },
+        {
+          "path": "labs/59-advantage-estimators/outputs/cpu-formal-v1/sources/mechanisms.py",
+          "bytes": 8328,
+          "sha256": "a56f50d6e6f958031d0abfd9f5f62cfe4cb169b7c68b97451b61f8060fbb096e"
+        },
+        {
+          "path": "labs/59-advantage-estimators/outputs/cpu-formal-v1/sources/oracle.py",
+          "bytes": 6224,
+          "sha256": "4ed5a5b8e3a931424893c2fc612e25f1353123330998c030e9d85312f3b03df9"
+        },
+        {
+          "path": "labs/59-advantage-estimators/outputs/cpu-formal-v1/sources/run_lab.py",
+          "bytes": 2677,
+          "sha256": "8cb9b26cc0d1b429bbbb3e8a155becf7bf6917e3f49da734e0147b9198aee51d"
+        },
+        {
+          "path": "labs/59-advantage-estimators/outputs/cpu-formal-v2/report.json",
+          "bytes": 49042,
+          "sha256": "2b601124b150a6fa5baa60438757ba7e6cdd91144f80655f23513d6ae298308b"
+        },
+        {
+          "path": "labs/59-advantage-estimators/README.md",
+          "bytes": 6907,
+          "sha256": "69497b7c85701b611f458637c2571de2661d96e9467576bfacd183ad66383456"
+        },
+        {
+          "path": "labs/59-advantage-estimators/requirements.txt",
+          "bytes": 13,
+          "sha256": "6b537d1fa2be15cd4fbcec3bc11c801ec28b2a5e411c65db2039668599521a45"
+        },
+        {
+          "path": "labs/59-advantage-estimators/run_lab.py",
+          "bytes": 2714,
+          "sha256": "6f5d358d52f458ef93d5265efee515492706a56f1f2bb65c2df530fa986179b8"
+        },
+        {
+          "path": "labs/59-advantage-estimators/verify_saved.py",
+          "bytes": 1583,
+          "sha256": "467aa84748369f862613e1418f6e93a087296f2047ffa58b2bee5bf0f277c230"
+        },
+        {
+          "path": "research/gae-course-chapter-check.py",
+          "bytes": 3258,
+          "sha256": "b2d13a5e5e6d3fccc0cac24e8ba07f1cbf9fcb1770da26c05abeee7c0b5363b2"
+        },
+        {
+          "path": "research/gae-course-freeze.py",
+          "bytes": 4302,
+          "sha256": "60f169c4243294833bbc09fb5edc79bb61f0575ac156ee7b9c466114fe12aa2f"
+        },
+        {
+          "path": "research/gae-course-math-check.mjs",
+          "bytes": 3267,
+          "sha256": "85396c4a20b6c9ac818bdd988097d8b9cf31c0b6110cd5482fdd1b542c20e4e9"
+        },
+        {
+          "path": "research/reading/gae-course-1103-outline.md",
+          "bytes": 4041,
+          "sha256": "bc90848dbb8e45562431ad45c105b90c1b62d3de030271c0583b4c64a734aa7f"
+        },
+        {
+          "path": "research/reading/gae-course-1103.md",
+          "bytes": 37758,
+          "sha256": "12099757734b99486409d21e7350ea56e9232a92e97ad587fa3dab4b3e0df42b"
+        },
+        {
+          "path": "research/reading/gae-course-chapter-check.json",
+          "bytes": 1517,
+          "sha256": "698453882e5054f8512d5c545089b2ca172895e962c4e50e617790ec48734227"
+        },
+        {
+          "path": "research/reading/gae-course-execution.md",
+          "bytes": 4998,
+          "sha256": "6a26d8720cd69e117223a2edd55bf80f41d83725cb8b734e8699ea3218be59fd"
+        },
+        {
+          "path": "research/reading/gae-course-handoff.md",
+          "bytes": 4900,
+          "sha256": "b08693db0f5eed6045d0589f0ab164faca4a34282500f0e2f3c6ecdd223a1720"
+        },
+        {
+          "path": "research/reading/gae-course-lab59-approval.md",
+          "bytes": 1254,
+          "sha256": "921c1ff5926fc82e91c692ee3543af3098881a7ff89c2ab62b53a0944bbd7ae7"
+        },
+        {
+          "path": "research/reading/gae-course-lab59-design.md",
+          "bytes": 7754,
+          "sha256": "a1563074992b374039df8ba6964ed5a167d4557e6433be2fc081c7125a8208d2"
+        },
+        {
+          "path": "research/reading/gae-course-math-check.json",
+          "bytes": 533,
+          "sha256": "712fbf14cd4f5f91c80b1f9d79eb4c9804bf98b5c30f70c7044b63397d649b20"
+        },
+        {
+          "path": "research/reading/gae-primary-freeze.json",
+          "bytes": 12590,
+          "sha256": "8f6b507b8b1d42b3d4fefa664ecd2ead7cc12ab0e4bc4a06070fb11ea27a46a3"
+        }
+      ],
+      "freeze": {
+        "path": "research/reading/gae-course-freeze.json",
+        "bytes": 6034,
+        "sha256": "3664dd848d738105fd2568c82d5f1639062e799cb27ba124d1fe8661948a1179"
+      }
+    },
+    {
+      "number": 14,
+      "name": "v1-archive-and-precision-failure",
+      "status": "passed",
+      "sources": [
+        {
+          "path": "labs/59-advantage-estimators/outputs/cpu-formal-v1/sources/fixture.json",
+          "bytes": 1285,
+          "sha256": "5ea1021f4462cd3a893594f4d446715e9f790587dfc7acf1608b5bca87e4ccee"
+        },
+        {
+          "path": "labs/59-advantage-estimators/outputs/cpu-formal-v1/sources/mechanisms.py",
+          "bytes": 8328,
+          "sha256": "a56f50d6e6f958031d0abfd9f5f62cfe4cb169b7c68b97451b61f8060fbb096e"
+        },
+        {
+          "path": "labs/59-advantage-estimators/outputs/cpu-formal-v1/sources/oracle.py",
+          "bytes": 6224,
+          "sha256": "4ed5a5b8e3a931424893c2fc612e25f1353123330998c030e9d85312f3b03df9"
+        },
+        {
+          "path": "labs/59-advantage-estimators/outputs/cpu-formal-v1/sources/checks.py",
+          "bytes": 3967,
+          "sha256": "c6052a4699ebb643cbea5a58d85ee686fff7891526550ac7459cef8cfe55de6a"
+        },
+        {
+          "path": "labs/59-advantage-estimators/outputs/cpu-formal-v1/sources/run_lab.py",
+          "bytes": 2677,
+          "sha256": "8cb9b26cc0d1b429bbbb3e8a155becf7bf6917e3f49da734e0147b9198aee51d"
+        }
+      ],
+      "source_diffs": {
+        "mechanisms.py": "--- v1\n+++ v2\n@@ -32,7 +32,8 @@\n     probabilities = tensor([p * qa, p * (1-qa), (1-p) * qb, (1-p) * (1-qb)])\n     values = [1/3 + gamma, 2., .5]\n     values = [v + float(number(e)) for v, e in zip(values, errors)]\n-    child = torch.where(actions[:, 0] == 1, values[1], values[2])\n+    # torch.where(condition, two Python scalars) otherwise uses default float32.\n+    child = tensor([values[1] if path[0] == \"A\" else values[2] for path in fixture[\"paths\"]])\n     current = torch.stack((torch.full_like(child, values[0]), child), dim=1)\n     nxt = torch.stack((child, torch.zeros_like(child)), dim=1)\n     boundary = tensor([[1,0]] * 4)\n",
+        "run_lab.py": "--- v1\n+++ v2\n@@ -33,6 +33,7 @@\n     provenance={\"design\":identity(DESIGN),\"approval\":identity(APPROVAL)}\n     if provenance[\"design\"][\"sha256\"]!=\"a1563074992b374039df8ba6964ed5a167d4557e6433be2fc081c7125a8208d2\": raise ValueError(\"Fixed design changed\")\n     context={\"started_utc\":start,\"command\":sys.argv,\"python\":platform.python_version(),\"torch\":torch.__version__,\"device\":\"cpu\",\"dtype\":\"float64\",\"threads\":1,\"sources\":source,\"provenance\":provenance,\"fixture\":fixture}\n+    data=None\n     try:\n         data=mechanisms.compute(fixture)\n         checked=checks.check(data)\n@@ -41,7 +42,7 @@\n         with target.open(\"x\",encoding=\"utf-8\",newline=\"\\n\") as f: json.dump(report,f,ensure_ascii=False,indent=2);f.write(\"\\n\")\n         print(json.dumps({\"status\":\"passed\",\"report\":str(target),\"sha256\":identity(target)[\"sha256\"],**checked},ensure_ascii=False))\n     except Exception:\n-        failure={\"status\":\"failed\",**context,\"failed_utc\":datetime.now(timezone.utc).isoformat(),\"traceback\":traceback.format_exc()}\n+        failure={\"status\":\"failed\",**context,\"failed_utc\":datetime.now(timezone.utc).isoformat(),\"partial_results\":data,\"traceback\":traceback.format_exc()}\n         with (output/\"failure.json\").open(\"x\",encoding=\"utf-8\",newline=\"\\n\") as f: json.dump(failure,f,ensure_ascii=False,indent=2);f.write(\"\\n\")\n         raise\n \n"
+      },
+      "recorded_value": 1.5666666507720945,
+      "expected": "47/30",
+      "absolute_error": 1.5894572102936877e-08,
+      "no_saved_intermediate_arrays": true
+    },
+    {
+      "number": 15,
+      "name": "original-guard-positive-control",
+      "status": "passed",
+      "result": {
+        "accepted_by_guard": true
+      },
+      "executed_first_line": 16,
+      "executed_last_line": 25,
+      "excluded_remainder": "checked = checks.check(report['results'])\nif checked != report['verification']:\n    raise ValueError('Saved checks mismatch')\nprint(json.dumps({'mode': 'saved-verification-no-backward', 'report_sha256': hashlib.sha256(file.read_bytes()).hexdigest(), **checked}, ensure_ascii=False))"
+    },
+    {
+      "number": 16,
+      "name": "guard-misses-runtime-metadata",
+      "status": "passed",
+      "result": {
+        "accepted_by_guard": true
+      },
+      "changed": {
+        "device": "cuda",
+        "dtype": "float16",
+        "threads": 9
+      },
+      "numeric_payload_unchanged": true,
+      "finding": true
+    },
+    {
+      "number": 17,
+      "name": "guard-misses-provenance-inventory",
+      "status": "passed",
+      "result": {
+        "accepted_by_guard": true
+      },
+      "changed": {
+        "provenance": {}
+      },
+      "numeric_payload_unchanged": true,
+      "finding": true
+    },
+    {
+      "number": 18,
+      "name": "guard-accepts-different-known-v1-source",
+      "status": "passed",
+      "result": {
+        "accepted_by_guard": true
+      },
+      "source": {
+        "path": "labs/59-advantage-estimators/outputs/cpu-formal-v1/sources/mechanisms.py",
+        "bytes": 8328,
+        "sha256": "a56f50d6e6f958031d0abfd9f5f62cfe4cb169b7c68b97451b61f8060fbb096e"
+      },
+      "numeric_payload_unchanged": true,
+      "finding": true
+    }
+  ],
+  "budget": {
+    "sgd": 0,
+    "critic_fit": 0,
+    "backward": 0,
+    "author_suite_runs": 0,
+    "independent_shared_derivative_fd_coordinates": 2
+  },
+  "limits": [
+    "Only original verifier guard prefix actually executed; unchanged suffix analyzed statically.",
+    "No author training/recompute; report source identities and selected output arithmetic checked.",
+    "Independent masks/GAE scalar code does not execute the tensor implementation."
+  ]
+}

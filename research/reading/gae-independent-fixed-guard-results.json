@@ -1,0 +1,78 @@
+{
+  "schema": "gae-independent-fixed-guard-v1",
+  "created_utc": "2026-09-20T08:24:21.914377+00:00",
+  "status": "passed",
+  "design": {
+    "path": "research/reading/gae-independent-fixed-guard-design.md",
+    "bytes": 1605,
+    "sha256": "5f9e9176f3df527251ced213a3bf3c6e4c22b4d09ac290e9dd55a1412d32d102"
+  },
+  "script": {
+    "path": "research/gae-independent-fixed-guard.py",
+    "bytes": 3986,
+    "sha256": "94a0232efe4166063369d2a50725a1a85c3b0e87fdd01f4197c95bc56e7e383b"
+  },
+  "fixed_verifier": {
+    "path": "labs/59-advantage-estimators/verify_saved.py",
+    "bytes": 3285,
+    "sha256": "560c1b68bf2ea578293d59905553b0bd609823eab17b7ee95e373b3912ba125a"
+  },
+  "historical_verifier": {
+    "path": "research/reading/gae-independent-author-verifier-v1.py",
+    "bytes": 1583,
+    "sha256": "467aa84748369f862613e1418f6e93a087296f2047ffa58b2bee5bf0f277c230"
+  },
+  "report": {
+    "path": "labs/59-advantage-estimators/outputs/cpu-formal-v2/report.json",
+    "bytes": 49042,
+    "sha256": "2b601124b150a6fa5baa60438757ba7e6cdd91144f80655f23513d6ae298308b"
+  },
+  "executed_function": "verify_identity",
+  "executed_lines": [
+    12,
+    49
+  ],
+  "checks": [
+    {
+      "name": "original-positive-control",
+      "expected_accept": true,
+      "accepted": true,
+      "status": "passed"
+    },
+    {
+      "name": "runtime-metadata-rejected",
+      "expected_accept": false,
+      "accepted": false,
+      "exception": "ValueError",
+      "message": "Run metadata mismatch: device",
+      "status": "passed"
+    },
+    {
+      "name": "missing-provenance-rejected",
+      "expected_accept": false,
+      "accepted": false,
+      "exception": "ValueError",
+      "message": "Provenance inventory",
+      "status": "passed"
+    },
+    {
+      "name": "known-v1-source-rebinding-rejected",
+      "expected_accept": false,
+      "accepted": false,
+      "exception": "ValueError",
+      "message": "Source inventory: exact current paths required",
+      "status": "passed"
+    }
+  ],
+  "check_count": 4,
+  "budget": {
+    "sgd": 0,
+    "critic_fit": 0,
+    "backward": 0,
+    "author_suite_runs": 0
+  },
+  "limits": [
+    "Only the four approved original variants; no general malicious-schema audit.",
+    "Complete 44-check saved-verification run reported by root, not repeated here."
+  ]
+}
