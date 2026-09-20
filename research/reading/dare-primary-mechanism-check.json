@@ -1,0 +1,484 @@
+{
+  "schema": "dare-primary-original-mechanisms-v1",
+  "date": "2026-09-20",
+  "passed": true,
+  "count": 19,
+  "scope": "Exact rational enumeration, original Torch primitives and AST identities; no upstream imports, training, model weights or performance replication",
+  "plan_sha256": "f122bf56ae83b50957dfbe68daf370c025f787dc732a9b5a3b8bcf0eee1349c9",
+  "script_sha256": "7dd4178ef77e38878085410ac54d38069a1bff9ea6619efe97c3af2465ccb979",
+  "torch": "2.8.0+cpu",
+  "examples": [
+    {
+      "drop": {
+        "exact": "1/2",
+        "float": 0.5
+      },
+      "delta": [
+        1,
+        -2
+      ],
+      "rows": [
+        {
+          "keep": [
+            0,
+            0
+          ],
+          "probability": {
+            "exact": "1/4",
+            "float": 0.25
+          },
+          "delta": [
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            }
+          ]
+        },
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "probability": {
+            "exact": "1/4",
+            "float": 0.25
+          },
+          "delta": [
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "-4",
+              "float": -4.0
+            }
+          ]
+        },
+        {
+          "keep": [
+            1,
+            0
+          ],
+          "probability": {
+            "exact": "1/4",
+            "float": 0.25
+          },
+          "delta": [
+            {
+              "exact": "2",
+              "float": 2.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            }
+          ]
+        },
+        {
+          "keep": [
+            1,
+            1
+          ],
+          "probability": {
+            "exact": "1/4",
+            "float": 0.25
+          },
+          "delta": [
+            {
+              "exact": "2",
+              "float": 2.0
+            },
+            {
+              "exact": "-4",
+              "float": -4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "drop": {
+        "exact": "9/10",
+        "float": 0.9
+      },
+      "delta": [
+        1,
+        -2
+      ],
+      "rows": [
+        {
+          "keep": [
+            0,
+            0
+          ],
+          "probability": {
+            "exact": "81/100",
+            "float": 0.81
+          },
+          "delta": [
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            }
+          ]
+        },
+        {
+          "keep": [
+            0,
+            1
+          ],
+          "probability": {
+            "exact": "9/100",
+            "float": 0.09
+          },
+          "delta": [
+            {
+              "exact": "0",
+              "float": 0.0
+            },
+            {
+              "exact": "-20",
+              "float": -20.0
+            }
+          ]
+        },
+        {
+          "keep": [
+            1,
+            0
+          ],
+          "probability": {
+            "exact": "9/100",
+            "float": 0.09
+          },
+          "delta": [
+            {
+              "exact": "10",
+              "float": 10.0
+            },
+            {
+              "exact": "0",
+              "float": 0.0
+            }
+          ]
+        },
+        {
+          "keep": [
+            1,
+            1
+          ],
+          "probability": {
+            "exact": "1/100",
+            "float": 0.01
+          },
+          "delta": [
+            {
+              "exact": "10",
+              "float": 10.0
+            },
+            {
+              "exact": "-20",
+              "float": -20.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "unbiased_delta_p1/2",
+      "passed": true,
+      "mean": [
+        {
+          "exact": "1",
+          "float": 1.0
+        },
+        {
+          "exact": "-2",
+          "float": -2.0
+        }
+      ]
+    },
+    {
+      "name": "variance_p1/2",
+      "passed": true,
+      "variance": [
+        {
+          "exact": "1",
+          "float": 1.0
+        },
+        {
+          "exact": "4",
+          "float": 4.0
+        }
+      ]
+    },
+    {
+      "name": "fixed_linear_p1/2",
+      "passed": true,
+      "mean": {
+        "exact": "-4",
+        "float": -4.0
+      },
+      "variance": {
+        "exact": "40",
+        "float": 40.0
+      },
+      "individual_outputs": [
+        {
+          "exact": "0",
+          "float": 0.0
+        },
+        {
+          "exact": "-12",
+          "float": -12.0
+        },
+        {
+          "exact": "4",
+          "float": 4.0
+        },
+        {
+          "exact": "-8",
+          "float": -8.0
+        }
+      ]
+    },
+    {
+      "name": "unbiased_delta_p9/10",
+      "passed": true,
+      "mean": [
+        {
+          "exact": "1",
+          "float": 1.0
+        },
+        {
+          "exact": "-2",
+          "float": -2.0
+        }
+      ]
+    },
+    {
+      "name": "variance_p9/10",
+      "passed": true,
+      "variance": [
+        {
+          "exact": "9",
+          "float": 9.0
+        },
+        {
+          "exact": "36",
+          "float": 36.0
+        }
+      ]
+    },
+    {
+      "name": "fixed_linear_p9/10",
+      "passed": true,
+      "mean": {
+        "exact": "-4",
+        "float": -4.0
+      },
+      "variance": {
+        "exact": "360",
+        "float": 360.0
+      },
+      "individual_outputs": [
+        {
+          "exact": "0",
+          "float": 0.0
+        },
+        {
+          "exact": "-60",
+          "float": -60.0
+        },
+        {
+          "exact": "20",
+          "float": 20.0
+        },
+        {
+          "exact": "-40",
+          "float": -40.0
+        }
+      ]
+    },
+    {
+      "name": "nonlinear_counterexample",
+      "passed": true,
+      "expected_relu": {
+        "exact": "1/2",
+        "float": 0.5
+      },
+      "relu_full_weight": 0
+    },
+    {
+      "name": "sparse_delta_dense_model",
+      "passed": true,
+      "sparse_delta": [
+        2,
+        0
+      ],
+      "final_weight": [
+        4,
+        3
+      ]
+    },
+    {
+      "name": "random_count_not_exact_count",
+      "passed": true,
+      "expected_count": {
+        "exact": "1",
+        "float": 1.0
+      },
+      "possible_counts": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "magnitude_rescale_not_unbiased",
+      "passed": true,
+      "input": [
+        1,
+        3
+      ],
+      "rescaled": [
+        0,
+        6
+      ]
+    },
+    {
+      "name": "merge_mask_correlation",
+      "passed": true,
+      "independent_values": [
+        {
+          "exact": "0",
+          "float": 0.0
+        },
+        {
+          "exact": "-1",
+          "float": -1.0
+        },
+        {
+          "exact": "1",
+          "float": 1.0
+        },
+        {
+          "exact": "0",
+          "float": 0.0
+        }
+      ],
+      "shared_values": [
+        {
+          "exact": "0",
+          "float": 0.0
+        },
+        {
+          "exact": "0",
+          "float": 0.0
+        }
+      ]
+    },
+    {
+      "name": "ties_inclusive_kth_retains_three",
+      "passed": true,
+      "drop": 0.5,
+      "result": [
+        0.0,
+        2.0,
+        3.0,
+        4.0
+      ]
+    },
+    {
+      "name": "magnitude_ties_drop_more",
+      "passed": true,
+      "requested_drop": 0.5,
+      "actual_drop": 0.75
+    },
+    {
+      "name": "magnitude_k_zero_error",
+      "passed": true,
+      "exception": "kthvalue(): selected number k out of range for dimension 0"
+    },
+    {
+      "name": "p1_zero_endpoint_is_not_unbiased",
+      "passed": true,
+      "result": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "source_p1_rescale_guard",
+      "passed": true,
+      "file": "model_merging_methods/mask_weights_utils.py",
+      "conditions": [
+        "mask_strategy == 'random'",
+        "use_rescale and mask_rate != 1.0"
+      ]
+    },
+    {
+      "name": "decoder_cli_omits_ties",
+      "passed": true,
+      "arguments": [
+        {
+          "argument": "--merging_method_name",
+          "choices": [
+            "average_merging",
+            "task_arithmetic",
+            "mask_merging"
+          ],
+          "line": 166
+        },
+        {
+          "argument": "--mask_apply_method",
+          "choices": [
+            "average_merging",
+            "task_arithmetic"
+          ],
+          "line": 173
+        }
+      ]
+    },
+    {
+      "name": "glue_evaluation_dataset_chain",
+      "passed": true,
+      "calls": [
+        {
+          "line": 105,
+          "eval_dataset": "trainer.eval_dataset"
+        },
+        {
+          "line": 168,
+          "eval_dataset": "test_dataset"
+        }
+      ],
+      "interpretation": "Hand-read caller uses target metric to select best and save it; AST here records the two dataset assignments, not end-to-end execution."
+    },
+    {
+      "name": "code_five_drop_rates_not_paper_nine",
+      "passed": true,
+      "grids": [
+        [
+          0.1,
+          0.3,
+          0.5,
+          0.7,
+          0.9
+        ]
+      ]
+    }
+  ]
+}
