@@ -91,3 +91,8 @@ torch.compile减少Python开销和融合算子，需要真实profile；手写ker
 OLMo原仓库13个固定文件已获取但尚未全文读；OLMo-core源码和对应模型卡/配置待核。OLMo 3 v2的118页尚未开始阅读；Tülu3独立报告、Dolma、OLMoE/Hybrid/Bolmo/FlexOlmo和Molmo分支也未因本文完成而计入已读。
 
 后续进展（2026-09-20，保留以上当时范围）：root现已全文读旧OLMo与其loss依赖共18个源文件/说明，另17条配置、分词JSON和重复映射记录限定为部分阅读；见[源码核对](./olmo-code-primary.md)及`olmo-code-reading.jsonl`。Q/K是全投影归一化、MLP使用更新后的残差、gain初始化1已经核明；13B启动脚本覆盖LR9e−4，但warmup及实际run身份仍有限定。固定调用链不传配置中的z-loss multiplier，不能直接拿YAML值反推权重。OLMo3报告交由read_foundations逐页独立阅读，未在此标为完成。
+
+
+## 2026-09-20审校更正：表9的32B初值
+
+前文笔记将表9的32B Pretraining/Avg抄为65.3，正确值为66.3，mid终值73.3不变。独立审校者实际查看物理第20页原图（PDF索引19）；root已回读同页文字确认66.3。这是本笔记转录错误，不是原报告错误。原图path/SHA与审校范围见olmo-history-editor-review.md第5节。此前模型稿仅引用1B行，未携带此错误；后续若引用32B增幅应为7.0个百分点。保留旧记录及本更正，不改上游快照。

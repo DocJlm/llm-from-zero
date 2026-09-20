@@ -115,6 +115,8 @@ class FixedQueue:
             cursor = state["cursor"]
             if isinstance(cursor, bool) or not isinstance(cursor, int) or not 0 <= cursor <= len(self.groups):
                 raise ValueError("invalid queue cursor")
+            if not isinstance(state["pending"], list) or any(isinstance(i, bool) or not isinstance(i, int) or not 0 <= i < cursor for i in state["pending"]):
+                raise ValueError("pending must contain consumed integer indices")
             # This tiny fixed queue can replay the prefix to validate pending state.
             for _ in range(cursor):
                 self.advance()

@@ -51,3 +51,8 @@ core包装器确实把z_loss_multiplier传入，但采用 `self.z_loss_multiplie
 目录确认有`src/scripts/train/OLMo2/anneal/dolmino100.txt`和300文件，没有脚本硬编码的`src/scripts/train/anneal/`路径。标准仓库布局下该相对文件打开不能直接成功；本轮没执行训练，也不知道历史运行cwd/外部挂载，不扩大结论。DataMix.OLMoE_mix_0824确实取同名txt，枚举没有1124别名；具体数据文件尚未逐行读，不能据此说语料内容必不同。OLMo3 official预训/mid/long的路径占位符替换成`allenai/dolma3-tokenizer`，源码注释称与dolma2完全一样，但实际tokenizer文件版本仍待独立核验。
 
 TokenizerConfig.dolma2是100278词表、EOS100257、PAD100277，128对齐给100352行；pad不是为词表添加可解码新词。sig-dig版本是独立identifier，不能只对ID数量认定相同。from_hf读取模型/分词器配置字段不比较完整分词规则，也没有显式revision参数。ResidualStream明确返回`residual+alpha*dropout(branch)`，默认alpha1/dropout0，补齐了上节计算图的最后依赖。FeedForward无bias SwiGLU为`w2(SiLU(w1(x))*w3(x))`，参数3dm；num_flops_per_token用6倍参数估计训练量，不含激活逐元素运算等全部成本。nGPT子类虽完整读了，不称OLMo默认使用它。
+
+
+## YaRN范围补核
+
+root补读CORE TransformerConfig.with_rope_scaling完整helper（1974–2018行），默认full_attn_layers_only=True，跳过滑窗层，仅给全局层新增独立配置。又读本地Transformers4.57.6 OLMo3模块147–185、338–360、401–425行：滑窗rotary显式default，全局rotary读取缩放配置，forward按层选对应position embeddings。因此不能把HF顶层rope_scaling字段理解为所有层都使用YaRN。这项与OLMo3报告仅全局层缩放一致。只登记这几个范围，不称整个HF模块全文已读或真实模型推理已执行；逐项SHA见olmo-rope-scope-reading.jsonl。
