@@ -1,0 +1,60 @@
+{
+  "schema": "lab60-policy-divergence-fixture-v1",
+  "status": "predeclared-awaiting-root-approval",
+  "single_prefix": {
+    "event_ids": ["A", "B", "C"],
+    "old": [0.5, 0.25, 0.25],
+    "current": [0.2, 0.3, 0.5],
+    "reference": [0.1, 0.6, 0.3],
+    "current_parameterization": "softmax(logits); initial_logits=natural_log(current)",
+    "entropy_permutation": [0.5, 0.3, 0.2],
+    "reward": [3.0, 1.0, 0.0],
+    "beta": 0.2,
+    "reward_and_beta_scale": 7.0
+  },
+  "support_cases": [
+    {"name": "comparison_has_unreachable_mass", "q": [1.0, 0.0], "p": [0.5, 0.5]},
+    {"name": "comparison_zero_where_sample_positive", "q": [0.5, 0.5], "p": [1.0, 0.0]}
+  ],
+  "tree": {
+    "state_order": ["root", "after_A", "after_B"],
+    "action_order": ["A", "B"],
+    "paths": ["AA", "AB", "BA", "BB"],
+    "old_probability_A": [0.7, 0.9, 0.2],
+    "current_probability_A": [0.4, 0.8, 0.3],
+    "reference_probability_A": [0.5, 0.6, 0.1],
+    "parameterization": "three independent Bernoulli logits",
+    "termination": "fixed two actions; no additional sampled EOS"
+  },
+  "variable_length_layout": {
+    "events": [["A", "A"], ["A", "EOS"], ["EOS"]],
+    "padded_events": [["A", "A"], ["A", "EOS"], ["EOS", "PAD"]],
+    "valid_mask": [[1, 1], [1, 1], [1, 0]],
+    "current_continue_probability": 0.4,
+    "reference_continue_probability": 0.5,
+    "current_second_A_probability": 0.8,
+    "reference_second_A_probability": 0.6,
+    "batch_construction": "each legal complete event appears once; fixed inputs, not a random draw",
+    "termination": "root EOS terminates; root A continues; second action reaches fixed task horizon",
+    "pad_sentinel_before": 13.0,
+    "pad_sentinel_after": -17.0
+  },
+  "execution_contract": {
+    "dtype": "float64",
+    "device": "cpu",
+    "threads": 1,
+    "torch_requirement": "torch==2.8.0",
+    "random_draws": 0,
+    "optimizer_steps": 0,
+    "critic_updates": 0,
+    "check_count": 39,
+    "finite_difference_coordinates": 6,
+    "finite_difference_step": 0.000001,
+    "value_atol": 0.000000000001,
+    "gradient_atol": 0.00000000001,
+    "finite_difference_atol": 0.00000002,
+    "logarithm": "natural",
+    "reduction_contract": "explicit per-case; vocabulary sum, fixed-batch episode sum mean, masked whole-token mean, or per-episode length mean",
+    "no_silent_probability_smoothing_or_clipping": true
+  }
+}

@@ -1,0 +1,757 @@
+{
+  "schema": "lab60-unrecognized-schema",
+  "status": "passed",
+  "identity": {
+    "schema": "lab60-identity-v1",
+    "files": [
+      {
+        "path": "labs/60-policy-divergence/mechanisms.py",
+        "bytes": 8557,
+        "sha256": "6eda8470deb59cd2f3acb7aca5ce34a33510d570d695a285666c97d61e339d52"
+      },
+      {
+        "path": "labs/60-policy-divergence/oracle.py",
+        "bytes": 16386,
+        "sha256": "662bc56c5762cddd8a05a6d8ae3a14335269c2717fddcf19c6f2caae87502fe0"
+      },
+      {
+        "path": "labs/60-policy-divergence/checks.py",
+        "bytes": 402,
+        "sha256": "0c38a93d09959a25e2bc80194530c06d2d647652436104c364876af0f64063e2"
+      },
+      {
+        "path": "labs/60-policy-divergence/run_lab.py",
+        "bytes": 2166,
+        "sha256": "ad53d6a6a25898e0cf7d40bd581bc60c8c49c332b36a16acdca73aef9565b627"
+      },
+      {
+        "path": "labs/60-policy-divergence/verify_saved.py",
+        "bytes": 2215,
+        "sha256": "61a082d8e1c96171f756e11c07a76da5ec6717ee055d2776f05c3995c6afd430"
+      },
+      {
+        "path": "labs/60-policy-divergence/fixture.json",
+        "bytes": 2357,
+        "sha256": "f1685eef78aed4cffd38a7e8525056d1e1a80f250c4fdfc388a9fd5c52e28ae7"
+      },
+      {
+        "path": "labs/60-policy-divergence/requirements.txt",
+        "bytes": 13,
+        "sha256": "6b537d1fa2be15cd4fbcec3bc11c801ec28b2a5e411c65db2039668599521a45"
+      },
+      {
+        "path": "labs/60-policy-divergence/sources.json",
+        "bytes": 1791,
+        "sha256": "66ec9c554e27f074f221ea5cb808772694fceda98bb2ac2be0ca4ae9bce93190"
+      }
+    ],
+    "software": {
+      "python": "3.12.10",
+      "torch_distribution": "2.8.0+cpu",
+      "device": "cpu",
+      "dtype": "float64",
+      "threads": 1
+    },
+    "roles": {
+      "old": "fixed behavior snapshot",
+      "current": "variable logits",
+      "reference": "fixed independent distribution"
+    },
+    "reduction": "vocabulary sum; per-case explicit trajectory sum or masked-token/episode mean"
+  },
+  "fixture": {
+    "schema": "lab60-policy-divergence-fixture-v1",
+    "status": "predeclared-awaiting-root-approval",
+    "single_prefix": {
+      "event_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "old": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "current": [
+        0.2,
+        0.3,
+        0.5
+      ],
+      "reference": [
+        0.1,
+        0.6,
+        0.3
+      ],
+      "current_parameterization": "softmax(logits); initial_logits=natural_log(current)",
+      "entropy_permutation": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "reward": [
+        3.0,
+        1.0,
+        0.0
+      ],
+      "beta": 0.2,
+      "reward_and_beta_scale": 7.0
+    },
+    "support_cases": [
+      {
+        "name": "comparison_has_unreachable_mass",
+        "q": [
+          1.0,
+          0.0
+        ],
+        "p": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "name": "comparison_zero_where_sample_positive",
+        "q": [
+          0.5,
+          0.5
+        ],
+        "p": [
+          1.0,
+          0.0
+        ]
+      }
+    ],
+    "tree": {
+      "state_order": [
+        "root",
+        "after_A",
+        "after_B"
+      ],
+      "action_order": [
+        "A",
+        "B"
+      ],
+      "paths": [
+        "AA",
+        "AB",
+        "BA",
+        "BB"
+      ],
+      "old_probability_A": [
+        0.7,
+        0.9,
+        0.2
+      ],
+      "current_probability_A": [
+        0.4,
+        0.8,
+        0.3
+      ],
+      "reference_probability_A": [
+        0.5,
+        0.6,
+        0.1
+      ],
+      "parameterization": "three independent Bernoulli logits",
+      "termination": "fixed two actions; no additional sampled EOS"
+    },
+    "variable_length_layout": {
+      "events": [
+        [
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          "EOS"
+        ],
+        [
+          "EOS"
+        ]
+      ],
+      "padded_events": [
+        [
+          "A",
+          "A"
+        ],
+        [
+          "A",
+          "EOS"
+        ],
+        [
+          "EOS",
+          "PAD"
+        ]
+      ],
+      "valid_mask": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "current_continue_probability": 0.4,
+      "reference_continue_probability": 0.5,
+      "current_second_A_probability": 0.8,
+      "reference_second_A_probability": 0.6,
+      "batch_construction": "each legal complete event appears once; fixed inputs, not a random draw",
+      "termination": "root EOS terminates; root A continues; second action reaches fixed task horizon",
+      "pad_sentinel_before": 13.0,
+      "pad_sentinel_after": -17.0
+    },
+    "execution_contract": {
+      "dtype": "float64",
+      "device": "cpu",
+      "threads": 1,
+      "torch_requirement": "torch==2.8.0",
+      "random_draws": 0,
+      "optimizer_steps": 0,
+      "critic_updates": 0,
+      "check_count": 39,
+      "finite_difference_coordinates": 6,
+      "finite_difference_step": 1e-06,
+      "value_atol": 1e-12,
+      "gradient_atol": 1e-11,
+      "finite_difference_atol": 2e-08,
+      "logarithm": "natural",
+      "reduction_contract": "explicit per-case; vocabulary sum, fixed-batch episode sum mean, masked whole-token mean, or per-episode length mean",
+      "no_silent_probability_smoothing_or_clipping": true
+    }
+  },
+  "observations": {
+    "single": {
+      "probabilities": {
+        "old": [
+          0.5,
+          0.25,
+          0.25
+        ],
+        "current": [
+          0.2,
+          0.3,
+          0.5
+        ],
+        "reference": [
+          0.1,
+          0.6,
+          0.3
+        ]
+      },
+      "values": {
+        "current_reference_kl": 0.18609809382700085,
+        "reference_current_kl": 0.19332590315017545,
+        "old_current_kl": 0.23927818159860256,
+        "equal_snapshot_old_kl": 0.0,
+        "equal_snapshot_reference_kl": 0.5402713826800865,
+        "entropy": 1.0296530140645737,
+        "permuted_entropy": 1.0296530140645737,
+        "permuted_reference_kl": 0.5156817804274336,
+        "uniform_reference_kl": 0.06895927460353624
+      },
+      "estimates": {
+        "k1": [
+          0.6931471805599452,
+          -0.6931471805599454,
+          0.5108256237659908
+        ],
+        "k2": [
+          0.2402265069591006,
+          0.24022650695910078,
+          0.1304714089479568
+        ],
+        "k3": [
+          0.19314718055994523,
+          0.3068528194400548,
+          0.11082562376599076
+        ],
+        "mean_k1": 0.18609809382700085,
+        "mean_k2": 0.18534895795352874,
+        "mean_k3": 0.18609809382700085
+      },
+      "gradients": {
+        "entropy": {
+          "autograd_objective_value": 1.0296530140645734,
+          "gradient": [
+            0.11595697967390538,
+            0.05229593707840885,
+            -0.16825291675231407
+          ]
+        },
+        "old_k1": {
+          "autograd_objective_value": 0.23927818159860256,
+          "gradient": [
+            -0.30000000000000004,
+            0.04999999999999995,
+            0.25
+          ]
+        },
+        "old_k3": {
+          "autograd_objective_value": 0.2392781815986025,
+          "gradient": [
+            -0.3,
+            0.049999999999999954,
+            0.25
+          ]
+        },
+        "current_full": {
+          "autograd_objective_value": 0.1860980938270009,
+          "gradient": [
+            0.10140981734658885,
+            -0.26377358231608383,
+            0.162363764969495
+          ]
+        },
+        "current_direct_k1": {
+          "autograd_objective_value": 0.1860980938270009,
+          "gradient": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "current_direct_k3": {
+          "autograd_objective_value": 0.18609809382700085,
+          "gradient": [
+            0.09999999999999998,
+            -0.3,
+            0.2
+          ]
+        },
+        "current_corrected_k1": {
+          "autograd_objective_value": 0.036303059570230785,
+          "gradient": [
+            0.10140981734658887,
+            -0.26377358231608383,
+            0.16236376496949495
+          ]
+        },
+        "current_corrected_k3": {
+          "autograd_objective_value": -0.02531555437215098,
+          "gradient": [
+            0.10140981734658885,
+            -0.26377358231608383,
+            0.16236376496949495
+          ]
+        }
+      },
+      "reward_objectives": {
+        "base": {
+          "autograd_objective_value": 0.8627803812345999,
+          "gradient": [
+            0.3997180365306823,
+            0.08275471646321675,
+            -0.482472752993899
+          ]
+        },
+        "scale_both": {
+          "autograd_objective_value": 6.039462668642199,
+          "gradient": [
+            2.7980262557147757,
+            0.5792830152425175,
+            -3.377309270957293
+          ]
+        },
+        "scale_reward_only": {
+          "autograd_objective_value": 6.2627803812346,
+          "gradient": [
+            2.919718036530682,
+            0.2627547164632168,
+            -3.182472752993899
+          ]
+        }
+      }
+    },
+    "support": [
+      {
+        "status": "finite",
+        "kl": 0.6931471805599453,
+        "expected_ratio": 0.5,
+        "k3_mean": 0.1931471805599453
+      },
+      {
+        "status": "infinite",
+        "reason": "comparison_zero_where_sample_positive"
+      }
+    ],
+    "tree": {
+      "paths": [
+        "AA",
+        "AB",
+        "BA",
+        "BB"
+      ],
+      "current_path_probabilities": [
+        0.32000000000000006,
+        0.07999999999999999,
+        0.18,
+        0.42
+      ],
+      "reference_path_probabilities": [
+        0.3,
+        0.2,
+        0.05,
+        0.45
+      ],
+      "path_token_log_ratios": [
+        [
+          -0.2231435513142097,
+          0.287682072451781
+        ],
+        [
+          -0.2231435513142097,
+          -0.6931471805599455
+        ],
+        [
+          0.18232155679395456,
+          1.0986122886681093
+        ],
+        [
+          0.18232155679395456,
+          -0.25131442828090617
+        ]
+      ],
+      "local_kls": [
+        0.02013551355068885,
+        0.09151622184943575,
+        0.1536635868037985
+      ],
+      "sequence_kl": 0.14894015437274244,
+      "prefix_chain_kl": 0.14894015437274225,
+      "old_prefix_value": 0.13029594488643342,
+      "equal_length_token_mean": 0.07447007718637112,
+      "full": {
+        "autograd_objective_value": 0.14894015437274247,
+        "gradient": [
+          -0.1122269935350065,
+          0.06277307219275051,
+          0.17009076633557593
+        ]
+      },
+      "frozen_prefix": {
+        "autograd_objective_value": 0.14894015437274233,
+        "gradient": [
+          -0.09731162594595939,
+          0.06277307219275051,
+          0.17009076633557602
+        ]
+      },
+      "root_prefix_derivative": -0.014915367589047056,
+      "future_score_gradient": [
+        -0.1122269935350065,
+        0.0627730721927505,
+        0.17009076633557596
+      ]
+    },
+    "layout_before": {
+      "raw_token_log_ratios": [
+        [
+          -0.2231435513142097,
+          0.287682072451781
+        ],
+        [
+          -0.2231435513142097,
+          -0.6931471805599455
+        ],
+        [
+          0.18232155679395456,
+          13.0
+        ]
+      ],
+      "masked_token_log_ratios": [
+        [
+          -0.2231435513142097,
+          0.287682072451781
+        ],
+        [
+          -0.2231435513142097,
+          -0.6931471805599455
+        ],
+        [
+          0.18232155679395456,
+          0.0
+        ]
+      ],
+      "valid_token_count": 5,
+      "episode_count": 3,
+      "episode_sum_mean": -0.2231435513142098,
+      "whole_token_mean": -0.13388613078852588,
+      "per_episode_length_mean": -0.08118484952477913,
+      "parameter_gradient": [
+        0.15999999999999998,
+        -0.12000000000000004
+      ],
+      "log_ratio_cell_gradient": [
+        [
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.0
+        ]
+      ],
+      "true_sequence_kl": 0.056742002290463216
+    },
+    "layout_after": {
+      "raw_token_log_ratios": [
+        [
+          -0.2231435513142097,
+          0.287682072451781
+        ],
+        [
+          -0.2231435513142097,
+          -0.6931471805599455
+        ],
+        [
+          0.18232155679395456,
+          -17.0
+        ]
+      ],
+      "masked_token_log_ratios": [
+        [
+          -0.2231435513142097,
+          0.287682072451781
+        ],
+        [
+          -0.2231435513142097,
+          -0.6931471805599455
+        ],
+        [
+          0.18232155679395456,
+          -0.0
+        ]
+      ],
+      "valid_token_count": 5,
+      "episode_count": 3,
+      "episode_sum_mean": -0.2231435513142098,
+      "whole_token_mean": -0.13388613078852588,
+      "per_episode_length_mean": -0.08118484952477913,
+      "parameter_gradient": [
+        0.15999999999999998,
+        -0.12000000000000004
+      ],
+      "log_ratio_cell_gradient": [
+        [
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          0.0
+        ]
+      ],
+      "true_sequence_kl": 0.056742002290463216
+    },
+    "empty_mask_rejected": true,
+    "autograd_call_count": 15
+  },
+  "finite_differences": [
+    {
+      "target": "single_full_kl",
+      "coordinate": 0,
+      "central_difference": 0.10140981732131849,
+      "autograd_gradient": 0.10140981734658885,
+      "absolute_error": 2.5270369130581116e-11
+    },
+    {
+      "target": "single_full_kl",
+      "coordinate": 1,
+      "central_difference": -0.2637735823374232,
+      "autograd_gradient": -0.26377358231608383,
+      "absolute_error": 2.133937471171521e-11
+    },
+    {
+      "target": "single_full_kl",
+      "coordinate": 2,
+      "central_difference": 0.16236376501610472,
+      "autograd_gradient": 0.162363764969495,
+      "absolute_error": 4.660971608672071e-11
+    },
+    {
+      "target": "sequence_full_kl",
+      "coordinate": 0,
+      "central_difference": -0.11222699350388332,
+      "autograd_gradient": -0.1122269935350065,
+      "absolute_error": 3.112317348286098e-11
+    },
+    {
+      "target": "sequence_full_kl",
+      "coordinate": 1,
+      "central_difference": 0.06277307221247419,
+      "autograd_gradient": 0.06277307219275051,
+      "absolute_error": 1.9723681021766026e-11
+    },
+    {
+      "target": "sequence_full_kl",
+      "coordinate": 2,
+      "central_difference": 0.17009076630492004,
+      "autograd_gradient": 0.17009076633557593,
+      "absolute_error": 3.065589448958406e-11
+    }
+  ],
+  "core_checks": [
+    {
+      "id": "01",
+      "name": "normalized_named_event_distributions",
+      "passed": true
+    },
+    {
+      "id": "02",
+      "name": "same_old_snapshot_different_reference",
+      "passed": true
+    },
+    {
+      "id": "03",
+      "name": "kl_direction_changes_value",
+      "passed": true
+    },
+    {
+      "id": "04",
+      "name": "same_entropy_different_reference_kl",
+      "passed": true
+    },
+    {
+      "id": "05",
+      "name": "uniform_reference_entropy_identity_and_gradient",
+      "passed": true
+    },
+    {
+      "id": "06",
+      "name": "k1_correct_mean",
+      "passed": true
+    },
+    {
+      "id": "07",
+      "name": "k3_correct_mean_and_nonnegative_events",
+      "passed": true
+    },
+    {
+      "id": "08",
+      "name": "k2_not_exact_kl",
+      "passed": true
+    },
+    {
+      "id": "09",
+      "name": "negative_single_k1_not_negative_full_kl",
+      "passed": true
+    },
+    {
+      "id": "10",
+      "name": "k3_support_gap",
+      "passed": true
+    },
+    {
+      "id": "11",
+      "name": "missing_comparison_support_is_infinite",
+      "passed": true
+    },
+    {
+      "id": "12",
+      "name": "fixed_old_k1_k3_gradient",
+      "passed": true
+    },
+    {
+      "id": "13",
+      "name": "moving_current_direct_k1_zero_gradient",
+      "passed": true
+    },
+    {
+      "id": "14",
+      "name": "moving_current_direct_k3_wrong_full_gradient",
+      "passed": true
+    },
+    {
+      "id": "15",
+      "name": "k1_score_correction",
+      "passed": true
+    },
+    {
+      "id": "16",
+      "name": "k3_score_correction",
+      "passed": true
+    },
+    {
+      "id": "17",
+      "name": "single_full_kl_three_finite_differences",
+      "passed": true
+    },
+    {
+      "id": "18",
+      "name": "reward_and_beta_joint_scale",
+      "passed": true
+    },
+    {
+      "id": "19",
+      "name": "reward_only_changes_tradeoff",
+      "passed": true
+    },
+    {
+      "id": "20",
+      "name": "sequence_kl_equals_current_prefix_chain",
+      "passed": true
+    },
+    {
+      "id": "21",
+      "name": "old_prefix_changes_target",
+      "passed": true
+    },
+    {
+      "id": "22",
+      "name": "current_prefix_derivative",
+      "passed": true
+    },
+    {
+      "id": "23",
+      "name": "sequence_full_kl_three_finite_differences",
+      "passed": true
+    },
+    {
+      "id": "24",
+      "name": "future_log_ratio_score_full_gradient",
+      "passed": true
+    },
+    {
+      "id": "25",
+      "name": "fixed_two_action_mean_scale",
+      "passed": true
+    },
+    {
+      "id": "26",
+      "name": "fixed_unequal_length_batch_reductions",
+      "passed": true
+    },
+    {
+      "id": "27",
+      "name": "padding_value_and_gradient_ignored",
+      "passed": true
+    },
+    {
+      "id": "28",
+      "name": "empty_mask_rejected",
+      "passed": true
+    }
+  ],
+  "execution": {
+    "autograd_calls": 15,
+    "distinct_difference_coordinates": 6,
+    "difference_scalar_evaluations": 12,
+    "optimizer_steps": 0,
+    "critic_updates": 0,
+    "random_draws": 0
+  }
+}
