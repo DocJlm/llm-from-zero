@@ -45,6 +45,10 @@ sources:
     version: PyTorch 2.8固定提交；forward/backward缓存、状态清理与scale_grads采用范围
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 # 把不同层放到不同设备，为什么仍有空等
 
 学习助手有很多层，一张卡放不下。把前四分之一放到第一张卡，下一段放到第二张，直到第四张，看起来每张只用管原来的四分之一。
@@ -488,9 +492,9 @@ $$
 
 是否把 TP 留在节点内、PP 跨节点，要看矩阵规模、拓扑、带宽和边界大小。论文中的 Selene 集群经验提供设计理由，不是所有设备的固定部署答案。性能结论仍要接[恰当的测量边界](/zh-cn/course/12-training-systems/training-profiling)。
 
-## 11. 四张时间图的完整实验设计
+## 11. 生成四张时间图，再逐项检查
 
-配套实验 75 目前交付固定设计和解析预期，没有提供运行产物或实测成绩。实验不创建模型，F/B 只是有依赖和指定时长的事件标签；时间图应清楚标为“模拟、非实测”。
+配套实验75按下面的固定输入生成四张时间图，并保留全部事件与检查结果。实验不创建模型，F/B只是有依赖和指定时长的事件标签；横轴是抽象时间，不能当作GPU实测秒。
 
 ### 11.1 固定输入与范围
 
@@ -582,6 +586,34 @@ $$
 只读 verify 检查既有文件的身份、结构与保存关系，不导入调度器、不推进时钟、不产生新图。它与首次生成时的独立检查要分清：文件未改只能证明身份未变，不能单靠哈希证明算法正确。
 
 预算只有四次候选事件模拟，每条一次；独立第二调度器为 0。实际模型 F/B、优化器、通信调用、GPU 时间、随机数与故障注入均为 0。这个实验能验证给定队列的依赖和状态账，不能替代真实流水线的通信、loss、权重版本或性能测试。
+
+### 11.5 打开保存的图，看看等待发生在哪里
+
+[实验源码与运行说明](https://github.com/DocJlm/llm-from-zero/tree/main/labs/75-pipeline-schedules)只需Python标准库。从仓库根目录运行，给自己使用一个不存在的新目录：
+
+```powershell
+python -B labs/75-pipeline-schedules/run_lab.py run --output labs/75-pipeline-schedules/results/my-first-run
+python -B labs/75-pipeline-schedules/run_lab.py verify --result labs/75-pipeline-schedules/results/my-first-run
+```
+
+一次生成包括四图、256个事件。保存的参考结果如下；T不是实际秒，“设备空闲之和”也不是一次运行的经过时间。
+
+| 固定耗时 | 队列 | T | 四阶段空闲时间之和 | 在途微批峰值，阶段0→3 |
+|---|---|---:|---:|---|
+| 均衡 | 先填满后排空 | 33 | 36 | 8,8,8,8 |
+| 均衡 | 同步1F1B | 33 | 36 | 4,3,2,1 |
+| 阶段1加倍 | 先填满后排空 | 57 | 108 | 8,8,8,8 |
+| 阶段1加倍 | 同步1F1B | 53 | 92 | 4,3,2,1 |
+
+先看前两行：完成时间相同，留下的在途状态却不同。再切到后两行：在这组固定的不均衡耗时下，两种队列的时间也不同。不要把这个差值推广成真实设备的固定加速率；改变通信、队列或各阶段耗时，图也可能改变。
+
+<iframe :src="withBase('/labs/pipeline-schedules-reference-v1.html')" title="四种固定条件下的流水线调度模拟，支持键盘查看事件" loading="lazy" style="width:100%;height:820px;border:1px solid var(--vp-c-divider);border-radius:8px;"></iframe>
+
+<a :href="withBase('/labs/pipeline-schedules-reference-v1.html')" target="_blank" rel="noopener">单独打开完整时间图</a>。可切换四种条件，悬停或聚焦一项事件查看前驱，使用左右方向键切换。下面还有全部事件、活动区间和快照表。页面读取已经保存的数组，不在切换时重新模拟。
+
+尝试点阶段0的某个B，追到它必须等待的下游B，再看同一微批的F开始与B结束：这两个端点决定这里声明的保存区间。单看色块排得是否紧密，很容易漏掉状态什么时候才能释放。
+
+参考包的四图各通过六组关系检查。均衡例的时间和峰值对应前文纸面推导；不均衡例的57与53来自保存事件的最后完成时刻。原始输入、事件、检查细节和来源身份在[结果目录](https://github.com/DocJlm/llm-from-zero/tree/main/labs/75-pipeline-schedules/results/reference-v1)，不是只放一张图片作为证明。
 
 ## 12. 排错时，先辨认你看到的是哪一种等待
 

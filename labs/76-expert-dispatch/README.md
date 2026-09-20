@@ -2,7 +2,7 @@
 
 四条 token 各有一个二维向量。路由表已经选好了每条 token 要找的两个专家，也给好了门权。这个实验只解决后半件事：把向量送到专家所在位置，整理成专家连续处理的行，算完再送回原 token；反向时把多条专家路径的输入梯度加回来。
 
-**当前状态：源码实现和作者静态检查完成，尚待独立静态审查及首次运行。这里没有已运行的 Y、loss 或梯度结果。** `config.json` 原样保留冻结设计 JSON，其中的 `design_only_not_executed` 是固定输入的历史状态；后续执行事实另由结果和维护记录说明。
+**当前状态：首次固定参照与候选各1F1B已完成，33对输出/损失/梯度通过既定容差，本次最大绝对差0；一次异地工作目录只读核验通过。** 原包在`results/reference-v1/`，7组698条细项保留。下面的路由与360B是事前输入关系，实际中间数组和消息另保存在report。`config.json`历史design状态不改；没有实际网络或参数更新。
 
 ## 这一次固定做什么
 
@@ -93,4 +93,4 @@ python -B labs/76-expert-dispatch/run_lab.py verify --result labs/76-expert-disp
 
 共享 progress 在机制运行前建立。逐路径阶段、候选逐行缓冲和贡献、已取得的参照 tensor-list 都逐步保存；普通异常会尽力写 `failure.json`，包括失败阶段、调用计数和 traceback，不重新计算或重试。此前成功保存的文件保留。非有限数组会被 `allow_nan=False` 拒绝，不替换为零；此时完整坏数组可能无法写入 JSON，失败标记与最后一次有效进度是可用记录。硬终止、断电、磁盘故障或失败处理也无法写盘时，不保证恢复全部内存状态。
 
-本批只做源码静态检查，没有执行故障注入或数值验证。原始材料的真实阅读范围见 `research/reading/training-systems-expert-parallel-reading.md`；本实验是原创线性专家语义例，不是 Megatron MoE 后端的 CPU 移植或性能复现。
+作者交接时只做源码静态检查；后续首次固定数值执行范围见首段和原始报告。没有执行故障注入。原始材料的真实阅读范围见 `research/reading/training-systems-expert-parallel-reading.md`；本实验是原创线性专家语义例，不是 Megatron MoE 后端的 CPU 移植或性能复现。
