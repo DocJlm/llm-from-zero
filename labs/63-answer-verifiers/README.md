@@ -15,6 +15,8 @@ python labs/63-answer-verifiers/verify_saved.py labs/63-answer-verifiers/outputs
 
 输出目录必须是新的；第一次运行生成`context.json`和`report.json`。已有目录会被拒绝。保存核验会重放同一批例子，检查结果与来源身份，不修改原报告。若你有意改了代码或固定输入，应另开一次运行；旧结果不能冒充新版本的结果。
 
+检查入口要求保留Python的断言，不支持`python -O`或启用`PYTHONOPTIMIZE`；遇到这类配置会在开始处理前报错。首次保存结果使用的旧入口已在`archived-source/cpu-formal-v1`保留原字节，现行核验只对白名单中的这份历史driver做归档核对，不任意接受旧源码。归档只供追溯，运行仍使用上面的现行入口。
+
 ## 三层判断
 
 `checker.py`里的`grade`依次检查：

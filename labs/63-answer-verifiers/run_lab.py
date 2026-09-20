@@ -1,4 +1,7 @@
 """Run the fixed diagnostic cases and preserve actual results in a new folder."""
+if not __debug__:
+    raise RuntimeError("Diagnostic checks require assertions: remove -O and PYTHONOPTIMIZE.")
+
 from pathlib import Path
 import argparse
 from datetime import datetime, timezone

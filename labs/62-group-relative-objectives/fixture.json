@@ -1,0 +1,206 @@
+{
+  "schema": "grpo-course-design-fixture-v1",
+  "status": "design-only-awaiting-root-approval-not-executed",
+  "scope": {
+    "group_size": 4,
+    "parameter_count": 2,
+    "ordered_groups": 81,
+    "multinomial_count_groups": 15,
+    "new_numeric_execution": false,
+    "future_named_checks": 28,
+    "future_autograd_calls": 0,
+    "future_finite_difference_coordinates": 4,
+    "future_optimizer_steps": 0,
+    "future_critic_steps": 0,
+    "future_rollout_samples": 0,
+    "seed": null,
+    "seed_reason": "Exact finite enumeration and fixed metadata tapes; no RNG."
+  },
+  "model": {
+    "parameterization": "p = softmax([z_A,z_B,0]); only first token is stochastic",
+    "branch_order": ["A","B","C"],
+    "old_probabilities": ["1/4","1/2","1/4"],
+    "old_logits": ["0","log(2)"],
+    "probe_probabilities": ["5/16","7/16","1/4"],
+    "probe_logits": ["log(5/4)","log(7/4)"],
+    "reference": "No reference term in core numerical comparison; KL identities linked to frozen prior evidence.",
+    "responses": [
+      {"branch":"A","tokens":["A","EOS"],"reward":"1","length":2},
+      {"branch":"B","tokens":["B","filler","EOS"],"reward":"0","length":3},
+      {"branch":"C","tokens":["C","filler","filler","filler","EOS"],"reward":"0","length":5}
+    ],
+    "continuations": "After branch token all transitions including EOS are deterministic, probability 1, score 0.",
+    "max_response_length": 5,
+    "prompt_tokens_counted_in_loss": false,
+    "eos_counted_in_response_length": true,
+    "normal_termination": "Every complete branch ends with EOS; core generator has no forced truncation.",
+    "packing": {
+      "one_group_shape":[4,5],
+      "pad_token":"PAD",
+      "pad_logprob":"0",
+      "valid_tokens_sum_across_all_81_unweighted_groups":1080,
+      "pad_tokens_sum_across_all_81_unweighted_groups":540,
+      "warning":"These inventory totals are not a training denominator; groups have different old probabilities."
+    }
+  },
+  "enumeration": {
+    "ordered": {"product":["A","B","C"],"repeat":4,"group_probability":"product of four fixed old branch probabilities"},
+    "counted": {"counts_sum":4,"probability":"4!/(n_A!n_B!n_C!)*p_A^n_A*p_B^n_B*p_C^n_C"},
+    "freeze_sampling_measure_in_all_surrogate_differences":true,
+    "freeze_group_rewards_advantages_lengths_masks":true,
+    "full_return_objective":"J(theta)=p_theta(A), used only for analytic comparison",
+    "no_redrawing_or_recomputing_group_measure_under_perturbation":true
+  },
+  "save_protocol": {
+    "driver_owned_serializable_state_before_compute": true,
+    "stage_names": ["input_identity", "ordered_groups", "counted_groups", "objectives_and_gradients", "finite_differences", "dynamic_and_length_metadata", "storage_contract"],
+    "completed_stage_snapshots": "Separate immutable stage-named files before final report",
+    "within_stage_progress": "Append only completed units into driver-owned state; track current unit and actual started/completed counters",
+    "failure_keeps": ["completed_stages", "available_partial_units", "actual_counters", "exception_and_traceback", "generation_sources", "explicit_missing_unfinished_scope"],
+    "failure_does_not_promise": "Arrays not yet computed; complete output when directory creation or storage itself failed",
+    "nonfinite_failure_evidence": "Typed text representation, never invalid JSON NaN or silent deletion",
+    "resume_policy": "No automatic resume; diagnostic snapshots are not training checkpoints",
+    "generation_sources_role": "Exact immutable identities of actual fixture/math/check/driver/design/approval dependencies at generation",
+    "verification_tool_role": "Current tool identity is recorded in a separate audit output bound to original report bytes",
+    "historical_sources": "Only explicitly reviewed archive mappings; never rewrite original report or auto-accept unknown generation identities",
+    "output_path": "resolve before use; new directory only; existing result never overwritten"
+  },
+  "statistics": {
+    "mean":"sum(R)/G",
+    "centered":"R_i-mean",
+    "loo":"G/(G-1)*(R_i-mean)",
+    "population_std":"sqrt(sum((R_i-mean)^2)/G)",
+    "sample_std":"sqrt(sum((R_i-mean)^2)/(G-1))",
+    "epsilon":"1/1000000",
+    "epsilon_location":"added after sqrt, not inside variance",
+    "sample_std_advantage":"centered/(sample_std+epsilon)",
+    "population_std_advantage":"centered/(population_std+epsilon)",
+    "group_size_one":"reject; no framework-specific fallback",
+    "nonfinite_rewards":"reject",
+    "homogeneous_rewards":"all centered/normalized advantages zero for positive epsilon",
+    "didactic_zero_epsilon":"allowed only for explicit nonzero-std display formulas; homogeneous zero-epsilon not evaluated"
+  },
+  "reducers": {
+    "sequence_sum_mean":"sum_i sum_valid_t(term_i_t)/G",
+    "sequence_token_mean":"sum_i(sum_valid_t(term_i_t)/L_i)/G",
+    "group_token_mean":"sum_i sum_valid_t(term_i_t)/sum_i(L_i)",
+    "fixed_length_mean":"sum_i sum_valid_t(term_i_t)/(G*5)"
+  },
+  "comparison_recipes": [
+    {"name":"grpo-structure-convention","advantage":"sample_std_advantage","reducer":"sequence_token_mean","epsilon_low":"1/5","epsilon_high":"1/5","beta":"0","caveat":"Original GRPO includes KL and does not fix this std/epsilon convention; beta zero here isolates group and length mechanisms."},
+    {"name":"drgrpo-structure-convention","advantage":"centered","reducer":"fixed_length_mean","epsilon_low":"1/5","epsilon_high":"1/5","beta":"0","caveat":"Scaled structural illustration, not historical training reproduction."},
+    {"name":"dapo-single-prompt-structure-convention","advantage":"sample_std_advantage","reducer":"group_token_mean","epsilon_low":"1/5","epsilon_high":"7/25","beta":"0","caveat":"No filtering or dual-clip inside this comparison; those mechanisms are separate diagnostics."}
+  ],
+  "isolated_diagnostics_at_old": [
+    {"name":"centered_score","advantage":"centered","reducer":"sequence_sum_mean"},
+    {"name":"loo_score","advantage":"loo","reducer":"sequence_sum_mean"},
+    {"name":"centered_sequence_token_mean","advantage":"centered","reducer":"sequence_token_mean"},
+    {"name":"centered_group_token_mean","advantage":"centered","reducer":"group_token_mean"},
+    {"name":"centered_fixed_length_mean","advantage":"centered","reducer":"fixed_length_mean"},
+    {"name":"population_std_score","advantage":"population_std_advantage","reducer":"sequence_sum_mean"},
+    {"name":"sample_std_score","advantage":"sample_std_advantage","reducer":"sequence_sum_mean"}
+  ],
+  "hand_derived_expectations_not_program_results": {
+    "true_return_gradient":["3/16","-1/8"],
+    "centered_score_mean":["9/64","-3/32"],
+    "loo_score_mean":["3/16","-1/8"],
+    "centered_fixed_length_mean":["9/320","-3/160"],
+    "centered_sequence_token_mean":["161/2560","-59/1280"],
+    "det_sequence_token_mean_vs_true":"1/1280",
+    "centered_group_token_mean":"Compute and report fixed-fixture result after approval; no selection on whether determinant is zero."
+  },
+  "display_groups": [
+    ["A","B","B","C"],
+    ["A","A","B","C"],
+    ["A","A","A","B"],
+    ["A","A","A","A"],
+    ["B","B","C","C"]
+  ],
+  "affine_reward_diagnostic": {
+    "base_rewards":["1","0","0","0"],
+    "positive_scale":"2",
+    "shift":"7",
+    "expected":"Center scales by 2, LOO scales by 2; normalized shift cancels, positive scaling not exactly invariant with fixed positive epsilon. Zero epsilon nonconstant group is scale invariant."
+  },
+  "finite_differences": {
+    "step":"1/1000000",
+    "absolute_tolerance":"1/50000000",
+    "coordinates":[
+      {"objective":"grpo-structure-convention","point":"old","coordinate":"z_A"},
+      {"objective":"grpo-structure-convention","point":"old","coordinate":"z_B"},
+      {"objective":"dapo-single-prompt-structure-convention","point":"probe","coordinate":"z_A"},
+      {"objective":"dapo-single-prompt-structure-convention","point":"probe","coordinate":"z_B"}
+    ],
+    "scope":"Fixed old group measure and frozen group statistics, not full expected objective with a moving sampling measure."
+  },
+  "dynamic_acceptance": {
+    "group_size":4,
+    "prompt_class_probabilities":["1/3","1/3","1/3"],
+    "answer_success_probabilities":["1/4","1/2","3/4"],
+    "criterion":"0 < correct_count < 4",
+    "bernoulli_patterns_per_prompt_class":16,
+    "hand_acceptance":["87/128","7/8","87/128"],
+    "hand_retained_prompt_probabilities":["87/286","56/143","87/286"],
+    "hand_overall_acceptance":"143/192",
+    "ideal_unbounded_attempts_for_two_retained_groups":"384/143",
+    "caveat":"Independent complete responses conditional on prompt, not independent tokens; ideal attempts are not batched-tape cost."
+  },
+  "dynamic_batch_tape": {
+    "target_retained_groups":2,
+    "generated_groups_per_batch":3,
+    "group_size":4,
+    "max_batches":2,
+    "retain_in_input_order":true,
+    "carry_surplus_into_next_update":false,
+    "batches":[
+      [
+        {"id":"q1","branches":["B","B","C","C"]},
+        {"id":"q2","branches":["A","B","B","C"]},
+        {"id":"q3","branches":["A","A","A","A"]}
+      ],
+      [
+        {"id":"q4","branches":["A","A","B","C"]},
+        {"id":"q5","branches":["C","C","C","C"]},
+        {"id":"q6","branches":["A","A","A","B"]}
+      ]
+    ],
+    "hand_budget_not_execution":{
+      "generated":{"groups":6,"responses":24,"response_tokens":78},
+      "rejected_homogeneous":{"groups":3,"responses":12,"response_tokens":44},
+      "dropped_qualified_surplus":{"groups":1,"responses":4,"response_tokens":9},
+      "used":{"groups":2,"responses":8,"response_tokens":25},
+      "used_ids":["q2","q4"],
+      "max_batches_one":"insufficient: one retained group after 12 generated responses and 37 response tokens",
+      "input_exhausted_after_first_batch":"insufficient-data, no silent smaller training batch"
+    }
+  },
+  "multiple_prompt_and_microbatch_reduction":{
+    "groups_from_tape":["q2","q4"],
+    "valid_token_counts":[13,12],
+    "synthetic_token_values_by_group":["1","2"],
+    "hand_group_mean_then_mean":"3/2",
+    "hand_whole_token_mean":"37/25",
+    "caveat":"Synthetic scalar contributions isolate reduction only, not model rewards or an observed rollout loss."
+  },
+  "length_shaping_metadata":{
+    "kind":"separate synthetic metadata outside the 3-branch generator",
+    "max_response_length":10,
+    "soft_region_starts":6,
+    "buffer_length":4,
+    "penalty_factor":"1",
+    "lengths":[6,8,9,10],
+    "acc":[1,1,1,1],
+    "base_correctness_scores":["1","1","1","1"],
+    "hand_length_penalties":["0","-1/2","-3/4","-1"],
+    "hand_final_rewards":["1","1/2","1/4","0"],
+    "filter_acc":"reject homogeneous accuracy group",
+    "filter_final_reward":"keep nonconstant final reward group",
+    "truncation_flags":[false,false,false,true],
+    "truncation_loss_mask":[1,1,1,0],
+    "mask_policy":"Compute statistics on all four final rewards and record the last-response mask identity; compare to explicitly deleting it before statistics. Only statistics and advantage signs are checked.",
+    "mask_loss_evaluation":false,
+    "mask_loss_reducer":null,
+    "mask_loss_denominator":"Not chosen: neither original 4 responses/33 tokens nor remaining 3 responses/23 tokens is implicitly used for loss.",
+    "separate_comparator":"Physically deleting the last response before recomputing statistics is a different, explicitly named operation; the within-group LOO/centered algebra still holds for either G>1."
+  }
+}
