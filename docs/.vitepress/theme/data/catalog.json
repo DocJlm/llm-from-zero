@@ -7240,5 +7240,77 @@
     ],
     "slug": "course/09-modern-architectures/selective-state-spaces",
     "link": "/zh-cn/course/09-modern-architectures/selective-state-spaces"
+  },
+  {
+    "id": "course-diffusion-language-models",
+    "title": "不只从左到右生成：掩码、去噪与扩散语言模型",
+    "description": "从一句填空题讲起，算清遮盖概率、损失分母、双向预测与分步补词，再用精确小分布和微型网络理解 LLaDA 与 Dream。",
+    "kind": "course",
+    "part": "第九编 · 现代架构与规模规律",
+    "order": 911,
+    "prerequisites": [
+      {
+        "id": "course-next-token-objective",
+        "title": "下一个 token 到底是哪一个：输入、标签与损失掩码",
+        "link": "../05-text-language/next-token-objective"
+      },
+      {
+        "id": "course-random-variables-distributions",
+        "title": "随机变量与分布：平均多少，又会波动多少",
+        "link": "../03-math-ml/random-variables-and-distributions"
+      },
+      {
+        "id": "course-decoder-block",
+        "title": "把模块接起来：一个完整的微型解码器",
+        "link": "../06-transformer/decoder-block"
+      },
+      {
+        "id": "course-architecture-budgets",
+        "title": "模型变大之前，先把预算和对照算清",
+        "link": "./architecture-budgets"
+      }
+    ],
+    "related": [
+      "course-next-token-objective",
+      "course-decoder-block",
+      "course-architecture-budgets"
+    ],
+    "goals": [
+      "分清实际可见词、MASK、提示、回答和真正 PAD",
+      "推导固定 token 分母的 1/t 目标，并解释固定遮盖数估计的条件",
+      "分别控制注意力可见域与预测位置对齐",
+      "用精确分布说明正确边缘为什么不保证独立并行采样得到正确联合",
+      "按条件比较 LLaDA 从零训练、Dream 从自回归权重适配及其资源记录"
+    ],
+    "code": "labs/52-diffusion-language/run.py",
+    "sources": [
+      {
+        "title": "Large Language Diffusion Models — LLaDA",
+        "url": "https://arxiv.org/abs/2502.09992v3",
+        "version": "v3；论文正文、附录与图表全文研究，重点§2及附录A/B"
+      },
+      {
+        "title": "Dream 7B — Diffusion Large Language Models",
+        "url": "https://arxiv.org/abs/2508.15487v1",
+        "version": "v1；全文与图表研究，重点§3至5，此版本没有附录"
+      },
+      {
+        "title": "LLaDA training guidelines and generation",
+        "url": "https://github.com/ML-GSAI/LLaDA/blob/9182493720ed723ef8031210d85959364e51cbe0/GUIDELINES.md",
+        "version": "固定提交；训练示例、generate、评分及评测说明"
+      },
+      {
+        "title": "Dream SFT trainer",
+        "url": "https://github.com/DreamLM/Dream/blob/31f94a60d187e3fd481fee3bbc2c732eb94a879c/src/trainer/fsdp_sft_trainer.py",
+        "version": "固定提交；93至112、524至590、722至869行及配套数据和生成代码"
+      },
+      {
+        "title": "Dream inference sampler",
+        "url": "https://huggingface.co/Dream-org/Dream-v0-Instruct-7B/blob/05334cb9faaf763692dcf9d8737c642be2b2a6ae/generation_utils.py",
+        "version": "固定revision；采样器与modeling_dream全文静态阅读"
+      }
+    ],
+    "slug": "course/09-modern-architectures/diffusion-language-models",
+    "link": "/zh-cn/course/09-modern-architectures/diffusion-language-models"
   }
 ]
