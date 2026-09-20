@@ -1,0 +1,1083 @@
+{
+  "schema_version": 1,
+  "session": "llm0-methods-qa",
+  "initial_preview_port": 4284,
+  "scope": "1307 UI only; no clipboard read, algorithm, model or lab runs",
+  "events": [
+    {
+      "label": "startup-snapshot",
+      "utc": "2026-09-20T19:44:26.504448+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "snapshot",
+        "-i",
+        "-s",
+        ".vp-doc h1"
+      ],
+      "exit_code": 0,
+      "stdout": "- heading \"哪些数值得多留一点精度 定位到“哪些数值得多留一点精度”\" [level=1, ref=e41]\n  - link \"定位到“哪些数值得多留一点精度”\" [ref=e165]\n",
+      "stderr": ""
+    },
+    {
+      "label": "startup-errors",
+      "utc": "2026-09-20T19:44:27.784705+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "errors"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "mobile-initial",
+      "utc": "2026-09-20T19:44:31.540477+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"badImages\": [],\n  \"codeBlocks\": 1,\n  \"copyButtons\": 1,\n  \"displayMath\": 32,\n  \"exerciseAnswers\": 6,\n  \"heading\": \"哪些数值得多留一点精度 ​\",\n  \"mathErrors\": [],\n  \"nativeSummaryClickChecks\": [\n    {\n      \"heightAfterClick\": 414.375,\n      \"index\": 0,\n      \"label\": \"展开详解\",\n      \"openAfterNativeClick\": true\n    },\n    {\n      \"heightAfterClick\": 414.375,\n      \"index\": 1,\n      \"label\": \"展开详解\",\n      \"openAfterNativeClick\": true\n    },\n    {\n      \"heightAfterClick\": 551.171875,\n      \"index\": 2,\n      \"label\": \"展开详解\",\n      \"openAfterNativeClick\": true\n    },\n    {\n      \"heightAfterClick\": 445.8125,\n      \"index\": 3,\n      \"label\": \"展开详解\",\n      \"openAfterNativeClick\": true\n    },\n    {\n      \"heightAfterClick\": 508.6875,\n      \"index\": 4,\n      \"label\": \"展开详解\",\n      \"openAfterNativeClick\": true\n    },\n    {\n      \"heightAfterClick\": 683.875,\n      \"index\": 5,\n      \"label\": \"展开详解\",\n      \"openAfterNativeClick\": true\n    }\n  ],\n  \"overlay\": false,\n  \"pageWidth\": 390,\n  \"renderedMath\": 155,\n  \"summaryCount\": 6,\n  \"tables\": [\n    {\n      \"content\": 401,\n      \"index\": 0,\n      \"width\": 342\n    },\n    {\n      \"content\": 342,\n      \"index\": 1,\n      \"width\": 342\n    },\n    {\n      \"content\": 401,\n      \"index\": 2,\n      \"width\": 342\n    },\n    {\n      \"content\": 342,\n      \"index\": 3,\n      \"width\": 342\n    }\n  ],\n  \"textHasLiteralDollar\": [],\n  \"url\": \"http://127.0.0.1:4284/llm-from-zero/zh-cn/course/13-inference-deployment/quantization-methods.html\",\n  \"viewport\": [\n    390,\n    844\n  ],\n  \"wideMath\": [],\n  \"zeroSizeFormulas\": []\n}\n",
+      "stderr": "",
+      "stdin_code": "(() => {\n  const details = [...document.querySelectorAll('.vp-doc details')];\n  for (const detail of details) detail.open = false;\n  const clicks = details.map((detail, index) => {\n    const summary = detail.querySelector('summary');\n    summary.click();\n    return {index, label: summary.textContent.trim(), openAfterNativeClick: detail.open,\n      heightAfterClick: detail.getBoundingClientRect().height};\n  });\n  const formulas = [...document.querySelectorAll('.vp-doc .katex')];\n  const displays = [...document.querySelectorAll('.vp-doc .katex-display')];\n  return {url: location.href, heading: document.querySelector('.vp-doc h1')?.textContent,\n    viewport: [innerWidth, innerHeight], pageWidth: document.documentElement.scrollWidth,\n    nativeSummaryClickChecks: clicks,\n    exerciseAnswers: clicks.filter(x => /展开详解|展开解答/.test(x.label)).length,\n    renderedMath: formulas.length, displayMath: displays.length,\n    zeroSizeFormulas: formulas.map((el,index)=>({index,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})).filter(x=>!x.width||!x.height),\n    wideMath: displays.map((el,index)=>({index,text:el.querySelector('annotation')?.textContent,content:el.scrollWidth,available:el.clientWidth})).filter(x=>x.content>x.available+2),\n    mathErrors: [...document.querySelectorAll('.katex-error')].map(e=>e.textContent),\n    codeBlocks: document.querySelectorAll('.vp-doc div[class*=\"language-\"]').length,\n    copyButtons: document.querySelectorAll('.vp-doc button.copy').length,\n    tables: [...document.querySelectorAll('.vp-doc table')].map((e,index)=>({index,width:e.clientWidth,content:e.scrollWidth})),\n    badImages: [...document.querySelectorAll('.vp-doc img')].filter(e=>!e.complete||!e.naturalWidth).map(e=>e.src),\n    textHasLiteralDollar: [...document.querySelectorAll('.vp-doc p')].filter(e=>e.textContent.includes('$')).map(e=>e.textContent),\n    summaryCount: details.length,\n    overlay: !!document.querySelector('vite-error-overlay, .vite-error-overlay')};\n})()\n",
+      "parsed": {
+        "badImages": [],
+        "codeBlocks": 1,
+        "copyButtons": 1,
+        "displayMath": 32,
+        "exerciseAnswers": 6,
+        "heading": "哪些数值得多留一点精度 ​",
+        "mathErrors": [],
+        "nativeSummaryClickChecks": [
+          {
+            "heightAfterClick": 414.375,
+            "index": 0,
+            "label": "展开详解",
+            "openAfterNativeClick": true
+          },
+          {
+            "heightAfterClick": 414.375,
+            "index": 1,
+            "label": "展开详解",
+            "openAfterNativeClick": true
+          },
+          {
+            "heightAfterClick": 551.171875,
+            "index": 2,
+            "label": "展开详解",
+            "openAfterNativeClick": true
+          },
+          {
+            "heightAfterClick": 445.8125,
+            "index": 3,
+            "label": "展开详解",
+            "openAfterNativeClick": true
+          },
+          {
+            "heightAfterClick": 508.6875,
+            "index": 4,
+            "label": "展开详解",
+            "openAfterNativeClick": true
+          },
+          {
+            "heightAfterClick": 683.875,
+            "index": 5,
+            "label": "展开详解",
+            "openAfterNativeClick": true
+          }
+        ],
+        "overlay": false,
+        "pageWidth": 390,
+        "renderedMath": 155,
+        "summaryCount": 6,
+        "tables": [
+          {
+            "content": 401,
+            "index": 0,
+            "width": 342
+          },
+          {
+            "content": 342,
+            "index": 1,
+            "width": 342
+          },
+          {
+            "content": 401,
+            "index": 2,
+            "width": 342
+          },
+          {
+            "content": 342,
+            "index": 3,
+            "width": 342
+          }
+        ],
+        "textHasLiteralDollar": [],
+        "url": "http://127.0.0.1:4284/llm-from-zero/zh-cn/course/13-inference-deployment/quantization-methods.html",
+        "viewport": [
+          390,
+          844
+        ],
+        "wideMath": [],
+        "zeroSizeFormulas": []
+      }
+    },
+    {
+      "label": "desktop-initial",
+      "utc": "2026-09-20T19:44:46.594492+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"badImages\": [],\n  \"codeBlocks\": 1,\n  \"copyButtons\": 1,\n  \"displayMath\": 32,\n  \"exerciseAnswers\": 6,\n  \"heading\": \"哪些数值得多留一点精度 ​\",\n  \"mathErrors\": [],\n  \"nativeSummaryClickChecks\": [\n    {\n      \"heightAfterClick\": 288.625,\n      \"index\": 0,\n      \"label\": \"展开详解\",\n      \"openAfterNativeClick\": true\n    },\n    {\n      \"heightAfterClick\": 288.625,\n      \"index\": 1,\n      \"label\": \"展开详解\",\n      \"openAfterNativeClick\": true\n    },\n    {\n      \"heightAfterClick\": 393.984375,\n      \"index\": 2,\n      \"label\": \"展开详解\",\n      \"openAfterNativeClick\": true\n    },\n    {\n      \"heightAfterClick\": 288.625,\n      \"index\": 3,\n      \"label\": \"展开详解\",\n      \"openAfterNativeClick\": true\n    },\n    {\n      \"heightAfterClick\": 288.625,\n      \"index\": 4,\n      \"label\": \"展开详解\",\n      \"openAfterNativeClick\": true\n    },\n    {\n      \"heightAfterClick\": 400.9375,\n      \"index\": 5,\n      \"label\": \"展开详解\",\n      \"openAfterNativeClick\": true\n    }\n  ],\n  \"overlay\": false,\n  \"pageWidth\": 1440,\n  \"renderedMath\": 155,\n  \"summaryCount\": 6,\n  \"tables\": [\n    {\n      \"content\": 688,\n      \"index\": 0,\n      \"width\": 688\n    },\n    {\n      \"content\": 688,\n      \"index\": 1,\n      \"width\": 688\n    },\n    {\n      \"content\": 688,\n      \"index\": 2,\n      \"width\": 688\n    },\n    {\n      \"content\": 688,\n      \"index\": 3,\n      \"width\": 688\n    }\n  ],\n  \"textHasLiteralDollar\": [],\n  \"url\": \"http://127.0.0.1:4284/llm-from-zero/zh-cn/course/13-inference-deployment/quantization-methods.html\",\n  \"viewport\": [\n    1440,\n    1000\n  ],\n  \"wideMath\": [],\n  \"zeroSizeFormulas\": []\n}\n",
+      "stderr": "",
+      "stdin_code": "(() => {\n  const details = [...document.querySelectorAll('.vp-doc details')];\n  for (const detail of details) detail.open = false;\n  const clicks = details.map((detail, index) => {\n    const summary = detail.querySelector('summary');\n    summary.click();\n    return {index, label: summary.textContent.trim(), openAfterNativeClick: detail.open,\n      heightAfterClick: detail.getBoundingClientRect().height};\n  });\n  const formulas = [...document.querySelectorAll('.vp-doc .katex')];\n  const displays = [...document.querySelectorAll('.vp-doc .katex-display')];\n  return {url: location.href, heading: document.querySelector('.vp-doc h1')?.textContent,\n    viewport: [innerWidth, innerHeight], pageWidth: document.documentElement.scrollWidth,\n    nativeSummaryClickChecks: clicks,\n    exerciseAnswers: clicks.filter(x => /展开详解|展开解答/.test(x.label)).length,\n    renderedMath: formulas.length, displayMath: displays.length,\n    zeroSizeFormulas: formulas.map((el,index)=>({index,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height})).filter(x=>!x.width||!x.height),\n    wideMath: displays.map((el,index)=>({index,text:el.querySelector('annotation')?.textContent,content:el.scrollWidth,available:el.clientWidth})).filter(x=>x.content>x.available+2),\n    mathErrors: [...document.querySelectorAll('.katex-error')].map(e=>e.textContent),\n    codeBlocks: document.querySelectorAll('.vp-doc div[class*=\"language-\"]').length,\n    copyButtons: document.querySelectorAll('.vp-doc button.copy').length,\n    tables: [...document.querySelectorAll('.vp-doc table')].map((e,index)=>({index,width:e.clientWidth,content:e.scrollWidth})),\n    badImages: [...document.querySelectorAll('.vp-doc img')].filter(e=>!e.complete||!e.naturalWidth).map(e=>e.src),\n    textHasLiteralDollar: [...document.querySelectorAll('.vp-doc p')].filter(e=>e.textContent.includes('$')).map(e=>e.textContent),\n    summaryCount: details.length,\n    overlay: !!document.querySelector('vite-error-overlay, .vite-error-overlay')};\n})()\n",
+      "parsed": {
+        "badImages": [],
+        "codeBlocks": 1,
+        "copyButtons": 1,
+        "displayMath": 32,
+        "exerciseAnswers": 6,
+        "heading": "哪些数值得多留一点精度 ​",
+        "mathErrors": [],
+        "nativeSummaryClickChecks": [
+          {
+            "heightAfterClick": 288.625,
+            "index": 0,
+            "label": "展开详解",
+            "openAfterNativeClick": true
+          },
+          {
+            "heightAfterClick": 288.625,
+            "index": 1,
+            "label": "展开详解",
+            "openAfterNativeClick": true
+          },
+          {
+            "heightAfterClick": 393.984375,
+            "index": 2,
+            "label": "展开详解",
+            "openAfterNativeClick": true
+          },
+          {
+            "heightAfterClick": 288.625,
+            "index": 3,
+            "label": "展开详解",
+            "openAfterNativeClick": true
+          },
+          {
+            "heightAfterClick": 288.625,
+            "index": 4,
+            "label": "展开详解",
+            "openAfterNativeClick": true
+          },
+          {
+            "heightAfterClick": 400.9375,
+            "index": 5,
+            "label": "展开详解",
+            "openAfterNativeClick": true
+          }
+        ],
+        "overlay": false,
+        "pageWidth": 1440,
+        "renderedMath": 155,
+        "summaryCount": 6,
+        "tables": [
+          {
+            "content": 688,
+            "index": 0,
+            "width": 688
+          },
+          {
+            "content": 688,
+            "index": 1,
+            "width": 688
+          },
+          {
+            "content": 688,
+            "index": 2,
+            "width": 688
+          },
+          {
+            "content": 688,
+            "index": 3,
+            "width": 688
+          }
+        ],
+        "textHasLiteralDollar": [],
+        "url": "http://127.0.0.1:4284/llm-from-zero/zh-cn/course/13-inference-deployment/quantization-methods.html",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "wideMath": [],
+        "zeroSizeFormulas": []
+      }
+    },
+    {
+      "label": "copy-click",
+      "utc": "2026-09-20T19:44:49.191106+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "click",
+        ".vp-doc button.copy"
+      ],
+      "exit_code": 0,
+      "stdout": "✓ Done\n",
+      "stderr": ""
+    },
+    {
+      "label": "copy-click-for-feedback",
+      "utc": "2026-09-20T19:45:32.796342+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "click",
+        ".vp-doc button.copy"
+      ],
+      "exit_code": 0,
+      "stdout": "✓ Done\n",
+      "stderr": ""
+    },
+    {
+      "label": "copy-feedback-and-formulas",
+      "utc": "2026-09-20T19:45:34.087982+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"copies\": [\n    {\n      \"cls\": \"copy copied\",\n      \"title\": \"复制代码\"\n    }\n  ],\n  \"formulas\": [\n    {\n      \"client\": 688,\n      \"index\": 0,\n      \"text\": \"\\\\begin{aligned} W&\\\\in\\\\mathbb R^{o\\\\times h},\\\\\\\\ X&\\\\in\\\\mathbb R^{h\\\\times n},\\\\\\\\ Y&=WX\\\\in\\\\mathbb R^{o\\\\times n}. \\\\end{aligned} \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 1,\n      \"text\": \"Y_{it}=\\\\sum_{j=1}^{h}W_{ij}X_{jt}. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 2,\n      \"text\": \"(\\\\widehat W-W)X. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 3,\n      \"text\": \"\\\\begin{aligned} WX &=W_{:,O}X_{O,:} +W_{:,R}X_{R,:}. \\\\end{aligned} \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 4,\n      \"text\": \"O=\\\\left\\\\{j:\\\\max_t|X_{jt}|>\\\\alpha\\\\right\\\\}. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 5,\n      \"text\": \"b_i=\\\\max_{j\\\\in R}|W_{ij}|, \\\\qquad a_t=\\\\max_{j\\\\in R}|X_{jt}|. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 6,\n      \"text\": \"\\\\begin{aligned} Q^W_{ij}&=\\\\operatorname{round}(127W_{ij}/b_i),\\\\\\\\ Q^X_{jt}&=\\\\operatorname{round}(127X_{jt}/a_t). \\\\end{aligned} \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 7,\n      \"text\": \"\\\\widehat Y^{R}_{it} =\\\\frac{b_i a_t}{127^2} \\\\sum_{j\\\\in R}Q^W_{ij}Q^X_{jt}. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 8,\n      \"text\": \"\\\\begin{aligned} \\\\widehat Y^O&=\\\\operatorname{FP16MatMul}(W_{:,O},X_{O,:}),\\\\\\\\ \\\\widehat Y&=\\\\widehat Y^O+\\\\widehat Y^R. \\\\end{aligned} \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 9,\n      \"text\": \"(s_jW_{ij})(X_{jt}/s_j)=W_{ij}X_{jt}. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 10,\n      \"text\": \"\\\\begin{aligned} W'&=WD,\\\\\\\\ X'&=D^{-1}X,\\\\\\\\ W'X'&=WDD^{-1}X=WX. \\\\end{aligned} \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 11,\n      \"text\": \"\\\\begin{aligned} a_j&=\\\\max_{t\\\\in\\\\text{校准样本}}|X_{jt}|,\\\\\\\\ b_j&=\\\\max_i|W_{ij}|. \\\\end{aligned} \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 12,\n      \"text\": \"s_j=\\\\frac{a_j^\\\\alpha}{b_j^{1-\\\\alpha}}. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 13,\n      \"text\": \"\\\\begin{aligned} a_j/s_j&=(a_jb_j)^{1-\\\\alpha},\\\\\\\\ s_jb_j&=(a_jb_j)^\\\\alpha. \\\\end{aligned} \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 14,\n      \"text\": \"\\\\begin{aligned} &(W'+E_W)(X'+E_X)-WX\\\\\\\\ &=W'E_X+E_WX'+E_WE_X. \\\\end{aligned} \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 15,\n      \"text\": \"\\\\min_{\\\\widehat W} \\\\|WX-\\\\widehat WX\\\\|_F^2. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 16,\n      \"text\": \"\\\\begin{aligned} L(\\\\delta)&=\\\\|\\\\delta^\\\\mathsf T X\\\\|_2^2\\\\\\\\ &=\\\\delta^\\\\mathsf T XX^\\\\mathsf T\\\\delta\\\\\\\\ &=\\\\tfrac12\\\\delta^\\\\mathsf T H\\\\delta,\\\\\\\\ H&=2XX^\\\\mathsf T. \\\\end{aligned} \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 17,\n      \"text\": \"\\\\delta_p=q_p-w_p. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 18,\n      \"text\": \"\\\\mathcal J(\\\\delta,\\\\mu) =\\\\tfrac12\\\\delta^\\\\mathsf T H\\\\delta +\\\\mu(e_p^\\\\mathsf T\\\\delta-b). \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 19,\n      \"text\": \"\\\\begin{aligned} H\\\\delta+\\\\mu e_p&=0,\\\\\\\\ \\\\delta&=-\\\\mu H^{-1}e_p. \\\\end{aligned} \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 20,\n      \"text\": \"\\\\delta =\\\\frac{q_p-w_p}{[H^{-1}]_{pp}} [H^{-1}]_{:,p}. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 21,\n      \"text\": \"L_{\\\\min} =\\\\frac{(q_p-w_p)^2}{2[H^{-1}]_{pp}}. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 22,\n      \"text\": \"K_{\\\\mathrm{next}} =\\\\left(K- \\\\frac{K_{:,p}K_{p,:}}{K_{pp}} \\\\right)_{-p,-p} \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 23,\n      \"text\": \"H_\\\\lambda=2XX^\\\\mathsf T+\\\\lambda I, \\\\qquad \\\\lambda>0. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 24,\n      \"text\": \"U^\\\\mathsf T U=H_\\\\lambda^{-1}. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 25,\n      \"text\": \"WX=(WS)(S^{-1}X). \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 26,\n      \"text\": \"\\\\widehat Y=\\\\mathcal Q(WS)S^{-1}X. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 27,\n      \"text\": \"a_j=\\\\frac1n\\\\sum_{t=1}^{n}|X_{jt}|. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 28,\n      \"text\": \"s_j=a_j^\\\\alpha,\\\\qquad \\\\alpha\\\\in[0,1] \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 29,\n      \"text\": \"\\\\begin{aligned} \\\\widehat Y(S)&=\\\\mathcal Q(WS)S^{-1}X,\\\\\\\\ L(S)&=\\\\|\\\\widehat Y(S)-WX\\\\|_F^2. \\\\end{aligned} \",\n      \"width\": 688\n    },\n    {\n      \"client\": 688,\n      \"index\": 30,\n      \"text\": \"H^{-1}=\\\\begin{bmatrix}2&1\\\\\\\\1&2\\\\end{bmatrix}. \",\n      \"width\": 688\n    },\n    {\n      \"client\": 650,\n      \"index\": 31,\n      \"text\": \"\\\\delta=\\\\frac{0.1}{2}\\\\begin{bmatrix}2\\\\\\\\1\\\\end{bmatrix} =\\\\begin{bmatrix}0.1\\\\\\\\0.05\\\\end{bmatrix}. \",\n      \"width\": 650\n    }\n  ],\n  \"headings\": [\n    {\n      \"index\": 0,\n      \"text\": \"1．先把四个方法放进同一张矩阵图 ​\"\n    },\n    {\n      \"index\": 1,\n      \"text\": \"2．LLM.int8：给少数输入特征另开一条乘法路径 ​\"\n    },\n    {\n      \"index\": 2,\n      \"text\": \"3．SmoothQuant：让输入小一点，让对应权重补回来 ​\"\n    },\n    {\n      \"index\": 3,\n      \"text\": \"4．先辨认PTQ、校准和QAT ​\"\n    },\n    {\n      \"index\": 4,\n      \"text\": \"5．GPTQ：一个数舍入以后，其他数能不能帮忙补偿 ​\"\n    },\n    {\n      \"index\": 5,\n      \"text\": \"6．AWQ：放大重要通道，但让量化误差由整体决定 ​\"\n    },\n    {\n      \"index\": 6,\n      \"text\": \"7．把区别落实到目标、数据和执行路径 ​\"\n    },\n    {\n      \"index\": 7,\n      \"text\": \"8．读原始结果时，把分母一起带走 ​\"\n    },\n    {\n      \"index\": 8,\n      \"text\": \"9．沿Lab77继续学，先写出检验问题 ​\"\n    },\n    {\n      \"index\": 9,\n      \"text\": \"10．动手练习 ​\"\n    },\n    {\n      \"index\": 10,\n      \"text\": \"对照原文时先看哪里 ​\"\n    }\n  ]\n}\n",
+      "stderr": "",
+      "stdin_code": "(() => ({\n  copies: [...document.querySelectorAll('.vp-doc button.copy')].map(e=>({title:e.title,cls:e.className})),\n  headings: [...document.querySelectorAll('.vp-doc h2')].map((e,index)=>({index,text:e.textContent})),\n  formulas: [...document.querySelectorAll('.vp-doc .katex-display')].map((e,index)=>({index,text:e.querySelector('annotation')?.textContent,width:e.scrollWidth,client:e.clientWidth}))\n}))()\n",
+      "parsed": {
+        "copies": [
+          {
+            "cls": "copy copied",
+            "title": "复制代码"
+          }
+        ],
+        "formulas": [
+          {
+            "client": 688,
+            "index": 0,
+            "text": "\\begin{aligned} W&\\in\\mathbb R^{o\\times h},\\\\ X&\\in\\mathbb R^{h\\times n},\\\\ Y&=WX\\in\\mathbb R^{o\\times n}. \\end{aligned} ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 1,
+            "text": "Y_{it}=\\sum_{j=1}^{h}W_{ij}X_{jt}. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 2,
+            "text": "(\\widehat W-W)X. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 3,
+            "text": "\\begin{aligned} WX &=W_{:,O}X_{O,:} +W_{:,R}X_{R,:}. \\end{aligned} ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 4,
+            "text": "O=\\left\\{j:\\max_t|X_{jt}|>\\alpha\\right\\}. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 5,
+            "text": "b_i=\\max_{j\\in R}|W_{ij}|, \\qquad a_t=\\max_{j\\in R}|X_{jt}|. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 6,
+            "text": "\\begin{aligned} Q^W_{ij}&=\\operatorname{round}(127W_{ij}/b_i),\\\\ Q^X_{jt}&=\\operatorname{round}(127X_{jt}/a_t). \\end{aligned} ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 7,
+            "text": "\\widehat Y^{R}_{it} =\\frac{b_i a_t}{127^2} \\sum_{j\\in R}Q^W_{ij}Q^X_{jt}. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 8,
+            "text": "\\begin{aligned} \\widehat Y^O&=\\operatorname{FP16MatMul}(W_{:,O},X_{O,:}),\\\\ \\widehat Y&=\\widehat Y^O+\\widehat Y^R. \\end{aligned} ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 9,
+            "text": "(s_jW_{ij})(X_{jt}/s_j)=W_{ij}X_{jt}. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 10,
+            "text": "\\begin{aligned} W'&=WD,\\\\ X'&=D^{-1}X,\\\\ W'X'&=WDD^{-1}X=WX. \\end{aligned} ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 11,
+            "text": "\\begin{aligned} a_j&=\\max_{t\\in\\text{校准样本}}|X_{jt}|,\\\\ b_j&=\\max_i|W_{ij}|. \\end{aligned} ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 12,
+            "text": "s_j=\\frac{a_j^\\alpha}{b_j^{1-\\alpha}}. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 13,
+            "text": "\\begin{aligned} a_j/s_j&=(a_jb_j)^{1-\\alpha},\\\\ s_jb_j&=(a_jb_j)^\\alpha. \\end{aligned} ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 14,
+            "text": "\\begin{aligned} &(W'+E_W)(X'+E_X)-WX\\\\ &=W'E_X+E_WX'+E_WE_X. \\end{aligned} ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 15,
+            "text": "\\min_{\\widehat W} \\|WX-\\widehat WX\\|_F^2. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 16,
+            "text": "\\begin{aligned} L(\\delta)&=\\|\\delta^\\mathsf T X\\|_2^2\\\\ &=\\delta^\\mathsf T XX^\\mathsf T\\delta\\\\ &=\\tfrac12\\delta^\\mathsf T H\\delta,\\\\ H&=2XX^\\mathsf T. \\end{aligned} ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 17,
+            "text": "\\delta_p=q_p-w_p. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 18,
+            "text": "\\mathcal J(\\delta,\\mu) =\\tfrac12\\delta^\\mathsf T H\\delta +\\mu(e_p^\\mathsf T\\delta-b). ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 19,
+            "text": "\\begin{aligned} H\\delta+\\mu e_p&=0,\\\\ \\delta&=-\\mu H^{-1}e_p. \\end{aligned} ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 20,
+            "text": "\\delta =\\frac{q_p-w_p}{[H^{-1}]_{pp}} [H^{-1}]_{:,p}. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 21,
+            "text": "L_{\\min} =\\frac{(q_p-w_p)^2}{2[H^{-1}]_{pp}}. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 22,
+            "text": "K_{\\mathrm{next}} =\\left(K- \\frac{K_{:,p}K_{p,:}}{K_{pp}} \\right)_{-p,-p} ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 23,
+            "text": "H_\\lambda=2XX^\\mathsf T+\\lambda I, \\qquad \\lambda>0. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 24,
+            "text": "U^\\mathsf T U=H_\\lambda^{-1}. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 25,
+            "text": "WX=(WS)(S^{-1}X). ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 26,
+            "text": "\\widehat Y=\\mathcal Q(WS)S^{-1}X. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 27,
+            "text": "a_j=\\frac1n\\sum_{t=1}^{n}|X_{jt}|. ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 28,
+            "text": "s_j=a_j^\\alpha,\\qquad \\alpha\\in[0,1] ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 29,
+            "text": "\\begin{aligned} \\widehat Y(S)&=\\mathcal Q(WS)S^{-1}X,\\\\ L(S)&=\\|\\widehat Y(S)-WX\\|_F^2. \\end{aligned} ",
+            "width": 688
+          },
+          {
+            "client": 688,
+            "index": 30,
+            "text": "H^{-1}=\\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}. ",
+            "width": 688
+          },
+          {
+            "client": 650,
+            "index": 31,
+            "text": "\\delta=\\frac{0.1}{2}\\begin{bmatrix}2\\\\1\\end{bmatrix} =\\begin{bmatrix}0.1\\\\0.05\\end{bmatrix}. ",
+            "width": 650
+          }
+        ],
+        "headings": [
+          {
+            "index": 0,
+            "text": "1．先把四个方法放进同一张矩阵图 ​"
+          },
+          {
+            "index": 1,
+            "text": "2．LLM.int8：给少数输入特征另开一条乘法路径 ​"
+          },
+          {
+            "index": 2,
+            "text": "3．SmoothQuant：让输入小一点，让对应权重补回来 ​"
+          },
+          {
+            "index": 3,
+            "text": "4．先辨认PTQ、校准和QAT ​"
+          },
+          {
+            "index": 4,
+            "text": "5．GPTQ：一个数舍入以后，其他数能不能帮忙补偿 ​"
+          },
+          {
+            "index": 5,
+            "text": "6．AWQ：放大重要通道，但让量化误差由整体决定 ​"
+          },
+          {
+            "index": 6,
+            "text": "7．把区别落实到目标、数据和执行路径 ​"
+          },
+          {
+            "index": 7,
+            "text": "8．读原始结果时，把分母一起带走 ​"
+          },
+          {
+            "index": 8,
+            "text": "9．沿Lab77继续学，先写出检验问题 ​"
+          },
+          {
+            "index": 9,
+            "text": "10．动手练习 ​"
+          },
+          {
+            "index": 10,
+            "text": "对照原文时先看哪里 ​"
+          }
+        ]
+      }
+    },
+    {
+      "label": "mobile-table-focus",
+      "utc": "2026-09-20T19:45:37.866665+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"before\": 0,\n  \"content\": 401,\n  \"focused\": true,\n  \"width\": 342\n}\n",
+      "stderr": "",
+      "stdin_code": "(() => {\n  const table=document.querySelector('.vp-doc table');\n  table.scrollIntoView({block:'center'});\n  table.focus();\n  return {before:table.scrollLeft,width:table.clientWidth,content:table.scrollWidth,focused:document.activeElement===table};\n})()\n",
+      "parsed": {
+        "before": 0,
+        "content": 401,
+        "focused": true,
+        "width": 342
+      }
+    },
+    {
+      "label": "mobile-table-scrolled",
+      "utc": "2026-09-20T19:45:42.519141+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"after\": 59,\n  \"pageWidth\": 390\n}\n",
+      "stderr": "",
+      "stdin_code": "(() => ({after:document.querySelector('.vp-doc table').scrollLeft,pageWidth:document.documentElement.scrollWidth}))()\n",
+      "parsed": {
+        "after": 59,
+        "pageWidth": 390
+      }
+    },
+    {
+      "label": "navigation-open-1306",
+      "utc": "2026-09-20T19:46:04.875569+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "open",
+        "http://127.0.0.1:4284/llm-from-zero/zh-cn/course/13-inference-deployment/affine-quantization.html"
+      ],
+      "exit_code": 0,
+      "stdout": "✓ 把一个数存成4位，究竟怎样还原 | 零基础入门大模型\n  http://127.0.0.1:4284/llm-from-zero/zh-cn/course/13-inference-deployment/affine-quantization.html\n",
+      "stderr": ""
+    },
+    {
+      "label": "navigation-pager",
+      "utc": "2026-09-20T19:46:06.266920+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "snapshot",
+        "-i",
+        "-s",
+        ".VPDocFooter"
+      ],
+      "exit_code": 0,
+      "stdout": "- navigation \"相关讲解与实验\" [ref=e304]\n  - heading \"相关讲解与实验\" [level=2, ref=e385]\n  - link \"哪些数值得多留一点精度\" [ref=e572]\n  - link \"把数存得更短，更新为什么还能积起来\" [ref=e573]\n  - link \"留下K/V以后，哪些计算可以省下来\" [ref=e574]\n  - link \"算得少，为什么不一定更快\" [ref=e575]\n- link \"在 GitHub 上改进这一页\" [ref=e305]\n- navigation \"Pager\" [ref=e306]\n  - link \"上一节 一个人还没答完，下一位能进来吗\" [ref=e386]\n  - link \"下一节 哪些数值得多留一点精度\" [ref=e387]\n- link \"在 GitHub 上改进这一页\" [ref=e305]\n- link \"上一节 一个人还没答完，下一位能进来吗\" [ref=e386]\n- link \"下一节 哪些数值得多留一点精度\" [ref=e387]\n",
+      "stderr": ""
+    },
+    {
+      "label": "navigation-click-pager",
+      "utc": "2026-09-20T19:46:16.154133+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "click",
+        "@e387"
+      ],
+      "exit_code": 0,
+      "stdout": "✓ Done\n",
+      "stderr": ""
+    },
+    {
+      "label": "navigation-arrival",
+      "utc": "2026-09-20T19:46:17.533223+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "snapshot",
+        "-i",
+        "-s",
+        ".vp-doc h1"
+      ],
+      "exit_code": 0,
+      "stdout": "- heading \"哪些数值得多留一点精度 定位到“哪些数值得多留一点精度”\" [level=1, ref=e604]\n  - link \"定位到“哪些数值得多留一点精度”\" [ref=e680]\n",
+      "stderr": ""
+    },
+    {
+      "label": "search-open-button",
+      "utc": "2026-09-20T19:46:20.238009+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "find",
+        "role",
+        "button",
+        "click",
+        "--name",
+        "搜索教程"
+      ],
+      "exit_code": 0,
+      "stdout": "✓ Done\n",
+      "stderr": ""
+    },
+    {
+      "label": "search-box",
+      "utc": "2026-09-20T19:46:21.701139+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "snapshot",
+        "-i",
+        "-s",
+        ".VPLocalSearchBox"
+      ],
+      "exit_code": 0,
+      "stdout": "- button \"搜索\" [expanded=true, ref=e803]\n  - searchbox \"搜索\" [ref=e804]\n  - button \"显示详细内容\" [ref=e805]\n  - button \"清空\" [disabled, ref=e806]\n- button \"显示详细内容\" [ref=e805]\n- button \"清空\" [disabled, ref=e806]\n",
+      "stderr": ""
+    },
+    {
+      "label": "search-fill",
+      "utc": "2026-09-20T19:46:31.570921+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "fill",
+        "@e804",
+        "哪些数值得多留一点精度"
+      ],
+      "exit_code": 0,
+      "stdout": "✓ Done\n",
+      "stderr": ""
+    },
+    {
+      "label": "search-ready",
+      "utc": "2026-09-20T19:46:36.895599+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "wait",
+        ".VPLocalSearchBox a"
+      ],
+      "exit_code": 0,
+      "stdout": "✓ Done\n",
+      "stderr": ""
+    },
+    {
+      "label": "search-results",
+      "utc": "2026-09-20T19:46:38.389559+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "snapshot",
+        "-i",
+        "-s",
+        ".VPLocalSearchBox"
+      ],
+      "exit_code": 0,
+      "stdout": "- button \"搜索\" [expanded=true, ref=e803]\n  - searchbox \"搜索\" [ref=e804]: 哪些数值得多留一点精度\n  - button \"显示详细内容\" [ref=e805]\n  - button \"清空\" [ref=e806]\n  - listbox \"搜索\" [ref=e858]\n    - option \"哪些数值得多留一点精度\" [selected, ref=e859]\n      - link \"哪些数值得多留一点精度\" [ref=e875]\n    - option \"把一个数存成4位，究竟怎样还原 > 原文与实现怎么对照\" [ref=e860]\n      - link \"把一个数存成4位，究竟怎样还原 > 原文与实现怎么对照\" [ref=e876]\n    - option \"哪些数值得多留一点精度 > 3．SmoothQuant：让输入小一点，让对应权重补回来\" [ref=e861]\n      - link \"哪些数值得多留一点精度 > 3．SmoothQuant：让输入小一点，让对应权重补回来\" [ref=e877]\n    - option \"哪些数值得多留一点精度 > 8．读原始结果时，把分母一起带走\" [ref=e862]\n      - link \"哪些数值得多留一点精度 > 8．读原始结果时，把分母一起带走\" [ref=e878]\n    - option \"哪些数值得多留一点精度 > 7．把区别落实到目标、数据和执行路径\" [ref=e863]\n      - link \"哪些数值得多留一点精度 > 7．把区别落实到目标、数据和执行路径\" [ref=e879]\n    - option \"哪些数值得多留一点精度 > 6．AWQ：放大重要通道，但让量化误差由整体决定\" [ref=e864]\n      - link \"哪些数值得多留一点精度 > 6．AWQ：放大重要通道，但让量化误差由整体决定\" [ref=e880]\n    - option \"哪些数值得多留一点精度 > 对照原文时先看哪里\" [ref=e865]\n      - link \"哪些数值得多留一点精度 > 对照原文时先看哪里\" [ref=e881]\n    - option \"哪些数值得多留一点精度 > 5．GPTQ：一个数舍入以后，其他数能不能帮忙补偿\" [ref=e866]\n      - link \"哪些数值得多留一点精度 > 5．GPTQ：一个数舍入以后，其他数能不能帮忙补偿\" [ref=e882]\n    - option \"哪些数值得多留一点精度 > 9．沿Lab77继续学，先写出检验问题 > 在求逆之前先看校准矩阵够不够\" [ref=e867]\n      - link \"哪些数值得多留一点精度 > 9．沿Lab77继续学，先写出检验问题 > 在求逆之前先看校准矩阵够不够\" [ref=e883]\n    - option \"哪些数值得多留一点精度 > 1．先把四个方法放进同一张矩阵图\" [ref=e868]\n      - link \"哪些数值得多留一点精度 > 1．先把四个方法放进同一张矩阵图\" [ref=e884]\n    - option \"哪些数值得多留一点精度 > 10．动手练习 > 练习4：两个128和一个三角矩阵\" [ref=e869]\n      - link \"哪些数值得多留一点精度 > 10．动手练习 > 练习4：两个128和一个三角矩阵\" [ref=e885]\n    - option \"哪些数值得多留一点精度 > 10．动手练习 > 练习6：设计一次不混淆问题的比较\" [ref=e870]\n      - link \"哪些数值得多留一点精度 > 10．动手练习 > 练习6：设计一次不混淆问题的比较\" [ref=e886]\n    - option \"哪些数值得多留一点精度 > 2．LLM.int8：给少数输入特征另开一条乘法路径\" [ref=e871]\n      - link \"哪些数值得多留一点精度 > 2．LLM.int8：给少数输入特征另开一条乘法路径\" [ref=e887]\n    - option \"哪些数值得多留一点精度 > 4．先辨认PTQ、校准和QAT\" [ref=e872]\n      - link \"哪些数值得多留一点精度 > 4．先辨认PTQ、校准和QAT\" [ref=e888]\n    - option \"哪些数值得多留一点精度 > 9．沿Lab77继续学，先写出检验问题\" [ref=e873]\n      - link \"哪些数值得多留一点精度 > 9．沿Lab77继续学，先写出检验问题\" [ref=e889]\n    - option \"哪些数值得多留一点精度 > 10．动手练习\" [ref=e874]\n      - link \"哪些数值得多留一点精度 > 10．动手练习\" [ref=e890]\n- button \"显示详细内容\" [ref=e805]\n- button \"清空\" [ref=e806]\n",
+      "stderr": ""
+    },
+    {
+      "label": "search-click-hit",
+      "utc": "2026-09-20T19:47:03.302222+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "click",
+        "@e875"
+      ],
+      "exit_code": 0,
+      "stdout": "✓ Done\n",
+      "stderr": ""
+    },
+    {
+      "label": "search-arrival",
+      "utc": "2026-09-20T19:47:04.730990+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "snapshot",
+        "-i",
+        "-s",
+        ".vp-doc h1"
+      ],
+      "exit_code": 0,
+      "stdout": "- heading \"哪些数值得多留一点精度 定位到“哪些数值得多留一点精度”\" [level=1, ref=e604]\n  - link \"定位到“哪些数值得多留一点精度”\" [ref=e680]\n",
+      "stderr": ""
+    },
+    {
+      "label": "mobile-gptq-formula",
+      "utc": "2026-09-20T19:47:07.298916+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"content\": 342,\n  \"formulaIndex\": 18,\n  \"text\": \"\\\\mathcal J(\\\\delta,\\\\mu) =\\\\tfrac12\\\\delta^\\\\mathsf T H\\\\delta +\\\\mu(e_p^\\\\mathsf T\\\\delta-b). \",\n  \"width\": 342\n}\n",
+      "stderr": "",
+      "stdin_code": "(() => {\n  const formulas = [...document.querySelectorAll('.vp-doc .katex-display')];\n  formulas[18].scrollIntoView({block:'center'});\n  return {formulaIndex:18,text:formulas[18].querySelector('annotation')?.textContent,\n    content:formulas[18].scrollWidth,width:formulas[18].clientWidth};\n})()\n",
+      "parsed": {
+        "content": 342,
+        "formulaIndex": 18,
+        "text": "\\mathcal J(\\delta,\\mu) =\\tfrac12\\delta^\\mathsf T H\\delta +\\mu(e_p^\\mathsf T\\delta-b). ",
+        "width": 342
+      }
+    },
+    {
+      "label": "mobile-mixed-precision-formula",
+      "utc": "2026-09-20T19:47:38.636511+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"content\": 342,\n  \"formulaIndex\": 8,\n  \"text\": \"\\\\begin{aligned} \\\\widehat Y^O&=\\\\operatorname{FP16MatMul}(W_{:,O},X_{O,:}),\\\\\\\\ \\\\widehat Y&=\\\\widehat Y^O+\\\\widehat Y^R. \\\\end{aligned} \",\n  \"width\": 342\n}\n",
+      "stderr": "",
+      "stdin_code": "(() => {\n  const formulas = [...document.querySelectorAll('.vp-doc .katex-display')];\n  formulas[8].scrollIntoView({block:'center'});\n  return {formulaIndex:8,text:formulas[8].querySelector('annotation')?.textContent,\n    content:formulas[8].scrollWidth,width:formulas[8].clientWidth};\n})()\n",
+      "parsed": {
+        "content": 342,
+        "formulaIndex": 8,
+        "text": "\\begin{aligned} \\widehat Y^O&=\\operatorname{FP16MatMul}(W_{:,O},X_{O,:}),\\\\ \\widehat Y&=\\widehat Y^O+\\widehat Y^R. \\end{aligned} ",
+        "width": 342
+      }
+    },
+    {
+      "label": "mobile-exercise",
+      "utc": "2026-09-20T19:47:41.293819+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"height\": 551.171875,\n  \"index\": 2,\n  \"open\": true,\n  \"pageWidth\": 390,\n  \"text\": \"展开详解固定改动 b=0.1b=0.1b=0.1，逆矩阵对角为2，第一列为 (2,1)T(2,1)^\\\\mathsf T(2,1)T，所以δ=0.12[21]=[0.10.05].\\\\delta=\\\\frac{0.1}{2}\\\\begin{bmatrix}2\\\\\\\\1\\\\end{bmatrix} =\\\\begin{bmatrix}0.1\\\\\\\\0.05\\\\end{bmatrix}. δ=20.1​[21​]=[0.10.05​].对 L=12δTHδL=\\\\tfrac12\\\\delta^\\\\mathsf T H\\\\deltaL=21​δTHδ，最小增加量为 0.12/(2×2)=0.00250.1^2/(2\\\\times2)=0.00250.12/(2×2)=0.0025。只有第一项移动时，没有利用两个输入方向之间的关联来补偿输出。这是一个给定正定二次目标的手算例，不是新的量化运行，也不能说明之后把第二个权重再放到离散网格时仍可保持这一最小值。\",\n  \"viewport\": [\n    390,\n    844\n  ]\n}\n",
+      "stderr": "",
+      "stdin_code": "(() => {\n  const detail=document.querySelectorAll('.vp-doc details')[2];\n  if(!detail.open) detail.querySelector('summary').click();\n  detail.scrollIntoView({block:'center'});\n  return {index:2,open:detail.open,height:detail.getBoundingClientRect().height,\n    text:detail.textContent,viewport:[innerWidth,innerHeight],pageWidth:document.documentElement.scrollWidth};\n})()\n",
+      "parsed": {
+        "height": 551.171875,
+        "index": 2,
+        "open": true,
+        "pageWidth": 390,
+        "text": "展开详解固定改动 b=0.1b=0.1b=0.1，逆矩阵对角为2，第一列为 (2,1)T(2,1)^\\mathsf T(2,1)T，所以δ=0.12[21]=[0.10.05].\\delta=\\frac{0.1}{2}\\begin{bmatrix}2\\\\1\\end{bmatrix} =\\begin{bmatrix}0.1\\\\0.05\\end{bmatrix}. δ=20.1​[21​]=[0.10.05​].对 L=12δTHδL=\\tfrac12\\delta^\\mathsf T H\\deltaL=21​δTHδ，最小增加量为 0.12/(2×2)=0.00250.1^2/(2\\times2)=0.00250.12/(2×2)=0.0025。只有第一项移动时，没有利用两个输入方向之间的关联来补偿输出。这是一个给定正定二次目标的手算例，不是新的量化运行，也不能说明之后把第二个权重再放到离散网格时仍可保持这一最小值。",
+        "viewport": [
+          390,
+          844
+        ]
+      }
+    },
+    {
+      "label": "desktop-exercise",
+      "utc": "2026-09-20T19:47:45.264766+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"height\": 393.984375,\n  \"index\": 2,\n  \"open\": true,\n  \"pageWidth\": 1440,\n  \"text\": \"展开详解固定改动 b=0.1b=0.1b=0.1，逆矩阵对角为2，第一列为 (2,1)T(2,1)^\\\\mathsf T(2,1)T，所以δ=0.12[21]=[0.10.05].\\\\delta=\\\\frac{0.1}{2}\\\\begin{bmatrix}2\\\\\\\\1\\\\end{bmatrix} =\\\\begin{bmatrix}0.1\\\\\\\\0.05\\\\end{bmatrix}. δ=20.1​[21​]=[0.10.05​].对 L=12δTHδL=\\\\tfrac12\\\\delta^\\\\mathsf T H\\\\deltaL=21​δTHδ，最小增加量为 0.12/(2×2)=0.00250.1^2/(2\\\\times2)=0.00250.12/(2×2)=0.0025。只有第一项移动时，没有利用两个输入方向之间的关联来补偿输出。这是一个给定正定二次目标的手算例，不是新的量化运行，也不能说明之后把第二个权重再放到离散网格时仍可保持这一最小值。\",\n  \"viewport\": [\n    1440,\n    1000\n  ]\n}\n",
+      "stderr": "",
+      "stdin_code": "(() => {\n  const detail=document.querySelectorAll('.vp-doc details')[2];\n  if(!detail.open) detail.querySelector('summary').click();\n  detail.scrollIntoView({block:'center'});\n  return {index:2,open:detail.open,height:detail.getBoundingClientRect().height,\n    text:detail.textContent,viewport:[innerWidth,innerHeight],pageWidth:document.documentElement.scrollWidth};\n})()\n",
+      "parsed": {
+        "height": 393.984375,
+        "index": 2,
+        "open": true,
+        "pageWidth": 1440,
+        "text": "展开详解固定改动 b=0.1b=0.1b=0.1，逆矩阵对角为2，第一列为 (2,1)T(2,1)^\\mathsf T(2,1)T，所以δ=0.12[21]=[0.10.05].\\delta=\\frac{0.1}{2}\\begin{bmatrix}2\\\\1\\end{bmatrix} =\\begin{bmatrix}0.1\\\\0.05\\end{bmatrix}. δ=20.1​[21​]=[0.10.05​].对 L=12δTHδL=\\tfrac12\\delta^\\mathsf T H\\deltaL=21​δTHδ，最小增加量为 0.12/(2×2)=0.00250.1^2/(2\\times2)=0.00250.12/(2×2)=0.0025。只有第一项移动时，没有利用两个输入方向之间的关联来补偿输出。这是一个给定正定二次目标的手算例，不是新的量化运行，也不能说明之后把第二个权重再放到离散网格时仍可保持这一最小值。",
+        "viewport": [
+          1440,
+          1000
+        ]
+      }
+    },
+    {
+      "label": "final-errors",
+      "utc": "2026-09-20T19:47:47.728415+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "errors"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "browser-close",
+      "utc": "2026-09-20T19:47:49.347013+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "close"
+      ],
+      "exit_code": 0,
+      "stdout": "✓ Browser closed\n",
+      "stderr": ""
+    },
+    {
+      "label": "final-startup-snapshot",
+      "utc": "2026-09-20T19:50:45.062760+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "snapshot",
+        "-i",
+        "-s",
+        ".vp-doc h1"
+      ],
+      "exit_code": 0,
+      "stdout": "- heading \"哪些数值得多留一点精度 定位到“哪些数值得多留一点精度”\" [level=1, ref=e41]\n  - link \"定位到“哪些数值得多留一点精度”\" [ref=e165]\n",
+      "stderr": ""
+    },
+    {
+      "label": "final-startup-errors",
+      "utc": "2026-09-20T19:50:46.696254+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "errors"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "final-grid-objective-mobile",
+      "utc": "2026-09-20T19:51:22.604055+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"content\": 342,\n  \"displayMath\": 32,\n  \"followingText\": \"这里的 G\\\\mathcal GG 表示量化网格允许的权重矩阵集合，规定每个权重最后可以落在哪些值上。因为可选值是离散的，同时为全部权重找全局最优组合很难。GPTQ继承逐项量化和误差补偿的思路，再把它改造成能处理大模型的算法；它不保证求得上述离散问题的全局最优解。\",\n  \"formula\": \"\\\\min_{\\\\widehat W\\\\in\\\\mathcal G} \\\\|WX-\\\\widehat WX\\\\|_F^2. \",\n  \"height\": 59.140625,\n  \"mathErrors\": [],\n  \"pageWidth\": 390,\n  \"renderedMath\": 156,\n  \"scope\": \"Only changed grid-constrained GPTQ objective and adjacent definition; earlier full UI acceptance retained\",\n  \"targetFound\": true,\n  \"url\": \"http://127.0.0.1:4285/llm-from-zero/zh-cn/course/13-inference-deployment/quantization-methods.html\",\n  \"viewport\": [\n    390,\n    844\n  ],\n  \"width\": 342\n}\n",
+      "stderr": "",
+      "stdin_code": "(() => {\n  const displays=[...document.querySelectorAll('.vp-doc .katex-display')];\n  const target=displays.find(e=>{\n    const text=e.querySelector('annotation')?.textContent || '';\n    return text.includes('\\\\min_') && text.includes('\\\\mathcal G');\n  });\n  if(!target) return {url:location.href,targetFound:false,renderedMath:document.querySelectorAll('.vp-doc .katex').length};\n  target.scrollIntoView({block:'center'});\n  return {url:location.href,viewport:[innerWidth,innerHeight],pageWidth:document.documentElement.scrollWidth,\n    renderedMath:document.querySelectorAll('.vp-doc .katex').length,displayMath:displays.length,\n    targetFound:true,formula:target.querySelector('annotation').textContent,\n    width:target.clientWidth,content:target.scrollWidth,height:target.getBoundingClientRect().height,\n    followingText:target.nextElementSibling?.textContent || target.parentElement.nextElementSibling?.textContent,\n    mathErrors:[...document.querySelectorAll('.katex-error')].map(e=>e.textContent),\n    scope:'Only changed grid-constrained GPTQ objective and adjacent definition; earlier full UI acceptance retained'};\n})()\n",
+      "parsed": {
+        "content": 342,
+        "displayMath": 32,
+        "followingText": "这里的 G\\mathcal GG 表示量化网格允许的权重矩阵集合，规定每个权重最后可以落在哪些值上。因为可选值是离散的，同时为全部权重找全局最优组合很难。GPTQ继承逐项量化和误差补偿的思路，再把它改造成能处理大模型的算法；它不保证求得上述离散问题的全局最优解。",
+        "formula": "\\min_{\\widehat W\\in\\mathcal G} \\|WX-\\widehat WX\\|_F^2. ",
+        "height": 59.140625,
+        "mathErrors": [],
+        "pageWidth": 390,
+        "renderedMath": 156,
+        "scope": "Only changed grid-constrained GPTQ objective and adjacent definition; earlier full UI acceptance retained",
+        "targetFound": true,
+        "url": "http://127.0.0.1:4285/llm-from-zero/zh-cn/course/13-inference-deployment/quantization-methods.html",
+        "viewport": [
+          390,
+          844
+        ],
+        "width": 342
+      }
+    },
+    {
+      "label": "final-grid-objective-desktop",
+      "utc": "2026-09-20T19:51:26.389535+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"content\": 688,\n  \"displayMath\": 32,\n  \"followingText\": \"这里的 G\\\\mathcal GG 表示量化网格允许的权重矩阵集合，规定每个权重最后可以落在哪些值上。因为可选值是离散的，同时为全部权重找全局最优组合很难。GPTQ继承逐项量化和误差补偿的思路，再把它改造成能处理大模型的算法；它不保证求得上述离散问题的全局最优解。\",\n  \"formula\": \"\\\\min_{\\\\widehat W\\\\in\\\\mathcal G} \\\\|WX-\\\\widehat WX\\\\|_F^2. \",\n  \"height\": 59.140625,\n  \"mathErrors\": [],\n  \"pageWidth\": 1440,\n  \"renderedMath\": 156,\n  \"scope\": \"Only changed grid-constrained GPTQ objective and adjacent definition; earlier full UI acceptance retained\",\n  \"targetFound\": true,\n  \"url\": \"http://127.0.0.1:4285/llm-from-zero/zh-cn/course/13-inference-deployment/quantization-methods.html\",\n  \"viewport\": [\n    1440,\n    1000\n  ],\n  \"width\": 688\n}\n",
+      "stderr": "",
+      "stdin_code": "(() => {\n  const displays=[...document.querySelectorAll('.vp-doc .katex-display')];\n  const target=displays.find(e=>{\n    const text=e.querySelector('annotation')?.textContent || '';\n    return text.includes('\\\\min_') && text.includes('\\\\mathcal G');\n  });\n  if(!target) return {url:location.href,targetFound:false,renderedMath:document.querySelectorAll('.vp-doc .katex').length};\n  target.scrollIntoView({block:'center'});\n  return {url:location.href,viewport:[innerWidth,innerHeight],pageWidth:document.documentElement.scrollWidth,\n    renderedMath:document.querySelectorAll('.vp-doc .katex').length,displayMath:displays.length,\n    targetFound:true,formula:target.querySelector('annotation').textContent,\n    width:target.clientWidth,content:target.scrollWidth,height:target.getBoundingClientRect().height,\n    followingText:target.nextElementSibling?.textContent || target.parentElement.nextElementSibling?.textContent,\n    mathErrors:[...document.querySelectorAll('.katex-error')].map(e=>e.textContent),\n    scope:'Only changed grid-constrained GPTQ objective and adjacent definition; earlier full UI acceptance retained'};\n})()\n",
+      "parsed": {
+        "content": 688,
+        "displayMath": 32,
+        "followingText": "这里的 G\\mathcal GG 表示量化网格允许的权重矩阵集合，规定每个权重最后可以落在哪些值上。因为可选值是离散的，同时为全部权重找全局最优组合很难。GPTQ继承逐项量化和误差补偿的思路，再把它改造成能处理大模型的算法；它不保证求得上述离散问题的全局最优解。",
+        "formula": "\\min_{\\widehat W\\in\\mathcal G} \\|WX-\\widehat WX\\|_F^2. ",
+        "height": 59.140625,
+        "mathErrors": [],
+        "pageWidth": 1440,
+        "renderedMath": 156,
+        "scope": "Only changed grid-constrained GPTQ objective and adjacent definition; earlier full UI acceptance retained",
+        "targetFound": true,
+        "url": "http://127.0.0.1:4285/llm-from-zero/zh-cn/course/13-inference-deployment/quantization-methods.html",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "width": 688
+      }
+    },
+    {
+      "label": "final-grid-errors",
+      "utc": "2026-09-20T19:51:28.875809+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "errors"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "final-browser-close",
+      "utc": "2026-09-20T19:51:30.491864+00:00",
+      "command": [
+        "npx.cmd",
+        "--yes",
+        "agent-browser@0.38.1",
+        "--session",
+        "llm0-methods-qa",
+        "close"
+      ],
+      "exit_code": 0,
+      "stdout": "✓ Browser closed\n",
+      "stderr": ""
+    }
+  ],
+  "initial_preview_session": 30061,
+  "initial_source": {
+    "path": "docs/zh-cn/course/13-inference-deployment/quantization-methods.md",
+    "bytes": 40039,
+    "sha256": "98197d228645dd58a9730706b9ca529873989ca8ce904d7f0dcb8e737d6af36f"
+  },
+  "startup_wrapper_observation": {
+    "batch_handle": 37100,
+    "python_process_terminated_after_identity_check": 61664,
+    "observed_direct_command": "npx --yes agent-browser@0.38.1 --session llm0-methods-qa get url",
+    "observed_url": "http://127.0.0.1:4284/llm-from-zero/zh-cn/course/13-inference-deployment/quantization-methods.html",
+    "description": "Page already open; captured-output Python wrapper did not return. Same live handle polled; only own matching wrapper terminated. Same browser continued with snapshot/errors/screenshot. No successful startup-open JSON event was fabricated. Inherited daemon output pipe suspected, not proven."
+  },
+  "clipboard_read": false,
+  "initial_screenshots_actually_viewed": [
+    "research/screenshots/inference-methods-desktop-exercise.png",
+    "research/screenshots/inference-methods-desktop-initial.png",
+    "research/screenshots/inference-methods-desktop-pseudocode.png",
+    "research/screenshots/inference-methods-mobile-exercise.png",
+    "research/screenshots/inference-methods-mobile-gptq.png",
+    "research/screenshots/inference-methods-mobile-initial.png",
+    "research/screenshots/inference-methods-mobile-mixed-precision.png",
+    "research/screenshots/inference-methods-mobile-table.png",
+    "research/screenshots/inference-methods-search.png",
+    "research/screenshots/inference-methods-start.png"
+  ],
+  "final_source": {
+    "path": "docs/zh-cn/course/13-inference-deployment/quantization-methods.md",
+    "bytes": 40117,
+    "sha256": "a474a52afda4991e3450f11ad9796a4d967d458724a91468e74756e8a33dc570"
+  },
+  "final_preview_port": 4285,
+  "final_preview_session": 54229,
+  "final_scope": "Full initial page/UI acceptance on155 formulas; final change limited to grid-constrained objective and G definition, locally checked at390x844 and1440x1000 with156 formulas/32display. Search, pager, copy not repeated.",
+  "all_screenshots_actually_viewed": [
+    "research/screenshots/inference-methods-desktop-exercise.png",
+    "research/screenshots/inference-methods-desktop-initial.png",
+    "research/screenshots/inference-methods-desktop-pseudocode.png",
+    "research/screenshots/inference-methods-final-grid-desktop.png",
+    "research/screenshots/inference-methods-final-grid-mobile.png",
+    "research/screenshots/inference-methods-final-start.png",
+    "research/screenshots/inference-methods-mobile-exercise.png",
+    "research/screenshots/inference-methods-mobile-gptq.png",
+    "research/screenshots/inference-methods-mobile-initial.png",
+    "research/screenshots/inference-methods-mobile-mixed-precision.png",
+    "research/screenshots/inference-methods-mobile-table.png",
+    "research/screenshots/inference-methods-search.png",
+    "research/screenshots/inference-methods-start.png"
+  ]
+}
