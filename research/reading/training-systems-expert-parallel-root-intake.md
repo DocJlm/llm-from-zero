@@ -11,3 +11,8 @@ notes SHA `5fef79cb9b66779a29c666a94fc3d013df5cc5f911b7d4bcea02a6022aeb1048`；d
 唯一fixture：4token/4expert/2owner/top2，8路径，W[out,in]16参数，目标sum(G*Y)无均值分母。原始派发记录与独立字面P、参照全16行/候选8行计算、dX多路SUM及dW带权累加具有明确教学目的；expert3为空而owner1不空。按Y8/L1/dX8/dW16共33值比较，计划2F2B/1autograd/0更新。360B只为已声明的四向向量与一次门权远端发送账，非完整训练通信或实测。
 
 root静态审读未发现阻断，独立设计审查正在进行。后续实现路径拟定 `labs/76-expert-dispatch/`，尚未创建或执行。设计接收不等同源码/数值验收；不预填Y/L/梯度、不新增drop/pad/空owner试验，待独立审查后再安排实现。1214 handoff中Lab74“未执行”只保留该研究作者未执行Lab的范围；根任务实际Lab74已另有唯一运行与独立结果记录，不据旧交接反写执行历史。
+# 独立设计审查接收补记
+
+2026-09-21，root 全文读取 `training-systems-expert-parallel-design-independent-review.md`（16490 B，SHA256 `ab534966fc08d5a248b12edef1b4dbd7c978806fa5f0863c426803a32e21ce7f`）。无阻断问题，原设计字节不变；报告已随 `c71eede` 推送。
+
+接收范围包括 W[out,in]、16参数/33对、独立P、split转置、两层普通置换与最后多对一SUM、门权在每个方向恰按合同一次、320+40 B远端发送。空专家3不覆盖空owner或零EP split。没有运行派发或计算Y/L/梯度。已分配独立正文候选与Lab76静态实现，数值执行仍待源码审查和备份后进行。
