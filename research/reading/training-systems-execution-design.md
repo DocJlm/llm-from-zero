@@ -12,9 +12,9 @@
 
 只导入已有 `labs/28-transformer-block/decoder.py` 的定义，不调用其run/main或修改旧Lab。root本次完整读文件271行，固定SHA256 `446c6f866c3ca20fd4d690a1d5c24c73248e7bb90e9beac49ddb19dc589510b1`。
 
-使用其默认Config：词表7、位置容量8、宽8、两头、每头4维、FFN32、两层、pre-LayerNorm、GELU、带bias投影、输入输出表不绑定、没有dropout；CPU float64，PyTorch2.8.0+cpu/Python3.12，单线程、确定性算法。初始化seed20261201。
+使用其默认Config：词表7、位置容量8、宽8、两头、每头4维、FFN32、两层、pre-LayerNorm、GELU、带bias投影、输入输出表不绑定、没有dropout；CPU float64，PyTorch2.8.0+cpu/Python3.12，单线程、确定性算法。两臂各自在构造前固定默认dtype=torch.float32、初始化seed20261201；原构造器先以默认FP32建层/初始化，再转FP64，不把它说成原生FP64随机初始化。
 
-直接复用它公开写出的两条符号例子：`[0,1,3,4,6]`、`[0,2,3,4,6]`。输入各前四项，目标各后四项，B=2、T=4、8个有效目标，没有PAD/筛选/采样。这是已经用过的教学数据，不命名为新的留出评测。两步都用同一批，累计16个目标呈现，不等于16条新数据。
+直接复用它公开写出的两条符号例子：`[0,1,3,4,6]`、`[0,2,3,4,6]`。输入各前四项，目标各后四项，B=2、T=4、8个有效目标，没有PAD/筛选/采样。这是已经用过的教学数据，不命名为新的留出评测。每臂两步都用同一批，累计16个目标呈现，两臂共32个呈现；仍是同一批8个目标位置，不等于32条新数据。
 
 两次AdamW更新，lr0.001、betas(0.9,0.95)、eps1e-8、weight_decay0、foreach=False、fused=False、amsgrad=False、capturable=False；无裁剪、scheduler、混合精度或累积。正常分支与加观察hook分支各两步，从逐值相同的初始化开始。总预算4次前向、4次backward、4次optimizer.step，没有额外验证生成。只比较观察是否改变计算结果，不挑seed或训练步数。
 
@@ -24,9 +24,9 @@
 
 FP64权重载荷15488字节。全部有grad后另15488字节；两个FP64矩状态合30976字节。因此权重+梯度+两矩的已知数组合61952字节，29份step标量依实际官方初始化dtype单列。该总数不含输入/标签、布尔mask缓冲、激活、Python对象、分配器或运算临时存储，不称进程峰值。
 
-两个因果mask缓冲各8×8个bool，合128字节。它们虽不随persistent state_dict保存，运行中仍存在。输入和目标各2×4个int64，若实际clone分别持有存储，各64字节。位置索引和其展开视图在前向产生，按实际存储别名记录，不先假设每种形状都分配一份新数据。
+两个因果mask缓冲各8×8个bool，合128字节。它们虽不随persistent state_dict保存，运行中仍存在。输入和目标各2×4个int64，实际clone分别持有存储，各64字节。位置索引[T]和位置embedding[T,C]在前向产生；与[B,T,C]的token embedding相加使用广播，没有显式expand位置索引。按实际存储别名记录，不先假设每种形状都分配一份新数据。
 
-主要形状：输入/目标[2,4]、embedding与残差流[2,4,8]、融合QKV投影[2,4,24]、每份Q/K/V视图[2,2,4,4]、每头分数[2,2,4,4]、FFN中间[2,4,32]、logits[2,4,7]。这些逐步形状能解释工作量；它们的字节之和不是总显存峰值。
+主要形状：输入/目标[2,4]、embedding与残差流[2,4,8]、融合QKV投影[2,4,24]、每份Q/K/V视图[2,2,4,4]、每头分数[2,2,4,4]、FFN中间[2,4,32]、logits[2,4,7]。模块边界形状用forward hook观察；Q/K/V视图、scores等functional中间形状从当前源码推导，明确标注，不能声称普通module hook逐一观测了它们。这些逐步形状能解释工作量；它们的字节之和不是总显存峰值。
 
 只给确定能由定义推出的断言；saved tensor槽数、唯一存储容量、具体loss/梯度等由一次固定执行记录，不为贴合预想值而改实现。没有准确率、困惑度泛化或tokens/s目标。
 
@@ -34,12 +34,14 @@ FP64权重载荷15488字节。全部有grad后另15488字节；两个FP64矩状�
 
 1. 在每个阶段边界记录参数/梯度/优化器张量的dtype、shape、numel、storage容量和稳定的本轮对象编号。整数地址只作当前进程同一时刻别名判定，不作跨进程身份或跨时刻复用证明。
 2. forward hooks仅保存标量元信息，不把输出Tensor追加到外部长列表，避免为了观察反而延长激活生命周期。
-3. 在被观察前向的saved_tensors_hooks中，pack只记录元信息，交给autograd保存的对象应按官方允许方式避免引用环；具体返回/释放方案须在实施前独立审读。不要保存额外Tensor引用到报告收集器。不从Python对象id推断独立storage。
-4. 在前向结束、反向尚未开始时按实际同时存在的saved storage去重，分别列“保存槽的逻辑载荷之和”和“所涉及底层存储容量的并集”。后者可能包括权重和输入，不能再机械加权重、也不能把它叫纯激活占用。不能将整轮历史地址直接去重后冒充某一时刻活跃量。
+3. saved_tensors_hooks包住model前向和language_loss构图，退出context后才执行backward。pack返回`t.detach()`，外部仅保存元信息及对此返回对象的weakref；unpack返回autograd持有的packed对象。不把原Tensor放进闭包/报告收集器，不从Python对象id推断独立storage。
+4. 区分本次构图历史中每个保存槽的逻辑载荷，与某一检查点仍能经这些packed弱引用访问到的存储集合。后者只在同一检查点临时解引用、按(device,storage.data_ptr,nbytes)去重并立即释放局部引用；可能包括权重和输入，不能再机械加权重，也不叫全部活跃量或纯激活占用。weakref失效只说明这个包装对象不可达，不能证明所有storage别名已经释放；不跨时刻用旧地址去重。统计函数不返回Tensor或storage对象，最后循环变量也不得泄漏到下一阶段。
 5. 常规backward的默认retain_graph=False可能释放所保存的资源，但logits、loss、模型参数及其他仍有引用的对象不会全部消失。此实验不承诺用hook事件追踪所有内部释放或完整瞬时峰值，不使用__del__时序作数学结果。
-6. 记录第一轮前向时optimizer.state为空，第一轮step后状态出现，清grad以后矩状态仍在；第二轮前向有旧矩状态同时驻留。与无hook分支比较每步loss、梯度及更新后参数和optimizer状态。只保存/读取CPU状态，不触发CUDA上下文。
+6. 记录第一轮前向时optimizer.state为空，第一轮step后状态出现，清grad以后矩状态仍在；第二轮前向有旧矩状态同时驻留。观察state使用`state.get(p)`，不通过defaultdict下标偷偷插入空状态。默认FP32下29份step应按官方初始化单列116字节，不由参数FP64推导step类型。
+7. 两臂初始化及每次更新前使用`zero_grad(set_to_none=True)`；阶段为initialized、forward_and_loss、backward、optimizer_step、zero_grad、drop_outputs。logits/loss在zero_grad检查点仍保留，然后明确del后再记录drop_outputs。对照用的值快照转为普通Python数值，不让额外Tensor副本混入被观察模型对象集合。只对选定对象记账，绝不称整个进程内存。
+8. 与无hook分支比较两步loss、梯度、参数和optimizer状态，只证明这个输入及这两次更新的数值行为没有改变；不能由此证明hook不改变对象生命周期、内存峰值或耗时。本轮没有性能计时，也不触发CUDA上下文。
 
-初稿的“前向结束仍活跃的saved storage”还需技术审查：pack记录是执行历史，若某一保存节点已从最终loss图断开，其历史记录就不能当成当前活跃存储。可以限制到已确认全部通向最终loss的原decoder，也可以只报告“本次前向曾登记的存储”并明确不推导时点活跃量；实现前选定更易核对的定义，不靠运行后补口径。
+以上3—8为执行前静态审读后确定的合同。旧初稿已在Git `b2870d1`保存，没有模型执行后更换口径。官方依据和独立设计审查各自另记；最终采集器实现仍要核对是否符合这些约定。
 
 ## 检查与保存
 
