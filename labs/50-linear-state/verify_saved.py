@@ -43,6 +43,21 @@ def verify(folder):
     assert report["source_ids"]==f["sources"]
     assert report["valid_count"]==sum(map(sum,f["valid"]))==10
     assert report["objective_denominator"]==10*len(f["V"][0][0])==30
+    # These two saved prefixes have one fixed contract, independently of their
+    # numeric state. Check metadata before the more expensive scalar recompute.
+    checkpoints={}
+    for mode in ["linear","kda"]:
+        saved=json.loads((folder/f"{mode}-checkpoint-3.json").read_text(encoding="utf-8"))
+        expected={"schema":1,"mode":mode,"mapping":"positive","epsilon":0.0,
+                  "dtype":"float64","program_sha256":report["program_sha256"],
+                  "fixture_sha256":report["fixture_sha256"]}
+        assert type(saved.get("schema")) is int, "checkpoint schema must be an integer"
+        assert type(saved.get("epsilon")) in (int,float), "checkpoint epsilon must be numeric"
+        assert all(saved.get(k)==v for k,v in expected.items()), "checkpoint identity/config mismatch"
+        assert isinstance(saved.get("state"),dict), "checkpoint state must be an object"
+        if mode=="kda":
+            assert "z" not in saved["state"], "KDA checkpoint must not carry a normalization state"
+        checkpoints[mode]=saved
     fractions=[]
     for t in [0,1,3]:
         ix=[j for j in range(t+1) if f["valid"][0][j]]
@@ -75,8 +90,7 @@ def verify(folder):
     errors["kda"]={"scalar_output_state":e,"all_coordinate_fd":ge}
     # Independently recompute checkpoint prefix using only scalar oracle.
     for mode in ["linear","kda"]:
-        saved=json.loads((folder/f"{mode}-checkpoint-3.json").read_text(encoding="utf-8"))
-        assert saved["program_sha256"]==report["program_sha256"] and saved["fixture_sha256"]==report["fixture_sha256"]
+        saved=checkpoints[mode]
         assert saved["state"]["cursor"]==3
         small=copy.deepcopy(f)
         small["doc"]=[r[:3] for r in f["doc"]];small["valid"]=[r[:3] for r in f["valid"]]
@@ -89,10 +103,11 @@ def verify(folder):
         assert saved["state"]["current_doc"]==[10,20]
         assert saved["state"]["seen_doc_ids"]==[[10],[20]]
         assert saved["state"]["doc_valid_count"]==[2,3]
-    return {"verified":True,"report_sha256":sha(folder/"report.json"),"independent_errors":errors,
+    return {"verified":True,"report_sha256":sha(folder/"report.json"),"verifier_sha256":sha(Path(__file__)),"independent_errors":errors,
             "exact_fraction_three_steps":fractions,
             "finite_difference_coordinates":468,"checkpoint_prefixes":2,
-            "scope":"Independent stdlib outputs, final/prefix states, probe loss, 468-coordinate finite differences; full disk continuation is separately tested by check_examples."}
+            "checkpoint_identity_fields":["schema","mode","mapping","epsilon","dtype","program_sha256","fixture_sha256","KDA has no z"],
+            "scope":"Independent stdlib outputs, final/prefix states, probe loss, 468-coordinate finite differences and fixed checkpoint configuration; full disk continuation is separately tested by check_examples."}
 
 
 if __name__=="__main__":

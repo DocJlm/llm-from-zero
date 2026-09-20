@@ -7127,5 +7127,118 @@
     ],
     "slug": "course/09-modern-architectures/multi-token-prediction",
     "link": "/zh-cn/course/09-modern-architectures/multi-token-prediction"
+  },
+  {
+    "id": "course-linear-attention-state",
+    "title": "不逐条保存历史，怎样继续读：线性注意力与状态更新",
+    "description": "从三个位置的加权平均推导S与z状态，用同键写入反例理解有限状态，再逐步推导Delta纠错、KDA通道遗忘和带文档边界的分块恢复。",
+    "kind": "course",
+    "part": "第九编 · 现代架构与规模规律",
+    "order": 909,
+    "prerequisites": [
+      {
+        "id": "course-causal-attention",
+        "title": "亲手算一次因果Attention",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      },
+      {
+        "id": "course-multi-head-attention",
+        "title": "多个头怎样一起读",
+        "link": "/zh-cn/course/06-transformer/multi-head"
+      },
+      {
+        "id": "course-hybrid-attention",
+        "title": "每层看多远：局部、全局与真正的缓存",
+        "link": "./hybrid-attention"
+      }
+    ],
+    "related": [
+      "model-kimi-linear",
+      "course-sequence-packing",
+      "course-torch-autograd"
+    ],
+    "goals": [
+      "从显式加权平均推导分子矩阵与分母向量状态",
+      "区分改变相似度与对同一相似度作等价计算",
+      "用文档边界、padding和梯度依赖检查递推与分块实现",
+      "由状态上的平方误差推导Delta与KDA，并说清有限状态的资源边界"
+    ],
+    "code": "labs/50-linear-state/linear_state.py",
+    "sources": [
+      {
+        "title": "Transformers are RNNs",
+        "url": "https://arxiv.org/abs/2006.16236v3",
+        "version": "v3；§3、算法1、附录A/C；采用公式和表5另核原页图"
+      },
+      {
+        "title": "Kimi Linear Technical Report",
+        "url": "https://github.com/MoonshotAI/Kimi-Linear/blob/8c1d85eb6b5f8fcefb15758691b0ce50b0827ce3/tech_report.pdf",
+        "version": "8c1d85eb；§2.1、§3、附录B/C；式1与UT及写入区间"
+      },
+      {
+        "title": "FLA naive KDA reference",
+        "url": "https://github.com/fla-org/flash-linear-attention/blob/f0de028bf3a4a6bb7c39f9c9585c4f03a7b72641/fla/ops/kda/naive.py",
+        "version": "f0de028b；两函数全文核查；本章实验为另写的CPU float64实现"
+      }
+    ],
+    "slug": "course/09-modern-architectures/linear-attention-and-state",
+    "link": "/zh-cn/course/09-modern-architectures/linear-attention-and-state"
+  },
+  {
+    "id": "course-selective-state-spaces",
+    "title": "从两个数的记忆讲起：选择性状态空间与 Mamba",
+    "description": "先手算固定递推和卷积，再引入输入相关系数、离散化、Mamba 的状态维度与 SSD 分块，用独立标量计算核对输出、恢复和完整梯度。",
+    "kind": "course",
+    "part": "第九编 · 现代架构与规模规律",
+    "order": 910,
+    "prerequisites": [
+      {
+        "id": "course-linear-attention-state",
+        "title": "线性注意力与状态更新",
+        "link": "./linear-attention-and-state"
+      },
+      {
+        "id": "course-chain-rule-computation-graphs",
+        "title": "链式法则与计算图：把变化率一步步传回来",
+        "link": "../03-math-ml/chain-rule-computation-graphs"
+      }
+    ],
+    "related": [
+      "course-linear-attention-state",
+      "course-hybrid-attention",
+      "course-torch-autograd"
+    ],
+    "goals": [
+      "手算离散状态更新，并推导固定系数时的卷积形式",
+      "说明输入相关系数为何使整体映射非线性，并区分参数与运行状态",
+      "区分精确离散化与实际实现的输入项，核对 Mamba 的通道和状态形状",
+      "从 SSD 的展开式推到分块计算，正确处理初态、文档边界和状态恢复",
+      "分开讨论序列长度复杂度、实际内存和硬件速度"
+    ],
+    "code": "labs/51-selective-state/run.py",
+    "sources": [
+      {
+        "title": "Mamba — Linear-Time Sequence Modeling with Selective State Spaces",
+        "url": "https://arxiv.org/abs/2312.00752v2",
+        "version": "v2；正文、附录与图表全文，重点第2至4节和附录C至E"
+      },
+      {
+        "title": "Transformers are SSMs — Structured State Space Duality",
+        "url": "https://arxiv.org/abs/2405.21060v1",
+        "version": "v1；正文、附录与图表全文，重点第3至9节及Listing 1"
+      },
+      {
+        "title": "Mamba selective scan reference and block",
+        "url": "https://github.com/state-spaces/mamba/blob/8ffd905c91d207f5c0cc84fc2a2fb748655094f0/mamba_ssm/ops/selective_scan_interface.py",
+        "version": "v2.2.2固定提交；scan_fn/ref与inner_ref，融合内核未作完整审计"
+      },
+      {
+        "title": "Mamba-2 minimal SSD",
+        "url": "https://github.com/state-spaces/mamba/blob/8ffd905c91d207f5c0cc84fc2a2fb748655094f0/mamba_ssm/modules/ssd_minimal.py",
+        "version": "v2.2.2固定提交；全文静态阅读，另核Mamba1/2 block与norm接口"
+      }
+    ],
+    "slug": "course/09-modern-architectures/selective-state-spaces",
+    "link": "/zh-cn/course/09-modern-architectures/selective-state-spaces"
   }
 ]

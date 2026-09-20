@@ -41,7 +41,7 @@ python -X utf8 labs/50-linear-state/verify_saved.py your-new-run
 - `linear_state.py`：原创建模实现，三路前向与程序报告、状态身份检查、JSON保存。
 - `oracle.py`：不导入Torch/NumPy/主程序的逐元素算术、目标函数和中心差分。
 - `check_examples.py`：19组行为/数值检查，包含468坐标差分、完整输出Jacobian、真实临时文件恢复与异cwd/拒覆盖。
-- `verify_saved.py`：独立重读保存的fixture/report；用标准库复算输出、最终状态、两个检查点前缀、探针loss及468坐标梯度。
+- `verify_saved.py`：独立重读保存的fixture/report；先核两个检查点的schema、模式、映射、epsilon、dtype、输入/程序SHA和KDA不含z的约定，再用标准库复算输出、最终状态、两个检查点前缀、探针loss及468坐标梯度。
 - `runs/cpu-fixed-v2/`：最终真实CPU输出，含原fixture副本、`report.json`、两份位置3检查点、`checks.json`、`verification.json`（含标准库Fraction精确三步分数）。
 - `runs/cpu-fixed-v1/`：保留的作者早期输出，不由当前验证器默认读取。该版通用状态容器还为KDA带了无用的全零z；v2去掉它，让实际保存的核心状态与6个数的账本一致。所有有效输出/梯度和fixture未改，未覆盖旧报告；v1代码身份因此与当前主程序不匹配，当前加载器会拒绝它。`program-used.py`保存逐字节匹配旧报告SHA的历史主程序，仅作追溯，运行入口仍是实验根目录的当前程序。
 
@@ -73,7 +73,9 @@ KDA的raw q/k分别为fixture Q/K减1.5，做L2归一化；q另乘 `1/sqrt(2)`�
 
 检查点保存cursor、每个成员的current_doc、seen_doc_ids、doc_valid_count、S/z、模式/映射/epsilon/dtype，以及原fixture与程序SHA。来源身份在fixture内，fixture SHA绑定它；不把报告自身SHA放进报告，避免循环依赖。报告另记录独立oracle SHA。
 
-cursor=3表示物理位置0/1/2已处理，下一位置是3；当前文档是10/20，有效计数2/3。加载核配置/输入/源码身份、形状、有限数、前缀元数据。SHA是版本对应检查，不是来自攻击者的文件安全证明，也不能证明有人修改过的状态矩阵一定由合法计算产生；独立验证器另外复算保存状态。
+cursor=3表示物理位置0/1/2已处理，下一位置是3；当前文档是10/20，有效计数2/3。加载核配置/输入/源码身份、形状、有限数、前缀元数据。这里的输入SHA对应实验目录中的固定fixture文件；标准入口从这份fixture构造运行时张量。`checkpoint`不接收此前参与计算的任意Q/K/V，因而不能证明调用者没有改过那些张量，也不重算状态；独立验证器另外复算保存的前缀状态。SHA用于核对版本，不能单独证明状态由相同输入和规则产生。
+
+独立审校后，验证器补齐了检查点配置检查，避免错误的epsilon等元数据仍被报告为通过。`runs/cpu-fixed-v2/`及其历史验证记录保留原字节，数值没有重写；新检查记录在`research/reading/linear-state-repair-validation.json`。报告追踪主程序、oracle与fixture身份，新的验证记录另外保存当前验证器SHA。原验证器和README的逐字节副本在`research/reading/linear-state-repair-before/`，仅供追溯；当前默认入口仍核验v2报告。
 
 连续6位置与真实磁盘3+加载+3计算相同。JSON恢复不保存自动求导图，不支持跨这个磁盘边界反向；内存分块没有detach，另外核完整梯度。这里没有训练优化器/RNG需要恢复，不承诺异步服务、多卡或其他精度的位级一致。
 

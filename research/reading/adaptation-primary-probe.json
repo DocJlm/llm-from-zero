@@ -1,0 +1,260 @@
+{
+  "kind": "original CPU arithmetic, no pretrained weights or training",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "dtype": "torch.float64",
+    "device": "cpu"
+  },
+  "fixture": {
+    "X": [
+      [
+        1.0,
+        -0.5,
+        0.25,
+        2.0
+      ],
+      [
+        -1.0,
+        0.75,
+        0.5,
+        0.25
+      ]
+    ],
+    "W": [
+      [
+        0.1,
+        -0.2,
+        0.3,
+        0.5
+      ],
+      [
+        -0.5,
+        0.25,
+        0.1,
+        -0.3
+      ],
+      [
+        0.7,
+        0.15,
+        -0.1,
+        0.2
+      ]
+    ],
+    "A": [
+      [
+        0.25,
+        -0.5,
+        0.75,
+        0.125
+      ],
+      [
+        -0.25,
+        0.5,
+        0.125,
+        -0.75
+      ]
+    ],
+    "B": [
+      [
+        0.5,
+        -0.25
+      ],
+      [
+        0.125,
+        0.75
+      ],
+      [
+        -0.5,
+        0.25
+      ]
+    ],
+    "G": [
+      [
+        0.5,
+        -0.25,
+        0.125
+      ],
+      [
+        -0.125,
+        0.5,
+        0.75
+      ]
+    ],
+    "scale": 1.5,
+    "loss": "sum of y*G; no implicit mean"
+  },
+  "gradients": {
+    "analytic_max_error": 1.1102230246251565e-16,
+    "central_difference_max_error": 2.661408871063031e-10,
+    "checked_elements": 22,
+    "initial_B_zero_A_gradient": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "initial_B_zero_B_gradient": [
+      [
+        0.744140625,
+        -1.5703125
+      ],
+      [
+        -0.515625,
+        1.11328125
+      ],
+      [
+        -0.0703125,
+        0.193359375
+      ]
+    ],
+    "both_zero_stuck": true
+  },
+  "merge": {
+    "no_dropout_max_error": 1.6653345369377348e-16,
+    "fixed_dropout_counterexample": 1.7109375000000002,
+    "quantize_then_add_vs_add_then_requantize": 0.10447174916043878
+  },
+  "nf4": {
+    "source": "QLoRA v1 appendix E p24; original nearest-code implementation",
+    "codes": [
+      -1.0,
+      -0.6961928009986877,
+      -0.5250730514526367,
+      -0.39491748809814453,
+      -0.28444138169288635,
+      -0.18477343022823334,
+      -0.09105003625154495,
+      0.0,
+      0.07958029955625534,
+      0.16093020141124725,
+      0.24611230194568634,
+      0.33791524171829224,
+      0.44070982933044434,
+      0.5626170039176941,
+      0.7229568362236023,
+      1.0
+    ],
+    "zero": {
+      "codes": [
+        7,
+        7,
+        7
+      ],
+      "scales": [
+        0.0
+      ],
+      "decoded": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "packed_hex": "7777"
+    },
+    "odd": {
+      "codes": [
+        0,
+        7,
+        15
+      ],
+      "scales": [
+        1.0
+      ],
+      "decoded": [
+        -1.0,
+        0.0,
+        1.0
+      ],
+      "packed_hex": "07f7"
+    },
+    "weight": {
+      "codes": [
+        9,
+        4,
+        12,
+        14,
+        1,
+        11,
+        9,
+        3,
+        15,
+        10,
+        5,
+        10
+      ],
+      "scales": [
+        0.7
+      ],
+      "decoded": [
+        0.11265114098787307,
+        -0.19910896718502044,
+        0.308496880531311,
+        0.5060697853565216,
+        -0.4873349606990814,
+        0.23654066920280456,
+        0.11265114098787307,
+        -0.2764422416687011,
+        0.7,
+        0.17227861136198042,
+        -0.12934140115976334,
+        0.17227861136198042
+      ],
+      "packed_hex": "94ce1b93fa5a"
+    },
+    "mse": 0.0002876825389132953
+  },
+  "memory": {
+    "asymptotic_dq_bits": 4.126953125,
+    "saved_bits_per_parameter": 0.373046875,
+    "tables": [
+      {
+        "n": 3,
+        "raw_fp32_scale_bytes": 6,
+        "dq_bytes": 11,
+        "excluded": "codebooks, tensor metadata, unquantized layers, adapters, activations, optimizer"
+      },
+      {
+        "n": 64,
+        "raw_fp32_scale_bytes": 36,
+        "dq_bytes": 41,
+        "excluded": "codebooks, tensor metadata, unquantized layers, adapters, activations, optimizer"
+      },
+      {
+        "n": 65,
+        "raw_fp32_scale_bytes": 41,
+        "dq_bytes": 43,
+        "excluded": "codebooks, tensor metadata, unquantized layers, adapters, activations, optimizer"
+      },
+      {
+        "n": 16384,
+        "raw_fp32_scale_bytes": 9216,
+        "dq_bytes": 8456,
+        "excluded": "codebooks, tensor metadata, unquantized layers, adapters, activations, optimizer"
+      },
+      {
+        "n": 7000000000,
+        "raw_fp32_scale_bytes": 3937500000,
+        "dq_bytes": 3611083992,
+        "excluded": "codebooks, tensor metadata, unquantized layers, adapters, activations, optimizer"
+      },
+      {
+        "n": 65000000000,
+        "raw_fp32_scale_bytes": 36562500000,
+        "dq_bytes": 33531494148,
+        "excluded": "codebooks, tensor metadata, unquantized layers, adapters, activations, optimizer"
+      }
+    ],
+    "gpt3_qv_r4_params": 18874368,
+    "gpt3_adapter_bf16_MiB": 36.0,
+    "llama7b_all7_rank64_params": 159907840
+  },
+  "source_sha256": "b8ab966fa09985112d84447960fde86e6728de5ffd24261efa5e5c350f4e03f5"
+}
