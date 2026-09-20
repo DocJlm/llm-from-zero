@@ -1,0 +1,870 @@
+{
+  "schema": "lab54-proposed-data-v1",
+  "status": "design_only_not_trained",
+  "provenance": "Original text authored for this design before SFT; not copied from Lab30 corpus or upstream tutorials.",
+  "split_unit": "manual knowledge group; both paraphrases/turn forms remain in the same split",
+  "groups": [
+    {
+      "id": "integer_type",
+      "split": "train",
+      "knowledge": "整数与小数部分"
+    },
+    {
+      "id": "string_text",
+      "split": "train",
+      "knowledge": "字符串表示文字"
+    },
+    {
+      "id": "boolean_values",
+      "split": "train",
+      "knowledge": "布尔真值与否定"
+    },
+    {
+      "id": "dictionary_lookup",
+      "split": "train",
+      "knowledge": "字典按键取值"
+    },
+    {
+      "id": "tuple_immutable",
+      "split": "train",
+      "knowledge": "元组元素绑定不可改"
+    },
+    {
+      "id": "set_duplicates",
+      "split": "train",
+      "knowledge": "集合元素去重"
+    },
+    {
+      "id": "code_comment",
+      "split": "train",
+      "knowledge": "代码注释不参与执行"
+    },
+    {
+      "id": "list_append",
+      "split": "train",
+      "knowledge": "列表追加的位置"
+    },
+    {
+      "id": "container_length",
+      "split": "train",
+      "knowledge": "容器长度计数"
+    },
+    {
+      "id": "range_right",
+      "split": "train",
+      "knowledge": "范围序列不含结束值"
+    },
+    {
+      "id": "integer_remainder",
+      "split": "train",
+      "knowledge": "整数余数"
+    },
+    {
+      "id": "positive_floor_division",
+      "split": "train",
+      "knowledge": "正整数整除结果"
+    },
+    {
+      "id": "assignment",
+      "split": "validation",
+      "knowledge": "赋值将值绑定到变量名"
+    },
+    {
+      "id": "block_indentation",
+      "split": "validation",
+      "knowledge": "代码块以缩进分层"
+    },
+    {
+      "id": "zero_divisor",
+      "split": "validation",
+      "knowledge": "除数不能为零"
+    },
+    {
+      "id": "logical_and",
+      "split": "validation",
+      "knowledge": "布尔与要求两边都真"
+    },
+    {
+      "id": "byte_bits",
+      "split": "test",
+      "knowledge": "一字节八位"
+    },
+    {
+      "id": "matrix_transpose",
+      "split": "test",
+      "knowledge": "矩阵转置交换行列"
+    },
+    {
+      "id": "decimal_carry",
+      "split": "test",
+      "knowledge": "十进制满十进一"
+    },
+    {
+      "id": "absolute_value",
+      "split": "test",
+      "knowledge": "绝对值为到零的距离"
+    }
+  ],
+  "examples": [
+    {
+      "id": "integer_type-single",
+      "split": "train",
+      "knowledge_group": "integer_type",
+      "messages": [
+        {
+          "role": "user",
+          "content": "整数有小数部分吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "没有。"
+        }
+      ]
+    },
+    {
+      "id": "integer_type-two_turn",
+      "split": "train",
+      "knowledge_group": "integer_type",
+      "messages": [
+        {
+          "role": "user",
+          "content": "整数是什么？"
+        },
+        {
+          "role": "assistant",
+          "content": "没有小数部分的数。"
+        },
+        {
+          "role": "user",
+          "content": "零也是吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "是。"
+        }
+      ]
+    },
+    {
+      "id": "string_text-single",
+      "split": "train",
+      "knowledge_group": "string_text",
+      "messages": [
+        {
+          "role": "user",
+          "content": "字符串表示什么？"
+        },
+        {
+          "role": "assistant",
+          "content": "文字。"
+        }
+      ]
+    },
+    {
+      "id": "string_text-two_turn",
+      "split": "train",
+      "knowledge_group": "string_text",
+      "messages": [
+        {
+          "role": "user",
+          "content": "字符串表示？"
+        },
+        {
+          "role": "assistant",
+          "content": "文字。"
+        },
+        {
+          "role": "user",
+          "content": "数字能当文字吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "能。"
+        }
+      ]
+    },
+    {
+      "id": "boolean_values-single",
+      "split": "train",
+      "knowledge_group": "boolean_values",
+      "messages": [
+        {
+          "role": "user",
+          "content": "布尔值有几种？"
+        },
+        {
+          "role": "assistant",
+          "content": "两种，真和假。"
+        }
+      ]
+    },
+    {
+      "id": "boolean_values-two_turn",
+      "split": "train",
+      "knowledge_group": "boolean_values",
+      "messages": [
+        {
+          "role": "user",
+          "content": "布尔值呢？"
+        },
+        {
+          "role": "assistant",
+          "content": "真或假。"
+        },
+        {
+          "role": "user",
+          "content": "真的否定呢？"
+        },
+        {
+          "role": "assistant",
+          "content": "假。"
+        }
+      ]
+    },
+    {
+      "id": "dictionary_lookup-single",
+      "split": "train",
+      "knowledge_group": "dictionary_lookup",
+      "messages": [
+        {
+          "role": "user",
+          "content": "字典按什么取值？"
+        },
+        {
+          "role": "assistant",
+          "content": "按键。"
+        }
+      ]
+    },
+    {
+      "id": "dictionary_lookup-two_turn",
+      "split": "train",
+      "knowledge_group": "dictionary_lookup",
+      "messages": [
+        {
+          "role": "user",
+          "content": "字典怎样取值？"
+        },
+        {
+          "role": "assistant",
+          "content": "按键。"
+        },
+        {
+          "role": "user",
+          "content": "键对应什么？"
+        },
+        {
+          "role": "assistant",
+          "content": "值。"
+        }
+      ]
+    },
+    {
+      "id": "tuple_immutable-single",
+      "split": "train",
+      "knowledge_group": "tuple_immutable",
+      "messages": [
+        {
+          "role": "user",
+          "content": "元组能换元素吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "不能。"
+        }
+      ]
+    },
+    {
+      "id": "tuple_immutable-two_turn",
+      "split": "train",
+      "knowledge_group": "tuple_immutable",
+      "messages": [
+        {
+          "role": "user",
+          "content": "元组元素能换吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "不能。"
+        },
+        {
+          "role": "user",
+          "content": "要换内容呢？"
+        },
+        {
+          "role": "assistant",
+          "content": "建新元组。"
+        }
+      ]
+    },
+    {
+      "id": "set_duplicates-single",
+      "split": "train",
+      "knowledge_group": "set_duplicates",
+      "messages": [
+        {
+          "role": "user",
+          "content": "集合会保留重复值吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "不会。"
+        }
+      ]
+    },
+    {
+      "id": "set_duplicates-two_turn",
+      "split": "train",
+      "knowledge_group": "set_duplicates",
+      "messages": [
+        {
+          "role": "user",
+          "content": "集合保留重复吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "不保留。"
+        },
+        {
+          "role": "user",
+          "content": "同值放两次呢？"
+        },
+        {
+          "role": "assistant",
+          "content": "只留一个。"
+        }
+      ]
+    },
+    {
+      "id": "code_comment-single",
+      "split": "train",
+      "knowledge_group": "code_comment",
+      "messages": [
+        {
+          "role": "user",
+          "content": "代码注释会执行吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "不会。"
+        }
+      ]
+    },
+    {
+      "id": "code_comment-two_turn",
+      "split": "train",
+      "knowledge_group": "code_comment",
+      "messages": [
+        {
+          "role": "user",
+          "content": "注释执行吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "不执行。"
+        },
+        {
+          "role": "user",
+          "content": "给谁看？"
+        },
+        {
+          "role": "assistant",
+          "content": "给读代码的人看。"
+        }
+      ]
+    },
+    {
+      "id": "list_append-single",
+      "split": "train",
+      "knowledge_group": "list_append",
+      "messages": [
+        {
+          "role": "user",
+          "content": "追加把新项放在哪？"
+        },
+        {
+          "role": "assistant",
+          "content": "列表末尾。"
+        }
+      ]
+    },
+    {
+      "id": "list_append-two_turn",
+      "split": "train",
+      "knowledge_group": "list_append",
+      "messages": [
+        {
+          "role": "user",
+          "content": "列表追加到哪？"
+        },
+        {
+          "role": "assistant",
+          "content": "末尾。"
+        },
+        {
+          "role": "user",
+          "content": "长度会怎样？"
+        },
+        {
+          "role": "assistant",
+          "content": "增加一。"
+        }
+      ]
+    },
+    {
+      "id": "container_length-single",
+      "split": "train",
+      "knowledge_group": "container_length",
+      "messages": [
+        {
+          "role": "user",
+          "content": "长度表示列表有几项吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "是。"
+        }
+      ]
+    },
+    {
+      "id": "container_length-two_turn",
+      "split": "train",
+      "knowledge_group": "container_length",
+      "messages": [
+        {
+          "role": "user",
+          "content": "空列表长度？"
+        },
+        {
+          "role": "assistant",
+          "content": "零。"
+        },
+        {
+          "role": "user",
+          "content": "有两项呢？"
+        },
+        {
+          "role": "assistant",
+          "content": "二。"
+        }
+      ]
+    },
+    {
+      "id": "range_right-single",
+      "split": "train",
+      "knowledge_group": "range_right",
+      "messages": [
+        {
+          "role": "user",
+          "content": "范围序列含结束值吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "不含。"
+        }
+      ]
+    },
+    {
+      "id": "range_right-two_turn",
+      "split": "train",
+      "knowledge_group": "range_right",
+      "messages": [
+        {
+          "role": "user",
+          "content": "从零到三不含三？"
+        },
+        {
+          "role": "assistant",
+          "content": "零、一、二。"
+        },
+        {
+          "role": "user",
+          "content": "共有几项？"
+        },
+        {
+          "role": "assistant",
+          "content": "三项。"
+        }
+      ]
+    },
+    {
+      "id": "integer_remainder-single",
+      "split": "train",
+      "knowledge_group": "integer_remainder",
+      "messages": [
+        {
+          "role": "user",
+          "content": "七除以三余几？"
+        },
+        {
+          "role": "assistant",
+          "content": "余一。"
+        }
+      ]
+    },
+    {
+      "id": "integer_remainder-two_turn",
+      "split": "train",
+      "knowledge_group": "integer_remainder",
+      "messages": [
+        {
+          "role": "user",
+          "content": "五除以二余几？"
+        },
+        {
+          "role": "assistant",
+          "content": "一。"
+        },
+        {
+          "role": "user",
+          "content": "六除以二呢？"
+        },
+        {
+          "role": "assistant",
+          "content": "余零。"
+        }
+      ]
+    },
+    {
+      "id": "positive_floor_division-single",
+      "split": "train",
+      "knowledge_group": "positive_floor_division",
+      "messages": [
+        {
+          "role": "user",
+          "content": "七整除三得几？"
+        },
+        {
+          "role": "assistant",
+          "content": "二。"
+        }
+      ]
+    },
+    {
+      "id": "positive_floor_division-two_turn",
+      "split": "train",
+      "knowledge_group": "positive_floor_division",
+      "messages": [
+        {
+          "role": "user",
+          "content": "五整除二？"
+        },
+        {
+          "role": "assistant",
+          "content": "二。"
+        },
+        {
+          "role": "user",
+          "content": "要保留余数吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "整除不保留。"
+        }
+      ]
+    },
+    {
+      "id": "assignment-single",
+      "split": "validation",
+      "knowledge_group": "assignment",
+      "messages": [
+        {
+          "role": "user",
+          "content": "赋值把值交给谁？"
+        },
+        {
+          "role": "assistant",
+          "content": "变量名。"
+        }
+      ]
+    },
+    {
+      "id": "assignment-two_turn",
+      "split": "validation",
+      "knowledge_group": "assignment",
+      "messages": [
+        {
+          "role": "user",
+          "content": "赋值给谁？"
+        },
+        {
+          "role": "assistant",
+          "content": "变量名。"
+        },
+        {
+          "role": "user",
+          "content": "是检查相等吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "不是。"
+        }
+      ]
+    },
+    {
+      "id": "block_indentation-single",
+      "split": "validation",
+      "knowledge_group": "block_indentation",
+      "messages": [
+        {
+          "role": "user",
+          "content": "代码块靠什么分层？"
+        },
+        {
+          "role": "assistant",
+          "content": "缩进。"
+        }
+      ]
+    },
+    {
+      "id": "block_indentation-two_turn",
+      "split": "validation",
+      "knowledge_group": "block_indentation",
+      "messages": [
+        {
+          "role": "user",
+          "content": "代码块如何分层？"
+        },
+        {
+          "role": "assistant",
+          "content": "靠缩进。"
+        },
+        {
+          "role": "user",
+          "content": "同层要怎样？"
+        },
+        {
+          "role": "assistant",
+          "content": "缩进一致。"
+        }
+      ]
+    },
+    {
+      "id": "zero_divisor-single",
+      "split": "validation",
+      "knowledge_group": "zero_divisor",
+      "messages": [
+        {
+          "role": "user",
+          "content": "除数可以是零吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "不可以。"
+        }
+      ]
+    },
+    {
+      "id": "zero_divisor-two_turn",
+      "split": "validation",
+      "knowledge_group": "zero_divisor",
+      "messages": [
+        {
+          "role": "user",
+          "content": "一除以零呢？"
+        },
+        {
+          "role": "assistant",
+          "content": "会报错。"
+        },
+        {
+          "role": "user",
+          "content": "先检查什么？"
+        },
+        {
+          "role": "assistant",
+          "content": "除数是否为零。"
+        }
+      ]
+    },
+    {
+      "id": "logical_and-single",
+      "split": "validation",
+      "knowledge_group": "logical_and",
+      "messages": [
+        {
+          "role": "user",
+          "content": "真和假做逻辑与？"
+        },
+        {
+          "role": "assistant",
+          "content": "假。"
+        }
+      ]
+    },
+    {
+      "id": "logical_and-two_turn",
+      "split": "validation",
+      "knowledge_group": "logical_and",
+      "messages": [
+        {
+          "role": "user",
+          "content": "逻辑与何时真？"
+        },
+        {
+          "role": "assistant",
+          "content": "两边都真。"
+        },
+        {
+          "role": "user",
+          "content": "有一边假呢？"
+        },
+        {
+          "role": "assistant",
+          "content": "结果为假。"
+        }
+      ]
+    },
+    {
+      "id": "byte_bits-single",
+      "split": "test",
+      "knowledge_group": "byte_bits",
+      "messages": [
+        {
+          "role": "user",
+          "content": "一个字节有几位？"
+        },
+        {
+          "role": "assistant",
+          "content": "八位。"
+        }
+      ]
+    },
+    {
+      "id": "byte_bits-two_turn",
+      "split": "test",
+      "knowledge_group": "byte_bits",
+      "messages": [
+        {
+          "role": "user",
+          "content": "一字节几位？"
+        },
+        {
+          "role": "assistant",
+          "content": "八位。"
+        },
+        {
+          "role": "user",
+          "content": "两个字节呢？"
+        },
+        {
+          "role": "assistant",
+          "content": "十六位。"
+        }
+      ]
+    },
+    {
+      "id": "matrix_transpose-single",
+      "split": "test",
+      "knowledge_group": "matrix_transpose",
+      "messages": [
+        {
+          "role": "user",
+          "content": "转置把行变成什么？"
+        },
+        {
+          "role": "assistant",
+          "content": "列。"
+        }
+      ]
+    },
+    {
+      "id": "matrix_transpose-two_turn",
+      "split": "test",
+      "knowledge_group": "matrix_transpose",
+      "messages": [
+        {
+          "role": "user",
+          "content": "矩阵转置呢？"
+        },
+        {
+          "role": "assistant",
+          "content": "行列互换。"
+        },
+        {
+          "role": "user",
+          "content": "列变成什么？"
+        },
+        {
+          "role": "assistant",
+          "content": "行。"
+        }
+      ]
+    },
+    {
+      "id": "decimal_carry-single",
+      "split": "test",
+      "knowledge_group": "decimal_carry",
+      "messages": [
+        {
+          "role": "user",
+          "content": "十进制满几进一？"
+        },
+        {
+          "role": "assistant",
+          "content": "满十。"
+        }
+      ]
+    },
+    {
+      "id": "decimal_carry-two_turn",
+      "split": "test",
+      "knowledge_group": "decimal_carry",
+      "messages": [
+        {
+          "role": "user",
+          "content": "九加一呢？"
+        },
+        {
+          "role": "assistant",
+          "content": "十。"
+        },
+        {
+          "role": "user",
+          "content": "要进位吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "要。"
+        }
+      ]
+    },
+    {
+      "id": "absolute_value-single",
+      "split": "test",
+      "knowledge_group": "absolute_value",
+      "messages": [
+        {
+          "role": "user",
+          "content": "负二的绝对值？"
+        },
+        {
+          "role": "assistant",
+          "content": "二。"
+        }
+      ]
+    },
+    {
+      "id": "absolute_value-two_turn",
+      "split": "test",
+      "knowledge_group": "absolute_value",
+      "messages": [
+        {
+          "role": "user",
+          "content": "绝对值会负吗？"
+        },
+        {
+          "role": "assistant",
+          "content": "不会。"
+        },
+        {
+          "role": "user",
+          "content": "零的绝对值？"
+        },
+        {
+          "role": "assistant",
+          "content": "零。"
+        }
+      ]
+    }
+  ]
+}

@@ -7312,5 +7312,226 @@
     ],
     "slug": "course/09-modern-architectures/diffusion-language-models",
     "link": "/zh-cn/course/09-modern-architectures/diffusion-language-models"
+  },
+  {
+    "id": "course-choosing-adaptation",
+    "title": "想让现成模型做好一件事，先决定改哪里",
+    "description": "用同一份学习笔记比较继续预训练、任务适配、问答监督、提示与检索，推导回答条件概率，并把训练目标、可训练参数和评测成本分开决定。",
+    "kind": "course",
+    "part": "第十编 · 微调与后训练",
+    "order": 1001,
+    "prerequisites": [
+      {
+        "id": "course-first-lm-training",
+        "title": "第一次真正训练语言模型",
+        "link": "/zh-cn/course/07-first-training/from-documents-to-training"
+      },
+      {
+        "id": "course-continued-pretraining",
+        "title": "换一批材料接着训练，怎样知道得到了什么",
+        "link": "/zh-cn/course/08-data-pretraining/continued-pretraining"
+      }
+    ],
+    "related": [
+      "course-next-token-objective",
+      "course-training-controlled-experiments",
+      "course-moving-training-to-gpu",
+      "course-chat-templates-labels",
+      "course-lora-low-rank-updates"
+    ],
+    "goals": [
+      "从具体失败判断该补输入、补材料、补示范，还是先更换基础模型",
+      "区分继续预训练、DAPT、TAPT与回答监督各自使用的数据和目标",
+      "从条件概率推导SFT损失，并数清独立样例、目标呈现与更新次数",
+      "把监督位置与可训练参数分开选择，同时检查新增收益和原有能力"
+    ],
+    "sources": [
+      {
+        "title": "Training language models to follow instructions with human feedback",
+        "url": "https://arxiv.org/abs/2203.02155v1",
+        "version": "v1，图2及第3.1节；SFT、奖励模型与PPO是不同阶段"
+      },
+      {
+        "title": "LIMA — Less Is More for Alignment",
+        "url": "https://arxiv.org/abs/2305.11206v1",
+        "version": "v1，第1—3节；65B已有底座、1000例与作者假设的适用边界"
+      },
+      {
+        "title": "Don't Stop Pretraining — Adapt Language Models to Domains and Tasks",
+        "url": "https://aclanthology.org/2020.acl-main.740/",
+        "version": "ACL 2020正式版，第2—4节；RoBERTa掩码语言建模与分类任务，非现代聊天SFT配方"
+      },
+      {
+        "title": "LoRA — Low-Rank Adaptation of Large Language Models",
+        "url": "https://arxiv.org/abs/2106.09685v2",
+        "version": "v2，第4.1节；本章只引入冻结底座与低秩增量的区别"
+      }
+    ],
+    "slug": "course/10-finetuning/choosing-adaptation",
+    "link": "/zh-cn/course/10-finetuning/choosing-adaptation"
+  },
+  {
+    "id": "course-chat-templates-labels",
+    "title": "一段对话怎样变成训练样本：角色、模板与回答标签",
+    "description": "把两轮对话展开成token表，逐格对齐因果预测、回答标签和padding，再检查真实Qwen模板、截断与对话打包。",
+    "kind": "course",
+    "part": "第十编 · 微调与后训练",
+    "order": 1002,
+    "prerequisites": [
+      {
+        "id": "course-choosing-adaptation",
+        "title": "想让现成模型做好一件事，先决定改哪里",
+        "link": "./choosing-adaptation"
+      },
+      {
+        "id": "course-next-token-objective",
+        "title": "下一个token的训练目标",
+        "link": "/zh-cn/course/05-text-language/next-token-objective"
+      },
+      {
+        "id": "course-decoder-block",
+        "title": "一个完整的微型解码器",
+        "link": "/zh-cn/course/06-transformer/decoder-block"
+      }
+    ],
+    "related": [
+      "model-qwen3",
+      "lab-llama-supervision",
+      "course-sequence-packing"
+    ],
+    "goals": [
+      "从角色消息构造输入序列，说明轮次结束标记与padding的区别",
+      "手算一次shift后的回答目标，区分可见性和loss计分规则",
+      "检查模板版本、生成前缀、截断和打包是否改变了训练问题"
+    ],
+    "sources": [
+      {
+        "title": "Transformers Chat templates",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/docs/source/en/chat_templating.md",
+        "version": "4.57.6固定提交；文档全文及apply_chat_template相关函数"
+      },
+      {
+        "title": "Qwen3-0.6B tokenizer configuration",
+        "url": "https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer_config.json",
+        "version": "c1899de；完整模板和CPU分词检查，没有加载模型权重"
+      },
+      {
+        "title": "LIMA",
+        "url": "https://arxiv.org/abs/2305.11206v1",
+        "version": "第3节；新EOT的设计，未公开完整逐token监督协议"
+      }
+    ],
+    "slug": "course/10-finetuning/chat-templates-and-labels",
+    "link": "/zh-cn/course/10-finetuning/chat-templates-and-labels"
+  },
+  {
+    "id": "course-lora-low-rank-updates",
+    "title": "只改一小部分参数：LoRA 的低秩增量",
+    "description": "从同一个两层网络比较全量更新与低秩增量，手算初始化梯度、冻结底座的反传路径、有效目标分母，再解释缩放、目标模块、Dropout 与合并保存。",
+    "kind": "course",
+    "part": "第十编 · 微调与后训练",
+    "order": 1004,
+    "prerequisites": [
+      {
+        "id": "course-choosing-adaptation",
+        "title": "想让现成模型做好一件事，先决定改哪里",
+        "link": "./choosing-adaptation"
+      },
+      {
+        "id": "course-torch-autograd",
+        "title": "自动求导：让手算的链式法则变成可检查的程序",
+        "link": "/zh-cn/course/04-neural-networks/autograd"
+      },
+      {
+        "id": "course-torch-modules-parameters",
+        "title": "把权重放进模型：Module、Linear 与参数注册",
+        "link": "/zh-cn/course/04-neural-networks/modules-and-parameters"
+      },
+      {
+        "id": "course-loss-input-contracts",
+        "title": "损失函数：分数、标签与平均分母",
+        "link": "/zh-cn/course/04-neural-networks/loss-input-contracts"
+      }
+    ],
+    "related": [
+      "course-qlora-quantized-base",
+      "course-validation-modes-regularization"
+    ],
+    "goals": [
+      "从矩阵形状推导低秩增量的参数量与表达限制",
+      "手算零B初始化，以及冻结的底座如何继续传播输入梯度",
+      "区分训练缩放、有效目标平均、Dropout 与推理合并",
+      "检查目标模块和保存格式，避免重复应用同一个增量"
+    ],
+    "code": "labs/53-low-rank-adaptation/adaptation.py",
+    "sources": [
+      {
+        "title": "LoRA 原始论文",
+        "url": "https://arxiv.org/abs/2106.09685v2",
+        "version": "v2；§4–7，附录参数与秩分析；全文与全部图表已读"
+      },
+      {
+        "title": "Microsoft loralib 实现",
+        "url": "https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib/layers.py",
+        "version": "c4593f0；Linear、Embedding、MergedLinear 的初始化与合并"
+      },
+      {
+        "title": "PEFT 历史 LoRA 实现",
+        "url": "https://github.com/huggingface/peft/blob/0769587a3cd80ad2ae508cc06efbf54ddca821b3/src/peft/tuners/lora.py",
+        "version": "v0.4.0；所选 target、普通 Linear 与 4bit 分支"
+      }
+    ],
+    "slug": "course/10-finetuning/lora-low-rank-updates",
+    "link": "/zh-cn/course/10-finetuning/lora-low-rank-updates"
+  },
+  {
+    "id": "course-qlora-quantized-base",
+    "title": "基座用低精度保存：QLoRA 怎样继续反传",
+    "description": "手算 NF4 码、分组尺度与双量化，沿两层网络检查冻结低精度底座的输入梯度，分清权重存储、计算精度、优化器状态与条件内存账。",
+    "kind": "course",
+    "part": "第十编 · 微调与后训练",
+    "order": 1005,
+    "prerequisites": [
+      {
+        "id": "course-lora-low-rank-updates",
+        "title": "只改一小部分参数：LoRA 的低秩增量",
+        "link": "./lora-low-rank-updates"
+      }
+    ],
+    "related": [
+      "course-torch-autograd",
+      "course-loss-input-contracts"
+    ],
+    "goals": [
+      "用代表值和分组尺度解码 NF4，区分存储位数与计算精度",
+      "手算双量化，并把两级误差的交叉项计入总误差",
+      "核对冻结量化权重仍可传播输入梯度的原因",
+      "按矩阵、尾块、adapter 与优化器状态列条件内存账"
+    ],
+    "code": "labs/53-low-rank-adaptation/quantization.py",
+    "sources": [
+      {
+        "title": "QLoRA 原始论文",
+        "url": "https://arxiv.org/abs/2305.14314v1",
+        "version": "v1；§3、§4、§5 与附录 E；全文和图表已读"
+      },
+      {
+        "title": "QLoRA 官方训练代码",
+        "url": "https://github.com/artidoro/qlora/blob/7f4e95a68dc076bea9b3a413d2b512eca6d004e5/qlora.py",
+        "version": "7f4e95a；实际目标选择、compute dtype、数据与保存条件"
+      },
+      {
+        "title": "bitsandbytes 历史量化实现",
+        "url": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/817bdf632529329bb5ba73260e8bdbe22bb9e9d2/bitsandbytes/functional.py",
+        "version": "0.40.0；动态8bit码本、4bit编码、分组尺度与双量化"
+      },
+      {
+        "title": "bitsandbytes 历史反向实现",
+        "url": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/817bdf632529329bb5ba73260e8bdbe22bb9e9d2/bitsandbytes/autograd/_functions.py",
+        "version": "0.40.0；MatMul4Bit 所选前向与输入梯度实现"
+      }
+    ],
+    "slug": "course/10-finetuning/qlora-quantized-base",
+    "link": "/zh-cn/course/10-finetuning/qlora-quantized-base"
   }
 ]
