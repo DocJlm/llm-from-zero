@@ -651,8 +651,14 @@ def execute(directory):
         save_run()
     if run["status"] != "complete":
         raise RuntimeError(f"fixed run failed; completed work remains in {directory}")
-    write_json(directory / "artifacts.json", {"schema": "ddp72-artifacts-v1",
-               "files": {name: identity(directory / name, name) for name in expected_files(cfg)}})
+    try:
+        write_json(directory / "artifacts.json", {"schema": "ddp72-artifacts-v1",
+                   "files": {name: identity(directory / name, name) for name in expected_files(cfg)}})
+    except BaseException as error:
+        run["status"], run["current"] = "failed", "write_artifacts"
+        run["failure"] = failure(error)
+        save_run()
+        raise
     return {"status": "complete", "output": str(directory), "forward": 10, "backward": 10, "step": 6}
 
 
