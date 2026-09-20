@@ -1,0 +1,46 @@
+{
+  "schema": "distillation-primary-mechanism-design-v1",
+  "status": "fixed_before_implementation_and_run",
+  "randomness": "none; exact enumeration and deterministic arithmetic",
+  "temperature": {
+    "teacher_logits": [2.0, 0.0, -1.0],
+    "student_logits": [0.3, -0.2, 0.1],
+    "temperatures": [1.0, 2.0, 10.0, 100.0],
+    "finite_difference_step": 0.000001,
+    "tolerance": 0.000001,
+    "constant_shift": 7.0
+  },
+  "divergences": {
+    "teacher": [0.7, 0.2, 0.1],
+    "student": [0.2, 0.3, 0.5],
+    "beta": [0.0, 0.1, 0.5, 0.9, 1.0],
+    "endpoint_probe": 0.000001,
+    "vocabulary_teacher": ["A", "B", "C"],
+    "vocabulary_student": ["B", "A", "C"],
+    "permuted_student_semantically_equal_teacher": [0.2, 0.7, 0.1]
+  },
+  "sequence": {
+    "teacher_root": [0.6, 0.4],
+    "teacher_after_A": [0.55, 0.45],
+    "teacher_after_B": [0.05, 0.95],
+    "student_root": [0.5, 0.5],
+    "student_after_A": [0.8, 0.2],
+    "student_after_B": [0.1, 0.9],
+    "length": 2,
+    "tokens": ["A", "B"],
+    "hard_reference": "AA",
+    "beam_widths": [1, 2]
+  },
+  "on_policy": {
+    "student_root_probability_A": 0.25,
+    "teacher_root_probability_A": 0.6,
+    "student_next_probability_A_after_either_prefix": 0.8,
+    "teacher_next_probability_A_after_A": 0.9,
+    "teacher_next_probability_A_after_B": 0.1,
+    "length": 2,
+    "trainable": "one root Bernoulli logit theta=log(0.25/0.75); all conditional probabilities fixed",
+    "targets": "compare full derivative of expected average token forward-KL to frozen-sampling-distribution semigradient, enumerate all four trajectories"
+  },
+  "cost_example": {"batch": 8, "positions": 1024, "vocabulary": 32768, "bytes_per_logit": 2},
+  "scope": "Original standard-library mechanism arithmetic only; no training, no model loading, no paper benchmark replication. This file is fixed before the numerical implementation."
+}

@@ -1,0 +1,448 @@
+{
+  "schema": "distillation-primary-arithmetic-v1",
+  "passed": true,
+  "design_sha256": "d21e73d98a6886c765a9e576dc7c75eed06c3d40ce40282386180b59e2e57741",
+  "script_sha256": "4cb23139767147868e91b8427f8730fdcbb432fed13aa093b1e021718c323171",
+  "checks": [
+    {
+      "name": "temperature_all_12_logit_derivatives",
+      "passed": true,
+      "detail": 1.0241141268352294e-11
+    },
+    {
+      "name": "temperature_compensation_not_exactly_invariant",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "high_temperature_approaches_centered_limit",
+      "passed": true,
+      "detail": [
+        0.1599810838909052,
+        0.002451177535252185
+      ]
+    },
+    {
+      "name": "teacher_logit_shift_softmax_invariant",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "raw_logit_mse_not_shift_invariant",
+      "passed": true,
+      "detail": {
+        "original": 1.38,
+        "shifted_teacher": 54.11333333333332
+      }
+    },
+    {
+      "name": "divergence_all_15_logit_derivatives",
+      "passed": true,
+      "detail": 1.6202139629939438e-10
+    },
+    {
+      "name": "kl_direction_changes_value",
+      "passed": true,
+      "detail": {
+        "forward": 0.6348972650817145,
+        "reverse": 0.6758058949504258
+      }
+    },
+    {
+      "name": "jsd_raw_endpoint_vanishes",
+      "passed": true,
+      "detail": {
+        "near_zero": 6.348964634025276e-07,
+        "near_one": 6.758048913128532e-07
+      }
+    },
+    {
+      "name": "normalized_jsd_limits",
+      "passed": true,
+      "detail": {
+        "near_forward": 0.6348964634025276,
+        "near_reverse": 0.6758048913128533
+      }
+    },
+    {
+      "name": "equal_vocab_size_not_semantic_alignment",
+      "passed": true,
+      "detail": {
+        "unaligned_KL": 0.6263814842476838,
+        "aligned_KL": 0.0
+      }
+    },
+    {
+      "name": "sequence_joint_normalized",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "greedy_is_not_global_mode",
+      "passed": true,
+      "detail": {
+        "1": [
+          [
+            "AA",
+            0.33
+          ]
+        ],
+        "2": [
+          [
+            "BB",
+            0.38
+          ],
+          [
+            "AA",
+            0.33
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sequence_ce_chain_expectation",
+      "passed": true,
+      "detail": {
+        "full": 1.2874214866606966,
+        "chain": 1.2874214866606963
+      }
+    },
+    {
+      "name": "mode_and_fixed_gold_word_targets_differ",
+      "passed": true,
+      "detail": {
+        "full_sequence_CE": 1.2874214866606966,
+        "mode_hard_NLL": 0.7985076962177716,
+        "gold_prefix_word_CE": 1.540123194378106
+      }
+    },
+    {
+      "name": "hard_sequence_nll_is_token_sum",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "both_sequence_KL_chain_rules",
+      "passed": true,
+      "detail": {
+        "forward": 0.122120434084938,
+        "reverse": 0.0995224648714321
+      }
+    },
+    {
+      "name": "on_policy_complete_expectation_derivative",
+      "passed": true,
+      "detail": {
+        "analytic": -0.2789720770839918,
+        "fd": -0.27897207710569916
+      }
+    },
+    {
+      "name": "on_policy_frozen_measure_semigradient",
+      "passed": true,
+      "detail": {
+        "analytic": -0.175,
+        "fd": -0.1750000000466656
+      }
+    },
+    {
+      "name": "score_function_term_matches_trajectory_sum",
+      "passed": true,
+      "detail": -0.10397207708399181
+    },
+    {
+      "name": "semigradient_not_full_gradient",
+      "passed": true,
+      "detail": {
+        "full": -0.2789720770839918,
+        "semi": -0.175
+      }
+    },
+    {
+      "name": "conditional_logit_storage_count",
+      "passed": true,
+      "detail": {
+        "one_logits_bytes": 536870912,
+        "two_logits_GiB": 1.0,
+        "excludes": "weights, activation graph, FP32 probabilities/intermediates, optimizer, allocation overhead"
+      }
+    }
+  ],
+  "check_count": 21,
+  "temperature": [
+    {
+      "T": 1.0,
+      "teacher": [
+        0.8437947344813395,
+        0.11419519938459449,
+        0.04201006613406605
+      ],
+      "student": [
+        0.41232668557957836,
+        0.2500887766217052,
+        0.3375845377987164
+      ],
+      "CE": 0.9514389305875662,
+      "scaled_CE": 0.9514389305875662,
+      "scaled_gradient": [
+        -0.4314680489017611,
+        0.1358935772371107,
+        0.29557447166465034
+      ],
+      "finite_difference": [
+        -0.4314680488931247,
+        0.13589357723712636,
+        0.2955744716646625
+      ],
+      "max_fd_error": 8.636424908559093e-12,
+      "high_temperature_limit": [
+        -0.4777777777777778,
+        0.022222222222222216,
+        0.45555555555555555
+      ],
+      "limit_error": 0.1599810838909052
+    },
+    {
+      "T": 2.0,
+      "teacher": [
+        0.6285317192117624,
+        0.23122389762214907,
+        0.14024438316608848
+      ],
+      "student": [
+        0.37262847115060604,
+        0.2902033451267924,
+        0.33716818372260143
+      ],
+      "CE": 1.0590038243502915,
+      "scaled_CE": 4.236015297401166,
+      "scaled_gradient": [
+        -0.5118064961223128,
+        0.11795889500928669,
+        0.3938476011130259
+      ],
+      "finite_difference": [
+        -0.5118064961120716,
+        0.11795889500929392,
+        0.393847601113032
+      ],
+      "max_fd_error": 1.0241141268352294e-11,
+      "high_temperature_limit": [
+        -0.4777777777777778,
+        0.022222222222222216,
+        0.45555555555555555
+      ],
+      "limit_error": 0.09573667278706448
+    },
+    {
+      "T": 10.0,
+      "teacher": [
+        0.39069383326981566,
+        0.31987305633591967,
+        0.2894331103942646
+      ],
+      "student": [
+        0.34113065940383785,
+        0.32449352082426175,
+        0.33437581977190045
+      ],
+      "CE": 1.0972720247052707,
+      "scaled_CE": 109.72720247052708,
+      "scaled_gradient": [
+        -0.49563173865977805,
+        0.0462046448834208,
+        0.44942709377635837
+      ],
+      "finite_difference": [
+        -0.49563173864986493,
+        0.046204644883421735,
+        0.44942709377635953
+      ],
+      "max_fd_error": 9.913125875726791e-12,
+      "high_temperature_limit": [
+        -0.4777777777777778,
+        0.022222222222222216,
+        0.45555555555555555
+      ],
+      "limit_error": 0.023982422661198582
+    },
+    {
+      "T": 100.0,
+      "teacher": [
+        0.3389090415159813,
+        0.33219819286562885,
+        0.3288927656183899
+      ],
+      "student": [
+        0.33411131399370747,
+        0.3324449268632036,
+        0.333443759143089
+      ],
+      "CE": 1.0985998425946597,
+      "scaled_CE": 10985.998425946596,
+      "scaled_gradient": [
+        -0.4797727522273809,
+        0.0246733997574744,
+        0.4550993524699065
+      ],
+      "finite_difference": [
+        -0.47977275221778093,
+        0.0246733997574742,
+        0.4550993524699025
+      ],
+      "max_fd_error": 9.599987471631266e-12,
+      "high_temperature_limit": [
+        -0.4777777777777778,
+        0.022222222222222216,
+        0.45555555555555555
+      ],
+      "limit_error": 0.002451177535252185
+    }
+  ],
+  "divergences": [
+    {
+      "beta": 0.0,
+      "loss": 0.6348972650817145,
+      "gradient": [
+        -0.49999999999999994,
+        0.09999999999999992,
+        0.4
+      ],
+      "finite_difference": [
+        -0.49999999990335553,
+        0.10000000005838672,
+        0.40000000001150227
+      ],
+      "max_fd_error": 9.66444146932588e-11
+    },
+    {
+      "beta": 0.1,
+      "loss": 0.05589082877753004,
+      "gradient": [
+        -0.041467699984247576,
+        0.007200627830899187,
+        0.03426707215334839
+      ],
+      "finite_difference": [
+        -0.041467700030717314,
+        0.00720062781969788,
+        0.03426707215897773
+      ],
+      "max_fd_error": 4.646973777999719e-11
+    },
+    {
+      "beta": 0.5,
+      "loss": 0.1513581115717953,
+      "gradient": [
+        -0.09588534518942446,
+        0.005159748167405785,
+        0.09072559702201868
+      ],
+      "finite_difference": [
+        -0.09588534519155978,
+        0.005159748142635756,
+        0.09072559704892402
+      ],
+      "max_fd_error": 2.6905339067795353e-11
+    },
+    {
+      "beta": 0.9,
+      "loss": 0.05839872379241121,
+      "gradient": [
+        -0.0337281863632276,
+        -0.004532381336430056,
+        0.03826056769965766
+      ],
+      "finite_difference": [
+        -0.03372818636188102,
+        -0.004532381268906871,
+        0.038260567682829594
+      ],
+      "max_fd_error": 6.752318496006104e-11
+    },
+    {
+      "beta": 1.0,
+      "loss": 0.6758058949504258,
+      "gradient": [
+        -0.38571377268915874,
+        -0.08110223605267848,
+        0.46681600874183726
+      ],
+      "finite_difference": [
+        -0.38571377269924767,
+        -0.08110223609358869,
+        0.46681600890385866
+      ],
+      "max_fd_error": 1.6202139629939438e-10
+    }
+  ],
+  "sequence": {
+    "teacher_joint": {
+      "AA": 0.33,
+      "AB": 0.27,
+      "BA": 0.020000000000000004,
+      "BB": 0.38
+    },
+    "student_joint": {
+      "AA": 0.4,
+      "AB": 0.1,
+      "BA": 0.05,
+      "BB": 0.45
+    },
+    "beam_results": {
+      "1": [
+        [
+          "AA",
+          0.33
+        ]
+      ],
+      "2": [
+        [
+          "BB",
+          0.38
+        ],
+        [
+          "AA",
+          0.33
+        ]
+      ]
+    },
+    "full_CE": 1.2874214866606966,
+    "hard_mode_CE": 0.7985076962177716,
+    "fixed_gold_prefix_CE": 1.540123194378106
+  },
+  "on_policy": {
+    "theta": -1.0986122886681098,
+    "objective": 0.5711522046750377,
+    "d_after_A": 0.0366900140347506,
+    "d_after_B": 1.1457255029306632,
+    "trajectories": [
+      {
+        "trajectory": "AA",
+        "mass": 0.2,
+        "mean_token_forward_KL": 0.15526389633907037
+      },
+      {
+        "trajectory": "AB",
+        "mass": 0.04999999999999999,
+        "mean_token_forward_KL": 0.15526389633907037
+      },
+      {
+        "trajectory": "BA",
+        "mass": 0.6000000000000001,
+        "mean_token_forward_KL": 0.7097816407870267
+      },
+      {
+        "trajectory": "BB",
+        "mass": 0.14999999999999997,
+        "mean_token_forward_KL": 0.7097816407870267
+      }
+    ],
+    "semigradient": -0.175,
+    "score_function": -0.10397207708399181,
+    "full_gradient": -0.2789720770839918,
+    "semigradient_fd": -0.1750000000466656,
+    "full_gradient_fd": -0.27897207710569916
+  },
+  "scope": "Predeclared deterministic mathematical examples; independent Decimal FD for temperature, scalar differences for JSD and on-policy expectation. No real model or paper benchmark replication."
+}

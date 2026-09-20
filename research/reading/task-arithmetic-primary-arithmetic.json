@@ -1,0 +1,228 @@
+{
+  "schema": "task-arithmetic-original-checks-v1",
+  "torch_version": "2.8.0+cpu",
+  "execution": "CPU scalars and original tiny tensors only; no model loading, training, data acquisition or full quality reproduction",
+  "source": {
+    "path": ".references/merging-primary/task-arithmetic-code/repository/src/task_vectors.py",
+    "sha256": "e8cccf4d5abac683bfbfd757bd9486afc839cd7afef82e12bfa5b61d21a0f73d"
+  },
+  "checks": [
+    {
+      "check": "table7_pre_mean",
+      "actual": 64.7875,
+      "expected": 64.7875,
+      "context": "eight target accuracies, percent units",
+      "passed": true
+    },
+    {
+      "check": "table7_negative_mean",
+      "actual": 19.0475,
+      "expected": 19.0475,
+      "context": "eight target accuracies",
+      "passed": true
+    },
+    {
+      "check": "table7_control_mean",
+      "actual": 72.9,
+      "expected": 72.9,
+      "context": "control is ImageNet, not every other task",
+      "passed": true
+    },
+    {
+      "check": "table7_difference_before_rounding",
+      "actual": 45.74,
+      "expected": 45.74,
+      "context": "table1 display64.8-19.0=45.8; do not confuse rounding stages",
+      "passed": true
+    },
+    {
+      "check": "table2_toxic_proportion_ratio",
+      "actual": 6.0,
+      "expected": 6.0,
+      "context": "relative ratio, absolute drop4pp; cited results",
+      "passed": true
+    },
+    {
+      "check": "table12_zero_shot_gain_pp",
+      "actual": 3.4333333333,
+      "expected": 3.4333333333,
+      "context": "three rounded averages; ~3.4pp, not percent relative",
+      "passed": true
+    },
+    {
+      "check": "table12_subgroup_counterexample_pp",
+      "actual": -0.8,
+      "expected": -0.8,
+      "context": "B32 four samples/class Sketch-A declines; average can improve",
+      "passed": true
+    },
+    {
+      "check": "two_task_pairs",
+      "actual": 28,
+      "expected": 28,
+      "context": "figure2",
+      "passed": true
+    },
+    {
+      "check": "all_task_subsets",
+      "actual": 256,
+      "expected": 256,
+      "context": "figure3 includes empty subset; PDF superscript lost in text",
+      "passed": true
+    },
+    {
+      "check": "scale_grid_counts",
+      "actual": [
+        21,
+        121,
+        1331
+      ],
+      "expected": [
+        21,
+        121,
+        1331
+      ],
+      "context": "0..1 inclusive, steps.05/.1/.1; E3 10^3 shorthand not exact count",
+      "passed": true
+    },
+    {
+      "check": "two_tasks_half_equals_endpoint_average",
+      "actual": [
+        -1.0,
+        4.5
+      ],
+      "expected": [
+        -1.0,
+        4.5
+      ],
+      "context": "AppendixA exact algebra, arbitrary two-dimensional values",
+      "passed": true
+    },
+    {
+      "check": "eight_tasks_point3_base_coefficient",
+      "actual": -1.4,
+      "expected": -1.4,
+      "context": "weights sum1 but negative coefficient: affine, not convex",
+      "passed": true
+    },
+    {
+      "check": "permutation_preserves_original_function",
+      "actual": [
+        1.0,
+        -1.0,
+        2.0,
+        0.0
+      ],
+      "expected": [
+        1.0,
+        -1.0,
+        2.0,
+        0.0
+      ],
+      "context": "original authored two-hidden-unit ReLU example, no fit",
+      "passed": true
+    },
+    {
+      "check": "naive_weight_average_changes_function",
+      "actual": [
+        1.0,
+        0.0
+      ],
+      "expected": [
+        1.0,
+        0.0
+      ],
+      "context": "architecture and function equality do not align hidden-unit coordinates",
+      "passed": true
+    },
+    {
+      "check": "orthogonal_euclidean_but_hessian_cross",
+      "actual": [
+        0.0,
+        0.9
+      ],
+      "expected": [
+        0.0,
+        0.9
+      ],
+      "context": "e1 dot e2=0; e1^T [[1,.9],[.9,1]] e2=.9. Next check independently expands quadratic.",
+      "passed": true
+    },
+    {
+      "check": "quadratic_interaction",
+      "actual": 0.9,
+      "expected": 0.9,
+      "context": "positive definite Hessian; near orthogonality alone is no guarantee",
+      "passed": true
+    },
+    {
+      "check": "negate_finetune_vs_gradient_ascent",
+      "actual": [
+        -0.19,
+        -0.21
+      ],
+      "expected": [
+        -0.19,
+        -0.21
+      ],
+      "context": "one-step equality does not imply multi-step equality",
+      "passed": true
+    },
+    {
+      "check": "official_add_neg",
+      "actual": [
+        -1.0,
+        -6.0
+      ],
+      "expected": [
+        -1.0,
+        -6.0
+      ],
+      "context": "fully read official source, original two-number tensors",
+      "passed": true
+    },
+    {
+      "check": "official_sum",
+      "actual": [
+        5.0,
+        4.0
+      ],
+      "expected": [
+        5.0,
+        4.0
+      ],
+      "context": "integer0 __radd__ path",
+      "passed": true
+    },
+    {
+      "check": "readme_subtraction_not_implemented",
+      "actual": "TypeError",
+      "expected": "TypeError",
+      "context": "README C+B-A requires __sub__; present version supports C+B+(-A)",
+      "passed": true
+    },
+    {
+      "check": "official_missing_keys_are_skipped",
+      "actual": [],
+      "expected": [],
+      "context": "warning rather than strict coordinate-identity rejection",
+      "passed": true
+    },
+    {
+      "check": "official_shape_broadcast_not_rejected",
+      "actual": [
+        1,
+        2
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "context": "toy shape mismatch is broadcast by Torch; callers must validate exact shapes",
+      "passed": true
+    }
+  ],
+  "count": 22,
+  "all_passed": true,
+  "captured_upstream_warning": "Warning, key w is not present in both task vectors.\n"
+}

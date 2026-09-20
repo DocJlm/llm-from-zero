@@ -1,0 +1,535 @@
+{
+  "schema": "task-arithmetic-research-freeze-v1",
+  "paper": "2212.04089v3",
+  "code_commit": "826a64c67082fab0f40628233287948f0f8d7fa3",
+  "reading": {
+    "paper_pages": 31,
+    "figures": 20,
+    "tables": 12,
+    "code_files_full_read": 21,
+    "code_lines_full_read": 2548
+  },
+  "checks": {
+    "count": 22,
+    "scope": "original arithmetic and tiny tensor API; no model loading/training or measured quality/resources"
+  },
+  "artifacts": [
+    {
+      "path": "research/manifests/task-arithmetic-primary-code.json",
+      "bytes": 24445,
+      "sha256": "66b97de90cc632151f42c9bb540cd3e6c4c715f86e7335bea4aebd02c1f95af6"
+    },
+    {
+      "path": "research/manifests/task-arithmetic-primary-snapshot-verification.json",
+      "bytes": 348,
+      "sha256": "a1d2cb14d79ab687f2d8296877e088aeff00617910b7d5a62a61a56d0ad70dda"
+    },
+    {
+      "path": "research/reading/task-arithmetic-primary-arithmetic.json",
+      "bytes": 5619,
+      "sha256": "1c76f3e704f20859f82663510c1818e76cbb3d3b9691960dc04e0e94e3276c01"
+    },
+    {
+      "path": "research/reading/task-arithmetic-primary-code-ledger.md",
+      "bytes": 5037,
+      "sha256": "d292d0e0641628f94832f614d76e4b953da56e0986bcfe3d7c6e89047b6404d2"
+    },
+    {
+      "path": "research/reading/task-arithmetic-primary-handoff.md",
+      "bytes": 3824,
+      "sha256": "0df52c619d8f92833fd32f87ddea59c73d7c3c6481cdde68a99f40e3e411a45d"
+    },
+    {
+      "path": "research/reading/task-arithmetic-primary-notes.md",
+      "bytes": 15238,
+      "sha256": "59de337d40b6680b52087a189ead4eb86b74fbec035e169fafe90b4fb1faa3ce"
+    },
+    {
+      "path": "research/reading/task-arithmetic-primary-page-ledger.md",
+      "bytes": 9392,
+      "sha256": "58457fe2c6d766d051a34eba351498226123ec2592a451b408c7ca71003501ed"
+    },
+    {
+      "path": "research/task-arithmetic-primary-arithmetic.py",
+      "bytes": 6808,
+      "sha256": "78c72ff080f8cf9fbf8e94ab2994da1c965944ba4dcd8c6753b862d5441bbb85"
+    },
+    {
+      "path": "research/task-arithmetic-primary-code-acquire.py",
+      "bytes": 2124,
+      "sha256": "b9cc3d846f55642ca75e0a8eaa942a0590d4570b0ebbf98e2a263390245a5f75"
+    },
+    {
+      "path": "research/task-arithmetic-primary-code-index.py",
+      "bytes": 2825,
+      "sha256": "87f2ea5065e759895525bfcab79c224f9a61b344e795440e5341c20950a0e76a"
+    },
+    {
+      "path": "research/task-arithmetic-primary-freeze.py",
+      "bytes": 2996,
+      "sha256": "8c97bcf2da8962add0c5de9a8731ef3696436f787a2c1b65f829a6e99f087f8b"
+    },
+    {
+      "path": "research/task-arithmetic-primary-verify.py",
+      "bytes": 1019,
+      "sha256": "e48c7a9f65da64d71fa1180911562aa2af44ff1b4d33f11725b1bfd2f789ccd8"
+    }
+  ],
+  "sources": [
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/abstract.html",
+      "bytes": 44091,
+      "sha256": "d78a26f801f401e9bc7067924024d9fefecad7832e60d46f37f027ea93f027fd"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/source.pdf",
+      "bytes": 7763394,
+      "sha256": "6d8bb9f18b58f6cafae018139746afc90023be5dc18586b665863db5028c4191"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-001.txt",
+      "bytes": 3819,
+      "sha256": "09d4652536ab902a215560be0bee79fff03b5aed580916eba8c98f87a4bc6874"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-001.png",
+      "bytes": 380315,
+      "sha256": "fb57725aa9b8e49149299db10f245a485afd462aefc7341c16b81272d07381ef"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-002.txt",
+      "bytes": 3551,
+      "sha256": "c519d74a21f6d4d5299a8ab3d1922a35a6d5c0198355c803c8232f002c676125"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-002.png",
+      "bytes": 381770,
+      "sha256": "f748f12a28defda18359decf945899f94b377e96f8b3cd02d9ee0152006b918d"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-003.txt",
+      "bytes": 4241,
+      "sha256": "22a5b67ab9eaae47af9c4f42c99ea7ecf2057d2530b777a7fa005e91649a2dcd"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-003.png",
+      "bytes": 413879,
+      "sha256": "64b978e490d09e655bee6dbbe07290b5f94ae9900a56e7cedc89f7d0c809127d"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-004.txt",
+      "bytes": 4709,
+      "sha256": "7c9850cd773dc7db11ac34f482cc41209cd9d8ff1f1b81a1f19f9f5b08a06ac3"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-004.png",
+      "bytes": 343243,
+      "sha256": "2f841a6abc42c8bf041173ed045574c486ccfad6a0b8766b425b559c2cf1049b"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-005.txt",
+      "bytes": 3646,
+      "sha256": "5fd2ab62420fa3c8ee129ecf7dc140343feb58f4aaea030d3c337fc9fd36121b"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-005.png",
+      "bytes": 371015,
+      "sha256": "69d334f983f0bda3e94110d511eb643d60c00c981f61d23bcd965f43d6b5fe46"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-006.txt",
+      "bytes": 4436,
+      "sha256": "c2a9b0215d074c9c3d3a0b9faa2d56f3d1525a664c98b921a1abcced88ecb30d"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-006.png",
+      "bytes": 365489,
+      "sha256": "b3858c988c940526e73876a25f2fe7e88049147de85a5fc3e1f01f180493f271"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-007.txt",
+      "bytes": 4767,
+      "sha256": "3ca70dd344504024e4b1ebb85827f12a86c97ef986d0a95c4a46b4503df28eff"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-007.png",
+      "bytes": 417926,
+      "sha256": "33f0514a027bb0991ac319a184dad8bc4ce82391cbbee47d5ffc923d6bced90f"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-008.txt",
+      "bytes": 3371,
+      "sha256": "fcadca99a9380b1cd937a1f00d529ea362ef044cafb12e771d0ede91628b5684"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-008.png",
+      "bytes": 350750,
+      "sha256": "ec32a07d6e3c6dfe103af1f70f096fe809d7f2a24df7a67c191a525c8ba865ee"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-009.txt",
+      "bytes": 4214,
+      "sha256": "ee94aa5e595a16b7c54c82027547f93c24c0650ebf0872af19d6bb63bde2e7e2"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-009.png",
+      "bytes": 389542,
+      "sha256": "7eb10c6af51ee60f3d220a2c8523214fb60aa9d79337f54543610476da586b88"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-010.txt",
+      "bytes": 3722,
+      "sha256": "2f298718b245b6d011be094658ca129a811dffc7057db37735d5d0504fb56fc0"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-010.png",
+      "bytes": 405285,
+      "sha256": "a547de9d6d1c2c3919de2b0eeb36adbb4188383de7d8b012451718e499810c79"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-011.txt",
+      "bytes": 3740,
+      "sha256": "960218a42c5ac386b1c752ca243dae00f34f87b9ca433fd87e2b8f3f00f52098"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-011.png",
+      "bytes": 419532,
+      "sha256": "80641ad82b46514324ef9c23053bd73f9c063a8682af02d48cd889575a4ede1a"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-012.txt",
+      "bytes": 3865,
+      "sha256": "653399e063fccc4ab4cefeae39dcc4b21d5426bbba2aec450488596542510817"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-012.png",
+      "bytes": 421526,
+      "sha256": "daeb05d6d057e690d2c25df4053aaa4eda2aaef23cf7e270382e86cd19402fa5"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-013.txt",
+      "bytes": 3924,
+      "sha256": "b26a3365adab409316c75b0faf8b8416937d6affc6506673f73da053e109ba48"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-013.png",
+      "bytes": 433283,
+      "sha256": "273648763c963464bb7b40d40ca3456ef1caaad61c8b337a5cba0f53bab980b2"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-014.txt",
+      "bytes": 3906,
+      "sha256": "4953e73d7458519f05c446375ed6070651912a4a5288a0c9d60de31557f75082"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-014.png",
+      "bytes": 443050,
+      "sha256": "c665cf8f8390377fe54ae17cd44efb02f0a0b5a6a9f054466b3df19095280979"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-015.txt",
+      "bytes": 3887,
+      "sha256": "1088decbb74f58f85bf9208a14a48185573bee7102b73874c8efecfa8c0d7ff1"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-015.png",
+      "bytes": 440416,
+      "sha256": "9a74854e49d68bab121d234c2d003520bb1add9dad8f18405afea36ca090520f"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-016.txt",
+      "bytes": 3868,
+      "sha256": "0fd1b96d6a9514858cb492279ca44bc3527afc88605094f1842db60580788bef"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-016.png",
+      "bytes": 428612,
+      "sha256": "2a1ed9348ead5e9e862180f671d562bdae8fb917736591b77f7162242e514e4c"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-017.txt",
+      "bytes": 3001,
+      "sha256": "80799b895c74f5dcc044fb195c1cb5490aa8594196116a0fec62e540f3285fb6"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-017.png",
+      "bytes": 334461,
+      "sha256": "5336faf456e707a19feb9bebab7aa3b833f2a28d90573d00641dd21d90738d12"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-018.txt",
+      "bytes": 3456,
+      "sha256": "415b037b1d61defad175ac8fd116d460f427b5ba69698559e371a581e3d62274"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-018.png",
+      "bytes": 340267,
+      "sha256": "ef982efa97d224b1476c60a7a61296a7b81d1d410a518d05cd984908efc10bb0"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-019.txt",
+      "bytes": 4059,
+      "sha256": "67bb5eb29bda7e42e4eb81d4c079ac61fee1851f83890ce900d4f6d651de6fb2"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-019.png",
+      "bytes": 362615,
+      "sha256": "4c456acb19676820c2654a6c101fda47fd37c6dbe6fe1a61ca79f07bc57b70d9"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-020.txt",
+      "bytes": 4377,
+      "sha256": "65075c41fc3db41f454343b996fbea1767697c7df812e21931bdc56e5726125a"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-020.png",
+      "bytes": 300973,
+      "sha256": "994b969a765f34892e01e969981539a6fe35d3c8cd623ab007a3e66c3acd683e"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-021.txt",
+      "bytes": 2952,
+      "sha256": "61a6448fc58d995ef6997b3d64055590a0fb6e07a5756504b8703caf271e7d8e"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-021.png",
+      "bytes": 301543,
+      "sha256": "1840e1f39d34dbfd9a1c5cc7dc1e35497cab77f358a90f4f5eafa0f09bf8a94c"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-022.txt",
+      "bytes": 1945,
+      "sha256": "887d841377776633cf18b9a96ca4e7d0d76bbe3f58dba053c2f2a933d168519f"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-022.png",
+      "bytes": 282312,
+      "sha256": "a60ac73eea5d74dedad41e25af277a10093e9dd48b9241f6b76334267b2dd35f"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-023.txt",
+      "bytes": 2822,
+      "sha256": "b390c7c8c7d16ade7938d78b6a193b9354492255878e6799ef167513a367f6b4"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-023.png",
+      "bytes": 306761,
+      "sha256": "3002669edb944202cb7c6c6118c27fc13631586d369882f8f16902e0c1d70f2d"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-024.txt",
+      "bytes": 3447,
+      "sha256": "d9e814cb3f8d16387c90c094fd7b4fbb59431c699212cda094dc1d2e8403443f"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-024.png",
+      "bytes": 278609,
+      "sha256": "61e40d8ade339a8b3d6e8e38e74e55373129b28d53fd5cdf9b7517d892539da6"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-025.txt",
+      "bytes": 3154,
+      "sha256": "e3fa5cab958ed23b2e083add5e783d11b3a718c9682076cc6399af8bbf0f61e7"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-025.png",
+      "bytes": 319085,
+      "sha256": "c3fe919ccace48bf1cf257f3bf67a25ac636c2be7fb07a0df30299e4a9beb12d"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-026.txt",
+      "bytes": 1976,
+      "sha256": "65fd983ef6f7bc73a1b7844f3686fbd02a034e7fa7b3ddb9e510ea252677d3d4"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-026.png",
+      "bytes": 278367,
+      "sha256": "d3645c643789109103ea3fde9f3e5436fcbf48487076c936f59ba986bfa437b9"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-027.txt",
+      "bytes": 2641,
+      "sha256": "6e28da39e3de062e019dae6be621f0f2ebad54eb260cc21c01e5977761c09f33"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-027.png",
+      "bytes": 300825,
+      "sha256": "ac9df60611186a35163a33ddc835fca7c6c784e4e21744fd5cf0025fb4c00702"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-028.txt",
+      "bytes": 3017,
+      "sha256": "f0b1e7f5ef411b3044979525c2a1cbae00dfbd61e00f995a66dc0d0736eef095"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-028.png",
+      "bytes": 331915,
+      "sha256": "005c3ea10821d413a7c786994dc1b02a1ca443316c8560ba3ce964f4f087bee2"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-029.txt",
+      "bytes": 4401,
+      "sha256": "9735331ffa26ae5b85616ff4bc83acf32f1f38a7859162a6174e309768a09a0e"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-029.png",
+      "bytes": 364252,
+      "sha256": "326d5675ab09cf74cc0cd13632f7060d91c7ddb72b0ce520c655567154058583"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-030.txt",
+      "bytes": 2767,
+      "sha256": "d049ae93c2d5416f9ffed18d4827219747ba906d28d8ae98e06a6efd0e88761c"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-030.png",
+      "bytes": 501812,
+      "sha256": "468a4d4a4017bf956b1356fbfc23c065b07e4caf16a00dfc9acdb9a19ebaccda"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-031.txt",
+      "bytes": 3857,
+      "sha256": "f9453908a38ae8e1afbab6cc1ed86d895bae61cb691b05a4b808281cc842500b"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-v3/page-031.png",
+      "bytes": 295292,
+      "sha256": "15ce16e335c5ee9aab78c80e2e90ee2d7c38e56e66db6bd1e25fe886ae19bebe"
+    },
+    {
+      "path": "research/manifests/merging-primary-task-arithmetic-v3.json",
+      "bytes": 14815,
+      "sha256": "b6dd67dfe462e0372ddfaded02a239ca5045e8a91810ecc38a56bc4e5e9425b6"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/.gitignore",
+      "bytes": 1950,
+      "sha256": "c49fe929fcfb8d20b154fe0dc2ac2ec8f8fb0190a20cbea1039f59a51717a778"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/README.md",
+      "bytes": 5963,
+      "sha256": "039474c5c8ce5691a471c66613d67415170d9a3cc8b9c1baa29152764f938453"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/environment.yml",
+      "bytes": 2927,
+      "sha256": "e3ab68f9737e73c8b4a2deeb48f6e799c007b6a137e324bd86954239d0653ca5"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/img/task_vectors.png",
+      "bytes": 73948,
+      "sha256": "129a83bcafe0cb508e1bf01e9e95137fdc7b452e4329345c67ca1c8ef4fc9361"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/args.py",
+      "bytes": 2847,
+      "sha256": "bfaaf08685f0daeebe520cc907a6b802f571a83394b8a95ff99a07764ba9374b"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/cars.py",
+      "bytes": 6107,
+      "sha256": "e1d662390a9031dec687d09468e3372578c6a62a4a26867ff3ac3bd0e38104c8"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/cifar10.py",
+      "bytes": 1911,
+      "sha256": "322222554c222381734bd8f201e2eda6ed11255d87459e8a09fd66799b705311"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/cifar100.py",
+      "bytes": 932,
+      "sha256": "63e05ed709f9f51683be1cd01b8d7448d141d8ef00a0d897b9cae2ffee7efd18"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/common.py",
+      "bytes": 4838,
+      "sha256": "011661cab9807a4146ed5af1864308f19c145476add2dbfb51bb083f49875b71"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/dtd.py",
+      "bytes": 1188,
+      "sha256": "a1fd135630d084a7ee1b14abae5a8a1accdf04ff165f7c62f5aa52a5c9614c1d"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/eurosat.py",
+      "bytes": 2761,
+      "sha256": "93346cf9435a79b555791b0e8fbb13d836d7202907293b5710c91788122ef80a"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/gtsrb.py",
+      "bytes": 8689,
+      "sha256": "9f76289318186a44b0c3dc6d8f086bfb1de97d8611d5e75e94a8f1b8093d0530"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/imagenet.py",
+      "bytes": 18253,
+      "sha256": "bcfc01ed5801203c54718fd30284a7ec1022ae445394748b43ee53bf44fae473"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/mnist.py",
+      "bytes": 1097,
+      "sha256": "83d5d4fb77667418fc719726711b5b05e7a5c76cee8b86aba7ddfe567fc23f63"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/registry.py",
+      "bytes": 3358,
+      "sha256": "19fedf9c18fea5f2af34eb49a1211a13cbf81d2ad7a0e6fc8a63b48dce63013a"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/resisc45.py",
+      "bytes": 9701,
+      "sha256": "fe5f82f7f85f6d24d545c16a16acb02db57fe99a2a1fea71deaf1d3e94bfe549"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/stl10.py",
+      "bytes": 1127,
+      "sha256": "b321ec03a8584a2cb8e3c5ac0499458c3ea08e3b18aac14e829d0b267fee566d"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/sun397.py",
+      "bytes": 1175,
+      "sha256": "e0254c7ac111ca1bc2bc7e5982ea20ebbbca621ff9c43559901d5f8809f64605"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/svhn.py",
+      "bytes": 1262,
+      "sha256": "2c4d94e869fc545306fb20ba94e725f79581145ea2f14455eaa60aaeeb3171cd"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/datasets/templates.py",
+      "bytes": 8168,
+      "sha256": "91c457474a7b3cac50bb84685f6d5de6dfe2769a2ef30720f78b47067263bf3e"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/eval.py",
+      "bytes": 2508,
+      "sha256": "7a07bda10bc020a269eae71a8bc0224e68a74c7019b9c22bc75727a85ddd2e60"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/finetune.py",
+      "bytes": 4930,
+      "sha256": "19f9431521ffc922369db544a2276a1eb787864e1634a1ddcc8020d31672ed8a"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/heads.py",
+      "bytes": 2361,
+      "sha256": "40dc9d0a1bf24475c1f5f429468bf29186b45540e654c2c5029d04ab79ff4f0b"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/modeling.py",
+      "bytes": 5024,
+      "sha256": "08e617a8dc462f358e1bf893cf6db1386504988acf4440a892a7fbb55212eb39"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/task_vectors.py",
+      "bytes": 2775,
+      "sha256": "e8cccf4d5abac683bfbfd757bd9486afc839cd7afef82e12bfa5b61d21a0f73d"
+    },
+    {
+      "path": ".references/merging-primary/task-arithmetic-code/repository/src/utils.py",
+      "bytes": 2833,
+      "sha256": "fa21649d1843cec5e9348cce9277f893d3228bd82862a80d3002b29e7253b566"
+    }
+  ]
+}
