@@ -1,0 +1,8143 @@
+{
+  "schema": "lab76-report-v1",
+  "complete": true,
+  "stage": "complete",
+  "started_at": "2026-09-20T17:42:02.032035+00:00",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\___________\\Desktop\\零基础入门大模型\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "working_directory": "C:\\Users\\___________\\Desktop\\零基础入门大模型"
+  },
+  "meaning": "Single logical-owner fixture; real CPU numerical paths, zero real network, no throughput or quality claim.",
+  "sources": {
+    "labs/76-expert-dispatch/candidate.py": {
+      "bytes": 10220,
+      "sha256": "d5e8bf8df933eda5a135ceb6a6d0ae3367dcd8fd4d1d2e17f4010b03dae12e49"
+    },
+    "labs/76-expert-dispatch/reference.py": {
+      "bytes": 2514,
+      "sha256": "b6a9b0e636f82a8db80b381158ca559fde5a601bf0243cfedf9a0575234e37c9"
+    },
+    "labs/76-expert-dispatch/checks.py": {
+      "bytes": 16053,
+      "sha256": "8f349a05afebe9746da4a492da4f5a48daf296fa724d9931fc5f045f86bd700c"
+    },
+    "labs/76-expert-dispatch/protocol.py": {
+      "bytes": 4869,
+      "sha256": "ecd26aefae30f1b0c46fe3566c777202022cd6addbed1c193020d84088032436"
+    },
+    "labs/76-expert-dispatch/run_lab.py": {
+      "bytes": 7132,
+      "sha256": "46d362a1049678d0e7dd092c6719aeb0d591f35e0982d1bc2631997c59f66496"
+    },
+    "labs/76-expert-dispatch/config.json": {
+      "bytes": 3578,
+      "sha256": "13c3ea5ff15e4c84a02504758a8a54edbd75db4e106ffba89aa850f903678ca1"
+    },
+    "research/reading/training-systems-expert-parallel-design.md": {
+      "bytes": 9851,
+      "sha256": "edae936781b8561cab3a5fe3066f00da9080f609ed2a484a6c24d70f6609ca81"
+    },
+    "research/reading/training-systems-expert-parallel-design.json": {
+      "bytes": 3578,
+      "sha256": "13c3ea5ff15e4c84a02504758a8a54edbd75db4e106ffba89aa850f903678ca1"
+    },
+    "research/reading/training-systems-expert-parallel-notes.md": {
+      "bytes": 11561,
+      "sha256": "5fef79cb9b66779a29c666a94fc3d013df5cc5f911b7d4bcea02a6022aeb1048"
+    }
+  },
+  "config": {
+    "schema": "training-systems-expert-parallel-design-v1",
+    "status": "design_only_not_executed",
+    "source_commit": "0d7e02bd26d3eb347ad8d1bef625002babfa6df7",
+    "fixture_count": 1,
+    "fixed_routes_linear_experts": {
+      "num_tokens": 4,
+      "hidden_in": 2,
+      "hidden_out": 2,
+      "num_experts": 4,
+      "owner_count": 2,
+      "topk": 2,
+      "dtype": "float64",
+      "parameter_orientation": "W[expert][out][in]",
+      "token_owner": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "expert_owner": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "X": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "W": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            -1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            -2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            -2
+          ]
+        ]
+      ],
+      "upstream_G": [
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "expert_ids": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "route_weights": [
+        [
+          0.25,
+          0.75
+        ],
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.75,
+          0.25
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "independent_reference_P": [
+        [
+          0.25,
+          0,
+          0.75,
+          0
+        ],
+        [
+          0,
+          0.5,
+          0.5,
+          0
+        ],
+        [
+          0.75,
+          0.25,
+          0,
+          0
+        ],
+        [
+          0.5,
+          0,
+          0.5,
+          0
+        ]
+      ],
+      "loss": "sum_tj upstream_G[t,j] * Y[t,j]",
+      "gradients_requested": [
+        "X",
+        "W"
+      ],
+      "weights_fixed_no_router_grad": true,
+      "bias": false,
+      "shared_expert": false,
+      "capacity_factor": null,
+      "padding": false,
+      "residual": false
+    },
+    "planned_paths": {
+      "reference": {
+        "forward": 1,
+        "backward": 1,
+        "autograd_calls": 1,
+        "token_expert_row_products": 16,
+        "implementation": "independent_torch_float64_full_experts"
+      },
+      "candidate": {
+        "forward": 1,
+        "backward": 1,
+        "analytic_backward_calls": 1,
+        "token_expert_row_products": 8,
+        "implementation": "original_standard_library_owner_dispatch_combine"
+      }
+    },
+    "planned_totals": {
+      "forward": 2,
+      "backward": 2,
+      "updates": 0,
+      "rng_calls": 0,
+      "router_or_topk_calls": 0,
+      "finite_differences": 0,
+      "special_function_calls": 0,
+      "actual_communication_calls": 0,
+      "benchmark_calls": 0,
+      "scalar_comparisons": 33,
+      "verify_new_forward_backward": 0
+    },
+    "paper_expected_metadata_not_results": {
+      "route_id": "2*token+slot",
+      "route_count": 8,
+      "expert_load": [
+        3,
+        2,
+        3,
+        0
+      ],
+      "owner_load": [
+        5,
+        3
+      ],
+      "source_destination_counts": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "destination_receive_splits": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "source_packed_route_ids": [
+        [
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          4,
+          6,
+          5,
+          7
+        ]
+      ],
+      "destination_received_route_ids": [
+        [
+          0,
+          2,
+          4,
+          6,
+          5
+        ],
+        [
+          1,
+          3,
+          7
+        ]
+      ],
+      "expert_sorted_route_ids": [
+        [
+          0,
+          4,
+          6,
+          2,
+          5
+        ],
+        [
+          1,
+          3,
+          7
+        ]
+      ],
+      "local_routes": 3,
+      "remote_routes": 5,
+      "empty_experts": [
+        3
+      ],
+      "empty_owners_tested": [],
+      "unique_parameter_scalars": 16
+    },
+    "comparison": {
+      "Y_scalars": 8,
+      "loss_scalars": 1,
+      "dX_scalars": 8,
+      "dW_scalars": 16,
+      "atol": 1e-12,
+      "rtol": 1e-12,
+      "require_finite": true,
+      "structure_exact": true
+    },
+    "logical_remote_send_payload_not_network_measurement": {
+      "bytes_per_float64": 8,
+      "forward_hidden_bytes": 80,
+      "forward_fixed_weight_bytes": 40,
+      "forward_return_weighted_output_bytes": 80,
+      "backward_upstream_bytes": 80,
+      "backward_return_input_gradient_bytes": 80,
+      "total_bytes": 360,
+      "excluded": [
+        "local_paths",
+        "receiver_recount",
+        "indices",
+        "split_metadata",
+        "protocol",
+        "buffers",
+        "router_gradients",
+        "expert_dp_sync"
+      ]
+    },
+    "planned_check_groups": [
+      "configuration_and_independent_P",
+      "route_identity_permutations_and_inverse",
+      "loads_splits_and_empty_expert",
+      "forward_Y_and_loss",
+      "backward_dX_and_dW",
+      "work_and_logical_payload_accounting",
+      "saved_source_and_result_identity"
+    ],
+    "execution_status": {
+      "current_model_calls": 0,
+      "current_dispatch_simulation_calls": 0,
+      "current_matrix_calls": 0,
+      "current_torch_imports": 0,
+      "gpu_status": "conditional_future_design_not_in_budget"
+    }
+  },
+  "reference": {
+    "software": {
+      "torch": "2.8.0+cpu",
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "num_threads": 20
+    },
+    "forward": {
+      "complete": true,
+      "X": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          -1.0,
+          3.0
+        ],
+        [
+          2.0,
+          -2.0
+        ],
+        [
+          3.0,
+          1.0
+        ]
+      ],
+      "W": [
+        [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            -1.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            2.0,
+            -1.0
+          ],
+          [
+            1.0,
+            3.0
+          ]
+        ],
+        [
+          [
+            -2.0,
+            1.0
+          ],
+          [
+            2.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            3.0,
+            2.0
+          ],
+          [
+            1.0,
+            -2.0
+          ]
+        ]
+      ],
+      "P": [
+        [
+          0.25,
+          0.0,
+          0.75,
+          0.0
+        ],
+        [
+          0.0,
+          0.5,
+          0.5,
+          0.0
+        ],
+        [
+          0.75,
+          0.25,
+          0.0,
+          0.0
+        ],
+        [
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ]
+      ],
+      "G": [
+        [
+          1.0,
+          -1.0
+        ],
+        [
+          2.0,
+          1.0
+        ],
+        [
+          -1.0,
+          2.0
+        ],
+        [
+          1.0,
+          3.0
+        ]
+      ],
+      "all_expert_outputs": [
+        [
+          [
+            5.0,
+            1.0
+          ],
+          [
+            0.0,
+            7.0
+          ],
+          [
+            0.0,
+            4.0
+          ],
+          [
+            7.0,
+            -3.0
+          ]
+        ],
+        [
+          [
+            5.0,
+            4.0
+          ],
+          [
+            -5.0,
+            8.0
+          ],
+          [
+            5.0,
+            1.0
+          ],
+          [
+            3.0,
+            -7.0
+          ]
+        ],
+        [
+          [
+            -2.0,
+            -4.0
+          ],
+          [
+            6.0,
+            -4.0
+          ],
+          [
+            -6.0,
+            2.0
+          ],
+          [
+            2.0,
+            6.0
+          ]
+        ],
+        [
+          [
+            5.0,
+            -2.0
+          ],
+          [
+            5.0,
+            6.0
+          ],
+          [
+            -5.0,
+            7.0
+          ],
+          [
+            11.0,
+            1.0
+          ]
+        ]
+      ],
+      "token_expert_row_products": 16,
+      "weighted_expert_outputs": [
+        [
+          [
+            1.25,
+            0.25
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -2.5,
+            4.0
+          ],
+          [
+            2.5,
+            0.5
+          ],
+          [
+            0.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.5,
+            -3.0
+          ],
+          [
+            1.5,
+            -1.0
+          ],
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            2.5,
+            -1.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -2.5,
+            3.5
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "Y": [
+        [
+          1.25,
+          3.25
+        ],
+        [
+          0.0,
+          4.5
+        ],
+        [
+          0.0,
+          -4.0
+        ],
+        [
+          0.0,
+          2.5
+        ]
+      ],
+      "loss": 2.0
+    },
+    "backward": {
+      "complete": true,
+      "dX": [
+        [
+          -2.5,
+          0.25
+        ],
+        [
+          1.5,
+          2.0
+        ],
+        [
+          -2.25,
+          1.75
+        ],
+        [
+          1.0,
+          4.5
+        ]
+      ],
+      "dW": [
+        [
+          [
+            0.25,
+            2.5
+          ],
+          [
+            7.25,
+            -2.0
+          ]
+        ],
+        [
+          [
+            -1.5,
+            3.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        [
+          [
+            1.25,
+            5.0
+          ],
+          [
+            3.25,
+            1.5
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "empty_expert_gradient_is_tensor": true,
+      "empty_expert_gradient_shape": [
+        2,
+        2
+      ]
+    }
+  },
+  "candidate": {
+    "routes": [
+      {
+        "route_id": 0,
+        "token": 0,
+        "slot": 0,
+        "source": 0,
+        "expert": 0,
+        "destination": 0,
+        "weight": 0.25,
+        "x": [
+          1.0,
+          2.0
+        ]
+      },
+      {
+        "route_id": 1,
+        "token": 0,
+        "slot": 1,
+        "source": 0,
+        "expert": 2,
+        "destination": 1,
+        "weight": 0.75,
+        "x": [
+          1.0,
+          2.0
+        ]
+      },
+      {
+        "route_id": 2,
+        "token": 1,
+        "slot": 0,
+        "source": 0,
+        "expert": 1,
+        "destination": 0,
+        "weight": 0.5,
+        "x": [
+          -1.0,
+          3.0
+        ]
+      },
+      {
+        "route_id": 3,
+        "token": 1,
+        "slot": 1,
+        "source": 0,
+        "expert": 2,
+        "destination": 1,
+        "weight": 0.5,
+        "x": [
+          -1.0,
+          3.0
+        ]
+      },
+      {
+        "route_id": 4,
+        "token": 2,
+        "slot": 0,
+        "source": 1,
+        "expert": 0,
+        "destination": 0,
+        "weight": 0.75,
+        "x": [
+          2.0,
+          -2.0
+        ]
+      },
+      {
+        "route_id": 5,
+        "token": 2,
+        "slot": 1,
+        "source": 1,
+        "expert": 1,
+        "destination": 0,
+        "weight": 0.25,
+        "x": [
+          2.0,
+          -2.0
+        ]
+      },
+      {
+        "route_id": 6,
+        "token": 3,
+        "slot": 0,
+        "source": 1,
+        "expert": 0,
+        "destination": 0,
+        "weight": 0.5,
+        "x": [
+          3.0,
+          1.0
+        ]
+      },
+      {
+        "route_id": 7,
+        "token": 3,
+        "slot": 1,
+        "source": 1,
+        "expert": 2,
+        "destination": 1,
+        "weight": 0.5,
+        "x": [
+          3.0,
+          1.0
+        ]
+      }
+    ],
+    "layout": {
+      "source": [
+        {
+          "owner": 0,
+          "original_route_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "packed_route_ids": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "permutation": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "inverse": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "send_splits": [
+            2,
+            2
+          ]
+        },
+        {
+          "owner": 1,
+          "original_route_ids": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "packed_route_ids": [
+            4,
+            6,
+            5,
+            7
+          ],
+          "permutation": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "inverse": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "send_splits": [
+            3,
+            1
+          ]
+        }
+      ],
+      "destination": [
+        {
+          "owner": 0,
+          "received_route_ids": [
+            0,
+            2,
+            4,
+            6,
+            5
+          ],
+          "expert_ordered_route_ids": [
+            0,
+            4,
+            6,
+            2,
+            5
+          ],
+          "permutation": [
+            0,
+            2,
+            3,
+            1,
+            4
+          ],
+          "inverse": [
+            0,
+            3,
+            1,
+            2,
+            4
+          ],
+          "receive_splits": [
+            2,
+            3
+          ]
+        },
+        {
+          "owner": 1,
+          "received_route_ids": [
+            1,
+            3,
+            7
+          ],
+          "expert_ordered_route_ids": [
+            1,
+            3,
+            7
+          ],
+          "permutation": [
+            0,
+            1,
+            2
+          ],
+          "inverse": [
+            0,
+            1,
+            2
+          ],
+          "receive_splits": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    "transfers": [
+      {
+        "direction": "forward_to_expert",
+        "route_id": 0,
+        "token": 0,
+        "expert": 0,
+        "source_owner": 0,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 0,
+        "remote": false,
+        "vector_role": "x",
+        "vector": [
+          1.0,
+          2.0
+        ],
+        "fixed_weight_payload": 0.25,
+        "vector_send_bytes": 0,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 0
+      },
+      {
+        "direction": "forward_to_expert",
+        "route_id": 2,
+        "token": 1,
+        "expert": 1,
+        "source_owner": 0,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 0,
+        "remote": false,
+        "vector_role": "x",
+        "vector": [
+          -1.0,
+          3.0
+        ],
+        "fixed_weight_payload": 0.5,
+        "vector_send_bytes": 0,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 0
+      },
+      {
+        "direction": "forward_to_expert",
+        "route_id": 4,
+        "token": 2,
+        "expert": 0,
+        "source_owner": 1,
+        "expert_owner": 0,
+        "sender": 1,
+        "receiver": 0,
+        "remote": true,
+        "vector_role": "x",
+        "vector": [
+          2.0,
+          -2.0
+        ],
+        "fixed_weight_payload": 0.75,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 8,
+        "total_send_bytes": 24
+      },
+      {
+        "direction": "forward_to_expert",
+        "route_id": 6,
+        "token": 3,
+        "expert": 0,
+        "source_owner": 1,
+        "expert_owner": 0,
+        "sender": 1,
+        "receiver": 0,
+        "remote": true,
+        "vector_role": "x",
+        "vector": [
+          3.0,
+          1.0
+        ],
+        "fixed_weight_payload": 0.5,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 8,
+        "total_send_bytes": 24
+      },
+      {
+        "direction": "forward_to_expert",
+        "route_id": 5,
+        "token": 2,
+        "expert": 1,
+        "source_owner": 1,
+        "expert_owner": 0,
+        "sender": 1,
+        "receiver": 0,
+        "remote": true,
+        "vector_role": "x",
+        "vector": [
+          2.0,
+          -2.0
+        ],
+        "fixed_weight_payload": 0.25,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 8,
+        "total_send_bytes": 24
+      },
+      {
+        "direction": "forward_to_expert",
+        "route_id": 1,
+        "token": 0,
+        "expert": 2,
+        "source_owner": 0,
+        "expert_owner": 1,
+        "sender": 0,
+        "receiver": 1,
+        "remote": true,
+        "vector_role": "x",
+        "vector": [
+          1.0,
+          2.0
+        ],
+        "fixed_weight_payload": 0.75,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 8,
+        "total_send_bytes": 24
+      },
+      {
+        "direction": "forward_to_expert",
+        "route_id": 3,
+        "token": 1,
+        "expert": 2,
+        "source_owner": 0,
+        "expert_owner": 1,
+        "sender": 0,
+        "receiver": 1,
+        "remote": true,
+        "vector_role": "x",
+        "vector": [
+          -1.0,
+          3.0
+        ],
+        "fixed_weight_payload": 0.5,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 8,
+        "total_send_bytes": 24
+      },
+      {
+        "direction": "forward_to_expert",
+        "route_id": 7,
+        "token": 3,
+        "expert": 2,
+        "source_owner": 1,
+        "expert_owner": 1,
+        "sender": 1,
+        "receiver": 1,
+        "remote": false,
+        "vector_role": "x",
+        "vector": [
+          3.0,
+          1.0
+        ],
+        "fixed_weight_payload": 0.5,
+        "vector_send_bytes": 0,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 0
+      },
+      {
+        "direction": "forward_to_source",
+        "route_id": 0,
+        "token": 0,
+        "expert": 0,
+        "source_owner": 0,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 0,
+        "remote": false,
+        "vector_role": "weighted_z",
+        "vector": [
+          1.25,
+          0.25
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 0,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 0
+      },
+      {
+        "direction": "forward_to_source",
+        "route_id": 2,
+        "token": 1,
+        "expert": 1,
+        "source_owner": 0,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 0,
+        "remote": false,
+        "vector_role": "weighted_z",
+        "vector": [
+          -2.5,
+          4.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 0,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 0
+      },
+      {
+        "direction": "forward_to_source",
+        "route_id": 4,
+        "token": 2,
+        "expert": 0,
+        "source_owner": 1,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 1,
+        "remote": true,
+        "vector_role": "weighted_z",
+        "vector": [
+          -1.5,
+          -3.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "forward_to_source",
+        "route_id": 6,
+        "token": 3,
+        "expert": 0,
+        "source_owner": 1,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 1,
+        "remote": true,
+        "vector_role": "weighted_z",
+        "vector": [
+          2.5,
+          -1.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "forward_to_source",
+        "route_id": 5,
+        "token": 2,
+        "expert": 1,
+        "source_owner": 1,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 1,
+        "remote": true,
+        "vector_role": "weighted_z",
+        "vector": [
+          1.5,
+          -1.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "forward_to_source",
+        "route_id": 1,
+        "token": 0,
+        "expert": 2,
+        "source_owner": 0,
+        "expert_owner": 1,
+        "sender": 1,
+        "receiver": 0,
+        "remote": true,
+        "vector_role": "weighted_z",
+        "vector": [
+          0.0,
+          3.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "forward_to_source",
+        "route_id": 3,
+        "token": 1,
+        "expert": 2,
+        "source_owner": 0,
+        "expert_owner": 1,
+        "sender": 1,
+        "receiver": 0,
+        "remote": true,
+        "vector_role": "weighted_z",
+        "vector": [
+          2.5,
+          0.5
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "forward_to_source",
+        "route_id": 7,
+        "token": 3,
+        "expert": 2,
+        "source_owner": 1,
+        "expert_owner": 1,
+        "sender": 1,
+        "receiver": 1,
+        "remote": false,
+        "vector_role": "weighted_z",
+        "vector": [
+          -2.5,
+          3.5
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 0,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 0
+      },
+      {
+        "direction": "backward_to_expert",
+        "route_id": 0,
+        "token": 0,
+        "expert": 0,
+        "source_owner": 0,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 0,
+        "remote": false,
+        "vector_role": "g",
+        "vector": [
+          1.0,
+          -1.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 0,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 0
+      },
+      {
+        "direction": "backward_to_expert",
+        "route_id": 2,
+        "token": 1,
+        "expert": 1,
+        "source_owner": 0,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 0,
+        "remote": false,
+        "vector_role": "g",
+        "vector": [
+          2.0,
+          1.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 0,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 0
+      },
+      {
+        "direction": "backward_to_expert",
+        "route_id": 4,
+        "token": 2,
+        "expert": 0,
+        "source_owner": 1,
+        "expert_owner": 0,
+        "sender": 1,
+        "receiver": 0,
+        "remote": true,
+        "vector_role": "g",
+        "vector": [
+          -1.0,
+          2.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "backward_to_expert",
+        "route_id": 6,
+        "token": 3,
+        "expert": 0,
+        "source_owner": 1,
+        "expert_owner": 0,
+        "sender": 1,
+        "receiver": 0,
+        "remote": true,
+        "vector_role": "g",
+        "vector": [
+          1.0,
+          3.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "backward_to_expert",
+        "route_id": 5,
+        "token": 2,
+        "expert": 1,
+        "source_owner": 1,
+        "expert_owner": 0,
+        "sender": 1,
+        "receiver": 0,
+        "remote": true,
+        "vector_role": "g",
+        "vector": [
+          -1.0,
+          2.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "backward_to_expert",
+        "route_id": 1,
+        "token": 0,
+        "expert": 2,
+        "source_owner": 0,
+        "expert_owner": 1,
+        "sender": 0,
+        "receiver": 1,
+        "remote": true,
+        "vector_role": "g",
+        "vector": [
+          1.0,
+          -1.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "backward_to_expert",
+        "route_id": 3,
+        "token": 1,
+        "expert": 2,
+        "source_owner": 0,
+        "expert_owner": 1,
+        "sender": 0,
+        "receiver": 1,
+        "remote": true,
+        "vector_role": "g",
+        "vector": [
+          2.0,
+          1.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "backward_to_expert",
+        "route_id": 7,
+        "token": 3,
+        "expert": 2,
+        "source_owner": 1,
+        "expert_owner": 1,
+        "sender": 1,
+        "receiver": 1,
+        "remote": false,
+        "vector_role": "g",
+        "vector": [
+          1.0,
+          3.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 0,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 0
+      },
+      {
+        "direction": "backward_to_source",
+        "route_id": 0,
+        "token": 0,
+        "expert": 0,
+        "source_owner": 0,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 0,
+        "remote": false,
+        "vector_role": "dx_route",
+        "vector": [
+          0.5,
+          0.25
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 0,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 0
+      },
+      {
+        "direction": "backward_to_source",
+        "route_id": 2,
+        "token": 1,
+        "expert": 1,
+        "source_owner": 0,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 0,
+        "remote": false,
+        "vector_role": "dx_route",
+        "vector": [
+          2.5,
+          0.5
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 0,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 0
+      },
+      {
+        "direction": "backward_to_source",
+        "route_id": 4,
+        "token": 2,
+        "expert": 0,
+        "source_owner": 1,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 1,
+        "remote": true,
+        "vector_role": "dx_route",
+        "vector": [
+          -2.25,
+          0.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "backward_to_source",
+        "route_id": 6,
+        "token": 3,
+        "expert": 0,
+        "source_owner": 1,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 1,
+        "remote": true,
+        "vector_role": "dx_route",
+        "vector": [
+          -1.0,
+          2.5
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "backward_to_source",
+        "route_id": 5,
+        "token": 2,
+        "expert": 1,
+        "source_owner": 1,
+        "expert_owner": 0,
+        "sender": 0,
+        "receiver": 1,
+        "remote": true,
+        "vector_role": "dx_route",
+        "vector": [
+          0.0,
+          1.75
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "backward_to_source",
+        "route_id": 1,
+        "token": 0,
+        "expert": 2,
+        "source_owner": 0,
+        "expert_owner": 1,
+        "sender": 1,
+        "receiver": 0,
+        "remote": true,
+        "vector_role": "dx_route",
+        "vector": [
+          -3.0,
+          0.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "backward_to_source",
+        "route_id": 3,
+        "token": 1,
+        "expert": 2,
+        "source_owner": 0,
+        "expert_owner": 1,
+        "sender": 1,
+        "receiver": 0,
+        "remote": true,
+        "vector_role": "dx_route",
+        "vector": [
+          -1.0,
+          1.5
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 16,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 16
+      },
+      {
+        "direction": "backward_to_source",
+        "route_id": 7,
+        "token": 3,
+        "expert": 2,
+        "source_owner": 1,
+        "expert_owner": 1,
+        "sender": 1,
+        "receiver": 1,
+        "remote": false,
+        "vector_role": "dx_route",
+        "vector": [
+          2.0,
+          2.0
+        ],
+        "fixed_weight_payload": null,
+        "vector_send_bytes": 0,
+        "weight_send_bytes": 0,
+        "total_send_bytes": 0
+      }
+    ],
+    "forward": {
+      "source_original": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ]
+          }
+        ]
+      ],
+      "source_packed": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ]
+          }
+        ]
+      ],
+      "destination_received": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ]
+          }
+        ]
+      ],
+      "expert_ordered": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ]
+          }
+        ]
+      ],
+      "expert_outputs": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "z": [
+              5.0,
+              1.0
+            ],
+            "weighted_z": [
+              1.25,
+              0.25
+            ]
+          },
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "z": [
+              -2.0,
+              -4.0
+            ],
+            "weighted_z": [
+              -1.5,
+              -3.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "z": [
+              5.0,
+              -2.0
+            ],
+            "weighted_z": [
+              2.5,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "z": [
+              -5.0,
+              8.0
+            ],
+            "weighted_z": [
+              -2.5,
+              4.0
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "z": [
+              6.0,
+              -4.0
+            ],
+            "weighted_z": [
+              1.5,
+              -1.0
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "z": [
+              0.0,
+              4.0
+            ],
+            "weighted_z": [
+              0.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "z": [
+              5.0,
+              1.0
+            ],
+            "weighted_z": [
+              2.5,
+              0.5
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "z": [
+              -5.0,
+              7.0
+            ],
+            "weighted_z": [
+              -2.5,
+              3.5
+            ]
+          }
+        ]
+      ],
+      "destination_restored": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "z": [
+              5.0,
+              1.0
+            ],
+            "weighted_z": [
+              1.25,
+              0.25
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "z": [
+              -5.0,
+              8.0
+            ],
+            "weighted_z": [
+              -2.5,
+              4.0
+            ]
+          },
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "z": [
+              -2.0,
+              -4.0
+            ],
+            "weighted_z": [
+              -1.5,
+              -3.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "z": [
+              5.0,
+              -2.0
+            ],
+            "weighted_z": [
+              2.5,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "z": [
+              6.0,
+              -4.0
+            ],
+            "weighted_z": [
+              1.5,
+              -1.0
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "z": [
+              0.0,
+              4.0
+            ],
+            "weighted_z": [
+              0.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "z": [
+              5.0,
+              1.0
+            ],
+            "weighted_z": [
+              2.5,
+              0.5
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "z": [
+              -5.0,
+              7.0
+            ],
+            "weighted_z": [
+              -2.5,
+              3.5
+            ]
+          }
+        ]
+      ],
+      "source_returned_packed": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "z": [
+              5.0,
+              1.0
+            ],
+            "weighted_z": [
+              1.25,
+              0.25
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "z": [
+              -5.0,
+              8.0
+            ],
+            "weighted_z": [
+              -2.5,
+              4.0
+            ]
+          },
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "z": [
+              0.0,
+              4.0
+            ],
+            "weighted_z": [
+              0.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "z": [
+              5.0,
+              1.0
+            ],
+            "weighted_z": [
+              2.5,
+              0.5
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "z": [
+              -2.0,
+              -4.0
+            ],
+            "weighted_z": [
+              -1.5,
+              -3.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "z": [
+              5.0,
+              -2.0
+            ],
+            "weighted_z": [
+              2.5,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "z": [
+              6.0,
+              -4.0
+            ],
+            "weighted_z": [
+              1.5,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "z": [
+              -5.0,
+              7.0
+            ],
+            "weighted_z": [
+              -2.5,
+              3.5
+            ]
+          }
+        ]
+      ],
+      "source_restored": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "z": [
+              5.0,
+              1.0
+            ],
+            "weighted_z": [
+              1.25,
+              0.25
+            ]
+          },
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "z": [
+              0.0,
+              4.0
+            ],
+            "weighted_z": [
+              0.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "z": [
+              -5.0,
+              8.0
+            ],
+            "weighted_z": [
+              -2.5,
+              4.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "z": [
+              5.0,
+              1.0
+            ],
+            "weighted_z": [
+              2.5,
+              0.5
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "z": [
+              -2.0,
+              -4.0
+            ],
+            "weighted_z": [
+              -1.5,
+              -3.0
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "z": [
+              6.0,
+              -4.0
+            ],
+            "weighted_z": [
+              1.5,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "z": [
+              5.0,
+              -2.0
+            ],
+            "weighted_z": [
+              2.5,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "z": [
+              -5.0,
+              7.0
+            ],
+            "weighted_z": [
+              -2.5,
+              3.5
+            ]
+          }
+        ]
+      ],
+      "Y": [
+        [
+          1.25,
+          3.25
+        ],
+        [
+          0.0,
+          4.5
+        ],
+        [
+          0.0,
+          -4.0
+        ],
+        [
+          0.0,
+          2.5
+        ]
+      ],
+      "combine_contributions": [
+        {
+          "source": 0,
+          "route_id": 0,
+          "token": 0,
+          "contribution": [
+            1.25,
+            0.25
+          ]
+        },
+        {
+          "source": 0,
+          "route_id": 1,
+          "token": 0,
+          "contribution": [
+            0.0,
+            3.0
+          ]
+        },
+        {
+          "source": 0,
+          "route_id": 2,
+          "token": 1,
+          "contribution": [
+            -2.5,
+            4.0
+          ]
+        },
+        {
+          "source": 0,
+          "route_id": 3,
+          "token": 1,
+          "contribution": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "source": 1,
+          "route_id": 4,
+          "token": 2,
+          "contribution": [
+            -1.5,
+            -3.0
+          ]
+        },
+        {
+          "source": 1,
+          "route_id": 5,
+          "token": 2,
+          "contribution": [
+            1.5,
+            -1.0
+          ]
+        },
+        {
+          "source": 1,
+          "route_id": 6,
+          "token": 3,
+          "contribution": [
+            2.5,
+            -1.0
+          ]
+        },
+        {
+          "source": 1,
+          "route_id": 7,
+          "token": 3,
+          "contribution": [
+            -2.5,
+            3.5
+          ]
+        }
+      ],
+      "loss": 2.0,
+      "complete": true
+    },
+    "backward": {
+      "source_original": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ]
+          }
+        ]
+      ],
+      "source_packed": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ]
+          },
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ]
+          }
+        ]
+      ],
+      "destination_received": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ]
+          },
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ]
+          }
+        ]
+      ],
+      "expert_ordered": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ]
+          }
+        ]
+      ],
+      "dW": [
+        [
+          [
+            0.25,
+            2.5
+          ],
+          [
+            7.25,
+            -2.0
+          ]
+        ],
+        [
+          [
+            -1.5,
+            3.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        [
+          [
+            1.25,
+            5.0
+          ],
+          [
+            3.25,
+            1.5
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "expert_outputs": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ],
+            "cached_weight": 0.25,
+            "weighted_g": [
+              0.25,
+              -0.25
+            ],
+            "dW_contribution": [
+              [
+                0.25,
+                0.5
+              ],
+              [
+                -0.25,
+                -0.5
+              ]
+            ],
+            "dx_route": [
+              0.5,
+              0.25
+            ]
+          },
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ],
+            "cached_weight": 0.75,
+            "weighted_g": [
+              -0.75,
+              1.5
+            ],
+            "dW_contribution": [
+              [
+                -1.5,
+                1.5
+              ],
+              [
+                3.0,
+                -3.0
+              ]
+            ],
+            "dx_route": [
+              -2.25,
+              0.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              0.5,
+              1.5
+            ],
+            "dW_contribution": [
+              [
+                1.5,
+                0.5
+              ],
+              [
+                4.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              -1.0,
+              2.5
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              1.0,
+              0.5
+            ],
+            "dW_contribution": [
+              [
+                -1.0,
+                3.0
+              ],
+              [
+                -0.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              2.5,
+              0.5
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ],
+            "cached_weight": 0.25,
+            "weighted_g": [
+              -0.25,
+              0.5
+            ],
+            "dW_contribution": [
+              [
+                -0.5,
+                0.5
+              ],
+              [
+                1.0,
+                -1.0
+              ]
+            ],
+            "dx_route": [
+              0.0,
+              1.75
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ],
+            "cached_weight": 0.75,
+            "weighted_g": [
+              0.75,
+              -0.75
+            ],
+            "dW_contribution": [
+              [
+                0.75,
+                1.5
+              ],
+              [
+                -0.75,
+                -1.5
+              ]
+            ],
+            "dx_route": [
+              -3.0,
+              0.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              1.0,
+              0.5
+            ],
+            "dW_contribution": [
+              [
+                -1.0,
+                3.0
+              ],
+              [
+                -0.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              -1.0,
+              1.5
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              0.5,
+              1.5
+            ],
+            "dW_contribution": [
+              [
+                1.5,
+                0.5
+              ],
+              [
+                4.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              2.0,
+              2.0
+            ]
+          }
+        ]
+      ],
+      "destination_restored": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ],
+            "cached_weight": 0.25,
+            "weighted_g": [
+              0.25,
+              -0.25
+            ],
+            "dW_contribution": [
+              [
+                0.25,
+                0.5
+              ],
+              [
+                -0.25,
+                -0.5
+              ]
+            ],
+            "dx_route": [
+              0.5,
+              0.25
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              1.0,
+              0.5
+            ],
+            "dW_contribution": [
+              [
+                -1.0,
+                3.0
+              ],
+              [
+                -0.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              2.5,
+              0.5
+            ]
+          },
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ],
+            "cached_weight": 0.75,
+            "weighted_g": [
+              -0.75,
+              1.5
+            ],
+            "dW_contribution": [
+              [
+                -1.5,
+                1.5
+              ],
+              [
+                3.0,
+                -3.0
+              ]
+            ],
+            "dx_route": [
+              -2.25,
+              0.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              0.5,
+              1.5
+            ],
+            "dW_contribution": [
+              [
+                1.5,
+                0.5
+              ],
+              [
+                4.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              -1.0,
+              2.5
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ],
+            "cached_weight": 0.25,
+            "weighted_g": [
+              -0.25,
+              0.5
+            ],
+            "dW_contribution": [
+              [
+                -0.5,
+                0.5
+              ],
+              [
+                1.0,
+                -1.0
+              ]
+            ],
+            "dx_route": [
+              0.0,
+              1.75
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ],
+            "cached_weight": 0.75,
+            "weighted_g": [
+              0.75,
+              -0.75
+            ],
+            "dW_contribution": [
+              [
+                0.75,
+                1.5
+              ],
+              [
+                -0.75,
+                -1.5
+              ]
+            ],
+            "dx_route": [
+              -3.0,
+              0.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              1.0,
+              0.5
+            ],
+            "dW_contribution": [
+              [
+                -1.0,
+                3.0
+              ],
+              [
+                -0.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              -1.0,
+              1.5
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              0.5,
+              1.5
+            ],
+            "dW_contribution": [
+              [
+                1.5,
+                0.5
+              ],
+              [
+                4.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              2.0,
+              2.0
+            ]
+          }
+        ]
+      ],
+      "source_returned_packed": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ],
+            "cached_weight": 0.25,
+            "weighted_g": [
+              0.25,
+              -0.25
+            ],
+            "dW_contribution": [
+              [
+                0.25,
+                0.5
+              ],
+              [
+                -0.25,
+                -0.5
+              ]
+            ],
+            "dx_route": [
+              0.5,
+              0.25
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              1.0,
+              0.5
+            ],
+            "dW_contribution": [
+              [
+                -1.0,
+                3.0
+              ],
+              [
+                -0.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              2.5,
+              0.5
+            ]
+          },
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ],
+            "cached_weight": 0.75,
+            "weighted_g": [
+              0.75,
+              -0.75
+            ],
+            "dW_contribution": [
+              [
+                0.75,
+                1.5
+              ],
+              [
+                -0.75,
+                -1.5
+              ]
+            ],
+            "dx_route": [
+              -3.0,
+              0.0
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              1.0,
+              0.5
+            ],
+            "dW_contribution": [
+              [
+                -1.0,
+                3.0
+              ],
+              [
+                -0.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              -1.0,
+              1.5
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ],
+            "cached_weight": 0.75,
+            "weighted_g": [
+              -0.75,
+              1.5
+            ],
+            "dW_contribution": [
+              [
+                -1.5,
+                1.5
+              ],
+              [
+                3.0,
+                -3.0
+              ]
+            ],
+            "dx_route": [
+              -2.25,
+              0.0
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              0.5,
+              1.5
+            ],
+            "dW_contribution": [
+              [
+                1.5,
+                0.5
+              ],
+              [
+                4.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              -1.0,
+              2.5
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ],
+            "cached_weight": 0.25,
+            "weighted_g": [
+              -0.25,
+              0.5
+            ],
+            "dW_contribution": [
+              [
+                -0.5,
+                0.5
+              ],
+              [
+                1.0,
+                -1.0
+              ]
+            ],
+            "dx_route": [
+              0.0,
+              1.75
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              0.5,
+              1.5
+            ],
+            "dW_contribution": [
+              [
+                1.5,
+                0.5
+              ],
+              [
+                4.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              2.0,
+              2.0
+            ]
+          }
+        ]
+      ],
+      "source_restored": [
+        [
+          {
+            "route_id": 0,
+            "token": 0,
+            "slot": 0,
+            "source": 0,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ],
+            "cached_weight": 0.25,
+            "weighted_g": [
+              0.25,
+              -0.25
+            ],
+            "dW_contribution": [
+              [
+                0.25,
+                0.5
+              ],
+              [
+                -0.25,
+                -0.5
+              ]
+            ],
+            "dx_route": [
+              0.5,
+              0.25
+            ]
+          },
+          {
+            "route_id": 1,
+            "token": 0,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.75,
+            "x": [
+              1.0,
+              2.0
+            ],
+            "g": [
+              1.0,
+              -1.0
+            ],
+            "cached_weight": 0.75,
+            "weighted_g": [
+              0.75,
+              -0.75
+            ],
+            "dW_contribution": [
+              [
+                0.75,
+                1.5
+              ],
+              [
+                -0.75,
+                -1.5
+              ]
+            ],
+            "dx_route": [
+              -3.0,
+              0.0
+            ]
+          },
+          {
+            "route_id": 2,
+            "token": 1,
+            "slot": 0,
+            "source": 0,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              1.0,
+              0.5
+            ],
+            "dW_contribution": [
+              [
+                -1.0,
+                3.0
+              ],
+              [
+                -0.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              2.5,
+              0.5
+            ]
+          },
+          {
+            "route_id": 3,
+            "token": 1,
+            "slot": 1,
+            "source": 0,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              -1.0,
+              3.0
+            ],
+            "g": [
+              2.0,
+              1.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              1.0,
+              0.5
+            ],
+            "dW_contribution": [
+              [
+                -1.0,
+                3.0
+              ],
+              [
+                -0.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              -1.0,
+              1.5
+            ]
+          }
+        ],
+        [
+          {
+            "route_id": 4,
+            "token": 2,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.75,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ],
+            "cached_weight": 0.75,
+            "weighted_g": [
+              -0.75,
+              1.5
+            ],
+            "dW_contribution": [
+              [
+                -1.5,
+                1.5
+              ],
+              [
+                3.0,
+                -3.0
+              ]
+            ],
+            "dx_route": [
+              -2.25,
+              0.0
+            ]
+          },
+          {
+            "route_id": 5,
+            "token": 2,
+            "slot": 1,
+            "source": 1,
+            "expert": 1,
+            "destination": 0,
+            "weight": 0.25,
+            "x": [
+              2.0,
+              -2.0
+            ],
+            "g": [
+              -1.0,
+              2.0
+            ],
+            "cached_weight": 0.25,
+            "weighted_g": [
+              -0.25,
+              0.5
+            ],
+            "dW_contribution": [
+              [
+                -0.5,
+                0.5
+              ],
+              [
+                1.0,
+                -1.0
+              ]
+            ],
+            "dx_route": [
+              0.0,
+              1.75
+            ]
+          },
+          {
+            "route_id": 6,
+            "token": 3,
+            "slot": 0,
+            "source": 1,
+            "expert": 0,
+            "destination": 0,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              0.5,
+              1.5
+            ],
+            "dW_contribution": [
+              [
+                1.5,
+                0.5
+              ],
+              [
+                4.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              -1.0,
+              2.5
+            ]
+          },
+          {
+            "route_id": 7,
+            "token": 3,
+            "slot": 1,
+            "source": 1,
+            "expert": 2,
+            "destination": 1,
+            "weight": 0.5,
+            "x": [
+              3.0,
+              1.0
+            ],
+            "g": [
+              1.0,
+              3.0
+            ],
+            "cached_weight": 0.5,
+            "weighted_g": [
+              0.5,
+              1.5
+            ],
+            "dW_contribution": [
+              [
+                1.5,
+                0.5
+              ],
+              [
+                4.5,
+                1.5
+              ]
+            ],
+            "dx_route": [
+              2.0,
+              2.0
+            ]
+          }
+        ]
+      ],
+      "dX": [
+        [
+          -2.5,
+          0.25
+        ],
+        [
+          1.5,
+          2.0
+        ],
+        [
+          -2.25,
+          1.75
+        ],
+        [
+          1.0,
+          4.5
+        ]
+      ],
+      "combine_contributions": [
+        {
+          "source": 0,
+          "route_id": 0,
+          "token": 0,
+          "contribution": [
+            0.5,
+            0.25
+          ]
+        },
+        {
+          "source": 0,
+          "route_id": 1,
+          "token": 0,
+          "contribution": [
+            -3.0,
+            0.0
+          ]
+        },
+        {
+          "source": 0,
+          "route_id": 2,
+          "token": 1,
+          "contribution": [
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "source": 0,
+          "route_id": 3,
+          "token": 1,
+          "contribution": [
+            -1.0,
+            1.5
+          ]
+        },
+        {
+          "source": 1,
+          "route_id": 4,
+          "token": 2,
+          "contribution": [
+            -2.25,
+            0.0
+          ]
+        },
+        {
+          "source": 1,
+          "route_id": 5,
+          "token": 2,
+          "contribution": [
+            0.0,
+            1.75
+          ]
+        },
+        {
+          "source": 1,
+          "route_id": 6,
+          "token": 3,
+          "contribution": [
+            -1.0,
+            2.5
+          ]
+        },
+        {
+          "source": 1,
+          "route_id": 7,
+          "token": 3,
+          "contribution": [
+            2.0,
+            2.0
+          ]
+        }
+      ],
+      "complete": true
+    },
+    "expert_route_ids": [
+      [
+        0,
+        4,
+        6
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        1,
+        3,
+        7
+      ],
+      []
+    ],
+    "row_work": {
+      "forward": {
+        "attempted": 8,
+        "completed": 8
+      },
+      "backward": {
+        "attempted": 8,
+        "completed": 8
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "configuration_and_independent_P",
+      "status": "passed",
+      "details": [
+        {
+          "label": "one fixed fixture and dtype",
+          "passed": true
+        },
+        {
+          "label": "fixed dimensions and axes",
+          "passed": true
+        },
+        {
+          "label": "finite input arrays",
+          "passed": true
+        },
+        {
+          "label": "fixed ownership",
+          "passed": true
+        },
+        {
+          "label": "loss has no averaging denominator",
+          "passed": true
+        },
+        {
+          "label": "no extra routing or capacity variants",
+          "passed": true
+        },
+        {
+          "label": "two distinct valid expert IDs t0",
+          "passed": true
+        },
+        {
+          "label": "positive weights sum to one t0",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t0/e0",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t0/e1",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t0/e2",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t0/e3",
+          "passed": true
+        },
+        {
+          "label": "two distinct valid expert IDs t1",
+          "passed": true
+        },
+        {
+          "label": "positive weights sum to one t1",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t1/e0",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t1/e1",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t1/e2",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t1/e3",
+          "passed": true
+        },
+        {
+          "label": "two distinct valid expert IDs t2",
+          "passed": true
+        },
+        {
+          "label": "positive weights sum to one t2",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t2/e0",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t2/e1",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t2/e2",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t2/e3",
+          "passed": true
+        },
+        {
+          "label": "two distinct valid expert IDs t3",
+          "passed": true
+        },
+        {
+          "label": "positive weights sum to one t3",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t3/e0",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t3/e1",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t3/e2",
+          "passed": true
+        },
+        {
+          "label": "independent P agrees with route metadata t3/e3",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "route_identity_permutations_and_inverse",
+      "status": "passed",
+      "details": [
+        {
+          "label": "eight original route records",
+          "passed": true
+        },
+        {
+          "label": "original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "two source and destination plans",
+          "passed": true
+        },
+        {
+          "label": "source0 literal identity and permutation",
+          "passed": true
+        },
+        {
+          "label": "destination0 literal identity and inverse",
+          "passed": true
+        },
+        {
+          "label": "owner0 inverse positions",
+          "passed": true
+        },
+        {
+          "label": "owner0 inverse positions",
+          "passed": true
+        },
+        {
+          "label": "source1 literal identity and permutation",
+          "passed": true
+        },
+        {
+          "label": "destination1 literal identity and inverse",
+          "passed": true
+        },
+        {
+          "label": "owner1 inverse positions",
+          "passed": true
+        },
+        {
+          "label": "owner1 inverse positions",
+          "passed": true
+        },
+        {
+          "label": "forward completed",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original two owners",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed two owners",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received two owners",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered two owners",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs two owners",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored two owners",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed two owners",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored two owners",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "forward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "forward eight saved combine contributions",
+          "passed": true
+        },
+        {
+          "label": "forward route-to-token contribution 0",
+          "passed": true
+        },
+        {
+          "label": "forward route-to-token contribution 1",
+          "passed": true
+        },
+        {
+          "label": "forward route-to-token contribution 2",
+          "passed": true
+        },
+        {
+          "label": "forward route-to-token contribution 3",
+          "passed": true
+        },
+        {
+          "label": "forward route-to-token contribution 4",
+          "passed": true
+        },
+        {
+          "label": "forward route-to-token contribution 5",
+          "passed": true
+        },
+        {
+          "label": "forward route-to-token contribution 6",
+          "passed": true
+        },
+        {
+          "label": "forward route-to-token contribution 7",
+          "passed": true
+        },
+        {
+          "label": "saved expert z and weighted_z shapes",
+          "passed": true
+        },
+        {
+          "label": "saved expert z and weighted_z shapes",
+          "passed": true
+        },
+        {
+          "label": "saved expert z and weighted_z shapes",
+          "passed": true
+        },
+        {
+          "label": "saved expert z and weighted_z shapes",
+          "passed": true
+        },
+        {
+          "label": "saved expert z and weighted_z shapes",
+          "passed": true
+        },
+        {
+          "label": "saved expert z and weighted_z shapes",
+          "passed": true
+        },
+        {
+          "label": "saved expert z and weighted_z shapes",
+          "passed": true
+        },
+        {
+          "label": "saved expert z and weighted_z shapes",
+          "passed": true
+        },
+        {
+          "label": "backward completed",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original two owners",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_original token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed two owners",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received two owners",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_received token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered two owners",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_ordered token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs two owners",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/expert_outputs token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored two owners",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/destination_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed two owners",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_returned_packed token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored two owners",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored/0 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored/1 full route order",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored valid route ID",
+          "passed": true
+        },
+        {
+          "label": "backward/source_restored token/expert/owner/weight",
+          "passed": true
+        },
+        {
+          "label": "unweighted upstream G identity",
+          "passed": true
+        },
+        {
+          "label": "returned full row equals saved expert result",
+          "passed": true
+        },
+        {
+          "label": "backward eight saved combine contributions",
+          "passed": true
+        },
+        {
+          "label": "backward route-to-token contribution 0",
+          "passed": true
+        },
+        {
+          "label": "backward route-to-token contribution 1",
+          "passed": true
+        },
+        {
+          "label": "backward route-to-token contribution 2",
+          "passed": true
+        },
+        {
+          "label": "backward route-to-token contribution 3",
+          "passed": true
+        },
+        {
+          "label": "backward route-to-token contribution 4",
+          "passed": true
+        },
+        {
+          "label": "backward route-to-token contribution 5",
+          "passed": true
+        },
+        {
+          "label": "backward route-to-token contribution 6",
+          "passed": true
+        },
+        {
+          "label": "backward route-to-token contribution 7",
+          "passed": true
+        },
+        {
+          "label": "cached gate once and saved analytic contribution shapes",
+          "passed": true
+        },
+        {
+          "label": "cached gate once and saved analytic contribution shapes",
+          "passed": true
+        },
+        {
+          "label": "cached gate once and saved analytic contribution shapes",
+          "passed": true
+        },
+        {
+          "label": "cached gate once and saved analytic contribution shapes",
+          "passed": true
+        },
+        {
+          "label": "cached gate once and saved analytic contribution shapes",
+          "passed": true
+        },
+        {
+          "label": "cached gate once and saved analytic contribution shapes",
+          "passed": true
+        },
+        {
+          "label": "cached gate once and saved analytic contribution shapes",
+          "passed": true
+        },
+        {
+          "label": "cached gate once and saved analytic contribution shapes",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "loads_splits_and_empty_expert",
+      "status": "passed",
+      "details": [
+        {
+          "label": "fixed expert route IDs including empty expert",
+          "passed": true
+        },
+        {
+          "label": "expert and owner loads",
+          "passed": true
+        },
+        {
+          "label": "send and receive splits are transposed",
+          "passed": true
+        },
+        {
+          "label": "three local and five remote routes",
+          "passed": true
+        },
+        {
+          "label": "empty expert gradient is a genuine dense reference tensor",
+          "passed": true
+        },
+        {
+          "label": "no empty owner or zero split is claimed tested",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "forward_Y_and_loss",
+      "status": "passed",
+      "details": [
+        {
+          "label": "full dense expert outputs retained including unused expert",
+          "passed": true
+        },
+        {
+          "label": "Y finite shape ()",
+          "passed": true
+        },
+        {
+          "label": "Y finite shape (0,)",
+          "passed": true
+        },
+        {
+          "label": "Y finite coordinate (0, 0)",
+          "passed": true
+        },
+        {
+          "label": "Y scalar pair (0, 0)",
+          "passed": true
+        },
+        {
+          "label": "Y finite coordinate (0, 1)",
+          "passed": true
+        },
+        {
+          "label": "Y scalar pair (0, 1)",
+          "passed": true
+        },
+        {
+          "label": "Y finite shape (1,)",
+          "passed": true
+        },
+        {
+          "label": "Y finite coordinate (1, 0)",
+          "passed": true
+        },
+        {
+          "label": "Y scalar pair (1, 0)",
+          "passed": true
+        },
+        {
+          "label": "Y finite coordinate (1, 1)",
+          "passed": true
+        },
+        {
+          "label": "Y scalar pair (1, 1)",
+          "passed": true
+        },
+        {
+          "label": "Y finite shape (2,)",
+          "passed": true
+        },
+        {
+          "label": "Y finite coordinate (2, 0)",
+          "passed": true
+        },
+        {
+          "label": "Y scalar pair (2, 0)",
+          "passed": true
+        },
+        {
+          "label": "Y finite coordinate (2, 1)",
+          "passed": true
+        },
+        {
+          "label": "Y scalar pair (2, 1)",
+          "passed": true
+        },
+        {
+          "label": "Y finite shape (3,)",
+          "passed": true
+        },
+        {
+          "label": "Y finite coordinate (3, 0)",
+          "passed": true
+        },
+        {
+          "label": "Y scalar pair (3, 0)",
+          "passed": true
+        },
+        {
+          "label": "Y finite coordinate (3, 1)",
+          "passed": true
+        },
+        {
+          "label": "Y scalar pair (3, 1)",
+          "passed": true
+        },
+        {
+          "label": "loss finite coordinate ()",
+          "passed": true
+        },
+        {
+          "label": "loss scalar pair ()",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "backward_dX_and_dW",
+      "status": "passed",
+      "details": [
+        {
+          "label": "dX finite shape ()",
+          "passed": true
+        },
+        {
+          "label": "dX finite shape (0,)",
+          "passed": true
+        },
+        {
+          "label": "dX finite coordinate (0, 0)",
+          "passed": true
+        },
+        {
+          "label": "dX scalar pair (0, 0)",
+          "passed": true
+        },
+        {
+          "label": "dX finite coordinate (0, 1)",
+          "passed": true
+        },
+        {
+          "label": "dX scalar pair (0, 1)",
+          "passed": true
+        },
+        {
+          "label": "dX finite shape (1,)",
+          "passed": true
+        },
+        {
+          "label": "dX finite coordinate (1, 0)",
+          "passed": true
+        },
+        {
+          "label": "dX scalar pair (1, 0)",
+          "passed": true
+        },
+        {
+          "label": "dX finite coordinate (1, 1)",
+          "passed": true
+        },
+        {
+          "label": "dX scalar pair (1, 1)",
+          "passed": true
+        },
+        {
+          "label": "dX finite shape (2,)",
+          "passed": true
+        },
+        {
+          "label": "dX finite coordinate (2, 0)",
+          "passed": true
+        },
+        {
+          "label": "dX scalar pair (2, 0)",
+          "passed": true
+        },
+        {
+          "label": "dX finite coordinate (2, 1)",
+          "passed": true
+        },
+        {
+          "label": "dX scalar pair (2, 1)",
+          "passed": true
+        },
+        {
+          "label": "dX finite shape (3,)",
+          "passed": true
+        },
+        {
+          "label": "dX finite coordinate (3, 0)",
+          "passed": true
+        },
+        {
+          "label": "dX scalar pair (3, 0)",
+          "passed": true
+        },
+        {
+          "label": "dX finite coordinate (3, 1)",
+          "passed": true
+        },
+        {
+          "label": "dX scalar pair (3, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW finite shape ()",
+          "passed": true
+        },
+        {
+          "label": "dW finite shape (0,)",
+          "passed": true
+        },
+        {
+          "label": "dW finite shape (0, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (0, 0, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (0, 0, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (0, 0, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (0, 0, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW finite shape (0, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (0, 1, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (0, 1, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (0, 1, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (0, 1, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW finite shape (1,)",
+          "passed": true
+        },
+        {
+          "label": "dW finite shape (1, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (1, 0, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (1, 0, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (1, 0, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (1, 0, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW finite shape (1, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (1, 1, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (1, 1, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (1, 1, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (1, 1, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW finite shape (2,)",
+          "passed": true
+        },
+        {
+          "label": "dW finite shape (2, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (2, 0, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (2, 0, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (2, 0, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (2, 0, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW finite shape (2, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (2, 1, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (2, 1, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (2, 1, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (2, 1, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW finite shape (3,)",
+          "passed": true
+        },
+        {
+          "label": "dW finite shape (3, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (3, 0, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (3, 0, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (3, 0, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (3, 0, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW finite shape (3, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (3, 1, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (3, 1, 0)",
+          "passed": true
+        },
+        {
+          "label": "dW finite coordinate (3, 1, 1)",
+          "passed": true
+        },
+        {
+          "label": "dW scalar pair (3, 1, 1)",
+          "passed": true
+        },
+        {
+          "label": "33 complete coordinate pairs",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "work_and_logical_payload_accounting",
+      "status": "passed",
+      "details": [
+        {
+          "label": "four completed path phases only",
+          "passed": true
+        },
+        {
+          "label": "one autograd and one analytic backward",
+          "passed": true
+        },
+        {
+          "label": "all excluded computation counters zero",
+          "passed": true
+        },
+        {
+          "label": "16 dense rows and eight dispatched rows",
+          "passed": true
+        },
+        {
+          "label": "32 logical transfer records, not network calls",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "unique direction and role ID",
+          "passed": true
+        },
+        {
+          "label": "logical message identity and payload copy",
+          "passed": true
+        },
+        {
+          "label": "all four directions contain all eight role IDs",
+          "passed": true
+        },
+        {
+          "label": "logical remote sends 320 vector plus 40 gate bytes",
+          "passed": true
+        },
+        {
+          "label": "saved 360B accounting and scope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "saved_source_and_result_identity",
+      "status": "passed",
+      "details": [
+        {
+          "label": "source and input identity",
+          "passed": true
+        },
+        {
+          "label": "all reference inputs retained",
+          "passed": true
+        },
+        {
+          "label": "reference software and shape contract",
+          "passed": true
+        },
+        {
+          "label": "all four outputs marked complete",
+          "passed": true
+        },
+        {
+          "label": "all saved numbers finite",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "Y",
+      "index": [
+        0,
+        0
+      ],
+      "candidate": 1.25,
+      "reference": 1.25,
+      "absolute_error": 0.0,
+      "tolerance": 2.25e-12,
+      "passed": true
+    },
+    {
+      "name": "Y",
+      "index": [
+        0,
+        1
+      ],
+      "candidate": 3.25,
+      "reference": 3.25,
+      "absolute_error": 0.0,
+      "tolerance": 4.25e-12,
+      "passed": true
+    },
+    {
+      "name": "Y",
+      "index": [
+        1,
+        0
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Y",
+      "index": [
+        1,
+        1
+      ],
+      "candidate": 4.5,
+      "reference": 4.5,
+      "absolute_error": 0.0,
+      "tolerance": 5.4999999999999996e-12,
+      "passed": true
+    },
+    {
+      "name": "Y",
+      "index": [
+        2,
+        0
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Y",
+      "index": [
+        2,
+        1
+      ],
+      "candidate": -4.0,
+      "reference": -4.0,
+      "absolute_error": 0.0,
+      "tolerance": 5e-12,
+      "passed": true
+    },
+    {
+      "name": "Y",
+      "index": [
+        3,
+        0
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "Y",
+      "index": [
+        3,
+        1
+      ],
+      "candidate": 2.5,
+      "reference": 2.5,
+      "absolute_error": 0.0,
+      "tolerance": 3.5e-12,
+      "passed": true
+    },
+    {
+      "name": "loss",
+      "index": [],
+      "candidate": 2.0,
+      "reference": 2.0,
+      "absolute_error": 0.0,
+      "tolerance": 3e-12,
+      "passed": true
+    },
+    {
+      "name": "dX",
+      "index": [
+        0,
+        0
+      ],
+      "candidate": -2.5,
+      "reference": -2.5,
+      "absolute_error": 0.0,
+      "tolerance": 3.5e-12,
+      "passed": true
+    },
+    {
+      "name": "dX",
+      "index": [
+        0,
+        1
+      ],
+      "candidate": 0.25,
+      "reference": 0.25,
+      "absolute_error": 0.0,
+      "tolerance": 1.25e-12,
+      "passed": true
+    },
+    {
+      "name": "dX",
+      "index": [
+        1,
+        0
+      ],
+      "candidate": 1.5,
+      "reference": 1.5,
+      "absolute_error": 0.0,
+      "tolerance": 2.5000000000000003e-12,
+      "passed": true
+    },
+    {
+      "name": "dX",
+      "index": [
+        1,
+        1
+      ],
+      "candidate": 2.0,
+      "reference": 2.0,
+      "absolute_error": 0.0,
+      "tolerance": 3e-12,
+      "passed": true
+    },
+    {
+      "name": "dX",
+      "index": [
+        2,
+        0
+      ],
+      "candidate": -2.25,
+      "reference": -2.25,
+      "absolute_error": 0.0,
+      "tolerance": 3.25e-12,
+      "passed": true
+    },
+    {
+      "name": "dX",
+      "index": [
+        2,
+        1
+      ],
+      "candidate": 1.75,
+      "reference": 1.75,
+      "absolute_error": 0.0,
+      "tolerance": 2.75e-12,
+      "passed": true
+    },
+    {
+      "name": "dX",
+      "index": [
+        3,
+        0
+      ],
+      "candidate": 1.0,
+      "reference": 1.0,
+      "absolute_error": 0.0,
+      "tolerance": 2e-12,
+      "passed": true
+    },
+    {
+      "name": "dX",
+      "index": [
+        3,
+        1
+      ],
+      "candidate": 4.5,
+      "reference": 4.5,
+      "absolute_error": 0.0,
+      "tolerance": 5.4999999999999996e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        0,
+        0,
+        0
+      ],
+      "candidate": 0.25,
+      "reference": 0.25,
+      "absolute_error": 0.0,
+      "tolerance": 1.25e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        0,
+        0,
+        1
+      ],
+      "candidate": 2.5,
+      "reference": 2.5,
+      "absolute_error": 0.0,
+      "tolerance": 3.5e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        0,
+        1,
+        0
+      ],
+      "candidate": 7.25,
+      "reference": 7.25,
+      "absolute_error": 0.0,
+      "tolerance": 8.25e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        0,
+        1,
+        1
+      ],
+      "candidate": -2.0,
+      "reference": -2.0,
+      "absolute_error": 0.0,
+      "tolerance": 3e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        1,
+        0,
+        0
+      ],
+      "candidate": -1.5,
+      "reference": -1.5,
+      "absolute_error": 0.0,
+      "tolerance": 2.5000000000000003e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        1,
+        0,
+        1
+      ],
+      "candidate": 3.5,
+      "reference": 3.5,
+      "absolute_error": 0.0,
+      "tolerance": 4.5e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        1,
+        1,
+        0
+      ],
+      "candidate": 0.5,
+      "reference": 0.5,
+      "absolute_error": 0.0,
+      "tolerance": 1.5e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        1,
+        1,
+        1
+      ],
+      "candidate": 0.5,
+      "reference": 0.5,
+      "absolute_error": 0.0,
+      "tolerance": 1.5e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        2,
+        0,
+        0
+      ],
+      "candidate": 1.25,
+      "reference": 1.25,
+      "absolute_error": 0.0,
+      "tolerance": 2.25e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        2,
+        0,
+        1
+      ],
+      "candidate": 5.0,
+      "reference": 5.0,
+      "absolute_error": 0.0,
+      "tolerance": 5.9999999999999995e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        2,
+        1,
+        0
+      ],
+      "candidate": 3.25,
+      "reference": 3.25,
+      "absolute_error": 0.0,
+      "tolerance": 4.25e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        2,
+        1,
+        1
+      ],
+      "candidate": 1.5,
+      "reference": 1.5,
+      "absolute_error": 0.0,
+      "tolerance": 2.5000000000000003e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        3,
+        0,
+        0
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        3,
+        0,
+        1
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        3,
+        1,
+        0
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "name": "dW",
+      "index": [
+        3,
+        1,
+        1
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "absolute_error": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    }
+  ],
+  "calls": {
+    "paths": {
+      "reference": {
+        "forward": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "backward": {
+          "attempted": 1,
+          "completed": 1
+        }
+      },
+      "candidate": {
+        "forward": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "backward": {
+          "attempted": 1,
+          "completed": 1
+        }
+      }
+    },
+    "autograd": {
+      "attempted": 1,
+      "completed": 1
+    },
+    "analytic_backward": {
+      "attempted": 1,
+      "completed": 1
+    },
+    "zero_work": {
+      "updates": 0,
+      "rng_calls": 0,
+      "router_or_topk_calls": 0,
+      "finite_differences": 0,
+      "special_function_calls": 0,
+      "actual_communication_calls": 0,
+      "benchmark_calls": 0
+    }
+  },
+  "metadata": {
+    "X": [
+      4,
+      2
+    ],
+    "W": [
+      4,
+      2,
+      2
+    ],
+    "G": [
+      4,
+      2
+    ],
+    "P": [
+      4,
+      4
+    ],
+    "Y": [
+      4,
+      2
+    ],
+    "dX": [
+      4,
+      2
+    ],
+    "dW": [
+      4,
+      2,
+      2
+    ],
+    "unique_parameter_scalars": 16,
+    "original_tokens": 4,
+    "routes": 8,
+    "token_owner": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "expert_owner": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "W_axes": "expert,out,in",
+    "loss_reduction": "sum, no mean denominator",
+    "router_gradient": false
+  },
+  "input_identity": {
+    "bytes": 3578,
+    "sha256": "13c3ea5ff15e4c84a02504758a8a54edbd75db4e106ffba89aa850f903678ca1"
+  },
+  "logical_payload": {
+    "by_direction": {
+      "forward_to_expert": {
+        "vector": 80,
+        "weight": 40,
+        "total": 120,
+        "remote_records": 5
+      },
+      "forward_to_source": {
+        "vector": 80,
+        "weight": 0,
+        "total": 80,
+        "remote_records": 5
+      },
+      "backward_to_expert": {
+        "vector": 80,
+        "weight": 0,
+        "total": 80,
+        "remote_records": 5
+      },
+      "backward_to_source": {
+        "vector": 80,
+        "weight": 0,
+        "total": 80,
+        "remote_records": 5
+      }
+    },
+    "vector_bytes": 320,
+    "fixed_weight_bytes": 40,
+    "total_remote_send_bytes": 360,
+    "actual_network_calls": 0,
+    "excluded": [
+      "local_paths",
+      "receiver_recount",
+      "indices",
+      "split_metadata",
+      "protocol",
+      "buffers",
+      "router_gradients",
+      "expert_dp_sync"
+    ]
+  },
+  "finished_at": "2026-09-20T17:42:04.541324+00:00"
+}
