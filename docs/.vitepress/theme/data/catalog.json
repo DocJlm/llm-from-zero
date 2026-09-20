@@ -8267,6 +8267,70 @@
     "link": "/zh-cn/course/11-reinforcement/answer-verifiers"
   },
   {
+    "id": "course-small-reward-training",
+    "title": "让小模型按奖励更新，再从半轮继续",
+    "description": "从一个判断短算式的小助手出发，实际完成采样、评分、固定旧概率的更新、验证选模和新进程恢复，并分析参数变了但验证没有改善的结果。",
+    "kind": "course",
+    "part": "第十一编 · 强化学习与推理模型",
+    "order": 1108,
+    "prerequisites": [
+      {
+        "id": "course-small-sft-training",
+        "title": "让小模型练习回答：完成一次可恢复的 SFT",
+        "link": "/zh-cn/course/10-finetuning/small-sft-training"
+      },
+      {
+        "id": "course-ppo-clipping",
+        "title": "PPO究竟截断了什么：旧回答、概率比与裁剪",
+        "link": "/zh-cn/course/11-reinforcement/ppo-clipping"
+      },
+      {
+        "id": "course-group-relative-policy-optimization",
+        "title": "每题采一组回答：GRPO、归一化和长度",
+        "link": "/zh-cn/course/11-reinforcement/group-relative-objectives"
+      },
+      {
+        "id": "course-answer-verifiers",
+        "title": "答案检查器究竟检查了什么",
+        "link": "/zh-cn/course/11-reinforcement/answer-verifiers"
+      }
+    ],
+    "related": [
+      "course-evaluating-reasoning-training",
+      "course-rl-resource-costs",
+      "course-controlling-policy-changes",
+      "course-baselines-values-advantages",
+      "course-checking-retained-abilities"
+    ],
+    "goals": [
+      "把实际采样、回答评分与语言模型参数更新接起来",
+      "找准回答标签、有效mask、旧概率、固定优势和参考模型各自的位置",
+      "从一批已经更新过一次的回答继续训练，而不重新采样或改写old",
+      "分别判断奖励信号、参数变化、验证表现与原有任务保留",
+      "在测试前固定选择规则，并核算连续与恢复两条运行的真实成本"
+    ],
+    "code": "labs/65-small-reward-training/train.py",
+    "sources": [
+      {
+        "title": "Proximal Policy Optimization Algorithms",
+        "url": "https://arxiv.org/abs/1707.06347v2",
+        "version": "v2；§3–5的固定旧样本、概率比与裁剪目标，详细推导见本编1105"
+      },
+      {
+        "title": "DeepSeekMath",
+        "url": "https://arxiv.org/abs/2402.03300v3",
+        "version": "v3；§4的组相对更新思路；本章实验并非其原始完整目标或大模型复现"
+      },
+      {
+        "title": "Understanding R1-Zero-Like Training：A Critical Perspective",
+        "url": "https://arxiv.org/abs/2503.20783v2",
+        "version": "v2；§3的标准差与长度归一化分析；各变体的区别见本编1106"
+      }
+    ],
+    "slug": "course/11-reinforcement/small-reward-training",
+    "link": "/zh-cn/course/11-reinforcement/small-reward-training"
+  },
+  {
     "id": "course-reasoning-model-pipeline",
     "title": "推理模型如何形成",
     "description": "从一份学习计划的几种回答出发，连起基座、冷启动SFT、可验证奖励、拒绝采样、通用偏好与蒸馏，沿权重和数据两条线读懂R1，并比较MiMo与OLMo的公开阶段。",
@@ -8385,5 +8449,120 @@
     ],
     "slug": "course/11-reinforcement/test-time-compute",
     "link": "/zh-cn/course/11-reinforcement/test-time-compute"
+  },
+  {
+    "id": "course-rl-resource-costs",
+    "title": "强化学习训练的算力花在哪里",
+    "description": "跟完学习助手的一轮生成、评分与更新，按角色、真实长度和运行阶段计算内存与工作量，再理解两种引擎、参数同步和陈旧策略。",
+    "kind": "course",
+    "part": "第十一编 · 强化学习与推理模型",
+    "order": 1111,
+    "prerequisites": [
+      {
+        "id": "course-group-relative-policy-optimization",
+        "title": "每题采一组回答：GRPO、归一化和长度",
+        "link": "/zh-cn/course/11-reinforcement/group-relative-objectives"
+      },
+      {
+        "id": "course-controlling-policy-changes",
+        "title": "为什么不让策略一次变太多",
+        "link": "/zh-cn/course/11-reinforcement/controlling-policy-changes"
+      }
+    ],
+    "related": [
+      "course-small-reward-training",
+      "course-evaluating-reasoning-training",
+      "resource-memory-ledger",
+      "course-answer-verifiers",
+      "course-reasoning-model-pipeline",
+      "course-test-time-compute",
+      "course-lora-low-rank-updates",
+      "course-qlora-quantized-base"
+    ],
+    "sources": [
+      {
+        "title": "verl Engine Workers及采用源码",
+        "url": "https://github.com/verl-project/verl/blob/f3d9b56e789c39a06c4b87cc367bae02bac9102b/docs/workers/engine_workers.rst",
+        "version": "固定commit f3d9b56；文档全文，engine_workers.py采用范围另记"
+      },
+      {
+        "title": "verl Fully Async Policy Trainer",
+        "url": "https://github.com/verl-project/verl/blob/f3d9b56e789c39a06c4b87cc367bae02bac9102b/docs/advance/fully_async.md",
+        "version": "固定commit，采用1—260行的职责、队列、同步与陈旧度说明，不使用速度榜单"
+      },
+      {
+        "title": "verl Rollout Correction",
+        "url": "https://github.com/verl-project/verl/blob/f3d9b56e789c39a06c4b87cc367bae02bac9102b/docs/algo/rollout_corr.md",
+        "version": "固定commit，采用1—121行的训练/生成分布差异"
+      }
+    ],
+    "goals": [
+      "分清actor、old、reference、critic和奖励职责与物理权重副本",
+      "按实际回答长度计算生成、评分、训练与保存的工作量",
+      "有条件地计算权重、Adam、激活、KV与多引擎驻留账",
+      "比较同步与异步的等待、资源和策略陈旧代价",
+      "把数组下限、运行可行性和实测吞吐分开报告"
+    ],
+    "slug": "course/11-reinforcement/rl-resource-costs",
+    "link": "/zh-cn/course/11-reinforcement/rl-resource-costs"
+  },
+  {
+    "id": "course-evaluating-reasoning-training",
+    "title": "怎样相信一次推理训练的改进",
+    "description": "把奖励、固定验证、长度、KL和推理预算放回同一份记录，区分参数更新、挑中好答案和真正可重复的改善。",
+    "kind": "course",
+    "part": "第十一编 · 强化学习与推理模型",
+    "order": 1112,
+    "prerequisites": [
+      {
+        "id": "course-test-time-compute",
+        "title": "同一个模型，多想一会儿能换来什么",
+        "link": "/zh-cn/course/11-reinforcement/test-time-compute"
+      },
+      {
+        "id": "course-checking-retained-abilities",
+        "title": "适配以后，原来的能力还在吗",
+        "link": "/zh-cn/course/10-finetuning/checking-retained-abilities"
+      }
+    ],
+    "related": [
+      "course-small-reward-training",
+      "course-rl-resource-costs",
+      "course-answer-verifiers",
+      "course-controlling-policy-changes",
+      "course-group-relative-policy-optimization",
+      "course-reasoning-model-pipeline"
+    ],
+    "goals": [
+      "分开解释训练奖励、组内优势与固定题单上的质量变化",
+      "读懂长度、失败率和KL曲线中的分母及参照条件",
+      "区分挑检查点、挑候选答案和单次作答的效果",
+      "用配对记录、来源分组和预算明确的消融限定结论",
+      "根据保存的训练与恢复证据，写出没有夸大的实验报告"
+    ],
+    "sources": [
+      {
+        "title": "DeepSeek-R1",
+        "url": "https://arxiv.org/abs/2501.12948v2",
+        "version": "2026-01-04 v2；图6及第40页评测、去污染说明；继承既有全文阅读并定点复核"
+      },
+      {
+        "title": "Let's Verify Step by Step",
+        "url": "https://arxiv.org/abs/2305.20050v1",
+        "version": "2023-05-31 v1；沿用1107对固定生成器、候选选择、失败槽位和数据划分的来源核查"
+      },
+      {
+        "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+        "url": "https://arxiv.org/abs/2408.03314v1",
+        "version": "固定v1；沿用1110预算分配与选择协议的核查，不新增原文通读"
+      },
+      {
+        "title": "Lab65：小语言模型按奖励更新，并从半轮继续",
+        "url": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/65-small-reward-training",
+        "version": "reference-v1；真实有限训练、验证选回起点及新进程恢复；本章只读采用保存结果"
+      }
+    ],
+    "slug": "course/11-reinforcement/evaluating-reasoning-training",
+    "link": "/zh-cn/course/11-reinforcement/evaluating-reasoning-training"
   }
 ]
