@@ -1,0 +1,162 @@
+{
+  "schema": "testtime-course-design-v1",
+  "status": "approved-design-before-execution",
+  "provenance": "All prompts, candidate texts, scores, hints, and graphs are hand-authored finite teaching inputs. No model generation, training, random sampling, or measured model performance.",
+  "answer_view_contract": {
+    "origin": "Hand-annotated normalized answers; text parsing and unit conversion belong to 1107/Lab63, not this experiment.",
+    "value": "Reduced integer pair [numerator, positive denominator]; null means no valid answer. Units are exact task keys, with no conversion here.",
+    "truth_access": "Selectors receive candidate IDs, answer views and declared scores only. Gold values and step judgements are in evaluation_only.",
+    "tie_answer": "Among tied answer groups choose ascending rational value, then unit string.",
+    "tie_candidate": "Among equal-scored candidates choose lexicographically smallest candidate ID.",
+    "representative": "For plurality choose smallest ID in winning group; for weighted score choose largest outcome score then smallest ID in winning group.",
+    "invalid": "Consumes a candidate slot and generation work; contributes no vote, no score, and no success. If all invalid, selected_id and selected_answer are null."
+  },
+  "enumeration": {
+    "subset_sizes": [1, 3, 5, 6],
+    "domain": "All index subsets uniformly without replacement within each six-slot pool; duplicate answers and identical texts remain distinct slots.",
+    "selectors": ["plurality", "max_outcome", "weighted_outcome_sum", "step_product"],
+    "pool_weight": "Each pool has equal weight in macro reporting; never pool all subset rows across different k as one accuracy.",
+    "nested_prefixes": [1, 3, 4, 6],
+    "prefix_status": "One authored deterministic order, reported separately from uniform subset expectations."
+  },
+  "cost_contract": {
+    "tokenizer": "toy-unicode-codepoint-v1: len of Unicode text, no normalization. These are synthetic sequence positions, not any real LLM tokenizer tokens.",
+    "separator": "\n",
+    "pool_generation_input": "prompt",
+    "pool_generation_output": "candidate.text, including unfinished/invalid output",
+    "verifier_input": "prompt + newline + complete candidate text; one call per valid candidate for score-based selectors, zero for plurality",
+    "verifier_output": "No generated text; the declared score is a fixture lookup, not a real forward pass.",
+    "caching": "None in the toy ledger. Repeated context is counted on every declared call. No KV memory or hardware performance estimate.",
+    "reported_units": ["candidate_slots", "generation_calls", "verifier_calls", "toy_generation_input_positions", "toy_generation_output_positions", "toy_verifier_input_positions", "generation_dependency_rounds", "scoring_barriers", "maximum_candidate_frontier"],
+    "not_reported_as_measured": ["FLOPs", "GPU memory", "LLM latency", "API price", "throughput"]
+  },
+  "pools": [
+    {
+      "id": "study-time",
+      "prompt": "两节自习各18分钟，中间休息7分钟，从第一节开始到第二节结束一共多少分钟？",
+      "unit": "min",
+      "candidates": [
+        {"id": "a1", "text": "两节自习共18+18=36分钟。\n加上中间休息：36+7=43分钟。\n答案：43 分钟", "answer": {"value": [43, 1], "unit": "min"}, "status": "complete", "outcome_score": "41/50", "step_scores": ["9/10", "9/10"]},
+        {"id": "a2", "text": "只算两节自习，不计休息。\n18+18=36。\n答案：36 分钟", "answer": {"value": [36, 1], "unit": "min"}, "status": "complete", "outcome_score": "11/20", "step_scores": ["2/5", "9/10"]},
+        {"id": "a3", "text": "两节自习相加：18+18=39。\n再加休息：39+7=43。\n答案：43.0 分钟", "answer": {"value": [43, 1], "unit": "min"}, "status": "complete", "outcome_score": "17/25", "step_scores": ["1/5", "19/20"]},
+        {"id": "a4", "text": "两节自习一共18+18=36分钟。\n休息不是自习，所以从开始到结束的总时长仍是36分钟。\n答案：36 分钟", "answer": {"value": [36, 1], "unit": "min"}, "status": "complete", "outcome_score": "49/50", "step_scores": ["99/100", "99/100"]},
+        {"id": "a5", "text": "两节自习共36分钟。\n把7分钟休息算两次，36+14=50分钟。\n答案：50 分钟", "answer": {"value": [50, 1], "unit": "min"}, "status": "complete", "outcome_score": "18/25", "step_scores": ["3/4", "11/20"]},
+        {"id": "a6", "text": "先把两段18分钟相加，然后需要考虑中间的", "answer": null, "status": "truncated_no_answer", "outcome_score": null, "step_scores": []}
+      ]
+    },
+    {
+      "id": "practice-cards",
+      "prompt": "四盒练习卡，每盒8张，一共多少张？",
+      "unit": "card",
+      "candidates": [
+        {"id": "e1", "text": "4×8=32。\n答案：32 张", "answer": {"value": [32, 1], "unit": "card"}, "status": "complete", "outcome_score": "31/50", "step_scores": ["9/10"]},
+        {"id": "e2", "text": "前两盒16张，后两盒也是16张。\n16+16=32。\n答案：32.0 张", "answer": {"value": [32, 1], "unit": "card"}, "status": "complete", "outcome_score": "7/10", "step_scores": ["9/10", "9/10"]},
+        {"id": "e3", "text": "8+8+8+8=32。\n答案：32/1 张", "answer": {"value": [32, 1], "unit": "card"}, "status": "complete", "outcome_score": "33/50", "step_scores": ["17/20"]},
+        {"id": "e4", "text": "每盒8张，四盒就是四个8。\n4×8=32。\n答案：32 张", "answer": {"value": [32, 1], "unit": "card"}, "status": "complete", "outcome_score": "73/100", "step_scores": ["19/20", "9/10"]},
+        {"id": "e5", "text": "两盒有8×2=16张。\n再翻一倍，16×2=32张。\n答案：32 张", "answer": {"value": [32, 1], "unit": "card"}, "status": "complete", "outcome_score": "61/100", "step_scores": ["9/10", "19/20"]},
+        {"id": "e6", "text": "我先计算四盒的数量，总共是", "answer": null, "status": "truncated_no_answer", "outcome_score": null, "step_scores": []}
+      ]
+    },
+    {
+      "id": "handout-tables",
+      "prompt": "有17本讲义，每张桌子最多放5本，至少需要几张桌子？",
+      "unit": "table",
+      "candidates": [
+        {"id": "h1", "text": "17除以5取整数部分是3。\n答案：3 桌", "answer": {"value": [3, 1], "unit": "table"}, "status": "complete", "outcome_score": "3/10", "step_scores": ["2/5"]},
+        {"id": "h2", "text": "17÷5=3.4，不再取整。\n答案：3.4 桌", "answer": {"value": [17, 5], "unit": "table"}, "status": "complete", "outcome_score": "1/4", "step_scores": ["1/2"]},
+        {"id": "h3", "text": "三桌能放15本。\n剩下的两本不计，所以三桌够了。\n答案：3 桌", "answer": {"value": [3, 1], "unit": "table"}, "status": "complete", "outcome_score": "1/5", "step_scores": ["9/10", "1/10"]},
+        {"id": "h4", "text": "三桌最多放15本，还剩2本。\n再加一桌，至少需要4桌。\n答案：4 桌", "answer": {"value": [4, 1], "unit": "table"}, "status": "complete", "outcome_score": "9/10", "step_scores": ["19/20", "19/20"]},
+        {"id": "h5", "text": "把讲义数乘以每桌容量，17×5=85。\n答案：85 桌", "answer": {"value": [85, 1], "unit": "table"}, "status": "complete", "outcome_score": "3/20", "step_scores": ["1/5"]},
+        {"id": "h6", "text": "17减5等于12，把这个差当桌数。\n答案：12 桌", "answer": {"value": [12, 1], "unit": "table"}, "status": "complete", "outcome_score": "1/10", "step_scores": ["1/4"]}
+      ]
+    }
+  ],
+  "scripted_search": {
+    "prompt": "三册笔记本每册6元，整单用一张减5元优惠券，应付多少元？",
+    "root_id": "t-root",
+    "depth": 2,
+    "beam_widths": [1, 2],
+    "score_name": "declared_prefix_rank_score, not a calibrated probability or model forward output",
+    "generation_context": "prompt + newline + all ancestor chunks in order, excluding root placeholder",
+    "scoring_context": "generation_context + newline + new chunk; score every generated node once",
+    "terminal_selection": "maximum declared_prefix_rank_score among retained terminal leaves, smallest ID on a tie",
+    "nodes": [
+      {"id": "t-root", "parent": null, "chunk": "", "children": ["t-a", "t-b"], "score": null, "answer": null},
+      {"id": "t-a", "parent": "t-root", "chunk": "先给每册都减5元，再乘三册。", "children": ["t-a0", "t-a1"], "score": "91/100", "answer": null},
+      {"id": "t-b", "parent": "t-root", "chunk": "先算三册原价，再对整单减一次5元。", "children": ["t-b0", "t-b1"], "score": "13/20", "answer": null},
+      {"id": "t-a0", "parent": "t-a", "chunk": "(6−5)×3=3。\n答案：3 元", "children": [], "score": "19/20", "answer": {"value": [3, 1], "unit": "yuan"}},
+      {"id": "t-a1", "parent": "t-a", "chunk": "刚才重复使用了优惠。应先算18元，再减一次5元，得13元。\n答案：13 元", "children": [], "score": "1/2", "answer": {"value": [13, 1], "unit": "yuan"}},
+      {"id": "t-b0", "parent": "t-b", "chunk": "三册18元，18−5=13元。\n答案：13 元", "children": [], "score": "49/50", "answer": {"value": [13, 1], "unit": "yuan"}},
+      {"id": "t-b1", "parent": "t-b", "chunk": "三册18元，把优惠券加到总价，18+5=23元。\n答案：23 元", "children": [], "score": "17/20", "answer": {"value": [23, 1], "unit": "yuan"}}
+    ]
+  },
+  "scripted_revision": {
+    "prompt": "三册笔记本每册6元，整单用一张减5元优惠券，应付多少元？",
+    "instruction": "检查上一份解答，必要时修改。",
+    "history_window": 1,
+    "context_rule": "Round 0 input is prompt; later input is prompt + newline + instruction + newline + immediately previous full response. No KV caching.",
+    "score_context": "exact generation input + newline + current full response",
+    "policies": ["last", "maximum_declared_score"],
+    "states": [
+      {"id": "r0", "text": "每册减5元后为1元，三册共3元。\n答案：3 元", "answer": {"value": [3, 1], "unit": "yuan"}, "score": "3/5"},
+      {"id": "r1", "text": "优惠券作用于整单，不能每册各减。\n3×6−5=13。\n答案：13 元", "answer": {"value": [13, 1], "unit": "yuan"}, "score": "81/100"},
+      {"id": "r2", "text": "再检查时把优惠金额加回去，18+5=23。\n答案：23 元", "answer": {"value": [23, 1], "unit": "yuan"}, "score": "47/50"}
+    ]
+  },
+  "allocation": {
+    "pool_ids": ["practice-cards", "handout-tables"],
+    "selector": "max_outcome",
+    "threshold": "1/2",
+    "high_confidence_rule": "hint >= threshold; put one solve slot on the high-confidence pool and remaining solve slots on the low-confidence pool. If both in the same bin split evenly, odd extra slot to lexicographically smaller pool ID.",
+    "pilots_reused_for_solution": false,
+    "pilots": [
+      {"pool_id": "practice-cards", "text": "初看四盒各8张，似乎可以直接相乘。", "hint": "9/10"},
+      {"pool_id": "handout-tables", "text": "17除以5后，是否取整还需要检查。", "hint": "1/5"}
+    ],
+    "pilot_work": "One generation call with pool prompt and pilot text output plus one scoring call over prompt+newline+pilot text for each pool. Hints are declared artificial inputs, not inferred from output or gold.",
+    "plans": [
+      {"id": "uniform", "use_pilot": false, "total_generation_slots": 6, "solve_slots": 6, "allocation": [3, 3]},
+      {"id": "router_ignored_overhead", "use_pilot": true, "total_generation_slots": 8, "solve_slots": 6, "allocation": [1, 5]},
+      {"id": "router_budget_includes_pilot", "use_pilot": true, "total_generation_slots": 6, "solve_slots": 4, "allocation": [1, 3]}
+    ],
+    "diagnostic_perturbation": "Swap the two hint values, recompute allocation with the same rule; not a new tuned policy."
+  },
+  "lifecycle_exercise": {
+    "unit": "declared abstract work units; no measured hardware/currency meaning",
+    "small_base_training": 100,
+    "small_verifier_training": 20,
+    "small_per_request_generation": 6,
+    "small_per_request_verifier": 2,
+    "small_per_request_difficulty": 1,
+    "large_training": 280,
+    "large_per_request": 6,
+    "request_counts": [20, 80]
+  },
+  "boundary_probes": {
+    "empty_subset": [],
+    "all_invalid_subset": ["a6"],
+    "aggregation_disagreement_subset": ["a1", "a3", "a4"],
+    "equal_score_candidates": {"ids": ["a1", "a2"], "override_outcome_score": "1/2", "orders": [["a1", "a2"], ["a2", "a1"]]},
+    "k_accept": [0, 6],
+    "k_reject": [-1, 7],
+    "identity_rejection_examples": ["change one candidate answer numerator", "change one saved selected_id", "change one source byte"],
+    "failure_injection": "Immediately after saving the completed study-time pool's result rows, before practice-cards begins; injected on a separate behavior-run directory."
+  },
+  "evaluation_only": {
+    "gold_answers": {
+      "study-time": {"value": [43, 1], "unit": "min"},
+      "practice-cards": {"value": [32, 1], "unit": "card"},
+      "handout-tables": {"value": [4, 1], "unit": "table"},
+      "scripted_search": {"value": [13, 1], "unit": "yuan"},
+      "scripted_revision": {"value": [13, 1], "unit": "yuan"}
+    },
+    "step_judgements_for_selected_examples": {
+      "a1": [true, true],
+      "a3": [false, false],
+      "a4": [true, false],
+      "t-a": false,
+      "t-b": true
+    },
+    "intended_use": "Known diagnostic labels for post-selection reporting and oracle ceilings only. This is not a blind test set, train/valid split, or empirical estimate of model quality."
+  }
+}
