@@ -1,0 +1,140 @@
+{
+  "schema": "llm-from-zero.source-reading.v1",
+  "topic": "1310 finite raw HTTP/SSE client sources",
+  "recorded_utc": "2026-09-20T21:30:49.044226+00:00",
+  "sources": [
+    {
+      "path": ".references/inference-service/client/sse-spec.html",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "retrieved_utc": "2026-09-20T21:21:42.970289+00:00",
+      "bytes": 76656,
+      "sha256": "d78a02e6751fbc4fb26d1f9b6d8851d494aec7c452916de7ba4d9c070184354d",
+      "lines": 653,
+      "status": "partial",
+      "reader": "root",
+      "actual_line_ranges": [
+        [
+          331,
+          563
+        ]
+      ],
+      "observation": "SSE9.2.5/9.2.6完整两节及9.2.7开头；UTF8、行与data/空行、EOF半事件。其余规范不计已读。",
+      "source_version": "WHATWG living standard snapshot 2026-09-21"
+    },
+    {
+      "path": ".references/inference-service/client/http-client.py",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/http/client.py",
+      "retrieved_utc": "2026-09-20T21:21:41.728964+00:00",
+      "bytes": 57304,
+      "sha256": "a34fb28ab2cf55ed3a6a4ee4d78fc235d69f004afba7a6d3308d5bcb30f17dcc",
+      "lines": 1550,
+      "status": "partial",
+      "reader": "root",
+      "actual_line_ranges": [
+        [
+          416,
+          443
+        ],
+        [
+          655,
+          720
+        ],
+        [
+          867,
+          904
+        ],
+        [
+          1000,
+          1028
+        ],
+        [
+          1335,
+          1452
+        ]
+      ],
+      "observation": "read1及chunk辅助、连接/关闭、request/getresponse；chunk辅助可额外读取，响应socket与连接需都关闭。大文件为定点阅读。",
+      "source_version": "CPython v3.12.10 tag plus byte SHA"
+    },
+    {
+      "path": ".references/inference-service/client/socket.py",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Lib/socket.py",
+      "retrieved_utc": "2026-09-20T21:21:41.711117+00:00",
+      "bytes": 37815,
+      "sha256": "7d4d4c66e6f4bcc961ab462c4f08002ca97def8713a4be1c7373bdbd970a5274",
+      "lines": 983,
+      "status": "partial",
+      "reader": "root",
+      "actual_line_ranges": [
+        [
+          694,
+          732
+        ],
+        [
+          823,
+          875
+        ]
+      ],
+      "observation": "SocketIO超时后标记不宜继续read；create_connection的timeout设置。readinto/create_connection完整，相邻write与其他方法只有限片段。",
+      "source_version": "CPython v3.12.10 tag plus byte SHA"
+    },
+    {
+      "path": ".references/inference-service/client/http-client.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Doc/library/http.client.rst",
+      "retrieved_utc": "2026-09-20T21:21:41.715904+00:00",
+      "bytes": 22874,
+      "sha256": "8bd45541b038a81bacb2cf3f71ff277828351e6cd15377dddd91173d81a02216",
+      "lines": 655,
+      "status": "partial",
+      "reader": "root",
+      "actual_line_ranges": [
+        [
+          1,
+          69
+        ],
+        [
+          469,
+          580
+        ]
+      ],
+      "observation": "HTTPConnection timeout是阻塞操作时限；响应对象与headers/body接口。include及外链未展开。",
+      "source_version": "CPython v3.12.10 tag plus byte SHA"
+    },
+    {
+      "path": ".references/inference-service/client/socket.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.12.10/Doc/library/socket.rst",
+      "retrieved_utc": "2026-09-20T21:21:42.136549+00:00",
+      "bytes": 86464,
+      "sha256": "66a4476d875513fdbc0e459ceae48ca0d89202ed21a8237705448d64c7ae7d55",
+      "lines": 2318,
+      "status": "partial",
+      "reader": "root",
+      "actual_line_ranges": [
+        [
+          1612,
+          1641
+        ],
+        [
+          1948,
+          1959
+        ],
+        [
+          2038,
+          2075
+        ]
+      ],
+      "observation": "makefile超时缓冲不一致与关闭引用；settimeout及连接时限，不是整条生成deadline。",
+      "source_version": "CPython v3.12.10 tag plus byte SHA"
+    }
+  ],
+  "scope": "5 source files, all partial; 2 complete SSE sections and named complete methods are listed. No network/model execution tests.",
+  "notes": {
+    "path": "research/reading/inference-service-client-design.md",
+    "bytes": 5999,
+    "sha256": "e1dd33e8b0cf64c1f1689e7cd8e7cba04e361aec86896363d95f8b36f4cf7495"
+  },
+  "reading": {
+    "path": "research/reading/inference-service-client-reading.jsonl",
+    "bytes": 3043,
+    "sha256": "1b20c7081a5d5cf88f0c65597125d86da10a20734033eec3bdc6d3849885f82b"
+  }
+}
