@@ -6,12 +6,12 @@
 
 ## 运行前
 
-当前尚无参考运行结果，以下数目与输出关系为固定例子的解析预期。
+参考运行已保存在 `results/reference-v1/`：三组27项具名检查通过，63个输出恰好各写一次，候选与参照共调用30次指数。下面先解释输入和预期关系，再对照保存记录；这份结果来自一次固定CPU运行。
 
 需要 Python 3.10 或以上；没有额外依赖。以下命令从仓库根目录执行一次，输出目录必须不存在：
 
 ```powershell
-python -B -X utf8 labs/69-kernel-tiles/run_lab.py --output labs/69-kernel-tiles/results/reference-v1
+python -B -X utf8 labs/69-kernel-tiles/run_lab.py --output labs/69-kernel-tiles/results/my-first-run
 ```
 
 `-B` 避免生成字节码缓存。相对 `--output` 路径相对于当前工作目录；配置和来源路径由脚本位置确定。也可以传入一个全新的绝对输出路径。入口只接受固定配置，不提供改 shape、增加重复次数或修改容差的参数。`config.json` 的准确字节 SHA 锁定在入口中；编辑配置包括改变换行也会拒绝执行，使保存结果始终绑定同一份输入与规则。改形状或规则属于另一个实验，应记录与本例的差异。

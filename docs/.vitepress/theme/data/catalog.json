@@ -8931,5 +8931,71 @@
     ],
     "slug": "course/12-training-systems/activation-recompute",
     "link": "/zh-cn/course/12-training-systems/activation-recompute"
+  },
+  {
+    "id": "course-kernel-tiles",
+    "title": "让一小块数据算完，再写回去",
+    "description": "从13个数的尾块开始，读懂Triton的program、索引、mask与stride，再拆开行softmax和矩阵乘的分块，弄清融合、精度和计时各自改变了什么。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1207,
+    "prerequisites": [
+      {
+        "id": "course-compute-and-bandwidth",
+        "title": "算得少，为什么不一定更快",
+        "link": "/zh-cn/course/12-training-systems/compute-and-bandwidth"
+      },
+      {
+        "id": "course-training-profiling",
+        "title": "一次更新慢在哪里，怎样把时间量清楚",
+        "link": "/zh-cn/course/12-training-systems/training-profiling"
+      },
+      {
+        "id": "course-training-precision",
+        "title": "把数存得更短，更新为什么还能积起来",
+        "link": "/zh-cn/course/12-training-systems/training-precision"
+      }
+    ],
+    "related": [
+      "course-training-memory-lifecycle",
+      "course-activation-recompute"
+    ],
+    "goals": [
+      "给定长度和块大小，写出每个program负责的位置及尾部mask",
+      "从stride计算实际地址，区分不参与计算的填充和真实输入",
+      "解释softmax与矩阵乘为何需要不同的补齐值",
+      "从输入、累加、输出三个位置说明精度",
+      "区分编译、自动调优、预热、正确性检查与正式计时"
+    ],
+    "code": "labs/69-kernel-tiles/run_lab.py",
+    "sources": [
+      {
+        "title": "Triton — An Intermediate Language and Compiler for Tiled Neural Network Computations",
+        "url": "https://www.eecs.harvard.edu/~htk/publication/2019-mapl-tillet-kung-cox.pdf",
+        "version": "MAPL 2019；块级程序抽象、编译与历史实验"
+      },
+      {
+        "title": "Triton官方向量加法教程",
+        "url": "https://github.com/triton-lang/triton/blob/c817b9b63d40ead1ed023b7663f5ea14f676f4bc/python/tutorials/01-vector-add.py",
+        "version": "v3.4.0；program、偏移、load/store"
+      },
+      {
+        "title": "Triton官方融合softmax教程",
+        "url": "https://github.com/triton-lang/triton/blob/c817b9b63d40ead1ed023b7663f5ea14f676f4bc/python/tutorials/02-fused-softmax.py",
+        "version": "v3.4.0；行stride、归约、持久program和搬运口径"
+      },
+      {
+        "title": "Triton官方矩阵乘教程",
+        "url": "https://github.com/triton-lang/triton/blob/c817b9b63d40ead1ed023b7663f5ea14f676f4bc/python/tutorials/03-matrix-multiplication.py",
+        "version": "v3.4.0；分组映射、三种尾部、累加与输出精度"
+      },
+      {
+        "title": "Triton计时与调优实现",
+        "url": "https://github.com/triton-lang/triton/tree/c817b9b63d40ead1ed023b7663f5ea14f676f4bc/python/triton",
+        "version": "v3.4.0；testing.py 127—190行、runtime/autotuner.py、runtime/jit.py 547—619及700—710行"
+      }
+    ],
+    "slug": "course/12-training-systems/kernel-tiles",
+    "link": "/zh-cn/course/12-training-systems/kernel-tiles"
   }
 ]

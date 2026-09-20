@@ -1,0 +1,116 @@
+{
+  "schema": "lab69-result-v1",
+  "scope": "Standard-library CPU indexing and forward arithmetic only; no timing, GPU, Triton interpreter, backward, training, random input, or autotuning.",
+  "address_unit": "element",
+  "config": {
+    "schema": "lab69-fixed-cpu-v1",
+    "address_unit": "element",
+    "groups": [
+      {
+        "id": "V",
+        "N": 13,
+        "BLOCK": 8,
+        "x": "i - 6",
+        "y": "2*i + 1",
+        "reference": "3*i - 5"
+      },
+      {
+        "id": "S",
+        "M": 3,
+        "N": 5,
+        "row_stride": 8,
+        "column_stride": 1,
+        "programs": 2,
+        "BLOCK": 8,
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1000,
+            1001,
+            1002,
+            1003,
+            1004
+          ],
+          [
+            -1000,
+            -999,
+            -998,
+            -997,
+            -996
+          ]
+        ],
+        "physical_padding": 123456,
+        "atol": 1e-12,
+        "rtol": 1e-12
+      },
+      {
+        "id": "M",
+        "M": 5,
+        "N": 7,
+        "K": 3,
+        "BM": 2,
+        "BN": 4,
+        "BK": 2,
+        "GROUP_M": 2,
+        "A": "(i + 1)*(k + 1)",
+        "B": "(k + 1)*(j - 3)",
+        "reference": "14*(i + 1)*(j - 3)"
+      }
+    ],
+    "budget": {
+      "groups": 3,
+      "candidate_calls": 3,
+      "reference_calls": 3,
+      "valid_outputs": 63,
+      "math_exp_calls_max": 30
+    },
+    "scope": "Standard-library CPU indexing and forward arithmetic only; no timing, GPU, Triton interpreter, backward, training, random input, or autotuning."
+  },
+  "lineage": {
+    "generating_sources": [
+      {
+        "path": "labs/69-kernel-tiles/run_lab.py",
+        "bytes": 7897,
+        "sha256": "78f7a9b5114d6be5f0a1121da7ac15c65d4d6e04588c3f460dbe7881337b015c"
+      },
+      {
+        "path": "labs/69-kernel-tiles/mechanisms.py",
+        "bytes": 14233,
+        "sha256": "55e32fbf34d60d96d776c9b4eb69680e1c9f938fa5a975a691797bfbe285548d"
+      },
+      {
+        "path": "labs/69-kernel-tiles/config.json",
+        "bytes": 1050,
+        "sha256": "5192e8a99c9dbb473bc23f25d9ecbf148d8c17731f51b867337393035630ee7c"
+      },
+      {
+        "path": "labs/69-kernel-tiles/README.md",
+        "bytes": 7396,
+        "sha256": "38555ed82ba6720fa96101d8acaffe7da13b7d9f33104fb574012f850df859fa"
+      }
+    ],
+    "design": {
+      "path": "research/reading/training-systems-triton-design.md",
+      "bytes": 12359,
+      "sha256": "5036fa64678164738a040c6ee24ecfb1c390555f98ba2c83d6d3bcd84cc1615a"
+    },
+    "research_freeze": {
+      "path": "research/reading/training-systems-triton-freeze.json",
+      "bytes": 13139,
+      "sha256": "5af35ec89bf98b4eccf80b3891722825264756c7b4c29c9fe2d18f440b8a3059"
+    }
+  },
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "optimization": 0
+  },
+  "status": "started; consult report.json for final status"
+}
