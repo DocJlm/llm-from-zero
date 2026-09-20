@@ -46,6 +46,8 @@ onBeforeUnmount(() => { mounted = false; generation++ })
 .diagram-scroll { overflow-x: auto; padding: 16px 8px; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg); }
 .diagram-scroll:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
 .diagram-scroll :deep(svg) { display: block; max-width: none; margin: auto; }
+/* Keep the line height Mermaid measured before insertion into the article. */
+.diagram-scroll :deep(foreignObject p) { line-height: inherit !important; }
 .diagram-source { margin-top: 8px; font-size: 14px; }
 figcaption { margin-top: 6px; font-size: 13px; line-height: 1.7; color: var(--vp-c-text-2); }
 .diagram-source summary { cursor: pointer; color: var(--vp-c-text-2); }
