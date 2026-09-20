@@ -2947,6 +2947,69 @@
     "link": "/zh-cn/papers/gemma-4"
   },
   {
+    "id": "model-olmo-history",
+    "title": "OLMo 1 到 2：模型学过什么，能不能顺着记录查清楚",
+    "description": "从开放训练记录进入OLMo的架构、数据、稳定性、中间训练和后训练，推导归一化与z-loss，算清不同尺寸的参数和资源条件。",
+    "kind": "model",
+    "part": "开放训练过程与模型演进",
+    "order": 119,
+    "family": "OLMo",
+    "versions": [
+      "OLMo 第一代（报告v4）",
+      "OLMo 2 1124、0325、0425"
+    ],
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-decoder-block",
+        "title": "完整的微型解码器",
+        "link": "/zh-cn/course/06-transformer/decoder-block"
+      },
+      {
+        "id": "course-data-mixtures",
+        "title": "多种数据怎样混合",
+        "link": "/zh-cn/course/08-data-pretraining/data-mixtures"
+      }
+    ],
+    "related": [
+      "model-olmo-3",
+      "paper-olmo-1",
+      "paper-olmo-2",
+      "lab-olmo-training",
+      "course-training-stability",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "OLMo 第一代报告",
+        "url": "https://arxiv.org/pdf/2402.00838v4",
+        "version": "v4，21页；本文区分早期报告与后续型号"
+      },
+      {
+        "title": "OLMo 2报告",
+        "url": "https://arxiv.org/pdf/2501.00656v3",
+        "version": "v3，58页；包括后续32B和附录1B"
+      },
+      {
+        "title": "固定OLMo实现",
+        "url": "https://github.com/allenai/OLMo/blob/090253dac6688f2532509daa7aa2eb5fae50e956/olmo/model.py",
+        "version": "归一化、残差、注意力与缓存实现"
+      },
+      {
+        "title": "固定OLMo-CORE实现",
+        "url": "https://github.com/allenai/OLMo-core/tree/0589a034f721f13383d4c1a519df9e6880691212/src/olmo_core/nn",
+        "version": "配置构造器、注意力、归一化、残差与FFN"
+      },
+      {
+        "title": "OLMo 2 1B固定配置",
+        "url": "https://huggingface.co/allenai/OLMo-2-0425-1B/blob/a1847dff35000b4271fa70afc5db10fd29fedbdf/config.json",
+        "version": "其余尺寸的固定配置见实验models.json"
+      }
+    ],
+    "slug": "models/olmo-history",
+    "link": "/zh-cn/models/olmo-history"
+  },
+  {
     "id": "paper-gemini-1",
     "title": "Gemini 1.0带读：多模态怎样训练，90分又是怎样算出来的",
     "description": "从图文条件预测读到小模型蒸馏、训练有效进度与共识路由，逐步分清预训练、后训练、推理策略和产品系统。",
@@ -2980,6 +3043,64 @@
     ],
     "slug": "papers/gemini-1",
     "link": "/zh-cn/papers/gemini-1"
+  },
+  {
+    "id": "model-olmo-3",
+    "title": "OLMo 3 与 3.1：沿着检查点，看清模型怎样形成",
+    "description": "从基础续写、思考回答和简洁对话的不同需求，追踪 OLMo 3 的数据阶段、混合注意力、后训练、资源与评测取舍。",
+    "kind": "model",
+    "part": "开放训练过程与模型演进",
+    "order": 120,
+    "family": "Ai2 OLMo",
+    "versions": [
+      "OLMo 3 Base 7B、32B及Think、Instruct、RL-Zero",
+      "OLMo 3.1 32B后训练分支；以报告v2公开范围为准"
+    ],
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-causal-attention",
+        "title": "亲手算一次因果 Attention",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      },
+      {
+        "id": "course-data-mixtures",
+        "title": "多种数据怎样混合，模型究竟读了几遍",
+        "link": "/zh-cn/course/08-data-pretraining/data-mixtures"
+      }
+    ],
+    "related": [
+      "model-olmo-history",
+      "lab-olmo-training",
+      "paper-olmo-3",
+      "lab-olmo-rl",
+      "course-hybrid-attention",
+      "course-continued-pretraining"
+    ],
+    "sources": [
+      {
+        "title": "Olmo 3",
+        "url": "https://arxiv.org/abs/2512.13961v2",
+        "version": "v2，2026-04-14，118页"
+      },
+      {
+        "title": "Olmo-3-1025-7B固定配置",
+        "url": "https://huggingface.co/allenai/Olmo-3-1025-7B/blob/a81bae42db3975be1671e27b9c9a56da1a9f980f/config.json",
+        "version": "a81bae42db3975be1671e27b9c9a56da1a9f980f"
+      },
+      {
+        "title": "Olmo-3-1125-32B固定配置",
+        "url": "https://huggingface.co/allenai/Olmo-3-1125-32B/blob/c2b61dae89a1ad10e4ad5653d0e46b590902607b/config.json",
+        "version": "c2b61dae89a1ad10e4ad5653d0e46b590902607b"
+      },
+      {
+        "title": "OLMo-core结构配置",
+        "url": "https://github.com/allenai/OLMo-core/blob/0589a034f721f13383d4c1a519df9e6880691212/src/olmo_core/nn/transformer/config.py",
+        "version": "0589a034；OLMo2/3构造器与llama_like"
+      }
+    ],
+    "slug": "models/olmo-3",
+    "link": "/zh-cn/models/olmo-3"
   },
   {
     "id": "paper-gemini-1-5",
@@ -3110,6 +3231,231 @@
     ],
     "slug": "papers/gemini-3",
     "link": "/zh-cn/papers/gemini-3"
+  },
+  {
+    "id": "lab-olmo-training",
+    "title": "用小数组检查 OLMo：归一化、z-loss和参数平均",
+    "description": "在CPU上跑通归一化轴、解析梯度、公共logit偏移更新和参数平均反例，再用发布配置计算参数、缓存和阶段成本。",
+    "kind": "lab",
+    "part": "从训练机制到资源核算",
+    "order": 124,
+    "environment": "Python 3.12；PyTorch 2.8.0 CPU",
+    "expectedObservation": "softmax对公共平移不变，z-loss会变；等价网络的参数平均可以失效；不同规模的缓存不必按参数量同比增长。",
+    "prerequisites": [
+      {
+        "id": "model-olmo-history",
+        "title": "OLMo 1到2的训练过程",
+        "link": "/zh-cn/models/olmo-history"
+      },
+      {
+        "id": "course-training-stability",
+        "title": "怎样排查训练不稳定",
+        "link": "/zh-cn/course/08-data-pretraining/training-stability"
+      }
+    ],
+    "related": [
+      "paper-olmo-1",
+      "paper-olmo-2",
+      "resource-memory-ledger",
+      "course-training-controlled-experiments"
+    ],
+    "sources": [
+      {
+        "title": "OLMo 2报告",
+        "url": "https://arxiv.org/pdf/2501.00656v3",
+        "version": "归一化、z-loss、退火与参数平均的方法来源"
+      },
+      {
+        "title": "固定CORE实现",
+        "url": "https://github.com/allenai/OLMo-core/tree/0589a034f721f13383d4c1a519df9e6880691212/src/olmo_core/nn",
+        "version": "对照真实模块；本实验为原创小数组实现"
+      },
+      {
+        "title": "本实验完整代码",
+        "url": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/47-olmo-training",
+        "version": "配置、检查、脚本与结果格式随仓库提供"
+      }
+    ],
+    "slug": "labs/olmo-training",
+    "link": "/zh-cn/labs/olmo-training"
+  },
+  {
+    "id": "lab-olmo-rl",
+    "title": "两个概率比、十个有效目标：手算 OLMoRL 的一次代理损失",
+    "description": "用四条原创给定轨迹检查剪裁、梯度、微批量分母与固定队列恢复，不下载模型权重。",
+    "kind": "lab",
+    "part": "后训练目标与数据流",
+    "order": 125,
+    "hardware": "CPU",
+    "code": "labs/48-olmo-rl",
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "paper-olmo-3",
+        "title": "带读 OLMo 3：怎样判断一批数据值得继续训练",
+        "link": "/zh-cn/papers/olmo-3"
+      },
+      {
+        "id": "course-torch-autograd",
+        "title": "自动求导：让手算的链式法则变成可检查的程序",
+        "link": "/zh-cn/course/04-neural-networks/autograd"
+      }
+    ],
+    "related": [
+      "model-olmo-3",
+      "course-loss-input-contracts",
+      "course-checkpoints-resume"
+    ],
+    "sources": [
+      {
+        "title": "Olmo 3",
+        "url": "https://arxiv.org/abs/2512.13961v2",
+        "version": "v2，p45式(1)/(2)，p109表49"
+      }
+    ],
+    "slug": "labs/olmo-rl",
+    "link": "/zh-cn/labs/olmo-rl"
+  },
+  {
+    "id": "paper-olmo-1",
+    "title": "带读 OLMo 第一代：把“开放训练”变成可以检查的问题",
+    "description": "沿21页原文核对数据流、检查点、评测归一化、BPB与后训练取舍，用具体算例区分开放程度、可复现条件和结论强度。",
+    "kind": "paper",
+    "part": "开放训练过程与模型报告",
+    "order": 128,
+    "originalTitle": "OLMo：Accelerating the Science of Language Models",
+    "originalUrl": "https://arxiv.org/pdf/2402.00838v4",
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "model-olmo-history",
+        "title": "OLMo 1到2的训练过程",
+        "link": "/zh-cn/models/olmo-history"
+      },
+      {
+        "id": "course-language-model-evaluation",
+        "title": "语言模型损失与困惑度",
+        "link": "/zh-cn/course/05-text-language/perplexity"
+      }
+    ],
+    "related": [
+      "paper-olmo-2",
+      "lab-olmo-training",
+      "lab-checkpoint-observer",
+      "course-data-provenance",
+      "course-training-controlled-experiments"
+    ],
+    "sources": [
+      {
+        "title": "OLMo第一代固定报告",
+        "url": "https://arxiv.org/pdf/2402.00838v4",
+        "version": "v4，21页；正文、参考文献、A—E附录"
+      },
+      {
+        "title": "固定官方训练实现",
+        "url": "https://github.com/allenai/OLMo/blob/090253dac6688f2532509daa7aa2eb5fae50e956/olmo/train.py",
+        "version": "训练循环、检查点与恢复相关实现"
+      },
+      {
+        "title": "固定官方模型实现",
+        "url": "https://github.com/allenai/OLMo/blob/090253dac6688f2532509daa7aa2eb5fae50e956/olmo/model.py",
+        "version": "实现阅读与本篇历史报告的版本分别记录"
+      }
+    ],
+    "slug": "papers/olmo-1",
+    "link": "/zh-cn/papers/olmo-1"
+  },
+  {
+    "id": "paper-olmo-2",
+    "title": "带读 OLMo 2：一次改进，究竟改了哪几个条件",
+    "description": "按58页报告追踪稳定性、数据筛选、中间训练、参数平均与后训练，重算关键实验，检查控制变量、资源分母和留出集。",
+    "kind": "paper",
+    "part": "开放训练过程与模型报告",
+    "order": 129,
+    "originalTitle": "2 OLMo 2 Furious",
+    "originalUrl": "https://arxiv.org/pdf/2501.00656v3",
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "model-olmo-history",
+        "title": "OLMo 1到2的训练过程",
+        "link": "/zh-cn/models/olmo-history"
+      },
+      {
+        "id": "course-training-controlled-experiments",
+        "title": "怎样设计训练对照",
+        "link": "/zh-cn/course/07-first-training/designing-controlled-experiments"
+      }
+    ],
+    "related": [
+      "paper-olmo-1",
+      "lab-olmo-training",
+      "course-training-stability",
+      "course-continued-pretraining",
+      "course-data-mixtures"
+    ],
+    "sources": [
+      {
+        "title": "OLMo 2报告",
+        "url": "https://arxiv.org/pdf/2501.00656v3",
+        "version": "v3，2025-10-08修订，58页"
+      },
+      {
+        "title": "固定OLMo损失实现",
+        "url": "https://github.com/allenai/OLMo/blob/090253dac6688f2532509daa7aa2eb5fae50e956/olmo/train.py",
+        "version": "旧训练器的普通与融合损失封装"
+      },
+      {
+        "title": "固定CORE交叉熵实现",
+        "url": "https://github.com/allenai/OLMo-core/blob/0589a034f721f13383d4c1a519df9e6880691212/src/olmo_core/nn/functional/cross_entropy_loss.py",
+        "version": "普通损失、mask和归约"
+      },
+      {
+        "title": "固定OLMo 2训练脚本",
+        "url": "https://github.com/allenai/OLMo-core/tree/0589a034f721f13383d4c1a519df9e6880691212/src/scripts/official/OLMo2",
+        "version": "32B预训练与退火脚本、README"
+      }
+    ],
+    "slug": "papers/olmo-2",
+    "link": "/zh-cn/papers/olmo-2"
+  },
+  {
+    "id": "paper-olmo-3",
+    "title": "带读 OLMo 3：怎样判断一批数据值得继续训练",
+    "description": "沿着代理指标、混合约束、microanneal、去污染和OLMoRL公式，检查数据选择与性能变化之间的证据。",
+    "kind": "paper",
+    "part": "开放训练过程与模型报告",
+    "order": 130,
+    "originalTitle": "Olmo 3",
+    "originalUrl": "https://arxiv.org/abs/2512.13961v2",
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "model-olmo-3",
+        "title": "OLMo 3 与 3.1：沿着检查点，看清模型怎样形成",
+        "link": "/zh-cn/models/olmo-3"
+      },
+      {
+        "id": "course-torch-autograd",
+        "title": "自动求导：让手算的链式法则变成可检查的程序",
+        "link": "/zh-cn/course/04-neural-networks/autograd"
+      }
+    ],
+    "related": [
+      "lab-olmo-rl",
+      "course-data-cleaning-dedup",
+      "course-sequence-packing",
+      "course-scaling-laws"
+    ],
+    "sources": [
+      {
+        "title": "Olmo 3",
+        "url": "https://arxiv.org/abs/2512.13961v2",
+        "version": "v2；全文118页，正文、附录、43图和55表"
+      }
+    ],
+    "slug": "papers/olmo-3",
+    "link": "/zh-cn/papers/olmo-3"
   },
   {
     "id": "course-files-paths-terminal",
