@@ -1,0 +1,41 @@
+{
+  "schema": "retention-chapter-synthetic-fixture-v1",
+  "status": "inputs-fixed-before-chapter-calculation; no training",
+  "date": "2026-09-20",
+  "paired_tasks": {
+    "old": {"both_correct": 5, "before_only": 3, "after_only": 2, "both_wrong": 2},
+    "new": {"both_correct": 1, "before_only": 0, "after_only": 3, "both_wrong": 0}
+  },
+  "answerability_independent_example": {
+    "answerable": {
+      "before": {"correct_answer": 8, "wrong_answer": 2, "abstain": 2},
+      "after": {"correct_answer": 6, "wrong_answer": 0, "abstain": 6}
+    },
+    "unanswerable": {
+      "before": {"wrong_answer": 3, "correct_abstain": 1},
+      "after": {"wrong_answer": 1, "correct_abstain": 3}
+    }
+  },
+  "zero_error_binomial": {"independent_trials": 20, "observed_errors": 0, "one_sided_alpha": 0.05},
+  "mixture_scalar_example": {
+    "new_loss": 1.0, "old_loss": 3.0, "old_weight": 0.25,
+    "new_gradient": [1.0, -2.0], "old_gradient": [-3.0, 1.0],
+    "learning_rate": 0.1,
+    "note": "These are prescribed local values and gradients, not measurements or a full global loss function. First-order changes are approximations."
+  },
+  "fixed_compute_mix": {"scored_tokens": 100000, "old_token_fraction": 0.25},
+  "fixed_new_exposure_mix": {"new_scored_tokens": 100000, "old_token_fraction": 0.25},
+  "evaluation_budget": {"base_models": 1, "candidate_models": 4, "prompts": 400, "generations_per_prompt": 3, "assumed_mean_input_tokens": 128, "assumed_mean_output_tokens": 96},
+  "validation_selection": [
+    {"recipe": "new_only", "old_score": 0.80, "new_score": 0.90, "cost_units": 1.0},
+    {"recipe": "mix_25", "old_score": 0.88, "new_score": 0.85, "cost_units": 1.0},
+    {"recipe": "mix_50", "old_score": 0.91, "new_score": 0.78, "cost_units": 1.0}
+  ],
+  "decision_rule": {"old_validation_floor": 0.87, "maximize": "new_validation_score_among_feasible", "tie": "lower_cost_then_list_order", "no_test_scores_present": true},
+  "limits": [
+    "Synthetic count examples are separate populations, not Lab54 outputs or measured model quality",
+    "No random generation, seed-dependent selection, optimization or new Lab number",
+    "Counts fixed before arithmetic; actual source values are read separately and identified by SHA",
+    "One-sided binomial bound requires fixed-n independent equal-rate sampling and is not applied to Lab54 clustered turns"
+  ]
+}
