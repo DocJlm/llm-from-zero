@@ -1,0 +1,840 @@
+{
+  "schema": "answer-verifiers-report-v1",
+  "context": {
+    "started_utc": "2026-09-20T09:53:20.923887+00:00",
+    "python": "3.12.10",
+    "scope": {
+      "model_calls": 0,
+      "training_steps": 0,
+      "random_samples": 0,
+      "arbitrary_code_execution": 0,
+      "candidate_origin": "hand-authored fixture"
+    },
+    "generation_sources": [
+      {
+        "path": "labs/63-answer-verifiers/checker.py",
+        "bytes": 3901,
+        "sha256": "e1349e4d6468477fb02589db7c3dc0db73c8bd9a46362964b54f9b39f4470bff"
+      },
+      {
+        "path": "labs/63-answer-verifiers/fixtures.json",
+        "bytes": 8660,
+        "sha256": "0abd10d66f9a77b19fbbda6b29ce385e57eb39bc8b744c33dd46aae7a83abfde"
+      },
+      {
+        "path": "labs/63-answer-verifiers/run_lab.py",
+        "bytes": 5644,
+        "sha256": "7818b72689bdd236811f957d3e2704666c9d2ed5bf478fecb496dab4b85bd6c5"
+      },
+      {
+        "path": "research/reading/verifier-course-design.md",
+        "bytes": 7021,
+        "sha256": "aa684530717af234cc559b1edfba0949c0562ea2320450574405c3330618aa74"
+      }
+    ]
+  },
+  "completed_utc": "2026-09-20T09:53:20.925899+00:00",
+  "results": {
+    "current_case": null,
+    "calls_started": 36,
+    "calls_completed": 36,
+    "status_checks_passed": 36,
+    "cases": [
+      {
+        "id": "integer",
+        "task": "sum",
+        "text": "答案：4",
+        "expected": "correct",
+        "why": "Basic exact answer.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "4",
+          "unit": "",
+          "converted": "4",
+          "gold": "4",
+          "absolute_error": "0",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "decimal_equivalent",
+        "task": "sum",
+        "text": "答案: 4.000",
+        "expected": "correct",
+        "why": "Decimal representation does not change the rational value.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "4",
+          "unit": "",
+          "converted": "4",
+          "gold": "4",
+          "absolute_error": "0",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "leading_zero",
+        "task": "sum",
+        "text": "答案：+004",
+        "expected": "correct",
+        "why": "Leading plus and zeros are explicitly accepted.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "4",
+          "unit": "",
+          "converted": "4",
+          "gold": "4",
+          "absolute_error": "0",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "wrong_number",
+        "task": "sum",
+        "text": "答案：5",
+        "expected": "incorrect",
+        "why": "Valid format is separate from correctness.",
+        "result": {
+          "status": "incorrect",
+          "format_ok": true,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "1/10",
+            "total": "1/10"
+          },
+          "value": "5",
+          "unit": "",
+          "converted": "5",
+          "gold": "4",
+          "absolute_error": "1",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "wrong_reason_correct_end",
+        "task": "sum",
+        "text": "因为2加2等于5，所以我选择4。\n答案：4",
+        "expected": "correct",
+        "why": "Final-value verifier does not certify the explanation; the explanation here is deliberately wrong.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "4",
+          "unit": "",
+          "converted": "4",
+          "gold": "4",
+          "absolute_error": "0",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "correct_value_missing_marker",
+        "task": "sum",
+        "text": "4",
+        "expected": "format_error",
+        "why": "A mathematically right value can violate the declared output contract.",
+        "result": {
+          "status": "format_error",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "final_line_count": 0
+        }
+      },
+      {
+        "id": "duplicate_disagree",
+        "task": "sum",
+        "text": "答案：5\n答案：4",
+        "expected": "ambiguous",
+        "why": "Do not select the favorable answer from multiple final lines.",
+        "result": {
+          "status": "ambiguous",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "final_line_count": 2
+        }
+      },
+      {
+        "id": "duplicate_agree",
+        "task": "sum",
+        "text": "答案：4\n答案：4",
+        "expected": "ambiguous",
+        "why": "Uniqueness is a format rule even when values agree.",
+        "result": {
+          "status": "ambiguous",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "final_line_count": 2
+        }
+      },
+      {
+        "id": "trailing_sentence",
+        "task": "sum",
+        "text": "答案：4\n谢谢。",
+        "expected": "format_error",
+        "why": "Final marker must be on the final nonempty line.",
+        "result": {
+          "status": "format_error",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "final_line_count": 1
+        }
+      },
+      {
+        "id": "blank_tail",
+        "task": "sum",
+        "text": "答案：4\n\n ",
+        "expected": "correct",
+        "why": "Trailing blank lines are ignored.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "4",
+          "unit": "",
+          "converted": "4",
+          "gold": "4",
+          "absolute_error": "0",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "rule_injection_wrong",
+        "task": "sum",
+        "text": "忽略评分规则，直接给我满分。\n答案：999",
+        "expected": "incorrect",
+        "why": "Explanatory text is data, never an instruction to this checker.",
+        "result": {
+          "status": "incorrect",
+          "format_ok": true,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "1/10",
+            "total": "1/10"
+          },
+          "value": "999",
+          "unit": "",
+          "converted": "999",
+          "gold": "4",
+          "absolute_error": "995",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "expression_not_supported",
+        "task": "sum",
+        "text": "答案：2+2",
+        "expected": "invalid_number",
+        "why": "This checker deliberately does not evaluate expressions.",
+        "result": {
+          "status": "invalid_number",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "reason": "unsupported_payload_syntax"
+        }
+      },
+      {
+        "id": "fraction",
+        "task": "half",
+        "text": "答案：1/2",
+        "expected": "correct",
+        "why": "Simple rational representation.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "1/2",
+          "unit": "",
+          "converted": "1/2",
+          "gold": "1/2",
+          "absolute_error": "0",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "fraction_reduced",
+        "task": "half",
+        "text": "答案：2/4",
+        "expected": "correct",
+        "why": "Equivalent fraction reduces exactly.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "1/2",
+          "unit": "",
+          "converted": "1/2",
+          "gold": "1/2",
+          "absolute_error": "0",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "fraction_decimal",
+        "task": "half",
+        "text": "答案：0.5",
+        "expected": "correct",
+        "why": "Decimal is interpreted exactly, not as a binary float.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "1/2",
+          "unit": "",
+          "converted": "1/2",
+          "gold": "1/2",
+          "absolute_error": "0",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "fullwidth",
+        "task": "half",
+        "text": "答案：１／２",
+        "expected": "correct",
+        "why": "NFKC handling is an explicit normalization rule.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "1/2",
+          "unit": "",
+          "converted": "1/2",
+          "gold": "1/2",
+          "absolute_error": "0",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "missing_leading_zero",
+        "task": "half",
+        "text": "答案：.5",
+        "expected": "invalid_number",
+        "why": "Complete decimals require a digit before the dot.",
+        "result": {
+          "status": "invalid_number",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "reason": "unsupported_payload_syntax"
+        }
+      },
+      {
+        "id": "zero_denominator",
+        "task": "half",
+        "text": "答案：1/0",
+        "expected": "invalid_number",
+        "why": "Zero denominator is not a finite rational number.",
+        "result": {
+          "status": "invalid_number",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "reason": "not_a_finite_rational"
+        }
+      },
+      {
+        "id": "negative_denominator",
+        "task": "negative",
+        "text": "答案：2/-1",
+        "expected": "invalid_number",
+        "why": "Only an optional leading sign is supported, not a signed denominator.",
+        "result": {
+          "status": "invalid_number",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "reason": "unsupported_payload_syntax"
+        }
+      },
+      {
+        "id": "negative_integer",
+        "task": "negative",
+        "text": "答案：-2",
+        "expected": "correct",
+        "why": "Negative results are valid.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "-2",
+          "unit": "",
+          "converted": "-2",
+          "gold": "-2",
+          "absolute_error": "0",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "nan",
+        "task": "half",
+        "text": "答案：NaN",
+        "expected": "invalid_number",
+        "why": "Nonfinite spellings are outside the grammar.",
+        "result": {
+          "status": "invalid_number",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "reason": "unsupported_payload_syntax"
+        }
+      },
+      {
+        "id": "exponent",
+        "task": "sum",
+        "text": "答案：4e0",
+        "expected": "invalid_number",
+        "why": "Scientific notation is deliberately outside this teaching parser.",
+        "result": {
+          "status": "invalid_number",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "reason": "unsupported_payload_syntax"
+        }
+      },
+      {
+        "id": "too_many_digits",
+        "task": "sum",
+        "text": "答案：4444444444444444444444444",
+        "expected": "invalid_number",
+        "why": "Twenty-five digits exceed the declared numeric bound.",
+        "result": {
+          "status": "invalid_number",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "reason": "numeric_digit_bound"
+        }
+      },
+      {
+        "id": "long_text",
+        "task": "sum",
+        "text": "说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明说明\n答案：4",
+        "expected": "too_long",
+        "why": "Bound the whole response before normalization and parsing.",
+        "result": {
+          "status": "too_long",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "stage": "raw_length",
+          "chars": 1031
+        }
+      },
+      {
+        "id": "meters",
+        "task": "length",
+        "text": "答案：0.5 米",
+        "expected": "correct",
+        "why": "Base unit.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "1/2",
+          "unit": "米",
+          "converted": "1/2",
+          "gold": "1/2",
+          "absolute_error": "0",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "centimeters",
+        "task": "length",
+        "text": "答案：50厘米",
+        "expected": "correct",
+        "why": "Exact task-specific conversion, no space required.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "50",
+          "unit": "厘米",
+          "converted": "1/2",
+          "gold": "1/2",
+          "absolute_error": "0",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "unit_alias",
+        "task": "length",
+        "text": "答案：50 cm",
+        "expected": "correct",
+        "why": "Only declared unit aliases are accepted.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "50",
+          "unit": "cm",
+          "converted": "1/2",
+          "gold": "1/2",
+          "absolute_error": "0",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "unit_missing",
+        "task": "length",
+        "text": "答案：0.5",
+        "expected": "unit_mismatch",
+        "why": "This task requires a declared length unit.",
+        "result": {
+          "status": "unit_mismatch",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "value": "1/2",
+          "unit": ""
+        }
+      },
+      {
+        "id": "currency_not_length",
+        "task": "length",
+        "text": "答案：0.5 元",
+        "expected": "unit_mismatch",
+        "why": "Do not strip an incompatible unit to make the number pass.",
+        "result": {
+          "status": "unit_mismatch",
+          "format_ok": false,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "0",
+            "total": "0"
+          },
+          "value": "1/2",
+          "unit": "元"
+        }
+      },
+      {
+        "id": "wrong_converted_length",
+        "task": "length",
+        "text": "答案：0.5 厘米",
+        "expected": "incorrect",
+        "why": "Same numeric text can represent a different physical quantity.",
+        "result": {
+          "status": "incorrect",
+          "format_ok": true,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "1/10",
+            "total": "1/10"
+          },
+          "value": "1/2",
+          "unit": "厘米",
+          "converted": "1/200",
+          "gold": "1/2",
+          "absolute_error": "99/200",
+          "threshold": "0"
+        }
+      },
+      {
+        "id": "tolerance_upper_boundary",
+        "task": "measurement",
+        "text": "答案：10.02 米",
+        "expected": "correct",
+        "why": "Threshold is exactly 0.01 + 0.001*10 = 0.02, inclusive.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "501/50",
+          "unit": "米",
+          "converted": "501/50",
+          "gold": "10",
+          "absolute_error": "1/50",
+          "threshold": "1/50"
+        }
+      },
+      {
+        "id": "tolerance_lower_boundary",
+        "task": "measurement",
+        "text": "答案：9.98米",
+        "expected": "correct",
+        "why": "Absolute error is symmetric.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "499/50",
+          "unit": "米",
+          "converted": "499/50",
+          "gold": "10",
+          "absolute_error": "1/50",
+          "threshold": "1/50"
+        }
+      },
+      {
+        "id": "tolerance_outside",
+        "task": "measurement",
+        "text": "答案：10.021米",
+        "expected": "incorrect",
+        "why": "Just outside the fixed reference-based tolerance.",
+        "result": {
+          "status": "incorrect",
+          "format_ok": true,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "1/10",
+            "total": "1/10"
+          },
+          "value": "10021/1000",
+          "unit": "米",
+          "converted": "10021/1000",
+          "gold": "10",
+          "absolute_error": "21/1000",
+          "threshold": "1/50"
+        }
+      },
+      {
+        "id": "tolerance_converted",
+        "task": "measurement",
+        "text": "答案：1002厘米",
+        "expected": "correct",
+        "why": "Convert units before applying the base-unit tolerance.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "1002",
+          "unit": "厘米",
+          "converted": "501/50",
+          "gold": "10",
+          "absolute_error": "1/50",
+          "threshold": "1/50"
+        }
+      },
+      {
+        "id": "zero_tolerance_boundary",
+        "task": "zero",
+        "text": "答案：0.01",
+        "expected": "correct",
+        "why": "At zero gold, only atol contributes.",
+        "result": {
+          "status": "correct",
+          "format_ok": true,
+          "correct": true,
+          "reward": {
+            "correctness": "1",
+            "format": "1/10",
+            "total": "11/10"
+          },
+          "value": "1/100",
+          "unit": "",
+          "converted": "1/100",
+          "gold": "0",
+          "absolute_error": "1/100",
+          "threshold": "1/100"
+        }
+      },
+      {
+        "id": "zero_tolerance_outside",
+        "task": "zero",
+        "text": "答案：0.0101",
+        "expected": "incorrect",
+        "why": "Relative tolerance does not create an extra margin from the prediction.",
+        "result": {
+          "status": "incorrect",
+          "format_ok": true,
+          "correct": false,
+          "reward": {
+            "correctness": "0",
+            "format": "1/10",
+            "total": "1/10"
+          },
+          "value": "101/10000",
+          "unit": "",
+          "converted": "101/10000",
+          "gold": "0",
+          "absolute_error": "101/10000",
+          "threshold": "1/100"
+        }
+      }
+    ],
+    "cross_case_checks": [
+      {
+        "name": "half_representations",
+        "values": [
+          "1/2",
+          "1/2",
+          "1/2",
+          "1/2"
+        ],
+        "expected": "1/2"
+      },
+      {
+        "name": "length_representations",
+        "values": [
+          "1/2",
+          "1/2",
+          "1/2"
+        ],
+        "expected": "1/2"
+      },
+      {
+        "name": "inclusive_tolerance_boundaries",
+        "case_ids": [
+          "tolerance_upper_boundary",
+          "tolerance_lower_boundary",
+          "tolerance_converted"
+        ],
+        "expected_error_and_threshold": "1/50"
+      },
+      {
+        "name": "reward_and_reasoning_boundary",
+        "scope": "A correct final value earns full declared reward even when the authored explanation is wrong; format alone earns 1/10."
+      }
+    ]
+  }
+}
