@@ -9861,6 +9861,7 @@
       }
     ],
     "related": [
+      "course-inference-affine-quantization",
       "course-pipeline-parallel-training",
       "course-compute-and-bandwidth",
       "course-rotary-long-context",
@@ -9887,5 +9888,110 @@
     ],
     "slug": "course/13-inference-deployment/serving-schedule",
     "link": "/zh-cn/course/13-inference-deployment/serving-schedule"
+  },
+  {
+    "id": "course-inference-affine-quantization",
+    "title": "把一个数存成4位，究竟怎样还原",
+    "description": "从五个数算清尺度、零点、舍入与裁剪，再沿一份矩阵比较量化粒度，数清打包、尾组和尺度占用的字节。",
+    "kind": "course",
+    "part": "第十三编 · 推理与端侧部署",
+    "order": 1306,
+    "prerequisites": [
+      {
+        "id": "course-inference-serving-schedule",
+        "title": "一个人还没答完，下一位能进来吗",
+        "link": "/zh-cn/course/13-inference-deployment/serving-schedule"
+      },
+      {
+        "id": "course-qlora-quantized-base",
+        "title": "基座用低精度保存：QLoRA 怎样继续反传",
+        "link": "/zh-cn/course/10-finetuning/qlora-quantized-base"
+      }
+    ],
+    "related": [
+      "course-inference-quantization-methods",
+      "course-training-precision",
+      "course-inference-kv-cache",
+      "course-compute-and-bandwidth"
+    ],
+    "goals": [
+      "按明确约定把实数编码成整数，并从整数码恢复近似值",
+      "区分尺度、零点、舍入、裁剪和量化粒度各自改变什么",
+      "沿同一矩阵对照权重误差与给定输入的输出误差",
+      "分清权重、激活、KV的存储精度和实际运算精度",
+      "把打包码、尺度、零点、尾槽和临时解码分开算账"
+    ],
+    "code": "labs/77-affine-quantization/affine_quantization.py",
+    "sources": [
+      {
+        "title": "PyTorch 量化观察器与参数计算",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/ao/quantization/observer.py",
+        "version": "v2.8.0；采用的qparams函数及MinMax/PerChannel调用范围"
+      },
+      {
+        "title": "PyTorch 标量仿射量化",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/aten/src/ATen/native/quantized/AffineQuantizerBase.cpp",
+        "version": "v2.8.0；非FBGEMM整数零点分支与反量化函数"
+      },
+      {
+        "title": "QLoRA",
+        "url": "https://arxiv.org/abs/2305.14314v1",
+        "version": "v1；NF4与双量化沿用1005章原始阅读"
+      }
+    ],
+    "slug": "course/13-inference-deployment/affine-quantization",
+    "link": "/zh-cn/course/13-inference-deployment/affine-quantization"
+  },
+  {
+    "id": "course-inference-quantization-methods",
+    "title": "哪些数值得多留一点精度",
+    "description": "沿同一个线性层比较离群特征分解、等价缩放和校准重建，推导LLM.int8、SmoothQuant、GPTQ与AWQ各自在优化什么。",
+    "kind": "course",
+    "part": "第十三编 · 推理与端侧部署",
+    "order": 1307,
+    "prerequisites": [
+      {
+        "id": "course-inference-affine-quantization",
+        "title": "把一个数存成4位，究竟怎样还原",
+        "link": "/zh-cn/course/13-inference-deployment/affine-quantization"
+      }
+    ],
+    "related": [
+      "course-inference-prefill-decode",
+      "course-qlora-quantized-base",
+      "course-training-precision"
+    ],
+    "goals": [
+      "沿输入特征轴说明离群值为什么影响量化及怎样分开处理",
+      "证明配对缩放的量化前等价，并写出量化后的误差项",
+      "从局部输出重建目标推导逐坐标误差补偿",
+      "区分校准、搜索、量化训练与不同尺度的保存和计算代价",
+      "用统一条件比较原始证据，避免把历史速度比当作无条件保证"
+    ],
+    "code": "labs/77-affine-quantization/affine_quantization.py",
+    "sources": [
+      {
+        "title": "LLM.int8 — 8-bit Matrix Multiplication for Transformers at Scale",
+        "url": "https://arxiv.org/abs/2208.07339v2",
+        "version": "v2；正文、附录A–F及图表"
+      },
+      {
+        "title": "SmoothQuant — Accurate and Efficient Post-Training Quantization for Large Language Models",
+        "url": "https://arxiv.org/abs/2211.10438v7",
+        "version": "v7；主方法、O1–O3、后补模型结果与附录A"
+      },
+      {
+        "title": "GPTQ — Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+        "url": "https://arxiv.org/abs/2210.17323v2",
+        "version": "v2；局部重建目标、Algorithm1与附录"
+      },
+      {
+        "title": "AWQ — Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration",
+        "url": "https://arxiv.org/abs/2306.00978v6",
+        "version": "v6；官方作者入口所指固定修订，方法与图表"
+      }
+    ],
+    "slug": "course/13-inference-deployment/quantization-methods",
+    "link": "/zh-cn/course/13-inference-deployment/quantization-methods"
   }
 ]

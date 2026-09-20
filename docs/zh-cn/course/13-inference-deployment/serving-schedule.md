@@ -16,6 +16,7 @@ prerequisites:
     title: 一次更新慢在哪里，怎样把时间量清楚
     link: /zh-cn/course/12-training-systems/training-profiling
 related:
+  - course-inference-affine-quantization
   - course-pipeline-parallel-training
   - course-compute-and-bandwidth
   - course-rotary-long-context
@@ -554,3 +555,5 @@ C正在执行时收到取消，调度器把它从下一轮候选里移除了。�
 Orca的36.9倍是原硬件、175B配置、合成长度/到达、指定基线与190ms/token归一化中位延迟横截面的结果。自己的模型、负载和基线不同，就没有理由复制这个倍数。它适合用来学习实验怎样定义，不能作为无条件的性能承诺。
 
 </details>
+
+调度决定同一批资源怎样分给请求。下一章继续看另一条节省空间的办法：[把权重存成4位时，程序究竟留下了哪些数字](/zh-cn/course/13-inference-deployment/affine-quantization)。
