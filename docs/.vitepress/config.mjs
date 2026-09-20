@@ -15,7 +15,10 @@ export default defineConfig({
   lastUpdated: true,
   ignoreDeadLinks: false,
   sitemap: { hostname: 'https://docjlm.github.io/llm-from-zero/' },
-  head: [['meta', { name: 'theme-color', content: '#0071e3' }]],
+  head: [
+    ['meta', { name: 'theme-color', content: '#0071e3' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/llm-from-zero/favicon.svg' }]
+  ],
   markdown: { codeCopyButtonTitle: '复制代码', config: md => {
     md.use(katex, { throwOnError: true, trust: false, transformer: checkMathOutput })
     md.use(mermaidFences)
