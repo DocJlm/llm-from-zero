@@ -8997,5 +8997,73 @@
     ],
     "slug": "course/12-training-systems/kernel-tiles",
     "link": "/zh-cn/course/12-training-systems/kernel-tiles"
+  },
+  {
+    "id": "course-flash-attention",
+    "title": "不用存下整张表，怎样算出同一个Attention",
+    "description": "从一行注意力的分块加权和出发，推导在线softmax、空行与因果边界、反向重计算，再说明FlashAttention的搬运量、FA2的并行分工和真实GPU比较条件。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1208,
+    "prerequisites": [
+      {
+        "id": "course-causal-attention",
+        "title": "亲手算一次因果 Attention：Q、K、V 与不能偷看的位置",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      },
+      {
+        "id": "course-activation-recompute",
+        "title": "少留一些中间结果，反向时再算回来",
+        "link": "/zh-cn/course/12-training-systems/activation-recompute"
+      },
+      {
+        "id": "course-kernel-tiles",
+        "title": "让一小块数据算完，再写回去",
+        "link": "/zh-cn/course/12-training-systems/kernel-tiles"
+      }
+    ],
+    "related": [
+      "course-compute-and-bandwidth",
+      "course-training-profiling",
+      "course-training-precision",
+      "course-training-memory-lifecycle"
+    ],
+    "goals": [
+      "用最大值、分母和未归一化加权和合并两个注意力块",
+      "区分空块、空行、因果边界和不完整尾块",
+      "从输出与行归一化量推导按块重建概率和梯度",
+      "解释线性保存量与二次计算、总搬运量之间的区别",
+      "分清FA2的查询行并行、warp分工与后续硬件优化",
+      "为同算子、同精度的CPU数学和GPU性能对照规定条件"
+    ],
+    "sources": [
+      {
+        "title": "FlashAttention — Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "url": "https://arxiv.org/pdf/2205.14135v2",
+        "version": "v2；第4–6页方法与IO，第18–24页反向与证明，第26–34页实验条件"
+      },
+      {
+        "title": "FlashAttention-2 — Faster Attention with Better Parallelism and Work Partitioning",
+        "url": "https://arxiv.org/pdf/2307.08691v1",
+        "version": "v1；第3–9页方法，第10–13页测量；正文按明确变量定义推导"
+      },
+      {
+        "title": "FlashAttention官方接口与在线softmax实现",
+        "url": "https://github.com/Dao-AILab/flash-attention/tree/edb5c76ee329b18ed95d1f7ea9aa522a1331ab7d",
+        "version": "固定2026-09-20快照；README、softmax.h、mask.h及已记录的前向/接口/测试片段"
+      },
+      {
+        "title": "FlashAttention-3作者说明",
+        "url": "https://tridao.me/blog/2024/flash3/",
+        "version": "仅采用Hopper异步重叠与精度边界的定性说明"
+      },
+      {
+        "title": "FlashAttention-4作者说明",
+        "url": "https://tridao.me/blog/2026/flash4/",
+        "version": "仅采用不均衡硬件资源增长与调度的定性说明"
+      }
+    ],
+    "slug": "course/12-training-systems/flash-attention",
+    "link": "/zh-cn/course/12-training-systems/flash-attention"
   }
 ]
