@@ -22,8 +22,14 @@
 
 来源范围继承已接收的Roofline研究；作者新增读取的是固定CUDA缓存的特定存储/合并/寄存器/并发段，不冒称整册CUDA手册通读。主代理完整读取作者check所列范围与一次标准库十组算术检查记录，未重新运行这些算例。
 
+作者最终候选34,791字节，SHA256 `06f37326e61ff51e5134e6fd233fe15554729cc8decd7457e95155d04c2e0c91`，主代理核身份后接入。作者修正了表头紧贴文本导致上标未渲染的问题、练习5标题与练习6每秒FLOP措辞；独立全文审读又指出合并强度须就地说明同FLOP口径/同存储边界，作者补一句并由独立代理有限差异闭合。主代理全文读取最终独立审查 `training-systems-roofline-chapter-independent-review.md`（SHA `638276ac10604552ef71b00cc7348152817537f61b79ae4bb4b634d5c3701d0d`），并读完作者handoff与check追加记录。
+
+正式稿去掉制作draft标识和维护注释，添加假想图与说明。初次浏览器发现1201/1202各1处、1203五处宽公式，主代理只改数学排版；静态38/45/136公式及18答案仍通过。正式接入差异与最终网页结果另外记录，冻结作者稿不随排版改写。
+
 ## 原创公式图
 
 主代理以Matplotlib生成 `docs/public/images/training-systems/roofline-hypothetical.svg`；源程序为 `research/draw-training-roofline.py`，PNG预览为 `reading/training-systems-roofline-figure.png`。实际运行一次并查看完整预览，中文、对数刻度、两空心点与说明无遮挡。图明确采用假想P=2 TFLOP/s、B=100 GB/s；I=2时屋顶0.2，I=20时屋顶2。没有设备测量，没有把空心点画成实测成绩。
 
 图的生成只计算公式、绘制曲线；不导入torch、不产生训练或速度数据。图片将在正式稿中给出同等信息的中文alt和正文说明，并由网站检查GitHub Pages仓库前缀下的资源路径与放大阅读。
+
+生成SVG带有Matplotlib输出的行末空白，第一次Git空白检查因此失败；主代理去掉行末空白，并在生成脚本加入同样规范化。用标准库XML比较所有path的规范化d坐标，前后几何一致；不重绘数据、不改曲线或PNG预览。图片与前两章候选随后实际push至 `f37798e`。首次三页本地链接检查把图片误按docs页面路径解析，修正校验器的public/images映射后通过；没有以忽略不存在图片的方式绕过检查。

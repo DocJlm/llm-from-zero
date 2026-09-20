@@ -8564,5 +8564,182 @@
     ],
     "slug": "course/11-reinforcement/evaluating-reasoning-training",
     "link": "/zh-cn/course/11-reinforcement/evaluating-reasoning-training"
+  },
+  {
+    "id": "course-training-step-execution",
+    "title": "一次参数更新，程序到底做了什么",
+    "description": "沿着一个完整小解码器的两次更新，追踪模块形状、反向依赖和状态出现的时点，学会区分计算图、保存对象与真实设备执行。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1201,
+    "prerequisites": [
+      {
+        "id": "course-decoder-block",
+        "title": "把模块接起来：一个完整的微型解码器",
+        "link": "/zh-cn/course/06-transformer/decoder-block"
+      },
+      {
+        "id": "course-torch-training-step",
+        "title": "一次训练更新：前向、损失、反传与SGD各做了什么",
+        "link": "/zh-cn/course/04-neural-networks/training-step"
+      },
+      {
+        "id": "course-architecture-budgets",
+        "title": "模型变大之前，先把预算和对照算清",
+        "link": "/zh-cn/course/09-modern-architectures/architecture-budgets"
+      }
+    ],
+    "related": [
+      "course-training-memory-lifecycle",
+      "course-compute-and-bandwidth",
+      "course-moving-training-to-gpu",
+      "course-checkpoints-resume",
+      "course-rl-resource-costs"
+    ],
+    "goals": [
+      "沿输入、注意力、FFN和输出头追踪一次真实前向的形状",
+      "根据矩阵梯度说明反向为何需要部分前向数据",
+      "区分前向、反向、参数更新和清理各自改变的对象",
+      "用两个连续更新解释首步与后续步骤的状态差异",
+      "判断观察钩子与保存结果能够支持多大范围的结论"
+    ],
+    "code": "labs/66-training-execution/observe.py",
+    "sources": [
+      {
+        "title": "PyTorch Autograd mechanics",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/docs/source/notes/autograd.rst",
+        "version": "v2.8.0；计算图、saved tensors与hooks的采用范围"
+      },
+      {
+        "title": "PyTorch saved_tensors_hooks实现与合同",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/autograd/graph.py#L238-L319",
+        "version": "v2.8.0；完整类，含pack/unpack和引用约束"
+      },
+      {
+        "title": "PyTorch Adam状态初始化",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/optim/adam.py#L138-L211",
+        "version": "v2.8.0；本实验AdamW共用的状态初始化路径"
+      }
+    ],
+    "slug": "course/12-training-systems/training-step-execution",
+    "link": "/zh-cn/course/12-training-systems/training-step-execution"
+  },
+  {
+    "id": "course-training-memory-lifecycle",
+    "title": "为什么能加载，却不能完成一次更新",
+    "description": "沿小解码器的两次实际更新，分清权重、梯度、Adam状态、保存的中间结果和共享存储，再解释GPU的allocated、reserved与峰值。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1202,
+    "prerequisites": [
+      {
+        "id": "course-training-step-execution",
+        "title": "一次参数更新，程序到底做了什么",
+        "link": "/zh-cn/course/12-training-systems/training-step-execution"
+      },
+      {
+        "id": "course-moving-training-to-gpu",
+        "title": "把同一训练任务搬到GPU：设备、精度、分母和计时",
+        "link": "/zh-cn/course/07-first-training/moving-training-to-gpu"
+      }
+    ],
+    "related": [
+      "course-compute-and-bandwidth",
+      "course-architecture-budgets",
+      "course-rl-resource-costs",
+      "resource-memory-ledger"
+    ],
+    "goals": [
+      "按阶段说明参数、梯度、Adam历史状态和保存的中间结果为什么还在",
+      "区分逻辑元素载荷、共享storage与分配器读数",
+      "从Lab66字段核对首次状态创建、清梯度和第二次前向",
+      "给资源估算写明精度、训练方式、共享关系和未计入项目",
+      "判断一份内存记录能否支持峰值或释放结论"
+    ],
+    "code": "labs/66-training-execution/observe.py",
+    "sources": [
+      {
+        "title": "PyTorch Autograd mechanics",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/docs/source/notes/autograd.rst",
+        "version": "v2.8.0；history、saved tensors、grad modes、in-place和saved-tensors hooks相关范围"
+      },
+      {
+        "title": "PyTorch Tensor Views",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/docs/source/tensor_view.rst",
+        "version": "v2.8.0；全文"
+      },
+      {
+        "title": "PyTorch Adam与Optimizer实现",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/optim/adam.py",
+        "version": "v2.8.0；初始化、参数筛选、单张量更新及分派；并核AdamW与zero_grad相关源码"
+      },
+      {
+        "title": "PyTorch CUDA memory接口",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/cuda/memory.py",
+        "version": "v2.8.0；统计、峰值重置、history和snapshot相关函数"
+      }
+    ],
+    "slug": "course/12-training-systems/training-memory-lifecycle",
+    "link": "/zh-cn/course/12-training-systems/training-memory-lifecycle"
+  },
+  {
+    "id": "course-compute-and-bandwidth",
+    "title": "算得少，为什么不一定更快",
+    "description": "从三个逐元素步骤的中间结果开始，分开计算运算量、跨层搬运和时间下界，再用矩阵复用与串行阶段解释Roofline能回答什么。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1203,
+    "prerequisites": [
+      {
+        "id": "course-training-step-execution",
+        "title": "一次参数更新，程序到底做了什么",
+        "link": "/zh-cn/course/12-training-systems/training-step-execution"
+      },
+      {
+        "id": "course-training-memory-lifecycle",
+        "title": "为什么能加载，却不能完成一次更新",
+        "link": "/zh-cn/course/12-training-systems/training-memory-lifecycle"
+      },
+      {
+        "id": "course-architecture-budgets",
+        "title": "模型变大之前，先把预算和对照算清",
+        "link": "/zh-cn/course/09-modern-architectures/architecture-budgets"
+      }
+    ],
+    "related": [
+      "course-moving-training-to-gpu",
+      "course-rl-resource-costs",
+      "course-residual-normalization-ffn"
+    ],
+    "goals": [
+      "分开统计运算次数、活跃内存和跨指定存储边界的搬运字节",
+      "用相容的运算路径、精度和单位推导Roofline屋顶与时间下界",
+      "解释融合、分块和布局怎样影响搬运及并行条件",
+      "根据阶段依赖组合资源下界，并说清纸面估算还缺哪些测量"
+    ],
+    "sources": [
+      {
+        "title": "Roofline — An Insightful Visual Performance Model for Multicore Architectures",
+        "url": "https://doi.org/10.1145/1498765.1498785",
+        "version": "CACM 52(4), 2009；正文65—76页，采用66—70及74—75页的计量与限制"
+      },
+      {
+        "title": "Roofline — An Insightful Visual Performance Model for Floating-Point Programs and Multicore Architectures",
+        "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/Archive/EECS-2008-134.pdf",
+        "version": "UCB/EECS-2008-134；附录A.1—A.2的流量计量与不均衡讨论"
+      },
+      {
+        "title": "CUDA C++ Best Practices Guide",
+        "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+        "version": "固定13.4网页；9.2、10.2开头及表1、10.2.1开头、10.2.3.1、10.2.7、11.1开头与11.1.1相关段"
+      },
+      {
+        "title": "NVIDIA Nsight Compute Profiling Guide",
+        "url": "https://docs.nvidia.com/nsight-compute/ProfilingGuide/#roofline-charts",
+        "version": "固定2026.3.1网页；2.9—2.9.2，Roofline路径与计量说明"
+      }
+    ],
+    "slug": "course/12-training-systems/compute-and-bandwidth",
+    "link": "/zh-cn/course/12-training-systems/compute-and-bandwidth"
   }
 ]
