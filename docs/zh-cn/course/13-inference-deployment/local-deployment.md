@@ -16,6 +16,7 @@ prerequisites:
     title: 把一个数存成4位，究竟怎样还原
     link: /zh-cn/course/13-inference-deployment/affine-quantization
 related:
+  - course-inference-model-service
   - model-qwen3
   - paper-qwen3
   - lab-qwen3

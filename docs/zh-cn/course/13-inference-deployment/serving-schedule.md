@@ -16,6 +16,7 @@ prerequisites:
     title: 一次更新慢在哪里，怎样把时间量清楚
     link: /zh-cn/course/12-training-systems/training-profiling
 related:
+  - course-inference-model-service
   - course-inference-affine-quantization
   - course-pipeline-parallel-training
   - course-compute-and-bandwidth

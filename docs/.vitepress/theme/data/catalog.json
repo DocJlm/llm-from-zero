@@ -9863,6 +9863,7 @@
       }
     ],
     "related": [
+      "course-inference-model-service",
       "course-inference-affine-quantization",
       "course-pipeline-parallel-training",
       "course-compute-and-bandwidth",
@@ -10075,6 +10076,7 @@
       }
     ],
     "related": [
+      "course-inference-model-service",
       "model-qwen3",
       "paper-qwen3",
       "lab-qwen3",
@@ -10109,5 +10111,68 @@
     ],
     "slug": "course/13-inference-deployment/local-deployment",
     "link": "/zh-cn/course/13-inference-deployment/local-deployment"
+  },
+  {
+    "id": "course-inference-model-service",
+    "title": "让学习助手接住别的程序发来的问题",
+    "description": "从一个常驻模型进程开始，读懂HTTP请求与流式返回，再处理并发、等待、取消和服务记录。",
+    "kind": "course",
+    "part": "第十三编 · 推理与端侧部署",
+    "order": 1310,
+    "prerequisites": [
+      {
+        "id": "course-inference-local-deployment",
+        "title": "把学习助手放到自己的电脑上",
+        "link": "/zh-cn/course/13-inference-deployment/local-deployment"
+      },
+      {
+        "id": "course-inference-request-lifecycle",
+        "title": "发出一个问题以后，模型程序依次做什么",
+        "link": "/zh-cn/course/13-inference-deployment/request-lifecycle"
+      },
+      {
+        "id": "course-inference-serving-schedule",
+        "title": "一个人还没答完，下一位能进来吗",
+        "link": "/zh-cn/course/13-inference-deployment/serving-schedule"
+      }
+    ],
+    "related": [
+      "model-qwen3",
+      "lab-qwen3",
+      "course-inference-prefill-decode",
+      "course-inference-kv-cache"
+    ],
+    "goals": [
+      "区分模型进程、客户端、地址、端口和一次请求",
+      "固定模型与服务环境，并分层检查是否就绪",
+      "解释普通JSON和SSE流的不同边界",
+      "保留部分输出、停止原因、错误及原始响应",
+      "区分调度容量、请求接纳、超时和资源回收"
+    ],
+    "code": "labs/80-model-service/client.py",
+    "sources": [
+      {
+        "title": "vLLM固定服务实现",
+        "url": "https://github.com/vllm-project/vllm/tree/98dff2a81d747d1dba01a47f939f48c3526d4206",
+        "version": "v0.29.0；2026-09-21核查"
+      },
+      {
+        "title": "Qwen3-0.6B原模型文件",
+        "url": "https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca",
+        "version": "与1309原模型下载设计相同"
+      },
+      {
+        "title": "WHATWG SSE事件格式",
+        "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html#parsing-an-event-stream",
+        "version": "2026-09-21快照，9.2.5与9.2.6"
+      },
+      {
+        "title": "CPython HTTP客户端",
+        "url": "https://github.com/python/cpython/blob/v3.12.10/Lib/http/client.py",
+        "version": "v3.12.10选定方法与同版本socket说明"
+      }
+    ],
+    "slug": "course/13-inference-deployment/model-service",
+    "link": "/zh-cn/course/13-inference-deployment/model-service"
   }
 ]
