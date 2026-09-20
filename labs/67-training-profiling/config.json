@@ -1,0 +1,23 @@
+{
+  "schema": "lab67-config-v1",
+  "python": "3.12",
+  "torch": "2.8.0+cpu",
+  "device": "cpu",
+  "dtype": "float64",
+  "initial_default_dtype": "float32",
+  "seed": 20261204,
+  "threads": 1,
+  "deterministic_algorithms": true,
+  "model": {"vocab_size": 7, "context": 8, "width": 8, "heads": 2, "hidden": 32, "layers": 2, "eps": 0.00001, "tie_weights": false},
+  "optimizer": {"lr": 0.001, "betas": [0.9, 0.95], "eps": 1e-8, "weight_decay": 0, "foreach": false, "fused": false, "amsgrad": false, "capturable": false},
+  "sequences": {
+    "T4": [[0, 1, 3, 4, 6], [0, 2, 3, 4, 6]],
+    "T8": [[0, 1, 3, 4, 5, 1, 3, 4, 6], [0, 2, 3, 4, 5, 2, 3, 4, 6]]
+  },
+  "explicit_warmup_updates": 3,
+  "timed_updates": 10,
+  "profiler": {"wait": 0, "warmup": 1, "active": 1, "repeat": 1, "record_shapes": true, "profile_memory": true, "with_flops": true, "with_stack": false, "with_modules": false, "acc_events": false},
+  "budget": {"updates": 30, "forwards": 30, "backwards": 30, "optimizer_steps": 30, "target_presentations": 360, "timed_updates": 20, "timed_targets": 240, "captured_updates": 2, "captured_targets": 24},
+  "quantile": "linear interpolation at p * (n - 1)",
+  "diagnostic_comparison": "exact CPU tensor values, dtype, shape, model buffers, gradients, optimizer and CPU RNG at S5"
+}
