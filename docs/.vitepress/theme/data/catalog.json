@@ -8137,5 +8137,133 @@
     ],
     "slug": "course/11-reinforcement/ppo-clipping",
     "link": "/zh-cn/course/11-reinforcement/ppo-clipping"
+  },
+  {
+    "id": "course-group-relative-policy-optimization",
+    "title": "每题采一组回答：GRPO、归一化和长度",
+    "description": "从四份回答的分数开始，算清组均值、标准差和长度分母，分别解释原始GRPO、Dr.GRPO与DAPO，并用完整有限分布核对梯度和采样预算。",
+    "kind": "course",
+    "part": "第十一编 · 强化学习与推理模型",
+    "order": 1106,
+    "prerequisites": [
+      {
+        "id": "course-ppo-clipping",
+        "title": "PPO究竟截断了什么：旧回答、概率比与裁剪",
+        "link": "/zh-cn/course/11-reinforcement/ppo-clipping"
+      },
+      {
+        "id": "course-controlling-policy-changes",
+        "title": "为什么不让策略一次变太多",
+        "link": "/zh-cn/course/11-reinforcement/controlling-policy-changes"
+      },
+      {
+        "id": "course-baselines-values-advantages",
+        "title": "这次比平常好多少：基线、价值与优势估计",
+        "link": "/zh-cn/course/11-reinforcement/baselines-values-advantages"
+      }
+    ],
+    "related": [
+      "course-answer-verifiers",
+      "course-policy-gradients-from-expectations",
+      "course-preferences-reward-models"
+    ],
+    "goals": [
+      "手算一组回答的均值、标准差和优势，处理全同分组",
+      "区分含自身均值的期望系数与LOO的逐组代数恒等式",
+      "解释逐回答、全token和固定常数分母怎样改变目标",
+      "分别写出原始GRPO、Dr.GRPO和DAPO采用的条件与目标",
+      "把动态采样的保留分布和实际生成预算算清楚"
+    ],
+    "code": "labs/62-group-relative-objectives/run_lab.py",
+    "sources": [
+      {
+        "title": "DeepSeekMath",
+        "url": "https://arxiv.org/abs/2402.03300v3",
+        "version": "v3，2024-04-27；p13–14式3/4与Algorithm1、p30式20"
+      },
+      {
+        "title": "Understanding R1-Zero-Like Training：A Critical Perspective",
+        "url": "https://arxiv.org/abs/2503.20783v2",
+        "version": "v2，2025-10-06；Dr.GRPO，§3、Listing1及附录p13–14"
+      },
+      {
+        "title": "DAPO",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/a4277440d50f1f15d2cb4c14f7e0c0d2-Paper-Conference.pdf",
+        "version": "NeurIPS 2025正式23页版；§3、式8–13、表1/2"
+      },
+      {
+        "title": "DAPO官方公开配方",
+        "url": "https://github.com/verl-project/verl/blob/4f80e465c2ec79ab9c3c30ec74b9745de61d0490/recipe/dapo/README.md",
+        "version": "固定提交4f80e46；与论文报告的原始运行身份分开"
+      },
+      {
+        "title": "Dr.GRPO作者实现",
+        "url": "https://github.com/sail-sg/understand-r1-zero/blob/dfca49dd460ee7cc8e4a5a162c876a7fd6993b87/train_zero_math.py",
+        "version": "固定提交dfca49d；当前入口与Oat 0.1.3.post1依赖"
+      }
+    ],
+    "slug": "course/11-reinforcement/group-relative-objectives",
+    "link": "/zh-cn/course/11-reinforcement/group-relative-objectives"
+  },
+  {
+    "id": "course-answer-verifiers",
+    "title": "答案检查器究竟检查了什么",
+    "description": "从同一道题的几种回答出发，写一个有边界的数值检查器，分清格式、数值、单位、步骤监督和奖励，再读懂验证器论文中的比较条件。",
+    "kind": "course",
+    "part": "第十一编 · 强化学习与推理模型",
+    "order": 1107,
+    "prerequisites": [
+      {
+        "id": "course-group-relative-policy-optimization",
+        "title": "每题采一组回答：GRPO、归一化和长度",
+        "link": "/zh-cn/course/11-reinforcement/group-relative-objectives"
+      },
+      {
+        "id": "course-learning-from-scores",
+        "title": "只给分数，没有标准回答，模型怎样学",
+        "link": "/zh-cn/course/11-reinforcement/learning-from-scores"
+      },
+      {
+        "id": "course-ppo-clipping",
+        "title": "PPO究竟截断了什么：旧回答、概率比与裁剪",
+        "link": "/zh-cn/course/11-reinforcement/ppo-clipping"
+      }
+    ],
+    "related": [
+      "course-preferences-reward-models",
+      "course-baselines-values-advantages"
+    ],
+    "goals": [
+      "区分终答正确、步骤正确、格式合规和检查器接受",
+      "实现有明确数值语法、单位和容差的答案检查",
+      "给解析失败、重复答案与外层生成失败分别留诊断",
+      "解释ORM和PRM的标签、损失位置与选答方法",
+      "判断论文结果支持了什么，以及哪些成本没有算进去"
+    ],
+    "code": "labs/63-answer-verifiers/run_lab.py",
+    "sources": [
+      {
+        "title": "Training Verifiers to Solve Math Word Problems",
+        "url": "https://arxiv.org/abs/2110.14168v2",
+        "version": "v2，2021；固定22页全文研究，官方公开示例与论文验证器分别核对"
+      },
+      {
+        "title": "Let's Verify Step by Step",
+        "url": "https://arxiv.org/abs/2305.20050v1",
+        "version": "v1，2023；固定29页全文研究，过程与结果标签、Table4、附录D至H"
+      },
+      {
+        "title": "PRM800K数据说明与公开评估",
+        "url": "https://github.com/openai/prm800k/tree/7ecc794703b2877f63226f2477a49b34f9b25163",
+        "version": "固定7ecc794；README与eval全文，未用公开评分脚本冒称训练实现"
+      },
+      {
+        "title": "Lab63数值检查器",
+        "url": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/63-answer-verifiers",
+        "version": "原创有界解析与36个手写诊断例，不是模型生成评测"
+      }
+    ],
+    "slug": "course/11-reinforcement/answer-verifiers",
+    "link": "/zh-cn/course/11-reinforcement/answer-verifiers"
   }
 ]
