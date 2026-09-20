@@ -1,0 +1,683 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-09-20T19:18:23.794503+00:00",
+  "python": "3.12.10",
+  "implementation_sha256": "797bb4cd71ae9a558a36f7f760cf9f2203da37eb271383c7a20a5d8731722d2b",
+  "fixture_sha256": "0136a8c92046d0383f3f6aa245fbdc4f5db1be52d00656c20b4041fa8bf33d6e",
+  "scope": "Exact rational teaching arithmetic; no trained model, kernel benchmark or task-quality evaluation",
+  "arithmetic": "Fraction; exact strings authoritative; decimal_display for readability only",
+  "matrix_contract": {
+    "qmin": -7,
+    "qmax": 7,
+    "zero_point": 0,
+    "scale": "group_absmax/7; use 1 for an all-zero group",
+    "rounding": "nearest integer, ties to even, before adding integer zero point",
+    "paths": [
+      "per_tensor",
+      "per_output_row"
+    ]
+  },
+  "weights": [
+    [
+      {
+        "exact": "1/4",
+        "decimal_display": 0.25
+      },
+      {
+        "exact": "1/2",
+        "decimal_display": 0.5
+      },
+      {
+        "exact": "-3/4",
+        "decimal_display": -0.75
+      },
+      {
+        "exact": "1",
+        "decimal_display": 1.0
+      }
+    ],
+    [
+      {
+        "exact": "2",
+        "decimal_display": 2.0
+      },
+      {
+        "exact": "-4",
+        "decimal_display": -4.0
+      },
+      {
+        "exact": "6",
+        "decimal_display": 6.0
+      },
+      {
+        "exact": "-8",
+        "decimal_display": -8.0
+      }
+    ]
+  ],
+  "baseline": [
+    {
+      "name": "all_ones",
+      "input": [
+        {
+          "exact": "1",
+          "decimal_display": 1.0
+        },
+        {
+          "exact": "1",
+          "decimal_display": 1.0
+        },
+        {
+          "exact": "1",
+          "decimal_display": 1.0
+        },
+        {
+          "exact": "1",
+          "decimal_display": 1.0
+        }
+      ],
+      "output": [
+        {
+          "exact": "1",
+          "decimal_display": 1.0
+        },
+        {
+          "exact": "-4",
+          "decimal_display": -4.0
+        }
+      ]
+    },
+    {
+      "name": "first_minus_third",
+      "input": [
+        {
+          "exact": "1",
+          "decimal_display": 1.0
+        },
+        {
+          "exact": "0",
+          "decimal_display": 0.0
+        },
+        {
+          "exact": "-1",
+          "decimal_display": -1.0
+        },
+        {
+          "exact": "0",
+          "decimal_display": 0.0
+        }
+      ],
+      "output": [
+        {
+          "exact": "1",
+          "decimal_display": 1.0
+        },
+        {
+          "exact": "-4",
+          "decimal_display": -4.0
+        }
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "name": "per_tensor",
+      "scales": [
+        {
+          "exact": "8/7",
+          "decimal_display": 1.1428571428571428
+        }
+      ],
+      "zero_point": 0,
+      "codes": [
+        [
+          0,
+          0,
+          -1,
+          1
+        ],
+        [
+          2,
+          -4,
+          5,
+          -7
+        ]
+      ],
+      "restored_weights": [
+        [
+          {
+            "exact": "0",
+            "decimal_display": 0.0
+          },
+          {
+            "exact": "0",
+            "decimal_display": 0.0
+          },
+          {
+            "exact": "-8/7",
+            "decimal_display": -1.1428571428571428
+          },
+          {
+            "exact": "8/7",
+            "decimal_display": 1.1428571428571428
+          }
+        ],
+        [
+          {
+            "exact": "16/7",
+            "decimal_display": 2.2857142857142856
+          },
+          {
+            "exact": "-32/7",
+            "decimal_display": -4.571428571428571
+          },
+          {
+            "exact": "40/7",
+            "decimal_display": 5.714285714285714
+          },
+          {
+            "exact": "-8",
+            "decimal_display": -8.0
+          }
+        ]
+      ],
+      "weight_errors": [
+        [
+          {
+            "exact": "-1/4",
+            "decimal_display": -0.25
+          },
+          {
+            "exact": "-1/2",
+            "decimal_display": -0.5
+          },
+          {
+            "exact": "-11/28",
+            "decimal_display": -0.39285714285714285
+          },
+          {
+            "exact": "1/7",
+            "decimal_display": 0.14285714285714285
+          }
+        ],
+        [
+          {
+            "exact": "2/7",
+            "decimal_display": 0.2857142857142857
+          },
+          {
+            "exact": "-4/7",
+            "decimal_display": -0.5714285714285714
+          },
+          {
+            "exact": "-2/7",
+            "decimal_display": -0.2857142857142857
+          },
+          {
+            "exact": "0",
+            "decimal_display": 0.0
+          }
+        ]
+      ],
+      "weight_mse": {
+        "exact": "383/3136",
+        "decimal_display": 0.12213010204081633
+      },
+      "samples": [
+        {
+          "name": "all_ones",
+          "input": [
+            {
+              "exact": "1",
+              "decimal_display": 1.0
+            },
+            {
+              "exact": "1",
+              "decimal_display": 1.0
+            },
+            {
+              "exact": "1",
+              "decimal_display": 1.0
+            },
+            {
+              "exact": "1",
+              "decimal_display": 1.0
+            }
+          ],
+          "output": [
+            {
+              "exact": "0",
+              "decimal_display": 0.0
+            },
+            {
+              "exact": "-32/7",
+              "decimal_display": -4.571428571428571
+            }
+          ],
+          "output_error": [
+            {
+              "exact": "-1",
+              "decimal_display": -1.0
+            },
+            {
+              "exact": "-4/7",
+              "decimal_display": -0.5714285714285714
+            }
+          ],
+          "output_squared_error_sum": {
+            "exact": "65/49",
+            "decimal_display": 1.3265306122448979
+          }
+        },
+        {
+          "name": "first_minus_third",
+          "input": [
+            {
+              "exact": "1",
+              "decimal_display": 1.0
+            },
+            {
+              "exact": "0",
+              "decimal_display": 0.0
+            },
+            {
+              "exact": "-1",
+              "decimal_display": -1.0
+            },
+            {
+              "exact": "0",
+              "decimal_display": 0.0
+            }
+          ],
+          "output": [
+            {
+              "exact": "8/7",
+              "decimal_display": 1.1428571428571428
+            },
+            {
+              "exact": "-24/7",
+              "decimal_display": -3.4285714285714284
+            }
+          ],
+          "output_error": [
+            {
+              "exact": "1/7",
+              "decimal_display": 0.14285714285714285
+            },
+            {
+              "exact": "4/7",
+              "decimal_display": 0.5714285714285714
+            }
+          ],
+          "output_squared_error_sum": {
+            "exact": "17/49",
+            "decimal_display": 0.3469387755102041
+          }
+        }
+      ]
+    },
+    {
+      "name": "per_output_row",
+      "scales": [
+        {
+          "exact": "1/7",
+          "decimal_display": 0.14285714285714285
+        },
+        {
+          "exact": "8/7",
+          "decimal_display": 1.1428571428571428
+        }
+      ],
+      "zero_point": 0,
+      "codes": [
+        [
+          2,
+          4,
+          -5,
+          7
+        ],
+        [
+          2,
+          -4,
+          5,
+          -7
+        ]
+      ],
+      "restored_weights": [
+        [
+          {
+            "exact": "2/7",
+            "decimal_display": 0.2857142857142857
+          },
+          {
+            "exact": "4/7",
+            "decimal_display": 0.5714285714285714
+          },
+          {
+            "exact": "-5/7",
+            "decimal_display": -0.7142857142857143
+          },
+          {
+            "exact": "1",
+            "decimal_display": 1.0
+          }
+        ],
+        [
+          {
+            "exact": "16/7",
+            "decimal_display": 2.2857142857142856
+          },
+          {
+            "exact": "-32/7",
+            "decimal_display": -4.571428571428571
+          },
+          {
+            "exact": "40/7",
+            "decimal_display": 5.714285714285714
+          },
+          {
+            "exact": "-8",
+            "decimal_display": -8.0
+          }
+        ]
+      ],
+      "weight_errors": [
+        [
+          {
+            "exact": "1/28",
+            "decimal_display": 0.03571428571428571
+          },
+          {
+            "exact": "1/14",
+            "decimal_display": 0.07142857142857142
+          },
+          {
+            "exact": "1/28",
+            "decimal_display": 0.03571428571428571
+          },
+          {
+            "exact": "0",
+            "decimal_display": 0.0
+          }
+        ],
+        [
+          {
+            "exact": "2/7",
+            "decimal_display": 0.2857142857142857
+          },
+          {
+            "exact": "-4/7",
+            "decimal_display": -0.5714285714285714
+          },
+          {
+            "exact": "-2/7",
+            "decimal_display": -0.2857142857142857
+          },
+          {
+            "exact": "0",
+            "decimal_display": 0.0
+          }
+        ]
+      ],
+      "weight_mse": {
+        "exact": "195/3136",
+        "decimal_display": 0.062181122448979595
+      },
+      "samples": [
+        {
+          "name": "all_ones",
+          "input": [
+            {
+              "exact": "1",
+              "decimal_display": 1.0
+            },
+            {
+              "exact": "1",
+              "decimal_display": 1.0
+            },
+            {
+              "exact": "1",
+              "decimal_display": 1.0
+            },
+            {
+              "exact": "1",
+              "decimal_display": 1.0
+            }
+          ],
+          "output": [
+            {
+              "exact": "8/7",
+              "decimal_display": 1.1428571428571428
+            },
+            {
+              "exact": "-32/7",
+              "decimal_display": -4.571428571428571
+            }
+          ],
+          "output_error": [
+            {
+              "exact": "1/7",
+              "decimal_display": 0.14285714285714285
+            },
+            {
+              "exact": "-4/7",
+              "decimal_display": -0.5714285714285714
+            }
+          ],
+          "output_squared_error_sum": {
+            "exact": "17/49",
+            "decimal_display": 0.3469387755102041
+          }
+        },
+        {
+          "name": "first_minus_third",
+          "input": [
+            {
+              "exact": "1",
+              "decimal_display": 1.0
+            },
+            {
+              "exact": "0",
+              "decimal_display": 0.0
+            },
+            {
+              "exact": "-1",
+              "decimal_display": -1.0
+            },
+            {
+              "exact": "0",
+              "decimal_display": 0.0
+            }
+          ],
+          "output": [
+            {
+              "exact": "1",
+              "decimal_display": 1.0
+            },
+            {
+              "exact": "-24/7",
+              "decimal_display": -3.4285714285714284
+            }
+          ],
+          "output_error": [
+            {
+              "exact": "0",
+              "decimal_display": 0.0
+            },
+            {
+              "exact": "4/7",
+              "decimal_display": 0.5714285714285714
+            }
+          ],
+          "output_squared_error_sum": {
+            "exact": "16/49",
+            "decimal_display": 0.32653061224489793
+          }
+        }
+      ]
+    }
+  ],
+  "scalar_affine": {
+    "scale": {
+      "exact": "1/4",
+      "decimal_display": 0.25
+    },
+    "zero_point": 4,
+    "qmin": 0,
+    "qmax": 15,
+    "rows": [
+      {
+        "original": {
+          "exact": "-1",
+          "decimal_display": -1.0
+        },
+        "scaled": {
+          "exact": "-4",
+          "decimal_display": -4.0
+        },
+        "rounded_before_zero_point": -4,
+        "unclipped_code": 0,
+        "code": 0,
+        "restored": {
+          "exact": "-1",
+          "decimal_display": -1.0
+        },
+        "error": {
+          "exact": "0",
+          "decimal_display": 0.0
+        }
+      },
+      {
+        "original": {
+          "exact": "-7/10",
+          "decimal_display": -0.7
+        },
+        "scaled": {
+          "exact": "-14/5",
+          "decimal_display": -2.8
+        },
+        "rounded_before_zero_point": -3,
+        "unclipped_code": 1,
+        "code": 1,
+        "restored": {
+          "exact": "-3/4",
+          "decimal_display": -0.75
+        },
+        "error": {
+          "exact": "-1/20",
+          "decimal_display": -0.05
+        }
+      },
+      {
+        "original": {
+          "exact": "0",
+          "decimal_display": 0.0
+        },
+        "scaled": {
+          "exact": "0",
+          "decimal_display": 0.0
+        },
+        "rounded_before_zero_point": 0,
+        "unclipped_code": 4,
+        "code": 4,
+        "restored": {
+          "exact": "0",
+          "decimal_display": 0.0
+        },
+        "error": {
+          "exact": "0",
+          "decimal_display": 0.0
+        }
+      },
+      {
+        "original": {
+          "exact": "2/5",
+          "decimal_display": 0.4
+        },
+        "scaled": {
+          "exact": "8/5",
+          "decimal_display": 1.6
+        },
+        "rounded_before_zero_point": 2,
+        "unclipped_code": 6,
+        "code": 6,
+        "restored": {
+          "exact": "1/2",
+          "decimal_display": 0.5
+        },
+        "error": {
+          "exact": "1/10",
+          "decimal_display": 0.1
+        }
+      },
+      {
+        "original": {
+          "exact": "11/4",
+          "decimal_display": 2.75
+        },
+        "scaled": {
+          "exact": "11",
+          "decimal_display": 11.0
+        },
+        "rounded_before_zero_point": 11,
+        "unclipped_code": 15,
+        "code": 15,
+        "restored": {
+          "exact": "11/4",
+          "decimal_display": 2.75
+        },
+        "error": {
+          "exact": "0",
+          "decimal_display": 0.0
+        }
+      },
+      {
+        "original": {
+          "exact": "17/5",
+          "decimal_display": 3.4
+        },
+        "scaled": {
+          "exact": "68/5",
+          "decimal_display": 13.6
+        },
+        "rounded_before_zero_point": 14,
+        "unclipped_code": 18,
+        "code": 15,
+        "restored": {
+          "exact": "11/4",
+          "decimal_display": 2.75
+        },
+        "error": {
+          "exact": "-13/20",
+          "decimal_display": -0.65
+        }
+      }
+    ],
+    "packed_hex": "0146f4",
+    "true_count": 5,
+    "unpacked_valid_codes": [
+      0,
+      1,
+      4,
+      6,
+      15
+    ],
+    "odd_zero_point_tie": {
+      "round_then_add": 3,
+      "round_after_add": 4
+    }
+  },
+  "execution_counts": {
+    "weight_matrices": 1,
+    "input_vectors": 2,
+    "quantized_paths": 2,
+    "matrix_elements_quantized_total": 16,
+    "matvecs_including_baseline": 6,
+    "scalar_affine_values": 6,
+    "packing_roundtrips": 1,
+    "model_forwards": 0,
+    "optimizer_steps": 0,
+    "timing_benchmarks": 0
+  },
+  "checks": "All explicit hand-derived matrix/scalar expectations, half-step bounds, tie examples and nibble roundtrip passed"
+}

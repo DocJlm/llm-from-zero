@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "origin": "Original hand-chosen teaching values; not sampled from a trained model",
+  "weight_layout": "output_features,input_features",
+  "weights": [["1/4", "1/2", "-3/4", "1"], ["2", "-4", "6", "-8"]],
+  "inputs": [
+    {"name": "all_ones", "values": ["1", "1", "1", "1"]},
+    {"name": "first_minus_third", "values": ["1", "0", "-1", "0"]}
+  ],
+  "matrix_quantization": {
+    "qmin": -7,
+    "qmax": 7,
+    "zero_point": 0,
+    "scale": "group_absmax/7; use 1 for an all-zero group",
+    "rounding": "nearest integer, ties to even, before adding integer zero point",
+    "paths": ["per_tensor", "per_output_row"]
+  },
+  "affine_scalar_example": {
+    "values": ["-1", "-7/10", "0", "2/5", "11/4"],
+    "scale": "1/4",
+    "zero_point": 4,
+    "qmin": 0,
+    "qmax": 15,
+    "overflow_probe": "17/5",
+    "packing": "first code in high nibble; pad final low nibble with zero_point; keep true count"
+  }
+}
