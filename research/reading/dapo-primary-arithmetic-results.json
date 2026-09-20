@@ -1,0 +1,340 @@
+{
+  "status": "passed",
+  "executed_utc": "2026-09-20T07:53:32.659648+00:00",
+  "python": "3.12.10",
+  "scope": "11 original fixed-input standard-library arithmetic checks; no upstream imports, GPU, model, API, optimizer or quality measurement.",
+  "checks": [
+    {
+      "name": "signed_clipping",
+      "passed": true,
+      "comparisons": [
+        {
+          "A": "2",
+          "r": "3/5",
+          "J": "6/5"
+        },
+        {
+          "A": "2",
+          "r": "1",
+          "J": "2"
+        },
+        {
+          "A": "2",
+          "r": "5/4",
+          "J": "5/2"
+        },
+        {
+          "A": "2",
+          "r": "7/5",
+          "J": "64/25"
+        },
+        {
+          "A": "2",
+          "r": "12",
+          "J": "64/25"
+        },
+        {
+          "A": "-2",
+          "r": "3/5",
+          "J": "-8/5"
+        },
+        {
+          "A": "-2",
+          "r": "1",
+          "J": "-2"
+        },
+        {
+          "A": "-2",
+          "r": "5/4",
+          "J": "-5/2"
+        },
+        {
+          "A": "-2",
+          "r": "7/5",
+          "J": "-14/5"
+        },
+        {
+          "A": "-2",
+          "r": "12",
+          "J": "-24"
+        }
+      ],
+      "log_ratio_derivatives": [
+        [
+          2.0,
+          0.6,
+          1.2,
+          1.2000000000345068
+        ],
+        [
+          2.0,
+          1.0,
+          2.0,
+          1.999999999946489
+        ],
+        [
+          2.0,
+          1.25,
+          2.5,
+          2.4999999999053557
+        ],
+        [
+          2.0,
+          1.4,
+          0.0,
+          0.0
+        ],
+        [
+          -2.0,
+          0.6,
+          0.0,
+          0.0
+        ],
+        [
+          -2.0,
+          1.0,
+          -2.0,
+          -1.999999999946489
+        ],
+        [
+          -2.0,
+          1.25,
+          -2.5,
+          -2.4999999999053557
+        ],
+        [
+          -2.0,
+          1.4,
+          -2.8,
+          -2.7999999998584713
+        ]
+      ]
+    },
+    {
+      "name": "dual_clip",
+      "passed": true,
+      "ordinary_loss": "24",
+      "fixed_recipe_loss": "20",
+      "c": 10
+    },
+    {
+      "name": "shared_softmax_beyond_plateau",
+      "passed": true,
+      "old_pa": 0.1,
+      "new_pa": 0.2,
+      "ratio_a": 2,
+      "analytic": "4/45",
+      "numeric": 0.088888888888361
+    },
+    {
+      "name": "reduction_and_padding",
+      "passed": true,
+      "matrix": [
+        [
+          "2",
+          "999",
+          "999"
+        ],
+        [
+          "4",
+          "4",
+          "4"
+        ]
+      ],
+      "masks": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "token": "7/2",
+      "sequence_mean": "3",
+      "sequence_sum_mean": "7"
+    },
+    {
+      "name": "microbatch_denominators",
+      "passed": true,
+      "row_weighted": "3",
+      "token_weighted": "7/2",
+      "direction_derivatives": [
+        3.0000000001972893,
+        3.5000000000451337
+      ],
+      "with_mask_epsilon": [
+        2.9999999833333337,
+        3.49999999125
+      ]
+    },
+    {
+      "name": "group_advantage_and_metric",
+      "passed": true,
+      "reward": [
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "sample_std": 1.1547005383792515,
+      "advantages": [
+        0.8660246537850883,
+        0.8660246537850883,
+        -0.8660246537850883,
+        -0.8660246537850883
+      ],
+      "same_acc": [
+        1,
+        1
+      ],
+      "shaped_reward": [
+        1,
+        0
+      ],
+      "filtered_on_acc": true
+    },
+    {
+      "name": "conditional_sampling",
+      "passed": true,
+      "G": 4,
+      "retention": [
+        "1719/5000",
+        "7/8",
+        "1719/5000"
+      ],
+      "posterior_middle": "4375/7813",
+      "iid_single_prompt_expected_groups_for_B3": [
+        "5000/573",
+        "24/7",
+        "5000/573"
+      ],
+      "mixture_retention": "7813/15000"
+    },
+    {
+      "name": "dynamic_budget",
+      "passed": true,
+      "counts": {
+        "generated_groups": 8,
+        "rejected_groups": 4,
+        "cropped_groups": 1,
+        "used_groups": 3,
+        "generation_batches": 2
+      },
+      "response_counts": {
+        "generated_groups": 32,
+        "rejected_groups": 16,
+        "cropped_groups": 4,
+        "used_groups": 12
+      },
+      "cap1_rejected": true,
+      "recipe": {
+        "retained_responses": 8192,
+        "global_optimizer_minibatch_responses": 512,
+        "updates_per_retained_batch": 16,
+        "one_generation_batch_responses": 24576,
+        "ten_generation_batch_responses_upper_bound": 245760
+      }
+    },
+    {
+      "name": "length_penalty",
+      "passed": true,
+      "lengths": [
+        16383,
+        16384,
+        18432,
+        20480
+      ],
+      "penalties": [
+        "0",
+        "0",
+        "-1/2",
+        "-1"
+      ],
+      "correct": [
+        "1",
+        "1",
+        "1/2",
+        "0"
+      ],
+      "incorrect": [
+        "-1",
+        "-1",
+        "-3/2",
+        "-2"
+      ]
+    },
+    {
+      "name": "appendix_transformation_example",
+      "passed": true,
+      "radius_squared": 72,
+      "correct_min_x": 2.5147186257614305,
+      "printed_x": 6.101020514433644,
+      "residuals": [
+        -1.4210854715202004e-14,
+        -48.0
+      ],
+      "both_coefficient_sums": 19
+    },
+    {
+      "name": "table_arithmetic",
+      "passed": true,
+      "progression": [
+        30,
+        36,
+        38,
+        41,
+        42,
+        50
+      ],
+      "successive_pp": [
+        6,
+        2,
+        3,
+        1,
+        8
+      ],
+      "clip_high_028_vs_02_pp": "67/5",
+      "final_vs_R1_pp": 3,
+      "relative_improvement": "3/47"
+    }
+  ],
+  "failure": null,
+  "sources": [
+    {
+      "path": "research/reading/dapo-primary-arithmetic-design.md",
+      "sha256": "87e35e9c791e6c571a160b7b3b584648d908b6140f5396cd5839482f6e6b39fc"
+    },
+    {
+      "path": "research/reading/dapo-primary-arithmetic-design-freeze.json",
+      "sha256": "aa5dad5a718ca3f84753f25b2789bd8f5dd2d5c0256e5c6ec8eff96b5513b56c"
+    },
+    {
+      "path": "research/dapo-primary-arithmetic.py",
+      "sha256": "dfcc5a0ce006a145937dd9c46befafeff1b8f54fcaa220399130af97a7cd6e25"
+    },
+    {
+      "path": ".references/dapo-primary/code/4f80e465c2ec79ab9c3c30ec74b9745de61d0490/verl/trainer/ppo/core_algos.py",
+      "sha256": "94a5ef8f0e9257817ec0b78443493526aa29420ba570138ff8bb9a37052ebfca"
+    },
+    {
+      "path": ".references/dapo-primary/code/4f80e465c2ec79ab9c3c30ec74b9745de61d0490/verl/workers/actor/dp_actor.py",
+      "sha256": "f849de361260359c5f0872eff873ebf149664f49c8f9b441c398c0bab276891e"
+    },
+    {
+      "path": ".references/dapo-primary/code/4f80e465c2ec79ab9c3c30ec74b9745de61d0490/verl/workers/reward_manager/dapo.py",
+      "sha256": "564af31b8fc42d906adee517aabcc5b94c2feb3fae73e0d39dbaf77aec6d7b91"
+    },
+    {
+      "path": ".references/dapo-primary/code/4f80e465c2ec79ab9c3c30ec74b9745de61d0490/recipe/dapo/src/dapo_ray_trainer.py",
+      "sha256": "ead0bcc8503a55a6958468fcf5889da164750db4fb264c145abb3972f28491c3"
+    },
+    {
+      "path": ".references/dapo-primary/code/4f80e465c2ec79ab9c3c30ec74b9745de61d0490/recipe/dapo/run_dapo_qwen2.5_32b.sh",
+      "sha256": "0b4e03024dfb790a949657e33411b788d139b7e8faa689c8a9a082aa00c1919a"
+    }
+  ]
+}
