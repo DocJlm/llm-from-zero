@@ -1,0 +1,34 @@
+{
+  "python": "3.12.10",
+  "examples": [
+    {
+      "page": "docs\\zh-cn\\models\\smollm.md",
+      "example": 1,
+      "stdout": "135M: 134,515,008 参数，权重 0.251 GiB，KV 0.1758 GiB\n360M: 361,821,120 参数，权重 0.674 GiB，KV 0.3125 GiB\n1.7B: 1,711,376,384 参数，权重 3.188 GiB，KV 1.5000 GiB\n  3B: 3,075,098,624 参数，权重 5.728 GiB，KV 0.5625 GiB\n"
+    },
+    {
+      "page": "docs\\zh-cn\\papers\\smollm-training.md",
+      "example": 1,
+      "stdout": "general\n  理论token： 1024000\n  实际抽样token： 1027968\n  相对独特数据量：0.1285遍\nmath\n  理论token： 256000\n  实际抽样token： 252032\n  相对独特数据量：0.5041遍\n"
+    },
+    {
+      "page": "docs\\zh-cn\\papers\\smollm-training.md",
+      "example": 2,
+      "stdout": "每个包的实际token： [470, 400]\n未打包利用率： 0.4248046875\n打包后利用率： 0.849609375\n"
+    }
+  ],
+  "checks": [
+    "smollm.md: metadata, headings, fences, all relative Markdown links",
+    "smollm-training.md: metadata, headings, fences, all relative Markdown links",
+    "Four parameter totals independently match Hub safetensors metadata; KV 64k/128k/batch scaling; four invalid-input cases",
+    "Packing: empty input, exact fits, boundary grouping and six rejection cases",
+    "Mixture actual counts conserve budget; proposed training updates and block allocation conserve 2,048,000 predicted tokens",
+    "KaTeX0.18.1: 62 valid math expressions; 9 balanced answer disclosures; batched label shift explicit"
+  ],
+  "not_run": [
+    "No weights downloaded",
+    "No model training or GPU evaluation",
+    "No published benchmark reproduced",
+    "Root performs full site build/browser acceptance"
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "kind": "constructed_cpu_arithmetic_not_mimo_training_or_benchmark",
+  "environment": {
+    "python": "3.12.10",
+    "dependencies": "standard library only"
+  },
+  "sources": {
+    "report": "https://arxiv.org/abs/2505.07608v2",
+    "architecture": {
+      "model": "XiaomiMiMo/MiMo-7B-Base",
+      "revision": "c72df4586cb8bdeebd65f36929cd3385a6566fbe",
+      "config_url": "https://huggingface.co/XiaomiMiMo/MiMo-7B-Base/blob/c72df4586cb8bdeebd65f36929cd3385a6566fbe/config.json",
+      "index_url": "https://huggingface.co/XiaomiMiMo/MiMo-7B-Base/blob/c72df4586cb8bdeebd65f36929cd3385a6566fbe/model.safetensors.index.json",
+      "layers": 36,
+      "hidden": 4096,
+      "intermediate": 11008,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "vocab": 151680,
+      "mtp_layers": 1,
+      "tie_embeddings": false,
+      "qkv_bias": true,
+      "weight_bytes_assumed": 2,
+      "index_total_size": 15666819072
+    }
+  },
+  "evaluation": {
+    "per_question": [
+      {
+        "correctness": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "correct": 1,
+        "metrics": {
+          "pass@1": {
+            "exact": "1/4",
+            "decimal": 0.25
+          },
+          "pass@2": {
+            "exact": "1/2",
+            "decimal": 0.5
+          },
+          "pass@4": {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        }
+      },
+      {
+        "correctness": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "correct": 2,
+        "metrics": {
+          "pass@1": {
+            "exact": "1/2",
+            "decimal": 0.5
+          },
+          "pass@2": {
+            "exact": "5/6",
+            "decimal": 0.8333333333333334
+          },
+          "pass@4": {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        }
+      },
+      {
+        "correctness": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "correct": 0,
+        "metrics": {
+          "pass@1": {
+            "exact": "0",
+            "decimal": 0.0
+          },
+          "pass@2": {
+            "exact": "0",
+            "decimal": 0.0
+          },
+          "pass@4": {
+            "exact": "0",
+            "decimal": 0.0
+          }
+        }
+      },
+      {
+        "correctness": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "correct": 4,
+        "metrics": {
+          "pass@1": {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          "pass@2": {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          "pass@4": {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        }
+      }
+    ],
+    "macro_average": {
+      "pass@1": {
+        "exact": "7/16",
+        "decimal": 0.4375
+      },
+      "pass@2": {
+        "exact": "7/12",
+        "decimal": 0.5833333333333334
+      },
+      "pass@4": {
+        "exact": "3/4",
+        "decimal": 0.75
+      }
+    },
+    "interpretation": "pass@1 is mean correctness; pass@k needs an oracle/verifier to detect a correct candidate"
+  },
+  "rewards": {
+    "group_weights": [
+      "1/5",
+      "3/10",
+      "1/2"
+    ],
+    "examples": {
+      "A": {
+        "passed": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        "strict": {
+          "exact": "1/5",
+          "decimal": 0.2
+        },
+        "soft": {
+          "exact": "7/20",
+          "decimal": 0.35
+        }
+      },
+      "B": {
+        "passed": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "strict": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "soft": {
+          "exact": "9/10",
+          "decimal": 0.9
+        }
+      },
+      "all_pass": {
+        "passed": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "strict": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "soft": {
+          "exact": "1",
+          "decimal": 1.0
+        }
+      },
+      "none_pass": {
+        "passed": [
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        "strict": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "soft": {
+          "exact": "0",
+          "decimal": 0.0
+        }
+      }
+    },
+    "soft_advantages": {
+      "mean": 0.5625,
+      "population_std": 0.4083120742765269,
+      "filtered": false,
+      "advantages": [
+        -0.520435258684233,
+        0.8265736461455465,
+        1.0714843561145972,
+        -1.3776227435759107
+      ]
+    },
+    "all_equal": {
+      "mean": 1.0,
+      "population_std": 0.0,
+      "filtered": true,
+      "advantages": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "parallel_mtp_index_only": {
+    "1": [
+      {
+        "main_position": 0,
+        "main_input_token": 101,
+        "teacher_position": 1,
+        "teacher_token": 102,
+        "target_position": 2,
+        "target_token": 103
+      },
+      {
+        "main_position": 1,
+        "main_input_token": 102,
+        "teacher_position": 2,
+        "teacher_token": 103,
+        "target_position": 3,
+        "target_token": 104
+      },
+      {
+        "main_position": 2,
+        "main_input_token": 103,
+        "teacher_position": 3,
+        "teacher_token": 104,
+        "target_position": 4,
+        "target_token": 105
+      },
+      {
+        "main_position": 3,
+        "main_input_token": 104,
+        "teacher_position": 4,
+        "teacher_token": 105,
+        "target_position": 5,
+        "target_token": 106
+      },
+      {
+        "main_position": 4,
+        "main_input_token": 105,
+        "teacher_position": 5,
+        "teacher_token": 106,
+        "target_position": 6,
+        "target_token": 107
+      }
+    ],
+    "2": [
+      {
+        "main_position": 0,
+        "main_input_token": 101,
+        "teacher_position": 2,
+        "teacher_token": 103,
+        "target_position": 3,
+        "target_token": 104
+      },
+      {
+        "main_position": 1,
+        "main_input_token": 102,
+        "teacher_position": 3,
+        "teacher_token": 104,
+        "target_position": 4,
+        "target_token": 105
+      },
+      {
+        "main_position": 2,
+        "main_input_token": 103,
+        "teacher_position": 4,
+        "teacher_token": 105,
+        "target_position": 5,
+        "target_token": 106
+      },
+      {
+        "main_position": 3,
+        "main_input_token": 104,
+        "teacher_position": 5,
+        "teacher_token": 106,
+        "target_position": 6,
+        "target_token": 107
+      }
+    ],
+    "3": [
+      {
+        "main_position": 0,
+        "main_input_token": 101,
+        "teacher_position": 3,
+        "teacher_token": 104,
+        "target_position": 4,
+        "target_token": 105
+      },
+      {
+        "main_position": 1,
+        "main_input_token": 102,
+        "teacher_position": 4,
+        "teacher_token": 105,
+        "target_position": 5,
+        "target_token": 106
+      },
+      {
+        "main_position": 2,
+        "main_input_token": 103,
+        "teacher_position": 5,
+        "teacher_token": 106,
+        "target_position": 6,
+        "target_token": 107
+      }
+    ]
+  },
+  "resource_estimates": {
+    "parameters": {
+      "attention_per_layer": 41949184,
+      "ffn_per_layer": 135266304,
+      "decoder_layer": 177223680,
+      "embeddings_and_head": 1242562560,
+      "main": 7622619136,
+      "mtp_each": 210790400,
+      "with_mtp": 7833409536
+    },
+    "assumed_weight_bytes": 15666819072,
+    "weight_gib": 14.590862274169922,
+    "main_kv": [
+      {
+        "tokens": 1024,
+        "batch": 1,
+        "kv_element_bytes": 2,
+        "main_kv_bytes": 150994944,
+        "main_kv_gib": 0.140625,
+        "weight_plus_main_kv_gib_lower_bound": 14.731487274169922
+      },
+      {
+        "tokens": 8192,
+        "batch": 1,
+        "kv_element_bytes": 2,
+        "main_kv_bytes": 1207959552,
+        "main_kv_gib": 1.125,
+        "weight_plus_main_kv_gib_lower_bound": 15.715862274169922
+      },
+      {
+        "tokens": 32768,
+        "batch": 1,
+        "kv_element_bytes": 2,
+        "main_kv_bytes": 4831838208,
+        "main_kv_gib": 4.5,
+        "weight_plus_main_kv_gib_lower_bound": 19.090862274169922
+      },
+      {
+        "tokens": 49152,
+        "batch": 1,
+        "kv_element_bytes": 2,
+        "main_kv_bytes": 7247757312,
+        "main_kv_gib": 6.75,
+        "weight_plus_main_kv_gib_lower_bound": 21.340862274169922
+      }
+    ],
+    "excluded": [
+      "activations",
+      "temporary buffers",
+      "allocator overhead",
+      "MTP KV",
+      "training states"
+    ],
+    "not_a_device_fit_guarantee": true
+  },
+  "source_sha256": "f3f5ac39e88d637d750a1cb22ce506ba80a475b019660056b0c9c643277396bc",
+  "architecture_sha256": "2cca00989e19fbaf0acc98041b30e289ba6e5640e4f59f873cf7a948cbb99769"
+}

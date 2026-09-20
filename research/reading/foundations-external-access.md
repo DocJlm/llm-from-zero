@@ -1,0 +1,40 @@
+# 基础组外部入口核查
+
+核查日期：2026-09-19。这里只记录能否取得内容，HTTP 200、首页、登录页都不算教程全文阅读。
+
+## Python v2 的六组习题与调试文章
+
+来源：固定提交 `9c683d7209e03a55fe6fba55a713c4cbfbd855f3` 的 `docs/Schedule/schedule.md`。
+
+六个 Hydro 习题 URL 均由 web 工具与只读 HTTP 核查，HTTP 返回 403，正文为 `IP Address Blocked`。没有取得题干，也没有登录、加入课程域或改变访问方式绕过站点限制：
+
+- https://hydro.ac/d/datawhale_p2s/homework/64251a5a81e8c152e1c0f86a
+- https://hydro.ac/d/datawhale_p2s/homework/64251afb81e8c152e1c0f921
+- https://hydro.ac/d/datawhale_p2s/homework/642a601cfeeeeb99c66fd60f
+- https://hydro.ac/d/datawhale_p2s/homework/6434025d231bd2ef6708fb78
+- https://hydro.ac/d/datawhale_p2s/homework/6462d7fa01057ac9dc5be8a5
+- https://hydro.ac/d/datawhale_p2s/homework/64355bd1231bd2ef670b6b31
+
+调试文章 https://blog.csdn.net/limafang/article/details/133146469 返回 HTTP 521 和 JavaScript 挑战。未取得文章正文，未计入通读。
+
+响应快照及 SHA-256：`.references/datawhalechina/learn-python-the-smart-way-v2/external/fetch-manifest.json`。这些未读题目不阻止编写原创练习，但不能在总验收中说外部习题已全部读完。
+
+## LeeDL 作业补充
+
+源仓库提交：`42006a081f7bd9b977bd830cc6baa9c83b1dfa07`。链接从 PDF 的链接注释提取，来源页同时记录：
+
+| 入口 | 来源 | 实际结果 |
+|---|---|---|
+| https://www.gradescope.com/ | HW09.pdf 第 19 页 | 首页可访问，显示账号/学校登录。原页没有该作业题目深链；未取得 HW9/HW14 线上测验，不填写或提交 |
+| https://colab.research.google.com/drive/1S7J12rzL4m5BjSk0QqYw2cnrcqP46VuV | HW13.pdf 第 2 页 | HTTP 200，取得 Google Colab 客户端 HTML 外壳；不据此认定 Notebook 已读 |
+| https://colab.research.google.com/drive/1Wy4EemeVnP7xUD8bMn-725j0qeJ3AplB | HW13.pdf 第 2/18 页 | 同上；本地 HW13 已读材料独立留记录，未断言与线上当前内容完全相同 |
+| https://colab.research.google.com/drive/11XAhRjXoiQhGfs0LMw6qD2eqPVsPQUxn | HW14.pdf 第 10/34 页 | 同上 |
+| https://colab.research.google.com/github/pytorch/tutorials/blob/gh-pages/_downloads/f40ae04715cdb214ecba048c12f8dddf/pruning_tutorial.ipynb | HW13.pdf 第 2/18 页 | 链接明确指向公开 GitHub 文件；由对应 raw URL 取得完整 Notebook，51 cells 文字与代码全文读完，见 foundations-010.jsonl |
+
+访问记录：`.references/datawhalechina/leedl-tutorial/external/access-check.json`。外部剪枝材料按快照 SHA 锁定，未混入 Datawhale 原提交文件。
+
+## 图像及材料边界
+
+两个整书 PDF 和选定作业 PDF 的文字逐页读完；视觉核对页号分别列在 007—009 阅读记录中。没有声称所有 PDF 页面和 Notebook 图片输出均已逐张看过。Notebook 的 full_text_read 指全部教学文字与源代码，不意味着执行或测量。
+
+easy-grokking-deep-learning 的档案目录没有提供可读完整书稿，记录为目录/非教程，不能据该仓库名认定原书已读。外部引用的所有论文、视频、书籍也不自动算入已读。

@@ -1,0 +1,93 @@
+{
+  "predeclared": {
+    "saved_before_training": true,
+    "date": "2026-09-20",
+    "source": "labs\\30-first-lm-training\\data\\notes.jsonl",
+    "source_sha256": "9e818809698eab7a72e984d4881b46684cfadbda6110a33a49e0b02bdfa89d68",
+    "data_sha256": "e21f8fdf6c0283234c88b91b994edecdcb29101e98ab09331711ba630aaeafdf",
+    "configs": {
+      "context32.json": "02bf6ab56649d99aace18123395409f91fdb77a89c33320b1cad27ab6ab206c7",
+      "context8.json": "c6ce8a70e4dceabac5114a86c82136bce031b5863e61ef2ac0c897eb16143dda"
+    },
+    "comparison": "history8 versus32; same target anchors, parameter layout/init, sample order, update budget; fixed 32-position table retains tail position ids",
+    "device": "cpu",
+    "precision": "fp32",
+    "no_unseen_test_set": true
+  },
+  "paired_checks": {
+    "same_initial_parameters": true,
+    "same_update_target_indices": true,
+    "same_effective_counts": true,
+    "same_parameter_count": true,
+    "only_config_change_is_history_limit": true
+  },
+  "arms": [
+    {
+      "history_limit": 8,
+      "best": {
+        "step": 200,
+        "development_mean_nll": 5.241078065366161
+      },
+      "final": {
+        "step": 200,
+        "train": {
+          "nll_sum": 2013.0699310302734,
+          "targets": 782,
+          "mean_nll": 2.574258223823879,
+          "ppl": 13.121580272002433,
+          "unk_targets": 0,
+          "unk_fraction": 0.0
+        },
+        "development": {
+          "nll_sum": 2054.502601623535,
+          "targets": 392,
+          "mean_nll": 5.241078065366161,
+          "ppl": 188.87361078665802,
+          "unk_targets": 54,
+          "unk_fraction": 0.1377551020408163
+        }
+      },
+      "initial_parameter_hash": "a0366fd055cb025dd5f40f08028530584c294487fb019116b5f766098fd22766",
+      "timing": {
+        "update_seconds": 1.2689812999160495,
+        "measured_effective_targets": 3192,
+        "effective_targets_per_second": 2515.403497444107,
+        "scope": "synchronized end-to-end updates including Python batching, transfer, loss logging, backward and step; excludes evaluation/warmup/save; resumed run timing covers only the resumed segment"
+      }
+    },
+    {
+      "history_limit": 32,
+      "best": {
+        "step": 160,
+        "development_mean_nll": 5.290546495087293
+      },
+      "final": {
+        "step": 200,
+        "train": {
+          "nll_sum": 2017.1753120422363,
+          "targets": 782,
+          "mean_nll": 2.5795080716652636,
+          "ppl": 13.190647710009122,
+          "unk_targets": 0,
+          "unk_fraction": 0.0
+        },
+        "development": {
+          "nll_sum": 2075.02774810791,
+          "targets": 392,
+          "mean_nll": 5.293438132928342,
+          "ppl": 199.02653010086686,
+          "unk_targets": 54,
+          "unk_fraction": 0.1377551020408163
+        }
+      },
+      "initial_parameter_hash": "a0366fd055cb025dd5f40f08028530584c294487fb019116b5f766098fd22766",
+      "timing": {
+        "update_seconds": 1.7642694999885862,
+        "measured_effective_targets": 3192,
+        "effective_targets_per_second": 1809.247396738792,
+        "scope": "synchronized end-to-end updates including Python batching, transfer, loss logging, backward and step; excludes evaluation/warmup/save; resumed run timing covers only the resumed segment"
+      }
+    }
+  ],
+  "scope": "fixed CPU single-target-anchor development comparison, not an unseen-test or Lab30 before/after result"
+}

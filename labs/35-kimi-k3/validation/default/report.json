@@ -1,0 +1,602 @@
+{
+  "scope": "Original CPU arithmetic; not K3 inference/training, full MLA/FLA kernel or model benchmark.",
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "device": "cpu",
+    "dtype": "float64",
+    "threads": 1
+  },
+  "MLA": {
+    "inputs": {
+      "latent": [
+        [
+          1.0,
+          0.5
+        ],
+        [
+          -0.5,
+          1.0
+        ],
+        [
+          0.25,
+          -1.0
+        ]
+      ],
+      "shared": [
+        [
+          0.2
+        ],
+        [
+          -0.3
+        ],
+        [
+          0.4
+        ]
+      ],
+      "query_content": [
+        [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.5,
+            -0.25
+          ],
+          [
+            -0.5,
+            1.0
+          ]
+        ],
+        [
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -0.3,
+            0.6
+          ],
+          [
+            1.0,
+            -0.2
+          ]
+        ]
+      ],
+      "query_shared": [
+        [
+          [
+            0.4
+          ],
+          [
+            0.1
+          ],
+          [
+            -0.2
+          ]
+        ],
+        [
+          [
+            -0.3
+          ],
+          [
+            0.5
+          ],
+          [
+            0.6
+          ]
+        ]
+      ],
+      "key_up": [
+        [
+          [
+            1.0,
+            0.2
+          ],
+          [
+            -0.3,
+            0.5
+          ]
+        ],
+        [
+          [
+            0.4,
+            -0.2
+          ],
+          [
+            0.1,
+            1.0
+          ]
+        ]
+      ],
+      "value_up": [
+        [
+          [
+            1.0,
+            0.1
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ],
+        [
+          [
+            0.5,
+            -0.2
+          ],
+          [
+            0.3,
+            1.2
+          ]
+        ]
+      ],
+      "gate_logits": [
+        [
+          [
+            0.0,
+            0.3
+          ],
+          [
+            -0.2,
+            0.1
+          ],
+          [
+            0.5,
+            -0.3
+          ]
+        ],
+        [
+          [
+            0.2,
+            -0.4
+          ],
+          [
+            0.0,
+            0.2
+          ],
+          [
+            -0.1,
+            0.6
+          ]
+        ]
+      ]
+    },
+    "dimensions": {
+      "H": 2,
+      "T": 3,
+      "R": 2,
+      "Dc": 2,
+      "Ds": 1,
+      "Dv": 2
+    },
+    "max_score_difference": 1.6653345369377348e-16,
+    "max_probability_difference": 5.551115123125783e-17,
+    "max_gated_output_difference": 1.1102230246251565e-16,
+    "max_prefix_decode_difference": 0.0,
+    "causal_probabilities": [
+      [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.621980887244097,
+          0.378019112755903,
+          0.0
+        ],
+        [
+          0.3038560113541783,
+          0.5035763946605956,
+          0.19256759398522613
+        ]
+      ],
+      [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.44323247992821696,
+          0.5567675200717831,
+          0.0
+        ],
+        [
+          0.3961801551996646,
+          0.2211287858722424,
+          0.38269105892809296
+        ]
+      ]
+    ],
+    "gated_output": [
+      [
+        [
+          0.55,
+          0.2872212584058295
+        ],
+        [
+          0.2569427088559424,
+          0.3121026354059959
+        ],
+        [
+          0.1200083376094205,
+          0.1618694770543923
+        ]
+      ],
+      [
+        [
+          0.3573920982531107,
+          0.16052493595501918
+        ],
+        [
+          0.15796974397846508,
+          0.49545033894633267
+        ],
+        [
+          0.0957654331674239,
+          -0.02093497956156029
+        ]
+      ]
+    ],
+    "tiny_cache_elements": {
+      "expanded": 30,
+      "compressed": 9
+    },
+    "scope": "Latent already normalized; no Q-low-rank/input projection, full model output projection, production cache allocator or quantization."
+  },
+  "AttnRes": {
+    "sources_S_T_D": [
+      [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.0
+        ]
+      ],
+      [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          2.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ]
+    ],
+    "query_D": [
+      1.0,
+      -0.25
+    ],
+    "gain_D": [
+      1.0,
+      1.0
+    ],
+    "weights_S_T": [
+      [
+        0.5933335826197099,
+        0.13763201557531116
+      ],
+      [
+        0.10129066360353248,
+        0.8062114905684473
+      ],
+      [
+        0.3053757537767575,
+        0.056156493856241455
+      ]
+    ],
+    "mixed_T_D": [
+      [
+        1.4920429190161775,
+        0.5079570809838225
+      ],
+      [
+        1.556266487280653,
+        0.33142052500686375
+      ]
+    ],
+    "zero_query_weights": [
+      [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      [
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    ],
+    "zero_query_average": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        0.3333333333333333,
+        1.0
+      ]
+    ],
+    "ordinary_residual_sum": [
+      [
+        3.0,
+        3.0
+      ],
+      [
+        1.0,
+        3.0
+      ]
+    ],
+    "online_merge_max_error": 1.1102230246251565e-16,
+    "block_trace": [
+      {
+        "sublayer": 0,
+        "sources": 1,
+        "input": [
+          [
+            2.0,
+            0.0
+          ]
+        ],
+        "weights": [
+          [
+            1.0
+          ]
+        ]
+      },
+      {
+        "sublayer": 1,
+        "sources": 2,
+        "input": [
+          [
+            1.5,
+            0.0
+          ]
+        ],
+        "weights": [
+          [
+            0.5
+          ],
+          [
+            0.5
+          ]
+        ]
+      },
+      {
+        "sublayer": 2,
+        "sources": 2,
+        "input": [
+          [
+            1.5,
+            1.0
+          ]
+        ],
+        "weights": [
+          [
+            0.5
+          ],
+          [
+            0.5
+          ]
+        ]
+      },
+      {
+        "sublayer": 3,
+        "sources": 3,
+        "input": [
+          [
+            0.6666666666666667,
+            1.0
+          ]
+        ],
+        "weights": [
+          [
+            0.3333333333333333
+          ],
+          [
+            0.3333333333333333
+          ],
+          [
+            0.3333333333333333
+          ]
+        ]
+      }
+    ],
+    "block_final_sources": [
+      [
+        [
+          2.0,
+          0.0
+        ]
+      ],
+      [
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      [
+        [
+          1.0,
+          0.0
+        ]
+      ]
+    ],
+    "block_final": [
+      [
+        1.3333333333333333,
+        0.6666666666666666
+      ]
+    ],
+    "block_final_weights": [
+      [
+        0.3333333333333333
+      ],
+      [
+        0.3333333333333333
+      ],
+      [
+        0.3333333333333333
+      ]
+    ],
+    "scope": "Depth source mixing at each fixed token. Block trace uses explicit constant synthetic sublayer outputs, not a trained decoder."
+  },
+  "bounded_decay": {
+    "A": 0,
+    "z": [
+      -8.0,
+      -2.0,
+      0.0,
+      2.0,
+      8.0
+    ],
+    "Linear_log_decay": [
+      -0.00033540637289576885,
+      -0.1269280110429725,
+      -0.6931471805599453,
+      -2.1269280110429727,
+      -8.000335406372896
+    ],
+    "K3_log_decay": [
+      -0.0016767506523323907,
+      -0.5960146101105878,
+      -2.5,
+      -4.403985389889412,
+      -4.998323249347668
+    ],
+    "Linear_alpha": [
+      0.9996646498695335,
+      0.8807970779778824,
+      0.5,
+      0.11920292202211753,
+      0.00033535013046647805
+    ],
+    "K3_alpha": [
+      0.9983246543086766,
+      0.5510032287144274,
+      0.0820849986238988,
+      0.012228507289886672,
+      0.006749254333252326
+    ],
+    "log_inverse_16_token_at_z8": {
+      "Linear": 128.00536650196634,
+      "K3": 79.97317198956269
+    },
+    "log_BF16_max": 88.71892521235186,
+    "scope": "Conditional range arithmetic only, not execution of FLA or proof of all-intermediate safety."
+  },
+  "KDA_order": {
+    "keys": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "values": [
+      [
+        2.0
+      ],
+      [
+        1.0
+      ]
+    ],
+    "alpha": [
+      [
+        0.8,
+        0.5
+      ],
+      [
+        0.8,
+        0.5
+      ]
+    ],
+    "beta": [
+      0.5,
+      0.5
+    ],
+    "state_original": [
+      [
+        0.8
+      ],
+      [
+        0.5
+      ]
+    ],
+    "state_reversed": [
+      [
+        1.0
+      ],
+      [
+        0.25
+      ]
+    ],
+    "max_difference": 0.25
+  },
+  "SiTU": {
+    "gate_equals_up": [
+      0,
+      1,
+      10,
+      100
+    ],
+    "activation": [
+      0.0,
+      0.7158178280748404,
+      37.48460607439735,
+      99.93292997390671
+    ],
+    "coordinate_bound": 100,
+    "last_coordinate_after_weight_500": 49966.46498695335
+  },
+  "cache": {
+    "payload_only": {
+      "tokens": 1048576,
+      "batch": 1,
+      "MLA_element_bytes": 2,
+      "expanded_MLA_bytes": 1546188226560,
+      "compressed_MLA_bytes": 28991029248,
+      "expanded_MLA_GiB": 1440.0,
+      "compressed_MLA_GiB": 27.0,
+      "conditional_KDA_float32_single_state_bytes": 434110464,
+      "conditional_KDA_float32_single_state_MiB": 414.0
+    },
+    "excluded": [
+      "model weights",
+      "temporary buffers",
+      "allocator/padding",
+      "AttnRes activation history",
+      "KDA convolution state",
+      "multiple KDA prefix snapshots",
+      "quantization metadata"
+    ],
+    "scope": "MLA BF16 conditional tensor payload; KDA single recurrent state separately assumes float32, not a production allocation measurement."
+  },
+  "code_sha256": {
+    "k3_arithmetic.py": "9e2abc98ffc98d7b9cf4483d5f67c2db134bcad07981cd0e4aa18058700694ca",
+    "run_lab.py": "c3d87ddd5de911bbeb02b4a64e045a56c4128f5bec02f6d472a297bf55a39ab0",
+    "check_examples.py": "91e7c7c1ac395ed206a808c595a706ad9d297a9994895b473ed37f866c80a5af"
+  }
+}

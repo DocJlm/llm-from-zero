@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import MiniSearch from 'minisearch'
+import { tokenizeSearch } from '../docs/.vitepress/search-tokenizer.mjs'
+
+function createIndex() {
+  const options = { fields: ['title', 'text'], storeFields: ['title'], tokenize: tokenizeSearch,
+    searchOptions: { combineWith: 'AND', prefix: true, fuzzy: false, boost: { title: 4 } } }
+  const index = new MiniSearch(options)
+  index.addAll([
+    { id: 'lab', title: '做一个练习记录检查器：从数据文件到可信的报告', text: '空输入与零分不同。报告不覆盖已有文件。' },
+    { id: 'size', title: '模型规模与开放', text: '总参数和激活参数不同。SmolLM3 使用分组查询注意力。' },
+    { id: 'cli', title: '命令行与配置', text: 'argparse 的 target_rate 不能把零当成缺省值。' },
+    { id: 'other', title: '检查环境', text: '与练习记录相关，但没有那个完整工具名称。' }
+  ])
+  return { index, options }
+}
+
+test('Chinese substrings in longer titles and body text can be retrieved', () => {
+  const { index } = createIndex()
+  for (const query of ['练习记录检查器', '记录检查', '零分', '不覆盖已有文件']) {
+    assert.equal(index.search(query)[0]?.id, 'lab', query)
+  }
+  assert.equal(index.search('激活参数')[0]?.id, 'size')
+  assert.equal(index.search('猫').length, 0)
+  assert.ok(index.search('零').length > 0)
+})
+
+test('mixed Latin names, identifiers, and serialized index use the same tokenizer', () => {
+  const { index, options } = createIndex()
+  const restoredTokenizer = Function('return ' + tokenizeSearch.toString())()
+  const restored = MiniSearch.loadJSON(JSON.stringify(index), { ...options, tokenize: restoredTokenizer })
+  for (const query of ['smollm3 分组查询', 'ARGPARSE', 'target_rate']) {
+    assert.deepEqual(restored.search(query), index.search(query))
+    assert.equal(restored.search(query).length, 1)
+  }
+  assert.deepEqual(restored.search('   '), [])
+})

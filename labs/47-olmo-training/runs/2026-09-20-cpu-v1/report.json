@@ -1,0 +1,689 @@
+{
+  "scope": "Original CPU arithmetic, one scalar optimization, source-backed integer resource estimates. No real OLMo weights, training quality, throughput or cloud costs measured.",
+  "floating_point": "float64; resource element bytes explicitly2",
+  "checks": {
+    "passed": 18,
+    "checks": [
+      "scalar RMSNorm",
+      "analytic full Jacobian",
+      "cross-head coupling distinction",
+      "scalar attention output for both norm axes",
+      "CE invariant under common shift",
+      "z-loss analytic gradient and ignored targets",
+      "z-loss finite differences",
+      "stable extreme logits",
+      "all-masked and negative coefficient rejected",
+      "zero coefficient really disables z",
+      "valid-token weighted accumulation",
+      "hidden permutation preserves function",
+      "parameter soup fails under permutation",
+      "shared-prefix lineage counted once",
+      "lineage cycle rejected",
+      "KV bytes versus real tiny storage",
+      "independent parameter enumeration",
+      "resource conditions on all frozen dimensions"
+    ],
+    "max_z_gradient_difference": 2.79360735933043e-13
+  },
+  "normalization": {
+    "full_projection": {
+      "query": [
+        [
+          0.07119906523642108,
+          0.21359719570926322
+        ],
+        [
+          0.8009894839097371,
+          1.9579742940015799
+        ]
+      ],
+      "keys": [
+        [
+          0.9333809138310071,
+          0.7919595632505513
+        ],
+        [
+          1.3914018921937363,
+          -0.4427187838798251
+        ],
+        [
+          -0.49193490585646565,
+          0.9391484566350706
+        ]
+      ],
+      "values": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          2.0,
+          -1.0
+        ],
+        [
+          0.5,
+          0.25
+        ]
+      ],
+      "scores": [
+        [
+          0.1666058059889932,
+          0.003184118359238011,
+          0.11707861927158145
+        ],
+        [
+          1.6251185990165684,
+          0.1751265097580892,
+          1.021623528740002
+        ]
+      ],
+      "weights": [
+        [
+          0.3570265319573403,
+          0.30319871347309063,
+          0.3397747545695692
+        ],
+        [
+          0.5613344964763267,
+          0.13167343618583757,
+          0.3069920673378357
+        ]
+      ],
+      "output": [
+        [
+          1.1333113361883063,
+          0.49579803908398223
+        ],
+        [
+          0.9781774025169198,
+          1.0677435736012748
+        ]
+      ]
+    },
+    "per_head": {
+      "query": [
+        [
+          0.5059643244340859,
+          1.5178929733022577
+        ],
+        [
+          0.5692099776918883,
+          1.3914021676912824
+        ]
+      ],
+      "keys": [
+        [
+          0.9333809138310071,
+          0.7919595632505513
+        ],
+        [
+          1.3914018921937363,
+          -0.4427187838798251
+        ],
+        [
+          -0.49193490585646565,
+          0.9391484566350706
+        ]
+      ],
+      "values": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          2.0,
+          -1.0
+        ],
+        [
+          0.5,
+          0.25
+        ]
+      ],
+      "scores": [
+        [
+          1.183956471817503,
+          0.022627407947006465,
+          0.8319997504000789
+        ],
+        [
+          1.1548637529892152,
+          0.12445076834977971,
+          0.7259999259480108
+        ]
+      ],
+      "weights": [
+        [
+          0.49593817359855297,
+          0.15526327199994522,
+          0.3487985544015017
+        ],
+        [
+          0.497981145044759,
+          0.17770932863335284,
+          0.3243095263218882
+        ]
+      ],
+      "output": [
+        [
+          0.9808639947991943,
+          0.9238127137975362
+        ],
+        [
+          1.0155545654724087,
+          0.8993303430366372
+        ]
+      ]
+    },
+    "input": [
+      1.0,
+      2.0,
+      10.0,
+      20.0
+    ],
+    "gain": [
+      0.8,
+      1.2,
+      0.9,
+      1.1
+    ],
+    "full_jacobian": [
+      [
+        0.0710580769895449,
+        -0.00028197649375234893,
+        -0.0014098824687617446,
+        -0.002819764937523489
+      ],
+      [
+        -0.00042296474062852337,
+        0.10595266837337457,
+        -0.004229647406285233,
+        -0.008459294812570467
+      ],
+      [
+        -0.0015861177773569626,
+        -0.003172235554713925,
+        0.06423777061740409,
+        -0.03172235554713925
+      ],
+      [
+        -0.0038771767890947977,
+        -0.0077543535781895954,
+        -0.03877176789094798,
+        0.02035517891818303
+      ]
+    ]
+  },
+  "z_loss": {
+    "multiplier": 0.01,
+    "offset_learning_rate": 5,
+    "base_logits": [
+      [
+        0.0,
+        0.6931471805599453,
+        1.0986122886681098
+      ]
+    ],
+    "labels": [
+      2
+    ],
+    "updates": [
+      {
+        "step": 0,
+        "offset": 10.0,
+        "ce": 0.6931471805599457,
+        "z": 1.3904559138012949,
+        "gradient": 0.23583518938456116
+      },
+      {
+        "step": 1,
+        "offset": 8.820824053077194,
+        "ce": 0.6931471805599457,
+        "z": 1.126269290179049,
+        "gradient": 0.21225167044610505
+      },
+      {
+        "step": 2,
+        "offset": 7.759565700846669,
+        "ce": 0.6931471805599448,
+        "z": 0.9122781250450297,
+        "gradient": 0.19102650340149438
+      },
+      {
+        "step": 3,
+        "offset": 6.804433183839197,
+        "ce": 0.6931471805599452,
+        "z": 0.7389452812864741,
+        "gradient": 0.171923853061345
+      },
+      {
+        "step": 4,
+        "offset": 5.944813918532471,
+        "ce": 0.6931471805599452,
+        "z": 0.5985456778420439,
+        "gradient": 0.1547314677552105
+      },
+      {
+        "step": 5,
+        "offset": 5.171156579756419,
+        "ce": 0.6931471805599452,
+        "z": 0.48482199905205564,
+        "gradient": 0.13925832097968943
+      },
+      {
+        "step": 6,
+        "offset": 4.474864974857971,
+        "ce": 0.6931471805599452,
+        "z": 0.3927058192321651,
+        "gradient": 0.1253324888817205
+      },
+      {
+        "step": 7,
+        "offset": 3.848202530449369,
+        "ce": 0.6931471805599453,
+        "z": 0.31809171357805366,
+        "gradient": 0.11279923999354846
+      },
+      {
+        "step": 8,
+        "offset": 3.2842063304816267,
+        "ce": 0.6931471805599453,
+        "z": 0.2576542879982235,
+        "gradient": 0.10151931599419363
+      }
+    ]
+  },
+  "soup": {
+    "inputs": [
+      [
+        -2.0
+      ],
+      [
+        -0.5
+      ],
+      [
+        0.0
+      ],
+      [
+        1.0
+      ],
+      [
+        3.0
+      ]
+    ],
+    "cases": {
+      "hidden_permutation": {
+        "first_parameters": [
+          [
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ]
+          ],
+          [
+            [
+              1.0,
+              1.0
+            ]
+          ]
+        ],
+        "second_parameters": [
+          [
+            [
+              -1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          [
+            [
+              1.0,
+              1.0
+            ]
+          ]
+        ],
+        "averaged_parameters": [
+          [
+            [
+              0.0
+            ],
+            [
+              0.0
+            ]
+          ],
+          [
+            [
+              1.0,
+              1.0
+            ]
+          ]
+        ],
+        "first_output": [
+          [
+            2.0
+          ],
+          [
+            0.5
+          ],
+          [
+            0.0
+          ],
+          [
+            1.0
+          ],
+          [
+            3.0
+          ]
+        ],
+        "second_output": [
+          [
+            2.0
+          ],
+          [
+            0.5
+          ],
+          [
+            0.0
+          ],
+          [
+            1.0
+          ],
+          [
+            3.0
+          ]
+        ],
+        "output_average": [
+          [
+            2.0
+          ],
+          [
+            0.5
+          ],
+          [
+            0.0
+          ],
+          [
+            1.0
+          ],
+          [
+            3.0
+          ]
+        ],
+        "parameter_average_output": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ]
+      },
+      "same_coordinate_rescaling": {
+        "first_parameters": [
+          [
+            [
+              1.0
+            ],
+            [
+              -1.0
+            ]
+          ],
+          [
+            [
+              1.0,
+              1.0
+            ]
+          ]
+        ],
+        "second_parameters": [
+          [
+            [
+              2.0
+            ],
+            [
+              -0.5
+            ]
+          ],
+          [
+            [
+              0.5,
+              2.0
+            ]
+          ]
+        ],
+        "averaged_parameters": [
+          [
+            [
+              1.5
+            ],
+            [
+              -0.75
+            ]
+          ],
+          [
+            [
+              0.75,
+              1.5
+            ]
+          ]
+        ],
+        "first_output": [
+          [
+            2.0
+          ],
+          [
+            0.5
+          ],
+          [
+            0.0
+          ],
+          [
+            1.0
+          ],
+          [
+            3.0
+          ]
+        ],
+        "second_output": [
+          [
+            2.0
+          ],
+          [
+            0.5
+          ],
+          [
+            0.0
+          ],
+          [
+            1.0
+          ],
+          [
+            3.0
+          ]
+        ],
+        "output_average": [
+          [
+            2.0
+          ],
+          [
+            0.5
+          ],
+          [
+            0.0
+          ],
+          [
+            1.0
+          ],
+          [
+            3.0
+          ]
+        ],
+        "parameter_average_output": [
+          [
+            2.25
+          ],
+          [
+            0.5625
+          ],
+          [
+            0.0
+          ],
+          [
+            1.125
+          ],
+          [
+            3.375
+          ]
+        ]
+      }
+    }
+  },
+  "lineage": {
+    "nodes": {
+      "pre": {
+        "tokens": 1000,
+        "parents": []
+      },
+      "mid_a": {
+        "tokens": 100,
+        "parents": [
+          "pre"
+        ]
+      },
+      "mid_b": {
+        "tokens": 200,
+        "parents": [
+          "pre"
+        ]
+      },
+      "mid_soup": {
+        "tokens": 0,
+        "parents": [
+          "mid_a",
+          "mid_b"
+        ]
+      },
+      "long": {
+        "tokens": 50,
+        "parents": [
+          "mid_soup"
+        ]
+      },
+      "long_checkpoint_average": {
+        "tokens": 0,
+        "parents": [
+          "long"
+        ]
+      }
+    },
+    "final": {
+      "tokens": 1350,
+      "included_nodes": [
+        "long",
+        "long_checkpoint_average",
+        "mid_a",
+        "mid_b",
+        "mid_soup",
+        "pre"
+      ]
+    },
+    "single_mid_a": {
+      "tokens": 1100,
+      "included_nodes": [
+        "mid_a",
+        "pre"
+      ]
+    }
+  },
+  "resources": [
+    {
+      "name": "OLMo-2-0425-1B",
+      "batch": 1,
+      "length": 4096,
+      "element_bytes": 2,
+      "parameters": 1484916736,
+      "weight_payload_bytes": 2969833472,
+      "full_length_kv_bytes": 536870912,
+      "conditional_compact_kv_bytes": 536870912,
+      "defined_16byte_training_state_bytes": 23758667776,
+      "note": "16-byte state convention: 2-byte weights + 2-byte gradients + 4-byte master + two4-byte moments. Excludes activations, temporary copies, communication and allocator overhead. Compact KV requires an implementation that actually trims local layers."
+    },
+    {
+      "name": "OLMo-2-1124-7B",
+      "batch": 1,
+      "length": 4096,
+      "element_bytes": 2,
+      "parameters": 7298617344,
+      "weight_payload_bytes": 14597234688,
+      "full_length_kv_bytes": 2147483648,
+      "conditional_compact_kv_bytes": 2147483648,
+      "defined_16byte_training_state_bytes": 116777877504,
+      "note": "16-byte state convention: 2-byte weights + 2-byte gradients + 4-byte master + two4-byte moments. Excludes activations, temporary copies, communication and allocator overhead. Compact KV requires an implementation that actually trims local layers."
+    },
+    {
+      "name": "OLMo-2-1124-13B",
+      "batch": 1,
+      "length": 4096,
+      "element_bytes": 2,
+      "parameters": 13716198400,
+      "weight_payload_bytes": 27432396800,
+      "full_length_kv_bytes": 3355443200,
+      "conditional_compact_kv_bytes": 3355443200,
+      "defined_16byte_training_state_bytes": 219459174400,
+      "note": "16-byte state convention: 2-byte weights + 2-byte gradients + 4-byte master + two4-byte moments. Excludes activations, temporary copies, communication and allocator overhead. Compact KV requires an implementation that actually trims local layers."
+    },
+    {
+      "name": "OLMo-2-0325-32B",
+      "batch": 1,
+      "length": 4096,
+      "element_bytes": 2,
+      "parameters": 32234279936,
+      "weight_payload_bytes": 64468559872,
+      "full_length_kv_bytes": 1073741824,
+      "conditional_compact_kv_bytes": 1073741824,
+      "defined_16byte_training_state_bytes": 515748478976,
+      "note": "16-byte state convention: 2-byte weights + 2-byte gradients + 4-byte master + two4-byte moments. Excludes activations, temporary copies, communication and allocator overhead. Compact KV requires an implementation that actually trims local layers."
+    },
+    {
+      "name": "Olmo-3-1025-7B",
+      "batch": 1,
+      "length": 65536,
+      "element_bytes": 2,
+      "parameters": 7298011136,
+      "weight_payload_bytes": 14596022272,
+      "full_length_kv_bytes": 34359738368,
+      "conditional_compact_kv_bytes": 10200547328,
+      "defined_16byte_training_state_bytes": 116768178176,
+      "note": "16-byte state convention: 2-byte weights + 2-byte gradients + 4-byte master + two4-byte moments. Excludes activations, temporary copies, communication and allocator overhead. Compact KV requires an implementation that actually trims local layers."
+    },
+    {
+      "name": "Olmo-3-1125-32B",
+      "batch": 1,
+      "length": 65536,
+      "element_bytes": 2,
+      "parameters": 32233522176,
+      "weight_payload_bytes": 64467044352,
+      "full_length_kv_bytes": 17179869184,
+      "conditional_compact_kv_bytes": 5100273664,
+      "defined_16byte_training_state_bytes": 515736354816,
+      "note": "16-byte state convention: 2-byte weights + 2-byte gradients + 4-byte master + two4-byte moments. Excludes activations, temporary copies, communication and allocator overhead. Compact KV requires an implementation that actually trims local layers."
+    }
+  ],
+  "source_sha256": {
+    "run.py": "03c97cf8d9d596488e2490fde47635a255c5a7a89934d2837d78aab2210b1afb",
+    "mechanisms.py": "81160d2f1dcf18ee87aff7064872be1328fa949f0976870164463a4c7d2cda1e",
+    "checks.py": "cfcbc417df0e166f5b2c2a622a8280831d9bd7d18c2ff2311e60d690e043412a",
+    "models.json": "da7edc38866a8a5d3dc9bd52357991ab983c2f29a37ce9c760d1332c4f5b1f0e"
+  }
+}

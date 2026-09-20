@@ -1,0 +1,74 @@
+{
+  "scope": "Own integer arithmetic only for displayed fixed tutorial assumptions, no upstream execution, no hardware/model result.",
+  "source_commit": "d8f92c94c82e143606df316b85484370abe7502e",
+  "image_formula": "L*(2*N*d*d+2*N*N*d)",
+  "prose_formula": "L*(24*N*d*d+4*N*N*d)",
+  "d": 4096,
+  "L": 32,
+  "image_table_TFLOP": {
+    "500": 7.2,
+    "1000": 14.5,
+    "3000": 43.4,
+    "8000": 120,
+    "16000": 270
+  },
+  "recomputed": [
+    {
+      "N": 500,
+      "image_TFLOP": 0.602406912,
+      "prose_single_sequence_TFLOP": 6.573522944
+    },
+    {
+      "N": 1000,
+      "image_TFLOP": 1.335885824,
+      "prose_single_sequence_TFLOP": 13.409189888
+    },
+    {
+      "N": 3000,
+      "image_TFLOP": 5.580521472,
+      "prose_single_sequence_TFLOP": 43.373297664
+    },
+    {
+      "N": 8000,
+      "image_TFLOP": 25.367150592,
+      "prose_single_sequence_TFLOP": 136.633647104
+    },
+    {
+      "N": 16000,
+      "image_TFLOP": 84.288733184,
+      "prose_single_sequence_TFLOP": 340.376158208
+    }
+  ],
+  "units": "FLOP/(FLOP/s)=seconds; a share of a selected one-second theoretical budget is not measured utilization.",
+  "two_request_counterexample": {
+    "lengths": [
+      1500,
+      1500
+    ],
+    "packed_total_N": 3000,
+    "separate_dense_attention_TFLOP": 2.359296,
+    "squared_total_attention_TFLOP": 4.718592,
+    "caveat": "The two-length split is our illustrative counterexample, not claimed upstream actual batch composition; real kernels may exploit causal triangle and padding details."
+  },
+  "kv": [
+    {
+      "T": 4096,
+      "bytes": 603979776,
+      "MiB": 576.0,
+      "GiB": 0.5625,
+      "decimal_GB": 0.603979776
+    },
+    {
+      "T": 32768,
+      "bytes": 4831838208,
+      "MiB": 4608.0,
+      "GiB": 4.5,
+      "decimal_GB": 4.831838208
+    }
+  ],
+  "known_limitations": [
+    "Not a complete architecture FLOP count; copied prose uses approximate FFN width and omits other operations.",
+    "No A100 datasheet checked in this bounded local-figure review; 312 TFLOP/s only treated as input assumption.",
+    "Qwen KV config treated as historical tutorial assumption; no actual weight loaded."
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "status": "passed",
+  "date": "2026-09-20",
+  "python_blocks": [
+    {
+      "page": "training-stability.md",
+      "block": 1,
+      "stdout": "5.0\n[1.2, 1.6]\nTrue\n",
+      "stderr": ""
+    },
+    {
+      "page": "training-stability.md",
+      "block": 2,
+      "stdout": "1 0.0006\n5 0.003\n20 0.003\n21 0.002865\n40 0.0003\n",
+      "stderr": ""
+    },
+    {
+      "page": "continued-pretraining.md",
+      "block": 1,
+      "stdout": "new_only 1920 0 1920\nreplay 960 960 1920\n",
+      "stderr": ""
+    },
+    {
+      "page": "continued-pretraining.md",
+      "block": 2,
+      "stdout": "[True, False, True]\n",
+      "stderr": ""
+    }
+  ],
+  "links": [
+    {
+      "page": "training-stability.md",
+      "url": "./continued-pretraining",
+      "target": "research/reading/pretraining-stability-drafts/continued-pretraining.md"
+    },
+    {
+      "page": "training-stability.md",
+      "url": "./sequence-packing",
+      "target": "docs/zh-cn/course/08-data-pretraining/sequence-packing.md"
+    },
+    {
+      "page": "training-stability.md",
+      "url": "/zh-cn/course/04-neural-networks/optimizers-and-learning-rate",
+      "target": "docs/zh-cn/course/04-neural-networks/optimizers-and-learning-rate.md"
+    },
+    {
+      "page": "continued-pretraining.md",
+      "url": "./data-cleaning-dedup",
+      "target": "docs/zh-cn/course/08-data-pretraining/data-cleaning-dedup.md"
+    },
+    {
+      "page": "continued-pretraining.md",
+      "url": "./training-stability",
+      "target": "research/reading/pretraining-stability-drafts/training-stability.md"
+    }
+  ],
+  "metadata": [
+    {
+      "page": "training-stability.md",
+      "id": "course-training-stability",
+      "order": 805,
+      "answer_containers": 6
+    },
+    {
+      "page": "continued-pretraining.md",
+      "id": "course-continued-pretraining",
+      "order": 806,
+      "answer_containers": 6
+    }
+  ],
+  "lab_checks": {
+    "check_examples.py": {
+      "checks": 22,
+      "passed": [
+        "document split, train-only union vocabulary and target accounting",
+        "BOS first targets, eight EOS targets and bounded reset contexts",
+        "one target per anchor and all-ignored rejection",
+        "warmup hold decay endpoints and scheduler bounds",
+        "target stream wraps epochs and restores partial permutation",
+        "hand gradient 3-4-5 clipping includes PyTorch epsilon convention",
+        "lab28-float64: pre-loss/pre-gradient/post-step injection rolls complete tiny state back",
+        "lab28-float64: retry after rejection equals clean update",
+        "lab28-float64: 7+7+7+7+4 weighted gradient matches full 32",
+        "lab28-float64: logged denominator clipping and actual update norms",
+        "lab28-float64: evaluation and greedy inspection leave training state intact",
+        "lab28-float64: disk checkpoint optimizer sampler RNG exact continuation and exclusive file",
+        "lab28-float64: incompatible identity invalid step and incomplete base rejected",
+        "lab28-float64: masked target CE is finite and ignored logits have zero gradient",
+        "lab32-float32: pre-loss/pre-gradient/post-step injection rolls complete tiny state back",
+        "lab32-float32: retry after rejection equals clean update",
+        "lab32-float32: 7+7+7+7+4 weighted gradient matches full 32",
+        "lab32-float32: logged denominator clipping and actual update norms",
+        "lab32-float32: evaluation and greedy inspection leave training state intact",
+        "lab32-float32: disk checkpoint optimizer sampler RNG exact continuation and exclusive file",
+        "lab32-float32: incompatible identity invalid step and incomplete base rejected",
+        "lab32-float32: masked target CE is finite and ignored logits have zero gradient"
+      ],
+      "numerical_details": {
+        "lab28-float64": {
+          "gradient_max_difference": 1.1102230246251565e-16,
+          "wrong_mean_difference": 0.06874023328572809
+        },
+        "lab32-float32": {
+          "gradient_max_difference": 5.960464477539063e-08,
+          "wrong_mean_difference": 0.06874023377895355
+        }
+      }
+    },
+    "verify_saved.py": {
+      "status": "passed",
+      "report_sha256": "0adefdd2650314f5f1b638f13d02ca7d24658b1898027f0733d4b6bd6625df16",
+      "runs": [
+        {
+          "backend": "lab28-float64",
+          "run": "reference",
+          "direct_score_check": true
+        },
+        {
+          "backend": "lab28-float64",
+          "run": "stress",
+          "direct_score_check": true
+        },
+        {
+          "backend": "lab28-float64",
+          "run": "base",
+          "direct_score_check": true
+        },
+        {
+          "backend": "lab28-float64",
+          "run": "new_only",
+          "direct_score_check": true,
+          "target_totals": {
+            "old": 0,
+            "new": 1920
+          },
+          "disk_23_plus_37_exact": true,
+          "independent_final_adamw_max_error": 2.039618054934976e-15
+        },
+        {
+          "backend": "lab28-float64",
+          "run": "replay",
+          "direct_score_check": true,
+          "target_totals": {
+            "old": 960,
+            "new": 960
+          },
+          "disk_23_plus_37_exact": true,
+          "independent_final_adamw_max_error": 2.9561488388348334e-15
+        },
+        {
+          "backend": "lab32-float32",
+          "run": "reference",
+          "direct_score_check": true
+        },
+        {
+          "backend": "lab32-float32",
+          "run": "stress",
+          "direct_score_check": true
+        },
+        {
+          "backend": "lab32-float32",
+          "run": "base",
+          "direct_score_check": true
+        },
+        {
+          "backend": "lab32-float32",
+          "run": "new_only",
+          "direct_score_check": true,
+          "target_totals": {
+            "old": 0,
+            "new": 1920
+          },
+          "disk_23_plus_37_exact": true,
+          "independent_final_adamw_max_error": 7.860944606363773e-07
+        },
+        {
+          "backend": "lab32-float32",
+          "run": "replay",
+          "direct_score_check": true,
+          "target_totals": {
+            "old": 960,
+            "new": 960
+          },
+          "disk_23_plus_37_exact": true,
+          "independent_final_adamw_max_error": 1.1692172847688198e-06
+        }
+      ],
+      "csv_updates": 560,
+      "scope": "raw-text recount; direct logsumexp scores; saved-step metrics; independent last-step AdamW; same-environment full resume; no GPU/long-context claim"
+    }
+  },
+  "formal_report_sha256": "0adefdd2650314f5f1b638f13d02ca7d24658b1898027f0733d4b6bd6625df16",
+  "main_sha256": "e5fb293d18ce7da531b8d3e8896d25d88a82a79d1434595c050b503b5f6d258f",
+  "answers": "12 details containers checked structurally; 12 answers read and recalculated separately by author, not proven by container counting",
+  "alternate_cwd": "All four prose blocks plus check_examples and full verify_saved ran from a temporary directory outside the repository; verify_saved also checks CLI output refusal there",
+  "scope": "CPU float64/float32; no GPU, API, dependency edit or shared website build"
+}

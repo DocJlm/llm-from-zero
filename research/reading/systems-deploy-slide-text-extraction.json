@@ -1,0 +1,122 @@
+{
+  "Introduction": [
+    {
+      "part": "ppt/slides/slide1.xml",
+      "text": "LLM\n \nDeploy\n教程\n剪枝"
+    },
+    {
+      "part": "ppt/slides/slide2.xml",
+      "text": "/01\nLLM\n \nDeploy"
+    },
+    {
+      "part": "ppt/slides/slide3.xml",
+      "text": "一、\nLLM\n \nDeploy\n教程"
+    },
+    {
+      "part": "ppt/slides/slide4.xml",
+      "text": "/02\n基础"
+    },
+    {
+      "part": "ppt/slides/slide5.xml",
+      "text": "二、基础\nEfficient Large Language Models: A Survey"
+    },
+    {
+      "part": "ppt/slides/slide6.xml",
+      "text": "2.1\n 量化\nEfficient Large Language Models: A Survey\nLLM-QAT\nQAT\nPTQ\n与 \nPTQ \n不同，\nQAT \n在训练过程中对\nLLMs\n进行量化，需要使用完整的训练数据集进行训练，因此更加昂贵和耗时。\n仅权重量化（\nWeight-Only Quantization\n）专注于量化模型权重。\n与仅权重量化不同，权重激活协同量化（\nWeight-Activation Co-Quantization\n）在于它同时量化模型权重和激活。\nWeight-Only Quantization\nWeight-Activation Co-Quantization"
+    },
+    {
+      "part": "ppt/slides/slide7.xml",
+      "text": "2.2\n 知识蒸馏\nSurvey on Knowledge Distillation for Large Language Models: Methods, Evaluation, and Application \n白盒蒸馏使用教师模型的参数或\nlogits\n；黑盒蒸馏仅通过教师模型的预测来转移知识的蒸馏。\nMiniLLM\n \n选择最小化逆向 \nKLD\n，防止学生高估教师分布中的低概率区域，从而提高生成样本的质量。\nCOT\n整合了中间推理步骤\n;\n In\n-context\n \nLearning\n包含任务描述和多个任务示例\n;\n I\nnstruction\n Following\n \n旨在增强语言模型在不依赖大量示例的情况下执行新任务的能力。\n白盒蒸馏\n黑\n盒蒸馏\nSOCRATIC\n \nCOT\n \nIn\n-context\n \nLearning\n  \nI\nnstruction\n Following\n "
+    },
+    {
+      "part": "ppt/slides/slide8.xml",
+      "text": "2.3\n 低秩分解\nLoRA: Low-Rank Adaptation of Large Language Models\n通过低秩分解来模拟参数的改变量，从而以极小的参数量来实现大模型的间接训练。\n在涉及到矩阵相乘的模块，在原始的\nPLM\n旁边增加一个新的通路，通过前后两个矩阵\nA,B\n相乘，第一个矩阵\nA\n负责降维，第二个矩阵\nB\n负责升维。\n只需在原始预训练模型旁边保存一小部分 \nLoRA\n \n权重。在推理时，将训练完成的矩阵乘积\nBA\n跟原本的权重矩阵\nW\n加到一起作为新权重参数替换原本\nPLM\n的\nW\n。\nLoRA\n: Low-Rank Adaptation of Large Language Models\n全量微调\nd*d\n个\n参数均会更新\nLoRA"
+    },
+    {
+      "part": "ppt/slides/slide9.xml",
+      "text": "2.4\n 剪枝\nhttps://github.com/datawhalechina/awesome-compression\n剪枝通过删除冗余或不太重要的模型权重来压缩\nLLMs\n。\n "
+    },
+    {
+      "part": "ppt/slides/slide10.xml",
+      "text": "Thank\n \nyou"
+    }
+  ],
+  "distillation": [
+    {
+      "part": "ppt/slides/slide1.xml",
+      "text": "大模型蒸馏\nLlm-deploy \n团队 \n2024-12"
+    },
+    {
+      "part": "ppt/slides/slide2.xml",
+      "text": "学习目标\n明白大模型蒸馏的概念和知识架构\n理解白盒蒸馏的概念和典型算法\n理解黑盒蒸馏的概念和典型算法\n能够亲自动手蒸馏一个\nGPT-2"
+    },
+    {
+      "part": "ppt/slides/slide3.xml",
+      "text": "大模型蒸馏的概念\nTeacher\nStudent\nKnowledge\n(Maybe one aspect)\n与传统蒸馏的区别：是大模型与传统模型的区别！（作者观点）\n传统模型的能力是单一的，所擅长的任务也是单一的，所以蒸馏时仅仅是为了压缩模型的体积，而保持原本能力不下降。但是大模型所擅长的任务有很多，蒸馏时往往针对某一项能力蒸馏。也因为这个原因，大模型蒸馏的目的不仅是压缩体积，可以去研究和探索。比如可以利用自蒸馏来提升大模型本身的能力。\n当学生模型和教师模型是同一模型，就是自蒸馏。"
+    },
+    {
+      "part": "ppt/slides/slide4.xml",
+      "text": "大模型蒸馏的知识结构\n有点像\nSFT\n，如何你懂微调，学起来会很轻松"
+    },
+    {
+      "part": "ppt/slides/slide5.xml",
+      "text": "蒸馏基础\n模型输出叫做\nlogits\nLogits\n经过最后一层\nsoftmax\n层后，归一化为概率分布\n概率分布代表了词表中每一个词的出现概率\n维度都是\nbatchsize*seq_len*vocab_size"
+    },
+    {
+      "part": "ppt/slides/slide6.xml",
+      "text": "传统蒸馏\n教师模型预测分布\n教师模型预测分布（温度平滑后），供学生模型学习，\nloss\n使用\nKL\n散度。\n软目标学习\n硬目标学习\n和真实标签的交叉熵"
+    },
+    {
+      "part": "ppt/slides/slide7.xml",
+      "text": "白盒蒸馏的概念\n在蒸馏过程中使用到教师模型的\n参数或 \nlogits \n的 蒸馏技术。\n由此可见，白盒蒸馏不可以蒸馏闭源模型。"
+    },
+    {
+      "part": "ppt/slides/slide8.xml",
+      "text": "白盒蒸馏\n-MiniLLM\n老师分布为\np\n, \n学生分布为\nqθ\n​"
+    },
+    {
+      "part": "ppt/slides/slide9.xml",
+      "text": "BabyLlama\n（实践）"
+    },
+    {
+      "part": "ppt/slides/slide10.xml",
+      "text": "黑盒蒸馏的概念\n黑盒蒸馏所用到的仅仅是教师模型的回答（有时也包括输出的概率分布，即软目标，但是不会用到\nlogits\n）。\n由此可见，黑盒蒸馏可以蒸馏闭源模型。"
+    },
+    {
+      "part": "ppt/slides/slide11.xml",
+      "text": "ICL\n蒸馏\n+ \n语言建模"
+    },
+    {
+      "part": "ppt/slides/slide12.xml",
+      "text": "ICL\n蒸馏实践\nSoft_icl_loss, \n学生模型和教师模型在\nicl\n数据集上的\nKL\n散度\n \nsoft_lm_loss, \n学生模型和教师模型在\nwikitext\n数据集上的\nkl\n散度\nhard_icl_loss, \n学生模型在\nicl\n数据集上的交叉熵\nhard_lm_loss,\n 学生模型在\nwikitext\n数据集上的交叉熵"
+    },
+    {
+      "part": "ppt/slides/slide13.xml",
+      "text": "指令跟随蒸馏\n数据格式：\n指令，\n输入（可省略），\n输出"
+    },
+    {
+      "part": "ppt/slides/slide14.xml",
+      "text": "Self-instruct"
+    },
+    {
+      "part": "ppt/slides/slide15.xml",
+      "text": "指令跟随蒸馏实践\n数据集：使用\nself-instruct\n制作的\nalpaca_gpt4_data \n数据集\n损失函数：交叉熵"
+    },
+    {
+      "part": "ppt/slides/slide16.xml",
+      "text": "思维链蒸馏"
+    },
+    {
+      "part": "ppt/slides/slide17.xml",
+      "text": "思维链蒸馏\n输入\n输出"
+    },
+    {
+      "part": "ppt/slides/slide18.xml",
+      "text": "思维链蒸馏实践\n损失函数：交叉熵损失\n数据集："
+    },
+    {
+      "part": "ppt/slides/slide19.xml",
+      "text": "总结\n实际上，除了以上三种涌现能力的蒸馏，只要是从教授模型收集某种类型的数据，然后用这些数据微调学生模型，都是黑盒蒸馏的应用范围。 因此，对于一些特定领域和特定需求的任务，也可以使用类似的方法达到希望的效果。比如近期上海交通大学的\nO1\n复现论文\n就是一个很好的对教师模型的推理能力进行蒸馏的例子。\n明白大模型蒸馏的概念和知识架构  \ndone \n理解白盒蒸馏的概念和典型算法  \ndone\n理解黑盒蒸馏的概念和典型算法  \ndone\n能够亲自动手蒸馏一个\nGPT-2     \nplease \nrun the code"
+    }
+  ]
+}

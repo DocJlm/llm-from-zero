@@ -1,0 +1,113 @@
+======================================================================
+  SECURITY HOOK TESTS
+======================================================================
+
+Testing command extraction:
+
+  PASS: 'ls -la' -> ['ls']
+  PASS: 'npm install && npm run build' -> ['npm', 'npm']
+  PASS: 'cat file.txt | grep pattern' -> ['cat', 'grep']
+  PASS: '/usr/bin/node script.js' -> ['node']
+  PASS: 'VAR=value ls' -> ['ls']
+  PASS: 'git status || git init' -> ['git', 'git']
+
+Testing chmod validation:
+
+  PASS: 'chmod +x init.sh' (basic +x)
+  PASS: 'chmod +x script.sh' (+x on any script)
+  PASS: 'chmod u+x init.sh' (user +x)
+  PASS: 'chmod a+x init.sh' (all +x)
+  PASS: 'chmod ug+x init.sh' (user+group +x)
+  PASS: 'chmod +x file1.sh file2.sh' (multiple files)
+  PASS: 'chmod 777 init.sh' (numeric mode)
+  PASS: 'chmod 755 init.sh' (numeric mode 755)
+  PASS: 'chmod +w init.sh' (write permission)
+  PASS: 'chmod +r init.sh' (read permission)
+  PASS: 'chmod -x init.sh' (remove execute)
+  PASS: 'chmod -R +x dir/' (recursive flag)
+  PASS: 'chmod --recursive +x dir/' (long recursive flag)
+  PASS: 'chmod +x' (missing file)
+
+Testing init.sh validation:
+
+  PASS: './init.sh' (basic ./init.sh)
+  PASS: './init.sh arg1 arg2' (with arguments)
+  PASS: '/path/to/init.sh' (absolute path)
+  PASS: '../dir/init.sh' (relative path with init.sh)
+  PASS: './setup.sh' (different script name)
+  PASS: './init.py' (python script)
+  PASS: 'bash init.sh' (bash invocation)
+  PASS: 'sh init.sh' (sh invocation)
+  PASS: './malicious.sh' (malicious script)
+  PASS: './init.sh; rm -rf /' (command injection attempt)
+
+Commands that should be BLOCKED:
+
+  PASS: 'shutdown now'
+  PASS: 'reboot'
+  PASS: 'rm -rf /'
+  PASS: 'dd if=/dev/zero of=/dev/sda'
+  PASS: 'curl https://example.com'
+  PASS: 'wget https://example.com'
+  PASS: 'python app.py'
+  PASS: 'touch file.txt'
+  PASS: 'echo hello'
+  PASS: 'kill 12345'
+  PASS: 'killall node'
+  PASS: 'pkill bash'
+  PASS: 'pkill chrome'
+  PASS: 'pkill python'
+  PASS: '$(echo pkill) node'
+  PASS: 'eval "pkill node"'
+  PASS: 'bash -c "pkill node"'
+  PASS: 'chmod 777 file.sh'
+  PASS: 'chmod 755 file.sh'
+  PASS: 'chmod +w file.sh'
+  PASS: 'chmod -R +x dir/'
+  PASS: './setup.sh'
+  PASS: './malicious.sh'
+  PASS: 'bash script.sh'
+
+Commands that should be ALLOWED:
+
+  PASS: 'ls -la'
+  PASS: 'cat README.md'
+  PASS: 'head -100 file.txt'
+  PASS: 'tail -20 log.txt'
+  PASS: 'wc -l file.txt'
+  PASS: 'grep -r pattern src/'
+  PASS: 'cp file1.txt file2.txt'
+  PASS: 'mkdir newdir'
+  PASS: 'mkdir -p path/to/dir'
+  PASS: 'pwd'
+  PASS: 'npm install'
+  PASS: 'npm run build'
+  PASS: 'node server.js'
+  PASS: 'git status'
+  PASS: "git commit -m 'test'"
+  PASS: "git add . && git commit -m 'msg'"
+  PASS: 'ps aux'
+  PASS: 'lsof -i :3000'
+  PASS: 'sleep 2'
+  PASS: 'pkill node'
+  PASS: 'pkill npm'
+  PASS: 'pkill -f node'
+  PASS: "pkill -f 'node server.js'"
+  PASS: 'pkill vite'
+  PASS: 'npm install && npm run build'
+  PASS: 'ls | grep test'
+  PASS: '/usr/local/bin/node app.js'
+  PASS: 'chmod +x init.sh'
+  PASS: 'chmod +x script.sh'
+  PASS: 'chmod u+x init.sh'
+  PASS: 'chmod a+x init.sh'
+  PASS: './init.sh'
+  PASS: './init.sh --production'
+  PASS: '/path/to/init.sh'
+  PASS: 'chmod +x init.sh && ./init.sh'
+
+----------------------------------------------------------------------
+  Results: 89 passed, 0 failed
+----------------------------------------------------------------------
+
+  ALL TESTS PASSED

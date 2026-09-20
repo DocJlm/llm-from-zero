@@ -1,0 +1,38 @@
+{
+  "scope": "只加载固定JSON，自写stdlib复算；未调用上游/LLM/MCP/真实设备",
+  "fixture_counts": {
+    "sites.json": 6,
+    "device_inventory.json": 20,
+    "device_status_timeseries.json": 26,
+    "network_logs.json": 10,
+    "terminal_compliance.json": 6,
+    "test_cases.json": 2
+  },
+  "cases": [
+    {
+      "case": "default_week_shanghai",
+      "score": 73.2,
+      "level": "warning",
+      "expected": {
+        "health_level": "warning"
+      },
+      "status_observations": 7
+    },
+    {
+      "case": "default_week_beijing",
+      "score": 90.8,
+      "level": "healthy",
+      "expected": {
+        "health_level": "healthy"
+      },
+      "status_observations": 7
+    }
+  ],
+  "missing_status_counterexample": {
+    "reported_device_status": "unknown",
+    "online_rate_from_empty_branch": 0,
+    "online_penalty": 200,
+    "final_score_upper_bound": 0,
+    "resulting_level": "critical"
+  }
+}

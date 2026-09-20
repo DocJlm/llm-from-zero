@@ -1,0 +1,93 @@
+{
+  "numerical": {
+    "loss_before": 5.604626351770512,
+    "loss_after": 5.601323374795181,
+    "uniform_loss": 5.564520407322694,
+    "valid_targets": 13,
+    "parameter_count": 1566,
+    "independent_engine": "NumPy float64; no lab imports"
+  },
+  "blocks": [
+    {
+      "chapter": "embedding.md",
+      "block": 1,
+      "stdout": "输入 / 输出： torch.Size([2, 3]) torch.Size([2, 3, 2])\n[[[1.0, 2.0], [-1.0, 1.0], [1.0, 2.0]], [[2.0, 0.0], [0.0, 0.0], [-1.0, 1.0]]]\n参数数目： 8\n",
+      "stderr": ""
+    },
+    {
+      "chapter": "embedding.md",
+      "block": 2,
+      "stdout": "one-hot形状： torch.Size([2, 3, 4])\n两种结果相同： True\n",
+      "stderr": ""
+    },
+    {
+      "chapter": "embedding.md",
+      "block": 3,
+      "stdout": "[[1.0, 1.0], [2.0, 2.0], [2.0, 2.0], [1.0, 1.0]]\n梯度相同： True\n第1行更新后： [0.8, 1.8]\n",
+      "stderr": ""
+    },
+    {
+      "chapter": "embedding.md",
+      "block": 4,
+      "stdout": "同一个参数： True\n去重后的参数数目： 8\n输出形状： torch.Size([1, 2, 4])\n",
+      "stderr": ""
+    },
+    {
+      "chapter": "embedding.md",
+      "block": 5,
+      "stdout": "仅查表时第0行梯度： [0.0, 0.0]\n绑定输出头后第0行有梯度： True\n",
+      "stderr": ""
+    },
+    {
+      "chapter": "next-token-objective.md",
+      "block": 1,
+      "stdout": "输入： [260, 258, 65]\n目标： [258, 65, 256]\n前缀： [260] 目标： 258\n前缀： [260, 258] 目标： 65\n前缀： [260, 258, 65] 目标： 256\n",
+      "stderr": ""
+    },
+    {
+      "chapter": "next-token-objective.md",
+      "block": 2,
+      "stdout": "每位置损失： [[0.6931471805599453, 0.6931471805599453, 0.0]]\n有效目标数 / 平均： 2 0.6931471805599453\nlogits梯度： [[[-0.25, 0.125, 0.125], [0.125, -0.25, 0.125], [0.0, 0.0, 0.0]]]\n",
+      "stderr": ""
+    },
+    {
+      "chapter": "next-token-objective.md",
+      "block": 3,
+      "stdout": "被忽略位置的logits梯度： [0.0, 0.0]\n该位置输入向量的梯度： [-0.004945246313269432]\n",
+      "stderr": ""
+    },
+    {
+      "chapter": "next-token-objective.md",
+      "block": 4,
+      "stdout": "补齐输入： [[260, 257, 259], [260, 258, 65]]\n补齐标签： [[257, 256, -100], [258, 65, 256]]\n打包标签： [257, 256, -100, 258, 65, 256]\n允许使用的位置：\ntensor([[1, 0, 0, 0, 0, 0],\n        [1, 1, 0, 0, 0, 0],\n        [1, 1, 1, 0, 0, 0],\n        [0, 0, 0, 1, 0, 0],\n        [0, 0, 0, 1, 1, 0],\n        [0, 0, 0, 1, 1, 1]], dtype=torch.int32)\n",
+      "stderr": ""
+    }
+  ],
+  "answer_containers": {
+    "embedding.md": 6,
+    "next-token-objective.md": 6
+  },
+  "answer_scope": "Containers counted only; explanations manually read, not proven by this script.",
+  "tests_stdout": "",
+  "tests_stderr": "test_actual_embedding_and_head_gradients_match_difference (__main__.ObjectiveChecks.test_actual_embedding_and_head_gradients_match_difference) ... ok\ntest_all_ignored_nonfinite_and_bad_shapes_rejected (__main__.ObjectiveChecks.test_all_ignored_nonfinite_and_bad_shapes_rejected) ... ok\ntest_causal_visibility_and_document_isolation (__main__.ObjectiveChecks.test_causal_visibility_and_document_isolation) ... ok\ntest_document_validation (__main__.ObjectiveChecks.test_document_validation) ... ok\ntest_duplicate_ids_accumulate_unequal_upstream_gradients (__main__.ObjectiveChecks.test_duplicate_ids_accumulate_unequal_upstream_gradients) ... ok\ntest_empty_document_still_predicts_eos (__main__.ObjectiveChecks.test_empty_document_still_predicts_eos) ... ok\ntest_exact_shift_and_padding (__main__.ObjectiveChecks.test_exact_shift_and_padding) ... ok\ntest_full_batch_eos_and_valid_count (__main__.ObjectiveChecks.test_full_batch_eos_and_valid_count) ... ok\ntest_hand_loss_gradient_and_reduction (__main__.ObjectiveChecks.test_hand_loss_gradient_and_reduction) ... ok\ntest_ignored_logits_cannot_change_valid_loss_or_gradient (__main__.ObjectiveChecks.test_ignored_logits_cannot_change_valid_loss_or_gradient) ... ok\ntest_ignored_output_can_still_have_input_context_gradient (__main__.ObjectiveChecks.test_ignored_output_can_still_have_input_context_gradient) ... ok\ntest_ignored_position_does_not_remove_output_class (__main__.ObjectiveChecks.test_ignored_position_does_not_remove_output_class) ... ok\ntest_lookup_onehot_and_counted_gradient (__main__.ObjectiveChecks.test_lookup_onehot_and_counted_gradient) ... ok\ntest_new_directory_only_and_default_cli_has_no_output (__main__.ObjectiveChecks.test_new_directory_only_and_default_cli_has_no_output) ... ok\ntest_noncontiguous_logits_and_alternative_class_axis (__main__.ObjectiveChecks.test_noncontiguous_logits_and_alternative_class_axis) ... ok\ntest_one_step_changes_parameters_and_decreases_this_loss (__main__.ObjectiveChecks.test_one_step_changes_parameters_and_decreases_this_loss) ... ok\ntest_packed_and_padded_loss_equal_for_current_token_model (__main__.ObjectiveChecks.test_packed_and_padded_loss_equal_for_current_token_model) ... ok\ntest_packed_cross_document_target_mask (__main__.ObjectiveChecks.test_packed_cross_document_target_mask) ... ok\ntest_padding_lookup_suppression_and_manual_values (__main__.ObjectiveChecks.test_padding_lookup_suppression_and_manual_values) ... ok\ntest_parameter_identity_is_different_from_copy (__main__.ObjectiveChecks.test_parameter_identity_is_different_from_copy) ... ok\ntest_tied_output_path_changes_padding_gradient (__main__.ObjectiveChecks.test_tied_output_path_changes_padding_gradient) ... ok\ntest_tokenizer_fixed_ids_and_bos_pad_are_separate (__main__.ObjectiveChecks.test_tokenizer_fixed_ids_and_bos_pad_are_separate) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 2.458s\n\nOK\n",
+  "report_sha256": "95ee4c36693a9201c34dcdcebdb2970209a75dc1fcd22e774b85e5f41530bce3",
+  "script_sha256": "44de3557d5f2de7875da89be079c69956dd0702bba0cf2a7c6bb7d76591ec9ce",
+  "metadata": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.5.3",
+    "dtype": "float64",
+    "device": "cpu",
+    "threads": 1,
+    "script_sha256": "44de3557d5f2de7875da89be079c69956dd0702bba0cf2a7c6bb7d76591ec9ce",
+    "lab20_code_sha256": "d6fec0084c96ddf43e1d88c1aed918b741d7c313e1294e902afb39e3a2ef9999",
+    "tokenizer_sha256": "8484f4031a49f17da9a816e90233c3dea31054c47b5fab57af23396a164841e7",
+    "corpus_sha256": "8b86dcaad3930840d8c28fe096099472f5d073d7280ab31ba20761bc99dee67f"
+  },
+  "not_checked": [
+    "browser rendering",
+    "GPU",
+    "full-context language modeling",
+    "quality/generalization"
+  ]
+}

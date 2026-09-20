@@ -1,0 +1,12 @@
+{
+  "scope": "Static targeted reread attention_hip.hip lines1–150; no new full-source count, no HIP/Vue execution. All byte arithmetic below is self-written Python, not measured hardware traffic.",
+  "array_capacity_bytes": 131072,
+  "write_once_read_once_intermediate_model_bytes": 262144,
+  "literal_source_intermediate_load_store_bytes": 4521984,
+  "literal_source_formula": "Scores one write plus three source-level reads; P one write plus D source-level reads => 4*(D+5)*S^2 bytes, before compiler/cache changes, excluding Q/K/V/O and shared memory.",
+  "source_barrier_count_formula": "online block kernel: one init barrier plus S*(one dot-product write barrier + log2(B) reduction barriers + two state barriers) = 1+S*(3+log2(B)), B power of two.",
+  "toy_B2_S3_source_barriers": 13,
+  "main_B256_S128_source_barriers": 1409,
+  "animation_counter_scope": "Only two state broadcast/reuse barriers per key, explicitly excludes LDS reduction and initialization.",
+  "performance_causality": "Historical online slower than materialized is reported; attributing all slowdown to synchronization requires controlled profiling/ablation, not only these two timings."
+}

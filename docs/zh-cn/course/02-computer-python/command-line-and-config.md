@@ -1,0 +1,307 @@
+---
+id: course-python-command-config
+title: 命令行与配置：换一次实验，不改一遍源码
+description: 用 argparse 接收学习者和达标比例，把重复设置放进 JSON，明确命令覆盖、路径基准、帮助信息与退出状态。
+kind: course
+part: 第二编 · 电脑与 Python
+order: 209
+prerequisites:
+  - id: course-python-git-reading-projects
+    title: Git 与项目阅读：保存一次能解释清楚的改动
+    link: ./git-and-reading-projects
+related:
+  - course-python-functions-dictionaries
+  - course-python-text-files-json
+  - course-python-exceptions-debugging
+  - lab-practice-audit
+goals:
+  - 用命令行选项改变程序输入，不修改计算逻辑
+  - 区分选项名称、选项值、类型转换和布尔开关
+  - 解释命令行、配置文件和程序默认值的优先顺序
+  - 正确定位配置和数据路径，并读懂程序退出码
+sources:
+  - title: Python — Argparse Tutorial
+    url: https://docs.python.org/3/howto/argparse.html
+    version: 2026-09-19 核查位置参数、命名选项、类型与开关；代码使用 Python 3.10+ 接口
+  - title: Python argparse — default and type
+    url: https://docs.python.org/3/library/argparse.html#default
+    version: 2026-09-19 核查 None 默认值与类型转换规则
+---
+
+# 命令行与配置：换一次实验，不改一遍源码
+
+现在的练习报告已经能运行。如果想把“八成算达标”改成“九成算达标”，你可以打开源码，把 `0.8` 改成 `0.9`。
+
+改一次没问题。但要连续比较十个设置，再换一份数据，你很容易忘记哪次改了什么，或者把计算逻辑也改错。更方便的做法是让程序接收设置：源码说明怎样计算，命令说明这次用什么条件。
+
+例如本书的检查器接受：
+
+```shell
+python -X utf8 labs/04-practice-audit/audit.py --learner 小林 --target-rate 0.9
+```
+
+命令里的这些值是**运行参数**。它们与模型里通过训练更新的“模型参数”不是一回事；同一个词，需要看它指的是哪一层。
+
+本章先写一个独立小程序，再看配置如何接入现成检查器。命令中的 `python` 应是前面确认过的解释器；也可以换成虚拟环境解释器路径、`python3` 或 Windows 的 `py -3`。`-X utf8` 是 Python 自身的选项，启用 UTF-8 模式，放在脚本路径前；它尤其便于跨终端读取中文输出。
+
+## 先让一个程序认识两个选项
+
+在自己的 `llm-study` 目录中，新建 `options_demo.py`：
+
+```python
+import argparse
+
+parser = argparse.ArgumentParser(description="查看本次练习报告的设置")
+parser.add_argument("--learner", default="全部", help="准备查看的姓名")
+parser.add_argument("--target-rate", type=float, default=0.8, help="达标比例，0到1")
+parser.add_argument("--show-config", action="store_true", help="显示额外的设置说明")
+args = parser.parse_args()
+
+if not 0 <= args.target_rate <= 1:
+    parser.error("--target-rate 必须在 0 到 1 之间")
+
+print("准备查看：", args.learner)
+print("达标比例：", args.target_rate)
+if args.show_config:
+    print("本程序只显示设置，还没有读取练习数据。")
+```
+
+在这个文件所在目录运行：
+
+```shell
+python -X utf8 options_demo.py
+python -X utf8 options_demo.py --learner 小林 --target-rate 0.9
+python -X utf8 options_demo.py --show-config
+python -X utf8 options_demo.py --help
+```
+
+第一条使用默认姓名“全部”和比例 `0.8`。第二条显示“小林”和 `0.9`。第三条多显示一句说明。第四条展示选项用途并退出，不会继续打印报告设置。
+
+`argparse` 属于标准库，无需安装。`ArgumentParser` 创建一个解析器对象，`add_argument` 告诉它接受哪些选项，`parse_args` 读取这次命令并返回保存结果的对象。默认的 `--help` 就是解析器提供的功能。[argparse 入门文档](https://docs.python.org/3/howto/argparse.html)
+
+命令里写 `--target-rate`，Python 里通过 `args.target_rate` 取值。这里把选项名中的短横线换成下划线，才适合作为属性名。
+
+### 选项名与选项值分开看
+
+```text
+--learner 小林
+    ↑      ↑
+  选项名  选项值
+```
+
+`--learner` 本身可以不写，程序会使用默认值；但一旦写了它，就需要后面的姓名。只写 `--learner` 会报缺少选项值。
+
+如果一个值中含空格，用引号把它包成一个参数：
+
+```shell
+python -X utf8 options_demo.py --learner "小林 同学"
+```
+
+这是为了让终端把带空格的内容作为一个整体传入。不要把整条命令包在同一对引号中；那会把程序名与所有选项混成一个整体。
+
+还有一种叫**位置参数**。例如复制命令的来源路径和目标路径按位置区分，而不是靠 `--source` 等名字。我们这个小工具使用命名选项，便于读者在运行记录中直接看出含义。
+
+## 类型转换和取值范围是两道检查
+
+终端传来的值最初是文字。`type=float` 让解析器把 `"0.9"` 转成小数 `0.9`，而不是留作字符串。
+
+尝试以下两条命令：
+
+```shell
+python -X utf8 options_demo.py --target-rate hello
+python -X utf8 options_demo.py --target-rate 1.2
+```
+
+第一条连小数都不能转换，会在解析阶段失败。第二条可以转换成浮点数，但不符合“比例在 0 到 1 之间”的业务约定，会在后面的条件检查失败。
+
+同样，`type=int` 不能代替“题数必须大于零”，`type=Path` 不能证明文件存在。把文字转成某种对象，只完成了一部分工作。
+
+上面的范围判断也会拒绝 `nan` 这样的特殊浮点值，因为它无法满足大小范围条件。我们不把它当成“没有设置”；没有设置与设置了非法值需要分开。
+
+## 布尔开关不需要再跟一个 True
+
+`--show-config` 只表达“开”或“不开”，所以用了 `action="store_true"`。出现这个开关时，值为 `True`；不出现时为 `False`。
+
+正确：
+
+```shell
+python -X utf8 options_demo.py --show-config
+```
+
+不符合本程序定义的写法：
+
+```shell
+python -X utf8 options_demo.py --show-config true
+```
+
+后面的 `true` 多出来了，并不是开关需要的值。也不要简单写 `type=bool` 来解析文字真假：Python 中非空字符串 `"False"` 的布尔转换仍为真。[argparse 的类型说明](https://docs.python.org/3/library/argparse.html#type)
+
+## 一组经常一起使用的设置，放进配置文件
+
+如果每次都要指定同一份数据和达标比例，可以保存为 JSON。例如检查器自带的 `configs/default.json` 是：
+
+```json
+{
+  "input": "../data/practice.jsonl",
+  "target_rate": 0.8
+}
+```
+
+这只是普通数据，不是 Python 代码。程序需要自己读取、解析和检查它，`argparse` 不会自动理解这份 JSON。
+
+这个检查器约定配置只接受 `input` 和 `target_rate`。如果误写成 `target_arte`，程序会报未知字段，而不是悄悄忽略，然后用另一个数继续运行。配置文件最外层必须是一个对象，输入路径必须是非空字符串，比例也必须合法。
+
+程序运行前先校验配置本身，再处理命令行覆盖。即使命令里另给了一个合法比例，错误的配置格式仍然会被报告；这样不会把本来有问题的配置藏起来。
+
+### 谁覆盖谁，要写成明确规则
+
+本实验的达标比例按下面顺序决定：
+
+1. 命令里提供了 `--target-rate`，使用这个值。
+2. 否则，配置里提供了 `target_rate`，使用配置值。
+3. 配置也没给这个字段，才使用程序默认的 `0.8`。
+
+为了区分“命令没给”和“命令给了 0”，检查器里的命令行选项没有把默认值直接写成 `0.8`，而是保留 `None`：
+
+```python
+parser.add_argument("--target-rate", type=float)
+```
+
+合并时明确判断：
+
+```python
+configured_rate = config.get("target_rate", 0.8)
+if args.target_rate is None:
+    rate = configured_rate
+else:
+    rate = args.target_rate
+```
+
+不要写成 `rate = args.target_rate or configured_rate`。因为 `0.0` 在真假判断中是假，合法的命令行零值会因此被错误覆盖。下面这个命令正好可以检查这种错误：
+
+```shell
+python -X utf8 labs/04-practice-audit/audit.py --target-rate 0
+```
+
+按我们的定义，零也是合法门槛。示例中四条记录都达到它，但答对题数和总体答对比例不因此变化。
+
+## 路径从哪里开始，必须约定清楚
+
+检查器目录是：
+
+```text
+labs/04-practice-audit/
+├── audit.py
+├── practice_io.py
+├── practice_tools.py
+├── configs/
+│   └── default.json
+└── data/
+    └── practice.jsonl
+```
+
+默认配置中的 `../data/practice.jsonl` 从 `configs` 所在位置出发：先回上一层，再进入 `data`。无论终端当前在哪，只要使用的还是这份配置，默认数据仍指向同一个位置。
+
+对应的计算是：
+
+```python
+config_path = args.config.resolve()
+input_path = (config_path.parent / config["input"]).resolve()
+```
+
+但命令行直接给出的路径，本实验约定从**当前工作目录**出发：
+
+```python
+if args.input is not None:
+    input_path = args.input.resolve()
+```
+
+两套规则不是 Python 自动替你决定的，是这个程序公开的约定。其他项目可能不同，阅读 README 时要核对。
+
+默认配置文件本身从脚本位置查找：
+
+```python
+FOLDER = Path(__file__).resolve().parent
+```
+
+所以从别的目录用 `audit.py` 的绝对路径运行，仍可以找到自带配置。反过来，若在命令行写了一个相对 `--config` 路径，它就按终端当前目录解释。
+
+## 看报告，也看程序有没有成功退出
+
+程序把正常结果写到**标准输出**，把错误消息写到**标准错误**。平时终端可能把两者都显示在同一个窗口，但其他程序可以分别接收它们。
+
+此外，程序结束时会返回一个小整数，叫**退出码**。本检查器约定：
+
+| 退出码 | 含义 |
+|---:|---|
+| 0 | 本次处理成功；帮助信息正常显示并退出也是 0 |
+| 1 | 配置、文件、数据校验或保存失败 |
+| 2 | 命令行选项解析失败，例如选项名拼错或小数值无法转换 |
+
+退出码的具体约定依程序而定，不能把这张表当所有软件的通用分类。对本实验，先运行一条命令，再立即查看：
+
+Windows PowerShell：
+
+```powershell
+$LASTEXITCODE
+```
+
+macOS / Linux 常见 shell：
+
+```bash
+echo $?
+```
+
+中间不要再执行另一个外部程序，否则看到的可能已经是另一个程序的状态。输出了一行字也不代表成功；例如错误消息同样会显示文字。
+
+## 保留本次实际设置
+
+实验报告除了统计值，还应该说明本次采用了什么条件。检查器会写入实际 `target_rate` 和筛选的 `learner`。当命令覆盖配置时，报告显示覆盖后的值。
+
+不过，仅有一个报告文件还不足以完全复查。报告中的输入文件名可能与别人的同名文件内容不同。至少要一起保留输入数据、配置、命令与代码版本；以后训练模型，还会增加权重版本、随机设置等条件。
+
+随机种子是控制某些随机过程起点的设置，不是保证所有软件、设备都得到完全相同结果的按钮。当前检查器没有随机抽样或训练，不需要凭空添加一个 seed 选项。
+
+## 练习
+
+### 1. 默认值、配置值和命令值分别是 0.8、0.9、0，最后用哪个
+
+<details><summary>展开解答</summary>
+
+按本实验规则用 0。判断是否提供命令值时检查 `is None`，不能把零误判成“没有提供”。
+
+</details>
+
+### 2. `--target-rate 0.9` 能解析，为什么配置中的 `"target_rate": "0.9"` 却报错
+
+<details><summary>展开解答</summary>
+
+命令行值原本是文字，解析器按 `type=float` 转换。JSON 自己有数字类型，配置约定要求直接写 `0.9` 而不是带引号的字符串。两个入口各有明确合同，不自动对所有数据做宽松猜测。
+
+</details>
+
+### 3. 在配置中写 `"input": "../data/practice.jsonl"`，换终端目录后会指向另一个文件吗
+
+<details><summary>展开解答</summary>
+
+只要仍使用同一份配置，在本实验中不会，因为这个相对路径从配置所在目录出发。命令行直接写的相对 `--input` 则会受当前目录影响。
+
+</details>
+
+### 4. 只想检查参数是否认识，能否用 `--help` 判断数据一定正确
+
+<details><summary>展开解答</summary>
+
+不能。`--help` 显示选项并正常退出，没有执行后面的数据读取和校验。它证明程序能启动到参数解析这一步，不证明完整处理流程成功。
+
+</details>
+
+### 5. 配置中把比例写成 `true`，是否等价于数字 1
+
+<details><summary>展开解答</summary>
+
+不等价于本项目允许的配置。JSON 的 `true` 解析为 Python 布尔值，检查器明确拒绝它作为比例。Python 中布尔值具有一些整数行为，不表示业务数据应把二者混用。
+
+</details>
+
+接着完成[练习记录检查器实验](../../labs/practice-audit)，把命令、配置、校验和报告放在一起跑一遍。那一页会故意给你两份坏数据，检查程序能否说清错误发生在哪里。

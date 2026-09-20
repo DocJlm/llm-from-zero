@@ -1,0 +1,173 @@
+{
+  "kind": "untrained CPU arithmetic and dependency checks; no optimizer updates",
+  "reproduction": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "dtype": "float64",
+    "device": "cpu",
+    "seed": 20260920,
+    "threads": 1,
+    "script_sha256": "446c6f866c3ca20fd4d690a1d5c24c73248e7bb90e9beac49ddb19dc589510b1"
+  },
+  "config": {
+    "vocab_size": 7,
+    "context": 8,
+    "width": 8,
+    "heads": 2,
+    "hidden": 32,
+    "layers": 2,
+    "eps": 1e-05,
+    "tie_weights": false
+  },
+  "tokens": [
+    "<bos>",
+    "我",
+    "你",
+    "学",
+    "AI",
+    "。",
+    "<eos>"
+  ],
+  "normalization": {
+    "input": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "eps": 1e-05,
+    "layernorm": [
+      -1.2247356859083902,
+      0.0,
+      1.2247356859083902
+    ],
+    "layernorm_variance": 0.9999850002249967,
+    "rmsnorm": [
+      0.4629095539120194,
+      0.9258191078240388,
+      1.3887286617360581
+    ],
+    "layernorm_after_shift": [
+      -1.2247356859083902,
+      0.0,
+      1.2247356859083902
+    ],
+    "rmsnorm_after_shift": [
+      0.9145520609226523,
+      0.9976931573701662,
+      1.08083425381768
+    ],
+    "wrong_time_axis_past_difference": 0.9234807674403785
+  },
+  "residual": {
+    "zero_branches_prenorm_identity_error": 0.0,
+    "zero_branches_postnorm_identity_error": 2.5275175931520213,
+    "derivative_at_F_equals_minus_x": 0.0
+  },
+  "batch": {
+    "ids": [
+      [
+        0,
+        1,
+        3,
+        4
+      ],
+      [
+        0,
+        2,
+        3,
+        4
+      ]
+    ],
+    "targets_already_shifted": [
+      [
+        1,
+        3,
+        4,
+        6
+      ],
+      [
+        2,
+        3,
+        4,
+        6
+      ]
+    ],
+    "hidden_shape": [
+      2,
+      4,
+      8
+    ],
+    "logits_shape": [
+      2,
+      4,
+      7
+    ],
+    "valid_targets": 8,
+    "mean_nll_nats": 2.1902775297375063,
+    "first_position_logits": [
+      0.0011556155383441952,
+      0.18560009038817363,
+      0.05532073935307579,
+      -0.1703288633841132,
+      -0.3230705933364012,
+      0.1254447355758488,
+      0.8134948050660257
+    ],
+    "uniform_nll_nats": 1.9459101490553132
+  },
+  "causality": {
+    "earlier_logits_max_difference": 0.0,
+    "changed_position_max_difference": 0.4200333758828423,
+    "shorter_prefix_max_difference": 1.1102230246251565e-16,
+    "future_hidden_gradient_max": 0.0,
+    "other_sample_hidden_gradient_max": 0.0,
+    "accessible_hidden_gradient_norm": 1.0914962603469185
+  },
+  "parameters": {
+    "budget": {
+      "token_embedding": 56,
+      "position_embedding": 64,
+      "attention_per_block": 288,
+      "ffn_per_block": 552,
+      "norms_per_block": 32,
+      "blocks": 1744,
+      "final_norm": 16,
+      "extra_output_head": 56
+    },
+    "formula_total": 1936,
+    "actual_unique_total": 1936,
+    "tied_unique_total": 1880,
+    "backward_left_parameters_unchanged": true,
+    "gradient_norms": {
+      "token_embedding.weight": 1.1844398834585719,
+      "position_embedding.weight": 1.2080293266841293,
+      "blocks.0.norm1.weight": 0.013778444360405533,
+      "blocks.0.norm1.bias": 0.05751348304612437,
+      "blocks.0.attention.qkv.weight": 0.3382926408827311,
+      "blocks.0.attention.qkv.bias": 0.21826577281465515,
+      "blocks.0.attention.out.weight": 0.3168531116532164,
+      "blocks.0.attention.out.bias": 0.7226442126385857,
+      "blocks.0.norm2.weight": 0.058416168517801466,
+      "blocks.0.norm2.bias": 0.03085745228040017,
+      "blocks.0.ffn.up.weight": 0.640264583416629,
+      "blocks.0.ffn.up.bias": 0.17340803230243115,
+      "blocks.0.ffn.down.weight": 0.5901302579586587,
+      "blocks.0.ffn.down.bias": 0.563092197473864,
+      "blocks.1.norm1.weight": 0.013592427532519687,
+      "blocks.1.norm1.bias": 0.01588167192063619,
+      "blocks.1.attention.qkv.weight": 0.15442460841898295,
+      "blocks.1.attention.qkv.bias": 0.07609641576929056,
+      "blocks.1.attention.out.weight": 0.17743428033994132,
+      "blocks.1.attention.out.bias": 0.5156220214770211,
+      "blocks.1.norm2.weight": 0.03778055211281867,
+      "blocks.1.norm2.bias": 0.042625227141002746,
+      "blocks.1.ffn.up.weight": 0.38638481964449506,
+      "blocks.1.ffn.up.bias": 0.10182292203648707,
+      "blocks.1.ffn.down.weight": 0.534736992548867,
+      "blocks.1.ffn.down.bias": 0.3978409737998102,
+      "final_norm.weight": 0.14258950346868512,
+      "final_norm.bias": 0.08828109224508193,
+      "head.weight": 1.2260437879547659
+    }
+  }
+}

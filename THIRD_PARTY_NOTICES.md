@@ -1,0 +1,22 @@
+# 来源与修改说明
+
+## Datawhale easy-vibe
+
+- 项目：https://github.com/datawhalechina/easy-vibe
+- 版权所有：Datawhale easy-vibe 原作者和贡献者。
+- 本项目基于提交 `130e9b75b28b524e8cc74e615fd9733a4e2b330d` 改造。
+- 原项目 README 及 package.json 声明：CC BY-NC-SA 4.0。
+- 协议：https://creativecommons.org/licenses/by-nc-sa/4.0/
+- 导入清单及原始文件校验值：`research/easy-vibe-import.json`。
+
+复用章节导读、阅读进度/位置恢复、书签工具与基础阅读样式。修改包括：项目品牌、课程结构、导航、本地存储命名、字体与行距、键盘可操作性；增加课程/模型/原文/实验关联和本地搜索。首页的 LearningHome.vue 从 HomeFeatures.vue 与 home/HomeSection.css 改编容器宽度、分区、字号层级和移动端间距；内容、四个学习入口和导航为本课程重新组织。保留共享 VitePress 导航与键盘焦点提示，新增按文章信息生成的目录与本地收藏页。
+
+没有复制原站作者身份、用户故事、备案信息、赞助或组织背书。上游完整快照仅存于本地 `.references/`，不随本仓库发布。
+
+## Qwen3 实验配置
+
+`labs/24-qwen3/configs/` 保留 Qwen 首发命名八个型号的公开配置，仅将本地文件名改为型号名，未修改原配置内容。各文件的仓库、固定提交、URL 与 SHA256 见该目录上层的 `sources.json`；许可固定来源见 `license-sources.json`。保留原 Apache License 2.0 全文及 `Copyright 2024 Alibaba Cloud`，文件为 `labs/24-qwen3/LICENSE-Qwen3-configs.txt`。这项说明适用于复制的配置，未将模型许可套用到论文。实验讲解与核算程序由本项目编写。
+
+## JavaScript 与 Python 依赖
+
+各依赖遵循其自己的许可证。发布时保留包管理锁定文件及引用的许可说明。

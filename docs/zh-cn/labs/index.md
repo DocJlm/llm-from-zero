@@ -1,0 +1,20 @@
+---
+id: navigation-labs
+title: 实验手册
+description: 用小规模实验连接公式、代码和实际观察。
+kind: navigation
+order: 4
+outline: false
+---
+
+# 实验手册
+
+没有 GPU 也可以开始。先[训练一个参数](./one-parameter)，再[数清模型参数](./count-model-parameters)，接着[比较真实模型的训练检查点](./checkpoint-observer)。这三个实验分别回答：训练改了什么、模型有多大、训练过程怎样影响预测。
+
+实验页会交代环境、依赖、数据、运行命令和预期观察。看到结果不一样时，先核对版本、数据和配置。换一个随机种子、延长训练时间或增加数据量，都会改变你正在比较的条件。
+
+运行较大实验前，先到[资源对照](../resources/)把需要保存的参数、梯度、优化器状态和缓存分开计算。
+
+读过矩阵乘法和注意力以后，可以继续做 [MLA、MoE 与 MTP 的缩小实验](./deepseek-mechanisms)。它用 CPU 核对公式、路由和索引，帮助你区分“机制实现正确”与“模型训练有效”。
+
+<ContentDirectory kind="lab" />

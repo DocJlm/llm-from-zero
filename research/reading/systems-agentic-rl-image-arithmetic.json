@@ -1,0 +1,68 @@
+{
+  "kind": "independent scalar counterexamples; not upstream training/measurements",
+  "step_reward": {
+    "inputs": {
+      "correct": 0,
+      "detected_steps": 5,
+      "beta": "0.1"
+    },
+    "displayed_ungated_formula": "1/2",
+    "prose_correct_only_rule": "0",
+    "interpretation": "正文462/507/512展示式未写正确性门控，与465/491只正确才给步骤奖励不同；非运行实现结论"
+  },
+  "grid_search": {
+    "objective": "(x-0.3)^2",
+    "grid": [
+      0,
+      1
+    ],
+    "grid_values": [
+      "9/100",
+      "49/100"
+    ],
+    "continuous_optimum": {
+      "x": "0.3",
+      "value": "0"
+    },
+    "interpretation": "网格穷举仅保证已搜索网格内最佳，不保证连续超参全局最优"
+  },
+  "conditional_global_batch": {
+    "world_size": 4,
+    "gradient_accumulation": 4,
+    "per_device_micro_batches": [
+      2,
+      4,
+      8
+    ],
+    "global_batches": [
+      32,
+      64,
+      128
+    ],
+    "caveat": "取图11-table-9与旁文accumulation=4作有条件算例，未实跑；RL若每题生成多条还须区分prompt与completion batch"
+  },
+  "lora_table_ratio": [
+    {
+      "label": "Qwen3-0.6B",
+      "table_lora_params": 2400000,
+      "table_total_params": 600000000,
+      "ratio": 0.004
+    },
+    {
+      "label": "Qwen3-1.5B",
+      "table_lora_params": 6000000,
+      "table_total_params": 1500000000,
+      "ratio": 0.004
+    },
+    {
+      "label": "Qwen3-7B",
+      "table_lora_params": 28000000,
+      "table_total_params": 7000000000,
+      "ratio": 0.004
+    }
+  ],
+  "limits": [
+    "表内LoRA数字只是原图值，此处计算相同比例不验证参数量",
+    "多GPU显存表缺长度/优化器/LoRA/奖励模型/激活/实测日志；ZeRO3还启用CPU offload，不是纯stage对比"
+  ]
+}

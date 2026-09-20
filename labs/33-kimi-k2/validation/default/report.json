@@ -1,0 +1,439 @@
+{
+  "scope": "Original CPU small matrices; no K2/full-model training, upstream execution or GPU benchmark.",
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "device": "cpu",
+    "threads": 1,
+    "main_dtype": "float64",
+    "additional_actual_CPU_dtypes": [
+      "float32",
+      "bfloat16"
+    ]
+  },
+  "polar_and_NS": {
+    "tall_input": [
+      [
+        4.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "ideal_polar": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "full_rank_polar_RMS": 0.5,
+    "ideal_scaled_RMS": 0.2,
+    "rank_one_scaled_RMS": 0.14142135623730953,
+    "NS_eps": 1e-07,
+    "iterations": [
+      {
+        "steps": 0,
+        "singular_values": [
+          0.9987523139401894,
+          0.04993761569700947
+        ],
+        "scaled_RMS": 0.14142135270618683,
+        "distance_to_exact_polar": 0.9500632035754185
+      },
+      {
+        "steps": 1,
+        "singular_values": [
+          0.7019113716183516,
+          0.17141610451304856
+        ],
+        "scaled_RMS": 0.10218248915480421,
+        "distance_to_exact_polar": 0.8805725990688013
+      },
+      {
+        "steps": 2,
+        "singular_values": [
+          1.1125768715422288,
+          0.566692702756052
+        ],
+        "scaled_RMS": 0.1765767773206688,
+        "distance_to_exact_polar": 0.4476927136452978
+      },
+      {
+        "steps": 5,
+        "singular_values": [
+          0.7577650271510541,
+          0.6977505289243339
+        ],
+        "scaled_RMS": 0.14567523035762983,
+        "distance_to_exact_polar": 0.38734032172838584
+      },
+      {
+        "steps": 10,
+        "singular_values": [
+          1.1235810626674525,
+          1.0489064884580321
+        ],
+        "scaled_RMS": 0.21737705609904107,
+        "distance_to_exact_polar": 0.13290644703441762
+      }
+    ],
+    "precision_input": [
+      [
+        4.0,
+        1.0
+      ],
+      [
+        0.1,
+        2.0
+      ],
+      [
+        0.2,
+        -0.4
+      ]
+    ],
+    "precision_observations": [
+      {
+        "actual_CPU_dtype": "float64",
+        "singular_values": [
+          1.1286170119015153,
+          0.6855184989270066
+        ],
+        "max_abs_difference_to_float64_NS": 0.0,
+        "scaled_RMS": 0.18674645763305078
+      },
+      {
+        "actual_CPU_dtype": "float32",
+        "singular_values": [
+          1.1286175421780589,
+          0.6855187237719015
+        ],
+        "max_abs_difference_to_float64_NS": 5.760272117072418e-07,
+        "scaled_RMS": 0.18674653823586118
+      },
+      {
+        "actual_CPU_dtype": "bfloat16",
+        "singular_values": [
+          1.144074836606796,
+          0.7034479310459593
+        ],
+        "max_abs_difference_to_float64_NS": 0.01893438545580084,
+        "scaled_RMS": 0.18993400029745633
+      }
+    ]
+  },
+  "direction_comparison": {
+    "gradient": [
+      [
+        4.0,
+        1.0
+      ],
+      [
+        0.1,
+        2.0
+      ]
+    ],
+    "Adam_first": [
+      [
+        0.9999999975,
+        0.9999999900000002
+      ],
+      [
+        0.99999990000001,
+        0.999999995
+      ]
+    ],
+    "exact_polar": [
+      [
+        0.9889363528682972,
+        0.14834045293024448
+      ],
+      [
+        -0.1483404529302445,
+        0.9889363528682975
+      ]
+    ],
+    "equal_RMS_distance": 0.31020838213594687,
+    "equal_RMS_condition": "Only this direction-comparison display explicitly normalizes both RMS to .2; not an added K2 training rule."
+  },
+  "one_matrix_regression_update": {
+    "x": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        2.0
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ],
+    "y": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        -2.0
+      ],
+      [
+        1.0,
+        -1.0
+      ]
+    ],
+    "weight_before": [
+      [
+        0.4,
+        -0.2
+      ],
+      [
+        0.1,
+        0.3
+      ]
+    ],
+    "loss_definition": ".5*mean((X@W.T-Y)^2)",
+    "loss_before": 0.8241666666666667,
+    "gradient": [
+      [
+        -0.23333333333333334,
+        -0.26666666666666666
+      ],
+      [
+        0.24999999999999997,
+        1.1
+      ]
+    ],
+    "initial_momentum": "zeros",
+    "momentum_after": [
+      [
+        -0.23333333333333334,
+        -0.26666666666666666
+      ],
+      [
+        0.24999999999999997,
+        1.1
+      ]
+    ],
+    "momentum_convention": "M=mu*M_previous+G (K2 Algorithm 1 simplification)",
+    "lr": 0.1,
+    "weight_decay": 0.01,
+    "NS_scaled_direction": [
+      [
+        -0.20992563711223838,
+        0.00011758418591224261
+      ],
+      [
+        -0.005253113706300825,
+        0.20091672451884868
+      ]
+    ],
+    "weight_after": [
+      [
+        0.42059256371122383,
+        -0.19981175841859122
+      ],
+      [
+        0.10042531137063009,
+        0.2796083275481151
+      ]
+    ],
+    "loss_after": 0.7972302051057989,
+    "scope": "One actual update only; not a language model or optimizer quality comparison."
+  },
+  "QKClip": {
+    "weights": {
+      "qc": [
+        [
+          [
+            20.0,
+            5.0
+          ]
+        ],
+        [
+          [
+            2.0,
+            1.0
+          ]
+        ]
+      ],
+      "kc": [
+        [
+          [
+            20.0,
+            3.0
+          ]
+        ],
+        [
+          [
+            3.0,
+            1.0
+          ]
+        ]
+      ],
+      "qr": [
+        [
+          [
+            10.0,
+            0.0
+          ],
+          [
+            0.0,
+            10.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "kr_shared": [
+        [
+          4.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.0
+        ]
+      ]
+    },
+    "inputs": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "angles_radians": [
+      0.0,
+      0.5
+    ],
+    "score_dimension": 3,
+    "old_scores_unmasked": [
+      [
+        [
+          254.03411844343535,
+          23.56915760059683
+        ],
+        [
+          46.66316836818186,
+          31.75426480542942
+        ]
+      ],
+      [
+        [
+          5.773502691896258,
+          0.04751468330117983
+        ],
+        [
+          0.6248649524908056,
+          2.886751345948129
+        ]
+      ]
+    ],
+    "old_causal_head_max": [
+      254.03411844343535,
+      5.773502691896258
+    ],
+    "threshold": 100,
+    "gamma": [
+      0.3936479108111085,
+      1.0
+    ],
+    "same_input_after_clip_causal_max": [
+      100.00000000000004,
+      5.773502691896258
+    ],
+    "same_input_proportionality_error": 2.842170943040401e-14,
+    "double_input_causal_max": [
+      400.00000000000017,
+      23.094010767585033
+    ],
+    "changed_weights_old_statistic_causal_max": [
+      121.0,
+      6.985938257194473
+    ],
+    "wrong_shared_key_other_head_max_difference": 1.4003101676675946,
+    "scope": "Small projections and 2D rotations; shared toy latent/hidden input, no value/output/cache or full MLA model."
+  },
+  "fixed_policy_pair": {
+    "old_probability": [
+      0.4,
+      0.6
+    ],
+    "reward": [
+      1.0,
+      0.0
+    ],
+    "tau": 0.2,
+    "learning_rate": 0.1,
+    "loss_before": 0.25,
+    "gradient": [
+      -0.1,
+      0.1
+    ],
+    "new_probability": [
+      0.404809458602988,
+      0.595190541397012
+    ],
+    "loss_after": 0.24800415240227625,
+    "scope": "Fixed outcomes and rewards; one plain gradient-descent update, not complete sequence RL or K2 Muon parameter groups."
+  },
+  "storage": {
+    "conditions": "1.043T parameters; BF16 weights+FP32 gradients only; ideal division by 256 model-parallel devices.",
+    "parameters": 1043000000000,
+    "weight_bytes": 2086000000000,
+    "gradient_bytes": 4172000000000,
+    "combined_decimal_TB": 6.258,
+    "ideal_256_way_decimal_GB": 24.4453125,
+    "ideal_256_way_GiB": 22.76647137477994,
+    "excluded": [
+      "optimizer state",
+      "activations",
+      "buffers",
+      "padding",
+      "replication",
+      "sharding imbalance",
+      "KV cache"
+    ]
+  },
+  "code_sha256": {
+    "muon_clip.py": "41d332a0197c6e631646e03a4cc1cd94eb0d72bdc104bc5b04aeecf233fb4736",
+    "run_lab.py": "28f99aca14a60392d3c5b680bf08b6376901e6ef425baa266940d96512ff9f0e",
+    "check_examples.py": "4af31a866cafdb03de80876d6954ecaa3c9f683fde38fe4ef691c70141dad9a7"
+  }
+}

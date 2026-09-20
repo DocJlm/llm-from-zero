@@ -1,0 +1,155 @@
+{
+  "data_origin": "authored texts and labels; not a language-understanding benchmark",
+  "records": [
+    {
+      "id": "t1",
+      "text": "解释 token 的含义",
+      "label": 0,
+      "split": "train"
+    },
+    {
+      "id": "t2",
+      "text": "什么是训练",
+      "label": 0,
+      "split": "train"
+    },
+    {
+      "id": "t3",
+      "text": "解释矩阵的含义",
+      "label": 0,
+      "split": "train"
+    },
+    {
+      "id": "t4",
+      "text": "计算两个概率的和",
+      "label": 1,
+      "split": "train"
+    },
+    {
+      "id": "t5",
+      "text": "计算矩阵乘积",
+      "label": 1,
+      "split": "train"
+    },
+    {
+      "id": "t6",
+      "text": "请计算结果并解释步骤",
+      "label": 1,
+      "split": "train"
+    },
+    {
+      "id": "t7",
+      "text": "给我 Python 代码",
+      "label": 2,
+      "split": "train"
+    },
+    {
+      "id": "t8",
+      "text": "这段代码报错了",
+      "label": 2,
+      "split": "train"
+    },
+    {
+      "id": "t9",
+      "text": "用代码计算概率",
+      "label": 2,
+      "split": "train"
+    },
+    {
+      "id": "v1",
+      "text": "这个 token 有什么含义",
+      "label": 0,
+      "split": "valid"
+    },
+    {
+      "id": "v2",
+      "text": "请解释怎么计算概率",
+      "label": 1,
+      "split": "valid"
+    },
+    {
+      "id": "v3",
+      "text": "请用 Python 解释这段代码",
+      "label": 2,
+      "split": "valid"
+    }
+  ],
+  "class_names": [
+    "概念",
+    "数学",
+    "代码"
+  ],
+  "keywords": [
+    [
+      "什么",
+      "解释",
+      "含义"
+    ],
+    [
+      "计算",
+      "概率",
+      "矩阵"
+    ],
+    [
+      "代码",
+      "python",
+      "报错"
+    ]
+  ],
+  "feature_rule": "lowercase then count distinct listed substrings present in each group",
+  "configuration": {
+    "mode": "binary",
+    "steps": 400,
+    "learning_rate": 0.3,
+    "initial": "all zeros",
+    "dtype": "float64",
+    "reduction": "mean",
+    "parameter_layout": "binary: w[d],b; multiclass: row-major W[d,3],b[3]",
+    "binary_positive_class": "代码 (original label 2)",
+    "threshold": "binary p>=0.5; multiclass argmax, first index wins ties"
+  },
+  "numpy_version": "2.5.2",
+  "final": {
+    "step": 400,
+    "train_loss": 0.03377722346865261,
+    "train_accuracy": 1.0,
+    "parameters": [
+      -2.515414517983566,
+      -0.6883497650003025,
+      4.610745293373018,
+      -1.307694287547143
+    ],
+    "validation_loss": 0.0039271664906260955,
+    "validation_accuracy": 1.0
+  },
+  "validation_probabilities": [
+    0.0017637930024533323,
+    0.0054873447581380436,
+    0.9954964777890953
+  ],
+  "baseline": {
+    "validation_loss": 0.6365141682948128,
+    "validation_accuracy": 0.6666666666666666
+  },
+  "gradient_check": {
+    "theta": [
+      -0.2,
+      -0.033333333333333354,
+      0.1333333333333333,
+      0.3
+    ],
+    "analytic": [
+      0.3250125813986899,
+      0.2663292719128738,
+      -0.20637467051724212,
+      0.2184619215654488
+    ],
+    "numerical": [
+      0.3250125813980542,
+      0.2663292719140564,
+      -0.2063746705194269,
+      0.21846192156949049
+    ],
+    "h": 1e-05
+  }
+}

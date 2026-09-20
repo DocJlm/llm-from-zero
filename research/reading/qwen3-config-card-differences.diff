@@ -1,0 +1,553 @@
+--- Qwen3-0.6B README
++++ Qwen3-1.7B README after exact name substitution
+@@ -28,9 +28,9 @@
+ - Type: Causal Language Models
+ - Training Stage: Pretraining & Post-training
+-- Number of Parameters: 0.6B
+-- Number of Paramaters (Non-Embedding): 0.44B
++- Number of Parameters: 1.7B
++- Number of Paramaters (Non-Embedding): 1.4B
+ - Number of Layers: 28
+ - Number of Attention Heads (GQA): 16 for Q and 8 for KV
+-- Context Length: 32,768 
++- Context Length: 32,768
+ 
+ For more details, including benchmark evaluation, hardware requirements, and inference performance, please refer to our [blog](https://qwenlm.github.io/blog/qwen3/), [GitHub](https://github.com/QwenLM/Qwen3), and [Documentation](https://qwen.readthedocs.io/en/latest/).
+
+--- Qwen3-0.6B README
++++ Qwen3-4B README after exact name substitution
+@@ -28,9 +28,9 @@
+ - Type: Causal Language Models
+ - Training Stage: Pretraining & Post-training
+-- Number of Parameters: 0.6B
+-- Number of Paramaters (Non-Embedding): 0.44B
+-- Number of Layers: 28
+-- Number of Attention Heads (GQA): 16 for Q and 8 for KV
+-- Context Length: 32,768 
++- Number of Parameters: 4.0B
++- Number of Paramaters (Non-Embedding): 3.6B
++- Number of Layers: 36
++- Number of Attention Heads (GQA): 32 for Q and 8 for KV
++- Context Length: 32,768 natively and [131,072 tokens with YaRN](#processing-long-texts). 
+ 
+ For more details, including benchmark evaluation, hardware requirements, and inference performance, please refer to our [blog](https://qwenlm.github.io/blog/qwen3/), [GitHub](https://github.com/QwenLM/Qwen3), and [Documentation](https://qwen.readthedocs.io/en/latest/).
+@@ -268,4 +268,59 @@
+ ```
+ 
++## Processing Long Texts
++
++Qwen3 natively supports context lengths of up to 32,768 tokens. For conversations where the total length (including both input and output) significantly exceeds this limit, we recommend using RoPE scaling techniques to handle long texts effectively. We have validated the model's performance on context lengths of up to 131,072 tokens using the [YaRN](https://arxiv.org/abs/2309.00071) method.
++
++YaRN is currently supported by several inference frameworks, e.g., `transformers` and `llama.cpp` for local use, `vllm` and `sglang` for deployment. In general, there are two approaches to enabling YaRN for supported frameworks:
++
++- Modifying the model files:
++  In the `config.json` file, add the `rope_scaling` fields:
++    ```json
++    {
++        ...,
++        "rope_scaling": {
++            "rope_type": "yarn",
++            "factor": 4.0,
++            "original_max_position_embeddings": 32768
++        }
++    }
++    ```
++  For `llama.cpp`, you need to regenerate the GGUF file after the modification.
++
++- Passing command line arguments:
++
++  For `vllm`, you can use
++    ```shell
++    vllm serve ... --rope-scaling '{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768}' --max-model-len 131072  
++    ```
++
++  For `sglang`, you can use
++    ```shell
++    python -m sglang.launch_server ... --json-model-override-args '{"rope_scaling":{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768}}'
++    ```
++
++  For `llama-server` from `llama.cpp`, you can use
++    ```shell
++    llama-server ... --rope-scaling yarn --rope-scale 4 --yarn-orig-ctx 32768
++    ```
++
++> [!IMPORTANT]
++> If you encounter the following warning
++> ```
++> Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'original_max_position_embeddings'}
++> ```
++> please upgrade `transformers>=4.51.0`.
++
++> [!NOTE]
++> All the notable open-source frameworks implement static YaRN, which means the scaling factor remains constant regardless of input length, **potentially impacting performance on shorter texts.**
++> We advise adding the `rope_scaling` configuration only when processing long contexts is required. 
++> It is also recommended to modify the `factor` as needed. For example, if the typical context length for your application is 65,536 tokens, it would be better to set `factor` as 2.0. 
++
++> [!NOTE]
++> The default `max_position_embeddings` in `config.json` is set to 40,960. This allocation includes reserving 32,768 tokens for outputs and 8,192 tokens for typical prompts, which is sufficient for most scenarios involving short text processing. If the average context length does not exceed 32,768 tokens, we do not recommend enabling YaRN in this scenario, as it may potentially degrade model performance.
++
++> [!TIP]
++> The endpoint provided by Alibaba Model Studio supports dynamic YaRN by default and no extra configuration is needed.
++
+ ## Best Practices
+ 
+
+--- Qwen3-0.6B README
++++ Qwen3-8B README after exact name substitution
+@@ -28,14 +28,11 @@
+ - Type: Causal Language Models
+ - Training Stage: Pretraining & Post-training
+-- Number of Parameters: 0.6B
+-- Number of Paramaters (Non-Embedding): 0.44B
+-- Number of Layers: 28
+-- Number of Attention Heads (GQA): 16 for Q and 8 for KV
+-- Context Length: 32,768 
++- Number of Parameters: 8.2B
++- Number of Paramaters (Non-Embedding): 6.95B
++- Number of Layers: 36
++- Number of Attention Heads (GQA): 32 for Q and 8 for KV
++- Context Length: 32,768 natively and [131,072 tokens with YaRN](#processing-long-texts). 
+ 
+ For more details, including benchmark evaluation, hardware requirements, and inference performance, please refer to our [blog](https://qwenlm.github.io/blog/qwen3/), [GitHub](https://github.com/QwenLM/Qwen3), and [Documentation](https://qwen.readthedocs.io/en/latest/).
+-
+-> [!TIP]
+-> If you encounter significant endless repetitions, please refer to the [Best Practices](#best-practices) section for optimal sampling parameters, and set the ``presence_penalty`` to 1.5.
+ 
+ ## Quickstart
+@@ -268,4 +265,59 @@
+ ```
+ 
++## Processing Long Texts
++
++Qwen3 natively supports context lengths of up to 32,768 tokens. For conversations where the total length (including both input and output) significantly exceeds this limit, we recommend using RoPE scaling techniques to handle long texts effectively. We have validated the model's performance on context lengths of up to 131,072 tokens using the [YaRN](https://arxiv.org/abs/2309.00071) method.
++
++YaRN is currently supported by several inference frameworks, e.g., `transformers` and `llama.cpp` for local use, `vllm` and `sglang` for deployment. In general, there are two approaches to enabling YaRN for supported frameworks:
++
++- Modifying the model files:
++  In the `config.json` file, add the `rope_scaling` fields:
++    ```json
++    {
++        ...,
++        "rope_scaling": {
++            "rope_type": "yarn",
++            "factor": 4.0,
++            "original_max_position_embeddings": 32768
++        }
++    }
++    ```
++  For `llama.cpp`, you need to regenerate the GGUF file after the modification.
++
++- Passing command line arguments:
++
++  For `vllm`, you can use
++    ```shell
++    vllm serve ... --rope-scaling '{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768}' --max-model-len 131072  
++    ```
++
++  For `sglang`, you can use
++    ```shell
++    python -m sglang.launch_server ... --json-model-override-args '{"rope_scaling":{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768}}'
++    ```
++
++  For `llama-server` from `llama.cpp`, you can use
++    ```shell
++    llama-server ... --rope-scaling yarn --rope-scale 4 --yarn-orig-ctx 32768
++    ```
++
++> [!IMPORTANT]
++> If you encounter the following warning
++> ```
++> Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'original_max_position_embeddings'}
++> ```
++> please upgrade `transformers>=4.51.0`.
++
++> [!NOTE]
++> All the notable open-source frameworks implement static YaRN, which means the scaling factor remains constant regardless of input length, **potentially impacting performance on shorter texts.**
++> We advise adding the `rope_scaling` configuration only when processing long contexts is required. 
++> It is also recommended to modify the `factor` as needed. For example, if the typical context length for your application is 65,536 tokens, it would be better to set `factor` as 2.0. 
++
++> [!NOTE]
++> The default `max_position_embeddings` in `config.json` is set to 40,960. This allocation includes reserving 32,768 tokens for outputs and 8,192 tokens for typical prompts, which is sufficient for most scenarios involving short text processing. If the average context length does not exceed 32,768 tokens, we do not recommend enabling YaRN in this scenario, as it may potentially degrade model performance.
++
++> [!TIP]
++> The endpoint provided by Alibaba Model Studio supports dynamic YaRN by default and no extra configuration is needed.
++
+ ## Best Practices
+ 
+
+--- Qwen3-0.6B README
++++ Qwen3-14B README after exact name substitution
+@@ -28,14 +28,11 @@
+ - Type: Causal Language Models
+ - Training Stage: Pretraining & Post-training
+-- Number of Parameters: 0.6B
+-- Number of Paramaters (Non-Embedding): 0.44B
+-- Number of Layers: 28
+-- Number of Attention Heads (GQA): 16 for Q and 8 for KV
+-- Context Length: 32,768 
++- Number of Parameters: 14.8B
++- Number of Paramaters (Non-Embedding): 13.2B
++- Number of Layers: 40
++- Number of Attention Heads (GQA): 40 for Q and 8 for KV
++- Context Length: 32,768 natively and [131,072 tokens with YaRN](#processing-long-texts). 
+ 
+ For more details, including benchmark evaluation, hardware requirements, and inference performance, please refer to our [blog](https://qwenlm.github.io/blog/qwen3/), [GitHub](https://github.com/QwenLM/Qwen3), and [Documentation](https://qwen.readthedocs.io/en/latest/).
+-
+-> [!TIP]
+-> If you encounter significant endless repetitions, please refer to the [Best Practices](#best-practices) section for optimal sampling parameters, and set the ``presence_penalty`` to 1.5.
+ 
+ ## Quickstart
+@@ -268,4 +265,59 @@
+ ```
+ 
++## Processing Long Texts
++
++Qwen3 natively supports context lengths of up to 32,768 tokens. For conversations where the total length (including both input and output) significantly exceeds this limit, we recommend using RoPE scaling techniques to handle long texts effectively. We have validated the model's performance on context lengths of up to 131,072 tokens using the [YaRN](https://arxiv.org/abs/2309.00071) method.
++
++YaRN is currently supported by several inference frameworks, e.g., `transformers` and `llama.cpp` for local use, `vllm` and `sglang` for deployment. In general, there are two approaches to enabling YaRN for supported frameworks:
++
++- Modifying the model files:
++  In the `config.json` file, add the `rope_scaling` fields:
++    ```json
++    {
++        ...,
++        "rope_scaling": {
++            "rope_type": "yarn",
++            "factor": 4.0,
++            "original_max_position_embeddings": 32768
++        }
++    }
++    ```
++  For `llama.cpp`, you need to regenerate the GGUF file after the modification.
++
++- Passing command line arguments:
++
++  For `vllm`, you can use
++    ```shell
++    vllm serve ... --rope-scaling '{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768}' --max-model-len 131072  
++    ```
++
++  For `sglang`, you can use
++    ```shell
++    python -m sglang.launch_server ... --json-model-override-args '{"rope_scaling":{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768}}'
++    ```
++
++  For `llama-server` from `llama.cpp`, you can use
++    ```shell
++    llama-server ... --rope-scaling yarn --rope-scale 4 --yarn-orig-ctx 32768
++    ```
++
++> [!IMPORTANT]
++> If you encounter the following warning
++> ```
++> Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'original_max_position_embeddings'}
++> ```
++> please upgrade `transformers>=4.51.0`.
++
++> [!NOTE]
++> All the notable open-source frameworks implement static YaRN, which means the scaling factor remains constant regardless of input length, **potentially impacting performance on shorter texts.**
++> We advise adding the `rope_scaling` configuration only when processing long contexts is required. 
++> It is also recommended to modify the `factor` as needed. For example, if the typical context length for your application is 65,536 tokens, it would be better to set `factor` as 2.0. 
++
++> [!NOTE]
++> The default `max_position_embeddings` in `config.json` is set to 40,960. This allocation includes reserving 32,768 tokens for outputs and 8,192 tokens for typical prompts, which is sufficient for most scenarios involving short text processing. If the average context length does not exceed 32,768 tokens, we do not recommend enabling YaRN in this scenario, as it may potentially degrade model performance.
++
++> [!TIP]
++> The endpoint provided by Alibaba Model Studio supports dynamic YaRN by default and no extra configuration is needed.
++
+ ## Best Practices
+ 
+
+--- Qwen3-0.6B README
++++ Qwen3-32B README after exact name substitution
+@@ -4,6 +4,4 @@
+ license_link: https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/LICENSE
+ pipeline_tag: text-generation
+-base_model:
+-- Qwen/Qwen3-0.6B-Base
+ ---
+ 
+@@ -28,14 +26,11 @@
+ - Type: Causal Language Models
+ - Training Stage: Pretraining & Post-training
+-- Number of Parameters: 0.6B
+-- Number of Paramaters (Non-Embedding): 0.44B
+-- Number of Layers: 28
+-- Number of Attention Heads (GQA): 16 for Q and 8 for KV
+-- Context Length: 32,768 
++- Number of Parameters: 32.8B
++- Number of Paramaters (Non-Embedding): 31.2B
++- Number of Layers: 64
++- Number of Attention Heads (GQA): 64 for Q and 8 for KV
++- Context Length: 32,768 natively and [131,072 tokens with YaRN](#processing-long-texts). 
+ 
+ For more details, including benchmark evaluation, hardware requirements, and inference performance, please refer to our [blog](https://qwenlm.github.io/blog/qwen3/), [GitHub](https://github.com/QwenLM/Qwen3), and [Documentation](https://qwen.readthedocs.io/en/latest/).
+-
+-> [!TIP]
+-> If you encounter significant endless repetitions, please refer to the [Best Practices](#best-practices) section for optimal sampling parameters, and set the ``presence_penalty`` to 1.5.
+ 
+ ## Quickstart
+@@ -268,4 +263,59 @@
+ ```
+ 
++## Processing Long Texts
++
++Qwen3 natively supports context lengths of up to 32,768 tokens. For conversations where the total length (including both input and output) significantly exceeds this limit, we recommend using RoPE scaling techniques to handle long texts effectively. We have validated the model's performance on context lengths of up to 131,072 tokens using the [YaRN](https://arxiv.org/abs/2309.00071) method.
++
++YaRN is currently supported by several inference frameworks, e.g., `transformers` and `llama.cpp` for local use, `vllm` and `sglang` for deployment. In general, there are two approaches to enabling YaRN for supported frameworks:
++
++- Modifying the model files:
++  In the `config.json` file, add the `rope_scaling` fields:
++    ```json
++    {
++        ...,
++        "rope_scaling": {
++            "rope_type": "yarn",
++            "factor": 4.0,
++            "original_max_position_embeddings": 32768
++        }
++    }
++    ```
++  For `llama.cpp`, you need to regenerate the GGUF file after the modification.
++
++- Passing command line arguments:
++
++  For `vllm`, you can use
++    ```shell
++    vllm serve ... --rope-scaling '{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768}' --max-model-len 131072  
++    ```
++
++  For `sglang`, you can use
++    ```shell
++    python -m sglang.launch_server ... --json-model-override-args '{"rope_scaling":{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768}}'
++    ```
++
++  For `llama-server` from `llama.cpp`, you can use
++    ```shell
++    llama-server ... --rope-scaling yarn --rope-scale 4 --yarn-orig-ctx 32768
++    ```
++
++> [!IMPORTANT]
++> If you encounter the following warning
++> ```
++> Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'original_max_position_embeddings'}
++> ```
++> please upgrade `transformers>=4.51.0`.
++
++> [!NOTE]
++> All the notable open-source frameworks implement static YaRN, which means the scaling factor remains constant regardless of input length, **potentially impacting performance on shorter texts.**
++> We advise adding the `rope_scaling` configuration only when processing long contexts is required. 
++> It is also recommended to modify the `factor` as needed. For example, if the typical context length for your application is 65,536 tokens, it would be better to set `factor` as 2.0. 
++
++> [!NOTE]
++> The default `max_position_embeddings` in `config.json` is set to 40,960. This allocation includes reserving 32,768 tokens for outputs and 8,192 tokens for typical prompts, which is sufficient for most scenarios involving short text processing. If the average context length does not exceed 32,768 tokens, we do not recommend enabling YaRN in this scenario, as it may potentially degrade model performance.
++
++> [!TIP]
++> The endpoint provided by Alibaba Model Studio supports dynamic YaRN by default and no extra configuration is needed.
++
+ ## Best Practices
+ 
+
+--- Qwen3-0.6B README
++++ Qwen3-30B-A3B README after exact name substitution
+@@ -28,22 +28,21 @@
+ - Type: Causal Language Models
+ - Training Stage: Pretraining & Post-training
+-- Number of Parameters: 0.6B
+-- Number of Paramaters (Non-Embedding): 0.44B
+-- Number of Layers: 28
+-- Number of Attention Heads (GQA): 16 for Q and 8 for KV
+-- Context Length: 32,768 
++- Number of Parameters: 30.5B in total and 3.3B activated
++- Number of Paramaters (Non-Embedding): 29.9B
++- Number of Layers: 48
++- Number of Attention Heads (GQA): 32 for Q and 4 for KV
++- Number of Experts: 128
++- Number of Activated Experts: 8
++- Context Length: 32,768 natively and [131,072 tokens with YaRN](#processing-long-texts). 
+ 
+ For more details, including benchmark evaluation, hardware requirements, and inference performance, please refer to our [blog](https://qwenlm.github.io/blog/qwen3/), [GitHub](https://github.com/QwenLM/Qwen3), and [Documentation](https://qwen.readthedocs.io/en/latest/).
+ 
+-> [!TIP]
+-> If you encounter significant endless repetitions, please refer to the [Best Practices](#best-practices) section for optimal sampling parameters, and set the ``presence_penalty`` to 1.5.
+-
+ ## Quickstart
+ 
+-The code of Qwen3 has been in the latest Hugging Face `transformers` and we advise you to use the latest version of `transformers`.
++The code of Qwen3-MoE has been in the latest Hugging Face `transformers` and we advise you to use the latest version of `transformers`.
+ 
+ With `transformers<4.51.0`, you will encounter the following error:
+ ```
+-KeyError: 'qwen3'
++KeyError: 'qwen3_moe'
+ ```
+ 
+@@ -268,4 +267,59 @@
+ ```
+ 
++## Processing Long Texts
++
++Qwen3 natively supports context lengths of up to 32,768 tokens. For conversations where the total length (including both input and output) significantly exceeds this limit, we recommend using RoPE scaling techniques to handle long texts effectively. We have validated the model's performance on context lengths of up to 131,072 tokens using the [YaRN](https://arxiv.org/abs/2309.00071) method.
++
++YaRN is currently supported by several inference frameworks, e.g., `transformers` and `llama.cpp` for local use, `vllm` and `sglang` for deployment. In general, there are two approaches to enabling YaRN for supported frameworks:
++
++- Modifying the model files:
++  In the `config.json` file, add the `rope_scaling` fields:
++    ```json
++    {
++        ...,
++        "rope_scaling": {
++            "rope_type": "yarn",
++            "factor": 4.0,
++            "original_max_position_embeddings": 32768
++        }
++    }
++    ```
++  For `llama.cpp`, you need to regenerate the GGUF file after the modification.
++
++- Passing command line arguments:
++
++  For `vllm`, you can use
++    ```shell
++    vllm serve ... --rope-scaling '{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768}' --max-model-len 131072
++    ```
++
++  For `sglang`, you can use
++    ```shell
++    python -m sglang.launch_server ... --json-model-override-args '{"rope_scaling":{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768}}'
++    ```
++
++  For `llama-server` from `llama.cpp`, you can use
++    ```shell
++    llama-server ... --rope-scaling yarn --rope-scale 4 --yarn-orig-ctx 32768
++    ```
++
++> [!IMPORTANT]
++> If you encounter the following warning
++> ```
++> Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'original_max_position_embeddings'}
++> ```
++> please upgrade `transformers>=4.51.0`.
++
++> [!NOTE]
++> All the notable open-source frameworks implement static YaRN, which means the scaling factor remains constant regardless of input length, **potentially impacting performance on shorter texts.**
++> We advise adding the `rope_scaling` configuration only when processing long contexts is required. 
++> It is also recommended to modify the `factor` as needed. For example, if the typical context length for your application is 65,536 tokens, it would be better to set `factor` as 2.0. 
++
++> [!NOTE]
++> The default `max_position_embeddings` in `config.json` is set to 40,960. This allocation includes reserving 32,768 tokens for outputs and 8,192 tokens for typical prompts, which is sufficient for most scenarios involving short text processing. If the average context length does not exceed 32,768 tokens, we do not recommend enabling YaRN in this scenario, as it may potentially degrade model performance.
++
++> [!TIP]
++> The endpoint provided by Alibaba Model Studio supports dynamic YaRN by default and no extra configuration is needed.
++
+ ## Best Practices
+ 
+
+--- Qwen3-0.6B README
++++ Qwen3-235B-A22B README after exact name substitution
+@@ -4,6 +4,4 @@
+ license_link: https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/LICENSE
+ pipeline_tag: text-generation
+-base_model:
+-- Qwen/Qwen3-0.6B-Base
+ ---
+ 
+@@ -28,22 +26,21 @@
+ - Type: Causal Language Models
+ - Training Stage: Pretraining & Post-training
+-- Number of Parameters: 0.6B
+-- Number of Paramaters (Non-Embedding): 0.44B
+-- Number of Layers: 28
+-- Number of Attention Heads (GQA): 16 for Q and 8 for KV
+-- Context Length: 32,768 
++- Number of Parameters: 235B in total and 22B activated
++- Number of Paramaters (Non-Embedding): 234B
++- Number of Layers: 94
++- Number of Attention Heads (GQA): 64 for Q and 4 for KV
++- Number of Experts: 128
++- Number of Activated Experts: 8
++- Context Length: 32,768 natively and [131,072 tokens with YaRN](#processing-long-texts). 
+ 
+ For more details, including benchmark evaluation, hardware requirements, and inference performance, please refer to our [blog](https://qwenlm.github.io/blog/qwen3/), [GitHub](https://github.com/QwenLM/Qwen3), and [Documentation](https://qwen.readthedocs.io/en/latest/).
+ 
+-> [!TIP]
+-> If you encounter significant endless repetitions, please refer to the [Best Practices](#best-practices) section for optimal sampling parameters, and set the ``presence_penalty`` to 1.5.
+-
+ ## Quickstart
+ 
+-The code of Qwen3 has been in the latest Hugging Face `transformers` and we advise you to use the latest version of `transformers`.
++The code of Qwen3-MoE has been in the latest Hugging Face `transformers` and we advise you to use the latest version of `transformers`.
+ 
+ With `transformers<4.51.0`, you will encounter the following error:
+ ```
+-KeyError: 'qwen3'
++KeyError: 'qwen3_moe'
+ ```
+ 
+@@ -99,5 +96,5 @@
+ - SGLang:
+     ```shell
+-    python -m sglang.launch_server --model-path Qwen/Qwen3-0.6B --reasoning-parser qwen3
++    python -m sglang.launch_server --model-path Qwen/Qwen3-0.6B --reasoning-parser qwen3 --tp 8
+     ```
+ - vLLM:
+@@ -268,4 +265,59 @@
+ ```
+ 
++## Processing Long Texts
++
++Qwen3 natively supports context lengths of up to 32,768 tokens. For conversations where the total length (including both input and output) significantly exceeds this limit, we recommend using RoPE scaling techniques to handle long texts effectively. We have validated the model's performance on context lengths of up to 131,072 tokens using the [YaRN](https://arxiv.org/abs/2309.00071) method.
++
++YaRN is currently supported by several inference frameworks, e.g., `transformers` and `llama.cpp` for local use, `vllm` and `sglang` for deployment. In general, there are two approaches to enabling YaRN for supported frameworks:
++
++- Modifying the model files:
++  In the `config.json` file, add the `rope_scaling` fields:
++    ```json
++    {
++        ...,
++        "rope_scaling": {
++            "rope_type": "yarn",
++            "factor": 4.0,
++            "original_max_position_embeddings": 32768
++        }
++    }
++    ```
++  For `llama.cpp`, you need to regenerate the GGUF file after the modification.
++
++- Passing command line arguments:
++
++  For `vllm`, you can use
++    ```shell
++    vllm serve ... --rope-scaling '{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768}' --max-model-len 131072  
++    ```
++
++  For `sglang`, you can use
++    ```shell
++    python -m sglang.launch_server ... --json-model-override-args '{"rope_scaling":{"rope_type":"yarn","factor":4.0,"original_max_position_embeddings":32768}}'
++    ```
++
++  For `llama-server` from `llama.cpp`, you can use
++    ```shell
++    llama-server ... --rope-scaling yarn --rope-scale 4 --yarn-orig-ctx 32768
++    ```
++
++> [!IMPORTANT]
++> If you encounter the following warning
++> ```
++> Unrecognized keys in `rope_scaling` for 'rope_type'='yarn': {'original_max_position_embeddings'}
++> ```
++> please upgrade `transformers>=4.51.0`.
++
++> [!NOTE]
++> All the notable open-source frameworks implement static YaRN, which means the scaling factor remains constant regardless of input length, **potentially impacting performance on shorter texts.**
++> We advise adding the `rope_scaling` configuration only when processing long contexts is required. 
++> It is also recommended to modify the `factor` as needed. For example, if the typical context length for your application is 65,536 tokens, it would be better to set `factor` as 2.0. 
++
++> [!NOTE]
++> The default `max_position_embeddings` in `config.json` is set to 40,960. This allocation includes reserving 32,768 tokens for outputs and 8,192 tokens for typical prompts, which is sufficient for most scenarios involving short text processing. If the average context length does not exceed 32,768 tokens, we do not recommend enabling YaRN in this scenario, as it may potentially degrade model performance.
++
++> [!TIP]
++> The endpoint provided by Alibaba Model Studio supports dynamic YaRN by default and no extra configuration is needed.
++
+ ## Best Practices
+ 

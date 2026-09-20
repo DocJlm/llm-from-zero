@@ -1,0 +1,51 @@
+// VitePress/KaTeX reading stack adapted from Datawhale easy-vibe; see THIRD_PARTY_NOTICES.md.
+import { defineConfig } from 'vitepress'
+import { katex } from '@mdit/plugin-katex'
+import { buildSidebar, sections } from './content.mjs'
+import { checkMathOutput } from './math-output.mjs'
+import { mermaidFences } from './mermaid-fence.mjs'
+import { tokenizeSearch } from './search-tokenizer.mjs'
+
+export default defineConfig({
+  lang: 'zh-CN',
+  title: '零基础入门大模型',
+  description: '从第一行 Python 到现代大模型的原理、训练与应用。系统课程、模型专题、论文带读和分档实验。',
+  base: '/llm-from-zero/',
+  cleanUrls: true,
+  lastUpdated: true,
+  ignoreDeadLinks: false,
+  sitemap: { hostname: 'https://docjlm.github.io/llm-from-zero/' },
+  head: [['meta', { name: 'theme-color', content: '#0071e3' }]],
+  markdown: { codeCopyButtonTitle: '复制代码', config: md => {
+    md.use(katex, { throwOnError: true, trust: false, transformer: checkMathOutput })
+    md.use(mermaidFences)
+    const renderLink = md.renderer.rules.link_open
+    md.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
+      const token = tokens[index]
+      if (token.attrGet('class')?.split(/\s+/).includes('header-anchor')) {
+        const label = token.attrGet('aria-label') || ''
+        token.attrSet('aria-label', label.replace(/^Permalink to /, '定位到'))
+      }
+      return renderLink ? renderLink(tokens, index, options, env, renderer) : renderer.renderToken(tokens, index, options)
+    }
+  } },
+  themeConfig: {
+    siteTitle: '零基础入门大模型',
+    nav: [...sections.slice(0, 5).map(([path, text]) => ({ text, link: `/zh-cn/${path}/` })), { text: '我的阅读', link: '/zh-cn/reading' }],
+    sidebar: buildSidebar(),
+    outline: { level: [2, 3], label: '这一页' },
+    search: { provider: 'local', options: {
+      miniSearch: { options: { tokenize: tokenizeSearch }, searchOptions: { combineWith: 'AND', fuzzy: false, prefix: true } },
+      locales: { root: { translations: {
+      button: { buttonText: '搜索', buttonAriaLabel: '搜索教程' },
+      modal: { displayDetails: '显示详细内容', resetButtonTitle: '清空', backButtonTitle: '关闭', noResultsText: '没有找到相关内容', footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' } }
+    } } } } },
+    socialLinks: [{ icon: 'github', link: 'https://github.com/DocJlm/llm-from-zero' }],
+    editLink: { pattern: 'https://github.com/DocJlm/llm-from-zero/edit/main/docs/:path', text: '在 GitHub 上改进这一页' },
+    docFooter: { prev: '上一节', next: '下一节' },
+    returnToTopLabel: '回到顶部', sidebarMenuLabel: '目录', darkModeSwitchLabel: '外观',
+    skipToContentLabel: '跳到正文', darkModeSwitchTitle: '切换为深色', lightModeSwitchTitle: '切换为浅色',
+    lastUpdated: { text: '更新于', formatOptions: { dateStyle: 'medium' } },
+    footer: { message: '基于 <a href="https://github.com/datawhalechina/easy-vibe">Datawhale easy-vibe</a> 改造 · CC BY-NC-SA 4.0', copyright: '零基础入门大模型' }
+  }
+})

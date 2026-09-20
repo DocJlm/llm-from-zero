@@ -1,0 +1,64 @@
+import DefaultTheme from 'vitepress/theme'
+import { onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
+import { useRoute } from 'vitepress'
+import 'katex/dist/katex.min.css'
+import 'viewerjs/dist/viewer.css'
+import './upstream.css'
+import './style.css'
+import Layout from './Layout.vue'
+import ChapterIntroduction from './components/ChapterIntroduction.vue'
+import MemoryEstimator from './components/MemoryEstimator.vue'
+import OneParameterLab from './components/OneParameterLab.vue'
+import SamplingLab from './components/SamplingLab.vue'
+import AttentionLab from './components/AttentionLab.vue'
+import LearningHome from './components/LearningHome.vue'
+import ContentDirectory from './components/ContentDirectory.vue'
+import ReadingLibrary from './components/ReadingLibrary.vue'
+import TokenExplorer from './components/TokenExplorer.vue'
+import AssistantRequestWalkthrough from './components/AssistantRequestWalkthrough.vue'
+import MermaidDiagram from './components/MermaidDiagram.vue'
+
+export default {
+  extends: DefaultTheme,
+  Layout,
+  enhanceApp({ app }) {
+    app.component('ChapterIntroduction', ChapterIntroduction)
+    app.component('MemoryEstimator', MemoryEstimator)
+    app.component('OneParameterLab', OneParameterLab)
+    app.component('SamplingLab', SamplingLab)
+    app.component('AttentionLab', AttentionLab)
+    app.component('LearningHome', LearningHome)
+    app.component('ContentDirectory', ContentDirectory)
+    app.component('ReadingLibrary', ReadingLibrary)
+    app.component('TokenExplorer', TokenExplorer)
+    app.component('AssistantRequestWalkthrough', AssistantRequestWalkthrough)
+    app.component('MermaidDiagram', MermaidDiagram)
+  },
+  setup() {
+    const route = useRoute()
+    let viewer, alive = false, generation = 0
+    async function refreshImages() {
+      const current = ++generation
+      await nextTick()
+      const { default: Viewer } = await import('viewerjs')
+      if (!alive || current !== generation) return
+      viewer?.destroy()
+      const article = document.querySelector('.vp-doc')
+      if (article) viewer = new Viewer(article, {
+        title: true, navbar: false, rotatable: false, scalable: false,
+        filter: image => !image.classList.contains('no-viewer'),
+        ready() {
+          // Viewer 1.11 attaches its instance to the source element before `ready`.
+          const labels = { 'zoom-in': '放大', 'zoom-out': '缩小', 'one-to-one': '原始大小', reset: '重置', prev: '上一张', play: '播放图片', next: '下一张', mix: '关闭图片' }
+          for (const control of article.viewer.viewer.querySelectorAll('[data-viewer-action]')) {
+            const label = labels[control.getAttribute('data-viewer-action')]
+            if (label) { control.setAttribute('aria-label', label); control.setAttribute('title', label) }
+          }
+        }
+      })
+    }
+    onMounted(() => { alive = true; refreshImages() })
+    watch(() => route.path, () => { if (alive) refreshImages() })
+    onBeforeUnmount(() => { alive = false; generation++; viewer?.destroy() })
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "scope": "Explicit small-matrix memory arithmetic, not a trained language model or FLA/GPU benchmark.",
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "dtype": "float64",
+    "device": "cpu",
+    "threads": 1
+  },
+  "shape": {
+    "T": 6,
+    "dk": 2,
+    "dv": 3,
+    "chunk_size": 4,
+    "query_scale": 0.7071067811865475
+  },
+  "inputs": {
+    "q": [
+      [
+        0.6324555320336758,
+        0.3162277660168379
+      ],
+      [
+        0.49999999999999994,
+        -0.49999999999999994
+      ],
+      [
+        -0.39223227027636803,
+        0.5883484054145521
+      ],
+      [
+        0.6859943405700353,
+        0.17149858514250882
+      ],
+      [
+        0.22360679774997896,
+        -0.6708203932499368
+      ],
+      [
+        0.49999999999999994,
+        0.49999999999999994
+      ]
+    ],
+    "k": [
+      [
+        0.4472135954999579,
+        0.8944271909999159
+      ],
+      [
+        -0.8944271909999159,
+        0.4472135954999579
+      ],
+      [
+        0.9486832980505138,
+        -0.31622776601683794
+      ],
+      [
+        0.7071067811865475,
+        0.7071067811865475
+      ],
+      [
+        -0.4472135954999579,
+        -0.8944271909999159
+      ],
+      [
+        0.5547001962252291,
+        0.8320502943378437
+      ]
+    ],
+    "v": [
+      [
+        1.0,
+        0.0,
+        -1.0
+      ],
+      [
+        2.0,
+        -2.0,
+        1.0
+      ],
+      [
+        -1.0,
+        3.0,
+        2.0
+      ],
+      [
+        0.5,
+        1.0,
+        -3.0
+      ],
+      [
+        2.0,
+        0.5,
+        1.0
+      ],
+      [
+        -1.0,
+        2.0,
+        0.0
+      ]
+    ],
+    "alpha": [
+      [
+        0.8,
+        0.6
+      ],
+      [
+        0.7,
+        0.9
+      ],
+      [
+        0.9,
+        0.5
+      ],
+      [
+        0.6,
+        0.8
+      ],
+      [
+        0.75,
+        0.95
+      ],
+      [
+        0.85,
+        0.7
+      ]
+    ],
+    "beta": [
+      0.2,
+      0.8,
+      0.5,
+      0.9,
+      0.4,
+      0.7
+    ],
+    "initial_state": [
+      [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      [
+        1.5,
+        0.25,
+        -2.0
+      ]
+    ]
+  },
+  "association": {
+    "initial": [
+      [
+        2.0,
+        1.0
+      ],
+      [
+        4.0,
+        2.0
+      ]
+    ],
+    "write_once": [
+      [
+        5.0,
+        0.0
+      ],
+      [
+        4.0,
+        2.0
+      ]
+    ],
+    "write_twice": [
+      [
+        5.0,
+        0.0
+      ],
+      [
+        4.0,
+        2.0
+      ]
+    ],
+    "naive_add_twice": [
+      [
+        12.0,
+        1.0
+      ],
+      [
+        4.0,
+        2.0
+      ]
+    ],
+    "colliding_keys_old_associations": [
+      1.0,
+      2.0
+    ],
+    "colliding_keys_after_third_write": [
+      6.5710678118654755,
+      7.5710678118654755
+    ],
+    "third_key_prediction": 10.0
+  },
+  "fast_state_update": {
+    "state_before_decay": [
+      [
+        1.0,
+        2.0
+      ],
+      [
+        3.0,
+        4.0
+      ]
+    ],
+    "key": [
+      0.7071067811865475,
+      0.7071067811865475
+    ],
+    "value": [
+      2.0,
+      -1.0
+    ],
+    "alpha": [
+      0.5,
+      0.8
+    ],
+    "beta": 0.6,
+    "autograd_gradient": [
+      [
+        0.035786437626904914,
+        2.807106781186547
+      ],
+      [
+        0.035786437626904914,
+        2.807106781186547
+      ]
+    ],
+    "new_state": [
+      [
+        0.478528137423857,
+        -0.6842640687119281
+      ],
+      [
+        2.3785281374238574,
+        1.515735931288072
+      ]
+    ],
+    "loss_before": 7.881129150101524,
+    "loss_after": 1.2609806640162446,
+    "wrong_order_state": [
+      [
+        0.748528137423857,
+        -0.32426406871192825
+      ],
+      [
+        2.288528137423857,
+        1.3357359312880717
+      ]
+    ],
+    "noncommuting_state_max_error": 0.3599999999999999
+  },
+  "sequence": {
+    "outputs": [
+      [
+        0.5394121135805451,
+        -0.43323203944306793,
+        0.5597956010939836
+      ],
+      [
+        -1.2789676236712952,
+        1.017932629199899,
+        -0.2073773201285534
+      ],
+      [
+        0.7739074173633416,
+        -1.1718380388415077,
+        -0.5499166465350823
+      ],
+      [
+        -0.011397877573013871,
+        1.0191103912851704,
+        -1.4388438963008305
+      ],
+      [
+        -0.06478573268960573,
+        0.5504193806854166,
+        0.921090046972126
+      ],
+      [
+        -0.6217206410500375,
+        1.1337177209860583,
+        -0.2842356753124275
+      ]
+    ],
+    "final_state": [
+      [
+        -0.796728646082739,
+        1.5526797339227727,
+        -0.20855940362758763
+      ],
+      [
+        -0.44671263601733624,
+        0.7147557080493441,
+        -0.3599119469972675
+      ]
+    ],
+    "UT_output_max_error": 4.440892098500626e-16,
+    "UT_state_max_error": 2.220446049250313e-16,
+    "resumed_output_max_error": 0.0,
+    "resumed_state_max_error": 0.0,
+    "future_change_past_output_error": 4.440892098500626e-16,
+    "future_change_later_output_difference": 6.0027567196492395
+  },
+  "numerical_boundary": {
+    "naive_cumulative_ratio_is_nan": true,
+    "log_difference_ratio": 0.36787944117144233,
+    "production_kernel_tested": false
+  },
+  "resources": {
+    "assumptions": "4 layers: 3 KDA x 16 heads x 128 x 128 x float32; 1 MLA x 512 two-byte cache elements/token; batch1; illustrative, not released config.",
+    "excluded": [
+      "weights",
+      "convolution cache",
+      "temporary buffers",
+      "allocator and replication overhead"
+    ],
+    "rows": [
+      {
+        "tokens": 128,
+        "batch": 1,
+        "state_bytes_per_head": 65536,
+        "three_KDA_state_bytes": 3145728,
+        "one_MLA_cache_bytes": 131072,
+        "hybrid_cache_bytes": 3276800,
+        "four_MLA_cache_bytes": 524288,
+        "cache_saved_fraction": -5.25
+      },
+      {
+        "tokens": 4096,
+        "batch": 1,
+        "state_bytes_per_head": 65536,
+        "three_KDA_state_bytes": 3145728,
+        "one_MLA_cache_bytes": 4194304,
+        "hybrid_cache_bytes": 7340032,
+        "four_MLA_cache_bytes": 16777216,
+        "cache_saved_fraction": 0.5625
+      },
+      {
+        "tokens": 1048576,
+        "batch": 1,
+        "state_bytes_per_head": 65536,
+        "three_KDA_state_bytes": 3145728,
+        "one_MLA_cache_bytes": 1073741824,
+        "hybrid_cache_bytes": 1076887552,
+        "four_MLA_cache_bytes": 4294967296,
+        "cache_saved_fraction": 0.749267578125
+      }
+    ],
+    "core_only_at_T496": {
+      "KDA_core": 62980096,
+      "full_attention_core": 62980096
+    },
+    "algebraic_crossing_is_not_speed_crossing": true
+  },
+  "code_sha256": {
+    "kda_memory.py": "6a36e0b03c76f01019456acec9e75c8498c42e40c9622ef02f7a56262d8b4e2b",
+    "run_lab.py": "0d8ec800da0d4dd27834e4e1bb730df42698a2c3c17055200b8251bcf96e023c",
+    "check_examples.py": "d90633e0d5f2305a1d05893be7f6c4f64675795bf17f6398686a70dee050c885"
+  }
+}

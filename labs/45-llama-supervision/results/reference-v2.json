@@ -1,0 +1,377 @@
+{
+  "scope": "Original dialogue and CPU arithmetic, not Llama outputs or a reproduced full training run.",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "dtype": "float64",
+    "seed": "formula initialization; no random samples"
+  },
+  "vocabulary": [
+    "PAD",
+    "BOS",
+    "USER",
+    "说短句",
+    "ASSISTANT",
+    "先看例子",
+    "END",
+    "再短一点",
+    "看例子",
+    "什么是参数",
+    "可学习的数",
+    "请解释"
+  ],
+  "inputs": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7,
+      4,
+      8
+    ],
+    [
+      1,
+      2,
+      9,
+      11,
+      4,
+      10,
+      6,
+      0,
+      0,
+      0
+    ]
+  ],
+  "targets": [
+    [
+      2,
+      3,
+      4,
+      5,
+      6,
+      2,
+      7,
+      4,
+      8,
+      6
+    ],
+    [
+      2,
+      9,
+      11,
+      4,
+      10,
+      6,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "masks": {
+    "assistant": [
+      [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "last_assistant": [
+      [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "all_nonpad": [
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    ]
+  },
+  "supervision": {
+    "valid_assistant_tokens": 6,
+    "valid_last_assistant_tokens": 4,
+    "valid_all_targets": 16,
+    "token_weighted_nll": 2.454347184310537,
+    "scalar_oracle_nll": 2.454347184310537,
+    "logits_oracle_max_error": 1.1102230246251565e-16,
+    "mean_of_sample_means": 2.4413222200662625,
+    "padding_diluted_nll": 0.7363041552931611,
+    "masked_direct_logit_gradient_max": 0.0,
+    "prompt_embedding_gradient": [
+      -0.027977331287871044,
+      -0.024509104575770047,
+      -0.019010761455536034,
+      -0.01192241614182779
+    ],
+    "step_size": 0.3,
+    "after_one_shared_network_update_nll": 2.447824781431034
+  },
+  "reward_margin": [
+    {
+      "margin": 0.0,
+      "score_gap": 0.8,
+      "loss": 0.3711006659477777,
+      "gap_gradient": -0.31002551887238755
+    },
+    {
+      "margin": 0.5,
+      "score_gap": 0.8,
+      "loss": 0.5543552444685271,
+      "gap_gradient": -0.425557483188341
+    },
+    {
+      "margin": 1.0,
+      "score_gap": 0.8,
+      "loss": 0.7981388693815918,
+      "gap_gradient": -0.549833997312478
+    }
+  ],
+  "ghost_attention_format": {
+    "synthetic_generation_tokens": [
+      "BOS",
+      "USER",
+      "说短句",
+      "问题甲",
+      "ASSISTANT",
+      "答甲",
+      "END",
+      "USER",
+      "说短句",
+      "问题乙",
+      "ASSISTANT",
+      "答乙",
+      "END"
+    ],
+    "training_tokens": [
+      "BOS",
+      "USER",
+      "说短句",
+      "问题甲",
+      "ASSISTANT",
+      "答甲",
+      "END",
+      "USER",
+      "问题乙",
+      "ASSISTANT",
+      "答乙",
+      "END"
+    ],
+    "final_answer_target_positions": [
+      10,
+      11
+    ],
+    "next_token_mask": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    "inference_prompt": [
+      "BOS",
+      "USER",
+      "说短句",
+      "问题甲",
+      "ASSISTANT",
+      "答甲",
+      "END",
+      "USER",
+      "问题乙",
+      "ASSISTANT"
+    ],
+    "scope": "format and supervision transformation only"
+  },
+  "preference": {
+    "reference_logits": [
+      [
+        0.2,
+        -0.1,
+        0.4
+      ],
+      [
+        0.3,
+        0.1,
+        -0.2
+      ],
+      [
+        -0.4,
+        0.2,
+        0.1
+      ]
+    ],
+    "initial_policy_logits": [
+      [
+        0.2,
+        -0.1,
+        0.4
+      ],
+      [
+        0.3,
+        0.1,
+        -0.2
+      ],
+      [
+        -0.4,
+        0.2,
+        0.1
+      ]
+    ],
+    "beta": 0.1,
+    "alpha": 0.2,
+    "step_size": 0.5,
+    "initial_loss": 0.9103350440936364,
+    "scalar_oracle_loss": 0.9103350440936365,
+    "after_logits": [
+      [
+        0.2912415462201284,
+        -0.15000887766217053,
+        0.3587673314420422
+      ],
+      [
+        0.3,
+        0.1,
+        -0.2
+      ],
+      [
+        -0.4,
+        0.2,
+        0.1
+      ]
+    ],
+    "after_loss": 0.8857271996828636,
+    "format_target_gradient_max": 0.0,
+    "original_masked_loss": 0.6931471805599453,
+    "perturbed_masked_loss": 0.6931471805599453,
+    "perturbed_unmasked_loss": 0.6531128814384698
+  },
+  "shared_scalar_counterexample": [
+    {
+      "alpha": 0,
+      "before_t": 0.0,
+      "gradient": -0.05,
+      "after_t": 0.025,
+      "before_probabilities": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "after_probabilities": [
+        0.32752585633090386,
+        0.3194392141250981,
+        0.3530349295439981
+      ],
+      "before_log_odds": 0.0,
+      "after_log_odds": 0.025000000000000133
+    },
+    {
+      "alpha": 0.2,
+      "before_t": 0.0,
+      "gradient": 0.08333333333333331,
+      "after_t": -0.04166666666666666,
+      "before_probabilities": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "after_probabilities": [
+        0.341875221609352,
+        0.35642095424997244,
+        0.30170382414067537
+      ],
+      "before_log_odds": 0.0,
+      "after_log_odds": -0.04166666666666674
+    }
+  ],
+  "rejection_sampling": {
+    "question": "8 + 7 = ?",
+    "candidate_answers": [
+      14,
+      15,
+      16
+    ],
+    "constructed_reward_scores": [
+      0.9,
+      0.7,
+      0.6
+    ],
+    "selected_answer": 14,
+    "independent_arithmetic_answer": 15,
+    "selected_is_correct": false
+  },
+  "code_sha256": {
+    "run_lab.py": "412d910da9aaa2d557d606db7db1c559d06d99601e3a0a47f23279bb7219e26c",
+    "mechanisms.py": "1cfbf4828fb9fb15c2d0f7c68400194ebc0f2724172657a55dd6f5c704e47447",
+    "oracles.py": "80856c9923abbced285a198c78f83026d0adb041e431ad9545dbb49c48e01faa"
+  }
+}

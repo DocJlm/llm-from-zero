@@ -1,0 +1,78 @@
+{
+  "independent_numpy_replay": {
+    "recomputed_updates": 660,
+    "csv_rows": 660,
+    "device_target_actually_checked": "cpu",
+    "timing_repetitions": 5,
+    "backend_availability": {
+      "cuda": {
+        "available": false,
+        "build": null
+      },
+      "mps": {
+        "available": false,
+        "built": false
+      }
+    }
+  },
+  "behavior_checks": "19 focused checks passed\n- all original keyword features, class order and target shape\n- 59 trainable parameters and a separate registered buffer\n- one hidden weight analytic derivative agrees with central difference\n- specified tiny batch fits; plain SGD update norm equals lr times gradient norm\n- same initialization with zero lr: nonzero gradients but no update or learning\n- identical-feature contradictory labels impose the hand-computed ceiling and loss floor\n- the very same shuffled labels are memorized with unique ID features\n- partial detach freezes upstream path; complete detach makes backward invalid\n- optimizer pointing at another model cannot update the model with gradients\n- a true zero derivative is distinguishable from a missing gradient\n- finite guard rejects NaN and both infinities\n- finite loss does not imply finite gradient; stable logits loss avoids log-zero\n- gradient clipping follows total-norm scaling and rejects non-finite inputs\n- Tensor.to returns conversion; matching dtype/device can return same tensor\n- Module.to mutates parameters/buffers, not ordinary attributes; mixed dtype fails\n- identical float32 CPU states agree in logits, loss, gradients and first update\n- explicit unavailable device is rejected rather than silently called a GPU run\n- timing stores every repetition and median; no invented speed threshold\n- new-directory output preserves existing report on repeat\n",
+  "article_python_blocks": [
+    {
+      "page": "debugging-a-training-loop.md",
+      "block": 1,
+      "stdout": "更新前后 loss： 1.2506137892115134 0.019608462313304643\n这九条的准确率： 1.0\n"
+    },
+    {
+      "page": "debugging-a-training-loop.md",
+      "block": 2,
+      "stdout": "梯度： 8.0\n参数变化： 0.0\n"
+    },
+    {
+      "page": "debugging-a-training-loop.md",
+      "block": 3,
+      "stdout": "优化器绑定正确： False\n当前模型梯度： 8.0\n"
+    },
+    {
+      "page": "debugging-a-training-loop.md",
+      "block": 4,
+      "stdout": "w 的梯度： None\na 的梯度： 288.0\n"
+    },
+    {
+      "page": "debugging-a-training-loop.md",
+      "block": 5,
+      "stdout": "前向 loss： 0.0\n反向梯度： nan\n先 sigmoid 再 log： inf\n稳定 loss 与梯度： 1000.0 [-1.0]\n"
+    },
+    {
+      "page": "debugging-a-training-loop.md",
+      "block": 6,
+      "stdout": "裁剪前总范数： 5.0\n裁剪后梯度： [1.199999760000048, 1.599999680000064]\n"
+    },
+    {
+      "page": "cpu-to-gpu.md",
+      "block": 1,
+      "stdout": "CUDA 可用： False\nMPS 可用： False\n本次实际设备： cpu\n"
+    },
+    {
+      "page": "cpu-to-gpu.md",
+      "block": 2,
+      "stdout": "无需转换时是同一对象： True\n"
+    },
+    {
+      "page": "cpu-to-gpu.md",
+      "block": 3,
+      "stdout": "参数： torch.float64\n缓冲区： torch.float64\n普通属性： torch.float32\n"
+    },
+    {
+      "page": "cpu-to-gpu.md",
+      "block": 4,
+      "stdout": "前向、loss、梯度、一次更新均通过比较\n"
+    },
+    {
+      "page": "cpu-to-gpu.md",
+      "block": 5,
+      "stdout": "每组折算的一次前向微秒数： [23.694000010436866, 23.593000005348586, 27.233000000705943, 16.554999965592287, 23.392000002786517]\n中位数 / 微秒： 23.593000005348586\n结果检查： torch.Size([288, 3])\n"
+    }
+  ],
+  "default_cli_creates_no_output_files": true,
+  "exercise_review": "12 answer containers checked structurally; answer arithmetic and meaning separately reviewed manually"
+}

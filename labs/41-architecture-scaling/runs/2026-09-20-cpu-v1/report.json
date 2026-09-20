@@ -1,0 +1,4787 @@
+{
+  "kind": "original arithmetic, not measured language-model training",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "device": "cpu",
+    "dtype": "float64",
+    "seed": 20260920,
+    "threads": 1
+  },
+  "sources": {
+    "script_sha256": "517e444816f0964ceeed7bcf8d848755464d21e534319030db4dad5c31bedc03",
+    "config_sha256": "8d7aca5ceb2797abb4c384876c3c6e7534c4e867749f399e3aad1582a8db49db",
+    "paper_fields_sha256": "b955d86ef871fca7644265da135ebcd3d4bcfbf77eef5295bef98a10bb3a0de6"
+  },
+  "config": {
+    "schema": 1,
+    "kind": "original arithmetic, not measured language-model training",
+    "seed": 20260920,
+    "tiny": {
+      "vocab": 11,
+      "context": 8,
+      "width": 6,
+      "layers": 2,
+      "query_heads": 2,
+      "kv_heads": 1,
+      "key_dim": 4,
+      "value_dim": 3,
+      "ffn_hidden": 12,
+      "gated": false,
+      "tied": true
+    },
+    "workload": {
+      "batch": 2,
+      "length": 8,
+      "steps": 100,
+      "cache_bytes_per_scalar": 2
+    },
+    "surface": {
+      "label": "predeclared teaching function; not a fitted training curve",
+      "E": 1.0,
+      "A": 4.0,
+      "B": 8.0,
+      "alpha": 0.5,
+      "beta": 0.5,
+      "N_unit": 1000000,
+      "D_unit": 1000000,
+      "k": 6.0,
+      "compute": 60000000000000000,
+      "grid_x_min": 1.0,
+      "grid_x_max": 1000.0,
+      "grid_intervals": 600,
+      "lifecycle_smaller_x": 25.0
+    },
+    "repetition": {
+      "unique_tokens": 100.0,
+      "delta": 0.25,
+      "additional_epochs": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    },
+    "lab28_sha256": "446c6f866c3ca20fd4d690a1d5c24c73248e7bb90e9beac49ddb19dc589510b1"
+  },
+  "matrix": {
+    "left": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        4,
+        5,
+        6
+      ]
+    ],
+    "right": [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "output": [
+      [
+        7,
+        4
+      ],
+      [
+        16,
+        13
+      ]
+    ],
+    "multiplications": 12,
+    "additions": 8,
+    "arithmetic_operations": 20,
+    "usual_2mkn": 24
+  },
+  "architectures": [
+    {
+      "config": {
+        "vocab": 11,
+        "context": 8,
+        "width": 6,
+        "layers": 2,
+        "query_heads": 2,
+        "kv_heads": 1,
+        "key_dim": 4,
+        "value_dim": 3,
+        "ffn_hidden": 12,
+        "gated": false,
+        "tied": true
+      },
+      "budget": {
+        "attention_per_block": {
+          "q": 48,
+          "k": 24,
+          "v": 18,
+          "o": 36
+        },
+        "ffn_per_block": {
+          "up": 72,
+          "down": 72,
+          "gate": 0
+        },
+        "norms_per_block": 12,
+        "parts": {
+          "embedding": 66,
+          "positions": 48,
+          "blocks": 564,
+          "final_norm": 6,
+          "extra_head": 0
+        },
+        "unique_total": 684,
+        "matrix_weights_used_per_token": 606
+      },
+      "actual_unique_count": 684,
+      "parameter_listing": {
+        "embedding.weight": {
+          "shape": [
+            11,
+            6
+          ],
+          "numel": 66
+        },
+        "positions.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.0.q.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.0.k.weight": {
+          "shape": [
+            4,
+            6
+          ],
+          "numel": 24
+        },
+        "blocks.0.v.weight": {
+          "shape": [
+            3,
+            6
+          ],
+          "numel": 18
+        },
+        "blocks.0.o.weight": {
+          "shape": [
+            6,
+            6
+          ],
+          "numel": 36
+        },
+        "blocks.0.up.weight": {
+          "shape": [
+            12,
+            6
+          ],
+          "numel": 72
+        },
+        "blocks.0.down.weight": {
+          "shape": [
+            6,
+            12
+          ],
+          "numel": 72
+        },
+        "blocks.0.norm1.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "blocks.0.norm2.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "blocks.1.q.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.1.k.weight": {
+          "shape": [
+            4,
+            6
+          ],
+          "numel": 24
+        },
+        "blocks.1.v.weight": {
+          "shape": [
+            3,
+            6
+          ],
+          "numel": 18
+        },
+        "blocks.1.o.weight": {
+          "shape": [
+            6,
+            6
+          ],
+          "numel": 36
+        },
+        "blocks.1.up.weight": {
+          "shape": [
+            12,
+            6
+          ],
+          "numel": 72
+        },
+        "blocks.1.down.weight": {
+          "shape": [
+            6,
+            12
+          ],
+          "numel": 72
+        },
+        "blocks.1.norm1.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "blocks.1.norm2.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "norm.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        }
+      },
+      "logits_shape": [
+        2,
+        3,
+        11
+      ],
+      "finite_logits": true,
+      "embedding_head_same_object": true,
+      "compute": {
+        "processed_tokens_per_step": 16,
+        "processed_tokens_total": 1600,
+        "forward_projection_matmul_flops": 19392,
+        "forward_dense_attention_core_flops": 7168,
+        "forward_causal_visible_core_flops_not_kernel_measurement": 4032,
+        "forward_main_matmul_flops": 26560,
+        "training_main_matmul_approx_flops": 7968000,
+        "six_unique_N_D_rough_flops": 6566400,
+        "six_matrix_uses_D_flops": 5817600,
+        "excluded": [
+          "embedding gather",
+          "norm/activation/softmax and loss",
+          "optimizer",
+          "activation recomputation",
+          "padding efficiency",
+          "data transfer and kernel scheduling"
+        ],
+        "backward_assumption": "approximately twice main-matmul forward cost; all dense projections trainable"
+      },
+      "storage": {
+        "unique_parameters": 684,
+        "weight_bytes": 1368,
+        "kv_bytes": 448,
+        "kv_gib": 4.172325134277344e-07,
+        "fp32_adam_four_arrays_bytes": 10944,
+        "four_arrays": "FP32 parameters + gradients + first moments + second moments; no peak-memory claim",
+        "kv_condition": "all layers keep full length, compact KV heads, equal K/V dtype; no replicas/allocator overhead"
+      }
+    },
+    {
+      "config": {
+        "vocab": 11,
+        "context": 8,
+        "width": 6,
+        "layers": 2,
+        "query_heads": 2,
+        "kv_heads": 1,
+        "key_dim": 4,
+        "value_dim": 3,
+        "ffn_hidden": 12,
+        "gated": false,
+        "tied": false
+      },
+      "budget": {
+        "attention_per_block": {
+          "q": 48,
+          "k": 24,
+          "v": 18,
+          "o": 36
+        },
+        "ffn_per_block": {
+          "up": 72,
+          "down": 72,
+          "gate": 0
+        },
+        "norms_per_block": 12,
+        "parts": {
+          "embedding": 66,
+          "positions": 48,
+          "blocks": 564,
+          "final_norm": 6,
+          "extra_head": 66
+        },
+        "unique_total": 750,
+        "matrix_weights_used_per_token": 606
+      },
+      "actual_unique_count": 750,
+      "parameter_listing": {
+        "embedding.weight": {
+          "shape": [
+            11,
+            6
+          ],
+          "numel": 66
+        },
+        "positions.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.0.q.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.0.k.weight": {
+          "shape": [
+            4,
+            6
+          ],
+          "numel": 24
+        },
+        "blocks.0.v.weight": {
+          "shape": [
+            3,
+            6
+          ],
+          "numel": 18
+        },
+        "blocks.0.o.weight": {
+          "shape": [
+            6,
+            6
+          ],
+          "numel": 36
+        },
+        "blocks.0.up.weight": {
+          "shape": [
+            12,
+            6
+          ],
+          "numel": 72
+        },
+        "blocks.0.down.weight": {
+          "shape": [
+            6,
+            12
+          ],
+          "numel": 72
+        },
+        "blocks.0.norm1.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "blocks.0.norm2.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "blocks.1.q.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.1.k.weight": {
+          "shape": [
+            4,
+            6
+          ],
+          "numel": 24
+        },
+        "blocks.1.v.weight": {
+          "shape": [
+            3,
+            6
+          ],
+          "numel": 18
+        },
+        "blocks.1.o.weight": {
+          "shape": [
+            6,
+            6
+          ],
+          "numel": 36
+        },
+        "blocks.1.up.weight": {
+          "shape": [
+            12,
+            6
+          ],
+          "numel": 72
+        },
+        "blocks.1.down.weight": {
+          "shape": [
+            6,
+            12
+          ],
+          "numel": 72
+        },
+        "blocks.1.norm1.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "blocks.1.norm2.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "norm.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "head.weight": {
+          "shape": [
+            11,
+            6
+          ],
+          "numel": 66
+        }
+      },
+      "logits_shape": [
+        2,
+        3,
+        11
+      ],
+      "finite_logits": true,
+      "embedding_head_same_object": false,
+      "compute": {
+        "processed_tokens_per_step": 16,
+        "processed_tokens_total": 1600,
+        "forward_projection_matmul_flops": 19392,
+        "forward_dense_attention_core_flops": 7168,
+        "forward_causal_visible_core_flops_not_kernel_measurement": 4032,
+        "forward_main_matmul_flops": 26560,
+        "training_main_matmul_approx_flops": 7968000,
+        "six_unique_N_D_rough_flops": 7200000,
+        "six_matrix_uses_D_flops": 5817600,
+        "excluded": [
+          "embedding gather",
+          "norm/activation/softmax and loss",
+          "optimizer",
+          "activation recomputation",
+          "padding efficiency",
+          "data transfer and kernel scheduling"
+        ],
+        "backward_assumption": "approximately twice main-matmul forward cost; all dense projections trainable"
+      },
+      "storage": {
+        "unique_parameters": 750,
+        "weight_bytes": 1500,
+        "kv_bytes": 448,
+        "kv_gib": 4.172325134277344e-07,
+        "fp32_adam_four_arrays_bytes": 12000,
+        "four_arrays": "FP32 parameters + gradients + first moments + second moments; no peak-memory claim",
+        "kv_condition": "all layers keep full length, compact KV heads, equal K/V dtype; no replicas/allocator overhead"
+      }
+    },
+    {
+      "config": {
+        "vocab": 11,
+        "context": 8,
+        "width": 6,
+        "layers": 2,
+        "query_heads": 2,
+        "kv_heads": 1,
+        "key_dim": 4,
+        "value_dim": 3,
+        "ffn_hidden": 12,
+        "gated": true,
+        "tied": true
+      },
+      "budget": {
+        "attention_per_block": {
+          "q": 48,
+          "k": 24,
+          "v": 18,
+          "o": 36
+        },
+        "ffn_per_block": {
+          "up": 72,
+          "down": 72,
+          "gate": 72
+        },
+        "norms_per_block": 12,
+        "parts": {
+          "embedding": 66,
+          "positions": 48,
+          "blocks": 708,
+          "final_norm": 6,
+          "extra_head": 0
+        },
+        "unique_total": 828,
+        "matrix_weights_used_per_token": 750
+      },
+      "actual_unique_count": 828,
+      "parameter_listing": {
+        "embedding.weight": {
+          "shape": [
+            11,
+            6
+          ],
+          "numel": 66
+        },
+        "positions.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.0.q.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.0.k.weight": {
+          "shape": [
+            4,
+            6
+          ],
+          "numel": 24
+        },
+        "blocks.0.v.weight": {
+          "shape": [
+            3,
+            6
+          ],
+          "numel": 18
+        },
+        "blocks.0.o.weight": {
+          "shape": [
+            6,
+            6
+          ],
+          "numel": 36
+        },
+        "blocks.0.up.weight": {
+          "shape": [
+            12,
+            6
+          ],
+          "numel": 72
+        },
+        "blocks.0.down.weight": {
+          "shape": [
+            6,
+            12
+          ],
+          "numel": 72
+        },
+        "blocks.0.gate.weight": {
+          "shape": [
+            12,
+            6
+          ],
+          "numel": 72
+        },
+        "blocks.0.norm1.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "blocks.0.norm2.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "blocks.1.q.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.1.k.weight": {
+          "shape": [
+            4,
+            6
+          ],
+          "numel": 24
+        },
+        "blocks.1.v.weight": {
+          "shape": [
+            3,
+            6
+          ],
+          "numel": 18
+        },
+        "blocks.1.o.weight": {
+          "shape": [
+            6,
+            6
+          ],
+          "numel": 36
+        },
+        "blocks.1.up.weight": {
+          "shape": [
+            12,
+            6
+          ],
+          "numel": 72
+        },
+        "blocks.1.down.weight": {
+          "shape": [
+            6,
+            12
+          ],
+          "numel": 72
+        },
+        "blocks.1.gate.weight": {
+          "shape": [
+            12,
+            6
+          ],
+          "numel": 72
+        },
+        "blocks.1.norm1.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "blocks.1.norm2.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "norm.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        }
+      },
+      "logits_shape": [
+        2,
+        3,
+        11
+      ],
+      "finite_logits": true,
+      "embedding_head_same_object": true,
+      "compute": {
+        "processed_tokens_per_step": 16,
+        "processed_tokens_total": 1600,
+        "forward_projection_matmul_flops": 24000,
+        "forward_dense_attention_core_flops": 7168,
+        "forward_causal_visible_core_flops_not_kernel_measurement": 4032,
+        "forward_main_matmul_flops": 31168,
+        "training_main_matmul_approx_flops": 9350400,
+        "six_unique_N_D_rough_flops": 7948800,
+        "six_matrix_uses_D_flops": 7200000,
+        "excluded": [
+          "embedding gather",
+          "norm/activation/softmax and loss",
+          "optimizer",
+          "activation recomputation",
+          "padding efficiency",
+          "data transfer and kernel scheduling"
+        ],
+        "backward_assumption": "approximately twice main-matmul forward cost; all dense projections trainable"
+      },
+      "storage": {
+        "unique_parameters": 828,
+        "weight_bytes": 1656,
+        "kv_bytes": 448,
+        "kv_gib": 4.172325134277344e-07,
+        "fp32_adam_four_arrays_bytes": 13248,
+        "four_arrays": "FP32 parameters + gradients + first moments + second moments; no peak-memory claim",
+        "kv_condition": "all layers keep full length, compact KV heads, equal K/V dtype; no replicas/allocator overhead"
+      }
+    },
+    {
+      "config": {
+        "vocab": 11,
+        "context": 8,
+        "width": 6,
+        "layers": 2,
+        "query_heads": 2,
+        "kv_heads": 2,
+        "key_dim": 4,
+        "value_dim": 3,
+        "ffn_hidden": 12,
+        "gated": false,
+        "tied": true
+      },
+      "budget": {
+        "attention_per_block": {
+          "q": 48,
+          "k": 48,
+          "v": 36,
+          "o": 36
+        },
+        "ffn_per_block": {
+          "up": 72,
+          "down": 72,
+          "gate": 0
+        },
+        "norms_per_block": 12,
+        "parts": {
+          "embedding": 66,
+          "positions": 48,
+          "blocks": 648,
+          "final_norm": 6,
+          "extra_head": 0
+        },
+        "unique_total": 768,
+        "matrix_weights_used_per_token": 690
+      },
+      "actual_unique_count": 768,
+      "parameter_listing": {
+        "embedding.weight": {
+          "shape": [
+            11,
+            6
+          ],
+          "numel": 66
+        },
+        "positions.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.0.q.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.0.k.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.0.v.weight": {
+          "shape": [
+            6,
+            6
+          ],
+          "numel": 36
+        },
+        "blocks.0.o.weight": {
+          "shape": [
+            6,
+            6
+          ],
+          "numel": 36
+        },
+        "blocks.0.up.weight": {
+          "shape": [
+            12,
+            6
+          ],
+          "numel": 72
+        },
+        "blocks.0.down.weight": {
+          "shape": [
+            6,
+            12
+          ],
+          "numel": 72
+        },
+        "blocks.0.norm1.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "blocks.0.norm2.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "blocks.1.q.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.1.k.weight": {
+          "shape": [
+            8,
+            6
+          ],
+          "numel": 48
+        },
+        "blocks.1.v.weight": {
+          "shape": [
+            6,
+            6
+          ],
+          "numel": 36
+        },
+        "blocks.1.o.weight": {
+          "shape": [
+            6,
+            6
+          ],
+          "numel": 36
+        },
+        "blocks.1.up.weight": {
+          "shape": [
+            12,
+            6
+          ],
+          "numel": 72
+        },
+        "blocks.1.down.weight": {
+          "shape": [
+            6,
+            12
+          ],
+          "numel": 72
+        },
+        "blocks.1.norm1.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "blocks.1.norm2.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        },
+        "norm.scale": {
+          "shape": [
+            6
+          ],
+          "numel": 6
+        }
+      },
+      "logits_shape": [
+        2,
+        3,
+        11
+      ],
+      "finite_logits": true,
+      "embedding_head_same_object": true,
+      "compute": {
+        "processed_tokens_per_step": 16,
+        "processed_tokens_total": 1600,
+        "forward_projection_matmul_flops": 22080,
+        "forward_dense_attention_core_flops": 7168,
+        "forward_causal_visible_core_flops_not_kernel_measurement": 4032,
+        "forward_main_matmul_flops": 29248,
+        "training_main_matmul_approx_flops": 8774400,
+        "six_unique_N_D_rough_flops": 7372800,
+        "six_matrix_uses_D_flops": 6624000,
+        "excluded": [
+          "embedding gather",
+          "norm/activation/softmax and loss",
+          "optimizer",
+          "activation recomputation",
+          "padding efficiency",
+          "data transfer and kernel scheduling"
+        ],
+        "backward_assumption": "approximately twice main-matmul forward cost; all dense projections trainable"
+      },
+      "storage": {
+        "unique_parameters": 768,
+        "weight_bytes": 1536,
+        "kv_bytes": 896,
+        "kv_gib": 8.344650268554688e-07,
+        "fp32_adam_four_arrays_bytes": 12288,
+        "four_arrays": "FP32 parameters + gradients + first moments + second moments; no peak-memory claim",
+        "kv_condition": "all layers keep full length, compact KV heads, equal K/V dtype; no replicas/allocator overhead"
+      }
+    }
+  ],
+  "lab28_readonly": {
+    "path": "labs/28-transformer-block/decoder.py",
+    "sha256": "446c6f866c3ca20fd4d690a1d5c24c73248e7bb90e9beac49ddb19dc589510b1",
+    "counts": [
+      {
+        "tied": false,
+        "actual": 1936,
+        "independent_formula": 1936
+      },
+      {
+        "tied": true,
+        "actual": 1880,
+        "independent_formula": 1880
+      }
+    ]
+  },
+  "surface": {
+    "assumption": "predeclared teaching function; not a fitted training curve",
+    "coefficients": {
+      "E": 1.0,
+      "A": 4.0,
+      "B": 8.0,
+      "alpha": 0.5,
+      "beta": 0.5,
+      "N_unit": 1000000,
+      "D_unit": 1000000,
+      "k": 6.0
+    },
+    "optimum": {
+      "N": 50000000.000000015,
+      "D": 199999999.99999994,
+      "x": 50.000000000000014,
+      "y": 199.99999999999994,
+      "loss": 2.131370849898476,
+      "compute": 6.000000000000001e+16,
+      "N_compute_exponent": 0.5,
+      "D_compute_exponent": 0.5
+    },
+    "grid_minimum": {
+      "N": 50118723.36272722,
+      "D": 199526231.496888,
+      "loss": 2.131371645356412,
+      "six_N_D": 6e+16
+    },
+    "grid": [
+      {
+        "N": 1000000.0,
+        "D": 10000000000.0,
+        "loss": 5.08,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1011579.4542598986,
+        "D": 9885530946.569387,
+        "loss": 5.057502140851965,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1023292.9922807541,
+        "D": 9772372209.558107,
+        "loss": 5.035138734968547,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1035142.1666793439,
+        "D": 9660508789.898134,
+        "loss": 5.012909041294577,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1047128.5480508996,
+        "D": 9549925860.214357,
+        "loss": 4.990812323205703,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 1059253.725177289,
+        "D": 9440608762.859232,
+        "loss": 4.968847848483979,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 1071519.3052376064,
+        "D": 9332543007.96991,
+        "loss": 4.947014889293602,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1083926.9140212035,
+        "D": 9225714271.54763,
+        "loss": 4.92531272215679,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 1096478.196143185,
+        "D": 9120108393.559097,
+        "loss": 4.903740627929816,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1109174.815262401,
+        "D": 9015711376.059568,
+        "loss": 4.882297891779171,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 1122018.4543019633,
+        "D": 8912509381.337458,
+        "loss": 4.860983803157876,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 1135010.8156723152,
+        "D": 8810488730.08014,
+        "loss": 4.839797655781946,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 1148153.6214968828,
+        "D": 8709635899.560806,
+        "loss": 4.818738747606973,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1161448.6138403427,
+        "D": 8609937521.846006,
+        "loss": 4.79780638080487,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1174897.5549395296,
+        "D": 8511380382.023765,
+        "loss": 4.776999861740749,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1188502.2274370184,
+        "D": 8413951416.451951,
+        "loss": 4.756318500949928,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1202264.434617413,
+        "D": 8317637711.0267105,
+        "loss": 4.735761613115093,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1216186.0006463681,
+        "D": 8222426499.470711,
+        "loss": 4.7153285170435835,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1230268.7708123813,
+        "D": 8128305161.640993,
+        "loss": 4.69501853564482,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1244514.611771385,
+        "D": 8035261221.8561735,
+        "loss": 4.674830995907867,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1258925.4117941672,
+        "D": 7943282347.242814,
+        "loss": 4.654765228879139,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1273503.0810166616,
+        "D": 7852356346.1007185,
+        "loss": 4.63482056964022,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1288249.551693134,
+        "D": 7762471166.286917,
+        "loss": 4.6149963572858415,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1303166.7784522993,
+        "D": 7673614893.618191,
+        "loss": 4.595291934901977,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1318256.7385564072,
+        "D": 7585775750.291838,
+        "loss": 4.575706649544073,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1333521.432163324,
+        "D": 7498942093.324559,
+        "loss": 4.556239852215418,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1348962.8825916536,
+        "D": 7413102413.009175,
+        "loss": 4.53689089784563,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1364583.1365889246,
+        "D": 7328245331.389041,
+        "loss": 4.517659145269285,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1380384.2646028849,
+        "D": 7244359600.7499,
+        "loss": 4.498543957204668,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1396368.3610559376,
+        "D": 7161434102.129021,
+        "loss": 4.47954470023266,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1412537.5446227544,
+        "D": 7079457843.841379,
+        "loss": 4.460660744775741,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1428893.958511103,
+        "D": 6998419960.022735,
+        "loss": 4.441891465077139,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1445439.7707459275,
+        "D": 6918309709.189365,
+        "loss": 4.423236239180078,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1462177.1744567181,
+        "D": 6839116472.814294,
+        "loss": 4.4046944489071835,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1479108.3881682074,
+        "D": 6760829753.919818,
+        "loss": 4.386265479839994,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1496235.6560944335,
+        "D": 6683439175.686146,
+        "loss": 4.367948721298594,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1513561.2484362079,
+        "D": 6606934480.075961,
+        "loss": 4.349743566321388,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1531087.4616820302,
+        "D": 6531305526.474723,
+        "loss": 4.331649411644977,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1548816.6189124815,
+        "D": 6456542290.346555,
+        "loss": 4.31366565768418,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1566751.070108149,
+        "D": 6382634861.905488,
+        "loss": 4.295791708512155,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1584893.1924611134,
+        "D": 6309573444.801932,
+        "loss": 4.278026971840659,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1603245.3906900415,
+        "D": 6237348354.824193,
+        "loss": 4.2603708590004175,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1621810.09735893,
+        "D": 6165950018.614821,
+        "loss": 4.24282278492162,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 1640589.7731995394,
+        "D": 6095368972.401691,
+        "loss": 4.22538216811453,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1659586.9074375606,
+        "D": 6025595860.743578,
+        "loss": 4.2080484306502175,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1678804.0181225603,
+        "D": 5956621435.290105,
+        "loss": 4.190820998141411,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1698243.6524617441,
+        "D": 5888436553.55589,
+        "loss": 4.17369929972346,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1717908.387157588,
+        "D": 5821032177.7087145,
+        "loss": 4.156682768035418,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1737800.8287493757,
+        "D": 5754399373.371569,
+        "loss": 4.1397708392012476,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1757923.6139586926,
+        "D": 5688529308.438414,
+        "loss": 4.122962952811128,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1778279.4100389227,
+        "D": 5623413251.903491,
+        "loss": 4.106258551902889,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 1798870.9151287877,
+        "D": 5559042572.704037,
+        "loss": 4.089657082943556,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 1819700.8586099835,
+        "D": 5495408738.576245,
+        "loss": 4.073157995811003,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 1840772.001468956,
+        "D": 5432503314.924332,
+        "loss": 4.056760743775727,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1862087.1366628674,
+        "D": 5370317963.702527,
+        "loss": 4.04046478348273,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1883649.0894898004,
+        "D": 5308844442.309884,
+        "loss": 4.024269574933516,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1905460.7179632473,
+        "D": 5248074602.4977255,
+        "loss": 4.00817458146819,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1927524.913190936,
+        "D": 5188000389.289611,
+        "loss": 3.992179269747687,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1949844.5997580453,
+        "D": 5128613839.913649,
+        "loss": 3.9762831097360833,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 1972422.7361148535,
+        "D": 5069907082.747045,
+        "loss": 3.960485574683046,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 1995262.3149688798,
+        "D": 5011872336.272723,
+        "loss": 3.944786141106372,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 2018366.3636815608,
+        "D": 4954501908.047902,
+        "loss": 3.929184288774642,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2041737.944669529,
+        "D": 4897788193.684463,
+        "loss": 3.913679500689982,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2065380.1558105291,
+        "D": 4841723675.840994,
+        "loss": 3.8982712630709324,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2089296.1308540397,
+        "D": 4786300923.226383,
+        "loss": 3.88295906533542,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 2113489.039836647,
+        "D": 4731512589.614804,
+        "loss": 3.867742400083843,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2137962.089502232,
+        "D": 4677351412.871982,
+        "loss": 3.8526207630822547,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2162718.52372702,
+        "D": 4623810213.992604,
+        "loss": 3.8375936532456545,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2187761.6239495524,
+        "D": 4570881896.14875,
+        "loss": 3.822660572621384,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2213094.7096056375,
+        "D": 4518559443.749225,
+        "loss": 3.8078210263726278,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2238721.1385683394,
+        "D": 4466835921.509632,
+        "loss": 3.7930745227620135,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2264644.3075930597,
+        "D": 4415704473.533125,
+        "loss": 3.7784205731353193,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2290867.652767773,
+        "D": 4365158322.40166,
+        "loss": 3.763858691905281,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2317394.649968479,
+        "D": 4315190768.277652,
+        "loss": 3.749388396535499,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2344228.815319922,
+        "D": 4265795188.0159273,
+        "loss": 3.7350092075244516,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2371373.705661655,
+        "D": 4216965034.285823,
+        "loss": 3.7207206483896047,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2398832.9190194905,
+        "D": 4168693834.703354,
+        "loss": 3.7065222456516205,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2426610.095082415,
+        "D": 4120975190.9733033,
+        "loss": 3.6924135288186717,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2454708.9156850306,
+        "D": 4073802778.0411267,
+        "loss": 3.6783940303708462,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2483133.10529557,
+        "D": 4027170343.2545915,
+        "loss": 3.6644632857446617,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2511886.43150958,
+        "D": 3981071705.534973,
+        "loss": 3.650620833317662,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2540972.7055493053,
+        "D": 3935500754.557774,
+        "loss": 3.6368662143931294,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2570395.7827688637,
+        "D": 3890451449.9428062,
+        "loss": 3.62319897318488,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2600159.5631652717,
+        "D": 3845917820.453536,
+        "loss": 3.609618656802161,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2630267.9918953823,
+        "D": 3801893963.205611,
+        "loss": 3.5961248152346426,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2660725.0597988097,
+        "D": 3758374042.8844414,
+        "loss": 3.5827170013375103,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2691534.8039269154,
+        "D": 3715352290.9717255,
+        "loss": 3.56939477081664,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2722701.308077912,
+        "D": 3672823004.9808474,
+        "loss": 3.556157682213884,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2754228.7033381662,
+        "D": 3630780547.701014,
+        "loss": 3.543005296892436,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2786121.16862977,
+        "D": 3589219346.4500523,
+        "loss": 3.5299371790223004,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2818382.9312644536,
+        "D": 3548133892.3357544,
+        "loss": 3.5169528955658467,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2851018.2675039093,
+        "D": 3507518739.52568,
+        "loss": 3.5040520162634627,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2884031.5031266054,
+        "D": 3467368504.525317,
+        "loss": 3.4912341136192957,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2917427.014001167,
+        "D": 3427677865.4645033,
+        "loss": 3.4784987628870856,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2951209.226666386,
+        "D": 3388441561.392025,
+        "loss": 3.4658455420560927,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 2985382.6189179597,
+        "D": 3349654391.5782766,
+        "loss": 3.4532740318371116,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3019951.720402017,
+        "D": 3311311214.8259106,
+        "loss": 3.4407838156485773,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3054921.1132155126,
+        "D": 3273406948.788383,
+        "loss": 3.428374479602763,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3090295.4325135904,
+        "D": 3235936569.296283,
+        "loss": 3.4160456124920615,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3126079.3671239545,
+        "D": 3198895109.691398,
+        "loss": 3.4037968057753614,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 3162277.660168379,
+        "D": 3162277660.16838,
+        "loss": 3.3916276535645102,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3198895.109691398,
+        "D": 3126079367.123955,
+        "loss": 3.379537752610862,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3235936.5692962827,
+        "D": 3090295432.5135903,
+        "loss": 3.3675267022919173,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3273406.9487883816,
+        "D": 3054921113.2155137,
+        "loss": 3.3555941045980453,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3311311.2148259105,
+        "D": 3019951720.402016,
+        "loss": 3.3437395641192973,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3349654.391578276,
+        "D": 2985382618.9179597,
+        "loss": 3.3319626880323012,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3388441.5613920256,
+        "D": 2951209226.6663857,
+        "loss": 3.320263086087249,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3427677.865464504,
+        "D": 2917427014.001167,
+        "loss": 3.308640370594961,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3467368.5045253164,
+        "D": 2884031503.126606,
+        "loss": 3.2970941564140404,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3507518.7395256795,
+        "D": 2851018267.5039096,
+        "loss": 3.2856240609381104,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3548133.8923357544,
+        "D": 2818382931.264454,
+        "loss": 3.2742297040831376,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3589219.346450052,
+        "D": 2786121168.6297708,
+        "loss": 3.2629107082748345,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 3630780.5477010137,
+        "D": 2754228703.338166,
+        "loss": 3.25166669843615,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3672823.004980847,
+        "D": 2722701308.0779123,
+        "loss": 3.2404973019748398,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3715352.2909717252,
+        "D": 2691534803.926916,
+        "loss": 3.2294021487711193,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3758374.042884442,
+        "D": 2660725059.7988095,
+        "loss": 3.218380871165399,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3801893.963205612,
+        "D": 2630267991.895382,
+        "loss": 3.207433103946103,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3845917.8204535353,
+        "D": 2600159563.165272,
+        "loss": 3.1965584843375643,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3890451.449942806,
+        "D": 2570395782.7688637,
+        "loss": 3.185756651988006,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3935500.7545577744,
+        "D": 2540972705.549305,
+        "loss": 3.175027248957598,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 3981071.7055349727,
+        "D": 2511886431.5095797,
+        "loss": 3.1643699197065995,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 4027170.343254591,
+        "D": 2483133105.2955704,
+        "loss": 3.1537843110835735,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 4073802.778041127,
+        "D": 2454708915.6850305,
+        "loss": 3.143270072313686,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 4120975.190973302,
+        "D": 2426610095.0824156,
+        "loss": 3.132826854987084,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4168693.8347033537,
+        "D": 2398832919.0194907,
+        "loss": 3.1224543130473474,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4216965.034285822,
+        "D": 2371373705.6616554,
+        "loss": 3.1121521027800245,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4265795.188015927,
+        "D": 2344228815.319922,
+        "loss": 3.1019198828012398,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4315190.768277652,
+        "D": 2317394649.968479,
+        "loss": 3.0917573140463843,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4365158.3224016605,
+        "D": 2290867652.7677727,
+        "loss": 3.0816640597588765,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4415704.473533125,
+        "D": 2264644307.5930595,
+        "loss": 3.0716397854790074,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 4466835.921509631,
+        "D": 2238721138.56834,
+        "loss": 3.0616841590328536,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4518559.443749224,
+        "D": 2213094709.6056376,
+        "loss": 3.051796850521273,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4570881.89614875,
+        "D": 2187761623.9495525,
+        "loss": 3.0419775323089713,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 4623810.213992603,
+        "D": 2162718523.7270203,
+        "loss": 3.0322258790136454,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4677351.412871981,
+        "D": 2137962089.5022326,
+        "loss": 3.0225415674952028,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4731512.589614805,
+        "D": 2113489039.8366468,
+        "loss": 3.0129242768450504,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4786300.9232263835,
+        "D": 2089296130.8540394,
+        "loss": 3.0033736883754645,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4841723.675840993,
+        "D": 2065380155.8105292,
+        "loss": 2.9938894856090266,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4897788.193684462,
+        "D": 2041737944.6695292,
+        "loss": 2.9844713542681407,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 4954501.9080479015,
+        "D": 2018366363.6815612,
+        "loss": 2.975118982264614,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5011872.336272723,
+        "D": 1995262314.9688797,
+        "loss": 2.9658320596893195,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5069907.082747044,
+        "D": 1972422736.1148536,
+        "loss": 2.956610278801925,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5128613.839913648,
+        "D": 1949844599.7580457,
+        "loss": 2.947453334020695,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5188000.389289612,
+        "D": 1927524913.1909356,
+        "loss": 2.938360921912364,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5248074.602497725,
+        "D": 1905460717.9632475,
+        "loss": 2.9293327411820864,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5308844.442309883,
+        "D": 1883649089.4898005,
+        "loss": 2.920368492663443,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5370317.963702529,
+        "D": 1862087136.662867,
+        "loss": 2.9114678793085393,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5432503.314924331,
+        "D": 1840772001.468956,
+        "loss": 2.9026306061781524,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5495408.7385762455,
+        "D": 1819700858.6099834,
+        "loss": 2.893856380431964,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5559042.572704034,
+        "D": 1798870915.1287885,
+        "loss": 2.8851449113188536,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5623413.25190349,
+        "D": 1778279410.0389228,
+        "loss": 2.8764959101672614,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 5688529.308438415,
+        "D": 1757923613.9586923,
+        "loss": 2.8679090903756297,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5754399.373371569,
+        "D": 1737800828.7493756,
+        "loss": 2.859384167402901,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5821032.177708714,
+        "D": 1717908387.1575882,
+        "loss": 2.8509208587590873,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5888436.553555888,
+        "D": 1698243652.4617448,
+        "loss": 2.8425188839959143,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 5956621.435290106,
+        "D": 1678804018.12256,
+        "loss": 2.8341779646975245,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 6025595.860743578,
+        "D": 1659586907.4375608,
+        "loss": 2.825897824471253,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 6095368.972401691,
+        "D": 1640589773.1995394,
+        "loss": 2.817678188938469,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 6165950.01861482,
+        "D": 1621810097.3589303,
+        "loss": 2.809518785725482,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 6237348.354824192,
+        "D": 1603245390.6900418,
+        "loss": 2.801419344454517,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 6309573.444801931,
+        "D": 1584893192.4611137,
+        "loss": 2.7933795967347557,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 6382634.861905486,
+        "D": 1566751070.108149,
+        "loss": 2.7853992761534414,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 6456542.290346555,
+        "D": 1548816618.9124813,
+        "loss": 2.7774781182670543,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 6531305.526474723,
+        "D": 1531087461.6820302,
+        "loss": 2.769615860592543,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 6606934.480075958,
+        "D": 1513561248.4362087,
+        "loss": 2.761812242598632,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 6683439.175686146,
+        "D": 1496235656.0944335,
+        "loss": 2.754067005697184,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 6760829.753919818,
+        "D": 1479108388.1682072,
+        "loss": 2.7463798932346357,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 6839116.472814292,
+        "D": 1462177174.4567184,
+        "loss": 2.7387506504834906,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 6918309.709189367,
+        "D": 1445439770.745927,
+        "loss": 2.7311790246338754,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 6998419.9600227345,
+        "D": 1428893958.511103,
+        "loss": 2.7236647647851684,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 7079457.843841379,
+        "D": 1412537544.6227543,
+        "loss": 2.7162076219376816,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 7161434.102129019,
+        "D": 1396368361.055938,
+        "loss": 2.7088073489844096,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 7244359.600749901,
+        "D": 1380384264.602885,
+        "loss": 2.7014637007028433,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 7328245.331389041,
+        "D": 1364583136.5889244,
+        "loss": 2.694176433746842,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 7413102.413009173,
+        "D": 1348962882.591654,
+        "loss": 2.686945306638572,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 7498942.093324559,
+        "D": 1333521432.1633239,
+        "loss": 2.6797700797604995,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 7585775.750291837,
+        "D": 1318256738.5564072,
+        "loss": 2.672650515347459,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 7673614.893618189,
+        "D": 1303166778.4522996,
+        "loss": 2.6655863774787654,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 7762471.166286917,
+        "D": 1288249551.6931338,
+        "loss": 2.6585774320704023,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 7852356.346100717,
+        "D": 1273503081.016662,
+        "loss": 2.6516234468672644,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 7943282.347242814,
+        "D": 1258925411.7941675,
+        "loss": 2.6447241914354582,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 8035261.221856175,
+        "D": 1244514611.7713847,
+        "loss": 2.637879437154669,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 8128305.161640993,
+        "D": 1230268770.8123815,
+        "loss": 2.6310889572105847,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 8222426.499470709,
+        "D": 1216186000.6463685,
+        "loss": 2.624352526587379,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 8317637.711026708,
+        "D": 1202264434.617413,
+        "loss": 2.617669922060255,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 8413951.416451951,
+        "D": 1188502227.4370184,
+        "loss": 2.61104092218805,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 8511380.382023765,
+        "D": 1174897554.9395297,
+        "loss": 2.6044653073058948,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 8609937.521846008,
+        "D": 1161448613.8403425,
+        "loss": 2.5979428595179375,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 8709635.899560805,
+        "D": 1148153621.496883,
+        "loss": 2.591473362690121,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 8810488.730080139,
+        "D": 1135010815.6723154,
+        "loss": 2.5850566024430224,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 8912509.381337455,
+        "D": 1122018454.3019636,
+        "loss": 2.578692366144747,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 9015711.376059571,
+        "D": 1109174815.2624006,
+        "loss": 2.572380442903887,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 9120108.393559098,
+        "D": 1096478196.143185,
+        "loss": 2.5661206235625253,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 9225714.271547629,
+        "D": 1083926914.021204,
+        "loss": 2.5599127006893143,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 9332543.007969907,
+        "D": 1071519305.2376069,
+        "loss": 2.553756468572594,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 9440608.762859235,
+        "D": 1059253725.1772888,
+        "loss": 2.5476517232135794,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 9549925.860214358,
+        "D": 1047128548.0508997,
+        "loss": 2.5415982623196003,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 9660508.789898133,
+        "D": 1035142166.6793439,
+        "loss": 2.5355958852973974,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 9772372.209558105,
+        "D": 1023292992.2807543,
+        "loss": 2.5296443932464756,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 9885530.946569387,
+        "D": 1011579454.2598987,
+        "loss": 2.523743588952512,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 9999999.999999998,
+        "D": 1000000000.0000002,
+        "loss": 2.517893276880822,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 10115794.542598987,
+        "D": 988553094.6569386,
+        "loss": 2.51209326316988,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 10232929.922807543,
+        "D": 977237220.9558107,
+        "loss": 2.5063433556248937,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 10351421.666793436,
+        "D": 966050878.9898136,
+        "loss": 2.500643363711438,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 10471285.480508996,
+        "D": 954992586.021436,
+        "loss": 2.4949930985491386,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 10592537.251772888,
+        "D": 944060876.2859235,
+        "loss": 2.4893923729054155,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 10715193.052376064,
+        "D": 933254300.796991,
+        "loss": 2.483841001189276,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 10839269.140212033,
+        "D": 922571427.1547633,
+        "loss": 2.478338799445167,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 10964781.961431848,
+        "D": 912010839.3559098,
+        "loss": 2.4728855853468796,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 11091748.15262401,
+        "D": 901571137.605957,
+        "loss": 2.467481178191504,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 11220184.54301963,
+        "D": 891250938.1337459,
+        "loss": 2.462125398893446,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 11350108.156723153,
+        "D": 881048873.008014,
+        "loss": 2.456818069978489,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 11481536.214968828,
+        "D": 870963589.9560806,
+        "loss": 2.451559015577916,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 11614486.138403423,
+        "D": 860993752.184601,
+        "loss": 2.4463480614226794,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 11748975.549395295,
+        "D": 851138038.2023765,
+        "loss": 2.441185034837627,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 11885022.274370184,
+        "D": 841395141.6451951,
+        "loss": 2.4360697647357807,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 12022644.346174126,
+        "D": 831763771.1026713,
+        "loss": 2.4310020816126676,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 12161860.006463684,
+        "D": 822242649.9470708,
+        "loss": 2.425981817540701,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 12302687.708123812,
+        "D": 812830516.1640995,
+        "loss": 2.421008806163618,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 12445146.117713846,
+        "D": 803526122.1856176,
+        "loss": 2.416082882690966,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 12589254.117941668,
+        "D": 794328234.7242818,
+        "loss": 2.4112038838926417,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 12735030.810166618,
+        "D": 785235634.6100718,
+        "loss": 2.406371648093484,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 12882495.51693134,
+        "D": 776247116.6286917,
+        "loss": 2.4015860151679123,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 13031667.784522988,
+        "D": 767361489.3618193,
+        "loss": 2.3968468265346266,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 13182567.38556407,
+        "D": 758577575.0291839,
+        "loss": 2.3921539251513475,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 13335214.32163324,
+        "D": 749894209.3324559,
+        "loss": 2.387507155509615,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 13489628.825916534,
+        "D": 741310241.3009176,
+        "loss": 2.382906363629633,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 13645831.36588925,
+        "D": 732824533.1389039,
+        "loss": 2.37835139705517,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 13803842.646028847,
+        "D": 724435960.0749902,
+        "loss": 2.3738421048485043,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 13963683.610559372,
+        "D": 716143410.2129022,
+        "loss": 2.3693783375854256,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 14125375.446227543,
+        "D": 707945784.3841379,
+        "loss": 2.3649599473502794,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 14288939.58511103,
+        "D": 699841996.0022734,
+        "loss": 2.3605867877310684,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 14454397.707459275,
+        "D": 691830970.9189365,
+        "loss": 2.3562587138146016,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 14621771.744567174,
+        "D": 683911647.2814296,
+        "loss": 2.351975582181689,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 14791083.881682074,
+        "D": 676082975.3919818,
+        "loss": 2.3477372509023917,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 14962356.560944332,
+        "D": 668343917.5686147,
+        "loss": 2.3435435795313184,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 15135612.484362079,
+        "D": 660693448.0075961,
+        "loss": 2.33939442910297,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 15310874.616820306,
+        "D": 653130552.6474721,
+        "loss": 2.335289662127138,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 15488166.18912481,
+        "D": 645654229.0346557,
+        "loss": 2.331229142584344,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 15667510.701081486,
+        "D": 638263486.1905489,
+        "loss": 2.3272127359213366,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 15848931.924611136,
+        "D": 630957344.4801931,
+        "loss": 2.32324030904663,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 16032453.906900415,
+        "D": 623734835.4824193,
+        "loss": 2.3193117303260946,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 16218100.973589297,
+        "D": 616595001.8614823,
+        "loss": 2.3154268695785953,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 16405897.731995393,
+        "D": 609536897.2401692,
+        "loss": 2.311585598071678,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 16595869.074375603,
+        "D": 602559586.0743579,
+        "loss": 2.3077877885173024,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 16788040.1812256,
+        "D": 595662143.5290104,
+        "loss": 2.3040333150676253,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 16982436.52461744,
+        "D": 588843655.355589,
+        "loss": 2.3003220533108304,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 17179083.871575885,
+        "D": 582103217.7708713,
+        "loss": 2.2966538802670047,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 17378008.28749375,
+        "D": 575439937.337157,
+        "loss": 2.2930286743840647,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 17579236.13958692,
+        "D": 568852930.8438417,
+        "loss": 2.2894463155337266,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 17782794.100389227,
+        "D": 562341325.1903491,
+        "loss": 2.285906685007528,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 17988709.15128788,
+        "D": 555904257.2704036,
+        "loss": 2.2824096655128923,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 18197008.586099833,
+        "D": 549540873.8576245,
+        "loss": 2.278955141169243,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 18407720.014689557,
+        "D": 543250331.4924332,
+        "loss": 2.2755429975041634,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 18620871.366628673,
+        "D": 537031796.3702528,
+        "loss": 2.2721731214496037,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 18836490.894898,
+        "D": 530884444.23098844,
+        "loss": 2.268845401338133,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 19054607.179632477,
+        "D": 524807460.2497724,
+        "loss": 2.265559726899242,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 19275249.131909363,
+        "D": 518800038.92896104,
+        "loss": 2.2623159892556846,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 19498445.997580446,
+        "D": 512861383.991365,
+        "loss": 2.2591140809198738,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 19724227.36114853,
+        "D": 506990708.2747046,
+        "loss": 2.2559538957903187,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 19952623.1496888,
+        "D": 501187233.6272722,
+        "loss": 2.2528353291481062,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 20183663.636815608,
+        "D": 495450190.80479026,
+        "loss": 2.2497582776534366,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 20417379.446695294,
+        "D": 489778819.36844623,
+        "loss": 2.2467226393421926,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 20653801.55810529,
+        "D": 484172367.5840994,
+        "loss": 2.2437283136225665,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 20892961.308540393,
+        "D": 478630092.3226384,
+        "loss": 2.240775201271721,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 21134890.398366462,
+        "D": 473151258.9614806,
+        "loss": 2.237863204432507,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 21379620.895022325,
+        "D": 467735141.2871981,
+        "loss": 2.2349922266102165,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 21627185.237270202,
+        "D": 462381021.39926034,
+        "loss": 2.2321621726693874,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 21877616.239495516,
+        "D": 457088189.61487526,
+        "loss": 2.2293729488306515,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 22130947.09605637,
+        "D": 451855944.3749226,
+        "loss": 2.2266244626676235,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 22387211.3856834,
+        "D": 446683592.15096307,
+        "loss": 2.223916623103843,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 22646443.075930595,
+        "D": 441570447.35331255,
+        "loss": 2.2212493404097526,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 22908676.527677726,
+        "D": 436515832.24016607,
+        "loss": 2.2186225261997263,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 23173946.49968478,
+        "D": 431519076.8277653,
+        "loss": 2.216036093429141,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 23442288.153199214,
+        "D": 426579518.80159277,
+        "loss": 2.2134899563914914,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 23713737.05661655,
+        "D": 421696503.4285823,
+        "loss": 2.210984030715549,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 23988329.19019491,
+        "D": 416869383.4703353,
+        "loss": 2.2085182333625686,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 24266100.950824156,
+        "D": 412097519.0973302,
+        "loss": 2.2060924826235353,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 24547089.156850293,
+        "D": 407380277.8041129,
+        "loss": 2.2037066981164566,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 24831331.052955706,
+        "D": 402717034.325459,
+        "loss": 2.2013608007836996,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 25118864.315095797,
+        "D": 398107170.5534973,
+        "loss": 2.1990547128893696,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 25409727.055493046,
+        "D": 393550075.4557775,
+        "loss": 2.1967883580167378,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 25703957.827688634,
+        "D": 389045144.99428064,
+        "loss": 2.194561661065705,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 26001595.631652713,
+        "D": 384591782.04535365,
+        "loss": 2.192374548250315,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 26302679.918953814,
+        "D": 380189396.32056123,
+        "loss": 2.19022694709631,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 26607250.597988088,
+        "D": 375837404.2884443,
+        "loss": 2.1881187864387277,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 26915348.039269157,
+        "D": 371535229.0971725,
+        "loss": 2.186049996419543,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 27227013.080779128,
+        "D": 367282300.49808466,
+        "loss": 2.1840205084853563,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 27542287.033381652,
+        "D": 363078054.77010155,
+        "loss": 2.182030255385117,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 27861211.686297704,
+        "D": 358921934.6450052,
+        "loss": 2.180079171167898,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 28183829.312644538,
+        "D": 354813389.23357546,
+        "loss": 2.178167191180711,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 28510182.67503909,
+        "D": 350751873.952568,
+        "loss": 2.176294252066361,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 28840315.031266067,
+        "D": 346736850.4525315,
+        "loss": 2.174460291761349,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 29174270.14001166,
+        "D": 342767786.5464505,
+        "loss": 2.1726652494938166,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 29512092.26666385,
+        "D": 338844156.13920265,
+        "loss": 2.170909065781529,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 29853826.189179584,
+        "D": 334965439.1578278,
+        "loss": 2.169191682429906,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 30199517.204020165,
+        "D": 331131121.4825911,
+        "loss": 2.167513042530093,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 30549211.13215513,
+        "D": 327340694.8788382,
+        "loss": 2.1658730904570764,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 30902954.32513589,
+        "D": 323593656.92962843,
+        "loss": 2.1642717718678384,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 31260793.671239547,
+        "D": 319889510.9691399,
+        "loss": 2.1627090336995565,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 31622776.601683788,
+        "D": 316227766.016838,
+        "loss": 2.1611848241678486,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 31988951.09691399,
+        "D": 312607936.7123954,
+        "loss": 2.1596990927650506,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 32359365.692962818,
+        "D": 309029543.25135916,
+        "loss": 2.15825179025855,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 32734069.487883806,
+        "D": 305492111.32155144,
+        "loss": 2.1568428686891488,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 33113112.148259114,
+        "D": 301995172.0402016,
+        "loss": 2.1554722813694758,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 33496543.915782753,
+        "D": 298538261.89179605,
+        "loss": 2.154139982882442,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 33884415.61392026,
+        "D": 295120922.66663855,
+        "loss": 2.1528459290797324,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 34276778.65464503,
+        "D": 291742701.4001167,
+        "loss": 2.151590077080345,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 34673685.04525314,
+        "D": 288403150.31266075,
+        "loss": 2.150372385269169,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 35075187.395256795,
+        "D": 285101826.75039095,
+        "loss": 2.1491928132956057,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 35481338.923357554,
+        "D": 281838293.1264453,
+        "loss": 2.1480513220722326,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 35892193.46450052,
+        "D": 278612116.8629771,
+        "loss": 2.146947873773506,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 36307805.47701014,
+        "D": 275422870.3338166,
+        "loss": 2.14588243183451,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 36728230.04980845,
+        "D": 272270130.80779135,
+        "loss": 2.1448549609497443,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 37153522.90971724,
+        "D": 269153480.3926917,
+        "loss": 2.143865427071951,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 37583740.42884442,
+        "D": 266072505.97988093,
+        "loss": 2.142913797410992,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 38018939.6320561,
+        "D": 263026799.1895383,
+        "loss": 2.1420000404327575,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 38459178.20453536,
+        "D": 260015956.3165272,
+        "loss": 2.141124125858125,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 38904514.499428056,
+        "D": 257039578.27688643,
+        "loss": 2.1402860246619517,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 39355007.54557772,
+        "D": 254097270.5549307,
+        "loss": 2.1394857090721175,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 39810717.05534972,
+        "D": 251188643.15095803,
+        "loss": 2.1387231525686,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 40271703.43254592,
+        "D": 248313310.52955696,
+        "loss": 2.137998329882599,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 40738027.78041126,
+        "D": 245470891.5685031,
+        "loss": 2.1373112169956987,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 41209751.909733005,
+        "D": 242661009.50824162,
+        "loss": 2.1366617911390695,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 41686938.347033545,
+        "D": 239883291.90194902,
+        "loss": 2.136050030792717,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 42169650.3428582,
+        "D": 237137370.56616563,
+        "loss": 2.135475915684766,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 42657951.88015927,
+        "D": 234422881.5319922,
+        "loss": 2.13493942679079,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 43151907.68277654,
+        "D": 231739464.99684775,
+        "loss": 2.134440546333181,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 43651583.22401657,
+        "D": 229086765.27677745,
+        "loss": 2.13397925778056,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 44157044.73533124,
+        "D": 226464430.75930604,
+        "loss": 2.133555545847229,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 44668359.215096325,
+        "D": 223872113.8568339,
+        "loss": 2.133169396492665,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 45185594.43749223,
+        "D": 221309470.9605638,
+        "loss": 2.132820796921054,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 45708818.96148751,
+        "D": 218776162.39495522,
+        "loss": 2.1325097355808684,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 46238102.13992603,
+        "D": 216271852.372702,
+        "loss": 2.1322362021644823,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 46773514.12871981,
+        "D": 213796208.95022327,
+        "loss": 2.1320001876078307,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 47315125.89614805,
+        "D": 211348903.9836647,
+        "loss": 2.1318016840901106,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 47863009.232263856,
+        "D": 208929613.08540386,
+        "loss": 2.13164068503352,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 48417236.758409925,
+        "D": 206538015.58105296,
+        "loss": 2.1315171851030406,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 48977881.93684461,
+        "D": 204173794.46695298,
+        "loss": 2.1314311802062598,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 49545019.08047899,
+        "D": 201836636.36815625,
+        "loss": 2.1313826674932383,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 50118723.36272722,
+        "D": 199526231.496888,
+        "loss": 2.131371645356412,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 50699070.827470444,
+        "D": 197242273.61148536,
+        "loss": 2.131398113430541,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 51286138.39913647,
+        "D": 194984459.97580463,
+        "loss": 2.1314620725926963,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 51880003.89289609,
+        "D": 192752491.31909367,
+        "loss": 2.131563524962291,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 52480746.02497726,
+        "D": 190546071.79632473,
+        "loss": 2.131702473901146,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 53088444.42309881,
+        "D": 188364908.94898012,
+        "loss": 2.131878924013607,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 53703179.63702527,
+        "D": 186208713.66628677,
+        "loss": 2.132092881146693,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 54325033.14924334,
+        "D": 184077200.14689553,
+        "loss": 2.1323443523902923,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 54954087.38576242,
+        "D": 181970085.86099845,
+        "loss": 2.1326333460773954,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 55590425.727040365,
+        "D": 179887091.51287875,
+        "loss": 2.1329598717843736,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 56234132.519034915,
+        "D": 177827941.00389227,
+        "loss": 2.133323940331294,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 56885293.0843841,
+        "D": 175792361.39586937,
+        "loss": 2.1337255637822805,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 57543993.7337157,
+        "D": 173780082.87493753,
+        "loss": 2.13416475544591,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 58210321.777087145,
+        "D": 171790838.7157588,
+        "loss": 2.1346415298756574,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 58884365.535558894,
+        "D": 169824365.24617442,
+        "loss": 2.135155902870375,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 59566214.35290104,
+        "D": 167880401.81225604,
+        "loss": 2.1357078914748175,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 60255958.60743576,
+        "D": 165958690.7437561,
+        "loss": 2.136297513980207,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 60953689.724016905,
+        "D": 164058977.31995395,
+        "loss": 2.1369247899248367,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 61659500.186148204,
+        "D": 162181009.735893,
+        "loss": 2.137589740094722,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 62373483.548241965,
+        "D": 160324539.06900406,
+        "loss": 2.138292386524286,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 63095734.44801931,
+        "D": 158489319.2461114,
+        "loss": 2.139032752497092,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 63826348.61905485,
+        "D": 156675107.01081496,
+        "loss": 2.1398108625466135,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 64565422.90346559,
+        "D": 154881661.89124805,
+        "loss": 2.140626742457048,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 65313055.2647472,
+        "D": 153108746.1682031,
+        "loss": 2.1414804192641705,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 66069344.80075962,
+        "D": 151356124.84362078,
+        "loss": 2.142371921256232,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 66834391.75686142,
+        "D": 149623565.60944343,
+        "loss": 2.1433012779748926,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 67608297.53919813,
+        "D": 147910838.81682083,
+        "loss": 2.144268520216204,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 68391164.72814295,
+        "D": 146217717.4456718,
+        "loss": 2.1452736800316288,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 69183097.0918936,
+        "D": 144543977.07459286,
+        "loss": 2.146316790729102,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 69984199.60022736,
+        "D": 142889395.85111028,
+        "loss": 2.1473978868741352,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 70794578.4384138,
+        "D": 141253754.46227542,
+        "loss": 2.148517004290963,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 71614341.02129014,
+        "D": 139636836.10559386,
+        "loss": 2.149674180063729,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 72443596.00749901,
+        "D": 138038426.46028847,
+        "loss": 2.1508694525377132,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 73282453.3138904,
+        "D": 136458313.65889248,
+        "loss": 2.1521028613206057,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 74131024.13009174,
+        "D": 134896288.25916538,
+        "loss": 2.1533744472838174,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 74989420.93324557,
+        "D": 133352143.21633242,
+        "loss": 2.1546842525638352,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 75857757.50291836,
+        "D": 131825673.85564074,
+        "loss": 2.1560323205636176,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 76736148.93618187,
+        "D": 130316677.84522997,
+        "loss": 2.157418695954032,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 77624711.66286914,
+        "D": 128824955.16931346,
+        "loss": 2.158843424675337,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 78523563.46100722,
+        "D": 127350308.10166611,
+        "loss": 2.1603065539387045,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 79432823.47242813,
+        "D": 125892541.17941676,
+        "loss": 2.161808132227782,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 80352612.2185617,
+        "D": 124451461.17713857,
+        "loss": 2.1633482093003007,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 81283051.61640996,
+        "D": 123026877.0812381,
+        "loss": 2.164926836189726,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 82224264.99470706,
+        "D": 121618600.06463687,
+        "loss": 2.1665440652069448,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 83176377.11026713,
+        "D": 120226443.46174124,
+        "loss": 2.168199949942002,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 84139514.16451952,
+        "D": 118850222.74370183,
+        "loss": 2.169894545265875,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 85113803.82023759,
+        "D": 117489755.49395302,
+        "loss": 2.171627907332292,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 86099375.21846008,
+        "D": 116144861.38403425,
+        "loss": 2.173400093579594,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 87096358.995608,
+        "D": 114815362.14968836,
+        "loss": 2.1752111627326354,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 88104887.30080141,
+        "D": 113501081.56723149,
+        "loss": 2.1770611748047335,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 89125093.81337456,
+        "D": 112201845.43019633,
+        "loss": 2.1789501910996543,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 90157113.7605956,
+        "D": 110917481.52624021,
+        "loss": 2.1808782742136446,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 91201083.93559097,
+        "D": 109647819.61431852,
+        "loss": 2.1828454880375086,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 92257142.7154763,
+        "D": 108392691.40212035,
+        "loss": 2.1848518977587204,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 93325430.07969908,
+        "D": 107151930.52376068,
+        "loss": 2.186897569863588,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 94406087.62859231,
+        "D": 105925372.51772891,
+        "loss": 2.188982572139456,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 95499258.60214357,
+        "D": 104712854.80508998,
+        "loss": 2.19110697367695,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 96605087.8989813,
+        "D": 103514216.66793443,
+        "loss": 2.1932708448722678,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 97723722.09558104,
+        "D": 102329299.22807544,
+        "loss": 2.1954742574295105,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 98855309.46569394,
+        "D": 101157945.4259898,
+        "loss": 2.1977172843630606,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 99999999.99999996,
+        "D": 100000000.00000004,
+        "loss": 2.2,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 101157945.4259898,
+        "D": 98855309.46569394,
+        "loss": 2.202322479982573,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 102329299.22807544,
+        "D": 97723722.09558104,
+        "loss": 2.2046848012706945,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 103514216.66793431,
+        "D": 96605087.89898139,
+        "loss": 2.207087042144497,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 104712854.80508998,
+        "D": 95499258.60214356,
+        "loss": 2.209529282206928,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 105925372.51772891,
+        "D": 94406087.62859233,
+        "loss": 2.2120116023863847,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 107151930.52376057,
+        "D": 93325430.07969916,
+        "loss": 2.2145340849394004,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 108392691.40212037,
+        "D": 92257142.7154763,
+        "loss": 2.217096813453364,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 109647819.6143185,
+        "D": 91201083.93559097,
+        "loss": 2.219699872849294,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 110917481.52624011,
+        "D": 90157113.76059568,
+        "loss": 2.2223433493846523,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 112201845.43019634,
+        "D": 89125093.81337455,
+        "loss": 2.2250273306562005,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 113501081.56723149,
+        "D": 88104887.30080141,
+        "loss": 2.2277519056029047,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 114815362.14968826,
+        "D": 87096358.99560808,
+        "loss": 2.2305171645088815,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 116144861.38403426,
+        "D": 86099375.21846008,
+        "loss": 2.23332319900639,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 117489755.49395293,
+        "D": 85113803.82023767,
+        "loss": 2.236170102078868,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 118850222.7437018,
+        "D": 84139514.16451955,
+        "loss": 2.2390579680640137,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 120226443.46174125,
+        "D": 83176377.11026713,
+        "loss": 2.2419868926569118,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 121618600.06463675,
+        "D": 82224264.99470715,
+        "loss": 2.2449569729132035,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 123026877.08123809,
+        "D": 81283051.61640997,
+        "loss": 2.2479683072523033,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 124451461.17713855,
+        "D": 80352612.2185617,
+        "loss": 2.251020995460662,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 125892541.17941666,
+        "D": 79432823.47242819,
+        "loss": 2.254115138695069,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 127350308.10166611,
+        "D": 78523563.46100721,
+        "loss": 2.257250839486009,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 128824955.16931343,
+        "D": 77624711.66286916,
+        "loss": 2.2604282017410577,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 130316677.84522986,
+        "D": 76736148.93618193,
+        "loss": 2.2636473307483236,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 131825673.85564072,
+        "D": 75857757.50291836,
+        "loss": 2.2669083331799387,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 133352143.21633242,
+        "D": 74989420.93324557,
+        "loss": 2.270211317095593,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 134896288.25916526,
+        "D": 74131024.13009182,
+        "loss": 2.2735563919461144,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 136458313.65889245,
+        "D": 73282453.31389041,
+        "loss": 2.276943668577098,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 138038426.4602885,
+        "D": 72443596.00749901,
+        "loss": 2.280373259232574,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 139636836.10559374,
+        "D": 71614341.02129021,
+        "loss": 2.2838452775587346,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 141253754.46227542,
+        "D": 70794578.4384138,
+        "loss": 2.2873598386076925,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 142889395.85111028,
+        "D": 69984199.60022736,
+        "loss": 2.290917058841299,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 144543977.07459274,
+        "D": 69183097.09189364,
+        "loss": 2.294517056134999,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 146217717.44567177,
+        "D": 68391164.72814296,
+        "loss": 2.298159949781739,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 147910838.81682083,
+        "D": 67608297.53919815,
+        "loss": 2.301845860495923,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 149623565.60944328,
+        "D": 66834391.75686149,
+        "loss": 2.305574910417405,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 151356124.84362075,
+        "D": 66069344.800759636,
+        "loss": 2.3093472231155445,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 153108746.1682031,
+        "D": 65313055.26474721,
+        "loss": 2.313162923593297,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 154881661.89124805,
+        "D": 64565422.90346559,
+        "loss": 2.3170221382913545,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 156675107.01081496,
+        "D": 63826348.61905485,
+        "loss": 2.3209249950923416,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 158489319.24611124,
+        "D": 63095734.44801937,
+        "loss": 2.324871623325046,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 160324539.06900406,
+        "D": 62373483.54824196,
+        "loss": 2.3288621537687093,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 162181009.73589304,
+        "D": 61659500.1861482,
+        "loss": 2.3328967186573584,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 164058977.3199538,
+        "D": 60953689.724016964,
+        "loss": 2.3369754516841854,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 165958690.7437561,
+        "D": 60255958.60743576,
+        "loss": 2.3410984880059837,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 167880401.81225607,
+        "D": 59566214.352901034,
+        "loss": 2.345265964247621,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 169824365.2461743,
+        "D": 58884365.53555895,
+        "loss": 2.3494780185065665,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 171790838.7157588,
+        "D": 58210321.777087145,
+        "loss": 2.353734790357475,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 173780082.87493753,
+        "D": 57543993.7337157,
+        "loss": 2.3580364208567994,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 175792361.39586926,
+        "D": 56885293.08438414,
+        "loss": 2.3623830525474756,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 177827941.00389224,
+        "D": 56234132.51903492,
+        "loss": 2.3667748294636413,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 179887091.51287875,
+        "D": 55590425.72704037,
+        "loss": 2.3712118971354093,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 181970085.8609983,
+        "D": 54954087.38576247,
+        "loss": 2.3756944025936897,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 184077200.14689553,
+        "D": 54325033.14924334,
+        "loss": 2.380222494375063,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 186208713.66628686,
+        "D": 53703179.63702524,
+        "loss": 2.3847963225267015,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 188364908.94897997,
+        "D": 53088444.423098855,
+        "loss": 2.3894160386113406,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 190546071.79632464,
+        "D": 52480746.02497728,
+        "loss": 2.394081795712304,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 192752491.31909367,
+        "D": 51880003.89289609,
+        "loss": 2.398793748438573,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 194984459.97580442,
+        "D": 51286138.39913652,
+        "loss": 2.4035520529299106,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 197242273.61148542,
+        "D": 50699070.82747043,
+        "loss": 2.4083568668620394,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 199526231.496888,
+        "D": 50118723.36272722,
+        "loss": 2.4132083494518586,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 201836636.36815596,
+        "D": 49545019.080479056,
+        "loss": 2.418106661462728,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 204173794.46695295,
+        "D": 48977881.93684461,
+        "loss": 2.4230519652097917,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 206538015.58105278,
+        "D": 48417236.75840997,
+        "loss": 2.4280444245653543,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 208929613.08540395,
+        "D": 47863009.23226383,
+        "loss": 2.4330842049643167,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 211348903.9836647,
+        "D": 47315125.89614805,
+        "loss": 2.4381714734096525,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 213796208.95022303,
+        "D": 46773514.12871985,
+        "loss": 2.4433063984779464,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 216271852.372702,
+        "D": 46238102.13992604,
+        "loss": 2.448489150324977,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 218776162.39495525,
+        "D": 45708818.96148751,
+        "loss": 2.4537199006913584,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 221309470.96056372,
+        "D": 45185594.437492244,
+        "loss": 2.458998822908228,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 223872113.85683393,
+        "D": 44668359.21509632,
+        "loss": 2.4643260919029926,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 226464430.75930592,
+        "D": 44157044.73533126,
+        "loss": 2.469701884205123,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 229086765.2767772,
+        "D": 43651583.22401662,
+        "loss": 2.4751263779520043,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 231739464.99684778,
+        "D": 43151907.68277653,
+        "loss": 2.4805997528948422,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 234422881.53199232,
+        "D": 42657951.880159244,
+        "loss": 2.4861221904046134,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 237137370.5661654,
+        "D": 42169650.342858255,
+        "loss": 2.4916938734780776,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 239883291.90194893,
+        "D": 41686938.34703356,
+        "loss": 2.497314986743847,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 242661009.50824162,
+        "D": 41209751.90973301,
+        "loss": 2.5029857164684963,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 245470891.56850287,
+        "D": 40738027.7804113,
+        "loss": 2.5087062505627387,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 248313310.52955708,
+        "D": 40271703.4325459,
+        "loss": 2.514476778587654,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 251188643.15095806,
+        "D": 39810717.055349715,
+        "loss": 2.520297491760968,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 254097270.5549303,
+        "D": 39355007.54557778,
+        "loss": 2.526168582963389,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 257039578.2768864,
+        "D": 38904514.499428056,
+        "loss": 2.5320902467450006,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 260015956.3165272,
+        "D": 38459178.20453536,
+        "loss": 2.5380626793317074,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 263026799.18953818,
+        "D": 38018939.632056125,
+        "loss": 2.5440860786317367,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 266072505.97988093,
+        "D": 37583740.42884442,
+        "loss": 2.550160644242199,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 269153480.39269155,
+        "D": 37153522.90971726,
+        "loss": 2.5562865774556993,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 272270130.8077912,
+        "D": 36728230.04980848,
+        "loss": 2.5624640812670085,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 275422870.3338166,
+        "D": 36307805.47701014,
+        "loss": 2.5686933603797915,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 278612116.86297697,
+        "D": 35892193.46450053,
+        "loss": 2.5749746212133875,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 281838293.1264453,
+        "D": 35481338.923357554,
+        "loss": 2.5813080719096524,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 285101826.7503908,
+        "D": 35075187.39525681,
+        "loss": 2.587693922339855,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 288403150.3126605,
+        "D": 34673685.04525317,
+        "loss": 2.594132384111631,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 291742701.40011656,
+        "D": 34276778.65464505,
+        "loss": 2.600623670575997,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 295120922.66663873,
+        "D": 33884415.613920234,
+        "loss": 2.6071679968344195,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 298538261.8917958,
+        "D": 33496543.915782783,
+        "loss": 2.6137655797459387,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 301995172.0402014,
+        "D": 33113112.14825913,
+        "loss": 2.6204166379343627,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 305492111.32155144,
+        "D": 32734069.487883806,
+        "loss": 2.6271213917955056,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 309029543.25135887,
+        "D": 32359365.692962844,
+        "loss": 2.63388006350449,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 312607936.71239555,
+        "D": 31988951.096913975,
+        "loss": 2.6406928770231173,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 316227766.01683795,
+        "D": 31622776.60168379,
+        "loss": 2.647560058107278,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 319889510.9691395,
+        "D": 31260793.67123958,
+        "loss": 2.6544818343144403,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 323593656.92962825,
+        "D": 30902954.325135905,
+        "loss": 2.661458435011192,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 327340694.8788382,
+        "D": 30549211.13215513,
+        "loss": 2.6684900913808307,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 331131121.4825911,
+        "D": 30199517.204020165,
+        "loss": 2.6755770364310365,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 334965439.1578276,
+        "D": 29853826.1891796,
+        "loss": 2.6827195050015864,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 338844156.1392025,
+        "D": 29512092.266663864,
+        "loss": 2.6899177337721376,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 342767786.54645026,
+        "D": 29174270.140011676,
+        "loss": 2.6971719612700715,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 346736850.4525315,
+        "D": 28840315.03126607,
+        "loss": 2.704482427878395,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 350751873.9525682,
+        "D": 28510182.67503908,
+        "loss": 2.71184937584371,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 354813389.23357534,
+        "D": 28183829.31264455,
+        "loss": 2.7192730492842356,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 358921934.6450051,
+        "D": 27861211.686297715,
+        "loss": 2.726753694197904,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 363078054.7701015,
+        "D": 27542287.033381656,
+        "loss": 2.734291558470507,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 367282300.4980844,
+        "D": 27227013.080779143,
+        "loss": 2.74188689188391,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 371535229.0971726,
+        "D": 26915348.039269153,
+        "loss": 2.749539946124333,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 375837404.288444,
+        "D": 26607250.59798811,
+        "loss": 2.757250974790688,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 380189396.32056093,
+        "D": 26302679.918953836,
+        "loss": 2.7650202334029816,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 384591782.04535365,
+        "D": 26001595.631652713,
+        "loss": 2.7728479794107863,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 389045144.9942803,
+        "D": 25703957.82768866,
+        "loss": 2.7807344722017637,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 393550075.4557775,
+        "D": 25409727.05549305,
+        "loss": 2.7886799731102725,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 398107170.55349725,
+        "D": 25118864.3150958,
+        "loss": 2.7966847454260124,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 402717034.3254587,
+        "D": 24831331.052955728,
+        "loss": 2.8047490544027625,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 407380277.80411273,
+        "D": 24547089.1568503,
+        "loss": 2.812873167267165,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 412097519.09733015,
+        "D": 24266100.950824156,
+        "loss": 2.8210573532275784,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 416869383.4703353,
+        "D": 23988329.19019491,
+        "loss": 2.8293018834830015,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 421696503.42858213,
+        "D": 23713737.05661656,
+        "loss": 2.837607031232062,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 426579518.8015925,
+        "D": 23442288.15319923,
+        "loss": 2.845973071682063,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 431519076.8277651,
+        "D": 23173946.49968479,
+        "loss": 2.8544002820581085,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 436515832.2401658,
+        "D": 22908676.527677737,
+        "loss": 2.8628889416122867,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 441570447.35331273,
+        "D": 22646443.075930584,
+        "loss": 2.871439331632925,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 446683592.1509629,
+        "D": 22387211.385683406,
+        "loss": 2.8800517354539092,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 451855944.37492216,
+        "D": 22130947.09605639,
+        "loss": 2.888726438464076,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 457088189.6148752,
+        "D": 21877616.23949552,
+        "loss": 2.8974637281166653,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 462381021.39926004,
+        "D": 21627185.237270214,
+        "loss": 2.9062638939388474,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 467735141.2871983,
+        "D": 21379620.895022314,
+        "loss": 2.915127227541321,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 473151258.96148056,
+        "D": 21134890.398366466,
+        "loss": 2.924054022627967,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 478630092.32263803,
+        "D": 20892961.308540408,
+        "loss": 2.933044575005592,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 484172367.5840994,
+        "D": 20653801.55810529,
+        "loss": 2.942099182593722,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 489778819.3684458,
+        "D": 20417379.44669531,
+        "loss": 2.9512181454344786,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 495450190.8047902,
+        "D": 20183663.63681561,
+        "loss": 2.960401765702521,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 501187233.6272723,
+        "D": 19952623.149688795,
+        "loss": 2.9696503477150573,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 506990708.27470386,
+        "D": 19724227.36114856,
+        "loss": 2.978964197941929,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 512861383.9913647,
+        "D": 19498445.997580457,
+        "loss": 2.988343625015773,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 518800038.92896104,
+        "D": 19275249.131909363,
+        "loss": 2.997788939742236,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 524807460.2497725,
+        "D": 19054607.179632477,
+        "loss": 3.0073004551102844,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 530884444.23098814,
+        "D": 18836490.894898012,
+        "loss": 3.0168784863025735,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 537031796.3702526,
+        "D": 18620871.36662868,
+        "loss": 3.026523350705889,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 543250331.4924331,
+        "D": 18407720.014689565,
+        "loss": 3.0362353679216643,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 549540873.8576243,
+        "D": 18197008.586099844,
+        "loss": 3.046014859776574,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 555904257.2704039,
+        "D": 17988709.15128787,
+        "loss": 3.055862150333199,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 562341325.1903489,
+        "D": 17782794.100389235,
+        "loss": 3.0657775659007567,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 568852930.8438412,
+        "D": 17579236.139586933,
+        "loss": 3.0757614350459264,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 575439937.337157,
+        "D": 17378008.28749375,
+        "loss": 3.085814088603727,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 582103217.770871,
+        "D": 17179083.871575892,
+        "loss": 3.095935859688482,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 588843655.355589,
+        "D": 16982436.52461744,
+        "loss": 3.1061270837048647,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 595662143.5290105,
+        "D": 16788040.1812256,
+        "loss": 3.116388098359001,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 602559586.0743573,
+        "D": 16595869.07437562,
+        "loss": 3.126719243669669,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 609536897.2401692,
+        "D": 16405897.73199539,
+        "loss": 3.137120861979564,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 616595001.8614821,
+        "D": 16218100.973589301,
+        "loss": 3.14759329796664,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 623734835.4824191,
+        "D": 16032453.906900417,
+        "loss": 3.158136898655533,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 630957344.4801933,
+        "D": 15848931.924611134,
+        "loss": 3.1687520134290628,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 638263486.1905487,
+        "D": 15667510.701081492,
+        "loss": 3.1794389940398062,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 645654229.0346553,
+        "D": 15488166.189124817,
+        "loss": 3.190198194621755,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 653130552.6474721,
+        "D": 15310874.616820306,
+        "loss": 3.2010299717020514,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 660693448.0075959,
+        "D": 15135612.484362084,
+        "loss": 3.211934684212803,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 668343917.5686144,
+        "D": 14962356.560944341,
+        "loss": 3.222912693502973,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 676082975.3919816,
+        "D": 14791083.881682077,
+        "loss": 3.233964363350359,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 683911647.281429,
+        "D": 14621771.744567188,
+        "loss": 3.2450900599736423,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 691830970.9189361,
+        "D": 14454397.707459284,
+        "loss": 3.2562901520445293,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 699841996.0022737,
+        "D": 14288939.585111024,
+        "loss": 3.2675650106999643,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 707945784.3841375,
+        "D": 14125375.446227552,
+        "loss": 3.2789150095544244,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 716143410.2129016,
+        "D": 13963683.610559385,
+        "loss": 3.2903405247123114,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 724435960.0749903,
+        "D": 13803842.646028845,
+        "loss": 3.301841934780402,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 732824533.1389036,
+        "D": 13645831.365889253,
+        "loss": 3.3134196208803983,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 741310241.3009176,
+        "D": 13489628.825916534,
+        "loss": 3.325073966661564,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 749894209.3324559,
+        "D": 13335214.321633238,
+        "loss": 3.3368053583134243,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 758577575.0291831,
+        "D": 13182567.385564083,
+        "loss": 3.348614184578573,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 767361489.3618189,
+        "D": 13031667.784522993,
+        "loss": 3.3605008367655533,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 776247116.6286917,
+        "D": 12882495.51693134,
+        "loss": 3.372465708761818,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 785235634.6100717,
+        "D": 12735030.81016662,
+        "loss": 3.3845091970467895,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 794328234.7242814,
+        "D": 12589254.117941672,
+        "loss": 3.396631700704993,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 803526122.1856171,
+        "D": 12445146.117713854,
+        "loss": 3.4088336214392827,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 812830516.164099,
+        "D": 12302687.708123818,
+        "loss": 3.4211153635841547,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 822242649.9470708,
+        "D": 12161860.006463686,
+        "loss": 3.43347733411914,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 831763771.1026714,
+        "D": 12022644.346174125,
+        "loss": 3.4459199426822975,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 841395141.6451948,
+        "D": 11885022.27437019,
+        "loss": 3.4584436015837823,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 851138038.202376,
+        "D": 11748975.5493953,
+        "loss": 3.471048725819513,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 860993752.1846011,
+        "D": 11614486.138403421,
+        "loss": 3.483735733084922,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 870963589.9560801,
+        "D": 11481536.214968834,
+        "loss": 3.4965050437887886,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 881048873.0080143,
+        "D": 11350108.156723147,
+        "loss": 3.5093570810671904,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 891250938.133745,
+        "D": 11220184.543019643,
+        "loss": 3.5222922707974975,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 901571137.6059562,
+        "D": 11091748.152624018,
+        "loss": 3.5353110416125113,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 912010839.3559098,
+        "D": 10964781.96143185,
+        "loss": 3.5484138249146495,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 922571427.1547624,
+        "D": 10839269.140212044,
+        "loss": 3.5616010548902457,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 933254300.7969911,
+        "D": 10715193.052376064,
+        "loss": 3.574873168523946,
+        "six_N_D": 5.999999999999999e+16
+      },
+      {
+        "N": 944060876.2859235,
+        "D": 10592537.251772888,
+        "loss": 3.588230605613176,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 954992586.021435,
+        "D": 10471285.480509005,
+        "loss": 3.6016738087827225,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 966050878.9898133,
+        "D": 10351421.66679344,
+        "loss": 3.615203223499404,
+        "six_N_D": 6.000000000000001e+16
+      },
+      {
+        "N": 977237220.9558105,
+        "D": 10232929.922807543,
+        "loss": 3.6288192980868192,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 988553094.6569387,
+        "D": 10115794.542598987,
+        "loss": 3.6425224837402173,
+        "six_N_D": 6e+16
+      },
+      {
+        "N": 999999999.9999998,
+        "D": 10000000.000000004,
+        "loss": 3.656313234541438,
+        "six_N_D": 6e+16
+      }
+    ],
+    "raised_floor_optimum": {
+      "N": 50000000.000000015,
+      "D": 199999999.99999994,
+      "x": 50.000000000000014,
+      "y": 199.99999999999994,
+      "loss": 3.131370849898476,
+      "compute": 6.000000000000001e+16,
+      "N_compute_exponent": 0.5,
+      "D_compute_exponent": 0.5
+    },
+    "outside_scanned_interval_example": {
+      "x": 0.01,
+      "loss_at_same_budget": 41.008,
+      "evidence": "function defined here, no empirical validation"
+    },
+    "lifecycle": {
+      "N": 25000000.0,
+      "D": 582842712.4746193,
+      "loss": 2.131370849898476,
+      "training_flops": 8.74264068711929e+16,
+      "extra_training_flops": 2.742640687119289e+16,
+      "inference_saving_flops_per_token": 50000000.00000003,
+      "break_even_inference_tokens": 548528137.4238575,
+      "condition": "teaching function equal loss, train 6ND/infer 2N per token only; ignores attention, prompt/decode, hardware and served quality"
+    }
+  },
+  "repetition": {
+    "kind": "geometric diminishing-return construction, no new training",
+    "config": {
+      "unique_tokens": 100.0,
+      "delta": 0.25,
+      "additional_epochs": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    },
+    "rows": [
+      {
+        "additional_epochs": 0,
+        "presentations": 100.0,
+        "effective_exact_geometric": 100.0,
+        "effective_exponential_approx": 100.0,
+        "asymptotic_effective": 400.0,
+        "R_star": 3.0
+      },
+      {
+        "additional_epochs": 1,
+        "presentations": 200.0,
+        "effective_exact_geometric": 175.0,
+        "effective_exponential_approx": 185.0406068278632,
+        "asymptotic_effective": 400.0,
+        "R_star": 3.0
+      },
+      {
+        "additional_epochs": 2,
+        "presentations": 300.0,
+        "effective_exact_geometric": 231.25,
+        "effective_exponential_approx": 245.97486429022243,
+        "asymptotic_effective": 400.0,
+        "R_star": 3.0
+      },
+      {
+        "additional_epochs": 4,
+        "presentations": 500.0,
+        "effective_exact_geometric": 305.078125,
+        "effective_exponential_approx": 320.920858565282,
+        "asymptotic_effective": 400.0,
+        "R_star": 3.0
+      },
+      {
+        "additional_epochs": 8,
+        "presentations": 900.0,
+        "effective_exact_geometric": 369.96612548828125,
+        "effective_exponential_approx": 379.1549646331595,
+        "asymptotic_effective": 400.0,
+        "R_star": 3.0
+      },
+      {
+        "additional_epochs": 16,
+        "presentations": 1700.0,
+        "effective_exact_geometric": 396.99322127271444,
+        "effective_exponential_approx": 398.55161500185056,
+        "asymptotic_effective": 400.0,
+        "R_star": 3.0
+      }
+    ]
+  },
+  "paper_arithmetic": {
+    "budget_rows": [
+      {
+        "label": "Chinchilla reported rounded N/D",
+        "N": 70000000000.0,
+        "D": 1400000000000.0,
+        "six_N_D": 5.88e+23,
+        "paper_budget": 5.76e+23
+      },
+      {
+        "label": "Gopher reported rounded N/D",
+        "N": 280000000000.0,
+        "D": 300000000000.0,
+        "six_N_D": 5.04e+23,
+        "paper_budget": null
+      },
+      {
+        "label": "Data-constrained Table15 8.672B / Table8 178B",
+        "N": 8672000000.0,
+        "D": 178000000000.0,
+        "six_N_D": 9.261696e+21,
+        "paper_budget": 9.3e+21
+      },
+      {
+        "label": "Data-constrained Table15 6.355B / main242B",
+        "N": 6355000000.0,
+        "D": 242000000000.0,
+        "six_N_D": 9.22746e+21,
+        "paper_budget": 9.3e+21
+      }
+    ],
+    "chinchilla_appendix_F_more_detailed_budget": 6.3e+23,
+    "note": "Published rounded N/D and detailed FLOP estimates have different precision/operation definitions; do not force equality.",
+    "exponents": [
+      {
+        "source": "Kaplan Table6",
+        "compute_axis": "C_min batch-adjusted compute",
+        "N": 0.73,
+        "D": 0.27
+      },
+      {
+        "source": "Chinchilla Table2 method1",
+        "N": 0.5,
+        "D": 0.5
+      },
+      {
+        "source": "Chinchilla Table2 method2",
+        "N": 0.49,
+        "D": 0.51
+      },
+      {
+        "source": "Chinchilla Table2 method3",
+        "N": 0.46,
+        "D": 0.54
+      }
+    ],
+    "rounded_chinchilla_fit_exponents": {
+      "alpha": 0.34,
+      "beta": 0.28,
+      "derived_N_exponent": 0.45161290322580644,
+      "derived_D_exponent": 0.5483870967741935
+    },
+    "repetition_paper_effective_D": [
+      {
+        "U": 25000000000.0,
+        "epochs": 1,
+        "D": 25000000000.0,
+        "D_prime": 25000000000.0
+      },
+      {
+        "U": 25000000000.0,
+        "epochs": 4,
+        "D": 100000000000.0,
+        "D_prime": 93141828076.53317
+      },
+      {
+        "U": 25000000000.0,
+        "epochs": 10,
+        "D": 250000000000.0,
+        "D_prime": 195353083071.04694
+      },
+      {
+        "U": 25000000000.0,
+        "epochs": 100,
+        "D": 2500000000000.0,
+        "D_prime": 409075882604.6413
+      }
+    ],
+    "repetition_source": "Data-Constrained v5 Eq6/AppendixA Eq14: fitted R_D*=15.387756; N prime also needed to predict loss"
+  }
+}

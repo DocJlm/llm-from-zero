@@ -1,0 +1,43 @@
+{
+  "date": "2026-09-20",
+  "implementation": "Original CPU float64 teaching implementation; no upstream imports or weight downloads.",
+  "sources": [
+    {
+      "title": "Kimi Linear: An Expressive, Efficient Attention Architecture",
+      "repository": "MoonshotAI/Kimi-Linear",
+      "commit": "8c1d85eb6b5f8fcefb15758691b0ce50b0827ce3",
+      "url": "https://github.com/MoonshotAI/Kimi-Linear/blob/8c1d85eb6b5f8fcefb15758691b0ce50b0827ce3/tech_report.pdf",
+      "sha256": "74f2523f14f52b8a0ba314f8ca3d96d14a1efff2b12aad191e43dd76cc23bf46",
+      "used_scope": "Pages 3-5 recurrence/chunk forms, 14-16 state/core-compute discussion, 25-27 proofs and complete chunk pseudocode.",
+      "actual_prior_reading": "All 28 pages text and page images; prior frozen research record, not a new reading-count claim."
+    },
+    {
+      "title": "FLA KDA naive recurrent and chunk reference",
+      "repository": "fla-org/flash-linear-attention",
+      "commit": "f0de028bf3a4a6bb7c39f9c9585c4f03a7b72641",
+      "url": "https://github.com/fla-org/flash-linear-attention/blob/f0de028bf3a4a6bb7c39f9c9585c4f03a7b72641/fla/ops/kda/naive.py",
+      "sha256": "07032850f9bf0b7275fb0bd550e12f18bcaeb50add46361156eb439434526d07",
+      "actual_prior_reading": "Full file; release-era reference selected by history, not asserted model-training revision.",
+      "used_scope": "State axis, log-alpha input, query scale, initial/final state, recurrence and UT correspondence."
+    },
+    {
+      "title": "FLA KDA layer",
+      "url": "https://github.com/fla-org/flash-linear-attention/blob/f0de028bf3a4a6bb7c39f9c9585c4f03a7b72641/fla/layers/kda.py",
+      "sha256": "535e6903c8dc0a7ff48ed136b876e1d1f2fec21268a7ec7cf8f31c0c9ec95b46",
+      "actual_prior_reading": "Full file; used to explain separate convolution/recurrent caches and gates, not implemented in this core-only lab."
+    },
+    {
+      "title": "FLA original KDA gate",
+      "url": "https://github.com/fla-org/flash-linear-attention/blob/f0de028bf3a4a6bb7c39f9c9585c4f03a7b72641/fla/ops/kda/gate.py",
+      "sha256": "db2db891ff4f4285ec9a23042010c7d272083ab5ae68e5d330c06c1b26842b28",
+      "actual_prior_reading": "Full file including forward/backward; no execution or production-kernel audit."
+    }
+  ],
+  "scope_limits": [
+    "No complete layer implementation: convolution, projection weights, output gate, normalization, MoE and MLA are not executed.",
+    "No actual released model config or cache layout is assumed by the resource example.",
+    "UT accepts a short last block, unlike the fixed upstream naive chunk divisibility condition.",
+    "Cumulative-product division is intentionally limited to small mild inputs; not a production-stable implementation.",
+    "No K3 bounded log-decay, AttnRes or other later changes are attributed to original Kimi Linear."
+  ]
+}

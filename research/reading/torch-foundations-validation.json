@@ -1,0 +1,91 @@
+{
+  "date": "2026-09-19",
+  "python": "3.12.10",
+  "torch": "2.8.0+cpu",
+  "numpy": "2.5.3",
+  "examples": [
+    {
+      "page": "docs\\zh-cn\\course\\04-neural-networks\\two-layer-representations.md",
+      "block": 1,
+      "stdout": "合并权重： [-1.  2.]\n合并偏置： [4.5]\n两种算法相同： True\n四个输出： [4.5 3.5 6.5 5.5]\n"
+    },
+    {
+      "page": "docs\\zh-cn\\course\\04-neural-networks\\two-layer-representations.md",
+      "block": 2,
+      "stdout": "激活前：\n [[ 0.  0.]\n [ 1. -1.]\n [-1.  1.]\n [ 0.  0.]]\n隐藏表示：\n [[0. 0.]\n [1. 0.]\n [0. 1.]\n [0. 0.]]\n形状： (4, 2) (4, 2) (4, 1)\n分数： [-1.  1.  1. -1.]\n预测： [0 1 1 0]\n四点全对： True\n"
+    },
+    {
+      "page": "docs\\zh-cn\\course\\04-neural-networks\\torch-tensors.md",
+      "block": 1,
+      "stdout": "X： tensor([[0., 0.],\n        [1., 0.],\n        [0., 1.],\n        [1., 1.]], dtype=torch.float64)\nshape： (4, 2)\ndtype： torch.float64\ndevice： cpu\n标签： tensor([0, 1, 1, 0]) torch.int64\n一个元素转成 Python 数： 1.0\n"
+    },
+    {
+      "page": "docs\\zh-cn\\course\\04-neural-networks\\torch-tensors.md",
+      "block": 2,
+      "stdout": "隐藏表示： [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [0.0, 0.0]]\n分数： [-1.0, 1.0, 1.0, -1.0]\n预测： [0, 1, 1, 0]\n"
+    },
+    {
+      "page": "docs\\zh-cn\\course\\04-neural-networks\\torch-tensors.md",
+      "block": 3,
+      "stdout": "NumPy： [9.0, 8.0, 3.0]\n共享： [9.0, 8.0, 3.0]\ntorch.tensor 复制： [1.0, 2.0, 3.0]\nclone 复制： [1.0, 2.0, 3.0]\n从 Tensor 回来的数组修改后： [9.0, 8.0, 7.0]\n"
+    },
+    {
+      "page": "docs\\zh-cn\\course\\04-neural-networks\\torch-tensors.md",
+      "block": 4,
+      "stdout": "A 形状、步幅、连续： (2, 3) (3, 1) True\nT 形状、步幅、连续： (3, 2) (1, 3) False\nT： [[0.0, 3.0], [1.0, 4.0], [2.0, 5.0]]\n这个转置结果不能直接 view 成一维\nreshape 的逻辑顺序： [0.0, 3.0, 1.0, 4.0, 2.0, 5.0]\n连续副本的步幅： (2, 1)\n连续后 view： [0.0, 3.0, 1.0, 4.0, 2.0, 5.0]\n"
+    },
+    {
+      "page": "docs\\zh-cn\\course\\04-neural-networks\\torch-tensors.md",
+      "block": 5,
+      "stdout": "[[0, 2], [4, 6], [8, 10]]\n形状、步幅、连续： (3, 2) (4, 2) False\nview 成一维： [0, 2, 4, 6, 8, 10]\n"
+    },
+    {
+      "page": "docs\\zh-cn\\course\\04-neural-networks\\autograd.md",
+      "block": 1,
+      "stdout": "前向值： 2.0 7.0 49.0\n反传前 w.grad： None\nloss 对 u 的梯度： 14.0\nloss 对 w 的梯度： 42.0\n叶张量： True False False\n"
+    },
+    {
+      "page": "docs\\zh-cn\\course\\04-neural-networks\\autograd.md",
+      "block": 2,
+      "stdout": "前向损失： 100.0\n自动梯度、手算梯度： 140.0 140.0\n中心差分： 140.0\n"
+    },
+    {
+      "page": "docs\\zh-cn\\course\\04-neural-networks\\autograd.md",
+      "block": 3,
+      "stdout": "第一次： 4.0\n未清零的第二次： 8.0\n清零后： 4.0\n设为 None 后： 4.0\n"
+    },
+    {
+      "page": "docs\\zh-cn\\course\\04-neural-networks\\autograd.md",
+      "block": 4,
+      "stdout": "一条路径断开： 8.0 4.0\n复制但两条路径都保留： 8.0 8.0\nno_grad 内运算结果： False\n原参数仍需要梯度： True\n显式创建的参数例外： True\n"
+    },
+    {
+      "page": "docs\\zh-cn\\course\\04-neural-networks\\autograd.md",
+      "block": 5,
+      "stdout": "初始损失： 54.75\n梯度： -50.0 -13.5\n更新后的参数： 2.5 0.675\n重新计算的损失： 3.093125000000002\n参数仍为叶张量： True True\n"
+    },
+    {
+      "page": "docs\\zh-cn\\course\\04-neural-networks\\autograd.md",
+      "block": 6,
+      "stdout": "指定上游贡献后的梯度： [2.0, 12.0]\n"
+    }
+  ],
+  "checks": [
+    {
+      "lab_tests": "test_affine_corner_identity_and_composition (__main__.TorchBasicsChecks.test_affine_corner_identity_and_composition) ... ok\ntest_branch_gradient_and_difference (__main__.TorchBasicsChecks.test_branch_gradient_and_difference) ... ok\ntest_chain_leaf_retained_gradient (__main__.TorchBasicsChecks.test_chain_leaf_retained_gradient) ... ok\ntest_default_cli_creates_no_result_files (__main__.TorchBasicsChecks.test_default_cli_creates_no_result_files) ... ok\ntest_detach_vs_clone_gradient_and_storage (__main__.TorchBasicsChecks.test_detach_vs_clone_gradient_and_storage) ... ok\ntest_dtype_device_shape_and_wrong_broadcast (__main__.TorchBasicsChecks.test_dtype_device_shape_and_wrong_broadcast) ... ok\ntest_dtype_mismatch_and_scalar_item_rejected (__main__.TorchBasicsChecks.test_dtype_mismatch_and_scalar_item_rejected) ... ok\ntest_fresh_graph_accumulation_and_clearing (__main__.TorchBasicsChecks.test_fresh_graph_accumulation_and_clearing) ... ok\ntest_hand_xor_and_numpy_agreement (__main__.TorchBasicsChecks.test_hand_xor_and_numpy_agreement) ... ok\ntest_inplace_leaf_update_requires_untracked_context (__main__.TorchBasicsChecks.test_inplace_leaf_update_requires_untracked_context) ... ok\ntest_no_grad_does_not_clear_or_change_leaf_flag (__main__.TorchBasicsChecks.test_no_grad_does_not_clear_or_change_leaf_flag) ... ok\ntest_noncontiguous_view_alias_and_contiguous_identity (__main__.TorchBasicsChecks.test_noncontiguous_view_alias_and_contiguous_identity) ... ok\ntest_nonleaf_default_grad_and_dtype_conversion (__main__.TorchBasicsChecks.test_nonleaf_default_grad_and_dtype_conversion) ... ok\ntest_numpy_shared_copy_clone_and_return_alias (__main__.TorchBasicsChecks.test_numpy_shared_copy_clone_and_return_alias) ... ok\ntest_regression_first_step_manual_and_numpy (__main__.TorchBasicsChecks.test_regression_first_step_manual_and_numpy) ... ok\ntest_relu_zero_is_an_implementation_convention (__main__.TorchBasicsChecks.test_relu_zero_is_an_implementation_convention) ... ok\ntest_report_and_persistence_refuse_overwrite (__main__.TorchBasicsChecks.test_report_and_persistence_refuse_overwrite) ... ok\ntest_reshape_is_not_transpose (__main__.TorchBasicsChecks.test_reshape_is_not_transpose) ... ok\ntest_reusing_freed_square_graph_raises (__main__.TorchBasicsChecks.test_reusing_freed_square_graph_raises) ... ok\ntest_transpose_layout_reshape_copy_in_this_case (__main__.TorchBasicsChecks.test_transpose_layout_reshape_copy_in_this_case) ... ok\ntest_vector_backward_seed_and_missing_seed_error (__main__.TorchBasicsChecks.test_vector_backward_seed_and_missing_seed_error) ... ok\ntest_without_relu_hand_network_collapses (__main__.TorchBasicsChecks.test_without_relu_hand_network_collapses) ... ok\ntest_xor_continuous_extension_and_input_boundary (__main__.TorchBasicsChecks.test_xor_continuous_extension_and_input_boundary) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 1.801s\n\nOK\n"
+    },
+    "Saved XOR raw inputs/hand weights/intermediates/logits independently reconstructed without torch",
+    "Saved chain/branch/VJP/accumulation and one regression update checked against hand arithmetic"
+  ],
+  "exercise_review": {
+    "automated": "counts 18 balanced answer containers, not correctness proof",
+    "manual": "author recalculated and read all 18 answers; root independently read all three chapters and answers"
+  },
+  "not_checked": [
+    "No GPU, macOS/Linux execution or fresh environment installation",
+    "No trained XOR network, long training run or real-world task evaluation",
+    "Root handles plots, shared build, formulas and browser/mobile QA",
+    "No claim to read the full PyTorch docs, referenced external papers or linked C++ implementation"
+  ],
+  "saved_report_sha256": "ca8644a6118b911d217872ce942df90dce7d6cae1c2ab5477d374dd336892cab"
+}

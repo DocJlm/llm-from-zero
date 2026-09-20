@@ -1,0 +1,53 @@
+{
+  "saved_run": "research\\reading\\tokenization-foundations-run-20260919",
+  "independent_recomputation": {
+    "merge_steps_independently_recomputed": 2,
+    "encoded_records": 5,
+    "unicode_fixed_examples": 7,
+    "normalization_examples": 6,
+    "grapheme_scope": "fixture review, not a general segmentation implementation"
+  },
+  "behavior_checks": "test_cli_default_no_files_and_no_cwd_dependency (__main__.TokenizationChecks.test_cli_default_no_files_and_no_cwd_dependency) ... ok\ntest_count_ties_ignore_record_order (__main__.TokenizationChecks.test_count_ties_ignore_record_order) ... ok\ntest_decode_after_joining_incomplete_utf8_pieces (__main__.TokenizationChecks.test_decode_after_joining_incomplete_utf8_pieces) ... ok\ntest_empty_or_single_byte_documents_stop_without_fake_merges (__main__.TokenizationChecks.test_empty_or_single_byte_documents_stop_without_fake_merges) ... ok\ntest_eos_has_explicit_terminal_contract (__main__.TokenizationChecks.test_eos_has_explicit_terminal_contract) ... ok\ntest_id_and_text_input_boundaries (__main__.TokenizationChecks.test_id_and_text_input_boundaries) ... ok\ntest_manual_grapheme_examples_are_labeled_not_an_algorithm (__main__.TokenizationChecks.test_manual_grapheme_examples_are_labeled_not_an_algorithm) ... ok\ntest_no_pair_crosses_document_boundary (__main__.TokenizationChecks.test_no_pair_crosses_document_boundary) ... ok\ntest_normalization_collisions_and_compatibility_boundary (__main__.TokenizationChecks.test_normalization_collisions_and_compatibility_boundary) ... ok\ntest_ordered_encoding_matches_priority_oracle (__main__.TokenizationChecks.test_ordered_encoding_matches_priority_oracle) ... ok\ntest_overlapping_count_is_not_replacements (__main__.TokenizationChecks.test_overlapping_count_is_not_replacements) ... ok\ntest_records_reject_duplicate_ids_bad_split_or_missing_fields (__main__.TokenizationChecks.test_records_reject_duplicate_ids_bad_split_or_missing_fields) ... ok\ntest_save_reload_and_refuse_overwrite (__main__.TokenizationChecks.test_save_reload_and_refuse_overwrite) ... ok\ntest_strict_truncation_and_incremental_completion (__main__.TokenizationChecks.test_strict_truncation_and_incremental_completion) ... ok\ntest_tokenizer_serialization_and_invalid_dependencies (__main__.TokenizationChecks.test_tokenizer_serialization_and_invalid_dependencies) ... ok\ntest_two_hand_computed_rounds (__main__.TokenizationChecks.test_two_hand_computed_rounds) ... ok\ntest_unseen_utf8_and_all_256_base_bytes (__main__.TokenizationChecks.test_unseen_utf8_and_all_256_base_bytes) ... ok\ntest_utf8_exact_units (__main__.TokenizationChecks.test_utf8_exact_units) ... ok\ntest_validation_and_test_changes_cannot_train_merges (__main__.TokenizationChecks.test_validation_and_test_changes_cannot_train_merges) ... ok\ntest_whitespace_nul_and_literal_special_text_preserved (__main__.TokenizationChecks.test_whitespace_nul_and_literal_special_text_preserved) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.127s\n\nOK\n",
+  "article_blocks": [
+    {
+      "page": "unicode-and-utf8.md",
+      "block": 1,
+      "stdout": "字符串长度： 5\n字节长度： 12\n'我' U+6211 e6 88 91\n'学' U+5B66 e5 ad a6\n'A' U+0041 41\n'I' U+0049 49\n'🙂' U+1F642 f0 9f 99 82\n恢复原文： True\n"
+    },
+    {
+      "page": "unicode-and-utf8.md",
+      "block": 2,
+      "stdout": "'é'\n码点： ['U+00E9']\n码点数 / UTF-8字节数： 1 2\n'é'\n码点： ['U+0065', 'U+0301']\n码点数 / UTF-8字节数： 2 3\n'👩\\u200d💻'\n码点： ['U+1F469', 'U+200D', 'U+1F4BB']\n码点数 / UTF-8字节数： 3 11\n两种重音写法直接相等： False\n"
+    },
+    {
+      "page": "unicode-and-utf8.md",
+      "block": 3,
+      "stdout": "被拒绝的字节范围： 0 2\n替换后： '�'\n忽略后： ''\n"
+    },
+    {
+      "page": "unicode-and-utf8.md",
+      "block": 4,
+      "stdout": "'' '我' '学AI'\n我学AI\n"
+    },
+    {
+      "page": "unicode-and-utf8.md",
+      "block": 5,
+      "stdout": "NFC后相等： True\n'ＡＩ' NFC: 'ＡＩ' NFKC: 'AI'\n'x²' NFC: 'x²' NFKC: 'x2'\n'①' NFC: '①' NFKC: '1'\n'A\\nB' NFC: 'A\\nB' NFKC: 'A\\nB'\nUnicode数据库： 15.0.0\n"
+    },
+    {
+      "page": "tokenizers-and-bpe.md",
+      "block": 1,
+      "stdout": "本轮： (65, 73) 4 新编号： 257\n结果： [[257, 32, 257], [257, 32, 65], [230, 136, 145, 229, 173, 166, 257]]\n本轮： (257, 32) 2 新编号： 258\n结果： [[258, 257], [258, 65], [230, 136, 145, 229, 173, 166, 257]]\n'AI AI' [258, 257] True\n'学AI🙂' [229, 173, 166, 257, 240, 159, 153, 130] True\n'AI\\n新课' [257, 10, 230, 150, 176, 232, 175, 190] True\n"
+    },
+    {
+      "page": "tokenizers-and-bpe.md",
+      "block": 2,
+      "stdout": "文字中的编号256： False\n明确添加结束符： [257, 256]\n去掉末尾结束符： AI\n空串： [] [256]\n"
+    }
+  ],
+  "readme_load_example": {
+    "output_path_substitution_only": true,
+    "stdout": "[230, 136, 145, 229, 173, 166, 257, 240, 159, 153, 130, 256]\n我学AI🙂\n"
+  },
+  "exercise_review": "12 containers checked structurally; all answers separately read and manually calculated"
+}

@@ -1,0 +1,479 @@
+{
+  "scope": "Original small CPU arithmetic only; no upstream execution, model inference, GPU or weight training.",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "device": "cpu",
+    "dtype": "float64",
+    "threads": 1,
+    "deterministic_algorithms": true
+  },
+  "inputs": {
+    "T": 6,
+    "dk": 2,
+    "dv": 3,
+    "q_scale": 0.7071067811865475,
+    "q": [
+      [
+        0.6324555320336758,
+        0.3162277660168379
+      ],
+      [
+        0.49999999999999994,
+        -0.49999999999999994
+      ],
+      [
+        -0.39223227027636803,
+        0.5883484054145521
+      ],
+      [
+        0.6859943405700353,
+        0.17149858514250882
+      ],
+      [
+        0.22360679774997896,
+        -0.6708203932499368
+      ],
+      [
+        0.49999999999999994,
+        0.49999999999999994
+      ]
+    ],
+    "k": [
+      [
+        0.4472135954999579,
+        0.8944271909999159
+      ],
+      [
+        -0.8944271909999159,
+        0.4472135954999579
+      ],
+      [
+        0.9486832980505138,
+        -0.31622776601683794
+      ],
+      [
+        0.7071067811865475,
+        0.7071067811865475
+      ],
+      [
+        -0.4472135954999579,
+        -0.8944271909999159
+      ],
+      [
+        0.5547001962252291,
+        0.8320502943378437
+      ]
+    ],
+    "v": [
+      [
+        1.0,
+        0.0,
+        -1.0
+      ],
+      [
+        2.0,
+        -2.0,
+        1.0
+      ],
+      [
+        -1.0,
+        3.0,
+        2.0
+      ],
+      [
+        0.5,
+        1.0,
+        -3.0
+      ],
+      [
+        2.0,
+        0.5,
+        1.0
+      ],
+      [
+        -1.0,
+        2.0,
+        0.0
+      ]
+    ],
+    "alpha": [
+      [
+        0.8,
+        0.6
+      ],
+      [
+        0.7,
+        0.9
+      ],
+      [
+        0.9,
+        0.5
+      ],
+      [
+        0.6,
+        0.8
+      ],
+      [
+        0.75,
+        0.95
+      ],
+      [
+        0.85,
+        0.7
+      ]
+    ],
+    "beta": [
+      0.2,
+      0.8,
+      0.5,
+      0.9,
+      0.4,
+      0.7
+    ],
+    "initial_state": [
+      [
+        0.5,
+        -1.0,
+        2.0
+      ],
+      [
+        1.5,
+        0.25,
+        -2.0
+      ]
+    ]
+  },
+  "tolerance_absolute": 2e-12,
+  "checks": [
+    {
+      "name": "error update equals explicit transition: outputs",
+      "max_abs_error": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "error update equals explicit transition: final state",
+      "max_abs_error": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "UT chunks of 1: outputs",
+      "max_abs_error": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "UT chunks of 1: final state",
+      "max_abs_error": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "UT chunks of 2: outputs",
+      "max_abs_error": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "UT chunks of 2: final state",
+      "max_abs_error": 3.3306690738754696e-16,
+      "passed": true
+    },
+    {
+      "name": "UT chunks of 3: outputs",
+      "max_abs_error": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "UT chunks of 3: final state",
+      "max_abs_error": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "UT chunks of 4: outputs",
+      "max_abs_error": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "UT chunks of 4: final state",
+      "max_abs_error": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "UT chunks of 6: outputs",
+      "max_abs_error": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "UT chunks of 6: final state",
+      "max_abs_error": 3.885780586188048e-16,
+      "passed": true
+    },
+    {
+      "name": "continuation preserves outputs",
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "name": "continuation preserves final state",
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "name": "chunk causality: future q/value do not alter first three outputs",
+      "max_abs_error": 4.440892098500626e-16,
+      "passed": true
+    },
+    {
+      "name": "causality test is nonvacuous",
+      "passed": true,
+      "later_output_difference": 5.106242891561055
+    },
+    {
+      "name": "channel gate collapses to GDN for scalar alpha",
+      "max_abs_error": 2.220446049250313e-16,
+      "passed": true
+    },
+    {
+      "name": "beta zero means pure decay",
+      "max_abs_error": 2.7755575615628914e-17,
+      "passed": true
+    },
+    {
+      "name": "unit key beta=1 writes the requested association",
+      "max_abs_error": 8.881784197001252e-16,
+      "passed": true
+    },
+    {
+      "name": "rank-one update preserves the orthogonal association",
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "name": "reconstruction gradient",
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "name": "one fast-state SGD step equals KDA correction",
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "name": "example fast-state reconstruction loss decreases",
+      "passed": true,
+      "before_loss": 7.881129150101524,
+      "after_loss": 1.2609806640162446
+    },
+    {
+      "name": "non-scalar decay and delta projection do not commute",
+      "passed": true,
+      "state_max_abs_difference": 0.36
+    },
+    {
+      "name": "scalar decay commute control",
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "name": "exclusive-write endpoint gives correct one-step WY transition",
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "name": "inclusive-write endpoint is a counterexample",
+      "passed": true,
+      "transition_max_abs_difference": 0.11999999999999998
+    },
+    {
+      "name": "original gate is not bounded below by softplus threshold",
+      "passed": true,
+      "log_decay": [
+        -0.6931471805599453,
+        -100.0
+      ],
+      "alpha": [
+        0.5,
+        3.720075976020836e-44
+      ]
+    },
+    {
+      "name": "moderate Gamma ratios equal log differences",
+      "max_abs_error": 1.1102230246251565e-16,
+      "passed": true
+    },
+    {
+      "name": "naive cumulative products can underflow to 0/0",
+      "passed": true,
+      "naive_ratio_is_nan": true,
+      "log_difference_result": 0.36787944117144233,
+      "scope": "Illustration only, not a complete kernel numerical stability test."
+    },
+    {
+      "name": "conditional cache arithmetic",
+      "passed": true,
+      "state_bytes_per_head": 65536
+    },
+    {
+      "name": "paper core-only FLOPs arithmetic",
+      "passed": true,
+      "linear_coefficient": 126976,
+      "equality_token_length": 496.0
+    }
+  ],
+  "recurrence_result": {
+    "outputs": [
+      [
+        0.5394121135805451,
+        -0.43323203944306793,
+        0.5597956010939836
+      ],
+      [
+        -1.2789676236712952,
+        1.017932629199899,
+        -0.2073773201285534
+      ],
+      [
+        0.7739074173633416,
+        -1.1718380388415077,
+        -0.5499166465350823
+      ],
+      [
+        -0.011397877573013871,
+        1.0191103912851704,
+        -1.4388438963008305
+      ],
+      [
+        -0.06478573268960573,
+        0.5504193806854166,
+        0.921090046972126
+      ],
+      [
+        -0.6217206410500375,
+        1.1337177209860583,
+        -0.2842356753124275
+      ]
+    ],
+    "final_state": [
+      [
+        -0.796728646082739,
+        1.5526797339227727,
+        -0.20855940362758763
+      ],
+      [
+        -0.44671263601733624,
+        0.7147557080493441,
+        -0.3599119469972675
+      ]
+    ]
+  },
+  "counterexamples": {
+    "s0": [
+      [
+        1.0,
+        2.0
+      ],
+      [
+        3.0,
+        4.0
+      ]
+    ],
+    "key": [
+      0.7071067811865475,
+      0.7071067811865475
+    ],
+    "alpha": [
+      0.5,
+      0.8
+    ],
+    "beta": 0.6,
+    "value": [
+      2.0,
+      -1.0
+    ],
+    "correct_state": [
+      [
+        0.4785281374238571,
+        -0.6842640687119282
+      ],
+      [
+        2.3785281374238574,
+        1.5157359312880718
+      ]
+    ],
+    "swapped_state": [
+      [
+        0.748528137423857,
+        -0.32426406871192825
+      ],
+      [
+        2.288528137423857,
+        1.3357359312880717
+      ]
+    ],
+    "correct_transition": [
+      [
+        0.35000000000000003,
+        -0.23999999999999996
+      ],
+      [
+        -0.14999999999999997,
+        0.56
+      ]
+    ],
+    "inclusive_wy_transition": [
+      [
+        0.42500000000000004,
+        -0.11999999999999998
+      ],
+      [
+        -0.11999999999999998,
+        0.6080000000000001
+      ]
+    ]
+  },
+  "resource_arithmetic": {
+    "hypothesis_not_model_config": {
+      "layers": 4,
+      "kda_layers": 3,
+      "mla_layers": 1,
+      "kda_heads_per_layer": 16,
+      "key_dim": 128,
+      "value_dim": 128,
+      "state_bytes_per_element": 4,
+      "mla_compressed_cache_elements_per_token": 512,
+      "mla_cache_bytes_per_element": 2
+    },
+    "excluded": [
+      "weights",
+      "convolution cache",
+      "other cache",
+      "temporary buffers",
+      "allocator overhead"
+    ],
+    "state_bytes_per_head": 65536,
+    "cache_rows": [
+      {
+        "tokens": 4096,
+        "four_layer_full_mla_bytes": 16777216,
+        "three_kda_one_mla_bytes": 7340032,
+        "kda_state_bytes": 3145728,
+        "cache_saved_fraction": 0.5625
+      },
+      {
+        "tokens": 1048576,
+        "four_layer_full_mla_bytes": 4294967296,
+        "three_kda_one_mla_bytes": 1076887552,
+        "kda_state_bytes": 3145728,
+        "cache_saved_fraction": 0.749267578125
+      }
+    ],
+    "attention_core_only": {
+      "chunk": 64,
+      "head_dimension": 128,
+      "kda_flops_expression": "126976*T",
+      "full_attention_flops_expression": "256*T*T",
+      "algebraic_equal_T": 496.0,
+      "warning": "Not measured speed or whole-model/training FLOPs. A 3:1 hybrid retains a quadratic term."
+    }
+  },
+  "passed_check_count": 32,
+  "all_passed": true
+}

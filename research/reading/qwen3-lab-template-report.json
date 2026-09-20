@@ -1,0 +1,51 @@
+{
+  "versions": {
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "jinja2": "3.1.6"
+  },
+  "source_sha256": {
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+  },
+  "cases": {
+    "default": "<|im_start|>user\n请解释token。<|im_end|>\n<|im_start|>assistant\n",
+    "hard_false": "<|im_start|>user\n请解释token。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "soft_no_think": "<|im_start|>user\n请解释token。 /no_think<|im_end|>\n<|im_start|>assistant\n",
+    "old_history": "<|im_start|>user\n第一题<|im_end|>\n<|im_start|>assistant\n答案<|im_end|>\n<|im_start|>user\n继续<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "vocab": {
+    "base": 151643,
+    "total": 151669
+  },
+  "input_messages": {
+    "basic": [
+      {
+        "role": "user",
+        "content": "请解释token。"
+      }
+    ],
+    "soft": [
+      {
+        "role": "user",
+        "content": "请解释token。 /no_think"
+      }
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "第一题"
+      },
+      {
+        "role": "assistant",
+        "content": "<think>OLD_ONLY</think>答案"
+      },
+      {
+        "role": "user",
+        "content": "继续"
+      }
+    ]
+  },
+  "program_sha256": "a41f4420cea823e4fe5479b01aafcf3d34683ded43bfa65e373ea74d701b323c",
+  "scope": "real local tokenizer serialization; no weights, inference, API or thinking-compliance test"
+}

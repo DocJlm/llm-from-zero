@@ -1,0 +1,170 @@
+{
+  "scope": "own standard-library expression audit; no upstream execution",
+  "source_repository": "datawhalechina/self-llm",
+  "source_commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+  "source_path": "models/Gemma3/6-gemma3-4B-itGRPO微调及通过swanlab可视化.ipynb",
+  "source_cells": [
+    16,
+    19,
+    21,
+    23,
+    25,
+    26
+  ],
+  "cases": [
+    {
+      "label": "canonical_correct",
+      "response": "<start_working_out>Reasoning.<end_working_out><SOLUTION>2</SOLUTION>",
+      "expected": "2",
+      "format_capture": "2",
+      "numeric_capture": "2",
+      "rewards": [
+        3.0,
+        2.0,
+        3.0,
+        1.5
+      ],
+      "sum_if_equal_weights": 9.5
+    },
+    {
+      "label": "junk_outside_is_still_exact",
+      "response": "JUNK BEFORE\n<start_working_out>Reasoning.<end_working_out><SOLUTION>2</SOLUTION>\nJUNK AFTER",
+      "expected": "2",
+      "format_capture": "2",
+      "numeric_capture": "2",
+      "rewards": [
+        3.0,
+        2.0,
+        3.0,
+        1.5
+      ],
+      "sum_if_equal_weights": 9.5
+    },
+    {
+      "label": "outside_solution_digit",
+      "response": "<SOLUTION></SOLUTION>\n1000",
+      "expected": "1000",
+      "format_capture": null,
+      "numeric_capture": "1000",
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        1.5
+      ],
+      "sum_if_equal_weights": 1.5
+    },
+    {
+      "label": "negative_sign_lost",
+      "response": "<start_working_out>Reasoning.<end_working_out><SOLUTION>-2</SOLUTION>",
+      "expected": "-2",
+      "format_capture": "-2",
+      "numeric_capture": "2",
+      "rewards": [
+        3.0,
+        2.0,
+        3.0,
+        0.0
+      ],
+      "sum_if_equal_weights": 8.0
+    },
+    {
+      "label": "scientific_notation_split",
+      "response": "<start_working_out>Reasoning.<end_working_out><SOLUTION>1e3</SOLUTION>",
+      "expected": "1000",
+      "format_capture": "1e3",
+      "numeric_capture": "1",
+      "rewards": [
+        3.0,
+        2.0,
+        0.5,
+        0.0
+      ],
+      "sum_if_equal_weights": 5.5
+    },
+    {
+      "label": "comma_split",
+      "response": "<start_working_out>Reasoning.<end_working_out><SOLUTION>1,500</SOLUTION>",
+      "expected": "1500",
+      "format_capture": "1,500",
+      "numeric_capture": "1",
+      "rewards": [
+        3.0,
+        2.0,
+        -0.5,
+        0.0
+      ],
+      "sum_if_equal_weights": 4.5
+    },
+    {
+      "label": "equivalent_float_gets_less",
+      "response": "<start_working_out>Reasoning.<end_working_out><SOLUTION>2.0</SOLUTION>",
+      "expected": "2",
+      "format_capture": "2.0",
+      "numeric_capture": "2.0",
+      "rewards": [
+        3.0,
+        2.0,
+        0.5,
+        1.5
+      ],
+      "sum_if_equal_weights": 7.0
+    },
+    {
+      "label": "zero_denominator",
+      "response": "<start_working_out>Reasoning.<end_working_out><SOLUTION>0.0</SOLUTION>",
+      "expected": "0",
+      "format_capture": "0.0",
+      "numeric_capture": "0.0",
+      "rewards": [
+        3.0,
+        2.0,
+        -0.5,
+        1.5
+      ],
+      "sum_if_equal_weights": 6.0
+    },
+    {
+      "label": "wrong_but_formatted",
+      "response": "<start_working_out>Reasoning.<end_working_out><SOLUTION>99</SOLUTION>",
+      "expected": "2",
+      "format_capture": "99",
+      "numeric_capture": "99",
+      "rewards": [
+        3.0,
+        2.0,
+        -1.0,
+        0.0
+      ],
+      "sum_if_equal_weights": 4.0
+    },
+    {
+      "label": "right_but_unformatted",
+      "response": "2",
+      "expected": "2",
+      "format_capture": null,
+      "numeric_capture": null,
+      "rewards": [
+        0.0,
+        -2.0,
+        0.0,
+        0.0
+      ],
+      "sum_if_equal_weights": -2.0
+    },
+    {
+      "label": "wrong_order_all_tags_once",
+      "response": "</SOLUTION><SOLUTION>2<end_working_out><start_working_out>",
+      "expected": "2",
+      "format_capture": null,
+      "numeric_capture": "2",
+      "rewards": [
+        0.0,
+        2.0,
+        0.0,
+        1.5
+      ],
+      "sum_if_equal_weights": 3.5
+    }
+  ]
+}

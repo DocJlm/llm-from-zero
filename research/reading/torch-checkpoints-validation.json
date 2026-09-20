@@ -1,0 +1,49 @@
+{
+  "report_arithmetic": {
+    "continuous_steps_recomputed": 6,
+    "control_steps_recomputed": 12,
+    "csv_rows_checked": 6,
+    "exact_resumed_history_equal": true
+  },
+  "behavior_checks": "19 focused checks passed\n- Dropout inverted scaling, eval identity and eval gradient\n- BN hand calculation: forward biased, running unbiased, momentum .25\n- no_grad does not stop BN updates; eval preserves buffers but supports gradients\n- model state_dict restores BN persistent buffers\n- untracked BN uses batch statistics in eval and one value per channel is invalid\n- validation restores all mode flags, changes no state/RNG/gradients\n- permutation/cursor and generators resume across epochs without consuming global RNG\n- invalid sampler states are rejected\n- weights_only structured checkpoint round-trip including optimizer/RNG tensors\n- Python, NumPy and Torch next random draws all restore\n- restore object states and RNG last, then identical complete resumed records\n- random object construction after RNG restoration changes Dropout trajectory\n- checkpoint is a deep snapshot, not a live state_dict reference\n- partial gradient accumulation cannot be silently saved as a clean boundary\n- schema, config, dataset and step mismatch fail clearly\n- six continuous versus three plus three updates are exactly equal\n- missing optimizer, scheduler, RNG or cursor produces actual divergence\n- eval+no_grad preserves training; no_grad alone consumes Dropout randomness\n- disk checkpoint resumes; existing directory refused without overwriting\n",
+  "standalone_python_blocks": [
+    {
+      "file": "validation-modes-and-regularization.md",
+      "block": 1,
+      "stdout": "训练输出： [4.0, 0.0, 0.0, 0.0]\n评估输出： [2.0, 4.0, 6.0, 8.0]\n输入梯度： [1.0, 1.0, 1.0, 1.0]\n没有建图，但仍是训练模式： True\nrequires_grad： False\n"
+    },
+    {
+      "file": "validation-modes-and-regularization.md",
+      "block": 2,
+      "stdout": "训练输出： [[-0.9999950000374997, -0.9999987500023437], [0.9999950000374995, 0.999998750002344]]\n运行均值： [0.5, 1.0]\n运行方差： [1.25, 2.75]\n累计 batch 数： 1\n评估输出： [[0.447211806656309, 0.603021592753628], [2.2360590332815447, 3.01510796376814]]\n"
+    },
+    {
+      "file": "validation-modes-and-regularization.md",
+      "block": 3,
+      "stdout": "验证 MSE： 1.1175347847825168\n"
+    },
+    {
+      "file": "checkpoints-and-resume.md",
+      "block": 1,
+      "stdout": "前面已经抽过： [0.5349225401878357, 0.19880318641662598, 0.6592116951942444]\n真正的后两个： [0.6568902730941772, 0.23276156187057495]\n重新设种子后： [0.5349225401878357, 0.19880318641662598]\n"
+    },
+    {
+      "file": "checkpoints-and-resume.md",
+      "block": 2,
+      "stdout": "本轮剩余索引： [2, 3]\n"
+    },
+    {
+      "file": "checkpoints-and-resume.md",
+      "block": 3,
+      "stdout": "六步逐项一致： True\n保存时游标： 2\n恢复后样本： ['t2', 't1']\n"
+    }
+  ],
+  "resume_cli": {
+    "resumed_steps": [
+      4,
+      5,
+      6
+    ]
+  },
+  "exercise_note": "12 answer containers counted by script; correctness is a separate manual mathematical/editorial review, not established by container counting"
+}

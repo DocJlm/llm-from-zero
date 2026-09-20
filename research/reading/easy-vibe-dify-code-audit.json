@@ -1,0 +1,154 @@
+{
+  "scope": "Offline template, DSL graph and one pure concatenation function only",
+  "versions": {
+    "jinja2": "3.1.6",
+    "pyyaml": "6.0.3"
+  },
+  "sha256": {
+    "index.md": "bc9f9efcbaa6843d18780ab41a4e81f5bb8260454ddefec519f3f30775f36776",
+    "Log in.yml": "be819a9ccc6f2cde66b455497148ece08a63aa02a3eb37aa729d176eaa2eacca",
+    "Love Loop.yml": "0bdaec8ff5bf15761b03e2dd1a77db148ac23549fb96ad03618b5dd45094bc44"
+  },
+  "checks": [
+    {
+      "case": "plain_reply",
+      "invalid_json": true,
+      "rendered": "{\n  \"intent\": \"buy_food\",\n  \"original_text\": \"一杯茶\",\n  \"reply\": 好的，请问要热的还是冷的？\n}",
+      "error": "Expecting value"
+    },
+    {
+      "case": "unescaped_query",
+      "invalid_json": true,
+      "rendered": "{\n  \"intent\": \"buy_food\",\n  \"original_text\": \"请说\"你好\"\",\n  \"reply\": \"好的\"\n}",
+      "error": "Expecting ',' delimiter"
+    },
+    {
+      "case": "serialize_object_instead",
+      "roundtrip": true
+    },
+    {
+      "case": "login_dsl_static_semantics",
+      "wrong_first": [
+        "guest",
+        "answer",
+        "Password Incorrect! You are now log in as GUEST",
+        [
+          {
+            "id": "1758767725822",
+            "title": "Start",
+            "type": "start"
+          },
+          {
+            "id": "1758767750205",
+            "title": "IF/ELSE",
+            "type": "if-else"
+          },
+          {
+            "id": "1758767920912",
+            "title": "IF/ELSE 2",
+            "type": "if-else"
+          },
+          {
+            "id": "1758768059939",
+            "title": "Variable Assigner 2",
+            "type": "assigner"
+          },
+          {
+            "id": "1758768418040",
+            "title": "Answer 4",
+            "type": "answer"
+          }
+        ]
+      ],
+      "correct_second": [
+        "guest",
+        "llm",
+        "Guest LLM",
+        [
+          {
+            "id": "1758767725822",
+            "title": "Start",
+            "type": "start"
+          },
+          {
+            "id": "1758767750205",
+            "title": "IF/ELSE",
+            "type": "if-else"
+          },
+          {
+            "id": "llm",
+            "title": "Guest LLM",
+            "type": "llm"
+          }
+        ]
+      ],
+      "relogin_request": [
+        "guest",
+        "llm",
+        "Guest LLM",
+        [
+          {
+            "id": "1758767725822",
+            "title": "Start",
+            "type": "start"
+          },
+          {
+            "id": "1758767750205",
+            "title": "IF/ELSE",
+            "type": "if-else"
+          },
+          {
+            "id": "llm",
+            "title": "Guest LLM",
+            "type": "llm"
+          }
+        ]
+      ],
+      "correct_first": [
+        "admin",
+        "answer",
+        "Password Correct! You are now log in as ADMIN",
+        [
+          {
+            "id": "1758767725822",
+            "title": "Start",
+            "type": "start"
+          },
+          {
+            "id": "1758767750205",
+            "title": "IF/ELSE",
+            "type": "if-else"
+          },
+          {
+            "id": "1758767920912",
+            "title": "IF/ELSE 2",
+            "type": "if-else"
+          },
+          {
+            "id": "1758768026915",
+            "title": "Variable Assigner",
+            "type": "assigner"
+          },
+          {
+            "id": "1758768400561",
+            "title": "Answer 3",
+            "type": "answer"
+          }
+        ]
+      ],
+      "scope": "Graph interpretation, not a Dify runtime or security authentication test"
+    },
+    {
+      "case": "love_loop_actual_pure_code",
+      "first": "lovecare",
+      "second": "lovecareaffection",
+      "scope": "Artificial strings are test inputs, not model generations; only verified pure concatenation ran"
+    },
+    {
+      "case": "proxy_static_only",
+      "request_stream_argument_absent": true,
+      "response_reads_resp_content": true,
+      "not_executed": true
+    }
+  ]
+}
