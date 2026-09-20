@@ -6995,5 +6995,137 @@
     ],
     "slug": "course/09-modern-architectures/hybrid-attention",
     "link": "/zh-cn/course/09-modern-architectures/hybrid-attention"
+  },
+  {
+    "id": "course-mixture-of-experts",
+    "title": "一个 token 找几位专家：MoE 的路由、容量与参数账",
+    "description": "从六个向量的派发过程理解稀疏专家，核对门权梯度、容量溢出、负载辅助损失，以及总参数与实际计算的区别。",
+    "kind": "course",
+    "part": "第九编 · 现代架构与规模规律",
+    "order": 907,
+    "prerequisites": [
+      {
+        "id": "course-architecture-budgets",
+        "title": "模型变大之前，先把预算和对照算清",
+        "link": "./architecture-budgets"
+      },
+      {
+        "id": "course-scaling-laws",
+        "title": "参数多一点，还是数据多一点：读懂规模规律",
+        "link": "./scaling-laws"
+      },
+      {
+        "id": "course-residual-normalization-ffn",
+        "title": "读完上下文以后：残差、归一化与前馈网络",
+        "link": "/zh-cn/course/06-transformer/residual-normalization-ffn"
+      },
+      {
+        "id": "course-training-stability",
+        "title": "训练突然不对劲，先检查哪几个数",
+        "link": "/zh-cn/course/08-data-pretraining/training-stability"
+      }
+    ],
+    "related": [
+      "model-deepseek-v3",
+      "model-qwen3",
+      "course-multi-token-prediction"
+    ],
+    "goals": [
+      "按原位置派发并收回专家输出，区分原门权与重新归一化",
+      "解释离散选择和连续门权的不同梯度路径",
+      "核算容量、溢出、负载统计及辅助损失的分母",
+      "分别计算总参数、单个token的参数路径和整个batch触及的专家"
+    ],
+    "code": "labs/49-moe-mtp/run.py",
+    "sources": [
+      {
+        "title": "Switch Transformers",
+        "url": "https://arxiv.org/abs/2101.03961v3",
+        "version": "v3；40页全文，尤其第5至11页、附录B至F"
+      },
+      {
+        "title": "Mesh TensorFlow Switch gating",
+        "url": "https://github.com/tensorflow/mesh/blob/e6798a2610a2c2f4c4cd236d8214422cb1ecc00a/mesh_tensorflow/transformer/moe.py",
+        "version": "e6798a26；容量构造、派发回收及_switch_gating的指定片段"
+      },
+      {
+        "title": "DeepSeek-V3 Technical Report",
+        "url": "https://arxiv.org/abs/2412.19437v2",
+        "version": "v2；路由与负载均衡，复用已完成专题阅读"
+      },
+      {
+        "title": "Qwen3 Technical Report",
+        "url": "https://arxiv.org/abs/2505.09388v1",
+        "version": "v1；首发MoE架构，复用已完成专题阅读"
+      }
+    ],
+    "slug": "course/09-modern-architectures/mixture-of-experts",
+    "link": "/zh-cn/course/09-modern-architectures/mixture-of-experts"
+  },
+  {
+    "id": "course-multi-token-prediction",
+    "title": "不只学下一个词：多 token 预测的标签与共享梯度",
+    "description": "逐格构造多个未来位置的标签，区分并列head与顺序教师输入，核对文档边界、损失分母、共享输出梯度和推理时的限制。",
+    "kind": "course",
+    "part": "第九编 · 现代架构与规模规律",
+    "order": 908,
+    "prerequisites": [
+      {
+        "id": "course-mixture-of-experts",
+        "title": "一个token找几位专家：MoE的路由、容量与参数账",
+        "link": "./mixture-of-experts"
+      },
+      {
+        "id": "course-next-token-objective",
+        "title": "下一个token到底是哪一个：输入、标签与损失掩码",
+        "link": "/zh-cn/course/05-text-language/next-token-objective"
+      },
+      {
+        "id": "course-sequence-packing",
+        "title": "把文档装进训练序列，边界怎样保留",
+        "link": "/zh-cn/course/08-data-pretraining/sequence-packing"
+      },
+      {
+        "id": "course-decoder-block",
+        "title": "把模块接起来：一个完整的微型解码器",
+        "link": "/zh-cn/course/06-transformer/decoder-block"
+      }
+    ],
+    "related": [
+      "model-deepseek-v3",
+      "model-mimo-7b",
+      "course-checkpoints-resume"
+    ],
+    "goals": [
+      "逐位置列出未来偏移标签和有效目标数",
+      "区分并列预测与拼入真实未来token的顺序辅助结构",
+      "按明确分母合并各head与不等微批量的损失",
+      "验证共享梯度累加，解释额外预测不自动等于生成加速"
+    ],
+    "code": "labs/49-moe-mtp/run.py",
+    "sources": [
+      {
+        "title": "Better & Faster Large Language Models via Multi-token Prediction",
+        "url": "https://arxiv.org/abs/2404.19737v1",
+        "version": "v1；29页全文，重点第2至3页、表S5与附录L/M"
+      },
+      {
+        "title": "Official multi-token prediction model card",
+        "url": "https://huggingface.co/facebook/multi-token-prediction",
+        "version": "2026-09-20公开页面快照；仅README技术段与公开目录，未核gated源码"
+      },
+      {
+        "title": "DeepSeek-V3 Technical Report",
+        "url": "https://arxiv.org/abs/2412.19437v2",
+        "version": "v2；多token预测结构与目标，复用已完成专题阅读"
+      },
+      {
+        "title": "MiMo Technical Report",
+        "url": "https://arxiv.org/abs/2505.07608v2",
+        "version": "v2；预训练MTP及推理head扩充，复用已完成专题阅读"
+      }
+    ],
+    "slug": "course/09-modern-architectures/multi-token-prediction",
+    "link": "/zh-cn/course/09-modern-architectures/multi-token-prediction"
   }
 ]
