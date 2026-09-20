@@ -15,6 +15,7 @@ import platform
 import sys
 import time
 import traceback
+from trace_export import ascii_temp_root, export_native_trace
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -36,7 +37,7 @@ def identity(path):
 
 def source_identities():
     return [identity(path) for path in
-            (HERE / "config.json", HERE / "workload.py", HERE / "run_lab.py",
+            (HERE / "config.json", HERE / "workload.py", HERE / "run_lab.py", HERE / "trace_export.py",
              DECODER_PATH, DESIGN_PATH)]
 
 
@@ -115,7 +116,7 @@ def collect_diagnostic(profiler, output, label, diagnostic, progress):
     trace_path = output / f"{label}/trace.json"
     if trace_path.exists():
         raise FileExistsError(trace_path)
-    profiler.export_chrome_trace(str(trace_path))
+    diagnostic["trace_export"] = export_native_trace(profiler, trace_path)
     diagnostic["trace_file"] = trace_path.relative_to(output).as_posix()
     progress["stage"] = "collect_events"
     events = profiler.events()
@@ -369,6 +370,7 @@ def main():
                 raise ValueError(f"fixed identity changed: {path.name}")
         if sys.version_info[:2] != (3, 12):
             raise RuntimeError("use the fixed Python 3.12 environment")
+        ascii_temp_root()
         # Imports/capability queries happen only in the CLI, never in static checks.
         import torch
         import workload

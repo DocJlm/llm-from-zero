@@ -1,6 +1,6 @@
 # Lab67：计时和 Profiler 分开看一次更新
 
-状态：**首次运行已完成30次更新，原生trace导出失败。** 原始20条计时、完整事件/聚合行、S3/S5状态及失败报告保存在 results/reference-v1；两份trace未成功写出，最终8类检查只完成前2类，尚不能称整个实验通过。root正在处理Windows中文路径导出问题，原数据不覆盖、不重跑计时，详情见 research/reading/training-systems-profiler-root-results.md。
+状态：**普通计时已保存，原生trace已修复并单独补采。** results/reference-v1 保留首次30更新的20条计时、完整事件/聚合行、S3/S5与原failed报告：首次导出失败，最终8类检查只完成前2类。修复经 results/export-probe-v1 的零模型单区间验证；results/trace-recovery-v1 仅从原S3补4次诊断更新，六类补采检查通过，2份原生trace已写出且S5匹配原timed-S5。累计34次更新、408个目标呈现，普通计时没有重跑。完整经过见 research/reading/training-systems-profiler-root-results.md。
 
 模型复用Lab28的1936参数小解码器，先核原文件SHA再导入定义，不运行其main、不改旧实现。数据是固定的两种输入长度T4/T8；它们只作系统工作负载，不是能力测试集。设计和一手证据在`research/reading/training-systems-profiler-{design,notes,reading}.md`。
 
@@ -28,6 +28,10 @@ python -B -X utf8 labs/67-training-profiling/run_lab.py --output labs/67-trainin
 输出目录必须不存在；程序拒绝覆盖已有结果。源码可从其他工作目录调用，但上面相对命令以仓库根为起点。没有`--device cuda`、可调seed、重复次数或超参搜索入口。
 
 只有进入CLI执行时才导入Torch，检测`kineto_available()`及CPU活动支持。缺少支持就保存真实失败，不换成旧Profiler或伪造trace；不下载模型、不启动GPU、不自动安装。
+
+现行导出通过 trace_export.py：先让Kineto写入ASCII临时文件，核非空及JSON事件，再由Python逐字节复制到目标路径。ASCII临时目录条件在模型运行前检查；如果系统临时目录包含非ASCII字符，需在启动Python前为TEMP/TMP选择合适目录。首次源码保存在Git提交 efe3e72；原始结果绑定其来源，新导出工具不会回写历史身份。
+
+probe_export.py 与 recover_trace.py 是这次保存故障的固定维修记录，不是普通读者复现必需的额外训练。它们拒绝复用已存在输出目录；补采脚本只接受已核SHA的原始结果，不接受任意外部检查点，不重复生成普通计时。
 
 ## 计时边界是什么
 
