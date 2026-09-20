@@ -1,0 +1,8422 @@
+{
+  "schema": "lab74-report-v1",
+  "complete": true,
+  "stage": "complete",
+  "started_utc": "2026-09-20T16:58:47.333275+00:00",
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\___________\\Desktop\\零基础入门大模型\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cwd": "C:\\Users\\___________\\Desktop\\零基础入门大模型",
+    "torch": "2.8.0+cpu",
+    "torch_threads": 1,
+    "device": "cpu",
+    "dtype": "torch.float64"
+  },
+  "sources": {
+    "labs/74-tensor-context-parallel/run_lab.py": {
+      "bytes": 8691,
+      "sha256": "110e5a58652c96d900c1ed8ee0f12e16c59d187dc527b5442de161e003a8f956"
+    },
+    "labs/74-tensor-context-parallel/protocol.py": {
+      "bytes": 6064,
+      "sha256": "db796d78f71ee20ef5ca3ff2f27ff1b74a28894ab14e1757d375962155d345ee"
+    },
+    "labs/74-tensor-context-parallel/scalar_ops.py": {
+      "bytes": 2620,
+      "sha256": "cb289705d5c1850898509c07f113f4ff035807d6db47f6f01b11a79d0fe4accf"
+    },
+    "labs/74-tensor-context-parallel/mlp.py": {
+      "bytes": 6699,
+      "sha256": "bf010728cb6cc91c384a23fe70d02004903c7a8ffa26ed6d45a13f25eeec4361"
+    },
+    "labs/74-tensor-context-parallel/context_attention.py": {
+      "bytes": 5711,
+      "sha256": "9c9074625e8dffa43dbbf416b33857600d84a9383a7d16dd35b2bcbeea7502f7"
+    },
+    "labs/74-tensor-context-parallel/references.py": {
+      "bytes": 2844,
+      "sha256": "ecae57875ec922da2977e6ad71d5ef1338ba5818b414532872070044c4e3be3e"
+    },
+    "labs/74-tensor-context-parallel/checks.py": {
+      "bytes": 12518,
+      "sha256": "cff395bbcc11eb8d9548862bec37f38e0403523291ef65fecf92390c005395cd"
+    },
+    "labs/74-tensor-context-parallel/config.json": {
+      "bytes": 6451,
+      "sha256": "7e58d610984856941d6764ff03a6ac9b101ee5bbe8a8b6e22960035598664847"
+    },
+    "research/reading/training-systems-tensor-parallel-design.md": {
+      "bytes": 8505,
+      "sha256": "ff8aeea1e9f7525a51e767741663c34e9a1cc7948488f4054c5dfd35a24a9893"
+    },
+    "research/reading/training-systems-tensor-parallel-design.json": {
+      "bytes": 5832,
+      "sha256": "3ff7b4feed10a82b4ed22ed110b0ce9b1939688868fa3a88cef1ae09e6cf8f01"
+    },
+    "research/reading/training-systems-tensor-parallel-notes.md": {
+      "bytes": 15351,
+      "sha256": "e6af9b330397a0df6d1a2889aa61738c8bdfd7440e7a3fc0e2e9d0b286bf953c"
+    }
+  },
+  "checks": [
+    {
+      "id": 1,
+      "name": "input_contract",
+      "status": "passed",
+      "details": [
+        {
+          "label": "MLP X shape",
+          "passed": true
+        },
+        {
+          "label": "MLP finite X",
+          "passed": true
+        },
+        {
+          "label": "MLP A shape",
+          "passed": true
+        },
+        {
+          "label": "MLP finite A",
+          "passed": true
+        },
+        {
+          "label": "MLP a shape",
+          "passed": true
+        },
+        {
+          "label": "MLP finite a",
+          "passed": true
+        },
+        {
+          "label": "MLP B shape",
+          "passed": true
+        },
+        {
+          "label": "MLP finite B",
+          "passed": true
+        },
+        {
+          "label": "MLP c shape",
+          "passed": true
+        },
+        {
+          "label": "MLP finite c",
+          "passed": true
+        },
+        {
+          "label": "MLP upstream_numerator shape",
+          "passed": true
+        },
+        {
+          "label": "MLP finite upstream_numerator",
+          "passed": true
+        },
+        {
+          "label": "attention Q shape",
+          "passed": true
+        },
+        {
+          "label": "attention finite Q",
+          "passed": true
+        },
+        {
+          "label": "attention K shape",
+          "passed": true
+        },
+        {
+          "label": "attention finite K",
+          "passed": true
+        },
+        {
+          "label": "attention V shape",
+          "passed": true
+        },
+        {
+          "label": "attention finite V",
+          "passed": true
+        },
+        {
+          "label": "attention upstream_numerator shape",
+          "passed": true
+        },
+        {
+          "label": "attention finite upstream_numerator",
+          "passed": true
+        },
+        {
+          "label": "fixed feature_indices",
+          "passed": true
+        },
+        {
+          "label": "fixed sp_token_indices",
+          "passed": true
+        },
+        {
+          "label": "fixed context ownership",
+          "passed": true
+        },
+        {
+          "label": "global loss denominator",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "mlp_equivalence",
+      "status": "passed",
+      "details": [
+        {
+          "label": "mlp_tp/U shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(0, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(0, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(1, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(1, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(2, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(2, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(3, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/U(3, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(0, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(0, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(1, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(1, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(2, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(2, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(3, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/H(3, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/Z(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/L shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/L finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/L()",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dX(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA(0, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA(0, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA(1, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dA(1, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/da shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/da finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/da(0,)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/da finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/da(1,)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/da finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/da(2,)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/da finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/da(3,)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dB(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dc shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dc finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dc(0,)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dc finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp/dc(1,)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(0, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(0, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(1, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(1, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(2, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(2, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(3, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/U(3, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(0, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(0, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(1, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(1, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(2, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(2, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(3, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/H(3, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/Z(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/L shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/L finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/L()",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dX(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA(0, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA(0, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA(1, 2)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dA(1, 3)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/da shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/da finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/da(0,)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/da finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/da(1,)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/da finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/da(2,)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/da finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/da(3,)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dB(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dc shape",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dc finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dc(0,)",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dc finite",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp/dc(1,)",
+          "passed": true
+        },
+        {
+          "label": "142 MLP values",
+          "passed": true
+        }
+      ],
+      "max_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "id": 3,
+      "name": "mlp_ownership",
+      "status": "passed",
+      "details": [
+        {
+          "label": "feature owner rank/indices",
+          "passed": true
+        },
+        {
+          "label": "A columns",
+          "passed": true
+        },
+        {
+          "label": "a entries",
+          "passed": true
+        },
+        {
+          "label": "B rows",
+          "passed": true
+        },
+        {
+          "label": "c replicated values",
+          "passed": true
+        },
+        {
+          "label": "feature owner rank/indices",
+          "passed": true
+        },
+        {
+          "label": "A columns",
+          "passed": true
+        },
+        {
+          "label": "a entries",
+          "passed": true
+        },
+        {
+          "label": "B rows",
+          "passed": true
+        },
+        {
+          "label": "c replicated values",
+          "passed": true
+        },
+        {
+          "label": "unique A coordinates",
+          "passed": true
+        },
+        {
+          "label": "unique a coordinates",
+          "passed": true
+        },
+        {
+          "label": "unique B coordinates",
+          "passed": true
+        },
+        {
+          "label": "22 logical vs 24 stored scalars",
+          "passed": true
+        },
+        {
+          "label": "c physical copies are distinct objects",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "dZ uses global denominator",
+          "passed": true
+        },
+        {
+          "label": "one logical replicated loss",
+          "passed": true
+        },
+        {
+          "label": "replicated inputs",
+          "passed": true
+        },
+        {
+          "label": "replicated outputs",
+          "passed": true
+        },
+        {
+          "label": "replicated c gradient not added twice",
+          "passed": true
+        },
+        {
+          "label": "feature owner rank/indices",
+          "passed": true
+        },
+        {
+          "label": "A columns",
+          "passed": true
+        },
+        {
+          "label": "a entries",
+          "passed": true
+        },
+        {
+          "label": "B rows",
+          "passed": true
+        },
+        {
+          "label": "c replicated values",
+          "passed": true
+        },
+        {
+          "label": "feature owner rank/indices",
+          "passed": true
+        },
+        {
+          "label": "A columns",
+          "passed": true
+        },
+        {
+          "label": "a entries",
+          "passed": true
+        },
+        {
+          "label": "B rows",
+          "passed": true
+        },
+        {
+          "label": "c replicated values",
+          "passed": true
+        },
+        {
+          "label": "unique A coordinates",
+          "passed": true
+        },
+        {
+          "label": "unique a coordinates",
+          "passed": true
+        },
+        {
+          "label": "unique B coordinates",
+          "passed": true
+        },
+        {
+          "label": "22 logical vs 24 stored scalars",
+          "passed": true
+        },
+        {
+          "label": "c physical copies are distinct objects",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "sum contributions then one c",
+          "passed": true
+        },
+        {
+          "label": "sum feature contributions to dX",
+          "passed": true
+        },
+        {
+          "label": "dZ uses global denominator",
+          "passed": true
+        },
+        {
+          "label": "SP X gather global order",
+          "passed": true
+        },
+        {
+          "label": "SP upstream gather order",
+          "passed": true
+        },
+        {
+          "label": "SP exact owned rows",
+          "passed": true
+        },
+        {
+          "label": "SP exact owned rows",
+          "passed": true
+        },
+        {
+          "label": "SP exact owned rows",
+          "passed": true
+        },
+        {
+          "label": "SP exact owned rows",
+          "passed": true
+        },
+        {
+          "label": "SP dc rank0",
+          "passed": true
+        },
+        {
+          "label": "SP dc rank1",
+          "passed": true
+        },
+        {
+          "label": "SP SUM dc",
+          "passed": true
+        },
+        {
+          "label": "SP sum local global-denominator losses",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "attention_equivalence",
+      "status": "passed",
+      "details": [
+        {
+          "label": "attention_cp/raw_scores shape",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(0, 2)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(0, 3)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(1, 2)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(1, 3)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(2, 2)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(2, 3)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(3, 2)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/raw_scores(3, 3)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P shape",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(0, 2)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(0, 3)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(1, 2)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(1, 3)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(2, 2)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(2, 3)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(3, 2)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/P(3, 3)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O shape",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/O(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/L shape",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/L finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/L()",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ shape",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dQ(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK shape",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dK(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV shape",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV(0, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV(0, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV(1, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV(1, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV(2, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV(2, 1)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV(3, 0)",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV finite",
+          "passed": true
+        },
+        {
+          "label": "attention_cp/dV(3, 1)",
+          "passed": true
+        },
+        {
+          "label": "65 attention values",
+          "passed": true
+        }
+      ],
+      "max_absolute_error": 5.551115123125783e-17
+    },
+    {
+      "id": 5,
+      "name": "context_ownership",
+      "status": "passed",
+      "details": [
+        {
+          "label": "global causal mask",
+          "passed": true
+        },
+        {
+          "label": "10 legal positions",
+          "passed": true
+        },
+        {
+          "label": "KV owner/global ordering",
+          "passed": true
+        },
+        {
+          "label": "complete KV coordinates",
+          "passed": true
+        },
+        {
+          "label": "query owner/global positions",
+          "passed": true
+        },
+        {
+          "label": "query input rows",
+          "passed": true
+        },
+        {
+          "label": "local Q gradient rows",
+          "passed": true
+        },
+        {
+          "label": "KV gradients returned to original owner",
+          "passed": true
+        },
+        {
+          "label": "KV owned gradient values",
+          "passed": true
+        },
+        {
+          "label": "partial gradient full global shape",
+          "passed": true
+        },
+        {
+          "label": "KV owned gradient values",
+          "passed": true
+        },
+        {
+          "label": "partial gradient full global shape",
+          "passed": true
+        },
+        {
+          "label": "query owner/global positions",
+          "passed": true
+        },
+        {
+          "label": "query input rows",
+          "passed": true
+        },
+        {
+          "label": "local Q gradient rows",
+          "passed": true
+        },
+        {
+          "label": "KV gradients returned to original owner",
+          "passed": true
+        },
+        {
+          "label": "KV owned gradient values",
+          "passed": true
+        },
+        {
+          "label": "partial gradient full global shape",
+          "passed": true
+        },
+        {
+          "label": "KV owned gradient values",
+          "passed": true
+        },
+        {
+          "label": "partial gradient full global shape",
+          "passed": true
+        },
+        {
+          "label": "every query exactly once",
+          "passed": true
+        },
+        {
+          "label": "normalized saved probabilities",
+          "passed": true
+        },
+        {
+          "label": "masked mass zero",
+          "passed": true
+        },
+        {
+          "label": "masked mass zero",
+          "passed": true
+        },
+        {
+          "label": "masked mass zero",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "normalized saved probabilities",
+          "passed": true
+        },
+        {
+          "label": "masked mass zero",
+          "passed": true
+        },
+        {
+          "label": "masked mass zero",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "normalized saved probabilities",
+          "passed": true
+        },
+        {
+          "label": "masked mass zero",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "normalized saved probabilities",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "SUM query-owner contributions",
+          "passed": true
+        },
+        {
+          "label": "remote diagnostic coordinates",
+          "passed": true
+        },
+        {
+          "label": "remote mass from saved P",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "call_budget",
+      "status": "passed",
+      "details": [
+        {
+          "label": "mlp_dense forward",
+          "passed": true
+        },
+        {
+          "label": "mlp_dense backward",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp forward",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp backward",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp forward",
+          "passed": true
+        },
+        {
+          "label": "mlp_tp_sp backward",
+          "passed": true
+        },
+        {
+          "label": "attention_dense forward",
+          "passed": true
+        },
+        {
+          "label": "attention_dense backward",
+          "passed": true
+        },
+        {
+          "label": "attention_cp forward",
+          "passed": true
+        },
+        {
+          "label": "attention_cp backward",
+          "passed": true
+        },
+        {
+          "label": "5F5B by path category",
+          "passed": true,
+          "observed": {
+            "reference_forward": 2,
+            "reference_backward": 2,
+            "candidate_forward": 3,
+            "candidate_backward": 3
+          }
+        },
+        {
+          "label": "two autograd calls",
+          "passed": true
+        },
+        {
+          "label": "candidate sqrt calls",
+          "passed": true
+        },
+        {
+          "label": "candidate erf calls",
+          "passed": true
+        },
+        {
+          "label": "candidate exp calls",
+          "passed": true
+        },
+        {
+          "label": "no extra workload",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "storage_identity",
+      "status": "passed",
+      "details": [
+        {
+          "label": "fixed source bytes unchanged",
+          "passed": true
+        },
+        {
+          "label": "original input bytes preserved",
+          "passed": true
+        },
+        {
+          "label": "207 stored value comparisons",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 1.125,
+      "reference": 1.125,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.135e-10
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": -0.75,
+      "reference": -0.75,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.6e-11
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        0,
+        2
+      ],
+      "candidate": 0.625,
+      "reference": 0.625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.35e-11
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        0,
+        3
+      ],
+      "candidate": -0.5,
+      "reference": -0.5,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 5.1000000000000005e-11
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 0.625,
+      "reference": 0.625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.35e-11
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": 0.75,
+      "reference": 0.75,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.6e-11
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        1,
+        2
+      ],
+      "candidate": -0.625,
+      "reference": -0.625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.35e-11
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        1,
+        3
+      ],
+      "candidate": 1.25,
+      "reference": 1.25,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.26e-10
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": 0.625,
+      "reference": 0.625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.35e-11
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": -1.75,
+      "reference": -1.75,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.76e-10
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        2,
+        2
+      ],
+      "candidate": 1.625,
+      "reference": 1.625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.635e-10
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        2,
+        3
+      ],
+      "candidate": -1.25,
+      "reference": -1.25,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.26e-10
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": -0.125,
+      "reference": -0.125,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.35e-11
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.5,
+      "reference": 0.5,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 5.1000000000000005e-11
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        3,
+        2
+      ],
+      "candidate": -0.25,
+      "reference": -0.25,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 2.6e-11
+    },
+    {
+      "field": "mlp_tp/U",
+      "coordinate": [
+        3,
+        3
+      ],
+      "candidate": 1.375,
+      "reference": 1.375,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.385e-10
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.97841866822109,
+      "reference": 0.97841866822109,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 9.884186682210901e-11
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": -0.16997051428265114,
+      "reference": -0.16997051428265111,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.799705142826511e-11
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        0,
+        2
+      ],
+      "candidate": 0.45875904434456216,
+      "reference": 0.45875904434456216,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.687590443445622e-11
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        0,
+        3
+      ],
+      "candidate": -0.15426876936299347,
+      "reference": -0.15426876936299344,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.6426876936299343e-11
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 0.45875904434456216,
+      "reference": 0.45875904434456216,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.687590443445622e-11
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": 0.5800294857173488,
+      "reference": 0.5800294857173489,
+      "passed": true,
+      "absolute_error": 1.1102230246251565e-16,
+      "allowed_error": 5.90029485717349e-11
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        1,
+        2
+      ],
+      "candidate": -0.16624095565543784,
+      "reference": -0.16624095565543784,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.7624095565543784e-11
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        1,
+        3
+      ],
+      "candidate": 1.1179377829164308,
+      "reference": 1.117937782916431,
+      "passed": true,
+      "absolute_error": 2.220446049250313e-16,
+      "allowed_error": 1.127937782916431e-10
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": 0.45875904434456216,
+      "reference": 0.45875904434456216,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.687590443445622e-11
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": -0.07010352451167995,
+      "reference": -0.07010352451167995,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 8.010352451167995e-12
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        2,
+        2
+      ],
+      "candidate": 1.540367920950268,
+      "reference": 1.5403679209502683,
+      "passed": true,
+      "absolute_error": 2.220446049250313e-16,
+      "allowed_error": 1.5503679209502684e-10
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        2,
+        3
+      ],
+      "candidate": -0.13206221708356913,
+      "reference": -0.13206221708356905,
+      "passed": true,
+      "absolute_error": 8.326672684688674e-17,
+      "allowed_error": 1.4206221708356906e-11
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": -0.056282721896235885,
+      "reference": -0.056282721896235885,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.628272189623589e-12
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.3457312306370065,
+      "reference": 0.34573123063700656,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 3.557312306370066e-11
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        3,
+        2
+      ],
+      "candidate": -0.10032341857926907,
+      "reference": -0.10032341857926907,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.1032341857926908e-11
+    },
+    {
+      "field": "mlp_tp/H",
+      "coordinate": [
+        3,
+        3
+      ],
+      "candidate": 1.2587221317669133,
+      "reference": 1.2587221317669135,
+      "passed": true,
+      "absolute_error": 2.220446049250313e-16,
+      "allowed_error": 1.2687221317669136e-10
+    },
+    {
+      "field": "mlp_tp/Z",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.30129210531486444,
+      "reference": 0.30129210531486444,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 3.112921053148645e-11
+    },
+    {
+      "field": "mlp_tp/Z",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": -0.878976398214828,
+      "reference": -0.878976398214828,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 8.88976398214828e-11
+    },
+    {
+      "field": "mlp_tp/Z",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 1.4220139314464566,
+      "reference": 1.4220139314464566,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.4320139314464566e-10
+    },
+    {
+      "field": "mlp_tp/Z",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": -0.00446349819858799,
+      "reference": -0.004463498198587823,
+      "passed": true,
+      "absolute_error": 1.6653345369377348e-16,
+      "allowed_error": 1.4463498198587822e-12
+    },
+    {
+      "field": "mlp_tp/Z",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": -0.39392351708542517,
+      "reference": -0.3939235170854253,
+      "passed": true,
+      "absolute_error": 1.1102230246251565e-16,
+      "allowed_error": 4.039235170854253e-11
+    },
+    {
+      "field": "mlp_tp/Z",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": 0.48795990669843436,
+      "reference": 0.4879599066984346,
+      "passed": true,
+      "absolute_error": 2.220446049250313e-16,
+      "allowed_error": 4.9795990669843464e-11
+    },
+    {
+      "field": "mlp_tp/Z",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": 0.9324321119202514,
+      "reference": 0.9324321119202515,
+      "passed": true,
+      "absolute_error": 1.1102230246251565e-16,
+      "allowed_error": 9.424321119202516e-11
+    },
+    {
+      "field": "mlp_tp/Z",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.5718340315044923,
+      "reference": 0.5718340315044925,
+      "passed": true,
+      "absolute_error": 2.220446049250313e-16,
+      "allowed_error": 5.818340315044926e-11
+    },
+    {
+      "field": "mlp_tp/L",
+      "coordinate": [],
+      "candidate": 0.5132453269009873,
+      "reference": 0.5132453269009875,
+      "passed": true,
+      "absolute_error": 1.1102230246251565e-16,
+      "allowed_error": 5.232453269009875e-11
+    },
+    {
+      "field": "mlp_tp/dX",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.22557413492054376,
+      "reference": 0.22557413492054382,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 2.355741349205438e-11
+    },
+    {
+      "field": "mlp_tp/dX",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": 0.34410913497924234,
+      "reference": 0.3441091349792423,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 3.5410913497924233e-11
+    },
+    {
+      "field": "mlp_tp/dX",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": -0.4233789983352175,
+      "reference": -0.4233789983352175,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.333789983352176e-11
+    },
+    {
+      "field": "mlp_tp/dX",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": 0.13107994825809893,
+      "reference": 0.13107994825809896,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.4107994825809896e-11
+    },
+    {
+      "field": "mlp_tp/dX",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": -0.18560425556661178,
+      "reference": -0.18560425556661175,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.9560425556661176e-11
+    },
+    {
+      "field": "mlp_tp/dX",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": -0.33835253411506117,
+      "reference": -0.33835253411506117,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 3.483525341150612e-11
+    },
+    {
+      "field": "mlp_tp/dX",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": -0.005673016419310301,
+      "reference": -0.005673016419310312,
+      "passed": true,
+      "absolute_error": 1.0408340855860843e-17,
+      "allowed_error": 1.5673016419310312e-12
+    },
+    {
+      "field": "mlp_tp/dX",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.15324969758773221,
+      "reference": 0.15324969758773221,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.6324969758773222e-11
+    },
+    {
+      "field": "mlp_tp/dA",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.017189029247530227,
+      "reference": 0.017189029247530255,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 2.7189029247530257e-12
+    },
+    {
+      "field": "mlp_tp/dA",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": -0.02300667071077763,
+      "reference": -0.023006670710777655,
+      "passed": true,
+      "absolute_error": 2.42861286636753e-17,
+      "allowed_error": 3.3006670710777654e-12
+    },
+    {
+      "field": "mlp_tp/dA",
+      "coordinate": [
+        0,
+        2
+      ],
+      "candidate": 0.05645609184267244,
+      "reference": 0.056456091842672466,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 6.6456091842672464e-12
+    },
+    {
+      "field": "mlp_tp/dA",
+      "coordinate": [
+        0,
+        3
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "mlp_tp/dA",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 0.054396225153089714,
+      "reference": 0.05439622515308973,
+      "passed": true,
+      "absolute_error": 1.3877787807814457e-17,
+      "allowed_error": 6.439622515308973e-12
+    },
+    {
+      "field": "mlp_tp/dA",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": 0.14807925929772434,
+      "reference": 0.14807925929772436,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.5807925929772437e-11
+    },
+    {
+      "field": "mlp_tp/dA",
+      "coordinate": [
+        1,
+        2
+      ],
+      "candidate": -0.25237424545340387,
+      "reference": -0.25237424545340387,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 2.6237424545340388e-11
+    },
+    {
+      "field": "mlp_tp/dA",
+      "coordinate": [
+        1,
+        3
+      ],
+      "candidate": 0.15787428511913748,
+      "reference": 0.1578742851191375,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.6787428511913753e-11
+    },
+    {
+      "field": "mlp_tp/da",
+      "coordinate": [
+        0
+      ],
+      "candidate": -0.11309575663547686,
+      "reference": -0.1130957566354768,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 1.230957566354768e-11
+    },
+    {
+      "field": "mlp_tp/da",
+      "coordinate": [
+        1
+      ],
+      "candidate": 0.24421996339552846,
+      "reference": 0.24421996339552846,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 2.5421996339552846e-11
+    },
+    {
+      "field": "mlp_tp/da",
+      "coordinate": [
+        2
+      ],
+      "candidate": 0.015991552207130867,
+      "reference": 0.015991552207130902,
+      "passed": true,
+      "absolute_error": 3.469446951953614e-17,
+      "allowed_error": 2.59915522071309e-12
+    },
+    {
+      "field": "mlp_tp/da",
+      "coordinate": [
+        3
+      ],
+      "candidate": 0.15787428511913748,
+      "reference": 0.1578742851191375,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.6787428511913753e-11
+    },
+    {
+      "field": "mlp_tp/dB",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.15155200600363763,
+      "reference": 0.1515520060036376,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.615520060036376e-11
+    },
+    {
+      "field": "mlp_tp/dB",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": 0.0532499782200893,
+      "reference": 0.0532499782200893,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.32499782200893e-12
+    },
+    {
+      "field": "mlp_tp/dB",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 0.054501499244217315,
+      "reference": 0.05450149924421733,
+      "passed": true,
+      "absolute_error": 1.3877787807814457e-17,
+      "allowed_error": 6.450149924421733e-12
+    },
+    {
+      "field": "mlp_tp/dB",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": 0.1358825432358957,
+      "reference": 0.13588254323589571,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.4588254323589574e-11
+    },
+    {
+      "field": "mlp_tp/dB",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": -0.29333270620229995,
+      "reference": -0.2933327062023,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 3.033327062023e-11
+    },
+    {
+      "field": "mlp_tp/dB",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": 0.09991108432305809,
+      "reference": 0.09991108432305812,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.0991108432305813e-11
+    },
+    {
+      "field": "mlp_tp/dB",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": 0.221659739833285,
+      "reference": 0.22165973983328502,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 2.3165973983328503e-11
+    },
+    {
+      "field": "mlp_tp/dB",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.2035901315286036,
+      "reference": 0.2035901315286037,
+      "passed": true,
+      "absolute_error": 8.326672684688674e-17,
+      "allowed_error": 2.135901315286037e-11
+    },
+    {
+      "field": "mlp_tp/dc",
+      "coordinate": [
+        0
+      ],
+      "candidate": 0.1875,
+      "reference": 0.1875,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.975e-11
+    },
+    {
+      "field": "mlp_tp/dc",
+      "coordinate": [
+        1
+      ],
+      "candidate": 0.1875,
+      "reference": 0.1875,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.975e-11
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 1.125,
+      "reference": 1.125,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.135e-10
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": -0.75,
+      "reference": -0.75,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.6e-11
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        0,
+        2
+      ],
+      "candidate": 0.625,
+      "reference": 0.625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.35e-11
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        0,
+        3
+      ],
+      "candidate": -0.5,
+      "reference": -0.5,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 5.1000000000000005e-11
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 0.625,
+      "reference": 0.625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.35e-11
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": 0.75,
+      "reference": 0.75,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.6e-11
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        1,
+        2
+      ],
+      "candidate": -0.625,
+      "reference": -0.625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.35e-11
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        1,
+        3
+      ],
+      "candidate": 1.25,
+      "reference": 1.25,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.26e-10
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": 0.625,
+      "reference": 0.625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.35e-11
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": -1.75,
+      "reference": -1.75,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.76e-10
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        2,
+        2
+      ],
+      "candidate": 1.625,
+      "reference": 1.625,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.635e-10
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        2,
+        3
+      ],
+      "candidate": -1.25,
+      "reference": -1.25,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.26e-10
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": -0.125,
+      "reference": -0.125,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.35e-11
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.5,
+      "reference": 0.5,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 5.1000000000000005e-11
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        3,
+        2
+      ],
+      "candidate": -0.25,
+      "reference": -0.25,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 2.6e-11
+    },
+    {
+      "field": "mlp_tp_sp/U",
+      "coordinate": [
+        3,
+        3
+      ],
+      "candidate": 1.375,
+      "reference": 1.375,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.385e-10
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.97841866822109,
+      "reference": 0.97841866822109,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 9.884186682210901e-11
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": -0.16997051428265114,
+      "reference": -0.16997051428265111,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.799705142826511e-11
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        0,
+        2
+      ],
+      "candidate": 0.45875904434456216,
+      "reference": 0.45875904434456216,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.687590443445622e-11
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        0,
+        3
+      ],
+      "candidate": -0.15426876936299347,
+      "reference": -0.15426876936299344,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.6426876936299343e-11
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 0.45875904434456216,
+      "reference": 0.45875904434456216,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.687590443445622e-11
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": 0.5800294857173488,
+      "reference": 0.5800294857173489,
+      "passed": true,
+      "absolute_error": 1.1102230246251565e-16,
+      "allowed_error": 5.90029485717349e-11
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        1,
+        2
+      ],
+      "candidate": -0.16624095565543784,
+      "reference": -0.16624095565543784,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.7624095565543784e-11
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        1,
+        3
+      ],
+      "candidate": 1.1179377829164308,
+      "reference": 1.117937782916431,
+      "passed": true,
+      "absolute_error": 2.220446049250313e-16,
+      "allowed_error": 1.127937782916431e-10
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": 0.45875904434456216,
+      "reference": 0.45875904434456216,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.687590443445622e-11
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": -0.07010352451167995,
+      "reference": -0.07010352451167995,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 8.010352451167995e-12
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        2,
+        2
+      ],
+      "candidate": 1.540367920950268,
+      "reference": 1.5403679209502683,
+      "passed": true,
+      "absolute_error": 2.220446049250313e-16,
+      "allowed_error": 1.5503679209502684e-10
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        2,
+        3
+      ],
+      "candidate": -0.13206221708356913,
+      "reference": -0.13206221708356905,
+      "passed": true,
+      "absolute_error": 8.326672684688674e-17,
+      "allowed_error": 1.4206221708356906e-11
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": -0.056282721896235885,
+      "reference": -0.056282721896235885,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.628272189623589e-12
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.3457312306370065,
+      "reference": 0.34573123063700656,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 3.557312306370066e-11
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        3,
+        2
+      ],
+      "candidate": -0.10032341857926907,
+      "reference": -0.10032341857926907,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.1032341857926908e-11
+    },
+    {
+      "field": "mlp_tp_sp/H",
+      "coordinate": [
+        3,
+        3
+      ],
+      "candidate": 1.2587221317669133,
+      "reference": 1.2587221317669135,
+      "passed": true,
+      "absolute_error": 2.220446049250313e-16,
+      "allowed_error": 1.2687221317669136e-10
+    },
+    {
+      "field": "mlp_tp_sp/Z",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.30129210531486444,
+      "reference": 0.30129210531486444,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 3.112921053148645e-11
+    },
+    {
+      "field": "mlp_tp_sp/Z",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": -0.878976398214828,
+      "reference": -0.878976398214828,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 8.88976398214828e-11
+    },
+    {
+      "field": "mlp_tp_sp/Z",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 1.4220139314464566,
+      "reference": 1.4220139314464566,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.4320139314464566e-10
+    },
+    {
+      "field": "mlp_tp_sp/Z",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": -0.00446349819858799,
+      "reference": -0.004463498198587823,
+      "passed": true,
+      "absolute_error": 1.6653345369377348e-16,
+      "allowed_error": 1.4463498198587822e-12
+    },
+    {
+      "field": "mlp_tp_sp/Z",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": -0.39392351708542517,
+      "reference": -0.3939235170854253,
+      "passed": true,
+      "absolute_error": 1.1102230246251565e-16,
+      "allowed_error": 4.039235170854253e-11
+    },
+    {
+      "field": "mlp_tp_sp/Z",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": 0.48795990669843436,
+      "reference": 0.4879599066984346,
+      "passed": true,
+      "absolute_error": 2.220446049250313e-16,
+      "allowed_error": 4.9795990669843464e-11
+    },
+    {
+      "field": "mlp_tp_sp/Z",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": 0.9324321119202514,
+      "reference": 0.9324321119202515,
+      "passed": true,
+      "absolute_error": 1.1102230246251565e-16,
+      "allowed_error": 9.424321119202516e-11
+    },
+    {
+      "field": "mlp_tp_sp/Z",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.5718340315044923,
+      "reference": 0.5718340315044925,
+      "passed": true,
+      "absolute_error": 2.220446049250313e-16,
+      "allowed_error": 5.818340315044926e-11
+    },
+    {
+      "field": "mlp_tp_sp/L",
+      "coordinate": [],
+      "candidate": 0.5132453269009873,
+      "reference": 0.5132453269009875,
+      "passed": true,
+      "absolute_error": 1.1102230246251565e-16,
+      "allowed_error": 5.232453269009875e-11
+    },
+    {
+      "field": "mlp_tp_sp/dX",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.22557413492054376,
+      "reference": 0.22557413492054382,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 2.355741349205438e-11
+    },
+    {
+      "field": "mlp_tp_sp/dX",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": 0.34410913497924234,
+      "reference": 0.3441091349792423,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 3.5410913497924233e-11
+    },
+    {
+      "field": "mlp_tp_sp/dX",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": -0.4233789983352175,
+      "reference": -0.4233789983352175,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.333789983352176e-11
+    },
+    {
+      "field": "mlp_tp_sp/dX",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": 0.13107994825809893,
+      "reference": 0.13107994825809896,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.4107994825809896e-11
+    },
+    {
+      "field": "mlp_tp_sp/dX",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": -0.18560425556661178,
+      "reference": -0.18560425556661175,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.9560425556661176e-11
+    },
+    {
+      "field": "mlp_tp_sp/dX",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": -0.33835253411506117,
+      "reference": -0.33835253411506117,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 3.483525341150612e-11
+    },
+    {
+      "field": "mlp_tp_sp/dX",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": -0.005673016419310301,
+      "reference": -0.005673016419310312,
+      "passed": true,
+      "absolute_error": 1.0408340855860843e-17,
+      "allowed_error": 1.5673016419310312e-12
+    },
+    {
+      "field": "mlp_tp_sp/dX",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.15324969758773221,
+      "reference": 0.15324969758773221,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.6324969758773222e-11
+    },
+    {
+      "field": "mlp_tp_sp/dA",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.017189029247530227,
+      "reference": 0.017189029247530255,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 2.7189029247530257e-12
+    },
+    {
+      "field": "mlp_tp_sp/dA",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": -0.02300667071077763,
+      "reference": -0.023006670710777655,
+      "passed": true,
+      "absolute_error": 2.42861286636753e-17,
+      "allowed_error": 3.3006670710777654e-12
+    },
+    {
+      "field": "mlp_tp_sp/dA",
+      "coordinate": [
+        0,
+        2
+      ],
+      "candidate": 0.05645609184267244,
+      "reference": 0.056456091842672466,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 6.6456091842672464e-12
+    },
+    {
+      "field": "mlp_tp_sp/dA",
+      "coordinate": [
+        0,
+        3
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "mlp_tp_sp/dA",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 0.054396225153089714,
+      "reference": 0.05439622515308973,
+      "passed": true,
+      "absolute_error": 1.3877787807814457e-17,
+      "allowed_error": 6.439622515308973e-12
+    },
+    {
+      "field": "mlp_tp_sp/dA",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": 0.14807925929772434,
+      "reference": 0.14807925929772436,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.5807925929772437e-11
+    },
+    {
+      "field": "mlp_tp_sp/dA",
+      "coordinate": [
+        1,
+        2
+      ],
+      "candidate": -0.25237424545340387,
+      "reference": -0.25237424545340387,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 2.6237424545340388e-11
+    },
+    {
+      "field": "mlp_tp_sp/dA",
+      "coordinate": [
+        1,
+        3
+      ],
+      "candidate": 0.15787428511913748,
+      "reference": 0.1578742851191375,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.6787428511913753e-11
+    },
+    {
+      "field": "mlp_tp_sp/da",
+      "coordinate": [
+        0
+      ],
+      "candidate": -0.11309575663547686,
+      "reference": -0.1130957566354768,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 1.230957566354768e-11
+    },
+    {
+      "field": "mlp_tp_sp/da",
+      "coordinate": [
+        1
+      ],
+      "candidate": 0.24421996339552846,
+      "reference": 0.24421996339552846,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 2.5421996339552846e-11
+    },
+    {
+      "field": "mlp_tp_sp/da",
+      "coordinate": [
+        2
+      ],
+      "candidate": 0.015991552207130867,
+      "reference": 0.015991552207130902,
+      "passed": true,
+      "absolute_error": 3.469446951953614e-17,
+      "allowed_error": 2.59915522071309e-12
+    },
+    {
+      "field": "mlp_tp_sp/da",
+      "coordinate": [
+        3
+      ],
+      "candidate": 0.15787428511913748,
+      "reference": 0.1578742851191375,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.6787428511913753e-11
+    },
+    {
+      "field": "mlp_tp_sp/dB",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.15155200600363763,
+      "reference": 0.1515520060036376,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.615520060036376e-11
+    },
+    {
+      "field": "mlp_tp_sp/dB",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": 0.0532499782200893,
+      "reference": 0.0532499782200893,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.32499782200893e-12
+    },
+    {
+      "field": "mlp_tp_sp/dB",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 0.054501499244217315,
+      "reference": 0.05450149924421733,
+      "passed": true,
+      "absolute_error": 1.3877787807814457e-17,
+      "allowed_error": 6.450149924421733e-12
+    },
+    {
+      "field": "mlp_tp_sp/dB",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": 0.1358825432358957,
+      "reference": 0.13588254323589571,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.4588254323589574e-11
+    },
+    {
+      "field": "mlp_tp_sp/dB",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": -0.29333270620229995,
+      "reference": -0.2933327062023,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 3.033327062023e-11
+    },
+    {
+      "field": "mlp_tp_sp/dB",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": 0.09991108432305809,
+      "reference": 0.09991108432305812,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.0991108432305813e-11
+    },
+    {
+      "field": "mlp_tp_sp/dB",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": 0.221659739833285,
+      "reference": 0.22165973983328502,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 2.3165973983328503e-11
+    },
+    {
+      "field": "mlp_tp_sp/dB",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.2035901315286036,
+      "reference": 0.2035901315286037,
+      "passed": true,
+      "absolute_error": 8.326672684688674e-17,
+      "allowed_error": 2.135901315286037e-11
+    },
+    {
+      "field": "mlp_tp_sp/dc",
+      "coordinate": [
+        0
+      ],
+      "candidate": 0.1875,
+      "reference": 0.1875,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.975e-11
+    },
+    {
+      "field": "mlp_tp_sp/dc",
+      "coordinate": [
+        1
+      ],
+      "candidate": 0.1875,
+      "reference": 0.1875,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.975e-11
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.7071067811865475,
+      "reference": 0.7071067811865475,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.171067811865475e-11
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        0,
+        2
+      ],
+      "candidate": 0.7071067811865475,
+      "reference": 0.7071067811865475,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.171067811865475e-11
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        0,
+        3
+      ],
+      "candidate": -0.7071067811865475,
+      "reference": -0.7071067811865475,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.171067811865475e-11
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": 0.7071067811865475,
+      "reference": 0.7071067811865475,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.171067811865475e-11
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        1,
+        2
+      ],
+      "candidate": -0.7071067811865475,
+      "reference": -0.7071067811865475,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.171067811865475e-11
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        1,
+        3
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": 0.7071067811865475,
+      "reference": 0.7071067811865475,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.171067811865475e-11
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": 0.7071067811865475,
+      "reference": 0.7071067811865475,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.171067811865475e-11
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        2,
+        2
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        2,
+        3
+      ],
+      "candidate": -0.7071067811865475,
+      "reference": -0.7071067811865475,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.171067811865475e-11
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": -0.7071067811865475,
+      "reference": -0.7071067811865475,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.171067811865475e-11
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.7071067811865475,
+      "reference": 0.7071067811865475,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.171067811865475e-11
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        3,
+        2
+      ],
+      "candidate": -1.414213562373095,
+      "reference": -1.414213562373095,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.424213562373095e-10
+    },
+    {
+      "field": "attention_cp/raw_scores",
+      "coordinate": [
+        3,
+        3
+      ],
+      "candidate": 0.7071067811865475,
+      "reference": 0.7071067811865475,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.171067811865475e-11
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 1.0,
+      "reference": 1.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.01e-10
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        0,
+        2
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        0,
+        3
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 0.3302384506733431,
+      "reference": 0.33023845067334306,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 3.402384506733431e-11
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": 0.6697615493266569,
+      "reference": 0.6697615493266569,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.797615493266569e-11
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        1,
+        2
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        1,
+        3
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": 0.4011120926797859,
+      "reference": 0.4011120926797859,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.1111209267978595e-11
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": 0.4011120926797859,
+      "reference": 0.4011120926797859,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.1111209267978595e-11
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        2,
+        2
+      ],
+      "candidate": 0.1977758146404282,
+      "reference": 0.1977758146404282,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 2.0777581464042822e-11
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        2,
+        3
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": 0.10288521577536422,
+      "reference": 0.10288521577536422,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.1288521577536423e-11
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.42319265275918005,
+      "reference": 0.42319265275918005,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.331926527591801e-11
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        3,
+        2
+      ],
+      "candidate": 0.05072947870627572,
+      "reference": 0.05072947870627572,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.072947870627572e-12
+    },
+    {
+      "field": "attention_cp/P",
+      "coordinate": [
+        3,
+        3
+      ],
+      "candidate": 0.42319265275918005,
+      "reference": 0.42319265275918005,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.331926527591801e-11
+    },
+    {
+      "field": "attention_cp/O",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "attention_cp/O",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": 1.0,
+      "reference": 1.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.01e-10
+    },
+    {
+      "field": "attention_cp/O",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 1.3395230986533138,
+      "reference": 1.3395230986533138,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.349523098653314e-10
+    },
+    {
+      "field": "attention_cp/O",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": -0.33952309865331376,
+      "reference": -0.3395230986533138,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 3.4952309865331386e-11
+    },
+    {
+      "field": "attention_cp/O",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": 0.6044483707191437,
+      "reference": 0.6044483707191437,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.144483707191438e-11
+    },
+    {
+      "field": "attention_cp/O",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": 0.3955516292808564,
+      "reference": 0.39555162928085635,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 4.055516292808564e-11
+    },
+    {
+      "field": "attention_cp/O",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": 1.2188484795712644,
+      "reference": 1.2188484795712644,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.2288484795712645e-10
+    },
+    {
+      "field": "attention_cp/O",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": -0.21884847957126435,
+      "reference": -0.2188484795712644,
+      "passed": true,
+      "absolute_error": 5.551115123125783e-17,
+      "allowed_error": 2.288484795712644e-11
+    },
+    {
+      "field": "attention_cp/L",
+      "coordinate": [],
+      "candidate": -0.07382064624415917,
+      "reference": -0.07382064624415918,
+      "passed": true,
+      "absolute_error": 1.3877787807814457e-17,
+      "allowed_error": 8.382064624415918e-12
+    },
+    {
+      "field": "attention_cp/dQ",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "attention_cp/dQ",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": 0.0,
+      "reference": 0.0,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1e-12
+    },
+    {
+      "field": "attention_cp/dQ",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 0.0390996491362776,
+      "reference": 0.039099649136277594,
+      "passed": true,
+      "absolute_error": 6.938893903907228e-18,
+      "allowed_error": 4.909964913627759e-12
+    },
+    {
+      "field": "attention_cp/dQ",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": -0.0390996491362776,
+      "reference": -0.039099649136277594,
+      "passed": true,
+      "absolute_error": 6.938893903907228e-18,
+      "allowed_error": 4.909964913627759e-12
+    },
+    {
+      "field": "attention_cp/dQ",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": 0.14843213465693247,
+      "reference": 0.14843213465693245,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 1.5843213465693244e-11
+    },
+    {
+      "field": "attention_cp/dQ",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": -0.23257459340844472,
+      "reference": -0.23257459340844475,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 2.4257459340844475e-11
+    },
+    {
+      "field": "attention_cp/dQ",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": 0.025694041331539175,
+      "reference": 0.025694041331539175,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 3.5694041331539172e-12
+    },
+    {
+      "field": "attention_cp/dQ",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": -0.07833657918157097,
+      "reference": -0.07833657918157097,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 8.833657918157098e-12
+    },
+    {
+      "field": "attention_cp/dK",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.04212161512686696,
+      "reference": 0.04212161512686697,
+      "passed": true,
+      "absolute_error": 6.938893903907228e-18,
+      "allowed_error": 5.212161512686697e-12
+    },
+    {
+      "field": "attention_cp/dK",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": 0.125557385820251,
+      "reference": 0.125557385820251,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.35557385820251e-11
+    },
+    {
+      "field": "attention_cp/dK",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": -0.08999372179402938,
+      "reference": -0.0899937217940294,
+      "passed": true,
+      "absolute_error": 1.3877787807814457e-17,
+      "allowed_error": 9.99937217940294e-12
+    },
+    {
+      "field": "attention_cp/dK",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": -0.24597019665611314,
+      "reference": -0.24597019665611314,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 2.5597019665611316e-11
+    },
+    {
+      "field": "attention_cp/dK",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": 0.06424429243284437,
+      "reference": 0.06424429243284437,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.424429243284437e-12
+    },
+    {
+      "field": "attention_cp/dK",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": 0.10404062507018019,
+      "reference": 0.10404062507018018,
+      "passed": true,
+      "absolute_error": 1.3877787807814457e-17,
+      "allowed_error": 1.1404062507018018e-11
+    },
+    {
+      "field": "attention_cp/dK",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": -0.01637218576568195,
+      "reference": -0.01637218576568195,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 2.637218576568195e-12
+    },
+    {
+      "field": "attention_cp/dK",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.01637218576568195,
+      "reference": 0.01637218576568195,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 2.637218576568195e-12
+    },
+    {
+      "field": "attention_cp/dV",
+      "coordinate": [
+        0,
+        0
+      ],
+      "candidate": 0.21672308710806246,
+      "reference": 0.21672308710806243,
+      "passed": true,
+      "absolute_error": 2.7755575615628914e-17,
+      "allowed_error": 2.2672308710806245e-11
+    },
+    {
+      "field": "attention_cp/dV",
+      "coordinate": [
+        0,
+        1
+      ],
+      "candidate": -0.06585876785900888,
+      "reference": -0.06585876785900888,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 7.585876785900888e-12
+    },
+    {
+      "field": "attention_cp/dV",
+      "coordinate": [
+        1,
+        0
+      ],
+      "candidate": 0.08924033368568064,
+      "reference": 0.08924033368568064,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 9.924033368568064e-12
+    },
+    {
+      "field": "attention_cp/dV",
+      "coordinate": [
+        1,
+        1
+      ],
+      "candidate": 0.4291757252962275,
+      "reference": 0.4291757252962275,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.391757252962275e-11
+    },
+    {
+      "field": "attention_cp/dV",
+      "coordinate": [
+        2,
+        0
+      ],
+      "candidate": -0.03676158398353812,
+      "reference": -0.03676158398353812,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 4.676158398353812e-12
+    },
+    {
+      "field": "attention_cp/dV",
+      "coordinate": [
+        2,
+        1
+      ],
+      "candidate": 0.05008671618319138,
+      "reference": 0.05008671618319138,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 6.008671618319138e-12
+    },
+    {
+      "field": "attention_cp/dV",
+      "coordinate": [
+        3,
+        0
+      ],
+      "candidate": 0.10579816318979501,
+      "reference": 0.10579816318979501,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 1.1579816318979502e-11
+    },
+    {
+      "field": "attention_cp/dV",
+      "coordinate": [
+        3,
+        1
+      ],
+      "candidate": 0.21159632637959003,
+      "reference": 0.21159632637959003,
+      "passed": true,
+      "absolute_error": 0.0,
+      "allowed_error": 2.2159632637959004e-11
+    }
+  ],
+  "paths": [
+    {
+      "id": "mlp_dense",
+      "kind": "reference",
+      "complete": true,
+      "status": "complete",
+      "phase_status": {
+        "forward": "complete",
+        "backward": "complete"
+      },
+      "calls": {
+        "forward": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "backward": {
+          "attempted": 1,
+          "completed": 1
+        }
+      },
+      "forward": {
+        "U": [
+          [
+            1.125,
+            -0.75,
+            0.625,
+            -0.5
+          ],
+          [
+            0.625,
+            0.75,
+            -0.625,
+            1.25
+          ],
+          [
+            0.625,
+            -1.75,
+            1.625,
+            -1.25
+          ],
+          [
+            -0.125,
+            0.5,
+            -0.25,
+            1.375
+          ]
+        ],
+        "H": [
+          [
+            0.97841866822109,
+            -0.16997051428265111,
+            0.45875904434456216,
+            -0.15426876936299344
+          ],
+          [
+            0.45875904434456216,
+            0.5800294857173489,
+            -0.16624095565543784,
+            1.117937782916431
+          ],
+          [
+            0.45875904434456216,
+            -0.07010352451167995,
+            1.5403679209502683,
+            -0.13206221708356905
+          ],
+          [
+            -0.056282721896235885,
+            0.34573123063700656,
+            -0.10032341857926907,
+            1.2587221317669135
+          ]
+        ],
+        "Z": [
+          [
+            0.30129210531486444,
+            -0.878976398214828
+          ],
+          [
+            1.4220139314464566,
+            -0.004463498198587823
+          ],
+          [
+            -0.3939235170854253,
+            0.4879599066984346
+          ],
+          [
+            0.9324321119202515,
+            0.5718340315044925
+          ]
+        ],
+        "L": 0.5132453269009875
+      },
+      "backward": {
+        "gradients": {
+          "X": [
+            [
+              0.22557413492054382,
+              0.3441091349792423
+            ],
+            [
+              -0.4233789983352175,
+              0.13107994825809896
+            ],
+            [
+              -0.18560425556661175,
+              -0.33835253411506117
+            ],
+            [
+              -0.005673016419310312,
+              0.15324969758773221
+            ]
+          ],
+          "A": [
+            [
+              0.017189029247530255,
+              -0.023006670710777655,
+              0.056456091842672466,
+              0.0
+            ],
+            [
+              0.05439622515308973,
+              0.14807925929772436,
+              -0.25237424545340387,
+              0.1578742851191375
+            ]
+          ],
+          "a": [
+            -0.1130957566354768,
+            0.24421996339552846,
+            0.015991552207130902,
+            0.1578742851191375
+          ],
+          "B": [
+            [
+              0.1515520060036376,
+              0.0532499782200893
+            ],
+            [
+              0.05450149924421733,
+              0.13588254323589571
+            ],
+            [
+              -0.2933327062023,
+              0.09991108432305812
+            ],
+            [
+              0.22165973983328502,
+              0.2035901315286037
+            ]
+          ],
+          "c": [
+            0.1875,
+            0.1875
+          ]
+        }
+      }
+    },
+    {
+      "id": "mlp_tp",
+      "kind": "candidate",
+      "complete": true,
+      "status": "complete",
+      "phase_status": {
+        "forward": "complete",
+        "backward": "complete"
+      },
+      "calls": {
+        "forward": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "backward": {
+          "attempted": 1,
+          "completed": 1
+        }
+      },
+      "forward": {
+        "mode": "tp",
+        "owners": [
+          {
+            "rank": 0,
+            "feature_indices": [
+              0,
+              1
+            ],
+            "complete": true,
+            "A": [
+              [
+                1,
+                -0.5
+              ],
+              [
+                0.5,
+                1
+              ]
+            ],
+            "a": [
+              0.125,
+              -0.25
+            ],
+            "B": [
+              [
+                0.5,
+                -1
+              ],
+              [
+                1,
+                0.25
+              ]
+            ],
+            "c_replica": [
+              0.25,
+              -0.125
+            ],
+            "XA": [
+              [
+                1.0,
+                -0.5
+              ],
+              [
+                0.5,
+                1.0
+              ],
+              [
+                0.5,
+                -1.5
+              ],
+              [
+                -0.25,
+                0.75
+              ]
+            ],
+            "XA_complete": true,
+            "U": [
+              [
+                1.125,
+                -0.75
+              ],
+              [
+                0.625,
+                0.75
+              ],
+              [
+                0.625,
+                -1.75
+              ],
+              [
+                -0.125,
+                0.5
+              ]
+            ],
+            "H": [
+              [
+                0.97841866822109,
+                -0.16997051428265114
+              ],
+              [
+                0.45875904434456216,
+                0.5800294857173488
+              ],
+              [
+                0.45875904434456216,
+                -0.07010352451167995
+              ],
+              [
+                -0.056282721896235885,
+                0.3457312306370065
+              ]
+            ],
+            "cdf": [
+              [
+                0.8697054828631912,
+                0.2266273523768682
+              ],
+              [
+                0.7340144709512995,
+                0.7733726476231317
+              ],
+              [
+                0.7340144709512995,
+                0.040059156863817114
+              ],
+              [
+                0.4502617751698871,
+                0.691462461274013
+              ]
+            ],
+            "H_complete": true,
+            "cdf_complete": true,
+            "Z_partial": [
+              [
+                0.31923881982789387,
+                -1.0209112967917529
+              ],
+              [
+                0.8094090078896299,
+                -0.313751672915225
+              ],
+              [
+                0.15927599766060113,
+                -0.47628492547248213
+              ],
+              [
+                0.3175898696888886,
+                0.1427155295554875
+              ]
+            ],
+            "Z_partial_complete": true
+          },
+          {
+            "rank": 1,
+            "feature_indices": [
+              2,
+              3
+            ],
+            "complete": true,
+            "A": [
+              [
+                0.25,
+                -1
+              ],
+              [
+                -1,
+                0.75
+              ]
+            ],
+            "a": [
+              0.375,
+              0.5
+            ],
+            "B": [
+              [
+                -0.5,
+                0.75
+              ],
+              [
+                0.25,
+                0.5
+              ]
+            ],
+            "c_replica": [
+              0.25,
+              -0.125
+            ],
+            "XA": [
+              [
+                0.25,
+                -1.0
+              ],
+              [
+                -1.0,
+                0.75
+              ],
+              [
+                1.25,
+                -1.75
+              ],
+              [
+                -0.625,
+                0.875
+              ]
+            ],
+            "XA_complete": true,
+            "U": [
+              [
+                0.625,
+                -0.5
+              ],
+              [
+                -0.625,
+                1.25
+              ],
+              [
+                1.625,
+                -1.25
+              ],
+              [
+                -0.25,
+                1.375
+              ]
+            ],
+            "H": [
+              [
+                0.45875904434456216,
+                -0.15426876936299347
+              ],
+              [
+                -0.16624095565543784,
+                1.1179377829164308
+              ],
+              [
+                1.540367920950268,
+                -0.13206221708356913
+              ],
+              [
+                -0.10032341857926907,
+                1.2587221317669133
+              ]
+            ],
+            "cdf": [
+              [
+                0.7340144709512995,
+                0.30853753872598694
+              ],
+              [
+                0.26598552904870054,
+                0.8943502263331446
+              ],
+              [
+                0.9479187205847803,
+                0.1056497736668553
+              ],
+              [
+                0.4012936743170763,
+                0.9154342776486641
+              ]
+            ],
+            "H_complete": true,
+            "cdf_complete": true,
+            "Z_partial": [
+              [
+                -0.2679467145130294,
+                0.2669348985769249
+              ],
+              [
+                0.3626049235568266,
+                0.434288174716637
+              ],
+              [
+                -0.8031995147460264,
+                1.0892448321709165
+              ],
+              [
+                0.36484224223136286,
+                0.5541185019490048
+              ]
+            ],
+            "Z_partial_complete": true
+          }
+        ],
+        "token_input_shards": [],
+        "input_ag": [],
+        "output_shards": [],
+        "replicated_inputs": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              -0.5,
+              0.5
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              -0.5,
+              0.5
+            ]
+          ]
+        ],
+        "X_used": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            -0.5,
+            0.5
+          ]
+        ],
+        "partial_sum": [
+          [
+            0.051292105314864445,
+            -0.753976398214828
+          ],
+          [
+            1.1720139314464566,
+            0.12053650180141201
+          ],
+          [
+            -0.6439235170854252,
+            0.6129599066984344
+          ],
+          [
+            0.6824321119202514,
+            0.6968340315044923
+          ]
+        ],
+        "partial_sum_complete": true,
+        "U": [
+          [
+            1.125,
+            -0.75,
+            0.625,
+            -0.5
+          ],
+          [
+            0.625,
+            0.75,
+            -0.625,
+            1.25
+          ],
+          [
+            0.625,
+            -1.75,
+            1.625,
+            -1.25
+          ],
+          [
+            -0.125,
+            0.5,
+            -0.25,
+            1.375
+          ]
+        ],
+        "H": [
+          [
+            0.97841866822109,
+            -0.16997051428265114,
+            0.45875904434456216,
+            -0.15426876936299347
+          ],
+          [
+            0.45875904434456216,
+            0.5800294857173488,
+            -0.16624095565543784,
+            1.1179377829164308
+          ],
+          [
+            0.45875904434456216,
+            -0.07010352451167995,
+            1.540367920950268,
+            -0.13206221708356913
+          ],
+          [
+            -0.056282721896235885,
+            0.3457312306370065,
+            -0.10032341857926907,
+            1.2587221317669133
+          ]
+        ],
+        "Z": [
+          [
+            0.30129210531486444,
+            -0.878976398214828
+          ],
+          [
+            1.4220139314464566,
+            -0.00446349819858799
+          ],
+          [
+            -0.39392351708542517,
+            0.48795990669843436
+          ],
+          [
+            0.9324321119202514,
+            0.5718340315044923
+          ]
+        ],
+        "replicated_outputs": [
+          [
+            [
+              0.30129210531486444,
+              -0.878976398214828
+            ],
+            [
+              1.4220139314464566,
+              -0.00446349819858799
+            ],
+            [
+              -0.39392351708542517,
+              0.48795990669843436
+            ],
+            [
+              0.9324321119202514,
+              0.5718340315044923
+            ]
+          ],
+          [
+            [
+              0.30129210531486444,
+              -0.878976398214828
+            ],
+            [
+              1.4220139314464566,
+              -0.00446349819858799
+            ],
+            [
+              -0.39392351708542517,
+              0.48795990669843436
+            ],
+            [
+              0.9324321119202514,
+              0.5718340315044923
+            ]
+          ]
+        ],
+        "L": 0.5132453269009873,
+        "logical_loss_copies_counted": 1
+      },
+      "backward": {
+        "owners": [
+          {
+            "rank": 0,
+            "feature_indices": [
+              0,
+              1
+            ],
+            "complete": true,
+            "dB": [
+              [
+                0.15155200600363763,
+                0.0532499782200893
+              ],
+              [
+                0.054501499244217315,
+                0.1358825432358957
+              ]
+            ],
+            "dB_complete": true,
+            "dH": [
+              [
+                0.25,
+                0.21875
+              ],
+              [
+                -0.21875,
+                0.125
+              ],
+              [
+                -0.25,
+                -0.21875
+              ],
+              [
+                0.125,
+                0.109375
+              ]
+            ],
+            "dH_complete": true,
+            "gelu_derivative": [
+              [
+                1.1080667093608532,
+                0.000774278260764899
+              ],
+              [
+                0.9391150762952839,
+                0.9992257217392351
+              ],
+              [
+                0.9391150762952839,
+                -0.11092615108257806
+              ],
+              [
+                0.4007820643017934,
+                0.8674951246561627
+              ]
+            ],
+            "dU": [
+              [
+                0.2770166773402133,
+                0.00016937336954232166
+              ],
+              [
+                -0.20543142293959335,
+                0.12490321521740438
+              ],
+              [
+                -0.23477876907382098,
+                0.02426509554931395
+              ],
+              [
+                0.05009775803772418,
+                0.0948822792592678
+              ]
+            ],
+            "gelu_derivative_complete": true,
+            "dU_complete": true,
+            "dA": [
+              [
+                0.017189029247530227,
+                -0.02300667071077763
+              ],
+              [
+                0.054396225153089714,
+                0.14807925929772434
+              ]
+            ],
+            "dA_complete": true,
+            "da": [
+              -0.11309575663547686,
+              0.24421996339552846
+            ],
+            "dX_partial": [
+              [
+                0.2769319906554421,
+                0.13867771203964896
+              ],
+              [
+                -0.26788303054829554,
+                0.02218750374760771
+              ],
+              [
+                -0.24691131684847795,
+                -0.09312428898759653
+              ],
+              [
+                0.0026566184080902763,
+                0.11993115827812989
+              ]
+            ],
+            "dX_partial_complete": true
+          },
+          {
+            "rank": 1,
+            "feature_indices": [
+              2,
+              3
+            ],
+            "complete": true,
+            "dB": [
+              [
+                -0.29333270620229995,
+                0.09991108432305809
+              ],
+              [
+                0.221659739833285,
+                0.2035901315286036
+              ]
+            ],
+            "dB_complete": true,
+            "dH": [
+              [
+                -0.21875,
+                0.0
+              ],
+              [
+                0.15625,
+                0.140625
+              ],
+              [
+                0.21875,
+                0.0
+              ],
+              [
+                -0.109375,
+                0.0
+              ]
+            ],
+            "dH_complete": true,
+            "gelu_derivative": [
+              [
+                0.9391150762952839,
+                0.13250487534383718
+              ],
+              [
+                0.060884923704716126,
+                1.122661583069422
+              ],
+              [
+                1.1210434062969812,
+                -0.12266158306942213
+              ],
+              [
+                0.30462664511636395,
+                1.1285761426538172
+              ]
+            ],
+            "dU": [
+              [
+                -0.20543142293959335,
+                0.0
+              ],
+              [
+                0.009513269328861894,
+                0.15787428511913748
+              ],
+              [
+                0.24522824512746463,
+                -0.0
+              ],
+              [
+                -0.03331853930960231,
+                0.0
+              ]
+            ],
+            "gelu_derivative_complete": true,
+            "dU_complete": true,
+            "dA": [
+              [
+                0.05645609184267244,
+                0.0
+              ],
+              [
+                -0.25237424545340387,
+                0.15787428511913748
+              ]
+            ],
+            "dA_complete": true,
+            "da": [
+              0.015991552207130867,
+              0.15787428511913748
+            ],
+            "dX_partial": [
+              [
+                -0.05135785573489834,
+                0.20543142293959335
+              ],
+              [
+                -0.155495967786922,
+                0.10889244451049121
+              ],
+              [
+                0.06130706128186616,
+                -0.24522824512746463
+              ],
+              [
+                -0.008329634827400578,
+                0.03331853930960231
+              ]
+            ],
+            "dX_partial_complete": true
+          }
+        ],
+        "upstream_shards": [],
+        "upstream_ag": [],
+        "input_gradient_shards": [],
+        "c_partials": [
+          {
+            "rank": 0,
+            "global_rows": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "dc": [
+              0.1875,
+              0.1875
+            ],
+            "meaning": "same logical gradient replica"
+          },
+          {
+            "rank": 1,
+            "global_rows": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "dc": [
+              0.1875,
+              0.1875
+            ],
+            "meaning": "same logical gradient replica"
+          }
+        ],
+        "dZ_used": [
+          [
+            0.25,
+            -0.125
+          ],
+          [
+            0.0625,
+            0.25
+          ],
+          [
+            -0.25,
+            0.125
+          ],
+          [
+            0.125,
+            -0.0625
+          ]
+        ],
+        "dX_sum": [
+          [
+            0.22557413492054376,
+            0.34410913497924234
+          ],
+          [
+            -0.4233789983352175,
+            0.13107994825809893
+          ],
+          [
+            -0.18560425556661178,
+            -0.33835253411506117
+          ],
+          [
+            -0.005673016419310301,
+            0.15324969758773221
+          ]
+        ],
+        "dX_sum_complete": true,
+        "gradients": {
+          "X": [
+            [
+              0.22557413492054376,
+              0.34410913497924234
+            ],
+            [
+              -0.4233789983352175,
+              0.13107994825809893
+            ],
+            [
+              -0.18560425556661178,
+              -0.33835253411506117
+            ],
+            [
+              -0.005673016419310301,
+              0.15324969758773221
+            ]
+          ],
+          "A": [
+            [
+              0.017189029247530227,
+              -0.02300667071077763,
+              0.05645609184267244,
+              0.0
+            ],
+            [
+              0.054396225153089714,
+              0.14807925929772434,
+              -0.25237424545340387,
+              0.15787428511913748
+            ]
+          ],
+          "a": [
+            -0.11309575663547686,
+            0.24421996339552846,
+            0.015991552207130867,
+            0.15787428511913748
+          ],
+          "B": [
+            [
+              0.15155200600363763,
+              0.0532499782200893
+            ],
+            [
+              0.054501499244217315,
+              0.1358825432358957
+            ],
+            [
+              -0.29333270620229995,
+              0.09991108432305809
+            ],
+            [
+              0.221659739833285,
+              0.2035901315286036
+            ]
+          ],
+          "c": [
+            0.1875,
+            0.1875
+          ]
+        },
+        "replicated_input_gradients": [
+          [
+            [
+              0.22557413492054376,
+              0.34410913497924234
+            ],
+            [
+              -0.4233789983352175,
+              0.13107994825809893
+            ],
+            [
+              -0.18560425556661178,
+              -0.33835253411506117
+            ],
+            [
+              -0.005673016419310301,
+              0.15324969758773221
+            ]
+          ],
+          [
+            [
+              0.22557413492054376,
+              0.34410913497924234
+            ],
+            [
+              -0.4233789983352175,
+              0.13107994825809893
+            ],
+            [
+              -0.18560425556661178,
+              -0.33835253411506117
+            ],
+            [
+              -0.005673016419310301,
+              0.15324969758773221
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mlp_tp_sp",
+      "kind": "candidate",
+      "complete": true,
+      "status": "complete",
+      "phase_status": {
+        "forward": "complete",
+        "backward": "complete"
+      },
+      "calls": {
+        "forward": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "backward": {
+          "attempted": 1,
+          "completed": 1
+        }
+      },
+      "forward": {
+        "mode": "tp_sp",
+        "owners": [
+          {
+            "rank": 0,
+            "feature_indices": [
+              0,
+              1
+            ],
+            "complete": true,
+            "A": [
+              [
+                1,
+                -0.5
+              ],
+              [
+                0.5,
+                1
+              ]
+            ],
+            "a": [
+              0.125,
+              -0.25
+            ],
+            "B": [
+              [
+                0.5,
+                -1
+              ],
+              [
+                1,
+                0.25
+              ]
+            ],
+            "c_replica": [
+              0.25,
+              -0.125
+            ],
+            "XA": [
+              [
+                1.0,
+                -0.5
+              ],
+              [
+                0.5,
+                1.0
+              ],
+              [
+                0.5,
+                -1.5
+              ],
+              [
+                -0.25,
+                0.75
+              ]
+            ],
+            "XA_complete": true,
+            "U": [
+              [
+                1.125,
+                -0.75
+              ],
+              [
+                0.625,
+                0.75
+              ],
+              [
+                0.625,
+                -1.75
+              ],
+              [
+                -0.125,
+                0.5
+              ]
+            ],
+            "H": [
+              [
+                0.97841866822109,
+                -0.16997051428265114
+              ],
+              [
+                0.45875904434456216,
+                0.5800294857173488
+              ],
+              [
+                0.45875904434456216,
+                -0.07010352451167995
+              ],
+              [
+                -0.056282721896235885,
+                0.3457312306370065
+              ]
+            ],
+            "cdf": [
+              [
+                0.8697054828631912,
+                0.2266273523768682
+              ],
+              [
+                0.7340144709512995,
+                0.7733726476231317
+              ],
+              [
+                0.7340144709512995,
+                0.040059156863817114
+              ],
+              [
+                0.4502617751698871,
+                0.691462461274013
+              ]
+            ],
+            "H_complete": true,
+            "cdf_complete": true,
+            "Z_partial": [
+              [
+                0.31923881982789387,
+                -1.0209112967917529
+              ],
+              [
+                0.8094090078896299,
+                -0.313751672915225
+              ],
+              [
+                0.15927599766060113,
+                -0.47628492547248213
+              ],
+              [
+                0.3175898696888886,
+                0.1427155295554875
+              ]
+            ],
+            "Z_partial_complete": true
+          },
+          {
+            "rank": 1,
+            "feature_indices": [
+              2,
+              3
+            ],
+            "complete": true,
+            "A": [
+              [
+                0.25,
+                -1
+              ],
+              [
+                -1,
+                0.75
+              ]
+            ],
+            "a": [
+              0.375,
+              0.5
+            ],
+            "B": [
+              [
+                -0.5,
+                0.75
+              ],
+              [
+                0.25,
+                0.5
+              ]
+            ],
+            "c_replica": [
+              0.25,
+              -0.125
+            ],
+            "XA": [
+              [
+                0.25,
+                -1.0
+              ],
+              [
+                -1.0,
+                0.75
+              ],
+              [
+                1.25,
+                -1.75
+              ],
+              [
+                -0.625,
+                0.875
+              ]
+            ],
+            "XA_complete": true,
+            "U": [
+              [
+                0.625,
+                -0.5
+              ],
+              [
+                -0.625,
+                1.25
+              ],
+              [
+                1.625,
+                -1.25
+              ],
+              [
+                -0.25,
+                1.375
+              ]
+            ],
+            "H": [
+              [
+                0.45875904434456216,
+                -0.15426876936299347
+              ],
+              [
+                -0.16624095565543784,
+                1.1179377829164308
+              ],
+              [
+                1.540367920950268,
+                -0.13206221708356913
+              ],
+              [
+                -0.10032341857926907,
+                1.2587221317669133
+              ]
+            ],
+            "cdf": [
+              [
+                0.7340144709512995,
+                0.30853753872598694
+              ],
+              [
+                0.26598552904870054,
+                0.8943502263331446
+              ],
+              [
+                0.9479187205847803,
+                0.1056497736668553
+              ],
+              [
+                0.4012936743170763,
+                0.9154342776486641
+              ]
+            ],
+            "H_complete": true,
+            "cdf_complete": true,
+            "Z_partial": [
+              [
+                -0.2679467145130294,
+                0.2669348985769249
+              ],
+              [
+                0.3626049235568266,
+                0.434288174716637
+              ],
+              [
+                -0.8031995147460264,
+                1.0892448321709165
+              ],
+              [
+                0.36484224223136286,
+                0.5541185019490048
+              ]
+            ],
+            "Z_partial_complete": true
+          }
+        ],
+        "token_input_shards": [
+          {
+            "rank": 0,
+            "global_rows": [
+              0,
+              1
+            ],
+            "X": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "rank": 1,
+            "global_rows": [
+              2,
+              3
+            ],
+            "X": [
+              [
+                1,
+                -1
+              ],
+              [
+                -0.5,
+                0.5
+              ]
+            ]
+          }
+        ],
+        "input_ag": [
+          {
+            "source_owner": 0,
+            "global_row": 0,
+            "values": [
+              1,
+              0
+            ]
+          },
+          {
+            "source_owner": 0,
+            "global_row": 1,
+            "values": [
+              0,
+              1
+            ]
+          },
+          {
+            "source_owner": 1,
+            "global_row": 2,
+            "values": [
+              1,
+              -1
+            ]
+          },
+          {
+            "source_owner": 1,
+            "global_row": 3,
+            "values": [
+              -0.5,
+              0.5
+            ]
+          }
+        ],
+        "output_shards": [
+          {
+            "rank": 0,
+            "global_rows": [
+              0,
+              1
+            ],
+            "rs_partial_sum": [
+              [
+                0.051292105314864445,
+                -0.753976398214828
+              ],
+              [
+                1.1720139314464566,
+                0.12053650180141201
+              ]
+            ],
+            "Z": [
+              [
+                0.30129210531486444,
+                -0.878976398214828
+              ],
+              [
+                1.4220139314464566,
+                -0.00446349819858799
+              ]
+            ],
+            "local_loss": 0.27295507227132615
+          },
+          {
+            "rank": 1,
+            "global_rows": [
+              2,
+              3
+            ],
+            "rs_partial_sum": [
+              [
+                -0.6439235170854252,
+                0.6129599066984344
+              ],
+              [
+                0.6824321119202514,
+                0.6968340315044923
+              ]
+            ],
+            "Z": [
+              [
+                -0.39392351708542517,
+                0.48795990669843436
+              ],
+              [
+                0.9324321119202514,
+                0.5718340315044923
+              ]
+            ],
+            "local_loss": 0.24029025462966125
+          }
+        ],
+        "X_used": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            -0.5,
+            0.5
+          ]
+        ],
+        "partial_sum": [
+          [
+            0.051292105314864445,
+            -0.753976398214828
+          ],
+          [
+            1.1720139314464566,
+            0.12053650180141201
+          ],
+          [
+            -0.6439235170854252,
+            0.6129599066984344
+          ],
+          [
+            0.6824321119202514,
+            0.6968340315044923
+          ]
+        ],
+        "partial_sum_complete": true,
+        "U": [
+          [
+            1.125,
+            -0.75,
+            0.625,
+            -0.5
+          ],
+          [
+            0.625,
+            0.75,
+            -0.625,
+            1.25
+          ],
+          [
+            0.625,
+            -1.75,
+            1.625,
+            -1.25
+          ],
+          [
+            -0.125,
+            0.5,
+            -0.25,
+            1.375
+          ]
+        ],
+        "H": [
+          [
+            0.97841866822109,
+            -0.16997051428265114,
+            0.45875904434456216,
+            -0.15426876936299347
+          ],
+          [
+            0.45875904434456216,
+            0.5800294857173488,
+            -0.16624095565543784,
+            1.1179377829164308
+          ],
+          [
+            0.45875904434456216,
+            -0.07010352451167995,
+            1.540367920950268,
+            -0.13206221708356913
+          ],
+          [
+            -0.056282721896235885,
+            0.3457312306370065,
+            -0.10032341857926907,
+            1.2587221317669133
+          ]
+        ],
+        "Z": [
+          [
+            0.30129210531486444,
+            -0.878976398214828
+          ],
+          [
+            1.4220139314464566,
+            -0.00446349819858799
+          ],
+          [
+            -0.39392351708542517,
+            0.48795990669843436
+          ],
+          [
+            0.9324321119202514,
+            0.5718340315044923
+          ]
+        ],
+        "L": 0.5132453269009873
+      },
+      "backward": {
+        "owners": [
+          {
+            "rank": 0,
+            "feature_indices": [
+              0,
+              1
+            ],
+            "complete": true,
+            "dB": [
+              [
+                0.15155200600363763,
+                0.0532499782200893
+              ],
+              [
+                0.054501499244217315,
+                0.1358825432358957
+              ]
+            ],
+            "dB_complete": true,
+            "dH": [
+              [
+                0.25,
+                0.21875
+              ],
+              [
+                -0.21875,
+                0.125
+              ],
+              [
+                -0.25,
+                -0.21875
+              ],
+              [
+                0.125,
+                0.109375
+              ]
+            ],
+            "dH_complete": true,
+            "gelu_derivative": [
+              [
+                1.1080667093608532,
+                0.000774278260764899
+              ],
+              [
+                0.9391150762952839,
+                0.9992257217392351
+              ],
+              [
+                0.9391150762952839,
+                -0.11092615108257806
+              ],
+              [
+                0.4007820643017934,
+                0.8674951246561627
+              ]
+            ],
+            "dU": [
+              [
+                0.2770166773402133,
+                0.00016937336954232166
+              ],
+              [
+                -0.20543142293959335,
+                0.12490321521740438
+              ],
+              [
+                -0.23477876907382098,
+                0.02426509554931395
+              ],
+              [
+                0.05009775803772418,
+                0.0948822792592678
+              ]
+            ],
+            "gelu_derivative_complete": true,
+            "dU_complete": true,
+            "dA": [
+              [
+                0.017189029247530227,
+                -0.02300667071077763
+              ],
+              [
+                0.054396225153089714,
+                0.14807925929772434
+              ]
+            ],
+            "dA_complete": true,
+            "da": [
+              -0.11309575663547686,
+              0.24421996339552846
+            ],
+            "dX_partial": [
+              [
+                0.2769319906554421,
+                0.13867771203964896
+              ],
+              [
+                -0.26788303054829554,
+                0.02218750374760771
+              ],
+              [
+                -0.24691131684847795,
+                -0.09312428898759653
+              ],
+              [
+                0.0026566184080902763,
+                0.11993115827812989
+              ]
+            ],
+            "dX_partial_complete": true
+          },
+          {
+            "rank": 1,
+            "feature_indices": [
+              2,
+              3
+            ],
+            "complete": true,
+            "dB": [
+              [
+                -0.29333270620229995,
+                0.09991108432305809
+              ],
+              [
+                0.221659739833285,
+                0.2035901315286036
+              ]
+            ],
+            "dB_complete": true,
+            "dH": [
+              [
+                -0.21875,
+                0.0
+              ],
+              [
+                0.15625,
+                0.140625
+              ],
+              [
+                0.21875,
+                0.0
+              ],
+              [
+                -0.109375,
+                0.0
+              ]
+            ],
+            "dH_complete": true,
+            "gelu_derivative": [
+              [
+                0.9391150762952839,
+                0.13250487534383718
+              ],
+              [
+                0.060884923704716126,
+                1.122661583069422
+              ],
+              [
+                1.1210434062969812,
+                -0.12266158306942213
+              ],
+              [
+                0.30462664511636395,
+                1.1285761426538172
+              ]
+            ],
+            "dU": [
+              [
+                -0.20543142293959335,
+                0.0
+              ],
+              [
+                0.009513269328861894,
+                0.15787428511913748
+              ],
+              [
+                0.24522824512746463,
+                -0.0
+              ],
+              [
+                -0.03331853930960231,
+                0.0
+              ]
+            ],
+            "gelu_derivative_complete": true,
+            "dU_complete": true,
+            "dA": [
+              [
+                0.05645609184267244,
+                0.0
+              ],
+              [
+                -0.25237424545340387,
+                0.15787428511913748
+              ]
+            ],
+            "dA_complete": true,
+            "da": [
+              0.015991552207130867,
+              0.15787428511913748
+            ],
+            "dX_partial": [
+              [
+                -0.05135785573489834,
+                0.20543142293959335
+              ],
+              [
+                -0.155495967786922,
+                0.10889244451049121
+              ],
+              [
+                0.06130706128186616,
+                -0.24522824512746463
+              ],
+              [
+                -0.008329634827400578,
+                0.03331853930960231
+              ]
+            ],
+            "dX_partial_complete": true
+          }
+        ],
+        "upstream_shards": [
+          {
+            "rank": 0,
+            "global_rows": [
+              0,
+              1
+            ],
+            "dZ": [
+              [
+                0.25,
+                -0.125
+              ],
+              [
+                0.0625,
+                0.25
+              ]
+            ]
+          },
+          {
+            "rank": 1,
+            "global_rows": [
+              2,
+              3
+            ],
+            "dZ": [
+              [
+                -0.25,
+                0.125
+              ],
+              [
+                0.125,
+                -0.0625
+              ]
+            ]
+          }
+        ],
+        "upstream_ag": [
+          {
+            "source_owner": 0,
+            "global_row": 0,
+            "values": [
+              0.25,
+              -0.125
+            ]
+          },
+          {
+            "source_owner": 0,
+            "global_row": 1,
+            "values": [
+              0.0625,
+              0.25
+            ]
+          },
+          {
+            "source_owner": 1,
+            "global_row": 2,
+            "values": [
+              -0.25,
+              0.125
+            ]
+          },
+          {
+            "source_owner": 1,
+            "global_row": 3,
+            "values": [
+              0.125,
+              -0.0625
+            ]
+          }
+        ],
+        "input_gradient_shards": [
+          {
+            "rank": 0,
+            "global_rows": [
+              0,
+              1
+            ],
+            "dX": [
+              [
+                0.22557413492054376,
+                0.34410913497924234
+              ],
+              [
+                -0.4233789983352175,
+                0.13107994825809893
+              ]
+            ]
+          },
+          {
+            "rank": 1,
+            "global_rows": [
+              2,
+              3
+            ],
+            "dX": [
+              [
+                -0.18560425556661178,
+                -0.33835253411506117
+              ],
+              [
+                -0.005673016419310301,
+                0.15324969758773221
+              ]
+            ]
+          }
+        ],
+        "c_partials": [
+          {
+            "rank": 0,
+            "global_rows": [
+              0,
+              1
+            ],
+            "dc": [
+              0.3125,
+              0.125
+            ],
+            "meaning": "unique token contribution"
+          },
+          {
+            "rank": 1,
+            "global_rows": [
+              2,
+              3
+            ],
+            "dc": [
+              -0.125,
+              0.0625
+            ],
+            "meaning": "unique token contribution"
+          }
+        ],
+        "dZ_used": [
+          [
+            0.25,
+            -0.125
+          ],
+          [
+            0.0625,
+            0.25
+          ],
+          [
+            -0.25,
+            0.125
+          ],
+          [
+            0.125,
+            -0.0625
+          ]
+        ],
+        "dX_sum": [
+          [
+            0.22557413492054376,
+            0.34410913497924234
+          ],
+          [
+            -0.4233789983352175,
+            0.13107994825809893
+          ],
+          [
+            -0.18560425556661178,
+            -0.33835253411506117
+          ],
+          [
+            -0.005673016419310301,
+            0.15324969758773221
+          ]
+        ],
+        "dX_sum_complete": true,
+        "gradients": {
+          "X": [
+            [
+              0.22557413492054376,
+              0.34410913497924234
+            ],
+            [
+              -0.4233789983352175,
+              0.13107994825809893
+            ],
+            [
+              -0.18560425556661178,
+              -0.33835253411506117
+            ],
+            [
+              -0.005673016419310301,
+              0.15324969758773221
+            ]
+          ],
+          "A": [
+            [
+              0.017189029247530227,
+              -0.02300667071077763,
+              0.05645609184267244,
+              0.0
+            ],
+            [
+              0.054396225153089714,
+              0.14807925929772434,
+              -0.25237424545340387,
+              0.15787428511913748
+            ]
+          ],
+          "a": [
+            -0.11309575663547686,
+            0.24421996339552846,
+            0.015991552207130867,
+            0.15787428511913748
+          ],
+          "B": [
+            [
+              0.15155200600363763,
+              0.0532499782200893
+            ],
+            [
+              0.054501499244217315,
+              0.1358825432358957
+            ],
+            [
+              -0.29333270620229995,
+              0.09991108432305809
+            ],
+            [
+              0.221659739833285,
+              0.2035901315286036
+            ]
+          ],
+          "c": [
+            0.1875,
+            0.1875
+          ]
+        },
+        "c_after_sync_replicas": [
+          [
+            0.1875,
+            0.1875
+          ],
+          [
+            0.1875,
+            0.1875
+          ]
+        ]
+      }
+    },
+    {
+      "id": "attention_dense",
+      "kind": "reference",
+      "complete": true,
+      "status": "complete",
+      "phase_status": {
+        "forward": "complete",
+        "backward": "complete"
+      },
+      "calls": {
+        "forward": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "backward": {
+          "attempted": 1,
+          "completed": 1
+        }
+      },
+      "forward": {
+        "raw_scores": [
+          [
+            0.7071067811865475,
+            0.0,
+            0.7071067811865475,
+            -0.7071067811865475
+          ],
+          [
+            0.0,
+            0.7071067811865475,
+            -0.7071067811865475,
+            0.0
+          ],
+          [
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0,
+            -0.7071067811865475
+          ],
+          [
+            -0.7071067811865475,
+            0.7071067811865475,
+            -1.414213562373095,
+            0.7071067811865475
+          ]
+        ],
+        "mask": [
+          [
+            true,
+            false,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "P": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.33023845067334306,
+            0.6697615493266569,
+            0.0,
+            0.0
+          ],
+          [
+            0.4011120926797859,
+            0.4011120926797859,
+            0.1977758146404282,
+            0.0
+          ],
+          [
+            0.10288521577536422,
+            0.42319265275918005,
+            0.05072947870627572,
+            0.42319265275918005
+          ]
+        ],
+        "O": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            1.3395230986533138,
+            -0.3395230986533138
+          ],
+          [
+            0.6044483707191437,
+            0.39555162928085635
+          ],
+          [
+            1.2188484795712644,
+            -0.2188484795712644
+          ]
+        ],
+        "L": -0.07382064624415918
+      },
+      "backward": {
+        "gradients": {
+          "Q": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.039099649136277594,
+              -0.039099649136277594
+            ],
+            [
+              0.14843213465693245,
+              -0.23257459340844475
+            ],
+            [
+              0.025694041331539175,
+              -0.07833657918157097
+            ]
+          ],
+          "K": [
+            [
+              0.04212161512686697,
+              0.125557385820251
+            ],
+            [
+              -0.0899937217940294,
+              -0.24597019665611314
+            ],
+            [
+              0.06424429243284437,
+              0.10404062507018018
+            ],
+            [
+              -0.01637218576568195,
+              0.01637218576568195
+            ]
+          ],
+          "V": [
+            [
+              0.21672308710806243,
+              -0.06585876785900888
+            ],
+            [
+              0.08924033368568064,
+              0.4291757252962275
+            ],
+            [
+              -0.03676158398353812,
+              0.05008671618319138
+            ],
+            [
+              0.10579816318979501,
+              0.21159632637959003
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "attention_cp",
+      "kind": "candidate",
+      "complete": true,
+      "status": "complete",
+      "phase_status": {
+        "forward": "complete",
+        "backward": "complete"
+      },
+      "calls": {
+        "forward": {
+          "attempted": 1,
+          "completed": 1
+        },
+        "backward": {
+          "attempted": 1,
+          "completed": 1
+        }
+      },
+      "forward": {
+        "kv_sources": [
+          {
+            "rank": 0,
+            "global_positions": [
+              0,
+              1
+            ],
+            "K": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "V": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                -1
+              ]
+            ]
+          },
+          {
+            "rank": 1,
+            "global_positions": [
+              2,
+              3
+            ],
+            "K": [
+              [
+                1,
+                -1
+              ],
+              [
+                -1,
+                0
+              ]
+            ],
+            "V": [
+              [
+                -1,
+                2
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        ],
+        "kv_gather": [
+          {
+            "source_owner": 0,
+            "global_position": 0,
+            "K": [
+              1,
+              0
+            ],
+            "V": [
+              0,
+              1
+            ]
+          },
+          {
+            "source_owner": 0,
+            "global_position": 1,
+            "K": [
+              0,
+              1
+            ],
+            "V": [
+              2,
+              -1
+            ]
+          },
+          {
+            "source_owner": 1,
+            "global_position": 2,
+            "K": [
+              1,
+              -1
+            ],
+            "V": [
+              -1,
+              2
+            ]
+          },
+          {
+            "source_owner": 1,
+            "global_position": 3,
+            "K": [
+              -1,
+              0
+            ],
+            "V": [
+              1,
+              0
+            ]
+          }
+        ],
+        "owners": [
+          {
+            "rank": 0,
+            "global_positions": [
+              0,
+              1
+            ],
+            "complete": true,
+            "Q": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "K_all": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                -1,
+                0
+              ]
+            ],
+            "V_all": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                -1
+              ],
+              [
+                -1,
+                2
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "mask": [
+              [
+                true,
+                false,
+                false,
+                false
+              ],
+              [
+                true,
+                true,
+                false,
+                false
+              ]
+            ],
+            "row_max": [
+              0.7071067811865475,
+              0.7071067811865475
+            ],
+            "exp_shifted": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.49306869139523984,
+                1.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "normalizer": [
+              1.0,
+              1.4930686913952398
+            ],
+            "P": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.3302384506733431,
+                0.6697615493266569,
+                0.0,
+                0.0
+              ]
+            ],
+            "raw_scores": [
+              [
+                0.7071067811865475,
+                0.0,
+                0.7071067811865475,
+                -0.7071067811865475
+              ],
+              [
+                0.0,
+                0.7071067811865475,
+                -0.7071067811865475,
+                0.0
+              ]
+            ],
+            "raw_scores_complete": true,
+            "O": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                1.3395230986533138,
+                -0.33952309865331376
+              ]
+            ],
+            "O_complete": true,
+            "local_loss": -0.16744038733166422
+          },
+          {
+            "rank": 1,
+            "global_positions": [
+              2,
+              3
+            ],
+            "complete": true,
+            "Q": [
+              [
+                1,
+                1
+              ],
+              [
+                -1,
+                1
+              ]
+            ],
+            "K_all": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                -1
+              ],
+              [
+                -1,
+                0
+              ]
+            ],
+            "V_all": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                -1
+              ],
+              [
+                -1,
+                2
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "mask": [
+              [
+                true,
+                true,
+                true,
+                false
+              ],
+              [
+                true,
+                true,
+                true,
+                true
+              ]
+            ],
+            "row_max": [
+              0.7071067811865475,
+              0.7071067811865475
+            ],
+            "exp_shifted": [
+              [
+                1.0,
+                1.0,
+                0.49306869139523984,
+                0.0
+              ],
+              [
+                0.24311673443421425,
+                1.0,
+                0.11987325010376206,
+                1.0
+              ]
+            ],
+            "normalizer": [
+              2.49306869139524,
+              2.3629899845379763
+            ],
+            "P": [
+              [
+                0.4011120926797859,
+                0.4011120926797859,
+                0.1977758146404282,
+                0.0
+              ],
+              [
+                0.10288521577536422,
+                0.42319265275918005,
+                0.05072947870627572,
+                0.42319265275918005
+              ]
+            ],
+            "raw_scores": [
+              [
+                0.7071067811865475,
+                0.7071067811865475,
+                0.0,
+                -0.7071067811865475
+              ],
+              [
+                -0.7071067811865475,
+                0.7071067811865475,
+                -1.414213562373095,
+                0.7071067811865475
+              ]
+            ],
+            "raw_scores_complete": true,
+            "O": [
+              [
+                0.6044483707191437,
+                0.3955516292808564
+              ],
+              [
+                1.2188484795712644,
+                -0.21884847957126435
+              ]
+            ],
+            "O_complete": true,
+            "local_loss": 0.09361974108750505
+          }
+        ],
+        "raw_scores": [
+          [
+            0.7071067811865475,
+            0.0,
+            0.7071067811865475,
+            -0.7071067811865475
+          ],
+          [
+            0.0,
+            0.7071067811865475,
+            -0.7071067811865475,
+            0.0
+          ],
+          [
+            0.7071067811865475,
+            0.7071067811865475,
+            0.0,
+            -0.7071067811865475
+          ],
+          [
+            -0.7071067811865475,
+            0.7071067811865475,
+            -1.414213562373095,
+            0.7071067811865475
+          ]
+        ],
+        "P": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.3302384506733431,
+            0.6697615493266569,
+            0.0,
+            0.0
+          ],
+          [
+            0.4011120926797859,
+            0.4011120926797859,
+            0.1977758146404282,
+            0.0
+          ],
+          [
+            0.10288521577536422,
+            0.42319265275918005,
+            0.05072947870627572,
+            0.42319265275918005
+          ]
+        ],
+        "O": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            1.3395230986533138,
+            -0.33952309865331376
+          ],
+          [
+            0.6044483707191437,
+            0.3955516292808564
+          ],
+          [
+            1.2188484795712644,
+            -0.21884847957126435
+          ]
+        ],
+        "mask": [
+          [
+            true,
+            false,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "scale": 0.7071067811865475,
+        "L": -0.07382064624415917,
+        "remote_allowed_mass": [
+          {
+            "query": 2,
+            "query_owner": 1,
+            "remote_key_owner": 0,
+            "keys": [
+              0,
+              1
+            ],
+            "mass": 0.8022241853595719
+          },
+          {
+            "query": 3,
+            "query_owner": 1,
+            "remote_key_owner": 0,
+            "keys": [
+              0,
+              1
+            ],
+            "mass": 0.5260778685345443
+          }
+        ]
+      },
+      "backward": {
+        "owners": [
+          {
+            "rank": 0,
+            "global_positions": [
+              0,
+              1
+            ],
+            "complete": true,
+            "dO": [
+              [
+                0.25,
+                -0.25
+              ],
+              [
+                0.125,
+                0.25
+              ]
+            ],
+            "row_dot": [
+              -0.25,
+              0.08255961266833578
+            ],
+            "E": [
+              [
+                0.0,
+                0.0,
+                -0.0,
+                0.0
+              ],
+              [
+                0.05529525409255326,
+                -0.05529525409255326,
+                0.0,
+                0.0
+              ]
+            ],
+            "D": [
+              [
+                -0.25,
+                0.75,
+                -0.75,
+                0.25
+              ],
+              [
+                0.25,
+                0.0,
+                0.375,
+                0.125
+              ]
+            ],
+            "D_complete": true,
+            "dQ": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0390996491362776,
+                -0.0390996491362776
+              ]
+            ],
+            "dQ_complete": true,
+            "dK_partial": [
+              [
+                0.0,
+                0.0390996491362776
+              ],
+              [
+                0.0,
+                -0.0390996491362776
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "dK_partial_complete": true,
+            "dV_partial": [
+              [
+                0.2912798063341679,
+                -0.16744038733166422
+              ],
+              [
+                0.08372019366583211,
+                0.16744038733166422
+              ],
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            "dV_partial_complete": true
+          },
+          {
+            "rank": 1,
+            "global_positions": [
+              2,
+              3
+            ],
+            "complete": true,
+            "dO": [
+              [
+                -0.25,
+                0.125
+              ],
+              [
+                0.25,
+                0.5
+              ]
+            ],
+            "row_dot": [
+              -0.10166813901967883,
+              0.1952878801071839
+            ],
+            "E": [
+              [
+                0.09091933158601602,
+                -0.20991473792382342,
+                0.11899540633780739,
+                -0.0
+              ],
+              [
+                0.03135037220454104,
+                -0.08264439603427585,
+                0.02814025667421568,
+                0.023153767155519152
+              ]
+            ],
+            "D": [
+              [
+                0.125,
+                -0.625,
+                0.5,
+                -0.25
+              ],
+              [
+                0.5,
+                0.0,
+                0.75,
+                0.25
+              ]
+            ],
+            "D_complete": true,
+            "dQ": [
+              [
+                0.14843213465693247,
+                -0.23257459340844472
+              ],
+              [
+                0.025694041331539175,
+                -0.07833657918157097
+              ]
+            ],
+            "dQ_complete": true,
+            "dK_partial": [
+              [
+                0.04212161512686696,
+                0.0864577366839734
+              ],
+              [
+                -0.08999372179402938,
+                -0.20687054751983555
+              ],
+              [
+                0.06424429243284437,
+                0.10404062507018019
+              ],
+              [
+                -0.01637218576568195,
+                0.01637218576568195
+              ]
+            ],
+            "dK_partial_complete": true,
+            "dV_partial": [
+              [
+                -0.07455671922610543,
+                0.10158161947265534
+              ],
+              [
+                0.005520140019848532,
+                0.2617353379645633
+              ],
+              [
+                -0.03676158398353812,
+                0.05008671618319138
+              ],
+              [
+                0.10579816318979501,
+                0.21159632637959003
+              ]
+            ],
+            "dV_partial_complete": true
+          }
+        ],
+        "kv_gradient_shards": [
+          {
+            "rank": 0,
+            "global_positions": [
+              0,
+              1
+            ],
+            "dK": [
+              [
+                0.04212161512686696,
+                0.125557385820251
+              ],
+              [
+                -0.08999372179402938,
+                -0.24597019665611314
+              ]
+            ],
+            "dV": [
+              [
+                0.21672308710806246,
+                -0.06585876785900888
+              ],
+              [
+                0.08924033368568064,
+                0.4291757252962275
+              ]
+            ]
+          },
+          {
+            "rank": 1,
+            "global_positions": [
+              2,
+              3
+            ],
+            "dK": [
+              [
+                0.06424429243284437,
+                0.10404062507018019
+              ],
+              [
+                -0.01637218576568195,
+                0.01637218576568195
+              ]
+            ],
+            "dV": [
+              [
+                -0.03676158398353812,
+                0.05008671618319138
+              ],
+              [
+                0.10579816318979501,
+                0.21159632637959003
+              ]
+            ]
+          }
+        ],
+        "gradients": {
+          "Q": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0390996491362776,
+              -0.0390996491362776
+            ],
+            [
+              0.14843213465693247,
+              -0.23257459340844472
+            ],
+            [
+              0.025694041331539175,
+              -0.07833657918157097
+            ]
+          ],
+          "K": [
+            [
+              0.04212161512686696,
+              0.125557385820251
+            ],
+            [
+              -0.08999372179402938,
+              -0.24597019665611314
+            ],
+            [
+              0.06424429243284437,
+              0.10404062507018019
+            ],
+            [
+              -0.01637218576568195,
+              0.01637218576568195
+            ]
+          ],
+          "V": [
+            [
+              0.21672308710806246,
+              -0.06585876785900888
+            ],
+            [
+              0.08924033368568064,
+              0.4291757252962275
+            ],
+            [
+              -0.03676158398353812,
+              0.05008671618319138
+            ],
+            [
+              0.10579816318979501,
+              0.21159632637959003
+            ]
+          ]
+        },
+        "dO": [
+          [
+            0.25,
+            -0.25
+          ],
+          [
+            0.125,
+            0.25
+          ],
+          [
+            -0.25,
+            0.125
+          ],
+          [
+            0.25,
+            0.5
+          ]
+        ],
+        "dK_sum": [
+          [
+            0.04212161512686696,
+            0.125557385820251
+          ],
+          [
+            -0.08999372179402938,
+            -0.24597019665611314
+          ],
+          [
+            0.06424429243284437,
+            0.10404062507018019
+          ],
+          [
+            -0.01637218576568195,
+            0.01637218576568195
+          ]
+        ],
+        "dK_sum_complete": true,
+        "dV_sum": [
+          [
+            0.21672308710806246,
+            -0.06585876785900888
+          ],
+          [
+            0.08924033368568064,
+            0.4291757252962275
+          ],
+          [
+            -0.03676158398353812,
+            0.05008671618319138
+          ],
+          [
+            0.10579816318979501,
+            0.21159632637959003
+          ]
+        ],
+        "dV_sum_complete": true
+      }
+    }
+  ],
+  "costs": {
+    "autograd": {
+      "attempted": 2,
+      "completed": 2
+    },
+    "candidate_scalar_math": {
+      "sqrt": {
+        "attempted": 5,
+        "completed": 5
+      },
+      "erf": {
+        "attempted": 32,
+        "completed": 32
+      },
+      "exp": {
+        "attempted": 42,
+        "completed": 42
+      }
+    },
+    "zero_work": {
+      "optimizer_steps": 0,
+      "random_draws": 0,
+      "finite_difference_coordinates": 0,
+      "distributed_workers": 0,
+      "real_collectives": 0,
+      "timing_runs": 0
+    }
+  },
+  "scope": "Two fixed fixtures, five complete paths; logical ownership, no distributed backend.",
+  "fixture": {
+    "schema": "training-systems-tensor-parallel-design/v1",
+    "status": "proposed-not-executed-awaiting-root-design-review",
+    "scope": "TS-F only MLP tensor/sequence layout and context attention; single-process logical ownership; no distributed backend, optimizer, benchmark, randomness or finite differences",
+    "numeric_contract": {
+      "planned_reference": "PyTorch float64 dense operations with autograd, 1 F/1 B per fixture",
+      "planned_candidates": "original standard-library scalar/loop forward and analytic backward",
+      "atol": 1e-12,
+      "rtol": 1e-10,
+      "loss": "sum(output * upstream_numerator) / token_count",
+      "token_count": 4,
+      "random_draws": 0,
+      "optimizer_steps": 0,
+      "finite_difference_coordinates": 0
+    },
+    "mlp": {
+      "id": "TS-F-matrix",
+      "n": 4,
+      "input_width": 2,
+      "intermediate_width": 4,
+      "output_width": 2,
+      "tp_size": 2,
+      "activation": "exact GELU: 0.5*u*(1+erf(u/sqrt(2))); reference approximate=none",
+      "X": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -0.5,
+          0.5
+        ]
+      ],
+      "A": [
+        [
+          1,
+          -0.5,
+          0.25,
+          -1
+        ],
+        [
+          0.5,
+          1,
+          -1,
+          0.75
+        ]
+      ],
+      "a": [
+        0.125,
+        -0.25,
+        0.375,
+        0.5
+      ],
+      "B": [
+        [
+          0.5,
+          -1
+        ],
+        [
+          1,
+          0.25
+        ],
+        [
+          -0.5,
+          0.75
+        ],
+        [
+          0.25,
+          0.5
+        ]
+      ],
+      "c": [
+        0.25,
+        -0.125
+      ],
+      "upstream_numerator": [
+        [
+          1,
+          -0.5
+        ],
+        [
+          0.25,
+          1
+        ],
+        [
+          -1,
+          0.5
+        ],
+        [
+          0.5,
+          -0.25
+        ]
+      ],
+      "parameter_layout": "right multiply A[input,intermediate], B[intermediate,output]; split A columns/a entries/B rows; replicate c",
+      "feature_indices": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          2,
+          3
+        ]
+      },
+      "sp_token_indices": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          2,
+          3
+        ]
+      },
+      "reference_paths": [
+        "dense"
+      ],
+      "candidate_paths": [
+        "TP replicated-token boundary",
+        "TP+SP token-sharded boundary"
+      ],
+      "forward_calls": 3,
+      "backward_calls": 3,
+      "reference_autograd_calls": 1,
+      "logical_parameter_scalars": 22,
+      "differentiated_input_scalars": 8,
+      "gradient_scalars_per_path": 30,
+      "expected_bias_gradient_paper_arithmetic": {
+        "sp_rank0": [
+          0.3125,
+          0.125
+        ],
+        "sp_rank1": [
+          -0.125,
+          0.0625
+        ],
+        "full_sum": [
+          0.1875,
+          0.1875
+        ]
+      },
+      "excluded": "no LayerNorm/dropout/RNG test; SP taught by input/output token layout and replicated bias gradient sum; no input-feature-partition wrong-model run"
+    },
+    "context_attention": {
+      "id": "TS-F-context",
+      "sequence_length": 4,
+      "head_width": 2,
+      "value_width": 2,
+      "cp_size": 2,
+      "tp_size": 1,
+      "heads": 1,
+      "documents": 1,
+      "Q": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "K": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "V": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "upstream_numerator": [
+        [
+          1,
+          -1
+        ],
+        [
+          0.5,
+          1
+        ],
+        [
+          -1,
+          0.5
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "owner_global_positions": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          2,
+          3
+        ]
+      },
+      "mask": "global_key_position <= global_query_position; no pad/empty row; stable max-subtracted softmax on legal keys",
+      "scale": "1/sqrt(2)",
+      "reference_paths": [
+        "dense full causal attention"
+      ],
+      "candidate_paths": [
+        "local Q; logically gather both owners K/V; sum partial dK/dV and scatter by KV owner"
+      ],
+      "forward_calls": 2,
+      "backward_calls": 2,
+      "reference_autograd_calls": 1,
+      "differentiated_input_scalars": 24,
+      "trainable_model_parameter_scalars": 0,
+      "diagnostic": "reuse saved P to inspect positive mass on remote allowed keys; no extra independent-context forward",
+      "excluded": "no online-softmax rerun, finite differences, extra masks, alternate owner pattern, ring backend, dropout, RoPE, learned QKV projections or SGD"
+    },
+    "budget": {
+      "fixture_count": 2,
+      "reference_forward": 2,
+      "candidate_forward": 3,
+      "total_forward": 5,
+      "reference_backward": 2,
+      "candidate_backward": 3,
+      "total_backward": 5,
+      "autograd_calls": 2,
+      "optimizer_steps": 0,
+      "distributed_processes": 0,
+      "collectives": 0,
+      "random_draws": 0,
+      "finite_difference_coordinates": 0,
+      "verification_replay_forward_backward": 0
+    },
+    "group_table_only": {
+      "tp": 2,
+      "cp": 2,
+      "dp": 2,
+      "pp": 1,
+      "ep": 1,
+      "rank_formula": "r=t+2*c+4*d",
+      "note": "paper layout illustration only; not a third fixture or 8-rank execution"
+    },
+    "future_execution": "Requires root acceptance; fixed inputs must not be changed based on numerical results. This JSON contains input/design values only, no measured outputs."
+  },
+  "input_identity": {
+    "bytes": 5832,
+    "sha256": "3ff7b4feed10a82b4ed22ed110b0ce9b1939688868fa3a88cef1ae09e6cf8f01"
+  },
+  "finished_utc": "2026-09-20T16:58:49.947075+00:00"
+}
