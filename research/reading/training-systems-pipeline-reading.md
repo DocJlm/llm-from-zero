@@ -43,6 +43,41 @@ PDF539195B，SHA697f257e85667829053707594800447f3a75482226ddb6eb24374905c5af6d44
 | 5 | 深宽比较与图3完整读；图横轴是training steps，纵轴training loss，不能把更少步数写成更短墙钟时间。图后文字引用图3右边低资源语言，与本页训练曲线不对应，保留版本交叉引用问题；参考1–8完整读 |
 | 6 | 参考9–16全部读完，确认材料结束；引用的深宽理论和Lingvo源码没有因此算作已通读 |
 
-## 尚待完成
+## Megatron 2021 v5：13页全部实际读完
 
-root尚未读Megatron2021 v5十三页正文。PipeDream v1由指定代理单独逐页阅读，完成记录另存 `training-systems-pipeline-pipedream-reading.md`，此处不代写。没有读取Lingvo、Megatron pipeline schedules或原文外链全部代码。当前0模型/数值机制/调度仿真/通信执行。
+PDF1035739B，SHA `7d78344f7fd322c901ad14046eeeaa9fd798416ad35190ffc6a6ecca0f7f79b0`，arXiv `2104.04473v5`（2021-08-23）。root按1–3、4–6、7–9、10–13四组读每页全部TXT并实际看对应PNG，全部13页完成，含图1–18、表1–2、FLOPs附录与参考1–47。未将原文所引PipeDream-2BW、TeraPipe、DeepSpeed等算为此次已读。
+
+| 物理页 | 实际观察及采用边界 |
+|---|---|
+| 1 | 摘要/引言/图1与脚注全文；1T表述是完成训练迭代、测得吞吐，不能等同训练到收敛。TP跨节点代价、PP flush由同步更新语义引出，288年单V100数字为文中估算 |
+| 2 | 引言余文、贡献与§2.1/2.2；论文目标是保持严格优化器更新语义的PTD组合，三个月为估计训练时间。没有自动搜索整个组合空间，启发式来自指定硬件 |
+| 3 | 图2–4全部stage/颜色/microbatch/flush线、默认调度正文；图3的B耗时为F两倍是示意假设。图4上方是带flush的1F1B，不能与PipeDream v1无flush默认调度合并 |
+| 4 | bubble全部公式、warmup/1F1B/cooldown与interleaving全文；默认GPipe与同步1F1B理想bubble相同，后者最多保留p个在途microbatch，而GPipe最多m个。论文bubble ratio以理想计算时间为分母，(p−1)/m不等于总时间空闲占比。v分块在均衡假设下bubble缩小v倍、边界通信增加v倍；本文实现要求m为p整数倍，不当所有未来实现硬约束 |
+| 5 | 图5/6、全部符号与§3.2/3.3；n=p*t*d，m=B/(b*d)。通信量以元素数bs*h陈述，换字节需精度；近邻PP与每层TP all-reduce频率不同，不能直接拿元素数推秒。图6继续用了相对理想时间的ratio，caption说fraction不改变其分母 |
+| 6 | 图7/8、微批大小公式与重计算全文；图7实测算子吞吐与图8估计throughput分开。b′在前页定义B/b、本页式1前改为B/d，课程统一重新定义避免混用。checkpoint数不影响吞吐的原文绝对句只属简化模型，不能覆盖重放调度/内核实际成本 |
+| 7 | 图9、通信/计算优化、Selene设备网络与模型参数式2；scatter/gather减少TP副本重复跨节点发送，接收侧NVLink AG补全，仍有本地通信。bs*h/t是每对应rank链路量，不能写成整对stage聚合只传此数。h在数据布局中含head相关约定，不凭四维简写推shape通用实现 |
+| 8 | 表1全部配置、式3/4、图10、ZeRO比较与§5.3开头；FLOPs含Transformer重计算，约8TP/(nX)与常用无重算6ND口径不同。34/84天是估算，1T450Btoken是假设；表1弱扩展随模型/batch/GPU一起变，不当固定模型线性加速 |
+| 9 | 表2全部行与星注、图11–13全部曲线及文本；ZeRO对照不含TP，530B星行改GPU和global batch，不能说完全同条件。interleaved配合scatter/gather，小batch收益与大batch通信代价并存；图11用模型随PP增大，是弱扩展 |
+| 10 | 图14–16与§5.4/5.5全部；容量允许时DP/PP/TP取舍和微批最佳值取决于模型与设备。正文将TP通信称all-to-all但所示算法是all-reduce，不据此教学为专家all-to-all原语；GPT3大规模配置是转述，未另读其训练证据 |
+| 11 | 图17/18、重算/通信/融合/网络/保存实测及相关工作开头；重算小batch更慢却允许大batch提高吞吐，两对照条件不同。892GB/s/12.9TB/s为集群effective bisection，不是单链路标称带宽。13.8TBcheckpoint与1TB/s加载不能说明普通文件系统速度 |
+| 12 | 相关工作、讨论、致谢及全部FLOPs附录；每层前向24Bsh²+4Bs²h，F+B+一次F重算乘4，logit层仅F+B为6BshV；不是所有模块都加一次重算。52% vs36%同时改变硬件/系统/配置，不能当纯调度消融 |
+| 13 | 参考1–47所有条目、题名与入口均读；PDF到此结束，无遗漏附录。不追所有引用为本次任务 |
+
+## PyTorch 2.8现代调度：采用源码范围
+
+固定commit `ba56102387ef21a3b04b357e5b183d48f0afefc7`，获取 `torch/distributed/pipelining/schedules.py` 与 `stage.py` 原字节；不导入/运行。官方2.8文档只浏览工具已展开的介绍、静态shape、stage和拆分例子部分，不记整页已读；文档此版说明API仍为alpha，不把今日latest行为倒灌进固定源码。
+
+| 原件 | root实际读取范围 | 采用边界 |
+|---|---|---|
+| schedules.py | 190–365、445–871 | 前段含无关format尾部，只完整采用_PipelineSchedule构造、loss/check_inputs；PipelineScheduleSingle完整构造/step/IR说明；forward-only也读但不采用；ScheduleGPipe完整类601–723；Schedule1F1B的_step_microbatches730–868完整，后续IR未读。其余并行/交错/零气泡调度均未读 |
+| stage.py | 503–587、663–850 | clear_runtime_states、recv映射、forward no_sync、scale_grads完整；forward_one_chunk 676–742与backward_one_chunk744–848完整。663开始为前函数尾部，不称完整backward_maybe_with_nosync；DDP/FSDP组合回调和底层通信未审读 |
+
+本版本GPipe的前向、后向microbatch都按编号升序，不同论文时序图可以采用其它合法后向顺序；教材/模拟会明确选择，不能仅凭GPipe名称混图。1F1B源码warmup为min(M,P-stage)，接着1B1F，再排剩余B；这与warmup P-stage-1后先F再B的计算顺序描述可对应，计数名称不能截句相比。发送/接收融合与wait仍有额外约束，教学模拟只覆盖计算依赖，不假装完整通信时间线。
+
+PipelineScheduleSingle此版要求M≥P。schedule.step清理runtime状态、拆输入、执行所有microbatch并返回输出；它不调用optimizer.step，训练者仍要管理参数梯度清零和更新。stage.clear_runtime_states清除接收叶子梯度不能代替optimizer.zero_grad。默认scale_grads=True，在所有后向后把参数梯度除M；microbatch loss为mean时只有等权对象/正确分母才得到期望目标。若每批loss已按全局有效token归一化，应防止又除M；DP是否平均继续按1210全局目标核算。
+
+forward把输出和输入按microbatch存fwd_cache；backward开始pop条目后仍由局部变量/autograd持有，不能说pop瞬间设备显存就释放。last_backward标识DP同步边界，不代表优化器更新。last stage还保留输出供合并，非view输出尝试detach，进一步说明“一个在途激活槽”只是教学寿命抽象而非全部真实存储。
+
+## 当前边界
+
+PipeDream v1由指定代理单独逐页读完，完整记录在 `training-systems-pipeline-pipedream-reading.md`；root已完整接收该20905B笔记，不代记原文亲读。四份原件（GPipe v5、会议补充、PipeDream v1、Megatron2021 v5）的实际正文记录已经分别明确。没有读取Lingvo、Megatron pipeline schedules或原文外链全部代码；PyTorch只读上表范围。当前0模型/数值机制/调度仿真/通信执行，实验设计另行限定。
