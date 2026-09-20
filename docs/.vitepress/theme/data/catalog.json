@@ -9151,5 +9151,74 @@
     ],
     "slug": "course/12-training-systems/distributed-collectives",
     "link": "/zh-cn/course/12-training-systems/distributed-collectives"
+  },
+  {
+    "id": "course-data-parallel-training",
+    "title": "两份数据，怎样合成同一次更新",
+    "description": "从两个模型副本的一次更新出发，推导有效目标加权、空批次参与和no_sync累积，接着解释梯度桶、分布式采样与完整更新边界的保存。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1210,
+    "prerequisites": [
+      {
+        "id": "course-moving-training-to-gpu",
+        "title": "把同一训练任务搬到GPU：设备、精度、分母和计时",
+        "link": "/zh-cn/course/07-first-training/moving-training-to-gpu"
+      },
+      {
+        "id": "course-training-step-execution",
+        "title": "一次参数更新，程序到底做了什么",
+        "link": "/zh-cn/course/12-training-systems/training-step-execution"
+      },
+      {
+        "id": "course-distributed-collectives",
+        "title": "多个进程怎样交换结果",
+        "link": "/zh-cn/course/12-training-systems/distributed-collectives"
+      }
+    ],
+    "related": [
+      "course-training-memory-lifecycle",
+      "course-training-profiling",
+      "course-sequence-packing",
+      "course-checkpoints-resume",
+      "course-training-precision"
+    ],
+    "goals": [
+      "说明相同初值、梯度与优化器状态怎样共同决定副本更新的一致性",
+      "从全局有效目标均值推导每个rank的损失缩放",
+      "区分空微批、空rank和整个更新窗口无有效目标",
+      "将no_sync的范围与梯度累积、通信和更新时点对应起来",
+      "解释梯度桶顺序、采样补齐和检查点边界为什么影响正确性",
+      "设计两个进程与独立全批参照的一次更新对照"
+    ],
+    "sources": [
+      {
+        "title": "PyTorch Distributed — Experiences on Accelerating Data Parallel Training",
+        "url": "https://arxiv.org/abs/2006.15704v1",
+        "version": "2020-06-28；DDP设计、桶顺序和有限性能实验的历史依据"
+      },
+      {
+        "title": "PyTorch DistributedDataParallel",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/nn/parallel/distributed.py",
+        "version": "v2.8.0；初始化、no_sync、桶与join采用范围"
+      },
+      {
+        "title": "PyTorch DDP Reducer",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/csrc/distributed/c10d/reducer.cpp",
+        "version": "v2.8.0；默认平均、固定桶顺序和桶重建的采用范围"
+      },
+      {
+        "title": "PyTorch DistributedSampler",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/utils/data/distributed.py",
+        "version": "v2.8.0；补齐、截尾、rank切片和set_epoch"
+      },
+      {
+        "title": "PyTorch distributed backend documentation",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/docs/source/distributed.md",
+        "version": "v2.8.0；CPU与Gloo、Windows支持及连接条件"
+      }
+    ],
+    "slug": "course/12-training-systems/data-parallel-training",
+    "link": "/zh-cn/course/12-training-systems/data-parallel-training"
   }
 ]

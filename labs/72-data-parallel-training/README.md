@@ -2,7 +2,9 @@
 
 一个进程看见 5 个有效目标，另一个只看见 1 个。把两个进程的平均损失再平均，会让那个只看见 1 个目标的进程占一半权重。这个实验把分母写清楚，再用真正的 CPU DDP 检查完整梯度和一次更新。
 
-当前状态：静态实现已完成，尚未导入 Torch、启动 worker 或运行模型。这里的数字是固定输入和调用预算，没有已通过的误差或通信成绩。
+固定 Linux CPU 对照已完成，原始结果在 `results/reference-linux-v1`。两例的两个 rank 都通过了全部 54 个梯度、全部 54 个更新值的比较；初值同步、正常退出和临时目录清理也通过。只读核验另在不同工作目录完成，没有新增模型或通信调用。
+
+第一次 Windows 执行保存在 `results/reference-v1`：两份全批参照已完成，两个 worker 在 Gloo 设备初始化时失败，没有 DDP 候选数值。原包保留；不能把已有参照当作两进程通过，也不能在统计总工作量时删掉它。
 
 ## 先看模型和数据
 
@@ -66,9 +68,19 @@ abs(candidate - reference) <= 1e-12 + 1e-10 * abs(reference)
 
 运行环境固定为 Python 3.12、PyTorch `2.8.0+cpu`，Gloo 后端。算子内线程和 inter-op 线程均为 1，实际版本、平台和线程设置记录在结果中。源码存在或 `is_gloo_available()` 为真，都不证明本次连接已经成功；Windows 的分布式支持仍需按实际结果确认。
 
+这份固定版本优先在Linux CPU环境运行。可以新建隔离环境后安装官方CPU包：
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
+```
+
+若已有环境，先核其Python与Torch版本，不必覆盖别的项目。Windows可使用已有WSL中的Linux环境；固定2.8所用Gloo源码在MSVC分支关闭了UV传输，单有Gloo接口存在并不足够。FileStore只负责进程会合，不能补上没有编进包的传输实现。对应来源与首次失败的完整记录见 `research/reading/training-systems-ddp-linux-execution-addendum.md`。
+
 从仓库根目录运行，输出目录必须不存在：
 
-```powershell
+```bash
 python labs/72-data-parallel-training/run_lab.py --output labs/72-data-parallel-training/results/my-run
 ```
 
@@ -76,13 +88,26 @@ python labs/72-data-parallel-training/run_lab.py --output labs/72-data-parallel-
 
 只读已保存结果：
 
-```powershell
+```bash
 python labs/72-data-parallel-training/run_lab.py --verify labs/72-data-parallel-training/results/my-run
 ```
 
 这个入口的顶层依赖都是标准库；只读模式不导入 Torch 或 `model.py`，不启动 worker，不执行前后向、通信或恢复训练。它核 JSON/SHA、来源、参数形状、loss 的已存 CE 加权关系、全部梯度/更新对照、次数、退出状态和同步边界的检查点。它不重新求 CE，也不把保存核验称作新的独立训练。
 
-从其它工作目录使用时，传脚本和结果目录的绝对路径即可。来源固定相对脚本所在仓库读取，不从结果目录加载 Python。不要使用 `-O`；入口会在数值工作之前明确拒绝。
+从同一操作系统的其它工作目录使用时，传脚本和结果目录的绝对路径即可。来源固定相对脚本所在仓库读取，不从结果目录加载 Python。结果包含该系统的 FileStore 路径和 URI；这份核验器没有把跨系统路径转换当作验证目标。不要使用 `-O`；入口会在数值工作之前明确拒绝。
+
+## 已保存结果怎么看
+
+先看 `results/reference-linux-v1/run.json`：`validation.actual_completed` 给出实际次数，`validation.comparisons` 分别列出两例、两个 rank、梯度和更新值的全坐标比较。下面把两个 rank 的最大误差合在一起列出；数值来自保存包，没有重跑取更小的差异。
+
+| 案例 | 有效目标数 | 梯度最大绝对差 | 更新值最大绝对差 |
+|---|---|---:|---:|
+| A | 5、1 | 2.082e-17 | 8.810e-20 |
+| B | 5、0 | 6.939e-18 | 8.132e-20 |
+
+再打开 `rank-1-B_empty_rank.json`：两个微批的 `backward_loss` 都为零，第一微批后的梯度也为零；第二微批同步后，`gradients` 与完整全批参照一致。这能具体说明“没有本地有效目标”和“没有参与全局更新”为什么不能画等号。`initial_before_ddp` 与 `initial_after_ddp` 则展示构造同步的变化。
+
+一次成功运行实际为 10F/10B/6step、22 次有效目标呈现、48 个 CE 位置。加上首次失败前已完成的参照，制作阶段两次尝试累计 12F/12B/8step、33 次有效目标呈现、72 个 CE 位置。没有追加恢复训练或性能测试。
 
 ## 连接和超时怎样处理
 

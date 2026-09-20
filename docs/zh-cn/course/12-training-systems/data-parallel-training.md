@@ -27,7 +27,7 @@ goals:
   - 区分空微批、空rank和整个更新窗口无有效目标
   - 将no_sync的范围与梯度累积、通信和更新时点对应起来
   - 解释梯度桶顺序、采样补齐和检查点边界为什么影响正确性
-  - 设计两个进程与独立全批参照的一次更新对照
+  - 运行并读懂两个进程与独立全批参照的一次更新对照
 sources:
   - title: PyTorch Distributed — Experiences on Accelerating Data Parallel Training
     url: https://arxiv.org/abs/2006.15704v1
@@ -399,9 +399,9 @@ $$
 
 若单个副本连必要的参数、梯度和优化器状态都放不下，只把数据再分细并不能保证解决。要拆开训练状态，那是后续 ZeRO/FSDP 要回答的问题。这里先用[状态生命周期](/zh-cn/course/12-training-systems/training-memory-lifecycle)的办法逐项记账，别把“加了两张卡”直接换算成“每张卡内存减半”。
 
-## 8. 用 54 个参数，设计一次能看清问题的对照
+## 8. 用 54 个参数，做一次能看清问题的对照
 
-下面是一份固定实验设计。目标是检查真实两个进程的同步参与、目标分母和一次更新等价，尚不提供运行结果，也不使用模型质量或耗时作结论。
+下面用一个固定小实验检查：两个进程真的参与了同步吗？分母算对了吗？更新后的权重，是否与把数据放在一起算相同？配套代码在仓库 `labs/72-data-parallel-training`；Linux CPU/Gloo 的两进程运行已完成，结果和阅读方法放在 8.6 节。它回答更新是否正确，模型质量和速度需要另外研究。
 
 模型很小：看见当前 token，预测紧随其后的 token。它是一个 bigram 条件模型，没有注意力，也没有跨多个位置的上下文建模。这样可以把 DDP 的问题与 Transformer 的复杂计算分开。
 
@@ -510,7 +510,7 @@ $a$ 是 rank 的保存值，$b$ 是独立全批参照值。不要看到差异再
 
 ### 8.5 CPU 可以验证什么，GPU 还欠哪些条件
 
-CPU/Gloo 两进程若完成上述对照，可以为这两个固定案例提供真实通信参与和数值等价证据。它没有测吞吐，也没有证明多 GPU 更快。
+CPU/Gloo 两进程完成上述对照后，为这两个固定案例提供了真实通信参与和数值等价证据。它没有测吞吐，也没有证明多 GPU 更快。
 
 Windows 上要特别区分文档支持范围与当前构建实际情况。固定文档把 Windows distributed 标为 prototype；`is_gloo_available()` 检查后端是否存在，还没有验证端点与两个 worker 能否连通。启动失败应留下具体阶段和异常，不换成 `world_size=1` 后沿用“两进程通过”的名称。[后端与 Windows 说明](https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/docs/source/distributed.md#L60)
 
@@ -519,6 +519,47 @@ Windows 上要特别区分文档支持范围与当前构建实际情况。固定
 如果以后在两张 GPU 上做同样的等价检查，要固定设备映射、匹配的 Torch/CUDA/NCCL 构建，计数张量也放到对应通信设备。仍是这两例、同一数据与比较口径；它是另一次运行，其调用量要另记。这里的小模型、一次更新和 float64 计算不适合作吞吐基准。
 
 真正研究桶与计算是否重叠，要换成有足够工作量的固定模型，越过相关初始化与桶重建阶段，事前写明预热、测量、trace 的完整调用预算，再看多 rank 的关键路径。不能从这个等价设计里凭空补出一组“多卡加速比”。
+
+### 8.6 运行一次，再看空 rank 的梯度
+
+在 Linux、Python 3.12 的独立环境里安装固定 CPU 版本：
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
+```
+
+已有符合版本要求的环境，可以直接使用。Windows 读者可在 WSL 的 Linux 环境执行。固定 2.8 所用 Gloo 的 MSVC 构建分支关闭了 UV 传输；因此遇到 `unsupported gloo device`，应先核查所用构建，而不是不断换端口。FileStore 解决的是两个进程怎样找到彼此，不能补上通信库没有编入的设备传输。[固定构建配置](https://github.com/pytorch/gloo/blob/c7b7b022c124d9643957d9bd55f57ac59fce8fa2/CMakeLists.txt#L43)
+
+回到仓库根目录，运行完整两例。输出目录必须是新的，避免覆盖上一次结果：
+
+```bash
+python labs/72-data-parallel-training/run_lab.py --output labs/72-data-parallel-training/results/my-run
+```
+
+想核对仓库中已经保存的成功包，可以在 Linux 下运行：
+
+```bash
+python labs/72-data-parallel-training/run_lab.py --verify labs/72-data-parallel-training/results/reference-linux-v1
+```
+
+`--verify` 只读 JSON、校验文件身份和保存数字的关系，不导入模型，不启动进程组，也不重新做前后向。它不会把一次已保存的实验悄悄变成第二次训练。结果含运行系统的路径和文件 URI，核验时使用同类系统；从别的工作目录运行则传脚本和结果的绝对路径。
+
+先打开成功包里的 `run.json`。`validation.actual_completed` 应对应 8.4 节的次数；`validation.comparisons` 按案例、rank 和字段，记录全部坐标的比较。已保存结果如下，表中取两个 rank 的最大绝对差：
+
+| 案例 | 两 rank 有效目标数 | 梯度最大绝对差 | 更新值最大绝对差 |
+|---|---|---:|---:|
+| A | 5、1 | 2.082e-17 | 8.810e-20 |
+| B | 5、0 | 6.939e-18 | 8.132e-20 |
+
+两个 rank 的全部 54 个梯度和全部 54 个更新值，都通过了事前规定的有限值与容差检查；构造后的初值也精确一致。不同求和次序可能留下很小的浮点差异，不要求所有梯度逐位相同，也不因为差异很小就省掉比较。
+
+接着看 `rank-1-B_empty_rank.json`。在 `microbatches` 中，这个 rank 两次 `backward_loss` 都是 0，第一次 backward 后的梯度全为 0；第二次参与同步后，最终 `gradients` 却与全批参照一致。它没有贡献本地有效目标，却仍要接收别的 rank 的贡献，并维护同一份更新后的模型。
+
+还有两个值得自己翻看的字段：`initial_before_ddp` 保留了 rank 1 特意加上的 1/8，`initial_after_ddp` 显示广播后已与 rank 0 一致；`optimizer.state` 是空字典，对应本例没有动量的 SGD。看到空字典不代表所有优化器都没有额外状态。
+
+成功包的参照、两个 rank、退出和临时目录清理均完整结束。仓库还保留了另一次初始化失败的包，不能拿里面完成的参照冒充 DDP 成功。失败停在哪一步、已经做了多少计算，同样是可以检查的实验记录。
 
 ## 9. 保存一份权重，和接着同一次训练，不是一件事
 
