@@ -1,0 +1,224 @@
+{
+  "schema": "bounded-primary-reading-ledger-v1",
+  "status": "complete_for_assigned_sections_not_whole_paper",
+  "completed_date_local": "2026-09-21",
+  "reader": "/root/kl_independent_review",
+  "paper": {
+    "title": "Paloma: A Benchmark for Evaluating Language Model Fit",
+    "arxiv": "2312.10523v2",
+    "version_date": "2024-12-07",
+    "pdf": {
+      "path": ".references/evaluation-perplexity/paloma/source.pdf",
+      "bytes": 4841671,
+      "sha256": "78c591ee2d655afe43681d2c282b9d9acc043a4fb8a26fafa120315f5cf989ee"
+    },
+    "physical_pages": 39
+  },
+  "scope": {
+    "requested": [
+      "section 3",
+      "appendix B",
+      "appendix C.2",
+      "appendix F",
+      "section 6"
+    ],
+    "purpose": "1402 macro层级/BPB字节与结束事件/评测控制及限制",
+    "complete_paper_read": false,
+    "all_pages_extracted": true,
+    "extraction_is_not_reading": true,
+    "png_pages_rendered_and_visually_read": [
+      5,
+      6,
+      7,
+      8,
+      10,
+      20,
+      22,
+      23,
+      24,
+      25,
+      36,
+      37
+    ]
+  },
+  "reading_units": [
+    {
+      "id": "official-metadata",
+      "pages": [],
+      "range": "官方arXiv v2版本页的题名、作者、submission history、会议和摘要；本地HTML citation元数据",
+      "mode": "official_web_and_cached_metadata",
+      "observation": "v2为2024-12-07修订；citation_date的2023-12-16属于首次提交，不能当作v2日期。固定PDF URL带v2。"
+    },
+    {
+      "id": "s3",
+      "pages": [
+        5,
+        6
+      ],
+      "range": "§3全部，含Table 2、两条似然/PPL公式和脚注6",
+      "mode": "full_section_text_and_page_png",
+      "observation": "G1–G5区分去污染、数据顺序、采样、词表、格式；去污染含短段与代码例外，不能概括为无泄漏。PPL先总log likelihood除token数再指数。"
+    },
+    {
+      "id": "macro",
+      "pages": [
+        7,
+        8
+      ],
+      "range": "§4.1全文，含Figure 2/3及脚注7；为确定macro定义作相邻补读",
+      "mode": "full_section_text_and_page_png",
+      "observation": "macro显式为各域PPL的算术平均；Figure 2按source内部域平均。Figure 3按模型间中位数排序域，横轴不是训练步数。未从图估计新增数值。"
+    },
+    {
+      "id": "limits",
+      "pages": [
+        10
+      ],
+      "range": "§6全文及本页§5末段",
+      "mode": "text_and_page_png",
+      "observation": "英文/代码范围、文档长度上下文混杂、metadata域可能重叠；PPL拟合不等于人关心的能力/属性。§5前部未读。"
+    },
+    {
+      "id": "appendix-b",
+      "pages": [
+        20
+      ],
+      "range": "附录B全部、BPB与类型平均两条公式",
+      "mode": "full_section_text_and_page_png",
+      "observation": "B为UTF-8字节数；BPB=-ell/(B ln2)，未明确EOS/EOT计分。average likelihood per type公式实际平均ln p，不能称平均概率。"
+    },
+    {
+      "id": "c2-1",
+      "pages": [
+        22,
+        23,
+        24
+      ],
+      "range": "C.2.1全文（p22标题到p24 C.2.2标题前），含Figure 5",
+      "mode": "full_subsection_text_and_page_png",
+      "observation": "Pythia1.4B/C4，每点20子样本均值和标准差；100k/domain、1M/source是外推启发式，有明确例外。按文档达到token目标时长文域可能只有几十篇。"
+    },
+    {
+      "id": "c2-2",
+      "pages": [
+        24
+      ],
+      "range": "C.2.2全文",
+      "mode": "full_subsection_text_and_page_png",
+      "observation": "固定词表优先；BPB只是规范token路径概率，未对所有可解码为同一文本的路径求和。被引研究的0.5%不是本次亲读实验，未推广。"
+    },
+    {
+      "id": "c2-3",
+      "pages": [
+        24,
+        25
+      ],
+      "range": "C.2.3全文（p24标题至p25 D标题前）",
+      "mode": "full_subsection_text_and_page_png",
+      "observation": "逐文档BOS示例、不拼接、超长文不重叠分块；不是只留前段。后续块BOS、具体移位、首末目标/mask与EOS合同未提供，未补造。"
+    },
+    {
+      "id": "appendix-f",
+      "pages": [
+        36
+      ],
+      "range": "附录F全部，三个公式",
+      "mode": "full_section_text_and_page_png",
+      "observation": "先域NLL、再按目标语料域token份额加权、最后exp；作者说明本文未采用该类重加权。不能与§4.1 macro名称混用。"
+    },
+    {
+      "id": "appendix-h",
+      "pages": [
+        37
+      ],
+      "range": "附录H全部，Table 17及图注/两段说明；为C.2.3引用证据补读",
+      "mode": "full_section_text_and_page_png",
+      "observation": "上下表都是4子集，拼接每格种子改变、不拼接各格种子相同；双方长文均不重叠。是初步证据，不能只归因拼接。未自行给±栏命名为置信区间。"
+    },
+    {
+      "id": "correlation-context",
+      "pages": [
+        19,
+        20
+      ],
+      "range": "p19附录目录与A文字全文；p20 Table 3全文和PNG",
+      "mode": "adjacent_text_and_table_png",
+      "observation": "6模型/16来源/8下游任务的排名相关正负混合；作者警告下游排名不稳定。仅支撑不能由某域PPL直接替代任务评价，未重算相关。p19未渲染PNG。"
+    },
+    {
+      "id": "training-context",
+      "pages": [
+        22,
+        36,
+        37
+      ],
+      "range": "p22 C.1.1结尾与C.1.2全文；p36–37附录G全文",
+      "mode": "adjacent_text_and_page_png",
+      "observation": "相同训练实例顺序不等于相同梯度更新分组；G说明6基线硬件/批量与Pythia训练控制区别。本书未采用其硬件成本数。"
+    },
+    {
+      "id": "incidental-case-context",
+      "pages": [
+        25,
+        36,
+        37
+      ],
+      "range": "p25 D开头/D.1.1本页与脚注9；p36页首Table16可见内容；p37 I开头",
+      "mode": "adjacent_page_content_not_case_study_audit",
+      "observation": "脚注9说明不同硬件导致checkpoint训练token数稍异。未读D后续/I后续或相应结果图，不用这些局部内容声称通读案例/数据源。"
+    },
+    {
+      "id": "partial-displayed-context",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        21
+      ],
+      "range": "官方web PDF输出中的p1–4开头；p21本地提取输出仅部分，随后被工具截断",
+      "mode": "partial_not_full_read",
+      "observation": "用于定位与版本/方法背景；p21中段未补读，不登记C.1.1全文。Figure1和Table1未做图像核查。"
+    }
+  ],
+  "unread_or_not_audited": [
+    "§4.2及其Figure4",
+    "§5前部",
+    "参考文献全文及NeurIPS checklist",
+    "C.1.1中段（p21提取输出被截断）",
+    "D的p26–30内容/图",
+    "E逐项数据源附录及完整相关表",
+    "I的p38–39与Figure13/14",
+    "Figure1、Figure4、Figure6–14的图像",
+    "所有被引论文",
+    "OLMo-Eval或其他评测框架源码",
+    "数据集/权重/模型输出"
+  ],
+  "unresolved_contracts": [
+    "EOS/EOT是否计为预测目标及是否进入BPB分子",
+    "特殊token的字节分母处理",
+    "规范化和有损UNK/跨边界token的完整字节对齐",
+    "后续不重叠块BOS及首末目标/mask移位细节"
+  ],
+  "activity": {
+    "allowed_performed": [
+      "官方版本页读取",
+      "下载固定PDF/HTML",
+      "pypdf逐页文本提取",
+      "Poppler对12指定页PNG渲染",
+      "逐段文字/图表阅读",
+      "文件字节与SHA计算",
+      "JSON序列化和语法解析"
+    ],
+    "model_calls": 0,
+    "lab_runs": 0,
+    "probability_or_metric_experiments": 0,
+    "training_or_sampling": 0,
+    "source_repository_audit": false,
+    "git_or_docs_changes": false
+  },
+  "intake": {
+    "path": "research/reading/evaluation-perplexity-intake-design.md",
+    "actual_read": "§6来源队列与§7/8边界全文；此前按任务读取相关教学计划/待核点，未将其中他人阅读范围记成本次原文阅读"
+  }
+}
