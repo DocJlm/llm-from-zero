@@ -10137,6 +10137,7 @@
       }
     ],
     "related": [
+      "course-inference-benchmark",
       "model-qwen3",
       "lab-qwen3",
       "course-inference-prefill-decode",
@@ -10174,5 +10175,90 @@
     ],
     "slug": "course/13-inference-deployment/model-service",
     "link": "/zh-cn/course/13-inference-deployment/model-service"
+  },
+  {
+    "id": "course-inference-benchmark",
+    "title": "同一组问题，怎样比较速度、质量和资源",
+    "description": "固定请求和完成条件，分开看等待、可见回答、失败与质量，再用有限并发对照判断一套部署是否适合任务。",
+    "kind": "course",
+    "part": "第十三编 · 推理与端侧部署",
+    "order": 1311,
+    "prerequisites": [
+      {
+        "id": "course-inference-model-service",
+        "title": "让学习助手接住别的程序发来的问题",
+        "link": "/zh-cn/course/13-inference-deployment/model-service"
+      },
+      {
+        "id": "course-inference-local-deployment",
+        "title": "把学习助手放到自己的电脑上",
+        "link": "/zh-cn/course/13-inference-deployment/local-deployment"
+      },
+      {
+        "id": "course-inference-serving-schedule",
+        "title": "一个人还没答完，下一位能进来吗",
+        "link": "/zh-cn/course/13-inference-deployment/serving-schedule"
+      }
+    ],
+    "related": [
+      "course-inference-prefill-decode",
+      "course-inference-kv-cache",
+      "course-inference-cache-allocation",
+      "course-inference-quantization-methods",
+      "course-inference-speculative-decoding"
+    ],
+    "code": "labs/81-inference-benchmark/run.py",
+    "goals": [
+      "写清同负载比较中需要固定的条件",
+      "区分首段可见内容、请求完成、进程耗时与整轮时间",
+      "按明确的分位数算法计算p50和p95",
+      "将失败、限长、任务质量与服务指标分别统计",
+      "解释到达率、并发、缓存和预热怎样改变结果",
+      "用一份有边界的记录比较速度、质量和资源"
+    ],
+    "sources": [
+      {
+        "title": "vLLM固定在线评测入口",
+        "url": "https://github.com/vllm-project/vllm/blob/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/benchmarks/serve.py",
+        "version": "v0.29.0；采用Python openai-chat路径，2026-09-21核读"
+      },
+      {
+        "title": "vLLM文本Chat请求与计时",
+        "url": "https://github.com/vllm-project/vllm/blob/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm/benchmarks/lib/endpoint_request_func.py",
+        "version": "同提交；请求函数、事件边界与聚合口径"
+      },
+      {
+        "title": "Qwen3-0.6B原模型",
+        "url": "https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca",
+        "version": "沿用1309与1310固定模型目录"
+      },
+      {
+        "title": "NIST样本分位数的不同计算约定",
+        "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc262.htm",
+        "version": "7.2.6.2 Percentiles；本章采用其中R7规则"
+      },
+      {
+        "title": "成功延迟、错误与尾部",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+        "version": "The Four Golden Signals与Worrying About Your Tail两节"
+      },
+      {
+        "title": "开放到达和封闭负载",
+        "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/",
+        "version": "2026-09-21方法页面快照；不采用其中运行次数或输出为本书成绩"
+      },
+      {
+        "title": "Python子进程等待与超时",
+        "url": "https://github.com/python/cpython/blob/v3.12.10/Doc/library/subprocess.rst#L62",
+        "version": "v3.12.10固定文档与实现的有限接口说明"
+      },
+      {
+        "title": "NVIDIA设备查询与利用率定义",
+        "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+        "version": "采用query、display、loop、FB Memory Usage与GPU Utilization相关段落"
+      }
+    ],
+    "slug": "course/13-inference-deployment/benchmark",
+    "link": "/zh-cn/course/13-inference-deployment/benchmark"
   }
 ]

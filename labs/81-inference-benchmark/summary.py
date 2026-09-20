@@ -90,7 +90,9 @@ def grade_state(row):
         return "invalid", "pass/fail criteria must be three booleans"
     if state == "pass" and quality is True and all(criteria):
         return state, None
-    if state == "fail" and quality is False and not all(criteria):
+    # A response can satisfy the three points and add a substantive contradiction.
+    # The required reason explains that veto; do not falsify a satisfied criterion.
+    if state == "fail" and quality is False:
         return state, None
     return "invalid", "grade state, criteria and quality_pass disagree"
 
@@ -103,14 +105,26 @@ def task_record(attempt, task, grade):
     actual, actual_error = load(directory / "client/request.json")
     issues = [x for x in (outer_error, inner_error, payload_error, actual_error) if x]
     outer, inner = outer or {}, inner or {}
-    outer_state = outer.get("state", "outer_record_missing" if outer_error else "outer_record_invalid")
-    inner_state = inner.get("status", "inner_result_missing" if inner_error else "inner_result_invalid")
+    outer_default = "outer_record_invalid" if (directory / "outer-result.json").exists() else "outer_record_missing"
+    inner_default = "inner_result_invalid" if (directory / "client/result.json").exists() else "inner_result_missing"
+    outer_state = outer.get("state", outer_default)
+    inner_state = inner.get("status", inner_default)
     if not isinstance(outer_state, str) or not outer_state:
         outer_state = "outer_record_invalid"
         issues.append("outer state must be a nonempty string")
     if not isinstance(inner_state, str) or not inner_state:
         inner_state = "inner_result_invalid"
         issues.append("inner status must be a nonempty string")
+    outer_identity_ok = outer.get("task_id") == task["id"]
+    if not outer_identity_ok:
+        issues.append("outer task_id missing or differs from the planned task")
+    started_consistent = (
+        (outer_state in ("child_exited", "child_timeout") and outer.get("child_started") is True)
+        or (outer_state in ("cancelled_before_start", "not_started_after_interrupt")
+            and outer.get("child_started") is False)
+        or (outer_state == "subprocess_error" and outer.get("child_started") is None))
+    if not started_consistent:
+        issues.append("outer state and child_started inconsistent or terminal state unknown")
     expected = None
     if payload is not None:
         expected = dict(payload, stream=True, stream_options={"include_usage": True})
@@ -125,7 +139,8 @@ def task_record(attempt, task, grade):
         if not inner_identity_matches:
             issues.append("inner result differs from its outer identity or identity is missing")
     reason = inner.get("finish_reason")
-    complete = (outer_state == "child_exited" and type(outer.get("exit_code")) is int
+    complete = (outer_identity_ok and started_consistent
+                and outer_state == "child_exited" and type(outer.get("exit_code")) is int
                 and outer["exit_code"] == 0 and inner_identity_matches and request_matches
                 and inner_state in ("completed_stop", "completed_length")
                 and inner_state == "completed_" + str(reason)
@@ -134,6 +149,14 @@ def task_record(attempt, task, grade):
                 and isinstance(inner.get("response_id"), str) and bool(inner["response_id"])
                 and inner.get("model") == "llm0-qwen3-06b"
                 and isinstance(inner.get("text"), str))
+    classified = outer_identity_ok and started_consistent
+    if outer_state == "child_exited":
+        classified = (classified and type(outer.get("exit_code")) is int
+                      and inner_identity_matches and request_matches and inner_state in
+                      ("completed_stop", "completed_length", "http_error", "server_error",
+                       "client_error", "client_stopped", "client_interrupted", "incomplete"))
+    elif outer.get("exit_code") is not None:
+        classified = False
     review_state, grade_error = grade_state(grade)
     if grade_error:
         issues.append(grade_error)
@@ -151,6 +174,7 @@ def task_record(attempt, task, grade):
             timing_issues[key] = "missing" if value is None else "not finite/nonnegative numeric"
     return {"id": task["id"], "round_id": task["round_id"], "question_id": task["question_id"],
             "path": task["path"], "outer_state": outer_state, "inner_state": inner_state,
+            "terminal_classification_known": bool(classified),
             "local_child_started": outer.get("child_started"),
             "http_status_observed": inner.get("http_status"),
             "request_id_sent_label": inner.get("request_id_sent"),
@@ -167,14 +191,19 @@ def round_record(attempt, info, tasks):
     finished, error = load(attempt / info["path"] / "round-finish.json")
     finished = finished or {}
     duration = finished.get("duration_seconds")
-    if not finite_nonnegative(duration) or duration == 0 or finished.get("round_id") != info["id"]:
+    finish_valid = (finite_nonnegative(duration) and duration > 0
+                    and finished.get("round_id") == info["id"]
+                    and finished.get("state") in ("finished", "interrupted"))
+    if not finish_valid:
         duration = None
     completed = [x for x in tasks if x["protocol_complete"]]
     reviews = Counter(x["review_state"] for x in tasks)
     graded = reviews["pass"] + reviews["fail"]
     pending = reviews["unreviewed"] + reviews["invalid"]
     known_effective = sum(x["effective_pass_known"] for x in tasks)
-    effective = None if pending else known_effective
+    unknown_terminal = [x["id"] for x in tasks if not x["terminal_classification_known"]]
+    final_ready = not pending and finish_valid and not unknown_terminal
+    effective = known_effective if final_ready else None
     first = [x["timings"]["client_first_content_seconds"] for x in completed
              if x["timings"]["client_first_content_seconds"] is not None]
     elapsed = [x["timings"]["client_elapsed_seconds"] for x in completed
@@ -183,7 +212,8 @@ def round_record(attempt, info, tasks):
                      for x in completed if x["timings"]["client_first_content_seconds"] is None]
     return {**info, "planned": 6, "round_state": finished.get("state", "finish_record_missing"),
             "round_record_error": error, "duration_seconds": duration,
-            "protocol_completed": len(completed), "protocol_not_completed": 6 - len(completed),
+            "protocol_completed": len(completed), "protocol_not_confirmed_complete": 6 - len(completed),
+            "not_confirmed_note": "Includes failures, cancellations, unstarted and unknown items; not a server failure count.",
             "protocol_completion_rate": len(completed) / 6,
             "outer_states": dict(Counter(x["outer_state"] for x in tasks)),
             "inner_states": dict(Counter(x["inner_state"] for x in tasks)),
@@ -193,6 +223,8 @@ def round_record(attempt, info, tasks):
             "graded_pass_or_fail": graded, "graded_coverage_of_planned": graded / 6,
             "quality_pass_rate_among_graded": reviews["pass"] / graded if graded else None,
             "known_effective_passes": known_effective, "effective_passes_final": effective,
+            "effective_final_ready": final_ready, "terminal_classification_unknown": unknown_terminal,
+            "round_finish_valid": finish_valid,
             "effective_rate_of_planned_final": effective / 6 if effective is not None else None,
             "protocol_requests_per_second": len(completed) / duration if duration else None,
             "effective_requests_per_second_final": effective / duration

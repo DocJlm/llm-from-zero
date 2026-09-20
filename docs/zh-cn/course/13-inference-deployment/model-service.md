@@ -16,6 +16,7 @@ prerequisites:
     title: 一个人还没答完，下一位能进来吗
     link: /zh-cn/course/13-inference-deployment/serving-schedule
 related:
+  - course-inference-benchmark
   - model-qwen3
   - lab-qwen3
   - course-inference-prefill-decode

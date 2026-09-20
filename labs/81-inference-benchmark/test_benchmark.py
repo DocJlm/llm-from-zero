@@ -33,8 +33,6 @@ class OfflineBenchmarkTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.base = Path(self.temp.name)
         self.context = self.base / "context.json"
-        driver.write_new(self.context, {"kind": "artificial unit fixture", "cache": "unknown"})
-        self.attempt, self.plan = driver.prepare(self.base / "attempt", self.context)
         # Every test fails immediately if an unmocked real launch is attempted.
         self.no_child = patch.object(driver.subprocess, "run", side_effect=AssertionError("real child forbidden"))
         self.no_pool = patch.object(driver, "ThreadPoolExecutor", side_effect=AssertionError("real pool forbidden"))
@@ -42,6 +40,8 @@ class OfflineBenchmarkTests(unittest.TestCase):
         self.no_pool.start()
         self.addCleanup(self.no_child.stop)
         self.addCleanup(self.no_pool.stop)
+        driver.write_new(self.context, {"kind": "artificial unit fixture", "cache": "unknown"})
+        self.attempt, self.plan = driver.prepare(self.base / "attempt", self.context)
 
     def task(self, index=0):
         return self.plan["tasks"][index]
@@ -155,11 +155,16 @@ class OfflineBenchmarkTests(unittest.TestCase):
     def test_full_denominators_and_first_content_subset(self):
         self.write_completion(0)
         self.write_completion(1, reason="length", first=2.0)
-        driver.idle_record(self.attempt, self.task(2), "child_timeout")
-        driver.idle_record(self.attempt, self.task(3), "outer_record_missing")
+        driver.write_new(self.attempt / self.task(2)["path"] / "outer-result.json", {
+            "task_id": self.task(2)["id"], "state": "child_timeout", "child_started": True,
+            "exit_code": None, "child_outer_seconds": 61.0})
+        driver.idle_record(self.attempt, self.task(3), "cancelled_before_start")
         self.write_completion(4, first=None)
         self.write_completion(5, status="client_error", exit_code=1)
         self.grades({0: "pass", 1: "fail", 2: "unscorable", 3: "unscorable", 4: "pass", 5: "unscorable"})
+        before_finish = reader.summarize(self.attempt)["rounds"][0]
+        self.assertEqual(before_finish["known_effective_passes"], 2)
+        self.assertIsNone(before_finish["effective_passes_final"])
         driver.write_new(self.attempt / self.plan["rounds"][0]["path"] / "round-finish.json", {
             "round_id": "R01", "state": "finished", "duration_seconds": 120.0})
         report = reader.summarize(self.attempt)
@@ -173,6 +178,14 @@ class OfflineBenchmarkTests(unittest.TestCase):
         self.assertEqual(row["protocol_complete_first_content"]["n"], 2)
         self.assertEqual(row["first_content_missing_within_protocol_complete"][0]["id"], "R01/Q05")
         self.assertIsNone(report["rounds"][1]["duration_seconds"])
+        path = self.attempt / self.task(3)["path"] / "outer-result.json"
+        outer = driver.read_json(path)
+        outer.update(state="outer_record_missing", child_started=None)
+        path.write_text(json.dumps(outer), encoding="utf-8")
+        unfinished = reader.summarize(self.attempt)["rounds"][0]
+        self.assertEqual(unfinished["known_effective_passes"], 2)
+        self.assertIsNone(unfinished["effective_passes_final"])
+        self.assertIn("R01/Q04", unfinished["terminal_classification_unknown"])
 
     def test_unreviewed_keeps_quality_pending_and_invalid_grades_visible(self):
         self.write_completion(0)
@@ -187,10 +200,15 @@ class OfflineBenchmarkTests(unittest.TestCase):
         self.assertEqual(len(report["tasks"]), 24)
         self.assertTrue(report["grade_errors"])
         self.assertEqual(report["rounds"][0]["grade_counts"]["invalid"], 6)
+        veto = {"review_state": "fail", "criteria": [True, True, True], "quality_pass": False,
+                "reason": "三点均满足，但另称本例存在非零量化误差，构成实质矛盾。",
+                "reviewer": "unit-fixture", "reviewed_utc": "2000-01-01T00:00:00+00:00"}
+        self.assertEqual(reader.grade_state(veto), ("fail", None))
 
     def test_missing_done_and_changed_inner_identity_are_not_complete(self):
         self.write_completion(0)
         directory = self.attempt / self.task()["path"]
+        self.assertTrue(reader.summarize(self.attempt)["tasks"][0]["protocol_complete"])
         inner = driver.read_json(directory / "client/result.json")
         inner["done"] = False
         (directory / "client/result.json").write_text(json.dumps(inner), encoding="utf-8")
@@ -199,7 +217,16 @@ class OfflineBenchmarkTests(unittest.TestCase):
         outer["inner_result_identity"] = driver.identity(directory / "client/result.json")
         (directory / "outer-result.json").write_text(json.dumps(outer), encoding="utf-8")
         self.assertFalse(reader.summarize(self.attempt)["tasks"][0]["protocol_complete"])
-
+        inner["done"] = True
+        (directory / "client/result.json").write_text(json.dumps(inner), encoding="utf-8")
+        outer["inner_result_identity"] = driver.identity(directory / "client/result.json")
+        outer["task_id"] = "R01/Q06"
+        (directory / "outer-result.json").write_text(json.dumps(outer), encoding="utf-8")
+        self.assertFalse(reader.summarize(self.attempt)["tasks"][0]["protocol_complete"])
+        outer["task_id"] = self.task()["id"]
+        outer["child_started"] = False
+        (directory / "outer-result.json").write_text(json.dumps(outer), encoding="utf-8")
+        self.assertFalse(reader.summarize(self.attempt)["tasks"][0]["protocol_complete"])
 
 if __name__ == "__main__":
     unittest.main()

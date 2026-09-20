@@ -49,8 +49,8 @@ sources:
     url: https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/
     version: 2026-09-21方法页面快照；不采用其中运行次数或输出为本书成绩
   - title: Python子进程等待与超时
-    url: https://docs.python.org/3.12/library/subprocess.html#subprocess.run
-    version: 采用Python3.12文档与3.12.10固定实现的有限接口说明
+    url: https://github.com/python/cpython/blob/v3.12.10/Doc/library/subprocess.rst#L62
+    version: v3.12.10固定文档与实现的有限接口说明
   - title: NVIDIA设备查询与利用率定义
     url: https://docs.nvidia.com/deploy/nvidia-smi/index.html
     version: 采用query、display、loop、FB Memory Usage与GPU Utilization相关段落
@@ -173,7 +173,7 @@ $$
 
 Lab80的socket操作超时限制一次阻塞操作，不是整条任务的硬截止。持续有数据到达，整个请求可以比这个值更久。
 
-如果外层再用`subprocess.run(..., timeout=60)`限制提问子进程，60秒指其等待超时；子进程创建、终止与等待回收还可能增加耗时。不能把它写成“按下发送后，任何情况下都在60秒整结束”。[Python接口说明](https://docs.python.org/3.12/library/subprocess.html#subprocess.run)
+如果外层再用`subprocess.run(..., timeout=60)`限制提问子进程，60秒指其等待超时；子进程创建、终止与等待回收还可能增加耗时。不能把它写成“按下发送后，任何情况下都在60秒整结束”。[固定Python3.12.10接口说明](https://github.com/python/cpython/blob/v3.12.10/Doc/library/subprocess.rst#L62)
 
 外层停止了子进程，也只证明本地采取了停止动作。服务端是否收到取消、是否已停止在途工作、KV是否可复用，仍需另外的证据。记录应允许“客户端已停，服务器清理未观察到”这个状态，而不是替未知部分填成功。
 
@@ -273,7 +273,7 @@ $$
 h=1+(n-1)p.
 $$
 
-若$h$不是整数，令$j=\lfloor h\rfloor$，$a=h-j$。$j$是左侧位置，$a$是在两个位置之间走了多远。分位数为：
+若$h$不是整数，令$j=\lfloor h\rfloor$，$a=h-j$。向下取整得到的$j$是左侧位置，$a$是在两个位置之间走了多远。分位数为：
 
 $$
 Q(p)=(1-a)x_{(j)}+a x_{(j+1)}.
@@ -349,7 +349,7 @@ $$
 
 还有一个更贴近学习助手的问题：**每秒交付了多少个符合要求的答案？**
 
-先让$P$表示按约定完整完成的请求集合，$Q$表示人工质量通过的请求集合。两者同时满足才算本章的有效答案，数量为$N_{\mathrm{useful}}=|P\cap Q|$。竖线表示集合中有多少项。有效答案吞吐为：
+先让$P$表示按约定完整完成的请求集合，$Q$表示人工质量通过的请求集合。两者同时满足才算本章的有效答案，数量为$N_{\mathrm{useful}}=|P\cap Q|$。这里的交集符号表示同时属于两个集合，竖线表示其中有多少项；$Q$是质量集合，与上一节的分位数函数$Q(p)$分别按各节定义。有效答案吞吐为：
 
 $$
 R_{\mathrm{useful}}=\frac{N_{\mathrm{useful}}}{T}.
@@ -553,6 +553,15 @@ $$
 
 这一节沿用1310的Linux NVIDIA服务路径。其它设备可以沿同样的方法设计比较，但不要把尚未准备好的服务环境与这里的命令混成已经可用的一套。没有准备服务时，先完成1310，再进行本节的生成请求；也可以只读题目、时间字段和评分规则。
 
+没有模型服务，也可以在仓库根目录先做纯离线检查：
+
+```bash
+python3.12 -B -X utf8 -m unittest discover \
+  -s labs/81-inference-benchmark -p test_benchmark.py -v
+```
+
+这条入口使用临时目录中的人工记录和替身调用，检查分位数、分母、缺记录和保存行为，不启动真实提问子进程、线程池、网络请求或模型。里面的数字不是服务速度，检查通过也不能证明硬件放得下模型。命令与字段说明放在[Lab81 README](https://github.com/DocJlm/llm-from-zero/blob/main/labs/81-inference-benchmark/README.md)，下面继续把实际使用过程展开。
+
 ### 11.1 先把环境与已有历史记下来
 
 所有相对路径都从本项目仓库根目录起算。保留上一章终端A里的服务，服务别名仍为`llm0-qwen3-06b`，回环端口8000，`max-num-seqs=2`。四轮期间不改变该服务配置。这里变化的是客户端名额，不是把服务器启动参数跟着改成1和2。
@@ -592,6 +601,8 @@ mkdir -p labs/runs/model-benchmark
 ### 11.2 六道题究竟检查什么
 
 程序读取固定的`cases.json`，不让每个配置临时换一套更容易的题。以下是实际问法和三条评分要点；这些是事前标准，不是模型成绩。
+
+每项请求只有system消息“你是一名中文学习助手。”和当前这一题的user消息，没有多轮历史。输出上限128，采样参数沿第1节，没有新增seed。全部统一采用`stream:true`和`stream_options:{"include_usage":true}`；这项覆盖会写入实际请求记录，不把原模板中的stream:false悄悄当成仍在使用。
 
 **Q01：一步梯度下降。**
 
@@ -653,7 +664,7 @@ mkdir labs/runs/model-benchmark/monitor-01 && (
 回到终端B，从仓库根目录运行：
 
 ```bash
-python3.12 -X utf8 labs/81-inference-benchmark/run.py \
+python3.12 -B -X utf8 labs/81-inference-benchmark/run.py \
   --out labs/runs/model-benchmark/attempt-01 \
   --environment labs/runs/model-benchmark/context-01.json
 ```
@@ -681,7 +692,9 @@ python3.12 -X utf8 labs/81-inference-benchmark/run.py \
 attempt-01/
   plan.json
   environment.json
+  cases.json
   grades.json
+  run-finish.json
   R01-A-C1/
     round-start.json
     round-finish.json
@@ -723,7 +736,7 @@ attempt-01/
 先读取一次未评分的状态概览，使用新的输出文件：
 
 ```bash
-python3.12 -X utf8 labs/81-inference-benchmark/summary.py \
+python3.12 -B -X utf8 labs/81-inference-benchmark/summary.py \
   --run labs/runs/model-benchmark/attempt-01 \
   --out labs/runs/model-benchmark/summary-unreviewed-01.json
 ```
@@ -755,7 +768,7 @@ python3.12 -X utf8 labs/81-inference-benchmark/summary.py \
 评分完成后另存一份汇总，不覆盖前一份：
 
 ```bash
-python3.12 -X utf8 labs/81-inference-benchmark/summary.py \
+python3.12 -B -X utf8 labs/81-inference-benchmark/summary.py \
   --run labs/runs/model-benchmark/attempt-01 \
   --out labs/runs/model-benchmark/summary-reviewed-01.json
 ```
@@ -848,4 +861,4 @@ token更多也不等于有效答案更多，应按事前质量规则逐题评分
 
 </details>
 
-<!-- 作者状态：12节和6题已成完整候选；Lab81实际cases.json全文核读，run/summary接口按实现者交接写入，待其最终文件冻结后定点核README与评分字段，不声称已完成实验验收。统计106行、driver21行、lab-design180行、resources7行本次完整读同批笔记，不冒称重读其上游。本文为私有候选，未执行模型、测试、数值脚本或正文命令；纸面算例均为原创给定量。 -->
+<!-- 作者状态：12节和6题完整候选；已全文核本轮实际cases.json和Lab81 README，定点读run的CLI、summary的R7/评分/请求完成与汇总接口，未作整套源码独立审查。实际接口、fail可含三项true、unscorable及unknown/轮收尾边界已与实现者和root修订对齐。统计106行、driver21行、lab-design180行、resources7行本次完整读同批笔记，不冒称重读其上游；vLLM材料继承此前本人有限原源阅读。只做文本/JSON/来源与路径自检，未执行模型、服务、测试、数值脚本或正文命令；纸面算例均为原创给定量。正式页面、KaTeX渲染和Lab81独立验收由root另行记录。 -->
