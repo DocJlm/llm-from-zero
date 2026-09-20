@@ -1,0 +1,84 @@
+{
+  "date": "2026-09-21",
+  "kind": "bounded_primary_source_reading",
+  "repository": "huggingface/transformers",
+  "tag": "v4.57.6",
+  "commit": "753d61104116eefc8ffc977327b441ee0c8d599f",
+  "version_provenance": "Inherited fixed version from research/reading/inference-request-lifecycle-sources.json; release/tag not re-audited in this task.",
+  "reading_ledger": "research/reading/inference-kv-cache-source-reading.md",
+  "notes": "research/reading/inference-kv-cache-source-notes.md",
+  "activity": {
+    "upstream_imports": 0,
+    "model_loads": 0,
+    "model_forwards": 0,
+    "sampling_runs": 0,
+    "training_or_old_labs": 0,
+    "benchmarks": 0,
+    "dependency_installs": 0
+  },
+  "sources": [
+    {
+      "path": ".references/inference-kv-cache/cache_explanation.md",
+      "upstream_path": "docs/source/en/cache_explanation.md",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/753d61104116eefc8ffc977327b441ee0c8d599f/docs/source/en/cache_explanation.md",
+      "bytes": 12077,
+      "lines": 186,
+      "sha256": "50131d48d5931ece3674e5d9fcb10c3ba07820ac717868956b742d3e950ece6c",
+      "acquisition": "downloaded official fixed-commit raw file; no prior matching cache located",
+      "reading_status": "full source text, formulas, and code blocks; examples not executed; external links not recursively read",
+      "ranges_1based_inclusive": [[1, 186]],
+      "observation": "因果前缀的逐层 K/V 复用；mask 宽度覆盖过去和当前；cache_position 的位置计数不跳过 padding；文档乘法 mask 不能照抄成用零分数屏蔽。"
+    },
+    {
+      "path": ".references/inference-kv-cache/kv_cache.md",
+      "upstream_path": "docs/source/en/kv_cache.md",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/753d61104116eefc8ffc977327b441ee0c8d599f/docs/source/en/kv_cache.md",
+      "bytes": 18036,
+      "lines": 277,
+      "sha256": "d5dfb6b93c31ec48ade7ee5fab15753cfefb182b0ee8044e76ce70b806b1ecf1",
+      "acquisition": "downloaded official fixed-commit raw file; no prior matching cache located",
+      "reading_status": "full source text and code blocks; examples not executed; external links not recursively read",
+      "ranges_1based_inclusive": [[1, 277]],
+      "observation": "动态/静态的滑窗例外；静态容量与计算浪费；offloading 传输成本；量化延迟取舍仅到文档层；前缀复用示例不可当已验证执行。"
+    },
+    {
+      "path": ".references/inference-kv-cache/cache_utils.py",
+      "upstream_path": "src/transformers/cache_utils.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/cache_utils.py",
+      "bytes": 67772,
+      "lines": 1493,
+      "sha256": "f4e11caf14c75bdefa5e3003b93ef0e8b97fb6103375705ad944b0b344d7da8a",
+      "acquisition": "downloaded official fixed-commit raw file; existing Gemma3n cache file is a different commit and hash",
+      "reading_status": "selected complete classes; not full file",
+      "ranges_1based_inclusive": [[1, 481], [666, 1109]],
+      "selected_lines": 925,
+      "complete_classes": [
+        {"name": "CacheLayerMixin", "range": [26, 81]},
+        {"name": "DynamicLayer", "range": [84, 164]},
+        {"name": "DynamicSlidingWindowLayer", "range": [167, 245]},
+        {"name": "StaticLayer", "range": [248, 354]},
+        {"name": "StaticSlidingWindowLayer", "range": [357, 479]},
+        {"name": "Cache", "range": [666, 907]},
+        {"name": "DynamicCache", "range": [910, 1028]},
+        {"name": "StaticCache", "range": [1031, 1107]}
+      ],
+      "observation": "动态 cat 重绑；静态首次 update 延迟分配容量，early_initialization 可提前；cache_position 索引写入；返回 mask 宽度与offset；滑窗累计长度不同于尾部缓存shape；StaticLayer占用长度使用非零K启发；配置选择混合/共享层；读取offload调度但无性能实验。",
+      "unread_ranges_1based_inclusive": [[482, 665], [1110, 1493]]
+    }
+  ],
+  "deduplication": [
+    {
+      "path": ".references/google-primary/gemma3n/huggingface/transformers/cache_utils.py",
+      "commit": "c587bc884db2c2e31fc2b8102314656b17aa07b1",
+      "bytes": 105927,
+      "sha256": "5f02aa6a1ed561116ea755c8d4615709cf2813ef11cc34ad919f8d58cd0ead0c",
+      "existing_read_scope": "114-332 and 1711-1930 according to research/reading/gemma3n-reading.jsonl; source body not reread for this task",
+      "decision": "Different fixed version; do not substitute its line numbers or read status for the requested v4.57.6 file."
+    }
+  ],
+  "limits": [
+    "No model-level projection/RoPE/GQA implementation or final mask-construction audit.",
+    "Quantization implementation, EncoderDecoderCache implementation, deprecated alias wrappers, attention kernels and compiler internals not read.",
+    "No measured memory, throughput, latency, numerical equivalence, generated text or prefix-retokenization validation."
+  ]
+}
