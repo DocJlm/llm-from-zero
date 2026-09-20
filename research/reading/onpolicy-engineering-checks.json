@@ -1,0 +1,182 @@
+{
+  "schema": "onpolicy-independent-scalar-AST-v1",
+  "upstream_commit": "1e53aa3d1cdd6389b3290c2574641eccc0503242",
+  "scope": "stdlib only; no upstream modules imported, no API, no model, no training",
+  "checks": [
+    {
+      "name": "two_step_joint_KL_finite_difference",
+      "passed": true,
+      "theta": 0.3,
+      "student_first_p1": 0.574442516811659,
+      "teacher_first_p1": 0.55,
+      "student_second_p1": [
+        0.2,
+        0.7
+      ],
+      "teacher_second_p1": [
+        0.8,
+        0.4
+      ],
+      "conditional_second_KL": [
+        0.8317766166719345,
+        0.1837868973868122
+      ],
+      "immediate_gradient": 0.02428187408873847,
+      "future_gradient": -0.15840647276940134,
+      "full_gradient": -0.13412459868066287,
+      "finite_difference": -0.13412459870520976
+    },
+    {
+      "name": "immediate_vs_joint_opposite_signs",
+      "passed": true,
+      "scope": "original finite 2-step toy; no model training"
+    },
+    {
+      "name": "enumerated_score_function_local",
+      "passed": true,
+      "value": 0.024281874088738456
+    },
+    {
+      "name": "enumerated_gamma1_joint",
+      "passed": true,
+      "value": -0.1341245986806629,
+      "future": -0.15840647276940134
+    },
+    {
+      "name": "negative_sample_positive_expected_KL",
+      "passed": true,
+      "sampled_values": [
+        1.252762968495368,
+        -0.9808292530117264
+      ],
+      "expected_KL": 0.5826853020432397
+    },
+    {
+      "name": "stopgrad_per_sample_coefficient",
+      "passed": true,
+      "frozen_derivative": -0.9808292529278617,
+      "live_derivative": 0.019170746989871645,
+      "note": "derivative with respect to a sampled logprob coordinate; extra score term cancels only in exact on-policy conditional expectation"
+    },
+    {
+      "name": "gamma0_preserves_action_mask",
+      "passed": true,
+      "advantages": [
+        0.0,
+        -1.0,
+        0.0,
+        -2.0
+      ]
+    },
+    {
+      "name": "gamma05_leaks_to_nonactions",
+      "passed": true,
+      "mask": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "rewards": [
+        0.0,
+        -1.0,
+        0.0,
+        -2.0
+      ],
+      "advantages": [
+        -0.75,
+        -1.5,
+        -1.0,
+        -2.0
+      ],
+      "masked_fix": [
+        -0.0,
+        -1.5,
+        -0.0,
+        -2.0
+      ]
+    },
+    {
+      "name": "AST_discount_not_remasked_in_branch",
+      "passed": true,
+      "line": 104,
+      "source": "if kl_discount_factor > 0:\n    kl_advantages = discounted_future_sum_vectorized(kl_advantages, kl_discount_factor)"
+    },
+    {
+      "name": "AST_transport_removes_mask",
+      "passed": true,
+      "line": 270
+    },
+    {
+      "name": "AST_temperature_on_policy_distillation.py",
+      "passed": true,
+      "declared": true,
+      "forwarded": false,
+      "call_line": 154
+    },
+    {
+      "name": "AST_temperature_on_policy_multi_teacher.py",
+      "passed": true,
+      "declared": true,
+      "forwarded": false,
+      "call_line": 165
+    },
+    {
+      "name": "AST_temperature_on_policy_distillation_harbor_multi_turn.py",
+      "passed": true,
+      "declared": true,
+      "forwarded": true,
+      "call_line": 160
+    },
+    {
+      "name": "cost_ratio_denominators",
+      "passed": true,
+      "onpolicy_additional_flops": 1.66e+20,
+      "additional_ratio_without_offpolicy_teacher": 9.036144578313253,
+      "additional_ratio_with_offpolicy_teacher": 29.518072289156628,
+      "including_common_student_initialization": 3.4432234432234434,
+      "including_common_teacher_and_student_initialization": 4.391117478510028,
+      "note": "arithmetic on reported estimates; 2M offline performance extrapolated; ratios not measured local wall time"
+    },
+    {
+      "name": "training_units",
+      "passed": true,
+      "prompts": 76800,
+      "rollouts": 307200,
+      "self_distill_one_prompt_rollouts": 5120,
+      "current_SFT_128x3000": 384000
+    },
+    {
+      "name": "shift_reconstructs_teacher_sequence",
+      "passed": true,
+      "input": [
+        10,
+        11,
+        20,
+        21,
+        30,
+        31
+      ],
+      "targets": [
+        11,
+        20,
+        21,
+        30,
+        31,
+        40
+      ],
+      "mask": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "note": "independent discrete shift illustration; does not execute renderer"
+    }
+  ],
+  "count": 16,
+  "all_passed": true,
+  "script_sha256": "4a56bb3cdaca7d8ecd397f53c933da52c00e309cc5be3e0fc5e306584d085040"
+}
