@@ -36,3 +36,29 @@ test('mixed Latin names, identifiers, and serialized index use the same tokenize
   }
   assert.deepEqual(restored.search('   '), [])
 })
+
+test('Chinese body text remains searchable when adjacent to Latin names and numbers', () => {
+  const options = {
+    fields: ['title', 'titles', 'text'], storeFields: ['title', 'titles'], tokenize: tokenizeSearch,
+    searchOptions: { combineWith: 'AND', prefix: true, fuzzy: false }
+  }
+  const index = new MiniSearch(options)
+  index.addAll([
+    { id: 'attention', title: '注意力系统', titles: ['推理'], text: 'PagedAttention单个注意力kernel比FasterTransformer多20。' },
+    { id: 'memory', title: '资源估算', titles: ['推理'], text: 'INT4量化与GPU显存预算，target_rate控制到达率。' }
+  ])
+  const restored = MiniSearch.loadJSON(JSON.stringify(index), {
+    ...options, tokenize: Function('return ' + tokenizeSearch.toString())()
+  })
+  const cases = [
+    ['单个注意力', 'attention'], ['PagedAttention单个注意力', 'attention'],
+    ['PagedAttention 单个注意力', 'attention'], ['kernel比', 'attention'], ['多20', 'attention'],
+    ['显存预算', 'memory'], ['GPU显存预算', 'memory'], ['GPU 显存预算', 'memory'],
+    ['target_rate控制', 'memory'], ['量', 'memory']
+  ]
+  for (const [query, expected] of cases) {
+    assert.deepEqual(index.search(query).map(result => result.id), [expected], query)
+    assert.deepEqual(restored.search(query), index.search(query), query)
+  }
+  assert.deepEqual(restored.search('GPU纠错'), [])
+})

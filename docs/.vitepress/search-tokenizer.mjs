@@ -1,7 +1,8 @@
 // VitePress serializes this function for the browser: keep it self-contained.
 // Deterministic overlapping Han pairs avoid differing server/browser dictionaries.
 export function tokenizeSearch(text, fieldName) {
-  const pieces = String(text).normalize('NFC').match(/\p{Script=Han}+|[\p{L}\p{N}_]+/gu) || []
+  // Unicode letters include Han: stop a Latin/number run before adjacent Chinese.
+  const pieces = String(text).normalize('NFC').match(/\p{Script=Han}+|(?:(?!\p{Script=Han})[\p{L}\p{N}_])+/gu) || []
   const tokens = []
   for (const piece of pieces) {
     if (!/^\p{Script=Han}+$/u.test(piece)) {
