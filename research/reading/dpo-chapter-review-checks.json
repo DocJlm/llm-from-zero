@@ -1,0 +1,180 @@
+{
+  "schema": "dpo-chapter-review-checks-v1",
+  "passed": true,
+  "check_count": 17,
+  "chapter": {
+    "path": "research/reading/dpo-drafts/direct-preference-optimization.md",
+    "bytes": 28433,
+    "sha256": "28bd14857c6360a610ac346965c5e0c0a6abd276233ab296c7aa37b3cf1f5082"
+  },
+  "author_report": {
+    "path": "labs/55-dpo/outputs/cpu-formal-identity-v2/report.json",
+    "bytes": 376348,
+    "sha256": "cc5281bda7c31f56a4987cad1214ac1fded0c7dce92a76c2f880433d1af83b3c"
+  },
+  "checker": {
+    "path": "research/dpo-chapter-review-check.py",
+    "bytes": 8937,
+    "sha256": "21ee6a40ebc02297f6db59c0174a75018f8da804e13b2a19f3d9a035aed984a8"
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "sha256": "176adc7ab605f80fc76abdce6eae8e38f77508442ec5e3fcaf72797246b483ae",
+      "stdout": "Z: 2.0\n最优分布: [0.25, 0.25, 0.5]\n参考分布的目标: 0.25993019\n最优分布的目标: 0.34657359\n"
+    },
+    {
+      "block": 2,
+      "sha256": "6821396e7fbb83c4e26127ae395619aed9bdb9535f59d5e76b21de09bd4d3aad",
+      "stdout": "回答目标数: [6, 3]\nloss: 0.69314718\n首行prompt预测的梯度总量: 0.0\n"
+    },
+    {
+      "block": 3,
+      "sha256": "c022149d6b6550bfc3ee72fbcad93df45df8d68929074d414c82983e49cff06e",
+      "stdout": "-0.04521342 0.7160094\n四对平均后的chosen系数: -0.06391268\n"
+    }
+  ],
+  "checks": [
+    {
+      "name": "block1_gibbs_policy_and_objectives",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer1_gap_is_beta_KL",
+      "passed": true,
+      "detail": 0.08664339756999317
+    },
+    {
+      "name": "answer2_constant_shift_and_beta_are_different",
+      "passed": true,
+      "detail": {
+        "reward_plus_7_policy": [
+          0.24999999999999997,
+          0.24999999999999997,
+          0.5
+        ],
+        "beta_1_fixed_reward_policy": [
+          0.3693980625181293,
+          0.2612038749637415,
+          0.3693980625181293
+        ]
+      }
+    },
+    {
+      "name": "answer2_BT_reward_shift_cancels",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "block2_shift_counts_and_loss",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "block2_position0_zero_first_answer_and_EOS_nonzero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer3_four_pairs_eight_sequences_thirty_targets",
+      "passed": true,
+      "detail": [
+        6,
+        3,
+        3,
+        6,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "block3_nonzero_margin_loss_and_coefficient",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer4_independent_scalar_difference",
+      "passed": true,
+      "detail": {
+        "finite_difference": -0.2556507148754328,
+        "analytic": -0.2556507148798684,
+        "error": 4.435618539133657e-12
+      }
+    },
+    {
+      "name": "answer5_pair_weighting_independent_scalar_example",
+      "passed": true,
+      "detail": {
+        "full_pair_mean": 2.5,
+        "weighted_micro": 2.5,
+        "equal_prompt_mean": 3.0
+      }
+    },
+    {
+      "name": "answer6_actual_scalar_update_decreases_chosen_and_loss",
+      "passed": true,
+      "detail": {
+        "theta_after": 1.1192029220221176,
+        "before": [
+          0.25949646034241913,
+          0.03511902695933973,
+          0.7053845126982412
+        ],
+        "after": [
+          0.23986333929996115,
+          0.025576232378858064,
+          0.7345604283211807
+        ],
+        "loss_before": 0.1269280110429725,
+        "loss_after": 0.10131787123612362,
+        "ratio_before": 7.3890560989306495,
+        "ratio_after": 9.378368781878835
+      }
+    },
+    {
+      "name": "length_reduction_reverses_sign",
+      "passed": true,
+      "detail": {
+        "sum": 0.18232155679395445,
+        "mean": -0.12232819584670013
+      }
+    },
+    {
+      "name": "parameter_and_storage_table_arithmetic",
+      "passed": true,
+      "detail": [
+        80,
+        64,
+        288,
+        280,
+        32,
+        16,
+        80
+      ]
+    },
+    {
+      "name": "reported_step_margins_and_losses_match_existing_report",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reported_reference_and_gradient_scope",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reported_840_and_640_are_separate_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chapter_six_complete_answer_containers",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "scope": "Three actual inline Python blocks, independent scalar exercises/counterexamples, and numerical correspondence to selected existing Lab55 report fields. No Lab55 execution, model update, 840-parameter difference rerun or disk checkpoint loading."
+}

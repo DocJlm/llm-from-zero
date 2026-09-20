@@ -7425,6 +7425,56 @@
     "link": "/zh-cn/course/10-finetuning/chat-templates-and-labels"
   },
   {
+    "id": "course-small-sft-training",
+    "title": "让小模型练习回答：完成一次可恢复的 SFT",
+    "description": "用同一底座和同一批对话比较两种标签，实际训练、选模、保存与恢复，并解释损失下降但回答仍错的结果。",
+    "kind": "course",
+    "part": "第十编 · 微调与后训练",
+    "order": 1003,
+    "prerequisites": [
+      {
+        "id": "course-choosing-adaptation",
+        "title": "想让现成模型做好一件事，先决定改哪里",
+        "link": "/zh-cn/course/10-finetuning/choosing-adaptation"
+      },
+      {
+        "id": "course-chat-templates-labels",
+        "title": "一段对话怎样变成训练样本",
+        "link": "/zh-cn/course/10-finetuning/chat-templates-and-labels"
+      }
+    ],
+    "related": [
+      "course-decoder-block",
+      "course-first-lm-training",
+      "course-lora-low-rank-updates"
+    ],
+    "goals": [
+      "用旧权重开始新SFT阶段，检查词表扩展和参数保留",
+      "在相同输入和更新次数下比较full与assistant标签，解释监督预算差异",
+      "用公共验证指标选模，区分生成正确、格式正常与目标概率提高",
+      "保存完整训练状态，通过下一步与跨轮更新核对恢复"
+    ],
+    "sources": [
+      {
+        "title": "本书Lab54代码、原创数据与固定CPU结果",
+        "url": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/54-small-sft",
+        "version": "config固定240步两支；comparison-v2保留v1首次测前身份与元数据修复历史"
+      },
+      {
+        "title": "本书Lab28微型解码器",
+        "url": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/28-transformer-block",
+        "version": "复用解码器；源码SHA256前缀446c6f866c3c"
+      },
+      {
+        "title": "本书Lab30首次训练",
+        "url": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/30-first-lm-training",
+        "version": "复用step60底座、数据流与固定函数式前向；Lab54没有修改旧实验"
+      }
+    ],
+    "slug": "course/10-finetuning/small-sft-training",
+    "link": "/zh-cn/course/10-finetuning/small-sft-training"
+  },
+  {
     "id": "course-lora-low-rank-updates",
     "title": "只改一小部分参数：LoRA 的低秩增量",
     "description": "从同一个两层网络比较全量更新与低秩增量，手算初始化梯度、冻结底座的反传路径、有效目标分母，再解释缩放、目标模块、Dropout 与合并保存。",
@@ -7578,5 +7628,61 @@
     ],
     "slug": "course/10-finetuning/preferences-and-reward-models",
     "link": "/zh-cn/course/10-finetuning/preferences-and-reward-models"
+  },
+  {
+    "id": "course-direct-preference-optimization",
+    "title": "不单独训练奖励模型：DPO 怎样直接学习偏好",
+    "description": "从三个候选回答推导KL约束、最优策略和DPO损失，再把回答logp、标签掩码与四对偏好接到840参数小解码器，完成一次可逐参数复核的真实更新。",
+    "kind": "course",
+    "part": "第十编 · 微调与后训练",
+    "order": 1007,
+    "prerequisites": [
+      {
+        "id": "course-preferences-reward-models",
+        "title": "两个回答哪个好：偏好数据与奖励模型",
+        "link": "/zh-cn/course/10-finetuning/preferences-and-reward-models"
+      },
+      {
+        "id": "course-next-token-objective",
+        "title": "下一个 token 到底是哪一个：输入、标签与损失掩码",
+        "link": "/zh-cn/course/05-text-language/next-token-objective"
+      },
+      {
+        "id": "course-decoder-block",
+        "title": "把模块接起来：一个完整的微型解码器",
+        "link": "/zh-cn/course/06-transformer/decoder-block"
+      }
+    ],
+    "related": [
+      "course-loss-input-contracts",
+      "course-torch-autograd"
+    ],
+    "goals": [
+      "从有限候选分布推导KL约束后的最优策略和配分函数",
+      "说明同提示的奖励常数怎样抵消，以及DPO重参数化依赖的条件",
+      "把完整回答的token对数概率和标签移位接到逐对偏好损失",
+      "核对一次真实更新、冻结reference、不等微批和保存身份",
+      "区分相对概率比、绝对回答概率、长度平均及偏好标签的局限"
+    ],
+    "code": "labs/55-dpo/dpo.py",
+    "sources": [
+      {
+        "title": "Direct Preference Optimization 原始论文",
+        "url": "https://arxiv.org/abs/2305.18290v3",
+        "version": "v3，2024-07-29；全文27页与全部图表已读，重点§3–5、附录A/B和评审实验"
+      },
+      {
+        "title": "官方DPO损失与训练器",
+        "url": "https://github.com/eric-mitchell/direct-preference-optimization/blob/f8b8c0f49dc92a430bae41585f9d467d3618fe2f/trainers.py",
+        "version": "固定f8b8c0f；45–115、210–270行的loss、序列求和和pair平均；全文545行已读"
+      },
+      {
+        "title": "官方偏好样本与标签构造",
+        "url": "https://github.com/eric-mitchell/direct-preference-optimization/blob/f8b8c0f49dc92a430bae41585f9d467d3618fe2f/preference_datasets.py",
+        "version": "固定f8b8c0f；214–277行tokenize/EOS/截断与标签；全文386行已读"
+      }
+    ],
+    "slug": "course/10-finetuning/direct-preference-optimization",
+    "link": "/zh-cn/course/10-finetuning/direct-preference-optimization"
   }
 ]
