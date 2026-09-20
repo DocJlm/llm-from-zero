@@ -7862,5 +7862,107 @@
     ],
     "slug": "course/10-finetuning/checking-retained-abilities",
     "link": "/zh-cn/course/10-finetuning/checking-retained-abilities"
+  },
+  {
+    "id": "course-learning-from-scores",
+    "title": "只给分数，没有标准回答，模型怎样学",
+    "description": "从学习助手的两种回答开始，算清动作概率、奖励和平均得分，再把一次选择扩成多步轨迹，区分训练、采样、评分与评测。",
+    "kind": "course",
+    "part": "第十一编 · 强化学习与推理模型",
+    "order": 1101,
+    "prerequisites": [
+      {
+        "id": "course-preferences-reward-models",
+        "title": "两个回答哪个好：偏好数据与奖励模型",
+        "link": "/zh-cn/course/10-finetuning/preferences-and-reward-models"
+      },
+      {
+        "id": "course-checking-retained-abilities",
+        "title": "适配以后，原来的能力还在吗",
+        "link": "/zh-cn/course/10-finetuning/checking-retained-abilities"
+      }
+    ],
+    "related": [
+      "course-probability-from-counts",
+      "course-learning-from-a-teacher"
+    ],
+    "goals": [
+      "把具体任务中的状态、动作、策略和奖励对应起来",
+      "区分一次奖励、一段回报和策略的期望表现",
+      "算出二选一策略的平均得分并解释一次更新的方向",
+      "区分一步选择、多步决策以及语言生成中的前缀和终止",
+      "记录评分条件，识别训练奖励与真实任务表现的差别"
+    ],
+    "sources": [
+      {
+        "title": "Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning",
+        "url": "https://link.springer.com/article/10.1007/BF00992696",
+        "version": "Machine Learning 8:229–256，1992；重点§3–5、§8与附录A"
+      },
+      {
+        "title": "Spinning Up：Intro to Policy Optimization",
+        "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/spinningup/rl_intro3.rst",
+        "version": "固定提交038665d62d569055401d91856abb287263096178；有限轨迹、期望回报与采样"
+      }
+    ],
+    "slug": "course/11-reinforcement/learning-from-scores",
+    "link": "/zh-cn/course/11-reinforcement/learning-from-scores"
+  },
+  {
+    "id": "course-policy-gradients-from-expectations",
+    "title": "分数怎样产生梯度：从两种选择到整段回答",
+    "description": "从有限求和推导score-function，逐项解释log概率、轨迹梯度与reward-to-go，再用3参数概率树对照独立解析解、实际更新和保存恢复。",
+    "kind": "course",
+    "part": "第十一编 · 强化学习与推理模型",
+    "order": 1102,
+    "prerequisites": [
+      {
+        "id": "course-learning-from-scores",
+        "title": "只给分数，没有标准回答，模型怎样学",
+        "link": "/zh-cn/course/11-reinforcement/learning-from-scores"
+      },
+      {
+        "id": "course-derivatives-gradients",
+        "title": "导数与梯度：动一点参数，结果会怎样变",
+        "link": "/zh-cn/course/03-math-ml/derivatives-and-gradients"
+      },
+      {
+        "id": "course-torch-autograd",
+        "title": "自动求导：让手算的链式法则变成可检查的程序",
+        "link": "/zh-cn/course/04-neural-networks/autograd"
+      }
+    ],
+    "related": [
+      "course-probability-from-counts",
+      "course-learning-from-a-teacher",
+      "course-preferences-reward-models"
+    ],
+    "goals": [
+      "从有限动作的期望求和推导策略梯度并说明适用条件",
+      "解释log概率的导数怎样通过神经网络反向传播",
+      "把单步推导扩到轨迹并解释延迟奖励",
+      "用因果性推导reward-to-go，区分期望与有限样本",
+      "核对实际参数更新、独立差分、回合归一化与保存恢复"
+    ],
+    "code": "labs/58-policy-gradient-tree/run_lab.py",
+    "sources": [
+      {
+        "title": "Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning",
+        "url": "https://link.springer.com/article/10.1007/BF00992696",
+        "version": "1992，§4–5、§7、附录A；原文28页"
+      },
+      {
+        "title": "Spinning Up：Intro to Policy Optimization",
+        "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/spinningup/rl_intro3.rst",
+        "version": "固定提交038665d62d569055401d91856abb287263096178；有限轨迹、log-derivative与reward-to-go"
+      },
+      {
+        "title": "Lab58：评分怎样改变动作概率",
+        "url": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/58-policy-gradient-tree",
+        "version": "cpu-formal-v1；3参数概率树，3配方各2次SGD，输入与输出独立保存"
+      }
+    ],
+    "slug": "course/11-reinforcement/policy-gradients-from-expectations",
+    "link": "/zh-cn/course/11-reinforcement/policy-gradients-from-expectations"
   }
 ]

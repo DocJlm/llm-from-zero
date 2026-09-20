@@ -1,0 +1,273 @@
+{
+  "status": "completed_with_saved_identity_gaps_and_reduction_wording_issue",
+  "author_freeze_sha256": "1399eadde2781d8ac81ca53e90556dc4c2da7b24e9c730f7b78f7d61a64f93ce",
+  "frozen_products_verified": 26,
+  "frozen_dependencies_verified": 1,
+  "independent_checks": [
+    {
+      "name": "past_reward_second_action_score_cancels_under_true_path_probability",
+      "passed": true,
+      "detail": [
+        0.0,
+        0.0,
+        5.551115123125783e-17
+      ]
+    },
+    {
+      "name": "full_and_reward_to_go_expectations_agree_at_new_point_and_rewards",
+      "passed": true,
+      "detail": {
+        "full": [
+          1.36367,
+          0.218868,
+          0.358974
+        ],
+        "rtg": [
+          1.36367,
+          0.218868,
+          0.35897399999999996
+        ]
+      }
+    },
+    {
+      "name": "torch_full_enumeration_matches_new_explicit_score_sum",
+      "passed": true,
+      "detail": {
+        "J": 0.5109999999999999,
+        "gradient": [
+          1.36367,
+          0.21886799999999998,
+          0.35897399999999996
+        ]
+      }
+    },
+    {
+      "name": "new_directional_exact_derivative",
+      "passed": true,
+      "detail": {
+        "central_difference": 0.32768819990813824,
+        "dot_gradient": 0.3276882
+      }
+    },
+    {
+      "name": "fixed_tape_full_return_new_three_episode_directional_fixed_sample",
+      "passed": true,
+      "detail": {
+        "loss": 2.732779197402538,
+        "directional_difference": -0.9726666664322536,
+        "dot_gradient": -0.9726666666666666,
+        "paths": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "fixed_tape_reward_to_go_new_three_episode_directional_fixed_sample",
+      "passed": true,
+      "detail": {
+        "loss": 2.134290119598747,
+        "directional_difference": -0.2956666667053298,
+        "dot_gradient": -0.2956666666666667,
+        "paths": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "same_input_table_is_not_a_frozen_action_table",
+      "passed": true,
+      "detail": {
+        "u": 0.4,
+        "low_action": [
+          0,
+          1
+        ],
+        "high_action": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "variable_length_global_token_mean_only_changes_batch_scalar",
+      "passed": true,
+      "detail": {
+        "lengths": [
+          1,
+          3
+        ],
+        "episode_sum_mean": "11/2",
+        "global_token_mean": "11/4",
+        "mean_of_episode_means": "5/2",
+        "episode_relative_coefficients_for_global_vs_episode_sum": "both 1:1; only per-episode token means give 1:1/3"
+      }
+    }
+  ],
+  "independent_check_count": 8,
+  "counterexamples": [
+    {
+      "case": "step1_logits_changed",
+      "file": "fixed_tape_full_return-step1.json",
+      "field_path": [
+        "logits",
+        0
+      ],
+      "before": -0.6431471805599452,
+      "after": 0.123,
+      "command": [
+        "C:\\Users\\___________\\Desktop\\零基础入门大模型\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\Users\\___________\\Desktop\\零基础入门大模型\\labs\\58-policy-gradient-tree\\verify_saved.py",
+        "C:\\Users\\___________\\Desktop\\零基础入门大模型\\research\\rl-foundations-independent-tmp\\saved-m80he3g0\\step1_logits_changed"
+      ],
+      "returncode": 0,
+      "stdout": "{\"status\": \"passed\", \"checks\": 30, \"finite_difference_coordinates\": 18, \"max_difference_error\": 1.780904312909115e-10, \"scope\": \"saved numeric fields and resume equality; no optimizer steps\"}\n",
+      "stderr": "",
+      "accepted_by_saved_verifier": true,
+      "accepted_by_restore_without_step": true,
+      "restored_variant": "fixed_tape_full_return",
+      "restored_logits": [
+        0.123,
+        1.1236122886681097,
+        -1.0611122886681097
+      ],
+      "continuous_step1_logits": [
+        -0.6431471805599452,
+        1.1236122886681097,
+        -1.0611122886681097
+      ]
+    },
+    {
+      "case": "step1_recipe_changed",
+      "file": "fixed_tape_full_return-step1.json",
+      "field_path": [
+        "variant"
+      ],
+      "before": "fixed_tape_full_return",
+      "after": "fixed_tape_reward_to_go",
+      "command": [
+        "C:\\Users\\___________\\Desktop\\零基础入门大模型\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\Users\\___________\\Desktop\\零基础入门大模型\\labs\\58-policy-gradient-tree\\verify_saved.py",
+        "C:\\Users\\___________\\Desktop\\零基础入门大模型\\research\\rl-foundations-independent-tmp\\saved-m80he3g0\\step1_recipe_changed"
+      ],
+      "returncode": 0,
+      "stdout": "{\"status\": \"passed\", \"checks\": 30, \"finite_difference_coordinates\": 18, \"max_difference_error\": 1.780904312909115e-10, \"scope\": \"saved numeric fields and resume equality; no optimizer steps\"}\n",
+      "stderr": "",
+      "accepted_by_saved_verifier": true,
+      "accepted_by_restore_without_step": true,
+      "restored_variant": "fixed_tape_reward_to_go",
+      "restored_logits": [
+        -0.6431471805599452,
+        1.1236122886681097,
+        -1.0611122886681097
+      ],
+      "continuous_step1_logits": [
+        -0.6431471805599452,
+        1.1236122886681097,
+        -1.0611122886681097
+      ]
+    },
+    {
+      "case": "resumed_recipe_changed",
+      "file": "fixed_tape_full_return-resumed.json",
+      "field_path": [
+        "variant"
+      ],
+      "before": "fixed_tape_full_return",
+      "after": "fixed_tape_reward_to_go",
+      "command": [
+        "C:\\Users\\___________\\Desktop\\零基础入门大模型\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\Users\\___________\\Desktop\\零基础入门大模型\\labs\\58-policy-gradient-tree\\verify_saved.py",
+        "C:\\Users\\___________\\Desktop\\零基础入门大模型\\research\\rl-foundations-independent-tmp\\saved-m80he3g0\\resumed_recipe_changed"
+      ],
+      "returncode": 0,
+      "stdout": "{\"status\": \"passed\", \"checks\": 30, \"finite_difference_coordinates\": 18, \"max_difference_error\": 1.780904312909115e-10, \"scope\": \"saved numeric fields and resume equality; no optimizer steps\"}\n",
+      "stderr": "",
+      "accepted_by_saved_verifier": true
+    },
+    {
+      "case": "resumed_software_changed",
+      "file": "fixed_tape_full_return-resumed.json",
+      "field_path": [
+        "software",
+        "torch"
+      ],
+      "before": "2.8.0+cpu",
+      "after": "0.0.invalid",
+      "command": [
+        "C:\\Users\\___________\\Desktop\\零基础入门大模型\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "C:\\Users\\___________\\Desktop\\零基础入门大模型\\labs\\58-policy-gradient-tree\\verify_saved.py",
+        "C:\\Users\\___________\\Desktop\\零基础入门大模型\\research\\rl-foundations-independent-tmp\\saved-m80he3g0\\resumed_software_changed"
+      ],
+      "returncode": 0,
+      "stdout": "{\"status\": \"passed\", \"checks\": 30, \"finite_difference_coordinates\": 18, \"max_difference_error\": 1.780904312909115e-10, \"scope\": \"saved numeric fields and resume equality; no optimizer steps\"}\n",
+      "stderr": "",
+      "accepted_by_saved_verifier": true
+    }
+  ],
+  "all_author_identities_unchanged": true,
+  "author_identity_snapshot": {
+    "labs/58-policy-gradient-tree/checks.py": "ec23e063f9abf7f0a2f259589c27b301ff429d727962c9bab4c2c82b7766c3f9",
+    "labs/58-policy-gradient-tree/fixture.json": "c9008fae150983ca13ed165bf3fc69b086307c3c6e604adfe708c3c9ac015296",
+    "labs/58-policy-gradient-tree/oracle.py": "e4d9fd8ce610259bfb8f9d46569b487633b2d43d356ccb7c05c8523f872477dc",
+    "labs/58-policy-gradient-tree/outputs/cpu-formal-v1/exact_expectation-resumed.json": "4ca3b04c66f96294f19aaa7c7d6334057059c5b5b5454c6dd2d7d45527d076e3",
+    "labs/58-policy-gradient-tree/outputs/cpu-formal-v1/exact_expectation-step1.json": "1919b048c86fff180f3fef637367dd0fa84857d81223609f2ce3c1a382106eb2",
+    "labs/58-policy-gradient-tree/outputs/cpu-formal-v1/fixed_tape_full_return-resumed.json": "fd76a2c5e4f863f1b0122c6590b7bdfd6a48fde7b05502109ef83fbc7ce3d3e2",
+    "labs/58-policy-gradient-tree/outputs/cpu-formal-v1/fixed_tape_full_return-step1.json": "56a6412bd08fdc987bd73606e6d3a182b140b769647abf6d416f059ef8298c94",
+    "labs/58-policy-gradient-tree/outputs/cpu-formal-v1/fixed_tape_reward_to_go-resumed.json": "2fc44b4d2005e704cfc46ea7006447182f06610639a9c9241eb15426dd6d1ad0",
+    "labs/58-policy-gradient-tree/outputs/cpu-formal-v1/fixed_tape_reward_to_go-step1.json": "b5ee4cf40418cd6a87c6cc8565f4a9acc99b08164c5d60108d45f837b4f767e7",
+    "labs/58-policy-gradient-tree/outputs/cpu-formal-v1/report.json": "f7965e1a59145b7ac4059aafb1e81d77c0d27fa0b7870c1a3447ddac7425e356",
+    "labs/58-policy-gradient-tree/policy.py": "5a2e9dbcbd3cc46e55438cefc087a6aa47cf724cc9214bb1d0a858f52964cc07",
+    "labs/58-policy-gradient-tree/README.md": "cd6b3092b63e2e6b009622888408c60abf40f9d3997283a48422eb19db17c89f",
+    "labs/58-policy-gradient-tree/requirements.txt": "6b537d1fa2be15cd4fbcec3bc11c801ec28b2a5e411c65db2039668599521a45",
+    "labs/58-policy-gradient-tree/run_lab.py": "edcc0bc6b421a98605b999d98a8782069751a3b0b5d7eef923ff1f1d64412716",
+    "labs/58-policy-gradient-tree/verify_saved.py": "5ea0f3f2a1c6dc4817d21c88f69d8eabeb8dd2001f2e25165a78edcba30e5852",
+    "research/reading/rl-foundations-course-chapter-check.json": "6aacfc8ff8ae9d7e2c5b9671e57be6632210840a20afe715dbae841e30d1e655",
+    "research/reading/rl-foundations-course-execution.md": "b637f33366e6167cac6a7d12c1e1f32bafa0825be7065b77ab2500d90ccc15b0",
+    "research/reading/rl-foundations-course-handoff.md": "2769a18179b1fe6e4e07c118b02b4cfd4d5004e04f2718aa9dec0e1e911c1a6a",
+    "research/reading/rl-foundations-course-lab58-approval.md": "df594b2e7b4a5ce4966dc9d6710ed1feea3bdcd345a409efb4ce7142120ae063",
+    "research/reading/rl-foundations-course-lab58-design.md": "9915984db5e1528831cd168524714442624d1d51668a5c13d0c28c6909a66268",
+    "research/reading/rl-foundations-course-math-check.json": "5aeba7bf23f3487368e719445ab5e1c19941443167b2dcd194327b0c8ee3f531",
+    "research/reading/rl-foundations-drafts/learning-from-scores.md": "6f753fc72489e57d270d08db804d3f07026148e836ffb5e26e6f23ec885e37f9",
+    "research/reading/rl-foundations-drafts/policy-gradients-from-expectations.md": "f385b492ca568f59b090331d78009b7fc34fe55f5589be3614243a6a04800197",
+    "research/rl-foundations-course-chapter-check.py": "3a8e1bc74b37315f5230b31fd9ee4a6239578f93fba62cd62263b41e4b373dee",
+    "research/rl-foundations-course-freeze.py": "4645cd6e6876514c34daeadd19f459cff52801f2205700b2275c6c878df51b7a",
+    "research/rl-foundations-course-math-check.mjs": "5d40a01bdda6a49a0ca5eff4f1d767d87c59ff2a74d23af12faecfc78e1eefb0",
+    "research/reading/rl-foundations-primary-freeze.json": "066e9debe8a3d99de87ffcce2d43e24978429d42e0d65262bfecca2b7b777cf0"
+  },
+  "script_sha256": "4f8c14abbfc4beda88a8f84452f377ec251db80ce54895acc933188580a88f4c",
+  "scope": "No optimizer step. New-point exact/causal/directional derivative and three-episode checks; four saved-artifact copy mutations passed old verifier. restore called without take_step. Original outputs untouched."
+}
