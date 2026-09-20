@@ -1,0 +1,70 @@
+{
+  "schema": "ddp72-progress-v1",
+  "role": "rank-0",
+  "status": "failed",
+  "current": "init_process_group",
+  "actual": {
+    "forward": {
+      "attempted": 0,
+      "completed": 0
+    },
+    "backward": {
+      "attempted": 0,
+      "completed": 0
+    },
+    "optimizer_step": {
+      "attempted": 0,
+      "completed": 0
+    },
+    "model_construction": {
+      "attempted": 0,
+      "completed": 0
+    },
+    "ddp_construction": {
+      "attempted": 0,
+      "completed": 0
+    },
+    "denominator_allreduce": {
+      "attempted": 0,
+      "completed": 0
+    },
+    "group_init": {
+      "attempted": 1,
+      "completed": 0
+    },
+    "ce_positions": {
+      "attempted": 0,
+      "completed": 0
+    },
+    "valid_targets": {
+      "attempted": 0,
+      "completed": 0
+    }
+  },
+  "cases": {},
+  "events": [
+    {
+      "metric": "group_init",
+      "label": "init_process_group",
+      "status": "attempted"
+    }
+  ],
+  "environment": {
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "torch": "2.8.0+cpu",
+    "cuda": null,
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "gloo_compiled": true,
+    "threads": 1,
+    "interop_threads": 1
+  },
+  "failure": {
+    "type": "RuntimeError",
+    "message": "makeDeviceForHostname(): unsupported gloo device",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\___________\\Desktop\\零基础入门大模型\\labs\\72-data-parallel-training\\run_lab.py\", line 295, in worker\n    boundary(state, save, \"group_init\", \"init_process_group\",\n  File \"C:\\Users\\___________\\Desktop\\零基础入门大模型\\labs\\72-data-parallel-training\\run_lab.py\", line 105, in boundary\n    result = function()\n             ^^^^^^^^^^\n  File \"C:\\Users\\___________\\Desktop\\零基础入门大模型\\labs\\72-data-parallel-training\\run_lab.py\", line 296, in <lambda>\n    lambda: torch.distributed.init_process_group(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\___________\\Desktop\\零基础入门大模型\\.venv\\Lib\\site-packages\\torch\\distributed\\c10d_logger.py\", line 81, in wrapper\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\___________\\Desktop\\零基础入门大模型\\.venv\\Lib\\site-packages\\torch\\distributed\\c10d_logger.py\", line 95, in wrapper\n    func_return = func(*args, **kwargs)\n                  ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\___________\\Desktop\\零基础入门大模型\\.venv\\Lib\\site-packages\\torch\\distributed\\distributed_c10d.py\", line 1764, in init_process_group\n    default_pg, _ = _new_process_group_helper(\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\___________\\Desktop\\零基础入门大模型\\.venv\\Lib\\site-packages\\torch\\distributed\\distributed_c10d.py\", line 1991, in _new_process_group_helper\n    backend_class = ProcessGroupGloo(\n                    ^^^^^^^^^^^^^^^^^\nRuntimeError: makeDeviceForHostname(): unsupported gloo device\n"
+  },
+  "rank": 0,
+  "rendezvous_uri": "file:///C:/Users/___________/AppData/Local/Temp/llm-ddp72-j2pta1vv/store",
+  "group_cleanup": "not_initialized"
+}
