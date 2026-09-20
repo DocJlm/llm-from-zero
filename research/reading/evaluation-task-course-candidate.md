@@ -28,7 +28,7 @@ sources:
     version: ACL 2020会议版；本章采用任务、能力与测试类型的区分及覆盖边界，§1–2
   - title: Holistic Evaluation of Language Models
     url: https://arxiv.org/abs/2211.09110v2
-    version: arXiv v2，2023-10-01；采用场景/适配/指标区分、实际输入与透明报告、多维汇总，§2、§7、§8开头、§11.3
+    version: arXiv v2，2023-10-01；采用§2场景/适配/指标区分、§7实际输入、§1.3与§8开头透明报告、§11.3多维汇总
 ---
 
 # 为学习助手写一份可执行的考卷
@@ -104,7 +104,9 @@ sources:
 | Q05 | 含 scale 和零点的量化、还原 | 检查前后两步的对应，避免只记住一个公式 |
 | Q06 | HTTP 200 和 `[DONE]` 能不能证明答案正确 | 检查是否分开协议完成与内容正确 |
 
-Q01—Q06 的完整文字和准则保留原版本，来源是 [Lab81 题目文件](https://github.com/DocJlm/llm-from-zero/blob/main/labs/81-inference-benchmark/cases.json)。例如原 Q01 明确要求写梯度、计算过程，并判断是否到了最低点；不能删掉这些要求，却仍照原准则扣“缺过程”的分。
+Q01—Q06 来自 [Lab81 题目文件](https://github.com/DocJlm/llm-from-zero/blob/main/labs/81-inference-benchmark/cases.json)。原 `question`、`criteria` 中的三个条文和 `reject_examples` 均逐字保留；在 Lab82 中，三个条文分别放入检查项的 `text`。Lab82 另给 Q01 的 C2 添加了 `interpretation`，明确原题已要求一步更新的计算过程，只报终值不够。这段解释是新题包补上的，不是原文件已有字段。
+
+原 Q01 明确要求写梯度、计算过程，并判断是否到了最低点。补充解释应落实这些已有要求；不能删掉题目里的要求，却仍照原准则扣“缺过程”的分，也不能借解释临时添加题目没要求的证明。
 
 这六题已经公开，也经过本书写作和规则检查。它们可以用于设计检查、接口核对和后续有明确用途的观察，不能换个文件名就成为“模型从未接触过的隐藏测试”。保留旧编号，也是为了让来源关系看得见。
 

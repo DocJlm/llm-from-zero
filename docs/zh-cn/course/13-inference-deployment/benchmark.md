@@ -16,6 +16,7 @@ prerequisites:
     title: 一个人还没答完，下一位能进来吗
     link: /zh-cn/course/13-inference-deployment/serving-schedule
 related:
+  - course-designing-task-evaluation
   - course-inference-prefill-decode
   - course-inference-kv-cache
   - course-inference-cache-allocation
@@ -611,7 +612,7 @@ mkdir -p labs/runs/model-benchmark
 
 > 对函数 f(x)=x²，当前 x=2，学习率为0.1。请写出当前位置的梯度和一步梯度下降的计算过程，并判断有没有直接到最低点。最多写三句话。
 
-要点是导数为2x、当前位置梯度为4；更新到1.6；最低点为0，因此还没到。把梯度4当作下一位置、改成沿正梯度走，或声称已经到最低点，都不能通过。
+要点是导数为2x、当前位置梯度为4；写出2−0.1×4=1.6或等价的文字更新过程；最低点为0，因此还没到。只报终值1.6，还没有满足题目明确要求的计算过程。把梯度4当作下一位置、改成沿正梯度走，或声称已经到最低点，都不能通过。
 
 **Q02：训练与验证走势。**
 
