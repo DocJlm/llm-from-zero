@@ -1284,6 +1284,7 @@
       }
     ],
     "related": [
+      "course-inference-local-deployment",
       "paper-qwen3",
       "lab-qwen3",
       "model-deepseek-v3",
@@ -1499,6 +1500,7 @@
       }
     ],
     "related": [
+      "course-inference-local-deployment",
       "paper-qwen3",
       "resource-memory-ledger",
       "lab-mimo-evidence"
@@ -10020,6 +10022,7 @@
       }
     ],
     "related": [
+      "course-inference-local-deployment",
       "course-multi-token-prediction",
       "course-inference-serving-schedule",
       "course-inference-quantization-methods"
@@ -10046,5 +10049,65 @@
     ],
     "slug": "course/13-inference-deployment/speculative-decoding",
     "link": "/zh-cn/course/13-inference-deployment/speculative-decoding"
+  },
+  {
+    "id": "course-inference-local-deployment",
+    "title": "把学习助手放到自己的电脑上",
+    "description": "从核对一份模型文件开始，构建固定版本的推理程序，完成单轮请求，再比较CPU、Metal、CUDA和自行转换的条件。",
+    "kind": "course",
+    "part": "第十三编 · 推理与端侧部署",
+    "order": 1309,
+    "prerequisites": [
+      {
+        "id": "course-inference-request-lifecycle",
+        "title": "发出一个问题以后，模型程序依次做什么",
+        "link": "/zh-cn/course/13-inference-deployment/request-lifecycle"
+      },
+      {
+        "id": "course-inference-kv-cache",
+        "title": "留下K/V以后，哪些计算可以省下来",
+        "link": "/zh-cn/course/13-inference-deployment/kv-cache"
+      },
+      {
+        "id": "course-inference-affine-quantization",
+        "title": "把一个数存成4位，究竟怎样还原",
+        "link": "/zh-cn/course/13-inference-deployment/affine-quantization"
+      }
+    ],
+    "related": [
+      "model-qwen3",
+      "paper-qwen3",
+      "lab-qwen3",
+      "course-inference-quantization-methods",
+      "course-inference-prefill-decode",
+      "course-inference-serving-schedule"
+    ],
+    "goals": [
+      "区分模型文件、推理程序、聊天模板和运行配置",
+      "核对固定模型文件的字节数与校验值",
+      "按操作系统构建并选择CPU、Metal或CUDA后端",
+      "用明确的模板、采样和停止条件完成单轮问答",
+      "估算权重与KV的基础占用，设计设备和精度对照"
+    ],
+    "code": "labs/79-local-deployment/verify_artifact.py",
+    "sources": [
+      {
+        "title": "llama.cpp固定构建与CLI源码",
+        "url": "https://github.com/ggml-org/llama.cpp/tree/b29c606e28a01b1bc8c1351026a0fa6e616bf6c4",
+        "version": "v0.4.1；2026-09-21核查"
+      },
+      {
+        "title": "Qwen3-0.6B官方GGUF模型卡",
+        "url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/23749fefcc72300e3a2ad315e1317431b06b590a/README.md",
+        "version": "固定Q8_0产物与公开参数说明"
+      },
+      {
+        "title": "Qwen3-0.6B原模型",
+        "url": "https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca",
+        "version": "固定原始配置、tokenizer与权重身份"
+      }
+    ],
+    "slug": "course/13-inference-deployment/local-deployment",
+    "link": "/zh-cn/course/13-inference-deployment/local-deployment"
   }
 ]

@@ -16,6 +16,7 @@ prerequisites:
     title: 函数与字典：把练习记录整理清楚
     link: /zh-cn/course/02-computer-python/functions-and-dictionaries
 related:
+  - course-inference-local-deployment
   - paper-qwen3
   - resource-memory-ledger
   - lab-mimo-evidence

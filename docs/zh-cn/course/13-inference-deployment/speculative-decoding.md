@@ -16,6 +16,7 @@ prerequisites:
     title: 从 logits 到一句话：每一步怎样选下一个 token
     link: /zh-cn/course/05-text-language/sampling
 related:
+  - course-inference-local-deployment
   - course-multi-token-prediction
   - course-inference-serving-schedule
   - course-inference-quantization-methods

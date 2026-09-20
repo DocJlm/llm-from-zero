@@ -364,15 +364,153 @@ $$
 
 固定版本的转换入口是`convert_hf_to_gguf.py`，但Qwen模型的具体转换类已经拆到`conversion/qwen.py`。读源码时应沿着Qwen3类的继承和写入流程看，不要只在入口文件中搜索“Qwen3”就认为它不支持。
 
-准备好完整的固定原模型目录`models/qwen3-hf`与转换依赖后，先转换为F16 GGUF；再用单独的量化工具生成Q4_K_M。两步的命令结构是：
+### 先准备转换环境与完整原模型
+
+继续在`labs/runs/local-deployment`目录操作。自行转换需要额外的原始权重和Python依赖，前面的预制文件问答不需要这些步骤。原模型固定为`Qwen/Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca`，这个提交共有10个文件：
+
+| 文件 | 用途 |
+|---|---|
+| `config.json` | 模型架构与尺寸 |
+| `model.safetensors` | 一个完整权重文件，本提交没有权重分片索引 |
+| `tokenizer.json`、`tokenizer_config.json` | 分词配置、特殊token与聊天模板 |
+| `merges.txt`、`vocab.json` | BPE合并规则与词表 |
+| `generation_config.json` | 原模型的生成配置，不能直接当作llama.cpp运行参数 |
+| `README.md`、`LICENSE`、`.gitattributes` | 来源、许可和仓库规则 |
+
+它们共约1.52GB十进制；其中原权重为1,503,300,328字节。还要为Python环境、下载缓存、F16和Q4两个输出文件留出空间，不能只按最终量化文件估磁盘需求。[固定原文件清单](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca)
+
+建议使用Python 3.12建立独立环境。创建环境的命令不会替你安装Python；先确认对应版本已安装。Windows用：
+
+```powershell
+py -3.12 -m venv .venv-convert
+.\.venv-convert\Scripts\python.exe -m pip install -r llama.cpp/requirements/requirements-convert_hf_to_gguf.txt "huggingface-hub==0.36.0"
+.\.venv-convert\Scripts\python.exe -m pip check
+.\.venv-convert\Scripts\python.exe -m pip freeze | Set-Content -LiteralPath records/convert-pip-freeze.txt -Encoding utf8
+```
+
+Linux/macOS用：
 
 ```bash
-python llama.cpp/convert_hf_to_gguf.py models/qwen3-hf --outfile models/qwen3-f16.gguf --outtype f16
+python3.12 -m venv .venv-convert
+./.venv-convert/bin/python -m pip install -r llama.cpp/requirements/requirements-convert_hf_to_gguf.txt "huggingface-hub==0.36.0"
+./.venv-convert/bin/python -m pip check
+./.venv-convert/bin/python -m pip freeze > records/convert-pip-freeze.txt
+```
+
+每一步成功后再继续，保存实际Python版本和安装清单。这里直接使用环境中的Python路径，无须猜终端有没有激活环境。固定转换requirements要求Torch 2.11.0和Transformers 4.57.6；后者声明Hub版本在0.34.0以上、1.0以下，所以下载工具选0.36.0。依赖范围不等于所有平台都必然有可安装的软件包；没有合适发行包或`pip check`失败时，先处理环境。`pip freeze`记录实际安装结果，不能单独保证跨平台重建。[转换依赖](https://github.com/ggml-org/llama.cpp/blob/b29c606e28a01b1bc8c1351026a0fa6e616bf6c4/requirements/requirements-convert_hf_to_gguf.txt)、[Hub版本约束](https://github.com/huggingface/transformers/blob/v4.57.6/src/transformers/dependency_versions_table.py#L27)
+
+把下面完整代码保存为当前目录的`download_qwen3_hf.py`。它只取这10个文件，随后逐一核对身份。普通Git文件用含`blob 长度\0`头的Git对象校验值，LFS大文件用内容SHA-256；每个文件另存一份实际内容SHA-256。这样，权重正确但tokenizer被换掉的情况也能被发现。
+
+```python
+from datetime import datetime, timezone
+from importlib.metadata import version
+from pathlib import Path
+import hashlib
+import json
+
+from huggingface_hub import snapshot_download
+
+REPO = "Qwen/Qwen3-0.6B"
+REVISION = "c1899de289a04d12100db370d81485cdf75e47ca"
+TARGET = Path("models/qwen3-hf")
+REPORT = Path("records/qwen3-hf-files.json")
+FILES = [
+    (".gitattributes", 1570, "git-blob-sha1", "52373fe24473b1aa44333d318f578ae6bf04b49b"),
+    ("LICENSE", 11343, "git-blob-sha1", "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"),
+    ("README.md", 13965, "git-blob-sha1", "a50b19e76f5274f9ec99f5a5d99873dca5bff25e"),
+    ("config.json", 726, "git-blob-sha1", "f5c3703b78ae2a478ae15b247e9f855e0ce2107b"),
+    ("generation_config.json", 239, "git-blob-sha1", "20a8a9156fc8c3f25295ca067f61fdf120d517c5"),
+    ("merges.txt", 1671853, "git-blob-sha1", "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"),
+    ("model.safetensors", 1503300328, "sha256", "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"),
+    ("tokenizer.json", 11422654, "sha256", "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"),
+    ("tokenizer_config.json", 9732, "git-blob-sha1", "417d038a63fa3de29cfde265caedae14d1a58d92"),
+    ("vocab.json", 2776833, "git-blob-sha1", "4783fe10ac3adce15ac8f358ef5462739852c569"),
+]
+
+if version("huggingface-hub") != "0.36.0":
+    raise RuntimeError("请使用上面创建的转换环境：huggingface-hub 必须为 0.36.0")
+if TARGET.exists() or REPORT.exists():
+    raise FileExistsError("模型目录或记录已存在；请保留旧目录，为新一轮选择新路径")
+
+TARGET.mkdir(parents=True)
+REPORT.parent.mkdir(parents=True, exist_ok=True)
+snapshot_download(
+    repo_id=REPO,
+    repo_type="model",
+    revision=REVISION,
+    local_dir=TARGET,
+    allow_patterns=[item[0] for item in FILES],
+    max_workers=2,
+    token=False,
+)
+
+checked = []
+for name, expected_size, identity_kind, expected_identity in FILES:
+    path = TARGET / name
+    if not path.is_file():
+        raise FileNotFoundError(f"缺少文件：{name}")
+    actual_size = path.stat().st_size
+    if actual_size != expected_size:
+        raise ValueError(f"{name} 大小不符：{actual_size}，应为 {expected_size}")
+    sha256 = hashlib.sha256()
+    git_blob = hashlib.sha1(usedforsecurity=False)
+    git_blob.update(f"blob {actual_size}\0".encode("ascii"))
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            sha256.update(chunk)
+            git_blob.update(chunk)
+    content_sha256 = sha256.hexdigest()
+    actual_identity = content_sha256 if identity_kind == "sha256" else git_blob.hexdigest()
+    if actual_identity != expected_identity:
+        raise ValueError(f"{name} 内容校验失败，不能继续转换")
+    checked.append({
+        "file": name,
+        "bytes": actual_size,
+        "sha256": content_sha256,
+        "checked_identity_kind": identity_kind,
+        "checked_identity": expected_identity,
+    })
+    print(f"已核对：{name}，{actual_size} 字节")
+
+report = {
+    "checked_at_utc": datetime.now(timezone.utc).isoformat(),
+    "repo_id": REPO,
+    "revision": REVISION,
+    "huggingface_hub_version": version("huggingface-hub"),
+    "directory": str(TARGET.resolve()),
+    "scope": "10 个原模型文件的字节身份；尚未转换、加载或验证模型回答",
+    "files": checked,
+}
+with REPORT.open("x", encoding="utf-8") as stream:
+    json.dump(report, stream, ensure_ascii=False, indent=2)
+    stream.write("\n")
+print(f"10 个文件全部通过，记录已保存到 {REPORT}")
+```
+
+Windows运行`.\.venv-convert\Scripts\python.exe download_qwen3_hf.py`；Linux/macOS运行`./.venv-convert/bin/python download_qwen3_hf.py`。只有10个文件全部通过、保存了`records/qwen3-hf-files.json`，才进入转换。原权重的期望SHA以`f47f7117…`开头，主线GGUF以`9465e63a…`开头，是两个不同对象；不能把Lab79默认的Q8_0清单直接套到原权重上。
+
+下载中断可能留下不完整目录。上面的代码不会覆盖已有目录；保留失败现场，为重试同时换一个`TARGET`和`REPORT`路径，后面的转换命令也随之调整。下载器可能在目标内创建`.cache/huggingface`，它是下载记录，不是第11个模型文件。指定revision和文件筛选仍不能代替事后检查：这个版本的下载器在某些网络失败情形下可以返回已有目录。[固定下载函数与目录回退](https://github.com/huggingface/huggingface_hub/blob/v0.36.0/src/huggingface_hub/_snapshot_download.py)
+
+### 再做格式转换与量化
+
+确认原文件通过检查，且下述输出文件名尚不存在。Linux/macOS执行：
+
+```bash
+./.venv-convert/bin/python llama.cpp/convert_hf_to_gguf.py models/qwen3-hf --outfile models/qwen3-f16.gguf --outtype f16
 cmake --build build-cpu --config Release --target llama-quantize --parallel 4
 ./build-cpu/bin/llama-quantize models/qwen3-f16.gguf models/qwen3-q4_k_m.gguf Q4_K_M
 ```
 
-Windows的量化程序使用`build-cpu/bin/Release/llama-quantize.exe`。这三条是转换步骤，执行前还需要取得完整原模型目录和安装对应转换依赖，不能只把官方Q8_0文件放进那个目录。本章的预制文件路线不需要运行它们。
+Windows执行：
+
+```powershell
+.\.venv-convert\Scripts\python.exe llama.cpp/convert_hf_to_gguf.py models/qwen3-hf --outfile models/qwen3-f16.gguf --outtype f16
+cmake --build build-cpu --config Release --target llama-quantize --parallel 4
+.\build-cpu\bin\Release\llama-quantize.exe models/qwen3-f16.gguf models/qwen3-q4_k_m.gguf Q4_K_M
+```
+
+第一次构建只选择了`llama-cli`，这里显式增加`llama-quantize`目标。保存两次转换的实际命令、终端输出、输出文件大小和SHA。Windows可以用`Get-FileHash -Algorithm SHA256`，Linux用`sha256sum`，macOS用`shasum -a 256`计算新文件身份。这两份新产物没有本章预知的正确SHA；更不能拿官方Q8_0的校验值要求它们相等。
+
 
 F16表示主要输出精度，不等于文件里每一个张量都被强制变成F16；归一化等一维张量可能保留F32。原始BF16变为F16也涉及浮点格式转换，并非逐位复制。Q4_K_M也不是“每个参数严格四位”：这是混合方案，部分张量会采用Q6_K等更高精度。转换器的`--outtype`不直接接受Q4_K_M，不能省略第二步量化，或用一个相似的参数名碰运气。
 

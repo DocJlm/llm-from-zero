@@ -14,6 +14,7 @@ prerequisites:
     title: 下一个 token 到底是哪一个：输入、标签与损失掩码
     link: /zh-cn/course/05-text-language/next-token-objective
 related:
+  - course-inference-local-deployment
   - paper-qwen3
   - lab-qwen3
   - model-deepseek-v3
