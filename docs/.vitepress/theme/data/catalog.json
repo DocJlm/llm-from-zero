@@ -9576,5 +9576,316 @@
     ],
     "slug": "course/12-training-systems/training-plan-and-recovery",
     "link": "/zh-cn/course/12-training-systems/training-plan-and-recovery"
+  },
+  {
+    "id": "course-inference-request-lifecycle",
+    "title": "发出一个问题以后，模型程序依次做什么",
+    "description": "从学习助手的一条消息出发，追踪模板、输入编号、下一token分数、停止条件和流式显示，分清模型计算与外层程序各自负责什么。",
+    "kind": "course",
+    "part": "第十三编 · 推理与端侧部署",
+    "order": 1301,
+    "prerequisites": [
+      {
+        "id": "course-autoregressive-sampling",
+        "title": "从 logits 到一句话：每一步怎样选下一个 token",
+        "link": "/zh-cn/course/05-text-language/sampling"
+      },
+      {
+        "id": "course-chat-templates-labels",
+        "title": "一段对话怎样变成训练样本：角色、模板与回答标签",
+        "link": "/zh-cn/course/10-finetuning/chat-templates-and-labels"
+      }
+    ],
+    "related": [
+      "course-inference-prefill-decode",
+      "course-training-memory-lifecycle",
+      "course-shared-key-values"
+    ],
+    "goals": [
+      "沿同一条请求区分消息、模板文本、输入ID、生成ID与显示文本",
+      "解释权重、分词器、模板和生成循环各自负责的工作",
+      "写出普通单请求生成每一步的前缀与分数形状",
+      "分清评估模式、禁用自动求导和下一token选择策略",
+      "正确处理新增预算、EOS、停止字符串与流式解码边界",
+      "读取已有逐步轨迹定位问题，不把手写规则表当成语言模型质量结果"
+    ],
+    "sources": [
+      {
+        "title": "Transformers Chat templates",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/docs/source/en/chat_templating.md",
+        "version": "v4.57.6固定提交；全文及apply_chat_template、render_jinja_template完整采用函数"
+      },
+      {
+        "title": "Transformers Text generation 与 GenerationMixin",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/generation/utils.py",
+        "version": "v4.57.6；generate、单路_sample及配置/长度/停止准备函数"
+      },
+      {
+        "title": "Transformers stopping criteria",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/generation/stopping_criteria.py",
+        "version": "v4.57.6固定文件全文；EOS、长度和字符串停止"
+      },
+      {
+        "title": "Transformers streamers",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/generation/streamers.py",
+        "version": "v4.57.6；完整TextStreamer与TextIteratorStreamer，未采用异步类"
+      },
+      {
+        "title": "GPT-2 tokenizer 的字节解码",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/models/gpt2/tokenization_gpt2.py",
+        "version": "v4.57.6；初始化和convert_tokens_to_string，不代表所有tokenizer后端"
+      },
+      {
+        "title": "PyTorch Autograd mechanics",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/docs/source/notes/autograd.rst",
+        "version": "PyTorch2.8；grad modes与evaluation mode，结合固定Module与grad_mode源码"
+      },
+      {
+        "title": "RFC 3629 — UTF-8, a transformation format of ISO 10646",
+        "url": "https://www.rfc-editor.org/rfc/rfc3629",
+        "version": "第3–4节；UTF-8编码和合法字节序列"
+      }
+    ],
+    "slug": "course/13-inference-deployment/request-lifecycle",
+    "link": "/zh-cn/course/13-inference-deployment/request-lifecycle"
+  },
+  {
+    "id": "course-inference-prefill-decode",
+    "title": "第一个字出现前，程序在忙什么",
+    "description": "从提示和后续单token输入的形状出发，算清缓存前后的主要计算、权重与KV访问，区分首token等待、相邻token间隔和可见文本块。",
+    "kind": "course",
+    "part": "第十三编 · 推理与端侧部署",
+    "order": 1302,
+    "prerequisites": [
+      {
+        "id": "course-inference-request-lifecycle",
+        "title": "发出一个问题以后，模型程序依次做什么",
+        "link": "/zh-cn/course/13-inference-deployment/request-lifecycle"
+      },
+      {
+        "id": "course-shared-key-values",
+        "title": "查询头不必各存一份历史：MHA、MQA与GQA",
+        "link": "/zh-cn/course/09-modern-architectures/shared-key-values"
+      },
+      {
+        "id": "course-rotary-long-context",
+        "title": "旋转位置与长上下文：公式能延伸到哪里",
+        "link": "/zh-cn/course/09-modern-architectures/rotary-and-long-context"
+      },
+      {
+        "id": "course-compute-and-bandwidth",
+        "title": "算得少，为什么不一定更快",
+        "link": "/zh-cn/course/12-training-systems/compute-and-bandwidth"
+      }
+    ],
+    "related": [
+      "course-inference-kv-cache",
+      "course-training-profiling",
+      "course-causal-attention",
+      "course-flash-attention"
+    ],
+    "goals": [
+      "对照完整逻辑前缀、实际forward输入宽度和已有KV的位置数",
+      "从矩阵形状推导prefill与decode的主要前向FLOPs",
+      "说明缓存避免了哪些历史重算，为什么没有免除权重和KV访问",
+      "在相同精度与存储边界下解释batch、长度和硬件怎样影响瓶颈",
+      "用明确观测点计算TTFT与ITL，区别token时刻和可见文本块",
+      "只读旧实验与做纸面记录，避免把机制结果当成速度测试"
+    ],
+    "sources": [
+      {
+        "title": "Orca — A Distributed Serving System for Transformer-Based Generative Models",
+        "url": "https://www.usenix.org/system/files/osdi22-yu.pdf",
+        "version": "OSDI22官方稿；印刷522–523页的initiation/increment与KV历史，第525–526页不同阶段的输入形状"
+      },
+      {
+        "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+        "url": "https://arxiv.org/pdf/2309.06180v1",
+        "version": "arXiv v1；第3–4页自回归生成与KV需求，第10页端到端归一化指标"
+      },
+      {
+        "title": "Transformers 4.57.6生成输入准备与单路循环",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/generation/utils.py",
+        "version": "753d611；采用449–481缓存切片、546–608输入准备、2510–2514 logits_to_keep及2781–2805循环片段"
+      },
+      {
+        "title": "Transformers 4.57.6文本输出器",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/generation/streamers.py",
+        "version": "同一commit；TextStreamer/TextIteratorStreamer的已核27–230行范围"
+      }
+    ],
+    "slug": "course/13-inference-deployment/prefill-and-decode",
+    "link": "/zh-cn/course/13-inference-deployment/prefill-and-decode"
+  },
+  {
+    "id": "course-inference-kv-cache",
+    "title": "留下K/V以后，哪些计算可以省下来",
+    "description": "沿着同一段输入追踪每层的键和值，分清有效内容、预留容量与位置编号，再说明缓存何时可复用、何时必须重算。",
+    "kind": "course",
+    "part": "第十三编 · 推理与端侧部署",
+    "order": 1303,
+    "prerequisites": [
+      {
+        "id": "course-inference-prefill-decode",
+        "title": "第一个字出现前，程序在忙什么",
+        "link": "/zh-cn/course/13-inference-deployment/prefill-and-decode"
+      },
+      {
+        "id": "course-shared-key-values",
+        "title": "查询头不必各存一份历史：MHA、MQA与GQA",
+        "link": "/zh-cn/course/09-modern-architectures/shared-key-values"
+      },
+      {
+        "id": "course-rotary-long-context",
+        "title": "旋转位置与长上下文：公式能延伸到哪里",
+        "link": "/zh-cn/course/09-modern-architectures/rotary-and-long-context"
+      }
+    ],
+    "related": [
+      "course-inference-cache-allocation",
+      "course-training-memory-lifecycle",
+      "course-hybrid-attention"
+    ],
+    "goals": [
+      "说明每层缓存保存的内容，以及复用旧值的因果条件",
+      "根据层数、KV头数、位置数与精度逐项计算有效载荷",
+      "区分动态追加、静态容量、有效掩码与写入位置",
+      "判断修改提示、权重和位置规则后，哪些缓存仍然有效",
+      "从保存的原始数组读取形状与误差，区分机制证据与任务质量"
+    ],
+    "sources": [
+      {
+        "title": "Transformers cache explanation",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/docs/source/en/cache_explanation.md",
+        "version": "v4.57.6，固定提交"
+      },
+      {
+        "title": "Transformers cache strategies",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/docs/source/en/kv_cache.md",
+        "version": "v4.57.6，固定提交"
+      },
+      {
+        "title": "Transformers cache implementation",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/cache_utils.py",
+        "version": "v4.57.6，DynamicLayer与StaticLayer等本章采用方法"
+      },
+      {
+        "title": "GQA — Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+        "url": "https://arxiv.org/abs/2305.13245v3",
+        "version": "arXiv v3；头共享与缓存分母沿用903章原始研究"
+      },
+      {
+        "title": "RoFormer — Enhanced Transformer with Rotary Position Embedding",
+        "url": "https://arxiv.org/abs/2104.09864v5",
+        "version": "arXiv v5；旋转及分块条件沿用904章原始研究"
+      }
+    ],
+    "slug": "course/13-inference-deployment/kv-cache",
+    "link": "/zh-cn/course/13-inference-deployment/kv-cache"
+  },
+  {
+    "id": "course-inference-cache-allocation",
+    "title": "请求长短不同，缓存怎样分格子",
+    "description": "从三枚提示token和两个回答分支出发，算清逻辑位置、块表、尾部空槽、引用计数与写时复制，再区分缓存释放、重算、交换和真正的速度收益。",
+    "kind": "course",
+    "part": "第十三编 · 推理与端侧部署",
+    "order": 1304,
+    "prerequisites": [
+      {
+        "id": "course-inference-kv-cache",
+        "title": "留下K/V以后，哪些计算可以省下来",
+        "link": "/zh-cn/course/13-inference-deployment/kv-cache"
+      },
+      {
+        "id": "course-shared-key-values",
+        "title": "查询头不必各存一份历史：MHA、MQA与GQA",
+        "link": "/zh-cn/course/09-modern-architectures/shared-key-values"
+      },
+      {
+        "id": "course-rotary-long-context",
+        "title": "旋转位置与长上下文：公式能延伸到哪里",
+        "link": "/zh-cn/course/09-modern-architectures/rotary-and-long-context"
+      }
+    ],
+    "related": [
+      "course-inference-serving-schedule",
+      "course-hybrid-attention",
+      "course-flash-attention",
+      "course-training-memory-lifecycle"
+    ],
+    "goals": [
+      "从逻辑token位置找到物理KV块及块内偏移",
+      "分开计算有效内容、请求占用的块与整个缓存池",
+      "解释共享前缀、引用计数和共享尾块的写时复制",
+      "从完整softmax推导分块读取时必须保留的归一化",
+      "说明空间不足时等待、重算与交换各自保留什么",
+      "用有界纸面操作检查分配和释放，区分机制正确与速度证据"
+    ],
+    "sources": [
+      {
+        "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+        "url": "https://arxiv.org/pdf/2309.06180v1",
+        "version": "arXiv v1；第3–8页注意力、块表、共享及抢占，第9–13页实现与实验边界"
+      },
+      {
+        "title": "Orca — A Distributed Serving System for Transformer-Based Generative Models",
+        "url": "https://www.usenix.org/system/files/osdi22-yu.pdf",
+        "version": "OSDI22官方稿；印刷528页Algorithm1与最大总token预留，525–526页迭代调度与组批边界"
+      }
+    ],
+    "slug": "course/13-inference-deployment/cache-allocation",
+    "link": "/zh-cn/course/13-inference-deployment/cache-allocation"
+  },
+  {
+    "id": "course-inference-serving-schedule",
+    "title": "一个人还没答完，下一位能进来吗",
+    "description": "跟着三条长短不同的请求，看懂按轮组批、请求内注意力、缓存接纳与在途状态，再把等待时间和计算速度分开比较。",
+    "kind": "course",
+    "part": "第十三编 · 推理与端侧部署",
+    "order": 1305,
+    "prerequisites": [
+      {
+        "id": "course-inference-cache-allocation",
+        "title": "请求长短不同，缓存怎样分格子",
+        "link": "/zh-cn/course/13-inference-deployment/cache-allocation"
+      },
+      {
+        "id": "course-shared-key-values",
+        "title": "查询头不必各存一份历史：MHA、MQA与GQA",
+        "link": "/zh-cn/course/09-modern-architectures/shared-key-values"
+      },
+      {
+        "id": "course-training-profiling",
+        "title": "一次更新慢在哪里，怎样把时间量清楚",
+        "link": "/zh-cn/course/12-training-systems/training-profiling"
+      }
+    ],
+    "related": [
+      "course-pipeline-parallel-training",
+      "course-compute-and-bandwidth",
+      "course-rotary-long-context",
+      "course-training-memory-lifecycle"
+    ],
+    "goals": [
+      "沿三条请求的先后顺序解释整批锁定与按轮接纳的区别",
+      "写出混合提示处理和逐token生成时的输入形状与请求边界",
+      "从已接纳、运行中、完成和取消的状态理解缓存预留与释放",
+      "区分请求数上限、输入token预算和KV容量约束",
+      "正确解释首token延迟、输出间隔、吞吐及论文中的归一化延迟"
+    ],
+    "sources": [
+      {
+        "title": "Orca — A Distributed Serving System for Transformer-Based Generative Models",
+        "url": "https://www.usenix.org/system/files/osdi22-yu.pdf",
+        "version": "OSDI 2022官方版，印刷521–538页；Fig4/5/8、Algorithm1及原实验条件"
+      },
+      {
+        "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+        "url": "https://arxiv.org/abs/2309.06180v1",
+        "version": "2023-09-12固定v1；分页与调度的关系、历史预留基线、性能统计口径"
+      }
+    ],
+    "slug": "course/13-inference-deployment/serving-schedule",
+    "link": "/zh-cn/course/13-inference-deployment/serving-schedule"
   }
 ]
