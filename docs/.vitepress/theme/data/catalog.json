@@ -8020,5 +8020,61 @@
     ],
     "slug": "course/11-reinforcement/baselines-values-advantages",
     "link": "/zh-cn/course/11-reinforcement/baselines-values-advantages"
+  },
+  {
+    "id": "course-controlling-policy-changes",
+    "title": "为什么不让策略一次变太多",
+    "description": "从同一批旧回答出发，分清old、current和reference，逐步解释熵、KL方向、三种采样估计、计算图与前缀分布，再用有限概率表核对梯度和归约方式。",
+    "kind": "course",
+    "part": "第十一编 · 强化学习与推理模型",
+    "order": 1104,
+    "prerequisites": [
+      {
+        "id": "course-baselines-values-advantages",
+        "title": "这次比平常好多少：基线、价值与优势估计",
+        "link": "/zh-cn/course/11-reinforcement/baselines-values-advantages"
+      },
+      {
+        "id": "course-direct-preference-optimization",
+        "title": "不单独训练奖励模型：DPO 怎样直接学习偏好",
+        "link": "/zh-cn/course/10-finetuning/direct-preference-optimization"
+      }
+    ],
+    "related": [
+      "course-policy-gradients-from-expectations",
+      "course-learning-from-a-teacher"
+    ],
+    "goals": [
+      "说明old、current和reference各自承担的角色",
+      "区分熵、两个方向的KL、完整词表求和与采样估计",
+      "核查k1、k2、k3的支持集条件和梯度路径",
+      "把单token比较接到完整回答，解释前缀分布和未来项",
+      "说明奖励尺度、KL系数与归约分母怎样影响目标"
+    ],
+    "code": "labs/60-policy-divergence/run_lab.py",
+    "sources": [
+      {
+        "title": "Approximating KL Divergence",
+        "url": "http://joschu.net/blog/kl-approx.html",
+        "version": "John Schulman作者博客，2020-03-07；完整正文、公式、两表及代码"
+      },
+      {
+        "title": "Trust Region Policy Optimization",
+        "url": "https://arxiv.org/abs/1502.05477v5",
+        "version": "v5，2017-04-20；方法首稿2015，本章限策略变化与约束含义"
+      },
+      {
+        "title": "Direct Preference Optimization",
+        "url": "https://arxiv.org/abs/2305.18290v3",
+        "version": "接续1007的固定奖励与参考KL目标，不重述DPO损失推导"
+      },
+      {
+        "title": "Lab60：概率变了多少，梯度从哪条路来",
+        "url": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/60-policy-divergence",
+        "version": "cpu-formal-v1；固定三事件与两步树，0训练、0抽样"
+      }
+    ],
+    "slug": "course/11-reinforcement/controlling-policy-changes",
+    "link": "/zh-cn/course/11-reinforcement/controlling-policy-changes"
   }
 ]

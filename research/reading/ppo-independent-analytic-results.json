@@ -1,0 +1,1226 @@
+{
+  "status": "passed",
+  "group_count": 6,
+  "named_comparisons": 91,
+  "leaf_comparisons": 212,
+  "max_absolute_error": 2.220446049250313e-16,
+  "new_autograd_calls": 0,
+  "new_finite_difference_evaluations": 0,
+  "training_steps": 0,
+  "random_draws": 0,
+  "author_module_imports": 0,
+  "compatibility_only_function_calls": 14,
+  "compatibility_scope": "actual verify_generation AST with independent source-only continuation; no complete verifier called",
+  "report_identity_after_review": {
+    "path": "labs/61-ppo-clipping/outputs/cpu-formal-v1/report.json",
+    "bytes": 23514,
+    "sha256": "7c6b0147fcf7028bd3c34e85c9dd48b77085c0fd5a32f26e4dad647d5ddfff3b"
+  },
+  "review_script_identity": {
+    "path": "research/ppo-independent-analytic-review.py",
+    "bytes": 12932,
+    "sha256": "1a85752244d0f002ddf6473cafd89fd6811ab54a32ce2071a4c6e11aee97f6f1"
+  },
+  "groups": [
+    {
+      "name": "01_scalar_piecewise_and_counterexamples",
+      "checks": [
+        {
+          "name": "A=2;ratio=1/2",
+          "computed": "1",
+          "expected": "1",
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "A=2;ratio=4/5",
+          "computed": "8/5",
+          "expected": "8/5",
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "A=2;ratio=1",
+          "computed": "2",
+          "expected": "2",
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "A=2;ratio=6/5",
+          "computed": "12/5",
+          "expected": "12/5",
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "A=2;ratio=3/2",
+          "computed": "12/5",
+          "expected": "12/5",
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "A=-2;ratio=1/2",
+          "computed": "-8/5",
+          "expected": "-8/5",
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "A=-2;ratio=4/5",
+          "computed": "-8/5",
+          "expected": "-8/5",
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "A=-2;ratio=1",
+          "computed": "-2",
+          "expected": "-2",
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "A=-2;ratio=6/5",
+          "computed": "-12/5",
+          "expected": "-12/5",
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "A=-2;ratio=3/2",
+          "computed": "-3",
+          "expected": "-3",
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "zero;ratio=1/2",
+          "computed": "0",
+          "expected": "0",
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "zero;ratio=3/2",
+          "computed": "0",
+          "expected": "0",
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "slopes;A=2;ratio=4/5",
+          "computed": [
+            "2",
+            "2",
+            true
+          ],
+          "expected": [
+            "2",
+            "2",
+            true
+          ],
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "slopes;A=2;ratio=6/5",
+          "computed": [
+            "2",
+            "0",
+            false
+          ],
+          "expected": [
+            "2",
+            "0",
+            false
+          ],
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "slopes;A=-2;ratio=4/5",
+          "computed": [
+            "0",
+            "-2",
+            false
+          ],
+          "expected": [
+            "0",
+            "-2",
+            false
+          ],
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "slopes;A=-2;ratio=6/5",
+          "computed": [
+            "-2",
+            "-2",
+            true
+          ],
+          "expected": [
+            "-2",
+            "-2",
+            true
+          ],
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "clip_only;A=2;ratio=1/2",
+          "computed": [
+            "1",
+            "8/5"
+          ],
+          "expected": [
+            "1",
+            "8/5"
+          ],
+          "passed": true,
+          "leaf_comparisons": 2,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "clip_only;A=-2;ratio=3/2",
+          "computed": [
+            "-3",
+            "-12/5"
+          ],
+          "expected": [
+            "-3",
+            "-12/5"
+          ],
+          "passed": true,
+          "leaf_comparisons": 2,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "aggregate_min",
+          "computed": {
+            "elementwise_sum": "-3/5",
+            "min_after_sums": "0"
+          },
+          "expected": {
+            "elementwise_sum": "-3/5",
+            "min_after_sums": "0"
+          },
+          "passed": true,
+          "leaf_comparisons": 2,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "same_objective_different_KL;p=0.6",
+          "computed": [
+            0.19999999999999996,
+            0.020410997260127586
+          ],
+          "expected": [
+            0.19999999999999996,
+            0.020410997260127586
+          ],
+          "passed": true,
+          "leaf_comparisons": 2,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "same_objective_different_KL;p=0.99",
+          "computed": [
+            0.2,
+            1.6144630803608506
+          ],
+          "expected": [
+            0.19999999999999996,
+            1.6144630803608506
+          ],
+          "passed": true,
+          "leaf_comparisons": 2,
+          "max_absolute_error": 5.551115123125783e-17
+        }
+      ]
+    },
+    {
+      "name": "02_shared_parameter_snapshots",
+      "checks": [
+        {
+          "name": "old_point;selected_probabilities",
+          "computed": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "expected": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "passed": true,
+          "leaf_comparisons": 6,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "old_point;ratios",
+          "computed": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "expected": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "passed": true,
+          "leaf_comparisons": 6,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "old_point;terms",
+          "computed": [
+            2.0,
+            -2.0,
+            2.0,
+            -2.0,
+            -1.0,
+            1.0
+          ],
+          "expected": [
+            2.0,
+            -2.0,
+            2.0,
+            -2.0,
+            -1.0,
+            1.0
+          ],
+          "passed": true,
+          "leaf_comparisons": 6,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "old_point;loss",
+          "computed": -0.0,
+          "expected": -0.0,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "old_point;loss_gradient",
+          "computed": [
+            -0.5,
+            0.5
+          ],
+          "expected": [
+            -0.49999999999999994,
+            0.49999999999999994
+          ],
+          "passed": true,
+          "leaf_comparisons": 2,
+          "max_absolute_error": 5.551115123125783e-17
+        },
+        {
+          "name": "inside;selected_probabilities",
+          "computed": [
+            0.549833997312478,
+            0.549833997312478,
+            0.52497918747894,
+            0.52497918747894,
+            0.5,
+            0.5
+          ],
+          "expected": [
+            0.549833997312478,
+            0.549833997312478,
+            0.52497918747894,
+            0.52497918747894,
+            0.5,
+            0.5
+          ],
+          "passed": true,
+          "leaf_comparisons": 6,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "inside;ratios",
+          "computed": [
+            1.099667994624956,
+            0.9003320053750441,
+            1.04995837495788,
+            0.95004162504212,
+            1.0,
+            1.0
+          ],
+          "expected": [
+            1.099667994624956,
+            0.9003320053750442,
+            1.04995837495788,
+            0.9500416250421201,
+            1.0,
+            1.0
+          ],
+          "passed": true,
+          "leaf_comparisons": 6,
+          "max_absolute_error": 1.1102230246251565e-16
+        },
+        {
+          "name": "inside;terms",
+          "computed": [
+            2.199335989249912,
+            -1.8006640107500882,
+            2.09991674991576,
+            -1.90008325008424,
+            -1.0,
+            1.0
+          ],
+          "expected": [
+            2.199335989249912,
+            -1.8006640107500884,
+            2.09991674991576,
+            -1.9000832500842402,
+            -1.0,
+            1.0
+          ],
+          "passed": true,
+          "leaf_comparisons": 6,
+          "max_absolute_error": 2.220446049250313e-16
+        },
+        {
+          "name": "inside;loss",
+          "computed": -0.09975091305522395,
+          "expected": -0.09975091305522395,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "inside;loss_gradient",
+          "computed": [
+            -0.49585681720633595,
+            0.49668876361581327
+          ],
+          "expected": [
+            -0.4958568172063359,
+            0.49668876361581327
+          ],
+          "passed": true,
+          "leaf_comparisons": 2,
+          "max_absolute_error": 5.551115123125783e-17
+        },
+        {
+          "name": "mixed;selected_probabilities",
+          "computed": [
+            0.5,
+            0.5,
+            0.75,
+            0.75,
+            0.8999999999999999,
+            0.8999999999999999
+          ],
+          "expected": [
+            0.5,
+            0.5,
+            0.75,
+            0.75,
+            0.8999999999999999,
+            0.8999999999999999
+          ],
+          "passed": true,
+          "leaf_comparisons": 6,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "mixed;ratios",
+          "computed": [
+            1.0,
+            1.0,
+            1.5,
+            0.5,
+            1.7999999999999998,
+            0.20000000000000018
+          ],
+          "expected": [
+            1.0,
+            1.0,
+            1.5,
+            0.4999999999999999,
+            1.8,
+            0.19999999999999998
+          ],
+          "passed": true,
+          "leaf_comparisons": 6,
+          "max_absolute_error": 2.220446049250313e-16
+        },
+        {
+          "name": "mixed;terms",
+          "computed": [
+            2.0,
+            -2.0,
+            2.4,
+            -1.6,
+            -1.7999999999999998,
+            0.20000000000000018
+          ],
+          "expected": [
+            2.0,
+            -2.0,
+            2.4,
+            -1.6,
+            -1.8,
+            0.19999999999999998
+          ],
+          "passed": true,
+          "leaf_comparisons": 6,
+          "max_absolute_error": 2.220446049250313e-16
+        },
+        {
+          "name": "mixed;loss",
+          "computed": 0.1333333333333333,
+          "expected": 0.1333333333333333,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "mixed;loss_gradient",
+          "computed": [
+            -0.27333333333333326,
+            0.39333333333333337
+          ],
+          "expected": [
+            -0.2733333333333334,
+            0.39333333333333326
+          ],
+          "passed": true,
+          "leaf_comparisons": 2,
+          "max_absolute_error": 1.1102230246251565e-16
+        }
+      ]
+    },
+    {
+      "name": "03_platform_shared_direction_and_padding",
+      "checks": [
+        {
+          "name": "valid_count",
+          "computed": 6,
+          "expected": 6,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "pad_count",
+          "computed": 2,
+          "expected": 2,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "denominator",
+          "computed": 6,
+          "expected": 6,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "rows_are_not_episodes",
+          "computed": false,
+          "expected": false,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "outside_fraction",
+          "computed": 0.6666666666666666,
+          "expected": 0.6666666666666666,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "platform_fraction",
+          "computed": 0.3333333333333333,
+          "expected": 0.3333333333333333,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "platform_own_loss_gradient",
+          "computed": [
+            -0.0,
+            -0.0
+          ],
+          "expected": [
+            0.0,
+            0.0
+          ],
+          "passed": true,
+          "leaf_comparisons": 2,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "mixed_exact_gradient",
+          "computed": [
+            0.27333333333333326,
+            -0.39333333333333337
+          ],
+          "expected": [
+            0.2733333333333333,
+            -0.3933333333333333
+          ],
+          "passed": true,
+          "leaf_comparisons": 2,
+          "max_absolute_error": 5.551115123125783e-17
+        },
+        {
+          "name": "probability_direction",
+          "computed": 0.05124999999999999,
+          "expected": 0.051250000000000004,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 1.3877787807814457e-17
+        },
+        {
+          "name": "all_PAD_objectives",
+          "computed": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "passed": true,
+          "leaf_comparisons": 6,
+          "max_absolute_error": 0
+        }
+      ]
+    },
+    {
+      "name": "04_KL_entropy_roles_threshold",
+      "checks": [
+        {
+          "name": "old_point;diagnostics",
+          "computed": [
+            0.0,
+            0.6931471805599453,
+            0.14384103622589042,
+            false
+          ],
+          "expected": [
+            0.0,
+            0.6931471805599453,
+            0.14384103622589042,
+            false
+          ],
+          "passed": true,
+          "leaf_comparisons": 4,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "old_point;exact_enumerated_k1",
+          "computed": 0.0,
+          "expected": 0.0,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "inside;diagnostics",
+          "computed": [
+            0.0020803894450907114,
+            0.6910726639349062,
+            0.17331244757301292,
+            false
+          ],
+          "expected": [
+            0.0020803894450907114,
+            0.6910726639349062,
+            0.17331244757301292,
+            false
+          ],
+          "passed": true,
+          "leaf_comparisons": 4,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "inside;exact_enumerated_k1",
+          "computed": 0.0020803894450907114,
+          "expected": 0.0020803894450907023,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 9.107298248878237e-18
+        },
+        {
+          "name": "mixed;diagnostics",
+          "computed": [
+            0.21822221999729355,
+            0.5268550995234006,
+            0.5481657798071922,
+            true
+          ],
+          "expected": [
+            0.21822221999729355,
+            0.5268550995234006,
+            0.5481657798071922,
+            true
+          ],
+          "passed": true,
+          "leaf_comparisons": 4,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "mixed;exact_enumerated_k1",
+          "computed": 0.21822221999729355,
+          "expected": 0.21822221999729377,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 2.220446049250313e-16
+        },
+        {
+          "name": "negative_sample",
+          "computed": [
+            -0.40546510810816444,
+            0.14384103622589042
+          ],
+          "expected": [
+            -0.40546510810816444,
+            0.14384103622589042
+          ],
+          "passed": true,
+          "leaf_comparisons": 2,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "old_current_reference_identity",
+          "computed": [
+            1.0,
+            0.0,
+            0.14384103622589042
+          ],
+          "expected": [
+            1.0,
+            0.0,
+            0.14384103622589042
+          ],
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        }
+      ]
+    },
+    {
+      "name": "05_frozen_package_and_history",
+      "checks": [
+        {
+          "name": "product;labs/61-ppo-clipping/archived-source/cpu-formal-v1/verify_saved.py",
+          "computed": {
+            "path": "labs/61-ppo-clipping/archived-source/cpu-formal-v1/verify_saved.py",
+            "bytes": 1316,
+            "sha256": "beafe261bfcd035e582186ef03eb4c8115d6997c858c8dc72c838c68a94096bc"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/archived-source/cpu-formal-v1/verify_saved.py",
+            "bytes": 1316,
+            "sha256": "beafe261bfcd035e582186ef03eb4c8115d6997c858c8dc72c838c68a94096bc"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;labs/61-ppo-clipping/checks.py",
+          "computed": {
+            "path": "labs/61-ppo-clipping/checks.py",
+            "bytes": 6887,
+            "sha256": "9e98bc46a118ee988a3dbbbcda70ab4ebc88a7ed41d08aa1bca7aa167f266e04"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/checks.py",
+            "bytes": 6887,
+            "sha256": "9e98bc46a118ee988a3dbbbcda70ab4ebc88a7ed41d08aa1bca7aa167f266e04"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;labs/61-ppo-clipping/fixture.json",
+          "computed": {
+            "path": "labs/61-ppo-clipping/fixture.json",
+            "bytes": 1932,
+            "sha256": "a3bd953f5b36fce844a7b282d5b2ecd18c72b7d0567a08af44bc434f81a00ef0"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/fixture.json",
+            "bytes": 1932,
+            "sha256": "a3bd953f5b36fce844a7b282d5b2ecd18c72b7d0567a08af44bc434f81a00ef0"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;labs/61-ppo-clipping/mechanisms.py",
+          "computed": {
+            "path": "labs/61-ppo-clipping/mechanisms.py",
+            "bytes": 6357,
+            "sha256": "5e207017eb67c145596764b815e3bd72e4f0c13207f6ee1f7f2e957c90d63660"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/mechanisms.py",
+            "bytes": 6357,
+            "sha256": "5e207017eb67c145596764b815e3bd72e4f0c13207f6ee1f7f2e957c90d63660"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;labs/61-ppo-clipping/oracle.py",
+          "computed": {
+            "path": "labs/61-ppo-clipping/oracle.py",
+            "bytes": 6297,
+            "sha256": "1c2d9b12db0ad1c47056a1e2220a310289a9b19365e3af6da8b3b6fa5f667ac9"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/oracle.py",
+            "bytes": 6297,
+            "sha256": "1c2d9b12db0ad1c47056a1e2220a310289a9b19365e3af6da8b3b6fa5f667ac9"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;labs/61-ppo-clipping/outputs/cpu-formal-v1/overwrite-probe.txt",
+          "computed": {
+            "path": "labs/61-ppo-clipping/outputs/cpu-formal-v1/overwrite-probe.txt",
+            "bytes": 42,
+            "sha256": "c5ce9acb8effc6682d454120149c95b31682dc879ac82dd0ae4f85d62cfa7dc4"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/outputs/cpu-formal-v1/overwrite-probe.txt",
+            "bytes": 42,
+            "sha256": "c5ce9acb8effc6682d454120149c95b31682dc879ac82dd0ae4f85d62cfa7dc4"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;labs/61-ppo-clipping/outputs/cpu-formal-v1/report.json",
+          "computed": {
+            "path": "labs/61-ppo-clipping/outputs/cpu-formal-v1/report.json",
+            "bytes": 23514,
+            "sha256": "7c6b0147fcf7028bd3c34e85c9dd48b77085c0fd5a32f26e4dad647d5ddfff3b"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/outputs/cpu-formal-v1/report.json",
+            "bytes": 23514,
+            "sha256": "7c6b0147fcf7028bd3c34e85c9dd48b77085c0fd5a32f26e4dad647d5ddfff3b"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;labs/61-ppo-clipping/outputs/cpu-formal-v1/storage-checks.json",
+          "computed": {
+            "path": "labs/61-ppo-clipping/outputs/cpu-formal-v1/storage-checks.json",
+            "bytes": 1723,
+            "sha256": "6bdc3d3d99c474f64fc311fcae18235acbbf328aa5a397d5081585a4dd7bb6e0"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/outputs/cpu-formal-v1/storage-checks.json",
+            "bytes": 1723,
+            "sha256": "6bdc3d3d99c474f64fc311fcae18235acbbf328aa5a397d5081585a4dd7bb6e0"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;labs/61-ppo-clipping/protocol.py",
+          "computed": {
+            "path": "labs/61-ppo-clipping/protocol.py",
+            "bytes": 5729,
+            "sha256": "0a90ae6c4babe50ee1e6d75d23815cf2cf14fa6816b61ee160bab18dfee44111"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/protocol.py",
+            "bytes": 5729,
+            "sha256": "0a90ae6c4babe50ee1e6d75d23815cf2cf14fa6816b61ee160bab18dfee44111"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;labs/61-ppo-clipping/README.md",
+          "computed": {
+            "path": "labs/61-ppo-clipping/README.md",
+            "bytes": 2955,
+            "sha256": "7e58f6f0673c80674e95419cfb637205c069858ae548219e82e4b450d746bdad"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/README.md",
+            "bytes": 2955,
+            "sha256": "7e58f6f0673c80674e95419cfb637205c069858ae548219e82e4b450d746bdad"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;labs/61-ppo-clipping/requirements.txt",
+          "computed": {
+            "path": "labs/61-ppo-clipping/requirements.txt",
+            "bytes": 13,
+            "sha256": "6b537d1fa2be15cd4fbcec3bc11c801ec28b2a5e411c65db2039668599521a45"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/requirements.txt",
+            "bytes": 13,
+            "sha256": "6b537d1fa2be15cd4fbcec3bc11c801ec28b2a5e411c65db2039668599521a45"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;labs/61-ppo-clipping/run_lab.py",
+          "computed": {
+            "path": "labs/61-ppo-clipping/run_lab.py",
+            "bytes": 2539,
+            "sha256": "33c66436bf495c3d0f4f869f2a6a40ed798357bc95332461447b884bb0e3f8cf"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/run_lab.py",
+            "bytes": 2539,
+            "sha256": "33c66436bf495c3d0f4f869f2a6a40ed798357bc95332461447b884bb0e3f8cf"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;labs/61-ppo-clipping/verify_saved.py",
+          "computed": {
+            "path": "labs/61-ppo-clipping/verify_saved.py",
+            "bytes": 2722,
+            "sha256": "047d1eacc9d328c45c43edf39e1bf3ea4332650d469ab0853efab21e648a1cbb"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/verify_saved.py",
+            "bytes": 2722,
+            "sha256": "047d1eacc9d328c45c43edf39e1bf3ea4332650d469ab0853efab21e648a1cbb"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;research/reading/ppo-course-run-plan.json",
+          "computed": {
+            "path": "research/reading/ppo-course-run-plan.json",
+            "bytes": 1874,
+            "sha256": "edc00e8ca54d75ab748b881e696084f5d72d6f3320a94e09d5c55363f187aeca"
+          },
+          "expected": {
+            "path": "research/reading/ppo-course-run-plan.json",
+            "bytes": 1874,
+            "sha256": "edc00e8ca54d75ab748b881e696084f5d72d6f3320a94e09d5c55363f187aeca"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;research/reading/ppo-course-saved-verification-path-failure.md",
+          "computed": {
+            "path": "research/reading/ppo-course-saved-verification-path-failure.md",
+            "bytes": 1816,
+            "sha256": "bac69d4ec6934f3b5b05f84b20f38ecdb330e0e204a3d76e011c18cd9b54a936"
+          },
+          "expected": {
+            "path": "research/reading/ppo-course-saved-verification-path-failure.md",
+            "bytes": 1816,
+            "sha256": "bac69d4ec6934f3b5b05f84b20f38ecdb330e0e204a3d76e011c18cd9b54a936"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;research/reading/ppo-course-verifier-fix-plan.md",
+          "computed": {
+            "path": "research/reading/ppo-course-verifier-fix-plan.md",
+            "bytes": 1693,
+            "sha256": "c8d688975778c80f5ff25188110514c56699398933822eccb8f191c000029bac"
+          },
+          "expected": {
+            "path": "research/reading/ppo-course-verifier-fix-plan.md",
+            "bytes": 1693,
+            "sha256": "c8d688975778c80f5ff25188110514c56699398933822eccb8f191c000029bac"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;research/reading/ppo-course-verifier-fix-results.json",
+          "computed": {
+            "path": "research/reading/ppo-course-verifier-fix-results.json",
+            "bytes": 2837,
+            "sha256": "503809fdc5998a3cd7080a7731f7a59d7b9de09da3521f87c2a6b5191d0c62a2"
+          },
+          "expected": {
+            "path": "research/reading/ppo-course-verifier-fix-results.json",
+            "bytes": 2837,
+            "sha256": "503809fdc5998a3cd7080a7731f7a59d7b9de09da3521f87c2a6b5191d0c62a2"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product;research/reading/ppo-course-numerical-handoff.md",
+          "computed": {
+            "path": "research/reading/ppo-course-numerical-handoff.md",
+            "bytes": 1693,
+            "sha256": "9a80390d9a1759cc5148b2d75042bf03ad41b288d4278ed9f819a73d7f6a8c87"
+          },
+          "expected": {
+            "path": "research/reading/ppo-course-numerical-handoff.md",
+            "bytes": 1693,
+            "sha256": "9a80390d9a1759cc5148b2d75042bf03ad41b288d4278ed9f819a73d7f6a8c87"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "product_count",
+          "computed": 18,
+          "expected": 18,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "original_report_SHA",
+          "computed": "7c6b0147fcf7028bd3c34e85c9dd48b77085c0fd5a32f26e4dad647d5ddfff3b",
+          "expected": "7c6b0147fcf7028bd3c34e85c9dd48b77085c0fd5a32f26e4dad647d5ddfff3b",
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "original_storage_binding",
+          "computed": {
+            "path": "labs/61-ppo-clipping/outputs/cpu-formal-v1/report.json",
+            "bytes": 23514,
+            "sha256": "7c6b0147fcf7028bd3c34e85c9dd48b77085c0fd5a32f26e4dad647d5ddfff3b"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/outputs/cpu-formal-v1/report.json",
+            "bytes": 23514,
+            "sha256": "7c6b0147fcf7028bd3c34e85c9dd48b77085c0fd5a32f26e4dad647d5ddfff3b"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "old_archive_matches_generated_bytes",
+          "computed": [
+            1316,
+            "beafe261bfcd035e582186ef03eb4c8115d6997c858c8dc72c838c68a94096bc"
+          ],
+          "expected": [
+            1316,
+            "beafe261bfcd035e582186ef03eb4c8115d6997c858c8dc72c838c68a94096bc"
+          ],
+          "passed": true,
+          "leaf_comparisons": 2,
+          "max_absolute_error": 0
+        }
+      ]
+    },
+    {
+      "name": "06_isolated_exact_legacy_mapping",
+      "checks": [
+        {
+          "name": "known_historical_mapping",
+          "computed": {
+            "path": "labs/61-ppo-clipping/archived-source/cpu-formal-v1/verify_saved.py",
+            "bytes": 1316,
+            "sha256": "beafe261bfcd035e582186ef03eb4c8115d6997c858c8dc72c838c68a94096bc"
+          },
+          "expected": {
+            "path": "labs/61-ppo-clipping/archived-source/cpu-formal-v1/verify_saved.py",
+            "bytes": 1316,
+            "sha256": "beafe261bfcd035e582186ef03eb4c8115d6997c858c8dc72c838c68a94096bc"
+          },
+          "passed": true,
+          "leaf_comparisons": 3,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "input_report_not_mutated",
+          "computed": true,
+          "expected": true,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "current_identity_needs_no_mapping",
+          "computed": null,
+          "expected": null,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "legacy_unknown_path",
+          "computed": true,
+          "expected": true,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "legacy_unknown_bytes",
+          "computed": true,
+          "expected": true,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "legacy_unknown_sha256",
+          "computed": true,
+          "expected": true,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "other_source_remains_exact;fixture.json",
+          "computed": true,
+          "expected": true,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "other_source_remains_exact;mechanisms.py",
+          "computed": true,
+          "expected": true,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "other_source_remains_exact;oracle.py",
+          "computed": true,
+          "expected": true,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "other_source_remains_exact;checks.py",
+          "computed": true,
+          "expected": true,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "other_source_remains_exact;protocol.py",
+          "computed": true,
+          "expected": true,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "other_source_remains_exact;run_lab.py",
+          "computed": true,
+          "expected": true,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "legacy_extra_key",
+          "computed": true,
+          "expected": true,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "source_missing",
+          "computed": true,
+          "expected": true,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        },
+        {
+          "name": "source_order_changed",
+          "computed": true,
+          "expected": true,
+          "passed": true,
+          "leaf_comparisons": 1,
+          "max_absolute_error": 0
+        }
+      ]
+    }
+  ]
+}
