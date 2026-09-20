@@ -1,0 +1,120 @@
+[
+  {
+    "answers": 6,
+    "badImages": [],
+    "heading": "PPO究竟截断了什么：旧回答、概率比与裁剪 ​",
+    "mathErrors": [],
+    "mermaid": 0,
+    "overlay": false,
+    "pageWidth": 390,
+    "renderedMath": 147,
+    "tables": [
+      {
+        "content": 342,
+        "width": 342
+      },
+      {
+        "content": 342,
+        "width": 342
+      },
+      {
+        "content": 401,
+        "width": 342
+      },
+      {
+        "content": 501,
+        "width": 342
+      },
+      {
+        "content": 342,
+        "width": 342
+      },
+      {
+        "content": 513,
+        "width": 342
+      }
+    ],
+    "url": "/llm-from-zero/zh-cn/course/11-reinforcement/ppo-clipping.html",
+    "viewport": 390,
+    "wideMath": [
+      {
+        "availableWidth": 342,
+        "contentWidth": 527,
+        "text": "\\rho_t(\\theta) = \\frac{\\pi_\\theta(a_t\\mid s_t)} {\\pi_{\\mathrm{old}}(a_t\\mid s_t)} = \\exp\\!\\left( \\log\\pi_\\theta(a_t\\mid s_t) -\\log\\pi_{\\mathrm{old}}(a_t\\mid s_t) \\right). "
+      },
+      {
+        "availableWidth": 342,
+        "contentWidth": 465,
+        "text": "\\sum_a\\pi_{\\mathrm{old}}(a\\mid s) \\frac{\\pi_\\theta(a\\mid s)} {\\pi_{\\mathrm{old}}(a\\mid s)}f(s,a) = \\sum_a\\pi_\\theta(a\\mid s)f(s,a). "
+      },
+      {
+        "availableWidth": 342,
+        "contentWidth": 445,
+        "text": "L^{\\mathrm{clip}}(\\theta) = \\widehat{\\mathbb E}_t \\left[ \\min\\!\\left( \\rho_t\\widehat A_t,\\, \\operatorname{clip}(\\rho_t,1-\\epsilon,1+\\epsilon) \\widehat A_t \\right) \\right]. "
+      },
+      {
+        "availableWidth": 342,
+        "contentWidth": 376,
+        "text": "c_t= \\begin{cases} 1,&\\widehat A_t>0,\\ \\rho_t<1+\\epsilon,\\\\ 1,&\\widehat A_t<0,\\ \\rho_t>1-\\epsilon,\\\\ 0,&\\text{改善侧已进入平台，或 }\\widehat A_t=0. \\end{cases} "
+      },
+      {
+        "availableWidth": 342,
+        "contentWidth": 628,
+        "text": "z(x)=b+wx, \\qquad p_\\theta(A\\mid x)=\\sigma(z(x)), \\qquad p_\\theta(B\\mid x)=1-p_\\theta(A\\mid x). "
+      },
+      {
+        "availableWidth": 342,
+        "contentWidth": 413,
+        "text": "\\sigma(0)=0.5,\\quad \\sigma(\\log3)=0.75,\\quad \\sigma(\\log9)=0.9. "
+      },
+      {
+        "availableWidth": 342,
+        "contentWidth": 371,
+        "text": "\\nabla_{(b,w)}\\log\\pi_\\theta(a\\mid x) = (a-p_\\theta(A\\mid x))(1,x). "
+      },
+      {
+        "availableWidth": 342,
+        "contentWidth": 466,
+        "text": "p_\\theta(A\\mid x=0)=\\sigma(b)=0.75, \\qquad \\nabla_{(b,w)}p=(3/16,0). "
+      },
+      {
+        "availableWidth": 342,
+        "contentWidth": 347,
+        "text": "D_{\\mathrm{KL}}(\\mathrm{Bern}(0.5)\\Vert\\mathrm{Bern}(0.6)) \\approx0.020411, "
+      },
+      {
+        "availableWidth": 342,
+        "contentWidth": 357,
+        "text": "D_{\\mathrm{KL}}(\\mathrm{Bern}(0.5)\\Vert\\mathrm{Bern}(0.99)) \\approx1.614463. "
+      },
+      {
+        "availableWidth": 342,
+        "contentWidth": 370,
+        "text": "H(\\pi_\\theta(\\cdot\\mid s)) = -\\sum_a\\pi_\\theta(a\\mid s)\\log\\pi_\\theta(a\\mid s). "
+      },
+      {
+        "availableWidth": 342,
+        "contentWidth": 449,
+        "text": "\\mathcal L_{\\mathrm{total}} = -L^{\\mathrm{clip}} +c_V\\mathcal L_V -c_H\\widehat{\\mathbb E}_t[H_t], \\qquad c_V,c_H\\ge0. "
+      },
+      {
+        "availableWidth": 342,
+        "contentWidth": 423,
+        "text": "\\widehat D = \\operatorname{mean}_{t\\sim\\mathrm{old}} \\left[ \\log\\pi_{\\mathrm{old}}(a_t\\mid s_t) -\\log\\pi_\\theta(a_t\\mid s_t) \\right]. "
+      },
+      {
+        "availableWidth": 304,
+        "contentWidth": 325,
+        "text": "\\nabla p=(0.75(1-0.75),0)=(3/16,0). "
+      },
+      {
+        "availableWidth": 304,
+        "contentWidth": 351,
+        "text": "(3/16,0)\\cdot(41/150,-59/150)=41/800. "
+      }
+    ],
+    "opened_by_summary_click": 6,
+    "exercise_answers": 6,
+    "unrendered_dollars": []
+  }
+]

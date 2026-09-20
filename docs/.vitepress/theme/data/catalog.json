@@ -8076,5 +8076,66 @@
     ],
     "slug": "course/11-reinforcement/controlling-policy-changes",
     "link": "/zh-cn/course/11-reinforcement/controlling-policy-changes"
+  },
+  {
+    "id": "course-ppo-clipping",
+    "title": "PPO究竟截断了什么：旧回答、概率比与裁剪",
+    "description": "从一份固定的旧回答开始，手算正负优势下的PPO-Clip，解释概率比、裁剪平台、共享参数、重复更新、价值网络和KL早停的边界。",
+    "kind": "course",
+    "part": "第十一编 · 强化学习与推理模型",
+    "order": 1105,
+    "prerequisites": [
+      {
+        "id": "course-controlling-policy-changes",
+        "title": "为什么不让策略一次变太多",
+        "link": "/zh-cn/course/11-reinforcement/controlling-policy-changes"
+      },
+      {
+        "id": "course-baselines-values-advantages",
+        "title": "这次比平常好多少：基线、价值与优势估计",
+        "link": "/zh-cn/course/11-reinforcement/baselines-values-advantages"
+      },
+      {
+        "id": "course-policy-gradients-from-expectations",
+        "title": "分数怎样产生梯度：从两种选择到整段回答",
+        "link": "/zh-cn/course/11-reinforcement/policy-gradients-from-expectations"
+      }
+    ],
+    "related": [
+      "course-learning-from-scores",
+      "course-preferences-reward-models"
+    ],
+    "goals": [
+      "用具体概率解释为什么复用旧回答需要保留旧logprob",
+      "分别推导正负优势下的裁剪目标和梯度",
+      "区分样本目标的平台、概率硬约束和真实性能保证",
+      "读懂PPO里actor、critic、熵、参考KL和早停各自的职责",
+      "用共享小模型核对张量形状、有效分母与保存结果"
+    ],
+    "code": "labs/61-ppo-clipping/run_lab.py",
+    "sources": [
+      {
+        "title": "Proximal Policy Optimization Algorithms",
+        "url": "https://arxiv.org/abs/1707.06347v2",
+        "version": "2017，v2；§2–6、式6/7/9、Algorithm1、Table1与附录Table3"
+      },
+      {
+        "title": "Trust Region Policy Optimization",
+        "url": "https://arxiv.org/abs/1502.05477v5",
+        "version": "v5；§3–5、Theorem1、最大KL界与实际平均KL约束"
+      },
+      {
+        "title": "Spinning Up PPO文档",
+        "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/docs/algorithms/ppo.rst",
+        "version": "固定提交038665d；PPO-Clip分段与早停说明"
+      },
+      {
+        "title": "Spinning Up PyTorch PPO实现",
+        "url": "https://github.com/openai/spinningup/blob/038665d62d569055401d91856abb287263096178/spinup/algos/pytorch/ppo/ppo.py",
+        "version": "固定提交038665d；buffer、actor/critic loss和update顺序"
+      }
+    ],
+    "slug": "course/11-reinforcement/ppo-clipping",
+    "link": "/zh-cn/course/11-reinforcement/ppo-clipping"
   }
 ]
