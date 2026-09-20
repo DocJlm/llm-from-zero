@@ -15,6 +15,7 @@ prerequisites:
 related:
   - course-learning-from-scores
   - course-group-relative-policy-optimization
+  - course-reasoning-model-pipeline
 goals:
   - 区分单次回答、候选中有正确答案和最终选对答案
   - 推导有限候选池的覆盖比例，说明pass@k的统计条件
