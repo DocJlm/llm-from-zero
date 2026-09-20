@@ -9,7 +9,7 @@
 | mechanisms.py | 8532 | `8e4852e6c12a91f58d5b8349a6f3abb3305d56e5eb8941e07df26ea39c487a28` |
 | run_lab.py | 17647 | `e97bf9962dd1e0c171f406ef31a80475851ff4347c071b3a88c2aa42d272dace` |
 | config.json | 3342 | `2f3f4677bfdedd50e00c3f1b8a2f305a310d257ea81a7a8cd2ef56feec52365b` |
-| README.md | 6436 | `98d49427d86eae6c6724ff4088cc24ddcde73e080dd1d539caa11a3fe770b8ad` |
+| README.md | 6531 | `bf85ea65997b3ef66586a6fc38ab60a677878d2a573c1e715db4aab06313ba3e` |
 
 路径均为labs/71-distributed-collectives下。两个Python全文AST通过，config JSON通过；从driver AST提取三份设计SHA和config SHA与磁盘字节实际比对通过。曾在设计JSON哈希字面值多写一个e，已在首次执行前修正，没有发生运行失败。README解释了模拟与后端边界；未导入Torch/网络/worker。
 
@@ -30,3 +30,5 @@ Cell不可变并携带(rank,原坐标)来源；combine仅同坐标/不重复来�
 只读verify入口只调用标准库文件/SHA、保存整数/Fraction关系，不走唯一importlib机制导入分支，更不从结果目录导入代码。原始来源基于__file__，与cwd无关；当前未实际运行异地cwd或拒覆盖CLI。
 
 本轮实际是文件写作、读源、AST/JSON/SHA。0正式模拟、0消息数值预演、0真实通信、0模型/训练/随机/计时。独立代码审查完成且私有备份后才进行唯一首次模拟；数学与保存成绩不能由AST提前声明。
+
+运行前说明修正：独立审读发现README“根固定为rank2”没有限定主例。现明确主broadcast/reduce根2，子组SUM先归约到全局1再传回3。三个生成来源均未改，README现行身份如表；不是一次数值修复或新增执行。
