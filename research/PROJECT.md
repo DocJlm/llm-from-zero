@@ -49,4 +49,4 @@ OpenAI GPT/推理/公开模型、Claude、Gemini/Gemma、Llama、DeepSeek、Qwen
 
 按用户要求，每批有意义的正文、代码、研究或审查结果落盘后，提交并 push 到 `DocJlm/llm-from-zero`。草稿可以备份，状态必须真实。完整首版验收前仓库保持私有，验收后再公开并启用 GitHub Pages；push 不等于发布验收。
 
-最近已同步训练系统1213/1214/1215三章、Lab75/76唯一原始结果与独立审查；两档正文阅读、搜索/收藏/跳转和已保存流水线图的局部验收已完成，详见 `training-systems-parallel-closure-site-review.md`。第十二编15个单元已有正式正文；整书仍在制作。第十三编1301–1305已完成正文与章审并接入网站，PagedAttention/Orca全文及固定Transformers请求与缓存来源范围已记录；最终局部网站验收正在进行，详见 `inference-writing-progress.md`。量化、推测、本地部署与服务评测等单元仍待继续。以 Git 提交和各接收记录查具体版本，不将这一进度段当全书验收。
+最近已同步训练系统1213/1214/1215三章、Lab75/76唯一原始结果与独立审查；两档正文阅读、搜索/收藏/跳转和已保存流水线图的局部验收已完成，详见 `training-systems-parallel-closure-site-review.md`。第十二编15个单元已有正式正文；整书仍在制作。第十三编1301–1305已完成正文、章审、构建及手机/桌面局部网站验收，PagedAttention/Orca全文及固定Transformers请求与缓存来源范围已记录，详见 `inference-writing-progress.md`、`inference-opening-site-review.md`。下一批量化来源缺口已列于 `reading/inference-quantization-intake.md`；量化、推测、本地部署与服务评测等单元仍待继续。以 Git 提交和各接收记录查具体版本，不将这一进度段当全书验收。
