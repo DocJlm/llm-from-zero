@@ -137,5 +137,58 @@ class Checks(unittest.TestCase):
         for kwargs in [{'batch':True},{'chunk':0},{'query_heads':3},{'bytes_per_element':1.5}]:
             with self.assertRaises(ValueError):m.resource_ledger(**kwargs)
 
+    def test_parameter_ledger_independent_scalar_identities(self):
+        # Enumerate named scalar coordinates, independently of numel/formulas.
+        router={("r",i,e) for i in range(2) for e in range(3)}
+        experts={e:{(name,e,i,j) for name in ['a','b','c'] for i in range(2) for j in range(2)} for e in range(3)}
+        selections=torch.tensor([[0],[1],[2]],dtype=torch.int64)
+        out=m.parameter_ledger(self.r,self.a,self.b,self.c,selections)
+        self.assertEqual(out['resident_parameters'],len(router | set.union(*experts.values())))
+        self.assertEqual(out['router_parameters'],len(router))
+        self.assertEqual(out['selected_expert_parameters_per_token'],[len(experts[e]) for e in range(3)])
+        self.assertEqual(out['used_parameter_set_per_token'],[len(router | experts[e]) for e in range(3)])
+        self.assertEqual((out['resident_parameters'],out['used_parameter_set_per_token']), (42,[18,18,18]))
+
+    def test_parameter_counterexamples_include_router(self):
+        out=m.parameter_counterexamples()
+        a=out['three_experts_width_two'];b=out['six_experts_width_one']
+        self.assertEqual((a['router_parameters'],b['router_parameters']),(6,12))
+        self.assertEqual((a['all_expert_parameters'],b['all_expert_parameters']),(36,36))
+        self.assertEqual((a['resident_parameters'],b['resident_parameters']),(42,48))
+        self.assertEqual(a['used_parameter_set_per_token'],[18]*3)
+        self.assertEqual(b['used_parameter_set_per_token'],[18]*3)
+        self.assertEqual((a['conditional_resident_weight_bytes'],b['conditional_resident_weight_bytes']),(84,96))
+        self.assertEqual((a['actual_weight_tensor_bytes'],b['actual_weight_tensor_bytes']),(336,384))
+        self.assertEqual(b['conditional_resident_weight_gib'],96/(2**30))
+
+    def test_parameter_count_residency_independent_of_k(self):
+        one=m.parameter_ledger(self.r,self.a,self.b,self.c,torch.tensor([[1]]))
+        two=m.parameter_ledger(self.r,self.a,self.b,self.c,torch.tensor([[0,2]]))
+        all_=m.parameter_ledger(self.r,self.a,self.b,self.c,torch.tensor([[0,1,2]]))
+        self.assertEqual([o['resident_parameters'] for o in [one,two,all_]],[42]*3)
+        self.assertEqual([o['used_parameter_set_per_token'][0] for o in [one,two,all_]],[18,30,42])
+
+    def test_parameter_count_batch_reuse_not_duplicate_weights(self):
+        one=m.parameter_ledger(self.r,self.a,self.b,self.c,torch.tensor([[1]]))
+        many=m.parameter_ledger(self.r,self.a,self.b,self.c,torch.tensor([[1],[1],[0],[2]]))
+        self.assertEqual(one['resident_parameters'],many['resident_parameters'])
+        self.assertEqual(many['used_parameter_set_per_token'],[18]*4)
+
+    def test_parameter_storage_assumption_not_compute_dtype(self):
+        selected=torch.tensor([[0]])
+        out=m.parameter_ledger(self.r,self.a,self.b,self.c,selected,bytes_per_parameter=1)
+        other=m.parameter_ledger(self.r.float(),self.a.float(),self.b.float(),self.c.float(),selected,bytes_per_parameter=1)
+        self.assertEqual(out['conditional_resident_weight_bytes'],42)
+        self.assertEqual(other['conditional_resident_weight_bytes'],42)
+        self.assertEqual((out['actual_weight_tensor_bytes'],other['actual_weight_tensor_bytes']),(336,168))
+
+    def test_parameter_invalid_shapes_and_selection(self):
+        for selected in [torch.tensor([[0,0]]),torch.tensor([[-1]]),torch.tensor([[3]]),torch.tensor([[.0]]),torch.tensor([True]),torch.empty((0,1),dtype=torch.int64)]:
+            with self.assertRaises(ValueError):m.parameter_ledger(self.r,self.a,self.b,self.c,selected)
+        for args in [(self.r,self.a[:2],self.b,self.c),(self.r,self.a,self.b[:,:,:1],self.c),(self.r,self.a,self.b,self.c[:,:,:1])]:
+            with self.assertRaises(ValueError):m.parameter_ledger(*args,torch.tensor([[0]]))
+        for size in [0,True,1.5]:
+            with self.assertRaises(ValueError):m.parameter_ledger(self.r,self.a,self.b,self.c,torch.tensor([[0]]),size)
+
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -22,7 +22,7 @@ related:
 sources:
   - title: Llama 2报告
     url: https://arxiv.org/pdf/2307.09288v2
-    version: p9—16、附录A.3—A.4
+    version: p9—17、附录A.3，监督目标、奖励margin与GAtt
   - title: The Llama 3 Herd of Models
     url: https://arxiv.org/pdf/2407.21783v3
     version: p15—20，SFT与DPO
@@ -162,7 +162,7 @@ python labs/45-llama-supervision/checks.py
 python labs/45-llama-supervision/run_lab.py --output labs/45-llama-supervision/results/my-run.json
 ```
 
-程序会保存初始参数、mask、概率、梯度、更新结果和代码SHA；已有文件拒绝覆盖。异目录运行可把脚本和输出改为绝对路径。当前参考结果是`results/reference-v2.json`。
+程序会保存词符输入、mask、主要概率、梯度、更新结果和代码SHA；共享网络的E/W由源码中的固定初始化公式重建，并未逐项写入JSON。已有文件拒绝覆盖。异目录运行可把脚本和输出改为绝对路径。当前参考结果是`results/reference-v2.json`，原始资料范围见实验目录的`sources.json`。
 
 先改`assistant`为`last_assistant`看有效词变成4，再比较梯度；不要只看损失下降就声称答案更好。若全mask报错，先检查移位后目标是否真的选中；若梯度为`None`，检查张量是否脱离计算图，和“梯度计算出来恰为0”区分开。偏好实验中reference无梯度是刻意设计，策略无梯度则需要排查。
 

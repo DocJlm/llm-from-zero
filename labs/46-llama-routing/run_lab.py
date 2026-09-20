@@ -50,7 +50,8 @@ def observations():
                          'full_output':full.tolist(),'scalar_oracle_max_error':(full-oracle).abs().max().item(),
                          'segmented_max_error':(full-chunked).abs().max().item(),'single_step_max_error':(full-singles).abs().max().item(),
                          'position5_correct_same_chunk':correct,'position5_dropped_chunk_mask':dropped},
-            'resources':{'conditions':{'batch':1,'length':12,'chunk':3,'layers':8,'nope_interval':4,'kv_heads':2,'query_heads':4,'head_dim':8,'bytes_per_element':2},**m.resource_ledger()}}
+            'resources':{'conditions':{'batch':1,'length':12,'chunk':3,'layers':8,'nope_interval':4,'kv_heads':2,'query_heads':4,'head_dim':8,'bytes_per_element':2},**m.resource_ledger()},
+            'parameter_resources':m.parameter_counterexamples()}
 
 
 def main():
@@ -61,7 +62,8 @@ def main():
     result['code_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [folder/'run_lab.py',folder/'mechanisms.py',folder/'oracles.py']}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with args.output.open('x',encoding='utf8') as f:json.dump(result,f,ensure_ascii=False,indent=2)
-    print(json.dumps({'routing':result['routing'],'positions':result['positions'],'resources':result['resources']},ensure_ascii=False,indent=2))
+    print(json.dumps({'routing':result['routing'],'positions':result['positions'],'resources':result['resources'],
+                      'parameter_resources':result['parameter_resources']},ensure_ascii=False,indent=2))
 
 
 if __name__=='__main__':main()

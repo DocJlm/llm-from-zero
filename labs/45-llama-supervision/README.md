@@ -17,4 +17,4 @@ python labs/45-llama-supervision/run_lab.py --output labs/45-llama-supervision/r
 
 GAtt先生成每轮重复指令的材料；SFT只保留首轮指令且只监督最后回答；推理首轮提供一次指令。符号材料手写，没有执行合成生成或证明多轮记忆能力。
 
-历史 `observed.json`/`reference.json`原样保留：前者旧oracle展示转为float32有额外舍入，两者的GAtt阶段字段未区分生成和SFT，已由v2修正；正文预期只据v2。完整参考来源见`sources.json`。测试不覆盖完整预训练、PPO、真实Llama tokenizer、GPU或模型能力。
+结果保存词符输入、mask、主要概率/梯度和更新结果；共享网络E/W由固定初始化公式及源码SHA重建，并未逐项写入JSON。历史 `observed.json`/`reference.json`原样保留：前者没有GAtt字段，且旧oracle展示转为float32有额外舍入；后者把生成材料误叫训练输入，已由v2修正。正文预期只据v2。固定原始来源及范围见[`sources.json`](sources.json)。测试不覆盖完整预训练、PPO、真实Llama tokenizer、GPU或模型能力。

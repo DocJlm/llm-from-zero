@@ -1,0 +1,30 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import matter from 'gray-matter';
+import MarkdownIt from 'markdown-it';
+import katex from 'katex';
+import { katex as plugin } from '@mdit/plugin-katex';
+import { checkMathOutput } from '../docs/.vitepress/math-output.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const md=new MarkdownIt({html:true}).use(plugin,{throwOnError:true,trust:false,transformer:checkMathOutput});
+const rows=[];
+for(const name of ['models/llama-history','papers/llama-1']) {
+  const relative=`research/reading/llama-drafts/${name}.md`;
+  const raw=fs.readFileSync(path.join(root,relative),'utf8');
+  const {data,content}=matter(raw);
+  const prose=content.replace(/```[\s\S]*?```/g,'');
+  const formulas=[...prose.matchAll(/\$\$([\s\S]*?)\$\$|(?<!\$)\$([^$\n]+)\$(?!\$)/g)];
+  for(const m of formulas)katex.renderToString(m[1]??m[2],{strict:'error',throwOnError:true,displayMode:m[1]!==undefined});
+  const html=md.render(content);
+  const rendered=(html.match(/class="katex"/g)||[]).length;
+  if(rendered!==formulas.length)throw Error(`Unrendered formula: ${name} ${rendered}/${formulas.length}`);
+  if((html.match(/<h1>/g)||[]).length!==1)throw Error('H1 count');
+  if((html.match(/<details>/g)||[]).length!==6||(html.match(/<\/details>/g)||[]).length!==6)throw Error('Answer count');
+  rows.push({file:relative,id:data.id,order:data.order,formulas:rendered,answers:6,sha256:crypto.createHash('sha256').update(raw).digest('hex')});
+}
+const report={scope:'Two drafts only: strict KaTeX, actual Markdown render counts, one H1 and six answers. Pending Llama pages mean complete cross-links and website acceptance are deferred.',allPassed:true,rows};
+if(!process.argv[2])throw Error('Pass a new output file');
+fs.writeFileSync(path.resolve(process.argv[2]),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify(report,null,2));

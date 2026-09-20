@@ -117,3 +117,56 @@ def resource_ledger(batch=1,length=12,chunk=3,layers=8,interval=4,kv_heads=2,que
             'ideal_retained_bytes_upper_bound':ideal*bytes_per_element,
             'one_layer_expanded_kv_bytes':temporary*bytes_per_element,
             'full_preallocated_gib':full*bytes_per_element/(2**30)}
+
+
+def parameter_ledger(router, a, b, c, selected_indices, bytes_per_parameter=2):
+    """Count independent named weight tensors, not FLOPs or peak memory.
+
+    a/b are [experts, input, hidden], c is [experts, hidden, output=input].
+    The lab's shared .25*x branch has no learnable parameters. A selected path
+    uses every router weight and the selected experts; all experts stay resident.
+    bytes_per_parameter is a conditional storage assumption, not tensor dtype.
+    """
+    if router.ndim != 2 or a.ndim != 3 or b.ndim != 3 or c.ndim != 3:
+        raise ValueError('router [d,E], a/b [E,d,h], c [E,h,d] required')
+    d, experts = router.shape
+    hidden = a.shape[-1]
+    if min(d, experts, hidden) <= 0 or a.shape != (experts, d, hidden) or b.shape != a.shape or c.shape != (experts, hidden, d):
+        raise ValueError('positive compatible expert and router shapes required')
+    if type(bytes_per_parameter) is not int or bytes_per_parameter <= 0:
+        raise ValueError('positive integer bytes_per_parameter required')
+    if selected_indices.ndim != 2 or selected_indices.dtype != torch.int64 or not 1 <= selected_indices.shape[1] <= experts or selected_indices.shape[0] == 0:
+        raise ValueError('nonempty int64 selected_indices [tokens,k] required')
+    rows = selected_indices.tolist()
+    if any(any(i < 0 or i >= experts for i in row) or len(set(row)) != len(row) for row in rows):
+        raise ValueError('each token must select distinct valid experts')
+    per_expert = [a[e].numel() + b[e].numel() + c[e].numel() for e in range(experts)]
+    selected = [sum(per_expert[e] for e in row) for row in rows]
+    router_count = router.numel()
+    all_experts = a.numel() + b.numel() + c.numel()
+    resident = router_count + all_experts
+    return {'conditions': {'input_width': d, 'hidden_width': hidden, 'experts': experts,
+                           'selected_per_token': selected_indices.shape[1], 'bytes_per_parameter': bytes_per_parameter,
+                           'sharing': 'independent named tensors; shared branch is constant .25*x'},
+            'weight_shapes': {'router': list(router.shape), 'a': list(a.shape), 'b': list(b.shape), 'c': list(c.shape)},
+            'selected_indices': rows, 'shared_parameters': 0, 'router_parameters': router_count,
+            'parameters_per_expert': per_expert, 'all_expert_parameters': all_experts,
+            'selected_expert_parameters_per_token': selected,
+            'resident_parameters': resident,
+            'used_parameter_set_per_token': [router_count + n for n in selected],
+            'conditional_resident_weight_bytes': resident * bytes_per_parameter,
+            'conditional_resident_weight_gib': resident * bytes_per_parameter / (2**30),
+            'actual_weight_tensor_bytes': sum(t.numel() * t.element_size() for t in (router,a,b,c)),
+            'scope': 'weight element counts only; not FLOPs, optimizer state, activations, KV, temporaries or peak memory'}
+
+
+def parameter_counterexamples():
+    x, r, a, b, c = example()
+    first = parameter_ledger(r, a, b, c, route(x,r,a,b,c)[3])
+    r2 = torch.tensor([[1.1,-.5,.2,.4,-.1,.7],[-.3,.8,-.4,.2,.6,-.2]], dtype=DTYPE)
+    a2 = torch.full((6,2,1), .1, dtype=DTYPE)
+    b2 = torch.full((6,2,1), .2, dtype=DTYPE)
+    c2 = torch.full((6,1,2), .3, dtype=DTYPE)
+    second = parameter_ledger(r2, a2, b2, c2, route(x,r2,a2,b2,c2)[3])
+    return {'three_experts_width_two': first, 'six_experts_width_one': second,
+            'comparison': 'same 18-element per-token parameter set, different 42/48-element resident weights; not equal capacity or speed'}
