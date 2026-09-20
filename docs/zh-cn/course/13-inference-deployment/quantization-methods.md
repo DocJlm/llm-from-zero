@@ -10,6 +10,7 @@ prerequisites:
     title: 把一个数存成4位，究竟怎样还原
     link: /zh-cn/course/13-inference-deployment/affine-quantization
 related:
+  - course-inference-speculative-decoding
   - course-inference-prefill-decode
   - course-qlora-quantized-base
   - course-training-precision
@@ -678,3 +679,5 @@ Cholesky因子 $U$ 满足 $U^\mathsf T U=H_\lambda^{-1}$，它不是 $H_\lambda^
 - [AWQ v6](https://arxiv.org/abs/2306.00978v6)：先区分少量FP16的动机实验和§3的缩放搜索，再读TinyChat执行设计与§5的质量、泛化和性能条件。本文采用固定v6，不把它当成最早稿的相同字节。
 
 遇到新量化方法，可以沿用这套阅读顺序：它改变哪个对象，用什么输入决定参数，优化哪个误差，靠什么执行路径落地，最后用哪些条件下的证据说明收益。
+
+接下来换一个提高生成效率的办法：[先让便宜模型猜几步，大模型怎样确认](/zh-cn/course/13-inference-deployment/speculative-decoding)。这里不再调整权重的刻度，而是检查草稿提出的token能否按目标的生成规则留下。

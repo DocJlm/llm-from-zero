@@ -9957,6 +9957,7 @@
       }
     ],
     "related": [
+      "course-inference-speculative-decoding",
       "course-inference-prefill-decode",
       "course-qlora-quantized-base",
       "course-training-precision"
@@ -9993,5 +9994,57 @@
     ],
     "slug": "course/13-inference-deployment/quantization-methods",
     "link": "/zh-cn/course/13-inference-deployment/quantization-methods"
+  },
+  {
+    "id": "course-inference-speculative-decoding",
+    "title": "先让便宜模型猜几步，大模型怎样确认",
+    "description": "从四个token的概率表推导接受与拒绝校正，再把逐位置验证、缓存回退、停止条件和速度成本接成一轮完整生成。",
+    "kind": "course",
+    "part": "第十三编 · 推理与端侧部署",
+    "order": 1308,
+    "prerequisites": [
+      {
+        "id": "course-inference-prefill-decode",
+        "title": "第一个字出现前，程序在忙什么",
+        "link": "/zh-cn/course/13-inference-deployment/prefill-and-decode"
+      },
+      {
+        "id": "course-inference-kv-cache",
+        "title": "留下K/V以后，哪些计算可以省下来",
+        "link": "/zh-cn/course/13-inference-deployment/kv-cache"
+      },
+      {
+        "id": "course-autoregressive-sampling",
+        "title": "从 logits 到一句话：每一步怎样选下一个 token",
+        "link": "/zh-cn/course/05-text-language/sampling"
+      }
+    ],
+    "related": [
+      "course-multi-token-prediction",
+      "course-inference-serving-schedule",
+      "course-inference-quantization-methods"
+    ],
+    "goals": [
+      "用概率质量说明为什么接受草稿以后还需要修正拒绝分支",
+      "推导一步分布保持，并说明多步生成所需的条件前缀",
+      "区分草稿数、接受数、提交数与缓存中的token数",
+      "为贪心、随机采样、EOS和输出预算写清不同合同",
+      "将接受率与草稿成本、验证成本和服务负载一起分析"
+    ],
+    "code": "labs/78-speculative-probability/speculative_probability.py",
+    "sources": [
+      {
+        "title": "Fast Inference from Transformers via Speculative Decoding",
+        "url": "https://arxiv.org/abs/2211.17192v2",
+        "version": "v2；Algorithm1、条件分布、成本分析及附录证明"
+      },
+      {
+        "title": "Accelerating Large Language Model Decoding with Speculative Sampling",
+        "url": "https://arxiv.org/abs/2302.01318v1",
+        "version": "v1；接受修正、并行验证、实验条件及补充证明"
+      }
+    ],
+    "slug": "course/13-inference-deployment/speculative-decoding",
+    "link": "/zh-cn/course/13-inference-deployment/speculative-decoding"
   }
 ]
