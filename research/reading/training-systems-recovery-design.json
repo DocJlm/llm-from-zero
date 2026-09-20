@@ -1,0 +1,59 @@
+{
+  "schema": "training-systems-recovery-design-v1",
+  "status": "design_only_not_evaluated",
+  "date": "2026-09-21",
+  "purpose": "TS-H same-objective hypothetical resource comparison and recovery checklist",
+  "budget": {"configurations": 3, "new_training": 0, "new_models": 0, "torch_imports": 0, "simulations": 0, "resource_summary_evaluations": 0, "fault_injections": 0, "distributed_processes": 0, "new_checkpoints": 0},
+  "workload": {
+    "objective": "global sum of shifted valid-target cross entropy divided by global valid-target count",
+    "unique_parameter_scalars_N": 1048576,
+    "parameter_objects_K": 16,
+    "equal_parameter_groups": 4,
+    "equal_parameter_object_sizes": true,
+    "tied_aliases": false,
+    "padding_parameters": false,
+    "extra_model_buffers": false,
+    "dtype": "FP32 parameters, gradients, first moment, second moment, one step scalar per Parameter",
+    "bytes_per_scalar_b": 4,
+    "optimizer": "Adam hypothetical state accounting; not executed",
+    "valid_updates_U": 10,
+    "global_sequences_per_update_B": 32,
+    "shifted_valid_targets_per_sequence_L": 128,
+    "same_initial_state_data_order_and_hyperparameters": true,
+    "dropout": false,
+    "amp_scaler": "not_applicable",
+    "computed_target_count": null
+  },
+  "configurations": [
+    {"id": "A", "evidence": "hypothetical", "devices_P": 1, "state": "full", "activation_MiB_per_device": 8, "workspace_MiB_per_device": 2, "assumed_end_to_end_seconds": 12, "capacity_formula": "4*b*N+b*K+A_A+W_A", "send_bytes_per_rank_per_update_formula": "0"},
+    {"id": "B", "evidence": "hypothetical", "devices_P": 2, "state": "DDP-like replicated", "activation_MiB_per_device": 4, "workspace_MiB_per_device": 2, "assumed_end_to_end_seconds": 8, "capacity_formula": "4*b*N+b*K+A_B+W_B", "send_bytes_per_rank_per_update_formula": "2*(P-1)/P*(b*N)"},
+    {"id": "C", "evidence": "hypothetical", "devices_P": 2, "state": "fully sharded with four sequential equal groups", "reshard_after_forward": true, "prefetch": false, "intergroup_overlap": false, "retain_local_shards_during_gather": true, "activation_MiB_per_device": 4, "workspace_MiB_per_device": 2, "workspace_formula": "2*b*G where G=N/4", "workspace_contents": ["b*G current group's complete parameter gradient", "b*G separate reduce-scatter input copy"], "reduce_scatter_output": "writes into gradient shard capacity already reserved in M_C; no additional output copy", "assumed_end_to_end_seconds": 10, "capacity_formula": "4*b*N/P+b*K+A_C+W_C+b*(N/4)", "send_bytes_per_rank_per_update_formula": "3*(P-1)/P*(b*N)"}
+  ],
+  "units_and_scope": {
+    "MiB": "2^20 bytes",
+    "capacity": "hypothetical simultaneous live-capacity upper bound per device, not actual allocator peak",
+    "unmodeled_allocator_libraries_bucket_copies": "zero only in the assumed model; unknown for deployment",
+    "communication": "ring remote sent payload per rank, excluding receive double-count, metadata, framing and time",
+    "wall_time": "assumed occupied-device start to successful final checkpoint after U updates; includes initialization, input wait and save wait; no compilation, warmup or validation in this assumed job",
+    "device_time_formula": "P*T",
+    "targets_formula": "U*B*L",
+    "throughput_formula": "U*B*L/T",
+    "checkpoint_local_state_A_B_formula": "3*b*N+b*K",
+    "checkpoint_local_state_C_formula": "3*b*N/P+b*K",
+    "checkpoint_payload": "logical model/optimizer state only, not actual DCP on-disk size or deduplicated global bytes; application/RNG/data metadata size unspecified"
+  },
+  "constraints": [
+    {"id": "wall_limit", "available_MiB_per_device": 24, "max_wall_seconds": 11},
+    {"id": "device_time_limit", "available_MiB_per_device": 24, "max_device_seconds": 15}
+  ],
+  "recovery": {
+    "save_boundary": "completed valid update, specified scheduler/scaler order, committed data cursor, gradients cleared",
+    "application_owned": ["model buffers and names/layout/version", "optimizer state and groups", "scheduler if used", "scaler applicability/state", "actual RNG generators with ownership", "data version/order/committed cursor", "valid update count", "group/mesh and precision contract", "completion and artifact identity"],
+    "async_version": "PyTorch2.8 fixed ba56102387ef21a3b04b357e5b183d48f0afefc7",
+    "async_api": "single final concurrent.futures.Future; staging synchronization follows selected AsyncStager contract",
+    "world_size_change": "new target layout and data/RNG mapping required; no bitwise guarantee",
+    "new_restore_execution": false
+  },
+  "dependencies": {"Labs66_to_74": "existing maintenance records read; original numerical results inherited, not rerun", "Lab75": "pending_handoff_no_result_filled", "Lab76": "pending_handoff_no_result_filled"},
+  "evaluated_results": null
+}
