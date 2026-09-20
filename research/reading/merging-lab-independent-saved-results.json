@@ -1,0 +1,315 @@
+{
+  "status": "passed",
+  "date": "2026-09-20",
+  "baseline_saved_replay": {
+    "status": "saved_protocol_recomputed",
+    "selected_id": "ties-keep1of3-lambda1of2",
+    "selection_sha256": "51f2533ba3b674bab9a9a428f00299153d189c828f31be047e270b19f978dd53",
+    "gate_sha256": "114df3dd242f8a0e993ab7a974475f17c7eb3548dc8033552753bbb5eac7d84d",
+    "holdout_sha256": "86b5ab291cab69b99f356b8cb35ac9d62aa2c90f5a7fed51fb5751f939d73de4",
+    "validation_records": 25,
+    "holdout_items": 12,
+    "interpretation": "Deterministic audit of already disclosed results, no new selection or unseen test."
+  },
+  "baseline_scoring_calls": {
+    "validation": 25,
+    "holdout": 12
+  },
+  "independent_selection_from_saved_rows": {
+    "selected": "ties-keep1of3-lambda1of2",
+    "target_macro": "13/16",
+    "retention_floor": "7/8",
+    "counts": [
+      25,
+      17,
+      12
+    ],
+    "scope": "Declared order and constraints; no alternative candidate or new parameter evaluated."
+  },
+  "tamper_count": 11,
+  "tamper_cases": [
+    {
+      "name": "source_origin",
+      "changed_file": "selection.json",
+      "patch": {
+        "path": [
+          "source_models",
+          0,
+          "origin"
+        ],
+        "before": "hand_constructed_from_common_base_for_mechanism_example",
+        "after": "claimed_real_training"
+      },
+      "rebound_all_downstream_hashes": true,
+      "rejected": true,
+      "error": "Value mismatch at selection.source_models[0].origin",
+      "calls": {
+        "validation": 25,
+        "holdout": 0
+      }
+    },
+    {
+      "name": "extra_source_key",
+      "changed_file": "selection.json",
+      "patch": {
+        "path": [
+          "source_models",
+          0,
+          "unexpected"
+        ],
+        "before": null,
+        "after": true
+      },
+      "rebound_all_downstream_hashes": true,
+      "rejected": true,
+      "error": "Keys mismatch at selection.source_models[0]",
+      "calls": {
+        "validation": 25,
+        "holdout": 0
+      }
+    },
+    {
+      "name": "merged_parameter",
+      "changed_file": "selection.json",
+      "patch": {
+        "path": [
+          "candidate_models",
+          "uniform",
+          "parameters",
+          0
+        ],
+        "before": "11/12",
+        "after": "123/7"
+      },
+      "rebound_all_downstream_hashes": true,
+      "rejected": true,
+      "error": "Value mismatch at selection.candidate_models.uniform.parameters[0]",
+      "calls": {
+        "validation": 25,
+        "holdout": 0
+      }
+    },
+    {
+      "name": "dare_mask",
+      "changed_file": "selection.json",
+      "patch": {
+        "path": [
+          "candidate_models",
+          "dare-ta-seed5701",
+          "recipe",
+          "mask_record",
+          "keep_masks",
+          0,
+          0
+        ],
+        "before": 0,
+        "after": 1
+      },
+      "rebound_all_downstream_hashes": true,
+      "rejected": true,
+      "error": "Value mismatch at selection.candidate_models.dare-ta-seed5701.recipe.mask_record.keep_masks[0][0]",
+      "calls": {
+        "validation": 25,
+        "holdout": 0
+      }
+    },
+    {
+      "name": "selection_order",
+      "changed_file": "selection.json",
+      "patch": {
+        "path": [
+          "selection",
+          "candidate_order"
+        ],
+        "before": [
+          "base",
+          "a",
+          "b",
+          "c",
+          "uniform",
+          "greedy",
+          "ta-1of3",
+          "ta-1of2",
+          "ta-1",
+          "ties-keep1of3-lambda1of2",
+          "ties-keep1of3-lambda1",
+          "ties-keep2of3-lambda1of2",
+          "ties-keep2of3-lambda1",
+          "ties-keep1-lambda1of2",
+          "ties-keep1-lambda1",
+          "dare-ta-seed5701",
+          "dare-ties-seed5701"
+        ],
+        "after": [
+          "base",
+          "a",
+          "b",
+          "c",
+          "uniform",
+          "greedy",
+          "ta-1of3",
+          "ta-1of2",
+          "ta-1",
+          "ties-keep1of3-lambda1of2",
+          "ties-keep1of3-lambda1",
+          "ties-keep2of3-lambda1of2",
+          "ties-keep2of3-lambda1",
+          "ties-keep1-lambda1of2",
+          "ties-keep1-lambda1",
+          "dare-ta-seed5701",
+          "dare-ties-seed5701",
+          "dare-ta-seed5702"
+        ]
+      },
+      "rebound_all_downstream_hashes": true,
+      "rejected": true,
+      "error": "Length mismatch at selection.selection.candidate_order",
+      "calls": {
+        "validation": 25,
+        "holdout": 0
+      }
+    },
+    {
+      "name": "greedy_alias",
+      "changed_file": "selection.json",
+      "patch": {
+        "path": [
+          "greedy",
+          "score_alias"
+        ],
+        "before": "a",
+        "after": "base"
+      },
+      "rebound_all_downstream_hashes": true,
+      "rejected": true,
+      "error": "Value mismatch at selection.greedy.score_alias",
+      "calls": {
+        "validation": 25,
+        "holdout": 0
+      }
+    },
+    {
+      "name": "missing_gate_identity",
+      "changed_file": "started.json",
+      "patch": {
+        "path": [
+          "selected_state_sha256"
+        ],
+        "before": "65054405c90b1b887d8d25103645c53df726f6f97ab970f77c653e4f1d5a00cd",
+        "after": null
+      },
+      "rebound_all_downstream_hashes": true,
+      "rejected": true,
+      "error": "Missing or changed pre-evaluation gate",
+      "calls": {
+        "validation": 25,
+        "holdout": 0
+      }
+    },
+    {
+      "name": "gate_source_hash",
+      "changed_file": "started.json",
+      "patch": {
+        "path": [
+          "source_identities",
+          0,
+          "sha256"
+        ],
+        "before": "2fb3df4f6343fb3e198d42f48eeba655d86750dae38b76cc2694a446995c2432",
+        "after": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "rebound_all_downstream_hashes": true,
+      "rejected": true,
+      "error": "Value mismatch at gate.source_identities[0].sha256",
+      "calls": {
+        "validation": 25,
+        "holdout": 0
+      }
+    },
+    {
+      "name": "holdout_row_logit",
+      "changed_file": "holdout.json",
+      "patch": {
+        "path": [
+          "results",
+          0,
+          "scores",
+          "target",
+          "rows",
+          0,
+          "logits",
+          1
+        ],
+        "before": "0",
+        "after": "100"
+      },
+      "rebound_all_downstream_hashes": true,
+      "rejected": true,
+      "error": "Value mismatch at holdout.results[0].scores.target.rows[0].logits[1]",
+      "calls": {
+        "validation": 25,
+        "holdout": 12
+      }
+    },
+    {
+      "name": "holdout_summary_CE",
+      "changed_file": "holdout.json",
+      "patch": {
+        "path": [
+          "results",
+          0,
+          "scores",
+          "target",
+          "mean_cross_entropy"
+        ],
+        "before": 0.43586169278800413,
+        "after": 0.44586169278800414
+      },
+      "rebound_all_downstream_hashes": true,
+      "rejected": true,
+      "error": "Float mismatch at holdout.results[0].scores.target.mean_cross_entropy",
+      "calls": {
+        "validation": 25,
+        "holdout": 12
+      }
+    },
+    {
+      "name": "holdout_extra_key",
+      "changed_file": "holdout.json",
+      "patch": {
+        "path": [
+          "unexpected"
+        ],
+        "before": null,
+        "after": true
+      },
+      "rebound_all_downstream_hashes": true,
+      "rejected": true,
+      "error": "Keys mismatch at holdout",
+      "calls": {
+        "validation": 25,
+        "holdout": 12
+      }
+    }
+  ],
+  "formal_files_unchanged": true,
+  "formal_file_identities": {
+    "labs/57-model-merging/results/reference-v1/holdout/holdout.json": "86b5ab291cab69b99f356b8cb35ac9d62aa2c90f5a7fed51fb5751f939d73de4",
+    "labs/57-model-merging/results/reference-v1/holdout/selection.json": "51f2533ba3b674bab9a9a428f00299153d189c828f31be047e270b19f978dd53",
+    "labs/57-model-merging/results/reference-v1/holdout/started.json": "114df3dd242f8a0e993ab7a974475f17c7eb3548dc8033552753bbb5eac7d84d",
+    "labs/57-model-merging/results/reference-v1/validation/selection.json": "51f2533ba3b674bab9a9a428f00299153d189c828f31be047e270b19f978dd53"
+  },
+  "source_identities": {
+    "mechanisms.py": "2fb3df4f6343fb3e198d42f48eeba655d86750dae38b76cc2694a446995c2432",
+    "protocol.py": "4f944884ea7fc766bf6a83976495cc28a0b9ebbf6ef08c5efd8844f37fd6ecdb",
+    "run_lab.py": "734d19f823df2aa2cb3784e1e227ab15d6e6302afe5a08012879813728c6d29e",
+    "verify_saved.py": "783295368ffa2fba60011bd20e4fa714485f23e595feca0f0c6774e32c7e7636",
+    "fixture.json": "69c1a10f927ed068d09b71b19804308a66cefdf32ed4ee8e98fcdaafa530fe54"
+  },
+  "script_sha256": "dbeea220f3d947a9098f1a2b15225d3267da41cfda614d78ab50ef564192ea67",
+  "limits": [
+    "Post-disclosure deterministic integrity replay, not a fresh heldout experiment or independent LLM quality measure.",
+    "Temporary modified copies removed after verified contained cleanup; exact patches recorded here.",
+    "Core private numerical audit frozen separately; this does not replace a second independent implementation of all report logits."
+  ]
+}

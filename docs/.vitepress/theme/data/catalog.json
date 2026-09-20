@@ -7747,6 +7747,68 @@
     "link": "/zh-cn/course/10-finetuning/learning-from-a-teacher"
   },
   {
+    "id": "course-combining-adapted-models",
+    "title": "已经有几份适配权重，怎样合成一份模型",
+    "description": "从同一基座的几个适配结果出发，手算权重平均、任务增量、TIES和DARE，再用9参数实验检查选择集、保留任务与保存身份。",
+    "kind": "course",
+    "part": "第十编 · 微调与后训练",
+    "order": 1009,
+    "prerequisites": [
+      {
+        "id": "course-lora-low-rank-updates",
+        "title": "只改一小部分参数：LoRA 的低秩增量",
+        "link": "/zh-cn/course/10-finetuning/lora-low-rank-updates"
+      },
+      {
+        "id": "course-learning-from-a-teacher",
+        "title": "跟着教师学：示范、概率分布与学生自己的前缀",
+        "link": "/zh-cn/course/10-finetuning/learning-from-a-teacher"
+      }
+    ],
+    "related": [
+      "course-qlora-quantized-base",
+      "course-choosing-adaptation",
+      "course-checking-retained-abilities"
+    ],
+    "goals": [
+      "分清权重合并、输出集成与蒸馏各自组合的对象",
+      "从共同基座推导参数平均和任务增量的关系",
+      "手算TIES的保留项、符号与逐坐标分母",
+      "解释DARE期望公式的条件及增量稀疏的资源边界",
+      "用验证数据选择配方，并检查原有任务和保存身份"
+    ],
+    "code": "labs/57-model-merging/run_lab.py",
+    "sources": [
+      {
+        "title": "Model Soups",
+        "url": "https://arxiv.org/abs/2203.05482v3",
+        "version": "2022-07-01 v3；§2–3、Recipe 1及附录"
+      },
+      {
+        "title": "Editing Models with Task Arithmetic",
+        "url": "https://arxiv.org/abs/2212.04089v3",
+        "version": "2023-03-31 v3；任务增量、选择条件及附录A"
+      },
+      {
+        "title": "TIES-Merging",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/1644c9af28ab7916874f6fd6228a9bcf-Abstract-Conference.html",
+        "version": "NeurIPS 2023正式版；算法1、§4与实验限制"
+      },
+      {
+        "title": "DARE",
+        "url": "https://proceedings.mlr.press/v235/yu24p.html",
+        "version": "ICML 2024正式版；§3公式1和固定线性输入期望"
+      },
+      {
+        "title": "mergekit",
+        "url": "https://github.com/arcee-ai/mergekit/tree/9eeb539892c6753b032ea164e818b44a8c7a401b",
+        "version": "固定9eeb539，2026-09-12；区分当前实现和论文公式"
+      }
+    ],
+    "slug": "course/10-finetuning/combining-adapted-models",
+    "link": "/zh-cn/course/10-finetuning/combining-adapted-models"
+  },
+  {
     "id": "course-checking-retained-abilities",
     "title": "适配以后，原来的能力还在吗",
     "description": "从学习助手的旧题、新题和真实坏输出开始，分开检查内容、格式与拒答，解释混合训练、污染、选模、置信和评测成本。",

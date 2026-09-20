@@ -1,0 +1,844 @@
+{
+  "status": "proposed_design_inputs_only_not_approved_or_executed_lab",
+  "schema": "lab57-design-fixture-v1",
+  "model_definition": {
+    "id": "original-two-input-two-relu-one-margin-v1",
+    "coordinate_order": [
+      "W00",
+      "W01",
+      "W10",
+      "W11",
+      "h_bias0",
+      "h_bias1",
+      "v0",
+      "v1",
+      "out_bias"
+    ],
+    "shape": {
+      "W": [
+        2,
+        2
+      ],
+      "h_bias": [
+        2
+      ],
+      "v": [
+        2
+      ],
+      "out_bias": []
+    },
+    "formula": "h=relu(W*x+h_bias); z=v[0]*h[0]+v[1]*h[1]+out_bias; logits=[0,z]",
+    "prediction": "1 iff exact rational z>0, else 0",
+    "arithmetic": "fractions.Fraction for all model/merge arithmetic; float conversion only for stable logistic probability/CE",
+    "class_order": [
+      "0",
+      "1"
+    ],
+    "meaning": "Original mechanism model, not a tokenizer, language model, or trained human preference predictor."
+  },
+  "base": {
+    "schema": "lab57-model-fixture-v1",
+    "id": "base",
+    "model_definition_sha256": "19aa11127f2835305b6dda23ab5bab9335f24518e4135ec4e600a6a3be2c7e7a",
+    "coordinate_order": [
+      "W00",
+      "W01",
+      "W10",
+      "W11",
+      "h_bias0",
+      "h_bias1",
+      "v0",
+      "v1",
+      "out_bias"
+    ],
+    "values": [
+      "1",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "1",
+      "-1",
+      "0"
+    ],
+    "origin": "hand_constructed",
+    "training_performed": false
+  },
+  "base_identity_sha256": "92a247c243a89531ec50f51abdc0e94464ef1f502a9471fff399db6d38bd97df",
+  "source_models": [
+    {
+      "schema": "lab57-model-fixture-v1",
+      "id": "a",
+      "base_identity_sha256": "92a247c243a89531ec50f51abdc0e94464ef1f502a9471fff399db6d38bd97df",
+      "model_definition_sha256": "19aa11127f2835305b6dda23ab5bab9335f24518e4135ec4e600a6a3be2c7e7a",
+      "coordinate_order": [
+        "W00",
+        "W01",
+        "W10",
+        "W11",
+        "h_bias0",
+        "h_bias1",
+        "v0",
+        "v1",
+        "out_bias"
+      ],
+      "values": [
+        "1",
+        "1/4",
+        "0",
+        "1",
+        "1/8",
+        "0",
+        "5/4",
+        "-3/4",
+        "1/8"
+      ],
+      "origin": "hand_constructed_from_common_base_for_mechanism_example",
+      "training_performed": false
+    },
+    {
+      "schema": "lab57-model-fixture-v1",
+      "id": "b",
+      "base_identity_sha256": "92a247c243a89531ec50f51abdc0e94464ef1f502a9471fff399db6d38bd97df",
+      "model_definition_sha256": "19aa11127f2835305b6dda23ab5bab9335f24518e4135ec4e600a6a3be2c7e7a",
+      "coordinate_order": [
+        "W00",
+        "W01",
+        "W10",
+        "W11",
+        "h_bias0",
+        "h_bias1",
+        "v0",
+        "v1",
+        "out_bias"
+      ],
+      "values": [
+        "1",
+        "0",
+        "1/4",
+        "1",
+        "0",
+        "1/8",
+        "3/4",
+        "-5/4",
+        "-1/8"
+      ],
+      "origin": "hand_constructed_from_common_base_for_mechanism_example",
+      "training_performed": false
+    },
+    {
+      "schema": "lab57-model-fixture-v1",
+      "id": "c",
+      "base_identity_sha256": "92a247c243a89531ec50f51abdc0e94464ef1f502a9471fff399db6d38bd97df",
+      "model_definition_sha256": "19aa11127f2835305b6dda23ab5bab9335f24518e4135ec4e600a6a3be2c7e7a",
+      "coordinate_order": [
+        "W00",
+        "W01",
+        "W10",
+        "W11",
+        "h_bias0",
+        "h_bias1",
+        "v0",
+        "v1",
+        "out_bias"
+      ],
+      "values": [
+        "3/4",
+        "-1/2",
+        "-1/4",
+        "5/4",
+        "-1/4",
+        "1/4",
+        "-1/2",
+        "3/2",
+        "1/4"
+      ],
+      "origin": "hand_constructed_from_common_base_for_mechanism_example",
+      "training_performed": false
+    }
+  ],
+  "policies": {
+    "target_interaction_rule": "label=1 iff x0-x1+(1/2)*x0*x1>0, else 0",
+    "original_retention_rule": "label=1 iff max(x0,0)-max(x1,0)>0, else 0",
+    "disclosure": "Synthetic labels are publicly determined by this design, known to the author. Heldout means deferred program evaluation after selection; it is not a blind human study, unseen natural-language knowledge, or statistical independence from the published generating rule."
+  },
+  "datasets": {
+    "target_validation": {
+      "policy": "target_interaction_rule",
+      "rows": [
+        {
+          "id": "target_validation-00",
+          "x": [
+            "-3/2",
+            "-3/2"
+          ],
+          "group": "negative_x0",
+          "label": 1
+        },
+        {
+          "id": "target_validation-01",
+          "x": [
+            "-3/2",
+            "-1/2"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "target_validation-02",
+          "x": [
+            "-3/2",
+            "1/2"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "target_validation-03",
+          "x": [
+            "-3/2",
+            "3/2"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "target_validation-04",
+          "x": [
+            "-1/2",
+            "-3/2"
+          ],
+          "group": "negative_x0",
+          "label": 1
+        },
+        {
+          "id": "target_validation-05",
+          "x": [
+            "-1/2",
+            "-1/2"
+          ],
+          "group": "negative_x0",
+          "label": 1
+        },
+        {
+          "id": "target_validation-06",
+          "x": [
+            "-1/2",
+            "1/2"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "target_validation-07",
+          "x": [
+            "-1/2",
+            "3/2"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "target_validation-08",
+          "x": [
+            "1/2",
+            "-3/2"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "target_validation-09",
+          "x": [
+            "1/2",
+            "-1/2"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "target_validation-10",
+          "x": [
+            "1/2",
+            "1/2"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "target_validation-11",
+          "x": [
+            "1/2",
+            "3/2"
+          ],
+          "group": "positive_x0",
+          "label": 0
+        },
+        {
+          "id": "target_validation-12",
+          "x": [
+            "3/2",
+            "-3/2"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "target_validation-13",
+          "x": [
+            "3/2",
+            "-1/2"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "target_validation-14",
+          "x": [
+            "3/2",
+            "1/2"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "target_validation-15",
+          "x": [
+            "3/2",
+            "3/2"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        }
+      ]
+    },
+    "retention_validation": {
+      "policy": "original_retention_rule",
+      "rows": [
+        {
+          "id": "retention_validation-00",
+          "x": [
+            "-2",
+            "-2"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_validation-01",
+          "x": [
+            "-2",
+            "-1"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_validation-02",
+          "x": [
+            "-2",
+            "1"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_validation-03",
+          "x": [
+            "-2",
+            "2"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_validation-04",
+          "x": [
+            "-1",
+            "-2"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_validation-05",
+          "x": [
+            "-1",
+            "-1"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_validation-06",
+          "x": [
+            "-1",
+            "1"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_validation-07",
+          "x": [
+            "-1",
+            "2"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_validation-08",
+          "x": [
+            "1",
+            "-2"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "retention_validation-09",
+          "x": [
+            "1",
+            "-1"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "retention_validation-10",
+          "x": [
+            "1",
+            "1"
+          ],
+          "group": "positive_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_validation-11",
+          "x": [
+            "1",
+            "2"
+          ],
+          "group": "positive_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_validation-12",
+          "x": [
+            "2",
+            "-2"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "retention_validation-13",
+          "x": [
+            "2",
+            "-1"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "retention_validation-14",
+          "x": [
+            "2",
+            "1"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "retention_validation-15",
+          "x": [
+            "2",
+            "2"
+          ],
+          "group": "positive_x0",
+          "label": 0
+        }
+      ]
+    },
+    "target_holdout": {
+      "policy": "target_interaction_rule",
+      "rows": [
+        {
+          "id": "target_holdout-00",
+          "x": [
+            "-7/4",
+            "-7/4"
+          ],
+          "group": "negative_x0",
+          "label": 1
+        },
+        {
+          "id": "target_holdout-01",
+          "x": [
+            "-7/4",
+            "-3/4"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "target_holdout-02",
+          "x": [
+            "-7/4",
+            "3/4"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "target_holdout-03",
+          "x": [
+            "-7/4",
+            "7/4"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "target_holdout-04",
+          "x": [
+            "-3/4",
+            "-7/4"
+          ],
+          "group": "negative_x0",
+          "label": 1
+        },
+        {
+          "id": "target_holdout-05",
+          "x": [
+            "-3/4",
+            "-3/4"
+          ],
+          "group": "negative_x0",
+          "label": 1
+        },
+        {
+          "id": "target_holdout-06",
+          "x": [
+            "-3/4",
+            "3/4"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "target_holdout-07",
+          "x": [
+            "-3/4",
+            "7/4"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "target_holdout-08",
+          "x": [
+            "3/4",
+            "-7/4"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "target_holdout-09",
+          "x": [
+            "3/4",
+            "-3/4"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "target_holdout-10",
+          "x": [
+            "3/4",
+            "3/4"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "target_holdout-11",
+          "x": [
+            "3/4",
+            "7/4"
+          ],
+          "group": "positive_x0",
+          "label": 0
+        },
+        {
+          "id": "target_holdout-12",
+          "x": [
+            "7/4",
+            "-7/4"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "target_holdout-13",
+          "x": [
+            "7/4",
+            "-3/4"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "target_holdout-14",
+          "x": [
+            "7/4",
+            "3/4"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "target_holdout-15",
+          "x": [
+            "7/4",
+            "7/4"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        }
+      ]
+    },
+    "retention_holdout": {
+      "policy": "original_retention_rule",
+      "rows": [
+        {
+          "id": "retention_holdout-00",
+          "x": [
+            "-15/8",
+            "-15/8"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_holdout-01",
+          "x": [
+            "-15/8",
+            "-7/8"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_holdout-02",
+          "x": [
+            "-15/8",
+            "7/8"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_holdout-03",
+          "x": [
+            "-15/8",
+            "15/8"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_holdout-04",
+          "x": [
+            "-7/8",
+            "-15/8"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_holdout-05",
+          "x": [
+            "-7/8",
+            "-7/8"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_holdout-06",
+          "x": [
+            "-7/8",
+            "7/8"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_holdout-07",
+          "x": [
+            "-7/8",
+            "15/8"
+          ],
+          "group": "negative_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_holdout-08",
+          "x": [
+            "7/8",
+            "-15/8"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "retention_holdout-09",
+          "x": [
+            "7/8",
+            "-7/8"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "retention_holdout-10",
+          "x": [
+            "7/8",
+            "7/8"
+          ],
+          "group": "positive_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_holdout-11",
+          "x": [
+            "7/8",
+            "15/8"
+          ],
+          "group": "positive_x0",
+          "label": 0
+        },
+        {
+          "id": "retention_holdout-12",
+          "x": [
+            "15/8",
+            "-15/8"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "retention_holdout-13",
+          "x": [
+            "15/8",
+            "-7/8"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "retention_holdout-14",
+          "x": [
+            "15/8",
+            "7/8"
+          ],
+          "group": "positive_x0",
+          "label": 1
+        },
+        {
+          "id": "retention_holdout-15",
+          "x": [
+            "15/8",
+            "15/8"
+          ],
+          "group": "positive_x0",
+          "label": 0
+        }
+      ]
+    }
+  },
+  "protocol": {
+    "source_ids": [
+      "a",
+      "b",
+      "c"
+    ],
+    "task_arithmetic_lambdas": [
+      "1/3",
+      "1/2",
+      "1"
+    ],
+    "ties_keep_fractions": [
+      "1/3",
+      "2/3",
+      "1"
+    ],
+    "ties_lambdas": [
+      "1/2",
+      "1"
+    ],
+    "ties_trim": "Global nine-coordinate vector for each model; exact floor(D*keep); descending abs then ascending coordinate index",
+    "ties_elect": "sign of unweighted sum; exact zero elects zero; zero/elected-zero terms excluded from disjoint mean",
+    "dare_drop_probability": "1/2",
+    "dare_rescale": "divide by 1-p, following paper formula; not modern mergekit L1 restoration",
+    "dare_seeds": [
+      5701,
+      5702,
+      5703,
+      5704
+    ],
+    "dare_selected_seed": 5701,
+    "mask_key_format": "lab57-dare-v1|<seed decimal>|<source id>|<coordinate name>",
+    "mask_rule": "SHA256 UTF8(key); first eight bytes unsigned big-endian; keep iff value < 2**63. Source IDs included so sources do not intentionally share a mask. This deterministic pseudorandom construction is not itself a proof of IID Bernoulli sampling.",
+    "dare_ta_lambda": "1/3",
+    "dare_ties_lambda": "1",
+    "dare_ties_extra_trim": false,
+    "greedy_source_order": "target-validation macro accuracy descending, then source ID ascending; starting source is first; accept proposal iff macro accuracy strictly increases",
+    "selection": "Among predeclared 17 named single-model candidates: require retention-validation accuracy >= base accuracy - 1/8; maximize target-validation macro accuracy; tie by predeclared candidate order. CE is reported but never used to break selection ties.",
+    "selection_order": [
+      "base",
+      "a",
+      "b",
+      "c",
+      "uniform",
+      "greedy",
+      "ta-1of3",
+      "ta-1of2",
+      "ta-1",
+      "ties-keep1of3-lambda1of2",
+      "ties-keep1of3-lambda1",
+      "ties-keep2of3-lambda1of2",
+      "ties-keep2of3-lambda1",
+      "ties-keep1-lambda1of2",
+      "ties-keep1-lambda1",
+      "dare-ta-seed5701",
+      "dare-ties-seed5701"
+    ],
+    "heldout_comparison_names": [
+      "base",
+      "a",
+      "b",
+      "c",
+      "uniform",
+      "greedy",
+      "logit-ensemble",
+      "ta-1of3",
+      "ties-keep2of3-lambda1",
+      "dare-ta-seed5701",
+      "dare-ties-seed5701",
+      "validation-selected"
+    ],
+    "seed_variability_scope": "5702-5704 only describe validation variation and are not selection candidates or additional heldout probes"
+  },
+  "input_metadata_check": {
+    "source_count": 3,
+    "parameter_count": 9,
+    "rows_per_split": 16,
+    "total_unique_coordinate_pairs": 64,
+    "no_forward_or_merge_or_metric_run": true
+  }
+}
