@@ -2689,6 +2689,65 @@
     "link": "/zh-cn/models/gemini"
   },
   {
+    "id": "model-llama-history",
+    "title": "从 LLaMA 1 到 Llama 3.3：一个续写模型怎样变成助手",
+    "description": "顺着训练预算、回答监督、词表、长上下文、剪枝蒸馏与视觉接入，理解同一家族为何出现不同规模和用途。",
+    "kind": "model",
+    "part": "Llama架构与训练演进",
+    "order": 117,
+    "family": "Meta Llama",
+    "versions": [
+      "LLaMA 1、Llama 2与Code Llama",
+      "Llama 3.0、3.1、3.2、3.3"
+    ],
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-model-size-openness",
+        "title": "读懂模型规模与开放范围",
+        "link": "/zh-cn/course/01-understanding-models/model-size-and-openness"
+      },
+      {
+        "id": "course-next-token-objective",
+        "title": "输入、标签与损失掩码",
+        "link": "/zh-cn/course/05-text-language/next-token-objective"
+      }
+    ],
+    "related": [
+      "paper-llama-1",
+      "paper-llama-2",
+      "paper-code-llama",
+      "paper-llama-3",
+      "model-llama-4",
+      "lab-llama-supervision",
+      "course-scaling-laws"
+    ],
+    "sources": [
+      {
+        "title": "LLaMA",
+        "url": "https://arxiv.org/abs/2302.13971v1",
+        "version": "v1，2023-02-27"
+      },
+      {
+        "title": "Llama 2",
+        "url": "https://arxiv.org/abs/2307.09288v2",
+        "version": "v2，2023-07-19"
+      },
+      {
+        "title": "The Llama 3 Herd of Models",
+        "url": "https://arxiv.org/abs/2407.21783v3",
+        "version": "v3，报告结果针对3.1"
+      },
+      {
+        "title": "Llama 3.0—3.3固定模型卡与实现",
+        "url": "https://github.com/meta-llama/llama-models/tree/0e0b8c519242d5833d8c11bffc1232b77ad7f301/models",
+        "version": "0e0b8c519242d5833d8c11bffc1232b77ad7f301"
+      }
+    ],
+    "slug": "models/llama-history",
+    "link": "/zh-cn/models/llama-history"
+  },
+  {
     "id": "paper-gemma-3",
     "title": "带读 Gemma 3：长上下文、图像与教师目标怎样接在一起",
     "description": "沿局部全局注意力、RoPE插值、视觉空间池化和稀疏教师目标阅读报告，核对消融模型、PT/IT协议与缓存条件。",
@@ -2895,6 +2954,56 @@
     ],
     "slug": "papers/gemma-3n",
     "link": "/zh-cn/papers/gemma-3n"
+  },
+  {
+    "id": "model-llama-4",
+    "title": "Llama 4：只选一个专家，为什么仍要存下那么多权重",
+    "description": "从输入路由门、共享专家和参数账，走到分块注意力、NoPE、图像接入与长上下文证据。",
+    "kind": "model",
+    "family": "Meta Llama",
+    "versions": [
+      "Llama 4 Scout",
+      "Llama 4 Maverick"
+    ],
+    "part": "Llama架构与训练演进",
+    "order": 118,
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-decoder-block",
+        "title": "完整的微型解码器",
+        "link": "/zh-cn/course/06-transformer/decoder-block"
+      },
+      {
+        "id": "model-llama-history",
+        "title": "从LLaMA 1到Llama 3.3",
+        "link": "/zh-cn/models/llama-history"
+      }
+    ],
+    "related": [
+      "lab-llama-routing",
+      "paper-llama-3",
+      "course-hybrid-attention"
+    ],
+    "sources": [
+      {
+        "title": "Llama 4官方发布博客",
+        "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+        "version": "页面标注2025-04-05；2026-09-20核查正文及当时图版"
+      },
+      {
+        "title": "Llama 4固定模型卡",
+        "url": "https://github.com/meta-llama/llama-models/blob/0e0b8c519242d5833d8c11bffc1232b77ad7f301/models/llama4/MODEL_CARD.md",
+        "version": "Scout与Maverick规模、训练数据、上下文和评测条件"
+      },
+      {
+        "title": "Llama 4固定参考实现",
+        "url": "https://github.com/meta-llama/llama-models/tree/0e0b8c519242d5833d8c11bffc1232b77ad7f301/models/llama4",
+        "version": "moe.py、ffn.py、model.py、args.py与vision/embedding.py"
+      }
+    ],
+    "slug": "models/llama-4",
+    "link": "/zh-cn/models/llama-4"
   },
   {
     "id": "paper-gemma-4",
@@ -3173,6 +3282,48 @@
     "link": "/zh-cn/papers/gemini-2-5"
   },
   {
+    "id": "lab-llama-supervision",
+    "title": "Lab 45：同一段对话，哪些位置在教模型回答",
+    "description": "用原创小词表和共享网络验证目标移位、损失掩码、输入梯度、奖励margin与偏好更新。",
+    "kind": "lab",
+    "part": "后训练的目标与数据",
+    "order": 122,
+    "hardware": "CPU；PyTorch；无需模型权重或API",
+    "code": "labs/45-llama-supervision/run_lab.py",
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-next-token-objective",
+        "title": "预测下一个token",
+        "link": "/zh-cn/course/05-text-language/next-token-objective"
+      },
+      {
+        "id": "course-torch-autograd",
+        "title": "自动求导",
+        "link": "/zh-cn/course/04-neural-networks/autograd"
+      }
+    ],
+    "related": [
+      "paper-llama-2",
+      "paper-llama-3",
+      "model-llama-history"
+    ],
+    "sources": [
+      {
+        "title": "Llama 2报告",
+        "url": "https://arxiv.org/pdf/2307.09288v2",
+        "version": "p9—17、附录A.3，监督目标、奖励margin与GAtt"
+      },
+      {
+        "title": "The Llama 3 Herd of Models",
+        "url": "https://arxiv.org/pdf/2407.21783v3",
+        "version": "p15—20，SFT与DPO"
+      }
+    ],
+    "slug": "labs/llama-supervision",
+    "link": "/zh-cn/labs/llama-supervision"
+  },
+  {
     "id": "paper-gemini-3",
     "title": "Gemini 3系列带读：把模型卡、评测方法和系统报告拼起来",
     "description": "追踪3 Pro至3.8 Flash的公开信息，解释推理训练、平均与最优聚合、工具条件、分布变化，以及安全证据的正确边界。",
@@ -3231,6 +3382,92 @@
     ],
     "slug": "papers/gemini-3",
     "link": "/zh-cn/papers/gemini-3"
+  },
+  {
+    "id": "lab-llama-routing",
+    "title": "Lab 46：一个token怎样选择专家，又能看到哪些位置",
+    "description": "用小矩阵验证输入路由门、绝对位置分块mask、专家驻留与每token参数集合，以及条件缓存容量。",
+    "kind": "lab",
+    "part": "稀疏计算与长上下文",
+    "order": 123,
+    "hardware": "CPU；PyTorch；无需模型权重或API",
+    "code": "labs/46-llama-routing/run_lab.py",
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-decoder-block",
+        "title": "完整的微型解码器",
+        "link": "/zh-cn/course/06-transformer/decoder-block"
+      },
+      {
+        "id": "course-hybrid-attention",
+        "title": "混合注意力",
+        "link": "/zh-cn/course/09-modern-architectures/hybrid-attention"
+      }
+    ],
+    "related": [
+      "model-llama-4",
+      "course-shared-key-values",
+      "course-rotary-long-context"
+    ],
+    "sources": [
+      {
+        "title": "Llama 4固定MoE实现",
+        "url": "https://github.com/meta-llama/llama-models/blob/0e0b8c519242d5833d8c11bffc1232b77ad7f301/models/llama4/moe.py",
+        "version": "输入门、共享专家与参考计算路径"
+      },
+      {
+        "title": "Llama 4固定Attention实现",
+        "url": "https://github.com/meta-llama/llama-models/blob/0e0b8c519242d5833d8c11bffc1232b77ad7f301/models/llama4/model.py",
+        "version": "层条件、分块mask、Q倍率及KV分配"
+      }
+    ],
+    "slug": "labs/llama-routing",
+    "link": "/zh-cn/labs/llama-routing"
+  },
+  {
+    "id": "paper-llama-1",
+    "title": "带读 LLaMA：为什么让较小的模型多读数据",
+    "description": "从训练与推理的不同预算出发，逐项读数据配比、SwiGLU宽度、计算资源、评测协议与附录证据。",
+    "kind": "paper",
+    "part": "Llama模型报告",
+    "order": 124,
+    "originalTitle": "LLaMA — Open and Efficient Foundation Language Models",
+    "originalUrl": "https://arxiv.org/abs/2302.13971v1",
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "model-llama-history",
+        "title": "Llama家族的关键变化",
+        "link": "/zh-cn/models/llama-history"
+      },
+      {
+        "id": "course-data-mixtures",
+        "title": "多种数据怎样混合",
+        "link": "/zh-cn/course/08-data-pretraining/data-mixtures"
+      }
+    ],
+    "related": [
+      "paper-llama-2",
+      "paper-llama-3",
+      "course-scaling-laws",
+      "course-training-controlled-experiments",
+      "course-shared-key-values"
+    ],
+    "sources": [
+      {
+        "title": "LLaMA原报告",
+        "url": "https://arxiv.org/abs/2302.13971v1",
+        "version": "v1，2023-02-27，27页"
+      },
+      {
+        "title": "LLaMA第一代历史推理实现",
+        "url": "https://github.com/meta-llama/llama/tree/57b0eb62de0636e75af471e49e2f1862d908d9d8",
+        "version": "57b0eb62de0636e75af471e49e2f1862d908d9d8"
+      }
+    ],
+    "slug": "papers/llama-1",
+    "link": "/zh-cn/papers/llama-1"
   },
   {
     "id": "lab-olmo-training",
@@ -3315,6 +3552,139 @@
     ],
     "slug": "labs/olmo-rl",
     "link": "/zh-cn/labs/olmo-rl"
+  },
+  {
+    "id": "paper-llama-2",
+    "title": "Llama 2带读：怎样把会续写的模型训练成多轮助手",
+    "description": "从同一段对话出发，读懂SFT、偏好标注、奖励margin、拒绝采样、PPO和Ghost Attention，并核对它们各自的实验依据。",
+    "kind": "paper",
+    "originalTitle": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+    "originalUrl": "https://arxiv.org/pdf/2307.09288v2",
+    "part": "Llama模型报告",
+    "order": 125,
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-next-token-objective",
+        "title": "预测下一个token",
+        "link": "/zh-cn/course/05-text-language/next-token-objective"
+      },
+      {
+        "id": "course-torch-autograd",
+        "title": "自动求导",
+        "link": "/zh-cn/course/04-neural-networks/autograd"
+      }
+    ],
+    "related": [
+      "model-llama-history",
+      "lab-llama-supervision",
+      "paper-llama-3",
+      "paper-code-llama"
+    ],
+    "sources": [
+      {
+        "title": "Llama 2 — Open Foundation and Fine-Tuned Chat Models",
+        "url": "https://arxiv.org/pdf/2307.09288v2",
+        "version": "v2，2023-07-19；正文、附录A.3及相关图表"
+      },
+      {
+        "title": "Llama 2历史推理实现",
+        "url": "https://github.com/meta-llama/llama/blob/7565eb6fee2175b2d4fe2cfb45067a61b35d7f5e/llama/generation.py",
+        "version": "固定提交，Chat输入串与生成流程；不是后训练代码"
+      }
+    ],
+    "slug": "papers/llama-2",
+    "link": "/zh-cn/papers/llama-2"
+  },
+  {
+    "id": "paper-code-llama",
+    "title": "Code Llama带读：怎样教模型补上程序中间的一段",
+    "description": "从代码继续训练、PSM/SPM中间补全到长上下文微调和执行反馈，逐项读懂训练目标、分词边界与评测条件。",
+    "kind": "paper",
+    "originalTitle": "Code Llama: Open Foundation Models for Code",
+    "originalUrl": "https://arxiv.org/pdf/2308.12950v3",
+    "part": "Llama模型报告",
+    "order": 126,
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-next-token-objective",
+        "title": "预测下一个token",
+        "link": "/zh-cn/course/05-text-language/next-token-objective"
+      },
+      {
+        "id": "paper-llama-2",
+        "title": "Llama 2的后训练",
+        "link": "/zh-cn/papers/llama-2"
+      }
+    ],
+    "related": [
+      "model-llama-history",
+      "paper-llama-3",
+      "lab-llama-supervision",
+      "course-rotary-long-context"
+    ],
+    "sources": [
+      {
+        "title": "Code Llama — Open Foundation Models for Code",
+        "url": "https://arxiv.org/pdf/2308.12950v3",
+        "version": "v3，2024-01-31，含后续70B；§2—3与附录B/E/G"
+      },
+      {
+        "title": "固定Code Llama推理与补全格式",
+        "url": "https://github.com/meta-llama/codellama/blob/e81b597e44dbecc2a0dedb9949fdf84adfc22395/llama/generation.py",
+        "version": "infilling_prompt_tokens、text_infilling及70B对话格式"
+      },
+      {
+        "title": "固定Code Llama分词包装",
+        "url": "https://github.com/meta-llama/codellama/blob/e81b597e44dbecc2a0dedb9949fdf84adfc22395/llama/tokenizer.py",
+        "version": "特殊标记与encode_infilling，不包含真实分词器二进制"
+      }
+    ],
+    "slug": "papers/code-llama",
+    "link": "/zh-cn/papers/code-llama"
+  },
+  {
+    "id": "paper-llama-3",
+    "title": "Llama 3.1带读：数据、系统和后训练怎样一起决定结果",
+    "description": "精读Herd报告的数据选择、规模预测、四维并行、DPO改法、评测扰动及多模态接入，用小算例核对预算与证据。",
+    "kind": "paper",
+    "originalTitle": "The Llama 3 Herd of Models",
+    "originalUrl": "https://arxiv.org/pdf/2407.21783v3",
+    "part": "Llama模型报告",
+    "order": 127,
+    "sourceChecked": "2026-09-20T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "paper-llama-2",
+        "title": "Llama 2怎样训练成多轮助手",
+        "link": "/zh-cn/papers/llama-2"
+      },
+      {
+        "id": "course-decoder-block",
+        "title": "完整的微型解码器",
+        "link": "/zh-cn/course/06-transformer/decoder-block"
+      }
+    ],
+    "related": [
+      "model-llama-history",
+      "model-llama-4",
+      "lab-llama-supervision"
+    ],
+    "sources": [
+      {
+        "title": "The Llama 3 Herd of Models",
+        "url": "https://arxiv.org/pdf/2407.21783v3",
+        "version": "v3，2024-11-23；正文、表3/4/7、图2/3/13/27/28"
+      },
+      {
+        "title": "Llama 3.1固定模型卡",
+        "url": "https://github.com/meta-llama/llama-models/blob/0e0b8c519242d5833d8c11bffc1232b77ad7f301/models/llama3_1/MODEL_CARD.md",
+        "version": "发布型号与上下文条件；报告研究扩展不等于全部发布"
+      }
+    ],
+    "slug": "papers/llama-3",
+    "link": "/zh-cn/papers/llama-3"
   },
   {
     "id": "paper-olmo-1",
