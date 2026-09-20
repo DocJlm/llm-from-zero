@@ -1,0 +1,18 @@
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
+const require=createRequire(import.meta.url), katex=require('katex');
+const path=new URL('./reading/sft-drafts/small-sft-training.md',import.meta.url);
+const raw=readFileSync(path,'utf8');
+let content=raw.replace(/^---[\s\S]*?---/,'').replace(/```[^\n]*\n[\s\S]*?```/g,'');
+let display=0, inline=0;
+content=content.replace(/\$\$([\s\S]*?)\$\$/g,(_,math)=>{katex.renderToString(math.trim(),{displayMode:true,throwOnError:true,strict:'error'});display++;return '';});
+content=content.replace(/(?<!\\)\$([^\n$]*?)(?<!\\)\$/g,(_,math)=>{katex.renderToString(math.trim(),{displayMode:false,throwOnError:true,strict:'error'});inline++;return '';});
+if(/(?<!\\)\$/.test(content))throw new Error('Unmatched formula delimiter');
+const answers=[...raw.matchAll(/<summary>展开解答<\/summary>/g)].length;
+if(answers!==6 || [...raw.matchAll(/<\/details>/g)].length!==6)throw new Error('Six complete answers required');
+const report={status:'passed',display,inline,answers,chapter_sha256:createHash('sha256').update(raw).digest('hex'),scope:'KaTeX syntax and six solution structures, not browser/site/mobile acceptance'};
+const out=new URL('./reading/sft-training-lab-math.json',import.meta.url);
+if(existsSync(out))throw new Error('Preserve existing record');
+writeFileSync(out,JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify(report));

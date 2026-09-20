@@ -1,0 +1,329 @@
+{
+  "schema": "lab54-training-report-v1",
+  "branch": "assistant_only",
+  "identity": {
+    "branch": "assistant_only",
+    "base_checkpoint_sha256": "9cfc1e6f51795a71918c2497872f1869aacd9c8bf11d04907860c315b2b7429b",
+    "initial_model_tensor_sha256": "f4dbf7d02e778f7a3560fe408677099e1b42c6fe690775ffd2caf57ed02405d7",
+    "lab30_source_sha256": "4dc8bde705c8cc052e82add39a83e74c1a1ebe2b538d9d32e695fe0b89316be4",
+    "decoder_sha256": "446c6f866c3ca20fd4d690a1d5c24c73248e7bb90e9beac49ddb19dc589510b1",
+    "trainer_sha256": "c09722d85324e3456224ad33224a3e528b5c7e6856a66df204be5817905bea99",
+    "protocol_sha256": "085db5062d332d258b38a9f13104571f3a82d2449b75e7061c70cde166d8163e",
+    "data_sha256": "a0a26dace49b3e0eab9af2261f71fe9851326eb699169004607e63b1c201a79f",
+    "config_sha256": "420e2750a6d6f3cffa8c6a79463cbf2876cb482e342bf8f9e55c722aa51aa503",
+    "vocabulary_file_sha256": "04e1cccae80751b6f2a6aa009dce0f123275a5d2a077b2c9a28ba8744b4058cf",
+    "vocabulary_canonical_sha256": "810d170cd94eb08b5f14be70152376b1072a1b55724480a44339bd40ff07290d"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "device": "cpu",
+    "dtype": "float64",
+    "threads": 1,
+    "deterministic_algorithms": true
+  },
+  "config": {
+    "schema": "lab54-config-v1",
+    "status": "approved_fixed_training_config",
+    "base": {
+      "path": "labs/30-first-lm-training/outputs/formal-20260920/best-for-generation.pt",
+      "sha256": "9cfc1e6f51795a71918c2497872f1869aacd9c8bf11d04907860c315b2b7429b",
+      "checkpoint_schema": "lab30-inference-v1",
+      "selected_step": 60,
+      "optimizer_policy": "fresh_AdamW_not_Lab30_resume"
+    },
+    "model": {
+      "vocab_size": 325,
+      "context": 32,
+      "width": 32,
+      "heads": 4,
+      "hidden": 128,
+      "layers": 2,
+      "eps": 1e-05,
+      "tie_weights": false,
+      "parameters": 47296,
+      "device": "cpu",
+      "dtype": "float64",
+      "threads": 1,
+      "deterministic_algorithms": true,
+      "dropout": 0,
+      "kv_cache": false
+    },
+    "vocabulary": {
+      "base_rows": 283,
+      "base_prefix_must_match_exactly": true,
+      "protocol_tokens_in_order": [
+        "<user>",
+        "<assistant>",
+        "<eot>"
+      ],
+      "new_character_source": "training_messages_only_sorted_Unicode_codepoints",
+      "new_character_count": 39,
+      "new_embedding_and_head_rows_seed": 54017,
+      "new_rows_distribution": "CPU float32 normal(mean=0,std=0.1), then cast to float64",
+      "new_rows_draw_order": [
+        "token_embedding.weight[283:]",
+        "head.weight[283:]"
+      ],
+      "old_parameter_policy": "copy all unchanged tensors and old embedding/head rows exactly; absolute position table unchanged"
+    },
+    "data": {
+      "candidate_path": "labs/54-small-sft/data/dialogues.json",
+      "sha256": "a0a26dace49b3e0eab9af2261f71fe9851326eb699169004607e63b1c201a79f",
+      "split_unit": "knowledge_group",
+      "conversations": {
+        "train": 24,
+        "validation": 8,
+        "test": 8
+      },
+      "knowledge_groups": {
+        "train": 12,
+        "validation": 4,
+        "test": 4
+      },
+      "message_counts_allowed": [
+        2,
+        4
+      ],
+      "roles": "strictly alternating user/assistant, starts user and ends assistant",
+      "content": "nonempty authored text, no embedded protocol token strings or control characters",
+      "padding": "right_only",
+      "packing": "one_conversation_per_row_no_cross_conversation_packing",
+      "overlength": "reject whole conversation if full_token_length exceeds 33; no automatic truncation or position expansion",
+      "oov": "preserve raw character/position and map to existing UNK; never append evaluation characters"
+    },
+    "objectives": {
+      "branches": [
+        "full_sequence",
+        "assistant_only"
+      ],
+      "full_sequence": "all real target positions after BOS, including user text/role headers/EOT; no PAD",
+      "assistant_only": "all assistant content tokens and each assistant EOT in both rounds; no user tokens or role headers",
+      "shift": "external once: inputs=full_ids[:-1], targets=full_labels[1:]; decoder/loss does not shift",
+      "loss_reduction": "sum NLL over scored targets divided by scored target count per optimizer batch",
+      "empty_target": "reject before optimizer/sampler advances",
+      "full_softmax": "all 325 classes remain in denominator, including ignored-position token types"
+    },
+    "training": {
+      "steps_per_branch": 240,
+      "batch_size": 4,
+      "steps_per_epoch": 6,
+      "epochs": 40,
+      "shuffle_seed": 54101,
+      "global_seed": 20260954,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.01,
+      "foreach": false,
+      "parameter_groups": "all trainable parameters in one group, including norms and biases",
+      "clip_global_grad_norm": 1.0,
+      "scheduler": null,
+      "gradient_accumulation_steps": 1,
+      "finite_loss_and_gradient_required": true,
+      "same_initial_model_and_batch_schedule_between_branches": true,
+      "unpadding_input_token_presentations_per_branch": 21040,
+      "full_sequence_scored_target_presentations": 21040,
+      "assistant_only_scored_target_presentations": 6600,
+      "result_adaptive_seed_data_or_budget_changes": false
+    },
+    "evaluation": {
+      "scheduled_steps": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240
+      ],
+      "common_primary_metric": "assistant_only token-weighted NLL including assistant EOT and UNK",
+      "scheduled_splits": [
+        "train",
+        "validation"
+      ],
+      "selection": "per branch earliest strictly lowest common validation assistant NLL among scheduled steps, includes step0",
+      "final_test_gate": "both branches finish240 and selected weight hashes are frozen before evaluating new heldout",
+      "final_new_heldout_models": [
+        "shared_expanded_step0",
+        "selected_full_sequence",
+        "selected_assistant_only"
+      ],
+      "baselines": [
+        "uniform325",
+        "add_one_unigram_from165_training_assistant_targets"
+      ],
+      "old_domain_probe": "all 24 original Lab30 notes under frozen original vocabulary/UNK/segment/EOS targets; never called new test",
+      "old_domain_probe_models": [
+        "original_Lab30_step60",
+        "shared_expanded_step0",
+        "selected_full_sequence",
+        "selected_assistant_only"
+      ],
+      "old_domain_probe_selection_role": "none",
+      "metrics_separated": [
+        "original_string_exact_match_with_EOT",
+        "UNK_normalized_token_exact_match_with_EOT",
+        "assistant_target_NLL",
+        "answer_character_coverage",
+        "fully_encodable_answer_share",
+        "EOT_stop_rate",
+        "invalid_protocol_token_rate"
+      ]
+    },
+    "generation": {
+      "decoding": "raw_full_vocabulary_greedy_argmax_lowest_id_tie",
+      "token_filtering": "none; retain any generated PAD/BOS/EOS/role markers in raw IDs and flag invalid format",
+      "stop_id": 285,
+      "stop_token": "<eot>",
+      "max_new_tokens": 12,
+      "per_prompt_cap": "min(12,33-len(prompt_ids)); reject initial prompt length outside1..32",
+      "over_context": "never crop or reset positions; stop with context_limit if no room",
+      "scoring_prompts": "each assistant turn, gold previous messages only; separately label teacher-forced prior-turn context",
+      "extra_display": "both single/two-turn fixed records; no selecting favorable outputs, no sampled search",
+      "heldout_generation": "only final-test gate, each eligible gold-prefix answer once for each of three fixed models"
+    },
+    "resume": {
+      "schema": "lab54-sft-training-v1",
+      "split_step": 83,
+      "remaining_steps": 157,
+      "save_boundary": "after optimizer update and gradient clearing; no live accumulated gradients",
+      "actual_disk_roundtrip": true,
+      "compare_next_updates": [
+        84,
+        85
+      ],
+      "compare_final_update": 240,
+      "baseline_and_test_evaluation_on_partial_runs": "no new heldout evaluation",
+      "tolerance": "torch.equal for same CPU environment/order state tensors; timings/path strings outside logical equality"
+    },
+    "design_freeze_sha256": "627429e95c63271e851a799c1a41c439f9ba529f2d3fd79dcd75ddfacc08b47b"
+  },
+  "step": 2,
+  "parameters": 47296,
+  "new_heldout_evaluated": false,
+  "data": {
+    "train": {
+      "conversations": 24,
+      "input_tokens": 526,
+      "full_sequence_targets": 526,
+      "assistant_only_targets": 165,
+      "padding_positions": 0
+    },
+    "validation": {
+      "conversations": 8,
+      "input_tokens": 182,
+      "full_sequence_targets": 182,
+      "assistant_only_targets": 62,
+      "padding_positions": 0
+    },
+    "test": {
+      "conversations": 8,
+      "input_tokens": 160,
+      "full_sequence_targets": 160,
+      "assistant_only_targets": 45,
+      "padding_positions": 0
+    }
+  },
+  "history": [
+    {
+      "step": 1,
+      "epoch": 0,
+      "sample_indices": [
+        12,
+        0,
+        2,
+        4
+      ],
+      "sample_ids": [
+        "code_comment-single",
+        "integer_type-single",
+        "string_text-single",
+        "boolean_values-single"
+      ],
+      "batch_shape": [
+        4,
+        18
+      ],
+      "input_tokens": 65,
+      "full_sequence_targets": 65,
+      "assistant_only_targets": 20,
+      "padding_positions": 7,
+      "scored_targets": 20,
+      "objective_mean_nll_before_update": 5.248025509390634,
+      "gradient_norm_before_clip": 7.377941496826857,
+      "learning_rate": 0.001
+    },
+    {
+      "step": 2,
+      "epoch": 0,
+      "sample_indices": [
+        10,
+        8,
+        11,
+        5
+      ],
+      "sample_ids": [
+        "set_duplicates-single",
+        "tuple_immutable-single",
+        "set_duplicates-two_turn",
+        "boolean_values-two_turn"
+      ],
+      "batch_shape": [
+        4,
+        32
+      ],
+      "input_tokens": 89,
+      "full_sequence_targets": 89,
+      "assistant_only_targets": 27,
+      "padding_positions": 39,
+      "scored_targets": 27,
+      "objective_mean_nll_before_update": 5.22983482356459,
+      "gradient_norm_before_clip": 6.805798000387565,
+      "learning_rate": 0.001
+    }
+  ],
+  "evaluations_common_assistant": [
+    {
+      "step": 0,
+      "train": {
+        "nll_sum": 887.6989498641233,
+        "targets": 165,
+        "mean_nll": 5.379993635540141,
+        "perplexity": 217.02089419978245,
+        "unknown_targets": 0,
+        "content_nll_sum": 673.6357455989382,
+        "content_targets": 129,
+        "eot_nll_sum": 214.06320426518508,
+        "eot_targets": 36
+      },
+      "validation": {
+        "nll_sum": 348.5506004102258,
+        "targets": 62,
+        "mean_nll": 5.621783877584287,
+        "perplexity": 276.38197535266823,
+        "unknown_targets": 6,
+        "content_nll_sum": 276.9470390877314,
+        "content_targets": 50,
+        "eot_nll_sum": 71.60356132249441,
+        "eot_targets": 12
+      }
+    }
+  ],
+  "selected_step": 0,
+  "selected_validation_mean_nll": 5.621783877584287,
+  "selected_model_tensor_sha256": "f4dbf7d02e778f7a3560fe408677099e1b42c6fe690775ffd2caf57ed02405d7",
+  "trained_input_presentations": 154,
+  "trained_scored_target_presentations": 47,
+  "elapsed_seconds_training_and_scheduled_evaluation": 0.019739899988053367
+}
