@@ -1,0 +1,129 @@
+{
+  "schema": "lab66-observation-v1",
+  "config": {
+    "schema": "lab66-config-v1",
+    "seed": 20261201,
+    "device": "cpu",
+    "default_dtype": "float32",
+    "compute_dtype": "float64",
+    "threads": 1,
+    "updates_per_arm": 2,
+    "arms": [
+      "control",
+      "observed"
+    ],
+    "sequences": [
+      [
+        0,
+        1,
+        3,
+        4,
+        6
+      ],
+      [
+        0,
+        2,
+        3,
+        4,
+        6
+      ]
+    ],
+    "model": {
+      "vocab_size": 7,
+      "context": 8,
+      "width": 8,
+      "heads": 2,
+      "hidden": 32,
+      "layers": 2,
+      "eps": 1e-05,
+      "tie_weights": false
+    },
+    "optimizer": {
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "foreach": false,
+      "fused": false,
+      "amsgrad": false,
+      "capturable": false
+    },
+    "expected": {
+      "parameters": 1936,
+      "parameter_objects": 29,
+      "weight_bytes": 15488,
+      "gradient_bytes": 15488,
+      "moment_bytes": 30976,
+      "step_bytes": 116,
+      "buffer_bytes": 128,
+      "input_bytes": 64,
+      "target_bytes": 64,
+      "targets_per_update": 8
+    },
+    "not_measured": [
+      "GPU memory",
+      "CPU process memory",
+      "allocator peak",
+      "training throughput",
+      "held-out model quality"
+    ]
+  },
+  "sources": [
+    {
+      "path": "labs/66-training-execution/observe.py",
+      "bytes": 17058,
+      "sha256": "6c9b0c33622c2bb553bbcd698e10fef2878d4be279c5924544567723f85cfec8"
+    },
+    {
+      "path": "labs/66-training-execution/config.json",
+      "bytes": 916,
+      "sha256": "05982c764ce18372de8c3d3ea786b689ccfb563e1aaf3c125deed93b13d13098"
+    },
+    {
+      "path": "labs/28-transformer-block/decoder.py",
+      "bytes": 12945,
+      "sha256": "446c6f866c3ca20fd4d690a1d5c24c73248e7bb90e9beac49ddb19dc589510b1"
+    }
+  ],
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "device": "cpu",
+    "default_dtype": "float32",
+    "compute_dtype": "float64",
+    "threads": 1
+  },
+  "execution": {
+    "control": {
+      "forward_attempted": 0,
+      "forward_completed": 0,
+      "backward_attempted": 0,
+      "backward_completed": 0,
+      "optimizer_step_attempted": 0,
+      "optimizer_step_completed": 0,
+      "target_presentations": 0
+    },
+    "observed": {
+      "forward_attempted": 0,
+      "forward_completed": 0,
+      "backward_attempted": 0,
+      "backward_completed": 0,
+      "optimizer_step_attempted": 0,
+      "optimizer_step_completed": 0,
+      "target_presentations": 0
+    }
+  },
+  "complete": false,
+  "address_scope": "Addresses only identify simultaneous storage in this process, never cross-time lifetime or cross-run identity.",
+  "packed_scope": "Weak references expose only this observer's packed wrappers; a dead wrapper does not prove its shared storage was freed.",
+  "not_measured": [
+    "GPU memory",
+    "CPU process memory",
+    "allocator peak",
+    "training throughput",
+    "held-out model quality"
+  ]
+}
