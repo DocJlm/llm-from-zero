@@ -1,0 +1,170 @@
+[
+  {
+    "name": "01-data-and-groups",
+    "passed": true,
+    "details": {
+      "examples": {
+        "train": 54,
+        "validation": 18,
+        "test": 18
+      },
+      "knowledge_groups": 30,
+      "assistant_targets_per_pass": {
+        "train": 108,
+        "validation": 36,
+        "test": 36
+      }
+    }
+  },
+  {
+    "name": "02-shift-eos-and-real-pad",
+    "passed": true,
+    "details": {
+      "mixed_batch_input_shape": [
+        2,
+        10
+      ],
+      "two_targets_each": true,
+      "manual_statuses": [
+        "terminated_format_invalid",
+        "terminated_format_invalid",
+        "truncated"
+      ],
+      "real_pad_mask": [
+        [
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ]
+    }
+  },
+  {
+    "name": "03-collected-old-vs-current",
+    "passed": true,
+    "details": {
+      "max_abs_error": 1.7763568394002505e-15,
+      "batches": 12
+    }
+  },
+  {
+    "name": "04-independent-scalar-aggregation",
+    "passed": true,
+    "details": {
+      "policy": 1.5034270125132327e-17,
+      "weighted_kl": 0.0,
+      "denominator": 48
+    }
+  },
+  {
+    "name": "05-fixed-targets-and-reference",
+    "passed": true,
+    "details": {
+      "reference_hash": "72edc009635b7b2eb70c875264eaa57fa5f5b604e456220e1c3636cc62730ee7",
+      "first_parameter_gradient_norms": {
+        "token_embedding.weight": 0.011888778371036317,
+        "position_embedding.weight": 0.006845757680830953,
+        "blocks.0.norm1.weight": 0.001152222351799565,
+        "blocks.0.norm1.bias": 0.0005687375901074047,
+        "blocks.0.attention.qkv.weight": 0.010100285129660437,
+        "blocks.0.attention.qkv.bias": 0.0008489142618374643,
+        "blocks.0.attention.out.weight": 0.00524944475148666,
+        "blocks.0.attention.out.bias": 0.0009297979938836565,
+        "blocks.0.norm2.weight": 0.00042339143282844275,
+        "blocks.0.norm2.bias": 0.00024445351145442395,
+        "blocks.0.ffn.up.weight": 0.004460059858879959,
+        "blocks.0.ffn.up.bias": 0.0003912678609463746,
+        "blocks.0.ffn.down.weight": 0.004160011894811531,
+        "blocks.0.ffn.down.bias": 0.00016932725636645125,
+        "blocks.1.norm1.weight": 0.00022039489841123853,
+        "blocks.1.norm1.bias": 2.6697114900152034e-05,
+        "blocks.1.attention.qkv.weight": 0.002401985800715145,
+        "blocks.1.attention.qkv.bias": 5.1815223025967714e-05,
+        "blocks.1.attention.out.weight": 0.003020416485428213,
+        "blocks.1.attention.out.bias": 4.274844946643065e-05,
+        "blocks.1.norm2.weight": 0.000147146415496428,
+        "blocks.1.norm2.bias": 7.373628791730163e-05,
+        "blocks.1.ffn.up.weight": 0.001160032181609659,
+        "blocks.1.ffn.up.bias": 0.00012229470357255756,
+        "blocks.1.ffn.down.weight": 0.0013275423792173868,
+        "blocks.1.ffn.down.bias": 4.953380525237675e-05,
+        "final_norm.weight": 0.0007001541308013767,
+        "final_norm.bias": 1.160867651389065e-06,
+        "head.weight": 0.006570984430171281
+      }
+    }
+  },
+  {
+    "name": "06-recorded-signal-and-actual-updates",
+    "passed": true,
+    "details": {
+      "mixed_reward_groups_of_48": 29,
+      "changed_updates_of_24": 24,
+      "nonzero_advantage_responses": 116,
+      "reward_signal_observed": true,
+      "accuracy_improvement_required": false
+    }
+  },
+  {
+    "name": "07-direct-logit-mask-gradient",
+    "passed": true,
+    "details": {
+      "max_abs_outside_response": 0.0,
+      "extra_backward": 0
+    }
+  },
+  {
+    "name": "12-six-bad-states-and-existing-output",
+    "passed": true,
+    "details": {
+      "cases": [
+        {
+          "name": "configuration",
+          "rejected": true,
+          "reason": "Configuration/source/data identity"
+        },
+        {
+          "name": "data_identity",
+          "rejected": true,
+          "reason": "Configuration/source/data identity"
+        },
+        {
+          "name": "reference_identity",
+          "rejected": true,
+          "reason": "Group/reference binding"
+        },
+        {
+          "name": "missing_pending_old",
+          "rejected": true,
+          "reason": "Pending matches historical batch"
+        },
+        {
+          "name": "outer_inner_position",
+          "rejected": true,
+          "reason": "Outer/inner/update count"
+        },
+        {
+          "name": "rng_structure",
+          "rejected": true,
+          "reason": "Sample RNG after pending"
+        },
+        {
+          "name": "existing_output",
+          "rejected": true,
+          "reason": "FileExistsError before training"
+        }
+      ],
+      "additional_backward": 0
+    }
+  }
+]
