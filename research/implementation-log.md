@@ -697,3 +697,9 @@ DDP限定研究已封版，root全文接收notes/design.md/json/handoff，并逐
 1208验收、Lab70首次结果与DDP最终研究已push e368245，核远端main一致。DDP独立设计审查已完成，无数学/预算阻塞；root接收四项最小实现细节另写execution-design，仍无Torch/worker/通信/F/B执行。1209候选目前只完成前六节，后续异步/性能口径/实验设计与六题仍在写，本批按未完成草稿备份，不计新验收页。1210候选另在写作，完整交接后继续推送。
 
 认可后续接线路径：1209“多个进程怎样交换结果”，id course-distributed-collectives，拟路径/zh-cn/course/12-training-systems/distributed-collectives；1210“两份数据，怎样合成同一次更新”，id course-data-parallel-training，拟路径/zh-cn/course/12-training-systems/data-parallel-training。它们尚未进入docs或catalog，当前已验收内容数仍181。
+
+## 通信/DDP完整稿与运行前实现增量（2026-09-20）
+
+前批未完草稿已push94cc2c6。1209现完整733行/108公式/6详解，1210完整731行/93公式/6详解（另1深入details）；作者静态检查与交接均完成。root本批先接收交接和做私有备份，不冒称已全文/独立审校或网站通过。181内容+7导航不变，本批无站点构建。
+
+Lab71原设计静态复核已封版，明确复核者参与原研究；root新写四文件标准库消息模拟，独立代码审查中修了检查/负例失败时丢局部列表，以及设计哈希笔误。首次运行尚未发生，61消息/7快照/16检查仍是计划。先备份最终实现与作者记录，再运行取得真实结果。Lab72 DDP静态实现另行进行，未启动Torch/worker/通信。持续私有push，goal未完成。
