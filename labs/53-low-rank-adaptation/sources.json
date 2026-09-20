@@ -1,0 +1,17 @@
+{
+  "status": "Original teaching code; no upstream implementation copied or executed",
+  "research_date": "2026-09-20",
+  "design_freeze": "research/reading/adaptation-design-freeze.json",
+  "design_freeze_sha256": "de668e2bd0b1f5541e007f294d2bcbd8b10a09bb77134481d6c77c7c02f04c75",
+  "papers": [
+    {"title": "LoRA: Low-Rank Adaptation of Large Language Models", "url": "https://arxiv.org/abs/2106.09685v2", "pdf_sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a", "read_scope": "Previously read all 26 text pages, all 8 figures and 18 tables; reused, not counted again", "used": "Low-rank parameterization, initialization/scaling, parameter targets, experimental conditions and limitations"},
+    {"title": "QLoRA: Efficient Finetuning of Quantized LLMs", "url": "https://arxiv.org/abs/2305.14314v1", "pdf_sha256": "33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1", "read_scope": "Previously read all 26 text pages, all 6 figures and 13 tables; reused, not counted again", "used": "Frozen quantized base, NF4 Appendix E representatives, double quantization, paged optimizer scope, ablation limits"}
+  ],
+  "code": [
+    {"repository": "microsoft/LoRA", "commit": "c4593f060e6a368d7bb5af5273b8e42810cdef90", "used": "Previously full-read loralib/layers.py, utils.py and selected GPT2 example; Linear initialization, frozen weight vs bias, dropout/merge behavior"},
+    {"repository": "artidoro/qlora", "commit": "7f4e95a68dc076bea9b3a413d2b512eca6d004e5", "used": "Previously full-read qlora.py/requirements and two launch scripts; actual target selection and compute dtype, not an installation recommendation"},
+    {"repository": "huggingface/peft", "tag": "v0.4.0", "commit": "0769587a3cd80ad2ae508cc06efbf54ddca821b3", "used": "Previously selected tuners/lora.py 46-117,183-318,639-834,1092-1146 and utils/other.py 62-108; ordinary and 4-bit paths differ"},
+    {"repository": "bitsandbytes-foundation/bitsandbytes", "tag": "0.40.0", "commit": "817bdf632529329bb5ba73260e8bdbe22bb9e9d2", "functional_sha256": "3cd45d8bc9cfb049bf5d69dfc24151ae6343a43bc39f042f8c5117ff615dff57", "used": "Previously selected functional.py 169-188,236-353,570-924,1454-1514; nn/modules.py 141-233; autograd/_functions.py 494-579; kernel selections in reading ledger. Dynamic map math is reimplemented with float64/Fraction, not CUDA-bitwise reproduction."}
+  ],
+  "scope_boundary": ["No weights, external API or downloaded dataset", "No paged optimizer implementation or GPU performance measurement", "Float64 arithmetic except integer packed codes; not BF16 training", "Own JSON format is not PEFT/bitsandbytes checkpoint format", "Memory scenario is conditional arithmetic, not measured peak memory"]
+}

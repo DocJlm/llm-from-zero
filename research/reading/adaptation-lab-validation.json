@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "date": "2026-09-20",
+  "python_blocks": [
+    {
+      "page": "lora-low-rank-updates",
+      "block": 1,
+      "stdout": "第一条 logits: [0.5, -0.125, 0.09375]\n初始 loss: 1.102476239\n两层 A 梯度为零: True True\n两层 B 梯度非零: True True\n底座参数梯度: None None\n一步后 loss: 1.098485805"
+    },
+    {
+      "page": "qlora-quantized-base",
+      "block": 1,
+      "stdout": "codes: [0, 4, 7, 15]\n两字节: ['04', '7f']\nrestored: [-1.0, -0.28444138169288635, 0.0, 1.0]\nMSE: 0.0002965521932287718"
+    },
+    {
+      "page": "qlora-quantized-base",
+      "block": 2,
+      "stdout": "码本长度: 256 codes: [25, 41, 176, 255]\n还原尺度: [1.0240234375, 1.9802734375, 4.0016796875, 8.0]"
+    }
+  ],
+  "details_containers": 12,
+  "answer_correctness": "container count is structural only; mathematical answers separately author-reviewed",
+  "outside_cwd": {
+    "default_stdout_equals_formal": true,
+    "default_writes_nothing": true,
+    "new_saved_equals_formal": true,
+    "refuses_existing_directory": true,
+    "prior_report_unchanged": true
+  },
+  "independent_verifier": {
+    "status": "passed",
+    "report_sha256": "34d5d0e39d1b059c9cd1b920de3aa6a1a7458d799596263e5c32742ef66cf00f",
+    "source_sha_count": 6,
+    "independent_gradient_coordinates": 335,
+    "maximum_central_difference_error": 1.7398510410160384e-10,
+    "verified": [
+      "scalar forward/manual gradients/standard-library differences",
+      "SGD parameter updates",
+      "artifact reconstruction",
+      "NF4/DQ independent encoding and decoding",
+      "error cross term",
+      "integer memory budget"
+    ],
+    "not_a_claim": [
+      "language-model quality",
+      "GPU/paged optimizer measurements",
+      "library checkpoint compatibility"
+    ]
+  },
+  "behavior_checks": {
+    "status": "passed",
+    "groups": [
+      "first-row hand arithmetic and valid denominator",
+      "335 coordinates: torch vs scalar analytic vs standard-library differences",
+      "zero-B and both-zero initialization; first-layer B receives frozen-W2 path",
+      "one SGD step, allowed updates vs actual changes, frozen base no grad allocation",
+      "3+2 targets: weighted accumulation and wrong mean-of-means",
+      "padding row input gradient zero and no influence on other independent rows",
+      "alpha/r: initial dB linear and first SGD merged increment quadratic",
+      "eval merge, fixed train dropout negative case, serialized generator state",
+      "three artifact modes reconstruct; wrong base and double merge reject",
+      "explicit targets, fused Q/V versus untouched K, GQA shapes",
+      "NF4 high/low nibbles, odd tail, zero blocks and equal scales",
+      "256-value signed dynamic map Fraction oracle; not E4M3",
+      "DQ mean/256 grouping/tail; independent decode and MSE cross term",
+      "constant decoded base propagates dX; one-scale DQ has no additional error",
+      "requantizing a merged base is not the floating adapter path",
+      "conditional per-matrix payload budget, not a peak-memory measurement",
+      "labels types/classes, all ignored, nonfinite, masks and shape reject",
+      "quantization shape/code/bytes/absmax metadata boundaries",
+      "new-directory save, full JSON round trip and refusal to overwrite"
+    ],
+    "gradient_coordinates": 335,
+    "max_difference_error": 1.7398510410160384e-10
+  }
+}
