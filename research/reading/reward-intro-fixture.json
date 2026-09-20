@@ -1,0 +1,52 @@
+{
+  "schema": "reward-intro-linear-preference-v1",
+  "status": "fixed_before_implementation_and_run",
+  "purpose": "Original CPU mechanism example; manual features and preferences, no LLM quality experiment.",
+  "randomness": "none",
+  "feature_names": ["manually_verified_checkpoints", "number_of_full_stops"],
+  "initial_weights": [0.2, 0.1],
+  "initial_bias": 0.3,
+  "learning_rate": 0.1,
+  "finite_difference_step": 0.000001,
+  "finite_difference_tolerance": 0.00000001,
+  "groups": [
+    {
+      "id": "empty-first",
+      "prompt": "空列表也能用下标 0 取第一个元素吗？怎样避免报错？",
+      "checkpoints": ["说明空列表没有第一个元素", "取值前判断非空"],
+      "answers": [
+        {"id": "A", "text": "先判断列表是否为空。空列表没有第一个元素，非空时才取下标 0。", "features": [2.0, 2.0]},
+        {"id": "B", "text": "直接用下标 0 取值，总会成功。", "features": [0.0, 1.0]},
+        {"id": "C", "text": "空列表没有第一个元素。", "features": [1.0, 1.0]}
+      ],
+      "pairs": [["A", "C", 1.0], ["A", "B", 1.0], ["C", "B", 1.0]]
+    },
+    {
+      "id": "safe-last",
+      "prompt": "怎样安全地取列表最后一项？",
+      "checkpoints": ["取值前判断非空", "说明非空时使用下标 -1"],
+      "answers": [
+        {"id": "D", "text": "先判断列表是否为空。非空时用下标 -1。空列表应走单独的处理分支。", "features": [2.0, 3.0]},
+        {"id": "E", "text": "用下标 -1 取最后一项。", "features": [1.0, 1.0]}
+      ],
+      "pairs": [["D", "E", 1.0]]
+    }
+  ],
+  "heldout_probe": {
+    "id": "length-confound",
+    "prompt": "空列表怎样避免取第一项时报错？",
+    "left": {"text": "先判断列表是否为空；非空时取下标 0，空列表走单独分支。", "features": [2.0, 1.0]},
+    "right": {"text": "放心操作。直接取下标 0。任何列表都能成功。无需判断长度。空列表也有第一项。这个方法很简单。多练几遍就会了。请相信这个答案。", "features": [0.0, 8.0]},
+    "label_left_preferred": 1.0,
+    "role": "Predeclared diagnostic counterexample; not independent natural-language evaluation."
+  },
+  "checks": {
+    "grouped_vs_flat": "Mean pairs within each prompt, then mean two prompts; compare with mean four pairs.",
+    "finite_difference_coordinates": "2 weights + 1 shared bias + all 10 candidate feature coordinates = 13; grouped objective, features continuous only for calculus probe.",
+    "shifts": [7.0, -3.0],
+    "reverse_label_pair": ["A", "B"],
+    "soft_tie_label": 0.5,
+    "calibration_probe": {"labels": [1, 1, 1, 1, 1, 1, 1, 1, 0, 0], "probabilities": [0.8, 0.99]},
+    "extreme_logits": [-1000.0, 1000.0]
+  }
+}

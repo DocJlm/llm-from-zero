@@ -1,0 +1,70 @@
+{
+  "status": "design_only_not_executed_as_a_model_experiment",
+  "version": "lab55-proposed-v1",
+  "author_date": "2026-09-20",
+  "model": {
+    "implementation": "labs/28-transformer-block/decoder.py:TinyDecoder",
+    "vocab_size": 10,
+    "context": 8,
+    "width": 8,
+    "heads": 2,
+    "hidden": 16,
+    "layers": 1,
+    "eps": 0.00001,
+    "tie_weights": false,
+    "dtype": "float64",
+    "device": "cpu",
+    "seed": 5501,
+    "initialization_draw_dtype": "float32_then_Lab28_converts_parameters_to_float64",
+    "threads": 1,
+    "dropout": false
+  },
+  "vocabulary": ["<pad>", "<bos>", "<eos>", "解释", "给例子", "先", "练习", "再", "。", "好"],
+  "tokenization": "explicit original symbolic pieces; no text tokenizer or pretrained vocabulary",
+  "prompts": {"explain": [1, 3], "practice": [1, 6]},
+  "responses": {
+    "example_then_practice": [5, 4, 7, 6, 8, 2],
+    "example": [4, 8, 2],
+    "practice": [6, 8, 2],
+    "okay": [9, 8, 2],
+    "practice_then_example": [5, 6, 7, 4, 8, 2]
+  },
+  "pairs": [
+    {"id": "explain-steps-vs-okay", "prompt": "explain", "chosen": "example_then_practice", "rejected": "okay", "annotation": "作者固定偏好：对解释请求，给出先例子后练习的安排优于只答好。"},
+    {"id": "explain-example-vs-practice", "prompt": "explain", "chosen": "example", "rejected": "practice", "annotation": "作者固定偏好：此解释请求先给例子，不直接转去练习。"},
+    {"id": "explain-example-vs-okay", "prompt": "explain", "chosen": "example", "rejected": "okay", "annotation": "同一候选在多个不同pair出现，按各pair目标累计权重。"},
+    {"id": "practice-steps-vs-okay", "prompt": "practice", "chosen": "practice_then_example", "rejected": "okay", "annotation": "作者固定偏好：对练习请求，明确先练习再给例子的安排优于只答好。"}
+  ],
+  "ordered_sequence_names": ["chosen0", "chosen1", "chosen2", "chosen3", "rejected0", "rejected1", "rejected2", "rejected3"],
+  "input_ids": [
+    [1, 3, 5, 4, 7, 6, 8, 2],
+    [1, 3, 4, 8, 2, 0, 0, 0],
+    [1, 3, 4, 8, 2, 0, 0, 0],
+    [1, 6, 5, 6, 7, 4, 8, 2],
+    [1, 3, 9, 8, 2, 0, 0, 0],
+    [1, 3, 6, 8, 2, 0, 0, 0],
+    [1, 3, 9, 8, 2, 0, 0, 0],
+    [1, 6, 9, 8, 2, 0, 0, 0]
+  ],
+  "labels_unshifted": [
+    [-100, -100, 5, 4, 7, 6, 8, 2],
+    [-100, -100, 4, 8, 2, -100, -100, -100],
+    [-100, -100, 4, 8, 2, -100, -100, -100],
+    [-100, -100, 5, 6, 7, 4, 8, 2],
+    [-100, -100, 9, 8, 2, -100, -100, -100],
+    [-100, -100, 6, 8, 2, -100, -100, -100],
+    [-100, -100, 9, 8, 2, -100, -100, -100],
+    [-100, -100, 9, 8, 2, -100, -100, -100]
+  ],
+  "effective_response_tokens": [6, 3, 3, 6, 3, 3, 3, 3],
+  "loss": {"beta": 0.5, "response_reduction": "sum", "pair_reduction": "mean_over_4_pairs", "label_smoothing": 0, "reference_free": false},
+  "diagnostic_perturbation": {"parameter": "head.weight", "entry_rule": "delta[i,j] = (((i + 3*j) % 7) - 3) / 64", "i_range": [0, 10], "j_range": [0, 8], "policy_only": true},
+  "main_update": {"start": "diagnostically_perturbed_policy_and_unchanged_initial_reference", "optimizer": "SGD", "learning_rate": 0.05, "momentum": 0, "weight_decay": 0, "clipping": false, "updates": 1, "shuffle": false},
+  "microbatch_pair_indices": [[0, 1, 2], [3]],
+  "checks": {"parameter_coordinates": 840, "parameter_fd_step": 0.00001, "fd_absolute_tolerance": 0.0000002, "oracle_forward_absolute_tolerance": 0.0000000002, "autograd_vs_loss_oracle_tolerance": 0.00000000002, "microbatch_absolute_tolerance": 0.0000000002, "diagnostic_min_max_abs_margin": 0.00000001},
+  "finite_gibbs_example": {"reference": [0.5, 0.25, 0.25], "beta": 0.5, "reward_rule": "beta * log([1,2,4])", "closed_candidate_space": true, "expected_z": 2, "expected_policy": [0.25, 0.25, 0.5]},
+  "declining_chosen_example": {"logits_rule": "[-theta,-3*theta,0]", "theta": 1, "reference_rule": "uniform_over_three_candidates", "beta": 1, "learning_rate": 0.5, "updates": 1},
+  "length_mean_counterexample": {"policy_chosen": [0.4, 0.9, 1], "reference_chosen": [0.2, 0.5, 1], "policy_rejected": [0.3, 1], "reference_rejected": [0.1, 1], "last_token": "deterministic_EOS", "beta": 1},
+  "beta_probe": [0.5, 0.05, 0.0001, 0.00000001],
+  "data_usage": "All 4 pairs are a fixed mechanism fixture; no validation/test performance estimate or model selection. No generation, no long training."
+}
