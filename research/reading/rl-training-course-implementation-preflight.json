@@ -1,0 +1,92 @@
+{
+  "kind": "preflight_before_first_model_no_forward_no_backward_no_sampling",
+  "checks": [
+    {
+      "name": "01-data-and-groups",
+      "passed": true,
+      "details": {
+        "examples": {
+          "train": 54,
+          "validation": 18,
+          "test": 18
+        },
+        "knowledge_groups": 30,
+        "assistant_targets_per_pass": {
+          "train": 108,
+          "validation": 36,
+          "test": 36
+        }
+      }
+    },
+    {
+      "name": "02-shift-eos-and-real-pad",
+      "passed": true,
+      "details": {
+        "mixed_batch_input_shape": [
+          2,
+          10
+        ],
+        "two_targets_each": true,
+        "manual_statuses": [
+          "terminated_format_invalid",
+          "terminated_format_invalid",
+          "truncated"
+        ],
+        "real_pad_mask": [
+          [
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ]
+      }
+    }
+  ],
+  "ast": [
+    "check_saved.py",
+    "task.py",
+    "train.py"
+  ],
+  "sources": [
+    {
+      "path": "labs/65-small-reward-training/task.py",
+      "bytes": 6685,
+      "sha256": "ca6b577eac9f4615a78a3c0551ff095e6b65d52e0408de932233f5b14066e330"
+    },
+    {
+      "path": "labs/65-small-reward-training/train.py",
+      "bytes": 32928,
+      "sha256": "042c98ddd9d28341ab22506fe88ed449b5a5f9b7db4cf2ec547a033d18614a6f"
+    },
+    {
+      "path": "labs/65-small-reward-training/check_saved.py",
+      "bytes": 13988,
+      "sha256": "aa51768e483644dc432df162358f2ee17c86a61d680eb79e9c6155c3396fc015"
+    },
+    {
+      "path": "labs/65-small-reward-training/config.json",
+      "bytes": 4793,
+      "sha256": "6ba6726e6789b1ad5e9800fd3b79b73388f627d3ead3aa14afc6e2b99e59601c"
+    },
+    {
+      "path": "labs/65-small-reward-training/data.json",
+      "bytes": 27093,
+      "sha256": "91c6f8a915729e465a382e9837094088fc8b66fefd412fa5d03068350baa5e8d"
+    }
+  ],
+  "torch": "2.8.0+cpu",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "model_instances": 0,
+  "backward": 0,
+  "sampling": 0
+}

@@ -1,0 +1,63 @@
+{
+  "status": "source_fixed_before_first_model_run",
+  "approved_design": "research/reading/rl-training-course-root-approval.md",
+  "sources": [
+    {
+      "path": "labs/65-small-reward-training/task.py",
+      "bytes": 6685,
+      "sha256": "ca6b577eac9f4615a78a3c0551ff095e6b65d52e0408de932233f5b14066e330"
+    },
+    {
+      "path": "labs/65-small-reward-training/train.py",
+      "bytes": 32928,
+      "sha256": "042c98ddd9d28341ab22506fe88ed449b5a5f9b7db4cf2ec547a033d18614a6f"
+    },
+    {
+      "path": "labs/65-small-reward-training/check_saved.py",
+      "bytes": 13988,
+      "sha256": "aa51768e483644dc432df162358f2ee17c86a61d680eb79e9c6155c3396fc015"
+    },
+    {
+      "path": "labs/65-small-reward-training/config.json",
+      "bytes": 4793,
+      "sha256": "6ba6726e6789b1ad5e9800fd3b79b73388f627d3ead3aa14afc6e2b99e59601c"
+    },
+    {
+      "path": "labs/65-small-reward-training/data.json",
+      "bytes": 27093,
+      "sha256": "91c6f8a915729e465a382e9837094088fc8b66fefd412fa5d03068350baa5e8d"
+    },
+    {
+      "path": "labs/65-small-reward-training/requirements.txt",
+      "bytes": 62,
+      "sha256": "84192e5c3a3d127cc328439d7c76187dc7fe4ae228bd0ddefe2e08344f67b3b8"
+    },
+    {
+      "path": "labs/28-transformer-block/decoder.py",
+      "bytes": 12945,
+      "sha256": "446c6f866c3ca20fd4d690a1d5c24c73248e7bb90e9beac49ddb19dc589510b1"
+    }
+  ],
+  "preflight": {
+    "path": "research/reading/rl-training-course-implementation-preflight.json",
+    "bytes": 2318,
+    "sha256": "fa8429a72fabae359786f3c9b1ffd96674e448a6f32b557f40220461ae3e73d3"
+  },
+  "budget": {
+    "sft_updates_main": 90,
+    "rl_updates_main": 24,
+    "rl_updates_resume": 15,
+    "backward_total": 129,
+    "sampled_responses_main": 192,
+    "sampled_responses_resume": 112,
+    "FD": 0,
+    "hyperparameter_trials": 1
+  },
+  "commands": [
+    ".venv/Scripts/python.exe -B -X utf8 labs/65-small-reward-training/train.py --output labs/65-small-reward-training/results/reference-v1/main",
+    ".venv/Scripts/python.exe -B -X utf8 labs/65-small-reward-training/check_saved.py --run-dir labs/65-small-reward-training/results/reference-v1/main --resume-dir labs/65-small-reward-training/results/reference-v1/resumed --output labs/65-small-reward-training/results/reference-v1/checks"
+  ],
+  "failure": "Keep original source snapshots, completed events and actual counters. No hyperparameter/seed/data changes. Mechanical replay costs are additional and must be reported.",
+  "generation_source_role": "task.py/train.py/config.json/data.json and fixed Lab28 source; checkpoints bind these plus design/approval",
+  "verification_tool_role": "check_saved.py identity stored separately in final report; no silent migration of historical sources."
+}
