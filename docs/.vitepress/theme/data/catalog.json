@@ -9065,5 +9065,91 @@
     ],
     "slug": "course/12-training-systems/flash-attention",
     "link": "/zh-cn/course/12-training-systems/flash-attention"
+  },
+  {
+    "id": "course-distributed-collectives",
+    "title": "多个进程怎样交换结果",
+    "description": "从四份手定数组看清六种集合通信的结果归属，推导环形通信的字节账，并理解进程组、有效目标分母、变长派发和异步等待的条件。",
+    "kind": "course",
+    "part": "第十二编 · 训练系统与资源核算",
+    "order": 1209,
+    "prerequisites": [
+      {
+        "id": "course-training-step-execution",
+        "title": "一次参数更新，程序到底做了什么",
+        "link": "/zh-cn/course/12-training-systems/training-step-execution"
+      },
+      {
+        "id": "course-compute-and-bandwidth",
+        "title": "算得少，为什么不一定更快",
+        "link": "/zh-cn/course/12-training-systems/compute-and-bandwidth"
+      },
+      {
+        "id": "course-training-profiling",
+        "title": "一次更新慢在哪里，怎样把时间量清楚",
+        "link": "/zh-cn/course/12-training-systems/training-profiling"
+      }
+    ],
+    "related": [
+      "course-training-memory-lifecycle",
+      "course-moving-training-to-gpu"
+    ],
+    "goals": [
+      "根据输入与接收者区分六种集合通信",
+      "分清全局rank、组内rank、本地设备和根的编号",
+      "判断求和、按rank平均与按有效目标平均是否对应同一目标",
+      "按发送者和接收者核对变长all-to-all的每一条边",
+      "推导环形算法的单rank发送量及带宽换算口径",
+      "区分调用返回、通信完成和另一条流能够安全使用结果"
+    ],
+    "sources": [
+      {
+        "title": "PyTorch distributed communication API",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/distributed/distributed_c10d.py",
+        "version": "v2.8.0；rank与group映射、六原语、root和splits、new_group的固定选段"
+      },
+      {
+        "title": "PyTorch distributed synchronization semantics",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/docs/source/distributed.md#L452",
+        "version": "v2.8.0；同步与异步操作说明，结合固定后端实现解释"
+      },
+      {
+        "title": "PyTorch Gloo implementation",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/csrc/distributed/c10d/ProcessGroupGloo.cpp#L1377",
+        "version": "v2.8.0；all-gather形状、SUM reduce-scatter与all-to-all的采用范围"
+      },
+      {
+        "title": "PyTorch NCCL Work and stream dependencies",
+        "url": "https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp#L744",
+        "version": "v2.8.0；Work等待、当前流依赖、输入输出生存期的固定选段"
+      },
+      {
+        "title": "NCCL Collective Operations",
+        "url": "https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2273/user-guide/docs/usage/collectives.html",
+        "version": "NCCL 2.27.3档案；五种基本原语正文与图，all-to-all另接P2P组合"
+      },
+      {
+        "title": "NCCL Point-to-point communication",
+        "url": "https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2273/user-guide/docs/usage/p2p.html",
+        "version": "NCCL 2.27.3；配对send/recv及all-to-all组合"
+      },
+      {
+        "title": "NCCL ring and tree device implementation",
+        "url": "https://github.com/NVIDIA/nccl/blob/72d2432094d6ae36abd6e511c3a16a2d052dbf94/src/device/all_reduce.h#L12",
+        "version": "v2.27.3-1；runRing与runTreeUpDown的固定实现"
+      },
+      {
+        "title": "Massively Scale Your Deep Learning Training with NCCL 2.4",
+        "url": "https://developer.nvidia.com/blog/massively-scale-deep-learning-training-nccl-2-4/",
+        "version": "Sylvain Jeaugey，2019-02-04；双树工程解释及各图的独立测量条件"
+      },
+      {
+        "title": "NCCL-tests Performance",
+        "url": "https://github.com/NVIDIA/nccl-tests/blob/b4d5beebca8a76cf01335f724d154b9b9d394d96/doc/PERFORMANCE.md",
+        "version": "固定提交b4d5beeb；algbw与busbw定义，未执行工具"
+      }
+    ],
+    "slug": "course/12-training-systems/distributed-collectives",
+    "link": "/zh-cn/course/12-training-systems/distributed-collectives"
   }
 ]
