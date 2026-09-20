@@ -40,4 +40,4 @@
 
 DAPO研究已接收并推送 `c59064a`，具体范围见 `reading/dapo-root-review.md`。正式会议论文23页完整阅读来自协作者，root另回看3页图文和限定源码；11项原创机制算术通过，不代表大模型复现。KL/TRPO研究与1103作者稿/原实验已推送 `ba87014`，限定根审见 `reading/trust-region-root-review.md`。
 
-Lab59用完整有限分布讲均值/方差/GAE边界，0 SGD/0 critic拟合。1103已首轮接入，网站164内容+7导航，具体范围见 `reading/gae-integrated-root-review.md` 及 `gae-integrated-site-review.md`。1104/Lab60设计已批准有限实现，1105/Lab61设计进行中，R1 v1/v2原文版本研究尚待交接。测试时计算、验证器及必要现代配方按后续章节缺口继续调查。这个清单不是封闭名单，也不把新版本入口当作已经验证的新方法。来源研究、课程写作与可执行实验继续分批私有push。
+Lab59用完整有限分布讲均值/方差/GAE边界，0 SGD/0 critic拟合。1103已首轮接入，网站164内容+7导航，具体范围见 `reading/gae-integrated-root-review.md` 及 `gae-integrated-site-review.md`。1104/Lab60、1105/Lab61的固定设计均已批准有限实现；设计备份不等于实验已跑完。R1 v2完整86页及v1方法/评测对照已接收，root的限定原文抽核见 `reading/r1-root-intake.md`。测试时计算四篇原文已取得，Self-Consistency已开始逐页阅读，真实状态见 `reading/testtime-primary-progress.md`；其余获取不能记成通读。这个清单不是封闭名单，也不把新版本入口当作已经验证的新方法。来源研究、课程写作与可执行实验继续分批私有push。
