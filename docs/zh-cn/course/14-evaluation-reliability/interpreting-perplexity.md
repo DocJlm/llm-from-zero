@@ -13,6 +13,7 @@ prerequisites:
     title: 损失变成 PPL 之前：先数对 token、字节和上下文
     link: /zh-cn/course/05-text-language/perplexity
 related:
+  - course-scoring-text-and-code
   - course-next-token-objective
   - course-reading-lm-training-results
   - course-small-sft-training
