@@ -39,7 +39,7 @@
 
 这份对象的数值与字符串是作者给定例子，不是模型输出。`null`表示本合同的未知值槽位，不代表batch=0，不与字段不存在混为一谈。`calculation`是给人的可核查说明，不代表模型内部完整思维过程。
 
-schema要完整列出，采用JSON Schema 2020-12而非自造同名语言。计划规则如下，等待规范选节阅读后写成精确完整对象：
+schema要完整列出，采用JSON Schema 2020-12而非自造同名语言。计划规则如下，已接读规范选节，正式正文仍需给出精确完整对象并核实现：
 
 - 根为object，七项字段全部required；拒绝额外属性。
 - schema_version固定为study-step-v1；材料ID/版本为非空字符串。它们是否指向这次实际材料，由外层核对，不用简单字符串格式代替来源存在性。
@@ -49,7 +49,7 @@ schema要完整列出，采用JSON Schema 2020-12而非自造同名语言。计�
 
 注意根对象实际有**七项**：schema_version、material_id、material_version、gradient、updated_w、calculation、batch。正式schema与文字必须逐项对应，不能边写边漏required。
 
-JSON Schema整数按数学值定义的细节必须核规范，不沿用Python`type(v) is int`就声称完全等价。布尔也不能因`True == 1`混进number。可接受1.0与否按采用规则讲清；若实验采用更窄合同，应另标明，不称完整规范实现。
+已核Validation§6.1.1：integer匹配小数部分为零的number，不能沿用Python`type(v) is int`就声称完全等价。布尔也不能因`True == 1`混进number。1.0按数学值属于integer，但实际采用库仍需核行为；若实验采用更窄合同，应另标明。`minLength:1`允许纯空白，未知关键字可能只作注释；因此schema自身形式通过也不代替逐项行为检查。
 
 ## 3. 八节正文与关键推导
 
@@ -115,8 +115,8 @@ JSON Schema整数按数学值定义的细节必须核规范，不沿用Python`ty
 | 来源 | 当前状态与用途 |
 |---|---|
 | RFC8259 https://www.rfc-editor.org/rfc/rfc8259.txt | root已实际读全部915行；primary/ledger/manifest独立保存。支撑JSON语法、互操作与解析范围，不定义schema或模型能力 |
-| JSON Schema 2020-12 Core https://json-schema.org/draft/2020-12/json-schema-core | 入口已核，正文待读；仅需本章采用的对象属性、布尔组合、条件与规范定义，不扩为所有词汇实现审计 |
-| JSON Schema 2020-12 Validation https://json-schema.org/draft/2020-12/json-schema-validation | 入口已核，正文待读；需type、enum/const、number/integer、required、字符串最小长度及相关定义 |
+| JSON Schema 2020-12 Core https://json-schema.org/draft/2020-12/json-schema-core | root已读IETF固定2022-06-10归档中本章采用的定义/断言/对象属性/布尔组合/条件等完整小节；不是整份全文。官网HTML头为06-16，不称字节相同，详见schema primary/ledger |
+| JSON Schema 2020-12 Validation https://json-schema.org/draft/2020-12/json-schema-validation | root已读相应IETF归档的type、enum/const、number/integer、required、字符串长度及必要定义/注释完整小节；不是全规范或验证器代码审计 |
 | XGrammar MLSys2025正式论文 https://proceedings.mlsys.org/paper_files/paper/2025/file/5c20ca4b0b20b0bd2f1d839dc605e70f-Paper-Conference.pdf | 题名/官方PDF入口已核，全文/附录/图表待读；作为受约束生成原理与系统取舍案例，不提前引用速度倍数 |
 
 搜索同时看见2026的XGrammar2入口，只登记有后续工作线索；未读就不讲结果，不以旧论文声称截至今日最佳系统。当前章节采用基础方法，不需要同时审完所有兼容API。具体服务示例若新增字段，须在实际采用版本上查源码/文档，不能把1501纯文本客户端当成已支持schema请求。
