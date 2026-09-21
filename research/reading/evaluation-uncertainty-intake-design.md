@@ -300,4 +300,20 @@ root已将这两份原始材料交给独立代理并行阅读。本设计不冒�
 
 **设计已完整交付：八节、六题完整答案提纲、复用产物与两份来源缺口均已写明。** 尚未完成的是新原文的独立阅读接收、正式正文写作及其数学/编辑/网站验收；这些不由本有界设计任务冒称完成。本作者没有模型下载、裁判请求、原程序导入、训练、统计运行、站点构建、Git操作或新Lab文件。
 
+### 采用数据文件身份
+
+下面是本轮只读核到的磁盘字节；不包含任何新统计运行。
+
+| 路径 | 字节数 | SHA256 |
+| --- | ---: | --- |
+| research/reading/retention-review-fixture.json | 2364 | 52492d0577137352d9ec9ca4ecfd515abb77aa4a670904d60a7c124b57455a11 |
+| research/retention-review-statistical-check-v2.json | 9179 | d3332db03969e97896c6f66c001da24850ffeda63da6330965ac67796d2408c6 |
+| labs/82-task-evaluation/blueprint.csv | 1521 | a310458c6454aec935f305a15a6e8992cd35e6ad3c87d9c4295874bdeeb84bf2 |
+| labs/82-task-evaluation/outputs.jsonl | 1113 | 92b5ebe70415722af647435109458f597b1c9cb0d2321a5779f47143c02eb6b5 |
+| labs/82-task-evaluation/judgments.jsonl | 3140 | 31c532fa55fbbf2506376430890f0070ec66ef6dd9f17751169cb44b76d224bf |
+| labs/83-text-code-scoring/fixtures.json | 3867 | 22ed33d632af24efb6c5563acdc9e89fe80374fcff492947857d301f002e69bd |
+
+最终仅检查文本控制字符、八节/六题标题与文件身份；纸面推导未由程序复算，不能称数学验证已执行。设计稿自身身份在交接中提供，避免自引用。
+
+
 
