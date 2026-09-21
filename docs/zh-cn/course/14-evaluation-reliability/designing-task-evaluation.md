@@ -13,6 +13,7 @@ prerequisites:
     title: 怎样判断模型学会了：从两道旧题到一组新题
     link: /zh-cn/course/01-understanding-models/evidence-and-evaluation
 related:
+  - course-interpreting-perplexity
   - course-checking-retained-abilities
   - course-inference-model-service
 goals:
