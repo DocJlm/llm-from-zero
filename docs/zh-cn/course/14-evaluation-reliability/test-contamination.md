@@ -16,6 +16,7 @@ prerequisites:
     title: 数据划分与泛化：验证集为什么不能只是换几行
     link: /zh-cn/course/03-math-ml/data-splits-and-generalization
 related:
+  - course-comparing-uncertain-scores
   - course-data-provenance
   - course-data-cleaning-dedup
   - course-learning-from-a-teacher
