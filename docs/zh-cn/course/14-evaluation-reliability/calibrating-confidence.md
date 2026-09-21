@@ -20,6 +20,7 @@ prerequisites:
     link: /zh-cn/course/14-evaluation-reliability/checking-answer-evidence
 related:
   - course-checking-model-judges
+  - course-testing-robustness
 goals:
   - 为置信度指定固定答案、通过事件、任务分布和标签准则
   - 区分报告概率p、观察标签y与条件通过概率q
