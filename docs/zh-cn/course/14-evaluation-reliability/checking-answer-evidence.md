@@ -16,6 +16,7 @@ prerequisites:
     title: 答案怎样从文本变成分数
     link: /zh-cn/course/14-evaluation-reliability/scoring-text-and-code
 related:
+  - course-calibrating-confidence
   - course-comparing-uncertain-scores
 goals:
   - 将一段回答拆成保留原文和必要条件的可核查主张

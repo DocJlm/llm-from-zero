@@ -1,0 +1,328 @@
+{
+  "schema": "evaluation-robustness-long-context-reading-v1",
+  "status": "complete_single_pdf_full_text_and_visual_read",
+  "source_id": "liu-et-al-2024-tacl-lost-in-the-middle",
+  "pdf_sha256": "f37f6fabe0fe0d8c73b67579cd115dbf14e282cfb7b7af655ae8109638402c9b",
+  "read_date": "2026-09-21",
+  "reader_role": "独立一手阅读；不代表作者实验复现",
+  "method": {
+    "text": "pypdf逐页提取后每页全文读取",
+    "visual": "Poppler -scale-to 1700 -png，17张整页图逐张view_image实际查看",
+    "acquisition_does_not_equal_reading": true
+  },
+  "counts": {
+    "pdf_pages": 17,
+    "pages_full_text_read": 17,
+    "pages_visually_read": 17,
+    "numbered_figures": 16,
+    "numbered_tables": 1,
+    "model_calls": 0,
+    "algorithm_or_lab_runs": 0
+  },
+  "units": [
+    {
+      "pdf_page": 1,
+      "printed_page": 157,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-01.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-01.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "题名、作者、摘要、§1开头、作者脚注与期刊页脚",
+      "figures": [],
+      "observations": [
+        "区分能接受长输入与能利用长输入；研究覆盖多文档QA和键值检索，不是所有长上下文任务。",
+        "纸刊首页明确Published 2/2024、Submission 8/2023、Revision 10/2023、CC-BY 4.0。"
+      ],
+      "visual_observation": "整页双栏与首页页脚已看；正文从问题与所测模型展开，没有图表。",
+      "boundary": "Transformer资源历史背景未当作所有架构/内核的现代复杂度结论。"
+    },
+    {
+      "pdf_page": 2,
+      "printed_page": 158,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-02.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-02.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "§1续；图1与图注",
+      "figures": [
+        "Figure 1"
+      ],
+      "observations": [
+        "20篇约4K输入的GPT-3.5-0613位置曲线首位较高、中段下凹、末端回升；中段部分低于56.1%闭卷线。",
+        "引言已承认键值任务中有模型表现完美，不能只引U形总述。"
+      ],
+      "visual_observation": "图1实看横轴答案文档位置、纵轴Accuracy及closed-book虚线，未从像素抄精确逐点值。",
+      "boundary": "单条历史模型曲线不代表全部模型，绝对分数不是本书实测。"
+    },
+    {
+      "pdf_page": 3,
+      "printed_page": 159,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-03.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-03.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "§1结尾、§2和§2.1开头、脚注1–3",
+      "figures": [],
+      "observations": [
+        "2655个NQ-Open段落型长答案问题；gold来自标注段落，干扰项由Contriever检索并排除标注答案。",
+        "实际RAG可有0或多篇含答案，与受控恰1篇的QA设置不同。",
+        "脚注2保留歧义和合理替代答案问题，脚注3指向随机干扰对照。"
+      ],
+      "visual_observation": "双栏全文、脚注完整查看；本页无编号图表。",
+      "boundary": "最多100 token片段描述不能自行变成所有模型精确输入token长度或gold段截断合同。"
+    },
+    {
+      "pdf_page": 4,
+      "printed_page": 160,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-04.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-04.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "§2.1续、§2.2开头、脚注4；图2–4",
+      "figures": [
+        "Figure 2",
+        "Figure 3",
+        "Figure 4"
+      ],
+      "observations": [
+        "图2提示使用给定搜索结果，文档后给问题；粗体gold只供论文展示。",
+        "图3移动含答案文档，图4加无答案文档，期望答案保持；长度变化伴随材料数量变化。",
+        "accuracy按任一标注答案是否出现于输出计，不是整答严格EM。"
+      ],
+      "visual_observation": "实际看完三份提示/期望回答图：移动文档与增加文档的示意不同；例子期望为Wilhelm Conrad Röntgen。",
+      "boundary": "不把contains-answer改写成推理或引用完全正确；随机排序是附C另一个条件。"
+    },
+    {
+      "pdf_page": 5,
+      "printed_page": 161,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-05.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-05.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "§2.2完整模型条件与§2.3开头、脚注5–6；图5、表1",
+      "figures": [
+        "Figure 5",
+        "Table 1"
+      ],
+      "observations": [
+        "greedy decoding；OpenAI使用0613，MPT/LongChat/Claude不同窗口与位置方案。",
+        "图5分别10/20/30篇，约2K/4K/6K；表1分闭卷与只给gold的oracle。",
+        "脚注6说明GPT-4只做子集，完整扩展费用只是当时估计。"
+      ],
+      "visual_observation": "看清六模型图例、三面板、Table1全部6行；30篇面板不显示4K GPT-3.5系列。",
+      "boundary": "没有给全参数推理复现合同；图例缺席不作0分。"
+    },
+    {
+      "pdf_page": 6,
+      "printed_page": 162,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-06.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-06.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "§2.3续、§3与§3.1；图6",
+      "figures": [
+        "Figure 6"
+      ],
+      "observations": [
+        "在共同能容纳的输入上长窗口版与基础版接近，不推出扩窗毫无用途。",
+        "合成JSON中key/value为唯一随机UUID，任务目标提取value，并用输出包含该value计分。"
+      ],
+      "visual_observation": "实际查看JSON对象、查询key与期望value的对应；粗体相关pair只为读者展示。",
+      "boundary": "匹配UUID不等价于长文理解；没有读数据生成或答案规范化源码。"
+    },
+    {
+      "pdf_page": 7,
+      "printed_page": 163,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-07.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-07.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "§3.1续、§3.2、§4与§4.1开头；图7",
+      "figures": [
+        "Figure 7"
+      ],
+      "observations": [
+        "75/140/300对各500例；Claude在实际评估长度上近满分。",
+        "LongChat140对目标在前时会写代码而非直接value，是作者质性观察。",
+        "Flan-T5与UL2训练序列范围不同。"
+      ],
+      "visual_observation": "看清三个长度面板及缺席系列；300对面板为16K GPT与100K Claude，不能将短窗模型视为同样跑过。",
+      "boundary": "U形不是必要形状；输出行为也影响终态准确率。"
+    },
+    {
+      "pdf_page": 8,
+      "printed_page": 164,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-08.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-08.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "§4.1续、§4.2全文、§4.3开头；图8",
+      "figures": [
+        "Figure 8"
+      ],
+      "observations": [
+        "正文清楚的训练窗口内例是UL2的2048，绝对位置差1.9%；更长条件出现下凹。",
+        "query在数据前后各放一次对UUID检索改善明显，对QA不能同等修复。",
+        "双向编码器改善相对重要性判断是作者假说。"
+      ],
+      "visual_observation": "实际看10/20/30篇三面板、Flan两条系列和图注；左图约2K不小于文中T5的512。",
+      "boundary": "不照抄图注为两个模型均在训练长度内；架构比较没固定所有训练变量。"
+    },
+    {
+      "pdf_page": 9,
+      "printed_page": 165,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-09.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-09.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "§4.3续；图9–10",
+      "figures": [
+        "Figure 9",
+        "Figure 10"
+      ],
+      "observations": [
+        "query-aware的QA仍随位置下降，与键值任务形成对比。",
+        "MPT base与Instruct都有U形，微调提高绝对值且略缩小差；不是只有微调才产生位置偏差。",
+        "从互联网预训练格式学会首端利用属于假说。"
+      ],
+      "visual_observation": "实际看20篇query-aware多系列与MPT两曲线；未把纵轴范围不同当跨图相同效应大小。",
+      "boundary": "不能将MPT条件归纳成所有SFT/RLHF或唯一内部原因。"
+    },
+    {
+      "pdf_page": 10,
+      "printed_page": 166,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-10.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-10.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "§4.3结尾、§5全文、§6.1开头；图11",
+      "figures": [
+        "Figure 11"
+      ],
+      "observations": [
+        "Llama2-7B主要recency，13B/70B有U形，先保留规模例外再看附E。",
+        "真实top-k检索的recall继续涨而reader accuracy较早饱和；更多上下文利弊由任务决定。",
+        "重排/截短检索列表是后续建议，不是本论文已证明的通用最佳策略。"
+      ],
+      "visual_observation": "实际查看横轴5–50篇、黄色检索recall及reader系列；纵轴是Metric，不是时延/费用。",
+      "boundary": "20篇不是通用最佳k；图11未给设备时或美元实测。"
+    },
+    {
+      "pdf_page": 11,
+      "printed_page": 167,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-11.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-11.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "§6.1尾、§6.2–6.3、§7、致谢、参考首条",
+      "figures": [],
+      "observations": [
+        "PPL改善与精确检索能力不同，相关工作用于定位研究问题。",
+        "心理学serial-position只作现象联系，不是人类记忆机制与模型同构的证据。",
+        "致谢披露OpenAI credits和Claude academic access。"
+      ],
+      "visual_observation": "完整双栏含参考文献第一条Arampatzis已看，无编号图表。",
+      "boundary": "未打开或通读本页所引工作；结论定性措辞不等于本书复现。"
+    },
+    {
+      "pdf_page": 12,
+      "printed_page": 168,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-12.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-12.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "参考文献页：Beltagy至Mallen开头",
+      "figures": [],
+      "observations": [
+        "参考条目覆盖Longformer、Flan、Transformer-XL、FlashAttention、S4、Contriever、NQ等，说明模型/数据/机制来源分属不同工作。",
+        "NQ原基准与NQ-Open引用并列，不能将本论文筛选后的QA样本说成整个NQ评测。"
+      ],
+      "visual_observation": "逐条文字与双栏版式已读，Mallen条目在下页续；没有图表。",
+      "boundary": "只读参考条目，不将标题/DOI读取登记为被引论文全文。"
+    },
+    {
+      "pdf_page": 13,
+      "printed_page": 169,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-13.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-13.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "参考文献页：Mallen续至Shi",
+      "figures": [],
+      "observations": [
+        "AmbigQA是附A歧义子集来源；ALiBi与Shortformer属于不同引文。",
+        "Little Retrieval Test、ZeroSCROLLS、RWKV等仅作为被引来源，不扩大研究任务。"
+      ],
+      "visual_observation": "完整读取每条作者/题名/出处文字，包含跨行URL；本页无图表。",
+      "boundary": "未验证每个引文URL现状或通读相应实现。"
+    },
+    {
+      "pdf_page": 14,
+      "printed_page": 170,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-14.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-14.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "参考文献尾：Shuster至Zaheer",
+      "figures": [],
+      "observations": [
+        "LLaMA与Llama2是两条独立来源；不能因本论文引用而声称重读家族报告。",
+        "UL2、LaMDA、Attention、Linformer、BigBird条目为背景来源。"
+      ],
+      "visual_observation": "完整看完长作者列表与页末Zaheer条目；参考文献至此结束。",
+      "boundary": "无被引论文新增全文或权重/代码获取。"
+    },
+    {
+      "pdf_page": 15,
+      "printed_page": 171,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-15.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-15.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "附A、附B、附C开头；图12–13",
+      "figures": [
+        "Figure 12",
+        "Figure 13"
+      ],
+      "observations": [
+        "2018年底Wikipedia与NQ标注存在时间错配，无歧义子集仍有相近趋势。",
+        "随机文档干扰比检索hard negatives容易，但位置差仍存在；不能说原差异完全由检索相关度造成。",
+        "附C同时改指令与干扰项顺序。"
+      ],
+      "visual_observation": "实际看20篇无歧义子集曲线与随机干扰曲线；随机干扰面板不同模型差距明显。",
+      "boundary": "附A未提供文字精确子集例数；历史球员例不当现在事实。"
+    },
+    {
+      "pdf_page": 16,
+      "printed_page": 172,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-16.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-16.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "附C结尾、附D全文、附E开头；图14–16",
+      "figures": [
+        "Figure 14",
+        "Figure 15",
+        "Figure 16"
+      ],
+      "observations": [
+        "随机排序+显式说明后U形仍在，不是分离两因素的正交实验。",
+        "GPT-4-0613仅随机500题20篇，绝对值更高但位置差仍在。",
+        "Llama2因tokenizer序列长而删除20/2655个超4096例，未写截断后继续；base/chat对照含SFT+RLHF。"
+      ],
+      "visual_observation": "完整看三幅图的标题/图例/曲线；Llama2-7B基本近因形状与13B、70B不同。",
+      "boundary": "缺席模型/长度不补成测过；过滤后分母与其余模型原样本不完全同一。"
+    },
+    {
+      "pdf_page": 17,
+      "printed_page": 173,
+      "text_path": ".references/evaluation-robustness-long-context/pages/page-17.txt",
+      "png_path": ".references/evaluation-robustness-long-context/png/page-17.png",
+      "status": "full_page_text_and_visual_read",
+      "scope": "附E结尾全文",
+      "figures": [],
+      "observations": [
+        "7B主要recency；13B微调后位置差由约20点缩至约10点；70B趋势变化较小。",
+        "作者将过去小模型未见primacy的原因列作假说，不是证明普遍参数阈值。"
+      ],
+      "visual_observation": "实际查看页首两栏全部文字与173页码；余下页面为空，没有漏读图表。",
+      "boundary": "微调是SFT/RLHF组合，不归因于某单阶段；无新增实验。"
+    }
+  ],
+  "not_read": [
+    "每条参考文献所指原论文",
+    "作者代码仓库和逐例结果",
+    "模型权重/推理依赖",
+    "RULER和2026新模型资料"
+  ],
+  "unresolved_outside_scope": [
+    "原文未给全部模型的统一生成上限/停止序列/溢出处理/运行失败分母合同",
+    "contains-answer的精确规范化实现未读",
+    "附A无歧义子集文字中未给精确例数",
+    "没有图曲线数值文件与误差带，不做逐点再计算"
+  ]
+}

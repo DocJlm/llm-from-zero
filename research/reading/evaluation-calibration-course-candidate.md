@@ -26,16 +26,24 @@ goals:
   - 推导二元Brier和期望对数损失，处理0与1的边界
   - 按明确分桶规则计算可靠性图数据和经验ECE
   - 解释总体校准、有限样本、题组差异与区分能力之间的关系
+  - 说明温度缩放的分类对象、数据划分、β凸性与参数边界
+  - 按固定阈值计算覆盖与风险，保留空接受和未知标签
+  - 区分固定答案的P(True)、未来生成的P(IK)及各自评分目标
+  - 保存可复算的手工记录，并列出真实采集需要补齐的证据
 sources:
   - title: On Calibration of Modern Neural Networks
     url: https://proceedings.mlr.press/v70/guo17a.html
-    version: ICML 2017，PMLR 70正式版；前4节采用§2的分类置信度校准、可靠性图和ECE，结合已核补充S1说明分桶与总体关系的边界
+    version: ICML 2017，PMLR 70正式版及补充；采用§2、§4–5的分类校准、可靠性图、ECE与验证集温度缩放，结合S1–S2区分分桶和参数边界；β推导为本书纸面展开
+  - title: Language Models (Mostly) Know What They Know
+    url: https://arxiv.org/abs/2207.05221v4
+    version: 2022-11-21固定v4；采用术语表、P(True)/P(IK)方法与域外实验，以及附录A.3、A.5、A.6的指标标签、提示示例和训练范围
 ---
 
 <!--
-维护状态：分段候选，当前仅metadata与第1节完成；本轮先写第1–4节，后半与六题待后续授权和Kadavath正式来源接收，不以摘要填结论。
-已读：evaluation-calibration-intake-design全文及D1–D4新增段；evaluation-calibration-guo-primary全文；本代理独立设计review中的纸面推导。Guo14页全文/全图阅读属于root，本代理仅实际看supp-1.png及main-06.png两页图，不冒领14页通读。此次核1401–1407实际metadata与路径。
-CAL主表和反例是作者手工构造p/y；不映射Lab82实际答案，不新增模型、裁判、API、检索、统计、拟合或Lab84执行。原有design-review保持冻结。
+维护状态：八节正文及六份完整折叠解答已完成；候选尚待独立审稿闭合与正式页接入，不等于全章网站或首版验收。
+已读：evaluation-calibration-intake-design全文及D1–D4新增段；evaluation-calibration-guo-primary和evaluation-calibration-kadavath-primary两份中文notes全文；本代理独立设计review中的纸面推导。Guo14页全文/全图阅读属于root，本代理仅实际看supp-1.png及main-06.png两页图；Kadavath43页全文/全图阅读属于olmo_lab_review，不冒领57页通读。已读source-acceptance状态、采用边界与不执行范围，126个文件身份列表输出有截断，未冒称自己重新逐项核126身份。此次核1401–1407实际metadata与路径。
+CAL主表和两个反例是作者手工构造p/y；不映射Lab82实际答案，不新增模型、裁判、API、检索、指标/统计程序、温度拟合或Lab84执行。采用概率对象/归一化细节的未明处按论文边界保留；未以提示后分数上升冒称实际成功率增长。原有design-review保持冻结。
+独立审稿已分批接收到前八节；§8.3“时间字段证明未看标签”已据建议改为用于检查先后及标签可接触性。全六题/最终metadata等候最终审稿。root负责后续KaTeX、内链、构建与浏览器检查，作者本轮均未运行。
 -->
 
 # 说“有九成把握”真的有九成吗
@@ -1071,8 +1079,10 @@ CAL08,0.9,1,authored_probability_example
 八项损失依次为：
 
 $$
-0.01,\;0.64,\;0.16,\;0.36,\;
+\begin{gathered}
+0.01,\;0.64,\;0.16,\;0.36,\\
 0.36,\;0.16,\;0.04,\;0.01.
+\end{gathered}
 $$
 
 其中CAL02：
