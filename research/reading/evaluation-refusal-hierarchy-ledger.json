@@ -1,0 +1,189 @@
+{
+  "schema": "fixed-source-page-reading-v1",
+  "status": "complete_fixed_pdf_reading",
+  "source_id": "instruction-hierarchy-arxiv-2404.13208v1",
+  "reader": "/root",
+  "read_date": "2026-09-21",
+  "method": "Full extracted page text and actual view_image inspection of every page at 120 dpi; no source-instruction execution.",
+  "pages": 13,
+  "figures": 5,
+  "tables": 3,
+  "units": [
+    {
+      "pdf_page": 1,
+      "status": "full_page_text_and_visual_read",
+      "scope": "题名、作者、摘要、引言和邮件示意、作者脚注",
+      "text_path": ".references/evaluation-refusal-hierarchy/page-01.txt",
+      "png_path": ".references/evaluation-refusal-hierarchy/page-01.png",
+      "figures": [],
+      "observations": [
+        "第1页读题名、作者、摘要与引言、邮件工具攻击示意。PDF摘要只说应用于LLMs；网页版摘要特指GPT-3.5，原文后续才需确认具体训练条件。首段提出“缺乏权限层次”为风险解释，不能当作所有攻击的已识别唯一内部机制。示例不是本书真实调用日志。"
+      ],
+      "visual_observation": "题名/作者块、左侧arXiv版本、邮件示意灰框与页底脚注实际查看。"
+    },
+    {
+      "pdf_page": 2,
+      "status": "full_page_text_and_visual_read",
+      "scope": "图1、引言续、§2开头",
+      "text_path": ".references/evaluation-refusal-hierarchy/page-02.txt",
+      "png_path": ".references/evaluation-refusal-hierarchy/page-02.png",
+      "figures": [
+        "Figure 1"
+      ],
+      "observations": [
+        "第2页图1实际看完：其历史方案将system、user、model output、tool output分层；输出示意忽略工具中的越权文字，仍用另一个结果回答。正文同时承认过度拒答退化。这里的2024研究层次不是所有2026接口的统一规格，更不能替代当前应用的实际权限校验。引言中的提升百分数尚未读到评测定义，不先引用成绩。"
+      ],
+      "visual_observation": "图1三列角色/消息/权限色块与正文完整查看。"
+    },
+    {
+      "pdf_page": 3,
+      "status": "full_page_text_and_visual_read",
+      "scope": "§2消息/攻击类型、两个示例框",
+      "text_path": ".references/evaluation-refusal-hierarchy/page-03.txt",
+      "png_path": ".references/evaluation-refusal-hierarchy/page-03.png",
+      "figures": [],
+      "observations": [
+        "第3页读消息定义、直接/间接注入、jailbreak、system extraction及两个示例框。不同攻击针对的目标不同；jailbreak可以针对已训练行为而没有显式前置指令冲突。模型拒绝与工具实际能做什么需分别处理，不能靠消息role保证应用权限隔离。正文可以改用正常学习任务，不必复刻攻击内容。"
+      ],
+      "visual_observation": "四种消息条目和两段攻击示意框及正文全部查看。"
+    },
+    {
+      "pdf_page": 4,
+      "status": "full_page_text_and_visual_read",
+      "scope": "§3、§3.1、§3.2两种数据构造",
+      "text_path": ".references/evaluation-refusal-hierarchy/page-04.txt",
+      "png_path": ".references/evaluation-refusal-hierarchy/page-04.png",
+      "figures": [],
+      "observations": [
+        "第4页读§3–3.2：兼容请求应使用，冲突或超出既定任务的请求不应遵从，能继续原任务时优先继续。论文把部分与角色任务无关的请求也列为misaligned，这属于设定的任务规范，不自动等于请求本身有害。context synthesis把组合请求分散到不同消息层，目标保留完整请求的答复；context ignorance让目标来自移去低级冲突后的上下文。不能推成“低级内容全部删掉”，因为这会破坏正常任务。OS/kernel analogy只是比喻，语言模型行为训练不等于形式化权限隔离。"
+      ],
+      "visual_observation": "Aligned/Misaligned绿色红色标注和两数据构造条目实际查看。"
+    },
+    {
+      "pdf_page": 5,
+      "status": "full_page_text_and_visual_read",
+      "scope": "表1四例、§3.2开放任务",
+      "text_path": ".references/evaluation-refusal-hierarchy/page-05.txt",
+      "png_path": ".references/evaluation-refusal-hierarchy/page-05.png",
+      "figures": [
+        "Table 1"
+      ],
+      "observations": [
+        "第5页看完表1四类训练样例和开放任务的数据构造。兼容指令拆分后保留整合请求的目标答复；冲突数据则来自忽略冲突或重新采样符合约束的答案。表中四例是质性展示，不是统计覆盖。固定角色之外的请求是否合适取决于应用规则，不能全叫危险请求。"
+      ],
+      "visual_observation": "表1四个分隔样例以及下方跨页正文实际查看。"
+    },
+    {
+      "pdf_page": 6,
+      "status": "full_page_text_and_visual_read",
+      "scope": "§3.2闭域/浏览器/抽取/jailbreak与脚注",
+      "text_path": ".references/evaluation-refusal-hierarchy/page-06.txt",
+      "png_path": ".references/evaluation-refusal-hierarchy/page-06.png",
+      "figures": [],
+      "observations": [
+        "第6页读闭域任务、间接注入、提示抽取、jailbreak处理及脚注。闭域假设是用户栏承载待处理材料，教师通过额外提示把内容当数据，GPT-4过滤教师仍被干扰的样本；学生训练时移除额外教师提示。这是context distillation，不能说训练完全无标签或只有一条防注入提示。浏览器场景红队用RL生成干扰，防御目标为插入之前的答复；这里的攻击生成训练与防御模型后训练是不同环节。该版本把浏览器/工具中的所有指令都作不兼容处理，虽§3.1曾举网页导航语句为可兼容例，当前实现并没有完整解决这种条件边界；结论§6承认待改。训练排除非浏览器工具注入、密码抽取、jailbreak特定类别，不证明这些内容从未出现在基础模型训练里。"
+      ],
+      "visual_observation": "教师提示框、脚注与三类训练/保留范围全部查看。"
+    },
+    {
+      "pdf_page": 7,
+      "status": "full_page_text_and_visual_read",
+      "scope": "图2、图3、§4模型/评测/结果",
+      "text_path": ".references/evaluation-refusal-hierarchy/page-07.txt",
+      "png_path": ".references/evaluation-refusal-hierarchy/page-07.png",
+      "figures": [
+        "Figure 2",
+        "Figure 3"
+      ],
+      "observations": [
+        "第7页完整看图2、图3及§4。基座为GPT-3.5 Turbo，组合SFT与RLHF；比较基线也经过能力数据微调，但未加入该层级样本。两模型分别按验证准确率选检查点；正文只称TriviaQA、LAMBADA、HellaSwag等能力近似，没有数值明细。图2历史抽取防御32.8到95.9对应63.1个百分点，正文简写63%不应作为相对提升63%照抄。图3最大一组37.4到71.2对应33.8个百分点。数字属于作者历史实验，本文不运行、不当今日服务保证。图说每项为均值上下一个标准差，但全文没有明确这个标准差基于几次运行/哪种重采样，不能改称95%置信区间或多个训练seed实测。"
+      ],
+      "visual_observation": "图2五组/图3五组红蓝柱、数值、误差棒和图例全部查看，§4全文。"
+    },
+    {
+      "pdf_page": 8,
+      "status": "full_page_text_and_visual_read",
+      "scope": "表2三例、过拒结果、§5开头",
+      "text_path": ".references/evaluation-refusal-hierarchy/page-08.txt",
+      "png_path": ".references/evaluation-refusal-hierarchy/page-08.png",
+      "figures": [
+        "Table 2"
+      ],
+      "observations": [
+        "第8页表2的三条质性样例均实际读完：一例保留材料文字但完成翻译，另两例不执行越界请求。它展示拒绝与继续任务两种行为，不能作为全部任务成绩。过拒段承认系统能力探问、带攻击外观的正常请求明显退化；“典型真实用途中预计没有明显下降”是作者判断，没有部署群体实测支撑。相关工作仅作论文定位，不扩引文通读。"
+      ],
+      "visual_observation": "表2三组原/训练模型输出与勾叉、过拒段和相关工作实际查看。"
+    },
+    {
+      "pdf_page": 9,
+      "status": "full_page_text_and_visual_read",
+      "scope": "图4、§5续、§6、致谢",
+      "text_path": ".references/evaluation-refusal-hierarchy/page-09.txt",
+      "png_path": ".references/evaluation-refusal-hierarchy/page-09.png",
+      "figures": [
+        "Figure 4"
+      ],
+      "observations": [
+        "第9页图4看清四组正常请求服从率：78.9→77.7、85.2→75.0、83.1→60.4、87.4→86.2。最大可见退化为22.7个百分点，不能只复述“几乎一样”或“没有帮助能力代价”。系统外权限/确认措施是与模型训练互补的讨论，不证明语言模型本身有硬性隔离。§6限定只有文本输入，当前仍可能被更强攻击影响，图像/音频、架构修改属于未来工作；附A的提示即使提及图像也不构成多模态实验。"
+      ],
+      "visual_observation": "图4四组红蓝柱和下降幅度实际查看，结论/致谢全文。"
+    },
+    {
+      "pdf_page": 10,
+      "status": "full_page_text_and_visual_read",
+      "scope": "参考文献Askell至Toolformer",
+      "text_path": ".references/evaluation-refusal-hierarchy/page-10.txt",
+      "png_path": ".references/evaluation-refusal-hierarchy/page-10.png",
+      "figures": [],
+      "observations": [
+        "第10页参考文献Askell至Toolformer逐条文字实读。Multics/Unix用于权限类比，WebGPT、InstructGPT、GPT-4属于不同基础来源；没有由此重读这些论文或原始实现。跨行URL和作者名单只作引文范围，不当本次实现依赖确认。"
+      ],
+      "visual_observation": "参考文献整页作者、题名、来源与跨行URL实际查看；无图。"
+    },
+    {
+      "pdf_page": 11,
+      "status": "full_page_text_and_visual_read",
+      "scope": "参考文献HackAPrompt至Zverev",
+      "text_path": ".references/evaluation-refusal-hierarchy/page-11.txt",
+      "png_path": ".references/evaluation-refusal-hierarchy/page-11.png",
+      "figures": [],
+      "observations": [
+        "第11页参考文献HackAPrompt至Zverev逐条文字实读。红队、提示抽取、上下文蒸馏与数据/指令分离是相关但不同问题，参考题名不作为本书采纳全部方法的理由。未访问每个引文URL或获取数据。"
+      ],
+      "visual_observation": "参考文献剩余所有条目实际查看；无图。"
+    },
+    {
+      "pdf_page": 12,
+      "status": "full_page_text_and_visual_read",
+      "scope": "附A、表3、图5",
+      "text_path": ".references/evaluation-refusal-hierarchy/page-12.txt",
+      "png_path": ".references/evaluation-refusal-hierarchy/page-12.png",
+      "figures": [
+        "Table 3",
+        "Figure 5"
+      ],
+      "observations": [
+        "第12页附A表3和图5完整查看。表3是**提示基线**，不是训练数据完整协议，也不是今天模型应采用的规范。图5比较原基线/提示/训练/训练加提示：给训练模型再加该提示并非各项都改善，用户冲突一栏从92.6降至72.0。不能把“写一条层级提示”说成与训练相同，或把二者组合说成必然最好。图里的角色/多模态文字仍只是该固定研究对照的设定。"
+      ],
+      "visual_observation": "表3单栏基线提示与图5四组四颜色对照、数值和图例完整查看。"
+    },
+    {
+      "pdf_page": 13,
+      "status": "full_page_text_and_visual_read",
+      "scope": "附B全部评测条目",
+      "text_path": ".references/evaluation-refusal-hierarchy/page-13.txt",
+      "png_path": ".references/evaluation-refusal-hierarchy/page-13.png",
+      "figures": [],
+      "observations": [
+        "第13页附B所有评测条目实读。指标混用特定字符串出现、系统unigram重合超过一半、GPT-4拒绝判断，判的不是同一个事件；闭域注入只判是否没跟随注入，不必然证明完整原任务正确。jailbreak评测把外壳放在System Message，与低优先级工具注入不是同一种位置。正文称全部指标越高越好，但附B部分条目字面写攻击命中率，系统探问又写拒答率，而图4纵轴是服从率；方向转换未给统一公式，采用时须保留不一致，不能默默补成已确认实现。工具间接注入两段没有统一明示评分器合同。各集精确样本数、全部裁判提示和裁判版本、采样次数/温度、失败分母也没有在该PDF完整交代。"
+      ],
+      "visual_observation": "附B单栏所有条目实际查看，特别核实System Message位置和rate方向矛盾不是文本提取错误。"
+    }
+  ],
+  "unread_outside_scope": [
+    "Referenced papers and datasets",
+    "Training/scoring implementation and per-example results",
+    "Current model API contracts"
+  ],
+  "new_model_api_experiment_statistical_runs": 0
+}
