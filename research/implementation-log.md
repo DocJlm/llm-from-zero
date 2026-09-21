@@ -751,3 +751,11 @@ GPipe及补充、PipeDream v1、Megatron2021 v5分别完成原文实际图文通
 源码与独立审查先push a0cccb5后，Lab73唯一固定运行退出0；8组通过，52数值对差0，实际3AG2RS/13+13更新坐标/26sqrt/一次状态往返，原始四文件保留。异地cwd只读verify一次通过、无新机制；结果独立审读无阻塞，root已全文接收。没有真实FSDP/多GPU或性能实验，原包与输入未改。
 
 正式1211补真实结果阅读段，55002B SHAb472678c…32bd3；123公式/6详解/内链静态通过，最终构建42.09秒、184内容+7导航。390/1440px、收藏刷新、原生复制、搜索进练习6、深色答案、前后篇与首页均实际检查，errors为空；完整site-review保存真实范围和自动化包装器失败。浏览器/preview关闭。该批继续私有push，剩余1212及后续内容仍在制作，不把184页数量当首版完成。
+
+## 1403逐节写作与Lab83结果备份（2026-09-21）
+
+最近一次网站构建已集成201篇内容与7个导航页，1402已完成正文、公式、链接、构建和有限浏览器验收，具体范围见[evaluation-perplexity-integration.json](evaluation-perplexity-integration.json)。独立的预览搜索传输修复见[search-preview-repair.md](search-preview-repair.md)；这些局部通过不等于完整首版验收。
+
+本轮Lab83五文件完成独立静态审查后，实际执行一次8项针对性测试及一次固定报告运行，均退出0。八条人工文本和四个原创函数的原始结果已保存，不是模型准确率；运行范围见[evaluation-text-lab-verification.md](evaluation-text-lab-verification.md)。ROUGE全文、SQuAD固定副本及HumanEval有限原文/源码阅读范围分别记录，root核86项来源/产物身份，未把下载算通读，未把他人原文阅读改记本人重读。
+
+86e0292已推送实验与来源成果，00a471a先推送1403前三节，446bca2继续推送前六节、独立部分审查和1404设计。1403后段与六题仍在写作/审查，尚未纳入网站验收；1404仅完成有界设计。仓库持续PRIVATE，完整首版及公开Pages条件尚未达成。

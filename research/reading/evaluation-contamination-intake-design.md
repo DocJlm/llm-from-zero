@@ -159,3 +159,26 @@ Lab82 的 `public-demo-v1` 可补一个真实曝光例：Q01–Q06 已沿 Lab81 
 为让后续审稿有可核边界，保留以下问题：黑箱方法所需接口和可交换性究竟怎样限定；原数据已被过滤但未采样时应该用什么证据措辞；同源新题应按哪个目标总体分组；新保留题是否真的未用于本轮提示／教师／奖励／检索方案选择。不能靠未知字段默认false来“证明干净”。
 
 没有新建 Lab／脚本、运行旧 Lab／verify、下载权重、生成请求、训练或做数值实验；只做文本阅读、有限原 JSON 取行和文件字节 SHA。未修改正式页、导航、旧实验、上游台账或 Git。下表身份绑定本轮读取对象，不代表又全面核验其内部计算。
+
+| 本地文件 | 磁盘字节 | SHA-256 |
+| --- | ---: | --- |
+| `research/curriculum-evaluation.md` | 6961 | `01a93290920fac7f05720e2a581578c5892924231b8f138e232205aae1e64950` |
+| `docs/zh-cn/course/03-math-ml/data-splits-and-generalization.md` | 21896 | `76cd3ed26a48e664c3187beac38be0906e271d552496aebfe886ddf0682ff201` |
+| `docs/zh-cn/course/08-data-pretraining/data-provenance.md` | 15761 | `fd226d30aa0e9dcc1c02572f399c181344d3f335ea6a729859ef85ef7de469c2` |
+| `docs/zh-cn/course/08-data-pretraining/data-cleaning-dedup.md` | 18791 | `859b2a5af11f66aea6a2df31c5802d3d63f37a889cfc4aecd23d36d21c2bcec0` |
+| `docs/zh-cn/course/10-finetuning/checking-retained-abilities.md` | 30270 | `6ec1aa8ce49cccb93e0f84f0e8610921cd66eefbcf3ef1d8b22c6f4422fa27d1` |
+| `research/reading/data-pipeline-sources.md` | 7399 | `29f40f31024c8a41a816f73430c31f39e0daf3d6d87da10eb39f3df3da307dd1` |
+| `research/reading/data-pipeline-handoff.md` | 5463 | `831ed0c9e6beeebfdd6699c37051f630615727633ef86f555ad744657436ef35` |
+| `research/reading/gpt-3-primary.md` | 23508 | `0bbfceb5f3d965f81c075172718acb1beac1a105d2bbe1780243a9d39f94c784` |
+| `research/reading/gemini-1-5-primary.md` | 23517 | `b841d0b9c3e3c4c3bae4b0d367aba6e2551f5a48b424b7e90350e4a489000d5e` |
+| `research/reading/llama-family-llama3-primary.md` | 38450 | `b7e9bf263c9612f0c759d8e4b993003c1775122e4401c37cc87e1e8271dc9fde` |
+| `labs/34-data-pipeline/README.md` | 7474 | `0105d31bfe2b08132ea6aaf7d00f6b9ec0f2145794d6e836c7b3ec747f2ddedb` |
+| `labs/34-data-pipeline/data/evaluation-reference.jsonl` | 158 | `54da02c3a5a2fcc47b65f4625fdb24d53bfea36be30a7fbb7c39953f6e688f4e` |
+| `labs/34-data-pipeline/data/raw/r15.bin` | 117 | `d794d2acfc9bc8bd1f53db9604288a20308155f8901df9d614acf749b71b35b2` |
+| `labs/34-data-pipeline/data/raw/r16.bin` | 138 | `ed7ad0da3919a7bcaf0c9ae582cf2b5e8abb23d24c246141771a3864b99beeca` |
+| `labs/34-data-pipeline/outputs/formal-20260920/report.json` | 3240 | `8c94f1902cc623763ed0b4f1aa56ae31cc896a5043450c6cb1410320838e5889` |
+| `labs/34-data-pipeline/outputs/formal-20260920/details.json` | 64950 | `c9600ad6e370300aeba05fe5e41452e5f095708f20dc38d7b70198618a6d08fa` |
+| `labs/34-data-pipeline/outputs/formal-20260920-oracle-review.json` | 976 | `e1b8f1424ffe907f71feace2185f11a2820e1b98b63d27d6b9ecc3cc573c2146` |
+| `labs/82-task-evaluation/task-spec.md` | 6943 | `b58ce521b3c107e6b6a62cefa936ed0cc8fd05835f38ec95ff537e597a21988a` |
+
+接收时的导航补充：root 已告知 1403 将采用 `course-scoring-text-and-code`；当前仅记作后续接入目标，不把尚待建立的正式页计为已检查链接。
