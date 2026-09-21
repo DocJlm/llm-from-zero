@@ -18,6 +18,7 @@ prerequisites:
 related:
   - course-checking-answer-evidence
   - course-calibrating-confidence
+  - course-evaluating-refusal-and-instruction-boundaries
 goals:
   - 写明输入变换保留了什么、改变了什么，以及答案应遵守的关系
   - 分开判定每份答案是否完成任务与两份答案是否满足预期关系
