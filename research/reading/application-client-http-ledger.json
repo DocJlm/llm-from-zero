@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "status": "completed_selected_sections_not_full_rfc",
+  "read_date": "2026-09-21",
+  "reader": "/root/kl_independent_review",
+  "source": "RFC 9110, HTTP Semantics, June 2022",
+  "text_path": ".references/application-client-http/rfc9110.txt",
+  "text_sha256": "21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a",
+  "line_numbering": "one-based lines in downloaded UTF-8 TXT; inclusive endpoints",
+  "html_role": "official duplicate representation cached; only section anchors located, not a separate full-text reading",
+  "units": [
+    {
+      "id": "safe",
+      "section": "9.2.1",
+      "scope": "complete_section",
+      "lines": [3813, 3860],
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.1",
+      "observation": "safe限定调用者请求的只读语义，不否认实现附带日志或广告账户收费；GET/HEAD/OPTIONS/TRACE为该规范safe方法。URI中选择删除动作不能规避资源所有者维护方法语义的责任。",
+      "teaching_limit": "不将低风险纯文本任务等同HTTP safe；广告收费例不提供模型收费规则。"
+    },
+    {
+      "id": "idempotent",
+      "section": "9.2.2",
+      "scope": "complete_section",
+      "lines": [3861, 3905],
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2",
+      "observation": "重复相同请求的预期效果相同不要求响应相同，也容许每次日志。client对非幂等自动重试为SHOULD NOT并给实际语义幂等或原请求未应用两类条件；POST资源设计及版本控制恢复是例子。未收到响应就猜重试被称更冒险。proxy MUST NOT自动重试非幂等请求；client SHOULD NOT再自动重试一次失败的自动重试。",
+      "teaching_limit": "1501只在not_sent_proven上补试是本书更窄政策，不是RFC唯一条件；没有幂等键、去重计费或取消保证。"
+    },
+    {
+      "id": "post",
+      "section": "9.3.3",
+      "scope": "complete_section",
+      "lines": [4025, 4073],
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.3",
+      "observation": "POST让目标按资源自己的语义处理表示；例子包括表单/发布/创建/追加。全文也读到201与Location、显式新鲜度及匹配Content-Location的缓存条件、GET/HEAD与后续POST缓存满足的区别、303可选重定向。",
+      "teaching_limit": "POST名称不能推出模型生成协议、幂等性或SDK行为；缓存与外引规范不展开为1501主体。"
+    },
+    {
+      "id": "retry_after",
+      "section": "10.2.3",
+      "scope": "complete_section",
+      "lines": [4799, 4825],
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3",
+      "observation": "值可为HTTP-date或收到响应后延迟的非负十进制整数秒；完整读两例。503上下文为预期不可用时段，3xx上下文为重定向前被要求的最短等待。",
+      "teaching_limit": "等待字段不替代请求可否重试的判断，不承诺到点恢复；不能把缺失或坏字段默认伪装成合法0。后者为本书处理建议。"
+    },
+    {
+      "id": "service_unavailable",
+      "section": "15.6.4",
+      "scope": "complete_section",
+      "lines": [7886, 7898],
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.4",
+      "observation": "503涉及暂时过载/计划维护导致当前不能处理；Retry-After为MAY，注记说有些服务器直接拒绝连接而非返回503。",
+      "teaching_limit": "不能由没503判定无过载，也不能由503推定模型未执行、免费或已取消。不扩429等状态码。"
+    },
+    {
+      "id": "requirements_notation",
+      "section": "2.2",
+      "scope": "complete_supporting_section",
+      "lines": [547, 598],
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-2.2",
+      "observation": "大写规范词依BCP14；要求按照发送者、接收者、client、proxy等实际角色施加。完整读generate/send与符合性/有限兼容处理说明，避免把SHOULD NOT翻译成MUST NOT。",
+      "teaching_limit": "未跟读RFC2119/RFC8174，也未据此审任何SDK合规。"
+    },
+    {
+      "id": "client_server_roles",
+      "section": "3.3",
+      "scope": "complete_supporting_section",
+      "lines": [754, 783],
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-3.3",
+      "observation": "client/server是特定连接上的程序角色，同一程序可在不同连接上兼任；HTTP无状态语义不等于应用不需要任务状态。相同连接也不能无条件当同一user agent。",
+      "teaching_limit": "未展开CONNECT/Upgrade/安全连接或身份认证规范。"
+    },
+    {
+      "id": "intermediary_roles",
+      "section": "3.7",
+      "scope": "partial_supporting_section",
+      "lines": [863, 918],
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-3.7",
+      "visual_read": "Figure2 ASCII图871–875已实际查看，含UA/A/B/C/O与四连接；无另存图像",
+      "observation": "完整读proxy定义898–909及引入/方向词；图示请求经过多个连接，角色和连接不能混为一个。gateway首段911–917说明其又称reverse proxy。",
+      "teaching_limit": "§3.7未整节读完，919仅出现相邻句开头。不能把所有口语代理/网关/SDK直接套为同一规范角色。"
+    },
+    {
+      "id": "http_date",
+      "section": "5.6.7",
+      "scope": "complete_supporting_section",
+      "lines": [1836, 1938],
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-5.6.7",
+      "observation": "HTTP-date为UTC；发送使用IMF-fixdate，解析接收须兼容三格式。全节语法、大小写/空白、旧两位年份规则与只限协议流格式的注记均读。",
+      "teaching_limit": "无日期解析实现或时钟测试，未跟读RFC5322/NTP；日历时刻不能直接与单调时钟数值相减。"
+    },
+    {
+      "id": "front_matter",
+      "section": "front matter",
+      "scope": "partial_metadata_and_abstract",
+      "lines": [1, 68],
+      "observation": "固定题名HTTP Semantics、RFC9110/STD97、三位编辑与June2022；读摘要、地位、版权开头。",
+      "teaching_limit": "版权尾部、完整参考文献和规范引用原件未读；未核全部errata。"
+    },
+    {
+      "id": "incidental_neighbors",
+      "scope": "incidental_not_adopted_complete_sections",
+      "ranges": [[3906, 3914], [4074, 4079], [4826, 4839], [7899, 7904], [919, 919]],
+      "observation": "取采用节时显示了缓存、PUT、Server、504和gateway后续开头；已区分邻段与采用节。",
+      "teaching_limit": "不计这些节完整已读，不作为扩展状态码/缓存/代理审计的证据。"
+    }
+  ],
+  "not_read": [
+    "RFC9110其余正文和附录，不称全RFC通读",
+    "整份参考文献及被引RFC原文",
+    "全部errata与其他HTTP状态码采用范围",
+    "供应商模型API/幂等键/收费/取消实现",
+    "HTTP-date解析器、HTTP库或网关的新源码审计"
+  ],
+  "execution": {
+    "cached_document_downloads": 2,
+    "official_entrance_browser_opens": 2,
+    "model_calls": 0,
+    "local_service_requests": 0,
+    "lab_runs": 0,
+    "tests": 0,
+    "retry_simulations": 0,
+    "allowed_operations": ["官方网页入口浏览", "HTML/TXT下载", "文本与字符图阅读", "元数据和文件SHA读取", "笔记与台账写入"]
+  }
+}

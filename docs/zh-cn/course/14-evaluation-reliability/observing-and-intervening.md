@@ -22,6 +22,7 @@ prerequisites:
     title: 为学习助手写一份可执行的考卷
     link: /zh-cn/course/14-evaluation-reliability/designing-task-evaluation
 related:
+  - course-features-and-circuits
   - course-comparing-uncertain-scores
   - course-testing-robustness
 goals:
