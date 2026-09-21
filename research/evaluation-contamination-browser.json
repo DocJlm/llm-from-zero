@@ -1,0 +1,1149 @@
+{
+  "status": "in_progress",
+  "schema": "bounded-browser-review-v1",
+  "session": "llm0-contamination-qa",
+  "target": "http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination",
+  "operations": [
+    {
+      "raw_output": "\r\nagent-browser - fast browser automation CLI for AI agents\r\n\r\nUsage: agent-browser <command> [args] [options]\r\n\r\nStart here (for AI agents):\r\n  agent-browser skills get core --full\r\n\r\n  Skills ship with the CLI (always version-matched) and include workflow\r\n  patterns, ref/selector usage, and copy-paste examples. Prefer this over\r\n  guessing commands from flag docs alone. Specialized skills cover Electron\r\n  apps, Slack, exploratory testing, protected Vercel deployments, and cloud\r\n  browser providers.\r\n\r\n  skills [list]                List available skills\r\n  skills get core              Core usage guide (overview + common patterns)\r\n  skills get core --full       Include full command reference and templates\r\n  skills get <name>            Load a specialized skill (electron, slack, ...)\r\n  skills path [name]           Print skill directory path\r\n\r\nCore Commands:\r\n  open <url>                 Navigate to URL\r\n  read [url]                 Fetch agent-readable text\r\n  click <sel>                Click element (or @ref)\r\n  dblclick <sel>             Double-click element\r\n  type <sel> <text>          Type into element\r\n  fill <sel> <text>          Clear and fill\r\n  press <key>                Press key (Enter, Tab, Control+a)\r\n  keyboard type <text>       Type text with real keystrokes (no selector)\r\n  keyboard inserttext <text> Insert text without key events\r\n  hover <sel>                Hover element\r\n  focus <sel>                Focus element\r\n  check <sel>                Check checkbox\r\n  uncheck <sel>              Uncheck checkbox\r\n  select <sel> <val...>      Select dropdown by value or visible label\r\n  drag <src> <dst>           Drag and drop\r\n  upload <sel> <files...>    Upload files\r\n  download <sel> <path>      Download file by clicking element\r\n  scroll <dir> [px]          Scroll (up/down/left/right)\r\n  scrollintoview <sel>       Scroll element into view\r\n  wait <sel|ms>              Wait for element or time\r\n  screenshot [path]          Take screenshot\r\n  pdf <path>                 Save as PDF\r\n  snapshot                   Accessibility tree with refs (for AI)\r\n  eval <js>                  Run JavaScript\r\n  connect <port|url>         Connect to browser via CDP\r\n  close [--all]              Close browser (--all closes every session)\r\n\r\nNavigation:\r\n  back                       Go back\r\n  forward                    Go forward\r\n  reload                     Reload page\r\n\r\nGet Info:  agent-browser get <what> [selector]\r\n  text, html, value, attr <name>, title, url, count, box, styles, cdp-url\r\n\r\nCheck State:  agent-browser is <what> <selector>\r\n  visible, enabled, checked\r\n\r\nFind Elements:  agent-browser find <locator> <value> <action> [text]\r\n  role, text, label, placeholder, alt, title, testid, first, last, nth\r\n\r\nMouse:  agent-browser mouse <action> [args]\r\n  move <x> <y>, down [btn], up [btn], wheel <dy> [dx]\r\n\r\nBrowser Settings:  agent-browser set <setting> [value]\r\n  viewport <w> <h>, device <name>, geo <lat> <lng>\r\n  offline [on|off], headers <json>, credentials <user> <pass>\r\n  media [dark|light] [reduced-motion]\r\n\r\nNetwork:  agent-browser network <action>\r\n  route <url> [--abort|--body <json>] [--resource-type <csv>]\r\n  unroute [url]\r\n  requests [--clear] [--filter <pattern>]\r\n  har <start|stop> [path]\r\n\r\nStorage:\r\n  cookies [get|set|clear]    Manage cookies (set supports --url, --domain, --path, --httpOnly, --secure, --sameSite, --expires)\r\n                             Or:  cookies set --curl <file> [--domain <host>] (auto-detects JSON/cURL/Cookie-header files)\r\n  storage <local|session>    Manage web storage\r\n\r\nTabs:\r\n  tab [new|list|close|<n>]   Manage tabs\r\n\r\nDiff:\r\n  diff snapshot              Compare current vs last snapshot\r\n  diff screenshot --baseline Compare current vs baseline image\r\n  diff url <u1> <u2>         Compare two pages\r\n\r\nDebug:\r\n  trace start                Start Chrome DevTools trace\r\n  trace stop [path]          Stop and save Chrome DevTools trace\r\n  profiler start|stop [path] Record Chrome DevTools profile\r\n  record start <path> [url]  Start video recording (.webm/.mp4; supports cursor and contact sheets)\r\n  record stop                Stop and save video\r\n  console [--clear]          View console logs\r\n  errors [--clear]           View page errors\r\n  highlight <sel>            Highlight element\r\n  inspect                    Open Chrome DevTools for the active page\r\n  clipboard <op> [text]      Read/write clipboard (read, write, copy, paste)\r\n\r\nStreaming:\r\n  stream enable [--port <n>] Start runtime WebSocket streaming for this session\r\n  stream disable             Stop runtime WebSocket streaming\r\n  stream status              Show streaming status and active port\r\n\r\nWebMCP (experimental):\r\n  webmcp list [tool]         Full metadata; optional --frame <frame-id>\r\n  webmcp invoke <tool>       Invoke a page tool; accepts --params <json|@file>,\r\n                             --frame <frame-id>, --detach, and --timeout <ms>\r\n  webmcp result <id>         Wait for a detached invocation result\r\n  webmcp cancel <id>         Cancel an active invocation\r\n  Brief untrusted summaries appear only on discovery or change; no schemas\r\n\r\nReact (requires `open --enable react-devtools`):\r\n  react tree                 Full React component tree (depth id parent name columns)\r\n  react inspect <id>         Inspect one fiber (props, hooks, state, source)\r\n  react renders start        Start recording re-renders via onCommitFiberRoot\r\n  react renders stop [--json] Stop and print render profile\r\n  react suspense [--only-dynamic] [--json]\r\n                             Walk Suspense boundaries + classifier report\r\n                             --only-dynamic hides the \"static\" list\r\n\r\nPerformance:\r\n  vitals [url] [--json]      Core Web Vitals (LCP/CLS/TTFB/FCP/INP) +\r\n                             React hydration summary; --json returns full data\r\n\r\nAccessibility:\r\n  a11y [url] [--tags <t1,t2>] [--selector <css>] [--json]\r\n                             Run an axe-core accessibility audit on the current\r\n                             page (or url); reports WCAG violations with\r\n                             selectors and fix guidance\r\n\r\nSPA:\r\n  pushstate <url>            SPA client-side nav. Auto-detects window.next.router.push\r\n                             (triggers RSC fetch on Next.js); falls back to\r\n                             history.pushState + popstate/navigate events for other frameworks\r\n\r\nInit scripts:\r\n  removeinitscript <id>      Remove a registered script from every tab in the session\r\n\r\nBatch:\r\n  batch [--bail] [\"cmd\" ...]  Execute multiple commands sequentially (args or stdin)\r\n                              --bail stops on first error (default: continue all)\r\n\r\nAuth Vault:\r\n  auth save <name> [opts]    Save auth profile (--url, --username, --password/--password-stdin)\r\n  auth login <name>          Login using saved credentials (waits for form fields)\r\n  auth login <name> --no-navigate\r\n                             Use active page after verifying credential URL origin\r\n  auth login <name> --credential-provider <plugin> [--item <ref>] [--url <url>]\r\n                             Resolve credentials from a configured plugin\r\n  auth login <name> --username-selector <s> --password-selector <s>\r\n                             Override selectors for one login\r\n  auth list                  List saved auth profiles\r\n  auth show <name>           Show auth profile metadata\r\n  auth delete <name>         Delete auth profile\r\n\r\nPlugins:\r\n  plugin add <ref>           Add a plugin from npm or GitHub\r\n  plugin [list]              List configured plugins\r\n  plugin show <name>         Show one configured plugin\r\n  plugin run <name> <type>   Run a command.run or custom plugin request\r\n\r\nConfirmation:\r\n  confirm <id>               Approve a pending action\r\n  deny <id>                  Deny a pending action\r\n\r\nSessions:\r\n  session                    Show current session name\r\n  session list               List active sessions\r\n\r\nMCP:\r\n  mcp                        Start an MCP stdio server exposing agent-browser tools\r\n\r\nChat (AI):\r\n  chat <message>             Send a natural language instruction (single-shot)\r\n  chat                       Start interactive chat (REPL mode when stdin is a TTY)\r\n  Options: --model <name>, -v/--verbose, -q/--quiet\r\n\r\nDashboard:\r\n  dashboard [start]          Start the dashboard server (default port: 4848)\r\n  dashboard start --port <n> Start on a specific port\r\n  dashboard start --allowed-origins <origins>\r\n                            Allow exact HTTPS reverse-proxied origins\r\n  dashboard stop             Stop the dashboard server\r\n\r\nSetup:\r\n  install                    Install browser binaries\r\n  install --with-deps        Also install system dependencies (Linux)\r\n  upgrade                    Upgrade to the latest version\r\n  doctor [--fix]             Diagnose install; auto-clean stale files\r\n  dashboard start            Start the observability dashboard\r\n  profiles                   List available Chrome profiles\r\n\r\nSnapshot Options:\r\n  -i, --interactive          Only interactive elements\r\n  -c, --compact              Remove empty structural elements\r\n  -d, --depth <n>            Limit tree depth\r\n  -s, --selector <sel>       Scope to CSS selector\r\n\r\nAuthentication:\r\n  --profile <name|path>      Chrome profile name (e.g., Default) to reuse login state,\r\n                             or a directory path for a persistent custom profile\r\n                             (or AGENT_BROWSER_PROFILE env)\r\n  --restore [name]           Auto-save/restore cookies and localStorage.\r\n                             Without a name, uses --session as the restore key\r\n                             (or AGENT_BROWSER_RESTORE env)\r\n  --restore-save <policy>    Restore auto-save policy: auto, always, never (default: auto)\r\n  --restore-check-url <glob> Validate restored state against current URL pattern\r\n  --restore-check-text <txt> Validate restored state against visible page text\r\n  --restore-check-fn <js>    Validate restored state against a truthy JS expression\r\n  --session-name <name>      Legacy alias for restore persistence key\r\n                             (or AGENT_BROWSER_SESSION_NAME env)\r\n  --state <path>             Load saved auth state (cookies + storage) from JSON file\r\n                             (or AGENT_BROWSER_STATE env)\r\n  --auto-connect             Connect to a running Chrome to reuse its auth state\r\n                             Tip: agent-browser --auto-connect state save ./auth.json\r\n  --headers <json>           HTTP headers scoped to URL's origin (e.g., Authorization bearer token)\r\n\r\nOptions:\r\n  --session <name>           Isolated session (or AGENT_BROWSER_SESSION env)\r\n  --namespace <name>         Isolate daemon sockets and restore-state directories\r\n                             (or AGENT_BROWSER_NAMESPACE env)\r\n  --executable-path <path>   Custom browser executable (or AGENT_BROWSER_EXECUTABLE_PATH)\r\n  --extension <path>         Load browser extensions (repeatable)\r\n  --init-script <path>       Register a page init script before the first navigation (repeatable)\r\n                             (or AGENT_BROWSER_INIT_SCRIPTS env, comma-separated)\r\n  --enable <feature>         Built-in init scripts: react-devtools (repeatable or comma-separated)\r\n                             (or AGENT_BROWSER_ENABLE env)\r\n  --args <args>              Browser launch args, comma or newline separated (or AGENT_BROWSER_ARGS)\r\n                             e.g., --args \"--no-sandbox,--disable-blink-features=AutomationControlled\"\r\n  --user-agent <ua>          Custom User-Agent (or AGENT_BROWSER_USER_AGENT)\r\n  --proxy <server>           Proxy server URL (or AGENT_BROWSER_PROXY, HTTP_PROXY, HTTPS_PROXY, ALL_PROXY)\r\n                             Supports authenticated proxies: --proxy \"http://user:pass@127.0.0.1:7890\"\r\n  --proxy-bypass <hosts>     Bypass proxy for these hosts (or AGENT_BROWSER_PROXY_BYPASS, NO_PROXY)\r\n                             e.g., --proxy-bypass \"localhost,*.internal.com\"\r\n  --ignore-https-errors      Ignore HTTPS certificate errors\r\n  --ca-cert <path>           Trust a specific CA certificate for HTTPS interception proxies\r\n                             (or AGENT_BROWSER_CA_CERT; local Chromium on Linux; install --with-deps provides certutil)\r\n  --no-ca-cert               Clear CA trust retained by the running browser session\r\n  --allow-file-access        Allow file:// URLs to access local files (Chromium only)\r\n  --hide-scrollbars <bool>   Hide native scrollbars in headless Chromium screenshots (default: true)\r\n                             Use --hide-scrollbars false to keep scrollbars visible\r\n  -p, --provider <name>      Browser provider: ios, browserbase, kernel, browseruse, browserless, agentcore, or plugin name\r\n  --device <name>            iOS device name (e.g., \"iPhone 15 Pro\")\r\n  --json                     JSON output\r\n  --annotate                 Annotated screenshot with numbered labels and legend\r\n  --screenshot-dir <path>    Default screenshot output directory (or AGENT_BROWSER_SCREENSHOT_DIR)\r\n  --screenshot-quality <n>   JPEG quality 0-100; ignored for PNG (or AGENT_BROWSER_SCREENSHOT_QUALITY)\r\n  --screenshot-format <fmt>  Screenshot format: png, jpeg (or AGENT_BROWSER_SCREENSHOT_FORMAT)\r\n  --input-mode <mode>        Session pointer movement: instant (default), smooth, human\r\n  --headed                   Show browser window (not headless) (or AGENT_BROWSER_HEADED env)\r\n  --webgpu                   Enable WebGPU; uses SwiftShader software Vulkan on Linux, no GPU required (or AGENT_BROWSER_WEBGPU env)\r\n  --no-webmcp                Disable default experimental WebMCP support for locally launched Chrome\r\n                             (or AGENT_BROWSER_NO_WEBMCP env)\r\n  --cdp <port|url>           Connect via CDP; root WebSocket query slash is optional\r\n  --pin-tab                  Pin the session to its bound tab (or AGENT_BROWSER_PIN_TAB env)\r\n                             Commands fail with a tab_gone error instead of falling back\r\n                             to another tab when the bound tab is closed. JSON includes\r\n                             data.targetId and optional sanitized data.lastUrl. Sticky per session.\r\n  --no-pin-tab               Disable a sticky pin previously enabled with --pin-tab\r\n  --color-scheme <scheme>    Color scheme: dark, light, no-preference (or AGENT_BROWSER_COLOR_SCHEME)\r\n  --download-path <path>     Default download directory (or AGENT_BROWSER_DOWNLOAD_PATH)\r\n  --content-boundaries       Wrap page output in boundary markers (or AGENT_BROWSER_CONTENT_BOUNDARIES)\r\n  --max-output <chars>       Truncate page output to N chars (or AGENT_BROWSER_MAX_OUTPUT)\r\n  --allowed-domains <list>   Restrict network domains; rejects CDP, auto-connect, profiles, restore/state replay, direct-page providers, unsafe startup args, iOS/Safari (or AGENT_BROWSER_ALLOWED_DOMAINS)\r\n  --action-policy <path>     Action policy JSON file (or AGENT_BROWSER_ACTION_POLICY)\r\n  --confirm-actions <list>   Categories requiring confirmation (or AGENT_BROWSER_CONFIRM_ACTIONS)\r\n  --confirm-interactive      Interactive confirmation prompts; auto-denies if stdin is not a TTY (or AGENT_BROWSER_CONFIRM_INTERACTIVE)\r\n  --engine <name>            Browser engine: chrome (default), lightpanda (or AGENT_BROWSER_ENGINE)\r\n  --idle-timeout <time>      Shut down daemon after inactivity: 10s, 3m, 1h, or raw ms\r\n                             (default: 1h; 0 disables; dashboard input resets the timer)\r\n  --no-auto-dialog           Disable automatic dismissal of alert/beforeunload dialogs (or AGENT_BROWSER_NO_AUTO_DIALOG)\r\n  --model <name>             AI model for chat (or AI_GATEWAY_MODEL env)\r\n  -v, --verbose              Show tool commands and their raw output\r\n  -q, --quiet                Show only AI text responses (hide tool calls)\r\n  --config <path>            Use a custom config file (or AGENT_BROWSER_CONFIG env)\r\n  --debug                    Debug output\r\n  --version, -V              Show version\r\n\r\nConfiguration:\r\n  agent-browser looks for agent-browser.json in these locations (lowest to highest priority):\r\n    1. ~/.agent-browser/config.json      User-level defaults\r\n    2. ./agent-browser.json              Project-level overrides\r\n    3. Environment variables             Override config file values\r\n    4. CLI flags                         Override everything\r\n\r\n  Use --config <path> to load a specific config file instead of the defaults.\r\n  If --config points to a missing or invalid file, agent-browser exits with an error.\r\n\r\n  Boolean flags accept an optional true/false value to override config:\r\n    --headed           (same as --headed true)\r\n    --headed false     (disables \"headed\": true from config)\r\n    --hide-scrollbars false (keeps native scrollbars visible in headless Chromium screenshots)\r\n\r\n  Extensions from user and project configs are merged (not replaced).\r\n\r\n  On Windows, headless Chrome runs on a private desktop to prevent stray desktop\r\n  rectangles. Owned Chrome processes close with their daemon, even if it is killed.\r\n  Headed browsers use the interactive desktop; externally connected browsers are not owned.\r\n\r\n  Example agent-browser.json:\r\n    {\"headed\": true, \"hideScrollbars\": false, \"proxy\": \"http://localhost:8080\"}\r\n\r\n  Plugin example:\r\n    {\"plugins\":[{\"name\":\"vault\",\"command\":\"agent-browser-plugin-vault\",\"capabilities\":[\"credential.read\"]},{\"name\":\"stealth\",\"command\":\"agent-browser-plugin-stealth\",\"capabilities\":[\"launch.mutate\"]}]}\r\n\r\nEnvironment:\r\n  AGENT_BROWSER_CONFIG           Path to config file (or use --config)\r\n  AGENT_BROWSER_SESSION          Session name (default: \"default\")\r\n  AGENT_BROWSER_NAMESPACE        Namespace for daemon sockets and restore state\r\n  AGENT_BROWSER_RESTORE          Auto-save/restore persistence key\r\n  AGENT_BROWSER_RESTORE_SAVE     Restore save policy: auto, always, never\r\n  AGENT_BROWSER_AUTOSAVE_INTERVAL_MS Min ms between periodic session autosaves (default: 30000, 0 disables)\r\n  AGENT_BROWSER_RESTORE_CHECK_URL URL pattern restored state must match\r\n  AGENT_BROWSER_RESTORE_CHECK_TEXT Page text restored state must contain\r\n  AGENT_BROWSER_RESTORE_CHECK_FN JS expression restored state must satisfy\r\n  AGENT_BROWSER_SESSION_NAME     Legacy auto-save/restore state persistence name\r\n  AGENT_BROWSER_ENCRYPTION_KEY   64-char hex key for AES-256-GCM state encryption\r\n  AGENT_BROWSER_STATE_EXPIRE_DAYS Auto-delete states older than N days (default: 30)\r\n  AGENT_BROWSER_EXECUTABLE_PATH  Custom browser executable path\r\n  AGENT_BROWSER_EXTENSIONS       Comma-separated browser extension paths\r\n  AGENT_BROWSER_INIT_SCRIPTS     Comma-separated paths to page init scripts\r\n  AGENT_BROWSER_ENABLE           Comma-separated built-in init script features (e.g. react-devtools)\r\n  AGENT_BROWSER_HEADED           Show browser window (not headless)\r\n  AGENT_BROWSER_NO_XVFB          Disable automatic Xvfb for headed mode on displayless Linux hosts\r\n  AGENT_BROWSER_WEBGPU           Enable WebGPU (SwiftShader software Vulkan on Linux)\r\n  AGENT_BROWSER_JSON             JSON output\r\n  AGENT_BROWSER_ANNOTATE         Annotated screenshot with numbered labels and legend\r\n  AGENT_BROWSER_DEBUG            Debug output\r\n  AGENT_BROWSER_IGNORE_HTTPS_ERRORS Ignore HTTPS certificate errors\r\n  AGENT_BROWSER_CA_CERT          Path to CA certificate to trust (HTTPS interception proxies)\r\n  AGENT_BROWSER_CLEAR_CA_CERT    Clear CA trust retained by the running browser session\r\n  AGENT_BROWSER_PROVIDER         Browser provider (ios, browserbase, kernel, browseruse, browserless, agentcore, or plugin name)\r\n  AGENT_BROWSER_AUTO_CONNECT     Auto-discover and connect to running Chrome\r\n  AGENT_BROWSER_PIN_TAB          Pin the session to its bound tab (strict tab binding)\r\n  AGENT_BROWSER_ALLOW_FILE_ACCESS Allow file:// URLs to access local files\r\n  AGENT_BROWSER_HIDE_SCROLLBARS  Hide scrollbars in headless Chromium screenshots (default: true)\r\n  AGENT_BROWSER_COLOR_SCHEME     Color scheme preference (dark, light, no-preference)\r\n  AGENT_BROWSER_DOWNLOAD_PATH    Default download directory for browser downloads\r\n  AGENT_BROWSER_DEFAULT_TIMEOUT  Default action timeout in ms (default: 25000)\r\n  AGENT_BROWSER_SESSION_NAME     Legacy auto-save/load state persistence name\r\n  AGENT_BROWSER_STATE_EXPIRE_DAYS Auto-delete saved states older than N days (default: 30)\r\n  AGENT_BROWSER_ENCRYPTION_KEY   64-char hex key for AES-256-GCM session encryption\r\n  AGENT_BROWSER_STREAM_PORT      Override WebSocket streaming port (default: OS-assigned)\r\n  AGENT_BROWSER_STREAM_QUALITY   JPEG quality 0-100 (default: 80)\r\n  AGENT_BROWSER_STREAM_MAX_WIDTH  Cap frame width in pixels (default: the viewport)\r\n  AGENT_BROWSER_STREAM_MAX_HEIGHT Cap frame height in pixels (default: the viewport)\r\n  AGENT_BROWSER_DASHBOARD_ALLOWED_ORIGINS\r\n                                 Comma-separated exact HTTPS origins allowed for a reverse-proxied dashboard\r\n  AGENT_BROWSER_IDLE_TIMEOUT_MS  Auto-shutdown daemon after N ms of inactivity (default: 3600000 = 1h; 0 disables)\r\n                                 Dashboard input resets the timer; headed, Safari/iOS WebDriver, and user-attached browsers are exempt from the default\r\n                                 Provider-owned cloud browsers remain eligible for default cleanup\r\n  AGENT_BROWSER_IOS_DEVICE       Default iOS device name\r\n  AGENT_BROWSER_IOS_UDID         Default iOS device UDID\r\n  AGENT_BROWSER_CONTENT_BOUNDARIES Wrap page output in boundary markers\r\n  AGENT_BROWSER_MAX_OUTPUT       Max characters for page output\r\n  AGENT_BROWSER_ALLOWED_DOMAINS  Comma-separated allowed domain patterns; requires a fresh controllable browser context without profile/session startup args, restore/state replay, or direct-page provider plugins\r\n  AGENT_BROWSER_ACTION_POLICY    Path to action policy JSON file\r\n  AGENT_BROWSER_CONFIRM_ACTIONS  Action categories requiring confirmation\r\n  AGENT_BROWSER_CONFIRM_INTERACTIVE Enable interactive confirmation prompts\r\n  AGENT_BROWSER_NO_AUTO_DIALOG   Disable automatic dismissal of alert/beforeunload dialogs\r\n  AGENT_BROWSER_ENGINE           Browser engine: chrome (default), lightpanda\r\n  AGENT_BROWSER_PLUGINS          JSON plugin registry override\r\n  HTTP_PROXY / HTTPS_PROXY       Standard proxy env vars (fallback if AGENT_BROWSER_PROXY not set)\r\n  ALL_PROXY                      SOCKS proxy (fallback for proxy)\r\n  NO_PROXY                       Bypass proxy for hosts (fallback for proxy-bypass)\r\n  AGENT_BROWSER_SCREENSHOT_DIR   Default screenshot output directory\r\n  AGENT_BROWSER_SCREENSHOT_QUALITY JPEG quality 0-100\r\n  AGENT_BROWSER_SCREENSHOT_FORMAT Screenshot format: png, jpeg\r\n  AI_GATEWAY_URL                 Vercel AI Gateway base URL (default: https://ai-gateway.vercel.sh)\r\n  AI_GATEWAY_API_KEY             API key for the AI Gateway (enables chat command and dashboard AI chat)\r\n  AI_GATEWAY_MODEL               Default AI model (default: anthropic/claude-sonnet-4.6, or --model flag)\r\n\r\nInstall:\r\n  npm install -g agent-browser           # npm\r\n  brew install agent-browser             # Homebrew\r\n  cargo install agent-browser            # Cargo\r\n  agent-browser install                  # Download Chrome (first time)\r\n\r\nExamples:\r\n  agent-browser open example.com\r\n  agent-browser snapshot -i              # Interactive elements only\r\n  agent-browser click @e2                # Click by ref from snapshot\r\n  agent-browser fill @e3 \"test@example.com\"\r\n  agent-browser find role button click --name Submit\r\n  agent-browser get text @e1\r\n  agent-browser screenshot --full\r\n  agent-browser screenshot --annotate    # Labeled screenshot for vision models\r\n  agent-browser wait 2000               # Wait for slow pages to settle\r\n  agent-browser --cdp 9222 snapshot      # Connect via CDP port\r\n  agent-browser --cdp 9222 --pin-tab open example.com  # Pin session to its own tab\r\n  agent-browser --auto-connect snapshot  # Auto-discover running Chrome\r\n  agent-browser stream enable            # Start runtime streaming on an auto-selected port\r\n  agent-browser stream status            # Inspect runtime streaming state\r\n  agent-browser --color-scheme dark open example.com  # Dark mode\r\n  agent-browser --profile Default open gmail.com        # Reuse Chrome login state\r\n  agent-browser --profile ~/.myapp open example.com    # Persistent custom profile\r\n  agent-browser profiles                               # List available Chrome profiles\r\n  SESSION=\"$(agent-browser session id --scope worktree --prefix myapp)\"\r\n  agent-browser --session \"$SESSION\" --restore open example.com  # Auto-save/restore state\r\n  agent-browser session info --json                    # Inspect daemon and restore status\r\n  agent-browser chat \"open google.com and search for cats\"  # AI chat (single-shot)\r\n  agent-browser chat                                        # AI chat (interactive REPL)\r\n  agent-browser -q chat \"summarize this page\"               # Quiet mode (text only)\r\n\r\nCommand Chaining:\r\n  Chain commands with && in a single shell call (browser persists via daemon):\r\n\r\n  agent-browser open example.com && agent-browser snapshot -i\r\n  agent-browser fill @e1 \"user@example.com\" && agent-browser fill @e2 \"pass\" && agent-browser click @e3\r\n  agent-browser open example.com && agent-browser screenshot\r\n\r\niOS Simulator (requires Xcode and Appium):\r\n  agent-browser -p ios open example.com                    # Use default iPhone\r\n  agent-browser -p ios --device \"iPhone 15 Pro\" open url   # Specific device\r\n  agent-browser -p ios device list                         # List simulators\r\n  agent-browser -p ios swipe up                            # Swipe gesture\r\n  agent-browser -p ios tap @e1                             # Touch element\r\n\r\n",
+      "started_utc": "2026-09-21T01:14:51.9302043Z",
+      "args": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "note": "First daemon-launch command used a PowerShell Out-String capture; CLI child had exited while browser daemon remained, but capture did not return. Interrupted only this task PowerShell PID52968 after checking its command line. Browser command completion was not yet asserted; queued open/wait/snapshot/screenshot did not run.",
+      "status": "wrapper_interrupted_without_output",
+      "args": [
+        "set",
+        "viewport",
+        "1440",
+        "1000"
+      ],
+      "raw_output": ""
+    },
+    {
+      "note": "Direct CLI read after interrupting only the capture wrapper.",
+      "raw_output": "about:blank",
+      "args": [
+        "get",
+        "url"
+      ],
+      "exit_code": 0
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:17:38.6391519Z",
+      "args": [
+        "set",
+        "viewport",
+        "1440",
+        "1000"
+      ],
+      "exit_code": 0
+    },
+    {
+      "raw_output": "✓ 测试题会不会已经被学过 | 零基础入门大模型\r\n  http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination\r\n",
+      "started_utc": "2026-09-21T01:17:39.6873474Z",
+      "args": [
+        "open",
+        "http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination"
+      ],
+      "exit_code": 0
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:17:41.1343485Z",
+      "args": [
+        "wait",
+        "--load",
+        "networkidle"
+      ],
+      "exit_code": 0
+    },
+    {
+      "raw_output": "- link \"跳到正文\" [ref=e1]\r\n- link \"零基础入门大模型\" [ref=e3]\r\n- button \"搜索教程\" [ref=e18]\r\n- navigation \"Main Navigation\" [ref=e19]\r\n  - link \"系统课程\" [ref=e109]\r\n  - link \"模型专题\" [ref=e110]\r\n  - link \"论文带读\" [ref=e111]\r\n  - link \"实验手册\" [ref=e112]\r\n  - link \"资源对照\" [ref=e113]\r\n  - link \"我的阅读\" [ref=e114]\r\n- switch \"切换为深色\" [checked=false, ref=e20]\r\n- link \"github\" [ref=e21]\r\n- navigation \"Sidebar Navigation\" [ref=e2]\r\n  - generic \"系统课程\" [ref=e4] clickable [cursor:pointer, tabindex]\r\n    - link \"系统课程\" [ref=e22]\r\n      - heading \"系统课程\" [level=2, ref=e115]\r\n    - button \"toggle section\" [ref=e23]\r\n  - button \"第一编 · 认识大模型 toggle section\" [ref=e24]\r\n    - heading \"第一编 · 认识大模型\" [level=3, ref=e116]\r\n    - button \"toggle section\" [ref=e117]\r\n  - button \"第二编 · 电脑与 Python toggle section\" [ref=e25]\r\n    - heading \"第二编 · 电脑与 Python\" [level=3, ref=e118]\r\n    - button \"toggle section\" [ref=e119]\r\n  - button \"第三编 · 数学与机器学习 toggle section\" [ref=e26]\r\n    - heading \"第三编 · 数学与机器学习\" [level=3, ref=e120]\r\n    - button \"toggle section\" [ref=e121]\r\n  - button \"第四编 · 神经网络与 PyTorch toggle section\" [ref=e27]\r\n    - heading \"第四编 · 神经网络与 PyTorch\" [level=3, ref=e122]\r\n    - button \"toggle section\" [ref=e123]\r\n  - button \"第五编 · 文字与语言建模 toggle section\" [ref=e28]\r\n    - heading \"第五编 · 文字与语言建模\" [level=3, ref=e124]\r\n    - button \"toggle section\" [ref=e125]\r\n  - button \"第六编 · Transformer 的形成与实现 toggle section\" [ref=e29]\r\n    - heading \"第六编 · Transformer 的形成与实现\" [level=3, ref=e126]\r\n    - button \"toggle section\" [ref=e127]\r\n  - button \"第七编 · 从零训练小模型 toggle section\" [ref=e30]\r\n    - heading \"第七编 · 从零训练小模型\" [level=3, ref=e128]\r\n    - button \"toggle section\" [ref=e129]\r\n  - button \"第八编 · 数据工程与预训练 toggle section\" [ref=e31]\r\n    - heading \"第八编 · 数据工程与预训练\" [level=3, ref=e130]\r\n    - button \"toggle section\" [ref=e131]\r\n  - button \"第九编 · 现代架构与规模规律 toggle section\" [ref=e32]\r\n    - heading \"第九编 · 现代架构与规模规律\" [level=3, ref=e132]\r\n    - button \"toggle section\" [ref=e133]\r\n  - button \"第十编 · 微调与后训练 toggle section\" [ref=e33]\r\n    - heading \"第十编 · 微调与后训练\" [level=3, ref=e134]\r\n    - button \"toggle section\" [ref=e135]\r\n  - button \"第十一编 · 强化学习与推理模型 toggle section\" [ref=e34]\r\n    - heading \"第十一编 · 强化学习与推理模型\" [level=3, ref=e136]\r\n    - button \"toggle section\" [ref=e137]\r\n  - button \"第十二编 · 训练系统与资源核算 toggle section\" [ref=e35]\r\n    - heading \"第十二编 · 训练系统与资源核算\" [level=3, ref=e138]\r\n    - button \"toggle section\" [ref=e139]\r\n  - button \"第十三编 · 推理与端侧部署 toggle section\" [ref=e36]\r\n    - heading \"第十三编 · 推理与端侧部署\" [level=3, ref=e140]\r\n    - button \"toggle section\" [ref=e141]\r\n  - button \"第十四编 · 知道模型哪里会，哪里不会 toggle section\" [ref=e37]\r\n    - heading \"第十四编 · 知道模型哪里会，哪里不会\" [level=3, ref=e142]\r\n    - button \"toggle section\" [ref=e143]\r\n  - link \"为学习助手写一份可执行的考卷\" [ref=e144]\r\n  - link \"两个loss，先问是不是同一道题\" [ref=e145]\r\n  - link \"答案怎样从文本变成分数\" [ref=e146]\r\n  - link \"测试题会不会已经被学过\" [ref=e147]\r\n  - generic \"模型专题\" [ref=e5] clickable [cursor:pointer, tabindex]\r\n    - link \"模型专题\" [ref=e38]\r\n      - heading \"模型专题\" [level=2, ref=e148]\r\n    - button \"toggle section\" [ref=e39]\r\n  - generic \"论文带读\" [ref=e6] clickable [cursor:pointer, tabindex]\r\n    - link \"论文带读\" [ref=e40]\r\n      - heading \"论文带读\" [level=2, ref=e149]\r\n    - button \"toggle section\" [ref=e41]\r\n  - generic \"实验手册\" [ref=e7] clickable [cursor:pointer, tabindex]\r\n    - link \"实验手册\" [ref=e42]\r\n      - heading \"实验手册\" [level=2, ref=e150]\r\n    - button \"toggle section\" [ref=e43]\r\n  - generic \"资源对照\" [ref=e8] clickable [cursor:pointer, tabindex]\r\n    - link \"资源对照\" [ref=e44]\r\n      - heading \"资源对照\" [level=2, ref=e151]\r\n    - button \"toggle section\" [ref=e45]\r\n- navigation \"这一页\" [ref=e9]\r\n  - heading \"这一页\" [level=2, ref=e152]\r\n  - link \"1．看到高分，先问这道题经历过什么\" [ref=e327]\r\n  - link \"1.1 学会一个知识，与提前接触考题\" [ref=e355]\r\n  - link \"1.2 “在训练目录里”不是历史的终点\" [ref=e356]\r\n  - link \"1.3 先写下你准备比较的系统\" [ref=e357]\r\n  - link \"2．画出从原文到训练和回答的箭头\" [ref=e328]\r\n  - link \"2.1 一份讲义可能有多条去向\" [ref=e358]\r\n  - link \"2.2 教师改写，不能切断父来源\" [ref=e359]\r\n  - link \"2.3 奖励和选择，也会传递测试信息\" [ref=e360]\r\n  - link \"2.4 检索与示范，要放回任务约定里判断\" [ref=e361]\r\n  - link \"3．先追来源，再看文字像不像\" [ref=e329]\r\n  - link \"3.1 同一个父源，比文件名更重要\" [ref=e362]\r\n  - link \"3.2 一个 hash，负责哪件事\" [ref=e363]\r\n  - link \"3.3 三种状态应分别保留\" [ref=e364]\r\n  - link \"4．检测器找到了什么，又没有找什么\" [ref=e330]\r\n  - link \"4.1 先说清比较单位\" [ref=e365]\r\n  - link \"4.2 旧报告为什么抓到 r15，却放过 r16\" [ref=e366]\r\n  - link \"4.3 相似不等于可以互相替代\" [ref=e367]\r\n  - link \"4.4 没有训练数据时，能否问模型本身\" [ref=e368]\r\n  - link \"4.5 为什么前提是可交换，而不是所有排列同分\" [ref=e369]\r\n  - link \"4.6 整体置换与分片，问的是不同的统计问题\" [ref=e370]\r\n  - link \"4.7 有保证的检验，也有明确的漏检范围\" [ref=e371]\r\n  - link \"5．有重合，不等于已经算出虚高了几分\" [ref=e331]\r\n  - link \"5.1 两个子组的差值，可能还混着难度差\" [ref=e372]\r\n  - link \"5.2 受控暴露实验，试着回答另一件事\" [ref=e373]\r\n  - link \"5.3 暴露、记忆与利用，不应揉成一个标签\" [ref=e374]\r\n  - link \"6．保留集靠用途和历史维护\" [ref=e332]\r\n  - link \"6.1 先保留用途，再保留一份文件\" [ref=e375]\r\n  - link \"6.2 版本记录要把系统与材料一起钉住\" [ref=e376]\r\n  - link \"6.3 删除重复文件，不会倒转已经发生的学习\" [ref=e377]\r\n  - link \"6.4 新生成和新发表，也要追上游\" [ref=e378]\r\n  - link \"7．交付一份能追查的比较说明\" [ref=e333]\r\n  - link \"7.1 先用已有文件完成一次阅读练习\" [ref=e379]\r\n  - link \"7.2 把“发现、含义、未知”分三句写\" [ref=e380]\r\n  - link \"7.3 让结论停在证据能到的地方\" [ref=e381]\r\n  - link \"7.4 练习 1：改了名字，是否就成了新题\" [ref=e382]\r\n  - link \"7.5 练习 2：答对常识就能判“背题”吗\" [ref=e383]\r\n  - link \"7.6 练习 3：“没有命中”是哪一种没有\" [ref=e384]\r\n  - link \"7.7 练习 4：检索到答案，一定违规吗\" [ref=e385]\r\n  - link \"7.8 练习 5：子组差值就是污染收益吗\" [ref=e386]\r\n  - link \"7.9 练习 6：修好后，旧 test 还能怎样用\" [ref=e387]\r\n- button \"收藏本篇\" [ref=e10]\r\n- button \"阅读设置\" [expanded=false, ref=e11]\r\n- link \"答案怎样从文本变成分数\" [ref=e12]\r\n- link \"为学习助手写一份可执行的考卷\" [ref=e13]\r\n- link \"数据划分与泛化：验证集为什么不能只是换几行\" [ref=e14]\r\n- heading \"测试题会不会已经被学过 定位到“测试题会不会已经被学过”\" [level=1, ref=e46]\r\n  - link \"定位到“测试题会不会已经被学过”\" [ref=e153]\r\n- button \"复制代码\" [ref=e154]\r\n- generic \"课程自测原题：数组形状是二行三列，全部元素相加后得到几个数？参考答案：一个数。\" [ref=e155] focusable [tabindex]\r\n- button \"复制代码\" [ref=e156]\r\n- generic \"有一张两行、每行三个元素的表，把六个数合起来求总和，结果是一个标量。这就是那道自测题的答案。\" [ref=e157] focusable [tabindex]\r\n- link \"把回答正确地变成分数\" [ref=e158]\r\n- heading \"1．看到高分，先问这道题经历过什么 定位到“1．看到高分，先问这道题经历过什么”\" [level=2, ref=e47]\r\n  - link \"定位到“1．看到高分，先问这道题经历过什么”\" [ref=e159]\r\n- heading \"1.1 学会一个知识，与提前接触考题 定位到“1.1 学会一个知识，与提前接触考题”\" [level=3, ref=e48]\r\n  - link \"定位到“1.1 学会一个知识，与提前接触考题”\" [ref=e160]\r\n- table \"观察能支持的判断还不能直接判断教材与考题都讲数组求和内容涉及共同知识模型是否见过这道具体题来源记录显示讲义由目标题及答案改写存在题级派生关系模型因此多答对了多少题某份候选语料含原题该版本候选库存在重合\" [ref=e49] focusable [tabindex]\r\n  - columnheader \"观察\" [ref=e334]\r\n  - columnheader \"能支持的判断\" [ref=e335]\r\n  - columnheader \"还不能直接判断\" [ref=e336]\r\n  - cell \"教材与考题都讲数组求和\" [ref=e213]\r\n  - cell \"内容涉及共同知识\" [ref=e214]\r\n  - cell \"模型是否见过这道具体题\" [ref=e215]\r\n  - cell \"来源记录显示讲义由目标题及答案改写\" [ref=e216]\r\n  - cell \"存在题级派生关系\" [ref=e217]\r\n  - cell \"模型因此多答对了多少题\" [ref=e218]\r\n  - cell \"某份候选语料含原题\" [ref=e219]\r\n  - cell \"该版本候选库存在重合\" [ref=e220]\r\n  - cell \"这份文本是否实际用于更新权重\" [ref=e221]\r\n  - cell \"模型复述了某段题目\" [ref=e222]\r\n  - cell \"当前条件下有这种生成行为\" [ref=e223]\r\n  - cell \"该文本完整的训练来源与暴露次数\" [ref=e224]\r\n- heading \"1.2 “在训练目录里”不是历史的终点 定位到“1.2 “在训练目录里”不是历史的终点”\" [level=3, ref=e50]\r\n  - link \"定位到“1.2 “在训练目录里”不是历史的终点”\" [ref=e161]\r\n- link \"GPT-3，§4与Appendix C\" [ref=e162]\r\n- heading \"1.3 先写下你准备比较的系统 定位到“1.3 先写下你准备比较的系统”\" [level=3, ref=e51]\r\n  - link \"定位到“1.3 先写下你准备比较的系统”\" [ref=e163]\r\n- heading \"2．画出从原文到训练和回答的箭头 定位到“2．画出从原文到训练和回答的箭头”\" [level=2, ref=e52]\r\n  - link \"定位到“2．画出从原文到训练和回答的箭头”\" [ref=e164]\r\n- heading \"2.1 一份讲义可能有多条去向 定位到“2.1 一份讲义可能有多条去向”\" [level=3, ref=e53]\r\n  - link \"定位到“2.1 一份讲义可能有多条去向”\" [ref=e165]\r\n- table \"事件具体发生的事应留下哪条关系H1开发者把原题和参考答案发给教师教师的完整输入指向原题版本H2教师返回改写讲义输出指向 H1 的输入与生成条件H3开发者挑选讲义，加入学生的监督微调（SFT）数据实际采\" [ref=e54] focusable [tabindex]\r\n  - columnheader \"事件\" [ref=e337]\r\n  - columnheader \"具体发生的事\" [ref=e338]\r\n  - columnheader \"应留下哪条关系\" [ref=e339]\r\n  - cell \"H1\" [ref=e225]\r\n  - cell \"开发者把原题和参考答案发给教师\" [ref=e226]\r\n  - cell \"教师的完整输入指向原题版本\" [ref=e227]\r\n  - cell \"H2\" [ref=e228]\r\n  - cell \"教师返回改写讲义\" [ref=e229]\r\n  - cell \"输出指向 H1 的输入与生成条件\" [ref=e230]\r\n  - cell \"H3\" [ref=e231]\r\n  - cell \"开发者挑选讲义，加入学生的监督微调（SFT）数据\" [ref=e232]\r\n  - cell \"实际采用的记录指向 H2，注明筛选和训练版本\" [ref=e233]\r\n  - cell \"H4\" [ref=e234]\r\n  - cell \"用目标题上的判分结果选择训练配方或奖励方案\" [ref=e235]\r\n  - cell \"反馈指向被选择的方案，不只保存最后赢家\" [ref=e236]\r\n  - cell \"H5\" [ref=e237]\r\n  - cell \"把讲义加入助手的检索库\" [ref=e238]\r\n  - cell \"索引版本指向原讲义及其父来源\" [ref=e239]\r\n  - cell \"H6\" [ref=e240]\r\n  - cell \"助手回答时取得讲义，或把原题放在示范里\" [ref=e241]\r\n  - cell \"本次完整上下文指向所用材料\" [ref=e242]\r\n  - cell \"H7\" [ref=e243]\r\n  - cell \"看过测试错误后修改提示并挑检查点\" [ref=e244]\r\n  - cell \"开发决定指向被查看的测试结果\" [ref=e245]\r\n  - cell \"H8\" [ref=e246]\r\n  - cell \"为下一轮准备保留题\" [ref=e247]\r\n  - cell \"新题指向源材料与隔离、访问记录\" [ref=e248]\r\n- heading \"2.2 教师改写，不能切断父来源 定位到“2.2 教师改写，不能切断父来源”\" [level=3, ref=e55]\r\n  - link \"定位到“2.2 教师改写，不能切断父来源”\" [ref=e166]\r\n- link \"跟着教师学习\" [ref=e167]\r\n- heading \"2.3 奖励和选择，也会传递测试信息 定位到“2.3 奖励和选择，也会传递测试信息”\" [level=3, ref=e56]\r\n  - link \"定位到“2.3 奖励和选择，也会传递测试信息”\" [ref=e168]\r\n- link \"奖励模型与偏好训练\" [ref=e169]\r\n- heading \"2.4 检索与示范，要放回任务约定里判断 定位到“2.4 检索与示范，要放回任务约定里判断”\" [level=3, ref=e57]\r\n  - link \"定位到“2.4 检索与示范，要放回任务约定里判断”\" [ref=e170]\r\n- heading \"3．先追来源，再看文字像不像 定位到“3．先追来源，再看文字像不像”\" [level=2, ref=e58]\r\n  - link \"定位到“3．先追来源，再看文字像不像”\" [ref=e171]\r\n- heading \"3.1 同一个父源，比文件名更重要 定位到“3.1 同一个父源，比文件名更重要”\" [level=3, ref=e59]\r\n  - link \"定位到“3.1 同一个父源，比文件名更重要”\" [ref=e172]\r\n- group \"公式，较宽时可左右滚动\" [ref=e60] focusable [tabindex]\r\n- link \"划分训练、验证和测试集\" [ref=e173]\r\n- heading \"3.2 一个 hash，负责哪件事 定位到“3.2 一个 hash，负责哪件事”\" [level=3, ref=e61]\r\n  - link \"定位到“3.2 一个 hash，负责哪件事”\" [ref=e174]\r\n- table \"信息主要回答的问题稳定 ID现在说的是哪条记录原始字节与 hash用的是哪一版内容，能否核对同一性父记录及变换输入这份内容从哪里来变换与筛选版本哪一步产生、保留或丢弃了它使用记录是否实际进入某次训练、\" [ref=e62] focusable [tabindex]\r\n  - columnheader \"信息\" [ref=e340]\r\n  - columnheader \"主要回答的问题\" [ref=e341]\r\n  - cell \"稳定 ID\" [ref=e249]\r\n  - cell \"现在说的是哪条记录\" [ref=e250]\r\n  - cell \"原始字节与 hash\" [ref=e251]\r\n  - cell \"用的是哪一版内容，能否核对同一性\" [ref=e252]\r\n  - cell \"父记录及变换输入\" [ref=e253]\r\n  - cell \"这份内容从哪里来\" [ref=e254]\r\n  - cell \"变换与筛选版本\" [ref=e255]\r\n  - cell \"哪一步产生、保留或丢弃了它\" [ref=e256]\r\n  - cell \"使用记录\" [ref=e257]\r\n  - cell \"是否实际进入某次训练、提示、索引或开发决定\" [ref=e258]\r\n  - cell \"模型及系统版本\" [ref=e259]\r\n  - cell \"这段历史影响的是哪一个被评测对象\" [ref=e260]\r\n- link \"数据来源与版本记录\" [ref=e175]\r\n- heading \"3.3 三种状态应分别保留 定位到“3.3 三种状态应分别保留”\" [level=3, ref=e63]\r\n  - link \"定位到“3.3 三种状态应分别保留”\" [ref=e176]\r\n- heading \"4．检测器找到了什么，又没有找什么 定位到“4．检测器找到了什么，又没有找什么”\" [level=2, ref=e64]\r\n  - link \"定位到“4．检测器找到了什么，又没有找什么”\" [ref=e177]\r\n- heading \"4.1 先说清比较单位 定位到“4.1 先说清比较单位”\" [level=3, ref=e65]\r\n  - link \"定位到“4.1 先说清比较单位”\" [ref=e178]\r\n- table \"检查方式比较的东西典型遗漏或误解原字节完全相同两个完整文件换编码或加一句话就不再完全相同规范化后完全相同两份处理后的全文能消除部分格式差异，仍不等于发现局部嵌入或改写局部连续片段重合明确长度的字符或词\" [ref=e66] focusable [tabindex]\r\n  - columnheader \"检查方式\" [ref=e342]\r\n  - columnheader \"比较的东西\" [ref=e343]\r\n  - columnheader \"典型遗漏或误解\" [ref=e344]\r\n  - cell \"原字节完全相同\" [ref=e261]\r\n  - cell \"两个完整文件\" [ref=e262]\r\n  - cell \"换编码或加一句话就不再完全相同\" [ref=e263]\r\n  - cell \"规范化后完全相同\" [ref=e264]\r\n  - cell \"两份处理后的全文\" [ref=e265]\r\n  - cell \"能消除部分格式差异，仍不等于发现局部嵌入或改写\" [ref=e266]\r\n  - cell \"局部连续片段重合\" [ref=e267]\r\n  - cell \"明确长度的字符或词元片段\" [ref=e268]\r\n  - cell \"一般教材句子也可能命中；换说法可能漏掉\" [ref=e269]\r\n  - cell \"近重复相似度\" [ref=e270]\r\n  - cell \"指定表示下的两份记录\" [ref=e271]\r\n  - cell \"数值很高仍可能差一个关键条件；数值低也可能同题改写\" [ref=e272]\r\n  - cell \"原次序似然检验\" [ref=e273]\r\n  - cell \"模型对一组样本排列的评分\" [ref=e274]\r\n  - cell \"需要额外接口和统计前提，主要寻找原次序留下的信号\" [ref=e275]\r\n- link \"数据清理与去重\" [ref=e179]\r\n- heading \"4.2 旧报告为什么抓到 r15，却放过 r16 定位到“4.2 旧报告为什么抓到 r15，却放过 r16”\" [level=3, ref=e67]\r\n  - link \"定位到“4.2 旧报告为什么抓到 r15，却放过 r16”\" [ref=e180]\r\n- button \"复制代码\" [ref=e181]\r\n- generic \"数组形状是二行三\\n加后得到几个数？\" [ref=e182] focusable [tabindex]\r\n- table \"记录保存的处理结果结合人工材料能说什么r15quarantine_overlap，找到已知参照片段现行规则确实隔离了这个原题嵌入例r16keep，分入 train 候选集同题改写没有被这项参照检查挡住\" [ref=e68] focusable [tabindex]\r\n  - columnheader \"记录\" [ref=e345]\r\n  - columnheader \"保存的处理结果\" [ref=e346]\r\n  - columnheader \"结合人工材料能说什么\" [ref=e347]\r\n  - cell \"r15\" [ref=e276]\r\n  - cell \"quarantine_overlap，找到已知参照片段\" [ref=e277]\r\n  - cell \"现行规则确实隔离了这个原题嵌入例\" [ref=e278]\r\n  - cell \"r16\" [ref=e279]\r\n  - cell \"keep，分入 train 候选集\" [ref=e280]\r\n  - cell \"同题改写没有被这项参照检查挡住\" [ref=e281]\r\n- heading \"4.3 相似不等于可以互相替代 定位到“4.3 相似不等于可以互相替代”\" [level=3, ref=e69]\r\n  - link \"定位到“4.3 相似不等于可以互相替代”\" [ref=e183]\r\n- heading \"4.4 没有训练数据时，能否问模型本身 定位到“4.4 没有训练数据时，能否问模型本身”\" [level=3, ref=e70]\r\n  - link \"定位到“4.4 没有训练数据时，能否问模型本身”\" [ref=e184]\r\n- link \"固定 v2 论文，§2–3\" [ref=e185]\r\n- group \"公式，较宽时可左右滚动\" [ref=e71] focusable [tabindex]\r\n- heading \"4.5 为什么前提是可交换，而不是所有排列同分 定位到“4.5 为什么前提是可交换，而不是所有排列同分”\" [level=3, ref=e72]\r\n  - link \"定位到“4.5 为什么前提是可交换，而不是所有排列同分”\" [ref=e186]\r\n- group \"公式，较宽时可左右滚动\" [ref=e73] focusable [tabindex]\r\n- group \"公式，较宽时可左右滚动\" [ref=e74] focusable [tabindex]\r\n- group \"公式，较宽时可左右滚动\" [ref=e75] focusable [tabindex]\r\n- group \"公式，较宽时可左右滚动\" [ref=e76] focusable [tabindex]\r\n- heading \"4.6 整体置换与分片，问的是不同的统计问题 定位到“4.6 整体置换与分片，问的是不同的统计问题”\" [level=3, ref=e77]\r\n  - link \"定位到“4.6 整体置换与分片，问的是不同的统计问题”\" [ref=e187]\r\n- group \"公式，较宽时可左右滚动\" [ref=e78] focusable [tabindex]\r\n- group \"公式，较宽时可左右滚动\" [ref=e79] focusable [tabindex]\r\n- group \"公式，较宽时可左右滚动\" [ref=e80] focusable [tabindex]\r\n- heading \"4.7 有保证的检验，也有明确的漏检范围 定位到“4.7 有保证的检验，也有明确的漏检范围”\" [level=3, ref=e81]\r\n  - link \"定位到“4.7 有保证的检验，也有明确的漏检范围”\" [ref=e188]\r\n- link \"§4与§6\" [ref=e189]\r\n- heading \"5．有重合，不等于已经算出虚高了几分 定位到“5．有重合，不等于已经算出虚高了几分”\" [level=2, ref=e82]\r\n  - link \"定位到“5．有重合，不等于已经算出虚高了几分”\" [ref=e190]\r\n- heading \"5.1 两个子组的差值，可能还混着难度差 定位到“5.1 两个子组的差值，可能还混着难度差”\" [level=3, ref=e83]\r\n  - link \"定位到“5.1 两个子组的差值，可能还混着难度差”\" [ref=e191]\r\n- group \"公式，较宽时可左右滚动\" [ref=e84] focusable [tabindex]\r\n- group \"公式，较宽时可左右滚动\" [ref=e85] focusable [tabindex]\r\n- link \"GPT-3，§4与Appendix C\" [ref=e192]\r\n- heading \"5.2 受控暴露实验，试着回答另一件事 定位到“5.2 受控暴露实验，试着回答另一件事”\" [level=3, ref=e86]\r\n  - link \"定位到“5.2 受控暴露实验，试着回答另一件事”\" [ref=e193]\r\n- link \"固定 v5 报告的污染诊断\" [ref=e194]\r\n- heading \"5.3 暴露、记忆与利用，不应揉成一个标签 定位到“5.3 暴露、记忆与利用，不应揉成一个标签”\" [level=3, ref=e87]\r\n  - link \"定位到“5.3 暴露、记忆与利用，不应揉成一个标签”\" [ref=e195]\r\n- heading \"6．保留集靠用途和历史维护 定位到“6．保留集靠用途和历史维护”\" [level=2, ref=e88]\r\n  - link \"定位到“6．保留集靠用途和历史维护”\" [ref=e196]\r\n- heading \"6.1 先保留用途，再保留一份文件 定位到“6.1 先保留用途，再保留一份文件”\" [level=3, ref=e89]\r\n  - link \"定位到“6.1 先保留用途，再保留一份文件”\" [ref=e197]\r\n- table \"用途可以怎样使用报告时怎样称呼公开演示学习题型、解释准则、排查程序演示与开发诊断，不是未知题泛化证据开发验证比较提示、阈值、检查点和训练方案明确已参与开发选择已知回归修复后检查旧问题是否再出现对这些已\" [ref=e90] focusable [tabindex]\r\n  - columnheader \"用途\" [ref=e348]\r\n  - columnheader \"可以怎样使用\" [ref=e349]\r\n  - columnheader \"报告时怎样称呼\" [ref=e350]\r\n  - cell \"公开演示\" [ref=e282]\r\n  - cell \"学习题型、解释准则、排查程序\" [ref=e283]\r\n  - cell \"演示与开发诊断，不是未知题泛化证据\" [ref=e284]\r\n  - cell \"开发验证\" [ref=e285]\r\n  - cell \"比较提示、阈值、检查点和训练方案\" [ref=e286]\r\n  - cell \"明确已参与开发选择\" [ref=e287]\r\n  - cell \"已知回归\" [ref=e288]\r\n  - cell \"修复后检查旧问题是否再出现\" [ref=e289]\r\n  - cell \"对这些已知问题的回归结果\" [ref=e290]\r\n  - cell \"当前轮次的保留评测\" [ref=e291]\r\n  - cell \"在方案冻结后按预定协议评测\" [ref=e292]\r\n  - cell \"相对于本轮开发过程的保留结果\" [ref=e293]\r\n- heading \"6.2 版本记录要把系统与材料一起钉住 定位到“6.2 版本记录要把系统与材料一起钉住”\" [level=3, ref=e91]\r\n  - link \"定位到“6.2 版本记录要把系统与材料一起钉住”\" [ref=e198]\r\n- link \"适配后检查旧能力\" [ref=e199]\r\n- heading \"6.3 删除重复文件，不会倒转已经发生的学习 定位到“6.3 删除重复文件，不会倒转已经发生的学习”\" [level=3, ref=e92]\r\n  - link \"定位到“6.3 删除重复文件，不会倒转已经发生的学习”\" [ref=e200]\r\n- heading \"6.4 新生成和新发表，也要追上游 定位到“6.4 新生成和新发表，也要追上游”\" [level=3, ref=e93]\r\n  - link \"定位到“6.4 新生成和新发表，也要追上游”\" [ref=e201]\r\n- link \"任务考卷的使用条件\" [ref=e202]\r\n- heading \"7．交付一份能追查的比较说明 定位到“7．交付一份能追查的比较说明”\" [level=2, ref=e94]\r\n  - link \"定位到“7．交付一份能追查的比较说明”\" [ref=e203]\r\n- heading \"7.1 先用已有文件完成一次阅读练习 定位到“7.1 先用已有文件完成一次阅读练习”\" [level=3, ref=e95]\r\n  - link \"定位到“7.1 先用已有文件完成一次阅读练习”\" [ref=e204]\r\n- table \"文件本次看什么labs/34-data-pipeline/data/evaluation-reference.jsonleval-array-sum 的准确题文与原创身份labs/34-data-pi\" [ref=e96] focusable [tabindex]\r\n  - columnheader \"文件\" [ref=e351]\r\n  - columnheader \"本次看什么\" [ref=e352]\r\n  - cell \"labs/34-data-pipeline/data/evaluation-reference.jsonl\" [ref=e294]\r\n  - cell \"eval-array-sum 的准确题文与原创身份\" [ref=e295]\r\n  - cell \"labs/34-data-pipeline/data/raw/r15.bin\" [ref=e296]\r\n  - cell \"原题和参考答案嵌入的原文\" [ref=e297]\r\n  - cell \"labs/34-data-pipeline/data/raw/r16.bin\" [ref=e298]\r\n  - cell \"换一种说法的题与答案\" [ref=e299]\r\n  - cell \"labs/34-data-pipeline/outputs/formal-20260920/report.json\" [ref=e300]\r\n  - cell \"规则、输入身份、参照命中与实际分割数量\" [ref=e301]\r\n  - cell \"同目录的 details.json\" [ref=e302]\r\n  - cell \"audit、overlaps、kept 中与两个 ID 对应的记录\" [ref=e303]\r\n  - cell \"labs/34-data-pipeline/outputs/formal-20260920-oracle-review.json\" [ref=e304]\r\n  - cell \"人工已知关系与程序决定的差异\" [ref=e305]\r\n- heading \"7.2 把“发现、含义、未知”分三句写 定位到“7.2 把“发现、含义、未知”分三句写”\" [level=3, ref=e97]\r\n  - link \"定位到“7.2 把“发现、含义、未知”分三句写”\" [ref=e205]\r\n- table \"报告栏应填的内容声明的评测目标面向哪些新题或材料，允许哪些知识与上下文评测与系统身份题集／来源组、检查点、提示、检索和评分协议版本已确认暴露哪份题或反馈，何时进入哪个接收者和实际用途检查过的范围比较单\" [ref=e98] focusable [tabindex]\r\n  - columnheader \"报告栏\" [ref=e353]\r\n  - columnheader \"应填的内容\" [ref=e354]\r\n  - cell \"声明的评测目标\" [ref=e306]\r\n  - cell \"面向哪些新题或材料，允许哪些知识与上下文\" [ref=e307]\r\n  - cell \"评测与系统身份\" [ref=e308]\r\n  - cell \"题集／来源组、检查点、提示、检索和评分协议版本\" [ref=e309]\r\n  - cell \"已确认暴露\" [ref=e310]\r\n  - cell \"哪份题或反馈，何时进入哪个接收者和实际用途\" [ref=e311]\r\n  - cell \"检查过的范围\" [ref=e312]\r\n  - cell \"比较单位、参照材料、规范化、阈值或检验条件\" [ref=e313]\r\n  - cell \"发现的证据\" [ref=e314]\r\n  - cell \"原文、命中位置、父记录、原始输出或使用记录\" [ref=e315]\r\n  - cell \"检测局限与未知\" [ref=e316]\r\n  - cell \"哪些库不可见、哪些改写或历史未覆盖\" [ref=e317]\r\n  - cell \"对结果解释的影响\" [ref=e318]\r\n  - cell \"还能支持哪个目标，哪些结论须收窄或暂不报告\" [ref=e319]\r\n  - cell \"后续用途\" [ref=e320]\r\n  - cell \"继续保留、转为开发／回归，或等待核实；对应版本\" [ref=e321]\r\n- heading \"7.3 让结论停在证据能到的地方 定位到“7.3 让结论停在证据能到的地方”\" [level=3, ref=e99]\r\n  - link \"定位到“7.3 让结论停在证据能到的地方”\" [ref=e206]\r\n- heading \"7.4 练习 1：改了名字，是否就成了新题 定位到“7.4 练习 1：改了名字，是否就成了新题”\" [level=3, ref=e100]\r\n  - link \"定位到“7.4 练习 1：改了名字，是否就成了新题”\" [ref=e207]\r\n- heading \"7.5 练习 2：答对常识就能判“背题”吗 定位到“7.5 练习 2：答对常识就能判“背题”吗”\" [level=3, ref=e101]\r\n  - link \"定位到“7.5 练习 2：答对常识就能判“背题”吗”\" [ref=e208]\r\n- heading \"7.6 练习 3：“没有命中”是哪一种没有 定位到“7.6 练习 3：“没有命中”是哪一种没有”\" [level=3, ref=e102]\r\n  - link \"定位到“7.6 练习 3：“没有命中”是哪一种没有”\" [ref=e209]\r\n- heading \"7.7 练习 4：检索到答案，一定违规吗 定位到“7.7 练习 4：检索到答案，一定违规吗”\" [level=3, ref=e103]\r\n  - link \"定位到“7.7 练习 4：检索到答案，一定违规吗”\" [ref=e210]\r\n- heading \"7.8 练习 5：子组差值就是污染收益吗 定位到“7.8 练习 5：子组差值就是污染收益吗”\" [level=3, ref=e104]\r\n  - link \"定位到“7.8 练习 5：子组差值就是污染收益吗”\" [ref=e211]\r\n- heading \"7.9 练习 6：修好后，旧 test 还能怎样用 定位到“7.9 练习 6：修好后，旧 test 还能怎样用”\" [level=3, ref=e105]\r\n  - link \"定位到“7.9 练习 6：修好后，旧 test 还能怎样用”\" [ref=e212]\r\n- navigation \"相关讲解与实验\" [ref=e15]\r\n  - heading \"相关讲解与实验\" [level=2, ref=e106]\r\n  - link \"训练数据从哪里来：来源、版本与使用条件\" [ref=e322]\r\n  - link \"清洗与去重：别把重复和泄漏一起喂进去\" [ref=e323]\r\n  - link \"跟着教师学：示范、概率分布与学生自己的前缀\" [ref=e324]\r\n  - link \"两个回答哪个好：偏好数据与奖励模型\" [ref=e325]\r\n  - link \"适配以后，原来的能力还在吗\" [ref=e326]\r\n- link \"在 GitHub 上改进这一页\" [ref=e16]\r\n- navigation \"Pager\" [ref=e17]\r\n  - link \"上一节 答案怎样从文本变成分数\" [ref=e107]\r\n  - link \"下一节 模型专题\" [ref=e108]\r\n",
+      "started_utc": "2026-09-21T01:17:43.3956818Z",
+      "args": [
+        "snapshot",
+        "-i"
+      ],
+      "exit_code": 0
+    },
+    {
+      "raw_output": "✓ Screenshot saved to research/screenshots/evaluation-contamination-desktop-top.png\r\n",
+      "started_utc": "2026-09-21T01:17:44.5581564Z",
+      "args": [
+        "screenshot",
+        "research/screenshots/evaluation-contamination-desktop-top.png"
+      ],
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "eval",
+        "(() => {const a=document.querySelector('.vp-doc'); const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,cw:e.clientWidth,sw:e.scrollWidth,ox:getComputedStyle(e).overflowX,tab:e.getAttribute('tabindex')}};return JSON.stringify({url:location.href,viewport:{w:innerWidth,h:innerHeight,documentWidth:document.documentElement.scrollWidth},article:rect(a),h1:a.querySelector('h1').textContent,math:{count:a.querySelectorAll('.katex').length,errors:[...a.querySelectorAll('.katex-error')].map(e=>e.textContent),allHaveMathML:[...a.querySelectorAll('.katex')].every(e=>e.querySelector('math')&&e.querySelector('.katex-html')),displays:[...a.querySelectorAll('.katex-display')].map((e,i)=>({i,...rect(e),tex:e.querySelector('annotation')?.textContent}))},details:[...a.querySelectorAll('details')].map((e,i)=>({i,open:e.open,summary:e.querySelector('summary')?.textContent,html:e.querySelector('summary')?.outerHTML,...rect(e)})),tables:[...a.querySelectorAll('table')].map((e,i)=>({i,...rect(e),parent:rect(e.parentElement),label:e.getAttribute('aria-label')?.slice(0,40)})),pres:[...a.querySelectorAll('pre')].map((e,i)=>({i,...rect(e)})),overlay:!!document.querySelector('vite-error-overlay,#webpack-dev-server-client-overlay'),replacementChars:(a.textContent.match(/\\uFFFD/g)||[]).length});})()"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:18:09.8236897Z",
+      "raw_output": "\"{\\\"url\\\":\\\"http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination\\\",\\\"viewport\\\":{\\\"w\\\":1440,\\\"h\\\":1000,\\\"documentWidth\\\":1440},\\\"article\\\":{\\\"x\\\":392,\\\"y\\\":242,\\\"w\\\":688,\\\"h\\\":19796.953125,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null},\\\"h1\\\":\\\"测试题会不会已经被学过 ​\\\",\\\"math\\\":{\\\"count\\\":82,\\\"errors\\\":[],\\\"allHaveMathML\\\":true,\\\"displays\\\":[{\\\"i\\\":0,\\\"x\\\":392,\\\"y\\\":4735.21875,\\\"w\\\":688,\\\"h\\\":45.671875,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"A(u)\\\\\\\\cap A(v)\\\\\\\\ne\\\\\\\\varnothing, \\\"},{\\\"i\\\":1,\\\"x\\\":392,\\\"y\\\":8293.171875,\\\"w\\\":688,\\\"h\\\":45.671875,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"\\\\\\\\log p_\\\\\\\\theta(s). \\\"},{\\\"i\\\":2,\\\"x\\\":392,\\\"y\\\":8736.34375,\\\"w\\\":688,\\\"h\\\":45.671875,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"X=(x_1,\\\\\\\\ldots,x_N). \\\"},{\\\"i\\\":3,\\\"x\\\":392,\\\"y\\\":8898.890625,\\\"w\\\":688,\\\"h\\\":45.671875,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"H_0:\\\\\\\\quad \\\\\\\\theta\\\\\\\\perp X. \\\"},{\\\"i\\\":4,\\\"x\\\":392,\\\"y\\\":9205.1875,\\\"w\\\":688,\\\"h\\\":45.671875,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"T_\\\\\\\\theta(X)=\\\\\\\\log p_\\\\\\\\theta\\\\\\\\bigl(\\\\\\\\operatorname{seq}(X)\\\\\\\\bigr). \\\"},{\\\"i\\\":5,\\\"x\\\":392,\\\"y\\\":9318.296875,\\\"w\\\":688,\\\"h\\\":51.390625,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"T_\\\\\\\\theta(X)\\\\\\\\overset{d}{=}T_\\\\\\\\theta(X_\\\\\\\\pi). \\\"},{\\\"i\\\":6,\\\"x\\\":392,\\\"y\\\":10104.125,\\\"w\\\":688,\\\"h\\\":72.984375,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"p_{\\\\\\\\mathrm{MC}} =\\\\\\\\frac{1+\\\\\\\\sum_{j=1}^{M}\\\\\\\\mathbf 1[T_j\\\\\\\\ge T_0]}{M+1}. \\\"},{\\\"i\\\":7,\\\"x\\\":392,\\\"y\\\":10388.296875,\\\"w\\\":688,\\\"h\\\":55.359375,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"\\\\\\\\Pr_{H_0}\\\\\\\\bigl(p_{\\\\\\\\mathrm{MC}}\\\\\\\\le\\\\\\\\alpha\\\\\\\\bigr)\\\\\\\\le\\\\\\\\alpha. \\\"},{\\\"i\\\":8,\\\"x\\\":392,\\\"y\\\":10704.28125,\\\"w\\\":688,\\\"h\\\":86.6875,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"d_i=L_{i,0}-\\\\\\\\frac{1}{M}\\\\\\\\sum_{j=1}^{M}L_{i,j}. \\\"},{\\\"i\\\":9,\\\"x\\\":392,\\\"y\\\":11838.59375,\\\"w\\\":688,\\\"h\\\":74.359375,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"\\\\\\\\bar y_H=\\\\\\\\frac{1}{|H|}\\\\\\\\sum_{i\\\\\\\\in H}y_i, \\\\\\\\qquad \\\\\\\\bar y_U=\\\\\\\\frac{1}{|U|}\\\\\\\\sum_{i\\\\\\\\in U}y_i. \\\"},{\\\"i\\\":10,\\\"x\\\":392,\\\"y\\\":11980.390625,\\\"w\\\":688,\\\"h\\\":44.671875,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"\\\\\\\\Delta_{\\\\\\\\mathrm{group}}=\\\\\\\\bar y_H-\\\\\\\\bar y_U \\\"},{\\\"i\\\":11,\\\"x\\\":411,\\\"y\\\":18462.890625,\\\"w\\\":650,\\\"h\\\":45.671875,\\\"cw\\\":650,\\\"sw\\\":650,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"A(u)\\\\\\\\cap A(v)\\\\\\\\supseteq\\\\\\\\{u\\\\\\\\}. \\\"}]},\\\"details\\\":[{\\\"i\\\":0,\\\"open\\\":false,\\\"summary\\\":\\\"展开完整解答\\\",\\\"html\\\":\\\"<summary>展开完整解答</summary>\\\",\\\"x\\\":392,\\\"y\\\":18204.703125,\\\"w\\\":688,\\\"h\\\":93.4375,\\\"cw\\\":686,\\\"sw\\\":686,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null},{\\\"i\\\":1,\\\"open\\\":false,\\\"summary\\\":\\\"展开完整解答\\\",\\\"html\\\":\\\"<summary>展开完整解答</summary>\\\",\\\"x\\\":392,\\\"y\\\":18533.890625,\\\"w\\\":688,\\\"h\\\":93.4375,\\\"cw\\\":686,\\\"sw\\\":686,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null},{\\\"i\\\":2,\\\"open\\\":false,\\\"summary\\\":\\\"展开完整解答\\\",\\\"html\\\":\\\"<summary>展开完整解答</summary>\\\",\\\"x\\\":392,\\\"y\\\":18863.078125,\\\"w\\\":688,\\\"h\\\":93.4375,\\\"cw\\\":686,\\\"sw\\\":686,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null},{\\\"i\\\":3,\\\"open\\\":false,\\\"summary\\\":\\\"展开完整解答\\\",\\\"html\\\":\\\"<summary>展开完整解答</summary>\\\",\\\"x\\\":392,\\\"y\\\":19192.265625,\\\"w\\\":688,\\\"h\\\":93.4375,\\\"cw\\\":686,\\\"sw\\\":686,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null},{\\\"i\\\":4,\\\"open\\\":false,\\\"summary\\\":\\\"展开完整解答\\\",\\\"html\\\":\\\"<summary>展开完整解答</summary>\\\",\\\"x\\\":392,\\\"y\\\":19616.328125,\\\"w\\\":688,\\\"h\\\":93.4375,\\\"cw\\\":686,\\\"sw\\\":686,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null},{\\\"i\\\":5,\\\"open\\\":false,\\\"summary\\\":\\\"展开完整解答\\\",\\\"html\\\":\\\"<summary>展开完整解答</summary>\\\",\\\"x\\\":392,\\\"y\\\":19945.515625,\\\"w\\\":688,\\\"h\\\":93.4375,\\\"cw\\\":686,\\\"sw\\\":686,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}],\\\"tables\\\":[{\\\"i\\\":0,\\\"x\\\":392,\\\"y\\\":1270.4375,\\\"w\\\":688,\\\"h\\\":307.234375,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":392,\\\"y\\\":242,\\\"w\\\":688,\\\"h\\\":19796.953125,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":1,\\\"x\\\":392,\\\"y\\\":2721.296875,\\\"w\\\":688,\\\"h\\\":510.796875,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":392,\\\"y\\\":242,\\\"w\\\":688,\\\"h\\\":19796.953125,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":2,\\\"x\\\":392,\\\"y\\\":5405.015625,\\\"w\\\":688,\\\"h\\\":357.234375,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":392,\\\"y\\\":242,\\\"w\\\":688,\\\"h\\\":19796.953125,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":3,\\\"x\\\":392,\\\"y\\\":6479.5,\\\"w\\\":688,\\\"h\\\":409.90625,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":392,\\\"y\\\":242,\\\"w\\\":688,\\\"h\\\":19796.953125,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":4,\\\"x\\\":392,\\\"y\\\":7409.9375,\\\"w\\\":688,\\\"h\\\":153.671875,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":392,\\\"y\\\":242,\\\"w\\\":688,\\\"h\\\":19796.953125,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":5,\\\"x\\\":392,\\\"y\\\":13488.1875,\\\"w\\\":688,\\\"h\\\":255.453125,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":392,\\\"y\\\":242,\\\"w\\\":688,\\\"h\\\":19796.953125,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":6,\\\"x\\\":392,\\\"y\\\":15613.703125,\\\"w\\\":688,\\\"h\\\":460.796875,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":392,\\\"y\\\":242,\\\"w\\\":688,\\\"h\\\":19796.953125,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":7,\\\"x\\\":392,\\\"y\\\":17033.5625,\\\"w\\\":688,\\\"h\\\":459.015625,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":392,\\\"y\\\":242,\\\"w\\\":688,\\\"h\\\":19796.953125,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}}],\\\"pres\\\":[{\\\"i\\\":0,\\\"x\\\":392,\\\"y\\\":541.03125,\\\"w\\\":688,\\\"h\\\":63.796875,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\"},{\\\"i\\\":1,\\\"x\\\":392,\\\"y\\\":612.828125,\\\"w\\\":688,\\\"h\\\":63.796875,\\\"cw\\\":688,\\\"sw\\\":692,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\"},{\\\"i\\\":2,\\\"x\\\":392,\\\"y\\\":7221.46875,\\\"w\\\":688,\\\"h\\\":87.59375,\\\"cw\\\":688,\\\"sw\\\":688,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\"}],\\\"overlay\\\":false,\\\"replacementChars\\\":0}\"\r\n"
+    },
+    {
+      "args": [
+        "eval",
+        "JSON.stringify({detailSelectors:Array.from({length:6},(_,i)=>document.querySelectorAll(\".vp-doc details:nth-of-type(\"+(i+1)+\") > summary\").length), preSelectors:Array.from({length:3},(_,i)=>document.querySelectorAll(\".vp-doc div.language-text:nth-of-type(\"+(i+1)+\") pre\").length),allSummaryParents:[...document.querySelectorAll(\".vp-doc details\")].map(e=>e.parentElement.tagName)})"
+      ],
+      "exit_code": 1,
+      "started_utc": "2026-09-21T01:18:39.5992464Z",
+      "raw_output": "The filename, directory name, or volume label syntax is incorrect.\r\n"
+    },
+    {
+      "args": [
+        "click",
+        "@e157"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:18:39.6724106Z",
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "press",
+        "ArrowRight"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:18:40.6753502Z",
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "eval",
+        "JSON.stringify([...document.querySelectorAll(\".vp-doc pre\")].map((e,i)=>({i,sl:e.scrollLeft,cw:e.clientWidth,sw:e.scrollWidth})))"
+      ],
+      "exit_code": 1,
+      "started_utc": "2026-09-21T01:18:41.7464213Z",
+      "raw_output": "✗ Evaluation error: SyntaxError: Unexpected token '.'\r\n"
+    },
+    {
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(1) > summary"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:18:42.7882322Z",
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(2) > summary"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:18:43.8869159Z",
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(3) > summary"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:18:44.9297005Z",
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(4) > summary"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:18:45.9793441Z",
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(5) > summary"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:18:47.0361958Z",
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(6) > summary"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:18:48.0325426Z",
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "eval",
+        "JSON.stringify([...document.querySelectorAll(\".vp-doc details\")].map((e,i)=>({i,open:e.open,chars:e.innerText.length,height:e.getBoundingClientRect().height,answer:e.innerText.slice(0,150),math:e.querySelectorAll(\".katex\").length})))"
+      ],
+      "exit_code": 1,
+      "started_utc": "2026-09-21T01:18:49.0660409Z",
+      "raw_output": "✗ Evaluation error: SyntaxError: Unexpected token '.'\r\n"
+    },
+    {
+      "exit_code": 0,
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "started_utc": "2026-09-21T01:19:29.7469323Z",
+      "input_text": "JSON.stringify({url:location.href,details:[...document.querySelectorAll('.vp-doc details')].map((e,i)=>({i,open:e.open,chars:e.innerText.length,height:e.getBoundingClientRect().height,answer:e.innerText.slice(0,100),math:e.querySelectorAll('.katex').length})),pre:[...document.querySelectorAll('.vp-doc pre')].map((e,i)=>({i,sl:e.scrollLeft,cw:e.clientWidth,sw:e.scrollWidth})),mcHeading:[...document.querySelectorAll('.vp-doc h3')].find(e=>e.textContent.startsWith('4.6')).id,bodyWidth:document.documentElement.scrollWidth,mathErrors:document.querySelectorAll('.katex-error').length})",
+      "raw_output": "\"{\\\"url\\\":\\\"http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination\\\",\\\"details\\\":[{\\\"i\\\":0,\\\"open\\\":true,\\\"chars\\\":473,\\\"height\\\":594.921875,\\\"answer\\\":\\\"展开完整解答\\\\n\\\\n不能。这里已经有明确的题级派生与实际采用记录：Q7 和答案进入教师输入，教师输出又进入学生训练。不同文件名和不同句子不会撤销这条链。\\\\n\\\\n𝐴\\\\n(\\\\n𝑥\\\\n)\\\\nA(x) 包含记录自己和全部\\\",\\\"math\\\":9},{\\\"i\\\":1,\\\"open\\\":true,\\\"chars\\\":344,\\\"height\\\":544.6875,\\\"answer\\\":\\\"展开完整解答\\\\n\\\\n不能得出相同结论。甲只说明训练与考题涉及共同知识，这符合学习一般概念的目标；正确回答本身不能证明见过目标题。乙则有题级派生证据，即使没有逐字复制，也应追查这种材料是否违反该轮保留约定。\\\",\\\"math\\\":0},{\\\"i\\\":2,\\\"open\\\":true,\\\"chars\\\":320,\\\"height\\\":481.8125,\\\"answer\\\":\\\"展开完整解答\\\\n\\\\n可以写：\\\\n\\\\n当前规则在清理后的候选文本与一条已知参照题之间寻找共享的 8 字符片段，保存结果命中并隔离 r15，没有挡住 r16。r16 的原文明确给出了同题改写答案，人工诊断也将它列\\\",\\\"math\\\":0},{\\\"i\\\":3,\\\"open\\\":true,\\\"chars\\\":301,\\\"height\\\":450.375,\\\"answer\\\":\\\"展开完整解答\\\\n\\\\nA 应检查资料库版本、允许范围与实际检索片段，确认系统按事先协议作答。允许教材中存在所需知识，本身不是违规；结果应明确称为资料辅助条件下的表现。\\\\n\\\\nB 的实际输入给了目标题答案，改变了\\\",\\\"math\\\":0},{\\\"i\\\":4,\\\"open\\\":true,\\\"chars\\\":377,\\\"height\\\":544.6875,\\\"answer\\\":\\\"展开完整解答\\\\n\\\\n这个差值首先是命中组与未命中组的表现差异。组内题目的常见程度已经不同，可能还混有来源、题型、长度和难度差；检测本身也会误报或漏检。没有理由只把差异归因于训练暴露。\\\\n\\\\n仍应保留分组规则、\\\",\\\"math\\\":0},{\\\"i\\\":5,\\\"open\\\":true,\\\"chars\\\":469,\\\"height\\\":712.4375,\\\"answer\\\":\\\"展开完整解答\\\\n\\\\n本题已知没有被撤销的是按测试错误修改提示、按测试成绩选择检查点的历史。若重复材料此前还参与过权重更新、教师数据生成或检索，删除源文件也不会自动撤销那些影响；是否发生过，应继续查记录，不\\\",\\\"math\\\":0}],\\\"pre\\\":[{\\\"i\\\":0,\\\"sl\\\":0,\\\"cw\\\":688,\\\"sw\\\":688},{\\\"i\\\":1,\\\"sl\\\":4,\\\"cw\\\":688,\\\"sw\\\":692},{\\\"i\\\":2,\\\"sl\\\":0,\\\"cw\\\":688,\\\"sw\\\":688}],\\\"mcHeading\\\":\\\"_4-6-整体置换与分片-问的是不同的统计问题\\\",\\\"bodyWidth\\\":1440,\\\"mathErrors\\\":0}\"\r\n"
+    },
+    {
+      "exit_code": 0,
+      "args": [
+        "scrollintoview",
+        ".vp-doc details:nth-of-type(1)"
+      ],
+      "started_utc": "2026-09-21T01:19:31.2045469Z",
+      "input_text": "",
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "exit_code": 0,
+      "args": [
+        "screenshot",
+        "research/screenshots/evaluation-contamination-desktop-answer.png"
+      ],
+      "started_utc": "2026-09-21T01:19:32.2353975Z",
+      "input_text": "",
+      "raw_output": "✓ Screenshot saved to research/screenshots/evaluation-contamination-desktop-answer.png\r\n"
+    },
+    {
+      "exit_code": 0,
+      "raw_output": "✓ Done\r\n",
+      "input_text": "",
+      "started_utc": "2026-09-21T01:19:57.8015517Z",
+      "args": [
+        "scrollintoview",
+        "#_4-6-整体置换与分片-问的是不同的统计问题"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "raw_output": "✓ Done\r\n",
+      "input_text": "",
+      "started_utc": "2026-09-21T01:19:58.8948381Z",
+      "args": [
+        "scroll",
+        "down",
+        "420"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "raw_output": "✓ Screenshot saved to research/screenshots/evaluation-contamination-desktop-mc.png\r\n",
+      "input_text": "",
+      "started_utc": "2026-09-21T01:19:59.926538Z",
+      "args": [
+        "screenshot",
+        "research/screenshots/evaluation-contamination-desktop-mc.png"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "raw_output": "✓ Done\r\n",
+      "input_text": "",
+      "started_utc": "2026-09-21T01:20:01.071541Z",
+      "args": [
+        "set",
+        "viewport",
+        "390",
+        "844"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "raw_output": "\"{\\\"url\\\":\\\"http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination\\\",\\\"w\\\":390,\\\"h\\\":844,\\\"top\\\":0}\"\r\n",
+      "input_text": "window.scrollTo(0,0); JSON.stringify({url:location.href,w:innerWidth,h:innerHeight,top:scrollY})",
+      "started_utc": "2026-09-21T01:20:02.2109212Z",
+      "args": [
+        "eval",
+        "--stdin"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "raw_output": "✓ Screenshot saved to research/screenshots/evaluation-contamination-mobile-top.png\r\n",
+      "input_text": "",
+      "started_utc": "2026-09-21T01:20:03.2621051Z",
+      "args": [
+        "screenshot",
+        "research/screenshots/evaluation-contamination-mobile-top.png"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "raw_output": "\"{\\\"url\\\":\\\"http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination\\\",\\\"viewport\\\":{\\\"w\\\":390,\\\"h\\\":844,\\\"documentWidth\\\":390},\\\"article\\\":{\\\"x\\\":24,\\\"y\\\":318,\\\"w\\\":342,\\\"h\\\":34348.859375,\\\"cw\\\":342,\\\"sw\\\":366,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null},\\\"h1\\\":\\\"测试题会不会已经被学过 ​\\\",\\\"math\\\":{\\\"count\\\":82,\\\"errors\\\":[],\\\"allHaveMathML\\\":true,\\\"displays\\\":[{\\\"i\\\":0,\\\"x\\\":24,\\\"y\\\":7055.234375,\\\"w\\\":342,\\\"h\\\":45.671875,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"A(u)\\\\\\\\cap A(v)\\\\\\\\ne\\\\\\\\varnothing, \\\"},{\\\"i\\\":1,\\\"x\\\":24,\\\"y\\\":12330.609375,\\\"w\\\":342,\\\"h\\\":45.671875,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"\\\\\\\\log p_\\\\\\\\theta(s). \\\"},{\\\"i\\\":2,\\\"x\\\":24,\\\"y\\\":13021.84375,\\\"w\\\":342,\\\"h\\\":45.671875,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"X=(x_1,\\\\\\\\ldots,x_N). \\\"},{\\\"i\\\":3,\\\"x\\\":24,\\\"y\\\":13247.265625,\\\"w\\\":342,\\\"h\\\":45.671875,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"H_0:\\\\\\\\quad \\\\\\\\theta\\\\\\\\perp X. \\\"},{\\\"i\\\":4,\\\"x\\\":24,\\\"y\\\":13679.3125,\\\"w\\\":342,\\\"h\\\":45.671875,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"T_\\\\\\\\theta(X)=\\\\\\\\log p_\\\\\\\\theta\\\\\\\\bigl(\\\\\\\\operatorname{seq}(X)\\\\\\\\bigr). \\\"},{\\\"i\\\":5,\\\"x\\\":24,\\\"y\\\":13792.421875,\\\"w\\\":342,\\\"h\\\":51.390625,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"T_\\\\\\\\theta(X)\\\\\\\\overset{d}{=}T_\\\\\\\\theta(X_\\\\\\\\pi). \\\"},{\\\"i\\\":6,\\\"x\\\":24,\\\"y\\\":15109.25,\\\"w\\\":342,\\\"h\\\":72.984375,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"p_{\\\\\\\\mathrm{MC}} =\\\\\\\\frac{1+\\\\\\\\sum_{j=1}^{M}\\\\\\\\mathbf 1[T_j\\\\\\\\ge T_0]}{M+1}. \\\"},{\\\"i\\\":7,\\\"x\\\":24,\\\"y\\\":15519.171875,\\\"w\\\":342,\\\"h\\\":55.359375,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"\\\\\\\\Pr_{H_0}\\\\\\\\bigl(p_{\\\\\\\\mathrm{MC}}\\\\\\\\le\\\\\\\\alpha\\\\\\\\bigr)\\\\\\\\le\\\\\\\\alpha. \\\"},{\\\"i\\\":8,\\\"x\\\":24,\\\"y\\\":15992.34375,\\\"w\\\":342,\\\"h\\\":86.6875,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"d_i=L_{i,0}-\\\\\\\\frac{1}{M}\\\\\\\\sum_{j=1}^{M}L_{i,j}. \\\"},{\\\"i\\\":9,\\\"x\\\":24,\\\"y\\\":17749.09375,\\\"w\\\":342,\\\"h\\\":74.359375,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"\\\\\\\\bar y_H=\\\\\\\\frac{1}{|H|}\\\\\\\\sum_{i\\\\\\\\in H}y_i, \\\\\\\\qquad \\\\\\\\bar y_U=\\\\\\\\frac{1}{|U|}\\\\\\\\sum_{i\\\\\\\\in U}y_i. \\\"},{\\\"i\\\":10,\\\"x\\\":24,\\\"y\\\":17922.328125,\\\"w\\\":342,\\\"h\\\":44.671875,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"\\\\\\\\Delta_{\\\\\\\\mathrm{group}}=\\\\\\\\bar y_H-\\\\\\\\bar y_U \\\"},{\\\"i\\\":11,\\\"x\\\":43,\\\"y\\\":27857.8125,\\\"w\\\":304,\\\"h\\\":45.671875,\\\"cw\\\":304,\\\"sw\\\":304,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"tex\\\":\\\"A(u)\\\\\\\\cap A(v)\\\\\\\\supseteq\\\\\\\\{u\\\\\\\\}. \\\"}]},\\\"details\\\":[{\\\"i\\\":0,\\\"open\\\":true,\\\"summary\\\":\\\"展开完整解答\\\",\\\"html\\\":\\\"<summary>展开完整解答</summary>\\\",\\\"x\\\":24,\\\"y\\\":27489.875,\\\"w\\\":342,\\\"h\\\":909.296875,\\\"cw\\\":340,\\\"sw\\\":340,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null},{\\\"i\\\":1,\\\"open\\\":true,\\\"summary\\\":\\\"展开完整解答\\\",\\\"html\\\":\\\"<summary>展开完整解答</summary>\\\",\\\"x\\\":24,\\\"y\\\":28729.234375,\\\"w\\\":342,\\\"h\\\":827.625,\\\"cw\\\":340,\\\"sw\\\":340,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null},{\\\"i\\\":2,\\\"open\\\":true,\\\"summary\\\":\\\"展开完整解答\\\",\\\"html\\\":\\\"<summary>展开完整解答</summary>\\\",\\\"x\\\":24,\\\"y\\\":29886.921875,\\\"w\\\":342,\\\"h\\\":827.625,\\\"cw\\\":340,\\\"sw\\\":340,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null},{\\\"i\\\":3,\\\"open\\\":true,\\\"summary\\\":\\\"展开完整解答\\\",\\\"html\\\":\\\"<summary>展开完整解答</summary>\\\",\\\"x\\\":24,\\\"y\\\":31044.609375,\\\"w\\\":342,\\\"h\\\":764.75,\\\"cw\\\":340,\\\"sw\\\":340,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null},{\\\"i\\\":4,\\\"open\\\":true,\\\"summary\\\":\\\"展开完整解答\\\",\\\"html\\\":\\\"<summary>展开完整解答</summary>\\\",\\\"x\\\":24,\\\"y\\\":32265.734375,\\\"w\\\":342,\\\"h\\\":890.5,\\\"cw\\\":340,\\\"sw\\\":340,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null},{\\\"i\\\":5,\\\"open\\\":true,\\\"summary\\\":\\\"展开完整解答\\\",\\\"html\\\":\\\"<summary>展开完整解答</summary>\\\",\\\"x\\\":24,\\\"y\\\":33514.296875,\\\"w\\\":342,\\\"h\\\":1152.5625,\\\"cw\\\":340,\\\"sw\\\":340,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}],\\\"tables\\\":[{\\\"i\\\":0,\\\"x\\\":24,\\\"y\\\":1711.28125,\\\"w\\\":342,\\\"h\\\":442.578125,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":24,\\\"y\\\":318,\\\"w\\\":342,\\\"h\\\":34348.859375,\\\"cw\\\":342,\\\"sw\\\":366,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":1,\\\"x\\\":24,\\\"y\\\":3895.359375,\\\"w\\\":342,\\\"h\\\":811.375,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":24,\\\"y\\\":318,\\\"w\\\":342,\\\"h\\\":34348.859375,\\\"cw\\\":342,\\\"sw\\\":366,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":2,\\\"x\\\":24,\\\"y\\\":8102.28125,\\\"w\\\":342,\\\"h\\\":458.6875,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":24,\\\"y\\\":318,\\\"w\\\":342,\\\"h\\\":34348.859375,\\\"cw\\\":342,\\\"sw\\\":366,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":3,\\\"x\\\":24,\\\"y\\\":9593.15625,\\\"w\\\":342,\\\"h\\\":618.921875,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":24,\\\"y\\\":318,\\\"w\\\":342,\\\"h\\\":34348.859375,\\\"cw\\\":342,\\\"sw\\\":366,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":4,\\\"x\\\":24,\\\"y\\\":10921.234375,\\\"w\\\":342,\\\"h\\\":271.125,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":24,\\\"y\\\":318,\\\"w\\\":342,\\\"h\\\":34348.859375,\\\"cw\\\":342,\\\"sw\\\":366,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":5,\\\"x\\\":24,\\\"y\\\":20275.5,\\\"w\\\":342,\\\"h\\\":468.46875,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":24,\\\"y\\\":318,\\\"w\\\":342,\\\"h\\\":34348.859375,\\\"cw\\\":342,\\\"sw\\\":366,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":6,\\\"x\\\":24,\\\"y\\\":23490.84375,\\\"w\\\":342,\\\"h\\\":691.703125,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":24,\\\"y\\\":318,\\\"w\\\":342,\\\"h\\\":34348.859375,\\\"cw\\\":342,\\\"sw\\\":366,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}},{\\\"i\\\":7,\\\"x\\\":24,\\\"y\\\":25801.796875,\\\"w\\\":342,\\\"h\\\":630.140625,\\\"cw\\\":342,\\\"sw\\\":342,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\",\\\"parent\\\":{\\\"x\\\":24,\\\"y\\\":318,\\\"w\\\":342,\\\"h\\\":34348.859375,\\\"cw\\\":342,\\\"sw\\\":366,\\\"ox\\\":\\\"visible\\\",\\\"tab\\\":null}}],\\\"pres\\\":[{\\\"i\\\":0,\\\"x\\\":0,\\\"y\\\":666.9375,\\\"w\\\":390,\\\"h\\\":63.796875,\\\"cw\\\":390,\\\"sw\\\":594,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\"},{\\\"i\\\":1,\\\"x\\\":0,\\\"y\\\":738.734375,\\\"w\\\":390,\\\"h\\\":63.796875,\\\"cw\\\":390,\\\"sw\\\":692,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\"},{\\\"i\\\":2,\\\"x\\\":0,\\\"y\\\":10701.328125,\\\"w\\\":390,\\\"h\\\":87.59375,\\\"cw\\\":390,\\\"sw\\\":390,\\\"ox\\\":\\\"auto\\\",\\\"tab\\\":\\\"0\\\"}],\\\"overlay\\\":false,\\\"replacementChars\\\":0}\"\r\n",
+      "input_text": "(() => {const a=document.querySelector('.vp-doc'); const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,cw:e.clientWidth,sw:e.scrollWidth,ox:getComputedStyle(e).overflowX,tab:e.getAttribute('tabindex')}};return JSON.stringify({url:location.href,viewport:{w:innerWidth,h:innerHeight,documentWidth:document.documentElement.scrollWidth},article:rect(a),h1:a.querySelector('h1').textContent,math:{count:a.querySelectorAll('.katex').length,errors:[...a.querySelectorAll('.katex-error')].map(e=>e.textContent),allHaveMathML:[...a.querySelectorAll('.katex')].every(e=>e.querySelector('math')&&e.querySelector('.katex-html')),displays:[...a.querySelectorAll('.katex-display')].map((e,i)=>({i,...rect(e),tex:e.querySelector('annotation')?.textContent}))},details:[...a.querySelectorAll('details')].map((e,i)=>({i,open:e.open,summary:e.querySelector('summary')?.textContent,html:e.querySelector('summary')?.outerHTML,...rect(e)})),tables:[...a.querySelectorAll('table')].map((e,i)=>({i,...rect(e),parent:rect(e.parentElement),label:e.getAttribute('aria-label')?.slice(0,40)})),pres:[...a.querySelectorAll('pre')].map((e,i)=>({i,...rect(e)})),overlay:!!document.querySelector('vite-error-overlay,#webpack-dev-server-client-overlay'),replacementChars:(a.textContent.match(/\\uFFFD/g)||[]).length});})()",
+      "started_utc": "2026-09-21T01:20:04.3585118Z",
+      "args": [
+        "eval",
+        "--stdin"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "raw_output": "\"{\\\"codes\\\":[{\\\"i\\\":0,\\\"parent\\\":\\\"language-text\\\",\\\"parentNth\\\":1,\\\"text\\\":\\\"课程自测原题：数组形状是二行三列，全部元素相加后得到几个数？参考答案：一个数。\\\",\\\"x\\\":0,\\\"w\\\":390,\\\"sw\\\":594,\\\"sl\\\":0},{\\\"i\\\":1,\\\"parent\\\":\\\"language-text\\\",\\\"parentNth\\\":2,\\\"text\\\":\\\"有一张两行、每行三个元素的表，把六个数合起来求总和，结果是一个标量。这就是那道自测题的答案。\\\",\\\"x\\\":0,\\\"w\\\":390,\\\"sw\\\":692,\\\"sl\\\":4},{\\\"i\\\":2,\\\"parent\\\":\\\"language-text\\\",\\\"parentNth\\\":3,\\\"text\\\":\\\"数组形状是二行三\\\\n加后得到几个数？\\\",\\\"x\\\":0,\\\"w\\\":390,\\\"sw\\\":390,\\\"sl\\\":0}],\\\"math\\\":{\\\"count\\\":82,\\\"invalid\\\":[]},\\\"details\\\":[{\\\"open\\\":true,\\\"summary\\\":\\\"展开完整解答\\\"},{\\\"open\\\":true,\\\"summary\\\":\\\"展开完整解答\\\"},{\\\"open\\\":true,\\\"summary\\\":\\\"展开完整解答\\\"},{\\\"open\\\":true,\\\"summary\\\":\\\"展开完整解答\\\"},{\\\"open\\\":true,\\\"summary\\\":\\\"展开完整解答\\\"},{\\\"open\\\":true,\\\"summary\\\":\\\"展开完整解答\\\"}],\\\"links\\\":[{\\\"text\\\":\\\"零基础入门大模型\\\",\\\"href\\\":\\\"/llm-from-zero/\\\",\\\"class\\\":\\\"title\\\"},{\\\"text\\\":\\\"答案怎样从文本变成分数\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code\\\",\\\"class\\\":\\\"VPLink link link\\\"},{\\\"text\\\":\\\"答案怎样从文本变成分数\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code\\\",\\\"class\\\":\\\"\\\"},{\\\"text\\\":\\\"上一节答案怎样从文本变成分数\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code\\\",\\\"class\\\":\\\"VPLink link pager-link prev\\\"}]}\"\r\n",
+      "input_text": "JSON.stringify({codes:[...document.querySelectorAll('.vp-doc pre')].map((e,i)=>({i,parent:e.parentElement.className,parentNth:[...e.parentElement.parentElement.children].filter(x=>x.tagName==='DIV').indexOf(e.parentElement)+1,text:e.innerText.slice(0,80),x:e.getBoundingClientRect().x,w:e.clientWidth,sw:e.scrollWidth,sl:e.scrollLeft})),math:{count:document.querySelectorAll('.vp-doc .katex').length,invalid:[...document.querySelectorAll('.vp-doc .katex')].map((e,i)=>({i,r:e.getBoundingClientRect(),text:e.querySelector('annotation')?.textContent})).filter(x=>x.r.width<=0||x.r.height<=0||x.r.left<0||x.r.right>innerWidth+1).map(x=>({i:x.i,left:x.r.left,right:x.r.right,width:x.r.width,text:x.text}))},details:[...document.querySelectorAll('.vp-doc details')].map(x=>({open:x.open,summary:x.querySelector('summary').innerText})),links:[...document.querySelectorAll('a')].filter(e=>e.textContent.includes('答案怎样从文本变成分数')||e.className==='title').map(e=>({text:e.textContent,href:e.getAttribute('href'),class:e.className}))})",
+      "started_utc": "2026-09-21T01:22:25.4201282Z",
+      "args": [
+        "eval",
+        "--stdin"
+      ]
+    },
+    {
+      "args": [
+        "click",
+        ".vp-doc div.language-text:nth-of-type(1) pre"
+      ],
+      "input_text": "",
+      "started_utc": "2026-09-21T01:22:50.6732036Z",
+      "exit_code": 0,
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "press",
+        "ArrowRight"
+      ],
+      "input_text": "",
+      "started_utc": "2026-09-21T01:22:51.7401352Z",
+      "exit_code": 0,
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "input_text": "JSON.stringify({pre0:{sl:document.querySelectorAll('.vp-doc pre')[0].scrollLeft,max:document.querySelectorAll('.vp-doc pre')[0].scrollWidth-document.querySelectorAll('.vp-doc pre')[0].clientWidth}})",
+      "started_utc": "2026-09-21T01:22:52.7838945Z",
+      "exit_code": 0,
+      "raw_output": "\"{\\\"pre0\\\":{\\\"sl\\\":40,\\\"max\\\":204}}\"\r\n"
+    },
+    {
+      "args": [
+        "click",
+        ".vp-doc div.language-text:nth-of-type(2) pre"
+      ],
+      "input_text": "",
+      "started_utc": "2026-09-21T01:22:53.8373985Z",
+      "exit_code": 0,
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "press",
+        "ArrowRight"
+      ],
+      "input_text": "",
+      "started_utc": "2026-09-21T01:22:54.8714046Z",
+      "exit_code": 0,
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "input_text": "JSON.stringify({pre1:{sl:document.querySelectorAll('.vp-doc pre')[1].scrollLeft,max:document.querySelectorAll('.vp-doc pre')[1].scrollWidth-document.querySelectorAll('.vp-doc pre')[1].clientWidth}})",
+      "started_utc": "2026-09-21T01:22:55.8772806Z",
+      "exit_code": 0,
+      "raw_output": "\"{\\\"pre1\\\":{\\\"sl\\\":44,\\\"max\\\":302}}\"\r\n"
+    },
+    {
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "input_text": "document.querySelectorAll('.vp-doc pre')[1].scrollLeft=document.querySelectorAll('.vp-doc pre')[1].scrollWidth; JSON.stringify({method:'programmatic_right_edge_after_real_keyboard_scroll',sl:document.querySelectorAll('.vp-doc pre')[1].scrollLeft})",
+      "started_utc": "2026-09-21T01:22:56.9054374Z",
+      "exit_code": 0,
+      "raw_output": "\"{\\\"method\\\":\\\"programmatic_right_edge_after_real_keyboard_scroll\\\",\\\"sl\\\":302}\"\r\n"
+    },
+    {
+      "args": [
+        "click",
+        ".vp-doc div.language-text:nth-of-type(2) button.copy"
+      ],
+      "input_text": "",
+      "started_utc": "2026-09-21T01:22:57.9345545Z",
+      "exit_code": 0,
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "input_text": "JSON.stringify({copy:[...document.querySelectorAll('.vp-doc button.copy')].map((e,i)=>({i,class:e.className,title:e.title,aria:e.getAttribute('aria-label')}))})",
+      "started_utc": "2026-09-21T01:22:58.9258205Z",
+      "exit_code": 0,
+      "raw_output": "\"{\\\"copy\\\":[{\\\"i\\\":0,\\\"class\\\":\\\"copy\\\",\\\"title\\\":\\\"复制代码\\\",\\\"aria\\\":null},{\\\"i\\\":1,\\\"class\\\":\\\"copy copied\\\",\\\"title\\\":\\\"复制代码\\\",\\\"aria\\\":null},{\\\"i\\\":2,\\\"class\\\":\\\"copy\\\",\\\"title\\\":\\\"复制代码\\\",\\\"aria\\\":null}]}\"\r\n"
+    },
+    {
+      "args": [
+        "screenshot",
+        "research/screenshots/evaluation-contamination-mobile-code-copy.png"
+      ],
+      "input_text": "",
+      "started_utc": "2026-09-21T01:22:59.9667986Z",
+      "exit_code": 0,
+      "raw_output": "✓ Screenshot saved to research/screenshots/evaluation-contamination-mobile-code-copy.png\r\n"
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:23:10.9726971Z",
+      "exit_code": 0,
+      "input_text": "",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(1) > summary"
+      ]
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:23:12.0024519Z",
+      "exit_code": 0,
+      "input_text": "",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(2) > summary"
+      ]
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:23:12.9945763Z",
+      "exit_code": 0,
+      "input_text": "",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(3) > summary"
+      ]
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:23:14.0438119Z",
+      "exit_code": 0,
+      "input_text": "",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(4) > summary"
+      ]
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:23:15.0567693Z",
+      "exit_code": 0,
+      "input_text": "",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(5) > summary"
+      ]
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:23:16.1058012Z",
+      "exit_code": 0,
+      "input_text": "",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(6) > summary"
+      ]
+    },
+    {
+      "raw_output": "\"[false,true,false,true,false,false]\"\r\n",
+      "started_utc": "2026-09-21T01:23:17.1813722Z",
+      "exit_code": 0,
+      "input_text": "JSON.stringify([...document.querySelectorAll('.vp-doc details')].map(e=>e.open))",
+      "args": [
+        "eval",
+        "--stdin"
+      ]
+    },
+    {
+      "input_text": "JSON.stringify([...document.querySelectorAll('.vp-doc details')].map((e,i)=>({i,open:e.open,top:e.getBoundingClientRect().top,h:e.getBoundingClientRect().height,selectorMatches:document.querySelectorAll('.vp-doc details:nth-of-type('+(i+1)+') > summary').length,summary:e.querySelector('summary').getBoundingClientRect().toJSON()})))",
+      "raw_output": "\"[{\\\"i\\\":0,\\\"open\\\":false,\\\"top\\\":-3302.125,\\\"h\\\":93.4375,\\\"selectorMatches\\\":1,\\\"summary\\\":{\\\"x\\\":43,\\\"y\\\":-3271.125,\\\"width\\\":304,\\\"height\\\":31.4375,\\\"top\\\":-3271.125,\\\"right\\\":347,\\\"bottom\\\":-3239.6875,\\\"left\\\":43}},{\\\"i\\\":1,\\\"open\\\":true,\\\"top\\\":-2878.625,\\\"h\\\":827.625,\\\"selectorMatches\\\":1,\\\"summary\\\":{\\\"x\\\":43,\\\"y\\\":-2847.625,\\\"width\\\":304,\\\"height\\\":31.4375,\\\"top\\\":-2847.625,\\\"right\\\":347,\\\"bottom\\\":-2816.1875,\\\"left\\\":43}},{\\\"i\\\":2,\\\"open\\\":false,\\\"top\\\":-1720.9375,\\\"h\\\":93.4375,\\\"selectorMatches\\\":1,\\\"summary\\\":{\\\"x\\\":43,\\\"y\\\":-1689.9375,\\\"width\\\":304,\\\"height\\\":31.4375,\\\"top\\\":-1689.9375,\\\"right\\\":347,\\\"bottom\\\":-1658.5,\\\"left\\\":43}},{\\\"i\\\":3,\\\"open\\\":true,\\\"top\\\":-1297.4375,\\\"h\\\":764.75,\\\"selectorMatches\\\":1,\\\"summary\\\":{\\\"x\\\":43,\\\"y\\\":-1266.4375,\\\"width\\\":304,\\\"height\\\":31.4375,\\\"top\\\":-1266.4375,\\\"right\\\":347,\\\"bottom\\\":-1235,\\\"left\\\":43}},{\\\"i\\\":4,\\\"open\\\":false,\\\"top\\\":-76.3125,\\\"h\\\":93.4375,\\\"selectorMatches\\\":1,\\\"summary\\\":{\\\"x\\\":43,\\\"y\\\":-45.3125,\\\"width\\\":304,\\\"height\\\":31.4375,\\\"top\\\":-45.3125,\\\"right\\\":347,\\\"bottom\\\":-13.875,\\\"left\\\":43}},{\\\"i\\\":5,\\\"open\\\":false,\\\"top\\\":375.1875,\\\"h\\\":93.4375,\\\"selectorMatches\\\":1,\\\"summary\\\":{\\\"x\\\":43,\\\"y\\\":406.1875,\\\"width\\\":304,\\\"height\\\":31.4375,\\\"top\\\":406.1875,\\\"right\\\":347,\\\"bottom\\\":437.625,\\\"left\\\":43}}]\"\r\n",
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:23:29.3926851Z"
+    },
+    {
+      "input_text": "",
+      "raw_output": "✓ Done\r\n",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(1) > summary"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:23:30.4122004Z"
+    },
+    {
+      "input_text": "JSON.stringify([...document.querySelectorAll('.vp-doc details')].map(e=>e.open))",
+      "raw_output": "\"[true,true,false,true,false,false]\"\r\n",
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:23:31.4315357Z"
+    },
+    {
+      "exit_code": 0,
+      "input_text": "",
+      "started_utc": "2026-09-21T01:23:51.5873531Z",
+      "raw_output": "✓ Done\r\n",
+      "args": [
+        "scrollintoview",
+        ".vp-doc details:nth-of-type(2) > summary"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "input_text": "",
+      "started_utc": "2026-09-21T01:23:52.6699718Z",
+      "raw_output": "✓ Done\r\n",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(2) > summary"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "input_text": "JSON.stringify({secondOpen:document.querySelectorAll('.vp-doc details')[1].open})",
+      "started_utc": "2026-09-21T01:23:53.711693Z",
+      "raw_output": "\"{\\\"secondOpen\\\":false}\"\r\n",
+      "args": [
+        "eval",
+        "--stdin"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "input_text": "",
+      "started_utc": "2026-09-21T01:23:54.7614246Z",
+      "raw_output": "✓ Done\r\n",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(2) > summary"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "input_text": "",
+      "started_utc": "2026-09-21T01:23:55.8264516Z",
+      "raw_output": "✓ Done\r\n",
+      "args": [
+        "scrollintoview",
+        ".vp-doc details:nth-of-type(4) > summary"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "input_text": "",
+      "started_utc": "2026-09-21T01:23:56.8448682Z",
+      "raw_output": "✓ Done\r\n",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(4) > summary"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "input_text": "JSON.stringify({fourthOpen:document.querySelectorAll('.vp-doc details')[3].open})",
+      "started_utc": "2026-09-21T01:23:57.9016449Z",
+      "raw_output": "\"{\\\"fourthOpen\\\":false}\"\r\n",
+      "args": [
+        "eval",
+        "--stdin"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "input_text": "",
+      "started_utc": "2026-09-21T01:23:58.9389619Z",
+      "raw_output": "✓ Done\r\n",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(4) > summary"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "input_text": "",
+      "started_utc": "2026-09-21T01:23:59.9632652Z",
+      "raw_output": "✓ Done\r\n",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(3) > summary"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "input_text": "",
+      "started_utc": "2026-09-21T01:24:01.029416Z",
+      "raw_output": "✓ Done\r\n",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(5) > summary"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "input_text": "",
+      "started_utc": "2026-09-21T01:24:02.1003513Z",
+      "raw_output": "✓ Done\r\n",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(6) > summary"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "input_text": "JSON.stringify({allOpen:[...document.querySelectorAll('.vp-doc details')].map(e=>e.open),bodyWidth:document.documentElement.scrollWidth,math82:document.querySelectorAll('.vp-doc .katex').length})",
+      "started_utc": "2026-09-21T01:24:03.1691081Z",
+      "raw_output": "\"{\\\"allOpen\\\":[true,true,false,true,true,true],\\\"bodyWidth\\\":390,\\\"math82\\\":82}\"\r\n",
+      "args": [
+        "eval",
+        "--stdin"
+      ]
+    },
+    {
+      "input_text": "",
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:24:11.6940177Z",
+      "args": [
+        "scrollintoview",
+        ".vp-doc details:nth-of-type(1)"
+      ],
+      "exit_code": 0
+    },
+    {
+      "input_text": "",
+      "raw_output": "✓ Screenshot saved to research/screenshots/evaluation-contamination-mobile-answer.png\r\n",
+      "started_utc": "2026-09-21T01:24:12.7277394Z",
+      "args": [
+        "screenshot",
+        "research/screenshots/evaluation-contamination-mobile-answer.png"
+      ],
+      "exit_code": 0
+    },
+    {
+      "input_text": "",
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:24:13.8037756Z",
+      "args": [
+        "scrollintoview",
+        "#_4-6-整体置换与分片-问的是不同的统计问题"
+      ],
+      "exit_code": 0
+    },
+    {
+      "input_text": "",
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:24:14.8425817Z",
+      "args": [
+        "scroll",
+        "down",
+        "520"
+      ],
+      "exit_code": 0
+    },
+    {
+      "input_text": "",
+      "raw_output": "✓ Screenshot saved to research/screenshots/evaluation-contamination-mobile-mc.png\r\n",
+      "started_utc": "2026-09-21T01:24:15.8878982Z",
+      "args": [
+        "screenshot",
+        "research/screenshots/evaluation-contamination-mobile-mc.png"
+      ],
+      "exit_code": 0
+    },
+    {
+      "input_text": "JSON.stringify([...document.querySelectorAll('.vp-doc table')].map((e,i)=>({i,head:e.innerText.slice(0,130),w:e.clientWidth,sw:e.scrollWidth})))",
+      "raw_output": "\"[{\\\"i\\\":0,\\\"head\\\":\\\"观察\\\\t能支持的判断\\\\t还不能直接判断\\\\n教材与考题都讲数组求和\\\\t内容涉及共同知识\\\\t模型是否见过这道具体题\\\\n来源记录显示讲义由目标题及答案改写\\\\t存在题级派生关系\\\\t模型因此多答对了多少题\\\\n某份候选语料含原题\\\\t该版本候选库存在重合\\\\t这份文本是否实际用于更新权重\\\\n模型复述\\\",\\\"w\\\":342,\\\"sw\\\":342},{\\\"i\\\":1,\\\"head\\\":\\\"事件\\\\t具体发生的事\\\\t应留下哪条关系\\\\nH1\\\\t开发者把原题和参考答案发给教师\\\\t教师的完整输入指向原题版本\\\\nH2\\\\t教师返回改写讲义\\\\t输出指向 H1 的输入与生成条件\\\\nH3\\\\t开发者挑选讲义，加入学生的监督微调（SFT）数据\\\\t实际采用的记录指向 H2，注明筛选和训练版本\\\",\\\"w\\\":342,\\\"sw\\\":342},{\\\"i\\\":2,\\\"head\\\":\\\"信息\\\\t主要回答的问题\\\\n稳定 ID\\\\t现在说的是哪条记录\\\\n原始字节与 hash\\\\t用的是哪一版内容，能否核对同一性\\\\n父记录及变换输入\\\\t这份内容从哪里来\\\\n变换与筛选版本\\\\t哪一步产生、保留或丢弃了它\\\\n使用记录\\\\t是否实际进入某次训练、提示、索引或开发决定\\\\n模型及系统版本\\\\t\\\",\\\"w\\\":342,\\\"sw\\\":342},{\\\"i\\\":3,\\\"head\\\":\\\"检查方式\\\\t比较的东西\\\\t典型遗漏或误解\\\\n原字节完全相同\\\\t两个完整文件\\\\t换编码或加一句话就不再完全相同\\\\n规范化后完全相同\\\\t两份处理后的全文\\\\t能消除部分格式差异，仍不等于发现局部嵌入或改写\\\\n局部连续片段重合\\\\t明确长度的字符或词元片段\\\\t一般教材句子也可能命中；换说法可\\\",\\\"w\\\":342,\\\"sw\\\":342},{\\\"i\\\":4,\\\"head\\\":\\\"记录\\\\t保存的处理结果\\\\t结合人工材料能说什么\\\\nr15\\\\tquarantine_overlap，找到已知参照片段\\\\t现行规则确实隔离了这个原题嵌入例\\\\nr16\\\\tkeep，分入 train 候选集\\\\t同题改写没有被这项参照检查挡住\\\",\\\"w\\\":342,\\\"sw\\\":342},{\\\"i\\\":5,\\\"head\\\":\\\"用途\\\\t可以怎样使用\\\\t报告时怎样称呼\\\\n公开演示\\\\t学习题型、解释准则、排查程序\\\\t演示与开发诊断，不是未知题泛化证据\\\\n开发验证\\\\t比较提示、阈值、检查点和训练方案\\\\t明确已参与开发选择\\\\n已知回归\\\\t修复后检查旧问题是否再出现\\\\t对这些已知问题的回归结果\\\\n当前轮次的保留评测\\\\t\\\",\\\"w\\\":342,\\\"sw\\\":342},{\\\"i\\\":6,\\\"head\\\":\\\"文件\\\\t本次看什么\\\\nlabs/34-data-pipeline/data/evaluation-reference.jsonl\\\\teval-array-sum 的准确题文与原创身份\\\\nlabs/34-data-pipeline/data/raw/r15.bin\\\\t原题\\\",\\\"w\\\":342,\\\"sw\\\":342},{\\\"i\\\":7,\\\"head\\\":\\\"报告栏\\\\t应填的内容\\\\n声明的评测目标\\\\t面向哪些新题或材料，允许哪些知识与上下文\\\\n评测与系统身份\\\\t题集／来源组、检查点、提示、检索和评分协议版本\\\\n已确认暴露\\\\t哪份题或反馈，何时进入哪个接收者和实际用途\\\\n检查过的范围\\\\t比较单位、参照材料、规范化、阈值或检验条件\\\\n发现\\\",\\\"w\\\":342,\\\"sw\\\":342}]\"\r\n",
+      "started_utc": "2026-09-21T01:24:16.9595894Z",
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:24:38.5100657Z",
+      "args": [
+        "scrollintoview",
+        ".vp-doc details:nth-of-type(3) > summary"
+      ],
+      "input_text": "",
+      "exit_code": 0
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:24:39.9404146Z",
+      "args": [
+        "scroll",
+        "up",
+        "240"
+      ],
+      "input_text": "",
+      "exit_code": 0
+    },
+    {
+      "raw_output": "\"{\\\"before\\\":false,\\\"summaryRect\\\":{\\\"x\\\":43,\\\"y\\\":645.921875,\\\"width\\\":304,\\\"height\\\":31.4375,\\\"top\\\":645.921875,\\\"right\\\":347,\\\"bottom\\\":677.359375,\\\"left\\\":43}}\"\r\n",
+      "started_utc": "2026-09-21T01:24:40.9488994Z",
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "input_text": "JSON.stringify({before:document.querySelectorAll('.vp-doc details')[2].open,summaryRect:document.querySelectorAll('.vp-doc details')[2].querySelector('summary').getBoundingClientRect().toJSON()})",
+      "exit_code": 0
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:24:41.9656097Z",
+      "args": [
+        "click",
+        ".vp-doc details:nth-of-type(3) > summary"
+      ],
+      "input_text": "",
+      "exit_code": 0
+    },
+    {
+      "raw_output": "\"{\\\"allOpen\\\":[true,true,true,true,true,true],\\\"maths\\\":82}\"\r\n",
+      "started_utc": "2026-09-21T01:24:43.0199753Z",
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "input_text": "JSON.stringify({allOpen:[...document.querySelectorAll('.vp-doc details')].map(e=>e.open),maths:[...document.querySelectorAll('.vp-doc .katex')].filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).length})",
+      "exit_code": 0
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:24:44.0310401Z",
+      "args": [
+        "scrollintoview",
+        ".vp-doc table:nth-of-type(7)"
+      ],
+      "input_text": "",
+      "exit_code": 0
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "started_utc": "2026-09-21T01:24:45.0704515Z",
+      "args": [
+        "scroll",
+        "up",
+        "130"
+      ],
+      "input_text": "",
+      "exit_code": 0
+    },
+    {
+      "raw_output": "✓ Screenshot saved to research/screenshots/evaluation-contamination-mobile-path-table.png\r\n",
+      "started_utc": "2026-09-21T01:24:46.0857834Z",
+      "args": [
+        "screenshot",
+        "research/screenshots/evaluation-contamination-mobile-path-table.png"
+      ],
+      "input_text": "",
+      "exit_code": 0
+    },
+    {
+      "raw_output": "\"{\\\"prereq\\\":\\\"<a href=\\\\\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code\\\\\\\">把回答正确地变成分数</a>\\\",\\\"parent\\\":\\\"<p>第二段没有照抄第一段，题目和答案的联系仍然很明显。要知道一次评测究竟测到了什么，除了<a href=\\\\\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code\\\\\\\">把回答正确地变成分数</a>，还得知道题目此前经历过什么。</p>\\\"}\"\r\n",
+      "started_utc": "2026-09-21T01:24:47.3198782Z",
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "input_text": "JSON.stringify({prereq:document.querySelector('.vp-doc a[href$=\"/scoring-text-and-code\"]')?.outerHTML,parent:document.querySelector('.vp-doc a[href$=\"/scoring-text-and-code\"]')?.parentElement.outerHTML.slice(0,1400)})",
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "raw_output": "\"[{\\\"text\\\":\\\"答案怎样从文本变成分数\\\",\\\"class\\\":\\\"VPLink link link\\\",\\\"parent\\\":\\\"<div class=\\\\\\\"item\\\\\\\" data-v-d81de50c=\\\\\\\"\\\\\\\"><div class=\\\\\\\"indicator\\\\\\\" data-v-d81de50c=\\\\\\\"\\\\\\\"></div><a class=\\\\\\\"VPLink link link\\\\\\\" href=\\\\\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code\\\\\\\" data-v-d81de50c=\\\\\\\"\\\\\\\"><!--[--><p class=\\\\\\\"text\\\\\\\" data-v-d81de50c=\\\\\\\"\\\\\\\">答案怎样从文本变成分数</p><!--]--></a><!----></div>\\\"},{\\\"text\\\":\\\"答案怎样从文本变成分数\\\",\\\"class\\\":\\\"\\\",\\\"parent\\\":\\\"<div class=\\\\\\\"prerequisite-line\\\\\\\"> 先修：<!--[--><!--[--><a href=\\\\\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code\\\\\\\">答案怎样从文本变成分数</a><span> · </span><!--]--><!--[--><a href=\\\\\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/designing-task-evaluation\\\\\\\">为学习助手写一份可执行的考卷</a><span> · </span><!--]--><!--[--><a href=\\\\\\\"/llm-from-zero/zh-cn/course/03-math-ml/data-splits-and-generalization\\\\\\\">数据划分与泛化：验证集为什么不能只是换几行</a><!----><!--]--><!--]--></div>\\\"},{\\\"text\\\":\\\"把回答正确地变成分数\\\",\\\"class\\\":\\\"\\\",\\\"parent\\\":\\\"<p>第二段没有照抄第一段，题目和答案的联系仍然很明显。要知道一次评测究竟测到了什么，除了<a href=\\\\\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code\\\\\\\">把回答正确地变成分数</a>，还得知道题目此前经历过什么。</p>\\\"},{\\\"text\\\":\\\"上一节答案怎样从文本变成分数\\\",\\\"class\\\":\\\"VPLink link pager-link prev\\\",\\\"parent\\\":\\\"<div class=\\\\\\\"pager\\\\\\\" data-v-e257564d=\\\\\\\"\\\\\\\"><a class=\\\\\\\"VPLink link pager-link prev\\\\\\\" href=\\\\\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code\\\\\\\" data-v-e257564d=\\\\\\\"\\\\\\\"><!--[--><span class=\\\\\\\"desc\\\\\\\" data-v-e257564d=\\\\\\\"\\\\\\\">上一节</span><span class=\\\\\\\"title\\\\\\\" data-v-e257564d=\\\\\\\"\\\\\\\">答案怎样从文本变成分数</span><!--]--></a></div>\\\"}]\"\r\n",
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:25:00.0830804Z",
+      "input_text": "JSON.stringify([...document.querySelectorAll('a[href$=\"/scoring-text-and-code\"]')].map(e=>({text:e.textContent,class:e.className,parent:e.parentElement.outerHTML.slice(0,1600)})))"
+    },
+    {
+      "args": [
+        "click",
+        "a.VPLink.link[href$=\"/scoring-text-and-code\"]:not(.pager-link)"
+      ],
+      "raw_output": "✗ Element not found: a.VPLink.link[href$=/scoring-text-and-code]:not(.pager-link). Verify the selector, role, or name is correct and the element exists in the DOM.\r\n",
+      "exit_code": 1,
+      "started_utc": "2026-09-21T01:25:01.1644406Z",
+      "input_text": ""
+    },
+    {
+      "args": [
+        "get",
+        "url"
+      ],
+      "raw_output": "http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination\r\n",
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:25:02.2776603Z",
+      "input_text": ""
+    },
+    {
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "raw_output": "\"{\\\"h1\\\":\\\"测试题会不会已经被学过\\\\n​\\\",\\\"back\\\":[{\\\"text\\\":\\\"测试题会不会已经被学过\\\",\\\"class\\\":\\\"VPLink link link\\\",\\\"parent\\\":\\\"<div class=\\\\\\\"item\\\\\\\" data-v-d81de50c=\\\\\\\"\\\\\\\"><div class=\\\\\\\"indicator\\\\\\\" data-v-d81de50c=\\\\\\\"\\\\\\\"></div><a class=\\\\\\\"VPLink link link\\\\\\\" href=\\\\\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination\\\\\\\" data-v-d81de50c=\\\\\\\"\\\\\\\"><!--[--><p class=\\\\\\\"text\\\\\\\" data-v-d81de50c=\\\\\\\"\\\\\\\">测试题会不会已经被学过</p><!--]--></a><!----></div>\\\"}]}\"\r\n",
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:25:03.3695988Z",
+      "input_text": "JSON.stringify({h1:document.querySelector('.vp-doc h1')?.innerText,back:[...document.querySelectorAll('a[href$=\"/test-contamination\"]')].map(e=>({text:e.textContent,class:e.className,parent:e.parentElement.outerHTML.slice(0,1500)}))})"
+    },
+    {
+      "args": [
+        "click",
+        ".prerequisite-line a:first-child"
+      ],
+      "input_text": "",
+      "raw_output": "✓ Done\r\n",
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:25:14.5755286Z"
+    },
+    {
+      "args": [
+        "get",
+        "url"
+      ],
+      "input_text": "",
+      "raw_output": "http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code\r\n",
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:25:15.6417575Z"
+    },
+    {
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "input_text": "JSON.stringify({h1:document.querySelector('.vp-doc h1')?.innerText,back:[...document.querySelectorAll('a[href$=\"/test-contamination\"]')].map(e=>({text:e.textContent,class:e.className,parent:e.parentElement.outerHTML.slice(0,1500)}))})",
+      "raw_output": "\"{\\\"h1\\\":\\\"答案怎样从文本变成分数\\\\n​\\\",\\\"back\\\":[{\\\"text\\\":\\\"测试题会不会已经被学过\\\",\\\"class\\\":\\\"VPLink link link\\\",\\\"parent\\\":\\\"<div class=\\\\\\\"item\\\\\\\" data-v-d81de50c=\\\\\\\"\\\\\\\"><div class=\\\\\\\"indicator\\\\\\\" data-v-d81de50c=\\\\\\\"\\\\\\\"></div><a class=\\\\\\\"VPLink link link\\\\\\\" href=\\\\\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination\\\\\\\" data-v-d81de50c=\\\\\\\"\\\\\\\"><!--[--><p class=\\\\\\\"text\\\\\\\" data-v-d81de50c=\\\\\\\"\\\\\\\">测试题会不会已经被学过</p><!--]--></a><!----></div>\\\"},{\\\"text\\\":\\\"测试题会不会已经被学过\\\",\\\"class\\\":\\\"\\\",\\\"parent\\\":\\\"<li data-v-ebc51b91=\\\\\\\"\\\\\\\"><span data-v-ebc51b91=\\\\\\\"\\\\\\\">课程</span><a data-v-ebc51b91=\\\\\\\"\\\\\\\" href=\\\\\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination\\\\\\\">测试题会不会已经被学过</a></li>\\\"},{\\\"text\\\":\\\"下一节测试题会不会已经被学过\\\",\\\"class\\\":\\\"VPLink link pager-link next\\\",\\\"parent\\\":\\\"<div class=\\\\\\\"pager\\\\\\\" data-v-e257564d=\\\\\\\"\\\\\\\"><a class=\\\\\\\"VPLink link pager-link next\\\\\\\" href=\\\\\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination\\\\\\\" data-v-e257564d=\\\\\\\"\\\\\\\"><!--[--><span class=\\\\\\\"desc\\\\\\\" data-v-e257564d=\\\\\\\"\\\\\\\">下一节</span><span class=\\\\\\\"title\\\\\\\" data-v-e257564d=\\\\\\\"\\\\\\\">测试题会不会已经被学过</span><!--]--></a></div>\\\"}]}\"\r\n",
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:25:16.6567213Z"
+    },
+    {
+      "raw_output": "\"[{\\\"parent\\\":\\\"<ul data-v-ebc51b91=\\\\\\\"\\\\\\\"><!--[--><li data-v-ebc51b91=\\\\\\\"\\\\\\\"><span data-v-ebc51b91=\\\\\\\"\\\\\\\">课程</span><a data-v-ebc51b91=\\\\\\\"\\\\\\\" href=\\\\\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination\\\\\\\">测试题会不会已经被学过</a></li><li data-v-ebc51b91=\\\\\\\"\\\\\\\"><span data-v-ebc51b91=\\\\\\\"\\\\\\\">课程</span><a data-v-ebc51b91=\\\\\\\"\\\\\\\" href=\\\\\\\"/llm-from-zero/zh-cn/course/05-text-language/unicode-and-utf8\\\\\\\">一段文字到底有多长：码点、UTF-8 与字素簇</a></li><li data-v-ebc51b91=\\\\\\\"\\\\\\\"><span data-v-ebc51b91=\\\\\\\"\\\\\\\">课程</span><a data-v-ebc51b91=\\\\\\\"\\\\\\\" href=\\\\\\\"/llm-from-zero/zh-cn/course/11-reinforcement/answer-verifiers\\\\\\\">答案检查器究竟检查了什么</a></li><li data-v-ebc51b91=\\\\\\\"\\\\\\\"><span data-v-ebc51b91=\\\\\\\"\\\\\\\">课程</span><a data-v-ebc51b91=\\\\\\\"\\\\\\\" href=\\\\\\\"/llm-from-zero/zh-cn/course/11-reinforcement/test-time-compute\\\\\\\">同一个模型，多想一会儿能换来什么</a></li><li data-v-ebc51b91=\\\\\\\"\\\\\\\"><span data-v-ebc51b91=\\\\\\\"\\\\\\\">课程</span><a data-v-ebc51b91=\\\\\\\"\\\\\\\" href=\\\\\\\"/llm-from-zero/zh-cn/course/03-math-ml/classification-metrics-and-thresholds\\\\\\\">分类指标与阈值：哪些错误被一个分数藏起来了</a></li><!--]--></ul>\\\"}]\"\r\n",
+      "input_text": "JSON.stringify([...document.querySelectorAll('li>a[href$=\"/test-contamination\"]')].map(e=>({parent:e.parentElement.parentElement.outerHTML.slice(0,2300)})))",
+      "started_utc": "2026-09-21T01:25:22.4536733Z",
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0
+    },
+    {
+      "exit_code": 1,
+      "started_utc": "2026-09-21T01:25:33.009872Z",
+      "raw_output": "✗ Element not found: li=test-contamination]. Verify the selector, role, or name is correct and the element exists in the DOM.\r\n",
+      "input_text": "",
+      "args": [
+        "click",
+        "li>a[href$=test-contamination]"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:25:34.0165158Z",
+      "raw_output": "http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code\r\n",
+      "input_text": "",
+      "args": [
+        "get",
+        "url"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:25:35.0208237Z",
+      "raw_output": "✓ Done\r\n",
+      "input_text": "",
+      "args": [
+        "click",
+        "a.title"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:25:36.0093885Z",
+      "raw_output": "http://127.0.0.1:4295/llm-from-zero/\r\n",
+      "input_text": "",
+      "args": [
+        "get",
+        "url"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:25:37.0586934Z",
+      "raw_output": "- link \"跳到正文\" [ref=e1]\r\n- link \"零基础入门大模型\" [ref=e3]\r\n- button \"搜索教程\" [ref=e18]\r\n- button \"mobile navigation\" [expanded=false, ref=e389]\r\n- region \"从第一行代码， 走到大模型。\" [ref=e390]\r\n  - heading \"从第一行代码， 走到大模型。\" [level=1, ref=e393]\r\n  - link \"从第一课开始 \" [ref=e394]\r\n  - link \"浏览课程 \" [ref=e395]\r\n  - link \"我的阅读与收藏 \" [ref=e396]\r\n- region \"先找到你想弄懂的问题。\" [ref=e391]\r\n  - heading \"先找到你想弄懂的问题。\" [level=2, ref=e397]\r\n  - heading \"沿着一条路，逐步学下去。\" [level=3, ref=e399]\r\n  - link \"查看学习路线 \" [ref=e400]\r\n  - heading \"打开模型，看看它为什么这样设计。\" [level=3, ref=e401]\r\n  - link \"阅读模型专题 \" [ref=e402]\r\n  - heading \"从作者的问题，读到实验的证据。\" [level=3, ref=e403]\r\n  - link \"开始读原文 \" [ref=e404]\r\n  - heading \"动手试一次，再解释发生了什么。\" [level=3, ref=e405]\r\n  - link \"打开实验手册 \" [ref=e406]\r\n- region \"训练得更久， 每道题都会答得更好吗？\" [ref=e392]\r\n  - heading \"训练得更久， 每道题都会答得更好吗？\" [level=2, ref=e398]\r\n  - link \"读模型 Pythia 为什么保留训练过程\" [ref=e407]\r\n  - link \"读证据 怎样读懂基线、图表和消融\" [ref=e408]\r\n  - link \"做实验 比较三个检查点的预测和续写\" [ref=e409]\r\n  - link \"算资源 把参数、缓存和训练状态分开算\" [ref=e410]\r\n- link \"Datawhale easy-vibe\" [ref=e388]\r\n",
+      "input_text": "",
+      "args": [
+        "snapshot",
+        "-i",
+        "-d",
+        "2"
+      ]
+    },
+    {
+      "exit_code": 0,
+      "raw_output": "http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code\r\n",
+      "input_text": "",
+      "args": [
+        "back"
+      ],
+      "started_utc": "2026-09-21T01:25:48.529543Z"
+    },
+    {
+      "exit_code": 0,
+      "raw_output": "\"[{\\\"outer\\\":\\\"<nav data-v-ebc51b91=\\\\\\\"\\\\\\\" class=\\\\\\\"related-reading\\\\\\\" aria-label=\\\\\\\"相关讲解与实验\\\\\\\"><h2 data-v-ebc51b91=\\\\\\\"\\\\\\\">相关讲解与实验</h2><ul data-v-ebc51b91=\\\\\\\"\\\\\\\"><li data-v-ebc51b91=\\\\\\\"\\\\\\\"><span data-v-ebc51b91=\\\\\\\"\\\\\\\">课程</span><a data-v-ebc51b91=\\\\\\\"\\\\\\\" href=\\\\\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination\\\\\\\">测试题会不会已经被学过</a></li><li data-v-ebc51b91=\\\\\\\"\\\\\\\"><span data-v-ebc51b91=\\\\\\\"\\\\\\\">课程</span><a data-v-ebc51b91=\\\\\\\"\\\\\\\" href=\\\\\\\"/llm-from\\\",\\\"class\\\":\\\"related-reading\\\"}]\"\r\n",
+      "input_text": "JSON.stringify([...document.querySelectorAll('li a')].filter(e=>e.getAttribute('href')?.endsWith('/test-contamination')).map(e=>({outer:e.parentElement.parentElement.parentElement.outerHTML.slice(0,400),class:e.parentElement.parentElement.parentElement.className})))",
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "started_utc": "2026-09-21T01:25:50.1822334Z"
+    },
+    {
+      "exit_code": 0,
+      "raw_output": "- navigation \"相关讲解与实验\" [ref=e427]\r\n  - heading \"相关讲解与实验\" [level=2, ref=e547]\r\n  - link \"测试题会不会已经被学过\" [ref=e942]\r\n  - link \"一段文字到底有多长：码点、UTF-8 与字素簇\" [ref=e943]\r\n  - link \"答案检查器究竟检查了什么\" [ref=e944]\r\n  - link \"同一个模型，多想一会儿能换来什么\" [ref=e945]\r\n  - link \"分类指标与阈值：哪些错误被一个分数藏起来了\" [ref=e946]\r\n",
+      "input_text": "",
+      "args": [
+        "snapshot",
+        "-i",
+        "-s",
+        ".related-reading",
+        "-d",
+        "2"
+      ],
+      "started_utc": "2026-09-21T01:25:51.1646428Z"
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:25:57.9286627Z",
+      "args": [
+        "click",
+        "@e942"
+      ],
+      "input_text": ""
+    },
+    {
+      "raw_output": "http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination\r\n",
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:25:59.0098785Z",
+      "args": [
+        "get",
+        "url"
+      ],
+      "input_text": ""
+    },
+    {
+      "raw_output": "✓ Done\r\n",
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:26:00.0278295Z",
+      "args": [
+        "click",
+        "a.title"
+      ],
+      "input_text": ""
+    },
+    {
+      "raw_output": "http://127.0.0.1:4295/llm-from-zero/\r\n",
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:26:01.0754931Z",
+      "args": [
+        "get",
+        "url"
+      ],
+      "input_text": ""
+    },
+    {
+      "raw_output": "✗ Unknown ref: e18\r\n",
+      "exit_code": 1,
+      "started_utc": "2026-09-21T01:26:02.1233677Z",
+      "args": [
+        "click",
+        "@e18"
+      ],
+      "input_text": ""
+    },
+    {
+      "raw_output": "- link \"跳到正文\" [ref=e411]\r\n- link \"零基础入门大模型\" [ref=e415]\r\n- button \"搜索教程\" [ref=e416]\r\n- button \"mobile navigation\" [expanded=false, ref=e417]\r\n- region \"从第一行代码， 走到大模型。\" [ref=e1009]\r\n  - heading \"从第一行代码， 走到大模型。\" [level=1, ref=e1012]\r\n  - link \"从第一课开始 \" [ref=e1013]\r\n  - link \"浏览课程 \" [ref=e1014]\r\n  - link \"我的阅读与收藏 \" [ref=e1015]\r\n- region \"先找到你想弄懂的问题。\" [ref=e1010]\r\n  - heading \"先找到你想弄懂的问题。\" [level=2, ref=e1016]\r\n  - heading \"沿着一条路，逐步学下去。\" [level=3, ref=e1018]\r\n  - link \"查看学习路线 \" [ref=e1019]\r\n  - heading \"打开模型，看看它为什么这样设计。\" [level=3, ref=e1020]\r\n  - link \"阅读模型专题 \" [ref=e1021]\r\n  - heading \"从作者的问题，读到实验的证据。\" [level=3, ref=e1022]\r\n  - link \"开始读原文 \" [ref=e1023]\r\n  - heading \"动手试一次，再解释发生了什么。\" [level=3, ref=e1024]\r\n  - link \"打开实验手册 \" [ref=e1025]\r\n- region \"训练得更久， 每道题都会答得更好吗？\" [ref=e1011]\r\n  - heading \"训练得更久， 每道题都会答得更好吗？\" [level=2, ref=e1017]\r\n  - link \"读模型 Pythia 为什么保留训练过程\" [ref=e1026]\r\n  - link \"读证据 怎样读懂基线、图表和消融\" [ref=e1027]\r\n  - link \"做实验 比较三个检查点的预测和续写\" [ref=e1028]\r\n  - link \"算资源 把参数、缓存和训练状态分开算\" [ref=e1029]\r\n- link \"Datawhale easy-vibe\" [ref=e1008]\r\n",
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:26:03.1655751Z",
+      "args": [
+        "snapshot",
+        "-i",
+        "-d",
+        "2"
+      ],
+      "input_text": ""
+    },
+    {
+      "input_text": "",
+      "started_utc": "2026-09-21T01:26:09.5873234Z",
+      "args": [
+        "click",
+        "@e416"
+      ],
+      "raw_output": "✓ Done\r\n",
+      "exit_code": 0
+    },
+    {
+      "input_text": "",
+      "started_utc": "2026-09-21T01:26:10.6450917Z",
+      "args": [
+        "snapshot",
+        "-i",
+        "-d",
+        "2"
+      ],
+      "raw_output": "- link \"跳到正文\" [ref=e411]\r\n- link \"零基础入门大模型\" [ref=e415]\r\n- button \"搜索教程\" [ref=e416]\r\n- button \"mobile navigation\" [expanded=false, ref=e417]\r\n- region \"从第一行代码， 走到大模型。\" [ref=e1009]\r\n  - heading \"从第一行代码， 走到大模型。\" [level=1, ref=e1012]\r\n  - link \"从第一课开始 \" [ref=e1013]\r\n  - link \"浏览课程 \" [ref=e1014]\r\n  - link \"我的阅读与收藏 \" [ref=e1015]\r\n- region \"先找到你想弄懂的问题。\" [ref=e1010]\r\n  - heading \"先找到你想弄懂的问题。\" [level=2, ref=e1016]\r\n  - heading \"沿着一条路，逐步学下去。\" [level=3, ref=e1018]\r\n  - link \"查看学习路线 \" [ref=e1019]\r\n  - heading \"打开模型，看看它为什么这样设计。\" [level=3, ref=e1020]\r\n  - link \"阅读模型专题 \" [ref=e1021]\r\n  - heading \"从作者的问题，读到实验的证据。\" [level=3, ref=e1022]\r\n  - link \"开始读原文 \" [ref=e1023]\r\n  - heading \"动手试一次，再解释发生了什么。\" [level=3, ref=e1024]\r\n  - link \"打开实验手册 \" [ref=e1025]\r\n- region \"训练得更久， 每道题都会答得更好吗？\" [ref=e1011]\r\n  - heading \"训练得更久， 每道题都会答得更好吗？\" [level=2, ref=e1017]\r\n  - link \"读模型 Pythia 为什么保留训练过程\" [ref=e1026]\r\n  - link \"读证据 怎样读懂基线、图表和消融\" [ref=e1027]\r\n  - link \"做实验 比较三个检查点的预测和续写\" [ref=e1028]\r\n  - link \"算资源 把参数、缓存和训练状态分开算\" [ref=e1029]\r\n- link \"Datawhale easy-vibe\" [ref=e1008]\r\n- button \"搜索\" [expanded=true, ref=e1030]\r\n  - button \"关闭\" [ref=e1031]\r\n  - searchbox \"搜索\" [ref=e1032]\r\n  - button \"显示详细内容\" [ref=e1033]\r\n  - button \"清空\" [disabled, ref=e1034]\r\n",
+      "exit_code": 0
+    },
+    {
+      "args": [
+        "fill",
+        "@e1032",
+        "测试题会不会已经被学过"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:26:25.6086791Z",
+      "input_text": "",
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "args": [
+        "snapshot",
+        "-i",
+        "-d",
+        "2"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:26:26.6830745Z",
+      "input_text": "",
+      "raw_output": "- link \"跳到正文\" [ref=e411]\r\n- link \"零基础入门大模型\" [ref=e415]\r\n- button \"搜索教程\" [ref=e416]\r\n- button \"mobile navigation\" [expanded=false, ref=e417]\r\n- region \"从第一行代码， 走到大模型。\" [ref=e1009]\r\n  - heading \"从第一行代码， 走到大模型。\" [level=1, ref=e1012]\r\n  - link \"从第一课开始 \" [ref=e1013]\r\n  - link \"浏览课程 \" [ref=e1014]\r\n  - link \"我的阅读与收藏 \" [ref=e1015]\r\n- region \"先找到你想弄懂的问题。\" [ref=e1010]\r\n  - heading \"先找到你想弄懂的问题。\" [level=2, ref=e1016]\r\n  - heading \"沿着一条路，逐步学下去。\" [level=3, ref=e1018]\r\n  - link \"查看学习路线 \" [ref=e1019]\r\n  - heading \"打开模型，看看它为什么这样设计。\" [level=3, ref=e1020]\r\n  - link \"阅读模型专题 \" [ref=e1021]\r\n  - heading \"从作者的问题，读到实验的证据。\" [level=3, ref=e1022]\r\n  - link \"开始读原文 \" [ref=e1023]\r\n  - heading \"动手试一次，再解释发生了什么。\" [level=3, ref=e1024]\r\n  - link \"打开实验手册 \" [ref=e1025]\r\n- region \"训练得更久， 每道题都会答得更好吗？\" [ref=e1011]\r\n  - heading \"训练得更久， 每道题都会答得更好吗？\" [level=2, ref=e1017]\r\n  - link \"读模型 Pythia 为什么保留训练过程\" [ref=e1026]\r\n  - link \"读证据 怎样读懂基线、图表和消融\" [ref=e1027]\r\n  - link \"做实验 比较三个检查点的预测和续写\" [ref=e1028]\r\n  - link \"算资源 把参数、缓存和训练状态分开算\" [ref=e1029]\r\n- link \"Datawhale easy-vibe\" [ref=e1008]\r\n- button \"搜索\" [expanded=true, ref=e1030]\r\n  - button \"关闭\" [ref=e1031]\r\n  - searchbox \"搜索\" [ref=e1032]: 测试题会不会已经被学过\r\n  - button \"显示详细内容\" [ref=e1033]\r\n  - button \"清空\" [ref=e1034]\r\n  - listbox \"搜索\" [ref=e1035]\r\n    - option \"测试题会不会已经被学过\" [selected, ref=e1036]\r\n    - option \"测试题会不会已经被学过 > 6．保留集靠用途和历史维护 > 6.3 删除重复文件，不会倒转已经发生的学习\" [ref=e1037]\r\n    - option \"测试题会不会已经被学过 > 5．有重合，不等于已经算出虚高了几分\" [ref=e1038]\r\n    - option \"测试题会不会已经被学过 > 2．画出从原文到训练和回答的箭头 > 2.3 奖励和选择，也会传递测试信息\" [ref=e1039]\r\n    - option \"测试题会不会已经被学过 > 7．交付一份能追查的比较说明 > 7.4 练习 1：改了名字，是否就成了新题\" [ref=e1040]\r\n    - option \"测试题会不会已经被学过 > 3．先追来源，再看文字像不像 > 3.2 一个 hash，负责哪件事\" [ref=e1041]\r\n    - option \"测试题会不会已经被学过 > 2．画出从原文到训练和回答的箭头 > 2.4 检索与示范，要放回任务约定里判断\" [ref=e1042]\r\n    - option \"测试题会不会已经被学过 > 3．先追来源，再看文字像不像 > 3.1 同一个父源，比文件名更重要\" [ref=e1043]\r\n    - option \"测试题会不会已经被学过 > 6．保留集靠用途和历史维护 > 6.4 新生成和新发表，也要追上游\" [ref=e1044]\r\n    - option \"测试题会不会已经被学过 > 7．交付一份能追查的比较说明 > 7.9 练习 6：修好后，旧 test 还能怎样用\" [ref=e1045]\r\n    - option \"测试题会不会已经被学过 > 7．交付一份能追查的比较说明 > 7.7 练习 4：检索到答案，一定违规吗\" [ref=e1046]\r\n    - option \"测试题会不会已经被学过 > 1．看到高分，先问这道题经历过什么\" [ref=e1047]\r\n    - option \"测试题会不会已经被学过 > 2．画出从原文到训练和回答的箭头\" [ref=e1048]\r\n    - option \"测试题会不会已经被学过 > 3．先追来源，再看文字像不像\" [ref=e1049]\r\n    - option \"测试题会不会已经被学过 > 4．检测器找到了什么，又没有找什么\" [ref=e1050]\r\n    - option \"测试题会不会已经被学过 > 6．保留集靠用途和历史维护\" [ref=e1051]\r\n"
+    },
+    {
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:26:27.7065352Z",
+      "input_text": "JSON.stringify({searchResources:performance.getEntriesByType('resource').filter(e=>e.name.includes('localSearchIndex')||e.name.includes('Search')).map(e=>({name:e.name,duration:e.duration,transferSize:e.transferSize,encodedBodySize:e.encodedBodySize,decodedBodySize:e.decodedBodySize,initiatorType:e.initiatorType})),search:[...document.querySelectorAll('.VPLocalSearchBox a')].map(e=>({text:e.innerText.slice(0,200),href:e.getAttribute('href')}))})",
+      "raw_output": "\"{\\\"searchResources\\\":[{\\\"name\\\":\\\"http://127.0.0.1:4295/llm-from-zero/assets/chunks/VPLocalSearchBox.CVNT8DLn.js\\\",\\\"duration\\\":4.0999999940395355,\\\"transferSize\\\":22063,\\\"encodedBodySize\\\":21763,\\\"decodedBodySize\\\":62641,\\\"initiatorType\\\":\\\"script\\\"},{\\\"name\\\":\\\"http://127.0.0.1:4295/llm-from-zero/assets/chunks/@localSearchIndexroot.D_8rLSzp.js\\\",\\\"duration\\\":421.7999999821186,\\\"transferSize\\\":4016927,\\\"encodedBodySize\\\":4016627,\\\"decodedBodySize\\\":16360185,\\\"initiatorType\\\":\\\"script\\\"}],\\\"search\\\":[{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#测试题会不会已经被学过\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n6．保留集靠用途和历史维护\\\\n6.3 删除重复文件，不会倒转已经发生的学习\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_6-3-删除重复文件-不会倒转已经发生的学习\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n5．有重合，不等于已经算出虚高了几分\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_5-有重合-不等于已经算出虚高了几分\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n2．画出从原文到训练和回答的箭头\\\\n2.3 奖励和选择，也会传递测试信息\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_2-3-奖励和选择-也会传递测试信息\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n7．交付一份能追查的比较说明\\\\n7.4 练习 1：改了名字，是否就成了新题\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_7-4-练习-1-改了名字-是否就成了新题\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n3．先追来源，再看文字像不像\\\\n3.2 一个 hash，负责哪件事\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_3-2-一个-hash-负责哪件事\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n2．画出从原文到训练和回答的箭头\\\\n2.4 检索与示范，要放回任务约定里判断\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_2-4-检索与示范-要放回任务约定里判断\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n3．先追来源，再看文字像不像\\\\n3.1 同一个父源，比文件名更重要\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_3-1-同一个父源-比文件名更重要\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n6．保留集靠用途和历史维护\\\\n6.4 新生成和新发表，也要追上游\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_6-4-新生成和新发表-也要追上游\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n7．交付一份能追查的比较说明\\\\n7.9 练习 6：修好后，旧 test 还能怎样用\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_7-9-练习-6-修好后-旧-test-还能怎样用\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n7．交付一份能追查的比较说明\\\\n7.7 练习 4：检索到答案，一定违规吗\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_7-7-练习-4-检索到答案-一定违规吗\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n1．看到高分，先问这道题经历过什么\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_1-看到高分-先问这道题经历过什么\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n2．画出从原文到训练和回答的箭头\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_2-画出从原文到训练和回答的箭头\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n3．先追来源，再看文字像不像\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_3-先追来源-再看文字像不像\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n4．检测器找到了什么，又没有找什么\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_4-检测器找到了什么-又没有找什么\\\"},{\\\"text\\\":\\\"#\\\\n测试题会不会已经被学过\\\\n6．保留集靠用途和历史维护\\\",\\\"href\\\":\\\"/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#_6-保留集靠用途和历史维护\\\"}]}\"\r\n"
+    },
+    {
+      "args": [
+        "screenshot",
+        "research/screenshots/evaluation-contamination-mobile-search.png"
+      ],
+      "exit_code": 0,
+      "started_utc": "2026-09-21T01:26:28.7362271Z",
+      "input_text": "",
+      "raw_output": "✓ Screenshot saved to research/screenshots/evaluation-contamination-mobile-search.png\r\n"
+    },
+    {
+      "exit_code": 0,
+      "args": [
+        "click",
+        "@e1036"
+      ],
+      "started_utc": "2026-09-21T01:26:47.5567039Z",
+      "input_text": "",
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "exit_code": 0,
+      "args": [
+        "get",
+        "url"
+      ],
+      "started_utc": "2026-09-21T01:26:48.6012399Z",
+      "input_text": "",
+      "raw_output": "http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/test-contamination#%E6%B5%8B%E8%AF%95%E9%A2%98%E4%BC%9A%E4%B8%8D%E4%BC%9A%E5%B7%B2%E7%BB%8F%E8%A2%AB%E5%AD%A6%E8%BF%87\r\n"
+    },
+    {
+      "exit_code": 0,
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "started_utc": "2026-09-21T01:26:49.5922401Z",
+      "input_text": "JSON.stringify({h1:document.querySelector('.vp-doc h1')?.innerText,hash:decodeURIComponent(location.hash),searchOpen:!!document.querySelector('.VPLocalSearchBox'),bodyWidth:document.documentElement.scrollWidth})",
+      "raw_output": "\"{\\\"h1\\\":\\\"测试题会不会已经被学过\\\\n​\\\",\\\"hash\\\":\\\"#测试题会不会已经被学过\\\",\\\"searchOpen\\\":false,\\\"bodyWidth\\\":390}\"\r\n"
+    },
+    {
+      "exit_code": 0,
+      "args": [
+        "console"
+      ],
+      "started_utc": "2026-09-21T01:26:50.6117209Z",
+      "input_text": "",
+      "raw_output": ""
+    },
+    {
+      "exit_code": 0,
+      "args": [
+        "errors"
+      ],
+      "started_utc": "2026-09-21T01:26:51.6099074Z",
+      "input_text": "",
+      "raw_output": ""
+    },
+    {
+      "exit_code": 0,
+      "args": [
+        "set",
+        "viewport",
+        "1440",
+        "1000"
+      ],
+      "started_utc": "2026-09-21T01:26:52.6319688Z",
+      "input_text": "",
+      "raw_output": "✓ Done\r\n"
+    },
+    {
+      "exit_code": 0,
+      "args": [
+        "eval",
+        "--stdin"
+      ],
+      "started_utc": "2026-09-21T01:26:53.6684298Z",
+      "input_text": "JSON.stringify({viewport:[innerWidth,innerHeight],documentWidth:document.documentElement.scrollWidth,math82:document.querySelectorAll('.vp-doc .katex').length,display12:document.querySelectorAll('.vp-doc .katex-display').length,errors:document.querySelectorAll('.katex-error').length,details:[...document.querySelectorAll('.vp-doc details')].map(e=>e.open),visibleMaths:[...document.querySelectorAll('.vp-doc .katex')].filter(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).length,mathBeyondViewport:[...document.querySelectorAll('.vp-doc .katex')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.left<0||r.right>innerWidth+1)}).length})",
+      "raw_output": "\"{\\\"viewport\\\":[1440,1000],\\\"documentWidth\\\":1440,\\\"math82\\\":82,\\\"display12\\\":12,\\\"errors\\\":0,\\\"details\\\":[false,false,false,false,false,false],\\\"visibleMaths\\\":82,\\\"mathBeyondViewport\\\":0}\"\r\n"
+    },
+    {
+      "exit_code": 0,
+      "args": [
+        "close"
+      ],
+      "started_utc": "2026-09-21T01:26:54.7147323Z",
+      "input_text": "",
+      "raw_output": "✓ Browser closed\r\n"
+    }
+  ]
+}
