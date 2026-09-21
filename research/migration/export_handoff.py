@@ -17,6 +17,7 @@ import zipfile
 
 THREAD_ID = "01a0b555-411a-7153-a72e-15519cec9434"
 REPO_URL = "https://github.com/DocJlm/llm-from-zero.git"
+ZIP_ROOT = "llm-handoff"
 VISIBLE_TYPES = {
     "userMessage", "agentMessage", "collabAgentToolCall", "commandExecution",
     "fileChange", "imageGeneration", "imageView", "mcpToolCall", "plan", "webSearch",
@@ -30,6 +31,16 @@ SECRET_PATTERNS = [
 
 def run(*args: str, cwd: Path | None = None) -> bytes:
     return subprocess.run(args, cwd=cwd, check=True, capture_output=True).stdout
+
+
+def disk_path(path: Path) -> Path:
+    """Keep logical paths readable while supporting deep Windows snapshot paths."""
+    absolute = str(path.resolve())
+    if os.name != "nt" or absolute.startswith("\\\\?\\"):
+        return Path(absolute)
+    if absolute.startswith("\\\\"):
+        return Path("\\\\?\\UNC\\" + absolute[2:])
+    return Path("\\\\?\\" + absolute)
 
 
 def dump(path: Path, value: object) -> None:
@@ -173,26 +184,31 @@ def main() -> None:
     for name in filter(None, tracked):
         original = source / name
         target = project / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(original, target)
+        disk_path(target.parent).mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(disk_path(original), disk_path(target))
     run("git", "reset", "--mixed", "HEAD", cwd=project)
     if run("git", "status", "--porcelain", cwd=project).strip():
         raise SystemExit("Copied project does not match the frozen Git tree.")
     print(f"Copied clean project at {head}", flush=True)
     reference_count = 0
     skipped_links = []
-    for parent, dirs, files in os.walk(source / ".references", followlinks=False):
+    skipped_dependencies = []
+    disk_source = disk_path(source)
+    for parent, dirs, files in os.walk(disk_source / ".references", followlinks=False):
         for dirname in list(dirs):
             original = Path(parent) / dirname
-            if original.is_symlink():
-                skipped_links.append(original.relative_to(source).as_posix() + "/")
+            if dirname in {".venv", "venv", "node_modules", "__pycache__"}:
+                skipped_dependencies.append(original.relative_to(disk_source).as_posix() + "/")
+                dirs.remove(dirname)
+            elif original.is_symlink():
+                skipped_links.append(original.relative_to(disk_source).as_posix() + "/")
                 dirs.remove(dirname)
         for filename in files:
             original = Path(parent) / filename
             if original.is_symlink():
-                skipped_links.append(original.relative_to(source).as_posix())
+                skipped_links.append(original.relative_to(disk_source).as_posix())
                 continue
-            target = project / original.relative_to(source)
+            target = disk_path(project / original.relative_to(disk_source))
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(original, target)
             reference_count += 1
@@ -205,15 +221,17 @@ def main() -> None:
         shutil.copyfile(project / name, destination / name)
     visual = codex_home / "visualizations" / "2026" / "09" / "18" / THREAD_ID
     if visual.is_dir():
-        shutil.copytree(visual, destination / "task-assets" / "visualization")
+        shutil.copytree(disk_path(visual), disk_path(destination / "task-assets" / "visualization"))
     print("Hashing package contents", flush=True)
-    identities = [identity(path, destination) for path in sorted(destination.rglob("*")) if path.is_file()]
+    disk_destination = disk_path(destination)
+    identities = [identity(path, disk_destination) for path in sorted(disk_destination.rglob("*")) if path.is_file()]
     manifest = {
         "created_utc": datetime.now(timezone.utc).isoformat(), "git_commit": head,
         "origin": REPO_URL, "root_thread_id": THREAD_ID,
         "publication": "Private backup; book first edition incomplete.",
         "files": identities, "total_uncompressed_bytes": sum(item["bytes"] for item in identities),
         "reference_files": reference_count, "skipped_reference_symlinks": skipped_links,
+        "skipped_reference_dependency_dirs": skipped_dependencies, "zip_root": ZIP_ROOT,
         "task_threads": len(task_summary["threads"]),
         "excluded": ["node_modules", "Python virtual environments", "downloaded model weights",
                      "labs/runs", "site build/cache", "global Codex authentication/config/databases",
@@ -223,15 +241,15 @@ def main() -> None:
     print(f"Creating ZIP64: {len(identities)+1} files, {manifest['total_uncompressed_bytes']} source bytes", flush=True)
     with zipfile.ZipFile(zip_path, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=3,
                          allowZip64=True) as archive:
-        for i, path in enumerate(sorted(destination.rglob("*"))):
+        for i, path in enumerate(sorted(disk_destination.rglob("*"))):
             if path.is_file():
-                archive.write(path, destination.name + "/" + path.relative_to(destination).as_posix())
+                archive.write(path, ZIP_ROOT + "/" + path.relative_to(disk_destination).as_posix())
             if i and i % 5000 == 0:
                 print(f"Archive progress: {i} entries", flush=True)
     print("Verifying every archived file against its SHA-256", flush=True)
     checked = 0
     with zipfile.ZipFile(zip_path) as archive:
-        prefix = destination.name + "/"
+        prefix = ZIP_ROOT + "/"
         saved = json.loads(archive.read(prefix + "MANIFEST.json"))
         if saved != manifest or len(archive.infolist()) != len(identities) + 1:
             raise SystemExit("Archive manifest/count mismatch")

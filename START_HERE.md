@@ -2,7 +2,7 @@
 
 这是《零基础入门大模型》的工作交接包。用户已明确要求：**完成1502后停止，在新电脑继续原来的Goal目标。** 这次迁移没有结束总目标，也没有公开半成品。
 
-1. 将ZIP解压到本地。用新版Codex打开解压后的 **`project`目录**，它包含完整Git项目与研究快照。
+1. 将ZIP解压到本地，包内顶层文件夹为 `llm-handoff`。Windows建议解压到 `C:\work` 这样的短路径，避免原始资料嵌套目录触发解压工具的路径长度限制。用新版Codex打开解压后的 **`llm-handoff/project`目录**，它包含完整Git项目与研究快照。
 2. 打开同目录的 `CONTINUE_PROMPT.txt`，把全文作为新电脑Codex的第一条消息发送。它会要求先读 `HANDOFF.md` 和 `AGENTS.md`，再恢复目标。
 3. 在新电脑登录自己的Codex与GitHub账户。仓库是 `DocJlm/llm-from-zero`，仍为私有；无需重新确认写作或逐批push的授权。
 
