@@ -1,12 +1,12 @@
 # 1403接续设计：答案怎样从文本变成分数
 
-2026-09-21。状态：进行中的接续设计，先保存排重结论与范围；后续补实际材料阅读、结构、六题、来源队列和有限实现建议。本文件不是1403正式正文，也未创建新Lab。当前只做文件检索和阅读，没有运行模型、旧Lab、评分器、候选代码或任何已有轨迹。
+2026-09-21。状态：有界接续设计完成，含排重、实际阅读范围、八节结构、六题答案、来源队列和已确定的有限实现设计。本文件不是1403正式正文，也未创建新Lab。本轮只做文件检索、阅读、纸面推导和设计，没有运行模型、旧Lab、评分器、候选代码或任何已有轨迹。
 
 ## 1．这一章接什么，不再教什么
 
 已定位并全文读取第十四编已批准的接续目录：`research/curriculum-evaluation.md`。其中1403的核心是“一个空格、单位或等价表达会改变多少分”：exact match、合理归一化、集合/序列、token F1、数值容差、代码测试的有效范围、pass@k和候选预算，以及有限实现与反例。
 
-1401已经把题目行动要求、三项准则、额外矛盾、未评和无法评区分清楚；1402完整候选已经区分参考文本似然与任务回答、严格原文EM和有损UNK诊断。这一章新增的主问题应是：**给定已经写清楚的任务要求，一个自动评分器究竟能保留哪些区别，又会误删哪些区别？**
+1401已经把题目行动要求、三项准则、额外矛盾、未评和无法评区分清楚；1402已经区分参考文本似然与任务回答、严格原文EM和有损UNK诊断。这一章新增的主问题应是：**给定已经写清楚的任务要求，一个自动评分器究竟能保留哪些区别，又会误删哪些区别？**
 
 可沿用目录题名“答案怎样从文本变成分数”。拟定id `course-scoring-text-and-code`、order1403、未来路径 `/zh-cn/course/14-evaluation-reliability/scoring-text-and-code`，待root决定接线。本轮不创建正式页。
 
@@ -17,8 +17,8 @@
 | 已有单元 | 已经讲到什么 | 1403应该增加什么 |
 | --- | --- | --- |
 | 1401 / Lab82 | 题目要求与准则对应，完整输入、人工逐点判断、额外矛盾、版本和聚合 | 从人工要求挑出可以自动比较的部分；不能用一个字符串函数取代完整rubric |
-| 1402候选 | 参考历史NLL、逐答案轮生成、严格原文匹配及UNK上限 | 处理“数学值对但措辞不同”和“字面很近但意思错”的不同误判 |
-| 501 Unicode | NFC与NFKC、原始文本保留、上标等兼容字符变化 | 为具体评分任务声明允许的不变换与必须保留的区别，不重写Unicode教程 |
+| 1402 | 参考历史NLL、逐答案轮生成、严格原文匹配及UNK上限 | 处理“数学值对但措辞不同”和“字面很近但意思错”的不同误判 |
+| 501 Unicode | NFC与NFKC、原始文本保留、上标等兼容字符变化 | 为具体评分任务声明允许忽略的差别与必须保留的区别，不重写Unicode教程 |
 | 1107 / Lab63 | 数值语法、单位换算、精确Fraction、绝对＋相对容差、重复终答、状态与奖励边界；已有36例 | 只复用既有数值反例，讲它与EM/token重叠的任务差别；不另造第二套数值解析器 |
 | 1110 / Lab64 | 完整pass@k组合推导、固定候选池、无答案槽、oracle覆盖与实际选择、预算和23组机制检查 | 将“正确候选”追溯到固定代码测试及其版本，不再新建搜索／投票／预算机制 |
 | Lab18 / Lab24等 | pass@k与平均正确率的人工候选示例 | 只作定位记录，不再为同一公式复跑这些算例 |
@@ -50,8 +50,9 @@
 | 文件 | 本轮实际范围 | 得到的具体约束 |
 | --- | --- | --- |
 | `research/curriculum-evaluation.md` | 全文 | 1403已有明确任务；数据污染、抽样不确定性、模型裁判、系统扰动分别留给后续章节 |
-| `docs/zh-cn/course/14-evaluation-reliability/designing-task-evaluation.md` | 开头／metadata及341–455行对应的四条人工例说明；此前完成过整章写作 | E07的数值命中不能代替找错过程；Q05三项正向准则都满足仍可能有额外矛盾；缺记录不是自动错误答案 |
+| `docs/zh-cn/course/14-evaluation-reliability/designing-task-evaluation.md` | 开头／metadata及341–455行；收尾又完整读取384–458行的第5节四例，按当前磁盘身份记录；此前完成过整章写作 | E07的数值命中不能代替找错过程；Q05三项正向准则都满足仍可能有额外矛盾；缺记录不是自动错误答案 |
 | `research/reading/evaluation-perplexity-course-candidate.md` | 本轮定位全部标题及EM、UNK、生成条件有关段；继承此前完成的全文写作，不另称一遍全文通读 | 不重复NLL推导；既有严格EM还带有结束、协议与UNK条件，不能简化成裸字符串比较；后续轮生成给参考历史 |
+| `docs/zh-cn/course/14-evaluation-reliability/interpreting-perplexity.md` | 正式页落盘后补读84–98、583–606行，核实际id及路径 | 对齐正式页的逐答案轮／参考历史、EM／UNK与结束条件；其余新修订未扩成第二遍全文阅读 |
 | `docs/zh-cn/course/05-text-language/unicode-and-utf8.md` | 156–209行 | 不能把NFKC和去空白当作任意任务都成立的等价关系；保留raw与处理后的文本及规则版本 |
 | `docs/zh-cn/course/11-reinforcement/answer-verifiers.md` | 开头至第7节；首次大段输出在后部被截断，不计整章读完 | 数值、单位、容差、提取失败已有完整教学；代码示例已有弱测试和沙箱边界，需要补可追溯的评分记录 |
 | `labs/63-answer-verifiers/README.md` | 全文 | 36条人工诊断例及4个交叉检查已有产物；`verify_saved.py`会重新执行检查，不能当作只读查看报告而运行 |
@@ -222,3 +223,23 @@
 本轮设计已完成：已核排重、八节正文结构、六题纸面答案、新有限Lab范围和三组一手资料队列。root已接受有限Lab路线。当前尚未进行一手正文／源码阅读、新Lab制作、执行、1403全文写作或网站接线，这些是下一轮制作工作，不在本轮冒称完成。
 
 本轮只修改本设计文件；没有改动1401／1402候选或正式页、任何Lab、Git、依赖或预览。元数据身份核对与读取文本不等于运行教学代码；没有重算旧报告。
+
+## 10．本地文件身份
+
+以下为本设计收尾时读取的实际磁盘字节与SHA256，全文／部分阅读状态仍以第4节为准。1401身份按收尾时的当前文件记录；并未据此声称重新通读全部页面。
+
+| 路径 | 字节 | SHA256 |
+| --- | ---: | --- |
+| research/curriculum-evaluation.md | 6961 | 01a93290920fac7f05720e2a581578c5892924231b8f138e232205aae1e64950 |
+| docs/zh-cn/course/14-evaluation-reliability/designing-task-evaluation.md | 63878 | 6b23ffbd4baf56b45427dfcdd6cacebb5e16711c84ee0eb722ef890a05e6ddcb |
+| research/reading/evaluation-perplexity-course-candidate.md | 54554 | dc18d842c60beab6ab5379ac46ae0e869a615ecd50cc78396a3078b1d194557e |
+| docs/zh-cn/course/14-evaluation-reliability/interpreting-perplexity.md | 53758 | c798b26f7f1b2133f994a8b80cf92b15008641d763aab7f6017bc9674a04a1a8 |
+| docs/zh-cn/course/05-text-language/unicode-and-utf8.md | 15280 | d488d3b1dc55a59549baadcf6c82b023cd1a29f31766fad5a4d272c822ed1633 |
+| docs/zh-cn/course/11-reinforcement/answer-verifiers.md | 36354 | 5564e7c486563456abbf23576e1cb97107f0a5ec9e7bded785f2565217e50b7b |
+| labs/63-answer-verifiers/README.md | 5029 | 1344329e025527c7eedb108bd5dd1bbffd5bb2363b42334729b381431b868d0e |
+| docs/zh-cn/course/11-reinforcement/test-time-compute.md | 38595 | f549aabe80bb592d534dc450326c2a8ede8f193ed07ba13b7861967670c82d63 |
+| labs/64-test-time-selection/README.md | 6022 | f1f2a46458fe9aa947e386a886a1cfb5e22381dd8eb5db47b01619536850e49d |
+| docs/zh-cn/course/03-math-ml/classification-metrics-and-thresholds.md | 24764 | 147383d34189579162fcbe64d2be0d86f50267fe6e4b3be7b1077751f910178f |
+| labs/10-evaluation/README.md | 7760 | 96479805f2f961192c416fff092524a0dea2015b69bf8ae3fd98be50d7f984e7 |
+| docs/zh-cn/papers/gpt-2.md | 12054 | e92131a8a44165080a1687ebaec29973b8d3bb9cc041c223c57e571242a56f54 |
+| labs/82-task-evaluation/README.md | 6589 | 684dbf9a374c3d875b02cb50cd84721b14ab01ae2d45c11c0fc5fee668f41b96 |
