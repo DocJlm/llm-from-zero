@@ -1,5 +1,5 @@
 {
-  "status": "in_progress",
+  "status": "complete_with_specific_glyph_limitation",
   "date": "2026-09-21",
   "source": "W04-1013",
   "pdf_sha256": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e",
@@ -12,24 +12,88 @@
     {
       "physical_page": 2,
       "read": "full text and rendered PNG",
-      "observation": "§2.1 max逐参考及Jackknife，§3.1 R/P/Fβ；argmax文字对象差别、β偏导句待核；字体警告使括号大β符号不可辨。"
+      "observation": "§2.1逐参考max与另行Jackknife，§3.1式2–4参考/候选分母；argmax对象不符文字。固定β偏导条件纸面核为β=R/P，与原文β=P/R不一致。大β括号字体符号不可可靠辨认，only recall文字明确。"
     },
     {
       "physical_page": 3,
       "read": "full text and rendered PNG",
-      "observation": "S1–S4说明顺序与替代LCS损失，§3.2 union并非整篇flatten；式5/6分子数量与示例4/5记号待核。§3.3已读不作为采用实现。"
+      "observation": "S1–S4说明词序与替代LCS遗漏；§3.2 union位置命中非flatten，式5/6需要数量而示例写4/5，区分数量4与recall。§3.3全文已读但非采用实现。"
     },
     {
       "physical_page": 4,
       "read": "full text and rendered PNG",
       "observation": "全文§4 ROUGE-W算法/式13–15与§5开头；W强调连续匹配而LCS未区分间隔，本书不新增W/S实现。"
+    },
+    {
+      "physical_page": 5,
+      "read": "full text, footnotes and rendered PNG",
+      "observation": "§5 skip-bigram式16–18和距离限制、§5.1 SU加入unigram，非本章实现；§6三年DUC单/多文档任务、系统/摘要数量及baseline脚注。"
+    },
+    {
+      "physical_page": 6,
+      "read": "full text, footnotes, rendered PNG and 200 dpi Table 1/2 details",
+      "observation": "表1/2完整行列和底色，系统平均ROUGE与人工平均coverage相关非逐答正确率；1/3、1/2、1/4参考，CASE/STEM/STOP和v1.2.1；人工单参考，bootstrap区间，论文仅报Pearson。"
+    },
+    {
+      "physical_page": 7,
+      "read": "full text, rendered PNG and 200 dpi complete Table 3",
+      "observation": "表3 A1–F各年份/长度条件与17行完整看过；R-L在100词多文档明显低于单文档，高阶N有零/负相关。作者样本数量解释为可能性，不是隔离因果；结论不能覆盖每个单元格。"
+    },
+    {
+      "physical_page": 8,
+      "read": "full text including conclusion ending, acknowledgements, reference entries; rendered PNG",
+      "observation": "结尾仍将高多文档相关作为开放问题；所有参考条目文字已读，但被引论文/书籍未读，不因引用纳入全文台账。"
     }
   ],
-  "unread_pages": [
-    5,
-    6,
-    7,
-    8
+  "unread_pages": [],
+  "execution": "No metric, model, algorithm, upstream code or Lab executed; download/extraction/render/hash only.",
+  "publication_pages": {
+    "first": 74,
+    "last": 81,
+    "physical_to_publication": "physical + 73; no printed page numbers observed on PDF pages"
+  },
+  "figures_tables": {
+    "separate_figure_numbers": 0,
+    "tables": [
+      {
+        "table": 1,
+        "physical_page": 6,
+        "scope": "all rows/columns + caption",
+        "detail": "table-1-complete.png"
+      },
+      {
+        "table": 2,
+        "physical_page": 6,
+        "scope": "all rows/columns + caption",
+        "detail": "tables-1-2-detail.png"
+      },
+      {
+        "table": 3,
+        "physical_page": 7,
+        "scope": "both blocks all rows/columns + caption",
+        "detail": "table-3-detail.png"
+      }
+    ],
+    "appendices": "none in this 8-page original"
+  },
+  "render_limitations": [
+    "Poppler exits 0 but warns missing Symbol/ArialUnicode display fonts and Times substitution.",
+    "Big-beta parenthetic glyph on physical pages 2/3/4 not reliably identified; no exact numeric beta copied from it.",
+    "First Table 1/2 crop cuts Table 1 left labels; preserved, complemented by table-1-complete.png, actually viewed."
   ],
-  "execution": "No metric, model, algorithm, upstream code or Lab executed; download/extraction/render/hash only."
+  "adoption": [
+    "ROUGE-N single-reference recall; repeated occurrence matching",
+    "Single-sequence LCS P/R/Fbeta and explicitly selected beta=1",
+    "Multiple references and sentence union are separate protocols",
+    "Historical system-level correlation conditions, not modern Chinese quality"
+  ],
+  "unread_external": [
+    "All cited papers/books and external DUC data",
+    "Original ROUGE package code and all modern framework defaults"
+  ],
+  "extraction": {
+    "text_pattern": ".references/evaluation-text/rouge/page-{physical_page:03d}.txt",
+    "render_pattern": ".references/evaluation-text/rouge/page-{physical_page}.png",
+    "all_page_images_actually_viewed": true
+  }
 }

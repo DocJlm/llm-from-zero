@@ -1,0 +1,1794 @@
+{
+  "kind": "actual_execution_of_authored_examples_not_model_evaluation",
+  "created_utc": "2026-09-21T00:34:03.730829+00:00",
+  "python": "3.12.10",
+  "source_identities": {
+    "fixtures.json": {
+      "bytes": 3867,
+      "sha256": "22ed33d632af24efb6c5563acdc9e89fe80374fcff492947857d301f002e69bd"
+    },
+    "scoring.py": {
+      "bytes": 9806,
+      "sha256": "4042a48d3acbccbcabacdb7dc549b819d40a35981a6830de6b7c7875d35cf94d"
+    },
+    "run_lab.py": {
+      "bytes": 2357,
+      "sha256": "f2f48b7792744457d8c8eef158420492ada6a693044aab27f06e5931f112f1bd"
+    }
+  },
+  "fixture_version": "authored-v1",
+  "token_unit": "explicit authored pieces whose concatenation equals the task-normalized text; not a model tokenizer",
+  "aggregation": "score each reference independently; take each metric's maximum; first reference wins ties",
+  "code_contract": "输入为长度0至8的list，元素为-3至3的int且不接受bool。返回新的list，逐项保留非负整数的原顺序和重复；不修改输入。",
+  "scope": [
+    "Eight authored text records, explicit normalized pieces; no tokenizer/model.",
+    "Four fixed original functions, one list task and two public test suites.",
+    "Overlap and single-sequence LCS with beta=1; not full ROUGE/SQuAD compatibility.",
+    "No API, training, candidate generation, unknown code, sandbox or speed measurement."
+  ],
+  "text": [
+    {
+      "id": "T01",
+      "kind": "authored_example",
+      "state": "completed",
+      "normalization": "strip",
+      "raw": " 北京 ",
+      "tokens": [
+        "北",
+        "京"
+      ],
+      "human_note": "只为本题允许strip，不说明所有空白都可删。",
+      "normalized": "北京",
+      "per_reference": [
+        {
+          "reference_id": "city",
+          "raw": "北京",
+          "tokens": [
+            "北",
+            "京"
+          ],
+          "normalized": "北京",
+          "raw_exact": false,
+          "normalized_exact": true,
+          "overlap": {
+            "matched": 2,
+            "counts": [
+              {
+                "token": "京",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              },
+              {
+                "token": "北",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              }
+            ],
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            }
+          },
+          "lcs_beta1": {
+            "length": 2,
+            "pairs": [
+              {
+                "prediction_index": 0,
+                "reference_index": 0,
+                "token": "北"
+              },
+              {
+                "prediction_index": 1,
+                "reference_index": 1,
+                "token": "京"
+              }
+            ],
+            "table": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "tie_rule": "move_up_on_equal_nonmatching_cells",
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            }
+          }
+        }
+      ],
+      "max_by_metric": {
+        "raw_exact": {
+          "score": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "reference_id": "city"
+        },
+        "normalized_exact": {
+          "score": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "reference_id": "city"
+        },
+        "overlap_f1": {
+          "score": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "reference_id": "city"
+        },
+        "lcs_beta1_f1": {
+          "score": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "reference_id": "city"
+        }
+      }
+    },
+    {
+      "id": "T02",
+      "kind": "authored_example",
+      "state": "completed",
+      "normalization": "NFC",
+      "raw": "café",
+      "tokens": [
+        "c",
+        "a",
+        "f",
+        "é"
+      ],
+      "human_note": "原始码点序列不同；本题明确允许NFC，不启用NFKC。",
+      "normalized": "café",
+      "per_reference": [
+        {
+          "reference_id": "accent",
+          "raw": "café",
+          "tokens": [
+            "c",
+            "a",
+            "f",
+            "é"
+          ],
+          "normalized": "café",
+          "raw_exact": false,
+          "normalized_exact": true,
+          "overlap": {
+            "matched": 4,
+            "counts": [
+              {
+                "token": "a",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              },
+              {
+                "token": "c",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              },
+              {
+                "token": "f",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              },
+              {
+                "token": "é",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              }
+            ],
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            }
+          },
+          "lcs_beta1": {
+            "length": 4,
+            "pairs": [
+              {
+                "prediction_index": 0,
+                "reference_index": 0,
+                "token": "c"
+              },
+              {
+                "prediction_index": 1,
+                "reference_index": 1,
+                "token": "a"
+              },
+              {
+                "prediction_index": 2,
+                "reference_index": 2,
+                "token": "f"
+              },
+              {
+                "prediction_index": 3,
+                "reference_index": 3,
+                "token": "é"
+              }
+            ],
+            "table": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                2,
+                2,
+                2
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                3
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            ],
+            "tie_rule": "move_up_on_equal_nonmatching_cells",
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            }
+          }
+        }
+      ],
+      "max_by_metric": {
+        "raw_exact": {
+          "score": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "reference_id": "accent"
+        },
+        "normalized_exact": {
+          "score": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "reference_id": "accent"
+        },
+        "overlap_f1": {
+          "score": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "reference_id": "accent"
+        },
+        "lcs_beta1_f1": {
+          "score": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "reference_id": "accent"
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "kind": "authored_example",
+      "state": "completed",
+      "normalization": "identity",
+      "raw": "学学习",
+      "tokens": [
+        "学",
+        "学",
+        "习"
+      ],
+      "human_note": "学只能匹配参考的一次，词元多重集合不等于去重集合。",
+      "normalized": "学学习",
+      "per_reference": [
+        {
+          "reference_id": "study",
+          "raw": "学习",
+          "tokens": [
+            "学",
+            "习"
+          ],
+          "normalized": "学习",
+          "raw_exact": false,
+          "normalized_exact": false,
+          "overlap": {
+            "matched": 2,
+            "counts": [
+              {
+                "token": "习",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              },
+              {
+                "token": "学",
+                "predicted": 2,
+                "reference": 1,
+                "matched": 1
+              }
+            ],
+            "precision": {
+              "numerator": 2,
+              "denominator": 3,
+              "value": 0.6666666666666666
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 4,
+              "denominator": 5,
+              "value": 0.8
+            }
+          },
+          "lcs_beta1": {
+            "length": 2,
+            "pairs": [
+              {
+                "prediction_index": 1,
+                "reference_index": 0,
+                "token": "学"
+              },
+              {
+                "prediction_index": 2,
+                "reference_index": 1,
+                "token": "习"
+              }
+            ],
+            "table": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "tie_rule": "move_up_on_equal_nonmatching_cells",
+            "precision": {
+              "numerator": 2,
+              "denominator": 3,
+              "value": 0.6666666666666666
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 4,
+              "denominator": 5,
+              "value": 0.8
+            }
+          }
+        }
+      ],
+      "max_by_metric": {
+        "raw_exact": {
+          "score": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "reference_id": "study"
+        },
+        "normalized_exact": {
+          "score": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "reference_id": "study"
+        },
+        "overlap_f1": {
+          "score": {
+            "numerator": 4,
+            "denominator": 5,
+            "value": 0.8
+          },
+          "reference_id": "study"
+        },
+        "lcs_beta1_f1": {
+          "score": {
+            "numerator": 4,
+            "denominator": 5,
+            "value": 0.8
+          },
+          "reference_id": "study"
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "kind": "authored_example",
+      "state": "completed",
+      "normalization": "identity",
+      "raw": "先训练再测试",
+      "tokens": [
+        "先",
+        "训练",
+        "再",
+        "测试"
+      ],
+      "human_note": "这两句先后顺序不同；相同词袋不足以证明任务正确。",
+      "normalized": "先训练再测试",
+      "per_reference": [
+        {
+          "reference_id": "order",
+          "raw": "先测试再训练",
+          "tokens": [
+            "先",
+            "测试",
+            "再",
+            "训练"
+          ],
+          "normalized": "先测试再训练",
+          "raw_exact": false,
+          "normalized_exact": false,
+          "overlap": {
+            "matched": 4,
+            "counts": [
+              {
+                "token": "先",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              },
+              {
+                "token": "再",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              },
+              {
+                "token": "测试",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              },
+              {
+                "token": "训练",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              }
+            ],
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            }
+          },
+          "lcs_beta1": {
+            "length": 2,
+            "pairs": [
+              {
+                "prediction_index": 0,
+                "reference_index": 0,
+                "token": "先"
+              },
+              {
+                "prediction_index": 1,
+                "reference_index": 3,
+                "token": "训练"
+              }
+            ],
+            "table": [
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                1,
+                2,
+                2
+              ],
+              [
+                0,
+                1,
+                2,
+                2,
+                2
+              ]
+            ],
+            "tie_rule": "move_up_on_equal_nonmatching_cells",
+            "precision": {
+              "numerator": 1,
+              "denominator": 2,
+              "value": 0.5
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 2,
+              "value": 0.5
+            },
+            "f1": {
+              "numerator": 1,
+              "denominator": 2,
+              "value": 0.5
+            }
+          }
+        }
+      ],
+      "max_by_metric": {
+        "raw_exact": {
+          "score": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "reference_id": "order"
+        },
+        "normalized_exact": {
+          "score": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "reference_id": "order"
+        },
+        "overlap_f1": {
+          "score": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "reference_id": "order"
+        },
+        "lcs_beta1_f1": {
+          "score": {
+            "numerator": 1,
+            "denominator": 2,
+            "value": 0.5
+          },
+          "reference_id": "order"
+        }
+      }
+    },
+    {
+      "id": "T05",
+      "kind": "authored_example",
+      "state": "completed",
+      "normalization": "identity",
+      "raw": "模型会答题",
+      "tokens": [
+        "模型",
+        "会",
+        "答题"
+      ],
+      "human_note": "人工说明：两句的判断相反，较高表面重叠不是语义判定。",
+      "normalized": "模型会答题",
+      "per_reference": [
+        {
+          "reference_id": "negation",
+          "raw": "模型不会答题",
+          "tokens": [
+            "模型",
+            "不会",
+            "答题"
+          ],
+          "normalized": "模型不会答题",
+          "raw_exact": false,
+          "normalized_exact": false,
+          "overlap": {
+            "matched": 2,
+            "counts": [
+              {
+                "token": "不会",
+                "predicted": 0,
+                "reference": 1,
+                "matched": 0
+              },
+              {
+                "token": "会",
+                "predicted": 1,
+                "reference": 0,
+                "matched": 0
+              },
+              {
+                "token": "模型",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              },
+              {
+                "token": "答题",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              }
+            ],
+            "precision": {
+              "numerator": 2,
+              "denominator": 3,
+              "value": 0.6666666666666666
+            },
+            "recall": {
+              "numerator": 2,
+              "denominator": 3,
+              "value": 0.6666666666666666
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 3,
+              "value": 0.6666666666666666
+            }
+          },
+          "lcs_beta1": {
+            "length": 2,
+            "pairs": [
+              {
+                "prediction_index": 0,
+                "reference_index": 0,
+                "token": "模型"
+              },
+              {
+                "prediction_index": 2,
+                "reference_index": 2,
+                "token": "答题"
+              }
+            ],
+            "table": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                2
+              ]
+            ],
+            "tie_rule": "move_up_on_equal_nonmatching_cells",
+            "precision": {
+              "numerator": 2,
+              "denominator": 3,
+              "value": 0.6666666666666666
+            },
+            "recall": {
+              "numerator": 2,
+              "denominator": 3,
+              "value": 0.6666666666666666
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 3,
+              "value": 0.6666666666666666
+            }
+          }
+        }
+      ],
+      "max_by_metric": {
+        "raw_exact": {
+          "score": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "reference_id": "negation"
+        },
+        "normalized_exact": {
+          "score": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "reference_id": "negation"
+        },
+        "overlap_f1": {
+          "score": {
+            "numerator": 2,
+            "denominator": 3,
+            "value": 0.6666666666666666
+          },
+          "reference_id": "negation"
+        },
+        "lcs_beta1_f1": {
+          "score": {
+            "numerator": 2,
+            "denominator": 3,
+            "value": 0.6666666666666666
+          },
+          "reference_id": "negation"
+        }
+      }
+    },
+    {
+      "id": "T06",
+      "kind": "authored_example",
+      "state": "completed",
+      "normalization": "identity",
+      "raw": "北京市",
+      "tokens": [
+        "北",
+        "京",
+        "市"
+      ],
+      "human_note": "本题允许两份完整城市名；不把参考片段拼成新答案。",
+      "normalized": "北京市",
+      "per_reference": [
+        {
+          "reference_id": "short-city",
+          "raw": "北京",
+          "tokens": [
+            "北",
+            "京"
+          ],
+          "normalized": "北京",
+          "raw_exact": false,
+          "normalized_exact": false,
+          "overlap": {
+            "matched": 2,
+            "counts": [
+              {
+                "token": "京",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              },
+              {
+                "token": "北",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              },
+              {
+                "token": "市",
+                "predicted": 1,
+                "reference": 0,
+                "matched": 0
+              }
+            ],
+            "precision": {
+              "numerator": 2,
+              "denominator": 3,
+              "value": 0.6666666666666666
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 4,
+              "denominator": 5,
+              "value": 0.8
+            }
+          },
+          "lcs_beta1": {
+            "length": 2,
+            "pairs": [
+              {
+                "prediction_index": 0,
+                "reference_index": 0,
+                "token": "北"
+              },
+              {
+                "prediction_index": 1,
+                "reference_index": 1,
+                "token": "京"
+              }
+            ],
+            "table": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "tie_rule": "move_up_on_equal_nonmatching_cells",
+            "precision": {
+              "numerator": 2,
+              "denominator": 3,
+              "value": 0.6666666666666666
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 4,
+              "denominator": 5,
+              "value": 0.8
+            }
+          }
+        },
+        {
+          "reference_id": "full-city",
+          "raw": "北京市",
+          "tokens": [
+            "北",
+            "京",
+            "市"
+          ],
+          "normalized": "北京市",
+          "raw_exact": true,
+          "normalized_exact": true,
+          "overlap": {
+            "matched": 3,
+            "counts": [
+              {
+                "token": "京",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              },
+              {
+                "token": "北",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              },
+              {
+                "token": "市",
+                "predicted": 1,
+                "reference": 1,
+                "matched": 1
+              }
+            ],
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            }
+          },
+          "lcs_beta1": {
+            "length": 3,
+            "pairs": [
+              {
+                "prediction_index": 0,
+                "reference_index": 0,
+                "token": "北"
+              },
+              {
+                "prediction_index": 1,
+                "reference_index": 1,
+                "token": "京"
+              },
+              {
+                "prediction_index": 2,
+                "reference_index": 2,
+                "token": "市"
+              }
+            ],
+            "table": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                2,
+                2
+              ],
+              [
+                0,
+                1,
+                2,
+                3
+              ]
+            ],
+            "tie_rule": "move_up_on_equal_nonmatching_cells",
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            }
+          }
+        }
+      ],
+      "max_by_metric": {
+        "raw_exact": {
+          "score": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "reference_id": "full-city"
+        },
+        "normalized_exact": {
+          "score": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "reference_id": "full-city"
+        },
+        "overlap_f1": {
+          "score": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "reference_id": "full-city"
+        },
+        "lcs_beta1_f1": {
+          "score": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0
+          },
+          "reference_id": "full-city"
+        }
+      }
+    },
+    {
+      "id": "T07",
+      "kind": "authored_example",
+      "state": "completed",
+      "normalization": "identity",
+      "raw": "",
+      "tokens": [],
+      "human_note": "本题要求非空城市名；空预测precision约定为0，不是对0/0求值。",
+      "normalized": "",
+      "per_reference": [
+        {
+          "reference_id": "city",
+          "raw": "北京",
+          "tokens": [
+            "北",
+            "京"
+          ],
+          "normalized": "北京",
+          "raw_exact": false,
+          "normalized_exact": false,
+          "overlap": {
+            "matched": 0,
+            "counts": [
+              {
+                "token": "京",
+                "predicted": 0,
+                "reference": 1,
+                "matched": 0
+              },
+              {
+                "token": "北",
+                "predicted": 0,
+                "reference": 1,
+                "matched": 0
+              }
+            ],
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          },
+          "lcs_beta1": {
+            "length": 0,
+            "pairs": [],
+            "table": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "tie_rule": "move_up_on_equal_nonmatching_cells",
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          }
+        }
+      ],
+      "max_by_metric": {
+        "raw_exact": {
+          "score": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "reference_id": "city"
+        },
+        "normalized_exact": {
+          "score": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "reference_id": "city"
+        },
+        "overlap_f1": {
+          "score": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "reference_id": "city"
+        },
+        "lcs_beta1_f1": {
+          "score": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0
+          },
+          "reference_id": "city"
+        }
+      }
+    },
+    {
+      "id": "T08",
+      "kind": "authored_example",
+      "state": "missing",
+      "normalization": "identity",
+      "raw": null,
+      "tokens": null,
+      "human_note": "保留缺失状态，所有自动评分为null，不伪造空字符串。",
+      "missing_reason": "这是一条手写的采集缺失示例，没有模型请求。",
+      "normalized": null,
+      "per_reference": null,
+      "max_by_metric": null
+    }
+  ],
+  "code": [
+    {
+      "suite_id": "tests-v1",
+      "test_ids": [
+        "C01"
+      ],
+      "implementations": [
+        {
+          "implementation_id": "comprehension",
+          "tests": [
+            {
+              "test_id": "C01",
+              "input": [
+                1,
+                2
+              ],
+              "expected": [
+                1,
+                2
+              ],
+              "actual": [
+                1,
+                2
+              ],
+              "input_after": [
+                1,
+                2
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            }
+          ],
+          "passed_all": true
+        },
+        {
+          "implementation_id": "append_loop",
+          "tests": [
+            {
+              "test_id": "C01",
+              "input": [
+                1,
+                2
+              ],
+              "expected": [
+                1,
+                2
+              ],
+              "actual": [
+                1,
+                2
+              ],
+              "input_after": [
+                1,
+                2
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            }
+          ],
+          "passed_all": true
+        },
+        {
+          "implementation_id": "positive_only_bug",
+          "tests": [
+            {
+              "test_id": "C01",
+              "input": [
+                1,
+                2
+              ],
+              "expected": [
+                1,
+                2
+              ],
+              "actual": [
+                1,
+                2
+              ],
+              "input_after": [
+                1,
+                2
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            }
+          ],
+          "passed_all": true
+        },
+        {
+          "implementation_id": "sorted_unique_bug",
+          "tests": [
+            {
+              "test_id": "C01",
+              "input": [
+                1,
+                2
+              ],
+              "expected": [
+                1,
+                2
+              ],
+              "actual": [
+                1,
+                2
+              ],
+              "input_after": [
+                1,
+                2
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            }
+          ],
+          "passed_all": true
+        }
+      ]
+    },
+    {
+      "suite_id": "tests-v2",
+      "test_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "implementations": [
+        {
+          "implementation_id": "comprehension",
+          "tests": [
+            {
+              "test_id": "C01",
+              "input": [
+                1,
+                2
+              ],
+              "expected": [
+                1,
+                2
+              ],
+              "actual": [
+                1,
+                2
+              ],
+              "input_after": [
+                1,
+                2
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            },
+            {
+              "test_id": "C02",
+              "input": [],
+              "expected": [],
+              "actual": [],
+              "input_after": [],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            },
+            {
+              "test_id": "C03",
+              "input": [
+                -2,
+                -1
+              ],
+              "expected": [],
+              "actual": [],
+              "input_after": [
+                -2,
+                -1
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            },
+            {
+              "test_id": "C04",
+              "input": [
+                2,
+                -1,
+                0,
+                2
+              ],
+              "expected": [
+                2,
+                0,
+                2
+              ],
+              "actual": [
+                2,
+                0,
+                2
+              ],
+              "input_after": [
+                2,
+                -1,
+                0,
+                2
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            }
+          ],
+          "passed_all": true
+        },
+        {
+          "implementation_id": "append_loop",
+          "tests": [
+            {
+              "test_id": "C01",
+              "input": [
+                1,
+                2
+              ],
+              "expected": [
+                1,
+                2
+              ],
+              "actual": [
+                1,
+                2
+              ],
+              "input_after": [
+                1,
+                2
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            },
+            {
+              "test_id": "C02",
+              "input": [],
+              "expected": [],
+              "actual": [],
+              "input_after": [],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            },
+            {
+              "test_id": "C03",
+              "input": [
+                -2,
+                -1
+              ],
+              "expected": [],
+              "actual": [],
+              "input_after": [
+                -2,
+                -1
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            },
+            {
+              "test_id": "C04",
+              "input": [
+                2,
+                -1,
+                0,
+                2
+              ],
+              "expected": [
+                2,
+                0,
+                2
+              ],
+              "actual": [
+                2,
+                0,
+                2
+              ],
+              "input_after": [
+                2,
+                -1,
+                0,
+                2
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            }
+          ],
+          "passed_all": true
+        },
+        {
+          "implementation_id": "positive_only_bug",
+          "tests": [
+            {
+              "test_id": "C01",
+              "input": [
+                1,
+                2
+              ],
+              "expected": [
+                1,
+                2
+              ],
+              "actual": [
+                1,
+                2
+              ],
+              "input_after": [
+                1,
+                2
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            },
+            {
+              "test_id": "C02",
+              "input": [],
+              "expected": [],
+              "actual": [],
+              "input_after": [],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            },
+            {
+              "test_id": "C03",
+              "input": [
+                -2,
+                -1
+              ],
+              "expected": [],
+              "actual": [],
+              "input_after": [
+                -2,
+                -1
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            },
+            {
+              "test_id": "C04",
+              "input": [
+                2,
+                -1,
+                0,
+                2
+              ],
+              "expected": [
+                2,
+                0,
+                2
+              ],
+              "actual": [
+                2,
+                2
+              ],
+              "input_after": [
+                2,
+                -1,
+                0,
+                2
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": false
+              },
+              "status": "failed_contract"
+            }
+          ],
+          "passed_all": false
+        },
+        {
+          "implementation_id": "sorted_unique_bug",
+          "tests": [
+            {
+              "test_id": "C01",
+              "input": [
+                1,
+                2
+              ],
+              "expected": [
+                1,
+                2
+              ],
+              "actual": [
+                1,
+                2
+              ],
+              "input_after": [
+                1,
+                2
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            },
+            {
+              "test_id": "C02",
+              "input": [],
+              "expected": [],
+              "actual": [],
+              "input_after": [],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            },
+            {
+              "test_id": "C03",
+              "input": [
+                -2,
+                -1
+              ],
+              "expected": [],
+              "actual": [],
+              "input_after": [
+                -2,
+                -1
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": true
+              },
+              "status": "passed"
+            },
+            {
+              "test_id": "C04",
+              "input": [
+                2,
+                -1,
+                0,
+                2
+              ],
+              "expected": [
+                2,
+                0,
+                2
+              ],
+              "actual": [
+                0,
+                2
+              ],
+              "input_after": [
+                2,
+                -1,
+                0,
+                2
+              ],
+              "checks": {
+                "returns_list": true,
+                "returns_new_object": true,
+                "integer_elements": true,
+                "input_unchanged": true,
+                "expected_values_order_and_duplicates": false
+              },
+              "status": "failed_contract"
+            }
+          ],
+          "passed_all": false
+        }
+      ]
+    }
+  ]
+}

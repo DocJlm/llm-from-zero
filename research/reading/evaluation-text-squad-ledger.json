@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-09-21 00:28:54 UTC",
+  "status": "finite_source_read_complete_with_original_availability_limit",
+  "read_units": [
+    {
+      "id": "website-version",
+      "source": "https://rajpurkar.github.io/SQuAD-explorer/",
+      "status": "partial_read",
+      "scope": "版本介绍与官方链接",
+      "observations": [
+        "当前首页是2.0，同时指向旧1.1探索页",
+        "本次不从当前2.0下载链接推断1.1代码"
+      ]
+    },
+    {
+      "id": "official-history-link",
+      "source": ".references/evaluation-text/squad/historical-index.pug",
+      "status": "partial_read",
+      "line_ranges": [
+        [
+          1,
+          119
+        ]
+      ],
+      "total_lines": 121,
+      "observations": [
+        "86–96行同时给出evaluate-v1.1.py接口和固定CodaLab bundle链接",
+        "未下载相邻链接中的数据或样本预测"
+      ]
+    },
+    {
+      "id": "copy-provenance",
+      "source": ".references/evaluation-text/squad/bidaf-README.md",
+      "status": "partial_read",
+      "line_ranges": [
+        [
+          55,
+          57
+        ],
+        [
+          72,
+          79
+        ]
+      ],
+      "total_lines": 163,
+      "observations": [
+        "README称官方评分器已复制在squad目录",
+        "训练期间的内置分数与该评分器不同；不读取/采用整份模型成绩表"
+      ]
+    },
+    {
+      "id": "scorer-whole",
+      "source": ".references/evaluation-text/squad/bidaf-evaluate-v1.1.py",
+      "status": "full_file_read",
+      "line_ranges": [
+        [
+          1,
+          94
+        ]
+      ],
+      "total_lines": 94,
+      "observations": [
+        "已实际读全部导入、函数与CLI控制流；未执行",
+        "输入是数据JSON与id到字符串的预测映射；输出仅总体exact_match与f1"
+      ]
+    },
+    {
+      "id": "normalize-em",
+      "source": ".references/evaluation-text/squad/bidaf-evaluate-v1.1.py",
+      "status": "within_full_file_read",
+      "line_ranges": [
+        [
+          11,
+          26
+        ],
+        [
+          42,
+          43
+        ]
+      ],
+      "observations": [
+        "执行顺序lower→删除string.punctuation→去英文冠词→空白折叠",
+        "EM比较规范化完整字符串；不是raw EM，也不做NFC、单位或语义推理"
+      ]
+    },
+    {
+      "id": "token-f1",
+      "source": ".references/evaluation-text/squad/bidaf-evaluate-v1.1.py",
+      "status": "within_full_file_read",
+      "line_ranges": [
+        [
+          29,
+          39
+        ]
+      ],
+      "observations": [
+        "空白分词，Counter交集取重复次数较小者",
+        "m=0直接返回0；双方规范化为空时F1也为0，而EM为true",
+        "函数只返回F1标量，没有返回P/R/token数组"
+      ]
+    },
+    {
+      "id": "references-aggregation",
+      "source": ".references/evaluation-text/squad/bidaf-evaluate-v1.1.py",
+      "status": "within_full_file_read",
+      "line_ranges": [
+        [
+          46,
+          75
+        ]
+      ],
+      "observations": [
+        "逐参考完整算传入指标再max，EM与F1分别调用",
+        "逐qa先增total；缺预测不增加指标但保留题数分母",
+        "最后按total平均并乘100；不按token长度加权",
+        "有预测时空参考列表在max([])失败；无qa时最终除零"
+      ]
+    },
+    {
+      "id": "cli-errors",
+      "source": ".references/evaluation-text/squad/bidaf-evaluate-v1.1.py",
+      "status": "within_full_file_read",
+      "line_ranges": [
+        [
+          78,
+          94
+        ]
+      ],
+      "observations": [
+        "version不等于1.1只warn，不return或raise",
+        "JSON/key/type异常没有统一逐题错误报告；不能宣称畸形输入都变零",
+        "没有锁定Python/Unicode/输入编码，不推断历史完整运行条件"
+      ]
+    },
+    {
+      "id": "ascii-constant",
+      "source": "https://docs.python.org/3.12/library/string.html#string.punctuation",
+      "status": "partial_read",
+      "scope": "仅string.punctuation定义",
+      "observations": [
+        "定义为ASCII标点集合；不是所有Unicode标点",
+        "该辅助页面当前标3.12.14，不意味着执行过或锁定了该版本"
+      ]
+    }
+  ],
+  "access_events": [
+    {
+      "order": 1,
+      "event": "official_website_and_github_navigation",
+      "result": "成功定位当前官网、1.1探索入口、作者仓库和gh-pages说明",
+      "adopted_scope": "版本和入口，不读模型预测"
+    },
+    {
+      "order": 2,
+      "event": "anonymous_github_rest_commit_request",
+      "result": "API rate limit exceeded；没有写出预期响应文件",
+      "follow_up": "使用已有gh只读公开仓库API获取必要元数据；未显示凭据"
+    },
+    {
+      "order": 3,
+      "event": "web_tool_github_tree_navigation",
+      "result": "gh-pages及master/dataset两次tree链接返回restricted URL",
+      "follow_up": "IWR读取固定提交目录HTML，仅提取条目"
+    },
+    {
+      "order": 4,
+      "event": "history_metadata_and_index",
+      "result": "gh只读API锁历史提交，实际取index.pug并读取官方1.1 CodaLab链接"
+    },
+    {
+      "order": 5,
+      "event": "codalab_iwr",
+      "result": "Cannot determine the frame size or a corrupted frame was received；未取得文件",
+      "original_file_created": false
+    },
+    {
+      "order": 6,
+      "event": "codalab_web_tool",
+      "result": "URL is not accessible via this tool",
+      "original_file_created": false
+    },
+    {
+      "order": 7,
+      "event": "codalab_curl",
+      "result": "curl (28) Connection timed out after 8010 milliseconds",
+      "connect_timeout_seconds": 8,
+      "original_file_created": false
+    },
+    {
+      "order": 8,
+      "event": "fallback_decision",
+      "result": "root接受固定Ai2官方BiDAF副本并保留原件同一性未验证；停止重试CodaLab与扩找镜像"
+    },
+    {
+      "order": 9,
+      "event": "fixed_copy_download_read",
+      "result": "成功获取3419字节94行文件并全文读取；API blob与本地git hash-object --no-filters结果一致",
+      "executed": false
+    },
+    {
+      "order": 10,
+      "event": "closure",
+      "result": "完成notes、ledger及manifest；纸面边界例没有动态运行"
+    }
+  ],
+  "execution_scope": {
+    "source_script_runs": 0,
+    "source_script_imports": 0,
+    "dataset_downloads": 0,
+    "prediction_downloads": 0,
+    "model_requests": 0,
+    "old_lab_runs": 0,
+    "dependency_installs": 0,
+    "method": "源文件阅读、元数据hash、人工控制流推导"
+  },
+  "open_limits": [
+    {
+      "id": "original_copy_identity",
+      "status": "unverified_due_to_original_unavailable",
+      "blocking": false,
+      "description": "已找到官方历史地址，但CodaLab原件不可访问；所述行为只绑定固定Ai2副本，不声称原件字节一致。"
+    }
+  ],
+  "course_adaptation": {
+    "squad_compatible_claim": false,
+    "description": "本书8条人工记录、显式token数组和identity/strip/NFC独立；不照搬去冠词、删ASCII标点或缺预测计零规则。"
+  }
+}

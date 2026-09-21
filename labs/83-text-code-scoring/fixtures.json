@@ -1,0 +1,32 @@
+{
+  "version": "authored-v1",
+  "kind": "authored_examples_not_model_outputs",
+  "token_unit": "explicit authored pieces whose concatenation equals the task-normalized text; not a model tokenizer",
+  "aggregation": "score each reference independently; take each metric's maximum; first reference wins ties",
+  "text_records": [
+    {"id":"T01","purpose":"城市短答允许忽略外围空白","state":"completed","normalization":"strip","raw":" 北京 ","tokens":["北","京"],"references":[{"id":"city","raw":"北京","tokens":["北","京"]}],"human_note":"只为本题允许strip，不说明所有空白都可删。"},
+    {"id":"T02","purpose":"任务允许Unicode规范等价","state":"completed","normalization":"NFC","raw":"cafe\u0301","tokens":["c","a","f","é"],"references":[{"id":"accent","raw":"café","tokens":["c","a","f","é"]}],"human_note":"原始码点序列不同；本题明确允许NFC，不启用NFKC。"},
+    {"id":"T03","purpose":"重复词元按出现次数匹配","state":"completed","normalization":"identity","raw":"学学习","tokens":["学","学","习"],"references":[{"id":"study","raw":"学习","tokens":["学","习"]}],"human_note":"学只能匹配参考的一次，词元多重集合不等于去重集合。"},
+    {"id":"T04","purpose":"词袋相同仍可能顺序不同","state":"completed","normalization":"identity","raw":"先训练再测试","tokens":["先","训练","再","测试"],"references":[{"id":"order","raw":"先测试再训练","tokens":["先","测试","再","训练"]}],"human_note":"这两句先后顺序不同；相同词袋不足以证明任务正确。"},
+    {"id":"T05","purpose":"否定改变语义","state":"completed","normalization":"identity","raw":"模型会答题","tokens":["模型","会","答题"],"references":[{"id":"negation","raw":"模型不会答题","tokens":["模型","不会","答题"]}],"human_note":"人工说明：两句的判断相反，较高表面重叠不是语义判定。"},
+    {"id":"T06","purpose":"多份完整参考分别评分","state":"completed","normalization":"identity","raw":"北京市","tokens":["北","京","市"],"references":[{"id":"short-city","raw":"北京","tokens":["北","京"]},{"id":"full-city","raw":"北京市","tokens":["北","京","市"]}],"human_note":"本题允许两份完整城市名；不把参考片段拼成新答案。"},
+    {"id":"T07","purpose":"完整采集但答案为空","state":"completed","normalization":"identity","raw":"","tokens":[],"references":[{"id":"city","raw":"北京","tokens":["北","京"]}],"human_note":"本题要求非空城市名；空预测precision约定为0，不是对0/0求值。"},
+    {"id":"T08","purpose":"未取得输出不是空答案","state":"missing","normalization":"identity","raw":null,"tokens":null,"missing_reason":"这是一条手写的采集缺失示例，没有模型请求。","references":[{"id":"city","raw":"北京","tokens":["北","京"]}],"human_note":"保留缺失状态，所有自动评分为null，不伪造空字符串。"}
+  ],
+  "code_task": {
+    "id": "keep-nonnegative-v1",
+    "contract": "输入为长度0至8的list，元素为-3至3的int且不接受bool。返回新的list，逐项保留非负整数的原顺序和重复；不修改输入。",
+    "implementation_ids": ["comprehension","append_loop","positive_only_bug","sorted_unique_bug"],
+    "tests": [
+      {"id":"C01","input":[1,2],"expected":[1,2]},
+      {"id":"C02","input":[],"expected":[]},
+      {"id":"C03","input":[-2,-1],"expected":[]},
+      {"id":"C04","input":[2,-1,0,2],"expected":[2,0,2]}
+    ],
+    "suites": [
+      {"id":"tests-v1","test_ids":["C01"]},
+      {"id":"tests-v2","test_ids":["C01","C02","C03","C04"]}
+    ],
+    "human_note": "四个函数均为本书原创教学实现；预期答案按合同手写。两版测试共享同一合同，不是模型新旧版本，也不是保密测评。"
+  }
+}
