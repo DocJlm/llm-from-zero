@@ -1,0 +1,2790 @@
+{
+  "session": "llm0-mechanisms-qa",
+  "status": "completed_bounded_pass",
+  "steps": [
+    {
+      "label": "preview_sources",
+      "cmd": "$r=Get-NetTCPConnection -LocalPort 4295 -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess; $p=Get-CimInstance Win32_Process -Filter \"ProcessId=62340\" | Select-Object ProcessId,CommandLine; $f=@('docs/zh-cn/course/14-evaluation-reliability/observing-and-intervening.md','docs/zh-cn/course/14-evaluation-reliability/testing-robustness.md'); $s=foreach($x in $f){[pscustomobject]@{path=$x;bytes=(Get-Item -LiteralPath $x).Length;sha256=(Get-FileHash -LiteralPath $x -Algorithm SHA256).Hash.ToLower()}}; [pscustomobject]@{listener=$r;process=$p;sources=$s} | ConvertTo-Json -Depth 5",
+      "result": {
+        "chunk_id": "01a437",
+        "wall_time_seconds": 3.5845333,
+        "exit_code": 0,
+        "original_token_count": 193,
+        "output": "{\r\n  \"listener\": {\r\n    \"LocalAddress\": \"127.0.0.1\",\r\n    \"LocalPort\": 4295,\r\n    \"OwningProcess\": 62340\r\n  },\r\n  \"process\": {\r\n    \"ProcessId\": 62340,\r\n    \"CommandLine\": \"\\\"C:\\\\Program Files\\\\nodejs\\\\node.exe\\\" node_modules/vite/bin/vite.js preview --config preview.config.mjs --host 127.0.0.1 --port 4295 --strictPort\"\r\n  },\r\n  \"sources\": [\r\n    {\r\n      \"path\": \"docs/zh-cn/course/14-evaluation-reliability/observing-and-intervening.md\",\r\n      \"bytes\": 63203,\r\n      \"sha256\": \"e999b4c3dc2d5676898e83f2ebe7a0f0f861808b2d2bdb0887c8a02511511688\"\r\n    },\r\n    {\r\n      \"path\": \"docs/zh-cn/course/14-evaluation-reliability/testing-robustness.md\",\r\n      \"bytes\": 67566,\r\n      \"sha256\": \"47fcfba7f271ad5fb4d55e1bed3ea5b93127b4b4a7576079867495ec91a945d3\"\r\n    }\r\n  ]\r\n}\r\n"
+      }
+    },
+    {
+      "label": "open",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa open 'http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/observing-and-intervening'",
+      "result": {
+        "chunk_id": "d31da7",
+        "wall_time_seconds": 4.0596799,
+        "exit_code": 0,
+        "original_token_count": 53,
+        "output": "✓ 看见一个激活值，能解释行为吗 | 零基础入门大模型\n[agent-browser]  http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/observing-and-intervening\n launched browser\n"
+      }
+    },
+    {
+      "label": "desktop_viewport",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa set viewport 1440 1000",
+      "result": {
+        "chunk_id": "b6e2d5",
+        "wall_time_seconds": 1.5287785999999999,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "desktop_nav_snapshot",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa snapshot -i -s '.VPNavBar'",
+      "result": {
+        "chunk_id": "8c0a08",
+        "wall_time_seconds": 1.7996832,
+        "exit_code": 0,
+        "original_token_count": 242,
+        "output": "- link \"零基础入门大模型\" [ref=e3]\n- button \"搜索教程\" [ref=e20]\n- navigation \"Main Navigation\" [ref=e21]\n  - link \"系统课程\" [ref=e148]\n  - link \"模型专题\" [ref=e149]\n  - link \"论文带读\" [ref=e150]\n  - link \"实验手册\" [ref=e151]\n  - link \"资源对照\" [ref=e152]\n  - link \"我的阅读\" [ref=e153]\n- switch \"切换为深色\" [checked=false, ref=e22]\n- link \"github\" [ref=e23]\n- link \"零基础入门大模型\" [ref=e3]\n- button \"搜索教程\" [ref=e20]\n- navigation \"Main Navigation\" [ref=e21]\n  - link \"系统课程\" [ref=e148]\n  - link \"模型专题\" [ref=e149]\n  - link \"论文带读\" [ref=e150]\n  - link \"实验手册\" [ref=e151]\n  - link \"资源对照\" [ref=e152]\n  - link \"我的阅读\" [ref=e153]\n- switch \"切换为深色\" [checked=false, ref=e22]\n- link \"github\" [ref=e23]\n- link \"零基础入门大模型\" [ref=e3]\n- button \"搜索教程\" [ref=e20]\n- switch \"切换为深色\" [checked=false, ref=e22]\n- link \"github\" [ref=e23]\n"
+      }
+    },
+    {
+      "label": "desktop_inventory",
+      "cmd": "@'\n(() => {const root=document.querySelector('.vp-doc');const all=s=>Array.from(root.querySelectorAll(s));const groups=[['table','table'],['formula','.katex-display'],['code','div[class*=\"language-\"] pre']];const containers=[];for(const [kind,sel]of groups)all(sel).forEach((e,i)=>{e.id='qa-'+kind+'-'+(i+1);e.dataset.qaKind=kind;e.dataset.qaIndex=i+1;containers.push({id:e.id,kind,index:i+1,cw:e.clientWidth,sw:e.scrollWidth,left:e.scrollLeft,wide:e.scrollWidth>e.clientWidth+1,tabindex:e.tabIndex,overflow:getComputedStyle(e).overflowX})});const details=all('details').map((e,i)=>{const s=e.querySelector('summary');s.id='qa-answer-'+(i+1);return {index:i+1,open:e.open,height:e.getBoundingClientRect().height,summary:s.textContent}});return {url:location.href,h1:root.querySelector('h1').innerText,viewport:[innerWidth,innerHeight],page:[document.documentElement.clientWidth,document.documentElement.scrollWidth],math:all('.katex').length,display:all('.katex-display').length,tables:all('table').length,code:all('div[class*=\"language-\"]').length,copy:all('button.copy').length,details,containers,badMath:all('.katex').filter(e=>!e.closest('details:not([open])')).map(e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height}}).filter(r=>r.w<=0||r.h<=0),katexError:all('.katex-error').map(e=>e.textContent),overlay:!!document.querySelector('vite-error-overlay,.vite-error-overlay')};})()\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "c8cfe8",
+        "wall_time_seconds": 1.2157358,
+        "exit_code": 0,
+        "original_token_count": 3096,
+        "output": "{\n  \"badMath\": [],\n  \"code\": 2,\n  \"containers\": [\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-1\",\n      \"index\": 1,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-2\",\n      \"index\": 2,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-3\",\n      \"index\": 3,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 727,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-4\",\n      \"index\": 4,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-5\",\n      \"index\": 5,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-6\",\n      \"index\": 6,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-7\",\n      \"index\": 7,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-8\",\n      \"index\": 8,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-9\",\n      \"index\": 9,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-10\",\n      \"index\": 10,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-11\",\n      \"index\": 11,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-12\",\n      \"index\": 12,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-13\",\n      \"index\": 13,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-14\",\n      \"index\": 14,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 650,\n      \"id\": \"qa-table-15\",\n      \"index\": 15,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 650,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 650,\n      \"id\": \"qa-table-16\",\n      \"index\": 16,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 650,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-1\",\n      \"index\": 1,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-2\",\n      \"index\": 2,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-3\",\n      \"index\": 3,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-4\",\n      \"index\": 4,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-5\",\n      \"index\": 5,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-6\",\n      \"index\": 6,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-7\",\n      \"index\": 7,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-8\",\n      \"index\": 8,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-9\",\n      \"index\": 9,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-10\",\n      \"index\": 10,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-11\",\n      \"index\": 11,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-12\",\n      \"index\": 12,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-13\",\n      \"index\": 13,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-14\",\n      \"index\": 14,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-15\",\n      \"index\": 15,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-16\",\n      \"index\": 16,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-17\",\n      \"index\": 17,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-18\",\n      \"index\": 18,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-19\",\n      \"index\": 19,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-20\",\n      \"index\": 20,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-21\",\n      \"index\": 21,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-22\",\n      \"index\": 22,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-23\",\n      \"index\": 23,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-24\",\n      \"index\": 24,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-25\",\n      \"index\": 25,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-26\",\n      \"index\": 26,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-27\",\n      \"index\": 27,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-28\",\n      \"index\": 28,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-29\",\n      \"index\": 29,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-30\",\n      \"index\": 30,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-31\",\n      \"index\": 31,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-formula-32\",\n      \"index\": 32,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 650,\n      \"id\": \"qa-formula-33\",\n      \"index\": 33,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 650,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 650,\n      \"id\": \"qa-formula-34\",\n      \"index\": 34,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 650,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 650,\n      \"id\": \"qa-formula-35\",\n      \"index\": 35,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 650,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 650,\n      \"id\": \"qa-formula-36\",\n      \"index\": 36,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 650,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 650,\n      \"id\": \"qa-formula-37\",\n      \"index\": 37,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 650,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 650,\n      \"id\": \"qa-formula-38\",\n      \"index\": 38,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 650,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-code-1\",\n      \"index\": 1,\n      \"kind\": \"code\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 688,\n      \"id\": \"qa-code-2\",\n      \"index\": 2,\n      \"kind\": \"code\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 688,\n      \"tabindex\": 0,\n      \"wide\": false\n    }\n  ],\n  \"copy\": 2,\n  \"details\": [\n    {\n      \"height\": 93.4375,\n      \"index\": 1,\n      \"open\": false,\n      \"summary\": \"展开详解\"\n    },\n    {\n      \"height\": 93.4375,\n      \"index\": 2,\n      \"open\": false,\n      \"summary\": \"展开详解\"\n    },\n    {\n      \"height\": 93.4375,\n      \"index\": 3,\n      \"open\": false,\n      \"summary\": \"展开详解\"\n    },\n    {\n      \"height\": 93.4375,\n      \"index\": 4,\n      \"open\": false,\n      \"summary\": \"展开详解\"\n    },\n    {\n      \"height\": 93.4375,\n      \"index\": 5,\n      \"open\": false,\n      \"summary\": \"展开详解\"\n    },\n    {\n      \"height\": 93.4375,\n      \"index\": 6,\n      \"open\": false,\n      \"summary\": \"展开详解\"\n    }\n  ],\n  \"display\": 38,\n  \"h1\": \"看见一个激活值，能解释行为吗\\n​\",\n  \"katexError\": [],\n  \"math\": 365,\n  \"overlay\": false,\n  \"page\": [\n    1440,\n    1440\n  ],\n  \"tables\": 16,\n  \"url\": \"http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/observing-and-intervening\",\n  \"viewport\": [\n    1440,\n    1000\n  ]\n}\n"
+      }
+    },
+    {
+      "label": "desktop_top_image",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa screenshot 'research/screenshots/evaluation-mechanisms-desktop-top.png'",
+      "result": {
+        "chunk_id": "8aff23",
+        "wall_time_seconds": 1.2667793999999999,
+        "exit_code": 0,
+        "original_token_count": 21,
+        "output": "✓ Screenshot saved to research/screenshots/evaluation-mechanisms-desktop-top.png\n"
+      }
+    },
+    {
+      "label": "desktop_table3_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-table-3'",
+      "result": {
+        "chunk_id": "3fe9e5",
+        "wall_time_seconds": 1.0981456,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "desktop_table3_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "8c6195",
+        "wall_time_seconds": 1.046566,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "desktop_answer1_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-answer-1'",
+      "result": {
+        "chunk_id": "37bd51",
+        "wall_time_seconds": 1.0824747,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "desktop_answer2_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-answer-2'",
+      "result": {
+        "chunk_id": "b6d305",
+        "wall_time_seconds": 1.0743184000000001,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "desktop_answer3_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-answer-3'",
+      "result": {
+        "chunk_id": "298f23",
+        "wall_time_seconds": 1.0349884,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "desktop_answer4_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-answer-4'",
+      "result": {
+        "chunk_id": "943a2d",
+        "wall_time_seconds": 1.0495934,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "desktop_answer5_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-answer-5'",
+      "result": {
+        "chunk_id": "7cbf6a",
+        "wall_time_seconds": 1.0977843,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "desktop_answer6_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-answer-6'",
+      "result": {
+        "chunk_id": "235777",
+        "wall_time_seconds": 1.0895422,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "desktop_all_answers_math",
+      "cmd": "@'\n(() => {const math=Array.from(document.querySelectorAll('.vp-doc .katex'));const details=Array.from(document.querySelectorAll('.vp-doc details'));const out={math:math.length,badMath:math.filter(e=>{const r=e.getBoundingClientRect();return r.width<=0||r.height<=0}).length,details:details.map((e,i)=>({i:i+1,open:e.open,height:e.getBoundingClientRect().height})),table3Left:document.querySelector('#qa-table-3').scrollLeft,wide:Array.from(document.querySelectorAll('[data-qa-kind]')).filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>({id:e.id,left:e.scrollLeft,cw:e.clientWidth,sw:e.scrollWidth})),rootWidth:document.documentElement.scrollWidth};document.querySelector('#qa-answer-5').scrollIntoView({block:'start'});window.scrollBy(0,-160);return out})()\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "872e03",
+        "wall_time_seconds": 1.082006,
+        "exit_code": 0,
+        "original_token_count": 161,
+        "output": "{\n  \"badMath\": 0,\n  \"details\": [\n    {\n      \"height\": 594.921875,\n      \"i\": 1,\n      \"open\": true\n    },\n    {\n      \"height\": 889.578125,\n      \"i\": 2,\n      \"open\": true\n    },\n    {\n      \"height\": 876.046875,\n      \"i\": 3,\n      \"open\": true\n    },\n    {\n      \"height\": 991.359375,\n      \"i\": 4,\n      \"open\": true\n    },\n    {\n      \"height\": 860.609375,\n      \"i\": 5,\n      \"open\": true\n    },\n    {\n      \"height\": 1189.6875,\n      \"i\": 6,\n      \"open\": true\n    }\n  ],\n  \"math\": 365,\n  \"rootWidth\": 1440,\n  \"table3Left\": 39,\n  \"wide\": [\n    {\n      \"cw\": 688,\n      \"id\": \"qa-table-3\",\n      \"left\": 39,\n      \"sw\": 727\n    }\n  ]\n}\n"
+      }
+    },
+    {
+      "label": "desktop_answer_image",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa screenshot 'research/screenshots/evaluation-mechanisms-desktop-answer.png'",
+      "result": {
+        "chunk_id": "9ec491",
+        "wall_time_seconds": 1.1320577,
+        "exit_code": 0,
+        "original_token_count": 22,
+        "output": "✓ Screenshot saved to research/screenshots/evaluation-mechanisms-desktop-answer.png\n"
+      }
+    },
+    {
+      "label": "mobile_viewport",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa set viewport 390 844",
+      "result": {
+        "chunk_id": "0662a5",
+        "wall_time_seconds": 1.587691,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_inventory",
+      "cmd": "@'\nwindow.scrollTo(0,0); (() => {const root=document.querySelector('.vp-doc');const all=s=>Array.from(root.querySelectorAll(s));const groups=[['table','table'],['formula','.katex-display'],['code','div[class*=\"language-\"] pre']];const containers=[];for(const [kind,sel]of groups)all(sel).forEach((e,i)=>{e.id='qa-'+kind+'-'+(i+1);e.dataset.qaKind=kind;e.dataset.qaIndex=i+1;containers.push({id:e.id,kind,index:i+1,cw:e.clientWidth,sw:e.scrollWidth,left:e.scrollLeft,wide:e.scrollWidth>e.clientWidth+1,tabindex:e.tabIndex,overflow:getComputedStyle(e).overflowX})});const details=all('details').map((e,i)=>{const s=e.querySelector('summary');s.id='qa-answer-'+(i+1);return {index:i+1,open:e.open,height:e.getBoundingClientRect().height,summary:s.textContent}});return {url:location.href,h1:root.querySelector('h1').innerText,viewport:[innerWidth,innerHeight],page:[document.documentElement.clientWidth,document.documentElement.scrollWidth],math:all('.katex').length,display:all('.katex-display').length,tables:all('table').length,code:all('div[class*=\"language-\"]').length,copy:all('button.copy').length,details,containers,badMath:all('.katex').filter(e=>!e.closest('details:not([open])')).map(e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height}}).filter(r=>r.w<=0||r.h<=0),katexError:all('.katex-error').map(e=>e.textContent),overlay:!!document.querySelector('vite-error-overlay,.vite-error-overlay')};})()\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "d140c4",
+        "wall_time_seconds": 1.0605008,
+        "exit_code": 0,
+        "original_token_count": 3094,
+        "output": "{\n  \"badMath\": [],\n  \"code\": 2,\n  \"containers\": [\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-1\",\n      \"index\": 1,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 415,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-2\",\n      \"index\": 2,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-3\",\n      \"index\": 3,\n      \"kind\": \"table\",\n      \"left\": 39,\n      \"overflow\": \"auto\",\n      \"sw\": 715,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-4\",\n      \"index\": 4,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-5\",\n      \"index\": 5,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 401,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-6\",\n      \"index\": 6,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-7\",\n      \"index\": 7,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 401,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-8\",\n      \"index\": 8,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-9\",\n      \"index\": 9,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 502,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-10\",\n      \"index\": 10,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 501,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-11\",\n      \"index\": 11,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-12\",\n      \"index\": 12,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 416,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-13\",\n      \"index\": 13,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 401,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-table-14\",\n      \"index\": 14,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 304,\n      \"id\": \"qa-table-15\",\n      \"index\": 15,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 501,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 304,\n      \"id\": \"qa-table-16\",\n      \"index\": 16,\n      \"kind\": \"table\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 415,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-1\",\n      \"index\": 1,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-2\",\n      \"index\": 2,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-3\",\n      \"index\": 3,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-4\",\n      \"index\": 4,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-5\",\n      \"index\": 5,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 346,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-6\",\n      \"index\": 6,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 535,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-7\",\n      \"index\": 7,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-8\",\n      \"index\": 8,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-9\",\n      \"index\": 9,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-10\",\n      \"index\": 10,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-11\",\n      \"index\": 11,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-12\",\n      \"index\": 12,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-13\",\n      \"index\": 13,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-14\",\n      \"index\": 14,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-15\",\n      \"index\": 15,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-16\",\n      \"index\": 16,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-17\",\n      \"index\": 17,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-18\",\n      \"index\": 18,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 349,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-19\",\n      \"index\": 19,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-20\",\n      \"index\": 20,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-21\",\n      \"index\": 21,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-22\",\n      \"index\": 22,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-23\",\n      \"index\": 23,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-24\",\n      \"index\": 24,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-25\",\n      \"index\": 25,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-26\",\n      \"index\": 26,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-27\",\n      \"index\": 27,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 346,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-28\",\n      \"index\": 28,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 487,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-29\",\n      \"index\": 29,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-30\",\n      \"index\": 30,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 368,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-31\",\n      \"index\": 31,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 342,\n      \"id\": \"qa-formula-32\",\n      \"index\": 32,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 342,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 304,\n      \"id\": \"qa-formula-33\",\n      \"index\": 33,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 304,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 304,\n      \"id\": \"qa-formula-34\",\n      \"index\": 34,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 449,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 304,\n      \"id\": \"qa-formula-35\",\n      \"index\": 35,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 304,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 304,\n      \"id\": \"qa-formula-36\",\n      \"index\": 36,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 410,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 304,\n      \"id\": \"qa-formula-37\",\n      \"index\": 37,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 304,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 304,\n      \"id\": \"qa-formula-38\",\n      \"index\": 38,\n      \"kind\": \"formula\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 428,\n      \"tabindex\": 0,\n      \"wide\": true\n    },\n    {\n      \"cw\": 390,\n      \"id\": \"qa-code-1\",\n      \"index\": 1,\n      \"kind\": \"code\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 390,\n      \"tabindex\": 0,\n      \"wide\": false\n    },\n    {\n      \"cw\": 390,\n      \"id\": \"qa-code-2\",\n      \"index\": 2,\n      \"kind\": \"code\",\n      \"left\": 0,\n      \"overflow\": \"auto\",\n      \"sw\": 618,\n      \"tabindex\": 0,\n      \"wide\": true\n    }\n  ],\n  \"copy\": 2,\n  \"details\": [\n    {\n      \"height\": 877.859375,\n      \"index\": 1,\n      \"open\": true,\n      \"summary\": \"展开详解\"\n    },\n    {\n      \"height\": 1304.15625,\n      \"index\": 2,\n      \"open\": true,\n      \"summary\": \"展开详解\"\n    },\n    {\n      \"height\": 1190.421875,\n      \"index\": 3,\n      \"open\": true,\n      \"summary\": \"展开详解\"\n    },\n    {\n      \"height\": 1527.390625,\n      \"index\": 4,\n      \"open\": true,\n      \"summary\": \"展开详解\"\n    },\n    {\n      \"height\": 1269.296875,\n      \"index\": 5,\n      \"open\": true,\n      \"summary\": \"展开详解\"\n    },\n    {\n      \"height\": 1944.1875,\n      \"index\": 6,\n      \"open\": true,\n      \"summary\": \"展开详解\"\n    }\n  ],\n  \"display\": 38,\n  \"h1\": \"看见一个激活值，能解释行为吗\\n​\",\n  \"katexError\": [],\n  \"math\": 365,\n  \"overlay\": false,\n  \"page\": [\n    390,\n    390\n  ],\n  \"tables\": 16,\n  \"url\": \"http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/observing-and-intervening\",\n  \"viewport\": [\n    390,\n    844\n  ]\n}\n"
+      }
+    },
+    {
+      "label": "mobile_top_image",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa screenshot 'research/screenshots/evaluation-mechanisms-mobile-top.png'",
+      "result": {
+        "chunk_id": "a2b76b",
+        "wall_time_seconds": 1.0962439,
+        "exit_code": 0,
+        "original_token_count": 21,
+        "output": "✓ Screenshot saved to research/screenshots/evaluation-mechanisms-mobile-top.png\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-1_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-table-1'",
+      "result": {
+        "chunk_id": "b997ec",
+        "wall_time_seconds": 1.1161959,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-1_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "5a7ba8",
+        "wall_time_seconds": 1.0533768000000001,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-3_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-table-3'",
+      "result": {
+        "chunk_id": "a6b345",
+        "wall_time_seconds": 1.130524,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-3_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "911417",
+        "wall_time_seconds": 1.0455554,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-5_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-table-5'",
+      "result": {
+        "chunk_id": "52e27f",
+        "wall_time_seconds": 1.0624292,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-5_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "258fe5",
+        "wall_time_seconds": 1.104148,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-7_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-table-7'",
+      "result": {
+        "chunk_id": "0390e0",
+        "wall_time_seconds": 1.078712,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-7_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "9b440e",
+        "wall_time_seconds": 1.0733012,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-9_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-table-9'",
+      "result": {
+        "chunk_id": "e61d31",
+        "wall_time_seconds": 1.2018407,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-9_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "2cb2b6",
+        "wall_time_seconds": 1.1283685,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-10_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-table-10'",
+      "result": {
+        "chunk_id": "920990",
+        "wall_time_seconds": 1.1076909,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-10_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "f10b27",
+        "wall_time_seconds": 1.0720569,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-12_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-table-12'",
+      "result": {
+        "chunk_id": "2f2579",
+        "wall_time_seconds": 1.0800622,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-12_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "0259ec",
+        "wall_time_seconds": 1.092447,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-13_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-table-13'",
+      "result": {
+        "chunk_id": "117e6c",
+        "wall_time_seconds": 1.0928903,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-13_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "878dcd",
+        "wall_time_seconds": 1.0569558,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-15_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-table-15'",
+      "result": {
+        "chunk_id": "5f6949",
+        "wall_time_seconds": 1.0755534,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-15_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "f481e3",
+        "wall_time_seconds": 1.114989,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-16_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-table-16'",
+      "result": {
+        "chunk_id": "84f94f",
+        "wall_time_seconds": 1.4129806999999999,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-table-16_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "d8c7fc",
+        "wall_time_seconds": 1.1295781,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-5_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-formula-5'",
+      "result": {
+        "chunk_id": "3e10b5",
+        "wall_time_seconds": 1.1012662,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-5_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "4ca752",
+        "wall_time_seconds": 1.0573932,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-6_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-formula-6'",
+      "result": {
+        "chunk_id": "a891f2",
+        "wall_time_seconds": 1.0896886,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-6_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "ac60f9",
+        "wall_time_seconds": 1.0500101,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-18_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-formula-18'",
+      "result": {
+        "chunk_id": "4691e6",
+        "wall_time_seconds": 1.0821688,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-18_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "9c2908",
+        "wall_time_seconds": 1.0407802,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-27_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-formula-27'",
+      "result": {
+        "chunk_id": "b6dce6",
+        "wall_time_seconds": 1.0598055,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-27_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "562537",
+        "wall_time_seconds": 1.0650497,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-28_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-formula-28'",
+      "result": {
+        "chunk_id": "35d6e4",
+        "wall_time_seconds": 1.0532192,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-28_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "affff8",
+        "wall_time_seconds": 1.0467561,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-30_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-formula-30'",
+      "result": {
+        "chunk_id": "08f458",
+        "wall_time_seconds": 1.0584571,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-30_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "7dae15",
+        "wall_time_seconds": 1.0598238,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-34_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-formula-34'",
+      "result": {
+        "chunk_id": "3f2f3a",
+        "wall_time_seconds": 1.0768149,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-34_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "67d0b7",
+        "wall_time_seconds": 1.0291011,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-36_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-formula-36'",
+      "result": {
+        "chunk_id": "83bd7c",
+        "wall_time_seconds": 1.0663472999999999,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-36_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "db3aba",
+        "wall_time_seconds": 1.0421183,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-38_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-formula-38'",
+      "result": {
+        "chunk_id": "e0328f",
+        "wall_time_seconds": 1.0683108,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-formula-38_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "3903d8",
+        "wall_time_seconds": 1.4461841,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-code-2_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-code-2'",
+      "result": {
+        "chunk_id": "50a94f",
+        "wall_time_seconds": 1.0556733,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_qa-code-2_key",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "d02495",
+        "wall_time_seconds": 1.0360717,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_keyboard_results",
+      "cmd": "@'\nArray.from(document.querySelectorAll('[data-qa-kind]')).filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>({id:e.id,cw:e.clientWidth,sw:e.scrollWidth,left:e.scrollLeft}))\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "9a3222",
+        "wall_time_seconds": 1.0209996,
+        "exit_code": 0,
+        "original_token_count": 398,
+        "output": "[\n  {\n    \"cw\": 342,\n    \"id\": \"qa-table-1\",\n    \"left\": 40,\n    \"sw\": 415\n  },\n  {\n    \"cw\": 342,\n    \"id\": \"qa-table-3\",\n    \"left\": 79,\n    \"sw\": 715\n  },\n  {\n    \"cw\": 342,\n    \"id\": \"qa-formula-5\",\n    \"left\": 4,\n    \"sw\": 346\n  },\n  {\n    \"cw\": 342,\n    \"id\": \"qa-formula-6\",\n    \"left\": 40,\n    \"sw\": 535\n  },\n  {\n    \"cw\": 342,\n    \"id\": \"qa-table-5\",\n    \"left\": 40,\n    \"sw\": 401\n  },\n  {\n    \"cw\": 342,\n    \"id\": \"qa-table-7\",\n    \"left\": 40,\n    \"sw\": 401\n  },\n  {\n    \"cw\": 342,\n    \"id\": \"qa-formula-18\",\n    \"left\": 7,\n    \"sw\": 349\n  },\n  {\n    \"cw\": 342,\n    \"id\": \"qa-table-9\",\n    \"left\": 40,\n    \"sw\": 502\n  },\n  {\n    \"cw\": 342,\n    \"id\": \"qa-table-10\",\n    \"left\": 40,\n    \"sw\": 501\n  },\n  {\n    \"cw\": 342,\n    \"id\": \"qa-formula-27\",\n    \"left\": 4,\n    \"sw\": 346\n  },\n  {\n    \"cw\": 342,\n    \"id\": \"qa-formula-28\",\n    \"left\": 40,\n    \"sw\": 487\n  },\n  {\n    \"cw\": 342,\n    \"id\": \"qa-formula-30\",\n    \"left\": 26,\n    \"sw\": 368\n  },\n  {\n    \"cw\": 342,\n    \"id\": \"qa-table-12\",\n    \"left\": 40,\n    \"sw\": 416\n  },\n  {\n    \"cw\": 342,\n    \"id\": \"qa-table-13\",\n    \"left\": 40,\n    \"sw\": 401\n  },\n  {\n    \"cw\": 390,\n    \"id\": \"qa-code-2\",\n    \"left\": 40,\n    \"sw\": 618\n  },\n  {\n    \"cw\": 304,\n    \"id\": \"qa-table-15\",\n    \"left\": 40,\n    \"sw\": 501\n  },\n  {\n    \"cw\": 304,\n    \"id\": \"qa-formula-34\",\n    \"left\": 40,\n    \"sw\": 449\n  },\n  {\n    \"cw\": 304,\n    \"id\": \"qa-formula-36\",\n    \"left\": 40,\n    \"sw\": 410\n  },\n  {\n    \"cw\": 304,\n    \"id\": \"qa-table-16\",\n    \"left\": 40,\n    \"sw\": 415\n  },\n  {\n    \"cw\": 304,\n    \"id\": \"qa-formula-38\",\n    \"left\": 40,\n    \"sw\": 428\n  }\n]\n"
+      }
+    },
+    {
+      "label": "mobile_answer1_close",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-answer-1'",
+      "result": {
+        "chunk_id": "74b522",
+        "wall_time_seconds": 1.1217502,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_answer1_reopen",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-answer-1'",
+      "result": {
+        "chunk_id": "bde4b0",
+        "wall_time_seconds": 1.0734877,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_table7_position",
+      "cmd": "@'\n(() => {const e=document.querySelector('#qa-table-7');e.scrollIntoView({block:'start'});window.scrollBy(0,-150);return {id:e.id,left:e.scrollLeft,max:e.scrollWidth-e.clientWidth}})()\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "5fa484",
+        "wall_time_seconds": 1.087877,
+        "exit_code": 0,
+        "original_token_count": 13,
+        "output": "{\n  \"id\": \"qa-table-7\",\n  \"left\": 40,\n  \"max\": 59\n}\n"
+      }
+    },
+    {
+      "label": "mobile_table7_click_to_end",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-table-7'",
+      "result": {
+        "chunk_id": "968911",
+        "wall_time_seconds": 1.0746056,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_table7_key_to_end",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press ArrowRight",
+      "result": {
+        "chunk_id": "12a266",
+        "wall_time_seconds": 1.0409009,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "mobile_table_image",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa screenshot 'research/screenshots/evaluation-mechanisms-mobile-table.png'",
+      "result": {
+        "chunk_id": "2e0821",
+        "wall_time_seconds": 1.1259521000000001,
+        "exit_code": 0,
+        "original_token_count": 21,
+        "output": "✓ Screenshot saved to research/screenshots/evaluation-mechanisms-mobile-table.png\n"
+      }
+    },
+    {
+      "label": "mobile_formula28_position_and_table_end",
+      "cmd": "@'\n(() => {const e=document.querySelector('#qa-formula-28');e.scrollIntoView({block:'start'});window.scrollBy(0,-160);return {formula:e.id,formulaLeft:e.scrollLeft,table7Left:document.querySelector('#qa-table-7').scrollLeft,allOpen:Array.from(document.querySelectorAll('.vp-doc details')).every(e=>e.open)}})()\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "5cfb32",
+        "wall_time_seconds": 1.0736612,
+        "exit_code": 0,
+        "original_token_count": 24,
+        "output": "{\n  \"allOpen\": true,\n  \"formula\": \"qa-formula-28\",\n  \"formulaLeft\": 40,\n  \"table7Left\": 59\n}\n"
+      }
+    },
+    {
+      "label": "mobile_formula_image",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa screenshot 'research/screenshots/evaluation-mechanisms-mobile-formula.png'",
+      "result": {
+        "chunk_id": "4ec2ba",
+        "wall_time_seconds": 1.1419107,
+        "exit_code": 0,
+        "original_token_count": 22,
+        "output": "✓ Screenshot saved to research/screenshots/evaluation-mechanisms-mobile-formula.png\n"
+      }
+    },
+    {
+      "label": "copy_json_position",
+      "cmd": "@'\n(() => {const p=document.querySelector('#qa-code-2');const b=p.parentElement.querySelector('button.copy');b.id='qa-copy-json';p.parentElement.scrollIntoView({block:'start'});window.scrollBy(0,-160);return {codeChars:p.querySelector('code').textContent.length,button:b.getBoundingClientRect().toJSON()}})()\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "31b22a",
+        "wall_time_seconds": 1.0854072,
+        "exit_code": 0,
+        "original_token_count": 47,
+        "output": "{\n  \"button\": {\n    \"bottom\": 211.875,\n    \"height\": 40,\n    \"left\": 338,\n    \"right\": 378,\n    \"top\": 171.875,\n    \"width\": 40,\n    \"x\": 338,\n    \"y\": 171.875\n  },\n  \"codeChars\": 818\n}\n"
+      }
+    },
+    {
+      "label": "copy_json_actual_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-copy-json'",
+      "result": {
+        "chunk_id": "84870e",
+        "wall_time_seconds": 1.0623854,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "copy_json_feedback",
+      "cmd": "@'\n({className:document.querySelector('#qa-copy-json').className,title:document.querySelector('#qa-copy-json').title})\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "f010e1",
+        "wall_time_seconds": 1.0651936,
+        "exit_code": 0,
+        "original_token_count": 15,
+        "output": "{\n  \"className\": \"copy copied\",\n  \"title\": \"复制代码\"\n}\n"
+      }
+    },
+    {
+      "label": "mobile_copy_image",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa screenshot 'research/screenshots/evaluation-mechanisms-mobile-copy.png'",
+      "result": {
+        "chunk_id": "e57fae",
+        "wall_time_seconds": 1.1337606,
+        "exit_code": 0,
+        "original_token_count": 21,
+        "output": "✓ Screenshot saved to research/screenshots/evaluation-mechanisms-mobile-copy.png\n"
+      }
+    },
+    {
+      "label": "paste_box_create",
+      "cmd": "@'\n(() => {const e=document.createElement('textarea');e.id='qa-paste';e.setAttribute('aria-label','临时复制核验框');e.style.cssText='position:fixed;left:20px;top:120px;width:320px;height:120px;z-index:9999;background:white;color:black;';document.body.appendChild(e);return {created:true}})()\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "9f4bf1",
+        "wall_time_seconds": 1.0669758,
+        "exit_code": 0,
+        "original_token_count": 6,
+        "output": "{\n  \"created\": true\n}\n"
+      }
+    },
+    {
+      "label": "paste_box_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-paste'",
+      "result": {
+        "chunk_id": "fe3306",
+        "wall_time_seconds": 1.094489,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "paste_ctrl_v",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa press Control+v",
+      "result": {
+        "chunk_id": "26d2d8",
+        "wall_time_seconds": 1.0497217,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "paste_dom_exact",
+      "cmd": "@'\n(() => {const a=document.querySelector('#qa-paste').value;const b=document.querySelector('#qa-code-2 code').textContent;return {equal:a===b,pasteChars:a.length,domChars:b.length,pasted:a}})()\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "f2c343",
+        "wall_time_seconds": 1.0954628,
+        "exit_code": 0,
+        "original_token_count": 251,
+        "output": "{\n  \"domChars\": 818,\n  \"equal\": true,\n  \"pasteChars\": 818,\n  \"pasted\": \"{\\n  \\\"record_kind\\\": \\\"authored_example\\\",\\n  \\\"case_id\\\": \\\"MECH-patch-a\\\",\\n  \\\"model_revision\\\": null,\\n  \\\"executed_at\\\": null,\\n  \\\"task\\\": \\\"s=1 chooses A; s=-1 chooses B\\\",\\n  \\\"reference\\\": {\\\"s\\\": 1, \\\"t\\\": 1, \\\"h\\\": [1, 1, 1], \\\"correct\\\": \\\"A\\\"},\\n  \\\"alternative\\\": {\\\"s\\\": -1, \\\"t\\\": -1, \\\"h\\\": [-1, -1, -1], \\\"correct\\\": \\\"B\\\"},\\n  \\\"intervention\\\": {\\n    \\\"site\\\": \\\"h before the defined readout\\\",\\n    \\\"target_axis\\\": \\\"coordinate\\\",\\n    \\\"target_indices_zero_based\\\": [0],\\n    \\\"donor\\\": \\\"reference.h\\\",\\n    \\\"operation\\\": \\\"replace matching coordinates; recompute D=2*a+b\\\"\\n  },\\n  \\\"patched_h\\\": [1, -1, -1],\\n  \\\"raw_scores\\\": {\\\"reference_D\\\": 3, \\\"alternative_D\\\": -3, \\\"patched_D\\\": 1},\\n  \\\"recovery\\\": {\\\"numerator\\\": 4, \\\"denominator\\\": 6, \\\"exact_value\\\": \\\"2/3\\\"},\\n  \\\"natural_state_membership\\\": false,\\n  \\\"alternative_task_after_patch\\\": {\\\"strict_choice\\\": \\\"A\\\", \\\"correct\\\": false}\\n}\"\n}\n"
+      }
+    },
+    {
+      "label": "paste_box_remove",
+      "cmd": "@'\ndocument.querySelector('#qa-paste').remove();({remaining:document.querySelectorAll('#qa-paste').length})\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "07051d",
+        "wall_time_seconds": 1.0471841,
+        "exit_code": 0,
+        "original_token_count": 6,
+        "output": "{\n  \"remaining\": 0\n}\n"
+      }
+    },
+    {
+      "label": "source_json_read",
+      "cmd": "$s=Get-Content -LiteralPath 'docs/zh-cn/course/14-evaluation-reliability/observing-and-intervening.md' -Raw -Encoding UTF8; $m=[regex]::Matches($s,'(?ms)^```json\\r?\\n(.*?)^```'); [pscustomobject]@{count=$m.Count;block=$m[0].Groups[1].Value.Replace(\"`r`n\",\"`n\").TrimEnd(\"`n\")} | ConvertTo-Json",
+      "result": {
+        "chunk_id": "8bb498",
+        "wall_time_seconds": 0.1963588,
+        "exit_code": 0,
+        "original_token_count": 241,
+        "output": "{\r\n  \"count\": 1,\r\n  \"block\": \"{\\n  \\\"record_kind\\\": \\\"authored_example\\\",\\n  \\\"case_id\\\": \\\"MECH-patch-a\\\",\\n  \\\"model_revision\\\": null,\\n  \\\"executed_at\\\": null,\\n  \\\"task\\\": \\\"s=1 chooses A; s=-1 chooses B\\\",\\n  \\\"reference\\\": {\\\"s\\\": 1, \\\"t\\\": 1, \\\"h\\\": [1, 1, 1], \\\"correct\\\": \\\"A\\\"},\\n  \\\"alternative\\\": {\\\"s\\\": -1, \\\"t\\\": -1, \\\"h\\\": [-1, -1, -1], \\\"correct\\\": \\\"B\\\"},\\n  \\\"intervention\\\": {\\n    \\\"site\\\": \\\"h before the defined readout\\\",\\n    \\\"target_axis\\\": \\\"coordinate\\\",\\n    \\\"target_indices_zero_based\\\": [0],\\n    \\\"donor\\\": \\\"reference.h\\\",\\n    \\\"operation\\\": \\\"replace matching coordinates; recompute D=2*a+b\\\"\\n  },\\n  \\\"patched_h\\\": [1, -1, -1],\\n  \\\"raw_scores\\\": {\\\"reference_D\\\": 3, \\\"alternative_D\\\": -3, \\\"patched_D\\\": 1},\\n  \\\"recovery\\\": {\\\"numerator\\\": 4, \\\"denominator\\\": 6, \\\"exact_value\\\": \\\"2/3\\\"},\\n  \\\"natural_state_membership\\\": false,\\n  \\\"alternative_task_after_patch\\\": {\\\"strict_choice\\\": \\\"A\\\", \\\"correct\\\": false}\\n}\"\r\n}\r\n"
+      }
+    },
+    {
+      "label": "related_1409_target",
+      "cmd": "@'\n(() => {const a=Array.from(document.querySelectorAll('nav[aria-label=\"相关讲解与实验\"] a')).find(e=>e.getAttribute('href').endsWith('/testing-robustness'));a.id='qa-related-1409';a.scrollIntoView({block:'center'});return {text:a.innerText,href:a.href,rect:a.getBoundingClientRect().toJSON()}})()\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "5466f8",
+        "wall_time_seconds": 1.1003441999999999,
+        "exit_code": 0,
+        "original_token_count": 82,
+        "output": "{\n  \"href\": \"http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/testing-robustness\",\n  \"rect\": {\n    \"bottom\": 486.75,\n    \"height\": 25.1875,\n    \"left\": 60,\n    \"right\": 228,\n    \"top\": 461.5625,\n    \"width\": 168,\n    \"x\": 60,\n    \"y\": 461.5625\n  },\n  \"text\": \"换一种问法，还能不能答对\"\n}\n"
+      }
+    },
+    {
+      "label": "related_1409_actual_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-related-1409'",
+      "result": {
+        "chunk_id": "2ac2ae",
+        "wall_time_seconds": 1.0974872,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "1409_actual_and_return_target",
+      "cmd": "@'\n(() => {const a=Array.from(document.querySelectorAll('nav[aria-label=\"相关讲解与实验\"] a')).find(e=>e.getAttribute('href').endsWith('/observing-and-intervening'));a.id='qa-return';a.scrollIntoView({block:'center'});return {url:location.href,h1:document.querySelector('.vp-doc h1').innerText,text:a.innerText,href:a.href}})()\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "d03e29",
+        "wall_time_seconds": 1.0948138,
+        "exit_code": 0,
+        "original_token_count": 83,
+        "output": "{\n  \"h1\": \"换一种问法，还能不能答对\\n​\",\n  \"href\": \"http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/observing-and-intervening\",\n  \"text\": \"看见一个激活值，能解释行为吗\",\n  \"url\": \"http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/testing-robustness\"\n}\n"
+      }
+    },
+    {
+      "label": "related_return_actual_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-return'",
+      "result": {
+        "chunk_id": "1a146d",
+        "wall_time_seconds": 1.0512848,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "returned_and_bookmark_initial",
+      "cmd": "@'\n(() => {window.scrollTo(0,0);const b=Array.from(document.querySelectorAll('button')).find(e=>e.textContent.trim()==='收藏本篇');b.id='qa-bookmark';return {url:location.href,h1:document.querySelector('.vp-doc h1').innerText,text:b.textContent,pressed:b.getAttribute('aria-pressed')}})()\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "4384e7",
+        "wall_time_seconds": 1.059459,
+        "exit_code": 0,
+        "original_token_count": 56,
+        "output": "{\n  \"h1\": \"看见一个激活值，能解释行为吗\\n​\",\n  \"pressed\": \"false\",\n  \"text\": \"收藏本篇\",\n  \"url\": \"http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/observing-and-intervening\"\n}\n"
+      }
+    },
+    {
+      "label": "bookmark_actual_add",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-bookmark'",
+      "result": {
+        "chunk_id": "1f9d14",
+        "wall_time_seconds": 1.060394,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "bookmark_reload",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa reload",
+      "result": {
+        "chunk_id": "bdce84",
+        "wall_time_seconds": 1.324862,
+        "exit_code": 0,
+        "original_token_count": 26,
+        "output": "http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/observing-and-intervening\n"
+      }
+    },
+    {
+      "label": "bookmark_after_refresh",
+      "cmd": "@'\n(() => {const b=Array.from(document.querySelectorAll('button')).find(e=>e.textContent.includes('收藏')&&e.getAttribute('aria-pressed')==='true');if(b)b.id='qa-bookmark-remove';return {url:location.href,bookmarks:Array.from(document.querySelectorAll('button')).filter(e=>e.textContent.includes('收藏')).map(e=>({text:e.textContent,pressed:e.getAttribute('aria-pressed')}))}})()\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "bed904",
+        "wall_time_seconds": 1.0465818,
+        "exit_code": 0,
+        "original_token_count": 51,
+        "output": "{\n  \"bookmarks\": [\n    {\n      \"pressed\": \"true\",\n      \"text\": \"已收藏\"\n    }\n  ],\n  \"url\": \"http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/observing-and-intervening\"\n}\n"
+      }
+    },
+    {
+      "label": "bookmark_actual_remove",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '#qa-bookmark-remove'",
+      "result": {
+        "chunk_id": "ccf567",
+        "wall_time_seconds": 1.0409485,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "search_open",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa find role button click --name '搜索教程'",
+      "result": {
+        "chunk_id": "f852a2",
+        "wall_time_seconds": 1.6010461999999999,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "search_actual_input",
+      "cmd": "@'\n({inputs:Array.from(document.querySelectorAll('input[type=search]')).map(e=>({id:e.id,placeholder:e.placeholder})),box:!!document.querySelector('.VPLocalSearchBox')})\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "185dd3",
+        "wall_time_seconds": 1.094303,
+        "exit_code": 0,
+        "original_token_count": 28,
+        "output": "{\n  \"box\": true,\n  \"inputs\": [\n    {\n      \"id\": \"localsearch-input\",\n      \"placeholder\": \"搜索\"\n    }\n  ]\n}\n"
+      }
+    },
+    {
+      "label": "search_fill_full_title",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa fill '#localsearch-input' '看见一个激活值，能解释行为吗'",
+      "result": {
+        "chunk_id": "f63d84",
+        "wall_time_seconds": 1.0376656,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "search_result_snapshot",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa snapshot -i -s '.VPLocalSearchBox'",
+      "result": {
+        "chunk_id": "74b46d",
+        "wall_time_seconds": 1.2653412,
+        "exit_code": 0,
+        "original_token_count": 1285,
+        "output": "- button \"搜索\" [expanded=true, ref=e527]\n  - button \"关闭\" [ref=e552]\n  - searchbox \"搜索\" [ref=e553]: 看见一个激活值，能解释行为吗\n  - button \"显示详细内容\" [ref=e554]\n  - button \"清空\" [ref=e555]\n  - listbox \"搜索\" [ref=e529]\n    - option \"看见一个激活值，能解释行为吗\" [selected, ref=e533]\n      - link \"看见一个激活值，能解释行为吗\" [ref=e556]\n    - option \"看见一个激活值，能解释行为吗 > 8．把“找到一个现象”写成别人能核对的结论 > 8.3 从一个位置，走向一段计算\" [ref=e534]\n      - link \"看见一个激活值，能解释行为吗 > 8．把“找到一个现象”写成别人能核对的结论 > 8.3 从一个位置，走向一段计算\" [ref=e557]\n    - option \"看见一个激活值，能解释行为吗 > 1．先找准这个数来自哪里 > 1.2 激活值和参数，改的是两件事\" [ref=e535]\n      - link \"看见一个激活值，能解释行为吗 > 1．先找准这个数来自哪里 > 1.2 激活值和参数，改的是两件事\" [ref=e558]\n    - option \"看见一个激活值，能解释行为吗 > 练习：每一个结论都找到对应的操作 > 练习6：什么对照能约束这个解释\" [ref=e536]\n      - link \"看见一个激活值，能解释行为吗 > 练习：每一个结论都找到对应的操作 > 练习6：什么对照能约束这个解释\" [ref=e559]\n    - option \"看见一个激活值，能解释行为吗 > 练习：每一个结论都找到对应的操作 > 练习1：找对张量位置\" [ref=e537]\n      - link \"看见一个激活值，能解释行为吗 > 练习：每一个结论都找到对应的操作 > 练习1：找对张量位置\" [ref=e560]\n    - option \"看见一个激活值，能解释行为吗 > 6．“恢复了多少”，先看量的是什么 > 6.5 同时换五层，不能把效果全算给中间那层\" [ref=e538]\n      - link \"看见一个激活值，能解释行为吗 > 6．“恢复了多少”，先看量的是什么 > 6.5 同时换五层，不能把效果全算给中间那层\" [ref=e561]\n    - option \"看见一个激活值，能解释行为吗 > 2．另训一个分类器，测到的是什么\" [ref=e539]\n      - link \"看见一个激活值，能解释行为吗 > 2．另训一个分类器，测到的是什么\" [ref=e562]\n    - option \"看见一个激活值，能解释行为吗 > 练习：每一个结论都找到对应的操作\" [ref=e540]\n      - link \"看见一个激活值，能解释行为吗 > 练习：每一个结论都找到对应的操作\" [ref=e563]\n    - option \"看见一个激活值，能解释行为吗 > 4．把一个数置零，答案没变就说明它没用吗\" [ref=e541]\n      - link \"看见一个激活值，能解释行为吗 > 4．把一个数置零，答案没变就说明它没用吗\" [ref=e564]\n    - option \"看见一个激活值，能解释行为吗 > 8．把“找到一个现象”写成别人能核对的结论\" [ref=e542]\n      - link \"看见一个激活值，能解释行为吗 > 8．把“找到一个现象”写成别人能核对的结论\" [ref=e565]\n    - option \"看见一个激活值，能解释行为吗 > 1．先找准这个数来自哪里 > 1.3 一个下标，需要连着形状读\" [ref=e543]\n      - link \"看见一个激活值，能解释行为吗 > 1．先找准这个数来自哪里 > 1.3 一个下标，需要连着形状读\" [ref=e566]\n    - option \"看见一个激活值，能解释行为吗 > 7．一个真实来源的值，也能拼出不自然的状态\" [ref=e544]\n      - link \"看见一个激活值，能解释行为吗 > 7．一个真实来源的值，也能拼出不自然的状态\" [ref=e567]\n    - option \"看见一个激活值，能解释行为吗 > 1．先找准这个数来自哪里 > 1.1 两次观察，看起来很像一个规律\" [ref=e545]\n      - link \"看见一个激活值，能解释行为吗 > 1．先找准这个数来自哪里 > 1.1 两次观察，看起来很像一个规律\" [ref=e568]\n    - option \"看见一个激活值，能解释行为吗 > 4．把一个数置零，答案没变就说明它没用吗 > 4.2 消融的位置，比“去掉一个模块”更具体\" [ref=e546]\n      - link \"看见一个激活值，能解释行为吗 > 4．把一个数置零，答案没变就说明它没用吗 > 4.2 消融的位置，比“去掉一个模块”更具体\" [ref=e569]\n    - option \"看见一个激活值，能解释行为吗 > 4．把一个数置零，答案没变就说明它没用吗 > 4.4 改当前计算，和重新训练，是两个实验\" [ref=e547]\n      - link \"看见一个激活值，能解释行为吗 > 4．把一个数置零，答案没变就说明它没用吗 > 4.4 改当前计算，和重新训练，是两个实验\" [ref=e570]\n    - option \"看见一个激活值，能解释行为吗 > 3．一格很亮的Attention图，少了什么 > 3.3 原式里减去一项，不等于删除一个词\" [ref=e548]\n      - link \"看见一个激活值，能解释行为吗 > 3．一格很亮的Attention图，少了什么 > 3.3 原式里减去一项，不等于删除一个词\" [ref=e571]\n- button \"关闭\" [ref=e552]\n- button \"显示详细内容\" [ref=e554]\n- button \"清空\" [ref=e555]\n"
+      }
+    },
+    {
+      "label": "search_result_actual_click",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa click '@e556'",
+      "result": {
+        "chunk_id": "d57e61",
+        "wall_time_seconds": 1.4802255,
+        "exit_code": 0,
+        "original_token_count": 3,
+        "output": "✓ Done\n"
+      }
+    },
+    {
+      "label": "final_restored_page",
+      "cmd": "@'\n({url:location.href,h1:document.querySelector('.vp-doc h1').innerText,searchClosed:!document.querySelector('.VPLocalSearchBox'),bookmark:Array.from(document.querySelectorAll('button')).filter(e=>e.textContent.includes('收藏')).map(e=>({text:e.textContent,pressed:e.getAttribute('aria-pressed')})),details:Array.from(document.querySelectorAll('.vp-doc details')).map(e=>e.open),temporaryPaste:document.querySelectorAll('#qa-paste').length,root:[document.documentElement.clientWidth,document.documentElement.scrollWidth],katexErrors:document.querySelectorAll('.katex-error').length,overlay:!!document.querySelector('vite-error-overlay,.vite-error-overlay')})\n'@ | & 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa eval --stdin",
+      "result": {
+        "chunk_id": "308482",
+        "wall_time_seconds": 1.0864728,
+        "exit_code": 0,
+        "original_token_count": 147,
+        "output": "{\n  \"bookmark\": [\n    {\n      \"pressed\": \"false\",\n      \"text\": \"收藏本篇\"\n    }\n  ],\n  \"details\": [\n    false,\n    false,\n    false,\n    false,\n    false,\n    false\n  ],\n  \"h1\": \"看见一个激活值，能解释行为吗\\n​\",\n  \"katexErrors\": 0,\n  \"overlay\": false,\n  \"root\": [\n    390,\n    390\n  ],\n  \"searchClosed\": true,\n  \"temporaryPaste\": 0,\n  \"url\": \"http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/observing-and-intervening#%E7%9C%8B%E8%A7%81%E4%B8%80%E4%B8%AA%E6%BF%80%E6%B4%BB%E5%80%BC-%E8%83%BD%E8%A7%A3%E9%87%8A%E8%A1%8C%E4%B8%BA%E5%90%97\"\n}\n"
+      }
+    },
+    {
+      "label": "console",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa console",
+      "result": {
+        "chunk_id": "49edf1",
+        "wall_time_seconds": 1.0411572,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "label": "page_errors",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa errors",
+      "result": {
+        "chunk_id": "8fdb80",
+        "wall_time_seconds": 1.0577601,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "label": "session_close",
+      "cmd": "& 'C:/Program Files/nodejs/npx.cmd' --offline --yes agent-browser@0.38.1 --session llm0-mechanisms-qa close",
+      "result": {
+        "chunk_id": "870ec7",
+        "wall_time_seconds": 1.3999753,
+        "exit_code": 0,
+        "original_token_count": 5,
+        "output": "✓ Browser closed\n"
+      }
+    },
+    {
+      "label": "final_source_image_identities",
+      "cmd": "$paths=@('docs/zh-cn/course/14-evaluation-reliability/observing-and-intervening.md','docs/zh-cn/course/14-evaluation-reliability/testing-robustness.md','research/screenshots/evaluation-mechanisms-desktop-top.png','research/screenshots/evaluation-mechanisms-desktop-answer.png','research/screenshots/evaluation-mechanisms-mobile-top.png','research/screenshots/evaluation-mechanisms-mobile-table.png','research/screenshots/evaluation-mechanisms-mobile-formula.png','research/screenshots/evaluation-mechanisms-mobile-copy.png');$r=foreach($p in $paths){[pscustomobject]@{path=$p;bytes=(Get-Item -LiteralPath $p).Length;sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLower()}};$r | ConvertTo-Json -Depth 3",
+      "result": {
+        "chunk_id": "3394c6",
+        "wall_time_seconds": 0.1751291,
+        "exit_code": 0,
+        "original_token_count": 387,
+        "output": "[\r\n  {\r\n    \"path\": \"docs/zh-cn/course/14-evaluation-reliability/observing-and-intervening.md\",\r\n    \"bytes\": 63203,\r\n    \"sha256\": \"e999b4c3dc2d5676898e83f2ebe7a0f0f861808b2d2bdb0887c8a02511511688\"\r\n  },\r\n  {\r\n    \"path\": \"docs/zh-cn/course/14-evaluation-reliability/testing-robustness.md\",\r\n    \"bytes\": 67566,\r\n    \"sha256\": \"47fcfba7f271ad5fb4d55e1bed3ea5b93127b4b4a7576079867495ec91a945d3\"\r\n  },\r\n  {\r\n    \"path\": \"research/screenshots/evaluation-mechanisms-desktop-top.png\",\r\n    \"bytes\": 222307,\r\n    \"sha256\": \"e7fcc1f72b2b70bbaa6b20f2090a707f1b7df8c8131cabbe7ad02a059492cbe8\"\r\n  },\r\n  {\r\n    \"path\": \"research/screenshots/evaluation-mechanisms-desktop-answer.png\",\r\n    \"bytes\": 222019,\r\n    \"sha256\": \"8486bd8aabeefc95ca4ab48307909c6c356df752d327e2fbe013d10e01f6a023\"\r\n  },\r\n  {\r\n    \"path\": \"research/screenshots/evaluation-mechanisms-mobile-top.png\",\r\n    \"bytes\": 60114,\r\n    \"sha256\": \"df10886c4226a1708ddde92346c8646baadd211c70011c5da9d9fef5fa50c257\"\r\n  },\r\n  {\r\n    \"path\": \"research/screenshots/evaluation-mechanisms-mobile-table.png\",\r\n    \"bytes\": 52196,\r\n    \"sha256\": \"c0c3b08bc2b755f0abc76dc2b0b6d187297dcfab077c47592488b0af33831980\"\r\n  },\r\n  {\r\n    \"path\": \"research/screenshots/evaluation-mechanisms-mobile-formula.png\",\r\n    \"bytes\": 69743,\r\n    \"sha256\": \"585e3290d0f130547111fb22581d661345f14addcff112687c9bf163df83ebc7\"\r\n  },\r\n  {\r\n    \"path\": \"research/screenshots/evaluation-mechanisms-mobile-copy.png\",\r\n    \"bytes\": 53009,\r\n    \"sha256\": \"a1b3e0fef44e5e8e0dbb474efab0fb1b7b366a50a7e9a0bd582b89490a021cf6\"\r\n  }\r\n]\r\n"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "docs/zh-cn/course/14-evaluation-reliability/observing-and-intervening.md",
+      "bytes": 63203,
+      "sha256": "e999b4c3dc2d5676898e83f2ebe7a0f0f861808b2d2bdb0887c8a02511511688"
+    },
+    {
+      "path": "docs/zh-cn/course/14-evaluation-reliability/testing-robustness.md",
+      "bytes": 67566,
+      "sha256": "47fcfba7f271ad5fb4d55e1bed3ea5b93127b4b4a7576079867495ec91a945d3"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "research/screenshots/evaluation-mechanisms-desktop-top.png",
+      "bytes": 222307,
+      "sha256": "e7fcc1f72b2b70bbaa6b20f2090a707f1b7df8c8131cabbe7ad02a059492cbe8",
+      "personallyViewed": true,
+      "scope": "桌面首屏"
+    },
+    {
+      "path": "research/screenshots/evaluation-mechanisms-desktop-answer.png",
+      "bytes": 222019,
+      "sha256": "8486bd8aabeefc95ca4ab48307909c6c356df752d327e2fbe013d10e01f6a023",
+      "personallyViewed": true,
+      "scope": "桌面练习5真实展开"
+    },
+    {
+      "path": "research/screenshots/evaluation-mechanisms-mobile-top.png",
+      "bytes": 60114,
+      "sha256": "df10886c4226a1708ddde92346c8646baadd211c70011c5da9d9fef5fa50c257",
+      "personallyViewed": true,
+      "scope": "窄屏首屏"
+    },
+    {
+      "path": "research/screenshots/evaluation-mechanisms-mobile-table.png",
+      "bytes": 52196,
+      "sha256": "c0c3b08bc2b755f0abc76dc2b0b6d187297dcfab077c47592488b0af33831980",
+      "personallyViewed": true,
+      "scope": "窄屏表7键盘横移到右端"
+    },
+    {
+      "path": "research/screenshots/evaluation-mechanisms-mobile-formula.png",
+      "bytes": 69743,
+      "sha256": "585e3290d0f130547111fb22581d661345f14addcff112687c9bf163df83ebc7",
+      "personallyViewed": true,
+      "scope": "窄屏显示式28已横移40px"
+    },
+    {
+      "path": "research/screenshots/evaluation-mechanisms-mobile-copy.png",
+      "bytes": 53009,
+      "sha256": "a1b3e0fef44e5e8e0dbb474efab0fb1b7b366a50a7e9a0bd582b89490a021cf6",
+      "personallyViewed": true,
+      "scope": "窄屏§8JSON复制按钮与此前横移后的代码"
+    }
+  ],
+  "environment": {
+    "listener": {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 4295,
+      "OwningProcess": 62340
+    },
+    "process": {
+      "ProcessId": 62340,
+      "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" node_modules/vite/bin/vite.js preview --config preview.config.mjs --host 127.0.0.1 --port 4295 --strictPort"
+    },
+    "sources": [
+      {
+        "path": "docs/zh-cn/course/14-evaluation-reliability/observing-and-intervening.md",
+        "bytes": 63203,
+        "sha256": "e999b4c3dc2d5676898e83f2ebe7a0f0f861808b2d2bdb0887c8a02511511688"
+      },
+      {
+        "path": "docs/zh-cn/course/14-evaluation-reliability/testing-robustness.md",
+        "bytes": 67566,
+        "sha256": "47fcfba7f271ad5fb4d55e1bed3ea5b93127b4b4a7576079867495ec91a945d3"
+      }
+    ]
+  },
+  "desktopInitial": {
+    "badMath": [],
+    "code": 2,
+    "containers": [
+      {
+        "cw": 688,
+        "id": "qa-table-1",
+        "index": 1,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-table-2",
+        "index": 2,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-table-3",
+        "index": 3,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 727,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 688,
+        "id": "qa-table-4",
+        "index": 4,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-table-5",
+        "index": 5,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-table-6",
+        "index": 6,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-table-7",
+        "index": 7,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-table-8",
+        "index": 8,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-table-9",
+        "index": 9,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-table-10",
+        "index": 10,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-table-11",
+        "index": 11,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-table-12",
+        "index": 12,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-table-13",
+        "index": 13,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-table-14",
+        "index": 14,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 650,
+        "id": "qa-table-15",
+        "index": 15,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 650,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 650,
+        "id": "qa-table-16",
+        "index": 16,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 650,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-1",
+        "index": 1,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-2",
+        "index": 2,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-3",
+        "index": 3,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-4",
+        "index": 4,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-5",
+        "index": 5,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-6",
+        "index": 6,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-7",
+        "index": 7,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-8",
+        "index": 8,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-9",
+        "index": 9,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-10",
+        "index": 10,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-11",
+        "index": 11,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-12",
+        "index": 12,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-13",
+        "index": 13,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-14",
+        "index": 14,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-15",
+        "index": 15,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-16",
+        "index": 16,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-17",
+        "index": 17,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-18",
+        "index": 18,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-19",
+        "index": 19,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-20",
+        "index": 20,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-21",
+        "index": 21,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-22",
+        "index": 22,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-23",
+        "index": 23,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-24",
+        "index": 24,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-25",
+        "index": 25,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-26",
+        "index": 26,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-27",
+        "index": 27,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-28",
+        "index": 28,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-29",
+        "index": 29,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-30",
+        "index": 30,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-31",
+        "index": 31,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-formula-32",
+        "index": 32,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 650,
+        "id": "qa-formula-33",
+        "index": 33,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 650,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 650,
+        "id": "qa-formula-34",
+        "index": 34,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 650,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 650,
+        "id": "qa-formula-35",
+        "index": 35,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 650,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 650,
+        "id": "qa-formula-36",
+        "index": 36,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 650,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 650,
+        "id": "qa-formula-37",
+        "index": 37,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 650,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 650,
+        "id": "qa-formula-38",
+        "index": 38,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 650,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-code-1",
+        "index": 1,
+        "kind": "code",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 688,
+        "id": "qa-code-2",
+        "index": 2,
+        "kind": "code",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 688,
+        "tabindex": 0,
+        "wide": false
+      }
+    ],
+    "copy": 2,
+    "details": [
+      {
+        "height": 93.4375,
+        "index": 1,
+        "open": false,
+        "summary": "展开详解"
+      },
+      {
+        "height": 93.4375,
+        "index": 2,
+        "open": false,
+        "summary": "展开详解"
+      },
+      {
+        "height": 93.4375,
+        "index": 3,
+        "open": false,
+        "summary": "展开详解"
+      },
+      {
+        "height": 93.4375,
+        "index": 4,
+        "open": false,
+        "summary": "展开详解"
+      },
+      {
+        "height": 93.4375,
+        "index": 5,
+        "open": false,
+        "summary": "展开详解"
+      },
+      {
+        "height": 93.4375,
+        "index": 6,
+        "open": false,
+        "summary": "展开详解"
+      }
+    ],
+    "display": 38,
+    "h1": "看见一个激活值，能解释行为吗\n​",
+    "katexError": [],
+    "math": 365,
+    "overlay": false,
+    "page": [
+      1440,
+      1440
+    ],
+    "tables": 16,
+    "url": "http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/observing-and-intervening",
+    "viewport": [
+      1440,
+      1000
+    ]
+  },
+  "desktopOpen": {
+    "badMath": 0,
+    "details": [
+      {
+        "height": 594.921875,
+        "i": 1,
+        "open": true
+      },
+      {
+        "height": 889.578125,
+        "i": 2,
+        "open": true
+      },
+      {
+        "height": 876.046875,
+        "i": 3,
+        "open": true
+      },
+      {
+        "height": 991.359375,
+        "i": 4,
+        "open": true
+      },
+      {
+        "height": 860.609375,
+        "i": 5,
+        "open": true
+      },
+      {
+        "height": 1189.6875,
+        "i": 6,
+        "open": true
+      }
+    ],
+    "math": 365,
+    "rootWidth": 1440,
+    "table3Left": 39,
+    "wide": [
+      {
+        "cw": 688,
+        "id": "qa-table-3",
+        "left": 39,
+        "sw": 727
+      }
+    ]
+  },
+  "mobileInitial": {
+    "badMath": [],
+    "code": 2,
+    "containers": [
+      {
+        "cw": 342,
+        "id": "qa-table-1",
+        "index": 1,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 415,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-table-2",
+        "index": 2,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-table-3",
+        "index": 3,
+        "kind": "table",
+        "left": 39,
+        "overflow": "auto",
+        "sw": 715,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-table-4",
+        "index": 4,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-table-5",
+        "index": 5,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 401,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-table-6",
+        "index": 6,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-table-7",
+        "index": 7,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 401,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-table-8",
+        "index": 8,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-table-9",
+        "index": 9,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 502,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-table-10",
+        "index": 10,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 501,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-table-11",
+        "index": 11,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-table-12",
+        "index": 12,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 416,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-table-13",
+        "index": 13,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 401,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-table-14",
+        "index": 14,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 304,
+        "id": "qa-table-15",
+        "index": 15,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 501,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 304,
+        "id": "qa-table-16",
+        "index": 16,
+        "kind": "table",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 415,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-1",
+        "index": 1,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-2",
+        "index": 2,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-3",
+        "index": 3,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-4",
+        "index": 4,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-5",
+        "index": 5,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 346,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-6",
+        "index": 6,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 535,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-7",
+        "index": 7,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-8",
+        "index": 8,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-9",
+        "index": 9,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-10",
+        "index": 10,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-11",
+        "index": 11,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-12",
+        "index": 12,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-13",
+        "index": 13,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-14",
+        "index": 14,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-15",
+        "index": 15,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-16",
+        "index": 16,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-17",
+        "index": 17,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-18",
+        "index": 18,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 349,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-19",
+        "index": 19,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-20",
+        "index": 20,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-21",
+        "index": 21,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-22",
+        "index": 22,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-23",
+        "index": 23,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-24",
+        "index": 24,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-25",
+        "index": 25,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-26",
+        "index": 26,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-27",
+        "index": 27,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 346,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-28",
+        "index": 28,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 487,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-29",
+        "index": 29,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-30",
+        "index": 30,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 368,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-31",
+        "index": 31,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 342,
+        "id": "qa-formula-32",
+        "index": 32,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 342,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 304,
+        "id": "qa-formula-33",
+        "index": 33,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 304,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 304,
+        "id": "qa-formula-34",
+        "index": 34,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 449,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 304,
+        "id": "qa-formula-35",
+        "index": 35,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 304,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 304,
+        "id": "qa-formula-36",
+        "index": 36,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 410,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 304,
+        "id": "qa-formula-37",
+        "index": 37,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 304,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 304,
+        "id": "qa-formula-38",
+        "index": 38,
+        "kind": "formula",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 428,
+        "tabindex": 0,
+        "wide": true
+      },
+      {
+        "cw": 390,
+        "id": "qa-code-1",
+        "index": 1,
+        "kind": "code",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 390,
+        "tabindex": 0,
+        "wide": false
+      },
+      {
+        "cw": 390,
+        "id": "qa-code-2",
+        "index": 2,
+        "kind": "code",
+        "left": 0,
+        "overflow": "auto",
+        "sw": 618,
+        "tabindex": 0,
+        "wide": true
+      }
+    ],
+    "copy": 2,
+    "details": [
+      {
+        "height": 877.859375,
+        "index": 1,
+        "open": true,
+        "summary": "展开详解"
+      },
+      {
+        "height": 1304.15625,
+        "index": 2,
+        "open": true,
+        "summary": "展开详解"
+      },
+      {
+        "height": 1190.421875,
+        "index": 3,
+        "open": true,
+        "summary": "展开详解"
+      },
+      {
+        "height": 1527.390625,
+        "index": 4,
+        "open": true,
+        "summary": "展开详解"
+      },
+      {
+        "height": 1269.296875,
+        "index": 5,
+        "open": true,
+        "summary": "展开详解"
+      },
+      {
+        "height": 1944.1875,
+        "index": 6,
+        "open": true,
+        "summary": "展开详解"
+      }
+    ],
+    "display": 38,
+    "h1": "看见一个激活值，能解释行为吗\n​",
+    "katexError": [],
+    "math": 365,
+    "overlay": false,
+    "page": [
+      390,
+      390
+    ],
+    "tables": 16,
+    "url": "http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/observing-and-intervening",
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  "mobileMovement": [
+    {
+      "cw": 342,
+      "id": "qa-table-1",
+      "left": 40,
+      "sw": 415
+    },
+    {
+      "cw": 342,
+      "id": "qa-table-3",
+      "left": 79,
+      "sw": 715
+    },
+    {
+      "cw": 342,
+      "id": "qa-formula-5",
+      "left": 4,
+      "sw": 346
+    },
+    {
+      "cw": 342,
+      "id": "qa-formula-6",
+      "left": 40,
+      "sw": 535
+    },
+    {
+      "cw": 342,
+      "id": "qa-table-5",
+      "left": 40,
+      "sw": 401
+    },
+    {
+      "cw": 342,
+      "id": "qa-table-7",
+      "left": 40,
+      "sw": 401
+    },
+    {
+      "cw": 342,
+      "id": "qa-formula-18",
+      "left": 7,
+      "sw": 349
+    },
+    {
+      "cw": 342,
+      "id": "qa-table-9",
+      "left": 40,
+      "sw": 502
+    },
+    {
+      "cw": 342,
+      "id": "qa-table-10",
+      "left": 40,
+      "sw": 501
+    },
+    {
+      "cw": 342,
+      "id": "qa-formula-27",
+      "left": 4,
+      "sw": 346
+    },
+    {
+      "cw": 342,
+      "id": "qa-formula-28",
+      "left": 40,
+      "sw": 487
+    },
+    {
+      "cw": 342,
+      "id": "qa-formula-30",
+      "left": 26,
+      "sw": 368
+    },
+    {
+      "cw": 342,
+      "id": "qa-table-12",
+      "left": 40,
+      "sw": 416
+    },
+    {
+      "cw": 342,
+      "id": "qa-table-13",
+      "left": 40,
+      "sw": 401
+    },
+    {
+      "cw": 390,
+      "id": "qa-code-2",
+      "left": 40,
+      "sw": 618
+    },
+    {
+      "cw": 304,
+      "id": "qa-table-15",
+      "left": 40,
+      "sw": 501
+    },
+    {
+      "cw": 304,
+      "id": "qa-formula-34",
+      "left": 40,
+      "sw": 449
+    },
+    {
+      "cw": 304,
+      "id": "qa-formula-36",
+      "left": 40,
+      "sw": 410
+    },
+    {
+      "cw": 304,
+      "id": "qa-table-16",
+      "left": 40,
+      "sw": 415
+    },
+    {
+      "cw": 304,
+      "id": "qa-formula-38",
+      "left": 40,
+      "sw": 428
+    }
+  ],
+  "paste": {
+    "domChars": 818,
+    "equal": true,
+    "pasteChars": 818,
+    "pasted": "{\n  \"record_kind\": \"authored_example\",\n  \"case_id\": \"MECH-patch-a\",\n  \"model_revision\": null,\n  \"executed_at\": null,\n  \"task\": \"s=1 chooses A; s=-1 chooses B\",\n  \"reference\": {\"s\": 1, \"t\": 1, \"h\": [1, 1, 1], \"correct\": \"A\"},\n  \"alternative\": {\"s\": -1, \"t\": -1, \"h\": [-1, -1, -1], \"correct\": \"B\"},\n  \"intervention\": {\n    \"site\": \"h before the defined readout\",\n    \"target_axis\": \"coordinate\",\n    \"target_indices_zero_based\": [0],\n    \"donor\": \"reference.h\",\n    \"operation\": \"replace matching coordinates; recompute D=2*a+b\"\n  },\n  \"patched_h\": [1, -1, -1],\n  \"raw_scores\": {\"reference_D\": 3, \"alternative_D\": -3, \"patched_D\": 1},\n  \"recovery\": {\"numerator\": 4, \"denominator\": 6, \"exact_value\": \"2/3\"},\n  \"natural_state_membership\": false,\n  \"alternative_task_after_patch\": {\"strict_choice\": \"A\", \"correct\": false}\n}"
+  },
+  "copySourceComparison": {
+    "blocks": 1,
+    "sourceChars": 818,
+    "pastedChars": 818,
+    "exact": true
+  },
+  "visualReview": {
+    "personallyViewed": [
+      "desktop-top",
+      "desktop-answer",
+      "mobile-top",
+      "mobile-table",
+      "mobile-formula",
+      "mobile-copy"
+    ],
+    "notes": "No unexpected whole-page overflow or formula error seen. Mobile table7 is keyboard-scrolled to right end; formula28 and JSON remain at earlier measured horizontal position. Copy feedback recorded independently in DOM; screenshot not claimed to retain transient copied styling."
+  },
+  "finalState": {
+    "bookmark": [
+      {
+        "pressed": "false",
+        "text": "收藏本篇"
+      }
+    ],
+    "details": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "h1": "看见一个激活值，能解释行为吗\n​",
+    "katexErrors": 0,
+    "overlay": false,
+    "root": [
+      390,
+      390
+    ],
+    "searchClosed": true,
+    "temporaryPaste": 0,
+    "url": "http://127.0.0.1:4295/llm-from-zero/zh-cn/course/14-evaluation-reliability/observing-and-intervening#%E7%9C%8B%E8%A7%81%E4%B8%80%E4%B8%AA%E6%BF%80%E6%B4%BB%E5%80%BC-%E8%83%BD%E8%A7%A3%E9%87%8A%E8%A1%8C%E4%B8%BA%E5%90%97"
+  },
+  "sessionClosed": true,
+  "finalSources": [
+    {
+      "path": "docs/zh-cn/course/14-evaluation-reliability/observing-and-intervening.md",
+      "bytes": 63203,
+      "sha256": "e999b4c3dc2d5676898e83f2ebe7a0f0f861808b2d2bdb0887c8a02511511688"
+    },
+    {
+      "path": "docs/zh-cn/course/14-evaluation-reliability/testing-robustness.md",
+      "bytes": 67566,
+      "sha256": "47fcfba7f271ad5fb4d55e1bed3ea5b93127b4b4a7576079867495ec91a945d3"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "counts": {
+    "math": 365,
+    "display": 38,
+    "details": 6,
+    "tables": 16,
+    "codeblocks": 2,
+    "copyButtons": 2,
+    "desktopWide": {
+      "tables": [
+        3
+      ]
+    },
+    "mobileWide": {
+      "tables": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        10,
+        12,
+        13,
+        15,
+        16
+      ],
+      "formulas": [
+        5,
+        6,
+        18,
+        27,
+        28,
+        30,
+        34,
+        36,
+        38
+      ],
+      "code": [
+        2
+      ],
+      "total": 20
+    }
+  },
+  "failures": [],
+  "notes": [
+    "Reused previously read agent-browser and verification skills, cached CLI 0.38.1. No server restart/build/dependency install.",
+    "Temporary IDs avoid quoted numeric selector issues. Complex JavaScript only passed through --stdin. No failed actions or tool-output truncation occurred in this session.",
+    "All wide-container scroll evidence used actual click and ArrowRight; no scrollLeft assignment. Programmatic vertical scrolling positioned screenshots and controls; DOM metadata and paste box were temporary.",
+    "Six desktop details opened by actual click; mobile state observed then first detail actually closed and reopened; final refresh/navigation restored all to closed.",
+    "JSON copy compared actual Ctrl+V against DOM and source fence content with CRLF normalized to LF and fence-separator newline removed. Clipboard-read API not used; no code block executed.",
+    "One title query, one bookmark/refresh/remove, one related-page roundtrip; no performance measurements or other pages' content revalidation.",
+    "Six saved images personally viewed. Transient copied class confirmed by DOM; copy screenshot not claimed to retain that transient visual.",
+    "0 model/API/Lab/metric/statistical/build execution. No physical-touch/full-site/all-browser/theme/external-link acceptance."
+  ],
+  "consoleEmpty": true,
+  "pageErrorsEmpty": true
+}
