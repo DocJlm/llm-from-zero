@@ -1,0 +1,531 @@
+{
+  "source_id": "anthropic-circuit-tracing-methods-2025-03-27",
+  "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+  "snapshot_utc": "2026-09-21T03:51:24.4938506Z",
+  "html_bytes": 276666,
+  "html_sha256": "a70ce88c09533238154875dbb1320fd2d2aebedfd5fc7e782518385b3d597673",
+  "status": "page_text_and_all_static_figures_read_with_declared_limitations",
+  "reader": "/root/quantization_affine_source",
+  "read_units": [
+    {
+      "text_lines": [
+        1,
+        105
+      ],
+      "status": "read",
+      "observation": "CLT跨层重建MLP输出；全替代Attention不冻结；局部固定Attention/归一化/误差，基线一致不保证机制。节点含error，A=activation×virtualweight，入边求和记号有疑点需附录核。"
+    },
+    {
+      "text_lines": [
+        106,
+        205
+      ],
+      "status": "read",
+      "observation": "特征命名/手工supernode、constrained patching、负向引导及层范围选型；案例18L与Haiku区分，局部和global权重不同，共激活统计不消除全部干扰，三评价轴分别定义。158–160首次输出截断已定点补读。"
+    },
+    {
+      "text_lines": [
+        206,
+        280
+      ],
+      "status": "read",
+      "observation": "三项评估轴、Sort/Contrastive评测、无符号影响与完整性/替代分数、扰动保真及Biology概述边界。"
+    },
+    {
+      "text_lines": [
+        281,
+        425
+      ],
+      "status": "read",
+      "observation": "缺失QK、error与inactive特征、absorption、标签错误、机制保真、讨论及相关工作全文；没有扩读被引论文。"
+    },
+    {
+      "text_lines": [
+        426,
+        570
+      ],
+      "status": "read",
+      "observation": "作者/引用信息、CLT训练初始化/数据/稀疏损失与成本边界、节点向量和centered logit定义。"
+    },
+    {
+      "text_lines": [
+        571,
+        645
+      ],
+      "status": "read",
+      "observation": "图构造及节点/边剪枝全文；伪码矩阵方向和跨阈值保留与文字不一致，需显式记录。"
+    },
+    {
+      "text_lines": [
+        646,
+        720
+      ],
+      "status": "read",
+      "observation": "影响指标验证、三类扰动与受限干预、supernode、迭代patching、完整案例和界面说明。"
+    },
+    {
+      "text_lines": [
+        721,
+        770
+      ],
+      "status": "read",
+      "observation": "残差范数、干扰权重的共激活限制、数字输出与模型比较、260条筛选评测、所有提示表文本。"
+    }
+  ],
+  "unread_text_lines": [],
+  "static_figures_downloaded": 46,
+  "static_figures_viewed": 46,
+  "interactive_graphs_executed": false,
+  "upstream_javascript_executed": false,
+  "companion_biology_read": false,
+  "model_or_statistics_executed": false,
+  "static_figure_note": "46个独立SVG全部打开png-fixed派生渲染并逐个读图，SVG全部文字补读。一个内嵌素材403未取得；字体回退导致标题/标签重叠，非像素同一性验收。未执行hover/graph交互。",
+  "last_stage": "complete assigned main text + same-page appendices + 46 static technical figures; limitations preserved",
+  "completed_utc": "2026-09-21T04:12:16.170135+00:00",
+  "static_figures_placements": 47,
+  "static_figure_observations": [
+    {
+      "number": 1,
+      "slug": "methods-diagram-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/methods-diagram-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/methods-diagram-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "橙色跨层写出与右侧分位置图；一特征多层写出，节点仅活跃部分着色"
+    },
+    {
+      "number": 2,
+      "slug": "methods-diagram-left-only-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/methods-diagram-left-only-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/methods-diagram-left-only-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "特征从当前层读、向同层及后续写；不能误画成只重建本层"
+    },
+    {
+      "number": 3,
+      "slug": "overview-breakup-1-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/overview-breakup-1-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/overview-breakup-1-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "原神经元与稀疏特征对照；高激活例子用于猜 state-capital 标签"
+    },
+    {
+      "number": 4,
+      "slug": "replacement-model-metrics-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/replacement-model-metrics-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/replacement-model-metrics-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "横轴 L0，纵轴 top-1 error/KL；低于神经元解释阈值的误差/稀疏性取舍"
+    },
+    {
+      "number": 5,
+      "slug": "overview-breakup-2-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/overview-breakup-2-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/overview-breakup-2-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "菱形 error、固定 Attention、剪枝垃圾桶；误差仍作为图中输入"
+    },
+    {
+      "number": 6,
+      "slug": "ndag-graph-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/ndag-graph-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/ndag-graph-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "Digital/Analytics/Group 到 D/A/G 再 DA/DAG 的精选路径；数据例截图属于说明"
+    },
+    {
+      "number": 7,
+      "slug": "overview-ui-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/overview-ui-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/overview-ui-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "圆节点、菱形error、输出方块、带正负边表与手工子图；一个内嵌素材403未取"
+    },
+    {
+      "number": 8,
+      "slug": "ui-overview-breakdown-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/ui-overview-breakdown-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/ui-overview-breakdown-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "Hover/Click/Ctrl-click/g 分组的静态说明；并未实际操作交互"
+    },
+    {
+      "number": 9,
+      "slug": "crosscoder-patching-tutorial-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/crosscoder-patching-tutorial-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/crosscoder-patching-tutorial-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "baseline MLP 保存→范围内钳住并加 decoder→末端后恢复；CLT 早于读入层没有写出影响"
+    },
+    {
+      "number": 10,
+      "slug": "ndag-interventions-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/ndag-interventions-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/ndag-interventions-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "Group −1×后 _G 与 DAG 激活消失，DA路径仍在；输出概率与节点活动百分比分列"
+    },
+    {
+      "number": 11,
+      "slug": "patching-ndag-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/patching-ndag-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/patching-ndag-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "行为被抑制组、列为目标，橙框标连接；非连接也有变化，say D 对输出只弱影响"
+    },
+    {
+      "number": 12,
+      "slug": "ablation-feature-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/ablation-feature-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/ablation-feature-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "四个 Analytics 特征，负向10×，横轴结束层；早中层强影响、后层接近基线"
+    },
+    {
+      "number": 13,
+      "slug": "mj-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/mj-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/mj-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "身份与sport两路径；basketball支路也抑制football，负边不能看作缺边"
+    },
+    {
+      "number": 14,
+      "slug": "patching-mj-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/patching-mj-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/patching-mj-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "三行抑制对五目标；抑制basketball discussion后say sport可1.27倍但logit降至.11"
+    },
+    {
+      "number": 15,
+      "slug": "operand-plots-explainer-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/operand-plots-explainer-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/operand-plots-explainer-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "embedding/output 一维权重与二维 operand 激活图不是一个量；0–99有限域"
+    },
+    {
+      "number": 16,
+      "slug": "36-59-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/36-59-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/36-59-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "数量级与个位数并行路径；sum约92、精确_95、模10_5共同出现"
+    },
+    {
+      "number": 17,
+      "slug": "small-feature-taxonomy-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/small-feature-taxonomy-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/small-feature-taxonomy-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "sum斜线、lookup点阵、add横竖纹，另有常活跃与未知，不能硬分所有特征"
+    },
+    {
+      "number": 18,
+      "slug": "patching-arithmetic-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/patching-arithmetic-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/patching-arithmetic-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "−2×而非−1×；粗大小与个位数组影响不同，非连接目标也可能改变"
+    },
+    {
+      "number": 19,
+      "slug": "arithmetic-logit-perturb-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/arithmetic-logit-perturb-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/arithmetic-logit-perturb-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "横轴0–99输出logit热图；抑制_6/ _9后峰移98/91，非直观删数运算"
+    },
+    {
+      "number": 20,
+      "slug": "vw-only-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/vw-only-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/vw-only-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "大虚拟权重连到base64/车/法律等异质标签；绿正紫负"
+    },
+    {
+      "number": 21,
+      "slug": "vw-twea-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/vw-twea-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/vw-twea-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "TWERA排序后集中于游戏词；小原权重也可有大共激活加权值"
+    },
+    {
+      "number": 22,
+      "slug": "global-circuit-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/global-circuit-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/global-circuit-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "深色为36+59活跃、浅色为其他prompt可用；图未运行所有全局节点"
+    },
+    {
+      "number": 23,
+      "slug": "eval-18l-dictionaries-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/eval-18l-dictionaries-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/eval-18l-dictionaries-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "重建误差对L0/Sort/Contrastive三轴；字典增大并非所有曲线单调同幅改善"
+    },
+    {
+      "number": 24,
+      "slug": "eval-18l-haiku-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/eval-18l-haiku-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/eval-18l-haiku-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "Haiku与18L各字典规模；原模型/训练设置不同，不能视作同模型规模控制"
+    },
+    {
+      "number": 25,
+      "slug": "path-length-plot-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/path-length-plot-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/path-length-plot-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "n=260、95% Gaussian CI，累计路径影响更早饱和；长度非时间延迟"
+    },
+    {
+      "number": 26,
+      "slug": "amplification-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/amplification-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/amplification-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "PLT中Copenhagen/Denmark多层链被CLT压短；图本身注明可能损失保真"
+    },
+    {
+      "number": 27,
+      "slug": "graph-metrics-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/graph-metrics-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/graph-metrics-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "completeness和replacement分开；横轴平均token L0，不是模型准确率"
+    },
+    {
+      "number": 28,
+      "slug": "pruning-plot-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/pruning-plot-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/pruning-plot-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "节点数对完整性前沿、默认阈值圈；删节点有明确覆盖损失"
+    },
+    {
+      "number": 29,
+      "slug": "limitations-attention-1-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/limitations-attention-1-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/limitations-attention-1-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "Aunt Sally是假想归纳示意；左图漏掉Aunt匹配的QK理由"
+    },
+    {
+      "number": 30,
+      "slug": "limitations-attention-2-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/limitations-attention-2-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/limitations-attention-2-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "选择B的OV路径与correct-answer-head假说并列，右侧有问号"
+    },
+    {
+      "number": 31,
+      "slug": "feature-overlap-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/feature-overlap-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/feature-overlap-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "12prompt的during覆盖；没有单特征覆盖全部，较大字典许多只覆盖1题"
+    },
+    {
+      "number": 32,
+      "slug": "full-pruning-metrics-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/full-pruning-metrics-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/full-pruning-metrics-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "4格节点数/每节点边数对两个覆盖指标；图注L0不对应实际横轴"
+    },
+    {
+      "number": 33,
+      "slug": "node-influence-correlation-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/node-influence-correlation-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/node-influence-correlation-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "图标题/轴/注均Spearman±SE；间接影响柱高于直接边/激活，与正文Pearson冲突"
+    },
+    {
+      "number": 34,
+      "slug": "edge-influence-correlation-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/edge-influence-correlation-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/edge-influence-correlation-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "3例对数散点，绝对相对激活变化对pairwise influence；不含符号验证"
+    },
+    {
+      "number": 35,
+      "slug": "faithfulness-perturbations-upstream-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/faithfulness-perturbations-upstream-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/faithfulness-perturbations-upstream-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "Layer5上游扰动，后续层越远cos下降、nMSE增加；10M幅度误差更大"
+    },
+    {
+      "number": 36,
+      "slug": "faithfulness-cosine-sim-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/faithfulness-cosine-sim-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/faithfulness-cosine-sim-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "四类/起始位置热图，最近一层较高，远层衰减；不能把所有格说成80%"
+    },
+    {
+      "number": 37,
+      "slug": "faithfulness-average-cosine-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/faithfulness-average-cosine-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/faithfulness-average-cosine-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "第一后续层、18L/Haiku、四扰动设置；字典增大没有统一改善"
+    },
+    {
+      "number": 38,
+      "slug": "faithfulness-normalized-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/faithfulness-normalized-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/faithfulness-normalized-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "CLT/PLT缩放匹配的nMSE，跨层累积；与未匹配幅度图不可直接合并"
+    },
+    {
+      "number": 39,
+      "slug": "iterative-patching-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/iterative-patching-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/iterative-patching-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "范围内重算CLT，新节点亮起；体现连锁作用而非一次保存值"
+    },
+    {
+      "number": 40,
+      "slug": "patching-ndag-full-1-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/patching-ndag-full-1-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/patching-ndag-full-1-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "−1×完整矩阵；许多格≈1、say A/DA对logit弱，不能只挑强行"
+    },
+    {
+      "number": 41,
+      "slug": "patching-ndag-full-5-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/patching-ndag-full-5-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/patching-ndag-full-5-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "−5×完整矩阵，更多强抑制且部分目标>1；强度变化不是新增独立数据集"
+    },
+    {
+      "number": 42,
+      "slug": "patching-arithmetic-full-1-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/patching-arithmetic-full-1-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/patching-arithmetic-full-1-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "实际标题−2×（文件名不是强度定义），补15行细组作用及交叉影响"
+    },
+    {
+      "number": 43,
+      "slug": "appendix-resid-norms-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/appendix-resid-norms-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/appendix-resid-norms-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "18L残差L2范数，纵轴log，1/50/99分位随层增长；非所有架构必然规律"
+    },
+    {
+      "number": 44,
+      "slug": "virtual-weights-dist-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/virtual-weights-dist-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/virtual-weights-dist-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "1000特征入/出边，原权重黑柱与共激活红线，计数log轴；负边零共激活不可等同无用"
+    },
+    {
+      "number": 45,
+      "slug": "not-easy-fourier-features-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/not-easy-fourier-features-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/not-easy-fourier-features-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "0–999权重图，简单数/9开头/95开头；并非所有数字特征都是傅里叶周期"
+    },
+    {
+      "number": 46,
+      "slug": "feature-typology-comparison-svg",
+      "source_path": ".references/evaluation-circuits-methods/figma/feature-typology-comparison-svg.svg",
+      "render_path": ".references/evaluation-circuits-methods/png-fixed/feature-typology-comparison-svg.png",
+      "viewed": true,
+      "svg_labels_read": true,
+      "observation": "Haiku较锐利、18L较模糊的sum/lookup图，部分label有问号；不是统一尺寸受控实验"
+    }
+  ],
+  "failures_and_limits": [
+    {
+      "event": "BeautifulSoup unavailable",
+      "action": "stdlib HTMLParser; no installation"
+    },
+    {
+      "event": "initial renders missed relative embedded images",
+      "action": "preserved initial PNGs; cached and embedded available originals, rerendered to png-fixed"
+    },
+    {
+      "event": "font fallback overlap/cropping",
+      "action": "all SVG text labels extracted and read; no pixel-identical rendering claim"
+    },
+    {
+      "event": "HTTP403",
+      "url": "https://transformer-circuits.pub/2025/attribution-graphs/png/img_839284736f9b28bb.png",
+      "action": "not bypassed, not fetched; overview-ui other screenshot material remains visible"
+    }
+  ],
+  "unread_or_not_executed": [
+    "Biology companion",
+    "interactive graph/hover galleries including three cg-div placeholders",
+    "independent dynamically loaded bibliography file and underlying cited papers",
+    "upstream model/graph/CLT implementation repository; source pseudocode is not implementation audit"
+  ],
+  "code_read_scope": {
+    "init-supernode-figma.js": "text full, resource locator only; not executed",
+    "util.js": "getFile necessary definition and limited path references; not whole library; not executed"
+  }
+}
