@@ -10329,6 +10329,7 @@
       }
     ],
     "related": [
+      "course-scoring-text-and-code",
       "course-next-token-objective",
       "course-reading-lm-training-results",
       "course-small-sft-training"
@@ -10369,5 +10370,68 @@
     ],
     "slug": "course/14-evaluation-reliability/interpreting-perplexity",
     "link": "/zh-cn/course/14-evaluation-reliability/interpreting-perplexity"
+  },
+  {
+    "id": "course-scoring-text-and-code",
+    "title": "答案怎样从文本变成分数",
+    "description": "从一个正确终值、重复词元和四段列表代码出发，逐步算清匹配、F1、LCS和代码测试，保留分数没有表达的任务条件。",
+    "kind": "course",
+    "part": "第十四编 · 知道模型哪里会，哪里不会",
+    "order": 1403,
+    "prerequisites": [
+      {
+        "id": "course-designing-task-evaluation",
+        "title": "为学习助手写一份可执行的考卷",
+        "link": "/zh-cn/course/14-evaluation-reliability/designing-task-evaluation"
+      },
+      {
+        "id": "course-interpreting-perplexity",
+        "title": "两个loss，先问是不是同一道题",
+        "link": "/zh-cn/course/14-evaluation-reliability/interpreting-perplexity"
+      }
+    ],
+    "related": [
+      "course-unicode-utf8",
+      "course-answer-verifiers",
+      "course-test-time-compute",
+      "course-classification-metrics-thresholds"
+    ],
+    "goals": [
+      "为原文匹配、规范化匹配与等价答案分别说明比较规则",
+      "按重复次数推导词元precision、recall和F1",
+      "填出LCS动态规划表并回溯一条有效对齐",
+      "区分完整空答案、缺失记录、多参考与跨题汇总",
+      "用完整函数合同和逐项测试解释代码通过标签与pass@k"
+    ],
+    "code": "labs/83-text-code-scoring/run_lab.py",
+    "sources": [
+      {
+        "title": "SQuAD 1.1评分器的Ai2 BiDAF保存副本",
+        "url": "https://github.com/allenai/bi-att-flow/blob/49004549e9a88b78c359b31481afa7792dbb3f4a/squad/evaluate-v1.1.py",
+        "version": "固定副本94行；规范化、EM、词元F1、多参考与输入输出，不声称与不可取回的历史CodaLab原件完成字节同一性验证"
+      },
+      {
+        "title": "ROUGE: A Package for Automatic Evaluation of Summaries",
+        "url": "https://aclanthology.org/W04-1013/",
+        "version": "Lin，2004；§2、§2.1、§3.1与§3.2，采用一元重叠和明确β=1的单序列LCS子集"
+      },
+      {
+        "title": "Evaluating Large Language Models Trained on Code",
+        "url": "https://arxiv.org/abs/2107.03374v2",
+        "version": "v2，2021-07-14；§2、§3.2与Appendix A的功能正确性、执行条件和pass@k"
+      },
+      {
+        "title": "HumanEval官方评测源码",
+        "url": "https://github.com/openai/human-eval/tree/6d43fb980f9fee3c892a914eda09951f772ad10d",
+        "version": "固定2025仓库快照；evaluation、execution、data、CLI与README，不等同于2021论文当时运行环境"
+      },
+      {
+        "title": "本书Lab83保存报告",
+        "url": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/83-text-code-scoring/results/reference-v1/report.json",
+        "version": "reference-v1；authored-v1的八条人工文本与四个原创函数、两版公开测试的实际计算"
+      }
+    ],
+    "slug": "course/14-evaluation-reliability/scoring-text-and-code",
+    "link": "/zh-cn/course/14-evaluation-reliability/scoring-text-and-code"
   }
 ]
