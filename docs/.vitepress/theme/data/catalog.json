@@ -10282,6 +10282,7 @@
       }
     ],
     "related": [
+      "course-interpreting-perplexity",
       "course-checking-retained-abilities",
       "course-inference-model-service"
     ],
@@ -10307,5 +10308,66 @@
     ],
     "slug": "course/14-evaluation-reliability/designing-task-evaluation",
     "link": "/zh-cn/course/14-evaluation-reliability/designing-task-evaluation"
+  },
+  {
+    "id": "course-interpreting-perplexity",
+    "title": "两个loss，先问是不是同一道题",
+    "description": "从两份保存报告核对目标、上下文、损失与汇总，解释总NLL和正文表现为何不同，以及BPB能解决哪些比较问题。",
+    "kind": "course",
+    "part": "第十四编 · 知道模型哪里会，哪里不会",
+    "order": 1402,
+    "prerequisites": [
+      {
+        "id": "course-designing-task-evaluation",
+        "title": "为学习助手写一份可执行的考卷",
+        "link": "/zh-cn/course/14-evaluation-reliability/designing-task-evaluation"
+      },
+      {
+        "id": "course-language-model-evaluation",
+        "title": "损失变成 PPL 之前：先数对 token、字节和上下文",
+        "link": "/zh-cn/course/05-text-language/perplexity"
+      }
+    ],
+    "related": [
+      "course-next-token-objective",
+      "course-reading-lm-training-results",
+      "course-small-sft-training"
+    ],
+    "goals": [
+      "为一个loss写清数据、目标、条件、表示、损失定义和汇总规则",
+      "区分普通NLL与加权、平滑或含附加项的训练目标",
+      "解释token、文档和数据域权重为何可能改变模型排序",
+      "从保存报告定位上下文、漏计目标与正文及结束符的不同贡献",
+      "写出参考答案似然、逐答案轮生成和任务质量各自支持的结论"
+    ],
+    "sources": [
+      {
+        "title": "Perplexity of fixed-length models",
+        "url": "https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/docs/source/en/perplexity.md",
+        "version": "Transformers v4.57.6；固定长度模型的PPL定义与有效目标计数"
+      },
+      {
+        "title": "PyTorch CrossEntropyLoss",
+        "url": "https://docs.pytorch.org/docs/2.8/generated/torch.nn.CrossEntropyLoss.html",
+        "version": "PyTorch 2.8；类别索引与概率目标、weight、reduction、ignore_index及label_smoothing的接口定义"
+      },
+      {
+        "title": "Paloma: A Benchmark for Evaluating Language Model Fit",
+        "url": "https://arxiv.org/pdf/2312.10523v2",
+        "version": "arXiv v2，2024-12-07；§3、§4.1、§6及附录B、C.2、F的方法与限制"
+      },
+      {
+        "title": "本书Lab23保存报告",
+        "url": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/23-language-generation/validation/default/report.json",
+        "version": "固定手写条件规则；窗口、有效目标与概率汇总记录"
+      },
+      {
+        "title": "本书Lab54保存报告",
+        "url": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/54-small-sft/outputs/comparison-v2/report.json",
+        "version": "comparison-v2；固定选择权重的测试分项、生成汇总、覆盖与评测历史"
+      }
+    ],
+    "slug": "course/14-evaluation-reliability/interpreting-perplexity",
+    "link": "/zh-cn/course/14-evaluation-reliability/interpreting-perplexity"
   }
 ]
