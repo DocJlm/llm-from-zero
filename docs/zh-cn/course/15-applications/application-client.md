@@ -13,6 +13,7 @@ prerequisites:
     title: 发出一个问题以后，模型程序依次做什么
     link: /zh-cn/course/13-inference-deployment/request-lifecycle
 related:
+  - course-organizing-prompts
   - course-designing-task-evaluation
   - course-inference-benchmark
   - course-checking-model-judges
