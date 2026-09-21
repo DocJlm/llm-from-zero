@@ -10525,6 +10525,7 @@
       }
     ],
     "related": [
+      "course-checking-model-judges",
       "course-designing-task-evaluation",
       "course-evaluating-reasoning-training",
       "course-data-splits-generalization"
@@ -10573,5 +10574,124 @@
     ],
     "slug": "course/14-evaluation-reliability/comparing-uncertain-scores",
     "link": "/zh-cn/course/14-evaluation-reliability/comparing-uncertain-scores"
+  },
+  {
+    "id": "course-checking-model-judges",
+    "title": "让另一个模型判卷，怎样检查它",
+    "description": "从学习助手的人工答案出发，写清模型判卷的题目、准则与输出约定，检查单答和成对判断、顺序与措辞、重复判卷和人工分歧，完成一份不把缺失或偏好冒充正确率的评测记录。",
+    "kind": "course",
+    "part": "第十四编 · 知道模型哪里会，哪里不会",
+    "order": 1406,
+    "prerequisites": [
+      {
+        "id": "course-designing-task-evaluation",
+        "title": "为学习助手写一份可执行的考卷",
+        "link": "/zh-cn/course/14-evaluation-reliability/designing-task-evaluation"
+      },
+      {
+        "id": "course-scoring-text-and-code",
+        "title": "答案怎样从文本变成分数",
+        "link": "/zh-cn/course/14-evaluation-reliability/scoring-text-and-code"
+      },
+      {
+        "id": "course-comparing-uncertain-scores",
+        "title": "小幅领先值得相信吗",
+        "link": "/zh-cn/course/14-evaluation-reliability/comparing-uncertain-scores"
+      }
+    ],
+    "related": [
+      "course-checking-answer-evidence",
+      "course-evaluation-contamination"
+    ],
+    "goals": [
+      "沿原题和允许材料判断答案，而不让裁判悄悄添加新要求",
+      "分开保存逐项证据、实质错误、总体判断与请求解析状态",
+      "写出完整可复用的单答判卷输入和结果约定",
+      "区分任务通过、两答择优、平局和无法判断",
+      "将显示位置还原为答案身份，检查顺序与重复一致的分母",
+      "区分长度敏感性、任务信息变化与有条件的长度控制估计",
+      "保留人工初判、分歧和辅助复评，避免把开发例当独立确认",
+      "完成离线判卷协议，并说明最多32个未运行请求位置的范围"
+    ],
+    "sources": [
+      {
+        "title": "本书Lab82公开任务与人工示例",
+        "url": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/82-task-evaluation",
+        "version": "public-demo-v1、rubric-v1、record-v1、judgment-v1；采用E07、Q05、E11及authored-01至authored-04，均为教材人工示例，不是模型判卷结果"
+      },
+      {
+        "title": "G-Eval — NLG Evaluation using GPT-4 with Better Human Alignment",
+        "url": "https://aclanthology.org/2023.emnlp-main.153.pdf",
+        "version": "EMNLP 2023正式12页版；采用第2–5页任务与准则、判分流程及固定实验，第8页局限和第10–12页提示示例"
+      },
+      {
+        "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+        "url": "https://arxiv.org/abs/2306.05685v4",
+        "version": "2023-12-24的v4，29页；采用第4–8页单答、成对、参考辅助及实验条件，第14–17页提示和第26–27页人工比较边界"
+      },
+      {
+        "title": "Length-Controlled AlpacaEval — A Simple Way to Debias Automatic Evaluators",
+        "url": "https://arxiv.org/abs/2404.04475v2",
+        "version": "2025-03-10的v2，12页；采用第4–7页长度控制预测、系统相关性与显著性边界，不采用未核源码默认或将其估计解释成无条件因果效应"
+      }
+    ],
+    "slug": "course/14-evaluation-reliability/checking-model-judges",
+    "link": "/zh-cn/course/14-evaluation-reliability/checking-model-judges"
+  },
+  {
+    "id": "course-checking-answer-evidence",
+    "title": "一段流畅答案里，哪些句子有证据",
+    "description": "用一张梯度下降记录卡，逐条核对回答中的事实、推导与缺失信息，再检查引用到底支持了哪部分内容。",
+    "kind": "course",
+    "part": "第十四编 · 知道模型哪里会，哪里不会",
+    "order": 1407,
+    "prerequisites": [
+      {
+        "id": "course-checking-model-judges",
+        "title": "让另一个模型判卷，怎样检查它",
+        "link": "/zh-cn/course/14-evaluation-reliability/checking-model-judges"
+      },
+      {
+        "id": "course-designing-task-evaluation",
+        "title": "为学习助手写一份可执行的考卷",
+        "link": "/zh-cn/course/14-evaluation-reliability/designing-task-evaluation"
+      },
+      {
+        "id": "course-scoring-text-and-code",
+        "title": "答案怎样从文本变成分数",
+        "link": "/zh-cn/course/14-evaluation-reliability/scoring-text-and-code"
+      }
+    ],
+    "related": [
+      "course-comparing-uncertain-scores"
+    ],
+    "goals": [
+      "将一段回答拆成保留原文和必要条件的可核查主张",
+      "分清资料直接记录、条件推导、明确反证和当前证据不足",
+      "分别检查来源可用状态与回答内容，避免把打不开的资料当成反证",
+      "建立主张、来源版本、具体片段与推导依据之间的对应关系",
+      "分开记录支持比例、检查覆盖率和固定任务要求，处理重复、空答与待核项",
+      "解释联合引用、部分支持和自动核查指标的适用边界",
+      "完成人工核查与答案修订，保留原文、依据及判断变化"
+    ],
+    "sources": [
+      {
+        "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+        "url": "https://aclanthology.org/2023.emnlp-main.741/",
+        "version": "EMNLP 2023正式版；采用§3、§4、局限讨论与附录A、B.1–B.2的原子主张、指定来源、回答条件及自动估计误差边界"
+      },
+      {
+        "title": "Enabling Large Language Models to Generate Text with Citations",
+        "url": "https://aclanthology.org/2023.emnlp-main.398/",
+        "version": "EMNLP 2023正式版；采用§3.3–3.4、§4–6及附录E/F.3的联合引用、自动与人工部分支持规则及引用指标局限"
+      },
+      {
+        "title": "本书Lab82的原创记录卡与人工回答",
+        "url": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/82-task-evaluation",
+        "version": "public-demo-v1；C01/card-v1、E10与E11题干及E11/authored-04人工示例"
+      }
+    ],
+    "slug": "course/14-evaluation-reliability/checking-answer-evidence",
+    "link": "/zh-cn/course/14-evaluation-reliability/checking-answer-evidence"
   }
 ]
