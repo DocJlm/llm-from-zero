@@ -13,6 +13,7 @@ prerequisites:
     title: 两个loss，先问是不是同一道题
     link: /zh-cn/course/14-evaluation-reliability/interpreting-perplexity
 related:
+  - course-evaluation-contamination
   - course-unicode-utf8
   - course-answer-verifiers
   - course-test-time-compute
