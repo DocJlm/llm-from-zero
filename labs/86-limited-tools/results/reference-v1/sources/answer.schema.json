@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "学习记录的一次更新：study-step-v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "material_id",
+    "material_version",
+    "gradient",
+    "updated_w",
+    "calculation",
+    "batch"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "study-step-v1"
+    },
+    "material_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "material_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gradient": {
+      "type": "number"
+    },
+    "updated_w": {
+      "type": "number"
+    },
+    "calculation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "batch": {
+      "type": "object",
+      "required": ["status", "value", "needed_record"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["known", "unknown"]
+        },
+        "value": {
+          "type": ["integer", "null"]
+        },
+        "needed_record": {
+          "type": ["string", "null"]
+        }
+      },
+      "if": {
+        "required": ["status"],
+        "properties": {
+          "status": {"const": "unknown"}
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {"type": "null"},
+          "needed_record": {"type": "string", "minLength": 1}
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {"type": "integer", "minimum": 1},
+          "needed_record": {"type": "null"}
+        }
+      }
+    }
+  }
+}
