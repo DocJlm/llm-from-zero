@@ -1,0 +1,4093 @@
+{
+  "all_passed": true,
+  "scope": "17 authored parser inputs and 23 focused source-map/Unicode checks, with actual full token trees. Not Lab87 indexing, ranking, embeddings, model calls or full CommonMark/GFM conformance.",
+  "python": "3.13.7",
+  "unicodedata_version": "15.1.0",
+  "markdown_it_py": "4.2.0",
+  "mdurl": "0.1.2",
+  "configuration": {
+    "preset": "commonmark",
+    "html": false,
+    "enabled": [
+      "table"
+    ]
+  },
+  "checks": [
+    {
+      "label": "CRLF heading map",
+      "actual": [
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "label": "CRLF paragraph map",
+      "actual": [
+        2,
+        3
+      ],
+      "expected": [
+        2,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "label": "CR and CRLF normalization",
+      "actual": "# C01\n\n学习率0.25。\n",
+      "expected": "# C01\n\n学习率0.25。\n",
+      "passed": true
+    },
+    {
+      "label": "codepoints include combining mark",
+      "actual": 7,
+      "expected": 7,
+      "passed": true
+    },
+    {
+      "label": "UTF8 byte count",
+      "actual": 15,
+      "expected": 15,
+      "passed": true
+    },
+    {
+      "label": "fence preserves interior heading as code",
+      "actual": "# 不是标题\n",
+      "expected": "# 不是标题\n",
+      "passed": true
+    },
+    {
+      "label": "only real heading outside fence",
+      "actual": [
+        [
+          4,
+          5
+        ]
+      ],
+      "expected": [
+        [
+          4,
+          5
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "label": "unclosed fence accepted to EOF",
+      "actual": [
+        0,
+        2
+      ],
+      "expected": [
+        0,
+        2
+      ],
+      "passed": true
+    },
+    {
+      "label": "four spaces form code",
+      "actual": [
+        "code_block"
+      ],
+      "expected": [
+        "code_block"
+      ],
+      "passed": true
+    },
+    {
+      "label": "hash without space not heading",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "label": "table includes header delimiter and body",
+      "actual": [
+        0,
+        3
+      ],
+      "expected": [
+        0,
+        3
+      ],
+      "passed": true
+    },
+    {
+      "label": "escaped pipe changes inline content",
+      "actual": "甲|乙",
+      "expected": "甲|乙",
+      "passed": true
+    },
+    {
+      "label": "short row gets empty cell",
+      "actual": "",
+      "expected": "",
+      "passed": true
+    },
+    {
+      "label": "extra table cell not represented",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "label": "NUL replaced by parser",
+      "actual": "前�后",
+      "expected": "前�后",
+      "passed": true
+    },
+    {
+      "label": "U2028 doesn't create source line",
+      "actual": [
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "label": "str.splitlines uses a different line definition",
+      "actual": 2,
+      "expected": 2,
+      "passed": true
+    },
+    {
+      "label": "duplicate heading names retain two positions",
+      "actual": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "label": "tab indent forms code",
+      "actual": [
+        "code_block"
+      ],
+      "expected": [
+        "code_block"
+      ],
+      "passed": true
+    },
+    {
+      "label": "EOF bound without final LF",
+      "actual": [
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        1
+      ],
+      "passed": true
+    },
+    {
+      "label": "inline children lack character maps",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "label": "HTML block disabled",
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "label": "strict UTF8 rejects encoded surrogate",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
+  "records": [
+    {
+      "id": "P01",
+      "label": "CRLF行号",
+      "origin": "authored_probe",
+      "raw_text": "# C01\r\n\r\n学习率0.25。\r\n",
+      "raw_utf8_hex": "23204330310d0a0d0ae5ada6e4b9a0e78e87302e3235e380820d0a",
+      "raw_codepoints": 19,
+      "raw_utf8_bytes": 27,
+      "normalized_text": "# C01\n\n学习率0.25。\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "heading_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            6
+          ],
+          "source_slice": "# C01\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 1,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            6
+          ],
+          "source_slice": "# C01\n",
+          "token_content": "C01"
+        },
+        {
+          "token_index": 3,
+          "type": "paragraph_open",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            7,
+            16
+          ],
+          "source_slice": "学习率0.25。\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 4,
+          "type": "inline",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            7,
+            16
+          ],
+          "source_slice": "学习率0.25。\n",
+          "token_content": "学习率0.25。"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "heading_open",
+          "tag": "h1",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "#",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "C01",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "C01",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "heading_close",
+          "tag": "h1",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "#",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_open",
+          "tag": "p",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "学习率0.25。",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "学习率0.25。",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_close",
+          "tag": "p",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "label": "单独CR",
+      "origin": "authored_probe",
+      "raw_text": "# C01\r\r学习率0.25。\r",
+      "raw_utf8_hex": "23204330310d0de5ada6e4b9a0e78e87302e3235e380820d",
+      "raw_codepoints": 16,
+      "raw_utf8_bytes": 24,
+      "normalized_text": "# C01\n\n学习率0.25。\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "heading_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            6
+          ],
+          "source_slice": "# C01\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 1,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            6
+          ],
+          "source_slice": "# C01\n",
+          "token_content": "C01"
+        },
+        {
+          "token_index": 3,
+          "type": "paragraph_open",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            7,
+            16
+          ],
+          "source_slice": "学习率0.25。\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 4,
+          "type": "inline",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            7,
+            16
+          ],
+          "source_slice": "学习率0.25。\n",
+          "token_content": "学习率0.25。"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "heading_open",
+          "tag": "h1",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "#",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "C01",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "C01",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "heading_close",
+          "tag": "h1",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "#",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_open",
+          "tag": "p",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "学习率0.25。",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "学习率0.25。",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_close",
+          "tag": "p",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "label": "码点与UTF8字节",
+      "origin": "authored_probe",
+      "raw_text": "中A🙂é。\n",
+      "raw_utf8_hex": "e4b8ad41f09f998265cc81e380820a",
+      "raw_codepoints": 7,
+      "raw_utf8_bytes": 15,
+      "normalized_text": "中A🙂é。\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "paragraph_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            7
+          ],
+          "source_slice": "中A🙂é。\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 1,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            7
+          ],
+          "source_slice": "中A🙂é。\n",
+          "token_content": "中A🙂é。"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "paragraph_open",
+          "tag": "p",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "中A🙂é。",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "中A🙂é。",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_close",
+          "tag": "p",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "label": "围栏内的标题标记",
+      "origin": "authored_probe",
+      "raw_text": "```text\n# 不是标题\n```\n\n# 真标题\n",
+      "raw_utf8_hex": "606060746578740a2320e4b88de698afe6a087e9a2980a6060600a0a2320e79c9fe6a087e9a2980a",
+      "raw_codepoints": 26,
+      "raw_utf8_bytes": 40,
+      "normalized_text": "```text\n# 不是标题\n```\n\n# 真标题\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "fence",
+          "line_map": [
+            0,
+            3
+          ],
+          "normalized_codepoint_span": [
+            0,
+            19
+          ],
+          "source_slice": "```text\n# 不是标题\n```\n",
+          "token_content": "# 不是标题\n"
+        },
+        {
+          "token_index": 1,
+          "type": "heading_open",
+          "line_map": [
+            4,
+            5
+          ],
+          "normalized_codepoint_span": [
+            20,
+            26
+          ],
+          "source_slice": "# 真标题\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 2,
+          "type": "inline",
+          "line_map": [
+            4,
+            5
+          ],
+          "normalized_codepoint_span": [
+            20,
+            26
+          ],
+          "source_slice": "# 真标题\n",
+          "token_content": "真标题"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "fence",
+          "tag": "code",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            3
+          ],
+          "level": 0,
+          "children": null,
+          "content": "# 不是标题\n",
+          "markup": "```",
+          "info": "text",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "heading_open",
+          "tag": "h1",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            4,
+            5
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "#",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            4,
+            5
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "真标题",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "真标题",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "heading_close",
+          "tag": "h1",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "#",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "label": "未闭合围栏",
+      "origin": "authored_probe",
+      "raw_text": "```text\n# 仍是代码\n",
+      "raw_utf8_hex": "606060746578740a2320e4bb8de698afe4bba3e7a0810a",
+      "raw_codepoints": 15,
+      "raw_utf8_bytes": 23,
+      "normalized_text": "```text\n# 仍是代码\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "fence",
+          "line_map": [
+            0,
+            2
+          ],
+          "normalized_codepoint_span": [
+            0,
+            15
+          ],
+          "source_slice": "```text\n# 仍是代码\n",
+          "token_content": "# 仍是代码\n"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "fence",
+          "tag": "code",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            2
+          ],
+          "level": 0,
+          "children": null,
+          "content": "# 仍是代码\n",
+          "markup": "```",
+          "info": "text",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "label": "四空格缩进",
+      "origin": "authored_probe",
+      "raw_text": "    # 缩进代码\n",
+      "raw_utf8_hex": "202020202320e7bca9e8bf9be4bba3e7a0810a",
+      "raw_codepoints": 11,
+      "raw_utf8_bytes": 19,
+      "normalized_text": "    # 缩进代码\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "code_block",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            11
+          ],
+          "source_slice": "    # 缩进代码\n",
+          "token_content": "# 缩进代码\n"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "code_block",
+          "tag": "code",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 0,
+          "children": null,
+          "content": "# 缩进代码\n",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "label": "井号后没有空白",
+      "origin": "authored_probe",
+      "raw_text": "#C01\n",
+      "raw_utf8_hex": "234330310a",
+      "raw_codepoints": 5,
+      "raw_utf8_bytes": 5,
+      "normalized_text": "#C01\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "paragraph_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            5
+          ],
+          "source_slice": "#C01\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 1,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            5
+          ],
+          "source_slice": "#C01\n",
+          "token_content": "#C01"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "paragraph_open",
+          "tag": "p",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "#C01",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "#C01",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_close",
+          "tag": "p",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "label": "正常表格",
+      "origin": "authored_probe",
+      "raw_text": "| 参数 | 值 |\n| --- | --- |\n| 学习率 | 0.25 |\n",
+      "raw_utf8_hex": "7c20e58f82e695b0207c20e580bc207c0a7c202d2d2d207c202d2d2d207c0a7c20e5ada6e4b9a0e78e87207c20302e3235207c0a",
+      "raw_codepoints": 40,
+      "raw_utf8_bytes": 52,
+      "normalized_text": "| 参数 | 值 |\n| --- | --- |\n| 学习率 | 0.25 |\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "table_open",
+          "line_map": [
+            0,
+            3
+          ],
+          "normalized_codepoint_span": [
+            0,
+            40
+          ],
+          "source_slice": "| 参数 | 值 |\n| --- | --- |\n| 学习率 | 0.25 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 1,
+          "type": "thead_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            11
+          ],
+          "source_slice": "| 参数 | 值 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 2,
+          "type": "tr_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            11
+          ],
+          "source_slice": "| 参数 | 值 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 4,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            11
+          ],
+          "source_slice": "| 参数 | 值 |\n",
+          "token_content": "参数"
+        },
+        {
+          "token_index": 7,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            11
+          ],
+          "source_slice": "| 参数 | 值 |\n",
+          "token_content": "值"
+        },
+        {
+          "token_index": 11,
+          "type": "tbody_open",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            25,
+            40
+          ],
+          "source_slice": "| 学习率 | 0.25 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 12,
+          "type": "tr_open",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            25,
+            40
+          ],
+          "source_slice": "| 学习率 | 0.25 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 14,
+          "type": "inline",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            25,
+            40
+          ],
+          "source_slice": "| 学习率 | 0.25 |\n",
+          "token_content": "学习率"
+        },
+        {
+          "token_index": 17,
+          "type": "inline",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            25,
+            40
+          ],
+          "source_slice": "| 学习率 | 0.25 |\n",
+          "token_content": "0.25"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "table_open",
+          "tag": "table",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            3
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "thead_open",
+          "tag": "thead",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 1,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_open",
+          "tag": "tr",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "th_open",
+          "tag": "th",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "参数",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "参数",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "th_close",
+          "tag": "th",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "th_open",
+          "tag": "th",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "值",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "值",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "th_close",
+          "tag": "th",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_close",
+          "tag": "tr",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "thead_close",
+          "tag": "thead",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 1,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tbody_open",
+          "tag": "tbody",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 1,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_open",
+          "tag": "tr",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_open",
+          "tag": "td",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "学习率",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "学习率",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_close",
+          "tag": "td",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_open",
+          "tag": "td",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "0.25",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "0.25",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_close",
+          "tag": "td",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_close",
+          "tag": "tr",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tbody_close",
+          "tag": "tbody",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 1,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "table_close",
+          "tag": "table",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "label": "转义管道符",
+      "origin": "authored_probe",
+      "raw_text": "| 项 | 值 |\n| --- | --- |\n| 甲\\|乙 | 1 |\n",
+      "raw_utf8_hex": "7c20e9a1b9207c20e580bc207c0a7c202d2d2d207c202d2d2d207c0a7c20e794b25c7ce4b999207c2031207c0a",
+      "raw_codepoints": 37,
+      "raw_utf8_bytes": 45,
+      "normalized_text": "| 项 | 值 |\n| --- | --- |\n| 甲\\|乙 | 1 |\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "table_open",
+          "line_map": [
+            0,
+            3
+          ],
+          "normalized_codepoint_span": [
+            0,
+            37
+          ],
+          "source_slice": "| 项 | 值 |\n| --- | --- |\n| 甲\\|乙 | 1 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 1,
+          "type": "thead_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            10
+          ],
+          "source_slice": "| 项 | 值 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 2,
+          "type": "tr_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            10
+          ],
+          "source_slice": "| 项 | 值 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 4,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            10
+          ],
+          "source_slice": "| 项 | 值 |\n",
+          "token_content": "项"
+        },
+        {
+          "token_index": 7,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            10
+          ],
+          "source_slice": "| 项 | 值 |\n",
+          "token_content": "值"
+        },
+        {
+          "token_index": 11,
+          "type": "tbody_open",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            24,
+            37
+          ],
+          "source_slice": "| 甲\\|乙 | 1 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 12,
+          "type": "tr_open",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            24,
+            37
+          ],
+          "source_slice": "| 甲\\|乙 | 1 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 14,
+          "type": "inline",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            24,
+            37
+          ],
+          "source_slice": "| 甲\\|乙 | 1 |\n",
+          "token_content": "甲|乙"
+        },
+        {
+          "token_index": 17,
+          "type": "inline",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            24,
+            37
+          ],
+          "source_slice": "| 甲\\|乙 | 1 |\n",
+          "token_content": "1"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "table_open",
+          "tag": "table",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            3
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "thead_open",
+          "tag": "thead",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 1,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_open",
+          "tag": "tr",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "th_open",
+          "tag": "th",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "项",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "项",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "th_close",
+          "tag": "th",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "th_open",
+          "tag": "th",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "值",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "值",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "th_close",
+          "tag": "th",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_close",
+          "tag": "tr",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "thead_close",
+          "tag": "thead",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 1,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tbody_open",
+          "tag": "tbody",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 1,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_open",
+          "tag": "tr",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_open",
+          "tag": "td",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "甲|乙",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "甲|乙",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_close",
+          "tag": "td",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_open",
+          "tag": "td",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "1",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "1",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_close",
+          "tag": "td",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_close",
+          "tag": "tr",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tbody_close",
+          "tag": "tbody",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 1,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "table_close",
+          "tag": "table",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "label": "不齐表格行",
+      "origin": "authored_probe",
+      "raw_text": "| 项 | 值 |\n| --- | --- |\n| 甲 |\n| 乙 | 2 | 额外字段 |\n",
+      "raw_utf8_hex": "7c20e9a1b9207c20e580bc207c0a7c202d2d2d207c202d2d2d207c0a7c20e794b2207c0a7c20e4b999207c2032207c20e9a29de5a496e5ad97e6aeb5207c0a",
+      "raw_codepoints": 47,
+      "raw_utf8_bytes": 63,
+      "normalized_text": "| 项 | 值 |\n| --- | --- |\n| 甲 |\n| 乙 | 2 | 额外字段 |\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "table_open",
+          "line_map": [
+            0,
+            4
+          ],
+          "normalized_codepoint_span": [
+            0,
+            47
+          ],
+          "source_slice": "| 项 | 值 |\n| --- | --- |\n| 甲 |\n| 乙 | 2 | 额外字段 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 1,
+          "type": "thead_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            10
+          ],
+          "source_slice": "| 项 | 值 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 2,
+          "type": "tr_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            10
+          ],
+          "source_slice": "| 项 | 值 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 4,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            10
+          ],
+          "source_slice": "| 项 | 值 |\n",
+          "token_content": "项"
+        },
+        {
+          "token_index": 7,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            10
+          ],
+          "source_slice": "| 项 | 值 |\n",
+          "token_content": "值"
+        },
+        {
+          "token_index": 11,
+          "type": "tbody_open",
+          "line_map": [
+            2,
+            4
+          ],
+          "normalized_codepoint_span": [
+            24,
+            47
+          ],
+          "source_slice": "| 甲 |\n| 乙 | 2 | 额外字段 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 12,
+          "type": "tr_open",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            24,
+            30
+          ],
+          "source_slice": "| 甲 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 14,
+          "type": "inline",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            24,
+            30
+          ],
+          "source_slice": "| 甲 |\n",
+          "token_content": "甲"
+        },
+        {
+          "token_index": 17,
+          "type": "inline",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            24,
+            30
+          ],
+          "source_slice": "| 甲 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 20,
+          "type": "tr_open",
+          "line_map": [
+            3,
+            4
+          ],
+          "normalized_codepoint_span": [
+            30,
+            47
+          ],
+          "source_slice": "| 乙 | 2 | 额外字段 |\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 22,
+          "type": "inline",
+          "line_map": [
+            3,
+            4
+          ],
+          "normalized_codepoint_span": [
+            30,
+            47
+          ],
+          "source_slice": "| 乙 | 2 | 额外字段 |\n",
+          "token_content": "乙"
+        },
+        {
+          "token_index": 25,
+          "type": "inline",
+          "line_map": [
+            3,
+            4
+          ],
+          "normalized_codepoint_span": [
+            30,
+            47
+          ],
+          "source_slice": "| 乙 | 2 | 额外字段 |\n",
+          "token_content": "2"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "table_open",
+          "tag": "table",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            4
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "thead_open",
+          "tag": "thead",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 1,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_open",
+          "tag": "tr",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "th_open",
+          "tag": "th",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "项",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "项",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "th_close",
+          "tag": "th",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "th_open",
+          "tag": "th",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "值",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "值",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "th_close",
+          "tag": "th",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_close",
+          "tag": "tr",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "thead_close",
+          "tag": "thead",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 1,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tbody_open",
+          "tag": "tbody",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            2,
+            4
+          ],
+          "level": 1,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_open",
+          "tag": "tr",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_open",
+          "tag": "td",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "甲",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "甲",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_close",
+          "tag": "td",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_open",
+          "tag": "td",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 4,
+          "children": [],
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_close",
+          "tag": "td",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_close",
+          "tag": "tr",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_open",
+          "tag": "tr",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            3,
+            4
+          ],
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_open",
+          "tag": "td",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            3,
+            4
+          ],
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "乙",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "乙",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_close",
+          "tag": "td",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_open",
+          "tag": "td",
+          "nesting": 1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            3,
+            4
+          ],
+          "level": 4,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "2",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "2",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "td_close",
+          "tag": "td",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 3,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tr_close",
+          "tag": "tr",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 2,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "tbody_close",
+          "tag": "tbody",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 1,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "table_close",
+          "tag": "table",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "label": "NUL规范化",
+      "origin": "authored_probe",
+      "raw_text": "前\u0000后\n",
+      "raw_utf8_hex": "e5898d00e5908e0a",
+      "raw_codepoints": 4,
+      "raw_utf8_bytes": 8,
+      "normalized_text": "前�后\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "paragraph_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            4
+          ],
+          "source_slice": "前�后\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 1,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            4
+          ],
+          "source_slice": "前�后\n",
+          "token_content": "前�后"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "paragraph_open",
+          "tag": "p",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "前�后",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "前�后",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_close",
+          "tag": "p",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "label": "U2028不是CommonMark换行",
+      "origin": "authored_probe",
+      "raw_text": "甲 乙\n",
+      "raw_utf8_hex": "e794b2e280a8e4b9990a",
+      "raw_codepoints": 4,
+      "raw_utf8_bytes": 10,
+      "normalized_text": "甲 乙\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "paragraph_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            4
+          ],
+          "source_slice": "甲 乙\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 1,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            4
+          ],
+          "source_slice": "甲 乙\n",
+          "token_content": "甲 乙"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "paragraph_open",
+          "tag": "p",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "甲 乙",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "甲 乙",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_close",
+          "tag": "p",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "label": "同名标题不同位置",
+      "origin": "authored_probe",
+      "raw_text": "## 记录\n\n第一段。\n\n## 记录\n\n第二段。\n",
+      "raw_utf8_hex": "232320e8aeb0e5bd950a0ae7acace4b880e6aeb5e380820a0a232320e8aeb0e5bd950a0ae7acace4ba8ce6aeb5e380820a",
+      "raw_codepoints": 25,
+      "raw_utf8_bytes": 49,
+      "normalized_text": "## 记录\n\n第一段。\n\n## 记录\n\n第二段。\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "heading_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            6
+          ],
+          "source_slice": "## 记录\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 1,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            6
+          ],
+          "source_slice": "## 记录\n",
+          "token_content": "记录"
+        },
+        {
+          "token_index": 3,
+          "type": "paragraph_open",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            7,
+            12
+          ],
+          "source_slice": "第一段。\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 4,
+          "type": "inline",
+          "line_map": [
+            2,
+            3
+          ],
+          "normalized_codepoint_span": [
+            7,
+            12
+          ],
+          "source_slice": "第一段。\n",
+          "token_content": "第一段。"
+        },
+        {
+          "token_index": 6,
+          "type": "heading_open",
+          "line_map": [
+            4,
+            5
+          ],
+          "normalized_codepoint_span": [
+            13,
+            19
+          ],
+          "source_slice": "## 记录\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 7,
+          "type": "inline",
+          "line_map": [
+            4,
+            5
+          ],
+          "normalized_codepoint_span": [
+            13,
+            19
+          ],
+          "source_slice": "## 记录\n",
+          "token_content": "记录"
+        },
+        {
+          "token_index": 9,
+          "type": "paragraph_open",
+          "line_map": [
+            6,
+            7
+          ],
+          "normalized_codepoint_span": [
+            20,
+            25
+          ],
+          "source_slice": "第二段。\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 10,
+          "type": "inline",
+          "line_map": [
+            6,
+            7
+          ],
+          "normalized_codepoint_span": [
+            20,
+            25
+          ],
+          "source_slice": "第二段。\n",
+          "token_content": "第二段。"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "heading_open",
+          "tag": "h2",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "##",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "记录",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "记录",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "heading_close",
+          "tag": "h2",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "##",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_open",
+          "tag": "p",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            2,
+            3
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "第一段。",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "第一段。",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_close",
+          "tag": "p",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "heading_open",
+          "tag": "h2",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            4,
+            5
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "##",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            4,
+            5
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "记录",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "记录",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "heading_close",
+          "tag": "h2",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "##",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_open",
+          "tag": "p",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            6,
+            7
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            6,
+            7
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "第二段。",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "第二段。",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_close",
+          "tag": "p",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "label": "tab缩进",
+      "origin": "authored_probe",
+      "raw_text": "\t# 缩进代码\n",
+      "raw_utf8_hex": "092320e7bca9e8bf9be4bba3e7a0810a",
+      "raw_codepoints": 8,
+      "raw_utf8_bytes": 16,
+      "normalized_text": "\t# 缩进代码\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "code_block",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            8
+          ],
+          "source_slice": "\t# 缩进代码\n",
+          "token_content": "# 缩进代码\n"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "code_block",
+          "tag": "code",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 0,
+          "children": null,
+          "content": "# 缩进代码\n",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "label": "文件末尾没有LF",
+      "origin": "authored_probe",
+      "raw_text": "没有尾换行",
+      "raw_utf8_hex": "e6b2a1e69c89e5b0bee68da2e8a18c",
+      "raw_codepoints": 5,
+      "raw_utf8_bytes": 15,
+      "normalized_text": "没有尾换行",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "paragraph_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            5
+          ],
+          "source_slice": "没有尾换行",
+          "token_content": ""
+        },
+        {
+          "token_index": 1,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            5
+          ],
+          "source_slice": "没有尾换行",
+          "token_content": "没有尾换行"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "paragraph_open",
+          "tag": "p",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "没有尾换行",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "没有尾换行",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_close",
+          "tag": "p",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "label": "行内标记与内容",
+      "origin": "authored_probe",
+      "raw_text": "**值**是`0.25`。\n",
+      "raw_utf8_hex": "2a2ae580bc2a2ae698af60302e323560e380820a",
+      "raw_codepoints": 14,
+      "raw_utf8_bytes": 20,
+      "normalized_text": "**值**是`0.25`。\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "paragraph_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            14
+          ],
+          "source_slice": "**值**是`0.25`。\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 1,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            14
+          ],
+          "source_slice": "**值**是`0.25`。\n",
+          "token_content": "**值**是`0.25`。"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "paragraph_open",
+          "tag": "p",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            },
+            {
+              "type": "strong_open",
+              "tag": "strong",
+              "nesting": 1,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "",
+              "markup": "**",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            },
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 1,
+              "children": null,
+              "content": "值",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            },
+            {
+              "type": "strong_close",
+              "tag": "strong",
+              "nesting": -1,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "",
+              "markup": "**",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            },
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "是",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            },
+            {
+              "type": "code_inline",
+              "tag": "code",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "0.25",
+              "markup": "`",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            },
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "。",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "**值**是`0.25`。",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_close",
+          "tag": "p",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "label": "HTML作为文字",
+      "origin": "authored_probe",
+      "raw_text": "<script>example()</script>\n",
+      "raw_utf8_hex": "3c7363726970743e6578616d706c6528293c2f7363726970743e0a",
+      "raw_codepoints": 27,
+      "raw_utf8_bytes": 27,
+      "normalized_text": "<script>example()</script>\n",
+      "mapped_tokens": [
+        {
+          "token_index": 0,
+          "type": "paragraph_open",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            27
+          ],
+          "source_slice": "<script>example()</script>\n",
+          "token_content": ""
+        },
+        {
+          "token_index": 1,
+          "type": "inline",
+          "line_map": [
+            0,
+            1
+          ],
+          "normalized_codepoint_span": [
+            0,
+            27
+          ],
+          "source_slice": "<script>example()</script>\n",
+          "token_content": "<script>example()</script>"
+        }
+      ],
+      "tokens": [
+        {
+          "type": "paragraph_open",
+          "tag": "p",
+          "nesting": 1,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "inline",
+          "tag": "",
+          "nesting": 0,
+          "attrs": null,
+          "map": [
+            0,
+            1
+          ],
+          "level": 1,
+          "children": [
+            {
+              "type": "text",
+              "tag": "",
+              "nesting": 0,
+              "attrs": null,
+              "map": null,
+              "level": 0,
+              "children": null,
+              "content": "<script>example()</script>",
+              "markup": "",
+              "info": "",
+              "meta": {},
+              "block": false,
+              "hidden": false
+            }
+          ],
+          "content": "<script>example()</script>",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        },
+        {
+          "type": "paragraph_close",
+          "tag": "p",
+          "nesting": -1,
+          "attrs": null,
+          "map": null,
+          "level": 0,
+          "children": null,
+          "content": "",
+          "markup": "",
+          "info": "",
+          "meta": {},
+          "block": true,
+          "hidden": false
+        }
+      ]
+    }
+  ],
+  "unicode": {
+    "decomposed": "é",
+    "composed": "é",
+    "length_before": 2,
+    "length_after_nfc": 1,
+    "encoded_surrogate_rejected": true,
+    "encoded_surrogate_error": "'utf-8' codec can't decode byte 0xed in position 0: invalid continuation byte"
+  },
+  "wheel_installed_source_identity": [
+    {
+      "path": ".references/application-index-sources/parser-source/markdown_it/main.py",
+      "bytes": 12759,
+      "sha256": "9fcda6500083f6a9b0d9c92f5865c8906f501158ecc38d7e57ea0dac58630023"
+    },
+    {
+      "path": ".references/application-index-sources/parser-source/markdown_it/token.py",
+      "bytes": 6381,
+      "sha256": "716aedf64a1d7cf762cc7abfb58af3c8864db4960d30dd7cd770cf365ba7c138"
+    },
+    {
+      "path": ".references/application-index-sources/parser-source/markdown_it/parser_block.py",
+      "bytes": 3939,
+      "sha256": "f8ccae81707add37bbd6ce0d71241988ae5b13a04791d17266ffdbbe2b9ab5d2"
+    },
+    {
+      "path": ".references/application-index-sources/parser-source/markdown_it/rules_core/normalize.py",
+      "bytes": 403,
+      "sha256": "0099b87de9ad149fd006733477387450da934c993d2ba28cb7044f6a2a1916a3"
+    },
+    {
+      "path": ".references/application-index-sources/parser-source/markdown_it/rules_block/state_block.py",
+      "bytes": 8422,
+      "sha256": "1e8c2c432cb98465226c7e0745958a7cb2255de0d49ee58bee4a45d3ead2c283"
+    },
+    {
+      "path": ".references/application-index-sources/parser-source/markdown_it/rules_block/heading.py",
+      "bytes": 1745,
+      "sha256": "e0b875e6bc2856c4231358558696e189d43493dc4a1e28608c079849bc203b99"
+    },
+    {
+      "path": ".references/application-index-sources/parser-source/markdown_it/rules_block/fence.py",
+      "bytes": 4784,
+      "sha256": "5120ea8731132d3c830ce93ca9c0f135feb5805810c16ce999fcb657e637b75a"
+    },
+    {
+      "path": ".references/application-index-sources/parser-source/markdown_it/rules_block/paragraph.py",
+      "bytes": 1819,
+      "sha256": "f69982c00ede32ee0b05d5787d62b30b811dc1a3a8686c3691f79849088bc9ef"
+    },
+    {
+      "path": ".references/application-index-sources/parser-source/markdown_it/rules_block/table.py",
+      "bytes": 7682,
+      "sha256": "f2731df4e34639f7c447b05799cf646db87190b8eda57efd7552d1d226ad1a73"
+    },
+    {
+      "path": ".references/application-index-sources/parser-source/markdown_it/presets/commonmark.py",
+      "bytes": 2869,
+      "sha256": "ca07dbd11ed643f668c903f775ff81d049d832a357095392c3d48074c8ec1a8c"
+    }
+  ]
+}
