@@ -1,0 +1,643 @@
+{
+  "all_passed": true,
+  "scope": "Local schema behavior, JSON example parsing, byte equality of embedded schema, authored protocol IDs and payloads, and textbook arithmetic. Not an executor, model, SDK or API test.",
+  "python": "3.13.7",
+  "jsonschema": "4.26.0",
+  "files": [
+    {
+      "path": "research/reading/application-tools-course-candidate.md",
+      "bytes": 24645,
+      "sha256": "513e8dbbbfa07507858d9ce4ded2b99884660a51f840d24e85ae6665d6dfe134"
+    },
+    {
+      "path": "research/reading/application-tools-parameters-v1.json",
+      "bytes": 910,
+      "sha256": "880555d53157462040aac51a55e06e03d59534fa2799210443ce3af765c831a8"
+    }
+  ],
+  "json_blocks_parsed": 14,
+  "schema_cases": [
+    {
+      "label": "allowed_card_shape",
+      "tool": "get_course_card",
+      "arguments": {
+        "card_id": "C01",
+        "version": "card-v1"
+      },
+      "expected_schema_valid": true,
+      "actual_schema_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "label": "other_card_is_still_schema_valid",
+      "tool": "get_course_card",
+      "arguments": {
+        "card_id": "C02",
+        "version": "card-v1"
+      },
+      "expected_schema_valid": true,
+      "actual_schema_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "label": "other_version_is_still_schema_valid",
+      "tool": "get_course_card",
+      "arguments": {
+        "card_id": "C01",
+        "version": "card-v2"
+      },
+      "expected_schema_valid": true,
+      "actual_schema_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "label": "path_like_id",
+      "tool": "get_course_card",
+      "arguments": {
+        "card_id": "../C01",
+        "version": "card-v1"
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "card_id"
+          ],
+          "validator": "pattern",
+          "message": "'../C01' does not match '^C[0-9]{2}$'"
+        },
+        {
+          "path": [
+            "card_id"
+          ],
+          "validator": "maxLength",
+          "message": "'../C01' is too long"
+        }
+      ]
+    },
+    {
+      "label": "newline_id",
+      "tool": "get_course_card",
+      "arguments": {
+        "card_id": "C01\n",
+        "version": "card-v1"
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "card_id"
+          ],
+          "validator": "maxLength",
+          "message": "'C01\\n' is too long"
+        }
+      ]
+    },
+    {
+      "label": "short_id",
+      "tool": "get_course_card",
+      "arguments": {
+        "card_id": "C1",
+        "version": "card-v1"
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "card_id"
+          ],
+          "validator": "pattern",
+          "message": "'C1' does not match '^C[0-9]{2}$'"
+        },
+        {
+          "path": [
+            "card_id"
+          ],
+          "validator": "minLength",
+          "message": "'C1' is too short"
+        }
+      ]
+    },
+    {
+      "label": "non_string_id",
+      "tool": "get_course_card",
+      "arguments": {
+        "card_id": 1,
+        "version": "card-v1"
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "card_id"
+          ],
+          "validator": "type",
+          "message": "1 is not of type 'string'"
+        }
+      ]
+    },
+    {
+      "label": "extra_path",
+      "tool": "get_course_card",
+      "arguments": {
+        "card_id": "C01",
+        "version": "card-v1",
+        "path": "private.txt"
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [],
+          "validator": "additionalProperties",
+          "message": "Additional properties are not allowed ('path' was unexpected)"
+        }
+      ]
+    },
+    {
+      "label": "missing_version",
+      "tool": "get_course_card",
+      "arguments": {
+        "card_id": "C01"
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [],
+          "validator": "required",
+          "message": "'version' is a required property"
+        }
+      ]
+    },
+    {
+      "label": "empty_version",
+      "tool": "get_course_card",
+      "arguments": {
+        "card_id": "C01",
+        "version": ""
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "version"
+          ],
+          "validator": "minLength",
+          "message": "'' should be non-empty"
+        }
+      ]
+    },
+    {
+      "label": "long_version",
+      "tool": "get_course_card",
+      "arguments": {
+        "card_id": "C01",
+        "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "version"
+          ],
+          "validator": "maxLength",
+          "message": "'vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv' is too long"
+        }
+      ]
+    },
+    {
+      "label": "object_required",
+      "tool": "get_course_card",
+      "arguments": [],
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [],
+          "validator": "type",
+          "message": "[] is not of type 'object'"
+        }
+      ]
+    },
+    {
+      "label": "gradient_valid",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": 5,
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": true,
+      "actual_schema_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "label": "wrong_card_number_is_schema_valid",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": 50,
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": true,
+      "actual_schema_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "label": "target_bool",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": true,
+        "initial_w": 5,
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "target"
+          ],
+          "validator": "type",
+          "message": "True is not of type 'number'"
+        }
+      ]
+    },
+    {
+      "label": "target_string",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": "0.25",
+        "initial_w": 5,
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "target"
+          ],
+          "validator": "type",
+          "message": "'0.25' is not of type 'number'"
+        }
+      ]
+    },
+    {
+      "label": "initial_w_bool",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": true,
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "initial_w"
+          ],
+          "validator": "type",
+          "message": "True is not of type 'number'"
+        }
+      ]
+    },
+    {
+      "label": "initial_w_string",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": "0.25",
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "initial_w"
+          ],
+          "validator": "type",
+          "message": "'0.25' is not of type 'number'"
+        }
+      ]
+    },
+    {
+      "label": "learning_rate_bool",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": 5,
+        "learning_rate": true
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "learning_rate"
+          ],
+          "validator": "type",
+          "message": "True is not of type 'number'"
+        }
+      ]
+    },
+    {
+      "label": "learning_rate_string",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": 5,
+        "learning_rate": "0.25"
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "learning_rate"
+          ],
+          "validator": "type",
+          "message": "'0.25' is not of type 'number'"
+        }
+      ]
+    },
+    {
+      "label": "target_-1000000_boundary",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": -1000000,
+        "initial_w": 5,
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": true,
+      "actual_schema_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "label": "target_1000000_boundary",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 1000000,
+        "initial_w": 5,
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": true,
+      "actual_schema_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "label": "target_too_large",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 1000001,
+        "initial_w": 5,
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "target"
+          ],
+          "validator": "maximum",
+          "message": "1000001 is greater than the maximum of 1000000"
+        }
+      ]
+    },
+    {
+      "label": "initial_w_-1000000_boundary",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": -1000000,
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": true,
+      "actual_schema_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "label": "initial_w_1000000_boundary",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": 1000000,
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": true,
+      "actual_schema_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "label": "initial_w_too_large",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": 1000001,
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "initial_w"
+          ],
+          "validator": "maximum",
+          "message": "1000001 is greater than the maximum of 1000000"
+        }
+      ]
+    },
+    {
+      "label": "rate_0",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": 5,
+        "learning_rate": 0
+      },
+      "expected_schema_valid": true,
+      "actual_schema_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "label": "rate_1",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": 5,
+        "learning_rate": 1
+      },
+      "expected_schema_valid": true,
+      "actual_schema_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "label": "rate_-0.1",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": 5,
+        "learning_rate": -0.1
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "learning_rate"
+          ],
+          "validator": "minimum",
+          "message": "-0.1 is less than the minimum of 0"
+        }
+      ]
+    },
+    {
+      "label": "rate_1.1",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": 5,
+        "learning_rate": 1.1
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "learning_rate"
+          ],
+          "validator": "maximum",
+          "message": "1.1 is greater than the maximum of 1"
+        }
+      ]
+    },
+    {
+      "label": "other_loss",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "arbitrary",
+        "target": 3,
+        "initial_w": 5,
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [
+            "loss"
+          ],
+          "validator": "enum",
+          "message": "'arbitrary' is not one of ['squared_distance']"
+        }
+      ]
+    },
+    {
+      "label": "extra_code",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "target": 3,
+        "initial_w": 5,
+        "learning_rate": 0.25,
+        "code": "print(1)"
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [],
+          "validator": "additionalProperties",
+          "message": "Additional properties are not allowed ('code' was unexpected)"
+        }
+      ]
+    },
+    {
+      "label": "missing_target",
+      "tool": "gradient_step",
+      "arguments": {
+        "loss": "squared_distance",
+        "initial_w": 5,
+        "learning_rate": 0.25
+      },
+      "expected_schema_valid": false,
+      "actual_schema_valid": false,
+      "matched": true,
+      "errors": [
+        {
+          "path": [],
+          "validator": "required",
+          "message": "'target' is a required property"
+        }
+      ]
+    }
+  ],
+  "protocol_example_payloads_equal": true,
+  "schema_block_byte_identical": true,
+  "textbook_arithmetic": {
+    "gradient": 4,
+    "updated_w": 4.0
+  },
+  "finite_number_policy": "Not tested here; parser/executor layer is a separate Lab86 responsibility."
+}
