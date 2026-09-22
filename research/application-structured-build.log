@@ -1,0 +1,38 @@
+
+> llm-from-zero@0.1.0 prebuild
+> node scripts/build-catalog.mjs
+
+Catalog: 214 articles, 7 navigation pages; ids, related pages and prerequisite graph checked.
+
+> llm-from-zero@0.1.0 build
+> vitepress build docs
+
+
+  vitepress v2.0.0-alpha.16
+
+- building client + server bundles...
+
+<--- Last few GCs --->
+
+[16068:000002092C4ED000]   109131 ms: Mark-Compact 4022.2 (4143.1) -> 4022.2 (4143.4) MB, pooled: 4 MB, 705.30 / 0.00 ms  (average mu = 0.376, current mu = 0.002) allocation failure; scavenge might not succeed
+[16068:000002092C4ED000]   110026 ms: Mark-Compact 4023.0 (4144.1) -> 4023.0 (4144.1) MB, pooled: 4 MB, 894.55 / 0.00 ms  (average mu = 0.239, current mu = 0.001) allocation failure; scavenge might not succeed
+
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF67EC84BB7 node::SetCppgcReference+21127
+ 2: 00007FF67EBE4C6B EVP_MD_meth_get_input_blocksize+102619
+ 3: 00007FF67F7F2A11 v8::Isolate::ReportExternalAllocationLimitReached+65
+ 4: 00007FF67F7DF4C6 v8::Function::Experimental_IsNopFunction+3318
+ 5: 00007FF67F63BB10 v8::internal::StrongRootAllocatorBase::StrongRootAllocatorBase+33904
+ 6: 00007FF67F63819A v8::internal::StrongRootAllocatorBase::StrongRootAllocatorBase+19194
+ 7: 00007FF67F64E74C v8::Isolate::GetHeapProfiler+8012
+ 8: 00007FF67F64EFCA v8::Isolate::GetHeapProfiler+10186
+ 9: 00007FF67F65A101 v8::Isolate::GetHeapProfiler+55553
+10: 00007FF67F669EC6 v8::Isolate::GetHeapProfiler+120518
+11: 00007FF67F66ECD8 v8::Isolate::GetHeapProfiler+140504
+12: 00007FF67F310825 v8::base::AddressSpaceReservation::AddressSpaceReservation+212117
+13: 00007FF61F86DAFA 
