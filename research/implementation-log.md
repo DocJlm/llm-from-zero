@@ -942,3 +942,9 @@ root完整接读1412网页报告，查看原记录汇总、实际复制粘贴/�
 用户明确选择“收尾1502后停止”，没有继续写1503正文，也未创建Lab85。保存1503已有RFC、Schema有限采用节、XGrammar正式18页图文阅读和独立审查、jsonschema有限源码阅读，以及尚未闭合的Lab85设计。全书和Datawhale完整阅读尚未完成，Goal保留原目标，不标complete或blocked。
 
 新增HANDOFF.md、START_HERE.md、CONTINUE_PROMPT.txt及全书现状交接。打包程序经独立只读审阅，修正旁置文件覆盖保护和目录链接跳过记录；仅导出本任务及后代可见历史，不编辑Codex数据库。先推送冻结项目，再创建桌面ZIP并逐条回读SHA；实际打包结果由包旁verification和MANIFEST记录，不在尚未运行时宣称通过。GitHub仍私有，上游原件和任务历史仅随本地交接包保存。
+
+### 2026-09-22：换机后恢复完整Goal，1503前三节与Schema候选
+
+用户要求继续开启原Goal；当前工具无Goal，已按原完整目标创建active记录，不设token预算。核对ea38bab与origin/main一致，远端仍PRIVATE，恢复锁定Node依赖和新的Python验证器环境。继承1502/Lab84旧验收，不重跑历史实验。
+
+1503开篇及前三节已保存为research候选，完整七字段Schema另存并与正文逐字核对。37项有针对性的Schema行为检查和一次前三节静态检查通过；错误材料可通过结构的边界如实保留。没有新模型/API/XGrammar/旧Lab执行，未将候选接入站点。JSON/Schema/validator共14项固定文件身份吻合；原文只复读明确采用范围，未把迁移校验称为全部通读。详见application-structured-progress.md及两份v1检查报告。后续继续Lab85完整设计、1503后半写作与审校，完整首版仍未完成。

@@ -1,0 +1,1309 @@
+{
+  "scope": "1503 sections 1-3: literal schema agreement, meta-schema and hand-authored schema behavior probes only. No Lab85 parser, business validation, human review, model, API or browser run.",
+  "sources": [
+    {
+      "path": "research/reading/application-structured-course-candidate.md",
+      "bytes": 22032,
+      "sha256": "e136a2893f667a2a6188aa5cb0e469f0d255061acaf1481e4e20b00faa968405"
+    },
+    {
+      "path": "research/reading/application-structured-study-step-v1.schema.json",
+      "bytes": 1584,
+      "sha256": "e2da71d45b6bd3dee8bcee52276cb6dd8b0402ea89f7f9cc25ee8b38d5b44001"
+    },
+    {
+      "path": "research/check-application-structured-schema.py",
+      "bytes": 8263,
+      "sha256": "3a38c8ac6726f9a92214ca55e177b88b9180f7aecdca059e590b253977ba64fe"
+    }
+  ],
+  "environment": {
+    "python": "3.13.7",
+    "implementation": "CPython",
+    "packages": {
+      "jsonschema": "4.26.0",
+      "referencing": "0.37.0",
+      "jsonschema-specifications": "2025.9.1",
+      "attrs": "26.1.0",
+      "rpds-py": "2026.6.3"
+    }
+  },
+  "literal_schema_agreement": true,
+  "meta_schema_passed": true,
+  "cases": [
+    {
+      "case": "reference_unknown",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": true,
+      "expected_diagnostic": null,
+      "observed_schema_valid": true,
+      "errors": [],
+      "matched": true
+    },
+    {
+      "case": "legal_top_level_number",
+      "instance": 42,
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "type",
+        "instance_path": []
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "type",
+          "instance_path": [],
+          "schema_path": [
+            "type"
+          ],
+          "message": "42 is not of type 'object'"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "legal_top_level_null",
+      "instance": null,
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "type",
+        "instance_path": []
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "type",
+          "instance_path": [],
+          "schema_path": [
+            "type"
+          ],
+          "message": "None is not of type 'object'"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "missing_root_schema_version",
+      "instance": {
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "required",
+        "instance_path": []
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "required",
+          "instance_path": [],
+          "schema_path": [
+            "required"
+          ],
+          "message": "'schema_version' is a required property"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "missing_root_material_id",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "required",
+        "instance_path": []
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "required",
+          "instance_path": [],
+          "schema_path": [
+            "required"
+          ],
+          "message": "'material_id' is a required property"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "missing_root_material_version",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "required",
+        "instance_path": []
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "required",
+          "instance_path": [],
+          "schema_path": [
+            "required"
+          ],
+          "message": "'material_version' is a required property"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "missing_root_gradient",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "required",
+        "instance_path": []
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "required",
+          "instance_path": [],
+          "schema_path": [
+            "required"
+          ],
+          "message": "'gradient' is a required property"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "missing_root_updated_w",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "required",
+        "instance_path": []
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "required",
+          "instance_path": [],
+          "schema_path": [
+            "required"
+          ],
+          "message": "'updated_w' is a required property"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "missing_root_calculation",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "required",
+        "instance_path": []
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "required",
+          "instance_path": [],
+          "schema_path": [
+            "required"
+          ],
+          "message": "'calculation' is a required property"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "missing_root_batch",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。"
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "required",
+        "instance_path": []
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "required",
+          "instance_path": [],
+          "schema_path": [
+            "required"
+          ],
+          "message": "'batch' is a required property"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "extra_root",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        },
+        "approved": false
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "additionalProperties",
+        "instance_path": []
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "additionalProperties",
+          "instance_path": [],
+          "schema_path": [
+            "additionalProperties"
+          ],
+          "message": "Additional properties are not allowed ('approved' was unexpected)"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "wrong_schema_version",
+      "instance": {
+        "schema_version": "study-step-v2",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "const",
+        "instance_path": [
+          "schema_version"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "const",
+          "instance_path": [
+            "schema_version"
+          ],
+          "schema_path": [
+            "properties",
+            "schema_version",
+            "const"
+          ],
+          "message": "'study-step-v1' was expected"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "gradient_string",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": "4",
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "type",
+        "instance_path": [
+          "gradient"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "type",
+          "instance_path": [
+            "gradient"
+          ],
+          "schema_path": [
+            "properties",
+            "gradient",
+            "type"
+          ],
+          "message": "'4' is not of type 'number'"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "gradient_bool",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": true,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "type",
+        "instance_path": [
+          "gradient"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "type",
+          "instance_path": [
+            "gradient"
+          ],
+          "schema_path": [
+            "properties",
+            "gradient",
+            "type"
+          ],
+          "message": "True is not of type 'number'"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "numeric_but_wrong_gradient",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 5,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": true,
+      "expected_diagnostic": null,
+      "observed_schema_valid": true,
+      "errors": [],
+      "matched": true
+    },
+    {
+      "case": "numeric_but_wrong_update",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 5,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": true,
+      "expected_diagnostic": null,
+      "observed_schema_valid": true,
+      "errors": [],
+      "matched": true
+    },
+    {
+      "case": "empty_calculation",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "minLength",
+        "instance_path": [
+          "calculation"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "minLength",
+          "instance_path": [
+            "calculation"
+          ],
+          "schema_path": [
+            "properties",
+            "calculation",
+            "minLength"
+          ],
+          "message": "'' should be non-empty"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "whitespace_calculation",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": " ",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": true,
+      "expected_diagnostic": null,
+      "observed_schema_valid": true,
+      "errors": [],
+      "matched": true
+    },
+    {
+      "case": "false_calculation",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "5−0.25×4=6，所以结果是4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": true,
+      "expected_diagnostic": null,
+      "observed_schema_valid": true,
+      "errors": [],
+      "matched": true
+    },
+    {
+      "case": "empty_material_id",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "minLength",
+        "instance_path": [
+          "material_id"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "minLength",
+          "instance_path": [
+            "material_id"
+          ],
+          "schema_path": [
+            "properties",
+            "material_id",
+            "minLength"
+          ],
+          "message": "'' should be non-empty"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "different_material_id",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C99",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": true,
+      "expected_diagnostic": null,
+      "observed_schema_valid": true,
+      "errors": [],
+      "matched": true
+    },
+    {
+      "case": "different_material_version",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v9",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": true,
+      "expected_diagnostic": null,
+      "observed_schema_valid": true,
+      "errors": [],
+      "matched": true
+    },
+    {
+      "case": "unknown_with_eight",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": 8,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "type",
+        "instance_path": [
+          "batch",
+          "value"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "type",
+          "instance_path": [
+            "batch",
+            "value"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "then",
+            "properties",
+            "value",
+            "type"
+          ],
+          "message": "8 is not of type 'null'"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "unknown_record_null",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": null
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "type",
+        "instance_path": [
+          "batch",
+          "needed_record"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "type",
+          "instance_path": [
+            "batch",
+            "needed_record"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "then",
+            "properties",
+            "needed_record",
+            "type"
+          ],
+          "message": "None is not of type 'string'"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "unknown_record_empty",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": ""
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "minLength",
+        "instance_path": [
+          "batch",
+          "needed_record"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "minLength",
+          "instance_path": [
+            "batch",
+            "needed_record"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "then",
+            "properties",
+            "needed_record",
+            "minLength"
+          ],
+          "message": "'' should be non-empty"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "extra_batch",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录",
+          "source": "guessed"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "additionalProperties",
+        "instance_path": [
+          "batch"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "additionalProperties",
+          "instance_path": [
+            "batch"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "additionalProperties"
+          ],
+          "message": "Additional properties are not allowed ('source' was unexpected)"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "missing_batch_status",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "value": null,
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "required",
+        "instance_path": [
+          "batch"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "required",
+          "instance_path": [
+            "batch"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "required"
+          ],
+          "message": "'status' is a required property"
+        },
+        {
+          "keyword": "type",
+          "instance_path": [
+            "batch",
+            "value"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "else",
+            "properties",
+            "value",
+            "type"
+          ],
+          "message": "None is not of type 'integer'"
+        },
+        {
+          "keyword": "type",
+          "instance_path": [
+            "batch",
+            "needed_record"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "else",
+            "properties",
+            "needed_record",
+            "type"
+          ],
+          "message": "'本次实际批量设置或相应批次记录' is not of type 'null'"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "missing_batch_value",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "needed_record": "本次实际批量设置或相应批次记录"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "required",
+        "instance_path": [
+          "batch"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "required",
+          "instance_path": [
+            "batch"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "required"
+          ],
+          "message": "'value' is a required property"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "missing_batch_needed_record",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "required",
+        "instance_path": [
+          "batch"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "required",
+          "instance_path": [
+            "batch"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "required"
+          ],
+          "message": "'needed_record' is a required property"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "known_eight_without_C01_evidence",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "known",
+          "value": 8,
+          "needed_record": null
+        }
+      },
+      "expected_schema_valid": true,
+      "expected_diagnostic": null,
+      "observed_schema_valid": true,
+      "errors": [],
+      "matched": true
+    },
+    {
+      "case": "known_integer_one",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "known",
+          "value": 1,
+          "needed_record": null
+        }
+      },
+      "expected_schema_valid": true,
+      "expected_diagnostic": null,
+      "observed_schema_valid": true,
+      "errors": [],
+      "matched": true
+    },
+    {
+      "case": "known_float_one",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "known",
+          "value": 1.0,
+          "needed_record": null
+        }
+      },
+      "expected_schema_valid": true,
+      "expected_diagnostic": null,
+      "observed_schema_valid": true,
+      "errors": [],
+      "matched": true
+    },
+    {
+      "case": "known_fraction",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "known",
+          "value": 1.5,
+          "needed_record": null
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "type",
+        "instance_path": [
+          "batch",
+          "value"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "type",
+          "instance_path": [
+            "batch",
+            "value"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "properties",
+            "value",
+            "type"
+          ],
+          "message": "1.5 is not of type 'integer', 'null'"
+        },
+        {
+          "keyword": "type",
+          "instance_path": [
+            "batch",
+            "value"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "else",
+            "properties",
+            "value",
+            "type"
+          ],
+          "message": "1.5 is not of type 'integer'"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "known_zero",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "known",
+          "value": 0,
+          "needed_record": null
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "minimum",
+        "instance_path": [
+          "batch",
+          "value"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "minimum",
+          "instance_path": [
+            "batch",
+            "value"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "else",
+            "properties",
+            "value",
+            "minimum"
+          ],
+          "message": "0 is less than the minimum of 1"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "known_bool",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "known",
+          "value": true,
+          "needed_record": null
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "type",
+        "instance_path": [
+          "batch",
+          "value"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "type",
+          "instance_path": [
+            "batch",
+            "value"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "properties",
+            "value",
+            "type"
+          ],
+          "message": "True is not of type 'integer', 'null'"
+        },
+        {
+          "keyword": "type",
+          "instance_path": [
+            "batch",
+            "value"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "else",
+            "properties",
+            "value",
+            "type"
+          ],
+          "message": "True is not of type 'integer'"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "known_record_string",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "known",
+          "value": 8,
+          "needed_record": "本次实际批量设置"
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "type",
+        "instance_path": [
+          "batch",
+          "needed_record"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "type",
+          "instance_path": [
+            "batch",
+            "needed_record"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "else",
+            "properties",
+            "needed_record",
+            "type"
+          ],
+          "message": "'本次实际批量设置' is not of type 'null'"
+        }
+      ],
+      "matched": true
+    },
+    {
+      "case": "status_outside_enum",
+      "instance": {
+        "schema_version": "study-step-v1",
+        "material_id": "C01",
+        "material_version": "card-v1",
+        "gradient": 4,
+        "updated_w": 4,
+        "calculation": "梯度为2×(5−3)=4；更新为5−0.25×4=4。",
+        "batch": {
+          "status": "banana",
+          "value": 8,
+          "needed_record": null
+        }
+      },
+      "expected_schema_valid": false,
+      "expected_diagnostic": {
+        "keyword": "enum",
+        "instance_path": [
+          "batch",
+          "status"
+        ]
+      },
+      "observed_schema_valid": false,
+      "errors": [
+        {
+          "keyword": "enum",
+          "instance_path": [
+            "batch",
+            "status"
+          ],
+          "schema_path": [
+            "properties",
+            "batch",
+            "properties",
+            "status",
+            "enum"
+          ],
+          "message": "'banana' is not one of ['known', 'unknown']"
+        }
+      ],
+      "matched": true
+    }
+  ],
+  "misspelled_keyword_demonstration": {
+    "meta_schema_passed": true,
+    "missing_gradient_accepted": true,
+    "meaning": "Meta-schema acceptance does not prove editorial intent."
+  },
+  "all_passed": true
+}
