@@ -10,6 +10,7 @@ prerequisites:
     title: 把任务说明、例子和资料放对位置
     link: /zh-cn/course/15-applications/organizing-prompts
 related:
+  - course-limited-tools
   - course-application-client
   - course-checking-answer-evidence
   - course-designing-task-evaluation
