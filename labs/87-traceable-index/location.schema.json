@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "一段连续来源文字：source-span-v1",
+  "type": "object",
+  "required": [
+    "schema_version", "source", "raw_sha256", "normalized_sha256",
+    "normalization", "start_codepoint", "end_codepoint",
+    "start_byte", "end_byte", "text"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "source-span-v1"},
+    "source": {
+      "type": "object",
+      "required": ["collection_id", "doc_id", "source_revision"],
+      "additionalProperties": false,
+      "properties": {
+        "collection_id": {"type": "string", "minLength": 1, "maxLength": 64},
+        "doc_id": {"type": "string", "minLength": 1, "maxLength": 64},
+        "source_revision": {"type": "string", "minLength": 1, "maxLength": 64}
+      }
+    },
+    "raw_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "minLength": 64, "maxLength": 64},
+    "normalized_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "minLength": 64, "maxLength": 64},
+    "normalization": {"const": "utf8-lf-v1"},
+    "start_codepoint": {"type": "integer", "minimum": 0},
+    "end_codepoint": {"type": "integer", "minimum": 0},
+    "start_byte": {"type": "integer", "minimum": 0},
+    "end_byte": {"type": "integer", "minimum": 0},
+    "text": {"type": "string", "minLength": 1}
+  }
+}

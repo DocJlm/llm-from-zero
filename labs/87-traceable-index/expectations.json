@@ -1,0 +1,265 @@
+{
+  "schema_version": "authored-expectations-v1",
+  "status": "predictions_frozen_before_index_implementation_not_observations",
+  "counts_reason": "C01-v1 and MIRROR share bytes; all other current contents are distinct. P2 changes only chunking.",
+  "stage_counts": {
+    "S0": {
+      "source_count": 7,
+      "parse_calls": 6,
+      "parse_hits": 1,
+      "chunk_calls": 6,
+      "chunk_hits": 1
+    },
+    "S1": {
+      "source_count": 7,
+      "parse_calls": 2,
+      "parse_hits": 5,
+      "chunk_calls": 2,
+      "chunk_hits": 5
+    },
+    "S2": {
+      "source_count": 8,
+      "parse_calls": 0,
+      "parse_hits": 8,
+      "chunk_calls": 0,
+      "chunk_hits": 8
+    },
+    "S3": {
+      "source_count": 8,
+      "parse_calls": 0,
+      "parse_hits": 8,
+      "chunk_calls": 7,
+      "chunk_hits": 1
+    }
+  },
+  "update_events": {
+    "S0": {
+      "added": [
+        "C01",
+        "CODE",
+        "EMPTY",
+        "MIRROR-C01",
+        "NOTES",
+        "REMOVED",
+        "TABLE"
+      ],
+      "removed": [],
+      "revision_changed": [],
+      "access_changed": [],
+      "reintroduced": [],
+      "pipeline_changed": false
+    },
+    "S1": {
+      "added": [
+        "ADDED"
+      ],
+      "removed": [
+        "REMOVED"
+      ],
+      "revision_changed": [
+        "C01"
+      ],
+      "access_changed": [
+        "MIRROR-C01"
+      ],
+      "reintroduced": [],
+      "pipeline_changed": false
+    },
+    "S2": {
+      "added": [],
+      "removed": [],
+      "revision_changed": [],
+      "access_changed": [],
+      "reintroduced": [
+        "REMOVED"
+      ],
+      "pipeline_changed": false
+    },
+    "S3": {
+      "added": [],
+      "removed": [],
+      "revision_changed": [],
+      "access_changed": [],
+      "reintroduced": [],
+      "pipeline_changed": true
+    }
+  },
+  "access": {
+    "S0": {
+      "learner_docs": [
+        "C01",
+        "CODE",
+        "NOTES",
+        "REMOVED",
+        "TABLE"
+      ],
+      "teacher_docs": [
+        "C01",
+        "CODE",
+        "MIRROR-C01",
+        "NOTES",
+        "REMOVED",
+        "TABLE"
+      ],
+      "visitor_docs": []
+    },
+    "S1": {
+      "learner_docs": [
+        "ADDED",
+        "C01",
+        "CODE",
+        "NOTES",
+        "TABLE"
+      ],
+      "teacher_docs": [
+        "ADDED",
+        "C01",
+        "CODE",
+        "NOTES",
+        "TABLE"
+      ],
+      "visitor_docs": []
+    },
+    "S2": {
+      "learner_docs": [
+        "ADDED",
+        "C01",
+        "CODE",
+        "NOTES",
+        "REMOVED",
+        "TABLE"
+      ],
+      "teacher_docs": [
+        "ADDED",
+        "C01",
+        "CODE",
+        "NOTES",
+        "REMOVED",
+        "TABLE"
+      ],
+      "visitor_docs": []
+    },
+    "S3": {
+      "learner_docs": [
+        "ADDED",
+        "C01",
+        "CODE",
+        "NOTES",
+        "REMOVED",
+        "TABLE"
+      ],
+      "teacher_docs": [
+        "ADDED",
+        "C01",
+        "CODE",
+        "NOTES",
+        "REMOVED",
+        "TABLE"
+      ],
+      "visitor_docs": []
+    }
+  },
+  "coordinates": {
+    "C01-card-v1-learning-rate": {
+      "schema_version": "source-span-v1",
+      "source": {
+        "collection_id": "course-index-demo",
+        "doc_id": "C01",
+        "source_revision": "card-v1"
+      },
+      "raw_sha256": "0f0c93e70bb0990f12c02d93c5f4d56e3eef8e29e6acc6f2831900099b80efbf",
+      "normalized_sha256": "9dc60b953144ca3dc0b7a58e0c45593744b17d993c86e936c7854a7d9ae87f5e",
+      "normalization": "utf8-lf-v1",
+      "start_codepoint": 36,
+      "end_codepoint": 46,
+      "start_byte": 71,
+      "end_byte": 92,
+      "text": "学习率：0.25。\n"
+    },
+    "B03_normalized": "# 标题\n\n中A🙂é\n尾",
+    "B06_source_line_count": 1,
+    "B02_first_body": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaae",
+    "B02_second_body": "aaaaaaaaaaaaaaaé尾\n",
+    "B04_only_body": "## 独立节\n",
+    "B04_context": "# 外层\n"
+  },
+  "invariants": [
+    "Every body/context round-trips to raw bytes, with CRLF mapped rather than guessed.",
+    "Same text under two source identities yields equal payload hashes but distinct chunk identities.",
+    "Two NOTES headings named 记录 have different source positions; an empty leaf heading is retained.",
+    "CODE fence retains the inner hash and whole original code; oversized body is flagged.",
+    "TABLE escaped pipe is one cell, long row is atomic; no partial table line.",
+    "B01 has header-only body, not an invented empty data row.",
+    "B02 demonstrates that codepoint windowing may split a grapheme cluster.",
+    "Changing only chunker reuses parsed blocks but changes all pipeline-bound chunk IDs.",
+    "Every incremental stage equals a separate cache-cold full rebuild on current records.",
+    "REMOVED has no S1 current chunks, retains its S0 audit history, and reappears with the same chunk IDs in S2.",
+    "MIRROR access revocation applies even though neither raw bytes nor chunk boundaries changed.",
+    "All failed stage attempts leave active index, history, and caches unchanged.",
+    "Existing output directory, duplicate --out and abbreviated --o are refused without overwriting."
+  ],
+  "invalid_ids": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "I10",
+    "I11",
+    "I12",
+    "I13",
+    "I14",
+    "I15",
+    "I16",
+    "I17",
+    "I18",
+    "I19",
+    "I20",
+    "I21",
+    "I22",
+    "I23",
+    "I24",
+    "I25",
+    "I26",
+    "I27",
+    "I28",
+    "I29",
+    "I30"
+  ],
+  "expected_invalid_errors": {
+    "I01": "invalid_utf8",
+    "I02": "bom_not_in_contract",
+    "I03": "nul_not_in_contract",
+    "I04": "unclosed_fence",
+    "I05": "table_shape_mismatch",
+    "I06": "table_shape_mismatch",
+    "I07": "unsupported_structure",
+    "I08": "uncovered_source",
+    "I09": "source_too_large",
+    "I10": "unsupported_structure",
+    "I11": "source_hash_mismatch",
+    "I12": "source_path_outside",
+    "I13": "source_path_outside",
+    "I14": "source_missing",
+    "I15": "revision_conflict",
+    "I16": "invalid_pipeline",
+    "I17": "invalid_pipeline",
+    "I18": "codepoint_range_rejected",
+    "I19": "codepoint_range_rejected",
+    "I20": "byte_mapping_mismatch",
+    "I21": "text_slice_mismatch",
+    "I22": "span_schema_rejected",
+    "I23": "cache_identity_mismatch",
+    "I24": "cache_identity_mismatch",
+    "I25": "unknown_actor",
+    "I26": "stale_index",
+    "I27": "invalid_query",
+    "I28": "duplicate_document",
+    "I29": "unknown_source",
+    "I30": "too_many_blocks"
+  }
+}
