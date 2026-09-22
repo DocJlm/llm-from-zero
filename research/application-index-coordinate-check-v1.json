@@ -1,0 +1,148 @@
+{
+  "all_passed": true,
+  "scope": "Source-span schema and original coordinate examples only; no chunking/index lifecycle or model execution.",
+  "python": "3.13.7",
+  "checks": [
+    {
+      "label": "complete correct span",
+      "expected": "matched",
+      "actual": "matched",
+      "passed": true
+    },
+    {
+      "label": "heading span",
+      "expected": "matched",
+      "actual": "matched",
+      "passed": true
+    },
+    {
+      "label": "end before start",
+      "expected": "codepoint_range_rejected",
+      "actual": "codepoint_range_rejected",
+      "passed": true
+    },
+    {
+      "label": "empty codepoint range",
+      "expected": "codepoint_range_rejected",
+      "actual": "codepoint_range_rejected",
+      "passed": true
+    },
+    {
+      "label": "out of range",
+      "expected": "codepoint_range_rejected",
+      "actual": "codepoint_range_rejected",
+      "passed": true
+    },
+    {
+      "label": "byte start inside prior codepoint",
+      "expected": "byte_mapping_mismatch",
+      "actual": "byte_mapping_mismatch",
+      "passed": true
+    },
+    {
+      "label": "forgot CR in CRLF",
+      "expected": "byte_mapping_mismatch",
+      "actual": "byte_mapping_mismatch",
+      "passed": true
+    },
+    {
+      "label": "invented text",
+      "expected": "text_slice_mismatch",
+      "actual": "text_slice_mismatch",
+      "passed": true
+    },
+    {
+      "label": "wrong revision",
+      "expected": "source_identity_mismatch",
+      "actual": "source_identity_mismatch",
+      "passed": true
+    },
+    {
+      "label": "wrong raw hash",
+      "expected": "snapshot_hash_mismatch",
+      "actual": "snapshot_hash_mismatch",
+      "passed": true
+    },
+    {
+      "label": "wrong normalized hash",
+      "expected": "snapshot_hash_mismatch",
+      "actual": "snapshot_hash_mismatch",
+      "passed": true
+    },
+    {
+      "label": "old span against v2",
+      "expected": "source_identity_mismatch",
+      "actual": "source_identity_mismatch",
+      "passed": true
+    },
+    {
+      "label": "float-encoded integer values",
+      "expected": "matched",
+      "actual": "matched",
+      "passed": true
+    },
+    {
+      "label": "bool coordinate",
+      "expected": "schema_rejected",
+      "actual": "schema_rejected",
+      "passed": true
+    },
+    {
+      "label": "negative coordinate",
+      "expected": "schema_rejected",
+      "actual": "schema_rejected",
+      "passed": true
+    },
+    {
+      "label": "extra field",
+      "expected": "schema_rejected",
+      "actual": "schema_rejected",
+      "passed": true
+    },
+    {
+      "label": "hash trailing newline",
+      "expected": "schema_rejected",
+      "actual": "schema_rejected",
+      "passed": true
+    }
+  ],
+  "invalid_normalization_inputs": [
+    {
+      "label": "BOM",
+      "rejected": true,
+      "error": "bom_not_in_v1_contract"
+    },
+    {
+      "label": "NUL",
+      "rejected": true,
+      "error": "nul_not_in_v1_contract"
+    },
+    {
+      "label": "bad UTF8",
+      "rejected": true,
+      "error": "'utf-8' codec can't decode byte 0xed in position 0: invalid continuation byte"
+    }
+  ],
+  "files": [
+    {
+      "path": "research/reading/application-index-location-v1.schema.json",
+      "bytes": 1357,
+      "sha256": "0d26107f8a5ee66c19e70c5c22f8d34d48f70a39a8d843f567d15194b2296465"
+    },
+    {
+      "path": "research/reading/application-index-examples/C01-card-v1.md",
+      "bytes": 118,
+      "sha256": "0f0c93e70bb0990f12c02d93c5f4d56e3eef8e29e6acc6f2831900099b80efbf"
+    },
+    {
+      "path": "research/reading/application-index-examples/C01-card-v2.md",
+      "bytes": 117,
+      "sha256": "bce71110ad0b26032f67a789957772faa27dde52bb35850c76013116954c7984"
+    },
+    {
+      "path": "research/reading/application-index-examples/coordinates.json",
+      "bytes": 5390,
+      "sha256": "5633d6c14fb3405dd70da2113597402208325e15b6e26f6c5e0c027aae5d0a00"
+    }
+  ]
+}
