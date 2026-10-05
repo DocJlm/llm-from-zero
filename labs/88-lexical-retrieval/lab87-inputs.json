@@ -1,0 +1,550 @@
+{
+  "bindings": [
+    {
+      "path": "labs/87-traceable-index/index.py",
+      "bytes": 36778,
+      "sha256": "4ea2067f7799497cdd88ead8e3a7ef8b1937c09a0f5e6047437a79abe267cff1"
+    },
+    {
+      "path": "labs/87-traceable-index/location.schema.json",
+      "bytes": 1357,
+      "sha256": "0d26107f8a5ee66c19e70c5c22f8d34d48f70a39a8d843f567d15194b2296465"
+    },
+    {
+      "path": "labs/87-traceable-index/source-manifest.json",
+      "bytes": 3246,
+      "sha256": "8fec83d168f69cf59f3e995429b1062155082b1c2825c52f6a18d40faf5aad4a"
+    },
+    {
+      "path": "labs/87-traceable-index/profiles.json",
+      "bytes": 241,
+      "sha256": "82aefbed225e415125f928a9b21264bb5d8ba0c8ac78765957b96a91d4e10762"
+    },
+    {
+      "path": "labs/87-traceable-index/requirements.txt",
+      "bytes": 54,
+      "sha256": "5f96f87c841b33aa879f4d0cd15d2a611ea77186ccc636c4bc04d7f94e1b8cfa"
+    },
+    {
+      "path": "labs/87-traceable-index/results/reference-v1/report.json",
+      "bytes": 10428,
+      "sha256": "9648c96342b1a7d188e4fbd8f39ab92f5a1644e90ae8e595920af3256f97ba10"
+    },
+    {
+      "path": "labs/87-traceable-index/results/reference-v1/active.json",
+      "bytes": 185,
+      "sha256": "54c1df223f7ae7a8fb93286391b14b29c30f6f703ddf4bde9bcf43fbd2c1252c"
+    },
+    {
+      "path": "labs/87-traceable-index/results/reference-v1/stages/S0/index.json",
+      "bytes": 52673,
+      "sha256": "ee7d2ee3a3a8252a1ec0b1bc45ca14241e27d63be451bd961d7b3521357c36be"
+    },
+    {
+      "path": "labs/87-traceable-index/results/reference-v1/stages/S0/candidate-pools.json",
+      "bytes": 3184,
+      "sha256": "6d292bebbe8d50fa6c4f1ca2d2b1dfe5ee1c76cb1719e10809dcda32571f13e2"
+    },
+    {
+      "path": "labs/87-traceable-index/results/reference-v1/stages/S1/index.json",
+      "bytes": 52591,
+      "sha256": "7f1ee215f91477adf14c00001a0d00ad949faede480945a58c02bbe25fab6ae2"
+    },
+    {
+      "path": "labs/87-traceable-index/results/reference-v1/stages/S1/candidate-pools.json",
+      "bytes": 3086,
+      "sha256": "139c7525097c39e6d0a481d1c17e4f39088cbbea7e8cc9da78a4b8482a0cd080"
+    },
+    {
+      "path": "labs/87-traceable-index/results/reference-v1/stages/S2/index.json",
+      "bytes": 55986,
+      "sha256": "294bf3d050acd71a9a7aeba632502d88e18938b2f7e1de1419dfb60229699beb"
+    },
+    {
+      "path": "labs/87-traceable-index/results/reference-v1/stages/S2/candidate-pools.json",
+      "bytes": 3268,
+      "sha256": "ab6dbe78117c25e30c8c9c16b2dd5ef846b45870c33b2b091658b3af48e9e465"
+    },
+    {
+      "path": "labs/87-traceable-index/results/reference-v1/stages/S3/index.json",
+      "bytes": 66659,
+      "sha256": "d7ca57da117dfa4d0486a7a520c09294fdb26b3913152a9d5117aa38e51115bc"
+    },
+    {
+      "path": "labs/87-traceable-index/results/reference-v1/stages/S3/candidate-pools.json",
+      "bytes": 3712,
+      "sha256": "7bbf19ebf5f3414f8a800ff43dd8ce69de9b71785caa6e8225f68db2d32383a6"
+    }
+  ],
+  "default_stage": "S3",
+  "cases": [
+    {
+      "case_id": "S0-learner",
+      "stage": "S0",
+      "analyzer": {
+        "name": "course-lex-v1",
+        "lexicon": [
+          "学习率",
+          "参数",
+          "更新",
+          "次数",
+          "初值",
+          "说明"
+        ],
+        "han_range": [
+          19968,
+          40959
+        ],
+        "ascii_word": "[A-Za-z][A-Za-z0-9_]*",
+        "ascii_number": "[0-9]+(?:\\.[0-9]+)?",
+        "normalization": "ascii-lower-only",
+        "others": "separator"
+      },
+      "scoring": {
+        "name": "positive-idf-bm25-v1",
+        "k1": 1.2,
+        "b": 0.75,
+        "query_terms": "sorted-unique",
+        "log": "natural",
+        "tf_scale": "k1+1"
+      },
+      "request": {
+        "actor_id": "learner",
+        "query": "学习率",
+        "top_k": 50,
+        "index_id": "8d2028edc4f9d3980cf3796d62d91b4647ce7af24f99c1e2cbc14b74b5078854",
+        "policy_id": "e35d6814364591b0960e77f0df7516862bc3c667f42ef7a39d00575cf1155f9b",
+        "retrieval_id": "92292f701c25a6ed441e9a3f6a4234005b613177bdd94520d5f59a25adea33f7"
+      }
+    },
+    {
+      "case_id": "S0-teacher",
+      "stage": "S0",
+      "analyzer": {
+        "name": "course-lex-v1",
+        "lexicon": [
+          "学习率",
+          "参数",
+          "更新",
+          "次数",
+          "初值",
+          "说明"
+        ],
+        "han_range": [
+          19968,
+          40959
+        ],
+        "ascii_word": "[A-Za-z][A-Za-z0-9_]*",
+        "ascii_number": "[0-9]+(?:\\.[0-9]+)?",
+        "normalization": "ascii-lower-only",
+        "others": "separator"
+      },
+      "scoring": {
+        "name": "positive-idf-bm25-v1",
+        "k1": 1.2,
+        "b": 0.75,
+        "query_terms": "sorted-unique",
+        "log": "natural",
+        "tf_scale": "k1+1"
+      },
+      "request": {
+        "actor_id": "teacher",
+        "query": "学习率",
+        "top_k": 50,
+        "index_id": "8d2028edc4f9d3980cf3796d62d91b4647ce7af24f99c1e2cbc14b74b5078854",
+        "policy_id": "e35d6814364591b0960e77f0df7516862bc3c667f42ef7a39d00575cf1155f9b",
+        "retrieval_id": "369060becfcb02f497d7480eb0c84ad829e20cacd35aed7f5e16a1a9ffe1f06f"
+      }
+    },
+    {
+      "case_id": "S0-visitor",
+      "stage": "S0",
+      "analyzer": {
+        "name": "course-lex-v1",
+        "lexicon": [
+          "学习率",
+          "参数",
+          "更新",
+          "次数",
+          "初值",
+          "说明"
+        ],
+        "han_range": [
+          19968,
+          40959
+        ],
+        "ascii_word": "[A-Za-z][A-Za-z0-9_]*",
+        "ascii_number": "[0-9]+(?:\\.[0-9]+)?",
+        "normalization": "ascii-lower-only",
+        "others": "separator"
+      },
+      "scoring": {
+        "name": "positive-idf-bm25-v1",
+        "k1": 1.2,
+        "b": 0.75,
+        "query_terms": "sorted-unique",
+        "log": "natural",
+        "tf_scale": "k1+1"
+      },
+      "request": {
+        "actor_id": "visitor",
+        "query": "学习率",
+        "top_k": 50,
+        "index_id": "8d2028edc4f9d3980cf3796d62d91b4647ce7af24f99c1e2cbc14b74b5078854",
+        "policy_id": "e35d6814364591b0960e77f0df7516862bc3c667f42ef7a39d00575cf1155f9b",
+        "retrieval_id": "220db83df89a852bc1304f44a3b11349593a84b1ff43f8c60e48c601f4d87635"
+      }
+    },
+    {
+      "case_id": "S1-learner",
+      "stage": "S1",
+      "analyzer": {
+        "name": "course-lex-v1",
+        "lexicon": [
+          "学习率",
+          "参数",
+          "更新",
+          "次数",
+          "初值",
+          "说明"
+        ],
+        "han_range": [
+          19968,
+          40959
+        ],
+        "ascii_word": "[A-Za-z][A-Za-z0-9_]*",
+        "ascii_number": "[0-9]+(?:\\.[0-9]+)?",
+        "normalization": "ascii-lower-only",
+        "others": "separator"
+      },
+      "scoring": {
+        "name": "positive-idf-bm25-v1",
+        "k1": 1.2,
+        "b": 0.75,
+        "query_terms": "sorted-unique",
+        "log": "natural",
+        "tf_scale": "k1+1"
+      },
+      "request": {
+        "actor_id": "learner",
+        "query": "学习率",
+        "top_k": 50,
+        "index_id": "b894a794db7b67f423d883f3e02ec52c01708cdf3d8b19b5673c3a2f34a2a29b",
+        "policy_id": "df83707ad3b6df4b09868bd0ee2f1a8342ff06d5c654b3a516a4d458e2831d74",
+        "retrieval_id": "bec10ae3919d0e56c14400fbad34771ce9035253531a603ffcc8c40a2909a4bc"
+      }
+    },
+    {
+      "case_id": "S1-teacher",
+      "stage": "S1",
+      "analyzer": {
+        "name": "course-lex-v1",
+        "lexicon": [
+          "学习率",
+          "参数",
+          "更新",
+          "次数",
+          "初值",
+          "说明"
+        ],
+        "han_range": [
+          19968,
+          40959
+        ],
+        "ascii_word": "[A-Za-z][A-Za-z0-9_]*",
+        "ascii_number": "[0-9]+(?:\\.[0-9]+)?",
+        "normalization": "ascii-lower-only",
+        "others": "separator"
+      },
+      "scoring": {
+        "name": "positive-idf-bm25-v1",
+        "k1": 1.2,
+        "b": 0.75,
+        "query_terms": "sorted-unique",
+        "log": "natural",
+        "tf_scale": "k1+1"
+      },
+      "request": {
+        "actor_id": "teacher",
+        "query": "学习率",
+        "top_k": 50,
+        "index_id": "b894a794db7b67f423d883f3e02ec52c01708cdf3d8b19b5673c3a2f34a2a29b",
+        "policy_id": "df83707ad3b6df4b09868bd0ee2f1a8342ff06d5c654b3a516a4d458e2831d74",
+        "retrieval_id": "540501b462de585337c7463432b86917d49d97e631ee707688c562e65352e833"
+      }
+    },
+    {
+      "case_id": "S1-visitor",
+      "stage": "S1",
+      "analyzer": {
+        "name": "course-lex-v1",
+        "lexicon": [
+          "学习率",
+          "参数",
+          "更新",
+          "次数",
+          "初值",
+          "说明"
+        ],
+        "han_range": [
+          19968,
+          40959
+        ],
+        "ascii_word": "[A-Za-z][A-Za-z0-9_]*",
+        "ascii_number": "[0-9]+(?:\\.[0-9]+)?",
+        "normalization": "ascii-lower-only",
+        "others": "separator"
+      },
+      "scoring": {
+        "name": "positive-idf-bm25-v1",
+        "k1": 1.2,
+        "b": 0.75,
+        "query_terms": "sorted-unique",
+        "log": "natural",
+        "tf_scale": "k1+1"
+      },
+      "request": {
+        "actor_id": "visitor",
+        "query": "学习率",
+        "top_k": 50,
+        "index_id": "b894a794db7b67f423d883f3e02ec52c01708cdf3d8b19b5673c3a2f34a2a29b",
+        "policy_id": "df83707ad3b6df4b09868bd0ee2f1a8342ff06d5c654b3a516a4d458e2831d74",
+        "retrieval_id": "7d7a609c26b514994e0b605cd64e6822cf9bd7399b700aa308e9006e1ed7d19b"
+      }
+    },
+    {
+      "case_id": "S2-learner",
+      "stage": "S2",
+      "analyzer": {
+        "name": "course-lex-v1",
+        "lexicon": [
+          "学习率",
+          "参数",
+          "更新",
+          "次数",
+          "初值",
+          "说明"
+        ],
+        "han_range": [
+          19968,
+          40959
+        ],
+        "ascii_word": "[A-Za-z][A-Za-z0-9_]*",
+        "ascii_number": "[0-9]+(?:\\.[0-9]+)?",
+        "normalization": "ascii-lower-only",
+        "others": "separator"
+      },
+      "scoring": {
+        "name": "positive-idf-bm25-v1",
+        "k1": 1.2,
+        "b": 0.75,
+        "query_terms": "sorted-unique",
+        "log": "natural",
+        "tf_scale": "k1+1"
+      },
+      "request": {
+        "actor_id": "learner",
+        "query": "学习率",
+        "top_k": 50,
+        "index_id": "f6ebd6e4b2eb02cfc3884767e0ab34e29c0573a3b485cf20d9fb0718087c16fa",
+        "policy_id": "b66f17bafd815ee1bc9a0fd73c50171cd210c8989da312f5fcda4d87c6d85261",
+        "retrieval_id": "82bfe9927a61fa34ec1b44a402685643e548983546afe7433d7f41823930fa9b"
+      }
+    },
+    {
+      "case_id": "S2-teacher",
+      "stage": "S2",
+      "analyzer": {
+        "name": "course-lex-v1",
+        "lexicon": [
+          "学习率",
+          "参数",
+          "更新",
+          "次数",
+          "初值",
+          "说明"
+        ],
+        "han_range": [
+          19968,
+          40959
+        ],
+        "ascii_word": "[A-Za-z][A-Za-z0-9_]*",
+        "ascii_number": "[0-9]+(?:\\.[0-9]+)?",
+        "normalization": "ascii-lower-only",
+        "others": "separator"
+      },
+      "scoring": {
+        "name": "positive-idf-bm25-v1",
+        "k1": 1.2,
+        "b": 0.75,
+        "query_terms": "sorted-unique",
+        "log": "natural",
+        "tf_scale": "k1+1"
+      },
+      "request": {
+        "actor_id": "teacher",
+        "query": "学习率",
+        "top_k": 50,
+        "index_id": "f6ebd6e4b2eb02cfc3884767e0ab34e29c0573a3b485cf20d9fb0718087c16fa",
+        "policy_id": "b66f17bafd815ee1bc9a0fd73c50171cd210c8989da312f5fcda4d87c6d85261",
+        "retrieval_id": "11979b9f6b6f4073c0b1bae43d918f1b880fe9d95c0c617bfb134f62481344c8"
+      }
+    },
+    {
+      "case_id": "S2-visitor",
+      "stage": "S2",
+      "analyzer": {
+        "name": "course-lex-v1",
+        "lexicon": [
+          "学习率",
+          "参数",
+          "更新",
+          "次数",
+          "初值",
+          "说明"
+        ],
+        "han_range": [
+          19968,
+          40959
+        ],
+        "ascii_word": "[A-Za-z][A-Za-z0-9_]*",
+        "ascii_number": "[0-9]+(?:\\.[0-9]+)?",
+        "normalization": "ascii-lower-only",
+        "others": "separator"
+      },
+      "scoring": {
+        "name": "positive-idf-bm25-v1",
+        "k1": 1.2,
+        "b": 0.75,
+        "query_terms": "sorted-unique",
+        "log": "natural",
+        "tf_scale": "k1+1"
+      },
+      "request": {
+        "actor_id": "visitor",
+        "query": "学习率",
+        "top_k": 50,
+        "index_id": "f6ebd6e4b2eb02cfc3884767e0ab34e29c0573a3b485cf20d9fb0718087c16fa",
+        "policy_id": "b66f17bafd815ee1bc9a0fd73c50171cd210c8989da312f5fcda4d87c6d85261",
+        "retrieval_id": "f71e00f533a9aeef37312e8fd3dd3a909a60e2de3de250c799f2893986ec9c47"
+      }
+    },
+    {
+      "case_id": "S3-learner",
+      "stage": "S3",
+      "analyzer": {
+        "name": "course-lex-v1",
+        "lexicon": [
+          "学习率",
+          "参数",
+          "更新",
+          "次数",
+          "初值",
+          "说明"
+        ],
+        "han_range": [
+          19968,
+          40959
+        ],
+        "ascii_word": "[A-Za-z][A-Za-z0-9_]*",
+        "ascii_number": "[0-9]+(?:\\.[0-9]+)?",
+        "normalization": "ascii-lower-only",
+        "others": "separator"
+      },
+      "scoring": {
+        "name": "positive-idf-bm25-v1",
+        "k1": 1.2,
+        "b": 0.75,
+        "query_terms": "sorted-unique",
+        "log": "natural",
+        "tf_scale": "k1+1"
+      },
+      "request": {
+        "actor_id": "learner",
+        "query": "学习率",
+        "top_k": 50,
+        "index_id": "dce69fec217908051a8e6de6ab3916fb7f28e593af260af118bb471ee0284ac9",
+        "policy_id": "b66f17bafd815ee1bc9a0fd73c50171cd210c8989da312f5fcda4d87c6d85261",
+        "retrieval_id": "18a0e10e64b595c25c5eab13075394c51b65e7da296d338c95a8dd931e6a057a"
+      }
+    },
+    {
+      "case_id": "S3-teacher",
+      "stage": "S3",
+      "analyzer": {
+        "name": "course-lex-v1",
+        "lexicon": [
+          "学习率",
+          "参数",
+          "更新",
+          "次数",
+          "初值",
+          "说明"
+        ],
+        "han_range": [
+          19968,
+          40959
+        ],
+        "ascii_word": "[A-Za-z][A-Za-z0-9_]*",
+        "ascii_number": "[0-9]+(?:\\.[0-9]+)?",
+        "normalization": "ascii-lower-only",
+        "others": "separator"
+      },
+      "scoring": {
+        "name": "positive-idf-bm25-v1",
+        "k1": 1.2,
+        "b": 0.75,
+        "query_terms": "sorted-unique",
+        "log": "natural",
+        "tf_scale": "k1+1"
+      },
+      "request": {
+        "actor_id": "teacher",
+        "query": "学习率",
+        "top_k": 50,
+        "index_id": "dce69fec217908051a8e6de6ab3916fb7f28e593af260af118bb471ee0284ac9",
+        "policy_id": "b66f17bafd815ee1bc9a0fd73c50171cd210c8989da312f5fcda4d87c6d85261",
+        "retrieval_id": "2ff49c86c318dd93fccecd338dcbebe2e1016f83755c737af71aa9c7d8402daf"
+      }
+    },
+    {
+      "case_id": "S3-visitor",
+      "stage": "S3",
+      "analyzer": {
+        "name": "course-lex-v1",
+        "lexicon": [
+          "学习率",
+          "参数",
+          "更新",
+          "次数",
+          "初值",
+          "说明"
+        ],
+        "han_range": [
+          19968,
+          40959
+        ],
+        "ascii_word": "[A-Za-z][A-Za-z0-9_]*",
+        "ascii_number": "[0-9]+(?:\\.[0-9]+)?",
+        "normalization": "ascii-lower-only",
+        "others": "separator"
+      },
+      "scoring": {
+        "name": "positive-idf-bm25-v1",
+        "k1": 1.2,
+        "b": 0.75,
+        "query_terms": "sorted-unique",
+        "log": "natural",
+        "tf_scale": "k1+1"
+      },
+      "request": {
+        "actor_id": "visitor",
+        "query": "学习率",
+        "top_k": 50,
+        "index_id": "dce69fec217908051a8e6de6ab3916fb7f28e593af260af118bb471ee0284ac9",
+        "policy_id": "b66f17bafd815ee1bc9a0fd73c50171cd210c8989da312f5fcda4d87c6d85261",
+        "retrieval_id": "036c89cb888c6a1674bc12512f9c4c63ed05f9febafbdcfd4b3eea7af3edf07d"
+      }
+    }
+  ]
+}
