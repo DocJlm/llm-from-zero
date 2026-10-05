@@ -40,3 +40,11 @@
 3d0d1e0已push后才写计算脚本；17d8dd首次执行通过，ffe1cd完整回读结果。原始三种度量排序、归一等价、共同/单侧旋转、query缩放、mask均值、CLS、两温度toy softmax、triplet间隔与五类拒绝均按冻结输入检查。记录在geometry-notes/results/validation；手工向量不代表任何模型输出。源码与输入SHA绑定，结果不反写期待值。
 
 最新下一步：完成CPU真实编码器的词表/依赖和截断合同、原始文本fixtures与完整Lab89设计，写1507前三节。原来“DPR未读”“配置疑点未核”“几何尚未计算”均只是前述历史检查点，当前已完成；1507正文/Lab89实现、真实权重下载与模型运行仍未做。现有网站无需因本批纯研究与算术变更重复构建或验收。
+
+## 2026-10-06：前三节草稿与真实分词输入
+
+续作现查HEAD6902adb/工作树干净，上一回合判定progress。候选前三节已写 `research/reading/application-dense-course-candidate.md`，21358B；4–8节/六题仍未写，未接入网站。主体从词法漏匹配出发，区分三层表示、双编码器兼容、pooling/mask、完整输入、截断、归一、手算度量、同维错位与分数非概率。
+
+CPU环境采用独立忽略目录.venv-dense，32个依赖wheel/hash由官方源解析后固定；安装进程24109尚在执行时保存此检查点。未停止或重启它，也未把观察等待当失败。词表和tokenizer.json已固定blob/SHA，静态结构读取与21128映射核对完成；splitlines把两个U+2028误当边界的计数错误已解释，没有改源文件。
+
+14条逐字分词例子、3条明确生成规则、大小写与句对对照已保存 `research/inputs/application-dense-tokenizer-probe-v1.json`，先提交输入，再写计算脚本。没有下载权重或跑模型；详细出处、首个wheel主机断言失败及修复见 `application-dense-runtime-intake.md`。新依赖只为此实验使用，未替换旧Lab环境。
