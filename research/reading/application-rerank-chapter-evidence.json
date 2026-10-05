@@ -1,0 +1,582 @@
+{
+  "date": "2026-10-06",
+  "scope": "Saved actual CPU projections only; no new inference.",
+  "source_report": {
+    "path": "labs/90-fusion-reranking/results/reference-v1/report.json",
+    "sha256": "3061abe634a3f4bab5e9e96d1cd5a552902620c6be5db8d0019c9e64ba6fddff"
+  },
+  "main_request": {
+    "request_id": "toy-learner-Q01-main",
+    "source_key": "toy/learner-Q01",
+    "actor_id": "learner",
+    "query": "甲组的权重一共调了几轮？",
+    "index_id": "d83157839b855251d8ff544fbcec860897ada5289a85d471ba0dca277eaaf6c4",
+    "policy_id": "95e836d23af0e563276332c0034dde837caf1abdcc4f61803c366f0f3e12dcbb",
+    "dense_space_id": "f44a6ccca3e6e9e39712ac19ac166cea67d456edfecc1fb4cd9e73abefd08d10",
+    "dense_view_id": "3836e40d767caa87e00502fd8ee2cff98464189135b331560f0b905d177f174e",
+    "pipeline_id": "cd448f798e11f4bbc854c46327f3600c0241c39d1b0f4a357cb04988133ce1b2",
+    "lexical_k": 4,
+    "dense_k": 4,
+    "pool_k": 6,
+    "return_k": 3,
+    "rrf_c": 60
+  },
+  "main_routes": {
+    "query": "甲组的权重一共调了几轮？",
+    "routes": {
+      "lexical": [
+        "T05",
+        "T07",
+        "T03",
+        "T06"
+      ],
+      "dense": [
+        "T05",
+        "T03",
+        "T01",
+        "T02"
+      ]
+    },
+    "fusion": [
+      {
+        "doc_id": "T05",
+        "contributions": [
+          {
+            "route": "lexical",
+            "rank": 1,
+            "fraction": "1/61"
+          },
+          {
+            "route": "dense",
+            "rank": 1,
+            "fraction": "1/61"
+          }
+        ],
+        "fraction": "2/61",
+        "score": 0.03278688524590164
+      },
+      {
+        "doc_id": "T03",
+        "contributions": [
+          {
+            "route": "lexical",
+            "rank": 3,
+            "fraction": "1/63"
+          },
+          {
+            "route": "dense",
+            "rank": 2,
+            "fraction": "1/62"
+          }
+        ],
+        "fraction": "125/3906",
+        "score": 0.03200204813108039
+      },
+      {
+        "doc_id": "T07",
+        "contributions": [
+          {
+            "route": "lexical",
+            "rank": 2,
+            "fraction": "1/62"
+          }
+        ],
+        "fraction": "1/62",
+        "score": 0.016129032258064516
+      },
+      {
+        "doc_id": "T01",
+        "contributions": [
+          {
+            "route": "dense",
+            "rank": 3,
+            "fraction": "1/63"
+          }
+        ],
+        "fraction": "1/63",
+        "score": 0.015873015873015872
+      },
+      {
+        "doc_id": "T02",
+        "contributions": [
+          {
+            "route": "dense",
+            "rank": 4,
+            "fraction": "1/64"
+          }
+        ],
+        "fraction": "1/64",
+        "score": 0.015625
+      },
+      {
+        "doc_id": "T06",
+        "contributions": [
+          {
+            "route": "lexical",
+            "rank": 4,
+            "fraction": "1/64"
+          }
+        ],
+        "fraction": "1/64",
+        "score": 0.015625
+      }
+    ]
+  },
+  "main_projection": {
+    "query": "甲组的权重一共调了几轮？",
+    "status": "ok",
+    "rerank_pool": [
+      "T05",
+      "T03",
+      "T07",
+      "T01",
+      "T02",
+      "T06"
+    ],
+    "final": [
+      {
+        "doc_id": "T05",
+        "logit": 0.8417636156082153,
+        "text": "甲组训练记录补充：把权重调整八回后停止，本次没有继续训练。"
+      },
+      {
+        "doc_id": "T06",
+        "logit": -1.4296090602874756,
+        "text": "乙组排队记录：等待8分钟后取得设备使用权。"
+      },
+      {
+        "doc_id": "T03",
+        "logit": -2.3209168910980225,
+        "text": "甲组训练计划：建议下次执行80次参数更新；这不是已经完成的次数。"
+      }
+    ]
+  },
+  "q04_projection": {
+    "query": "甲组实际更新时，梯度前面乘的系数是多少？",
+    "status": "ok",
+    "rerank_pool": [
+      "T07",
+      "T03",
+      "T01",
+      "T08",
+      "T02",
+      "T04"
+    ],
+    "final": [
+      {
+        "doc_id": "T07",
+        "logit": 3.6416139602661133,
+        "text": "术语说明：学习率是这份梯度下降实验中乘在梯度前的系数。更新次数记录执行了多少轮参数更新。"
+      },
+      {
+        "doc_id": "T01",
+        "logit": -1.2196344137191772,
+        "text": "甲组训练记录：更新次数为8，学习率为0.1。"
+      },
+      {
+        "doc_id": "T02",
+        "logit": -1.9951609373092651,
+        "text": "乙组训练记录：更新次数为80，学习率为0.1。"
+      }
+    ]
+  },
+  "no_support_projection": {
+    "query": "怎样把番茄切成薄片？",
+    "status": "ok",
+    "rerank_pool": [
+      "T03",
+      "T08",
+      "T05",
+      "T09",
+      "T04",
+      "T06"
+    ],
+    "final": [
+      {
+        "doc_id": "T05",
+        "logit": -10.193025588989258,
+        "text": "甲组训练记录补充：把权重调整八回后停止，本次没有继续训练。"
+      },
+      {
+        "doc_id": "T09",
+        "logit": -10.193632125854492,
+        "text": "模型代码示例：原文字面包含[PAD]与[MASK]，这里不是在执行掩码预测。"
+      },
+      {
+        "doc_id": "T06",
+        "logit": -10.193862915039062,
+        "text": "乙组排队记录：等待8分钟后取得设备使用权。"
+      }
+    ]
+  },
+  "depth_comparison": [
+    {
+      "query_id": "Q01",
+      "variant": "shallow",
+      "pool": [
+        "T05"
+      ],
+      "final": [
+        "T05"
+      ],
+      "manually_labeled_support_in_allowed_set": [
+        "T01",
+        "T05"
+      ],
+      "support_in_pool": [
+        "T05"
+      ],
+      "support_in_final": [
+        "T05"
+      ],
+      "label_scope": "Post-hoc analysis of pre-frozen manual support labels, not ranker inputs."
+    },
+    {
+      "query_id": "Q01",
+      "variant": "main",
+      "pool": [
+        "T05",
+        "T03",
+        "T07",
+        "T01",
+        "T02",
+        "T06"
+      ],
+      "final": [
+        "T05",
+        "T06",
+        "T03"
+      ],
+      "manually_labeled_support_in_allowed_set": [
+        "T01",
+        "T05"
+      ],
+      "support_in_pool": [
+        "T01",
+        "T05"
+      ],
+      "support_in_final": [
+        "T05"
+      ],
+      "label_scope": "Post-hoc analysis of pre-frozen manual support labels, not ranker inputs."
+    },
+    {
+      "query_id": "Q01",
+      "variant": "deep",
+      "pool": [
+        "T05",
+        "T03",
+        "T01",
+        "T07",
+        "T06",
+        "T02",
+        "T14",
+        "T04",
+        "T08",
+        "T09"
+      ],
+      "final": [
+        "T05",
+        "T06",
+        "T03",
+        "T04"
+      ],
+      "manually_labeled_support_in_allowed_set": [
+        "T01",
+        "T05"
+      ],
+      "support_in_pool": [
+        "T01",
+        "T05"
+      ],
+      "support_in_final": [
+        "T05"
+      ],
+      "label_scope": "Post-hoc analysis of pre-frozen manual support labels, not ranker inputs."
+    },
+    {
+      "query_id": "Q04",
+      "variant": "shallow",
+      "pool": [
+        "T01",
+        "T07"
+      ],
+      "final": [
+        "T07",
+        "T01"
+      ],
+      "manually_labeled_support_in_allowed_set": [
+        "T01"
+      ],
+      "support_in_pool": [
+        "T01"
+      ],
+      "support_in_final": [
+        "T01"
+      ],
+      "label_scope": "Post-hoc analysis of pre-frozen manual support labels, not ranker inputs."
+    },
+    {
+      "query_id": "Q04",
+      "variant": "main",
+      "pool": [
+        "T07",
+        "T03",
+        "T01",
+        "T08",
+        "T02",
+        "T04"
+      ],
+      "final": [
+        "T07",
+        "T01",
+        "T02"
+      ],
+      "manually_labeled_support_in_allowed_set": [
+        "T01"
+      ],
+      "support_in_pool": [
+        "T01"
+      ],
+      "support_in_final": [
+        "T01"
+      ],
+      "label_scope": "Post-hoc analysis of pre-frozen manual support labels, not ranker inputs."
+    },
+    {
+      "query_id": "Q04",
+      "variant": "deep",
+      "pool": [
+        "T07",
+        "T03",
+        "T01",
+        "T04",
+        "T08",
+        "T02",
+        "T09",
+        "T05",
+        "T14",
+        "T06"
+      ],
+      "final": [
+        "T07",
+        "T01",
+        "T02",
+        "T03"
+      ],
+      "manually_labeled_support_in_allowed_set": [
+        "T01"
+      ],
+      "support_in_pool": [
+        "T01"
+      ],
+      "support_in_final": [
+        "T01"
+      ],
+      "label_scope": "Post-hoc analysis of pre-frozen manual support labels, not ranker inputs."
+    },
+    {
+      "query_id": "Q08",
+      "variant": "shallow",
+      "pool": [
+        "T03",
+        "T08"
+      ],
+      "final": [
+        "T08",
+        "T03"
+      ],
+      "manually_labeled_support_in_allowed_set": [],
+      "support_in_pool": [],
+      "support_in_final": [],
+      "label_scope": "Post-hoc analysis of pre-frozen manual support labels, not ranker inputs."
+    },
+    {
+      "query_id": "Q08",
+      "variant": "main",
+      "pool": [
+        "T03",
+        "T08",
+        "T05",
+        "T09",
+        "T04",
+        "T06"
+      ],
+      "final": [
+        "T05",
+        "T09",
+        "T06"
+      ],
+      "manually_labeled_support_in_allowed_set": [],
+      "support_in_pool": [],
+      "support_in_final": [],
+      "label_scope": "Post-hoc analysis of pre-frozen manual support labels, not ranker inputs."
+    },
+    {
+      "query_id": "Q08",
+      "variant": "deep",
+      "pool": [
+        "T05",
+        "T03",
+        "T08",
+        "T09",
+        "T04",
+        "T06",
+        "T07",
+        "T14",
+        "T02",
+        "T01"
+      ],
+      "final": [
+        "T14",
+        "T05",
+        "T09",
+        "T06"
+      ],
+      "manually_labeled_support_in_allowed_set": [],
+      "support_in_pool": [],
+      "support_in_final": [],
+      "label_scope": "Post-hoc analysis of pre-frozen manual support labels, not ranker inputs."
+    }
+  ],
+  "truncation_projection": {
+    "query": "这段记录的末尾写的是不是“否”？",
+    "document_codepoints": 521,
+    "document_utf8_sha256": "5836ec57061c7558197aa44daf7fc0786648aa324dc65cc3326b9f05f372e410",
+    "document_tail": "甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲否",
+    "full_length": 538,
+    "kept_length": 512,
+    "document_tokens_removed": 26,
+    "logit": -9.708252906799316
+  },
+  "literal_special_projection": {
+    "query": "这段文字原样写了什么符号？",
+    "document": "原文写着<pad>和<mask>，没有执行其他操作。",
+    "native_content_special_tokens": [
+      {
+        "position": 19,
+        "id": 1,
+        "token": "<pad>",
+        "sequence_id": 1,
+        "native_offset": [
+          4,
+          9
+        ],
+        "raw_slice_at_native_offset": "<pad>",
+        "template_special": false,
+        "attention_mask": 1,
+        "token_type_id": 0,
+        "native_position_id": 1
+      },
+      {
+        "position": 22,
+        "id": 250001,
+        "token": "<mask>",
+        "sequence_id": 1,
+        "native_offset": [
+          10,
+          16
+        ],
+        "raw_slice_at_native_offset": "<mask>",
+        "template_special": false,
+        "attention_mask": 1,
+        "token_type_id": 0,
+        "native_position_id": 23
+      }
+    ],
+    "logit": -3.0184412002563477
+  },
+  "original_source_projection": {
+    "doc_id": "47bb823bd9ea89a6a8e7f074571fcaa7a7986ba62fa8fb3afae62fa0dba4c392",
+    "pair_id": "15ebf57014770b84e26977761e60157801206fa5f4c1f45a3b064df225bcd01f",
+    "logit": 4.4610490798950195,
+    "record_sha256": "e60d96e02751708ed7b0f18fda2ea64eaa5c5d8a5ad877ef32887f43fa361e1e",
+    "text_sha256": "88bd0f32659028d771a5216e766b61e1399e290a4a8084c9ebcff0a802b60308",
+    "source_parts": [
+      {
+        "kind": "context:heading",
+        "source": {
+          "collection_id": "course-index-demo",
+          "doc_id": "ADDED",
+          "source_revision": "added-v1"
+        },
+        "raw_sha256": "88bd0f32659028d771a5216e766b61e1399e290a4a8084c9ebcff0a802b60308",
+        "codepoints": [
+          0,
+          7
+        ],
+        "raw_bytes": [
+          0,
+          15
+        ],
+        "text": "# 新增说明\n"
+      },
+      {
+        "kind": "synthetic_separator",
+        "text": "\n"
+      },
+      {
+        "kind": "body",
+        "source": {
+          "collection_id": "course-index-demo",
+          "doc_id": "ADDED",
+          "source_revision": "added-v1"
+        },
+        "raw_sha256": "88bd0f32659028d771a5216e766b61e1399e290a4a8084c9ebcff0a802b60308",
+        "codepoints": [
+          8,
+          39
+        ],
+        "raw_bytes": [
+          16,
+          95
+        ],
+        "text": "C01的新修订把学习率记为0.1。先检查版本，再引用这个数。\n"
+      }
+    ]
+  },
+  "model_sanity_record": {
+    "path": "research/results/application-rerank-model-sanity-v1.json",
+    "sha256": "a0075d3b5de32dfc5f847c81942de0da31b51b83e03dabb12616fb020182b832"
+  },
+  "test_vs_formal_composition_comparison": [
+    {
+      "pair_id": "04862ed0dc39b94ef072407b4f8096151c8cbb976120424a3c74fd3978d2a771",
+      "test_single_logit": -3.8796420097351074,
+      "formal_logit": -3.8796420097351074,
+      "absolute_difference": 0.0
+    },
+    {
+      "pair_id": "c51e355a61c5df667eda5761b27b350c44c3d7275a0184cf92db5a2aeec28de8",
+      "test_single_logit": -2.3209171295166016,
+      "formal_logit": -2.3209168910980225,
+      "absolute_difference": 2.384185791015625e-07
+    },
+    {
+      "pair_id": "f34b8c8410d17883e610f658eedcc80ad9cf455288dc635b6f41a88478dfd68d",
+      "test_single_logit": 0.8417643308639526,
+      "formal_logit": 0.8417636156082153,
+      "absolute_difference": 7.152557373046875e-07
+    }
+  ],
+  "verified_artifacts": [
+    "inputs/lab90/queries.json",
+    "pair-diagnostics.json",
+    "pairs/04862ed0dc39b94ef072407b4f8096151c8cbb976120424a3c74fd3978d2a771.json",
+    "pairs/356c401cde6d36e5facdcbaa3dc957654975b3264203d9943a6c9035b7649aa3.json",
+    "pairs/a10b25194217be9512cb16bb9550aef75712da5c5e2a77e7108d6967050adc0c.json",
+    "pairs/ab06e2562c9cbbb17ea5e6a943c59e5d11746cd5a388a4985ab9dd0981f39890.json",
+    "pairs/c51e355a61c5df667eda5761b27b350c44c3d7275a0184cf92db5a2aeec28de8.json",
+    "pairs/f34b8c8410d17883e610f658eedcc80ad9cf455288dc635b6f41a88478dfd68d.json",
+    "requests/lab87-S3-learner-main.json",
+    "requests/toy-learner-Q01-deep.json",
+    "requests/toy-learner-Q01-main.json",
+    "requests/toy-learner-Q01-shallow.json",
+    "requests/toy-learner-Q04-deep.json",
+    "requests/toy-learner-Q04-main.json",
+    "requests/toy-learner-Q04-shallow.json",
+    "requests/toy-learner-Q08-deep.json",
+    "requests/toy-learner-Q08-main.json",
+    "requests/toy-learner-Q08-shallow.json"
+  ]
+}

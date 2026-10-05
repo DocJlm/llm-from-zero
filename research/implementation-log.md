@@ -1016,3 +1016,8 @@ Lab86两件本地工具、准入/ID复用/来源绑定/预算/未知停止/最�
 ## 2026-10-06：1508来源、前三节与真实分词边界
 
 77130b1先提交RRF/BERT原文接读、Datawhale具体记录和限定输入；本批写前三节17314B/12公式/8表静态通过。13tokenizer病例保留首次断言失败，实际发现空B单条9/批量11token；源码解释、3449注释回读及原始结果保存。BGE-reranker-base权重1,112,206,140B下载核SHA，只查头未前向。Lab90具体设计落盘、完整输入待冻结，后五节和六题待写。站点仍218+7，PRIVATE未发布；详见application-rerank-progress.md及runtime/source manifests。
+
+
+## 2026-10-06：Lab90完整CPU融合/重排结果
+
+cd1c656先冻结，之后实现并通过7组测试与唯一正式CLI。35请求、71评分pair、47异常，316产物/10448token注释/222来源片段回读通过。保存Q01错误组别靠前、Q04定义高于数值、Q08无答案仍排序；未调参或换模型掩盖失败。针对性修正report相对路径与可重复测试的可选证据保存，原代码/日志/SHA保留，没有重跑已通过模型。1508候选仍前三节，下一步写后五节六题；218+7站点不变，PRIVATE。证据在application-rerank-progress.md、lab-author-review.md和lab-validation-v2.json。

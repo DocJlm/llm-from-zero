@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：迁移正文保留旧断点。1503–1507已正式接入，218内容+7导航；独立复核和全书验收仍待。当前1508融合/重排候选完成前三节（12显示公式/8表静态通过），两篇原论文全文/页图、Datawhale相关接读和Lab90设计已落盘。13输入先在77130b1冻结；实际tokenizer探查保留空B单条/批量差异、2截断异常及v1失败，见research/application-rerank-progress.md末尾、tokenizer-notes与runtime manifest。BGE-reranker-base固定权重已下载核SHA，仅头部检查，未加载或模型前向。下一步冻结Lab90完整请求/异常/来源/容差，实现CPU重排并续写4–8节六题；不要重跑Lab89已存全分数。探查/下载会话均终止，旧本地preview续用前现查。仓库PRIVATE，Goal active，继续私有commit/push，完整首版验收后公开。
+> **2026-10-06续作定位**：迁移正文保留旧断点。1503–1507已接入，218内容+7导航，独立复核/全书验收仍待。1508仅完成前三节（12公式/8表，static-v3），Lab90完整输入先提交cd1c656后实现；七组测试和唯一正式CPU CLI均exit0，保存35请求/71pair/47异常，316产物回读通过。测试证据保存方式已修复为默认不写/显式新路径，原SHA和副本保留；模型失败排名不隐藏。见research/application-rerank-progress.md末尾、lab-author-review.md、lab-validation-v2.json、chapter-evidence.json。下一步用已存真实结果续写4–8节及六题，再审校接入；无需重跑旧模型。探查/测试/CLI均终止，旧preview续用前现查。仓库PRIVATE，Goal active，继续私有commit/push，完整首版验收后公开。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

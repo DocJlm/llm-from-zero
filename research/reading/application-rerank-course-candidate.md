@@ -5,6 +5,7 @@ description: 从计划与实际记录混排开始，逐项算候选并集、RRF�
 kind: course
 part: 第十五编 · 把模型接成能用的学习助手
 order: 1508
+code: labs/90-fusion-reranking/retrieval.py
 prerequisites:
   - id: course-retrieval-vectors
     title: 怎样把问题和段落变成可比较的向量
@@ -30,7 +31,7 @@ sources:
     version: 固定模型revision；采用模型卡重排部分、配置及明确的软件输入合同
 ---
 
-<!-- 维护状态：2026-10-06，候选仅完成第1–3节。第4–8节、六题完整解答、Lab90实现与真实重排结果尚未完成；已保存Lab89结果只作问题起点。原创手算输入先在77130b1冻结，cebc47完成算术探查；新的tokenizer探查不等于模型前向。尚未独立审校、正式接入或做本章网站验收。 -->
+<!-- 维护状态：2026-10-06，候选仅完成第1–3节，第4–8节和六题尚未写完。Lab90输入先提交cd1c656，七组测试和一次正式CPU重排已完成，保存35请求/71pair及失败例；来源与数值回读见application-rerank-lab-validation-v2.json。原手算输入在77130b1冻结；手算、分词探查、实际模型输出分开记录。尚未完成全章审校、独立复核、正式接入或本章网站验收。 -->
 
 # 找到候选以后，再检查谁真的相关
 
