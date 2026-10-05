@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：1510八节/六解答已完成作者审校并正式接入，221内容+7导航。正式68377B/SHAe258a133d54c2e7b47d8bd4213bad0c1317e09176215609db58a6cdf32550528，18显示公式/21表/3围栏/7内链。Lab92保存评分不变，补缺来源/空适用集合后8组测试通过；无新模型、tokenizer、judge/API或云费用。唯一生产构建exit0，Vite128.05秒；191次限定网页调用，两视口18公式/6解答、1/20宽容器真实键盘横移、472字符代码复制、收藏/1300px与4%进度/标题搜索/1509与首页往返均通过，五PNG亲看，会话已关。证据见application-rag-eval-{source-acceptance,integration,browser}.json、course-author-review、browser-review与progress末尾。下一步1511《多走几步以后，怎样让过程停得下来》，先读reading/application-agent-control-intake-design.md并调查一手/相关Datawhale原件；尚无1511正文/Lab93/新增通读，不跳1512。1503–1510独立复核及其余17方向/家族/阅读/全书最终公开验收仍待；Goal active，继续私有提交push，完整首版前不公开。迁移正文以下保留旧断点。
+> **2026-10-06续作定位**：1510已正式接入，站点221内容+7导航，c813b2a保存正式整章与限定网页验收。1511已完成ReAct v3全部33页、Reflexion NeurIPS2023全部19页、Anthropic Building effective agents当前正文/两附录/八机制图的实际阅读，12对象身份与逐项观察见research/reading/application-agent-control-primary-notes.md、source-ledger.json及manifests/application-agent-control-sources.json。特别保留Reflexion印刷OR停止条件与可错反思的边界，作者代码尚未核；不得将印刷问题归因为实现错误。相关Datawhale第四章/五脚本/四图共10项已核旧快照SHA，本轮复读待做，不增加通读计数。下一步固定作者代码版本并读相关循环、完成这10项复读，再闭合Lab93全部输入/预算/异常合同；尚无1511正文或Lab93实现。1503–1510独立复核、其余17方向/家族/阅读及全书公开验收仍待。Goal active，持续私有commit/push，完整首版前不公开。下方换机迁移正文保留历史断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
