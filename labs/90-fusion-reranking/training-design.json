@@ -1,0 +1,71 @@
+{
+  "status": "design_only_not_executed",
+  "purpose": "Tiny plumbing/debug exercise, not generalization claim",
+  "examples": [
+    {
+      "query_id": "Q01",
+      "positive": "T05",
+      "negative": [
+        "T03",
+        "T02"
+      ]
+    },
+    {
+      "query_id": "Q04",
+      "positive": "T01",
+      "negative": [
+        "T07",
+        "T02"
+      ]
+    },
+    {
+      "query_id": "Q05",
+      "positive": "T06",
+      "negative": [
+        "T02",
+        "T03"
+      ]
+    }
+  ],
+  "objective": "explicit group cross entropy over raw logits, positive at index0; never model(labels) default MSE",
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 1e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01
+  },
+  "groups_per_batch": 2,
+  "batches": [
+    [
+      "Q01",
+      "Q04"
+    ],
+    [
+      "Q05",
+      "Q01"
+    ],
+    [
+      "Q04",
+      "Q05"
+    ],
+    [
+      "Q01",
+      "Q04"
+    ],
+    [
+      "Q05",
+      "Q01"
+    ]
+  ],
+  "dtype": "float32",
+  "clip_global_grad_norm": 1.0,
+  "seed": 0,
+  "max_pair_length": 512,
+  "query_limit": 64,
+  "evaluation": "Current tiny cases are debug/development only. New held-out queries/documents must be labeled independently for quality evaluation.",
+  "resource_routes": "CPU debug, single GPU batched pairs, multiple GPUs shard by complete groups and preserve global loss normalization; no paid run authorized by this design."
+}
