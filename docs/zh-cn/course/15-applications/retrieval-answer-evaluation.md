@@ -10,6 +10,7 @@ prerequisites:
     title: 把检索和有依据的回答接起来
     link: /zh-cn/course/15-applications/retrieval-grounded-answers
 related:
+  - course-agent-control-loop
   - course-designing-task-evaluation
   - course-scoring-text-and-code
   - course-evaluation-contamination

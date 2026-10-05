@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：1510已正式接入221内容+7导航；1511来源研究与Lab93输入已分别私有同步7c96cd6/9bbec3a。Lab93现已实现并完成限定作者验证：67作者+3代码流程全部匹配冻结预期，20输入变更拒绝符合设计；七组行为检查74e215通过9.250秒。唯一正式CLI dc4bc7 exit0，report202308B/SHAe3989669239c5e2254931aa3eec8b2dd2d990471dd8e460a31917b69d1147012；5cc343核639非report产物SHA及70落盘结果。正式范围147决策/81attempt/75工具体调用返回/67接受观察/3retry/3replay，模型请求0；24作者判读19接受5不接受，46不适用，非模型准确率。179冻结输入不变；dfc339校核心程序与执行快照一致，只有README补计时/合计解释。维护证据research/application-agent-control-lab-validation.json及reading/application-agent-control-lab-author-review.md，产物labs/93-agent-control/results/reference-v1。下一步从reading/application-agent-control-intake-design.md开始写1511八节六解答，结合实际保存轨迹，不重跑旧Lab或模型；当前尚无1511正文、独立审阅、构建/网页检查。全书其余门槛及1503–1510独立复核仍待；Goal active，继续私有提交push，完整首版前不公开。下方迁移正文保留历史断点。
+> **2026-10-06续作定位**：1511《多走几步以后，怎样让过程停得下来》已正式接入，222内容+7导航。正式59292B/SHA3b59a8785fee6d840a7bd6b24e1b60df68760a459b6b0634d6454c9f72ddfc4d；八节六完整解答、58公式/13显示式、一Mermaid图。作者全文审校、静态、唯一生产构建21ba1c（142.02秒）及573707限定浏览器接收通过：桌面/手机全部解答/公式、5/14超宽容器横移、524字符复制、收藏/1300px及5%进度恢复、搜索/1510/首页导航；九图亲看，e4514f会话已关闭。Lab93此前be09256已私有同步，179冻结输入、70保存run/639非report产物不变；本批只读取原结果及新增两条小型内存预算变体，模型请求0。具体见research/application-agent-control-{progress.md,integration.json,source-acceptance.json,browser-review.md}。84ba88现查仓库PRIVATE；本批继续私有提交push，未公开。下一步按research/curriculum-applications.md研究1512“一个任务跨几轮，靠什么接着做”的上下文、状态、记忆与恢复，闭合Lab94后写作；尚无1512正文/实验。独立复核1503–1511及全书最终门槛仍待，Goal active。下方迁移正文保留历史断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
