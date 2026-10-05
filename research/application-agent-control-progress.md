@@ -11,3 +11,19 @@
 相关Datawhale固定b4aca1af44b7a492b4bfdec5aa100d556c65db54的第四章、五脚本和四图共10项身份已核；已有旧通读记录仍保留，本轮尚未复读。原作者项目页/仓库README定位不是源码通读。当前准备查ReAct master固定提交；Reflexion论文旧noahshinn024链接404，需验证更名后的官方仓库再采用。
 
 本批无独立审阅、构建或网页重测。先私有同步，再检查作者实现和相关Datawhale全文/代码/练习，随后闭合Lab93状态、动作、预算、所有异常与原始输入合同；不跳过1512–1514，也不把本批当整书完成。
+
+## 2026-10-06：作者代码、相关Datawhale复读与Lab93设计v1
+
+f873a1/19fbfb恢复当前交接与c813b2a、八项未提交研究文件；af3e0b核13笔记/来源绑定，8c1549实查仓库PRIVATE。954433提交d9b575f、fa547b成功push论文/文章阅读批。原source-ledger中“未复读”描述的是上一批当时状态；本节和新datawhale/code ledger记录之后实际完成的工作，不抹除旧准备阶段。
+
+论文旧Reflexion代码链接404；turn629view0/1核两个作者仓库页面，a24427取完整GitHub树/元数据并固定ReAct6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9、Reflexion218cf0ef1df84b05ce379dd4a8e47f17766733a0。第一次清单脚本f2a46a语法解析失败未写下载；修正后63610a完成20文件Git blob/SHA校验。没有安装依赖或导入原件。
+
+03f5a7/8579fd全文文字读ReAct README/LICENSE/六单元HotpotQA/WikiEnv/wrappers，另读实际采用webthink_simple6完整5893字符；其余七prompt值未读。ed2b86/e7cdb9/58934f/95cd95/4e5f39/2ad53b/4e9482/bd86a0读Reflexion选定README/LICENSE、15单元Notebook及问答/编程/ALFWorld模块，具体行数与外部未跟读范围见code-notes。39e9b1保存19全文文字+1部分JSON的ledger；README引用图片/依赖/日志未被自动算通读。
+
+已核实现采用有限counter/AND，不将论文OR印刷问题归到该代码。七ReAct步可有14次显式llm入口；Reflexion六步每步thought/action可有12次入口，另外还有跨trial反思。Lookup同参数会推进游标；ALFWorld该固定实现49步、相邻同action即exhausted且先执行后检查，与论文30步/同动作同反馈阈值不同。保留测试/反思可错、累计成功与单轮评价的区别，全部静态观察，未运行作者实验。
+
+777074/5b84e8/558c6d/2031c6/952827/ce049c逐段读Datawhale第四章1–1311全行，包含所有七题子问、示例代码/输出与参考文献。abcd80/7b07c2全文读五脚本；四图亲看，前三透明底黑色内容1b0640补仅供查看的白底并确认全部连线，原件SHA不变。8da2a5保存10复读对象、唯一新增计数0。正文片段与完整脚本差异、静态计划/图中Replan、反思1+2m调用与字符串误停、无实际代码执行等均逐项记录，不把旧手机/GPU示例当新产品事实。
+
+d44792/4b46a4/8e71e5/e7ba9b回读旧Lab接口/固定数据合同，未读全旧实现、未重新运行。两次猜路径/Windows路径分隔搜索未命中后用真实文件清单纠正；545df0宽泛旧请求输出截断仅定位，不计新通读。Lab93设计v1选择AC01/02/03沿Q01/Q03/Q08，拟find_next/read_record有限只读工具、每query游标、明确进展/ID/重试/未知、独立预算和final语义审核。区别Lab86 C01与Lab90 T01不同练习，不混学习率。完整Schema/raw事件/逐例expectations/固定流程及最终模型设计尚未闭合，尚无Lab93目录或1511候选。
+
+dd7d19核45来源/阅读笔记身份，另保存10本地接口阅读范围与设计身份，接收记录application-agent-control-research-acceptance.json如实标research批通过、实验合同未完成。没有独立复核、模型/tokenizer/API/云费用、旧Lab重跑、构建或网页检查；站点221+7未变。下一批先闭合并私有提交Lab93全部输入，再实现及写1511八节六解答。Goal保持active，全书及最终公开门槛未达。
