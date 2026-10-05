@@ -4,7 +4,7 @@ import itertools
 import unittest
 from pathlib import Path
 
-from evaluate import Evaluation, EvaluationError, ROOT, read, score_math_case, score_ranking, validate_math
+from evaluate import Evaluation, EvaluationError, ROOT, read, score_math_case, score_ranking, validate_math, verify_file
 
 
 class EvaluationTests(unittest.TestCase):
@@ -140,6 +140,25 @@ class EvaluationTests(unittest.TestCase):
                         self.assertGreaterEqual(better["gain_results"][mode]["dcg"], result["gain_results"][mode]["dcg"])
         ideal = score_ranking(grades, ["A", "B", "C", "D"], 4)
         self.assertEqual(ideal["gain_results"]["linear"]["ndcg"], 1)
+
+    def test_missing_dependency_and_no_eligible_queries(self):
+        missing = "labs/92-rag-evaluation/.nonexistent-source-for-test"
+        self.assertFalse((ROOT / missing).exists())
+        with self.assertRaises(EvaluationError) as caught:
+            verify_file({"path": missing, "bytes": 0, "sha256": "0" * 64})
+        self.assertEqual(caught.exception.code, "source_missing")
+        simulated = copy.deepcopy({c["case_id"]: c for c in self.report["case_results"]})
+        for case in simulated.values():
+            case["positive_reference_macro_eligible"] = False
+        result = self.evaluator.aggregate(simulated)
+        self.assertEqual(result["eligible"], [])
+        for rows in result["stages"].values():
+            for row in rows:
+                self.assertEqual(row["eligible_count"], 0)
+                for metric in ["macro_precision", "macro_recall", "macro_rr", "micro_recall"]:
+                    self.assertIsNone(row[metric]["fraction"])
+                    self.assertEqual(row[metric]["null_reason"], "no_eligible_queries")
+                self.assertTrue(all(value is None for value in row["macro_ndcg"].values()))
 
 
 if __name__ == "__main__":

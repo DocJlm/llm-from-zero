@@ -9,25 +9,29 @@ import {checkMathOutput} from '../docs/.vitepress/math-output.mjs';
 import {collectPages} from '../docs/.vitepress/content.mjs';
 
 const out=process.argv[2]; assert(out&&!fs.existsSync(out));
-const file='research/reading/application-rag-eval-course-candidate.md';
+const file=process.argv[3]??'research/reading/application-rag-eval-course-candidate.md';
+const formal=file.startsWith('docs/');
 const raw=fs.readFileSync(file),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const read=p=>JSON.parse(fs.readFileSync(p));
 const {data,content}=matter(raw.toString('utf8'));
 assert.equal(data.id,'course-retrieval-answer-evaluation'); assert.equal(data.order,1510);
 const catalog=collectPages(),byId=new Map(catalog.map(p=>[p.id,p]));
-assert(!byId.has(data.id)); assert.equal(catalog.length,227);
+assert.equal(byId.has(data.id),formal); assert.equal(catalog.length,formal?228:227);
 for(const p of data.prerequisites) assert.equal(byId.get(p.id)?.link,p.link);
 for(const id of data.related) assert(byId.has(id));
 const bodyLinks=[...content.matchAll(/\]\((\/zh-cn\/[^)#]+)(?:#[^)]*)?\)/g)].map(m=>m[1]);
 for(const link of bodyLinks) assert(catalog.some(p=>p.link===link),link);
 const sections=[...content.matchAll(/^## (\d+)．/gm)].map(m=>Number(m[1]));
-assert.deepEqual(sections,[1,2,3,4,5,6]);
+assert.deepEqual(sections,[1,2,3,4,5,6,7,8]);
 const formulas=[...content.matchAll(/\$\$([\s\S]*?)\$\$|(?<!\$)\$([^$\n]+)\$(?!\$)/g)];
 for(const m of formulas) katex.renderToString(m[1]??m[2],{throwOnError:true,strict:'error',displayMode:m[1]!==undefined});
 const md=new MarkdownIt({html:true}).use(plugin,{throwOnError:true,trust:false,transformer:checkMathOutput});
 const html=md.render(content),tokens=md.parse(content,{});
 assert.equal((html.match(/class="katex"/g)??[]).length,formulas.length);
-assert.equal((html.match(/<h1>/g)??[]).length,1); assert.equal((html.match(/<details>/g)??[]).length,0);
+assert.equal((html.match(/<h1>/g)??[]).length,1); assert.equal((html.match(/<details>/g)??[]).length,6);
+assert.equal((html.match(/<summary>/g)??[]).length,6);
+assert.equal((html.match(/<\/details>/g)??[]).length,6);
+assert.deepEqual([...content.matchAll(/^### 练习(\d+)：/gm)].map(m=>Number(m[1])),[1,2,3,4,5,6]);
 const handPath='research/results/application-rag-eval-hand-v1.json',hand=read(handPath);
 assert(hand.checks.all_passed&&!hand.model_execution&&!hand.tokenizer_execution&&!hand.judge_execution&&!hand.trec_eval_execution);
 for(const spec of [hand.input,hand.script]) {
@@ -80,13 +84,34 @@ for(const c of controls) {
   const records=c.evidence.map(r=>r.record_id).join('、')||'空';
   assert(content.includes('| '+c.arm+' | '+records+' | '+ids+' |'));
 }
-const result={allPassed:true,date:'2026-10-06',stage:'first_six_sections_only',file,
+for(const [stage,name] of [['lexical','词法榜'],['dense','稠密榜'],['fusion','融合榜'],['reranked','重排榜前三项'],['final','最终榜前三项']]) {
+  const row=lab.aggregation.stages[stage].find(r=>r.k===3);
+  const text='| '+name+' | '+['macro_precision','macro_recall','macro_rr','micro_recall'].map(k=>row[k].fraction).join(' | ')+' |';
+  assert(content.includes(text),text);
+}
+for(const r of h01.results) {
+  const text='| '+r.k+' | '+r.hits+' | '+r.precision.fraction+' | '+r.recall.fraction+' | '+r.rr.fraction+' |';
+  assert(content.includes(text),text);
+}
+const fences=tokens.filter(t=>t.type==='fence');
+assert.deepEqual(fences.map(t=>t.info),['powershell','python','text']);
+assert(fences[0].content.includes('labs/92-rag-evaluation/evaluate.py --output results/my-run'));
+assert(fences[1].content.includes('report["case_results"]'));
+assert.equal(fences[2].content,"['T05', 'T06', 'T03']\n1/3\n1/2\n1\n");
+for(const p of ['evaluate.py','test_evaluate.py','README.md','generation-design.json']) assert(fs.existsSync('labs/92-rag-evaluation/'+p));
+const design=read('labs/92-rag-evaluation/generation-design.json');
+assert.equal(design.base.input_token_limit,1536); assert.equal(design.base.max_new_tokens,512);
+assert.equal(design.base.model.revision,'c1899de289a04d12100db370d81485cdf75e47ca');
+for(const spec of lab.input_file_hashes.concat(lab.source_file_hashes,lab.artifacts,[lab.implementation])) {
+  const b=fs.readFileSync(spec.path); assert.equal(hash(b),spec.sha256); assert.equal(b.length,spec.bytes);
+}
+const result={allPassed:true,date:'2026-10-06',stage:formal?'full_formal':'full_candidate',file,
   bytes:raw.length,sha256:hash(raw),sections,formulas:formulas.length,
   displayFormulas:formulas.filter(m=>m[1]!==undefined).length,tables:(html.match(/<table>/g)??[]).length,
-  codeBlocks:tokens.filter(t=>t.type==='fence').length,solutions:0,bodyLinks,
+  codeBlocks:fences.length,solutions:6,bodyLinks,
   sourceIdentitiesChecked:manifest.records.length,
   handEvidence:{path:handPath,sha256:hash(fs.readFileSync(handPath))},
   labEvidence:{path:labPath,sha256:hash(fs.readFileSync(labPath))},
-  scope:'Partial chapter metadata/links/Markdown/KaTeX, saved actual packets/labels and Lab92 stage/control tables, executed authored arithmetic. Lab92 default offline evaluation verified separately. Not complete chapter, model quality, independent review, build/browser or publication.'};
+  scope:'Full chapter metadata/links/Markdown/KaTeX/six-solution structure, hand and actual stage/control tables, Lab92 source/artifact bindings and declared generation design. Python reader execution checked separately. Not independent review, browser behaviour, model quality or publication.'};
 fs.writeFileSync(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify(result,null,2));

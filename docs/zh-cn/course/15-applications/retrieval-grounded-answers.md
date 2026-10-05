@@ -11,6 +11,7 @@ prerequisites:
     title: 找到候选以后，再检查谁真的相关
     link: /zh-cn/course/15-applications/fusion-and-reranking
 related:
+  - course-retrieval-answer-evaluation
   - course-checking-answer-evidence
   - course-testing-robustness
   - course-organizing-prompts
