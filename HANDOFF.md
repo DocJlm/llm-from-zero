@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：1503–1509已接入，220内容+7导航。1509八节/六解答完成作者全文审校，正式71262B/SHA2e04cc8ffd045e58adb7ae0b789a7863b4486aef6ac3ab20f48e7f81285f1806，27公式静态/构建/两视口限定网页检查通过。207浏览器调用，六解答键盘展开、3/22超宽容器横移、244字符完整复制、收藏/进度/搜索/1508及首页往返均核；五图已看，rag1509已关。Lab91沿用七组检查、22请求/51人工响应/16异常及171产物回读；没有新增模型生成，F02/F03/F19仍机械通过但语义有问题。下一步按curriculum-applications.md推进1510“这次错误发生在检索，还是发生在回答”，先完整设计和一手指标/评测核查，再做oracle/去证据/无答案对照；不要跳到1511。见application-rag-progress.md末尾、course-author-review及browser-review/integration。无待等session；1503–1509独立复核、全书/公开验收仍待，Goal active，仓库PRIVATE，持续同步。迁移正文以下保留旧断点。
+> **2026-10-06续作定位**：1503–1509已接入，220内容+7导航；1509/Lab91及静态/构建/限定网页证据见application-rag-integration。1510已完成起步来源阅读和八节/六题设计：RAGAs正式九页全文/四表一图、Stanford四页及引用图、固定NIST六文件；Datawhale两文/一源码/15问答/两图复读去重，Phoenix图保持partial。17采用对象SHA已核。原创10组指标算术输入已冻结3955B/SHA6ebb5f965270741039b3fd3422e6ff16eebffa1fdccb65cff335bd0f2737047a，尚未计算。下一步先提交本批再执行算术，闭合Lab92全部输入/异常及对照设计，再实现/写1510；目前无1510正文或Lab92目录，不跳1511。见application-rag-eval-progress.md及reading/application-rag-eval-intake-design.md、source-ledger/primary-notes/teaching-notes。无待等session、新模型/API或云费用；1503–1509独立复核与全书/公开验收仍待，Goal active，仓库PRIVATE，持续同步。迁移正文以下保留旧断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

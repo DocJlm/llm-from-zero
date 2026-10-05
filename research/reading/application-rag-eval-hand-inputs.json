@@ -1,0 +1,105 @@
+{
+  "schema_version": "rag-eval-authored-arithmetic-v1",
+  "origin": "original_author_arithmetic_examples_not_retrieval_or_model_outputs",
+  "execution": "not_yet_run",
+  "default_recipe": {
+    "binary_relevance_threshold": 1,
+    "precision_denominator": "fixed k; missing tail positions have zero hits",
+    "recall_denominator": "all relevant labelled items in the stated universe",
+    "reciprocal_rank": "first relevant position within k, else zero",
+    "gain_modes": ["exp2_minus_one", "linear"],
+    "discount": "log2(rank+1), rank starts at1",
+    "ideal_universe": "whole labelled universe, not retrieved subset",
+    "zero_relevant": {"recall": null, "rr": 0, "exclude_from_answerable_retrieval_macro": true},
+    "zero_ideal_gain": {"ndcg": null, "reason": "IDCG is zero; separate from the binary relevance threshold"},
+    "unjudged": "reject main scalar computation; optional zero policy is separately named",
+    "duplicate_id": "reject",
+    "unknown_id": "reject",
+    "ranking_order": "use the supplied unique ordered IDs without re-sorting by relevance"
+  },
+  "cases": [
+    {
+      "case_id": "H01",
+      "purpose": "different first-relevant position and graded utility",
+      "grades": {"A": 3, "B": 2, "C": 1, "D": 0},
+      "ranking": ["D", "B", "A", "C"],
+      "cutoffs": [1, 2, 3, 4, 6]
+    },
+    {
+      "case_id": "H02",
+      "purpose": "one returned item and a fixed k denominator",
+      "grades": {"E": 1, "F": 0},
+      "ranking": ["E"],
+      "cutoffs": [3, 6]
+    },
+    {
+      "case_id": "H03",
+      "purpose": "judged universe with no relevant items",
+      "grades": {"N1": 0, "N2": 0},
+      "ranking": ["N1"],
+      "cutoffs": [3]
+    },
+    {
+      "case_id": "H04",
+      "purpose": "empty ranking with known relevant items",
+      "grades": {"A": 3, "B": 2, "C": 1, "D": 0},
+      "ranking": [],
+      "cutoffs": [3]
+    },
+    {
+      "case_id": "H05",
+      "purpose": "unjudged is distinct from judged nonrelevant",
+      "grades": {"A": 2, "B": null, "C": 0},
+      "ranking": ["B", "A"],
+      "cutoffs": [2],
+      "additional_policy_demonstration": "treat_unjudged_as_zero_without_claiming_true_irrelevance"
+    },
+    {
+      "case_id": "H06",
+      "purpose": "duplicate record ID must not count twice",
+      "grades": {"A": 1, "B": 0},
+      "ranking": ["A", "A"],
+      "cutoffs": [2],
+      "expected_status": "duplicate_id_rejected"
+    },
+    {
+      "case_id": "H07",
+      "purpose": "retrieved ID absent from the bound evaluation universe",
+      "grades": {"A": 1, "B": 0},
+      "ranking": ["Z"],
+      "cutoffs": [2],
+      "expected_status": "unknown_id_rejected"
+    },
+    {
+      "case_id": "H08",
+      "purpose": "record-level and original-group coverage are different units",
+      "grades": {"A": 3, "A_copy": 3, "B": 2, "D": 0},
+      "ranking": ["A", "A_copy", "D"],
+      "cutoffs": [2, 3],
+      "groups": {"A": "G1", "A_copy": "G1", "B": "G2", "D": "G3"},
+      "group_policy": "collapse the full ranking to first occurrence of each group before cutoff; require equal grades within each group"
+    },
+    {
+      "case_id": "H09",
+      "purpose": "same graded universe as H01 with changed order",
+      "grades": {"A": 3, "B": 2, "C": 1, "D": 0},
+      "ranking": ["A", "D", "B", "C"],
+      "cutoffs": [1, 2, 3, 4, 6]
+    },
+    {
+      "case_id": "H10",
+      "purpose": "binary threshold and graded gain answer different questions",
+      "grades": {"A": 3, "B": 2, "C": 1, "D": 0},
+      "ranking": ["C"],
+      "cutoffs": [1],
+      "binary_relevance_threshold": 2
+    }
+  ],
+  "aggregation_exercise": {
+    "members": ["H01", "H02"],
+    "k": 3,
+    "report": ["macro_precision", "macro_recall", "macro_rr", "micro_recall"],
+    "scope": "authored arithmetic only; not a model score or representative benchmark"
+  },
+  "not_in_scope": ["new model inference", "trec_eval execution", "automatic semantic judging", "statistical significance claims", "cloud costs"]
+}
