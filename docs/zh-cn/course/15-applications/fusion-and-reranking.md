@@ -11,6 +11,7 @@ prerequisites:
     title: 怎样把问题和段落变成可比较的向量
     link: /zh-cn/course/15-applications/retrieval-vectors
 related:
+  - course-retrieval-grounded-answers
   - course-lexical-retrieval
   - course-traceable-index
 goals:

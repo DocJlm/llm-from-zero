@@ -9,19 +9,26 @@ import {checkMathOutput} from '../docs/.vitepress/math-output.mjs';
 import {collectPages} from '../docs/.vitepress/content.mjs';
 
 const out=process.argv[2]; assert(out&&!fs.existsSync(out));
-const file='research/reading/application-rag-course-candidate.md';
+const file=process.argv[3]??'research/reading/application-rag-course-candidate.md';
+const isFormal=file.startsWith('docs/');
 const raw=fs.readFileSync(file), hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const read=p=>JSON.parse(fs.readFileSync(p));
 const {data,content}=matter(raw.toString('utf8'));
 assert.equal(data.id,'course-retrieval-grounded-answers'); assert.equal(data.order,1509);
 const catalog=collectPages(),byId=new Map(catalog.map(r=>[r.id,r]));
-assert(!byId.has(data.id));
+if(isFormal) {
+  assert(byId.has(data.id));
+  const candidate=fs.readFileSync('research/reading/application-rag-course-candidate.md','utf8');
+  const transformed=candidate.replace(/<!-- 维护状态：[\s\S]*?-->\r?\n\r?\n/,'');
+  assert.equal(raw.toString('utf8'),transformed);
+  assert.equal(catalog.length,227);
+} else assert(!byId.has(data.id));
 for(const p of data.prerequisites) assert.equal(byId.get(p.id)?.link,p.link);
 for(const id of data.related) assert(byId.has(id),id);
 const bodyLinks=[...content.matchAll(/\]\((\/zh-cn\/[^)#]+)(?:#[^)]*)?\)/g)].map(m=>m[1]);
 for(const link of bodyLinks) assert(catalog.some(p=>p.link===link),link);
 const sections=[...content.matchAll(/^## (\d+)．/gm)].map(m=>Number(m[1]));
-assert.deepEqual(sections,[1,2,3,4,5]);
+assert.deepEqual(sections,[1,2,3,4,5,6,7,8]);
 assert.equal(data.code,'labs/91-grounded-answers/answers.py'); assert(fs.existsSync(data.code));
 assert.equal((content.match(/^```/gm)??[]).length%2,0);
 const noCode=content.replace(/```[\s\S]*?```/g,'').replace(/`[^`\n]*`/g,'');
@@ -31,7 +38,10 @@ const md=new MarkdownIt({html:true}).use(plugin,{throwOnError:true,trust:false,t
 const html=md.render(content), tokens=md.parse(content,{});
 assert.equal((html.match(/class="katex"/g)??[]).length,formulas.length);
 assert.equal((html.match(/<h1>/g)??[]).length,1);
-assert.equal((html.match(/<details>/g)??[]).length,0);
+assert.equal((html.match(/<details>/g)??[]).length,6);
+assert.equal((html.match(/<summary>展开完整解答<\/summary>/g)??[]).length,6);
+assert.equal((html.match(/<\/details>/g)??[]).length,6);
+assert.deepEqual([...content.matchAll(/^### 练习(\d)：/gm)].map(m=>Number(m[1])),[1,2,3,4,5,6]);
 const evidence=read('research/reading/application-rerank-chapter-evidence.json');
 assert.equal(hash(fs.readFileSync(evidence.source_report.path)),evidence.source_report.sha256);
 for(const [i,row] of evidence.main_projection.final.entries())
@@ -86,13 +96,26 @@ const repeat=read('labs/91-grounded-answers/results/reference-v1/checks/F20.json
 assert.deepEqual(repeat.codepoints,[6,9]); assert.deepEqual(repeat.utf8_text_bytes,[16,23]);
 const cross=read('labs/91-grounded-answers/results/reference-v1/checks/F51.json').citations[0];
 assert.deepEqual(cross.parts.map(p=>p.raw_bytes??null),[[0,15],null,[16,31]]);
-const result={allPassed:true,date:'2026-10-06',stage:'first_five_sections_only',
+assert.deepEqual(lab.counts.packet_statuses,{
+  ready:13,no_visible_evidence:2,retrieval_rejected:1,historical_source:1,
+  empty_after_budget:2,base_input_over_budget:2,reserved_role_delimiter:1
+});
+assert.equal(lab.counts.encoding_calls,63); assert.equal(lab.counts.deliverable_responses,0);
+const generation=read('labs/91-grounded-answers/generation-design.json');
+assert.deepEqual(generation.request_ids,['R01','R02','R03','R04','R09','R10']);
+assert.equal(generation.generation.max_new_tokens,512);
+assert.equal(generation.CPU.threads,2); assert.equal(generation.CPU.batch_size,1);
+for(const t of fences.filter(t=>t.info.trim()==='powershell')) {
+  for(const m of t.content.matchAll(/labs\/91-grounded-answers\/([a-z_-]+\.py|requirements-win-cpu\.lock\.txt)/g))
+    assert(fs.existsSync(m[0]),m[0]);
+}
+const result={allPassed:true,date:'2026-10-06',stage:isFormal?'complete_formal_static':'complete_candidate_static',
  file,bytes:raw.length,sha256:hash(raw),sections,formulas:formulas.length,
  displayFormulas:formulas.filter(m=>m[1]!==undefined).length,tables:(html.match(/<table>/g)??[]).length,
- codeBlocks:tokens.filter(t=>t.type==='fence').length,solutions:0,bodyLinks,
+ codeBlocks:tokens.filter(t=>t.type==='fence').length,solutions:6,bodyLinks,
  handEvidence:{path:handPath,sha256:hash(fs.readFileSync(handPath))},
  tokenizerEvidence:{path:probePath,sha256:hash(fs.readFileSync(probePath))},
  labEvidence:{path:labPath,sha256:hash(fs.readFileSync(labPath))},
- scope:'Partial candidate metadata/links, actual Markdown/KaTeX, saved Lab90 opening table, authored arithmetic, actual tokenizer and saved Lab91 replay/ranges/response excerpts. Not a complete chapter, independent review, model generation, build/browser or publication.'};
+ scope:'Eight-section candidate metadata/links, actual Markdown/KaTeX, six solutions, saved Lab90 table, authored arithmetic, actual tokenizer and Lab91 replay/ranges/response excerpts plus generation design alignment. Not independent review, new model generation, build/browser or publication.'};
 fs.writeFileSync(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify(result,null,2));
