@@ -1,5 +1,7 @@
 # Lab89：检索向量接口与实验设计草案
 
+> 后续状态：本文件下方保留实现前设计。2026-10-06输入以e0bb6e6先冻结，随后实现并通过cf8a46七组检查、e52b7b一次真实CPU CLI与e898d1产物回读。当前结果、采用范围和未完成项见application-dense-lab-author-review.md及主progress，不能把下方历史“尚未实现”当最新状态。
+
 2026-10-06，root。接续1507前三节、DPR/SBERT原文、真实tokenizer-v2与几何probe。**本文件是接口与检查设计；完整原始fixtures尚未落盘冻结，Lab89实现目录尚未创建，尚未模型前向。** 不因依赖/权重已准备就标实验通过。
 
 拟目录 `labs/89-retrieval-vectors/`。默认仅固定BGE-small-zh-v1.5的小规模CPU前向和精确检索；无训练、付费API或云GPU。单卡/多卡是同一问题的扩展设计，不编耗时或实测曲线。
@@ -79,3 +81,13 @@ CPU路线默认小语料、同一固定4层/512维模型、显式有限batch和�
 多卡路线先区分资料独立分片编码与编码器训练：前者合并相同空间中的片段ID/向量并核无漏项/重项，后者另有跨卡负例、梯度同步与成本。完整训练设计列数据、采样、loss、假负例、验证集、停止规则；本章不默认租GPU执行。
 
 当前下一步是把第5节完整fixture文件写出并先提交，然后实现。不得以本设计标题、依赖安装完成或权重哈希通过代替Lab89实跑。
+
+## 实施后合同闭合
+
+原始fixture为13文件：14份资料、12问题/人工支持关系、24请求、40异常、19分词边界、五profiles、24上游绑定与几何/依赖/身份期待。默认仍无训练与云GPU。
+
+当前实现使用AutoModel.from_pretrained的dtype=float32、attn_implementation=eager、local_files_only与use_safetensors；保存position_ids先与arange512实值核对，实际loading_info无缺失/意外/错形状/错误。CPU2线程/batch4与数值容差在运行前冻结。
+
+主路线已构造search_text的context/body/人工分隔符区间，并通过原件normalize边界映到原字节；验证时独立回切9858个token映射。lowercase改过文字的两份候选明确不映原偏移。未重解析Markdown、未切片或推进Lab87状态。
+
+实现与实际验证均由作者完成。尚待独立复核及1507完整正文/六题、正式接入和网站验收；不因为本Lab检查通过就将整书Goal完成。

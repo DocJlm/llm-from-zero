@@ -64,3 +64,23 @@ CPU环境采用独立忽略目录.venv-dense，32个依赖wheel/hash由官方源
 新增 `research/reading/application-dense-lab-design.md` 明确编码合同、空输入/UNK/字面特殊符号、截断、允许集合、成对space_id、原文映射、精确扫描、失败产物与CPU/单卡/多卡路线。完整逐字fixture尚需写出并提交；Lab89目录/代码未创建，4–8节及六题仍未完成。
 
 下一步：补真实##边界输入，固定所有短资料/query/错误矩阵、支持关系与数值容差；核实际加载API与权重键后冻结Lab89输入，再实现真实CPU向量与来源检索。沿用217内容+7导航网站状态，本批没有改网站或重跑旧章。
+
+## 2026-10-06：Lab89实际实现与CPU结果
+
+续作现查HEAD8af695d且干净，上一回合为progress。13输入文件在实现前以e0bb6e6提交push；包含14资料、12查询、24请求、40完整异常、19分词边界、五profiles与24个Lab87源/快照绑定。支持关系不作模型排名门槛。
+
+之后写615行retrieval.py、7组测试和README。cf8a46首轮测试全部通过，harness6.277s；单条/批量unit最大差约1.10e-7，第一条重复0，在预先冻结容差内。正式CLI只运行一次：35d5ed启动session83082，e52b7b完成exit0，wall9.222s、模型前向累计2.378s（不能当别的硬件性能）。BertTokenizerFast pad性能提示保留在日志，没有加载失败。
+
+reference-v1实际保存36请求、83编码、35前向batch、262已有条目复用、40错误与19分词边界。gpuing真正触发##ing，旧覆盖缺口闭合；S0–S2明确历史，S3当前，原Lab87没有advance或改字节。
+
+e898d1不重跑模型，回读157个非report文件SHA、5471token位置、317个分数，以80位Decimal复核分数最大差0；9858映射token/原文片段回切成功，2个lowercase改文资料明确不映原offset。单位范数最大误差1.09e-7，40失败状态不变。证据见lab-validation、run-v1、tests-v1和lab-author-review；不是独立审查。
+
+模型结果保留反例：Q01主路线T05/T03/T01/T02，计划80次资料排在一份实际8次记录前；Q08无支持资料仍返回top-k；mean对照Q04把术语定义排在实际数值前。主profile未因结果不漂亮而替换。详细逐例原文与完整浮点分数在实际结果里。
+
+候选正文仍只有前三节，维护注记已更新为真实CPU结果完成；正文模型分析、4–8节、六题与全章作者复读尚未完成。下一步使用已保存真实向量/失败结果扩完后五节和CPU至多GPU实验说明，再完成全章审校/接入/网站验证。独立复核与全书其他范围继续保留，Goal active，私有备份不公开。
+
+前三节仅维护注记变动后的静态v2由2ac15c通过，当前22931B/SHA f12c731893840975f967d5435a05c609cae62c450217a58017e9204dc53b4bfd。同工具块随后更新HANDOFF的Python命令因PowerShell智能引号解析失败，162ddb已用.NET定点替换完成，迁移正文保留。
+
+另有具体可用性待办：补只准备六份固定模型文件的简洁脚本与全新clone命令，避免要求读者先运行论文采集流程。它不影响已保存CPU结果，但要在Lab最终交付前完善。当前没有活跃测试/正式CLI会话，均已确认exit0；续作不重跑既有模型结果。
+
+提交前85516b的默认diff --check把PowerShell原始测试日志的CRLF视作尾随空白。保留日志原字节与已绑定SHA，用仅该命令的core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol复核；没有全局改Git设置，也没有修改或重跑实验来换日志。
