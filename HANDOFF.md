@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-05续作定位**：以下正文保留2026-09-21迁移时的真实断点。其后1503、1504、1505已完成正式接入及各自限定离线/网页检查；最近几章的独立复核仍待完成，不能据此称全书已验收。当前从**1506词法检索**继续：前三节候选与Lab88设计已落盘，前三节静态/计数片段检查通过；Lab88完整输入冻结和实现尚未开始。先读 `research/application-sparse-progress.md`，再读 `research/reading/application-sparse-lab-design.md`。1505详情见 `research/application-index-progress.md`。Goal为active，私有仓库持续同步，完整首版尚未公开。
+> **2026-10-05续作定位**：以下正文保留2026-09-21迁移时的真实断点。其后1503、1504、1505已完成正式接入及各自限定离线/网页检查；最近几章的独立复核仍待完成，不能据此称全书已验收。当前从**1506词法检索**继续：前三节候选已通过限定静态/计数检查；Lab88先冻结24场景/21分析边界/42错误输入/12上游请求，再实现并通过六组测试、一次正式CLI和产物回读。下一步写第4–8节与六题，尚未接入正式站点。先读 `research/application-sparse-progress.md`末尾和 `research/application-sparse-lab-validation.json`，再用 `labs/88-lexical-retrieval/results/reference-v1`真实结果续写。1505详情见 `research/application-index-progress.md`。Goal为active，私有仓库持续同步，完整首版尚未公开。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
