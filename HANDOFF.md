@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：1510已正式接入221内容+7导航，c813b2a保存整章与限定网页验收，d9b575f已私有同步1511论文/文章阅读批。1511新增固定作者代码阅读：ReAct@6bdb3a1、Reflexion@218cf0e，19文件全文文字/Notebook及1个JSON的采用值；Reflexion所读实现使用AND/有限次数，论文印刷OR不能归为代码同一错误。Datawhale hello-agents第四章1311行、五脚本、四图共10项完整复读（旧固定b4aca1a，不增加唯一通读数量）；前三透明图补白底阅读确认连线。三组notes/ledger与45来源/笔记身份核查见research/application-agent-control-research-acceptance.json。下一步读reading/application-agent-control-lab-design.md，完成Lab93两工具/游标、完整Schema、原始事件、逐例预期、固定流程与CPU至多GPU生成设计，再私有冻结输入后实现；目前设计v1尚未闭合，没有Lab93目录/执行或1511正文。模型/API/云费用均无新增，未重跑旧Lab/构建。1503–1510独立复核及全书其余内容/阅读/公开验收仍待；Goal active，持续私有commit/push，完整首版前不公开。下方迁移正文保留历史断点。
+> **2026-10-06续作定位**：1510已正式接入221内容+7导航；1511论文/文章/作者代码及相关Datawhale复读已私有保存于7c96cd6。Lab93完整输入已闭合并在实现前冻结v2：labs/93-agent-control/CONTRACT.md为当前精确合同，67作者场景/149事件+3固定工作流/8golden，共157原字节37965B；70预期、24作者判读、20非法输入设计和6模型run的CPU至多GPU设计。0ee36b核179输入/六来源/六Schema及完整绑定，research/application-agent-control-lab-freeze.json为63880B/SHAb746ee49fcb84d06a788453067d4a6b14be8e3df6665d3e2560f66c585baccf2；旧v1冻结已归档，未来真实时间profile与离线逻辑5000ms分开，轨迹/预期未改。详细作者复核见reading/application-agent-control-lab-input-review.md。下一步先确认本冻结批已私有push，再实现controller.py/代码工作流/CLI/针对性测试，执行一次默认离线集合，随后写1511八节六解答。当前无controller或1511正文，未运行模型/tokenizer/API/工具循环，没有新构建/网页或独立验收。1503–1510独立复核及全书其余内容/阅读/公开门槛仍待；Goal active，持续私有同步，完整首版前不公开。下方迁移正文保留历史断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

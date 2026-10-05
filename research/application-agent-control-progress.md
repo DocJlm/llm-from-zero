@@ -27,3 +27,15 @@ f873a1/19fbfb恢复当前交接与c813b2a、八项未提交研究文件；af3e0b
 d44792/4b46a4/8e71e5/e7ba9b回读旧Lab接口/固定数据合同，未读全旧实现、未重新运行。两次猜路径/Windows路径分隔搜索未命中后用真实文件清单纠正；545df0宽泛旧请求输出截断仅定位，不计新通读。Lab93设计v1选择AC01/02/03沿Q01/Q03/Q08，拟find_next/read_record有限只读工具、每query游标、明确进展/ID/重试/未知、独立预算和final语义审核。区别Lab86 C01与Lab90 T01不同练习，不混学习率。完整Schema/raw事件/逐例expectations/固定流程及最终模型设计尚未闭合，尚无Lab93目录或1511候选。
 
 dd7d19核45来源/阅读笔记身份，另保存10本地接口阅读范围与设计身份，接收记录application-agent-control-research-acceptance.json如实标research批通过、实验合同未完成。没有独立复核、模型/tokenizer/API/云费用、旧Lab重跑、构建或网页检查；站点221+7未变。下一批先闭合并私有提交Lab93全部输入，再实现及写1511八节六解答。Goal保持active，全书及最终公开门槛未达。
+
+## 2026-10-06：Lab93合同与全部输入冻结v2
+
+216c5a/4915e1核7c96cd6干净、Goal active及Lab93目录不存在；上轮属于progress。按已读论文/代码/教学观察闭合CONTRACT，工具采用固定投影find_next/read_record，不调用Lab90检索模型。明确区分接受的游标与可能已改变的后台游标、同ID回放/新ID显式重试、工具额度用尽后仍可final、第8次决策与第9次拒绝、真实内容进展和ID变化、机械final与语义完成。
+
+845eb1在无controller时生成64场景/143事件，随后434964补teacher正向、不存在记录、游标结果未知三例。02a656/42fcab将作者脚本生成的177文件逐字比较，只有追加造成的两份列表顺序不同，按ID内容核相同后统一；不是运行失败后改预期。当前67+3预期共70run、157完整raw37965B、24final作者判读、20非法输入变更、3题×2模型条件×1seed设计。query_hint对固定/动态路线相同，标签与golden不进controller；三工作流golden仅测试读取。
+
+d7c6f9首次冻结后，作者复核发现离线5000ms逻辑时限不宜直接作为CPU模型真实时限。3c26e9仅改生成设计/可容纳的时间配置范围并补合同，确认所有轨迹/预期/判读字节不变；原v1报告63486B/SHA320e11cb004857924d486e3d785ef090343c500ebb749a8602f0588cf97d210c另存manifests/application-agent-control-lab-freeze-20261006-v1.json。未来模型两条件都设计真实run30分钟上限/单模型请求至多5分钟或剩余较小者，本地工具1秒；只是上限，不是性能测量，适配器/取消仍待实现。
+
+0ee36b完成v2冻结63880B/SHAb746ee49fcb84d06a788453067d4a6b14be8e3df6665d3e2560f66c585baccf2：179输入文件、六原来源、六Schema、全部raw身份/投影/Schema复用、预期算术/行数、工作流golden源一致性、24判读绑定、20异常变更目标通过。保存raw静态分类而没有执行controller、工具体或模型；20异常是运行时待测设计，不冒称已拒绝。作者复核记录reading/application-agent-control-lab-input-review.md明确范围。
+
+此批先私有commit/push后才能开始controller/固定policy/CLI和行为测试。后续做一次真实默认离线运行，再写1511整章；当前没有实现、正文、独立审阅、模型/tokenizer/API/云费用或新构建/网页检查，站点221+7保持。全书目标未完成，Goal active。

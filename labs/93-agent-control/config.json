@@ -1,0 +1,39 @@
+{
+  "contract_version": "agent-control-v1",
+  "budgets": {
+    "max_decisions": 8,
+    "max_tool_attempts": 6,
+    "max_retries_per_operation": 1,
+    "max_consecutive_no_progress": 3,
+    "max_response_bytes": 8192,
+    "max_request_bytes": 32768,
+    "max_observation_bytes": 4096,
+    "run_deadline_ms": 5000,
+    "call_deadline_ms": 1000
+  },
+  "max_json_depth": 16,
+  "max_fixture_raw_bytes": 65536,
+  "max_scenarios": 80,
+  "max_events_per_scenario": 16,
+  "max_total_fixture_bytes": 1048576,
+  "source_scope": "offline_fixed_course_records",
+  "serialization": "UTF-8; JSON ensure_ascii=false, sort_keys=true, separators=(',',':'), allow_nan=false; no final newline",
+  "stop_reasons": [
+    "final_submitted",
+    "final_rejected",
+    "decision_budget",
+    "tool_budget",
+    "request_bytes",
+    "logical_deadline",
+    "no_progress",
+    "response_binding_error",
+    "response_terminal_error",
+    "execution_unknown",
+    "input_exhausted"
+  ],
+  "allowed_tools": [
+    "find_next",
+    "read_record"
+  ],
+  "default_execution": "authored_replay_and_code_workflow_no_model"
+}

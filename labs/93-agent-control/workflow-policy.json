@@ -1,0 +1,43 @@
+{
+  "policy_id": "first-match-extractive-v1",
+  "origin": "code_workflow",
+  "step1": {
+    "proposal": "find_next(task.query_hint)",
+    "call_id": "call_find_1",
+    "retry_of": null
+  },
+  "on_found": {
+    "proposal": "read_record(returned_doc_id,returned_revision)",
+    "call_id": "call_read_1",
+    "retry_of": null
+  },
+  "on_record": {
+    "kind": "final",
+    "status": "partial",
+    "claim": "entire accepted record text",
+    "citation": "allocated evidence_id; entire original text; occurrence1",
+    "limitations": [
+      "固定流程只取第一条匹配材料；请核对它是否充分回答问题。"
+    ]
+  },
+  "on_end": {
+    "kind": "final",
+    "status": "insufficient",
+    "claims": [],
+    "limitation_template": "在本次允许访问的固定课程记录中，没有找到与“{query_hint}”字面匹配的资料；这不证明其他来源没有答案。"
+  },
+  "on_known_failure_or_unavailable": {
+    "kind": "final",
+    "status": "insufficient",
+    "claims": [],
+    "limitations": [
+      "固定流程没有取得可引用正文，需要补充可访问资料或检查工具错误。"
+    ]
+  },
+  "on_controller_stopped": "no further proposal",
+  "retries": 0,
+  "replanning": false,
+  "raw_encoding": "json.dumps(ensure_ascii=False,indent=2,allow_nan=False).encode('utf-8'); no final newline",
+  "golden_is_test_only": true,
+  "scope": "Three clean runs; no fault campaign or model claim for this deterministic policy."
+}
