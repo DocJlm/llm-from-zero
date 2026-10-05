@@ -1,0 +1,64 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+import matter from 'gray-matter';
+import MarkdownIt from 'markdown-it';
+import katex from 'katex';
+import {katex as plugin} from '@mdit/plugin-katex';
+import {checkMathOutput} from '../docs/.vitepress/math-output.mjs';
+import {collectPages} from '../docs/.vitepress/content.mjs';
+
+const out=process.argv[2]; assert(out&&!fs.existsSync(out));
+const file='research/reading/application-rag-eval-course-candidate.md';
+const raw=fs.readFileSync(file),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const read=p=>JSON.parse(fs.readFileSync(p));
+const {data,content}=matter(raw.toString('utf8'));
+assert.equal(data.id,'course-retrieval-answer-evaluation'); assert.equal(data.order,1510);
+const catalog=collectPages(),byId=new Map(catalog.map(p=>[p.id,p]));
+assert(!byId.has(data.id)); assert.equal(catalog.length,227);
+for(const p of data.prerequisites) assert.equal(byId.get(p.id)?.link,p.link);
+for(const id of data.related) assert(byId.has(id));
+const bodyLinks=[...content.matchAll(/\]\((\/zh-cn\/[^)#]+)(?:#[^)]*)?\)/g)].map(m=>m[1]);
+for(const link of bodyLinks) assert(catalog.some(p=>p.link===link),link);
+const sections=[...content.matchAll(/^## (\d+)．/gm)].map(m=>Number(m[1]));
+assert.deepEqual(sections,[1,2,3]);
+const formulas=[...content.matchAll(/\$\$([\s\S]*?)\$\$|(?<!\$)\$([^$\n]+)\$(?!\$)/g)];
+for(const m of formulas) katex.renderToString(m[1]??m[2],{throwOnError:true,strict:'error',displayMode:m[1]!==undefined});
+const md=new MarkdownIt({html:true}).use(plugin,{throwOnError:true,trust:false,transformer:checkMathOutput});
+const html=md.render(content),tokens=md.parse(content,{});
+assert.equal((html.match(/class="katex"/g)??[]).length,formulas.length);
+assert.equal((html.match(/<h1>/g)??[]).length,1); assert.equal((html.match(/<details>/g)??[]).length,0);
+const handPath='research/results/application-rag-eval-hand-v1.json',hand=read(handPath);
+assert(hand.checks.all_passed&&!hand.model_execution&&!hand.tokenizer_execution&&!hand.judge_execution&&!hand.trec_eval_execution);
+for(const spec of [hand.input,hand.script]) {
+  const bytes=fs.readFileSync(spec.path); assert.equal(hash(bytes),spec.sha256); assert.equal(bytes.length,spec.bytes);
+}
+assert.deepEqual(hand.checks.status_counts,{scored:7,unjudged_labels:1,duplicate_id_rejected:1,unknown_id_rejected:1});
+assert.equal(hand.aggregation.macro.recall.fraction,'5/6');
+assert.equal(hand.aggregation.micro_recall.fraction,'3/4');
+assert.equal(hand.aggregation.macro.precision.fraction,'1/2');
+assert.equal(hand.aggregation.macro.rr.fraction,'3/4');
+const h01=hand.cases.find(c=>c.case_id==='H01');
+for(const r of h01.results) {
+  const prefix=r.k===6?'仍只有以上四项':r.ranking_prefix.join('、');
+  const row='| '+r.k+' | '+prefix+' | '+r.hits+' | '+r.precision.fraction+' | '+r.recall.fraction+' |';
+  assert(content.includes(row),row);
+}
+const packet=read('labs/91-grounded-answers/results/reference-v1/packets/R01.json');
+assert.deepEqual(packet.registry.map(r=>r.record_id),['T05','T06','T03']);
+for(const r of packet.registry) assert(content.includes('| '+r.id+' | '+r.record_id+' | '+r.text+' |'));
+const queries=read('labs/90-fusion-reranking/queries.json');
+assert.deepEqual(queries.find(q=>q.id==='Q01').supporting_documents_before_acl,['T01','T05','T10']);
+const manifest=read('research/manifests/application-rag-eval-sources.json');
+for(const spec of manifest.records) {
+  const bytes=fs.readFileSync(spec.path); assert.equal(hash(bytes),spec.sha256); assert.equal(bytes.length,spec.bytes);
+}
+const result={allPassed:true,date:'2026-10-06',stage:'first_three_sections_only',file,
+  bytes:raw.length,sha256:hash(raw),sections,formulas:formulas.length,
+  displayFormulas:formulas.filter(m=>m[1]!==undefined).length,tables:(html.match(/<table>/g)??[]).length,
+  codeBlocks:tokens.filter(t=>t.type==='fence').length,solutions:0,bodyLinks,
+  sourceIdentitiesChecked:manifest.records.length,
+  handEvidence:{path:handPath,sha256:hash(fs.readFileSync(handPath))},
+  scope:'Partial chapter metadata/links/Markdown/KaTeX, saved actual Q01 packet and labels, executed authored arithmetic. Not complete chapter, Lab92 execution, model quality, independent review, build/browser or publication.'};
+fs.writeFileSync(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify(result,null,2));
