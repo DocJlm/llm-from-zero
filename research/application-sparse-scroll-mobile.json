@@ -1,0 +1,850 @@
+{
+  "phase": "mobile",
+  "url": "http://127.0.0.1:4295/llm-from-zero/zh-cn/course/15-applications/lexical-retrieval",
+  "title": "先做一个不用神经网络的检索器 | 零基础入门大模型",
+  "viewport": [
+    390,
+    844
+  ],
+  "root_overflow": false,
+  "containers": [
+    {
+      "index": 0,
+      "observed": {
+        "index": 0,
+        "tag": "PRE",
+        "className": "shiki shiki-themes github-light github-dark",
+        "id": "",
+        "width": 375,
+        "scrollWidth": 416,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "当前索引与访问策略\n        ↓\n应用识别查询者 → 选出允许访问的片段\n        ↓\n对这些片段的打分文字做词项分析\n        ↓\n建立词项"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 416,
+        "tag": "PRE",
+        "width": 375
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 4,
+      "observed": {
+        "index": 4,
+        "tag": "PRE",
+        "className": "shiki shiki-themes github-light github-dark",
+        "id": "",
+        "width": 375,
+        "scrollWidth": 415,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "[\"学习率\", \"参数\", \"更新\", \"次数\", \"初值\", \"说明\"]"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 415,
+        "tag": "PRE",
+        "width": 375
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 8,
+      "observed": {
+        "index": 8,
+        "tag": "PRE",
+        "className": "shiki shiki-themes github-light github-dark",
+        "id": "",
+        "width": 375,
+        "scrollWidth": 532,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "[\n  {\"term\": \"gpu\", \"start\": 0, \"end\": 3, \"surface\": \"GPU\"},\n  {\"term\": \"2\", \"st"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 532,
+        "tag": "PRE",
+        "width": 375
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 9,
+      "observed": {
+        "index": 9,
+        "tag": "SPAN",
+        "className": "katex-display",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 475,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "tf⁡(t,d)=词项 t 在记录 d 的分析结果中出现的次数。\\operatorname{tf}(t,d) =\\text{词项 }t\\text{ 在记录 }d"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 475,
+        "tag": "SPAN",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 10,
+      "observed": {
+        "index": 10,
+        "tag": "TABLE",
+        "className": "",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 701,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "文档更新次数学习率初值说明长度D1110002D2310004D3001102D4100034"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 701,
+        "tag": "TABLE",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 14,
+      "observed": {
+        "index": 14,
+        "tag": "TABLE",
+        "className": "",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 401,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "词项哪些文档包含它DFCF更新D1、D2、D435次数D1、D222学习率D311初值D311说明D413"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 401,
+        "tag": "TABLE",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 16,
+      "observed": {
+        "index": 16,
+        "tag": "PRE",
+        "className": "shiki shiki-themes github-light github-dark",
+        "id": "",
+        "width": 375,
+        "scrollWidth": 518,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "from collections import Counter\n\ntokens = {\n    \"D1\": [\"更新\", \"次数\"],\n    \"D2\": [\""
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 518,
+        "tag": "PRE",
+        "width": 375
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 21,
+      "observed": {
+        "index": 21,
+        "tag": "SPAN",
+        "className": "katex-display",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 362,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "1×0.287682+1×0.693147≈0.980829.1\\times0.287682+1\\times0.693147 \\approx0.980829. "
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 362,
+        "tag": "SPAN",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 35
+      },
+      "moved": true
+    },
+    {
+      "index": 23,
+      "observed": {
+        "index": 23,
+        "tag": "SPAN",
+        "className": "katex-display",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 495,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "idf⁡+(更新)=ln⁡(1+4−3+0.53+0.5)=ln⁡107≈0.356675.\\operatorname{idf}_{+}(\\text{更新}) "
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 495,
+        "tag": "SPAN",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 24,
+      "observed": {
+        "index": 24,
+        "tag": "TABLE",
+        "className": "",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 401,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "DF经典ln(N/DF)本章正值IDF没有外层“1+”的RSJ形式11.3862941.2039730.84729820.6931470.6931470.000"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 401,
+        "tag": "TABLE",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 28,
+      "observed": {
+        "index": 28,
+        "tag": "SPAN",
+        "className": "katex-display",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 526,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "g′(f)=(k1+1)k1B(f+k1B)2>0,g′′(f)=−2(k1+1)k1B(f+k1B)3<0.g'(f)=\\frac{(k_1+1)k_1B}{"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 526,
+        "tag": "SPAN",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 29,
+      "observed": {
+        "index": 29,
+        "tag": "SPAN",
+        "className": "katex-display",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 335,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "B(d)=1−b+bL(d)L‾,0≤b≤1.B(d)=1-b+b\\frac{L(d)}{\\overline{L}}, \\qquad 0\\le b\\le1. B"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 335,
+        "tag": "SPAN",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 8
+      },
+      "moved": true
+    },
+    {
+      "index": 30,
+      "observed": {
+        "index": 30,
+        "tag": "SPAN",
+        "className": "katex-display",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 420,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "score⁡(q,d)=∑t∈Q∩V(d)idf⁡+(t)⋅tf⁡(t,d)(k1+1)tf⁡(t,d)+k1B(d).\\operatorname{score}"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 420,
+        "tag": "SPAN",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 32,
+      "observed": {
+        "index": 32,
+        "tag": "SPAN",
+        "className": "katex-display",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 333,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "BD1=BD3=0.25+0.75×23=0.75.B_{\\mathrm{D1}}=B_{\\mathrm{D3}} =0.25+0.75\\times\\frac2"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 333,
+        "tag": "SPAN",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 6
+      },
+      "moved": true
+    },
+    {
+      "index": 33,
+      "observed": {
+        "index": 33,
+        "tag": "SPAN",
+        "className": "katex-display",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 351,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "1×2.21+1.2×0.75=2.21.9=2219≈1.157895.\\frac{1\\times2.2}{1+1.2\\times0.75} =\\frac{2"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 351,
+        "tag": "SPAN",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 24
+      },
+      "moved": true
+    },
+    {
+      "index": 34,
+      "observed": {
+        "index": 34,
+        "tag": "SPAN",
+        "className": "katex-display",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 361,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "gD2(更新)=3×2.23+1.2×1.25=6.64.5=2215,gD2(次数)=1×2.21+1.2×1.25=2.22.5=2225.\\begin{a"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 361,
+        "tag": "SPAN",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 34
+      },
+      "moved": true
+    },
+    {
+      "index": 35,
+      "observed": {
+        "index": 35,
+        "tag": "TABLE",
+        "className": "",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 401,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "文档更新的贡献次数的贡献总分D10.4129920.8025911.215584D20.5231230.6099701.133093D40.3138740.00"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 401,
+        "tag": "TABLE",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 37,
+      "observed": {
+        "index": 37,
+        "tag": "SPAN",
+        "className": "katex-display",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 412,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "u=df⁡(t)+0.5N+1,1−u=N−df⁡(t)+0.5N+1.u=\\frac{\\operatorname{df}(t)+0.5}{N+1}, \\qqu"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 412,
+        "tag": "SPAN",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 40,
+      "observed": {
+        "index": 40,
+        "tag": "PRE",
+        "className": "shiki shiki-themes github-light github-dark",
+        "id": "",
+        "width": 375,
+        "scrollWidth": 702,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "{\n  \"actor_id\": \"learner\",\n  \"query\": \"更新次数\",\n  \"index_id\": \"ccdbd0c4eecdda4303d"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 702,
+        "tag": "PRE",
+        "width": 375
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 41,
+      "observed": {
+        "index": 41,
+        "tag": "TABLE",
+        "className": "",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 401,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "ID修改前全文修改后全文允许查看的组P1更新更新learner、teacherP2次数次数learner、teacherH更新更新说明说明说明说明teacher"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 401,
+        "tag": "TABLE",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 42,
+      "observed": {
+        "index": 42,
+        "tag": "TABLE",
+        "className": "",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 501,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "查询者与阶段N平均长度更新DF匹配结果及分数learner修改前21.0000001P1 0.693147learner修改后21.0000001P1 0.69"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 501,
+        "tag": "TABLE",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 45,
+      "observed": {
+        "index": 45,
+        "tag": "TABLE",
+        "className": "",
+        "id": "",
+        "width": 327,
+        "scrollWidth": 401,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "来源该片段的词项长度学习率TF实际分数C012111.960898ADDED2411.882263NOTES4811.425081"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 401,
+        "tag": "TABLE",
+        "width": 327
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 47,
+      "observed": {
+        "index": 47,
+        "tag": "PRE",
+        "className": "shiki shiki-themes github-light github-dark",
+        "id": "",
+        "width": 375,
+        "scrollWidth": 887,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "python -m pip install -r labs/88-lexical-retrieval/requirements.txt\npython -X ut"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 887,
+        "tag": "PRE",
+        "width": 375
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 48,
+      "observed": {
+        "index": 48,
+        "tag": "PRE",
+        "className": "shiki shiki-themes github-light github-dark",
+        "id": "",
+        "width": 375,
+        "scrollWidth": 718,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "{\n  \"doc_id\": \"D1\",\n  \"record_sha256\": \"4adc0f2d237a179e7b8e8b44222c6a7a000eae7e"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 718,
+        "tag": "PRE",
+        "width": 375
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 49,
+      "observed": {
+        "index": 49,
+        "tag": "PRE",
+        "className": "shiki shiki-themes github-light github-dark",
+        "id": "",
+        "width": 375,
+        "scrollWidth": 695,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "import json\nimport math\nfrom pathlib import Path\n\npath = Path(\"labs/88-lexical-r"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 695,
+        "tag": "PRE",
+        "width": 375
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 53,
+      "observed": {
+        "index": 53,
+        "tag": "TABLE",
+        "className": "",
+        "id": "",
+        "width": 289,
+        "scrollWidth": 401,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "文档更新TF次数TF说明TFA200B110C011"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 401,
+        "tag": "TABLE",
+        "width": 289
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 55,
+      "observed": {
+        "index": 55,
+        "tag": "SPAN",
+        "className": "katex-display",
+        "id": "",
+        "width": 289,
+        "scrollWidth": 362,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "ln⁡(1+3−2+0.52+0.5)=ln⁡85≈0.470004.\\ln\\left(1+\\frac{3-2+0.5}{2+0.5}\\right) =\\ln\\"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 362,
+        "tag": "SPAN",
+        "width": 289
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 57,
+      "observed": {
+        "index": 57,
+        "tag": "TABLE",
+        "className": "",
+        "id": "",
+        "width": 289,
+        "scrollWidth": 401,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "文档更新贡献次数贡献总分A0.6462550.0000000.646255B0.4700040.4700040.940007C0.0000000.4700040"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 401,
+        "tag": "TABLE",
+        "width": 289
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 59,
+      "observed": {
+        "index": 59,
+        "tag": "SPAN",
+        "className": "katex-display",
+        "id": "",
+        "width": 289,
+        "scrollWidth": 362,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "ln⁡(1+2−2+0.52+0.5)=ln⁡65≈0.182322.\\ln\\left(1+\\frac{2-2+0.5}{2+0.5}\\right) =\\ln\\"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 362,
+        "tag": "SPAN",
+        "width": 289
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 60,
+      "observed": {
+        "index": 60,
+        "tag": "SPAN",
+        "className": "katex-display",
+        "id": "",
+        "width": 289,
+        "scrollWidth": 574,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "glong=2.21+1.2×1.45=110137,gshort=2.21+1.2×0.55=11083.g_{\\mathrm{long}}=\\frac{2."
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 574,
+        "tag": "SPAN",
+        "width": 289
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    },
+    {
+      "index": 61,
+      "observed": {
+        "index": 61,
+        "tag": "TABLE",
+        "className": "",
+        "id": "",
+        "width": 289,
+        "scrollWidth": 501,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "tabindex": "0",
+        "label": "k1bA-long分数B-short分数顺序1.20.750.1463900.241631B-short、A-long1.200.1823220.182322A"
+      },
+      "before": {
+        "focused": true,
+        "left": 0,
+        "scrollWidth": 501,
+        "tag": "TABLE",
+        "width": 289
+      },
+      "after": {
+        "focused": true,
+        "left": 40
+      },
+      "moved": true
+    }
+  ],
+  "all_moved": true
+}

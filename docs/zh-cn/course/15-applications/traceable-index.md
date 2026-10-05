@@ -10,6 +10,7 @@ prerequisites:
     title: 给助手一件工具，先写清怎样使用
     link: /zh-cn/course/15-applications/limited-tools
 related:
+  - course-lexical-retrieval
   - course-data-provenance
   - course-tokenizers-bpe
   - course-checking-answer-evidence

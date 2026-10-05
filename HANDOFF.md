@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-05续作定位**：以下正文保留2026-09-21迁移时的真实断点。其后1503、1504、1505已完成正式接入及各自限定离线/网页检查；最近几章的独立复核仍待完成，不能据此称全书已验收。当前从**1506词法检索**继续：八节六题完整候选67408B，SHA a861308a7bda85e36eb921c4d1d3da52e11971036df0578add05842edac0ef55，作者复核和v2静态通过。Lab88已先冻结输入、实现并通过六组测试、一次正式CLI及产物回读。下一步正式接入lexical-retrieval.md、1505回链，再构建和网页验收。先读 `research/application-sparse-progress.md`末尾及 `research/application-sparse-source-acceptance.json`；实验产物在 `labs/88-lexical-retrieval/results/reference-v1`。1505详情见 `research/application-index-progress.md`。Goal为active，私有仓库持续同步，完整首版尚未公开。
+> **2026-10-05续作定位**：以下正文保留2026-09-21迁移时的真实断点。1503–1506已完成正式接入及各自限定离线/网页检查；最近几章的独立复核仍待完成，不能据此称全书已验收。1506正式页 `docs/zh-cn/course/15-applications/lexical-retrieval.md` 为67211B/SHA b9cbd08251a3845b8ca8cf741060386a4d315a940561173d19f5a64dac8004db，八节六题、Lab88、静态、217内容+7导航构建与两宽网页验收完成。浏览器sparse1506已关闭，127.0.0.1:4295本地预览PID43960在本次结束检查时仍活跃；续作前必须重新核进程，不能凭此旧记录重启。下一步**1507检索向量与Lab89设计**，正文/实验尚未创建。先读 `research/application-sparse-progress.md`末尾与 `research/curriculum-applications.md`；1506具体证据见integration/browser/lab-validation记录。Goal为active，私有仓库持续同步，完整首版尚未公开。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
