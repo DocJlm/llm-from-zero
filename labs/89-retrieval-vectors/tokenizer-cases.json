@@ -1,0 +1,146 @@
+{
+  "schema": "application-dense-tokenizer-probe-v1",
+  "scope": "固定原始文本以观察真实分词/规范化/截断行为；不是检索相关性评测，也不是模型前向。",
+  "model_id": "BAAI/bge-small-zh-v1.5",
+  "revision": "7999e1d3359715c523056ef9478215996d62a620",
+  "tokenizer_class_required": "BertTokenizerFast",
+  "do_lower_case": false,
+  "padding_side": "right",
+  "truncation_side": "right",
+  "max_length": 512,
+  "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+  "texts": [
+    {
+      "id": "plain",
+      "role": "document",
+      "text": "学习率：0.1。"
+    },
+    {
+      "id": "surrounding-whitespace",
+      "role": "document",
+      "text": " \t学习率：0.1。\n"
+    },
+    {
+      "id": "ascii-case",
+      "role": "document",
+      "text": "GPU gpu"
+    },
+    {
+      "id": "uppercase",
+      "role": "document",
+      "text": "GPU GPU"
+    },
+    {
+      "id": "accent-forms",
+      "role": "document",
+      "text": "é é e"
+    },
+    {
+      "id": "unicode-line-separator",
+      "role": "document",
+      "text": "甲 乙\n丙"
+    },
+    {
+      "id": "nul-control",
+      "role": "document",
+      "text": "学习\u0000率"
+    },
+    {
+      "id": "literal-special",
+      "role": "document",
+      "text": "[CLS]学习率[SEP][PAD]"
+    },
+    {
+      "id": "astral-and-emoji",
+      "role": "document",
+      "text": "甲𠀀😀乙"
+    },
+    {
+      "id": "wordpiece-continuation",
+      "role": "document",
+      "text": "learning_rate"
+    },
+    {
+      "id": "query-prefix",
+      "role": "query",
+      "text": "权重一共调了几轮？"
+    },
+    {
+      "id": "empty",
+      "role": "document",
+      "text": ""
+    },
+    {
+      "id": "only-whitespace",
+      "role": "document",
+      "text": " \t\n"
+    },
+    {
+      "id": "literal-mask",
+      "role": "document",
+      "text": "学习率是[MASK]。"
+    },
+    {
+      "id": "real-wordpiece-suffix",
+      "role": "document",
+      "text": "gpuing"
+    },
+    {
+      "id": "only-nul",
+      "role": "document",
+      "text": "\u0000"
+    }
+  ],
+  "generated_texts": [
+    {
+      "id": "document-over-limit",
+      "role": "document",
+      "repeat": "甲",
+      "count": 511,
+      "suffix": "否"
+    },
+    {
+      "id": "query-over-limit",
+      "role": "query",
+      "repeat": "甲",
+      "count": 511,
+      "suffix": "否"
+    },
+    {
+      "id": "wordpiece-over-character-limit",
+      "role": "document",
+      "repeat": "a",
+      "count": 101,
+      "suffix": ""
+    }
+  ],
+  "comparison": {
+    "description": "只比较token IDs：原文与历史ST wrapper的strip+lower预处理；不运行ST或声称向量差异。",
+    "text_id": "ascii-case",
+    "transform": "python-str-strip-then-lower"
+  },
+  "pair_probe": {
+    "first": "甲",
+    "second": "乙"
+  },
+  "saved_fields": [
+    "raw_text",
+    "encoder_input",
+    "input_ids",
+    "token_strings",
+    "attention_mask",
+    "special_tokens_mask",
+    "token_type_ids",
+    "offset_mapping_in_python_codepoints",
+    "source_slices",
+    "full_token_count",
+    "kept_token_count",
+    "overflow_offsets"
+  ],
+  "not_performed": [
+    "模型前向",
+    "训练",
+    "真实语义排序",
+    "API调用"
+  ]
+}
