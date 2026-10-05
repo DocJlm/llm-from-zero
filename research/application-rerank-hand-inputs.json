@@ -1,0 +1,86 @@
+{
+  "schema_version": "rerank-hand-probe-input-v1",
+  "provenance": "Author-constructed lists and score units, not retrieved/model outputs.",
+  "routes": {
+    "lexical": [
+      "T01",
+      "T02",
+      "T03"
+    ],
+    "dense": [
+      "T05",
+      "T03",
+      "T01"
+    ]
+  },
+  "constants": [
+    0,
+    60
+  ],
+  "rank_base": 1,
+  "missing_contribution": 0,
+  "tie_break": "doc_id ascending, after exact Fraction score",
+  "duplicate_route_demo": {
+    "new_name": "lexical_copy",
+    "copies": "lexical"
+  },
+  "scaling_demo": {
+    "document_ids": [
+      "A",
+      "B"
+    ],
+    "sparse": [
+      1,
+      0
+    ],
+    "dense": [
+      0.1,
+      0.9
+    ],
+    "dense_weight": 0.5,
+    "sparse_unit_multipliers": [
+      1,
+      0.01
+    ],
+    "constant_column": [
+      7,
+      7
+    ],
+    "constant_minmax_policy": "zero for every present member"
+  },
+  "candidate_ceiling": {
+    "relevant": [
+      "T01",
+      "T05"
+    ],
+    "input_pool": [
+      "T01",
+      "T02",
+      "T03"
+    ],
+    "final_k": 2
+  },
+  "bce_examples": [
+    {
+      "logit": 0,
+      "label": 1
+    },
+    {
+      "logit": 2,
+      "label": 0
+    },
+    {
+      "logit": -2,
+      "label": 1
+    },
+    {
+      "logit": 1000,
+      "label": 0
+    }
+  ],
+  "single_sided_sign_test_check": {
+    "trials": 7,
+    "at_least_wins": 6,
+    "null_win_probability": 0.5
+  }
+}
