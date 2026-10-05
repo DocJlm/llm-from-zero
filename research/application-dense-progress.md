@@ -1,5 +1,7 @@
 # 1507检索向量与Lab89：制作进度
 
+按时间保留检查点；**当前状态取末尾最新批次**。source-notes为首批历史阅读快照；DPR与wrapper补读详见后续专门笔记及revision2主台账。
+
 ## 2026-10-05：首批研究证据
 
 1506正式接入在e62efb6已完成限定验收；全书尚未完成、1503–1506独立复核待做，Goal继续active。当前分支main，持续私有备份，不部署公开半成品。
@@ -20,3 +22,15 @@
 - 几何probe、Lab89实现/运行、1507正文/独立审校/构建/浏览器验证均未做。本轮没有修改网站或重跑1506检查。
 
 下一步：读DPR需要的真实方法与评测范围，核ST历史wrapper与模型输入差异；固定原创几何输入、可比较空间合同及CPU模型路径，再写前三节与完整实验设计。范围仍包含整书17方向、模型家族、原文精读和CPU至多GPU实验设计；不是只做完这一章就结束Goal。
+
+## 2026-10-05：DPR与wrapper补读、几何输入冻结
+
+首批研究已提交并push为eda6bf4，54b2e6现查仓库PRIVATE。随后：
+
+- DPR13页全部文字与页图读完，1图7表及附录A–D、参考文献；notes见 `application-dense-dpr-primary.md`。发现表2标题的分母歧义，采用§2按问题命中定义；保留SQuAD例外、train/dev/test条件、冻结资料编码器的联合训练边界。
+- ST v2.2.2固定commit f38e91e1e505fb338f03ad80a2f2b473569c7591的Transformer/Normalize全文件与SentenceTransformer限定行已读。配置疑点已静态解释：wrapper先strip/lower，Normalize.load无需文件；没有装库或执行。
+- Lab89主路线决定用直接Transformers、显式保留输入大小写、不主动trim正文、query前缀、最后层CLS、双端归一、CPUfloat32与精确扫描。此为设计，软件版本/词表/截断与fixtures仍待冻结，不声称与ST例子逐位一致。
+- 主source manifest/ledger已增至revision2，27条阅读记录；52c0fd核新3源码身份，旧DPR“未读”状态作为previous_status保留。
+- 原创几何输入与手算参考 `research/inputs/application-dense-geometry-v1.json` 已写出，含内积/平方L2不同排序、单位向量等价、共同旋转/只转查询、mask池化、toy softmax与五项拒绝边界。**输入先提交，计算脚本尚未写/运行。** 手工坐标不代表模型输出。
+
+下一步先计算并检查这个独立几何probe，然后完成真实CPU编码器依赖/模型文件/截断合同与完整Lab89设计，写1507前三节。没有新页面接入、没有权重下载或模型推理。
