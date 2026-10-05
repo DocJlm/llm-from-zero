@@ -21,7 +21,8 @@ for(const id of data.related) assert(byId.has(id),id);
 const bodyLinks=[...content.matchAll(/\]\((\/zh-cn\/[^)#]+)(?:#[^)]*)?\)/g)].map(m=>m[1]);
 for(const link of bodyLinks) assert(catalog.some(p=>p.link===link),link);
 const sections=[...content.matchAll(/^## (\d+)．/gm)].map(m=>Number(m[1]));
-assert.deepEqual(sections,[1,2,3]);
+assert.deepEqual(sections,[1,2,3,4,5]);
+assert.equal(data.code,'labs/91-grounded-answers/answers.py'); assert(fs.existsSync(data.code));
 assert.equal((content.match(/^```/gm)??[]).length%2,0);
 const noCode=content.replace(/```[\s\S]*?```/g,'').replace(/`[^`\n]*`/g,'');
 const formulas=[...noCode.matchAll(/\$\$([\s\S]*?)\$\$|(?<!\$)\$([^$\n]+)\$(?!\$)/g)];
@@ -63,12 +64,35 @@ assert.equal(probe.cases.filter(c=>!c.decode_reproduces_rendered).length,1);
 const fences=tokens.filter(t=>t.type==='fence');
 assert(fences.some(t=>t.content.trimEnd()===byCase.get('Q01-main').generation_suffix.trimEnd()));
 for(const v of ['360','343','304','4286','1536','2048']) assert(content.includes(v));
-const result={allPassed:true,date:'2026-10-06',stage:'first_three_sections_only',
+const labPath='labs/91-grounded-answers/results/reference-v1/report.json',lab=read(labPath);
+const labValidation=read('research/application-rag-lab-validation-v1.json');
+assert.equal(hash(fs.readFileSync(labPath)),labValidation.report.sha256);
+assert.equal(labValidation.status,'passed'); assert.equal(labValidation.artifacts,171);
+assert.equal(lab.counts.requests,22); assert.equal(lab.counts.authored_response_fixtures,51);
+assert.equal(lab.counts.invalid_inputs,16); assert.equal(lab.models.forward_calls,0);
+assert.equal(lab.counts.response_statuses.needs_support_review,16);
+const fixtures=fs.readFileSync('labs/91-grounded-answers/responses.jsonl','utf8').trimEnd().split('\n').map(JSON.parse);
+const jsonFences=fences.filter(t=>t.info.trim()==='json');
+assert.equal(jsonFences.length,6);
+for(const t of jsonFences) {
+  const value=JSON.parse(t.content);
+  assert(fixtures.some(f=>{try{return JSON.stringify(JSON.parse(f.raw_response))===JSON.stringify(value);}catch{return false;}}));
+}
+for(const fid of ['F02','F03','F19']) {
+  const c=read('labs/91-grounded-answers/results/reference-v1/checks/'+fid+'.json');
+  assert.equal(c.status,'needs_support_review'); assert.equal(c.deliverable,false);
+}
+const repeat=read('labs/91-grounded-answers/results/reference-v1/checks/F20.json').citations[0];
+assert.deepEqual(repeat.codepoints,[6,9]); assert.deepEqual(repeat.utf8_text_bytes,[16,23]);
+const cross=read('labs/91-grounded-answers/results/reference-v1/checks/F51.json').citations[0];
+assert.deepEqual(cross.parts.map(p=>p.raw_bytes??null),[[0,15],null,[16,31]]);
+const result={allPassed:true,date:'2026-10-06',stage:'first_five_sections_only',
  file,bytes:raw.length,sha256:hash(raw),sections,formulas:formulas.length,
  displayFormulas:formulas.filter(m=>m[1]!==undefined).length,tables:(html.match(/<table>/g)??[]).length,
  codeBlocks:tokens.filter(t=>t.type==='fence').length,solutions:0,bodyLinks,
  handEvidence:{path:handPath,sha256:hash(fs.readFileSync(handPath))},
  tokenizerEvidence:{path:probePath,sha256:hash(fs.readFileSync(probePath))},
- scope:'Partial candidate metadata/links, actual Markdown/KaTeX, saved Lab90 opening table, executed authored arithmetic and actual template/tokenizer observations. Not a complete chapter, Lab91 run, independent review, model generation, build/browser or publication.'};
+ labEvidence:{path:labPath,sha256:hash(fs.readFileSync(labPath))},
+ scope:'Partial candidate metadata/links, actual Markdown/KaTeX, saved Lab90 opening table, authored arithmetic, actual tokenizer and saved Lab91 replay/ranges/response excerpts. Not a complete chapter, independent review, model generation, build/browser or publication.'};
 fs.writeFileSync(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify(result,null,2));

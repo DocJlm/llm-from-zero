@@ -39,3 +39,13 @@ dd192e只decode保存IDs并核6702个offset、mask、source/template SHA。组�
 新增第3节讲局部ID、完整模板预算、序列化/次序和NFC边界，2609a7作者全读新增段；改“实数360”为实际输入token数，ff3219限定静态v3通过24210B/SHA993f32cefb19d23ccc1cef5a692b0da570cbdb0a7c3111e9f4a8054096f23651，20公式/8表/2围栏。runtime manifest保存五份限定源与真实probe，不把11MB词表说成全文通读。
 
 下一步在此批提交后实现Lab91 prepare/packet/citation/replay及有限检查，执行一次确定性重放并回读产物，再续写1509第4–8节/六题。重点保持JSON消息字段/序列化顺序与probe一致，R19/R20是192/193基底边界、R21/R22是360/359边界；保留E02跳过长首条后的编号。机械通过只到needs_support_review，F02/F03/F19语义错误不能被隐去。原源摘要和位置映射不等于自动语义支持。当前无待等执行session，网站仍219+7，Goal active。
+
+## 2026-10-06：Lab91实现、实际重放与正文第4–5节
+
+9f6cb4核Goal active、da72146干净，继承12个冻结输入，本轮没有修改它们。新增answers.py/replay.py/test_answers.py/prepare_tokenizer.py、README和复用Lab90的32项CPU锁。核心实现整包真实分词、超限整条排除并继续、固定保存视图/作者角色过滤、包身份、响应事件/严格JSON/Schema/引文与原件parts回查；不读取expectations.json。实现与边界见reading/application-rag-lab-author-review.md。
+
+f5bc10七组合同检查一次全通过；2587d5核四已有Qwen配置/分词文件并冻结六实现文件。acf222启动session36029，1fc4ca正式CLI exit0：22请求中13ready，51人工响应中16待支持关系审核，16异常均预期拒绝；63次完整编码核对，零权重/模型forward/API。report45809B/SHA009086b3cce6a42281b71cabb28ef6acc8cbcba38a40812d208b7a16cee978a1，除report外171文件/3601965B。内部5.82083350000903s不含import、不作模型性能。
+
+7df877用独立stdlib回读器核全部产物、原始响应、包和代码/输入身份、16引用与18来源parts；无重新分词或模型执行。R14只收E02为242token；Q01三条360；预算359只收E01/E02为302；193基底及192/193拒绝分别保留。F20/F24重复和重叠范围、F51标题/合成/正文三段原件定位正确。F02/F03/F19机械通过但语义有问题的作者观察仍保留；没有伪造语义评分。
+
+1509补第4–5节与code入口，b2abba限定静态v4通过40319B/SHAc440da924de9e4ffa013dd40735370482ce8897406fe93fb83d37fd06158b152，22公式/14表/11围栏，六JSON与保存fixture一致，0解答。下一步继续第6节协议/交付状态、第7节完整实验与CPU至多GPU设计、第8节六题解答，再做全章作者审校、正式接入/构建/限定浏览器核查。1503–1508独立复核及全书/最终公开验收仍待；不把本轮检查冒称独立审阅或正式章节。没有待等session，网站仍219+7，Goal active，持续私有同步。
