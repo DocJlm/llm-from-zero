@@ -1,0 +1,371 @@
+{
+  "schema_version": "rag-evaluation-invalid-v1",
+  "cases": [
+    {
+      "id": "I01",
+      "target": "metric_case",
+      "base": "H01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "cutoffs"
+        ],
+        "value": [
+          0
+        ]
+      },
+      "expected_code": "invalid_cutoff",
+      "purpose": "k不能为0"
+    },
+    {
+      "id": "I02",
+      "target": "metric_case",
+      "base": "H01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "cutoffs"
+        ],
+        "value": [
+          true
+        ]
+      },
+      "expected_code": "invalid_cutoff",
+      "purpose": "bool不是整数k"
+    },
+    {
+      "id": "I03",
+      "target": "metric_case",
+      "base": "H01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "grades",
+          "A"
+        ],
+        "value": true
+      },
+      "expected_code": "invalid_grade",
+      "purpose": "bool不是等级"
+    },
+    {
+      "id": "I04",
+      "target": "metric_case",
+      "base": "H01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "grades",
+          "A"
+        ],
+        "value": -1
+      },
+      "expected_code": "invalid_grade",
+      "purpose": "不接受负等级"
+    },
+    {
+      "id": "I05",
+      "target": "metric_case",
+      "base": "H01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "grades",
+          "A"
+        ],
+        "value": 1.5
+      },
+      "expected_code": "invalid_grade",
+      "purpose": "本配方只采用整数等级"
+    },
+    {
+      "id": "I06",
+      "target": "metric_case",
+      "base": "H01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "grades",
+          "A"
+        ],
+        "value": 31
+      },
+      "expected_code": "invalid_grade",
+      "purpose": "限制增益指数范围"
+    },
+    {
+      "id": "I07",
+      "target": "metric_case",
+      "base": "H01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "ranking"
+        ],
+        "value": [
+          "A",
+          "A"
+        ]
+      },
+      "expected_code": "duplicate_id_rejected",
+      "purpose": "全输入重复均拒绝"
+    },
+    {
+      "id": "I08",
+      "target": "metric_case",
+      "base": "H01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "ranking"
+        ],
+        "value": [
+          "OUTSIDE"
+        ]
+      },
+      "expected_code": "unknown_id_rejected",
+      "purpose": "宇宙外项不能计分"
+    },
+    {
+      "id": "I09",
+      "target": "metric_case",
+      "base": "H01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "grades",
+          "A"
+        ],
+        "value": null
+      },
+      "expected_code": "unjudged_labels",
+      "purpose": "未知不自动按0"
+    },
+    {
+      "id": "I10",
+      "target": "metric_case",
+      "base": "H08",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "grades",
+          "A_copy"
+        ],
+        "value": 2
+      },
+      "expected_code": "group_grade_mismatch",
+      "purpose": "同组不同等级必须先解决"
+    },
+    {
+      "id": "I11",
+      "target": "metric_case",
+      "base": "H08",
+      "mutation": {
+        "op": "delete",
+        "path": [
+          "groups",
+          "B"
+        ]
+      },
+      "expected_code": "incomplete_group_map",
+      "purpose": "全宇宙须有分组"
+    },
+    {
+      "id": "I12",
+      "target": "case_qrels_binding",
+      "base": "C01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "actor_id"
+        ],
+        "value": "teacher"
+      },
+      "expected_code": "label_binding_mismatch",
+      "purpose": "换actor不能复用qrels"
+    },
+    {
+      "id": "I13",
+      "target": "case_qrels_binding",
+      "base": "C01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "query"
+        ],
+        "value": "甲组下次计划把参数改几轮？"
+      },
+      "expected_code": "label_binding_mismatch",
+      "purpose": "换信息需求不能复用标签"
+    },
+    {
+      "id": "I14",
+      "target": "case_qrels_binding",
+      "base": "C01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "evaluation_id"
+        ],
+        "value": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected_code": "label_binding_mismatch",
+      "purpose": "版本宇宙绑定不可变"
+    },
+    {
+      "id": "I15",
+      "target": "review_binding",
+      "base": "F01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "raw_sha256"
+        ],
+        "value": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected_code": "review_binding_mismatch",
+      "purpose": "响应换字节须重新审"
+    },
+    {
+      "id": "I16",
+      "target": "review_binding",
+      "base": "F01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "packet_id"
+        ],
+        "value": "709583082514c2248af8cfce104edc7a72ee14c6854bad2662e0a589c687bf87"
+      },
+      "expected_code": "review_binding_mismatch",
+      "purpose": "另一资料包的结论不套用"
+    },
+    {
+      "id": "I17",
+      "target": "review_binding",
+      "base": "F01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "claims",
+          0,
+          "text"
+        ],
+        "value": "甲组共调整80次。"
+      },
+      "expected_code": "review_binding_mismatch",
+      "purpose": "正文与判读逐字对应"
+    },
+    {
+      "id": "I18",
+      "target": "review_binding",
+      "base": "F01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "claims"
+        ],
+        "value": []
+      },
+      "expected_code": "review_binding_mismatch",
+      "purpose": "不得漏审claim"
+    },
+    {
+      "id": "I19",
+      "target": "control_evidence",
+      "base": "C01-oracle_author_selected",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "evidence",
+          0,
+          "record_id"
+        ],
+        "value": "T10"
+      },
+      "expected_code": "control_scope_mismatch",
+      "purpose": "learner oracle禁止教师资料"
+    },
+    {
+      "id": "I20",
+      "target": "control_evidence",
+      "base": "C01-baseline",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "evidence",
+          0,
+          "text"
+        ],
+        "value": "参考答案：8"
+      },
+      "expected_code": "control_source_mismatch",
+      "purpose": "oracle不能改写原文成参考答案"
+    },
+    {
+      "id": "I21",
+      "target": "control_message",
+      "base": "C01-baseline",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "messages",
+          1,
+          "content"
+        ],
+        "value": "{\"question\":\"甲组的权重一共调了几轮？\",\"evidence\":[],\"reference_answer\":\"8\"}"
+      },
+      "expected_code": "control_message_mismatch",
+      "purpose": "标签不注入完整消息"
+    },
+    {
+      "id": "I22",
+      "target": "source_binding",
+      "base": "labs/90-fusion-reranking/results/reference-v1/report.json",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "sha256"
+        ],
+        "value": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected_code": "source_hash_mismatch",
+      "purpose": "先验来源字节"
+    },
+    {
+      "id": "I23",
+      "target": "macro_members",
+      "base": "main_macro",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "members"
+        ],
+        "value": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C08"
+        ]
+      },
+      "expected_code": "duplicate_retrieval_in_macro",
+      "purpose": "预算变体不作新查询"
+    },
+    {
+      "id": "I24",
+      "target": "metric_case",
+      "base": "H01",
+      "mutation": {
+        "op": "set",
+        "path": [
+          "binary_relevance_threshold"
+        ],
+        "value": true
+      },
+      "expected_code": "invalid_threshold",
+      "purpose": "阈值也须为真正整数"
+    }
+  ],
+  "mutation_contract": "Deep-copy specified base; set/delete path, then run named validator without modifying source files."
+}

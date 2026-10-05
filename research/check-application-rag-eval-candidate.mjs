@@ -21,7 +21,7 @@ for(const id of data.related) assert(byId.has(id));
 const bodyLinks=[...content.matchAll(/\]\((\/zh-cn\/[^)#]+)(?:#[^)]*)?\)/g)].map(m=>m[1]);
 for(const link of bodyLinks) assert(catalog.some(p=>p.link===link),link);
 const sections=[...content.matchAll(/^## (\d+)．/gm)].map(m=>Number(m[1]));
-assert.deepEqual(sections,[1,2,3]);
+assert.deepEqual(sections,[1,2,3,4]);
 const formulas=[...content.matchAll(/\$\$([\s\S]*?)\$\$|(?<!\$)\$([^$\n]+)\$(?!\$)/g)];
 for(const m of formulas) katex.renderToString(m[1]??m[2],{throwOnError:true,strict:'error',displayMode:m[1]!==undefined});
 const md=new MarkdownIt({html:true}).use(plugin,{throwOnError:true,trust:false,transformer:checkMathOutput});
@@ -39,6 +39,14 @@ assert.equal(hand.aggregation.micro_recall.fraction,'3/4');
 assert.equal(hand.aggregation.macro.precision.fraction,'1/2');
 assert.equal(hand.aggregation.macro.rr.fraction,'3/4');
 const h01=hand.cases.find(c=>c.case_id==='H01');
+for(const [id,label] of [['H01','D、B、A'],['H09','A、D、B']]) {
+  const r=hand.cases.find(c=>c.case_id===id).results.find(r=>r.k===3);
+  for(const [mode,name] of [['exp2_minus_one','指数2^r−1'],['linear','线性r']]) {
+    const g=r.gain_results[mode];
+    const row='| '+id+'：'+label+' | '+name+' | '+[g.dcg,g.idcg,g.ndcg].map(x=>x.toFixed(6)).join(' | ')+' |';
+    assert(content.includes(row),row);
+  }
+}
 for(const r of h01.results) {
   const prefix=r.k===6?'仍只有以上四项':r.ranking_prefix.join('、');
   const row='| '+r.k+' | '+prefix+' | '+r.hits+' | '+r.precision.fraction+' | '+r.recall.fraction+' |';
@@ -53,7 +61,7 @@ const manifest=read('research/manifests/application-rag-eval-sources.json');
 for(const spec of manifest.records) {
   const bytes=fs.readFileSync(spec.path); assert.equal(hash(bytes),spec.sha256); assert.equal(bytes.length,spec.bytes);
 }
-const result={allPassed:true,date:'2026-10-06',stage:'first_three_sections_only',file,
+const result={allPassed:true,date:'2026-10-06',stage:'first_four_sections_only',file,
   bytes:raw.length,sha256:hash(raw),sections,formulas:formulas.length,
   displayFormulas:formulas.filter(m=>m[1]!==undefined).length,tables:(html.match(/<table>/g)??[]).length,
   codeBlocks:tokens.filter(t=>t.type==='fence').length,solutions:0,bodyLinks,

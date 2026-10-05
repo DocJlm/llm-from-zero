@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：1503–1509已接入，220内容+7导航。1510完成前三节16373B/SHA34288cdec0ca11f66423efe802ca462189b827edeb3cf1010ebc637733a98b58，六公式/六表静态v2通过；17采用对象已实际阅读并校SHA（RAGAs九页、Stanford四页、固定NIST六文件、Datawhale六对象复读去重，Phoenix图仍partial）。f4548fb先提交十原创算例后执行Fraction/80位Decimal核对：结果94350B/SHA9d4bf7b2b619d529e3defbf1623bc3362fff9bd773781ac3adb89d1b2d08a6e2，宏Recall5/6与微3/4、不同gain等边界已存。下一步从第4节nDCG继续，随后闭合并冻结Lab92全部输入/标签/判读/对照/异常合同，再实现与第5–8节/六解答；Lab92目录尚未创建，不跳1511。见application-rag-eval-progress.md末尾及intake-design/source-ledger/primary-notes/teaching-notes。无待等session或新模型/API/云费用；1503–1509独立复核与全书/公开验收仍待，Goal active，仓库PRIVATE，持续同步。迁移正文以下保留旧断点。
+> **2026-10-06续作定位**：1503–1509已接入，220内容+7导航。1510候选完成第1–4节24232B/SHA9ef2efeb623ffe7fbda42d069dbd5eda83292685528b2350b18fc1b9f815619d，14显示公式/9表静态v3通过。17采用对象实际阅读范围与十原创算例实算见source-ledger及progress旧记录；没有新增模型质量结论。Lab92的13份输入已创建并在实现前冻结：13案例/20作者响应/10作者逐条判读/24设计对照/24异常/10数学例，68来源SHA通过，见application-rag-eval-lab-freeze.json。下一步先提交该冻结批，再实现离线评分器、实际检查保存输出，续写第5–8节/六解答；不跳1511。F03整包支持但引用不支持、F06空claims比例为空、F19主claim与原子事实分母分开；对照仅精确消息设计，未重新tokenize或生成，尚无模型效果分差。无待等session；Goal active，仓库维持私有备份，1503–1509独立复核及全书/公开验收仍待。迁移正文以下保留旧断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
