@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：1511《多走几步以后，怎样让过程停得下来》已正式接入，222内容+7导航。正式59292B/SHA3b59a8785fee6d840a7bd6b24e1b60df68760a459b6b0634d6454c9f72ddfc4d；八节六完整解答、58公式/13显示式、一Mermaid图。作者全文审校、静态、唯一生产构建21ba1c（142.02秒）及573707限定浏览器接收通过：桌面/手机全部解答/公式、5/14超宽容器横移、524字符复制、收藏/1300px及5%进度恢复、搜索/1510/首页导航；九图亲看，e4514f会话已关闭。Lab93此前be09256已私有同步，179冻结输入、70保存run/639非report产物不变；本批只读取原结果及新增两条小型内存预算变体，模型请求0。具体见research/application-agent-control-{progress.md,integration.json,source-acceptance.json,browser-review.md}。84ba88现查仓库PRIVATE；本批继续私有提交push，未公开。下一步按research/curriculum-applications.md研究1512“一个任务跨几轮，靠什么接着做”的上下文、状态、记忆与恢复，闭合Lab94后写作；尚无1512正文/实验。独立复核1503–1511及全书最终门槛仍待，Goal active。下方迁移正文保留历史断点。
+> **2026-10-06续作定位**：1511《多走几步以后，怎样让过程停得下来》已随506d66e私有push，站点222内容+7导航；正式59292B/SHA3b59a8785fee6d840a7bd6b24e1b60df68760a459b6b0634d6454c9f72ddfc4d。作者全文审校、静态、唯一生产构建21ba1c（142.02秒）与限定桌面/手机验收573707通过，九图亲看，会话已关闭。Lab93原179输入/70run/639产物不变，模型请求0。其后已进入1512“一个任务跨几轮，靠什么接着做”：两篇现存官方工程文章全文及两图/GIF五帧接读、固定harness七文件复读、八节六題起步设计已落盘；4fce18记录12对象，唯一文章新增数0。下一步先复读Datawhale8/9完整中文正文、练习与采用的伴随代码/Notebook/图，再补持久化/事务原始合同，闭合Lab94全部输入后实现。1512尚无正文和Lab94目录；勿重跑旧Lab或把取得快照当已读。当前以research/application-task-state-progress.md、reading/application-task-state-intake-design.md及research/application-task-state-research-acceptance.json接续；1511详情见application-agent-control-progress.md及integration.json。仓库仍PRIVATE，全书及1503–1511独立复核未完成，Goal active，继续有意义批次commit/push，完整首版前不公开。下方迁移正文保留历史断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
