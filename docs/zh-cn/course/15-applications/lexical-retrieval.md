@@ -10,6 +10,7 @@ prerequisites:
     title: 把资料做成能更新、能追溯的索引
     link: /zh-cn/course/15-applications/traceable-index
 related:
+  - course-retrieval-vectors
   - course-tokenizers-bpe
   - course-data-provenance
 goals:

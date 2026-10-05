@@ -11303,6 +11303,7 @@
       }
     ],
     "related": [
+      "course-retrieval-vectors",
       "course-tokenizers-bpe",
       "course-data-provenance"
     ],
@@ -11343,5 +11344,66 @@
     ],
     "slug": "course/15-applications/lexical-retrieval",
     "link": "/zh-cn/course/15-applications/lexical-retrieval"
+  },
+  {
+    "id": "course-retrieval-vectors",
+    "title": "怎样把问题和段落变成可比较的向量",
+    "description": "从没有共同词项的问句开始，沿着分词、上下文表示和池化得到检索向量，再手算内积、余弦与距离，明确表示和索引的适用边界。",
+    "kind": "course",
+    "part": "第十五编 · 把模型接成能用的学习助手",
+    "order": 1507,
+    "prerequisites": [
+      {
+        "id": "course-lexical-retrieval",
+        "title": "先做一个不用神经网络的检索器",
+        "link": "/zh-cn/course/15-applications/lexical-retrieval"
+      }
+    ],
+    "related": [
+      "course-token-embeddings",
+      "course-traceable-index"
+    ],
+    "goals": [
+      "分清token向量、上下文表示和整段检索向量",
+      "明确查询与资料各自的输入规则及兼容条件",
+      "手算内积、余弦和平方L2，并保留归一化的前提",
+      "从训练目标理解相关片段为什么可能靠近",
+      "保存编码器、文本、截断与向量的可追溯身份"
+    ],
+    "code": "labs/89-retrieval-vectors/retrieval.py",
+    "sources": [
+      {
+        "title": "Sentence-BERT — Sentence Embeddings using Siamese BERT-Networks",
+        "url": "https://aclanthology.org/D19-1410/",
+        "version": "EMNLP-IJCNLP 2019正式11页；全文文字与页图，含2图7表"
+      },
+      {
+        "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+        "url": "https://aclanthology.org/2020.emnlp-main.550/",
+        "version": "EMNLP 2020正式13页；全文、1图7表与附录A–D"
+      },
+      {
+        "title": "BAAI bge-small-zh-v1.5 — model card and configuration",
+        "url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/tree/7999e1d3359715c523056ef9478215996d62a620",
+        "version": "固定模型revision；直接Transformers路线，CLS pooling，不等同于所有SDK示例"
+      },
+      {
+        "title": "Faiss — MetricType and distances",
+        "url": "https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances",
+        "version": "2026-10-05文章正文快照；平方L2、内积与归一化关系"
+      },
+      {
+        "title": "Sentence Transformers — Transformer wrapper",
+        "url": "https://github.com/huggingface/sentence-transformers/blob/f38e91e1e505fb338f03ad80a2f2b473569c7591/sentence_transformers/models/Transformer.py",
+        "version": "v2.2.2单文件全文及同版本Normalize、限定loader源码，用于解释历史输入差异"
+      },
+      {
+        "title": "Faiss — Index families and choosing an index",
+        "url": "https://github.com/facebookresearch/faiss/wiki/Faiss-indexes",
+        "version": "2026-10-06固定快照；采用方法表与Flat、IVF、HNSW小节，辅读官方选择指南文字"
+      }
+    ],
+    "slug": "course/15-applications/retrieval-vectors",
+    "link": "/zh-cn/course/15-applications/retrieval-vectors"
   }
 ]
