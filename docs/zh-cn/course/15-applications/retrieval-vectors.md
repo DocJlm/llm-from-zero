@@ -10,6 +10,7 @@ prerequisites:
     title: 先做一个不用神经网络的检索器
     link: /zh-cn/course/15-applications/lexical-retrieval
 related:
+  - course-fusion-and-reranking
   - course-token-embeddings
   - course-traceable-index
 goals:

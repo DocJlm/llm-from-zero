@@ -1021,3 +1021,7 @@ Lab86两件本地工具、准入/ID复用/来源绑定/预算/未知停止/最�
 ## 2026-10-06：Lab90完整CPU融合/重排结果
 
 cd1c656先冻结，之后实现并通过7组测试与唯一正式CLI。35请求、71评分pair、47异常，316产物/10448token注释/222来源片段回读通过。保存Q01错误组别靠前、Q04定义高于数值、Q08无答案仍排序；未调参或换模型掩盖失败。针对性修正report相对路径与可重复测试的可选证据保存，原代码/日志/SHA保留，没有重跑已通过模型。1508候选仍前三节，下一步写后五节六题；218+7站点不变，PRIVATE。证据在application-rerank-progress.md、lab-author-review.md和lab-validation-v2.json。
+
+### 2026-10-06：1508融合与重排正式接入
+
+作者全章审读8节/6解答，真实CPU失误不隐藏；正式60546B/SHAa90ce5f3d1d1309edce5b1a744c3a89e1e85c18ca3e36394b4064bf0fd9cca4b，219内容+7导航。唯一生产构建13e632 exit0，限定浏览器249调用、桌面/手机28公式、3/31宽容器真实横移、501字符复制/收藏/书签/搜索/页脚/首页通过，五截图亲看。保留静态mathrm及viewport检查器失败/修正过程，不冒称独立复核或全书验收。见application-rerank-{source-acceptance,integration,browser}.json、progress及browser-review.md。下一章1509接完整RAG；私有同步，未公开。
