@@ -10,6 +10,7 @@ prerequisites:
     title: 让回答成为程序能检查的数据
     link: /zh-cn/course/15-applications/structured-output
 related:
+  - course-traceable-index
   - course-application-client
   - course-organizing-prompts
   - course-checking-answer-evidence
