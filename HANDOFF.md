@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：迁移正文保留旧断点。1503–1507已接入，218内容+7导航，独立复核/全书验收仍待。1508仅完成前三节（12公式/8表，static-v3），Lab90完整输入先提交cd1c656后实现；七组测试和唯一正式CPU CLI均exit0，保存35请求/71pair/47异常，316产物回读通过。测试证据保存方式已修复为默认不写/显式新路径，原SHA和副本保留；模型失败排名不隐藏。见research/application-rerank-progress.md末尾、lab-author-review.md、lab-validation-v2.json、chapter-evidence.json。下一步用已存真实结果续写4–8节及六题，再审校接入；无需重跑旧模型。探查/测试/CLI均终止，旧preview续用前现查。仓库PRIVATE，Goal active，继续私有commit/push，完整首版验收后公开。
+> **2026-10-06续作定位**：1503–1507已接入，218内容+7导航；1508八节六题作者审读与完整静态通过，60966B/SHA8010dd2a66905011ed19c2574e66243f47e199311788da8b3664502416590402，28公式/18表/14围栏。Lab90七组测试及一次CPU运行已保存35请求/71pair/47异常，316产物已核，本次只读结果不重跑模型。见application-rerank-source-acceptance.json、progress与course-author-review。下一步正式接入219页、构建及桌面/移动端网页检查；1503–1508独立复核和全书/公开验收仍待。仓库PRIVATE，Goal active，继续私有commit/push。旧preview续用前现查。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
