@@ -1044,3 +1044,7 @@ Lab93先冻结179输入、再实现并保存70run/639非report产物；正文基
 ### 2026-10-06：1512跨轮状态与记忆起步
 
 1511已506d66e私有同步。1512完成两篇当前官方工程文章全文接读、两图和harness动画五帧查看、旧固定实现七文件复读；既有文章去重计数0，未把Datawhale旧台账算新原文阅读。4fce18保存12对象身份与边界，八节六题和Lab94合同需求落盘。下一步复读Datawhale8/9及采用代码、补持久化一手合同，再冻结实验输入。尚无1512正文/Lab94实现，不做新构建或模型运行。见application-task-state-progress.md、reading/application-task-state-primary-notes.md和research-acceptance.json；Goal active，全书私有制作继续。
+
+### 2026-10-06：1512相关教材与代码接读收口
+
+Datawhale hello-agents固定版本第8/9章2079/2819行全文、十组全部练习、七采用脚本与三图本轮接读完成；12对象SHA核对，七文件只做AST解析，无上游/模型/API执行。区分正文固定流与配套FunctionCallAgent，不将统计/摘要当恢复验收。SQLite/Python四官方文档已取得，采用合同仍待范围阅读。详细见application-task-state-progress.md和datawhale-ledger/notes；Lab94输入尚未冻结，1512无正文，222+7站点和私有发布边界不变。
