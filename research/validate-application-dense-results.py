@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "labs/89-retrieval-vectors/results/reference-v1"
@@ -33,10 +34,18 @@ for row in freeze["files"]:
     raw = (BASE/"inputs"/Path(row["path"]).name).read_bytes()
     assert len(raw) == row["bytes"] and sha(raw) == row["sha256"]
 run = read(ROOT/"research/application-dense-run-v1.json")
+documentation_updates = []
 for row in run["sources"]:
-    for path in [ROOT/row["path"], BASE/"inputs"/Path(row["path"]).name]:
+    # The saved README is part of the original run. Later setup prose does not rerun the encoder.
+    for path in [BASE/"inputs"/Path(row["path"]).name]:
         raw = path.read_bytes()
         assert len(raw) == row["bytes"] and sha(raw) == row["sha256"]
+    current = (ROOT/row["path"]).read_bytes()
+    if Path(row["path"]).suffix==".py":
+        assert len(current)==row["bytes"] and sha(current)==row["sha256"]
+    elif sha(current)!=row["sha256"]:
+        documentation_updates.append({"path":row["path"],"run_sha256":row["sha256"],
+                                      "current_sha256":sha(current),"changes_do_not_modify_runtime_source":True})
 
 encodings = {}
 position_count = 0
@@ -164,7 +173,9 @@ result = {"status":"saved_artifacts_verified_without_model_rerun",
           "transformed_candidate_occurrences_explicitly_unmapped":transformed_views,
           "invalid_count":len(invalid),"tokenizer_cases":len(token_cases),
           "observations":observations,"independent_review":False,"model_rerun":False}
-path = ROOT/"research/application-dense-lab-validation.json"
+result["documentation_updates"] = documentation_updates
+result["validator_sha256"] = sha(Path(__file__).read_bytes())
+path = ROOT/(sys.argv[1] if len(sys.argv)>1 else "research/application-dense-lab-validation.json")
 assert not path.exists()
 path.write_bytes((json.dumps(result,ensure_ascii=False,indent=2)+"\n").encode())
 print(json.dumps({k:v for k,v in result.items() if k!="observations"},ensure_ascii=False))

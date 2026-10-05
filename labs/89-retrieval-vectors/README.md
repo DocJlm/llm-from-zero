@@ -4,18 +4,21 @@
 
 ## 准备与运行
 
-仓库内准备记录位于research/manifests/application-dense-runtime.json。BGE-small-zh-v1.5固定revision7999e1d3359715c523056ef9478215996d62a620；六份本地模型文件按config.json中的路径/大小/SHA检查，权重不随Git提供。模型卡许可MIT，来源为https://huggingface.co/BAAI/bge-small-zh-v1.5 。模型文件准备可参考research/acquire-application-dense-weights.py与既有来源脚本；这些脚本拒绝覆盖固定快照，不是可任意重复运行的安装器。
+BGE-small-zh-v1.5固定revision7999e1d3359715c523056ef9478215996d62a620，模型卡许可MIT，[来源与固定文件](https://huggingface.co/BAAI/bge-small-zh-v1.5/tree/7999e1d3359715c523056ef9478215996d62a620)。权重不随Git提供；prepare_model.py仅用Python标准库，从此revision下载config.json规定的六份文件，逐一核大小和SHA。已有正确文件直接复用，已有不符文件会报错并保留，不静默覆盖；无需先运行论文采集脚本。
 
 当前锁定运行路线为Windows x64、CPython3.13，使用独立环境：
 
 ```powershell
 python -m venv .venv-dense
+.\.venv-dense\Scripts\python.exe -X utf8 -B labs/89-retrieval-vectors/prepare_model.py
 .\.venv-dense\Scripts\python.exe -m pip install --require-hashes --only-binary=:all: -r labs/89-retrieval-vectors/requirements-win-cpu.lock.txt
 .\.venv-dense\Scripts\python.exe -X utf8 -B -m unittest discover -s labs/89-retrieval-vectors -p test_retrieval.py -v
 .\.venv-dense\Scripts\python.exe -X utf8 -B labs/89-retrieval-vectors/retrieval.py --out labs/89-retrieval-vectors/results/my-first-run
 ```
 
 已经准备过环境时直接使用，不需每次重建。测试中的真实模型前向会花时间；可设置LAB89_TEST_REPORT为一个新JSON路径保存单条/批量对照的完整向量。其他系统需要另建并验证依赖锁，不能把此Windows wheel文件当跨平台安装方案。
+
+模型文件合计约96.4MB，另需下载Python依赖，文件大小不等于运行峰值内存。prepare_model.py可再次运行以核对已有文件；加--check-only则只做离线检查。损坏文件报错后，应先确认配置与路径，再由读者自行移开该文件后重试；脚本不会替换它。成功下载的其他文件可继续复用。
 
 --out必须是新目录，参数不接受缩写或重复。绑定失败发生在创建输出前；运行中失败保留failure.json且没有成功report，不删除旧结果重试。
 
