@@ -1,0 +1,90 @@
+{
+  "status": "design_only_not_executed",
+  "model": {
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "directory": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca"
+  },
+  "model_files": [
+    {
+      "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/config.json",
+      "bytes": 726,
+      "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+    },
+    {
+      "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/generation_config.json",
+      "bytes": 239,
+      "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+    },
+    {
+      "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer_config.json",
+      "bytes": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    {
+      "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    }
+  ],
+  "weight_identity_from_previous_manifest": {
+    "source_manifest": {
+      "path": "research/manifests/inference-local-qwen-artifacts.json",
+      "bytes": 16470,
+      "sha256": "7ccb5cf9a35ee49f1563d0f93a9afe54c57d672472e05a4180ab8bb03d80bc48"
+    },
+    "filename": "model.safetensors",
+    "bytes": 1503300328,
+    "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+  },
+  "request_ids": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R09",
+    "R10"
+  ],
+  "generation": {
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 0,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643,
+    "return_new_tokens_only": true,
+    "strip_or_fix_json": false,
+    "repeat_attempts": 0
+  },
+  "CPU": {
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 2,
+    "batch_size": 1,
+    "eval": true,
+    "inference_mode": true
+  },
+  "single_GPU": {
+    "device": "explicitly record actual GPU",
+    "baseline_dtype": "float32",
+    "alternative_dtype": "supported BF16 in a separate run, not implied equivalent",
+    "timing": "synchronize device; separate loading, prefill/decode if instrumented, and host processing",
+    "measure": [
+      "peak_allocated_and_reserved_memory",
+      "raw_output",
+      "exact_input_ids",
+      "stop_reason",
+      "quality_review"
+    ]
+  },
+  "multi_GPU": {
+    "mode": "request-level independent replicas",
+    "assignment": "stable request_id sharding",
+    "merge": "one complete result per original request; preserve errors, do not silently drop failed shards",
+    "training": "not performed; original RAG joint training is a separate architecture/objective"
+  },
+  "scope": "Executable experiment specification only; default Lab91 replays authored responses. No weights downloaded, model benchmark, API or cloud cost."
+}

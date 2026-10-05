@@ -21,7 +21,7 @@ for(const id of data.related) assert(byId.has(id),id);
 const bodyLinks=[...content.matchAll(/\]\((\/zh-cn\/[^)#]+)(?:#[^)]*)?\)/g)].map(m=>m[1]);
 for(const link of bodyLinks) assert(catalog.some(p=>p.link===link),link);
 const sections=[...content.matchAll(/^## (\d+)．/gm)].map(m=>Number(m[1]));
-assert.deepEqual(sections,[1,2]);
+assert.deepEqual(sections,[1,2,3]);
 assert.equal((content.match(/^```/gm)??[]).length%2,0);
 const noCode=content.replace(/```[\s\S]*?```/g,'').replace(/`[^`\n]*`/g,'');
 const formulas=[...noCode.matchAll(/\$\$([\s\S]*?)\$\$|(?<!\$)\$([^$\n]+)\$(?!\$)/g)];
@@ -46,11 +46,29 @@ assert.deepEqual(hand.retrieval_logit_nll_gradient.map(r=>r.fraction),['1/5','-1
 for(const r of hand.gradient_finite_difference) assert(r.absolute_error<1e-8);
 for(const value of ['0.048','0.072','0.12','0.2352','0.56','0.42','3/25','147/625'])
   assert(content.includes(value),value);
-const result={allPassed:true,date:'2026-10-06',stage:'first_two_sections_only',
+const probePath='research/results/application-rag-tokenizer-v1.json',probe=read(probePath);
+const validation=read('research/application-rag-tokenizer-validation.json');
+assert.equal(hash(fs.readFileSync(probePath)),validation.probe.sha256);
+assert.equal(hash(fs.readFileSync(probe.input.path)),probe.input.sha256);
+assert.equal(hash(fs.readFileSync('research/probe-application-rag-tokenizer.py')),probe.script_sha256);
+assert.equal(validation.token_offsets_checked,6702);
+assert.equal(probe.model_execution,false); assert.equal(probe.tokenizer_execution,true);
+assert.equal(probe.cases.length,9);
+const byCase=new Map(probe.cases.map(c=>[c.id,c]));
+assert.equal(byCase.get('Q01-main').input_tokens,360);
+assert.equal(byCase.get('Q01-main').content_count_sum,343);
+assert.equal(byCase.get('Q01-compact-json').input_tokens,304);
+assert.equal(byCase.get('long-first-short-second').input_tokens,4286);
+assert.equal(probe.cases.filter(c=>!c.decode_reproduces_rendered).length,1);
+const fences=tokens.filter(t=>t.type==='fence');
+assert(fences.some(t=>t.content.trimEnd()===byCase.get('Q01-main').generation_suffix.trimEnd()));
+for(const v of ['360','343','304','4286','1536','2048']) assert(content.includes(v));
+const result={allPassed:true,date:'2026-10-06',stage:'first_three_sections_only',
  file,bytes:raw.length,sha256:hash(raw),sections,formulas:formulas.length,
  displayFormulas:formulas.filter(m=>m[1]!==undefined).length,tables:(html.match(/<table>/g)??[]).length,
  codeBlocks:tokens.filter(t=>t.type==='fence').length,solutions:0,bodyLinks,
  handEvidence:{path:handPath,sha256:hash(fs.readFileSync(handPath))},
- scope:'Partial candidate metadata/links, actual Markdown/KaTeX, saved Lab90 opening table and executed authored arithmetic identities. Not a complete chapter, Lab91, independent review, model run, build/browser or publication.'};
+ tokenizerEvidence:{path:probePath,sha256:hash(fs.readFileSync(probePath))},
+ scope:'Partial candidate metadata/links, actual Markdown/KaTeX, saved Lab90 opening table, executed authored arithmetic and actual template/tokenizer observations. Not a complete chapter, Lab91 run, independent review, model generation, build/browser or publication.'};
 fs.writeFileSync(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify(result,null,2));

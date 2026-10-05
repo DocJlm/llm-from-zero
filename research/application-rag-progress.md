@@ -28,3 +28,14 @@ ed8714/a8e8ca/7a35ce完整复读all-in-rag两篇与四份配套代码。6fa611�
 546147核7f95d71干净，上一回合为progress。5ebc05/57c544回读固定Qwen3-0.6B@c1899de289a04d12100db370d81485cdf75e47ca的两配置、完整tokenizer_config和Jinja；本地无权重，不冒称模型加载。0ea91d核四文件SHA并生成九条完整模板探查输入（28755B/SHA98559a3cdd7e6fb5cb9ef2c17fa6c372f2c70f9fb298dcc3645da19da0c4923c），包含原Q01、次序/序列化/模板开关、空证据、长首条、字面token与Unicode。
 
 packet-contract-design闭合初步职责：完整消息真分词，2048操作上限/预留512；逐条试装超限可继续后续短条；模型输出claims及quote/occurrence，由程序确定码点/字节位置，不要求模型数准span。支持关系仍独立审核，author fixture不当模型成绩。此批仅设计和输入，待先提交后执行tokenizer；Lab91完整矩阵与实现仍未发生。
+## 2026-10-06：真实模板预算、NFC与Lab91完整输入
+
+3335909先提交九条输入后，session70546在762ace结束exit0；实际Q01完整360token、content合计343，紧凑304、逆序360、thinking true356、无生成前缀353、空资料193、长首条+短条4286。结果603095B/SHAf52b2ae48effc2160a5ba053bdea7ea19fdd2700b3b0f59fbf176668b921895c。只有模板/分词，没有权重/模型生成；脚本1.248s从import后开始，不作模型性能。
+
+dd192e只decode保存IDs并核6702个offset、mask、source/template SHA。组合重音例原文e+重音变为é，全部decode等于NFC(rendered)；不能覆盖原件。字面im_start在user_content成为ID151644，故有限Lab91主合同明确拒绝三种角色边界字面，不声称一般提示注入安全。
+
+2361f5生成Lab91：22请求、51完整人工响应、16异常、8个Lab90来源及10条author记录。973e93做meta-schema/ID引用/源身份检查，不是响应执行。首轮9b48a9因rejected没有history失败，28be43现查后保存null，失败时目录未创建。生成设计的weight SHA与source manifest身份分开，未下载权重。5b5ced/9770fd核S3前三条ADDED/CODE/C01-card-v2；2c21fc/07acf6读Lab87 normalize/跨度及导入初始化，17655b补六份固定原件/manifest/normalizer/schema身份，避免把LF文本内偏移直接当CRLF原字节。最终冻结12输入文件，尚无实现/运行。
+
+新增第3节讲局部ID、完整模板预算、序列化/次序和NFC边界，2609a7作者全读新增段；改“实数360”为实际输入token数，ff3219限定静态v3通过24210B/SHA993f32cefb19d23ccc1cef5a692b0da570cbdb0a7c3111e9f4a8054096f23651，20公式/8表/2围栏。runtime manifest保存五份限定源与真实probe，不把11MB词表说成全文通读。
+
+下一步在此批提交后实现Lab91 prepare/packet/citation/replay及有限检查，执行一次确定性重放并回读产物，再续写1509第4–8节/六题。重点保持JSON消息字段/序列化顺序与probe一致，R19/R20是192/193基底边界、R21/R22是360/359边界；保留E02跳过长首条后的编号。机械通过只到needs_support_review，F02/F03/F19语义错误不能被隐去。原源摘要和位置映射不等于自动语义支持。当前无待等执行session，网站仍219+7，Goal active。

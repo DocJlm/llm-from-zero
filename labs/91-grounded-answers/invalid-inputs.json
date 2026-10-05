@@ -1,0 +1,115 @@
+[
+  {
+    "id": "I01",
+    "kind": "request_patch",
+    "base_request": "R01",
+    "patch": {
+      "actor_id": "teacher"
+    },
+    "expected": "source_request_mismatch"
+  },
+  {
+    "id": "I02",
+    "kind": "request_patch",
+    "base_request": "R01",
+    "patch": {
+      "query": "乙组等待多久？"
+    },
+    "expected": "source_request_mismatch"
+  },
+  {
+    "id": "I03",
+    "kind": "request_patch",
+    "base_request": "R01",
+    "patch": {
+      "input_token_limit": 1537
+    },
+    "expected": "invalid_budget"
+  },
+  {
+    "id": "I04",
+    "kind": "request_patch",
+    "base_request": "R01",
+    "patch": {
+      "input_token_limit": true
+    },
+    "expected": "invalid_budget"
+  },
+  {
+    "id": "I05",
+    "kind": "request_patch",
+    "base_request": "R01",
+    "patch": {
+      "unknown": 1
+    },
+    "expected": "request_schema"
+  },
+  {
+    "id": "I06",
+    "kind": "request_patch",
+    "base_request": "R01",
+    "patch": {
+      "source_key": "missing"
+    },
+    "expected": "unknown_source"
+  },
+  {
+    "id": "I07",
+    "kind": "request_patch",
+    "base_request": "R01",
+    "patch": {
+      "allow_historical": true
+    },
+    "expected": "request_schema"
+  },
+  {
+    "id": "I08",
+    "kind": "source_bytes_tamper",
+    "source": "toy-learner-Q01-main",
+    "expected": "source_hash_mismatch"
+  },
+  {
+    "id": "I09",
+    "kind": "template_tamper",
+    "expected": "configuration_hash_mismatch"
+  },
+  {
+    "id": "I10",
+    "kind": "model_file_binding_tamper",
+    "expected": "model_file_hash_mismatch"
+  },
+  {
+    "id": "I11",
+    "kind": "output_already_exists",
+    "expected": "output_exists"
+  },
+  {
+    "id": "I12",
+    "kind": "raw_invalid_utf8",
+    "raw_hex": "ff",
+    "expected": "response_input_rejected"
+  },
+  {
+    "id": "I13",
+    "kind": "raw_bom",
+    "raw_hex": "efbbbf7b7d",
+    "expected": "response_input_rejected"
+  },
+  {
+    "id": "I14",
+    "kind": "envelope_unknown_event",
+    "base_fixture": "F01",
+    "event": "done",
+    "expected": "response_input_rejected"
+  },
+  {
+    "id": "I15",
+    "kind": "rendered_packet_tamper",
+    "expected": "packet_hash_mismatch"
+  },
+  {
+    "id": "I16",
+    "kind": "source_registry_tamper",
+    "expected": "packet_hash_mismatch"
+  }
+]
