@@ -1,0 +1,80 @@
+{
+  "date": "2026-10-06",
+  "status": "bounded_saved_probes_checked_batch_difference_explained",
+  "input_commit": "77130b1",
+  "inputs_unchanged_since_commit": true,
+  "case_count": 13,
+  "encoded_cases": 11,
+  "recorded_truncation_errors": {
+    "long_query_only_second": "Truncation error: Sequence to truncate too short to respect the provided max_length",
+    "tiny_budget": "Truncation error: Sequence to truncate too short to respect the provided max_length"
+  },
+  "token_annotations_checked": 3449,
+  "tokenizer_rerun_by_validator": false,
+  "model_loading_or_forward": false,
+  "batch_difference": {
+    "case": "empty_document",
+    "single_active_length": 9,
+    "batch_active_length": 11,
+    "cause": "Transformers4.57.3 _encode_plus uses truthiness of text_pair; empty string takes single-sequence path.",
+    "not_relaxed_to_pass": "Original failed assertion/source preserved; new diagnostic records the difference."
+  },
+  "new_source_reading": [
+    {
+      "path": ".references/application-rerank-sources/transformers-4.57.3/tokenization_utils_fast.py",
+      "bytes": 41383,
+      "sha256": "558e454ee6850e90e8bc5d1782e35878dfda1da9bfdf997ae113fa7ff771a0f3",
+      "scope": "603-665 only, _encode_plus complete; next method opening only",
+      "evidence": "556d83"
+    },
+    {
+      "path": ".references/application-rerank-sources/transformers-4.57.3/modeling_xlm_roberta.py",
+      "scope": "77-140 and1537-1561; adopted embedding position path/function, adjacent export list only",
+      "evidence": "556d83"
+    }
+  ],
+  "original_surface_limit": "Native offsets are bounded raw slices, not guaranteed complete normalization alignment: combining-accent example excludes the accent in [7,9).",
+  "literal_pad_limit": "Native tokenizer attention1 for literal pad, while model position helper tests id==pad; model forward not executed.",
+  "artifacts": [
+    {
+      "path": "research/application-rerank-hand-inputs.json",
+      "bytes": 1368,
+      "sha256": "bbf2d8b79d999620871ec1d4911d35c311443790bd72641367e7b3601ecd7f79"
+    },
+    {
+      "path": "research/application-rerank-tokenizer-inputs.json",
+      "bytes": 9975,
+      "sha256": "1a1b6755ebe3cdd87705e1d9a43cbe6d6a12ef56068a242e22d8e64b332d2ddb"
+    },
+    {
+      "path": "research/application-rerank-hand-probe.py",
+      "bytes": 3834,
+      "sha256": "04aed722b5da242e4b4f583ede2791bc995ff291df2ad522a5099a1bc812b880"
+    },
+    {
+      "path": "research/application-rerank-tokenizer-probe.py",
+      "bytes": 7577,
+      "sha256": "e1c391d29f1f59fb12b4ad41cac8b671d6654c9afac36890fc8275a55e6927f8"
+    },
+    {
+      "path": "research/results/application-rerank-hand-v1.json",
+      "bytes": 8020,
+      "sha256": "6d333ae89a7d4c01f851680ca5a47d2b7d94be1e2acf7cbfc0562463818c1ee7"
+    },
+    {
+      "path": "research/results/application-rerank-tokenizer-v2.json",
+      "bytes": 1269943,
+      "sha256": "5767f330c245161c7d83a0849b33770e94cc9522784fd37b98c59ca5cfc54604"
+    },
+    {
+      "path": "research/results/application-rerank-tokenizer-v1-source.py",
+      "bytes": 7109,
+      "sha256": "507946bf9fe454e490a98a501a306e572bca9b3ed63fa521250056ca6fff5a31"
+    },
+    {
+      "path": "research/results/application-rerank-tokenizer-v1-failure.json",
+      "bytes": 568,
+      "sha256": "567cd14eefa08c3b86f07c2cea2b39846c281f5587c1aa63cc060606fe3bb74d"
+    }
+  ]
+}

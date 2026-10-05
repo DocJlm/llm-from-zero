@@ -1011,3 +1011,8 @@ Lab86两件本地工具、准入/ID复用/来源绑定/预算/未知停止/最�
 ## 2026-10-06：1507向量检索正式接入
 
 1507八节六题与Lab89实际CPU结果接入，目录218内容+7导航。正式源67503B，35显示公式；4c9c97静态、cdbdfd生产构建、9dc2aa限定网页证据接收通过。桌面/窄屏六解答、2/23横向容器、559字符完整复制、收藏/1300px恢复、搜索和导航实际检查，五图亲看；213原始调用保留异步搜索过早断言及页脚定位修正。独立复核仍待，PRIVATE未发布。详细范围见application-dense-browser-review.md与integration.json。下一章1508融合/重排，遵循curriculum-applications.md。
+
+
+## 2026-10-06：1508来源、前三节与真实分词边界
+
+77130b1先提交RRF/BERT原文接读、Datawhale具体记录和限定输入；本批写前三节17314B/12公式/8表静态通过。13tokenizer病例保留首次断言失败，实际发现空B单条9/批量11token；源码解释、3449注释回读及原始结果保存。BGE-reranker-base权重1,112,206,140B下载核SHA，只查头未前向。Lab90具体设计落盘、完整输入待冻结，后五节和六题待写。站点仍218+7，PRIVATE未发布；详见application-rerank-progress.md及runtime/source manifests。

@@ -13,3 +13,15 @@ fc9b88准备RRF论文、BERT reranking v5、BGE-reranker-base固定配置/分词
 af6a8c生成21条具体来源记录与两个专题笔记。34857f写出原创手算输入与13条完整tokenizer输入，五文件SHA绑定；探查脚本和运行还没发生。接读设计列出八节六题及Lab90要冻结的合同，目前未创建Lab90或1508正式正文。
 
 下一步在本批输入提交之后实现限定tokenizer/手算探查，保存真实结果，然后写1508正文并冻结完整Lab90输入。优先复用Lab89已存完整向量，在同一当前允许集合上执行词法/稠密候选；重排模型路线需独立固定输入合同与权重，不以期望排名筛选模型。Goal active，继续私有commit/push。
+
+## 2026-10-06：真实分词边界、前三节和权重准备
+
+77130b1已把来源/限定输入先提交并push。cebc47完成原创Fraction RRF、重复路/分数单位反例、候选上界和稳定BCE算术；不是模型结果。1508候选前三节已经写出并作者分段复读（b03f91、7d2569、6b57d8），17314B/SHA ee776a8e834a5b2e7fc40b1dff11daf20f30acef8c9991d3657c78f6a036fb07。7d11c1最新静态通过12显示公式、8表、2围栏，开篇四条数据核既有Lab89源身份；4–8节/六题未写，不是全章审校。
+
+原tokenizer探查session41288在30d4ef实际exit1，单/批量一致性断言失败，未生成v1结果。v1脚本和failure记录原样保留；b66328/556d83定位_encode_plus对空text_pair的真假值分支。ce02b8第二次记录完整v2，13cases中11编码和2截断异常；仅empty_document单条9token、批量11token，明确差异。630078回读3449token注释、原文切片/截断/批量padding，未重跑tokenizer或模型。captured_diagnostics为空不代表终端没超长警告，notes如实说明。
+
+新边界包括only_second只删长文20token、longest_first两边各删268、空白仍有token、literal<pad>的attention与position-ID规则不同、组合重音offset未完整涵盖来源码点。没有把offset切片成功等同于全部规范化可逆。完整来源/结果与待实施策略见tokenizer-notes和probe-validation。
+
+6a733d启动固定1,112,206,140B safetensors下载，session40830；5c2e06确认exit0/SHA ced967c45fd1902eb92716c9ceeca7c95a936770ea9db611f5a841b926e33fbd，耗时253.267s。7d2569仅检查头部202tensor：278044417个F32元素、514个I64位置buffer；未加载权重、未模型前向。新的runtime manifest记录已准备状态，早期未下载条目是历史检查点。
+
+Lab90设计已落盘。8307a3发现Lab88/89资料对象字段/签名不同，需要明确适配；b7d492现查Q01保存4项ranking及10项all_scores，深候选可回读全分数，不重跑既有编码器。完整逐请求/失败矩阵与容差仍未冻结，下一步补齐后再实现真实CPU重排，并续写4–8节六题。无活跃探查/下载执行session，均已终止；网站不变，550867仓库仍PRIVATE，Goal active。

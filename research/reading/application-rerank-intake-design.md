@@ -8,7 +8,7 @@
 
 Lab89 Q01 main已保存T05、T03、T01、T02；计划80次的T03排在实际8次的T01之前。Q08没有支持资料仍返回top-k。它们允许提出具体问题，但不能预言新重排器一定修正。保留现成T01/T10同文不同权限、T04明确未知、T07只有术语定义、GPU/字面特殊符号等材料。
 
-本轮核Lab88 README以及retrieval.py137–221、269–380；它可接收带candidates/index_id/policy_id/profiles接口的资料对象。因此拟让词法与向量共用Lab89当前资料对象，避免改schema_version后导致两路index_id不同。Lab88自己的N/DF可排除其分析为空的文本，但所有路径必须共享同一上游允许集合；各自“可编码/可分析”差异另列，不偷偷筛掉困难项。
+本轮核Lab88 README以及retrieval.py137–221、269–380；它可接收带candidates/index_id/policy_id/profiles接口的资料对象。8307a3进一步核Lab89接口：candidates签名少query参数，actors对应旧profiles，text_sha256对应旧payload_sha256，不能直接插入。拟写一个明确的字段/调用适配器，让两路继承同一个Lab89当前资料对象，避免改schema_version后导致两路index_id不同；不修改旧Lab来迁就新实现。Lab88自己的N/DF可排除其分析为空的文本，但所有路径必须共享同一上游允许集合；各自“可编码/可分析”差异另列，不偷偷筛掉困难项。
 
 尽量复用Lab89已经保存的完整query/document向量和原文身份，不重复推理。必须先逐项核保存结果是否覆盖Lab90冻结问题、actor、profile和候选深度；若不覆盖，单列确实需要的新编码并先冻结输入。不能从只保存的top4猜全库排名，不能把不同请求文字或权限视图的榜单直接融合。
 
@@ -27,7 +27,7 @@ Lab89 Q01 main已保存T05、T03、T01、T02；计划80次的T03排在实际8次
 
 ## 当前来源与不采用内容
 
-两篇一手论文已全文/全页图：RRF2页三表；BERT reranking v5五页一表一图。BGE-reranker-base固定revision2cfc18c9415c912f9d8155881c133215df768a70，模型卡限定三段、三配置完整，Transformers4.57.3采用入口限定源码已读。21条来源状态见manifest/ledger；分词JSON和SentencePiece文件只准备，尚未运行tokenizer，权重尚未下载。
+两篇一手论文已全文/全页图：RRF2页三表；BERT reranking v5五页一表一图。BGE-reranker-base固定revision2cfc18c9415c912f9d8155881c133215df768a70，模型卡限定三段、三配置完整，Transformers4.57.3采用入口限定源码已读。21条初始来源状态见manifest/ledger。后续13条tokenizer探查已实际执行并记录空B单条/批量差异；权重也在5c2e06下载核SHA，7d2569只读头部202tensor，仍未加载或模型前向。详细当前状态见application-rerank-runtime.json与tokenizer-notes.md。
 
 Datawhale两篇正文、五代码本轮全部复读；Notebook65cells历史完整状态已核SHA，只再读实际采用的23cells，两图新查看。保留混合漏过滤、普通BERT冒称ColBERT、中文函数名错误与过时输出等具体观察。不会把所有外链、产品、压缩器或多模态教程纳入1508实现范围。
 
