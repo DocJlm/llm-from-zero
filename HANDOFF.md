@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：1503–1508已接入，219内容+7导航。1508八节六题作者审读、28公式静态、生产构建和桌面/手机限定网页检查通过；正式60546B/SHAa90ce5f3d1d1309edce5b1a744c3a89e1e85c18ca3e36394b4064bf0fd9cca4b。Lab90已存35请求/71pair/47异常，本轮只读结果无模型重跑。见application-rerank-progress.md末尾、integration/browser/review。下一步1509完整RAG接读/设计；1503–1508独立复核与全书/公开验收仍待。浏览器已关闭且无活跃session，预览续用前现查。仓库PRIVATE，Goal active，继续私有commit/push。迁移正文以下保留旧断点。
+> **2026-10-06续作定位**：1503–1508已接入，219内容+7导航；1508作者审读/构建/限定网页检查已通过并提交380b901。1509已读RAG v4全文19页及四图七表、限定ALCE/库源码，复读七份Datawhale文件（含60cells Notebook）；10条来源台账及八节六题设计已落盘，手算输入待提交后计算，Lab91完整输入/生成预算尚待冻结，未实现/未模型运行。见application-rag-progress.md、reading/application-rag-intake-design.md和source-ledger。1503–1508独立复核/全书/公开验收仍待。仓库PRIVATE、Goal active，继续私有commit/push。迁移正文以下保留旧断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

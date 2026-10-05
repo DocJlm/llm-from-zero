@@ -1,0 +1,24 @@
+{
+  "version": "rag-hand-inputs-v1",
+  "origin": "authored",
+  "scope": "Abstract two-symbol target and two documents; not model logits, tokenization, dataset scores, or a full Transformers loss reproduction.",
+  "probability_convention": "All entries are exact rational probabilities. Position i is conditional on the same specified target prefix, not independent token marginals.",
+  "candidate_ids": ["A", "B"],
+  "target_symbols": ["u", "v"],
+  "retriever_weights": ["3/5", "2/5"],
+  "target_conditionals_by_document": [
+    ["4/5", "1/10"],
+    ["1/5", "9/10"]
+  ],
+  "checks_to_compute": [
+    "sequence_sum_of_products",
+    "token_product_of_mixtures",
+    "sequence_document_posterior_after_first_symbol",
+    "sequence_second_symbol_probability_given_prefix",
+    "sequence_document_posterior_after_full_target",
+    "negative_log_likelihood_derivative_wrt_retrieval_logits",
+    "single_target_symbol_sequence_equals_token",
+    "single_document_sequence_equals_token"
+  ],
+  "generation_model_execution": "not_performed"
+}

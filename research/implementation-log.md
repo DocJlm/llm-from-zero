@@ -1025,3 +1025,6 @@ cd1c656先冻结，之后实现并通过7组测试与唯一正式CLI。35请求�
 ### 2026-10-06：1508融合与重排正式接入
 
 作者全章审读8节/6解答，真实CPU失误不隐藏；正式60546B/SHAa90ce5f3d1d1309edce5b1a744c3a89e1e85c18ca3e36394b4064bf0fd9cca4b，219内容+7导航。唯一生产构建13e632 exit0，限定浏览器249调用、桌面/手机28公式、3/31宽容器真实横移、501字符复制/收藏/书签/搜索/页脚/首页通过，五截图亲看。保留静态mathrm及viewport检查器失败/修正过程，不冒称独立复核或全书验收。见application-rerank-{source-acceptance,integration,browser}.json、progress及browser-review.md。下一章1509接完整RAG；私有同步，未公开。
+### 2026-10-06：1509 RAG原文接读与设计
+
+现查380b901后从1509继续。完成RAG v4全文19页及四图七表，限定复读ALCE p5–6、Transformers4.57.3采用段落，复读七份Datawhale教材/代码/Notebook（60cells/17保存输出），10条来源身份台账。完整八节六题设计和原创手算输入已落盘；不是正文/Lab91完成或模型运行。见application-rag-progress.md与reading/application-rag-*.md，完整输入/生成预算下一步冻结。全书范围/私有同步/最终公开条件不变。
