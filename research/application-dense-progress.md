@@ -48,3 +48,19 @@
 CPU环境采用独立忽略目录.venv-dense，32个依赖wheel/hash由官方源解析后固定；安装进程24109尚在执行时保存此检查点。未停止或重启它，也未把观察等待当失败。词表和tokenizer.json已固定blob/SHA，静态结构读取与21128映射核对完成；splitlines把两个U+2028误当边界的计数错误已解释，没有改源文件。
 
 14条逐字分词例子、3条明确生成规则、大小写与句对对照已保存 `research/inputs/application-dense-tokenizer-probe-v1.json`，先提交输入，再写计算脚本。没有下载权重或跑模型；详细出处、首个wheel主机断言失败及修复见 `application-dense-runtime-intake.md`。新依赖只为此实验使用，未替换旧Lab环境。
+
+## 2026-10-06：真实分词、依赖闭合与前三节静态通过
+
+输入/初稿已以dac329d提交push后继续实现。安装24109于df1aa3完成，pip check通过，1211bc确认CPU torch与BertTokenizerFast。没有因等待而重启安装。
+
+分词probe首次d4d2b2保存17输入；d3076f回读发现诊断字段将普通UNK误标为“字面特殊符号”。保留v1及其源码，修正后c80f42生成v2；c1dbf1核17组原始编码和1131位置字段未变化，只修注释分类。采用v2，详见tokenizer-primary/validation，不能用v1注释字段作结论。
+
+已观察到GPU/gpu不同IDs、空串仍含CLS/SEP、字面PAD有效位置mask1、前缀19token、文档514→512/查询533→512的真实截断；这些只属于tokenizer运行，不是模型语义分数。learning_rate例未产生##，这处覆盖明确留待补充。
+
+模型safetensors在feaa28下载完成并核95827648B/SHA；ed02fc只读JSON头，72tensor，23953920个F32元素+512个I64元素、4层/词表21128×512等形状。**没有加载模型或前向**。先前笔记“尚未下载”是分词检查当时的历史状态；当前固定权重已经本地准备好。环境/文件/限定源码范围见 `research/manifests/application-dense-runtime.json`。
+
+前三节加入真实分词例后为22854B/SHA `0aceb32bef04652f2fee4b9ef80420b8edcd3b644686556f352fa4d55fa7da82`；752043静态首次通过：16显示公式、4表、4围栏、1正文内链，元数据和实际数字对照通过。未执行说明性的两行模型片段，没有全章/构建/浏览器/独立审查声明。
+
+新增 `research/reading/application-dense-lab-design.md` 明确编码合同、空输入/UNK/字面特殊符号、截断、允许集合、成对space_id、原文映射、精确扫描、失败产物与CPU/单卡/多卡路线。完整逐字fixture尚需写出并提交；Lab89目录/代码未创建，4–8节及六题仍未完成。
+
+下一步：补真实##边界输入，固定所有短资料/query/错误矩阵、支持关系与数值容差；核实际加载API与权重键后冻结Lab89输入，再实现真实CPU向量与来源检索。沿用217内容+7导航网站状态，本批没有改网站或重跑旧章。
