@@ -97,10 +97,11 @@ def acquire(item):
     return record
 
 
-with ThreadPoolExecutor(max_workers=3) as pool:
-    results = list(pool.map(acquire, SOURCES))
-target = BASE / "acquisition-v1.json"
-with target.open("xb") as stream:
-    stream.write((json.dumps(results, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
-for row in results:
-    print(json.dumps({k: row[k] for k in ["name", "status", "bytes", "sha256", "text_lines", "error"] if k in row}))
+if __name__ == "__main__":
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = list(pool.map(acquire, SOURCES))
+    target = BASE / "acquisition-v1.json"
+    with target.open("xb") as stream:
+        stream.write((json.dumps(results, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    for row in results:
+        print(json.dumps({k: row[k] for k in ["name", "status", "bytes", "sha256", "text_lines", "error"] if k in row}))

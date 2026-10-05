@@ -49,3 +49,13 @@ web取作者PDF首次超时，直接公开URL的后续下载成功。初版下�
 pypdf的layout模式提示旋转文字可能不全，且作者PDF目录产生过宽空白。保留原提取，再生成plain视图并对采用页逐页看图，补回否定事件上横线、分式与图形。尝试调用并不存在的pdftotext失败；实际可用pdftoppm成功渲染，未把命令不存在说成PDF损坏。
 
 一次并行宽输出被总预算截断，C4-v2按两段补读，IIR网页尾部也补读；公式缺失最终以PDF页图解决。两个旧文件定位错误用rg定位后改正，不计作来源缺失或已读。所有上游字节仍只在.references，不提交。
+
+## 2026-10-05补充：分析器与统计基础
+
+第一批之后，实际读完IIR作者站的Tokenization、Term frequency and weighting、Inverse document frequency、Tf-idf weighting、A first take at building an inverted index五个网页的全部可见文字。倒排页和TF-IDF页的练习题面也读到，但没有声称已经执行或解完上游所有练习；这五页不是第1/2/6章或全书通读。
+
+另外下载并亲看img54、img403、img405、img409四图，补足HTML截断的表格alt。img54展示term/docID排序、同篇去重与倒排；两张IDF表区分CF/DF和所选对数下的例子；TF表给出三文档词频。图内印刷编号与网页自动生成标签有不同，采用时按内容/文件身份对应，未据此伪造另一组来源。Tokenization中文配图没有完整核像素，明确保留未读范围。
+
+本章采用的是概念与方法：文档和查询同规则分析；词项出现实例与词表项分开；TF逐文档计，DF数包含文档，CF累加出现；倒排按词找到文档并可附加TF。正文另写四份中文课程微型输入，不搬用原书英语案例、统计语料或数字作为本项目实测。
+
+原创分析器只认六项中文词表及明示ASCII/汉字规则。它有短子串失配、数字符号丢失和有限字符范围；这是受限基线，不归因给所有中文分词器。选择按允许且非空片段统计、保留标题/context、查询去重，是本项目合同，不声称由一手论文唯一决定。完整范围与身份见application-sparse-iir-basics-ledger.json和../manifests/application-sparse-iir-basics.json。

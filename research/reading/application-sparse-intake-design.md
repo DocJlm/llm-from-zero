@@ -52,3 +52,7 @@ Lab87的S0–S3保存当前来源、body/context/search_text、chunk_id与policy
 ## 2026-10-05第一批接读落盘
 
 以上队列是设计时快照。此后实际完成的限定阅读、原图查看和算式探针已登记application-sparse-source-notes.md、application-sparse-source-ledger.json及../application-sparse-progress.md。PRF/IIR均为明确页范围选读；未把整篇、整章或上游服务执行标为完成。分析器/完整实验合同仍待下一步冻结。
+
+## 2026-10-05第二批
+
+五个IIR基础页文字及四张采用图已实际接读，另有补充ledger。前三节候选与application-sparse-lab-design.md已落盘，分析器、主公式、集合统计、空态/同分及来源接入规则已确定；完整机器fixture与expectations仍待实现前冻结。前三节静态及一个预分词计数片段通过，不等于Lab88已完成。以../application-sparse-progress.md末尾为当前断点。
