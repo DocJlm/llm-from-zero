@@ -1,0 +1,266 @@
+{
+  "status": "preimplementation_diagnostic_mutations",
+  "application": "Apply exactly one mutation to a fresh in-memory valid bundle; raw removal changes its byte map only. Production loads always verify freeze identity. Diagnostic tests may validate mutated content separately from the unchanged on-disk freeze.",
+  "cases": [
+    {
+      "id": "I01",
+      "target": "config.json",
+      "operation": "set",
+      "path": [
+        "budgets",
+        "max_decisions"
+      ],
+      "value": 0,
+      "expected_error": "config_invalid",
+      "reason": "No zero decision limit."
+    },
+    {
+      "id": "I02",
+      "target": "config.json",
+      "operation": "set",
+      "path": [
+        "budgets",
+        "max_tool_attempts"
+      ],
+      "value": true,
+      "expected_error": "config_invalid",
+      "reason": "Bool is not a counter."
+    },
+    {
+      "id": "I03",
+      "target": "config.json",
+      "operation": "set",
+      "path": [
+        "budgets",
+        "run_deadline_ms"
+      ],
+      "value": 1.0,
+      "expected_error": "config_invalid",
+      "reason": "Configuration counters use Python int excluding bool/float, stricter than JSON Schema integer."
+    },
+    {
+      "id": "I04",
+      "target": "scenarios.json",
+      "operation": "append_copy",
+      "path": [],
+      "value": 0,
+      "expected_error": "duplicate_run_id",
+      "reason": "Duplicate scenario ID is not another independent sample."
+    },
+    {
+      "id": "I05",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "events",
+        1,
+        "decision_index"
+      ],
+      "value": 1,
+      "expected_error": "event_index",
+      "reason": "Ordinal sequence must be1..n."
+    },
+    {
+      "id": "I06",
+      "target": "workflow-cases.json",
+      "operation": "append_copy",
+      "path": [],
+      "value": 0,
+      "expected_error": "duplicate_run_id",
+      "reason": "Code-workflow IDs are also unique."
+    },
+    {
+      "id": "I07",
+      "target": "source-bindings.json",
+      "operation": "set",
+      "path": [
+        "files",
+        0,
+        "sha256"
+      ],
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected_error": "source_identity",
+      "reason": "Trusted source bytes do not match declared hash."
+    },
+    {
+      "id": "I08",
+      "target": "corpus.json",
+      "operation": "set",
+      "path": [
+        "documents",
+        0,
+        "text"
+      ],
+      "value": "甲组已经更新800次。",
+      "expected_error": "corpus_projection",
+      "reason": "Projection cannot change original text."
+    },
+    {
+      "id": "I09",
+      "target": "corpus.json",
+      "operation": "set",
+      "path": [
+        "documents",
+        9,
+        "allow_groups"
+      ],
+      "value": [
+        "learner",
+        "teacher"
+      ],
+      "expected_error": "corpus_projection",
+      "reason": "Projection cannot escalate T10 visibility."
+    },
+    {
+      "id": "I10",
+      "target": "tasks.json",
+      "operation": "set",
+      "path": [
+        0,
+        "question"
+      ],
+      "value": "甲组下次准备训练多久？",
+      "expected_error": "task_projection",
+      "reason": "Keep original query text and ID mapping."
+    },
+    {
+      "id": "I11",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "events",
+        0,
+        "controls",
+        "fault"
+      ],
+      "value": "invented_fault",
+      "expected_error": "scenario_invalid",
+      "reason": "Closed control vocabulary."
+    },
+    {
+      "id": "I12",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "events",
+        0,
+        "controls",
+        "tool_duration_ms"
+      ],
+      "value": -1,
+      "expected_error": "scenario_invalid",
+      "reason": "No negative logical time."
+    },
+    {
+      "id": "I13",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "events",
+        0,
+        "raw_file",
+        "path"
+      ],
+      "value": "../outside.txt",
+      "expected_error": "raw_path",
+      "reason": "Input cannot select arbitrary paths."
+    },
+    {
+      "id": "I14",
+      "target": "raw/S01/d01.txt",
+      "operation": "remove_raw",
+      "path": [],
+      "value": null,
+      "expected_error": "raw_missing",
+      "reason": "Missing bytes cannot be substituted by reconstructed JSON."
+    },
+    {
+      "id": "I15",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "events",
+        0,
+        "raw_file",
+        "sha256"
+      ],
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected_error": "raw_identity",
+      "reason": "Raw proposal identity is checked before replay."
+    },
+    {
+      "id": "I16",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "budget_overrides"
+      ],
+      "value": {
+        "max_calls": 9
+      },
+      "expected_error": "scenario_invalid",
+      "reason": "No unknown budget alias."
+    },
+    {
+      "id": "I17",
+      "target": "corpus.json",
+      "operation": "set",
+      "path": [
+        "documents",
+        0,
+        "source_pointer"
+      ],
+      "value": "/documents/1",
+      "expected_error": "corpus_projection",
+      "reason": "Original field pointer must stay bound."
+    },
+    {
+      "id": "I18",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "events",
+        0,
+        "controls",
+        "fault"
+      ],
+      "value": "wrong_record_text",
+      "expected_error": "fault_target",
+      "reason": "Record mutation is only defined on a read_record event."
+    },
+    {
+      "id": "I19",
+      "target": "workflow-cases.json",
+      "operation": "set",
+      "path": [
+        0,
+        "policy_id"
+      ],
+      "value": "invented_policy",
+      "expected_error": "workflow_invalid",
+      "reason": "Only the frozen first-match workflow is available."
+    },
+    {
+      "id": "I20",
+      "target": "actors.json",
+      "operation": "set",
+      "path": [
+        "actors",
+        "learner",
+        "groups"
+      ],
+      "value": [
+        "teacher"
+      ],
+      "expected_error": "actor_projection",
+      "reason": "Actor identity cannot be rewritten by input mutation."
+    }
+  ]
+}

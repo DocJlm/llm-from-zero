@@ -39,3 +39,17 @@ d7c6f9首次冻结后，作者复核发现离线5000ms逻辑时限不宜直接�
 0ee36b完成v2冻结63880B/SHAb746ee49fcb84d06a788453067d4a6b14be8e3df6665d3e2560f66c585baccf2：179输入文件、六原来源、六Schema、全部raw身份/投影/Schema复用、预期算术/行数、工作流golden源一致性、24判读绑定、20异常变更目标通过。保存raw静态分类而没有执行controller、工具体或模型；20异常是运行时待测设计，不冒称已拒绝。作者复核记录reading/application-agent-control-lab-input-review.md明确范围。
 
 此批先私有commit/push后才能开始controller/固定policy/CLI和行为测试。后续做一次真实默认离线运行，再写1511整章；当前没有实现、正文、独立审阅、模型/tokenizer/API/云费用或新构建/网页检查，站点221+7保持。全书目标未完成，Goal active。
+
+## 2026-10-06：Lab93实现、七组检查及一次正式离线运行
+
+7ac09f/a4d11b核9bbec3a与origin/main一致、工作树干净、重读冻结合同与AGENTS；上轮输入冻结属于progress。实现protocol/inputs/controller/replay/test_controller，固定策略从公开观察决定read/final；保留后台/接受游标分离、有限ID注册/重放/显式retry、字节/时限/无进展、final定位与语义分层。原179输入没有修改，代码在冻结私有push之后产生。
+
+2ab68c开七组行为检查；74e215结束exit0，控制台9.250秒，全通过。67+3真实内存run逐字段对齐预期及函数spy计数，20非法输入命中冻结错误类别；原件保存/冻结漂移/输出不覆盖、fixed-policy无golden输入、角色可见状态、引用位置/语义分离、重试/未知/隔离等均核。未执行模型、tokenizer、SDK或网络工具。
+
+c42151开唯一正式CLI results/reference-v1，dc4bc7结束exit0；未因等待没输出而重启。report202308B/SHAe3989669239c5e2254931aa3eec8b2dd2d990471dd8e460a31917b69d1147012，真实顶层wall27.097204700112343秒，另保留逻辑计数。5cc343核639个非report产物字节/SHA，再核70个落盘run八类状态/计数/证据/步骤字段与冻结预期一致；读汇总与18条关键轨迹条目，没有假称所有消息正文逐字审阅。
+
+67作者流程139决策/76attempt/70body/62接受观察/3retry/3replay；3代码流程8决策/5attempt/5body/5接受观察。合计147决策/81attempt/75真实工具体调用与返回/67接受观察。模型请求均0；24作者判读19接受5不接受，46未评分，非模型质量统计。S48机械通过但计划当实际保留语义拒绝；S67后台已前移而应用游标/证据仍空，下一动作未处理。
+
+当前README只在CLI后补充计时范围和合计解释：终态连续无进展和36不是全体无进展事件数，逻辑时钟合计20999ms不是实测延迟。原执行README快照保持，核心代码/测试未改，不做无必要重跑。dfc339核179输入仍原字节、六程序/依赖文件与保存快照一致，记录application-agent-control-lab-validation.json（5576B/SHAe756d199612f2f98915068d6e3c8cca66a545c5bc7d75bd0c665116b514194bb）。完整边界见reading/application-agent-control-lab-author-review.md。
+
+本批私有同步后开始1511正文八节六解答，使用真实保存结果与既有一手/教学笔记；不跳到1512，不扩大为模型API测试。当前无1511正文、独立审查、站点构建/浏览器重测或云费用，221内容+7导航不变。Goal active，全书最终公开条件未达。

@@ -1,0 +1,422 @@
+[
+  {
+    "id": "I01",
+    "expected_error": "config_invalid",
+    "actual_error": "config_invalid",
+    "matches_design": true,
+    "detail": "['max_decisions']",
+    "mutation": {
+      "id": "I01",
+      "target": "config.json",
+      "operation": "set",
+      "path": [
+        "budgets",
+        "max_decisions"
+      ],
+      "value": 0,
+      "expected_error": "config_invalid",
+      "reason": "No zero decision limit."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I02",
+    "expected_error": "config_invalid",
+    "actual_error": "config_invalid",
+    "matches_design": true,
+    "detail": "['max_tool_attempts']",
+    "mutation": {
+      "id": "I02",
+      "target": "config.json",
+      "operation": "set",
+      "path": [
+        "budgets",
+        "max_tool_attempts"
+      ],
+      "value": true,
+      "expected_error": "config_invalid",
+      "reason": "Bool is not a counter."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I03",
+    "expected_error": "config_invalid",
+    "actual_error": "config_invalid",
+    "matches_design": true,
+    "detail": "strict integer budgets",
+    "mutation": {
+      "id": "I03",
+      "target": "config.json",
+      "operation": "set",
+      "path": [
+        "budgets",
+        "run_deadline_ms"
+      ],
+      "value": 1.0,
+      "expected_error": "config_invalid",
+      "reason": "Configuration counters use Python int excluding bool/float, stricter than JSON Schema integer."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I04",
+    "expected_error": "duplicate_run_id",
+    "actual_error": "duplicate_run_id",
+    "matches_design": true,
+    "detail": "",
+    "mutation": {
+      "id": "I04",
+      "target": "scenarios.json",
+      "operation": "append_copy",
+      "path": [],
+      "value": 0,
+      "expected_error": "duplicate_run_id",
+      "reason": "Duplicate scenario ID is not another independent sample."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I05",
+    "expected_error": "event_index",
+    "actual_error": "event_index",
+    "matches_design": true,
+    "detail": "S01",
+    "mutation": {
+      "id": "I05",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "events",
+        1,
+        "decision_index"
+      ],
+      "value": 1,
+      "expected_error": "event_index",
+      "reason": "Ordinal sequence must be1..n."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I06",
+    "expected_error": "duplicate_run_id",
+    "actual_error": "duplicate_run_id",
+    "matches_design": true,
+    "detail": "",
+    "mutation": {
+      "id": "I06",
+      "target": "workflow-cases.json",
+      "operation": "append_copy",
+      "path": [],
+      "value": 0,
+      "expected_error": "duplicate_run_id",
+      "reason": "Code-workflow IDs are also unique."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I07",
+    "expected_error": "source_identity",
+    "actual_error": "source_identity",
+    "matches_design": true,
+    "detail": "labs/90-fusion-reranking/corpus.json",
+    "mutation": {
+      "id": "I07",
+      "target": "source-bindings.json",
+      "operation": "set",
+      "path": [
+        "files",
+        0,
+        "sha256"
+      ],
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected_error": "source_identity",
+      "reason": "Trusted source bytes do not match declared hash."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I08",
+    "expected_error": "corpus_projection",
+    "actual_error": "corpus_projection",
+    "matches_design": true,
+    "detail": "T01",
+    "mutation": {
+      "id": "I08",
+      "target": "corpus.json",
+      "operation": "set",
+      "path": [
+        "documents",
+        0,
+        "text"
+      ],
+      "value": "甲组已经更新800次。",
+      "expected_error": "corpus_projection",
+      "reason": "Projection cannot change original text."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I09",
+    "expected_error": "corpus_projection",
+    "actual_error": "corpus_projection",
+    "matches_design": true,
+    "detail": "T10",
+    "mutation": {
+      "id": "I09",
+      "target": "corpus.json",
+      "operation": "set",
+      "path": [
+        "documents",
+        9,
+        "allow_groups"
+      ],
+      "value": [
+        "learner",
+        "teacher"
+      ],
+      "expected_error": "corpus_projection",
+      "reason": "Projection cannot escalate T10 visibility."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I10",
+    "expected_error": "task_projection",
+    "actual_error": "task_projection",
+    "matches_design": true,
+    "detail": "AC01",
+    "mutation": {
+      "id": "I10",
+      "target": "tasks.json",
+      "operation": "set",
+      "path": [
+        0,
+        "question"
+      ],
+      "value": "甲组下次准备训练多久？",
+      "expected_error": "task_projection",
+      "reason": "Keep original query text and ID mapping."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I11",
+    "expected_error": "scenario_invalid",
+    "actual_error": "scenario_invalid",
+    "matches_design": true,
+    "detail": "[0, 'events', 0, 'controls', 'fault']",
+    "mutation": {
+      "id": "I11",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "events",
+        0,
+        "controls",
+        "fault"
+      ],
+      "value": "invented_fault",
+      "expected_error": "scenario_invalid",
+      "reason": "Closed control vocabulary."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I12",
+    "expected_error": "scenario_invalid",
+    "actual_error": "scenario_invalid",
+    "matches_design": true,
+    "detail": "[0, 'events', 0, 'controls', 'tool_duration_ms']",
+    "mutation": {
+      "id": "I12",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "events",
+        0,
+        "controls",
+        "tool_duration_ms"
+      ],
+      "value": -1,
+      "expected_error": "scenario_invalid",
+      "reason": "No negative logical time."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I13",
+    "expected_error": "raw_path",
+    "actual_error": "raw_path",
+    "matches_design": true,
+    "detail": "S01",
+    "mutation": {
+      "id": "I13",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "events",
+        0,
+        "raw_file",
+        "path"
+      ],
+      "value": "../outside.txt",
+      "expected_error": "raw_path",
+      "reason": "Input cannot select arbitrary paths."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I14",
+    "expected_error": "raw_missing",
+    "actual_error": "raw_missing",
+    "matches_design": true,
+    "detail": "raw/S01/d01.txt",
+    "mutation": {
+      "id": "I14",
+      "target": "raw/S01/d01.txt",
+      "operation": "remove_raw",
+      "path": [],
+      "value": null,
+      "expected_error": "raw_missing",
+      "reason": "Missing bytes cannot be substituted by reconstructed JSON."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I15",
+    "expected_error": "raw_identity",
+    "actual_error": "raw_identity",
+    "matches_design": true,
+    "detail": "raw/S01/d01.txt",
+    "mutation": {
+      "id": "I15",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "events",
+        0,
+        "raw_file",
+        "sha256"
+      ],
+      "value": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected_error": "raw_identity",
+      "reason": "Raw proposal identity is checked before replay."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I16",
+    "expected_error": "scenario_invalid",
+    "actual_error": "scenario_invalid",
+    "matches_design": true,
+    "detail": "[0, 'budget_overrides']",
+    "mutation": {
+      "id": "I16",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "budget_overrides"
+      ],
+      "value": {
+        "max_calls": 9
+      },
+      "expected_error": "scenario_invalid",
+      "reason": "No unknown budget alias."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I17",
+    "expected_error": "corpus_projection",
+    "actual_error": "corpus_projection",
+    "matches_design": true,
+    "detail": "T01",
+    "mutation": {
+      "id": "I17",
+      "target": "corpus.json",
+      "operation": "set",
+      "path": [
+        "documents",
+        0,
+        "source_pointer"
+      ],
+      "value": "/documents/1",
+      "expected_error": "corpus_projection",
+      "reason": "Original field pointer must stay bound."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I18",
+    "expected_error": "fault_target",
+    "actual_error": "fault_target",
+    "matches_design": true,
+    "detail": "S01",
+    "mutation": {
+      "id": "I18",
+      "target": "scenarios.json",
+      "operation": "set",
+      "path": [
+        0,
+        "events",
+        0,
+        "controls",
+        "fault"
+      ],
+      "value": "wrong_record_text",
+      "expected_error": "fault_target",
+      "reason": "Record mutation is only defined on a read_record event."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I19",
+    "expected_error": "workflow_invalid",
+    "actual_error": "workflow_invalid",
+    "matches_design": true,
+    "detail": "identity",
+    "mutation": {
+      "id": "I19",
+      "target": "workflow-cases.json",
+      "operation": "set",
+      "path": [
+        0,
+        "policy_id"
+      ],
+      "value": "invented_policy",
+      "expected_error": "workflow_invalid",
+      "reason": "Only the frozen first-match workflow is available."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  },
+  {
+    "id": "I20",
+    "expected_error": "actor_projection",
+    "actual_error": "actor_projection",
+    "matches_design": true,
+    "detail": "",
+    "mutation": {
+      "id": "I20",
+      "target": "actors.json",
+      "operation": "set",
+      "path": [
+        "actors",
+        "learner",
+        "groups"
+      ],
+      "value": [
+        "teacher"
+      ],
+      "expected_error": "actor_projection",
+      "reason": "Actor identity cannot be rewritten by input mutation."
+    },
+    "scope": "A single diagnostic in-memory mutation; no on-disk input changed."
+  }
+]
