@@ -21,7 +21,7 @@ for(const id of data.related) assert(byId.has(id));
 const bodyLinks=[...content.matchAll(/\]\((\/zh-cn\/[^)#]+)(?:#[^)]*)?\)/g)].map(m=>m[1]);
 for(const link of bodyLinks) assert(catalog.some(p=>p.link===link),link);
 const sections=[...content.matchAll(/^## (\d+)．/gm)].map(m=>Number(m[1]));
-assert.deepEqual(sections,[1,2,3,4]);
+assert.deepEqual(sections,[1,2,3,4,5,6]);
 const formulas=[...content.matchAll(/\$\$([\s\S]*?)\$\$|(?<!\$)\$([^$\n]+)\$(?!\$)/g)];
 for(const m of formulas) katex.renderToString(m[1]??m[2],{throwOnError:true,strict:'error',displayMode:m[1]!==undefined});
 const md=new MarkdownIt({html:true}).use(plugin,{throwOnError:true,trust:false,transformer:checkMathOutput});
@@ -61,12 +61,32 @@ const manifest=read('research/manifests/application-rag-eval-sources.json');
 for(const spec of manifest.records) {
   const bytes=fs.readFileSync(spec.path); assert.equal(hash(bytes),spec.sha256); assert.equal(bytes.length,spec.bytes);
 }
-const result={allPassed:true,date:'2026-10-06',stage:'first_four_sections_only',file,
+const labPath='labs/92-rag-evaluation/results/reference-v1/report.json',lab=read(labPath);
+assert.equal(hash(fs.readFileSync(labPath)),'ae311530585f115d21b7e1fb180a6b369574ffebf6b7049f415e2482ea53fb39');
+assert.equal(lab.response_counts.manually_reviewed,10);
+assert.equal(lab.response_counts.manual_accept,7); assert.equal(lab.response_counts.manual_reject,3);
+assert(lab.all_invalid_checks_passed&&!lab.model_execution&&!lab.tokenizer_execution&&!lab.automatic_judge);
+for(const [cid,qid,meaning,interpretation] of [
+  ['C02','Q04','甲组实际梯度系数','数值证据在包内，术语定义排得更前'],
+  ['C03','Q03','丙组实际次数','找到了说明未记录次数的原文'],
+  ['C04','Q08','番茄切片','返回三项不等于有答案依据']]) {
+  const r=lab.case_results.find(c=>c.case_id===cid).ordered_stages.final.find(r=>r.k===3);
+  const row='| '+qid+'：'+meaning+' | '+r.ranking_prefix.join('、')+' | '+(r.relevant_ids.join('、')||'无')+' | '+(r.recall.fraction??'null')+' | '+interpretation+' |';
+  assert(content.includes(row),row);
+}
+const controls=read('labs/92-rag-evaluation/control-specs.json').controls.filter(c=>c.case_id==='C01');
+for(const c of controls) {
+  const ids=c.evidence.map(r=>r.id).join('、')||'空';
+  const records=c.evidence.map(r=>r.record_id).join('、')||'空';
+  assert(content.includes('| '+c.arm+' | '+records+' | '+ids+' |'));
+}
+const result={allPassed:true,date:'2026-10-06',stage:'first_six_sections_only',file,
   bytes:raw.length,sha256:hash(raw),sections,formulas:formulas.length,
   displayFormulas:formulas.filter(m=>m[1]!==undefined).length,tables:(html.match(/<table>/g)??[]).length,
   codeBlocks:tokens.filter(t=>t.type==='fence').length,solutions:0,bodyLinks,
   sourceIdentitiesChecked:manifest.records.length,
   handEvidence:{path:handPath,sha256:hash(fs.readFileSync(handPath))},
-  scope:'Partial chapter metadata/links/Markdown/KaTeX, saved actual Q01 packet and labels, executed authored arithmetic. Not complete chapter, Lab92 execution, model quality, independent review, build/browser or publication.'};
+  labEvidence:{path:labPath,sha256:hash(fs.readFileSync(labPath))},
+  scope:'Partial chapter metadata/links/Markdown/KaTeX, saved actual packets/labels and Lab92 stage/control tables, executed authored arithmetic. Lab92 default offline evaluation verified separately. Not complete chapter, model quality, independent review, build/browser or publication.'};
 fs.writeFileSync(out,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify(result,null,2));

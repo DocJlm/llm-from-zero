@@ -1,0 +1,92 @@
+{
+  "schema_version": "rag-evaluation-generation-design-v1",
+  "status": "design_only",
+  "default_execution": "none",
+  "cloud_spend": "none",
+  "base": {
+    "model": {
+      "id": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "directory": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    "files": [
+      {
+        "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/config.json",
+        "bytes": 726,
+        "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+      },
+      {
+        "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/generation_config.json",
+        "bytes": 239,
+        "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+      },
+      {
+        "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer_config.json",
+        "bytes": 9732,
+        "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+      },
+      {
+        "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer.json",
+        "bytes": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      }
+    ],
+    "tokenization": {
+      "use_fast": true,
+      "local_files_only": true,
+      "trust_remote_code": false,
+      "enable_thinking": false,
+      "add_generation_prompt": true,
+      "padding": false,
+      "truncation": false,
+      "add_special_tokens_after_render": false,
+      "normalizer": "native NFC; preserve raw source strings"
+    },
+    "template": {
+      "path": "labs/91-grounded-answers/template.json",
+      "bytes": 1016,
+      "sha256": "f8575fd3bd32b355476c5655e572e25d183e21ebc50d9a30e0fc4f9f10ce2b45"
+    },
+    "context_tokens": 2048,
+    "input_token_limit": 1536,
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "num_beams": 1,
+    "batch_size": 1,
+    "seed": 20261006,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "required_before_any_generation": [
+    "Use each exact frozen messages array. Tokenize/render through the fixed template and hash messages/render/IDs.",
+    "Count the complete sequence, including generation suffix; reject over 1536. Do not truncate or reuse parent packet ID.",
+    "Verify local complete weights by revision/checksum and available RAM/VRAM; record runtime/dtype/device, no hidden download by default.",
+    "Bind a new run ID to design_id, exact model/runtime/generation settings and actual tokenized input.",
+    "Keep labels, expectations, manual reviews and reference answers out of generator inputs.",
+    "Record every planned control including failed/token-budget/rejected runs; no fabricated outputs or cherry-picked averages."
+  ],
+  "cpu": {
+    "model": "same 0.6B revision",
+    "dtype": "float32",
+    "threads": 2,
+    "batch_size": 1,
+    "measurement": "cold model load separate; per-request tokenization/prefill/decode and process memory measured only if run"
+  },
+  "single_gpu": {
+    "model": "same revision",
+    "dtype": "bfloat16 if actually supported else float16 with explicit recipe",
+    "batch_size": 1,
+    "measurement": "synchronize for timing; record peak allocated/reserved separately; no advance throughput or VRAM claim"
+  },
+  "multi_gpu": {
+    "default_design": "one independent complete model replica per GPU; distribute distinct controls by fixed list",
+    "no_fake_speedup": "track each control once; no duplication as extra queries; aggregate host elapsed and completed tokens",
+    "model_parallel_extension": "For a model that does not fit one device, freeze a new model/version and tensor/pipeline recipe before running; not comparable to replica experiment without qualification."
+  },
+  "answer_review": "Fresh responses require fresh protocol checks and human review; Lab91 fixture judgements cannot be reused based on similar text.",
+  "contrast_analysis": "Compare matched cases/arms. No outputs exist here, so no answer deltas, causal attribution, throughput curve or GPU cost is reported.",
+  "split_design": "This developer set is fully exposed. Any later prompt/reranker tuning uses separate newly collected validation/test needs and adjudicated qrels; no held-out label for these fixtures."
+}

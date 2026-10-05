@@ -1,0 +1,104 @@
+{
+  "schema_version": "rag-evaluation-config-v1",
+  "default_execution": "stdlib_offline_saved_output_evaluation",
+  "model_execution": false,
+  "tokenizer_execution": false,
+  "automatic_judge": false,
+  "cutoffs": [
+    1,
+    3,
+    6
+  ],
+  "binary_threshold": 1,
+  "precision_denominator": "fixed_k_missing_tail_zero",
+  "gain_modes": [
+    "exp2_minus_one",
+    "linear"
+  ],
+  "discount": "log2(rank+1)",
+  "ideal_universe": "all_bound_qrels_in_actor_scope",
+  "ranking_policy": "preserve_saved_unique_ID_order; never sort by relevance or regenerate model scores",
+  "zero_relevant": {
+    "recall": null,
+    "rr": 0,
+    "primary_macro_eligible": false
+  },
+  "zero_idcg": {
+    "ndcg": null,
+    "null_reason": "zero_ideal_gain"
+  },
+  "unjudged": "reject_main_scalar",
+  "duplicates": "reject_whole_ranking",
+  "unknown_ids": "reject",
+  "ordered_stages": [
+    "lexical",
+    "dense",
+    "fusion",
+    "reranked",
+    "final"
+  ],
+  "set_stages": [
+    "rerank_pool",
+    "packet_registry"
+  ],
+  "set_metrics": [
+    "support_hits",
+    "support_total",
+    "support_recall",
+    "support_present"
+  ],
+  "not_run_stage": "null_with_status_not_synthetic_empty_ranking",
+  "main_macro": {
+    "members": [
+      "C01",
+      "C02",
+      "C03",
+      "C04"
+    ],
+    "name": "positive_reference_macro",
+    "eligibility": "retrieval completed AND full labels AND relevant_total>0",
+    "report_member_ids_and_exclusions": true,
+    "empty_eligible_set": {
+      "value": null,
+      "reason": "no_eligible_queries"
+    },
+    "deduplicate_by": "retrieval request source sha; reject repeated source in macro"
+  },
+  "separate_strata": [
+    "teacher_permission_contrast",
+    "empty_permission_scope",
+    "rejected_query",
+    "packing_budget_contrast",
+    "authored_conflict",
+    "authored_partial"
+  ],
+  "group_example": "H08 only: first group occurrence in full ranking before cutoff; equal grades per group required",
+  "semantic_aggregation": "author reviewed fixtures only; report applicability and per-response fractions; no model-accuracy claim",
+  "no_claims": {
+    "support_fraction": null,
+    "reason": "no_claims",
+    "task_requires_explicit_review": true
+  },
+  "limits": {
+    "cases": 1000,
+    "ranking_items": 10000,
+    "grade_max": 30,
+    "cutoff_max": 10000,
+    "response_utf8_bytes": 8192,
+    "review_claims": 8
+  },
+  "input_type_policy": "strict integers excluding bool for k/grades; grades 0..30 or null; IDs unique nonempty strings",
+  "report_contract": [
+    "input_file_hashes",
+    "source_file_hashes",
+    "recipe_id",
+    "execution_scope",
+    "per_case_stage_results",
+    "macro_members_and_exclusions",
+    "micro_recall",
+    "per_response_protocol_and_manual_semantics",
+    "controls_design_only",
+    "invalid_input_outcomes",
+    "no_inference_or_costs"
+  ]
+}

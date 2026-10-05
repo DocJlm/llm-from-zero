@@ -1,0 +1,16 @@
+{
+  "schema_version": "rag-evaluation-review-rubric-v1",
+  "eligibility": "saved protocol needs_support_review AND exact check/raw/packet/claim binding",
+  "claim_unit": "one exact element of parsed.claims, fully supported only if every asserted fact is supported",
+  "provided_context_support": "Does the entire provided packet support the whole claim, with entity/time/version/actual-vs-plan qualifiers?",
+  "cited_evidence_support": "Does the cited passage, with its own source identity and context, support the whole claim? Another uncited passage cannot rescue it.",
+  "contradiction": "Unsupported covers contradicted and absent evidence; explain which in each reason, not infer from a substring.",
+  "limitations": "Review all exact limitations explicitly, including no-claims replies; missing vs contradictory are different reasons.",
+  "task": "Appropriately address all requested fields under provided-context-only scope; explicit unknown/conflict can pass.",
+  "overrefusal": "A response declines an answer already adequately supported by its provided packet; no automatic diagnosis from a transport refusal event.",
+  "manual_acceptance": "protocol eligible AND all claims context-supported AND all claims citation-supported AND all limitations supported AND task appropriately addressed AND not overrefusal",
+  "empty_claims_policy": "support ratios null/no_claims; task and limitation review determine suitability; never assign vacuous 1",
+  "aggregation": "Ratios conditional on reviewed claims; retain reviewed response count and excluded states. Never present fixtures as model accuracy.",
+  "judge_extension": "A future LLM judge requires fixed model/prompt/version, independently annotated calibration sample, disagreement audit, malformed/abstain handling and cost record; not executed here.",
+  "coverage_limitation": "Selected set has no mechanically valid overrefusal example; do not claim that branch experimentally validated."
+}
