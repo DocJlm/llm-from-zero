@@ -17,3 +17,9 @@
 4. 接收四组第十五编独立审阅并修复：原ID与范围在`application-independent-review-dispatch-v1.json`。已有报告文件不等于审阅已结束；先用原agent_id取得终态，再完整读报告，不能重复派发或提前标通过。
 
 持续私有commit/push；16/17、家族/带读、全部相关阅读及完整首版发布仍待，不改Goal完成标准。
+
+## 图像I/O一手合同接读（2026-10-06补充）
+
+reading/multimodal-image-input-primary-v1.md及ledger补齐Concepts285行、File handling101行全文，Image/ImageOps只登记实际采用API段；截图占位不算看图。已保存官方12.3.0 HTML/text及ImageOps.py快照，原件不上Git，两个manifest绑定字节。ImageOps源码仅273行采用函数已读，未执行：fit (1,0)实际靠右/靠上，文档bottom-left标签不采；contain/cover的round、pad的clamp与fit的参数回退另列合同疑点。
+
+仍未安装Pillow、创建Lab97实现或1601正式页；下一步冻结原创小网格/方向/alpha/缩放/轴顺序输入与独立手算预期，再实现CPU检查。模型/GPU/唯一Datawhale新增全文0。第15编修复批已378cb55f私有推送；原四组审阅/修复均已收，最后安装定点补审已由原Goodall完成并接收，四原+六补充均结束，不重复派发。

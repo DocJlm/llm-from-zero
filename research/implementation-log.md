@@ -1144,3 +1144,9 @@ HTTP/UI已145e8de私有同步。新增46成员清单核验、12许可原件、py
 新增40输入定点检查通过，原126评审视图只读结果一致；Lab94局部3场景5worker/8组附加与最终N01/8组均通过，未重跑52矩阵。v7隔离构建通过；manifest160ec52b、wheel0d82e3cc。三独立安装共用同包，v1/v2只采明确通过项并保留helper错误，v3实际B笔记修订2、40浏览器命令0失败，包内46成员逐字节等于源码。最后安装证据补审已派原Goodall，仍待接收，不预填结论。
 
 整书构建exit0/161.94秒，225内容+7导航；两改段两视口正尺寸/无根溢出，Toolformer权重式键盘0→94px且已实际看图。冻结63/109/147输入不变。所有owned浏览器关闭，已有预览保留；原仓库PRIVATE，无公开/部署、模型、真实tokenizer、GPU调用。下步回到1601图像输入合同与Lab97设计，Goal active。
+
+## 接收最后安装补审并续读1601一手合同（2026-10-06）
+
+378cb55f028a7245a7f62b307e282cd6c8903c83已私有推送，当前origin/main同步。最后Goodall followup-v2（28535 B/7617b21a）确认同v7分段安装证据可采信，root全文接收；四原+六补充，11发现全部关闭，完整接收见application-independent-review-acceptance-v1.json。两正文截图检查和分段安装验收没有被包装成原120位置全重跑；已保留失败/替身/CLI函数显示与真实浏览器/存储检查的各自边界。复核资源时browser session list空，127.0.0.1:4295/PID43960原预览仍活跃保留。
+
+Pillow12.3.0官方HTML/text身份固定，Concepts285与File handling101行全文，Image/ImageOps仅采用段已读；官方ImageOps源码从single pre提取并AST语法核，真实读281–392、554–642、735–806共273行，未执行。fit centering(1,0)文案角落标签与源码不一致，按源码是右/上；contain/cover的round、pad的clamp与fit非法值回退分开记录。资料在reading/multimodal-image-input-primary-v1.md及ledger；采集不是读取，快照不上Git。未安装Pillow/实现Lab97/写1601，新唯一Datawhale全文0/模型0/GPU0。下一步完整冻结原创图像输入与手算预期，Goal仍active。
