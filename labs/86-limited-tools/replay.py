@@ -487,7 +487,7 @@ def load_inputs(folder=LAB):
     raw = (folder / "fixtures.jsonl").read_bytes()
     if len(raw) > 2 * 1024 * 1024:
         raise ValueError("fixture file exceeds local resource limit")
-    rows = [strict_json(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
+    rows = [strict_json(line) for line in raw.decode("utf-8").split("\n") if line.strip()]
     if not 1 <= len(rows) <= 34 or len({row["scenario_id"] for row in rows}) != len(rows):
         raise ValueError("fixture count or duplicate scenario id")
     for row in rows:

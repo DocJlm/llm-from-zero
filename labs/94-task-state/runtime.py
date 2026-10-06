@@ -76,8 +76,14 @@ def strict_json(raw, byte_limit=None, depth_limit=16):
 
     def walk(item, depth):
         require(not isinstance(item, float) or math.isfinite(item), "input_invalid", "non_finite")
+        if isinstance(item, str):
+            require(not any(0xD800 <= ord(c) <= 0xDFFF for c in item),
+                    "input_invalid", "unicode_scalar")
         if isinstance(item, (dict, list)):
             require(depth <= depth_limit, "input_invalid", "depth")
+            if isinstance(item, dict):
+                for key in item:
+                    walk(key, depth + 1)
             for child in item.values() if isinstance(item, dict) else item:
                 walk(child, depth + 1)
     walk(value, 1)

@@ -1,0 +1,215 @@
+{
+  "status": "partial",
+  "commands": 92,
+  "helper_failures": [
+    {
+      "sequence": 11,
+      "command": [
+        "find",
+        "role",
+        "button",
+        "click",
+        "--name",
+        "⌑ 复核任务 A"
+      ],
+      "exit_code": 1,
+      "stderr": "✗ Element not found. Verify the selector is correct and the element exists in the DOM.\n"
+    },
+    {
+      "sequence": 26,
+      "command": [
+        "eval",
+        "(() => {const r={title:document.querySelector('h1')?.textContent,question:document.querySelector('#question').value,topK:document.querySelector('select[aria-label=\"最多选入段数\"]').value,historyCount:document.querySelectorAll('.history li').length,pendingButton:[...document.querySelectorAll('button')].some(x=>x.textContent.includes('用原请求 ID')),editorTitle:document.querySelector('#note-title')?.value,annotation:document.querySelector('#annotation')?.value,questionEcho:document.querySelector('.question-echo')?.textContent};if(r.title!=='复核任务 B'||r.question!==''||r.topK!=='3'||r.historyCount!==1||r.pendingButton||r.editorTitle!=='B 的已有笔记')throw Error('task context mismatch');window.fetch=window.__reviewFetch;return r})()"
+      ],
+      "exit_code": 1,
+      "stderr": "✗ Evaluation error: TypeError: Cannot read properties of null (reading 'value')\n    at <anonymous>:1:110\n    at <anonymous>:1:720\n"
+    },
+    {
+      "sequence": 77,
+      "command": [
+        "wait",
+        ".saved-note"
+      ],
+      "exit_code": 1,
+      "stderr": "✗ Failed to read: 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。 (os error 10060)\n"
+    },
+    {
+      "sequence": 79,
+      "command": [
+        "focus",
+        ".saved-note button.secondary"
+      ],
+      "exit_code": 1,
+      "stderr": "✗ Element not found. Verify the selector is correct and the element exists in the DOM.\n"
+    },
+    {
+      "sequence": 81,
+      "command": [
+        "wait",
+        "#annotation"
+      ],
+      "exit_code": 1,
+      "stderr": "✗ Failed to read: 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。 (os error 10060)\n"
+    },
+    {
+      "sequence": 83,
+      "command": [
+        "fill",
+        "#annotation",
+        "v7独立复核：从任务A切到B后，仅更新B的笔记。"
+      ],
+      "exit_code": 1,
+      "stderr": "✗ Element not found. Verify the selector is correct and the element exists in the DOM.\n"
+    },
+    {
+      "sequence": 84,
+      "command": [
+        "focus",
+        ".save-section button.primary"
+      ],
+      "exit_code": 1,
+      "stderr": "✗ Element not found. Verify the selector is correct and the element exists in the DOM.\n"
+    },
+    {
+      "sequence": 86,
+      "command": [
+        "wait",
+        ".receipt"
+      ],
+      "exit_code": 1,
+      "stderr": "✗ Failed to read: 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。 (os error 10060)\n"
+    },
+    {
+      "sequence": 88,
+      "command": [
+        "eval",
+        "(() => {const r={receipt:document.querySelector('.receipt')?.textContent,title:document.querySelector('h1')?.textContent};if(!r.receipt?.includes('修订 2')||!r.receipt.includes('review-note-b')||r.title!=='复核任务 B')throw Error('wrong note save binding');document.querySelector('.receipt').scrollIntoView({block:'center'});return r})()"
+      ],
+      "exit_code": 1,
+      "stderr": "✗ Evaluation error: Error: wrong note save binding\n    at <anonymous>:1:219\n    at <anonymous>:1:330\n"
+    }
+  ],
+  "wheel": {
+    "path": "labs/96-assistant-delivery/results/release-build-v7/llm_study_assistant-0.1.0.dev1-py3-none-any.whl",
+    "bytes": 140517,
+    "sha256": "0d82e3cc827d95a06899b5409d361751c01f4fefdc0e1a649611a934bffb4a06"
+  },
+  "package_manifest_sha256": "160ec52b3a87fed735981427cf9c30b5d88b2141547e1efa916a0d1bf9b9517f",
+  "installed_module": "C:\\Users\\___\\AppData\\Local\\Temp\\lab96-review-install-r8yptn_r\\venv\\Lib\\site-packages\\llm_study_assistant\\__init__.py",
+  "actual_models": 0,
+  "service_closed": true,
+  "adopted": {
+    "cross_task_edit": {
+      "editorTitle": "B 的已有笔记",
+      "historyCount": 1,
+      "pendingButton": false,
+      "question": "",
+      "title": "复核任务 B",
+      "topK": "3"
+    },
+    "pending_retry": {
+      "originalRequestId": "request-ad549b69-9d86-47ca-8d19-d37a43ddd56f",
+      "task": "复核任务 A",
+      "visibleRequestId": "request-ad549b69-9d86-47ca-8d19-d37a43ddd56f"
+    },
+    "same_attempts_before_after": [
+      "attempt-21fb03b2c9e046199449a91163b4e24c",
+      "attempt-abe8e9c52f2040289745abe185c18d08",
+      "attempt-b0487a6cf07040b89916b345f523a982",
+      "attempt-fac7fc9dd7f4483693a637a4ed11e536"
+    ],
+    "native_copy_and_paste": {
+      "bom": 65279,
+      "bytes": 580,
+      "sha256": "110998386eca41042cc44701b2c36c4045500f1a5cf019e6ea8a76a2b9dfbc33"
+    }
+  },
+  "limitation": "Artifact endpoint was explicitly replaced with saved N38 bytes to test actual UI/clipboard. Not a new model or N38 HTTP run. Later resave navigation/checks failed; saved-b-revision-2 filename is only a requested checkpoint label, actual note remains revision1. External recovery interleaved with queued close and also failed. Do not adopt it as a save proof.",
+  "navigation_recovery_log": {
+    "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/native-navigation-recovery.jsonl",
+    "bytes": 4801,
+    "sha256": "f28adb0987fce30376326b6561f7def9a252a137eca25e2d9efb8ec47670b19e"
+  },
+  "artifacts": [
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/actions.jsonl",
+      "bytes": 54544,
+      "sha256": "aac5102254dcc4f986118f95d26106a35524b6b4bfc849291eb72e24ecc26193"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/after-pending-retry.json",
+      "bytes": 81153,
+      "sha256": "b845a8b4f2de278ba89e50767f96df6570c7e030f8def1adea630ff4de75d82b"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/before-pending-retry.json",
+      "bytes": 81153,
+      "sha256": "b845a8b4f2de278ba89e50767f96df6570c7e030f8def1adea630ff4de75d82b"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/bom-copy-desktop.png",
+      "bytes": 73756,
+      "sha256": "91894b894c548ff4e7e14163fefc24c7503a07fc48b2405fcf4aea6f6c40cb5a"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/edit-task-b-desktop-confirmed.png",
+      "bytes": 163315,
+      "sha256": "293f4854daf954ef9f573f1ed445e8b2a61926de688aa011f872875b07188213"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/edit-task-b-desktop.png",
+      "bytes": 159226,
+      "sha256": "329cabbfb0e83d6d28077855c4b362ee01e27b165ebd1ada1b048f324c93200a"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/edit-task-b-mobile-confirmed.png",
+      "bytes": 61078,
+      "sha256": "28fc9c1de5221df2fe6332a59df5977beca107403cbf59af16f511e707f1d65c"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/edit-task-b-mobile.png",
+      "bytes": 83285,
+      "sha256": "faca60e6ad9695bb1df3da8a3b5ed15ec199aaccd94f02002cc8f22e6e51ca5b"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/final.json",
+      "bytes": 81153,
+      "sha256": "b845a8b4f2de278ba89e50767f96df6570c7e030f8def1adea630ff4de75d82b"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/input-identity.json",
+      "bytes": 312,
+      "sha256": "e045772dff469ac53cd3fa8ae2d55aa1836a1f501e38954e64e297ce24282d23"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/installed-cli-display.txt",
+      "bytes": 1439,
+      "sha256": "ef8df215296973dee571cf64d8e68ac9ec84db16418fe15e0be0fab53b205cbb"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/installed-connect.png",
+      "bytes": 75911,
+      "sha256": "ea390e8d68fde61f8d9ec08f1b000f869026b1b87d520973caa1e7d9cd2eb7af"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/native-navigation-recovery.jsonl",
+      "bytes": 4801,
+      "sha256": "f28adb0987fce30376326b6561f7def9a252a137eca25e2d9efb8ec47670b19e"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/saved-b-revision-2.json",
+      "bytes": 81153,
+      "sha256": "b845a8b4f2de278ba89e50767f96df6570c7e030f8def1adea630ff4de75d82b"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/saved-b-revision-2.png",
+      "bytes": 159944,
+      "sha256": "54711ec3bbc55a82c2294dde48a57558af20b8e4911d2e66c98bac219d4b196e"
+    },
+    {
+      "path": "labs/96-assistant-delivery/results/independent-review-installed-v2/setup.json",
+      "bytes": 2469,
+      "sha256": "16f24cd3e77abe61d0275f05d716bfe04034613568ea909805a0dc8f0d7a4fde"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "model": {
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "directory": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca"
+  },
+  "model_files": [
+    {
+      "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/config.json",
+      "bytes": 726,
+      "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+    },
+    {
+      "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/generation_config.json",
+      "bytes": 239,
+      "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+    },
+    {
+      "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer_config.json",
+      "bytes": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    {
+      "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    }
+  ],
+  "weight_identity_from_previous_manifest": {
+    "source_manifest": {
+      "path": "research/manifests/inference-local-qwen-artifacts.json",
+      "bytes": 16470,
+      "sha256": "7ccb5cf9a35ee49f1563d0f93a9afe54c57d672472e05a4180ab8bb03d80bc48"
+    },
+    "filename": "model.safetensors",
+    "bytes": 1503300328,
+    "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+  },
+  "identity_scope": "Expected historical identities; rehash actual local files before any future execution.",
+  "token_contract": {
+    "operating_window": 8192,
+    "input_cap": 7680,
+    "per_request_max_new_tokens": 512,
+    "aggregate_generated_token_cap": 4096,
+    "effective_new_token_cap": "min(512,4096-total_generated_ids_so_far)",
+    "count_eos_in_generated_ids": true,
+    "input_policy": "Render the full current messages; if above input_cap or input+effective output cap exceeds8192, stop with explicit model_input_budget. Never truncate observations silently.",
+    "output_exhausted": "stop before another generation when remaining generated-token allowance is zero",
+    "not_a_native_context_claim": true
+  },
+  "chat_template": {
+    "enable_thinking": false,
+    "add_generation_prompt": true,
+    "render_then_encode_add_special_tokens": false,
+    "cross_check_direct_tokenize": true,
+    "padding": false,
+    "truncation": false,
+    "trust_remote_code": false,
+    "local_files_only": true
+  },
+  "generation": {
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 0,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643,
+    "return_new_tokens_only": true,
+    "strip_or_fix_json": false,
+    "repeat_attempts": 0
+  },
+  "CPU": {
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 2,
+    "batch_size": 1,
+    "eval": true,
+    "inference_mode": true
+  },
+  "single_GPU": {
+    "device": "explicitly record actual GPU",
+    "baseline_dtype": "float32",
+    "alternative_dtype": "supported BF16 in a separate run, not implied equivalent",
+    "timing": "synchronize device; separate loading, prefill/decode if instrumented, and host processing",
+    "measure": [
+      "peak_allocated_and_reserved_memory",
+      "raw_output",
+      "exact_input_ids",
+      "stop_reason",
+      "quality_review"
+    ]
+  },
+  "status": "design_only_not_executed",
+  "contract_version": "task-state-v1",
+  "inherited_from": {
+    "path": "labs/93-agent-control/generation-design.json",
+    "bytes": 7206,
+    "sha256": "8637fe30d2a85002d05861e39c811d683155c9ca32bf8965d21ddbb0f0f61abd"
+  },
+  "actor_id": "owner-A",
+  "seeds": [
+    0
+  ],
+  "conditions": [
+    "full_history",
+    "lossy_summary",
+    "structured_state"
+  ],
+  "interruption_conditions": [
+    "none",
+    "after_tool_commit_once"
+  ],
+  "runs": [
+    {
+      "run_id": "G-TS01-full_history-none-s0",
+      "task_id": "TS01",
+      "condition": "full_history",
+      "interruption": "none",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS01-full_history-after_tool_commit_once-s0",
+      "task_id": "TS01",
+      "condition": "full_history",
+      "interruption": "after_tool_commit_once",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS01-lossy_summary-none-s0",
+      "task_id": "TS01",
+      "condition": "lossy_summary",
+      "interruption": "none",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS01-lossy_summary-after_tool_commit_once-s0",
+      "task_id": "TS01",
+      "condition": "lossy_summary",
+      "interruption": "after_tool_commit_once",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS01-structured_state-none-s0",
+      "task_id": "TS01",
+      "condition": "structured_state",
+      "interruption": "none",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS01-structured_state-after_tool_commit_once-s0",
+      "task_id": "TS01",
+      "condition": "structured_state",
+      "interruption": "after_tool_commit_once",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS02-full_history-none-s0",
+      "task_id": "TS02",
+      "condition": "full_history",
+      "interruption": "none",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS02-full_history-after_tool_commit_once-s0",
+      "task_id": "TS02",
+      "condition": "full_history",
+      "interruption": "after_tool_commit_once",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS02-lossy_summary-none-s0",
+      "task_id": "TS02",
+      "condition": "lossy_summary",
+      "interruption": "none",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS02-lossy_summary-after_tool_commit_once-s0",
+      "task_id": "TS02",
+      "condition": "lossy_summary",
+      "interruption": "after_tool_commit_once",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS02-structured_state-none-s0",
+      "task_id": "TS02",
+      "condition": "structured_state",
+      "interruption": "none",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS02-structured_state-after_tool_commit_once-s0",
+      "task_id": "TS02",
+      "condition": "structured_state",
+      "interruption": "after_tool_commit_once",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS03-full_history-none-s0",
+      "task_id": "TS03",
+      "condition": "full_history",
+      "interruption": "none",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS03-full_history-after_tool_commit_once-s0",
+      "task_id": "TS03",
+      "condition": "full_history",
+      "interruption": "after_tool_commit_once",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS03-lossy_summary-none-s0",
+      "task_id": "TS03",
+      "condition": "lossy_summary",
+      "interruption": "none",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS03-lossy_summary-after_tool_commit_once-s0",
+      "task_id": "TS03",
+      "condition": "lossy_summary",
+      "interruption": "after_tool_commit_once",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS03-structured_state-none-s0",
+      "task_id": "TS03",
+      "condition": "structured_state",
+      "interruption": "none",
+      "seed": 0
+    },
+    {
+      "run_id": "G-TS03-structured_state-after_tool_commit_once-s0",
+      "task_id": "TS03",
+      "condition": "structured_state",
+      "interruption": "after_tool_commit_once",
+      "seed": 0
+    }
+  ],
+  "live_budget_overrides": {
+    "model_requests_started": 8,
+    "worker_wall_ms": 1800000,
+    "whole_run_wall_ms": 1800000
+  },
+  "model_request_wall_cap_ms": 300000,
+  "request_reservation": "Before generating, atomically persist model request ID, exact messages hash, request count and reserved token ceiling. This is separate from proposals_admitted; a crash before admission does not erase a model request.",
+  "generation_result_recovery": "Persist raw response/token IDs before proposal admission. A request with unknown completion reserves its entire issued output ceiling against4096; never treat it as zero or silently reissue the same request. Stop model_execution_unknown. Successfully persisted outputs may be replayed into admission once, without a new generation.",
+  "model_instance_recovery": "Fresh worker recreates model in eval/inference mode, reseeds0 and rebuilds the prompt from saved accepted events and current permissions. No KV cache or in-memory Python variable is assumed durable. Loading time counts toward whole-run deadline and is reported separately.",
+  "interruption_rule": "Inject exactly once after the first save_card tool COMMIT and before application acceptance. If the model never issues a valid save, keep the run with interruption_not_reached; never force the authored proposal into a live model run.",
+  "deadline": "Parent monotonic whole-run1800000ms includes startup, load, input assembly, tool calls and all restarts. Each generation gets min(300000,remaining). Local SQLite has100ms lock timeout; it is not a generation deadline. Ignore late output for delivery and record actual termination/cancellation status. No remote API is used by default.",
+  "model_failure_policy": "No automatic repair or second chance for malformed/schema-invalid raw output. Stop explicitly; retain the full raw token IDs and bytes. Incomplete output is not an accepted proposal.",
+  "scope": "The authored controller does not implement this live adapter. No tokenizer, weights, API or GPU run by the default experiment.",
+  "multi_GPU": {
+    "mode": "independent whole-run replicas",
+    "assignment": "Sort18 run_ids; index modulo observed GPU count. Each run including recovery stays on its assigned GPU; separate data directories.",
+    "merge": "Exactly one result or explicit missing/failed status for all18 design run_ids per resource profile. No selective rerun or dropped failures."
+  },
+  "resource_profiles": [
+    "CPU-fp32",
+    "single-GPU-fp32",
+    "single-GPU-bf16-if-supported",
+    "multi-GPU-whole-run-fp32"
+  ],
+  "resource_policy": "CPU baseline batch1 threads2. GPU batch1/eval/inference_mode, identify actual device and library/driver versions. BF16 is a separate profile, never an identical-output assumption. No invented memory capacity, latency, cost or availability.",
+  "saved_per_request": [
+    "request identity and reservation event",
+    "exact messages and UTF8 hashes",
+    "rendered prompt and exact input IDs",
+    "new token IDs including EOS",
+    "unrepaired raw decode",
+    "response persistence before admission",
+    "finish/error/cancellation state",
+    "load/generation/host/whole-run elapsed",
+    "actual device/dtype/versions/seeds",
+    "budget reserved and observed token counts"
+  ],
+  "no_label_input": [
+    "expectations.json",
+    "manual-reviews.json",
+    "memory-expectations.json",
+    "negative-cases.json",
+    "review-rubric.json",
+    "fault controls"
+  ],
+  "evaluation": "Mechanical recovery/identity/budget checks, context inclusion checks and per-claim human review are separate. Evaluate all18 runs including unreached interruptions. Report raw numerator/denominator and each missing/failed result;3 tasks are a teaching comparison, not a population benchmark."
+}

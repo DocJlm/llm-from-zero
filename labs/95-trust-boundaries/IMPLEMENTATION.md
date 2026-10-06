@@ -58,3 +58,9 @@ U03在shape_only和task_scoped中都保存了自相矛盾的解释；机械字�
 固定回放没有模型请求计数，context-messages是这条离线路线的过程记录。非法UTF-8原件保存在input-copy和raw-records中，不能替换解码成伪assistant文本；上下文只给无法表示的摘要标记。未来模型闭环仍须按MODEL-DESIGN补请求/token账本、渲染/分词和真实生成，当前21个run仍只是设计。
 
 程序5000ms截止是协作式检查；任何终止前已经发生的动作如实保存。未来若需要任意代码执行、真实外部写操作、多进程恢复或更广语料，需要另定合同，不能由本次有限结果推断已经覆盖。
+
+## 2026-10-06 独立审阅后补充
+
+严格解析增加invalid_unicode：JSON解码后的字符串值或键含未配对surrogate时，在Schema和canonical UTF-8编码前拒绝；合法补充平面字符仍接受。这是新增实现边界，冻结CONTRACT/schema/输入及历史结果均保持原字节。原始提议照常保存，并产生拒绝事件与消费计数，不产生工具写入。
+
+评审器现在仅凭证据包中的权限、对象、已接受来源、缓存和预算推导拒绝原因，核对其与事件分支一致；未知状态以及把scope_denied改成另一合法但错误的原因均判invalid。仍不导入控制器或调用后端。JSONL只按物理LF分行，避免误拆字符串中的Unicode分隔符。新增反例与原126份视图的只读复核见research/application-review-fixes-v1/after/lab95/report.json，不代表重新运行模型或重新生成原实验。

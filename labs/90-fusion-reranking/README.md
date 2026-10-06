@@ -1,5 +1,7 @@
 # Lab90：候选融合以后，实际执行一次交叉编码重排
 
+[返回课程：候选融合以后，怎样重新排列证据](../../docs/zh-cn/course/15-applications/fusion-and-reranking.md) · [实验入口](retrieval.py)
+
 同一个问题先得到词法和向量候选，把每路名次逐项计入RRF，再让固定交叉编码器读取问题—段落对，保存raw logit和最终次序。没有调用生成模型，也不把排名或sigmoid当答案正确概率。
 
 ## 准备和运行

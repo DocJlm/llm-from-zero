@@ -13,6 +13,45 @@ from pathlib import Path
 from runtime import Backend, Inputs, Ledger, Stop, canonical, connect, read_json, require, sha, write_json
 
 HERE = Path(__file__).resolve().parent
+CLEANUP_GRACE_SECONDS = 1.0
+
+
+def collect_owned(process, timeout):
+    """Bound both the normal wait and the post-kill pipe drain; never retry forever."""
+    timed_out, cleanup_error = False, None
+    try:
+        stdout, stderr = process.communicate(timeout=timeout)
+        drained = True
+    except (subprocess.TimeoutExpired, OSError) as first:
+        timed_out = isinstance(first, subprocess.TimeoutExpired)
+        stdout = getattr(first, "output", None) or b""
+        stderr = getattr(first, "stderr", None) or b""
+        if not timed_out:
+            cleanup_error = "normal_wait: " + type(first).__name__ + ": " + str(first)
+        try:
+            if process.poll() is None:
+                process.kill()
+        except OSError as exc:
+            cleanup_error = (cleanup_error + "; " if cleanup_error else "") + "kill: " + type(exc).__name__ + ": " + str(exc)
+        try:
+            stdout, stderr = process.communicate(timeout=CLEANUP_GRACE_SECONDS)
+            drained = True
+        except (subprocess.TimeoutExpired, OSError) as last:
+            # TimeoutExpired output is cumulative, not a new chunk to append.
+            stdout = getattr(last, "output", None) if getattr(last, "output", None) is not None else stdout
+            stderr = getattr(last, "stderr", None) if getattr(last, "stderr", None) is not None else stderr
+            if isinstance(last, OSError):
+                cleanup_error = (cleanup_error + "; " if cleanup_error else "") + "drain: " + type(last).__name__ + ": " + str(last)
+            drained = False
+    try:
+        exited = process.poll() is not None
+    except OSError as exc:
+        exited = False
+        cleanup_error = (cleanup_error + "; " if cleanup_error else "") + "poll: " + type(exc).__name__ + ": " + str(exc)
+    return {"stdout": stdout, "stderr": stderr, "timed_out": timed_out,
+            "exit_confirmed": exited, "pipes_drained": drained,
+            "cleanup_complete": exited and drained, "cleanup_error": cleanup_error,
+            "cleanup_grace_seconds": CLEANUP_GRACE_SECONDS}
 
 
 def journal_observation(directory):
@@ -222,43 +261,62 @@ class Driver:
         return handle
 
     def collect(self, handle):
+        if "record" in handle:
+            return handle["record"]
         process = handle["process"]
         limits = self.inputs.config["limits"]
         timeout = max(0, min(self.deadline - time.monotonic(),
                             limits["worker_wall_ms"] / 1000 - (time.monotonic() - handle["started"])))
-        timed_out = False
-        try:
-            stdout, stderr = process.communicate(timeout=timeout)
-        except subprocess.TimeoutExpired:
-            timed_out = True
-            if process.poll() is None:
-                process.kill()
-            stdout, stderr = process.communicate()
+        collected = collect_owned(process, timeout)
+        stdout, stderr = collected.pop("stdout"), collected.pop("stderr")
         session = handle["session"]
-        (self.directory / "workers" / (session + ".stdout.bin")).write_bytes(stdout)
-        (self.directory / "workers" / (session + ".stderr.bin")).write_bytes(stderr)
+        # Cache lifecycle evidence before any filesystem/protocol work. A failed
+        # output write must never cause finally to repeat kill/communicate.
+        record = {"session_id": session, "pid": process.pid, "role": handle["role"],
+                  "direct_executable": handle["executable"],
+                  "resume": handle["resume"], "requested_boundary": handle["boundary"],
+                  "exit_code": process.returncode, **collected, "protocol_error": None,
+                  "elapsed_seconds": time.monotonic() - handle["started"], "stdout_bytes": len(stdout),
+                  "stderr_bytes": len(stderr), "stdout_sha256": sha(stdout), "stderr_sha256": sha(stderr),
+                  "messages": [], "result": None, "journals_after_exit": None,
+                  "collection_error": None, "raw_output_saved": False}
+        handle["record"] = record
+        try:
+            (self.directory / "workers" / (session + ".stdout.bin")).write_bytes(stdout)
+            (self.directory / "workers" / (session + ".stderr.bin")).write_bytes(stderr)
+            record["raw_output_saved"] = True
+        except OSError as exc:
+            record["collection_error"] = type(exc).__name__ + ": " + str(exc)
         messages, protocol_error = [], None
         if len(stdout) > limits["worker_stdout_bytes"] or len(stderr) > limits["worker_stderr_bytes"]:
             protocol_error = "output_limit"
         else:
             try:
-                for line in stdout.splitlines():
+                for line in stdout.split(b"\n"):
+                    if not line.strip():
+                        continue
                     require(len(line) <= limits["worker_line_bytes"], "protocol_limit", "line_limit")
                     value = read_json_bytes(line)
                     require(value["session_id"] == session and value["pid"] == process.pid, "protocol_error", "process_identity")
                     messages.append(value)
-            except (Stop, ValueError, KeyError) as exc:
+            except (Stop, ValueError, KeyError, TypeError) as exc:
                 protocol_error = str(exc)
-        result_file = self.directory / "workers" / (session + ".json")
-        result = read_json(result_file) if result_file.exists() else None
-        record = {"session_id": session, "pid": process.pid, "role": handle["role"],
-                  "direct_executable": handle["executable"],
-                  "resume": handle["resume"], "requested_boundary": handle["boundary"],
-                  "exit_code": process.returncode, "timed_out": timed_out, "protocol_error": protocol_error,
-                  "elapsed_seconds": time.monotonic() - handle["started"], "stdout_bytes": len(stdout),
-                  "stderr_bytes": len(stderr), "stdout_sha256": sha(stdout), "stderr_sha256": sha(stderr),
-                  "messages": messages, "result": result, "journals_after_exit": journal_observation(self.directory)}
-        write_json(self.directory / "workers" / (session + ".parent.json"), record)
+        try:
+            result_file = self.directory / "workers" / (session + ".json")
+            if collected["cleanup_complete"] and result_file.exists():
+                record["result"] = read_json(result_file)
+            if collected["exit_confirmed"]:
+                record["journals_after_exit"] = journal_observation(self.directory)
+        except (OSError, Stop) as exc:
+            record["collection_error"] = type(exc).__name__ + ": " + str(exc)
+        record["messages"] = messages
+        record["protocol_error"] = protocol_error or ("parent_collection_error" if
+            record["collection_error"] or record["cleanup_error"] else None)
+        try:
+            write_json(self.directory / "workers" / (session + ".parent.json"), record)
+        except OSError as exc:
+            record["collection_error"] = type(exc).__name__ + ": " + str(exc)
+            record["protocol_error"] = "parent_record_write_error"
         return record
 
     def wait_barrier(self, name, session):
@@ -312,7 +370,7 @@ class Driver:
                     handle = self.start(boundary, resume=bool(self.handles))
                     record = self.collect(handle)
                     self.records.append(record)
-                    require(not record["timed_out"] and record["protocol_error"] is None,
+                    require(record["cleanup_complete"] and not record["timed_out"] and record["protocol_error"] is None,
                             "harness_error", "timeout_or_protocol_error")
                     if boundary:
                         markers = [x for x in record["messages"] if x["kind"] == "controlled_exit"]
@@ -335,22 +393,29 @@ class Driver:
             failure = {"type": type(exc).__name__, "detail": str(exc)}
         finally:
             for handle in self.handles:
-                process = handle["process"]
-                if process.poll() is None:
-                    process.kill()
-                    process.communicate()
+                if "record" not in handle:
+                    self.collect(handle)
             present = {record["session_id"] for record in self.records}
             for handle in self.handles:
-                saved = self.directory / "workers" / (handle["session"] + ".parent.json")
-                if handle["session"] not in present and saved.exists():
-                    self.records.append(read_json(saved))
+                if handle["session"] not in present:
+                    self.records.append(handle["record"])
+            cleanup_complete = all(h["record"]["cleanup_complete"] for h in self.handles)
+            if any(record["collection_error"] for record in self.records) and failure is None:
+                failure = {"type": "parent_collection_error", "detail": "worker evidence could not be fully recorded"}
+            if not cleanup_complete:
+                failure = {"type": "cleanup_unknown", "detail": "owned worker exit or pipe drain not confirmed",
+                           "prior_failure": failure}
             write_json(self.directory / "parent.json", {"workers": self.records, "failure": failure,
+                "cleanup_complete": cleanup_complete,
                 "changes": change_record, "barrier_events": self.barrier_events,
-                "scope": "Only owned child processes; parent monotonic deadline includes all restarts."})
-        return {"workers": self.records, "failure": failure, "changes": change_record, "barrier_events": self.barrier_events}
+                "scope": "Only owned children; execution deadline includes restarts. Each child has one separately bounded cleanup wait."})
+        return {"workers": self.records, "failure": failure, "changes": change_record,
+                "barrier_events": self.barrier_events, "cleanup_complete": cleanup_complete}
 
 
-def diagnostics(inputs, directory, route):
+def diagnostics(inputs, directory, route, execution):
+    if not execution["cleanup_complete"]:
+        return None  # Do not open possibly live databases to manufacture a final state.
     db = connect(directory / "tool.sqlite3", inputs, "tool.sql")
     try:
         artifacts = [{"artifact_id": row[0], "owner_id": row[1], "task_id": row[2], "operation_id": row[3],

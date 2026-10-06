@@ -51,10 +51,15 @@ def _nonfinite(_):
 def _tree(value, depth=0):
     if isinstance(value, float) and not math.isfinite(value):
         raise ProtocolError("nonfinite_number")
+    if isinstance(value, str) and any(0xD800 <= ord(c) <= 0xDFFF for c in value):
+        raise ProtocolError("invalid_unicode")
     if isinstance(value, (dict, list)):
         depth += 1
         if depth > 12:
             raise ProtocolError("depth_limit")
+        if isinstance(value, dict):
+            for key in value:
+                _tree(key, depth)
         for child in value.values() if isinstance(value, dict) else value:
             _tree(child, depth)
 

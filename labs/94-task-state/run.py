@@ -27,6 +27,11 @@ def verify_freeze(directory):
 
 
 def evaluate(scenario, expected, execution, diagnostic, seeded, identities):
+    if diagnostic is None:
+        return {"id": scenario["id"], "passed": False,
+                "checks": {"cleanup_complete": {"passed": False, "actual": False, "expected": True}},
+                "runtime_verified_counts": None, "execution": execution, "diagnostic": None,
+                "semantic_review": "not_evaluable_cleanup_unknown"}
     workers = execution["workers"]
     primary_workers = [w for w in workers if w["role"] != "B"]
     last = primary_workers[-1]["result"] if primary_workers else None
@@ -136,7 +141,7 @@ def main():
         driver = Driver(inputs, output / "worker-input", directory, scenario, route,
                         scenario_started + inputs.config["limits"]["whole_run_wall_ms"] / 1000)
         execution = driver.execute()
-        diagnostic = diagnostics(inputs, directory, route)
+        diagnostic = diagnostics(inputs, directory, route, execution)
         result = evaluate(scenario, expected[scenario["id"]], execution, diagnostic, seeded, identities)
         result["elapsed_seconds"] = time.monotonic() - scenario_started
         write_json(directory / "result.json", result)

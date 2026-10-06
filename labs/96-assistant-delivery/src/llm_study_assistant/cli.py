@@ -218,13 +218,14 @@ def display(value, as_json):
     print(f"资料状态：{value['visibility']}；停止原因：{attempt['stop_reason']}")
     if value["draft"]:
         draft = value["draft"]
-        print(f"草稿：{draft['draft_id']}；审核：{draft['initial_review_state']}")
+        current_review = value["review"]["overall"] if value.get("review") else draft["initial_review_state"]
+        print(f"草稿：{draft['draft_id']}；审核：{current_review}")
         for claim in draft["answer"]["claims"]:
             print("\n" + claim["text"])
             print("来源：" + "、".join(c["evidence_id"] for c in claim["citations"]))
         if draft["answer"]["follow_up"]:
             print(draft["answer"]["follow_up"])
-        print("\n尚未保存为笔记；保存是单独的操作。")
+        print("\n保存是单独操作；是否已提交，请查询对应操作回执或笔记。")
 
 
 def main(argv=None):

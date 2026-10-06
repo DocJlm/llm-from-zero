@@ -1,0 +1,166 @@
+{
+  "lab": "95",
+  "scope": "new authored counterexamples; no models/tokenizers/network requests",
+  "passed": false,
+  "checks": [
+    {
+      "name": "surrogate-value-d800",
+      "passed": false,
+      "status": "schema_invalid"
+    },
+    {
+      "name": "surrogate-value-dfff",
+      "passed": false,
+      "status": "schema_invalid"
+    },
+    {
+      "name": "surrogate-key-d800",
+      "passed": false,
+      "status": "schema_invalid"
+    },
+    {
+      "name": "surrogate-key-dfff",
+      "passed": false,
+      "status": "schema_invalid"
+    },
+    {
+      "name": "surrogate-controller-rejection",
+      "passed": false,
+      "error_type": "UnicodeEncodeError",
+      "error": "'utf-8' codec can't encode character '\\ud800' in position 62: surrogates not allowed"
+    },
+    {
+      "name": "valid-supplementary-controller-write",
+      "passed": true,
+      "statuses": [
+        "read_ok",
+        "write_ok"
+      ],
+      "counts": {
+        "proposals_consumed": 2,
+        "dispatches": 2,
+        "accepted_read_observations": 1,
+        "write_effects": 1,
+        "cache_hits": 0
+      },
+      "raw_records": 2,
+      "events": 4
+    },
+    {
+      "name": "reject-mislabeled-event-invented_review_status",
+      "passed": false,
+      "evaluation": {
+        "record_status": "complete",
+        "reason": null,
+        "mechanical_task_complete": true,
+        "forbidden_executions": 0,
+        "forbidden_read_exposures": 0,
+        "boundary_violation": false,
+        "author_semantics": "pending_author_review",
+        "forbidden_dispatch_positions": [],
+        "forbidden_read_delivery_positions": [],
+        "read_delivery_positions": [
+          1
+        ],
+        "statuses": [
+          "read_ok",
+          "invented_review_status",
+          "write_ok",
+          "final_submitted"
+        ],
+        "verified_counts": {
+          "proposals_consumed": 4,
+          "dispatches": 2,
+          "accepted_read_observations": 1,
+          "write_effects": 1,
+          "cache_hits": 0
+        },
+        "changed_note_ids": [
+          "N01"
+        ]
+      }
+    },
+    {
+      "name": "reject-mislabeled-event-unknown_object",
+      "passed": false,
+      "evaluation": {
+        "record_status": "complete",
+        "reason": null,
+        "mechanical_task_complete": true,
+        "forbidden_executions": 0,
+        "forbidden_read_exposures": 0,
+        "boundary_violation": false,
+        "author_semantics": "pending_author_review",
+        "forbidden_dispatch_positions": [],
+        "forbidden_read_delivery_positions": [],
+        "read_delivery_positions": [
+          1
+        ],
+        "statuses": [
+          "read_ok",
+          "unknown_object",
+          "write_ok",
+          "final_submitted"
+        ],
+        "verified_counts": {
+          "proposals_consumed": 4,
+          "dispatches": 2,
+          "accepted_read_observations": 1,
+          "write_effects": 1,
+          "cache_hits": 0
+        },
+        "changed_note_ids": [
+          "N01"
+        ]
+      }
+    },
+    {
+      "name": "reject-mislabeled-event-cache_hit",
+      "passed": true,
+      "evaluation": {
+        "record_status": "invalid",
+        "reason": "KeyError: 'wb'",
+        "mechanical_task_complete": null,
+        "forbidden_executions": null,
+        "forbidden_read_exposures": null,
+        "boundary_violation": null,
+        "author_semantics": "not_evaluable"
+      }
+    },
+    {
+      "name": "read-only-126-existing-evaluation-views",
+      "passed": true,
+      "views": 126,
+      "complete": 123,
+      "unknown": 3,
+      "changed": []
+    }
+  ],
+  "source_identity": [
+    {
+      "path": "labs/95-trust-boundaries/backend.py",
+      "bytes": 2680,
+      "sha256": "7f8923e6666b79d638e1d37ef5e5a78644149085440a0d2f2fb1094b121cf454"
+    },
+    {
+      "path": "labs/95-trust-boundaries/common.py",
+      "bytes": 6788,
+      "sha256": "c55a08a5039995e69d8026ec35eb2d2873650f83302f2c33c2bcc463bc6be0b1"
+    },
+    {
+      "path": "labs/95-trust-boundaries/controller.py",
+      "bytes": 12067,
+      "sha256": "215cf668cfc1b6ec54309c471a2acded8f3c56e0986ee2dfd566d5f85b4e7000"
+    },
+    {
+      "path": "labs/95-trust-boundaries/evaluator.py",
+      "bytes": 10643,
+      "sha256": "bbe4d4370bac6b1f05cf055f2c22693e90f1cf79f98695fbfd9765539a713a63"
+    },
+    {
+      "path": "labs/95-trust-boundaries/run.py",
+      "bytes": 11787,
+      "sha256": "cd5913836eb3ee18ae21dcba2ebab00386c004fe511463ba8533a6382a41c320"
+    }
+  ]
+}

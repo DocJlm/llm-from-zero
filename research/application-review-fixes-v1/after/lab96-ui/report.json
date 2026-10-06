@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "scope": "real setup functions; explicit transport and clipboard doubles; no browser or model",
+  "source_sha256": "4cb5e5a58373d9a3c1268581504ad26102fd87f3753411bf409aa069c120bce2",
+  "checks": [
+    {
+      "name": "failed-selection-withdraws-old-draft",
+      "passed": true,
+      "result": {
+        "selected": "b",
+        "displayed": null,
+        "saveable": false,
+        "error": "record_missing"
+      }
+    },
+    {
+      "name": "late-read-cannot-restore-old-selection-generation",
+      "passed": true,
+      "result": {
+        "selected": "a",
+        "displayed": null,
+        "saveable": false
+      }
+    },
+    {
+      "name": "cross-task-note-edit-and-pending-request-recovery",
+      "passed": true,
+      "b": {
+        "task": "task-b",
+        "query": "",
+        "mode": "extract",
+        "topK": 3,
+        "history": [
+          {
+            "attempt_id": "b"
+          }
+        ],
+        "cursor": null,
+        "pending": null,
+        "displayed": "b",
+        "target": {
+          "note_id": "note-b",
+          "revision": 1
+        },
+        "annotation": "B note"
+      },
+      "a": {
+        "task": "task-a",
+        "pending": {
+          "schema_version": "lab96.v1",
+          "kind": "ask",
+          "request_id": "request-new",
+          "task_id": "task-a",
+          "query": "UNSENT_A_QUESTION",
+          "collections": [
+            "course"
+          ],
+          "top_k": 5,
+          "mode": "generate"
+        }
+      },
+      "calls": [
+        {
+          "url": "/api/tasks/task-a/attempts"
+        },
+        {
+          "url": "/api/asks",
+          "body": {
+            "schema_version": "lab96.v1",
+            "kind": "ask",
+            "request_id": "request-new",
+            "task_id": "task-a",
+            "query": "UNSENT_A_QUESTION",
+            "collections": [
+              "course"
+            ],
+            "top_k": 5,
+            "mode": "generate"
+          }
+        },
+        {
+          "url": "/api/tasks/task-b/attempts"
+        },
+        {
+          "url": "/api/notes/note-b/source"
+        },
+        {
+          "url": "/api/attempts/b"
+        },
+        {
+          "url": "/api/tasks/task-a/attempts"
+        }
+      ]
+    },
+    {
+      "name": "diagnostic-BOM-copy-retains-exact-bytes",
+      "passed": true,
+      "original_bytes": 580,
+      "copied_bytes": 580,
+      "original_sha256": "110998386eca41042cc44701b2c36c4045500f1a5cf019e6ea8a76a2b9dfbc33",
+      "copied_sha256": "110998386eca41042cc44701b2c36c4045500f1a5cf019e6ea8a76a2b9dfbc33"
+    }
+  ]
+}

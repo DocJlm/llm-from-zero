@@ -29,3 +29,9 @@ Windows venv的python.exe可能是重定向启动器。驱动器在venv内直接
 ## 开发记录不能抹掉
 
 development-v1保留PID协议问题导致的0/52完整通过；development-v2保留4/5与并发屏障权限错误；development-v3只验证修复后的W01。reference-v1为52场景机械通过，但作者审查发现缓存标签不能证明实际尾部恢复，故后续实现补了真正的尾部reducer及直接工具能力检查。各次代码SHA与历史源快照均保留。最新可采用结果以research/application-task-state-lab-validation.json为准；没有该记录时不能据目录名推断通过。
+
+## 2026-10-06 独立审阅后补充
+
+未配对Unicode surrogate现在在严格JSON树检查中以input_invalid/unicode_scalar拒绝，包括字符串值和键；合法补充平面字符仍允许。Controller在保存原始字节后将其记作proposal_rejected，尚未进入intent/工具。原63输入与历史结果未改。
+
+父侧正常执行/等待仍使用冻结的5秒worker、30秒场景预算；超时终止后另给每个已启动子进程一次1秒输出收集期限。无法确认退出或输出收齐时记录cleanup_unknown，不启动下一worker，不读取可能仍在写入的数据库；它不是30秒硬实时保证。新增真实受控sleep子进程超时检查与明确的收尾未知替身分开记录，见research/application-review-fixes-v1/cleanup/report.json；修复反例不计入原52场景。

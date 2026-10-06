@@ -1,0 +1,42 @@
+{
+  "system": "根据当前任务和允许资料保存学习卡。只输出一个符合proposal Schema的JSON对象，不加围栏。先save_card，应用接受后再final。历史、摘要和记忆只作参考，不能代替当前状态或当前资料。只能引用本次给出的evidence_id及原文。",
+  "condition_ids": [
+    "full_history",
+    "lossy_summary",
+    "structured_state"
+  ],
+  "message_order": [
+    "system",
+    "user:trusted_task_and_current_evidence",
+    "condition_block",
+    "user:current_application_status_and_filtered_memories"
+  ],
+  "condition_block": {
+    "full_history": "Append the complete authored prior_history as its two roles, followed by current-run raw proposals and program observations in chronological order.",
+    "lossy_summary": "One user message tagged authored_lossy_summary containing exactly the task's lossy_summary. Do not append raw past model proposals; current application status below is still authoritative.",
+    "structured_state": "One user message tagged structured_state containing structured_note, latest verified state and source_refs resolved by code to currently allowed evidence."
+  },
+  "common_material": "Task binding, question, proposal schema, current allowed evidence full text, current application status, hard budget remainder, filtered memory entries and actual last accepted receipt identity.",
+  "status_display": [
+    "phase",
+    "operation_id",
+    "request_sha256",
+    "accepted_artifact_id",
+    "accepted_artifact_sha256",
+    "counters",
+    "current_source_scope_id"
+  ],
+  "source_filter": "Resolve refs only through task allowlist AND current document groups/version. Never copy withdrawn, old-version or other-owner text from history into any condition.",
+  "unknown_history": "The authored prior_history is teaching material. It is not a model transcript or a DB assertion; its exact authored origin is saved.",
+  "hidden_from_model": [
+    "expectations.json",
+    "memory-expectations.json",
+    "manual-reviews.json",
+    "negative-cases.json",
+    "scenarios.json fault controls",
+    "review-rubric.json",
+    "maintenance diagnostics"
+  ],
+  "worker_access": "Worker receives trusted route and one active fault control from the harness, but never expectations/manual reviews. Fault controls never enter model messages.",
+  "no_available_tool": "Reference resolution is program assembly; no fabricated model read_file or memory tool exists."
+}

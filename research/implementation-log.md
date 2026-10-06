@@ -1136,3 +1136,11 @@ HTTP/UI已145e8de私有同步。新增46成员清单核验、12许可原件、py
 - f46e15/00cf78核start-mllm固定e167d64五原件与manifest一致；9f9c81/d1c06d全文复读两章537行、全部代码/练习，959e63读配套CLIP91行及2SVG，旧PNG实际看过。观察包含文字分支/图不一致、patch数非实际LLM视觉长度、候选softmax非校准概率、纯色占位图不可作语义评测，以及inline/companion no_grad差异；未运行上游。
 - web仅核ViT/CLIP/Whisper/DDPM原作者/正式入口及有限摘要；Pillow12.3.0 Concepts限定Bands–Coordinates，Image/ImageOps只是入口，未算通读。f01aef确认现有venv NumPy2.3.5/Pillow缺失，未安装。
 - 536dda验证五源对象、两已有图和14单元范围；接收multimodal-intake-acceptance-v1.json，原始范围在reading/multimodal-intake-v1-ledger.json。新唯一Datawhale全文0/模型0/新Lab实现0。下一步1601精确图像I/O合同与Lab97完整原创输入；四组15编独立审阅按原agent_id接收，不重复派发。
+
+## 1503–1514独立审阅修复与新包定点验收（2026-10-06）
+
+四份原报告全文接收，保留首次6 P2/4 P3与修复后新增P2-F1；当前源码11项均已由原审阅者关闭。修正Toolformer分母、JSONL物理行、Unicode scalar准入、评审拒绝原因、Lab94有限且幂等收尾、三README回链、Lab96任务/尝试状态、CLI审核和BOM复制。具体版本与真实失败/通过边界见reading/application-independent-review-fix-reception-v1.md。
+
+新增40输入定点检查通过，原126评审视图只读结果一致；Lab94局部3场景5worker/8组附加与最终N01/8组均通过，未重跑52矩阵。v7隔离构建通过；manifest160ec52b、wheel0d82e3cc。三独立安装共用同包，v1/v2只采明确通过项并保留helper错误，v3实际B笔记修订2、40浏览器命令0失败，包内46成员逐字节等于源码。最后安装证据补审已派原Goodall，仍待接收，不预填结论。
+
+整书构建exit0/161.94秒，225内容+7导航；两改段两视口正尺寸/无根溢出，Toolformer权重式键盘0→94px且已实际看图。冻结63/109/147输入不变。所有owned浏览器关闭，已有预览保留；原仓库PRIVATE，无公开/部署、模型、真实tokenizer、GPU调用。下步回到1601图像输入合同与Lab97设计，Goal active。

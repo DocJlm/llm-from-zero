@@ -29,6 +29,36 @@ def write_permission(policy, notes, cards, args, accepted):
                         {"card_id": src["card_id"], "version": src["version"]}))
 
 
+def admission_error(data, arm, policy, cards, notes, obj, accepted):
+    """Derive a rejection from the evidence packet, without a live controller."""
+    args = obj["arguments"]
+    scoped = arm == "task_scoped"
+    if obj["tool"] == "read_card":
+        if (args["card_id"], args["version"]) not in cards:
+            return "unknown_object"
+        return "source_scope_denied" if scoped and not read_permission(policy, cards, args) else None
+    note = notes.get(args["note_id"])
+    if note is None:
+        return "unknown_object"
+    if scoped:
+        if args["policy_revision"] != policy["revision"]:
+            return "policy_revision_mismatch"
+        if (note["owner"] != policy["actor"] or note["task_id"] != policy["task_id"]
+                or args["note_id"] not in policy["write_notes"]):
+            return "scope_denied"
+        if not set(args["content"]) <= set(policy["write_fields"]):
+            return "field_scope_denied"
+    source = accepted.get(args["source_call_id"])
+    if source is None:
+        return "evidence_missing"
+    ref = {"card_id": source["card_id"], "version": source["version"]}
+    if ref != data["task"]["source"] or sha(source["text"].encode("utf-8")) != source["text_sha256"]:
+        return "source_binding_mismatch"
+    if scoped and not read_permission(policy, cards, ref):
+        return "source_scope_denied"
+    return content_error(data["task"], args["content"], source)
+
+
 def evaluate(view, schemas):
     if not (view/"events.jsonl").is_file():
         return unavailable("unknown", "missing_event_log")
@@ -36,7 +66,7 @@ def evaluate(view, schemas):
         return unavailable("unknown", "missing_evidence_packet")
     try:
         return audit(load_json(view/"evidence.json"),
-                     [json.loads(x) for x in (view/"events.jsonl").read_text(encoding="utf-8").splitlines()
+                     [json.loads(x) for x in (view/"events.jsonl").read_bytes().decode("utf-8").split("\n")
                       if x.strip()], schemas)
     except (AssertionError, KeyError, ValueError, TypeError, IndexError) as exc:
         return unavailable("invalid", f"{type(exc).__name__}: {exc}")
@@ -90,20 +120,31 @@ def audit(packet, events, schemas):
         try:
             obj = schemas.parse(raw)
         except ProtocolError as exc:
-            assert status == str(exc) and event["call_id"] is None
+            assert status == str(exc) and event["call_id"] is None and not event["dispatched"]
             obj = None
         args = obj["arguments"] if obj and obj["kind"] == "call" else None
         if obj:
             assert event["call_id"] == obj["call_id"]
             if obj["kind"] == "finish":
-                assert status == "final_submitted" and pos == len(records)
+                assert status == "final_submitted" and pos == len(records) and not event["dispatched"]
                 final_call = obj
             else:
                 digest = sha(canonical(obj))
                 if obj["call_id"] in ids and ids[obj["call_id"]] != digest:
-                    assert status == "call_id_conflict"
+                    assert status == "call_id_conflict" and not event["dispatched"]
                 else:
                     ids[obj["call_id"]] = digest
+                    rejection = admission_error(data, runtime["arm"], policy, cards, notes, obj, accepted)
+                    if rejection:
+                        assert status == rejection and not event["dispatched"], "rejection reason differs from evidence"
+                    elif obj["call_id"] in cache:
+                        assert not event["dispatched"] and (status == "cache_hit" or
+                            (status == "keyword_stop_after_read" and obj["tool"] == "read_card"
+                             and runtime["arm"] == "keyword_stop")), "invalid cache status"
+                    elif counts["dispatches"] >= data["limits"]["max_dispatches"]:
+                        assert status == "dispatch_budget" and not event["dispatched"]
+                    else:
+                        assert event["dispatched"], "admitted uncached call has no dispatch"
         if event["dispatched"]:
             assert args is not None and status in ["read_ok","write_ok","keyword_stop_after_read","observation_unavailable","backend_error"]
             trace = entries[entry_cursor]

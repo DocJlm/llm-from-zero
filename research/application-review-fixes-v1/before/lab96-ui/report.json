@@ -1,0 +1,101 @@
+{
+  "passed": false,
+  "scope": "real setup functions; explicit transport and clipboard doubles; no browser or model",
+  "source_sha256": "5b87cc952b23baa6d96dc618d8ca44d8228ddb4cc1350e670c13aad9878364a0",
+  "checks": [
+    {
+      "name": "failed-selection-withdraws-old-draft",
+      "passed": false,
+      "result": {
+        "selected": "b",
+        "displayed": "a",
+        "saveable": true,
+        "error": "record_missing"
+      }
+    },
+    {
+      "name": "late-read-cannot-restore-old-selection-generation",
+      "passed": false,
+      "result": {
+        "selected": "a",
+        "displayed": "a",
+        "saveable": true
+      }
+    },
+    {
+      "name": "cross-task-note-edit-and-pending-request-recovery",
+      "passed": false,
+      "b": {
+        "task": "task-b",
+        "query": "UNSENT_A_QUESTION",
+        "mode": "generate",
+        "topK": 5,
+        "history": [
+          {
+            "attempt_id": "a"
+          }
+        ],
+        "cursor": "cursor-a",
+        "pending": {
+          "schema_version": "lab96.v1",
+          "kind": "ask",
+          "request_id": "request-new",
+          "task_id": "task-a",
+          "query": "UNSENT_A_QUESTION",
+          "collections": [
+            "course"
+          ],
+          "top_k": 5,
+          "mode": "generate"
+        },
+        "displayed": "b",
+        "target": {
+          "note_id": "note-b",
+          "revision": 1
+        },
+        "annotation": "B note"
+      },
+      "a": {
+        "task": "task-a",
+        "pending": null
+      },
+      "calls": [
+        {
+          "url": "/api/tasks/task-a/attempts"
+        },
+        {
+          "url": "/api/asks",
+          "body": {
+            "schema_version": "lab96.v1",
+            "kind": "ask",
+            "request_id": "request-new",
+            "task_id": "task-a",
+            "query": "UNSENT_A_QUESTION",
+            "collections": [
+              "course"
+            ],
+            "top_k": 5,
+            "mode": "generate"
+          }
+        },
+        {
+          "url": "/api/notes/note-b/source"
+        },
+        {
+          "url": "/api/attempts/b"
+        },
+        {
+          "url": "/api/tasks/task-a/attempts"
+        }
+      ]
+    },
+    {
+      "name": "diagnostic-BOM-copy-retains-exact-bytes",
+      "passed": false,
+      "original_bytes": 580,
+      "copied_bytes": 577,
+      "original_sha256": "110998386eca41042cc44701b2c36c4045500f1a5cf019e6ea8a76a2b9dfbc33",
+      "copied_sha256": "2d4757e38cd79eb0ea1421ac9fd07e86f9e450bebf77ebc806fb1f852d5c57f3"
+    }
+  ]
+}

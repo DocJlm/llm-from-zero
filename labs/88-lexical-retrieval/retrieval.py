@@ -93,7 +93,7 @@ def read_json(path):
 
 
 def read_lines(path):
-    return [decode_json(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+    return [decode_json(line) for line in Path(path).read_bytes().decode("utf-8").split("\n") if line.strip()]
 
 
 def write_json(path, value):

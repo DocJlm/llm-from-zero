@@ -1,5 +1,7 @@
 # Lab91：资料装进去了，答案就有依据吗？
 
+[返回课程：资料装进去了，答案就有依据吗](../../docs/zh-cn/course/15-applications/retrieval-grounded-answers.md) · [实验入口](replay.py)
+
 输入沿用Lab90保存的最终检索列表，并补充明确标成作者编写的边界材料。程序使用固定Qwen3分词器构造完整消息，再重放完整人工响应，检查结构与引文位置。它不运行生成模型，不重新执行Lab90，也不计算模型准确率。状态`needs_support_review`表示机械检查通过、支持关系待审核；所有响应的`deliverable`都保持false。
 
 ## 从已有检索结果开始
