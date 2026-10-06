@@ -26,3 +26,7 @@
 第十二编1207「让一小块数据算完，再写回去」的GPU向量加法与行softmax片段参考Triton官方教程，固定提交 `c817b9b63d40ead1ed023b7663f5ea14f676f4bc`。修改包括：名称、FP32输入/工作/输出的明确约定、加法masked load补0、softmax简化为一行一个program，以及省去官方benchmark/自动调优入口。原始来源为 `python/tutorials/01-vector-add.py` 和 `02-fused-softmax.py`，具体链接保存在章节来源信息中。
 
 保留上游MIT许可全文于 `licenses/Triton-MIT.txt`，含 Copyright 2018-2020 Philippe Tillet、Copyright 2020-2022 OpenAI。该文件从固定提交LICENSE原字节复制，SHA256为 `92640fb97222fd0a698ff28ce0c3782c172623f8d6c609b557636a80f28fb946`。CPU列表模拟、解析参照、实验输入和中文讲解由本项目编写。
+
+## Lab96本地Vue入口
+
+`labs/96-assistant-delivery/ui/src/book-base.css` 从上述easy-vibe衍生的`docs/.vitepress/theme/upstream.css`第1–68行改编正文节奏、间距和蓝色色值；使用作用域样式，移除上游品牌/导航及全局溢出隐藏。作者与CC BY-NC-SA 4.0许可沿用前述归属。任务、来源、阶段、笔记与回执界面为本项目编写。详细来源/修改和构建身份见该ui/SOURCES.md及其独立package-lock.json；Vue等依赖保持各自许可。

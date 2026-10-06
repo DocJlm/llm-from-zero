@@ -1095,3 +1095,7 @@ c68f97核8bb03fe干净，新增4网络模块并接共享运行层的预检、一
 ## 2026-10-06：Lab96状态故障、容量v3与整数入口
 
 6de296核1557f66干净；7da038实际12状态故障全通过，S08只读等待句柄观察父退出后worker生命期/DB字节不变。4 Microsoft API页限定读，752edd仅归档，非新Datawhale通读。0273f9保存容量失败：摘录21854/35920 B与start体21845 B；v3独立合同/数据/Schema分别给内部extract和父start64KiB，外部模型候选/子stdout仍16KiB；6d838a边界4通过。a34476捕获3.0切片错误并保留；Schema校验后索引/端口转int、原请求身份不改。e8cc52当前同源码93208d5d1419cdf37642724829e2796503df1db13794663b51ea1089eb0ec257，91采用案例+17补充通过；352f2d核147原件/v2/v3/源码/4HTML/22AST，本批481结果12306447 B。f231b1核PRIVATE。剩HTTP/Vue、21frontend/8product、许可/安装、独立审阅/1514及全书后续；模型0、站点224+7未动。接收application-delivery-state-implementation-acceptance-v1.json，Goal继续active。
+
+## 2026-10-06：Lab96共享HTTP与Vue源码闭环
+
+从8e200b5续作，server/scheduler/serve与Vue独立构建接入，共用任务/材料/笔记。原147未改，只读笔记来源v4单列；12db03构建3静态资产。当前4e3371c1128863f7d47f96eed4382e596b90d50069affdc90bda8c0b2b0f468f的核心29/网络38/worker12/state12/frontend21共112采用案例、19补充全通过。浏览器91调用9截图，实际提问/来源焦点、笔记修订1→2、刷新重连、原件键盘横移0→80；首次驱动管道超时与视口外点击未生效保留，非8产品完整验收。2dcc60确认关闭。4098f3核147输入/32成员/27AST/8报告，288结果6802560 B。3c61ec核PRIVATE，接收application-delivery-http-ui-implementation-acceptance-v1.json。无真实模型/新教程通读/主站构建；安装包、product8、独立审核、1514及整书余项待。Goal active继续。

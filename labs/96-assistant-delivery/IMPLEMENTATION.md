@@ -1,6 +1,6 @@
 # Lab96当前实现与实际检查
 
-2026-10-06。开发版本0.1.0.dev1。当前可从源码运行共用服务/CLI及固定本地vLLM通信路径，尚未提供安装产物与网页。默认摘录路径不需要模型服务；配置模型不会自动发请求。
+2026-10-06。开发版本0.1.0.dev1。当前可从源码运行共用服务/CLI、固定本地vLLM通信、HTTP队列与Vue网页；尚未提供独立安装产物。最新范围见HTTP-AND-UI.md。默认摘录路径不需要模型服务；配置模型不会自动发请求。
 
 ## 已实现的路径
 
@@ -26,7 +26,7 @@ python -X utf8 -B -m llm_study_assistant history --workspace '.\my-study' --task
 
 保存使用单独的SaveRequest JSON文件；将刚才返回的draft_id填入，保留operation_id以便重查。程序不把模型文字或CLI打印当成保存回执。完整对象形状见冻结app.schema.json，语法见CLI.md。
 
-现在可运行init、task create、ask、replay、show、history、tasks、notes、note show/save、review、operation、recompute、corpus import、policy update、config model。模型配置只保存可信声明，不探测服务；明确ask --generate时才走分词预检/生成。没有配置会返回backend_not_configured，无材料则no_evidence。serve仍返回frontend_not_implemented，不偷偷改成其他入口。doctor实际核源码资源/资料/工作目录，但因release_not_built返回failed与退出1。
+现在可运行init、task create、ask、replay、show、history、tasks、notes、note show/save、review、operation、recompute、corpus import、policy update、config model。模型配置只保存可信声明，不探测服务；明确ask --generate时才走分词预检/生成。没有配置会返回backend_not_configured，无材料则no_evidence。serve已接入实际HTTPService及Vue静态资源，启动时显示本次地址/令牌；共享writer锁。doctor实际核源码资源/资料/工作目录，但因release_not_built返回failed与退出1。
 
 ## 真实检查与首次失败
 
@@ -56,7 +56,7 @@ stdout NDJSON与stderr分别有上限，经有界队列送给父进程；HTTP正
 
 生成前核tokenize的count/IDs与输入预算，超预算只去掉最低排名的整段，最多六次。生成响应核model、prompt IDs、usage算术、终态/refusal/reasoning，再对message.content的原始UTF-8字节走候选检查。完整wire原体和候选文本的摘要分开：Check.candidate_artifact_id指generation_response原体，candidate_sha256指从中严格取得的content字节；历史读取重新核这条派生关系，不假装两份不同内容有同一SHA。
 
-本地Python取消操作记录“已接收取消意图”的回执；待HTTP队列接入后由同一函数处理页面取消。服务排队尚未实现，当前同步入口仍只有一个活动尝试。
+本地Python取消操作记录“已接收取消意图”的回执；当前HTTP队列已接入同一函数，支持一个执行项和至多四个等待项，详见HTTP-AND-UI.md。
 
 | 新记录 | 范围 | 结果 |
 |---|---|---|
@@ -79,13 +79,14 @@ N10即使收到合法完整JSON，但Content-Length仍欠字节，也保存为ba
 
 上节网络首批记录对应1557f66。后续已完成12项实际进程退出/事务故障检查、worker启动目录固定与同名模块控制，以及完整摘录/首帧容量补充v3。详细输入、真实失败、修复、原始结果和限定来源见[STATE-AND-LIMITS.md](STATE-AND-LIMITS.md)。
 
-当前采用v1+N29 v2+容量v3的core29/network38/worker12/state12共91项通过，另17项补充检查通过；六份最新报告绑定源码93208d5d1419cdf37642724829e2796503df1db13794663b51ea1089eb0ec257。重复回归不增加独立覆盖。仍未调用真实模型/分词器，尚无安装包或网页验收。
+该状态批采用v1+N29 v2+容量v3的core29/network38/worker12/state12共91项通过，另17项补充检查通过；该批六份报告绑定源码93208d5d1419cdf37642724829e2796503df1db13794663b51ea1089eb0ec257。重复回归不增加独立覆盖。仍未调用真实模型/分词器，尚无安装包或网页验收。
+
+## HTTP与Vue后续实现（当前）
+
+同源码4e3371c1128863f7d47f96eed4382e596b90d50069affdc90bda8c0b2b0f468f的112采用案例及19补充检查通过。页面两视口真实建立任务、提问、核来源、保存/修改/刷新重连与键盘原件滚动通过，浏览器和服务均关闭。完整限定范围、首次驱动失败、操作未生效的实查和剩余项见[HTTP-AND-UI.md](HTTP-AND-UI.md)。原HTTP/CLI合同保留冻结文字，只读笔记来源入口另列HTTP-ADDENDUM-v4。
 
 ## 仍待实现与验证
 
-- 应用HTTP协议/令牌/队列/页面取消，以及21 frontend冻结案例；未启动前端服务。
-- Vue界面、独立构建/许可/源码归档/wheel资源清单、新venv安装与8 product冻结案例。
-- 页面须把恢复耗时显示为旧进程已观察区间的下界，不能冒称丢失区间的精确总墙钟。
-- 独立审阅、1514八节六题与书站接入。当前站点仍224内容+7导航，未构建网页或重跑旧Lab。
-
-公开条件与整书Goal不变。本文件记录部分实现和实际执行范围，不宣告完整助手或整书验收。
+- 独立发行许可与资源清单、sdist→wheel、新venv安装和8 product完整案例；doctor尚未ready。
+- 浏览器完整CLI任务联动、审核/受控生成取消、缺资源复制件、重启撤权页面等产品范围。
+- 独立审阅、1514八节六题与书站接入；1510–1512源码互链。站点仍224内容+7导航，本批未构建书站或重跑旧Lab。

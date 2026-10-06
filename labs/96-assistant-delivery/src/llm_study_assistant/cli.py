@@ -3,6 +3,7 @@
 import argparse
 import json
 import sys
+import threading
 from pathlib import Path
 
 from .jsonio import AppError, loads, new_id, obj, require
@@ -119,7 +120,7 @@ def execute(args):
     if args.action == "doctor":
         return doctor(workspace)
     if args.action == "serve":
-        raise AppError("frontend_not_implemented", "本地网页服务尚在实现中。")
+        return serve_workspace(args, workspace)
     with Runtime(workspace, writable=args.writable, initialize=args.action == "init") as app:
         action = args.action
         if action == "init":
@@ -173,6 +174,31 @@ def execute(args):
     raise AppError("command_unknown")
 
 
+def serve_workspace(args, workspace):
+    from .server import HTTPService
+
+    require(args.port is None or 1 <= args.port <= 65535, "invalid_port")
+    with Runtime(workspace, writable=True) as app:
+        service = HTTPService(app, port=args.port)
+        try:
+            service.start()
+            # This dedicated startup message is the only capability display.
+            # No connection file, URL parameter, database entry, or regular log.
+            if getattr(args, "json", False):
+                print(json.dumps(dict(schema_version="lab96.connection.v1", kind="connection_info",
+                                      url=service.origin + "/", capability=service.capability,
+                                      instruction="仅在当前页面粘贴令牌；Ctrl+C 结束服务。"), ensure_ascii=False), flush=True)
+            else:
+                print(f"本地学习区：{service.origin}/\n本次连接令牌：{service.capability}\n"
+                      "仅在当前页面粘贴令牌；Ctrl+C 结束服务。", flush=True)
+            while True:
+                threading.Event().wait(1)
+        except KeyboardInterrupt:
+            pass
+        finally:
+            service.close()
+
+
 def display(value, as_json):
     if as_json or value["kind"] not in ("attempt_view", "receipt"):
         print(json.dumps(value, ensure_ascii=False, indent=2))
@@ -199,6 +225,8 @@ def main(argv=None):
     args = parser().parse_args(argv)
     try:
         result = execute(args)
+        if result is None:  # serve has its own dedicated startup description.
+            return 0
         display(result, getattr(args, "json", False))
         if result["kind"] == "attempt_view":
             return 0 if result["attempt"]["status"] == "completed" else 1

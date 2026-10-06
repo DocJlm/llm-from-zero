@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active。Lab96输入dfd5320、核心8bb03fe、网络1557f66已PRIVATE同步。现实际state12/父退出与恢复、worker目录固定、容量v3和Schema整数写法修复完成。最终同源码93208d5d1419cdf37642724829e2796503df1db13794663b51ea1089eb0ec257的core29/network38（N29v2）/worker12/state12及17补充检查通过（e8cc52）；91/120案例位置，剩frontend21/product8。原147输入未改，input-amendment-v3明确只扩大extract候选/父到子start帧各64KiB，模型候选/子stdout帧仍16KiB；旧N29、容量与3.0切片失败保留。当前见research/application-delivery-state-implementation-acceptance-v1.json、Lab96/STATE-AND-LIMITS.md。下一步直接实现HTTP队列/令牌/API与Vue、执行21前端和8产品输入、独立sdist/wheel安装，不回头重开输入设计；随后1514八节六题/独立复核及整书余项。真实模型/分词器0、站点224+7未变；公开仍等完整首版。下方保留迁移历史。
+> **2026-10-06续作定位**：Goal active。Lab96现HTTP队列/令牌/API、CLI serve、Vue源码页面及静态清单已实现。当前源码4e3371c1128863f7d47f96eed4382e596b90d50069affdc90bda8c0b2b0f468f的core29/network38（N29v2）/worker12/state12/frontend21共112采用案例、19补充检查通过；91次浏览器调用/9截图实查两视口提问、来源、保存/修改、刷新重连和原件键盘横移。首次驱动超时/未生效点击保留，浏览器/HTTP/队列已关闭。147原输入未改，只读note-source入口单列v4。当前见research/application-delivery-http-ui-implementation-acceptance-v1.json、Lab96/HTTP-AND-UI.md。下一步直接做许可/发行清单/pyproject、sdist→wheel和独立venv，执行剩余8 product完整输入（含CLI↔UI、审核/受控取消、坏包/重启撤权），再1514八节六题/独立复核及整书余项；不要将源码检查冒称安装验收。doctor仍release_not_built。模型/真实tokenizer0、站点224+7未改未构建。持续PRIVATE备份，完整首版验收前不公开。下方保留迁移历史。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

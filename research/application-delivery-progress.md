@@ -86,11 +86,19 @@
 - e8cc52最终同源码93208d5d1419cdf37642724829e2796503df1db13794663b51ea1089eb0ec257：core29、network38（N29v2）、worker12、state12、开发补充13、容量/目录4全部通过。采用集91/120位置、17补充；重复检查不加独立覆盖，原失败不改绿色。352f2d核147原件/v2/v3身份、六最终报告/当前源码、22 Python AST、4HTML；本批481结果12306447 B。
 - f231b1核PRIVATE。接收application-delivery-state-implementation-acceptance-v1.json；完整范围见Lab96/STATE-AND-LIMITS.md。未运行真实模型/分词器/vLLM服务或构建网站，无新Datawhale通读；独立复核仍待。
 
+## HTTP队列与Vue源码闭环（2026-10-06）
+
+- 从8e200b5私有备份继续，Goal仍active。新增server/scheduler：Host/Origin/令牌、严格有界输入、固定静态映射、单执行/四排队、去重/期限/取消共用Runtime；CLI serve接入。原147输入不改，笔记来源只读定位以HTTP-ADDENDUM-v4独立记录。
+- Vue3.5.29/Vite7.3.6/plugin6.0.9用ui独立锁构建，12db03真实成功，13模块、3资产SHA清单；easy-vibe衍生基础样式和修改归属在ui/SOURCES.md/THIRD_PARTY_NOTICES。未换VitePress主站。
+- 79395f/c73877的H01/H02实际loopback/SQLite检查通过：静态映射、提问去重/冲突、保存回执/CAS、只读共存与第二writer拒绝、当前权限/笔记来源、服务重启旧token失效；人工检索闸门下四等待项上限/满队列去重、取消及排队期限，后续队列可继续。生产期限不改，无模型实测。
+- browser-http-v1保留Windows驱动管道继承造成open超时，自己命名会话close后回收；v2记录91驱动命令/9截图。真实任务/问题、3原文、来源焦点、笔记修订1→2及刷新令牌清空/重连读回通过；1440×1000、390×844无观察到根溢出，窄屏原件295/6987宽、键盘scrollLeft0→80且焦点框可见。38/39等待/填值失败、36/44视口外点击未生效保留；focus+Enter及显式滚动后实际操作通过。不是8产品完整验收。2dcc60确认浏览器/HTTP/队列关闭。
+- 5abcf7/21f217/28b851/b906f4/af80c6/88dfe5/f4b019回归同源码4e3371c1128863f7d47f96eed4382e596b90d50069affdc90bda8c0b2b0f468f：核心29/网络38（N29v2）/worker12/state12/frontend21共112采用案例，补充13+4+2共19通过；不累加重复执行。4098f3核147输入、32源码成员/27 AST、8报告、9截图和288结果6802560 B。
+- 3c61ec核PRIVATE。当前接收见application-delivery-http-ui-implementation-acceptance-v1.json，具体限制见Lab96/HTTP-AND-UI.md。doctor仍release_not_built，独立发行/产品/审阅/1514未完成。模型/真实tokenizer/新Datawhale通读0，书站224+7未改未构建，旧Lab未重跑。
+
 ## 下一步
 
-1. 实现共享HTTP服务、单活动/至多4排队、令牌/Host/Origin/请求边界、分页/取消和21 frontend输入。JSON整数语义已修复，不再重开成输入设计或重复容量审计。
-2. 完成Vue界面和真实源码服务闭环；源码/状态/材料/草稿/笔记/审核/原件/失败都用真实数据，恢复耗时注明已观察下界。
-3. 补许可、构建/资源清单、sdist→wheel与独立venv安装；执行8 product输入及两视口/键盘/读者新问题。模型设计可不执行，不制造速度/成本/质量结果。
-4. 完成1514八节六题、独立复核、正式接入/构建/网页验证与1510–1512源码互链。
+1. 补包内许可与完整资源清单、pyproject、sdist→wheel、独立新venv；doctor须核实际包而非回源。执行8项product冻结输入。
+2. 在安装产物上完成同一CLI任务的网页闭环、两个新问题/新导入文本、两视口键盘审核、受控服务取消/关闭、坏包复制件/缺资产/重启撤权页面。已有源码浏览器记录只复用其实际覆盖，不冒称全部产品检查。
+3. 完成1514八节六题、独立复核、正式接入/构建/网页验证与1510–1512源码互链。
 
 独立1503–1513及Lab94/95、16/17编、模型专题、全部相关教程阅读与完整首版公开验收继续待办。持续私有commit/push，Goal active；全书完成和公开前不标complete。

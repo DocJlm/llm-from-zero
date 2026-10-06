@@ -278,19 +278,16 @@ class Runtime:
             return self._receipt(con, request, config["actor_id"], "configuration", config)
 
     def ask_wait(self, request, *, parent_attempt_id=None, identity_request=None):
+        aid, created = self.accept_request(request, parent_attempt_id=parent_attempt_id,
+                                          identity_request=identity_request)
+        return self.run_accepted(aid) if created else self.read_attempt(aid)
+
+    def accept_request(self, request, *, parent_attempt_id=None, identity_request=None, queued=False):
         validate(request, "AskRequest")
         require(len(canonical(request)) <= 262144, "body_too_large")
         require(len(request["query"].encode("utf-8")) <= 4096, "query_bytes")
         identity = request if identity_request is None else identity_request
         started = time.monotonic_ns()
-        deadline = started + self.run_timeout_ms * 1000000
-        aid = None
-
-        def checkpoint():
-            with self.cancel_mutex:
-                require(aid not in self.cancelled, "cancelled")
-            require(time.monotonic_ns() < deadline, "deadline")
-
         with self.store.transaction() as con:
             config, policy, documents = self._context(con)
             self._task(con, request["task_id"], config["actor_id"])
@@ -301,27 +298,52 @@ class Runtime:
             else:
                 prior_id = None
                 allowed_documents(documents, policy, request["collections"])
-                require(not any(a["status"] in ("queued", "running") for a in self.store.all(con, "attempts")),
-                        "runtime_busy")
+                active = [a for a in self.store.all(con, "attempts") if a["status"] in ("queued", "running")]
+                if queued:
+                    require(sum(a["status"] == "queued" for a in active) < 4, "queue_full")
+                else:
+                    require(not active, "runtime_busy")
                 attempt = obj("attempt", attempt_id=new_id("attempt"), request_id=request["request_id"],
                               task_id=request["task_id"], owner_id=config["actor_id"], parent_attempt_id=parent_attempt_id,
                               request=copy.deepcopy(request), request_sha256=digest(request), config_sha256=digest(config),
-                              code_manifest_sha256=self.code_sha, status="running", stop_reason=None,
+                              code_manifest_sha256=self.code_sha, status="queued", stop_reason=None,
                               transport_state="not_sent" if request["mode"] == "generate" else "not_requested",
                               server_cleanup="not_requested", packet_id=None, check_id=None, draft_id=None,
-                              accepted_at_us=utc_us(), started_at_us=utc_us(), ended_at_us=None, elapsed_ms=None)
+                              accepted_at_us=utc_us(), started_at_us=None, ended_at_us=None, elapsed_ms=None)
                 self._put_attempt(con, attempt)
                 self.store.put(con, "requests", request["request_id"],
                                dict(attempt_id=attempt["attempt_id"], identity=identity, identity_sha256=digest(identity)),
                                attempt_id=attempt["attempt_id"])
                 self.store.put(con, "metadata", "run-control-" + attempt["attempt_id"],
                                dict(run_timeout_ms=self.run_timeout_ms,
-                                    trusted_override=self.run_timeout_ms != self.limits["run_timeout_ms"]))
+                                     trusted_override=self.run_timeout_ms != self.limits["run_timeout_ms"],
+                                     accepted_monotonic_ns=started, process_instance=self.process_instance))
                 self._event(con, attempt["attempt_id"], "request", "start", "running")
                 self._event(con, attempt["attempt_id"], "request", "end", "passed")
-        if prior_id is not None:
-            return self.read_attempt(prior_id)
-        aid = attempt["attempt_id"]
+        return (prior_id, False) if prior_id is not None else (attempt["attempt_id"], True)
+
+    def run_accepted(self, aid):
+        validate(aid, "Id")
+        with self.store.transaction() as con:
+            attempt = validate(self.store.get(con, "attempts", aid), "Attempt", "record_schema")
+            require(attempt["status"] == "queued", "attempt_not_queued")
+            require(not any(a["status"] == "running" for a in self.store.all(con, "attempts")), "runtime_busy")
+            control = self.store.get(con, "metadata", "run-control-" + aid)
+            require(control.get("process_instance") == self.process_instance, "attempt_process_scope")
+            started = control["accepted_monotonic_ns"]
+            deadline = started + control["run_timeout_ms"] * 1000000
+            current_config, policy, documents = self._context(con)
+            config = validate(self.store.get(con, "configurations", attempt["config_sha256"]), "RuntimeConfig", "record_schema")
+            require(config["actor_id"] == current_config["actor_id"] == attempt["owner_id"], "owner_binding")
+            request = attempt["request"]
+            attempt.update(status="running", started_at_us=utc_us())
+            self._put_attempt(con, attempt)
+
+        def checkpoint():
+            with self.cancel_mutex:
+                require(aid not in self.cancelled, "cancelled")
+            require(time.monotonic_ns() < deadline, "deadline")
+
         try:
             with self._stage(aid, "allowed_view", checkpoint):
                 visible = allowed_documents(documents, policy, request["collections"])
@@ -713,14 +735,32 @@ class Runtime:
         with self.store.snapshot() as con:
             return self._note_view(con, note_id)
 
+    def note_source(self, note_id):
+        validate(note_id, "Id")
+        with self.store.snapshot() as con:
+            note_view = self._note_view(con, note_id)
+            require(note_view["visibility"] != "redacted", "source_forbidden")
+            draft = self.store.get(con, "drafts", note_view["note"]["draft_id"])
+            return self._view(con, draft["attempt_id"])
+
     def recompute_wait(self, request):
+        new_request = self.recompute_request(request)
+        return self.ask_wait(new_request, parent_attempt_id=request["source_attempt_id"], identity_request=request)
+
+    def recompute_request(self, request):
         validate(request, "RecomputeRequest")
         original = self.read_attempt(request["source_attempt_id"])
         require(original["visibility"] != "redacted", "source_forbidden")
         new_request = copy.deepcopy(original["attempt"]["request"])
         new_request.pop("fixture_id", None)
         new_request.update(request_id=request["request_id"], mode="extract")
-        return self.ask_wait(new_request, parent_attempt_id=request["source_attempt_id"], identity_request=request)
+        return new_request
+
+    def read_task(self, task_id):
+        validate(task_id, "Id")
+        with self.store.snapshot() as con:
+            config, _, _ = self._context(con)
+            return self._task(con, task_id, config["actor_id"])
 
     @staticmethod
     def _page(items, kind, id_field, limit, cursor, time_field="created_at_us"):
