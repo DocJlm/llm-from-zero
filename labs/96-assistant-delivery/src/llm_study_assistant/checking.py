@@ -44,7 +44,7 @@ def verify_packet(packet, original_documents):
 
 
 def check_candidate(raw, artifact, packet, attempt, originals, current, policy, config,
-                    backend_error=None):
+                    backend_error=None, source_raw=None):
     layers = [dict(layer=name, status="not_run", code="previous_layer_failed", detail="")
               for name in ("backend", "parse", "schema", "binding", "citations", "current_sources")]
     locations, answer = [], None
@@ -61,8 +61,9 @@ def check_candidate(raw, artifact, packet, attempt, originals, current, policy, 
         try:
             if layer["layer"] == "backend":
                 require(backend_error is None, backend_error or "backend_failed")
-                require(artifact["complete"] and artifact["sha256"] == sha(raw) and
-                        artifact["byte_count"] == len(raw), "raw_digest")
+                original = raw if source_raw is None else source_raw
+                require(artifact["complete"] and artifact["sha256"] == sha(original) and
+                        artifact["byte_count"] == len(original), "raw_digest")
             elif layer["layer"] == "parse":
                 answer = loads(raw, cap=16384)
             elif layer["layer"] == "schema":

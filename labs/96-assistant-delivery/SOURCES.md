@@ -15,3 +15,5 @@ Datawhale hello-agents第13/16章及配套材料实际复读记录在application
 网络补充范围见research/reading/application-delivery-system-source-ledger.json：Python3.13 http.client正文全文、本地3.13.7四个完整方法，PyTorch官方cu128仅两个wheel链接/SHA，已有进程/启动器笔记及vLLM元数据限定回读。图表、链接目标和安装/ABI不因此算已读或已验。完整输入冻结在input-freeze.json；本来源说明允许随真实实现继续补采用路径，不替代冻结规范。
 
 本次新增Python模块采用标准库与已研究的jsonschema4.26.0，源运行检查确实使用Python3.13.7/SQLite3.50.4；这些是维护验证范围，不是模型实验。没有复制外部UI组件，尚未构建分发包。输入冻结与原许可证仍保留；发行许可与Vue来源登记尚待实际采用后完成。实际首次失败、修复及检查见IMPLEMENTATION.md。
+
+后续网络模块采用前述已读Python http.client/read1和Windows直接解释器/launcher约定，使用标准库socket/subprocess/有界队列，不新增云服务或执行上游vLLM程序。NETWORK冻结合同、wire Schema与作者raw HTTP原件是实现/检查依据，案例期望留在包外。N29测试时限修订独立保存于input-amendment-v2.json；原失败和v1输入保留。实际运行使用本地协议替身，不能作为真实模型/分词器或外部API质量来源。

@@ -1,0 +1,46 @@
+{
+  "schema_version": "lab96.input-amendment.v2",
+  "date": "2026-10-06",
+  "status": "author_input_revision_not_execution",
+  "base_freeze": {
+    "path": "input-freeze.json",
+    "bytes": 25207,
+    "sha256": "16b3cd1286a3b7e7b4c48f4bcabbb72fee5c83ec349250797f3c8f8a2e2ec324"
+  },
+  "base_input": {
+    "path": "fixtures/network/n29.json",
+    "bytes": 4409,
+    "sha256": "d58e2cd2695535cc7dc44af9614c429d4445fc0b07da763c873131ac422f98f4"
+  },
+  "trigger_result": {
+    "path": "results/network-dev-v1/N29.json",
+    "bytes": 26064,
+    "sha256": "e560a037b2165c143162d5ebfaa54c54de339a423767c2a198340974273f0b45"
+  },
+  "reason": "Make the post-submission deadline input reachable after actual preflight and owned-process startup, without weakening expected effects.",
+  "normative_application_contract_changes": [],
+  "overrides": [
+    {
+      "base_path": "fixtures/network/n29.json",
+      "replacement": {
+        "path": "fixtures/network-v2/n29.json",
+        "bytes": 4968,
+        "sha256": "f7608e065c06c7e393d7eb9d158a5737a9ffc7db3313e40f63079c3a3e645fdd"
+      }
+    }
+  ],
+  "only_control_change": {
+    "field": "controls.trusted_harness_deadline_ms",
+    "old": 400,
+    "new": 2000
+  },
+  "unchanged": [
+    "all expected outcomes",
+    "actual generation request count must equal1",
+    "local worker exit must be confirmed",
+    "maximum stub hold5000ms",
+    "production whole-run limit180000ms",
+    "original147 frozen file bytes"
+  ],
+  "independent_review": "pending"
+}

@@ -1,6 +1,6 @@
 # Lab96当前实现与实际检查
 
-2026-10-06。开发版本0.1.0.dev1。当前可从源码运行共用服务和CLI，尚未提供安装产物与网页。默认摘录路径不需要模型服务。
+2026-10-06。开发版本0.1.0.dev1。当前可从源码运行共用服务/CLI及固定本地vLLM通信路径，尚未提供安装产物与网页。默认摘录路径不需要模型服务；配置模型不会自动发请求。
 
 ## 已实现的路径
 
@@ -26,7 +26,7 @@ python -X utf8 -B -m llm_study_assistant history --workspace '.\my-study' --task
 
 保存使用单独的SaveRequest JSON文件；将刚才返回的draft_id填入，保留operation_id以便重查。程序不把模型文字或CLI打印当成保存回执。完整对象形状见冻结app.schema.json，语法见CLI.md。
 
-现在可运行init、task create、ask、replay、show、history、tasks、notes、note show/save、review、operation、recompute、corpus import、policy update、config model。模型配置只保存可信声明，不探测服务。generate会明确返回generation_not_implemented（无材料时no_evidence），serve返回frontend_not_implemented，均不会偷偷改成摘录或固定响应。doctor实际核源码资源/资料/工作目录，但因release_not_built返回failed与退出1。
+现在可运行init、task create、ask、replay、show、history、tasks、notes、note show/save、review、operation、recompute、corpus import、policy update、config model。模型配置只保存可信声明，不探测服务；明确ask --generate时才走分词预检/生成。没有配置会返回backend_not_configured，无材料则no_evidence。serve仍返回frontend_not_implemented，不偷偷改成其他入口。doctor实际核源码资源/资料/工作目录，但因release_not_built返回failed与退出1。
 
 ## 真实检查与首次失败
 
@@ -38,7 +38,7 @@ python -X utf8 -B -m llm_study_assistant history --workspace '.\my-study' --task
 | results/core-dev-v2 | 修复及错误代码对齐后的29项冻结案例 | 29通过，8.4081766秒 |
 | results/development-v3 | 12项补充检查，新增缺材料包与未知DB版本原文件保留 | 12通过，11.543秒 |
 
-时间仅为这次检查器测得的限定运行时间，不代表应用服务延迟、模型速度或硬件成本。两轮核心案例是同29项输入重复验证，不能加成58项独立覆盖；冻结120项中当前只执行29项，其他91项仍待。补充12项不计入那120项。
+时间仅为这次检查器测得的限定运行时间，不代表应用服务延迟、模型速度或硬件成本。首批两轮核心案例是同29项输入重复验证，不能加成58项独立覆盖；该批当时只执行29项，后续网络覆盖见下节。补充12项不计入冻结120项。
 
 首轮失败日志、报告及当时store.py在development-v1保留。修复使connect在初始化任何异常时关闭尚未转交的连接，并将SQLITE_BUSY/LOCKED统一报告workspace_busy，不删除锁文件、不影响原写者。失败测试生成的临时目录清理受到工具策略阻止，暂留本机临时区，不是发行成员。
 
@@ -46,14 +46,43 @@ CLI检查从与源码没有父子关系的临时目录开启独立进程，使�
 
 其他补充检查有：JSON字节/深度/重复键/坏UTF-8/非有限数、手算BM25对照、原文600码点切分位置、私有资料不进入统计、导入原子性/相同内容不升修订、列表游标、显式回滚、只读前后数据库字节相同、原体损坏拒读、摘录不接受模型主张审核、第二写者被拒而只读可用。所有操作仅作用于检查器新建的临时库。
 
-最终两份报告的开发源码清单摘要同为361988bea095432e29e1b97397611cfb12f51ffe9ae290898dfd296570365459。该清单是实际.py/包内资源字节的development_source_snapshot，保存在数据库和结果目录；不是还没构建的发行package-manifest。
+本节首批两份最终报告的开发源码清单摘要同为361988bea095432e29e1b97397611cfb12f51ffe9ae290898dfd296570365459，对应8bb03fe。该清单是实际.py/包内资源字节的development_source_snapshot，保存在数据库和结果目录；不是还没构建的发行package-manifest。后续网络实现的新身份见下节。
+
+## 有界网络子进程与固定接口
+
+新增transport_protocol、network_worker、network和vllm模块。父进程用自己创建的Popen句柄核PID/解释器/prefix；网络子进程不接收数据库路径或前台令牌，只建立固定loopback连接。父进程先把完整请求与可能提交的意图存入数据库，再给唯一grant_send。每次tokenize/生成各用新连接，不自动重试。
+
+stdout NDJSON与stderr分别有上限，经有界队列送给父进程；HTTP正文只在base64 body字段内，不被解释为worker帧。父进程分批保存实际收到的实体前缀；HTTP头保留重复项。完整状态需要HTTP定界、end帧、正常退出同时成立。取消/期限触发时仅终止自己拥有的句柄，确认退出后保留生成submitted_unknown；本地退出不证明服务器/GPU计算已停止。
+
+生成前核tokenize的count/IDs与输入预算，超预算只去掉最低排名的整段，最多六次。生成响应核model、prompt IDs、usage算术、终态/refusal/reasoning，再对message.content的原始UTF-8字节走候选检查。完整wire原体和候选文本的摘要分开：Check.candidate_artifact_id指generation_response原体，candidate_sha256指从中严格取得的content字节；历史读取重新核这条派生关系，不假装两份不同内容有同一SHA。
+
+本地Python取消操作记录“已接收取消意图”的回执；待HTTP队列接入后由同一函数处理页面取消。服务排队尚未实现，当前同步入口仍只有一个活动尝试。
+
+| 新记录 | 范围 | 结果 |
+|---|---|---|
+| results/worker-dev-v1 | 12冻结作者stdout peer，真实Popen，无HTTP/模型 | 12通过 |
+| results/network-dev-v1 | 38冻结HTTP原件，实际loopback请求、子进程和SQLite | 37通过，原N29失败保留 |
+| results/network-amendment-v2 | 修订后的N29，其他断言不变 | 通过；实际生成请求1次，再由期限停止 |
+| results/core-network-v1 | 网络接入后的29核心案例回归 | 29通过，7.6954351秒 |
+| results/development-network-v1 | 源码CLI与边界/状态补充检查 | 12通过，12.060秒 |
+| results/worker-network-v2 | 最终源码上的worker回归 | 12通过 |
+
+当前上述最后五组报告绑定同一源码摘要4e3144efec042606ed7eb560696a9cc33bab65267a9efbbe0f75f95934638c28。网络原件里的token IDs/usage/候选均为作者给定值；本轮没有启动vLLM、真实分词器或模型，不证明服务ABI/模型质量/吞吐。
+
+原N29将整个尝试的测试期限设为400ms，实际tokenize及第二worker启动已用尽预算，生成请求0；程序报deadline/not_sent，符合已观察到的发送边界，却未覆盖原题要求的提交后未知。input-amendment-v2.json把这一作者测试总期限改为2000ms，生产期限180000ms、替身最长hold5000ms、生成请求必须1次及退出确认等期望保持不变。147份v1原件和失败报告均未覆盖。修订后N29实际父尝试耗时2079.6641ms（含收尾），不能宣传为精确2秒硬实时停止。
+
+N10即使收到合法完整JSON，但Content-Length仍欠字节，也保存为backend_incomplete/submitted_unknown。N26实际做三次tokenize，依次减少一个完整片段，生成请求0。N31由实际取消操作停止已发出的生成并确认子进程退出。N35仅接受1048576字节前缀，SHA f954ac8b009f965c052519c4e1e395a9f15328596a2b1eaf373d74fe7e169a5f，complete=false；超过128条事件通过分页取回核序号。
+
+额外的network-transcript-audit逐条读39份实际网络转录，核请求体与已保存原件SHA、没有重复role/请求体、重复token请求每次严格删除末段、生成worker至多1个、进程与读取线程退出已确认。它不会把原N29的失败改成通过，也不是操作系统全流量抓包；未跟随重定向由固定请求代码及原端点记录共同支撑。
 
 ## 仍待实现与验证
 
-- 网络子进程、HTTP协议/令牌/队列/取消，以及38 network、12 worker、12 state和21 frontend冻结案例。
+- 应用HTTP协议/令牌/队列/页面取消，以及12 state和21 frontend冻结案例。网络通信与12 worker/38 network位置已覆盖；原N29仅其明确修订版本通过，原始v1失败仍在。
 - Vue界面、独立构建/许可/源码归档/wheel资源清单、新venv安装与8 product冻结案例。
 - 恢复代码已实现“取得写锁后标记遗留尝试为interrupted、从不自动重发”，但尚未执行进程退出故障输入。恢复耗时只取旧进程实际事件覆盖的下界，并留elapsed_observed_lower_bound事件；不能当丢失区间的精确总墙钟。
 - 原文最多六段与候选原体16 KiB的组合，还需在大段UTF-8资料的实际边界中检查。若冻结输入本身出现矛盾，保留v1后另立修订，不能悄悄截原文。
+- 冻结worker起始帧16 KiB需容纳body_base64，可能比允许的完整消息预算更早拒绝合法大输入。现有实现明确input_budget而不截断；完整交付前需实际边界检查并解决协议/预算之间的不一致，必要时另立带身份的输入合同修订。
+- 发行前核子进程模块解析与当前源码身份的一致性：当前-m入口继承工作目录和Python环境，尚未执行同名模块遮蔽的隔离检查。现有结果只覆盖报告中这组源码/环境，不能推为任意工作目录都能取得同一worker代码。
 - 独立审阅、1514八节六题与书站接入。当前未改站点，未构建网页、运行旧Lab或调用模型。
 
 公开条件与整书Goal不变。此记录证明部分实现和实际执行范围，不宣告完整助手或整书验收。

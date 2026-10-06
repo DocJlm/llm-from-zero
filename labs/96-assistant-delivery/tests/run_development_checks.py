@@ -221,7 +221,7 @@ class CliControl(unittest.TestCase):
             self.assertFalse(diagnosis['model_contacted'])
             self.assertIn('release_not_built', [c['code'] for c in diagnosis['checks']])
             failure = run('ask', '--task', task['task_id'], '--query', '保存回执', '--generate', expected=1)
-            self.assertEqual(failure['attempt']['stop_reason'], 'generation_not_implemented')
+            self.assertEqual(failure['attempt']['stop_reason'], 'backend_not_configured')
             self.assertIsNone(failure['draft'])
 
 

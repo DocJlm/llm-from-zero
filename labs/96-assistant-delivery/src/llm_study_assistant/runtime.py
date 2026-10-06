@@ -2,6 +2,7 @@
 
 import base64
 import copy
+import threading
 import time
 from contextlib import contextmanager
 
@@ -9,17 +10,24 @@ from . import __version__
 from .checking import check_candidate, source_visibility, verify_packet
 from .jsonio import AppError, canonical, digest, new_id, obj, require, seal, sha, utc_us, verify_seal
 from .resources import data, source_manifest, validate
-from .retrieval import allowed_documents, extract, index_digest, make_document, pack, retrieve, verify_document
+from .network import NetworkClient
+from .retrieval import allowed_documents, extract, index_digest, make_document, messages, pack, retrieve, verify_document
 from .store import Store
 
 
 class Runtime:
-    def __init__(self, workspace, *, writable=False, initialize=False, corpus=None, policy=None, config=None):
+    def __init__(self, workspace, *, writable=False, initialize=False, corpus=None, policy=None, config=None,
+                 run_timeout_ms=None):
         self.retrieval_config = data("retrieval-config", "RetrievalConfig")
         self.template = data("prompt-template", "PromptTemplate")
         self.limits = data("limits", "Limits")["values"]
         self.manifest, self.code_sha = source_manifest()
         self.process_instance = new_id("process")
+        self.network = NetworkClient()
+        self.cancelled = set()
+        self.cancel_mutex = threading.Lock()
+        self.run_timeout_ms = self.limits["run_timeout_ms"] if run_timeout_ms is None else run_timeout_ms
+        require(type(self.run_timeout_ms) is int and 0 < self.run_timeout_ms <= self.limits["run_timeout_ms"], "run_limit")
         self.store = Store(workspace, writable=writable or initialize, initialize=initialize)
         try:
             if initialize:
@@ -106,7 +114,7 @@ class Runtime:
             checkpoint()
         except BaseException as exc:
             with self.store.transaction() as con:
-                self._event(con, attempt_id, name, "end", "failed",
+                self._event(con, attempt_id, name, "end", "cancelled" if isinstance(exc, AppError) and exc.code == "cancelled" else "failed",
                             exc.code if isinstance(exc, AppError) else "internal_error")
             raise
         else:
@@ -181,6 +189,10 @@ class Runtime:
             draft, packet, visibility = self._draft(con, request["draft_id"], owner)
             require(draft["task_id"] == request["task_id"], "draft_scope")
             require(visibility != "redacted", "source_forbidden")
+        elif request["kind"] == "cancel":
+            attempt = self.store.get(con, "attempts", request["attempt_id"])
+            require(attempt["owner_id"] == owner, "attempt_scope")
+            self._task(con, attempt["task_id"], owner)
 
     def operation(self, operation_id):
         validate(operation_id, "Id")
@@ -270,10 +282,13 @@ class Runtime:
         require(len(request["query"].encode("utf-8")) <= 4096, "query_bytes")
         identity = request if identity_request is None else identity_request
         started = time.monotonic_ns()
-        deadline = started + self.limits["run_timeout_ms"] * 1000000
+        deadline = started + self.run_timeout_ms * 1000000
+        aid = None
 
         def checkpoint():
-            require(time.monotonic_ns() < deadline, "run_deadline")
+            with self.cancel_mutex:
+                require(aid not in self.cancelled, "cancelled")
+            require(time.monotonic_ns() < deadline, "deadline")
 
         with self.store.transaction() as con:
             config, policy, documents = self._context(con)
@@ -298,6 +313,9 @@ class Runtime:
                 self.store.put(con, "requests", request["request_id"],
                                dict(attempt_id=attempt["attempt_id"], identity=identity, identity_sha256=digest(identity)),
                                attempt_id=attempt["attempt_id"])
+                self.store.put(con, "metadata", "run-control-" + attempt["attempt_id"],
+                               dict(run_timeout_ms=self.run_timeout_ms,
+                                    trusted_override=self.run_timeout_ms != self.limits["run_timeout_ms"]))
                 self._event(con, attempt["attempt_id"], "request", "start", "running")
                 self._event(con, attempt["attempt_id"], "request", "end", "passed")
         if prior_id is not None:
@@ -317,34 +335,33 @@ class Runtime:
                     self.store.put(con, "packets", packet["packet_id"], packet, attempt_id=aid)
                     self._put_attempt(con, attempt)
             if request["mode"] == "generate":
-                # Explicitly unavailable until the separately bounded network
-                # worker is implemented; never fall back to a fixture or extract.
-                require(bool(packet["evidence"]), "no_evidence")
-                raise AppError("generation_not_implemented")
-            mode_stage = "extract" if request["mode"] == "extract" else "replay"
-            with self._stage(aid, mode_stage, checkpoint):
-                if request["mode"] == "extract":
-                    raw = canonical(extract(packet))
-                else:
-                    library = data("replay-fixtures", "ReplayLibrary")
-                    fixture = next((f for f in library["fixtures"] if f["fixture_id"] == request["fixture_id"]), None)
-                    require(fixture is not None, "fixture_missing")
-                    require(all(request[key] == fixture[key] for key in ("query", "collections", "top_k")), "fixture_binding")
-                    require(set(fixture["required_evidence_ids"]) <= {e["evidence_id"] for e in packet["evidence"]}, "fixture_binding")
-                    raw = base64.b64decode(fixture["raw_base64"], validate=True)
-                    require(len(raw) == fixture["raw_bytes"] and sha(raw) == fixture["raw_sha256"], "fixture_digest")
-                artifact = validate(obj("raw_artifact", artifact_id=new_id("artifact"), attempt_id=aid,
-                                        role="extracted_candidate" if request["mode"] == "extract" else "fixture_candidate",
-                                        sha256=sha(raw), byte_count=len(raw), complete=True, media_type="application/json",
-                                        http_status=None, headers=None, headers_complete=False), "RawArtifact", "record_schema")
-                with self.store.transaction() as con:
-                    self.store.put(con, "raw_artifacts", artifact["artifact_id"], artifact, attempt_id=aid, body=raw)
+                raw, artifact, source_raw = self._generate(attempt, packet, config, deadline, checkpoint)
+            else:
+                mode_stage = "extract" if request["mode"] == "extract" else "replay"
+                with self._stage(aid, mode_stage, checkpoint):
+                    if request["mode"] == "extract":
+                        raw = canonical(extract(packet))
+                    else:
+                        library = data("replay-fixtures", "ReplayLibrary")
+                        fixture = next((f for f in library["fixtures"] if f["fixture_id"] == request["fixture_id"]), None)
+                        require(fixture is not None, "fixture_missing")
+                        require(all(request[key] == fixture[key] for key in ("query", "collections", "top_k")), "fixture_binding")
+                        require(set(fixture["required_evidence_ids"]) <= {e["evidence_id"] for e in packet["evidence"]}, "fixture_binding")
+                        raw = base64.b64decode(fixture["raw_base64"], validate=True)
+                        require(len(raw) == fixture["raw_bytes"] and sha(raw) == fixture["raw_sha256"], "fixture_digest")
+                    artifact = validate(obj("raw_artifact", artifact_id=new_id("artifact"), attempt_id=aid,
+                                            role="extracted_candidate" if request["mode"] == "extract" else "fixture_candidate",
+                                            sha256=sha(raw), byte_count=len(raw), complete=True, media_type="application/json",
+                                            http_status=None, headers=None, headers_complete=False), "RawArtifact", "record_schema")
+                    with self.store.transaction() as con:
+                        self.store.put(con, "raw_artifacts", artifact["artifact_id"], artifact, attempt_id=aid, body=raw)
+                source_raw = raw
             with self._stage(aid, "check", checkpoint):
                 with self.store.snapshot() as con:
                     _, current_policy, current_documents = self._context(con)
                     originals = self.store.all(con, "document_revisions")
                 check, answer = check_candidate(raw, artifact, packet, attempt, originals, current_documents,
-                                                current_policy, self.retrieval_config)
+                                                current_policy, self.retrieval_config, source_raw=source_raw)
                 attempt["check_id"] = check["check_id"]
                 with self.store.transaction() as con:
                     self.store.put(con, "checks", check["check_id"], check, attempt_id=aid)
@@ -365,7 +382,7 @@ class Runtime:
             checkpoint()
             attempt.update(status="completed", stop_reason="completed")
         except AppError as exc:
-            attempt.update(status="failed", stop_reason=exc.code)
+            attempt.update(status="cancelled" if exc.code == "cancelled" else "failed", stop_reason=exc.code)
         except Exception:
             attempt.update(status="failed", stop_reason="internal_error", ended_at_us=utc_us(),
                            elapsed_ms=(time.monotonic_ns() - started) / 1e6)
@@ -376,6 +393,129 @@ class Runtime:
         with self.store.transaction() as con:
             self._put_attempt(con, attempt)
         return self.read_attempt(aid)
+
+    def cancel(self, request):
+        validate(request, "CancelRequest")
+        with self.store.transaction() as con:
+            config, _, _ = self._context(con)
+            old = self._existing(con, request, config["actor_id"])
+            if old:
+                return old["receipt"]
+            attempt = validate(self.store.get(con, "attempts", request["attempt_id"]), "Attempt", "record_schema")
+            require(attempt["owner_id"] == config["actor_id"], "attempt_scope")
+            self._task(con, attempt["task_id"], config["actor_id"])
+            require(attempt["status"] in ("queued", "running"), "already_terminal")
+            receipt = self._receipt(con, request, config["actor_id"], request["attempt_id"],
+                                    dict(attempt_id=request["attempt_id"], cancellation_intent_accepted=True))
+        with self.cancel_mutex:
+            self.cancelled.add(request["attempt_id"])
+        return receipt
+
+    def _exchange(self, attempt, role, profile, request, deadline, checkpoint):
+        aid = attempt["attempt_id"]
+        prefix = "tokenize" if role == "tokenize" else "generation"
+        raw_request = canonical(request)
+        def metadata(which, raw, complete):
+            return obj("raw_artifact", artifact_id=new_id("artifact"), attempt_id=aid, role=prefix + "_" + which,
+                       sha256=sha(raw), byte_count=len(raw), complete=complete, media_type="application/json" if which == "request" else None,
+                       http_status=None, headers=None, headers_complete=False)
+        sent = metadata("request", raw_request, True)
+        received = metadata("response", b"", False)
+        with self.store.transaction() as con:
+            self.store.put(con, "raw_artifacts", sent["artifact_id"], sent, attempt_id=aid, body=raw_request)
+            self.store.put(con, "raw_artifacts", received["artifact_id"], received, attempt_id=aid, body=b"")
+
+        def grant(_result):
+            with self.store.transaction() as con:
+                if role == "generate":
+                    attempt.update(transport_state="submission_possible", server_cleanup="unknown")
+                    self._put_attempt(con, attempt)
+                self._event(con, aid, role, "observation", "running", "send_intent_saved", sent["artifact_id"])
+
+        def update(result, phase):
+            headers = result["headers"]
+            media_types = [v for k, v in headers or [] if k.lower() == "content-type"]
+            media_type = media_types[0] if len(media_types) == 1 and len(media_types[0]) <= 80 else None
+            received.update(sha256=sha(result["body"]), byte_count=len(result["body"]), complete=result["complete"],
+                            media_type=media_type, http_status=result["status"], headers=headers,
+                            headers_complete=result["headers_complete"])
+            validate(received, "RawArtifact", "record_schema")
+            with self.store.transaction() as con:
+                self.store.put(con, "raw_artifacts", received["artifact_id"], received, attempt_id=aid, body=result["body"])
+                if phase == "finished":
+                    self.store.put(con, "metadata", "network-" + received["artifact_id"],
+                                   dict(request_artifact_id=sent["artifact_id"], response_artifact_id=received["artifact_id"],
+                                        role=role, error=result["error"], granted=result["granted"], worker=result["worker"]))
+                    if role == "generate" and result["granted"]:
+                        attempt["transport_state"] = ("complete_response" if result["status"] == 200 else "http_error") if result["complete"] else "submitted_unknown"
+                        self._put_attempt(con, attempt)
+                self._event(con, aid, role, "observation", "failed" if result["error"] else
+                            "passed" if result["complete"] else "running",
+                            result["error"] or ("response_complete" if result["complete"] else "body_prefix" if phase == "body" else "response_headers"),
+                            received["artifact_id"])
+        result = self.network.exchange(role, profile, raw_request, deadline, checkpoint=checkpoint,
+                                       before_grant=grant, on_update=update)
+        return received, result
+
+    @staticmethod
+    def _exchange_ok(result, role):
+        code = result["error"]
+        if code == "connect_failed":
+            code = "tokenize_not_sent" if role == "tokenize" else "backend_not_sent"
+        require(code is None, code or "backend_outcome_unknown")
+        require(result["complete"], "backend_incomplete")
+        require(result["status"] == 200, "tokenize_http_error" if role == "tokenize" else "backend_http_error")
+
+    def _generate(self, attempt, packet, config, deadline, checkpoint):
+        from . import vllm
+        response_artifact = None
+        try:
+            require(bool(packet["evidence"]), "no_evidence")
+            profile = config["generation_profile"]
+            require(profile is not None, "backend_not_configured")
+            with self._stage(attempt["attempt_id"], "tokenize", checkpoint):
+                for _ in range(6):
+                    artifact, result = self._exchange(attempt, "tokenize", profile, vllm.request("tokenize", profile, packet), deadline, checkpoint)
+                    self._exchange_ok(result, "tokenize")
+                    precheck = vllm.token_precheck(result["body"], artifact["artifact_id"])
+                    packet["token_prechecks"].append(precheck)
+                    seal(packet, "packet_sha256")
+                    with self.store.transaction() as con:
+                        self.store.put(con, "packets", packet["packet_id"], packet, attempt_id=attempt["attempt_id"])
+                    if precheck["passed"]:
+                        break
+                    require(len(packet["evidence"]) > 1 and len(packet["token_prechecks"]) < 6, "input_budget")
+                    packet["dropped"].append(dict(evidence_id=packet["evidence"].pop()["evidence_id"], reason="token_budget"))
+                    packet["messages"] = messages(attempt["request"]["query"], packet["evidence"], self.template)
+                    packet["messages_sha256"] = digest(packet["messages"])
+                    packet["message_bytes"] = len(canonical(packet["messages"]))
+                    packet["material_bytes"] = sum(len(e["text"].encode("utf-8")) for e in packet["evidence"])
+                    seal(packet, "packet_sha256")
+                    with self.store.transaction() as con:
+                        self.store.put(con, "packets", packet["packet_id"], packet, attempt_id=attempt["attempt_id"])
+            with self._stage(attempt["attempt_id"], "generate", checkpoint):
+                response_artifact, result = self._exchange(attempt, "generate", profile, vllm.request("generate", profile, packet), deadline, checkpoint)
+                self._exchange_ok(result, "generate")
+                raw = vllm.candidate(result["body"], profile, packet["token_prechecks"][-1])
+            return raw, response_artifact, result["body"]
+        except AppError as exc:
+            with self.store.transaction() as con:
+                _, policy, documents = self._context(con)
+                visible = [d for d in documents if d["collection_id"] in attempt["request"]["collections"]
+                           and d["collection_id"] in policy["allowed_collections"] and d["doc_id"] not in policy["denied_documents"]]
+                check = obj("check", check_id=new_id("check"), attempt_id=attempt["attempt_id"], packet_id=packet["packet_id"],
+                            candidate_artifact_id=response_artifact["artifact_id"] if response_artifact else None,
+                            candidate_sha256=None, mechanical_pass=False,
+                            layers=[dict(layer=layer, status="rejected" if layer == "backend" else "not_run",
+                                         code=exc.code if layer == "backend" else "previous_layer_failed", detail="")
+                                    for layer in ("backend", "parse", "schema", "binding", "citations", "current_sources")],
+                            quote_locations=[], checked_policy_sha256=digest(policy),
+                            checked_index_sha256=index_digest(visible, self.retrieval_config), created_at_us=utc_us())
+                validate(check, "Check", "record_schema")
+                self.store.put(con, "checks", check["check_id"], check, attempt_id=attempt["attempt_id"])
+                attempt["check_id"] = check["check_id"]
+                self._put_attempt(con, attempt)
+            raise
 
     def _packet(self, con, packet_id, attempt):
         try:
@@ -421,11 +561,19 @@ class Runtime:
                     artifact["byte_count"] == len(raw), "artifact_integrity")
             raw_by_id[artifact["artifact_id"]] = raw
         require(artifact_id is None or artifact_id in raw_by_id, "artifact_scope")
+        candidate_raw = None
         if check:
             require(check["attempt_id"] == attempt_id and check["packet_id"] == attempt["packet_id"], "check_binding")
             if check["candidate_artifact_id"] is not None:
                 require(check["candidate_artifact_id"] in raw_by_id, "artifact_missing")
-                require(sha(raw_by_id[check["candidate_artifact_id"]]) == check["candidate_sha256"], "raw_digest")
+                if check["candidate_sha256"] is not None:
+                    candidate_raw = raw_by_id[check["candidate_artifact_id"]]
+                    if attempt["request"]["mode"] == "generate":
+                        from . import vllm
+                        original_config = self.store.get(con, "configurations", attempt["config_sha256"])
+                        require(packet is not None and bool(packet["token_prechecks"]), "packet_binding")
+                        candidate_raw = vllm.candidate(candidate_raw, original_config["generation_profile"], packet["token_prechecks"][-1])
+                    require(sha(candidate_raw) == check["candidate_sha256"], "raw_digest")
         draft = review = None
         if attempt["draft_id"]:
             draft = validate(self.store.get(con, "drafts", attempt["draft_id"]), "Draft", "record_schema")
@@ -435,7 +583,7 @@ class Runtime:
                     draft["check_id"] == check["check_id"] and draft["candidate_sha256"] == check["candidate_sha256"] and
                     draft["task_id"] == attempt["task_id"] and draft["owner_id"] == config["actor_id"], "draft_binding")
             from .jsonio import loads
-            require(draft["answer"] == loads(raw_by_id[check["candidate_artifact_id"]], cap=16384), "draft_binding")
+            require(candidate_raw is not None and draft["answer"] == loads(candidate_raw, cap=16384), "draft_binding")
             review = self._latest_review(con, draft, packet)
         events = self.store.events(con, attempt_id)
         for seq, event in enumerate(events, 1):
@@ -472,6 +620,7 @@ class Runtime:
         draft = validate(self.store.get(con, "drafts", draft_id), "Draft", "record_schema")
         require(draft["draft_id"] == draft_id and draft["owner_id"] == owner, "draft_scope")
         view = self._view(con, draft["attempt_id"])
+        require(view["attempt"]["status"] == "completed", "draft_unavailable")
         require(view["attempt"]["draft_id"] == draft_id, "draft_binding")
         if view["visibility"] == "redacted":
             return draft, None, "redacted"

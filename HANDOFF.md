@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active。1513/源码入口e465c34与1514研究已同步；Lab96输入v1现dfd5320 PRIVATE同步，147冻结文件不改。现已实现共用Python运行层/源码CLI：真实检索、材料/摘录/显式重放/检查、SQLite任务/原体/事件/草稿/人工审核/笔记/回执、资料修订/撤权与只读历史。core-dev-v2的29冻结核心案例和development-v3的12补充检查通过（e7f98d），新问题/新导入/保存/重开CLI真实执行；code digest361988bea095432e29e1b97397611cfb12f51ffe9ae290898dfd296570365459。初次第二writer锁异常连接泄漏已修复，失败与旧store.py保留；其临时目录清理被策略阻止。当前接收research/application-delivery-core-implementation-acceptance-v1.json、labs/96-assistant-delivery/IMPLEMENTATION.md。剩91冻结案例、网络worker/HTTP/Vue、独立发行安装/许可及独立审阅尚待，generate/serve明确未实现；真实模型0、站点224+7未变。下一步接有限网络worker/事务中断检查及HTTP/Vue，不再从输入设计重开；随后1514八节六题/整书后续。持续私有commit/push，完整首版才公开。下方保留迁移历史。
+> **2026-10-06续作定位**：Goal active。Lab96冻结dfd5320、核心/CLI8bb03fe已PRIVATE同步。现网络worker/监督器/固定vLLM预检生成已实现：当前采用core29/network38/worker12及12补充检查通过，同源码4e3144efec042606ed7eb560696a9cc33bab65267a9efbbe0f75f95934638c28。原N29的400ms测试在生成前耗尽，v1失败保留；input-amendment-v2仅改作者时限2000ms，期望/生产180000ms不变，实际生成1次再deadline并确认本地退出（bf7c35/0fe2ed）。147原输入未改；原v1已执行79项中78通过，采用N29修订后79/120位置通过，剩state12/frontend21/product8。结果与接收见research/application-delivery-network-implementation-acceptance-v1.json及Lab96/IMPLEMENTATION.md。下一步执行真实中断/COMMIT故障、核worker启动目录/模块身份、解决长UTF-8候选/起始帧预算，再接HTTP队列/Vue及独立sdist/wheel安装；不可重开成纯输入设计。serve/发行未完成，独立审阅仍待。真实模型/分词器0、站点224+7未变；之后1514八节六题与整书其余范围继续，完整首版才公开。下方保留迁移历史。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
