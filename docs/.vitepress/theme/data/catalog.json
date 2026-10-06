@@ -11609,6 +11609,7 @@
       }
     ],
     "related": [
+      "course-delivering-a-debuggable-assistant",
       "course-agent-control-loop",
       "course-designing-task-evaluation",
       "course-scoring-text-and-code",
@@ -11625,6 +11626,7 @@
       "分开处理无相关项、未标注项、失败请求与无依据回答",
       "设计保留原始记录的oracle、去证据和无答案题对照"
     ],
+    "code": "labs/92-rag-evaluation/README.md",
     "sources": [
       {
         "title": "Introduction to Information Retrieval，第8章采用小节",
@@ -11648,7 +11650,8 @@
       }
     ],
     "slug": "course/15-applications/retrieval-answer-evaluation",
-    "link": "/zh-cn/course/15-applications/retrieval-answer-evaluation"
+    "link": "/zh-cn/course/15-applications/retrieval-answer-evaluation",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/92-rag-evaluation/README.md"
   },
   {
     "id": "course-agent-control-loop",
@@ -11675,6 +11678,7 @@
       }
     ],
     "related": [
+      "course-delivering-a-debuggable-assistant",
       "course-task-state-and-memory",
       "course-structured-output",
       "course-checking-answer-evidence",
@@ -11690,6 +11694,7 @@
       "把停止原因、答案机械检查与语义完成分开验证",
       "读懂ReAct和Reflexion的反馈机制及其实际评价边界"
     ],
+    "code": "labs/93-agent-control/README.md",
     "sources": [
       {
         "title": "ReAct：Synergizing Reasoning and Acting in Language Models",
@@ -11723,7 +11728,8 @@
       }
     ],
     "slug": "course/15-applications/agent-control-loop",
-    "link": "/zh-cn/course/15-applications/agent-control-loop"
+    "link": "/zh-cn/course/15-applications/agent-control-loop",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/93-agent-control/README.md"
   },
   {
     "id": "course-task-state-and-memory",
@@ -11750,6 +11756,7 @@
       }
     ],
     "related": [
+      "course-delivering-a-debuggable-assistant",
       "course-untrusted-data-and-permissions",
       "course-checking-answer-evidence",
       "course-retrieval-answer-evaluation",
@@ -11766,6 +11773,7 @@
       "在每轮输入前重新核对资料版本、持有者范围与撤回状态",
       "区分进程恢复通过、卡片机械提交和答案语义正确"
     ],
+    "code": "labs/94-task-state/IMPLEMENTATION.md",
     "sources": [
       {
         "title": "Effective harnesses for long-running agents",
@@ -11799,7 +11807,8 @@
       }
     ],
     "slug": "course/15-applications/task-state-and-memory",
-    "link": "/zh-cn/course/15-applications/task-state-and-memory"
+    "link": "/zh-cn/course/15-applications/task-state-and-memory",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/94-task-state/IMPLEMENTATION.md"
   },
   {
     "id": "course-untrusted-data-and-permissions",
@@ -11826,6 +11835,7 @@
       }
     ],
     "related": [
+      "course-delivering-a-debuggable-assistant",
       "course-evaluating-refusal-and-instruction-boundaries",
       "course-structured-output",
       "course-organizing-prompts",
@@ -11860,5 +11870,78 @@
     "slug": "course/15-applications/untrusted-data-and-permissions",
     "link": "/zh-cn/course/15-applications/untrusted-data-and-permissions",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/95-trust-boundaries/run.py"
+  },
+  {
+    "id": "course-delivering-a-debuggable-assistant",
+    "title": "把整个助手交付成一个能排错的程序",
+    "description": "从一份可以独立安装的课程学习助手出发，串起新问题、原文材料、候选检查、笔记回执和失败定位，并设计CPU至多GPU的比较实验。",
+    "kind": "course",
+    "part": "第十五编 · 把模型接成能用的学习助手",
+    "order": 1514,
+    "prerequisites": [
+      {
+        "id": "course-untrusted-data-and-permissions",
+        "title": "资料说“忽略规则”时，程序怎样守住边界",
+        "link": "/zh-cn/course/15-applications/untrusted-data-and-permissions"
+      },
+      {
+        "id": "course-task-state-and-memory",
+        "title": "一个任务跨几轮，靠什么接着做",
+        "link": "/zh-cn/course/15-applications/task-state-and-memory"
+      },
+      {
+        "id": "course-retrieval-answer-evaluation",
+        "title": "这次错误发生在检索，还是发生在回答",
+        "link": "/zh-cn/course/15-applications/retrieval-answer-evaluation"
+      }
+    ],
+    "related": [
+      "course-application-client",
+      "course-structured-output",
+      "course-lexical-retrieval",
+      "course-retrieval-grounded-answers",
+      "course-agent-control-loop",
+      "model-qwen3",
+      "paper-qwen3",
+      "resource-memory-ledger"
+    ],
+    "goals": [
+      "从发行包独立启动助手，用新问题完成摘录、保存和重开",
+      "沿尝试身份追到材料版本、原答、机械检查、人工审核和保存回执",
+      "用实际证据排除故障假设，区分取消、失败与结果未知",
+      "正确选择只读查看、新摘录尝试、固定响应重放和新生成",
+      "设计保留失败分母的CPU、单GPU和多GPU实验"
+    ],
+    "code": "labs/96-assistant-delivery/README.md",
+    "sources": [
+      {
+        "title": "Google SRE — Effective Troubleshooting",
+        "url": "https://sre.google/sre-book/effective-troubleshooting/",
+        "version": "2026-10-06固定正文与六图；采用观察、假设、受控检查的方法"
+      },
+      {
+        "title": "OpenTelemetry Traces与Tracing API",
+        "url": "https://opentelemetry.io/docs/specs/otel/trace/api/",
+        "version": "Traces概念正文；API限定Set Status、End、SpanKind、Link四节"
+      },
+      {
+        "title": "PyPA — Writing your pyproject.toml",
+        "url": "https://packaging.python.org/en/latest/guides/writing-pyproject-toml/",
+        "version": "2026-10-06固定正文；采用构建依赖、运行依赖与命令入口的分工"
+      },
+      {
+        "title": "vLLM采用源码",
+        "url": "https://github.com/vllm-project/vllm/tree/v0.29.0",
+        "version": "固定0.29.0的tokenize、聊天协议与执行相关文件；精确范围见实验来源表"
+      },
+      {
+        "title": "Datawhale Hello-Agents第十三、十六章",
+        "url": "https://github.com/datawhalechina/hello-agents/tree/b4aca1af44b7a492b4bfdec5aa100d556c65db54",
+        "version": "两章全文、配套实践模板与Notebook已接读；只作教学观察，不沿用案例或产品"
+      }
+    ],
+    "slug": "course/15-applications/delivering-a-debuggable-assistant",
+    "link": "/zh-cn/course/15-applications/delivering-a-debuggable-assistant",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/96-assistant-delivery/README.md"
   }
 ]

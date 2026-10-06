@@ -16,6 +16,7 @@ prerequisites:
     title: 一个任务跨几轮，靠什么接着做
     link: /zh-cn/course/15-applications/task-state-and-memory
 related:
+  - course-delivering-a-debuggable-assistant
   - course-evaluating-refusal-and-instruction-boundaries
   - course-structured-output
   - course-organizing-prompts

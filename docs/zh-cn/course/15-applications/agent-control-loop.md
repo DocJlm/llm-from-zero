@@ -16,6 +16,7 @@ prerequisites:
     title: 这次错误发生在检索，还是发生在回答
     link: /zh-cn/course/15-applications/retrieval-answer-evaluation
 related:
+  - course-delivering-a-debuggable-assistant
   - course-task-state-and-memory
   - course-structured-output
   - course-checking-answer-evidence
@@ -29,6 +30,7 @@ goals:
   - 识别没有新信息的循环，并解释相同动作何时仍有进展
   - 把停止原因、答案机械检查与语义完成分开验证
   - 读懂ReAct和Reflexion的反馈机制及其实际评价边界
+code: labs/93-agent-control/README.md
 sources:
   - title: ReAct：Synergizing Reasoning and Acting in Language Models
     url: https://arxiv.org/abs/2210.03629v3

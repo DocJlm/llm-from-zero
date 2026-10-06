@@ -16,6 +16,7 @@ prerequisites:
     title: 把检索和有依据的回答接起来
     link: /zh-cn/course/15-applications/retrieval-grounded-answers
 related:
+  - course-delivering-a-debuggable-assistant
   - course-untrusted-data-and-permissions
   - course-checking-answer-evidence
   - course-retrieval-answer-evaluation
@@ -30,6 +31,7 @@ goals:
   - 依据操作回执区分未执行、已执行和无法确认，避免盲目重复副作用
   - 在每轮输入前重新核对资料版本、持有者范围与撤回状态
   - 区分进程恢复通过、卡片机械提交和答案语义正确
+code: labs/94-task-state/IMPLEMENTATION.md
 sources:
   - title: Effective harnesses for long-running agents
     url: https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents

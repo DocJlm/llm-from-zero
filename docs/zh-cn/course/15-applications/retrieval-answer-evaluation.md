@@ -10,6 +10,7 @@ prerequisites:
     title: 把检索和有依据的回答接起来
     link: /zh-cn/course/15-applications/retrieval-grounded-answers
 related:
+  - course-delivering-a-debuggable-assistant
   - course-agent-control-loop
   - course-designing-task-evaluation
   - course-scoring-text-and-code
@@ -24,6 +25,7 @@ goals:
   - 手算Recall、RR/MRR与两种增益下的nDCG
   - 分开处理无相关项、未标注项、失败请求与无依据回答
   - 设计保留原始记录的oracle、去证据和无答案题对照
+code: labs/92-rag-evaluation/README.md
 sources:
   - title: Introduction to Information Retrieval，第8章采用小节
     url: https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html

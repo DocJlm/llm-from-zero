@@ -1,5 +1,7 @@
 # Lab94实现与结果入口
 
+配套课程：[《一个任务跨几轮，靠什么接着做》](../../docs/zh-cn/course/15-applications/task-state-and-memory.md)；[运行入口](run.py)。
+
 冻结的README/CONTRACT记录实现前状态，按input-freeze.json保留原字节；本文件记录实现以后怎样阅读源码和结果。原63个输入不因运行而改写。
 
 ## 数据从哪里进入
