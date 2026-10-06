@@ -123,12 +123,19 @@ class Store:
                 raise AppError("database_busy", outcome="not_committed") from exc
             try:
                 yield con
-            except BaseException:
+            except BaseException as original_error:
+                rolled_back = False
                 try:
                     if con.in_transaction:
                         con.execute("ROLLBACK")
+                        rolled_back = True
                 except sqlite3.Error as exc:
                     raise AppError("transaction_unknown", outcome="unknown") from exc
+                if isinstance(original_error, AppError) and original_error.outcome is None and rolled_back:
+                    original_error.outcome = "not_committed"
+                elif isinstance(original_error, sqlite3.Error):
+                    raise AppError("transaction_not_committed" if rolled_back else "transaction_unknown",
+                                   outcome="not_committed" if rolled_back else "unknown") from original_error
                 raise
             try:
                 con.execute("COMMIT")

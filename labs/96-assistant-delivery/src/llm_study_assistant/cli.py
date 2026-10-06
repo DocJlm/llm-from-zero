@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 from .jsonio import AppError, loads, new_id, obj, require
-from .resources import data, source_manifest, validate
+from .resources import data, runtime_extensions, source_manifest, validate
 from .runtime import Runtime
 
 
@@ -92,6 +92,7 @@ def doctor(workspace):
     config_sha = None
     try:
         source_manifest()
+        runtime_extensions()
         checks.append(dict(name="development_resources", status="passed", code=None))
         for name, type_name in (("course-pack", "CorpusPack"), ("default-policy", "Policy"),
                                 ("default-config", "RuntimeConfig"), ("retrieval-config", "RetrievalConfig"),

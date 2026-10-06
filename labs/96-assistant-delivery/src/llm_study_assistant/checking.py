@@ -2,6 +2,7 @@
 
 from .jsonio import AppError, digest, loads, new_id, obj, require, sha, utc_us, verify_seal
 from .resources import validate
+from .transport_protocol import extension_limits
 from .retrieval import extract, index_digest, verify_document
 
 
@@ -65,7 +66,8 @@ def check_candidate(raw, artifact, packet, attempt, originals, current, policy, 
                 require(artifact["complete"] and artifact["sha256"] == sha(original) and
                         artifact["byte_count"] == len(original), "raw_digest")
             elif layer["layer"] == "parse":
-                answer = loads(raw, cap=16384)
+                cap = extension_limits()["extract_candidate_bytes"] if attempt["request"]["mode"] == "extract" else 16384
+                answer = loads(raw, cap=cap)
             elif layer["layer"] == "schema":
                 validate(answer, "Answer" if attempt["request"]["mode"] == "extract" else
                          "ModelAnswer", "candidate_schema")

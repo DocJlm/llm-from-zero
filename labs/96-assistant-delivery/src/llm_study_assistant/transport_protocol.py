@@ -2,6 +2,8 @@
 
 import base64
 import re
+from functools import lru_cache
+from importlib.resources import files
 
 from .jsonio import AppError, canonical, loads, require
 
@@ -21,16 +23,29 @@ def decode64(text, cap):
     return raw
 
 
-def encoded_frame(value):
+@lru_cache(maxsize=1)
+def extension_limits():
+    try:
+        raw = files("llm_study_assistant").joinpath("data/runtime-extension-limits.json").read_bytes()
+    except OSError as exc:
+        raise AppError("package_resource_missing", "data/runtime-extension-limits.json") from exc
+    value = loads(raw, cap=2048)
+    expected = dict(schema_version="lab96.extensions.v1", kind="runtime_extension_limits",
+                    values=dict(extract_candidate_bytes=65536, worker_start_frame_bytes=65536))
+    require(value == expected and all(type(v) is int for v in value["values"].values()), "package_data_schema")
+    return value["values"]
+
+
+def encoded_frame(value, *, cap=FRAME_CAP):
     raw = canonical(value) + b"\n"
-    require(len(raw) <= FRAME_CAP, "worker_protocol")
+    require(len(raw) <= cap, "worker_protocol")
     return raw
 
 
-def read_frame(stream):
-    raw = stream.readline(FRAME_CAP + 1)
-    require(raw.endswith(b"\n") and len(raw) <= FRAME_CAP, "worker_protocol")
-    value = loads(raw, cap=FRAME_CAP)
+def read_frame(stream, *, cap=FRAME_CAP):
+    raw = stream.readline(cap + 1)
+    require(raw.endswith(b"\n") and len(raw) <= cap, "worker_protocol")
+    value = loads(raw, cap=cap)
     require(isinstance(value, dict), "worker_protocol")
     return value
 

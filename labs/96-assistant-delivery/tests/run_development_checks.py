@@ -8,6 +8,7 @@ import base64
 import contextlib
 import io
 import json
+import copy
 import math
 import os
 import sqlite3
@@ -182,6 +183,37 @@ class StateControls(unittest.TestCase):
                                 claim_reviews=[], no_claims_reason='extract has no model judgment'))
         self.assertEqual(ctx.exception.code, 'review_not_applicable')
 
+    def test_schema_integer_queries_and_model_port(self):
+        from run_network import WirePeer, LAB
+        from llm_study_assistant.resources import validate
+        case_path = LAB / 'fixtures/network/n01.json'
+        case = copy.deepcopy(json.loads(case_path.read_bytes()))
+        request = dict(self.request, mode='generate', top_k=3.0)
+        # JSON Schema integer is mathematical: 3.0 is integral, True and 3.5
+        # are not. Preserve the request identity while using int for indexes.
+        validate(request, 'AskRequest')
+        case['application_request'] = request
+        peer = WirePeer(case, case_path); peer.app = self.app; peer.start()
+        try:
+            profile = data('vllm-profile.example', 'GenerationProfile')
+            profile['port'] = float(peer.port)
+            self.app.configure_model(obj('model_configure', operation_id='numeric-profile',
+                                         expected_config_sha256=self.app.status()['config_sha256'], generation_profile=profile))
+            (OUT / 'integer-controls.json').write_bytes(canonical(dict(request=request, profile=profile,
+                                                                       wire_fixture_sha256=sha(case_path.read_bytes()))))
+            view = self.app.ask_wait(request)
+            self.assertEqual(view['attempt']['status'], 'completed')
+            self.assertEqual(view['attempt']['request']['top_k'], 3.0)
+            self.assertEqual([r['path'] for r in peer.requests], ['/tokenize', '/v1/chat/completions'])
+            for value in (True, 3.5):
+                with self.assertRaises(AppError) as ctx:
+                    self.app.ask_wait(dict(self.request, request_id='invalid-numeric', top_k=value))
+                self.assertEqual(ctx.exception.code, 'request_schema')
+            (OUT / 'integer-controls-result.json').write_bytes(canonical(dict(view=view, requests=peer.requests, real_model=False)))
+        finally:
+            peer.finish()
+        self.assertFalse(peer.errors)
+
 
 class CliControl(unittest.TestCase):
     def test_new_query_save_reopen_new_import(self):
@@ -228,16 +260,19 @@ class CliControl(unittest.TestCase):
 def main():
     global OUT
     parser = argparse.ArgumentParser(); parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--only')
     args = parser.parse_args(); OUT = args.out; OUT.mkdir(parents=True, exist_ok=False)
     stream = io.StringIO()
-    result = unittest.TextTestRunner(stream=stream, verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
+    suite = (unittest.defaultTestLoader.loadTestsFromName(args.only, sys.modules[__name__]) if args.only else
+             unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__]))
+    result = unittest.TextTestRunner(stream=stream, verbosity=2).run(suite)
     (OUT / 'unittest.txt').write_text(stream.getvalue(), encoding='utf-8')
     manifest, code_sha = source_manifest()
     (OUT / 'code-snapshot.json').write_bytes(canonical(manifest))
     report = dict(passed=result.wasSuccessful(), tests_run=result.testsRun,
                   failures=[dict(test=str(t), traceback=trace) for t, trace in result.failures],
                   errors=[dict(test=str(t), traceback=trace) for t, trace in result.errors],
-                  code_snapshot_sha256=code_sha, scope='development controls and source CLI only',
+                  code_snapshot_sha256=code_sha, scope='development controls/source CLI and authored loopback integer control',
                   installed_wheel=False, browser=False, real_model=False)
     (OUT / 'report.json').write_bytes(canonical(report))
     print(stream.getvalue())

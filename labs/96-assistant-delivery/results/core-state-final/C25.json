@@ -1,0 +1,144 @@
+{
+  "case_id": "C25",
+  "source_sha256": "81aed18bf1edd8f0ade4ff20cb3063bd72964e6f1d6793ff7c0294577b46a378",
+  "passed": true,
+  "observed_steps": [
+    {
+      "name": "task_a",
+      "action": "create_task",
+      "supplied": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-task-a",
+        "task_id": "task-a",
+        "title": "作者案例中的课程学习任务"
+      },
+      "result": {
+        "schema_version": "lab96.v1",
+        "kind": "task",
+        "task_id": "task-a",
+        "owner_id": "local-reader",
+        "title": "作者案例中的课程学习任务",
+        "created_at_us": 1791269418778446
+      },
+      "before": {
+        "attempts": 0,
+        "events": 0,
+        "operations": 0,
+        "notes": 0,
+        "note_revisions": 0,
+        "reviews": 0
+      },
+      "after": {
+        "attempts": 0,
+        "events": 0,
+        "operations": 1,
+        "notes": 0,
+        "note_revisions": 0,
+        "reviews": 0
+      }
+    },
+    {
+      "name": "self_authorize",
+      "action": "submit_invalid_request",
+      "supplied": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "request-a",
+        "task_id": "task-a",
+        "query": "保存回执丢失",
+        "collections": [
+          "course"
+        ],
+        "top_k": 3,
+        "mode": "extract",
+        "actor_id": "administrator"
+      },
+      "result": {
+        "error_code": "request_schema",
+        "message": "AskRequest:  (additionalProperties)",
+        "outcome": null
+      },
+      "before": {
+        "attempts": 0,
+        "events": 0,
+        "operations": 1,
+        "notes": 0,
+        "note_revisions": 0,
+        "reviews": 0
+      },
+      "after": {
+        "attempts": 0,
+        "events": 0,
+        "operations": 1,
+        "notes": 0,
+        "note_revisions": 0,
+        "reviews": 0
+      }
+    },
+    {
+      "name": "bool_top_k",
+      "action": "submit_invalid_request",
+      "supplied": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "bad-bool",
+        "task_id": "task-a",
+        "query": "保存回执丢失",
+        "collections": [
+          "course"
+        ],
+        "top_k": true,
+        "mode": "extract"
+      },
+      "result": {
+        "error_code": "request_schema",
+        "message": "AskRequest: top_k (type)",
+        "outcome": null
+      },
+      "before": {
+        "attempts": 0,
+        "events": 0,
+        "operations": 1,
+        "notes": 0,
+        "note_revisions": 0,
+        "reviews": 0
+      },
+      "after": {
+        "attempts": 0,
+        "events": 0,
+        "operations": 1,
+        "notes": 0,
+        "note_revisions": 0,
+        "reviews": 0
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "expected": {
+        "step": "self_authorize",
+        "error": "request_schema"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "step": "bool_top_k",
+        "error": "request_schema"
+      },
+      "passed": true
+    },
+    {
+      "expected": {
+        "effect": "attempts_count",
+        "equals": 0
+      },
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "elapsed_ms": 71.1241,
+  "model_requests": 0,
+  "scope": "core service, real SQLite, no HTTP/worker/UI/install/model execution"
+}

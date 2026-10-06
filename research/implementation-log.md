@@ -1090,3 +1090,8 @@ Lab95五模块与126份实际合同匹配已1206d11私有同步，本轮不重�
 ## 2026-10-06：Lab96有限网络子进程与固定vLLM协议
 
 c68f97核8bb03fe干净，新增4网络模块并接共享运行层的预检、一次生成、有限原件/诊断/取消回执。12worker首轮通过；38原网络案例实际37通过，N29因400ms在生成前耗尽而失败，完整保存。独立input-amendment-v2将作者期限改2000ms，全部期望/生产180000ms不变，bf7c35复跑实际生成1次后deadline/退出确认通过。817c90回归core29/补充12/worker12；同当前源码4e3144efec042606ed7eb560696a9cc33bab65267a9efbbe0f75f95934638c28。da10fb只读审计39实际转录；397217核147原输入未改、修订仅时限和18 Python AST，本批213结果5277107 B。原v1覆盖79项中78通过/N29失败，采用修订后79案例位置通过，剩41及完整UI/安装/独立审阅。c49d50核PRIVATE；无实际模型/分词器/vLLM或网站构建。接收见application-delivery-network-implementation-acceptance-v1.json，Goal保持active。
+
+
+## 2026-10-06：Lab96状态故障、容量v3与整数入口
+
+6de296核1557f66干净；7da038实际12状态故障全通过，S08只读等待句柄观察父退出后worker生命期/DB字节不变。4 Microsoft API页限定读，752edd仅归档，非新Datawhale通读。0273f9保存容量失败：摘录21854/35920 B与start体21845 B；v3独立合同/数据/Schema分别给内部extract和父start64KiB，外部模型候选/子stdout仍16KiB；6d838a边界4通过。a34476捕获3.0切片错误并保留；Schema校验后索引/端口转int、原请求身份不改。e8cc52当前同源码93208d5d1419cdf37642724829e2796503df1db13794663b51ea1089eb0ec257，91采用案例+17补充通过；352f2d核147原件/v2/v3/源码/4HTML/22AST，本批481结果12306447 B。f231b1核PRIVATE。剩HTTP/Vue、21frontend/8product、许可/安装、独立审阅/1514及全书后续；模型0、站点224+7未动。接收application-delivery-state-implementation-acceptance-v1.json，Goal继续active。

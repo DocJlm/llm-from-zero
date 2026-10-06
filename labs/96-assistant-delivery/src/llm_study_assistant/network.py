@@ -9,9 +9,11 @@ import subprocess
 import sys
 import threading
 import time
+from pathlib import Path
 
 from .jsonio import AppError, loads, require, sha
-from .transport_protocol import BODY_CAP, FRAME_CAP, content_error, decode64, encoded_frame, framing, headers_shape
+from .resources import validate
+from .transport_protocol import BODY_CAP, FRAME_CAP, content_error, decode64, encoded_frame, extension_limits, framing, headers_shape
 
 
 ERROR_CODES = {"connect_failed", "backend_outcome_unknown", "backend_incomplete", "backend_body_limit",
@@ -33,18 +35,19 @@ class NetworkClient:
     def exchange(self, role, profile, body, deadline_ns, *, checkpoint,
                  before_grant, on_update=lambda result, phase: None):
         require(not self.cleanup_unknown, "worker_cleanup_unknown")
+        validate(profile, "GenerationProfile", "backend_contract")
         require(role in ("tokenize", "generate") and profile["host"] == "127.0.0.1", "backend_contract")
         checkpoint()
         nonce = secrets.token_hex(24)
         remaining_ms = max(1, min(180000, (deadline_ns - time.monotonic_ns()) // 1000000))
         start = dict(version=1, nonce=nonce, seq=1, type="start", role=role,
                      path="/tokenize" if role == "tokenize" else "/v1/chat/completions",
-                     port=profile["port"], body_base64=base64.b64encode(body).decode("ascii"),
+                     port=int(profile["port"]), body_base64=base64.b64encode(body).decode("ascii"),
                      remaining_ms=remaining_ms, body_cap=BODY_CAP)
-        # The frozen NDJSON protocol has a finite start frame. An input that
-        # cannot fit is refused, never silently truncated or split differently.
+        # The v3 capacity addendum expands only this parent-to-child start
+        # frame; child stdout still uses FRAME_CAP and bounded body pieces.
         try:
-            initial = encoded_frame(start)
+            initial = encoded_frame(start, cap=extension_limits()["worker_start_frame_bytes"])
         except AppError as exc:
             raise AppError("input_budget", "请求超过当前worker起始帧容量。") from exc
         env = os.environ.copy()
@@ -54,15 +57,18 @@ class NetworkClient:
             executable = getattr(sys, "_base_executable", sys.executable)
             env["__PYVENV_LAUNCHER__"] = sys.executable
             flags = subprocess.CREATE_NO_WINDOW
+        # Resolve -m from the same package tree that the parent has loaded, not
+        # from a reader's working directory containing a same-named module.
+        launch_cwd = str(Path(__file__).resolve().parent.parent)
         process = subprocess.Popen([executable, "-X", "utf8", "-B", *self.worker_args],
                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                   bufsize=0, env=env, creationflags=flags, close_fds=True)
+                                   bufsize=0, env=env, creationflags=flags, close_fds=True, cwd=launch_cwd)
         inbox = queue.Queue(maxsize=64)
         outgoing = queue.Queue(maxsize=2)
         stopping = threading.Event()
         result = dict(role=role, body=b"", headers=None, headers_complete=False, status=None,
                       complete=False, granted=False, error=None,
-                      worker=dict(pid=process.pid, expected_executable=sys.executable, expected_prefix=sys.prefix,
+                      worker=dict(pid=process.pid, expected_executable=sys.executable, expected_prefix=sys.prefix, launch_cwd=launch_cwd,
                                   ready=None, exit_code=None, exit_confirmed=False, terminate_requested=False,
                                   kill_requested=False, stdout_bytes=0, stderr_bytes=0, stderr_base64="",
                                   frames=0, trace=[], grant_ns=None, error_frame_base64=None))

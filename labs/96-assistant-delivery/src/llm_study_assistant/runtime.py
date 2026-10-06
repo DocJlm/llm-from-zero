@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from . import __version__
 from .checking import check_candidate, source_visibility, verify_packet
 from .jsonio import AppError, canonical, digest, new_id, obj, require, seal, sha, utc_us, verify_seal
-from .resources import data, source_manifest, validate
+from .resources import data, runtime_extensions, source_manifest, validate
 from .network import NetworkClient
 from .retrieval import allowed_documents, extract, index_digest, make_document, messages, pack, retrieve, verify_document
 from .store import Store
@@ -21,6 +21,7 @@ class Runtime:
         self.retrieval_config = data("retrieval-config", "RetrievalConfig")
         self.template = data("prompt-template", "PromptTemplate")
         self.limits = data("limits", "Limits")["values"]
+        self.extensions = runtime_extensions()
         self.manifest, self.code_sha = source_manifest()
         self.process_instance = new_id("process")
         self.network = NetworkClient()
@@ -581,9 +582,11 @@ class Runtime:
             require(check is not None and packet is not None and check["mechanical_pass"] and
                     draft["attempt_id"] == attempt_id and draft["packet_id"] == packet["packet_id"] and
                     draft["check_id"] == check["check_id"] and draft["candidate_sha256"] == check["candidate_sha256"] and
+                    draft["origin"] == attempt["request"]["mode"] and
                     draft["task_id"] == attempt["task_id"] and draft["owner_id"] == config["actor_id"], "draft_binding")
             from .jsonio import loads
-            require(candidate_raw is not None and draft["answer"] == loads(candidate_raw, cap=16384), "draft_binding")
+            candidate_cap = self.extensions["extract_candidate_bytes"] if draft["origin"] == "extract" else 16384
+            require(candidate_raw is not None and draft["answer"] == loads(candidate_raw, cap=candidate_cap), "draft_binding")
             review = self._latest_review(con, draft, packet)
         events = self.store.events(con, attempt_id)
         for seq, event in enumerate(events, 1):

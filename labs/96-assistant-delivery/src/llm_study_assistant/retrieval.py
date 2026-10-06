@@ -91,6 +91,7 @@ class Analyzer:
 
 
 def retrieve(request, documents, policy, config, attempt_id, checkpoint=lambda: None):
+    validate(request, "AskRequest")
     selected = allowed_documents(documents, policy, request["collections"])
     analyze = Analyzer(config["analyzer"])
     pieces, indexed = [], []
@@ -119,7 +120,7 @@ def retrieve(request, documents, policy, config, attempt_id, checkpoint=lambda: 
             hits.append(dict(evidence=evidence, score=score, matched_terms=matched))
     hits.sort(key=lambda h: (-h["score"], h["evidence"]["doc_id"], h["evidence"]["revision"],
                              h["evidence"]["start"], h["evidence"]["end"]))
-    top = [dict(rank=i + 1, **hit) for i, hit in enumerate(hits[:request["top_k"]])]
+    top = [dict(rank=i + 1, **hit) for i, hit in enumerate(hits[:int(request["top_k"])])]
     # These public identities contain only the allowed view; a separate trusted
     # corpus-import CAS uses the full current index.
     index_sha = index_digest(selected, config)

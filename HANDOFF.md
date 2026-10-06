@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active。Lab96冻结dfd5320、核心/CLI8bb03fe已PRIVATE同步。现网络worker/监督器/固定vLLM预检生成已实现：当前采用core29/network38/worker12及12补充检查通过，同源码4e3144efec042606ed7eb560696a9cc33bab65267a9efbbe0f75f95934638c28。原N29的400ms测试在生成前耗尽，v1失败保留；input-amendment-v2仅改作者时限2000ms，期望/生产180000ms不变，实际生成1次再deadline并确认本地退出（bf7c35/0fe2ed）。147原输入未改；原v1已执行79项中78通过，采用N29修订后79/120位置通过，剩state12/frontend21/product8。结果与接收见research/application-delivery-network-implementation-acceptance-v1.json及Lab96/IMPLEMENTATION.md。下一步执行真实中断/COMMIT故障、核worker启动目录/模块身份、解决长UTF-8候选/起始帧预算，再接HTTP队列/Vue及独立sdist/wheel安装；不可重开成纯输入设计。serve/发行未完成，独立审阅仍待。真实模型/分词器0、站点224+7未变；之后1514八节六题与整书其余范围继续，完整首版才公开。下方保留迁移历史。
+> **2026-10-06续作定位**：Goal active。Lab96输入dfd5320、核心8bb03fe、网络1557f66已PRIVATE同步。现实际state12/父退出与恢复、worker目录固定、容量v3和Schema整数写法修复完成。最终同源码93208d5d1419cdf37642724829e2796503df1db13794663b51ea1089eb0ec257的core29/network38（N29v2）/worker12/state12及17补充检查通过（e8cc52）；91/120案例位置，剩frontend21/product8。原147输入未改，input-amendment-v3明确只扩大extract候选/父到子start帧各64KiB，模型候选/子stdout帧仍16KiB；旧N29、容量与3.0切片失败保留。当前见research/application-delivery-state-implementation-acceptance-v1.json、Lab96/STATE-AND-LIMITS.md。下一步直接实现HTTP队列/令牌/API与Vue、执行21前端和8产品输入、独立sdist/wheel安装，不回头重开输入设计；随后1514八节六题/独立复核及整书余项。真实模型/分词器0、站点224+7未变；公开仍等完整首版。下方保留迁移历史。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

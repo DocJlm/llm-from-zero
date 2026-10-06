@@ -8,11 +8,11 @@ import sys
 import time
 
 from .jsonio import AppError, require
-from .transport_protocol import BODY_CAP, content_error, decode64, encoded_frame, framing, headers_shape, read_frame
+from .transport_protocol import BODY_CAP, content_error, decode64, encoded_frame, extension_limits, framing, headers_shape, read_frame
 
 
 def main():
-    start = read_frame(sys.stdin.buffer)
+    start = read_frame(sys.stdin.buffer, cap=extension_limits()["worker_start_frame_bytes"])
     fields = {"version", "nonce", "seq", "type", "role", "path", "port", "body_base64", "remaining_ms", "body_cap"}
     require(set(start) == fields and start["version"] == 1 and start["seq"] == 1 and start["type"] == "start", "worker_protocol")
     require(isinstance(start["nonce"], str) and 16 <= len(start["nonce"]) <= 80, "worker_protocol")

@@ -45,6 +45,15 @@ def data(name, type_name):
     return validate(value, type_name, "package_data_schema")
 
 
+def runtime_extensions():
+    from .transport_protocol import extension_limits
+    extension_schema = json.loads(resource_bytes("schemas/runtime-extension.schema.json"))
+    Draft202012Validator.check_schema(extension_schema)
+    value = loads(resource_bytes("data/runtime-extension-limits.json"), cap=2048)
+    require(Draft202012Validator(extension_schema).is_valid(value), "package_data_schema")
+    return extension_limits()
+
+
 def source_manifest():
     """Actual development bytes, explicitly not an accepted release manifest."""
     root = files("llm_study_assistant")
@@ -68,6 +77,7 @@ def source_manifest():
     required += ["data/" + n + ".json" for n in
                  ("course-pack", "default-policy", "default-config", "retrieval-config",
                   "limits", "prompt-template", "replay-fixtures", "vllm-profile.example")]
+    required += ["schemas/runtime-extension.schema.json", "data/runtime-extension-limits.json"]
     present = {e["path"] for e in entries}
     require(all(p in present for p in required), "package_resource_missing")
     manifest = dict(kind="development_source_snapshot", files=entries,
