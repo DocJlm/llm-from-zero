@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active。1513/源码入口e465c34、1514研究505bc61/36c1592/8914c17、核心输入857ce88已PRIVATE同步；站点224+7。现Lab96完整输入v1冻结：147文件，freeze25207 B/SHA16b3cd1286a3b7e7b4c48f4bcabbb72fee5c83ec349250797f3c8f8a2e2ec324；core29/network38/worker12/state12/frontend21/product8共120作者案例，32模型profile-case设计。ab2166/6fc0e7仅静态通过，5edd41核冻结身份；实际案例/模型/HTTP/SQLite/网页执行0，无应用实现。当前见research/application-delivery-research-acceptance-v5.json及freeze-author-review.md。下一步直接实现安装包/共享运行层/CLI/Vue并执行冻结输入、保存真实失败与结果；不改v1期望来迎合输出，独立复核仍待。随后1514八节六题/接入验证；16/17、模型专题、全书阅读/独立审阅与最终公开门槛不变。持续私有commit/push；下方保留迁移历史。
+> **2026-10-06续作定位**：Goal active。1513/源码入口e465c34与1514研究已同步；Lab96输入v1现dfd5320 PRIVATE同步，147冻结文件不改。现已实现共用Python运行层/源码CLI：真实检索、材料/摘录/显式重放/检查、SQLite任务/原体/事件/草稿/人工审核/笔记/回执、资料修订/撤权与只读历史。core-dev-v2的29冻结核心案例和development-v3的12补充检查通过（e7f98d），新问题/新导入/保存/重开CLI真实执行；code digest361988bea095432e29e1b97397611cfb12f51ffe9ae290898dfd296570365459。初次第二writer锁异常连接泄漏已修复，失败与旧store.py保留；其临时目录清理被策略阻止。当前接收research/application-delivery-core-implementation-acceptance-v1.json、labs/96-assistant-delivery/IMPLEMENTATION.md。剩91冻结案例、网络worker/HTTP/Vue、独立发行安装/许可及独立审阅尚待，generate/serve明确未实现；真实模型0、站点224+7未变。下一步接有限网络worker/事务中断检查及HTTP/Vue，不再从输入设计重开；随后1514八节六题/整书后续。持续私有commit/push，完整首版才公开。下方保留迁移历史。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

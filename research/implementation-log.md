@@ -1080,3 +1080,8 @@ Lab95五模块与126份实际合同匹配已1206d11私有同步，本轮不重�
 ### 2026-10-06：Lab96完整输入v1冻结
 
 857ce88后补网络/进程/SQLite/前台/发行验收与CPU至多GPU设计，60定义/36根分支。最终120作者案例（29/38/12/12/21/8），32模型profile-case设计，实际执行全0。ab2166/6fc0e7限定静态通过，d8e141冻结147规范输入，SHA16b3cd1286a3b7e7b4c48f4bcabbb72fee5c83ec349250797f3c8f8a2e2ec324，5edd41重核；独立复核仍待。见research-acceptance-v5与freeze-author-review，准备完成后下一步直接实现真实CLI/Vue助手并验收。没有网站构建/模型/HTTP/SQLite生命周期实跑，224+7、PRIVATE/Goal active不变；不将输入冻结当完整首版验收。
+
+
+## 2026-10-06：Lab96共用核心与源码CLI首批实现
+
+输入冻结dfd5320已私有同步，147输入保持原字节。新增9运行模块及2作者检查器，完成离线新问题检索/摘录/严格候选检查、真实SQLite保存/回执/重开/审核与范围/版本控制。29冻结core案例首轮763a34通过；补充10项首轮728df7在第二writer连接初始化处失败并泄漏句柄，保留原报告/store.py后修复，86b68f复验通过。最终e7f98d：29core及12补充检查通过，含实际包外源码CLI新问题/新导入/保存重开、坏原件/缺包/未知DB拒读与只读字节不变。两组源码摘要361988bea095432e29e1b97397611cfb12f51ffe9ae290898dfd296570365459；133结果文件1903713 B。这不是120项全验收、独立安装或网页/模型运行。临时目录清理策略拒绝，残留如实记录。9e8cf2再次核PRIVATE；站点224+7未改、模型0。接收与余项见application-delivery-core-implementation-acceptance-v1.json和IMPLEMENTATION.md；Goal继续active。
