@@ -1156,3 +1156,9 @@ Pillow12.3.0官方HTML/text身份固定，Concepts285与File handling101行全�
 新目录labs/97-image-inputs：24文件、44案例（31成功预期/13拒绝预期），35输入文件冻结，freeze SHA545122372ed109d5995b15fb2cd0694c2871cdd77b9de37b96f6f86e326e7dec。预期先由无Pillow/NumPy的作者脚本展开完整像素/有理数/矩阵，后编码素材；矩阵边界/shape自洽，素材QA核文件/解码样本/元数据/APNG两帧，尚未写或执行预处理器。设计与44例详见reading/multimodal-image-input-lab-design.md及image-input-freeze-acceptance-v1.json。
 
 独立.venv-image-input已安装两个固定CPU包，官方wheel哈希/版本核对通过；pip文本捕获的本地编码错误和null流保留在image-input-environment-v1/verification.json，未来helper改存原字节，未重装覆盖。实际全文读取NumPy四API359行，PNG/APNG仅244行，另frombytes32行，reading/multimodal-image-input-array-primary-v1及ledger记录范围；原件不上Git，模型/GPU/唯一Datawhale全文新增0。后续独立审阅授权已异步询问，root实现继续。
+
+## Lab97实现与首轮失败修订（2026-10-06）
+
+输入冻结已de4860d9私有推送，再实现处理器。development-v1保留38/44与189产物；A01/A02/A03/G10/G11误报来自单元素轴stride，G09是4→7最近邻累加浮点坐标的边界。已读NumPy flags 95行及Pillow固定采用C段，boundary笔记/ledger和两manifest保留范围与采集换行断言失败。独立标准库推导只读冻结输入/声明，v2修订只改G09五像素及派生身份/分数；原freeze35文件未变，pipeline两轮字节相同。旧产物以新评审回查43/44(v1)、44/44(v2)，7负/边界对照通过；新reference-v1真实44/44、7补充通过，190产物身份已核。证据：41bcb2、2d4f0c、a91d50，接收image-input-lab-acceptance-v1.json。
+
+下一步写1601正文/六解答/原创图与交互，随后接1602。独立审阅授权扩展问题仍待回答，作者检查不代替独立审阅；正文尚无/全站225+7不变。无模型/tokenizer/GPU，新增唯一Datawhale全文0。维护helper两次假设HANDOFF有CRLF双换行而失败，均未写入；实际文件95个LF仅1个CRLF，改为只替换当前首行并保留余下字节，未转换整份历史文件。
