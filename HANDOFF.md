@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active，站点222内容+7导航。1512所需工程/Datawhale/SQLite/进程采用条目及Lab94输入已先私有冻结1bf2d28；本批完成Lab94六模块与真实恢复。development-v1/v2失败及源快照保留，修复Windows启动器PID和屏障瞬时读取；reference-v1机械通过后作者发现缓存标签缺实际尾部reducer，补实现及工具能力检查。最终reference-v2由c72cb8完成52/52与14附加组，90session/35次实际_exit(73)/模型0；486a0e核1251正式产物及所有旧轮清单SHA，63输入未改。5f7dd6保存research/application-task-state-lab-validation.json及semantic-review：27符合资料、S02一条语义不支持、24未交付当前终态。正式report201077B/SHA6b69059a0d0d49c953dd17729b7b854958654ad562db64ffc572e470f024032c。下一步读reading/application-task-state-intake-design.md的八节六题及Lab94/IMPLEMENTATION.md，写1512完整候选task-state-and-memory.md（order1512）；尚无1512正文，不重跑Lab/模型/网站。独立1503–1511与Lab94及全书门槛未完成；持续私有备份，完整首版前不公开。下方迁移正文保留历史断点。
+> **2026-10-06续作定位**：Goal active，站点222内容+7导航。Lab94六模块和真实记录已2374a19私有push：最终reference-v2为52/52及14附加组，90session/35次_exit(73)/模型0，1251正式产物SHA核过，63冻结输入未改；完整采用记录research/application-task-state-lab-validation.json，早期失败/源码与实际尾部reducer纠错保留。当前1512候选research/reading/application-task-state-course-candidate.md已写第1–4节（23531B/SHA717ca6da36322b20b0a0f9498bdb40d3c367512374565cb8306a864ba12319f2），67b800仅四节/围栏/五内链基本检查。下一步在同文件补第5恢复边界与预算、第6记忆版本/撤回/范围、第7Lab94及18组模型设计、第8六题完整解答，然后全章技术/来源/静态/集成/网页验收。拟正式task-state-and-memory.md、order1512尚未创建，不重跑已通过Lab或旧模型/网站。独立1503–1511及Lab94、全书/公开门槛仍待；持续私有备份，完整首版前不公开。下方迁移正文保留历史断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

@@ -57,3 +57,11 @@ reference-v1实际52/52+10检查通过，但作者对照合同发现旧checkpoin
 5f7dd6保存lab-validation（SHA681a3b28f9f19929a9e3527c9ca79e00c8d7e6ff3be44c5a96c0f02ac798aef0）和逐例语义作者复核：27符合资料、S02一条真实引文下错误结论、24未交付当前终态；不是模型准确率。采用正式report201077B/SHA6b69059a0d0d49c953dd17729b7b854958654ad562db64ffc572e470f024032c。全文guide见Lab94/IMPLEMENTATION.md，详细纠错/验证范围见runtime-author-audit。旧运行报告pending_author保留，用另立后续记录说明已作者复核。
 
 下一步从1512 intake八节六题、primary/Datawhale/storage/process笔记及Lab94验证结果写完整候选正文，路径拟docs/zh-cn/course/15-applications/task-state-and-memory.md，IDcourse-task-state-and-memory，order1512。本批无正文/站点变更，222+7不变；不重跑Lab94或旧模型/网站，除非发现新问题。独立1503–1511和Lab94、全书/公开门槛仍待，Goal active，继续私有commit/push。
+
+## 2026-10-06：Lab94私有同步，1512候选前四节起稿
+
+Lab94及全部开发/正式记录由88fbb2提交2374a19、2f7db5成功push；仓库502467实查PRIVATE。大型Git暂存期间持续核同一个exec会话，395c63/bca6db/6ca851证实自有git add仍有读写，未因无输出重启或删除锁；d250cf最终exit0。a56f7c核1323个关键暂存blob与记录身份一致，未纳入上游/依赖。
+
+并行完成reading/application-task-state-course-candidate.md第1–4节草稿：从丢失保存确认区分持久化/恢复，分清四类信息、原事件/状态/摘要，明确摘要丢失实际/计划/未知关系，再解释两个库、事务、身份、真正尾部重放与CAS。23531B，SHA717ca6da36322b20b0a0f9498bdb40d3c367512374565cb8306a864ba12319f2。67b800只检查四个主节、围栏配对与五个内链存在；364faf/5a4a1f定位真实structured-output标题与14-evaluation-reliability证据检查路径，修复起草时猜错目录。不是全章静态/公式/浏览器验收。
+
+下一步在同一candidate补第5退出/回执与持久预算、第6记忆版本/撤回/跨持有者、第7Lab94完整运行与CPU至多GPU18run设计、第8六题及完整解答；之后全章作者审校/来源对照/静态与接入验证。正式docs尚未创建、网站222+7不变，不重跑已通过Lab94。完整目标仍active，独立和公开门槛未完成。
