@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active。1512已正式接入task-state-and-memory.md（63534B/SHAabb693e696dbb787f26e15a743bf2fa513df973d021ceaa298c2b7c5c52dc221），八节六答、75公式/10显示、16表、1图；79c7ac构建223内容+7导航通过，8d6548限定网页180实际调用与11截图核过：两视口六答案/公式、2/10容器键盘横移、412字符M01复制、收藏/1300px进度恢复、搜索及1511/主页往返均通过。会话760565已关；helper1300误替换1000及图End未横移均如实保留，未改网站全局代码。采用记录research/application-task-state-source-acceptance.json、integration.json、browser-review.md。Lab94已2374a19私有备份，52/52+14检查、1251产物、模型0，不重跑。下一步按curriculum-applications推进1513不可信资料与权限边界，先排重1410及已有来源、再调查一手资料/设计双向对照；尚无1513正文/Lab95。之后1514及16/17编与全书阅读/模型专题/最终条件仍保留；独立1503–1512和Lab94仍待，持续私有commit/push，完整首版前不公开。下方迁移正文保留历史断点。
+> **2026-10-06续作定位**：Goal active。1512已在edb67df完整接入并私有同步，223内容+7导航；Lab94的52/52+14检查、1251产物及模型0、1512的75公式/六答案/两视口网页验收均保留，不重跑。1513现已读完AgentDojo NeurIPS2024正式26页全文与26页图（SHA26a3f0426ee1d533e4dd9f62d1343a7a1d231fe718cfaf3a362cc7de829ae913），正文/21图/5表/附录A–F含Data card实读；保留工具数/表间数字/分母疑点，未执行上游或模型。已落盘application-boundaries-agentdojo-primary.md/ledger、acquisition清单及application-boundaries-intake-design.md八节六题与Lab95起步设计。下一步从research/application-boundaries-progress.md接续：当前工程来源完整接读、Datawhale相关材料排重与阅读、Lab95全输入/合同先冻结后实现；尚无1513正文或Lab95结果。1514及16/17编、模型专题与全书门槛继续；独立1503–1512和Lab94仍待，每批私有commit/push，完整首版前不公开。下方迁移正文保留历史断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
