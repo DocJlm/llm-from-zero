@@ -1128,3 +1128,11 @@ HTTP/UI已145e8de私有同步。新增46成员清单核验、12许可原件、py
 - 61338a仅截图助手顶层const e重名报错；保留原调用，IIFE修复后从剩余截图继续，不重跑已通过动作。b7cfe8总283调用含该1失败。8104c1关闭浏览器，f37b40会话列表空且仓库PRIVATE。原预览保留，无公开部署。
 - 用户明确回复允许并行独立审阅；四组已派出，原ID/范围/独占报告路径在application-independent-review-dispatch-v1.json。当前派出不是完成，恢复必须先查原ID，不重复派发。root继续16编，等待结果时不空转。
 - 接收application-delivery-integration-v1.json；详见application-delivery-browser-review.md。模型/真实tokenizer/新增Datawhale全文0。独立发现接收修复、16/17、家族/阅读和整书最终公开仍待，Goal active。
+
+## 第十六编知识依赖与起点复读（2026-10-06）
+
+- 5d8daf/349d7f提交并私有推送1514接入批8a93a6d9，74a8ec核HEAD/origin0-0；代理自己的待审报告未混入提交。
+- 新建curriculum-multimodal.md，按图像输入→视觉序列→图文匹配/生成→训练评测→语音/视频→扩散/流匹配/统一模型→证据可回看的助手拟14单元，保留完整多模态深度与原17方向目标。不是正式内容页或缩减目标。
+- f46e15/00cf78核start-mllm固定e167d64五原件与manifest一致；9f9c81/d1c06d全文复读两章537行、全部代码/练习，959e63读配套CLIP91行及2SVG，旧PNG实际看过。观察包含文字分支/图不一致、patch数非实际LLM视觉长度、候选softmax非校准概率、纯色占位图不可作语义评测，以及inline/companion no_grad差异；未运行上游。
+- web仅核ViT/CLIP/Whisper/DDPM原作者/正式入口及有限摘要；Pillow12.3.0 Concepts限定Bands–Coordinates，Image/ImageOps只是入口，未算通读。f01aef确认现有venv NumPy2.3.5/Pillow缺失，未安装。
+- 536dda验证五源对象、两已有图和14单元范围；接收multimodal-intake-acceptance-v1.json，原始范围在reading/multimodal-intake-v1-ledger.json。新唯一Datawhale全文0/模型0/新Lab实现0。下一步1601精确图像I/O合同与Lab97完整原创输入；四组15编独立审阅按原agent_id接收，不重复派发。

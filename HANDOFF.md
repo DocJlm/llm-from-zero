@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active。1514已正式接入并通过作者静态/构建/限定网页验收：research/application-delivery-integration-v1.json。正式页64323 B/SHA d237e0519138a1c9ccabf4652e6f06ecc8b81830832b98bcfccbcdd594199a56；225内容+7导航，90配套实验源码入口。1510–1512入口和Lab92/93/94/96回链已补，旧章正文与冻结输入未改。两视口6解答、21公式、11节点图、7/18超宽容器键盘横移、1167字符复制、搜索/收藏/1300px阅读位置/往返均查，18图实际看过；一次截图驱动变量重名失败保留，仅续完截图，网站没有因此改代码或重建。delivery1514浏览器已关；原预览PID43960/127.0.0.1:4295仍活跃并保留。用户本轮明确授权并行独立审阅，四组agent_id与独占报告路径在research/application-independent-review-dispatch-v1.json，结果待接收；必须查询原ID，不能因暂未完成或压缩另起重复代理。root下一步推进第十六编多模态研究/设计与写作，接收独立发现后按具体问题修复。Lab96沿v6包/原147冻结输入，模型与真实tokenizer0，旧实验不重跑。第十七编、模型家族/阅读/完整首版公开余项均继续，保持PRIVATE备份。下方保留迁移历史。
+> **2026-10-06续作定位**：Goal active。1514正式接入/网页验收已8a93a6d9私有推送，见research/application-delivery-integration-v1.json：225内容+7导航，90实验源码入口；两视口/6解答/21公式/图/横移/复制/搜索/收藏/位置均查，18图实际看过，delivery1514浏览器已关，原预览PID43960/4295仍活跃并保留。用户明确授权并行独立审阅，四组原agent_id/范围/独占报告在research/application-independent-review-dispatch-v1.json；尚待root接收，必须查询原ID，不因暂未完成/压缩重复派发或擅动其报告。root已推进第16编：research/curriculum-multimodal.md拟14单元，reading/multimodal-intake-v1.md及ledger记录2章537行/CLIP91行/2SVG与图的真实复读，新增唯一已读0。ViT/CLIP/Whisper/DDPM仅入口与有限摘要，Pillow当前12.3.0 Concepts仅Bands至Coordinates；Image/ImageOps仅定位，未装Pillow。research/multimodal-intake-acceptance-v1.json为设计/接读接收，1601/Lab97尚无正文/实现，下一步固定图像I/O一手合同与原创输入设计，再写1601；同时接收并修复15编独立发现。模型/真实tokenizer0，无新GPU费用。17编、家族/带读/完整阅读和最终公开仍待，持续PRIVATE备份。下方保留迁移历史。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
