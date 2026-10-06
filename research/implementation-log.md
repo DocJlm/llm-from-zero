@@ -1194,3 +1194,9 @@ NumPy pipeline/run/results尚不存在，1602正文尚无。下一步实现并�
 两轮各232产物SHA/字节、27冻结输入和当前源码副本已核。CLI拒绝既有目录/未知case而原结果不变；改变第二层中间值不改logit仍被检出，换拒绝码也被检出，d3d375。实际执行原创固定未训练小编码器，未加载预训练权重/训练/上游模型/GPU。详见visual-sequence-lab-acceptance-v1.json与reading/multimodal-visual-sequence-runtime-v1.md。README是冻结时明确排除的可更新文档，已补当前命令/结果；合同及答案不改。
 
 下一步1602完整正文/六解答/可视图交互，补完整模型实验设计所需的当前权重/processor来源，再本地网站接入。1602页面尚不存在、全站226+7不变；独立审阅后续扩展授权仍待，root继续主线。Goal active，未公开，新增唯一Datawhale全文0。
+
+## 1602固定模型元数据起点（2026-10-06）
+
+Lab98实现已00bf9a06私有推送。为下一步完整模型实验设计固定google/vit-base-patch16-224 revision3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3，只取元数据。README104行和processor15行完整读，架构字段及标签结构核查：LN eps1e−12；处理器JSON缺resample/rescale等默认；卡片BibTeX混到Wu另一论文；crane134/517重名使label2id999而id2label1000，后续以类ID为主。远端safetensors346,293,852B/SHA1cea0711仅作下载核对声明，没有取权重。
+
+intake与ledger/manifests/multimodal-vit-checkpoint-v1.json保留范围。只读元数据探针确认.venv-dense torch2.9.1+cpu/transformers4.57.3/NumPy2.3.5；下一步固定并读该版ViT processor/model采用源码，仍未import模型或运行推理。全书Goal与发布条件不变。
