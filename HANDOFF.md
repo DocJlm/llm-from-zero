@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active。1513已正式接入，224内容+7导航；正式untrusted-data-and-permissions.md为66944B/SHA5a4c406eeeba5bb614544b1e3adee2df01a4640c5cc43f213476b3f99c266b14，八节六题、作者审校/静态及限定网页通过。Lab95已1206d11私有同步完整126合同匹配，模型0，109冻结输入不变；候选274cb72已同步。65bdcc正式静态69公式/18显示、22表、一图通过；9dfb06首次构建后补86页code源码入口，09d839最终构建139.22秒/exit0。231目录HTML核86正确入口，2e54eb接收260浏览器调用（桌面/手机六解答、4/22横移、278字符复制、收藏/1300px恢复、搜索与1512/首页往返），11PNG亲看，d15fee会话已关。见research/application-boundaries-{integration,source-acceptance,browser}.json及browser-review.md；独立1503–1513和Lab94/95仍待。下一步1514“把整个助手交付成一个能排错的程序”，先核前面Lab的真实接口与材料兼容性再整合，不另起无关产品。16/17编、模型专题、全书阅读与最终公开验收继续；21模型run仅设计。每批私有commit/push，完整首版前不公开；下方正文保留迁移历史。
+> **2026-10-06续作定位**：Goal active。1513与86页源码入口已e465c34私有同步，224内容+7导航；静态/构建/限定网页通过，独立复核待。现进入1514“把整个助手交付成一个能排错的程序”：三一手正文已读（SRE316行+六图、OTel Traces401行、PyPA pyproject552行）与Tracing API四小节限定读，14来源对象SHA核对；六既有Lab说明全文回读、四源码限定段落核对，六AST索引不冒充全文。研究接收见research/application-delivery-research-acceptance.json；起步设计/接口/原文笔记在reading/application-delivery-*.md。发现Lab91入口绑定旧query/source且机械通过仍待审，Lab94/95保存Schema不同，不能直接拼旧fixture成应用。下一步接读hello-agents固定b4aca1a第13/16章全文及练习/实际采用配套文件（本轮仅定位旧manifest，新增Datawhale阅读0），再闭合统一应用合同和完整输入，私有冻结后实现Lab96。现在无1514候选、Lab96目录或新模型/应用运行；不重跑已通过1513/旧Lab。16/17、模型专题、全书阅读/独立审阅与公开门槛仍待，持续私有commit/push；下方保留迁移历史。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
