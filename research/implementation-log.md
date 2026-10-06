@@ -1052,3 +1052,7 @@ Datawhale hello-agents固定版本第8/9章2079/2819行全文、十组全部练�
 ### 2026-10-06：1512持久化合同与恢复实验设计v1
 
 限定读取SQLite/Python四官方文档采用条目，小节范围、八原件身份与五组本地连接探针均记录；不算Lab94中断恢复实测。设计v1区分应用事件/工具回执/派生checkpoint，列十个退出边界、跨任务/版本/撤回/预算与语义完成规则。完整输入/DDL/Schema/逐例预期和模型生成方案尚待冻结，之后实现。详见application-task-state-progress.md、storage-ledger/notes和lab-design.md；Goal active、222+7站点未变，继续私有同步。
+
+### 2026-10-06：1513权限边界完整候选与作者检查
+
+Lab95五模块与126份实际合同匹配已1206d11私有同步，本轮不重跑。1513补成八节六题，候选67257B/SHA8f0b05847938911af3202fc273be8f1f0af6e7e0b24f619156868032fdecd9ad；作者审校区分事实/权限、缓存资料/旧写回执、机械/语义及执行未知/评审未知。d29f58静态通过69公式、9JSON、六答案、126保存评审重汇总与109冻结身份；0fc64d八JSON Schema和一Python AST通过。正式接入/构建/网页和独立复核仍待，站点223+7未变，21模型run仍仅设计。详见application-boundaries-course-draft-progress.json及course-author-review.md；Goal active，继续私有备份。
