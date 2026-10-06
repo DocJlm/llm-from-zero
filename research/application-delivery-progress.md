@@ -1,6 +1,6 @@
 # 1514制作进度
 
-2026-10-06。1513与86页源码入口已e465c34私有同步，1514初始研究已505bc61、教材复读/合同决策已36c1592同步。下方分列上批与本批；站点仍224内容+7导航，本批没有网站/模型/旧Lab重跑。
+2026-10-06。1513与86页源码入口已e465c34私有同步，1514初始研究已505bc61、教材复读/合同决策已36c1592、采用运行接口已8914c17同步。下方分列上批与本批；站点仍224内容+7导航，本批没有网站/模型/旧Lab重跑。
 
 ## 上批研究（505bc61已私有同步）
 
@@ -23,7 +23,7 @@
 
 本批接收见application-delivery-research-acceptance-v2.json；上批acceptance原件保留。5bad33检查36字节/SHA/原Git blob与旧记录、20全文范围/一限定范围、Notebook计数及接收身份全部通过；验证报告datawhale-validation.json。4f68db确认仓库PRIVATE。HANDOFF混合换行在69505e恢复原字节，只改顶部续作段。教材/接口研究接收不等于1514/Lab96验收。
 
-## 本批采用运行接口研究（2026-10-06）
+## 采用运行接口研究（8914c17已同步）
 
 - c3e814核HEAD/origin36c1592与干净工作区，上一Goal轮为有提交的实际进展。站点/旧Lab不重跑。
 - 取得七份官方HTML及文字、两份PyPI JSON与三个vLLM固定源文件，共19新快照对象；完整读七正文（Setuptools两份、Python资源一份、Vite7一份、build三份）与三个tokenize文件。PyPI只查版本/依赖/归档身份字段，不算教程通读。
@@ -32,13 +32,24 @@
 - 两份draft Schema与一个声明性profile落盘，无虚构模型响应。f001a7核2元Schema/5wire定义/示例、25来源身份和9源文件AST，未导入上游。其通过仅证明限定静态范围；完整应用Schema、算术/数组一致性和实际运行未验。
 - 记录旧vLLM网页地址web访问失败，改用固定源码；Hatch搜索不采用。无安装、应用构建、模型/HTTP请求。f09a6c确认仓库PRIVATE。
 
-当前接收见application-delivery-research-acceptance-v3.json；原v1/v2保留。source/runtime研究不等于Lab96已交付。
+该批接收见application-delivery-research-acceptance-v3.json；原v1/v2保留。source/runtime研究不等于Lab96已交付。
+
+## 本批Lab96核心输入（2026-10-06）
+
+- af44b9核HEAD/origin8914c17干净，上一轮为有提交的进展。本轮创建labs/96-assistant-delivery，尚无应用实现。
+- 写入CONTRACT/HTTP/PERSISTENCE/SOURCES/README；app Schema有51定义（包含基础类型）和31带kind根分支；两份既有vLLM draft Schema保持原字节。区分六片段摘录与四主张模型候选、字节/token、机械/语义及提交/显示状态。
+- 新原创14资料6521 UTF-8 B，13 course+1明确构造的private-demo；枚举28原文片段只核位置，不运行检索或创建实测索引。默认extract/generation_profile=null。
+- 写出28完整核心案例、12显式重放原件：原件有合法/不支持/坏引文/额外字段/坏JSON/重复键/NaN/双对象/坏UTF-8等，均标作者构造。固定原件与语义期望不作为普通问题答案表。
+- 0238dd限定静态通过51定义/7数据、80步请求形状（2故意不合法）和24动态引用，45输入身份；三个关键形状边界通过。28案例执行数0，无HTTP/SQLite/进程/安装/模型/网页运行；详见core-input-validation.json和core-input-author-review.md。
+- Lab88仅1–378/510行回读，旧持久化笔记全文、固定SQLite事务141–225行限定读；无新增Datawhale通读。465036核源身份并确认PRIVATE。
+
+当前接收见application-delivery-research-acceptance-v4.json；v1–v3保持历史状态。核心输入尚未完整冻结，静态通过不是程序验收。
 
 ## 下一步
 
-1. 按runtime-contract及contract-decisions写新请求/可信范围/原创资料/检索与证据包/尝试事件/笔记回执/审核的统一应用Schema；前台HTTP来源/令牌和持久化故障点一并闭合，不把已有两份wire Schema当全套。
-2. 写完整原创资料和回归原始输入、期望与判读理由，补CPU真实模型/单GPU/多GPU设计及具体期限；完成包清单和新问题验收要求。避免只给分类矩阵。
-3. 冻结合同和输入并私有提交，再实现Lab96安装包、真实运行层、CLI/Vue。当前无Lab96目录/实现或1514正文。
-4. 写1514八节六题，完成作者/独立审阅、正式接入与构建网页检查；1510–1512缺code元数据的互链审计仍待。
+1. 在现有Lab96核心输入上补齐网络HTTP/字节原件、SQLite/进程故障操作、父子网络管道与监督细节、安装归档/前台交互验收输入；核CLI/HTTP包装形状，不能把28核心案例当全部覆盖。
+2. 补完整CPU真实模型、单GPU、多GPU实验设计、具体资源/时限/质量口径，以及发行包资源/许可清单。保留不产生默认云费用和不编造实测的约定。
+3. 完成作者/独立检查后冻结完整合同和输入并私有提交，再实现Lab96安装包、运行层、CLI/Vue闭环。现在Lab96有输入目录，但没有应用实现或1514正文。
+4. 写1514八节六题，完成审阅、正式接入与构建网页检查；1510–1512缺code元数据的互链审计仍待。
 
 独立1503–1513及Lab94/95、16/17编、模型专题、全部相关教程阅读与完整首版公开验收继续待办。持续私有commit/push，Goal active；本地助手设计不是公开服务或付费调用授权。

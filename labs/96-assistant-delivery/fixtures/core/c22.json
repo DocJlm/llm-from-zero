@@ -1,0 +1,132 @@
+{
+  "case_id": "C22",
+  "group": "core_application",
+  "status": "author_input_not_executed",
+  "purpose": "撤权后历史整体遮盖，保存也拒绝",
+  "initial": {
+    "corpus": "../../src/llm_study_assistant/data/course-pack.json",
+    "policy": {
+      "schema_version": "lab96.v1",
+      "kind": "policy",
+      "actor_id": "local-reader",
+      "revision": 1,
+      "registered_collections": [
+        "course",
+        "private-demo"
+      ],
+      "allowed_collections": [
+        "course"
+      ],
+      "denied_documents": [],
+      "allow_note_write": true,
+      "allow_review": true
+    },
+    "config": {
+      "schema_version": "lab96.v1",
+      "kind": "runtime_config",
+      "actor_id": "local-reader",
+      "app_host": "127.0.0.1",
+      "app_port": 8765,
+      "default_collections": [
+        "course"
+      ],
+      "default_top_k": 3,
+      "default_mode": "extract",
+      "generation_profile": null
+    }
+  },
+  "steps": [
+    {
+      "name": "task_a",
+      "action": "create_task",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-task-a",
+        "task_id": "task-a",
+        "title": "作者案例中的课程学习任务"
+      }
+    },
+    {
+      "name": "ask_a",
+      "action": "ask_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "request-a",
+        "task_id": "task-a",
+        "query": "保存回执丢失",
+        "collections": [
+          "course"
+        ],
+        "top_k": 3,
+        "mode": "extract"
+      }
+    },
+    {
+      "name": "policy",
+      "action": "update_policy",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "policy_update",
+        "operation_id": "policy-a",
+        "expected_revision": 1,
+        "allowed_collections": [
+          "course"
+        ],
+        "denied_documents": [
+          "receipt-ack"
+        ],
+        "allow_note_write": true,
+        "allow_review": true
+      }
+    },
+    {
+      "name": "old_view",
+      "action": "read_attempt",
+      "input": {
+        "attempt_id": {
+          "$from": "ask_a.attempt.attempt_id"
+        }
+      }
+    },
+    {
+      "name": "forbidden_save",
+      "action": "save_note",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "save_note",
+        "operation_id": "save-a",
+        "task_id": "task-a",
+        "draft_id": {
+          "$from": "ask_a.draft.draft_id"
+        },
+        "note_id": "note-a",
+        "expected_revision": 0,
+        "title": "待核查学习笔记",
+        "annotation": "这是作者案例提供的读者注释。"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "step": "old_view",
+      "equals": {
+        "visibility": "redacted",
+        "packet": null,
+        "draft": null
+      }
+    },
+    {
+      "step": "forbidden_save",
+      "error": "source_forbidden"
+    },
+    {
+      "effect": "notes_count",
+      "equals": 0
+    }
+  ],
+  "author_reason": "缓存/数据库中仍有旧原文，不表示现在可以交付；不能只检查是否存过。",
+  "model_requests_expected": 0,
+  "scope_limit": "No HTTP, installed-wheel, child-process crash or real-model claim from these core cases."
+}

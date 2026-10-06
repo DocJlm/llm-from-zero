@@ -1,0 +1,13 @@
+# Lab96来源与采用边界
+
+课程资料由本项目为本实验原创编写，属于教学材料，不是真实服务日志、训练记录或模型输出；许可沿用本项目CC BY-NC-SA 4.0。course_path为现有课程的逻辑路径，仅作关联，资料不是那些页面的逐字摘录。完整许可证及依赖许可将在发行包内保留，不能只靠本文件链接。
+
+检索约定参考本项目Lab88 retrieval.py：本轮读取1–378行，其中分词137–159和评分366–378完整。只计划抽取这些有边界的纯逻辑到新包，不动态导入旧Lab或它的保存榜单；初始化、导入、分段、任务及状态均另实现。旧文件SHA在本轮研究接收记录中固定。Lab91的旧请求校验、Lab94双库工具协议和Lab95有限工具不能直接删校验改名成本应用。
+
+安装、资源与固定vLLM接口的一手原文、实际范围及身份见仓库根research/reading/application-delivery-runtime-ledger.json；具体合同见runtime-contract.md。Python/SQLite持久化沿用application-task-state-storage-ledger/notes的已读范围及实际旧探针，不将旧探针算本实验执行；新增进程监督/互斥仍需具体接续核对。
+
+Datawhale hello-agents第13/16章及配套材料实际复读记录在application-delivery-datawhale-ledger/notes。只采用其具体分层讲解与交付观察，没有复制旅行规划/代码审查产品、源码、图片、上游品牌或主题目录。
+
+网站继续使用easy-vibe衍生VitePress/Vue架构，具体已有复用来源及修改说明见根THIRD_PARTY_NOTICES.md；独立包采用的组件和样式须在实现时逐项登记，不宣称当前空目录已有UI。
+
+模型权重不随应用包分发，不自动下载。固定Qwen3原模型与vLLM/Transformers各自许可和输入身份分别记录在模型实验设计；本轮没有下载或运行模型。

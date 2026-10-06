@@ -1,0 +1,138 @@
+{
+  "case_id": "C18",
+  "group": "core_application",
+  "status": "author_input_not_executed",
+  "purpose": "保存回执可重取，同ID异内容不能覆盖",
+  "initial": {
+    "corpus": "../../src/llm_study_assistant/data/course-pack.json",
+    "policy": {
+      "schema_version": "lab96.v1",
+      "kind": "policy",
+      "actor_id": "local-reader",
+      "revision": 1,
+      "registered_collections": [
+        "course",
+        "private-demo"
+      ],
+      "allowed_collections": [
+        "course"
+      ],
+      "denied_documents": [],
+      "allow_note_write": true,
+      "allow_review": true
+    },
+    "config": {
+      "schema_version": "lab96.v1",
+      "kind": "runtime_config",
+      "actor_id": "local-reader",
+      "app_host": "127.0.0.1",
+      "app_port": 8765,
+      "default_collections": [
+        "course"
+      ],
+      "default_top_k": 3,
+      "default_mode": "extract",
+      "generation_profile": null
+    }
+  },
+  "steps": [
+    {
+      "name": "task_a",
+      "action": "create_task",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-task-a",
+        "task_id": "task-a",
+        "title": "作者案例中的课程学习任务"
+      }
+    },
+    {
+      "name": "ask_a",
+      "action": "ask_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "request-a",
+        "task_id": "task-a",
+        "query": "保存回执丢失",
+        "collections": [
+          "course"
+        ],
+        "top_k": 3,
+        "mode": "extract"
+      }
+    },
+    {
+      "name": "save_a",
+      "action": "save_note",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "save_note",
+        "operation_id": "save-a",
+        "task_id": "task-a",
+        "draft_id": {
+          "$from": "ask_a.draft.draft_id"
+        },
+        "note_id": "note-a",
+        "expected_revision": 0,
+        "title": "待核查学习笔记",
+        "annotation": "这是作者案例提供的读者注释。"
+      }
+    },
+    {
+      "name": "again",
+      "action": "save_note",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "save_note",
+        "operation_id": "save-a",
+        "task_id": "task-a",
+        "draft_id": {
+          "$from": "ask_a.draft.draft_id"
+        },
+        "note_id": "note-a",
+        "expected_revision": 0,
+        "title": "待核查学习笔记",
+        "annotation": "这是作者案例提供的读者注释。"
+      }
+    },
+    {
+      "name": "changed",
+      "action": "save_note",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "save_note",
+        "operation_id": "save-a",
+        "task_id": "task-a",
+        "draft_id": {
+          "$from": "ask_a.draft.draft_id"
+        },
+        "note_id": "note-a",
+        "expected_revision": 0,
+        "title": "另一份不同标题",
+        "annotation": "这是作者案例提供的读者注释。"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "step": "again",
+      "same_as": {
+        "request_sha256": "save_a.request_sha256",
+        "result_sha256": "save_a.result_sha256"
+      }
+    },
+    {
+      "step": "changed",
+      "error": "operation_conflict"
+    },
+    {
+      "effect": "note_revision_count",
+      "equals": 1
+    }
+  ],
+  "author_reason": "返回原回执不代表又写了一次；重复ID必须核完整请求。",
+  "model_requests_expected": 0,
+  "scope_limit": "No HTTP, installed-wheel, child-process crash or real-model claim from these core cases."
+}

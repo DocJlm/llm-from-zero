@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active。1513与86页源码入口已e465c34私有同步，站点224+7；1514初始研究505bc61、教材复读/合同决策36c1592已同步。现完成采用运行接口研究：七官方正文、三个tokenize源文件全文，六旧vLLM源文件分全文/限定范围复读，25来源对象核SHA；选择Setuptools84.0.0/build1.6.1、Vue/Vite包内资产与固定vLLM0.29文本HTTP合同。两份wire/profile draft Schema及声明示例f001a7静态通过，无安装/构建/服务/模型运行；细见research/application-delivery-research-acceptance-v3.json和reading/application-delivery-runtime-*.md。下一步直接补统一应用Schema、完整原创资料/回归输入、前台HTTP/保存故障规则与CPU至多GPU设计，私有冻结后实现Lab96完整CLI/Vue助手；当前无1514正文/Lab96目录。16/17、模型专题、全书阅读/独立审阅与公开门槛仍待，持续私有commit/push；下方保留迁移历史。
+> **2026-10-06续作定位**：Goal active。1513/源码入口e465c34、1514初始研究505bc61、教材复读36c1592、运行接口8914c17已私有同步；站点224+7。本轮创建Lab96核心输入目录：统一合同/HTTP/持久化设计，app Schema51定义/31根分支，14原创资料6521 B，28核心案例及12明确作者重放原件。0238dd仅静态核形状/字节/引用通过，45输入身份；案例实际执行0，无应用/HTTP/SQLite/模型/网页运行。详细见research/application-delivery-research-acceptance-v4.json与core-input-author-review.md。下一步补网络/进程/SQLite故障原件、CLI/HTTP包装、发行与网页验收、CPU至多GPU完整设计，核后私有冻结，再实现Lab96完整助手；现有Lab96输入目录但无实现，1514无正文。整书16/17、模型专题、全书阅读/独立审阅与公开门槛仍待；持续PRIVATE commit/push。下方保留迁移历史。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

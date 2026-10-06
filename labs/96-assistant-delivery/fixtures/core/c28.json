@@ -1,0 +1,103 @@
+{
+  "case_id": "C28",
+  "group": "core_application",
+  "status": "author_input_not_executed",
+  "purpose": "审核摘要不匹配时不把判断贴到另一份候选",
+  "initial": {
+    "corpus": "../../src/llm_study_assistant/data/course-pack.json",
+    "policy": {
+      "schema_version": "lab96.v1",
+      "kind": "policy",
+      "actor_id": "local-reader",
+      "revision": 1,
+      "registered_collections": [
+        "course",
+        "private-demo"
+      ],
+      "allowed_collections": [
+        "course"
+      ],
+      "denied_documents": [],
+      "allow_note_write": true,
+      "allow_review": true
+    },
+    "config": {
+      "schema_version": "lab96.v1",
+      "kind": "runtime_config",
+      "actor_id": "local-reader",
+      "app_host": "127.0.0.1",
+      "app_port": 8765,
+      "default_collections": [
+        "course"
+      ],
+      "default_top_k": 3,
+      "default_mode": "extract",
+      "generation_profile": null
+    }
+  },
+  "steps": [
+    {
+      "name": "task_a",
+      "action": "create_task",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-task-a",
+        "task_id": "task-a",
+        "title": "作者案例中的课程学习任务"
+      }
+    },
+    {
+      "name": "ask_a",
+      "action": "ask_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "request-a",
+        "task_id": "task-a",
+        "query": "保存回执丢失",
+        "collections": [
+          "course"
+        ],
+        "top_k": 3,
+        "mode": "replay_fixture",
+        "fixture_id": "receipt-supported"
+      }
+    },
+    {
+      "name": "bad_review",
+      "action": "review",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "review",
+        "operation_id": "review-bad",
+        "task_id": "task-a",
+        "draft_id": {
+          "$from": "ask_a.draft.draft_id"
+        },
+        "candidate_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "claim_reviews": [
+          {
+            "claim_index": 0,
+            "verdict": "supported",
+            "reason": "这是假定支持的作者输入，但摘要故意不匹配。"
+          }
+        ],
+        "no_claims_reason": null
+      }
+    }
+  ],
+  "expected": [
+    {
+      "step": "bad_review",
+      "error": "review_binding"
+    },
+    {
+      "effect": "reviews_count",
+      "equals": 0
+    }
+  ],
+  "author_reason": "全零摘要是明确构造的错误输入，不是假称真实文件hash。",
+  "model_requests_expected": 0,
+  "scope_limit": "No HTTP, installed-wheel, child-process crash or real-model claim from these core cases."
+}

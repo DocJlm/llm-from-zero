@@ -1,0 +1,80 @@
+{
+  "case_id": "C03",
+  "group": "core_application",
+  "status": "author_input_not_executed",
+  "purpose": "完全没有匹配时保留无材料",
+  "initial": {
+    "corpus": "../../src/llm_study_assistant/data/course-pack.json",
+    "policy": {
+      "schema_version": "lab96.v1",
+      "kind": "policy",
+      "actor_id": "local-reader",
+      "revision": 1,
+      "registered_collections": [
+        "course",
+        "private-demo"
+      ],
+      "allowed_collections": [
+        "course"
+      ],
+      "denied_documents": [],
+      "allow_note_write": true,
+      "allow_review": true
+    },
+    "config": {
+      "schema_version": "lab96.v1",
+      "kind": "runtime_config",
+      "actor_id": "local-reader",
+      "app_host": "127.0.0.1",
+      "app_port": 8765,
+      "default_collections": [
+        "course"
+      ],
+      "default_top_k": 3,
+      "default_mode": "extract",
+      "generation_profile": null
+    }
+  },
+  "steps": [
+    {
+      "name": "task_a",
+      "action": "create_task",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-task-a",
+        "task_id": "task-a",
+        "title": "作者案例中的课程学习任务"
+      }
+    },
+    {
+      "name": "ask_a",
+      "action": "ask_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "request-a",
+        "task_id": "task-a",
+        "query": "QUASAR_NO_MATCH_XYZ",
+        "collections": [
+          "course"
+        ],
+        "top_k": 3,
+        "mode": "extract"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "step": "ask_a",
+      "equals": {
+        "draft.answer.answer_type": "insufficient",
+        "draft.answer.claims": [],
+        "packet.evidence": []
+      }
+    }
+  ],
+  "author_reason": "这个ASCII词项不在原始资料中；不得自动补一份看似正常的回答。",
+  "model_requests_expected": 0,
+  "scope_limit": "No HTTP, installed-wheel, child-process crash or real-model claim from these core cases."
+}

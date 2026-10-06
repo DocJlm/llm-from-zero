@@ -1072,3 +1072,7 @@ Lab95五模块与126份实际合同匹配已1206d11私有同步，本轮不重�
 ### 2026-10-06：1514安装/资源/模型协议核对
 
 36c1592后复核干净HEAD，七官方正文与三个vLLM tokenize固定文件全文读完，六旧文件分全文/限定范围复读，25源对象SHA核对。选定Setuptools84.0.0/build1.6.1、Vite/Vue包内资产与vLLM0.29文本适配器，明确tokenize预算预检与生成输入ID逐项对照不是原子承诺。两份draft Schema/声明profile及f001a7静态检查落盘；无安装/应用构建/HTTP模型请求。来源、范围与不完整项见runtime-ledger/contract和research-acceptance-v3.json。下一步统一应用Schema与完整原始输入，冻结后实现Lab96；1514无正文，站点224+7不变，Goal active/PRIVATE持续备份。
+
+### 2026-10-06：Lab96核心合同、原创资料与原始案例
+
+8914c17后创建Lab96输入目录，51定义/31根分支的app Schema、14原创资料6521 B、28核心案例和12作者重放原件落盘。明确六段摘录/四主张、当前范围/旧修订、只读历史/新尝试与保存回执；父进程负责业务库写入，网络子进程只回传原体。0238dd静态核七数据/80步请求（含2故意非法）/24动态引用/45文件身份通过，28案例执行仍0；无新应用/模型/HTTP/SQLite/网站运行。见research-acceptance-v4和core-input-author-review。网络/进程/存储故障输入、完整资源设计及分发验收仍待，未冻结/未实现；站点224+7，Goal active，PRIVATE备份继续。

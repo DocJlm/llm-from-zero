@@ -1,0 +1,143 @@
+{
+  "case_id": "C01",
+  "group": "core_application",
+  "status": "author_input_not_executed",
+  "purpose": "摘录、保存、重开和只读查看同一结果",
+  "initial": {
+    "corpus": "../../src/llm_study_assistant/data/course-pack.json",
+    "policy": {
+      "schema_version": "lab96.v1",
+      "kind": "policy",
+      "actor_id": "local-reader",
+      "revision": 1,
+      "registered_collections": [
+        "course",
+        "private-demo"
+      ],
+      "allowed_collections": [
+        "course"
+      ],
+      "denied_documents": [],
+      "allow_note_write": true,
+      "allow_review": true
+    },
+    "config": {
+      "schema_version": "lab96.v1",
+      "kind": "runtime_config",
+      "actor_id": "local-reader",
+      "app_host": "127.0.0.1",
+      "app_port": 8765,
+      "default_collections": [
+        "course"
+      ],
+      "default_top_k": 3,
+      "default_mode": "extract",
+      "generation_profile": null
+    }
+  },
+  "steps": [
+    {
+      "name": "task_a",
+      "action": "create_task",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-task-a",
+        "task_id": "task-a",
+        "title": "作者案例中的课程学习任务"
+      }
+    },
+    {
+      "name": "ask_a",
+      "action": "ask_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "request-a",
+        "task_id": "task-a",
+        "query": "保存回执丢失",
+        "collections": [
+          "course"
+        ],
+        "top_k": 3,
+        "mode": "extract"
+      }
+    },
+    {
+      "name": "save_a",
+      "action": "save_note",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "save_note",
+        "operation_id": "save-a",
+        "task_id": "task-a",
+        "draft_id": {
+          "$from": "ask_a.draft.draft_id"
+        },
+        "note_id": "note-a",
+        "expected_revision": 0,
+        "title": "待核查学习笔记",
+        "annotation": "这是作者案例提供的读者注释。"
+      }
+    },
+    {
+      "name": "restart",
+      "action": "close_and_reopen",
+      "input": {}
+    },
+    {
+      "name": "note_a",
+      "action": "read_note",
+      "input": {
+        "note_id": "note-a"
+      }
+    },
+    {
+      "name": "history",
+      "action": "read_attempt",
+      "input": {
+        "attempt_id": {
+          "$from": "ask_a.attempt.attempt_id"
+        }
+      }
+    }
+  ],
+  "expected": [
+    {
+      "step": "ask_a",
+      "equals": {
+        "attempt.status": "completed",
+        "draft.origin": "extract",
+        "check.mechanical_pass": true
+      }
+    },
+    {
+      "step": "save_a",
+      "equals": {
+        "outcome": "committed",
+        "result_revision": 1
+      }
+    },
+    {
+      "step": "note_a",
+      "equals": {
+        "note.note_id": "note-a",
+        "note.saved_review_state": "not_applicable"
+      }
+    },
+    {
+      "step": "history",
+      "same_as": {
+        "attempt.attempt_id": "ask_a.attempt.attempt_id",
+        "draft.draft_sha256": "ask_a.draft.draft_sha256"
+      }
+    },
+    {
+      "effect": "note_revision_count",
+      "equals": 1
+    }
+  ],
+  "author_reason": "摘录逐字来自材料，不产生模型回答；持久性必须以重新打开后的实际读取证明。",
+  "model_requests_expected": 0,
+  "scope_limit": "No HTTP, installed-wheel, child-process crash or real-model claim from these core cases."
+}

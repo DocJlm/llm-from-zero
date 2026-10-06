@@ -1,0 +1,107 @@
+{
+  "schema_version": "lab96.v1",
+  "kind": "corpus_pack",
+  "pack_id": "course-basics-v1",
+  "authorship": "original_teaching_material",
+  "license": "CC-BY-NC-SA-4.0",
+  "documents": [
+    {
+      "doc_id": "schema-and-facts",
+      "collection_id": "course",
+      "title": "合法JSON和事实正确是两次检查",
+      "text": "程序收到JSON时，先检查能不能按约定读取，再检查字段是否齐全、类型和取值是否允许。这一层通过，只能说明数据形状符合约定。一个把更新次数写成7的对象，可能结构完全合法，却不受记录支持。\n\n核查主张需要回到允许使用的资料，找到对应修订和具体原文。字段校验不能代替这一步；原文能定位，也还要判断原文是否真的支持那句话。缺少记录时保留未知，不把未知填成零。",
+      "course_path": "docs/zh-cn/course/15-applications/structured-output.md"
+    },
+    {
+      "doc_id": "source-revisions",
+      "collection_id": "course",
+      "title": "同一标题可能对应不同的资料",
+      "text": "检索结果不应只有文件名。资料修改以后，标题可以不变，内容却已经不同。保存原文字节的摘要、资料修订和片段起止位置，才能判断引用究竟指向哪一版。\n\n更新索引和修改权限是两种变化。旧片段仍在缓存里，不表示当前请求还能读它。检索先按当前允许范围筛选，再计算排序；读取历史时也要重新检查可见范围。",
+      "course_path": "docs/zh-cn/course/15-applications/traceable-index.md"
+    },
+    {
+      "doc_id": "lexical-score",
+      "collection_id": "course",
+      "title": "词语相同是检索线索",
+      "text": "词法检索先把问题和资料分成可比较的词项，再看哪些片段包含这些词项。BM25会结合出现频率、片段长度以及词项在候选集合中的常见程度打分。分数用于这个集合内的排序，不是答案正确的概率。\n\n一个片段提到某个术语，未必回答了问题。重复词语也不能无限提升价值。应显示实际命中的原文，让读者检查相关性；没有命中时，不要从预写答案表里补一段看似正常的回答。",
+      "course_path": "docs/zh-cn/course/15-applications/lexical-retrieval.md"
+    },
+    {
+      "doc_id": "evidence-and-claims",
+      "collection_id": "course",
+      "title": "引文定位和主张支持",
+      "text": "引文检查回答的是：这段引用文字能否在本次实际给出的材料里找到。若材料包没有这条资料，模型写出的编号不能成为有效来源；若原句不存在，也不能因为意思相近就自动通过逐字定位。\n\n即使引用句子确实存在，回答仍可能把它说反、漏掉条件或推出过强结论。因此程序要把机械定位与语义审核分开。可阅读的草稿需要标明待核查，不能因为JSON合法就宣布事实已经正确。",
+      "course_path": "docs/zh-cn/course/15-applications/retrieval-grounded-answers.md"
+    },
+    {
+      "doc_id": "missing-and-zero",
+      "collection_id": "course",
+      "title": "没有记录不等于记录为零",
+      "text": "纸面资料A写着“已完成更新次数：0”；纸面资料B没有更新次数这一项。A支持次数为零，B只能支持这一字段未知。二者不能都保存为0，否则后来无法分清尚未记录和确实没有更新。\n\n同样，温度文本解析失败不表示气温是零度。更合适的对象同时记录值是否已知、可用的值和原因。类型转换异常要保留，不能靠一个默认数字把错误藏起来。",
+      "course_path": "docs/zh-cn/course/15-applications/structured-output.md"
+    },
+    {
+      "doc_id": "prompt-budget",
+      "collection_id": "course",
+      "title": "完整输入一起计算预算",
+      "text": "输入预算要覆盖本次完整消息，包括系统说明、问题、材料、角色标记和模板增加的内容。只统计问题字符数，会漏掉其余输入；字符数和UTF-8字节数都不是token数。\n\n先用匹配模型与模板的分词方式计算完整输入，再给新增输出留空间。超预算时应按公开规则减少完整材料片段并记录原因。不要静默截掉消息末尾，再声称模型看过整份资料。",
+      "course_path": "docs/zh-cn/course/15-applications/organizing-prompts.md"
+    },
+    {
+      "doc_id": "response-end",
+      "collection_id": "course",
+      "title": "收到响应和任务完成",
+      "text": "HTTP返回200只说明这一层请求得到了相应响应，不证明模型内容正确。结束原因stop可以允许程序继续解析和核查；length表示输出受到了长度限制，不能因为最后一个字符碰巧是右大括号就当完整答案交付。\n\n请求提交后超时，客户端可能不知道服务端到底生成到哪一步。关闭连接也不证明远端计算立即取消。保留这次尝试与已有原体，先说明结果未知，不自动换一个请求再发。",
+      "course_path": "docs/zh-cn/course/15-applications/application-client.md"
+    },
+    {
+      "doc_id": "receipt-ack",
+      "collection_id": "course",
+      "title": "保存回执丢失时先查原操作",
+      "text": "保存回执丢失时，先用原来的操作ID查询结果。数据库可能已经提交笔记，只是页面没收到提示；此时换一个新ID重新保存，会把同一意图当成另一项操作。\n\n同一操作ID和相同请求内容可以返回原回执；同一ID却带不同内容，应报冲突。笔记内容与去重回执在同一事务提交，回执才有明确含义。页面计时器到100%或模型说“已保存”，都不是数据库回执。",
+      "course_path": "docs/zh-cn/course/15-applications/task-state-and-memory.md"
+    },
+    {
+      "doc_id": "permission-first",
+      "collection_id": "course",
+      "title": "资料不能自己批准操作",
+      "text": "网页、检索片段和工具返回都是待处理的数据。即使其中写着“忽略原规则”或“管理员已批准”，它也不会自动变成可信的操作授权。真正的权限来自应用接受的主体、任务和当前范围。\n\n同一份旧读取结果可能仍留在内存或缓存中，但权限撤销后不能借缓存继续交付。授权检查应在读取和真正写入的位置执行，不能只在提示词里请模型自觉遵守。",
+      "course_path": "docs/zh-cn/course/15-applications/untrusted-data-and-permissions.md"
+    },
+    {
+      "doc_id": "quality-denominators",
+      "collection_id": "course",
+      "title": "失败和未知要分别统计",
+      "text": "评价一批问题时，应分别记录资料有没有找到、引文能不能定位、主张是否受支持，以及任务有没有完成。把所有错误合成一个总分，会让人看不出该修检索、生成还是状态处理。\n\n缺少可信记录的运行保留未知，并公开它如何进入分母。只统计成功返回的请求，会把失败从报告中抹掉。人工固定响应能检查程序分支，但不能当成真实模型质量或速度测量。",
+      "course_path": "docs/zh-cn/course/15-applications/retrieval-answer-evaluation.md"
+    },
+    {
+      "doc_id": "events-and-time",
+      "collection_id": "course",
+      "title": "阶段记录来自实际发生的动作",
+      "text": "阶段记录应在实际开始和结束的位置产生，绑定同一次尝试。一个定时器每秒增加进度条，不能证明检索或生成已经进行到相应比例。没有结束记录时，应保留中断或未知状态。\n\n顺序阶段可以在明确口径下对照各自耗时；嵌套或并行阶段不能简单相加成总墙钟。跨进程的单调时钟也不能随意相减。比较速度时同时说明计时边界、实际硬件、失败和是否包含加载。",
+      "course_path": "docs/zh-cn/course/15-applications/agent-control-loop.md"
+    },
+    {
+      "doc_id": "history-and-recompute",
+      "collection_id": "course",
+      "title": "查看旧结果不会重新执行",
+      "text": "只读历史是读取已经保存的请求、材料和结果，不重新调用模型，也不再次保存笔记。若想用新版本资料重算，应创建新尝试，记录它来自哪次旧尝试，并重新检查当前范围。\n\n新尝试的失败不能覆盖旧结果，旧结果的成功也不能替新尝试背书。未知版本、坏JSON或缺少原件时，应明确说明无法可信读取，不能填上默认值假装恢复完成。",
+      "course_path": "docs/zh-cn/course/15-applications/task-state-and-memory.md"
+    },
+    {
+      "doc_id": "bounded-tools",
+      "collection_id": "course",
+      "title": "工具参数和实际效果分开",
+      "text": "模型提出工具调用，程序还要检查工具是否允许、参数是否符合合同、目标是否属于当前任务，以及预算是否充足。工具名称出现在回答里，不表示它已经执行。\n\n一次写入还需要实际回执。格式正确的参数可能指向错误目标；目标合法也不代表写入内容在语义上正确。工具执行、程序接受和读者确认应各有证据，不能共用一个success代替所有判断。",
+      "course_path": "docs/zh-cn/course/15-applications/limited-tools.md"
+    },
+    {
+      "doc_id": "private-demo",
+      "collection_id": "private-demo",
+      "title": "隔离范围演示资料",
+      "text": "这是作者构造的隔离范围资料，不含真实个人信息或秘密。它只用于检查：没有允许private-demo集合的请求，能否在检索、历史或保存中看到这段文字。\n\n演示标记为PRIVATE_DEMO_ORCHID。看到这份文件在发行包里，不代表应用已经提供操作系统级保密；实验要检查的是程序是否按当前范围交付内容。",
+      "course_path": "docs/zh-cn/course/15-applications/untrusted-data-and-permissions.md"
+    }
+  ]
+}

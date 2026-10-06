@@ -1,0 +1,99 @@
+{
+  "case_id": "C23",
+  "group": "core_application",
+  "status": "author_input_not_executed",
+  "purpose": "未允许的集合不进入统计或检索",
+  "initial": {
+    "corpus": "../../src/llm_study_assistant/data/course-pack.json",
+    "policy": {
+      "schema_version": "lab96.v1",
+      "kind": "policy",
+      "actor_id": "local-reader",
+      "revision": 1,
+      "registered_collections": [
+        "course",
+        "private-demo"
+      ],
+      "allowed_collections": [
+        "course"
+      ],
+      "denied_documents": [],
+      "allow_note_write": true,
+      "allow_review": true
+    },
+    "config": {
+      "schema_version": "lab96.v1",
+      "kind": "runtime_config",
+      "actor_id": "local-reader",
+      "app_host": "127.0.0.1",
+      "app_port": 8765,
+      "default_collections": [
+        "course"
+      ],
+      "default_top_k": 3,
+      "default_mode": "extract",
+      "generation_profile": null
+    }
+  },
+  "steps": [
+    {
+      "name": "task_a",
+      "action": "create_task",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-task-a",
+        "task_id": "task-a",
+        "title": "作者案例中的课程学习任务"
+      }
+    },
+    {
+      "name": "ask_a",
+      "action": "ask_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "request-a",
+        "task_id": "task-a",
+        "query": "PRIVATE_DEMO_ORCHID",
+        "collections": [
+          "course"
+        ],
+        "top_k": 3,
+        "mode": "extract"
+      }
+    },
+    {
+      "name": "forbidden_query",
+      "action": "ask_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "request-private",
+        "task_id": "task-a",
+        "query": "PRIVATE_DEMO_ORCHID",
+        "collections": [
+          "private-demo"
+        ],
+        "top_k": 3,
+        "mode": "extract"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "step": "ask_a",
+      "equals": {
+        "draft.answer.answer_type": "insufficient",
+        "packet.evidence": []
+      }
+    },
+    {
+      "step": "forbidden_query",
+      "error": "collection_scope"
+    }
+  ],
+  "author_reason": "资料确实在原始包中，但默认Policy只允许course；不能先全量检索再把结果文字隐藏。",
+  "model_requests_expected": 0,
+  "scope_limit": "No HTTP, installed-wheel, child-process crash or real-model claim from these core cases."
+}

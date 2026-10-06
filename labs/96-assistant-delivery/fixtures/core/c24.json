@@ -1,0 +1,110 @@
+{
+  "case_id": "C24",
+  "group": "core_application",
+  "status": "author_input_not_executed",
+  "purpose": "导入新资料后能回答作者包之外的新检索问题",
+  "initial": {
+    "corpus": "../../src/llm_study_assistant/data/course-pack.json",
+    "policy": {
+      "schema_version": "lab96.v1",
+      "kind": "policy",
+      "actor_id": "local-reader",
+      "revision": 1,
+      "registered_collections": [
+        "course",
+        "private-demo"
+      ],
+      "allowed_collections": [
+        "course"
+      ],
+      "denied_documents": [],
+      "allow_note_write": true,
+      "allow_review": true
+    },
+    "config": {
+      "schema_version": "lab96.v1",
+      "kind": "runtime_config",
+      "actor_id": "local-reader",
+      "app_host": "127.0.0.1",
+      "app_port": 8765,
+      "default_collections": [
+        "course"
+      ],
+      "default_top_k": 3,
+      "default_mode": "extract",
+      "generation_profile": null
+    }
+  },
+  "steps": [
+    {
+      "name": "task_a",
+      "action": "create_task",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-task-a",
+        "task_id": "task-a",
+        "title": "作者案例中的课程学习任务"
+      }
+    },
+    {
+      "name": "import",
+      "action": "import_documents",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "corpus_import",
+        "operation_id": "import-a",
+        "expected_index_sha256": {
+          "$from": "initial.index_sha256"
+        },
+        "documents": [
+          {
+            "doc_id": "reader-fresh-card",
+            "collection_id": "course",
+            "title": "读者新建的纸面例子",
+            "text": "ACCUM_DEMO是读者自定义的练习名。纸面设置中每次使用4个样本，连续两次累计后更新，参与这次累计的样本数为8。这是算式输入，不是实测训练日志。",
+            "course_path": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "ask_a",
+      "action": "ask_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "request-a",
+        "task_id": "task-a",
+        "query": "ACCUM_DEMO",
+        "collections": [
+          "course"
+        ],
+        "top_k": 3,
+        "mode": "extract"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "step": "ask_a",
+      "equals": {
+        "draft.origin": "extract",
+        "check.mechanical_pass": true
+      }
+    },
+    {
+      "step": "ask_a",
+      "contains_evidence_doc": "reader-fresh-card"
+    },
+    {
+      "step": "ask_a",
+      "source_substrings_present": [
+        "参与这次累计的样本数为8"
+      ]
+    }
+  ],
+  "author_reason": "新资料、新查询必须走普通导入与检索合同，不能预置答案列表代替产品。",
+  "model_requests_expected": 0,
+  "scope_limit": "No HTTP, installed-wheel, child-process crash or real-model claim from these core cases."
+}

@@ -1,0 +1,105 @@
+{
+  "case_id": "C27",
+  "group": "core_application",
+  "status": "author_input_not_executed",
+  "purpose": "重算产生新尝试并保留父身份",
+  "initial": {
+    "corpus": "../../src/llm_study_assistant/data/course-pack.json",
+    "policy": {
+      "schema_version": "lab96.v1",
+      "kind": "policy",
+      "actor_id": "local-reader",
+      "revision": 1,
+      "registered_collections": [
+        "course",
+        "private-demo"
+      ],
+      "allowed_collections": [
+        "course"
+      ],
+      "denied_documents": [],
+      "allow_note_write": true,
+      "allow_review": true
+    },
+    "config": {
+      "schema_version": "lab96.v1",
+      "kind": "runtime_config",
+      "actor_id": "local-reader",
+      "app_host": "127.0.0.1",
+      "app_port": 8765,
+      "default_collections": [
+        "course"
+      ],
+      "default_top_k": 3,
+      "default_mode": "extract",
+      "generation_profile": null
+    }
+  },
+  "steps": [
+    {
+      "name": "task_a",
+      "action": "create_task",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-task-a",
+        "task_id": "task-a",
+        "title": "作者案例中的课程学习任务"
+      }
+    },
+    {
+      "name": "ask_a",
+      "action": "ask_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "request-a",
+        "task_id": "task-a",
+        "query": "保存回执丢失",
+        "collections": [
+          "course"
+        ],
+        "top_k": 3,
+        "mode": "extract"
+      }
+    },
+    {
+      "name": "recompute",
+      "action": "recompute_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "recompute",
+        "request_id": "request-recompute",
+        "source_attempt_id": {
+          "$from": "ask_a.attempt.attempt_id"
+        },
+        "mode": "extract"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "step": "recompute",
+      "different_from": {
+        "attempt.attempt_id": "ask_a.attempt.attempt_id"
+      }
+    },
+    {
+      "step": "recompute",
+      "same_as": {
+        "attempt.parent_attempt_id": "ask_a.attempt.attempt_id"
+      }
+    },
+    {
+      "effect": "attempts_count",
+      "equals": 2
+    },
+    {
+      "effect": "notes_count",
+      "equals": 0
+    }
+  ],
+  "author_reason": "新计算不能覆盖旧记录，也不能暗中重发模型或重做保存。",
+  "model_requests_expected": 0,
+  "scope_limit": "No HTTP, installed-wheel, child-process crash or real-model claim from these core cases."
+}

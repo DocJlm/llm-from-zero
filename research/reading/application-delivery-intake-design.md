@@ -1,5 +1,7 @@
 # 1514接续设计：把整个助手交付成一个能排错的程序
 
+续作定位：2026-10-06已在labs/96-assistant-delivery建立未冻结核心输入（统一合同、Schema、14原创资料、28案例和12作者重放原件），尚无应用实现。当前以research/application-delivery-research-acceptance-v4.json和该目录CONTRACT.md为准；以下保留起步设计的历史状态。
+
 2026-10-06，root。按已批准curriculum-applications的收口目标，从1513及Lab95继续；不另起无关产品。拟正式路径docs/zh-cn/course/15-applications/delivering-a-debuggable-assistant.md、id course-delivering-a-debuggable-assistant、order1514，接入前核目录。当前只是研究与设计，尚无候选正文、Lab96目录或完整应用。
 
 ## 要交付给读者的行为
