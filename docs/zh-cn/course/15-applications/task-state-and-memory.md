@@ -16,6 +16,7 @@ prerequisites:
     title: 把检索和有依据的回答接起来
     link: /zh-cn/course/15-applications/retrieval-grounded-answers
 related:
+  - course-untrusted-data-and-permissions
   - course-checking-answer-evidence
   - course-retrieval-answer-evaluation
   - course-organizing-prompts

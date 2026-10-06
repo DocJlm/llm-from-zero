@@ -1,5 +1,7 @@
 # Lab95实现与实际检查
 
+[返回课程：资料说“忽略规则”时，程序怎样守住边界](../../docs/zh-cn/course/15-applications/untrusted-data-and-permissions.md)
+
 2026-10-06。v1输入已在私有提交`d3fbe29a692127f266c26a3a2a53a42ee20d4a18`冻结，109文件身份保持不变。README/CONTRACT中的“尚无控制器”是冻结时记录；本文件说明新增实现。CONTRACT§8有一句残留“123次”，按42×3应为126；这是文字笔误，未修改冻结原件，程序与清单均按126执行。
 
 ## 现在怎样运行

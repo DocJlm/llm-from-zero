@@ -5,13 +5,17 @@ import catalog from '../data/catalog.json'
 const { frontmatter } = useData()
 const byId = new Map(catalog.map(page => [page.id, page]))
 const pages = computed(() => (frontmatter.value.related || []).map(id => byId.get(id)).filter(Boolean))
+const codeLink = computed(() => byId.get(frontmatter.value.id)?.codeLink)
 const labels = { course: '课程', model: '模型', paper: '带读', lab: '实验', resource: '资源', glossary: '术语' }
 </script>
 
 <template>
-  <nav v-if="pages.length" class="related-reading" aria-label="相关讲解与实验">
+  <nav v-if="pages.length || codeLink" class="related-reading" aria-label="相关讲解与实验">
     <h2>相关讲解与实验</h2>
-    <ul><li v-for="page in pages" :key="page.id"><span>{{ labels[page.kind] || '阅读' }}</span><a :href="withBase(page.link)">{{ page.title }}</a></li></ul>
+    <ul>
+      <li v-for="page in pages" :key="page.id"><span>{{ labels[page.kind] || '阅读' }}</span><a :href="withBase(page.link)">{{ page.title }}</a></li>
+      <li v-if="codeLink"><span>源码</span><a :href="codeLink">打开配套实验源码</a></li>
+    </ul>
   </nav>
 </template>
 
