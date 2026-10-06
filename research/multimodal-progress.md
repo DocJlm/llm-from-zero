@@ -59,3 +59,11 @@ Lab97实现/失败与修订已ec848da2私有推送。1601正式docs/zh-cn/course
 27输入文件冻结于Lab98/input-freeze.json，5,406B/SHA080d22c3ecda51037da62a646a8adecc7fbe95330e3d1c5d152312d8cf91b806；manifest4a07f3094571cc56c70685a9abdcaf72e52f0cec519a56f9203b70c6dfb36634。README不在freeze内，可更新真实进度；输入/合同/预期不改。2×3权重JSON小数近似与Fraction声明的范围明示，补清分块第一次reshape轴顺序。接收visual-sequence-freeze-acceptance-v1.json（8fec7d），详记reading/multimodal-visual-sequence-freeze-v1.md。
 
 NumPy pipeline/run/results尚不存在，1602正文尚无。下一步实现并实跑63路线、保存不符，再写八节六题和图文交互；独立审阅授权扩展问题仍待，root不受此阻塞。网站226+7不变，未公开；无预训练模型/上游代码/GPU执行，唯一Datawhale全文新增0，Goal active且完整范围不变。
+
+## Lab98实现、阶段诊断修复与作者验收（2026-10-06）
+
+冻结数据已a92bc245私有push后才新写NumPy pipeline/run。首轮af2310/310d43：development-v1数值/空间63/63、119补充，43完成20拒绝，max绝对差2.1316282072803006e−14、12.5454314秒。作者对照CONTRACT发现缺失败阶段，保留首轮并补真实stage/history、意外实现异常error分类；加入阶段核对/人工故障注入及错误阶段负对照。第二轮335d52/800627：reference-v1 63/63、121补充，10.2753121秒，所有数值/空间trace去新增两个阶段字段后与首轮相同。
+
+两轮各232产物SHA/字节、27冻结输入和当前源码副本已核。CLI拒绝既有目录/未知case而原结果不变；改变第二层中间值不改logit仍被检出，换拒绝码也被检出，d3d375。实际执行原创固定未训练小编码器，未加载预训练权重/训练/上游模型/GPU。详见visual-sequence-lab-acceptance-v1.json与reading/multimodal-visual-sequence-runtime-v1.md。README是冻结时明确排除的可更新文档，已补当前命令/结果；合同及答案不改。
+
+下一步1602完整正文/六解答/可视图交互，补完整模型实验设计所需的当前权重/processor来源，再本地网站接入。1602页面尚不存在、全站226+7不变；独立审阅后续扩展授权仍待，root继续主线。Goal active，未公开，新增唯一Datawhale全文0。

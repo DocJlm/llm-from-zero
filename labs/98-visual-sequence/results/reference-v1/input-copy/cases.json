@@ -1,0 +1,1838 @@
+[
+  {
+    "case_id": "P01",
+    "kind": "vision",
+    "description": "基础HWC：完整块向量和共享投影",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "P02",
+    "kind": "vision",
+    "description": "相同数字从CHW输入解读",
+    "input_id": "base-chw",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "P03",
+    "kind": "vision",
+    "description": "相同数值的非连续HWC视图",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "strided",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "P04",
+    "kind": "vision",
+    "description": "两幅不同数值图片保留批对应",
+    "input_id": "base-pair",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "P05",
+    "kind": "vision",
+    "description": "非整除图只取VALID窗口并记录未覆盖条带",
+    "input_id": "odd",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "valid",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "P06",
+    "kind": "vision",
+    "description": "非整除图补到整块并保存覆盖比例",
+    "input_id": "odd",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "pad",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "P07",
+    "kind": "vision",
+    "description": "异形批共享6×8画布",
+    "input_id": "mixed",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "canvas",
+      "canvas": [
+        6,
+        8
+      ],
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "P08",
+    "kind": "vision",
+    "description": "全补边块经过非零bias不再为零",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "canvas",
+      "canvas": [
+        6,
+        8
+      ],
+      "pad_value": 10,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "P09",
+    "kind": "vision",
+    "description": "明确在投影前除255",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 255,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "P10",
+    "kind": "vision",
+    "description": "输入变化落在投影核空间",
+    "input_id": "nullspace",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "P11",
+    "kind": "vision",
+    "description": "1×1块仍是共享投影",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        1,
+        1
+      ],
+      "projection": "p1x1",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "P12",
+    "kind": "vision",
+    "description": "2×3矩形块有自己的块内顺序",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        3
+      ],
+      "projection": "p2x3",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "S01",
+    "kind": "vision",
+    "description": "CLS和二维位置相加",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "sequence",
+      "sequence": {
+        "cls": true,
+        "position": "exact",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "S02",
+    "kind": "vision",
+    "description": "无CLS的六块位置序列",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "sequence",
+      "sequence": {
+        "cls": false,
+        "position": "exact",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "S03",
+    "kind": "vision",
+    "description": "移动内容，位置保持固定",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "sequence",
+      "sequence": {
+        "cls": true,
+        "position": "exact",
+        "position_bank": "rect2x3",
+        "permutation": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "S04",
+    "kind": "vision",
+    "description": "同步移动内容、位置和有效标记",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "sequence",
+      "sequence": {
+        "cls": true,
+        "position": "exact",
+        "position_bank": "rect2x3",
+        "permutation": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "permute": "all"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "S05",
+    "kind": "vision",
+    "description": "没有位置时的块置换",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "sequence",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "S06",
+    "kind": "vision",
+    "description": "异形批同步置换后有效标记跟随内容",
+    "input_id": "mixed",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "canvas",
+      "canvas": [
+        6,
+        8
+      ],
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "sequence",
+      "sequence": {
+        "cls": true,
+        "position": "resize",
+        "position_bank": "rect2x3",
+        "permutation": [
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "permute": "all"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "E01",
+    "kind": "vision",
+    "description": "两层编码器，无位置的CLS",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": true,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "cls"
+      }
+    }
+  },
+  {
+    "case_id": "E02",
+    "kind": "vision",
+    "description": "两层编码器，加入固定位置",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": true,
+        "position": "exact",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "cls"
+      }
+    }
+  },
+  {
+    "case_id": "E03",
+    "kind": "vision",
+    "description": "无CLS的有效patch平均",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": false,
+        "position": "exact",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "E04",
+    "kind": "vision",
+    "description": "位置固定时交换内容",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": true,
+        "position": "exact",
+        "position_bank": "rect2x3",
+        "permutation": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "cls"
+      }
+    }
+  },
+  {
+    "case_id": "E05",
+    "kind": "vision",
+    "description": "同步置换内容和位置",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": true,
+        "position": "exact",
+        "position_bank": "rect2x3",
+        "permutation": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "permute": "all"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "cls"
+      }
+    }
+  },
+  {
+    "case_id": "E06",
+    "kind": "vision",
+    "description": "无位置时置换内容",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": true,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "cls"
+      }
+    }
+  },
+  {
+    "case_id": "E07",
+    "kind": "vision",
+    "description": "全补边块由key mask排除",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "canvas",
+      "canvas": [
+        6,
+        8
+      ],
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": true,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "cls"
+      }
+    }
+  },
+  {
+    "case_id": "E08",
+    "kind": "vision",
+    "description": "显式错误对照：全补边块也作为key",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "canvas",
+      "canvas": [
+        6,
+        8
+      ],
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": true,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "all",
+        "causal": false,
+        "pool": "cls"
+      }
+    }
+  },
+  {
+    "case_id": "E09",
+    "kind": "vision",
+    "description": "改变全补边块数值，valid key mask仍排除它们",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "canvas",
+      "canvas": [
+        6,
+        8
+      ],
+      "pad_value": 100,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": true,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "cls"
+      }
+    }
+  },
+  {
+    "case_id": "E10",
+    "kind": "vision",
+    "description": "无CLS无位置的有效平均",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "E11",
+    "kind": "vision",
+    "description": "画布中的有效平均保持原图结果",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "canvas",
+      "canvas": [
+        6,
+        8
+      ],
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "E12",
+    "kind": "vision",
+    "description": "显式错误对照：平均时把无效query也纳入分母",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "canvas",
+      "canvas": [
+        6,
+        8
+      ],
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "all_mean"
+      }
+    }
+  },
+  {
+    "case_id": "E13",
+    "kind": "vision",
+    "description": "显式错误对照：CLS受因果mask限制",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": true,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": true,
+        "pool": "cls"
+      }
+    }
+  },
+  {
+    "case_id": "E14",
+    "kind": "vision",
+    "description": "因果CLS无法区分两幅不同图",
+    "input_id": "base-pair",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": true,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": true,
+        "pool": "cls"
+      }
+    }
+  },
+  {
+    "case_id": "E15",
+    "kind": "vision",
+    "description": "双向CLS能响应这两幅作者输入的数值差",
+    "input_id": "base-pair",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": true,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "cls"
+      }
+    }
+  },
+  {
+    "case_id": "A01",
+    "kind": "attention",
+    "description": "零得分时三值等权",
+    "input_id": "attention-three",
+    "params": {
+      "key_valid": [
+        true,
+        true,
+        true
+      ],
+      "causal": false
+    }
+  },
+  {
+    "case_id": "A02",
+    "kind": "attention",
+    "description": "softmax前排除最后一个key",
+    "input_id": "attention-three",
+    "params": {
+      "key_valid": [
+        true,
+        true,
+        false
+      ],
+      "causal": false
+    }
+  },
+  {
+    "case_id": "A03",
+    "kind": "attention",
+    "description": "非零得分核sqrt(head_dim)缩放",
+    "input_id": "attention-two",
+    "params": {
+      "key_valid": [
+        true,
+        true
+      ],
+      "causal": false
+    }
+  },
+  {
+    "case_id": "A04",
+    "kind": "attention",
+    "description": "同一小矩阵的因果对照",
+    "input_id": "attention-two",
+    "params": {
+      "key_valid": [
+        true,
+        true
+      ],
+      "causal": true
+    }
+  },
+  {
+    "case_id": "R01",
+    "kind": "position",
+    "description": "矩形位置表明确目标网格[2, 3]",
+    "params": {
+      "bank": "rect2x3",
+      "target": [
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "case_id": "R02",
+    "kind": "position",
+    "description": "矩形位置表明确目标网格[3, 5]",
+    "params": {
+      "bank": "rect2x3",
+      "target": [
+        3,
+        5
+      ]
+    }
+  },
+  {
+    "case_id": "R03",
+    "kind": "position",
+    "description": "矩形位置表明确目标网格[3, 2]",
+    "params": {
+      "bank": "rect2x3",
+      "target": [
+        3,
+        2
+      ]
+    }
+  },
+  {
+    "case_id": "R04",
+    "kind": "position",
+    "description": "矩形位置表明确目标网格[1, 1]",
+    "params": {
+      "bank": "rect2x3",
+      "target": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "case_id": "R05",
+    "kind": "position",
+    "description": "矩形位置表明确目标网格[1, 5]",
+    "params": {
+      "bank": "rect2x3",
+      "target": [
+        1,
+        5
+      ]
+    }
+  },
+  {
+    "case_id": "R06",
+    "kind": "position",
+    "description": "矩形位置表明确目标网格[3, 1]",
+    "params": {
+      "bank": "rect2x3",
+      "target": [
+        3,
+        1
+      ]
+    }
+  },
+  {
+    "case_id": "N01",
+    "kind": "vision",
+    "description": "非整除尺寸不默默丢边",
+    "input_id": "odd",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N02",
+    "kind": "vision",
+    "description": "零块边长",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        0,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N03",
+    "kind": "vision",
+    "description": "未知输入布局",
+    "input_id": "bad-layout",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N04",
+    "kind": "vision",
+    "description": "不规则嵌套数组",
+    "input_id": "ragged",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N05",
+    "kind": "vision",
+    "description": "布尔值不充当像素",
+    "input_id": "boolean",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N06",
+    "kind": "vision",
+    "description": "空图像",
+    "input_id": "empty",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N07",
+    "kind": "vision",
+    "description": "未声明的通道数",
+    "input_id": "two-channels",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N08",
+    "kind": "vision",
+    "description": "画布小于原图",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "canvas",
+      "canvas": [
+        2,
+        4
+      ],
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N09",
+    "kind": "vision",
+    "description": "画布尺寸不能组成完整块",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "canvas",
+      "canvas": [
+        5,
+        7
+      ],
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N10",
+    "kind": "vision",
+    "description": "隐藏维不能被头数整除",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 3,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N11",
+    "kind": "attention",
+    "description": "全掩码行必须明确拒绝",
+    "input_id": "attention-two",
+    "params": {
+      "key_valid": [
+        false,
+        false
+      ],
+      "causal": false
+    }
+  },
+  {
+    "case_id": "N12",
+    "kind": "vision",
+    "description": "投影权重维度不匹配",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "bad-shape",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N13",
+    "kind": "vision",
+    "description": "相同位置总数不能掩盖网格不匹配",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "sequence",
+      "sequence": {
+        "cls": false,
+        "position": "exact",
+        "position_bank": "wrong3x2",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N14",
+    "kind": "vision",
+    "description": "重复索引不是置换",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "sequence",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": [
+          0,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N15",
+    "kind": "vision",
+    "description": "除数为零",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 0,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N16",
+    "kind": "vision",
+    "description": "没有CLS却要求取CLS",
+    "input_id": "base",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "encoder",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "cls"
+      }
+    }
+  },
+  {
+    "case_id": "N17",
+    "kind": "position",
+    "description": "位置表目标零边长",
+    "params": {
+      "bank": "rect2x3",
+      "target": [
+        0,
+        3
+      ]
+    }
+  },
+  {
+    "case_id": "N18",
+    "kind": "attention",
+    "description": "K和V长度不匹配",
+    "input_id": "bad-attention",
+    "params": {
+      "key_valid": [
+        true,
+        true
+      ],
+      "causal": false
+    }
+  },
+  {
+    "case_id": "N19",
+    "kind": "vision",
+    "description": "合法JSON数值1e400转成非有限值",
+    "input_id": "nonfinite",
+    "params": {
+      "patch": [
+        2,
+        2
+      ],
+      "projection": "p2x2",
+      "boundary": "reject",
+      "canvas": null,
+      "pad_value": 0,
+      "divide_by": 1,
+      "storage": "contiguous",
+      "stop_after": "projection",
+      "sequence": {
+        "cls": false,
+        "position": "none",
+        "position_bank": "rect2x3",
+        "permutation": null,
+        "permute": "content"
+      },
+      "encoder": {
+        "heads": 2,
+        "mask": "valid",
+        "causal": false,
+        "pool": "valid_mean"
+      }
+    }
+  },
+  {
+    "case_id": "N20",
+    "kind": "position",
+    "description": "位置向量不是D=4",
+    "params": {
+      "bank": "bad-channels",
+      "target": [
+        3,
+        5
+      ]
+    }
+  }
+]

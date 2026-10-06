@@ -1,0 +1,194 @@
+{
+  "status": "passed",
+  "scope": "author adoption checks; original untrained CPU experiment only, independent review pending",
+  "runs": [
+    {
+      "report": {
+        "path": "labs/98-visual-sequence/results/development-v1/report.json",
+        "bytes": 65555,
+        "sha256": "61ea257b7f640af664b3afdff8bac75d8c3362fc785553c72d1c506e147d137f"
+      },
+      "elapsed_seconds": 12.545431400183588,
+      "artifacts_verified": 232,
+      "supplementary_passed": 119,
+      "max_numeric_error": 2.1316282072803006e-14
+    },
+    {
+      "report": {
+        "path": "labs/98-visual-sequence/results/reference-v1/report.json",
+        "bytes": 70131,
+        "sha256": "ddc6c955091d7e88325d773fc0ae919ad97192c132f1980f484605c8222389a1"
+      },
+      "elapsed_seconds": 10.27531210007146,
+      "artifacts_verified": 232,
+      "supplementary_passed": 121,
+      "max_numeric_error": 2.1316282072803006e-14
+    }
+  ],
+  "unchanged_numeric_and_spatial_traces_after_diagnostic_repair": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N15",
+    "N16",
+    "N17",
+    "N18",
+    "N19",
+    "N20"
+  ],
+  "actual_changes": "stage history and unexpected-exception classification only; neither frozen oracle nor numeric results changed",
+  "commands": [
+    {
+      "label": "existing_output",
+      "exit_code": 1,
+      "expected_refusal": "fresh_results_subdirectory_required",
+      "stdout": {
+        "path": "research/visual-sequence-final-check-v1/existing_output.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "research/visual-sequence-final-check-v1/existing_output.stderr",
+        "bytes": 649,
+        "sha256": "6e48e69379feb795d03067655d67a69cf4e1018bad0b01c78ad782fb8bf2bcc3"
+      }
+    },
+    {
+      "label": "unknown_case",
+      "exit_code": 1,
+      "expected_refusal": "case_selection",
+      "stdout": {
+        "path": "research/visual-sequence-final-check-v1/unknown_case.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "research/visual-sequence-final-check-v1/unknown_case.stderr",
+        "bytes": 728,
+        "sha256": "ac02db381860cfcf19b4bdc9d983ec3c792958317d91c8bacb9e387c30d519bf"
+      }
+    }
+  ],
+  "reference_output_unchanged_by_refused_commands": true,
+  "comparator_negative_controls": [
+    {
+      "name": "second_layer_mutation_despite_same_logits",
+      "passed": true,
+      "evaluation": {
+        "passed": false,
+        "checks": 2144,
+        "numeric_checks": 1621,
+        "max_abs_error": 0.009999999999999787,
+        "failure_count": 1,
+        "failures": [
+          {
+            "path": "$.images[0].encoder[1].residual2[0][0]",
+            "expected": 1.6467741685250548,
+            "actual": 1.6567741685250545
+          }
+        ],
+        "detail_limit": 100
+      }
+    },
+    {
+      "name": "wrong_rejection_code",
+      "passed": true,
+      "evaluation": {
+        "passed": false,
+        "checks": 5,
+        "numeric_checks": 0,
+        "max_abs_error": 0.0,
+        "failure_count": 1,
+        "failures": [
+          {
+            "path": "$.error_code",
+            "expected": "empty_attention_row",
+            "actual": "invalid_attention_shape"
+          }
+        ],
+        "detail_limit": 100
+      }
+    }
+  ],
+  "freeze": {
+    "path": "labs/98-visual-sequence/input-freeze.json",
+    "bytes": 5406,
+    "sha256": "080d22c3ecda51037da62a646a8adecc7fbe95330e3d1c5d152312d8cf91b806"
+  },
+  "input_files_unchanged": 27,
+  "adopted_source": [
+    {
+      "path": "labs/98-visual-sequence/pipeline.py",
+      "bytes": 19846,
+      "sha256": "294007d7b371a838abd1e33b2ee84b5b0fd39a2a450a074b02bb8f62d1a3114a"
+    },
+    {
+      "path": "labs/98-visual-sequence/run.py",
+      "bytes": 15456,
+      "sha256": "86a2641a32b9424d3f9b3cb7615a78f178e751006fe5da147869aed558626963"
+    }
+  ],
+  "script": {
+    "path": "research/check-visual-sequence-adoption.py",
+    "bytes": 5317,
+    "sha256": "85c1afbad12dba56a1dcf5d9ee6df81d4927159fabe3b326af21391af541a9b4"
+  },
+  "training_runs": 0,
+  "pretrained_models": 0,
+  "gpu_runs": 0,
+  "toy_encoder_routes": 15
+}
