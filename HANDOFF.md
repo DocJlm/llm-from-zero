@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：1511已506d66e私有同步并通过作者/静态/构建/限定网页验收，站点222内容+7导航。1512两篇工程文章、Datawhale8/9全文练习、七脚本及三图接读已于cd8d982私有同步。本批进一步完成SQLite/Python四文档采用范围阅读（非全部全文），f12e0e绑定八原件与storage-ledger；b89282五组本地连接语义探针通过，原DB仅在忽略目录，报告research/application-task-state-storage-probe.json。不是进程崩溃或Lab94实测。reading/application-task-state-lab-design.md已给两个库/回执/派生checkpoint、十个中断边界、版本/权限/撤回/并发与预算合同v1；完整Schema/DDL/原始提议/逐例预期/生成设计尚未闭合，619afb确认无labs/94-task-state目录。下一步从该design与storage-notes/ledger接续，补进程退出接口，冻结全部输入并私有提交后才实现。1512尚无正文，不重跑旧Lab/模型/网页。当前总进度research/application-task-state-progress.md与research-acceptance.json；Goal active，独立1503–1511及全书最终门槛未完成，持续私有commit/push，完整首版前不公开。下方迁移正文保留历史断点。
+> **2026-10-06续作定位**：Goal active；1511已私有同步，站点222内容+7导航。1512工程/Datawhale接读及SQLite五个限定探针已完成。本批补Python进程采用条目，Lab94完整作者输入已冻结：labs/94-task-state/含63个冻结文件、52场景、11raw、24非法输入、18模型设计run；e07569静态17组通过，7d65ae核冻结身份与不覆盖历史报告保护。input-freeze.json maintenance_revision2保留initial版与checker身份，manifest_sha256=bec8296113b7f399c2d9688e49eee4ed441e06dc0c6bb155e9fffa1a62e4938f，63个输入未改。没有控制器/run.py/results、真实worker或模型运行，不能把预期当结果。下一步读Lab94 CONTRACT/MODEL-DESIGN及research/reading/application-task-state-input-author-review.md，实现并真实验证52场景/并发/消息，再写1512；不重跑旧Lab/网站。总状态research/application-task-state-progress.md和research-acceptance.json。独立1503–1511及全书门槛仍待，持续私有commit/push，首版完整前不公开。下方迁移正文保留历史断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

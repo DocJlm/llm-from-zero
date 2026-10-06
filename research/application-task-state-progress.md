@@ -35,3 +35,15 @@ b89282一次五组API探针通过，Python3.13.7/SQLite3.50.4，仅两本地连�
 reading/application-task-state-lab-design.md闭合v1方向：两个独立数据库分别掌管应用状态与教学工具效果+回执，checkpoint为可重建派生缓存；十类中断点、未知/去重/版本/撤回/并发边界和预算预留语义明确。正文“完成”与语义评审分层；历史终态在当前版本/允许范围变化后不能直接复用成新任务完成。参考了Lab93合同前80行、完整答案Schema/生成设计/tasks与相关corpus记录；3b9d6e文件名下划线误写后f12e0e/066cff按正确generation-design补读，旧Lab未执行。
 
 619afb确认仍无labs/94-task-state目录。本批只是原始合同研究及设计v1，下一步补进程退出接口、完整DDL/Schema/所有原始提议及逐例预期/CPU至多GPU生成方案，冻结并私有提交全部输入后再实现。1512无正文、站点222+7未变，无新构建/浏览器检查，独立/全书/公开门槛仍待。
+
+## 2026-10-06：Lab94全部作者输入冻结，控制器尚未实现
+
+从1738db1接续，Goal active。cb6fc1取得Python os/subprocess两原页与提取文本，74c4c8实际读_exit、poll/wait/communicate/send_signal/terminate/kill及CREATE_NO_WINDOW的完整采用条目；968b9b绑定两页/四原件SHA并保存process-notes/ledger，不计模块全文，不运行子进程。
+
+Lab94目录已创建：完整CONTRACT、严格嵌套Schema及20份JSON文件shape、两个应用/工具DDL、三任务/五来源原样投影、九记忆、三上下文条件、11份raw、52场景逐例预期、24完整非法输入、18个CPU至多GPU模型run及独立请求日志设计。模型/Tokenizer未加载；expected全为作者预先声明。MODEL-DESIGN及model-ledger.sql给未来请求预留、响应先保存再准入、未知token额度及跨库衔接，默认作者运行不创建该库。
+
+a55a3a发现date-time format未拦错误时间；补显式pattern/日期解析。5c4df7发现路径反例先被Schema拦截；改raw/../../outside.bin测真正路径层。69f94e通过后，719832/e07569完成17组最终静态检查：52场景/10边界映射、24负例、来源与raw/候选请求身份、内存DDL语法、18设计组合。没有进程实验或FK/重复seq行为实测。全52预期逐组作者审校见input-author-review，E01–05的计数只作为损坏前audit，坏权威runtime counts必须null。
+
+496589冻结63个Lab输入，manifest_sha256=bec8296113b7f399c2d9688e49eee4ed441e06dc0c6bb155e9fffa1a62e4938f。随后保留initial freeze与checker原字节，给静态脚本加已冻结时不覆盖历史报告的保护；7d65ae核63输入未改且17组仍通过，freeze maintenance_revision2仅更新维护证据。输入身份见labs/94-task-state/input-freeze.json；作者脚本此后拒绝重写。
+
+下一步按冻结合同实现Lab94并真实运行52场景/并发/消息核对，不能读expected驱动worker，不能改期望冒充首轮成功；再写1512八节六题及接入验证。当前无run.py/results、无1512正文，站点仍222+7，本批不重跑旧Lab/网站。独立1503–1511及全书门槛待，持续私有备份，首版未完成不公开。
