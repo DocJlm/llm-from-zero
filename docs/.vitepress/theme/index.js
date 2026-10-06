@@ -16,6 +16,7 @@ import ContentDirectory from './components/ContentDirectory.vue'
 import ReadingLibrary from './components/ReadingLibrary.vue'
 import TokenExplorer from './components/TokenExplorer.vue'
 import AssistantRequestWalkthrough from './components/AssistantRequestWalkthrough.vue'
+import ImageInputWalkthrough from './components/ImageInputWalkthrough.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 
 export default {
@@ -32,6 +33,7 @@ export default {
     app.component('ReadingLibrary', ReadingLibrary)
     app.component('TokenExplorer', TokenExplorer)
     app.component('AssistantRequestWalkthrough', AssistantRequestWalkthrough)
+    app.component('ImageInputWalkthrough', ImageInputWalkthrough)
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {

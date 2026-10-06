@@ -35,3 +35,11 @@ reading/multimodal-image-input-primary-v1.md及ledger补齐Concepts285行、File
 输入冻结已de4860d9私有推送，再实现处理器。development-v1保留38/44与189产物；A01/A02/A03/G10/G11误报来自单元素轴stride，G09是4→7最近邻累加浮点坐标的边界。已读NumPy flags 95行及Pillow固定采用C段，boundary笔记/ledger和两manifest保留范围与采集换行断言失败。独立标准库推导只读冻结输入/声明，v2修订只改G09五像素及派生身份/分数；原freeze35文件未变，pipeline两轮字节相同。旧产物以新评审回查43/44(v1)、44/44(v2)，7负/边界对照通过；新reference-v1真实44/44、7补充通过，190产物身份已核。证据：41bcb2、2d4f0c、a91d50，接收image-input-lab-acceptance-v1.json。
 
 下一步写1601正文/六解答/原创图与交互，随后接1602。独立审阅授权扩展问题仍待回答，作者检查不代替独立审阅；正文尚无/全站225+7不变。无模型/tokenizer/GPU，新增唯一Datawhale全文0。维护helper两次假设HANDOFF有CRLF双换行而失败，均未写入；实际文件95个LF仅1个CRLF，改为只替换当前首行并保留余下字节，未转换整份历史文件。
+
+## 1601正文和图文交互接入（2026-10-06）
+
+Lab97实现/失败与修订已ec848da2私有推送。1601正式docs/zh-cn/course/16-multimodal/image-inputs.md与候选字节相同，42,705B/SHA77b452ef972c72df550de0faeea986188b636311ab645e86573020a4787add81，8节6完整题解；1514仅related回链。ImageInputWalkthrough使用reference-v1导出的14路线70阶段真实数组，不在浏览器重新解码或调用模型。静态检查4807b6通过36公式/13显示式/10表/10代码围栏/4正文内链。构建b0f9db：133.16秒、226内容+7导航，只有原chunk-size建议。
+
+浏览器author验收完成：两视口根无横向溢出，六答案/全部公式，桌面1与窄屏6宽内容真实键盘滚动；14路线26阶段完整网格标签/选中样本及张量匹配，移动网格滚动/选点/切换重置/定点鼠标；复制三行360字符精确，搜索完整标题/收藏刷新/1300书签恢复/1514回链/主页均通过。深色开关及恢复通过。helper初定位不符和ref点击无实际切换均留证，改聚焦+键盘+后置检查；滚动中间帧后定点300ms补证完整可见，没有改产品代码。root查看10截图，所有范围和身份见image-input-course-integration-v1.json、image-input-course-browser-review.md和image-input-browser-v1/summary.json。浏览器关闭7cace1、无活跃会话faee76，原预览保留。
+
+下一步1602 ViT固定全文/图表/附录/采用实现，再原创patch、投影、位置和序列设计；Lab98尚不存在。1601及Lab97独立审阅仍待此前async扩展授权，未自行派16编代理。作者检查不是全书/独立验收，未公开；模型/tokenizer/GPU、新唯一Datawhale全文0，完整Goal继续。

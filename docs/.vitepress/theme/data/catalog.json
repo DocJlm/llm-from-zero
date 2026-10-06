@@ -11896,6 +11896,7 @@
       }
     ],
     "related": [
+      "course-image-inputs",
       "course-application-client",
       "course-structured-output",
       "course-lexical-retrieval",
@@ -11943,5 +11944,75 @@
     "slug": "course/15-applications/delivering-a-debuggable-assistant",
     "link": "/zh-cn/course/15-applications/delivering-a-debuggable-assistant",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/96-assistant-delivery/README.md"
+  },
+  {
+    "id": "course-image-inputs",
+    "title": "一张图片进来，程序实际读到了什么",
+    "description": "用一张12像素的小图追踪文件、颜色、方向、透明度、缩放与张量数值，保留每一步的坐标和来源，理解送进视觉模型之前可能发生的错误。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1601,
+    "prerequisites": [
+      {
+        "id": "course-numpy-shapes-axes-broadcasting",
+        "title": "NumPy 数组：形状、轴与广播",
+        "link": "/zh-cn/course/03-math-ml/numpy-shapes-axes-broadcasting"
+      },
+      {
+        "id": "course-python-text-files-json",
+        "title": "文本文件与 JSON：把练习记录保存下来",
+        "link": "/zh-cn/course/02-computer-python/text-files-and-json"
+      }
+    ],
+    "related": [
+      "course-torch-tensors",
+      "course-delivering-a-debuggable-assistant",
+      "course-untrusted-data-and-permissions",
+      "resource-memory-ledger"
+    ],
+    "goals": [
+      "区分文件字节、原始样本、解释后的颜色和最终张量",
+      "从像素坐标写出数组索引，解释调色板与透明度",
+      "追踪EXIF方向、半开裁剪区间和处理次序",
+      "按任务选择缩放方式，并记录实际尺寸及信息损失",
+      "核对通道顺序、数值范围、轴顺序、类型和连续性",
+      "运行原创小图实验，从原始记录定位一次不符"
+    ],
+    "code": "labs/97-image-inputs/IMPLEMENTATION.md",
+    "sources": [
+      {
+        "title": "Pillow — Concepts与File handling",
+        "url": "https://pillow.readthedocs.io/en/stable/handbook/concepts.html",
+        "version": "固定12.3.0文档，Concepts和File handling正文全文；采用bands、modes、coordinates与解码生命周期"
+      },
+      {
+        "title": "Pillow — Image、ImageOps与PNG/APNG",
+        "url": "https://pillow.readthedocs.io/en/stable/reference/ImageOps.html",
+        "version": "固定12.3.0的采用API段；PNG/APNG小节；具体范围见Lab97来源表及研究台账"
+      },
+      {
+        "title": "Pillow — ImageOps实现",
+        "url": "https://github.com/python-pillow/Pillow/blob/12.3.0/src/PIL/ImageOps.py",
+        "version": "contain、cover、fit、pad、exif_transpose采用函数，不是完整库源码通读"
+      },
+      {
+        "title": "Pillow — 最近邻缩放实现",
+        "url": "https://github.com/python-pillow/Pillow/blob/bb1d8e8ab8d29048624d96e3ee53cecf7c13d13d/src/libImaging/Geometry.c",
+        "version": "固定12.3.0提交的ImagingScaleAffine与派发采用段，联读_imaging.c的_resize"
+      },
+      {
+        "title": "NumPy — 数组转换、换轴与连续性",
+        "url": "https://numpy.org/doc/2.3/reference/generated/numpy.ascontiguousarray.html",
+        "version": "NumPy2.3的asarray、transpose、ascontiguousarray、astype、flags五篇API文章，实验用2.3.5"
+      },
+      {
+        "title": "Datawhale start-mllm",
+        "url": "https://github.com/datawhalechina/start-mllm/tree/e167d64e496391b4b0f88908c62e7e57b079099c",
+        "version": "已复读第一、二章及配套CLIP脚本；本章只采用教学观察，像素材料、案例和实验独立设计"
+      }
+    ],
+    "slug": "course/16-multimodal/image-inputs",
+    "link": "/zh-cn/course/16-multimodal/image-inputs",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/97-image-inputs/IMPLEMENTATION.md"
   }
 ]

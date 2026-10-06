@@ -16,6 +16,7 @@ prerequisites:
     title: 这次错误发生在检索，还是发生在回答
     link: /zh-cn/course/15-applications/retrieval-answer-evaluation
 related:
+  - course-image-inputs
   - course-application-client
   - course-structured-output
   - course-lexical-retrieval
