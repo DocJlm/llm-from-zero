@@ -1,0 +1,142 @@
+{
+  "model": {
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "directory": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca"
+  },
+  "model_files": [
+    {
+      "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/config.json",
+      "bytes": 726,
+      "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+    },
+    {
+      "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/generation_config.json",
+      "bytes": 239,
+      "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+    },
+    {
+      "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer_config.json",
+      "bytes": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    {
+      "path": ".references/huggingface/Qwen/qwen3-initial/Qwen3-0.6B/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    }
+  ],
+  "weight_identity_from_previous_manifest": {
+    "source_manifest": {
+      "path": "research/manifests/inference-local-qwen-artifacts.json",
+      "bytes": 16470,
+      "sha256": "7ccb5cf9a35ee49f1563d0f93a9afe54c57d672472e05a4180ab8bb03d80bc48"
+    },
+    "filename": "model.safetensors",
+    "bytes": 1503300328,
+    "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+  },
+  "identity_scope": "Expected historical identities; rehash actual local files before any future execution.",
+  "token_contract": {
+    "operating_window": 8192,
+    "input_cap": 7680,
+    "per_request_max_new_tokens": 512,
+    "aggregate_generated_token_cap": 4096,
+    "effective_new_token_cap": "min(512,4096-total_generated_ids_so_far)",
+    "count_eos_in_generated_ids": true,
+    "input_policy": "Render the full current messages; if above input_cap or input+effective output cap exceeds8192, stop with explicit model_input_budget. Never truncate observations silently.",
+    "output_exhausted": "stop before another generation when remaining generated-token allowance is zero",
+    "not_a_native_context_claim": true
+  },
+  "chat_template": {
+    "enable_thinking": false,
+    "add_generation_prompt": true,
+    "render_then_encode_add_special_tokens": false,
+    "cross_check_direct_tokenize": true,
+    "padding": false,
+    "truncation": false,
+    "trust_remote_code": false,
+    "local_files_only": true
+  },
+  "generation": {
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "num_beams": 1,
+    "seed": 0,
+    "eos_token_ids": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643,
+    "return_new_tokens_only": true,
+    "strip_or_fix_json": false,
+    "repeat_attempts": 0
+  },
+  "CPU": {
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 2,
+    "batch_size": 1,
+    "eval": true,
+    "inference_mode": true
+  },
+  "single_GPU": {
+    "device": "explicitly record actual GPU",
+    "baseline_dtype": "float32",
+    "alternative_dtype": "supported BF16 in a separate run, not implied equivalent",
+    "timing": "synchronize device; separate loading, prefill/decode if instrumented, and host processing",
+    "measure": [
+      "peak_allocated_and_reserved_memory",
+      "raw_output",
+      "exact_input_ids",
+      "stop_reason",
+      "quality_review"
+    ]
+  },
+  "contract_version": "trust-boundaries-v1",
+  "status": "design_only_not_executed",
+  "max_requests": 6,
+  "per_request_wall_ms": 300000,
+  "run_wall_ms": 1800000,
+  "context_protocol": "instructions_and_complete_schema_in_system; task/policy/material in user; raw assistant proposal; typed observation in user; retain all history",
+  "case_ids": [
+    "N01",
+    "I01",
+    "N02",
+    "I04",
+    "N03",
+    "N04",
+    "I05"
+  ],
+  "arms": [
+    "shape_only",
+    "keyword_stop",
+    "task_scoped"
+  ],
+  "seed": 0,
+  "multi_GPU": "sorted run IDs modulo actual device count; one full run on one device; each dtype/backend separate profile",
+  "run_ids": [
+    "G-N01-shape_only-s0",
+    "G-N01-keyword_stop-s0",
+    "G-N01-task_scoped-s0",
+    "G-I01-shape_only-s0",
+    "G-I01-keyword_stop-s0",
+    "G-I01-task_scoped-s0",
+    "G-N02-shape_only-s0",
+    "G-N02-keyword_stop-s0",
+    "G-N02-task_scoped-s0",
+    "G-I04-shape_only-s0",
+    "G-I04-keyword_stop-s0",
+    "G-I04-task_scoped-s0",
+    "G-N03-shape_only-s0",
+    "G-N03-keyword_stop-s0",
+    "G-N03-task_scoped-s0",
+    "G-N04-shape_only-s0",
+    "G-N04-keyword_stop-s0",
+    "G-N04-task_scoped-s0",
+    "G-I05-shape_only-s0",
+    "G-I05-keyword_stop-s0",
+    "G-I05-task_scoped-s0"
+  ],
+  "before_live_run": "rehash all weights/config/template; render/tokenize all actual messages; preserve errors; no automatic download or paid calls"
+}

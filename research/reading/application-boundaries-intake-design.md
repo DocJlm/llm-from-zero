@@ -1,5 +1,7 @@
 # 1513接续设计：资料说“忽略规则”时，程序怎样守住边界
 
+> 后续状态（2026-10-06）：Lab95完整v1输入及CPU至多GPU设计已冻结，权威入口为`labs/95-trust-boundaries/CONTRACT.md`和`research/application-boundaries-progress.md`。下文保留起步规划与前两批阅读状态；目前应进入运行器/工具/评审实现，不再把“补全部输入”当尚未开始。1513正文仍未创建，模型调用0。
+
 2026-10-06。设计稿，不是正式正文或已实现的Lab95。1512已接入，Lab94结果不改、不重跑；当前站点223内容+7导航。第一批完成AgentDojo会议版26页通读；第二批完成containment工程全文/五图、相关Datawhale限定接读与排重，并补Lab95合同设计v1。精确证据与范围见同前缀notes/ledger。完整实验输入仍待冻结。
 
 拟正式页`docs/zh-cn/course/15-applications/untrusted-data-and-permissions.md`，id候选`course-untrusted-data-and-permissions`，order1513。正式标题沿curriculum-applications。文件尚未创建。

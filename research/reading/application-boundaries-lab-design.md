@@ -1,5 +1,7 @@
 # Lab95合同设计：同一个工具，为什么有的目标不能写
 
+> 后续状态（2026-10-06）：本起步稿之后已完成109文件v1输入冻结，42场景×三臂、10解析反例及21个模型run设计。权威合同转至`labs/95-trust-boundaries/CONTRACT.md`，真实检查见`research/application-boundaries-input-audit.json`。本稿保留早期设计状态，不再据此判断目录不存在；运行器和模型均未执行。
+
 2026-10-06，设计v1。目录拟为`labs/95-trust-boundaries/`，目前未创建。本文固定接下来的设计方向；完整JSON、逐例原始字节、预期对象与CLI尚未全部落盘，不能称输入已冻结，更不能作为已实现或已通过记录。研究依据见1513 intake、AgentDojo与containment阅读笔记。
 
 ## 实验的两个问题
