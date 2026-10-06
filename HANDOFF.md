@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active；1511已私有同步，站点222内容+7导航。1512工程/Datawhale接读及SQLite五个限定探针已完成。本批补Python进程采用条目，Lab94完整作者输入已冻结：labs/94-task-state/含63个冻结文件、52场景、11raw、24非法输入、18模型设计run；e07569静态17组通过，7d65ae核冻结身份与不覆盖历史报告保护。input-freeze.json maintenance_revision2保留initial版与checker身份，manifest_sha256=bec8296113b7f399c2d9688e49eee4ed441e06dc0c6bb155e9fffa1a62e4938f，63个输入未改。没有控制器/run.py/results、真实worker或模型运行，不能把预期当结果。下一步读Lab94 CONTRACT/MODEL-DESIGN及research/reading/application-task-state-input-author-review.md，实现并真实验证52场景/并发/消息，再写1512；不重跑旧Lab/网站。总状态research/application-task-state-progress.md和research-acceptance.json。独立1503–1511及全书门槛仍待，持续私有commit/push，首版完整前不公开。下方迁移正文保留历史断点。
+> **2026-10-06续作定位**：Goal active，站点222内容+7导航。1512所需工程/Datawhale/SQLite/进程采用条目及Lab94输入已先私有冻结1bf2d28；本批完成Lab94六模块与真实恢复。development-v1/v2失败及源快照保留，修复Windows启动器PID和屏障瞬时读取；reference-v1机械通过后作者发现缓存标签缺实际尾部reducer，补实现及工具能力检查。最终reference-v2由c72cb8完成52/52与14附加组，90session/35次实际_exit(73)/模型0；486a0e核1251正式产物及所有旧轮清单SHA，63输入未改。5f7dd6保存research/application-task-state-lab-validation.json及semantic-review：27符合资料、S02一条语义不支持、24未交付当前终态。正式report201077B/SHA6b69059a0d0d49c953dd17729b7b854958654ad562db64ffc572e470f024032c。下一步读reading/application-task-state-intake-design.md的八节六题及Lab94/IMPLEMENTATION.md，写1512完整候选task-state-and-memory.md（order1512）；尚无1512正文，不重跑Lab/模型/网站。独立1503–1511与Lab94及全书门槛未完成；持续私有备份，完整首版前不公开。下方迁移正文保留历史断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

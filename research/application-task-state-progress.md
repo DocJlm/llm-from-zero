@@ -47,3 +47,13 @@ a55a3a发现date-time format未拦错误时间；补显式pattern/日期解析�
 496589冻结63个Lab输入，manifest_sha256=bec8296113b7f399c2d9688e49eee4ed441e06dc0c6bb155e9fffa1a62e4938f。随后保留initial freeze与checker原字节，给静态脚本加已冻结时不覆盖历史报告的保护；7d65ae核63输入未改且17组仍通过，freeze maintenance_revision2仅更新维护证据。输入身份见labs/94-task-state/input-freeze.json；作者脚本此后拒绝重写。
 
 下一步按冻结合同实现Lab94并真实运行52场景/并发/消息核对，不能读expected驱动worker，不能改期望冒充首轮成功；再写1512八节六题及接入验证。当前无run.py/results、无1512正文，站点仍222+7，本批不重跑旧Lab/网站。独立1503–1511及全书门槛待，持续私有备份，首版未完成不公开。
+
+## 2026-10-06：Lab94真实进程恢复实现及作者验收
+
+1347d5核1bf2d28干净并全文重读冻结CONTRACT/DDL/config，上一轮为progress。之后实现runtime/controller/worker/harness/checks/run六模块，冻结输入未改。开发过程保留：Schema定义18层与原答16层策略误套；Windowsvenv启动器PID不同导致development-v1为0/52；直接解释器+venv环境三探针通过，development-v2为4/5，W01瞬时PermissionError用原截止内重读修复，development-v3仅W01通过。所有旧报告/原始产物及三组历史源码快照保存。采用CPython v3.13.7的smuggle_path/launch与getpath一个分支，不计整源码通读。
+
+reference-v1实际52/52+10检查通过，但作者对照合同发现旧checkpoint只记录replay_tail标签。保留该轮，补真实从已核缓存状态的尾部纯reducer，以及工具直接同参去重/异参冲突和opaque能力检查。c72cb8完成reference-v2：52/52、14组附加检查、1251非总报告产物；90个session，35次实际_exit(73)，0模型请求。486a0e核五次清单989/216/139/1249/1251产物全部字节/SHA，当前源码及63冻结输入身份，阅读五份实际卡与14检查结果。
+
+5f7dd6保存lab-validation（SHA681a3b28f9f19929a9e3527c9ca79e00c8d7e6ff3be44c5a96c0f02ac798aef0）和逐例语义作者复核：27符合资料、S02一条真实引文下错误结论、24未交付当前终态；不是模型准确率。采用正式report201077B/SHA6b69059a0d0d49c953dd17729b7b854958654ad562db64ffc572e470f024032c。全文guide见Lab94/IMPLEMENTATION.md，详细纠错/验证范围见runtime-author-audit。旧运行报告pending_author保留，用另立后续记录说明已作者复核。
+
+下一步从1512 intake八节六题、primary/Datawhale/storage/process笔记及Lab94验证结果写完整候选正文，路径拟docs/zh-cn/course/15-applications/task-state-and-memory.md，IDcourse-task-state-and-memory，order1512。本批无正文/站点变更，222+7不变；不重跑Lab94或旧模型/网站，除非发现新问题。独立1503–1511和Lab94、全书/公开门槛仍待，Goal active，继续私有commit/push。
