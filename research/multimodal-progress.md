@@ -51,3 +51,11 @@ Lab97实现/失败与修订已ec848da2私有推送。1601正式docs/zh-cn/course
 阅读笔记与逐页逐文件ledger保存具体观察、版本身份、未读范围；table2 all-tasks例外、table5/6不同值、图13轴/图6附录指针、方形位置插值限制/注释与代码差异均如实记录。静态算术607f9e匹配上游五纯ViT测试声明，不说执行过JAX测试。Lab98设计已落盘：原创4×6 RGB块顺序/共享投影与卷积等价、非整除三策略、异形画布/有效掩码、矩形位置表、两层D4共451参数编码器与分档实验。尚无Lab98目录，完整输入/权重/预期未冻，1602正文未写。
 
 接收范围见multimodal-vit-source-acceptance-v1.json。下一步先闭合完整声明并冻结，再实现/验证并写1602八节六题；独立审阅授权扩展仍待答，root继续主线。网站226+7不变，无新增唯一Datawhale全文、模型或公开发布，Goal active且全范围不变。
+
+## Lab98完整输入与数值预期冻结（2026-10-06）
+
+在283b6950读取/设计成果之后，先创建63个案例（43成功预期/20声明拒绝）和15原始JSON。标准库作者参考先算完整两层输出/中间值，并以22个字面、Decimal闭式、关系和非退化检查约束，再写文件（40700c）；不是NumPy处理器运行或独立审阅。另空间答案覆盖33个vision例/38幅图，位图与源坐标全部公开（cb0f77）。冻结前核580个参考注意力行、144位置值、全部身份/维度/覆盖及脚本无NumPy/模型依赖。
+
+27输入文件冻结于Lab98/input-freeze.json，5,406B/SHA080d22c3ecda51037da62a646a8adecc7fbe95330e3d1c5d152312d8cf91b806；manifest4a07f3094571cc56c70685a9abdcaf72e52f0cec519a56f9203b70c6dfb36634。README不在freeze内，可更新真实进度；输入/合同/预期不改。2×3权重JSON小数近似与Fraction声明的范围明示，补清分块第一次reshape轴顺序。接收visual-sequence-freeze-acceptance-v1.json（8fec7d），详记reading/multimodal-visual-sequence-freeze-v1.md。
+
+NumPy pipeline/run/results尚不存在，1602正文尚无。下一步实现并实跑63路线、保存不符，再写八节六题和图文交互；独立审阅授权扩展问题仍待，root不受此阻塞。网站226+7不变，未公开；无预训练模型/上游代码/GPU执行，唯一Datawhale全文新增0，Goal active且完整范围不变。
