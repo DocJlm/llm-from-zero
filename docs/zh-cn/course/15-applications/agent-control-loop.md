@@ -16,6 +16,7 @@ prerequisites:
     title: 这次错误发生在检索，还是发生在回答
     link: /zh-cn/course/15-applications/retrieval-answer-evaluation
 related:
+  - course-task-state-and-memory
   - course-structured-output
   - course-checking-answer-evidence
   - course-designing-task-evaluation
