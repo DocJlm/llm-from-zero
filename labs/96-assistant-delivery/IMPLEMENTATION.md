@@ -1,6 +1,6 @@
 # Lab96当前实现与实际检查
 
-2026-10-06。开发版本0.1.0.dev1。当前可从源码运行共用服务/CLI、固定本地vLLM通信、HTTP队列与Vue网页；尚未提供独立安装产物。最新范围见HTTP-AND-UI.md。默认摘录路径不需要模型服务；配置模型不会自动发请求。
+2026-10-06。开发版本0.1.0.dev1。当前可从源码运行共用服务/CLI、固定本地vLLM通信、HTTP队列与Vue网页；已有通过独立安装/CLI检查的开发包，安装身份见DISTRIBUTION.md；完整产品网页验收待补。默认摘录路径不需要模型服务；配置模型不会自动发请求。
 
 ## 已实现的路径
 
@@ -26,7 +26,7 @@ python -X utf8 -B -m llm_study_assistant history --workspace '.\my-study' --task
 
 保存使用单独的SaveRequest JSON文件；将刚才返回的draft_id填入，保留operation_id以便重查。程序不把模型文字或CLI打印当成保存回执。完整对象形状见冻结app.schema.json，语法见CLI.md。
 
-现在可运行init、task create、ask、replay、show、history、tasks、notes、note show/save、review、operation、recompute、corpus import、policy update、config model。模型配置只保存可信声明，不探测服务；明确ask --generate时才走分词预检/生成。没有配置会返回backend_not_configured，无材料则no_evidence。serve已接入实际HTTPService及Vue静态资源，启动时显示本次地址/令牌；共享writer锁。doctor实际核源码资源/资料/工作目录，但因release_not_built返回failed与退出1。
+现在可运行init、task create、ask、replay、show、history、tasks、notes、note show/save、review、operation、recompute、corpus import、policy update、config model。模型配置只保存可信声明，不探测服务；明确ask --generate时才走分词预检/生成。没有配置会返回backend_not_configured，无材料则no_evidence。serve已接入实际HTTPService及Vue静态资源，启动时显示本次地址/令牌；共享writer锁。发行包的doctor实际核清单/资源/资料/工作库，完整包可ready；源码树没有发行清单时仍release_not_built，不回源伪装安装验收。
 
 ## 真实检查与首次失败
 
@@ -87,6 +87,6 @@ N10即使收到合法完整JSON，但Content-Length仍欠字节，也保存为ba
 
 ## 仍待实现与验证
 
-- 独立发行许可与资源清单、sdist→wheel、新venv安装和8 product完整案例；doctor尚未ready。
+- 独立发行许可/资源清单、sdist→wheel、新venv及P01/P02/P05作者侧检查已完成，见DISTRIBUTION.md；剩P03/P04/P06/P07/P08。
 - 浏览器完整CLI任务联动、审核/受控生成取消、缺资源复制件、重启撤权页面等产品范围。
 - 独立审阅、1514八节六题与书站接入；1510–1512源码互链。站点仍224内容+7导航，本批未构建书站或重跑旧Lab。

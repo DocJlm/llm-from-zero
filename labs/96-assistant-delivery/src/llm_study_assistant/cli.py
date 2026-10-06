@@ -7,7 +7,7 @@ import threading
 from pathlib import Path
 
 from .jsonio import AppError, loads, new_id, obj, require
-from .resources import data, runtime_extensions, source_manifest, validate
+from .resources import data, release_manifest, runtime_extensions, source_manifest, validate
 from .runtime import Runtime
 
 
@@ -90,28 +90,34 @@ def parser():
 
 def doctor(workspace):
     checks = []
-    config_sha = None
+    config_sha = manifest_sha = None
+    present = (Path(workspace) / 'app.sqlite3').is_file()
     try:
-        source_manifest()
+        _, manifest_sha = release_manifest(required=True)
+        checks.append(dict(name="release_package", status="passed", code=None))
         runtime_extensions()
-        checks.append(dict(name="development_resources", status="passed", code=None))
+        from .server import load_web_assets
+        load_web_assets()
+        checks.append(dict(name="web_assets", status="passed", code=None))
         for name, type_name in (("course-pack", "CorpusPack"), ("default-policy", "Policy"),
                                 ("default-config", "RuntimeConfig"), ("retrieval-config", "RetrievalConfig"),
                                 ("limits", "Limits"), ("prompt-template", "PromptTemplate"),
                                 ("replay-fixtures", "ReplayLibrary"), ("vllm-profile.example", "GenerationProfile")):
             data(name, type_name)
         checks.append(dict(name="packaged_data_shapes", status="passed", code=None))
-        with Runtime(workspace) as app:
-            config_sha = app.status()["config_sha256"]
-        checks.append(dict(name="workspace", status="passed", code=None))
+        if present:
+            with Runtime(workspace) as app:
+                config_sha = app.status()["config_sha256"]
+            checks.append(dict(name="workspace", status="passed", code=None))
+        else:
+            checks.append(dict(name="workspace", status="not_run", code="workspace_not_initialized"))
     except (AppError, OSError) as exc:
-        checks.append(dict(name="development_check", status="failed", code=exc.code if isinstance(exc, AppError) else "file_error"))
-    # Source-run support is deliberately not release acceptance. The actual
-    # wheel/web manifest and doctor-ready path are added with the release build.
-    checks.append(dict(name="release_package", status="failed", code="release_not_built"))
-    return validate(obj("doctor_report", status="failed", package_manifest_sha256=None,
-                        config_sha256=config_sha, workspace_present=(Path(workspace) / "app.sqlite3").is_file(),
-                        checks=checks, model_contacted=False), "DoctorReport", "record_schema")
+        checks.append(dict(name="integrity_or_workspace", status="failed", code=exc.code if isinstance(exc, AppError) else "file_error"))
+    # A missing app schema must still produce a diagnostic without reading a
+    # repository fallback or recursively loading the missing file again.
+    return obj("doctor_report", status="failed" if any(c['status'] == 'failed' for c in checks) else "ready",
+               package_manifest_sha256=manifest_sha, config_sha256=config_sha,
+               workspace_present=present, checks=checks, model_contacted=False)
 
 
 def execute(args):
@@ -222,6 +228,12 @@ def display(value, as_json):
 
 
 def main(argv=None):
+    # A Windows redirected console can otherwise emit the local code page,
+    # including under Python -I (which ignores PYTHONUTF8). JSON and Chinese
+    # source excerpts must retain the same UTF-8 bytes across CLI consumers.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(encoding='utf-8', errors='strict')
     args = parser().parse_args(argv)
     try:
         result = execute(args)

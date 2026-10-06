@@ -18,11 +18,11 @@ from .store import Store
 class Runtime:
     def __init__(self, workspace, *, writable=False, initialize=False, corpus=None, policy=None, config=None,
                  run_timeout_ms=None):
+        self.manifest, self.code_sha = source_manifest()
         self.retrieval_config = data("retrieval-config", "RetrievalConfig")
         self.template = data("prompt-template", "PromptTemplate")
         self.limits = data("limits", "Limits")["values"]
         self.extensions = runtime_extensions()
-        self.manifest, self.code_sha = source_manifest()
         self.process_instance = new_id("process")
         self.network = NetworkClient()
         self.cancelled = set()

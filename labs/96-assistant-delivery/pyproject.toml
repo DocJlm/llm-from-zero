@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-study-assistant"
+version = "0.1.0.dev1"
+description = "A local course assistant with source-bound answers and durable note receipts"
+requires-python = ">=3.12"
+dependencies = ["jsonschema==4.26.0"]
+license = "CC-BY-NC-SA-4.0"
+license-files = ["src/llm_study_assistant/licenses/LICENSE.md", "src/llm_study_assistant/licenses/NOTICE.md", "src/llm_study_assistant/licenses/*-*.txt"]
+readme = "README.md"
+
+[project.scripts]
+llm-study = "llm_study_assistant.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["llm_study_assistant"]
+namespaces = false
+
+[tool.setuptools.package-data]
+llm_study_assistant = ["schemas/*.json", "data/*.json", "web/index.html", "web/assets/*", "licenses/*", "web-assets-manifest.json", "package-manifest.json"]

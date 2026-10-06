@@ -1099,3 +1099,7 @@ c68f97核8bb03fe干净，新增4网络模块并接共享运行层的预检、一
 ## 2026-10-06：Lab96共享HTTP与Vue源码闭环
 
 从8e200b5续作，server/scheduler/serve与Vue独立构建接入，共用任务/材料/笔记。原147未改，只读笔记来源v4单列；12db03构建3静态资产。当前4e3371c1128863f7d47f96eed4382e596b90d50069affdc90bda8c0b2b0f468f的核心29/网络38/worker12/state12/frontend21共112采用案例、19补充全通过。浏览器91调用9截图，实际提问/来源焦点、笔记修订1→2、刷新重连、原件键盘横移0→80；首次驱动管道超时与视口外点击未生效保留，非8产品完整验收。2dcc60确认关闭。4098f3核147输入/32成员/27AST/8报告，288结果6802560 B。3c61ec核PRIVATE，接收application-delivery-http-ui-implementation-acceptance-v1.json。无真实模型/新教程通读/主站构建；安装包、product8、独立审核、1514及整书余项待。Goal active继续。
+
+## 2026-10-06：Lab96独立分发与新环境CLI
+
+HTTP/UI已145e8de私有同步。新增46成员清单核验、12许可原件、pyproject/MANIFEST、独立stage npm ci/build→sdist→wheel和新venv检查。前两安装失败保留：清单文件/规范化对象摘要不一致（record_digest）与-I忽略PYTHONUTF8导致GBK输出。修复规范化清单与显式UTF-8；3b9571/8c25e3的v3 wheel664b2fbc…及独立安装闭环通过。P01/P02/P05作者侧：新问题原文位置、保存重开/回执、新导入命中、坏Schema复制包诊断/不回源；P02不是独立读者。定向源码core29/开发13/HTTP生命周期2通过（64352f58…），e1fb56核147输入/46成员/29AST/12许可与107结果3326631 B。剩P03/P04/P06/P07/P08安装版浏览器/取消、独立审阅/最终文档包/1514及整书余项；无模型/新通读/主站构建，Goal active，继续PRIVATE备份。

@@ -95,10 +95,20 @@
 - 5abcf7/21f217/28b851/b906f4/af80c6/88dfe5/f4b019回归同源码4e3371c1128863f7d47f96eed4382e596b90d50069affdc90bda8c0b2b0f468f：核心29/网络38（N29v2）/worker12/state12/frontend21共112采用案例，补充13+4+2共19通过；不累加重复执行。4098f3核147输入、32源码成员/27 AST、8报告、9截图和288结果6802560 B。
 - 3c61ec核PRIVATE。当前接收见application-delivery-http-ui-implementation-acceptance-v1.json，具体限制见Lab96/HTTP-AND-UI.md。doctor仍release_not_built，独立发行/产品/审阅/1514未完成。模型/真实tokenizer/新Datawhale通读0，书站224+7未改未构建，旧Lab未重跑。
 
+## 独立分发与CLI安装检查（2026-10-06）
+
+- HTTP/UI批已bc6387提交145e8de并PRIVATE push，7fd4ad核HEAD/origin0-0干净。随后新增pyproject/MANIFEST、包内12份实际许可来源、隔离暂存构建脚本和独立安装检查器；没有上传PyPI或换托管。
+- build1.6.1实际安装（fc9415）；三轮均从独立stage的npm ci/build再sdist→wheel，setuptools84.0.0日志实际读回。归档逐成员核；46运行成员、无fixtures期望/上游快照/依赖目录/工作库。原147输入未改。
+- distribution-v1保留提问record_digest失败（32b4e7）：排版清单文件SHA与数据库规范化对象SHA不同。现清单强制同一规范化UTF-8编码，非规范化副本由doctor拒绝。distribution-v2保留中文切片不一致（5d5bd1）：-I忽略PYTHONUTF8，本地探针4e1ae7实际gbk/gbk/utf8_mode0。CLI现显式严格UTF-8 stdout/stderr；原资料未改，失败日志含驱动错误解码后的观察，不冒称保留了完整原始输出字节。
+- 3b9571采用release-build-v3：sdist273861 B/SHA c76ed74bf3dda0573d0008cc457f6820c2ad993e7eb43d8624f10b33294321ef；wheel139133 B/SHA664b2fbc4643a7a34d4a50bd2214eb9d0fb0932b4d034cb6dcc4732ae16eea27；清单8428289c8db19111afb364ce6ab3b8debaa43a95d049970fce3d05d5ba759e1d。都是开发包，非完整产品公开发行。
+- 8c25e3的distribution-v3全通过：两个新venv、无PYTHONPATH/PYTHONHOME、主体CLI在-I及禁止回读仓库的审计钩子下运行；实际console script也运行。全新作者问题/原文位置、保存重开修订/回执、同ID重取、新文本导入/命中通过；无库doctor不创建目录、有库doctor ready。独立坏Schema wheel的doctor/init均package_integrity，未新建库，完好包SHA不变；临时环境正常回收。P01/P02/P05作者侧步骤完成，P02不是独立读者输入。
+- b70ab2/df191f/ace38b在当前源码64352f586bb06520ea03094291a75bae57b513f4c04d05ba44aa7050e2b139dc做core29/开发13/HTTP生命周期2定向回归全通过。e1fb56核147原件、46运行成员与wheel同字节、29AST、12许可来源、107结果3326631 B。先前112案例/浏览器仍对应4e3371…，未虚称全部已在wheel重跑。
+- 接收application-delivery-distribution-acceptance-v1.json，实查与当前安装入口见Lab96/DISTRIBUTION.md。v3归档是构建时源码/文档快照；维护记录随后更新，最终产品文档与包还需在全部产品检查后重建并绑定。真实模型/分词器/新Datawhale通读0，主站224+7未改未构建，独立审阅仍待。
+
 ## 下一步
 
-1. 补包内许可与完整资源清单、pyproject、sdist→wheel、独立新venv；doctor须核实际包而非回源。执行8项product冻结输入。
-2. 在安装产物上完成同一CLI任务的网页闭环、两个新问题/新导入文本、两视口键盘审核、受控服务取消/关闭、坏包复制件/缺资产/重启撤权页面。已有源码浏览器记录只复用其实际覆盖，不冒称全部产品检查。
-3. 完成1514八节六题、独立复核、正式接入/构建/网页验证与1510–1512源码互链。
+1. 直接使用已采用v3 wheel，在新安装环境执行P03/P04/P06/P07/P08：CLI↔UI同任务、新问题与保存重开、两视口完整键盘/人工审核、缺JS复制件、重启撤权、受控服务的页面取消/关闭。新工作区必须共用同一安装包，令牌仍只在内存与专用启动说明，报告遮盖。
+2. 对安装版有实际意义的网络worker路径/解释器身份做检查；之前源码loopback不是安装后证据。不要调用真实模型冒充必要产品验收。完成余项后整理最终文档/包、绑定最终身份并独立复核。
+3. 完成1514八节六题、正式接入/构建/网页验证及1510–1512源码互链。
 
 独立1503–1513及Lab94/95、16/17编、模型专题、全部相关教程阅读与完整首版公开验收继续待办。持续私有commit/push，Goal active；全书完成和公开前不标complete。
