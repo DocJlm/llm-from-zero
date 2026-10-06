@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active。1513与86页源码入口已e465c34私有同步，224内容+7导航；静态/构建/限定网页通过，独立复核待。1514三一手正文/六图、Tracing API四小节与既有接口研究已505bc61同步。现完成hello-agents固定b4aca1a第13/16章1581/1011行全文、14图、18配套文本及21单元Notebook/11保存输出复读；Result.vue仅311–422行。36源对象/旧记录核对，新增唯一教程0；无上游应用、模型或旧Lab运行。阅读范围见reading/application-delivery-datawhale-ledger.json，接收见research/application-delivery-research-acceptance-v2.json；contract-decisions.md为design-v0，明确新问题检索、摘录/固定重放/真实生成、实际阶段与独立保存回执。下一步核采用打包后端/前端分发/模型精确合同，补全Schema和原创输入，私有冻结后实现Lab96；当前无1514正文/Lab96目录或完整应用。16/17、模型专题、全书阅读/独立审阅与公开门槛仍待，持续私有commit/push；下方保留迁移历史。
+> **2026-10-06续作定位**：Goal active。1513与86页源码入口已e465c34私有同步，站点224+7；1514初始研究505bc61、教材复读/合同决策36c1592已同步。现完成采用运行接口研究：七官方正文、三个tokenize源文件全文，六旧vLLM源文件分全文/限定范围复读，25来源对象核SHA；选择Setuptools84.0.0/build1.6.1、Vue/Vite包内资产与固定vLLM0.29文本HTTP合同。两份wire/profile draft Schema及声明示例f001a7静态通过，无安装/构建/服务/模型运行；细见research/application-delivery-research-acceptance-v3.json和reading/application-delivery-runtime-*.md。下一步直接补统一应用Schema、完整原创资料/回归输入、前台HTTP/保存故障规则与CPU至多GPU设计，私有冻结后实现Lab96完整CLI/Vue助手；当前无1514正文/Lab96目录。16/17、模型专题、全书阅读/独立审阅与公开门槛仍待，持续私有commit/push；下方保留迁移历史。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

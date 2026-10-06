@@ -1,0 +1,468 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llm-from-zero:lab96:draft:vllm-wire:0",
+  "title": "Lab96 draft finite vLLM0.29 wire objects",
+  "description": "Author design, not a full vLLM schema or a runtime result. Validate a selected definition. UTF-8 byte caps, cross-field equality, budget totals, semantic review and transport conditions require application checks. Additional response fields are preserved but cannot grant authority.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/TokenizeRequest"
+    },
+    {
+      "$ref": "#/$defs/TokenizeResponse"
+    },
+    {
+      "$ref": "#/$defs/ChatRequest"
+    },
+    {
+      "$ref": "#/$defs/ChatResponse"
+    },
+    {
+      "$ref": "#/$defs/ErrorResponse"
+    }
+  ],
+  "$defs": {
+    "TokenizeRequest": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._/-]{1,128}$"
+        },
+        "messages": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "const": "system"
+                },
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "role",
+                "content"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "const": "user"
+                },
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "role",
+                "content"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "add_generation_prompt": {
+          "const": true
+        },
+        "continue_final_message": {
+          "const": false
+        },
+        "add_special_tokens": {
+          "const": false
+        },
+        "chat_template_kwargs": {
+          "type": "object",
+          "properties": {
+            "enable_thinking": {
+              "const": false
+            }
+          },
+          "required": [
+            "enable_thinking"
+          ],
+          "additionalProperties": false
+        },
+        "return_token_strs": {
+          "const": false
+        }
+      },
+      "required": [
+        "model",
+        "messages",
+        "add_generation_prompt",
+        "continue_final_message",
+        "add_special_tokens",
+        "chat_template_kwargs",
+        "return_token_strs"
+      ],
+      "additionalProperties": false
+    },
+    "TokenizeResponse": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32768
+        },
+        "max_model_len": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "tokens": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "maxItems": 32768
+        },
+        "token_strs": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "count",
+        "max_model_len",
+        "tokens"
+      ],
+      "additionalProperties": true,
+      "not": {
+        "required": [
+          "error"
+        ]
+      }
+    },
+    "ChatRequest": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._/-]{1,128}$"
+        },
+        "messages": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "const": "system"
+                },
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "role",
+                "content"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "const": "user"
+                },
+                "content": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "role",
+                "content"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "add_generation_prompt": {
+          "const": true
+        },
+        "continue_final_message": {
+          "const": false
+        },
+        "add_special_tokens": {
+          "const": false
+        },
+        "chat_template_kwargs": {
+          "type": "object",
+          "properties": {
+            "enable_thinking": {
+              "const": false
+            }
+          },
+          "required": [
+            "enable_thinking"
+          ],
+          "additionalProperties": false
+        },
+        "max_completion_tokens": {
+          "const": 512
+        },
+        "n": {
+          "const": 1
+        },
+        "stream": {
+          "const": false
+        },
+        "temperature": {
+          "const": 0
+        },
+        "top_p": {
+          "const": 1
+        },
+        "top_k": {
+          "const": -1
+        },
+        "min_p": {
+          "const": 0
+        },
+        "seed": {
+          "const": 0
+        },
+        "return_token_ids": {
+          "const": true
+        }
+      },
+      "required": [
+        "model",
+        "messages",
+        "add_generation_prompt",
+        "continue_final_message",
+        "add_special_tokens",
+        "chat_template_kwargs",
+        "max_completion_tokens",
+        "n",
+        "stream",
+        "temperature",
+        "top_p",
+        "top_k",
+        "min_p",
+        "seed",
+        "return_token_ids"
+      ],
+      "additionalProperties": false
+    },
+    "ChatResponse": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "object": {
+          "const": "chat.completion"
+        },
+        "created": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "model": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._/-]{1,128}$"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": {
+                "const": 0
+              },
+              "message": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "assistant"
+                  },
+                  "content": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 65536
+                  },
+                  "refusal": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 65536
+                  },
+                  "reasoning": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 65536
+                  },
+                  "tool_calls": {
+                    "type": "array",
+                    "maxItems": 0
+                  },
+                  "function_call": {
+                    "type": "null"
+                  },
+                  "audio": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "role",
+                  "content"
+                ],
+                "additionalProperties": true
+              },
+              "finish_reason": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 64
+              },
+              "stop_reason": {
+                "type": [
+                  "string",
+                  "integer",
+                  "null"
+                ]
+              },
+              "token_ids": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                },
+                "maxItems": 512
+              }
+            },
+            "required": [
+              "index",
+              "message",
+              "finish_reason",
+              "token_ids"
+            ],
+            "additionalProperties": true
+          },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "usage": {
+          "type": "object",
+          "properties": {
+            "prompt_tokens": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8192
+            },
+            "completion_tokens": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 512
+            },
+            "total_tokens": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8192
+            }
+          },
+          "required": [
+            "prompt_tokens",
+            "completion_tokens",
+            "total_tokens"
+          ],
+          "additionalProperties": true
+        },
+        "prompt_token_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "maxItems": 8192
+        }
+      },
+      "required": [
+        "id",
+        "object",
+        "model",
+        "choices",
+        "usage",
+        "prompt_token_ids"
+      ],
+      "additionalProperties": true,
+      "not": {
+        "required": [
+          "error"
+        ]
+      }
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string",
+              "maxLength": 262144
+            },
+            "type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "param": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 256
+            },
+            "code": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            }
+          },
+          "required": [
+            "message",
+            "type",
+            "code"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

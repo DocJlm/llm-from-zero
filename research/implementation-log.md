@@ -1068,3 +1068,7 @@ Lab95五模块与126份实际合同匹配已1206d11私有同步，本轮不重�
 ### 2026-10-06：1514相关教材复读与完整助手合同决策
 
 505bc61研究批后，复读hello-agents固定b4aca1a第13/16章全1581/1011行、14图、18配套文本、CodeReviewAgent21单元及11保存stream输出；Result.vue仅311–422行。49b491核36对象，fe2f13核旧记录映射，新增唯一教程/图均0，旧manifest不改。失败模板/模拟进度/sessionStorage与真实完成和持久回执的区别写入具体笔记；报告与Notebook同源，不作独立工具证据。design-v0定义真实新问题、三模式、共享运行层、阶段/审核/回执与独立分发边界。见application-delivery-research-acceptance-v2.json和contract-decisions.md。无上游应用/模型/旧Lab执行，站点224+7未变；完整Schema/输入/精确后端合同及Lab96实现、1514正文均待。Goal active，继续私有备份。
+
+### 2026-10-06：1514安装/资源/模型协议核对
+
+36c1592后复核干净HEAD，七官方正文与三个vLLM tokenize固定文件全文读完，六旧文件分全文/限定范围复读，25源对象SHA核对。选定Setuptools84.0.0/build1.6.1、Vite/Vue包内资产与vLLM0.29文本适配器，明确tokenize预算预检与生成输入ID逐项对照不是原子承诺。两份draft Schema/声明profile及f001a7静态检查落盘；无安装/应用构建/HTTP模型请求。来源、范围与不完整项见runtime-ledger/contract和research-acceptance-v3.json。下一步统一应用Schema与完整原始输入，冻结后实现Lab96；1514无正文，站点224+7不变，Goal active/PRIVATE持续备份。

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:llm-from-zero:lab96:draft:vllm-profile:0",
+  "title": "Lab96 draft trusted local generation profile",
+  "description": "Trusted operator declaration, not a server attestation. Read-only extract/replay modes do not require a generation profile. Model files must be separately verified; this is not the complete app config schema.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "lab96.vllm-profile.v0"
+    },
+    "backend": {
+      "const": "vllm_chat_0_29"
+    },
+    "host": {
+      "const": "127.0.0.1"
+    },
+    "port": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "served_model": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._/-]{1,128}$"
+    },
+    "declared_vllm_version": {
+      "const": "0.29.0"
+    },
+    "declared_vllm_commit": {
+      "const": "98dff2a81d747d1dba01a47f939f48c3526d4206"
+    },
+    "declared_model_id": {
+      "const": "Qwen/Qwen3-0.6B"
+    },
+    "declared_model_revision": {
+      "const": "c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    "context_window_cap": {
+      "const": 8192
+    },
+    "max_new_tokens": {
+      "const": 512
+    },
+    "response_body_byte_cap": {
+      "const": 1048576
+    },
+    "tokenize_body_byte_cap": {
+      "const": 1048576
+    },
+    "automatic_retries": {
+      "const": 0
+    },
+    "stream": {
+      "const": false
+    },
+    "n": {
+      "const": 1
+    },
+    "enable_thinking": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "backend",
+    "host",
+    "port",
+    "served_model",
+    "declared_vllm_version",
+    "declared_vllm_commit",
+    "declared_model_id",
+    "declared_model_revision",
+    "context_window_cap",
+    "max_new_tokens",
+    "response_body_byte_cap",
+    "tokenize_body_byte_cap",
+    "automatic_retries",
+    "stream",
+    "n",
+    "enable_thinking"
+  ],
+  "additionalProperties": false
+}
