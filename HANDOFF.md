@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active。1513与86页源码入口已e465c34私有同步，224内容+7导航；静态/构建/限定网页通过，独立复核待。现进入1514“把整个助手交付成一个能排错的程序”：三一手正文已读（SRE316行+六图、OTel Traces401行、PyPA pyproject552行）与Tracing API四小节限定读，14来源对象SHA核对；六既有Lab说明全文回读、四源码限定段落核对，六AST索引不冒充全文。研究接收见research/application-delivery-research-acceptance.json；起步设计/接口/原文笔记在reading/application-delivery-*.md。发现Lab91入口绑定旧query/source且机械通过仍待审，Lab94/95保存Schema不同，不能直接拼旧fixture成应用。下一步接读hello-agents固定b4aca1a第13/16章全文及练习/实际采用配套文件（本轮仅定位旧manifest，新增Datawhale阅读0），再闭合统一应用合同和完整输入，私有冻结后实现Lab96。现在无1514候选、Lab96目录或新模型/应用运行；不重跑已通过1513/旧Lab。16/17、模型专题、全书阅读/独立审阅与公开门槛仍待，持续私有commit/push；下方保留迁移历史。
+> **2026-10-06续作定位**：Goal active。1513与86页源码入口已e465c34私有同步，224内容+7导航；静态/构建/限定网页通过，独立复核待。1514三一手正文/六图、Tracing API四小节与既有接口研究已505bc61同步。现完成hello-agents固定b4aca1a第13/16章1581/1011行全文、14图、18配套文本及21单元Notebook/11保存输出复读；Result.vue仅311–422行。36源对象/旧记录核对，新增唯一教程0；无上游应用、模型或旧Lab运行。阅读范围见reading/application-delivery-datawhale-ledger.json，接收见research/application-delivery-research-acceptance-v2.json；contract-decisions.md为design-v0，明确新问题检索、摘录/固定重放/真实生成、实际阶段与独立保存回执。下一步核采用打包后端/前端分发/模型精确合同，补全Schema和原创输入，私有冻结后实现Lab96；当前无1514正文/Lab96目录或完整应用。16/17、模型专题、全书阅读/独立审阅与公开门槛仍待，持续私有commit/push；下方保留迁移历史。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

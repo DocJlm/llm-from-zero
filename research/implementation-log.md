@@ -1064,3 +1064,7 @@ Lab95五模块与126份实际合同匹配已1206d11私有同步，本轮不重�
 ### 2026-10-06：1514完整助手接续研究与接口核对
 
 1513已e465c34私有同步，本轮无网站/模型/旧Lab重跑。SRE排错章全文+六图、OTel Traces全文、PyPA pyproject全文与Tracing API四小节限定读完成，14来源对象SHA核；概念页状态/层级措辞对照规范保留边界。六项目说明回读、四源码限定段核对，Lab91旧请求绑定及待审核、80单次loopback、94固定任务/双DB与95保存形状不直接兼容均明确。八节六题与完整应用接续设计落盘，hello-agents13/16仅定位旧全文记录尚未复读。见application-delivery-progress.md与research-acceptance.json；无1514正文/Lab96实现，下一步教材接读与统一合同。Goal active，全书及私有发布约定不变。
+
+### 2026-10-06：1514相关教材复读与完整助手合同决策
+
+505bc61研究批后，复读hello-agents固定b4aca1a第13/16章全1581/1011行、14图、18配套文本、CodeReviewAgent21单元及11保存stream输出；Result.vue仅311–422行。49b491核36对象，fe2f13核旧记录映射，新增唯一教程/图均0，旧manifest不改。失败模板/模拟进度/sessionStorage与真实完成和持久回执的区别写入具体笔记；报告与Notebook同源，不作独立工具证据。design-v0定义真实新问题、三模式、共享运行层、阶段/审核/回执与独立分发边界。见application-delivery-research-acceptance-v2.json和contract-decisions.md。无上游应用/模型/旧Lab执行，站点224+7未变；完整Schema/输入/精确后端合同及Lab96实现、1514正文均待。Goal active，继续私有备份。
