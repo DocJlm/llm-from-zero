@@ -1107,3 +1107,14 @@ HTTP/UI已145e8de私有同步。新增46成员清单核验、12许可原件、py
 ## 2026-10-06：Lab96安装版作者产品检查闭合
 
 从7df67478续作；实查缺JS白屏并加静态未就绪提示，修复跨任务/断连旧编辑字段及遮盖视图措辞。installed-browser-v1保留165调用12图/超时未触发取消/错抄ID403；v2实际158调用9图，CLI同尝试、新问题保存/重开、两视口键盘审核与原件0→80横移、重启撤权与原件HTTP遮盖通过。受控慢正文下UI取消confirmed，4 B不完整、无新笔记、远端状态unknown；4本地worker真实新venv身份与退出核。真实serve命令Ctrl+C后子CLI0/端口关闭，外工具会话1保留。v5独立安装P01/P02/P05通过；v6补INSTALL/README/检查脚本，47包内文件与v5完全同字节，清单9b2c2d032dfec5c0f7708ba99d0f658cd16807466ebea69beed0dcb55d79a8ca。51a9a9核147原件/33AST/92结果5835989 B（含随后665c05临时目录清理观察）/25已看截图。8产品作者步骤已分项执行，非独立审查或真实模型；旧112基础案例未冒称同一wheel重跑。接收application-delivery-installed-product-acceptance-v1.json；下一步1514八节六题与独立复核/书站。Goal active，继续PRIVATE。
+
+## 1514完整候选与读者命令检查（2026-10-06）
+
+- d2426f将最后的临时目录清理观察纳入上批输出清单，92结果5835989 B；53f1d7提交05eb56e0，796c73私有push，bc3115核0-0干净。Goal沿用active。
+- 按既有八节六题设计写完整候选64540 B/SHA8f8a290bd017454d8454449df23aefd469a6bf12824c99da24025f32f2268f07。讲清独立分发、新问题/原文/预算、六层检查、人工语义/单独保存、事件与观察耗时下界、历史/新摘录/固定重放/生成、CPU至多GPU设计、完整操作与公开边界。
+- 8339b0静态：21公式（6显示式）、14表、12代码围栏、1Mermaid源、8节6完整解答及元数据/链接通过。第一次检查器把generation_response写成generate_response导致87a157失败；416c48核真实记录后仅修检查器，不改原件或程序。
+- 22eb4b在新独立venv从v6包执行正文CLI与第六题：新问题/草稿、JSON保存、原回执/修订1重开，重复键重放CLI1且解析拒绝/无草稿，原件81 B完整。19产物84880 B保留；该轮没有serve/网页/模型，临时环境回收。
+- 023b8a核147原件、候选/驱动/包身份和原体真实字节；ModelAnswer Schema通过，但语义不支持由作者判读。完整作者审校在reading/application-delivery-course-author-review.md；接收application-delivery-course-source-acceptance-v1.json。
+- web只复核SRE/OTel/PyPA有限段落，不增全文阅读；模型/真实tokenizer/Datawhale新增全文0。346134确认PRIVATE。主站224+7未改、未构建、未浏览器验收。
+
+下一步从已完成候选继续独立代码/全章审阅与正式1514接入、必要构建/网页检查，再补1510–1512实验互链。旧独立审阅与整书余项不变；不把私有备份当完整验收。

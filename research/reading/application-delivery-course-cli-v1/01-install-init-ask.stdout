@@ -1,0 +1,92 @@
+Looking in indexes: https://pypi.org/simple/
+Processing c:\users\___\appdata\local\temp\lab96-course-reader-p9wk1lcw\llm_study_assistant-0.1.0.dev1-py3-none-any.whl
+Collecting jsonschema==4.26.0 (from llm-study-assistant==0.1.0.dev1)
+  Using cached jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting attrs>=22.2.0 (from jsonschema==4.26.0->llm-study-assistant==0.1.0.dev1)
+  Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.26.0->llm-study-assistant==0.1.0.dev1)
+  Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema==4.26.0->llm-study-assistant==0.1.0.dev1)
+  Using cached referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema==4.26.0->llm-study-assistant==0.1.0.dev1)
+  Using cached rpds_py-2026.9.1-cp313-cp313-win_amd64.whl.metadata (4.2 kB)
+Using cached jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Using cached referencing-0.37.0-py3-none-any.whl (26 kB)
+Using cached rpds_py-2026.9.1-cp313-cp313-win_amd64.whl (222 kB)
+Installing collected packages: rpds-py, attrs, referencing, jsonschema-specifications, jsonschema, llm-study-assistant
+
+Successfully installed attrs-26.1.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 llm-study-assistant-0.1.0.dev1 referencing-0.37.0 rpds-py-2026.9.1
+{
+  "schema_version": "lab96.v1",
+  "kind": "doctor_report",
+  "status": "ready",
+  "package_manifest_sha256": "9b2c2d032dfec5c0f7708ba99d0f658cd16807466ebea69beed0dcb55d79a8ca",
+  "config_sha256": null,
+  "workspace_present": false,
+  "checks": [
+    {
+      "name": "release_package",
+      "status": "passed",
+      "code": null
+    },
+    {
+      "name": "web_assets",
+      "status": "passed",
+      "code": null
+    },
+    {
+      "name": "packaged_data_shapes",
+      "status": "passed",
+      "code": null
+    },
+    {
+      "name": "workspace",
+      "status": "not_run",
+      "code": "workspace_not_initialized"
+    }
+  ],
+  "model_contacted": false
+}
+{
+  "schema_version": "lab96.v1",
+  "kind": "runtime_status",
+  "app_version": "0.1.0.dev1",
+  "actor_id": "local-reader",
+  "code_manifest_sha256": "9b2c2d032dfec5c0f7708ba99d0f658cd16807466ebea69beed0dcb55d79a8ca",
+  "config_sha256": "3598fa7254871e41f58078d8a511dac0f982e48c6aedfb2b825cf0e27b0d2bd2",
+  "frontend_binding": null,
+  "index_sha256": "b5f276b2e60b2b18f736d22e33dc821975a0e75e85db92cd416353de78f08462",
+  "policy_revision": 1,
+  "active_attempt_id": null,
+  "queued_count": 0,
+  "capabilities": {
+    "extract": true,
+    "generate_configured": false,
+    "replay_cli": true,
+    "read_only": false
+  }
+}
+{
+  "schema_version": "lab96.v1",
+  "kind": "task",
+  "task_id": "delivery-reading",
+  "owner_id": "local-reader",
+  "title": "交付章节阅读",
+  "created_at_us": 1791278954744919
+}
+原文摘录 | completed | attempt-b18d6b9d90ac4299bc4a7c62618b89c8
+资料状态：current；停止原因：completed
+草稿：draft-4db48be3b70440fca8fa2ea09d56bc81；审核：not_applicable
+
+保存回执丢失时，先用原来的操作ID查询结果。数据库可能已经提交笔记，只是页面没收到提示；此时换一个新ID重新保存，会把同一意图当成另一项操作。
+来源：receipt-ack:r1:c0
+
+同一操作ID和相同请求内容可以返回原回执；同一ID却带不同内容，应报冲突。笔记内容与去重回执在同一事务提交，回执才有明确含义。页面计时器到100%或模型说“已保存”，都不是数据库回执。
+来源：receipt-ack:r1:c1
+
+纸面资料A写着“已完成更新次数：0”；纸面资料B没有更新次数这一项。A支持次数为零，B只能支持这一字段未知。二者不能都保存为0，否则后来无法分清尚未记录和确实没有更新。
+来源：missing-and-zero:r1:c0
+
+尚未保存为笔记；保存是单独的操作。

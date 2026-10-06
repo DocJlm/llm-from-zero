@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active。Lab96的8 product作者侧步骤已闭合，接收research/application-delivery-installed-product-acceptance-v1.json。采用results/release-build-v6：wheel140104 B/SHA bd9c8cfaaf2c0b9a12b15153e3fae512640640141c57162454731eeedf8c4bb0；清单9b2c2d032dfec5c0f7708ba99d0f658cd16807466ebea69beed0dcb55d79a8ca。47包内文件含清单与实际新venv安装/网页验收v5完全相同。当前PRODUCT-CHECKS/INSTALL/README说明完整；旧失败（缺JS空白、P08先超时、错误原件ID）保留。最终158浏览器命令/9图、CLI↔UI同任务/新问题保存重开、键盘双视口/人工审核/原件横移、重启撤权/旧token401和原件遮盖、实际UI取消4B不完整/进程退出均查；真实serve Ctrl+C子CLI0/端口关，外工具会话1如实记。所有本轮服务/浏览器/临时环境已关闭。旧112基础案例保留各自源码身份，没把120都说成同一wheel执行；模型/真实tokenizer0、主站224+7未改未构建。下一步直接写1514八节六题并独立代码/全章审阅，再VitePress接入/验证及1510–1512互链；不要重开Lab96输入设计或扩成无关审计。独立旧章/Lab94/95、16/17、家族/阅读/公开首版余项仍在Goal内。持续PRIVATE备份，完整首版前不公开。下方保留迁移历史。
+> **2026-10-06续作定位**：Goal active。Lab96安装/8产品作者检查已05eb56e0私有提交推送，采用release-build-v6（清单9b2c2d…，47包内文件与实测v5同字节）。本轮1514完整候选已写好：research/reading/application-delivery-course-candidate.md，八节六题64540 B/SHA8f8a290bd017454d8454449df23aefd469a6bf12824c99da24025f32f2268f07；接收research/application-delivery-course-source-acceptance-v1.json。8339b0静态21公式/6显示式、14表12围栏/1Mermaid源通过；22eb4b实际v6新venv执行正文CLI与第六题，保存/重开/原回执一致，重复键81 B原件失败保留，临时目录已回收。023b8a核147冻结原件未改；模型/真实tokenizer/新Datawhale全文0。独立代码/全章审阅和正式1514接入/构建/网页验收仍待（主站224+7未改），不要重写候选或重开Lab96输入设计。接着做上述审阅/接入及1510–1512实验互链；旧1503–1513/Lab94/95独立审阅、16/17编、家族/阅读/公开首版余项继续在Goal内。持续PRIVATE备份，完整首版前不公开。下方保留迁移历史。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
