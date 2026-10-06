@@ -1150,3 +1150,9 @@ HTTP/UI已145e8de私有同步。新增46成员清单核验、12许可原件、py
 378cb55f028a7245a7f62b307e282cd6c8903c83已私有推送，当前origin/main同步。最后Goodall followup-v2（28535 B/7617b21a）确认同v7分段安装证据可采信，root全文接收；四原+六补充，11发现全部关闭，完整接收见application-independent-review-acceptance-v1.json。两正文截图检查和分段安装验收没有被包装成原120位置全重跑；已保留失败/替身/CLI函数显示与真实浏览器/存储检查的各自边界。复核资源时browser session list空，127.0.0.1:4295/PID43960原预览仍活跃保留。
 
 Pillow12.3.0官方HTML/text身份固定，Concepts285与File handling101行全文，Image/ImageOps仅采用段已读；官方ImageOps源码从single pre提取并AST语法核，真实读281–392、554–642、735–806共273行，未执行。fit centering(1,0)文案角落标签与源码不一致，按源码是右/上；contain/cover的round、pad的clamp与fit非法值回退分开记录。资料在reading/multimodal-image-input-primary-v1.md及ledger；采集不是读取，快照不上Git。未安装Pillow/实现Lab97/写1601，新唯一Datawhale全文0/模型0/GPU0。下一步完整冻结原创图像输入与手算预期，Goal仍active。
+
+## Lab97原创输入冻结（2026-10-06）
+
+新目录labs/97-image-inputs：24文件、44案例（31成功预期/13拒绝预期），35输入文件冻结，freeze SHA545122372ed109d5995b15fb2cd0694c2871cdd77b9de37b96f6f86e326e7dec。预期先由无Pillow/NumPy的作者脚本展开完整像素/有理数/矩阵，后编码素材；矩阵边界/shape自洽，素材QA核文件/解码样本/元数据/APNG两帧，尚未写或执行预处理器。设计与44例详见reading/multimodal-image-input-lab-design.md及image-input-freeze-acceptance-v1.json。
+
+独立.venv-image-input已安装两个固定CPU包，官方wheel哈希/版本核对通过；pip文本捕获的本地编码错误和null流保留在image-input-environment-v1/verification.json，未来helper改存原字节，未重装覆盖。实际全文读取NumPy四API359行，PNG/APNG仅244行，另frombytes32行，reading/multimodal-image-input-array-primary-v1及ledger记录范围；原件不上Git，模型/GPU/唯一Datawhale全文新增0。后续独立审阅授权已异步询问，root实现继续。

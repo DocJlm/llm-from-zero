@@ -23,3 +23,9 @@
 reading/multimodal-image-input-primary-v1.md及ledger补齐Concepts285行、File handling101行全文，Image/ImageOps只登记实际采用API段；截图占位不算看图。已保存官方12.3.0 HTML/text及ImageOps.py快照，原件不上Git，两个manifest绑定字节。ImageOps源码仅273行采用函数已读，未执行：fit (1,0)实际靠右/靠上，文档bottom-left标签不采；contain/cover的round、pad的clamp与fit的参数回退另列合同疑点。
 
 仍未安装Pillow、创建Lab97实现或1601正式页；下一步冻结原创小网格/方向/alpha/缩放/轴顺序输入与独立手算预期，再实现CPU检查。模型/GPU/唯一Datawhale新增全文0。第15编修复批已378cb55f私有推送；原四组审阅/修复均已收，最后安装定点补审已由原Goodall完成并接收，四原+六补充均结束，不重复派发。
+
+## Lab97原创输入冻结（2026-10-06）
+
+新目录labs/97-image-inputs：24文件、44案例（31成功预期/13拒绝预期），35输入文件冻结，freeze SHA545122372ed109d5995b15fb2cd0694c2871cdd77b9de37b96f6f86e326e7dec。预期先由无Pillow/NumPy的作者脚本展开完整像素/有理数/矩阵，后编码素材；矩阵边界/shape自洽，素材QA核文件/解码样本/元数据/APNG两帧，尚未写或执行预处理器。设计与44例详见reading/multimodal-image-input-lab-design.md及image-input-freeze-acceptance-v1.json。
+
+独立.venv-image-input已安装两个固定CPU包，官方wheel哈希/版本核对通过；pip文本捕获的本地编码错误和null流保留在image-input-environment-v1/verification.json，未来helper改存原字节，未重装覆盖。实际全文读取NumPy四API359行，PNG/APNG仅244行，另frombytes32行，reading/multimodal-image-input-array-primary-v1及ledger记录范围；原件不上Git，模型/GPU/唯一Datawhale全文新增0。后续独立审阅授权已异步询问，root实现继续。
