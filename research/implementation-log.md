@@ -1048,3 +1048,7 @@ Lab93先冻结179输入、再实现并保存70run/639非report产物；正文基
 ### 2026-10-06：1512相关教材与代码接读收口
 
 Datawhale hello-agents固定版本第8/9章2079/2819行全文、十组全部练习、七采用脚本与三图本轮接读完成；12对象SHA核对，七文件只做AST解析，无上游/模型/API执行。区分正文固定流与配套FunctionCallAgent，不将统计/摘要当恢复验收。SQLite/Python四官方文档已取得，采用合同仍待范围阅读。详细见application-task-state-progress.md和datawhale-ledger/notes；Lab94输入尚未冻结，1512无正文，222+7站点和私有发布边界不变。
+
+### 2026-10-06：1512持久化合同与恢复实验设计v1
+
+限定读取SQLite/Python四官方文档采用条目，小节范围、八原件身份与五组本地连接探针均记录；不算Lab94中断恢复实测。设计v1区分应用事件/工具回执/派生checkpoint，列十个退出边界、跨任务/版本/撤回/预算与语义完成规则。完整输入/DDL/Schema/逐例预期和模型生成方案尚待冻结，之后实现。详见application-task-state-progress.md、storage-ledger/notes和lab-design.md；Goal active、222+7站点未变，继续私有同步。

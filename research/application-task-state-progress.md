@@ -25,3 +25,13 @@ turn630view0及同批context页面用于官方定位；批量输出截断，未�
 turn631view0–3定位SQLite事务、原子提交、PRAGMA和Python3.13 sqlite3官方文档；8b1ff3存四份完整HTML和带锚点正文提取，manifest为application-task-state-storage-acquisition.json。取得/提取不算文档通读；下批从实际采用的事务、回滚、journal_mode/synchronous、连接与提交控制小节读起。fa547b只读观测Python3.13.7/SQLite3.50.4，没有打开数据库。
 
 下一步在这些合同核对后闭合Lab94原始输入/所有恢复预期、跨进程退出边界、有限预算与模型对照设计，先私有提交再实现。当前无1512正文/Lab94目录，无新构建/浏览器重测；222内容+7导航不变。独立与全书公开门槛仍待，Goal保持active。
+
+## 2026-10-06：采用的存储合同与Lab94设计v1
+
+e72bde核cd8d982干净、Goal active，上一轮两章/七脚本/三图接读及私有push是progress。bae634全文文字读SQLite Transaction252行；6669d8/7847fb/f21bea按完整小节读Atomic Commit的1–4、6.3、9，图像与其余章节未读；d432ce读四完整PRAGMA条目；aaa819/7db3e1读Python3.13连接/事务属性、提交回滚关闭、上下文管理器及两种事务控制完整小节。f12e0e核四文档八原件身份，保存storage-notes和storage-ledger，限定范围不冒称四文档全通读。
+
+b89282一次五组API探针通过，Python3.13.7/SQLite3.50.4，仅两本地连接和重新打开：autocommit=True下Python方法/with不提交显式SQL事务；SQL COMMIT/ROLLBACK生效；第二写者与读者阻塞提交得到BUSY，后者事务仍活动。DELETE/EXTRA/foreign_keys设置读回，外键本身未另测；50ms锁等待配置实际约110ms，保留真实墙钟0.619s，不当性能/严格截止保证。原DB留忽略目录，research报告和程序SHA已核。没有Lab94进程中断、上游、模型、API或云运行。
+
+reading/application-task-state-lab-design.md闭合v1方向：两个独立数据库分别掌管应用状态与教学工具效果+回执，checkpoint为可重建派生缓存；十类中断点、未知/去重/版本/撤回/并发边界和预算预留语义明确。正文“完成”与语义评审分层；历史终态在当前版本/允许范围变化后不能直接复用成新任务完成。参考了Lab93合同前80行、完整答案Schema/生成设计/tasks与相关corpus记录；3b9d6e文件名下划线误写后f12e0e/066cff按正确generation-design补读，旧Lab未执行。
+
+619afb确认仍无labs/94-task-state目录。本批只是原始合同研究及设计v1，下一步补进程退出接口、完整DDL/Schema/所有原始提议及逐例预期/CPU至多GPU生成方案，冻结并私有提交全部输入后再实现。1512无正文、站点222+7未变，无新构建/浏览器检查，独立/全书/公开门槛仍待。

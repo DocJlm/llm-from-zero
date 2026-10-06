@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：1511已随506d66e私有同步并完成作者审校/静态/构建/限定网页验收，站点222内容+7导航，Lab93原输入与结果不变。1512现已完成两篇官方工程文章接读，以及Datawhale固定版第8/9章2079/2819行、十组练习全部子问、七采用脚本和三图的本轮接读；c6dc70核12对象SHA及七Python AST，无上游/模型/API执行，唯一教材新增0。必须区分正文固定主控与配套FunctionCallAgent，不能混用接口或恢复保证。SQLite/Python四官方文档已于8b1ff3保存到.references/application-task-state-storage，manifest见research/manifests/application-task-state-storage-acquisition.json；仅取得和锚点提取，采用小节仍待实际阅读。下一步读事务/原子提交/错误与PRAGMA/连接合同，再闭合Lab94全部输入、恢复预期和设计，先私有提交后实现。尚无1512正文/Lab94目录，不重跑旧Lab和网页。当前从research/application-task-state-progress.md、reading/application-task-state-datawhale-notes.md及research/application-task-state-research-acceptance.json继续。仓库仍PRIVATE，独立复核1503–1511及全书最终门槛未完成，Goal active，持续有意义批次commit/push，完整首版前不公开。下方迁移正文保留历史断点。
+> **2026-10-06续作定位**：1511已506d66e私有同步并通过作者/静态/构建/限定网页验收，站点222内容+7导航。1512两篇工程文章、Datawhale8/9全文练习、七脚本及三图接读已于cd8d982私有同步。本批进一步完成SQLite/Python四文档采用范围阅读（非全部全文），f12e0e绑定八原件与storage-ledger；b89282五组本地连接语义探针通过，原DB仅在忽略目录，报告research/application-task-state-storage-probe.json。不是进程崩溃或Lab94实测。reading/application-task-state-lab-design.md已给两个库/回执/派生checkpoint、十个中断边界、版本/权限/撤回/并发与预算合同v1；完整Schema/DDL/原始提议/逐例预期/生成设计尚未闭合，619afb确认无labs/94-task-state目录。下一步从该design与storage-notes/ledger接续，补进程退出接口，冻结全部输入并私有提交后才实现。1512尚无正文，不重跑旧Lab/模型/网页。当前总进度research/application-task-state-progress.md与research-acceptance.json；Goal active，独立1503–1511及全书最终门槛未完成，持续私有commit/push，完整首版前不公开。下方迁移正文保留历史断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

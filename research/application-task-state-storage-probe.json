@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-05T23:53:19.737281+00:00",
+  "status": "five_scoped_contract_probes_passed",
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "sqlite_runtime": "3.50.4",
+  "config": {
+    "journal_mode": "delete",
+    "synchronous": 3,
+    "foreign_keys": 1,
+    "busy_timeout_ms": 50
+  },
+  "observations": [
+    {
+      "case": "explicit_commit_vs_python_method",
+      "before": {
+        "python_autocommit": true,
+        "in_transaction": true
+      },
+      "after_method": {
+        "python_autocommit": true,
+        "in_transaction": true
+      },
+      "other_connection_before_sql_commit": 0,
+      "other_connection_after_sql_commit": 1
+    },
+    {
+      "case": "explicit_rollback_vs_python_method",
+      "method_left_transaction_active": true,
+      "count_after_sql_rollback": 1
+    },
+    {
+      "case": "connection_context_manager_autocommit_true",
+      "transaction_remained_open": true,
+      "cleanup": "explicit SQL ROLLBACK"
+    },
+    {
+      "case": "second_writer_busy",
+      "error": {
+        "name": "SQLITE_BUSY",
+        "code": 5,
+        "elapsed_seconds": 0.11003319988958538
+      }
+    },
+    {
+      "case": "commit_busy_preserves_active_transaction",
+      "error": {
+        "name": "SQLITE_BUSY",
+        "code": 5,
+        "elapsed_seconds": 0.10902440012432635
+      },
+      "cleanup": "explicit SQL ROLLBACK, no operation replay"
+    }
+  ],
+  "reopened_rows": [
+    [
+      1,
+      "committed"
+    ]
+  ],
+  "wall_seconds": 0.6188376001082361,
+  "database": {
+    "path": ".references/application-task-state-storage-probe/probe.sqlite3",
+    "bytes": 8192,
+    "sha256": "6b7c34f7b53e3aec76fc0bf25f3bbefec5eba88c9e2e65c009b1f0fd540d2795"
+  },
+  "scope": "Two local connections plus reopen. No process interruption, power-loss test, Lab94 controller or model/API execution.",
+  "source": {
+    "path": "research/probe-application-task-state-storage.py",
+    "sha256": "932cd7544a12e1459ceeb694bc1d6b4f039ac0a45886fd7b649b333e08a93d89"
+  }
+}
