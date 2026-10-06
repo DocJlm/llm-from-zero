@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active，站点222内容+7导航。Lab94六模块和真实记录已2374a19私有push：最终reference-v2为52/52及14附加组，90session/35次_exit(73)/模型0，1251正式产物SHA核过，63冻结输入未改；完整采用记录research/application-task-state-lab-validation.json，早期失败/源码与实际尾部reducer纠错保留。当前1512候选research/reading/application-task-state-course-candidate.md已写第1–4节（23531B/SHA717ca6da36322b20b0a0f9498bdb40d3c367512374565cb8306a864ba12319f2），67b800仅四节/围栏/五内链基本检查。下一步在同文件补第5恢复边界与预算、第6记忆版本/撤回/范围、第7Lab94及18组模型设计、第8六题完整解答，然后全章技术/来源/静态/集成/网页验收。拟正式task-state-and-memory.md、order1512尚未创建，不重跑已通过Lab或旧模型/网站。独立1503–1511及Lab94、全书/公开门槛仍待；持续私有备份，完整首版前不公开。下方迁移正文保留历史断点。
+> **2026-10-06续作定位**：Goal active，当前站点222+7。Lab94已2374a19私有同步，正式reference-v2的52/52与14附加组及1251产物核过，模型0，不重跑。1512八节六答完整候选research/reading/application-task-state-course-candidate.md已作者审校/静态通过：63785B/SHA13d976908a84f99ab2d72e36c9ef2d529f7330e70a95eae87419ccd682e8a87f，75公式/10显示、16表、12围栏、1Mermaid、6解答；采用记录research/application-task-state-source-acceptance.json、作者审查course-author-review和static-v3。下一步只移除维护注记接入docs/zh-cn/course/15-applications/task-state-and-memory.md（order1512），与1511互链，生产构建及限定浏览器；22b13a已读agent-browser/verify技能。尚无正式1512/新构建/网页验收，独立1503–1511、Lab94/本章及全书公开门槛仍待。持续私有commit/push，完整首版前不公开。下方迁移正文保留历史断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
