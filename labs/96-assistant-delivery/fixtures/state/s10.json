@@ -1,0 +1,57 @@
+{
+  "case_id": "S10",
+  "purpose": "未知DB版本保留文件并拒写",
+  "initial": "fresh default workspace in dedicated temporary directory",
+  "setup": [
+    {
+      "action": "create_task",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-state",
+        "task_id": "state-task",
+        "title": "状态故障案例"
+      },
+      "name": "task"
+    },
+    {
+      "action": "ask_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "state-request",
+        "task_id": "state-task",
+        "query": "保存回执丢失",
+        "collections": [
+          "course"
+        ],
+        "top_k": 3,
+        "mode": "extract"
+      },
+      "name": "ask"
+    }
+  ],
+  "target_operation": {
+    "action": "reopen_or_second_writer",
+    "input": {},
+    "name": "target"
+  },
+  "fault": {
+    "private_harness_hook": "workspace_closed",
+    "action": "change_metadata_schema_to_author_unknown_v999",
+    "never_exposed_to_user_request": true
+  },
+  "recovery": [
+    {
+      "action": "read_error_and_preserved_database_identity"
+    }
+  ],
+  "expected": {
+    "error": "unsupported_workspace_version",
+    "database_preserved": true,
+    "save_retried": false
+  },
+  "not_a_power_loss_or_disk_hardware_test": true,
+  "status": "author_input_not_executed",
+  "model_calls_expected": 0
+}

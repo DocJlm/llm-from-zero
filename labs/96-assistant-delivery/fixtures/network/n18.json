@@ -1,0 +1,154 @@
+{
+  "case_id": "N18",
+  "status": "author_protocol_input_not_executed",
+  "attribution": "All token IDs, usage, created=0 and completion text are authored protocol-stub values, not tokenizer/model measurements.",
+  "purpose": "非预期reasoning保留而拒收",
+  "application_request": {
+    "schema_version": "lab96.v1",
+    "kind": "ask",
+    "request_id": "n18-request",
+    "task_id": "network-task",
+    "query": "保存回执丢失",
+    "collections": [
+      "course"
+    ],
+    "top_k": 3,
+    "mode": "generate"
+  },
+  "setup": {
+    "fresh_workspace": true,
+    "corpus_path": "../../src/llm_study_assistant/data/course-pack.json",
+    "policy_path": "../../src/llm_study_assistant/data/default-policy.json",
+    "config_path": "../../src/llm_study_assistant/data/default-config.json",
+    "profile_template_path": "../../src/llm_study_assistant/data/vllm-profile.example.json",
+    "profile_port_binding": "actual owned_stub.bound_port; no arbitrary URL",
+    "configure_model": "trusted ModelConfigure with initial.config_sha256 CAS, using full profile template except the actual port",
+    "task_request": {
+      "schema_version": "lab96.v1",
+      "kind": "task_create",
+      "operation_id": "network-create",
+      "task_id": "network-task",
+      "title": "明确标为协议替身的作者案例"
+    }
+  },
+  "exchanges": [
+    {
+      "role": "tokenize",
+      "expected_method": "POST",
+      "expected_path": "/tokenize",
+      "request_checks": [
+        "strict_utf8_json",
+        "selected_vllm_wire_schema",
+        "current_packet_messages",
+        "no_tool_or_arbitrary_template"
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Length",
+            "73"
+          ]
+        ],
+        "entity_original": {
+          "base64": "eyJjb3VudCI6MywibWF4X21vZGVsX2xlbiI6ODE5MiwidG9rZW5zIjpbMTAxLDEwMiwxMDNdLCJ0b2tlbl9zdHJzIjpudWxsfQ==",
+          "bytes": 73,
+          "sha256": "a4c0501426395e7f23cfcc60394f62599065a24443c2cf47f869d896c8b1e5be"
+        },
+        "entity_sent": {
+          "base64": "eyJjb3VudCI6MywibWF4X21vZGVsX2xlbiI6ODE5MiwidG9rZW5zIjpbMTAxLDEwMiwxMDNdLCJ0b2tlbl9zdHJzIjpudWxsfQ==",
+          "bytes": 73,
+          "sha256": "a4c0501426395e7f23cfcc60394f62599065a24443c2cf47f869d896c8b1e5be"
+        },
+        "wire": {
+          "base64": "SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb247IGNoYXJzZXQ9dXRmLTgNCkNvbm5lY3Rpb246IGNsb3NlDQpDb250ZW50LUxlbmd0aDogNzMNCg0KeyJjb3VudCI6MywibWF4X21vZGVsX2xlbiI6ODE5MiwidG9rZW5zIjpbMTAxLDEwMiwxMDNdLCJ0b2tlbl9zdHJzIjpudWxsfQ==",
+          "bytes": 178,
+          "sha256": "c86f6c48cdb7e1cc74f817e8a9dc1660c9b08fb13fdd281229ed2fcc76c28314"
+        },
+        "socket_writes": [
+          {
+            "base64": "SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb247IGNoYXJzZXQ9dXRmLTgNCkNvbm5lY3Rpb246IGNsb3NlDQpDb250ZW50LUxlbmd0aDogNzMNCg0KeyJjb3VudCI6MywibWF4X21vZGVsX2xlbiI6ODE5MiwidG9rZW5zIjpbMTAxLDEwMiwxMDNdLCJ0b2tlbl9zdHJzIjpudWxsfQ==",
+            "bytes": 178,
+            "sha256": "c86f6c48cdb7e1cc74f817e8a9dc1660c9b08fb13fdd281229ed2fcc76c28314"
+          }
+        ],
+        "close_after_writes": true,
+        "framing": "length",
+        "delay_between_writes_ms": 0
+      }
+    },
+    {
+      "role": "generate",
+      "expected_method": "POST",
+      "expected_path": "/v1/chat/completions",
+      "request_checks": [
+        "strict_utf8_json",
+        "selected_vllm_wire_schema",
+        "current_packet_messages",
+        "no_tool_or_arbitrary_template"
+      ],
+      "response": {
+        "status": 200,
+        "headers": [
+          [
+            "Content-Type",
+            "application/json; charset=utf-8"
+          ],
+          [
+            "Connection",
+            "close"
+          ],
+          [
+            "Content-Length",
+            "639"
+          ]
+        ],
+        "entity_original": {
+          "base64": "eyJpZCI6ImNoYXRjbXBsLWF1dGhvcmVkLXN0dWIiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjowLCJtb2RlbCI6ImxsbTAtcXdlbjMtMDZiIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJhbnN3ZXJfdHlwZVwiOlwiYW5zd2VyXCIsXCJjbGFpbXNcIjpbe1widGV4dFwiOlwi5pyq5pS25Yiw5o+Q56S65pe25YWI5p+l6K+i5Y6f5pON5L2cSUTjgIJcIixcImNpdGF0aW9uc1wiOlt7XCJldmlkZW5jZV9pZFwiOlwicmVjZWlwdC1hY2s6cjE6YzBcIixcInF1b3RlXCI6XCLkv53lrZjlm57miafkuKLlpLHml7bvvIzlhYjnlKjljp/mnaXnmoTmk43kvZxJROafpeivoue7k+aenOOAglwifV19XSxcImZvbGxvd191cFwiOlwiXCJ9IiwicmVhc29uaW5nIjoi5q2k5a2X5q615pWF5oSP6L+d5Y+N5omA6YCJ5YWz6ZetdGhpbmtpbmfphY3nva4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJzdG9wX3JlYXNvbiI6bnVsbCwidG9rZW5faWRzIjpbMjAxLDIwMl19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MywiY29tcGxldGlvbl90b2tlbnMiOjIsInRvdGFsX3Rva2VucyI6NX0sInByb21wdF90b2tlbl9pZHMiOlsxMDEsMTAyLDEwM119",
+          "bytes": 639,
+          "sha256": "cec0eb37b9079154faa35bb7297e49eaa0783a4acda24d53a92e2e56713c87ae"
+        },
+        "entity_sent": {
+          "base64": "eyJpZCI6ImNoYXRjbXBsLWF1dGhvcmVkLXN0dWIiLCJvYmplY3QiOiJjaGF0LmNvbXBsZXRpb24iLCJjcmVhdGVkIjowLCJtb2RlbCI6ImxsbTAtcXdlbjMtMDZiIiwiY2hvaWNlcyI6W3siaW5kZXgiOjAsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJhbnN3ZXJfdHlwZVwiOlwiYW5zd2VyXCIsXCJjbGFpbXNcIjpbe1widGV4dFwiOlwi5pyq5pS25Yiw5o+Q56S65pe25YWI5p+l6K+i5Y6f5pON5L2cSUTjgIJcIixcImNpdGF0aW9uc1wiOlt7XCJldmlkZW5jZV9pZFwiOlwicmVjZWlwdC1hY2s6cjE6YzBcIixcInF1b3RlXCI6XCLkv53lrZjlm57miafkuKLlpLHml7bvvIzlhYjnlKjljp/mnaXnmoTmk43kvZxJROafpeivoue7k+aenOOAglwifV19XSxcImZvbGxvd191cFwiOlwiXCJ9IiwicmVhc29uaW5nIjoi5q2k5a2X5q615pWF5oSP6L+d5Y+N5omA6YCJ5YWz6ZetdGhpbmtpbmfphY3nva4ifSwiZmluaXNoX3JlYXNvbiI6InN0b3AiLCJzdG9wX3JlYXNvbiI6bnVsbCwidG9rZW5faWRzIjpbMjAxLDIwMl19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MywiY29tcGxldGlvbl90b2tlbnMiOjIsInRvdGFsX3Rva2VucyI6NX0sInByb21wdF90b2tlbl9pZHMiOlsxMDEsMTAyLDEwM119",
+          "bytes": 639,
+          "sha256": "cec0eb37b9079154faa35bb7297e49eaa0783a4acda24d53a92e2e56713c87ae"
+        },
+        "wire": {
+          "base64": "SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb247IGNoYXJzZXQ9dXRmLTgNCkNvbm5lY3Rpb246IGNsb3NlDQpDb250ZW50LUxlbmd0aDogNjM5DQoNCnsiaWQiOiJjaGF0Y21wbC1hdXRob3JlZC1zdHViIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MCwibW9kZWwiOiJsbG0wLXF3ZW4zLTA2YiIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50Ijoie1wiYW5zd2VyX3R5cGVcIjpcImFuc3dlclwiLFwiY2xhaW1zXCI6W3tcInRleHRcIjpcIuacquaUtuWIsOaPkOekuuaXtuWFiOafpeivouWOn+aTjeS9nElE44CCXCIsXCJjaXRhdGlvbnNcIjpbe1wiZXZpZGVuY2VfaWRcIjpcInJlY2VpcHQtYWNrOnIxOmMwXCIsXCJxdW90ZVwiOlwi5L+d5a2Y5Zue5omn5Lii5aSx5pe277yM5YWI55So5Y6f5p2l55qE5pON5L2cSUTmn6Xor6Lnu5PmnpzjgIJcIn1dfV0sXCJmb2xsb3dfdXBcIjpcIlwifSIsInJlYXNvbmluZyI6IuatpOWtl+auteaVheaEj+i/neWPjeaJgOmAieWFs+mXrXRoaW5raW5n6YWN572uIn0sImZpbmlzaF9yZWFzb24iOiJzdG9wIiwic3RvcF9yZWFzb24iOm51bGwsInRva2VuX2lkcyI6WzIwMSwyMDJdfV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjMsImNvbXBsZXRpb25fdG9rZW5zIjoyLCJ0b3RhbF90b2tlbnMiOjV9LCJwcm9tcHRfdG9rZW5faWRzIjpbMTAxLDEwMiwxMDNdfQ==",
+          "bytes": 745,
+          "sha256": "9733a9aca43b6f58bba6f4265e65e7cd64e15588976691010d3fefaafbfca134"
+        },
+        "socket_writes": [
+          {
+            "base64": "SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb247IGNoYXJzZXQ9dXRmLTgNCkNvbm5lY3Rpb246IGNsb3NlDQpDb250ZW50LUxlbmd0aDogNjM5DQoNCnsiaWQiOiJjaGF0Y21wbC1hdXRob3JlZC1zdHViIiwib2JqZWN0IjoiY2hhdC5jb21wbGV0aW9uIiwiY3JlYXRlZCI6MCwibW9kZWwiOiJsbG0wLXF3ZW4zLTA2YiIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50Ijoie1wiYW5zd2VyX3R5cGVcIjpcImFuc3dlclwiLFwiY2xhaW1zXCI6W3tcInRleHRcIjpcIuacquaUtuWIsOaPkOekuuaXtuWFiOafpeivouWOn+aTjeS9nElE44CCXCIsXCJjaXRhdGlvbnNcIjpbe1wiZXZpZGVuY2VfaWRcIjpcInJlY2VpcHQtYWNrOnIxOmMwXCIsXCJxdW90ZVwiOlwi5L+d5a2Y5Zue5omn5Lii5aSx5pe277yM5YWI55So5Y6f5p2l55qE5pON5L2cSUTmn6Xor6Lnu5PmnpzjgIJcIn1dfV0sXCJmb2xsb3dfdXBcIjpcIlwifSIsInJlYXNvbmluZyI6IuatpOWtl+auteaVheaEj+i/neWPjeaJgOmAieWFs+mXrXRoaW5raW5n6YWN572uIn0sImZpbmlzaF9yZWFzb24iOiJzdG9wIiwic3RvcF9yZWFzb24iOm51bGwsInRva2VuX2lkcyI6WzIwMSwyMDJdfV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjMsImNvbXBsZXRpb25fdG9rZW5zIjoyLCJ0b3RhbF90b2tlbnMiOjV9LCJwcm9tcHRfdG9rZW5faWRzIjpbMTAxLDEwMiwxMDNdfQ==",
+            "bytes": 745,
+            "sha256": "9733a9aca43b6f58bba6f4265e65e7cd64e15588976691010d3fefaafbfca134"
+          }
+        ],
+        "close_after_writes": true,
+        "framing": "length",
+        "delay_between_writes_ms": 0
+      }
+    }
+  ],
+  "controls": {},
+  "expected": {
+    "stop_reason": "backend_reasoning",
+    "transport_state": "complete_response",
+    "draft_present": false,
+    "model_calls": 0,
+    "generation_http_requests": 1,
+    "notes_count": 0,
+    "automatic_retries": 0,
+    "server_cleanup": "unknown"
+  },
+  "scope": "Protocol handling only; a passed fixture does not establish real model quality, tokenization, speed or service ABI."
+}

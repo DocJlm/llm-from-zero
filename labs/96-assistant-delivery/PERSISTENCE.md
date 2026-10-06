@@ -14,9 +14,10 @@
 
 ## 一个业务数据库
 
-表至少包括metadata、policy、document_revisions/current_documents、tasks、requests、attempts、events、packets、raw_artifacts、checks、drafts、notes/note_revisions、operations和reviews。规范JSON和原始BLOB随同记录存储，避免依靠一个先写JSON文件、后改数据库的未定义双写。
+表至少包括metadata、configurations/current_configuration、policy、document_revisions/current_documents、tasks、requests、attempts、events、packets、raw_artifacts、checks、drafts、notes/note_revisions、operations和reviews。规范JSON和原始BLOB随同记录存储，避免依靠一个先写JSON文件、后改数据库的未定义双写。
 
 - metadata：应用Schema版本、创建身份；未知版本拒写，不能用默认值悄悄迁移。
+- configurations：完整有效Config按摘要保留，当前指针与model_configure回执同事务更新；owner不可改。尝试只引用已保存的配置摘要，不能只有一个无法还原的hash。
 - 资料：原text/字节摘要、修订/集合、当前指针；策略与导入在一个事务变更。
 - attempts/events：每个实际阶段起止及终态，同一attempt下seq唯一；校验累计事件和所指原件。
 - packets/checks/drafts：各自身份与规范摘要，外键绑定已接受尝试；模型不能自行提供可替代的包。
@@ -37,4 +38,4 @@
 
 准备在作者检查器中注入：attempt创建后未发出、发送边界后中断、原体只到一半、候选检查前中断、笔记事务BEGIN后、写入后COMMIT前、COMMIT后回包前，以及坏JSON/缺摘要/未知版本。每次仅影响专用临时工作目录，保存首次失败和恢复结果；不假装断电或磁盘物理故障实测。
 
-笔记事务内的一个进程退出和一次明确回滚属于不同输入；需要分别检查重开后效果和回执。权限/资料变更也用具体操作顺序表示，不能只写一个“stale”标签。完整逐例原件尚需与fixtures一并闭合后冻结。
+笔记事务内的一个进程退出和一次明确回滚属于不同输入；需要分别检查重开后效果和回执。权限/资料变更也用具体操作顺序表示，不能只写一个“stale”标签。具体输入在fixtures/state，实际执行结果须在实现后另存。

@@ -1,0 +1,62 @@
+{
+  "case_id": "S09",
+  "purpose": "活动writer不能靠删锁绕过",
+  "initial": "fresh default workspace in dedicated temporary directory",
+  "setup": [
+    {
+      "action": "create_task",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-state",
+        "task_id": "state-task",
+        "title": "状态故障案例"
+      },
+      "name": "task"
+    },
+    {
+      "action": "ask_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "state-request",
+        "task_id": "state-task",
+        "query": "保存回执丢失",
+        "collections": [
+          "course"
+        ],
+        "top_k": 3,
+        "mode": "extract"
+      },
+      "name": "ask"
+    }
+  ],
+  "target_operation": {
+    "action": "reopen_or_second_writer",
+    "input": {},
+    "name": "target"
+  },
+  "fault": {
+    "private_harness_hook": "writer_lock_held",
+    "action": "start_second_owned_writer",
+    "never_exposed_to_user_request": true
+  },
+  "recovery": [
+    {
+      "action": "read_error_and_preserved_database_identity"
+    }
+  ],
+  "expected": {
+    "second_writer_error": "workspace_busy",
+    "first_writer_untouched": true,
+    "lock_file_deleted": false
+  },
+  "not_a_power_loss_or_disk_hardware_test": true,
+  "controls": {
+    "first_writer_remains_alive_holding_lock": true,
+    "second_writer_started_only_after_actual_lock_ready_marker": true,
+    "never_delete_lock_file": true
+  },
+  "status": "author_input_not_executed",
+  "model_calls_expected": 0
+}

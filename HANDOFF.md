@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active。1513/源码入口e465c34、1514初始研究505bc61、教材复读36c1592、运行接口8914c17已私有同步；站点224+7。本轮创建Lab96核心输入目录：统一合同/HTTP/持久化设计，app Schema51定义/31根分支，14原创资料6521 B，28核心案例及12明确作者重放原件。0238dd仅静态核形状/字节/引用通过，45输入身份；案例实际执行0，无应用/HTTP/SQLite/模型/网页运行。详细见research/application-delivery-research-acceptance-v4.json与core-input-author-review.md。下一步补网络/进程/SQLite故障原件、CLI/HTTP包装、发行与网页验收、CPU至多GPU完整设计，核后私有冻结，再实现Lab96完整助手；现有Lab96输入目录但无实现，1514无正文。整书16/17、模型专题、全书阅读/独立审阅与公开门槛仍待；持续PRIVATE commit/push。下方保留迁移历史。
+> **2026-10-06续作定位**：Goal active。1513/源码入口e465c34、1514研究505bc61/36c1592/8914c17、核心输入857ce88已PRIVATE同步；站点224+7。现Lab96完整输入v1冻结：147文件，freeze25207 B/SHA16b3cd1286a3b7e7b4c48f4bcabbb72fee5c83ec349250797f3c8f8a2e2ec324；core29/network38/worker12/state12/frontend21/product8共120作者案例，32模型profile-case设计。ab2166/6fc0e7仅静态通过，5edd41核冻结身份；实际案例/模型/HTTP/SQLite/网页执行0，无应用实现。当前见research/application-delivery-research-acceptance-v5.json及freeze-author-review.md。下一步直接实现安装包/共享运行层/CLI/Vue并执行冻结输入、保存真实失败与结果；不改v1期望来迎合输出，独立复核仍待。随后1514八节六题/接入验证；16/17、模型专题、全书阅读/独立审阅与最终公开门槛不变。持续私有commit/push；下方保留迁移历史。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

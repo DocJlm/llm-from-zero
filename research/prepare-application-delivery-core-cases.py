@@ -4,14 +4,16 @@ import base64
 import copy
 import hashlib
 import json
+import sys
 
 ROOT = Path("labs/96-assistant-delivery")
 PKG = ROOT / "src/llm_study_assistant"
 assert not (ROOT / "input-freeze.json").exists()
+REVISE = "--revise-unfrozen" in sys.argv
 
 
 def write(path, value):
-    assert not path.exists(), path
+    assert REVISE or not path.exists(), path
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes((json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode("utf-8"))
 
@@ -311,11 +313,23 @@ add("C28", "审核摘要不匹配时不把判断贴到另一份候选", base(ask
 ], [{"step": "bad_review", "error": "review_binding"}, {"effect": "reviews_count", "equals": 0}],
     "全零摘要是明确构造的错误输入，不是假称真实文件hash。")
 
+add("C29", "同owner的另一尝试原件也不能贴到当前尝试", base() + [
+    step("task_b", "create_task", task("task-b")),
+    step("ask_b", "ask_wait", ask(name="request-b", task_id="task-b", query="更新次数")),
+    step("wrong_artifact", "read_attempt", {"attempt_id": result("ask_a.attempt.attempt_id"),
+         "artifact_id": result("ask_b.check.candidate_artifact_id")}),
+], [{"step": "wrong_artifact", "error": "artifact_scope"}],
+    "不只检查owner，还须核artifact所属attempt，避免把另一份原件误标成当前执行证据。")
+
 index = {"schema_version": "lab96.core-cases.v1", "status": "author_inputs_not_executed",
          "case_count": len(cases), "cases": [],
          "reference_rule": "$from only in runtime-returned ID/digest fields; dotted names traverse saved step outputs, no expressions/code evaluation.",
          "ask_wait_rule": "Submit the normal AskRequest, wait for its actual terminal attempt, then read AttemptView. Not a canned response.",
          "pending_groups": ["network byte/HTTP contracts", "process/SQLite fault injection", "wheel/frontend checks", "CPU/singleGPU/multiGPU real-model designs"]}
+if all((ROOT/"fixtures"/(g+"-index.json")).exists() for g in ["network","worker","state","frontend","product"]) and (ROOT/"model-design.json").exists():
+    index["pending_groups_at_initial_authoring"] = index.pop("pending_groups")
+    index["pending_groups"] = []
+    index["supplement_groups"] = "network/worker/state/frontend/product indexes and model-design.json; all remain unexecuted."
 for case in cases:
     name = case["case_id"].lower() + ".json"
     path = ROOT / "fixtures/core" / name

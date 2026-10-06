@@ -1,0 +1,79 @@
+{
+  "case_id": "S08",
+  "purpose": "模型可能发送后父进程退出",
+  "initial": "fresh default workspace in dedicated temporary directory",
+  "setup": [
+    {
+      "action": "create_task",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-state",
+        "task_id": "state-task",
+        "title": "状态故障案例"
+      },
+      "name": "task"
+    },
+    {
+      "action": "start_owned_loopback_stub",
+      "input": {
+        "network_case": "N29",
+        "hold_ms": 5000
+      },
+      "name": "stub"
+    },
+    {
+      "name": "profile",
+      "action": "configure_stub_profile",
+      "profile_template": "../../src/llm_study_assistant/data/vllm-profile.example.json",
+      "set_port_from": "stub.port",
+      "uses_trusted_ModelConfigure_not_question_fields": true
+    }
+  ],
+  "target_operation": {
+    "action": "ask_wait",
+    "input": {
+      "schema_version": "lab96.v1",
+      "kind": "ask",
+      "request_id": "state-request",
+      "task_id": "state-task",
+      "query": "保存回执丢失",
+      "collections": [
+        "course"
+      ],
+      "top_k": 3,
+      "mode": "generate"
+    },
+    "name": "target"
+  },
+  "fault": {
+    "private_harness_hook": "generation_after_grant_before_end",
+    "action": "flush_marker_then_os_exit_73",
+    "never_exposed_to_user_request": true
+  },
+  "recovery": [
+    {
+      "action": "confirm_owned_process_terminal"
+    },
+    {
+      "action": "reopen_same_workspace"
+    },
+    {
+      "action": "read_attempt_by_request_id",
+      "request_id": "state-request"
+    },
+    {
+      "action": "assert_no_automatic_generation_or_save"
+    }
+  ],
+  "expected": {
+    "attempt_status_after_recovery": "interrupted",
+    "transport_state": "submitted_unknown",
+    "business_DB_writes_by_network_child": 0,
+    "recovery_generation_requests": 0,
+    "server_cleanup": "unknown"
+  },
+  "not_a_power_loss_or_disk_hardware_test": true,
+  "status": "author_input_not_executed",
+  "model_calls_expected": 0
+}

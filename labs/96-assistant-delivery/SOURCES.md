@@ -11,3 +11,5 @@ Datawhale hello-agents第13/16章及配套材料实际复读记录在application
 网站继续使用easy-vibe衍生VitePress/Vue架构，具体已有复用来源及修改说明见根THIRD_PARTY_NOTICES.md；独立包采用的组件和样式须在实现时逐项登记，不宣称当前空目录已有UI。
 
 模型权重不随应用包分发，不自动下载。固定Qwen3原模型与vLLM/Transformers各自许可和输入身份分别记录在模型实验设计；本轮没有下载或运行模型。
+
+网络补充范围见research/reading/application-delivery-system-source-ledger.json：Python3.13 http.client正文全文、本地3.13.7四个完整方法，PyTorch官方cu128仅两个wheel链接/SHA，已有进程/启动器笔记及vLLM元数据限定回读。图表、链接目标和安装/ABI不因此算已读或已验。完整输入冻结在input-freeze.json；本来源说明允许随真实实现继续补采用路径，不替代冻结规范。

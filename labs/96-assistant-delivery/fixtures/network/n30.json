@@ -1,0 +1,49 @@
+{
+  "case_id": "N30",
+  "status": "author_protocol_input_not_executed",
+  "attribution": "All token IDs, usage, created=0 and completion text are authored protocol-stub values, not tokenizer/model measurements.",
+  "purpose": "预检连接前已确认端口无监听",
+  "application_request": {
+    "schema_version": "lab96.v1",
+    "kind": "ask",
+    "request_id": "n30-request",
+    "task_id": "network-task",
+    "query": "保存回执丢失",
+    "collections": [
+      "course"
+    ],
+    "top_k": 3,
+    "mode": "generate"
+  },
+  "setup": {
+    "fresh_workspace": true,
+    "corpus_path": "../../src/llm_study_assistant/data/course-pack.json",
+    "policy_path": "../../src/llm_study_assistant/data/default-policy.json",
+    "config_path": "../../src/llm_study_assistant/data/default-config.json",
+    "profile_template_path": "../../src/llm_study_assistant/data/vllm-profile.example.json",
+    "profile_port_binding": "actual owned_stub.bound_port; no arbitrary URL",
+    "configure_model": "trusted ModelConfigure with initial.config_sha256 CAS, using full profile template except the actual port",
+    "task_request": {
+      "schema_version": "lab96.v1",
+      "kind": "task_create",
+      "operation_id": "network-create",
+      "task_id": "network-task",
+      "title": "明确标为协议替身的作者案例"
+    }
+  },
+  "exchanges": [],
+  "controls": {
+    "before_tokenize": "reserve_port_then_close_listener_and_confirm"
+  },
+  "expected": {
+    "stop_reason": "tokenize_not_sent",
+    "transport_state": "not_sent",
+    "draft_present": false,
+    "model_calls": 0,
+    "generation_http_requests": 0,
+    "notes_count": 0,
+    "automatic_retries": 0,
+    "server_cleanup": "not_requested"
+  },
+  "scope": "Protocol handling only; a passed fixture does not establish real model quality, tokenization, speed or service ABI."
+}

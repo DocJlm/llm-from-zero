@@ -1,0 +1,64 @@
+{
+  "case_id": "S11",
+  "purpose": "已保存原件摘要坏了不补造恢复",
+  "initial": "fresh default workspace in dedicated temporary directory",
+  "setup": [
+    {
+      "action": "create_task",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-state",
+        "task_id": "state-task",
+        "title": "状态故障案例"
+      },
+      "name": "task"
+    },
+    {
+      "action": "ask_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "state-request",
+        "task_id": "state-task",
+        "query": "保存回执丢失",
+        "collections": [
+          "course"
+        ],
+        "top_k": 3,
+        "mode": "extract"
+      },
+      "name": "ask"
+    }
+  ],
+  "target_operation": {
+    "name": "target",
+    "action": "read_attempt_after_reopen",
+    "input": {
+      "attempt_id": {
+        "$from": "ask.attempt.attempt_id"
+      }
+    }
+  },
+  "fault": {
+    "private_harness_hook": "workspace_closed",
+    "action": "mutate_one_saved_artifact_byte_keep_digest",
+    "never_exposed_to_user_request": true
+  },
+  "recovery": [
+    {
+      "action": "read_specific_attempt_integrity_error"
+    },
+    {
+      "action": "assert_original_database_preserved"
+    }
+  ],
+  "expected": {
+    "error": "artifact_integrity",
+    "database_preserved": true,
+    "invented_completed_result": false
+  },
+  "not_a_power_loss_or_disk_hardware_test": true,
+  "status": "author_input_not_executed",
+  "model_calls_expected": 0
+}

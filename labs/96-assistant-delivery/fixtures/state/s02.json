@@ -1,0 +1,80 @@
+{
+  "case_id": "S02",
+  "purpose": "写内容和回执但COMMIT前退出",
+  "initial": "fresh default workspace in dedicated temporary directory",
+  "setup": [
+    {
+      "action": "create_task",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "task_create",
+        "operation_id": "create-state",
+        "task_id": "state-task",
+        "title": "状态故障案例"
+      },
+      "name": "task"
+    },
+    {
+      "action": "ask_wait",
+      "input": {
+        "schema_version": "lab96.v1",
+        "kind": "ask",
+        "request_id": "state-request",
+        "task_id": "state-task",
+        "query": "保存回执丢失",
+        "collections": [
+          "course"
+        ],
+        "top_k": 3,
+        "mode": "extract"
+      },
+      "name": "ask"
+    }
+  ],
+  "target_operation": {
+    "action": "save_note",
+    "input": {
+      "schema_version": "lab96.v1",
+      "kind": "save_note",
+      "operation_id": "state-save",
+      "task_id": "state-task",
+      "draft_id": {
+        "$from": "ask.draft.draft_id"
+      },
+      "note_id": "state-note",
+      "expected_revision": 0,
+      "title": "状态案例笔记",
+      "annotation": "作者输入，不是已完成写入。"
+    },
+    "name": "target"
+  },
+  "fault": {
+    "private_harness_hook": "note_before_commit",
+    "action": "flush_marker_then_os_exit_73",
+    "never_exposed_to_user_request": true
+  },
+  "recovery": [
+    {
+      "action": "confirm_owned_process_terminal"
+    },
+    {
+      "action": "reopen_same_workspace"
+    },
+    {
+      "action": "query_original_operation",
+      "operation_id": "state-save"
+    },
+    {
+      "action": "inspect_note_history",
+      "note_id": "state-note"
+    }
+  ],
+  "expected": {
+    "note_revisions": 0,
+    "receipt_present": false,
+    "recovery_does_not_repeat_save": true
+  },
+  "not_a_power_loss_or_disk_hardware_test": true,
+  "status": "author_input_not_executed",
+  "model_calls_expected": 0
+}

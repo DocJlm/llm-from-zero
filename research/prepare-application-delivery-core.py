@@ -169,7 +169,10 @@ defs["RawArtifact"] = record("raw_artifact", {
     "artifact_id": ID, "attempt_id": ID,
     "role": enum("tokenize_request", "tokenize_response", "generation_request", "generation_response", "fixture_candidate", "extracted_candidate"),
     "sha256": SHA, "byte_count": integer(0, 1048576), "complete": {"type": "boolean"},
-    "media_type": text(80), "http_status": nullable(integer(100, 599)),
+    "media_type": nullable(text(80)), "http_status": nullable(integer(100, 599)),
+    "headers": nullable(array({"type": "array", "prefixItems": [text(128), text(2048, 0)],
+                               "items": False, "minItems": 2, "maxItems": 2}, 32)),
+    "headers_complete": {"type": "boolean"},
 })
 layer = obj({
     "layer": enum("backend", "parse", "schema", "binding", "citations", "current_sources"),
@@ -304,11 +307,14 @@ defs["AttemptView"] = record("attempt_view", {
     "attempt": ref("Attempt"), "visibility": enum("current", "historical", "redacted"),
     "redaction_reason": nullable(text(80)), "packet": nullable(ref("Packet")),
     "check": nullable(ref("Check")), "draft": nullable(ref("Draft")),
-    "review": nullable(ref("Review")), "events": array(ref("Event"), 10000),
+    "review": nullable(ref("Review")), "events": array(ref("Event"), 128),
+    "next_event_seq": integer(0, 10000), "events_complete": {"type": "boolean"},
+    "artifacts": array(ref("RawArtifact"), 16), "requested_artifact": nullable(ref("ArtifactView")),
 })
 defs["AttemptView"]["allOf"] = [{
     "if": {"properties": {"visibility": {"const": "redacted"}}, "required": ["visibility"]},
-    "then": {"properties": {name: {"type": "null"} for name in ["packet", "check", "draft", "review"]}},
+    "then": {"properties": {**{name: {"type": "null"} for name in ["packet", "check", "draft", "review", "requested_artifact"]},
+                            "artifacts": {"maxItems": 0}, "redaction_reason": text(80)}},
 }]
 defs["RetrievalConfig"] = record("retrieval_config", {
     "chunker": obj({"paragraph_delimiter": {"const": "\n\n"}, "max_codepoints": {"const": 600}}),
@@ -329,6 +335,10 @@ fixed_limits = {
     "json_container_depth": 16, "run_timeout_ms": 180000, "socket_timeout_ms": 10000,
     "parent_poll_ms": 50, "max_queued": 4, "tokenize_requests": 6, "context_cap": 8192,
     "output_reserve": 512, "automatic_retries": 0, "sqlite_busy_ms": 2000,
+    "worker_frame_bytes": 16384, "worker_stdout_bytes": 3145728, "worker_stderr_bytes": 65536,
+    "worker_frames": 4096, "worker_body_chunk_bytes": 4096, "event_page_size": 128,
+    "list_page_size_max": 100, "worker_terminate_grace_ms": 2000, "worker_kill_wait_ms": 5000,
+    "upstream_header_bytes": 4096, "upstream_header_count": 32,
 }
 defs["Limits"] = record("limits", {"values": obj({name: {"const": value} for name, value in fixed_limits.items()})})
 defs["PromptTemplate"] = record("prompt_template", {
@@ -365,17 +375,51 @@ defs["NoteView"]["allOf"] = [{
     "else": {"properties": {"note": ref("Note"), "redaction_reason": {"type": "null"}}},
 }]
 defs["RuntimeStatus"] = record("runtime_status", {
-    "app_version": text(64), "actor_id": ID, "code_manifest_sha256": SHA,
+    "app_version": text(64), "actor_id": ID, "code_manifest_sha256": SHA, "config_sha256": SHA,
+    "frontend_binding": nullable(obj({"host": {"const": "127.0.0.1"}, "port": integer(1, 65535)})),
     "index_sha256": SHA, "policy_revision": integer(1, 1000000000),
     "active_attempt_id": nullable(ID), "queued_count": integer(0, 4),
     "capabilities": obj({"extract": {"const": True}, "generate_configured": {"type": "boolean"},
                          "replay_cli": {"const": True}, "read_only": {"type": "boolean"}}),
 })
+defs["ArtifactView"] = obj({
+    "metadata": ref("RawArtifact"),
+    "body_base64": {"type": "string", "maxLength": 1398104,
+                    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"},
+})
+defs["Cursor"] = nullable({"type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[A-Za-z0-9_-]+$"})
+defs["TaskPage"] = record("task_page", {"items": array(ref("Task"), 100), "next_cursor": ref("Cursor")})
+defs["AttemptSummary"] = obj({
+    "attempt_id": ID, "task_id": ID, "mode": enum("extract", "generate", "replay_fixture"),
+    "status": enum("queued", "running", "completed", "failed", "cancelled", "interrupted"),
+    "accepted_at_us": TM, "stop_reason": nullable(text(80)),
+})
+defs["AttemptPage"] = record("attempt_page", {"items": array(ref("AttemptSummary"), 100), "next_cursor": ref("Cursor")})
+defs["NoteSummary"] = obj({
+    "note_id": ID, "task_id": ID, "revision": integer(1, 1000000000), "title": nullable(text(160)),
+    "origin": enum("extract", "generate", "replay_fixture"), "visibility": enum("current", "historical", "redacted"),
+    "created_at_us": TM,
+})
+defs["NoteSummary"]["allOf"] = [{
+    "if": {"properties": {"visibility": {"const": "redacted"}}, "required": ["visibility"]},
+    "then": {"properties": {"title": {"type": "null"}}},
+    "else": {"properties": {"title": text(160)}},
+}]
+defs["NotePage"] = record("note_page", {"items": array(ref("NoteSummary"), 100), "next_cursor": ref("Cursor")})
+defs["ModelConfigure"] = record("model_configure", {
+    "operation_id": ID, "expected_config_sha256": SHA, "generation_profile": nullable(ref("GenerationProfile")),
+})
+defs["Receipt"]["properties"]["operation_kind"]["enum"].append("model_configure")
+defs["DoctorReport"] = record("doctor_report", {
+    "status": enum("ready", "failed"), "package_manifest_sha256": nullable(SHA), "config_sha256": nullable(SHA),
+    "workspace_present": {"type": "boolean"}, "checks": array(obj({"name": text(80), "status": enum("passed", "failed", "not_run"), "code": nullable(text(80))}), 64),
+    "model_contacted": {"const": False},
+})
 
 schema = {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "urn:llm-from-zero:lab96:app:1",
-    "title": "Lab96 application objects - unfrozen author draft",
+    "title": "Lab96 application objects v1",
     "description": "Use a selected $defs schema. Shape validation does not establish ownership, digest equality, source support, transaction effects, current revisions or execution.",
     "oneOf": [ref(name) for name, value in defs.items() if value.get("properties", {}).get("kind")],
     "$defs": defs,
@@ -471,8 +515,11 @@ for name in ["vllm-wire.schema.json", "vllm-profile.schema.json"]:
         assert dest.read_bytes() == source.read_bytes()
     else:
         dest.write_bytes(source.read_bytes())
+profile_example = json.loads(Path("research/reading/application-delivery-drafts/vllm-profile.example.json").read_bytes())
+write(PKG / "data/vllm-profile.example.json", profile_example)
 write(ROOT / "input-origin.json", {
-    "status": "unfrozen_author_input_not_runtime_results", "created": "2026-10-06",
+    "status": "author_inputs_identity_locked_only_when_input_freeze_exists", "created": "2026-10-06",
+    "runtime_results_present": False,
     "corpus_authorship": "Original teaching examples by the book author; no actual training/service logs.",
     "upstream_snapshots_included": False, "model_outputs_included": False,
     "wire_schema_origin": "research/reading/application-delivery-drafts; unchanged bytes, still draft-v0 identifiers",

@@ -1,0 +1,64 @@
+{
+  "case_id": "W03",
+  "purpose": "序号跳跃",
+  "controlled_child": "test-only authored stdout peer; no model/HTTP/socket and no business DB",
+  "dynamic_substitution": "Only NONCE, OWNED_PID as int, EXPECTED_EXECUTABLE, EXPECTED_PREFIX from this actual Popen; OWNED_PID_PLUS_ONE is a deliberately wrong int; no arbitrary expressions.",
+  "frames": [
+    {
+      "version": 1,
+      "nonce": "{{NONCE}}",
+      "seq": 1,
+      "type": "ready",
+      "pid": "{{OWNED_PID}}",
+      "executable": "{{EXPECTED_EXECUTABLE}}",
+      "prefix": "{{EXPECTED_PREFIX}}"
+    },
+    {
+      "version": 1,
+      "nonce": "{{NONCE}}",
+      "seq": 4,
+      "type": "connected"
+    },
+    {
+      "version": 1,
+      "nonce": "{{NONCE}}",
+      "seq": 3,
+      "type": "headers",
+      "status": 200,
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Content-Length",
+          "2"
+        ]
+      ]
+    },
+    {
+      "version": 1,
+      "nonce": "{{NONCE}}",
+      "seq": 4,
+      "type": "body",
+      "base64": "e30="
+    },
+    {
+      "version": 1,
+      "nonce": "{{NONCE}}",
+      "seq": 5,
+      "type": "end",
+      "entity_bytes": 2,
+      "framing_complete": true
+    }
+  ],
+  "exit_code": 0,
+  "control": {},
+  "expected": {
+    "worker_result": "worker_protocol",
+    "remote_model_completion_proven": false
+  },
+  "grant_rule": "Peer must wait for one grant_send after connected; the frame list alone is not an accepted execution.",
+  "status": "author_input_not_executed",
+  "model_calls_expected": 0
+}

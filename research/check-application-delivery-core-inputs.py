@@ -7,6 +7,7 @@ import hashlib
 import json
 import math
 import re
+import sys
 
 from jsonschema import Draft202012Validator
 
@@ -35,6 +36,7 @@ data_defs = {
     "course-pack.json": "CorpusPack", "default-policy.json": "Policy", "default-config.json": "RuntimeConfig",
     "retrieval-config.json": "RetrievalConfig", "limits.json": "Limits", "prompt-template.json": "PromptTemplate",
     "replay-fixtures.json": "ReplayLibrary",
+    "vllm-profile.example.json": "GenerationProfile",
 }
 data = {}
 for filename, name in data_defs.items():
@@ -140,7 +142,7 @@ actions = {
     "review": "ReviewRequest", "import_documents": "CorpusImport", "update_policy": "PolicyUpdate",
     "recompute_wait": "RecomputeRequest", "submit_invalid_request": "AskRequest",
 }
-ref_fields = {"draft_id", "attempt_id", "source_attempt_id", "candidate_sha256", "expected_index_sha256"}
+ref_fields = {"draft_id", "attempt_id", "source_attempt_id", "candidate_sha256", "expected_index_sha256", "artifact_id"}
 case_index = json.loads((ROOT / "fixtures/core-index.json").read_bytes())
 input_count = invalid_count = ref_count = 0
 for item in case_index["cases"]:
@@ -186,7 +188,7 @@ for item in case_index["cases"]:
             assert step["action"] in {"read_note", "read_attempt", "close_and_reopen", "inspect_effect_counts"}
         seen.add(step["name"])
     assert case["expected"] and case["author_reason"]
-assert case_index["case_count"] == len(case_index["cases"]) == 28
+assert case_index["case_count"] == len(case_index["cases"]) == 29
 
 # Focused shape counterexamples: these are authored schema controls, not app records.
 six_claims = {
@@ -219,7 +221,7 @@ report = {
     "schema_definitions_checked": len(APP["$defs"]), "typed_root_alternatives": len(APP["oneOf"]),
     "packaged_data_files_shape_checked": len(data_defs), "original_documents": len(pack["documents"]),
     "source_chunks_enumerated_not_retrieved": len(chunks), "source_course_paths_exist": True,
-    "core_cases_authored": 28, "core_cases_executed": 0,
+    "core_cases_authored": len(case_index["cases"]), "core_cases_executed": 0,
     "step_inputs_shape_checked_including_intentional_invalid": input_count,
     "intentional_invalid_request_shapes_confirmed": invalid_count, "dynamic_result_references_checked": ref_count,
     "replay_raw_controls": raw_results, "six_extract_claims_allowed_but_model_rejected": True,
@@ -229,7 +231,7 @@ report = {
     "pending": case_index["pending_groups"] + ["full API wrapper/CLI contract consistency and package manifest", "author/independent review before implementation"],
     "files": files,
 }
-out = Path("research/application-delivery-core-input-validation.json")
+out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else Path("research/application-delivery-core-input-validation.json")
 assert not out.exists(), "Preserve previous checks; use a new report for repairs."
 out.write_bytes((json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 print(json.dumps({k: v for k, v in report.items() if k not in {"files", "replay_raw_controls"}}, ensure_ascii=False, indent=2))
