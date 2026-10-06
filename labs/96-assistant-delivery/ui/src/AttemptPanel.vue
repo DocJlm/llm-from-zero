@@ -32,7 +32,8 @@ function focusSource(id) {
       <span v-if="active" class="busy-dot" aria-hidden="true"></span>
       <span v-if="active">{{ attempt.status === 'queued' ? '等待前一个问题结束' : (stageLabels[lastStage] || '本地程序处理中') }}</span>
       <span v-else-if="attempt.status !== 'completed'">{{ errorLabels[attempt.stop_reason] || '本次尝试未完成，可查看下方检查与原件。' }}</span>
-      <span v-else>材料和检查已记录，保存笔记是下一步操作。</span>
+      <span v-else-if="view.visibility === 'current'">材料和检查已记录，保存笔记是下一步操作。</span>
+      <span v-else>这次尝试已结束；当前可查看的内容见下方。</span>
       <button v-if="active" class="text-button" @click="emit('cancel')">取消这次尝试</button>
       <button v-else class="text-button" @click="emit('recompute')">用当前资料重新摘录</button>
     </div>

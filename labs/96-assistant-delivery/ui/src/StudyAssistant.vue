@@ -22,6 +22,9 @@ const active = computed(() => ['queued', 'running'].includes(view.value?.attempt
 const displayOrigin = n => ({ extract: '原文摘录', generate: '模型候选', replay_fixture: '固定响应' })[n]
 
 function clearError() { error.value = ''; errorCode.value = '' }
+function clearNoteEditor() {
+  noteTitle.value = ''; annotation.value = ''; saveIntent.value = null; savedReceipt.value = null; targetNote.value = null
+}
 function fail(exc) {
   if (exc.code === 'connection_changed') return
   error.value = exc.message || '无法连接本地程序。'; errorCode.value = exc.code || 'connection_error'
@@ -36,7 +39,9 @@ function disconnect(clear = true) {
   clearTimeout(pollTimer); connected.value = false; capability.value = ''
   status.value = null; tasks.value = []; notes.value = []; history.value = []
   taskId.value = ''; selectedAttempt.value = ''; view.value = null; noteView.value = null; rawView.value = null
-  saveIntent.value = null; savedReceipt.value = null; pendingAsk.value = null; entry.value = ''
+  clearNoteEditor(); pendingAsk.value = null; entry.value = ''; rawText.value = ''
+  query.value = ''; taskTitle.value = ''; mode.value = 'extract'; topK.value = 3
+  reviews.value = []; noClaimsReason.value = ''; reviewDraftId.value = ''; lastTerminal = ''
   if (clear) { clearError(); notice.value = '页面连接已断开。' }
 }
 async function loadTasks(more = false) {
@@ -73,12 +78,13 @@ async function readAttempt(id) {
 }
 async function chooseTask(task) {
   taskId.value = task.task_id; selectedAttempt.value = ''; view.value = null; noteView.value = null
-  savedReceipt.value = null; saveIntent.value = null; targetNote.value = null; pendingAsk.value = null
+  clearNoteEditor(); pendingAsk.value = null; rawView.value = null; rawText.value = ''
+  query.value = ''; mode.value = 'extract'; topK.value = 3
   await loadHistory()
 }
 async function chooseAttempt(id) {
   selectedAttempt.value = id; noteView.value = null; rawView.value = null
-  saveIntent.value = null; savedReceipt.value = null; targetNote.value = null
+  clearNoteEditor(); rawText.value = ''
   await readAttempt(id)
 }
 async function connect() {
@@ -128,7 +134,7 @@ async function ask(retry = false) {
     }
     const accepted = await api('/api/asks', pendingAsk.value)
     pendingAsk.value = null; selectedAttempt.value = accepted.attempt_id
-    rawView.value = null; savedReceipt.value = null; saveIntent.value = null; targetNote.value = null
+    rawView.value = null; rawText.value = ''; clearNoteEditor()
     await readAttempt(accepted.attempt_id); await loadHistory(); schedulePoll()
   })
 }
@@ -144,7 +150,7 @@ async function recompute() {
   await action(async () => {
     const id = selectedAttempt.value
     const accepted = await api(`/api/attempts/${id}/recompute`, requestObject('recompute', { request_id: makeId('request'), source_attempt_id: id, mode: 'extract' }))
-    selectedAttempt.value = accepted.attempt_id; savedReceipt.value = null; saveIntent.value = null; targetNote.value = null
+    selectedAttempt.value = accepted.attempt_id; clearNoteEditor(); rawView.value = null; rawText.value = ''
     await readAttempt(accepted.attempt_id); await loadHistory(); schedulePoll()
   })
 }

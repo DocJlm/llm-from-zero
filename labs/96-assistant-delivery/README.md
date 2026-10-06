@@ -1,27 +1,29 @@
 # Lab96：交付一个能排错的课程学习助手
 
-这是1514配套实验的制作目录。147份原输入保留。现已实现开发阶段的共用运行层、源码CLI、固定本地vLLM协议、恢复/容量控制、HTTP队列与Vue页面。同源码采用核心29/网络38/进程12/状态12/前台21共112个案例通过，另19项补充检查；两视口实际提问/来源/保存/修改/刷新重连已查。真实模型调用0。现有独立开发包完成P01/P02/P05作者侧构建/安装/CLI/坏Schema步骤；尚未完成其余5项产品检查、独立复核和1514正文，不把当前源码结果当成完整交付。
+这是《零基础入门大模型》1514的配套开发目录。可以安装独立Python包，通过命令行或本地Vue页面提出课程问题，查看原文、实际阶段和候选，再单独保存笔记与回执。默认原文摘录不需要模型、密钥或GPU。
 
-完成后，读者应能安装独立发行包，通过CLI或本地Vue页面提出新的课程问题，查看真实检索原文、请求阶段和生成/核查状态，保存笔记，再重新打开查看同一任务。默认原文摘录不需要模型、API密钥或GPU。明确选择本地模型生成时，才使用已配置的固定接口；固定响应重放用于教学回归，始终标明来源。
+目前8项产品输入已有作者侧执行证据；基础112案例保留各自源码身份。独立审阅、1514正文与书站集成仍待，不能把私有备份或作者检查当成完整首版验收。模型与真实分词器调用0；协议替身中的token IDs/usage/回答均为作者输入。
 
-- 合同与行为：CONTRACT.md、HTTP.md、PERSISTENCE.md。
-- 将随安装包提供的Schema、原创课程资料和算法参数：src/llm_study_assistant/schemas与data。
-- 作者回归输入：fixtures；不能被普通运行层读取以查表回答。
-- 来源与改造说明：SOURCES.md。上游快照不随包分发。
-- 进度及尚缺项：research/application-delivery-progress.md（仓库根下）。
+## 开始使用
 
-源码运行方式见IMPLEMENTATION.md；当前HTTP/界面实查、驱动失败与剩余范围见HTTP-AND-UI.md。147冻结文件的设计文字保留；修订身份见input-amendment-v2/v3/v4.json。安装身份与首次失败见DISTRIBUTION.md；现剩P03/P04/P06/P07/P08。原N29、容量和浏览器驱动失败保留，不改标通过。
-
-## 试运行已检查的开发包
-
-在本实验目录使用Python3.13、新建独立环境。下面采用v3归档；前两份归档保留失败证据，不作为当前安装入口。整体产品验收仍未结束。
+当前候选归档在`results/release-build-v6/`；其运行成员须与经过安装和网页检查的v5清单逐字节一致，身份以构建及接收报告为准。在本实验目录、Python 3.12或更新版本下，可用PowerShell创建读者环境：
 
 ```powershell
 python -m venv .reader-env
-.\.reader-env\Scripts\python.exe -m pip install .\results\release-build-v3\llm_study_assistant-0.1.0.dev1-py3-none-any.whl
+.\.reader-env\Scripts\python.exe -m pip install .\results\release-build-v6\llm_study_assistant-0.1.0.dev1-py3-none-any.whl
 .\.reader-env\Scripts\llm-study.exe doctor --workspace .\my-study --json
 .\.reader-env\Scripts\llm-study.exe init --workspace .\my-study
 .\.reader-env\Scripts\llm-study.exe serve --workspace .\my-study
 ```
 
-已有工作库不要再次init。按终端给出的本次地址打开页面，粘贴令牌；默认原文摘录不调用模型。Ctrl+C结束服务。当前安装版已验证CLI、资源与诊断；完整安装版网页验收继续进行，具体已执行/未执行范围见DISTRIBUTION.md。
+已有工作库不要再次init。打开启动终端给出的地址，粘贴本次令牌。页面刷新需要重新连接；终端Ctrl+C结束服务。完整操作、源码重建与排错见[INSTALL.md](INSTALL.md)。
+
+## 找到过程与依据
+
+- [PRODUCT-CHECKS.md](PRODUCT-CHECKS.md)：安装版键盘/两视口、CLI联动、撤权、取消、缺资产与首次失败；不把受控协议响应算模型质量。
+- [DISTRIBUTION.md](DISTRIBUTION.md)、[HTTP-AND-UI.md](HTTP-AND-UI.md)、[STATE-AND-LIMITS.md](STATE-AND-LIMITS.md)：分阶段身份、实际范围及历史失败。
+- [CONTRACT.md](CONTRACT.md)、[HTTP.md](HTTP.md)、[PERSISTENCE.md](PERSISTENCE.md)、[CLI.md](CLI.md)：冻结输入时的合同。其“未实现”文字保留历史状态，实际进度以上述记录为准。
+- `src/llm_study_assistant/schemas`与`data`：对象Schema、原创课程材料及算法参数；`fixtures`是作者检查输入，不供普通查询查表回答。
+- `input-freeze.json`锁定原147文件；`input-amendment-v2/v3/v4.json`保留测试期限、分层容量及只读笔记来源入口的明确修订。
+- [SOURCES.md](SOURCES.md)、[ui/SOURCES.md](ui/SOURCES.md)、包内`licenses`：来源、原许可与修改说明。上游快照和模型权重不随包分发。
+- [MODEL-DESIGN.md](MODEL-DESIGN.md)：CPU至多GPU的完整实验设计。此处没有把未执行计划写成实测结果。

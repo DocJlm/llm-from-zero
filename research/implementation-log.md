@@ -1103,3 +1103,7 @@ c68f97核8bb03fe干净，新增4网络模块并接共享运行层的预检、一
 ## 2026-10-06：Lab96独立分发与新环境CLI
 
 HTTP/UI已145e8de私有同步。新增46成员清单核验、12许可原件、pyproject/MANIFEST、独立stage npm ci/build→sdist→wheel和新venv检查。前两安装失败保留：清单文件/规范化对象摘要不一致（record_digest）与-I忽略PYTHONUTF8导致GBK输出。修复规范化清单与显式UTF-8；3b9571/8c25e3的v3 wheel664b2fbc…及独立安装闭环通过。P01/P02/P05作者侧：新问题原文位置、保存重开/回执、新导入命中、坏Schema复制包诊断/不回源；P02不是独立读者。定向源码core29/开发13/HTTP生命周期2通过（64352f58…），e1fb56核147输入/46成员/29AST/12许可与107结果3326631 B。剩P03/P04/P06/P07/P08安装版浏览器/取消、独立审阅/最终文档包/1514及整书余项；无模型/新通读/主站构建，Goal active，继续PRIVATE备份。
+
+## 2026-10-06：Lab96安装版作者产品检查闭合
+
+从7df67478续作；实查缺JS白屏并加静态未就绪提示，修复跨任务/断连旧编辑字段及遮盖视图措辞。installed-browser-v1保留165调用12图/超时未触发取消/错抄ID403；v2实际158调用9图，CLI同尝试、新问题保存/重开、两视口键盘审核与原件0→80横移、重启撤权与原件HTTP遮盖通过。受控慢正文下UI取消confirmed，4 B不完整、无新笔记、远端状态unknown；4本地worker真实新venv身份与退出核。真实serve命令Ctrl+C后子CLI0/端口关闭，外工具会话1保留。v5独立安装P01/P02/P05通过；v6补INSTALL/README/检查脚本，47包内文件与v5完全同字节，清单9b2c2d032dfec5c0f7708ba99d0f658cd16807466ebea69beed0dcb55d79a8ca。51a9a9核147原件/33AST/92结果5835989 B（含随后665c05临时目录清理观察）/25已看截图。8产品作者步骤已分项执行，非独立审查或真实模型；旧112基础案例未冒称同一wheel重跑。接收application-delivery-installed-product-acceptance-v1.json；下一步1514八节六题与独立复核/书站。Goal active，继续PRIVATE。
