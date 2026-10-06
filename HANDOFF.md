@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-06续作定位**：Goal active。1512已在edb67df完整接入并私有同步，223内容+7导航；Lab94的52/52+14检查、1251产物及模型0、1512的75公式/六答案/两视口网页验收均保留，不重跑。1513现已读完AgentDojo NeurIPS2024正式26页全文与26页图（SHA26a3f0426ee1d533e4dd9f62d1343a7a1d231fe718cfaf3a362cc7de829ae913），正文/21图/5表/附录A–F含Data card实读；保留工具数/表间数字/分母疑点，未执行上游或模型。已落盘application-boundaries-agentdojo-primary.md/ledger、acquisition清单及application-boundaries-intake-design.md八节六题与Lab95起步设计。下一步从research/application-boundaries-progress.md接续：当前工程来源完整接读、Datawhale相关材料排重与阅读、Lab95全输入/合同先冻结后实现；尚无1513正文或Lab95结果。1514及16/17编、模型专题与全书门槛继续；独立1503–1512和Lab94仍待，每批私有commit/push，完整首版前不公开。下方迁移正文保留历史断点。
+> **2026-10-06续作定位**：Goal active。1512已edb67df正式接入并私有同步，223内容+7导航；Lab94既有结果与1512网页验收不重跑。1513第一批cf05980已读AgentDojo正式26页全文/页图；第二批现完成Anthropic containment正文85行/27500字符与五图、Cookbook审核章560行/44 Cell及六输出重读/两图新读、easy-vibe安全中文附录217行复读与两组件等配套接读。旧easy-vibe-root-07台账已读该附录，manifest unread过时已修；本批新增独立教材0，四个配套全文路径新记录。c6efdd核19源对象身份、七清单条目/其余不变；全局汇总脚本对225条异构一手记录不兼容，未拿它宣称阅读总量，旧汇总保留。Lab95合同v1已落盘，三准入臂共享事实检查、固定人工提议不冒充模型闭环。下一步从research/reading/application-boundaries-lab-design.md补齐全部输入/schema/策略/逐例预期/CLI及模型资源设计，先私有冻结后实现；尚无Lab95目录或1513正文。见research/application-boundaries-progress.md与research-acceptance-v2.json。1514、16/17编、模型专题、全书验收和独立1503–1512/Lab94继续待办，持续私有commit/push，完整首版前不公开。下方迁移正文保留历史断点。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
