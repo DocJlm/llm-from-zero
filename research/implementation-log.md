@@ -1375,3 +1375,20 @@ CPU实际自动微分检查check_autograd.py：15输入、114项全部通过（7
 27b40a记录接收connector-source-and-processor-acceptance-v1.json，7398B/SHAea97a6403040afbacb011e0b9c82ad94e11f4e9488ec489af1aca21c738cac54：83采集身份、运行manifest22/11/11、8自有脚本语法、Lab100旧78冻结文件均核；acquisition原始状态不改。processor报告6055B/SHAcf34c6955fe523f8bbd5e10401016af2d4a33d62d3511d787f41c73f05b32efd，修订v2报告12849B/SHA29fb0dc6f8e92694afcd458a943b6d3f5f76288611ace6d4deabb87a56f00884。具体执行与失败边界见connector-processor-validation-v1.md。
 
 下一批完成CPU至多GPU固定模型完整协议，再写1604正文/推导/练习、原创交互及入站验证。网站228内容+7导航未改，本批未构建或重跑旧Lab；Datawhale唯一全文新增0，没有模型训练/推理结果。0b8801确认仓库仍PRIVATE，源快照/虚拟环境被忽略，整书Goal active。没有活跃执行/浏览器句柄；15编独立审阅已完成，16编扩展仍按原授权边界。完整首版验收后公开条件不变。
+
+
+## 1604固定模型完整协议、104输入记录与随机tiny HF检查（2026-10-13）
+
+上一轮460e67dc6ec584bc7d986e8e5bcd7aafcda899cf完成阅读与标签修订并私有push，属progress；b4503b本轮核干净工作树。本批新增labs/100-visual-language-connectors/REAL_MODEL_PROTOCOL.md与real-model-spec.json、real-model-inputs、real_model_io.py及prepare_real_inputs.py。0de34c按已固定b234b804检查点建立13小文件/3权重声明合同，复用12张Lab99原创图原件，24单图问答按source_group固定16/4/4，4条多图/无图/错误前提诊断单列；spec10492B/SHAee23a592e476582c5b63687ac7bc2ccef9d72e85c80c3e8f0576eea6f6a08a66。未把同程序几何图当现实泛化集。
+
+76ec84→51332→675a68正常exit0，实际离线处理两几何×(24训练格式+28推理格式)=104记录。固定fast tokenizer/processor核身份、每例图像顺序和576倍位置、图片展开后context、答案内容区间/EOS，右训左推padding，完整像素NPZ、ID/offset/label、两种整组batch和源码快照。输入长18–1177，单轮训练5目标。d98186实际14拒绝/CLI边界通过，原准备结果所有SHA保持；7B权重和模型未加载。
+
+35c298→95963→cf084a随机tiny HF模型CPU28项通过，报告5829B/SHA6c07d47e01c91acca21a820cf083477a6a6168969e62c4078336d9c9ce84f24d。Torch2.9.1+cpu/Transformers4.57.3、FP32/eager、seed1604，13360总参数/544连接器，随机权重和输入NPZ完整保存。手工视觉embedding替换/CE差0，冻结LM仍向projector输出传grad0.603072，四张量非零grad；非重入checkpoint梯度差0；SGD只改projector，no_grad反向RuntimeError保留；cache重算差3.72529e-8，生成两token、保留全前缀、视觉塔只调用一次。顺序模拟两rank2/3目标：全局分母四梯度最大差1.19209e-7，错误平均本地均值差0.2041945；没有进程组/通信，多GPU未跑。
+
+协议写全固定素材/评分分母、离线权重校验/加载、teacher forcing与56格生成、三种子20步适配/三对照/validation选checkpoint、冻结/激活checkpoint、资源存储与KV算术、单GPU测量矩阵、DDP全局目标归约、FSDP同质冻结包装和保存恢复。7,063,427,072参数的2字节payload与index声明吻合，仅算术不是显存实测。五段模型Python是语法核验，未执行预训练下载/推理/训练；输入及随机tiny执行另有证据，状态不混用。
+
+官方PyTorch2.9文档选读DDP输入/平均/no_sync和FSDP冻结/聚合/clip等段落；stable/main已指新版，未采为2.9 API。7eb2ad取得两HTML快照，manifest记录准确选读范围；没有标网页全文或FSDP2采用。162573第一次旧文件展示截断只作定位，55d436再定点核实际采用入口/数据；不增加重复原文阅读。
+
+21f57b接收research/connector-model-protocol-acceptance-v1.json，5357B/SHAe4086f37f88dc859d46e0802541558cef8485d0e0c9a34e463ec601532d0f76a，验证input/prepared/tiny三manifest13/213/8文件、104记录完整性/像素/标签、14拒绝与28tiny、6脚本和5代码块语法/本地链接，旧Lab10078冻结文件原样。具体范围见connector-model-protocol-validation-v1.md。本批完成设计与必要CPU合同检查，不是整章、模型质量或多GPU验收。
+
+下一批1604完整正文/推导/练习和原创交互、入站QA。网站228+7未改，未构建或重跑旧数学实验；无预训练权重/GPU/API，Datawhale唯一全文新增0。c00a1b再核仓库PRIVATE，249新文件约5.5MB均为原创代码/素材/证据，无上游快照/环境入Git。本轮执行句柄全部正常结束；15编独立审阅已完成，16编扩展仍按原授权边界，完整Goal active与首版全验收后公开条件不变。

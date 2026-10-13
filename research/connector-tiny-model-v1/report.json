@@ -1,0 +1,224 @@
+{
+  "created_utc": "2026-10-13T09:32:35.231496+00:00",
+  "status": "tiny_random_HF_CPU_contract_passed_not_pretrained_inference_or_DDP_execution",
+  "checks": [
+    {
+      "name": "patch shape excludes CLS",
+      "passed": true
+    },
+    {
+      "name": "projector preserves patch count",
+      "passed": true
+    },
+    {
+      "name": "five unshifted targets",
+      "passed": true
+    },
+    {
+      "name": "manual embedding replacement logits",
+      "passed": true,
+      "max_absolute_error": 0.0,
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    {
+      "name": "one shift causal loss",
+      "passed": true,
+      "max_absolute_error": 0.0,
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    {
+      "name": "exactly four projector tensors trainable",
+      "passed": true
+    },
+    {
+      "name": "frozen language model still passes input gradient",
+      "passed": true,
+      "gradient_norm": 0.6030720472335815
+    },
+    {
+      "name": "model.multi_modal_projector.linear_1.weight finite nonzero gradient",
+      "passed": true,
+      "norm": 0.4429757297039032
+    },
+    {
+      "name": "model.multi_modal_projector.linear_1.bias finite nonzero gradient",
+      "passed": true,
+      "norm": 0.14285331964492798
+    },
+    {
+      "name": "model.multi_modal_projector.linear_2.weight finite nonzero gradient",
+      "passed": true,
+      "norm": 0.3571636974811554
+    },
+    {
+      "name": "model.multi_modal_projector.linear_2.bias finite nonzero gradient",
+      "passed": true,
+      "norm": 2.7386703491210938
+    },
+    {
+      "name": "frozen weights have no grads",
+      "passed": true
+    },
+    {
+      "name": "model.multi_modal_projector.linear_1.weight two-rank token-weighted gradient",
+      "passed": true,
+      "max_absolute_error": 1.4901161193847656e-08,
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    {
+      "name": "model.multi_modal_projector.linear_1.bias two-rank token-weighted gradient",
+      "passed": true,
+      "max_absolute_error": 1.1175870895385742e-08,
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    {
+      "name": "model.multi_modal_projector.linear_2.weight two-rank token-weighted gradient",
+      "passed": true,
+      "max_absolute_error": 1.1175870895385742e-08,
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    {
+      "name": "model.multi_modal_projector.linear_2.bias two-rank token-weighted gradient",
+      "passed": true,
+      "max_absolute_error": 1.1920928955078125e-07,
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    {
+      "name": "averaging local means differs on2vs3targets",
+      "passed": true,
+      "max_absolute_error": 0.2041945457458496
+    },
+    {
+      "name": "model.multi_modal_projector.linear_1.weight nonreentrant checkpoint gradient",
+      "passed": true,
+      "max_absolute_error": 0.0,
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    {
+      "name": "model.multi_modal_projector.linear_1.bias nonreentrant checkpoint gradient",
+      "passed": true,
+      "max_absolute_error": 0.0,
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    {
+      "name": "model.multi_modal_projector.linear_2.weight nonreentrant checkpoint gradient",
+      "passed": true,
+      "max_absolute_error": 0.0,
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    {
+      "name": "model.multi_modal_projector.linear_2.bias nonreentrant checkpoint gradient",
+      "passed": true,
+      "max_absolute_error": 0.0,
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    {
+      "name": "one step changes projector only",
+      "passed": true,
+      "changed": [
+        "model.multi_modal_projector.linear_1.weight",
+        "model.multi_modal_projector.linear_1.bias",
+        "model.multi_modal_projector.linear_2.weight",
+        "model.multi_modal_projector.linear_2.bias"
+      ]
+    },
+    {
+      "name": "no_grad loss has no graph",
+      "passed": true
+    },
+    {
+      "name": "no_grad did not create gradients",
+      "passed": true
+    },
+    {
+      "name": "cached next logits equal full recomputation",
+      "passed": true,
+      "max_absolute_error": 3.725290298461914e-08,
+      "atol": 1e-06,
+      "rtol": 1e-05
+    },
+    {
+      "name": "generation retains full input prefix",
+      "passed": true
+    },
+    {
+      "name": "generation adds requested two symbols",
+      "passed": true
+    },
+    {
+      "name": "vision executes once during cached generation",
+      "passed": true,
+      "vision_forward_calls": 1
+    }
+  ],
+  "check_count": 28,
+  "passed": true,
+  "observations": {
+    "no_grad_backward_error": "element 0 of tensors does not require grad and does not have a grad_fn",
+    "random_generated_ids": [
+      [
+        1,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        10,
+        11,
+        12,
+        2,
+        54,
+        53
+      ]
+    ],
+    "continuation_ids": [
+      [
+        54,
+        53
+      ]
+    ]
+  },
+  "seed": 1604,
+  "dtype": "float32; upstream norm/softmax float32 paths retained",
+  "threads": 1,
+  "environment": {
+    "torch": "2.9.1+cpu",
+    "transformers": "4.57.3",
+    "numpy": "2.3.5",
+    "safetensors": "0.7.0"
+  },
+  "source": {
+    "path": "research/check-connector-tiny-model-v1.py",
+    "bytes": 11579,
+    "sha256": "6031ff1bdd13c4482113fe4b7baf3d9641b07c41fb81b7ec7f1bc8dacfcdb039"
+  },
+  "parameter_count": 13360,
+  "trainable_parameter_count": 544,
+  "scope": "real fixed HF CLIP/Llama/MLP forward, CE, freeze/gradient/checkpoint/cache contract on random tiny model",
+  "distributed_scope": "two sequential local rank losses; no process group or communication",
+  "pretrained_models_executed": 0,
+  "random_tiny_models_executed": 1,
+  "weights_downloaded": false,
+  "gpu_or_api_used": false
+}

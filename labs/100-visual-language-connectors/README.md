@@ -28,4 +28,8 @@ python check_autograd.py --output results/my-autograd
 - [子集运行](./results/subset-v1/report.json)：只运行R05，不声明完整通过。
 - [CPU自动微分](./results/autograd-v1/report.json)：15个输入、114项检查；2个chain输入分别执行4种冻结/断梯度模式。
 
-来源详见[SOURCES](./SOURCES.md)。正式1604正文、固定开放模型与CPU至多GPU完整协议、交互和网站验收仍在制作。输入参考检查、CPU机制检查、模型质量和章节验收分开记。
+从[真实模型实验协议](./REAL_MODEL_PROTOCOL.md)继续：固定LLaVA-1.5检查点、12幅原创图、24条问答及4条诊断，明确CPU、单GPU、DDP和FSDP的输入、监督、冻结、分母、资源与保存条件。原始CPU数学输入和期望保持不变。
+
+实际输入准备已保存[104份记录](./results/real-inputs-v1/report.json)，随机小型HF模型的[28项CPU检查](../../research/connector-tiny-model-v1/report.json)也已通过；这包括真实库的图像位置替换、冻结后的梯度、检查点和缓存路径。它们不是预训练7B推理、训练质量或多卡通信结果。复核范围见[维护记录](../../research/connector-model-protocol-validation-v1.md)。
+
+来源详见[SOURCES](./SOURCES.md)，追加的1.5论文/固定实现和分布式文档在新协议中分别链接。正式1604正文、交互和网站验收仍在制作。输入参考检查、CPU机制检查、模型质量和章节验收分开记。
