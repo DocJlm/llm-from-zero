@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-13续作定位**：Goal active；1602正式章节/交互及作者验收已a11f8e04私有push，原结果不重跑。当前1603已完成CLIP的PMLR主文16页+独立补充25页全文/页图，21图20表；固定历史8cad3a73的8文件及提示集成notebook22cell全文读，实际边界见research/multimodal-clip-source-acceptance-v1.json与reading/multimodal-clip-*。第5–8补充页看240dpi；Fig11细小候选句未全部逐字转录；notebook两个widget未渲染，存储输出不是新运行。核清投影前后、倍率/温度、ensemble归一化、EOS和候选合同，保留源表疑点。SigLIP目前只有arXiv元数据（v4，2023-09-27），CVF403，接续读取可访问一手原文及采用实现，再做Lab99完整输入设计和1603八节六题；尚无该正文/实验实现。未运行新上游代码/分词器/模型/GPU，唯一Datawhale全文新增0。网站227+7，仍PRIVATE（f802dd），不公开。16编独立审阅扩展授权仍待，不重派已完成15编审阅。预览旧PID11744/4295使用前核；无活跃执行句柄。整书17方向/家族/带读/相关Datawhale及最终公开Goal范围不变。下方保留历史迁移记录。
+> **2026-10-13续作定位**：Goal active；1602已a11f8e04作者验收并私有push。CLIP41页/21图20表、8文件+22cell提示notebook实际阅读已d78b86d1备份。现SigLIP arXiv2303.15343v4共17页/8图9表1算法含附录全部文本页图已读；CVF403未获得。先查历史0b73d7b0仅LiT README已读、两代码仅搜索，再定位首次公开trainer3b8e5ab6（2023-11-13，晚于论文），6文件1159行全文读。loss按logit加bias、sum/N，与Algorithm1一致，纸面显示式符号疑点保留；该trainer注明chunked TODO，不把源码当论文全部加速实现。源码采用与身份见research/multimodal-siglip-source-acceptance-v1.json/reading/multimodal-siglip-*。新增reading/multimodal-alignment-intake-design.md八节六题与手算候选，未冻结、无1603正式正文或Lab99目录/实现。下一步完成Lab99原文fixtures/数学参考/CLI错误产物合同并冻结，随后实现检查、写正文；真实开放编码器checkpoint/processor、视觉文本pool/mask/tokenizer依赖仍须接读再定CPU至多GPU协议。无新上游代码/模型/tokenizer/GPU执行，唯一Datawhale全文新增0。网站227+7，仍PRIVATE（f802dd），不公开；16编独立审阅扩展授权仍待，不复派已完成15编审阅。预览旧PID11744/4295使用前核；无活跃执行句柄。整书17方向/家族/带读/相关Datawhale及最终公开Goal完整范围不变。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

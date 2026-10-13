@@ -90,3 +90,12 @@ intake与ledger/manifests/multimodal-vit-checkpoint-v1.json保留范围。只读
 记录投影前线性探针与README投影后示例区别、forward学习倍率与固定100示例/论文训练clamp的范围、模板先归一化后平均再归一化、文本EOS argmax合同、77位置及非方阵输出；保留Country211/Food101/FER及Table12差值疑点，避免照抄为参数。采集不等于通读，原文输出不当新实测。验收见multimodal-clip-source-acceptance-v1.json及reading/multimodal-clip-*；原件仍只在.references。独立审阅未发生。
 
 SigLIP目前仅arXiv版本元数据；CVF访问403如实保留，下一步采用可访问一手版本明确版本差异，再完成Lab99合同与1603正文。无新模型/tokenizer/GPU执行，无1603正文/Lab99实现，无Datawhale唯一全文新增；网站227+7不变，仓库实时核PRIVATE（f802dd），整书Goal active、公开条件不变。
+
+
+## 1603 SigLIP原文/公开trainer与章节实验起步设计（2026-10-13）
+
+CLIP资料已d78b86d1私有push后，完成SigLIP arXiv2303.15343v4（2023-09-27）17页全文及全部150dpi页图，8图9表1算法与附录A–F；CVF403未取得，版本范围明确。首次第9页图路径漏补零的失败保留，随后正确查看。原文偏置显示式与Algorithm1符号不一致、分块索引、79.7/79.8、240k/245k及900M steps等疑点逐项记录，不抄入实验。
+
+2023-09-28前官方快照未见siglip trainer：只读README，另外两代码仅搜索。沿官方路径历史定位首次公开trainer3b8e5ab6（2023-11-13），6文件共1159行全文读；trainer505行、双塔154、文本119、配置115、README65、许可201。交叉确认logit加bias、sum/N、log倍率初始化；公开trainer注明chunked TODO，COCO冻结BERT示例不冒充论文WebLI设置。依赖Encoder/processor/tokenizer、demo及真实checkpoint仍待，不宣称全调用链已核。见multimodal-siglip-source-acceptance-v1.json、reading/multimodal-siglip-*；35纸面派生身份与6代码身份已核（11b140）。
+
+新增reading/multimodal-alignment-intake-design.md：1603八节六题、原创正交/非对称矩阵、候选重复、sigmoid偏置/分母、链式梯度、分块全局ID与尾块计划。当前未冻结、无Lab99目录/实现或正式1603正文。下一步完整输入/参考答案/CLI产物合同，再实现数值检查，并补固定公开编码器CPU至多GPU设计。没有上游代码/tokenizer/模型/GPU运行，唯一Datawhale全文新增0；网页227+7不变、未公开，独立审阅16编扩展仍待授权，Goal active且全范围不变。
