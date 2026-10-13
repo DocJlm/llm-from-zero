@@ -1306,3 +1306,16 @@ CUA后台tab2真实桌面/手机验收：76矩阵逐格、86配对细节、16块
 原创两篇笔记/逐页逐文件台账与5采集记录脚本已存。3bbe67实际核论文51资产身份、12代码身份、3树/提交元数据、5脚本语法，通过source acceptance4031B/SHA7ae2ec6af0146b567f8a0bf45c706962622d579bf590871926fd8fa7623926c1。下载清单保留当时未读状态，阅读状态在后续独立ledger，不回填历史。无预训练权重/旧依赖安装/tokenizer/模型/API/GPU运行；Datawhale唯一全文新增0。
 
 BLIP-2/Flamingo仅查到官方元数据、摘要和入口，尚未全文读；下一步先读采用资料再Lab100完整输入、CPU至多GPU设计和1604正文。1604未制作，网站228+7不变，本批未改网页故不重建或重跑旧Lab。16编审阅扩展待原问题答复，Goal active、持续私有备份及完整首版后公开条件不变。
+
+
+## 1604 BLIP-2正式论文、早期实现与冻结修订（2026-10-13）
+
+从b58725f2继续，fddacb核干净工作树，前轮为已落盘并push的进展。BLIP-2 PMLR202正式PDF采集86f2e8：13页6663910B/SHA d59913d16edf1dc7e661ca3510c6efaa2b001146840d2e464a7fde980d088dd2。13页文字/150dpi页图全部实际读，含Figure1–7、Table1–9、9–11页参考和12–13页附加材料；文本b2fc0f/8ddf16/218383/cd0d22，Figure4/6对话和三种mask从图读。明确ITC隔离、ITG因果、ITM双向三信息流；OPT/T5的前缀与encoder/decoder路径不同；65.0对56.3差8.7百分点，54倍用阶段一188M参数口径，不能说推理快54倍。Figure7视觉雪花与有监督微调正文冲突保留。
+
+固定官方早期LAVIS5ee63d688ba4cebff63acee04adaef2dee9af207（677928），14文件采集ff8846→73281→1064de正常结束，另2直接依赖d0bd63。实际14文件全文+Qformer1–277/378–591/677–1130共945行+EVA1–19/183–442共279行，合计3009源行。16文件核Git blob/SHA；目录483项不算通读。原始EVA保留CLS、patch14/1408宽/39层；查询共享SA、独立FFN，生成版删文字模块，ITC/ITM/ITG具体归约与缓存已读。早期样本键/长度变量、训练示例规模和论文不同，未安装或执行代码冒充复现。
+
+看到freeze_vit只eval后追读构造/基类，再定位官方修订：2023-02-01的6491de0f修阶段一max_txt_len（ec5ec5）；2023-02-08的0e9a3ecf三包装补requires_grad=False并改阶段一样本text_input、加T5零样本问答/lemma（3192eb）。仅4文件patch实际读，非后续全版本；三API身份保存在code-history清单，原始response/快照忽略。后续T5问答仍不让问题进Q-Former，不能用来代替Figure7有监督路径。
+
+e81069接收multimodal-blip2-source-acceptance-v1.json，4396B/SHA490470791b0795a29d76dc96921a238e95062454fde25bf044cf5f471e1903e7；实际核27论文资产、16源码、5历史/提交元数据、4patch身份与6自有脚本语法。两篇原创笔记与逐页/逐文件/patch台账落盘；下载清单不回填已读，阅读状态单独记录。
+
+下一步Flamingo正式论文与采用附录，再三路线输入/标签/梯度/CPU至多GPU完整设计和1604正文。T5前后缀数据切分、Figure7具体有监督实现、真实checkpoint/processor/运行版本待协议采用时核。网站228+7不改，本批不重建或重跑旧实验。没有安装LAVIS、下载权重、调用tokenizer/模型/API/GPU，唯一Datawhale全文新增0。16编审阅扩展仍待原问题答复；Goal active、完整范围/私有备份/最终验收后公开不变。
