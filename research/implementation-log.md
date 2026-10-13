@@ -1260,3 +1260,14 @@ CLIP资料已d78b86d1私有push后，完成SigLIP arXiv2303.15343v4（2023-09-27
 120首轮文件身份及输入/源码副本核4ac360；最大绝对差2.384e−7发生在−1.506e9梯度，相对1.583e−16，符合冻结atol1e−10+rtol1e−9；未改参考。4项CLI真实子进程789713均exit2，旧120文件不变；subset-v1 C03（d1d890）1/1+4补充、full_matrix=false，共56文件。全部manifest/源码及49冻结文件再核f57be2，见alignment-lab-acceptance-v1.json、reading/multimodal-alignment-runtime-v1.md。保留development实际名称，不重复跑换目录。
 
 README在冻结排除范围内更新；合同/输入/答案不变。下一步真实开放编码器checkpoint/processor/tokenizer/pool/mask采用核查及CPU至多GPU完整协议，再1603八节六题和网页。无预训练模型/训练/tokenizer/GPU执行，唯一Datawhale全文新增0，网站227+7不改。独立审阅16编授权扩展仍待，Goal active/完整范围/私有备份与最终公开条件不变。
+
+
+## 1603固定编码器与CPU至多GPU完整协议（2026-10-13）
+
+数学Lab99 e53c49f7之后，固定openai/clip-vit-base-patch32 3d74acf9、google/siglip-base-patch16-224 7fd15f06。10份README/config/processor/tokenizer/special元数据实际全文读；4.57.3发布47b0e478的15源文件安装/上游字节核相同，9全文、6限定段，复用3份此前同字节辅助阅读。读清CLIP EOS兼容argmax/CLS后LN，SigLIP固定末位置/probe池化/无默认padding mask，以及模型卡训练成本混用风险。三词表文件下载并核远端git blob/LFS身份，无tokenizer执行；依赖版本元数据查过，无额外环境安装。
+
+实际随机小CPU合同检查ed2020→37362→f6060b，43/43，CLIP3393/SigLIP3906参数；没有重跑、预训练权重或训练。报告/源码/配置/输入/tensor/两个随机safetensors共8产物全核。候选重复不变logit、CLIP softmax改变、SigLIP长度/mask改变表示、EOS分支、高宽边缘拒绝/忽略、矩形loss拒绝均有实际证据，不当预训练能力或性能。完整范围见reading/multimodal-alignment-transformers-v1.md及ledger。
+
+新增Lab99/REAL_MODEL_PROTOCOL.md与portable模型文件SHA清单，原创12RGB图、6描述/18模板/12正对及输入manifest。首轮ea745d因stat.st_size属性误调用在manifest前失败，完整目录保留research/alignment-real-inputs-development-v1；修复后4f04a7另建结果，图文/联系图14内容文件不变。全12图实际看contact sheet，并逐幅Pillow解码/像素SHA/颜色数验证。协议包含五组数值控制、三种性能边界、独立多卡分片/尾分片、DDP全局损失及远端梯度归约、梯度累积负样本陷阱和完整微调设计。3Python代码块只做语法解析，未作为预训练运行。
+
+b95752通过15源码身份、10元数据、43探针项、12图/15材料文件、49数学冻结与协议检查，接收multimodal-alignment-protocol-acceptance-v1.json（SHAff81e7095ef8d0ad2d51868405fee96d27b8483c27d34634b0af447de9ae855e）。没有GPU/processor/tokenizer/训练/质量或性能实测，Datawhale唯一全文新增0。下一步1603八节六题正文及交互正式接入；网站仍227+7，独立审阅16编扩展仍待，Goal active、私有备份与最终完整公开条件不变。
