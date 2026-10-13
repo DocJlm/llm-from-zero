@@ -1295,3 +1295,14 @@ CUA后台tab2真实桌面/手机验收：76矩阵逐格、86配对细节、16块
 保留首轮对象键顺序误比较、旧剪贴板及合成帧滞后；最终以逐字段/新剪贴板/稳定帧为准。汇总1602字节断言初误CRLF，9f80e8核原始LF并证明只多一行；没有改换行。保存浏览器数据完整性29f9f0通过，接收alignment-course-integration-v1.json（2320cf6533d2026d1bd792b1b11cb376ef1c60f6f47876b48936b046815b2830，4ce4a3）与reading/multimodal-alignment-course-browser-review-v1.md。
 
 下一步1604按既定目录研究LLaVA/BLIP-2/Flamingo等视觉语言连接器，先一手阅读及原创实验输入再正文。不把本章作者集成验收当全书完成或独立审阅；16编扩展授权仍待既有问题答复，主线继续。Datawhale唯一全文新增0、无新权重/训练/GPU，仓库核PRIVATE，未公开；完整Goal范围和首版最终公开条件不变。
+
+
+## 1604原始LLaVA论文与早期代码阅读（2026-10-13）
+
+从7680f270继续，先核Goal active与干净工作树；没有重新启动已完成15编独立审阅。官方NeurIPS2023固定LLaVA PDF采集/抽取/150dpi渲染完成a5c078，25页5894130B/SHA d3cf39a2675e79c5a216a6faf74601dcf30cb100ba20f24f397ce62ca5d614e3。正文/62参考条目/附录A–F、Figure1–7/Table1–16全部实际读文字与页图。文本块c79d3e、873523、3e0978、3eca81、6e98be、5a7a30、92709c；不把图中对话和HTML代码缺失的文本抽取当全文。附录Table14解决正文交叉引用，不误标断链；Figure2人工红字修补不作零修改运行成功。
+
+固定早期主库4b29306ba46e9be8d281e6a7cfb668544a033ce8（6f0fff），9选定文件全文读；从pyproject/README明确依赖追到Transformers fork26356f0d07bacfb3857dafc7f8a519304b4c0572，configuration和许可全文，modeling仅1–69/443–928共555行。共11全文文件+1限定文件、2324源行；源码没有导入或执行，74文件目录不算通读。12文件核Git blob与SHA。明确-2/去CLS/带bias、视觉no_grad与语言输入梯度路径、起止嵌入额外学习、human头两个位置未mask，以及评审按两组round3均值之比归约。原tokenizer位置和论文精确提交未知；旧分支多图/批索引/投影装载风险只记静态观察，不扩大无关服务审计。
+
+原创两篇笔记/逐页逐文件台账与5采集记录脚本已存。3bbe67实际核论文51资产身份、12代码身份、3树/提交元数据、5脚本语法，通过source acceptance4031B/SHA7ae2ec6af0146b567f8a0bf45c706962622d579bf590871926fd8fa7623926c1。下载清单保留当时未读状态，阅读状态在后续独立ledger，不回填历史。无预训练权重/旧依赖安装/tokenizer/模型/API/GPU运行；Datawhale唯一全文新增0。
+
+BLIP-2/Flamingo仅查到官方元数据、摘要和入口，尚未全文读；下一步先读采用资料再Lab100完整输入、CPU至多GPU设计和1604正文。1604未制作，网站228+7不变，本批未改网页故不重建或重跑旧Lab。16编审阅扩展待原问题答复，Goal active、持续私有备份及完整首版后公开条件不变。
