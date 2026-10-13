@@ -108,3 +108,12 @@ CLIP资料已d78b86d1私有push后，完成SigLIP arXiv2303.15343v4（2023-09-27
 49文件冻结input-freeze9868B/SHAe931b137ff43ae71599ca3a050a1a345198627ec98d95dec0a52064d85d55f61，逐项字节/SHA核过（954077），源/病例映射/块覆盖核过（5f37c4）。README/未来实现与真实模型协议不冻结。实际参考与边界见reading/multimodal-alignment-freeze-v1.md及alignment-input-freeze-acceptance-v1.json；Python3.13.7/NumPy2.3.5仅包元数据核查93caf0。
 
 下一步NumPy pipeline/run真实全矩阵+两遍LSE分块，运行65路线并保存错误，再补固定开放编码器资源协议、1603完整正文/交互。尚无处理器、results或1603正式页；不重跑前端旧验收，网站227+7不变。无上游模型/tokenizer/GPU运行、唯一Datawhale全文新增0。16编独立审阅仍待授权扩展，不阻塞作者制作；Goal active，私有备份、整书完整验收后公开不变。
+
+
+## Lab99 NumPy全矩阵/分块实现与作者验收（2026-10-13）
+
+冻结输入62343d33已私有push后实现pipeline.py/run.py；处理器只接原始字节及四参数，无文件/答案读取。完整首轮development-v1（975695）65/65，33complete/32rejected/0error，116补充全部通过；两路15210字段/6639数值与先存参考核对，全部具体失败阶段/码符合。分块真实两遍重算块score和跨块LSE，全局ID与尾块覆盖；共享normalize/chain helpers，不称两位独立实现。禁用full score后块计算仍通过，故障注入error与declared rejection分开。实际elapsed1.6468342秒只属小数组程序。
+
+120首轮文件身份及输入/源码副本核4ac360；最大绝对差2.384e−7发生在−1.506e9梯度，相对1.583e−16，符合冻结atol1e−10+rtol1e−9；未改参考。4项CLI真实子进程789713均exit2，旧120文件不变；subset-v1 C03（d1d890）1/1+4补充、full_matrix=false，共56文件。全部manifest/源码及49冻结文件再核f57be2，见alignment-lab-acceptance-v1.json、reading/multimodal-alignment-runtime-v1.md。保留development实际名称，不重复跑换目录。
+
+README在冻结排除范围内更新；合同/输入/答案不变。下一步真实开放编码器checkpoint/processor/tokenizer/pool/mask采用核查及CPU至多GPU完整协议，再1603八节六题和网页。无预训练模型/训练/tokenizer/GPU执行，唯一Datawhale全文新增0，网站227+7不改。独立审阅16编授权扩展仍待，Goal active/完整范围/私有备份与最终公开条件不变。

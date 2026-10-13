@@ -1,0 +1,914 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "C01",
+      "input": "fixtures/orthogonal.json",
+      "objective": "clip_single",
+      "scale": 1.0986122886681098,
+      "bias": 0.0,
+      "block_shape": [
+        1,
+        1
+      ],
+      "description": "正交闭式；行列概率3/4、loss近ln(4/3)",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "C02",
+      "input": "fixtures/asymmetric.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "两个方向不同；2×2尾块",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "C03",
+      "input": "fixtures/permuted.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        1
+      ],
+      "description": "文本顺序改变，ID关系保持；正对不在数组对角线",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "C04",
+      "input": "fixtures/scaled.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        3,
+        3
+      ],
+      "description": "原始行向量乘正数，归一化后方向相同",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "C05",
+      "input": "fixtures/asymmetric.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 1000,
+      "block_shape": [
+        1,
+        2
+      ],
+      "description": "公共bias1000平移不改softmax目标",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "C06",
+      "input": "fixtures/asymmetric.json",
+      "objective": "clip_single",
+      "scale": 1000,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "倍率1000；检验稳定LSE与下溢概率",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "C07",
+      "input": "fixtures/duplicate-texts.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        1,
+        1
+      ],
+      "description": "不同pair ID但两段表示相同，不能按向量内容去重",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "C08",
+      "input": "fixtures/single.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        16,
+        16
+      ],
+      "description": "单个配对softmax退化为零loss",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "C09",
+      "input": "fixtures/large.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        1,
+        1
+      ],
+      "description": "1e300分量：稳定范数不能先平方",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "C10",
+      "input": "fixtures/small.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        1,
+        2
+      ],
+      "description": "小但合法向量及大尺度原始梯度",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "C11",
+      "input": "fixtures/threshold.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        1,
+        1
+      ],
+      "description": "范数等于1e-12允许",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "M01",
+      "input": "fixtures/multi.json",
+      "objective": "clip_mass",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "多正对总概率目标",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "M02",
+      "input": "fixtures/multi.json",
+      "objective": "clip_mean",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "相同数据平均正对CE，必须与mass区分",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "M03",
+      "input": "fixtures/all-positive.json",
+      "objective": "clip_mass",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        1,
+        1
+      ],
+      "description": "全部候选正对：mass为零",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "M04",
+      "input": "fixtures/all-positive.json",
+      "objective": "clip_mean",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        1,
+        1
+      ],
+      "description": "全部正对：mean仍要求概率分配",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "M05",
+      "input": "fixtures/rectangular.json",
+      "objective": "clip_mass",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        1,
+        2
+      ],
+      "description": "M=2,N=3，两方向分母不同",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "M06",
+      "input": "fixtures/rectangular.json",
+      "objective": "clip_mean",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        1
+      ],
+      "description": "矩形多正对均匀Q",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "M07",
+      "input": "fixtures/ignored.json",
+      "objective": "clip_mass",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "已知不确定pair不参加候选与loss",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "M08",
+      "input": "fixtures/orthogonal.json",
+      "objective": "clip_mass",
+      "scale": 1.0986122886681098,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        1
+      ],
+      "description": "单正对mass与single闭式一致",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "M09",
+      "input": "fixtures/orthogonal.json",
+      "objective": "clip_mean",
+      "scale": 1.0986122886681098,
+      "bias": 0.0,
+      "block_shape": [
+        1,
+        2
+      ],
+      "description": "单正对mean与single闭式一致",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "S01",
+      "input": "fixtures/orthogonal.json",
+      "objective": "sigmoid",
+      "scale": 2.1972245773362196,
+      "bias": -1.0986122886681098,
+      "block_shape": [
+        1,
+        1
+      ],
+      "description": "逐对闭式四项除2",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "S02",
+      "input": "fixtures/asymmetric.json",
+      "objective": "sigmoid",
+      "scale": 2.0,
+      "bias": -1,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "非对称单正对，解析梯度和偏置",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "S03",
+      "input": "fixtures/ignored.json",
+      "objective": "sigmoid",
+      "scale": 2.0,
+      "bias": -1,
+      "block_shape": [
+        2,
+        1
+      ],
+      "description": "忽略pair loss/gradient为零，分母仍M",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "S04",
+      "input": "fixtures/multi.json",
+      "objective": "sigmoid",
+      "scale": 2.0,
+      "bias": -1,
+      "block_shape": [
+        1,
+        2
+      ],
+      "description": "多正对是显式标签扩展",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "S05",
+      "input": "fixtures/rectangular.json",
+      "objective": "sigmoid",
+      "scale": 2.0,
+      "bias": -1,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "矩形教学扩展，分母M而非M*N",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "S06",
+      "input": "fixtures/zero-cosine.json",
+      "objective": "sigmoid",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "N=3常数logit0，bias梯度1/2",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "S07",
+      "input": "fixtures/zero-cosine.json",
+      "objective": "sigmoid",
+      "scale": 2.0,
+      "bias": -0.6931471805599453,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "N=3常数最优bias近-ln2",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "S08",
+      "input": "fixtures/single.json",
+      "objective": "sigmoid",
+      "scale": 2.0,
+      "bias": -1,
+      "block_shape": [
+        1,
+        1
+      ],
+      "description": "N=1仅正对仍有非零loss",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "S09",
+      "input": "fixtures/orthogonal.json",
+      "objective": "sigmoid",
+      "scale": 1000,
+      "bias": -1000,
+      "block_shape": [
+        1,
+        1
+      ],
+      "description": "极端负logit稳定softplus",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "S10",
+      "input": "fixtures/no-positive.json",
+      "objective": "sigmoid",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "全负标签可计算，但不宣称能学会配对",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "R01",
+      "input": "fixtures/candidates-two.json",
+      "objective": "retrieval",
+      "scale": 1.0986122886681098,
+      "bias": 0.0,
+      "block_shape": [
+        1,
+        1
+      ],
+      "description": "两候选分母3+1",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "R02",
+      "input": "fixtures/candidates-three.json",
+      "objective": "retrieval",
+      "scale": 1.0986122886681098,
+      "bias": 0.0,
+      "block_shape": [
+        1,
+        2
+      ],
+      "description": "加重复候选分母3+1+3；sigmoid单pair不变",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "R03",
+      "input": "fixtures/rectangular.json",
+      "objective": "retrieval",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        16,
+        16
+      ],
+      "description": "矩形检索双向概率；无虚构检索指标",
+      "expected_status": "complete"
+    },
+    {
+      "case_id": "E01",
+      "input": "fixtures/zero-vector.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "zero-vector",
+      "expected_status": "rejected",
+      "expected_error": "norm_too_small",
+      "expected_stage": "normalize"
+    },
+    {
+      "case_id": "E02",
+      "input": "fixtures/below-threshold.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "below-threshold",
+      "expected_status": "rejected",
+      "expected_error": "norm_too_small",
+      "expected_stage": "normalize"
+    },
+    {
+      "case_id": "E03",
+      "input": "fixtures/boolean-vector.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "boolean-vector",
+      "expected_status": "rejected",
+      "expected_error": "invalid_number",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E04",
+      "input": "fixtures/string-vector.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "string-vector",
+      "expected_status": "rejected",
+      "expected_error": "invalid_number",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E05",
+      "input": "fixtures/ragged.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "ragged",
+      "expected_status": "rejected",
+      "expected_error": "invalid_shape",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E06",
+      "input": "fixtures/empty-vector.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "empty-vector",
+      "expected_status": "rejected",
+      "expected_error": "invalid_shape",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E07",
+      "input": "fixtures/empty-images.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "empty-images",
+      "expected_status": "rejected",
+      "expected_error": "invalid_shape",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E08",
+      "input": "fixtures/different-widths.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "different-widths",
+      "expected_status": "rejected",
+      "expected_error": "invalid_shape",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E09",
+      "input": "fixtures/empty-id.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "empty-id",
+      "expected_status": "rejected",
+      "expected_error": "invalid_id",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E10",
+      "input": "fixtures/duplicate-id.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "duplicate-id",
+      "expected_status": "rejected",
+      "expected_error": "duplicate_id",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E11",
+      "input": "fixtures/unknown-positive.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "unknown-positive",
+      "expected_status": "rejected",
+      "expected_error": "invalid_relation",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E12",
+      "input": "fixtures/duplicate-relation.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "duplicate-relation",
+      "expected_status": "rejected",
+      "expected_error": "duplicate_relation",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E13",
+      "input": "fixtures/relation-overlap.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "relation-overlap",
+      "expected_status": "rejected",
+      "expected_error": "relation_overlap",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E14",
+      "input": "fixtures/ignored-row.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "ignored-row",
+      "expected_status": "rejected",
+      "expected_error": "empty_candidates",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E15",
+      "input": "fixtures/ignored-column.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "ignored-column",
+      "expected_status": "rejected",
+      "expected_error": "empty_candidates",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E16",
+      "input": "fixtures/number-range.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "number-range",
+      "expected_status": "rejected",
+      "expected_error": "number_range",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E17",
+      "input": "fixtures/boolean-version.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "boolean-version",
+      "expected_status": "rejected",
+      "expected_error": "invalid_document",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E18",
+      "input": "fixtures/extra-key.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "extra-key",
+      "expected_status": "rejected",
+      "expected_error": "invalid_document",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E19",
+      "input": "fixtures/duplicate-key.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "duplicate-key",
+      "expected_status": "rejected",
+      "expected_error": "duplicate_key",
+      "expected_stage": "decode"
+    },
+    {
+      "case_id": "E20",
+      "input": "fixtures/nan.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "nan",
+      "expected_status": "rejected",
+      "expected_error": "nonfinite_json",
+      "expected_stage": "decode"
+    },
+    {
+      "case_id": "E21",
+      "input": "fixtures/overflow-number.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "overflow-number",
+      "expected_status": "rejected",
+      "expected_error": "invalid_number",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E22",
+      "input": "fixtures/no-positive.json",
+      "objective": "clip_mass",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "clip目标缺正对",
+      "expected_status": "rejected",
+      "expected_error": "positive_coverage",
+      "expected_stage": "objective"
+    },
+    {
+      "case_id": "E23",
+      "input": "fixtures/rectangular.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "单正方阵目标拒绝矩形",
+      "expected_status": "rejected",
+      "expected_error": "single_positive_required",
+      "expected_stage": "objective"
+    },
+    {
+      "case_id": "E24",
+      "input": "fixtures/multi.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "单正目标拒绝多正标签",
+      "expected_status": "rejected",
+      "expected_error": "single_positive_required",
+      "expected_stage": "objective"
+    },
+    {
+      "case_id": "E25",
+      "input": "fixtures/orthogonal.json",
+      "objective": "clip_single",
+      "scale": 0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "非法病例参数",
+      "expected_status": "rejected",
+      "expected_error": "invalid_case",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E26",
+      "input": "fixtures/orthogonal.json",
+      "objective": "clip_single",
+      "scale": -1,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "非法病例参数",
+      "expected_status": "rejected",
+      "expected_error": "invalid_case",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E27",
+      "input": "fixtures/orthogonal.json",
+      "objective": "clip_single",
+      "scale": true,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "非法病例参数",
+      "expected_status": "rejected",
+      "expected_error": "invalid_case",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E28",
+      "input": "fixtures/orthogonal.json",
+      "objective": "clip_single",
+      "scale": 1001,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "非法病例参数",
+      "expected_status": "rejected",
+      "expected_error": "invalid_case",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E29",
+      "input": "fixtures/orthogonal.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 1001,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "非法病例参数",
+      "expected_status": "rejected",
+      "expected_error": "invalid_case",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E30",
+      "input": "fixtures/orthogonal.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        0,
+        2
+      ],
+      "description": "非法病例参数",
+      "expected_status": "rejected",
+      "expected_error": "invalid_case",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E31",
+      "input": "fixtures/orthogonal.json",
+      "objective": "clip_single",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        true,
+        2
+      ],
+      "description": "非法病例参数",
+      "expected_status": "rejected",
+      "expected_error": "invalid_case",
+      "expected_stage": "validate"
+    },
+    {
+      "case_id": "E32",
+      "input": "fixtures/orthogonal.json",
+      "objective": "unknown",
+      "scale": 2.0,
+      "bias": 0.0,
+      "block_shape": [
+        2,
+        2
+      ],
+      "description": "未知目标",
+      "expected_status": "rejected",
+      "expected_error": "invalid_case",
+      "expected_stage": "validate"
+    }
+  ]
+}

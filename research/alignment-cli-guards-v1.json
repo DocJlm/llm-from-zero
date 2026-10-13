@@ -1,0 +1,66 @@
+{
+  "created_utc": "2026-10-13T03:57:52.118846+00:00",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "existing",
+      "argv": [
+        "run.py",
+        "--output",
+        "results/development-v1"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: run.py [-h] --output OUTPUT [--case CASE]\nrun.py: error: output already exists; preserving all evidence\n",
+      "old_evidence_unchanged": true,
+      "no_new_output": true,
+      "passed": true
+    },
+    {
+      "name": "unknown",
+      "argv": [
+        "run.py",
+        "--output",
+        "results/guard-unknown-v1",
+        "--case",
+        "NO_SUCH_CASE"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: run.py [-h] --output OUTPUT [--case CASE]\nrun.py: error: unknown case IDs: NO_SUCH_CASE\n",
+      "old_evidence_unchanged": true,
+      "no_new_output": true,
+      "passed": true
+    },
+    {
+      "name": "outside",
+      "argv": [
+        "run.py",
+        "--output",
+        "results/../../guard-outside-v1"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: run.py [-h] --output OUTPUT [--case CASE]\nrun.py: error: output must be a new child of this lab/results\n",
+      "old_evidence_unchanged": true,
+      "no_new_output": true,
+      "passed": true
+    },
+    {
+      "name": "absolute",
+      "argv": [
+        "run.py",
+        "--output",
+        "D:\\零基础入门大模型\\labs\\99-image-text-alignment\\results\\guard-absolute-v1"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: run.py [-h] --output OUTPUT [--case CASE]\nrun.py: error: output must be relative to this lab\n",
+      "old_evidence_unchanged": true,
+      "no_new_output": true,
+      "passed": true
+    }
+  ],
+  "old_files_preserved": 120,
+  "source_sha256": "16d3abb68166e47a48442aacd689ba2c0efb2add3536ebc500b21308e8bf7b2a"
+}
