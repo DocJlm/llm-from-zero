@@ -1271,3 +1271,14 @@ README在冻结排除范围内更新；合同/输入/答案不变。下一步真
 新增Lab99/REAL_MODEL_PROTOCOL.md与portable模型文件SHA清单，原创12RGB图、6描述/18模板/12正对及输入manifest。首轮ea745d因stat.st_size属性误调用在manifest前失败，完整目录保留research/alignment-real-inputs-development-v1；修复后4f04a7另建结果，图文/联系图14内容文件不变。全12图实际看contact sheet，并逐幅Pillow解码/像素SHA/颜色数验证。协议包含五组数值控制、三种性能边界、独立多卡分片/尾分片、DDP全局损失及远端梯度归约、梯度累积负样本陷阱和完整微调设计。3Python代码块只做语法解析，未作为预训练运行。
 
 b95752通过15源码身份、10元数据、43探针项、12图/15材料文件、49数学冻结与协议检查，接收multimodal-alignment-protocol-acceptance-v1.json（SHAff81e7095ef8d0ad2d51868405fee96d27b8483c27d34634b0af447de9ae855e）。没有GPU/processor/tokenizer/训练/质量或性能实测，Datawhale唯一全文新增0。下一步1603八节六题正文及交互正式接入；网站仍227+7，独立审阅16编扩展仍待，Goal active、私有备份与最终完整公开条件不变。
+
+
+## 1603八节六题候选与作者数值审校（2026-10-13）
+
+由af821bc3继续，先核工作树/HEAD=origin且无冲突ID，再写完整候选multimodal-alignment-course-candidate.md：原创几何配对问题、双塔投影/单位化、CLIP两个完整概率表、log倍率/L2/投影梯度、多正mass/mean、SigLIP逐对目标/偏置、稳定分块、固定模型资源设计及六题全解。初稿53825B/SHAa45b7409，静态ef51b8通过252公式/28显示式、8节6答案4本地链接2代码块5表。
+
+数值v1在第41项发现正文将C03实际分块错写为2×2，真实为2×1；旧稿完整快照及失败report保留，未改Lab输入/参考/结果。修订两处区分C02实际2×2、C03实际2×1、练习6另设纸面2×2。v2在第42项因验证器仍将纸面重排正对计数套给C02而失败，保留后修复验证器，正文不再变化。8c4e1b的v3实际54/54通过；18保存trace先核SHA、49数学冻结不变，Decimal60/Fraction/有限差分及梯度/分母/尾块/资源算术核过。正文唯一NumPy块实际运行得0.269145492246916，未重跑全Lab或预训练模型。
+
+当前候选53960B/SHA0b49db6d30560c699c3a93e7fdd9913aaac666eec90880dea128de566820a45d，最新static-v2与numeric-v3同身份。接收alignment-course-candidate-acceptance-v1.json（b29eb9cd5e8d23c42998a5e8a1ef01cad735fb2754266aa6fc415fb9f1453c78，85d3e9）与reading/multimodal-alignment-course-author-review-v1.md。原116补充通过数从原字段另核acab07。当前只是完整文字候选，不算正式入站或独立审阅。
+
+下一步以已保存Lab99实际参数/trace制作原创交互、集成1603和1602往返并做构建/浏览器验证；网站仍227+7，未公开。16编独立审阅扩展仍待既有授权问题答复，作者继续主线。无新权重/tokenizer/processor/训练/GPU，Datawhale唯一全文新增0。整书完整Goal active，持续私有备份及最终公开条件不变。
