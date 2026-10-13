@@ -1,6 +1,6 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-13续作定位**：Goal active；HEAD此前68d3f8db。第15编独立审阅/11修复已关闭；1601/Lab97已私有备份，网站226内容+7导航。Lab98已完成63路线作者验收（43成功20正确拒绝、121补充），原输入与两轮记录保留。现固定Transformers4.57.3提交47b0e478，8份安装源码与上游逐字节一致；ViT processor/config/model/Fast声明与SDPA全文、图像helper采用段已读，见multimodal-vit-transformers-v1-ledger。随机1491参数CPU上游ViT合同检查实际9/9，复现非整除边缘丢弃；不是预训练权重或图像processor实跑。Lab98/REAL_MODEL_PROTOCOL.md已写固定checkpoint/预处理/CPU/单GPU/多GPU设计，3个Python块语法及输入SHA检查通过；真实模型权重未下载，GPU未用，无云费用。下一步写1602八节六题与原创图交互，接入本地站并验证。1602正式页仍无，独立审阅后续授权问题仍待，不自行派16编代理。无活跃执行句柄；旧预览PID43960/4295使用前核验。唯一Datawhale全文新增0，未公开，整书Goal范围不变。下方为历史迁移记录。
+> **2026-10-13续作定位**：Goal active；上一批6e5b04ba已私有push。第15编独立审阅/11修复已关闭；1601/Lab97与Lab98的63路线/121补充作者检查已备份，网站仍226内容+7导航。现ViT源码4.57.3提交47b0e478已固定/采用范围实读，8份安装/上游字节一致；随机1491参数上游CPU合同9/9，未跑processor/预训练权重/GPU。Lab98/REAL_MODEL_PROTOCOL.md完整CPU至多GPU设计已6e5b04ba推送，3Python块语法过。新1602八节六解答候选在research/reading/multimodal-visual-sequence-course-candidate.md，39143B/SHA7c4bb1ada1af235bec7daea0c402a18661fc9038a5800084188054be7200c6eb；最新static-v2检查94公式/14显示式/6解答/10表/4正文内链通过，14组关键数值与真实Lab98记录核对通过，27冻结输入无改。数值检查后仅补C/D定义，去该137B插入后与旧受检稿SHA一致，见candidate-acceptance-v1.json。下一步制作读取Lab98记录的原创交互（块/投影、位置与注意力），再正式接入1602并构建/浏览器验收；正式页仍不存在，候选不能当集成或独立审阅通过。后续独立审阅扩展授权问题仍待，不自行派16编代理。无活跃执行句柄；旧预览PID43960/4295使用前核验。唯一Datawhale全文新增0，无权重下载/训练/GPU费用，未公开，整书Goal不变。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

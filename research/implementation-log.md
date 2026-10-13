@@ -1208,3 +1208,11 @@ intake与ledger/manifests/multimodal-vit-checkpoint-v1.json保留范围。只读
 另实际运行随机1491参数CPU ViT，9项合同检查全过（bde8e5/session84628/e689dc）；没有权重下载、训练、processor执行或GPU。tiny报告与源码SHA一致，不能冒充预训练结果。新增Lab98/REAL_MODEL_PROTOCOL.md固定模型身份、CPU机制、单GPU延迟/吞吐/内存、独立多卡分片、DDP控制与完整报告合同，3Python代码块仅语法解析，输入SHA核对通过（f42687），官方2.9 DDP/sampler及2.9.1安装段有限复核并保存快照。接收research/multimodal-vit-transformers-acceptance-v1.json。
 
 下一步1602完整正文/六解答及交互；正式页未建，全站226+7不变，独立审阅授权扩展仍待，Goal active，尚未公开。
+
+## 1602八节六题文字候选（2026-10-13）
+
+现代源码与实验协议已6e5b04ba私有push后，写完整文字候选research/reading/multimodal-visual-sequence-course-candidate.md。从原创24像素到分块/共享投影/边界与掩码/CLS二维位置/两层编码器/资源推导/真实模型分档/六题全解答，未用链接代替核心说明。候选39143B，SHA7c4bb1ada1af235bec7daea0c402a18661fc9038a5800084188054be7200c6eb。
+
+首版static检查90公式（0e1619），14组关键数值与Lab98真实trace及参数/字节算术核对过、27输入不变（b34791）。为零基础读者仅补137B的C/D符号定义，最新static-v2为94公式/14显示式、6解答、10表、4内链，全过（feddf0）；去该插入后SHA与已受检v1稿相同，candidate-acceptance记录继承关系，不覆盖旧验收。
+
+正文完整候选不等于正式集成；下一步原创交互图、1602入站/导航、构建与浏览器检查，独立审阅另待授权扩展。没有跑新的Lab98或预训练模型，网站仍226+7；完整Goal active，未公开。
