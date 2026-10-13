@@ -16,6 +16,7 @@ prerequisites:
     title: 读完上下文以后：残差、归一化与前馈网络
     link: /zh-cn/course/06-transformer/residual-normalization-ffn
 related:
+  - course-image-text-alignment
   - course-positional-information
   - course-causal-attention
   - course-torch-tensors

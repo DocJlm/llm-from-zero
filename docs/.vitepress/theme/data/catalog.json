@@ -12041,6 +12041,7 @@
       }
     ],
     "related": [
+      "course-image-text-alignment",
       "course-positional-information",
       "course-causal-attention",
       "course-torch-tensors",
@@ -12081,5 +12082,76 @@
     "slug": "course/16-multimodal/visual-sequences",
     "link": "/zh-cn/course/16-multimodal/visual-sequences",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/98-visual-sequence/README.md"
+  },
+  {
+    "id": "course-image-text-alignment",
+    "title": "图片和文字怎样学会匹配",
+    "description": "从给几何图选一句话开始，手算双塔的单位向量、CLIP双向交叉熵及梯度，区分重复候选和多正对，再推导SigLIP、分块计算与真实编码器实验。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1603,
+    "prerequisites": [
+      {
+        "id": "course-visual-sequences",
+        "title": "把像素排成序列：从局部计算到ViT",
+        "link": "/zh-cn/course/16-multimodal/visual-sequences"
+      },
+      {
+        "id": "course-multiclass-softmax-cross-entropy",
+        "title": "多分类与稳定 softmax：让一行分数形成一个分布",
+        "link": "/zh-cn/course/03-math-ml/multiclass-softmax-cross-entropy"
+      },
+      {
+        "id": "course-chain-rule-computation-graphs",
+        "title": "链式法则与计算图：把变化率一步步传回来",
+        "link": "/zh-cn/course/03-math-ml/chain-rule-computation-graphs"
+      }
+    ],
+    "related": [
+      "course-binary-logistic-regression",
+      "course-data-splits-generalization",
+      "course-causal-attention",
+      "course-image-inputs"
+    ],
+    "goals": [
+      "把图检文、文检图和生成回答区分开",
+      "解释两塔的投影、单位化、倍率和汇总出口",
+      "手算两个方向的softmax、交叉熵与完整小矩阵",
+      "沿logit、单位向量和原向量把梯度传回去",
+      "用ID定义正对，区分重复候选、假负对和两种多正目标",
+      "推导SigLIP逐对目标、偏置与全局分母",
+      "为CPU分块和多GPU实验写出可核对的计算合同"
+    ],
+    "code": "labs/99-image-text-alignment/README.md",
+    "sources": [
+      {
+        "title": "Learning Transferable Visual Models From Natural Language Supervision",
+        "url": "https://proceedings.mlr.press/v139/radford21a.html",
+        "version": "ICML2021主文16页和独立补充25页；采用双塔、目标、提示模板及评测边界"
+      },
+      {
+        "title": "OpenAI CLIP历史推理实现",
+        "url": "https://github.com/openai/CLIP/tree/8cad3a736a833bc4c9b4dd34ef12b52ec0e68856",
+        "version": "2021-07-25前最后提交的采用文件与Prompt Engineering notebook；不是完整训练代码"
+      },
+      {
+        "title": "Sigmoid Loss for Language Image Pre-Training",
+        "url": "https://arxiv.org/abs/2303.15343v4",
+        "version": "2023-09-27的v4共17页；目标采用Algorithm1，并与首个公开trainer交叉核对偏置符号"
+      },
+      {
+        "title": "big_vision首次公开SigLIP trainer",
+        "url": "https://github.com/google-research/big_vision/blob/3b8e5ab6ad4f96e32b32826f9e1b8fd277914f9c/big_vision/trainers/proj/image_text/siglip.py",
+        "version": "2023-11-13；全文读trainer及五份配套文件，保留chunked TODO与示例配置的实验边界"
+      },
+      {
+        "title": "Transformers固定版本的图文模型",
+        "url": "https://github.com/huggingface/transformers/tree/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models",
+        "version": "4.57.3；CLIP/SigLIP处理器、分词、配置与采用模型段；固定检查点另见Lab99协议"
+      }
+    ],
+    "slug": "course/16-multimodal/image-text-alignment",
+    "link": "/zh-cn/course/16-multimodal/image-text-alignment",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/99-image-text-alignment/README.md"
   }
 ]

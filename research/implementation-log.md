@@ -1282,3 +1282,16 @@ b95752通过15源码身份、10元数据、43探针项、12图/15材料文件、
 当前候选53960B/SHA0b49db6d30560c699c3a93e7fdd9913aaac666eec90880dea128de566820a45d，最新static-v2与numeric-v3同身份。接收alignment-course-candidate-acceptance-v1.json（b29eb9cd5e8d23c42998a5e8a1ef01cad735fb2754266aa6fc415fb9f1453c78，85d3e9）与reading/multimodal-alignment-course-author-review-v1.md。原116补充通过数从原字段另核acab07。当前只是完整文字候选，不算正式入站或独立审阅。
 
 下一步以已保存Lab99实际参数/trace制作原创交互、集成1603和1602往返并做构建/浏览器验证；网站仍227+7，未公开。16编独立审阅扩展仍待既有授权问题答复，作者继续主线。无新权重/tokenizer/processor/训练/GPU，Datawhale唯一全文新增0。整书完整Goal active，持续私有备份及最终公开条件不变。
+
+
+## 1603正式页面、图文交互与作者验收（2026-10-13）
+
+7a72e9d0完整候选之后，正式image-text-alignment.md接入，53932B/SHA5f6d2bb1717ac798181e8b1882dfd919cc603b353397451bc51f4d1f2531df76；仅移除制作注记、插四个组件标签，文字/六解答保持，1602只related回链。ImageTextAlignment含六原创居中图与scores/relations/blocks三视角：实际12路线、13模式路线，展示行列/逐对概率与梯度、正负/忽略、多正目标、全局ID/真实尾块；可键盘选择、复制和查看向量。数据106469B/SHA4ff4cdfb6e733d849527836bebcde5e103aae06e47f2c11e185b048dae63ffc8。8ca28e导出前核源SHA，cf7bc8逐字段及六PNG原件字节核；不重跑Lab或模型。
+
+正式static68b22d通过252公式/28显示式/8节6答案/4内链/2代码块5表。全站build65a42b→17290→f750cc成功269.83秒，228内容/7导航及图约束通过，只既有chunk提示；等待期间核实际进程，不重启。原预览11744/4295监听与命令已核复用。
+
+CUA后台tab2真实桌面/手机验收：76矩阵逐格、86配对细节、16块全部与记录相符；方向键四向、3/25处宽内容横移、六答案与252公式正尺寸、原图viewer、深浅主题通过。手机根375/375、widget约327.2px，桌面1425/1425。搜索16条本章结果并点4.2；配对JSON键盘复制准确，正文Python695码点与源一致；收藏reload后保留并还原未收藏，阅读记录3.3/28%返回scrollY7514.3999，对比7513.6001差0.7998px；1602往返、首页/后退正常，console空。8截图亲看6采用，viewport已reset/tab关闭，预览保留。
+
+保留首轮对象键顺序误比较、旧剪贴板及合成帧滞后；最终以逐字段/新剪贴板/稳定帧为准。汇总1602字节断言初误CRLF，9f80e8核原始LF并证明只多一行；没有改换行。保存浏览器数据完整性29f9f0通过，接收alignment-course-integration-v1.json（2320cf6533d2026d1bd792b1b11cb376ef1c60f6f47876b48936b046815b2830，4ce4a3）与reading/multimodal-alignment-course-browser-review-v1.md。
+
+下一步1604按既定目录研究LLaVA/BLIP-2/Flamingo等视觉语言连接器，先一手阅读及原创实验输入再正文。不把本章作者集成验收当全书完成或独立审阅；16编扩展授权仍待既有问题答复，主线继续。Datawhale唯一全文新增0、无新权重/训练/GPU，仓库核PRIVATE，未公开；完整Goal范围和首版最终公开条件不变。

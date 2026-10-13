@@ -1,0 +1,7 @@
+# image的轴依次是[B,H,W,C]，H/W均已检查可整除。
+B, H, W, C = image.shape
+ph, pw = 2, 2
+gh, gw = H // ph, W // pw
+separated = image.reshape(B, gh, ph, gw, pw, C)
+grouped = separated.transpose(0, 1, 3, 2, 4, 5)
+patches = grouped.reshape(B, gh * gw, ph * pw * C)

@@ -18,6 +18,7 @@ import TokenExplorer from './components/TokenExplorer.vue'
 import AssistantRequestWalkthrough from './components/AssistantRequestWalkthrough.vue'
 import ImageInputWalkthrough from './components/ImageInputWalkthrough.vue'
 import VisualSequenceWalkthrough from './components/VisualSequenceWalkthrough.vue'
+import ImageTextAlignment from './components/ImageTextAlignment.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 
 export default {
@@ -36,6 +37,7 @@ export default {
     app.component('AssistantRequestWalkthrough', AssistantRequestWalkthrough)
     app.component('ImageInputWalkthrough', ImageInputWalkthrough)
     app.component('VisualSequenceWalkthrough', VisualSequenceWalkthrough)
+    app.component('ImageTextAlignment', ImageTextAlignment)
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {
