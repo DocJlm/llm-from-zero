@@ -1345,3 +1345,18 @@ a0056e生成research/multimodal-flamingo-source-acceptance-v1.json，4724B/SHA6d
 新增research/reading/multimodal-connector-intake-design.md：八节教学顺序、原始LLaVA/BLIP2-OPT/T5/Flamingo形状与监督边界，六组原创手算候选和事先给定预期；明确frozen参数仍传输入梯度、全无图输出零为本实验约定、Resampler latent进入K/V、门零初始分支梯度与门梯度、最近前图经文字历史的间接路径、labels仅shift一次。补CPU闭式/随机小模块、单GPU推理/适配、多GPU全局目标分母/并行切分框架。当前尚未冻结输入、创建Lab100、实现或执行；完整真实checkpoint与processor协议仍待选定版本后核。下一批先写fixture/schema/cases/expectations和独立参考再冻结，后续正文、交互、网站验收保持完整要求。
 
 本轮5a011f的旧Lab路径清单输出截断，仅作路径定位，不计新阅读或验收；包含0cd5b5/9c1bd8的组合输出截断发生于旧脚本展示，4451cd已定点读其尾部。76024c确认DocJlm/llm-from-zero仍PRIVATE。网站228+7未改，没有重建或重跑旧实验；无权重/tokenizer/processor/模型/API/GPU执行，Datawhale唯一全文新增0，上游快照仍忽略。无活跃采集/构建/浏览器句柄；16编独立审阅扩展仍按原授权边界，已完成15编不重复派审。整书Goal active，持续私有备份，完整首版后才公开。
+
+
+## 1604 Lab100输入冻结、独立参考与实际CPU检查（2026-10-13）
+
+e70ada核2eb835d0e3ea75838980f34356dcdb39f18979fb干净工作树，上一轮已完整阅读Flamingo并私有推送，为progress。本轮据已落盘三路线设计继续制作，未重读既有三论文或缩成单一连接器。新Lab100在labs/100-visual-language-connectors，含projection/chain/qformer_mask/resampler/gates/media_memory/decoder_labels/seq2seq_labels/weighted_loss九路线。23a9de在待测处理器不存在时写66fixture（38成功+28拒绝）、完整合同/schema/来源；符号数组不冒充预训练特征或真实tokenizer。
+
+62ab67标准库Decimal80独立参考105检查通过，含闭式、前缀/置换/信息流/归约关系和chain/双门中心有限差分。expectations40140B/SHAfd496eb1b387544aac5b494a3cc5062d3a174cec162bebf85f8fee6d4b60e053；reference checks14327B/SHA294ee443b7ce94e8c7f1825e482c09e12af5d059ffb3cb6e82cfbdd1a4eb110b。f11202在pipeline.py/run.py创建前冻结78文件，input-freeze15086B/SHAd0cd97b8a2441f2d264639f0437b906a8f3914743ce1756b030c9dae00f1a7fe。8de1e4现有运行时缺jsonschema模块，不隐藏失败或声称引擎验证通过；随后核schema route/必填结构，实际验证器执行全部声明拒绝。
+
+独立原创NumPy实现首次bfd557完整66例通过：38完成、28匹配拒绝阶段/错误码、0意外错误，2403比较字段（718数值）、14跨例关系检查。保存results/development-v1的实际源码/冻结输入/全部trace/报告/manifest。c924b8只跑R05保存subset-v1，明确full_matrix=false，不用子集替代完整验证。run只在全部实际计算后首次解析expectations。9c51c4实核NumPy2.3.5、Py3.13.7，最大绝对差3.552713678800501e-15，在事先atol1e-10/rtol1e-9内。
+
+CPU实际自动微分检查check_autograd.py：15输入、114项全部通过（714207→句柄41418→82f952 exit0）。C01/C02各四模式，冻结权重仍向连接器传梯度，eval不会自行冻结，detach/no_grad的真实RuntimeError/grad=None/no-step均记录；双门独立梯度与SGD更新、decoder/encoder-decoder CE梯度、query作为Q及K/V的独立Decimal差分一致。Torch2.9.1+cpu，float64，原始手工参数/小数组，无预训练模型。探测39b89c→74017→863bec正常exit0，没因观测等待重启。两个句柄都结束。
+
+96bc7f接收research/connector-cpu-acceptance-v1.json，5573B/SHA4594b85018107f4a55705bcf9befbcc17dcc60bef4394e0dbee80f12a0476054；核78冻结文件、development/subset/autograd三manifest各149/84/96文件身份、源码和逐例状态、114自动微分比较；已有输出/未知case/越界输出/重复case四个实际CLI调用均exit2，旧结果逐文件SHA无变。research/connector-cpu-validation-v1.md与README保留准确scope，输入/参考没有因实现结果而修改。
+
+下一步固定实际采用的开放checkpoint/processor/tokenizer/源码修订、补原始与采用后续LLaVA连接器差异、完成CPU至多GPU实验协议，再1604完整正文/推导/六题解答、原创交互及网站接入QA。模型协议和正式正文尚未完成，不能由本批CPU检查推成完整章节或全Goal完成。网站仍228内容+7导航，未构建或重跑旧Lab；没有下载预训练权重、执行真实tokenizer/processor/上游模型/API/GPU，Datawhale唯一全文新增0。d9e8d2确认DocJlm/llm-from-zero PRIVATE；源快照和缓存继续排除。没有活跃采集/构建/浏览器句柄，16编审阅扩展仍按原授权边界，完整Goal active/持续私有push/首版全验收后公开不变。
