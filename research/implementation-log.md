@@ -1360,3 +1360,18 @@ CPU实际自动微分检查check_autograd.py：15输入、114项全部通过（7
 96bc7f接收research/connector-cpu-acceptance-v1.json，5573B/SHA4594b85018107f4a55705bcf9befbcc17dcc60bef4394e0dbee80f12a0476054；核78冻结文件、development/subset/autograd三manifest各149/84/96文件身份、源码和逐例状态、114自动微分比较；已有输出/未知case/越界输出/重复case四个实际CLI调用均exit2，旧结果逐文件SHA无变。research/connector-cpu-validation-v1.md与README保留准确scope，输入/参考没有因实现结果而修改。
 
 下一步固定实际采用的开放checkpoint/processor/tokenizer/源码修订、补原始与采用后续LLaVA连接器差异、完成CPU至多GPU实验协议，再1604完整正文/推导/六题解答、原创交互及网站接入QA。模型协议和正式正文尚未完成，不能由本批CPU检查推成完整章节或全Goal完成。网站仍228内容+7导航，未构建或重跑旧Lab；没有下载预训练权重、执行真实tokenizer/processor/上游模型/API/GPU，Datawhale唯一全文新增0。d9e8d2确认DocJlm/llm-from-zero PRIVATE；源快照和缓存继续排除。没有活跃采集/构建/浏览器句柄，16编审阅扩展仍按原授权边界，完整Goal active/持续私有push/首版全验收后公开不变。
+
+
+## 1604 LLaVA1.5完整原文、固定源码与真实输入标签核验（2026-10-13）
+
+前批9f167027338c51b10bda3e6eb498aa58422845ba已私有push，本轮接续固定模型协议所需证据。c1fb8f→28326→f43952下载固定arXiv2310.03744v2并提取/渲染；其后15页全文和原分辨率页图实际逐页读完。文字cd701f/beaee0/0b59da/612829，Figures1–5、Tables1–12及p6未编号表均读；p12多语种图内原文/作者译文从页图读取，62条参考记录不计62篇全文。逐页ledger和具体笔记保存在reading/multimodal-llava15-paper-v1*。Table2相邻MLP对照与总系统改动区分，HD逐列不全改善，63.6-56.7为6.9个百分点，标准336和HD切图保持边界。
+
+14d77b→75827→fa5c5d固定llava-hf/llava-1.5-7b-hf@b234b804b114d9e37bb655e11cbbb5f5e971b7a9，只下载13小文件。10文本338行全文读过，tokenizer.json/权重index只结构核查，tokenizer.model二进制未读。三权重远端LFS身份登记14,126,946,048B，没有下载张量。57b744→47833→339bc2采集作者db93a980及HF4.57.3/47b0e478；作者13全文+train740/950、LICENSE201旧已读字节映射；HF7全文+processing395/1782，另helper374–565的192行。合计4833新读行，范围/工具/观察见reading/multimodal-connector-sources-v1-ledger.json。作者源码未运行，历史版本不冒称camera-ready精确实验提交；原始LLaVA与1.5/HF转换输入合同分开。
+
+8515fe→76106→3184f4仅安装Pillow12.3.0，before/after旧包版本未改，pip check通过。b052d3→60859→47c9d1真实离线fast tokenizer/CLIP processor/LlavaProcessor/Config：8输入、9基本检查通过，单图576位置、双图1152；原生中心裁剪与作者填方形像素不同。缺图/多图配对并非processor必拒绝；截断图片位置ValueError保留。没有SentencePiece/protobuf慢tokenizer、模型实例、生成答案或GPU/API。
+
+内置assistant_masks在纯文字/单图/双图均为0；c88073/006f92定位bisect_left对首token跨前空格以及图片展开前后字符坐标问题。6a6c4b的原创标签v1有73窄检查通过，但522b4d逐项读选中token发现两轮答案含下一USER前缀US；v1字节保留，不采用、不把73绿灯当最终通过。43743e生成独立v2，排除固定模板额外尾空格、映射内容范围、拒绝答案/EOS范围外非空白，bcb8fe实际8例90检查通过；0937fe核两轮只有“A red circle. It has a circular outline.”。8×1178右pad batch及原始ID/offsets/labels保存，labels未预shift。固定模板的有限范围规则不泛化任意工具/音视频。
+
+27b40a记录接收connector-source-and-processor-acceptance-v1.json，7398B/SHAea97a6403040afbacb011e0b9c82ad94e11f4e9488ec489af1aca21c738cac54：83采集身份、运行manifest22/11/11、8自有脚本语法、Lab100旧78冻结文件均核；acquisition原始状态不改。processor报告6055B/SHAcf34c6955fe523f8bbd5e10401016af2d4a33d62d3511d787f41c73f05b32efd，修订v2报告12849B/SHA29fb0dc6f8e92694afcd458a943b6d3f5f76288611ace6d4deabb87a56f00884。具体执行与失败边界见connector-processor-validation-v1.md。
+
+下一批完成CPU至多GPU固定模型完整协议，再写1604正文/推导/练习、原创交互及入站验证。网站228内容+7导航未改，本批未构建或重跑旧Lab；Datawhale唯一全文新增0，没有模型训练/推理结果。0b8801确认仓库仍PRIVATE，源快照/虚拟环境被忽略，整书Goal active。没有活跃执行/浏览器句柄；15编独立审阅已完成，16编扩展仍按原授权边界。完整首版验收后公开条件不变。
