@@ -99,3 +99,12 @@ CLIP资料已d78b86d1私有push后，完成SigLIP arXiv2303.15343v4（2023-09-27
 2023-09-28前官方快照未见siglip trainer：只读README，另外两代码仅搜索。沿官方路径历史定位首次公开trainer3b8e5ab6（2023-11-13），6文件共1159行全文读；trainer505行、双塔154、文本119、配置115、README65、许可201。交叉确认logit加bias、sum/N、log倍率初始化；公开trainer注明chunked TODO，COCO冻结BERT示例不冒充论文WebLI设置。依赖Encoder/processor/tokenizer、demo及真实checkpoint仍待，不宣称全调用链已核。见multimodal-siglip-source-acceptance-v1.json、reading/multimodal-siglip-*；35纸面派生身份与6代码身份已核（11b140）。
 
 新增reading/multimodal-alignment-intake-design.md：1603八节六题、原创正交/非对称矩阵、候选重复、sigmoid偏置/分母、链式梯度、分块全局ID与尾块计划。当前未冻结、无Lab99目录/实现或正式1603正文。下一步完整输入/参考答案/CLI产物合同，再实现数值检查，并补固定公开编码器CPU至多GPU设计。没有上游代码/tokenizer/模型/GPU运行，唯一Datawhale全文新增0；网页227+7不变、未公开，独立审阅16编扩展仍待授权，Goal active且全范围不变。
+
+
+## Lab99数学输入/参考与冻结（2026-10-13）
+
+由3fbfe41f继续，创建labs/99-image-text-alignment：38个完整fixture、65路线（33成功预期/32声明拒绝），全局ID正对/忽略关系、single/mass/mean/sigmoid/retrieval、归一化梯度/稳定LSE/极值/矩形与尾块全合同。作者输入生成d2c3f8后，独立于未来NumPy处理器的80位Decimal参考54c72c生成expectations226748B/SHA0ef47be6；203闭式关系、86有限差分通过，max4.3273035110582633e−17。拒绝仅声明未执行，不冒充Lab通过。
+
+49文件冻结input-freeze9868B/SHAe931b137ff43ae71599ca3a050a1a345198627ec98d95dec0a52064d85d55f61，逐项字节/SHA核过（954077），源/病例映射/块覆盖核过（5f37c4）。README/未来实现与真实模型协议不冻结。实际参考与边界见reading/multimodal-alignment-freeze-v1.md及alignment-input-freeze-acceptance-v1.json；Python3.13.7/NumPy2.3.5仅包元数据核查93caf0。
+
+下一步NumPy pipeline/run真实全矩阵+两遍LSE分块，运行65路线并保存错误，再补固定开放编码器资源协议、1603完整正文/交互。尚无处理器、results或1603正式页；不重跑前端旧验收，网站227+7不变。无上游模型/tokenizer/GPU运行、唯一Datawhale全文新增0。16编独立审阅仍待授权扩展，不阻塞作者制作；Goal active，私有备份、整书完整验收后公开不变。

@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lab99 authored vectors and pair relations",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "images",
+    "texts",
+    "positives",
+    "ignored_pairs"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "images": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "vector"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "vector": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            }
+          }
+        }
+      }
+    },
+    "texts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "vector"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "vector": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "items": {
+              "type": "number",
+              "minimum": -1e+300,
+              "maximum": 1e+300
+            }
+          }
+        }
+      }
+    },
+    "positives": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "items": false
+      },
+      "uniqueItems": true
+    },
+    "ignored_pairs": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "string",
+            "minLength": 1
+          }
+        ],
+        "items": false
+      },
+      "uniqueItems": true
+    }
+  },
+  "$comment": "Runtime additionally checks strict JSON duplicates/nonfinite, matching dimensions, unique IDs, cross references, relation overlap, candidate coverage, stable norm threshold and objective preconditions. The schema alone is not complete validation."
+}
