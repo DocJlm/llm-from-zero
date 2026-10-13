@@ -1200,3 +1200,11 @@ NumPy pipeline/run/results尚不存在，1602正文尚无。下一步实现并�
 Lab98实现已00bf9a06私有推送。为下一步完整模型实验设计固定google/vit-base-patch16-224 revision3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3，只取元数据。README104行和processor15行完整读，架构字段及标签结构核查：LN eps1e−12；处理器JSON缺resample/rescale等默认；卡片BibTeX混到Wu另一论文；crane134/517重名使label2id999而id2label1000，后续以类ID为主。远端safetensors346,293,852B/SHA1cea0711仅作下载核对声明，没有取权重。
 
 intake与ledger/manifests/multimodal-vit-checkpoint-v1.json保留范围。只读元数据探针确认.venv-dense torch2.9.1+cpu/transformers4.57.3/NumPy2.3.5；下一步固定并读该版ViT processor/model采用源码，仍未import模型或运行推理。全书Goal与发布条件不变。
+
+## 1602现代ViT实现与完整模型实验协议（2026-10-13）
+
+由68d3f8db继续，完成4.57.3源码固定与采用范围阅读：发布提交47b0e478，8份源码安装版/上游字节相等（3f1943），4个ViT文件和SDPA全文，图像辅助函数限定段，见reading/multimodal-vit-transformers-v1.md及ledger。核清Pillow慢处理器、直接高宽缩放、rescale顺序、非整除边缘、bicubic位置、头掩码与padding掩码区别、最终LN/CLS出口。
+
+另实际运行随机1491参数CPU ViT，9项合同检查全过（bde8e5/session84628/e689dc）；没有权重下载、训练、processor执行或GPU。tiny报告与源码SHA一致，不能冒充预训练结果。新增Lab98/REAL_MODEL_PROTOCOL.md固定模型身份、CPU机制、单GPU延迟/吞吐/内存、独立多卡分片、DDP控制与完整报告合同，3Python代码块仅语法解析，输入SHA核对通过（f42687），官方2.9 DDP/sampler及2.9.1安装段有限复核并保存快照。接收research/multimodal-vit-transformers-acceptance-v1.json。
+
+下一步1602完整正文/六解答及交互；正式页未建，全站226+7不变，独立审阅授权扩展仍待，Goal active，尚未公开。
