@@ -73,3 +73,11 @@ NumPy pipeline/run/results尚不存在，1602正文尚无。下一步实现并�
 Lab98实现已00bf9a06私有推送。为下一步完整模型实验设计固定google/vit-base-patch16-224 revision3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3，只取元数据。README104行和processor15行完整读，架构字段及标签结构核查：LN eps1e−12；处理器JSON缺resample/rescale等默认；卡片BibTeX混到Wu另一论文；crane134/517重名使label2id999而id2label1000，后续以类ID为主。远端safetensors346,293,852B/SHA1cea0711仅作下载核对声明，没有取权重。
 
 intake与ledger/manifests/multimodal-vit-checkpoint-v1.json保留范围。只读元数据探针确认.venv-dense torch2.9.1+cpu/transformers4.57.3/NumPy2.3.5；下一步固定并读该版ViT processor/model采用源码，仍未import模型或运行推理。全书Goal与发布条件不变。
+
+## 1602正式接入与图文交互作者验收（2026-10-13）
+
+文字候选6492f028之后，正式接入visual-sequences.md，39199B/SHAfd33e4e897c35e0277e7e37500679dd4d70f5a23bae5bf77a3452b3ce2657a9e；去制作注记、插三处原创VisualSequenceWalkthrough并连接协议。数据导出17条已保存路线、145380B，导出前核每份trace身份，不重算模型。1601仅related回链，去新增行后与HEAD原件字节相同。
+
+正式静态94公式/14显示式/6答案/10表通过；全站227+7，构建session94269成功155.99秒（68c4c7），只原有chunk提示。CUA后台浏览器桌面1440×1000与390×844实查48块、36位置、24维度视图、32矩阵/64细节，全部显示与原记录一致；32矩阵行列数及完整245码点复制再核（874f91）。桌面3/手机16处宽内容键盘可移，根不溢出；6答案、94公式、搜索/收藏/阅读位置恢复/主题/1601和首页往返均通过，console无error/warn。7截图亲看，6采用；保留首次帧/异步读取过早与工具脚本错误，不包装为一次无误验证。
+
+接收visual-sequence-course-integration-v1.json与browser-review.md；浏览器已关、viewport恢复，预览PID11744/4295保留供复核使用。独立审阅仍待后续授权，未公开。下一步1603 CLIP/SigLIP，按curriculum-multimodal既定范围接读，不改变17编/家族/带读/通读及完整首版公开Goal。新增模型/GPU/唯一Datawhale全文0。

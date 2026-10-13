@@ -13,6 +13,7 @@ prerequisites:
     title: 文本文件与 JSON：把练习记录保存下来
     link: /zh-cn/course/02-computer-python/text-files-and-json
 related:
+  - course-visual-sequences
   - course-torch-tensors
   - course-delivering-a-debuggable-assistant
   - course-untrusted-data-and-permissions

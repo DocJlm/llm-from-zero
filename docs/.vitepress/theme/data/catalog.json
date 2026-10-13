@@ -11965,6 +11965,7 @@
       }
     ],
     "related": [
+      "course-visual-sequences",
       "course-torch-tensors",
       "course-delivering-a-debuggable-assistant",
       "course-untrusted-data-and-permissions",
@@ -12014,5 +12015,71 @@
     "slug": "course/16-multimodal/image-inputs",
     "link": "/zh-cn/course/16-multimodal/image-inputs",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/97-image-inputs/IMPLEMENTATION.md"
+  },
+  {
+    "id": "course-visual-sequences",
+    "title": "把像素排成序列：从局部计算到ViT",
+    "description": "从24个可逐格核对的像素出发，手算分块与共享投影，追踪CLS、二维位置、双向注意力和完整编码器，再设计CPU到多GPU的真实模型实验。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1602,
+    "prerequisites": [
+      {
+        "id": "course-image-inputs",
+        "title": "一张图片进来，程序实际读到了什么",
+        "link": "/zh-cn/course/16-multimodal/image-inputs"
+      },
+      {
+        "id": "course-multi-head-attention",
+        "title": "多个头怎样一起读：拆分、独立权重与输出投影",
+        "link": "/zh-cn/course/06-transformer/multi-head"
+      },
+      {
+        "id": "course-residual-normalization-ffn",
+        "title": "读完上下文以后：残差、归一化与前馈网络",
+        "link": "/zh-cn/course/06-transformer/residual-normalization-ffn"
+      }
+    ],
+    "related": [
+      "course-positional-information",
+      "course-causal-attention",
+      "course-torch-tensors",
+      "resource-memory-ledger"
+    ],
+    "goals": [
+      "按坐标展开一个像素块，检查批、空间和通道轴",
+      "手算共享投影，解释它与步幅卷积的关系",
+      "区分丢弃边缘、部分补边与全补边，正确处理有效性",
+      "追踪CLS、二维位置表和矩形位置插值",
+      "写出完整视觉编码器的形状与两次残差",
+      "分开核算参数、序列长度、计算与实际资源",
+      "用原始输入和中间结果复查实验，而非只比最后一个分数"
+    ],
+    "code": "labs/98-visual-sequence/README.md",
+    "sources": [
+      {
+        "title": "An Image is Worth 16x16 Words",
+        "url": "https://arxiv.org/abs/2010.11929v2",
+        "version": "2021-06-03的v2，22页正文/参考/附录和14图9表完整阅读；采用模型结构、位置研究和实验限制"
+      },
+      {
+        "title": "Google Research vision_transformer",
+        "url": "https://github.com/google-research/vision_transformer/tree/a4920ede0fb269b01e99c30d15a72b6e8e201f99",
+        "version": "2021-05-24源码快照，models/checkpoint/configs/models及测试声明等采用文件；非整库或训练复现"
+      },
+      {
+        "title": "Transformers ViT实现",
+        "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/vit/modeling_vit.py",
+        "version": "4.57.3；ViT model/config/processor全文，图像辅助函数限定段；具体范围见研究台账"
+      },
+      {
+        "title": "google/vit-base-patch16-224",
+        "url": "https://huggingface.co/google/vit-base-patch16-224/tree/3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3",
+        "version": "固定revision的模型卡、处理器与架构配置；权重身份取远端元数据，实验协议另列下载后的核验"
+      }
+    ],
+    "slug": "course/16-multimodal/visual-sequences",
+    "link": "/zh-cn/course/16-multimodal/visual-sequences",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/98-visual-sequence/README.md"
   }
 ]

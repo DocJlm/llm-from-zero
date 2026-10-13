@@ -1216,3 +1216,11 @@ intake与ledger/manifests/multimodal-vit-checkpoint-v1.json保留范围。只读
 首版static检查90公式（0e1619），14组关键数值与Lab98真实trace及参数/字节算术核对过、27输入不变（b34791）。为零基础读者仅补137B的C/D符号定义，最新static-v2为94公式/14显示式、6解答、10表、4内链，全过（feddf0）；去该插入后SHA与已受检v1稿相同，candidate-acceptance记录继承关系，不覆盖旧验收。
 
 正文完整候选不等于正式集成；下一步原创交互图、1602入站/导航、构建与浏览器检查，独立审阅另待授权扩展。没有跑新的Lab98或预训练模型，网站仍226+7；完整Goal active，未公开。
+
+## 1602正式接入与图文交互作者验收（2026-10-13）
+
+文字候选6492f028之后，正式接入visual-sequences.md，39199B/SHAfd33e4e897c35e0277e7e37500679dd4d70f5a23bae5bf77a3452b3ce2657a9e；去制作注记、插三处原创VisualSequenceWalkthrough并连接协议。数据导出17条已保存路线、145380B，导出前核每份trace身份，不重算模型。1601仅related回链，去新增行后与HEAD原件字节相同。
+
+正式静态94公式/14显示式/6答案/10表通过；全站227+7，构建session94269成功155.99秒（68c4c7），只原有chunk提示。CUA后台浏览器桌面1440×1000与390×844实查48块、36位置、24维度视图、32矩阵/64细节，全部显示与原记录一致；32矩阵行列数及完整245码点复制再核（874f91）。桌面3/手机16处宽内容键盘可移，根不溢出；6答案、94公式、搜索/收藏/阅读位置恢复/主题/1601和首页往返均通过，console无error/warn。7截图亲看，6采用；保留首次帧/异步读取过早与工具脚本错误，不包装为一次无误验证。
+
+接收visual-sequence-course-integration-v1.json与browser-review.md；浏览器已关、viewport恢复，预览PID11744/4295保留供复核使用。独立审阅仍待后续授权，未公开。下一步1603 CLIP/SigLIP，按curriculum-multimodal既定范围接读，不改变17编/家族/带读/通读及完整首版公开Goal。新增模型/GPU/唯一Datawhale全文0。
