@@ -1224,3 +1224,12 @@ intake与ledger/manifests/multimodal-vit-checkpoint-v1.json保留范围。只读
 正式静态94公式/14显示式/6答案/10表通过；全站227+7，构建session94269成功155.99秒（68c4c7），只原有chunk提示。CUA后台浏览器桌面1440×1000与390×844实查48块、36位置、24维度视图、32矩阵/64细节，全部显示与原记录一致；32矩阵行列数及完整245码点复制再核（874f91）。桌面3/手机16处宽内容键盘可移，根不溢出；6答案、94公式、搜索/收藏/阅读位置恢复/主题/1601和首页往返均通过，console无error/warn。7截图亲看，6采用；保留首次帧/异步读取过早与工具脚本错误，不包装为一次无误验证。
 
 接收visual-sequence-course-integration-v1.json与browser-review.md；浏览器已关、viewport恢复，预览PID11744/4295保留供复核使用。独立审阅仍待后续授权，未公开。下一步1603 CLIP/SigLIP，按curriculum-multimodal既定范围接读，不改变17编/家族/带读/通读及完整首版公开Goal。新增模型/GPU/唯一Datawhale全文0。
+
+
+## 1603 CLIP主文、补充与历史实现阅读（2026-10-13）
+
+在a11f8e04的1602作者验收后，正式开始1603原文准备。采集PMLR139主文16页与独立补充25页，全文/全部页图实际读完，21图20表；表格多面板第5–8页另看240dpi，Fig11不声称逐字审计全部细小候选句。固定历史提交8cad3a73的8文件全文读，加Prompt_Engineering_for_ImageNet 22cell教学文字/代码/存储文本输出；2进度widget只识别，未运行。
+
+记录投影前线性探针与README投影后示例区别、forward学习倍率与固定100示例/论文训练clamp的范围、模板先归一化后平均再归一化、文本EOS argmax合同、77位置及非方阵输出；保留Country211/Food101/FER及Table12差值疑点，避免照抄为参数。采集不等于通读，原文输出不当新实测。验收见multimodal-clip-source-acceptance-v1.json及reading/multimodal-clip-*；原件仍只在.references。独立审阅未发生。
+
+SigLIP目前仅arXiv版本元数据；CVF访问403如实保留，下一步采用可访问一手版本明确版本差异，再完成Lab99合同与1603正文。无新模型/tokenizer/GPU执行，无1603正文/Lab99实现，无Datawhale唯一全文新增；网站227+7不变，仓库实时核PRIVATE（f802dd），整书Goal active、公开条件不变。
