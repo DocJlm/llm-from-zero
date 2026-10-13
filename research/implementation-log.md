@@ -1332,3 +1332,16 @@ e81069接收multimodal-blip2-source-acceptance-v1.json，4396B/SHA490470791b0795
 两篇原创笔记、主文/部分补充ledger、逐页去重映射已存。8ae480实际核152采集资产身份/2自有脚本语法；reading acceptance3174B/SHA7b1a4b8c63204c5d45e84182c72e14e911d040a802bdd22cb2581b42bf234bd7，接收明确main全文、附录部分，不是全部来源/运行/章节验收。补充33–54仅页首4行导航索引，未全文读或看页图。下一轮从33页续读B.1.6跨页、其余实验/消融/案例/讨论/模型卡/数据表/视觉署名，再Lab100完整输入、CPU至多GPU实验设计和1604正文。
 
 网站228+7未改，本批未构建或重跑旧Lab；没有下载权重、执行tokenizer/模型/API/GPU，Datawhale唯一全文新增0。无活跃采集/构建/浏览器句柄，旧预览用前再核。16编审阅扩展仍待既有问题答复；完整Goal active，持续私有备份与完整首版后公开条件不变。
+
+
+## 1604 Flamingo完整附录与三路线教学设计（2026-10-13）
+
+本轮先核Goal active与前批11份已暂存成果；fca2c0提交93a4880d3308ab66171e8971cb9f411ca256174f，04334a私有push，9c1bd8确认工作树干净且HEAD=origin/main。继续固定出版方补充PDF33–54页完整文字及150dpi页图，文本0cd5b5/10a951/32484f/c2110c/55a6ca/df827b；第33页直接B.2，B.1.6无后续跨页。22张页图逐张实际查看，Tables7–16含所有旋转表头/跨页模型卡和数据表，Figures10–13所有案例/对话/视频帧均读。和旧记录合计54唯一内容页，重复前21页继续按已核映射，不把75物理页计成75唯一页。
+
+research/reading/multimodal-flamingo-supplement-v2.md及同名ledger记录新22页具体观察，旧v1笔记/ledger和partial acceptance字节保持不变。核对发现Table7 9.2说法不符合显示76.0-66.4差9.6，更多shot非逐项单调；Table8正文VQAv2 67.3与表67.6不同；Table10 C4 MSVDQA60.6与下降文字冲突且不猜改数。标星耗时来自4倍TPU后乘4、100万梯度计算对应四源25万更新；Table12 p值不证明无偏差、CIDEr尺度与显示舍入分开。定性greedy与量化beam3、VisDial实际16shot上限、prompt KV复用条件、作者专有数据/实现、2021采集时间与源创建时间、异质视觉署名范围均有记录。
+
+a0056e生成research/multimodal-flamingo-source-acceptance-v1.json，4724B/SHA6de7becab3bb2c64c77f29c681e84fd4626e96afc2c84bb27efbe98336c05dc3；实核152采集资产身份/3自有脚本语法。14d463核10关联文件身份、22页连续性/具体观察、笔记链接和拟1604/Lab100路径不存在。该接收是完整原文阅读，非实验/正文/运行验收。未运行原代码或用公开复现冒充作者实现。
+
+新增research/reading/multimodal-connector-intake-design.md：八节教学顺序、原始LLaVA/BLIP2-OPT/T5/Flamingo形状与监督边界，六组原创手算候选和事先给定预期；明确frozen参数仍传输入梯度、全无图输出零为本实验约定、Resampler latent进入K/V、门零初始分支梯度与门梯度、最近前图经文字历史的间接路径、labels仅shift一次。补CPU闭式/随机小模块、单GPU推理/适配、多GPU全局目标分母/并行切分框架。当前尚未冻结输入、创建Lab100、实现或执行；完整真实checkpoint与processor协议仍待选定版本后核。下一批先写fixture/schema/cases/expectations和独立参考再冻结，后续正文、交互、网站验收保持完整要求。
+
+本轮5a011f的旧Lab路径清单输出截断，仅作路径定位，不计新阅读或验收；包含0cd5b5/9c1bd8的组合输出截断发生于旧脚本展示，4451cd已定点读其尾部。76024c确认DocJlm/llm-from-zero仍PRIVATE。网站228+7未改，没有重建或重跑旧实验；无权重/tokenizer/processor/模型/API/GPU执行，Datawhale唯一全文新增0，上游快照仍忽略。无活跃采集/构建/浏览器句柄；16编独立审阅扩展仍按原授权边界，已完成15编不重复派审。整书Goal active，持续私有备份，完整首版后才公开。
