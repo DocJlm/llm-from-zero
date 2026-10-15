@@ -19,6 +19,7 @@ import AssistantRequestWalkthrough from './components/AssistantRequestWalkthroug
 import ImageInputWalkthrough from './components/ImageInputWalkthrough.vue'
 import VisualSequenceWalkthrough from './components/VisualSequenceWalkthrough.vue'
 import ImageTextAlignment from './components/ImageTextAlignment.vue'
+import VisualLanguageConnectors from './components/VisualLanguageConnectors.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 
 export default {
@@ -38,6 +39,7 @@ export default {
     app.component('ImageInputWalkthrough', ImageInputWalkthrough)
     app.component('VisualSequenceWalkthrough', VisualSequenceWalkthrough)
     app.component('ImageTextAlignment', ImageTextAlignment)
+    app.component('VisualLanguageConnectors', VisualLanguageConnectors)
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {

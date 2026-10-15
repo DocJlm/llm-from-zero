@@ -32,4 +32,4 @@ python check_autograd.py --output results/my-autograd
 
 实际输入准备已保存[104份记录](./results/real-inputs-v1/report.json)，随机小型HF模型的[28项CPU检查](../../research/connector-tiny-model-v1/report.json)也已通过；这包括真实库的图像位置替换、冻结后的梯度、检查点和缓存路径。它们不是预训练7B推理、训练质量或多卡通信结果。复核范围见[维护记录](../../research/connector-model-protocol-validation-v1.md)。
 
-来源详见[SOURCES](./SOURCES.md)，追加的1.5论文/固定实现和分布式文档在新协议中分别链接。正式1604正文、交互和网站验收仍在制作。输入参考检查、CPU机制检查、模型质量和章节验收分开记。
+来源详见[SOURCES](./SOURCES.md)，追加的1.5论文/固定实现和分布式文档在新协议中分别链接。[1604正文](../../docs/zh-cn/course/16-multimodal/visual-language-connectors.md)已接入网站，六组交互展示32个已保存算例；本轮作者检查见[集成记录](../../research/reading/multimodal-connector-course-browser-review-v1.md)。独立审阅仍待后续安排。输入参考检查、CPU机制检查、模型质量和章节验收分开记。

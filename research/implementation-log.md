@@ -1392,3 +1392,22 @@ CPU实际自动微分检查check_autograd.py：15输入、114项全部通过（7
 21f57b接收research/connector-model-protocol-acceptance-v1.json，5357B/SHAe4086f37f88dc859d46e0802541558cef8485d0e0c9a34e463ec601532d0f76a，验证input/prepared/tiny三manifest13/213/8文件、104记录完整性/像素/标签、14拒绝与28tiny、6脚本和5代码块语法/本地链接，旧Lab10078冻结文件原样。具体范围见connector-model-protocol-validation-v1.md。本批完成设计与必要CPU合同检查，不是整章、模型质量或多GPU验收。
 
 下一批1604完整正文/推导/练习和原创交互、入站QA。网站228+7未改，未构建或重跑旧数学实验；无预训练权重/GPU/API，Datawhale唯一全文新增0。c00a1b再核仓库PRIVATE，249新文件约5.5MB均为原创代码/素材/证据，无上游快照/环境入Git。本轮执行句柄全部正常结束；15编独立审阅已完成，16编扩展仍按原授权边界，完整Goal active与首版全验收后公开条件不变。
+
+
+## 1604三路线正文、六组交互与网站集成（2026-10-15）
+
+4ef1a3核92c3fa40fa899d0fd4ff3fd45821dfb136b5e0da干净工作树，上一轮固定模型协议与CPU执行已私有push，属progress。本轮新增正式docs/zh-cn/course/16-multimodal/visual-language-connectors.md，九节覆盖LLaVA/1.5投影、冻结链式导数、BLIP-2 query与三mask/OPT-T5、Flamingo latent-inclusive KV/双门/图文历史、label与一次shift、token全局分母及资源实验，六题具体解答；正文33549B/SHAab8409a47f02b6099c9c6e123022315ba523dcdb69937a191884be2988fe5963。1603正文反向链接新章，先修/related/源码入口保持一致。
+
+采用frontend-design技能，沿用既有网站阅读外观。VisualLanguageConnectors.vue六模式，8e965d从真实保存trace导出32例（3/6/6/6/6/5）和输入身份，data71793B/SHA1b366ef11ac8e6f217eaeaca4ee687858992f66431db533e3ea910b536fbc931；不重算伪造预训练向量。e4a6eb核源数组和Lab10078冻结文件未变。query/重采样逐格选择及键盘、门参数/梯度/SGD、图片直接与历史路径、decoder/T5逐位置标签、原始展开与复制均可操作。
+
+e81229首静态通过，ebe123互链/先修标题补正后最终v2通过：108公式含12展示公式、九节/六答案/六正文表/3本地链接，KaTeX严格与渲染一致。17f1b0 Decimal60和既有trace复核15数学项；38af4f现有网站28测试全过。catalog229内容+7导航，不作为全书完成声明。41b6d2宽泛rg大型JSON截断只作定位，后续均定点读实际需要文件，不计新原文通读。
+
+353bf2→73771→0e0668首生产构建162.13秒exit0，09a3cf起预览session92645/4295。实际in-app browser2/tab1后台测试；一批过长点击超时丢内存记录后分批真实落盘，不引用未返回部分。保存32例/175矩阵格可见数值、12格选中详情、31media位置、20label位置及方向键。剪贴板工具readback空，随后真实Control+V粘贴P02到本地搜索框并解析，与原数据一致；保留两阶段证据。搜索新章并跳4.1、收藏刷新、阅读库进度、返回顶部、字号17→18→17、六解答展开、深浅模式均核。异步导航/滚动期间连续鼠标一度落到论文目录，重新定位后用键盘和新正文状态验证，不把中间错误页面当通过。
+
+253219证据接收首次发现320窗口root305/scroll320，61c560核继承body min-width320叠加15px经典滚动条；此前commentary无溢出表述已纠正，V1原证据保留。style.css只在max-width360下min-width0真实重排，组件矩阵th另收紧；8f8741→93011→ee5793第二构建155.74秒exit0。新浏览器实核320为305/305、390为375/375、桌面1265/1265，各widget无外溢；桌面矩阵520.4宽小于530容器，前章1603的320回归305/305。旧辅助git句柄99345在8f0432正常结束。
+
+b8e9e3浏览器DOM和源trace交叉接收389检查，报告28878B/SHAe15e354a6b859ff8519be0028433dbf979e1be63bec1b82ac37f905d2618acd7。截图desktop-query保留旧宽，desktop-query-v2为修订，mobile-media/desktop-dark实际查看。最终state108数学/0错误、浅色、未收藏、viewport恢复，console无warn/error；打包大chunk提醒单独保留，不等同浏览器报错。
+
+d35e6c集成接收research/connector-course-integration-v1.json，8233B/SHA2667afff447c6424762aad3cf88ce2bfa93bd3d68178beab8ae85b719ce6941c，验证最终文章/数据/样式/目录/README/各项证据/构建HTML和旧78冻结文件。详情reading/multimodal-connector-course-browser-review-v1.md。此为作者集成检查，16编独立审阅仍待原授权范围，不私派/重复派15编。无新上游全文/预训练权重/GPU/API，Datawhale唯一全文新增0，完整Goal active。
+
+临时浏览器tab关闭；2193cd核本任务预览PID19448及命令后停止，b85263 session92645 exit1是主动停止，所有构建/辅助执行句柄已终止。d35e6c与be7ef7核仓库仍PRIVATE。下一批1605分辨率、细节/OCR、多图输入的原始资料与受控实验设计，完整17方向/家族/带读/通读与首版全验收后公开条件不变。
