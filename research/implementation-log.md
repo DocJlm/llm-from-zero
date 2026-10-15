@@ -1547,3 +1547,24 @@ Playwright CLI0.1.22独立会话resolution1605/localhost4295：v1交互87+92+49=
 e930a7确认PRIVATE。c02f0e关闭专用浏览器；16ff6b核PID46288本工作区Vite preview/4295后停服，dcb7eb session48886 exit1为主动终止，构建均exit0。本批句柄已结束。第一次更新HANDOFF假定CRLF双换行失败且未写文件，05ccd7核该处实际CRLF+LF后按既有段尾标记更新，历史余下字节保持原样。
 
 新增Datawhale唯一全文0，无新预训练权重/推理、GPU、真实分布式或默认API费用。下一章1606图文指令数据先核已批准编目录及采用来源，不能拿1605标签小节代替新章。15编审阅已完、16编无新范围授权；同一整书Goal active，全范围及完整首版后公开约束保持。
+
+
+## 1606采用来源、限定CPU探针与原创数据设计v1（2026-10-15）
+
+03bb0c核上批8d6530da4c4907ce1bb1569b010266c9e4903a57干净、上一轮为progress，续读已批准research/curriculum-multimodal.md1606。最初广域数字/哈希检索03bb0c/811357和混合输出efeae7/fd3ab4等被截断，仅作定位；改为精确文件和行范围，不把搜索命中或下载视为正文阅读。
+
+start-mllm第四章408行由b90a31/e64e4c/7c5fb9完整复读（内嵌代码/JSON/表格/details/五练习全含）；manifest脚本187行7c5fb9+3a81b9，LoRA278行3a81b9+369d16，占位图41行及JSONL10/requirements6/图片README9均369d16完整读。4a509b核7文件SHA/字节同e167d64固定manifest；已有2026-09-19同版本记录，本轮唯一Datawhale新增0。关注实际采用机制，不扩展为所有上游产品全面审计。
+
+656501先获取Cauldron/HF3B/OBELICS三个API元数据，ba6070启动11077，26a219正常结束获取13文件11594368B。Cauldron修订847a98a779b1652d65111daf20c972dfcd333605，OBELICS c50923f346abda02aa35fb48872266ac5dc8d896，Qwen2.5-VL-3B-Instruct66285546d2b821cf421d4f5eb2576359d3770cd3；TF4.57.3对应47b0e478f324b54f177ea7998a0791870fdd0324。manifest13677B/SHAddaf089eadbe3f3abed4f296aa68fff1280729892e040f545151cca1d648d41e保留获取时未读，HF文件Git blob逐一核。没有模型权重、数据集样本、视频或公开爬取任务。
+
+8349a4实际读Cauldron卡片1105–1211和1798–1815，采用图片列表置前/轮次、单位区分、有限三个benchmark图像去污染和各子集许可，未读完整元数据/参考文献或远程图。912406补完整OBELICS README53行，论文仅摘要入口、代码入口不等于已读实现。968e0e和9433fd完整读Qwen2.5处理器278行、模板及预处理配置；912406+3b3384模型README仅1–18与98–239；8349a4许可证54行全文，明确3B材料Qwen Research而非Apache2。未逐项读vocab/merges/tokenizer/config，只校验/加载；另取得263行库文档未全文读。Context7查询固定v4.57.3，只采用明确标Qwen2.5的模板接口片段，不将Qwen2示例混作2.5证据。
+
+限定探针research/probe-instruction-datawhale-v1.py仅AST提取四函数，使用本书P1/P2原创800×1300页。02859e/33437初次import处因不存在Qwen2_5_VLVideoProcessor失败，c96ec1确认terminal后b0b685核实际Qwen2VLVideoProcessor并修；失败在输出创建前，原log保留。6d49a1重试正常exit0，929004完整读15结果；report37753B/SHA34f8287aba0cc94124baf61aa372854704c38f87af5274233537576c0e400ac8，保存3NPZ和所有IDs/labels。只有真实分词器/处理器CPU，原module main/Trainer/PEFT/模型forward/权重加载不执行。
+
+原collator处理图需60视觉位置却IDs零视觉；两轮目标18包含后续User追问与Assistantheader。仅首轮补真实图像标记后展开60，却52视觉label非-100，总77目标，表明纯tokenizer前缀仍错位；长问题512截断后目标零且未拒绝。顶层/消息图不一致、中途system、最后user被格式函数接收；system变gpt，多图引用丢失，只保留顶层P1；空image解析目录实际PermissionError。正式模板对照60视觉与grid一致。15项passed是预期缺口/对照被复现，非上游训练正确或全脚本/GPU复现。像素预算3136–50176/特定文本/4.57.3严格限定，52不泛化为所有尺寸。
+
+原创1606设计research/reading/multimodal-instruction-intake-design-v1.md给九节/六题，拟39视觉/纯文本记录及6偏好对、来源与许可、图像家族关系分量/组划分、数据混合与样本/token分母、完整batch与DDP累积、CPU到GPU训练设计。具体记录数值/题句/证据/期望/CLI未冻结，Lab102和正式1606都未创建。正式实验拟复用Lab101固定2B合同，Qwen2.5的研究探针不自动替换实验基座或其许可。
+
+阅读笔记分别multimodal-instruction-datawhale-v1.md与multimodal-instruction-primary-v1.md。abb0b4接收5类70文件、14条具体阅读记录，ledger10949B/SHA3b496bf7c7d943b69342f466f1622262c8f9305c7b004387086f2a2ef0574fc5，acceptance15066B/SHAa6228f2951bca974fe0144138c73d9e5b63142091e8dac4566fe96edb45af387；核7旧源/13新源/3元数据、15探针和3数组、旧30冻结文件、3作者脚本语法及正文/Lab尚不存在。020709完整核接收摘要并确认PRIVATE。
+
+下一批优先固定并读OBELICS采用论文及确需算法实现，再选择视觉偏好数据构造一手源，不凭教程方法表推断DPO细节。随后闭合数据合同、具体输入和手算预期，再做Lab102与正式1606。勿重跑已过探针。网站230+7未改无构建/浏览器；本批全部句柄结束，无默认API/GPU费用，Datawhale唯一新增0。15编独立审阅已完成、16编无新范围授权；整书17方向/家族/带读/真实通读及完整首版后公开Goal保持active。
