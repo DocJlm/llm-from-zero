@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "status": "declared_before_implementation",
+  "material_freeze_sha256": "84c9f3cf1e5eda406f7fb9d1246cf82788f296e1ebcd36b355bfa2c459c32548",
+  "scope": "Local authored diagnostic protocol. No model or processor run is implied.",
+  "parse": {
+    "trim": "ASCII space, tab, CR, LF, vertical tab, form feed only",
+    "case": "ASCII A-Z -> a-z only",
+    "boolean": [
+      "yes",
+      "no",
+      "unknown"
+    ],
+    "integer_regex": "(?:0|[1-9][0-9]{0,8})",
+    "integer_unknown": "unknown",
+    "leading_zero": "reject except single zero",
+    "additional_text": "invalid",
+    "normalization": "no Unicode NFKC, no synonym or substring rescue"
+  },
+  "run": {
+    "header_keys": [
+      "version",
+      "kind",
+      "run_id",
+      "material_sha256",
+      "registry_sha256",
+      "protocol_sha256",
+      "execution"
+    ],
+    "kinds": [
+      "authored_fixture",
+      "model_predictions"
+    ],
+    "execution_keys": [
+      "producer",
+      "revision",
+      "settings"
+    ],
+    "attempt": 1,
+    "retries": "A retry is a new run_id with an explicit relation in settings; never best-of selection.",
+    "record_keys": [
+      "id",
+      "request_sha256",
+      "attempt",
+      "status",
+      "raw_text",
+      "finish_reason",
+      "error"
+    ],
+    "statuses": {
+      "ok": {
+        "raw_text": "string",
+        "finish_reason": [
+          "stop",
+          "eos"
+        ],
+        "error": null
+      },
+      "length": {
+        "raw_text": "string",
+        "finish_reason": [
+          "length"
+        ],
+        "error": null
+      },
+      "error": {
+        "raw_text": "null or string",
+        "finish_reason": null,
+        "error": {
+          "type": "nonempty string",
+          "message": "string"
+        }
+      }
+    },
+    "sharding": {
+      "keys": [
+        "index",
+        "count"
+      ],
+      "assignment": "position in frozen records.jsonl modulo count",
+      "range": "1 <= count <= 90; integer values, bool rejected",
+      "merge": "all indices present exactly once, headers identical; predictions only within own shard; absent registered predictions become missing"
+    }
+  },
+  "projection": {
+    "public_keys": [
+      "question",
+      "image_order"
+    ],
+    "model_keys": [
+      "text",
+      "images"
+    ],
+    "images": "fresh RGB PIL images created from decoded bytes; no source filename or metadata; preserve order and duplicate occurrences",
+    "metadata": "id/request hash kept outside model payload; public input with any other keys rejected",
+    "digest": "sha256 of sorted compact UTF-8 JSON {question,rgb_images:[{size,mode,rgb_sha256},...]}; material and protocol hashes separate",
+    "text_only": "empty images; no image placeholder or stale visual state"
+  },
+  "scoring": {
+    "row": "only normally finished, finite parsed answer exactly equal in value and type to gold succeeds",
+    "group": "all registered conditions succeed; denominator18",
+    "edge": "both endpoints succeed AND expected relation; denominator72",
+    "diagnostic_relation": {
+      "invariant": "equal parsed values and types; unknown==unknown can match without being correct",
+      "answer_change": "both parsed values known and unequal",
+      "insufficient_evidence": "base parsed known, changed parsed unknown"
+    },
+    "known_binary": "gold yes/no with boolean type; confusion only ok parsed yes/no, coverage denominator38",
+    "zero_denominators": "null with zero_denominator reason; F1 directly2TP/(2TP+FP+FN)",
+    "statistics": "registered90; per-family/kind/condition/gold; family macro mean descriptive only, no confidence intervals from six public toy sources"
+  }
+}

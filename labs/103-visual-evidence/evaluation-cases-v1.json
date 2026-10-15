@@ -1,0 +1,561 @@
+{
+  "version": 1,
+  "scope": "Author-written expected results before evaluator implementation. Fixtures are not model outputs.",
+  "parser": [
+    {
+      "id": "P01",
+      "kind": "boolean",
+      "raw": " YES \r\n",
+      "expected": "yes",
+      "reason": "ASCII trim/case"
+    },
+    {
+      "id": "P02",
+      "kind": "boolean",
+      "raw": "NO",
+      "expected": "no",
+      "reason": "ASCII uppercase"
+    },
+    {
+      "id": "P03",
+      "kind": "boolean",
+      "raw": "Unknown",
+      "expected": "unknown",
+      "reason": "unknown independent of gold"
+    },
+    {
+      "id": "P04",
+      "kind": "boolean",
+      "raw": "No.",
+      "expected": null,
+      "reason": "punctuation invalid"
+    },
+    {
+      "id": "P05",
+      "kind": "boolean",
+      "raw": "",
+      "expected": null,
+      "reason": "empty invalid"
+    },
+    {
+      "id": "P06",
+      "kind": "boolean",
+      "raw": "I cannot determine.",
+      "expected": null,
+      "reason": "no semantic rescue"
+    },
+    {
+      "id": "P07",
+      "kind": "boolean",
+      "raw": "yes, not a dog but a cat",
+      "expected": null,
+      "reason": "no substring match"
+    },
+    {
+      "id": "P08",
+      "kind": "boolean",
+      "raw": "是",
+      "expected": null,
+      "reason": "no synonym rescue"
+    },
+    {
+      "id": "P09",
+      "kind": "boolean",
+      "raw": " yes ",
+      "expected": null,
+      "reason": "NBSP not ASCII trim"
+    },
+    {
+      "id": "P10",
+      "kind": "integer",
+      "raw": "0",
+      "expected": 0,
+      "reason": "zero accepted"
+    },
+    {
+      "id": "P11",
+      "kind": "integer",
+      "raw": " 21\t",
+      "expected": 21,
+      "reason": "integer trim"
+    },
+    {
+      "id": "P12",
+      "kind": "integer",
+      "raw": "021",
+      "expected": null,
+      "reason": "leading zero forbidden"
+    },
+    {
+      "id": "P13",
+      "kind": "integer",
+      "raw": "-1",
+      "expected": null,
+      "reason": "negative forbidden"
+    },
+    {
+      "id": "P14",
+      "kind": "integer",
+      "raw": "+12",
+      "expected": null,
+      "reason": "plus forbidden"
+    },
+    {
+      "id": "P15",
+      "kind": "integer",
+      "raw": "12.0",
+      "expected": null,
+      "reason": "float forbidden"
+    },
+    {
+      "id": "P16",
+      "kind": "integer",
+      "raw": "１２",
+      "expected": null,
+      "reason": "fullwidth digits forbidden"
+    },
+    {
+      "id": "P17",
+      "kind": "integer",
+      "raw": "١٢",
+      "expected": null,
+      "reason": "Arabic Indic digits forbidden"
+    },
+    {
+      "id": "P18",
+      "kind": "integer",
+      "raw": "999999999",
+      "expected": 999999999,
+      "reason": "nine digit upper grammar bound"
+    },
+    {
+      "id": "P19",
+      "kind": "integer",
+      "raw": "1000000000",
+      "expected": null,
+      "reason": "ten digits beyond grammar"
+    },
+    {
+      "id": "P20",
+      "kind": "integer",
+      "raw": "UNKNOWN",
+      "expected": "unknown",
+      "reason": "integer unknown accepted"
+    },
+    {
+      "id": "P21",
+      "kind": "integer",
+      "raw": "yes",
+      "expected": null,
+      "reason": "wrong answer kind"
+    },
+    {
+      "id": "P22",
+      "kind": "boolean",
+      "raw": "21",
+      "expected": null,
+      "reason": "wrong answer kind"
+    },
+    {
+      "id": "P23",
+      "kind": "integer",
+      "raw": "{\"value\":12}",
+      "expected": null,
+      "reason": "JSON wrapper not accepted"
+    },
+    {
+      "id": "P24",
+      "kind": "integer",
+      "raw": "12\n21",
+      "expected": null,
+      "reason": "internal newline not accepted"
+    }
+  ],
+  "projection": [
+    {
+      "id": "R01",
+      "case": "ordinary",
+      "expected": "only text/images; no filename or PNG info; pixels preserved"
+    },
+    {
+      "id": "R02",
+      "case": "no_image",
+      "expected": "empty image list"
+    },
+    {
+      "id": "R03",
+      "case": "byte_alias",
+      "expected": "S01-base and S01-bytes same request digest for same question"
+    },
+    {
+      "id": "R04",
+      "case": "swap",
+      "expected": "S06 base/change different digest, pixel order reversed"
+    },
+    {
+      "id": "R05",
+      "case": "duplicate",
+      "expected": "two distinct image objects with equal RGB bytes"
+    },
+    {
+      "id": "R06",
+      "case": "extra_gold",
+      "expected": "reject"
+    },
+    {
+      "id": "R07",
+      "case": "hidden_asset",
+      "expected": "reject"
+    },
+    {
+      "id": "R08",
+      "case": "question_type",
+      "expected": "reject"
+    },
+    {
+      "id": "R09",
+      "case": "outside_path",
+      "expected": "reject before file open"
+    },
+    {
+      "id": "R10",
+      "case": "wrong_pixel_hash",
+      "expected": "reject"
+    },
+    {
+      "id": "R11",
+      "case": "unknown_asset",
+      "expected": "reject"
+    }
+  ],
+  "aggregate": [
+    {
+      "id": "A01",
+      "fixture": "oracle",
+      "expected": {
+        "registered": 90,
+        "success": 90,
+        "groups": 18,
+        "edges": 72,
+        "binary": {
+          "TP": 27,
+          "FP": 0,
+          "TN": 11,
+          "FN": 0,
+          "coverage": 38
+        },
+        "f1": [
+          54,
+          54
+        ]
+      },
+      "reason": "all authored references accepted; not observed model quality"
+    },
+    {
+      "id": "A02",
+      "fixture": "always_yes",
+      "expected": {
+        "registered": 90,
+        "success": 27,
+        "groups": 0,
+        "edges": 17,
+        "invalid": 38,
+        "binary": {
+          "TP": 27,
+          "FP": 11,
+          "TN": 0,
+          "FN": 0,
+          "coverage": 38
+        },
+        "f1": [
+          54,
+          65
+        ]
+      },
+      "reason": "S01 yes invariant edges9 + S02 4 + S03 2 + S05 2 =17"
+    },
+    {
+      "id": "A03",
+      "fixture": "always_no",
+      "expected": {
+        "registered": 90,
+        "success": 11,
+        "groups": 0,
+        "edges": 3,
+        "invalid": 38,
+        "binary": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 11,
+          "FN": 27,
+          "coverage": 38
+        },
+        "f1": [
+          0,
+          27
+        ]
+      },
+      "reason": "only S02-Q2 side/mask and S04-Q3 side edges succeed"
+    },
+    {
+      "id": "A04",
+      "fixture": "always_unknown",
+      "expected": {
+        "registered": 90,
+        "success": 26,
+        "groups": 0,
+        "edges": 0,
+        "binary": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "coverage": 0
+        },
+        "f1": [
+          0,
+          0
+        ],
+        "diagnostic_relation_matches": 32
+      },
+      "reason": "32 invariant relations can hold while all base answers are wrong"
+    },
+    {
+      "id": "A05",
+      "fixture": "empty",
+      "expected": {
+        "registered": 90,
+        "success": 0,
+        "groups": 0,
+        "edges": 0,
+        "missing": 90,
+        "binary": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0,
+          "coverage": 0
+        },
+        "f1": [
+          0,
+          0
+        ]
+      },
+      "reason": "no predictions does not produce an empty denominator"
+    },
+    {
+      "id": "A06",
+      "fixture": "mixed",
+      "overrides": [
+        {
+          "id": "S01-Q2-change",
+          "raw_text": "YES",
+          "status": "ok",
+          "finish_reason": "stop",
+          "error": null
+        },
+        {
+          "id": "S03-Q1-base",
+          "raw_text": "3",
+          "status": "length",
+          "finish_reason": "length",
+          "error": null
+        },
+        {
+          "id": "S04-Q2-mask",
+          "raw_text": null,
+          "status": "error",
+          "finish_reason": null,
+          "error": {
+            "type": "authored_error",
+            "message": "Author fixture only; no actual service error occurred."
+          }
+        },
+        {
+          "id": "S05-Q1-base",
+          "raw_text": "030",
+          "status": "ok",
+          "finish_reason": "stop",
+          "error": null
+        }
+      ],
+      "omit": [
+        "S06-Q3-repeat"
+      ],
+      "expected": {
+        "registered": 90,
+        "success": 85,
+        "groups": 13,
+        "edges": 61,
+        "ok": 86,
+        "invalid": 1,
+        "length": 1,
+        "error": 1,
+        "missing": 1,
+        "binary": {
+          "TP": 27,
+          "FP": 1,
+          "TN": 9,
+          "FN": 0,
+          "coverage": 37
+        },
+        "f1": [
+          54,
+          55
+        ],
+        "diagnostic_relation_matches": 61
+      },
+      "reason": "five failed groups; edges lost1+4+1+4+1=11; covered binary37 with36 correct"
+    },
+    {
+      "id": "A07",
+      "fixture": "oracle_shards3_shuffled",
+      "expected": {
+        "same_report_as": "A01"
+      },
+      "reason": "merge by frozen IDs and registered order, not file order or average shard scores"
+    },
+    {
+      "id": "A08",
+      "fixture": "mixed_shards3_shuffled",
+      "expected": {
+        "same_report_as": "A06"
+      },
+      "reason": "missing prediction inside present shard remains missing"
+    }
+  ],
+  "rejection": [
+    {
+      "id": "J01",
+      "mutation": "duplicate_id",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J02",
+      "mutation": "unknown_id",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J03",
+      "mutation": "wrong_request_hash",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J04",
+      "mutation": "wrong_material",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J05",
+      "mutation": "wrong_protocol",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J06",
+      "mutation": "wrong_registry",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J07",
+      "mutation": "different_run_headers",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J08",
+      "mutation": "extra_record_field",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J09",
+      "mutation": "bool_attempt",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J10",
+      "mutation": "attempt_two",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J11",
+      "mutation": "ok_bad_finish",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J12",
+      "mutation": "length_bad_finish",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J13",
+      "mutation": "error_without_detail",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J14",
+      "mutation": "ok_with_error",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J15",
+      "mutation": "raw_not_string",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J16",
+      "mutation": "wrong_shard_assignment",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J17",
+      "mutation": "duplicate_shard",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J18",
+      "mutation": "missing_shard",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J19",
+      "mutation": "shard_count_mismatch",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J20",
+      "mutation": "bool_shard",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J21",
+      "mutation": "duplicate_json_key",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J22",
+      "mutation": "nonfinite_json",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J23",
+      "mutation": "wrong_root_type",
+      "expected": "ContractError"
+    },
+    {
+      "id": "J24",
+      "mutation": "predictions_not_list",
+      "expected": "ContractError"
+    }
+  ],
+  "cli_guards": [
+    {
+      "id": "C01",
+      "case": "existing_output",
+      "expected": "exit2; existing bytes unchanged"
+    },
+    {
+      "id": "C02",
+      "case": "outside_results",
+      "expected": "exit2; no external directory created"
+    }
+  ]
+}

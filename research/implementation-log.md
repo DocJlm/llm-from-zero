@@ -1748,3 +1748,16 @@ Lab103先保存作者规格e2e86c9d与手算1d948190，再c02755实际渲染31�
 bd7020接收61文件、150唯一文件身份、45页图、原BSD、保存8探针、43+6freeze、3AST与14相对链接；acceptance16320B/SHA7af52b8f90a86f916f39c2a6e9e7e7bb7d6996efb568b782c76de671ec0d1740。无新模型/API/GPU/真实多卡，无旧24/36/312/22/55重跑、无新Datawhale唯一全文。网站仍231+7，未构建或浏览器。下一批从事前评分反例/整数合同、请求投影和评分器直接推进，再processor协议与后四节。15编已独立审阅，16编无新增代理范围；所有句柄终态，Goal active未complete，e61396核仓库PRIVATE，持续私有提交push。HANDOFF仅更新顶部，历史尾部SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
 
 提交前383cce复核61接收文件字节未变、64暂存文件范围正确且无上游快照/网站配置。默认git diff --check把冻结JSON和历史尾部的CRLF当成行尾空白，输出被截断；不改写已冻结证据。56a02a仅为本次检查启用cr-at-eol并保留空白检查，exit0/无输出；没有修改Git全局配置或绕过实质内容检查。
+
+
+## 2026-10-16：Lab103请求投影与评分链69检查、1607候选1—7节
+
+承接0a49f874，先bda973存事前规范bc7c92c9及反例c107706a，后实现五脚本。投影只text/images，重建RGB去filename/info、保留每次occurrence；整数ASCII1—9位无前导零、attempt1重试新run；严格状态/结束/错误、完整ID连接、组18/边72分母和片位置取模合并。未知不当no，关系匹配不代替两端正确，所有片必须明确交付。
+
+ad6bdd五AST通过。6a94b6终态exit0，69/69=24解析+11投影+8聚合/片+24拒绝+2组CLI保护（4子命令exit2）。report53305B/SHA0e2e27670152accd544aba0013f0d18c7b57d9b69e1521347ce5be5bddd1eeb3。全yes27/90、0/18、17/72；全no11/90、0/18、3/72；全unknown26/90、0/18、0/72但32关系匹配；空预测90missing；混合85/90、13/18、61/72、二分类37/38与54/55。均作者fixture，error并非真实故障。
+
+93a326实际90请求保存读回，18无图81出现22唯一像素文件，report6866B/SHA2ec718221c130883c1fe11c18ef5bd8403507a1b73e737716fb5503f6e179c8d。66b4da独立CLI读A08三片乱序，scores59538B/SHA2c0de7acf3713c3a8290258f2c02648c65a5554b41df539b1c2b109365b8c902。fbc6b3读69摘要/4CLI保护/5失败原记录，独立CLI逐值匹配A06所有summary/90行/18组/72边。文件从同一读取字节解析复制，保留真实来源声明边界。
+
+README/CONTRACT/EVALUATION及阶段记录已更新。候选扩1—7，46386B/SHA3a07890fd6ed7bffb1779c9f9d838bbba762b72f5d06b97a769fb73fa1ee93d2；第6证据/解释/裁判，第7请求隔离、结束状态、实际作者检查、重试/恢复，仍partial_unintegrated。b5861b接收112文件/103身份、原freeze不变、5AST/23相对链接、90回执与全部实际结果，acceptance29206B/SHA7b2bb3602be0dd9ff213ca83aaee65c9f9066f5039d58050ca61d2ac89010157。下一步Lab103真实processor检查与可选模型协议，再8—9/六解答/交互/正式验收。
+
+本批无旧材料/上游探针/Lab102重跑，无新Datawhale唯一全文、tokenizer/processor/模型/API/GPU/真实多卡；网站231+7未改，无构建浏览器。全部终态无活句柄，15编审阅已完成、16编无新代理授权。115101核PRIVATE，持续私有提交push；全书Goal active未complete。HANDOFF历史尾部SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
