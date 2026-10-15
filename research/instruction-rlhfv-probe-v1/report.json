@@ -1,0 +1,278 @@
+{
+  "created_utc": "2026-10-15T14:36:59.075396+00:00",
+  "status": "passed_bounded_cpu_source_probes",
+  "reference": {
+    "path": "research/instruction-rlhfv-probe-v1/reference.json",
+    "bytes": 2728,
+    "sha256": "ca1376142d5de82edd33bdb569bb30821607c6a558d20d1586d831621efa1232"
+  },
+  "script": {
+    "path": "research/probe-rlhfv-preference-v1.py",
+    "bytes": 7725,
+    "sha256": "6c9432038f3a25327edbe6bbde6a2af52be6057e8ce51dcf58bbf32dfc03fff6"
+  },
+  "selected_source_functions": [
+    {
+      "source": {
+        "path": ".references/multimodal-instruction/rlhfv-code-v1/utils/diff_lib.py",
+        "bytes": 9438,
+        "sha256": "ec9df59722e3ebd46f77e11b70644b2f23ba4b46d6846b720cefab8a78c828da"
+      },
+      "functions": [
+        {
+          "name": "complete_modification_spans",
+          "lines": [
+            72,
+            82
+          ]
+        },
+        {
+          "name": "get_match_info",
+          "lines": [
+            113,
+            122
+          ]
+        },
+        {
+          "name": "span_not_empty",
+          "lines": [
+            125,
+            126
+          ]
+        },
+        {
+          "name": "join_by_space",
+          "lines": [
+            129,
+            130
+          ]
+        },
+        {
+          "name": "generate_modification_mapping_impl",
+          "lines": [
+            133,
+            152
+          ]
+        },
+        {
+          "name": "generate_modification_mapping",
+          "lines": [
+            155,
+            160
+          ]
+        },
+        {
+          "name": "spans2ids",
+          "lines": [
+            163,
+            167
+          ]
+        },
+        {
+          "name": "get_diff_ids",
+          "lines": [
+            170,
+            177
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-instruction/rlhfv-code-v1/muffin/train/trainers.py",
+        "bytes": 11401,
+        "sha256": "18023e5c9d96214790875b54d3294db8f2d7169be456fbc574cc60591a0d830a"
+      },
+      "functions": [
+        {
+          "name": "dpo_loss",
+          "lines": [
+            83,
+            116
+          ]
+        },
+        {
+          "name": "compute_weighted_logp",
+          "lines": [
+            141,
+            150
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-instruction/rlhfv-code-v1/muffin/eval/muffin_inference_logp.py",
+        "bytes": 10739,
+        "sha256": "c6ebda19446d333a581287cd181fbbc31a6a2c20cb649959ef94b73f5c17ca4d"
+      },
+      "functions": [
+        {
+          "name": "get_batch_logps",
+          "lines": [
+            50,
+            81
+          ]
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "results": [
+    {
+      "id": "single_replacement",
+      "passed": true,
+      "rejected_ids": [
+        3
+      ],
+      "chosen_ids": [
+        3
+      ],
+      "interpretation": "A replacement bounded by two retained matching blocks."
+    },
+    {
+      "id": "pure_insertion",
+      "passed": true,
+      "rejected_ids": [],
+      "chosen_ids": [],
+      "interpretation": "The helper omits a change if one side has an empty span; no extra weight does not mean no loss."
+    },
+    {
+      "id": "pure_deletion",
+      "passed": true,
+      "rejected_ids": [],
+      "chosen_ids": [],
+      "interpretation": "The reverse pure deletion is also absent from the returned modification IDs."
+    },
+    {
+      "id": "two_token_anchors",
+      "passed": true,
+      "rejected_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "chosen_ids": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "interpretation": "Matching blocks shorter than three are removed, broadening the marked interval."
+    },
+    {
+      "id": "same_anchors_threshold_one",
+      "passed": true,
+      "rejected_ids": [
+        2
+      ],
+      "chosen_ids": [
+        2
+      ],
+      "interpretation": "Threshold sensitivity control, not the published collator setting."
+    },
+    {
+      "id": "weighted_mean_and_mask",
+      "passed": true,
+      "shifted_mask": [
+        [
+          false,
+          true,
+          true,
+          false
+        ]
+      ],
+      "effective_weight_sum": 6,
+      "sum": -22.0,
+      "average": -3.6666666666666665,
+      "unit_average": -3.0,
+      "corrected_only_author_reference": -4,
+      "interpretation": "Unchanged target weight remains1; prompt/padding are masked after shift; weighted mean is not corrected-only score."
+    },
+    {
+      "id": "shift_and_logprob_gather",
+      "passed": true,
+      "logit_weights": [
+        [
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "per_token_logp": [
+        [
+          -0.28768207245178085,
+          -1.3862943611198906,
+          -1.3862943611198906
+        ]
+      ],
+      "sum": -1.6739764335716714,
+      "average": -0.8369882167858357,
+      "target_count": 2,
+      "interpretation": "Input weights are invented; utilities receive their logs as logits, no model forward. Masked positions may have raw per-token values and must be excluded downstream."
+    },
+    {
+      "id": "reference_relative_dpo",
+      "passed": true,
+      "loss": 0.4740769841801067,
+      "chosen_reward": 0.5,
+      "rejected_reward": 0.0,
+      "margin": 0.5,
+      "interpretation": "Preferred-relative-reference margin, not chosen likelihood alone."
+    },
+    {
+      "id": "zero_beta_is_zero_signal",
+      "passed": true,
+      "loss": 0.6931471805599453,
+      "policy_gradients": [
+        -0.0,
+        0.0
+      ],
+      "interpretation": "beta=0 removes all preference signal; it is not reference-free training."
+    },
+    {
+      "id": "zero_target_utility",
+      "passed": true,
+      "average": "NaN",
+      "interpretation": "Utility only. The separately read trainer checks NaNs and exits; the training loop is not executed."
+    }
+  ],
+  "source_table_arithmetic": {
+    "object_mhuman_relative": 34.821428571428584,
+    "all_mhuman_relative": 25.702811244979923,
+    "object_halbench_response_relative": 75.84158415841583,
+    "object_mhuman_percentage_points": 11.700000000000003
+  },
+  "limits": {
+    "used_author_invented_arrays": true,
+    "actual_tokenizer": false,
+    "actual_dataset_rows": false,
+    "source_collator_executed": false,
+    "model_forward": false,
+    "upstream_module_imported": false,
+    "trainer_or_gpu_or_paid_api": false,
+    "full_training_reproduction": false
+  },
+  "meaning": "passed means the specified boundary behavior or arithmetic was reproduced, not that the upstream training workflow passed validation."
+}

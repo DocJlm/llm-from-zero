@@ -1587,3 +1587,24 @@ research/reading/multimodal-instruction-obelics-v1.md记录逐段教学观察、
 82f0fa离线接收137文件身份、51页阅读范围一致、10Git blob/九全文一局部、6放大图/6Python AST/4本地链接；report31028B/SHA820ee827ef1bee81a2a5274a12d138a9f6c1ef3e31ca8dd6104d09b21b2a5f88。自动核验不代替阅读或独立审阅。旧v1设计/旧接收/15项CPU报告与HEAD逐字不变；docs/labs无修改，1606正式页和Lab102仍不存在。ca5c6e核PRIVATE。
 
 下一步固定并读RLHF-V正式论文及本章采用的数据构造实现，当前仅找到入口、正文未读。随后闭合偏好合同与39候选记录/6偏好对具体内容、错误码和独立预期，再冻结实现及写章；计划数不是已生成数。勿重读本批51页或重跑旧15探针。无新预训练权重/数据集样本、模型forward、GPU/API费用；Datawhale唯一新增0；网站230+7未动无构建/浏览器。全部句柄已结束。15编独立审阅已完成，16编无新范围授权。整书17方向/家族/带读/真实通读与完整首版后公开Goal保持active。
+
+
+## 1606视觉偏好来源、限定机制探针与六份原创候选（2026-10-15）
+
+6a00de核44192b8a5bcbc950e20052e390d741070d9b7e6f干净基线，上轮progress，同一整书Goal继续。按已批准1606范围（eea4fe）选RLHF-V研究同条件修订、偏好评分和缓存，不扩展为所有上游产品审计。网页CVF403，21980a普通公共HTTP取200出版页，b942bd解析真实主/附PDF链接；af6f41启动46140，90896d完成exit0。正式正文10页861043B/SHAf509f143dea1a2c230e4019e70b94c82fc4fc5e837f9911165b5dc75edbf3302，附录10页1072495B/SHA6dceb72a0762c875bae21f00e7992f262075eb4ce5d98b033ec140ea9c3854bb，160dpi逐页PNG，获取manifest21941B/SHA7ab27c876214da2131e39ee9b33a19f5a79f936b519af570035ddb1f7747c83d。
+
+正文1–3/4–6/7–10页分别b61aaf/a0c17e/03ccc5；附录1–3/4–6/7–10分别d81424/4da78d/be4758，均文字与页图实际读，含公式1–5、图1–10、表1–7、正文参考条目和图内完整回答。附录3抽取表格顺序混乱，按实际页图完整读；5–10主要图像问答，不能因抽取仅图注就说已看全文，实际各页像素均已看。原图细节/作者着色未另取原件重标，不把引用条目当引用论文通读。
+
+固定RLHF-V3863e39d5f541db7e3725acd8131ab99221455dc/Muffin85d72b4b04035b6b1cf4168814739ae9e5e6e1dc/HF卡片1d8e9804b59e9da64ad7b1e17d505869ab9b2ad3。517968全文读RLHF README236行和卡片96行文字/代码/字段；外链图未取，1.4k实验样本与后发5733卡片声明分开，未下载parquet核总数。卡片origin_split是生成模型/任务元信息，不能当train/dev/test。许可徽标BSD/Apache与研究用途说明不一致，所查树无根LICENSE，不复制上游训练代码或数据进教学Lab。
+
+7a6634取得Muffin9文件84873B；466863补inference_logp10739B，10blob逐一匹配固定tree。369c7b读train_muffin62–104/174–302及diff1–7/72–84/113–178；be32ab读trainers1–20/83–251、datasets1–85、train_utils77–245；73318b补train_utils247–276、inference_logp284行全文、run_RLHFV65行和ddpo_PATH89行全文、MuffinREADME222–228许可。data_processors353行只取得未读；总3源码文件全文/6局部/1未读；83a393核行数和RLHF READMEblob。不声称当前commit为论文原训练执行版。
+
+论文公式5权重均值/gamma5/beta0.5，README当前例透过两级脚本为加权和/1.1/0.1，dataclass gamma3另属默认；warm-up当前3%和论文10%分别记录。diff使用SequenceMatcher且只保留两侧非空修改块；cache凭ref_name路径存在而读，未核token/图像/模板身份。采用显式span与完整缓存身份解决教学合同，不扩查未采用的服务/模型全栈。作者34.8%由MHuman对象33.6→21.9得；All74.7→55.5约25.7%，ObjectHalBench50.5→12.2约75.8%；是原表算术而非模型实测。
+
+18c001在探针实现前落作者reference2728B/SHAca1376142d5de82edd33bdb569bb30821607c6a558d20d1586d831621efa1232。34773仅导入Torch，99e945确认2.9.1+cpu正常结束。c11dca实际AST提取11已读纯函数，用CPU float64/作者整数序列和logits完成10检查，report7168B/SHA8909b0674af727e0a8827ce7fe5c69d42e9b5b91e3e1e10464b2de8fa9f04943；b60300完整核结果。纯插入/删除返回空修改索引，短2token匹配在阈值3下扩张标记；有效权重和6、sum-22、mean-11/3不同于均值-3与只修订-4。shift/gather作者0.75和0.25得log(3/16)；margin0.5 loss0.474077，beta0 losslog2/梯度0；零目标utility为NaN。未导入原module/执行collator/tokenizer/model/Trainer/CUDA，Trainer检查NaN退出仅静态读，不冒称完整拒绝链路已测。
+
+来源笔记multimodal-instruction-rlhfv-v1.md11284B/SHAc84b06b7c30790ed35cb86241cba72832a092c2bc953a1457f0cc812d5e30d89。偏好子合同9264B/SHA75a7c6b4964ebdaca82b655233c5f9ea1be367838e4ed4a68c94583124962c13覆盖同条件两路、码点span和实际processor映射、三评分/参考一致、pair/DDP分母、缓存身份和失败类别。六候选JSON5505B/SHA833460c0fc0ddd2c65e4ca97ec653d6ac7d1be02bb1f936965e30eea66f93662逐字题答已写；三局部修订、两完整回答偏好、一维度冲突needs_review。所有资产未渲染/eligible=false，不把候选当冻好的训练数据。P06是有意保留排除例，不是等待用户裁决的阻塞。
+
+51f2ef接收73身份、14逐项记录、10源码blob/READMEblob、10既跑CPU结果、6候选/3字符编辑回放和4脚本AST；ledger12567B/SHAc264ad974037ec40c00b9e6aa2ae62c8761bb7abcf38d894c51b8b8e6c05c36f，report16773B/SHAdff9d0c0e892db02115d2688ed90766f5fffa0900c6d6ae37dbd7a41d6e850a7，d49d8e实际读检查摘要并核PRIVATE。身份/字符串检查不证明尚不存在的像素证据、真实token映射或训练质量。
+
+下一批直接完善39条SFT主记录、六族原图/裁剪见证、字段数值/题答/证据框、关系分量/划分及CLI/输出/反例/独立预期，再冻结Lab102；完成实现、真实完整batch和CPU至多GPU协议后写正式1606，不因设计或来源完成就跳过。勿重读本批20页或上批OBELICS51页/重跑已通过探针。旧接收/v2/教程探针字节不变；docs/labs未改，正式1606与Lab102不存在，网站230+7未构建/浏览器。全部句柄结束，无权重/数据集样本/GPU/API费用，Datawhale唯一新增0，15编审阅完成/16编无新增范围授权；原整书Goal保持active。

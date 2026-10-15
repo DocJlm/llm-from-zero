@@ -1,0 +1,41 @@
+{
+  "status": "author_given_inputs_and_expected_before_execution",
+  "scope": "Small integer sequences and invented log probabilities/logits; not dataset rows, tokenizer output or model results.",
+  "diff_cases": [
+    {"id": "single_replacement", "rejected": [10,11,12,90,20,21,22], "chosen": [10,11,12,91,20,21,22], "min_match_size": 3, "expected_rejected_ids": [3], "expected_chosen_ids": [3], "meaning": "A replacement bounded by two retained matching blocks."},
+    {"id": "pure_insertion", "rejected": [10,11,12,20,21,22], "chosen": [10,11,12,91,20,21,22], "min_match_size": 3, "expected_rejected_ids": [], "expected_chosen_ids": [], "meaning": "The helper omits a change if one side has an empty span; no extra weight does not mean no loss."},
+    {"id": "pure_deletion", "rejected": [10,11,12,91,20,21,22], "chosen": [10,11,12,20,21,22], "min_match_size": 3, "expected_rejected_ids": [], "expected_chosen_ids": [], "meaning": "The reverse pure deletion is also absent from the returned modification IDs."},
+    {"id": "two_token_anchors", "rejected": [10,11,90,20,21], "chosen": [10,11,91,20,21], "min_match_size": 3, "expected_rejected_ids": [0,1,2,3,4], "expected_chosen_ids": [0,1,2,3,4], "meaning": "Matching blocks shorter than three are removed, broadening the marked interval."},
+    {"id": "same_anchors_threshold_one", "rejected": [10,11,90,20,21], "chosen": [10,11,91,20,21], "min_match_size": 1, "expected_rejected_ids": [2], "expected_chosen_ids": [2], "meaning": "Threshold sensitivity control, not the published collator setting."}
+  ],
+  "weighted_case": {
+    "labels": [[-100,-100,1,2,-100]],
+    "per_token_logp": [[-1000,-2,-4,-1000]],
+    "token_weight": [[999,1,5,999]],
+    "expected_shift_mask": [[false,true,true,false]],
+    "expected_effective_weight_sum": 6,
+    "expected_sum": -22,
+    "expected_average_fraction": [-11,3],
+    "expected_unchanged_unit_weight_average": -3,
+    "expected_corrected_only_average": -4
+  },
+  "shift_case": {
+    "logit_weights": [[[3,1],[1,3],[3,1],[1,3]]],
+    "labels": [[-100,0,-100,1]],
+    "expected_selected_probabilities": [0.75,0.25],
+    "expected_product_fraction": [3,16],
+    "expected_target_count": 2
+  },
+  "dpo_case": {
+    "policy_chosen": -1,
+    "policy_rejected": -3,
+    "reference_chosen": -2,
+    "reference_rejected": -3,
+    "beta": 0.5,
+    "expected_margin": 0.5,
+    "expected_loss_expression": "log(1+exp(-0.5))",
+    "beta_zero_expected_loss_expression": "log(2)",
+    "beta_zero_expected_policy_gradients": [0,0]
+  },
+  "zero_target_case": {"labels": [[-100,-100,-100,-100,-100]], "expected_helper_average": "NaN", "scope": "Utility only. The separately read trainer checks NaNs and exits; the training loop is not executed."}
+}

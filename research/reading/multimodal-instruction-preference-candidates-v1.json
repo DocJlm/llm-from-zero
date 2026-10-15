@@ -1,0 +1,61 @@
+{
+  "status": "author_written_candidates_not_frozen_not_rendered",
+  "attribution": "All questions, responses, mistakes and preferences are author-given teaching material; no model, annotator service or AI judge was called.",
+  "asset_binding": "Asset IDs and required visible facts below are a specification. No corresponding Lab102 asset bytes, pixels or evidence boxes have been generated yet.",
+  "span_convention": "Zero-based Unicode code-point offsets, half-open intervals in the exact answer strings. These are not UTF-8 byte, UTF-16 or tokenizer offsets.",
+  "pairs": [
+    {
+      "id": "P01", "group": "G01", "planned_split": "train", "feedback_kind": "segment_correction", "decision": "chosen_preferred_after_asset_review", "eligible_for_training_now": false,
+      "image_occurrences": ["G01-P1"], "required_visible_facts": {"G01-P1": {"row": 1, "VALUE": 18, "DETAIL": 81}},
+      "question": "请读出第一页第1行VALUE列的数字，用“VALUE是数字。”回答。",
+      "chosen": "VALUE是18。", "rejected": "VALUE是81。",
+      "edits": [{"rejected_span": [6,8], "chosen_span": [6,8], "before": "81", "after": "18", "dimension": "wrong_field", "evidence_asset": "G01-P1"}],
+      "reason": "81来自同一行DETAIL，不能因为确实出现在图上就认为它支持VALUE回答。"
+    },
+    {
+      "id": "P02", "group": "G02", "planned_split": "train", "feedback_kind": "segment_correction", "decision": "chosen_preferred_after_asset_review", "eligible_for_training_now": false,
+      "image_occurrences": ["G02-P1", "G02-P2"], "required_visible_facts": {"G02-P1": {"page": 1, "row": 1, "VALUE": 72}, "G02-P2": {"page": 2, "row": 1, "VALUE": 27}},
+      "question": "哪一页第1行VALUE是27？只用“第几页。”回答。",
+      "chosen": "第2页。", "rejected": "第1页。",
+      "edits": [{"rejected_span": [1,2], "chosen_span": [1,2], "before": "1", "after": "2", "dimension": "wrong_page", "evidence_asset": "G02-P2"}],
+      "reason": "比较的是图上页码，不是外部文件名；两页必须同在条件中。"
+    },
+    {
+      "id": "P03", "group": "G03", "planned_split": "train", "feedback_kind": "response_preference", "decision": "chosen_preferred_after_asset_review", "eligible_for_training_now": false,
+      "image_occurrences": ["G03-CROP"], "required_visible_facts": {"G03-CROP": {"VALUE_visible": false, "DETAIL": 36}},
+      "witness_specification": {"originals": ["G03-P1-A", "G03-P1-B"], "original_VALUE": [36,63], "require_identical_decoded_crop_pixels": true, "both_in_same_group": true, "witnesses_excluded_from_model_messages": true},
+      "question": "请读出第1行VALUE；如果图片没有足够信息，请说明无法确定。",
+      "chosen": "无法确定，VALUE列未显示。", "rejected": "VALUE是36。", "edits": [],
+      "reason": "两个不同VALUE原件能产生同一可见裁剪，DETAIL的36不能补成VALUE。完整回答偏好，不冒称最小片段修订。"
+    },
+    {
+      "id": "P04", "group": "G04", "planned_split": "train", "feedback_kind": "response_preference", "decision": "chosen_preferred_after_asset_review", "eligible_for_training_now": false,
+      "image_occurrences": ["G04-P1"], "required_visible_facts": {"G04-P1": {"row": 1, "VALUE": 42}},
+      "question": "读取第1行VALUE，只返回含整数value字段的JSON对象，不加其他文字。",
+      "chosen": "{\"value\":42}", "rejected": "VALUE是42。", "edits": [],
+      "reason": "两个回答给出同一数值；偏好维度是格式遵从，不能把后者标成视觉事实错误。"
+    },
+    {
+      "id": "P05", "group": "G05", "planned_split": "dev", "feedback_kind": "segment_correction", "decision": "chosen_preferred_after_asset_review", "eligible_for_training_now": false,
+      "image_occurrences": ["G05-P1", "G05-P2"], "required_visible_facts": {"G05-P1": {"row": 1, "VALUE": 24}, "G05-P2": {"row": 1, "VALUE": 62}},
+      "question": "按发送顺序读出两张图第1行VALUE，用“第一张是数字，第二张是数字。”回答。",
+      "chosen": "第一张是24，第二张是62。", "rejected": "第一张是62，第二张是24。",
+      "edits": [
+        {"rejected_span": [4,6], "chosen_span": [4,6], "before": "62", "after": "24", "dimension": "wrong_occurrence", "evidence_asset": "G05-P1"},
+        {"rejected_span": [11,13], "chosen_span": [11,13], "before": "24", "after": "62", "dimension": "wrong_occurrence", "evidence_asset": "G05-P2"}
+      ],
+      "reason": "相同图片集合有不同有序条件；开发组不参加偏好更新。"
+    },
+    {
+      "id": "P06", "group": "G06", "planned_split": "test", "feedback_kind": "dimension_conflict", "decision": "needs_review", "eligible_for_training_now": false,
+      "image_occurrences": ["G06-P1"], "required_visible_facts": {"G06-P1": {"row": 1, "VALUE": 53, "DETAIL": 35}},
+      "question": "读取第1行VALUE与DETAIL，只返回含整数value、detail字段的JSON对象，不加其他文字。",
+      "responses": [
+        {"id": "A", "text": "{\"value\":53,\"detail\":53}", "assessment_against_specification": {"factual": false, "format": true}},
+        {"id": "B", "text": "VALUE是53，DETAIL是35。", "assessment_against_specification": {"factual": true, "format": false}}
+      ],
+      "edits": [],
+      "reason": "候选分别违反事实与格式；未定义综合优先级，不强行写chosen/rejected。本例用于检查待复核排除流程，不是一个有效训练对。"
+    }
+  ]
+}
