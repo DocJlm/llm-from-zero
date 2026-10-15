@@ -1568,3 +1568,22 @@ start-mllm第四章408行由b90a31/e64e4c/7c5fb9完整复读（内嵌代码/JSON
 阅读笔记分别multimodal-instruction-datawhale-v1.md与multimodal-instruction-primary-v1.md。abb0b4接收5类70文件、14条具体阅读记录，ledger10949B/SHA3b496bf7c7d943b69342f466f1622262c8f9305c7b004387086f2a2ef0574fc5，acceptance15066B/SHAa6228f2951bca974fe0144138c73d9e5b63142091e8dac4566fe96edb45af387；核7旧源/13新源/3元数据、15探针和3数组、旧30冻结文件、3作者脚本语法及正文/Lab尚不存在。020709完整核接收摘要并确认PRIVATE。
 
 下一批优先固定并读OBELICS采用论文及确需算法实现，再选择视觉偏好数据构造一手源，不凭教程方法表推断DPO细节。随后闭合数据合同、具体输入和手算预期，再做Lab102与正式1606。勿重跑已过探针。网站230+7未改无构建/浏览器；本批全部句柄结束，无默认API/GPU费用，Datawhale唯一新增0。15编独立审阅已完成、16编无新范围授权；整书17方向/家族/带读/真实通读及完整首版后公开Goal保持active。
+
+
+## 1606 OBELICS论文/附录通读与限定源码采用（2026-10-15）
+
+本批从252f5c3931d16e7deff7903593a86dbd2aa3e3ad干净基线继续；e2e531及1ca9d2核当前无旧未提交改动，Goal active。使用PDF技能逐页文字与图像核，原件在.references不提交。首次.venv-resolution无pypdf（414db6）未下载即失败，改用应用捆绑Python；主文渲染72140以441547结束。正文PDF20页1649837B/SHA636201456218be1030794d1700001b8454d7fb9b6db259ad4bcfd0c8bc602619。
+
+初始网页regex漏单引号附录链接，保留原manifest历史状态，HTMLParser补发现；30MB限额04c799拒绝，077612核HEAD36,140,372B后64MB有界取回。附录PDF31页、印刷21–51，SHA300d3aaf5b2f1bb612e91c8f843da989aec4b10bb3acb157acd5593d5b0e3e62，无正文重复页；session16493以f17f54结束。pypdf对象/旋转警告和首次文本0f22b5截断保留，不计完整阅读。
+
+正文分批8314cd/6f9c13/f5bd8a/faa895/731549，附录63f8a6/2f988f/2c711c/0eecbb/63757f/4150f3/b7ea51/37cd1e，均同批读规范化空格显示文字与页图，原抽取文件不改。图1–11/表1–11检查；图7–9六块450dpi从PDF放大，2a50d6启动24455，2685f0完成，aa2e6d实际看。工具仍缩放但该三网页示例文字可读；图10不声称所有微缩图内文字逐字可读。参考条目不等于引用论文通读；嵌入网页没有访问原站，不把推测/法律业务文案当成已核事实。
+
+固定c50923f346abda02aa35fb48872266ac5dc8d896源码10文件逐一核Git blob。主提取器450行只读1–107和208–320（709d65）；其他9文件全文：pre_extraction181行aa2e6d、generic line dedup147行2685f0、11_02 106行01a455、09_06 115行/11_01 67行/requirements29行d8ce6f、LICENSE201行cd58c9、09_04与09_05各115行cf63b6。根Apache2不替代图文自身许可；不安装上游依赖/执行云脚本，不把固定快照称原训练运行commit。
+
+关键疑点闭合：generic count>1不同于论文；09_04先count>1，09_05第93行counter>2，09_06第22行读取new字典（6f2ab7），实际编号流水线最终至少三次符合论文。计的是段落出现而非先按文档去重。图片set排序归并丢失图序/次数，不能套多图问答；下载唯一URL与消息occurrence也不同。原文A4更长序列与Table8两列1024未闭合，1606不采用该比较事实；不扩展为无关全仓库审计。
+
+research/reading/multimodal-instruction-obelics-v1.md记录逐段教学观察、局限和失败恢复；multimodal-instruction-intake-design-v2.md保留v1计划，增补图片顺序/失败拒绝/资产与任务身份/配比单位。290969生成12条实际阅读台账19575B/SHA9276505adc65c9d6822739188595249427e398b38df00efdcf56325af97f462f。另以Fraction重建表2七共同任务best-of-shot平均56.5/55.8、Table10网页80/图文对20文字token比例、作者损失分母例；arithmetic2206B/SHA2fca5ede1aaaa73aa86c6dcd21b7d53797254c0690e317a579123f83dc5b7275，只是算术不是训练。258659针对复核在GBK连字编码处失败，e4862c显式UTF8补足正文10/附录28；42d1b9完整核算术记录。
+
+82f0fa离线接收137文件身份、51页阅读范围一致、10Git blob/九全文一局部、6放大图/6Python AST/4本地链接；report31028B/SHA820ee827ef1bee81a2a5274a12d138a9f6c1ef3e31ca8dd6104d09b21b2a5f88。自动核验不代替阅读或独立审阅。旧v1设计/旧接收/15项CPU报告与HEAD逐字不变；docs/labs无修改，1606正式页和Lab102仍不存在。ca5c6e核PRIVATE。
+
+下一步固定并读RLHF-V正式论文及本章采用的数据构造实现，当前仅找到入口、正文未读。随后闭合偏好合同与39候选记录/6偏好对具体内容、错误码和独立预期，再冻结实现及写章；计划数不是已生成数。勿重读本批51页或重跑旧15探针。无新预训练权重/数据集样本、模型forward、GPU/API费用；Datawhale唯一新增0；网站230+7未动无构建/浏览器。全部句柄已结束。15编独立审阅已完成，16编无新范围授权。整书17方向/家族/带读/真实通读与完整首版后公开Goal保持active。
