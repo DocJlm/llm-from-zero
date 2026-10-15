@@ -16,6 +16,7 @@ related:
   - course-visual-sequences
   - course-image-text-alignment
   - course-data-splits-generalization
+  - course-multimodal-instruction-data
 goals:
   - 解释放大图片为什么不能保证恢复已经丢失的小字
   - 分开计算原始像素、patch、合并位置、视图和边界标记

@@ -21,6 +21,7 @@ import VisualSequenceWalkthrough from './components/VisualSequenceWalkthrough.vu
 import ImageTextAlignment from './components/ImageTextAlignment.vue'
 import VisualLanguageConnectors from './components/VisualLanguageConnectors.vue'
 import ImageResolutionExplorer from './components/ImageResolutionExplorer.vue'
+import MultimodalInstructionLab from './components/MultimodalInstructionLab.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 
 export default {
@@ -42,6 +43,7 @@ export default {
     app.component('ImageTextAlignment', ImageTextAlignment)
     app.component('VisualLanguageConnectors', VisualLanguageConnectors)
     app.component('ImageResolutionExplorer', ImageResolutionExplorer)
+    app.component('MultimodalInstructionLab', MultimodalInstructionLab)
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {
