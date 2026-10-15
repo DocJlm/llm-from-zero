@@ -1411,3 +1411,24 @@ b8e9e3浏览器DOM和源trace交叉接收389检查，报告28878B/SHAe15e354a6b8
 d35e6c集成接收research/connector-course-integration-v1.json，8233B/SHA2667afff447c6424762aad3cf88ce2bfa93bd3d68178beab8ae85b719ce6941c，验证最终文章/数据/样式/目录/README/各项证据/构建HTML和旧78冻结文件。详情reading/multimodal-connector-course-browser-review-v1.md。此为作者集成检查，16编独立审阅仍待原授权范围，不私派/重复派15编。无新上游全文/预训练权重/GPU/API，Datawhale唯一全文新增0，完整Goal active。
 
 临时浏览器tab关闭；2193cd核本任务预览PID19448及命令后停止，b85263 session92645 exit1是主动停止，所有构建/辅助执行句柄已终止。d35e6c与be7ef7核仓库仍PRIVATE。下一批1605分辨率、细节/OCR、多图输入的原始资料与受控实验设计，完整17方向/家族/带读/通读与首版全验收后公开条件不变。
+
+
+## 1605起步：InternVL1.5原报告与官方实现边界（2026-10-15）
+
+基线61ea4f8af5ef0928f915740d9e6d2d021d8b80dd已私有push，085842核干净，前轮1604是有效progress；本轮沿1605分辨率/细节OCR/多图继续研究，没有改旧正文/交互/实验。复核既有Datawhale batch45–47记录，只映射既有阅读；新增Datawhale唯一全文0。记忆registry检索没有本项目相关结果，未引用无关记忆。
+
+acquire-resolution-primary-v1.py起初requests导入失败（6ae589/8ea649，在创建输出目录前），改urllib后正常获取并150dpi渲染。InternVL1.5 arXiv2404.16821v2（2024-04-29），a35475→63300→059fce正常18页，PDF5207074B/SHA540e8c6cf387d88203573c97fa5e5c8028a17e2964eaa53d60894c8065c8a81d。Qwen2-VL2409.12191v2（2024-10-03），36240c→75518→112f01正常52页，PDF35936325B/SHA30bb0f6c9babf910295d6b7cd34b6f54824236f68782664c3c93fbf4803275d0。两份manifest保留acquired_not_read历史；下载/提取/渲染不算通读。
+
+InternVL文字分批77ff79/d38226/cd971a/50aaf9/012ffd逐页读1–18，整页图也实际查看1–18。图1–12、表1–3、图6的16面板、全部定性例子问答、参考列表1–142完整读；并不据参考列表给142篇论文计全文。笔记明确图块增加非单调、MMMU多图OOM缺测、Table2/图6切分差异、ConvBench不同协议、DocVQA/LLaVA1.5引用编号错配。图8标题本来是billions of RMB，排除事前猜测的单位错误；柱图无精确标签不造数。博客HTML正文/表全读，嵌图未另读；Qwen2-VL PDF逐页0，不能以摘要/博客搜索片段替代。
+
+3aad03定位官方HF模型revision5fde09e092da1be5a86ffdae196913570f81c5ad，2025-03-25后续快照。576f67获取8小文件+API元数据，无权重。README583行文字代码、模型包装359行、config144/preprocessor19、chat配置98/vision配置120、conversation383均读；configuration_internlm2.py150只取得。第一次合并tool输出截断后f03018补读README350–583及model1–89，不按被截断输出虚计。没有下载/审计完整LLM/ViT内部代码。README/博客嵌图未另获取，不冒称整件全读。
+
+来源笔记research/reading/multimodal-resolution-internvl15-v1.md与逐页/逐文件ledger保存准确范围。源码已确认按set候选面积排序、浮点比例差、严格面积>半目标面积的tie替换、先整图resize再行优先切块、缩略图仅多块末尾追加；checkpoint为ps_version=v2，配置类默认v1不可混用。多图num_patches_list计视图不是ViT patch；同题多图与batch不同。forward异常后截取与generate直接赋值只作静态观察，未做故障注入或据此声称修复上游。
+
+e90940标准库Fraction/配置算术、4064c4落盘8项：35网格/29约分比例、单视图256位置、MLP含LayerNorm参数116429824、12/40局部图块加缩略图3328/10496、两图各12局部块6656、800x1300到896x1344比例变化13/12。此为原创源核算，无实际图像预处理、无模型预测。report2655B/SHA0813e0feab863250c42be1a2720ed2c24a62835564d2a8178966b919e414c2ed。ledger24469B/SHAd64f50e7c76adbb5ddc293708ff063d2aa8c4921e9c4959ed46a82d44b89783c。
+
+起步设计multimodal-resolution-intake-design-v1.md规划几何、细节丢失、坐标重排、多图归属与长度拒绝、按原图分组防泄漏、严格OCR/数值/证据分开计分、CPU→单GPU→多GPU完整协议后续项。仍是设计；Lab101/1605正式正文未创建，原创输入/预期未冻结。下一轮从Qwen2-VL第1页实际读起，完成报告/采用代码后再定对照，不把未读后继版本冒充已研究。
+
+4e5fd3首次接收脚本在git ignore集合比较失败：017b8e发现Windows text-mode stdin将LF转CRLF，git按含CR路径回显。未产生通过报告；改为二进制NUL分隔。ca5f60实际接收8类结构检查，162个唯一源/作者文件hash、155个.references文件忽略、18/52页取得完整性、已读/未读范围、8源文件行数和3作者脚本语法通过。报告research/resolution-internvl15-source-acceptance-v1.json3934B/SHA907b8b028ce101ac7c8eaed8f02590492e05fb4b3d1a50fae2a87854e222d5da保留前次失败；结构检查不代替人类/代理实际阅读证据。
+
+所有执行句柄已结束，无浏览器或预览。网站229+7未改，不重复构建测试旧页面；c3c3fc核仓库PRIVATE。15编已独立审阅不重派，16编扩展仍按原授权边界。Goal active，完整17方向/家族/带读/真实通读/全首版验收与最终公开范围不变；无预训练权重/GPU/API费用或虚构模型日志。
