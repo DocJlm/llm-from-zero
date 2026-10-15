@@ -1,0 +1,15 @@
+{
+  "date":"2026-10-16",
+  "status":"selected_source_read_and_actual_offline_processor_audit",
+  "readings":[
+    {"source":"Transformers47b0e478f324b54f177ea7998a0791870fdd0324/processing_qwen2_vl.py","ranges":[[115,189]],"scope":"selected reread","observation":"images=None avoids image processing; ordered image grids expand each text slot before tokenizer forwarding; mixed batch order must preserve flattened occurrences","evidence":"3ae58d"},
+    {"source":"Transformers47b0e478f324b54f177ea7998a0791870fdd0324/tokenization_utils_fast.py","ranges":[[307,356]],"scope":"selected only","observation":"Wrapper forwards Encoding.offsets; original offsets alone do not cover the combining accent in the actual NFC probe","identity_manifest":"research/manifests/multimodal-instruction-encoding-helper-v1.json","evidence":"cb77d5"},
+    {"source":"Transformers47b0e478f324b54f177ea7998a0791870fdd0324/image_processing_qwen2_vl.py","ranges":[[54,80]],"scope":"selected reread after failed geometry expectation","observation":"Over-budget resizing floors both axes by factor28; crop width240 yields6 factors, not7, at max_pixels50176","evidence":"443ddf"},
+    {"source":"https://github.com/huggingface/tokenizers/blob/main/docs/source-doc-builder/quicktour.mdx","scope":"Context7 returned Python offsets/emoji snippets only","observation":"Python-facing character intervals must be distinguished from Rust byte indexing; not fixed-version Rust core reading"},
+    {"source":"https://docs.python.org/3.13/library/unicodedata.html#unicodedata.normalize","scope":"normalize and unidata_version API entries only","observation":"NFC is canonical composition; capture the installed Unicode database version and require equality with actual tokenizer normalization"}
+  ],
+  "local_source_review":{"files":["labs/101-image-resolution/upstream.py","labs/102-multimodal-instruction/model_inputs.py","labs/102-multimodal-instruction/audit_model_inputs.py"],"scope":"Implementation review, not an upstream whole-repository read"},
+  "runs":[{"path":"labs/102-multimodal-instruction/results/model-inputs-v1","exit_code":1,"result":"stopped at incorrect crop hand reference"},{"path":"labs/102-multimodal-instruction/results/model-inputs-v2","exit_code":0,"result":"312 rows,16 mechanisms,11 span cases"},{"path":"labs/102-multimodal-instruction/results/model-inputs-v3","exit_code":0,"result":"312 rows,16 mechanisms,12 span cases,1 dtype rejection"}],
+  "unread_or_unrun":["Rust tokenizer core","full tokenizer wrapper","whole Unicode Standard","pretrained model weights and forward","optimizer or distributed communication","independent review of chapter16"],
+  "datawhale_unique_full_reads_added":0
+}

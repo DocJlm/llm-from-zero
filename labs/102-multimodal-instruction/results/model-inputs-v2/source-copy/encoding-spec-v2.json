@@ -1,0 +1,127 @@
+{
+  "status": "corrected_hand_geometry_after_first_run_failure_before_second_run",
+  "model": "Qwen/Qwen2-VL-2B-Instruct",
+  "model_revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+  "transformers": "4.57.3",
+  "tokenizers": "0.22.1",
+  "backend_source": {
+    "path": "labs/101-image-resolution/upstream.py",
+    "bytes": 6217,
+    "sha256": "c4d5738e32652e9c861567124345b9c936791aafa12a377605cc23074f4cc900"
+  },
+  "fast_wrapper_sha256": "558e454ee6850e90e8bc5d1782e35878dfda1da9bfdf997ae113fa7ff771a0f3",
+  "min_pixels": 3136,
+  "max_pixels": 50176,
+  "context_limit": 2048,
+  "padding_sides": [
+    "left",
+    "right"
+  ],
+  "batch_orders": [
+    "source",
+    "reverse"
+  ],
+  "supervision": [
+    "last_assistant",
+    "all_assistant"
+  ],
+  "batch_scope": "all39 records in every order/padding/policy combination, compared to solo encodings",
+  "expected_arithmetic": {
+    "solo_records": 39,
+    "batch_configurations": 8,
+    "row_checks": 312,
+    "image_occurrences_per_batch": 50,
+    "full_page": {
+      "source_wh": [
+        800,
+        1300
+      ],
+      "resized_hw": [
+        280,
+        168
+      ],
+      "grid_thw": [
+        1,
+        20,
+        12
+      ],
+      "patches": 240,
+      "visual_tokens": 60
+    },
+    "crop": {
+      "source_wh": [
+        240,
+        320
+      ],
+      "resized_hw": [
+        252,
+        168
+      ],
+      "grid_thw": [
+        1,
+        18,
+        12
+      ],
+      "patches": 216,
+      "visual_tokens": 54
+    },
+    "full_page_occurrences": 44,
+    "crop_occurrences": 6,
+    "visual_tokens_per_batch": 2964,
+    "patch_rows_per_batch": 11856,
+    "patch_width": 1176,
+    "basis": "Hand calculation from fixed smart_resize floor rule at this budget and merge2; these are intended geometry references, not tokenizer or model measurements.",
+    "correction_basis": {
+      "source": "pinned image_processing_qwen2_vl.py54-80",
+      "evidence": "443ddf",
+      "beta": 1.2371791482634837,
+      "pre_floor_hw": [
+        9.237604307034013,
+        6.928203230275509
+      ],
+      "error": "v1 crop width used 7 factors instead of floor(6.928)=6; corrected width168, not196",
+      "reference_not_model_measurement": true
+    }
+  },
+  "special_tokens": {
+    "pad": 151643,
+    "im_start": 151644,
+    "im_end": 151645,
+    "vision_start": 151652,
+    "vision_end": 151653,
+    "image_pad": 151655,
+    "video_pad": 151656
+  },
+  "supervised_terminal": "Include assistant im_end, exclude assistant header and the following newline; exclude all image/role/padding positions.",
+  "normalization": "Fixed tokenizer uses NFC. Preserve raw text; require Python NFC encoding IDs equal actual processor IDs, and track original answer codepoints through incremental NFC changes before mapping token offsets.",
+  "normalization_footprint": "When appending a codepoint changes a normalized suffix, every replacement codepoint inherits the union of original indices of that suffix plus the appended index. Conservative within a changed normalization footprint; not a claim of unique linguistic alignment.",
+  "preference_gamma": 5,
+  "preference_beta": 0.5,
+  "score_modes": [
+    "sequence_sum",
+    "target_mean",
+    "weighted_mean"
+  ],
+  "reference_probe": {
+    "kind": "author_constant_logp_fixture",
+    "reference_name": "constant-negative-v1",
+    "model_forward": false,
+    "chosen_value": -2.0,
+    "rejected_value": -3.0
+  },
+  "loss_denominator_probe": {
+    "sft_constant_losses_per_target": [
+      1,
+      3
+    ],
+    "pair_losses": [
+      2,
+      6,
+      10
+    ],
+    "pair_mean": 6,
+    "model_loss": false
+  },
+  "limits": "No pretrained weights, generation, optimizer, GPU, API or video. Model quality and distributed training require the separate protocol.",
+  "supersedes": "encoding-spec-v1.json; retained unchanged, model-inputs-v1 failed at G01-CROP"
+}

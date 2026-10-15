@@ -1,0 +1,18 @@
+{
+  "status":"authored_before_span_mapper",
+  "scope":"Author strings for tokenizer/mapping mechanics, not visual facts or training preferences. Original Unicode codepoint spans; no UTF16 or byte offsets.",
+  "condition":[{"role":"system","content":"按用户给出的文字处理字符。"},{"role":"user","content":[{"type":"text","text":"输出指定的短文本。"}]}],
+  "cases":[
+    {"id":"S01","kind":"supplementary_unicode","rejected":"标记😀，值18。","chosen":"标记😃，值18。","edits":[{"rejected_span":[2,3],"chosen_span":[2,3],"before":"😀","after":"😃"}],"expected":{"status":"accepted","changed_rejected_codepoints":[2],"changed_chosen_codepoints":[2]}},
+    {"id":"S02","kind":"combining_character","rejected":"cafe\u0301=18","chosen":"cafe\u0300=18","edits":[{"rejected_span":[4,5],"chosen_span":[4,5],"before":"\u0301","after":"\u0300"}],"expected":{"status":"accepted","nfc_rejected":"café=18","nfc_chosen":"cafè=18","rejected_composed_character_origins":[3,4],"chosen_composed_character_origins":[3,4]}},
+    {"id":"S03","kind":"repeated_substring","rejected":"18|18","chosen":"18|81","edits":[{"rejected_span":[3,5],"chosen_span":[3,5],"before":"18","after":"81"}],"expected":{"status":"accepted","unchanged_prefix_codepoints":[0,1,2]}},
+    {"id":"S04","kind":"pure_insertion","rejected":"VALUE18","chosen":"VALUE=18","edits":[{"rejected_span":[5,5],"chosen_span":[5,6],"before":"","after":"="}],"expected":{"status":"accepted","rejected_modified_tokens":0,"chosen_modified_tokens_nonzero":true}},
+    {"id":"S05","kind":"pure_deletion","rejected":"VALUE=18","chosen":"VALUE18","edits":[{"rejected_span":[5,6],"chosen_span":[5,5],"before":"=","after":""}],"expected":{"status":"accepted","chosen_modified_tokens":0,"rejected_modified_tokens_nonzero":true}},
+    {"id":"S06","kind":"adjacent_edits","rejected":"abcd","chosen":"aXYd","edits":[{"rejected_span":[1,2],"chosen_span":[1,2],"before":"b","after":"X"},{"rejected_span":[2,3],"chosen_span":[2,3],"before":"c","after":"Y"}],"expected":{"status":"accepted","max_token_weight":5}},
+    {"id":"S07","kind":"token_straddles_edit","rejected":"hello","chosen":"hallo","edits":[{"rejected_span":[1,2],"chosen_span":[1,2],"before":"e","after":"a"}],"expected":{"status":"accepted","rejected_token_straddles_edit":true},"selection_evidence":"72f563 actual standalone hello token14990 offset[0,5]; full-context mapping still must be verified."},
+    {"id":"S08","kind":"edit_outside_answer","rejected":"18","chosen":"81","edits":[{"rejected_span":[99,100],"chosen_span":[0,2],"before":"18","after":"81"}],"expected":{"status":"rejected","code":"E_EDIT_REPLAY"}},
+    {"id":"S09","kind":"edit_truncated","rejected":"prefix18","chosen":"prefix81","edits":[{"rejected_span":[6,8],"chosen_span":[6,8],"before":"18","after":"81"}],"encoded_mutation":"remove_answer_tokens_but_keep_mapping_metadata","expected":{"status":"rejected","code":"E_SPAN_TOKEN_MAPPING"}},
+    {"id":"S10","kind":"identical_answers","rejected":"VALUE=18","chosen":"VALUE=18","edits":[],"expected":{"status":"rejected","code":"E_PREF_IDENTICAL"}},
+    {"id":"S11","kind":"canonical_equivalence","rejected":"cafe\u0301","chosen":"café","edits":[{"rejected_span":[3,5],"chosen_span":[3,4],"before":"e\u0301","after":"é"}],"expected":{"status":"rejected","code":"E_PREF_IDENTICAL"}}
+  ]
+}

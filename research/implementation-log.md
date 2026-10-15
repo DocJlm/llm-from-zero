@@ -1648,3 +1648,22 @@ f61e27新目录audit-v2完整36/36通过exit0，六手算参考全过；report15
 README/CONTRACT更新现状及可执行入口；research/reading/multimodal-instruction-data-audit-v1.md写清范围/首轮失败/恢复。ecf0b9接收274身份、三次运行历史及对应源码/输入副本、55原输入+6作者文件、36最终全量/6手算/3CLI/1子集/3AST/12本地链接；report60330B/SHA2da18421c68edd9863589d56c59ce67987b63997376d8f94fdd81ba70f9d20f7。接收不重跑已过用例，不把清单校验当独立审阅。cce29a实际读摘要并核PRIVATE。
 
 下一步直接从已冻结39记录进入固定Qwen2-VL-2B真实处理器/batch，全部last/all助手、左右pad、正逆批次与单样本对照；完成16编码预案、显式偏好span/参考缓存、必要CPU机制与CPU至多GPU完整协议后写正式1606、练习交互及网站验收。不要重跑已过36、重新生成输入或重读OBELICS/RLHF-V。当前无audit_model_inputs.py/正式1606，网站230+7未动无需构建，未创建浏览器，无新增Datawhale唯一全文/权重/模型forward/GPU/API费用。全部exec终态无活句柄。15编审阅完成，16编仍无新增范围授权；整书原Goal保持active。
+
+
+## Lab102固定处理器、312批内对照与偏好原文映射（2026-10-16）
+
+从486e94397621b38abef5ac670cdcb9d76f1e99eb继续，Goal active；数据36已过不重跑。本批实现model_inputs.py/audit_model_inputs.py，复用Lab101固定本地Backend但实际调用Lab102自己的39条原始消息与图片，不加载权重。完整源码/实际数组/输入副本和每轮故障保留。研究记录research/reading/multimodal-instruction-encoding-v1.md及ledger；新源选读fast wrapper307–356并核安装字节等于固定47b0e478，处理器115–189及smart_resize54–80重读，不计全文或Datawhale新增。
+
+72f563实际快分词器发现NFC组合重音原码点4不在原offset覆盖中，不能直接交集。保留原文本，完整展开文本正规化后重分词与processor IDs逐项一致；逐码点追加正规化并保守追踪后缀原文来源，映回真实完整模板位置。每个助手前缀完整IDs、答案+im_end解码也核。图像每次出现保留，单图实际处理结果核flatten patch归属；纯文字images=None而非虚拟图。监督只含选择的助手答案+im_end，不含结尾换行/role/图像/pad。
+
+首轮7bcafd→4114b8 exit1，model-inputs-v1在G01-CROP手算参考失败；443ddf核320×240裁剪beta后宽/28=6.928，floor应6格=168，不是原196。新增encoding-spec-v2而原v1/失败数据原样保留。正确crop252×168、grid[1,18,12]、216patch/54visual，44次全图240patch+6次裁剪216patch合11856patch/2964visual。第二轮320c5f→d3adef exit0，39solo/312batch/16M/11S全过。4b748a读取全部solo目标和关键S02/S04/S07/M16。P04工具输出转义曾引起疑问，b325d5实际码点核是合法JSON，无输入修改。
+
+ba3ce2新增直接探针：81|18→81|81原文区间3:5，但chosen错误指0:2，旧replay只核局部值/全句会接受。失败保存instruction-encoding-replay-gap-v1.json；补两侧未改前缀/间隔/后缀逐段相等，span-cases-v2新增S12。缓存另绑定logp dtype/shape，失败全轮关闭临时训练资格。第三轮0216e2→3ad41c exit0，39solo、8批×39=312对照、16M+12S+1R01全过。3CLI c5b766：存在输出/越界路径/未知spec均exit2且不创建/覆盖，保存stdout/stderr。
+
+每批39×347，50图次、11856patch/2964visual；last助手387目标/all助手443目标。G01R3实际347token、P1/P2/P1三图、末轮6/全部22目标，纯文本每条62token/6目标/零图。全部真实batch逐值比solo有效IDs、labels、patch/grid、三轴位置和pad后位置关系。M04错换图patch/M05视觉标签/M06pad标签/M07零目标/M08截断/M10预算346拒绝，M09预算347接受。M12分别改像素/提示拒绝，M13同长度旧ID缓存拒绝，M14 NaN拒绝，R01 dtype错拒绝。S02正规化重音修订映回原文，S07整个hello/hal token加权，插入删除只有一侧有修订，S12拒chosen重复错位。
+
+P01/02/05明确修订，P03/04完整回答权重1。P01–04数据和编码通过、尚无优化；P05dev禁止更新，P06待复核排除。冻结输入保留原未编码状态，新资格只在结果中。参考logp均是作者float64常数chosen-2/rejected-3，绝不声称参考模型执行；M16作者loss1/3乘真实22/6目标后全局均值10/7，不等于微批均值2；pair2/6/10按3个pair平均6，不用SFT分母。完整真实模型缓存权重身份与训练仍需后续协议。
+
+a48754接收617文件身份、三轮历史与源码/输入副本、80份v2/v3共同数组逐值一致、原冻结输入保持、2AST/24链接。验收research/instruction-encoding-acceptance-v1.json148098B/SHA94d42ba8e554eb8b7b14e022678b8957b377271b4565e92c115197240add300b；最终v3报告201828B/SHA7a07d608505a95bbc71a3d331ef72b3c19dc89fe1c8b505758b856f45bd9d26d。README/CONTRACT/SOURCES更新，旧历史阅读/输入不重写。5c8871核仓库PRIVATE。HANDOFF只替换顶部定位，迁移尾部SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
+
+下一步直接必要CPU模型/梯度机制、CPU至多GPU完整训练/评测/恢复协议，再1606正式正文/六练习/交互与网站验收。不再重复已过36数据/312编码/完整来源。网站230+7未变无构建/浏览器；无预训练权重/模型forward/GPU/API费用、新Datawhale唯一全文或16编独立审阅。所有exec终态，无活句柄。15编审阅已完成、16编无新增授权。原整书Goal active，持续私有提交；不把本批编码验收当全书完成。

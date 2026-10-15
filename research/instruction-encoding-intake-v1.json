@@ -1,0 +1,20 @@
+{
+  "status":"observed_tokenizer_probe_transcription_before_span_mapper",
+  "evidence":["7f8203","898122","72f563"],
+  "process":"Session31595 was polled until exit0; no restart while live.",
+  "backend":{"path":"labs/101-image-resolution/upstream.py","bytes":6217,"sha256":"c4d5738e32652e9c861567124345b9c936791aafa12a377605cc23074f4cc900"},
+  "packages":{"torch":"2.9.1+cpu","torchvision":"0.24.1+cpu","transformers":"4.57.3","numpy":"2.3.5","pillow":"12.3.0","tokenizers":"0.22.1","jinja2":"3.1.6"},
+  "normalizer":{"type":"NFC"},
+  "observations":[
+    {"text":"hello","ids":[14990],"offsets":[[0,5]],"decoded":"hello"},
+    {"text":"hallo","ids":[11866,385],"offsets":[[0,3],[3,5]],"decoded":"hallo"},
+    {"text":"cafe\u0301=18","ids":[924,58858,28,16,23],"offsets":[[0,2],[2,4],[5,6],[6,7],[7,8]],"decoded":"café=18"},
+    {"text":"cafe\u0300=18","ids":[68796,4458,28,16,23],"offsets":[[0,3],[3,4],[5,6],[6,7],[7,8]],"decoded":"cafè=18"},
+    {"text":"标记😀，值18。","ids":[113743,141334,3837,25511,16,23,1773],"offsets":[[0,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]],"decoded":"标记😀，值18。"}
+  ],
+  "implication":"Direct overlap against original offsets misses the combining mark at index4 in these two observed NFC examples. Add normalization-aware source attribution and verify IDs against full actual processor encoding; do not silently drop the edit.",
+  "source_reads":{"processor":"pinned processing_qwen2_vl.py115-189 reread in3ae58d; image inputs optional, each text expands image slots in flattened order, tokenizer output passed through","fast_wrapper":"cb77d5 read307-356, installed bytes equal pinned47b0e478 source; manifest multimodal-instruction-encoding-helper-v1.json"},
+  "documentation":{"context7":"Hugging Face Tokenizers quicktour Python character-offset/emoji snippets only, not fixed-version Rust core reading","python":"https://docs.python.org/3.13/library/unicodedata.html#unicodedata.normalize","read_scope":"normalize and Unicode-version API entries, not whole Unicode standard"},
+  "model_forward":false,
+  "weights_downloaded":false
+}

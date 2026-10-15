@@ -8,5 +8,6 @@
 - [OBELICS阅读记录](../../research/reading/multimodal-instruction-obelics-v1.md)：有序图片出现、资产去重/任务去重及统计单位；不复制其数据。
 - [RLHF-V阅读与限定探针](../../research/reading/multimodal-instruction-rlhfv-v1.md)、[偏好子合同](../../research/reading/multimodal-instruction-preference-contract-v1.md)：相同条件、修订映射、加权分母与缓存；不复制其训练代码/语料。
 - [Lab101固定Qwen2-VL实现范围](../../research/reading/multimodal-resolution-qwen2-vl-code-v1.md)：后续真实处理器审计沿用该固定基座，新的运行证据另存，不因旧Lab通过就宣称本Lab已通过。
+- [Lab102真实编码审查](../../research/reading/multimodal-instruction-encoding-v1.md)：完整处理器、batch/单样本对照、NFC原文位置追踪及显式修订；只补读固定fast tokenizer封装的offset透传段，不宣称阅读Rust分词器全部实现。
 
 上游原文、依赖和模型各自许可不变，快照不提交。不存在众包标注、教师模型调用、云GPU花费或预训练模型效果记录。制作阶段的检查范围见README和research，不能把输入生成成功写成模型答对。
