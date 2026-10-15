@@ -1,0 +1,24 @@
+{
+  "status": "authored_mechanism_expectations_not_executed",
+  "baseline_coverage": {"record_ids":"all39", "supervision":["last_assistant","all_assistant"], "padding":["left","right"], "batch_order":["source","reverse"], "include_solo_reference":true, "packing":false},
+  "cases": [
+    {"id":"M01","records":["T01-R1","G01-R1","G01-R3"],"expect":"Pure text has no grid/image occurrences; image data for the other rows remain correctly assigned."},
+    {"id":"M02","records":["G01-R3"],"expect":"Three ordered image occurrences P1,P2,P1; never compress to a two-image set."},
+    {"id":"M03","records":["G01-R3"],"expect":"last_assistant supervises only the final assistant; all_assistant includes three assistant answers and excludes both later user turns."},
+    {"id":"M04","records":["G02-R4"],"operation":"swap_feature_segments_only","expected_error":"E_VISUAL_ASSOCIATION"},
+    {"id":"M05","records":["G01-R1"],"operation":"set_visual_label_to_token_id","expected_error":"E_VISUAL_TARGET"},
+    {"id":"M06","records":["T01-R1","G01-R3"],"operation":"set_padding_label_to_token_id","expected_error":"E_PADDING_TARGET"},
+    {"id":"M07","records":["G01-R1"],"operation":"clear_all_assistant_targets","expected_error":"E_ZERO_TARGET"},
+    {"id":"M08","records":["G01-R3"],"operation":"enable_blind_truncation","expected_error":"E_TRUNCATION_POLICY"},
+    {"id":"M09","records":["G01-R3"],"operation":"set_budget_to_full_observed_length","expect":"Equality accepted; length is observed from complete encoding, not invented in advance."},
+    {"id":"M10","records":["G01-R3"],"operation":"set_budget_to_full_observed_length_minus_one","expected_error":"E_SEQUENCE_BUDGET"},
+    {"id":"M11","preferences":["P01","P02","P05"],"expect":"Explicit Unicode spans map to valid assistant-token intervals; never use standalone answer-token length as a visual-prefix offset."},
+    {"id":"M12","preferences":["P01"],"operation":"alter_rejected_pixel_or_prompt_only","expected_error":"E_PREF_CONDITION"},
+    {"id":"M13","preferences":["P01"],"operation":"same_length_stale_reference_ids","expected_error":"E_REF_IDENTITY"},
+    {"id":"M14","preferences":["P01"],"operation":"nonfinite_reference_logp","expected_error":"E_PREF_NONFINITE"},
+    {"id":"M15","preferences":["P03","P04"],"expect":"Whole-response feedback stays whole-response mode; do not infer human spans with text diff."},
+    {"id":"M16","records":["G01-R3","T01-R1"],"expect":"SFT sum loss and target counts aggregate over update windows; preference pair means use pair counts, not SFT token denominator."}
+  ],
+  "span_edge_cases_required":["supplementary_unicode","combining_character","repeated_substring","pure_insertion","pure_deletion","adjacent_edits","token_straddles_edit","edit_outside_answer","edit_truncated","identical_answers"],
+  "no_fake_measurements":"No expected token totals, logits, timing, model accuracy or GPU usage are fabricated; numerical references require subsequent explicitly documented observation or hand arithmetic."
+}

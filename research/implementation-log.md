@@ -1629,3 +1629,22 @@ eca1b5在build_inputs.py/audit.py不存在时核三作者输入：spec3261B/SHA7
 README/CONTRACT/SOURCES写清阶段和许可，材料笔记research/reading/multimodal-instruction-material-v1.md记录真实查看/检查。b02cac核55+6身份/2Python AST/15本地链接、旧RLHF/OBELICS接收和Lab101glyph字节不变，research/instruction-material-acceptance-v1.json4122B/SHAb61e4e6daf20541379894fdf692c0163c207a52e34ec553c13358a3f096d3285。a2f3f0实际读摘要并核PRIVATE；d039e3核Lab66文件3517108B及全部偏好仍无训练编码资格。
 
 下一步按已写CONTRACT实现audit.py/run.py并在冻结输入内存副本上运行36反例；保留每例期望/实际/错误、输入和实现副本。随后真实固定Qwen2-VL-2B处理器、完整batch/偏好span与缓存、必要CPU机制和CPU至多GPU完整协议，再正式1606正文/练习/互动/网站验收。勿为继续制作重新生成冻结输入或重读已闭合两论文/旧探针。正式1606未创建，网站230+7未改无构建/浏览器，无新Datawhale唯一全文/预训练权重/模型forward/GPU/API费用，句柄结束。15编独立审阅完成、16编无新增授权，整书原Goal active。
+
+
+## Lab102数据审计器、36项反例与完整来源轨迹（2026-10-15）
+
+5b1e5f核b3ec864dc5c6ee70f9be330c814f2221f42f1157干净，上轮progress；读取已冻结合同/36用例及实际资产/审核/偏好结构。实现audit.py582行34693B/SHA5febd53a623fc6abbaebdb7bca299b965b4b258ce14eeeefc805d82bf0867b0b与run.py213行12399B/SHAb756ae45594f142687a3b1a42250a4196f31f48ee94ab052c999477a0eb63d53。源图/案例/作者期望不改；audit不读author-reference/audit-cases/author-answers/renderer，无tokenizer/model/network。数据层信任冻结作者标注/审核，不称任意视觉事实自动识别。
+
+严格JSON拒重复键、NaN/溢出指数/坏UTF8；来源/许可/唯一ID、路径在assets内、真实字节/解码尺寸/像素身份；像素缓存以实际fresh hash为键而非文件名声明。角色/保留标记/有序出现、每轮可见图、从多图和见证补关联边、连通分量split、规范有序条件的任务归并/答案冲突、字段/比较/图序/页码/未知见证、作者摘要及偏好修订分别核。未知裁剪框由对应标注推导再核完整实际像素；不只比两条hash。完整trace保留来源/位置/理由。
+
+563a8e首次audit-v1运行36项exit1，32通过/A01 A29 A30 A36失败。da94b1检查差异：compare优先取顶层records明细数组，却应取summary.records数量；实际normal39、40→39归并、3条子集summary正确。旧报告2542B/SHA778ba4d46719491c3395dc96a72f9df3f8d67ffa44ec8a1862886c1a8877c05e及全部原始实际/输入/源码副本保留。只修driver比较优先级，新增独立手算计数/划分/比较/同观察/坐标/重复区分核，不改冻好的预期。
+
+f61e27新目录audit-v2完整36/36通过exit0，六手算参考全过；report15579B/SHAfc1f15aaec33483036617616b207b76c54a1e681c6936992bcadfe26758e0a8a。927054逐项读36状态和6参考、baseline及关键拒绝/归并详情。A22声明跨组边/A23从记录引用补边都连通G04/G05后以E_SPLIT_COMPONENT拒绝；A25错VALUE81报告可支持18；A26第一轮引用未来第二图拒绝。A29/30字节/像素副本40→39保留归并来源；A31同条件答案冲突拒绝；A36同图不同问及纯文字保留。偏好相同答案/坏编辑/未审核按合同拒绝，P06保留withheld而非造标签。
+
+正常39记录50图片出现47助手133消息，42节点9分量、train/dev/test25/7/7；五偏好数据层接收/一排除，四train可进入编码而编码批准0。G03见证实际VALUE36/63、共同框[480,320,720,640]及整裁剪像素一致。每例只在内存改副本，原55输入+6作者绑定文件运行前后不变。权重/模型前向/训练和16编码用例都没有执行。
+
+3e8c4d验证CLI三保护：已存在输出、results外输出、未知case都exit2且不创建目标/不覆盖旧报告，保存完整stdout/stderr至research/instruction-audit-cli-checks-v1.json1036B。6e148e真实A36子集audit-subset-v1通过exit0，report2422B/SHA3d7bf962549fb19a15c5d85ea51bb5b9147d16f74601f5ec84fb62538b107b4f；c3f890确认full_matrix=false/requested A36/全量参考未执行，非再跑36。
+
+README/CONTRACT更新现状及可执行入口；research/reading/multimodal-instruction-data-audit-v1.md写清范围/首轮失败/恢复。ecf0b9接收274身份、三次运行历史及对应源码/输入副本、55原输入+6作者文件、36最终全量/6手算/3CLI/1子集/3AST/12本地链接；report60330B/SHA2da18421c68edd9863589d56c59ce67987b63997376d8f94fdd81ba70f9d20f7。接收不重跑已过用例，不把清单校验当独立审阅。cce29a实际读摘要并核PRIVATE。
+
+下一步直接从已冻结39记录进入固定Qwen2-VL-2B真实处理器/batch，全部last/all助手、左右pad、正逆批次与单样本对照；完成16编码预案、显式偏好span/参考缓存、必要CPU机制与CPU至多GPU完整协议后写正式1606、练习交互及网站验收。不要重跑已过36、重新生成输入或重读OBELICS/RLHF-V。当前无audit_model_inputs.py/正式1606，网站230+7未动无需构建，未创建浏览器，无新增Datawhale唯一全文/权重/模型forward/GPU/API费用。全部exec终态无活句柄。15编审阅完成，16编仍无新增范围授权；整书原Goal保持active。
