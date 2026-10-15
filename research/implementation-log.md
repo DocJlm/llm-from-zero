@@ -1455,3 +1455,28 @@ research/reading/multimodal-resolution-qwen2-vl-v1.md具体记录：发布名7B�
 916d7b来源接收6类检查通过：117文件身份、110上游文件binary-NUL git ignore、52手工记录/31图/8表范围一致性、3密集嵌图和显示缩放限制、保存的21算术项与Decimal、两作者脚本语法。report3024B/SHA34f1e4d97a6b7f04f404fc56cf5203d87fa3aee4f116304dbc77bf3ff51fee29。结构检查只验证记录一致，不代替实际阅读；旧manifest acquired_not_read与前轮Qwen未读ledger保持历史不改写。
 
 8371cd核PRIVATE，网站229内容+7导航未改，无新构建/预览/浏览器/权重/GPU/API；Datawhale新增唯一全文0。全部执行句柄正常结束。下一批固定实际采用Qwen2-VL小模型配置/处理器与实现commit，读resize、patch合并、grid_thw/M-RoPE、模板/标签后再冻结原创CPU输入与完整模型协议。15编已完成独立审阅不重派，16编授权边界不变；整书17方向/家族/带读/真实通读/全首版后公开Goal保持active。
+
+
+## 1605来源：Qwen2-VL固定源码与CPU预检查（2026-10-15）
+
+基线3ccf3e181999d29ce947d48778ab9ad808407aca已私有push，5e9a18核干净。Goal仍active，本批继续上一批报告完成后的实际实现核查。没有重复52页论文、旧Lab100或网站验收；15编独立审阅已完，16编扩展仍待原授权问题回复。
+
+97061a确认官方模型Qwen/Qwen2-VL-2B-Instruct revision895c3a49bc3fa70a340399125c650a463535e71c（最后修改2025-01-12），46539c/55876/44d760获取11模型小文件+9个Transformers源/文档/许可，版本4.57.3对应47b0e478f324b54f177ea7998a0791870fdd0324；模型blob/LFS身份逐个验证，7个Python已安装文件与快照逐字相同。manifest22475B/SHAab3939359ebde25efc7aefa44356df9bbeef8154bd370316fcad0234fdb13583。没有获取权重；safetensors.index仅索引。获取状态acquired_not_read保持历史。
+
+实际完整读11文件：README500行文字/代码，chat_template3/config52/generation15/preprocessor19/tokenizer_config129行；configuration351、image_processing518、processing255、modeling1605、tokenization_fast137行。模型主体初次4144cd组合输出截断后b352cf从376补至898，再6d7740/a53679读到末尾，未虚计截断部分。视频仅1–160/306，版本文档仅189–209/319；复用旧processing_utils的484–556、1760–1775，超1782工具空行不算阅读。两个完整LICENSE、fast image处理器、索引未全文读；词表/merges/tokenizer大JSON机器使用不等于通读。README外嵌图没查看。
+
+cd079c生成精确ledger22490B/SHAfc9556da55df075da0ba6a42ead12f3a0fe046e9e3838ea3148154115c27b0cc与runtime5296B/SHA311a553249589a2e5cf4f10a59218724e6cae15a446fe27218d16fadb7e7c32d；每条阅读给具体观察和工具证据。笔记12028B/SHAa776597c291455a0bc1211a02094ef6880a7e0fda9c4e3b5b68cfb7f41a1b964。Context7目标查询无结果后采用固定官方源与版本网页，web turn688view0为局部文字，turn689search0核PyTorch2.9.1/Torchvision0.24.1 CPU对应关系，不冒称全文网页阅读。
+
+bf033a记录第一次离线AutoProcessor因缺Torchvision失败。9647b1/57834/7aa106建新.venv-resolution，用.pth复用dense依赖，e40e18/14850/c9cad1仅装torchvision0.24.1+cpu --no-deps；轮子pip校验SHA4e2a64198ea3a3efdd4d1283e54418a3816a6943f619e5a33fc8236b6e259539，原始pip报告在.references。d64ab2/ec399b和接收脚本核原dense没有Torchvision，未重装Torch。a385e1离线构造成功；use_fast=False同时选择慢分词器，因此正式probe显式组合慢图像处理器+Qwen2TokenizerFast+原视频处理器/模板，非Auto自动快分词器。仅构造视频组件，不处理视频。
+
+51d7f0/83620/51a5d9一次实际CPU预检查42项通过。report18608B/SHAe9871cabf7806fa409a5947157d6376d506d582425cd388875c7ad3df97cab95；保存精确15328B脚本副本及两个原创NPZ。独立逐坐标oracle核两图56448值，grid=[1,4,6]/[1,6,4]、patch rows[48,1176]、12视觉位置；CHW与PIL相同，归一化3e-7容差。真实未绑定get_rope_index在仅配置载体核单图/两图/左padding位置，delta分别-3/-6等；实际旋转辅助函数核mrope_section列表重复。随机小eager视觉模块11476参数输出[12,12]，只扰动第二图时第一图差0、第二差0.13976900279521942；无预训练模型/LLM生成/模型质量/OCR分数/视频/GPU/API。
+
+采用结论：factor28为patch14×空间merge2，文档归因temporal2不能照搬；grid是合并前，静态复制时间片不是两图；PatchMerger逐patch LayerNorm后拼接，与InternVL顺序不同。saved max12845056与空类1003520及论文消融不同；当前size字典被覆盖，显式min/max才保留；round中点取偶70→56、98→112。极细长28x5600/min=max784实际28x392越预算，比例200可进/201拒绝/0高度ZeroDivisionError。双占位缺图IndexError，多余图无占位仍返回grid，literal placeholder变13个imageID，裸image_pad无图可编码，截断10token由12图像位到0会ValueError；模型guard可拒绝13token配12特征。这些观察通过不等于外层合同已完成或全部异常已被上游拒绝。
+
+模板两个保存版本实际一致；assistant mask未执行，不能凭无generation块编造结果。三轴最大位置与序列长度分开，delta按含padding长度；生成/beam/缓存路径只读未跑。README OCRBench794/MTVQA20与论文809/18.1条件未统一；混合batch示例重复messages1及分辨率注释互换，不照搬。代码7个字节一致不代表未读fast处理器也已审计。
+
+design-v3 4758B/SHA270ff415b094b7aba2a2cede1bda105943fea0359307089a2204571f634ee699规定正式Lab101图像数量/保留字/预算前后/长度和逐图归属检查，原创坐标图与学习卡分工、分块对照、模型资源协议接续。旧v1/v2身份不改。Lab101和1605正式章仍未创建，输入/预期未冻结；右padding/完整拒绝矩阵、InternVL实际几何对照、模型协议与正文/交互/网站验收仍待做。
+
+1a7c7c接收15类检查一次通过：42唯一文件身份、33上游/环境binary-NUL ignore、20来源记录/11完整读/3局部（含复用helper）范围一致、7安装源码、42保存结果、脚本副本、56448坐标和位置/扰动数组、模板一致、环境隔离与4作者脚本语法。接收report6545B/SHAdb2e8c95e76a804c8d877c5bf31193d58e7ff61f6e84696ffcfc7d60944b169e；19c8a9完整读接收报告。结构校验不替代实际阅读，不重跑已通过probe。
+
+f56798核仓库PRIVATE。只为新venv补gitignore；网站229内容+7导航未改，不运行无关构建浏览器。Datawhale新增唯一全文0，所有执行句柄正常结束。下一批冻结原创输入和独立预期，实现外层合同及CPU实验，再做可选推理/资源协议与1605正文。所有17方向/家族/带读/真实通读和完整首版后公开条件不变。
