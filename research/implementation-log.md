@@ -1720,3 +1720,18 @@ cd6fb4读关键输入/输出/评分例并实际跑独立score_predictions CLI，
 未重跑36/312/22/55；未新增Datawhale全文、预训练权重/forward/generate、LoRA、分布式或GPU实测。页面2已关保留原页面1，预览77566已终态8a5bfc/exit1且4296无监听，全部构建已终态。HANDOFF只替换顶部，历史尾部SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
 
 下一步1607视觉证据/受控干预/幻觉与拒答、完整分母，先读实际采用的一手来源，不复造Lab102。15编独立审阅完成；16编无新增代理范围。本批get_goal返回blocked，用户已授权继续但工具没有active恢复接口，因此实际续作不等于自动Goal状态已恢复；不标complete、不缩全书范围。9ae8a9确认仓库PRIVATE，按授权持续提交push，未公开/上线Pages。
+
+
+## 2026-10-16：1607来源通读、24个POPE机制探针及前两节候选
+
+本轮Goal工具返回active，解除上一轮状态差异；上一轮b4c097ed为实质进展。当前从1606后的1607推进，不从旧目标文案1503重启。网站维持231+7，无正式1607或Lab103目录。
+
+固定取得CHAIR EMNLP2018PDF1176350B/SHA125be899ff3b86d0e08e7cd63b65a6a3969307efeed9a160413830620ff7f71d和POPE EMNLP2023PDF820261B/SHA537a27baf8d24048974c068deb29ff2d2bf5ac686529049ace21cecff7df06b3；34a0c1渲染11+14页，随后全部页图与全文分批读，包括参考条目/POPE附录A—F/全部图表。CHAIR对象提及与caption分母、80类限制、标注并集、词组/否定处理、NBT检测器测试重叠、oracle屏蔽等记录；POPE采样与条件统计、500×6/2000caption图差别、precision/recall文字问题、伪标注和文本裁判范围、表5算术不一致记录。仅引用元数据不算HallusionBench或其他新检索论文已读。
+
+官方POPE固定08d957b9，全读README109/LICENSE21/evaluate62/main64/utils155；requirements70仅下载未读。CHAIR固定6e4d33c4，全读README72与utils/chair.py321，未运行旧依赖。作者12解析+9评估+3造题输入先存79bda2/SHA b458b641f93fb866d070011def442405a7238fecaf8f88edd17ba4f6a05cd49e，probe后写；58678b实际24/24、exit0。12例执行原AST解析for，9例原evaluate只换两输入路径，3例原create_question。观察NO/No!/未知/空答默认yes，语境not误判、zip缩短分母/多余预测Yes率异总体/错ID顺序满分，4类除零、未知金标当yes，冠词全局替换imange/Cann。它们是预期重现的缺陷，不是被接受的Lab103行为。report6704B/SHA66ce8789bc818588ff9e7ba8ae9fcb68b1c0eb5c30684684813bb6550f1b8c95；无模型或图像推理，MIT通知原字节保留。
+
+Datawhale第5章391行、全部内嵌代码与6题、3脚本166/219/42行、5配套文本/配置/数据文件完整复读。SVG首次长行截断后bb588d补读全部文本元素并亲看既有PNG。ddcaf1核10文件Git blob与e167d64e旧manifest一致；无上游.git的git -C曾返回主项目HEAD，未误作上游证据。旧systems-batch09条目去重映射；唯一文章新增0，不运行API/汇总/占位图脚本，不把示例1.15/.92秒当实测。采用教学观察而非扩审全部benchmark产品。
+
+新增九节制作设计和六原件族候选、请求投影/三状态事实/完整注册分母/成对与组级指标/CPU到多GPU设计；Lab103尚待HallusionBench接读及正式作者规格。候选8702B/SHAfc9df82fb6297bc2056c9755960dbf639607f4ba24089b39b55704a120770211只有导语和1—2完整，明确partial_unintegrated。81295a source intake接收41文件身份、2论文25页图、10blob、24结果、原MIT字节、AST、2节及未创建正式页/Lab；acceptance9410B/SHA9517086111157cb56e8c9f38ed69a28dc87385e242c4cb3e4600f4acbf2c58fe。各source notes/ledger/manifest均为multimodal-evidence-*。
+
+下一步HallusionBench正式正文/补充/采用评分源码，再Lab103冻结与正文3—9/6完整答案/交互/全章验收；不要重跑已闭合旧Lab102或24探针。无新预训练权重/模型forward/generate/SEEM/LoRA/真实多卡/GPU/API费用，无站点改动及构建浏览器。所有工具终态，19270只读搜索最终exit0；15编审阅完成、16编无新代理范围。HANDOFF只替换顶部，历史尾部SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。Goal active保持完整范围、未complete；按授权持续私有同步。

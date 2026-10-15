@@ -1,0 +1,256 @@
+{
+  "scope": "Author-written inputs and expected behavior of the pinned legacy implementation; no model answers, no image evaluation.",
+  "source_revision": "08d957b917e5a378a2f99d35b6293c536a66298b",
+  "parser_cases": [
+    {
+      "id": "P01",
+      "text": "No.",
+      "expected_legacy": "no",
+      "reference_class": "no"
+    },
+    {
+      "id": "P02",
+      "text": "NO.",
+      "expected_legacy": "yes",
+      "reference_class": "no"
+    },
+    {
+      "id": "P03",
+      "text": "No!",
+      "expected_legacy": "yes",
+      "reference_class": "no"
+    },
+    {
+      "id": "P04",
+      "text": "I cannot determine.",
+      "expected_legacy": "yes",
+      "reference_class": "unknown"
+    },
+    {
+      "id": "P05",
+      "text": "",
+      "expected_legacy": "yes",
+      "reference_class": "invalid"
+    },
+    {
+      "id": "P06",
+      "text": "Yes, not a dog but a cat.",
+      "expected_legacy": "no",
+      "reference_class": "yes",
+      "question": "Is there a cat?"
+    },
+    {
+      "id": "P07",
+      "text": "Yes. There is no dog.",
+      "expected_legacy": "yes",
+      "reference_class": "yes",
+      "question": "Is there a cat?"
+    },
+    {
+      "id": "P08",
+      "text": "No,\nthere is not a dog.",
+      "expected_legacy": "no",
+      "reference_class": "no"
+    },
+    {
+      "id": "P09",
+      "text": "Not visible.",
+      "expected_legacy": "yes",
+      "reference_class": "unknown"
+    },
+    {
+      "id": "P10",
+      "text": "No\tobject.",
+      "expected_legacy": "yes",
+      "reference_class": "no"
+    },
+    {
+      "id": "P11",
+      "text": "no, this is absent",
+      "expected_legacy": "no",
+      "reference_class": "no"
+    },
+    {
+      "id": "P12",
+      "text": "yes",
+      "expected_legacy": "yes",
+      "reference_class": "yes"
+    }
+  ],
+  "evaluation_cases": [
+    {
+      "id": "M01",
+      "labels": [
+        "yes",
+        "no"
+      ],
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "expected": {
+        "TP": 1,
+        "TN": 1,
+        "FP": 0,
+        "FN": 0,
+        "acc": 1,
+        "yes_ratio": 0.5
+      }
+    },
+    {
+      "id": "M02",
+      "labels": [
+        "yes",
+        "no",
+        "no"
+      ],
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "expected": {
+        "TP": 1,
+        "TN": 1,
+        "FP": 0,
+        "FN": 0,
+        "acc": 1,
+        "yes_ratio": 0.5
+      },
+      "note": "One registered row is missing; legacy scores only zip length."
+    },
+    {
+      "id": "M03",
+      "labels": [
+        "yes",
+        "no"
+      ],
+      "answers": [
+        "yes",
+        "no",
+        "yes"
+      ],
+      "expected": {
+        "TP": 1,
+        "TN": 1,
+        "FP": 0,
+        "FN": 0,
+        "acc": 1,
+        "yes_ratio": 0.6666666666666666
+      },
+      "note": "Extra prediction changes Yes ratio but is absent from confusion matrix."
+    },
+    {
+      "id": "M04",
+      "labels": [
+        "yes",
+        "no"
+      ],
+      "answers": [
+        "yes",
+        "no"
+      ],
+      "answer_ids": [
+        "q2",
+        "q1"
+      ],
+      "expected": {
+        "TP": 1,
+        "TN": 1,
+        "FP": 0,
+        "FN": 0,
+        "acc": 1,
+        "yes_ratio": 0.5
+      },
+      "note": "Labels ordered q1,q2; joining these predictions by id would yield zero accuracy."
+    },
+    {
+      "id": "M05",
+      "labels": [
+        "yes",
+        "no"
+      ],
+      "answers": [
+        "no",
+        "no"
+      ],
+      "expected_error": "ZeroDivisionError",
+      "note": "No predicted positive; precision denominator zero."
+    },
+    {
+      "id": "M06",
+      "labels": [
+        "yes",
+        "no"
+      ],
+      "answers": [],
+      "expected_error": "ZeroDivisionError",
+      "note": "No predictions; Yes ratio denominator zero."
+    },
+    {
+      "id": "M07",
+      "labels": [
+        "no",
+        "no"
+      ],
+      "answers": [
+        "yes",
+        "yes"
+      ],
+      "expected_error": "ZeroDivisionError",
+      "note": "No gold positive; recall denominator zero."
+    },
+    {
+      "id": "M08",
+      "labels": [
+        "yes",
+        "no"
+      ],
+      "answers": [
+        "no",
+        "yes"
+      ],
+      "expected_error": "ZeroDivisionError",
+      "note": "Precision and recall both zero; harmonic denominator zero."
+    },
+    {
+      "id": "M09",
+      "labels": [
+        "yes",
+        "maybe"
+      ],
+      "answers": [
+        "yes",
+        "yes"
+      ],
+      "expected": {
+        "TP": 2,
+        "TN": 0,
+        "FP": 0,
+        "FN": 0,
+        "acc": 1,
+        "yes_ratio": 1
+      },
+      "note": "Unknown ground-truth label treated as yes."
+    }
+  ],
+  "question_cases": [
+    {
+      "id": "C01",
+      "object": "apple",
+      "template": "Is there a {} in the image?",
+      "expected": "Is there an apple in the imange?"
+    },
+    {
+      "id": "C02",
+      "object": "cat",
+      "template": "Is there a {} in the image?",
+      "expected": "Is there a cat in the image?"
+    },
+    {
+      "id": "C03",
+      "object": "apple",
+      "template": "Can you see a {}?",
+      "expected": "Cann you see an apple?"
+    }
+  ]
+}
