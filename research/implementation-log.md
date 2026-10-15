@@ -1686,3 +1686,22 @@ a48754接收617文件身份、三轮历史与源码/输入副本、80份v2/v3共
 1f0064两CLI保护exit2、不覆盖既有report或越界创建。a11122接收53身份/2AST/29链接、原freeze不变、20窗/目标分母/FSDP视觉微批/LoRA算术，research/instruction-tiny-acceptance-v1.json16374B/SHAa09f7213b0b8c42096c860e5af10437e2089c495d9c1e0f1015685e924febb0d。实际tiny报告25406B/SHA9787dbda07791936ba20858cc5bf100a8ee2145af328cc57c10db744fe57567b。README/CONTRACT/研究记录更新；HANDOFF迁移尾部SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下一步直接执行级生成prompt准备（剥最后assistant、不传答案/evidence）与严格评分helper/作者反例，再1606正式正文/六练习/交互/网页验收。不重复已过36/312/22；本批无预训练权重/自由生成/PEFT注入/真实DDP或FSDP/GPU/API费用，无Datawhale新增唯一全文、16编独立审阅或网站230+7修改。新forward仅随机CPU机制，不沿用上批无forward旧状态。全部句柄已终态；15编审阅完成、16编无新增授权。整书Goal保持active，持续私有备份，完整验收后公开。
+
+
+## Lab102生成输入/严格评分55项与1606前四节候选（2026-10-16）
+
+f6e551核7dc75d87ad6ca812e354b76dcffd67a8b3988e5f干净，上一轮progress，Goal active。先写evaluation-spec-v1与scoring-cases-v1：9输入合同、10完整输出截取、32完整作者评分文字/期望及聚合预期；实现generation_io.py、score_predictions.py、prepare_evaluation.py。原资料55文件/绑定作者规格不改，旧36数据/312编码/22tiny不重跑。
+
+generation request只投影id、去最后assistant的messages与有序图像，strict key拒answer/evidence；Encoder这里只接assets/annotations。实际模板、真实processor及位置helper，最后参考/evidence另存targets；旧历史assistant保留为作者转录。generation_array_inputs只取IDs/mask/非空pixels/grid，审查用3轴positions和offset不直接塞generate。生成配置实际构造validate：greedy/beam1/max64/pad151643/EOS151645或151643，无model.generate调用。
+
+d2b54a session46624→3dbb68终态exit0/55全过（9I+10D+32手写Q+1聚合+3预测记录保护）。39实际prompt55–340，与旧训练最终助手起点完整IDs、图像patch/grid及前缀三轴位置一致；340+64=404接受、403拒绝。混合左pad三记录55/340/143，统一宽340；图片patch0:0/0:720/720:960、grid0:0/0:3/3:4。I09改最终答案和证据不改请求投影。D01是作者答案实际分词拼接到真实左pad输入的fixture，不能称模型输出；统一宽340截取，三后缀内容5/5/18token+EOS，统一返回19位。改prefix/EOS后非pad/正文控制/词表外ID/短无EOS/零新token/行数不等/超64均拒绝；恰64普通X且无EOS保留length。
+
+score最终预期字段取冻结证据，依据最后evidence.kind；G01R3虽task=history_compare但最终为DETAIL字段题。raw_exact不裁空白不NFKC不子串救援；JSON合法空白/键序可format/facts正确而rawexactfalse，文本ASCII前导零按预先规则允许。bool/浮点、重复键、NaN/额外键/数组/代码围栏拒绝。字段结果独立保留：错列也可值相等、错页数字对仍失败；未解析factual_all=null，不普遍判语义假。其他未知表达manual_review；“不是无法确定”仅mention_needs_review，不自动误弃答。length即使文本全对也不成功。
+
+cd6fb4读关键输入/输出/评分例并实际跑独立score_predictions CLI，authored-scores-v1 exit0。39标准作者答案全过另记材料一致性；聚合手写例对调G05R4、G06R6作者OOM占位、漏T03，得到39注册/37正常/36通过/1error/1missing，train25/dev6/test5；总体36/39、条件36/37。没有真实OOM/模型质量。外层kind/digest/rows绑定已冻结目标；预测重复/未知ID、状态错拒绝，缺失补missing。CLI复制目标/预测/源码保存，不认证外部model_predictions来源声明。737401准备器/评分器各两个输出保护全部exit2，不覆盖旧报告/不越界建目录，保存stdout/stderr。
+
+新增EVALUATION.md与主动加载模型后generate连接示例，更新README/CONTRACT/REAL_MODEL_PROTOCOL表示辅助层完成、预训练/LoRA/真实通信仍未运行。research/reading/multimodal-instruction-evaluation-v1.md保存真实范围。1606候选research/reading/multimodal-instruction-course-candidate.md20264B/SHA8c5dcdede8c17f0028fcb718c0eba1555e913208110636b3b528857eb12b2d3e：导语及完整1—4节，文件/像素/原件/任务、occurrence、证据与教师所见条件、G03裁剪不可辨识推导、重复层级、关联图/分组25/7/7。显式partial_unintegrated；未写5—9/六练习/交互，不接入正式站。仅复读采用笔记相关段，不计论文/Datawhale新增全文。
+
+4f89ee接收169文件身份/3AST/35链接、39旧数组身份与新prompt对照、原freeze不变、39标准答案及独立CLI聚合一致；acceptance43154B/SHA0b4365b3634c80a916300e2c4ea05b8e8a2ba31877301402b3da52e407ca759f。evaluation-v1报告86615B/SHAe8685845d695e4dbb0113d188672e35a3b8fe0d68e6d7e453071243f56488732；独立作者评分35077B/SHA7db2b0683284aa9b8ab2e6846b6e629483ea087b5bb261336924640d3bf35d82。旧CPU协议身份是当时版本，本批文档修改另绑定新身份。HANDOFF只更新顶部，迁移尾部SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+
+下一步续写候选第5—9节和六组完整练习，采用实际Lab结果，随后交互/全章审校/正式接入/浏览器验收。不要为续作重跑36/312/22/55或重造原图、重读闭合来源。网站230+7未改，无构建/浏览器/新模型forward/权重/生成/LoRA/分布式/GPU/API费用。全部句柄终态。15编审阅已完成、16编无新增代理授权；原整书Goal active，持续私有备份而非提前公开。

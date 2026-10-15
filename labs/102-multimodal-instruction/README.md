@@ -1,6 +1,6 @@
 # Lab102：一条图文记录怎样进入训练batch
 
-本Lab已完成原创输入、作者审核、数据审计、固定处理器的真实编码/batch对照、偏好修订映射和CPU随机小模型检查；完整模型训练协议已写好。生成准备/评分辅助程序和章节整合仍待完成，目前没有预训练模型训练或效果评测。
+本Lab已完成原创输入、作者审核、数据审计、真实编码/batch对照、偏好修订映射、CPU随机小模型、生成输入和严格评分检查；完整模型训练协议已写好。章节整合仍待完成，目前没有预训练模型训练或效果评测。
 
 从同一张记录页的两列开始：问VALUE与问DETAIL会得到不同答案；文件副本不应被当成独立来源，两个问题也不能因为用了同图就删掉其中一个。六个记录本进一步覆盖历史多图、同轮图序、缺失证据和区域归属。三条纯文本任务用于混合batch检查。
 
@@ -47,5 +47,7 @@ python check_tiny_model.py --out results/my-tiny
 `random-reference.pt`及对应logits/logps来自本次随机tiny真实前向；编码阶段的常数参考fixture仍是作者给定值。两个CPU副本顺序计算的梯度对照没有启动DDP。完整记录见[CPU机制审查](../../research/reading/multimodal-instruction-tiny-v1.md)。
 
 [模型实验协议](REAL_MODEL_PROTOCOL.md)规定固定2B的SFT/LoRA、三种偏好目标、恢复、单卡/多卡和资源记录；[训练计划](training-plan-v1.json)保存20窗×8条的确切抽取顺序、有效分母及FSDP分组。它们是预先给定的设计，不是已训练20步的日志。LoRA的PEFT0.18.0来源只做选段核查，预训练/LoRA注入/分布式通信均未执行。
+
+[生成与评分](EVALUATION.md)提供prepare_evaluation.py和score_predictions.py。39条prompt已剥最终答案，实际长度55–340；输入/输出截取/评分反例首轮55项通过。完整作者汇总反例保留39条分母中的错误、缺失和图序错误，独立评分CLI得到36/39及条件36/37；这不是模型质量。四项CLI输出保护已检查，原输入与旧结果不改。
 
 [来源与许可](SOURCES.md) · [数据与检查合同](CONTRACT.md) · [偏好子合同](../../research/reading/multimodal-instruction-preference-contract-v1.md)
