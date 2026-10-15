@@ -1,0 +1,143 @@
+{
+  "status": "authored_before_lab102_tiny_implementation",
+  "prepared": "results/model-inputs-v3",
+  "prepared_report_sha256": "7a07d608505a95bbc71a3d331ef72b3c19dc89fe1c8b505758b856f45bd9d26d",
+  "seed": 20261016,
+  "dtype": "float32",
+  "attention": "eager",
+  "threads": 1,
+  "vocab_size": 256,
+  "text": {
+    "hidden_size": 16,
+    "intermediate_size": 32,
+    "layers": 1,
+    "attention_heads": 2,
+    "kv_heads": 1,
+    "mrope_section": [
+      1,
+      1,
+      2
+    ]
+  },
+  "vision": {
+    "embed_dim": 8,
+    "hidden_size": 16,
+    "depth": 1,
+    "heads": 2,
+    "mlp_ratio": 2,
+    "patch_size": 14,
+    "merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "trainable": "model.visual.merger.* only; all other model parameters frozen and eval",
+  "sft": {
+    "ids": [
+      "T01-R1",
+      "G01-R3",
+      "G02-R4"
+    ],
+    "supervision": "all_assistant",
+    "targets_from_prior_encoding": [
+      6,
+      22,
+      13
+    ],
+    "total_targets": 41,
+    "rank_groups": [
+      [
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "world_size_simulated": 2,
+    "optimizer": "SGD",
+    "learning_rate": 0.01,
+    "momentum": 0.9,
+    "weight_decay": 0,
+    "updates": 2
+  },
+  "preference": {
+    "ids": [
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "rank_groups": [
+      [
+        "P01"
+      ],
+      [
+        "P02",
+        "P03",
+        "P04"
+      ]
+    ],
+    "score_modes": [
+      "sequence_sum",
+      "target_mean",
+      "weighted_mean"
+    ],
+    "beta": 0.5,
+    "gamma": 5,
+    "reference": "frozen copy of initial random tiny model; actual forward logps, never reuse prior authored constant fixtures",
+    "optimizer": "SGD",
+    "learning_rate": 0.01,
+    "updates_per_independent_mode": 1
+  },
+  "arithmetic": {
+    "logps": [
+      -2,
+      -4
+    ],
+    "weights": [
+      1,
+      5
+    ],
+    "sequence_sum": -6,
+    "target_mean": -3,
+    "weighted_mean_numerator": -22,
+    "weighted_mean_denominator": 6,
+    "weighted_gradient": [
+      0.16666666666666666,
+      0.8333333333333334
+    ]
+  },
+  "tolerances": {
+    "logit_atol": 2e-06,
+    "gradient_atol": 2e-06,
+    "gradient_rtol": 2e-05,
+    "loss_atol": 1e-06,
+    "sgd_atol": 1e-07,
+    "sgd_rtol": 1e-06
+  },
+  "checks": [
+    "S01_freeze_tying",
+    "S02_shifted_loss",
+    "S03_left_right_logits",
+    "S04_solo_batch_logits",
+    "S05_visual_gradient",
+    "S06_text_only_zero_gradient",
+    "S07_target_weighted_accumulation",
+    "S08_sequential_rank_average",
+    "S09_sgd_update",
+    "S10_checkpoint_next_step",
+    "A01_score_arithmetic_gradient",
+    "P00_actual_reference",
+    "P01_initial_sequence_sum",
+    "P02_initial_target_mean",
+    "P03_initial_weighted_mean",
+    "P04_rank_sequence_sum",
+    "P05_rank_target_mean",
+    "P06_rank_weighted_mean",
+    "P07_update_sequence_sum",
+    "P08_update_target_mean",
+    "P09_update_weighted_mean",
+    "P10_invalid_scores"
+  ],
+  "scope": "Random tiny mechanics with injectively remapped actual token IDs. No pretrained quality, free generation, GPU, DDP communication or cloud cost. Pure-text zero attachment is a local gradient mechanism; a DDP wrapper must return the attachment from inside its forward and be separately verified.",
+  "prepared_manifest_sha256": "d2a9f7114684904981a74f3fba427893217c37ecae7069d2f7d4040e577544f9"
+}

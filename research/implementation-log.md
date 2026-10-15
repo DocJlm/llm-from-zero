@@ -1667,3 +1667,22 @@ P01/02/05明确修订，P03/04完整回答权重1。P01–04数据和编码通�
 a48754接收617文件身份、三轮历史与源码/输入副本、80份v2/v3共同数组逐值一致、原冻结输入保持、2AST/24链接。验收research/instruction-encoding-acceptance-v1.json148098B/SHA94d42ba8e554eb8b7b14e022678b8957b377271b4565e92c115197240add300b；最终v3报告201828B/SHA7a07d608505a95bbc71a3d331ef72b3c19dc89fe1c8b505758b856f45bd9d26d。README/CONTRACT/SOURCES更新，旧历史阅读/输入不重写。5c8871核仓库PRIVATE。HANDOFF只替换顶部定位，迁移尾部SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
 
 下一步直接必要CPU模型/梯度机制、CPU至多GPU完整训练/评测/恢复协议，再1606正式正文/六练习/交互与网站验收。不再重复已过36数据/312编码/完整来源。网站230+7未变无构建/浏览器；无预训练权重/模型forward/GPU/API费用、新Datawhale唯一全文或16编独立审阅。所有exec终态，无活句柄。15编审阅已完成、16编无新增授权。原整书Goal active，持续私有提交；不把本批编码验收当全书完成。
+
+
+## Lab102随机CPU反传、恢复与完整模型实验协议（2026-10-16）
+
+上轮为progress，607b06572a8618ec77236804784f805f7f84dd3c干净基线；Goal active。aabd2d读旧Lab101 tiny实现和模型协议（大输出中段截断后9d082a补读下载/加载/teacher forcing段），f96a88读本章完整原设计与偏好子合同。新工作只用本章已审核实际数组，不重跑36数据/312编码。
+
+364d36先冻结tiny-spec-v1，3483B/SHA9be753727bb8cb5a9f4c28828f6acf85e28bc08e15e06affe21450257adafbaa；之后实现training_math.py2284B/SHAebd867e5f6e7b9cb982a35bea8d1976a05ea9f44651824cef957d229ce7538ba和check_tiny_model.py22558B/SHAfac042a2b50aa9e7e76b8267c4fa35772553d0ad8d01089e6a536c554fabc12b。固定Torch2.9.1+cpu/Transformers4.57.3源码身份，seed20261016，随机Qwen2-VL18,088参数、1600merger可训，其余冻结，109实际token IDs单射到256词表，不具读图/中文语义。三SFT实际T01R1/G01R3/G02R4目标6/22/13，四偏好P01–04，严格排除devP05/待复核P06。
+
+364b6b启动session77735，67686c终态exit0/22通过，0686a1读全部22结果。SFT模型loss5.573570251464844，手工shifted sum228.51638793945312/41；左右pad有效logit最大1.1920928955078125e-7，solo/batch2.9802322387695312e-8。merger梯度norm0.3385927379131317、冻结无grad；纯文本没有merger通路，loss原requires_grad=false，零值参数依赖后梯度恰0，目标6仍入全窗41。目标加权累积及两个顺序CPU副本（rank目标6/35）梯度平均误差7.45e-9；没有通信。SGD0.01/momentum0.9一步最大变化0.00165121746，冻结字节不变。保存tiny-step1.pt后恢复模型/动量/RNG/游标，下一步loss5.572415828704834、梯度/参数/动量/RNG逐值一致。
+
+参考另为初始随机tiny冻结副本，实际8分支前向logits/logps保存，不复用编码阶段-2/-3作者fixture；random-reference.pt85184B/SHA94d4d66f1b1f7b165e853d4e8f0666c0ddc471d07ac15d5527805039113f7fda，状态摘要6a547aced2576831f7e65d80ba93b287061c0e6bcde1435256b0422b825d1f97。三种评分初始margin0/losslog2，梯度norm约0.598646/0.108783/0.161281；1pair/3pair顺序副本按4pair全局分母核梯度误差2.98e-8/3.73e-9/1.49e-8。各一次SGD、冻结基座和参考保持；P-WEIGHT的P01 margin略降-1.192e-5，真实保留不要求各题都改善。作者[-2,-4]权重[1,5]算术与梯度另测；五错误（beta0、非有限、参考带grad、零目标、零权重）拒绝。
+
+模型协议REAL_MODEL_PROTOCOL.md21679B/SHA67fc5102dfa77a32a74df00f18e92ee3c4dd5ea5be67d4f9f20090c04b271778：固定2B、SFT-M/L/ALL20步、三偏好10步、冻结表、全局目标/pair分母、开发选择/test冻结、生成剥最终答案、评分分栏、恢复、单设备/DDP/FSDP/分发/切层及资源。5be015形成training-plan-v1.json17119B/SHA95aa264f2487e43123be86ff68d79d993c8175722f2b258e09e600c4ec3f1254，20窗×8=160抽取，每条6或7次，last分母58–103/all74–120；FSDP每微批两真实记录至少一视觉，保持同一抽取多重集合，避免纯文本rank跳过视觉collective，尚未真实通信。
+
+固定PEFT0.18.0：0686a1/9d082a tag对象abefcce659b892b42271831504b66f3f2340b655解到77daa8d3b7decf2b40238ab47e2c1bd0f26c7749；0d8693下载4文件，758978真实只选读config249–300、layer125–215/235–265、tuners_utils1644–1690、setup1–105。manifest记录部分阅读/未安装/未执行；文档打开失败改固定源码，不冒称兼容性验证。LoRA q1536→1536/v1536→256，28层r8共1,089,536参数、FP32额外权重梯度两矩17,432,576B；SFT-M/L状态下界9,244,997,632/8,853,374,976B，不含激活/logits/加载峰值。PyTorch2.9官方DDP平均/no_sync及FSDP冻结/共享/forward限制选读；Context7两个main片段不用作固定版本证据。
+
+1f0064两CLI保护exit2、不覆盖既有report或越界创建。a11122接收53身份/2AST/29链接、原freeze不变、20窗/目标分母/FSDP视觉微批/LoRA算术，research/instruction-tiny-acceptance-v1.json16374B/SHAa09f7213b0b8c42096c860e5af10437e2089c495d9c1e0f1015685e924febb0d。实际tiny报告25406B/SHA9787dbda07791936ba20858cc5bf100a8ee2145af328cc57c10db744fe57567b。README/CONTRACT/研究记录更新；HANDOFF迁移尾部SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+
+下一步直接执行级生成prompt准备（剥最后assistant、不传答案/evidence）与严格评分helper/作者反例，再1606正式正文/六练习/交互/网页验收。不重复已过36/312/22；本批无预训练权重/自由生成/PEFT注入/真实DDP或FSDP/GPU/API费用，无Datawhale新增唯一全文、16编独立审阅或网站230+7修改。新forward仅随机CPU机制，不沿用上批无forward旧状态。全部句柄已终态；15编审阅完成、16编无新增授权。整书Goal保持active，持续私有备份，完整验收后公开。

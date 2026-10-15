@@ -1,6 +1,6 @@
 # Lab102：一条图文记录怎样进入训练batch
 
-本Lab已完成原创输入、作者审核、数据审计、固定处理器的真实编码与batch对照，以及显式偏好修订映射。训练协议、必要的CPU模型机制和章节整合仍待完成；目前没有预训练模型训练或效果评测。
+本Lab已完成原创输入、作者审核、数据审计、固定处理器的真实编码/batch对照、偏好修订映射和CPU随机小模型检查；完整模型训练协议已写好。生成准备/评分辅助程序和章节整合仍待完成，目前没有预训练模型训练或效果评测。
 
 从同一张记录页的两列开始：问VALUE与问DETAIL会得到不同答案；文件副本不应被当成独立来源，两个问题也不能因为用了同图就删掉其中一个。六个记录本进一步覆盖历史多图、同轮图序、缺失证据和区域归属。三条纯文本任务用于混合batch检查。
 
@@ -35,5 +35,17 @@ python audit_model_inputs.py --out results/my-model-inputs
 第一轮因裁剪宽度手算参考错误而停止，原失败目录保留；第二轮通过原定检查后，发现重复片段可能指向错误的chosen位置，于是补齐检查并在第三轮通过。完整过程、分母例子与限制见[编码审查](../../research/reading/multimodal-instruction-encoding-v1.md)。三个编码CLI保护检查也已实际通过。
 
 模型适配层只接收必要消息和实际图像。原件族、文件名、坐标审核表、答案见证和期望结果不进入模型提示。六组共享同一版式，按记录本留出只能检查本实验来源隔离，不代表自然文档或新模板泛化。
+
+在同一固定CPU环境运行随机小模型：
+
+```shell
+python check_tiny_model.py --out results/my-tiny
+```
+
+入口绑定已保存的model-inputs-v3及其SHA；不会重新执行编码矩阵，也不自动改用别的输出目录。[tiny-model-v1](results/tiny-model-v1/report.json)的22项检查实际通过：三条混合记录共41个有效目标，单独/合批与左右padding的logit对照、纯文本对merger的零梯度、全局目标加权、两步SGD及恢复、四个真实偏好对的三种评分与参考冻结。tiny有18,088个随机参数，1,600个可训练merger参数，109个实际ID一一映到256词表。
+
+`random-reference.pt`及对应logits/logps来自本次随机tiny真实前向；编码阶段的常数参考fixture仍是作者给定值。两个CPU副本顺序计算的梯度对照没有启动DDP。完整记录见[CPU机制审查](../../research/reading/multimodal-instruction-tiny-v1.md)。
+
+[模型实验协议](REAL_MODEL_PROTOCOL.md)规定固定2B的SFT/LoRA、三种偏好目标、恢复、单卡/多卡和资源记录；[训练计划](training-plan-v1.json)保存20窗×8条的确切抽取顺序、有效分母及FSDP分组。它们是预先给定的设计，不是已训练20步的日志。LoRA的PEFT0.18.0来源只做选段核查，预训练/LoRA注入/分布式通信均未执行。
 
 [来源与许可](SOURCES.md) · [数据与检查合同](CONTRACT.md) · [偏好子合同](../../research/reading/multimodal-instruction-preference-contract-v1.md)
