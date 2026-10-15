@@ -1,0 +1,180 @@
+{
+  "created_utc": "2026-10-15T11:20:18.311873+00:00",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "only_merger_trainable",
+      "passed": true,
+      "detail": {
+        "names": [
+          "model.visual.merger.ln_q.weight",
+          "model.visual.merger.ln_q.bias",
+          "model.visual.merger.mlp.0.weight",
+          "model.visual.merger.mlp.0.bias",
+          "model.visual.merger.mlp.2.weight",
+          "model.visual.merger.mlp.2.bias"
+        ],
+        "trainable_parameters": 1600
+      }
+    },
+    {
+      "name": "tied_embedding_head",
+      "passed": true,
+      "detail": "Random tiny config preserves tying; this is not pretrained weight inspection."
+    },
+    {
+      "name": "model_loss_matches_shifted_sum",
+      "passed": true,
+      "detail": {
+        "model_loss": 5.519893169403076,
+        "manual_sum": 71.75862121582031,
+        "effective_targets": 13
+      }
+    },
+    {
+      "name": "left_right_valid_logits",
+      "passed": true,
+      "detail": {
+        "max_per_row": [
+          7.450580596923828e-08,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "merger_receives_gradient",
+      "passed": true,
+      "detail": {
+        "norm": 0.6072795391082764,
+        "elements": 1600
+      }
+    },
+    {
+      "name": "frozen_parameters_have_no_gradient",
+      "passed": true,
+      "detail": "Frozen language model still carried the input gradient back to the merger."
+    },
+    {
+      "name": "sequential_rank_gradient_weighting",
+      "passed": true,
+      "detail": {
+        "max_absolute_error": 2.9802322387695312e-08,
+        "rows": [
+          {
+            "simulated_rank": 0,
+            "targets": 3,
+            "local_mean": 5.544864654541016,
+            "backward_scale": 0.46153846153846156
+          },
+          {
+            "simulated_rank": 1,
+            "targets": 10,
+            "local_mean": 5.512402534484863,
+            "backward_scale": 1.5384615384615385
+          }
+        ],
+        "scope": "Two sequential CPU copies; no DDP or communication executed."
+      }
+    },
+    {
+      "name": "unequal_target_counts_exercised",
+      "passed": true,
+      "detail": {
+        "counts": [
+          3,
+          10
+        ],
+        "policy": "all_assistants",
+        "global_targets": 13
+      }
+    },
+    {
+      "name": "one_sgd_update",
+      "passed": true,
+      "detail": {
+        "max_change": 0.002928702160716057,
+        "learning_rate": 0.01,
+        "scope": "One random tiny mechanism update; not20-step pretrained adaptation."
+      }
+    },
+    {
+      "name": "frozen_parameters_unchanged",
+      "passed": true,
+      "detail": 27
+    }
+  ],
+  "pretrained_weights": false,
+  "gpu_used": false,
+  "distributed_communication": false,
+  "model_generation": false,
+  "torch": "2.9.1+cpu",
+  "seed": 20261015,
+  "parameters": 18088,
+  "token_map": {
+    "151643": 0,
+    "151644": 1,
+    "151645": 2,
+    "151655": 3,
+    "151652": 4,
+    "151653": 5,
+    "151656": 6,
+    "13": 7,
+    "16": 8,
+    "17": 9,
+    "18": 10,
+    "19": 11,
+    "25": 12,
+    "32": 13,
+    "198": 14,
+    "220": 15,
+    "264": 16,
+    "525": 17,
+    "872": 18,
+    "1773": 19,
+    "2610": 20,
+    "8948": 21,
+    "9370": 22,
+    "10950": 23,
+    "14880": 24,
+    "16628": 25,
+    "17847": 26,
+    "19614": 27,
+    "23832": 28,
+    "24669": 29,
+    "28029": 30,
+    "33108": 31,
+    "36667": 32,
+    "61443": 33,
+    "72640": 34,
+    "75317": 35,
+    "77091": 36,
+    "91680": 37,
+    "99601": 38,
+    "99603": 39,
+    "101038": 40,
+    "102104": 41,
+    "102867": 42,
+    "105151": 43,
+    "105712": 44,
+    "108893": 45,
+    "111944": 46
+  },
+  "scope": "Injective remapping of actual prepared IDs into256-entry random vocabulary, same image geometry/positions/labels; no semantic capability inference.",
+  "inputs": [
+    {
+      "path": "results/model-inputs-v1/batches/p50176-single_vs_history-training_all.npz",
+      "bytes": 63313,
+      "sha256": "6a3f5506e326fca498160ad952626d5c101f38ff4c5f1bfa327c88f89003cf1b"
+    },
+    {
+      "path": "results/model-inputs-v1/batches/p50176-single_vs_history-training_all.json",
+      "bytes": 645,
+      "sha256": "6fb32b63fe10980e13117c54f1c02794fb841a2a21f2377064140575162cea2f"
+    },
+    {
+      "path": "results/model-inputs-v1/batches/p50176-single_vs_history-training_left_check.npz",
+      "bytes": 63284,
+      "sha256": "2b237d9214d1a483818bab65e3192c2644554d793ed2fc62b23d5bf6066726c6"
+    }
+  ]
+}

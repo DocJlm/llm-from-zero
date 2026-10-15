@@ -1,0 +1,62 @@
+{
+  "model": "Qwen/Qwen2-VL-2B-Instruct",
+  "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+  "transformers": "4.57.3",
+  "dtype_baseline": "float32",
+  "attention_backend": "eager",
+  "min_pixels": 784,
+  "max_pixels": [
+    50176,
+    200704,
+    401408
+  ],
+  "context_limit": 2048,
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 32,
+    "pad_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "repetition_penalty": 1.0,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 50
+  },
+  "supervision": {
+    "default": "last_assistant",
+    "alternative": "all_assistants",
+    "include_im_end": true,
+    "include_trailing_newline": false,
+    "ignore_index": -100,
+    "training_padding": "right",
+    "generation_padding": "left"
+  },
+  "history": "Authored transcript; full image replay, no cached feature reuse or generated historical answers",
+  "data_policy": "All image transforms inherit source group. Mixed/history/counterfactual examples diagnostic_only. Two original card families do not constitute a generalization benchmark.",
+  "normalization": "Unicode NFKC, strip/collapse Unicode whitespace, preserve case and unit literal; do not extract a correct substring from a longer response.",
+  "budget_status": "No pretrained model, GPU or cloud run by this input generator",
+  "training": {
+    "train_ids": [
+      "T01",
+      "T02",
+      "T05",
+      "T06"
+    ],
+    "validation_ids": [
+      "T03",
+      "T04"
+    ],
+    "scope": "mechanism overfit exercise; four authored examples, not a general training corpus",
+    "updates": 20,
+    "global_batch": 4,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "trainable": "model.visual.merger",
+    "seed": 20261015,
+    "gradient_clip_norm": 1.0
+  }
+}

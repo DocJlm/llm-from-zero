@@ -1,0 +1,361 @@
+[
+  {
+    "id": "N01",
+    "actual": "image_count_mismatch",
+    "request": {
+      "id": "H01",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "card-a"
+            },
+            {
+              "type": "text",
+              "text": "请记住这张图卡。"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "已看到图卡。"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "card-b"
+            },
+            {
+              "type": "text",
+              "text": "只抄写现在新图卡的VALUE数值和单位标签。"
+            }
+          ]
+        }
+      ],
+      "image_order": [
+        "card-b"
+      ],
+      "group": "card-a+card-b",
+      "split": "diagnostic_only"
+    },
+    "target": {
+      "answer": "43 ML",
+      "task": "value_unit"
+    }
+  },
+  {
+    "id": "N02",
+    "actual": "image_order_mismatch",
+    "request": {
+      "id": "H01",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "card-a"
+            },
+            {
+              "type": "text",
+              "text": "请记住这张图卡。"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "已看到图卡。"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "card-b"
+            },
+            {
+              "type": "text",
+              "text": "只抄写现在新图卡的VALUE数值和单位标签。"
+            }
+          ]
+        }
+      ],
+      "image_order": [
+        "card-b",
+        "card-a"
+      ],
+      "group": "card-a+card-b",
+      "split": "diagnostic_only"
+    },
+    "target": {
+      "answer": "43 ML",
+      "task": "value_unit"
+    }
+  },
+  {
+    "id": "N03",
+    "actual": "assistant_image_forbidden",
+    "request": {
+      "id": "H01",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "card-a"
+            },
+            {
+              "type": "text",
+              "text": "请记住这张图卡。"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "card-a"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "card-b"
+            },
+            {
+              "type": "text",
+              "text": "只抄写现在新图卡的VALUE数值和单位标签。"
+            }
+          ]
+        }
+      ],
+      "image_order": [
+        "card-a",
+        "card-b"
+      ],
+      "group": "card-a+card-b",
+      "split": "diagnostic_only"
+    },
+    "target": {
+      "answer": "43 ML",
+      "task": "value_unit"
+    }
+  },
+  {
+    "id": "N04",
+    "actual": "reserved_marker",
+    "request": {
+      "id": "H01",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "card-a"
+            },
+            {
+              "type": "text",
+              "text": "请记住这张图卡。"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "<|image_pad|>"
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "card-b"
+            },
+            {
+              "type": "text",
+              "text": "只抄写现在新图卡的VALUE数值和单位标签。"
+            }
+          ]
+        }
+      ],
+      "image_order": [
+        "card-a",
+        "card-b"
+      ],
+      "group": "card-a+card-b",
+      "split": "diagnostic_only"
+    },
+    "target": {
+      "answer": "43 ML",
+      "task": "value_unit"
+    }
+  },
+  {
+    "id": "N05",
+    "actual": "unknown_image",
+    "request": {
+      "id": "T01",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "unknown"
+            },
+            {
+              "type": "text",
+              "text": "只回答图卡编号。"
+            }
+          ]
+        }
+      ],
+      "image_order": [
+        "unknown"
+      ],
+      "group": "card-a-family",
+      "split": "demo"
+    },
+    "target": {
+      "answer": "A1",
+      "task": "identifier"
+    }
+  },
+  {
+    "id": "N06",
+    "actual": "final_user_required",
+    "request": {
+      "id": "T01",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "card-a"
+            },
+            {
+              "type": "text",
+              "text": "只回答图卡编号。"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": "A1"
+        }
+      ],
+      "image_order": [
+        "card-a"
+      ],
+      "group": "card-a-family",
+      "split": "demo"
+    },
+    "target": {
+      "answer": "A1",
+      "task": "identifier"
+    }
+  },
+  {
+    "id": "N07",
+    "actual": "invalid_role",
+    "request": {
+      "id": "T01",
+      "messages": [
+        {
+          "role": "tool",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "card-a"
+            },
+            {
+              "type": "text",
+              "text": "只回答图卡编号。"
+            }
+          ]
+        }
+      ],
+      "image_order": [
+        "card-a"
+      ],
+      "group": "card-a-family",
+      "split": "demo"
+    },
+    "target": {
+      "answer": "A1",
+      "task": "identifier"
+    }
+  },
+  {
+    "id": "N08",
+    "actual": "invalid_target",
+    "request": {
+      "id": "T01",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "card-a"
+            },
+            {
+              "type": "text",
+              "text": "只回答图卡编号。"
+            }
+          ]
+        }
+      ],
+      "image_order": [
+        "card-a"
+      ],
+      "group": "card-a-family",
+      "split": "demo"
+    },
+    "target": {
+      "answer": "",
+      "task": "identifier"
+    }
+  },
+  {
+    "id": "N09",
+    "actual": "reserved_marker",
+    "request": {
+      "id": "T01",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image_id": "card-a"
+            },
+            {
+              "type": "text",
+              "text": "只回答图卡编号。"
+            }
+          ]
+        }
+      ],
+      "image_order": [
+        "card-a"
+      ],
+      "group": "card-a-family",
+      "split": "demo"
+    },
+    "target": {
+      "answer": "<|vision_start|>",
+      "task": "identifier"
+    }
+  }
+]

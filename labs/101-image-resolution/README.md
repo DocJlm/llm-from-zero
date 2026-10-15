@@ -36,4 +36,13 @@ python run.py --suite geometry --case Q04 --output results/my-one-case
 - [D01子集](./results/subset-v1/report.json)：在不加载Transformer处理器的入口运行，`full_matrix=false`。
 - [12项补充检查](../../research/resolution-lab-supplement-v1/report.json)：四份图卡缩放结果与真实处理器逐值一致；双图输入实际为150/524token；故意破坏四种处理器输出均被拒绝；现有输出与未知case的CLI拒绝检查通过。保留完整上下文、错误消息和八份细节裁剪。
 
-本Lab没有预训练模型回答、OCR分数、训练日志或GPU成本。[来源](./SOURCES.md)与[输入定义](./cards.json)可直接检查。完整模型资源协议与1605正文/交互继续制作。
+从[模型实验协议](./REAL_MODEL_PROTOCOL.md)继续：固定Qwen2-VL-2B检查点、三档像素预算、16条请求、历史回放、监督标签、评分、单GPU/多GPU训练与资源测量。输入准备和随机tiny检查可以在CPU运行：
+
+```powershell
+python prepare_model_inputs.py --output results/my-model-inputs
+python check_tiny_model.py --prepared results/my-model-inputs --output results/my-tiny-model
+```
+
+[48份模型输入与24组batch](./results/model-inputs-v1/report.json)的173项检查通过；[随机小模型10项检查](./results/tiny-model-v1/report.json)核了因果loss、merger梯度、左右padding、全局目标分母和一次SGD更新。tiny只有18,088参数，真实ID作一一映射以缩小词表；两个CPU副本的梯度对照不是DDP通信。
+
+新增的两张小字不同图卡裁左半后像素完全相同，为“无法确定”提供了明确见证。原始15份CPU输入保持不变，新模型输入单独冻结。本Lab没有预训练模型回答、OCR分数或GPU成本；真实2B与分布式实验已有完整执行设计，尚未运行。1605正文/交互继续制作。
