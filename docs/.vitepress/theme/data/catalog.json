@@ -12179,6 +12179,7 @@
       }
     ],
     "related": [
+      "course-image-resolution-and-documents",
       "course-visual-sequences",
       "course-image-inputs",
       "course-data-splits-generalization"
@@ -12233,5 +12234,70 @@
     "slug": "course/16-multimodal/visual-language-connectors",
     "link": "/zh-cn/course/16-multimodal/visual-language-connectors",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/100-visual-language-connectors/README.md"
+  },
+  {
+    "id": "course-image-resolution-and-documents",
+    "title": "小字、表格与多图为什么更难",
+    "description": "从图卡上的小字出发，逐步计算图像预算、patch与分块，追踪文档区域到原图的坐标、多图顺序、M-RoPE和训练标签，并区分读字正确与字段归属正确。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1605,
+    "prerequisites": [
+      {
+        "id": "course-visual-language-connectors",
+        "title": "视觉特征怎样接到语言模型",
+        "link": "/zh-cn/course/16-multimodal/visual-language-connectors"
+      },
+      {
+        "id": "course-image-inputs",
+        "title": "一张图片进来，程序实际读到了什么",
+        "link": "/zh-cn/course/16-multimodal/image-inputs"
+      }
+    ],
+    "related": [
+      "course-visual-sequences",
+      "course-image-text-alignment",
+      "course-data-splits-generalization"
+    ],
+    "goals": [
+      "解释放大图片为什么不能保证恢复已经丢失的小字",
+      "分开计算原始像素、patch、合并位置、视图和边界标记",
+      "追踪动态分块、全局缩略图以及区域返回原图的坐标",
+      "区分文字转录、页码与表格字段归属",
+      "手算三轴位置、填充后的偏移和多图序列预算",
+      "核对历史图片、助手标签和真实损失分母",
+      "设计预算、质量、延迟与显存分别记录的实验"
+    ],
+    "code": "labs/101-image-resolution/README.md",
+    "sources": [
+      {
+        "title": "How Far Are We to GPT-4V? Closing the Gap to Commercial Multimodal Models with Open-Source Suites",
+        "url": "https://arxiv.org/abs/2404.16821v2",
+        "version": "固定v2报告18页；采用26B历史方法与后续固定实现，分开注明"
+      },
+      {
+        "title": "Qwen2-VL：Enhancing Vision-Language Model's Perception of the World at Any Resolution",
+        "url": "https://arxiv.org/abs/2409.12191v2",
+        "version": "固定v2报告52页；主文、图表和附录示例分别核查"
+      },
+      {
+        "title": "InternVL-Chat-V1-5固定实现",
+        "url": "https://huggingface.co/OpenGVLab/InternVL-Chat-V1-5/tree/5fde09e092da1be5a86ffdae196913570f81c5ad",
+        "version": "README选格裁剪与模型空间重排；不把取得整个仓库等同于通读"
+      },
+      {
+        "title": "Qwen2-VL-2B-Instruct固定检查点",
+        "url": "https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/tree/895c3a49bc3fa70a340399125c650a463535e71c",
+        "version": "配置、模板、分词器和权重身份固定；本章处理器使用Transformers4.57.3"
+      },
+      {
+        "title": "Transformers采用实现",
+        "url": "https://github.com/huggingface/transformers/tree/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/qwen2_vl",
+        "version": "resize、patch排列、合并、三轴位置和模板边界按此提交核对"
+      }
+    ],
+    "slug": "course/16-multimodal/image-resolution-and-documents",
+    "link": "/zh-cn/course/16-multimodal/image-resolution-and-documents",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/101-image-resolution/README.md"
   }
 ]

@@ -1526,3 +1526,24 @@ REAL_MODEL_PROTOCOL.md27502B/SHA8fe9c4a7596236ddc77d6a4e8cb5a0dbee4bd41c8d7f61b8
 维护说明research/resolution-model-protocol-validation-v1.md7391B/SHA60e08d05eb2954b3c125d93ac6e5cc01c760d7ed29b72607706541e6d951eeeb。2e78fb接收14类/296唯一文件身份，全部保存48标签span/prompt像素/源副本、24batch、tiny梯度更新数组、事前9参考、helper/许可源、8脚本/7协议Python块语法、22本地链接及忽略通过；report69903B/SHA60ba7fee4ca1b11a76852ae37e2cf8cdb7631bb9961aa6ca32f9fc8c9bf0cb05。可选预训练示例只AST语法核，不冒称执行。431612实际读14检查摘要并核PRIVATE/Goalactive。
 
 本批全部句柄77254/37012已正常结束，无浏览器/预览。网站229内容+7导航未改，不重复构建；Datawhale新增唯一全文0，无默认GPU/API费用。下一批正式写1605：先核16编目录和1604约定，利用已有两报告/固定源码/CPU与协议证据完成小字细节、三路线、预算与网格、M-RoPE、多图历史、监督标签的正文推导/六组练习/交互与网站验收，不重跑已通过批次或重读整份报告。15编独立审阅已完，16编仍无新范围授权。本书17方向/家族/带读/相关Datawhale逐篇真实阅读及完整首版后公开Goal保持active。
+
+
+## 1605正文、文档区域补充与七组网页交互（2026-10-15）
+
+从750fb154e27c38a662c00616a8b404309858b1c9干净基线继续，按research/curriculum-multimodal.md补足表格/页码/逆坐标要求。1605正式正文35699B/SHA04ba8ef558ec459ad2d6a2c3c9fc657fbf1047f12b73a8a4c36d027243b1f950，九节/六完整答案/59公式15显示；InternVL标题按固定manifest更正。1604只增加related和后继链接。frontend-design与playwright沿用既有VitePress/Vue主题和实际浏览器；未升级依赖。
+
+c0c409在checker不存在时另冻结两页800×1300原创字形表格、12算例和独立预期，5文件freeze1085B/SHA80f8cc537cfa1129ab20a2a54c622a13e896cfb41440c30a719bb6490307970c。5a2fde事前七项Fraction正向参考全过并亲看原图；cf09e1实际12例全过，report9803B/SHAd51bc48de665ffbd264ebd2bddafb096de6b2745adf5cdaf7dde428ee80603cb。局部/缩略/千分坐标分开，字段转录正确但错列或错页仍失败。作者给定坐标/转录不当成OCR输出；原15份CPU与10份模型输入不改。
+
+七组ImageResolutionExplorer采用46保存记录、23原生PNG，data79612B/SHA1bbd27629402c2dd6534e1987316ec441e1ffb4f3b8f0fdbee83426fde392c75。预算/分块/三轴/历史多图/不可回答/监督与原始JSON、复制、800×1300原图入口互相对应，网页不运行模型。0109cc最终静态59/15公式等通过；36b7a2算术与源一致15项通过，cf295c既有网站测试28通过。e5da15/7f31dc/7af3bd三次构建成功163.07/174.89/164.00秒，仅已有chunk提示；目录230内容+7导航。
+
+Playwright CLI0.1.22独立会话resolution1605/localhost4295：v1交互87+92+49=228断言全过，包含真实选择/键盘/图像尺寸与DOM数值；阅读恢复8842d8共17过（初批搜索与六答案已通过），响应式4d9bd1/0a5df8共50过，1440/390/320宽度及4/14/17超宽区域真实键盘横移。初始搜索框maxLength64截断595字JSON、进度DIV role=button选择器错误，都有探针和恢复，不冒称原批全绿。阅读位置只证保存非零，不声称书架与页面百分比精确同步。
+
+真实修复像素边角圆角、位置表过大列宽，以及320/22px字号下练习三长坐标段落裁切（改显示公式，总59不变，显示增为15）。从桌面转手机立即截图拍到侧栏CSS过渡，a3b59e有限动画结束后x-320/opacity0。v3初批87b823有19通过，误猜公式region导致一项失败及超时；b7ed45核实际span.katex-display role=group tabindex0，最后恢复12cf1d核7全过，包括234px内257px式ArrowRight滚7px、17px浅色和收藏恢复、七交互59公式零错。v3也实开P2原图PNG800×1300。228交互来自v1，未改称v3重跑。
+
+7f19a3实际看最大字号320答案、手机历史多图、手机P2错页、桌面padding三轴与深色监督五最终截图；此前看detail-desktop-v2等。08f874控制台零消息/错误/警告。全部原始失败、过渡截图和恢复记录保留在output/playwright/resolution-v1；.playwright-cli缓存ignore。详细作者审查范围见research/reading/multimodal-resolution-course-browser-review-v1.md。
+
+3bc082接收11类/191文件身份全过，research/resolution-course-integration-v1.json43006B/SHA4d878aafd80afb811cb79f13b69b60bb40409f453d69c28ba8e55a75e5e1e69c；核30冻结输入、文档结果/源副本、65来源/23图/46案例/标签数组、当前正文/目录/链接、不同版本浏览器证据及恢复、构建/既有测试、4 Python及实际JS脚本语法。模板只记录生成占位；接收不重跑旧模型/浏览器，不代替独立审阅。
+
+e930a7确认PRIVATE。c02f0e关闭专用浏览器；16ff6b核PID46288本工作区Vite preview/4295后停服，dcb7eb session48886 exit1为主动终止，构建均exit0。本批句柄已结束。第一次更新HANDOFF假定CRLF双换行失败且未写文件，05ccd7核该处实际CRLF+LF后按既有段尾标记更新，历史余下字节保持原样。
+
+新增Datawhale唯一全文0，无新预训练权重/推理、GPU、真实分布式或默认API费用。下一章1606图文指令数据先核已批准编目录及采用来源，不能拿1605标签小节代替新章。15编审阅已完、16编无新范围授权；同一整书Goal active，全范围及完整首版后公开约束保持。

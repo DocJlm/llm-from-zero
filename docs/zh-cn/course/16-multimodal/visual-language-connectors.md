@@ -16,6 +16,7 @@ prerequisites:
     title: 链式法则与计算图：把变化率一步步传回来
     link: /zh-cn/course/03-math-ml/chain-rule-computation-graphs
 related:
+  - course-image-resolution-and-documents
   - course-visual-sequences
   - course-image-inputs
   - course-data-splits-generalization
@@ -496,3 +497,5 @@ labels为$[-100,-100,-100,-100,2,3,-100]$，logit3预测C，logit4预测D，目�
 </details>
 
 遇到“模型看不见图”时，可以从这条排查顺序开始：先看实际裁剪后的像素，再数视觉位置和embedding替换，再查信息可见性，最后读答案标签、梯度和原始生成。每一层都留可核对的输入与输出，才能知道问题发生在哪一步。
+
+要继续追踪图像进入连接器之前保留了多少细节，以及多张图怎样对应消息位置，可以接着读[小字、表格与多图为什么更难](./image-resolution-and-documents)。

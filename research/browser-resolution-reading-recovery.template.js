@@ -1,0 +1,62 @@
+async (page) => {
+  const expectedCopy = /* EXPECTED */;
+  const checks = [];
+  const check = (name, actual, expected) => checks.push({ name, passed: JSON.stringify(actual) === JSON.stringify(expected), actual, expected });
+  try {
+    const geometry = page.locator('.resolution-lab[data-mode="geometry"]');
+    await geometry.getByRole('combobox', { name: '切换算例', exact: true }).selectOption('Q04');
+    await geometry.getByRole('button', { name: '复制当前记录', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('.resolution-lab[data-mode="geometry"] [role="status"]')?.textContent.includes('已复制当前完整记录'));
+    const copied = await page.evaluate(async () => JSON.parse(await navigator.clipboard.readText()));
+    check('full_clipboard_json', copied, expectedCopy);
+    check('favorite_still_present_after_first_run', await page.getByRole('button', { name: '已收藏', exact: true }).getAttribute('aria-pressed'), 'true');
+    await page.getByRole('heading', { name: /^5．M-RoPE为什么用了三组位置/ }).scrollIntoViewIfNeeded();
+    const progressButton = page.getByRole('button', { name: /阅读进度 [1-9]/ });
+    await progressButton.waitFor({ state: 'visible' });
+    const progress = await progressButton.evaluate(el => ({ tag: el.tagName, aria: el.getAttribute('aria-label'), title: el.title }));
+    check('reading_progress_visible', /阅读进度 [1-9]/.test(progress.aria), true);
+    await page.getByRole('link', { name: '我的阅读', exact: true }).click();
+    await page.getByRole('heading', { name: /^我的阅读与收藏/ }).waitFor();
+    const saved = page.locator('section[aria-labelledby="saved-reading"]');
+    const recent = page.locator('section[aria-labelledby="recent-reading"]');
+    check('library_has_favorite', await saved.getByRole('link', { name: '小字、表格与多图为什么更难', exact: true }).count(), 1);
+    const recentText = await recent.locator('li').filter({ hasText: '小字、表格与多图为什么更难' }).innerText();
+    check('library_has_progress', /页面位置 [1-9]/.test(recentText), true);
+    await page.getByRole('button', { name: '移除收藏：小字、表格与多图为什么更难', exact: true }).click();
+    check('favorite_removed', await saved.getByRole('link', { name: '小字、表格与多图为什么更难', exact: true }).count(), 0);
+    await recent.getByRole('link', { name: '小字、表格与多图为什么更难', exact: true }).click();
+    await page.locator('.resolution-lab').last().waitFor();
+    check('library_returns_to_chapter', await page.locator('.resolution-lab').count(), 7);
+    await page.getByRole('button', { name: '阅读设置', exact: true }).click();
+    const font = page.getByRole('slider', { name: /^字号/ });
+    const line = page.getByRole('slider', { name: /^行距/ });
+    const oldFont = Number(await font.inputValue());
+    const oldLine = Number(await line.inputValue());
+    await font.press('ArrowRight');
+    check('font_keyboard_increase', Number(await font.inputValue()), oldFont + 1);
+    await font.press('ArrowLeft');
+    check('font_restored', Number(await font.inputValue()), oldFont);
+    await line.press('ArrowRight');
+    check('line_height_increase', Math.round(Number(await line.inputValue()) * 100), Math.round(oldLine * 100) + 5);
+    await line.press('ArrowLeft');
+    check('line_height_restored', Number(await line.inputValue()), oldLine);
+    await page.getByRole('button', { name: '阅读设置', exact: true }).click();
+    await page.getByRole('switch', { name: '切换为深色', exact: true }).click();
+    check('dark_theme', await page.locator('html').evaluate(el => el.classList.contains('dark')), true);
+    await page.getByRole('switch', { name: '切换为浅色', exact: true }).click();
+    check('light_theme_restored', await page.locator('html').evaluate(el => el.classList.contains('dark')), false);
+    await page.getByRole('link', { name: '上一章', exact: true }).click();
+    await page.locator('.connector').last().waitFor();
+    check('previous_chapter_widgets', await page.locator('.connector').count(), 6);
+    await page.locator('.vp-doc').getByRole('link', { name: '小字、表格与多图为什么更难', exact: true }).click();
+    await page.locator('.resolution-lab').last().waitFor();
+    check('new_explicit_backlink', page.url().includes('/image-resolution-and-documents'), true);
+    check('favorite_is_clean', await page.getByRole('button', { name: '收藏本篇', exact: true }).getAttribute('aria-pressed'), 'false');
+    await page.locator('.resolution-lab[data-mode="positions"]').scrollIntoViewIfNeeded();
+    await page.getByRole('button', { name: /阅读进度/ }).press('Enter');
+    await page.waitForFunction(() => scrollY < 5);
+    check('keyboard_back_to_top', await page.evaluate(() => scrollY < 5), true);
+    return { status: checks.every(c => c.passed) ? 'passed' : 'failed', checks, progress, recentText,
+      corrections: ['The searchbox maxlength64 cannot be used for full clipboard JSON verification.', 'Progress control is selected by its accessible role instead of a button tag assumption.'] };
+  } catch (error) { return { status: 'error', checks, error: String(error) }; }
+}
