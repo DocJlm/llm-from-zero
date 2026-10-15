@@ -1608,3 +1608,24 @@ research/reading/multimodal-instruction-obelics-v1.md记录逐段教学观察、
 51f2ef接收73身份、14逐项记录、10源码blob/READMEblob、10既跑CPU结果、6候选/3字符编辑回放和4脚本AST；ledger12567B/SHAc264ad974037ec40c00b9e6aa2ae62c8761bb7abcf38d894c51b8b8e6c05c36f，report16773B/SHAdff9d0c0e892db02115d2688ed90766f5fffa0900c6d6ae37dbd7a41d6e850a7，d49d8e实际读检查摘要并核PRIVATE。身份/字符串检查不证明尚不存在的像素证据、真实token映射或训练质量。
 
 下一批直接完善39条SFT主记录、六族原图/裁剪见证、字段数值/题答/证据框、关系分量/划分及CLI/输出/反例/独立预期，再冻结Lab102；完成实现、真实完整batch和CPU至多GPU协议后写正式1606，不因设计或来源完成就跳过。勿重读本批20页或上批OBELICS51页/重跑已通过探针。旧接收/v2/教程探针字节不变；docs/labs未改，正式1606与Lab102不存在，网站230+7未构建/浏览器。全部句柄结束，无权重/数据集样本/GPU/API费用，Datawhale唯一新增0，15编审阅完成/16编无新增范围授权；原整书Goal保持active。
+
+
+## Lab102原创图文材料、39条记录及输入冻结（2026-10-15）
+
+3ebc80核3283060682d7e25b2bfbad5cce1dbc6749ca82d1干净，上轮progress；本批首次创建labs/102-multimodal-instruction。续读v1/偏好候选及Lab101原创图卡方法，2172c6/c1a85b误查LICENSE/路径glob等失败仅定位，c2e53a核真实LICENSE.md为项目原创CCBYNCSA4.0；不据失败宣称无许可。
+
+eca1b5在build_inputs.py/audit.py不存在时核三作者输入：spec3261B/SHA797042e262c1b7958242cea86858010f2cbc5adcee985d741dc726ad03386cb4，answers2950B/SHAb7c635e13a601bf41f3284defc2668ad8c8a1d70f332c668e3e27605d2a08a78，reference2339B/SHA14aa75d1cac5bba548e82fb683447588f19dcf070fd62cb5c2537dcd3e641ce9。明确六族各两页数值/变体、完整问答、比较差/坐标/计数；不是程序生成检查结果后反写预期。原件字体沿Lab101项目原创5×7字形补5/6/7/9/P/G/O/K，不依赖外部字体或模型作图。
+
+00d508执行builder生成39PNG、39SFT、6偏好候选，最初状态generated_not_reviewed_not_frozen。12主页面、6反事实页、12裁剪、6高亮、3副本/别名；完整原件800×1300，裁剪240×320。6类任务/36视觉+3文字，G01/G04历史重复P1，其余两页比较，同轮有正逆图序。所有答案由作者给定，无OCR/教师/裁判调用。
+
+8fe792实际查看G01–G03三张1600×1000对照图并全文读18条消息/证据；3a2174看G04–G06并全文读21条。每总图四页半尺度+两裁剪原像素，36视图数字/表头/页码/橙框可读；3额外副本以后核完整身份，非另取内容计阅读。两页VALUE差10/45/9/28/38/15，第二页第2行DETAIL81/19/76/86/38/97与作者答案一致。G03裁剪只露DETAIL36，隐藏VALUE36/63同观察，故猜36仍缺证据。P01/02/05三局部偏好、P03未知/P04格式、P06冲突全部依实际原件复核，冲突保留不造裁判决定。
+
+46896e在审计器未存在时固定36数据反例（SHA1630cff8f62aaab46a02b4bd075da4abd02c8610f069565fb31e9ce93021c149）和16编码检查计划（SHA1a89a95ddc4ef830518b561f8c60d044cab71216ec92656b6fb50223afcffbeb），所有字段修改/预期和机制先写好。尚未执行任何故障注入或真实processor，不能报告36/16通过。合同还明确全部39编码覆盖、两监督策略/左右pad/正逆批次、像素归属、目标/全局分母及偏好缓存。
+
+3cb9c3作者接收器逐图解码核SHA/尺寸/模式/像素，六反事实变化只在VALUE字形，六裁剪对实际像素相同，高亮不遮数；字节副本相同/重编码不同字节同像素/G03命名别名一致。核模型图序与实际每轮可见证据、作者完整答案/手算比较、图关系及split、六偏好事实/三编辑回放。计数9来源39资产39记录50图片出现47助手133消息42节点9分量，split记录25/7/7、出现34/8/8、助手31/8/8。这里是正常材料作者核验，不是通用审计器测试或模型效果。
+
+输入写作者审核状态并保存模型可见消息/图像像素及证据摘要；五偏好来源通过，P01–04可进入训练编码，P05开发，P06needs_review。全部encoding not_run/eligible_for_training_now=false。前3生成JSON/JSONL另保存在research/instruction-material-review-v1/generated-before-review；origin.json保留初次生成的未审核历史。报告8406B/SHAb12beb2d9aca626c11301f44daa5536938c4deaaac5935a6c8daa689d716d264；freeze12564B/SHA22ba381acd7c662467487d075069fcf74830330e92ad44ad9ab78e5e8b1b7755绑定55文件+6作者文件，写入时audit.py/run.py不存在。
+
+README/CONTRACT/SOURCES写清阶段和许可，材料笔记research/reading/multimodal-instruction-material-v1.md记录真实查看/检查。b02cac核55+6身份/2Python AST/15本地链接、旧RLHF/OBELICS接收和Lab101glyph字节不变，research/instruction-material-acceptance-v1.json4122B/SHAb61e4e6daf20541379894fdf692c0163c207a52e34ec553c13358a3f096d3285。a2f3f0实际读摘要并核PRIVATE；d039e3核Lab66文件3517108B及全部偏好仍无训练编码资格。
+
+下一步按已写CONTRACT实现audit.py/run.py并在冻结输入内存副本上运行36反例；保留每例期望/实际/错误、输入和实现副本。随后真实固定Qwen2-VL-2B处理器、完整batch/偏好span与缓存、必要CPU机制和CPU至多GPU完整协议，再正式1606正文/练习/互动/网站验收。勿为继续制作重新生成冻结输入或重读已闭合两论文/旧探针。正式1606未创建，网站230+7未改无构建/浏览器，无新Datawhale唯一全文/预训练权重/模型forward/GPU/API费用，句柄结束。15编独立审阅完成、16编无新增授权，整书原Goal active。
