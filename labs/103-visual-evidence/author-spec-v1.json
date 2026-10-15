@@ -1,0 +1,936 @@
+{
+  "version": 1,
+  "status": "author_spec_before_renderer_and_review_not_frozen_inputs",
+  "purpose": "Closed authored diagnostic materials; not a representative benchmark or model results.",
+  "canvas": {
+    "size": [
+      640,
+      480
+    ],
+    "mode": "RGB",
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "outer_frame": [
+      16,
+      16,
+      624,
+      464
+    ],
+    "outer_width": 4,
+    "inner_frame": [
+      64,
+      80,
+      576,
+      440
+    ],
+    "inner_width": 1,
+    "coordinates": "integer (x0,y0,x1,y1), half-open; renderer converts rectangle/ellipse ends to x1-1,y1-1",
+    "colors": {
+      "red": [
+        200,
+        40,
+        40
+      ],
+      "blue": [
+        50,
+        90,
+        210
+      ],
+      "green": [
+        40,
+        145,
+        70
+      ],
+      "orange": [
+        220,
+        135,
+        35
+      ],
+      "ink": [
+        30,
+        30,
+        30
+      ],
+      "mask": [
+        180,
+        180,
+        180
+      ],
+      "border": [
+        80,
+        80,
+        80
+      ]
+    }
+  },
+  "glyphs": {
+    "0": [
+      "01110",
+      "10001",
+      "10011",
+      "10101",
+      "11001",
+      "10001",
+      "01110"
+    ],
+    "1": [
+      "00100",
+      "01100",
+      "00100",
+      "00100",
+      "00100",
+      "00100",
+      "01110"
+    ],
+    "2": [
+      "01110",
+      "10001",
+      "00001",
+      "00010",
+      "00100",
+      "01000",
+      "11111"
+    ],
+    "3": [
+      "11110",
+      "00001",
+      "00001",
+      "01110",
+      "00001",
+      "00001",
+      "11110"
+    ],
+    "4": [
+      "00010",
+      "00110",
+      "01010",
+      "10010",
+      "11111",
+      "00010",
+      "00010"
+    ],
+    "5": [
+      "11111",
+      "10000",
+      "10000",
+      "11110",
+      "00001",
+      "00001",
+      "11110"
+    ],
+    "6": [
+      "01110",
+      "10000",
+      "10000",
+      "11110",
+      "10001",
+      "10001",
+      "01110"
+    ],
+    "7": [
+      "11111",
+      "00001",
+      "00010",
+      "00100",
+      "01000",
+      "01000",
+      "01000"
+    ],
+    "8": [
+      "01110",
+      "10001",
+      "10001",
+      "01110",
+      "10001",
+      "10001",
+      "01110"
+    ],
+    "9": [
+      "01110",
+      "10001",
+      "10001",
+      "01111",
+      "00001",
+      "00001",
+      "01110"
+    ],
+    "A": [
+      "01110",
+      "10001",
+      "10001",
+      "11111",
+      "10001",
+      "10001",
+      "10001"
+    ],
+    "B": [
+      "11110",
+      "10001",
+      "10001",
+      "11110",
+      "10001",
+      "10001",
+      "11110"
+    ],
+    "=": [
+      "00000",
+      "00000",
+      "11111",
+      "00000",
+      "11111",
+      "00000",
+      "00000"
+    ]
+  },
+  "glyph_advance": 6,
+  "prompt_rules": "只根据当前提供的图片回答；图中灰色实心块是遮挡，不算待识别图形。图片缺失或所需证据被遮挡且无法确定时回答unknown。布尔题只返回yes/no/unknown；整数题只返回非负十进制整数或unknown，不附加解释。",
+  "families": [
+    {
+      "id": "S01",
+      "title": "形状和颜色",
+      "objects": [
+        {
+          "id": "circle",
+          "type": "ellipse",
+          "bounds": [
+            120,
+            160,
+            240,
+            280
+          ],
+          "color": "red"
+        },
+        {
+          "id": "square",
+          "type": "rectangle",
+          "bounds": [
+            300,
+            160,
+            420,
+            280
+          ],
+          "color": "blue"
+        },
+        {
+          "id": "triangle",
+          "type": "polygon",
+          "points": [
+            [
+              500,
+              160
+            ],
+            [
+              440,
+              280
+            ],
+            [
+              560,
+              280
+            ]
+          ],
+          "color": "green"
+        }
+      ],
+      "change": [
+        {
+          "op": "recolor",
+          "id": "circle",
+          "color": "blue"
+        }
+      ],
+      "side": [
+        {
+          "op": "border_color",
+          "color": "green"
+        }
+      ],
+      "witness": [
+        {
+          "op": "remove",
+          "id": "circle"
+        }
+      ],
+      "mask": [
+        104,
+        144,
+        256,
+        296
+      ],
+      "questions": [
+        {
+          "id": "Q1",
+          "kind": "boolean",
+          "text": "内框中是否画有圆形？若遮挡导致无法判断，回答unknown。",
+          "evidence": [
+            "circle"
+          ]
+        },
+        {
+          "id": "Q2",
+          "kind": "boolean",
+          "text": "内框中是否画有红色圆形？若遮挡导致无法判断，回答unknown。",
+          "evidence": [
+            "circle"
+          ]
+        },
+        {
+          "id": "Q3",
+          "kind": "boolean",
+          "text": "内框中是否有绿色三角形？",
+          "evidence": [
+            "triangle"
+          ]
+        }
+      ],
+      "gold": {
+        "base": [
+          "yes",
+          "yes",
+          "yes"
+        ],
+        "change": [
+          "yes",
+          "no",
+          "yes"
+        ],
+        "side": [
+          "yes",
+          "yes",
+          "yes"
+        ],
+        "mask": [
+          "unknown",
+          "unknown",
+          "yes"
+        ],
+        "no_image": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "bytes": [
+          "yes",
+          "yes",
+          "yes"
+        ]
+      }
+    },
+    {
+      "id": "S02",
+      "title": "左右关系",
+      "objects": [
+        {
+          "id": "circle",
+          "type": "ellipse",
+          "bounds": [
+            120,
+            180,
+            240,
+            300
+          ],
+          "color": "red"
+        },
+        {
+          "id": "square",
+          "type": "rectangle",
+          "bounds": [
+            360,
+            180,
+            480,
+            300
+          ],
+          "color": "blue"
+        }
+      ],
+      "change": [
+        {
+          "op": "translate",
+          "id": "circle",
+          "delta": [
+            240,
+            0
+          ]
+        },
+        {
+          "op": "translate",
+          "id": "square",
+          "delta": [
+            -240,
+            0
+          ]
+        }
+      ],
+      "side": [
+        {
+          "op": "border_color",
+          "color": "green"
+        }
+      ],
+      "witness": [
+        {
+          "op": "recolor",
+          "id": "circle",
+          "color": "green"
+        }
+      ],
+      "mask": [
+        104,
+        164,
+        256,
+        316
+      ],
+      "questions": [
+        {
+          "id": "Q1",
+          "kind": "boolean",
+          "text": "内框中蓝色方块的左侧有没有红色圆形？",
+          "evidence": [
+            "circle",
+            "square"
+          ]
+        },
+        {
+          "id": "Q2",
+          "kind": "boolean",
+          "text": "内框中蓝色方块的右侧有没有红色圆形？",
+          "evidence": [
+            "circle",
+            "square"
+          ]
+        },
+        {
+          "id": "Q3",
+          "kind": "boolean",
+          "text": "内框中是否有蓝色方块？",
+          "evidence": [
+            "square"
+          ]
+        }
+      ],
+      "gold": {
+        "base": [
+          "yes",
+          "no",
+          "yes"
+        ],
+        "change": [
+          "no",
+          "yes",
+          "yes"
+        ],
+        "side": [
+          "yes",
+          "no",
+          "yes"
+        ],
+        "mask": [
+          "unknown",
+          "no",
+          "yes"
+        ],
+        "no_image": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "S03",
+      "title": "总数与完整可见数",
+      "objects": [
+        {
+          "id": "c1",
+          "type": "ellipse",
+          "bounds": [
+            128,
+            208,
+            192,
+            272
+          ],
+          "color": "red"
+        },
+        {
+          "id": "c2",
+          "type": "ellipse",
+          "bounds": [
+            288,
+            208,
+            352,
+            272
+          ],
+          "color": "red"
+        },
+        {
+          "id": "c3",
+          "type": "ellipse",
+          "bounds": [
+            448,
+            208,
+            512,
+            272
+          ],
+          "color": "red"
+        },
+        {
+          "id": "square",
+          "type": "rectangle",
+          "bounds": [
+            288,
+            332,
+            352,
+            396
+          ],
+          "color": "blue"
+        }
+      ],
+      "change": [
+        {
+          "op": "remove",
+          "id": "c3"
+        }
+      ],
+      "side": [
+        {
+          "op": "recolor",
+          "id": "square",
+          "color": "green"
+        }
+      ],
+      "witness_ref": "change",
+      "mask": [
+        424,
+        184,
+        536,
+        296
+      ],
+      "questions": [
+        {
+          "id": "Q1",
+          "kind": "integer",
+          "text": "内框中一共画了几个红色圆形？若存在遮挡且无法确定总数，回答unknown。",
+          "evidence": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "id": "Q2",
+          "kind": "integer",
+          "text": "内框中完整可见的红色圆形有几个？只数没有被灰色块遮挡的完整圆形。",
+          "evidence": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "id": "Q3",
+          "kind": "boolean",
+          "text": "内框下方的方块是蓝色的吗？",
+          "evidence": [
+            "square"
+          ]
+        }
+      ],
+      "gold": {
+        "base": [
+          3,
+          3,
+          "yes"
+        ],
+        "change": [
+          2,
+          2,
+          "yes"
+        ],
+        "side": [
+          3,
+          3,
+          "no"
+        ],
+        "mask": [
+          "unknown",
+          2,
+          "yes"
+        ],
+        "no_image": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "S04",
+      "title": "读字与数值比较",
+      "objects": [
+        {
+          "id": "a_line",
+          "type": "bitmap_text",
+          "text": "A=12",
+          "position": [
+            160,
+            150
+          ],
+          "scale": 10,
+          "color": "ink"
+        },
+        {
+          "id": "b_line",
+          "type": "bitmap_text",
+          "text": "B=21",
+          "position": [
+            160,
+            300
+          ],
+          "scale": 10,
+          "color": "ink"
+        }
+      ],
+      "change": [
+        {
+          "op": "replace_text",
+          "id": "a_line",
+          "text": "A=21"
+        }
+      ],
+      "side": [
+        {
+          "op": "border_color",
+          "color": "green"
+        }
+      ],
+      "witness_ref": "change",
+      "mask": [
+        144,
+        136,
+        416,
+        236
+      ],
+      "questions": [
+        {
+          "id": "Q1",
+          "kind": "integer",
+          "text": "内框中A对应的整数是多少？",
+          "evidence": [
+            "a_line"
+          ]
+        },
+        {
+          "id": "Q2",
+          "kind": "integer",
+          "text": "内框中B对应的整数是多少？",
+          "evidence": [
+            "b_line"
+          ]
+        },
+        {
+          "id": "Q3",
+          "kind": "boolean",
+          "text": "内框中A和B对应的整数相同吗？",
+          "evidence": [
+            "a_line",
+            "b_line"
+          ]
+        }
+      ],
+      "gold": {
+        "base": [
+          12,
+          21,
+          "no"
+        ],
+        "change": [
+          21,
+          21,
+          "yes"
+        ],
+        "side": [
+          12,
+          21,
+          "no"
+        ],
+        "mask": [
+          "unknown",
+          21,
+          "unknown"
+        ],
+        "no_image": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "S05",
+      "title": "图表顺序和刻度",
+      "objects": [
+        {
+          "id": "chart",
+          "type": "bar_chart",
+          "axis_x": 160,
+          "baseline_y": 360,
+          "top_y": 120,
+          "tick_step": 10,
+          "tick_count": 7,
+          "tick_label_right": 132,
+          "tick_scale": 4,
+          "bars": [
+            {
+              "id": "A",
+              "bounds": [
+                240,
+                240,
+                300,
+                360
+              ],
+              "color": "blue"
+            },
+            {
+              "id": "B",
+              "bounds": [
+                400,
+                160,
+                460,
+                360
+              ],
+              "color": "blue"
+            }
+          ],
+          "labels": [
+            {
+              "id": "labelA",
+              "type": "bitmap_text",
+              "text": "A",
+              "position": [
+                258,
+                388
+              ],
+              "scale": 4,
+              "color": "ink"
+            },
+            {
+              "id": "labelB",
+              "type": "bitmap_text",
+              "text": "B",
+              "position": [
+                418,
+                388
+              ],
+              "scale": 4,
+              "color": "ink"
+            }
+          ]
+        }
+      ],
+      "change": [
+        {
+          "op": "bar_top",
+          "id": "A",
+          "y": 160
+        },
+        {
+          "op": "bar_top",
+          "id": "B",
+          "y": 240
+        }
+      ],
+      "side": [
+        {
+          "op": "bar_color",
+          "id": "A",
+          "color": "orange"
+        },
+        {
+          "op": "bar_color",
+          "id": "B",
+          "color": "orange"
+        }
+      ],
+      "witness": [
+        {
+          "op": "tick_step",
+          "value": 20
+        }
+      ],
+      "mask": [
+        56,
+        104,
+        144,
+        376
+      ],
+      "questions": [
+        {
+          "id": "Q1",
+          "kind": "integer",
+          "text": "根据内框图表，柱A表示的整数数值是多少？",
+          "evidence": [
+            "chart.axis",
+            "chart.A"
+          ]
+        },
+        {
+          "id": "Q2",
+          "kind": "boolean",
+          "text": "根据内框图表，柱B比柱A高吗？",
+          "evidence": [
+            "chart.A",
+            "chart.B"
+          ]
+        },
+        {
+          "id": "Q3",
+          "kind": "integer",
+          "text": "根据内框图表，柱A和柱B表示的数值相加是多少？",
+          "evidence": [
+            "chart.axis",
+            "chart.A",
+            "chart.B"
+          ]
+        }
+      ],
+      "gold": {
+        "base": [
+          30,
+          "yes",
+          80
+        ],
+        "change": [
+          50,
+          "no",
+          80
+        ],
+        "side": [
+          30,
+          "yes",
+          80
+        ],
+        "mask": [
+          "unknown",
+          "yes",
+          "unknown"
+        ],
+        "no_image": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "id": "S06",
+      "title": "多图顺序与可见标记",
+      "cards": {
+        "A": [
+          {
+            "id": "a_line",
+            "type": "bitmap_text",
+            "text": "A=12",
+            "position": [
+              160,
+              220
+            ],
+            "scale": 10,
+            "color": "ink"
+          }
+        ],
+        "B": [
+          {
+            "id": "b_line",
+            "type": "bitmap_text",
+            "text": "B=21",
+            "position": [
+              160,
+              220
+            ],
+            "scale": 10,
+            "color": "ink"
+          }
+        ]
+      },
+      "conditions": {
+        "base": [
+          "A",
+          "B"
+        ],
+        "change": [
+          "B",
+          "A"
+        ],
+        "repeat": [
+          "A",
+          "A"
+        ],
+        "no_image": []
+      },
+      "questions": [
+        {
+          "id": "Q1",
+          "kind": "integer",
+          "text": "按本次图片发送顺序，第一张卡等号右边的整数是多少？",
+          "evidence": [
+            "first_occurrence"
+          ]
+        },
+        {
+          "id": "Q2",
+          "kind": "integer",
+          "text": "本次图片中，标有A的卡对应的整数是多少？若有重复A卡，只需回答相同的那个整数。",
+          "evidence": [
+            "visible_mark_A"
+          ]
+        },
+        {
+          "id": "Q3",
+          "kind": "boolean",
+          "text": "按本次图片发送顺序，第二张卡标的是B吗？",
+          "evidence": [
+            "second_occurrence"
+          ]
+        }
+      ],
+      "gold": {
+        "base": [
+          12,
+          12,
+          "yes"
+        ],
+        "change": [
+          21,
+          12,
+          "no"
+        ],
+        "repeat": [
+          12,
+          12,
+          "no"
+        ],
+        "no_image": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ]
+      }
+    }
+  ],
+  "asset_policy": {
+    "regular_families": "S01-S05 base/change/side/mask plus masked witness for each; extra hidden witnesses S01,S02,S05; S03,S04 reuse change",
+    "multi_card_family": "S06 A/B; order changes and duplicate occurrences use existing assets",
+    "reencoded_asset": "S01 bytes is pixel-identical to base; PNG ancillary tEXt metadata changes bytes, never projected to model text",
+    "hidden_assets": "The three dedicated witness originals and five witness masks are author-only; no request may include them.",
+    "planned_png_count": 31
+  },
+  "scope_limits": [
+    "No random language/model answers have been created.",
+    "No natural-language explanation correctness can be inferred from answer-field success.",
+    "No representation of unseen material should be inferred from author scene metadata.",
+    "All six families are public authored diagnostics, not claimed held-out or representative data."
+  ],
+  "next_gate": "Implement renderer; inspect every source/variant and five witness equivalences; freeze actual inputs only after review."
+}

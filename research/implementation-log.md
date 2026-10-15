@@ -1735,3 +1735,16 @@ Datawhale第5章391行、全部内嵌代码与6题、3脚本166/219/42行、5配
 新增九节制作设计和六原件族候选、请求投影/三状态事实/完整注册分母/成对与组级指标/CPU到多GPU设计；Lab103尚待HallusionBench接读及正式作者规格。候选8702B/SHAfc9df82fb6297bc2056c9755960dbf639607f4ba24089b39b55704a120770211只有导语和1—2完整，明确partial_unintegrated。81295a source intake接收41文件身份、2论文25页图、10blob、24结果、原MIT字节、AST、2节及未创建正式页/Lab；acceptance9410B/SHA9517086111157cb56e8c9f38ed69a28dc87385e242c4cb3e4600f4acbf2c58fe。各source notes/ledger/manifest均为multimodal-evidence-*。
 
 下一步HallusionBench正式正文/补充/采用评分源码，再Lab103冻结与正文3—9/6完整答案/交互/全章验收；不要重跑已闭合旧Lab102或24探针。无新预训练权重/模型forward/generate/SEEM/LoRA/真实多卡/GPU/API费用，无站点改动及构建浏览器。所有工具终态，19270只读搜索最终exit0；15编审阅完成、16编无新代理范围。HANDOFF只替换顶部，历史尾部SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。Goal active保持完整范围、未complete；按授权持续私有同步。
+
+
+## 2026-10-16：1607 HallusionBench全文、8探针、Lab103材料冻结及候选1—5节
+
+承接64afbd149c39f117a4eb916fcd9395de8fa2612c，同一Goal明确active。HallusionBench主文11页/补充34页及全部45页图读完，官方744007c2五文件完整读；1129JSON仅metadata及三条指定全文，外链图/Drive/其他代码不扩大范围。事前8例纯函数探针6a173f exit0，均重现预期，保留BSD字节；缺条件、unknown极性反推、诊断树差异和零分母列明，不视为模型/榜单复现。
+
+Lab103先保存作者规格e2e86c9d与手算1d948190，再c02755实际渲染31原创RGB图，23可输入/8作者见证，90行18组72边81次图像出现。实际看六拼图全部31图，S03方块独立核64×64；90矩阵先输出截断，后局部Q编号查询混族/默认编码乱码，修正联合键和UTF8后7faeaa/57fe0e/acee68三批读完。0c686a未调用renderer的材料检查7组通过，report12929B/SHA473f8b57f151af4e0c916c010003babb5655d886e0b41ff942df7cc972713447。五见证原件不同但遮挡后RGB相同、块外不变；字节/像素区别、位置/面积/柱高及完整题目/答案/类型/组/边均核。4d35fd冻结43文件+6绑定，freeze9707B/SHA84c9f3cf1e5eda406f7fb9d1246cf82788f296e1ebcd36b355bfa2c459c32548；历史待审标记保留。README/CONTRACT/author-review与阶段记录均落盘。
+
+候选扩为导语和1—5节，32375B/SHAcc791462a26193f9b5eed45a4ae200de2bd874ac636d1503990d277ce3e29d08；三节新增解释受控条件、未知见证、文件像素processor区别、CHAIR计数/词表边界、POPE负例/全yes基线/解析/完整ID/unknown与运行失败分母。仍partial_unintegrated，未写6—9/六完整解答/交互/正式1607。材料冻结不等于请求、评分或processor已实现。
+
+bd7020接收61文件、150唯一文件身份、45页图、原BSD、保存8探针、43+6freeze、3AST与14相对链接；acceptance16320B/SHA7af52b8f90a86f916f39c2a6e9e7e7bb7d6996efb568b782c76de671ec0d1740。无新模型/API/GPU/真实多卡，无旧24/36/312/22/55重跑、无新Datawhale唯一全文。网站仍231+7，未构建或浏览器。下一批从事前评分反例/整数合同、请求投影和评分器直接推进，再processor协议与后四节。15编已独立审阅，16编无新增代理范围；所有句柄终态，Goal active未complete，e61396核仓库PRIVATE，持续私有提交push。HANDOFF仅更新顶部，历史尾部SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
+
+提交前383cce复核61接收文件字节未变、64暂存文件范围正确且无上游快照/网站配置。默认git diff --check把冻结JSON和历史尾部的CRLF当成行尾空白，输出被截断；不改写已冻结证据。56a02a仅为本次检查启用cr-at-eol并保留空白检查，exit0/无输出；没有修改Git全局配置或绕过实质内容检查。
