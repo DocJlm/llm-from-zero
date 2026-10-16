@@ -1789,3 +1789,16 @@ README/CONTRACT/EVALUATION及阶段记录已更新。候选扩1—7，46386B/SHA
 b9f658源码接收1951B/SHA45b6c843fa5151065ba527a933e61402af5599d83bdb5a2d74aa515b7d1b2c55；8850a2最终integration6712B/SHA2ee060505fb066130908a44a862fc7589803c6e98f037ad7d3662787d2e58581绑定现有文件/构建/浏览器/截图/Lab链接。预览1798已63480d exit1正常停止，4297零监听；page3关、page1保留，构建/exec全部终态。旧Lab和论文/processor不重跑，无新Datawhale唯一全文、模型/权重/GPU/API/真实多卡。
 
 下一步第16编音频/语音表示起步，拟1608与Lab104；5e580d实查labs/104-audio-inputs不存在，先清点相关既有阅读和一手来源再冻结规格，不寻找不存在实现。扩散/流匹配/图像视频、第17编及家族/通读/最终发布缺口仍保留。15编已独立审阅，16编无新代理范围。仓库仍PRIVATE/main，持续私有同步，全书Goal active未complete。HANDOFF仅替换顶部，历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
+
+
+## 2026-10-16：1608限定来源阅读、前三节候选与Lab104原创音频基础材料
+
+承接c778b7e8，Goal active不缩范围。Whisper固定PMLR27页PDF823459B/SHA84496ed07ac01bf3d00866a1934f81173ddbba99f7488de59bb8ae3b28f0f85e；本批读1—4/14/27文字及六原页图，A.2部分，其余未读。初次输出截断3—4页，132627补读；页图纠正2^20。固定release v20250625/31243bad，区分查询时main86098128。完整静态读audio.py/model.py/README/LICENSE；transcribe/tokenizer仅所列行；PyTorch2.9限定API。manifest、MD笔记与JSONL保存真实范围，非全文论文或整库通读。
+
+leedl两Notebook/两PDF共4来源hash核对原manifest，映射foundations-006/007，定点复读HW2 cells8/15、HW4 cells10/12/22，新增唯一全文0。预提取MFCC/mel不当作WAV前端；mask/pool教学疑点按本章范围采用，旧TTS/应用/嵌入音频阅读不扩成听感或新论文。源map与1608九节六题起步设计落盘。
+
+18407d生成13原创PCM16 WAV载荷416410B，b3d15f首次CPU运行10组全通过，ff3f1d读全observed。实际默认Python3.13.7/NumPy1.26.4，不是旧Torch venv。改标签、混叠、相位/下混、顺序/全局频谱、时间窗边界、量化/削波、log功率代数、mask池化算术分别注明证据层。无真重采样、Whisper执行、模型权重、神经forward、GPU/API/听感。freeze共17文件；6ec9f4核17身份、16来源/页图身份、2AST及结果哈希，未重跑。
+
+候选multimodal-audio-inputs-course-candidate19731B/SHA05749aba3f1ca1c17211bad4b73e5139d0881f36d716bc60f0b429be358f959f，导语和1—3节，partial_draft。修写入时inline数学转义，用现有MarkdownIt/KaTeX/checkMathOutput在3de39d渲染48公式/16显示/3节通过；不是浏览器验收。正式docs/前端未改，仍232+7。Lab README/DESIGN给A完成、B真重采样/前端、C连续/codec、D可选CPU至多GPU完整实验设计，后3层未执行。
+
+下一步闭合重采样来源与固定mel矩阵、有限前端桥接，续读wav2vec2/codec采用原文，补4—9/六完整答案/交互/正式接入。Whisper其余21页仍需全文带读；不重读已核六页或旧Lab。receipt绑定10文档/报告身份与真实范围。f47c7b确认PRIVATE/main，按授权持续私有同步；首版未公开，15编独审已闭合，16编未启新代理。所有本批工具终态，HANDOFF历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。

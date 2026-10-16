@@ -1,20 +1,26 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：同一完整Goal保持active。本批承接ff8cf5e125d7f38869702c2b782d0bfe98b46e91，1607已正式接入并完成作者审校/本地网页验收，站点现在232内容页+7导航。下一步转入第十六编剩余音频/语音方向：拟1608“声音怎样变成模型输入”，先清点既有相关Datawhale阅读与一手资料，再定波形/采样/时频表征/音频token的正文与Lab104规格。labs/104-audio-inputs实查尚不存在，勿寻找不存在实现。第16编还保留语音理解/生成、扩散/流匹配、图像视频生成等，第17编及家族/论文/通读/首版总验收仍未完。不要把1607重当候选扩写，不重读已闭合来源或重跑旧Lab102/103。默认要求完整实验设计，不以未消费GPU费用为阻塞。
+> **2026-10-16续作定位**：同一完整Goal保持active。本批承接c778b7e80d831612e95240555b623e0670fb90f9，从已完成1607转入1608“声音怎样变成模型输入”。**labs/104-audio-inputs现在已经创建**，不要沿用上批“不存在”的旧状态。当前完成研究起步、前三节候选、13个原创WAV和10组CPU检查；未正式接1608，网站仍232内容页+7导航。后续语音理解/生成、codec、扩散/流匹配/图像视频、第17编及家族/通读/完整首版总验收仍未完成，范围不缩减。
 >
-> 正式docs/zh-cn/course/16-multimodal/visual-evidence-evaluation.md65536B/SHAbbaf489f648f44967b5d915898cfb033686a91ac2f110490a395419213ddd40d；九节、六完整解答、七交互。候选research/reading/multimodal-evidence-course-candidate.md65950B/SHA647c8af337b12a1830b34bcb42436d96e4eb1d7af080df80a89c0999ca0c12d2，integrated_author_checked，正式版只去维护行。c0475b/0784fe/6f6070完整通读导语1—9和6解答；修4处边界：p=0时Recall未定义、交换相同像素图不变内容身份、两个裁判错题明确不相交、90新对话不等于统计独立。作者审校记录multimodal-evidence-course-author-review-v1.md，不冒称独立代理。
+> 直接先读research/reading/multimodal-audio-inputs-intake-design-v1.md、labs/104-audio-inputs/DESIGN.md和research/audio-inputs-intake-receipt-v1.json。下一步固定真重采样来源/滤波器及Whisper mel矩阵，做最小无权重前端桥接；再读wav2vec2/codec采用原文，补第4—9节、六完整答案和交互。不要重新生成已冻结13个WAV，也不要重跑已通过10组或旧Lab102/103来制造进度。
 >
-> 新组件docs/.vitepress/theme/components/VisualEvidenceLab.vue，七模式contrast/witness/caption/answers/judge/processor/aggregate；helper utils/visual-evidence.mjs；导出scripts/build-evidence-examples.py。data/visual-evidence-examples.json473511B/SHA70ce793b82a6e977827eeea358c98aa3338391b571975d5cce619c17ff38bd6a，59来源、90行18组72边、6保存作者评分，31原字节PNG在docs/public/labs/103-evidence。加入只描述可见内容的31替代文字，遮挡不泄漏隐藏值；raw数据区可键盘滚动，未把浏览器算例称为模型。76aaf6核24有限解析、4描述表、4二分类边界、108组覆盖和Vue编译；前端仍VitePress+Vue/easy-vibe衍生框架。1606只加related反向链接，旧整文件hash因此是历史版本。
+> 候选research/reading/multimodal-audio-inputs-course-candidate.md为19731B/SHA05749aba3f1ca1c17211bad4b73e5139d0881f36d716bc60f0b429be358f959f，partial_draft，仅导语/第1—3节。3de39d使用站点现有MarkdownIt+KaTeX+checkMathOutput静态渲染48公式/16显示式/3节无错误，报告research/audio-inputs-candidate-static-v1.json。这不是完整章审校、站点构建或浏览器验收。本批没有改正式docs/导航/前端。
 >
-> 两构建14ec58/session39616→952baa exit0/285.77秒；2d4cc2/session5270→4bb5cc exit0/190.24秒，均232+7、ID/related/DAG通过，仅既有chunk-size提示。第二构建因alt/数据区键盘和提示修订，不是无改动重跑。浏览器1440×1000及390×844、七组件均无根横溢出；15公式/7显示式正尺寸、六解答实际展开。72图片对照、5见证、4描述表、12旧解析、整数/0正例/unknown边界、4证据例、9预算选项、108问题组逐项操作无失败。
+> Whisper固定ICML2023正式PDF27页，823459B/SHA84496ed07ac01bf3d00866a1934f81173ddbba99f7488de59bb8ae3b28f0f85e。本批**只完整读页1—4、14、27文字并亲看六页图**，含图1、表5/15—18；A.2只读第14页部分。其余5—13、15—26未读，标题定位/生成文本不计通读。初次合并输出截断3—4页，132627重新读，页图纠正220为2^20。使用PDF阅读流程。快照.references/multimodal-audio/whisper不提交；manifest/限定笔记/JSONL均为multimodal-audio-whisper-v1。
 >
-> 最终手机14处超宽表格/公式/代码区域真实focus+ArrowRight，0→40或38.4；raw pre ArrowDown 0→40。初次工具args被当UID报No snapshot，不计通过，读取快照后修正定位再验。复制click后DOM确认“已复制此处数据”，JSON1729字；完整clipboard.readText未返回，cell722已终止，不宣称完整回读通过。后续cell723最终完成并保存写入UI/键盘证据。收藏刷新、1606往返、全标题搜索和正文“两组错题完全不重叠”搜索/点击到6.4均通过。测试收藏已取消。一次只改dark使工具重置视口1442×732，保留诊断；最终显式390×844/dark与1440×1000/light复核通过，无error/warn。
+> GitHub API当前release v20250625→31243bad24cc746f07d4c8bfdd2d974872cb1803，查询时main86098128c0b4f24f0e2aa2994de830614b474227；不混为同一版本。audio.py1—157/model.py1—345/README1—160/LICENSE1—21全文静态读。transcribe只1—60/120—168/226—288，tokenizer只200—212/330—395。PyTorch2.9 STFT/Hann正文和Conv1d形状公式已限定读。尚未取mel矩阵/权重、未执行Whisper/FFmpeg/实际重采样；模型配置80/128具体适用须后核。
 >
-> research/evidence-course-browser-v1保存initial/final-checks、final-console与7张亲看原生PNG（含1诊断视口图），无图像编辑；临时b64已删。浏览器报告research/reading/multimodal-evidence-course-browser-v1.md记录实际范围和限制。预览7316ce/session1798已63480d Ctrl-C终态exit1（正常停止），4297实际0监听；page3关闭、保留原page1 about:blank。所有构建/预览/exec单元均终态，没有要继续轮询的活句柄。
+> 关键边界已记：数组分支不检查采样率/声道；STFT[..., :-1]去时间末帧；3000输入帧经卷积是1500连续位置，时间戳字典1501符号，不等于文本或codec token。log功率公式不是[-1,1]硬限幅，全局max可能耦合直接堆叠批次；本批只是作者功率数的NumPy代数验证。README先pad波形与transcribe整段加零求mel再切片不同；20ms位置网格不代表20ms流式延迟；AudioEncoder不接受随意添加的length mask。
 >
-> b9f658源码/数据接收research/evidence-course-source-acceptance-v1.json1951B/SHA45b6c843fa5151065ba527a933e61402af5599d83bdb5a2d74aa515b7d1b2c55；8850a2最终research/evidence-course-integration-v1.json6712B/SHA2ee060505fb066130908a44a862fc7589803c6e98f037ad7d3662787d2e58581绑定当前正式/候选/数据/组件、两构建、7PNG、浏览器证据、Lab文档与原freeze。Lab103 README/REAL_MODEL_PROTOCOL已接正式页。旧69合同、23processor/11作者截取、4/90 bridge及原31图freeze84c9f3cf不改；没有模型/processor/上游探针重跑、权重/GPU/API/真实多卡。新Datawhale唯一全文0。此前HallusionBench/CHAIR/POPE资料与真实范围见旧reading台账，不重复通读。
+> Datawhale去重map为multimodal-audio-inputs-datawhale-map-v1.json。leedl@42006a081f7bd9b977bd830cc6baa9c83b1dfa07的HW2/HW4 Notebook+PDF共4件hash核与原manifest一致，旧foundations-006/007阅读范围保留，新增唯一全文0；本次只复读HW2 cells8/15与HW4 cells10/12/22。两Notebook分别加载预提取MFCC/mel，不是WAV到特征实现；pad=-20后无mask/mean含pad的教学问题记入长度设计。旧MiniCPM-o六WAV未听，应用/TTS教程不能冒充新论文通读。不扩张到无关产品审计。
 >
-> 15编独立审阅已完成，16编无新代理范围。5e580d确认DocJlm/llm-from-zero仍PRIVATE/main，按授权本批commit/push并核HEAD==origin/main；完整首版验收前不公开/不上Pages。全书17方向、家族、原文、实验、阅读与最终公开范围不变，Goal未complete。下方保留历史迁移记录。
+> Lab104 make_materials.py在18407d exit0生成13个原创PCM16 WAV，PCM载荷合计416410B；analyze_materials.py在b3d15f exit0通过10组，ff3f1d完整读数。默认Python3.13.7/NumPy1.26.4/CPU（与旧venv不同，不混用身份）。结果是改标签1→2秒/1000→500Hz、3k/5k在8k同PCM、反相均值0、全局谱约1.14e-16差而局部400/2000顺序翻转、101/100/98/3000帧计数、端点/削波、log代数和pool均值。没有语音识别/神经模型/听感效果测量；auditory_review=false。
+>
+> research/audio-inputs-material-freeze-v1.json绑定2脚本、materials/reference-v1的manifest+13WAV、results/reference-v1/checks.json共17文件。6ec9f4复核17身份、10上游文件/6页图身份、2脚本AST、结果与候选hash一致，不重跑实验。README/DESIGN已给CPU无权重、可选CPU/单GPU/多GPU独立分片、错误/长度/计时/合并完整设计，B/C/D层未执行。全部本批工具终态，无待轮询句柄或新预览。
+>
+> 1607已完成的正式页visual-evidence-evaluation.md及七组件/九节六解答/两次构建/手机桌面浏览器验收保留；身份与详细限制查research/evidence-course-integration-v1.json（SHA2ee060505fb066130908a44a862fc7589803c6e98f037ad7d3662787d2e58581）及相关作者/浏览器报告。复制只确认写入UI，未完成逐字剪贴板回读，不扩大旧结论。旧预览已停止，4297之前核0监听。
+>
+> 15编独立审阅已完成；16编没有新增代理范围。本批f47c7b确认DocJlm/llm-from-zero仍PRIVATE/main。按既有授权持续commit/push私有备份，仓库公开/Pages仍须完整首版验收后。全书Goal没有complete/paused/blocked。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

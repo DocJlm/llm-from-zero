@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "kind": "measured_original_signal_and_algebra_checks",
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "1.26.4",
+    "device": "cpu"
+  },
+  "inputs": {
+    "manifest_sha256": "3d57ae2b5309995ef8a793054192a5f05c28ac4d3c241bc254e792d632703550",
+    "analyzer_sha256": "88264e7790d45e204c41521853918ab6b016e970d185f7a312e551b761cd650c"
+  },
+  "metadata": {
+    "tone_1k_16k": {
+      "shape": [
+        16000,
+        1
+      ],
+      "rate_hz": 16000,
+      "duration_seconds": 1.0,
+      "rms_per_channel": [
+        0.3535536243764968
+      ]
+    },
+    "relabel_8k": {
+      "shape": [
+        16000,
+        1
+      ],
+      "rate_hz": 8000,
+      "duration_seconds": 2.0,
+      "rms_per_channel": [
+        0.3535536243764968
+      ]
+    },
+    "alias_3k_8k": {
+      "shape": [
+        8000,
+        1
+      ],
+      "rate_hz": 8000,
+      "duration_seconds": 1.0,
+      "rms_per_channel": [
+        0.35354976660427306
+      ]
+    },
+    "alias_5k_8k": {
+      "shape": [
+        8000,
+        1
+      ],
+      "rate_hz": 8000,
+      "duration_seconds": 1.0,
+      "rms_per_channel": [
+        0.35354976660427306
+      ]
+    },
+    "phase_negative": {
+      "shape": [
+        16000,
+        1
+      ],
+      "rate_hz": 16000,
+      "duration_seconds": 1.0,
+      "rms_per_channel": [
+        0.3535536243764968
+      ]
+    },
+    "stereo_opposed": {
+      "shape": [
+        16000,
+        2
+      ],
+      "rate_hz": 16000,
+      "duration_seconds": 1.0,
+      "rms_per_channel": [
+        0.3535536243764968,
+        0.3535536243764968
+      ]
+    },
+    "mono_mean": {
+      "shape": [
+        16000,
+        1
+      ],
+      "rate_hz": 16000,
+      "duration_seconds": 1.0,
+      "rms_per_channel": [
+        0.0
+      ]
+    },
+    "low_then_high": {
+      "shape": [
+        32000,
+        1
+      ],
+      "rate_hz": 16000,
+      "duration_seconds": 2.0,
+      "rms_per_channel": [
+        0.35354952603541656
+      ]
+    },
+    "high_then_low": {
+      "shape": [
+        32000,
+        1
+      ],
+      "rate_hz": 16000,
+      "duration_seconds": 2.0,
+      "rms_per_channel": [
+        0.35354952603541656
+      ]
+    },
+    "short_200": {
+      "shape": [
+        200,
+        1
+      ],
+      "rate_hz": 16000,
+      "duration_seconds": 0.0125,
+      "rms_per_channel": [
+        0.3535536243764968
+      ]
+    },
+    "silence": {
+      "shape": [
+        16000,
+        1
+      ],
+      "rate_hz": 16000,
+      "duration_seconds": 1.0,
+      "rms_per_channel": [
+        0.0
+      ]
+    },
+    "clipped_1k": {
+      "shape": [
+        16000,
+        1
+      ],
+      "rate_hz": 16000,
+      "duration_seconds": 1.0,
+      "rms_per_channel": [
+        0.7921537668898171
+      ]
+    },
+    "pcm_extremes": {
+      "shape": [
+        5,
+        1
+      ],
+      "rate_hz": 16000,
+      "duration_seconds": 0.0003125,
+      "rms_per_channel": [
+        0.6324458818962644
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "B01_identity",
+      "passed": true,
+      "expected": "13 exact WAV and payload identities",
+      "observed": {
+        "files": 13,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "B02_rate_label",
+      "passed": true,
+      "expected": "Same samples; half the rate doubles duration and halves the interpreted frequency",
+      "observed": {
+        "same_payload": true,
+        "duration_seconds": [
+          1.0,
+          2.0
+        ],
+        "peak_hz": [
+          1000.0,
+          500.0
+        ]
+      }
+    },
+    {
+      "id": "B03_alias",
+      "passed": true,
+      "expected": "Both authored sampled cosines produce the same PCM16 sequence and a 3000 Hz DFT peak",
+      "observed": {
+        "same_payload": true,
+        "peak_hz": [
+          3000.0,
+          3000.0
+        ]
+      }
+    },
+    {
+      "id": "B04_downmix",
+      "passed": true,
+      "expected": "Equal-weight mixing cancels this exact opposed stereo pair",
+      "observed": {
+        "max_absolute_mix": 0.0,
+        "input_channel_rms": [
+          0.3535536243764968,
+          0.3535536243764968
+        ]
+      }
+    },
+    {
+      "id": "B05_phase",
+      "passed": true,
+      "expected": "x and -x differ while their power spectrograms agree",
+      "observed": {
+        "max_absolute_power_difference": 0.0,
+        "absolute_tolerance": 1e-12
+      }
+    },
+    {
+      "id": "B06_order",
+      "passed": true,
+      "expected": "A half-file circular shift preserves whole-file magnitude but changes local tone order",
+      "observed": {
+        "relative_magnitude_difference": 1.136880030510829e-16,
+        "relative_tolerance": 1e-12,
+        "frame_centers_seconds": [
+          0.2,
+          1.2
+        ],
+        "local_peak_hz": [
+          [
+            400.0,
+            2000.0
+          ],
+          [
+            2000.0,
+            400.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "B07_windows",
+      "passed": true,
+      "expected": "Explicit window recipe gives 101/100/98/3000 frames; its 200-sample input contract rejects",
+      "observed": {
+        "counts": {
+          "one_second_centered": 101,
+          "one_second_drop_last": 100,
+          "one_second_uncentered": 98,
+          "thirty_second_drop_last": 3000
+        },
+        "short_rejected_by_our_contract": true
+      }
+    },
+    {
+      "id": "B08_pcm",
+      "passed": true,
+      "expected": "PCM16 endpoints are asymmetric; over-range authored cosine is saturated",
+      "observed": {
+        "normalized_endpoints": [
+          -1.0,
+          -3.0517578125e-05,
+          0.0,
+          3.0517578125e-05,
+          0.999969482421875
+        ],
+        "clipped_samples_at_rails": 6000,
+        "clipped_peak": 0.999969482421875,
+        "clipped_min": -1.0
+      }
+    },
+    {
+      "id": "B09_log_algebra",
+      "passed": true,
+      "expected": "These operations are not a hard [-1,1] clamp; a global maximum can couple authored batch items",
+      "observed": {
+        "silence": -1.5,
+        "quiet_alone": -1.5,
+        "quiet_with_loud": -1.0,
+        "large_authored_power": 2.0,
+        "scope": "NumPy algebra on authored powers; no mel filters or Whisper execution"
+      }
+    },
+    {
+      "id": "B10_pooling",
+      "passed": true,
+      "expected": "Padding values change unmasked means; length-aware pooling must exclude padding",
+      "observed": {
+        "valid_zero_pad_negative_pad_means": [
+          3.0,
+          1.5,
+          -8.5
+        ],
+        "scope": "Pooling arithmetic only, not an attention-model experiment"
+      }
+    }
+  ],
+  "passed": true,
+  "limits": [
+    "No pretrained model or upstream frontend executed",
+    "No speech-recognition, semantic or perceptual quality measured",
+    "No auditory review",
+    "No genuine resampling implemented in this first material batch"
+  ]
+}
