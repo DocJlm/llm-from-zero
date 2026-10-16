@@ -1,6 +1,6 @@
 # Lab103：视觉证据材料与后续运行合同
 
-2026-10-16，v1材料已冻结；模型无关的请求投影、有限评分和分片合并已实现并检查。具体事前规范为evaluation-spec-v1.json，运行方法与实际证据见[EVALUATION.md](EVALUATION.md)。真实processor和模型运行接口仍待后续完成。
+2026-10-16，v1材料已冻结；请求投影、有限评分、分片合并及真实processor/输出截取已实现并检查。事前规范为evaluation-spec-v1.json与processor-spec-v1.json，证据见[EVALUATION.md](EVALUATION.md)。[模型实验协议](REAL_MODEL_PROTOCOL.md)给出可选预训练连接和资源设计，真实模型生成未执行。
 
 ## 材料单位
 
@@ -18,7 +18,11 @@
 
 每行一个新对话。无图条件必须没有图像占位符、图像数组、grid或跨请求缓存的视觉状态。多图按occurrence保留顺序和重复，不按文件名排序或集合去重。模型、processor/模板修订、图像预算、实际解码和模型输入身份应分别保存。内容不同却被processor变成相同输入时，只能报告处理后不可区分，不能据此判语言模型忽略图片。
 
-当前实现保证投影只返回text/images，两项外的字段不能进入public输入。每次出现都创建全新RGB对象，去除filename/info；准备器保存传输PNG并对90请求逐条读回，仍保留81次出现。该结果只到processor之前，尚不能证明特定模型模板、视觉数组和缓存满足上段约束。
+当前实现保证投影只返回text/images，两项外的字段不能进入public输入。每次出现都创建全新RGB对象，去除filename/info；准备器保存传输PNG并对90请求逐条读回，仍保留81次出现。后续真实Qwen2-VL处理器另核90条模板、图像位置、patch/网格、三轴位置及多图/无图状态；范围不扩展为模型KV缓存或生成实测。
+
+默认预算50176；640×480图实际为168×252/grid[1,12,18]/216patch/54视觉token。另两预算只核三题各两档；分数比较需要完整注册集同预算输入。无图的实际processor输出无pixel_values/image_grid_thw，审查保存的零长数组不传给generate。模型参数只挑input_ids/attention_mask及非空pixel_values/image_grid_thw，审查位置不直接传生成路径。
+
+输出截取按完整input_ids张量宽度，首个EOS后仅pad，未知ID/正文控制token/异常早停/超预算拒绝；恰好64个普通token无EOS记length。11组截取输入为作者拼接的token序列，不是模型输出。
 
 ## 答案与运行状态：已实现
 

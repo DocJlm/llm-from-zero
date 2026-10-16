@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "status": "declared_before_processor_implementation",
+  "model": "Qwen/Qwen2-VL-2B-Instruct",
+  "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+  "backend": {
+    "path": "labs/101-image-resolution/upstream.py",
+    "bytes": 6217,
+    "sha256": "c4d5738e32652e9c861567124345b9c936791aafa12a377605cc23074f4cc900"
+  },
+  "source_manifest": {
+    "path": "research/manifests/multimodal-resolution-qwen2-vl-code-v1.json",
+    "bytes": 22475,
+    "sha256": "ab3939359ebde25efc7aefa44356df9bbeef8154bd370316fcad0234fdb13583"
+  },
+  "evaluation_module_sha256": "f5f9469c5fa3bb36b4b9c6dbdf774ebf03e9c0cb6d9e8830657d4152a24c9212",
+  "packages": {
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "transformers": "4.57.3",
+    "tokenizers": "0.22.1",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0",
+    "jinja2": "3.1.6"
+  },
+  "processor": "slow Qwen2VLImageProcessor; fast tokenizer; original chat template; fresh one-user conversation",
+  "source_wh": [
+    640,
+    480
+  ],
+  "min_pixels": 3136,
+  "budgets": {
+    "low": {
+      "max_pixels": 50176,
+      "resized_hw": [
+        168,
+        252
+      ],
+      "grid_thw": [
+        1,
+        12,
+        18
+      ],
+      "patches": 216,
+      "visual_tokens": 54,
+      "rope_delta_per_image": -45
+    },
+    "medium": {
+      "max_pixels": 200704,
+      "resized_hw": [
+        364,
+        504
+      ],
+      "grid_thw": [
+        1,
+        26,
+        36
+      ],
+      "patches": 936,
+      "visual_tokens": 234,
+      "rope_delta_per_image": -216
+    },
+    "high": {
+      "max_pixels": 401408,
+      "resized_hw": [
+        476,
+        644
+      ],
+      "grid_thw": [
+        1,
+        34,
+        46
+      ],
+      "patches": 1564,
+      "visual_tokens": 391,
+      "rope_delta_per_image": -368
+    }
+  },
+  "geometry_basis": "Independent arithmetic from 640x480, factor28, reviewed smart_resize floor rule; patch14, merge2, temporal duplicate2 gives patch width1176. High uses nearest28 dimensions.",
+  "default_budget": "low",
+  "context_limit": 2048,
+  "generation": {
+    "max_new_tokens": 64,
+    "do_sample": false,
+    "num_beams": 1,
+    "pad_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "repetition_penalty": 1
+  },
+  "matrix": {
+    "all_registered_low": 90,
+    "other_budgets": [
+      "medium",
+      "high"
+    ],
+    "extra_ids": [
+      "S01-Q1-base",
+      "S04-Q1-base",
+      "S05-Q1-base"
+    ],
+    "batch_ids": [
+      "S04-Q1-no_image",
+      "S01-Q1-base",
+      "S06-Q1-base",
+      "S06-Q1-repeat"
+    ],
+    "batch_images": 5,
+    "batch_patches": 1080
+  },
+  "checks": [
+    {
+      "id": "I01",
+      "expected": "All90 low rows: actual prompt IDs, grids, image order, patch arrays, mask, independent3-axis positions, no labels, context checked"
+    },
+    {
+      "id": "I02",
+      "expected": "Six additional single-image encodings match hand geometry medium/high"
+    },
+    {
+      "id": "I03",
+      "expected": "Mixed left-padded batch matches four solos after mask; five image occurrences1080patches"
+    },
+    {
+      "id": "I04",
+      "expected": "S01-Q1-base and bytes entire arrays identical"
+    },
+    {
+      "id": "I05",
+      "expected": "S06-Q1 base/change IDs equal, image patch blocks reversed and different"
+    },
+    {
+      "id": "I06",
+      "expected": "S06 repeat contains two equal patch blocks without removing second image"
+    },
+    {
+      "id": "I07",
+      "expected": "Puretext after visual processing equals earlier puretext; original processor output lacks visual keys"
+    },
+    {
+      "id": "I08",
+      "expected": "All14 answer-change edges have different processed visual arrays"
+    },
+    {
+      "id": "I09",
+      "expected": "One-pixel red200to201 at(180,220) changes decoded RGB; measure processing equality, do not assert semantic gold changes"
+    },
+    {
+      "id": "I10",
+      "expected": "Prompt+64 equal boundary allowed, one below boundary rejected"
+    },
+    {
+      "id": "I11",
+      "expected": "Control token in external user text rejected"
+    },
+    {
+      "id": "I12",
+      "expected": "Mutating one image slot in actual encoded IDs rejected"
+    }
+  ],
+  "decode_checks": [
+    {
+      "id": "D01",
+      "case": "solo_yes",
+      "expected": "ok/eos/yes"
+    },
+    {
+      "id": "D02",
+      "case": "mixed_batch",
+      "expected": "extract after common padded width, not each row's unpadded length"
+    },
+    {
+      "id": "D03",
+      "case": "limit_no_eos",
+      "expected": "length;64 ordinary X tokens"
+    },
+    {
+      "id": "D04",
+      "case": "bad_prefix",
+      "expected": "reject"
+    },
+    {
+      "id": "D05",
+      "case": "nonpad_after_eos",
+      "expected": "reject"
+    },
+    {
+      "id": "D06",
+      "case": "control_in_body",
+      "expected": "reject"
+    },
+    {
+      "id": "D07",
+      "case": "short_without_eos",
+      "expected": "reject"
+    },
+    {
+      "id": "D08",
+      "case": "unknown_token",
+      "expected": "reject"
+    },
+    {
+      "id": "D09",
+      "case": "zero_new_tokens",
+      "expected": "reject"
+    },
+    {
+      "id": "D10",
+      "case": "row_mismatch",
+      "expected": "reject"
+    },
+    {
+      "id": "D11",
+      "case": "over_budget",
+      "expected": "reject"
+    }
+  ],
+  "scope": "Real processor and tokenizer only; no pretrained/random model, forward, generate, API or accelerator. Decoder sequences are authored token fixtures."
+}

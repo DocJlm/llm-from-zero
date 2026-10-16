@@ -79,4 +79,10 @@ header固定版本、来源声明kind、run_id、材料/注册表/协议三份ha
 - 66b4da终态exit0：[独立CLI评分](results/mixed-cli-v1/scores.json)，三片乱序输入仍得到85/90、13/18、61/72。
 - fbc6b3读完69个结果摘要及五条混合失败原记录，并逐值比较独立CLI与A06的summary、90行、18组和72边，完全一致。
 
-未运行真实processor、预训练模型、生成、GPU或多卡通信。下一步把这套模型无关输入和输出合同连接到固定processor，检查无图、多图、重复图及处理后输入身份，再补充可选模型运行协议；不能将本次CPU作者反例写成模型能力结果。
+上述69检查没有运行真实processor或模型。后续独立的[processor-v1](results/processor-v1/report.json)已完成真实处理器/分词器与23项输入和作者截取检查：90默认solo、6额外预算solo、四行混合左pad、字节相同/不同层、交换/重复/无图及11组输出边界。4e92d5启动session33901，5e761e确认终态exit0；report60375B/SHA2822bb0972e138567dd98693f28fe28dd860d98f8056432361fa600a402af0cd。aa9970读完全部23项结果摘要与实际源码/模板身份。
+
+默认90输入长92—232；混合batch原长93/163/223/223，统一宽223，五次图像出现1080patch。S01一像素红通道200→201后，解码RGB不同而全部processor数组相同；它是数值微扰观察，没有改题目语义金标。14条实际答案变化边的视觉数组均不同；这仍不证明模型能正确使用差异。
+
+运行方式、三档几何、可选预训练连接与CPU至多GPU设计见[模型实验协议](REAL_MODEL_PROTOCOL.md)。没有预训练/随机模型实例化、forward/generate、GPU性能或真实多卡通信结果。请勿把CPU作者序列当成模型能力结果。
+
+最后的[截取到评分连接检查](results/decoder-bridge-v1/report.json)先保存processor-bridge-case-v1.json的手算预期，再将D02已保存的四条作者decode映射到其原注册ID。f56d14终态exit0，结果4/90成功、86missing、0/18组、1/72边，符合预期。只S06-Q1的base/repeat两端同时在场；报告5581B/SHAbaf96a5d5bb1691a36288b605ef5a8082c3b3cf817a17748c433dc7554a88dce。这项没有重跑processor或调用模型。
