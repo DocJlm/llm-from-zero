@@ -1,26 +1,26 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：同一完整Goal保持active。本批承接c778b7e80d831612e95240555b623e0670fb90f9，从已完成1607转入1608“声音怎样变成模型输入”。**labs/104-audio-inputs现在已经创建**，不要沿用上批“不存在”的旧状态。当前完成研究起步、前三节候选、13个原创WAV和10组CPU检查；未正式接1608，网站仍232内容页+7导航。后续语音理解/生成、codec、扩散/流匹配/图像视频、第17编及家族/通读/完整首版总验收仍未完成，范围不缩减。
+> **2026-10-16续作定位**：完整Goal active。本批承接a6902b56940636acac2e1d96767f3f2e7983aac6，完成1608候选第4节及Lab104 B层有限实现。当前候选只有导语/第1—4节，**第5—9节、六完整答案/交互/正式接入未完成**；网站仍232内容页+7导航。下一步读wav2vec2和codec采用一手资料，推进连续编码/离散表示与后五节；不要重做已经闭合的重采样或原版前端检查。整书17方向、家族、原文精读和后续多模态范围不缩减。
 >
-> 直接先读research/reading/multimodal-audio-inputs-intake-design-v1.md、labs/104-audio-inputs/DESIGN.md和research/audio-inputs-intake-receipt-v1.json。下一步固定真重采样来源/滤波器及Whisper mel矩阵，做最小无权重前端桥接；再读wav2vec2/codec采用原文，补第4—9节、六完整答案和交互。不要重新生成已冻结13个WAV，也不要重跑已通过10组或旧Lab102/103来制造进度。
+> 先读research/reading/multimodal-audio-inputs-intake-design-v1.md的现状和research/reading/multimodal-audio-frontend-v1.md。新接收记录research/audio-inputs-frontend-acceptance-v1.json绑定本批源/文档/产物；这是B层限定接收，不是完整1608验收。labs/104-audio-inputs已经有A/B实现，不能沿用旧“不存在”或“B未实现”的状态。C连续/codec、D可选真实模型仍只有设计，默认无GPU费用不是阻塞。
 >
-> 候选research/reading/multimodal-audio-inputs-course-candidate.md为19731B/SHA05749aba3f1ca1c17211bad4b73e5139d0881f36d716bc60f0b429be358f959f，partial_draft，仅导语/第1—3节。3de39d使用站点现有MarkdownIt+KaTeX+checkMathOutput静态渲染48公式/16显示式/3节无错误，报告research/audio-inputs-candidate-static-v1.json。这不是完整章审校、站点构建或浏览器验收。本批没有改正式docs/导航/前端。
+> 候选multimodal-audio-inputs-course-candidate.md29666B/SHA25058e3916e73fd815f6e3ef25bc99acdf9f10af2a2febbf3a1a49ba6dafeffe，partial_draft。第4节六小节解释频带矩阵/作者2x4手算、log地板/全局max、补值层次/dtype/MFCC；第2.2新增实际抗混叠、边界延拓和ceil长度。ba518b现有MarkdownIt/KaTeX/checkMathOutput静态渲染71公式/22显示/4节无错，报告audio-inputs-candidate-static-v2.json；不是站点构建/浏览器验收。本批没有改正式docs/导航/前端。
 >
-> Whisper固定ICML2023正式PDF27页，823459B/SHA84496ed07ac01bf3d00866a1934f81173ddbba99f7488de59bb8ae3b28f0f85e。本批**只完整读页1—4、14、27文字并亲看六页图**，含图1、表5/15—18；A.2只读第14页部分。其余5—13、15—26未读，标题定位/生成文本不计通读。初次合并输出截断3—4页，132627重新读，页图纠正220为2^20。使用PDF阅读流程。快照.references/multimodal-audio/whisper不提交；manifest/限定笔记/JSONL均为multimodal-audio-whisper-v1。
+> FRONTEND_SPEC_V1.md在两组处理运行前落盘，阈值未按结果修改。resample_probe.py在9f4706 exit0通过8组，23数据+report，2ec75b全文读数。实际默认Python3.13.7/NumPy1.26.4/SciPy1.16.3；固定Kaiser5、axis0/float64、zero延拓。R01 3k/8k→16k内部误差0.0009958358732445882/边界0.33899079204380755。R03 48k的1k+12k降16k，直接抽点4k幅度0.25→滤波0.00010152185407614023，内部相对-67.82760936135232dB；1k0.2502433776585941。R04 48001→16001点差41.67微秒。R06常数33点降3，zero/line首值0.6667676955922962/1.0000000000000002；不把时间对齐当幅度恒等。R07显式插零/卷积参考最大差0，R08比例/显式FIR差0，R09 41/61tap身份保存。
 >
-> GitHub API当前release v20250625→31243bad24cc746f07d4c8bfdd2d974872cb1803，查询时main86098128c0b4f24f0e2aa2994de830614b474227；不混为同一版本。audio.py1—157/model.py1—345/README1—160/LICENSE1—21全文静态读。transcribe只1—60/120—168/226—288，tokenizer只200—212/330—395。PyTorch2.9 STFT/Hann正文和Conv1d形状公式已限定读。尚未取mel矩阵/权重、未执行Whisper/FFmpeg/实际重采样；模型配置80/128具体适用须后核。
+> whisper_frontend_probe.py执行**原audio.py**，私有命名空间只提供原utils.exact_div24—26，未执行原包__init__。bd5e02/session39956经94a52e仍活只同句柄等待，1109f7终态exit0，13组全部通过，26压缩数组+report/version；ad4b13完整读实际返回/异常。既有.venv-resolution实际引用.venv-dense的CPU Torch2.9.1+cpu/NumPy2.3.5，不与SciPy环境混写。没有权重/编码器/ASR/codec/GPU/听感。
 >
-> 关键边界已记：数组分支不检查采样率/声道；STFT[..., :-1]去时间末帧；3000输入帧经卷积是1500连续位置，时间戳字典1501符号，不等于文本或codec token。log功率公式不是[-1,1]硬限幅，全局max可能耦合直接堆叠批次；本批只是作者功率数的NumPy代数验证。README先pad波形与transcribe整段加零求mel再切片不同；20ms位置网格不代表20ms流式延迟；AudioEncoder不接受随意添加的length mask。
+> F02文件/显式PCM float32路径相同mel差0；F03原8k文件真实转16k后100帧、直接数组仅50帧。F04此反相材料经当前FFmpeg下混0，不能泛化所有系数。F05真80/128x3000。F06 0/200点真实RuntimeError，201点80x1；F07静音均-1.5；F08 x/-x特征差0。F09安静单独/混批差0.9396518468856812，整段后续响声对前20:80内部帧同差。F10 int16/float64报错，NaN/Inf返回全8000非有限；[2,16000]当批次，[16000,2]报反射长度错；包装器六种拒绝且不承诺能由dtype证明尺度。F11波形补0/特征补0最大差1.2934308052062988，尾部0.5603481531143188。F12 480000/480160→3000/3001帧，1500/1501卷积位置仅推导。F13三mask政策100/97/102，未送入不支持mask的编码器。
 >
-> Datawhale去重map为multimodal-audio-inputs-datawhale-map-v1.json。leedl@42006a081f7bd9b977bd830cc6baa9c83b1dfa07的HW2/HW4 Notebook+PDF共4件hash核与原manifest一致，旧foundations-006/007阅读范围保留，新增唯一全文0；本次只复读HW2 cells8/15与HW4 cells10/12/22。两Notebook分别加载预提取MFCC/mel，不是WAV到特征实现；pad=-20后无mask/mean含pad的教学问题记入长度设计。旧MiniCPM-o六WAV未听，应用/TTS教程不能冒充新论文通读。不扩张到无关产品审计。
+> resample_frontend_bridge.py再读取已保存R01/R03两路径/R04共4条真实重采样输出，显式float64→float32并执行同一原版前端。005ee0/session9276→417540终态exit0，4/4；40abb1读实际值，最大转换误差2.39353095121686e-08，raw80x100/padded80x3000；naive/filtered mel最大差1.695692777633667不是ASR分数。没重跑前两组。fetch_whisper_frontend.py只取4个hash固定的小文件，无权重；b3fe0a仅verify_existing，不冒称新下载测试。
 >
-> Lab104 make_materials.py在18407d exit0生成13个原创PCM16 WAV，PCM载荷合计416410B；analyze_materials.py在b3d15f exit0通过10组，ff3f1d完整读数。默认Python3.13.7/NumPy1.26.4/CPU（与旧venv不同，不混用身份）。结果是改标签1→2秒/1000→500Hz、3k/5k在8k同PCM、反相均值0、全局谱约1.14e-16差而局部400/2000顺序翻转、101/100/98/3000帧计数、端点/削波、log代数和pool均值。没有语音识别/神经模型/听感效果测量；auditory_review=false。
+> 新来源manifest/MD笔记/JSONL为multimodal-audio-frontend-v1。SciPy实际安装源与tag最初hash不同；1247b0证实四文件仅CRLF/LF，保留双原件不改安装。完整读resample_poly3808—4024/firwin253—473/_upfirdn.py全219行/kaiser1185—1304，get_window仅2438—2492；未通读C/Cython/其余依赖。Context7目录只有1.16.1且返回含main片段，仅作定位；web打不开1.16.3API，实际源/tag证据已闭合。mel资产4271B/SHA7450ae70723a5ef9d341e3cee628c7cb0177f36ce42c44b7ed2bf3325f0f6d4c已真加载80/128x201，librosa生成版本未知。librosa0.11.0仅API文字/示例，未执行/看外图。FFmpeg N-116328-gfa5a605542-20240718二进制/版本绑定，官方仅5.7参数，不是实现通读。上游快照.references不提交。
 >
-> research/audio-inputs-material-freeze-v1.json绑定2脚本、materials/reference-v1的manifest+13WAV、results/reference-v1/checks.json共17文件。6ec9f4复核17身份、10上游文件/6页图身份、2脚本AST、结果与候选hash一致，不重跑实验。README/DESIGN已给CPU无权重、可选CPU/单GPU/多GPU独立分片、错误/长度/计时/合并完整设计，B/C/D层未执行。全部本批工具终态，无待轮询句柄或新预览。
+> a62ad8核53新数据文件字节及数组hash/shape/dtype、旧A层17冻结文件不变、4新脚本AST、10来源和4tag换行规范比较、71数学。新25组为8+13+4，不能算整章/整书验收。新numerical-extracts保存第0/39/79bank行及R03直接抽点1k幅度0.24999851144292642，只有只读提取。所有本批进程均终态，无待轮询句柄/新预览。
 >
-> 1607已完成的正式页visual-evidence-evaluation.md及七组件/九节六解答/两次构建/手机桌面浏览器验收保留；身份与详细限制查research/evidence-course-integration-v1.json（SHA2ee060505fb066130908a44a862fc7589803c6e98f037ad7d3662787d2e58581）及相关作者/浏览器报告。复制只确认写入UI，未完成逐字剪贴板回读，不扩大旧结论。旧预览已停止，4297之前核0监听。
+> 上批A层13原创PCM16 WAV/10CPU组及audio-inputs-material-freeze-v1.json不改；无新Datawhale唯一全文。Whisper ICML2023 PDF27页823459B/SHA84496ed07ac01bf3d00866a1934f81173ddbba99f7488de59bb8ae3b28f0f85e仍只读页1—4/14/27文字+页图，其余21页未读；不要把本批前端执行冒称新论文全文。audio.py/model.py/README/LICENSE旧全文范围与transcribe/tokenizer限定行见multimodal-audio-whisper-v1台账。Datawhale四件去重/定点复读和未听MiniCPM-o音频范围维持，不重做无关应用审计。
 >
-> 15编独立审阅已完成；16编没有新增代理范围。本批f47c7b确认DocJlm/llm-from-zero仍PRIVATE/main。按既有授权持续commit/push私有备份，仓库公开/Pages仍须完整首版验收后。全书Goal没有complete/paused/blocked。下方保留历史迁移记录。
+> 1607正式九节六答案七组件与本地网页验收已完成；详见research/evidence-course-integration-v1.json及作者/浏览器报告，不重跑旧Lab102/103。15编独立审阅已完成，16编没有新代理范围。75e10f确认DocJlm/llm-from-zero仍PRIVATE/main；按既有授权持续commit/push私有备份。完整首版内容/阅读/实验设计/验证齐全后才公开和上Pages，Goal未complete/paused/blocked。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

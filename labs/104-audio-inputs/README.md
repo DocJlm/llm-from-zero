@@ -2,7 +2,7 @@
 
 先观察一个可检查的现象：`tone_1k_16k.wav` 与 `relabel_8k.wav` 的PCM载荷完全相同，后者只改文件头里的采样率。重新读文件后，时长从1秒变成2秒，按各自采样率解释的DFT主峰从1000Hz变成500Hz。给数组换标签不会替你完成重采样。
 
-本实验是1608的配套，当前完成**原创基础材料与CPU数值检查**。真实重采样、固定Whisper前端桥接、连续/离散音频表征比较尚在制作。完整计划见 [DESIGN.md](DESIGN.md)。此处保存程序实际输出；没有声称跑了语音识别、听感评价或声码器。
+本实验是1608的配套，当前完成**原创基础材料、真实重采样、固定Whisper前端及两者的连接**。连续/离散音频表征比较尚在制作。完整计划见 [DESIGN.md](DESIGN.md)。此处保存程序实际输出；没有声称跑了语音识别、听感评价或声码器。
 
 ## 已有文件
 
@@ -44,3 +44,40 @@ WAV可以供读者自行试听，但本批记录 `auditory_review=false`；程�
 素材和生成/分析代码是本书原创。Hann/STFT计数的对照使用 [PyTorch 2.9 STFT](https://docs.pytorch.org/docs/2.9/generated/torch.stft.html) 与 [Hann window](https://docs.pytorch.org/docs/2.9/generated/torch.hann_window.html) 的明确参数约定；代码用NumPy独立实现，不假装具有库全部功能。
 
 B09采用 [Whisper固定release audio.py](https://github.com/openai/whisper/blob/31243bad24cc746f07d4c8bfdd2d974872cb1803/whisper/audio.py#L154-L157) 的数学操作，在作者给定功率上用NumPy演算。上游代码MIT，本批没有把整份上游代码复制进Lab。原快照、SHA和限定阅读范围见 `research/manifests/multimodal-audio-whisper-v1.json` 与 `research/reading/multimodal-audio-whisper-v1.md`。
+
+## 真重采样与原版前端
+
+新增的执行前规格为 [FRONTEND_SPEC_V1.md](FRONTEND_SPEC_V1.md)。本阶段8组重采样、13组原版前端、4条保存结果连接全部通过，记录分别在`results/resample-v1/report.json`、`results/frontend-v1/report.json`和`results/resample-frontend-v1/report.json`。原A层不重跑、不覆盖。
+
+| 路径 | 实际做了什么 | 需要的工具 |
+|---|---|---|
+| `resample_probe.py` | 固定FIR真重采样，比较抽点、边界延拓、长度取整和显式卷积参考 | SciPy1.16.3、NumPy |
+| `whisper_frontend_probe.py` | 校验原audio.py/utils三行helper/mel矩阵/许可后，在隔离包名下执行原前端 | CPU Torch、NumPy、FFmpeg、固定源文件 |
+| `resample_frontend_bridge.py` | 读取已保存的实际重采样数组，显式float64→float32，再取raw/padded特征 | 同一固定前端；不再重跑重采样 |
+
+先取得四个小型前端源文件和许可；获取脚本仅使用Python标准库，不下载模型权重。已有文件必须与固定SHA一致，否则拒绝覆盖。
+
+```powershell
+python -X utf8 labs/104-audio-inputs/fetch_whisper_frontend.py --out .references/multimodal-audio/whisper/code
+```
+
+在装有SciPy1.16.3与NumPy的环境运行重采样，在装有CPU Torch与NumPy、PATH可找到FFmpeg的环境运行前端。下面每个输出目录都应是新的；两个环境也可以是一个同时满足依赖的环境，但应保留它自己生成的版本记录。
+
+```powershell
+python -X utf8 labs/104-audio-inputs/resample_probe.py --materials labs/104-audio-inputs/materials/reference-v1 --out labs/104-audio-inputs/results/my-resample
+python -X utf8 labs/104-audio-inputs/whisper_frontend_probe.py --source-root .references/multimodal-audio/whisper/code --materials labs/104-audio-inputs/materials/reference-v1 --out labs/104-audio-inputs/results/my-frontend
+python -X utf8 labs/104-audio-inputs/resample_frontend_bridge.py --source-root .references/multimodal-audio/whisper/code --resample-results labs/104-audio-inputs/results/my-resample --out labs/104-audio-inputs/results/my-bridge
+```
+
+这次重采样报告记录Python3.13.7/NumPy1.26.4/SciPy1.16.3；原版前端报告记录Python3.13.7/NumPy2.3.5/Torch2.9.1+cpu。跨环境的连接保留源数组身份和类型转换误差，不假装它们出自同一环境。下载器本批校验的是已存在的四个原件，没有为此重复下载。
+
+读结果时，注意以下区别：
+
+- 内部误差与边界误差分开。3k音调升采样的内部最大绝对误差约0.000996，边界约0.338991；有限输入的零延拓并不保证端点幅值保持。
+- 48k混合音降至16k时，直接抽点产生4k折回；固定滤波后这项幅度在指定内部区间下降约67.83dB。它是材料/参数特定的观察。
+- 48001点降3倍得到16001点；不能把ceil舍入导致的小于一个新采样间隔的时长差写成额外录音。
+- 原版前端静音结果是-1.5；NaN/Inf可以传播成整个非有限矩阵，float64也会在当前矩阵乘法处失败。输入包装器拒绝这些情况，原始返回/异常仍保留。
+- 原版前端的全局截断会让安静片段受同次调用里的响片段影响；同shape的波形补零和特征补0也有明显差异。保存差值不等于测了模型识别效果。
+- `resample_frontend_bridge.py`的4条连接保留16000/16001的有效采样数、100个raw帧和补波形后的3000帧；没有运行编码器。三种窗口支持mask的100/97/102分别对应不同定义，不是可随意互换的“有效长度”。
+
+新来源/阅读与运行记录见 `research/manifests/multimodal-audio-frontend-v1.json`、`research/reading/multimodal-audio-frontend-v1.md`。SciPy原件保留BSD许可及上游子文件声明；Whisper原件保留MIT。依赖源快照仍在`.references/`，不随仓库提交。实际生成的原创数组、处理结果与校验值保留在Lab。

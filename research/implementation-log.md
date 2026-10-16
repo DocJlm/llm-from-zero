@@ -1802,3 +1802,14 @@ leedl两Notebook/两PDF共4来源hash核对原manifest，映射foundations-006/0
 候选multimodal-audio-inputs-course-candidate19731B/SHA05749aba3f1ca1c17211bad4b73e5139d0881f36d716bc60f0b429be358f959f，导语和1—3节，partial_draft。修写入时inline数学转义，用现有MarkdownIt/KaTeX/checkMathOutput在3de39d渲染48公式/16显示/3节通过；不是浏览器验收。正式docs/前端未改，仍232+7。Lab README/DESIGN给A完成、B真重采样/前端、C连续/codec、D可选CPU至多GPU完整实验设计，后3层未执行。
 
 下一步闭合重采样来源与固定mel矩阵、有限前端桥接，续读wav2vec2/codec采用原文，补4—9/六完整答案/交互/正式接入。Whisper其余21页仍需全文带读；不重读已核六页或旧Lab。receipt绑定10文档/报告身份与真实范围。f47c7b确认PRIVATE/main，按授权持续私有同步；首版未公开，15编独审已闭合，16编未启新代理。所有本批工具终态，HANDOFF历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
+
+
+## 2026-10-16：1608第4节、Lab104真重采样/原版Whisper前端与保存结果连接
+
+承接a6902b56，上一批为实际进展，本批继续B层。先落FRONTEND_SPEC_V1。SciPy1.16.3实际源码限定阅读，四文件hash差由1247b0证实仅CRLF/LF；双原件保留。Context7目录1.16.1且部分片段main，只作入口；官方API页不可达转实际源/tag，不阻塞。完整读resample_poly/firwin/_upfirdn.py/kaiser，get_window限定末段，C/Cython未通读。Whisper只新读exact_div24—26，实际取4271B/mel7450ae70，原audio.py/许可身份沿用；librosa0.11.0只API文字，FFmpeg只参数/实际build行为，范围均写ledger。
+
+9f4706 resample8/8，23产物+report；2ec75b读实际内部/边界误差、-67.8276dB指定折回抑制、48001→16001、zero/line边界差及显式卷积参考。bd5e02/session39956只同句柄观察至1109f7 exit0，原Whisper前端13/13，26数组+report/version；ad4b13完整读，静音-1.5、全局max影响0.93965、非法dtype/NaN/布局、补值层次差1.29343、mask100/97/102。前端隔离原包名执行原audio.py和exact_div，未加载权重/模型。实际SciPy环境NumPy1.26.4与TorchCPU环境NumPy2.3.5分别记录。
+
+005ee0/session9276→417540 exit0，保存的SciPy输出4条连接到同一原前端，float64→float32最大误差2.39353e-08，raw80x100/padded80x3000；40abb1核读，不重跑8/13。取得源文件的标准库helper在b3fe0a只校验4既有原件，未声称网络下载分支被执行。53新数据身份/数组、旧17冻结文件、4AST、10源+4tag、新candidate均a62ad8通过；接收绑定71文件，旧A层/旧Lab未重跑。
+
+候选前4节29666B/SHA25058e3916e73fd815f6e3ef25bc99acdf9f10af2a2febbf3a1a49ba6dafeffe。第4节六小节矩阵/手算/log/批次范围/padding/dtype/MFCC，第2.2加入实际重采样与ceil边界。ba518b静态71公式/22显示/4节通过，非构建/浏览器。README/DESIGN/intake更新到A/B有限完成。下一步wav2vec2/codec原文与第5—9节、六答案/交互，Whisper余21页未读。无新Datawhale全文、模型/GPU/付费API/听感/公开；站点仍232+7。75e10f PRIVATE/main，持续私有同步；所有本批句柄终态，Goal active，HANDOFF历史尾hash保持。
