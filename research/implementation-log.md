@@ -2049,3 +2049,14 @@ be0384核0a5319b4=origin/main且洁净，上一批第7节已提交为实际进�
 C的spec8140B/SHA1dae7e64b9843ffd3f55417a1d3f2719b62e26cceb287835e7e6704f426d96ac与input24820B/SHA76b1acf85512a09d1ac9c3cae8a3f122478944d330385fbbdbbe73d840d8c00c冻结；d1593e读完整规格，0f45c1保存12材料、25作者状态记录含重试、16评分槽9值，C01—C12及26非法项。aa9294仅41材料算术检查通过，未运行C程序/空边界/拒绝入口。保持actual_results=null，不虚构真人MOS、模型日志或时延。下一步独立实现只收payload的统计模块与probe，再首次完整运行，禁止反改expected迎合结果。
 
 README/DESIGN/制作路线/限定审读与HANDOFF更新，12558B历史尾保持原SHA。原A1/A2/B未改/重跑；234+7正式站点未构建/公开。第9节/D、六答案、全章审校/交互/正式集成与全书余项继续，Datawhale新增0，无新代理/权重/真人音频/GPU/云费用，完整Goal active。
+
+
+## 2026-10-16：Lab106 C首轮12组及另七边界
+
+ad5864核86bc8606=origin/main且洁净，上一批第8节/C冻结为实际进展。本批新增quality_coverage.py417行20087B（4fa25efae1313433759c40fd5880c63b6a32b44a99841358fd191148b6910d79）和probe310行16572B（b9cba1174f22c933e0356f23ad14e4292543ba6bb7d5121a77c0f4f76e0939b4），b93366/f958b3全文读并语法检查。a5b045首次12/12、26非法变异拒绝，report25517B/SHA0fc7678b3ceec5ae223c2b783c324bbbf37e29ce139fd810cb517c01a781fc6d；records99598B/SHA2e8cf9144f46245a6791cdb8ff585c2070f3cd6e03f0acd0180249a27bbe8b57，原输入副本保持。Python3.13.7标准库，精确Fraction串与null。
+
+2ab797复核源/冻结输入/产物与逐组状态，24槽位/22TTS选择/16评分槽/3配对完整保存。首轮16/22与重试18/22分开，A行均4.2而材料3；未知评分边界、偏好有效/非平局、空参考插入/微宏WER、首音覆盖/最近秩、错误词/区间并集各保留分母。独立小DP核三份手给编辑总数、逐毫秒集合核并集，未进行ASR/真人听评。
+
+审读定位原材料未触发七分支，2ab797先冻结quality-boundaries-inputs-v1.json7803B/SHA5057136712c5e5b350eee050ad5b2322ade7c11019e5451aa2a4ca7501dd980f及收据；新增84行4213B补充probe，b4a132全文读/编译，d17ff1首次7/7。report64854B/SHAd7e835160a8e5b45fe865623e2ad085b03b333d1f1259163a1196bfa2c4b0d99，records325826B/SHA8f7077bbbfaf784c51600edb5ddd3544a1c8a26089451759e7e6042a2be4c87e；不可评/全缺/空参考/全平局/零时刻/相邻/跨尝试配对均核对，主代码与原12结果未改未重跑。
+
+3d6c25两CLI共六保护入口拒绝通过，原六产物身份不变，未启动统计；旧规格/输入/41材料核对不回写。b10d55核候选只改状态、读者正文与父逐字一致，119169B/SHAff86c999ce086d9f5424f80a36451e84c9507bef2d28343f2b5175a723a4645f，沿用406ccf静态。README/DESIGN/制作路线/检查笔记/HANDOFF更新，历史12558B尾保持。ba21a6核PRIVATE/main，下一步第9节/D完整资源方案，再六答案/全章与整书余项；234+7站点未构建公开，本批上游/Datawhale新增0，无代理/权重/真实音频/GPU/费用，Goal active。

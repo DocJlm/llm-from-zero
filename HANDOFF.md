@@ -1,16 +1,22 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：完整Goal active。本批完成1610第8节质量评测十二小节，现导语与第1—8节共76小节候选；新读两份正式论文12页全文/原图，五页旧评测仅复核。Lab106 C规格/作者输入已冻结，**尚未实现或运行**，第9节/D、六完整答案、全章审校/交互/正式集成仍待。A1/A2各13/13、B首次15/15及另14边界保持原件未重跑。be0384核父0a5319b4ee65991851ba9c539e1b98a8ceec4ffb=origin/main且洁净；最新提交以git核验，持续私有备份，不公开Pages。
+> **2026-10-16续作定位**：完整Goal active。本批完成Lab106 C原创实现，a5b045首次12/12含26拒绝；另2ab797冻结七项边界后d17ff1首次7/7。主代码与原12组未改未重跑。1610仍导语与第1—8节共76小节候选，**第9节/D完整实验设计、六完整答案、全章审校/交互/正式集成仍待**。A1/A2/B原件保持。本批无新增正文或上游阅读。ad5864核父86bc86060e08b67d088ffbe80b2ba6d6cdc9bf84=origin/main且洁净，ba21a6核PRIVATE/main；最新提交以git核验。持续私有备份，不公开Pages。
 >
-> 下一步读research/speech-generation-quality-spec-acceptance-v1.json、reading/multimodal-speech-generation-quality-chapter-check-v1.md和labs/106-speech-generation/QUALITY_COVERAGE_SPEC_V1.md、quality-coverage-inputs-v1.json，**独立实现C analyze(payload)与probe并首次运行C01—C12/26非法项**。计算模块不读expected；新结果目录拒绝覆盖，原输入/SHA/环境/实际值/选择尝试/分母/失败均保存。41条材料检查不是C程序通过。之后第9节/D固定真实模型与CPU至多GPU完整设计、六答案及全章审校/交互；视频、扩散/流匹配、统一模型、第17编、家族/原文及最终公开范围不缩减。
+> 下一步读research/speech-generation-quality-acceptance-v1.json、reading/multimodal-speech-generation-quality-check-v1.md、course-candidate和intake-design-v1，**推进第9节与D完整资源方案**。先核当前官方候选的模型/codec/文字前端、权重资产/许可/固定版本及CPU与GPU实际支持，再确定原创中英/长短句/数字/韵律/干预材料、预处理、随机种子、资源与计时协议。Qwen3-TTS仍只入口/摘要/片段，不能称已读或已选后端。默认不下权重、不租GPU；单卡/多卡独立请求、模型并行、微调训练分别设计。之后六答案和全章审校/交互，整书视频、扩散/流匹配、统一模型、第17编、家族/原文及最终公开范围保留。
 >
-> 当前候选research/reading/multimodal-speech-generation-course-candidate.md119160B/SHA77ef46f32a370672f20b23f80dc1a0a0cea60f7200136c902ac5bc05d273f2da。406ccf严格KaTeX/Markdown核8节76小节、311公式/81显示、10代码块/44表/57外部正文链接，2先修/5相关/3跨章目标存在、零warning；前七节读者正文与父一致。6e757b/b61993读新正文，d1593e读C完整规格。正式1610文件仍不存在，234内容页+7导航/最后正式1609提交53f4013d保持，未构建或做浏览器验收。
+> 候选research/reading/multimodal-speech-generation-course-candidate.md119169B/SHAff86c999ce086d9f5424f80a36451e84c9507bef2d28343f2b5175a723a4645f。b10d55核仅制作状态改变，读者正文与父逐字一致；沿用406ccf的8节76小节、311公式/81显示、10代码块/44表/57外链、2先修/5相关/3内链零warning静态。本批不构建/浏览器验收；正式1610仍不存在，234内容页+7导航、最后正式1609提交53f4013d保持。
 >
-> C执行前原件：QUALITY_COVERAGE_SPEC_V1.md8140B/SHA1dae7e64b9843ffd3f55417a1d3f2719b62e26cceb287835e7e6704f426d96ac；quality-coverage-inputs-v1.json24820B/SHA76b1acf85512a09d1ac9c3cae8a3f122478944d330385fbbdbbe73d840d8c00c。12材料/A-B两符号系统，24首轮槽位、23首轮状态记录/22已开始、25总状态记录含2重试；16评分槽/9作者值/7缺失，偏好8、编辑计数3、时刻6、错误标注3。actual_results=null，没有真人评分、识别器、音频或设备实测；quality_coverage.py/probe与results/quality-coverage-v1尚不存在。
+> C冻结原件保持86bc8606：QUALITY_COVERAGE_SPEC_V1.md8140B/SHA1dae7e64b9843ffd3f55417a1d3f2719b62e26cceb287835e7e6704f426d96ac；quality-coverage-inputs-v1.json24820B/SHA76b1acf85512a09d1ac9c3cae8a3f122478944d330385fbbdbbe73d840d8c00c。12材料、24首轮槽位/23有记录/22已开始、25总记录含2重试，16评分槽/9作者值；actual_results仍null，真实程序结果另存。旧aa9294的41条材料核对不回写为运行。
 >
-> C预期范围：C01完整清单，C02 TTS分层覆盖，C03最多两次取最早完整，C04评分权重，C05显式配对，C06eligible/missing/unavailable与未知范围，C07偏好分母/顺序，C08计数WER/空参考，C09最近秩与首音覆盖，C10错误词去重/并集，C11空数据，C12共26非法变异。aa9294仅41材料算术通过，receipt5521B/SHA05c7a1f224d43aac312bbe90537b5dfe47abffcd3385114086fa8f79a918bfdb，未执行C11/26拒绝。首轮TTS每系统8/11、重试政策9/11；A行均值4.2/材料3、B均3.5；3配对差−1/−1/2，按对0/按材料.5。未知范围A[3,4.5]/B[2.25,4.25]、差[-2.25,1.25]不是CI；全有音频P50/95=60/200，完整子集40/60。三个标注对应2/5词、时间并集300ms/1000；正文只举前两区间200ms，别混同。
+> C实现quality_coverage.py417行/20087B/SHA4fa25efae1313433759c40fd5880c63b6a32b44a99841358fd191148b6910d79；probe310行/16572B/SHAb9cba1174f22c933e0356f23ad14e4292543ba6bb7d5121a77c0f4f76e0939b4，b93366/f958b3全文静态读与语法检查。a5b045首次12/12：report25517B/SHA0fc7678b3ceec5ae223c2b783c324bbbf37e29ce139fd810cb517c01a781fc6d，normalized-records99598B/SHA2e8cf9144f46245a6791cdb8ff585c2070f3cd6e03f0acd0180249a27bbe8b57。Python3.13.7标准库，Fraction精确串/零分母null；主表、反向呈现、空数据三分析保存，同一首次运行内。26非法变异确实ValueError拒绝，expected未传analyze。
 >
-> 新来源quality-primary-v1 manifest/reading.md/.jsonl：a49943下载/转换Rosenberg2017正式5页227111B/SHAd8bd8a53f2a8fc9efb5a47e6d05ec7e96759500b8cc6073415645594eac9b8de及Pine2025正式7页664192B/SHAc25d1331316aef93e3028f23d7a56a01f0e81b96d3ec47d7cf19fb0967fb30d2。624ea2/742cbb/a04272/8c01bf文字阅读，随后四批看全12原图（参考文字微截断由图补齐）。94dec2落17条记录（12新页+5旧页复核）、28新缓存身份+5旧文本；未读/跑配套代码或音频。MOS量表与权重/听者句子因素分开；不把原文参数方法批评、秩校正或按一致性删人照抄通则。用途与位置诊断不等人群统计，合议不是独立票，AWErr非编辑WER。ITU P.808仅入口发现未读标准；Datawhale新增0。
+> C结果采用：首轮TTS16/22、最多两次18/22，原错误保留；A按行21/5/按材料3、B均7/2；三差−1/−1/2来自两材料两听者，按对0/按材料1/2；评分产出2/9与首轮完整8分开。缺评分A[3,9/2]/B[9/4,17/4]、差[−9/4,5/4]不是CI。偏好B4/7有效、2/3非平局、半平局9/14；含空参考插入WER4/10、非空2/10/句均5/16。首音4/6，最近秩60/200，完整子集40/60；3标注/2错误词/并集300ms，独立小DP与逐毫秒集合核对。都是作者输入的程序结果，非模型/真人听感/设备测量。
+>
+> 补充先2ab797冻结quality-boundaries-inputs-v1.json7803B/SHA5057136712c5e5b350eee050ad5b2322ade7c11019e5451aa2a4ca7501dd980f及boundaries-spec-v1.json1494B/SHA3fe28374b8d10e7cb6c9d7c5462f81db60e3b793a43c8fb7bfa933847839bae3；quality_boundaries_probe.py84行4213B/SHA862a4a432a8b5c49d1459d0087872dbf685f33c73407d7a6b5d4a222166582fc，b4a132全文读/编译。d17ff1首次7/7，report64854B/SHAd7e835160a8e5b45fe865623e2ad085b03b333d1f1259163a1196bfa2c4b0d99，records325826B/SHA8f7077bbbfaf784c51600edb5ddd3544a1c8a26089451759e7e6042a2be4c87e。覆盖不可评/缺评分、全缺、空参考插入、全平局、首音0、相邻并集、第二尝试不替换原配对；非全部组合穷举。
+>
+> 3d6c25核主/补充两个CLI各拒绝已有目录/仓库外/-O，共六次，均在统计前拒绝且原六产物SHA不变；cli-check-v1.json5977B/SHA3c5368ac88064113fd863fe07ccdbada63b46740d0f4714364897adc11b387f6。当前首轮1/最多2、A-B偏好、整数1…5为有限作者合同；实际error曾产音频等不在此材料合同，不能当通用生产采集标准。无需重跑A1/A2/B/C。
+>
+> 前批来源quality-primary-v1 manifest/reading.md/.jsonl：a49943下载/转换Rosenberg2017正式5页227111B/SHAd8bd8a53f2a8fc9efb5a47e6d05ec7e96759500b8cc6073415645594eac9b8de及Pine2025正式7页664192B/SHAc25d1331316aef93e3028f23d7a56a01f0e81b96d3ec47d7cf19fb0967fb30d2。624ea2/742cbb/a04272/8c01bf文字阅读，随后四批看全12原图（参考文字微截断由图补齐）。94dec2落17条记录（12新页+5旧页复核）、28新缓存身份+5旧文本；未读/跑配套代码或音频。MOS量表与权重/听者句子因素分开；不把原文参数方法批评、秩校正或按一致性删人照抄通则。用途与位置诊断不等人群统计，合议不是独立票，AWErr非编辑WER。ITU P.808仅入口发现未读标准；Datawhale新增0。
 >
 > 第7节采用：双向通路≠接话决策；AEC请求≠效果，VAD≠打断命令；VAP四bin总2秒/双方8位256状态，2022混合单声道+VA与2023双声道分开。作者A/B联合分布同边缘0.5而重叠概率不同；两动作成本给阈值C_I/(C_I+C_W)。静态Moshi客户端丢旧缓冲会推进timeInStream但不增加actualAudioPlayed，需保留已播/跳过区间。按generation隔离迟到解码、设备已提交与模型取消分开；改转写不自动回退KV/codec，也不撤销已执行工具动作。
 >
@@ -58,7 +64,7 @@
 >
 > Tacotron2v2五页/FS2v8十五页此前文字与原图全读，classical-v1 manifest/reading记录42身份/20观察。FS2会议版403、EnCodec正式TMLR对照未完成；不盲重试旧403/429。FS2附录C逆式/轴/资源疑点不由A1解决。Qwen3-TTS2601.15621v1仍仅入口/摘要/片段，D后端未选。Datawhale本批新增全文0，旧DeepCastAgent映射保持；不因已读工具教程扩张本书范围。
 >
-> 1609完整证据research/asr-integration-v1.json，Lab105 A/B/C冻结、D12材料9条件设计无模型。当前命令终态，无预览/浏览器/待轮询进程；无新16编代理、权重/真人音频/GPU/云费用。本批新增第8节来源/正文和C执行前材料检查，A1/A2/B及上游程序未执行。持续私有commit/push，Goal不complete/paused/blocked。下方保留历史迁移记录。
+> 1609完整证据research/asr-integration-v1.json，Lab105 A/B/C冻结、D12材料9条件设计无模型。当前命令终态，无预览/浏览器/待轮询进程；无新16编代理、权重/真人音频/GPU/云费用。本批执行C作者表统计程序；A1/A2/B及上游程序未执行，Datawhale/上游新增阅读0。持续私有commit/push，Goal不complete/paused/blocked。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

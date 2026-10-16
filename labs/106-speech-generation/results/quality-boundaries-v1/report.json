@@ -1,0 +1,2534 @@
+{
+  "kind": "authored_quality_boundary_checks_not_listening_or_model_results",
+  "created_at": "2026-10-16T15:11:18.156668+00:00",
+  "environment": {
+    "python": "3.13.7",
+    "dependencies": "standard library only"
+  },
+  "preexecution_receipt": {
+    "path": "research/speech-generation-quality-boundaries-spec-v1.json",
+    "bytes": 1494,
+    "sha256": "3fe28374b8d10e7cb6c9d7c5462f81db60e3b793a43c8fb7bfa933847839bae3"
+  },
+  "frozen_input": {
+    "path": "labs/106-speech-generation/quality-boundaries-inputs-v1.json",
+    "bytes": 7803,
+    "sha256": "5057136712c5e5b350eee050ad5b2322ade7c11019e5451aa2a4ca7501dd980f"
+  },
+  "implementation": [
+    {
+      "path": "labs/106-speech-generation/quality_coverage.py",
+      "bytes": 20087,
+      "sha256": "4fa25efae1313433759c40fd5880c63b6a32b44a99841358fd191148b6910d79"
+    },
+    {
+      "path": "labs/106-speech-generation/quality_coverage_probe.py",
+      "bytes": 16572,
+      "sha256": "b9cba1174f22c933e0356f23ad14e4292543ba6bb7d5121a77c0f4f76e0939b4"
+    },
+    {
+      "path": "labs/106-speech-generation/quality_boundaries_probe.py",
+      "bytes": 4213,
+      "sha256": "862a4a432a8b5c49d1459d0087872dbf685f33c73407d7a6b5d4a222166582fc"
+    }
+  ],
+  "checks": [
+    {
+      "id": "S01",
+      "name": "unavailable_stimulus_is_not_missing_rating",
+      "expected": {
+        "missing": {
+          "planned": 17,
+          "eligible": 16,
+          "unavailable": 1,
+          "observed": 9,
+          "missing": 7,
+          "per_system": {
+            "A": {
+              "planned": 9,
+              "eligible": 8,
+              "missing": 3,
+              "unavailable": 1,
+              "bounds": [
+                "3",
+                "9/2"
+              ]
+            }
+          }
+        }
+      },
+      "passed": true,
+      "observed": {
+        "kind": "authored_quality_tables_not_measurements",
+        "registry": {
+          "materials": 12,
+          "systems": 2,
+          "primary_planned": 24,
+          "primary_recorded": 23,
+          "primary_started": 22,
+          "all_run_records": 25,
+          "retry_records": 2,
+          "primary_statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 2,
+            "missing": 1
+          }
+        },
+        "first_tts": {
+          "planned": 22,
+          "complete": 16,
+          "ratio": "8/11",
+          "statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 0,
+            "missing": 1
+          },
+          "per_system": {
+            "A": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "B": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            }
+          },
+          "strata": {
+            "en": {
+              "planned": 4,
+              "complete": 2,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 2,
+                "truncated": 0,
+                "error": 0,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            },
+            "mixed": {
+              "planned": 2,
+              "complete": 1,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 1,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_basic": {
+              "planned": 8,
+              "complete": 7,
+              "ratio": "7/8",
+              "statuses": {
+                "complete": 7,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_complex": {
+              "planned": 8,
+              "complete": 6,
+              "ratio": "3/4",
+              "statuses": {
+                "complete": 6,
+                "truncated": 2,
+                "error": 0,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            }
+          }
+        },
+        "retry_policy": {
+          "planned_tts": 22,
+          "complete": 18,
+          "ratio": "9/11",
+          "per_system_complete": {
+            "A": 9,
+            "B": 9
+          },
+          "second_attempt_selected": [
+            "M05-A-2",
+            "M06-B-2"
+          ],
+          "original_first_errors_retained": [
+            "M05-A-1",
+            "M06-B-1"
+          ],
+          "no_complete": [
+            "M04-A",
+            "M09-A",
+            "M07-B",
+            "M09-B"
+          ]
+        },
+        "ratings": {
+          "A": {
+            "rows": 5,
+            "items": 2,
+            "total_score": 21,
+            "row_mean": "21/5",
+            "item_mean": "3",
+            "histogram": {
+              "1": 1,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 4
+            },
+            "per_item": {
+              "M01": {
+                "count": 4,
+                "sum": 20,
+                "mean": "5"
+              },
+              "M02": {
+                "count": 1,
+                "sum": 1,
+                "mean": "1"
+              }
+            },
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 2,
+              "all_complete_outputs": 9,
+              "rated_outputs": 2,
+              "rated_output_fraction": "2/9",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 2
+            }
+          },
+          "B": {
+            "rows": 4,
+            "items": 2,
+            "total_score": 14,
+            "row_mean": "7/2",
+            "item_mean": "7/2",
+            "histogram": {
+              "1": 0,
+              "2": 0,
+              "3": 2,
+              "4": 2,
+              "5": 0
+            },
+            "per_item": {
+              "M01": {
+                "count": 2,
+                "sum": 8,
+                "mean": "4"
+              },
+              "M02": {
+                "count": 2,
+                "sum": 6,
+                "mean": "3"
+              }
+            },
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 2,
+              "all_complete_outputs": 9,
+              "rated_outputs": 2,
+              "rated_output_fraction": "2/9",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 2
+            }
+          }
+        },
+        "paired": {
+          "keys": [
+            "M01-R1-naturalness-v1-1",
+            "M01-R2-naturalness-v1-1",
+            "M02-R1-naturalness-v1-1"
+          ],
+          "differences": [
+            -1,
+            -1,
+            2
+          ],
+          "pairs": 3,
+          "items": 2,
+          "listeners": 2,
+          "pair_mean": "0",
+          "item_mean": "1/2",
+          "unmatched_rating_rows": 3
+        },
+        "missing": {
+          "planned": 17,
+          "eligible": 16,
+          "unavailable": 1,
+          "observed": 9,
+          "missing": 7,
+          "per_system": {
+            "A": {
+              "planned": 9,
+              "eligible": 8,
+              "observed": 5,
+              "missing": 3,
+              "unavailable": 1,
+              "bounds": [
+                "3",
+                "9/2"
+              ]
+            },
+            "B": {
+              "planned": 8,
+              "eligible": 8,
+              "observed": 4,
+              "missing": 4,
+              "unavailable": 0,
+              "bounds": [
+                "9/4",
+                "17/4"
+              ]
+            }
+          },
+          "difference_B_minus_A_bounds": [
+            "-9/4",
+            "5/4"
+          ]
+        },
+        "preferences": {
+          "planned": 8,
+          "available": 7,
+          "decisive": 6,
+          "A": 2,
+          "B": 4,
+          "tie": 1,
+          "unavailable": 1,
+          "B_over_available": "4/7",
+          "B_over_decisive": "2/3",
+          "B_plus_half_tie_over_available": "9/14"
+        },
+        "word_errors": {
+          "reference_tokens": 10,
+          "S": 1,
+          "D": 1,
+          "I": 2,
+          "errors": 4,
+          "pooled": "2/5",
+          "nonempty_pooled": "1/5",
+          "nonempty_macro": "5/16",
+          "empty_reference_count": 1,
+          "individual": [
+            "1/2",
+            "1/8",
+            null
+          ]
+        },
+        "latency": {
+          "planned": 6,
+          "with_first_audio": 4,
+          "coverage": "2/3",
+          "complete": 2,
+          "all_audible_p50_ms": 60,
+          "all_audible_p95_ms": 200,
+          "complete_p50_ms": 40,
+          "complete_p95_ms": 60,
+          "no_audio": 2
+        },
+        "annotations": {
+          "annotation_events": 3,
+          "reviewed_words": 5,
+          "error_words": 2,
+          "word_error_fraction": "2/5",
+          "max_severity_words": {
+            "1": 0,
+            "2": 1,
+            "3": 1
+          },
+          "category_counts": {
+            "pronunciation": 1,
+            "duration": 1,
+            "content": 1
+          },
+          "union_ms": [
+            [
+              100,
+              300
+            ],
+            [
+              500,
+              600
+            ]
+          ],
+          "union_duration_ms": 300,
+          "union_fraction": "3/10"
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "name": "all_eligible_ratings_missing",
+      "expected": {
+        "ratings": {
+          "A": {
+            "rows": 0,
+            "row_mean": null,
+            "item_mean": null
+          },
+          "B": {
+            "rows": 0,
+            "row_mean": null,
+            "item_mean": null
+          }
+        },
+        "paired": {
+          "pairs": 0,
+          "pair_mean": null
+        },
+        "missing": {
+          "eligible": 16,
+          "observed": 0,
+          "missing": 16,
+          "unavailable": 0,
+          "per_system": {
+            "A": {
+              "bounds": [
+                "1",
+                "5"
+              ]
+            },
+            "B": {
+              "bounds": [
+                "1",
+                "5"
+              ]
+            }
+          },
+          "difference_B_minus_A_bounds": [
+            "-4",
+            "4"
+          ]
+        }
+      },
+      "passed": true,
+      "observed": {
+        "kind": "authored_quality_tables_not_measurements",
+        "registry": {
+          "materials": 12,
+          "systems": 2,
+          "primary_planned": 24,
+          "primary_recorded": 23,
+          "primary_started": 22,
+          "all_run_records": 25,
+          "retry_records": 2,
+          "primary_statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 2,
+            "missing": 1
+          }
+        },
+        "first_tts": {
+          "planned": 22,
+          "complete": 16,
+          "ratio": "8/11",
+          "statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 0,
+            "missing": 1
+          },
+          "per_system": {
+            "A": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "B": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            }
+          },
+          "strata": {
+            "en": {
+              "planned": 4,
+              "complete": 2,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 2,
+                "truncated": 0,
+                "error": 0,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            },
+            "mixed": {
+              "planned": 2,
+              "complete": 1,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 1,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_basic": {
+              "planned": 8,
+              "complete": 7,
+              "ratio": "7/8",
+              "statuses": {
+                "complete": 7,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_complex": {
+              "planned": 8,
+              "complete": 6,
+              "ratio": "3/4",
+              "statuses": {
+                "complete": 6,
+                "truncated": 2,
+                "error": 0,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            }
+          }
+        },
+        "retry_policy": {
+          "planned_tts": 22,
+          "complete": 18,
+          "ratio": "9/11",
+          "per_system_complete": {
+            "A": 9,
+            "B": 9
+          },
+          "second_attempt_selected": [
+            "M05-A-2",
+            "M06-B-2"
+          ],
+          "original_first_errors_retained": [
+            "M05-A-1",
+            "M06-B-1"
+          ],
+          "no_complete": [
+            "M04-A",
+            "M09-A",
+            "M07-B",
+            "M09-B"
+          ]
+        },
+        "ratings": {
+          "A": {
+            "rows": 0,
+            "items": 0,
+            "total_score": 0,
+            "row_mean": null,
+            "item_mean": null,
+            "histogram": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "per_item": {},
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 0,
+              "all_complete_outputs": 9,
+              "rated_outputs": 0,
+              "rated_output_fraction": "0",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 0
+            }
+          },
+          "B": {
+            "rows": 0,
+            "items": 0,
+            "total_score": 0,
+            "row_mean": null,
+            "item_mean": null,
+            "histogram": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0
+            },
+            "per_item": {},
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 0,
+              "all_complete_outputs": 9,
+              "rated_outputs": 0,
+              "rated_output_fraction": "0",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 0
+            }
+          }
+        },
+        "paired": {
+          "keys": [],
+          "differences": [],
+          "pairs": 0,
+          "items": 0,
+          "listeners": 0,
+          "pair_mean": null,
+          "item_mean": null,
+          "unmatched_rating_rows": 0
+        },
+        "missing": {
+          "planned": 16,
+          "eligible": 16,
+          "unavailable": 0,
+          "observed": 0,
+          "missing": 16,
+          "per_system": {
+            "A": {
+              "planned": 8,
+              "eligible": 8,
+              "observed": 0,
+              "missing": 8,
+              "unavailable": 0,
+              "bounds": [
+                "1",
+                "5"
+              ]
+            },
+            "B": {
+              "planned": 8,
+              "eligible": 8,
+              "observed": 0,
+              "missing": 8,
+              "unavailable": 0,
+              "bounds": [
+                "1",
+                "5"
+              ]
+            }
+          },
+          "difference_B_minus_A_bounds": [
+            "-4",
+            "4"
+          ]
+        },
+        "preferences": {
+          "planned": 8,
+          "available": 7,
+          "decisive": 6,
+          "A": 2,
+          "B": 4,
+          "tie": 1,
+          "unavailable": 1,
+          "B_over_available": "4/7",
+          "B_over_decisive": "2/3",
+          "B_plus_half_tie_over_available": "9/14"
+        },
+        "word_errors": {
+          "reference_tokens": 10,
+          "S": 1,
+          "D": 1,
+          "I": 2,
+          "errors": 4,
+          "pooled": "2/5",
+          "nonempty_pooled": "1/5",
+          "nonempty_macro": "5/16",
+          "empty_reference_count": 1,
+          "individual": [
+            "1/2",
+            "1/8",
+            null
+          ]
+        },
+        "latency": {
+          "planned": 6,
+          "with_first_audio": 4,
+          "coverage": "2/3",
+          "complete": 2,
+          "all_audible_p50_ms": 60,
+          "all_audible_p95_ms": 200,
+          "complete_p50_ms": 40,
+          "complete_p95_ms": 60,
+          "no_audio": 2
+        },
+        "annotations": {
+          "annotation_events": 3,
+          "reviewed_words": 5,
+          "error_words": 2,
+          "word_error_fraction": "2/5",
+          "max_severity_words": {
+            "1": 0,
+            "2": 1,
+            "3": 1
+          },
+          "category_counts": {
+            "pronunciation": 1,
+            "duration": 1,
+            "content": 1
+          },
+          "union_ms": [
+            [
+              100,
+              300
+            ],
+            [
+              500,
+              600
+            ]
+          ],
+          "union_duration_ms": 300,
+          "union_fraction": "3/10"
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "name": "only_empty_reference_with_insertions",
+      "expected": {
+        "word_errors": {
+          "reference_tokens": 0,
+          "I": 2,
+          "errors": 2,
+          "pooled": null,
+          "nonempty_pooled": null,
+          "nonempty_macro": null,
+          "empty_reference_count": 1,
+          "individual": [
+            null
+          ]
+        }
+      },
+      "passed": true,
+      "observed": {
+        "kind": "authored_quality_tables_not_measurements",
+        "registry": {
+          "materials": 12,
+          "systems": 2,
+          "primary_planned": 24,
+          "primary_recorded": 23,
+          "primary_started": 22,
+          "all_run_records": 25,
+          "retry_records": 2,
+          "primary_statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 2,
+            "missing": 1
+          }
+        },
+        "first_tts": {
+          "planned": 22,
+          "complete": 16,
+          "ratio": "8/11",
+          "statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 0,
+            "missing": 1
+          },
+          "per_system": {
+            "A": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "B": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            }
+          },
+          "strata": {
+            "en": {
+              "planned": 4,
+              "complete": 2,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 2,
+                "truncated": 0,
+                "error": 0,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            },
+            "mixed": {
+              "planned": 2,
+              "complete": 1,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 1,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_basic": {
+              "planned": 8,
+              "complete": 7,
+              "ratio": "7/8",
+              "statuses": {
+                "complete": 7,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_complex": {
+              "planned": 8,
+              "complete": 6,
+              "ratio": "3/4",
+              "statuses": {
+                "complete": 6,
+                "truncated": 2,
+                "error": 0,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            }
+          }
+        },
+        "retry_policy": {
+          "planned_tts": 22,
+          "complete": 18,
+          "ratio": "9/11",
+          "per_system_complete": {
+            "A": 9,
+            "B": 9
+          },
+          "second_attempt_selected": [
+            "M05-A-2",
+            "M06-B-2"
+          ],
+          "original_first_errors_retained": [
+            "M05-A-1",
+            "M06-B-1"
+          ],
+          "no_complete": [
+            "M04-A",
+            "M09-A",
+            "M07-B",
+            "M09-B"
+          ]
+        },
+        "ratings": {
+          "A": {
+            "rows": 5,
+            "items": 2,
+            "total_score": 21,
+            "row_mean": "21/5",
+            "item_mean": "3",
+            "histogram": {
+              "1": 1,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 4
+            },
+            "per_item": {
+              "M01": {
+                "count": 4,
+                "sum": 20,
+                "mean": "5"
+              },
+              "M02": {
+                "count": 1,
+                "sum": 1,
+                "mean": "1"
+              }
+            },
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 2,
+              "all_complete_outputs": 9,
+              "rated_outputs": 2,
+              "rated_output_fraction": "2/9",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 2
+            }
+          },
+          "B": {
+            "rows": 4,
+            "items": 2,
+            "total_score": 14,
+            "row_mean": "7/2",
+            "item_mean": "7/2",
+            "histogram": {
+              "1": 0,
+              "2": 0,
+              "3": 2,
+              "4": 2,
+              "5": 0
+            },
+            "per_item": {
+              "M01": {
+                "count": 2,
+                "sum": 8,
+                "mean": "4"
+              },
+              "M02": {
+                "count": 2,
+                "sum": 6,
+                "mean": "3"
+              }
+            },
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 2,
+              "all_complete_outputs": 9,
+              "rated_outputs": 2,
+              "rated_output_fraction": "2/9",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 2
+            }
+          }
+        },
+        "paired": {
+          "keys": [
+            "M01-R1-naturalness-v1-1",
+            "M01-R2-naturalness-v1-1",
+            "M02-R1-naturalness-v1-1"
+          ],
+          "differences": [
+            -1,
+            -1,
+            2
+          ],
+          "pairs": 3,
+          "items": 2,
+          "listeners": 2,
+          "pair_mean": "0",
+          "item_mean": "1/2",
+          "unmatched_rating_rows": 3
+        },
+        "missing": {
+          "planned": 16,
+          "eligible": 16,
+          "unavailable": 0,
+          "observed": 9,
+          "missing": 7,
+          "per_system": {
+            "A": {
+              "planned": 8,
+              "eligible": 8,
+              "observed": 5,
+              "missing": 3,
+              "unavailable": 0,
+              "bounds": [
+                "3",
+                "9/2"
+              ]
+            },
+            "B": {
+              "planned": 8,
+              "eligible": 8,
+              "observed": 4,
+              "missing": 4,
+              "unavailable": 0,
+              "bounds": [
+                "9/4",
+                "17/4"
+              ]
+            }
+          },
+          "difference_B_minus_A_bounds": [
+            "-9/4",
+            "5/4"
+          ]
+        },
+        "preferences": {
+          "planned": 8,
+          "available": 7,
+          "decisive": 6,
+          "A": 2,
+          "B": 4,
+          "tie": 1,
+          "unavailable": 1,
+          "B_over_available": "4/7",
+          "B_over_decisive": "2/3",
+          "B_plus_half_tie_over_available": "9/14"
+        },
+        "word_errors": {
+          "reference_tokens": 0,
+          "S": 0,
+          "D": 0,
+          "I": 2,
+          "errors": 2,
+          "pooled": null,
+          "nonempty_pooled": null,
+          "nonempty_macro": null,
+          "empty_reference_count": 1,
+          "individual": [
+            null
+          ]
+        },
+        "latency": {
+          "planned": 6,
+          "with_first_audio": 4,
+          "coverage": "2/3",
+          "complete": 2,
+          "all_audible_p50_ms": 60,
+          "all_audible_p95_ms": 200,
+          "complete_p50_ms": 40,
+          "complete_p95_ms": 60,
+          "no_audio": 2
+        },
+        "annotations": {
+          "annotation_events": 3,
+          "reviewed_words": 5,
+          "error_words": 2,
+          "word_error_fraction": "2/5",
+          "max_severity_words": {
+            "1": 0,
+            "2": 1,
+            "3": 1
+          },
+          "category_counts": {
+            "pronunciation": 1,
+            "duration": 1,
+            "content": 1
+          },
+          "union_ms": [
+            [
+              100,
+              300
+            ],
+            [
+              500,
+              600
+            ]
+          ],
+          "union_duration_ms": 300,
+          "union_fraction": "3/10"
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "name": "all_preferences_tied",
+      "expected": {
+        "preferences": {
+          "planned": 8,
+          "available": 8,
+          "decisive": 0,
+          "A": 0,
+          "B": 0,
+          "tie": 8,
+          "unavailable": 0,
+          "B_over_available": "0",
+          "B_over_decisive": null,
+          "B_plus_half_tie_over_available": "1/2"
+        }
+      },
+      "passed": true,
+      "observed": {
+        "kind": "authored_quality_tables_not_measurements",
+        "registry": {
+          "materials": 12,
+          "systems": 2,
+          "primary_planned": 24,
+          "primary_recorded": 23,
+          "primary_started": 22,
+          "all_run_records": 25,
+          "retry_records": 2,
+          "primary_statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 2,
+            "missing": 1
+          }
+        },
+        "first_tts": {
+          "planned": 22,
+          "complete": 16,
+          "ratio": "8/11",
+          "statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 0,
+            "missing": 1
+          },
+          "per_system": {
+            "A": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "B": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            }
+          },
+          "strata": {
+            "en": {
+              "planned": 4,
+              "complete": 2,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 2,
+                "truncated": 0,
+                "error": 0,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            },
+            "mixed": {
+              "planned": 2,
+              "complete": 1,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 1,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_basic": {
+              "planned": 8,
+              "complete": 7,
+              "ratio": "7/8",
+              "statuses": {
+                "complete": 7,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_complex": {
+              "planned": 8,
+              "complete": 6,
+              "ratio": "3/4",
+              "statuses": {
+                "complete": 6,
+                "truncated": 2,
+                "error": 0,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            }
+          }
+        },
+        "retry_policy": {
+          "planned_tts": 22,
+          "complete": 18,
+          "ratio": "9/11",
+          "per_system_complete": {
+            "A": 9,
+            "B": 9
+          },
+          "second_attempt_selected": [
+            "M05-A-2",
+            "M06-B-2"
+          ],
+          "original_first_errors_retained": [
+            "M05-A-1",
+            "M06-B-1"
+          ],
+          "no_complete": [
+            "M04-A",
+            "M09-A",
+            "M07-B",
+            "M09-B"
+          ]
+        },
+        "ratings": {
+          "A": {
+            "rows": 5,
+            "items": 2,
+            "total_score": 21,
+            "row_mean": "21/5",
+            "item_mean": "3",
+            "histogram": {
+              "1": 1,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 4
+            },
+            "per_item": {
+              "M01": {
+                "count": 4,
+                "sum": 20,
+                "mean": "5"
+              },
+              "M02": {
+                "count": 1,
+                "sum": 1,
+                "mean": "1"
+              }
+            },
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 2,
+              "all_complete_outputs": 9,
+              "rated_outputs": 2,
+              "rated_output_fraction": "2/9",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 2
+            }
+          },
+          "B": {
+            "rows": 4,
+            "items": 2,
+            "total_score": 14,
+            "row_mean": "7/2",
+            "item_mean": "7/2",
+            "histogram": {
+              "1": 0,
+              "2": 0,
+              "3": 2,
+              "4": 2,
+              "5": 0
+            },
+            "per_item": {
+              "M01": {
+                "count": 2,
+                "sum": 8,
+                "mean": "4"
+              },
+              "M02": {
+                "count": 2,
+                "sum": 6,
+                "mean": "3"
+              }
+            },
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 2,
+              "all_complete_outputs": 9,
+              "rated_outputs": 2,
+              "rated_output_fraction": "2/9",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 2
+            }
+          }
+        },
+        "paired": {
+          "keys": [
+            "M01-R1-naturalness-v1-1",
+            "M01-R2-naturalness-v1-1",
+            "M02-R1-naturalness-v1-1"
+          ],
+          "differences": [
+            -1,
+            -1,
+            2
+          ],
+          "pairs": 3,
+          "items": 2,
+          "listeners": 2,
+          "pair_mean": "0",
+          "item_mean": "1/2",
+          "unmatched_rating_rows": 3
+        },
+        "missing": {
+          "planned": 16,
+          "eligible": 16,
+          "unavailable": 0,
+          "observed": 9,
+          "missing": 7,
+          "per_system": {
+            "A": {
+              "planned": 8,
+              "eligible": 8,
+              "observed": 5,
+              "missing": 3,
+              "unavailable": 0,
+              "bounds": [
+                "3",
+                "9/2"
+              ]
+            },
+            "B": {
+              "planned": 8,
+              "eligible": 8,
+              "observed": 4,
+              "missing": 4,
+              "unavailable": 0,
+              "bounds": [
+                "9/4",
+                "17/4"
+              ]
+            }
+          },
+          "difference_B_minus_A_bounds": [
+            "-9/4",
+            "5/4"
+          ]
+        },
+        "preferences": {
+          "planned": 8,
+          "available": 8,
+          "decisive": 0,
+          "A": 0,
+          "B": 0,
+          "tie": 8,
+          "unavailable": 0,
+          "B_over_available": "0",
+          "B_over_decisive": null,
+          "B_plus_half_tie_over_available": "1/2"
+        },
+        "word_errors": {
+          "reference_tokens": 10,
+          "S": 1,
+          "D": 1,
+          "I": 2,
+          "errors": 4,
+          "pooled": "2/5",
+          "nonempty_pooled": "1/5",
+          "nonempty_macro": "5/16",
+          "empty_reference_count": 1,
+          "individual": [
+            "1/2",
+            "1/8",
+            null
+          ]
+        },
+        "latency": {
+          "planned": 6,
+          "with_first_audio": 4,
+          "coverage": "2/3",
+          "complete": 2,
+          "all_audible_p50_ms": 60,
+          "all_audible_p95_ms": 200,
+          "complete_p50_ms": 40,
+          "complete_p95_ms": 60,
+          "no_audio": 2
+        },
+        "annotations": {
+          "annotation_events": 3,
+          "reviewed_words": 5,
+          "error_words": 2,
+          "word_error_fraction": "2/5",
+          "max_severity_words": {
+            "1": 0,
+            "2": 1,
+            "3": 1
+          },
+          "category_counts": {
+            "pronunciation": 1,
+            "duration": 1,
+            "content": 1
+          },
+          "union_ms": [
+            [
+              100,
+              300
+            ],
+            [
+              500,
+              600
+            ]
+          ],
+          "union_duration_ms": 300,
+          "union_fraction": "3/10"
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "name": "zero_first_audio_is_observed",
+      "expected": {
+        "latency": {
+          "planned": 6,
+          "with_first_audio": 4,
+          "coverage": "2/3",
+          "no_audio": 2,
+          "all_audible_p50_ms": 60,
+          "all_audible_p95_ms": 200,
+          "complete_p50_ms": 0,
+          "complete_p95_ms": 60
+        }
+      },
+      "passed": true,
+      "observed": {
+        "kind": "authored_quality_tables_not_measurements",
+        "registry": {
+          "materials": 12,
+          "systems": 2,
+          "primary_planned": 24,
+          "primary_recorded": 23,
+          "primary_started": 22,
+          "all_run_records": 25,
+          "retry_records": 2,
+          "primary_statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 2,
+            "missing": 1
+          }
+        },
+        "first_tts": {
+          "planned": 22,
+          "complete": 16,
+          "ratio": "8/11",
+          "statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 0,
+            "missing": 1
+          },
+          "per_system": {
+            "A": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "B": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            }
+          },
+          "strata": {
+            "en": {
+              "planned": 4,
+              "complete": 2,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 2,
+                "truncated": 0,
+                "error": 0,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            },
+            "mixed": {
+              "planned": 2,
+              "complete": 1,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 1,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_basic": {
+              "planned": 8,
+              "complete": 7,
+              "ratio": "7/8",
+              "statuses": {
+                "complete": 7,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_complex": {
+              "planned": 8,
+              "complete": 6,
+              "ratio": "3/4",
+              "statuses": {
+                "complete": 6,
+                "truncated": 2,
+                "error": 0,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            }
+          }
+        },
+        "retry_policy": {
+          "planned_tts": 22,
+          "complete": 18,
+          "ratio": "9/11",
+          "per_system_complete": {
+            "A": 9,
+            "B": 9
+          },
+          "second_attempt_selected": [
+            "M05-A-2",
+            "M06-B-2"
+          ],
+          "original_first_errors_retained": [
+            "M05-A-1",
+            "M06-B-1"
+          ],
+          "no_complete": [
+            "M04-A",
+            "M09-A",
+            "M07-B",
+            "M09-B"
+          ]
+        },
+        "ratings": {
+          "A": {
+            "rows": 5,
+            "items": 2,
+            "total_score": 21,
+            "row_mean": "21/5",
+            "item_mean": "3",
+            "histogram": {
+              "1": 1,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 4
+            },
+            "per_item": {
+              "M01": {
+                "count": 4,
+                "sum": 20,
+                "mean": "5"
+              },
+              "M02": {
+                "count": 1,
+                "sum": 1,
+                "mean": "1"
+              }
+            },
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 2,
+              "all_complete_outputs": 9,
+              "rated_outputs": 2,
+              "rated_output_fraction": "2/9",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 2
+            }
+          },
+          "B": {
+            "rows": 4,
+            "items": 2,
+            "total_score": 14,
+            "row_mean": "7/2",
+            "item_mean": "7/2",
+            "histogram": {
+              "1": 0,
+              "2": 0,
+              "3": 2,
+              "4": 2,
+              "5": 0
+            },
+            "per_item": {
+              "M01": {
+                "count": 2,
+                "sum": 8,
+                "mean": "4"
+              },
+              "M02": {
+                "count": 2,
+                "sum": 6,
+                "mean": "3"
+              }
+            },
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 2,
+              "all_complete_outputs": 9,
+              "rated_outputs": 2,
+              "rated_output_fraction": "2/9",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 2
+            }
+          }
+        },
+        "paired": {
+          "keys": [
+            "M01-R1-naturalness-v1-1",
+            "M01-R2-naturalness-v1-1",
+            "M02-R1-naturalness-v1-1"
+          ],
+          "differences": [
+            -1,
+            -1,
+            2
+          ],
+          "pairs": 3,
+          "items": 2,
+          "listeners": 2,
+          "pair_mean": "0",
+          "item_mean": "1/2",
+          "unmatched_rating_rows": 3
+        },
+        "missing": {
+          "planned": 16,
+          "eligible": 16,
+          "unavailable": 0,
+          "observed": 9,
+          "missing": 7,
+          "per_system": {
+            "A": {
+              "planned": 8,
+              "eligible": 8,
+              "observed": 5,
+              "missing": 3,
+              "unavailable": 0,
+              "bounds": [
+                "3",
+                "9/2"
+              ]
+            },
+            "B": {
+              "planned": 8,
+              "eligible": 8,
+              "observed": 4,
+              "missing": 4,
+              "unavailable": 0,
+              "bounds": [
+                "9/4",
+                "17/4"
+              ]
+            }
+          },
+          "difference_B_minus_A_bounds": [
+            "-9/4",
+            "5/4"
+          ]
+        },
+        "preferences": {
+          "planned": 8,
+          "available": 7,
+          "decisive": 6,
+          "A": 2,
+          "B": 4,
+          "tie": 1,
+          "unavailable": 1,
+          "B_over_available": "4/7",
+          "B_over_decisive": "2/3",
+          "B_plus_half_tie_over_available": "9/14"
+        },
+        "word_errors": {
+          "reference_tokens": 10,
+          "S": 1,
+          "D": 1,
+          "I": 2,
+          "errors": 4,
+          "pooled": "2/5",
+          "nonempty_pooled": "1/5",
+          "nonempty_macro": "5/16",
+          "empty_reference_count": 1,
+          "individual": [
+            "1/2",
+            "1/8",
+            null
+          ]
+        },
+        "latency": {
+          "planned": 6,
+          "with_first_audio": 4,
+          "coverage": "2/3",
+          "complete": 2,
+          "all_audible_p50_ms": 60,
+          "all_audible_p95_ms": 200,
+          "complete_p50_ms": 0,
+          "complete_p95_ms": 60,
+          "no_audio": 2
+        },
+        "annotations": {
+          "annotation_events": 3,
+          "reviewed_words": 5,
+          "error_words": 2,
+          "word_error_fraction": "2/5",
+          "max_severity_words": {
+            "1": 0,
+            "2": 1,
+            "3": 1
+          },
+          "category_counts": {
+            "pronunciation": 1,
+            "duration": 1,
+            "content": 1
+          },
+          "union_ms": [
+            [
+              100,
+              300
+            ],
+            [
+              500,
+              600
+            ]
+          ],
+          "union_duration_ms": 300,
+          "union_fraction": "3/10"
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "name": "adjacent_error_intervals_merge",
+      "expected": {
+        "annotations": {
+          "annotation_events": 3,
+          "error_words": 2,
+          "union_ms": [
+            [
+              100,
+              300
+            ],
+            [
+              500,
+              600
+            ]
+          ],
+          "union_duration_ms": 300,
+          "union_fraction": "3/10"
+        }
+      },
+      "passed": true,
+      "observed": {
+        "kind": "authored_quality_tables_not_measurements",
+        "registry": {
+          "materials": 12,
+          "systems": 2,
+          "primary_planned": 24,
+          "primary_recorded": 23,
+          "primary_started": 22,
+          "all_run_records": 25,
+          "retry_records": 2,
+          "primary_statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 2,
+            "missing": 1
+          }
+        },
+        "first_tts": {
+          "planned": 22,
+          "complete": 16,
+          "ratio": "8/11",
+          "statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 0,
+            "missing": 1
+          },
+          "per_system": {
+            "A": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "B": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            }
+          },
+          "strata": {
+            "en": {
+              "planned": 4,
+              "complete": 2,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 2,
+                "truncated": 0,
+                "error": 0,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            },
+            "mixed": {
+              "planned": 2,
+              "complete": 1,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 1,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_basic": {
+              "planned": 8,
+              "complete": 7,
+              "ratio": "7/8",
+              "statuses": {
+                "complete": 7,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_complex": {
+              "planned": 8,
+              "complete": 6,
+              "ratio": "3/4",
+              "statuses": {
+                "complete": 6,
+                "truncated": 2,
+                "error": 0,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            }
+          }
+        },
+        "retry_policy": {
+          "planned_tts": 22,
+          "complete": 18,
+          "ratio": "9/11",
+          "per_system_complete": {
+            "A": 9,
+            "B": 9
+          },
+          "second_attempt_selected": [
+            "M05-A-2",
+            "M06-B-2"
+          ],
+          "original_first_errors_retained": [
+            "M05-A-1",
+            "M06-B-1"
+          ],
+          "no_complete": [
+            "M04-A",
+            "M09-A",
+            "M07-B",
+            "M09-B"
+          ]
+        },
+        "ratings": {
+          "A": {
+            "rows": 5,
+            "items": 2,
+            "total_score": 21,
+            "row_mean": "21/5",
+            "item_mean": "3",
+            "histogram": {
+              "1": 1,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 4
+            },
+            "per_item": {
+              "M01": {
+                "count": 4,
+                "sum": 20,
+                "mean": "5"
+              },
+              "M02": {
+                "count": 1,
+                "sum": 1,
+                "mean": "1"
+              }
+            },
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 2,
+              "all_complete_outputs": 9,
+              "rated_outputs": 2,
+              "rated_output_fraction": "2/9",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 2
+            }
+          },
+          "B": {
+            "rows": 4,
+            "items": 2,
+            "total_score": 14,
+            "row_mean": "7/2",
+            "item_mean": "7/2",
+            "histogram": {
+              "1": 0,
+              "2": 0,
+              "3": 2,
+              "4": 2,
+              "5": 0
+            },
+            "per_item": {
+              "M01": {
+                "count": 2,
+                "sum": 8,
+                "mean": "4"
+              },
+              "M02": {
+                "count": 2,
+                "sum": 6,
+                "mean": "3"
+              }
+            },
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 2,
+              "all_complete_outputs": 9,
+              "rated_outputs": 2,
+              "rated_output_fraction": "2/9",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 2
+            }
+          }
+        },
+        "paired": {
+          "keys": [
+            "M01-R1-naturalness-v1-1",
+            "M01-R2-naturalness-v1-1",
+            "M02-R1-naturalness-v1-1"
+          ],
+          "differences": [
+            -1,
+            -1,
+            2
+          ],
+          "pairs": 3,
+          "items": 2,
+          "listeners": 2,
+          "pair_mean": "0",
+          "item_mean": "1/2",
+          "unmatched_rating_rows": 3
+        },
+        "missing": {
+          "planned": 16,
+          "eligible": 16,
+          "unavailable": 0,
+          "observed": 9,
+          "missing": 7,
+          "per_system": {
+            "A": {
+              "planned": 8,
+              "eligible": 8,
+              "observed": 5,
+              "missing": 3,
+              "unavailable": 0,
+              "bounds": [
+                "3",
+                "9/2"
+              ]
+            },
+            "B": {
+              "planned": 8,
+              "eligible": 8,
+              "observed": 4,
+              "missing": 4,
+              "unavailable": 0,
+              "bounds": [
+                "9/4",
+                "17/4"
+              ]
+            }
+          },
+          "difference_B_minus_A_bounds": [
+            "-9/4",
+            "5/4"
+          ]
+        },
+        "preferences": {
+          "planned": 8,
+          "available": 7,
+          "decisive": 6,
+          "A": 2,
+          "B": 4,
+          "tie": 1,
+          "unavailable": 1,
+          "B_over_available": "4/7",
+          "B_over_decisive": "2/3",
+          "B_plus_half_tie_over_available": "9/14"
+        },
+        "word_errors": {
+          "reference_tokens": 10,
+          "S": 1,
+          "D": 1,
+          "I": 2,
+          "errors": 4,
+          "pooled": "2/5",
+          "nonempty_pooled": "1/5",
+          "nonempty_macro": "5/16",
+          "empty_reference_count": 1,
+          "individual": [
+            "1/2",
+            "1/8",
+            null
+          ]
+        },
+        "latency": {
+          "planned": 6,
+          "with_first_audio": 4,
+          "coverage": "2/3",
+          "complete": 2,
+          "all_audible_p50_ms": 60,
+          "all_audible_p95_ms": 200,
+          "complete_p50_ms": 40,
+          "complete_p95_ms": 60,
+          "no_audio": 2
+        },
+        "annotations": {
+          "annotation_events": 3,
+          "reviewed_words": 5,
+          "error_words": 2,
+          "word_error_fraction": "2/5",
+          "max_severity_words": {
+            "1": 0,
+            "2": 1,
+            "3": 1
+          },
+          "category_counts": {
+            "pronunciation": 1,
+            "duration": 1,
+            "content": 1
+          },
+          "union_ms": [
+            [
+              100,
+              300
+            ],
+            [
+              500,
+              600
+            ]
+          ],
+          "union_duration_ms": 300,
+          "union_fraction": "3/10"
+        }
+      }
+    },
+    {
+      "id": "S07",
+      "name": "another_attempt_does_not_replace_rating_pair",
+      "expected": {
+        "paired": {
+          "differences": [
+            -1,
+            -1,
+            2
+          ],
+          "pairs": 3,
+          "pair_mean": "0",
+          "item_mean": "1/2",
+          "unmatched_rating_rows": 4
+        },
+        "ratings": {
+          "A": {
+            "rows": 6,
+            "row_mean": "23/6",
+            "item_mean": "27/10",
+            "coverage": {
+              "all_complete_outputs": 10,
+              "rated_outputs": 3
+            }
+          }
+        },
+        "retry_policy": {
+          "complete": 18,
+          "second_attempt_selected": [
+            "M05-A-2",
+            "M06-B-2"
+          ]
+        }
+      },
+      "passed": true,
+      "observed": {
+        "kind": "authored_quality_tables_not_measurements",
+        "registry": {
+          "materials": 12,
+          "systems": 2,
+          "primary_planned": 24,
+          "primary_recorded": 23,
+          "primary_started": 22,
+          "all_run_records": 26,
+          "retry_records": 3,
+          "primary_statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 2,
+            "missing": 1
+          }
+        },
+        "first_tts": {
+          "planned": 22,
+          "complete": 16,
+          "ratio": "8/11",
+          "statuses": {
+            "complete": 16,
+            "truncated": 2,
+            "error": 2,
+            "not_started": 1,
+            "cancelled_expected": 0,
+            "missing": 1
+          },
+          "per_system": {
+            "A": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "B": {
+              "planned": 11,
+              "complete": 8,
+              "ratio": "8/11",
+              "statuses": {
+                "complete": 8,
+                "truncated": 1,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            }
+          },
+          "strata": {
+            "en": {
+              "planned": 4,
+              "complete": 2,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 2,
+                "truncated": 0,
+                "error": 0,
+                "not_started": 1,
+                "cancelled_expected": 0,
+                "missing": 1
+              }
+            },
+            "mixed": {
+              "planned": 2,
+              "complete": 1,
+              "ratio": "1/2",
+              "statuses": {
+                "complete": 1,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_basic": {
+              "planned": 8,
+              "complete": 7,
+              "ratio": "7/8",
+              "statuses": {
+                "complete": 7,
+                "truncated": 0,
+                "error": 1,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            },
+            "zh_complex": {
+              "planned": 8,
+              "complete": 6,
+              "ratio": "3/4",
+              "statuses": {
+                "complete": 6,
+                "truncated": 2,
+                "error": 0,
+                "not_started": 0,
+                "cancelled_expected": 0,
+                "missing": 0
+              }
+            }
+          }
+        },
+        "retry_policy": {
+          "planned_tts": 22,
+          "complete": 18,
+          "ratio": "9/11",
+          "per_system_complete": {
+            "A": 9,
+            "B": 9
+          },
+          "second_attempt_selected": [
+            "M05-A-2",
+            "M06-B-2"
+          ],
+          "original_first_errors_retained": [
+            "M05-A-1",
+            "M06-B-1"
+          ],
+          "no_complete": [
+            "M04-A",
+            "M09-A",
+            "M07-B",
+            "M09-B"
+          ]
+        },
+        "ratings": {
+          "A": {
+            "rows": 6,
+            "items": 2,
+            "total_score": 23,
+            "row_mean": "23/6",
+            "item_mean": "27/10",
+            "histogram": {
+              "1": 1,
+              "2": 1,
+              "3": 0,
+              "4": 0,
+              "5": 4
+            },
+            "per_item": {
+              "M01": {
+                "count": 5,
+                "sum": 22,
+                "mean": "22/5"
+              },
+              "M02": {
+                "count": 1,
+                "sum": 1,
+                "mean": "1"
+              }
+            },
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 2,
+              "all_complete_outputs": 10,
+              "rated_outputs": 3,
+              "rated_output_fraction": "3/10",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 2
+            }
+          },
+          "B": {
+            "rows": 4,
+            "items": 2,
+            "total_score": 14,
+            "row_mean": "7/2",
+            "item_mean": "7/2",
+            "histogram": {
+              "1": 0,
+              "2": 0,
+              "3": 2,
+              "4": 2,
+              "5": 0
+            },
+            "per_item": {
+              "M01": {
+                "count": 2,
+                "sum": 8,
+                "mean": "4"
+              },
+              "M02": {
+                "count": 2,
+                "sum": 6,
+                "mean": "3"
+              }
+            },
+            "coverage": {
+              "all_materials": 12,
+              "rated_materials": 2,
+              "all_complete_outputs": 9,
+              "rated_outputs": 2,
+              "rated_output_fraction": "2/9",
+              "primary_complete_outputs": 8,
+              "rated_primary_outputs": 2
+            }
+          }
+        },
+        "paired": {
+          "keys": [
+            "M01-R1-naturalness-v1-1",
+            "M01-R2-naturalness-v1-1",
+            "M02-R1-naturalness-v1-1"
+          ],
+          "differences": [
+            -1,
+            -1,
+            2
+          ],
+          "pairs": 3,
+          "items": 2,
+          "listeners": 2,
+          "pair_mean": "0",
+          "item_mean": "1/2",
+          "unmatched_rating_rows": 4
+        },
+        "missing": {
+          "planned": 17,
+          "eligible": 17,
+          "unavailable": 0,
+          "observed": 10,
+          "missing": 7,
+          "per_system": {
+            "A": {
+              "planned": 9,
+              "eligible": 9,
+              "observed": 6,
+              "missing": 3,
+              "unavailable": 0,
+              "bounds": [
+                "26/9",
+                "38/9"
+              ]
+            },
+            "B": {
+              "planned": 8,
+              "eligible": 8,
+              "observed": 4,
+              "missing": 4,
+              "unavailable": 0,
+              "bounds": [
+                "9/4",
+                "17/4"
+              ]
+            }
+          },
+          "difference_B_minus_A_bounds": [
+            "-71/36",
+            "49/36"
+          ]
+        },
+        "preferences": {
+          "planned": 8,
+          "available": 7,
+          "decisive": 6,
+          "A": 2,
+          "B": 4,
+          "tie": 1,
+          "unavailable": 1,
+          "B_over_available": "4/7",
+          "B_over_decisive": "2/3",
+          "B_plus_half_tie_over_available": "9/14"
+        },
+        "word_errors": {
+          "reference_tokens": 10,
+          "S": 1,
+          "D": 1,
+          "I": 2,
+          "errors": 4,
+          "pooled": "2/5",
+          "nonempty_pooled": "1/5",
+          "nonempty_macro": "5/16",
+          "empty_reference_count": 1,
+          "individual": [
+            "1/2",
+            "1/8",
+            null
+          ]
+        },
+        "latency": {
+          "planned": 6,
+          "with_first_audio": 4,
+          "coverage": "2/3",
+          "complete": 2,
+          "all_audible_p50_ms": 60,
+          "all_audible_p95_ms": 200,
+          "complete_p50_ms": 40,
+          "complete_p95_ms": 60,
+          "no_audio": 2
+        },
+        "annotations": {
+          "annotation_events": 3,
+          "reviewed_words": 5,
+          "error_words": 2,
+          "word_error_fraction": "2/5",
+          "max_severity_words": {
+            "1": 0,
+            "2": 1,
+            "3": 1
+          },
+          "category_counts": {
+            "pronunciation": 1,
+            "duration": 1,
+            "content": 1
+          },
+          "union_ms": [
+            [
+              100,
+              300
+            ],
+            [
+              500,
+              600
+            ]
+          ],
+          "union_duration_ms": 300,
+          "union_fraction": "3/10"
+        }
+      }
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "primary_first_result_files": [
+    {
+      "path": "labs/106-speech-generation/results/quality-coverage-v1/report.json",
+      "bytes": 25517,
+      "sha256": "0fc7678b3ceec5ae223c2b783c324bbbf37e29ce139fd810cb517c01a781fc6d"
+    },
+    {
+      "path": "labs/106-speech-generation/results/quality-coverage-v1/authored-inputs.json",
+      "bytes": 24820,
+      "sha256": "76b1acf85512a09d1ac9c3cae8a3f122478944d330385fbbdbbe73d840d8c00c"
+    },
+    {
+      "path": "labs/106-speech-generation/results/quality-coverage-v1/normalized-records.json",
+      "bytes": 99598,
+      "sha256": "2e8cf9144f46245a6791cdb8ff585c2070f3cd6e03f0acd0180249a27bbe8b57"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "labs/106-speech-generation/results/quality-boundaries-v1/authored-inputs.json",
+      "bytes": 7803,
+      "sha256": "5057136712c5e5b350eee050ad5b2322ade7c11019e5451aa2a4ca7501dd980f"
+    },
+    {
+      "path": "labs/106-speech-generation/results/quality-boundaries-v1/normalized-records.json",
+      "bytes": 325826,
+      "sha256": "8f7077bbbfaf784c51600edb5ddd3544a1c8a26089451759e7e6042a2be4c87e"
+    }
+  ],
+  "scope": "seven separate boundaries; primary12 not rerun; no audio, listeners, model or device"
+}

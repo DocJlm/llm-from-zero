@@ -1,0 +1,373 @@
+{
+  "kind": "author_constructed_additional_boundary_cases",
+  "actual_results": null,
+  "base_input": {
+    "path": "labs/106-speech-generation/quality-coverage-inputs-v1.json",
+    "bytes": 24820,
+    "sha256": "76b1acf85512a09d1ac9c3cae8a3f122478944d330385fbbdbbe73d840d8c00c"
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "name": "unavailable_stimulus_is_not_missing_rating",
+      "operations": [
+        {
+          "op": "append",
+          "path": [
+            "rating_plan"
+          ],
+          "value": {
+            "slot_id": "M05-A-R1",
+            "material_id": "M05",
+            "system": "A",
+            "attempt": 1,
+            "listener_id": "R1",
+            "question_id": "naturalness-v1"
+          }
+        }
+      ],
+      "expected": {
+        "missing": {
+          "planned": 17,
+          "eligible": 16,
+          "unavailable": 1,
+          "observed": 9,
+          "missing": 7,
+          "per_system": {
+            "A": {
+              "planned": 9,
+              "eligible": 8,
+              "missing": 3,
+              "unavailable": 1,
+              "bounds": [
+                "3",
+                "9/2"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "name": "all_eligible_ratings_missing",
+      "operations": [
+        {
+          "op": "set",
+          "path": [
+            "ratings"
+          ],
+          "value": []
+        }
+      ],
+      "expected": {
+        "ratings": {
+          "A": {
+            "rows": 0,
+            "row_mean": null,
+            "item_mean": null
+          },
+          "B": {
+            "rows": 0,
+            "row_mean": null,
+            "item_mean": null
+          }
+        },
+        "paired": {
+          "pairs": 0,
+          "pair_mean": null
+        },
+        "missing": {
+          "eligible": 16,
+          "observed": 0,
+          "missing": 16,
+          "unavailable": 0,
+          "per_system": {
+            "A": {
+              "bounds": [
+                "1",
+                "5"
+              ]
+            },
+            "B": {
+              "bounds": [
+                "1",
+                "5"
+              ]
+            }
+          },
+          "difference_B_minus_A_bounds": [
+            "-4",
+            "4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "name": "only_empty_reference_with_insertions",
+      "operations": [
+        {
+          "op": "set",
+          "path": [
+            "word_error_counts"
+          ],
+          "value": [
+            {
+              "id": "W03",
+              "reference_tokens": [],
+              "hypothesis_tokens": [
+                "unexpected",
+                "sound"
+              ],
+              "S": 0,
+              "D": 0,
+              "I": 2
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "word_errors": {
+          "reference_tokens": 0,
+          "I": 2,
+          "errors": 2,
+          "pooled": null,
+          "nonempty_pooled": null,
+          "nonempty_macro": null,
+          "empty_reference_count": 1,
+          "individual": [
+            null
+          ]
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "name": "all_preferences_tied",
+      "operations": [
+        {
+          "op": "set",
+          "path": [
+            "preferences",
+            0,
+            "choice"
+          ],
+          "value": "tie"
+        },
+        {
+          "op": "set",
+          "path": [
+            "preferences",
+            1,
+            "choice"
+          ],
+          "value": "tie"
+        },
+        {
+          "op": "set",
+          "path": [
+            "preferences",
+            2,
+            "choice"
+          ],
+          "value": "tie"
+        },
+        {
+          "op": "set",
+          "path": [
+            "preferences",
+            3,
+            "choice"
+          ],
+          "value": "tie"
+        },
+        {
+          "op": "set",
+          "path": [
+            "preferences",
+            4,
+            "choice"
+          ],
+          "value": "tie"
+        },
+        {
+          "op": "set",
+          "path": [
+            "preferences",
+            5,
+            "choice"
+          ],
+          "value": "tie"
+        },
+        {
+          "op": "set",
+          "path": [
+            "preferences",
+            6,
+            "choice"
+          ],
+          "value": "tie"
+        },
+        {
+          "op": "set",
+          "path": [
+            "preferences",
+            7,
+            "choice"
+          ],
+          "value": "tie"
+        }
+      ],
+      "expected": {
+        "preferences": {
+          "planned": 8,
+          "available": 8,
+          "decisive": 0,
+          "A": 0,
+          "B": 0,
+          "tie": 8,
+          "unavailable": 0,
+          "B_over_available": "0",
+          "B_over_decisive": null,
+          "B_plus_half_tie_over_available": "1/2"
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "name": "zero_first_audio_is_observed",
+      "operations": [
+        {
+          "op": "set",
+          "path": [
+            "latency_cases",
+            0,
+            "ttfa_ms"
+          ],
+          "value": 0
+        }
+      ],
+      "expected": {
+        "latency": {
+          "planned": 6,
+          "with_first_audio": 4,
+          "coverage": "2/3",
+          "no_audio": 2,
+          "all_audible_p50_ms": 60,
+          "all_audible_p95_ms": 200,
+          "complete_p50_ms": 0,
+          "complete_p95_ms": 60
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "name": "adjacent_error_intervals_merge",
+      "operations": [
+        {
+          "op": "set",
+          "path": [
+            "annotation_case",
+            "annotations",
+            1,
+            "start_ms"
+          ],
+          "value": 200
+        }
+      ],
+      "expected": {
+        "annotations": {
+          "annotation_events": 3,
+          "error_words": 2,
+          "union_ms": [
+            [
+              100,
+              300
+            ],
+            [
+              500,
+              600
+            ]
+          ],
+          "union_duration_ms": 300,
+          "union_fraction": "3/10"
+        }
+      }
+    },
+    {
+      "id": "S07",
+      "name": "another_attempt_does_not_replace_rating_pair",
+      "operations": [
+        {
+          "op": "append",
+          "path": [
+            "runs"
+          ],
+          "value": {
+            "material_id": "M01",
+            "system": "A",
+            "attempt": 2,
+            "status": "complete",
+            "produced_audio": true
+          }
+        },
+        {
+          "op": "append",
+          "path": [
+            "rating_plan"
+          ],
+          "value": {
+            "slot_id": "M01-A2-R2",
+            "material_id": "M01",
+            "system": "A",
+            "attempt": 2,
+            "listener_id": "R2",
+            "question_id": "naturalness-v1"
+          }
+        },
+        {
+          "op": "append",
+          "path": [
+            "ratings"
+          ],
+          "value": {
+            "slot_id": "M01-A2-R2",
+            "score": 2
+          }
+        }
+      ],
+      "expected": {
+        "paired": {
+          "differences": [
+            -1,
+            -1,
+            2
+          ],
+          "pairs": 3,
+          "pair_mean": "0",
+          "item_mean": "1/2",
+          "unmatched_rating_rows": 4
+        },
+        "ratings": {
+          "A": {
+            "rows": 6,
+            "row_mean": "23/6",
+            "item_mean": "27/10",
+            "coverage": {
+              "all_complete_outputs": 10,
+              "rated_outputs": 3
+            }
+          }
+        },
+        "retry_policy": {
+          "complete": 18,
+          "second_attempt_selected": [
+            "M05-A-2",
+            "M06-B-2"
+          ]
+        }
+      }
+    }
+  ]
+}

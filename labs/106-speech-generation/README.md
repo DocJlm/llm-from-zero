@@ -1,6 +1,6 @@
 # Lab106：从声学目标到持续播放
 
-2026-10-16。A1与A2各完成首次13组作者算术/CPU算子核对；B首次15组事件核对及另行冻结的14项边界检查也已通过。结果分别保存在各自目录，未覆盖旧运行。C已冻结质量覆盖规格/作者输入，尚未实现/执行；D真实模型完整资源设计仍待。这些检查验证声明的数值与程序合同，不代表整个语音章节或模型验收。
+2026-10-16。A1与A2各完成首次13组作者算术/CPU算子核对；B首次15组事件核对及另行冻结的14项边界检查也已通过。C首次12/12（含26拒绝项）与另行冻结的7项边界检查已通过，原件与结果分别保存。D真实模型完整资源设计仍待。这些检查验证声明的数值与程序合同，不代表整个语音章节或模型验收。
 
 ## A1实际做了什么
 
@@ -105,11 +105,39 @@ python labs/106-speech-generation/playback_boundaries_probe.py --output labs/106
 
 3d16a2另核主CLI拒绝已有目录、仓库外路径和关闭assert的Python优化模式，原产物SHA不变；这三次拒绝不算模拟器重新运行。规格收据、代码和结果身份见research/speech-generation-playback-acceptance-v1.json。
 
+## C实际做了什么
+
+C的QUALITY_COVERAGE_SPEC_V1.md与quality-coverage-inputs-v1.json在86bc8606执行前冻结。12条作者材料、A/B符号系统、24首轮槽位、25份作者状态记录（含两次重试）、16评分槽/9条作者分值，以及偏好/计数WER/时间/错误区间均不是实测。actual_results仍null，实际程序结果另存results/quality-coverage-v1。
+
+quality_coverage.py的analyze(payload)只接数据表，先验证类型、主键与连接再统计；quality_coverage_probe.py另读冻结预期，并用原始记录、独立编辑距离与逐毫秒集合核对。Python3.13.7标准库，无第三方库、模型或音频。比例保存为精确分数字符串，零分母保存null；这与小数显示及字符串本身的数值意义要分清。
+
+a5b045首次12/12通过，包含C11空数据及C12的26个ValueError拒绝。此前aa9294的41条只是执行前材料核对，旧记录不回写成运行。
+
+| 核对 | 实际程序观察 |
+|---|---|
+| 清单与重试 | 24首轮槽位保留23份记录/22已开始；TTS首轮16/22，最多两次18/22，原出错记录仍在 |
+| 评分权重 | A按行21/5、按材料3；B两者7/2；每系统2份被评分产出与9份全部完整产出分开 |
+| 配对 | 三差−1/−1/2来自两材料、两听者；按对均值0、按材料1/2；另3行没有配对 |
+| 缺失评分 | 16可评槽位9已填/7缺失，A[3,9/2]、B[9/4,17/4]，差[−9/4,5/4]为未知值边界 |
+| 偏好 | 8计划、7可判断、6非平局；B占全部有效4/7、占非平局2/3，半平局规则9/14 |
+| 计数WER | 含空参考插入后4/10；非空参考子集2/10、逐句等权5/16，空参考逐句值null |
+| 时间与错误 | 首音4/6，最近秩P50/95为60/200ms；完整子集40/60ms。3标注对应2/5词、并集300/1000ms |
+| 拒绝与空集 | 重复/未知ID、bool分值、NaN、非法状态/范围、expected旁路等26项拒绝；空集不编均值或分位数 |
+
+report.json为25517B/SHA0fc7678b3ceec5ae223c2b783c324bbbf37e29ce139fd810cb517c01a781fc6d；normalized-records.json为99598B/SHA2e8cf9144f46245a6791cdb8ff585c2070f3cd6e03f0acd0180249a27bbe8b57，保存主表、反转呈现顺序和空数据三个实际分析结果，包括原表、首轮清单、所选尝试、评分槽和配对键。authored-inputs.json保持冻结原字节。
+
+原12组之外，2ab797先冻结quality-boundaries-inputs-v1.json的七项新边界；b4a132读补充程序，d17ff1首次7/7。覆盖不可评刺激与缺评分分开、全缺评分、只有空参考插入、全平局、首音0ms、相邻区间合并、另一尝试不能替换已有配对。结果在results/quality-boundaries-v1，report64854B/SHAd7e835160a8e5b45fe865623e2ad085b03b333d1f1259163a1196bfa2c4b0d99。主代码与原12组结果未改未重跑。
+
+如需自行运行，选择不存在的仓库内目录：
+
+```powershell
+python labs/106-speech-generation/quality_coverage_probe.py --output labs/106-speech-generation/results/my-quality-run
+python labs/106-speech-generation/quality_boundaries_probe.py --output labs/106-speech-generation/results/my-quality-boundaries-run
+```
+
+3d6c25核两个CLI分别拒绝已有目录、仓库外路径和Python -O；六次均在统计前拒绝，原六产物SHA未变。冻结与实际接收分别见research/speech-generation-quality-spec-acceptance-v1.json及speech-generation-quality-acceptance-v1.json。本C是有限作者合同，未做真人MOS、统计显著性、识别器/说话人模型或设备测试，不称覆盖所有可能数据。
+
 ## 来源与后续
-
-C的QUALITY_COVERAGE_SPEC_V1.md与quality-coverage-inputs-v1.json固定12条作者材料、A/B符号系统、24首轮槽位、25份作者状态记录（含两次重试）、16评分槽/9条作者分值、偏好/计数WER/时间/错误区间例。预期共C01—C12，另26项非法输入。actual_results仍null，没有真实音频或听者。
-
-aa9294只核41条材料算术一致性：首轮TTS覆盖8/11、预定重试政策9/11；按评价行与材料等权可能反转，缺失评分边界不当置信区间；首音分位数与覆盖并列，错误事件数与词数/区间并集分开。没有执行C01—C12、26拒绝或空数据分支。下一步按冻结合同独立实现analyze(payload)/probe，再保存首次结果，不改手给expected迎合实现。冻结接收见research/speech-generation-quality-spec-acceptance-v1.json。
 
 Tacotron2 arXiv v2五页、FastSpeech2 arXiv v8十五页全文/原图的身份与实际观察在research/manifests/multimodal-speech-generation-classical-v1.json及reading同名记录。FS2正式会议版对照仍待；原文小波逆式的疑点不由本A1实验解决。
 
@@ -123,4 +151,4 @@ W3C Web Audio 2021-06-17推荐标准仅选读currentTime、baseLatency、outputL
 
 第8节另读Rosenberg等Interspeech2017正式五页与Pine等SSW2025正式七页文字/原图/参考，见quality-primary-v1台账。采用听者/句子因素和用途/位置诊断；不直接复现秩校正、按一致性删听者、合议或模型评分工具。五页既有评测仅定点复核，不再计全文。
 
-完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—8节76小节仍是候选；A2提供有限表程序核对，B提供作者事件轨迹核对，第7节20c085与第8节aa9294的作者算术不当新的模型或设备运行。第9节、六答案、C实现/D完整设计与全章集成仍待，并非已公开的成品站点。
+完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—8节76小节仍是候选；A2提供有限表核对，B提供作者事件轨迹，C提供完整清单与评价汇总核对。第9节/D完整设计、六答案与全章审校/交互/集成仍待，并非已公开的成品站点。
