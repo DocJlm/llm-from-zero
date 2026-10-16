@@ -1,0 +1,327 @@
+{
+  "schema": "lab106.training-inputs.v1",
+  "created_at": "2026-10-16T16:11:31.769779+00:00",
+  "provenance": "Author token/code tables and two-head network samples, not audio or Qwen model outputs",
+  "sources": [
+    {
+      "path": ".references/multimodal-speech-generation/resources-intake-v1/qwen-code/finetuning/dataset.py",
+      "bytes": 8664,
+      "sha256": "fd15ee9e71822d9fc1cdf8eb6d6f042836d186e95de5920087d80828cf98a1cb"
+    },
+    {
+      "path": ".references/multimodal-speech-generation/resources-intake-v1/qwen-code/finetuning/sft_12hz.py",
+      "bytes": 6885,
+      "sha256": "74d4359bff1ac5eddaca99f0cb5a8b76a55ffbd94af0ab50bffd49aee0e5c473"
+    },
+    {
+      "path": ".references/multimodal-speech-generation/resources-intake-v1/qwen-code/qwen_tts/core/models/modeling_qwen3_tts.py",
+      "bytes": 100211,
+      "sha256": "25c42656bcf810f06ef6bc1839bd7083f3c8cfedac3a147c4060b4262b1c96a0"
+    },
+    {
+      "path": ".references/multimodal-speech-generation/training-primary-v1/transformers/src/transformers/loss/loss_utils.py",
+      "bytes": 7046,
+      "sha256": "fa65f18b3167f45989d7a8ba86432a41d322338f9789cc89b08d5d7f20f110b7"
+    }
+  ],
+  "alignment": {
+    "config": {
+      "tts_pad_token_id": 30,
+      "tts_bos_token_id": 31,
+      "tts_eos_token_id": 32,
+      "talker_config": {
+        "codec_nothink_id": 23,
+        "codec_think_bos_id": 24,
+        "codec_think_eos_id": 25,
+        "codec_pad_id": 21,
+        "codec_bos_id": 22,
+        "codec_eos_token_id": 20
+      }
+    },
+    "samples": [
+      {
+        "id": "A",
+        "text_ids": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "audio_codes": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            3,
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2
+          ],
+          [
+            6,
+            7,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "id": "B",
+        "text_ids": [
+          10,
+          11,
+          12,
+          15
+        ],
+        "audio_codes": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ]
+      }
+    ],
+    "expected": {
+      "first_frame": [
+        12,
+        11
+      ],
+      "main_prediction_positions": [
+        [
+          11,
+          12,
+          13,
+          14
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "residual_prediction_positions": [
+        [
+          11,
+          12,
+          13
+        ],
+        [
+          10
+        ]
+      ],
+      "main_count": 6,
+      "residual_count": 60,
+      "wrong_shifted_residual_count": 56
+    }
+  },
+  "distributed": {
+    "items": {
+      "A": {
+        "x": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "main": [
+          0,
+          1
+        ],
+        "residual": [
+          1,
+          2
+        ]
+      },
+      "B": {
+        "x": [
+          [
+            1,
+            1
+          ]
+        ],
+        "main": [
+          2
+        ],
+        "residual": [
+          3
+        ]
+      },
+      "C": {
+        "x": [
+          [
+            2,
+            -1
+          ],
+          [
+            -1,
+            0.5
+          ],
+          [
+            0.25,
+            2
+          ]
+        ],
+        "main": [
+          1,
+          0,
+          2
+        ],
+        "residual": [
+          0,
+          1,
+          2
+        ]
+      },
+      "D": {
+        "x": [
+          [
+            0.5,
+            0.25
+          ]
+        ],
+        "main": [
+          0
+        ],
+        "residual": [
+          -100
+        ]
+      },
+      "E": {
+        "x": [
+          [
+            0.75,
+            -0.5
+          ]
+        ],
+        "main": [
+          0
+        ],
+        "residual": [
+          -100
+        ]
+      },
+      "empty": {
+        "x": [
+          [
+            0,
+            0
+          ]
+        ],
+        "main": [
+          -100
+        ],
+        "residual": [
+          -100
+        ]
+      }
+    },
+    "windows": [
+      [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      [
+        [
+          "E",
+          "empty"
+        ]
+      ],
+      [
+        [
+          "empty",
+          "empty"
+        ]
+      ]
+    ],
+    "world_size": 2,
+    "dtype": "float64",
+    "threads": 1,
+    "residual_weight": 0.3,
+    "adamw": {
+      "lr": 0.02,
+      "weight_decay": 0.1
+    },
+    "scheduler_gamma": 0.7,
+    "tolerance": 1e-12,
+    "expected_global_counts": [
+      [
+        7,
+        6
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "expected_optimizer_updates": 2,
+    "actual_results": null
+  },
+  "actual_results": null
+}

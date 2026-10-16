@@ -39,3 +39,5 @@ Moshi固定推理快照1fbbf36澄清：17路输入为文字/自身8/用户8，�
 D首批实际阅读见resources-primary-v1：33全文文字、4局部、8重复配置映射、1未读。模型/包能力按固定代码核对，不能将小Custom模型卡的指令宣传、非流式API的97ms宣传值或SFT README标题直接搬为实验能力。资源字节只来自HF元数据；峰值RAM/显存、速度、训练恢复和多GPU行为未测。下一步限定解决已采用路径的前端资产与投影/标签/DDP适配，再完成D规格和第9节，不审计无关产品功能。
 
 D前端续作：FRONTEND_ASSETS_V1.md/frontend-assets-v1.json已列直接候选资产与接入约束；frontend-primary-v1新增五唯一全文、一重复许可、两词典结构和十二JSON字段选读，非依赖全锁。作者完整音素计划75e95e冻结后fefde0首次18/18、19结构拒绝，574bbc三CLI拒绝，源码/原输入/结果见frontend-plan-v1。它仅证明给定音素串完整分块，text_coverage_verified=false/audio_complete=null，不证明G2P、模型或原文发音完整；实际桥接与D其余范围继续。
+
+D训练续作（2026-10-17）：TRAINING_ADAPTATION_V1.md/training-inputs-v1.json在71364f冻结。源码核对发现两次标签移位与同帧hidden条件；82ab85独立collate/loss和作者小张量通过，单进程窗口保存，但首跑整体退出1，Gloo初始化失败。c6e4d8三设备预检仍失败，DDP/恢复均未执行；TRAINING_RUN_V1.md及results/training-v1保留范围。该失败不阻塞完整实验设计写作，也不被改写成多卡成功；后续真实模型接入仍按合同另验。

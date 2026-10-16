@@ -1,4 +1,24 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17）**：完整Goal active。本批推进Lab106 D训练目标与适配设计，部分CPU核对完成但真实DDP/恢复失败未验收。5124b3核父4fbceba47524599fab9fbf2153413cc4737f633d=origin/main且洁净；持续私有备份，无公开Pages、模型/前端权重下载、依赖安装或GPU费用。
+>
+> **下一步**读research/speech-generation-training-acceptance-v1.json、labs/106-speech-generation/TRAINING_ADAPTATION_V1.md和TRAINING_RUN_V1.md。训练合同与源码问题已明确，接着落实完整D接口/原创材料/分配/资源/计时说明，固定真实流式双工路线，再写第9节。Gloo失败不阻塞实验设计写作，不反复重试同一不可用后端，不把任务扩成系统修复；真实DDP和恢复保留未验证。CPU真实前端依赖闭包/接入与Qwen真实适配仍待，随后六答案/审校/交互/正式1610及全书范围保持。
+>
+> 本批实际来源：6d2b1a取transformers4.57.3/47b0e478f324b54f177ea7998a0791870fdd0324与Torch2.9.1/d38164a545b4a4e4e0cf73ce67173f70574890b6的源码，dac510补Gloo工厂/官方create_device。新缓存10文件，3b8cff落training-primary-v1 manifest/reading/JSONL。DDP说明225行文字全读但两图未看且原文自标基于v1.4，GlooFactory全文；四源码局部、两提交元数据；旧Qwen dataset/SFT复核全文、核心增补选读，仍非整仓库/整核心通读。论文/Datawhale新增0。
+>
+> 源码关键：ForConditionalGeneration默认映射ForCausalLMLoss再移位；主labels已切、depth15组logits已对应，均须labels=None取logits后直接CE。原codec_mask[:,:-1]取已读当前16组声码的hidden，depth应改codec_mask[:,1:]指向前一行。重用学习text_projection且投影后mask，Auto与显式语言提示长度不同，speaker位置6非通则。窗口主/残差分母各自跨rank/微批合计，原生DDP每微批乘world size、不再除累积次数；全空一致跳过，恢复检查点与推理导出分开。
+>
+> 71364f冻结TRAINING_ADAPTATION_V1.md8369B/SHA9643e5434237f627a1bf68f11e0bfaccbf2a571a7f7dcd32682d097380c3932a及training-inputs-v1.json5917B/SHA962d7a259969dfabbcad560a3ddd7244968966989a61edbdae91d044beccaddb，actual_results仍null。3ed332读初版，首跑前修正负例使用计算分母/报告实际计数。82ab85实际源training_probe.py368行18770B/SHAd2800794475beb5ea2e7dcadb19ca00b32b888eb1879ed16e3f8ee0a5f81bbf4；同字节probe-source.py保留在结果目录。
+>
+> 82ab85首次退出1，不称通过：alignment检查已过，只执行已读源码中collate_fn/fixed_cross_entropy/ForCausalLMLoss三个函数和作者小张量，没有Qwen网络。主正确状态A11…14/B10…11，错移A10…13/B9…10；主CE0.07403191924095154→5.204599857330322，残差0.017202340066432953→6.017203330993652，60目标变56；均作者logit/声码表，不是模型质量。前缀因果反例前行变化0/同帧变化7；投影后mask的零输出/零梯度核对通过。
+>
+> results/training-v1：alignment17035B/SHA7afcc10b7abc842a5bfc0b5111a4a4073bade1edbc50f89bd2375f90c305f9af；single-process25513B/SHAe99ab953a3c9f76b27b020fed6dc993d00e29248a0989b2603e27c0e1ea86f32保存[7,6]/[1,0]/[0,0]，两更新后一空窗跳过；report3894B/SHA52db4f62db77205e6794556cab9dc6ff4f48f34a77c047a2880a85c07f7ad797保持passed=false。两个rank-failure各1687B/SHAbdc10e7812b0c3289ceba2d840aa18ad3d7677119ec1984c73bb0acabc34d598。没有rank检查点或DDP/恢复结果。负例曾计算但失败报告未存完整差值，不补造。
+>
+> Gloo在group_init报makeDeviceForHostname(): unsupported gloo device；c6e4d8在三个独立子进程默认/TCP/UV的create_device均失败，gloo-preflight-v1.json记录，没有改系统环境。旧Lab72同类失败仅定位未重跑。WSL清单session88287经6e8f0a仍活跃，72f08b已取消终态、e85f0c无遗留wsl.exe；不能由未返回清单断言WSL有无。1161c2应用附带Python无Torch，未装替代包。
+>
+> 27f752的CLI保护检查session94474由eed020确认终态：已有目录/外部目录/-O三个拒绝，原七产物SHA不变。cli收据2980B/SHAb8461cea64c25a6d36fe0bc6cdc218515d3e2084cb219787157ae87f61a6dc1c。无待轮询句柄。前八节读者正文及A1/A2/B/C/前端结果保持；正式1610仍无，234内容页+7导航/最后正式1609为53f4013d，本批无站点构建或浏览器检查。下面为此前批次历史定位。
+
+## 此前前端批次定位（历史记录）
+
 > **最新续作定位（2026-10-16）**：完整Goal active。本批完成Lab106 D的前端直接资产清单和原创完整音素分块，尚未完成D、1610或全书。父提交8c633c3c8e12f8b6ebc6c7909aad01737be78cd5已在本轮9d49ce核洁净=origin/main。持续私有commit/push，不公开Pages，无模型/前端权重下载、依赖安装、上游执行、真人音频或GPU费用。
 >
 > **下一步**：先读research/speech-generation-frontend-plan-acceptance-v1.json、labs/106-speech-generation/FRONTEND_ASSETS_V1.md与frontend-assets-v1.json。已有不裁剪音素计划完成；尚需真实G2P桥接/依赖闭包及离线缺项设计，Qwen训练投影/mask/有效loss分母/DDP/保存恢复核对，固定真实流式/双工路线，完成D最终规格/原创材料/资源步骤再写第9节。随后六答案、全章审校/交互/正式接入和其余全书范围不变，不为恢复重跑旧实验。没有授权新的16编子代理。

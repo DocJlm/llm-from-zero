@@ -65,6 +65,12 @@ d0c51d只核配置/AST与算术，没有实际运行上游训练或证明修复�
 
 Accelerator.prepare之后脚本仍直接访问model.speaker_encoder/model.talker等子模块，因此不能将“存在Accelerator”或多卡启动命令当作已验证DDP。完整训练适配需要把可训练前向/损失放进受包装模块的forward，核DDP梯度、全局有效token分母、数据分片/末批、累积边界与保存/恢复。此处是待验证设计，不报告多卡已跑通。
 
+## 训练目标补核（2026-10-17）
+
+详见TRAINING_ADAPTATION_V1.md及TRAINING_RUN_V1.md。固定transformers4.57.3的默认因果loss会移位，原SFT传入的主labels已切一位，depth逐head标签也已对应；适配采用labels=None取logits，再直接CE。原codec_mask[:,:-1]取当前完整帧hidden，包含待预测残差，改用codec_mask[:,1:]的前一行状态。投影后mask以消除bias漏出，并按全更新窗口分别核主/残差有效分母。
+
+82ab85执行选定collator/loss及作者小张量，保存实际偏移/损失反例；未运行真实网络。单进程小网络已保存三窗口，Gloo初始化失败及三设备预检失败，DDP/恢复未通过。保留完整设计与未来执行门槛，不能从失败环境推出公式错误，也不能凭公式宣称DDP已验证。
+
 ## D实验矩阵草案
 
 | 编号 | 问题与候选条件 | 最低保留结果 |
@@ -85,7 +91,7 @@ D07的请求副本不等模型切分，也不会让单个请求必然更快。�
 ## 下一步必须补齐
 
 1. Kokoro/Misaki直接前端资产和作者无裁剪音素计划现见FRONTEND_ASSETS_V1.md/frontend-assets-v1.json；fefde0首跑18/18及19结构拒绝通过。完整依赖锁、真实G2P/模型桥接、文本覆盖及离线/缺项加载仍待，不能把作者计划通过当上游模型已运行。
-2. Qwen训练投影、mask与损失、保存恢复及DDP forward的作者适配设计/小规模检查。它们是本书采用路径的必要核查，不扩成整个上游审计。
+2. Qwen投影/单次标签移位/前一行状态/窗口分母/恢复合同与CPU部分核对已在TRAINING_ADAPTATION_V1.md及TRAINING_RUN_V1.md落盘；真实适配接入和DDP/恢复实跑未验收。继续D完整材料/执行矩阵，避免把实验设计任务扩成当前Windows通信环境的长期修复。
 3. 真正流式/双工路线及其资产，结合已读Moshi范围继续核；不以Qwen当前整段接口替代这项要求。
 4. 形成D最终规格、完整原创材料/分配表、CPU至多GPU执行步骤与观测模板，再写第9节和六份答案。真实运行字段保持null，硬件最低容量和速度在没有测量时保持未知。
 

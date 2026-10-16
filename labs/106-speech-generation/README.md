@@ -151,6 +151,16 @@ python -X utf8 labs/106-speech-generation/frontend_plan_probe.py --out labs/106-
 
 真实G2P/模型桥接、字典规范化覆盖、依赖闭包、阻网测试与完整D仍待。不会用分块正确代替发音、原文完整性、CPU速度或GPU结果。
 
+## D训练适配：一次移位、因果条件与全局分母
+
+[训练适配合同](TRAINING_ADAPTATION_V1.md)与training-inputs-v1.json先在71364f冻结。固定Qwen脚本主标签已移位，默认transformers损失还会再移；depth的15组目标同样被错移。当前完整帧状态还含同帧全部声码，应改用预测该帧的前一行状态。学习投影必须重用，投影后再mask。
+
+82ab85首次检查部分完成后退出1，详见[实际运行范围](TRAINING_RUN_V1.md)。alignment.json保存独立源码函数与作者小张量检查：主CE直接0.07403191924095154、二次移位5.204599857330322；残差CE直接0.017202340066432953、错移6.017203330993652，目标60变56。这是作者logit/声码材料，非Qwen质量评测。
+
+单进程两头网络完成[7,6]、[1,0]和全空[0,0]三个窗口，实际两次更新。Gloo初始化和随后默认/TCP/UV的设备创建均失败，未进入DDP同步/检查点/恢复；不能报告多卡等价或恢复成功。所有原件、失败和首跑源码保存在results/training-v1，三CLI保护检查另通过，未改写失败。
+
+继续完整D设计时采用该明确训练合同和执行门槛，分布式实跑保留待验证；不需要反复重试已知不可用的后端。固定来源范围见training-primary-v1阅读台账，Qwen论文仍未通读。
+
 ## 来源与后续
 
 D当前起点见REAL_MODEL_INTAKE_V1.md与resource-candidates-v1.json：Kokoro/Misaki 0.9.4与Qwen0.1.1采用固定代码SHA及五个固定模型仓库SHA，只获取文字/配置/元数据，没有下载权重。33文件文字全读、4局部、8字节重复映射、1未读，范围在research/reading/multimodal-speech-generation-resources-primary-v1.md/.jsonl及同名manifest。
