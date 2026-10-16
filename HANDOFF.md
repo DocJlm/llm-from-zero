@@ -1,5 +1,18 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17）**：完整Goal active。本批完成D完整实验方案/原创材料/分配，以及第9节十二小节候选；全章现为九节88小节。48268b核父03354f6b603c381b8ad6a3a0be9e0c75f7a801e5=origin/main且洁净。持续私有备份，不公开Pages；无模型/前端权重下载、依赖安装、音频生成、真人录音或GPU费用。
+> **最新续作定位（2026-10-17）**：完整Goal active。父7ccb16f26d736e27fc04c8182945f80c909035a7由415c79核洁净=origin/main，c9a644核PRIVATE。本批完整审第4—9节65小节，十三处修订/八项有限算术/静态v12通过；结合上批前三节，作者分段语义审校已覆盖九节88小节。六解答沿用664bfd42的已验收范围，未改。
+>
+> **下一步**读research/reading/multimodal-speech-generation-semantic-review-4-9-v1.md及speech-generation-semantic-review-4-9-acceptance-v1.json，开始交互组件与正式1610接入，再做站点检查。作者全章语义审校完成不等于独立审阅、交互或正式页验收；正式1610仍无，241正式页（234内容+7导航）、最后正式1609为53f4013d。
+>
+> 415c79/dd9c82/7ccebb/f08711/098548/ceb2dd分段读完后六节。4637f6/7bea85/854a85/e3181b/5e9a2b/7d4bc4/1753c0/cbb377定点复读固定论文/代码/条目；长输出截断范围未当全文。f3efb5核33既有缓存身份，并缓存已安装torch2.9.1的adam.py/adamw.py两个局部读取源到.references/multimodal-speech-generation/semantic-review-v1；无新增唯一论文/Datawhale全文、原页图复看或上游执行。
+>
+> 3d6701原alignment显示每帧15残差标签左移后失去第1目标，输出1—14错配目标2—15，末输出ignore；60→56数值没错，原章节“丢最后目标”已纠正。8.12“有错词分母”改分子。还补C/A记号、teacher forcing与完整联合似然条件、Moshi转写LM NLL非WER、训练16流、160ms总/80ms增量、VAP区间长度/右端点、政策平局、首音相对时钟、Kokoro入口分支及AdamW零梯度/None。
+>
+> 645c81替换因LF/CRLF断言在写前退出；93e3b6十三处修订成功。f3efb5八项有限算术只读旧结果，receipt11926B/SHA7736366bee96b8270e287da13f1b12b4df7b037e0fb72eda162947463956ca5d。78eea0静态v12：候选162554B/SHA4504fd1ccda28c43a53d0379074c1448be9321e3341daa36730b49574146c4a6，476公式/106显示、10代码块/52表、6details/summary、64外链/16来源、2先修/5相关/3内链，零warning。前三节/六答案/frontmatter保持，无构建/浏览器。
+>
+> 本批同时把此前因混合换行而停在文件最前的D设计摘要移回对应历史小节；原历史迁移分界行之后的12558B/SHA保持。旧A/B/C/前端/cache/training结果与Gloo失败均不改不重跑。D设计完整与真实模型运行门槛分开，全书视频/扩散/统一模型/第17编、家族/原文及最终公开继续。无新增16编代理授权、权重下载、安装、真人音频或GPU费用，无待轮询句柄。
+
+## 此前前三节审校批次定位（历史记录）
+
 > **最新续作定位（2026-10-17）**：完整Goal active。六答案批已提交664bfd42132df7a11ff6fc08030cad0ba4fdbad1并push（e3c8cb），3fe588核洁净=origin/main及PRIVATE。本批继续完成第1—3节23小节的作者语义/来源审校，五处定义/措辞澄清，静态v11通过；没有独立代理或新增实验运行。
 >
 > **下一步**读research/reading/multimodal-speech-generation-semantic-review-1-3-v1.md及speech-generation-semantic-review-1-3-acceptance-v1.json，从第4节离散声码和第5节排列继续审第4—9节；尤其核局部条件loss与完整联合似然口径，和练习4一致。随后交互、正式1610及站点检查。六解答与前三节已完成本轮相应工作，不再从它们重写/重跑；全章/交互/正式接入仍未验收。
@@ -26,6 +39,7 @@
 
 ## 此前D设计批次定位（历史记录）
 
+> **最新续作定位（2026-10-17）**：完整Goal active。本批完成D完整实验方案/原创材料/分配，以及第9节十二小节候选；全章现为九节88小节。48268b核父03354f6b603c381b8ad6a3a0be9e0c75f7a801e5=origin/main且洁净。持续私有备份，不公开Pages；无模型/前端权重下载、依赖安装、音频生成、真人录音或GPU费用。
 >
 > **下一步**读research/speech-generation-d-design-acceptance-v1.json、reading/multimodal-speech-generation-d-chapter-check-v1.md及labs/106-speech-generation/D_SPEC_V1.md。优先补六份完整解答，再做全章语义/来源/算术审校、交互及正式1610接入。D方案已给完整材料/资源/计时/失败合同；真实前端/Qwen/Moshi适配与GPU/设备/听者、DDP恢复仍是未验收的执行项，不能伪称结果，也不把本书实验设计扩大成当前系统修复。全书视频/扩散/统一模型/第17编、家族/原文与最终公开继续，不缩小Goal。无新增16编代理授权。
 >
