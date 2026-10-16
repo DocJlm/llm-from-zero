@@ -1,0 +1,778 @@
+{
+  "kind": "original_Whisper_control_with_explicit_timestamp_mode_author_fixtures",
+  "environment": {
+    "python": "3.13.7",
+    "packages": {
+      "torch": "2.9.1+cpu",
+      "numpy": "2.3.5",
+      "tiktoken": "0.12.0",
+      "numba": "0.62.1",
+      "llvmlite": "0.45.1",
+      "regex": "2026.9.29",
+      "more-itertools": "10.8.0",
+      "tqdm": "4.70.1"
+    },
+    "device": "cpu",
+    "torch_threads": 1
+  },
+  "source_manifest": {
+    "path": "research/manifests/multimodal-asr-whisper-code-v1.json",
+    "bytes": 9915,
+    "sha256": "6a691c5f330594679bfe1f006400103e25a73bb799f2233e4ee05aabd4fa240e"
+  },
+  "implementation": [
+    {
+      "path": "labs/105-speech-recognition/WHISPER_CONTROL_SPEC_V1.md",
+      "bytes": 6502,
+      "sha256": "b940bd06c1e088f3c6ee3d535d17719ed8c099872340176127606ba637763bab"
+    },
+    {
+      "path": "labs/105-speech-recognition/WHISPER_CONTROL_SPEC_V2.md",
+      "bytes": 1637,
+      "sha256": "f4b2b21314d6b05ad57dc718b1ee2a6de4cad38ec675ed1b50db2e2d7e9e479e"
+    },
+    {
+      "path": "labs/105-speech-recognition/whisper_control_probe.py",
+      "bytes": 16451,
+      "sha256": "bbab2f19977faa8a6c79e10a4004cf4d5730ba7ecbac91fd17791efab894d9ca"
+    },
+    {
+      "path": "labs/105-speech-recognition/whisper_control_probe_v2.py",
+      "bytes": 5797,
+      "sha256": "9f85d90d32368b610795dc0f4857be42e8d2618755087869db46aecd9238edd0"
+    }
+  ],
+  "prior_run": {
+    "path": "labs/105-speech-recognition/results/whisper-control-v1/report.json",
+    "bytes": 10874,
+    "sha256": "15e270edc8bca3f665d13fffde31293c2011f97740b87304845c32dbf6818887"
+  },
+  "imported_function_source": "D:\\零基础入门大模型\\.references\\multimodal-audio\\whisper\\code\\whisper\\transcribe.py",
+  "substitutions": [
+    "author counter matrix replaces waveform/log-Mel",
+    "bounded author replies replace neural decoding",
+    "test-harness subclass records explicit timestamp mode"
+  ],
+  "checks": [
+    {
+      "id": "L01",
+      "passed": true,
+      "observed": {
+        "options": [
+          {
+            "temperature": 0.0,
+            "beam_size": 5,
+            "patience": 1.0,
+            "best_of": null,
+            "prompt": [],
+            "language": "zh",
+            "task": "transcribe",
+            "fp16": false,
+            "without_timestamps": true
+          },
+          {
+            "temperature": 0.2,
+            "beam_size": null,
+            "patience": null,
+            "best_of": 3,
+            "prompt": [],
+            "language": "zh",
+            "task": "transcribe",
+            "fp16": false,
+            "without_timestamps": true
+          },
+          {
+            "temperature": 0.4,
+            "beam_size": null,
+            "patience": null,
+            "best_of": 3,
+            "prompt": [],
+            "language": "zh",
+            "task": "transcribe",
+            "fp16": false,
+            "without_timestamps": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "L02",
+      "passed": true,
+      "observed": {
+        "last_failed_quality_result_still_returned": {
+          "text": "乙",
+          "segments": [
+            {
+              "id": 0,
+              "seek": 0,
+              "start": 0.0,
+              "end": 10.0,
+              "text": "乙",
+              "tokens": [
+                2930,
+                247
+              ],
+              "temperature": 0.2,
+              "avg_logprob": -0.3,
+              "compression_ratio": 3,
+              "no_speech_prob": 0.1
+            }
+          ],
+          "language": "zh"
+        }
+      }
+    },
+    {
+      "id": "L03",
+      "passed": true,
+      "observed": {
+        "text": "",
+        "segments": [],
+        "language": "zh"
+      }
+    },
+    {
+      "id": "L04",
+      "passed": true,
+      "observed": [
+        {
+          "id": "L04a",
+          "calls": 1,
+          "text": ""
+        },
+        {
+          "id": "L04b",
+          "calls": 1,
+          "text": "看"
+        },
+        {
+          "id": "L04c",
+          "calls": 2,
+          "text": "看"
+        },
+        {
+          "id": "L04d",
+          "calls": 1,
+          "text": "看"
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "passed": true,
+      "observed": [
+        {
+          "id": "L05a",
+          "calls": 2,
+          "text": ""
+        },
+        {
+          "id": "L05b",
+          "calls": 1,
+          "text": "看"
+        },
+        {
+          "id": "L05c",
+          "calls": 2,
+          "text": "看"
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "passed": true,
+      "observed": {
+        "starts": [
+          0,
+          3000,
+          6000
+        ],
+        "valid": [
+          3000,
+          3000,
+          500
+        ],
+        "spans": [
+          [
+            0.0,
+            30.0
+          ],
+          [
+            30.0,
+            60.0
+          ],
+          [
+            60.0,
+            65.0
+          ]
+        ],
+        "prompts": [
+          [],
+          [
+            4200
+          ],
+          [
+            4200,
+            2930,
+            99
+          ]
+        ]
+      }
+    },
+    {
+      "id": "L07",
+      "passed": true,
+      "observed": {
+        "starts": [
+          0,
+          3000,
+          6000
+        ],
+        "spans": [
+          [
+            0.0,
+            10.0
+          ],
+          [
+            30.0,
+            60.0
+          ],
+          [
+            60.0,
+            65.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "L08",
+      "passed": true,
+      "observed": {
+        "starts": [
+          0,
+          1000
+        ],
+        "spans": [
+          [
+            0.0,
+            10.0
+          ],
+          [
+            10.0,
+            40.0
+          ]
+        ],
+        "prompts": [
+          [],
+          [
+            50364,
+            4200,
+            50864
+          ]
+        ]
+      }
+    },
+    {
+      "id": "L09",
+      "passed": true,
+      "observed": {
+        "starts": [
+          0,
+          3000
+        ],
+        "spans": [
+          [
+            0.0,
+            10.0
+          ],
+          [
+            10.0,
+            20.0
+          ],
+          [
+            30.0,
+            40.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "L10",
+      "passed": true,
+      "observed": {
+        "a": [
+          [
+            220,
+            5708,
+            4438,
+            17174
+          ],
+          [
+            220,
+            5708,
+            4438,
+            17174,
+            4200
+          ]
+        ],
+        "b": [
+          [
+            220,
+            5708,
+            4438,
+            17174
+          ],
+          []
+        ],
+        "c": [
+          [
+            220,
+            5708,
+            4438,
+            17174
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "id": "L11",
+      "passed": true,
+      "observed": {
+        "a": [
+          [
+            257
+          ],
+          [
+            257,
+            257,
+            257,
+            257,
+            257,
+            257,
+            257,
+            257,
+            257
+          ]
+        ],
+        "b": [
+          [
+            257
+          ],
+          [
+            257
+          ]
+        ]
+      }
+    },
+    {
+      "id": "L12",
+      "passed": true,
+      "observed": {
+        "a": {
+          "starts": [
+            500,
+            4000
+          ],
+          "valid": [
+            700,
+            500
+          ],
+          "spans": [
+            [
+              5.0,
+              12.0
+            ],
+            [
+              40.0,
+              45.0
+            ]
+          ],
+          "prompts": [
+            [],
+            [
+              4200
+            ]
+          ]
+        },
+        "b": {
+          "starts": [
+            500,
+            4000
+          ],
+          "valid": [
+            700,
+            2500
+          ],
+          "spans": [
+            [
+              5.0,
+              12.0
+            ],
+            [
+              40.0,
+              65.0
+            ]
+          ],
+          "prompts": [
+            [],
+            [
+              4200
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "L13",
+      "passed": true,
+      "observed": {
+        "text": "",
+        "segments": [
+          {
+            "id": 0,
+            "seek": 0,
+            "start": 0.0,
+            "end": 10.0,
+            "text": "",
+            "tokens": [],
+            "temperature": 0.0,
+            "avg_logprob": -0.3,
+            "compression_ratio": 1.0,
+            "no_speech_prob": 0.1,
+            "words": []
+          }
+        ],
+        "language": "zh"
+      }
+    },
+    {
+      "id": "L14",
+      "passed": true,
+      "observed": {
+        "adversarial_token_order_not_normal_decoder_claim": true,
+        "output": {
+          "text": "书",
+          "segments": [
+            {
+              "id": 0,
+              "seek": 0,
+              "start": 0.0,
+              "end": 0.0,
+              "text": "",
+              "tokens": [],
+              "temperature": 0.0,
+              "avg_logprob": -0.3,
+              "compression_ratio": 1.0,
+              "no_speech_prob": 0.1,
+              "words": []
+            },
+            {
+              "id": 1,
+              "seek": 0,
+              "start": 0.0,
+              "end": 10.0,
+              "text": "书",
+              "tokens": [
+                50364,
+                2930,
+                99,
+                50864
+              ],
+              "temperature": 0.0,
+              "avg_logprob": -0.3,
+              "compression_ratio": 1.0,
+              "no_speech_prob": 0.1
+            }
+          ],
+          "language": "zh"
+        }
+      }
+    },
+    {
+      "id": "L15",
+      "passed": true,
+      "observed": {
+        "starts": [
+          0,
+          3000,
+          3000,
+          6000
+        ],
+        "prompts": [
+          [],
+          [
+            4200
+          ],
+          [
+            4200
+          ],
+          [
+            4200
+          ]
+        ],
+        "spans": [
+          [
+            0.0,
+            30.0
+          ],
+          [
+            60.0,
+            65.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "L16",
+      "passed": true,
+      "observed": [
+        {
+          "id": "L01",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L02",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L03",
+          "requested_without_timestamps": true,
+          "observed": [
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L04a",
+          "requested_without_timestamps": true,
+          "observed": [
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L04b",
+          "requested_without_timestamps": true,
+          "observed": [
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L04c",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L04d",
+          "requested_without_timestamps": true,
+          "observed": [
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L05a",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L05b",
+          "requested_without_timestamps": true,
+          "observed": [
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L05c",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L06",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L07",
+          "requested_without_timestamps": false,
+          "observed": [
+            false,
+            false,
+            false
+          ],
+          "has_authored_timestamp": true
+        },
+        {
+          "id": "L08",
+          "requested_without_timestamps": false,
+          "observed": [
+            false,
+            false
+          ],
+          "has_authored_timestamp": true
+        },
+        {
+          "id": "L09",
+          "requested_without_timestamps": false,
+          "observed": [
+            false,
+            false
+          ],
+          "has_authored_timestamp": true
+        },
+        {
+          "id": "L10a",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L10b",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L10c",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L11a",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L11b",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L12a",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L12b",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L13",
+          "requested_without_timestamps": true,
+          "observed": [
+            true
+          ],
+          "has_authored_timestamp": false
+        },
+        {
+          "id": "L14",
+          "requested_without_timestamps": false,
+          "observed": [
+            false
+          ],
+          "has_authored_timestamp": true
+        },
+        {
+          "id": "L15",
+          "requested_without_timestamps": true,
+          "observed": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "has_authored_timestamp": false
+        }
+      ]
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "scenario_count": 24,
+  "decode_callback_count": 46,
+  "warnings": [],
+  "artifacts": [
+    {
+      "path": "labs/105-speech-recognition/results/whisper-control-v2/authored-scenarios.json",
+      "bytes": 19388,
+      "sha256": "ffe7dff4e81f19d90de12f6ae97a0980f9972e2bf009b8726136230607cecfca"
+    },
+    {
+      "path": "labs/105-speech-recognition/results/whisper-control-v2/control-traces.json",
+      "bytes": 58830,
+      "sha256": "0d6a3e18f765c0062534a31bc4d5bd7c07ec464d308c49f1484786d12f5705e3"
+    }
+  ],
+  "not_run": [
+    "neural ASR",
+    "model loading/weights",
+    "real acoustic frontend",
+    "training",
+    "language detection",
+    "word timestamps/attention",
+    "hallucination_silence branches",
+    "GPU",
+    "listening",
+    "performance benchmark",
+    "native decoder generation of replay tokens"
+  ],
+  "adversarial_fixture": "L14 deliberately violates ordinary timestamp advance; cleanup branch only"
+}

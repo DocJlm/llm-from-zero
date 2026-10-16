@@ -1,6 +1,6 @@
 # Lab105：从声音位置到转写序列
 
-2026-10-16，分层实施中。A1的12组CTC算术/真实CPU损失、A2的6组前缀解码核对已完成；B1完成14项原Whisper规则功能检查，另确认1项CPU DTW缺陷和1项前缀截断边界行为。B2长音频控制、C层转写评测与D层完整模型实验设计仍待。这些结果不等于语音识别模型通过。
+2026-10-16，分层实施中。A1的12组CTC算术/真实CPU损失、A2的6组前缀解码核对已完成；B1完成14项原Whisper规则功能检查，另确认1项CPU DTW缺陷和1项前缀截断边界行为。B2最终v2完成16项控制检查，覆盖24个作者场景与46次脚本回调。C层转写评测与D层完整模型实验设计仍待。这些结果不等于语音识别模型通过。
 
 ## A层现在能检查什么
 
@@ -28,7 +28,15 @@
 
 48cab4一次运行，`results/whisper-rules-v1/report.json`保存14功能检查、W11缺陷诊断和W16边界观察。W11矩阵`[[0,0],[1,0]]`上原CPU DTW返回成本1，而独立最短路成本0；该项为conformance=false，不能算DTW功能通过。W16的prefix预算计算为0时，原`[-0:]`切片保留全部前缀。没有修改上游行为来消除这两个结果。
 
-语言任务编号、Unicode分组、1501个时间戳符号、首步空格/EOT屏蔽、时间戳配对/总质量、温度和排序均有具体输入输出。词表结构解析不算逐条阅读；normalizer执行也不等于已经完成WER/CER评测。完整decode/transcribe/find_alignment、权重、训练、GPU和听感均未运行。
+语言任务编号、Unicode分组、1501个时间戳符号、首步空格/EOT屏蔽、时间戳配对/总质量、温度和排序均有具体输入输出。词表结构解析不算逐条阅读；normalizer执行也不等于已经完成WER/CER评测。B1未运行完整decode/transcribe/find_alignment，后续B2的限定范围另述；权重、训练、GPU和听感均未运行。
+
+## B2：原长录音控制函数的作者回放
+
+`whisper_control_probe_v2.py`调用未修改的原transcribe选定分支，前端由作者计数矩阵替代，decode由有界脚本候选替代。它检查原循环/切片/补齐、温度选项清理、阈值等号与None、skip、时间戳分段/seek、提示重置与clip选择。没有波形或神经模型；候选文字和分数是作者输入。
+
+执行前两版规格分别为`WHISPER_CONTROL_SPEC_V1.md`与`WHISPER_CONTROL_SPEC_V2.md`。首次v1为15检查/24场景/46回调；审查后显式补齐场景的without_timestamps并增加参数传递检查，v2为16/16，原15观察和全部控制结果保持。两版源与`results/whisper-control-v1/`、`results/whisper-control-v2/`均冻结，不覆盖初次记录。当前采用v2。
+
+关键反例是“段落结束10秒，下一窗口却从30秒开始”，以及高温候选先被skip后没有执行后面的历史重置。全部温度用完后仍可返回质量阈值未通过的最后候选；空文本也可能来自空段或整窗跳过。完整原前端/神经解码/语言检测/词时间/幻觉静音启发式均未运行。回放候选不承诺经原底层生成规则产生，L14专门是瞬时段清理的异常输入。
 
 ## 自己运行A层
 
@@ -59,6 +67,14 @@ python labs/105-speech-recognition/whisper_rules_probe.py --output labs/105-spee
 ```
 
 本次使用的`.venv-asr`只读复用既有CPU依赖，新增四个wheel；这是维护环境做法，不要求读者复制旧机器绝对路径。wheel来源/校验值见`research/manifests/multimodal-asr-runtime-v1.json`。38d34d实际检查采集工具的已有缓存分支，17项通过；缺文件下载分支未运行。再次运行实验须用新输出目录，原始结果保持冻结。
+
+B2沿用相同环境和缓存，另用新目录保存自己的回放：
+
+```powershell
+python labs/105-speech-recognition/whisper_control_probe_v2.py --output labs/105-speech-recognition/results/my-whisper-control-run
+```
+
+输出包含作者场景、逐次回调/最终返回与报告。不要把其中由作者指定的avg_logprob、no_speech_prob或文字当作模型实测；具体边界见`research/reading/multimodal-asr-control-v1.md`。
 
 ## 来源与后续
 

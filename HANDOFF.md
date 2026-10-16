@@ -1,30 +1,26 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：完整Goal active。本批承接561291d1，继续1609《从声音帧到一段转写》/Lab105。候选现有导语及第1—6节共35小节；第7—9节、六完整解答、全章审校、交互和正式接入仍待。站点保持233内容页+7导航，候选/私有备份不等于网站验收。
+> **2026-10-16续作定位**：完整Goal active。本批承接0043d29d，推进1609《从声音帧到一段转写》/Lab105至导语及第1—7节共43小节。第8—9节、六完整解答、全章作者审校、交互与正式接入仍待。正式站点保持233内容页+7导航，候选和私有备份不等于验收。
 >
-> 下一步先读research/asr-decoding-rules-acceptance-v1.json、reading/multimodal-asr-whisper-code-v1.md及JSONL、intake-design-v1和course-candidate。先冻结B2长录音fallback/skip/seek/历史控制和C编辑距离/分母/覆盖规格，再写第7—9与D层完整资源/模型方案、六答案；随后整章作者审校和前端集成。采用源码已经读完本批11文件，不能再把它们笼统记作待读；完整transcribe/模型流程仍未执行，不能被B1规则结果替代。
+> 下一步先读research/asr-control-source-acceptance-v1.json、reading/multimodal-asr-control-v1.md/JSONL、intake-design-v1及course-candidate。先冻结C层编辑距离、原始/标准化比较、空参考/缺失/重复尝试、宏与总分母和覆盖fixture；补第8节，再冻结D层完整CPU至多GPU模型/材料/计时资源设计与第9节，完成六答案后再全章审校和正式集成。B2限定控制回放已经完成，不要重复从“B2待读未执行”开始；真实声学流程、词对齐和模型质量仍未跑。
 >
-> Whisper固定v20250625/31243bad24cc746f07d4c8bfdd2d974872cb1803，不称当前main。tokenizer395、decoding826、transcribe623、timing388、utils318、包入口161、version1、normalizers入口2/basic80/english550、pyproject54，11文件3398行本批完整阅读，逐份输出证据和具体观察在同名manifest/reading。旧LICENSE/audio/model全文复用且SHA核过；model62—253及论文物理第4页限定复读。正式27页论文旧全文不新增计数，Datawhale去重记录不变。
+> B2 V1规格与脚本12cd6b先冻结；986c62→session92588，84299b仍运行，6712e5终态exit0：15/15、24作者场景、46脚本decode回调、无warning。c1f23a/2f5a72完整读报告，后者另读L08/L12b/L15三trace；其余trace为程序核对，不称全部逐行人工阅读。调用未改的原transcribe函数，前端是80×(content_frames+3000)作者计数矩阵，decoder为有界普通对象ScriptedDecodeSource；不是波形、log-Mel实测或神经模型。原tokenizer、切片/pad_or_trim、回退/skip/seek/提示/clip代码实际执行。
 >
-> 三数据文件不计人工逐项全文：english.json1739对仅查看5个拼写条目，两BPE表50257/50256条结构解析。ebccb7 strict Base64检查拒绝multilingual末项=，9b64db定位rank50256空bytes，7066db按未修改原loader兼容方式解析。上游17文件身份由manifest绑定，38d34d运行fetch_whisper_sources.py只检查已有缓存17项，缺文件网络下载分支未执行；原MIT文件保留，缓存不上Git。
+> 审查发现V1未显式传without_timestamps，另冻结V2而不覆盖初次证据。eb507a规格1637B/SHAf4b2b21314d6b05ad57dc718b1ee2a6de4cad38ec675ed1b50db2e2d7e9e479e，入口5797B/SHA9f85d90d32368b610795dc0f4857be42e8d2618755087869db46aecd9238edd0；纯文字20场景True、含戳L07/L08/L09/L14四场景False，新增L16记录实际选项。06a3dd一次16/16、24场景/46回调、无warning。221383核新增L16及元数据，并程序比较原15观察和全部24trace：除新增模式字段外完全相同。回放不证明候选由原decoder可生成，含戳场景后续也可给作者纯文字以覆盖分支；L14明确是违反正常推进的瞬时段清理输入。
 >
-> B1规格WHISPER_RULES_SPEC_V1由c3a294先冻结，e6b477 AST后session50736→48cab4一次运行exit0，012946/bf38d5完整读报告：14项功能检查、W11一项缺陷诊断确认、W16一项边界观察。manifest里not_yet_run_rule_probe是执行前快照，报告绑定SHA6a691c5f330594679bfe1f006400103e25a73bb799f2233e4ee05aabd4fa240e，不追改历史。原包未修改，仅调用真实tokenizer/过滤/选择/排序/NumbaCPU DTW/中值/normalizer/标点，以及原组装函数在作者SimpleNamespace状态上执行；无Whisper构造、load_model、完整decode/transcribe/find_alignment。
+> B2实际结果：L01温度0删除best_of，正温度删除beam/patience；L02所有压缩比仍3时返回最后候选，不保证过阈值。L03高无语音低分取消重试后skip；L04 logp=-1与-.999结果不同，ns=.6等号不满足大于；L05 None会改变联合条件。L06 6500帧起点0/3000/6000，有效3000/3000/500。L07段end10秒但下一seek30秒。L08未完成尾段使下次seek1000，重叠窗口0..30/10..40，下一prompt只含已接受[50364,4200,50864]；L09双完整段后从30秒继续。
 >
-> W11作者矩阵[[0,0],[1,0]]：原CPU DTW路径(0,0)→(1,0)→(1,1)成本1，独立最短路成本0，conformance=false。严格平局比较问题在此反例确认，不算DTW功能通过，不猜真实语音受影响比例；GPU/Triton内核未读未跑。W16作者n_ctx20/sample_len10时prefix计算上限0，[-0:]实际保留7项，初始序列20；只是边界观察，无上下文预算保证。
+> L10 T=.5保留历史、T=.6或condition=False清空；初始上下文提示编号220/5708/4438/17174不进入最终文本。L11容量20、initial a=257，携带初始提示时保留1+8项，关闭历史仍保留初始1项。L12 clip5..12/40..45与奇数末端补至65秒均核，跨clip历史仍可携带。L13空候选保存一空段，skip为零段；L14瞬时段清空但记录保留。L15中间T=.6候选先skip，绕过后续reset，最后prompt仍是看；4回调0/3000/3000/6000，接受段0..30和60..65共35秒，尝试窗口覆盖65秒。不据此评价实际遗漏。
 >
-> 其他B1要点：99语言zh任务前缀50258/50260/50359；100语言时间戳起点50365而99为50364。看看一token、页两token；普通decode丢时间戳而带戳解码保留。初始空格220/EOT50257屏蔽与CTCblank不同；两时间戳总.42可因大于最大单文字.30而屏蔽文字，虽低于文字总.58。温度2采样但累计未缩温度log分数；finalize追加EOT不计分；默认候选排序分母与CTC/报告avg_logprob不同。John's book→john is book及标点合并不重算词时间/prob均真实记录，尚不是WER/CER或词时间准确率评测。
+> B2结果：results/whisper-control-v1/report.json10874B/SHA15e270edc8bca3f665d13fffde31293c2011f97740b87304845c32dbf6818887；v2 report17010B/SHAddcbfaffc97389b3f75d274c2659cb544524cc88659b27f0089b4d88453e13c9。两版各保存authored-scenarios/control-traces/report三文件；两规格、两脚本、原17文件manifest由report绑定。只为具体配置缺口做v2补核，不重跑旧A1/A2/B1。当前复现用whisper_control_probe_v2.py和新输出目录，保留全部旧证据。
 >
-> 新忽略环境.venv-asr只读复用.venv-dense的Torch/NumPy，新增四wheel，不升级旧环境。deaf58安装session17746→45949e exit0；1faa63保存runtime-v1：Python3.13.7/NumPy2.3.5/Torch2.9.1+cpu、tiktoken0.12.0、numba0.62.1、llvmlite0.45.1、more-itertools10.8.0、regex2026.9.29；CPU线程1。运行依赖及wheel官方URL/SHA已保存，依赖源码未全文读，无权重下载。
+> 来源仍Whisper v20250625/31243bad24cc746f07d4c8bfdd2d974872cb1803，非当前main声明。本轮512316/e90412限定复读transcribe1—50/120—514及decoding79—130；767938复读timing163—281，仅追词attention/时间softmax、token轴标准化/DTW/词概率均值，不执行词对齐。新reading5条有具体观察，新增完整源阅读0、Datawhale唯一全文0。此前11文件3398行全文、旧LICENSE/audio/model与正式27页论文阅读保持；三数据结构解析不算逐条人工阅读。无新增依赖安装，沿用.venv-asr/旧runtime-v1。
 >
-> A2规格CTC_DECODING_SPEC_V1先冻结80532e；2722a8一次6/6，d11fbc完整读report/关键trace。原创逐帧前缀log质量按blank/nonblank分开、合并后剪枝、不重新归一化，保留log域排序，不是原论文图2搜索程序复刻。旧27路径/9标签误差5.55e-17；两步.6/.4完整或beam2为看.64、beam1空.36；新表逐帧看书.32、beam1看.48、完整看.515，差.035来自已剪掉历史；还有重复最短长度、并列和宽度边界。A1旧12项未重跑。
+> 候选66592B/SHAc8b756def61899d2611df422b708dbe9502215e8a54202187c31e9c31ff66d58，第7新增8小节：三时间坐标、时间戳语法/质量、完整与未完成尾段、fallback、skip、历史、词DTW、覆盖。debf40静态154公式/51显示、7节43小节、40围栏/20代码块、24表零warning，static-v4；仍非全章作者审校/网页验收。1cb378核B2报告13绑定/17上游SHA/7脚本AST，原首六节正文原字节保持，旧A1/A2/B1及正式站点/Lab104不变。
 >
-> 候选现49781B/SHA4ab29306a788c3b45c789bab3fca3dbb968d645142cd4c172f41ac36f8bb1b65。第5节7小节讲路径/标签目标、双结尾前缀、有限beam、词典/LM条件与自回归beam区别；第6节7小节讲连续声音/cross-attention、真实token、teacher forcing/训练移位、推理历史、prompt/prefix和无语音/时间戳。论文第2.3只mask此前上下文文本、其余token训练预测；不得写成语言任务符号永不监督。本章移位例子为作者构造，未运行训练collator。
+> 既有A1十二CTC核对、A2六前缀核对、B1十四功能+W11DTW缺陷/W16前缀边界保持；源与结果见asr-ctc-source-acceptance-v1、asr-decoding-rules-acceptance-v1。W11只是作者矩阵CPU成本1/最短0，不能推广真实影响或GPU；B2未运行它。1608正式99426B/SHA38a08734adcf756a817818a7d1d5a013379fab65de6cf4cf1a5709055a395081及八交互/9WAV/265公式与桌面窄屏验收保持。维护文件更新使旧receipt的HANDOFF/流水身份成为历史，不否定冻结实验。
 >
-> e36a8e初静态140公式/44显示、6节35小节、32围栏、17表，参考二字放mathrm产生2警告；改为text后57d6d1同计数无warning，保存static-v3，v2保留初检查。0fb2bf核A1冻结7文件、新报告14绑定、上游17文件、五脚本AST；首四节正文原字节保持。无正式站点文件变更，不重跑已过的1608构建/浏览器或Lab104。
->
-> CTC8页全文与CPU CTCLoss旧证据见asr-ctc-source-acceptance-v1。1608正式99426B/SHA38a08734adcf756a817818a7d1d5a013379fab65de6cf4cf1a5709055a395081、八交互/9WAV/265公式及桌面窄屏验收保持，见audio-inputs-integration-v1。维护文件更新使旧receipt中的HANDOFF/流水身份成为历史，不能据此否定冻结实验。EnCodec正式TMLR对照仍待，旧403/429不重复请求；语音生成/对话、视频、扩散/流匹配、统一模型、第17编、家族/原文全部范围保留。
->
-> 02d284确认DocJlm/llm-from-zero仍PRIVATE/main，持续commit/push；完整首版前不公开/不上Pages。最新提交以git核验，本文不嵌入自身提交SHA。无16编新代理，15编已授权独审先前完成；无GPU、模型识别/训练或听感。当前所有命令终态，无预览/浏览器/待轮询进程。Goal不complete/paused/blocked。下方保留历史迁移记录。
+> 22d9fc确认DocJlm/llm-from-zero仍PRIVATE/main，持续commit/push；完整首版前不公开/不上Pages，最新提交以git核验。无16编新代理，15编已授权独审先前完成。无模型权重、ASR/训练/GPU/听感；所有命令终态，无预览/浏览器/待轮询句柄。EnCodec正式TMLR对照仍待，旧403/429不重复请求；语音生成/对话、视频、扩散/流匹配、统一模型、第17编、模型家族/原文以及最终公开范围保持。Goal不complete/paused/blocked。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
