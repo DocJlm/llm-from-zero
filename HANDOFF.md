@@ -1,10 +1,20 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：完整Goal active。本批完成Lab106 B原创实现、首次15/15与独立冻结后追加的14项边界检查；原15组与核心代码未改未重跑。1610仍导语与第1—6节52小节候选，**后三节、六完整答案、C/D、全章审校/交互/正式集成仍待**。本批只更新候选制作状态，无新增正文；A1/A2原件保持。正式站点仍234内容页+7导航、最后正式1609提交53f4013d。bd1bca核父cf27040d=origin/main且洁净，c7474d核PRIVATE/main；最新提交以git核验。持续私有备份，不公开Pages。
+> **2026-10-16续作定位**：完整Goal active。本批完成1610第7节“双工与打断”十二小节候选，现导语与第1—7节共64小节。新读VAP两份正式文件共七页全文/原图、Moshi固定客户端七文件、媒体采集草案七条。**后两节、六完整答案、C/D、全章审校/交互/正式集成仍待**。A1/A2各13/13、B首次15/15及另14边界保持原件，本次未重跑。1400f8核父ffec36478968b250fe1718d84172b88d60840a79=origin/main且洁净，最新提交以git核验。持续私有备份，不公开Pages。
 >
-> 下一步读research/speech-generation-playback-acceptance-v1.json、reading/multimodal-speech-generation-playback-check-v1.md、course-candidate和intake-design-v1，**写第7节双工与打断**。采用B真实模拟的取消前后样本、代际隔离/过期事件和结束边界，继续区分输入听取、回声、VAD/转写/轮次决策、模型取消和播放停止；需要的实际实现/一手来源定点核，不猜闭源细节。随后第8节/C质量覆盖，第9节/D真实模型与CPU至多GPU完整资源设计、六答案及全章审校/交互。无需重跑A1/A2/B；整书视频、扩散/流匹配、统一模型、第17编、家族/原文及最终公开范围保留。
+> 下一步读research/speech-generation-duplex-acceptance-v1.json、reading/multimodal-speech-generation-duplex-chapter-check-v1.md、course-candidate和intake-design-v1，**写第8节并冻结C质量覆盖材料**。先分清内容/可懂度、音色相似度、自然度、韵律控制和完整交付；复核已读论文实际采用的评测定义，固定材料/尝试/听者或句子的统计单位、缺失/失败与分母。作者评分只能核算术，不写真人MOS结果。随后第9节/D真实模型与CPU至多GPU完整资源设计、六答案及全章审校/交互。整书视频、扩散/流匹配、统一模型、第17编、家族/原文及最终公开范围保留。
 >
-> 当前候选research/reading/multimodal-speech-generation-course-candidate.md：82426B/SHA c0be46925f1c6a2d00317089e586380bed4dc0234fe095899de182d70da7d66b。c7474d核仅制作状态变化，六节读者正文与cf27040d逐字相同；沿用088d55严格KaTeX/Markdown的6节52小节、248公式/62显示、10代码块/29表/42来源链接零warning，未重新构建或网页验收。第6节旧审读见playback-chapter-check-v1.md；全章/独立审校仍待。正式speech-generation-dialogue.md不存在，拟id course-speech-generation-dialogue/order1610。
+> 当前候选research/reading/multimodal-speech-generation-course-candidate.md：101587B/SHA f9a5b0e57104c88478c22acc14fa65a6b21a5a1f26af3e25de0d91be3f19316d。8f9df0严格KaTeX/Markdown核7节64小节、277公式/70显示、10代码块/37表/51外部正文链接，2先修/4相关/2跨章目标存在，零warning；前六节读者正文与父逐字相同。收据speech-generation-candidate-static-v6.json。正式站点仍234内容页+7导航、最后正式1609提交53f4013d；正式1610文件不存在，本批未构建/网页验收。
+>
+> 第7节采用：双向通路≠接话决策；AEC请求≠效果，VAD≠打断命令；VAP四bin总2秒/双方8位256状态，2022混合单声道+VA与2023双声道分开。作者A/B联合分布同边缘0.5而重叠概率不同；两动作成本给阈值C_I/(C_I+C_W)。静态Moshi客户端丢旧缓冲会推进timeInStream但不增加actualAudioPlayed，需保留已播/跳过区间。按generation隔离迟到解码、设备已提交与模型取消分开；改转写不自动回退KV/codec，也不撤销已执行工具动作。
+>
+> 20c085核六项作者算术并只读原B P05/P06：1680已播+240设备残留+1920应用丢弃+3840计划尚未接受=7680，240/24kHz=10ms。另给70/90/100/110/120时刻分解总50ms，前面40ms非实测，不能把B残留当完整打断响应。非连续播放[0,1920)+[3840,5760)总3840≠连续前缀。收据speech-generation-duplex-arithmetic-v1.json2912B/SHA120738f556cbce531cd4c3d3bde4423f9a97b6717693dc8eb328af2dd97e0e71；没有新的VAD/VAP/模型/设备实验。
+>
+> 新来源台账同名multimodal-speech-generation-duplex-primary-v1：reading.md/.jsonl与manifest，21条具体观察、40缓存身份。ISCA正式VAP2022五页2694552B/SHA1487230b5dd957548c2e282a288a269dd89ec6e72744612915d777f1dc8c8d12；2023两页658452B/SHA7e7213d2e4b2f39faa56398cc67f8ec75b8b6a0454566a5ddb10e2e9cae9cbab。952844下载/e4f044转换，1d03d7/282bf0文字全读且两批看完7原图；参考题录不算被引作全文，未读/跑VAP代码。0.899是S/H加权F1而SHIFT类.510，不称89.9%准确率。
+>
+> 新客户端保持Moshi1fbbf36ba0658357860a64d573e1dfca47f0fe06：audio-processor.ts、useUserAudio/useServerAudio/useSocket/audioUtils、Conversation.tsx、UserAudio.tsx共七全文，6105fb/b825ac/d536bb，树599b65、清单6414d9。仅静态读，未运行客户端/依赖SDK，根MIT沿用旧记录，不把AudioCraft许可泛化。媒体采集固定2025-10-09 CRD HTML1064169B/SHAa5b825c2f691cb776575a25eddf24c78aa43b93d32c5eff1a749fff798383a27；ab35a7读七支持/能力/设置/回声定义条目3268B。它是候选推荐草案，不是Recommendation，未读整草案/完整模式算法或核浏览器支持。旧Moshi p15/16/21及README128—191定点复核不加全文数。
+>
+> 前序已完成工作与原件定位如下，保留各批实际验证范围：
 >
 > B冻结原件维持cf27040d：PLAYBACK_EVENTS_SPEC_V1.md14090B/SHA c383de7ae28f71c8d809a3e868049a35b3f55cb931fec6e55372be610ea492a0，playback-events-inputs-v1.json48082B/SHA2b6b33451ef37ba0e29d001e64b5b3413093da301d9f2ea4d095d6e285a91aa0。旧708e9b的191条是执行前材料核对，不回写成运行。原15组包含12主场景+2同组变体、24结构拒绝和重叠算术；actual_results仍null，真实结果另存。
 >
@@ -42,7 +52,7 @@
 >
 > Tacotron2v2五页/FS2v8十五页此前文字与原图全读，classical-v1 manifest/reading记录42身份/20观察。FS2会议版403、EnCodec正式TMLR对照未完成；不盲重试旧403/429。FS2附录C逆式/轴/资源疑点不由A1解决。Qwen3-TTS2601.15621v1仍仅入口/摘要/片段，D后端未选。Datawhale本批新增全文0，旧DeepCastAgent映射保持；不因已读工具教程扩张本书范围。
 >
-> 1609完整证据research/asr-integration-v1.json，Lab105 A/B/C冻结、D12材料9条件设计无模型。当前所有命令终态，无预览/浏览器/待轮询进程，无新16编代理、权重/真实音频/GPU/云费用。本批执行B作者事件程序，A1/A2和上游程序未执行；正式站点未构建。持续私有commit/push，Goal不complete/paused/blocked。下方保留历史迁移记录。
+> 1609完整证据research/asr-integration-v1.json，Lab105 A/B/C冻结、D12材料9条件设计无模型。当前命令终态，无预览/浏览器/待轮询进程；无新16编代理、权重/真人音频/GPU/云费用。本批新增第7节来源/写作与有限算术，A1/A2/B及上游程序未执行；Datawhale新增0。持续私有commit/push，Goal不complete/paused/blocked。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

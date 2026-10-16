@@ -115,4 +115,6 @@ Moshi官方PyTorch固定提交1fbbf36的16个下载文件已建立manifest与逐
 
 W3C Web Audio 2021-06-17推荐标准仅选读currentTime、baseLatency、outputLatency、getOutputTimestamp和start/stop六个条目；范围与文件身份在research/reading/multimodal-speech-generation-playback-primary-v1.md/.jsonl及同名manifest。未通读整规范、未做浏览器兼容性或声卡测试，历史支持表不作当前结论。
 
-后续各层先补具体采用源，再冻结其完整输入、预期和运行条件。完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—6节52小节仍是候选；第4—6节的表与时刻为作者算例，A2提供有限表程序核对，B提供作者事件轨迹核对。第7—9节、六答案、C/D与整章集成仍待，并非已公开的成品站点。
+第7节另读VAP正式会议文件2022五页/2023两页全文及全部原图、同一Moshi固定提交的七个客户端文件、W3C媒体采集2025-10-09候选推荐草案七条选读，范围见research/reading/multimodal-speech-generation-duplex-primary-v1.md/.jsonl及同名manifest。客户端只做静态阅读，草案不是正式推荐标准；没有VAP、回声消除、真实打断或浏览器设备运行。
+
+后续各层先补具体采用源，再冻结其完整输入、预期和运行条件。完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—7节64小节仍是候选；A2提供有限表程序核对，B提供作者事件轨迹核对。第7节新增联合概率、动作代价、时间分解和非连续已播区间的作者算术，20c085只核算这些小例并读取原B轨迹，不是新一轮B运行。第8—9节、六答案、C/D与整章集成仍待，并非已公开的成品站点。

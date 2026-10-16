@@ -1,0 +1,135 @@
+{
+  "scope": "Section7 arithmetic and read-only reference to frozen B traces; not a new Lab106 runtime or model/audio evaluation",
+  "created_at": "2026-10-16T14:28:40.926929+00:00",
+  "candidate": {
+    "path": "research/reading/multimodal-speech-generation-course-candidate.md",
+    "bytes": 101587,
+    "sha256": "f9a5b0e57104c88478c22acc14fa65a6b21a5a1f26af3e25de0d91be3f19316d"
+  },
+  "existing_trace": {
+    "path": "labs/106-speech-generation/results/playback-events-v1/traces.json",
+    "bytes": 633960,
+    "sha256": "b95f4c2472834a8f4473f90e4cce89d6d010df612917263f1da16563e662f64f"
+  },
+  "groups": [
+    {
+      "topic": "joint_vs_marginals",
+      "order": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ],
+      "A": [
+        "0",
+        "1/2",
+        "1/2",
+        "0"
+      ],
+      "B": [
+        "1/2",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "independent": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+      ],
+      "marginal_user": "1/2",
+      "marginal_assistant": "1/2"
+    },
+    {
+      "topic": "two_action_cost",
+      "p": "7/10",
+      "assumptions": "nonnegative costs, positive sum; equal risks require a tie policy",
+      "cases": [
+        {
+          "C_I": 5,
+          "C_W": 1,
+          "threshold": "5/6",
+          "risk_speak": "3/2",
+          "risk_wait": "7/10",
+          "action": "wait"
+        },
+        {
+          "C_I": 1,
+          "C_W": 1,
+          "threshold": "1/2",
+          "risk_speak": "3/10",
+          "risk_wait": "7/10",
+          "action": "speak"
+        }
+      ]
+    },
+    {
+      "topic": "existing_B_trace_read_only",
+      "P05": {
+        "before": 1680,
+        "device_residual": 240,
+        "application_discard": 1920,
+        "planned_later_unaccepted": 3840,
+        "total": 7680,
+        "residual_ms": 10
+      },
+      "P06": {
+        "residual": 0,
+        "application_discard": 2400
+      },
+      "simulation_rerun": false
+    },
+    {
+      "topic": "authored_latency_decomposition",
+      "times_ms": [
+        70,
+        90,
+        100,
+        110,
+        120
+      ],
+      "segments_ms": [
+        20,
+        10,
+        10,
+        10
+      ],
+      "total_ms": 50,
+      "boundary": "not VAD, decision, control or hardware measurements; only final10ms reused from B"
+    },
+    {
+      "topic": "authored_noncontiguous_playback",
+      "played": [
+        [
+          0,
+          1920
+        ],
+        [
+          3840,
+          5760
+        ]
+      ],
+      "dropped": [
+        1920,
+        3840
+      ],
+      "total_played": 3840,
+      "source_frontier": 5760,
+      "continuous_prefix_inference": false
+    },
+    {
+      "topic": "future_activity_state_count",
+      "bin_durations_s": [
+        "0.2",
+        "0.4",
+        "0.6",
+        "0.8"
+      ],
+      "total_s": 2,
+      "bits": 8,
+      "states": 256
+    }
+  ],
+  "passed": true
+}
