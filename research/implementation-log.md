@@ -1859,3 +1859,12 @@ LENGTH_CONTRACT_SPEC先定8例；73ddf7一次执行exit0，ba66af全读report，
 保留长页元素截图偏移、重建时错误刷新404/ENOENT、aria与可见文本定位失配等操作失败；改用16张上下视口图逐张看，再看6张最终搜索/桌面codec明暗/手机窗口视口图。原截图/日志与范围见browser-v1/review-v1，不扩大为物理手机、全面无障碍或听感。完整源接收见integration-v1。
 
 curriculum新增执行定位：输入/表征/codec完成不替代原计划ASR知识，接续独立CTC/encoder-decoder转写/任务标记/时间戳/解码/任务评测，再语音生成/对话；其他后续范围不缩。EnCodec正式TMLR对照待，无新Datawhale唯一全文或16编代理，无权重/模型/GPU/听感。55c1b2 PRIVATE/main；持续备份。d75277关闭浏览器、188007核命令后停止自身预览PID19720、670e2c终态，端口无监听。HANDOFF初次保护断言误把标记本身包含进尾部hash而在写前退出；aba3f5核HEAD字节相同并确认原约定为标记之后的12558B，正确保护后历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。Goal active。
+
+
+## 2026-10-16：1609前四节候选、CTC原文全文与Lab105十二组CPU核对
+
+承接f1fd4a73。CTC作者托管ICML2006稿267160B/SHAed7955f5八页完整文字/原页图实际读，四图一表及参考条目，未另取ACM版本。808958采集；f5e4a2/a55994/2d96cc/0213ba逐两页读。保留式1缺参、状态记号、4620与5%=184等疑点，正文未来beta定义与原文含当前beta明确分开。PyTorch2.9接口和2.9.1+cpu两Python包装层178/74行1f018b全读，native内核未读。Context7的main链接不作固定版证据。Datawhale3.6 CTC段和LeeDL物理106/107限定复读，旧全文状态去重不新增，原件/派生6身份核验。
+
+81350c先固定CTC_SPEC_V1的12条规则，71781f一次运行12/12，5dfe25/a19e41全读报告。作者3×3概率表27路径/9标签质量1，目标看书五路径.42/梯度经后验、差分、真实CPU算子互核；最大误差分别3.33e-16/2.12e-10/1.67e-16。贪心空.36而标签看.64、有效长度尾梯度0、三个不同mean分母、不可达目标inf/NaN与zero_infinity的0、空目标及2000步下溢均真实记录。不是声学模型识别/训练。三数据+report在Lab105/results/ctc-v1，源/规格SHA绑定，A层完成不等于完整Lab。
+
+候选导语/第1—4共21小节26248B/SHA860dd16212b2b8980deab857d3e7375365c886b4d2a12f14bf451f58f248473c，84公式/27显示、18代码围栏8d42a1静态通过。首补丁JS反引号封装解析失败未执行；后分两补丁成功。第5—9、六答案、全章审校/交互/正式接入仍待；站点233+7不变，不重跑原站构建或Lab104。新intake九节、Lab105分层设计与来源台账落盘。下一步固定Whisper tokenizer/decoding/transcribe/timing/采用normalizer核读与B/C层规格，并完成解码后半正文。全书其余语音生成/视频/扩散/第17编/家族/原文及最终公开范围不减。b1c466 PRIVATE/main；无新独审/权重/GPU/听感，所有句柄终态。HANDOFF标记之后历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持，Goal active。

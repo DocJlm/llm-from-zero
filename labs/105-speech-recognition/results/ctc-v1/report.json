@@ -1,0 +1,575 @@
+{
+  "kind": "author_CTC_arithmetic_and_actual_CPU_loss_operator",
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.5",
+    "torch": "2.9.1+cpu",
+    "torch_git": "5811a8d7da873dd699ff6687092c225caffcf1bb",
+    "device": "cpu",
+    "dtype": "float64",
+    "torch_threads": 1
+  },
+  "sources": [
+    {
+      "path": "labs/105-speech-recognition/CTC_SPEC_V1.md",
+      "bytes": 3865,
+      "sha256": "3a66c57117417fb41df1878c6ff323ece4d08c54bb8f63dc70902544e006fc0f"
+    },
+    {
+      "path": "labs/105-speech-recognition/ctc_math.py",
+      "bytes": 5413,
+      "sha256": "bcd4f09802aea6a9f22e10037de460e1325e9371989e0133db8d8d5b138f3a04"
+    },
+    {
+      "path": "labs/105-speech-recognition/ctc_probe.py",
+      "bytes": 11672,
+      "sha256": "44649b7700934426eb7203022a6b48a925dd88ddc637691846383f97081294ab"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "labs/105-speech-recognition/results/ctc-v1/authored-inputs.json",
+      "bytes": 440,
+      "sha256": "ec9d45de2a73fddda939bdfc3d78f4f9b0503307f3964d7ec77ac7863f56fcc9"
+    },
+    {
+      "path": "labs/105-speech-recognition/results/ctc-v1/ctc-state-tables.npz",
+      "bytes": 1760,
+      "sha256": "14cc7e5b9841d99b0669e376e8e46a73e48eb20fd5d5da9d3fb58faee5fd0818"
+    },
+    {
+      "path": "labs/105-speech-recognition/results/ctc-v1/enumerated-paths.json",
+      "bytes": 3677,
+      "sha256": "17e5a3213bff480c08dc32d9a2daeee8b98b17b5bb50e635b4c7c1e22c279c3b"
+    }
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "passed": true,
+      "observed": [
+        {
+          "path": [],
+          "expected": [],
+          "actual": []
+        },
+        {
+          "path": [
+            0
+          ],
+          "expected": [],
+          "actual": []
+        },
+        {
+          "path": [
+            1,
+            1
+          ],
+          "expected": [
+            1
+          ],
+          "actual": [
+            1
+          ]
+        },
+        {
+          "path": [
+            1,
+            0,
+            1
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1
+          ]
+        },
+        {
+          "path": [
+            0,
+            1,
+            1,
+            0,
+            2,
+            2
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "actual": [
+            1,
+            2
+          ]
+        },
+        {
+          "path": [
+            1,
+            2,
+            1
+          ],
+          "expected": [
+            1,
+            2,
+            1
+          ],
+          "actual": [
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "path": [
+            0,
+            0,
+            0
+          ],
+          "expected": [],
+          "actual": []
+        },
+        {
+          "path": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "passed": true,
+      "observed": {
+        "paths": 27,
+        "label_sequences": 9,
+        "total_mass": 1.0,
+        "max_error": 5.551115123125783e-17
+      }
+    },
+    {
+      "id": "C03",
+      "passed": true,
+      "observed": {
+        "selected_paths": [
+          {
+            "path": [
+              0,
+              1,
+              2
+            ],
+            "label": [
+              1,
+              2
+            ],
+            "probability": 0.04800000000000001
+          },
+          {
+            "path": [
+              1,
+              0,
+              2
+            ],
+            "label": [
+              1,
+              2
+            ],
+            "probability": 0.18
+          },
+          {
+            "path": [
+              1,
+              1,
+              2
+            ],
+            "label": [
+              1,
+              2
+            ],
+            "probability": 0.144
+          },
+          {
+            "path": [
+              1,
+              2,
+              0
+            ],
+            "label": [
+              1,
+              2
+            ],
+            "probability": 0.012
+          },
+          {
+            "path": [
+              1,
+              2,
+              2
+            ],
+            "label": [
+              1,
+              2
+            ],
+            "probability": 0.036
+          }
+        ],
+        "probability": 0.42,
+        "alpha_probability": [
+          [
+            0.2,
+            0.6,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.10000000000000002,
+            0.32,
+            0.30000000000000004,
+            0.06,
+            0.0
+          ],
+          [
+            0.02000000000000001,
+            0.084,
+            0.124,
+            0.40800000000000003,
+            0.011999999999999999
+          ]
+        ],
+        "max_alpha_error": 5.551115123125783e-17
+      }
+    },
+    {
+      "id": "C04",
+      "passed": true,
+      "observed": {
+        "minimum_steps": 3,
+        "short_loss": "Infinity",
+        "three_step_probability": 0.06
+      }
+    },
+    {
+      "id": "C05",
+      "passed": true,
+      "observed": {
+        "posterior": [
+          [
+            0.11428571428571427,
+            0.885714285714286,
+            0.0
+          ],
+          [
+            0.42857142857142866,
+            0.4571428571428572,
+            0.11428571428571427
+          ],
+          [
+            0.028571428571428564,
+            0.0,
+            0.9714285714285715
+          ]
+        ],
+        "oracle": [
+          [
+            0.11428571428571431,
+            0.8857142857142857,
+            0.0
+          ],
+          [
+            0.42857142857142855,
+            0.4571428571428572,
+            0.1142857142857143
+          ],
+          [
+            0.028571428571428574,
+            0.0,
+            0.9714285714285714
+          ]
+        ],
+        "posterior_error": 3.3306690738754696e-16,
+        "joint_log_error": 2.220446049250313e-16
+      }
+    },
+    {
+      "id": "C06",
+      "passed": true,
+      "observed": {
+        "loss": 0.8675005677047232,
+        "torch_loss": 0.8675005677047232,
+        "gradient_logits": [
+          [
+            0.08571428571428574,
+            -0.28571428571428603,
+            0.2
+          ],
+          [
+            0.07142857142857134,
+            -0.05714285714285716,
+            -0.014285714285714249
+          ],
+          [
+            0.17142857142857146,
+            0.2,
+            -0.37142857142857155
+          ]
+        ],
+        "numeric_gradient": [
+          [
+            0.08571428550263605,
+            -0.2857142856194095,
+            0.20000000000575113
+          ],
+          [
+            0.07142857150199688,
+            -0.057142857112779666,
+            -0.014285714278194916
+          ],
+          [
+            0.17142857139385015,
+            0.20000000006126228,
+            -0.3714285715106236
+          ]
+        ],
+        "torch_gradient": [
+          [
+            0.0857142857142858,
+            -0.28571428571428586,
+            0.20000000000000007
+          ],
+          [
+            0.0714285714285714,
+            -0.05714285714285712,
+            -0.01428571428571428
+          ],
+          [
+            0.17142857142857149,
+            0.20000000000000004,
+            -0.3714285714285715
+          ]
+        ],
+        "finite_difference_error": 2.1164969776776843e-10,
+        "torch_gradient_error": 1.6653345369377348e-16
+      }
+    },
+    {
+      "id": "C07",
+      "passed": true,
+      "observed": {
+        "paths": [
+          {
+            "path": [
+              0,
+              0
+            ],
+            "label": [],
+            "probability": 0.36
+          },
+          {
+            "path": [
+              0,
+              1
+            ],
+            "label": [
+              1
+            ],
+            "probability": 0.24
+          },
+          {
+            "path": [
+              1,
+              0
+            ],
+            "label": [
+              1
+            ],
+            "probability": 0.24
+          },
+          {
+            "path": [
+              1,
+              1
+            ],
+            "label": [
+              1
+            ],
+            "probability": 0.16000000000000003
+          }
+        ],
+        "greedy_path": [
+          0,
+          0
+        ],
+        "greedy_label": [],
+        "label_distribution": [
+          {
+            "label": [],
+            "probability": 0.36
+          },
+          {
+            "label": [
+              1
+            ],
+            "probability": 0.64
+          }
+        ]
+      }
+    },
+    {
+      "id": "C08",
+      "passed": true,
+      "observed": {
+        "padded_shape": [
+          4,
+          3
+        ],
+        "input_length": 3,
+        "masked_loss": 0.8675005677047232,
+        "wrong_full_length_loss": 4.5698030421508,
+        "padded_gradient": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "C09",
+      "passed": true,
+      "observed": {
+        "reductions": {
+          "none": [
+            0.8675005677047232,
+            1.5702171992808192
+          ],
+          "sum": 2.4377177669855423,
+          "mean": 1.0019837415665904
+        },
+        "expected_none": [
+          0.8675005677047231,
+          1.5702171992808192
+        ],
+        "ordinary_sample_mean": 1.2188588834927712,
+        "total_target_normalized": 0.8125725889951808
+      }
+    },
+    {
+      "id": "C10",
+      "passed": true,
+      "observed": {
+        "default_loss": "Infinity",
+        "default_gradient": [
+          [
+            "NaN",
+            "NaN",
+            "NaN"
+          ],
+          [
+            "NaN",
+            "NaN",
+            "NaN"
+          ]
+        ],
+        "zero_infinity_loss": 0.0,
+        "zero_infinity_gradient": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "valid_training_example": false
+      }
+    },
+    {
+      "id": "C11",
+      "passed": true,
+      "observed": {
+        "empty_target_loss": 3.9120230054281455,
+        "torch_empty_loss": 3.9120230054281464,
+        "long_time": 2000,
+        "direct_product": 0.0,
+        "log_dp_loss": 1386.2943611198225
+      }
+    },
+    {
+      "id": "C12",
+      "passed": true,
+      "observed": [
+        {
+          "name": "empty_time",
+          "message": "Expected nonempty [time, classes], including blank0"
+        },
+        {
+          "name": "one_axis",
+          "message": "Expected nonempty [time, classes], including blank0"
+        },
+        {
+          "name": "not_normalized",
+          "message": "Rows must contain normalized log probabilities"
+        },
+        {
+          "name": "NaN",
+          "message": "This example requires finite log probabilities"
+        },
+        {
+          "name": "positive_infinity",
+          "message": "This example requires finite log probabilities"
+        },
+        {
+          "name": "blank_target",
+          "message": "Target indices must be integers excluding blank0"
+        },
+        {
+          "name": "fractional_target",
+          "message": "Target indices must be integers excluding blank0"
+        },
+        {
+          "name": "out_of_range_target",
+          "message": "Target indices must be integers excluding blank0"
+        },
+        {
+          "name": "zero_length",
+          "message": "input_length must be within the saved time axis"
+        },
+        {
+          "name": "oversize_length",
+          "message": "input_length must be within the saved time axis"
+        },
+        {
+          "name": "boolean_length",
+          "message": "input_length must be an integer"
+        }
+      ]
+    }
+  ],
+  "passed": 12,
+  "total": 12,
+  "limits": {
+    "acoustic_model": false,
+    "audio_recognition": false,
+    "training": false,
+    "gpu": false,
+    "listening": false,
+    "native_kernel_source_audit": false
+  }
+}
