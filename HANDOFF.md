@@ -1,16 +1,20 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：完整Goal active。1610《模型怎样发出声音并参与对话》现有导语与第1—4节33小节候选；Lab106 A1一次13/13 CPU核对保持冻结。**后五节、六完整答案、A2/B/C/D、全章审校/交互/正式集成仍待**。正式站点仍234内容页+7导航、最后正式1609提交53f4013d。上一批eaa74eba已同步，当前批最新提交以git核验；3d04f3确认原仓库PRIVATE/main，不公开Pages。
+> **2026-10-16续作定位**：完整Goal active。本批完成Moshi v2全部67页文字与原图阅读；1610《模型怎样发出声音并参与对话》仍有导语与第1—4节33小节候选，未把通读当新增正文。Lab106 A1一次13/13 CPU核对保持冻结。**后五节、六完整答案、A2/B/C/D、全章审校/交互/正式集成仍待**。正式站点仍234内容页+7导航、最后正式1609提交53f4013d。上一批065a68a2已同步，当前批最新提交以git核验；仓库保持PRIVATE/main，不公开Pages。
 >
-> 下一步读research/speech-generation-valle-acceptance-v1.json、reading/multimodal-speech-generation-valle-chapter-check-v1.md、valle-v1.md/JSONL与course-candidate、intake-design-v1，**接读Moshi arXiv2410.00037v2的67页正文/附录及原图**，再选实际采用的现代开放源码。先依据真阅读冻结Lab106 A2排列/依赖/延迟占位/监督合同并推进第5节，再播放/对话/质量/资源设计。A1原结果不为恢复重跑。整书视频、扩散/流匹配、统一模型、第17编、家族/原文和最终公开范围保持。
+> 下一步读research/speech-generation-moshi-reading-acceptance-v1.json、reading/multimodal-speech-generation-moshi-v2.md/.jsonl、course-candidate与intake-design-v1，**定点核官方Moshi/Mimi固定源码的流索引、delay cache/首尾输出和codec帧率/上下文**。然后冻结作者Lab106 A2排列/依赖/延迟占位/监督合同并写第5节，再播放/对话/质量/资源设计。不必重读67页或重跑A1；未公开训练对齐/loss细节保留未知。VALL-E证据沿用valle-acceptance-v1/valle-chapter-check-v1。整书视频、扩散/流匹配、统一模型、第17编、家族/原文和最终公开范围保持。
 >
-> 当前候选research/reading/multimodal-speech-generation-course-candidate.md：52713B/SHAd7a1d9191c0e26326be6f7131c0ff0259f5984066b9388ceed9fbf2c0e3cdaee。第1—4节分别6/8/9/10小节；eaf01d最终静态195公式/45显示、5代码块/18表/26来源链接零warning。第4节完整作者审读34b986，补显式EOS概率及EOS不进入codec；未全章审校。正式docs/zh-cn/course/16-multimodal/speech-generation-dialogue.md不存在，拟id course-speech-generation-dialogue/order1610；Lab106目录106-speech-generation。
+> 当前候选research/reading/multimodal-speech-generation-course-candidate.md：52739B/SHA215952deb3849052bca7ce4acbd0930be7b591b997bc7fac3573b91c9046cdec。本批只更新制作状态中的Moshi阅读说明；97af39核读者正文与065a68a2逐字相同，沿用eaf01d的195公式/45显示、5代码块/18表/26来源链接零warning，不为状态改动重跑。第1—4节分别6/8/9/10小节；第4节作者审读34b986/EOS澄清保持，未全章审校。正式docs/zh-cn/course/16-multimodal/speech-generation-dialogue.md不存在，拟id course-speech-generation-dialogue/order1610；Lab106目录106-speech-generation。
 >
 > VALL-E2301.02111v1/2023-01-05现已完整读16页文字、16原页图（4图7表5编号式及参考）；1391691B/SHA3f4d4ddbb4cfb1682aa38a23ec9134eaccbda498e38af0013a69a8d7e8207fa1。文字证据3ea079 p1—3、f9599e p4—7、af167d p8—10、e53ebf p11—13、0e38e0 p14—16，随后四批全看原图。16条具体观察与版本/源身份落在valle-v1.md/.jsonl和manifests/multimodal-speech-generation-codec-lm-v1.json。没有读上游代码、听演示或跑模型。
 >
 > 第4节采用：75Hz×8×10bit=6kbps是名义编号率；时间帧/总编号/串行深度分开。第一层AR含停止，后七层NAR逐层调用、同层时间并行不等恒定计算量；LM嵌入与codec重建码本分开。训练AR不专门划提示边界；NAR随机阶段、低层条件/当前目标分开，不能猜全部packing/loss mask。表4真实C1的2.8WER≠表2整条5.9；表2/5 SPK .580/.585差异不补原因。continual参考目标前3秒与普通另句提示不同，评分裁切细节未知。VCTK full107/108文字不一致，11人3/5/10秒相似度.389/.380/.414不单调，且参考来自不同录音。
 >
-> Moshi2410.00037v2 **仅下载/抽取、正文0/67、原页图0/67**。4770870B/SHAea702589e103f8d02b4fbec733c556b08d136c2ccaa013eb48a91a7366c7e390；缓存.references/multimodal-speech-generation/moshi-v2.pdf与p01…p67.txt，未渲染。VALL-E缓存valle-v1.pdf/p01…p16.txt/page-01…16.png。5a76f2下载日志codec-lm-intake-fetch-v1.json保留当时未读状态；当前状态在manifest区分。9ccb64核102源/日志身份。不要把67页抽取当通读，也不要默认它只有三十页。
+> Moshi2410.00037v2/2024-10-02 **全文67/67、原页图67/67已读**，包含参考、附录A—F、11图19编号表7编号式及合成对话。PDF4770870B/SHAea702589e103f8d02b4fbec733c556b08d136c2ccaa013eb48a91a7366c7e390；缓存.references/multimodal-speech-generation/moshi-v2.pdf/p01…p67.txt/page-01…67.png。文字14批48a5c8→803137全部读完，后17批逐图查看；951650渲染session31554由5572fe终态成功。4e822f记账session77249由f8328e终态，135源文件/67观察落盘，原68个PDF/文本身份未变。新manifest/reading为multimodal-speech-generation-moshi-v2；旧codec-lm-v1保留未读历史状态，不回写。
+>
+> Moshi采用边界：Temporal看过去联合行，Depth看当前行先前流；Mimi独立语义VQ与七层RVQ并联，不是VALL-E同链八层。式6自身流2…9/用户10…17与推理文字2…10/>10冲突；词时间戳“除12.5Hz”、式5起点和250帧10/20秒要核代码。文本PAD仍有监督/权重减半，不能当批次PAD全忽略；初始占位0也不等自然静音。式7文字CE+音频组加权均值，双路语义100/声学1音频权重和214。有限序列尾部flush不能从无限流式4猜。
+>
+> 评测边界：理论80/160/240/640ms与摘要200ms作者实践值分开，原文没有完整硬件/计时协议；ASR/TTS另有2秒延迟训练，不写成同一checkpoint即时切换证明。不同delay的PPL不直接比；表9双边生成不是真人互动，gap聚合口径未详不能当每次反应延迟。量化GB不是峰值显存，MOSNet不等知识/可懂度；表3/4/17数值差异保留。指纹40Hz/m4/M20与3.2秒不合，熵窗64/128及64≈4.5秒矛盾、图11W4/caption8bit均记疑点，不扩大无关工具审计。附录F合成知识/角色示例不是本书事实来源。没有源码/权重/听感/模型执行。
 >
 > Lab106 A1原c72e8886冻结spec/input未改，eaa74eba提交实现与一次结果。condition_duration.py225行/11435B/SHAa999f26e44cd21a59fa8c59ee74c5b19d08924bfc65dd7a32be858075ec00ea7，probe349行/17945B/SHA1da763e9e487ff209c0b4355a63ebdd1c7974dfdbd50ae84b13540388207018d。1cd8c6首次一次13/13，Python3.13.7/NumPy2.3.5/Torch2.9.1+cpu、float64/单线程，无CUDA。report36291B/SHA020c1da5cbe1bde63eb9390c7255271ba93f7b89a1eb89dc5bdf22fc463002c6；原输入副本和10数组NPZ保留。验证在speech-generation-condition-duration-acceptance-v1/check-v1。A1不是TTS/MFA/WORLD/CWT/声码器/听感实验。
 >
