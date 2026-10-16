@@ -1,0 +1,430 @@
+{
+  "kind": "saved_evidence_and_authored_length_contract_cases",
+  "created_at": "2026-10-16T03:45:40.201254+00:00",
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "1.26.4"
+  },
+  "report_sources": {
+    "frontend-v1": "4415d1759dfff1e7f2878deed464fa674a066528a320a2e8cebdfd0519e0a312",
+    "resample-frontend-v1": "863d34c3d98d501fa8e731a832ea3bbdd00d40a3fbfc51a16ce72e634bae5386"
+  },
+  "read_saved_files": [
+    {
+      "path": "labs/104-audio-inputs/results/frontend-v1/arrays/F13_center_mask.npz",
+      "sha256": "0bc4cd9f13cbdaa1ff251665dfe4bbcf9a76fb295a7c6064e45d537c4c58f7af"
+    },
+    {
+      "path": "labs/104-audio-inputs/results/frontend-v1/arrays/F13_whole_window_mask.npz",
+      "sha256": "cbe3611e270958f7e06b6d9fec81ad0f27275e733bce3c8502ad20c1b61d6704"
+    },
+    {
+      "path": "labs/104-audio-inputs/results/frontend-v1/arrays/F13_overlap_mask.npz",
+      "sha256": "d38902b112c2dde367f5c7ccd82bfd48a72c174e13df7b467baf2f9d4e29f931"
+    },
+    {
+      "path": "labs/104-audio-inputs/results/resample-frontend-v1/R01_resampled_16k.npz",
+      "sha256": "8605b4b9a61dbf377159fc9c4f50d60cd05e5f46293d22fbc9ed83a1cf0ca491"
+    },
+    {
+      "path": "labs/104-audio-inputs/results/resample-frontend-v1/R03_naive_16k.npz",
+      "sha256": "92614c8f1ca566f36cb9ff608082e3e12b632c39c25334b4b7e9c24e0ebd43a1"
+    },
+    {
+      "path": "labs/104-audio-inputs/results/resample-frontend-v1/R03_filtered_16k.npz",
+      "sha256": "f2c1e61bfbaa96cb996bcdcd3dd90e708b3c6dab745b9983a4af931ecd35aa29"
+    },
+    {
+      "path": "labs/104-audio-inputs/results/resample-frontend-v1/R04_output_16001.npz",
+      "sha256": "869703f6ad0ce30e837ae5846854a9edd775dd10f33341c8731e2cecb831c17d"
+    }
+  ],
+  "author_sources": {
+    "length_contract_probe.py": "06aac91827f38c01b8103b80cc34a6038a41f75e465616e72d30b37abd903398",
+    "LENGTH_CONTRACT_SPEC_V1.md": "bcd5de46778d5e75b893817396173820ebe0fc43d8ec8df71006d8923ccd8a9b"
+  },
+  "checks": [
+    {
+      "id": "L01",
+      "expected": "Saved masks100/97/102",
+      "observed": {
+        "read_saved_mask_counts": [
+          100,
+          97,
+          102
+        ],
+        "frontend_rerun": false
+      },
+      "passed": true
+    },
+    {
+      "id": "L02",
+      "expected": "Geometry counts48/47/51 versusprefix50",
+      "observed": {
+        "geometric_output_length": 1500,
+        "simple_prefix_length": 50,
+        "counts_all_center_all_whole_any_center": [
+          48,
+          47,
+          51
+        ],
+        "first_last_all_center": [
+          1,
+          48
+        ],
+        "first_last_all_whole": [
+          2,
+          48
+        ],
+        "boundary_supports": [
+          {
+            "output": 0,
+            "real_frame_indices": [
+              0,
+              1,
+              2
+            ],
+            "touches_conv_padding": true
+          },
+          {
+            "output": 1,
+            "real_frame_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "touches_conv_padding": false
+          },
+          {
+            "output": 48,
+            "real_frame_indices": [
+              94,
+              95,
+              96,
+              97,
+              98
+            ],
+            "touches_conv_padding": false
+          },
+          {
+            "output": 49,
+            "real_frame_indices": [
+              96,
+              97,
+              98,
+              99,
+              100
+            ],
+            "touches_conv_padding": false
+          },
+          {
+            "output": 50,
+            "real_frame_indices": [
+              98,
+              99,
+              100,
+              101,
+              102
+            ],
+            "touches_conv_padding": false
+          }
+        ],
+        "neural_model_executed": false
+      },
+      "passed": true
+    },
+    {
+      "id": "L03",
+      "expected": "Key mask excludes keys but invalidquery remains15",
+      "observed": {
+        "unmasked_outputs": [
+          14.451066065265522,
+          7.5
+        ],
+        "key_masked_outputs": [
+          17.31058578630005,
+          15.0
+        ],
+        "weights": [
+          [
+            0.2689414213699951,
+            0.7310585786300049,
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.5,
+            0.0,
+            0.0
+          ]
+        ],
+        "query_masked_outputs": [
+          17.31058578630005,
+          0.0
+        ],
+        "pool_over_all_queries_after_zeroing": 8.655292893150024,
+        "pool_only_valid_queries": 17.310585786300045,
+        "all_keys_invalid": {
+          "type": "ValueError",
+          "message": "No valid keys"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "L04",
+      "expected": "Masked mean3; 0*NaN invalid",
+      "observed": {
+        "where_then_mean": [
+          3.0
+        ],
+        "multiply_zero_still_nan": true,
+        "empty_rejected": {
+          "type": "ValueError",
+          "message": "No valid positions"
+        },
+        "nonbool_rejected": {
+          "type": "ValueError",
+          "message": "Pool axes/mask"
+        },
+        "shape_rejected": {
+          "type": "ValueError",
+          "message": "Pool axes/mask"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "L05",
+      "expected": "Four frozen trace identities and effective lengths",
+      "observed": {
+        "records": 4,
+        "valid_sample_frames": [
+          16000,
+          16000,
+          16000,
+          16001
+        ],
+        "raw_time_frames": 100,
+        "padded_time_frames": 3000,
+        "processing_rerun": false
+      },
+      "passed": true
+    },
+    {
+      "id": "L06",
+      "expected": "Four accepted saved waveforms; ten authored contract rejections",
+      "observed": {
+        "saved_records_accepted": [
+          "R01_resampled_16k",
+          "R03_naive_16k",
+          "R03_filtered_16k",
+          "R04_output_16001"
+        ],
+        "author_errors_rejected": [
+          {
+            "condition": "wrong_rate",
+            "error": {
+              "type": "ValueError",
+              "message": "Explicit sample rate must be16000"
+            }
+          },
+          {
+            "condition": "two_dimensions",
+            "error": {
+              "type": "ValueError",
+              "message": "Expected one-dimensional float32"
+            }
+          },
+          {
+            "condition": "float64",
+            "error": {
+              "type": "ValueError",
+              "message": "Expected one-dimensional float32"
+            }
+          },
+          {
+            "condition": "int16",
+            "error": {
+              "type": "ValueError",
+              "message": "Expected one-dimensional float32"
+            }
+          },
+          {
+            "condition": "nan",
+            "error": {
+              "type": "ValueError",
+              "message": "Nonfinite waveform"
+            }
+          },
+          {
+            "condition": "inf",
+            "error": {
+              "type": "ValueError",
+              "message": "Nonfinite waveform"
+            }
+          },
+          {
+            "condition": "empty",
+            "error": {
+              "type": "ValueError",
+              "message": "This frontend profile requires at least201 samples"
+            }
+          },
+          {
+            "condition": "short200",
+            "error": {
+              "type": "ValueError",
+              "message": "This frontend profile requires at least201 samples"
+            }
+          },
+          {
+            "condition": "length_lie",
+            "error": {
+              "type": "ValueError",
+              "message": "Declared sample count mismatch"
+            }
+          },
+          {
+            "condition": "stereo_claim",
+            "error": {
+              "type": "ValueError",
+              "message": "Expected mono"
+            }
+          }
+        ],
+        "limit": "Does not prove metadata truth or signal semantics"
+      },
+      "passed": true
+    },
+    {
+      "id": "L07",
+      "expected": "Authored3of4 IDs,7of15s; assumed5s yields1.4; rejectmixed/duplicate",
+      "observed": {
+        "origin": "authored_scenario_not_gpu_logs",
+        "all_attempts": [
+          {
+            "item_id": "a",
+            "attempt": 1,
+            "status": "ok",
+            "run_id": "author-run",
+            "condition_id": "author-fixed"
+          },
+          {
+            "item_id": "b",
+            "attempt": 1,
+            "status": "oom",
+            "run_id": "author-run",
+            "condition_id": "author-fixed"
+          },
+          {
+            "item_id": "b",
+            "attempt": 2,
+            "status": "ok",
+            "run_id": "author-run",
+            "condition_id": "author-fixed"
+          },
+          {
+            "item_id": "c",
+            "attempt": 1,
+            "status": "ok",
+            "run_id": "author-run",
+            "condition_id": "author-fixed"
+          }
+        ],
+        "summary": {
+          "selected": {
+            "a": {
+              "item_id": "a",
+              "attempt": 1,
+              "status": "ok",
+              "run_id": "author-run",
+              "condition_id": "author-fixed"
+            },
+            "b": {
+              "item_id": "b",
+              "attempt": 2,
+              "status": "ok",
+              "run_id": "author-run",
+              "condition_id": "author-fixed"
+            },
+            "c": {
+              "item_id": "c",
+              "attempt": 1,
+              "status": "ok",
+              "run_id": "author-run",
+              "condition_id": "author-fixed"
+            }
+          },
+          "successful_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "missing_ids": [
+            "d"
+          ],
+          "successful_seconds": 7,
+          "planned_seconds": 15,
+          "successful_count": 3,
+          "planned_count": 4,
+          "complete": false
+        },
+        "assumed_wall_seconds": 5,
+        "derived_audio_seconds_per_wall_second": 1.4,
+        "duplicate_rejected": {
+          "type": "ValueError",
+          "message": "Duplicate item/attempt"
+        },
+        "unknown_rejected": {
+          "type": "ValueError",
+          "message": "Unknown item"
+        },
+        "mixed_condition_rejected": {
+          "type": "ValueError",
+          "message": "Mixed run/condition"
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "L08",
+      "expected": "Macro31.25%,aggregate20%,insertionexample300%",
+      "observed": {
+        "macro_error_rate": 0.3125,
+        "aggregate_error_rate": 0.2,
+        "over100_error_rate": 3.0,
+        "zero_reference_policy": "report_insertions_separately_no_division",
+        "ASR_or_edit_distance_executed": false
+      },
+      "passed": true
+    }
+  ],
+  "files": [
+    {
+      "path": "authored-cases.json",
+      "bytes": 1453,
+      "sha256": "98b0a04d85084d63fde3744bb8978623d4230651246b92af2141800e0b66d86d"
+    },
+    {
+      "path": "authored-convolution-masks.npz",
+      "bytes": 650,
+      "sha256": "1b32309875e7c51567983cd41962f9730da2bc79f22730125026bd4b333b504a"
+    },
+    {
+      "path": "saved-input-traces.json",
+      "bytes": 5497,
+      "sha256": "5bb2db36efde73d3b0cfd9fb5cf0e6d0134e9a33b3c8bcb317b8e36e26321a2a"
+    }
+  ],
+  "passed": true,
+  "limits": [
+    "No resampling/frontend/model/GPU rerun",
+    "L07 is authored data, not performance evidence",
+    "Convolution supports are local geometry, not post-Attention dependency",
+    "Masks are not passed to the fixed Whisper encoder"
+  ]
+}

@@ -4,6 +4,8 @@
 
 本实验是1608的配套，当前完成**原创基础材料、真实重采样、固定Whisper前端及两者的连接**，另有wav2vec2连续表示/量化目标、EnCodec残差量化/码率的作者算例和原整数打包器检查。完整计划见 [DESIGN.md](DESIGN.md)。此处保存程序实际输出；没有声称跑了语音识别、听感评价或神经声码器。
 
+接续新增8组长度/输入合同检查，读取旧保存结果并做作者注意力、池化和分片场景演算，见本页末。正文九节与六完整解答已有候选，交互与整章验收仍待。
+
 ## 已有文件
 
 - `make_materials.py`：生成13个原创PCM16 WAV，不调用模型、网络或录音设备。
@@ -122,3 +124,22 @@ python -X utf8 labs/104-audio-inputs/codec_arithmetic.py --source-root .referenc
 `authored-cases.json`保存码本、矩阵、概率序列和scale；其余固定输入保留在带SHA的实验脚本中。三个`.bin`是整数/字节容器，没有波形，不能当作听感样本播放。保存源文件与许可身份及实际产物SHA。未执行神经编解码、任何权重、EMA训练、LM/算术编码器或GPU。
 
 参考[EnCodec固定MIT代码](https://github.com/facebookresearch/encodec/tree/0e2d0aed29362c8e8f52494baf3e6f99056b214f)；数学示例为本书原创，原binary.py不修改，完整原件和许可保留在忽略目录`.references/`。旧v0.1.1标签使用不同许可，本实验没有调用它。预印本19页文字/页图已读、十个采用源码文件全文已读；TMLR正式终版对照仍待完成，详见`research/reading/multimodal-audio-encodec-v1.md`。原码本训练的Issue25限制也保留在设计，不把推理接口当成已验证训练配方。
+
+## 长度、mask与输入合同
+
+[LENGTH_CONTRACT_SPEC_V1.md](LENGTH_CONTRACT_SPEC_V1.md)规定8组新检查。`length_contract_probe.py`读取已保存的F13三份mask和4份重采样→前端产物，先核固定报告、NPZ和数组哈希；只需NumPy，不再运行SciPy、Whisper前端或模型。
+
+```powershell
+python -X utf8 labs/104-audio-inputs/length_contract_probe.py --results-root labs/104-audio-inputs/results --out labs/104-audio-inputs/results/my-length-contract
+```
+
+本次8组通过，实际结果在`results/length-contract-v1/report.json`；Python3.13.7/NumPy1.26.4。新输出仍拒绝覆盖既有目录。
+
+- L01复读三种保存mask计数100/97/102；L02新增局部卷积支持集合传播，得到48/47/51，与简单前缀长度50及总shape1500分开。没有运行神经编码器，Attention后的依赖不能按局部卷积集合解释。
+- L03作者注意力在不屏蔽/屏蔽无效key时给出14.451066/17.310586；无效query仍得到15，清零后还要用有效池化分母。全无效key显式拒绝。
+- L04用where排除无效NaN后均值为3，直接乘0仍含NaN；全无效、非bool或shape不符的mask拒绝。
+- L05导出`saved-input-traces.json`四条真实保存结果的身份与长度链，保留16000/16001点及raw80×100/padded80×3000；不是新的前端执行。L06接受这四条规范波形，拒绝十类作者错误输入；合同不能证明元数据或信号语义本身真实。
+- L07是**作者设定的分片场景**，不是GPU日志：3/4材料、7/15秒覆盖，保留OOM重试和缺失项；假定5秒只用于演算吞吐1.4，不能作为性能结果引用。
+- L08是给定错误计数的算术：逐条错误率均值31.25%、汇总20%，插入例可达300%；未运行ASR、分词或编辑距离库。
+
+三个新数据文件分别保留作者核心输入、作者卷积mask和从保存数据生成的trace；报告绑定其身份及脚本/规格。来源全文阅读新增Whisper正式论文剩余21页，累计27页文字/原页图闭合，详见`research/reading/multimodal-audio-whisper-full-v1.md`；原初次whisper-v1有限阅读记录保留为历史状态，不将新证据倒填成旧批已完成。
