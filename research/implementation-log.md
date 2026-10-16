@@ -1868,3 +1868,16 @@ curriculum新增执行定位：输入/表征/codec完成不替代原计划ASR知
 81350c先固定CTC_SPEC_V1的12条规则，71781f一次运行12/12，5dfe25/a19e41全读报告。作者3×3概率表27路径/9标签质量1，目标看书五路径.42/梯度经后验、差分、真实CPU算子互核；最大误差分别3.33e-16/2.12e-10/1.67e-16。贪心空.36而标签看.64、有效长度尾梯度0、三个不同mean分母、不可达目标inf/NaN与zero_infinity的0、空目标及2000步下溢均真实记录。不是声学模型识别/训练。三数据+report在Lab105/results/ctc-v1，源/规格SHA绑定，A层完成不等于完整Lab。
 
 候选导语/第1—4共21小节26248B/SHA860dd16212b2b8980deab857d3e7375365c886b4d2a12f14bf451f58f248473c，84公式/27显示、18代码围栏8d42a1静态通过。首补丁JS反引号封装解析失败未执行；后分两补丁成功。第5—9、六答案、全章审校/交互/正式接入仍待；站点233+7不变，不重跑原站构建或Lab104。新intake九节、Lab105分层设计与来源台账落盘。下一步固定Whisper tokenizer/decoding/transcribe/timing/采用normalizer核读与B/C层规格，并完成解码后半正文。全书其余语音生成/视频/扩散/第17编/家族/原文及最终公开范围不减。b1c466 PRIVATE/main；无新独审/权重/GPU/听感，所有句柄终态。HANDOFF标记之后历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持，Goal active。
+
+
+## 2026-10-16：1609第五六节、Whisper采用代码全文与两批无权重解码规则实验
+
+承接561291d1。固定Whisper v20250625/31243bad的11个采用文件3398行逐段完整读，17条具体reading记录；旧LICENSE/audio/model三全文复用，model62—253和论文物理4页限定复读。三资产只结构解析/选条目，不扩算Datawhale唯一全文。multilingual rank50256的=使首次strict Base64检查失败，后按原loader兼容的非strict规则解析，原文件不改。17源身份冻结；38d34d取源helper实际仅走已有缓存校验，未运行缺文件下载分支。
+
+c3a294先冻结B1规格，e6b477 AST后一次session50736→48cab4 exit0，012946/bf38d5完整读报告。14功能检查之外，W11作者2×2矩阵上原NumbaCPU DTW成本1/独立最短0，属于诊断确认conformance=false；W16零prefix预算因[-0:]保留全部7项，为边界观察。不得合称16功能正常。语言/任务编号、实际BPE往返、1501时间戳、首步空格/EOT、配对/总质量规则、温度/累计分数、排序、normalizer/标点/前缀都有作者材料和实际结果。无构造模型、完整decode/transcribe/find_alignment、ASR/训练/GPU/听感。
+
+新.venv-asr只读复用旧CPU Torch/NumPy，四wheel安装deaf58→17746→45949e，旧环境未升级；1faa63保存runtime版本/URL/SHA。manifest保留执行前状态并由report绑定，不改历史。A2规格80532e先冻结；2722a8一次6/6，d11fbc全读report/关键trace，原创双结尾前缀合并/合并后剪枝、不归一化。27路径/9标签总质量1、.64/.36、beam1看.48与逐帧看书.32及完整.515反例、重复长度/并列/边界均核；不是原论文图2程序。旧A1十二项不重跑。
+
+候选导语与第1—6共35小节49781B/SHA4ab29306a788c3b45c789bab3fca3dbb968d645142cd4c172f41ac36f8bb1b65。第5前缀搜索、第6编码器解码器/真实序列/teacher forcing与推理历史/提示/时间符号；原论文训练监督包含任务符号，不能误写只算正文损失。e36a8e静态140公式/44显示、6节35小节/32围栏/17表，中文参考在mathrm产生2 warning，改text后57d6d1同计数零warning，v2保留初记录、v3为当前。0fb2bf核旧A1冻结7文件、新报告14绑定、上游17文件/五脚本AST，首四节正文原字节保持。未跑站点构建或Lab104。
+
+README/DESIGN/intake/研究台账和下一步已更新。第7—9、六解答、B2控制/C指标/D完整模型资源方案、全章审校/交互/正式接入仍待，233+7原站保持。02d284 PRIVATE/main；持续私有备份，不提前公开。15编独审既有授权已完成，无16编新代理。全部命令终态，无预览/浏览器；HANDOFF标记后历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持，Goal active，整书范围不缩。

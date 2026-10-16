@@ -1,0 +1,184 @@
+{
+  "kind": "author_CTC_prefix_mass_and_pruning",
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "2.3.5"
+  },
+  "source_receipt": {
+    "path": "research/asr-ctc-source-acceptance-v1.json",
+    "bytes": 5154,
+    "sha256": "33149b08ed597700238469a5e9810bbe5c0224ff8288a04c25391ac8a7738acc"
+  },
+  "frozen_inputs_reused": [
+    {
+      "path": "labs/105-speech-recognition/ctc_math.py",
+      "bytes": 5413,
+      "sha256": "bcd4f09802aea6a9f22e10037de460e1325e9371989e0133db8d8d5b138f3a04"
+    },
+    {
+      "path": "labs/105-speech-recognition/results/ctc-v1/report.json",
+      "bytes": 12749,
+      "sha256": "b0218294b4902e365d6544292b426b9c0aa51954c4bbdce2bce2655f2f314f2e"
+    },
+    {
+      "path": "labs/105-speech-recognition/results/ctc-v1/authored-inputs.json",
+      "bytes": 440,
+      "sha256": "ec9d45de2a73fddda939bdfc3d78f4f9b0503307f3964d7ec77ac7863f56fcc9"
+    },
+    {
+      "path": "labs/105-speech-recognition/results/ctc-v1/enumerated-paths.json",
+      "bytes": 3677,
+      "sha256": "17e5a3213bff480c08dc32d9a2daeee8b98b17b5bb50e635b4c7c1e22c279c3b"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "labs/105-speech-recognition/CTC_DECODING_SPEC_V1.md",
+      "bytes": 2491,
+      "sha256": "f1c70fe5f61ab791fb9ba8254824d9354bc3f2893f0bfec8c75c1a0a2a4e1e78"
+    },
+    {
+      "path": "labs/105-speech-recognition/ctc_decoding.py",
+      "bytes": 10914,
+      "sha256": "7c58b4b5d615a25fdc8dd715ad7f7b236cf53a8b3a70c3103299b3ae8b4233e7"
+    }
+  ],
+  "checks": [
+    {
+      "id": "D01",
+      "passed": true,
+      "observed": {
+        "labels": 9,
+        "total_mass": 1.0,
+        "max_oracle_error": 5.551115123125783e-17
+      }
+    },
+    {
+      "id": "D02",
+      "passed": true,
+      "observed": {
+        "full_best": [
+          1
+        ],
+        "full_best_mass": 0.6400000000000001,
+        "beam1_best": [],
+        "beam1_retained_mass": 0.36,
+        "beam2_best": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "D03",
+      "passed": true,
+      "observed": {
+        "author_probabilities": [
+          [
+            0.1,
+            0.8,
+            0.1
+          ],
+          [
+            0.25,
+            0.35,
+            0.4
+          ]
+        ],
+        "frame_path": [
+          1,
+          2
+        ],
+        "frame_label": [
+          1,
+          2
+        ],
+        "frame_path_probability": 0.32000000000000006,
+        "exact_best_label": [
+          1
+        ],
+        "exact_label_mass": 0.515,
+        "beam1_best": [
+          1
+        ],
+        "retained_label_mass": 0.48,
+        "renormalizing_single_survivor_would_give": 1.0,
+        "oracle_error": 1.1102230246251565e-16
+      }
+    },
+    {
+      "id": "D04",
+      "passed": true,
+      "observed": {
+        "repeat_after_two_steps_present": false,
+        "repeat_after_three_steps": 0.06
+      }
+    },
+    {
+      "id": "D05",
+      "passed": true,
+      "observed": {
+        "tie_break": "descending mass then integer prefix lexicographic order",
+        "beam1_best": [],
+        "retained_mass": 0.11111111111111109,
+        "exact_label1_mass": 0.3333333333333333
+      }
+    },
+    {
+      "id": "D06",
+      "passed": true,
+      "observed": {
+        "rejected": [
+          {
+            "beam_width": 0,
+            "error": "beam_width must be a positive non-bool integer"
+          },
+          {
+            "beam_width": -1,
+            "error": "beam_width must be a positive non-bool integer"
+          },
+          {
+            "beam_width": 1.5,
+            "error": "beam_width must be a positive non-bool integer"
+          },
+          {
+            "beam_width": true,
+            "error": "beam_width must be a positive non-bool integer"
+          },
+          {
+            "beam_width": null,
+            "max_prefixes": 0,
+            "error": "max_prefixes must be a positive non-bool integer"
+          },
+          {
+            "beam_width": null,
+            "max_prefixes": 1,
+            "error": "Retained prefix count exceeds this teaching limit"
+          }
+        ],
+        "bounded_beam1_retained": 1
+      }
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "artifacts": [
+    {
+      "path": "labs/105-speech-recognition/results/ctc-decoding-v1/authored-inputs.json",
+      "bytes": 772,
+      "sha256": "69511a15977e39abf2641264c92998a99dfa059f986618bbe39c4428f70418d4"
+    },
+    {
+      "path": "labs/105-speech-recognition/results/ctc-decoding-v1/prefix-traces.json",
+      "bytes": 13116,
+      "sha256": "17d3e3b270e8bb3eee2d3c8bca8198e7820ede7efbd4fc62b4e38c0179e9f0be"
+    }
+  ],
+  "not_run": [
+    "original12checkCTCprobe",
+    "acoustic_model",
+    "language_model",
+    "ASR",
+    "GPU",
+    "training"
+  ]
+}

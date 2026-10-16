@@ -1,0 +1,701 @@
+{
+  "kind": "fixed_Whisper_rules_on_author_inputs_no_model",
+  "environment": {
+    "python": "3.13.7",
+    "packages": {
+      "numpy": "2.3.5",
+      "torch": "2.9.1+cpu",
+      "tiktoken": "0.12.0",
+      "numba": "0.62.1",
+      "llvmlite": "0.45.1",
+      "more-itertools": "10.8.0",
+      "regex": "2026.9.29"
+    },
+    "device": "cpu",
+    "torch_threads": 1,
+    "numba_threads": 1
+  },
+  "source_manifest": {
+    "path": "research/manifests/multimodal-asr-whisper-code-v1.json",
+    "bytes": 9915,
+    "sha256": "6a691c5f330594679bfe1f006400103e25a73bb799f2233e4ee05aabd4fa240e"
+  },
+  "implementation": [
+    {
+      "path": "labs/105-speech-recognition/WHISPER_RULES_SPEC_V1.md",
+      "bytes": 5148,
+      "sha256": "4f84628e0b25c7fdc77ab57be35302340c537c0f0f65ff4b6a31d07abbb29d16"
+    },
+    {
+      "path": "labs/105-speech-recognition/whisper_rules_probe.py",
+      "bytes": 17829,
+      "sha256": "19db50f55ecacdc65ad8f1ace351b374f27d82bb43c5056b21230f01086fcfcd"
+    }
+  ],
+  "imported_module": "D:\\零基础入门大模型\\.references\\multimodal-audio\\whisper\\code\\whisper\\__init__.py",
+  "checks": [
+    {
+      "id": "W01",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": {
+        "zh_specials": {
+          "eot": 50257,
+          "sot": 50258,
+          "language_token": 50260,
+          "transcribe": 50359,
+          "translate": 50358,
+          "no_speech": 50362,
+          "no_timestamps": 50363,
+          "timestamp_begin": 50364
+        },
+        "n_vocab": 51865,
+        "zh": [
+          50258,
+          50260,
+          50359
+        ],
+        "zh_translate": [
+          50258,
+          50260,
+          50358
+        ],
+        "english_only": [
+          50257
+        ],
+        "cantonese100": [
+          50258,
+          50358,
+          50360
+        ],
+        "cantonese_timestamp_begin": 50365
+      }
+    },
+    {
+      "id": "W02",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": {
+        "roundtrips": [
+          {
+            "text": "看看这一页。",
+            "tokens": [
+              22884,
+              5562,
+              2257,
+              10178,
+              113,
+              1543
+            ],
+            "decoded": "看看这一页。",
+            "unicode_groups": [
+              "看看",
+              "这",
+              "一",
+              "页",
+              "。"
+            ],
+            "token_groups": [
+              [
+                22884
+              ],
+              [
+                5562
+              ],
+              [
+                2257
+              ],
+              [
+                10178,
+                113
+              ],
+              [
+                1543
+              ]
+            ],
+            "ok": true
+          },
+          {
+            "text": " Read page 3.",
+            "tokens": [
+              17604,
+              3028,
+              805,
+              13
+            ],
+            "decoded": " Read page 3.",
+            "unicode_groups": [
+              " Read",
+              " page",
+              " 3",
+              "."
+            ],
+            "token_groups": [
+              [
+                17604
+              ],
+              [
+                3028
+              ],
+              [
+                805
+              ],
+              [
+                13
+              ]
+            ],
+            "ok": true
+          },
+          {
+            "text": " café Å",
+            "tokens": [
+              25118,
+              43360
+            ],
+            "decoded": " café Å",
+            "unicode_groups": [
+              " café",
+              " Å"
+            ],
+            "token_groups": [
+              [
+                25118
+              ],
+              [
+                43360
+              ]
+            ],
+            "ok": true
+          },
+          {
+            "text": "原样�字符",
+            "tokens": [
+              19683,
+              14496,
+              5342,
+              22381,
+              5437,
+              99
+            ],
+            "decoded": "原样�字符",
+            "unicode_groups": [
+              "原",
+              "样",
+              "�",
+              "字",
+              "符"
+            ],
+            "token_groups": [
+              [
+                19683
+              ],
+              [
+                14496
+              ],
+              [
+                5342
+              ],
+              [
+                22381
+              ],
+              [
+                5437,
+                99
+              ]
+            ],
+            "ok": true
+          }
+        ],
+        "yue99_rejected": true
+      }
+    },
+    {
+      "id": "W03",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": {
+        "tokens": [
+          50418,
+          4200,
+          2930,
+          99,
+          50464
+        ],
+        "decode": "看书",
+        "decode_with_timestamps": "<|1.08|>看书<|2.00|>",
+        "timestamp_entries": 1501
+      }
+    },
+    {
+      "id": "W04",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": {
+        "first_step_masked": [
+          220,
+          50257
+        ],
+        "later_masked_count": 0,
+        "CTC_blank": false
+      }
+    },
+    {
+      "id": "W05",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": {
+        "50": [
+          50364,
+          50365,
+          50366,
+          50367,
+          50368,
+          50369,
+          50370,
+          50371,
+          50372,
+          50373,
+          50374,
+          50375,
+          50376,
+          50377,
+          50378,
+          50379,
+          50380,
+          50381,
+          50382,
+          50383,
+          50384,
+          50385,
+          50386,
+          50387,
+          50388,
+          50389,
+          50390,
+          50391,
+          50392,
+          50393,
+          50394,
+          50395,
+          50396,
+          50397,
+          50398,
+          50399,
+          50400,
+          50401,
+          50402,
+          50403,
+          50404,
+          50405,
+          50406,
+          50407,
+          50408,
+          50409,
+          50410,
+          50411,
+          50412,
+          50413,
+          50414
+        ],
+        "0": [
+          50364
+        ]
+      }
+    },
+    {
+      "id": "W06",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": {
+        "after_start_timestamps_all_masked": true,
+        "after_start_text_allowed": true,
+        "after_text_old_start_masked": true,
+        "after_text_next_tick_allowed": true,
+        "after_end_same_tick_allowed": true,
+        "after_end_previous_tick_masked": true,
+        "after_end_text_masked": true,
+        "after_end_eot_allowed": true,
+        "after_next_start_timestamps_masked": true
+      }
+    },
+    {
+      "id": "W07",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": {
+        "author_probabilities": {
+          "64": 0.3,
+          "65": 0.28,
+          "50365": 0.22,
+          "50366": 0.2
+        },
+        "allowed_after_rule": [
+          50365,
+          50366
+        ],
+        "timestamp_total": 0.42,
+        "text_total": 0.58,
+        "max_text": 0.3
+      }
+    },
+    {
+      "id": "W08",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": {
+        "greedy_tokens": [
+          [
+            0,
+            1
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "greedy_scores": [
+          -0.18593989312648773,
+          0.0
+        ],
+        "finalized_tokens": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            4,
+            4,
+            4
+          ]
+        ],
+        "finalized_scores": [
+          -0.18593989312648773,
+          0.0
+        ],
+        "sample_temperature": 2,
+        "sample_id": 2,
+        "recorded_score": [
+          -0.28768202662467957
+        ],
+        "untempered_logp": -0.2876820724517809,
+        "tempered_logp": -0.45574639440832626
+      }
+    },
+    {
+      "id": "W09",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": {
+        "lengths": [
+          1,
+          4
+        ],
+        "sum_logprob": [
+          -1,
+          -2
+        ],
+        "selected": {
+          "None": [
+            1
+          ],
+          "0": [
+            0
+          ],
+          "1": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "W10",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": {
+        "matrix": [
+          [
+            0.0,
+            9.0,
+            9.0
+          ],
+          [
+            9.0,
+            0.0,
+            9.0
+          ],
+          [
+            9.0,
+            9.0,
+            0.0
+          ]
+        ],
+        "native_path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "native_cost": 0.0,
+        "oracle_path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "oracle_cost": 0.0
+      }
+    },
+    {
+      "id": "W11",
+      "kind": "defect_diagnostic",
+      "expectation_met": true,
+      "observed": {
+        "matrix": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "native_path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "native_cost": 1.0,
+        "oracle_path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "oracle_cost": 0.0,
+        "conformance": false
+      }
+    },
+    {
+      "id": "W12",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": {
+        "median": [
+          9.0,
+          0.0,
+          9.0,
+          0.0,
+          9.0
+        ],
+        "short_input": [
+          2.0
+        ]
+      }
+    },
+    {
+      "id": "W13",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": [
+        {
+          "source": "[noise] CAFÉ, 看看!",
+          "expected": " café 看看 ",
+          "actual": " café 看看 "
+        },
+        {
+          "source": "[noise] CAFÉ, 看看!",
+          "expected": " cafe 看看 ",
+          "actual": " cafe 看看 "
+        },
+        {
+          "source": "看看！",
+          "expected": "看 看 ",
+          "actual": "看 看 "
+        },
+        {
+          "source": "I can't read twenty one pages.",
+          "expected": "i can not read 21 pages",
+          "actual": "i can not read 21 pages"
+        },
+        {
+          "source": "I can not read 21 pages.",
+          "expected": "i can not read 21 pages",
+          "actual": "i can not read 21 pages"
+        },
+        {
+          "source": "Colour, centre, theatre.",
+          "expected": "color center theater",
+          "actual": "color center theater"
+        },
+        {
+          "source": "one hundred and five dollars",
+          "expected": "$105",
+          "actual": "$105"
+        },
+        {
+          "source": "John's book",
+          "expected": "john is book",
+          "actual": "john is book"
+        }
+      ]
+    },
+    {
+      "id": "W14",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": {
+        "origin": "author_specified_WordTiming_not_ASR",
+        "after_merge": [
+          {
+            "word": "",
+            "tokens": [],
+            "start": 0,
+            "end": 0.1,
+            "probability": 0.8
+          },
+          {
+            "word": " (read.",
+            "tokens": [
+              10,
+              11,
+              12
+            ],
+            "start": 0.1,
+            "end": 0.4,
+            "probability": 0.9
+          },
+          {
+            "word": "",
+            "tokens": [],
+            "start": 0.4,
+            "end": 0.5,
+            "probability": 0.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "W15",
+      "kind": "functional",
+      "expectation_met": true,
+      "observed": {
+        "author_n_ctx": 20,
+        "author_sample_len": 6,
+        "initial_tokens": [
+          50361,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          50258,
+          50260,
+          50359,
+          103,
+          104,
+          105,
+          106
+        ]
+      }
+    },
+    {
+      "id": "W16",
+      "kind": "boundary_observation",
+      "expectation_met": true,
+      "observed": {
+        "computed_max_prefix_len": 0,
+        "retained_prefix_count": 7,
+        "initial_tokens": [
+          50361,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          50258,
+          50260,
+          50359,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106
+        ],
+        "context_budget_guarantee": false
+      }
+    }
+  ],
+  "expectations_met": 16,
+  "total_expectations": 16,
+  "functional_checks_passed": 14,
+  "diagnostics_confirmed": [
+    "W11"
+  ],
+  "boundary_observations": [
+    "W16"
+  ],
+  "warnings": [],
+  "artifacts": [
+    {
+      "path": "labs/105-speech-recognition/results/whisper-rules-v1/authored-dtw-comparisons.json",
+      "bytes": 1050,
+      "sha256": "6eddaeb46cc6f1d461b6f34cccde960c9eda2f9c01e80f7424e141b2b0bac066"
+    },
+    {
+      "path": "labs/105-speech-recognition/results/whisper-rules-v1/tokenizer-roundtrips.json",
+      "bytes": 1742,
+      "sha256": "169eff82e5e99a3c863c63973660ef2eb0b8f7215eae546ceeca3d4cb2b9281d"
+    }
+  ],
+  "not_run": [
+    "model loading",
+    "neural encoder/decoder",
+    "decode/transcribe full flow",
+    "find_alignment model attention",
+    "ASR",
+    "training",
+    "GPU",
+    "listening"
+  ]
+}
