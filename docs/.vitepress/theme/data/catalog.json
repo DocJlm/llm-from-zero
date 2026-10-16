@@ -12451,6 +12451,7 @@
       }
     ],
     "related": [
+      "course-speech-recognition",
       "course-visual-sequences",
       "course-visual-evidence-evaluation"
     ],
@@ -12514,5 +12515,73 @@
     "slug": "course/16-multimodal/audio-inputs",
     "link": "/zh-cn/course/16-multimodal/audio-inputs",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/104-audio-inputs/README.md"
+  },
+  {
+    "id": "course-speech-recognition",
+    "title": "从声音帧到一段转写",
+    "description": "从重复字和未知对齐出发，推导CTC路径求和与梯度，再追踪解码、任务符号、时间戳和转写评测。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1609,
+    "prerequisites": [
+      {
+        "id": "course-audio-inputs",
+        "title": "声音怎样变成模型输入",
+        "link": "/zh-cn/course/16-multimodal/audio-inputs"
+      }
+    ],
+    "related": [
+      "course-audio-inputs"
+    ],
+    "goals": [
+      "区分声音时间位置、对齐路径和转写标签序列",
+      "用相邻重复和blank解释未知对齐",
+      "从逐路径求和推导CTC前后向与logits梯度",
+      "核对有效长度、目标长度和损失的归一化分母",
+      "区分路径贪心、标签搜索和编码器解码器生成",
+      "追踪语言任务符号、段时间和词时间的来源",
+      "用完整材料覆盖和明确标准化评测转写"
+    ],
+    "code": "labs/105-speech-recognition/README.md",
+    "sources": [
+      {
+        "title": "Connectionist Temporal Classification",
+        "url": "https://www.cs.toronto.edu/~graves/icml_2006.pdf",
+        "version": "ICML2006作者托管8页稿；全部文字和原页图已读，未另取ACM版本比对"
+      },
+      {
+        "title": "PyTorch CTCLoss",
+        "url": "https://docs.pytorch.org/docs/2.9/generated/torch.nn.CTCLoss.html",
+        "version": "2.9接口；Lab采用2.9.1+cpu进行float64损失与梯度交叉核对"
+      },
+      {
+        "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+        "url": "https://proceedings.mlr.press/v202/radford23a.html",
+        "version": "ICML2023正式27页已在前章研究全文阅读；本章复核任务序列与训练监督说明"
+      },
+      {
+        "title": "Whisper tokenizer、decoder与长音频处理源码",
+        "url": "https://github.com/openai/whisper/tree/31243bad24cc746f07d4c8bfdd2d974872cb1803",
+        "version": "v20250625固定提交；11个采用文件3398行完整读，旧audio/model/许可复用；不声称全仓库或当前主分支"
+      },
+      {
+        "title": "Whisper固定版模型说明与许可",
+        "url": "https://github.com/openai/whisper/blob/31243bad24cc746f07d4c8bfdd2d974872cb1803/README.md",
+        "version": "README全文复用、model-card71行已读；原生tiny仅核HEAD和期待SHA，未下载权重"
+      },
+      {
+        "title": "Whisper tiny参考配置",
+        "url": "https://huggingface.co/openai/whisper-tiny/blob/169d4a4341b33bc18d8881c4b69c2e104e1cc0af/config.json",
+        "version": "固定revision的144行JSON已读，预处理矩阵仅结构核对；不代替原生权重内部验证"
+      },
+      {
+        "title": "PyTorch CUDA计时同步",
+        "url": "https://docs.pytorch.org/docs/2.9/generated/torch.cuda.synchronize.html",
+        "version": "2.9 API正文与已安装2.9.1对应Python包装函数已读，未执行GPU"
+      }
+    ],
+    "slug": "course/16-multimodal/speech-recognition",
+    "link": "/zh-cn/course/16-multimodal/speech-recognition",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/105-speech-recognition/README.md"
   }
 ]

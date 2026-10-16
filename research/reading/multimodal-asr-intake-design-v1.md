@@ -1,6 +1,6 @@
 # 1609制作设计：从声音帧到一段转写
 
-2026-10-16续作。导语、九节59正文小节和六份完整解答已齐，候选106770B/SHA7b8d81a7a487e4dc25ead9f0be924d47f9d069ed7c1182ea3467133db4f5683f。022650静态203公式/72显示、10h2/65h3、52围栏/38表/6details零warning；static-v6。首八节正文原字节保持，223f97只执行新练习4CPU代码，loss与补齐梯度正确。全章作者审校、交互/正式接入和网页验收仍待。正式路径拟docs/zh-cn/course/16-multimodal/speech-recognition.md，id course-speech-recognition，order1609；Lab105。原1608的ASR部分独立到本章，语音生成/对话及后续全部范围顺延，不缩减。
+2026-10-16完成当前1609：导语、九节59正文小节、六份完整解答已经root逐段作者审校，七处概念/措辞修订；八交互正式接入docs/zh-cn/course/16-multimodal/speech-recognition.md（id course-speech-recognition/order1609）。208公式/72显示式、六答案与八交互静态检查通过；九项JS检查、两次构建及本地桌面/手机/搜索/阅读验收完成，身份与真实范围见research/asr-integration-v1.json。Lab105 A/B/C冻结产物保留，D仍为12材料/9条件完整设计，没有真实模型执行。全书未完成，语音生成/对话及后续全部范围保留。下方为分阶段设计与来源安排，历史“本批写候选”按原阶段理解。
 
 ## 九节与证据安排
 

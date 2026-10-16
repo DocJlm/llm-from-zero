@@ -1,0 +1,1 @@
+async page => await page.locator('.speech-lab').evaluateAll(es=>es.map(e=>({mode:e.dataset.asrMode,title:e.querySelector('h3').textContent,labels:Array.from(e.querySelectorAll('label')).map(l=>({text:l.textContent,for:l.htmlFor})),buttons:Array.from(e.querySelectorAll('button')).map(b=>b.textContent)})))

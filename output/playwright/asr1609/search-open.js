@@ -1,0 +1,1 @@
+async page => {await page.getByRole('link',{name:'下一节 从声音帧到一段转写',exact:true}).click();await page.locator('.speech-lab').last().waitFor();await page.getByRole('button',{name:'搜索教程',exact:true}).click();return await page.getByRole('dialog').ariaSnapshot();}
