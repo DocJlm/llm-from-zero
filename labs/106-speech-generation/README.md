@@ -1,6 +1,6 @@
 # Lab106：从声学目标到持续播放
 
-2026-10-16。A1与A2各完成首次13组作者算术/CPU算子核对，结果分别在results/condition-duration-v1与results/codec-schedule-v1。B持续播放/中断、C质量覆盖和D真实模型完整资源设计仍待。两部分的通过范围是各自声明的数值与程序合同，不代表整个语音章节或模型验收。
+2026-10-16。A1与A2各完成首次13组作者算术/CPU算子核对，结果分别在results/condition-duration-v1与results/codec-schedule-v1。B持续播放/中断已冻结执行前规格与作者事件，尚无实现/运行；C质量覆盖和D真实模型完整资源设计仍待。两部分的通过范围是各自声明的数值与程序合同，不代表整个语音章节或模型验收。
 
 ## A1实际做了什么
 
@@ -73,6 +73,14 @@ python labs/106-speech-generation/codec_schedule_probe.py --output labs/106-spee
 
 完整排列保留T+D行是本实验选择的有限表合同，不等于上游LMGen的启动/终止实现。固定Moshi代码的最初占位覆盖、延迟环缓存和PCM尾块边界在源码笔记中分别说明，不以矩阵通过代替真实流式音频检查。
 
+## B执行前设计
+
+PLAYBACK_EVENTS_SPEC_V1.md与playback-events-inputs-v1.json声明同一作者时轴上的请求、PCM就绪、结束和取消事件。计算模块将只收到config/events，参考范围与手算expected由独立对照程序保留，不用于补造缺块。
+
+计划15组核对，含12个主场景、2个同组变体、24个结构拒绝例及重叠位置算术。主要对照是在相同320ms内容上改变首播缓冲，另检查乱序/重复、容量拒收后重试、量子中途或边界打断、首播前取消、缺块、10ms尾部与短句、空结束、迟到close和同键冲突。20ms设备量子是作者模型，不是声卡或浏览器固定行为。
+
+708e9b完成191条规格材料一致性核对，核样本数、已给区间之和、首播时差、取消前后切片和单位关系；**未执行队列状态机或24次运行拒绝**。research/speech-generation-playback-spec-acceptance-v1.json冻结两个原件SHA；输入actual_results为null，playback_events.py/probe及结果目录当前不存在。后续应独立实现并在新目录首次运行，保留原始等待与分类结果，不能把结尾确认等待都算成中途卡顿。
+
 ## 来源与后续
 
 Tacotron2 arXiv v2五页、FastSpeech2 arXiv v8十五页全文/原图的身份与实际观察在research/manifests/multimodal-speech-generation-classical-v1.json及reading同名记录。FS2正式会议版对照仍待；原文小波逆式的疑点不由本A1实验解决。
@@ -81,4 +89,6 @@ VALL-E arXiv v1十六页文字与原页图已读，记录见research/reading/mul
 
 Moshi官方PyTorch固定提交1fbbf36的16个下载文件已建立manifest与逐文件阅读台账：13个选定文件全文、2个局部、1个未读；其中两个MIT文件字节相同，已记重复映射。范围见research/reading/multimodal-speech-generation-moshi-code-v1.md/.jsonl，未导入或运行上游程序。它不是全部仓库通读，也没有证明对应论文全部训练/评测实现。
 
-后续各层先补具体采用源，再冻结其完整输入、预期和运行条件。完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—5节42小节仍是候选；第4—5节的声码表是作者算例，A2运行提供有限表程序核对。并非已公开的成品站点。
+W3C Web Audio 2021-06-17推荐标准仅选读currentTime、baseLatency、outputLatency、getOutputTimestamp和start/stop六个条目；范围与文件身份在research/reading/multimodal-speech-generation-playback-primary-v1.md/.jsonl及同名manifest。未通读整规范、未做浏览器兼容性或声卡测试，历史支持表不作当前结论。
+
+后续各层先补具体采用源，再冻结其完整输入、预期和运行条件。完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—6节52小节仍是候选；第4—6节的表与时刻为作者算例，A2运行提供有限表程序核对，B事件结果尚不存在。并非已公开的成品站点。

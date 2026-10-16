@@ -1,10 +1,20 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：完整Goal active。本批完成Lab106 A2原创实现及首次13/13 CPU核对，保存原输入/31数组/报告；A1原件未重跑。1610仍为导语与第1—5节42小节候选，**后四节、六完整答案、B/C/D、全章审校/交互/正式集成仍待**。本批只更新候选制作状态，无新增正文。正式站点仍234内容页+7导航、最后正式1609提交53f4013d。cd51b9核父提交5f8bf1bf=origin/main且洁净，b1feb0确认PRIVATE/main；最新提交以git核验。持续私有备份，不公开Pages。
+> **2026-10-16续作定位**：完整Goal active。本批完成1610第6节十小节、W3C播放时钟六条选读及Lab106 B执行前规格/作者事件冻结。候选现导语与第1—6节52小节，**后三节、六完整答案、B实现/运行、C/D、全章审校/交互/正式集成仍待**。A1/A2首次各13/13的原件未改未重跑。正式站点仍234内容页+7导航，最后正式1609提交53f4013d。a58db6核父de30f55a=origin/main且洁净，d60b5f核PRIVATE/main；本批最新提交以git核验。持续私有备份，不公开Pages。
 >
-> 下一步先读research/speech-generation-codec-schedule-acceptance-v1.json、reading/multimodal-speech-generation-codec-schedule-check-v1.md与intake-design-v1、labs/106-speech-generation/README.md，**从第6节和Lab106 B事件模拟器完整规格接续**：固定块序号/代际/采样区间、到达/可解码/播放时钟、缓冲上限、首音/卡顿/尾部/取消与迟到策略，先冻结输入和预期再实现。之后第7节打断、第8节质量C、第9节实际模型资源D、六答案和整章验收。无需重跑A1/A2或重读四篇论文。整书视频、扩散/流匹配、统一模型、第17编、家族/原文和最终公开范围保留。
+> 下一步读research/speech-generation-playback-intake-acceptance-v1.json、speech-generation-playback-spec-acceptance-v1.json、reading/multimodal-speech-generation-playback-chapter-check-v1.md，以及labs/106-speech-generation/PLAYBACK_EVENTS_SPEC_V1.md和playback-events-inputs-v1.json，**独立实现playback_events.py/probe并首次运行B01—B15**。simulate只接config/events；reference/expected不传入。新结果目录拒绝覆盖，保存逐事件/每量子与实际失败。191条材料核对不是15组运行通过。后续第7—9节、六答案、C/D和全章审校/交互；整书视频、扩散/流匹配、统一模型、第17编、家族/原文及最终公开范围保留。
 >
-> 当前候选research/reading/multimodal-speech-generation-course-candidate.md：67408B/SHA b7891b58d60fe7eb461ff034bcadc19ce586dbcd885767f5c182e6c7ffc9073d。1a0941核本批只改制作状态，五节读者正文与5f8bf1bf逐字一致；沿用9ff25d严格KaTeX/Markdown：5节42小节、237公式/56显示、9代码块/22表/37来源链接零warning，不为状态改动重跑。第5节此前限定作者审读在codec-schedule-chapter-check-v1.md；尚未全章/独立审校。正式docs/zh-cn/course/16-multimodal/speech-generation-dialogue.md不存在，拟id course-speech-generation-dialogue/order1610。
+> 当前候选research/reading/multimodal-speech-generation-course-candidate.md：82425B/SHA36c0674680df9f8e7123edbfbf0aac1a5b3035c23d4cfe354aa290b822db4b54。088d55严格KaTeX/Markdown通过：6节52小节、248公式/62显示、10代码块/29表/42来源链接零warning；前五节读者正文与de30f55a逐字一致。0ed7f3读新增十小节与B规格，限定作者检查在playback-chapter-check-v1.md；不是独立或全章审校。正式docs/zh-cn/course/16-multimodal/speech-generation-dialogue.md仍不存在，拟id course-speech-generation-dialogue/order1610。
+>
+> B冻结原件：PLAYBACK_EVENTS_SPEC_V1.md14090B/SHA c383de7ae28f71c8d809a3e868049a35b3f55cb931fec6e55372be610ea492a0，playback-events-inputs-v1.json48082B/SHA2b6b33451ef37ba0e29d001e64b5b3413093da301d9f2ea4d095d6e285a91aa0。708e9b核191条结构/手算区间/样本/TTFA/取消切片/重叠材料一致性，执行前收据a90d0e2c04a23d61ae0c6198618a57ed31b19f1cddcb67a257041a419347d5e6。15组包括12主场景+2同组变体、24结构拒绝及8位置重叠算术；当前没有模拟器或results/playback-events-v1，actual_results null。
+>
+> B合同：24kHz、20ms作者设备量子480样本；同刻先已播记账，再cancel/request/pcm/close，最后提交；app容量不含设备当前量子。乱序总量不等连续前缀，已接受同键同内容去重、冲突失败，容量拒收不进入seen允许重试。close不等齐块/播完，短句可解除prefill，尾部device padding不增加有效时长。原始starvation再分closed_stall/terminal_wait/wait_before_cancel/open_starvation。基础类型错误先校验，运行协议失败留轨迹。不要把作者设备政策称Web Audio规定。
+>
+> B手算：P01 320ms内容、生产80ms（.25），PCM40/240/260/280到、全就绪比.875，首播40/结束480，中间120ms；P02仅prefill160首播240/结束560无卡顿。P05取消110前1680/后240旧样本，应用丢1920；P06边界100取消后0/丢2400；P08缺seq1，已播1920/计划5760且未完成。P09尾10ms有效结束130、设备140；P11最后内容120而close200，80ms归结尾等待。B08另取消等待中变体，B10另短于prefill的完整10ms变体。所有为手给预期，不是运行结果；d60b5f复看14事件摘要与24变异。
+>
+> 播放来源：W3C Web Audio 2021-06-17固定推荐标准，ef037c下载HTML2592313B/SHA3cbf9bd1d80ee85616498eedeaedbb034843b676a7c30b01ffa17b0dfc945540；aaad87仅完整读currentTime/baseLatency/outputLatency/getOutputTimestamp/start/stop六条，提取共9379B。0e9e2e首次GBK输出失败，显式UTF-8后读取，无重复下载。f9301a生成playback-primary-v1 manifest/reading/JSONL，9源文件身份，整规范未读、历史兼容表不采用、无浏览器/设备运行。原HTML在.references不提交，Datawhale新增0。
+>
+> 前序已完成工作与原件定位如下，保留各批实际验证范围：
 >
 > A2冻结原件保持5f8bf1bf字节：CODEC_SCHEDULE_SPEC_V1.md 8739B/SHA425f9dff45c325a435b63e0ddc3a68af23e77a077ff5cdef77278bf04db98588，codec-schedule-inputs-v1.json 3849B/SHAd9d2f490db49440ffa46eaca3d663187c4395e90ccb2b71edf44c023627f6c35。执行前receipt的完整SHA见speech-generation-codec-schedule-spec-acceptance-v1.json；旧9a8d74的35条只是固定材料一致性，不回写成实跑。13组包括plain/one/ramp排列逆排、条件mask、尾部、嵌入、有效CE/梯度、7流权重、实时归属、空输入和20类拒绝边界21调用。小表V2…256与H01码率2048元数据分开；T>0时S=T+D，T0时S0，null占位而0有效。输入actual_results仍null，真实结果另存。
 >
@@ -28,7 +38,7 @@
 >
 > Tacotron2v2五页/FS2v8十五页此前文字与原图全读，classical-v1 manifest/reading记录42身份/20观察。FS2会议版403、EnCodec正式TMLR对照未完成；不盲重试旧403/429。FS2附录C逆式/轴/资源疑点不由A1解决。Qwen3-TTS2601.15621v1仍仅入口/摘要/片段，D后端未选。Datawhale本批新增全文0，旧DeepCastAgent映射保持；不因已读工具教程扩张本书范围。
 >
-> 1609完整证据research/asr-integration-v1.json，Lab105 A/B/C冻结、D12材料9条件设计无模型。所有本批命令终态，session5247已退出，无预览/浏览器/待轮询进程；无新16编代理、GPU/权重/真实音频/云费用。原A1与上游源码未执行，正式站点未构建，持续私有commit/push；Goal不complete/paused/blocked。下方保留历史迁移记录。
+> 1609完整证据research/asr-integration-v1.json，Lab105 A/B/C冻结、D12材料9条件设计无模型。当前所有命令终态，无预览/浏览器/待轮询进程，无新16编代理、权重/真实音频/GPU/云费用。A1/A2及上游程序本批未执行，正式站点未构建；持续私有commit/push，Goal不complete/paused/blocked。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

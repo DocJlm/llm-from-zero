@@ -2005,3 +2005,14 @@ cd51b9核父5f8bf1bf=origin/main且洁净；上一轮完成源码阅读、第5�
 report104532B/SHAf51fd97c9fd7c22688315e51115af6ce80c25c343c7ef8c18af9b28111298487、原输入副本、31数组NPZ保存；d6108b全部数组allow_pickle=False读取并核源/输入/产物SHA。Python3.13.7/NumPy2.3.5/Torch2.9.1+cpu，float64/单线程，无CUDA。45d888的拒绝入口包装器遇Windowsstderr编码错误、未写收据；子进程终态后改显式UTF-8，60603c仅重查已有目录/仓库外路径，两者拒绝且原产物SHA不变。失败观察保留cli-check-v1，不抹去或称首次通过。
 
 README/DESIGN及制作路线更新真实状态，新增限定作者检查。候选仅更新制作注记，1a0941证明读者正文与父提交相同，现67408B/SHAb7891b58d60fe7eb461ff034bcadc19ce586dbcd885767f5c182e6c7ffc9073d；沿用9ff25d的237公式/56显示静态检查，未重建站点。旧A1与A2规格/输入保持，阅读新增0。HANDOFF保存12558B历史尾，下一步第6节/B完整事件规格，之后第7—9节、六答案、C/D、全章审校/交互/正式接入及整书其余范围。b1feb0核PRIVATE/main，Goal active，无新16编代理或公开部署。
+
+
+## 2026-10-16：第6节播放时间线与Lab106 B执行前设计
+
+a58db6核de30f55a=origin/main且洁净；上一轮A2首次13/13及31数组已备份，属于实际进展。此次不重跑A1/A2。ef037c从W3C固定2021-06-17推荐标准取HTML2592313B/SHA3cbf9bd1d80ee85616498eedeaedbb034843b676a7c30b01ffa17b0dfc945540，aaad87完整读六选定条目9379B：currentTime/baseLatency/outputLatency/getOutputTimestamp/start/stop。首次0e9e2e打印GBK失败，显式UTF-8后读取；未再下载、未称整规范通读。f9301a记录9文件身份/6观察，不采用历史兼容表、没有运行浏览器/声卡。
+
+新增第6节十小节，0ed7f3完整审读。作者320ms内容/80ms生产与0.875就绪比仍有120ms中途空档；增加prefill只消除该轨迹空档、推迟首播。讲清总积压/连续前缀、重复/冲突/拒收、有效尾部/设备补齐、最后播放/close确认、独立时钟和重叠归属；不称设备实测。088d55最终静态通过：候选82425B/SHA36c0674680df9f8e7123edbfbf0aac1a5b3035c23d4cfe354aa290b822db4b54，6节52小节、248公式/62显示、10代码块/29表/42来源链接零warning，前五节正文未变。
+
+B PLAYBACK_EVENTS_SPEC_V1.md14090B与playback-events-inputs-v1.json48082B冻结，15组/12主场景+2变体/24拒绝与重叠算术；input实际字段仍null。simulate只接config/events，参考与expected独立。明确同刻事件顺序、有界应用队列、一个不可撤回设备量子、取消残留、短句/短尾、无EOS或缺块不完整、四类等待；20ms为作者政策，不假称浏览器行为。冻结前消除基础区间类型与运行关系错误的歧义、区分B14只读拒绝调用与正式输出目录校验。
+
+708e9b仅191条材料一致性：手给区间/样本数/TTFA/取消切片/预期容量上限、相同事件政策对照与单位/重叠；不验证状态机、实际峰值或24运行拒绝。d60b5f复看14事件摘要/24变异并核PRIVATE/main。原实现/运行仍不存在，下一步独立实现并首跑完整15组，再第7—9节、六答案、C/D和整章集成。README/DESIGN/制作路线、限定审读与HANDOFF更新，12558B历史尾保留。Datawhale新增0，无代理、权重、GPU、真实音频或云费用；234+7站点未构建/公开，完整Goal active。
