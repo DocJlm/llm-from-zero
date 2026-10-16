@@ -1813,3 +1813,16 @@ leedl两Notebook/两PDF共4来源hash核对原manifest，映射foundations-006/0
 005ee0/session9276→417540 exit0，保存的SciPy输出4条连接到同一原前端，float64→float32最大误差2.39353e-08，raw80x100/padded80x3000；40abb1核读，不重跑8/13。取得源文件的标准库helper在b3fe0a只校验4既有原件，未声称网络下载分支被执行。53新数据身份/数组、旧17冻结文件、4AST、10源+4tag、新candidate均a62ad8通过；接收绑定71文件，旧A层/旧Lab未重跑。
 
 候选前4节29666B/SHA25058e3916e73fd815f6e3ef25bc99acdf9f10af2a2febbf3a1a49ba6dafeffe。第4节六小节矩阵/手算/log/批次范围/padding/dtype/MFCC，第2.2加入实际重采样与ceil边界。ba518b静态71公式/22显示/4节通过，非构建/浏览器。README/DESIGN/intake更新到A/B有限完成。下一步wav2vec2/codec原文与第5—9节、六答案/交互，Whisper余21页未读。无新Datawhale全文、模型/GPU/付费API/听感/公开；站点仍232+7。75e10f PRIVATE/main，持续私有同步；所有本批句柄终态，Goal active，HANDOFF历史尾hash保持。
+
+
+## 2026-10-16：wav2vec2正式12+8页通读、1608第5节与12组表示算例
+
+承接e75ca976，上一批为实际进展。正式PDF12页878930B/SHAb9a2229e，补充8页374414B/SHA14c007da，文字0154ab/9ab957/df14af/03a266/59559f和20页原图全读，图1—3表1—13闭合；被引文献仅条目。初次click参数错误后修正，无读取假计数；索引34360已43627f终态。fairseq2022v0.12.2固定4a388e64，不冒充原2020commit；全读量化器203/BaseYAML57/MIT21/GroupNorm25，主model限定行，TorchGumbel72行/API只读。ea50b2验证2.9.1+cpu。
+
+研究台账记录温度排版/替代梯度、entropy与perplexity非恒等、heads和WER散文/表格及统计矛盾。只采用有明确条件的结果，连续Z、离散索引和有限值浮点q区分；作者复查修正“连续目标向量”措辞，固定码本不因floatdtype变连续。卷积320/400几何不等整模型依赖，mask/归一化/下游CTC和LM条件分别解释。
+
+REPRESENTATION_SPEC先于实现运行，5023a3 exit0，12作者NumPy算例全过；cf1d70逐条读。独立支持集合、长度/重叠mask/码本、温度/梯度、对比重复项、概率均值/两多样性目标和全局统计；无学习模型、原fairseq、随机Gumbel、ASR/codec/听感/权重/GPU/API。711435核10源/20图/旧17A+62B固定文件、新脚本/结果；旧实验不重跑。
+
+候选已第1—5节，第5节八小节；最终45364B/SHA79f422e3a144830c76f18fe880a422452f2932f2a333991d44bd4423bb524a88。044b77最终静态133公式/32显示/5节通过，3ec5f1为措辞修正前身份。README/DESIGN/intake更新，接收绑定13当前文件；正式站点未改仍232+7。Datawhale mapv2加既有thorough-pytorch8.5，原foundations-004全文范围保留，5件身份核，新唯一全文0。
+
+下一步EnCodec/采用codec原文与第6—9、六答案/交互/正式验收；EnCodec仍仅摘要，Whisper余21页未读。全书范围和发布门槛不变，3db40d仍PRIVATE/main并持续私有同步。15编独审完成/16编未起新代理，全部句柄终态，Goal active；HANDOFF历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。

@@ -1,6 +1,6 @@
 # 1608制作设计：声音怎样变成模型输入
 
-2026-10-16。状态：前四节候选、原创材料和真实重采样/前端有限检查已落盘；未正式集成，网站仍为 232 内容页/7 导航页。完整 Goal active。拟正式路径 `docs/zh-cn/course/16-multimodal/audio-inputs.md`，ID `course-audio-inputs`，order 1608；配套 `labs/104-audio-inputs/` 已有A/B层实现。当前B层接续证据见 `multimodal-audio-frontend-v1.md`。
+2026-10-16。状态：前五节候选、A/B层处理和12组表示作者算例已落盘；未正式集成，网站仍为 232 内容页/7 导航页。完整 Goal active。拟正式路径 `docs/zh-cn/course/16-multimodal/audio-inputs.md`，ID `course-audio-inputs`，order 1608；配套 `labs/104-audio-inputs/` 已有A/B层实现及C层wav2vec2研究。当前来源证据见 `multimodal-audio-frontend-v1.md`、`multimodal-audio-wav2vec2-v1.md`。
 
 ## 起点与独立选题
 
@@ -16,7 +16,7 @@
 | 2 为什么“转成16k”可能改坏输入 | 改标签与真重采样、混叠、抗混叠滤波、通道相消 | B03/B04与8组固定SciPy重采样已实测；内部/边界、FIR、ceil长度分开记录 |
 | 3 频谱怎样保留先后顺序 | 整段DFT、局部窗、窗宽与hop、Hann、相位/功率、边界 | B05/B06/B07原创数值；400/160/center约定明确，不冒称Whisper完整复现 |
 | 4 从频率格到mel特征 | 功率加权、mel与MFCC区别、对数地板、80/128、归一化范围 | 候选六小节已写；实际80/128矩阵与原audio.py13组检查完成；具体生成时librosa版本仍未知，不冒称重建 |
-| 5 编码器压缩了什么 | 卷积长度、位置编码、连续向量、局部时间分辨率与语义上下文 | Whisper model.py全读；wav2vec2正文/图表待读后比较训练目标，不只列名称 |
+| 5 编码器压缩了什么 | 卷积长度、位置编码、连续向量、局部时间分辨率与语义上下文 | 候选八小节已写；wav2vec2正式12+8页全文/图表、限定源码和12组作者算例完成；不把卷积几何当整个模型依赖 |
 | 6 “音频token”究竟是哪一种 | 连续时间位置、离散声码器索引、文本BPE、时间戳；码本/码率/多流 | Whisper三种计数可讲；codec论文与所采用代码未读，不能预填EnCodec/DAC参数 |
 | 7 长度、padding和mask怎样贯穿 | 有效采样长度→帧中心/支持范围→卷积输出；补值≠忽略 | Datawhale HW4重复映射；B10池化算术；F13三种支持政策100/97/102已保存；不能给不支持mask的模型虚构接口 |
 | 8 从文件到一次可复查输入 | 原件/解码/下混/重采样/特征/窗口身份，输入合同、错误定位 | 原材料/处理结果和4条保存重采样→前端连接已落盘；正文该节待写，未执行编码器 |
@@ -27,6 +27,8 @@
 `datawhalechina/leedl-tutorial@42006a081f7bd9b977bd830cc6baa9c83b1dfa07` 的 HW2/HW4 两份 Notebook 已在 `foundations-006.jsonl` 全部读过源 cell（35/29个），配套PDF文字在 `foundations-007.jsonl` 已读，页图仅既有明确范围。当前核对manifest和本地两个Notebook哈希一致，**新增唯一全文数为0**。
 
 本次定点复读 HW2 cell 8/15、HW4 cell 10/12/22（索引从0开始）。前者实际加载 `.pt` MFCC，后者实际加载 `.pt` mel；都不是本章“原始WAV到特征”的现成实现。HW4 `padding_value=-20` 后无key padding mask，且mean含补帧；观察可以转化为本章长度算例，但不据此重开整个教程产品审计。先前PDF的其余页图、Notebook内外部图/链接和真实训练范围维持原台账限制。
+
+接续v2去重map另加入thorough-pytorch的8.5音频篇，旧foundations-004已全文读，当前只核hash与范围，不重复计数；图片/外链未读状态保留。新的wav2vec2研究没有新增Datawhale唯一全文。
 
 其他旧入口只作映射：`multimodal-intake-v1.md` 的 Whisper 是旧摘要级记录；easy-vibe Electron转写篇是应用/IPC阅读；llm-cookbook Document Loading是加载流程；DeepCastAgent是TTS拼接静态源码；MiniCPM-o六段WAV旧记录为元数据检查，`auditory_review=false`。这些不能替代 Whisper/codec 正文，也不能把未听音频改成听过。`start-mllm` 固定快照目录偏视觉，不因检索“多模态”而自动新增音频通读。
 
@@ -49,4 +51,4 @@ B01–B10在CPU首次运行全通过：改标签时长1→2秒/峰频1000→500H
 
 ## 接续顺序
 
-下一步读wav2vec2/codec采用部分，补第5–9节与完整答案；不重跑已有8/13/4处理检查。Whisper全文带读继续完成未读21页，阅读范围和当前采用范围分别记录。完成候选作者审校后才接正式页/交互/构建/浏览器，沿用原VitePress+Vue，不建新公开站点。没有新增16编独立代理授权范围，15编已完成审阅不重启。
+下一步读EnCodec/其他采用codec原文，补第6–9节与完整答案；wav2vec2正文/补充已闭合，不重复通读，不重跑已有8/13/4或新增12组。Whisper全文带读继续完成未读21页，阅读范围和当前采用范围分别记录。完成候选作者审校后才接正式页/交互/构建/浏览器，沿用原VitePress+Vue，不建新公开站点。没有新增16编独立代理授权范围，15编已完成审阅不重启。

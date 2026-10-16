@@ -1,0 +1,371 @@
+{
+  "kind": "original_representation_arithmetic",
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "1.26.4",
+    "device": "cpu"
+  },
+  "script_sha256": "be6ccde0644724e44f7be4abf34facd87371fd4b34a04618a1f18e3dc2fa2705",
+  "spec_sha256": "8e57f086ed7c85230f8600fe748dd2f82b50c410dc2b03a1f5a80f8e73621317",
+  "authored_cases_sha256": "1d813f8cbdf7036c66eed2e737a9cc49149d58f5c6d45e4b94d76ead54e0d52d",
+  "checks": [
+    {
+      "id": "C01",
+      "passed": true,
+      "expected": "Valid-convolution length chain and320-sample jump/400-sample geometric support",
+      "observed": [
+        {
+          "layer": 1,
+          "kernel": 10,
+          "stride": 5,
+          "length": 3199,
+          "jump": 5,
+          "convolution_support": 10
+        },
+        {
+          "layer": 2,
+          "kernel": 3,
+          "stride": 2,
+          "length": 1599,
+          "jump": 10,
+          "convolution_support": 20
+        },
+        {
+          "layer": 3,
+          "kernel": 3,
+          "stride": 2,
+          "length": 799,
+          "jump": 20,
+          "convolution_support": 40
+        },
+        {
+          "layer": 4,
+          "kernel": 3,
+          "stride": 2,
+          "length": 399,
+          "jump": 40,
+          "convolution_support": 80
+        },
+        {
+          "layer": 5,
+          "kernel": 3,
+          "stride": 2,
+          "length": 199,
+          "jump": 80,
+          "convolution_support": 160
+        },
+        {
+          "layer": 6,
+          "kernel": 2,
+          "stride": 2,
+          "length": 99,
+          "jump": 160,
+          "convolution_support": 240
+        },
+        {
+          "layer": 7,
+          "kernel": 2,
+          "stride": 2,
+          "length": 49,
+          "jump": 320,
+          "convolution_support": 400
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "passed": true,
+      "expected": "Geometric counts0/1/1/2/49/1499",
+      "observed": {
+        "input_lengths": [
+          399,
+          400,
+          719,
+          720,
+          16000,
+          480000
+        ],
+        "output_counts": [
+          0,
+          1,
+          1,
+          2,
+          49,
+          1499
+        ],
+        "real_encoder_executed": false
+      }
+    },
+    {
+      "id": "C03",
+      "passed": true,
+      "expected": "Independent set propagation covers[0,400),[320,720),[640,1040)",
+      "observed": [
+        {
+          "first": 0,
+          "stop_exclusive": 400,
+          "count": 400
+        },
+        {
+          "first": 320,
+          "stop_exclusive": 720,
+          "count": 400
+        },
+        {
+          "first": 640,
+          "stop_exclusive": 1040,
+          "count": 400
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "passed": true,
+      "expected": "Overlapping spans mask5 positions, not6; separate target values remain unmasked",
+      "observed": {
+        "masked_positions": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "count": 5,
+        "target_unchanged": true
+      }
+    },
+    {
+      "id": "C05",
+      "passed": true,
+      "expected": "Two indices select code vectors, concatenate and linearly project; the output vector is not an integer token",
+      "observed": {
+        "index_shape": [
+          2,
+          2
+        ],
+        "joined_shape": [
+          2,
+          4
+        ],
+        "q_shape": [
+          2,
+          2
+        ],
+        "possible_index_combinations": 4,
+        "q": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            2.0,
+            1.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "C06",
+      "passed": true,
+      "expected": "Inside-exponent temperatures change probabilities, outside common factors cancel; fixed-noise argmax remains0",
+      "observed": {
+        "tau": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "correct_probabilities": [
+          [
+            0.8999999999999999,
+            0.09999999999999998
+          ],
+          [
+            0.75,
+            0.25
+          ],
+          [
+            0.6339745962155614,
+            0.36602540378443865
+          ]
+        ],
+        "outside_exponent_probabilities": [
+          [
+            0.7500000000000001,
+            0.25
+          ],
+          [
+            0.7500000000000001,
+            0.25
+          ],
+          [
+            0.7500000000000001,
+            0.25
+          ]
+        ],
+        "hard_indices": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "C07",
+      "passed": true,
+      "expected": "Soft surrogate gradient[.5625,-.5625] agrees with finite differences<1e-8; local hard objective gradient0",
+      "observed": {
+        "analytic_soft_gradient": [
+          0.5625,
+          -0.5625
+        ],
+        "soft_finite_difference": [
+          0.562500000023114,
+          -0.562500000023114
+        ],
+        "hard_finite_difference": [
+          0.0,
+          0.0
+        ],
+        "max_error": 2.311395519427606e-11,
+        "epsilon": 1e-06
+      }
+    },
+    {
+      "id": "C08",
+      "passed": true,
+      "expected": "Two-candidate contrastive loss log(1+exp(-1)); kappa controls similarity softmax separately from codebook tau",
+      "observed": {
+        "cosines": [
+          1.0,
+          0.0
+        ],
+        "kappa1_probabilities": [
+          0.7310585786300049,
+          0.2689414213699951
+        ],
+        "kappa1_loss": 0.3132616875182228,
+        "kappa0_1_probabilities": [
+          0.9999546021312976,
+          4.5397868702434395e-05
+        ]
+      }
+    },
+    {
+      "id": "C09",
+      "passed": true,
+      "expected": "An exact duplicate target penalizes the positive unless excluded; exclusion returns the two-candidate result",
+      "observed": {
+        "included_duplicate_loss": 0.8619948040582511,
+        "excluded_duplicate_loss": 0.3132616875182228,
+        "candidate_counts": [
+          3,
+          2
+        ],
+        "relation": "exact target vector equality, not semantic equivalence"
+      }
+    },
+    {
+      "id": "C10",
+      "passed": true,
+      "expected": "Entropy of mean probability is log2, not the mean per-position entropy",
+      "observed": {
+        "per_position_probabilities": [
+          [
+            0.9,
+            0.1
+          ],
+          [
+            0.1,
+            0.9
+          ]
+        ],
+        "mean_probabilities": [
+          0.5,
+          0.5
+        ],
+        "entropy_of_mean": 0.6931471805599453,
+        "mean_entropy": 0.3250829733914482,
+        "aggregate_perplexity": 2.0
+      }
+    },
+    {
+      "id": "C11",
+      "passed": true,
+      "expected": "Both regularizers prefer uniform usage, but their values do not differ by a constant",
+      "observed": [
+        {
+          "case": "uniform",
+          "p": [
+            0.5,
+            0.5
+          ],
+          "entropy": 0.6931471805599453,
+          "negative_entropy_loss": -0.34657359027997264,
+          "perplexity_penalty": 0.0
+        },
+        {
+          "case": "skewed",
+          "p": [
+            0.8,
+            0.2
+          ],
+          "entropy": 0.5004024235381879,
+          "negative_entropy_loss": -0.25020121176909393,
+          "perplexity_penalty": 0.17530755576694113
+        },
+        {
+          "case": "collapsed",
+          "p": [
+            1.0,
+            0.0
+          ],
+          "entropy": -0.0,
+          "negative_entropy_loss": 0.0,
+          "perplexity_penalty": 0.5
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "passed": true,
+      "expected": "Global normalization can change an earlier local segment when distant samples change",
+      "observed": {
+        "input": [
+          1.0,
+          3.0,
+          5.0,
+          7.0
+        ],
+        "extended_input": [
+          1.0,
+          3.0,
+          5.0,
+          7.0,
+          100.0,
+          100.0
+        ],
+        "normalized_original": [
+          -1.3416407864998738,
+          -0.4472135954999579,
+          0.4472135954999579,
+          1.3416407864998738
+        ],
+        "normalized_prefix_after_append": [
+          -0.7727694162463554,
+          -0.7286111638894208,
+          -0.6844529115324862,
+          -0.6402946591755516
+        ],
+        "max_difference": 1.9819354456754255,
+        "scope": "authored normalization arithmetic; no real encoder or GroupNorm execution"
+      }
+    }
+  ],
+  "passed": true,
+  "limits": [
+    "No Fairseq or pretrained-model execution",
+    "No random Gumbel draws or learned codebooks",
+    "No ASR or codec quality, no listening",
+    "Convolution-only geometry is not full normalized/contextual model dependence"
+  ]
+}

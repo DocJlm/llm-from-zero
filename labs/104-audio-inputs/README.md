@@ -2,7 +2,7 @@
 
 先观察一个可检查的现象：`tone_1k_16k.wav` 与 `relabel_8k.wav` 的PCM载荷完全相同，后者只改文件头里的采样率。重新读文件后，时长从1秒变成2秒，按各自采样率解释的DFT主峰从1000Hz变成500Hz。给数组换标签不会替你完成重采样。
 
-本实验是1608的配套，当前完成**原创基础材料、真实重采样、固定Whisper前端及两者的连接**。连续/离散音频表征比较尚在制作。完整计划见 [DESIGN.md](DESIGN.md)。此处保存程序实际输出；没有声称跑了语音识别、听感评价或声码器。
+本实验是1608的配套，当前完成**原创基础材料、真实重采样、固定Whisper前端及两者的连接**，另有wav2vec2连续表示/量化目标的作者算例。真实声码器方向尚在制作。完整计划见 [DESIGN.md](DESIGN.md)。此处保存程序实际输出；没有声称跑了语音识别、听感评价或声码器。
 
 ## 已有文件
 
@@ -81,3 +81,17 @@ python -X utf8 labs/104-audio-inputs/resample_frontend_bridge.py --source-root .
 - `resample_frontend_bridge.py`的4条连接保留16000/16001的有效采样数、100个raw帧和补波形后的3000帧；没有运行编码器。三种窗口支持mask的100/97/102分别对应不同定义，不是可随意互换的“有效长度”。
 
 新来源/阅读与运行记录见 `research/manifests/multimodal-audio-frontend-v1.json`、`research/reading/multimodal-audio-frontend-v1.md`。SciPy原件保留BSD许可及上游子文件声明；Whisper原件保留MIT。依赖源快照仍在`.references/`，不随仓库提交。实际生成的原创数组、处理结果与校验值保留在Lab。
+
+## 连续表示和量化目标的作者算例
+
+[REPRESENTATION_SPEC_V1.md](REPRESENTATION_SPEC_V1.md)规定了12个小问题，`representation_arithmetic.py`实际一次运行全部通过，完整作者输入和结果在`results/representations-v1/`。只需NumPy，不导入fairseq，不下载权重。
+
+```powershell
+python -X utf8 labs/104-audio-inputs/representation_arithmetic.py --out labs/104-audio-inputs/results/my-representations
+```
+
+先看C01–C03：七层valid卷积的步距为320点、几何覆盖400点，16k点/480k点分别49/1499个位置；另用输入位置集合逐层传播核对支持区间。C04将重叠的训练mask取并集；C05把整数码本索引、拼接向量、投影后的q分别保存。
+
+C06–C09用作者指定的logits/噪声/向量，区分温度放置、hard前向与soft替代梯度、对比温度和重复负目标。C10–C11比较先平均再取熵和两种多样性目标；C12说明全局统计可以改变未修改的局部输入。这些是数学检查，不是训练出的声音特征或模型效果。
+
+采用来源为已全文/页图读完的wav2vec2正式12页论文与8页补充，另核fairseqv0.12.2限定实现；范围和原文疑点在`research/reading/multimodal-audio-wav2vec2-v1.md`。代码参照来自2022 release，不冒充2020原实验提交。后续codec的码率、重建与听感问题仍需独立研究。
