@@ -1,6 +1,6 @@
 # Lab106：从声学目标到持续播放
 
-2026-10-16。A1与A2各完成首次13组作者算术/CPU算子核对；B首次15组事件核对及另行冻结的14项边界检查也已通过。结果分别保存在各自目录，未覆盖旧运行。C质量覆盖和D真实模型完整资源设计仍待。这些检查验证声明的数值与程序合同，不代表整个语音章节或模型验收。
+2026-10-16。A1与A2各完成首次13组作者算术/CPU算子核对；B首次15组事件核对及另行冻结的14项边界检查也已通过。结果分别保存在各自目录，未覆盖旧运行。C已冻结质量覆盖规格/作者输入，尚未实现/执行；D真实模型完整资源设计仍待。这些检查验证声明的数值与程序合同，不代表整个语音章节或模型验收。
 
 ## A1实际做了什么
 
@@ -107,6 +107,10 @@ python labs/106-speech-generation/playback_boundaries_probe.py --output labs/106
 
 ## 来源与后续
 
+C的QUALITY_COVERAGE_SPEC_V1.md与quality-coverage-inputs-v1.json固定12条作者材料、A/B符号系统、24首轮槽位、25份作者状态记录（含两次重试）、16评分槽/9条作者分值、偏好/计数WER/时间/错误区间例。预期共C01—C12，另26项非法输入。actual_results仍null，没有真实音频或听者。
+
+aa9294只核41条材料算术一致性：首轮TTS覆盖8/11、预定重试政策9/11；按评价行与材料等权可能反转，缺失评分边界不当置信区间；首音分位数与覆盖并列，错误事件数与词数/区间并集分开。没有执行C01—C12、26拒绝或空数据分支。下一步按冻结合同独立实现analyze(payload)/probe，再保存首次结果，不改手给expected迎合实现。冻结接收见research/speech-generation-quality-spec-acceptance-v1.json。
+
 Tacotron2 arXiv v2五页、FastSpeech2 arXiv v8十五页全文/原图的身份与实际观察在research/manifests/multimodal-speech-generation-classical-v1.json及reading同名记录。FS2正式会议版对照仍待；原文小波逆式的疑点不由本A1实验解决。
 
 VALL-E arXiv v1十六页文字与原页图已读，记录见research/reading/multimodal-speech-generation-valle-v1.md及同名JSONL。Moshi v2的67页全文与原页图也已读，观察见research/reading/multimodal-speech-generation-moshi-v2.md/.jsonl，当前身份/状态在research/manifests/multimodal-speech-generation-moshi-v2.json；原codec-lm-v1 manifest保留下载时Moshi未读的历史状态。
@@ -117,4 +121,6 @@ W3C Web Audio 2021-06-17推荐标准仅选读currentTime、baseLatency、outputL
 
 第7节另读VAP正式会议文件2022五页/2023两页全文及全部原图、同一Moshi固定提交的七个客户端文件、W3C媒体采集2025-10-09候选推荐草案七条选读，范围见research/reading/multimodal-speech-generation-duplex-primary-v1.md/.jsonl及同名manifest。客户端只做静态阅读，草案不是正式推荐标准；没有VAP、回声消除、真实打断或浏览器设备运行。
 
-后续各层先补具体采用源，再冻结其完整输入、预期和运行条件。完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—7节64小节仍是候选；A2提供有限表程序核对，B提供作者事件轨迹核对。第7节新增联合概率、动作代价、时间分解和非连续已播区间的作者算术，20c085只核算这些小例并读取原B轨迹，不是新一轮B运行。第8—9节、六答案、C/D与整章集成仍待，并非已公开的成品站点。
+第8节另读Rosenberg等Interspeech2017正式五页与Pine等SSW2025正式七页文字/原图/参考，见quality-primary-v1台账。采用听者/句子因素和用途/位置诊断；不直接复现秩校正、按一致性删听者、合议或模型评分工具。五页既有评测仅定点复核，不再计全文。
+
+完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—8节76小节仍是候选；A2提供有限表程序核对，B提供作者事件轨迹核对，第7节20c085与第8节aa9294的作者算术不当新的模型或设备运行。第9节、六答案、C实现/D完整设计与全章集成仍待，并非已公开的成品站点。
