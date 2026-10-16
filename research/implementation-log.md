@@ -1909,3 +1909,18 @@ ab到ba最短2却有S2与D1/I1两种计数；插入3/N1=300%不裁剪；空参�
 C层6产物冻结，report24776B/SHA38236d8eb0edf8c631eb87710d4fc02e9d5c745956a6d6aab49310adc7ef8916，完整数值表非全部人工通读。候选第1—8共51小节82553B/SHAf7e7bc0bf70140777d93065fca9618f1c980b53f9b3cb509c3d3dfd9d45f9856，7b7846静态184公式/62显示/48围栏/33表零warning；fea12b核9报告绑定、17源与论文身份、9脚本AST、首七节原字节及旧实验/正式站点不变。无全章或网页验收。
 
 下一步D完整模型/材料/CPU至多GPU/计时协议、第9及六答案，再全章审校与交互正式接入。README/DESIGN/intake/reading/HANDOFF更新；409f6a PRIVATE/main，持续私有备份，不公开半成品。无新代理/依赖/权重/GPU/听感，命令终态无预览浏览器。HANDOFF历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持，完整Goal active，范围不减。
+
+
+## 2026-10-16：恢复C批备份，完成1609九节六答案候选与D完整模型方案
+
+上一Goal轮虽被中断，但已产生C实验/第8节/receipt，属于实际进展。344bd7核未提交原件/HEAD07b64217，1ff70e核19文件SHA及暂存空白，d860b3提交/be0b09推送48f8f72e，5cbbef洁净同步。没有重跑C17检查。
+
+原生Whisper tiny为D主方案，fixed31243bad；bd6f27仅HEAD200/75572083字节，不下载正文，期待SHA65147644a518d12f04e32d6f3b26facc3f8dd46e5390956a9424a650c0ce22b9未当实际文件SHA。HF reference169d4a4341b33bc18d8881c4b69c2e104e1cc0af仅作config对照；原生MIT/HF卡apache字段分开，不混后端/许可。新native-model-card71行、HFconfig144行完整读，旧README等8源复用。preprocessor矩阵输出截断后178bd7只标量/结构核对，HF80×201与native80矩阵差0不等于模型/前端等价。generation只选字段，HF卡限定157/169—191；新全文2文件215行/Datawhale唯一全文0。
+
+四CUDA Python wrappers由2ab537/08e3bc完整读，未读整个文件/内核也无GPU执行；官方API主体辅助，57561e缓存首页403停止，记录无快照并保存本地准确源，不重复请求。模型源manifest11新保存+8复用身份，reading7条具体观察。旧native-card/README非采用模型数字差异不扩展审计。
+
+700ef9/123424生成MODEL_PROTOCOL_V1及三JSON：12计划材料/9条件/全空测量模板，目标3.13.7+Torch2.9.1，原README预计3.8—3.11，所以完整模型smoke仍是门槛；无新环境安装。材料文件/点数/SHA/时长未填，不把脚本当人工参考；条件区分CPU/精度/2或4副本/质量回退/低层batch/词时间。分片、失败重试、3轮、启动/墙钟/IO/诊断探针、CUDA同步/内存/RTF覆盖均明确。02917c只静态验证12ID/9条件/2卡6/6、4卡3/4/3/2计划分片及19源身份，不是性能实验。2ec8ea核模型环境和local-data忽略规则，未创建权重/个人录音目录内容。
+
+第9八小节和六份完整解答写入，候选106770B/SHA7b8d81a7a487e4dc25ead9f0be924d47f9d069ed7c1182ea3467133db4f5683f。022650静态203公式/72显示、9正文+练习10h2、59正文+6题65h3、52围栏/38表/6details零warning；223f97显示定界符72对。仅运行新练习4CPU代码（blockSHA8d1aef9e6b1962eeda4388cde3a09fd237d62c8216b2c5ab85a90d4fadb010cf），shape4×2×3两loss.8675005677047232/1.5702171992808192，补齐梯度全0。旧CTC报告限定查看，不重跑旧Lab；首八节正文原字节保持。
+
+下一步全章作者审校，再交互/正式集成/构建浏览器；候选与D设计不等于整章或模型验收。旧233+7网站、Lab104及A/B/C不变；17bbb7 PRIVATE/main，持续私有备份。无新代理、权重、模型、训练、GPU或听感，全部命令终态无预览浏览器；HANDOFF历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。全部后续范围和完整Goal active不变。

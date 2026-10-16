@@ -1,28 +1,26 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：完整Goal active。本批承接07b64217，1609《从声音帧到一段转写》/Lab105候选已到导语及第1—8节共51小节。第9节、六完整解答、全章作者审校、交互和正式接入仍待。正式站点保持233内容页+7导航，候选/私有备份不等于验收。
+> **2026-10-16续作定位**：完整Goal active。中断前C批已核并提交推送48f8f72e，随后完成1609《从声音帧到一段转写》/Lab105的D完整设计、第9节和六完整解答。候选现有导语、九节59正文小节及六题答案；**全章作者审校、交互、正式集成、构建/浏览器验收仍待**。正式站点仍233内容页+7导航，不能把候选算正式验收。
 >
-> 下一步先读research/asr-metrics-source-acceptance-v1.json、reading/multimodal-asr-metrics-v1.md/JSONL、intake-design-v1及course-candidate。冻结D层完整CPU至多GPU模型/材料/计时资源协议：固定小型开放ASR来源/revision/许可、处理器与分词器/解码条件、相同材料清单与参考/覆盖、预处理/推理/解码/IO计时、失败/重试/批量/分片；默认只完成设计，不下载权重、不花云GPU费用。随后写第9与六答案，再全章审校/交互/正式集成。C作者指标实验已经完成，不能继续笼统记为C未执行；真实模型指标和自动对齐仍未跑。
+> 下一步先读research/asr-model-design-source-acceptance-v1.json、reading/multimodal-asr-model-plan-v1.md/JSONL、intake-design-v1和course-candidate，再对导语/九节/六答案逐段全章作者审校。随后设计并实现交互，正式路径拟docs/zh-cn/course/16-multimodal/speech-recognition.md、id course-speech-recognition/order1609；检查导航/搜索/公式/进度/收藏/手机等。D默认是完整实验设计，不为完成本章自动下权重或租GPU。语音生成/对话、视频、扩散/流匹配、统一模型、第17编、家族/原文及最终公开范围保持。
 >
-> C层TRANSCRIPT_METRICS_SPEC_V1执行前冻结，5a1870核身份/两脚本AST：规格8027B/SHAf4280ee9e52ef5f12b734b2f35bdb09a7b9b24c40d7ba7b68f5a68d220dec54b；asr_metrics.py10970B/SHA832b88f79f8d7b335e61e521b4d2e62712b16a51574841fd6d98f7233e2ddcb3；probe20351B/SHA46aee9008820cdb535bdcb27c5e3c45aee338872b78c441c337f7d1787aea44a。59d63b启动session23766，80d267终态exit0：17/17、11对作者文字、24成对政策比较。f69195/d1fb69完整读report，474c48读全部24项的单位/计数；完整约20万字节产物的其余表/225oracle/语料记录由程序核验，不称全人工通读。
+> 中断恢复：344bd7确认19待提交C文件/HEAD07b64217；1ff70e复核receipt/暂存与空白，d860b3提交、be0b09推送、5cbbef确认HEAD=origin/main=48f8f72e、洁净。C17项、第8节等原成果保持，没有重复跑Lab。当前最新提交以git核验，不将本文件自身提交SHA嵌入正文。
 >
-> 核心为原创单位代价DP/全表/固定并列回溯与独立脚本重建；二元字母表长度0..3的225对由无缓存全对齐路径枚举交叉核对。ab→ba最短2，当前回溯选S2，oracle另有S0/D1/I1，错误位置不唯一。看→看书书书插3/N1=300%，不裁剪。空参考比例null，插入保留；总参考N>0时空参考I进入总分子，全空参考总比例null。N1错1/N9错0的macro50%不同总分10%，不能改分母掩盖差异。
+> D文件为Lab105/MODEL_PROTOCOL_V1.md、model-plan-v1.json、materials-plan-v1.json、run-record-template-v1.json。12材料（8短录制、1长录制、数字静音/噪声、ZH02派生）、9条件（CPU smoke/full、GPU FP32/FP16、2/4副本、质量回退、低层batch、CPU词时间）；所有真实音频路径/SHA/点数/时长/测量均null，未录制或生成音频。脚本不自动当参考，实际录制/授权/人工标注需执行阶段完成。整个item哈希分片，长录音窗口不拆worker；3轮/attempt/原始失败保留，不把重试当新样本。
 >
-> 原Basic/English normalizer未修改，在新成对材料执行；原有B1整套未重跑。看看这一页。→看这一页，raw码点N6/D2、Basic紧凑码点N5/D1、空白词N1/S1。缩写/数字句原6词距离4→English后0；Read Page 3.距离3→0；John's book与John is book改写为同john is book，距离2→0，不保语义。[noise]由N7/D7变N0/距离0/rate null。café默认差1、去重音0；é与e+U+0301原N1/S1/I1，NFC后0；👩‍💻/👩码点N3/D2而字素簇N1/S1。Python3.13.7/Unicode15.1.0/regex2026.9.29实测版本，未新增依赖或声称读库全文。
+> 模型主后端原生Whisper tiny/v20250625/31243bad24cc746f07d4c8bfdd2d974872cb1803。期待权重SHA65147644a518d12f04e32d6f3b26facc3f8dd46e5390956a9424a650c0ce22b9来自源表；bd6f27仅HEAD200/Content-Length75572083，无正文、无重定向，actual_file_sha仍null。原生MIT与HF参考卡apache-2.0字段分开，不推断互相覆盖；不采用HF后端。参考revision169d4a4341b33bc18d8881c4b69c2e104e1cc0af的80Mel/384state/4层6头/1500audio/448text/51865vocab只是加载后应断言预期，原生checkpoint维度未读。
 >
-> 作者5材料A/B/C/D/E共20秒/15参考单位、6尝试。first_success按attempt编号选A1/B1/C1/D2，E缺失；覆盖4/5材料、12/20秒、11/15单位，子集B删1+C插2→3/11，macro非空参考三行1/15，正式整清单分数null。逆序记录不改选择，last_success选B2→2/11，这是选择政策变化而非模型改进。E missing/显式error/ok空串分开，只有最后是正式完整7/15；缺失视空计罚7/15仅是假设，原缺失状态不改。author_oom/author_timeout只是作者标记，非实际硬件故障。21合同拒绝例不扩算全面异常验证。
+> 新来源：native-model-card71行、HF config144行在6a766e前段完整读，新增完整文本2文件215行；0e8c3d旧README全文复读、8源记录复用。preprocessor意外含16256行矩阵，6a766e输出截断不计全文，178bd7仅标量/数组结构核对：HF80×201与原生mel80最大差0，原生mel128为128×201，float32有限非负；未运行前端。原生mel_filters.npz4271B/SHA7450ae70723a5ef9d341e3cee628c7cb0177f36ce42c44b7ed2bf3325f0f6d4c。generation_config只读选定字段/en/zh；与config的forced_decoder_ids不同，不推测未读HF实现优先级。HF卡157/169—191由8b7054限定读，未全文。
 >
-> 时间同样为作者输入：预配对两词文字相同，四边界MAE约.25秒/max.4，.2秒内2/4，IoU .5与1/9；双零区间并集0则IoU null。只给第一词MAE约.1但覆盖1/2。0..30/10..40的时长和60/并集40，重复窗口不增加并集，所选5..12/40..45并集12。没有自动词匹配、真实标注、说话人或模型对齐测量。所有材料的文字、时长、失败、尝试和时间边界均作者自拟。
+> CUDA计时/内存依据官方2.9 API主体与本地2.9.1+cpu四完整Python函数：memory.py360—376/542—562/578—598（2ab537），cuda/init1073—1083（08e3bc）。57561e缓存API HTML首页403后停止，改存准确本地源码；没有伪快照/反复请求/全库阅读/CUDA执行。历史版本页只采用2.9.1 CPU/cu126/128/130段。同步、allocated/reserved、重置统计与内存释放区分；启动/主请求/IO/诊断探针口径分开。计划RTF用同轮成功材料未舍入有效秒数及完整失败覆盖，不填性能结果。
 >
-> C结果在results/transcript-metrics-v1共6文件：authored-inputs、pair-comparisons、exhaustive-oracle、corpus-reports、time-and-coverage、report。report24776B/SHA38236d8eb0edf8c631eb87710d4fc02e9d5c745956a6d6aab49310adc7ef8916；source manifest/规格/两脚本/5数据都绑定。复现用transcript_metrics_probe.py和新输出目录，旧产物不覆盖、不为迁移重复跑。
+> 软件目标3.13.7/Torch2.9.1及固定直接依赖复用A/B/C基线；原README预计Python3.8—3.11，完整模型smoke尚未验证3.13.7组合，变环境要另立条件。没有安装新环境。700ef9/123424写入计划；02917c核12唯一ID/9条件/空测量及2卡6/6、4卡3/4/3/2计划分片并集/交集，19源身份一致，不是GPU运行。2ec8ea确认.venv-asr-model、.venv-asr-model-gpu与Lab105/local-data已忽略；未来权重/个人录音放该local-data，当前未创建填入。
 >
-> 本轮f3d77d只复读Whisper正式论文物理18/19页附录D全部文字，含图8文字/图注，未新看原页图；旧27页文字/图全文记录复用。原11文件3398行源码全文与三数据有限解析记录不新增计数。新reading6条具体观察，新增全文来源0/Datawhale唯一全文0，未将regex/Unicode规范计为通读。fea12b核论文SHA84496ed07ac01bf3d00866a1934f81173ddbba99f7488de59bb8ae3b28f0f85e及17上游文件。固定Whisper31243bad不称当前main。
+> 候选106770B/SHA7b8d81a7a487e4dc25ead9f0be924d47f9d069ed7c1182ea3467133db4f5683f。022650静态203公式/72显示、10h2（9正文+练习）、65h3（59正文+6题）、52围栏/26块、38表、6details零warning；asr-candidate-static-v6。223f97核源显示定界符72对，仅运行新练习4代码块SHA8d1aef9e6b1962eeda4388cde3a09fd237d62c8216b2c5ab85a90d4fadb010cf，CPU1线程shape4×2×3，loss.8675005677047232/1.5702171992808192，两个补齐梯度行全0；不是模型。2ab537/c24752只查旧CTC报告相关路径/后验/梯度/分母，不重跑原12项。02917c首八节正文原字节保持。
 >
-> 候选82553B/SHAf7e7bc0bf70140777d93065fca9618f1c980b53f9b3cb509c3d3dfd9d45f9856，第8新增8小节：参考/单位、编辑DP、WER/CER/并列、标准化、Unicode、宏/总分母/空参考、缺失重试覆盖、时间/说话人证据。7b7846静态184公式/62显示、8节51小节、48围栏/24块、33表零warning，static-v5；非全章审校或网页。fea12b核9报告绑定、9脚本AST、首七节正文原字节保持，旧A1/A2/B1/B2与正式站点/Lab104不变，未重跑旧构建或浏览器。
+> 新reading7条具体观察，Datawhale唯一全文新增0；snapshot在.references不上Git，manifest保留11新保存文件+8复用源及限定阅读/失败。旧A1十二CTC、A2六前缀、B1十四功能+W11DTW缺陷/W16边界、B2最终v2十六控制（24作者场景46回调）、C十七指标（225穷举/11文字24政策）均冻结不重跑。相关旧receipts从asr-ctc/asr-decoding-rules/asr-control/asr-metrics-source-acceptance链取；旧HANDOFF/流水身份是历史，维护续写不否定实验。
 >
-> 既有A1十二CTC、A2六前缀、B1十四功能+W11 CPU DTW缺陷/W16前缀边界、B2最终v2十六控制检查保持。B2两版原transcribe选定分支+作者计数前端/脚本decoder，24场景46回调；不是神经识别或完整生产流程。相关历史接收分别asr-ctc-source-acceptance-v1、asr-decoding-rules-acceptance-v1、asr-control-source-acceptance-v1。1608正式99426B/SHA38a08734adcf756a817818a7d1d5a013379fab65de6cf4cf1a5709055a395081及八交互/9WAV/265公式、桌面窄屏验收保持。旧receipt维护文件身份是历史，不因续写而否定冻结实验。
->
-> 409f6a确认DocJlm/llm-from-zero仍PRIVATE/main，持续commit/push；完整首版前不公开/不上Pages，最新提交以git核验。无16编新代理，15编已授权独审先前完成。所有命令终态，无预览/浏览器/待轮询句柄；无真实声学推理、权重、训练、GPU、听感或性能测量。EnCodec正式TMLR对照仍待，旧403/429不重复请求；语音生成/对话、视频、扩散/流匹配、统一模型、第17编、家族/原文及最终公开全部范围保持。Goal不complete/paused/blocked。下方保留历史迁移记录。
+> 1608正式99426B/SHA38a08734adcf756a817818a7d1d5a013379fab65de6cf4cf1a5709055a395081及八交互/9WAV/265公式、桌面窄屏验收保持，未重建旧站或跑Lab104。17bbb7确认DocJlm/llm-from-zero仍PRIVATE/main，持续commit/push，不提前公开/上Pages。无16编新代理，15编已授权独审先前完成；所有命令终态，无预览/浏览器/待轮询句柄。无权重、真实声学推理、训练、GPU、听感或性能实测。EnCodec正式TMLR对照仍待，旧403/429不重复请求。完整Goal不complete/paused/blocked。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
