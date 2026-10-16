@@ -1,16 +1,20 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：完整Goal active。本批完成1610第6节十小节、W3C播放时钟六条选读及Lab106 B执行前规格/作者事件冻结。候选现导语与第1—6节52小节，**后三节、六完整答案、B实现/运行、C/D、全章审校/交互/正式集成仍待**。A1/A2首次各13/13的原件未改未重跑。正式站点仍234内容页+7导航，最后正式1609提交53f4013d。a58db6核父de30f55a=origin/main且洁净，d60b5f核PRIVATE/main；本批最新提交以git核验。持续私有备份，不公开Pages。
+> **2026-10-16续作定位**：完整Goal active。本批完成Lab106 B原创实现、首次15/15与独立冻结后追加的14项边界检查；原15组与核心代码未改未重跑。1610仍导语与第1—6节52小节候选，**后三节、六完整答案、C/D、全章审校/交互/正式集成仍待**。本批只更新候选制作状态，无新增正文；A1/A2原件保持。正式站点仍234内容页+7导航、最后正式1609提交53f4013d。bd1bca核父cf27040d=origin/main且洁净，c7474d核PRIVATE/main；最新提交以git核验。持续私有备份，不公开Pages。
 >
-> 下一步读research/speech-generation-playback-intake-acceptance-v1.json、speech-generation-playback-spec-acceptance-v1.json、reading/multimodal-speech-generation-playback-chapter-check-v1.md，以及labs/106-speech-generation/PLAYBACK_EVENTS_SPEC_V1.md和playback-events-inputs-v1.json，**独立实现playback_events.py/probe并首次运行B01—B15**。simulate只接config/events；reference/expected不传入。新结果目录拒绝覆盖，保存逐事件/每量子与实际失败。191条材料核对不是15组运行通过。后续第7—9节、六答案、C/D和全章审校/交互；整书视频、扩散/流匹配、统一模型、第17编、家族/原文及最终公开范围保留。
+> 下一步读research/speech-generation-playback-acceptance-v1.json、reading/multimodal-speech-generation-playback-check-v1.md、course-candidate和intake-design-v1，**写第7节双工与打断**。采用B真实模拟的取消前后样本、代际隔离/过期事件和结束边界，继续区分输入听取、回声、VAD/转写/轮次决策、模型取消和播放停止；需要的实际实现/一手来源定点核，不猜闭源细节。随后第8节/C质量覆盖，第9节/D真实模型与CPU至多GPU完整资源设计、六答案及全章审校/交互。无需重跑A1/A2/B；整书视频、扩散/流匹配、统一模型、第17编、家族/原文及最终公开范围保留。
 >
-> 当前候选research/reading/multimodal-speech-generation-course-candidate.md：82425B/SHA36c0674680df9f8e7123edbfbf0aac1a5b3035c23d4cfe354aa290b822db4b54。088d55严格KaTeX/Markdown通过：6节52小节、248公式/62显示、10代码块/29表/42来源链接零warning；前五节读者正文与de30f55a逐字一致。0ed7f3读新增十小节与B规格，限定作者检查在playback-chapter-check-v1.md；不是独立或全章审校。正式docs/zh-cn/course/16-multimodal/speech-generation-dialogue.md仍不存在，拟id course-speech-generation-dialogue/order1610。
+> 当前候选research/reading/multimodal-speech-generation-course-candidate.md：82426B/SHA c0be46925f1c6a2d00317089e586380bed4dc0234fe095899de182d70da7d66b。c7474d核仅制作状态变化，六节读者正文与cf27040d逐字相同；沿用088d55严格KaTeX/Markdown的6节52小节、248公式/62显示、10代码块/29表/42来源链接零warning，未重新构建或网页验收。第6节旧审读见playback-chapter-check-v1.md；全章/独立审校仍待。正式speech-generation-dialogue.md不存在，拟id course-speech-generation-dialogue/order1610。
 >
-> B冻结原件：PLAYBACK_EVENTS_SPEC_V1.md14090B/SHA c383de7ae28f71c8d809a3e868049a35b3f55cb931fec6e55372be610ea492a0，playback-events-inputs-v1.json48082B/SHA2b6b33451ef37ba0e29d001e64b5b3413093da301d9f2ea4d095d6e285a91aa0。708e9b核191条结构/手算区间/样本/TTFA/取消切片/重叠材料一致性，执行前收据a90d0e2c04a23d61ae0c6198618a57ed31b19f1cddcb67a257041a419347d5e6。15组包括12主场景+2同组变体、24结构拒绝及8位置重叠算术；当前没有模拟器或results/playback-events-v1，actual_results null。
+> B冻结原件维持cf27040d：PLAYBACK_EVENTS_SPEC_V1.md14090B/SHA c383de7ae28f71c8d809a3e868049a35b3f55cb931fec6e55372be610ea492a0，playback-events-inputs-v1.json48082B/SHA2b6b33451ef37ba0e29d001e64b5b3413093da301d9f2ea4d095d6e285a91aa0。旧708e9b的191条是执行前材料核对，不回写成运行。原15组包含12主场景+2同组变体、24结构拒绝和重叠算术；actual_results仍null，真实结果另存。
+>
+> B实现playback_events.py512行/24320B/SHA2fb0ca99e86fee5159b46abf9315033a62b97c3ffae231b535de7608de7bd99c，probe277行/15604B/SHA80eefe465f9cb14559bf44e907e96d925517132991dac8ffa854856f71acc501；ed5cbe/ad1485全文读与编译。a4339f首次15/15，report75146B/SHA68cdb7e778e57050a6464f4338e30a0b2236afd0880310987b2f8185f6533c32，traces633960B/SHAb95f4c2472834a8f4473f90e4cce89d6d010df612917263f1da16563e662f64f。7ce479核14轨迹/71事件/198量子决策/85有效提交段及源/输入身份。Python3.13.7标准库，无sleep/真实音频/网络。3d16a2单独拒绝已有目录/仓库外/-O，原结果不变。
+>
+> B补充分支先在c71e0c冻结playback-boundaries-inputs-v1.json22421B/SHA4430b53ed89b1bfeea07a6ac0471e3341d2fafc46cb12a20384fe776a774fbf7及boundaries-spec-v1；再由99f8d5读89行/4909B的playback_boundaries_probe.py，0df63b首次14/14。覆盖活跃请求不能替代、位置/close冲突、重复close/已播块、跨块量子、无close、观察端点、旧量子补齐和expected通道拒绝。c6f9b9核补充report33647B/SHAeac870e2ad8b8e6aec62de565c64a91ca854500cad5a8370d0ae2bae9d25b40e、13轨迹（49事件/61决策/17提交段）；另1是入口拒绝。原主代码/15组未变。不是全部组合穷举；wait_before_failure额外诊断分支未由本材料触发。
 >
 > B合同：24kHz、20ms作者设备量子480样本；同刻先已播记账，再cancel/request/pcm/close，最后提交；app容量不含设备当前量子。乱序总量不等连续前缀，已接受同键同内容去重、冲突失败，容量拒收不进入seen允许重试。close不等齐块/播完，短句可解除prefill，尾部device padding不增加有效时长。原始starvation再分closed_stall/terminal_wait/wait_before_cancel/open_starvation。基础类型错误先校验，运行协议失败留轨迹。不要把作者设备政策称Web Audio规定。
 >
-> B手算：P01 320ms内容、生产80ms（.25），PCM40/240/260/280到、全就绪比.875，首播40/结束480，中间120ms；P02仅prefill160首播240/结束560无卡顿。P05取消110前1680/后240旧样本，应用丢1920；P06边界100取消后0/丢2400；P08缺seq1，已播1920/计划5760且未完成。P09尾10ms有效结束130、设备140；P11最后内容120而close200，80ms归结尾等待。B08另取消等待中变体，B10另短于prefill的完整10ms变体。所有为手给预期，不是运行结果；d60b5f复看14事件摘要与24变异。
+> B主要实际观察（作者时钟）：P01 320ms内容、生产80ms（.25），PCM40/240/260/280到、全就绪比.875，首播40/结束480，中间120ms；P02仅prefill160首播240/结束560无卡顿。P05取消110前1680/后240旧样本，应用丢1920；P06边界100取消后0/丢2400；P08缺seq1，已播1920/计划5760且未完成。P09尾10ms有效结束130、设备140；P11最后内容120而close200，80ms归结尾等待。B08另取消等待中变体，B10另短于prefill的完整10ms变体。a4339f已按冻结预期实际模拟核对；仍不是物理设备时延。
 >
 > 播放来源：W3C Web Audio 2021-06-17固定推荐标准，ef037c下载HTML2592313B/SHA3cbf9bd1d80ee85616498eedeaedbb034843b676a7c30b01ffa17b0dfc945540；aaad87仅完整读currentTime/baseLatency/outputLatency/getOutputTimestamp/start/stop六条，提取共9379B。0e9e2e首次GBK输出失败，显式UTF-8后读取，无重复下载。f9301a生成playback-primary-v1 manifest/reading/JSONL，9源文件身份，整规范未读、历史兼容表不采用、无浏览器/设备运行。原HTML在.references不提交，Datawhale新增0。
 >
@@ -38,7 +42,7 @@
 >
 > Tacotron2v2五页/FS2v8十五页此前文字与原图全读，classical-v1 manifest/reading记录42身份/20观察。FS2会议版403、EnCodec正式TMLR对照未完成；不盲重试旧403/429。FS2附录C逆式/轴/资源疑点不由A1解决。Qwen3-TTS2601.15621v1仍仅入口/摘要/片段，D后端未选。Datawhale本批新增全文0，旧DeepCastAgent映射保持；不因已读工具教程扩张本书范围。
 >
-> 1609完整证据research/asr-integration-v1.json，Lab105 A/B/C冻结、D12材料9条件设计无模型。当前所有命令终态，无预览/浏览器/待轮询进程，无新16编代理、权重/真实音频/GPU/云费用。A1/A2及上游程序本批未执行，正式站点未构建；持续私有commit/push，Goal不complete/paused/blocked。下方保留历史迁移记录。
+> 1609完整证据research/asr-integration-v1.json，Lab105 A/B/C冻结、D12材料9条件设计无模型。当前所有命令终态，无预览/浏览器/待轮询进程，无新16编代理、权重/真实音频/GPU/云费用。本批执行B作者事件程序，A1/A2和上游程序未执行；正式站点未构建。持续私有commit/push，Goal不complete/paused/blocked。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

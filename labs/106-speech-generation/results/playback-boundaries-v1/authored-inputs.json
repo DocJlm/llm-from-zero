@@ -1,0 +1,875 @@
+{
+  "version": "playback-boundaries-v1",
+  "provenance": "additional authored preexecution boundary cases; no actual outputs",
+  "reason": "specification branches not reached by primary15-group fixtures, discovered in source review",
+  "cases": [
+    {
+      "id": "S01",
+      "name": "new request must not replace an active predecessor",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 100,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S01-e0"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 1920,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S01-e1"
+          },
+          {
+            "kind": "close",
+            "generation": 0,
+            "at_ms": 0,
+            "chunk_count": 1,
+            "total_samples": 1920,
+            "event_id": "S01-e2"
+          },
+          {
+            "kind": "request",
+            "generation": 1,
+            "at_ms": 20,
+            "event_id": "S01-e3"
+          },
+          {
+            "kind": "close",
+            "generation": 1,
+            "at_ms": 40,
+            "chunk_count": 0,
+            "total_samples": 0,
+            "event_id": "S01-e4"
+          }
+        ]
+      },
+      "expected_generations": [
+        {
+          "generation": 0,
+          "status": "complete",
+          "completed_at_ms": 80,
+          "played_samples": 1920
+        },
+        {
+          "generation": 1,
+          "status": "failed_protocol",
+          "failed_at_ms": 20,
+          "played_samples": 0,
+          "protocol_error_events": 1,
+          "stale_events": 1
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "sequence zero must start at zero",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 100,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S02-e0"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 0,
+            "start_sample": 24,
+            "end_sample": 504,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S02-e1"
+          }
+        ]
+      },
+      "expected_generations": [
+        {
+          "generation": 0,
+          "status": "failed_protocol",
+          "failed_at_ms": 0,
+          "played_samples": 0,
+          "accepted_samples": 0,
+          "protocol_error_events": 1
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "adjacent sample gap is a protocol failure",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 100,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S03-e0"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 480,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S03-e1"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 1,
+            "start_sample": 504,
+            "end_sample": 984,
+            "sample_rate": 24000,
+            "payload_tag": "0-1",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S03-e2"
+          }
+        ]
+      },
+      "expected_generations": [
+        {
+          "generation": 0,
+          "status": "failed_protocol",
+          "failed_at_ms": 0,
+          "played_samples": 0,
+          "discarded_application_samples": 480,
+          "protocol_error_events": 1
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "overlapping distinct sequence ranges fail",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 100,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S04-e0"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 480,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S04-e1"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 1,
+            "start_sample": 240,
+            "end_sample": 720,
+            "sample_rate": 24000,
+            "payload_tag": "0-1",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S04-e2"
+          }
+        ]
+      },
+      "expected_generations": [
+        {
+          "generation": 0,
+          "status": "failed_protocol",
+          "failed_at_ms": 0,
+          "played_samples": 0,
+          "discarded_application_samples": 480,
+          "protocol_error_events": 1
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "close contradicts the final accepted range",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 100,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S05-e0"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 480,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S05-e1"
+          },
+          {
+            "kind": "close",
+            "generation": 0,
+            "at_ms": 0,
+            "chunk_count": 1,
+            "total_samples": 960,
+            "event_id": "S05-e2"
+          }
+        ]
+      },
+      "expected_generations": [
+        {
+          "generation": 0,
+          "status": "failed_protocol",
+          "failed_at_ms": 0,
+          "played_samples": 0,
+          "discarded_application_samples": 480,
+          "protocol_error_events": 1
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "duplicate active close retains its first timestamp",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 100,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S06-e0"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 1920,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S06-e1"
+          },
+          {
+            "kind": "close",
+            "generation": 0,
+            "at_ms": 0,
+            "chunk_count": 1,
+            "total_samples": 1920,
+            "event_id": "S06-e2"
+          },
+          {
+            "kind": "close",
+            "generation": 0,
+            "at_ms": 20,
+            "chunk_count": 1,
+            "total_samples": 1920,
+            "event_id": "S06-e3"
+          }
+        ]
+      },
+      "expected_generations": [
+        {
+          "generation": 0,
+          "status": "complete",
+          "completed_at_ms": 80,
+          "played_samples": 1920,
+          "duplicate_close_events": 1,
+          "declared_close": {
+            "chunk_count": 1,
+            "total_samples": 1920,
+            "at_ms": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "conflicting later close fails without inventing a tail",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 100,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S07-e0"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 1920,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S07-e1"
+          },
+          {
+            "kind": "close",
+            "generation": 0,
+            "at_ms": 0,
+            "chunk_count": 1,
+            "total_samples": 1920,
+            "event_id": "S07-e2"
+          },
+          {
+            "kind": "close",
+            "generation": 0,
+            "at_ms": 20,
+            "chunk_count": 1,
+            "total_samples": 3840,
+            "event_id": "S07-e3"
+          }
+        ]
+      },
+      "expected_generations": [
+        {
+          "generation": 0,
+          "status": "failed_protocol",
+          "failed_at_ms": 20,
+          "played_samples": 480,
+          "last_valid_end_ms": 20,
+          "discarded_application_samples": 1440,
+          "protocol_error_events": 1
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "cancel after completion preserves completion",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 100,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S08-e0"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 480,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S08-e1"
+          },
+          {
+            "kind": "close",
+            "generation": 0,
+            "at_ms": 0,
+            "chunk_count": 1,
+            "total_samples": 480,
+            "event_id": "S08-e2"
+          },
+          {
+            "kind": "cancel",
+            "generation": 0,
+            "at_ms": 40,
+            "event_id": "S08-e3"
+          }
+        ]
+      },
+      "expected_generations": [
+        {
+          "generation": 0,
+          "status": "complete",
+          "completed_at_ms": 20,
+          "played_samples": 480,
+          "ignored_control_events": 1,
+          "cancelled_at_ms": null
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "already played PCM is still deduplicated",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 100,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S09-e0"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 480,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S09-e1"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 40,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 480,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S09-e2"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 60,
+            "seq": 1,
+            "start_sample": 480,
+            "end_sample": 960,
+            "sample_rate": 24000,
+            "payload_tag": "0-1",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S09-e3"
+          },
+          {
+            "kind": "close",
+            "generation": 0,
+            "at_ms": 60,
+            "chunk_count": 2,
+            "total_samples": 960,
+            "event_id": "S09-e4"
+          }
+        ]
+      },
+      "expected_generations": [
+        {
+          "generation": 0,
+          "status": "complete",
+          "completed_at_ms": 80,
+          "played_samples": 960,
+          "duplicate_events": 1,
+          "accepted_samples": 960,
+          "closed_stall_intervals_ms": [
+            [
+              20,
+              60
+            ]
+          ],
+          "closed_stall_ms": 40
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "a short nonterminal fragment waits then shares a quantum",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 100,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S10-e0"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 480,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S10-e1"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 20,
+            "seq": 1,
+            "start_sample": 480,
+            "end_sample": 720,
+            "sample_rate": 24000,
+            "payload_tag": "0-1",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S10-e2"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 40,
+            "seq": 2,
+            "start_sample": 720,
+            "end_sample": 960,
+            "sample_rate": 24000,
+            "payload_tag": "0-2",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S10-e3"
+          },
+          {
+            "kind": "close",
+            "generation": 0,
+            "at_ms": 60,
+            "chunk_count": 3,
+            "total_samples": 960,
+            "event_id": "S10-e4"
+          }
+        ]
+      },
+      "expected_generations": [
+        {
+          "generation": 0,
+          "status": "complete",
+          "completed_at_ms": 60,
+          "played_samples": 960,
+          "device_padding_samples": 0,
+          "closed_stall_intervals_ms": [
+            [
+              20,
+              40
+            ]
+          ],
+          "closed_stall_ms": 20
+        }
+      ],
+      "expected_extra": {
+        "device_block_count": 2,
+        "last_block_portions": [
+          {
+            "seq": 1,
+            "start_sample": 480,
+            "end_sample": 720
+          },
+          {
+            "seq": 2,
+            "start_sample": 720,
+            "end_sample": 960
+          }
+        ]
+      }
+    },
+    {
+      "id": "S11",
+      "name": "played data without close remains incomplete",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 80,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S11-e0"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 480,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S11-e1"
+          }
+        ]
+      },
+      "expected_generations": [
+        {
+          "generation": 0,
+          "status": "incomplete_at_horizon",
+          "completed_at_ms": null,
+          "played_samples": 480,
+          "missing_sequences": null,
+          "open_starvation_intervals_ms": [
+            [
+              20,
+              80
+            ]
+          ],
+          "open_starvation_ms": 60
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "name": "PCM at the observation boundary is not already played",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 80,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S12-e0"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 80,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 480,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S12-e1"
+          },
+          {
+            "kind": "close",
+            "generation": 0,
+            "at_ms": 80,
+            "chunk_count": 1,
+            "total_samples": 480,
+            "event_id": "S12-e2"
+          }
+        ]
+      },
+      "expected_generations": [
+        {
+          "generation": 0,
+          "status": "incomplete_at_horizon",
+          "played_samples": 0,
+          "first_valid_start_ms": null,
+          "pending_final_samples": 480,
+          "completed_at_ms": null
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "name": "new generation waits for a previous final padded quantum",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 60,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S13-e0"
+          },
+          {
+            "kind": "pcm",
+            "generation": 0,
+            "at_ms": 0,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 240,
+            "sample_rate": 24000,
+            "payload_tag": "0-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S13-e1"
+          },
+          {
+            "kind": "close",
+            "generation": 0,
+            "at_ms": 0,
+            "chunk_count": 1,
+            "total_samples": 240,
+            "event_id": "S13-e2"
+          },
+          {
+            "kind": "request",
+            "generation": 1,
+            "at_ms": 10,
+            "event_id": "S13-e3"
+          },
+          {
+            "kind": "pcm",
+            "generation": 1,
+            "at_ms": 10,
+            "seq": 0,
+            "start_sample": 0,
+            "end_sample": 240,
+            "sample_rate": 24000,
+            "payload_tag": "1-0",
+            "model_ready_ms": null,
+            "packet_arrival_ms": null,
+            "event_id": "S13-e4"
+          },
+          {
+            "kind": "close",
+            "generation": 1,
+            "at_ms": 10,
+            "chunk_count": 1,
+            "total_samples": 240,
+            "event_id": "S13-e5"
+          }
+        ]
+      },
+      "expected_generations": [
+        {
+          "generation": 0,
+          "status": "complete",
+          "completed_at_ms": 10,
+          "played_samples": 240,
+          "device_padding_samples": 240
+        },
+        {
+          "generation": 1,
+          "status": "complete",
+          "first_valid_start_ms": 20,
+          "completed_at_ms": 30,
+          "played_samples": 240,
+          "ttfa_ms": 10,
+          "device_padding_samples": 240
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "name": "runtime entry refuses an expected/reference channel",
+      "runtime_input": {
+        "config": {
+          "sample_rate": 24000,
+          "quantum_ms": 20,
+          "horizon_ms": 100,
+          "prefill_samples": 480,
+          "capacity_samples": 1920
+        },
+        "events": [
+          {
+            "kind": "request",
+            "generation": 0,
+            "at_ms": 0,
+            "event_id": "S14-e0"
+          }
+        ],
+        "expected": {
+          "status": "pretend-complete"
+        }
+      },
+      "expected_generations": [],
+      "expected_exception": {
+        "type": "ValueError",
+        "message_contains": "only config and events"
+      }
+    }
+  ],
+  "actual_results": null
+}

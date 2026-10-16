@@ -1,6 +1,6 @@
 # Lab106：从声学目标到持续播放
 
-2026-10-16。A1与A2各完成首次13组作者算术/CPU算子核对，结果分别在results/condition-duration-v1与results/codec-schedule-v1。B持续播放/中断已冻结执行前规格与作者事件，尚无实现/运行；C质量覆盖和D真实模型完整资源设计仍待。两部分的通过范围是各自声明的数值与程序合同，不代表整个语音章节或模型验收。
+2026-10-16。A1与A2各完成首次13组作者算术/CPU算子核对；B首次15组事件核对及另行冻结的14项边界检查也已通过。结果分别保存在各自目录，未覆盖旧运行。C质量覆盖和D真实模型完整资源设计仍待。这些检查验证声明的数值与程序合同，不代表整个语音章节或模型验收。
 
 ## A1实际做了什么
 
@@ -73,13 +73,37 @@ python labs/106-speech-generation/codec_schedule_probe.py --output labs/106-spee
 
 完整排列保留T+D行是本实验选择的有限表合同，不等于上游LMGen的启动/终止实现。固定Moshi代码的最初占位覆盖、延迟环缓存和PCM尾块边界在源码笔记中分别说明，不以矩阵通过代替真实流式音频检查。
 
-## B执行前设计
+## B实际做了什么
 
 PLAYBACK_EVENTS_SPEC_V1.md与playback-events-inputs-v1.json声明同一作者时轴上的请求、PCM就绪、结束和取消事件。计算模块将只收到config/events，参考范围与手算expected由独立对照程序保留，不用于补造缺块。
 
-计划15组核对，含12个主场景、2个同组变体、24个结构拒绝例及重叠位置算术。主要对照是在相同320ms内容上改变首播缓冲，另检查乱序/重复、容量拒收后重试、量子中途或边界打断、首播前取消、缺块、10ms尾部与短句、空结束、迟到close和同键冲突。20ms设备量子是作者模型，不是声卡或浏览器固定行为。
+15组核对包含12个主场景、2个同组变体、24个结构拒绝例及重叠位置算术。playback_events.py只使用标准库，每次推进1个作者毫秒；没有sleep、模型、网络、声卡或真实音频。20ms设备量子是作者模型，不是声卡或浏览器固定行为。
 
-708e9b完成191条规格材料一致性核对，核样本数、已给区间之和、首播时差、取消前后切片和单位关系；**未执行队列状态机或24次运行拒绝**。research/speech-generation-playback-spec-acceptance-v1.json冻结两个原件SHA；输入actual_results为null，playback_events.py/probe及结果目录当前不存在。后续应独立实现并在新目录首次运行，保留原始等待与分类结果，不能把结尾确认等待都算成中途卡顿。
+cf27040d提交了执行前规格与输入。708e9b的191条材料一致性是旧阶段检查，本次a4339f首次完整运行才实际执行状态机，15/15通过。输入actual_results继续为null，原字节另存，真实模拟结果在results/playback-events-v1。
+
+| 核对 | 实际观察 |
+|---|---|
+| 生产比与播放 | 作者生产比0.25、全部PCM就绪比0.875，仍出现120ms中途空档；首播40、最后内容480 |
+| 增加预缓冲 | 相同事件仅改首播门槛，首播变240、结束560，中途空档0 |
+| 乱序、重复、容量 | 第1块先到不会抢先播放；副本只计1次重复；溢出拒收1次，明确重试后才完整 |
+| 量子中途取消 | 110ms取消前已播1680个旧样本，之后残留240；清除应用1920，旧代迟到事件3个丢弃 |
+| 边界同刻取消 | 100ms边界控制先于提交；取消后旧样本0，应用丢弃2400，新代从自身样本0开始 |
+| 缺块与结束 | 缺seq1只播1920/计划5760，观察截止仍不完整；末次内容120而close200时，80ms归结尾等待，不算中间卡顿 |
+| 短尾、短句与空输入 | 10ms尾部有效结束130、设备占用至140；完整短句不必等满prefill；空输出TTFA保持null |
+| 协议与入口 | 同键异内容标为failed_protocol；B14的24个结构错误均实际抛ValueError，未修补成成功 |
+
+report.json为75146B/SHA68cdb7e778e57050a6464f4338e30a0b2236afd0880310987b2f8185f6533c32；traces.json为633960B/SHAb95f4c2472834a8f4473f90e4cce89d6d010df612917263f1da16563e662f64f。14份轨迹保留71个输入事件、198次量子决策和85个有效设备提交段，以及每次前后状态/原因和原始等待区间。独立对照还检查样本守恒、区间顺序、代际归属和容量，不能只凭最终passed判断正确。
+
+审读另外发现原15组未触发部分已规定边界，因此先将14项补充预期保存到playback-boundaries-inputs-v1.json，再单独运行playback_boundaries_probe.py。0df63b首次14/14通过；包括新请求不能覆盖仍活跃旧代、区间缺口/重叠、重复与矛盾close、已播块去重、跨两块组成一个量子、无close不完整、观察终点到达不能当已播，以及新代等待旧量子补齐。simulate入口也实际拒绝把expected塞入运行输入。原15组与核心实现未改未重跑。
+
+补充结果在results/playback-boundaries-v1，报告33647B/SHAeac870e2ad8b8e6aec62de565c64a91ca854500cad5a8370d0ae2bae9d25b40e，另有13轨迹。以上两次运行均为Python3.13.7标准库；没有把作者毫秒当硬件耗时。
+
+```powershell
+python labs/106-speech-generation/playback_events_probe.py --output labs/106-speech-generation/results/my-playback-run
+python labs/106-speech-generation/playback_boundaries_probe.py --output labs/106-speech-generation/results/my-playback-boundaries-run
+```
+
+3d16a2另核主CLI拒绝已有目录、仓库外路径和关闭assert的Python优化模式，原产物SHA不变；这三次拒绝不算模拟器重新运行。规格收据、代码和结果身份见research/speech-generation-playback-acceptance-v1.json。
 
 ## 来源与后续
 
@@ -91,4 +115,4 @@ Moshi官方PyTorch固定提交1fbbf36的16个下载文件已建立manifest与逐
 
 W3C Web Audio 2021-06-17推荐标准仅选读currentTime、baseLatency、outputLatency、getOutputTimestamp和start/stop六个条目；范围与文件身份在research/reading/multimodal-speech-generation-playback-primary-v1.md/.jsonl及同名manifest。未通读整规范、未做浏览器兼容性或声卡测试，历史支持表不作当前结论。
 
-后续各层先补具体采用源，再冻结其完整输入、预期和运行条件。完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—6节52小节仍是候选；第4—6节的表与时刻为作者算例，A2运行提供有限表程序核对，B事件结果尚不存在。并非已公开的成品站点。
+后续各层先补具体采用源，再冻结其完整输入、预期和运行条件。完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—6节52小节仍是候选；第4—6节的表与时刻为作者算例，A2提供有限表程序核对，B提供作者事件轨迹核对。第7—9节、六答案、C/D与整章集成仍待，并非已公开的成品站点。

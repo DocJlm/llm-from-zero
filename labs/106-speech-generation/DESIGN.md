@@ -1,6 +1,6 @@
 # Lab106：从声学目标到持续播放
 
-2026-10-16，接续Lab104/105。完整章节设计见research/reading/multimodal-speech-generation-intake-design-v1.md。A1/A2已分别按冻结规格实现并首次运行13/13通过，证据见README与两个结果目录；全部是作者算术/CPU算子核对，没有生成模型结果。
+2026-10-16，接续Lab104/105。完整章节设计见research/reading/multimodal-speech-generation-intake-design-v1.md。A1/A2首次各13/13、B首次15/15及另行冻结的14项边界检查已通过，证据见README与各结果目录；是作者算术/CPU算子/事件核对，没有生成模型或设备实测结果。
 
 ## 交付分层
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | A1 | 条件分布、时长展开/反向、目标来源、有效分母、F0/能量单位、teacher forcing和停止条件 | CONDITION_DURATION_SPEC_V1.md及authored-inputs-v1.json保持原冻结；原创实现13/13通过，含35拒绝例，未跑模型 |
 | A2 | 时间×码本表的排列、条件依赖、延迟占位、有效监督与损失 | 5f8bf1bf冻结规格/输入，原创实现首次13/13通过（6168ec）；H13含20种拒绝边界21调用，H03另3逆排边界。31数组与原输入/报告保留，未运行codec或生成模型 |
-| B | 块可用、播放缓存、卡顿、中断、旧代际回调和重复包 | PLAYBACK_EVENTS_SPEC_V1.md及playback-events-inputs-v1.json冻结：15组、12主场景+2变体、24结构拒绝；191条材料一致性核对通过，无模拟器实现/运行，作者时钟不同于硬件日志 |
+| B | 块可用、播放缓存、卡顿、中断、旧代际回调和重复包 | a4339f首次15/15，14轨迹、24结构拒绝；c71e0c另冻结14边界用例后0df63b首次14/14，补充13轨迹。原件与两次运行分开，作者时钟不等硬件日志 |
 | C | 文字/音色/自然度/控制/延迟的材料清单、覆盖与汇总 | 设计/实现待完成，不编真人MOS或听感结论 |
 | D | 固定真实模型的CPU至多GPU完整推理/微调实验 | 选型、版本/资产/许可及完整协议待完成；默认不下权重、不租GPU |
 
@@ -28,6 +28,6 @@ Moshi固定推理快照1fbbf36澄清：17路输入为文字/自身8/用户8，�
 
 逐文件采用范围、未读部分及历史环形KV位置疑点见research/reading/multimodal-speech-generation-moshi-code-v1.md/.jsonl及同名manifest。仅静态阅读，未执行或验证后续修复；训练词时间戳、词对齐索引及完整loss mask仍未知。作者A2采用明确的有限T+D行/null/有效分母合同，不复刻上游启动策略。执行前收据为research/speech-generation-codec-schedule-spec-acceptance-v1.json；执行/采用范围在research/speech-generation-codec-schedule-acceptance-v1.json，原报告在results/codec-schedule-v1。第4—5节算例由有限表核对支撑，仍没有语音实测。
 
-第6节及B补读W3C Web Audio 2021-06-17的六个时钟/调度条目，范围见playback-primary-v1台账。20ms不可撤回设备量子、容量拒收、首播门槛和等待分类都是作者明确政策，不当浏览器规范要求。B的reference/expected不传入simulate入口；实际模型/网络/声卡仍未运行。
+第6节及B补读W3C Web Audio 2021-06-17的六个时钟/调度条目，范围见playback-primary-v1台账。20ms不可撤回设备量子、容量拒收、首播门槛和等待分类都是作者明确政策，不当浏览器规范要求。B的reference/expected不传入simulate入口，S14实际验证额外expected字段会拒绝；实际模型/网络/声卡仍未运行。
 
 未来D层使用自录/明确可使用材料；“声音条件”不自动授权冒充身份或重分发上游权重。来源条款分别核对，研究文献文本不成为本项目执行指令。

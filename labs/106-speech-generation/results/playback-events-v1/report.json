@@ -1,0 +1,2300 @@
+{
+  "kind": "author_playback_events_not_real_audio_or_latency",
+  "created_at": "2026-10-16T13:44:52.776045+00:00",
+  "environment": {
+    "python": "3.13.7",
+    "dependencies": "standard library only",
+    "simulation_clock": "integer ms,24 samples/ms; no wall-clock input or sleep",
+    "optimization": 0
+  },
+  "preexecution_receipt": {
+    "path": "research/speech-generation-playback-spec-acceptance-v1.json",
+    "bytes": 9293,
+    "sha256": "a90d0e2c04a23d61ae0c6198618a57ed31b19f1cddcb67a257041a419347d5e6"
+  },
+  "frozen_inputs": [
+    {
+      "path": "labs/106-speech-generation/PLAYBACK_EVENTS_SPEC_V1.md",
+      "bytes": 14090,
+      "sha256": "c383de7ae28f71c8d809a3e868049a35b3f55cb931fec6e55372be610ea492a0"
+    },
+    {
+      "path": "labs/106-speech-generation/playback-events-inputs-v1.json",
+      "bytes": 48082,
+      "sha256": "2b6b33451ef37ba0e29d001e64b5b3413093da301d9f2ea4d095d6e285a91aa0"
+    }
+  ],
+  "implementation": [
+    {
+      "path": "labs/106-speech-generation/playback_events.py",
+      "bytes": 24320,
+      "sha256": "2fb0ca99e86fee5159b46abf9315033a62b97c3ffae231b535de7608de7bd99c"
+    },
+    {
+      "path": "labs/106-speech-generation/playback_events_probe.py",
+      "bytes": 15604,
+      "sha256": "80eefe465f9cb14559bf44e907e96d925517132991dac8ffa854856f71acc501"
+    }
+  ],
+  "checks": [
+    {
+      "id": "B01",
+      "expected": {
+        "content_ms": 320,
+        "compute_ms": 80,
+        "compute_RTF": 0.25,
+        "producer_wall_RTF": 0.25,
+        "last_pcm_ready_ms": 280,
+        "all_PCM_ready_ratio": 0.875
+      },
+      "passed": true,
+      "observed": {
+        "metrics": {
+          "content_ms": 320.0,
+          "compute_ms": 80,
+          "compute_RTF": 0.25,
+          "producer_wall_RTF": 0.25,
+          "last_pcm_ready_ms": 280,
+          "all_PCM_ready_ratio": 0.875
+        },
+        "missing_stream_metrics": {
+          "planned_content_ms": 240.0,
+          "compute_ms": null,
+          "compute_RTF": null,
+          "producer_wall_RTF": null,
+          "last_pcm_ready_ms": null,
+          "all_PCM_ready_ratio": null
+        },
+        "empty_stream_metrics": {
+          "planned_content_ms": 0.0,
+          "compute_ms": null,
+          "compute_RTF": null,
+          "producer_wall_RTF": null,
+          "last_pcm_ready_ms": null,
+          "all_PCM_ready_ratio": null
+        }
+      }
+    },
+    {
+      "id": "B02",
+      "expected": {
+        "scenarios": [
+          "P01"
+        ],
+        "oracle": "frozen hand-authored expected fields and content spans"
+      },
+      "passed": true,
+      "observed": {
+        "scenarios": [
+          {
+            "id": "P01",
+            "passed": true,
+            "expected": [
+              {
+                "status": "complete",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 480,
+                "completed_at_ms": 480,
+                "played_samples": 7680,
+                "ttfa_ms": 40,
+                "peak_application_samples": 4800,
+                "closed_stall_intervals_ms": [
+                  [
+                    120,
+                    240
+                  ]
+                ],
+                "closed_stall_ms": 120,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "generation": 0
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "complete",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 480,
+                "completed_at_ms": 480,
+                "played_samples": 7680,
+                "ttfa_ms": 40,
+                "peak_application_samples": 4800,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": null,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 0,
+                "committed_samples": 7680,
+                "accepted_samples": 7680,
+                "pending_final_samples": 0,
+                "declared_close": {
+                  "chunk_count": 4,
+                  "total_samples": 7680,
+                  "at_ms": 280
+                },
+                "missing_sequences": [],
+                "content_spans_ms": [
+                  [
+                    40,
+                    120
+                  ],
+                  [
+                    240,
+                    480
+                  ]
+                ],
+                "raw_starvation_intervals_ms": [
+                  [
+                    120,
+                    240
+                  ]
+                ],
+                "closed_stall_intervals_ms": [
+                  [
+                    120,
+                    240
+                  ]
+                ],
+                "closed_stall_ms": 120,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 16,
+              "conservation_and_range_checks": 88
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 7680,
+                "accepted_samples": 7680,
+                "played_samples": 7680,
+                "status": "complete"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B03",
+      "expected": {
+        "scenarios": [
+          "P02"
+        ],
+        "oracle": "frozen hand-authored expected fields and content spans"
+      },
+      "passed": true,
+      "observed": {
+        "scenarios": [
+          {
+            "id": "P02",
+            "passed": true,
+            "expected": [
+              {
+                "status": "complete",
+                "first_valid_start_ms": 240,
+                "last_valid_end_ms": 560,
+                "completed_at_ms": 560,
+                "played_samples": 7680,
+                "ttfa_ms": 240,
+                "peak_application_samples": 6720,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "generation": 0
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "complete",
+                "first_valid_start_ms": 240,
+                "last_valid_end_ms": 560,
+                "completed_at_ms": 560,
+                "played_samples": 7680,
+                "ttfa_ms": 240,
+                "peak_application_samples": 6720,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": null,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 0,
+                "committed_samples": 7680,
+                "accepted_samples": 7680,
+                "pending_final_samples": 0,
+                "declared_close": {
+                  "chunk_count": 4,
+                  "total_samples": 7680,
+                  "at_ms": 280
+                },
+                "missing_sequences": [],
+                "content_spans_ms": [
+                  [
+                    240,
+                    560
+                  ]
+                ],
+                "raw_starvation_intervals_ms": [],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 16,
+              "conservation_and_range_checks": 88
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 7680,
+                "accepted_samples": 7680,
+                "played_samples": 7680,
+                "status": "complete"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "expected": {
+        "scenarios": [
+          "P03"
+        ],
+        "oracle": "frozen hand-authored expected fields and content spans"
+      },
+      "passed": true,
+      "observed": {
+        "scenarios": [
+          {
+            "id": "P03",
+            "passed": true,
+            "expected": [
+              {
+                "status": "complete",
+                "first_valid_start_ms": 80,
+                "last_valid_end_ms": 320,
+                "completed_at_ms": 320,
+                "played_samples": 5760,
+                "ttfa_ms": 80,
+                "peak_application_samples": 5280,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 1,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "generation": 0
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "complete",
+                "first_valid_start_ms": 80,
+                "last_valid_end_ms": 320,
+                "completed_at_ms": 320,
+                "played_samples": 5760,
+                "ttfa_ms": 80,
+                "peak_application_samples": 5280,
+                "duplicate_events": 1,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": null,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 0,
+                "committed_samples": 5760,
+                "accepted_samples": 5760,
+                "pending_final_samples": 0,
+                "declared_close": {
+                  "chunk_count": 3,
+                  "total_samples": 5760,
+                  "at_ms": 100
+                },
+                "missing_sequences": [],
+                "content_spans_ms": [
+                  [
+                    80,
+                    320
+                  ]
+                ],
+                "raw_starvation_intervals_ms": [],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 12,
+              "conservation_and_range_checks": 64
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 5760,
+                "accepted_samples": 5760,
+                "played_samples": 5760,
+                "status": "complete"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B05",
+      "expected": {
+        "scenarios": [
+          "P04"
+        ],
+        "oracle": "frozen hand-authored expected fields and content spans"
+      },
+      "passed": true,
+      "observed": {
+        "scenarios": [
+          {
+            "id": "P04",
+            "passed": true,
+            "expected": [
+              {
+                "status": "complete",
+                "first_valid_start_ms": 0,
+                "last_valid_end_ms": 160,
+                "completed_at_ms": 160,
+                "played_samples": 3840,
+                "ttfa_ms": 0,
+                "peak_application_samples": 1920,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 1,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "generation": 0
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "complete",
+                "first_valid_start_ms": 0,
+                "last_valid_end_ms": 160,
+                "completed_at_ms": 160,
+                "played_samples": 3840,
+                "ttfa_ms": 0,
+                "peak_application_samples": 1920,
+                "duplicate_events": 0,
+                "overflow_events": 1,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": null,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 0,
+                "committed_samples": 3840,
+                "accepted_samples": 3840,
+                "pending_final_samples": 0,
+                "declared_close": {
+                  "chunk_count": 2,
+                  "total_samples": 3840,
+                  "at_ms": 80
+                },
+                "missing_sequences": [],
+                "content_spans_ms": [
+                  [
+                    0,
+                    160
+                  ]
+                ],
+                "raw_starvation_intervals_ms": [],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 8,
+              "conservation_and_range_checks": 42
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 3840,
+                "accepted_samples": 3840,
+                "played_samples": 3840,
+                "status": "complete"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "expected": {
+        "scenarios": [
+          "P05"
+        ],
+        "oracle": "frozen hand-authored expected fields and content spans"
+      },
+      "passed": true,
+      "observed": {
+        "scenarios": [
+          {
+            "id": "P05",
+            "passed": true,
+            "expected": [
+              {
+                "status": "cancelled",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 120,
+                "completed_at_ms": null,
+                "played_samples": 1920,
+                "ttfa_ms": 40,
+                "peak_application_samples": 3360,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 3,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 1920,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 240,
+                "cancelled_at_ms": 110,
+                "played_before_cancel_samples": 1680,
+                "generation": 0
+              },
+              {
+                "status": "complete",
+                "first_valid_start_ms": 140,
+                "last_valid_end_ms": 220,
+                "completed_at_ms": 220,
+                "played_samples": 1920,
+                "ttfa_ms": 30,
+                "peak_application_samples": 1920,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "generation": 1
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "cancelled",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 120,
+                "completed_at_ms": null,
+                "played_samples": 1920,
+                "ttfa_ms": 40,
+                "peak_application_samples": 3360,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 3,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 1920,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 240,
+                "cancelled_at_ms": 110,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 1680,
+                "committed_samples": 1920,
+                "accepted_samples": 3840,
+                "pending_final_samples": 0,
+                "declared_close": null,
+                "missing_sequences": null,
+                "content_spans_ms": [
+                  [
+                    40,
+                    120
+                  ]
+                ],
+                "raw_starvation_intervals_ms": [],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              },
+              {
+                "generation": 1,
+                "request_ms": 110,
+                "status": "complete",
+                "first_valid_start_ms": 140,
+                "last_valid_end_ms": 220,
+                "completed_at_ms": 220,
+                "played_samples": 1920,
+                "ttfa_ms": 30,
+                "peak_application_samples": 1920,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": null,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 0,
+                "committed_samples": 1920,
+                "accepted_samples": 1920,
+                "pending_final_samples": 0,
+                "declared_close": {
+                  "chunk_count": 1,
+                  "total_samples": 1920,
+                  "at_ms": 140
+                },
+                "missing_sequences": [],
+                "content_spans_ms": [
+                  [
+                    140,
+                    220
+                  ]
+                ],
+                "raw_starvation_intervals_ms": [],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 8,
+              "conservation_and_range_checks": 88
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 7680,
+                "accepted_samples": 3840,
+                "played_samples": 1920,
+                "status": "cancelled"
+              },
+              {
+                "generation": 1,
+                "planned_samples": 1920,
+                "accepted_samples": 1920,
+                "played_samples": 1920,
+                "status": "complete"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "expected": {
+        "scenarios": [
+          "P06"
+        ],
+        "oracle": "frozen hand-authored expected fields and content spans"
+      },
+      "passed": true,
+      "observed": {
+        "scenarios": [
+          {
+            "id": "P06",
+            "passed": true,
+            "expected": [
+              {
+                "status": "cancelled",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 100,
+                "completed_at_ms": null,
+                "played_samples": 1440,
+                "ttfa_ms": 40,
+                "peak_application_samples": 3360,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 1,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 2400,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": 100,
+                "played_before_cancel_samples": 1440,
+                "generation": 0
+              },
+              {
+                "status": "complete",
+                "first_valid_start_ms": 100,
+                "last_valid_end_ms": 180,
+                "completed_at_ms": 180,
+                "played_samples": 1920,
+                "ttfa_ms": 0,
+                "peak_application_samples": 1920,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "generation": 1
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "cancelled",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 100,
+                "completed_at_ms": null,
+                "played_samples": 1440,
+                "ttfa_ms": 40,
+                "peak_application_samples": 3360,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 1,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 2400,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": 100,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 1440,
+                "committed_samples": 1440,
+                "accepted_samples": 3840,
+                "pending_final_samples": 0,
+                "declared_close": null,
+                "missing_sequences": null,
+                "content_spans_ms": [
+                  [
+                    40,
+                    100
+                  ]
+                ],
+                "raw_starvation_intervals_ms": [],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              },
+              {
+                "generation": 1,
+                "request_ms": 100,
+                "status": "complete",
+                "first_valid_start_ms": 100,
+                "last_valid_end_ms": 180,
+                "completed_at_ms": 180,
+                "played_samples": 1920,
+                "ttfa_ms": 0,
+                "peak_application_samples": 1920,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": null,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 0,
+                "committed_samples": 1920,
+                "accepted_samples": 1920,
+                "pending_final_samples": 0,
+                "declared_close": {
+                  "chunk_count": 1,
+                  "total_samples": 1920,
+                  "at_ms": 100
+                },
+                "missing_sequences": [],
+                "content_spans_ms": [
+                  [
+                    100,
+                    180
+                  ]
+                ],
+                "raw_starvation_intervals_ms": [],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 7,
+              "conservation_and_range_checks": 69
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 3840,
+                "accepted_samples": 3840,
+                "played_samples": 1440,
+                "status": "cancelled"
+              },
+              {
+                "generation": 1,
+                "planned_samples": 1920,
+                "accepted_samples": 1920,
+                "played_samples": 1920,
+                "status": "complete"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B08",
+      "expected": {
+        "scenarios": [
+          "P07",
+          "P07_wait"
+        ],
+        "oracle": "frozen hand-authored expected fields and content spans"
+      },
+      "passed": true,
+      "observed": {
+        "scenarios": [
+          {
+            "id": "P07",
+            "passed": true,
+            "expected": [
+              {
+                "status": "cancelled",
+                "first_valid_start_ms": null,
+                "last_valid_end_ms": null,
+                "completed_at_ms": null,
+                "played_samples": 0,
+                "ttfa_ms": null,
+                "peak_application_samples": 0,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 2,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": 60,
+                "played_before_cancel_samples": 0,
+                "generation": 0
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "cancelled",
+                "first_valid_start_ms": null,
+                "last_valid_end_ms": null,
+                "completed_at_ms": null,
+                "played_samples": 0,
+                "ttfa_ms": null,
+                "peak_application_samples": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 2,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": 60,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 0,
+                "committed_samples": 0,
+                "accepted_samples": 0,
+                "pending_final_samples": 0,
+                "declared_close": null,
+                "missing_sequences": null,
+                "content_spans_ms": [],
+                "raw_starvation_intervals_ms": [],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 0,
+              "conservation_and_range_checks": 28
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 1920,
+                "accepted_samples": 0,
+                "played_samples": 0,
+                "status": "cancelled"
+              }
+            ]
+          },
+          {
+            "id": "P07_wait",
+            "passed": true,
+            "expected": [
+              {
+                "status": "cancelled",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 120,
+                "completed_at_ms": null,
+                "played_samples": 1920,
+                "ttfa_ms": 40,
+                "peak_application_samples": 1920,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [
+                  [
+                    120,
+                    150
+                  ]
+                ],
+                "wait_before_cancel_ms": 30,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 2,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": 150,
+                "played_before_cancel_samples": 1920,
+                "generation": 0
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "cancelled",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 120,
+                "completed_at_ms": null,
+                "played_samples": 1920,
+                "ttfa_ms": 40,
+                "peak_application_samples": 1920,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 2,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": 150,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 1920,
+                "committed_samples": 1920,
+                "accepted_samples": 1920,
+                "pending_final_samples": 0,
+                "declared_close": null,
+                "missing_sequences": null,
+                "content_spans_ms": [
+                  [
+                    40,
+                    120
+                  ]
+                ],
+                "raw_starvation_intervals_ms": [
+                  [
+                    120,
+                    150
+                  ]
+                ],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [
+                  [
+                    120,
+                    150
+                  ]
+                ],
+                "wait_before_cancel_ms": 30,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 4,
+              "conservation_and_range_checks": 38
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 3840,
+                "accepted_samples": 1920,
+                "played_samples": 1920,
+                "status": "cancelled"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B09",
+      "expected": {
+        "scenarios": [
+          "P08"
+        ],
+        "oracle": "frozen hand-authored expected fields and content spans"
+      },
+      "passed": true,
+      "observed": {
+        "scenarios": [
+          {
+            "id": "P08",
+            "passed": true,
+            "expected": [
+              {
+                "status": "incomplete_at_horizon",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 120,
+                "completed_at_ms": null,
+                "played_samples": 1920,
+                "ttfa_ms": 40,
+                "peak_application_samples": 3360,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [
+                  [
+                    120,
+                    300
+                  ]
+                ],
+                "open_starvation_ms": 180,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "missing_sequences": [
+                  1
+                ],
+                "generation": 0
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "incomplete_at_horizon",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 120,
+                "completed_at_ms": null,
+                "played_samples": 1920,
+                "ttfa_ms": 40,
+                "peak_application_samples": 3360,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": null,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 0,
+                "committed_samples": 1920,
+                "accepted_samples": 3840,
+                "pending_final_samples": 1920,
+                "declared_close": {
+                  "chunk_count": 3,
+                  "total_samples": 5760,
+                  "at_ms": 80
+                },
+                "missing_sequences": [
+                  1
+                ],
+                "content_spans_ms": [
+                  [
+                    40,
+                    120
+                  ]
+                ],
+                "raw_starvation_intervals_ms": [
+                  [
+                    120,
+                    300
+                  ]
+                ],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [
+                  [
+                    120,
+                    300
+                  ]
+                ],
+                "open_starvation_ms": 180,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 4,
+              "conservation_and_range_checks": 42
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 5760,
+                "accepted_samples": 3840,
+                "played_samples": 1920,
+                "status": "incomplete_at_horizon"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B10",
+      "expected": {
+        "scenarios": [
+          "P09",
+          "P09_short"
+        ],
+        "oracle": "frozen hand-authored expected fields and content spans"
+      },
+      "passed": true,
+      "observed": {
+        "scenarios": [
+          {
+            "id": "P09",
+            "passed": true,
+            "expected": [
+              {
+                "status": "complete",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 130,
+                "completed_at_ms": 130,
+                "played_samples": 2160,
+                "ttfa_ms": 40,
+                "peak_application_samples": 1920,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 240,
+                "residual_after_cancel_samples": 0,
+                "generation": 0
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "complete",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 130,
+                "completed_at_ms": 130,
+                "played_samples": 2160,
+                "ttfa_ms": 40,
+                "peak_application_samples": 1920,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 240,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": null,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 0,
+                "committed_samples": 2160,
+                "accepted_samples": 2160,
+                "pending_final_samples": 0,
+                "declared_close": {
+                  "chunk_count": 2,
+                  "total_samples": 2160,
+                  "at_ms": 100
+                },
+                "missing_sequences": [],
+                "content_spans_ms": [
+                  [
+                    40,
+                    130
+                  ]
+                ],
+                "raw_starvation_intervals_ms": [],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 5,
+              "conservation_and_range_checks": 33
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 2160,
+                "accepted_samples": 2160,
+                "played_samples": 2160,
+                "status": "complete"
+              }
+            ]
+          },
+          {
+            "id": "P09_short",
+            "passed": true,
+            "expected": [
+              {
+                "status": "complete",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 50,
+                "completed_at_ms": 50,
+                "played_samples": 240,
+                "ttfa_ms": 40,
+                "peak_application_samples": 240,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 240,
+                "residual_after_cancel_samples": 0,
+                "generation": 0
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "complete",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 50,
+                "completed_at_ms": 50,
+                "played_samples": 240,
+                "ttfa_ms": 40,
+                "peak_application_samples": 240,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 240,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": null,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 0,
+                "committed_samples": 240,
+                "accepted_samples": 240,
+                "pending_final_samples": 0,
+                "declared_close": {
+                  "chunk_count": 1,
+                  "total_samples": 240,
+                  "at_ms": 40
+                },
+                "missing_sequences": [],
+                "content_spans_ms": [
+                  [
+                    40,
+                    50
+                  ]
+                ],
+                "raw_starvation_intervals_ms": [],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 1,
+              "conservation_and_range_checks": 17
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 240,
+                "accepted_samples": 240,
+                "played_samples": 240,
+                "status": "complete"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B11",
+      "expected": {
+        "scenarios": [
+          "P10"
+        ],
+        "oracle": "frozen hand-authored expected fields and content spans"
+      },
+      "passed": true,
+      "observed": {
+        "scenarios": [
+          {
+            "id": "P10",
+            "passed": true,
+            "expected": [
+              {
+                "status": "complete_empty",
+                "first_valid_start_ms": null,
+                "last_valid_end_ms": null,
+                "completed_at_ms": 0,
+                "played_samples": 0,
+                "ttfa_ms": null,
+                "peak_application_samples": 0,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "generation": 0
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "complete_empty",
+                "first_valid_start_ms": null,
+                "last_valid_end_ms": null,
+                "completed_at_ms": 0,
+                "played_samples": 0,
+                "ttfa_ms": null,
+                "peak_application_samples": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": null,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 0,
+                "committed_samples": 0,
+                "accepted_samples": 0,
+                "pending_final_samples": 0,
+                "declared_close": {
+                  "chunk_count": 0,
+                  "total_samples": 0,
+                  "at_ms": 0
+                },
+                "missing_sequences": [],
+                "content_spans_ms": [],
+                "raw_starvation_intervals_ms": [],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 0,
+              "conservation_and_range_checks": 14
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 0,
+                "accepted_samples": 0,
+                "played_samples": 0,
+                "status": "complete_empty"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B12",
+      "expected": {
+        "scenarios": [
+          "P11"
+        ],
+        "oracle": "frozen hand-authored expected fields and content spans"
+      },
+      "passed": true,
+      "observed": {
+        "scenarios": [
+          {
+            "id": "P11",
+            "passed": true,
+            "expected": [
+              {
+                "status": "complete",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 120,
+                "completed_at_ms": 200,
+                "played_samples": 1920,
+                "ttfa_ms": 40,
+                "peak_application_samples": 1920,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [
+                  [
+                    120,
+                    200
+                  ]
+                ],
+                "terminal_wait_ms": 80,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "generation": 0
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "complete",
+                "first_valid_start_ms": 40,
+                "last_valid_end_ms": 120,
+                "completed_at_ms": 200,
+                "played_samples": 1920,
+                "ttfa_ms": 40,
+                "peak_application_samples": 1920,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 0,
+                "protocol_error_events": 0,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 0,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": null,
+                "failed_at_ms": null,
+                "played_before_cancel_samples": 0,
+                "committed_samples": 1920,
+                "accepted_samples": 1920,
+                "pending_final_samples": 0,
+                "declared_close": {
+                  "chunk_count": 1,
+                  "total_samples": 1920,
+                  "at_ms": 200
+                },
+                "missing_sequences": [],
+                "content_spans_ms": [
+                  [
+                    40,
+                    120
+                  ]
+                ],
+                "raw_starvation_intervals_ms": [
+                  [
+                    120,
+                    200
+                  ]
+                ],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [
+                  [
+                    120,
+                    200
+                  ]
+                ],
+                "terminal_wait_ms": 80,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 4,
+              "conservation_and_range_checks": 34
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 1920,
+                "accepted_samples": 1920,
+                "played_samples": 1920,
+                "status": "complete"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B13",
+      "expected": {
+        "scenarios": [
+          "P12"
+        ],
+        "oracle": "frozen hand-authored expected fields and content spans"
+      },
+      "passed": true,
+      "observed": {
+        "scenarios": [
+          {
+            "id": "P12",
+            "passed": true,
+            "expected": [
+              {
+                "status": "failed_protocol",
+                "first_valid_start_ms": null,
+                "last_valid_end_ms": null,
+                "completed_at_ms": null,
+                "played_samples": 0,
+                "ttfa_ms": null,
+                "peak_application_samples": 1920,
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 2,
+                "protocol_error_events": 1,
+                "discarded_application_samples": 1920,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "failed_at_ms": 40,
+                "generation": 0
+              }
+            ],
+            "actual": [
+              {
+                "generation": 0,
+                "request_ms": 0,
+                "status": "failed_protocol",
+                "first_valid_start_ms": null,
+                "last_valid_end_ms": null,
+                "completed_at_ms": null,
+                "played_samples": 0,
+                "ttfa_ms": null,
+                "peak_application_samples": 1920,
+                "duplicate_events": 0,
+                "overflow_events": 0,
+                "stale_events": 2,
+                "protocol_error_events": 1,
+                "ignored_control_events": 0,
+                "duplicate_close_events": 0,
+                "discarded_application_samples": 1920,
+                "device_padding_samples": 0,
+                "residual_after_cancel_samples": 0,
+                "cancelled_at_ms": null,
+                "failed_at_ms": 40,
+                "played_before_cancel_samples": 0,
+                "committed_samples": 0,
+                "accepted_samples": 1920,
+                "pending_final_samples": 0,
+                "declared_close": null,
+                "missing_sequences": null,
+                "content_spans_ms": [],
+                "raw_starvation_intervals_ms": [],
+                "closed_stall_intervals_ms": [],
+                "closed_stall_ms": 0,
+                "terminal_wait_intervals_ms": [],
+                "terminal_wait_ms": 0,
+                "wait_before_cancel_intervals_ms": [],
+                "wait_before_cancel_ms": 0,
+                "open_starvation_intervals_ms": [],
+                "open_starvation_ms": 0,
+                "wait_before_failure_intervals_ms": [],
+                "wait_before_failure_ms": 0
+              }
+            ],
+            "audit": {
+              "audited_device_blocks": 0,
+              "conservation_and_range_checks": 30
+            },
+            "coverage": [
+              {
+                "generation": 0,
+                "planned_samples": 3840,
+                "accepted_samples": 1920,
+                "played_samples": 0,
+                "status": "failed_protocol"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B14",
+      "expected": "24 explicit structural mutations reject with ValueError without file writes",
+      "passed": true,
+      "observed": {
+        "cases": [
+          {
+            "mutation": {
+              "id": "R01",
+              "name": "root_not_dict",
+              "replace_path": [],
+              "value": []
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "input must be a dict containing only config and events"
+          },
+          {
+            "mutation": {
+              "id": "R02",
+              "name": "bool_horizon",
+              "replace_path": [
+                "config",
+                "horizon_ms"
+              ],
+              "value": true
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "horizon_ms must be a non-bool integer in [20,2000], multiple of 20"
+          },
+          {
+            "mutation": {
+              "id": "R03",
+              "name": "large_horizon",
+              "replace_path": [
+                "config",
+                "horizon_ms"
+              ],
+              "value": 2020
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "horizon_ms must be a non-bool integer in [20,2000], multiple of 20"
+          },
+          {
+            "mutation": {
+              "id": "R04",
+              "name": "fractional_quantum_horizon",
+              "replace_path": [
+                "config",
+                "horizon_ms"
+              ],
+              "value": 610
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "horizon_ms must be a non-bool integer in [20,2000], multiple of 20"
+          },
+          {
+            "mutation": {
+              "id": "R05",
+              "name": "capacity_not_multiple",
+              "replace_path": [
+                "config",
+                "capacity_samples"
+              ],
+              "value": 1921
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "capacity_samples must be a non-bool integer in [480,48000], multiple of 480"
+          },
+          {
+            "mutation": {
+              "id": "R06",
+              "name": "prefill_above_capacity",
+              "replace_path": [
+                "config",
+                "prefill_samples"
+              ],
+              "value": 8160
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "prefill_samples must be a non-bool integer in [480,7680], multiple of 480"
+          },
+          {
+            "mutation": {
+              "id": "R07",
+              "name": "zero_prefill",
+              "replace_path": [
+                "config",
+                "prefill_samples"
+              ],
+              "value": 0
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "prefill_samples must be a non-bool integer in [480,7680], multiple of 480"
+          },
+          {
+            "mutation": {
+              "id": "R08",
+              "name": "wrong_sample_rate",
+              "replace_path": [
+                "config",
+                "sample_rate"
+              ],
+              "value": 16000
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "sample_rate must be a non-bool integer in [24000,24000], multiple of 1"
+          },
+          {
+            "mutation": {
+              "id": "R09",
+              "name": "events_not_list",
+              "replace_path": [
+                "events"
+              ],
+              "value": {}
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "events must be a list"
+          },
+          {
+            "mutation": {
+              "id": "R10",
+              "name": "duplicate_event_id",
+              "replace_path": [
+                "events",
+                1,
+                "event_id"
+              ],
+              "value": "P01-e0"
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "event_id must be a unique nonempty string"
+          },
+          {
+            "mutation": {
+              "id": "R11",
+              "name": "unknown_kind",
+              "replace_path": [
+                "events",
+                1,
+                "kind"
+              ],
+              "value": "invented"
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "unknown event kind"
+          },
+          {
+            "mutation": {
+              "id": "R12",
+              "name": "bool_at",
+              "replace_path": [
+                "events",
+                1,
+                "at_ms"
+              ],
+              "value": true
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "at_ms must be a non-bool integer in [0,600], multiple of 1"
+          },
+          {
+            "mutation": {
+              "id": "R13",
+              "name": "negative_at",
+              "replace_path": [
+                "events",
+                1,
+                "at_ms"
+              ],
+              "value": -1
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "at_ms must be a non-bool integer in [0,600], multiple of 1"
+          },
+          {
+            "mutation": {
+              "id": "R14",
+              "name": "past_horizon",
+              "replace_path": [
+                "events",
+                1,
+                "at_ms"
+              ],
+              "value": 601
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "at_ms must be a non-bool integer in [0,600], multiple of 1"
+          },
+          {
+            "mutation": {
+              "id": "R15",
+              "name": "bool_generation",
+              "replace_path": [
+                "events",
+                1,
+                "generation"
+              ],
+              "value": false
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "generation must be a non-bool integer in [0,3], multiple of 1"
+          },
+          {
+            "mutation": {
+              "id": "R16",
+              "name": "duplicate_request",
+              "replace_path": [
+                "events",
+                1
+              ],
+              "value": {
+                "event_id": "P01-duplicate-request",
+                "kind": "request",
+                "generation": 0,
+                "at_ms": 40
+              }
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "request generations must be unique, starting at zero and increasing"
+          },
+          {
+            "mutation": {
+              "id": "R17",
+              "name": "bool_seq",
+              "replace_path": [
+                "events",
+                1,
+                "seq"
+              ],
+              "value": true
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "seq must be a non-bool integer in [0,31], multiple of 1"
+          },
+          {
+            "mutation": {
+              "id": "R18",
+              "name": "negative_seq",
+              "replace_path": [
+                "events",
+                1,
+                "seq"
+              ],
+              "value": -1
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "seq must be a non-bool integer in [0,31], multiple of 1"
+          },
+          {
+            "mutation": {
+              "id": "R19",
+              "name": "negative_start",
+              "replace_path": [
+                "events",
+                1,
+                "start_sample"
+              ],
+              "value": -24
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "start_sample must be a non-bool integer in [0,48000], multiple of 24"
+          },
+          {
+            "mutation": {
+              "id": "R20",
+              "name": "empty_interval",
+              "replace_path": [
+                "events",
+                1,
+                "end_sample"
+              ],
+              "value": 0
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "end_sample must be greater than start_sample"
+          },
+          {
+            "mutation": {
+              "id": "R21",
+              "name": "sample_not_multiple24",
+              "replace_path": [
+                "events",
+                1,
+                "end_sample"
+              ],
+              "value": 1919
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "end_sample must be a non-bool integer in [0,48000], multiple of 24"
+          },
+          {
+            "mutation": {
+              "id": "R22",
+              "name": "pcm_sample_rate_mismatch",
+              "replace_path": [
+                "events",
+                1,
+                "sample_rate"
+              ],
+              "value": 16000
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "PCM sample_rate must be a non-bool integer in [24000,24000], multiple of 1"
+          },
+          {
+            "mutation": {
+              "id": "R23",
+              "name": "clock_order",
+              "replace_path": [
+                "events",
+                1,
+                "model_ready_ms"
+              ],
+              "value": 31
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "model_ready <= packet_arrival <= PCM-ready is required"
+          },
+          {
+            "mutation": {
+              "id": "R24",
+              "name": "empty_close_nonzero_total",
+              "replace_path": [
+                "events",
+                5,
+                "chunk_count"
+              ],
+              "value": 0
+            },
+            "rejected": true,
+            "exception_type": "ValueError",
+            "message": "zero chunk_count and zero total_samples must agree"
+          }
+        ],
+        "rejection_calls": 24,
+        "rejected": 24
+      }
+    },
+    {
+      "id": "B15",
+      "expected": {
+        "reference": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "left_range": [
+          0,
+          6
+        ],
+        "right_range": [
+          4,
+          8
+        ],
+        "left": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "right": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "left_weights": [
+          0.75,
+          0.25
+        ],
+        "right_weights": [
+          0.25,
+          0.75
+        ],
+        "expected_naive": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          4,
+          5,
+          6,
+          7
+        ],
+        "expected_owned_crop": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "expected_normalized_overlap": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "expected_unweighted_overlap": [
+          8,
+          10
+        ]
+      },
+      "passed": true,
+      "observed": {
+        "actual": {
+          "naive": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            4,
+            5,
+            6,
+            7
+          ],
+          "owned_crop": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "weighted": [
+            0,
+            1,
+            2,
+            3,
+            4.0,
+            5.0,
+            6,
+            7
+          ],
+          "unweighted_overlap": [
+            8,
+            10
+          ]
+        },
+        "lengths": {
+          "naive": 10,
+          "owned": 8,
+          "weighted": 8
+        }
+      }
+    }
+  ],
+  "passed": 15,
+  "total": 15,
+  "scenario_traces_saved": 14,
+  "artifacts": [
+    {
+      "path": "labs/106-speech-generation/results/playback-events-v1/authored-inputs.json",
+      "bytes": 48082,
+      "sha256": "2b6b33451ef37ba0e29d001e64b5b3413093da301d9f2ea4d095d6e285a91aa0"
+    },
+    {
+      "path": "labs/106-speech-generation/results/playback-events-v1/traces.json",
+      "bytes": 633960,
+      "sha256": "b95f4c2472834a8f4473f90e4cce89d6d010df612917263f1da16563e662f64f"
+    }
+  ],
+  "not_run": [
+    "audio generation",
+    "codec",
+    "model",
+    "network timing",
+    "browser",
+    "audio device",
+    "wall-clock simulation",
+    "listening",
+    "GPU",
+    "cloud service"
+  ]
+}
