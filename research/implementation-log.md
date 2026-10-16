@@ -1981,3 +1981,16 @@ multimodal-speech-generation-moshi-v2.md保存67条逐页具体观察、条件�
 核心采用：Mimi split VQ/RVQ、Temporal过去行/Depth本行前序、延迟排列与条件分布、文本PAD监督及音频组归一化、真实用户输入与双边生成分开。原式6/推理流边界、词时间戳单位与式5索引、250帧10/20秒待官方实现核；有限序列flush需自定义清晰合同。跨delay PPL不可直接比，160ms理论不等完整用户响应时间，ASR/TTS2秒延迟是各自训练条件。保留音质代理/文本知识/口语QA/轮次/身份/水印评测范围；附录指纹时轴、熵窗与量化图标签矛盾不猜修。
 
 本批正文没有扩写。97af39确认读者正文与HEAD逐字相同，只更新制作状态，候选52739B/SHA215952deb3849052bca7ce4acbd0930be7b591b997bc7fac3573b91c9046cdec；沿用eaf01d静态而不重跑。README/DESIGN/HANDOFF更新阅读完成与下一步固定源码核查，A1原件不动，A2未冻结/执行。完整Goal active，后五节/六答案/A2至D/全章审校/集成和全书剩余内容继续；234+7站点未构建或公开，无GPU/权重/费用。
+
+
+## 2026-10-16：Moshi固定推理代码、第5节与A2执行前冻结
+
+中断cell218无可用输出，恢复wait已无cell，5faa25核HEAD=origin/main=a0089618且洁净；未据超时重启任务。9229d5/1fa5a4核2024-10-02同时期官方提交1fbbf36ba0658357860a64d573e1dfca47f0fe06，0d31ae下载16文件。b3669b/f9ea2a/2e9321/ff38fd/81038e/e1ae29/73049c实际读13全文、2局部（transformer155—750、seanet95—245）、1未读（Apache）；MIT重复去重后全文12份。d7fb17核16字节/SHA/行数，保存code-v1 manifest/JSONL及逐文件观察，不称整仓库或论文完整训练实现。
+
+源码澄清17输入/9输出、自方/用户归属、Depth逐步重置、D+2编号环缓存与KV分开、初始覆盖及None、PCM1920尾块与有限flush。codec25Hz Transformer的context250名义10秒，最终12.5Hz另算；历史环KV delta==0最旧槽疑点静态记录，085188复读但未执行或查修复。README文字索引注释与streaming_test编码上下文问题不照抄。未知训练对齐/loss继续留空，README L4只补硬件不构成完整延迟协议。没有导入执行上游、安装模型依赖、听音频或下载权重。
+
+新增第5节九小节；5b21f0完整审读，讲三种生成排序/条件集合、gather、有限尾部、普通0/null/PAD/EPAD、7流组权重204/318与实时用户归属。标题5.6小修后9ff25d最终静态通过：候选67417B/SHA c7acc4dd564b5b0cad33d4110319571e2e081cb976c5486a1365fe608b2e1894，5节42小节、237公式/56显示、9代码块/22表/37来源链接零warning。前四节读者正文未变，正式1610不存在，未构建或浏览器验收。
+
+A2 CODEC_SCHEDULE_SPEC_V1.md与codec-schedule-inputs-v1.json冻结：13组、20种拒绝情形21调用；作者有限T+D行与真实启动/flush分开，null不是普通0，H01码率元数据不限小表V。9a8d74只核35条固定材料一致性并保存执行前SHA；无实现、Torch/差分或拒绝入口运行，无A2结果目录，actual_results保持null。不能将规格核对称实验通过。A1原件/运行保持冻结。
+
+README/DESIGN、限定作者检查和HANDOFF更新，历史尾12558B原样保留。c39931确认父HEAD=origin/main且PRIVATE/main，继续私有备份。下一步按冻结规格独立实现并首次运行A2，再剩余第6—9节、六答案、B/C/D与全章集成。Datawhale新增0、无新16编代理、无模型/权重/GPU/云费用；全书Goal active。

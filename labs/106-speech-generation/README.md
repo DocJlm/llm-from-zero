@@ -1,6 +1,6 @@
 # Lab106：从声学目标到持续播放
 
-2026-10-16。当前完成A1的13组作者算术/CPU算子核对，首次执行1cd8c6全部通过；报告和原数组保存在results/condition-duration-v1。A2码本序列、B持续播放/中断、C质量覆盖和D真实模型完整资源设计仍待，不能把A1通过称为整个语音章节或模型验收。
+2026-10-16。当前完成A1的13组作者算术/CPU算子核对，首次执行1cd8c6全部通过；报告和原数组保存在results/condition-duration-v1。A2已冻结执行前规格与作者输入，但尚未实现或运行；B持续播放/中断、C质量覆盖和D真实模型完整资源设计仍待。不能把A1通过或A2规格检查称为整个语音章节或模型验收。
 
 ## A1实际做了什么
 
@@ -43,10 +43,20 @@ python labs/106-speech-generation/condition_duration_probe.py --output labs/106-
 
 只想看一个函数时，可以阅读condition_duration.py。注意这是最多64展开帧的教学入口；其限制和拒绝政策不是NumPy、PyTorch或任何上游TTS的完整能力声明。
 
+## A2执行前规格
+
+CODEC_SCHEDULE_SPEC_V1.md与codec-schedule-inputs-v1.json规定13组检查：有限声码表的三种排列、逆排、尾部缺失、可见条件与mask、过去行嵌入汇总、有效CE及梯度、文字/音频组权重、实时流归属、空输入，以及20种拒绝边界的21次调用。普通编号0有效，null仅表示作者占位。H01的实际词表规模只用于码率单位核算；教学小表另有限定。
+
+research/speech-generation-codec-schedule-spec-acceptance-v1.json保存执行前SHA。9a8d74只检查了规格与固定材料的35条一致性，包括逐格坐标、手算分母和分数；没有执行未来的codec_schedule.py、Torch梯度或21次拒绝调用。输入actual_results仍为null，不存在A2结果目录。后续实现应独立计算，再对照固定预期，不能直接返回expected内容。
+
+完整排列保留T+D行是本实验选择的有限表合同，不等于上游LMGen的启动/终止实现。固定Moshi代码的最初占位覆盖、延迟环缓存和PCM尾块边界在源码笔记中分别说明，不以矩阵通过代替真实流式音频检查。
+
 ## 来源与后续
 
 Tacotron2 arXiv v2五页、FastSpeech2 arXiv v8十五页全文/原图的身份与实际观察在research/manifests/multimodal-speech-generation-classical-v1.json及reading同名记录。FS2正式会议版对照仍待；原文小波逆式的疑点不由本A1实验解决。
 
 VALL-E arXiv v1十六页文字与原页图已读，记录见research/reading/multimodal-speech-generation-valle-v1.md及同名JSONL。Moshi v2的67页全文与原页图也已读，观察见research/reading/multimodal-speech-generation-moshi-v2.md/.jsonl，当前身份/状态在research/manifests/multimodal-speech-generation-moshi-v2.json；原codec-lm-v1 manifest保留下载时Moshi未读的历史状态。
 
-后续各层先补具体采用源，再冻结其完整输入、预期和运行条件。完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—4节仍是候选；第4节的4×3声码表是作者手算例，A2未冻结或执行。并非已公开的成品站点。
+Moshi官方PyTorch固定提交1fbbf36的16个下载文件已建立manifest与逐文件阅读台账：13个选定文件全文、2个局部、1个未读；其中两个MIT文件字节相同，已记重复映射。范围见research/reading/multimodal-speech-generation-moshi-code-v1.md/.jsonl，未导入或运行上游程序。它不是全部仓库通读，也没有证明对应论文全部训练/评测实现。
+
+后续各层先补具体采用源，再冻结其完整输入、预期和运行条件。完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—5节42小节仍是候选；第4—5节的声码表是作者手算例。并非已公开的成品站点。

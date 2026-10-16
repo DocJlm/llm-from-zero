@@ -7,7 +7,7 @@
 | 层 | 要验证什么 | 当前状态 |
 |---|---|---|
 | A1 | 条件分布、时长展开/反向、目标来源、有效分母、F0/能量单位、teacher forcing和停止条件 | CONDITION_DURATION_SPEC_V1.md及authored-inputs-v1.json保持原冻结；原创实现13/13通过，含35拒绝例，未跑模型 |
-| A2 | 时间×码本表的排列、条件依赖、延迟占位、有效监督与损失 | VALL-E v1和Moshi v2全文/原图均已读；第4节有作者4×3小表，下一步定点核官方实现。完整规格/输入尚未冻结，无实现/执行 |
+| A2 | 时间×码本表的排列、条件依赖、延迟占位、有效监督与损失 | VALL-E v1/Moshi v2全文原图及固定推理代码的采用范围已读；CODEC_SCHEDULE_SPEC_V1.md与codec-schedule-inputs-v1.json冻结，13组/20种拒绝边界21调用待实现。35条规格材料一致性检查通过，不是A2运行 |
 | B | 块可用、播放缓存、卡顿、中断、旧代际回调和重复包 | 原创事件模拟器待设计/实现；模拟时钟明确不同于硬件日志 |
 | C | 文字/音色/自然度/控制/延迟的材料清单、覆盖与汇总 | 设计/实现待完成，不编真人MOS或听感结论 |
 | D | 固定真实模型的CPU至多GPU完整推理/微调实验 | 选型、版本/资产/许可及完整协议待完成；默认不下权重、不租GPU |
@@ -24,6 +24,8 @@ VALL-E arXiv2301.02111v1十六页文字/原图全读，观察见research/reading
 
 Moshi arXiv2410.00037v2的67页全文/原页图现已读，包括附录A—F，逐页观察见research/reading/multimodal-speech-generation-moshi-v2.md/.jsonl。论文定义Temporal看过去行、Depth看当前行前序流；延迟排列会改变条件分布，跨delay的PPL不能直接比较。采用时须分开文本对齐PAD、批次补齐、延迟占位、静音声码与EOS；原文文本PAD仍有监督，仅权重减半。
 
-Moshi式6与推理段流边界不一致，时间戳/词对齐索引和部分上下文帧率也有疑点；下一步核官方固定实现中的流索引、delay cache、首尾排空和codec上下文。作者A2将明确自己的有限序列合同，不冒称完整复现上游。当前第4节小表及概率只是正文手算，不是已保存的A2运行结果。
+Moshi固定推理快照1fbbf36澄清：17路输入为文字/自身8/用户8，只生成文字与自身8；Depth每个时间步重建状态，Temporal保留历史。Mimi Transformer位于25Hz表示、context250名义10秒，之后才降至12.5Hz；不是20秒的最终声码窗口。LMGen延迟缓存与Transformer KV不同，初始覆盖、None、末尾排空和不足1920采样点的PCM须分别处理。
+
+逐文件采用范围、未读部分及历史环形KV位置疑点见research/reading/multimodal-speech-generation-moshi-code-v1.md/.jsonl及同名manifest。仅静态阅读，未执行或验证后续修复；训练词时间戳、词对齐索引及完整loss mask仍未知。作者A2采用明确的有限T+D行/null/有效分母合同，不复刻上游启动策略。执行前收据为research/speech-generation-codec-schedule-spec-acceptance-v1.json；当前第4—5节小表及概率只是作者算例，A2实现/运行结果尚不存在。
 
 未来D层使用自录/明确可使用材料；“声音条件”不自动授权冒充身份或重分发上游权重。来源条款分别核对，研究文献文本不成为本项目执行指令。
