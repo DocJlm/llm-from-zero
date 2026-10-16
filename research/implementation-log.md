@@ -1894,3 +1894,18 @@ README/DESIGN/intake/研究台账和下一步已更新。第7—9、六解答、
 第7节新增8小节，候选累计1—7节43小节66592B/SHAc8b756def61899d2611df422b708dbe9502215e8a54202187c31e9c31ff66d58。三坐标/时间戳、段与seek、回退/skip、历史、词DTW及覆盖互相区分；词attention只读源未跑。debf40静态154公式/51显示、7节43小节/40围栏/24表零warning，v4保存；不是全章审校/网页。1cb378核13报告绑定、17源SHA、7脚本AST、首六节正文原字节及旧实验不变，未改正式站点或Lab104。
 
 下一步C编辑距离/原始与标准化/空参考/缺失重复/覆盖及分母规格、第8节、D完整模型资源设计/第9与六解答，再全章审校和交互集成。README/DESIGN/intake/新reading及HANDOFF均更新；旧维护身份为历史，不否定冻结实验。22d9fc PRIVATE/main，持续私有备份，不公开半成品；无新代理/模型/权重/GPU/听感，命令已终态，无预览浏览器。HANDOFF历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持，Goal active，全部后续范围保留。
+
+
+## 2026-10-16：1609第八节与转写指标、标准化和覆盖实验
+
+承接07b64217，上一Goal轮为实际进展，8b3385核HEAD/洁净状态后继续。f3d77d复读Whisper正式18/19页附录D文字，图8文字/图注但未新看原图；原27页/11代码文件全文复用，新reading6条具体观察，新增来源全文/Datawhale唯一全文均0。NFC/字素簇运行不冒称Unicode或regex库全文阅读。
+
+TRANSCRIPT_METRICS_SPEC_V1先定17项，5a1870记录规格8027B/SHAf4280ee9e52ef5f12b734b2f35bdb09a7b9b24c40d7ba7b68f5a68d220dec54b及两脚本AST/SHA。59d63b→session23766→80d267一次17/17，11对文字24政策比较；f69195/d1fb69完整读report，474c48读24项单位/计数。原创DP/固定并列脚本与无缓存全路径oracle核225短序列对，原normalizer在新作者对上执行，旧B1不重跑。asr_metrics.pySHA832b88f79f8d7b335e61e521b4d2e62712b16a51574841fd6d98f7233e2ddcb3，probeSHA46aee9008820cdb535bdcb27c5e3c45aee338872b78c441c337f7d1787aea44a。
+
+ab到ba最短2却有S2与D1/I1两种计数；插入3/N1=300%不裁剪；空参考ratio null、I保留。原文字与Basic/English/NFC/字素簇分开，John所有格与is串标准化距离2→0不保语义，[noise]N7→0；Unicode15.1.0/regex2026.9.29真实运行。两条N1错1/N9错0的macro50%与总分10%不同。
+
+5作者材料6尝试共20秒/15参考单位，first_success覆盖4/5、12/20、11/15，子集3/11、macro1/15，整清单分数null。last_success为2/11是选择变化；missing/failed/ok空串区分，最后的完整7/15与缺失假设计罚7/15同数不同证据。21合同拒绝有限核对。两作者词时间四边界MAE.25/max.4、容差.2内2/4、IoU .5/1/9；部分覆盖误差小不等于更好。窗口并集40不把两次30重复算60。无真实音频/故障/识别、自动词匹配、说话人或性能。
+
+C层6产物冻结，report24776B/SHA38236d8eb0edf8c631eb87710d4fc02e9d5c745956a6d6aab49310adc7ef8916，完整数值表非全部人工通读。候选第1—8共51小节82553B/SHAf7e7bc0bf70140777d93065fca9618f1c980b53f9b3cb509c3d3dfd9d45f9856，7b7846静态184公式/62显示/48围栏/33表零warning；fea12b核9报告绑定、17源与论文身份、9脚本AST、首七节原字节及旧实验/正式站点不变。无全章或网页验收。
+
+下一步D完整模型/材料/CPU至多GPU/计时协议、第9及六答案，再全章审校与交互正式接入。README/DESIGN/intake/reading/HANDOFF更新；409f6a PRIVATE/main，持续私有备份，不公开半成品。无新代理/依赖/权重/GPU/听感，命令终态无预览浏览器。HANDOFF历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持，完整Goal active，范围不减。

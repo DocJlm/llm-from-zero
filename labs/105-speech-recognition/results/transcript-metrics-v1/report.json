@@ -1,0 +1,976 @@
+{
+  "kind": "author_transcript_metric_and_coverage_checks_not_ASR",
+  "environment": {
+    "python": "3.13.7",
+    "unicode_database": "15.1.0",
+    "regex": "2026.9.29",
+    "neural_inference": false
+  },
+  "source_manifest": {
+    "path": "research/manifests/multimodal-asr-whisper-code-v1.json",
+    "bytes": 9915,
+    "sha256": "6a691c5f330594679bfe1f006400103e25a73bb799f2233e4ee05aabd4fa240e"
+  },
+  "implementation": [
+    {
+      "path": "labs/105-speech-recognition/TRANSCRIPT_METRICS_SPEC_V1.md",
+      "bytes": 8027,
+      "sha256": "f4280ee9e52ef5f12b734b2f35bdb09a7b9b24c40d7ba7b68f5a68d220dec54b"
+    },
+    {
+      "path": "labs/105-speech-recognition/asr_metrics.py",
+      "bytes": 10970,
+      "sha256": "832b88f79f8d7b335e61e521b4d2e62712b16a51574841fd6d98f7233e2ddcb3"
+    },
+    {
+      "path": "labs/105-speech-recognition/transcript_metrics_probe.py",
+      "bytes": 20351,
+      "sha256": "46aee9008820cdb535bdcb27c5e3c45aee338872b78c441c337f7d1787aea44a"
+    }
+  ],
+  "checks": [
+    {
+      "id": "M01",
+      "passed": true,
+      "observed": {
+        "counts": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "scripts_verified": true
+      }
+    },
+    {
+      "id": "M02",
+      "passed": true,
+      "observed": {
+        "empty_reference_corpus": {
+          "N": 0,
+          "S": 0,
+          "D": 0,
+          "I": 2,
+          "distance": 2,
+          "rows": 2,
+          "rate": null,
+          "macro_nonempty_reference_rate": null,
+          "macro_denominator_rows": 0,
+          "empty_reference_rows": 2,
+          "empty_reference_insertions": 2
+        }
+      }
+    },
+    {
+      "id": "M03",
+      "passed": true,
+      "observed": {
+        "pair_count": 225,
+        "independent_full_path_enumeration": true
+      }
+    },
+    {
+      "id": "M04",
+      "passed": true,
+      "observed": {
+        "chosen": {
+          "N": 2,
+          "hypothesis_units": 2,
+          "S": 2,
+          "D": 0,
+          "I": 0,
+          "equal": 0,
+          "distance": 2,
+          "rate": 1.0,
+          "grid": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ]
+          ],
+          "script": [
+            {
+              "op": "substitute",
+              "reference_index": 0,
+              "hypothesis_index": 0,
+              "reference_unit": "a",
+              "hypothesis_unit": "b"
+            },
+            {
+              "op": "substitute",
+              "reference_index": 1,
+              "hypothesis_index": 1,
+              "reference_unit": "b",
+              "hypothesis_unit": "a"
+            }
+          ],
+          "tie_order": [
+            "equal",
+            "substitute",
+            "delete",
+            "insert"
+          ]
+        },
+        "all_optimal_counts": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            2,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "M05",
+      "passed": true,
+      "observed": {
+        "T01": {
+          "raw_codepoints": [
+            6,
+            2
+          ],
+          "whisper_basic_no_space_codepoints": [
+            5,
+            1
+          ],
+          "raw_whitespace_words": [
+            1,
+            1
+          ]
+        },
+        "T10": {
+          "raw_codepoints": [
+            3,
+            1
+          ],
+          "nfc_no_space_codepoints": [
+            2,
+            0
+          ],
+          "raw_whitespace_words": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "id": "M06",
+      "passed": true,
+      "observed": {
+        "T02": [
+          4,
+          0
+        ],
+        "T06": [
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "id": "M07",
+      "passed": true,
+      "observed": {
+        "original_distance": 2,
+        "normalized_reference": {
+          "normalizer_output": "john is book",
+          "normalized_text": "john is book",
+          "units": [
+            "john",
+            "is",
+            "book"
+          ]
+        },
+        "normalized_hypothesis": {
+          "normalizer_output": "john is book",
+          "normalized_text": "john is book",
+          "units": [
+            "john",
+            "is",
+            "book"
+          ]
+        },
+        "semantic_equivalence_claimed": false
+      }
+    },
+    {
+      "id": "M08",
+      "passed": true,
+      "observed": {
+        "raw_codepoints": {
+          "policy": "raw_codepoints",
+          "reference": "[noise]",
+          "hypothesis": "",
+          "reference_transformation": {
+            "normalizer_output": "[noise]",
+            "normalized_text": "[noise]",
+            "units": [
+              "[",
+              "n",
+              "o",
+              "i",
+              "s",
+              "e",
+              "]"
+            ]
+          },
+          "hypothesis_transformation": {
+            "normalizer_output": "",
+            "normalized_text": "",
+            "units": []
+          },
+          "alignment": {
+            "N": 7,
+            "hypothesis_units": 0,
+            "S": 0,
+            "D": 7,
+            "I": 0,
+            "equal": 0,
+            "distance": 7,
+            "rate": 1.0,
+            "grid": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "script": [
+              {
+                "op": "delete",
+                "reference_index": 0,
+                "hypothesis_index": null,
+                "reference_unit": "[",
+                "hypothesis_unit": null
+              },
+              {
+                "op": "delete",
+                "reference_index": 1,
+                "hypothesis_index": null,
+                "reference_unit": "n",
+                "hypothesis_unit": null
+              },
+              {
+                "op": "delete",
+                "reference_index": 2,
+                "hypothesis_index": null,
+                "reference_unit": "o",
+                "hypothesis_unit": null
+              },
+              {
+                "op": "delete",
+                "reference_index": 3,
+                "hypothesis_index": null,
+                "reference_unit": "i",
+                "hypothesis_unit": null
+              },
+              {
+                "op": "delete",
+                "reference_index": 4,
+                "hypothesis_index": null,
+                "reference_unit": "s",
+                "hypothesis_unit": null
+              },
+              {
+                "op": "delete",
+                "reference_index": 5,
+                "hypothesis_index": null,
+                "reference_unit": "e",
+                "hypothesis_unit": null
+              },
+              {
+                "op": "delete",
+                "reference_index": 6,
+                "hypothesis_index": null,
+                "reference_unit": "]",
+                "hypothesis_unit": null
+              }
+            ],
+            "tie_order": [
+              "equal",
+              "substitute",
+              "delete",
+              "insert"
+            ]
+          }
+        },
+        "whisper_basic_no_space_codepoints": {
+          "policy": "whisper_basic_no_space_codepoints",
+          "reference": "[noise]",
+          "hypothesis": "",
+          "reference_transformation": {
+            "normalizer_output": "",
+            "normalized_text": "",
+            "units": []
+          },
+          "hypothesis_transformation": {
+            "normalizer_output": "",
+            "normalized_text": "",
+            "units": []
+          },
+          "alignment": {
+            "N": 0,
+            "hypothesis_units": 0,
+            "S": 0,
+            "D": 0,
+            "I": 0,
+            "equal": 0,
+            "distance": 0,
+            "rate": null,
+            "grid": [
+              [
+                0
+              ]
+            ],
+            "script": [],
+            "tie_order": [
+              "equal",
+              "substitute",
+              "delete",
+              "insert"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "M09",
+      "passed": true,
+      "observed": {
+        "T07": {
+          "raw_codepoints": [
+            4,
+            1
+          ],
+          "whisper_basic_no_space_codepoints": [
+            4,
+            1
+          ],
+          "whisper_basic_no_diacritics_codepoints": [
+            4,
+            0
+          ]
+        },
+        "T08": {
+          "raw_codepoints": [
+            1,
+            2
+          ],
+          "nfc_no_space_codepoints": [
+            1,
+            0
+          ]
+        },
+        "T09": {
+          "raw_codepoints": [
+            3,
+            2
+          ],
+          "nfc_no_space_graphemes": [
+            1,
+            1
+          ]
+        },
+        "T11": {
+          "raw_codepoints": [
+            11,
+            1
+          ],
+          "raw_whitespace_words": [
+            2,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "M10",
+      "passed": true,
+      "observed": {
+        "policy": "raw_codepoints",
+        "reference": "看",
+        "hypothesis": "看书书书",
+        "reference_transformation": {
+          "normalizer_output": "看",
+          "normalized_text": "看",
+          "units": [
+            "看"
+          ]
+        },
+        "hypothesis_transformation": {
+          "normalizer_output": "看书书书",
+          "normalized_text": "看书书书",
+          "units": [
+            "看",
+            "书",
+            "书",
+            "书"
+          ]
+        },
+        "alignment": {
+          "N": 1,
+          "hypothesis_units": 4,
+          "S": 0,
+          "D": 0,
+          "I": 3,
+          "equal": 1,
+          "distance": 3,
+          "rate": 3.0,
+          "grid": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "script": [
+            {
+              "op": "equal",
+              "reference_index": 0,
+              "hypothesis_index": 0,
+              "reference_unit": "看",
+              "hypothesis_unit": "看"
+            },
+            {
+              "op": "insert",
+              "reference_index": null,
+              "hypothesis_index": 1,
+              "reference_unit": null,
+              "hypothesis_unit": "书"
+            },
+            {
+              "op": "insert",
+              "reference_index": null,
+              "hypothesis_index": 2,
+              "reference_unit": null,
+              "hypothesis_unit": "书"
+            },
+            {
+              "op": "insert",
+              "reference_index": null,
+              "hypothesis_index": 3,
+              "reference_unit": null,
+              "hypothesis_unit": "书"
+            }
+          ],
+          "tie_order": [
+            "equal",
+            "substitute",
+            "delete",
+            "insert"
+          ]
+        }
+      }
+    },
+    {
+      "id": "M11",
+      "passed": true,
+      "observed": {
+        "N": 10,
+        "S": 1,
+        "D": 0,
+        "I": 0,
+        "distance": 1,
+        "rows": 2,
+        "rate": 0.1,
+        "macro_nonempty_reference_rate": 0.5,
+        "macro_denominator_rows": 2,
+        "empty_reference_rows": 0,
+        "empty_reference_insertions": 0
+      }
+    },
+    {
+      "id": "M12",
+      "passed": true,
+      "observed": {
+        "coverage": {
+          "scored_items": 4,
+          "manifest_items": 5,
+          "item_fraction": 0.8,
+          "scored_duration_ms": 12000,
+          "manifest_duration_ms": 20000,
+          "duration_fraction": 0.6,
+          "scored_reference_units": 11,
+          "manifest_reference_units": 15,
+          "reference_unit_fraction": 0.7333333333333333
+        },
+        "scored_subset": {
+          "N": 11,
+          "S": 0,
+          "D": 1,
+          "I": 2,
+          "distance": 3,
+          "rows": 4,
+          "rate": 0.2727272727272727,
+          "macro_nonempty_reference_rate": 0.06666666666666667,
+          "macro_denominator_rows": 3,
+          "empty_reference_rows": 1,
+          "empty_reference_insertions": 2
+        },
+        "full_manifest_score": null
+      }
+    },
+    {
+      "id": "M13",
+      "passed": true,
+      "observed": {
+        "first_selection": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "C",
+            1
+          ],
+          [
+            "D",
+            2
+          ],
+          [
+            "E",
+            null
+          ]
+        ],
+        "last_selection": [
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            1
+          ],
+          [
+            "D",
+            2
+          ],
+          [
+            "E",
+            null
+          ]
+        ],
+        "last_success_subset": {
+          "N": 11,
+          "S": 0,
+          "D": 0,
+          "I": 2,
+          "distance": 2,
+          "rows": 4,
+          "rate": 0.18181818181818182,
+          "macro_nonempty_reference_rate": 0.0,
+          "macro_denominator_rows": 3,
+          "empty_reference_rows": 1,
+          "empty_reference_insertions": 2
+        }
+      }
+    },
+    {
+      "id": "M14",
+      "passed": true,
+      "observed": {
+        "three_states": [
+          "missing",
+          "failed",
+          "scored"
+        ],
+        "actual_empty_full_score": {
+          "N": 15,
+          "S": 0,
+          "D": 5,
+          "I": 2,
+          "distance": 7,
+          "rows": 5,
+          "rate": 0.4666666666666667,
+          "macro_nonempty_reference_rate": 0.3,
+          "macro_denominator_rows": 4,
+          "empty_reference_rows": 1,
+          "empty_reference_insertions": 2
+        },
+        "explicit_hypothetical_policy": {
+          "assumed_empty_ids": [
+            "E"
+          ],
+          "not_observed_model_outputs": true,
+          "score": {
+            "N": 15,
+            "S": 0,
+            "D": 5,
+            "I": 2,
+            "distance": 7,
+            "rows": 5,
+            "rate": 0.4666666666666667,
+            "macro_nonempty_reference_rate": 0.3,
+            "macro_denominator_rows": 4,
+            "empty_reference_rows": 1,
+            "empty_reference_insertions": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "M15",
+      "passed": true,
+      "observed": {
+        "rejected_count": 21,
+        "cases": [
+          {
+            "case": "str instead of unit list",
+            "error": "Use a list/tuple of nonempty unit strings, not a text string"
+          },
+          {
+            "case": "empty unit",
+            "error": "Use a list/tuple of nonempty unit strings, not a text string"
+          },
+          {
+            "case": "bool grid budget",
+            "error": "max_cells must be a positive non-bool integer"
+          },
+          {
+            "case": "zero grid budget",
+            "error": "max_cells must be a positive non-bool integer"
+          },
+          {
+            "case": "grid budget exceeded",
+            "error": "This alignment exceeds the explicit teaching cell budget"
+          },
+          {
+            "case": "duplicate manifest ID",
+            "error": "Manifest IDs must be unique nonempty strings"
+          },
+          {
+            "case": "invalid duration -1",
+            "error": "duration_ms must be a nonnegative non-bool integer"
+          },
+          {
+            "case": "invalid duration True",
+            "error": "duration_ms must be a nonnegative non-bool integer"
+          },
+          {
+            "case": "unknown ID",
+            "error": "Attempt refers to an unknown manifest ID"
+          },
+          {
+            "case": "mixed condition",
+            "error": "Mixed or unspecified condition"
+          },
+          {
+            "case": "attempt zero",
+            "error": "Attempt number must be a positive non-bool integer"
+          },
+          {
+            "case": "attempt bool",
+            "error": "Attempt number must be a positive non-bool integer"
+          },
+          {
+            "case": "unknown status",
+            "error": "Unknown attempt status"
+          },
+          {
+            "case": "duplicate attempt key",
+            "error": "Duplicate condition/item/attempt identity"
+          },
+          {
+            "case": "ok without hypothesis",
+            "error": "Successful attempts require a string hypothesis"
+          },
+          {
+            "case": "error with hypothesis",
+            "error": "Failed attempts need an error_code and must not contain a hypothesis"
+          },
+          {
+            "case": "error without code",
+            "error": "Failed attempts need an error_code and must not contain a hypothesis"
+          },
+          {
+            "case": "negative time",
+            "error": "Intervals require finite nonnegative times with end >= start"
+          },
+          {
+            "case": "nonfinite time",
+            "error": "Intervals require finite nonnegative times with end >= start"
+          },
+          {
+            "case": "reverse interval",
+            "error": "Intervals require finite nonnegative times with end >= start"
+          },
+          {
+            "case": "unknown pre-matched word ID",
+            "error": "Unknown pre-matched word ID"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M16",
+      "passed": true,
+      "observed": {
+        "complete": {
+          "matching_policy": "author supplied IDs; no automatic word matching",
+          "rows": [
+            {
+              "id": "w1",
+              "text_equal": true,
+              "signed_boundary_errors_seconds": [
+                0.10000000000000009,
+                -0.09999999999999987
+              ],
+              "intersection": 0.19999999999999996,
+              "union": 0.3999999999999999,
+              "iou": 0.5
+            },
+            {
+              "id": "w2",
+              "text_equal": true,
+              "signed_boundary_errors_seconds": [
+                0.3999999999999999,
+                0.3999999999999999
+              ],
+              "intersection": 0.10000000000000009,
+              "union": 0.8999999999999999,
+              "iou": 0.11111111111111122
+            }
+          ],
+          "matched_words": 2,
+          "reference_words": 2,
+          "coverage": 1.0,
+          "boundary_count": 4,
+          "mean_absolute_error_seconds": 0.24999999999999994,
+          "max_absolute_error_seconds": 0.3999999999999999,
+          "tolerance_seconds": 0.2,
+          "boundaries_within_tolerance": 2
+        },
+        "zero_duration": {
+          "matching_policy": "author supplied IDs; no automatic word matching",
+          "rows": [
+            {
+              "id": "z",
+              "text_equal": true,
+              "signed_boundary_errors_seconds": [
+                0.0,
+                0.0
+              ],
+              "intersection": 0.0,
+              "union": 0.0,
+              "iou": null
+            }
+          ],
+          "matched_words": 1,
+          "reference_words": 1,
+          "coverage": 1.0,
+          "boundary_count": 2,
+          "mean_absolute_error_seconds": 0.0,
+          "max_absolute_error_seconds": 0.0,
+          "tolerance_seconds": 0.2,
+          "boundaries_within_tolerance": 2
+        },
+        "partial": {
+          "matching_policy": "author supplied IDs; no automatic word matching",
+          "rows": [
+            {
+              "id": "w1",
+              "text_equal": true,
+              "signed_boundary_errors_seconds": [
+                0.10000000000000009,
+                -0.09999999999999987
+              ],
+              "intersection": 0.19999999999999996,
+              "union": 0.3999999999999999,
+              "iou": 0.5
+            }
+          ],
+          "matched_words": 1,
+          "reference_words": 2,
+          "coverage": 0.5,
+          "boundary_count": 2,
+          "mean_absolute_error_seconds": 0.09999999999999998,
+          "max_absolute_error_seconds": 0.10000000000000009,
+          "tolerance_seconds": 0.2,
+          "boundaries_within_tolerance": 2
+        }
+      }
+    },
+    {
+      "id": "M17",
+      "passed": true,
+      "observed": {
+        "overlap": {
+          "input_intervals": [
+            [
+              0,
+              30
+            ],
+            [
+              10,
+              40
+            ]
+          ],
+          "sum_duration": 60,
+          "union_intervals": [
+            [
+              0,
+              40
+            ]
+          ],
+          "union_duration": 40,
+          "repeated_duration": 20
+        },
+        "retry": {
+          "input_intervals": [
+            [
+              0,
+              30
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "sum_duration": 60,
+          "union_intervals": [
+            [
+              0,
+              30
+            ]
+          ],
+          "union_duration": 30,
+          "repeated_duration": 30
+        },
+        "selected": {
+          "input_intervals": [
+            [
+              5,
+              12
+            ],
+            [
+              40,
+              45
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "sum_duration": 12,
+          "union_intervals": [
+            [
+              5,
+              12
+            ],
+            [
+              40,
+              45
+            ]
+          ],
+          "union_duration": 12,
+          "repeated_duration": 0
+        }
+      }
+    }
+  ],
+  "passed": 17,
+  "total": 17,
+  "text_pairs": 11,
+  "policy_comparisons": 24,
+  "artifacts": [
+    {
+      "path": "labs/105-speech-recognition/results/transcript-metrics-v1/authored-inputs.json",
+      "bytes": 3665,
+      "sha256": "2d35af739d5175531b9bcc170a7023be84e7fbf8a0c225bd730e7f8ed10b8ea9"
+    },
+    {
+      "path": "labs/105-speech-recognition/results/transcript-metrics-v1/corpus-reports.json",
+      "bytes": 66330,
+      "sha256": "c2f43b7ac8cf4837739e4d6f37dfdf48fa03a4c913dc5f00f5388ba00b2e971e"
+    },
+    {
+      "path": "labs/105-speech-recognition/results/transcript-metrics-v1/exhaustive-oracle.json",
+      "bytes": 68786,
+      "sha256": "88bccc28569a9e64aaa2aae00ba6de126727024bdf176fa47037c5998034e49b"
+    },
+    {
+      "path": "labs/105-speech-recognition/results/transcript-metrics-v1/pair-comparisons.json",
+      "bytes": 66184,
+      "sha256": "a3387ebb3428caf99d44d1bad178faa6eb071350b29b8db0aa8e2bea16985831"
+    },
+    {
+      "path": "labs/105-speech-recognition/results/transcript-metrics-v1/time-and-coverage.json",
+      "bytes": 3467,
+      "sha256": "081f78f89e9e5f9044684d9277c87be585e30bb9bde85283e43b65d54911ff3d"
+    }
+  ],
+  "not_run": [
+    "ASR",
+    "audio/duration measurement",
+    "neural inference",
+    "training",
+    "GPU",
+    "automatic word alignment",
+    "speaker attribution",
+    "performance benchmark"
+  ]
+}
