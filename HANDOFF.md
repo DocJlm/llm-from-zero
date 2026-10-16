@@ -1,22 +1,26 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：完整Goal active。上一批1609已正式接入、验收并推送53f4013d，当前234内容页+7导航，仓库PRIVATE。新批1610《模型怎样发出声音并参与对话》已经完成九节/六题/分层实验设计、两篇原文20页全文与原页图阅读、Lab106 A1十三组执行前规格及作者输入；**尚未实现/运行A1，也没有1610候选或正式正文**。推送不是整章验收，不公开Pages。
+> **2026-10-16续作定位**：完整Goal active。1610《模型怎样发出声音并参与对话》现已完成A1原创实现和一次13/13 CPU核对，以及导语/第1—3节23小节候选；**后六节、六完整答案、A2/B/C/D、全章审校/交互/正式集成仍待**。正式站点保持234内容页+7导航，最后正式1609提交53f4013d；上一已推送研究批为c72e8886，最新提交以git核验。仓库保持私有，不公开Pages。
 >
-> 下一步先读research/speech-generation-intake-acceptance-v1.json、reading/multimodal-speech-generation-intake-design-v1.md、classical-v1.md/JSONL及labs/106-speech-generation/CONDITION_DURATION_SPEC_V1.md/authored-inputs-v1.json。实现A1独立算术/有限差分/CPU autograd核对，首次结果目录condition-duration-v1必须新建，不能根据实跑改预期；再写第1—3节候选。之后完整接读VALL-E/Moshi及选定现代开放实现，闭合后六节/完整资源设计/六答案，再作者审校、交互、正式接入和浏览器验收。语音生成/对话、视频、扩散/流匹配、统一模型、第17编、家族专题、原文和最终公开全部范围保持。
+> 下一步先读research/speech-generation-condition-duration-acceptance-v1.json、reading/multimodal-speech-generation-condition-duration-check-v1.md、course-candidate和intake-design-v1，再完整接读VALL-E/Moshi及实际采用的现代开放实现。先闭合离散码条件因子分解和Lab106 A2输入/预期，推进第4—5节，然后播放/对话/评测及D完整CPU至多GPU设计。A1原结果已冻结，不为恢复重复跑。整书视频、扩散/流匹配、统一模型、第17编、家族/原文和最终公开全部范围保持。
 >
-> 1610拟正式docs/zh-cn/course/16-multimodal/speech-generation-dialogue.md、id course-speech-generation-dialogue/order1610；该文件目前不存在。Lab106目录106-speech-generation目前只有DESIGN、CONDITION_DURATION_SPEC_V1、authored-inputs-v1；无实现/结果。A1的G01—13包括条件均值/高斯混合、整数时长展开与独立矩阵/循环、同长度错位、梯度/有效分母、作者半上取整、F0无声标记、能量定义、teacher forcing递推、严格停止阈值/截断、空平均和拒绝合同。高斯混合不是Tacotron的logistic混合；作者递推与时间值不是模型或硬件实测。
+> 当前候选research/reading/multimodal-speech-generation-course-candidate.md：35520B/SHAb714f11efa8d14969ef3834a614695dac44edcd09d072dff9b2403d9bd7e6dad，第1节6小节、第2节8小节、第3节9小节。215af2初次静态后澄清术语，5d956c最终141公式/32显示、3h2/23h3、5代码块/12表/15来源链接、零warning。code链接README已存在，但正式docs/zh-cn/course/16-multimodal/speech-generation-dialogue.md仍不存在。拟id course-speech-generation-dialogue/order1610，Lab106目录106-speech-generation。
 >
-> 两原文上游缓存.references/multimodal-speech-generation，不提交。Tacotron2 arXiv1712.05884v2/2018-02-16，5页339384B/SHA7609c6af1f6cf7649747a0b28d4fc50e7bf523cd6c9b756bb6791635d5c9c029；fe72d6读p1—2、0db361读p3—5，五原图全看，包含2图4表31参考条目。没有IEEE出版文件比对/上游源码/听音。训练WaveNet用teacher-forced预测Mel对齐真波形；双向文本/postnet未来帧不能凭AR称流式；MOS相近与配对略偏GT分开。
+> 中断前已经落盘两个实现、13/13结果和前两节，属于实际进展；随后的空中断无新增工作。271969/f87741恢复核HEAD=c72e8886和全部原件身份，确认无存活任务需等待；没有把中断当失败而重启实验。此前候选顶部提前写第1—3节但实际只到2，恢复先修正再续写3。fd9e43修9个§被占位符替成反引号的引用标签，最终解析通过。
 >
-> FastSpeech2正式OpenReview piLPYqxtWuA一次403(bf1f8f)，停止请求后采用arXiv2006.04558v8/2022-08-08；15页1273673B/SHAcc63cbd90dbc90107603cd064969f23a9b6b00b986c3bda3c27dc63613147e2a。fd48b3 p1—4、54d483 p5—8、2ccb52 p9—11、6618b5 p12—15全读，15原图全看，4图7表附录A—E/参考均含。不说与2021终版相同。训练真duration/pitch/energy而推理预测；energy对照用真时长；2s训练有Mel辅助/波形短片，推理移除Mel。原附录C逆小波式变量/积分范围/权重约定待采用实现核，不抄成通用逆式；正文指附录D而细节实际在C，图3纵轴Time(frame)与音高语义不符，表2一GPU/batch48与2s附录两GPU/每卡6口径不同。保持疑点，不扩大到无关产品全面审计。
+> Lab106 A1：condition_duration.py225行/11435B/SHAa999f26e44cd21a59fa8c59ee74c5b19d08924bfc65dd7a32be858075ec00ea7；probe349行/17945B/SHA1da763e9e487ff209c0b4355a63ebdd1c7974dfdbd50ae84b13540388207018d。c72e8886冻结规格/输入未改，400de3 AST及结果目录缺失检查，a6dee5确认Python3.13.7/NumPy2.3.5/Torch2.9.1+cpu，无CUDA build。1cd8c6首次一次执行13/13、CPU float64/Torch1线程；report36291B/SHA020c1da5cbe1bde63eb9390c7255271ba93f7b89a1eb89dc5bdf22fc463002c6。authored-inputs副本与arrays.npz保留。
 >
-> 679013保存两源42个PDF/逐页文本/页图身份及20条具体观察；Poppler有Symbol/ArialUnicode显示字体提示，实际20原图已目视，采用内容可辨。抽取双栏错序以原图核；11a252宽搜索/网页合并输出截断不计上游新通读。旧台账检索e2057e没有发现Tacotron/FS2/Moshi/VALL-E专门已读记录。Datawhale仅重新查看DeepCastAgent两音频服务旧ledger并作去重映射，新增唯一全文0；缓存/取消/缺段教学观察不替代TTS原理。旧EnCodec已读预印本/源码复用、正式TMLR对照仍待，不重试旧403/429。
+> A1的条件均值MSE1/2/0；高斯混合0点密度.107981933、±1点.399076111，x1000直接下溢但log有限。d[2,0,3,1]→6帧/归属[0,0,2,2,2,3]，同总长改[1,1,3,1]误差平方和145。展开梯度解析/scatter/Torch一致，中心差分最大差1.397779669787269e-10；有效批次23/18、宏均1.25、错分母.71875、无mask4288.65625，padding梯度0。作者半上取整缩放后总长4≠3；pitch×2为12半音；幅度L2/平方和/均方5/25/12.5。teacher forcing .04 vs自由14/75，停止严格>.5，截断单列，空平均null。G13实跑35拒绝例。afbdd0读13观察（重复大数组省略），2dc65e核NPZ10数组/9有效帧与报告一致，不称终端逐字全文展示report。
 >
-> VALL-E arXiv2301.02111、Moshi2410.00037v2、Qwen3-TTS2601.15621v1及官方QwenLM/Qwen3-TTS目前只入口/摘要/可见检索片段，未取得/通读其正文或源码、未选定D层后端。尤其Qwen non_streaming_mode相关片段只作后续采用源码核查线索，不能当已经验证的本章实现事实。没有下载权重、新环境、训练、语音合成、GPU、真人听感或费用。
+> 术语澄清必须带入后续审校：冻结v1及旧笔记用“无声”描述unvoiced过宽；当前A1只检查F0是否采用及voiced标记，false也可能是听得见的清音，不证明静音。当前正文/README改用“有可用基频/未观测”，check-v1明确说明；没有改冻结spec/input/算法/实跑数据或据此声称清浊音检测完成。新增.venv-speech-generation忽略只供读者环境示例，本轮未创建/安装新环境。
 >
-> 上一批1609状态证据research/asr-integration-v1.json。正式speech-recognition.md108650B/SHAb3db44138d372c72577efa87c9c0f105fa983b29e0a2c47a0b92ed2a6821f5e8，九节59小节/六完整答案/八交互，208公式/72显示。9JS检查、两构建219.19/157.24秒，70浏览器操作、20截图/桌面手机/搜索/阅读通过。Math.log SSR尾位差异只统一计算记录14有效位，原实验不变。Lab105 A1/A2/B1/B2/C全部冻结，D为12材料/9条件设计，无真实模型。1608仅related反链改变。
+> 当前采用原文仍为两篇共20页：Tacotron2 arXiv1712.05884v2/2018-02-16，5页339384B/SHA7609c6af1f6cf7649747a0b28d4fc50e7bf523cd6c9b756bb6791635d5c9c029；fe72d6/0db361全读与五原图。FS2正式OpenReview piLPYqxtWuA一次403停止，改读2006.04558v8/2022-08-08，15页1273673B/SHAcc63cbd90dbc90107603cd064969f23a9b6b00b986c3bda3c27dc63613147e2a；fd48b3/54d483/2ccb52/6618b5全文和15原图。两源42身份/20逐页记录见classical-v1 manifest/reading/JSONL。没有IEEE/ICLR出版文件逐字比对或原训练代码执行。
 >
-> 本轮无新代理；15编的并行独审授权已完成，不扩到16编。所有命令终态，没有预览/浏览器/待轮询句柄，未重跑旧Lab或站点构建。持续有意义批次commit/push到私有原仓库；完整Goal不complete/paused/blocked。下方保留历史迁移记录。
+> 源边界：Tacotron声码器训练用teacher-forced预测Mel；AR不抵消双向文字/postnet未来帧。FS2训练真duration/pitch/energy而推理预测，energy诊断使用真时长；2s训练保留Mel辅助/波形短片、推理移除Mel。原附录C逆小波式变量/积分范围/权重待采用实现核，不抄成通用精确逆式；正文指D而细节在C、图3纵轴Time(frame)、表2与2s附录GPU/batch条件差异已记录。A1不是CWT/MFA/WORLD或原模型复现。
+>
+> VALL-E2301.02111、Moshi2410.00037v2、Qwen3-TTS2601.15621v1/官方QwenLM仓库目前仍只有入口/摘要/可见片段，正文/源码待读，D后端未选。Datawhale本批新增全文0，旧DeepCastAgent两音频服务ledger去重映射保留；阅读服务教程不替代生成原理或扩成产品全面审计。EnCodec正式TMLR对照仍待，采用2022预印本/固定源码，旧403/429不盲重试。
+>
+> 1609完整证据research/asr-integration-v1.json；Lab105 A/B/C冻结，D12材料9条件完整设计，真实模型未运行。当前没有权重下载、音频生成、训练、听感、GPU或费用；没有新16编代理，15编独审授权已完成不自动扩展。所有本轮命令终态，无预览/浏览器/待轮询句柄，未重跑旧实验或站点构建。持续私有commit/push，完整Goal不complete/paused/blocked。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

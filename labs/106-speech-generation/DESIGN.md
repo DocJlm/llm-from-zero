@@ -1,12 +1,12 @@
 # Lab106：从声学目标到持续播放
 
-2026-10-16，接续Lab104/105。完整章节设计见research/reading/multimodal-speech-generation-intake-design-v1.md。本Lab尚未运行；本批只冻结A1规格和作者输入，没有生成模型结果。
+2026-10-16，接续Lab104/105。完整章节设计见research/reading/multimodal-speech-generation-intake-design-v1.md。A1已按冻结规格实现并首次运行13/13通过，证据见README及results/condition-duration-v1；全部是作者算术/CPU算子核对，没有生成模型结果。
 
 ## 交付分层
 
 | 层 | 要验证什么 | 当前状态 |
 |---|---|---|
-| A1 | 条件分布、时长展开/反向、目标来源、有效分母、F0/能量单位、teacher forcing和停止条件 | CONDITION_DURATION_SPEC_V1.md及authored-inputs-v1.json已冻结；实现与执行待完成 |
+| A1 | 条件分布、时长展开/反向、目标来源、有效分母、F0/能量单位、teacher forcing和停止条件 | CONDITION_DURATION_SPEC_V1.md及authored-inputs-v1.json保持原冻结；原创实现13/13通过，含35拒绝例，未跑模型 |
 | A2 | 时间×码本表的排列、条件依赖、延迟占位、有效监督与损失 | 需读VALL-E/Moshi采用源后冻结具体模式；不能先猜上游实现 |
 | B | 块可用、播放缓存、卡顿、中断、旧代际回调和重复包 | 原创事件模拟器待设计/实现；模拟时钟明确不同于硬件日志 |
 | C | 文字/音色/自然度/控制/延迟的材料清单、覆盖与汇总 | 设计/实现待完成，不编真人MOS或听感结论 |

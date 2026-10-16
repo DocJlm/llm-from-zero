@@ -1946,3 +1946,16 @@ bf1f8f取得Tacotron2 v2五页并抽取；fe72d6/0db361全读文字，原图五�
 Datawhale新增唯一全文0，旧DeepCastAgent audio_generator/audio_synthesizer条目及1608映射核对，仅课程观察；不是重新通读源码。VALL-E/Moshi/Qwen3-TTS只入口/摘要/片段，后续全文与固定源码待读，不能从搜索片段采用实现结论。无权重/训练/GPU/合成或云费用。
 
 Lab106创建DESIGN、CONDITION_DURATION_SPEC_V1和authored-inputs-v1，G01—13执行前冻结；实际字段null，无results或实现。下一步按冻结合同实现独立展开/梯度/分母等CPU检查并写第1—3节，再继续完整接读离散码和对话路线。静态身份/条目/空字段检查与本批receipt记录实际范围，不是实验通过；原234+7站点、Lab104/105无重跑。HANDOFF12558B历史尾字节保持，Goal active/私有备份不变。
+
+
+## 2026-10-16：恢复Lab106 A1实跑证据，完成1610前三节候选
+
+实现轮从c72e8886续作，84dfca重读冻结G01—13；原创建condition_duration.py225行和probe349行，400de3 AST/新目录检查，a6dee5确认3.13.7/NumPy2.3.5/Torch2.9.1+cpu。1cd8c6首次一次13/13、exit0，report36291B/SHA020c1da5cbe1bde63eb9390c7255271ba93f7b89a1eb89dc5bdf22fc463002c6。原规格/输入未改、没有按输出回填预期。
+
+该轮中断前已写第1—2节且结果完整；271969/f87741恢复核各身份，没有重跑。afbdd0读全部13组具体观察（省略重复大mask/梯度展示），G05差分最大差1.397779669787269e-10/Torch差0，G06全有效23/18与宏均1.25分开，G13实跑35拒绝例；2dc65e核10NPZ数组与报告/9有效帧/padding梯度0。非真实TTS/MFA/WORLD/CWT/vocoder/听感/硬件结果。
+
+恢复补第3节九小节：R与R转置、同长错位、padding分母、作者时长整数化、F0标记/半音/统计量、能量口径与FS2s训练推理分工。fd9e43修九处引用§被占位替成反引号，先纠正原顶部提前声称第3节再实际补齐。术语审查把unvoiced与静音区分：旧冻结“无声”措辞过宽，当前正文/README改“有可用基频/未观测”并解释可听清音；旧spec/输入/代码/结果保留，check-v1透明记此澄清。未声称检测过清浊音。
+
+最终候选35520B/SHAb714f11efa8d14969ef3834a614695dac44edcd09d072dff9b2403d9bd7e6dad，3节23小节。5d956c静态141公式/32显示、5代码块/12表/15引用零warning；README说明当前实际运行与新目录复验命令，新增虚拟环境忽略但未安装。后六节/六答案/A2/B/C/D/全章审校/交互/正式页仍待；当前234+7站点未重建。
+
+下一步完整接读VALL-E/Moshi及选择的现代源码，按真实证据冻结A2并写第4—5节，再其余范围。Datawhale新增0、无新代理/模型/权重/音频/GPU/费用。HANDOFF历史尾12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持，完整Goal active、持续私有备份。
