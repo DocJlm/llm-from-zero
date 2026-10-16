@@ -1,0 +1,154 @@
+{
+  "schema": "lab106.duplex-cache-check.v1",
+  "scope": "Audited isolated RingKVCache class on CPU, no Moshi network/weights; expected positions are author finite vectors",
+  "source": {
+    "path": ".references/multimodal-speech-generation/duplex-resources-v1/code/moshi/moshi/modules/transformer.py",
+    "bytes": 38159,
+    "sha256": "f5a73d752a5bde1eda2b0b14bebd13fd81db81017d361782a07164580a687622"
+  },
+  "cases": [
+    {
+      "id": "K01",
+      "respect_exec_mask": true,
+      "capacity": 3,
+      "steps": [
+        {
+          "value": 10,
+          "expected_positions": [
+            0,
+            -1,
+            -1
+          ]
+        },
+        {
+          "value": 11,
+          "expected_positions": [
+            0,
+            1,
+            -1
+          ]
+        },
+        {
+          "value": 12,
+          "expected_positions": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "value": 13,
+          "expected_positions": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "value": 14,
+          "expected_positions": [
+            3,
+            4,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K02",
+      "respect_exec_mask": false,
+      "capacity": 3,
+      "steps": [
+        {
+          "value": 20,
+          "expected_positions": [
+            0,
+            -1,
+            -1
+          ]
+        },
+        {
+          "value": 21,
+          "expected_positions": [
+            0,
+            1,
+            -1
+          ]
+        },
+        {
+          "value": 22,
+          "expected_positions": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "value": 23,
+          "expected_positions": [
+            3,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K03",
+      "respect_exec_mask": true,
+      "capacity": 3,
+      "steps": [
+        {
+          "value": 30,
+          "reset_before": false,
+          "expected_positions": [
+            0,
+            -1,
+            -1
+          ]
+        },
+        {
+          "value": 31,
+          "reset_before": false,
+          "expected_positions": [
+            0,
+            1,
+            -1
+          ]
+        },
+        {
+          "value": 32,
+          "reset_before": false,
+          "expected_positions": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "value": 99,
+          "reset_before": true,
+          "expected_positions": [
+            0,
+            -1,
+            -1
+          ]
+        },
+        {
+          "value": 100,
+          "reset_before": false,
+          "expected_positions": [
+            0,
+            1,
+            -1
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "batch1/head1/dim1; T1 only",
+    "no async batch/pause, multi-token append, attention kernel, whole LM or GPU checked"
+  ],
+  "actual_results": null
+}

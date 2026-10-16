@@ -161,11 +161,19 @@ python -X utf8 labs/106-speech-generation/frontend_plan_probe.py --out labs/106-
 
 继续完整D设计时采用该明确训练合同和执行门槛，分布式实跑保留待验证；不需要反复重试已知不可用的后端。固定来源范围见training-primary-v1阅读台账，Qwen论文仍未通读。
 
+## D完整实验设计与第9节
+
+[D_SPEC_V1.md](D_SPEC_V1.md)给出CPU、单GPU、多副本、参考/风格、微调/DDP与真实双工的完整材料和计时合同；d-materials-v1.json有61条原创文字及六个对话脚本，d-plan-v1.json有583个主计划项与120个D08评价项，实际字段均为空。1260个TTS输出槽属于计划，不是实跑。数据/条件冻结在cc4159，设计336项关联/算术/保护检查由2b613e确认通过。
+
+[DUPLEX_RUNTIME_V1.md](DUPLEX_RUNTIME_V1.md)说明当前固定Moshi e6a55d27/0.2.13与英语模型2bfc9ae6的本地资产和启动/尾部/重连边界，duplex-assets-v1.json报告三资产15760697814B，未下载权重。0db4c7提取两个缓存类首次3/3、14追加步通过；results/duplex-cache-v1是CPU小边界结果，非模型或设备结果。
+
+候选第9节十二小节已写，九节共88小节；静态v9核334公式/84显示、46表及链接。D_SPEC末页保留冻结时“第9节待写”的制作定位，本批随后已写候选，正式1610仍未接入。六解答、全章审校/交互/正式集成继续；真实适配和模型运行仍须另按设计验收，旧Gloo失败保持。
+
 ## 来源与后续
 
-D当前起点见REAL_MODEL_INTAKE_V1.md与resource-candidates-v1.json：Kokoro/Misaki 0.9.4与Qwen0.1.1采用固定代码SHA及五个固定模型仓库SHA，只获取文字/配置/元数据，没有下载权重。33文件文字全读、4局部、8字节重复映射、1未读，范围在research/reading/multimodal-speech-generation-resources-primary-v1.md/.jsonl及同名manifest。
+前期D选型起点见REAL_MODEL_INTAKE_V1.md与resource-candidates-v1.json：Kokoro/Misaki 0.9.4与Qwen0.1.1采用固定代码SHA及五个固定模型仓库SHA，只获取文字/配置/元数据，没有下载权重。33文件文字全读、4局部、8字节重复映射、1未读，范围在research/reading/multimodal-speech-generation-resources-primary-v1.md/.jsonl及同名manifest；其后的完整D设计见上节。
 
-采用前已确认：Qwen0.6B包装器忽略instruct，三个generate方法不是增量PCM接口；原SFT文字嵌入缺少推理使用的投影，0.6B的2048/1024维度不合。Kokoro的分块与Misaki的前端回退也需显式控制。d0c51d只核静态配置/AST与元数据字节，不是运行失败或修复成功记录。D还需前端资产、作者适配、小规模接口/梯度核对、真实流式双工路线与最终完整材料/资源步骤，不能将本起点称D已验收。
+采用前已确认：Qwen0.6B包装器忽略instruct，三个generate方法不是增量PCM接口；原SFT文字嵌入缺少推理使用的投影，0.6B的2048/1024维度不合。Kokoro分块与Misaki回退需显式控制。d0c51d只核静态配置/AST/资产字节，后续训练目标与前端、双工小检查各有独立记录；完整D方案现已落盘，真实适配与模型执行仍未验收，不将选型说明或作者检查当模型成功。
 
 Tacotron2 arXiv v2五页、FastSpeech2 arXiv v8十五页全文/原图的身份与实际观察在research/manifests/multimodal-speech-generation-classical-v1.json及reading同名记录。FS2正式会议版对照仍待；原文小波逆式的疑点不由本A1实验解决。
 
@@ -179,4 +187,4 @@ W3C Web Audio 2021-06-17推荐标准仅选读currentTime、baseLatency、outputL
 
 第8节另读Rosenberg等Interspeech2017正式五页与Pine等SSW2025正式七页文字/原图/参考，见quality-primary-v1台账。采用听者/句子因素和用途/位置诊断；不直接复现秩校正、按一致性删听者、合议或模型评分工具。五页既有评测仅定点复核，不再计全文。
 
-完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—8节76小节仍是候选；A2提供有限表核对，B提供作者事件轨迹，C提供完整清单与评价汇总核对。第9节/D完整设计、六答案与全章审校/交互/集成仍待，并非已公开的成品站点。
+完整章节拟为1610《模型怎样发出声音并参与对话》，当前九节88小节候选已写；A1/A2提供有限数学/算子核对，B提供作者事件轨迹，C提供评价汇总，D给完整模型实验设计和资源/材料/计时合同。六份完整解答、全章审校/交互/正式集成仍待，模型/设备/听者执行范围另记，并非已公开的成品站点。

@@ -1,4 +1,24 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17）**：完整Goal active。本批完成D完整实验方案/原创材料/分配，以及第9节十二小节候选；全章现为九节88小节。48268b核父03354f6b603c381b8ad6a3a0be9e0c75f7a801e5=origin/main且洁净。持续私有备份，不公开Pages；无模型/前端权重下载、依赖安装、音频生成、真人录音或GPU费用。
+>
+> **下一步**读research/speech-generation-d-design-acceptance-v1.json、reading/multimodal-speech-generation-d-chapter-check-v1.md及labs/106-speech-generation/D_SPEC_V1.md。优先补六份完整解答，再做全章语义/来源/算术审校、交互及正式1610接入。D方案已给完整材料/资源/计时/失败合同；真实前端/Qwen/Moshi适配与GPU/设备/听者、DDP恢复仍是未验收的执行项，不能伪称结果，也不把本书实验设计扩大成当前系统修复。全书视频/扩散/统一模型/第17编、家族/原文与最终公开继续，不缩小Goal。无新增16编代理授权。
+>
+> 第9节由4df5f0写入，f64da2严格静态v8通过；a8a198复读正文/设计后，7a0b80把两处声音使用写成方案要求并替换泛化收束，得最终v9。候选138136B/SHAbe7adbf05ad10d00880e0bd03ea4626222e777564e3940b708e48b8d3f0c8530，九节88小节、334公式/84显示、10代码块/46表/63正文外链、16来源、2先修/5相关/3内链。前八节内容保留，仅追加分隔空行；正式1610未创建，241正式页（234内容+7导航）/最后正式1609提交53f4013d不变。无构建/浏览器或全章/独立审阅声明。
+>
+> cc4159冻结D_SPEC_V1.md20426B/SHAf8b954d3b35af51ba7d0203fb4d4df4c08d8c156e6bfb59462345e4091f478fb；d-materials-v1.json31065B/SHAa2bfa5edceaa9986ac8e971b778249c069ee5f28cc86a4eee14b26a8d3efa3f4；d-plan-v1.json356408B/SHA091c2714342f8261a6b7e05c94e06e56eec1180ad2c52960184e3b8a20933c1c；duplex-assets-v1.json2494B/SHAe7a211527360b8327766fb6c24ea8df0a09b4571116a60ab6eccac37ae4d485b。冻结SPEC末页仍保留当时第9节待写的制作定位，随后候选已写；不回填旧原件。
+>
+> 61原创文字=20TTS+2参考+25训练+6验证+8测试，另6对话脚本；T11/T12同源长文662/600码点。583主项：D01六、D02 150、D03 54、D04 60调用96请求、D05 72、D06 192、D07九负载各64请求、D08四作业、D09三作业、D10 33会话；D08另120评价槽。1260为已列TTS输出槽，不是实跑次数，所有audio/actual为空。训练全局batch8且25条，短末批不复制凑数。16e864的session86449经2b613e终态，336设计关联/算术/CLI检查通过；receipt44034B/SHA998245662e7d806e583fb394abbbc8962513755d0ae0132ced46bcc148f63ffa。
+>
+> 当前Moshi代码e6a55d2722a65870ef52a6c9f6ecfc0e90f38362（2026-05-16）/声明0.2.13，模型kyutai/moshiko-pytorch-bf16@2bfc9ae6e89079a5cc7ed2a68436010d91a3d289。0ecd4b取API/树/选定文字终态成功；dac36e补三源码/许可后CC-BY txt403终态，37a639登记三成功及失败，不重试txt；官方legalcode.en网页63—163全部条款读，无本地快照/SHA。f6f359落duplex-resources-v1 manifest/reading/JSONL，15缓存全在.references。五新全文文字、三代码局部、两重复MIT、两元数据与一树清单、一个网页许可正文；无新论文/Datawhale全文/媒体。
+>
+> 三二进制只取上游LFS元数据：主15375500136B、Mimi384644900B、文字tokenizer552778B，合15760697814B；未下载。模型英语主范围，U06中文另作范围诊断。新版host实际传入监听、首输入帧忽略/reset、warmup无条件CUDA同步，不能从--device cpu称CPU服务已支持；from_hf_repo本地路径仍先取缺失配置，设计直接CheckpointInfo本地构造；默认dist.tgz不进固定资产。kind0/1/2无generation/cancel，整会话lock、关闭未证明flush，作者stop_reset丢历史。U04 37尾样本是Opus前源PCM，不猜服务器解码尾长。
+>
+> 0a2ea1冻结duplex-cache-inputs-v1.json3135B/SHA3392b8decab119d6671b6f9a5c3ff00dbc474c2ddf31294419cdff2aacffe070；0db4c7全文读/编译88行4150B/SHA93d327c5c29f288f7740586e946c6e0aad0181e62246598c27fcb75e19935985的duplex_cache_probe.py并首次3/3。仅提取KVCacheResult/RingKVCache类，CPU float64单流14追加步含reset，respect_exec_mask真/假；未含异步batch、多token、完整注意力/Mimi/LM/GPU。源码新last_offset/delta<=0已替换历史疑点，物理槽和值对位支持有限检查，不修改旧快照结论。
+>
+> results/duplex-cache-v1原报告/输入保存，后续三个CLI保护已核且原结果不变；完整身份在D设计验收收据。第9节KV数组例2×1×32×3000×4096×2=1572864000B只是组成项，局部均值例3对全局7/2，均在设计检查核算。旧A1/A2/B/C/前端和training-v1/Gloo失败均未重跑或改写。无待轮询句柄；下方为此前历史定位。
+
+## 此前训练批次定位（历史记录）
+
 > **最新续作定位（2026-10-17）**：完整Goal active。本批推进Lab106 D训练目标与适配设计，部分CPU核对完成但真实DDP/恢复失败未验收。5124b3核父4fbceba47524599fab9fbf2153413cc4737f633d=origin/main且洁净；持续私有备份，无公开Pages、模型/前端权重下载、依赖安装或GPU费用。
 >
 > **下一步**读research/speech-generation-training-acceptance-v1.json、labs/106-speech-generation/TRAINING_ADAPTATION_V1.md和TRAINING_RUN_V1.md。训练合同与源码问题已明确，接着落实完整D接口/原创材料/分配/资源/计时说明，固定真实流式双工路线，再写第9节。Gloo失败不阻塞实验设计写作，不反复重试同一不可用后端，不把任务扩成系统修复；真实DDP和恢复保留未验证。CPU真实前端依赖闭包/接入与Qwen真实适配仍待，随后六答案/审校/交互/正式1610及全书范围保持。
