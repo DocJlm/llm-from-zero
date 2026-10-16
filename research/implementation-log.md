@@ -1776,3 +1776,16 @@ README/CONTRACT/EVALUATION及阶段记录已更新。候选扩1—7，46386B/SHA
 02e7da接收340文件/277身份、98保存编码逐数组shape/dtype/hash、原freeze/69报告不变、23与bridge结果、2AST/4文档Python块/32相对链接。acceptance77306B/SHAb37b2cc0f682479a58dab601a5e102571631c13aabf09587cd3e7aef005b53e9。下一步完整候选作者审校、交互/数据、正式1607接入与构建浏览器；不从第8节重复写作。不把可选预训练/GPU未跑作为完成实验设计的阻塞。
 
 旧实验、上游探针与阅读不重跑，新Datawhale唯一全文0，无权重下载/随机或预训练模型/forward/generate/API/GPU/真实多卡，无网站构建/浏览器，网站仍231+7。所有工具终态含33901。15编审阅已完成、16编无新代理范围。a4a240核PRIVATE/main，持续私有提交push；全书Goal保持完整active未complete。HANDOFF历史尾部SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+
+
+## 2026-10-16：1607作者审校、七交互与本地网页验收
+
+承接ff8cf5e1，c0475b/0784fe/6f6070完整读九节六解答，修正p=0 Recall、相同像素图序、裁判错题不相交、新对话非统计独立四处边界。使用frontend-design沿用既有VitePress风格，新VisualEvidenceLab七模式与可追溯数据导出；31原创PNG按字节复制，增加可见内容alt，数据pre可键盘滚动。76aaf6核24解析/4描述表/4二分类边界、108组覆盖及Vue编译。最终数据473511B/SHA70ce793b82a6e977827eeea358c98aa3338391b571975d5cce619c17ff38bd6a，59来源。1606仅related新增1607。
+
+正式1607为65536B/SHAbbaf489f648f44967b5d915898cfb033686a91ac2f110490a395419213ddd40d，候选65950B/SHA647c8af337b12a1830b34bcb42436d96e4eb1d7af080df80a89c0999ca0c12d2只多维护行。九节/六解答/七交互正式接入。两构建14ec58/39616→952baa，2d4cc2/5270→4bb5cc，均exit0/232+7，285.77/190.24秒；后者因accessibility改动，只有既有chunk警告。
+
+浏览器72对照、5见证、4描述、12旧解析及整数/0正例/unknown、4审阅例、9预算、108问题组通过。最终1440×1000/390×844无根/组件横溢出，15公式7显示式正尺寸、6解答展开。最终14处超宽内容真实ArrowRight及raw数据ArrowDown移动通过。第一次数值args被工具当UID报No snapshot，修正后验；第一次dark省略viewport重置1442×732，显式手机重验通过。copy按钮写入状态成功，但完整readText未返回而终止cell722；cell723后完成并保存UI与键盘证据，不宣称剪贴板逐字回读。收藏刷新/1606往返/标题和正文搜索/点击6.4通过，取消测试收藏。最后无控制台error/warn，7PNG原字节保存含1诊断图。
+
+b9f658源码接收1951B/SHA45b6c843fa5151065ba527a933e61402af5599d83bdb5a2d74aa515b7d1b2c55；8850a2最终integration6712B/SHA2ee060505fb066130908a44a862fc7589803c6e98f037ad7d3662787d2e58581绑定现有文件/构建/浏览器/截图/Lab链接。预览1798已63480d exit1正常停止，4297零监听；page3关、page1保留，构建/exec全部终态。旧Lab和论文/processor不重跑，无新Datawhale唯一全文、模型/权重/GPU/API/真实多卡。
+
+下一步第16编音频/语音表示起步，拟1608与Lab104；5e580d实查labs/104-audio-inputs不存在，先清点相关既有阅读和一手来源再冻结规格，不寻找不存在实现。扩散/流匹配/图像视频、第17编及家族/通读/最终发布缺口仍保留。15编已独立审阅，16编无新代理范围。仓库仍PRIVATE/main，持续私有同步，全书Goal active未complete。HANDOFF仅替换顶部，历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。

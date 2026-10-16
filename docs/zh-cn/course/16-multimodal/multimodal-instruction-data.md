@@ -13,6 +13,7 @@ prerequisites:
     title: 视觉特征怎样接到语言模型
     link: /zh-cn/course/16-multimodal/visual-language-connectors
 related:
+  - course-visual-evidence-evaluation
   - course-image-inputs
   - course-image-text-alignment
   - course-data-splits-generalization
