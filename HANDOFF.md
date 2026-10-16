@@ -1,10 +1,18 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：完整Goal active。本批完成Lab106 C原创实现，a5b045首次12/12含26拒绝；另2ab797冻结七项边界后d17ff1首次7/7。主代码与原12组未改未重跑。1610仍导语与第1—8节共76小节候选，**第9节/D完整实验设计、六完整答案、全章审校/交互/正式集成仍待**。A1/A2/B原件保持。本批无新增正文或上游阅读。ad5864核父86bc86060e08b67d088ffbe80b2ba6d6cdc9bf84=origin/main且洁净，ba21a6核PRIVATE/main；最新提交以git核验。持续私有备份，不公开Pages。
+> **2026-10-16续作定位**：完整Goal active。本批完成Lab106 D首批固定实现/模型资产研究，33文件全文文字、4局部、8重复配置映射、1下载未读，缓存60文件；没有权重/前端模型下载或上游执行。形成resource-candidates-v1.json及REAL_MODEL_INTAKE_V1.md的D01—D10起点，**D完整设计/适配核对、第9节、六答案和全章审校/交互/正式集成仍待**。A1/A2/B/C及补充结果保持。9320b1核父0b392295a66b13873d86cf5f802ce46fe5bb8727=origin/main且洁净，45aba9核PRIVATE/main；持续私有备份，不公开Pages。
 >
-> 下一步读research/speech-generation-quality-acceptance-v1.json、reading/multimodal-speech-generation-quality-check-v1.md、course-candidate和intake-design-v1，**推进第9节与D完整资源方案**。先核当前官方候选的模型/codec/文字前端、权重资产/许可/固定版本及CPU与GPU实际支持，再确定原创中英/长短句/数字/韵律/干预材料、预处理、随机种子、资源与计时协议。Qwen3-TTS仍只入口/摘要/片段，不能称已读或已选后端。默认不下权重、不租GPU；单卡/多卡独立请求、模型并行、微调训练分别设计。之后六答案和全章审校/交互，整书视频、扩散/流匹配、统一模型、第17编、家族/原文及最终公开范围保留。
+> 下一步读research/speech-generation-resource-intake-acceptance-v1.json、reading/multimodal-speech-generation-resources-primary-v1.md/.jsonl、labs/106-speech-generation/REAL_MODEL_INTAKE_V1.md。**先限定核本书采用路径的前端资产/无截断适配与Qwen训练投影、mask/loss、DDP和恢复；再固定真实流式/双工路线、完成D材料与执行矩阵，写第9节。** 不扩张无关上游审计，不拿README标题或参数名当实现能力。Qwen技术报告仍未通读；若采用论文理论/实验须另实际读。默认无权重下载/GPU费用/真人音频。全书视频、扩散/流匹配、统一模型、第17编、家族/原文及最终公开范围继续。
 >
-> 候选research/reading/multimodal-speech-generation-course-candidate.md119169B/SHAff86c999ce086d9f5424f80a36451e84c9507bef2d28343f2b5175a723a4645f。b10d55核仅制作状态改变，读者正文与父逐字一致；沿用406ccf的8节76小节、311公式/81显示、10代码块/44表/57外链、2先修/5相关/3内链零warning静态。本批不构建/浏览器验收；正式1610仍不存在，234内容页+7导航、最后正式1609提交53f4013d保持。
+> 候选119156B/SHA9f82d631542da1acccf9dc3e8aaffeeb6e51e977517b898989554fcaddae84bb。5a52a6核只改制作状态，前八节读者正文与父逐字相同；沿用406ccf的8节76小节、311公式/81显示、10代码块/44表/57外链、2先修/5相关/3内链零warning。正式1610不存在，234内容页+7导航/最后正式1609提交53f4013d保持，未构建或浏览器验收。
+>
+> 本批来源缓存.references/multimodal-speech-generation/resources-intake-v1：7a348b API取代码HEAD/四模型，ab2257取树；12d120的session97035经ad1d53活跃、5676e3成功，39文字文件397618B。e9c1a7的session26533补1.7B Custom/Misaki，19bc63成功。两个句柄均终态。373b88生成resources-primary-v1 manifest/reading：46内容文件（33全读文字/4局部/8字节重复/1未读）及60缓存身份；README媒体未看听，Qwen论文/Datawhale新增全文0。原fetch下载未读状态保留历史，不回填。
+>
+> 固定代码Qwen022e286b98fbec7e1e916cb940cdf532cd9f488e（包0.1.1/transformers4.57.3/accelerate1.12.0）、Kokorodfb907a02bba8152ca444717ca5d78747ccb4bec、Misakifba1236595f2d2bf21d414ba6e57d25256afada3（均0.9.4）。模型：Kokoro zh01e7505bd6a7a2ac4975463114c3a7650a9f7218，Qwen0.6Custom85e237c12c027371202489a0ec509ded67b5e4b5、0.6Base5d83992436eae1d760afd27aff78a71d676296fc、1.7Custom0c0e3051f131929182e2c023b9537f8b1c68adfe、1.7Basefd4b254389122332181a7c3db7f27e918eec64e3。所选二进制字节Kokoro328294612（主+zf_001/af_maple），Qwen2493919668/2511637364/4515695644/4539706836均含speech_tokenizer。仅上游元数据，非本地二进制校验/峰值内存。candidates8679B/SHAe5eb8b364ca8ce698ca24de115075ad12828f54ad60dabd06b4a07d6979d421b。
+>
+> 采用发现：Qwen0b6清空instruct，小Custom卡相反说法不采用；三个generate完整codes→decode→wavs，non_streaming_mode=False并非真流式。模型/processor/内部cached_file参数传递不同，最终用完整本地快照；EOS在高层被裁，结束原因需适配记录。配置24k/1920=12.5步/秒，名字12Hz或position_id13不代替音频时钟。训练脚本未用推理的学习text_projection，0.6Base文本2048/声码1024相加不合；1.7同2048也不是跳过投影等价。ref_mel需24k且直接cat，language字段没进入训练拼接，导出缺完整恢复状态，多GPU必须核包装forward/梯度/有效分母，不凭Accelerator认定可用。d0c51d仅配置/AST/算术，receipt4733B/SHA0e57ec69bad37f5891857023cdf66b5b92b7b89baae1ddb02a5af6e0a13ac2fc；没有运行失败或修复成功证据。
+>
+> Kokoro可显式CPU/共享模型/本地资产，但块级yield且长块有510音素截断，词表外音素过滤；400字符不是硬上限。Misaki无en_callable时中文夹英语变unk，英文spaCy可能自动下载，espeak fallback缺失会加载BART并自行选CUDA；需前端全资产、无截断/缺失核对。Qwen/Kokoro根Apache文字已读，Misaki仅元数据许可声明未读根LICENSE；模型许可为卡声明，训练数据法律/费用宣传不采用。5a52a6完整读D起点，未验收完整D。
 >
 > C冻结原件保持86bc8606：QUALITY_COVERAGE_SPEC_V1.md8140B/SHA1dae7e64b9843ffd3f55417a1d3f2719b62e26cceb287835e7e6704f426d96ac；quality-coverage-inputs-v1.json24820B/SHA76b1acf85512a09d1ac9c3cae8a3f122478944d330385fbbdbbe73d840d8c00c。12材料、24首轮槽位/23有记录/22已开始、25总记录含2重试，16评分槽/9作者值；actual_results仍null，真实程序结果另存。旧aa9294的41条材料核对不回写为运行。
 >
@@ -64,7 +72,7 @@
 >
 > Tacotron2v2五页/FS2v8十五页此前文字与原图全读，classical-v1 manifest/reading记录42身份/20观察。FS2会议版403、EnCodec正式TMLR对照未完成；不盲重试旧403/429。FS2附录C逆式/轴/资源疑点不由A1解决。Qwen3-TTS2601.15621v1仍仅入口/摘要/片段，D后端未选。Datawhale本批新增全文0，旧DeepCastAgent映射保持；不因已读工具教程扩张本书范围。
 >
-> 1609完整证据research/asr-integration-v1.json，Lab105 A/B/C冻结、D12材料9条件设计无模型。当前命令终态，无预览/浏览器/待轮询进程；无新16编代理、权重/真人音频/GPU/云费用。本批执行C作者表统计程序；A1/A2/B及上游程序未执行，Datawhale/上游新增阅读0。持续私有commit/push，Goal不complete/paused/blocked。下方保留历史迁移记录。
+> 1609完整证据research/asr-integration-v1.json，Lab105 A/B/C冻结、D12材料9条件设计无模型。当前无预览/浏览器/待轮询进程；无新16编代理、依赖安装、模型/前端权重、真人音频/GPU/云费用。本批只执行来源下载、配置/AST和元数据算术，上游与A1/A2/B/C均未执行。持续私有commit/push，Goal不complete/paused/blocked。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

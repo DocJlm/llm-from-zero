@@ -1,6 +1,6 @@
 # Lab106：从声学目标到持续播放
 
-2026-10-16。A1与A2各完成首次13组作者算术/CPU算子核对；B首次15组事件核对及另行冻结的14项边界检查也已通过。C首次12/12（含26拒绝项）与另行冻结的7项边界检查已通过，原件与结果分别保存。D真实模型完整资源设计仍待。这些检查验证声明的数值与程序合同，不代表整个语音章节或模型验收。
+2026-10-16。A1与A2各完成首次13组作者算术/CPU算子核对；B首次15组事件核对及另行冻结的14项边界检查也已通过。C首次12/12（含26拒绝项）与另行冻结的7项边界检查已通过，原件与结果分别保存。D已完成一批固定候选/接口阅读，完整资源设计与适配核对仍待。这些检查验证声明的数值与程序合同，不代表整个语音章节或模型验收。
 
 ## A1实际做了什么
 
@@ -138,6 +138,10 @@ python labs/106-speech-generation/quality_boundaries_probe.py --output labs/106-
 3d6c25核两个CLI分别拒绝已有目录、仓库外路径和Python -O；六次均在统计前拒绝，原六产物SHA未变。冻结与实际接收分别见research/speech-generation-quality-spec-acceptance-v1.json及speech-generation-quality-acceptance-v1.json。本C是有限作者合同，未做真人MOS、统计显著性、识别器/说话人模型或设备测试，不称覆盖所有可能数据。
 
 ## 来源与后续
+
+D当前起点见REAL_MODEL_INTAKE_V1.md与resource-candidates-v1.json：Kokoro/Misaki 0.9.4与Qwen0.1.1采用固定代码SHA及五个固定模型仓库SHA，只获取文字/配置/元数据，没有下载权重。33文件文字全读、4局部、8字节重复映射、1未读，范围在research/reading/multimodal-speech-generation-resources-primary-v1.md/.jsonl及同名manifest。
+
+采用前已确认：Qwen0.6B包装器忽略instruct，三个generate方法不是增量PCM接口；原SFT文字嵌入缺少推理使用的投影，0.6B的2048/1024维度不合。Kokoro的分块与Misaki的前端回退也需显式控制。d0c51d只核静态配置/AST与元数据字节，不是运行失败或修复成功记录。D还需前端资产、作者适配、小规模接口/梯度核对、真实流式双工路线与最终完整材料/资源步骤，不能将本起点称D已验收。
 
 Tacotron2 arXiv v2五页、FastSpeech2 arXiv v8十五页全文/原图的身份与实际观察在research/manifests/multimodal-speech-generation-classical-v1.json及reading同名记录。FS2正式会议版对照仍待；原文小波逆式的疑点不由本A1实验解决。
 

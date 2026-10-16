@@ -2060,3 +2060,14 @@ ad5864核86bc8606=origin/main且洁净，上一批第8节/C冻结为实际进展
 审读定位原材料未触发七分支，2ab797先冻结quality-boundaries-inputs-v1.json7803B/SHA5057136712c5e5b350eee050ad5b2322ade7c11019e5451aa2a4ca7501dd980f及收据；新增84行4213B补充probe，b4a132全文读/编译，d17ff1首次7/7。report64854B/SHAd7e835160a8e5b45fe865623e2ad085b03b333d1f1259163a1196bfa2c4b0d99，records325826B/SHA8f7077bbbfaf784c51600edb5ddd3544a1c8a26089451759e7e6042a2be4c87e；不可评/全缺/空参考/全平局/零时刻/相邻/跨尝试配对均核对，主代码与原12结果未改未重跑。
 
 3d6c25两CLI共六保护入口拒绝通过，原六产物身份不变，未启动统计；旧规格/输入/41材料核对不回写。b10d55核候选只改状态、读者正文与父逐字一致，119169B/SHAff86c999ce086d9f5424f80a36451e84c9507bef2d28343f2b5175a723a4645f，沿用406ccf静态。README/DESIGN/制作路线/检查笔记/HANDOFF更新，历史12558B尾保持。ba21a6核PRIVATE/main，下一步第9节/D完整资源方案，再六答案/全章与整书余项；234+7站点未构建公开，本批上游/Datawhale新增0，无代理/权重/真实音频/GPU/费用，Goal active。
+
+
+## 2026-10-16：Lab106 D真实候选与固定接口初读
+
+9320b1核0b392295=origin/main且洁净，上一批C首次12/12与另7边界已推送为实际进展。本批7a348b取两代码HEAD/四模型元数据，ab2257代码树，12d120下载session97035经ad1d53活跃再5676e3终态成功；e9c1a7补1.7Custom/Misaki session26533经19bc63终态成功。没有因观察超时重启下载。缓存60文件均.references排除，没有模型/前端权重或音频。
+
+04b0a9/36a3ac读模型卡与包/微调说明；a49096/c4ec09读Kokoro实现与Qwen数据准备/SFT；061d4d读训练dataset与Base配置；a6be6d/498333读完整Qwen推理包装；fa44db/cb7cf6/1e4ab5读限定core、tokenizer包装/processor/示例；2acb20根许可证与配置；fe4178/6773d0读Misaki所选范围和大Custom配置/卡片段。373b88落33全文文字/4局部/8重复/1未读的46内容台账、60身份；README媒体未看听，Qwen报告未通读，Datawhale/论文新增全文0。
+
+d0c51d固定五模型/三代码版本与所选二进制元数据，candidates8679B/SHAe5eb8b364ca8ce698ca24de115075ad12828f54ad60dabd06b4a07d6979d421b，静态收据4733B/SHA0e57ec69bad37f5891857023cdf66b5b92b7b89baae1ddb02a5af6e0a13ac2fc。关键采用变化：0.6Custom忽略instruct、Qwen包装器不真流式、EOS/加载版本需适配；SFT未应用文字学习投影，0.6B2048/1024形状不合，1.7B同维也不等路径相同；DDP/恢复待核。Kokoro截断/词表过滤与Misaki英语fallback自动资产/设备、中英混合需显式处理。不采用模型卡训练数据法律或费用宣传。
+
+REAL_MODEL_INTAKE_V1.md列CPU至多GPU及双工D01—D10制作起点，5a52a6完整审读，尚非完整D或第9节；下一步限定前端资产、训练投影/mask/loss/DDP/恢复和真双工路线，再最终材料与执行步骤。5a52a6核候选只改状态、读者正文与父逐字一致，119156B/SHA9f82d631542da1acccf9dc3e8aaffeeb6e51e977517b898989554fcaddae84bb，沿用406ccf静态。README/DESIGN/路线/HANDOFF更新，12558B历史尾保持；45aba9核PRIVATE/main，234+7站点未构建公开，A1/A2/B/C不改重跑，无新代理/权重/模型/真实音频/GPU/费用，完整Goal active。
