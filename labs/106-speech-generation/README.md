@@ -47,4 +47,6 @@ python labs/106-speech-generation/condition_duration_probe.py --output labs/106-
 
 Tacotron2 arXiv v2五页、FastSpeech2 arXiv v8十五页全文/原图的身份与实际观察在research/manifests/multimodal-speech-generation-classical-v1.json及reading同名记录。FS2正式会议版对照仍待；原文小波逆式的疑点不由本A1实验解决。
 
-后续各层先补具体采用源，再冻结其完整输入、预期和运行条件。完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—3节仍是候选；并非已公开的成品站点。
+VALL-E arXiv v1十六页文字与原页图已读，记录见research/reading/multimodal-speech-generation-valle-v1.md及同名JSONL。Moshi v2仅下载抽取，正文0/67已读；两者身份和不同状态在research/manifests/multimodal-speech-generation-codec-lm-v1.json。
+
+后续各层先补具体采用源，再冻结其完整输入、预期和运行条件。完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—4节仍是候选；第4节的4×3声码表是作者手算例，A2未冻结或执行。并非已公开的成品站点。

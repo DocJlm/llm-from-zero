@@ -1,26 +1,26 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：完整Goal active。1610《模型怎样发出声音并参与对话》现已完成A1原创实现和一次13/13 CPU核对，以及导语/第1—3节23小节候选；**后六节、六完整答案、A2/B/C/D、全章审校/交互/正式集成仍待**。正式站点保持234内容页+7导航，最后正式1609提交53f4013d；上一已推送研究批为c72e8886，最新提交以git核验。仓库保持私有，不公开Pages。
+> **2026-10-16续作定位**：完整Goal active。1610《模型怎样发出声音并参与对话》现有导语与第1—4节33小节候选；Lab106 A1一次13/13 CPU核对保持冻结。**后五节、六完整答案、A2/B/C/D、全章审校/交互/正式集成仍待**。正式站点仍234内容页+7导航、最后正式1609提交53f4013d。上一批eaa74eba已同步，当前批最新提交以git核验；3d04f3确认原仓库PRIVATE/main，不公开Pages。
 >
-> 下一步先读research/speech-generation-condition-duration-acceptance-v1.json、reading/multimodal-speech-generation-condition-duration-check-v1.md、course-candidate和intake-design-v1，再完整接读VALL-E/Moshi及实际采用的现代开放实现。先闭合离散码条件因子分解和Lab106 A2输入/预期，推进第4—5节，然后播放/对话/评测及D完整CPU至多GPU设计。A1原结果已冻结，不为恢复重复跑。整书视频、扩散/流匹配、统一模型、第17编、家族/原文和最终公开全部范围保持。
+> 下一步读research/speech-generation-valle-acceptance-v1.json、reading/multimodal-speech-generation-valle-chapter-check-v1.md、valle-v1.md/JSONL与course-candidate、intake-design-v1，**接读Moshi arXiv2410.00037v2的67页正文/附录及原图**，再选实际采用的现代开放源码。先依据真阅读冻结Lab106 A2排列/依赖/延迟占位/监督合同并推进第5节，再播放/对话/质量/资源设计。A1原结果不为恢复重跑。整书视频、扩散/流匹配、统一模型、第17编、家族/原文和最终公开范围保持。
 >
-> 当前候选research/reading/multimodal-speech-generation-course-candidate.md：35520B/SHAb714f11efa8d14969ef3834a614695dac44edcd09d072dff9b2403d9bd7e6dad，第1节6小节、第2节8小节、第3节9小节。215af2初次静态后澄清术语，5d956c最终141公式/32显示、3h2/23h3、5代码块/12表/15来源链接、零warning。code链接README已存在，但正式docs/zh-cn/course/16-multimodal/speech-generation-dialogue.md仍不存在。拟id course-speech-generation-dialogue/order1610，Lab106目录106-speech-generation。
+> 当前候选research/reading/multimodal-speech-generation-course-candidate.md：52713B/SHAd7a1d9191c0e26326be6f7131c0ff0259f5984066b9388ceed9fbf2c0e3cdaee。第1—4节分别6/8/9/10小节；eaf01d最终静态195公式/45显示、5代码块/18表/26来源链接零warning。第4节完整作者审读34b986，补显式EOS概率及EOS不进入codec；未全章审校。正式docs/zh-cn/course/16-multimodal/speech-generation-dialogue.md不存在，拟id course-speech-generation-dialogue/order1610；Lab106目录106-speech-generation。
 >
-> 中断前已经落盘两个实现、13/13结果和前两节，属于实际进展；随后的空中断无新增工作。271969/f87741恢复核HEAD=c72e8886和全部原件身份，确认无存活任务需等待；没有把中断当失败而重启实验。此前候选顶部提前写第1—3节但实际只到2，恢复先修正再续写3。fd9e43修9个§被占位符替成反引号的引用标签，最终解析通过。
+> VALL-E2301.02111v1/2023-01-05现已完整读16页文字、16原页图（4图7表5编号式及参考）；1391691B/SHA3f4d4ddbb4cfb1682aa38a23ec9134eaccbda498e38af0013a69a8d7e8207fa1。文字证据3ea079 p1—3、f9599e p4—7、af167d p8—10、e53ebf p11—13、0e38e0 p14—16，随后四批全看原图。16条具体观察与版本/源身份落在valle-v1.md/.jsonl和manifests/multimodal-speech-generation-codec-lm-v1.json。没有读上游代码、听演示或跑模型。
 >
-> Lab106 A1：condition_duration.py225行/11435B/SHAa999f26e44cd21a59fa8c59ee74c5b19d08924bfc65dd7a32be858075ec00ea7；probe349行/17945B/SHA1da763e9e487ff209c0b4355a63ebdd1c7974dfdbd50ae84b13540388207018d。c72e8886冻结规格/输入未改，400de3 AST及结果目录缺失检查，a6dee5确认Python3.13.7/NumPy2.3.5/Torch2.9.1+cpu，无CUDA build。1cd8c6首次一次执行13/13、CPU float64/Torch1线程；report36291B/SHA020c1da5cbe1bde63eb9390c7255271ba93f7b89a1eb89dc5bdf22fc463002c6。authored-inputs副本与arrays.npz保留。
+> 第4节采用：75Hz×8×10bit=6kbps是名义编号率；时间帧/总编号/串行深度分开。第一层AR含停止，后七层NAR逐层调用、同层时间并行不等恒定计算量；LM嵌入与codec重建码本分开。训练AR不专门划提示边界；NAR随机阶段、低层条件/当前目标分开，不能猜全部packing/loss mask。表4真实C1的2.8WER≠表2整条5.9；表2/5 SPK .580/.585差异不补原因。continual参考目标前3秒与普通另句提示不同，评分裁切细节未知。VCTK full107/108文字不一致，11人3/5/10秒相似度.389/.380/.414不单调，且参考来自不同录音。
 >
-> A1的条件均值MSE1/2/0；高斯混合0点密度.107981933、±1点.399076111，x1000直接下溢但log有限。d[2,0,3,1]→6帧/归属[0,0,2,2,2,3]，同总长改[1,1,3,1]误差平方和145。展开梯度解析/scatter/Torch一致，中心差分最大差1.397779669787269e-10；有效批次23/18、宏均1.25、错分母.71875、无mask4288.65625，padding梯度0。作者半上取整缩放后总长4≠3；pitch×2为12半音；幅度L2/平方和/均方5/25/12.5。teacher forcing .04 vs自由14/75，停止严格>.5，截断单列，空平均null。G13实跑35拒绝例。afbdd0读13观察（重复大数组省略），2dc65e核NPZ10数组/9有效帧与报告一致，不称终端逐字全文展示report。
+> Moshi2410.00037v2 **仅下载/抽取、正文0/67、原页图0/67**。4770870B/SHAea702589e103f8d02b4fbec733c556b08d136c2ccaa013eb48a91a7366c7e390；缓存.references/multimodal-speech-generation/moshi-v2.pdf与p01…p67.txt，未渲染。VALL-E缓存valle-v1.pdf/p01…p16.txt/page-01…16.png。5a76f2下载日志codec-lm-intake-fetch-v1.json保留当时未读状态；当前状态在manifest区分。9ccb64核102源/日志身份。不要把67页抽取当通读，也不要默认它只有三十页。
 >
-> 术语澄清必须带入后续审校：冻结v1及旧笔记用“无声”描述unvoiced过宽；当前A1只检查F0是否采用及voiced标记，false也可能是听得见的清音，不证明静音。当前正文/README改用“有可用基频/未观测”，check-v1明确说明；没有改冻结spec/input/算法/实跑数据或据此声称清浊音检测完成。新增.venv-speech-generation忽略只供读者环境示例，本轮未创建/安装新环境。
+> Lab106 A1原c72e8886冻结spec/input未改，eaa74eba提交实现与一次结果。condition_duration.py225行/11435B/SHAa999f26e44cd21a59fa8c59ee74c5b19d08924bfc65dd7a32be858075ec00ea7，probe349行/17945B/SHA1da763e9e487ff209c0b4355a63ebdd1c7974dfdbd50ae84b13540388207018d。1cd8c6首次一次13/13，Python3.13.7/NumPy2.3.5/Torch2.9.1+cpu、float64/单线程，无CUDA。report36291B/SHA020c1da5cbe1bde63eb9390c7255271ba93f7b89a1eb89dc5bdf22fc463002c6；原输入副本和10数组NPZ保留。验证在speech-generation-condition-duration-acceptance-v1/check-v1。A1不是TTS/MFA/WORLD/CWT/声码器/听感实验。
 >
-> 当前采用原文仍为两篇共20页：Tacotron2 arXiv1712.05884v2/2018-02-16，5页339384B/SHA7609c6af1f6cf7649747a0b28d4fc50e7bf523cd6c9b756bb6791635d5c9c029；fe72d6/0db361全读与五原图。FS2正式OpenReview piLPYqxtWuA一次403停止，改读2006.04558v8/2022-08-08，15页1273673B/SHAcc63cbd90dbc90107603cd064969f23a9b6b00b986c3bda3c27dc63613147e2a；fd48b3/54d483/2ccb52/6618b5全文和15原图。两源42身份/20逐页记录见classical-v1 manifest/reading/JSONL。没有IEEE/ICLR出版文件逐字比对或原训练代码执行。
+> A1关键观察：d[2,0,3,1]→6帧/归属[0,0,2,2,2,3]；改[1,1,3,1]同总长但平方误差145。展开解析/scatter/Torch一致，差分最大1.397779669787269e-10；有效批次23/18、宏均1.25、错分母.71875、无mask4288.65625，padding梯度0；G13实跑35拒绝例。旧冻结“无声”描述unvoiced过宽，当前正文/README已说明可听清音也可无可用F0，不能当静音检测；旧spec/input/代码/结果保持原件。
 >
-> 源边界：Tacotron声码器训练用teacher-forced预测Mel；AR不抵消双向文字/postnet未来帧。FS2训练真duration/pitch/energy而推理预测，energy诊断使用真时长；2s训练保留Mel辅助/波形短片、推理移除Mel。原附录C逆小波式变量/积分范围/权重待采用实现核，不抄成通用精确逆式；正文指D而细节在C、图3纵轴Time(frame)、表2与2s附录GPU/batch条件差异已记录。A1不是CWT/MFA/WORLD或原模型复现。
+> 前两原文：Tacotron2 arXiv1712.05884v2/2018-02-16，5页339384B/SHA7609c6af1f6cf7649747a0b28d4fc50e7bf523cd6c9b756bb6791635d5c9c029；FS2 OpenReview piLPYqxtWuA一次403后采用2006.04558v8/2022-08-08，15页1273673B/SHAcc63cbd90dbc90107603cd064969f23a9b6b00b986c3bda3c27dc63613147e2a；两篇文字/原图全读，42身份/20页观察见classical-v1 manifest/reading/JSONL。不是IEEE/ICLR终版比对。Tacotron声码器用TF预测Mel、推理pre-net dropout；FS2训练真条件/推理预测，energy幅度L2，2s训练Mel辅助/波形短片推理移除Mel。FS2附录C逆式、图3轴标签、正文附录指向和2s资源条件疑点未被A1解决。
 >
-> VALL-E2301.02111、Moshi2410.00037v2、Qwen3-TTS2601.15621v1/官方QwenLM仓库目前仍只有入口/摘要/可见片段，正文/源码待读，D后端未选。Datawhale本批新增全文0，旧DeepCastAgent两音频服务ledger去重映射保留；阅读服务教程不替代生成原理或扩成产品全面审计。EnCodec正式TMLR对照仍待，采用2022预印本/固定源码，旧403/429不盲重试。
+> Qwen3-TTS2601.15621v1/官方仓库仍只有入口/摘要/片段，D后端未选；EnCodec正式TMLR对照待，沿用2022预印本/既定源码，旧403/429不盲重试。Datawhale本批新增全文0，旧DeepCastAgent映射保持；不把读服务教程当语音生成原理，也不扩成无关产品全面审计。
 >
-> 1609完整证据research/asr-integration-v1.json；Lab105 A/B/C冻结，D12材料9条件完整设计，真实模型未运行。当前没有权重下载、音频生成、训练、听感、GPU或费用；没有新16编代理，15编独审授权已完成不自动扩展。所有本轮命令终态，无预览/浏览器/待轮询句柄，未重跑旧实验或站点构建。持续私有commit/push，完整Goal不complete/paused/blocked。下方保留历史迁移记录。
+> 1609完整证据research/asr-integration-v1.json；Lab105 A/B/C冻结、D12材料9条件设计无模型。当前无权重/音频/训练/听感/GPU/云费用，无新16编代理。所有命令终态，无预览/浏览器/待轮询进程，未重跑旧实验或构建正式站点。持续私有commit/push；Goal不complete/paused/blocked。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

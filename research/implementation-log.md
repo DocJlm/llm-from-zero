@@ -1959,3 +1959,15 @@ Lab106创建DESIGN、CONDITION_DURATION_SPEC_V1和authored-inputs-v1，G01—13�
 最终候选35520B/SHAb714f11efa8d14969ef3834a614695dac44edcd09d072dff9b2403d9bd7e6dad，3节23小节。5d956c静态141公式/32显示、5代码块/12表/15引用零warning；README说明当前实际运行与新目录复验命令，新增虚拟环境忽略但未安装。后六节/六答案/A2/B/C/D/全章审校/交互/正式页仍待；当前234+7站点未重建。
 
 下一步完整接读VALL-E/Moshi及选择的现代源码，按真实证据冻结A2并写第4—5节，再其余范围。Datawhale新增0、无新代理/模型/权重/音频/GPU/费用。HANDOFF历史尾12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持，完整Goal active、持续私有备份。
+
+## 2026-10-16：VALL-E全文与1610第4节声码生成候选
+
+从eaa74eba洁净同步接续（d660dc），完整Goal active。5a76f2下载VALL-E2301.02111v1/16页和Moshi2410.00037v2/67页，逐页抽取；20768渲染VALL-E会话512ad2终态成功。VALL-E文字3ea079/f9599e/af167d/e53ebf/0e38e0全读，随后16张原页图全部查看；Moshi正文0/67、图0/67，不因下载计已读。
+
+valle-v1阅读笔记和16条具体逐页记录落盘，9833db生成codec-lm-v1 manifest；临时脚本d73a63括号SyntaxError发生在执行前，修正后才生成。9ccb64核102个源/日志身份及16页记录，VALL-E PDF SHA3f4d4ddbb4cfb1682aa38a23ec9134eaccbda498e38af0013a69a8d7e8207fa1；Moshi SHAea702589e103f8d02b4fbec733c556b08d136c2ccaa013eb48a91a7366c7e390。参考条目不扩算被引原作阅读，未听音频或读运行源码。
+
+新增第4节十小节，以作者4×3目标表和2×3参考表解释多码本、LM/codec嵌入、AR移位与NAR低层条件、监督位置、采样、串行深度和评测。保留VALL-E真实C1消融2.8WER与整条5.9差异、不同ASR评委、continual参考条件、表2/5 SPK不一致、VCTK参考长度非单调。未照抄过宽的确定性/16bit分类/ASR必获益主张。
+
+34b986全文审读第4节，补显式EOS概率和EOS不能进入codec。3820cc初次静态192公式/45显示；eaf01d最终195/45，4节33小节、5代码块/18表/26来源链接零warning。候选52713B/SHAd7a1d9191c0e26326be6f7131c0ff0259f5984066b9388ceed9fbf2c0e3cdaee；9ccb64确认前3节正文未变。A1原冻结代码/输入/结果没有重跑或改写，A2未冻结/执行，不能把正文手算当实跑。
+
+README/DESIGN和HANDOFF更新真实状态，12558B历史尾保留。3d04f3确认PRIVATE/main及HEAD=origin/main=eaa74eba；本批继续私有备份。正式1610仍不存在，234+7正式站点未构建/上线。下一步从Moshi67页全文与原图接读后冻结A2并写第5节，再剩余章节与实验；后五节/六答案/全章审校/交互/公开仍待。Datawhale新增0，无新代理、模型、权重、音频、GPU或费用。
