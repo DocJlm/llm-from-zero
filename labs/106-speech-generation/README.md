@@ -1,6 +1,6 @@
 # Lab106：从声学目标到持续播放
 
-2026-10-16。当前完成A1的13组作者算术/CPU算子核对，首次执行1cd8c6全部通过；报告和原数组保存在results/condition-duration-v1。A2已冻结执行前规格与作者输入，但尚未实现或运行；B持续播放/中断、C质量覆盖和D真实模型完整资源设计仍待。不能把A1通过或A2规格检查称为整个语音章节或模型验收。
+2026-10-16。A1与A2各完成首次13组作者算术/CPU算子核对，结果分别在results/condition-duration-v1与results/codec-schedule-v1。B持续播放/中断、C质量覆盖和D真实模型完整资源设计仍待。两部分的通过范围是各自声明的数值与程序合同，不代表整个语音章节或模型验收。
 
 ## A1实际做了什么
 
@@ -43,11 +43,33 @@ python labs/106-speech-generation/condition_duration_probe.py --output labs/106-
 
 只想看一个函数时，可以阅读condition_duration.py。注意这是最多64展开帧的教学入口；其限制和拒绝政策不是NumPy、PyTorch或任何上游TTS的完整能力声明。
 
-## A2执行前规格
+## A2实际做了什么
 
 CODEC_SCHEDULE_SPEC_V1.md与codec-schedule-inputs-v1.json规定13组检查：有限声码表的三种排列、逆排、尾部缺失、可见条件与mask、过去行嵌入汇总、有效CE及梯度、文字/音频组权重、实时流归属、空输入，以及20种拒绝边界的21次调用。普通编号0有效，null仅表示作者占位。H01的实际词表规模只用于码率单位核算；教学小表另有限定。
 
-research/speech-generation-codec-schedule-spec-acceptance-v1.json保存执行前SHA。9a8d74只检查了规格与固定材料的35条一致性，包括逐格坐标、手算分母和分数；没有执行未来的codec_schedule.py、Torch梯度或21次拒绝调用。输入actual_results仍为null，不存在A2结果目录。后续实现应独立计算，再对照固定预期，不能直接返回expected内容。
+research/speech-generation-codec-schedule-spec-acceptance-v1.json保存执行前SHA，规格与输入在5f8bf1bf提交冻结。9a8d74曾只检查35条规格材料一致性；本次另行实现codec_schedule.py及独立对照codec_schedule_probe.py，首次完整运行df7abe/session5247，经6168ec确认13/13通过。没有改写冻结预期，输入actual_results继续为null，真实结果另存report.json。
+
+| 检查 | 本次实际结果 |
+|---|---|
+| 三种排列与逆排 | 4×3原表分别排为4×3、5×3、6×3，有效编号均12，逆排逐格恢复原表 |
+| 有限尾部 | 停在前4行，one缺(3,1)/(3,2)，ramp缺(2,2)/(3,1)/(3,2)；完整T+D行后无缺失 |
+| 条件依赖 | 三种mask为12×12、15×15、18×18；36个有效目标均匹配独立坐标遍历，没有自读、后序或占位依赖 |
+| 嵌入与普通0 | one的行0/2/4汇总为[12,1]/[66,6]/[53,5]；第2码本普通0的嵌入为[30,3]，不是占位 |
+| CE分母 | 两样本18有效/30存储，ID频数[4,5,5,4]；微平均1.4968087157373882、非空宏平均1.4911772559025525；误除30降为0.898085229442433 |
+| 梯度 | NumPy与闭式最大差3.47e−18，与CPU Torch最大差6.94e−18；四个中心差分最大差约9.54e−11，均小于冻结阈值 |
+| padding扰动 | 无效格logits改为[100,−100,50,−50]后，loss与梯度差均0，padding梯度仍0 |
+| 多流与空输入 | 普通/文本PAD单行组损失分别121/34、87/34；实时采用文字与自身音频共4路提案。空输入无平均loss/gradient；混合批次只排除空样本的宏平均分母 |
+| 拒绝入口 | H13的20种情形21调用均拒绝；另在H03验证3个逆排形状/额外占位错误。两个CLI路径保护检查另外记录，不混入21 |
+
+report.json为104532B，SHA-256为f51fd97c9fd7c22688315e51115af6ce80c25c343c7ef8c18af9b28111298487。authored-inputs.json保留原始字节，arrays.npz保存31个数字/布尔数组，无需pickle。JSON中的null在NPZ的grid/source坐标与batch标签里用−1编码，必须结合valid读取；−1不能送进codec当普通编号。环境与A1相同：Python3.13.7、NumPy2.3.5、Torch2.9.1+cpu、float64/单线程。
+
+使用前述独立环境时，可以运行：
+
+```powershell
+python labs/106-speech-generation/codec_schedule_probe.py --output labs/106-speech-generation/results/my-codec-schedule-run
+```
+
+已有目录和仓库外路径均拒绝，60603c检查后原三个产物SHA未变。此前45d888的核验包装器遇到Windows错误输出编码问题；改为显式UTF-8后只复查拒绝入口，没有重跑13组实验。记录在research/speech-generation-codec-schedule-cli-check-v1.json。
 
 完整排列保留T+D行是本实验选择的有限表合同，不等于上游LMGen的启动/终止实现。固定Moshi代码的最初占位覆盖、延迟环缓存和PCM尾块边界在源码笔记中分别说明，不以矩阵通过代替真实流式音频检查。
 
@@ -59,4 +81,4 @@ VALL-E arXiv v1十六页文字与原页图已读，记录见research/reading/mul
 
 Moshi官方PyTorch固定提交1fbbf36的16个下载文件已建立manifest与逐文件阅读台账：13个选定文件全文、2个局部、1个未读；其中两个MIT文件字节相同，已记重复映射。范围见research/reading/multimodal-speech-generation-moshi-code-v1.md/.jsonl，未导入或运行上游程序。它不是全部仓库通读，也没有证明对应论文全部训练/评测实现。
 
-后续各层先补具体采用源，再冻结其完整输入、预期和运行条件。完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—5节42小节仍是候选；第4—5节的声码表是作者手算例。并非已公开的成品站点。
+后续各层先补具体采用源，再冻结其完整输入、预期和运行条件。完整章节拟为1610《模型怎样发出声音并参与对话》，当前第1—5节42小节仍是候选；第4—5节的声码表是作者算例，A2运行提供有限表程序核对。并非已公开的成品站点。

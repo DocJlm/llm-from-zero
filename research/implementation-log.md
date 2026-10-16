@@ -1994,3 +1994,14 @@ multimodal-speech-generation-moshi-v2.md保存67条逐页具体观察、条件�
 A2 CODEC_SCHEDULE_SPEC_V1.md与codec-schedule-inputs-v1.json冻结：13组、20种拒绝情形21调用；作者有限T+D行与真实启动/flush分开，null不是普通0，H01码率元数据不限小表V。9a8d74只核35条固定材料一致性并保存执行前SHA；无实现、Torch/差分或拒绝入口运行，无A2结果目录，actual_results保持null。不能将规格核对称实验通过。A1原件/运行保持冻结。
 
 README/DESIGN、限定作者检查和HANDOFF更新，历史尾12558B原样保留。c39931确认父HEAD=origin/main且PRIVATE/main，继续私有备份。下一步按冻结规格独立实现并首次运行A2，再剩余第6—9节、六答案、B/C/D与全章集成。Datawhale新增0、无新16编代理、无模型/权重/GPU/云费用；全书Goal active。
+
+
+## 2026-10-16：Lab106 A2原创实现与首次13组CPU核对
+
+cd51b9核父5f8bf1bf=origin/main且洁净；上一轮完成源码阅读、第5节与A2规格冻结，属于实际进展。本批实现codec_schedule.py239行/11718B（2b01ce816a75a3545ba13e9f78c936f3a8e2fd61759df990f9482fc728646023）及probe424行/23060B（7226f9a476efb6647337ca6818090a45b60202a50fa94ffde933d44dfce6b539）。c85a54/ee0d7f全文读、编译后首次执行df7abe/session5247，6e9846确认仍活跃、6168ec终态exit0，13/13通过。没有因等待重启、没有完整实验重跑。
+
+三种排列/逆排和尾部逐格符合冻结材料，36目标的独立历史与mask一致；嵌入0/null分开。有效18/存储30，微均1.4968087157373882、宏均1.4911772559025525，错误存储分母.898085229442433；空样本混入不变有效分母。NumPy/Torch最大差6.938893903907228e-18、四差分最大差9.544278475187573e-11，padding扰动无影响且梯度0。H13实际20类21拒绝，H03另3逆排边界；实时/离线归属及7流加权符合合同，不等真实模型效果。
+
+report104532B/SHAf51fd97c9fd7c22688315e51115af6ce80c25c343c7ef8c18af9b28111298487、原输入副本、31数组NPZ保存；d6108b全部数组allow_pickle=False读取并核源/输入/产物SHA。Python3.13.7/NumPy2.3.5/Torch2.9.1+cpu，float64/单线程，无CUDA。45d888的拒绝入口包装器遇Windowsstderr编码错误、未写收据；子进程终态后改显式UTF-8，60603c仅重查已有目录/仓库外路径，两者拒绝且原产物SHA不变。失败观察保留cli-check-v1，不抹去或称首次通过。
+
+README/DESIGN及制作路线更新真实状态，新增限定作者检查。候选仅更新制作注记，1a0941证明读者正文与父提交相同，现67408B/SHAb7891b58d60fe7eb461ff034bcadc19ce586dbcd885767f5c182e6c7ffc9073d；沿用9ff25d的237公式/56显示静态检查，未重建站点。旧A1与A2规格/输入保持，阅读新增0。HANDOFF保存12558B历史尾，下一步第6节/B完整事件规格，之后第7—9节、六答案、C/D、全章审校/交互/正式接入及整书其余范围。b1feb0核PRIVATE/main，Goal active，无新16编代理或公开部署。

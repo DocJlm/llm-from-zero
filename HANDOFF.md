@@ -1,12 +1,16 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：完整Goal active。本批完成Moshi/Mimi固定PyTorch源码的注明范围静态阅读、第5节九小节及Lab106 A2执行前规格/作者输入冻结。1610当前导语与第1—5节42小节候选，**后四节、六完整答案、A2实现/运行、B/C/D、全章审校/交互/正式集成仍待**。Lab106 A1一次13/13保持冻结。正式站点仍234内容页+7导航，最后正式1609提交53f4013d。c39931核父提交a0089618=origin/main和PRIVATE/main；本批最新提交以git核验。私有持续备份，不公开Pages。
+> **2026-10-16续作定位**：完整Goal active。本批完成Lab106 A2原创实现及首次13/13 CPU核对，保存原输入/31数组/报告；A1原件未重跑。1610仍为导语与第1—5节42小节候选，**后四节、六完整答案、B/C/D、全章审校/交互/正式集成仍待**。本批只更新候选制作状态，无新增正文。正式站点仍234内容页+7导航、最后正式1609提交53f4013d。cd51b9核父提交5f8bf1bf=origin/main且洁净，b1feb0确认PRIVATE/main；最新提交以git核验。持续私有备份，不公开Pages。
 >
-> 下一步先读research/speech-generation-codec-schedule-intake-acceptance-v1.json、speech-generation-codec-schedule-spec-acceptance-v1.json及labs/106-speech-generation/CODEC_SCHEDULE_SPEC_V1.md、codec-schedule-inputs-v1.json，**独立实现A2的codec_schedule.py/probe并首次跑完整13组**。不能直接返回expected矩阵。先验源/规格SHA，新结果目录拒绝覆盖；保留每个失败和实际产物。原输入actual_results为null，当前没有A2实现或结果目录。后续再第6节/播放B、第7节打断、第8节质量C、第9节真实模型资源D及六答案。整书视频、扩散/流匹配、统一模型、第17编、家族/原文和最终公开范围不缩小。
+> 下一步先读research/speech-generation-codec-schedule-acceptance-v1.json、reading/multimodal-speech-generation-codec-schedule-check-v1.md与intake-design-v1、labs/106-speech-generation/README.md，**从第6节和Lab106 B事件模拟器完整规格接续**：固定块序号/代际/采样区间、到达/可解码/播放时钟、缓冲上限、首音/卡顿/尾部/取消与迟到策略，先冻结输入和预期再实现。之后第7节打断、第8节质量C、第9节实际模型资源D、六答案和整章验收。无需重跑A1/A2或重读四篇论文。整书视频、扩散/流匹配、统一模型、第17编、家族/原文和最终公开范围保留。
 >
-> 当前候选research/reading/multimodal-speech-generation-course-candidate.md：67417B/SHA c7acc4dd564b5b0cad33d4110319571e2e081cb976c5486a1365fe608b2e1894。9ff25d严格KaTeX/Markdown通过：5节42小节、237公式/56显示、9代码块/22表/37来源链接零warning；前四节读者正文与a0089618逐字一致。新增第5节完整作者审读5b21f0，限定检查在reading/multimodal-speech-generation-codec-schedule-chapter-check-v1.md；不是独立或整章审校。正式docs/zh-cn/course/16-multimodal/speech-generation-dialogue.md不存在，拟id course-speech-generation-dialogue/order1610；Lab106目录106-speech-generation。
+> 当前候选research/reading/multimodal-speech-generation-course-candidate.md：67408B/SHA b7891b58d60fe7eb461ff034bcadc19ce586dbcd885767f5c182e6c7ffc9073d。1a0941核本批只改制作状态，五节读者正文与5f8bf1bf逐字一致；沿用9ff25d严格KaTeX/Markdown：5节42小节、237公式/56显示、9代码块/22表/37来源链接零warning，不为状态改动重跑。第5节此前限定作者审读在codec-schedule-chapter-check-v1.md；尚未全章/独立审校。正式docs/zh-cn/course/16-multimodal/speech-generation-dialogue.md不存在，拟id course-speech-generation-dialogue/order1610。
 >
-> A2原件：CODEC_SCHEDULE_SPEC_V1.md 8739B/SHA425f9dff45c325a435b63e0ddc3a68af23e77a077ff5cdef77278bf04db98588，codec-schedule-inputs-v1.json 3849B/SHAd9d2f490db49440ffa46eaca3d663187c4395e90ccb2b71edf44c023627f6c35。9a8d74只执行35条规格/固定材料一致性检查，收据ebbb2974966d92ec194e2f650f9f9d13b9c09e100b1d4b719a5c0e40c939c6b8。不能记成H01—H13运行通过。13组包括plain/one/ramp排列逆排、条件mask、尾部、嵌入、有效CE/梯度、7流权重、实时归属、空输入、20种拒绝边界21调用。V2…256仅限小表；H01码率元数据2048独立。T>0时S=T+D、T0时S0、null占位而0有效、缺失坐标按(t,q)排序。Torch/中心差分等尚未执行。
+> A2冻结原件保持5f8bf1bf字节：CODEC_SCHEDULE_SPEC_V1.md 8739B/SHA425f9dff45c325a435b63e0ddc3a68af23e77a077ff5cdef77278bf04db98588，codec-schedule-inputs-v1.json 3849B/SHAd9d2f490db49440ffa46eaca3d663187c4395e90ccb2b71edf44c023627f6c35。执行前receipt的完整SHA见speech-generation-codec-schedule-spec-acceptance-v1.json；旧9a8d74的35条只是固定材料一致性，不回写成实跑。13组包括plain/one/ramp排列逆排、条件mask、尾部、嵌入、有效CE/梯度、7流权重、实时归属、空输入和20类拒绝边界21调用。小表V2…256与H01码率2048元数据分开；T>0时S=T+D，T0时S0，null占位而0有效。输入actual_results仍null，真实结果另存。
+>
+> A2实现codec_schedule.py239行/11718B/SHA2b01ce816a75a3545ba13e9f78c936f3a8e2fd61759df990f9482fc728646023；probe424行/23060B/SHA7226f9a476efb6647337ca6818090a45b60202a50fa94ffde933d44dfce6b539。c85a54/ee0d7f全文静态读并编译。df7abe首次session5247，经6e9846活跃再6168ec终态exit0、13/13；没有重启或重跑。report104532B/SHAf51fd97c9fd7c22688315e51115af6ce80c25c343c7ef8c18af9b28111298487，d6108b核全部31数字/布尔数组及源/原输入SHA。18有效/30存储，micro1.4968087157373882、macro1.4911772559025525、错分母.898085229442433；NumPy/Torch差6.938893903907228e-18、四点差分最大9.544278475187573e-11，padding变化/梯度0。H13实际21拒绝，H03另3逆排边界；空样本loss/gradient null。Python3.13.7/NumPy2.3.5/Torch2.9.1+cpu、float64/单线程，非音频/模型运行。
+>
+> CLI60603c实际拒绝已有目录/仓库外路径，三个原产物SHA未变且外部路径未创建。此前45d888包装器把Windows本地编码stderr当UTF-8而解码失败，子进程已返回；随后显式UTF-8只重查拒绝入口，没有重跑13组。失败观察保存cli-check-v1.json。NPZ的grid/source/labels用-1编码JSON null，必须读valid；普通codec0有效。原报告不改写，后续问题另立版本。
 >
 > 源码：官方commits API until2024-10-02返回1fbbf36ba0658357860a64d573e1dfca47f0fe06，日期2024-10-02T15:28:58Z，Dockerized (#99)，9229d5/1fa5a4；0d31ae下载16文件，缓存.references/multimodal-speech-generation/moshi-code-1fbbf36。13文件全读、2局部、1未读；MIT两原件相同，全文去重12份。transformer.py只读155—750，seanet.py只读95—245，LICENSE-APACHE未读。b3669b/f9ea2a/2e9321/ff38fd/81038e/e1ae29/73049c是实际阅读块，d7fb17核全16文件SHA/行数。manifest与reading同名multimodal-speech-generation-moshi-code-v1，不能称整仓库通读或论文精确训练版本。所有上游代码仅读，未导入、执行、下载权重或听音频。
 >
@@ -24,7 +28,7 @@
 >
 > Tacotron2v2五页/FS2v8十五页此前文字与原图全读，classical-v1 manifest/reading记录42身份/20观察。FS2会议版403、EnCodec正式TMLR对照未完成；不盲重试旧403/429。FS2附录C逆式/轴/资源疑点不由A1解决。Qwen3-TTS2601.15621v1仍仅入口/摘要/片段，D后端未选。Datawhale本批新增全文0，旧DeepCastAgent映射保持；不因已读工具教程扩张本书范围。
 >
-> 1609完整证据research/asr-integration-v1.json，Lab105 A/B/C冻结、D12材料9条件设计无模型。本批中断functions cell218无可用输出，恢复wait报不存在，5faa25重新核洁净父状态；没有据中断重启训练。所有命令终态，无预览/浏览器/待轮询进程、无新16编代理、GPU/权重/音频/云费用。未重跑旧实验或构建正式站点，持续私有commit/push；Goal不complete/paused/blocked。下方保留历史迁移记录。
+> 1609完整证据research/asr-integration-v1.json，Lab105 A/B/C冻结、D12材料9条件设计无模型。所有本批命令终态，session5247已退出，无预览/浏览器/待轮询进程；无新16编代理、GPU/权重/真实音频/云费用。原A1与上游源码未执行，正式站点未构建，持续私有commit/push；Goal不complete/paused/blocked。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 
