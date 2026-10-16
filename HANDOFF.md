@@ -1,24 +1,22 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：完整Goal active。1609《从声音帧到一段转写》/Lab105本轮完成全章作者审校、八交互、正式接入及限定本地验收。站点现234内容页+7导航；当前最新提交以git核验。仓库保持PRIVATE，持续有意义批次commit/push；整书全部验收前不公开、不上Pages。
+> **2026-10-16续作定位**：完整Goal active。上一批1609已正式接入、验收并推送53f4013d，当前234内容页+7导航，仓库PRIVATE。新批1610《模型怎样发出声音并参与对话》已经完成九节/六题/分层实验设计、两篇原文20页全文与原页图阅读、Lab106 A1十三组执行前规格及作者输入；**尚未实现/运行A1，也没有1610候选或正式正文**。推送不是整章验收，不公开Pages。
 >
-> 下一步先读research/asr-integration-v1.json、reading/multimodal-asr-author-review-v1.md、asr-browser-review-v1.md和curriculum-multimodal.md当前定位。随后为语音生成/对话建立新intake，拟1610/Lab106，但尚未创建该章候选或冻结新实验；应先核现有文件再定路径。复用1608的codec知识与原文去重记录，继续原创语音生成、条件/韵律/时长、流式/双工/打断及实际延迟边界研究。视频、扩散/流匹配、统一模型、第17编、模型家族/原文精读及最终公开全部范围保持，不缩减。
+> 下一步先读research/speech-generation-intake-acceptance-v1.json、reading/multimodal-speech-generation-intake-design-v1.md、classical-v1.md/JSONL及labs/106-speech-generation/CONDITION_DURATION_SPEC_V1.md/authored-inputs-v1.json。实现A1独立算术/有限差分/CPU autograd核对，首次结果目录condition-duration-v1必须新建，不能根据实跑改预期；再写第1—3节候选。之后完整接读VALL-E/Moshi及选定现代开放实现，闭合后六节/完整资源设计/六答案，再作者审校、交互、正式接入和浏览器验收。语音生成/对话、视频、扩散/流匹配、统一模型、第17编、家族专题、原文和最终公开全部范围保持。
 >
-> 1609正式docs/zh-cn/course/16-multimodal/speech-recognition.md：108650B/SHAb3db44138d372c72577efa87c9c0f105fa983b29e0a2c47a0b92ed2a6821f5e8，九节59正文小节、六完整答案、八SpeechRecognitionLab交互。候选106828B/SHA6d28d020833eb584f596f9d95bdbc4232c84890385bbc59751a56ea60851fb55；794cf3核正式除移除制作注记与加交互外逐字一致，原练习4代码块SHA8d1aef9e6b1962eeda4388cde3a09fd237d62c8216b2c5ab85a90d4fadb010cf未变。
+> 1610拟正式docs/zh-cn/course/16-multimodal/speech-generation-dialogue.md、id course-speech-generation-dialogue/order1610；该文件目前不存在。Lab106目录106-speech-generation目前只有DESIGN、CONDITION_DURATION_SPEC_V1、authored-inputs-v1；无实现/结果。A1的G01—13包括条件均值/高斯混合、整数时长展开与独立矩阵/循环、同长度错位、梯度/有效分母、作者半上取整、F0无声标记、能量定义、teacher forcing递推、严格停止阈值/截断、空平均和拒绝合同。高斯混合不是Tacotron的logistic混合；作者递推与时间值不是模型或硬件实测。
 >
-> root完整读原1886行：162836/7558f8/ff64f2/870752/b0363a/1671d2/1c7820；七修订是实际结束符endoftext/50257、后验正质量定义域、空目标/空前缀复杂度、no_speech主解码首次前向、明确说话人身份的单句归属例、作者概率表措辞。非独立审阅；16编无新代理授权。15编授权独审先前已完成，不重复启动。
+> 两原文上游缓存.references/multimodal-speech-generation，不提交。Tacotron2 arXiv1712.05884v2/2018-02-16，5页339384B/SHA7609c6af1f6cf7649747a0b28d4fc50e7bf523cd6c9b756bb6791635d5c9c029；fe72d6读p1—2、0db361读p3—5，五原图全看，包含2图4表31参考条目。没有IEEE出版文件比对/上游源码/听音。训练WaveNet用teacher-forced预测Mel对齐真波形；双向文本/postnet未来帧不能凭AR称流式；MOS相近与配对略偏GT分开。
 >
-> 八交互为路径折叠、路径求和/DP、后验/梯度、前缀搜索、文字/时间token、长窗口控制回放、编辑/标准化、材料覆盖。14源文件SHA核对后只导出保存结果（53174B/SHAd940238f5ee9122f8d6582de11aaa11c6b09ca1249b643fc31f1a053964b3345）；没有重跑Lab。新JS先8项后补跨运行时精度回归至9/9，242ea2通过。公式208/显示72/六答案/八组件，静态SFC通过；9f0d05及50d77d过大快照输出截断，不当作源码或正文新通读。
+> FastSpeech2正式OpenReview piLPYqxtWuA一次403(bf1f8f)，停止请求后采用arXiv2006.04558v8/2022-08-08；15页1273673B/SHAcc63cbd90dbc90107603cd064969f23a9b6b00b986c3bda3c27dc63613147e2a。fd48b3 p1—4、54d483 p5—8、2ccb52 p9—11、6618b5 p12—15全读，15原图全看，4图7表附录A—E/参考均含。不说与2021终版相同。训练真duration/pitch/energy而推理预测；energy对照用真时长；2s训练有Mel辅助/波形短片，推理移除Mel。原附录C逆小波式变量/积分范围/权重约定待采用实现核，不抄成通用逆式；正文指附录D而细节实际在C，图3纵轴Time(frame)与音高语义不符，表2一GPU/batch48与2s附录两GPU/每卡6口径不同。保持疑点，不扩大到无关产品全面审计。
 >
-> 两次构建219.19秒(f91206)与157.24秒(823823)通过，只有已有chunk提示。首开hydration mismatch由68656e定位为Node/Chrome Math.log最后一位不同(.8675005677047232/.8675005677047231)；只将计算记录JSON统一14位有效数字，保留内部算术和冻结实验完整值，重载后无警告。不可用首次首开状态当最终验收。
+> 679013保存两源42个PDF/逐页文本/页图身份及20条具体观察；Poppler有Symbol/ArialUnicode显示字体提示，实际20原图已目视，采用内容可辨。抽取双栏错序以原图核；11a252宽搜索/网页合并输出截断不计上游新通读。旧台账检索e2057e没有发现Tacotron/FS2/Moshi/VALL-E专门已读记录。Datawhale仅重新查看DeepCastAgent两音频服务旧ledger并作去重映射，新增唯一全文0；缓存/取消/缺段教学观察不替代TTS原理。旧EnCodec已读预印本/源码复用、正式TMLR对照仍待，不重试旧403/429。
 >
-> 浏览器70操作记录，25文字政策、7控制场景、4清单条件、8复制/拒绝回退；Windows剪贴板CRLF初次比较失败，544ea0诊断后规范换行核完整文本。桌面1440×1000、手机390×844/字号22无根页/组件溢出，六答案实开、208公式正尺寸；25宽公式/6交互表键盘横移。20截图逐张看，收藏/20000px进度刷新/Enter归顶通过。1608前后导航/related反链真实核验。正文50364搜索等待防抖后3结果并点击7.2，标题搜索通过；首次未等稳定的列表不采用。最终3c5635脚本/控制台/HTTP错误空。浏览器asr1609已0a4405关闭；fd4061按命令行核专用PID7504后停止预览，4ffa76终态exit1是主动停服。无待轮询句柄。
+> VALL-E arXiv2301.02111、Moshi2410.00037v2、Qwen3-TTS2601.15621v1及官方QwenLM/Qwen3-TTS目前只入口/摘要/可见检索片段，未取得/通读其正文或源码、未选定D层后端。尤其Qwen non_streaming_mode相关片段只作后续采用源码核查线索，不能当已经验证的本章实现事实。没有下载权重、新环境、训练、语音合成、GPU、真人听感或费用。
 >
-> Lab105 A1十二CTC、A2六前缀、B1十四规则功能+W11 CPU DTW缺陷/W16边界、B2最终v2十六控制（24作者场景46回调）、C十七指标（225穷举/11文字24政策）保持冻结。CTC概率来自作者表，B2前端/decoder是替身，C文字/时长/失败/词时间为作者材料；不能据网页验收改称真实模型准确率。历史source receipts链及report保留，README/DESIGN只更新当前进度。
+> 上一批1609状态证据research/asr-integration-v1.json。正式speech-recognition.md108650B/SHAb3db44138d372c72577efa87c9c0f105fa983b29e0a2c47a0b92ed2a6821f5e8，九节59小节/六完整答案/八交互，208公式/72显示。9JS检查、两构建219.19/157.24秒，70浏览器操作、20截图/桌面手机/搜索/阅读通过。Math.log SSR尾位差异只统一计算记录14有效位，原实验不变。Lab105 A1/A2/B1/B2/C全部冻结，D为12材料/9条件设计，无真实模型。1608仅related反链改变。
 >
-> D MODEL_PROTOCOL_V1及三JSON完整设计不等于模型已跑：12计划材料/9条件，音频路径/SHA/点数/实际时长/测量全null；原生Whisper tiny/31243bad，期待权重SHA65147644a518d12f04e32d6f3b26facc3f8dd46e5390956a9424a650c0ce22b9，仅HEAD200/75572083B，无下载。目标Python3.13.7/Torch2.9.1，但原README预期3.8—3.11，真实模型smoke仍为可选执行门槛。原生MIT/HF卡元数据分开。2卡6/6、4卡3/4/3/2仅静态分片，3轮/attempt/失败/IO/峰值/同步口径在协议里；不得补造硬件值或默认租GPU。
->
-> 来源阅读继承：CTC作者托管8页、Whisper正式27页及固定11采用源3398行已读；D新model-card71/config144行，HF矩阵只结构比较，CUDA包装层仅四函数；不扩成全库/完整权重通读。Datawhale本批新增唯一全文0。EnCodec正式TMLR对照仍待，旧403/429不盲目重复；采用2022预印本/固定源码的边界保留。1608仅增加related反链，正文未改。完整Goal不complete/paused/blocked。下方保留历史迁移记录。
+> 本轮无新代理；15编的并行独审授权已完成，不扩到16编。所有命令终态，没有预览/浏览器/待轮询句柄，未重跑旧Lab或站点构建。持续有意义批次commit/push到私有原仓库；完整Goal不complete/paused/blocked。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

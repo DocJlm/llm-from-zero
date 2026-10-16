@@ -1,0 +1,72 @@
+{
+  "origin": "original_author_math_fixtures_not_audio_or_model_outputs",
+  "schema_version": 1,
+  "condition_targets": {
+    "conditions": ["A", "B"],
+    "targets": [[1.0, -1.0], [-1.0, 1.0]],
+    "weights": [0.5, 0.5],
+    "unconditional_mean": [0.0, 0.0]
+  },
+  "gaussian_mixture": {
+    "means": [-1.0, 1.0],
+    "standard_deviations": [0.5, 0.5],
+    "weights": [0.5, 0.5],
+    "query_values": [0.0, 1.0, -1.0, 1000.0],
+    "not_tacotron_logistic_mixture": true
+  },
+  "duration": {
+    "labels": ["A", "B", "C", "D"],
+    "features": [[1.0, 0.0], [9.0, 9.0], [0.0, 2.0], [-1.0, 1.0]],
+    "counts": [2, 0, 3, 1],
+    "alternative_same_length": [1, 1, 3, 1],
+    "expected_frame_ids": [0, 0, 2, 2, 2, 3],
+    "second_features": [[2.0, 1.0], [-1.0, 0.0]],
+    "second_counts": [1, 2],
+    "storage_frames": 8,
+    "padding_prediction": 99.0,
+    "target_value": 0.0,
+    "frame_budget": 64,
+    "finite_difference_epsilon": 0.000001
+  },
+  "rounding": {
+    "linear_predictions": [0.5, 1.5, 2.5, 0.0],
+    "half_up_expected": [1, 2, 3, 0],
+    "alpha": 0.5,
+    "scaled_counts_expected": [1, 0, 2, 1],
+    "policy": "author_half_up_nonnegative_not_upstream_implementation_claim"
+  },
+  "pitch": {
+    "f0_hz": [null, 100.0, null, 200.0, null],
+    "voiced": [false, true, false, true, false],
+    "interpolation": "linear_internal_nearest_endpoint_extension_preserve_voiced_mask",
+    "expected_interpolated_hz": [100.0, 100.0, 150.0, 200.0, 200.0],
+    "multiplier": 2.0,
+    "expected_scaled_hz": [null, 200.0, null, 400.0, null],
+    "expected_semitones": 12.0
+  },
+  "energy": {
+    "stft_magnitudes": [3.0, 4.0],
+    "expected_amplitude_l2": 5.0,
+    "expected_sum_squared": 25.0,
+    "expected_mean_squared": 12.5
+  },
+  "recurrence": {
+    "initial": 0.0,
+    "increment": 0.8,
+    "target": [1.0, 2.0, 3.0],
+    "teacher_forced_inputs": [0.0, 1.0, 2.0],
+    "teacher_forced_outputs": [0.8, 1.8, 2.8],
+    "free_outputs": [0.8, 1.6, 2.4]
+  },
+  "stopping": {
+    "probabilities": [0.1, 0.5, 0.51],
+    "threshold": 0.5,
+    "comparison": "strict_greater_than",
+    "expected_stop_index": 2,
+    "truncated_probabilities": [0.1, 0.2, 0.5],
+    "max_steps": 3
+  },
+  "actual_audio": null,
+  "actual_model": null,
+  "actual_hardware_measurements": null
+}
