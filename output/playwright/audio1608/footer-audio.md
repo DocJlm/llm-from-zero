@@ -1,0 +1,27 @@
+- contentinfo [ref=f3e8937]:
+  - navigation "相关讲解与实验" [ref=f3e8938]:
+    - heading "相关讲解与实验" [level=2] [ref=f3e8939]
+    - list [ref=f3e8940]:
+      - listitem [ref=f3e8941]:
+        - generic [ref=f3e8942]: 课程
+        - link "把像素排成序列：从局部计算到ViT" [ref=f3e8943] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/visual-sequences
+      - listitem [ref=f3e8944]:
+        - generic [ref=f3e8945]: 课程
+        - link "这句视觉回答到底依据哪里" [ref=f3e8946] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/visual-evidence-evaluation
+      - listitem [ref=f3e8947]:
+        - generic [ref=f3e8948]: 源码
+        - link "打开配套实验源码" [ref=f3e8949] [cursor=pointer]:
+          - /url: https://github.com/DocJlm/llm-from-zero/blob/main/labs/104-audio-inputs/README.md
+  - link "在 GitHub 上改进这一页" [ref=f3e8952] [cursor=pointer]:
+    - /url: https://github.com/DocJlm/llm-from-zero/edit/main/docs/zh-cn/course/16-multimodal/audio-inputs.md
+  - navigation "Pager" [ref=f3e8954]:
+    - link "上一节 这句视觉回答到底依据哪里" [ref=f3e8957] [cursor=pointer]:
+      - /url: /llm-from-zero/zh-cn/course/16-multimodal/visual-evidence-evaluation
+      - generic [ref=f3e8958]: 上一节
+      - generic [ref=f3e8959]: 这句视觉回答到底依据哪里
+    - link "下一节 模型专题" [ref=f3e8961] [cursor=pointer]:
+      - /url: /llm-from-zero/zh-cn/models/
+      - generic [ref=f3e8962]: 下一节
+      - generic [ref=f3e8963]: 模型专题

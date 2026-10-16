@@ -1,0 +1,293 @@
+- button [expanded] [ref=f3e8968]:
+  - generic [ref=f3e8970]:
+    - generic [ref=f3e8971]:
+      - generic "搜索" [ref=f3e8972]
+      - searchbox [active] [ref=f3e8974]: 声音怎样变成模型输入
+      - generic [ref=f3e8975]:
+        - button "显示详细内容" [ref=f3e8976] [cursor=pointer]
+        - button "清空" [ref=f3e8978] [cursor=pointer]
+    - listbox [ref=f3e8991]:
+      - option [selected] [ref=f3e8992]:
+        - link "声音怎样变成模型输入" [ref=f3e8993] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#声音怎样变成模型输入
+          - generic [ref=f3e8995]:
+            - generic [ref=f3e8996]: "#"
+            - generic [ref=f3e8998]:
+              - mark [ref=f3e8999]: 声音
+              - mark [ref=f3e9000]: 怎样
+              - mark [ref=f3e9001]: 变成
+              - mark [ref=f3e9002]: 模型
+              - mark [ref=f3e9003]: 输入
+      - option [ref=f3e9004]:
+        - link "声音怎样变成模型输入 > 1. 数列里的时间在哪里 > 1.3 整数怎样变成浮点数" [ref=f3e9005] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#_1-3-整数怎样变成浮点数
+          - generic [ref=f3e9007]:
+            - generic [ref=f3e9008]: "#"
+            - generic [ref=f3e9010]:
+              - mark [ref=f3e9011]: 声音
+              - mark [ref=f3e9012]: 怎样
+              - mark [ref=f3e9013]: 变成
+              - mark [ref=f3e9014]: 模型
+              - mark [ref=f3e9015]: 输入
+            - generic [ref=f3e9017]: 1. 数列里的时间在哪里
+            - generic [ref=f3e9021]:
+              - text: 1.3 整数
+              - mark [ref=f3e9022]: 怎样
+              - mark [ref=f3e9023]: 变成
+              - text: 浮点数
+      - option [ref=f3e9024]:
+        - link "声音怎样变成模型输入 > 5. 编码器把时间压短，学到的向量又表示什么 > 5.6 “猜对目标”怎样变成一个损失" [ref=f3e9025] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#_5-6-猜对目标-怎样变成一个损失
+          - generic [ref=f3e9027]:
+            - generic [ref=f3e9028]: "#"
+            - generic [ref=f3e9030]:
+              - mark [ref=f3e9031]: 声音
+              - mark [ref=f3e9032]: 怎样
+              - mark [ref=f3e9033]: 变成
+              - mark [ref=f3e9034]: 模型
+              - mark [ref=f3e9035]: 输入
+            - generic [ref=f3e9037]: 5. 编码器把时间压短，学到的向量又表示什么
+            - generic [ref=f3e9041]:
+              - text: 5.6 “猜对目标”
+              - mark [ref=f3e9042]: 怎样
+              - mark [ref=f3e9043]: 变成
+              - text: 一个损失
+      - option [ref=f3e9044]:
+        - link "声音怎样变成模型输入 > 练习：沿着时间轴检查一次声音输入" [ref=f3e9045] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#练习-沿着时间轴检查一次声音输入
+          - generic [ref=f3e9047]:
+            - generic [ref=f3e9048]: "#"
+            - generic [ref=f3e9050]:
+              - mark [ref=f3e9051]: 声音
+              - mark [ref=f3e9052]: 怎样
+              - mark [ref=f3e9053]: 变成
+              - mark [ref=f3e9054]: 模型
+              - mark [ref=f3e9055]: 输入
+            - generic [ref=f3e9058]:
+              - text: 练习：沿着时间轴检查一次
+              - mark [ref=f3e9059]: 声音
+              - mark [ref=f3e9060]: 输入
+      - option [ref=f3e9061]:
+        - link "声音怎样变成模型输入 > 5. 编码器把时间压短，学到的向量又表示什么 > 5.5 离散编号怎样变成浮点向量" [ref=f3e9062] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#_5-5-离散编号怎样变成浮点向量
+          - generic [ref=f3e9064]:
+            - generic [ref=f3e9065]: "#"
+            - generic [ref=f3e9067]:
+              - mark [ref=f3e9068]: 声音
+              - mark [ref=f3e9069]: 怎样
+              - mark [ref=f3e9070]: 变成
+              - mark [ref=f3e9071]: 模型
+              - mark [ref=f3e9072]: 输入
+            - generic [ref=f3e9074]: 5. 编码器把时间压短，学到的向量又表示什么
+            - generic [ref=f3e9078]:
+              - text: 5.5 离散编号
+              - mark [ref=f3e9079]: 怎样
+              - mark [ref=f3e9080]: 变成
+              - text: 浮点向量
+      - option [ref=f3e9081]:
+        - link "声音怎样变成模型输入 > 9. 从CPU到多GPU，怎样保持同一个问题 > 9.1 默认实验先把声音和输入规则查清楚" [ref=f3e9082] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#_9-1-默认实验先把声音和输入规则查清楚
+          - generic [ref=f3e9084]:
+            - generic [ref=f3e9085]: "#"
+            - generic [ref=f3e9087]:
+              - mark [ref=f3e9088]: 声音
+              - mark [ref=f3e9089]: 怎样
+              - mark [ref=f3e9090]: 变成
+              - mark [ref=f3e9091]: 模型
+              - mark [ref=f3e9092]: 输入
+            - generic [ref=f3e9095]:
+              - text: 9. 从CPU到多GPU，
+              - mark [ref=f3e9096]: 怎样
+              - text: 保持同一个问题
+            - generic [ref=f3e9099]:
+              - text: 9.1 默认实验先把
+              - mark [ref=f3e9100]: 声音
+              - text: 和
+              - mark [ref=f3e9101]: 输入
+              - text: 规则查清楚
+      - option [ref=f3e9102]:
+        - link "声音怎样变成模型输入 > 6. 一秒声音里到底有多少个“token”" [ref=f3e9103] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#_6-一秒声音里到底有多少个-token
+          - generic [ref=f3e9105]:
+            - generic [ref=f3e9106]: "#"
+            - generic [ref=f3e9108]:
+              - mark [ref=f3e9109]: 声音
+              - mark [ref=f3e9110]: 怎样
+              - mark [ref=f3e9111]: 变成
+              - mark [ref=f3e9112]: 模型
+              - mark [ref=f3e9113]: 输入
+            - generic [ref=f3e9116]:
+              - text: 6. 一秒
+              - mark [ref=f3e9117]: 声音
+              - text: 里到底有多少个“token”
+      - option [ref=f3e9118]:
+        - link "声音怎样变成模型输入 > 5. 编码器把时间压短，学到的向量又表示什么 > 5.2 七层卷积怎样把16000个点变成49个位置" [ref=f3e9119] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#_5-2-七层卷积怎样把16000个点变成49个位置
+          - generic [ref=f3e9121]:
+            - generic [ref=f3e9122]: "#"
+            - generic [ref=f3e9124]:
+              - mark [ref=f3e9125]: 声音
+              - mark [ref=f3e9126]: 怎样
+              - mark [ref=f3e9127]: 变成
+              - mark [ref=f3e9128]: 模型
+              - mark [ref=f3e9129]: 输入
+            - generic [ref=f3e9131]: 5. 编码器把时间压短，学到的向量又表示什么
+            - generic [ref=f3e9135]:
+              - text: 5.2 七层卷积
+              - mark [ref=f3e9136]: 怎样
+              - text: 把16000个点
+              - mark [ref=f3e9137]: 变成
+              - text: 49个位置
+      - option [ref=f3e9138]:
+        - link "声音怎样变成模型输入 > 8. 从一个文件追到一次可复查的输入 > 8.2 输入合同要具体到这条处理路径" [ref=f3e9139] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#_8-2-输入合同要具体到这条处理路径
+          - generic [ref=f3e9141]:
+            - generic [ref=f3e9142]: "#"
+            - generic [ref=f3e9144]:
+              - mark [ref=f3e9145]: 声音
+              - mark [ref=f3e9146]: 怎样
+              - mark [ref=f3e9147]: 变成
+              - mark [ref=f3e9148]: 模型
+              - mark [ref=f3e9149]: 输入
+            - generic [ref=f3e9152]:
+              - text: 8. 从一个文件追到一次可复查的
+              - mark [ref=f3e9153]: 输入
+            - generic [ref=f3e9156]:
+              - text: "8.2"
+              - mark [ref=f3e9157]: 输入
+              - text: 合同要具体到这条处理路径
+      - option [ref=f3e9158]:
+        - link "声音怎样变成模型输入 > 练习：沿着时间轴检查一次声音输入 > 练习1：两秒声音到底有多少个数" [ref=f3e9159] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#练习1-两秒声音到底有多少个数
+          - generic [ref=f3e9161]:
+            - generic [ref=f3e9162]: "#"
+            - generic [ref=f3e9164]:
+              - mark [ref=f3e9165]: 声音
+              - mark [ref=f3e9166]: 怎样
+              - mark [ref=f3e9167]: 变成
+              - mark [ref=f3e9168]: 模型
+              - mark [ref=f3e9169]: 输入
+            - generic [ref=f3e9172]:
+              - text: 练习：沿着时间轴检查一次
+              - mark [ref=f3e9173]: 声音
+              - mark [ref=f3e9174]: 输入
+            - generic [ref=f3e9177]:
+              - text: 练习1：两秒
+              - mark [ref=f3e9178]: 声音
+              - text: 到底有多少个数
+      - option [ref=f3e9179]:
+        - link "声音怎样变成模型输入 > 7. 补齐以后，哪些位置还属于这段录音 > 7.6 给固定模型保留它原本的输入协议" [ref=f3e9180] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#_7-6-给固定模型保留它原本的输入协议
+          - generic [ref=f3e9182]:
+            - generic [ref=f3e9183]: "#"
+            - generic [ref=f3e9185]:
+              - mark [ref=f3e9186]: 声音
+              - mark [ref=f3e9187]: 怎样
+              - mark [ref=f3e9188]: 变成
+              - mark [ref=f3e9189]: 模型
+              - mark [ref=f3e9190]: 输入
+            - generic [ref=f3e9192]: 7. 补齐以后，哪些位置还属于这段录音
+            - generic [ref=f3e9196]:
+              - text: 7.6 给固定
+              - mark [ref=f3e9197]: 模型
+              - text: 保留它原本的
+              - mark [ref=f3e9198]: 输入
+              - text: 协议
+      - option [ref=f3e9199]:
+        - link "声音怎样变成模型输入 > 6. 一秒声音里到底有多少个“token” > 6.4 整数能读回来，仍需要长度、模型与分段信息" [ref=f3e9200] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#_6-4-整数能读回来-仍需要长度、模型与分段信息
+          - generic [ref=f3e9202]:
+            - generic [ref=f3e9203]: "#"
+            - generic [ref=f3e9205]:
+              - mark [ref=f3e9206]: 声音
+              - mark [ref=f3e9207]: 怎样
+              - mark [ref=f3e9208]: 变成
+              - mark [ref=f3e9209]: 模型
+              - mark [ref=f3e9210]: 输入
+            - generic [ref=f3e9213]:
+              - text: 6. 一秒
+              - mark [ref=f3e9214]: 声音
+              - text: 里到底有多少个“token”
+            - generic [ref=f3e9217]:
+              - text: 6.4 整数能读回来，仍需要长度、
+              - mark [ref=f3e9218]: 模型
+              - text: 与分段信息
+      - option [ref=f3e9219]:
+        - link "声音怎样变成模型输入 > 6. 一秒声音里到底有多少个“token” > 6.5 语言模型还可以压缩码，但不必改变码" [ref=f3e9220] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#_6-5-语言模型还可以压缩码-但不必改变码
+          - generic [ref=f3e9222]:
+            - generic [ref=f3e9223]: "#"
+            - generic [ref=f3e9225]:
+              - mark [ref=f3e9226]: 声音
+              - mark [ref=f3e9227]: 怎样
+              - mark [ref=f3e9228]: 变成
+              - mark [ref=f3e9229]: 模型
+              - mark [ref=f3e9230]: 输入
+            - generic [ref=f3e9233]:
+              - text: 6. 一秒
+              - mark [ref=f3e9234]: 声音
+              - text: 里到底有多少个“token”
+            - generic [ref=f3e9237]:
+              - text: 6.5 语言
+              - mark [ref=f3e9238]: 模型
+              - text: 还可以压缩码，但不必改变码
+      - option [ref=f3e9239]:
+        - link "声音怎样变成模型输入 > 6. 一秒声音里到底有多少个“token” > 6.7 重建得像，不只是波形逐点接近" [ref=f3e9240] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#_6-7-重建得像-不只是波形逐点接近
+          - generic [ref=f3e9242]:
+            - generic [ref=f3e9243]: "#"
+            - generic [ref=f3e9245]:
+              - mark [ref=f3e9246]: 声音
+              - mark [ref=f3e9247]: 怎样
+              - mark [ref=f3e9248]: 变成
+              - mark [ref=f3e9249]: 模型
+              - mark [ref=f3e9250]: 输入
+            - generic [ref=f3e9253]:
+              - text: 6. 一秒
+              - mark [ref=f3e9254]: 声音
+              - text: 里到底有多少个“token”
+            - generic [ref=f3e9256]: 6.7 重建得像，不只是波形逐点接近
+      - option [ref=f3e9258]:
+        - link "声音怎样变成模型输入 > 6. 一秒声音里到底有多少个“token” > 6.6 编号是离散的，编码器怎样收到学习信号" [ref=f3e9259] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#_6-6-编号是离散的-编码器怎样收到学习信号
+          - generic [ref=f3e9261]:
+            - generic [ref=f3e9262]: "#"
+            - generic [ref=f3e9264]:
+              - mark [ref=f3e9265]: 声音
+              - mark [ref=f3e9266]: 怎样
+              - mark [ref=f3e9267]: 变成
+              - mark [ref=f3e9268]: 模型
+              - mark [ref=f3e9269]: 输入
+            - generic [ref=f3e9272]:
+              - text: 6. 一秒
+              - mark [ref=f3e9273]: 声音
+              - text: 里到底有多少个“token”
+            - generic [ref=f3e9276]:
+              - text: 6.6 编号是离散的，编码器
+              - mark [ref=f3e9277]: 怎样
+              - text: 收到学习信号
+      - option [ref=f3e9278]:
+        - link "声音怎样变成模型输入 > 2. 为什么“转成16k”可能改坏输入" [ref=f3e9279] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#_2-为什么-转成16k-可能改坏输入
+          - generic [ref=f3e9281]:
+            - generic [ref=f3e9282]: "#"
+            - generic [ref=f3e9284]:
+              - mark [ref=f3e9285]: 声音
+              - mark [ref=f3e9286]: 怎样
+              - mark [ref=f3e9287]: 变成
+              - mark [ref=f3e9288]: 模型
+              - mark [ref=f3e9289]: 输入
+            - generic [ref=f3e9292]:
+              - text: 2. 为什么“转成16k”可能改坏
+              - mark [ref=f3e9293]: 输入
+    - generic [ref=f3e8980]:
+      - generic [ref=f3e8981]:
+        - generic "up arrow" [ref=f3e8982]
+        - generic "down arrow" [ref=f3e8984]
+        - text: 切换
+      - generic [ref=f3e8986]:
+        - generic "enter" [ref=f3e8987]
+        - text: 选择
+      - generic [ref=f3e8989]:
+        - generic "escape" [ref=f3e8990]: esc
+        - text: 关闭

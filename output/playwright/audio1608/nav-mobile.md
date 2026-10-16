@@ -1,0 +1,9 @@
+- banner:
+  - generic:
+    - generic:
+      - generic:
+        - link "零基础入门大模型" [ref=f1e2] [cursor=pointer]:
+          - /url: /llm-from-zero/
+        - generic [ref=f1e4]:
+          - button "搜索教程" [ref=f1e6] [cursor=pointer]
+          - button "mobile navigation" [ref=f1e8] [cursor=pointer]

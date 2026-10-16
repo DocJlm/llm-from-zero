@@ -23,6 +23,7 @@ import VisualLanguageConnectors from './components/VisualLanguageConnectors.vue'
 import ImageResolutionExplorer from './components/ImageResolutionExplorer.vue'
 import MultimodalInstructionLab from './components/MultimodalInstructionLab.vue'
 import VisualEvidenceLab from './components/VisualEvidenceLab.vue'
+import AudioInputLab from './components/AudioInputLab.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 
 export default {
@@ -46,6 +47,7 @@ export default {
     app.component('ImageResolutionExplorer', ImageResolutionExplorer)
     app.component('MultimodalInstructionLab', MultimodalInstructionLab)
     app.component('VisualEvidenceLab', VisualEvidenceLab)
+    app.component('AudioInputLab', AudioInputLab)
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {

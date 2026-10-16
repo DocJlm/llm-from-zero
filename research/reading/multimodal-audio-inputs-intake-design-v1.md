@@ -1,6 +1,6 @@
 # 1608制作设计：声音怎样变成模型输入
 
-2026-10-16。状态：九节与六完整解答候选已落盘，A/B层处理、12组表示、12组codec及8组长度/合同检查已完成；全章审校/交互/正式集成待做，网站仍为232内容页/7导航页。完整Goal active。拟正式路径 `docs/zh-cn/course/16-multimodal/audio-inputs.md`，ID `course-audio-inputs`，order1608；配套 `labs/104-audio-inputs/`。当前来源证据为frontend-v1、wav2vec2-v1、encodec-v1与新增whisper-full-v1；Whisper正式27页累计全部读完，EnCodec正式TMLR终版对照仍待。
+2026-10-16。状态：九节、六完整解答已完成作者通读审校，8处交互和正式1608接入/静态/构建/限定本地浏览器验收完成；网站233内容页+7导航。完整Goal active。正式路径 `docs/zh-cn/course/16-multimodal/audio-inputs.md`，ID `course-audio-inputs`，order1608；Lab104冻结结果保持。当前完整接收见research/audio-inputs-integration-v1.json。Whisper正式27页和wav2vec2正式12+8页已读；EnCodec2022预印本19页/固定MIT代码已读，正式TMLR终版对照仍待。
 
 ## 起点与独立选题
 
@@ -51,4 +51,4 @@ B01–B10在CPU首次运行全通过：改标签时长1→2秒/峰频1000→500H
 
 ## 接续顺序
 
-下一步完整候选作者审校与交互实现，再正式接入、构建/浏览器验收。Whisper本批补读21页后正式27页已闭合，不重复通读；新增full-v1记录保留文本截断补读、原图/表格、标准化与结果口径疑点。EnCodec预印本/明确源码文件已读，正式TMLR终版对照仍待可获取版本；不扩大到DAC等未读模型。wav2vec2正文/补充已闭合，原A/B及两组12条算例不重跑。新增8组长度/合同检查也仅因新变更/失败/未覆盖问题再运行。沿用VitePress+Vue，不建公开半成品；16编无新增代理授权，15编独审已完成不重启。
+本章作者审校、八交互、正式接入与限定网站验收已完成。下一步先接续独立ASR单元，补CTC、encoder-decoder转写、任务标记/时间戳、解码与任务评测；再推进语音生成/对话。1608的输入表征与codec机制不代替这些内容。Whisper本批补读21页后正式27页已闭合，不重复通读；新增full-v1记录保留文本截断补读、原图/表格、标准化与结果口径疑点。EnCodec预印本/明确源码文件已读，正式TMLR终版对照仍待可获取版本；不扩大到DAC等未读模型。wav2vec2正文/补充已闭合，原A/B及两组12条算例不重跑。新增8组长度/合同检查也仅因新变更/失败/未覆盖问题再运行。沿用VitePress+Vue，不建公开半成品；16编无新增代理授权，15编独审已完成不重启。

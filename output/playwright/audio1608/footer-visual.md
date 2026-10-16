@@ -1,0 +1,39 @@
+- contentinfo [ref=f3e8937]:
+  - navigation "相关讲解与实验" [ref=f3e8938]:
+    - heading "相关讲解与实验" [level=2] [ref=f3e8939]
+    - list [ref=f3e8940]:
+      - listitem [ref=f3e11238]:
+        - generic [ref=f3e11239]: 课程
+        - link "声音怎样变成模型输入" [ref=f3e11240] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs
+      - listitem [ref=f3e11241]:
+        - generic [ref=f3e11242]: 课程
+        - link "一份图文指令数据怎样进入训练" [ref=f3e11243] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/multimodal-instruction-data
+      - listitem [ref=f3e11244]:
+        - generic [ref=f3e11245]: 课程
+        - link "小字、表格与多图为什么更难" [ref=f3e11246] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/16-multimodal/image-resolution-and-documents
+      - listitem [ref=f3e11247]:
+        - generic [ref=f3e11248]: 课程
+        - link "数据划分与泛化：验证集为什么不能只是换几行" [ref=f3e11249] [cursor=pointer]:
+          - /url: /llm-from-zero/zh-cn/course/03-math-ml/data-splits-and-generalization
+      - listitem [ref=f3e8947]:
+        - generic [ref=f3e8948]: 源码
+        - link "打开配套实验源码" [ref=f3e8949] [cursor=pointer]:
+          - /url: https://github.com/DocJlm/llm-from-zero/blob/main/labs/103-visual-evidence/README.md
+  - generic [ref=f3e8950]:
+    - link "在 GitHub 上改进这一页" [ref=f3e8952] [cursor=pointer]:
+      - /url: https://github.com/DocJlm/llm-from-zero/edit/main/docs/zh-cn/course/16-multimodal/visual-evidence-evaluation.md
+    - paragraph [ref=f3e11251]:
+      - text: "更新于:"
+      - time [ref=f3e11252]: 2026年10月16日
+  - navigation "Pager" [ref=f3e8954]:
+    - link "上一节 一份图文指令数据怎样进入训练" [ref=f3e11253] [cursor=pointer]:
+      - /url: /llm-from-zero/zh-cn/course/16-multimodal/multimodal-instruction-data
+      - generic [ref=f3e8958]: 上一节
+      - generic [ref=f3e8959]: 一份图文指令数据怎样进入训练
+    - link "下一节 声音怎样变成模型输入" [ref=f3e11254] [cursor=pointer]:
+      - /url: /llm-from-zero/zh-cn/course/16-multimodal/audio-inputs
+      - generic [ref=f3e8962]: 下一节
+      - generic [ref=f3e8963]: 声音怎样变成模型输入

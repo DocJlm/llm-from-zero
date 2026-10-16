@@ -13,6 +13,7 @@ prerequisites:
     title: 小字、表格与多图为什么更难
     link: /zh-cn/course/16-multimodal/image-resolution-and-documents
 related:
+  - course-audio-inputs
   - course-multimodal-instruction-data
   - course-image-resolution-and-documents
   - course-data-splits-generalization

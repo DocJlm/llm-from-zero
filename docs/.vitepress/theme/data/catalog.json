@@ -12385,6 +12385,7 @@
       }
     ],
     "related": [
+      "course-audio-inputs",
       "course-multimodal-instruction-data",
       "course-image-resolution-and-documents",
       "course-data-splits-generalization"
@@ -12429,5 +12430,89 @@
     "slug": "course/16-multimodal/visual-evidence-evaluation",
     "link": "/zh-cn/course/16-multimodal/visual-evidence-evaluation",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/103-visual-evidence/README.md"
+  },
+  {
+    "id": "course-audio-inputs",
+    "title": "声音怎样变成模型输入",
+    "description": "从同一段样本为何能读成一秒或两秒出发，追踪采样率、声道、短时频谱、音频表征与有效长度。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1608,
+    "prerequisites": [
+      {
+        "id": "course-numpy-shapes-axes-broadcasting",
+        "title": "NumPy 数组：形状、轴与广播",
+        "link": "/zh-cn/course/03-math-ml/numpy-shapes-axes-broadcasting"
+      },
+      {
+        "id": "course-image-inputs",
+        "title": "一张图片进来，程序实际读到了什么",
+        "link": "/zh-cn/course/16-multimodal/image-inputs"
+      }
+    ],
+    "related": [
+      "course-visual-sequences",
+      "course-visual-evidence-evaluation"
+    ],
+    "goals": [
+      "区分采样点、声道、窗口帧和模型位置的计数单位",
+      "用数值对照解释重采样、混叠和声道相消",
+      "计算短时频谱的时间轴、频率轴与边界长度",
+      "追踪文件、规范波形和特征的实际身份",
+      "区分连续音频位置、离散声码器码、文字与时间戳符号",
+      "解释长度、注意力屏蔽和池化分母为何需要分别处理",
+      "设计可复查的CPU至多GPU输入与任务实验"
+    ],
+    "code": "labs/104-audio-inputs/README.md",
+    "sources": [
+      {
+        "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+        "url": "https://proceedings.mlr.press/v202/radford23a.html",
+        "version": "ICML2023正式27页全文和原页图已读；采用输入约定、长度处理与评测条件"
+      },
+      {
+        "title": "Whisper固定音频前端",
+        "url": "https://github.com/openai/whisper/blob/31243bad24cc746f07d4c8bfdd2d974872cb1803/whisper/audio.py",
+        "version": "v20250625固定commit；数组/文件路径和400点窗口、160点步长"
+      },
+      {
+        "title": "PyTorch STFT与边界约定",
+        "url": "https://docs.pytorch.org/docs/2.9/generated/torch.stft.html",
+        "version": "2.9 API；原生参数与本章显式NumPy教学计算分开"
+      },
+      {
+        "title": "SciPy固定多相重采样实现",
+        "url": "https://github.com/scipy/scipy/blob/v1.16.3/scipy/signal/_signaltools.py",
+        "version": "1.16.3；resample_poly及采用的FIR路径，配套原始数值留在Lab104"
+      },
+      {
+        "title": "librosa的Mel滤波器与参数定义",
+        "url": "https://librosa.org/doc/0.11.0/generated/librosa.filters.mel.html",
+        "version": "0.11.0 API用于参数辨析；不声称是Whisper矩阵的原始生成环境"
+      },
+      {
+        "title": "wav2vec 2.0",
+        "url": "https://proceedings.neurips.cc/paper/2020/hash/92d1e1eb1cd6f9fba3227870bb6d7f07-Abstract.html",
+        "version": "NeurIPS2020正式论文12页和补充8页；区分连续上下文输入、量化目标与下游监督"
+      },
+      {
+        "title": "fairseq的固定量化器实现",
+        "url": "https://github.com/facebookresearch/fairseq/blob/4a388e64cd646ed7d7ad8de8fae55df2b8eea91d/fairseq/modules/gumbel_vector_quantizer.py",
+        "version": "v0.12.2的2022实现参照；不是原论文2020实验提交的复现声明"
+      },
+      {
+        "title": "High Fidelity Neural Audio Compression",
+        "url": "https://arxiv.org/abs/2210.13438v1",
+        "version": "2022-10-24预印本19页；与2023固定实现对照，不将其标作TMLR正式终版"
+      },
+      {
+        "title": "EnCodec固定实现",
+        "url": "https://github.com/facebookresearch/encodec/tree/0e2d0aed29362c8e8f52494baf3e6f99056b214f",
+        "version": "MIT代码；量化器、帧/码率和容器实现，Lab只执行原binary.py的标准库函数"
+      }
+    ],
+    "slug": "course/16-multimodal/audio-inputs",
+    "link": "/zh-cn/course/16-multimodal/audio-inputs",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/104-audio-inputs/README.md"
   }
 ]

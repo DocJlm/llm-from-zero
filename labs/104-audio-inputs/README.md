@@ -4,7 +4,7 @@
 
 本实验是1608的配套，当前完成**原创基础材料、真实重采样、固定Whisper前端及两者的连接**，另有wav2vec2连续表示/量化目标、EnCodec残差量化/码率的作者算例和原整数打包器检查。完整计划见 [DESIGN.md](DESIGN.md)。此处保存程序实际输出；没有声称跑了语音识别、听感评价或神经声码器。
 
-接续新增8组长度/输入合同检查，读取旧保存结果并做作者注意力、池化和分片场景演算，见本页末。正文九节与六完整解答已有候选，交互与整章验收仍待。
+接续新增8组长度/输入合同检查，读取旧保存结果并做作者注意力、池化和分片场景演算，见本页末。正文九节与六完整解答已完成作者审校并接入正式页，8处交互与限定本地网站验收通过；见research/audio-inputs-integration-v1.json。
 
 ## 已有文件
 
@@ -143,3 +143,7 @@ python -X utf8 labs/104-audio-inputs/length_contract_probe.py --results-root lab
 - L08是给定错误计数的算术：逐条错误率均值31.25%、汇总20%，插入例可达300%；未运行ASR、分词或编辑距离库。
 
 三个新数据文件分别保留作者核心输入、作者卷积mask和从保存数据生成的trace；报告绑定其身份及脚本/规格。来源全文阅读新增Whisper正式论文剩余21页，累计27页文字/原页图闭合，详见`research/reading/multimodal-audio-whisper-full-v1.md`；原初次whisper-v1有限阅读记录保留为历史状态，不将新证据倒填成旧批已完成。
+
+## 网页交互与原始材料
+
+正式正文为 `docs/zh-cn/course/16-multimodal/audio-inputs.md`。`scripts/build-audio-input-examples.py`校验冻结产物后导出教学JSON和9个原创WAV副本到站点；本步骤没有重跑重采样、Whisper前端或模型。网页采用保存的测量与明确标记的浏览器算术，保留JSON复制/展开和来源说明。音频加载/播放检查采用静音，不构成听感评价。导出身份见`research/audio-inputs-interaction-source-v1.json`，浏览器/构建边界见相邻integration与browser记录。

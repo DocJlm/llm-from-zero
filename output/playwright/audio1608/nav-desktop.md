@@ -1,0 +1,26 @@
+- banner:
+  - generic:
+    - generic:
+      - generic:
+        - link "零基础入门大模型" [ref=f1e2] [cursor=pointer]:
+          - /url: /llm-from-zero/
+        - generic [ref=f1e4]:
+          - button "搜索教程" [ref=f1e6] [cursor=pointer]:
+            - generic [ref=f1e13]: 搜索
+            - generic [aria-hidden] [ref=f1e14]
+          - navigation "Main Navigation" [ref=f1e17]:
+            - link "系统课程" [ref=f1e19] [cursor=pointer]:
+              - /url: /llm-from-zero/zh-cn/course/
+            - link "模型专题" [ref=f1e21] [cursor=pointer]:
+              - /url: /llm-from-zero/zh-cn/models/
+            - link "论文带读" [ref=f1e23] [cursor=pointer]:
+              - /url: /llm-from-zero/zh-cn/papers/
+            - link "实验手册" [ref=f1e25] [cursor=pointer]:
+              - /url: /llm-from-zero/zh-cn/labs/
+            - link "资源对照" [ref=f1e27] [cursor=pointer]:
+              - /url: /llm-from-zero/zh-cn/resources/
+            - link "我的阅读" [ref=f1e29] [cursor=pointer]:
+              - /url: /llm-from-zero/zh-cn/reading
+          - switch "切换为深色" [ref=f1e32] [cursor=pointer]
+          - link "github" [ref=f1e38] [cursor=pointer]:
+            - /url: https://github.com/DocJlm/llm-from-zero

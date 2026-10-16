@@ -1,20 +1,20 @@
 # 《零基础入门大模型》换机交接
 
-> **2026-10-16续作定位**：完整Goal active。本批承接afa5f3d800cd9a91b8d1ad0de972027d5d2bfb62，补齐1608第7—9节及六份完整解答，Whisper正式27页累计全文/原页图已读完，Lab104新增8组长度/输入合同检查。候选现在是**九节+六完整解答，尚未全章作者审校、交互、正式接入或浏览器验收**。站点仍232内容页+7导航。下一步从完整候选作者审校和交互实现推进，再正式接入/构建/浏览器验收；不要继续按旧“还缺第7—9节/Whisper余21页”定位。EnCodec正式TMLR终版对照仍待。全书17方向、后续语音/扩散/流匹配/图像视频、第17编、家族/原文/完整首版验收及公开范围不缩。
+> **2026-10-16续作定位**：完整Goal active。承接f6666f3d，1608《声音怎样变成模型输入》九节、六完整解答、八交互已作者审校并正式接入，限定本地网站验收通过。站点233内容页+7导航；不是整书完成或公开验收。下一步先开展独立ASR单元，补原计划1608中的CTC、encoder-decoder转写、Whisper任务标记/时间戳、解码与任务评测，再推进语音生成/对话。后续正式编号在新intake确定；视频、扩散/流匹配、统一模型、第17编、家族与原文范围全部保留。
 >
-> 先读research/audio-inputs-length-contract-acceptance-v1.json、reading/multimodal-audio-inputs-intake-design-v1.md及新multimodal-audio-whisper-full-v1.md。当前候选research/reading/multimodal-audio-inputs-course-candidate.md为100792B/SHA7feef2fac850d66f8ad155443f309bf43d11d3d9833b486dcda3da4ea1e6ac24；第7节6小节，第8/9各5小节，六details完整解答。c552d6静态260公式/71显示/九编号节+练习共10h2/六答案通过，report static-v5；不是全章语义审校或网页验收。63f19d核第1—6节正文未变，frontmatter来源/目标和制作状态有更新。交互最低应覆盖采样时间轴、声道相消、窗口、连续/离散计数、长度链；沿用既有VitePress+Vue及已完成1607，不换平台/不建公开站。
+> 先读research/audio-inputs-integration-v1.json、audio-inputs-browser-v1.json及browser-review-v1.md、reading/multimodal-audio-inputs-author-review-v1.md。正式docs/zh-cn/course/16-multimodal/audio-inputs.md为99426B/SHA38a08734adcf756a817818a7d1d5a013379fab65de6cf4cf1a5709055a395081。候选去维护注记/统一换行后与正式页一致；265公式/71显示、9编号节/6答案/8组件。1607仅增related反链。root本轮已完整读导语、九节、六答案，修订截窗可能性、量化浮点向量、非零余弦、ceil固定字长、标量ST、参数梯度J转置与位打包器术语；不是代理独审。
 >
-> Whisper正式ICML2023 PDF27页823459B/SHA84496ed07ac01bf3d00866a1934f81173ddbba99f7488de59bb8ae3b28f0f85e。旧1—4/14/27已读，本批新读5—13/15—26共21页文字/原页图，**累计全部27页，图1—10/表1—18/附录A—H**闭合。fed091生成缺失21张140dpi原PNG，原六图hash未变；旧布局文本5—7合并输出a52100截断第6页，c9f47d按原生顺序补全并看5—7图，其余c5e717/4de4b3/573f06/6fdf6b/235139/390102/835c5b文字+原图全读。新reading.txt派生保留，不覆盖旧文本。full-v1 manifest绑定原PDF和27页对，JSONL有12条具体观察；初次whisper-v1仍是历史有限范围，不能倒填新证据。代码阅读仍原限定范围，未因此全读transcribe/tokenizer/normalizer或运行模型。
+> AudioInputLab.vue八模式为timing/resample/channels/windows/mel/codec/masks/trace。导出器只读冻结结果，保存教学JSON与9个原创WAV副本；9f2568核42身份，不重跑信号处理。a8c774六项Node算术检查通过；d3e75f浏览器65条控件记录，1a5688阅读35条记录，594aae最终定点复核通过。9WAV静音测试metadata/play/pause、无autoplay，播放另一项暂停原项；不是听感评审。八处完整复制与剪贴板拒绝回退通过。
 >
-> 原文边界：zero-shot不等于无语音/翻译监督；图2单人、图7所选25条/转录服务不能推广所有人类。商业比较固定2022-09-01，非当前服务排名。表1 55.2是逐数据集RER均值，不是平均WER的RER；表6/7区分greedy与beam+fallback，LargeV2 clean2.7/2.5可有不同解码口径。文本标准化与模型共同开发有偏向风险，中日泰老缅按字符所以实质CER。表11 Javanese/V2为nan且原因未解释，不补0；错误率含插入可超过100%。第7页77.7/64.5写差13.6，显示值差13.2；第15页1.15与图7 8.81/7.61差1.20不一致，保留疑点不猜修订。图10三部分合计681070h，3.5的68000是限定翻译语言条件。被引作品/数据集/媒体未因论文全文阅读而标已读/已听。
+> 两次npm build通过：194.02s/d7b0f6；视觉发现绿色说明与蓝色主题不符，仅修两词后211.20s/eba8d0，e1509e确认exit0。233+7目录/related/先修DAG通过，只有已有chunk提示。1440×1000、390×844、手机字号22无根页或组件横溢，265公式正尺寸；21宽公式和3表实际键盘横移、六答案实际展开。收藏刷新、20000px阅读位置恢复、进度Enter回顶、标题及正文48001搜索、1608→1607→1608导航通过。
 >
-> LENGTH_CONTRACT_SPEC_V1先落盘，73ddf7一次执行length_contract_probe.py exit0，8/8通过；ba66af完整读report。Python3.13.7/NumPy1.26.4，**只复读旧保存数据并执行新作者数学/合同**，不重跑前端/重采样。L01原F13mask100/97/102；L02局部支持集合：all-center48、all-whole47、any-center51，与简单前缀50及总shape1500分开；不是Attention后依赖。L03无mask14.451066/有keymask17.310586，无效query仍15，清零后池化总分母会得8.65529；L04where排无效NaN均值3，0*NaN仍NaN，空集合拒绝。L05核4份旧bridge NPZ/数组，导出4条saved-input-traces；保留有效16000/16001而不是补齐30s。L06四个规范波形接受/十类作者错误拒绝，合同不证明元数据真伪或信号质量。
+> output/playwright/audio1608保留脚本/日志/截图。最初元素截图有长页截取偏移，仅作诊断；改用带DOM坐标的16张上下视口图并逐张看完，窗口颜色修订另核最终两图，加搜索/桌面codec明暗等共6张最终视口图。重建清写dist时错误刷新得404/ENOENT；另一次搜索定位把aria名称误当可见文字；真实失败已记录，后续在build终态后重试。最终观察窗口无pageerror、console warning/error或HTTP>=400。不是全浏览器/物理手机/全面无障碍认证。
 >
-> L07是明确标记author-scenario的记录，不是GPU实测：计划a/b/c/d1/2/4/8s，a成功、b1OOM/b2成功、c成功、d缺失；按同run/condition最新attempt成功3/4且7/15s覆盖，保留全部尝试。假定wall5s只演算1.4；拒重复item/attempt、未知item、混条件。L08给定错误数：macro31.25%/aggregate20%/含插入300%，无ASR/分词/编辑距离执行。results/length-contract-v1有3数据+report；新脚本/规格与数据SHA由报告绑定。正文练习4独立核算投影[5,5e-13]→输出[1.1747425010840047,-.8252574989159953]，练习6乙8000点mask50/47/52；另有research/audio-inputs-exercises-math-v1.json，不冒充学习模型实验。
+> f0cc06核冻结Lab104 A17/B62/表示4/codec8/长度合同6文件未变。沿用A13WAV/10检查、B8重采样+13固定前端+4桥接、表示12/codec12/长度合同8，不重跑。Q12仍为上游短读缺陷（请求9B/每次3B/返回6B），不是功能通过。Q06/Q07为作者整数容器254/1593B，不是压缩语音；长度mask100/97/102、局部卷积48/47/51、作者分片/指标口径保留原证据。
 >
-> 63f19d核旧A17/B62/Cwav2vec4/codec8冻结文件不变、新脚本AST与输出身份、WhisperPDF/27页对。新接收绑定当前15文件，旧文档hash仍属历史。旧A13WAV/10组、B8重采样+13原前端+4桥接、Cwav2vec12、codec12都不重跑。wav2vec2正式12+8页全读，固定Fairseq2022限定源码，见reading/wav2vec2-v1。EnCodec2022预印本19页/明确十源码文件全读，采用MIT main0e2d0aed，不同于CC-BY-NC旧tag；正式OpenReview网页challenge/403、一次api2公共PDF429，尚未取得正式版，不反复请求。codec Q12是已确认短读缺陷(请求9B/每次3B/返回6B)，不是功能通过；Issue25训练梯度问题仍保留。细节见encodec-v1和codec-acceptance，不把整数bin当声音。
+> 原文阅读不变：Whisper ICML正式27页、wav2vec2正式12+补充8页已全部文字/原页图读完；EnCodec2022预印本19页和固定MIT main0e2d0aed明确源码已读，正式TMLR终版仍待取得。旧OpenReview challenge/403/api2一次429不反复请求，不把预印本标成正式终版。详见whisper-full-v1/wav2vec2-v1/encodec-v1的reading、manifest及acceptance。Datawhale map-v2与唯一全文数无新增；阅读不扩成无关产品或库审计。
 >
-> 1607九节/六答案/七组件及本地验收已完成，旧Lab102/103不动；Datawhale map-v2五件去重范围不变，本批新增唯一全文0。15编授权独审已完成，16编无新代理。本批所有命令终态，无新预览/待轮询进程。80a8f2确认DocJlm/llm-from-zero仍PRIVATE/main，持续提交push备份，完整首版验收前不公开/不上Pages。Goal不complete/paused/blocked，完整后续章节和发布验收仍要继续。下方保留历史迁移记录。
+> 55c1b2确认DocJlm/llm-from-zero仍PRIVATE/main，持续commit/push备份；完整首版验收前不公开/不上Pages。15编授权独审已完成，16编无新代理。无权重/编码器/ASR/神经codec/训练/GPU/听感执行。audio1608浏览器d75277关闭，4296预览按核验的自身PID19720主动停止，670e2c终态exit1来自主动结束（含此前重建中ENOENT日志）；端口已无监听，所有exec句柄终态。Goal不complete/paused/blocked，接续新ASR单元，不重做本章已通过项目。下方保留历史迁移记录。
 
 交接日期：2026-09-21。原任务ID：`01a0b555-411a-7153-a72e-15519cec9434`。原路径：`C:\Users\___________\Desktop\零基础入门大模型`。**新电脑按解压后的实际路径工作，不沿用旧绝对路径。**
 

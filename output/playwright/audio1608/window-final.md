@@ -1,0 +1,44 @@
+- region [ref=f3e13217]:
+  - paragraph [ref=f3e13218]: 04 / 窗口在移动
+  - heading "一个窗口有多宽，一秒又有几帧" [level=3] [ref=f3e13219]
+  - generic [ref=f3e13220]:
+    - generic [ref=f3e13221]:
+      - text: 参与前端的波形点数
+      - combobox "参与前端的波形点数" [ref=f3e13222]:
+        - option "8000点 · 0.5秒"
+        - option "16000点 · 1秒" [selected]
+        - option "16001点 · 多一个采样点"
+        - option "480000点 · 30秒窗口"
+    - generic [ref=f3e13223]:
+      - text: 窗口协议
+      - combobox "窗口协议" [ref=f3e13224]:
+        - option "不居中，只取完整窗"
+        - option "居中，两端各补200点"
+        - option "居中，再删除末时间帧" [selected]
+  - generic [ref=f3e13225]:
+    - generic [ref=f3e13226]:
+      - generic [ref=f3e13227]: 时间帧数
+      - strong [ref=f3e13228]: "100"
+    - generic [ref=f3e13229]:
+      - generic [ref=f3e13230]: 单边频率格
+      - strong [ref=f3e13231]: "201"
+    - generic [ref=f3e13232]:
+      - generic [ref=f3e13233]: 窗口宽度
+      - strong [ref=f3e13234]: 400点 / 25 ms
+    - generic [ref=f3e13235]:
+      - generic [ref=f3e13236]: 移动步长
+      - strong [ref=f3e13237]: 160点 / 10 ms
+  - generic [ref=f3e13238]:
+    - text: 查看第 99 帧（从0编号）
+    - slider "查看第 99 帧（从0编号）" [ref=f3e13239]: "99"
+  - img "第99帧名义区间为[15640,16040)，蓝色范围属于当前波形" [ref=f3e13240]:
+    - generic [ref=f3e13244]: 窗起点 15640
+    - generic [ref=f3e13245]: 窗终点 16040（不含）
+  - paragraph [ref=f3e13246]: 区间 [15640, 16040)；名义中心 15840。蓝色为已有波形范围，灰色为波形边界以外的补值位置。
+  - paragraph [ref=f3e13247]: 这是局部放大图，框始终宽400点。30秒输入的张量长度不说明原录音有效30秒。
+  - paragraph [ref=f3e13248]: 浏览器按本章400点窗、160点hop进行几何计数；这里不执行STFT或编码器。
+  - generic [ref=f3e13249]:
+    - button "复制此处数据" [ref=f3e13250] [cursor=pointer]
+    - status
+  - group [ref=f3e13251]:
+    - generic "展开本交互使用的数据" [ref=f3e13252] [cursor=pointer]

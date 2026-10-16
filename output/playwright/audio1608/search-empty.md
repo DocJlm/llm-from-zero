@@ -1,0 +1,20 @@
+- button [expanded] [ref=f3e8968]:
+  - generic [ref=f3e8970]:
+    - generic [ref=f3e8971]:
+      - generic "搜索" [ref=f3e8972]
+      - searchbox [active] [ref=f3e8974]
+      - generic [ref=f3e8975]:
+        - button "显示详细内容" [ref=f3e8976] [cursor=pointer]
+        - button "清空" [disabled] [ref=f3e8978]
+    - list
+    - generic [ref=f3e8980]:
+      - generic [ref=f3e8981]:
+        - generic "up arrow" [ref=f3e8982]
+        - generic "down arrow" [ref=f3e8984]
+        - text: 切换
+      - generic [ref=f3e8986]:
+        - generic "enter" [ref=f3e8987]
+        - text: 选择
+      - generic [ref=f3e8989]:
+        - generic "escape" [ref=f3e8990]: esc
+        - text: 关闭
