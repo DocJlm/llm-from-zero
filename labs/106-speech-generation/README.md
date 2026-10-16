@@ -137,6 +137,20 @@ python labs/106-speech-generation/quality_boundaries_probe.py --output labs/106-
 
 3d6c25核两个CLI分别拒绝已有目录、仓库外路径和Python -O；六次均在统计前拒绝，原六产物SHA未变。冻结与实际接收分别见research/speech-generation-quality-spec-acceptance-v1.json及speech-generation-quality-acceptance-v1.json。本C是有限作者合同，未做真人MOS、统计显著性、识别器/说话人模型或设备测试，不称覆盖所有可能数据。
 
+## D前置：完整音素分块与前端资产
+
+[前端资产与桥接边界](FRONTEND_ASSETS_V1.md)及frontend-assets-v1.json固定候选直接资源，尚未安装或验证完整环境。FRONTEND_PLAN_SPEC_V1.md与frontend-plan-inputs-v1.json先在75e95e冻结，fefde0首次18/18、19个结构ValueError拒绝通过；都是作者构造音素，不是Misaki实际输出。
+
+frontend_plan.py保留原串，按完整分隔符边界贪心拆块，检查逐码点词表、510上限和声音首轴索引。未知字符、不可拆超长单元、前端已报告问题均保留失败，chunks为空；每个可用块有原串区间、两端ID0和voice_row。ready_for_model仅表示计划可用，text_coverage_verified始终false、audio_complete始终null。
+
+结果在results/frontend-plan-v1：report.json5076B/SHA64052726b5ff53cf722fdba1556bb5e8b153889e46648a0a0440a6919af7465c，plans.json37700B/SHA1d47907a205d7ea7c90b5dd71db9c061bdd432b7a57c4145f34a38163dd97a16，原输入副本SHA保持c7fa8d7030b7e67612bef11be563b16f04004695c4dd1fef9b2fd4c153116898。574bbc核三个CLI保护拒绝，原结果未变。自行运行须给新目录：
+
+```powershell
+python -X utf8 labs/106-speech-generation/frontend_plan_probe.py --out labs/106-speech-generation/results/my-frontend-plan
+```
+
+真实G2P/模型桥接、字典规范化覆盖、依赖闭包、阻网测试与完整D仍待。不会用分块正确代替发音、原文完整性、CPU速度或GPU结果。
+
 ## 来源与后续
 
 D当前起点见REAL_MODEL_INTAKE_V1.md与resource-candidates-v1.json：Kokoro/Misaki 0.9.4与Qwen0.1.1采用固定代码SHA及五个固定模型仓库SHA，只获取文字/配置/元数据，没有下载权重。33文件文字全读、4局部、8字节重复映射、1未读，范围在research/reading/multimodal-speech-generation-resources-primary-v1.md/.jsonl及同名manifest。

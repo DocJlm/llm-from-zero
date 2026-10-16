@@ -1,4 +1,22 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-16）**：完整Goal active。本批完成Lab106 D的前端直接资产清单和原创完整音素分块，尚未完成D、1610或全书。父提交8c633c3c8e12f8b6ebc6c7909aad01737be78cd5已在本轮9d49ce核洁净=origin/main。持续私有commit/push，不公开Pages，无模型/前端权重下载、依赖安装、上游执行、真人音频或GPU费用。
+>
+> **下一步**：先读research/speech-generation-frontend-plan-acceptance-v1.json、labs/106-speech-generation/FRONTEND_ASSETS_V1.md与frontend-assets-v1.json。已有不裁剪音素计划完成；尚需真实G2P桥接/依赖闭包及离线缺项设计，Qwen训练投影/mask/有效loss分母/DDP/保存恢复核对，固定真实流式/双工路线，完成D最终规格/原创材料/资源步骤再写第9节。随后六答案、全章审校/交互/正式接入和其余全书范围不变，不为恢复重跑旧实验。没有授权新的16编子代理。
+>
+> frontend-primary-v1缓存22文件：90577d的session90564由26329e确认终态成功；777da0补spaCy固定元数据成功，均无待轮询进程。五新增唯一全文（ZHFrontend/MToken/规范化README和模块/ToneSandhi）、一个根Apache重复复读、两英语词典仅结构解析、十二JSON字段选读，b4039f落manifest/reading/JSONL。ToneSandhi全文由0a895d1—110和915268111—385补齐，不拿先前截断输出计完整。两词典90201/93361项并非逐词通读，Datawhale/论文新增0。
+>
+> 新发现：所选ZHG2P使用cn2an/标点映射及中英文正则，未调用仓库另带的完整TextNormalizer。先完整G2P再按既有音素词边界拆，不任意切字重算连读。spaCy3.8.16候选与en_core_web_sm3.8.0声明兼容，模型wheel12806118B/SHA来自官方meta.checksum_whl（release digest=null）；espeakng-loader0.2.4 Windows wheel9437292B。资产JSON15046B/SHA7a72273b56b538329a0e79b1c42692cd18ec42d1d35042c5b848dab37b0b191c，尚非完整锁；包内DLL/数据/许可与真实加载仍待。Misaki根LICENSE字节同旧Kokoro根许可，phonemizer-fork另为GPLv3+元数据，不泛化许可。
+>
+> 75e95e先冻结FRONTEND_PLAN_SPEC_V1.md5364B/SHAdaa182294d40e804b32fe5bdf23d7e9b4151536d6d68fa0f972417f142a73d07及frontend-plan-inputs-v1.json77414B/SHAc7fa8d7030b7e67612bef11be563b16f04004695c4dd1fef9b2fd4c153116898，actual_results仍null。334e14全文复核/编译frontend_plan.py108行5041B/SHAa5e80a53818ef455ace7a144f32e472c892f18fa69c5836113c778a1e0fd0fa5和probe152行6625B/SHA7bb8a39d976247e6fdb750e05ac537678036048bc69d33b2f8daaaa40c5a6048。fefde0首次18/18、19个ValueError结构拒绝，Python3.13.7标准库，作者音素而非实际G2P。
+>
+> results/frontend-plan-v1：report5076B/SHA64052726b5ff53cf722fdba1556bb5e8b153889e46648a0a0440a6919af7465c；plans37700B/SHA1d47907a205d7ea7c90b5dd71db9c061bdd432b7a57c4145f34a38163dd97a16；输入副本保持冻结SHA。574bbc另外三CLI拒绝已有目录/外部目录/-O，原三文件不变；cli收据2317B/SHAbdd7671a8aa066168d36086a0b4f9ea5f65e87c4c57907e9762883d00f87d6e2。
+>
+> 分块合同逐Unicode码点保留原串、完整边界串附前一单元、贪心合块≤510、前后ID0、voice_row=len-1；全未知/空/超长/声库越界等保留整项blocked且无成功前缀。510个内容码点再跟空格导致单元511也拒绝，不删边界提高通过率。返回ready_for_model只证明给定音素串分区完整；text_coverage_verified=false/audio_complete=null，文字跨度不臆造。真实桥接要实际读模型vocab/声音shape并用原始字符串分支，不能再进入MToken截断分支。
+>
+> 前八节读者正文、A1/A2/B/C及原结果保持；正式1610仍不存在，234内容页+7导航/最后正式1609提交53f4013d。本批无站点构建/浏览器或独立审阅。候选只更新制作状态，后续接点看本段，下面旧批定位作为历史证据。
+
+## 此前批次定位（历史记录）
+
 
 > **2026-10-16续作定位**：完整Goal active。本批完成Lab106 D首批固定实现/模型资产研究，33文件全文文字、4局部、8重复配置映射、1下载未读，缓存60文件；没有权重/前端模型下载或上游执行。形成resource-candidates-v1.json及REAL_MODEL_INTAKE_V1.md的D01—D10起点，**D完整设计/适配核对、第9节、六答案和全章审校/交互/正式集成仍待**。A1/A2/B/C及补充结果保持。9320b1核父0b392295a66b13873d86cf5f802ce46fe5bb8727=origin/main且洁净，45aba9核PRIVATE/main；持续私有备份，不公开Pages。
 >
