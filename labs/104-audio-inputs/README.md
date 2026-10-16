@@ -2,7 +2,7 @@
 
 先观察一个可检查的现象：`tone_1k_16k.wav` 与 `relabel_8k.wav` 的PCM载荷完全相同，后者只改文件头里的采样率。重新读文件后，时长从1秒变成2秒，按各自采样率解释的DFT主峰从1000Hz变成500Hz。给数组换标签不会替你完成重采样。
 
-本实验是1608的配套，当前完成**原创基础材料、真实重采样、固定Whisper前端及两者的连接**，另有wav2vec2连续表示/量化目标的作者算例。真实声码器方向尚在制作。完整计划见 [DESIGN.md](DESIGN.md)。此处保存程序实际输出；没有声称跑了语音识别、听感评价或声码器。
+本实验是1608的配套，当前完成**原创基础材料、真实重采样、固定Whisper前端及两者的连接**，另有wav2vec2连续表示/量化目标、EnCodec残差量化/码率的作者算例和原整数打包器检查。完整计划见 [DESIGN.md](DESIGN.md)。此处保存程序实际输出；没有声称跑了语音识别、听感评价或神经声码器。
 
 ## 已有文件
 
@@ -94,4 +94,31 @@ python -X utf8 labs/104-audio-inputs/representation_arithmetic.py --out labs/104
 
 C06–C09用作者指定的logits/噪声/向量，区分温度放置、hard前向与soft替代梯度、对比温度和重复负目标。C10–C11比较先平均再取熵和两种多样性目标；C12说明全局统计可以改变未修改的局部输入。这些是数学检查，不是训练出的声音特征或模型效果。
 
-采用来源为已全文/页图读完的wav2vec2正式12页论文与8页补充，另核fairseqv0.12.2限定实现；范围和原文疑点在`research/reading/multimodal-audio-wav2vec2-v1.md`。代码参照来自2022 release，不冒充2020原实验提交。后续codec的码率、重建与听感问题仍需独立研究。
+采用来源为已全文/页图读完的wav2vec2正式12页论文与8页补充，另核fairseqv0.12.2限定实现；范围和原文疑点在`research/reading/multimodal-audio-wav2vec2-v1.md`。代码参照来自2022 release，不冒充2020原实验提交。codec另按下面的来源和检查记录，不能用本组结果替代。
+
+## 残差量化、码率与真实整数打包
+
+[CODEC_SPEC_V1.md](CODEC_SPEC_V1.md)先规定12组条件，`codec_arithmetic.py`随后一次执行，全部命中预设关系，报告在`results/codec-v1/report.json`。其中Q12是**确认上游短读缺陷的诊断**，不是该功能通过；总体命中数也不是神经声码器质量评测。
+
+`fetch_codec_binary.py`只获取固定MIT提交的`binary.py`和LICENSE；已有文件先查SHA，不覆盖异版。当前运行验证了本地已有原件，没有为验证下载器而重复联网。脚本不下载权重、不安装包。随后实验直接按文件加载这个标准库模块，不导入EnCodec包入口或其PyTorch测试函数。
+
+```powershell
+python -X utf8 labs/104-audio-inputs/fetch_codec_binary.py --out .references/multimodal-audio/encodec/code-main
+python -X utf8 labs/104-audio-inputs/codec_arithmetic.py --source-root .references/multimodal-audio/encodec/code-main --out labs/104-audio-inputs/results/my-codec
+```
+
+输出目录必须是新的。需要NumPy；本次为Python3.13.7/NumPy1.26.4。源码读取和原函数执行的范围与作者算术分别记录，不要求CPU Torch。
+
+| 组 | 可复查结果 | 解释边界 |
+|---|---|---|
+| Q01–Q02 | RVQ索引[1,2,1]，误差.32/.02/约零；另一个码本反例.04→.64 | 作者码本，不是模型学得的码；不能无条件声称多层必改善 |
+| Q03/Q05 | 75/150位置每秒与各码本档位；320/321/24000/24001点对应1/2/75/76几何帧 | 帧数从padding规则推导，没有执行编码器 |
+| Q04 | 原8×10bit打包得到10B，hex 00fcff3f000100f89f00，独立位参考与往返相同 | 只保证此作者整数的布局；错误展开顺序会打乱码本/时间 |
+| Q06–Q07 | 作者一秒24k容器254B；按两秒48k重叠分段的作者容器1593B | 实际写出字节，但码和scale由作者给定，不能冒充压缩音频 |
+| Q08–Q10 | 理想14/16bit；梯度相消/滞后/参数变换；ST残差链的零梯度与尺度改变 | NumPy/标量数学，不是LM熵编码、autograd或训练实测 |
+| Q11 | 5种非法值先被作者包装器拒绝；截短EOF、坏头异常；3bit补位额外0 | 需要符号数与入口合同；不声称原pack本身验证了数值范围 |
+| Q12 | 请求9B、底层每次最多3B，原_read_exactly提前返回6B | 缺陷复现；正常实验容器使用完整BytesIO，不是网络流式读取验收 |
+
+`authored-cases.json`保存码本、矩阵、概率序列和scale；其余固定输入保留在带SHA的实验脚本中。三个`.bin`是整数/字节容器，没有波形，不能当作听感样本播放。保存源文件与许可身份及实际产物SHA。未执行神经编解码、任何权重、EMA训练、LM/算术编码器或GPU。
+
+参考[EnCodec固定MIT代码](https://github.com/facebookresearch/encodec/tree/0e2d0aed29362c8e8f52494baf3e6f99056b214f)；数学示例为本书原创，原binary.py不修改，完整原件和许可保留在忽略目录`.references/`。旧v0.1.1标签使用不同许可，本实验没有调用它。预印本19页文字/页图已读、十个采用源码文件全文已读；TMLR正式终版对照仍待完成，详见`research/reading/multimodal-audio-encodec-v1.md`。原码本训练的Issue25限制也保留在设计，不把推理接口当成已验证训练配方。

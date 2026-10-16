@@ -1,0 +1,496 @@
+{
+  "schema": "lab104-codec-arithmetic-v1",
+  "created_at": "2026-10-16T03:12:11.702824+00:00",
+  "environment": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "1.26.4",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "sources": {
+    "revision": "0e2d0aed29362c8e8f52494baf3e6f99056b214f",
+    "files": {
+      "encodec/binary.py": {
+        "bytes": 5266,
+        "sha256": "2ee80a45b46f27807ca72f64ed95109424cf87edca348e0c60fc02256a7ada70"
+      },
+      "LICENSE": {
+        "bytes": 1087,
+        "sha256": "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173"
+      }
+    },
+    "executed": "binary.py standard-library functions only"
+  },
+  "author_files": {
+    "codec_arithmetic.py": {
+      "bytes": 16096,
+      "sha256": "802cc5f3c5d9014eaf87cbbf623d0c58177db0b898570294cda8b7a83c1ef744"
+    },
+    "fetch_codec_binary.py": {
+      "bytes": 1806,
+      "sha256": "0562a4b3a99bcdb074073733fc12bdf3f495c95fa84b43527f9cb2665054ae97"
+    },
+    "CODEC_SPEC_V1.md": {
+      "bytes": 3643,
+      "sha256": "735bdc8cef915ed45ceaa502044bf45560094031811c11588af3c9655f63fb06"
+    }
+  },
+  "checks": [
+    {
+      "id": "Q01",
+      "expectation_met": true,
+      "observed": [
+        {
+          "index": 1,
+          "selected": [
+            3.0,
+            2.0
+          ],
+          "candidate_squared_distances": [
+            14.12,
+            0.31999999999999984,
+            43.52000000000001,
+            32.72
+          ],
+          "residual": [
+            0.3999999999999999,
+            -0.3999999999999999
+          ],
+          "reconstruction": [
+            3.0,
+            2.0
+          ],
+          "squared_error": 0.31999999999999984
+        },
+        {
+          "index": 2,
+          "selected": [
+            0.5,
+            -0.5
+          ],
+          "candidate_squared_distances": [
+            0.31999999999999984,
+            0.16999999999999993,
+            0.020000000000000035,
+            0.16999999999999993
+          ],
+          "residual": [
+            -0.10000000000000009,
+            0.10000000000000009
+          ],
+          "reconstruction": [
+            3.5,
+            1.5
+          ],
+          "squared_error": 0.020000000000000035
+        },
+        {
+          "index": 1,
+          "selected": [
+            -0.1,
+            0.1
+          ],
+          "candidate_squared_distances": [
+            0.020000000000000035,
+            1.3866695599588098e-32,
+            0.040000000000000036,
+            0.08000000000000007
+          ],
+          "residual": [
+            -8.326672684688674e-17,
+            8.326672684688674e-17
+          ],
+          "reconstruction": [
+            3.4,
+            1.6
+          ],
+          "squared_error": 1.3866695599588098e-32
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "expectation_met": true,
+      "observed": {
+        "squared_errors_first_bad_second_zero_option": [
+          0.03999999999999998,
+          0.6400000000000001,
+          0.03999999999999998
+        ]
+      }
+    },
+    {
+      "id": "Q03",
+      "expectation_met": true,
+      "observed": {
+        "fixed_index_rates": {
+          "24000": {
+            "positions_per_second": 75,
+            "codebooks": [
+              2,
+              4,
+              8,
+              16,
+              32
+            ],
+            "kbps": [
+              1.5,
+              3.0,
+              6.0,
+              12.0,
+              24.0
+            ]
+          },
+          "48000": {
+            "positions_per_second": 150,
+            "codebooks": [
+              2,
+              4,
+              8,
+              16
+            ],
+            "kbps": [
+              3.0,
+              6.0,
+              12.0,
+              24.0
+            ]
+          }
+        },
+        "pcm": {
+          "24k_mono_pcm16_bps": 384000,
+          "48k_stereo_pcm16_bps": 1536000
+        },
+        "codec_channel_factor_already_in_joint_model": true
+      }
+    },
+    {
+      "id": "Q04",
+      "expectation_met": true,
+      "observed": {
+        "values_time_then_codebook": [
+          0,
+          1023,
+          1023,
+          0,
+          1,
+          512,
+          511,
+          2
+        ],
+        "hex": "00fcff3f000100f89f00",
+        "bytes": 10,
+        "restored_K_T": [
+          [
+            0,
+            1023,
+            1,
+            511
+          ],
+          [
+            1023,
+            0,
+            512,
+            2
+          ]
+        ],
+        "wrong_order_K_T": [
+          [
+            0,
+            1,
+            1023,
+            512
+          ],
+          [
+            1023,
+            511,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": "Q05",
+      "expectation_met": true,
+      "observed": [
+        {
+          "sample_frames": 320,
+          "derived_stages": [
+            160,
+            40,
+            8,
+            1
+          ],
+          "latent_frames": 1,
+          "payload_bytes": 3,
+          "model_executed": false
+        },
+        {
+          "sample_frames": 321,
+          "derived_stages": [
+            161,
+            41,
+            9,
+            2
+          ],
+          "latent_frames": 2,
+          "payload_bytes": 5,
+          "model_executed": false
+        },
+        {
+          "sample_frames": 24000,
+          "derived_stages": [
+            12000,
+            3000,
+            600,
+            75
+          ],
+          "latent_frames": 75,
+          "payload_bytes": 188,
+          "model_executed": false
+        },
+        {
+          "sample_frames": 24001,
+          "derived_stages": [
+            12001,
+            3001,
+            601,
+            76
+          ],
+          "latent_frames": 76,
+          "payload_bytes": 190,
+          "model_executed": false
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "expectation_met": true,
+      "observed": {
+        "metadata": {
+          "m": "encodec_24khz",
+          "al": 24000,
+          "nc": 2,
+          "lm": false
+        },
+        "fixed_header_bytes": 9,
+        "json_bytes": 57,
+        "header_hex": "4543444300000000397b226d223a2022656e636f6465635f32346b687a222c2022616c223a2032343030302c20226e63223a20322c20226c6d223a2066616c73657d",
+        "payload_bytes": 188,
+        "total_bytes": 254,
+        "container_bits_per_assumed_second": 2032,
+        "is_model_compressed_audio": false
+      }
+    },
+    {
+      "id": "Q07",
+      "expectation_met": true,
+      "observed": {
+        "segments": [
+          {
+            "offset": 0,
+            "samples": 48000,
+            "frames": 150,
+            "scale": 0.5,
+            "scale_bytes": 4,
+            "payload_bytes": 750
+          },
+          {
+            "offset": 47520,
+            "samples": 48000,
+            "frames": 150,
+            "scale": 1.0,
+            "scale_bytes": 4,
+            "payload_bytes": 750
+          },
+          {
+            "offset": 95040,
+            "samples": 960,
+            "frames": 3,
+            "scale": 2.0,
+            "scale_bytes": 4,
+            "payload_bytes": 15
+          }
+        ],
+        "header_bytes": 66,
+        "total_bytes": 1593,
+        "ideal_no_overlap_payload_bytes": 1500,
+        "actual_container_bps_for_assumed_2s": 6372,
+        "geometry_and_authored_codes_only": true
+      }
+    },
+    {
+      "id": "Q08",
+      "expectation_met": true,
+      "observed": {
+        "ideal_bits_p": 14.0,
+        "ideal_bits_q": 16.0,
+        "ceil_byte_counts": [
+          2,
+          2
+        ],
+        "entropy_coder_or_LM_executed": false
+      }
+    },
+    {
+      "id": "Q09",
+      "expectation_met": true,
+      "observed": {
+        "equal_scaled": [
+          [
+            0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            0.0
+          ]
+        ],
+        "equal_sum": [
+          0.0,
+          0.0
+        ],
+        "unequal_scaled": [
+          [
+            0.25,
+            0.0
+          ],
+          [
+            -0.75,
+            0.0
+          ]
+        ],
+        "unequal_sum": [
+          -0.5,
+          0.0
+        ],
+        "lagged_history_instant_norm": 1.0,
+        "parameter_norms_after_J_transpose": [
+          5.0,
+          0.5
+        ],
+        "epsilon_ignored_in_this_explicit_math_example": true
+      }
+    },
+    {
+      "id": "Q10",
+      "expectation_met": true,
+      "observed": {
+        "input": 3.4,
+        "quantized_values": [
+          3.0,
+          0.5
+        ],
+        "residual_value": 0.3999999999999999,
+        "dr_dx": 0.0,
+        "dq2_dx": 0.0,
+        "sum_derivative": 1.0,
+        "later_commitment_gradient_to_x": -0.0,
+        "sum_derivative_after_only_detaching_residual_subtrahend": 2.0,
+        "autograd_or_upstream_training_executed": false
+      }
+    },
+    {
+      "id": "Q11",
+      "expectation_met": true,
+      "observed": {
+        "author_wrapper_rejections": [
+          {
+            "input_repr": "-1",
+            "error": {
+              "type": "ValueError",
+              "message": "Expected an integer in the declared unsigned range"
+            }
+          },
+          {
+            "input_repr": "1024",
+            "error": {
+              "type": "ValueError",
+              "message": "Expected an integer in the declared unsigned range"
+            }
+          },
+          {
+            "input_repr": "True",
+            "error": {
+              "type": "ValueError",
+              "message": "Expected an integer in the declared unsigned range"
+            }
+          },
+          {
+            "input_repr": "1.5",
+            "error": {
+              "type": "ValueError",
+              "message": "Expected an integer in the declared unsigned range"
+            }
+          },
+          {
+            "input_repr": "nan",
+            "error": {
+              "type": "ValueError",
+              "message": "Expected an integer in the declared unsigned range"
+            }
+          }
+        ],
+        "truncated": {
+          "type": "EOFError",
+          "message": "Fewer symbols than declared"
+        },
+        "three_bit_one_symbol_hex": "05",
+        "unbounded_interpretation": [
+          5,
+          0
+        ],
+        "bad_magic": {
+          "type": "ValueError",
+          "message": "File is not in ECDC format."
+        },
+        "bad_version": {
+          "type": "ValueError",
+          "message": "Version not supported."
+        }
+      }
+    },
+    {
+      "id": "Q12",
+      "expectation_met": true,
+      "observed": {
+        "requested_bytes": 9,
+        "ordinary_returned_bytes": 9,
+        "short_reader_max_chunk": 3,
+        "short_returned_bytes": 6,
+        "short_hex": "313233343536",
+        "upstream_short_read_correct": false,
+        "scope": "diagnostic_hit_not_upstream_streaming_acceptance"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "authored-24k-container.bin",
+      "bytes": 254,
+      "sha256": "cae10d115629d049c70d8ccad39bd6d3b14af0c40cdae06b33bcdf5f9ff37216"
+    },
+    {
+      "path": "authored-48k-segmented-container.bin",
+      "bytes": 1593,
+      "sha256": "358241730cebbbafa537cd88e9e863962538ec3b0f0118a20ca0bd434bd0a778"
+    },
+    {
+      "path": "authored-cases.json",
+      "bytes": 1127,
+      "sha256": "e229fbec6f94bf5e6abbd6f89840eb620acf00f6435eb50887b864f88e8223b0"
+    },
+    {
+      "path": "authored-eight-codes.bin",
+      "bytes": 10,
+      "sha256": "4b503a136a6fcac942b6c2d4996d4bcf9d08ccb2ef106cce36f189f16e3eaec3"
+    }
+  ],
+  "all_expectations_met": true,
+  "limits": [
+    "No model or learned codebook execution",
+    "No audio, hearing, ASR, GPU or entropy coder",
+    "Geometry and derivative cases are authored arithmetic, not neural execution",
+    "Q12 confirms an upstream short-read defect; it is not a codec correctness pass"
+  ]
+}

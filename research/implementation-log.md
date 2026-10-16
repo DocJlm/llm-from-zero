@@ -1826,3 +1826,14 @@ REPRESENTATION_SPEC先于实现运行，5023a3 exit0，12作者NumPy算例全过
 候选已第1—5节，第5节八小节；最终45364B/SHA79f422e3a144830c76f18fe880a422452f2932f2a333991d44bd4423bb524a88。044b77最终静态133公式/32显示/5节通过，3ec5f1为措辞修正前身份。README/DESIGN/intake更新，接收绑定13当前文件；正式站点未改仍232+7。Datawhale mapv2加既有thorough-pytorch8.5，原foundations-004全文范围保留，5件身份核，新唯一全文0。
 
 下一步EnCodec/采用codec原文与第6—9、六答案/交互/正式验收；EnCodec仍仅摘要，Whisper余21页未读。全书范围和发布门槛不变，3db40d仍PRIVATE/main并持续私有同步。15编独审完成/16编未起新代理，全部句柄终态，Goal active；HANDOFF历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+
+
+## 2026-10-16：EnCodec预印本/限定源码阅读、1608第6节与12组codec检查
+
+承接c8b9cc74，Goal active。EnCodec2022arXivv1的19页全文与原PNG已读，图1—3、表1—5/A1—A4、式1—8及附录闭合；SHAf307ade1。正式TMLR入口challenge/403，公共api2一次429后未重试，正式终版对照未完成。最初旧tag仅README全文/CC-BY-NC许可部分；采用另固定2023main0e2d0aed的MIT源码，README/LICENSE及十Python文件全文读，依赖未读，Issue25可见讨论已读。20条真实阅读记录，17来源和19对页图/文本身份留manifest，非整库/被引文献/听感完成。
+
+第6节八小节把codec码本/时间位置/文字/时间戳分开，原创RVQ与非单调反例、裸码率与实际容器、重叠/scale、理想信息、ST和梯度预算、RTF倒数。台账保留预印本kernel/码本/式1问题、代码归约/bw单位和Issue25训练梯度；norm.py裸return静态疑点不扩成产品审计。先修正文1—5在a98a33核保持。候选65092B/SHAb60fe61787789c16c362e341b427f7760a62946ba094d7e309b7ab4c6b7234ff；8e186d静态198公式/46显示/6节，d47e82先因h3被split误匹配的检查脚本失败，定点修检查后通过。未正式接站/构建/浏览器。
+
+CODEC_SPEC先定12例，5b2d31核已有binary/MIT，d16f29一次执行exit0、d0ae6d全读report。Q01[1,2,1]/Q02.04→.64；Q04真实整数打包10B hex00fcff3f000100f89f00且独立位参考相同；Q06作者容器254B/Q07重叠303帧作者容器1593B。仅原binary.py标准库函数实际执行，其他NumPy/标量几何与导数算术；无权重/神经codec/LM算术编码/声音/听感。Q12命中的是短读缺陷(9B请求每次3B实际返回6B)，不能称该功能通过；三个bin仅作者整数。未重跑旧实验。
+
+0947bb核旧A17+B62+C4冻结文件不变、新17来源/19对页图及20reading记录；a98a33核新脚本AST/报告绑定身份。4143a3确认PRIVATE/main，按授权持续备份。第7—9、六完整答案、交互/正式接入、Whisper余21页、EnCodec正式版对照仍待；全书范围不缩。无新Datawhale唯一全文/新代理/公开站。采集85220已8dfc0a exit0，所有句柄终态；HANDOFF历史尾SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
