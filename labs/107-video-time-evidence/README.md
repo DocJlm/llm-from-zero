@@ -1,6 +1,6 @@
 # Lab107：从视频时间轴到可回看的证据
 
-2026-10-17：A/B/C1/C2/C3已有各自有限运行，D完整实验设计114作业保持未执行。视频章八节98主小节与六完整解答已合并，并完成分段作者语义审校；最新严格静态v18通过291公式/73显示、32来源、八正文内链。交互、正式1611及网站验收继续。旧实验和失败记录不重跑、不改写；完整路线见[1611设计](../../research/reading/multimodal-video-intake-design-v1.md)。
+2026-10-17：A/B/C1/C2/C3已有各自有限运行，D完整实验设计114作业保持未执行。视频章八节98主小节与六完整解答已合并，并完成分段作者语义审校；最新严格静态v18通过291公式/73显示、32来源、八正文内链。七个交互与[正式1611](../../docs/zh-cn/course/16-multimodal/video-time-evidence.md)已接入并通过作者本地网站验收；最新记录为[video-integration-acceptance-v1.json](../../research/video-integration-acceptance-v1.json)。旧实验和失败记录不重跑、不改写；完整路线见[1611设计](../../research/reading/multimodal-video-intake-design-v1.md)。
 
 | 层 | 要回答的问题 | 当前状态 |
 |---|---|---|
@@ -110,4 +110,4 @@ exercise-inputs-v1.json另登记六题材料；标准库首次六题核对通过
 
 ## 八节合并与作者审校
 
-当前统一书稿为research/reading/multimodal-video-course-candidate.md，独立第6/7/8草稿继续保留历史身份。合并与六处语义澄清见[全章作者审校记录](../../research/reading/multimodal-video-whole-chapter-review-v1.md)。时间/媒体、模型有限合同、D计划及六题原件/结果均未重跑；当前还没有正式1611或视频交互组件的浏览器验收。
+当前统一书稿为research/reading/multimodal-video-course-candidate.md，独立第6/7/8草稿继续保留历史身份。合并与六处语义澄清见[全章作者审校记录](../../research/reading/multimodal-video-whole-chapter-review-v1.md)。时间/媒体、模型有限合同、D计划及六题原件/结果均未重跑；正式1611与七交互已完成构建、宽/窄屏、搜索、收藏及阅读位置恢复检查；本目录旧实验结果未改。

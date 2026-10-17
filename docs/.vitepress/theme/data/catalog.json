@@ -12707,5 +12707,210 @@
     "slug": "course/16-multimodal/speech-generation-dialogue",
     "link": "/zh-cn/course/16-multimodal/speech-generation-dialogue",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/106-speech-generation/README.md"
+  },
+  {
+    "id": "course-video-time-evidence",
+    "title": "视频里的先后关系怎样保留",
+    "description": "从一次只有40毫秒的闪灯出发，追踪视频时间戳、解码画面、抽帧、音画对齐和模型实际收到的时序证据。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1611,
+    "prerequisites": [
+      {
+        "id": "course-image-inputs",
+        "title": "一张图片进来，程序实际读到了什么",
+        "link": "/zh-cn/course/16-multimodal/image-inputs"
+      },
+      {
+        "id": "course-visual-sequences",
+        "title": "把像素排成序列：从局部计算到ViT",
+        "link": "/zh-cn/course/16-multimodal/visual-sequences"
+      }
+    ],
+    "related": [
+      "course-audio-inputs",
+      "course-speech-recognition",
+      "course-visual-evidence-evaluation",
+      "course-speech-generation-dialogue",
+      "course-training-memory-lifecycle",
+      "course-lora-low-rank-updates",
+      "course-data-parallel-training",
+      "course-checkpoints-resume"
+    ],
+    "goals": [
+      "区分压缩包、呈现帧、时间坐标与模型序列位置",
+      "用整数时间戳和有理时间单位处理非零起点与不等间隔",
+      "解释不同抽帧政策的漏失、重复、未来信息与完整分母",
+      "追踪裁剪、音画对齐和模型输入到原片段的映射",
+      "比较视频时间建模、长视频压缩与训练目标",
+      "分开检查回答内容、可见证据和时间定位",
+      "设计CPU至多GPU的视频推理与训练实验"
+    ],
+    "code": "labs/107-video-time-evidence/README.md",
+    "sources": [
+      {
+        "title": "FFmpeg命令行与时间选项",
+        "url": "https://github.com/FFmpeg/FFmpeg/blob/fa5a6055422a9e38905de9274e63f245cef96c57/doc/ffmpeg.texi",
+        "version": "2024-07-18固定提交，选读处理流程、帧率、seek与时间戳选项"
+      },
+      {
+        "title": "FFprobe字段与读取区间",
+        "url": "https://github.com/FFmpeg/FFmpeg/blob/fa5a6055422a9e38905de9274e63f245cef96c57/doc/ffprobe.texi",
+        "version": "同一固定提交，仅采用字段选择、包/帧/流、区间和JSON条目"
+      },
+      {
+        "title": "FFmpeg流的时间单位与帧率字段",
+        "url": "https://github.com/FFmpeg/FFmpeg/blob/fa5a6055422a9e38905de9274e63f245cef96c57/libavformat/avformat.h",
+        "version": "选读AVStream与AVFormatContext相关时间字段，不是完整格式实现阅读"
+      },
+      {
+        "title": "FFmpeg包与解码帧时间字段",
+        "url": "https://github.com/FFmpeg/FFmpeg/blob/fa5a6055422a9e38905de9274e63f245cef96c57/libavutil/frame.h",
+        "version": "同时选读该提交libavcodec/packet.h的PTS、DTS和duration定义"
+      },
+      {
+        "title": "FFprobe时间字段打印与区间读取实现",
+        "url": "https://github.com/FFmpeg/FFmpeg/blob/fa5a6055422a9e38905de9274e63f245cef96c57/fftools/ffprobe.c",
+        "version": "选读包/视频帧/流打印及read_interval_packets相关段，不是完整FFprobe源码审阅"
+      },
+      {
+        "title": "FFmpeg的fps、select、trim和时间变换滤镜",
+        "url": "https://github.com/FFmpeg/FFmpeg/blob/fa5a6055422a9e38905de9274e63f245cef96c57/doc/filters.texi",
+        "version": "同一固定提交的指定条目，教材采样器另有自己的明确合同"
+      },
+      {
+        "title": "TimeSformer正式论文与补充材料",
+        "url": "https://proceedings.mlr.press/v139/bertasius21a.html",
+        "version": "ICML2021；正文12页与补充3页图文，分类任务与论文实验协议"
+      },
+      {
+        "title": "TimeSformer公开模型、加载与数据实现",
+        "url": "https://github.com/facebookresearch/TimeSformer/blob/a5ef29a7b7264baff199a30b3306ac27de901133/timesformer/models/vit.py",
+        "version": "固定a5ef29a提交；采用vit.py与相关加载、配置、Kinetics处理路径，具体范围见研究台账"
+      },
+      {
+        "title": "TimeSformer训练与多视图测试路径",
+        "url": "https://github.com/facebookresearch/TimeSformer/blob/a5ef29a7b7264baff199a30b3306ac27de901133/tools/test_net.py",
+        "version": "同一提交，结合train_net.py训练循环、TestMeter和指定Kinetics配置；不把注释当实际运算"
+      },
+      {
+        "title": "VideoMAE正式论文与补充材料",
+        "url": "https://papers.neurips.cc/paper_files/paper/2022/hash/416f9cb3276121c42eebb86352a4354a-Abstract-Conference.html",
+        "version": "NeurIPS2022正式16页与补充10页；区分消融、最终配置、小数据设置和展示范围"
+      },
+      {
+        "title": "VideoMAE公开掩码、编码器与重建训练实现",
+        "url": "https://github.com/MCG-NJU/VideoMAE/tree/14ef8d856287c94ef1f985fe30f958eb4ec2c55d",
+        "version": "固定2023-04-24提交；采用masking_generator、modeling_pretrain、modeling_finetune与engine_for_pretraining等明确路径"
+      },
+      {
+        "title": "VideoMAE重建可视化的逆归一化",
+        "url": "https://github.com/MCG-NJU/VideoMAE/blob/14ef8d856287c94ef1f985fe30f958eb4ec2c55d/run_videomae_vis.py",
+        "version": "同一固定提交，原图块统计量参与显示恢复；不反推论文每张图的具体生成版本"
+      },
+      {
+        "title": "Qwen3-VL技术报告",
+        "url": "https://arxiv.org/abs/2511.21631v2",
+        "version": "固定v2；采用架构、视频数据、视频评测和相应附录，具体20页选读范围见研究台账"
+      },
+      {
+        "title": "Qwen3-VL文字与视频占位处理",
+        "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/qwen3_vl/processing_qwen3_vl.py",
+        "version": "Transformers4.57.3固定提交，与已安装源码一致；时间字符串、metadata与视觉占位展开"
+      },
+      {
+        "title": "Qwen3-VL视频采样与张量打包",
+        "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/qwen3_vl/video_processing_qwen3_vl.py",
+        "version": "同一固定提交，完整276行；区分类默认、模型配置与论文评测协议"
+      },
+      {
+        "title": "Qwen3-VL视觉连接、位置与DeepStack实现",
+        "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/qwen3_vl/modeling_qwen3_vl.py",
+        "version": "同一固定提交，采用dense路径1–338、389–473、564–1382行，末端生成方法仅开头；不代表全仓或MoE实现审阅"
+      },
+      {
+        "title": "Qwen视频读取工具与元数据生成",
+        "url": "https://github.com/QwenLM/Qwen3-VL/blob/96588727e44c78b25ba03ea03b8e12f7e64fd0da/qwen-vl-utils/src/qwen_vl_utils/vision_process.py",
+        "version": "固定96588727提交，工具0.0.14；结合工具README核采样、缩放和metadata传递"
+      },
+      {
+        "title": "Qwen3-VL-2B实际模型与预处理配置",
+        "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/tree/89644892e4d85e24eaac8bacfd4f463576704203",
+        "version": "固定89644892提交；采用config、图像/视频预处理、tokenizer配置与聊天模板小文件，不加载权重"
+      },
+      {
+        "title": "视频元数据、形状分组与原顺序恢复",
+        "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/video_utils.py",
+        "version": "固定4.57.3提交；采用VideoMetadata、默认元数据、按形状分组与恢复路径，具体范围见研究台账"
+      },
+      {
+        "title": "DrVideo正式论文",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Ma_DrVideo_Document_Retrieval_Based_Long_Video_Understanding_CVPR_2025_paper.pdf",
+        "version": "CVPR2025正文11页图文已读；文档检索、细读与长视频评价条件"
+      },
+      {
+        "title": "DrVideo补充材料",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/supplemental/Ma_DrVideo_Document_Retrieval_CVPR_2025_supplemental.pdf",
+        "version": "正式补充6页图文已读；提示、配置、固定回合消融与失败例"
+      },
+      {
+        "title": "DrVideo固定实现",
+        "url": "https://github.com/Upper9527/DrVideo/tree/986d232133e9717a547905d32198f552ce202b5e",
+        "version": "13个采用文件全文1658行；与论文K值、提示和更新方式差异分别记录，未运行原API模型"
+      },
+      {
+        "title": "Video-MME正式旧版论文",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Fu_Video-MME_The_First-Ever_Comprehensive_Evaluation_Benchmark_of_Multi-modal_LLMs_in_CVPR_2025_paper.pdf",
+        "version": "CVPR2025正文11页图文已读；900视频2700题，不能与2026年的Video-MME-v2混用"
+      },
+      {
+        "title": "Video-MME正式旧版补充",
+        "url": "https://openaccess.thecvf.com/content/CVPR2025/supplemental/Fu_Video-MME_The_First-Ever_CVPR_2025_supplemental.pdf",
+        "version": "2页图文已读；各模型帧预算与字幕条件"
+      },
+      {
+        "title": "Video-MME固定仓库协议",
+        "url": "https://github.com/MME-Benchmarks/Video-MME/tree/06c2315b892f88578f81d73205d07cf576f292b9",
+        "version": "采用README、格式与样例；题目ID、版本及字幕提取路径分别核对"
+      },
+      {
+        "title": "Video-MME关联评分脚本",
+        "url": "https://github.com/thanku-all/parse_answer/blob/afd52cfe3dde5b3685e0d4f760c10c756860c758/eval_your_results.py",
+        "version": "固定afd52cf；全文已读，另用作者响应执行解析/分母有限观察，不据此推断历史论文成绩失真"
+      },
+      {
+        "title": "TALL与CTRL正式论文",
+        "url": "https://openaccess.thecvf.com/content_ICCV_2017/papers/Gao_TALL_Temporal_Activity_ICCV_2017_paper.pdf",
+        "version": "ICCV2017正文9页图文已读；跨模态匹配、时间回归与Recall协议"
+      },
+      {
+        "title": "TALL正式补充材料",
+        "url": "https://openaccess.thecvf.com/content_ICCV_2017/supplemental/Gao_TALL_Temporal_Activity_ICCV_2017_supplemental.pdf",
+        "version": "1页图文已读；采用结构与实验补充，不把当前数据库反推为原标注"
+      },
+      {
+        "title": "TALL固定源码与数据说明",
+        "url": "https://github.com/jiyanggao/TALL/tree/3df6794af1482f5b3d48022bc05e5a4ecfae0e5d",
+        "version": "6个非空文件全文923行及1空模块；三原指标函数有限执行含明确Python2 map兼容，不是完整CTRL复现"
+      },
+      {
+        "title": "Transformers因果语言损失",
+        "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/loss/loss_utils.py",
+        "version": "固定4.57.3，选读28—68两函数；结合Qwen条件头核下一token移位与mean/sum分母"
+      },
+      {
+        "title": "PyTorch DDP同步与累积合同",
+        "url": "https://docs.pytorch.org/docs/2.9/generated/torch.nn.parallel.DistributedDataParallel.html",
+        "version": "2.9文档选读输入分发、梯度平均和no_sync；不声称本章完成多卡实跑"
+      },
+      {
+        "title": "PyTorch FSDP2分片合同",
+        "url": "https://docs.pytorch.org/docs/2.9/distributed.fsdp.fully_shard.html",
+        "version": "2.9文档选读用户合同与分片流程；模型兼容、峰值和恢复按D方案另验"
+      }
+    ],
+    "slug": "course/16-multimodal/video-time-evidence",
+    "link": "/zh-cn/course/16-multimodal/video-time-evidence",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/107-video-time-evidence/README.md"
   }
 ]
