@@ -2223,3 +2223,13 @@ e4fc54先固定原创评分样例1701B/SHA787d52b6031da2f1ff24081e18b8e1b80b27bc
 77f4ea仅10Python语法检查9通过1失败，captioner23行孤立elif实际SyntaxError，原件留存；论文默认K/提示帧数/自动停止条件与固定代码分开记录，未修复无关上游或声称完整复现。7dcf68固定Qwen3VL2B配置条件核算视觉token705600/200704、每tokenKV114688B及3.5/14/28GiB，无真实显存/速度测量。
 
 第6节6.1—6.12候选写成：容量、压缩漏失、分段/检索/回查、停止与证据更新、KV/文档/状态、在线等待及摊销预算。434b9d全文复读；192ab8静态通过26公式7显示/3表/4来源/零warning，18292B/SHA464657b81bf72200751a05961a2175ed2c4354a7f563331d798f0566bceb704b。旧主61小节、第7节13小节、原实验与历史尾保持，正式1611无，235+7站点未构建，Goal active、仅私有备份。下一步TimeSformer其余C和第5节总审校、D/第8节六答案及全章整合/交互，后续整书和发布验收不缩减。
+
+
+## 2026-10-17：TimeSformer C3首轮与视频第5节作者审校
+
+- 父3f96da44b3aa6d2cd1091d669bd042acf647f2c9，30cb8f洁净；Goal active。C3四原件b5ba0a/0841ae预先冻结身份，未先单独commit；运行后两个JSON仍actual_results=null。aa5cf1取得einops0.8.1官方纯Python wheel并核SHA，仅解包忽略目录，未全局安装或通读依赖。
+- 6da5e2实际CPU首轮exit0：T01—T11及O01/O02共13案例，512叶子核对通过；15结果文件57277B。原TimeSformer AST核心/Block/函数及限定语句，真实Torch/einops、真实标量SGD；没有完整预训练模型、视频语义测评、DDP/GPU/云费用。原None梯度TypeError、保存两份labels均按指定限制记录。
+- 707730三CLI保护exit2，原结果逐字节保持；不重跑C3和既有A/B/C1/C2/Video-MME/TALL/语音。7c2ba4向5.3—5.10添加CLS标签对照、两种插值、分解/联合注意力手算、初始化遍历、保存内容、尾窗及梯度/日志轴；原前四节和5.12以后保持。
+- 第5节5.1—5.28完整作者审校见multimodal-video-section5-author-review-v1.md。3edbf3先前README定位错误假设CRLF、写前失败，静态v15通过并保留；eec5c0修定位并更新README，静态v16通过。主候选92438B/SHA9c7c6c7dd6144531fb04ece8f14967732eb6981fbf0babb98ad49feee0be1c29；176公式47显示/11表/6代码/19来源/零warning。
+- HANDOFF写入前075806把历史标记也计入12558B断言而停止，未改交接；85ed13明确12558B指标记之后，身份仍匹配，随后保留marker及后缀原字节。075806确认PRIVATE/main。
+- 全部原件/产物/历史保护及阶段接收见multimodal-video-timesformer-c3-runtime-v1.md与video-timesformer-c3-run-acceptance-v1.json。本批新论文/Datawhale全文0、新代理0；正式1611仍无，235+7页无本批构建/浏览器验收。第6/7独立候选保持；接下来D完整设计、第8节六答案、整合交互/全章与正式1611，再持续其余整书范围。完整验收前只私有备份。

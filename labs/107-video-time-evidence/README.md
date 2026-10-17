@@ -1,12 +1,12 @@
 # Lab107：从视频时间轴到可回看的证据
 
-2026-10-17：A处理器已首次实跑，23/23用例、22/22拒绝边界通过；结果在results/first-run-v1。B七条真实编码/解码路线已首次7/7通过并复看九PNG；视频章前四节及5.1—5.20候选已写，现53小节并通过静态v9。TimeSformer与VideoMAE采用范围已读；C1已首次实跑10/10正常用例、8/8拒绝，13产物保存；三CLI保护检查通过，不是整模型复现。第5节现代视频余项、第6—8节、C/D及正式接入继续。先读[TIMELINE_SPEC_V1.md](TIMELINE_SPEC_V1.md)；完整章节制作路线见[1611设计](../../research/reading/multimodal-video-intake-design-v1.md)。
+2026-10-17：A标准库时间合同、B七条真实媒体路线、C1 VideoMAE有限合同、C2 Qwen3-VL输入与有限组件、C3 TimeSformer有限核心检查均已有独立运行记录。C2保留首轮保存失败及完整重试；C3首轮13案例/512叶子核对通过。第5节28小节已作者审校，第6/7节已有独立候选；D完整模型实验设计、第8节六解答、交互和正式1611接入继续。先读[TIMELINE_SPEC_V1.md](TIMELINE_SPEC_V1.md)；完整章节制作路线见[1611设计](../../research/reading/multimodal-video-intake-design-v1.md)。
 
 | 层 | 要回答的问题 | 当前状态 |
 |---|---|---|
 | A 精确时间与采样 | 同一7帧序列为什么会漏掉短事件；时间/重复/分母怎样保留 | 首次标准库实跑23/23、22/22；原输入/预期保持，候选映射/误差/分母完整保存 |
 | B 真实短媒体 | 编码、解码、帧重排、seek和轨道起点实际留下什么 | 七路线首次7/7；158原产物、九PNG目视与三CLI保护核对通过，未播放或运行模型 |
-| C 视频模型采用实现 | 视觉时间组、位置、掩码和训练标签如何组织 | TimeSformer/VideoMAE采用范围已读；C1首次10/10及8/8通过：实际上游mask与本项目CPU张量合同分开记录；其余模型和现代视频路径继续 |
+| C 视频模型采用实现 | 视觉时间组、位置、掩码和训练标签如何组织 | C1正常10/拒绝8、C2完整重试17/限制3/拒绝14、C3正常11/限制2已核；各自区分实际执行、作者条件与全模型未验证范围 |
 | D CPU至多GPU完整设计 | 如何控制时长、采样、序列和资源比较模型 | 待固定真实模型、处理器、材料、评价与训练方案；不默认执行下载或收费作业 |
 
 A的状态和时间是作者构造。A中保存的content_id是内容等价标签，不能称图像摘要或模型识别结果；B另行生成了实际像素并保存其摘要，两种身份不能混用。来源快照在.references，版本和实际阅读范围在research/manifests与research/reading；不随仓库提交上游代码或工具二进制。
@@ -77,4 +77,19 @@ python labs/107-video-time-evidence/qwen3vl_c2_probe.py --output labs/107-video-
 
 已有首轮目录、已有重试目录、results外路径和python -O四项已实际拒绝，两个目录62文件保持不变。元数据与数值张量分开保存，正常项核对全部像素、token、位置和有限组件输出；指定原生异常和本项目error_code分别检查。O01缺辅助方法、O02采样参数冲突和O03截断丢视频token是被记录的限制，不能解释成这些功能全部可用。
 
-本轮仅调用真实处理器与有限方法；A01为宽4/单头、作者指定全部权重的原生注意力组件，没有完整2B前向、模型训练或语义视频回答。CPU至多GPU完整模型实验设计D、TimeSformer其余检查与章节验收仍继续。
+本轮仅调用真实处理器与有限方法；A01为宽4/单头、作者指定全部权重的原生注意力组件，没有完整2B前向、模型训练或语义视频回答。本段记录C2的执行范围；后续C3见下文。CPU至多GPU完整模型实验设计D与章节验收仍继续。
+
+
+## C3：TimeSformer有限核心与训练边界
+
+[C3_TIMESFORMER_SPEC_V1.md](C3_TIMESFORMER_SPEC_V1.md)、作者生成器、输入/独立预期在执行前固定身份，actual_results=null保持。首次结果在results/timesformer-c3-first-v1：11个正常合同、2个指定限制，512个标量或结构叶子均符合预期，15文件完整保存。见[实际运行记录](../../research/reading/multimodal-video-timesformer-c3-runtime-v1.md)。
+
+需要已有CPU PyTorch、固定上游快照与manifest所指的隔离einops0.8.1。程序逐件核SHA，不自动安装或下载；首次只取得并解包了纯Python wheel，没有改全局环境。原AST类/函数体保持不变，旧Iterable接口有明确兼容映射；自动加载权重的入口不执行。
+
+```sh
+python labs/107-video-time-evidence/timesformer_c3_probe.py --out labs/107-video-time-evidence/results/my-timesformer-c3-run
+```
+
+输出必须是本Lab results下未使用的新目录。已有目录、目录外路径与python -O三项已实际拒绝，首轮产物未变。执行一次保存一次逐例输出，完成后另存汇总；不要为了继续写作重跑已完成案例。
+
+这里包含原小尺寸VisionTransformer完整前向、原Block注意力数值、原采样/累加函数、位置插值语句、标量SGD更新分支与两个原实现限制。没有预训练权重、完整训练入口、真实视频语义评测或GPU执行。Identity归一化、零/恒等参数及CLS编号是作者检查条件。O01复现未使用参数的None梯度异常；O02确认保存两份labels，不能将这两项的“符合预期”理解为上游功能正常。
