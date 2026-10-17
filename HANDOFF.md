@@ -1,19 +1,21 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，Lab109原创输入）**：Goal active。父35037ec4c9f01dc979b3903f765d6e2407886e90，d609b5核HEAD=origin/main=实际远端。接收research/latent-image-materials-acceptance-v1.json。本轮连续完成第七节私有备份与Lab109原创输入，均为progress。整书未完成/未公开。
+> **最新续作定位（2026-10-18，Lab109 B完整设计）**：Goal active。父07100164eb659e6ff8b5c41f0c6bc40dc6f5ff8e，7e490e核洁净/HEAD=origin/main。上一goal轮有实际进展，本轮接收research/latent-image-b-design-acceptance-v1.json。整书未完成/未公开。
 >
-> **下一步直接完成设计**：读labs/109-latent-image-generation/B_INPUTS_V1.md、b-inputs-v1.json及research/reading/multimodal-latent-image-materials-v1.md。输入已冻结，不再重写起步方案。完成B明确的网络/损失/预算/随机流与像素/潜扩散完整训练采样作业矩阵，C具体原始LDM模型/配置/权重/许可与运行门槛，D多阶段/多优化器/CPU至多GPU/缓存/恢复/资源合同。然后A读者入口、第8节、六答案、交互与正式1613。
+> **下一步直接做C/D**：读labs/109-latent-image-generation/B_SPEC_V1.md、b-design/b-plan及research/reading/multimodal-latent-image-b-design-v1.md。B四路线已完整固定，不重复改起步方案或重跑材料。C确定具体原始LDM开放模型、提交/配置/权重身份与许可、预处理/采样/运行门槛；D补CPU至多GPU、多阶段/多优化器、累积/AMP/EMA、缓存/恢复/资源矩阵。再A读者入口、第8节、六答案、交互/正式1613。
 >
-> Lab109已建目录；A只索引原九批121项有限检查，不重跑。B原创32×32 RGB：24颜色/形状/位置条件，每条件16抖动/半径/细线变体，共384图；216train/72dev/96完整条件组合留出。9928c0冻结6源，103548启动、4e8504确认首轮11项材料检查全过，15产物在results/materials-first-v1。所有模型运行0，B/C/D完整规格仍待，不能称Lab109已完整验收。
+> B固定PIX像素扩散、AE/KL/VQ潜扩散（8×8×4）。三AE参数449095/449355/449351，PIX/LAT去噪267523/268100；是形状算术，未构造模型。KL缓存μ/ℓ后每次重抽，方差含后验项；VQ扩散连续z_e、末端除s32后量化解码；条件3token含null/type，整条件.1丢弃；CFG s1单分支/s3两分支stacked。B用MSE不用GAN/LPIPS，不冒称原LDM复现。
 >
-> Δ=.038689277351499976，接受半径Δ/4；最近一对是绿方形r4与绿圆盘r5，同面积81而8像素不同，独立手算SSE299008。384原图识别、384错颜色、384抹线与中点/阈值/坏输入已核。view_image只实际看24条件v00联系表，不宣称人工看全部384。保存数组/显示副本分开；训练器禁止读评价模板全集。原始合同actual_results=null，首轮报告独立保存。
+> 作业163：G5/AT9/X9/AR9/DT12/DE12/S96/Z4/R7，全部not_started且actual_results=null；训练器未实现。主训练99000更新/2376000呈现，另恢复280更新；重建8064槽、生成307200槽、单分支样本评估18481152、batch调用393216、末端单图解码230400，都是计划。潜终点KL门槛须等真实训练缓存，未通过或执行任何模型门槛。
 >
-> 1613前七节123小节保持151804B/SHA4aef497e88df67e3807592083ddd3daec27e34e62613f0698f6a0d30d5b4133f。c574bf严格静态593公式/130显示式/10表/38来源零warning，前六节保持。第七节fa1480/93fc62作者全文自审；本批不改候选/docs，无新build/browser。第8节/六答案/交互/正式接入仍未完成。
+> 30be9c先冻结12文件（freeze SHA9abf880dfe864da3f8ba51d4e813064fb2dacd505d00637dd452cc24db7b557c），8584e9首次18项设计检查通过，11文件在results/b-design-first-v1。像素abar256=1.736657074838338e-6、训练图终点KL=.00194336522709756；仅协议算术。477e1f临时预读括号SyntaxError、81d6ee修正预读保留。05f6d5/836997全文自审规格，f92960全文读报告与最终补充；无独立审阅。
 >
-> GenEval正式21页图文、7文件888行实际读取；553提示仅6条人工读，其他机器解析。8876c2的5项评价检查保持；无检测器/CLIP/生成模型/真实FID/原summary运行。LDM47、VAE/CFG各14、VQ47、LPIPS14、ADM45页及全部逐页/逐文件观察按各ledger保留；TTUR只5—7页。implementation34/34文字已读，execution新增13全文3679行/2部分589行；未采用依赖不扩成审计。
+> 原Lab109输入和15个材料首轮产物保持：24条件×16变体384图，216/72/96划分；4e8504首次11项材料检查，Δ=.038689277351499976、半径Δ/4；只人工看24条件v00图。A索引原九批121有限检查，未重跑。训练不得读评价模板全集。B_INPUTS写成时未有完整B，其历史文字不改，以新B_SPEC为准。
 >
-> 正式1612仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，旧307.57秒构建/网页验收及原失败保留；正式237内容+7导航。Lab108 B60/C28/D102未启动、C runtime_satisfied=false；Lab106/107 Gloo失败、Lab107 D114未执行保持。不把随机CPU前向当训练/权重复现。
+> 1613前七节123小节保持151804B/SHA4aef497e88df67e3807592083ddd3daec27e34e62613f0698f6a0d30d5b4133f；c574bf严格静态593公式/130显示式/10表/38来源。第8节、六答案、交互、正式接入仍待。本批docs未改，无新build/browser。正式237内容+7导航；1612既有307.57秒构建/整页验收及失败记录保持。
 >
-> 1503—1514独立审阅已完成、11发现关闭，旧授权不扩16xx；本批无新代理或Datawhale阅读信用。持续私有commit/push，完整首版后才公开/Pages。17方向、模型家族、原文带读、真实Datawhale阅读与全部后续范围保留。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+> GenEval21页图文/7文件888行已读，553提示仅6条人工读；LDM47、VAE/CFG各14、VQ47、LPIPS14、ADM45及各ledger保持，TTUR只5—7页。implementation34/34文字已读，execution新增13全文3679行/2部分589行；不要再全面审计已读或未采用代码。Lab108 B60/C28/D102未启动、C runtime_satisfied=false，旧Gloo失败不改。
+>
+> 1503—1514独立审阅已完成、11发现关闭，旧授权不扩16xx。本批无代理/新上游通读/Datawhale信用。c36001核PRIVATE，持续私有commit/push，完整首版后才公开/Pages；17方向/家族/带读/真实Datawhale阅读全部保留。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下方保留历史迁移记录。
 

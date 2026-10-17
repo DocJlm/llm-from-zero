@@ -1,6 +1,6 @@
 # 1613潜表示与条件图像生成：输入与章节设计
 
-最新状态（2026-10-18，父35037ec4）：1613前七节123小节保持；Lab109目录已创建，原创384图按216train/72dev/96组合留出冻结。9928c0先冻结，4e8504确认11项材料检查通过，24条件代表图已查看；A只索引121项既有检查，未重跑。接收`../latent-image-materials-acceptance-v1.json`。B完整训练矩阵、C固定开放实现、D多GPU/恢复完整设计、第8节、六答案/交互/正式验收仍待；模型运行0，Goal active。
+最新状态（2026-10-18，父07100164）：1613前七节与384图材料保持；Lab109 B四路线完整设计已冻结，163模型作业全部not_started/actual_results=null。8584e9首次18项设计检查通过，无模型构造或训练。见`../latent-image-b-design-acceptance-v1.json`。下一步C具体开放模型/权重与运行合同、D多GPU/恢复完整矩阵，再A读者入口、第8节/六答案/交互/正式验收；Goal active。
 
 下文保留父ff5cf679起步时的结构与输入合同；旧表中“已取得但未读”对应当时状态，最新阅读以`multimodal-latent-image-vae-cfg-v1.md`、`multimodal-latent-image-vq-v1.md`、`multimodal-latent-image-implementation-v1.md`、`multimodal-latent-image-diffusion-code-v1.md`、`multimodal-latent-image-condition-code-v1.md`、`multimodal-latent-image-guidance-v1.md`、`multimodal-latent-image-execution-v1.md`、`multimodal-latent-image-evaluation-v1.md`及各自ledger为准。
 
@@ -44,7 +44,7 @@
 
 ## Lab109起步设计，不是已冻结规格
 
-起步时未创建目录；现在已建立`labs/109-latent-image-generation/`并冻结384图输入及评分合同，实际范围见`multimodal-latent-image-materials-v1.md`。下表是历史起步计划，不表示B/C/D完整规格已冻结。
+起步时未创建目录；现在已建立`labs/109-latent-image-generation/`并冻结384图输入及评分合同，实际输入见`multimodal-latent-image-materials-v1.md`，B完整设计与18项有限检查见`multimodal-latent-image-b-design-v1.md`。下表为历史起步计划；B现已固定，C/D仍待。
 
 | 层次 | 计划的输入与对照 | 需要记录的真实边界 |
 | --- | --- | --- |
@@ -61,7 +61,7 @@
 
 ## 下一步的明确顺序
 
-1. 第7节评价已完成，按evaluation ledger采用GenEval历史方法及原代码几何/汇总边界；不重复评价研究。原创输入/评分已冻结；接续完成B训练矩阵及C/D完整设计；空条件训练来源、特定模型权重和依赖运行门槛仍如实处理。
-2. 前7节候选已完成。保持Lab109原创输入与首轮结果，完成B/C/D训练/采样/评价/资源/随机恢复合同，再写第8节；保留原数据分片、EMA精度及classifier接口等缺口，不把有限检查当完整原环境运行。
+1. 第7节评价已完成，按evaluation ledger采用GenEval历史方法及原代码几何/汇总边界；不重复评价研究。原创输入/评分已冻结；B四路线163作业已固定，接续C/D完整设计；空条件训练来源、特定模型权重和依赖运行门槛仍如实处理。
+2. 前7节候选已完成。保持Lab109原创输入与首轮结果，保持B完整合同，完成C/D训练/采样/评价/资源/随机恢复合同，再写第8节；保留原数据分片、EMA精度及classifier接口等缺口，不把有限检查当完整原环境运行。
 3. 按上述八节写完整原创中文正文与六份答案；冻结Lab109的具体输入、全部训练/采样/评价/资源设计，再做有必要的小规模检查。
 4. 交互、作者全章复读、严格公式/链接/构建与本地整页验收后，才接入正式1613。每批持续私有commit/push；全书完整验收后再公开仓库和Pages。

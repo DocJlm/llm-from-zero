@@ -1,0 +1,3398 @@
+{
+  "version": "lab109-b-plan-v1",
+  "authored_before_execution": true,
+  "training_runner_implemented": false,
+  "jobs": [
+    {
+      "id": "G-AE",
+      "group": "G",
+      "route": "AE",
+      "depends_on": [],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "optimizer_updates": 0,
+      "batch": 2,
+      "scope": "construct/forward/backward/save-reload; no optimizer step"
+    },
+    {
+      "id": "G-KL",
+      "group": "G",
+      "route": "KL",
+      "depends_on": [],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "optimizer_updates": 0,
+      "batch": 2,
+      "scope": "construct/forward/backward/save-reload; no optimizer step"
+    },
+    {
+      "id": "G-VQ",
+      "group": "G",
+      "route": "VQ",
+      "depends_on": [],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "optimizer_updates": 0,
+      "batch": 2,
+      "scope": "construct/forward/backward/save-reload; no optimizer step"
+    },
+    {
+      "id": "G-PIX-denoiser",
+      "group": "G",
+      "route": "PIX-denoiser",
+      "depends_on": [],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "optimizer_updates": 0,
+      "batch": 2,
+      "scope": "construct/forward/backward/save-reload; no optimizer step"
+    },
+    {
+      "id": "G-LAT-denoiser",
+      "group": "G",
+      "route": "LAT-denoiser",
+      "depends_on": [],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "optimizer_updates": 0,
+      "batch": 2,
+      "scope": "construct/forward/backward/save-reload; no optimizer step"
+    },
+    {
+      "id": "R-AE",
+      "group": "R",
+      "route": "AE",
+      "depends_on": [
+        "G-AE"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "diagnostic_optimizer_updates": 40,
+      "continuous": 20,
+      "resume": [
+        7,
+        13
+      ]
+    },
+    {
+      "id": "AT-AE-101",
+      "group": "AT",
+      "route": "AE",
+      "depends_on": [
+        "G-AE",
+        "R-AE"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "optimizer_updates": 3000,
+      "batch": 24,
+      "presentations": 72000
+    },
+    {
+      "id": "X-AE-101",
+      "group": "X",
+      "route": "AE",
+      "depends_on": [
+        "AT-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "source_checkpoint": "AT-AE-101/raw-3000",
+      "rows": 216,
+      "terminal_kl_gate": 0.01
+    },
+    {
+      "id": "AR-AE-101",
+      "group": "AR",
+      "route": "AE",
+      "depends_on": [
+        "AT-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "source_checkpoint": "AT-AE-101/raw-3000",
+      "reconstructed_slots": 384,
+      "mode": true,
+      "posterior_draws": 0
+    },
+    {
+      "id": "AT-AE-202",
+      "group": "AT",
+      "route": "AE",
+      "depends_on": [
+        "G-AE",
+        "R-AE"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "optimizer_updates": 3000,
+      "batch": 24,
+      "presentations": 72000
+    },
+    {
+      "id": "X-AE-202",
+      "group": "X",
+      "route": "AE",
+      "depends_on": [
+        "AT-AE-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "source_checkpoint": "AT-AE-202/raw-3000",
+      "rows": 216,
+      "terminal_kl_gate": 0.01
+    },
+    {
+      "id": "AR-AE-202",
+      "group": "AR",
+      "route": "AE",
+      "depends_on": [
+        "AT-AE-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "source_checkpoint": "AT-AE-202/raw-3000",
+      "reconstructed_slots": 384,
+      "mode": true,
+      "posterior_draws": 0
+    },
+    {
+      "id": "AT-AE-303",
+      "group": "AT",
+      "route": "AE",
+      "depends_on": [
+        "G-AE",
+        "R-AE"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "optimizer_updates": 3000,
+      "batch": 24,
+      "presentations": 72000
+    },
+    {
+      "id": "X-AE-303",
+      "group": "X",
+      "route": "AE",
+      "depends_on": [
+        "AT-AE-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "source_checkpoint": "AT-AE-303/raw-3000",
+      "rows": 216,
+      "terminal_kl_gate": 0.01
+    },
+    {
+      "id": "AR-AE-303",
+      "group": "AR",
+      "route": "AE",
+      "depends_on": [
+        "AT-AE-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "source_checkpoint": "AT-AE-303/raw-3000",
+      "reconstructed_slots": 384,
+      "mode": true,
+      "posterior_draws": 0
+    },
+    {
+      "id": "R-KL",
+      "group": "R",
+      "route": "KL",
+      "depends_on": [
+        "G-KL"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "diagnostic_optimizer_updates": 40,
+      "continuous": 20,
+      "resume": [
+        7,
+        13
+      ]
+    },
+    {
+      "id": "AT-KL-101",
+      "group": "AT",
+      "route": "KL",
+      "depends_on": [
+        "G-KL",
+        "R-KL"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "optimizer_updates": 3000,
+      "batch": 24,
+      "presentations": 72000
+    },
+    {
+      "id": "X-KL-101",
+      "group": "X",
+      "route": "KL",
+      "depends_on": [
+        "AT-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "source_checkpoint": "AT-KL-101/raw-3000",
+      "rows": 216,
+      "terminal_kl_gate": 0.01
+    },
+    {
+      "id": "AR-KL-101",
+      "group": "AR",
+      "route": "KL",
+      "depends_on": [
+        "AT-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "source_checkpoint": "AT-KL-101/raw-3000",
+      "reconstructed_slots": 1920,
+      "mode": true,
+      "posterior_draws": 4
+    },
+    {
+      "id": "AT-KL-202",
+      "group": "AT",
+      "route": "KL",
+      "depends_on": [
+        "G-KL",
+        "R-KL"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "optimizer_updates": 3000,
+      "batch": 24,
+      "presentations": 72000
+    },
+    {
+      "id": "X-KL-202",
+      "group": "X",
+      "route": "KL",
+      "depends_on": [
+        "AT-KL-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "source_checkpoint": "AT-KL-202/raw-3000",
+      "rows": 216,
+      "terminal_kl_gate": 0.01
+    },
+    {
+      "id": "AR-KL-202",
+      "group": "AR",
+      "route": "KL",
+      "depends_on": [
+        "AT-KL-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "source_checkpoint": "AT-KL-202/raw-3000",
+      "reconstructed_slots": 1920,
+      "mode": true,
+      "posterior_draws": 4
+    },
+    {
+      "id": "AT-KL-303",
+      "group": "AT",
+      "route": "KL",
+      "depends_on": [
+        "G-KL",
+        "R-KL"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "optimizer_updates": 3000,
+      "batch": 24,
+      "presentations": 72000
+    },
+    {
+      "id": "X-KL-303",
+      "group": "X",
+      "route": "KL",
+      "depends_on": [
+        "AT-KL-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "source_checkpoint": "AT-KL-303/raw-3000",
+      "rows": 216,
+      "terminal_kl_gate": 0.01
+    },
+    {
+      "id": "AR-KL-303",
+      "group": "AR",
+      "route": "KL",
+      "depends_on": [
+        "AT-KL-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "source_checkpoint": "AT-KL-303/raw-3000",
+      "reconstructed_slots": 1920,
+      "mode": true,
+      "posterior_draws": 4
+    },
+    {
+      "id": "R-VQ",
+      "group": "R",
+      "route": "VQ",
+      "depends_on": [
+        "G-VQ"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "diagnostic_optimizer_updates": 40,
+      "continuous": 20,
+      "resume": [
+        7,
+        13
+      ]
+    },
+    {
+      "id": "AT-VQ-101",
+      "group": "AT",
+      "route": "VQ",
+      "depends_on": [
+        "G-VQ",
+        "R-VQ"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "optimizer_updates": 3000,
+      "batch": 24,
+      "presentations": 72000
+    },
+    {
+      "id": "X-VQ-101",
+      "group": "X",
+      "route": "VQ",
+      "depends_on": [
+        "AT-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "source_checkpoint": "AT-VQ-101/raw-3000",
+      "rows": 216,
+      "terminal_kl_gate": 0.01
+    },
+    {
+      "id": "AR-VQ-101",
+      "group": "AR",
+      "route": "VQ",
+      "depends_on": [
+        "AT-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "source_checkpoint": "AT-VQ-101/raw-3000",
+      "reconstructed_slots": 384,
+      "mode": true,
+      "posterior_draws": 0
+    },
+    {
+      "id": "AT-VQ-202",
+      "group": "AT",
+      "route": "VQ",
+      "depends_on": [
+        "G-VQ",
+        "R-VQ"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "optimizer_updates": 3000,
+      "batch": 24,
+      "presentations": 72000
+    },
+    {
+      "id": "X-VQ-202",
+      "group": "X",
+      "route": "VQ",
+      "depends_on": [
+        "AT-VQ-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "source_checkpoint": "AT-VQ-202/raw-3000",
+      "rows": 216,
+      "terminal_kl_gate": 0.01
+    },
+    {
+      "id": "AR-VQ-202",
+      "group": "AR",
+      "route": "VQ",
+      "depends_on": [
+        "AT-VQ-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "source_checkpoint": "AT-VQ-202/raw-3000",
+      "reconstructed_slots": 384,
+      "mode": true,
+      "posterior_draws": 0
+    },
+    {
+      "id": "AT-VQ-303",
+      "group": "AT",
+      "route": "VQ",
+      "depends_on": [
+        "G-VQ",
+        "R-VQ"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "optimizer_updates": 3000,
+      "batch": 24,
+      "presentations": 72000
+    },
+    {
+      "id": "X-VQ-303",
+      "group": "X",
+      "route": "VQ",
+      "depends_on": [
+        "AT-VQ-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "source_checkpoint": "AT-VQ-303/raw-3000",
+      "rows": 216,
+      "terminal_kl_gate": 0.01
+    },
+    {
+      "id": "AR-VQ-303",
+      "group": "AR",
+      "route": "VQ",
+      "depends_on": [
+        "AT-VQ-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "source_checkpoint": "AT-VQ-303/raw-3000",
+      "reconstructed_slots": 384,
+      "mode": true,
+      "posterior_draws": 0
+    },
+    {
+      "id": "R-PIX-diff",
+      "group": "R",
+      "route": "PIX",
+      "depends_on": [
+        "G-PIX-denoiser"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "diagnostic_optimizer_updates": 40,
+      "continuous": 20,
+      "resume": [
+        7,
+        13
+      ],
+      "cache": null
+    },
+    {
+      "id": "DT-PIX-101",
+      "group": "DT",
+      "route": "PIX",
+      "depends_on": [
+        "G-PIX-denoiser",
+        "R-PIX-diff"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "optimizer_updates": 6000,
+      "batch": 24,
+      "presentations": 144000,
+      "cache": null
+    },
+    {
+      "id": "DE-PIX-101",
+      "group": "DE",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "raw_and_ema": true,
+      "given_and_null": true,
+      "splits": [
+        "train",
+        "dev",
+        "combination_holdout"
+      ],
+      "time_grid": [
+        1,
+        2,
+        8,
+        32,
+        64,
+        128,
+        192,
+        256
+      ],
+      "cache": null
+    },
+    {
+      "id": "S-PIX-101-n16-s1-r11",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-PIX-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-101-n16-s1-r22",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-PIX-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-101-n16-s3-r11",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-PIX-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-101-n16-s3-r22",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-PIX-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-101-n64-s1-r11",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-PIX-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-101-n64-s1-r22",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-PIX-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-101-n64-s3-r11",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-PIX-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-101-n64-s3-r22",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-PIX-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "DT-PIX-202",
+      "group": "DT",
+      "route": "PIX",
+      "depends_on": [
+        "G-PIX-denoiser",
+        "R-PIX-diff"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "optimizer_updates": 6000,
+      "batch": 24,
+      "presentations": 144000,
+      "cache": null
+    },
+    {
+      "id": "DE-PIX-202",
+      "group": "DE",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "raw_and_ema": true,
+      "given_and_null": true,
+      "splits": [
+        "train",
+        "dev",
+        "combination_holdout"
+      ],
+      "time_grid": [
+        1,
+        2,
+        8,
+        32,
+        64,
+        128,
+        192,
+        256
+      ],
+      "cache": null
+    },
+    {
+      "id": "S-PIX-202-n16-s1-r11",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-PIX-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-202-n16-s1-r22",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-PIX-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-202-n16-s3-r11",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-PIX-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-202-n16-s3-r22",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-PIX-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-202-n64-s1-r11",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-PIX-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-202-n64-s1-r22",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-PIX-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-202-n64-s3-r11",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-PIX-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-202-n64-s3-r22",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-PIX-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "DT-PIX-303",
+      "group": "DT",
+      "route": "PIX",
+      "depends_on": [
+        "G-PIX-denoiser",
+        "R-PIX-diff"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "optimizer_updates": 6000,
+      "batch": 24,
+      "presentations": 144000,
+      "cache": null
+    },
+    {
+      "id": "DE-PIX-303",
+      "group": "DE",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "raw_and_ema": true,
+      "given_and_null": true,
+      "splits": [
+        "train",
+        "dev",
+        "combination_holdout"
+      ],
+      "time_grid": [
+        1,
+        2,
+        8,
+        32,
+        64,
+        128,
+        192,
+        256
+      ],
+      "cache": null
+    },
+    {
+      "id": "S-PIX-303-n16-s1-r11",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-PIX-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-303-n16-s1-r22",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-PIX-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-303-n16-s3-r11",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-PIX-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-303-n16-s3-r22",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-PIX-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-303-n64-s1-r11",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-PIX-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-303-n64-s1-r22",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-PIX-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-303-n64-s3-r11",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-PIX-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "S-PIX-303-n64-s3-r22",
+      "group": "S",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-PIX-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "Z-PIX",
+      "group": "Z",
+      "route": "PIX",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-PIX-101/raw-0",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 0,
+      "cache": null
+    },
+    {
+      "id": "R-AE-diff",
+      "group": "R",
+      "route": "AE",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "X-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "diagnostic_optimizer_updates": 40,
+      "continuous": 20,
+      "resume": [
+        7,
+        13
+      ],
+      "cache": "X-AE-101"
+    },
+    {
+      "id": "DT-AE-101",
+      "group": "DT",
+      "route": "AE",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-AE-diff",
+        "X-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "optimizer_updates": 6000,
+      "batch": 24,
+      "presentations": 144000,
+      "cache": "X-AE-101"
+    },
+    {
+      "id": "DE-AE-101",
+      "group": "DE",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "raw_and_ema": true,
+      "given_and_null": true,
+      "splits": [
+        "train",
+        "dev",
+        "combination_holdout"
+      ],
+      "time_grid": [
+        1,
+        2,
+        8,
+        32,
+        64,
+        128,
+        192,
+        256
+      ],
+      "cache": "X-AE-101"
+    },
+    {
+      "id": "S-AE-101-n16-s1-r11",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-AE-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-101"
+    },
+    {
+      "id": "S-AE-101-n16-s1-r22",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-AE-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-101"
+    },
+    {
+      "id": "S-AE-101-n16-s3-r11",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-AE-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-101"
+    },
+    {
+      "id": "S-AE-101-n16-s3-r22",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-AE-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-101"
+    },
+    {
+      "id": "S-AE-101-n64-s1-r11",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-AE-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-101"
+    },
+    {
+      "id": "S-AE-101-n64-s1-r22",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-AE-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-101"
+    },
+    {
+      "id": "S-AE-101-n64-s3-r11",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-AE-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-101"
+    },
+    {
+      "id": "S-AE-101-n64-s3-r22",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-AE-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-101"
+    },
+    {
+      "id": "DT-AE-202",
+      "group": "DT",
+      "route": "AE",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-AE-diff",
+        "X-AE-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "optimizer_updates": 6000,
+      "batch": 24,
+      "presentations": 144000,
+      "cache": "X-AE-202"
+    },
+    {
+      "id": "DE-AE-202",
+      "group": "DE",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "raw_and_ema": true,
+      "given_and_null": true,
+      "splits": [
+        "train",
+        "dev",
+        "combination_holdout"
+      ],
+      "time_grid": [
+        1,
+        2,
+        8,
+        32,
+        64,
+        128,
+        192,
+        256
+      ],
+      "cache": "X-AE-202"
+    },
+    {
+      "id": "S-AE-202-n16-s1-r11",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-AE-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-202"
+    },
+    {
+      "id": "S-AE-202-n16-s1-r22",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-AE-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-202"
+    },
+    {
+      "id": "S-AE-202-n16-s3-r11",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-AE-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-202"
+    },
+    {
+      "id": "S-AE-202-n16-s3-r22",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-AE-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-202"
+    },
+    {
+      "id": "S-AE-202-n64-s1-r11",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-AE-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-202"
+    },
+    {
+      "id": "S-AE-202-n64-s1-r22",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-AE-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-202"
+    },
+    {
+      "id": "S-AE-202-n64-s3-r11",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-AE-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-202"
+    },
+    {
+      "id": "S-AE-202-n64-s3-r22",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-AE-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-202"
+    },
+    {
+      "id": "DT-AE-303",
+      "group": "DT",
+      "route": "AE",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-AE-diff",
+        "X-AE-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "optimizer_updates": 6000,
+      "batch": 24,
+      "presentations": 144000,
+      "cache": "X-AE-303"
+    },
+    {
+      "id": "DE-AE-303",
+      "group": "DE",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "raw_and_ema": true,
+      "given_and_null": true,
+      "splits": [
+        "train",
+        "dev",
+        "combination_holdout"
+      ],
+      "time_grid": [
+        1,
+        2,
+        8,
+        32,
+        64,
+        128,
+        192,
+        256
+      ],
+      "cache": "X-AE-303"
+    },
+    {
+      "id": "S-AE-303-n16-s1-r11",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-AE-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-303"
+    },
+    {
+      "id": "S-AE-303-n16-s1-r22",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-AE-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-303"
+    },
+    {
+      "id": "S-AE-303-n16-s3-r11",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-AE-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-303"
+    },
+    {
+      "id": "S-AE-303-n16-s3-r22",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-AE-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-303"
+    },
+    {
+      "id": "S-AE-303-n64-s1-r11",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-AE-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-303"
+    },
+    {
+      "id": "S-AE-303-n64-s1-r22",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-AE-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-303"
+    },
+    {
+      "id": "S-AE-303-n64-s3-r11",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-AE-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-303"
+    },
+    {
+      "id": "S-AE-303-n64-s3-r22",
+      "group": "S",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-AE-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-303"
+    },
+    {
+      "id": "Z-AE",
+      "group": "Z",
+      "route": "AE",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-AE-101/raw-0",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-AE-101"
+    },
+    {
+      "id": "R-KL-diff",
+      "group": "R",
+      "route": "KL",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "X-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "diagnostic_optimizer_updates": 40,
+      "continuous": 20,
+      "resume": [
+        7,
+        13
+      ],
+      "cache": "X-KL-101"
+    },
+    {
+      "id": "DT-KL-101",
+      "group": "DT",
+      "route": "KL",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-KL-diff",
+        "X-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "optimizer_updates": 6000,
+      "batch": 24,
+      "presentations": 144000,
+      "cache": "X-KL-101"
+    },
+    {
+      "id": "DE-KL-101",
+      "group": "DE",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "raw_and_ema": true,
+      "given_and_null": true,
+      "splits": [
+        "train",
+        "dev",
+        "combination_holdout"
+      ],
+      "time_grid": [
+        1,
+        2,
+        8,
+        32,
+        64,
+        128,
+        192,
+        256
+      ],
+      "cache": "X-KL-101"
+    },
+    {
+      "id": "S-KL-101-n16-s1-r11",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-KL-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-101"
+    },
+    {
+      "id": "S-KL-101-n16-s1-r22",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-KL-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-101"
+    },
+    {
+      "id": "S-KL-101-n16-s3-r11",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-KL-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-101"
+    },
+    {
+      "id": "S-KL-101-n16-s3-r22",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-KL-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-101"
+    },
+    {
+      "id": "S-KL-101-n64-s1-r11",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-KL-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-101"
+    },
+    {
+      "id": "S-KL-101-n64-s1-r22",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-KL-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-101"
+    },
+    {
+      "id": "S-KL-101-n64-s3-r11",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-KL-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-101"
+    },
+    {
+      "id": "S-KL-101-n64-s3-r22",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-KL-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-101"
+    },
+    {
+      "id": "DT-KL-202",
+      "group": "DT",
+      "route": "KL",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-KL-diff",
+        "X-KL-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "optimizer_updates": 6000,
+      "batch": 24,
+      "presentations": 144000,
+      "cache": "X-KL-202"
+    },
+    {
+      "id": "DE-KL-202",
+      "group": "DE",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "raw_and_ema": true,
+      "given_and_null": true,
+      "splits": [
+        "train",
+        "dev",
+        "combination_holdout"
+      ],
+      "time_grid": [
+        1,
+        2,
+        8,
+        32,
+        64,
+        128,
+        192,
+        256
+      ],
+      "cache": "X-KL-202"
+    },
+    {
+      "id": "S-KL-202-n16-s1-r11",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-KL-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-202"
+    },
+    {
+      "id": "S-KL-202-n16-s1-r22",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-KL-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-202"
+    },
+    {
+      "id": "S-KL-202-n16-s3-r11",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-KL-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-202"
+    },
+    {
+      "id": "S-KL-202-n16-s3-r22",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-KL-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-202"
+    },
+    {
+      "id": "S-KL-202-n64-s1-r11",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-KL-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-202"
+    },
+    {
+      "id": "S-KL-202-n64-s1-r22",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-KL-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-202"
+    },
+    {
+      "id": "S-KL-202-n64-s3-r11",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-KL-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-202"
+    },
+    {
+      "id": "S-KL-202-n64-s3-r22",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-KL-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-202"
+    },
+    {
+      "id": "DT-KL-303",
+      "group": "DT",
+      "route": "KL",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-KL-diff",
+        "X-KL-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "optimizer_updates": 6000,
+      "batch": 24,
+      "presentations": 144000,
+      "cache": "X-KL-303"
+    },
+    {
+      "id": "DE-KL-303",
+      "group": "DE",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "raw_and_ema": true,
+      "given_and_null": true,
+      "splits": [
+        "train",
+        "dev",
+        "combination_holdout"
+      ],
+      "time_grid": [
+        1,
+        2,
+        8,
+        32,
+        64,
+        128,
+        192,
+        256
+      ],
+      "cache": "X-KL-303"
+    },
+    {
+      "id": "S-KL-303-n16-s1-r11",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-KL-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-303"
+    },
+    {
+      "id": "S-KL-303-n16-s1-r22",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-KL-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-303"
+    },
+    {
+      "id": "S-KL-303-n16-s3-r11",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-KL-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-303"
+    },
+    {
+      "id": "S-KL-303-n16-s3-r22",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-KL-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-303"
+    },
+    {
+      "id": "S-KL-303-n64-s1-r11",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-KL-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-303"
+    },
+    {
+      "id": "S-KL-303-n64-s1-r22",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-KL-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-303"
+    },
+    {
+      "id": "S-KL-303-n64-s3-r11",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-KL-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-303"
+    },
+    {
+      "id": "S-KL-303-n64-s3-r22",
+      "group": "S",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-KL-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-303"
+    },
+    {
+      "id": "Z-KL",
+      "group": "Z",
+      "route": "KL",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-KL-101/raw-0",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-KL-101"
+    },
+    {
+      "id": "R-VQ-diff",
+      "group": "R",
+      "route": "VQ",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "X-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "diagnostic_optimizer_updates": 40,
+      "continuous": 20,
+      "resume": [
+        7,
+        13
+      ],
+      "cache": "X-VQ-101"
+    },
+    {
+      "id": "DT-VQ-101",
+      "group": "DT",
+      "route": "VQ",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-VQ-diff",
+        "X-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "optimizer_updates": 6000,
+      "batch": 24,
+      "presentations": 144000,
+      "cache": "X-VQ-101"
+    },
+    {
+      "id": "DE-VQ-101",
+      "group": "DE",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "raw_and_ema": true,
+      "given_and_null": true,
+      "splits": [
+        "train",
+        "dev",
+        "combination_holdout"
+      ],
+      "time_grid": [
+        1,
+        2,
+        8,
+        32,
+        64,
+        128,
+        192,
+        256
+      ],
+      "cache": "X-VQ-101"
+    },
+    {
+      "id": "S-VQ-101-n16-s1-r11",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-VQ-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-101"
+    },
+    {
+      "id": "S-VQ-101-n16-s1-r22",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-VQ-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-101"
+    },
+    {
+      "id": "S-VQ-101-n16-s3-r11",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-VQ-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-101"
+    },
+    {
+      "id": "S-VQ-101-n16-s3-r22",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-VQ-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-101"
+    },
+    {
+      "id": "S-VQ-101-n64-s1-r11",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-VQ-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-101"
+    },
+    {
+      "id": "S-VQ-101-n64-s1-r22",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-VQ-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-101"
+    },
+    {
+      "id": "S-VQ-101-n64-s3-r11",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-VQ-101/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-101"
+    },
+    {
+      "id": "S-VQ-101-n64-s3-r22",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-VQ-101/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-101"
+    },
+    {
+      "id": "DT-VQ-202",
+      "group": "DT",
+      "route": "VQ",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-VQ-diff",
+        "X-VQ-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "optimizer_updates": 6000,
+      "batch": 24,
+      "presentations": 144000,
+      "cache": "X-VQ-202"
+    },
+    {
+      "id": "DE-VQ-202",
+      "group": "DE",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "raw_and_ema": true,
+      "given_and_null": true,
+      "splits": [
+        "train",
+        "dev",
+        "combination_holdout"
+      ],
+      "time_grid": [
+        1,
+        2,
+        8,
+        32,
+        64,
+        128,
+        192,
+        256
+      ],
+      "cache": "X-VQ-202"
+    },
+    {
+      "id": "S-VQ-202-n16-s1-r11",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-VQ-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-202"
+    },
+    {
+      "id": "S-VQ-202-n16-s1-r22",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-VQ-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-202"
+    },
+    {
+      "id": "S-VQ-202-n16-s3-r11",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-VQ-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-202"
+    },
+    {
+      "id": "S-VQ-202-n16-s3-r22",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-VQ-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-202"
+    },
+    {
+      "id": "S-VQ-202-n64-s1-r11",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-VQ-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-202"
+    },
+    {
+      "id": "S-VQ-202-n64-s1-r22",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-VQ-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-202"
+    },
+    {
+      "id": "S-VQ-202-n64-s3-r11",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-VQ-202/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-202"
+    },
+    {
+      "id": "S-VQ-202-n64-s3-r22",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 202,
+      "checkpoint": "DT-VQ-202/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-202"
+    },
+    {
+      "id": "DT-VQ-303",
+      "group": "DT",
+      "route": "VQ",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-VQ-diff",
+        "X-VQ-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "optimizer_updates": 6000,
+      "batch": 24,
+      "presentations": 144000,
+      "cache": "X-VQ-303"
+    },
+    {
+      "id": "DE-VQ-303",
+      "group": "DE",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "raw_and_ema": true,
+      "given_and_null": true,
+      "splits": [
+        "train",
+        "dev",
+        "combination_holdout"
+      ],
+      "time_grid": [
+        1,
+        2,
+        8,
+        32,
+        64,
+        128,
+        192,
+        256
+      ],
+      "cache": "X-VQ-303"
+    },
+    {
+      "id": "S-VQ-303-n16-s1-r11",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-VQ-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-303"
+    },
+    {
+      "id": "S-VQ-303-n16-s1-r22",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-VQ-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 49152,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-303"
+    },
+    {
+      "id": "S-VQ-303-n16-s3-r11",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-VQ-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-303"
+    },
+    {
+      "id": "S-VQ-303-n16-s3-r22",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-VQ-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 16,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 98304,
+      "forward_API_calls": 1536,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-303"
+    },
+    {
+      "id": "S-VQ-303-n64-s1-r11",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-VQ-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-303"
+    },
+    {
+      "id": "S-VQ-303-n64-s1-r22",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-VQ-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-303"
+    },
+    {
+      "id": "S-VQ-303-n64-s3-r11",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-VQ-303/ema-6000",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-303"
+    },
+    {
+      "id": "S-VQ-303-n64-s3-r22",
+      "group": "S",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 303,
+      "checkpoint": "DT-VQ-303/ema-6000",
+      "sampling_seed": 22,
+      "steps": 64,
+      "cfg_scale": 3,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 393216,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-303"
+    },
+    {
+      "id": "Z-VQ",
+      "group": "Z",
+      "route": "VQ",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "not_started",
+      "actual_results": null,
+      "design": "b-design-v1.json",
+      "seed": 101,
+      "checkpoint": "DT-VQ-101/raw-0",
+      "sampling_seed": 11,
+      "steps": 64,
+      "cfg_scale": 1,
+      "slots": 3072,
+      "batch": 32,
+      "branch_example_evals": 196608,
+      "forward_API_calls": 6144,
+      "final_decoder_examples": 3072,
+      "cache": "X-VQ-101"
+    }
+  ],
+  "job_count": 163,
+  "actual_results": null
+}

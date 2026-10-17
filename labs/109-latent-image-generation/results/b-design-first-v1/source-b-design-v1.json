@@ -1,0 +1,319 @@
+{
+  "version": "lab109-b-design-v1",
+  "spec": "B_SPEC_V1.md",
+  "input_identity": {
+    "path": "labs/109-latent-image-generation/b-inputs-v1.json",
+    "bytes": 2623,
+    "sha256": "60b2e7ccd37af6f79dbb6b23e552c6325a68d1164fd44de096c83a348aa4e9e0"
+  },
+  "material_report": {
+    "path": "labs/109-latent-image-generation/results/materials-first-v1/report.json",
+    "bytes": 6620,
+    "sha256": "eea3825068d65b22db8814166121e3f2057d6d6aa19869d1b387dd9c0a2f45f2"
+  },
+  "routes": [
+    "PIX",
+    "AE",
+    "KL",
+    "VQ"
+  ],
+  "training_seeds": [
+    101,
+    202,
+    303
+  ],
+  "sampling_seeds": [
+    11,
+    22
+  ],
+  "training_runner_implemented": false,
+  "all_model_jobs_status": "not_started",
+  "actual_results": null,
+  "first_stage": {
+    "input_shape": [
+      3,
+      32,
+      32
+    ],
+    "latent_shape": [
+      4,
+      8,
+      8
+    ],
+    "gn_groups": 8,
+    "gn_eps": 1e-05,
+    "output_activation": "tanh",
+    "long_encoder_decoder_skips": false,
+    "attention": false,
+    "reconstruction_loss": "mean square error in [-1,1] across batch/CHW",
+    "objectives": {
+      "AE": "reconstruction only",
+      "KL": {
+        "logvar_clip": [
+          -12,
+          4
+        ],
+        "kl_weight": 1e-05,
+        "kl_reduction": "sum CHW then mean batch",
+        "posterior": "fresh sample per training occurrence"
+      },
+      "VQ": {
+        "codes": 64,
+        "dimension": 4,
+        "commitment_beta": 0.25,
+        "reductions": "both codebook and commitment losses mean over B*4*8*8",
+        "codebook_update": "same Adam, no EMA or resets",
+        "diffusion_input": "continuous prequantization encoder output",
+        "decoder_input": "nearest code after dividing latent scale"
+      }
+    },
+    "updates": 3000,
+    "batch": 24,
+    "checkpoints": [
+      0,
+      300,
+      1500,
+      3000
+    ],
+    "ema": false,
+    "adopted_checkpoint": "last_raw"
+  },
+  "cache": {
+    "rows": 216,
+    "dtype": "float32",
+    "layout": "NCHW",
+    "AE": "z_e",
+    "KL": [
+      "mu",
+      "clamped_logvar"
+    ],
+    "VQ": [
+      "z_e",
+      "uint8_indices"
+    ],
+    "scale": "reciprocal sqrt pooled population variance including posterior variance for KL",
+    "center": false,
+    "per_channel": false,
+    "reject_variance_at_most": 1e-12,
+    "compute_stats_dtype": "float64",
+    "runtime_scale_dtype": "float32",
+    "learnable_scale": false,
+    "cache_and_weights_identity_required": true
+  },
+  "denoiser": {
+    "pixel_shape": [
+      3,
+      32,
+      32
+    ],
+    "latent_shape": [
+      4,
+      8,
+      8
+    ],
+    "base_channels": 32,
+    "middle_channels": 64,
+    "time_dimension": 64,
+    "time_frequency_count": 16,
+    "time_input": "k=t-1, not normalized",
+    "condition_tables": {
+      "color": [
+        4,
+        32
+      ],
+      "shape": [
+        3,
+        32
+      ],
+      "position": [
+        5,
+        32
+      ],
+      "type": [
+        3,
+        32
+      ]
+    },
+    "drop_probability": 0.1,
+    "drop_unit": "all three attributes together per example",
+    "null_rows": "last row in each attribute table",
+    "attention_heads": 4,
+    "head_dimension": 16,
+    "context_length": 3,
+    "context_dimension": 32,
+    "softmax_dtype": "float32",
+    "attention_output_zero_init": true,
+    "epsilon_output_zero_init": true,
+    "dropout": 0,
+    "updates": 6000,
+    "batch": 24,
+    "checkpoints": [
+      0,
+      600,
+      3000,
+      6000
+    ],
+    "ema_decay": 0.999,
+    "ema_update": "after successful optimizer update"
+  },
+  "diffusion": {
+    "T": 256,
+    "beta_start": 0.0001,
+    "beta_end": 0.1,
+    "schedule": "linear in k=0..255",
+    "abar_clean": 1,
+    "target": "epsilon",
+    "loss": "mean squared error over B*C*H*W",
+    "time_sampling": "uniform independent per sample",
+    "coefficient_storage_dtype": "float64",
+    "runtime_coefficient_dtype": "float32",
+    "terminal_conditional_kl_max": 0.01,
+    "terminal_kl_formula": "0.5*(a*E_norm2 + D*(-a-log1p(-a)))"
+  },
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.0002,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "amsgrad": false,
+    "foreach": false,
+    "fused": false,
+    "gradient_clip_l2": 1,
+    "record_preclip_norm": true,
+    "nonfinite": "fail and preserve context",
+    "scheduler": null,
+    "amp": false,
+    "compile": false
+  },
+  "random": {
+    "algorithm": "CPU Torch Generator; exact build recorded at runtime",
+    "seed_derivation": "first8 SHA256 bytes big endian modulo2**63",
+    "initialization": "Lab109/v1|namespace|training_seed|variable_name",
+    "train": "Lab109/v1|stream|stage|training_seed|stream_name",
+    "train_names": [
+      "indices",
+      "time",
+      "noise",
+      "drop",
+      "posterior"
+    ],
+    "replacement_indices": true,
+    "workers": 0,
+    "reconstruction": "Lab109/v1|recon|training_seed|split|draw",
+    "denoising_evaluation": "Lab109/v1|eval|training_seed|route|split|t|noise_or_posterior",
+    "sampling": "Lab109/v1|sample|PIX_or_LAT|sampling_seed",
+    "save_generator_states": true
+  },
+  "evaluation": {
+    "reconstruction_splits": [
+      "train",
+      "dev",
+      "combination_holdout"
+    ],
+    "kl_mode_and_draws": 4,
+    "denoising_times": [
+      1,
+      2,
+      8,
+      32,
+      64,
+      128,
+      192,
+      256
+    ],
+    "denoising_weights": [
+      "raw",
+      "ema"
+    ],
+    "denoising_conditions": [
+      "given",
+      "null"
+    ],
+    "samples_per_condition": 128,
+    "conditions": 24,
+    "samples_per_job": 3072,
+    "batch": 32,
+    "ddim_steps": [
+      16,
+      64
+    ],
+    "eta": 0,
+    "cfg_scales": [
+      1,
+      3
+    ],
+    "sample_table": "1+floor(i*255/(S-1)); reverse then append0",
+    "pixel_x0_clip": [
+      -1,
+      1
+    ],
+    "pixel_epsilon_recomputed": true,
+    "latent_x0_clip": null,
+    "step_noise_draws": 0,
+    "all_slots_kept": true,
+    "best_of": false,
+    "first_stage_fixed": "same-seed final raw",
+    "primary_denoiser": "final ema",
+    "untrained_control": "seed101 step0 DDIM64 scale1 seed11",
+    "seen_target_modes": 12,
+    "holdout_target_modes": 16,
+    "extra_failure_category": true,
+    "quality_thresholds": {
+      "reconstruction_acceptance": 0.9,
+      "reconstruction_condition": 0.9,
+      "reconstruction_detail": 0.9,
+      "reconstruction_mse_below_background": true,
+      "seen_success": 0.8,
+      "seen_coverage": 10,
+      "seen_tv": 0.25,
+      "holdout_success": 0.5,
+      "holdout_coverage": 8,
+      "holdout_tv": 0.4,
+      "ema_given_dev_noise_below_zero": true
+    },
+    "slot_order": "128*(8*color_index+4*shape_index+position_index)+sample_index",
+    "gallery_first_per_condition": 4
+  },
+  "recovery": {
+    "seed": 101,
+    "continuous_updates": 20,
+    "split_updates": [
+      7,
+      13
+    ],
+    "equality": "bitwise same environment CPU deterministic baseline",
+    "complete_boundary_only": true,
+    "restore_rng_last": true
+  },
+  "execution": {
+    "default_wall_time_limit_seconds": 3600,
+    "on_limit": "interrupted at completed update boundary",
+    "target_versions": {
+      "python": "3.13.7",
+      "torch": "2.9.1",
+      "numpy": "1.26.4"
+    },
+    "versions_are_not_a_runtime_pass": true,
+    "CPU_threads": 1,
+    "training_dtype": "float32",
+    "default_training_started": false
+  },
+  "expected": {
+    "jobs": 163,
+    "main_updates": 99000,
+    "main_presentations": 2376000,
+    "diagnostic_updates": 280,
+    "reconstruction_slots": 8064,
+    "main_generation_slots": 294912,
+    "control_generation_slots": 12288,
+    "total_generation_slots": 307200,
+    "main_branch_example_evals": 17694720,
+    "control_branch_example_evals": 786432,
+    "total_forward_API_calls": 393216,
+    "final_image_decoder_examples": 230400
+  }
+}
