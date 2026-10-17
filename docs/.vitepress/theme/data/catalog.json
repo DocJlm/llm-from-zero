@@ -12451,6 +12451,7 @@
       }
     ],
     "related": [
+      "course-speech-generation-dialogue",
       "course-speech-recognition",
       "course-visual-sequences",
       "course-visual-evidence-evaluation"
@@ -12531,6 +12532,7 @@
       }
     ],
     "related": [
+      "course-speech-generation-dialogue",
       "course-audio-inputs"
     ],
     "goals": [
@@ -12583,5 +12585,127 @@
     "slug": "course/16-multimodal/speech-recognition",
     "link": "/zh-cn/course/16-multimodal/speech-recognition",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/105-speech-recognition/README.md"
+  },
+  {
+    "id": "course-speech-generation-dialogue",
+    "title": "模型怎样发出声音并参与对话",
+    "description": "从同一句话的不同读法出发，解释声学特征、时长与韵律、声码生成，以及持续听说和播放中断的边界。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1610,
+    "prerequisites": [
+      {
+        "id": "course-audio-inputs",
+        "title": "声音怎样变成模型输入",
+        "link": "/zh-cn/course/16-multimodal/audio-inputs"
+      },
+      {
+        "id": "course-speech-recognition",
+        "title": "从声音帧到一段转写",
+        "link": "/zh-cn/course/16-multimodal/speech-recognition"
+      }
+    ],
+    "related": [
+      "course-audio-inputs",
+      "course-speech-recognition",
+      "course-application-client",
+      "course-task-state-and-memory",
+      "course-comparing-uncertain-scores"
+    ],
+    "goals": [
+      "区分读出文字、回答问题和持续听说的不同任务",
+      "从条件分布解释同一文字为什么没有唯一波形",
+      "追踪声学帧预测、声码器条件与训练时的参考历史",
+      "核算音素时长展开、反向梯度及补齐批次的损失分母",
+      "区分音高、能量、持续时间和离散声码的控制作用",
+      "解释流式生成、缓冲播放、打断和实际延迟的边界",
+      "设计质量、覆盖和资源条件明确的CPU至多GPU实验"
+    ],
+    "code": "labs/106-speech-generation/README.md",
+    "sources": [
+      {
+        "title": "Natural TTS Synthesis by Conditioning WaveNet on Mel Spectrogram Predictions",
+        "url": "https://arxiv.org/abs/1712.05884v2",
+        "version": "2018-02-16作者arXiv修订稿5页全文及原页图；未与IEEE出版文件比对"
+      },
+      {
+        "title": "FastSpeech 2",
+        "url": "https://arxiv.org/abs/2006.04558v8",
+        "version": "2022-08-08 arXiv v8共15页，含附录和原页图；不宣称与ICLR2021终版逐字相同"
+      },
+      {
+        "title": "Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers",
+        "url": "https://arxiv.org/abs/2301.02111v1",
+        "version": "2023-01-05 arXiv v1共16页文字与原页图；原作者实验与本章作者算例分开"
+      },
+      {
+        "title": "Moshi: a speech-text foundation model for real-time dialogue",
+        "url": "https://arxiv.org/abs/2410.00037v2",
+        "version": "2024-10-02 arXiv v2共67页，含参考、附录A至F及全部原页图"
+      },
+      {
+        "title": "Moshi官方推理与浏览器客户端固定快照",
+        "url": "https://github.com/kyutai-labs/moshi/tree/1fbbf36ba0658357860a64d573e1dfca47f0fe06",
+        "version": "2024-10-02同时期固定快照；PyTorch采用范围与客户端七文件静态阅读，不等完整仓库或论文全部训练代码"
+      },
+      {
+        "title": "Web Audio API",
+        "url": "https://www.w3.org/TR/2021/REC-webaudio-20210617/",
+        "version": "2021-06-17推荐标准；仅选读currentTime、baseLatency、outputLatency、getOutputTimestamp及start/stop条目，不是整部规范通读"
+      },
+      {
+        "title": "Voice Activity Projection: Self-supervised Learning of Turn-taking Events",
+        "url": "https://www.isca-archive.org/interspeech_2022/ekstedt22_interspeech.pdf",
+        "version": "Interspeech 2022正式5页，全文/原图/参考已读；未运行作者模型"
+      },
+      {
+        "title": "Show & Tell: Voice Activity Projection and Turn-taking",
+        "url": "https://www.isca-archive.org/interspeech_2023/ekstedt23b_interspeech.pdf",
+        "version": "Interspeech 2023正式2页，全文/原图/参考已读；与2022输入结构分开"
+      },
+      {
+        "title": "Media Capture and Streams",
+        "url": "https://www.w3.org/TR/2025/CRD-mediacapture-streams-20251009/",
+        "version": "2025-10-09候选推荐草案，仅选读七条支持/能力/设置与回声定义，不是整部草案或浏览器兼容性审计"
+      },
+      {
+        "title": "Bias and Statistical Significance in Evaluating Speech Synthesis with Mean Opinion Scores",
+        "url": "https://www.isca-archive.org/interspeech_2017/rosenberg17_interspeech.pdf",
+        "version": "Interspeech2017正式5页全文及原图；采用听者/句子因素，未复现秩校正或异常者删除程序"
+      },
+      {
+        "title": "Practical & Contextual Speech Synthesis Evaluation",
+        "url": "https://www.isca-archive.org/ssw_2025/pine25_ssw.pdf",
+        "version": "SSW2025正式7页全文及原图；采用用途与错误位置记录，未听原音频或运行配套工具"
+      },
+      {
+        "title": "Kokoro与Misaki固定前端实现",
+        "url": "https://github.com/hexgrad/kokoro/tree/dfb907a02bba8152ca444717ca5d78747ccb4bec",
+        "version": "配套Misaki fba12365与Kokoro中文模型01e7505b；只采用已记录的源码/资产范围"
+      },
+      {
+        "title": "Qwen3-TTS固定推理与单说话人微调实现",
+        "url": "https://github.com/QwenLM/Qwen3-TTS/tree/022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "version": "选定源码与配置阅读，已核目标错位/条件边界；非技术报告通读或真实模型训练"
+      },
+      {
+        "title": "transformers固定损失函数",
+        "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/loss/loss_utils.py",
+        "version": "v4.57.3选读；两个独立loss函数用于作者小张量核对"
+      },
+      {
+        "title": "PyTorch固定DDP接口与同步约定",
+        "url": "https://github.com/pytorch/pytorch/blob/d38164a545b4a4e4e0cf73ce67173f70574890b6/torch/nn/parallel/distributed.py",
+        "version": "v2.9.1选读平均梯度与no_sync；没有据文档称本项目DDP已通过"
+      },
+      {
+        "title": "Moshi当前固定双工实验实现",
+        "url": "https://github.com/kyutai-labs/moshi/tree/e6a55d2722a65870ef52a6c9f6ecfc0e90f38362",
+        "version": "2026-05-16提交，本章D路线选定文件阅读与独立缓存检查；非全仓库或真实网络运行"
+      }
+    ],
+    "slug": "course/16-multimodal/speech-generation-dialogue",
+    "link": "/zh-cn/course/16-multimodal/speech-generation-dialogue",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/106-speech-generation/README.md"
   }
 ]

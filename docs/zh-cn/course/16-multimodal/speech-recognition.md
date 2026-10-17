@@ -10,6 +10,7 @@ prerequisites:
     title: 声音怎样变成模型输入
     link: /zh-cn/course/16-multimodal/audio-inputs
 related:
+  - course-speech-generation-dialogue
   - course-audio-inputs
 goals:
   - 区分声音时间位置、对齐路径和转写标签序列

@@ -1,4 +1,16 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17）**：完整Goal active。1610《模型怎样发出声音并参与对话》正式接入完成：九节88小节、六完整答案、八交互，476公式/106显示；全站235内容+7导航。父c8931c4b96beaff2a8e9c0fd92ad1d099bf9f41a，仓库75a479核PRIVATE/main。当前批提交号应以git log及origin/main实时核实，不能把本文父提交当新提交。
+>
+> **下一步**先读research/reading/multimodal-speech-generation-site-review-v1.md与speech-generation-integration-acceptance-v1.json；1610本地作者验收已完成，不从旧摘要重新写作/重跑。转入视频时间轴与时序证据，拟正式1611，依curriculum-multimodal.md保留的完整范围设计来源阅读与原创CPU小实验及模型实验方案，再推进扩散/流匹配/统一多模态、证据助手、第17编、家族/原文和最终公开。尚无16编独立子代理审阅授权，不沿用15编授权启动新代理。
+>
+> 正式页162505B/SHA565dfd8631b0649b2bab5a55aafe97b82beaa814013d75936e178ffd1ab6b97d，候选正文仅移除制作状态并插八组件。九份已存Lab数据导出37720B/SHAeb217ccdf4a36dc62de660ae170b7ddf4fa697fac4d99e16bcc85d7708072e5b；原69份Lab冻结/产物身份和历史交接尾逐项复核。D完整设计已交付，真实前端/模型/设备/听者/DDP恢复保持各原记录，Gloo失败不重试或改写。
+>
+> 523644全站55/55；修后构建118878终态189.52秒，仍有chunk-size提示。初轮60操作/21截图，修后final-visual、reading-final、search-final通过并复看17最终截图；桌面/手机无页面溢出，宽公式/表可键盘横滑，字号22/收藏刷新恢复/进度/1608—1610导航/正文搜索锚点均实际核。中断构建、P06测试预期错误、搜索dialog选择器失败分别保留，不据其改造实验结果。完整证据在output/playwright/speech1610。
+>
+> eb6e92关闭Chrome，1fe751 Ctrl-C结束preview55220；75a479确认no browsers及无该会话/4177进程。无待轮询句柄。未新增上游/Datawhale通读、安装、模型/音频/权重下载或GPU费用，未公开仓库/Pages。以下保留此前语义审校批定位作为历史。
+
+## 此前全章语义审校批次定位（历史记录）
+
 > **最新续作定位（2026-10-17）**：完整Goal active。父7ccb16f26d736e27fc04c8182945f80c909035a7由415c79核洁净=origin/main，c9a644核PRIVATE。本批完整审第4—9节65小节，十三处修订/八项有限算术/静态v12通过；结合上批前三节，作者分段语义审校已覆盖九节88小节。六解答沿用664bfd42的已验收范围，未改。
 >
 > **下一步**读research/reading/multimodal-speech-generation-semantic-review-4-9-v1.md及speech-generation-semantic-review-4-9-acceptance-v1.json，开始交互组件与正式1610接入，再做站点检查。作者全章语义审校完成不等于独立审阅、交互或正式页验收；正式1610仍无，241正式页（234内容+7导航）、最后正式1609为53f4013d。

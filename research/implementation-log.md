@@ -2071,3 +2071,14 @@ ad5864核86bc8606=origin/main且洁净，上一批第8节/C冻结为实际进展
 d0c51d固定五模型/三代码版本与所选二进制元数据，candidates8679B/SHAe5eb8b364ca8ce698ca24de115075ad12828f54ad60dabd06b4a07d6979d421b，静态收据4733B/SHA0e57ec69bad37f5891857023cdf66b5b92b7b89baae1ddb02a5af6e0a13ac2fc。关键采用变化：0.6Custom忽略instruct、Qwen包装器不真流式、EOS/加载版本需适配；SFT未应用文字学习投影，0.6B2048/1024形状不合，1.7B同维也不等路径相同；DDP/恢复待核。Kokoro截断/词表过滤与Misaki英语fallback自动资产/设备、中英混合需显式处理。不采用模型卡训练数据法律或费用宣传。
 
 REAL_MODEL_INTAKE_V1.md列CPU至多GPU及双工D01—D10制作起点，5a52a6完整审读，尚非完整D或第9节；下一步限定前端资产、训练投影/mask/loss/DDP/恢复和真双工路线，再最终材料与执行步骤。5a52a6核候选只改状态、读者正文与父逐字一致，119156B/SHA9f82d631542da1acccf9dc3e8aaffeeb6e51e977517b898989554fcaddae84bb，沿用406ccf静态。README/DESIGN/路线/HANDOFF更新，12558B历史尾保持；45aba9核PRIVATE/main，234+7站点未构建公开，A1/A2/B/C不改重跑，无新代理/权重/模型/真实音频/GPU/费用，完整Goal active。
+
+
+## 2026-10-17：1610语音生成与对话正式接入
+
+接续c8931c4b（75a479核PRIVATE/main）。此前已提交的D设计/训练边界、六答案19项检查和九节作者语义审校分别见speech-generation-d-design-acceptance-v1.json、speech-generation-training-acceptance-v1.json、speech-generation-exercises-acceptance-v1.json及两份semantic-review收据；本条补上制作总账索引，不把历史阅读或运行冒记为今日新增。
+
+正式1610由已审候选移除制作注并插入八组件，162505B/SHA565dfd8631b0649b2bab5a55aafe97b82beaa814013d75936e178ffd1ab6b97d，九节88小节/六答案/476公式106显示。八模式涵盖条件、历史、时长、码本、播放、取消、评分分母、训练标签/分母；九份保存Lab输入/报告导出37720B，不重跑原实验。P06首轮测试预期纠正保留11/12记录，随后12/12及全站55/55通过。正式反链、目录235+7核对。
+
+初轮21截图复看定位码表列宽和手机SVG小字，修后再构建189.52秒成功（118878），保留中断构建日志及原chunk-size提示。1b4c35最终桌面/手机八组件无页面溢出，全部476公式可见，宽表可键盘横滑；a70b30读回字号22、书签刷新恢复20000px、Enter回顶和1608/1609互链通过。33f2ec标题/正文1572864000搜索及9.4锚点点击通过，最终17张截图逐张查看。搜索dialog定位失败保留，按现场容器修正检查器，未改产品；浏览器监听窗口无error/warning/HTTP失败。
+
+eb6e92/1fe751关闭浏览器与预览，75a479确认无遗留会话/4177进程。最终来源/源码/证据身份及69旧Lab文件、12558B交接历史尾的复核见speech-generation-integration-acceptance-v1.json；详细范围见reading/multimodal-speech-generation-site-review-v1.md。README数量和制作路线更新。没有新通读、代理、模型/权重下载、安装、真人音频或GPU费用；真实DDP/Gloo失败原件不变。下一主线1611视频，再扩散/流匹配/统一模型和整书其余范围；Goal active，持续私有备份，未公开Pages。

@@ -25,6 +25,7 @@ import MultimodalInstructionLab from './components/MultimodalInstructionLab.vue'
 import VisualEvidenceLab from './components/VisualEvidenceLab.vue'
 import AudioInputLab from './components/AudioInputLab.vue'
 import SpeechRecognitionLab from './components/SpeechRecognitionLab.vue'
+import SpeechGenerationLab from './components/SpeechGenerationLab.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 
 export default {
@@ -50,6 +51,7 @@ export default {
     app.component('VisualEvidenceLab', VisualEvidenceLab)
     app.component('AudioInputLab', AudioInputLab)
     app.component('SpeechRecognitionLab', SpeechRecognitionLab)
+    app.component('SpeechGenerationLab', SpeechGenerationLab)
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {
