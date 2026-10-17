@@ -2506,3 +2506,16 @@ dc1e5e首次7项CPU有限检查通过：0.5对0.2归一化梯度、原cond_fn求
 第五节21小节完成，67e3cb/1c5e82全文自审正文和笔记；补观测条件独立/正尺度边界后89d57a最终严格静态540公式/119显示式/5表/24来源，前四节正文保持。候选前五节89小节111149B/SHAb69078f7c30d2de051b92c5eae18055ad9bb12b9317a817d7902bddb401c4f99；v1静态538也保留。作者自审不是独立审阅。
 
 接收latent-image-section5-acceptance-v1.json，491旧绑定保持。docs/labs与237内容+7导航未改，不新建构建/浏览器；Lab108 B60/C28/D102未启动、C门槛false。432465核PRIVATE。下一步main/setup/数据与空条件训练来源，再第6—8节、六题、Lab109设计、交互及正式1613。17方向/家族/带读/Datawhale与完整首版公开全部保留，Goal active，持续私有commit/push。
+
+
+## 2026-10-18：实际训练/数据/更新时钟与1613第六节
+
+父624517aed492adf04440f3de50b8be0de7ca1796，e01d9f洁净且HEAD=origin/main；上轮第五节progress。main741/setup13/taming VQ404及LDM数据三文件509行、cin f8配置98行已实际全文读；dd2cfd取得4文件。4c5464取得采用taming/Lightning依赖8文件；总13全文3679行、2部分589行，4268实际行。Lightning1.4.2解析到b845c449，历史环境未安装。原implementation34/34文字阅读闭合，外链媒体不扩信用。
+
+核配置覆盖与学习率默认缩放、LSUN先裁后缩/ImageNet先缩后裁、子集标签、两优化器、累积/EMA/scheduler时钟与检查点字段。DDP采用段默认find_unused_parameters=True；native AMP returnFalse不表示失败。taming imagenet286—558、DDP167—268/407—453未读，按范围保留，不扩大为所有依赖运行验证。
+
+b8e2b5首次3项CPU机制通过：手工参数0→1→1、原batch-end/EMA影子0/.75/.9230769，对比只在变化时调用.8181818；仅模型改double时原EMA注册影子仍0；原worker分片10/3遗漏9。没有优化器、完整模型、Trainer、真实worker/DDP或GPU。旧检查不重跑。
+
+第六节16小节完成，13186f/2ce6c9全文自审正文/笔记，85e48c读最终状态补记。13186f严格静态550公式/123显示式/9表/32来源零warning，前五节正文保持；候选前六节105小节132137B/SHA1a3dbedbf304792c18357a1950a4b4e4d0f2cecd4bfc2f5631979f2880efdfd1。接收latent-image-section6-acceptance-v1.json，502旧绑定保持。
+
+85e48c核PRIVATE；docs/labs和237内容+7导航未改，无新构建/浏览器/权重/图集/云费/独立代理/Datawhale信用。Lab108 B60/C28/D102未启动、C门槛false。下一步第7节评价和Lab109具体输入/完整A/B/C/D设计，再第8节、六答案、交互/正式1613；模型权重与运行兼容/空条件训练来源仍需真实门槛。17方向/家族/精读/Datawhale及完整首版公开全部保留，Goal active，持续私有commit/push。

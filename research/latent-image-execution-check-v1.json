@@ -1,0 +1,156 @@
+{
+  "created_at": "2026-10-17T18:31:46.052568+00:00",
+  "source": {
+    "path": "research/check-latent-image-execution-v1.py",
+    "bytes": 6034,
+    "sha256": "7fa4cfa8f18a24702ad8002b54324a958d76029090118ea32ace57c1a6f2c89d"
+  },
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.9.1+cpu",
+    "numpy": "1.26.4",
+    "device": "cpu"
+  },
+  "loaded_definitions": [
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/condition-deps-v1/ldm/modules/ema.py",
+        "bytes": 2982,
+        "sha256": "96cf170a9d7b49c846990694a0abef039e2046d934d37f7a219015ccc0da4e1b"
+      },
+      "parent": null,
+      "definitions": [
+        {
+          "name": "LitEma",
+          "start": 5,
+          "end": 76
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/ldm/models/diffusion/ddpm.py",
+        "bytes": 67425,
+        "sha256": "e5c085c54758952a13540fb69e9b7a6dccb46ae420c6bb2c589c51afab64013e"
+      },
+      "parent": "DDPM",
+      "definitions": [
+        {
+          "name": "on_train_batch_end",
+          "start": 366,
+          "end": 368
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/data-v1/ldm/data/base.py",
+        "bytes": 693,
+        "sha256": "4016b6242f78855179134781bd02cad9e843001623e3549f255103fd056de0b6"
+      },
+      "parent": null,
+      "definitions": [
+        {
+          "name": "Txt2ImgIterableBaseDataset",
+          "start": 5,
+          "end": 23
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/main.py",
+        "bytes": 28175,
+        "sha256": "7864e23bb3d950cd38ba7b8eb7fcf9767b3cf81998b677d31604f6322177f28b"
+      },
+      "parent": null,
+      "definitions": [
+        {
+          "name": "worker_init_fn",
+          "start": 146,
+          "end": 159
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "Original batch-end hook counts every call even without a parameter change",
+      "passed": true,
+      "manual_parameter_sequence": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "observed": [
+        {
+          "model_weight": 0.0,
+          "ema_weight": 0.0,
+          "ema_calls": 1
+        },
+        {
+          "model_weight": 1.0,
+          "ema_weight": 0.75,
+          "ema_calls": 2
+        },
+        {
+          "model_weight": 1.0,
+          "ema_weight": 0.9230769276618958,
+          "ema_calls": 3
+        }
+      ],
+      "expected": [
+        0.0,
+        0.75,
+        0.9230769230769231
+      ],
+      "ema_called_only_at_parameter_change": 0.8181818127632141,
+      "expected_update_only": 0.8181818181818182,
+      "boundary": "One parameter set manually, original hook and EMA executed; no optimizer or Lightning loop. Models have no random forward."
+    },
+    {
+      "name": "Converting only model dtype leaves the original EMA buffer unchanged in this path",
+      "passed": true,
+      "model_dtype": "torch.float64",
+      "ema_dtype": "torch.float32",
+      "model_weight": 1.0,
+      "stored_ema_weight": 0.0,
+      "ema_call_count": 1,
+      "boundary": "Original type_as creates a local converted tensor for this mismatch; ordinary same-dtype behavior is the previous check."
+    },
+    {
+      "name": "Original iterable worker partition loses the remainder in the finite case",
+      "passed": true,
+      "records": 10,
+      "workers": 3,
+      "partitions": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          6,
+          7,
+          8
+        ]
+      ],
+      "missing_ids": [
+        9
+      ],
+      "boundary": "Mock worker metadata in one process; no DataLoader worker, real image loading, rank sharding or distributed run."
+    }
+  ],
+  "optimizer_steps": 0,
+  "full_models_run": false,
+  "lightning_trainer_run": false,
+  "worker_processes_started": 0,
+  "weights_or_datasets_downloaded": false,
+  "passed": true,
+  "check_count": 3
+}

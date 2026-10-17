@@ -1,19 +1,21 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1613第五节）**：Goal active。父b60dfb30905906c286798588f8ade5e10c61550f；9147a3核HEAD和续作采集，上轮第四节为progress。最新接收research/latent-image-section5-acceptance-v1.json。候选前五节89小节；正式仍237内容+7导航，整书未完成/未公开。
+> **最新续作定位（2026-10-18，1613第六节）**：Goal active。父624517aed492adf04440f3de50b8be0de7ca1796，e01d9f洁净且HEAD=origin/main，上轮第五节progress。接收research/latent-image-section6-acceptance-v1.json。前六节105小节；正式237内容+7导航，整书未完成/未公开。
 >
-> **下一步**读research/reading/multimodal-latent-image-guidance-v1.md及ledger、course-candidate和intake，继续核LDM main741/setup13、数据预处理、taming/models/vqgan404的采用路径和空条件训练来源，再第6—8节实现/评价/完整实验设计。固定LDM仍a506df5756472e2ebaf9078affdde2c4f1502cd4；README362已读文字，外链图/GIF未全部查看，不再当未读全文。模型/条件/EMA/调度/引导采用源码已读，按ledger去重，不重下论文或权重。
+> **下一步**读research/reading/multimodal-latent-image-execution-v1.md及ledger、course-candidate和intake。推进第7节评价，冻结Lab109原创具体输入及完整A/B/C/D设计，再第8节、六答案、交互与正式验收。main741/setup13/taming VQ404已读；最初implementation34/34文字读取闭合，不再把它们当未读。权重/依赖/预处理运行合同和空条件训练来源仍有真实缺口，不能把采样入口当训练证明。
 >
-> 本批ADM正式15+补充30共45页全部文本/页图、79引文/checklist已读。缓存guidance-v1，采集49c13f→e6f6f6终态，15源文件；guided-diffusion固定22e0df8183507e13a7813f8d38d51b072ca1e67c。8源码2375行，新增README/许可197行及旧LDM README362行；类别Notebook13单元全部文字/代码/保存输出和唯一图已看，历史2022/K80/37秒不当本轮执行。原批31/34、条件依赖3/3、引导11/11已读；Datawhale新增0。旧LDM47/VAE14/CFG14/VQ47/LPIPS14页等不重复计。
+> 新data-v1含LDM base23/lsun92/imagenet394与cin-ldm-vq-f8配置98，dd2cfd取得4文件。execution-deps-v1由4c5464取得8文件；taming base70/utils169、Lightning epoch446/batch683/native_amp97/checkpoint449全文；taming imagenet只1—285/558，DDP只1—166和269—406/453。共13全文3679行、2部分589行=4268实际阅读行。后续未采用范围不自动扩成全面审计。Lightning1.4.2固定b845c449a89f72c78570462aa1a0d05d2f91a6b4，未安装旧框架；LDM/taming仍a506df5/3ba01b2。Datawhale本轮新增0，旧论文与README媒体范围保持。
 >
-> dc1e5e首次7项CPU通过，research/check-latent-image-guidance-v1.py及latent-image-guidance-check-v1.json冻结：标签归一化梯度.5/.2、原cond_fn局部求导与batch求和、均值引导.035714对改分数后验均值.111803、clip后1.16499、两类respacing/容量拒绝、去噪器分类器原时间一致、观测完整梯度2.28与停止epsilon3.0。标量断言有requires_grad转float警告，原件保留；未训练/加载完整模型、无优化器步或权重图集。旧24/27/28/10/10/7与Lab108不重跑。
+> 核配置合并/实际学习率、先裁后缩与先缩后裁、子集类别编号、两优化器、累积/EMA/scheduler时钟和checkpoint字段。默认DDP find_unused_parameters=True补上未用词表头处理依据，但不当真实DDP执行。原main默认CUDA callback和SIGUSR等跨平台边界、ImageNet构造自动准备/标签/参数覆盖、cin f8 ckpt_path指YAML都保留。native AMP returnFalse不是成功标志；默认完整checkpoint也不保证逐rank RNG/数据游标及位级恢复。
 >
-> 第五节21小节，67e3cb/1c5e82全文作者复读；补正观测正尺度与条件独立后89d57a最终静态540公式/119显示式/5表/24来源零warning，前四节正文保持。候选111149B/SHAb69078f7c30d2de051b92c5eae18055ad9bb12b9317a817d7902bddb401c4f99。v1静态538保留。第6—8节、六答案、Lab109目录/完整设计、交互与正式1613仍待，不能把自审称独立审阅。
+> b8e2b5首次3项CPU机制通过，research/check-latent-image-execution-v1.py及latent-image-execution-check-v1.json冻结。原EMA与batch-end在手工参数0→1→1上得到0/.75/.9230769，仅参数变化调用则.8181818；只模型改double时注册EMA仍0；原worker_init_fn在单进程mock元数据中10/3丢编号9。无优化器、Trainer、完整图像模型、真实worker或DDP。旧24/27/28/10/10/7/7与Lab108不重跑。
 >
-> 本批区分DDPM均值/分数路径、归一化变量、CFG两种尺度及空条件、真实条件训练与采样入口、obs全链和近似。LDM classifier.py访问连续噪声属性并多传q_sample参数，与同提交ddpm静态不匹配，未运行；txt2img前置.cuda、inpaint未显式eval等记录待完整路径处理。原文本配置0.18215/BERT1280/32层、Churches样本std/L1、EMA/调度时钟与unused词表头等前轮结论保持。
+> 第六节16小节完成，13186f/2ce6c9全文作者自审，85e48c最终笔记补记回读。13186f静态550公式/123显示式/9表/32来源零warning、前五节正文保持。候选132137B/SHA1a3dbedbf304792c18357a1950a4b4e4d0f2cecd4bfc2f5631979f2880efdfd1。第7—8节/六答案/Lab109目录与完整设计/交互/正式1613仍待。自审不称独立审阅。
 >
-> 正式1612仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，旧最终构建307.57秒/整页验收有效，原失败保留。本轮docs/labs未改、无新build/browser；所有执行已结束。Lab108 B60/C28/D102未启动、C runtime_satisfied=false；旧随机CPU前向不当训练/权重验证。Lab106/107 Gloo失败、Lab107 D114未执行保持。
+> 上轮ADM正式15+补充30页全部文本/页图已读，guidance ledger保留；CFG/VAE14各、LDM47、VQ47、LPIPS14等不重复计。原LDM classifier连续噪声接口与ddpm不匹配的静态缺口、文本0.18215/BERT1280/32、Churches样本std/L1、日志随机流与预处理采用范围继续保留。
 >
-> 1503—1514四原六补充独立审阅已完成、11项关闭，本轮22a9c6复核后没有重派；旧用户授权不扩到16xx。DiT/flow、图像视频、统一多模态/综合项目从1614起顺延；17编/家族/原文带读/相关Datawhale真实逐篇阅读和全首版公开都保留。432465核PRIVATE，持续私有commit/push，完整验收后才公开/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+> 正式1612仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，旧最终构建307.57秒/整页验收有效，原失败保留。本轮docs/labs未改、无新build/browser，所有exec终态。Lab108 B60/C28/D102未启动、C runtime_satisfied=false；旧随机CPU前向不当训练/权重验证。Lab106/107 Gloo失败和Lab107 D114未执行保持。
+>
+> 1503—1514独立审阅早已完成、11发现关闭，不重派；旧授权不扩到16xx。本轮无新代理。DiT/flow、图像视频、统一多模态/综合项目从1614起顺延；17编/家族/原文带读/相关Datawhale真实阅读及全首版公开全部保留。85e48c核PRIVATE，持续私有commit/push，完整验收后才公开/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下方保留历史迁移记录。
 
