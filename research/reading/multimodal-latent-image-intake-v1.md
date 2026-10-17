@@ -1,8 +1,8 @@
 # 1613潜表示与条件图像生成：输入与章节设计
 
-最新状态（2026-10-18，父438dc847）：VQ-VAE10页、VQGAN正式11+补充26共47页全部实际图文阅读，28项CPU固定张量/解析核对通过。候选第1—2节共35小节，225公式/48显示式严格静态通过；第1节正文保持。第3—8节、六答案、Lab109完整设计、交互与正式页仍待完成。接收`../latent-image-vq-acceptance-v1.json`；LPIPS独立原文及作者代码/许可接着核，Goal active。
+最新状态（2026-10-18，父8da5c85b）：LPIPS v2共14页全部实际图文阅读，13个采用源码文件2289行及6份配置/说明/许可全文读完，10项CPU小范围检查通过。第2节补清LPIPS运算、VQ legacy梯度、归约和模式；候选仍2节35小节，264公式/51显示式严格静态通过，第一节保持。接收`../latent-image-implementation-acceptance-v1.json`。固定缓存另有15个选定文件尚未读；先核扩散训练/采样、网络和条件路径，再第3—8节/六答案/Lab109/交互及正式页，Goal active。
 
-下文保留父ff5cf679起步时的结构与输入合同；旧表中“已取得但未读”对应当时状态，最新阅读以`multimodal-latent-image-vae-cfg-v1.md`、`multimodal-latent-image-vq-v1.md`及各自ledger为准。
+下文保留父ff5cf679起步时的结构与输入合同；旧表中“已取得但未读”对应当时状态，最新阅读以`multimodal-latent-image-vae-cfg-v1.md`、`multimodal-latent-image-vq-v1.md`、`multimodal-latent-image-implementation-v1.md`及各自ledger为准。
 
 ## 这一单元从什么问题开始
 
@@ -61,7 +61,7 @@
 
 ## 下一步的明确顺序
 
-1. 核采用的LPIPS独立原文和固定作者实现的表示损失、量化/连续潜编码解码路径及许可；VQ-VAE/VQGAN完整固定论文已读，不重复记信用。
-2. 依据LDM最小源码路径推进第3节潜扩散训练/采样，再条件/cross-attention/CFG；固定缩放、抽样、量化、冻结与空条件合同，记录论文和代码区别。
+1. 读固定implementation-v1缓存中的ddpm/ddim、Encoder/Decoder、attention、condition编码和采用配置，逐文件记范围；LPIPS全文、表示损失、自编码器接口和许可已核，不重新计阅读。
+2. 完成第3节潜扩散训练/采样，再条件/cross-attention/CFG；核抽样/缩放/冻结/空条件/缓存合同。已读代码含历史兼容和未生效配置，复现设计固定实际路径并保留缺口，不默认整个原环境已验证。
 3. 按上述八节写完整原创中文正文与六份答案；冻结Lab109的具体输入、全部训练/采样/评价/资源设计，再做有必要的小规模检查。
 4. 交互、作者全章复读、严格公式/链接/构建与本地整页验收后，才接入正式1613。每批持续私有commit/push；全书完整验收后再公开仓库和Pages。

@@ -1,0 +1,294 @@
+{
+  "created_at": "2026-10-17T17:11:34.665329+00:00",
+  "source": {
+    "path": "research/check-latent-image-implementation-v1.py",
+    "bytes": 10020,
+    "sha256": "36459f595b40e35f2a679068e55bf8817d067c98f35256710f3aa90243be43c6"
+  },
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.9.1+cpu",
+    "numpy": "1.26.4",
+    "einops": "0.3.0",
+    "device": "cpu",
+    "dtype": "float64",
+    "isolated_dependency": {
+      "path": ".references/multimodal-latent-image/implementation-v1/probe-deps/einops-0.3.0-py2.py3-none-any.whl",
+      "bytes": 25416,
+      "sha256": "a91c6190ceff7d513d74ca9fd701dfa6a1ffcdd98ea0ced14350197c07f75c73"
+    }
+  },
+  "executed_fragments": [
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/implementation-v1/taming/taming/modules/losses/lpips.py",
+        "bytes": 4832,
+        "sha256": "661abd697cb2057ad91fd52390c3564f897c93e65372ac9a1fa5f060d98c99aa"
+      },
+      "definitions": [
+        {
+          "name": "ScalingLayer",
+          "start": 57,
+          "end": 64
+        },
+        {
+          "name": "NetLinLayer",
+          "start": 67,
+          "end": 73
+        },
+        {
+          "name": "normalize_tensor",
+          "start": 116,
+          "end": 118
+        },
+        {
+          "name": "spatial_average",
+          "start": 121,
+          "end": 122
+        }
+      ],
+      "scope": "Only selected definitions; no module-level imports or model constructors"
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/implementation-v1/taming/taming/modules/vqvae/quantize.py",
+        "bytes": 18182,
+        "sha256": "413240a68fba887f05098012a72f9edf5d38ff645f6cab61efd70ef2a9f69d45"
+      },
+      "definitions": [
+        {
+          "name": "VectorQuantizer2",
+          "start": 213,
+          "end": 329
+        }
+      ],
+      "scope": "Only selected definitions; no module-level imports or model constructors"
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/implementation-v1/taming/taming/modules/losses/vqperceptual.py",
+        "bytes": 6179,
+        "sha256": "b46889cabb89785dd82c9b1fcf07ad8f1d4a9daacf6b4f74d88992b7007e8b1a"
+      },
+      "definitions": [
+        {
+          "name": "adopt_weight",
+          "start": 14,
+          "end": 17
+        },
+        {
+          "name": "VQLPIPSWithDiscriminator",
+          "start": 34,
+          "end": 136
+        }
+      ],
+      "scope": "Only selected definitions; no module-level imports or model constructors"
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/ldm/modules/losses/vqperceptual.py",
+        "bytes": 7941,
+        "sha256": "9905d89ea41bc366f5e451e2f835a0c0d49bed79e3d3e2c6edc83837320de093"
+      },
+      "definitions": [
+        {
+          "name": "VQLPIPSWithDiscriminator",
+          "start": 43,
+          "end": 167
+        }
+      ],
+      "scope": "Only selected definitions; no module-level imports or model constructors"
+    }
+  ],
+  "upstream_license_files": [
+    {
+      "path": ".references/multimodal-latent-image/implementation-v1/ldm/LICENSE",
+      "bytes": 1102,
+      "sha256": "2ba3d36721ed0263cbc1050936ba34809d296fe629d802f7bc453007faefbdb3"
+    },
+    {
+      "path": ".references/multimodal-latent-image/implementation-v1/taming/License.txt",
+      "bytes": 1093,
+      "sha256": "f6216cce912c447025b8aacfa9ac09634c43815cd8d87762528300e5ddf6b959"
+    },
+    {
+      "path": ".references/multimodal-latent-image/implementation-v1/lpips/LICENSE",
+      "bytes": 1357,
+      "sha256": "59d091d66b48f09a8a5107216f2007d9e775ffb4cc467a25733ec25f7c5c8fa1"
+    }
+  ],
+  "checks": [
+    {
+      "name": "RGB scaling contract",
+      "passed": true,
+      "output": [
+        -1.681222693134339,
+        -0.24999999334769601,
+        2.1955555994128018
+      ],
+      "max_error": 4.385724627908871e-08,
+      "boundary": "Original buffers are float32 literals; comparison allows their rounding. Not a VGG run."
+    },
+    {
+      "name": "Channel-normalized weighted feature distance",
+      "passed": true,
+      "value": 0.5599999999476,
+      "expected": 0.56,
+      "feature_gradient": [
+        [
+          [
+            [
+              0.033599999998584,
+              -0.1249999999875
+            ]
+          ],
+          [
+            [
+              -0.025199999999088007,
+              1.8750001551381956e-11
+            ]
+          ]
+        ]
+      ],
+      "calibration_weight_gradient": null,
+      "boundary": "Synthetic two-channel features and manually chosen nonnegative coefficients; not a pretrained LPIPS score."
+    },
+    {
+      "name": "Squared feature distance need not satisfy triangle inequality",
+      "passed": true,
+      "direct": 2.0,
+      "via_middle": 1.1715728752538102,
+      "boundary": "A finite mathematical counterexample, not a claim about particular pretrained image pairs."
+    },
+    {
+      "name": "Frozen weights, graph recording and module mode are distinct",
+      "passed": true,
+      "input_gradient": [
+        8.0,
+        18.0
+      ],
+      "weight_gradient": null,
+      "no_grad_output_requires_grad": false,
+      "parent_train_reenabled_child_dropout": true
+    },
+    {
+      "name": "VQ legacy branch keeps forward value but changes gradient allocation",
+      "passed": true,
+      "branches": [
+        {
+          "legacy": true,
+          "quantized": [
+            1.0,
+            0.0
+          ],
+          "loss": 0.12500000000000003,
+          "encoder_gradient": [
+            -0.4,
+            0.2
+          ],
+          "selected_code_gradient": [
+            0.1,
+            -0.05
+          ]
+        },
+        {
+          "legacy": false,
+          "quantized": [
+            1.0,
+            0.0
+          ],
+          "loss": 0.12500000000000003,
+          "encoder_gradient": [
+            -0.1,
+            0.05
+          ],
+          "selected_code_gradient": [
+            0.4,
+            -0.2
+          ]
+        }
+      ],
+      "reduction": "Mean over both feature coordinates; earlier teaching example used a sum.",
+      "optimizer_steps": 0
+    },
+    {
+      "name": "Per-image perceptual value broadcasting and reduction",
+      "passed": true,
+      "vq_mean": 1.4000000000000001,
+      "kl_batch_mean_of_sum": 16.8,
+      "ratio": 12.0,
+      "scalars_per_image": 12
+    },
+    {
+      "name": "Adaptive weight uses norm ratio, stabilization, detached result and inclusive threshold",
+      "passed": true,
+      "weight": 1.2499375031248436,
+      "expected": 1.2499375031248436,
+      "requires_grad": false,
+      "boundary": "No discriminator model or optimizer was constructed."
+    },
+    {
+      "name": "Patch discriminator nominal convolution receptive field",
+      "passed": true,
+      "layers": [
+        {
+          "kernel": 4,
+          "stride": 2,
+          "receptive_field": 4,
+          "jump": 2
+        },
+        {
+          "kernel": 4,
+          "stride": 2,
+          "receptive_field": 10,
+          "jump": 4
+        },
+        {
+          "kernel": 4,
+          "stride": 2,
+          "receptive_field": 22,
+          "jump": 8
+        },
+        {
+          "kernel": 4,
+          "stride": 1,
+          "receptive_field": 46,
+          "jump": 8
+        },
+        {
+          "kernel": 4,
+          "stride": 1,
+          "receptive_field": 70,
+          "jump": 8
+        }
+      ],
+      "boundary": "Convolution-only interior dependency; training BatchNorm statistics couple batch and spatial positions, so this is not a strict complete train-mode dependency boundary."
+    },
+    {
+      "name": "Pinned LDM VQ loss has an unresolved first-call name",
+      "passed": true,
+      "error": "name 'exists' is not defined",
+      "boundary": "Isolated forward definition; original file imports also provide no exists binding. No entire LDM model instantiated; not evidence that other branches fail."
+    },
+    {
+      "name": "KL loss logvar is not in the pinned optimizer parameter lists",
+      "passed": true,
+      "parameter_sources": [
+        "self.decoder.parameters",
+        "self.encoder.parameters",
+        "self.loss.discriminator.parameters",
+        "self.post_quant_conv.parameters",
+        "self.quant_conv.parameters"
+      ],
+      "boundary": "Static AST of original configure_optimizers; no optimizer constructed. nn.Parameter alone does not establish optimization."
+    }
+  ],
+  "check_count": 10,
+  "passed": true,
+  "weights_downloaded": false,
+  "image_dataset_downloaded": false,
+  "full_lpips_or_image_model_run": false,
+  "optimizer_steps": 0,
+  "training": false,
+  "old_checks_rerun": false
+}

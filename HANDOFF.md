@@ -1,17 +1,19 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，VQ原文与1613第二节）**：Goal active。父438dc84710f269d0df256299a66e3de69509cd20，484f8b洁净，上轮第一节为progress。最新接收research/latent-image-vq-acceptance-v1.json；候选前两节35小节，正式目录仍237内容+7导航，整书未完成/未公开。
+> **最新续作定位（2026-10-18，LPIPS与表示源码核查）**：Goal active。父8da5c85b4fb406953164d1dbe99cc3e2a7c2db8b，c06290洁净且远端一致，上轮VQ第二节为progress。最新接收research/latent-image-implementation-acceptance-v1.json；候选前两节35小节，正式目录仍237内容+7导航，整书未完成/未公开。
 >
-> **下一步**读research/reading/multimodal-latent-image-vq-v1.md及ledger、multimodal-latent-image-course-candidate.md和intake-v1。VQ-VAE10/VQGAN正式11+补充26共47页实际图文全读，身份在research/manifests/multimodal-latent-image-vq-primary-v1.json，缓存.references/multimodal-latent-image/vq-primary-v1/。此前LDM47、VAE14、CFG14也保持完整阅读记录；这些论文不用重新获取/渲染。接着核LPIPS独立原文、LDM及必要依赖的固定源码/许可，尤其连续潜编码解码/抽样/缩放、量化beta/EMA、感知-对抗损失，然后推进第3节训练/采样及余下全章。
+> **下一步**读research/reading/multimodal-latent-image-implementation-v1.md及ledger、course-candidate和intake。LDM a506df5756472e2ebaf9078affdde2c4f1502cd4、taming3ba01b241669f5ade541ce990f7650a3b8f65318、LPIPS082bb24f84c091ea94de2867d34c4544f68e0963缓存已固定在.references/multimodal-latent-image/implementation-v1/，清单research/manifests/multimodal-latent-image-implementation-v1.json。先实际读ddpm.py1445行、ddim203、Encoder/Decoder model835、openaimodel961、attention261、encoder202与采用配置及必要辅助，不要把下载当已读，也不要重新下载/渲染已读论文。源依赖分支原本不固定，三份快照不冒称论文训练原环境。
 >
-> a48357首次28项CPU float64小张量/解析检查通过，research/check-latent-image-vq-v1.py及latent-image-vq-check-v1.json已冻结。直接核直通/码本/commitment各梯度路径与硬量化零局部导数，另核编号重命名、bit/困惑度、条件均值/特征盲区、重建分数下界反例。没有优化器步/模型训练。重建矩距离2.5-1.25sqrt3而同decoder换先验后0，是解析特征反例，不是Inception FID实测。旧24/27项与Lab108旧结果不重跑。
+> LPIPS arXiv1801.03924v2全部14页图文已读；13源码2289行、6份配置/说明/许可331行已读，具体19文件见ledger。34个选定文件仍15未读，包括taming/models/vqgan.py404行。LDM autoencoder443、distributions92、contperceptual111/vqperceptual167、losses导出1行已读；taming quantize445/lpips123/vqperceptual136/discriminator67/util157已读；LPIPS三源码547行、README187和三许可已读。旧LDM47/VAE14/CFG14/VQ47阅读不重复计，Datawhale本轮无新增信用。
 >
-> 候选现43130B/SHA767a396ab7e0182c09739daeed618c4d67088b5f4391d9ee5e070f9128205177；第1节12+第2节23小节，第1节正文保持。35d6f9读回乱码未计阅读，b47eaaUTF8全文读第二节，随后补完成平方/负ELBO显式推导与编号措辞；12c0cc读研究笔记并最终静态225公式/48显示式/3表/7来源零warning。第3—8节、六题答案、Lab109完整设计/目录、交互与正式1613仍待完成。具体LPIPS与作者源码未读，不把一般特征距离/论文说明当实际实现已核。
+> 新探针research/check-latent-image-implementation-v1.py与结果已冻结：5c101a缺einops导入失败，0检查执行，attempts记录保留；0544b5固定einops0.3.0轮子SHAa91c6190ceff7d513d74ca9fd701dfa6a1ffcdd98ea0ced14350197c07f75c73到忽略probe-deps，仅zip导入、无全局安装。3a2bc6首次实际10项通过。验证手工特征.56、输入梯度、VQ legacy相同loss不同梯度、归约1.4/16.8、范数比、名义RF和原代码入口缺口/优化器名单。源码定义加载不是每个分支执行；无完整LPIPS/VGG/图像模型、优化器步或训练。旧24/27/28项和Lab108检查不重跑。
 >
-> VQ原文Eq3最小化损失符号、其他码likelihood未必零、VQGAN因果遮罩方向/梯度比缺范数/重建FID下界等疑点分别记录，不能冒称作者代码已有同样bug。补充图文和参考全部读过，但外链音视频未播放，所引论文不新增全文信用，Datawhale本轮没有新通读。Python3.13.7/Torch2.9.1+cpu为实际小检查环境，不是全套新安装配方。
+> 候选research/reading/multimodal-latent-image-course-candidate.md现50071B/SHA6c7e16717be7247706400ac391a0a2f129981adc56d4d49b8cb0941a7537af84。9882b8实际复读五个变更小节，c75498全文复读笔记；a65160最终静态264公式/51显示式/3表/11来源零warning，第一节正文保持。第3—8节、六答案、Lab109目录/完整设计、交互与正式1613仍无。接着核抽样/缩放/冻结/缓存/条件/采样完整路径，再推进主线。
 >
-> 正式1612与Lab108保持research/image-diffusion-formal-acceptance-v1.json等旧验收：1612仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，八节109主小节/六答案/七交互，既有最终构建307.57秒及整页验收有效；侧栏修补/原失败保留。浏览器/预览已停止，本轮docs/labs未改，无新build/browser。Lab108 B60/C28/D102未启动，C runtime_satisfied=false；C既有随机初始化CPU前向不是权重/训练验证。Lab106/107含Gloo失败、Lab107 D114未执行等保持，别重跑。
+> 核明VQ beta兼容分支与mean归约、LPIPS具体算式、训练模式和自适应范数比；KL loss.logvar未在优化器名单、pixel_weight未生效。VQ loss exists未绑定、EMA备选构造等缺口只在选定源码范围记录，不冒称全仓审计或模型运行失败。权重内容、数据/权重许可与原环境运行仍未验证，不默认下载或训练。
 >
-> DiT/flow、图像视频生成、统一多模态及综合项目从1614起按依赖顺延，17编/模型家族/原文带读/相关Datawhale真实逐篇阅读和完整首版公开全部保留。无新代理、权重/图集/GPU/云费或公开，1503—1514旧代理授权不扩到16xx。持续私有commit/push，完整首版验收后才公开仓库/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+> 正式1612与Lab108保持旧验收：1612仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，最终构建307.57秒及整页验收有效，原失败保留。浏览器/预览已停止，本轮docs/labs未改、无新build/browser。Lab108 B60/C28/D102全未启动、C runtime_satisfied=false；C旧随机初始化CPU前向不是训练/权重验证。Lab106/107 Gloo失败与Lab107 D114未执行等保持。
+>
+> DiT/flow、图像视频生成、统一多模态及综合项目从1614起按依赖顺延，17编/模型家族/原文带读/相关Datawhale真实逐篇阅读和完整首版公开全部保留。无新代理、模型权重/图集/GPU/云费/公开；1503—1514旧代理授权不扩到16xx。持续私有commit/push，完整首版验收后才公开仓库/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下方保留历史迁移记录。
 
