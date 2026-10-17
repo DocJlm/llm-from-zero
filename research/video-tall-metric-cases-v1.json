@@ -1,0 +1,37 @@
+{
+  "scope":"Authored intervals for metric arithmetic only; no video, learned prediction, dataset or CTRL model execution",
+  "upstream_revision":"3df6794af1482f5b3d48022bc05e5a4ecfae0e5d",
+  "main_sha256":"2607cdf2309acaf84df2ed8d6d2b35445de3d79b6ae9c334a8cbae6ebf7b93f1",
+  "selected_lines":[30,87],
+  "selected_sha256":"44853093261d06819ccc79878d45fbeea3de2d0bb33db319a72e254f98b8c44e",
+  "compatibility":"Execute only the three selected function definitions; explicitly supply operator and a list-returning map to preserve Python2 map semantics. Do not import main.py or TensorFlow.",
+  "iou_cases":[
+    {"id":"I01","gt":[2,6],"prediction":[3,7],"expected_project":"3/5","expected_upstream":"3/5"},
+    {"id":"I02","gt":[2,6],"prediction":[0,10],"expected_project":"2/5","expected_upstream":"2/5"},
+    {"id":"I03","gt":[0,1],"prediction":[3,4],"expected_project":"0","expected_upstream":"-1/2"},
+    {"id":"I04","gt":[0,2],"prediction":[2,4],"expected_project":"0","expected_upstream":"0"},
+    {"id":"I05","gt":[0,2],"prediction":[0,1],"expected_project":"1/2","expected_upstream":"1/2"},
+    {"id":"I06","gt":[2,6],"prediction":[2,6],"expected_project":"1","expected_upstream":"1"}
+  ],
+  "project_rejections":[
+    {"id":"R01","gt":[2,6],"prediction":[2,2]},
+    {"id":"R02","gt":[2,6],"prediction":[5,2]},
+    {"id":"R03","gt":[2,6],"prediction":[-1,4]},
+    {"id":"R04","gt":[2,6],"prediction":[0,"NaN"]}
+  ],
+  "duration":30,
+  "queries":[
+    {"id":"q1","gt":[2,6],"predictions":[[0,2],[3,7]],"scores":[0.9,0.8]},
+    {"id":"q2","gt":[0,2],"predictions":[[0,1]],"scores":[0.9]},
+    {"id":"q3","gt":[8,10],"predictions":[],"scores":[]}
+  ],
+  "ranking_cases":[
+    {"id":"Q01","k":1,"threshold":"1/2","expected_upstream_correct":1,"expected_project_ge_correct":1,"expected_project_gt_correct":0},
+    {"id":"Q02","k":2,"threshold":"1/2","expected_upstream_correct":2,"expected_project_ge_correct":2,"expected_project_gt_correct":1}
+  ],
+  "query_denominator":3,
+  "top1_mean_iou_expected":"1/6",
+  "coupled_nms":{"gt":[10,21],"predictions":[[5,16],[10,21]],"scores":[0.9,0.8],"pair_iou_expected":"3/8","k":2,"low_threshold":0.4,"high_threshold":0.5,"expected_low_picks":[0],"expected_high_picks":[0,1],"expected_low_correct":0,"expected_high_correct":1},
+  "zero_length_upstream":{"gt":[2,2],"prediction":[2,2],"expected_exception":"ZeroDivisionError"},
+  "actual_results":null
+}

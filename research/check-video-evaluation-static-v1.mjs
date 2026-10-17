@@ -21,19 +21,19 @@ assert.equal((html.match(/class="katex"/g) ?? []).length, formulas.length)
 const headings = level => tokens.filter(t => t.type === 'heading_open' && t.tag === `h${level}`).length
 assert.equal(headings(1), 1)
 assert.equal(headings(2), 1)
-assert.equal(headings(3), 6)
-assert.equal(tokens.filter(t => t.type === 'table_open').length, 3)
+assert.equal(headings(3), 13)
+assert.equal(tokens.filter(t => t.type === 'table_open').length, 6)
 const urls = [...content.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(m => m[1])
-assert.equal(urls.length, 4)
+assert.equal(urls.length, 8)
 assert.ok(urls.every(url => new URL(url).protocol === 'https:'))
 const pages = collectPages()
 assert.equal(pages.length, 242)
 assert.ok(!pages.some(p => p.id === 'course-video-time-evidence'))
 const report = {
-  scope: 'Separate partial section7.1-7.6 candidate; not main chapter, temporal localization, whole-section review, browser or formal-page acceptance',
+  scope: 'Separate section7.1-7.13 draft with primary temporal-localization reading and authored intervention designs; not whole-chapter, model benchmark, browser or formal-page acceptance',
   candidate: { path: file, bytes: bytes.length, sha256: crypto.createHash('sha256').update(bytes).digest('hex') },
   sections: headings(2), subsections: headings(3), math: formulas.length,
-  display_math: formulas.filter(m => m[1] !== undefined).length, tables: 3,
+  display_math: formulas.filter(m => m[1] !== undefined).length, tables: 6,
   source_urls: urls, warnings, formal_page_absent: true,
   site_content_pages: pages.filter(p => p.kind !== 'navigation').length,
   site_navigation_pages: pages.filter(p => p.kind === 'navigation').length,

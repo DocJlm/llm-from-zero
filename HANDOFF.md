@@ -1,19 +1,19 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17，Video-MME旧版与第7节分段）**：Goal active。父365b2bff9cf0abc4b663b32ca26725a001b788d3；212d2b核PRIVATE。正式1611仍未接入，站点235内容+7导航页保持，无本批构建/浏览器验收。
+> **最新续作定位（2026-10-17，时间定位协议与第7节13小节）**：Goal active。父2fed57ad7b6e2ecf7a639c65e3bc36a5a3a0ada0由677159确认洁净；009262核PRIVATE。正式1611仍无，235内容+7导航页保持，无本批站点构建或浏览器验收。
 >
-> **下一步**读research/reading/multimodal-video-videomme-primary-v1.md与video-videomme-reading-acceptance-v1.json；时间定位/顺序原始协议仍待，推进第6节长视频分段/压缩/回查与第7节后续，再做其余TimeSformer C、第5节总审校、D完整CPU至多GPU实验设计、六答案/交互/全章和正式1611。八节完整范围及整书余项不删。新的16编子代理未授权；历史1503–1514授权不外推。
+> **下一步**读research/reading/multimodal-video-tall-primary-v1.md与video-tall-reading-acceptance-v1.json。时间定位原始依据已补TALL/CTRL，优先转长视频第6节：分段/检索/压缩/回查/在线状态，选相关原始论文和采用实现（之前仅发现DrVideo/BOLT等，尚未读，不能据标题当已读）。继续第5节总审校、TimeSformer其余有限C、D完整CPU至多GPU实验设计、六完整解答、交互/全章/正式1611与整书后续。保留八节和整书全部范围。
 >
-> CVPR2025 Video-MME正文11页+补充2页已逐页读文本和原页PNG；461de9采集exit0/45资产，正文两条Poppler字体诊断留存，所有页已看。主06c2315b892f88578f81d73205d07cf576f292b9、外链评分器afd52cfe3dde5b3685e0d4f760c10c756860c758、抽帧器aff7000a2abd9e8a4fe2d345f0595c80cb236fde，6文件全文812行。paper/code两JSONL共19观察；manifest保留采集not_read。1篇论文及其补充，不把参考文献、缓存或摘要算通读。
+> TALL/CTRL ICCV2017正式9页+补充1页全部文字/原页PNG已读；32c5f7采集exit0/36资产，正文2条字体诊断留存。源码3df6794af1482f5b3d48022bc05e5a4ecfae0e5d，6非空全文923行+1空模块核身份；dae049逐页/逐文件台账，manifest保留采集not_read。主README为TACoS入口，Charades需要额外处理且注明标注清洗，未下载外部标注/特征/视频/pickle/权重，不称完整Charades复现。
 >
-> 评分器只将可解析响应计入answered。e4fc54事先固定原创用例1701B/SHA787d52b6031da2f1ff24081e18b8e1b80b27bc00edbed80c440fadbfe1f55e17；fac7be首轮exit0，9字符串/3分母/1模板观察符合预期。三组各900原创题，A/B/B→300正确/900可解析/33.3%；A/unknown/unknown→300/300/100%；全unknown→0/0/打印0。完整题数始终900；没有真实视频或模型响应，不以此断言论文成绩错误。原脚本/模板不改，模板实际JSONDecodeError，样例和三份stdout/report共7文件见research/results/video-videomme-parser-first-v1，不重跑。
+> 5b7ded先固定research/video-tall-metric-cases-v1.json，2393B/SHAd1824d7b5277844c2e00c4977f7f5a7e7a63df5bc088e5d7307405160be04ca6。068eaf首轮exit0，6IoU/4项目拒绝/2排序/1均值/2耦合NMS/1零长观察共16项通过；仅main30–34、36–62、67–87三原函数体+显式Python2 list-map兼容和项目有理数参考，无完整Python2/TF/CTRL运行。结果research/results/video-tall-metrics-first-v1/report.json，不重跑。分离区间原IoU负值与项目0区分，>=与正文greater than边界区分；NMS阈值m-.05使.4 miss而.5 hit的作者例子已实际确认，不能推断论文成绩错误。
 >
-> 独立候选research/reading/multimodal-video-evaluation-candidate-v1.md写7.1—7.6，12166B/SHAba28dcdd5be632a4c9acbef1ea0a054e2491cce9a1db669de7308271038cfbff。40e5ce全文复读后明确假设示例，271437静态v2通过6小节/7公式3显示/3表/4来源/零warning；v1保留。尚未并入主候选；主候选仍87900B/SHAad4d0b29695661b0cc73ab094e5b61f8248c1ebc1043a0d1b134374b4b359955，前四节及5.1—5.28共61小节、原静态v14保持。
+> 第7节独立候选research/reading/multimodal-video-evaluation-candidate-v1.md已7.1—7.13，27737B/SHA6ecb4351d665ad36557e79976d97df244ee6073fe26423632babe01f93f4e622；c941b7核旧六小节正文不变并全文读新七小节，补无效输出完整分母/多真值规则后009262严格静态v4通过13小节/38公式10显示/6表/8来源/零warning，v1–v3留存。候选未并入主线或完成全章验收；主候选仍87900B/SHAad4d0b29695661b0cc73ab094e5b61f8248c1ebc1043a0d1b134374b4b359955，前四节及5.1—5.28共61小节。
 >
-> Video-MME-v2 arXiv2604.05015v1（2026-04-06）仅标题/摘要/版本史已读，turn776view0/9407ad；正文、公式、实现和数据未读，单列partial记录。旧版固定抽帧数/字幕时刻选择/正则准确率与新版分组非线性协议不可混计。时间定位/顺序原始协议未读，不能用旧选择题分数冒充定位验收。
+> 上批Video-MME旧版CVPR2025共13页图文、三仓库6文件812行已读，fac7be原创评分观察9字符串/3分母/1模板通过，7输出原件保持。Video-MME-v2 2604.05015v1只标题/摘要/版本史partial，正文公式代码未读，不混计旧版成绩。见multimodal-video-videomme-primary-v1.md和video-videomme-reading-acceptance-v1.json。
 >
-> C2上批已完成有限合同，不重跑A/B/C1/C2。首次76c7a0 exit1（结果覆盖OSError errno22），原14文件保留、报告12计算核对通过但仅11完整输出，不能写首轮成功；修复核对器保存后5c7cce新目录exit0，17/17正常、3/3原生限制、14/14拒绝，176细项，48文件34逐例输出。详见multimodal-video-qwen3vl-c2-runtime-v1.md及video-qwen3vl-c2-run-acceptance-v1.json。无完整2B权重/前向/训练/GPU或依赖安装；Qwen3报告其余22页仍未读，采用对应结论或完整带读时补齐。
+> 不重跑已完成A/B/C1/C2、Video-MME与TALL指标。C2首轮76c7a0 exit1（结果保存OSError errno22，14文件，报告12计算通过但仅11完整输出）；修保存核对器后5c7cce重试exit0，17正常/3原限制/14拒绝全过、176细项、48文件。完整事实见multimodal-video-qwen3vl-c2-runtime-v1.md及video-qwen3vl-c2-run-acceptance-v1.json。Qwen3报告还有22未读页；采用对应结论或做完整带读需补，不称整报告通读。
 >
-> 保持A11、B169、C1首次13与四冻结件、C2首轮14/重试48/四冻结件、Lab106原69（含Gloo失败）、正式1610原件身份。历史尾12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2。上游.references/缓存不提交，只提交原创材料、研究台账和来源身份。已有私有备份/完整验收后公开授权，勿提前公开站点，勿标Goal complete。
+> 原A11、B169、C1首轮13/四冻结、C2失败14/成功48/四冻结、Lab106原69（含Gloo失败）、正式1610、历史尾12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。上游.references/不提交，依赖/凭据/虚拟环境排除。本批无新16编子代理、权重、GPU或安装，旧1503–1514授权不外推。持续私有push，完整首版全部验收后才公开/Pages，Goal不标complete。
 
 下方保留历史迁移记录。
 
