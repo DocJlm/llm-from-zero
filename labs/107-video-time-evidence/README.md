@@ -61,3 +61,12 @@ python labs/107-video-time-evidence/videomae_c1_probe.py --output labs/107-video
 ```
 
 已有目录、results外路径与python -O均已实际拒绝。M01—M04执行上游24行TubeMaskingGenerator，P01—P06执行本项目CPU float64运算；不构建视频编码器、解码器或优化器。results.json保存完整mask、标签、人工构造预测及数值，report.json保存逐例比对与八个原异常；原输入的actual_results=null不回填。
+
+
+## C2：Qwen3-VL输入合同的执行前材料
+
+[C2_QWEN3VL_SPEC_V1.md](C2_QWEN3VL_SPEC_V1.md)、作者生成器与两个JSON已保存；actual_results=null保持。17正常项、3上游限制观察、14项目拒绝项分开定义，独立预期包含172032个完整打包参照标量。当前58项标准库材料检查通过，**尚未执行C2处理器、分词器或模型**，也尚无C2核对器可供运行。
+
+固定模型小文件为Qwen3-VL-2B-Instruct的89644892提交、代码为Transformers4.57.3的47b0e478。配置、来源身份、1372行基类选读、分词数据的结构检查及两次作者检查修正见[输入合同记录](../../research/reading/multimodal-video-qwen3vl-contract-v1.md)。
+
+后续先核冻结版本已私有提交，再实现core与runner；首轮使用新results/qwen3vl-c2-first-v1目录。正常项运行真实处理器及有限组件；预设宽4单头注意力和未绑定辅助方法调用均有明确边界，不实例化完整2B模型、不加载预训练权重。完整视频语义推理与训练实验仍单独设计。

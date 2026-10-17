@@ -1,4 +1,18 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17，C2执行前合同与材料）**：Goal active。父b4dc341beeb66155d98fa0f6c7a97d3c6e922001由上一轮60a41f核私有远端，517c8c/5967c4核本地洁净。本批固定2B小文件及基类阅读、四C2执行前原件；没有C2实际运行，没有新模型/GPU/媒体、依赖安装或代理。
+>
+> **下一步**读research/reading/multimodal-video-qwen3vl-contract-v1.md、video-qwen3vl-c2-freeze-acceptance-v1.json和labs/107-video-time-evidence/C2_QWEN3VL_SPEC_V1.md。先核四原件已私有远端，再实现qwen3vl_c2.py及qwen3vl_c2_probe.py，首次目录results/qwen3vl-c2-first-v1。17正常、3上游限制观察、14项目拒绝分开统计；核心不读expected，真实固定处理器/分词器与有限方法/注意力组件调用，不能改写算法冒充上游。保存完整结果、首轮错误及所有配置。A/B/C1不重跑。其后第5节审校、Video-MME/定位顺序协议、第6—8节、其他C、完整D、六解答/交互/全章及正式站点继续，整书范围不缩减。
+>
+> 1320db固定HF Qwen/Qwen3-VL-2B-Instruct 89644892e4d85e24eaac8bacfd4f463576704203；f05aba采集终态：10白名单小文件+3基类、11669373B，另metadata1。b78da9补2 Fast文件；共16新来源资产。没有模型权重。10模型文件匹配Git blob及SHA256；5基类与安装4.57.3字节一致。实际2B视觉24层/1024宽/DeepStack5,11,17，输出2048；视频size4096/25165824，勿套通用类默认8,16,24。
+>
+> 2e6d04台账：7模型小文本/JSON全文、5代码局部1372行、3大分词数据仅结构检查；README图未看，无新增完整论文/Datawhale计数。基类zip可截短，二次采样覆盖metadata索引；Fast融合归一化与tokenizeFalse不加载媒体路径已读。token数据151643词表/151387合并对/26added条目；b65669结构核对通过，保留9d8bcf错误过滤#和b2830b错误假定标题的两次作者检查失败；该merges无标题且96个#开头合并对合法，未改源。
+>
+> 299caf仅标准库生成17/3/14材料与172032参照，9e2e80的58项标准库材料检查通过，不是上游执行。四原件：spec9324B/SHA5e2e1fd0327df721024d2ffd0d93553842317155b7821f681477c9abe300126e；author15533B/SHAb5f9e92d949a5f7f6f2062925a9c851b0029cf1705dc3a9f7a42290408dfc395；inputs16206B/SHAabc1aadaf271c806e2adc9457ba114c5219e2349d722107b1a066c42009327c1；expected3221640B/SHAc8658fa9bb5eb59bbde21c11f7c28ef0d9afe0a637a39300b84b5d04566bf27a。两个JSON的actual_results=null不回填。
+>
+> 089388候选静态v12为61小节/165公式47显示/11表6代码/18来源/零warning，86886B/SHAb49db4a1e2023d98dee38c0f6c6e499c3683822defecc39b345265bcd86e2dad；仅补2B实际配置及制作状态/来源。C2无核对器或结果，正式1611仍无，235+7站点未构建。旧A/B/C1、1610/Lab10669份/Gloo失败、12558B历史尾保持。仅私有备份，本批提交号以git/origin实核，无待轮询句柄。
+
+## 此前Qwen3-VL采用阅读与八小节批次（历史记录）
+
 > **最新续作定位（2026-10-17，Qwen3-VL采用阅读与5.21—5.28）**：Goal active。C1批24文件已由917ad0提交、e5a6bb推送，aed110核78f3efb60f986acc545be3ea06dad7b14bad286c=HEAD=origin=实际远端、洁净且PRIVATE。当前新增现代视频语言路线八小节，候选61小节；没有C2执行、正式1611或网站构建。
 >
 > **下一步**读research/reading/multimodal-video-qwen3vl-primary-v1.md及video-qwen3vl-reading-acceptance-v1.json。C1首轮13产物与旧A/B不重跑。Qwen路线先固定实际小型号config/tokenizer/preprocessor并补基类metadata路径，设计完整坐标/时间/占位/位置/DeepStack与拒绝用例，先冻结独立预期并私有提交后再跑C2；所读源码疑点未当实测。然后第5节审校、Video-MME与定位/顺序原始协议、第6—8节、TimeSformer其余C、D完整CPU至多GPU实验设计、六解答/交互/全章与正式接入继续，整书余项不删。
