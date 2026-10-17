@@ -1,0 +1,454 @@
+{
+  "created_at": "2026-10-17T20:47:18.112559+00:00",
+  "scope": "Finite checks of six authored answers and the new read-only evidence entry.",
+  "sources": [
+    {
+      "path": "research/check-latent-image-answers-v1.py",
+      "bytes": 9121,
+      "sha256": "3c8eb75c29ad26baf16e27163bdc6176df2576218dfd3ec0b1f3c987547a1d84"
+    },
+    {
+      "path": "labs/109-latent-image-generation/a_read_evidence.py",
+      "bytes": 3210,
+      "sha256": "9bf1e9b84472db4b0f3cc946586266db87e15ea4181d5ce94a3522f32c0ecf87"
+    },
+    {
+      "path": "research/reading/multimodal-latent-image-course-candidate.md",
+      "bytes": 189371,
+      "sha256": "ca8f2abaeae2ee5d524f2e88fa0e3dc9cde9e89c1811bdcb9ee721a08218679f"
+    }
+  ],
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "checks": [
+    {
+      "name": "Answer1: enumerate independent conditional draws and distinct size ratios",
+      "passed": true,
+      "ratios": [
+        64,
+        48,
+        12
+      ],
+      "mean_risk": "1",
+      "random_legal_risk": "2"
+    },
+    {
+      "name": "Answer2: central derivatives of expected and single-draw negative ELBO",
+      "passed": true,
+      "expected_gradient": [
+        -2.0000000000131024,
+        0.5000000000254801
+      ],
+      "single_draw_gradient": [
+        -1.0000000000065512,
+        -0.4999999999921733
+      ],
+      "optimum_gradient": [
+        0.0,
+        0.0
+      ],
+      "posterior_mean": 1,
+      "posterior_variance": 0.5,
+      "evidence_gap": 0.0,
+      "finite_difference_h": 1e-05
+    },
+    {
+      "name": "Answer3: exact reduction and STE versus ordinary piecewise derivative",
+      "passed": true,
+      "squared_distances": [
+        "2/5",
+        "1/5",
+        "1"
+      ],
+      "selected": 1,
+      "losses": [
+        "29/200",
+        "1/5",
+        "1/20"
+      ],
+      "encoder_gradient": [
+        "0",
+        "-2/5"
+      ],
+      "selected_code_gradient": [
+        "4/5",
+        "-2/5"
+      ],
+      "ordinary_reconstruction_derivative": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "Answer4: projected matrices, mask renormalization and all six paired permutations",
+      "passed": true,
+      "weights": [
+        [
+          0.5,
+          0.25,
+          0.25
+        ],
+        [
+          0.25,
+          0.5,
+          0.25
+        ]
+      ],
+      "output": [
+        [
+          0.25,
+          0.5
+        ],
+        [
+          0.0,
+          0.75
+        ]
+      ],
+      "masked_weights": [
+        [
+          0.6666666666666666,
+          0.3333333333333333
+        ],
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ]
+      ],
+      "masked_output": [
+        [
+          0.6666666666666666,
+          0.3333333333333333
+        ],
+        [
+          0.3333333333333333,
+          0.6666666666666666
+        ]
+      ]
+    },
+    {
+      "name": "Answer5: exact guidance sign, CFG convention and conditional drop mixture",
+      "passed": true,
+      "epsilons": [
+        "-13/20",
+        "23/20"
+      ],
+      "clean_predictions": [
+        "7/16",
+        "89/80",
+        "-19/80"
+      ],
+      "cfg": [
+        "-8/5",
+        "-19/10"
+      ],
+      "null_mixture": [
+        "1/10",
+        "9/10"
+      ]
+    },
+    {
+      "name": "Answer6: distinct denominators, workload, DDP coefficient and whole-cycle state",
+      "passed": true,
+      "ratios": [
+        "3/4",
+        "1/6",
+        "1/8"
+      ],
+      "per_sample_branch_evaluations": 960,
+      "batch_network_calls": 80,
+      "per_image_decodes": 24,
+      "accumulation": 2,
+      "rank_sum_coefficient": "1/6",
+      "final_per_image_coefficient": "1/24",
+      "specified_state_bytes": 7158380,
+      "mebibytes": 6.826763153076172,
+      "half_cycle_rejected": true
+    },
+    {
+      "name": "Reader: index, group and complete-case modes",
+      "passed": true,
+      "runs": [
+        {
+          "args": [],
+          "returncode": 0,
+          "output": {
+            "mode": "read_saved_evidence",
+            "verified_report_files": 9,
+            "saved_check_count": 121,
+            "new_numerical_checks": 0,
+            "models_run": 0,
+            "files_written": 0,
+            "groups": [
+              {
+                "group": "foundations",
+                "saved_checks": 24,
+                "source": {
+                  "path": "research/latent-image-foundations-check-v1.json",
+                  "bytes": 7128,
+                  "sha256": "4778f27c4aa20f38ee084cdbf09fe4388eb42712ded7d5de07e630a38a54c8c5"
+                }
+              },
+              {
+                "group": "vae-cfg",
+                "saved_checks": 27,
+                "source": {
+                  "path": "research/latent-image-vae-cfg-check-v1.json",
+                  "bytes": 8036,
+                  "sha256": "dbebbf9e12e4916f07d224708b3a655e48a3e52d9539e8c23ffdc275cd637268"
+                }
+              },
+              {
+                "group": "vq",
+                "saved_checks": 28,
+                "source": {
+                  "path": "research/latent-image-vq-check-v1.json",
+                  "bytes": 10247,
+                  "sha256": "2088194fa5672ad99f428800be8b250631cee4ddf846e28f34506f77a7ac0cdf"
+                }
+              },
+              {
+                "group": "implementation",
+                "saved_checks": 10,
+                "source": {
+                  "path": "research/latent-image-implementation-check-v1.json",
+                  "bytes": 8678,
+                  "sha256": "02f4185db2421f51834fec5049897b6a9d6782fcf80848732e6636f4dbefc536"
+                }
+              },
+              {
+                "group": "training",
+                "saved_checks": 10,
+                "source": {
+                  "path": "research/latent-image-training-check-v1.json",
+                  "bytes": 10718,
+                  "sha256": "3ab5c9b03c2a62d3c506961836c617d6080b055d17d8442cb2fd8e878f88ee14"
+                }
+              },
+              {
+                "group": "conditioning",
+                "saved_checks": 7,
+                "source": {
+                  "path": "research/latent-image-conditioning-check-v1.json",
+                  "bytes": 9473,
+                  "sha256": "07b247fca394474236db99baad4fe8573ef3a286cf9cfaf429e926ceba83b5f4"
+                }
+              },
+              {
+                "group": "guidance",
+                "saved_checks": 7,
+                "source": {
+                  "path": "research/latent-image-guidance-check-v1.json",
+                  "bytes": 5843,
+                  "sha256": "7692e1eb0b23d1c6a1f56dec5b69307429e341139d6bdce1312a2f407fced35c"
+                }
+              },
+              {
+                "group": "execution",
+                "saved_checks": 3,
+                "source": {
+                  "path": "research/latent-image-execution-check-v1.json",
+                  "bytes": 4071,
+                  "sha256": "e9756d30fc8e9710b017d25c48566848299248cd59026c6409dfcfa3e398891a"
+                }
+              },
+              {
+                "group": "evaluation",
+                "saved_checks": 5,
+                "source": {
+                  "path": "research/latent-image-evaluation-check-v1.json",
+                  "bytes": 8362,
+                  "sha256": "2491764941037f5b0838f592a551a1ef1b1bb9d016c910fd18cc184208446f90"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "args": [
+            "--group",
+            "evaluation"
+          ],
+          "returncode": 0,
+          "output": {
+            "mode": "read_saved_evidence",
+            "verified_report_files": 9,
+            "saved_check_count": 121,
+            "new_numerical_checks": 0,
+            "models_run": 0,
+            "files_written": 0,
+            "group": "evaluation",
+            "source": {
+              "path": "research/latent-image-evaluation-check-v1.json",
+              "bytes": 8362,
+              "sha256": "2491764941037f5b0838f592a551a1ef1b1bb9d016c910fd18cc184208446f90"
+            },
+            "cases": [
+              {
+                "case": 1,
+                "name": "Swapping all conditions preserves the marginal while failing every conditional pair"
+              },
+              {
+                "case": 2,
+                "name": "Original evaluator distinguishes existence from exact counting through an exclusion clause"
+              },
+              {
+                "case": 3,
+                "name": "Original direction normalization is stricter than the paper single-axis inequality"
+              },
+              {
+                "case": 4,
+                "name": "Image micro-average, task macro-average, prompt any-success and completion have different denominators"
+              },
+              {
+                "case": 5,
+                "name": "A point estimate can minimize squared error while a correct conditional sampler preserves both modes"
+              }
+            ]
+          }
+        },
+        {
+          "args": [
+            "--group",
+            "evaluation",
+            "--case",
+            "1"
+          ],
+          "returncode": 0,
+          "output": {
+            "mode": "read_saved_evidence",
+            "verified_report_files": 9,
+            "saved_check_count": 121,
+            "new_numerical_checks": 0,
+            "models_run": 0,
+            "files_written": 0,
+            "group": "evaluation",
+            "source": {
+              "path": "research/latent-image-evaluation-check-v1.json",
+              "bytes": 8362,
+              "sha256": "2491764941037f5b0838f592a551a1ef1b1bb9d016c910fd18cc184208446f90"
+            },
+            "case_number": 1,
+            "saved_case": {
+              "name": "Swapping all conditions preserves the marginal while failing every conditional pair",
+              "passed": true,
+              "conditions": [
+                "A",
+                "B"
+              ],
+              "reference_features": [
+                -1.0,
+                1.0
+              ],
+              "generated_features": [
+                1.0,
+                -1.0
+              ],
+              "gaussian_moment_distance": 0.0,
+              "paired_feature_mse": 4.0,
+              "conditional_success": 0.0,
+              "boundary": "Two hand-defined scalar features and exact labels; not Inception features or a measured image FID."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reader: absent group, unknown group and both case bounds rejected",
+      "passed": true,
+      "runs": [
+        {
+          "args": [
+            "--case",
+            "1"
+          ],
+          "returncode": 2,
+          "stderr": "usage: a_read_evidence.py [-h] [--group GROUP] [--case CASE]\na_read_evidence.py: error: --case requires --group\n"
+        },
+        {
+          "args": [
+            "--group",
+            "missing"
+          ],
+          "returncode": 2,
+          "stderr": "usage: a_read_evidence.py [-h] [--group GROUP] [--case CASE]\na_read_evidence.py: error: Unknown group. Choose: foundations, vae-cfg, vq, implementation, training, conditioning, guidance, execution, evaluation\n"
+        },
+        {
+          "args": [
+            "--group",
+            "evaluation",
+            "--case",
+            "0"
+          ],
+          "returncode": 2,
+          "stderr": "usage: a_read_evidence.py [-h] [--group GROUP] [--case CASE]\na_read_evidence.py: error: --case must be within the selected group (1-based)\n"
+        },
+        {
+          "args": [
+            "--group",
+            "evaluation",
+            "--case",
+            "6"
+          ],
+          "returncode": 2,
+          "stderr": "usage: a_read_evidence.py [-h] [--group GROUP] [--case CASE]\na_read_evidence.py: error: --case must be within the selected group (1-based)\n"
+        }
+      ]
+    },
+    {
+      "name": "Reader and answer checks leave all nine frozen A reports unchanged",
+      "passed": true,
+      "files": [
+        {
+          "path": "research/latent-image-foundations-check-v1.json",
+          "bytes": 7128,
+          "sha256": "4778f27c4aa20f38ee084cdbf09fe4388eb42712ded7d5de07e630a38a54c8c5"
+        },
+        {
+          "path": "research/latent-image-vae-cfg-check-v1.json",
+          "bytes": 8036,
+          "sha256": "dbebbf9e12e4916f07d224708b3a655e48a3e52d9539e8c23ffdc275cd637268"
+        },
+        {
+          "path": "research/latent-image-vq-check-v1.json",
+          "bytes": 10247,
+          "sha256": "2088194fa5672ad99f428800be8b250631cee4ddf846e28f34506f77a7ac0cdf"
+        },
+        {
+          "path": "research/latent-image-implementation-check-v1.json",
+          "bytes": 8678,
+          "sha256": "02f4185db2421f51834fec5049897b6a9d6782fcf80848732e6636f4dbefc536"
+        },
+        {
+          "path": "research/latent-image-training-check-v1.json",
+          "bytes": 10718,
+          "sha256": "3ab5c9b03c2a62d3c506961836c617d6080b055d17d8442cb2fd8e878f88ee14"
+        },
+        {
+          "path": "research/latent-image-conditioning-check-v1.json",
+          "bytes": 9473,
+          "sha256": "07b247fca394474236db99baad4fe8573ef3a286cf9cfaf429e926ceba83b5f4"
+        },
+        {
+          "path": "research/latent-image-guidance-check-v1.json",
+          "bytes": 5843,
+          "sha256": "7692e1eb0b23d1c6a1f56dec5b69307429e341139d6bdce1312a2f407fced35c"
+        },
+        {
+          "path": "research/latent-image-execution-check-v1.json",
+          "bytes": 4071,
+          "sha256": "e9756d30fc8e9710b017d25c48566848299248cd59026c6409dfcfa3e398891a"
+        },
+        {
+          "path": "research/latent-image-evaluation-check-v1.json",
+          "bytes": 8362,
+          "sha256": "2491764941037f5b0838f592a551a1ef1b1bb9d016c910fd18cc184208446f90"
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "old_numerical_scripts_rerun": false,
+  "complete_models_run": 0,
+  "optimizer_steps": 0,
+  "GPU_calls": 0,
+  "check_count": 9
+}
