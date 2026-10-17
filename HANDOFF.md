@@ -1,21 +1,21 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1613八节与六答案已写成）**：Goal active。父522d90b9147b9093572560d6b4b67c7b249f4e14，feb3c8核洁净/HEAD=origin/main，上一D轮为progress。接收research/latent-image-section8-acceptance-v1.json。整书未完成/未公开。
+> **最新续作定位（2026-10-18，1613六交互已验收）**：Goal active。父7560d2adb4365d4f5176963469d9a53977e48973，86c9e5洁净，上一第8节/六答案轮为progress。接收research/latent-image-interactions-acceptance-v1.json。整书未完成/未公开。
 >
-> **下一步直接做交互**：按intake六类解析交互——形状/字节、编码碰撞、潜尺度SNR、交叉注意力、CFG混合、两阶段成本。遵循当前VitePress/Vue组件结构，核键盘/窄屏与数字；不要重新研究已定B/C/D、重跑旧模型检查或扩大源码审计。然后作者全章复读、严格公式/链接、正式页与related接入、全站构建和本地整页验收。完整模型流程按用户要求交付实验设计，不默认训练/下载权重/租GPU。
+> **下一步从第4节继续全章复读**：1—3节51小节已复读，范围见reading/multimodal-latent-image-author-review-part1-v1.json；第4—8节、六答案的连续整章审阅和整体衔接仍待。然后正式1613与related接入、严格公式/链接、全站构建、本地整页公式/六交互/六答案/搜索/收藏/阅读恢复/手机验收。不要再制作已完成交互、重研B/C/D或重跑旧实验。完整模型按用户要求交付实验设计，不默认训练/下载权重/租GPU。
 >
-> 候选research/reading/multimodal-latent-image-course-candidate.md完成8节141主小节+6答案，189374B/SHA863006c84ae8b64e4eaa9dcc2bb17d14f1af3b81c3912f4aa24a17fb64265a46。f17db6首静态，723591最终v2：768公式/154显示式/11表/38来源；前七节正文保持。唯一审后修正8.9“小于0.01”→“不超过0.01”，旧v1与数值报告不改，接收器可逆重建初始SHA。未正式接入1613，正式仍237内容+7导航，本批无build/browser。
+> 候选research/reading/multimodal-latent-image-course-candidate.md：8节141主小节+6答案+6交互，189697B/SHA0b7b9a211417141cea67999702bf7b407c52c4447e897a5cd327714048e61ac2。a02e86最终SFC/严格静态768公式/154显示/11表/38来源。六插入在1.2/1.5/3.9/4.12/5.10/8.17末尾；除维护注记与3.9一句修正，旧正文保持。3.9“两个误差之间并不偶然相等”改为“这两个误差并不相等，但有确定的比例关系。先看向量误差”，公式数值不改。
 >
-> Lab109新增A_GUIDE_V1.md和a_read_evidence.py，只读九份旧报告/核SHA，121项旧检查未重跑。df989f首次9项新有限检查通过：6答案有理数/中心差分/注意力，以及CLI三模式、四非法参数、旧报告保持。98131e/22dee8复读新第8节/A指南，87c129/02fbce复读六答案，29cfbe/556cfe读脚本和报告；仅作者自审，无独立审阅或全章复读信用。
+> LatentImageLab.vue26986B/SHA4f6a1bac17aa016c84ffc4473c66ea2330f151fe4f92d6bb02ed71f9cdded941；utils/latent-image.mjs为纯解析，数据只导出四来源身份与B五参数。100d6a首轮Node11组通过，旧A121/材料11/B18/C修正15/D23均未重跑。4d2dd1控件30项含六JSON真剪贴板；d1a0b4四补核，24e8f5四最终布局/键盘通过。深灰字对比已修，浅色小蓝字5.37；全部mask输出未定义，坏G24累积不取整，成本实测保持null。
 >
-> B/C/D完整规格冻结，B163/C35/D250作业均not_started/actual_results=null；完整执行器未实现。D53配置、21个B别名仅执行一次；222000完整登记更新含已有B99000、新增123000，诊断12584。C资源门槛definition_resolved=true、runtime_satisfied=false，旧c-bindings.pending历史不改。A121/材料11/B18/C修正15/D23均为旧有限检查，C初始浮点容差失败与获取422保留。
+> output/playwright/latent1613保留32PNG，实际审31、最终采用15；初favicon404、首次End不横滚失败、v2/最终记录均保留，方向键实际三表横移。全组件截图用同宽高视口且仅隐藏fixture导航，另保留真实390×844视口。初构建379.92秒，最终358.31秒exit0，现有237内容+7导航，chunk提示保持，正式1613尚无。d91595关闭浏览器latent1613/核命令停Node30796，ccdc33exit1为主动停止；没有后台预览。
 >
-> 原创384图216/72/96划分固定，评分Δ/4。缓存CPU FP32/batch1、KL存μ/ℓ后重抽，训练global24随机槽分片。C推理保留规范批和设备RNG身份：50k/13000批；C50k数组预算52019200000B、D预留58294861824B，实际空间与峰值未知。D双优化器G后重算fake/D合批forward，只整循环提交；不可推广为AMP原子双更新。
+> 作者复读d6571d第1节、bf1cc9/0fc7a1第2节、faed36第3节，未称全章/独立审阅。无新上游/论文/Datawhale信用。1503—1514独立审阅11发现已关闭，不重派、不扩16xx授权。
 >
-> 新建B/C指标环境按ENVIRONMENT_ADDENDUM用Python3.12系列/NumPy1.26.4，实际patch/wheel门槛未过；旧3.13.7有限报告保持。C历史3.8.5/Torch1.7环境未验证，原APIset_deterministic；cin256-v2 f4/64²3/VQ8192×3/context512/classes1001，权重只HEAD1827378153B、正文0/SHA未知，未取得真实图集/特征器权重。
+> Lab109 B163/C35/D250全not_started/actual_results=null，完整执行器未实现。D53配置、21个B别名执行一次；222000完整登记更新含B99000、新增123000，诊断12584均预算。C资源定义closed而runtimefalse，旧c-bindings.pending历史不改；C浮点初失败/获取422保留。原创384图216/72/96，缓存CPU FP32/batch1/KL存μℓ再抽，训练global24；C推理50k/13000规范批，数组预算52019200000B、空间预留58294861824B均非实测。
 >
-> 历史阅读范围见各ledger：GenEval21页、LDM47、VAE/CFG各14、VQ47、LPIPS14、ADM45；TTUR仅5—7页；implementation34/34文字、execution13全文3679行/2部分589行。D只新读Torch1.7两函数78行。本批无新上游、论文或Datawhale全文信用。Lab108 B60/C28/D102未启动/runtimefalse，旧Gloo失败与1612网页证据保持。1503—1514独立审阅11发现已关闭，不重派、不扩16xx授权。
+> 新B/C指标环境按ENVIRONMENT_ADDENDUM用Python3.12系列/NumPy1.26.4，实际patch/wheel待门槛；旧3.13.7有限报告保持，C历史3.8.5/Torch1.7未验证。cin256-v2 f4/64²3/VQ8192×3/context512/classes1001，权重只HEAD1827378153B、正文0/SHA未知，无真实图集/特征器权重。Lab108 B60/C28/D102未启动/runtimefalse，旧Gloo失败与1612网页证据保持。
 >
-> f789c6核PRIVATE，每批持续commit/push。17方向、模型家族、原文带读、真实Datawhale逐篇阅读与全首版公开目标保持；完整验收前不公开仓库/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
+> 090ca2核PRIVATE，持续私有commit/push。17方向、模型家族、原文带读、真实Datawhale逐篇阅读与完整首版公开目标保持；验收前不公开仓库/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
 
 下方保留历史迁移记录。
 

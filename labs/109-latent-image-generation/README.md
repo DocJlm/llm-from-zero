@@ -58,4 +58,4 @@ python -X utf8 labs/109-latent-image-generation/c_verify_design_v2.py --out labs
 python -X utf8 labs/109-latent-image-generation/d_verify_design.py --out labs/109-latent-image-generation/results/my-d-design
 ```
 
-此命令只核设计并写入新目录，不启动250作业。实际完整实验由读者按已定义问题与资源显式选择，当前全部保留not_started。接收和阅读范围见[D研究记录](../../research/reading/multimodal-latent-image-d-resources-v1.md)。A读者入口、第8节与六份完整答案现已写成；接下来完成交互、全章复读和正式章节验收。
+此命令只核设计并写入新目录，不启动250作业。实际完整实验由读者按已定义问题与资源显式选择，当前全部保留not_started。接收和阅读范围见[D研究记录](../../research/reading/multimodal-latent-image-d-resources-v1.md)。A读者入口、八节与六答案已写成，六类解析交互通过独立本地检查。前三节已复读，接着从第4节完成全章审阅与正式整页验收；组件图表仅显示解析算例，不是模型结果。
