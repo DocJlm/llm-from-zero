@@ -1,19 +1,21 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17，时间定位协议与第7节13小节）**：Goal active。父2fed57ad7b6e2ecf7a639c65e3bc36a5a3a0ada0由677159确认洁净；009262核PRIVATE。正式1611仍无，235内容+7导航页保持，无本批站点构建或浏览器验收。
+> **最新续作定位（2026-10-17，长视频第6节12小节）**：Goal active。父1ab9439b45409063e7d21100f641f0c449b4767d由7c12f7确认洁净；192ab8核PRIVATE。正式1611仍无，235内容+7导航页保持，无本批站点构建/浏览器验收。
 >
-> **下一步**读research/reading/multimodal-video-tall-primary-v1.md与video-tall-reading-acceptance-v1.json。时间定位原始依据已补TALL/CTRL，优先转长视频第6节：分段/检索/压缩/回查/在线状态，选相关原始论文和采用实现（之前仅发现DrVideo/BOLT等，尚未读，不能据标题当已读）。继续第5节总审校、TimeSformer其余有限C、D完整CPU至多GPU实验设计、六完整解答、交互/全章/正式1611与整书后续。保留八节和整书全部范围。
+> **下一步**读research/reading/multimodal-video-drvideo-primary-v1.md与video-drvideo-reading-acceptance-v1.json。第6/7节已有独立初稿；先完成TimeSformer其余有限C和第5节总审校，再D完整CPU至多GPU实验设计/第8节六完整解答、整合前七节、交互/全章/正式1611。八节、全书17方向/模型家族/原文带读/研究与站点公开验收不删减；不以初稿或私有push当完成。
 >
-> TALL/CTRL ICCV2017正式9页+补充1页全部文字/原页PNG已读；32c5f7采集exit0/36资产，正文2条字体诊断留存。源码3df6794af1482f5b3d48022bc05e5a4ecfae0e5d，6非空全文923行+1空模块核身份；dae049逐页/逐文件台账，manifest保留采集not_read。主README为TACoS入口，Charades需要额外处理且注明标注清洗，未下载外部标注/特征/视频/pickle/权重，不称完整Charades复现。
+> DrVideo CVPR2025正文11页+补充6页全部文字/原页PNG已读，f1e0a3采集exit0/原56资产；正文2条字体诊断留存。源码986d232133e9717a547905d32198f552ce202b5e，原12全文1642行+59a7ab时间辅助16行，共13全文1658行/57资产。40af67两JSONL共30观察，manifest采集not_read保持；树2021blob只是文件索引，不下载/不读其大批数据与vendor。BOLT/ReWind等仅发现，未读不计。
 >
-> 5b7ded先固定research/video-tall-metric-cases-v1.json，2393B/SHAd1824d7b5277844c2e00c4977f7f5a7e7a63df5bc088e5d7307405160be04ca6。068eaf首轮exit0，6IoU/4项目拒绝/2排序/1均值/2耦合NMS/1零长观察共16项通过；仅main30–34、36–62、67–87三原函数体+显式Python2 list-map兼容和项目有理数参考，无完整Python2/TF/CTRL运行。结果research/results/video-tall-metrics-first-v1/report.json，不重跑。分离区间原IoU负值与项目0区分，>=与正文greater than边界区分；NMS阈值m-.05使.4 miss而.5 hit的作者例子已实际确认，不能推断论文成绩错误。
+> 77f4ea只做原12文件中10Python语法检查，9通过、captioner23行SyntaxError，原件未修，不导入/不运行上游API/模型/媒体/权重/依赖。论文K5、90帧提示、回合消融去planning，与固定实现K20、180帧提示、string键排序、dict覆盖更新、按秒seek等分开。add_time辅助仅i+1编号，未读真实数据库，不推断所有样本必然错位。
 >
-> 第7节独立候选research/reading/multimodal-video-evaluation-candidate-v1.md已7.1—7.13，27737B/SHA6ecb4351d665ad36557e79976d97df244ee6073fe26423632babe01f93f4e622；c941b7核旧六小节正文不变并全文读新七小节，补无效输出完整分母/多真值规则后009262严格静态v4通过13小节/38公式10显示/6表/8来源/零warning，v1–v3留存。候选未并入主线或完成全章验收；主候选仍87900B/SHAad4d0b29695661b0cc73ab094e5b61f8248c1ebc1043a0d1b134374b4b359955，前四节及5.1—5.28共61小节。
+> 新第6节research/reading/multimodal-video-long-context-candidate-v1.md共6.1—6.12，18292B/SHA464657b81bf72200751a05961a2175ed2c4354a7f563331d798f0566bceb704b；434b9d全文复读，192ab8严格静态通过12小节/26公式7显示/3表/4来源/零warning。7dcf68仅条件算术：固定Qwen3VL2B配置448²/patch16/时域2/空间2，7200/2048帧得705600/200704视觉token；28层8KV头128维2B全KV，32768/131072/262144长度得3.5/14/28GiB。不是处理器执行或显存实测，详见video-long-context-budget-v1.json，不重复核算当新进展。
 >
-> 上批Video-MME旧版CVPR2025共13页图文、三仓库6文件812行已读，fac7be原创评分观察9字符串/3分母/1模板通过，7输出原件保持。Video-MME-v2 2604.05015v1只标题/摘要/版本史partial，正文公式代码未读，不混计旧版成绩。见multimodal-video-videomme-primary-v1.md和video-videomme-reading-acceptance-v1.json。
+> 原第7节独立候选仍27737B/SHA6ecb4351d665ad36557e79976d97df244ee6073fe26423632babe01f93f4e622，7.1—7.13、静态v4通过38公式10显示/6表/8来源。TALL正文9+补充1页图文、6非空全文923行/1空模块已读，068eaf16有限指标项已过，三原函数体显式Python2 map兼容，不是完整CTRL复现。见multimodal-video-tall-primary-v1.md、video-tall-reading-acceptance-v1.json。
 >
-> 不重跑已完成A/B/C1/C2、Video-MME与TALL指标。C2首轮76c7a0 exit1（结果保存OSError errno22，14文件，报告12计算通过但仅11完整输出）；修保存核对器后5c7cce重试exit0，17正常/3原限制/14拒绝全过、176细项、48文件。完整事实见multimodal-video-qwen3vl-c2-runtime-v1.md及video-qwen3vl-c2-run-acceptance-v1.json。Qwen3报告还有22未读页；采用对应结论或做完整带读需补，不称整报告通读。
+> 主候选仍87900B/SHAad4d0b29695661b0cc73ab094e5b61f8248c1ebc1043a0d1b134374b4b359955，前四节及5.1—5.28共61小节，静态v14保持。第6/7尚未并入。Video-MME旧版13页图文/6文件812行已读，fac7be9解析/3分母/1模板观察已过；v2 2604.05015v1只摘要版本史partial。Qwen3报告剩余22页未读，采用对应结论或完整带读要补。
 >
-> 原A11、B169、C1首轮13/四冻结、C2失败14/成功48/四冻结、Lab106原69（含Gloo失败）、正式1610、历史尾12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。上游.references/不提交，依赖/凭据/虚拟环境排除。本批无新16编子代理、权重、GPU或安装，旧1503–1514授权不外推。持续私有push，完整首版全部验收后才公开/Pages，Goal不标complete。
+> 不重跑已完成A/B/C1/C2、Video-MME/TALL指标。C2首轮76c7a0 exit1（保存OSError，14文件，12计算通过但11完整输出）；修保存后5c7cce重试17正常/3限制/14拒绝全过、176细项/48文件。原A11、B169、C1首轮13/四冻结、C2失败14/成功48/四冻结、Lab106原69含Gloo失败、正式1610及历史尾12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+>
+> 本批无新16编子代理，旧1503–1514授权不外推；无模型训练/云GPU费用。上游.references/、依赖/凭据/虚拟环境不提交，原创内容与研究证据持续私有push；完整首版通过全部验收后才公开与GitHubPages，Goal保持active。
 
 下方保留历史迁移记录。
 
