@@ -2093,3 +2093,14 @@ a7823e确认现有FFmpeg/ffprobe N-116328-gfa5a605542-20240718；cd3c31固定完
 eff642生成七帧VFR作者表、23输入/手算预期和22拒绝声明；2ae614的34材料关系检查通过，尚非处理器验收，actual_results=null。四槽漏掉40ms闪灯，八槽只有5唯一帧/3内容，50ms容差7/8；另有时钟/裁剪/IoU/缺失/2^53精度与包重排。四件执行前原件身份在video-timeline-freeze-acceptance-v1.json，README注明FFmpeg duration0须按未知桥接及模型不接收真值标签。
 
 1611尚无正式正文/处理器/媒体/模型结果，站点235+7保持且不重构建。HANDOFF历史12558B尾保留，无待轮询句柄、安装、代理、权重/音频下载、真人素材或GPU费用。下一步先执行A23+22，再冻结B和接读视频模型/长视频/评测，整书其余范围与私有备份/完整验收后公开不变，Goal active。
+
+
+## 2026-10-17：Lab107 A首次运行与1611前三节候选
+
+bb9a61核b67090ace03cbd02abe3a771b96f0c3559d472c5洁净=origin/main，四原件冻结后才实现timeline.py和timeline_probe.py。处理器只接输入/参数/独立包表，不读预期/真值文件；Fraction、int64字符串、候选/选择/误差/失败状态与分母完整保存。e083d1语法检查及首次first-run-v1为23/23、22/22，未重跑换名。
+
+c232ea核7产物与源码/冻结输入副本完全相同，report10201B/SHA71ed0c4965255cb3b2783479237a0ef29add3a0761e0e7d24d6ef7a48c640e30，results85638B/SHA7cfbd34bf191463ac9f2c4fdb32caf10e6809b39fb88f143133e9cdf922f16d7。四槽漏灯、八槽5帧/3内容、容差7/8、因果/未来、裁剪负原PTS/有效片段、IoU未知及空分母均符合先存预期；三CLI真实拒绝exit2后7产物未改，不执行模型或媒体。
+
+新增1611前三节24小节候选，23523e/6a6f2f完整分段复读。676895改三处措辞并严格静态v2：28552B/SHAc11d99adbdf512077a3dbd983d05a0e4873a16d08d09ec4d6def1c3225ca41d8，39公式/14显示、4表/4代码块、6来源、2先修/4相关/2正文内链，零warning。固定FFmpeg资料沿用上批实际选读，没有新增通读、独立代理、图像/媒体/模型/GPU执行或安装。
+
+Lab README/路线/HANDOFF更新，历史12558B尾保持。范围和身份见video-timeline-run-acceptance-v1.json及reading/multimodal-video-timeline-runtime-v1.md。正式1611未建，235+7站点未构建；下一步B原始像素/音画时间/编码规格冻结后实跑，再第4节、模型原文/长视频/定位与完整资源设计，整书目标active并继续私有push，未公开。

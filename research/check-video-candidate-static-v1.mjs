@@ -1,0 +1,56 @@
+import fs from 'node:fs'
+import crypto from 'node:crypto'
+import assert from 'node:assert/strict'
+import matter from 'gray-matter'
+import MarkdownIt from 'markdown-it'
+import KaTeX from 'katex'
+import { katex as plugin } from '@mdit/plugin-katex'
+import { checkMathOutput } from '../docs/.vitepress/math-output.mjs'
+import { collectPages } from '../docs/.vitepress/content.mjs'
+
+const file = 'research/reading/multimodal-video-course-candidate.md'
+const bytes = fs.readFileSync(file)
+const { data, content } = matter(bytes.toString('utf8'))
+assert.equal(data.id, 'course-video-time-evidence')
+assert.equal(data.order, 1611)
+const warnings = [], warn = console.warn
+console.warn = (...args) => warnings.push(args.join(' '))
+const md = new MarkdownIt({ html: true }).use(plugin, { throwOnError: true, trust: false, transformer: checkMathOutput })
+const html = md.render(content), tokens = md.parse(content, {})
+const noCode = content.replace(/^```[^\r\n]*\r?\n[\s\S]*?^```[ \t]*\r?$/gm, '')
+const formulas = [...noCode.matchAll(/\$\$([\s\S]*?)\$\$|(?<!\$)\$([^$\n]+)\$(?!\$)/g)]
+for (const m of formulas) KaTeX.renderToString(m[1] ?? m[2], { throwOnError: true, strict: 'error', trust: false, displayMode: m[1] !== undefined })
+console.warn = warn
+assert.equal(warnings.length, 0)
+assert.equal((html.match(/class="katex"/g) ?? []).length, formulas.length)
+const headings = level => tokens.filter(t => t.type === 'heading_open' && t.tag === `h${level}`).length
+assert.equal(headings(1), 1)
+assert.equal(headings(2), 3)
+assert.equal(headings(3), 24)
+const pages = collectPages(), byId = new Map(pages.map(p => [p.id,p]))
+assert.equal(pages.length, 242)
+assert.ok(!byId.has(data.id))
+for (const id of data.related) assert.ok(byId.has(id), id)
+for (const p of data.prerequisites) {
+  assert.ok(byId.has(p.id), p.id)
+  assert.ok(fs.existsSync('docs'+p.link+'.md'), p.link)
+}
+const localLinks = [...content.matchAll(/\]\((\/zh-cn\/[^)#]+)(?:#[^)]*)?\)/g)].map(x=>x[1])
+for (const url of localLinks) assert.ok(fs.existsSync('docs'+url+'.md'), url)
+const report = {
+  scope: 'Partial1611 candidate sections1-3 only; strict Markdown/math/link checks, not full chapter/browser acceptance',
+  candidate: { path:file, bytes:bytes.length, sha256:crypto.createHash('sha256').update(bytes).digest('hex') },
+  sections:headings(2), subsections:headings(3), math:formulas.length,
+  display_math:formulas.filter(m=>m[1]!==undefined).length,
+  tables:tokens.filter(t=>t.type==='table_open').length,
+  fenced_code_blocks:tokens.filter(t=>t.type==='fence').length,
+  sources:data.sources.length, prerequisites:data.prerequisites.length, related:data.related.length,
+  local_links:localLinks, warnings, formal_page_absent:true,
+  site_content_pages:pages.filter(p=>p.kind!=='navigation').length,
+  site_navigation_pages:pages.filter(p=>p.kind==='navigation').length,
+}
+const out = process.argv[2] ?? 'research/video-candidate-static-v1.json'
+assert.match(out, /^research\/video-candidate-static-v\d+\.json$/)
+assert.ok(!fs.existsSync(out), 'Preserve prior receipt rather than overwrite it')
+fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n')
+console.log(JSON.stringify(report,null,2))

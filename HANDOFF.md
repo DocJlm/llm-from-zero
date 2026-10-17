@@ -1,4 +1,18 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17）**：完整Goal active。父b67090ace03cbd02abe3a771b96f0c3559d472c5由bb9a61核洁净=origin/main。本批Lab107 A首次实跑23/23、22/22通过；1611前三节24小节候选已写并作者复读/严格静态v2通过。未完成全章/全书，正式站点235+7保持。
+>
+> **下一步**读research/reading/multimodal-video-timeline-runtime-v1.md与video-timeline-run-acceptance-v1.json。A23+22及三CLI保护已完成，不为恢复重跑。继续冻结B原创像素、音画时间与编码合同，再实际FFmpeg编码/解码（源版本已固定）；写第4节，并推进模型原文/采用实现、长视频、定位评测、CPU至多GPU完整设计，最后补其余五节/六答案/交互/正式1611。当前无B媒体或模型结果，只有A作者算术；禁止把作者state/content_id真值传给模型。
+>
+> e083d1首次first-run-v1终态exit0，处理器只接给定输入/参数/包表，不读expected或真值文件。c232ea核7产物与源码/输入副本，report10201B/SHA71ed0c4965255cb3b2783479237a0ef29add3a0761e0e7d24d6ef7a48c640e30，results85638B/SHA7cfbd34bf191463ac9f2c4fdb32caf10e6809b39fb88f143133e9cdf922f16d7。既有目录/外部路径/-O三CLI拒绝exit2，原7文件不改、未重跑。
+>
+> 四槽全成功却漏灯，八槽5帧/3内容，50ms容差7/8，未来/因果、未知/缺口、空请求分母、音画50ms偏移、裁剪负原PTS与保留区间、IoU2/5/0/null和2^53差1ms均按冻结预期核对。七帧与独立PTS/DTS包表都是作者材料，非实际视频/压缩包；输入actual_results仍null，真实结果在独立目录。
+>
+> 候选research/reading/multimodal-video-course-candidate.md由23523e/6a6f2f完整分段复读，676895三处措辞修订后静态v2通过：28552B/SHAc11d99adbdf512077a3dbd983d05a0e4873a16d08d09ec4d6def1c3225ca41d8，39公式/14显示、4表/4代码、6来源、2先修/4相关/2正文内链零warning。无正式1611/构建/浏览器，本批上游与Datawhale新增全文0；源证据沿用前批固定FFmpeg部分阅读。
+>
+> 冻结四原件、旧1610与69份Lab106原件/Gloo失败均保持；历史交接12558B尾保持。无待轮询句柄、新16编代理、安装、模型/权重/媒体下载、真人素材或GPU费用；未公开仓库/Pages。提交号以git log/origin/main核实，继续视频余项和完整整书目标。
+
+## 此前视频A执行前冻结批次定位（历史记录）
+
 > **最新续作定位（2026-10-17）**：完整Goal active。父feb8cf825c3eb72d477a4e69b69ea1b47cf2fe90由f8719d核洁净=origin/main，1610正式章已验收。本批推进1611视频：八节制作路线、FFmpeg时间合同选读，以及Lab107 A执行前23输入/手算预期和22拒绝声明冻结；34材料关系核对通过，不是处理器或媒体运行。
 >
 > **下一步**读research/reading/multimodal-video-intake-design-v1.md、multimodal-video-timeline-freeze-v1.md、video-timeline-freeze-acceptance-v1.json与labs/107-video-time-evidence/TIMELINE_SPEC_V1.md，先实现A并真实核对23用例/22拒绝，输出到新目录，保留首轮差异。输入/预期/规格/作者生成器四文件已冻结，不改预期迎合实现。随后冻结B原创像素/媒体编码合同再实际FFmpeg解码；继续视频模型/长视频/定位评测和CPU至多GPU完整设计、八节正文/六答案/交互/正式1611。当前1611正文/处理器/媒体均无，站点235+7不变。
