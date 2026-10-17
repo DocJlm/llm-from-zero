@@ -1,15 +1,19 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17，视频1611与七交互验收）**：Goal active。父cd3d19723523de7d353f7daa96fa45ea6d9cfea4。正式1611已接入：docs/zh-cn/course/16-multimodal/video-time-evidence.md，166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2。八节98主小节+六完整答案、七Vue交互、32来源；236内容+7导航不等全书完成。
+> **最新续作定位（2026-10-17，连续图像扩散1612起步）**：Goal active。父ac795cc70a9670a197127bc5466b2b909833acda，7fb0c3洁净。1611及七交互已正式验收，236内容+7导航；本轮1612只在research形成前三节20小节候选，正式页尚无。
 >
-> **下一步**先读research/video-integration-acceptance-v1.json及reading/multimodal-video-browser-review-v1.md，再依research/curriculum-multimodal.md进入拟1612连续图像扩散。先核已有资料阅读范围、选定正式原文与采用实现，完成推导/原创一二维小例子/CPU至多GPU完整实验设计，再正文与交互；不要将旧摘要/入口阅读算全文。潜空间/流匹配、图像视频生成、统一多模态、综合证据任务、17编、家族与带读/真实Datawhale阅读/全书公开验收范围全部保留。
+> **下一步**先读research/image-diffusion-intake-acceptance-v1.json、reading/multimodal-image-diffusion-intake-design-v1.md和primary笔记。Lab108 A_SPEC/a-inputs/a-reference已固定执行前材料（12正常/17拒绝），尚无计算实现/运行器/实际结果。实现独立计算与比较、严格输入/唯一输出目录后首次有限CPU运行，保留失败；再写第4节完整ELBO/后验KL/噪声权重/简化目标/首步解码与score关系。其他第5—8节/六完整答案/B/C/D资源设计/交互仍待完成。
 >
-> 本批476204有限JS41/41；cfa9ab插组件前后旧审校正文不变。正式静态最终v2通过291公式73显示/22表/7代码/八内链/六答案，组件41703B/SHAb1c9f3133204f0d7ad45ce5bee538a4a63f77785b8e5d341d57284c2dac588ea。原始计算/数据/测试在图审后未变，只澄清组件两处文字。2f6355最终构建148.64秒，保留既有500kB提示。
+> DDPM NeurIPS2020正式12页+补充13页（印刷13—25）全部文字/原页图已读；34条台账multimodal-image-diffusion-ddpm-v1-ledger.json。作者固定1e0dceb3b3495bbe19116a5e1b3596cd0706c543：8文件全文1279行，TPU wrapper仅1—235/390—515共361行，总1640；另一个diffusion_utils.py299行仅取得未读。不可把后缀2的阅读外推。没有TF导入/训练/权重/图集或云费。根目录无LICENSE，不vendor原代码。
 >
-> 七控件、完整JSON复制、六答案、1440×1000/390×844、34处键盘横移、深色/减动画、22px字号、收藏刷新、20000px阅读恢复、1610往返、复制拒绝回退已验。标题搜索过；早先正文搜索曾误等到旧16结果，5ac48a改等705600唯一6.1结果并点击核134px锚点，原报告/截图保留。作者亲看20/31截图，清单见验收记录，不声称全31亲看。页面错误/警告/失败请求为0。浏览器video1611与4181预览已关闭。
+> 下载16资产100147764B；dd4d14默认pdftotext编码失败，原脚本/错误/坏编码提取保存。8fcb0a用显式UTF8本地恢复，原代码blob SHA核合，不重下载；53派生+25阅读辅助文件均.references忽略。公式以页图为准，辅助文本只去LaTeXiT及压空白。旧Datawhale两扩散Notebook/两utilities读过的台账仅复查，本轮无新增教程通读，旧图附件视觉缺口不抹掉。
 >
-> 不重跑A/B/C1/C2/C3或旧语音/Video-MME/TALL/DrVideo预算。旧失败与原件保持；D完整设计114作业仍not_started/actual_results=null，默认不跑全训练/下载权重/租云GPU。Qwen报告仍20/42页，余22页采用相关结论或完整带读时再补。Lab107 README只更新接入状态，候选只更新制作注；正式1610字节不变。
+> 当前候选research/reading/multimodal-image-diffusion-course-candidate.md为22977B/SHA4c31f959d9633f48cb5a2805c2892b75854738554d423970d3817d99fd3daaa6；55d06a/10cbc4全文复读，c8a3bd严格静态128公式26显示/4表/5来源/零warning。原创两步beta9/25、x0=1、noise[-1,1/2]给路径[1,1/5,23/50]；后验系数20/41、var9/41、mean146/205，双点最小噪声MSE16/9、平稳高斯反向方差9/25分开。
 >
-> 本批新全文/新代理/公开部署均0。1503–1514旧授权不外推新16编代理。HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持；上游快照/依赖/凭据/权重不提交。成果持续私有commit/push；完整首版全部验收后才公开仓库和Pages，Goal保持active。
+> 108d9b只做九条Fraction作者解析算术核对，不能写Lab108通过。a-inputs SHA1ad98c71267132703b58ee86a85b45ca34d7154a735361527e77a0d1f25c9a1f、a-reference SHAe09fbbd6c86787d471dad2e992b3c1cf53daf80950e9d406198ad47f33c2e76d；actual_results=null。不要改参考迁就后续实现；A10是全部bin输出加解析端点/总和/对称约束，不是256个伪实测概率。
+>
+> 正式1611仍166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2；video-integration-acceptance-v1.json沿用，旧Lab106/107及失败不重跑。D114模型作业仍未执行，默认无完整训练/权重下载/云GPU。Qwen视频报告保持20/42页选读。HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不改。
+>
+> 依原计划继续DDIM/必要历史原文、潜空间/流匹配、图像视频生成、统一多模态、综合证据任务、17编、模型家族、原文带读、真实Datawhale阅读及全书公开验收。旧1503—1514并行审查授权不外推新16编代理，本批未创建代理。持续私有commit/push，完整首版验收后才公开，Goal保持active。
 
 下方保留历史迁移记录。
 
