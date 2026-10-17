@@ -2,7 +2,7 @@
 
 目前已固定原创图形输入、划分、评分合同、A层既有算例索引，以及B/C/D的分层实验设计。D已补齐C跨表资源门槛的定义，实际运行门槛仍未通过；完整模型训练和采样均未执行，也没有完整实验执行器。新建环境先读[版本补充说明](ENVIRONMENT_ADDENDUM_V1.md)，旧运行报告的观测版本不直接充当安装配方。
 
-配套章节目前是[1613候选正文](../../research/reading/multimodal-latent-image-course-candidate.md)，尚未接入正式课程。先从[A读者入口](A_GUIDE_V1.md)选择一个能手算的案例，再读[原创材料规格](B_INPUTS_V1.md)；[既有算例范围](A_SCOPE_V1.md)保持历史说明。新材料是按整数规则画出的32×32图形，不是生成模型输出。
+配套章节为[怎样在潜空间按条件生成图片](../../docs/zh-cn/course/16-multimodal/latent-image-generation.md)。[候选稿](../../research/reading/multimodal-latent-image-course-candidate.md)保留制作状态与记录。先从[A读者入口](A_GUIDE_V1.md)选择一个能手算的案例，再读[原创材料规格](B_INPUTS_V1.md)；[既有算例范围](A_SCOPE_V1.md)保持历史说明。新材料是按整数规则画出的32×32图形，不是生成模型输出。
 
 `b-inputs-v1.json`固定24个颜色/形状/位置条件、每条件16种几何与细线变体。6个完整条件组合留出；其余18条件每个12张训练、4张验证，共216/72/96张。验证集是已见条件下未见变体，组合留出集是未见的完整条件组合；二者分别报告。
 
@@ -58,4 +58,4 @@ python -X utf8 labs/109-latent-image-generation/c_verify_design_v2.py --out labs
 python -X utf8 labs/109-latent-image-generation/d_verify_design.py --out labs/109-latent-image-generation/results/my-d-design
 ```
 
-此命令只核设计并写入新目录，不启动250作业。实际完整实验由读者按已定义问题与资源显式选择，当前全部保留not_started。接收和阅读范围见[D研究记录](../../research/reading/multimodal-latent-image-d-resources-v1.md)。A读者入口、八节与六答案已写成，六类解析交互通过独立本地检查。前三节已复读，接着从第4节完成全章审阅与正式整页验收；组件图表仅显示解析算例，不是模型结果。
+此命令只核设计并写入新目录，不启动250作业。实际完整实验由读者按已定义问题与资源显式选择，当前全部保留not_started。接收和阅读范围见[D研究记录](../../research/reading/multimodal-latent-image-d-resources-v1.md)。A读者入口、八节与六答案已写成，六类解析交互通过独立本地检查。配套正式章节已完成作者全章复读并通过本地整页验收；组件图表仅显示解析算例，不是模型结果。

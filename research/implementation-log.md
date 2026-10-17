@@ -2588,3 +2588,12 @@ f17db6初次严格静态768公式/154显示式/11表/38来源，无警告；df98
 独立fixture控件4d2dd1的30项通过含六JSON剪贴板；初favicon404与e66539 End不横滚保留。改用方向键后三表横移，修灰块字色/蓝字对比与s1/分支提示；d1a0b4四补核、24e8f5四布局/键盘检查通过。图审31张，最终15张采用，全部32PNG过程保留。初构建379.92秒、最终358.31秒均exit0，仍237内容+7导航，不含正式1613。保留chunk提示。
 
 d6571d/bf1cc9/0fc7a1/faed36复读1—3节51小节，修3.9误差相等措辞，公式/数值不改；其余4—8与六答案的整章连续审阅待。d91595只关闭本预览浏览器/Node30796，ccdc33主动停止exit1不记故障。090ca2 PRIVATE，无新论文/Datawhale信用/代理/模型/云费。接收latent-image-interactions-acceptance-v1.json；下一步第4节起整章复读、正式页/related/构建/整页搜索书签进度手机验收。全书范围及Goal active保持。
+
+
+## 2026-10-18：1613正式章节与整页验收
+
+父254ecd8e6fb6179667c92b875a36a2c57e13cb02，1bec68洁净，上轮交互为progress。完成4—8节与六答案复读并验证前三节哈希，1bf380整章作者台账；只补attention另一组K/V桥接、CFG s/γ与练习5记法、来源状态。正式latent-image-generation.md189535B/SHAb300c6d3272366c667cedea2312ebc7cfc9f4260d08574f5fa8835bbffa54d51，8节141主小节/6答案/6交互，92b16d静态768公式/154显示/11表/38来源。1612只加related，Lab109回链，目录238+7。
+
+e30c39确认全站构建exit0，命令344.65秒，保留chunk提示。84c90c布局5项/76横滚、8782f9交互9项、06dac7阅读5项、9cf7a8搜索3项、5f5741目录9项均通过且诊断空；24图全部已看。ef5e6b关闭独立预览浏览器/Node23888，012b0a主动停止exit1；f1d35b PRIVATE。本轮无新模型/上游全文/Datawhale信用/代理或云费，B163/C35/D250与runtimefalse不变。
+
+接收latent-image-formal-acceptance-v1.json，候选仅更新维护注记，所有旧失败保留。下一步1614起DiT/flow matching及剩余多模态/17编/家族/原文/Datawhale；全书未完成未公开，Goal active，持续私有commit/push。

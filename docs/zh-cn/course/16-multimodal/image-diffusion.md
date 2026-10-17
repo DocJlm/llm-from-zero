@@ -13,6 +13,7 @@ prerequisites:
     title: 随机变量与分布：平均多少，又会波动多少
     link: /zh-cn/course/03-math-ml/random-variables-and-distributions
 related:
+  - course-latent-image-generation
   - course-probability-from-counts
   - course-logarithms-entropy-cross-entropy
   - course-linear-regression-gradient-descent

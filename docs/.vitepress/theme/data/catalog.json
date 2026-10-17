@@ -12934,6 +12934,7 @@
       }
     ],
     "related": [
+      "course-latent-image-generation",
       "course-probability-from-counts",
       "course-logarithms-entropy-cross-entropy",
       "course-linear-regression-gradient-descent",
@@ -13146,5 +13147,234 @@
     "slug": "course/16-multimodal/image-diffusion",
     "link": "/zh-cn/course/16-multimodal/image-diffusion",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/108-image-diffusion/README.md"
+  },
+  {
+    "id": "course-latent-image-generation",
+    "title": "怎样在潜空间按条件生成图片",
+    "description": "从一份缩小的图像表示出发，区分重建与生成，追踪潜分布、条件信息和引导如何参与生成过程。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1613,
+    "prerequisites": [
+      {
+        "id": "course-image-diffusion",
+        "title": "从噪声到图片，扩散在学什么",
+        "link": "/zh-cn/course/16-multimodal/image-diffusion"
+      },
+      {
+        "id": "course-random-variables-distributions",
+        "title": "随机变量与分布：平均多少，又会波动多少",
+        "link": "/zh-cn/course/03-math-ml/random-variables-and-distributions"
+      }
+    ],
+    "related": [
+      "course-image-inputs",
+      "course-visual-sequences",
+      "course-logarithms-entropy-cross-entropy",
+      "course-training-memory-lifecycle"
+    ],
+    "goals": [
+      "区分空间缩小、元素减少、文件压缩与计算成本",
+      "区分重建映射、近似后验、先验和生成分布",
+      "推导VAE与潜空间扩散采用的目标和尺度关系",
+      "追踪条件编码、交叉注意力和条件丢弃训练",
+      "分开评价重建、条件遵循、生成覆盖与资源成本"
+    ],
+    "code": "labs/109-latent-image-generation/README.md",
+    "sources": [
+      {
+        "title": "潜空间扩散的正式论文",
+        "url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Rombach_High-Resolution_Image_Synthesis_With_Latent_Diffusion_Models_CVPR_2022_paper.pdf",
+        "version": "CVPR2022正式12页，完整图文阅读"
+      },
+      {
+        "title": "潜空间扩散的表示、条件与实验补充",
+        "url": "https://openaccess.thecvf.com/content/CVPR2022/supplemental/Rombach_High-Resolution_Image_Synthesis_CVPR_2022_supplemental.pdf",
+        "version": "同版35页，完整图文阅读；采用公式和数值的疑点另有独立核对"
+      },
+      {
+        "title": "Auto-Encoding Variational Bayes",
+        "url": "https://arxiv.org/pdf/1312.6114v11",
+        "version": "arXiv1312.6114v11，14页完整图文阅读；保留2013提出与ICLR2014的历史位置"
+      },
+      {
+        "title": "Classifier-Free Diffusion Guidance",
+        "url": "https://arxiv.org/pdf/2207.12598v1",
+        "version": "arXiv2207.12598v1，14页完整图文阅读；原文注明2021workshop短版"
+      },
+      {
+        "title": "Neural Discrete Representation Learning",
+        "url": "https://papers.nips.cc/paper_files/paper/2017/file/7a98af17e63a0ac09ce2e96d03992fbc-Paper.pdf",
+        "version": "NeurIPS2017正式10页完整图文阅读，区分直通梯度与真实导数"
+      },
+      {
+        "title": "Taming Transformers for High-Resolution Image Synthesis",
+        "url": "https://openaccess.thecvf.com/content/CVPR2021/papers/Esser_Taming_Transformers_for_High-Resolution_Image_Synthesis_CVPR_2021_paper.pdf",
+        "version": "CVPR2021正式11页完整图文阅读，重建指标与生成指标分开解释"
+      },
+      {
+        "title": "VQGAN的架构、配置与实验补充",
+        "url": "https://openaccess.thecvf.com/content/CVPR2021/supplemental/Esser_Taming_Transformers_for_CVPR_2021_supplemental.pdf",
+        "version": "同版补充26页完整图文阅读，保留任务与具体设置的适用范围"
+      },
+      {
+        "title": "深层特征与人类感知相似性判断",
+        "url": "https://arxiv.org/pdf/1801.03924v2",
+        "version": "LPIPS原文v2，14页正文、引文和附录完整图文阅读"
+      },
+      {
+        "title": "LPIPS的校准距离实现",
+        "url": "https://github.com/richzhang/PerceptualSimilarity/blob/082bb24f84c091ea94de2867d34c4544f68e0963/lpips/lpips.py",
+        "version": "固定提交082bb24；距离实现、特征切片及辅助函数已读，训练器未读"
+      },
+      {
+        "title": "VQ量化与感知对抗损失实现",
+        "url": "https://github.com/CompVis/taming-transformers/tree/3ba01b241669f5ade541ce990f7650a3b8f65318/taming/modules",
+        "version": "固定提交3ba01b2；实际读完quantize、lpips、vqperceptual、判别器及下载辅助文件，非整仓通读"
+      },
+      {
+        "title": "LDM的两类自编码器及损失路径",
+        "url": "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/ldm/models/autoencoder.py",
+        "version": "固定提交a506df5；自编码器、分布、两类损失、底层网络及KL配置已读，数据管线见后列入口资料"
+      },
+      {
+        "title": "LDM的潜空间训练与冻结路径",
+        "url": "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/ldm/models/diffusion/ddpm.py",
+        "version": "固定提交a506df5，1445行全文实际阅读，区分基类与潜扩散覆盖方法"
+      },
+      {
+        "title": "LDM的DDIM采样与调度实现",
+        "url": "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/ldm/models/diffusion/ddim.py",
+        "version": "203行及调度辅助267行全文已读；小方法核对不等于完整原环境运行"
+      },
+      {
+        "title": "原LDM文本生成配置中的尺度与条件编码",
+        "url": "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/configs/latent-diffusion/txt2img-1p4B-eval.yaml",
+        "version": "固定提交a506df5，71行全文；与Churches及类别条件配置分别核对"
+      },
+      {
+        "title": "图像位置读取条件的交叉注意力实现",
+        "url": "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/ldm/modules/attention.py",
+        "version": "261行全文已读；固定小矩阵及单个空间Transformer组件核对，非完整去噪网络运行"
+      },
+      {
+        "title": "条件在去噪U-Net中的传递路径",
+        "url": "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/ldm/modules/diffusionmodules/openaimodel.py",
+        "version": "961行全文已读，时间向量、类别入口与context路径分别追踪"
+      },
+      {
+        "title": "原LDM文本编码器采用的Transformer",
+        "url": "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/ldm/modules/x_transformer.py",
+        "version": "641行全文已读，位置嵌入、双向编码和返回各位置表征的路径已核"
+      },
+      {
+        "title": "分类器引导与改进扩散架构",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/49ad23d1ec9fa4bd8d77d02681df5cfa-Paper.pdf",
+        "version": "NeurIPS2021正式15页完整图文阅读，区分条件基模、额外引导和上采样组合"
+      },
+      {
+        "title": "分类器引导的推导与完整实验补充",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/49ad23d1ec9fa4bd8d77d02681df5cfa-Supplemental.pdf",
+        "version": "同版补充30页完整图文阅读，均值近似、分数修正及评估分母分别核查"
+      },
+      {
+        "title": "带噪分类器的输入梯度与采样入口",
+        "url": "https://github.com/openai/guided-diffusion/blob/22e0df8183507e13a7813f8d38d51b072ca1e67c/scripts/classifier_sample.py",
+        "version": "固定提交22e0df8，131行及训练入口226行全文阅读；手工分类函数核对原cond_fn"
+      },
+      {
+        "title": "均值引导与分数引导的实际递推",
+        "url": "https://github.com/openai/guided-diffusion/blob/22e0df8183507e13a7813f8d38d51b072ca1e67c/guided_diffusion/gaussian_diffusion.py",
+        "version": "908行及respacing128行全文阅读；原小方法与时间映射有限核对，不代表完整模型运行"
+      },
+      {
+        "title": "LDM文字生成的空文本分支",
+        "url": "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/scripts/txt2img.py",
+        "version": "固定提交a506df5，165行全文；空文本和带条件编码进入同一DDIM采样器"
+      },
+      {
+        "title": "LDM类别生成的空类别分支",
+        "url": "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/scripts/latent_imagenet_diffusion.ipynb",
+        "version": "13单元全部文字、代码、保存输出及一张嵌入图已读；保存运行来自作者，没有本轮重跑"
+      },
+      {
+        "title": "LDM修补的条件拼接与输出合成",
+        "url": "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/scripts/inpaint.py",
+        "version": "固定提交a506df5，98行全文阅读；掩码语义、条件输入和最终合成分开解释"
+      },
+      {
+        "title": "LDM配置合并、训练入口与日志回调",
+        "url": "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/main.py",
+        "version": "741行全文阅读，入口行为与框架行为分别核查；没有运行完整训练驱动"
+      },
+      {
+        "title": "LDM的LSUN与ImageNet数据入口",
+        "url": "https://github.com/CompVis/latent-diffusion/tree/a506df5756472e2ebaf9078affdde2c4f1502cd4/ldm/data",
+        "version": "base23、lsun92、imagenet394行全文阅读；数据集没有下载"
+      },
+      {
+        "title": "ImageNet采用的图像缩放与裁剪路径",
+        "url": "https://github.com/CompVis/taming-transformers/blob/3ba01b241669f5ade541ce990f7650a3b8f65318/taming/data/base.py",
+        "version": "70行全文；imagenet仅1—285行和utils169行已读，深度与边缘扩展未读"
+      },
+      {
+        "title": "另一份原始类别条件训练配置",
+        "url": "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/configs/latent-diffusion/cin-ldm-vq-f8.yaml",
+        "version": "98行全文，f8与cin256-v2的f4配置分开，原checkpoint路径疑点保留"
+      },
+      {
+        "title": "LDM参数滑动平均实现",
+        "url": "https://github.com/CompVis/latent-diffusion/blob/a506df5756472e2ebaf9078affdde2c4f1502cd4/ldm/modules/ema.py",
+        "version": "76行已读；原batch-end调用、同dtype及dtype错配小机制实际核对"
+      },
+      {
+        "title": "Lightning1.4.2的批次与梯度累积循环",
+        "url": "https://github.com/Lightning-AI/pytorch-lightning/blob/b845c449a89f72c78570462aa1a0d05d2f91a6b4/pytorch_lightning/loops/batch/training_batch_loop.py",
+        "version": "固定1.4.2对应commit，batch683与epoch446行全文；静态路径核查，不是完整框架运行"
+      },
+      {
+        "title": "Lightning1.4.2的混合精度步骤",
+        "url": "https://github.com/Lightning-AI/pytorch-lightning/blob/b845c449a89f72c78570462aa1a0d05d2f91a6b4/pytorch_lightning/plugins/precision/native_amp.py",
+        "version": "97行全文，scaler路径和返回值语义已核，未执行GPU AMP"
+      },
+      {
+        "title": "Lightning1.4.2保存与恢复哪些状态",
+        "url": "https://github.com/Lightning-AI/pytorch-lightning/blob/b845c449a89f72c78570462aa1a0d05d2f91a6b4/pytorch_lightning/trainer/connectors/checkpoint_connector.py",
+        "version": "449行全文；区分weights-only、完整状态、epoch边界与逐步重现"
+      },
+      {
+        "title": "GenEval的对象与属性条件评价",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/a3bf71c7c63f0c3bcb7ff67c67b1e7b1-Paper-Datasets_and_Benchmarks.pdf",
+        "version": "NeurIPS2023正式21页完整图文阅读；包含评分器误差、六任务和人工校准范围"
+      },
+      {
+        "title": "GenEval的数量、颜色与位置判定",
+        "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/evaluation/evaluate_images.py",
+        "version": "固定提交af4902f，292行全文；原纯判定函数有限核对，没有运行检测器或CLIP"
+      },
+      {
+        "title": "GenEval的逐图、逐提示与逐任务汇总",
+        "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/evaluation/summary_scores.py",
+        "version": "45行全文阅读，三个分母与缺失样本边界分开说明"
+      },
+      {
+        "title": "GenEval模板与计数要求的构造",
+        "url": "https://github.com/djghosh13/geneval/blob/af4902f24d3ca90ebbb446dd9891a59e0f82725f/prompts/create_prompts.py",
+        "version": "183行全文；553条metadata仅机器统计并人工读六个代表行，不称逐条通读"
+      },
+      {
+        "title": "FID的特征分布定义",
+        "url": "https://papers.neurips.cc/paper_files/paper/2017/file/8a1d694707eb0fefe65871369074926d-Paper.pdf",
+        "version": "沿用1612已读正式第5—7页的FID定义，其余正文与补充未通读"
+      },
+      {
+        "title": "图像缩放和保存方式怎样影响FID比较",
+        "url": "https://arxiv.org/pdf/2104.11222v3",
+        "version": "沿用1612已完整阅读的Clean-FID v3共15页，不重复计阅读或运行指标"
+      }
+    ],
+    "slug": "course/16-multimodal/latent-image-generation",
+    "link": "/zh-cn/course/16-multimodal/latent-image-generation",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/109-latent-image-generation/README.md"
   }
 ]

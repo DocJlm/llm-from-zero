@@ -1,21 +1,21 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1613六交互已验收）**：Goal active。父7560d2adb4365d4f5176963469d9a53977e48973，86c9e5洁净，上一第8节/六答案轮为progress。接收research/latent-image-interactions-acceptance-v1.json。整书未完成/未公开。
+> **最新续作定位（2026-10-18，1613正式章节完成）**：Goal active。父254ecd8e6fb6179667c92b875a36a2c57e13cb02，1bec68洁净，上一六交互轮为progress。接收research/latent-image-formal-acceptance-v1.json。整书未完成/未公开。
 >
-> **下一步从第4节继续全章复读**：1—3节51小节已复读，范围见reading/multimodal-latent-image-author-review-part1-v1.json；第4—8节、六答案的连续整章审阅和整体衔接仍待。然后正式1613与related接入、严格公式/链接、全站构建、本地整页公式/六交互/六答案/搜索/收藏/阅读恢复/手机验收。不要再制作已完成交互、重研B/C/D或重跑旧实验。完整模型按用户要求交付实验设计，不默认训练/下载权重/租GPU。
+> **下一步推进1614起的DiT/flow matching及后续多模态**：先看curriculum-multimodal与已有研究/Datawhale记录，按知识负载确定篇章及Lab110起的完整设计，再采用一手论文/源码制作；不重做1613或重跑旧算例。图像/视频生成、统一多模态、17编、家族专题、论文博客带读、Datawhale逐篇真实阅读和首版公开仍全部保留。默认无权重/图集下载、完整训练/GPU费用。
 >
-> 候选research/reading/multimodal-latent-image-course-candidate.md：8节141主小节+6答案+6交互，189697B/SHA0b7b9a211417141cea67999702bf7b407c52c4447e897a5cd327714048e61ac2。a02e86最终SFC/严格静态768公式/154显示/11表/38来源。六插入在1.2/1.5/3.9/4.12/5.10/8.17末尾；除维护注记与3.9一句修正，旧正文保持。3.9“两个误差之间并不偶然相等”改为“这两个误差并不相等，但有确定的比例关系。先看向量误差”，公式数值不改。
+> 正式docs/zh-cn/course/16-multimodal/latent-image-generation.md：8节141主小节+6完整答案+6解析交互，189535B/SHAb300c6d3272366c667cedea2312ebc7cfc9f4260d08574f5fa8835bbffa54d51。92b16d严格静态768公式/154显示/11表/38来源；formal由候选只移除制作注记，候选本轮末尾只更新维护状态。1612仅新增related，旧整文件SHA对应增加前；本批新身份168284B/SHA5c12bce8c647100f1f9fe592e04790d8febef2b134dbb1f0685ae178c09faa96。正式目录238内容+7导航。
 >
-> LatentImageLab.vue26986B/SHA4f6a1bac17aa016c84ffc4473c66ea2330f151fe4f92d6bb02ed71f9cdded941；utils/latent-image.mjs为纯解析，数据只导出四来源身份与B五参数。100d6a首轮Node11组通过，旧A121/材料11/B18/C修正15/D23均未重跑。4d2dd1控件30项含六JSON真剪贴板；d1a0b4四补核，24e8f5四最终布局/键盘通过。深灰字对比已修，浅色小蓝字5.37；全部mask输出未定义，坏G24累积不取整，成本实测保持null。
+> 作者全章复读在reading/multimodal-latent-image-author-review-full-v1.json，前三节片段SHA保持，a58ad3/9ba711/b331ee/2e4ab5/71eafb/fcc2f3/b68190读4—8与六答案。只补4.12交互另一组K/V说明、5.10 s对应γ与练习5用词、来源状态；没有新上游/Datawhale信用或独立审阅。1503—1514独立审阅11发现早已关闭，不重派、不扩16xx授权。
 >
-> output/playwright/latent1613保留32PNG，实际审31、最终采用15；初favicon404、首次End不横滚失败、v2/最终记录均保留，方向键实际三表横移。全组件截图用同宽高视口且仅隐藏fixture导航，另保留真实390×844视口。初构建379.92秒，最终358.31秒exit0，现有237内容+7导航，chunk提示保持，正式1613尚无。d91595关闭浏览器latent1613/核命令停Node30796，ccdc33exit1为主动停止；没有后台预览。
+> e30c39全站构建exit0，命令344.65秒，原chunk提示保留。output/playwright/latent1613-formal：84c90c布局5项/76实际横滚，8782f9交互9项含六JSON剪贴板，06dac7阅读5项含22px/收藏刷新/scrollY20000恢复/进度键盘回顶/1612往返/Lab109链接，9cf7a8搜索3项含正文“第三个键”跳4.12，5f5741目录9项全部通过。24张实际视口截图均已审，所有诊断空。ef5e6b关闭浏览器latent1613formal并核命令停预览Node23888，012b0aexit1来自主动停止，无后台预览。
 >
-> 作者复读d6571d第1节、bf1cc9/0fc7a1第2节、faed36第3节，未称全章/独立审阅。无新上游/论文/Datawhale信用。1503—1514独立审阅11发现已关闭，不重派、不扩16xx授权。
+> 六交互源组件26986B/SHA4f6a1bac17aa016c84ffc4473c66ea2330f151fe4f92d6bb02ed71f9cdded941，旧局部Node11组/控件30项/图审15图保持，不重复计。Lab109 A121旧检查、材料11、B18、C修正15、D23均有限；旧C浮点初失败/获取422、局部favicon与End横滚失败保持。完整实验执行器未实现，用户要求以设计交付，不将模型未运行误记为本章未接入。
 >
-> Lab109 B163/C35/D250全not_started/actual_results=null，完整执行器未实现。D53配置、21个B别名执行一次；222000完整登记更新含B99000、新增123000，诊断12584均预算。C资源定义closed而runtimefalse，旧c-bindings.pending历史不改；C浮点初失败/获取422保留。原创384图216/72/96，缓存CPU FP32/batch1/KL存μℓ再抽，训练global24；C推理50k/13000规范批，数组预算52019200000B、空间预留58294861824B均非实测。
+> Lab109 B163/C35/D250全not_started/actual_results=null，D runtimefalse、C门槛定义已闭合但实际未过。D53配置、21个B别名去重；222000完整登记含B99000、新123000，诊断12584均预算。原创384图216/72/96，缓存CPU FP32/batch1/KL存μℓ再抽；global24。C推理50k/13000规范批，数组52019200000B/空间预留58294861824B是预算。
 >
-> 新B/C指标环境按ENVIRONMENT_ADDENDUM用Python3.12系列/NumPy1.26.4，实际patch/wheel待门槛；旧3.13.7有限报告保持，C历史3.8.5/Torch1.7未验证。cin256-v2 f4/64²3/VQ8192×3/context512/classes1001，权重只HEAD1827378153B、正文0/SHA未知，无真实图集/特征器权重。Lab108 B60/C28/D102未启动/runtimefalse，旧Gloo失败与1612网页证据保持。
+> 新建B/C指标环境按ENVIRONMENT_ADDENDUM用Python3.12系列/NumPy1.26.4，实际patch/wheel待门槛；旧3.13.7有限报告保持，C历史3.8.5/Torch1.7未验证。cin256-v2 f4/64²3/VQ8192×3/context512/classes1001，权重仅HEAD1827378153B，正文0/SHA未知，无真实图集/特征器权重。Lab108 B60/C28/D102全未启动/runtimefalse，旧Gloo与1612网页失败保持。
 >
-> 090ca2核PRIVATE，持续私有commit/push。17方向、模型家族、原文带读、真实Datawhale逐篇阅读与完整首版公开目标保持；验收前不公开仓库/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
+> f1d35b核PRIVATE，每批持续commit/push；全书完整验收后才公开仓库/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
 
 下方保留历史迁移记录。
 
