@@ -2372,3 +2372,14 @@ dd2bc4/731b7a作者全文复读、a93575冻结前修订随机重复种子/恢复
 649ab5/2cdac4全文复读新增第8节，2aba8a/632a9b读六题；明确B固定验证矩阵、SGD教学参数与真实B不同、round/floor不同、子矩阵不是全部完成。e2468c v7严格静态通过：538公式116显示、23表、六details、2前置8关联5正文链接、零warning。90a86f答案核对40项通过，旧结果仅读回；新双点后验直接归一高斯似然，给定SGD/EMA用有理数，不是模型训练。见reading/multimodal-image-diffusion-section8-v1.md及image-diffusion-section8-acceptance-v1.json。
 
 旧271绑定文件保持，B60/C28/D102模型作业全未启动、C运行门槛仍false。正式1612/交互尚无，236内容+7导航/正式1611沿用旧验收，无build/browser、新代理、训练/权重/图集/云费用或公开。下一步交互、采用历史来源与旧Datawhale七图视觉缺口，再整章正式接入验收。其他多模态、17编、模型家族/原文精读、真实Datawhale阅读及完整首版公开范围保留，Goal active，持续私有commit/push。
+
+
+## 2026-10-17：1612七个交互与独立本地预览
+
+父943035e8ecb99ec0e696333bfc08e7e5fabdcf7f，70ff6f洁净，上一轮八节/六答案为progress。新增ImageDiffusionLab七模式与计算模块、11旧源只读导出，插候选2.5/3.2/4.9/5.10/6.16/7.7/8.17。除插入与维护注外正文保持；候选154686B/SHA6d6745fbc333dc10850cf6575527c477c209c48f5c8b5042ae1564d9a8a7d0a2，最终组件29366B/SHA0e8d169d74cd3ea3a2953132da98c4d265f80e5895dc6661528353e49f4b007b。
+
+766aa9首次JS18/18，a11e96最终v11静态538公式116显示/23表/34来源/七插入、Vue编译与链接零warning。独立tmp预览控件先五项后失败（滑块step取整），改step=any后8071d4为29项通过；补U-Net复位滚动/负零/暗色作用域，1d9062四项通过。visual-final六项布局/键盘通过；43截图中29实际图审，20最终采用，原导航遮挡与长元素截图视口问题保留，见reading/multimodal-image-diffusion-interactions-v1.md。
+
+全站构建初版306.00秒、最终263.71秒成功；236内容+7导航，大chunk提示保留。浏览器检查仅独立组件页，不代替正式1612整页/搜索/收藏/进度验收。e808e4关闭浏览器并核PID33448停本地预览，主动停止exit1不记页面失败。a7777c确认PRIVATE/main。本批无新上游全文/模型/权重/图集/训练/GPU/云费用/公开或新代理。
+
+接收image-diffusion-interactions-acceptance-v1.json，旧276绑定文件保持，B60/C28/D102完整作业未启动、C运行门槛false。下一步采用历史资料与旧Datawhale七图视觉缺口、整章复读/正式1612/网站验收；其余多模态、17编、模型家族、带读和完整公开范围不缩，Goal active，持续私有commit/push。
