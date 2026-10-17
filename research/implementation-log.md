@@ -2315,3 +2315,16 @@ Lab108 A_SPEC与a-inputs/a-reference为执行前材料：12正常/17拒绝，108
 第6节20小节覆盖尺度、时间抽样、MSE分母、优化/EMA、恢复/验证、DDPM与DDIM、正方差权重、时间列表、clip、随机流、ODE和完整实验记录。7c3c57/506b16/3aa7ae全文复读，9afa02静态v4六节65小节、392公式87显示/16表/17来源/3正文内链、零warning。候选88753B/SHA3caea723e7b30496c343f148b21260f0763439eaf87c1af8a31ed1ae090a6a32；16ffe2确认原1—5读者正文保持。intake顶端/进度表同步为当前六节，原逐批历史保留。
 
 详见multimodal-image-diffusion-ddim-primary-v1.md和image-diffusion-ddim-acceptance-v1.json。旧A1/U-Net/语音视频Lab及失败、94DDPM+3TF参考保持，无新代理/模型权重/数据集/训练/云费/公开；本批无site build/browser，236内容+7导航/正式1611沿用原验收。39eb05确认PRIVATE/main。下一步第7评价/排错及B/C/D完整实验设计，随后第8/六解答/交互/全章/正式1612；其余多模态、17编、家族、带读、Datawhale和最终全书公开范围不变，Goal active。
+
+
+## 2026-10-17：1612第7节与评价原始资料/有限反例
+
+父e61c7b11fc2d359c5b44806c25812d74dae51f92，9160be洁净，上一轮progress。TTUR正式12页只读5—7图文，Clean-FID v3全部15页、FID偏差v3全部12页图文读完；新全文2/局部1，不把取得39页说成全读。10源码/支持全文1011行+2局部695行，总1706；a5a93b记录42逐页/文件观察。固定TTUR ec6561000644ef798b4a358846b1aee481332045、Clean e88c4d6269a4bbf04c04deeb578475b57719acee。
+
+22原资产9879115B、82派生、12blob核对。4f6df4/4484fd首次取得后UTF8提取失败；e8258a严格UTF16修复也失败，5c2310修正初诊：9相邻代理对+2被$隔开的单元，不是10有效对。1f6818离线完成，保留原文本、两失败和两旧脚本，另立阅读副本9对合并/2可见占位，bd762f/8798cb按第3/5页原图核含义，无重下载、无猜字。失败范围见两个evaluation acquisition/recovery failure JSON。
+
+4f1452执行前冻结3作者文件、AST后首次评价反例算术exit0：17数值/结构比较、4拒绝通过，五产物；bfce2e只读完整结果。八点分布同均值/协方差使高斯距离0而经验W2平方1；平均批次距离15/7与全组自身0不同；M2合并、有限均值平方偏差与A/B覆盖分开。未执行图像FID/Inception/CLIP或上游代码。
+
+第7节19小节完成，562884/fcf48a/af1de0全文复读。初静态v5保留；仅把负值排错行限定为FID后，5cdf09最终v6七节84小节、427公式99显示/18表/26来源/5内链、零warning。候选114313B/SHA276e126e5d5f80223272a8fb041784785213fbe11f760b041379686f56a2770f。技术范围见multimodal-image-diffusion-evaluation-primary-v1.md；接收见image-diffusion-evaluation-acceptance-v1.json。
+
+无新Datawhale全文/代理/权重/数据集/训练/云费/公开，无site build/browser，236内容+7导航和正式1611保持；0200c5确认PRIVATE/main。下一步冻结B低维/原创小图完整合同，再完成C开放实现/D CPU至多GPU设计、第8/六完整答案/交互/正式1612，不重复旧有限算例。其余多模态/17编/家族/带读/真实Datawhale和最终完整公开范围不变，Goal active。

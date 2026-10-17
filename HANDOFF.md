@@ -1,21 +1,21 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17，1612第6节/DDIM）**：Goal active。父23b6615da69cc0e870b184d30fc99bff7beb46ab，afc892洁净。本轮候选六节65小节，正式1612仍无；236内容+7导航及正式1611沿用原验收。
+> **最新续作定位（2026-10-17，1612第7节评价）**：Goal active。父e61c7b11fc2d359c5b44806c25812d74dae51f92，9160be洁净。本轮候选七节84小节，正式1612仍无；236内容+7导航及正式1611沿用原验收。
 >
-> **下一步**先读research/image-diffusion-ddim-acceptance-v1.json及reading/multimodal-image-diffusion-ddim-primary-v1.md。继续第7节评价/排错，闭合B/C/D低维/小图/开放实现/CPU至多GPU的完整实验设计，再第8/六解答/交互/全章/正式页。不要重跑已完成A1、U-Net算表、DDIM标量算术、旧语音/视频Lab或指标。
+> **下一步**先读research/image-diffusion-evaluation-acceptance-v1.json及reading/multimodal-image-diffusion-evaluation-primary-v1.md。优先冻结B已知低维/原创小图的任务、数据/网络、优化/EMA/恢复、评价和预算，再完成C固定开放实现/D CPU至多GPU全部设计、第8/六完整解答/交互/整章正式接入。不重复A1/U-Net/DDIM/评价反例、旧语音视频Lab或指标；不默认下载权重/数据或跑云训练。
 >
-> DDIM采用arXiv2010.02502v4（2022-10-05），不是把摘要当正文；22页文字及原图全读，13图3表/编号至67公式。OpenReview入口出现验证页未绕过。固定作者代码e8df66cf02e457719930748b5c26e37e3126dfdd，11全文1244行（8Python1054+支持190）。15源10956259B/45派生，11blob SHA通过；33逐页/文件观察在ddim-v1-ledger。models/diffusion.py、自定义数据集实现、外链Notebook/视频/权重不在本次通读范围，新Datawhale全文0。
+> 候选research/reading/multimodal-image-diffusion-course-candidate.md为114313B/SHA276e126e5d5f80223272a8fb041784785213fbe11f760b041379686f56a2770f。第7节19小节覆盖FID定义/矩阵根/矩近似反例/参照与前处理/偏差/误差条/全局统计/IS-KID边界/复制/资源/排错；562884/fcf48a/af1de0全文作者复读。初v5保留，负值排错仅限定FID后5cdf09最终v6通过427公式99显示/18表/26来源/5内链/零warning。原1—6读者正文保持；非整章或独立代理验收。
 >
-> 原p2 Eq2下界方向、p14 Eq30/32/35系数不能照抄；用A=sqrt(a_s)−sqrt(1−a_s−sigma²)*sqrt(a_t/(1−a_t))重推gamma=A²(1−a_t)/(2sigma²a_t)。有限例gamma175/162，两路KL175/288。定理保留正方差/不共享参数条件，sigma0与实际共享U-Net不能混同。C1扩展联合与索引疑点保留，不作为已证明密度采用。实际denoising源使用当前状态。
+> 新评价阅读：TTUR正式12页仅5—7图文；Clean-FID arXiv2104.11222v3全部15页；FID偏差1911.07023v3全部12页。新全文2/局部1，30页实际图文。TTUR代码ec6561000644ef798b4a358846b1aee481332045，Clean e88c4d6269a4bbf04c04deeb578475b57719acee；10全文1011+2局部695=1706行。Clean fid.py只读1—344/507—570/576—602/645—724/896—1063；TTURLICENSE只1—12/201。42观察在evaluation-v1-ledger。没有底层Inception/CLIP模型阅读或运行。
 >
-> 7d0626冻结三个作者材料/脚本并AST后首次ddim_arithmetic.py，exit0：28数值/结构点、8预期拒绝，results/ddim-arithmetic-first-v1五文件，未执行上游/网络。report911B/SHA2af72e7b509f62d01def18c12b888c4758e582b00008a0d24f68a232e0f4a87d；result12950B/SHA46195f543877326cfba7b734d3b62ac8e2ad407a783441bbe27c7d88d7cffe3a。输入actual_results=null仍为事前材料，真实输出另存。eta0=.55与eta1去新噪声=.484375不同；clip约定.2/1.1，列表/批数只是表达式算术。
+> evaluation-v1取得22源9879115B、82派生、12blob SHA通过。4484fd首次UTF8解码失败，e8258a首次修复严格UTF16失败；5c2310确认9相邻有效代理对+2被$隔开的单元，纠正原10对初判。1f6818离线完成，无重下载；原all.txt101036B/SHA5cedda8095cf519e713691361c4e88e82288503bb4173b6726d96e2d4d4808e9不改，另立可读副本合并9对、两单元可见转义，按原图读，两个失败JSON/旧脚本保持。39页提取不等39页通读。
 >
-> 候选research/reading/multimodal-image-diffusion-course-candidate.md为88753B/SHA3caea723e7b30496c343f148b21260f0763439eaf87c1af8a31ed1ae090a6a32，原1—5读者正文保持。第6节20小节，7c3c57/506b16/3aa7ae全文作者复读；9afa02严格静态v4通过392公式87显示/16表/17来源/3内链/零warning。intake顶端表已同步当前状态，旧批次文字仍是历史。不是整章、独立代理或网站验收。
+> 4f1452冻结EVALUATION_ARITHMETIC/输入/脚本三个作者文件、AST后首次有限算术exit0，17比较/4拒绝，results/evaluation-arithmetic-first-v1五文件；bfce2e只读核实际结果。输入actual_results=null是事前材料，真实产物另存。两八点高斯距离0/经验W2平方1，平均批次距离15/7而全组0。不是图像FID、训练或模型质量实验。
 >
-> 先前U-Net算表见image-diffusion-unet-acceptance-v1.json：56abd4首次328语义条目/35,746,307参数、12skip/6attention；仅形状/整数，无TF图。先前A1见image-diffusion-a-run-acceptance-v1.json：cf680c12正常/17拒绝/1199字段点，961c50十CLI保护，6ec319保存结果独立积分。上述原冻结材料及首轮产物不重跑，真实失败保留。
+> 原DDIM第6节/22页全图文/11全文1244行/28比较8拒绝见image-diffusion-ddim-acceptance-v1.json；p14漏A²的权重修正与sigma0/共享参数条件保持。原U-Net35,746,307参数见unet-acceptance；A1十二正常十七拒绝/1199字段、十CLI保护/独立积分见a-run-acceptance。上述已接收有限程序与输出不重跑。
 >
-> DDPM原正式12+补充13页全图文、8全文1279+TPU wrapper361=1640行保持；diffusion_utils.py299行仍未读。94原DDPM资产/派生/辅助及3TF资产保持；TF GroupNorm只读1—16/159—391共249行，LICENSE未全文读。旧Datawhale两Notebook图片视觉缺口、Qwen视频20/42页不抹掉。正式1611为166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2；旧Lab106/107/D114未执行模型作业状态保持。
+> 原DDPM正式12+补13页全图文，8全文1279+TPU wrapper361=1640行；diffusion_utils.py299行仍未读。DDPM94+TF3+DDIM60=157原缓存身份保持；TFGroupNorm只读249行，LICENSE未全文。旧Datawhale两Notebook图片缺口、Qwen视频20/42页、Lab106/107失败与D114未执行模型作业保持。正式1611为166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2。
 >
-> HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不改。无新模型/数据集/训练/云费/代理/公开，无本批site build/browser。潜空间/流匹配、图像视频生成、统一多模态、17编/家族/带读/真实Datawhale及完整首版公开范围保持。旧1503—1514代理授权不外推16编。39eb05确认PRIVATE/main，持续私有commit/push，完整验收后才公开，Goal active。
+> HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不改。本批无新Datawhale全文/代理/权重/数据集/训练/云费/公开，无site build/browser。潜空间/流匹配、图像视频生成、统一多模态、17编/家族/带读/Datawhale与完整首版公开范围保持。旧1503—1514代理授权不外推16编。0200c5确认PRIVATE/main；持续私有commit/push，完整验收后才公开，Goal active。
 
 下方保留历史迁移记录。
 

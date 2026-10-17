@@ -1,6 +1,6 @@
 # Lab108：从给定噪声到图像扩散
 
-目前完成A1有限CPU算术、独立U-Net形状/参数算表和DDIM有限标量算术的首次运行。B/C/D低维与小图学习、开放模型以及CPU至多GPU完整实验设计仍待补齐；本目录不代表模型已经学会画图。
+目前完成A1有限CPU算术、独立U-Net形状/参数算表、DDIM标量算术和评价反例算术的首次运行。B/C/D低维与小图学习、开放模型以及CPU至多GPU完整实验设计仍待补齐；本目录不代表模型已经学会画图，也没有真实图像FID评测。
 
 配套候选：[从噪声到图片，扩散在学什么](../../research/reading/multimodal-image-diffusion-course-candidate.md)。来源范围：[DDPM原文及采用代码阅读](../../research/reading/multimodal-image-diffusion-ddpm-primary-v1.md)。正式1612尚未接入。
 
@@ -61,3 +61,17 @@ python -X utf8 labs/108-image-diffusion/ddim_arithmetic.py --out labs/108-image-
 ```
 
 本工具只接受既定标量合同，eta限制在[0,1]；没有定义任意形状的通用采样API。既有首轮输出可直接阅读，续作不需要再次运行。
+
+## 评价反例算术
+
+[EVALUATION_ARITHMETIC_V1.md](EVALUATION_ARITHMETIC_V1.md)与[输入/期望](evaluation-arithmetic-input-v1.json)先于执行固定。[evaluation_arithmetic.py](evaluation_arithmetic.py)用标准库计算一维统计与有限集合，不使用Inception/CLIP，不导入FID库或处理真实图片。
+
+[首次报告](results/evaluation-arithmetic-first-v1/report.json)17/17数值结构比较、4/4预期拒绝通过。[完整结果](results/evaluation-arithmetic-first-v1/result.json)保留：不同八点经验分布均值0/样本方差8/7相同，其高斯距离0而经验平方Wasserstein距离1；错误平均小批距离15/7与全组自身距离0不同；M2合并恢复方差8/7；均值平方偏差的穷举；A/B模式合法率1但覆盖1/2等反例。
+
+这些结果是教材给定数值的实际算术，不能被写成图片模型FID、生成质量或复制检测结果。对应来源/阅读缺口、两次PDF文本提取失败和离线恢复范围见[评价资料与审校](../../research/reading/multimodal-image-diffusion-evaluation-primary-v1.md)。需要自行复算时用新目录：
+
+```powershell
+python -X utf8 labs/108-image-diffusion/evaluation_arithmetic.py --out labs/108-image-diffusion/results/my-evaluation-arithmetic
+```
+
+首轮五文件与三个执行前材料保持；续作直接读取，不重复运行已接收的有限算例。
