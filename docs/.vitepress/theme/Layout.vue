@@ -2,12 +2,26 @@
 <script setup>
 import DefaultTheme from 'vitepress/theme'
 import { useData, withBase } from 'vitepress'
-import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
+// VitePress is pinned to 2.0.0-alpha.16. Recheck this theme composable on upgrade.
+import { useSidebarControl } from 'vitepress/dist/client/theme-default/composables/sidebar.js'
 import ReadingProgress from './components/ReadingProgress.vue'
 import RelatedReading from './components/RelatedReading.vue'
 import { getReadingStorage, readFavorites, writeFavorites } from './utils/readingLibrary.js'
 
 const { frontmatter } = useData()
+const { isOpen: sidebarOpen, close: closeSidebar } = useSidebarControl()
+function closeCurrentSidebarLink(event) {
+  if (!sidebarOpen.value || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  const link = event.target instanceof Element ? event.target.closest('#VPSidebarNav a[href]') : null
+  if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return
+  const destination = new URL(link.href)
+  if (destination.origin !== location.origin || destination.pathname !== location.pathname || destination.search !== location.search) return
+  // The default theme watches route.path, which does not change for this link.
+  // Preserve the router's normal anchor/scroll action; only dismiss the drawer.
+  closeSidebar()
+  if (event.detail === 0) nextTick(() => document.querySelector('button[aria-controls="VPSidebarNav"]')?.focus({ preventScroll: true }))
+}
 const fontSize = ref(17)
 const lineHeight = ref(1.85)
 const ready = ref(false)
@@ -66,7 +80,7 @@ watch([fontSize, lineHeight], () => { if (ready.value) apply() })
 </script>
 
 <template>
-  <DefaultTheme.Layout>
+  <DefaultTheme.Layout @click.capture="closeCurrentSidebarLink">
     <template #doc-before>
       <div class="reading-toolbar">
         <span v-if="frontmatter.part" class="part-label">{{ frontmatter.part }}</span>

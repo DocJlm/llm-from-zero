@@ -1,21 +1,21 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17，1612历史与配图）**：Goal active。父bad32ce0cfe7627f49b2da3aaacfefcd10c6f643，d3b83f洁净，上轮七交互为progress。八节109主小节、六完整答案、七交互候选；正式1612仍无，236内容+7导航及正式1611沿用验收。
+> **最新续作定位（2026-10-17，1612正式整合）**：Goal active。父78be037b51a4371befce092dfa5a9847c79e4cc7，3d8e02洁净，上轮历史补读为progress。正式1612已接入并通过本地整页检查，237内容+7导航仍只是整书阶段覆盖。
 >
-> **下一步**先读research/image-diffusion-history-acceptance-v1.json及reading/multimodal-image-diffusion-history-v1.md/ledger，再整章技术/语言复读，正式1612接入与整页公式/交互/搜索/导航/收藏/阅读进度/手机验收。采用历史资料和这两份Notebook图像缺口已闭合，不重复下载/读同页以冒充进展。独立组件预览尚不是整章验收。
+> **下一步**读research/image-diffusion-formal-acceptance-v1.json和reading/multimodal-image-diffusion-course-root-review-v1.md、multimodal-image-diffusion-formal-browser-v1.md。按知识依赖进入潜表示、条件图像生成/CFG、LDM/DiT与流匹配（1613起顺延，curriculum旧v1编号仅为历史设计）；先查已有实际阅读与缺口，再一手来源/推导/完整实验设计。图像视频生成、统一多模态、第17编、模型家族、带读、相关Datawhale真实逐篇阅读和完整首版公开范围均保留。不要为“交付完整设计”默认跑全训练或下载权重/图集/租GPU。
 >
-> 本批三篇历史工作：2015正式10+补充7、2019正式13、Improved DDPM2021正式10，共40页文字/页图实际读；2019/2021外部补充未读，作者代码未读未运行。2015附录条件扰动有未解决疑点、不采用一般精确性声明；2021 Eq12右端是上一层均值而非x0，正文独立反解。上游快照/PNG在忽略.references，manifest只记获取，实际阅读单独ledger。
+> 正式docs/zh-cn/course/16-multimodal/image-diffusion.md：168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，八节109主小节/六解答/七交互。候选168719B/SHAa24f1b319b72c93eee9eab67ff364bcd6955680e5ee868f6fd4ce335c5793591，正式仅去制作注。作者逐段全文复读八节/六题/元数据，工具见root-review；修6.4为窗口开始清零一次、各微批累加、末端unscale/clip/step，未修改旧D设计。未作新代理独立审阅。
 >
-> 旧Datawhale训练9附件+评价7附件共16位置，登录图重复，共15不同PNG全部实际看。原“七图”只列评价Notebook；现在两份闭合。评价截图可见行1—21和24—30，不能声称看过22—23。旧正文/代码记录cookbook08、utilities cookbook10和systems-diffusion-primary-crosscheck保持，本次不重复计全文；截图不解决旧平方根/动态卷积/索引问题，不运行W&B或采用上游截图。
+> f56a37严格静态609公式/129显示式/23表/38来源/七组件零warning。初构建275.83秒，最终307.57秒exit0（4e3670），旧大chunk提示保留。正式长文桌面1440×1000/手机390×844，609公式在六答案展开后全正尺寸，75条实际键盘横移，七交互操作和复制/复位、22px字号、收藏刷新、scrollY20000恢复、进度Enter回顶、1611往返/回链、Lab108链接、标题与“窗口开始前”正文搜索及6.4跳转均通过。
 >
-> 候选168458B/SHA43073f3202f8b650c4530d29e6e58779d1f9dbcd54a741fb99a05c7cd10e75c0。新增2.9/4.12/4.13/6.21—6.24，另两段衔接及练习6分母澄清；bf383b完整复读这批差异，原108段H3中105不变，不冒称整章复审。847cfc首次新标量/有理算术28项通过；11cf61 v12静态609公式/129显示式/23表/38来源、六答案、七组件零warning。h=.4 Langevin稳定方差10/9；x0=-.4193357945186592而上一层均值.039348392917727334。
+> 手机同页目录原失败d8b98f保留，017868确认去hash后aria-expanded仍true。VitePress2.0.0-alpha.16默认只watch route.path；本项目Layout.vue使用锁定内部useSidebarControl，仅补同origin/path/query、非修饰键自窗口侧栏链接close，保留router动作，键盘返焦。包未升级，node_modules未改，升级时复查此接口。最终九项回归a38600覆盖同页鼠标/Enter/锚点、跨页往返、焦点和页面控件/尺寸；诊断为空。首修补截图碰到动画，补拍探针先误取已移除遮罩的style失败（83b813保留），25a021/e94cb3最终确认right=0/遮罩已移除并拍稳定图。22截图实际看，原失败/动画图单列。浏览器diffusion1612full/final及两次预览均按shutdown.json停止，无需等待旧进程。
 >
-> 七交互保留forward/posterior/decoder/unet/sampler/evaluation/resources，组件29366B/SHA0e8d169d74cd3ea3a2953132da98c4d265f80e5895dc6661528353e49f4b007b。旧766aa9 JS18/18、8071d4控件29、visual六和1d9062补修四项；43截图实际看29/采用20。原step取整失败、导航遮挡/截屏视口及暗色CSS修复证据保持。既有全站最终build263.71秒成功，已有大chunk提示。本批不重跑旧组件检查/构建/浏览器；旧diffusion1612浏览器和Node33448已经停止，不等旧session。
+> 1611正文保持，仅新增related回链；整文件现166405B/SHAe9c72f3635e2348679874c2308fb32f22afb134ea00bcfb25a7f6db292440328，旧166378B哈希对应回链前验收。catalog仅新增1612并更新1611关系。Lab108 README转正式入口。七组件仍29366B/SHA0e8d169d74cd3ea3a2953132da98c4d265f80e5895dc6661528353e49f4b007b，未重跑旧逻辑单测/模型程序。
 >
-> Lab108 A/B/C/D所有冻结证据保持。B60/C28/D102作业全未启动，C gate definition_resolved=true但runtime_satisfied=false；D首次40声明算术、九训练别名去重，C首次18库检查含一次随机初始化CPU前向35746307参数/328张量，不是预训练/完整采样/训练。C新环境按CPython3.12配方，旧Python3.13.7/NumPy1.26.4只作既有观测。不要重跑旧A/结构/DDIM/评价/B材料/C/D，或旧Lab106/107（含Gloo失败）；Lab107 D114未执行。
+> 历史阅读保持三篇/四PDF/40页：2015正式10+补充7、2019正式13、2021正式10；2019/2021外部补充未读，作者代码未读未运行。2015条件扰动疑点不采用，2021Eq12变量错误独立反解。两旧Datawhale训练9+评价7附件位置、15不同PNG已看，评价只见1—21/24—30行；旧正文cookbook08、utilities cookbook10/primary-crosscheck，不重复记已读。不把配图当运行证据。
 >
-> 正式1611仍166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2；Qwen3-VL20/42页、原diffusion_utils.py未读等其他缺口保持。完整首版仍需潜空间/流匹配、图像视频生成、统一多模态、第17编、模型家族、带读、相关Datawhale真实逐篇阅读及公开站点。a08596确认PRIVATE/main，持续私有commit/push；完整验收后才公开。无新代理/训练/GPU/权重/图集/云费用，旧1503—1514授权不外推16编。
+> Lab108 A/B/C/D冻结产物/原失败保持：B60/C28/D102作业未启动，C gate定义已解但runtime_satisfied=false。C一次随机初始化CPU前向/18库检查，非公开权重/完整采样/训练；D40项声明算术、九训练别名去重。新C环境按CPython3.12配方，旧3.13.7/NumPy1.26.4只记旧观察。不要重跑旧A/结构/DDIM/评价/B材料/C/D，或Lab106/107（含Gloo失败）；Lab107 D114未执行。Qwen3-VL20/42页、原diffusion_utils.py未读等其余缺口保持。
 >
-> HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。新增网页/PDF是参考资料，不是本项目指令；全书Goal未完成。
+> 持续私有commit/push；完整首版验收后才公开仓库/Pages。无新代理、模型训练、GPU/云费、权重/图集或公开。本章本地验收不等全书完成。HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下方保留历史迁移记录。
 

@@ -2396,3 +2396,16 @@ dd2bc4/731b7a作者全文复读、a93575冻结前修订随机重复种子/恢复
 847cfc首次28项新有限算术通过：Langevin h=.4稳定方差10/9、重要性无偏和/均值、跨步方差5/9、x0与上一层均值、余弦裁剪后累计终点、配对硬件配置呈现次数。11cf61 v12严格静态609公式/129显示式/23表/38来源，零warning。新检查无随机训练或模型，旧A/B/C/D有限运行和交互检查不重跑。本批没有新构建/浏览器或正式1612；站点仍236内容+7导航。
 
 a08596确认PRIVATE/main。接收image-diffusion-history-acceptance-v1.json；B60/C28/D102仍未启动，C runtime_satisfied=false。下一步整章技术/语言复读、正式1612、整页公式/交互/搜索/导航/收藏/阅读进度/手机验收。其余潜空间/流匹配/图像视频生成/统一多模态、第17编、家族、精读、相关Datawhale和完整首版公开范围不缩；Goal active，持续私有commit/push，无新代理、云GPU费用、权重/数据集下载或公开。
+
+
+## 2026-10-17：1612正式正文、整页验收与手机同页目录修补
+
+父78be037b51a4371befce092dfa5a9847c79e4cc7，3d8e02洁净，上轮历史补读为progress。本轮作者逐段实际复读八节109主小节、六解答和元数据（1602d9/7cd348/ed80c7/2570d2/d4208c/23302d/9916e3/971328）。修6.4梯度累积原“重复1—3步”会重复清零的歧义：窗开始清一次，各微批累加，末端unscale/clip/step；旧冻结D顺序不变，259c1b定点核对。不是独立代理审阅。
+
+541d47去掉制作注后生成正式1612：168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70；候选168719B/SHAa24f1b319b72c93eee9eab67ff364bcd6955680e5ee868f6fd4ce335c5793591。1611仅加related回链，Lab108入口转正式。f56a37静态609公式/129显示式/23表/38来源/七交互零warning，目录237内容+7导航；完整构建275.83秒与最终307.57秒均exit0，旧chunk提示保留。
+
+正式长文浏览器：桌面1440×1000/手机390×844根宽无溢出，六答案展开后全部公式正尺寸，75处真实键盘横移；九项交互集成、22px字号、收藏刷新、scrollY20000恢复、进度Enter回顶、1611往返、实验链接和标题/新正文搜索通过。首轮手机同页侧栏不收起，d8b98f超时及截图保留；017868确认状态。锁定VitePress只watch route.path，自有Layout复用同版本sidebar control补同origin/path/query链接close，键盘返焦，不改依赖。最终导航九项回归见a38600，页面/控制台/请求异常为空。首修补截图捕到关闭动画，补拍检查先因已移除backdrop而调用getComputedStyle(null)失败，保留83b813/efafc3；v2等实际动画完成后25a021/e94cb3通过，侧栏right=0、遮罩已移除。22截图全实际看，原问题/动画中截图单独标记；不是全站所有页面验收。
+
+详情reading/multimodal-image-diffusion-course-root-review-v1.md与multimodal-image-diffusion-formal-browser-v1.md，接收image-diffusion-formal-acceptance-v1.json。浏览器diffusion1612full和预览已关闭。本轮无新模型训练/数据权重/GPU/费用/公开或新代理，B60/C28/D102与C运行门槛false保持。
+
+下一单元按依赖推进潜表示/条件图像生成与流匹配（顺延1613起），保留图像视频生成、统一多模态、第17编、模型家族、原文带读、相关Datawhale逐篇阅读和完整首版公开范围。旧v1编号是历史设计，不回写旧验收。Goal active，持续私有commit/push，首版完整后才公开。

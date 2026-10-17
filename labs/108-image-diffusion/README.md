@@ -2,7 +2,7 @@
 
 目前完成A1有限CPU算术、独立U-Net形状/参数算表、DDIM标量算术和评价反例算术的首次运行；B完整设计/原创材料、C固定开放实现设计/有限接口检查、D CPU至多GPU完整设计均已完成。本目录不代表模型已经学会画图，也没有真实图像FID评测。新建环境先读[环境补充说明](ENVIRONMENT_ADDENDUM_V1.md)，不要把旧报告中的观测版本直接当作安装配方。
 
-配套候选：[从噪声到图片，扩散在学什么](../../research/reading/multimodal-image-diffusion-course-candidate.md)。来源范围：[DDPM原文及采用代码阅读](../../research/reading/multimodal-image-diffusion-ddpm-primary-v1.md)。八节正文与六份完整解答已形成候选；七交互已实现并完成独立本地预览；采用资料缺口与整章审校待完成，正式1612尚未接入。
+配套正文：[从噪声到图片，扩散在学什么](../../docs/zh-cn/course/16-multimodal/image-diffusion.md)。来源范围：[DDPM原文及采用代码阅读](../../research/reading/multimodal-image-diffusion-ddpm-primary-v1.md)、[历史来源和旧笔记本配图](../../research/reading/multimodal-image-diffusion-history-v1.md)。八节正文、六份完整解答及七交互已完成作者整章复读，正式1612已接入源码；整页构建和浏览器检查见研究验收记录，不以源码接入代替网页验收。
 
 ## A1做了什么
 
@@ -98,7 +98,7 @@ python -X utf8 labs/108-image-diffusion/b_materials.py --out labs/108-image-diff
 
 [有限库检查合同](C_LIBRARY_PROBE_SPEC_V1.md)与[首次结果](results/c-library-first-v1/report.json)分开保存：18项检查通过，一次随机初始化CPU网络前向确认35,746,307参数/328张量和逐模块形状。没有训练或完整反向链。DDIM时间表目标不一致、截短DDPM末步噪声、clip和EMA的真实行为保存在[逐项检查](results/c-library-first-v1/checks.json)，不把这些有限检查当作模型质量验收。
 
-实际源码/许可阅读范围、取得清单与环境修正见[C研究记录](../../research/reading/multimodal-image-diffusion-c-open-v1.md)。D已补齐分布式/累积/恢复/资源门槛的定义，实际运行门槛仍未通过；下一步接入章节与交互。已保存首轮直接读取，无需重复执行。
+实际源码/许可阅读范围、取得清单与环境修正见[C研究记录](../../research/reading/multimodal-image-diffusion-c-open-v1.md)。D已补齐分布式/累积/恢复/资源门槛的定义，实际运行门槛仍未通过；章节和七交互已接入正式1612源码。已保存首轮直接读取，无需重复执行。
 
 ## D：CPU、单卡、多卡、累积与恢复
 
@@ -112,4 +112,4 @@ python -X utf8 labs/108-image-diffusion/b_materials.py --out labs/108-image-diff
 python -X utf8 labs/108-image-diffusion/d_verify_design.py --out labs/108-image-diffusion/results/my-d-design
 ```
 
-此命令只核声明与给定算术，不执行102作业。已有结果直接读取；第8节和六份完整答案已写入候选，七交互已插入候选并完成独立本地预览；下一步是采用资料核查和整章接入。
+此命令只核声明与给定算术，不执行102作业。已有结果直接读取；八节正文、六份完整答案及七交互已接入正式1612源码，采用资料补读和作者整章复读已完成。网站验收与模型执行分别记录，不能互相代替。

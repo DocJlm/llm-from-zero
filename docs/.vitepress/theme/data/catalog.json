@@ -12728,6 +12728,7 @@
       }
     ],
     "related": [
+      "course-image-diffusion",
       "course-audio-inputs",
       "course-speech-recognition",
       "course-visual-evidence-evaluation",
@@ -12912,5 +12913,238 @@
     "slug": "course/16-multimodal/video-time-evidence",
     "link": "/zh-cn/course/16-multimodal/video-time-evidence",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/107-video-time-evidence/README.md"
+  },
+  {
+    "id": "course-image-diffusion",
+    "title": "从噪声到图片，扩散在学什么",
+    "description": "用两种小图、一条两步加噪链和可手算的后验，追踪图像扩散的分布、训练目标与生成过程。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1612,
+    "prerequisites": [
+      {
+        "id": "course-image-inputs",
+        "title": "一张图片进来，程序实际读到了什么",
+        "link": "/zh-cn/course/16-multimodal/image-inputs"
+      },
+      {
+        "id": "course-random-variables-distributions",
+        "title": "随机变量与分布：平均多少，又会波动多少",
+        "link": "/zh-cn/course/03-math-ml/random-variables-and-distributions"
+      }
+    ],
+    "related": [
+      "course-probability-from-counts",
+      "course-logarithms-entropy-cross-entropy",
+      "course-linear-regression-gradient-descent",
+      "course-video-time-evidence",
+      "course-visual-sequences",
+      "course-training-memory-lifecycle",
+      "course-data-splits-generalization",
+      "course-evaluation-contamination"
+    ],
+    "goals": [
+      "区分生成一份新样本与恢复某份指定原件",
+      "推导逐步加噪与任意时间步的边缘分布",
+      "区分已知干净样本的后验和生成时的反向条件",
+      "解释噪声预测、变分目标与简化损失的关系",
+      "追踪模型输入、采样随机性、数据尺度与评价条件"
+    ],
+    "code": "labs/108-image-diffusion/README.md",
+    "sources": [
+      {
+        "title": "扩散生成框架的早期正式论文",
+        "url": "https://proceedings.mlr.press/v37/sohl-dickstein15.pdf",
+        "version": "ICML2015正式10页全部图文阅读；不能把小步极限推广为任意有限步精确反向核"
+      },
+      {
+        "title": "2015扩散论文的推导与实验补充",
+        "url": "https://proceedings.mlr.press/v37/sohl-dickstein15-supp.pdf",
+        "version": "同版7页全部图文阅读；附录C条件扰动公式的未解决疑点另记，不采用其一般精确性结论"
+      },
+      {
+        "title": "从多噪声尺度学习score",
+        "url": "https://papers.nips.cc/paper_files/paper/2019/file/3001ef257407d5a371a96dcd947c7d93-Paper.pdf",
+        "version": "NeurIPS2019正式13页全部图文阅读，外部补充附录未读；作者代码未执行"
+      },
+      {
+        "title": "Improved DDPM的方差、日程与时间抽样",
+        "url": "https://proceedings.mlr.press/v139/nichol21a/nichol21a.pdf",
+        "version": "ICML2021正式10页全部图文阅读，外部补充未读；Eq12印刷变量问题以独立代数核对"
+      },
+      {
+        "title": "DDPM正式论文",
+        "url": "https://papers.nips.cc/paper_files/paper/2020/file/4c5bcfec8584af0d967f1ab10179ca4b-Paper.pdf",
+        "version": "NeurIPS2020正式12页，正文、公式、图表及参考文献逐页阅读"
+      },
+      {
+        "title": "DDPM正式补充材料",
+        "url": "https://papers.nips.cc/paper_files/paper/2020/file/4c5bcfec8584af0d967f1ab10179ca4b-Supplemental.pdf",
+        "version": "同版补充13页，印刷页13—25，推导、实验条件和样例逐页阅读"
+      },
+      {
+        "title": "DDPM作者的加噪、后验、损失与采样实现",
+        "url": "https://github.com/hojonathanho/diffusion/blob/1e0dceb3b3495bbe19116a5e1b3596cd0706c543/diffusion_tf/diffusion_utils_2.py",
+        "version": "固定2020-06-22提交，347行完整静态阅读，未运行TensorFlow模型"
+      },
+      {
+        "title": "DDPM作者的U-Net实现",
+        "url": "https://github.com/hojonathanho/diffusion/blob/1e0dceb3b3495bbe19116a5e1b3596cd0706c543/diffusion_tf/models/unet.py",
+        "version": "同提交145行，另读nn.py；采用范围见研究台账"
+      },
+      {
+        "title": "DDPM无条件CIFAR10训练入口",
+        "url": "https://github.com/hojonathanho/diffusion/blob/1e0dceb3b3495bbe19116a5e1b3596cd0706c543/scripts/run_cifar.py",
+        "version": "同提交168行，数据、归一化、训练封装的采用范围另列，不等整仓运行"
+      },
+      {
+        "title": "DDPM的张量归约与时间嵌入",
+        "url": "https://github.com/hojonathanho/diffusion/blob/1e0dceb3b3495bbe19116a5e1b3596cd0706c543/diffusion_tf/nn.py",
+        "version": "同提交109行完整静态阅读；meanflat、参数初始化与sin/cos时间嵌入"
+      },
+      {
+        "title": "DDPM离散像素似然及优化辅助",
+        "url": "https://github.com/hojonathanho/diffusion/blob/1e0dceb3b3495bbe19116a5e1b3596cd0706c543/diffusion_tf/utils.py",
+        "version": "同提交203行完整静态阅读；CDF近似、概率下限、warmup、裁剪与EMA工具"
+      },
+      {
+        "title": "TensorFlow1.15的GroupNorm实现",
+        "url": "https://github.com/tensorflow/tensorflow/blob/590d6eef7e91a6a7392c8ffffb7b58f2e0c8bc6b/tensorflow/contrib/layers/python/layers/normalization.py",
+        "version": "固定v1.15.0提交；391行文件中读1—16和159—391，采用group_norm完整函数及文件头，其他函数未全文阅读"
+      },
+      {
+        "title": "DDIM原文与附录",
+        "url": "https://arxiv.org/abs/2010.02502v4",
+        "version": "2022-10-05修订版，ICLR2021工作；22页图文完整阅读，采用系数另作推导，原文笔误见研究记录"
+      },
+      {
+        "title": "DDIM作者的广义与大方差采样实现",
+        "url": "https://github.com/ermongroup/ddim/blob/e8df66cf02e457719930748b5c26e37e3126dfdd/functions/denoising.py",
+        "version": "固定提交67行全文静态阅读；未执行上游代码或读取模型权重"
+      },
+      {
+        "title": "DDIM训练、恢复和时间序列入口",
+        "url": "https://github.com/ermongroup/ddim/blob/e8df66cf02e457719930748b5c26e37e3126dfdd/runners/diffusion.py",
+        "version": "同提交384行全文；区分配置声明、实际调用与完整恢复所缺状态"
+      },
+      {
+        "title": "DDIM噪声损失的归约分母",
+        "url": "https://github.com/ermongroup/ddim/blob/e8df66cf02e457719930748b5c26e37e3126dfdd/functions/losses.py",
+        "version": "同提交20行全文；CHW求和、批次求平均"
+      },
+      {
+        "title": "DDIM的EMA影子参数",
+        "url": "https://github.com/ermongroup/ddim/blob/e8df66cf02e457719930748b5c26e37e3126dfdd/models/ema.py",
+        "version": "同提交49行全文；注册、更新、使用及状态保存"
+      },
+      {
+        "title": "DDIM作者仓库的CIFAR10配置",
+        "url": "https://github.com/ermongroup/ddim/blob/e8df66cf02e457719930748b5c26e37e3126dfdd/configs/cifar10.yml",
+        "version": "同提交50行全文；不是每个配置字段都被训练循环执行"
+      },
+      {
+        "title": "DDIM的数据变换",
+        "url": "https://github.com/ermongroup/ddim/blob/e8df66cf02e457719930748b5c26e37e3126dfdd/datasets/__init__.py",
+        "version": "同提交215行全文；采用CIFAR变换与尺度接口，未读该仓库所有自定义数据集实现"
+      },
+      {
+        "title": "DDIM的随机种子与命令行入口",
+        "url": "https://github.com/ermongroup/ddim/blob/e8df66cf02e457719930748b5c26e37e3126dfdd/main.py",
+        "version": "同提交232行全文；种子、输出目录行为与异常退出范围均静态核对"
+      },
+      {
+        "title": "DDIM的优化器构造",
+        "url": "https://github.com/ermongroup/ddim/blob/e8df66cf02e457719930748b5c26e37e3126dfdd/functions/__init__.py",
+        "version": "同提交15行全文；采用Adam参数与训练循环顺序"
+      },
+      {
+        "title": "FID最初的定义与实验口径",
+        "url": "https://papers.neurips.cc/paper_files/paper/2017/file/8a1d694707eb0fefe65871369074926d-Paper.pdf",
+        "version": "TTUR的NeurIPS2017正式12页论文，仅第5—7页图文实际阅读；不称GAN收敛全文或补充材料通读"
+      },
+      {
+        "title": "TTUR作者的FID实现",
+        "url": "https://github.com/bioinf-jku/TTUR/blob/ec6561000644ef798b4a358846b1aee481332045/fid.py",
+        "version": "固定提交334行全文静态读；统计、矩阵平方根和批处理边界，不执行TensorFlow或下载Inception"
+      },
+      {
+        "title": "Clean-FID的缩放与压缩研究",
+        "url": "https://arxiv.org/abs/2104.11222v3",
+        "version": "2022-01-21版15页正文/附录/参考文献全部图文阅读；库版本结论按原实验范围解释"
+      },
+      {
+        "title": "FID有限样本偏差与外推",
+        "url": "https://arxiv.org/abs/1911.07023v3",
+        "version": "2020-06-15版12页全部图文阅读；采用FID偏差和外推边界，不把全部IS推导视作已核无误"
+      },
+      {
+        "title": "Clean-FID的全局统计与文件夹入口",
+        "url": "https://github.com/GaParmar/clean-fid/blob/e88c4d6269a4bbf04c04deeb578475b57719acee/cleanfid/fid.py",
+        "version": "1063行中读1—344、507—570、576—602、645—724、896—1063共683行；其余未读，未运行指标"
+      },
+      {
+        "title": "Clean-FID的缩放选择",
+        "url": "https://github.com/GaParmar/clean-fid/blob/e88c4d6269a4bbf04c04deeb578475b57719acee/cleanfid/resize.py",
+        "version": "同提交125行全文静态读；PIL浮点逐通道与legacy模式"
+      },
+      {
+        "title": "Clean-FID的特征和参考统计身份",
+        "url": "https://github.com/GaParmar/clean-fid/blob/e88c4d6269a4bbf04c04deeb578475b57719acee/cleanfid/features.py",
+        "version": "同提交122行全文静态读；模式、模型、数据划分与统计文件名"
+      },
+      {
+        "title": "Clean-FID的Inception输入尺度",
+        "url": "https://github.com/GaParmar/clean-fid/blob/e88c4d6269a4bbf04c04deeb578475b57719acee/cleanfid/inception_torchscript.py",
+        "version": "同提交55行全文静态读；299尺寸与归一化；底层模型权重未取得或运行"
+      },
+      {
+        "title": "Clean-FID的图片加载与dtype路径",
+        "url": "https://github.com/GaParmar/clean-fid/blob/e88c4d6269a4bbf04c04deeb578475b57719acee/cleanfid/utils.py",
+        "version": "同提交62行全文静态读；RGB、uint8与float32输入的具体处理"
+      },
+      {
+        "title": "本章开放实现的UNet2DModel",
+        "url": "https://github.com/huggingface/diffusers/blob/b71269675ec1b85193107a691dd35c308e46f0a5/src/diffusers/models/unets/unet_2d.py",
+        "version": "Diffusers0.35.2固定提交，354行全文；包内同文件身份已核，另有随机初始化CPU前向证据"
+      },
+      {
+        "title": "本章采用版本的DDIM调度器",
+        "url": "https://github.com/huggingface/diffusers/blob/b71269675ec1b85193107a691dd35c308e46f0a5/src/diffusers/schedulers/scheduling_ddim.py",
+        "version": "同提交521行全文；时间列表与step目标、裁剪及末端行为另作有限库检查"
+      },
+      {
+        "title": "本章固定的无条件图像模型快照",
+        "url": "https://huggingface.co/google/ddpm-cifar10-32/tree/267b167dc01f0e4e61923ea244e8b988f84deb80",
+        "version": "五个配置与文字小文件已读；权重大小及LFS身份来自元数据，未加载预训练权重"
+      },
+      {
+        "title": "CIFAR作者的数据格式说明",
+        "url": "https://cave.cs.toronto.edu/kriz/cifar.html",
+        "version": "采用binary文件结构及原始训练测试划分；技术报告未全文阅读，图集未下载"
+      },
+      {
+        "title": "PyTorch的分布式梯度平均与no_sync",
+        "url": "https://docs.pytorch.org/docs/2.9/generated/torch.nn.parallel.DistributedDataParallel.html",
+        "version": "2.9文档采用段；构造同步、输入分工、梯度归约、累积和桶视图，非整页通读或多卡实跑"
+      },
+      {
+        "title": "AMP的累积与裁剪顺序",
+        "url": "https://docs.pytorch.org/docs/2.9/notes/amp_examples.html",
+        "version": "2.9文档采用段；另选读Torch2.9.1 GradScaler源码452行，未执行本章混合精度训练"
+      },
+      {
+        "title": "PyTorch的随机性与确定性边界",
+        "url": "https://docs.pytorch.org/docs/2.9/notes/randomness.html",
+        "version": "采用随机流、确定性算法与跨环境限制段，不承诺跨平台逐位一致"
+      },
+      {
+        "title": "CUDA计时与内存口径",
+        "url": "https://docs.pytorch.org/docs/2.9/notes/cuda.html",
+        "version": "2.9文档采用同步计时、allocated和reserved、精度控制部分，未据此虚构设备测量"
+      }
+    ],
+    "slug": "course/16-multimodal/image-diffusion",
+    "link": "/zh-cn/course/16-multimodal/image-diffusion",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/108-image-diffusion/README.md"
   }
 ]

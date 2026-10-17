@@ -13,6 +13,7 @@ prerequisites:
     title: 把像素排成序列：从局部计算到ViT
     link: /zh-cn/course/16-multimodal/visual-sequences
 related:
+  - course-image-diffusion
   - course-audio-inputs
   - course-speech-recognition
   - course-visual-evidence-evaluation
