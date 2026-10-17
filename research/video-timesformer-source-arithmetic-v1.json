@@ -1,0 +1,312 @@
+{
+  "scope": "Finite author source-based arithmetic for partial section5; not Lab C model acceptance",
+  "source_manifest": {
+    "path": "research/manifests/multimodal-video-timesformer-code-v1.json",
+    "bytes": 12930,
+    "sha256": "b6c06962753aa3a666f46ae4647bfff086b5d6190040dd6dae9b356fc8671363"
+  },
+  "source_assets_verified": 24,
+  "script": {
+    "path": "research/check-video-timesformer-source-arithmetic-v1.py",
+    "bytes": 5296,
+    "sha256": "d03b45e90bad92b1c28c7b755f4c426fa8b4fec02e3ea3f619b7769294a3e2e0"
+  },
+  "checks": [
+    {
+      "id": "S5-01-shapes",
+      "actual": [
+        6,
+        768,
+        [
+          8,
+          6,
+          8
+        ],
+        [
+          12,
+          4,
+          8
+        ],
+        [
+          2,
+          25,
+          8
+        ]
+      ],
+      "expected": [
+        6,
+        768,
+        [
+          8,
+          6,
+          8
+        ],
+        [
+          12,
+          4,
+          8
+        ],
+        [
+          2,
+          25,
+          8
+        ]
+      ],
+      "passed": true,
+      "scope": "Authored small tensor dimensions, not a model forward"
+    },
+    {
+      "id": "S5-02-index-map",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          10,
+          11,
+          12,
+          13
+        ],
+        [
+          100,
+          101,
+          102,
+          103
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          10,
+          11,
+          12,
+          13
+        ],
+        [
+          100,
+          101,
+          102,
+          103
+        ]
+      ],
+      "passed": true,
+      "scope": "Author-labelled indices; source rearrange expression motivates grouping, no einops execution"
+    },
+    {
+      "id": "S5-03-invariant-mean",
+      "actual": [
+        "14/3",
+        "14/3"
+      ],
+      "expected": [
+        "14/3",
+        "14/3"
+      ],
+      "passed": true,
+      "scope": "Finite illustration; general permutation result follows commutativity under independent frame features"
+    },
+    {
+      "id": "S5-04-joint-scores",
+      "actual": 2461761,
+      "expected": 2461761,
+      "passed": true,
+      "scope": "Per-video per-layer per-head score entries including CLS"
+    },
+    {
+      "id": "S5-05-divided-scores",
+      "actual": [
+        323016,
+        292
+      ],
+      "expected": [
+        323016,
+        292
+      ],
+      "passed": true,
+      "scope": "Temporal excludes CLS; spatial includes one CLS per frame"
+    },
+    {
+      "id": "S5-06-query-conventions",
+      "actual": [
+        205,
+        206
+      ],
+      "expected": [
+        205,
+        206
+      ],
+      "passed": true,
+      "scope": "Public code visual-query count versus paper convention; neither is runtime"
+    },
+    {
+      "id": "S5-07-aggregation-winners",
+      "actual": [
+        [
+          2.0,
+          0.0
+        ],
+        0,
+        1
+      ],
+      "expected": [
+        [
+          2.0,
+          0.0
+        ],
+        0,
+        1
+      ],
+      "passed": true,
+      "scope": "0=A,1=B; authored logits and two aggregation policies, no model predictions"
+    },
+    {
+      "id": "S5-08-probability-rounding",
+      "actual": [
+        0.9997,
+        0.0474,
+        0.0474,
+        0.3648
+      ],
+      "expected": [
+        0.9997,
+        0.0474,
+        0.0474,
+        0.3648
+      ],
+      "passed": true,
+      "scope": "Floating-point author softmax calculation"
+    },
+    {
+      "id": "S5-09-batch-fields",
+      "actual": [
+        64,
+        [
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            16
+          ]
+        ]
+      ],
+      "expected": [
+        64,
+        [
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            16
+          ]
+        ]
+      ],
+      "passed": true,
+      "scope": "Read exact YAML/default scalars; arithmetic only, no loader/DDP/training execution"
+    },
+    {
+      "id": "S5-10-partial-window",
+      "actual": [
+        [
+          8
+        ],
+        2
+      ],
+      "expected": [
+        [
+          8
+        ],
+        2
+      ],
+      "passed": true,
+      "scope": "Symbolic full-window update schedule; not real gradients or an optimizer run"
+    },
+    {
+      "id": "S5-11-nondivisible-target",
+      "actual": [
+        8,
+        64
+      ],
+      "expected": [
+        8,
+        64
+      ],
+      "passed": true,
+      "scope": "Floor-division consequence, not a 70-example update"
+    },
+    {
+      "id": "S5-12-temporal-view",
+      "actual": [
+        "0",
+        "255",
+        "372",
+        "627"
+      ],
+      "expected": [
+        "0",
+        "255",
+        "372",
+        "627"
+      ],
+      "passed": true,
+      "scope": "Source formula with specified inputs versus authored center policy; no decode"
+    },
+    {
+      "id": "S5-13-endpoint-grid",
+      "actual": [
+        0,
+        36,
+        72,
+        109,
+        145,
+        182,
+        218,
+        255
+      ],
+      "expected": [
+        0,
+        36,
+        72,
+        109,
+        145,
+        182,
+        218,
+        255
+      ],
+      "passed": true,
+      "scope": "Exact rational endpoint grid with truncation; not Torch linspace or PyAV execution"
+    }
+  ],
+  "probabilities": [
+    [
+      0.9996646498695336,
+      0.00033535013046647816
+    ],
+    [
+      0.04742587317756679,
+      0.9525741268224334
+    ],
+    [
+      0.04742587317756679,
+      0.9525741268224334
+    ]
+  ],
+  "mean_probability_A": 0.3648387987415557,
+  "score_entry_ratio": 7.621173564157813,
+  "passed": true,
+  "count": 13,
+  "upstream_modules_imported_or_executed": false,
+  "model_weights_loaded": false,
+  "original_media_rerun": false
+}

@@ -1,4 +1,16 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17，TimeSformer代码与5.1—5.11）**：Goal active。父bae19e4435ea1f5fc5f610140f38a87d3596f0f7由922473核洁净。官方代码固定a5ef29a7b7264baff199a30b3306ac27de901133，22文件5653行缓存，实际读2931行（11全文/7局部/4未读），不等于完整仓库通读或模型执行。新候选到5.11，现5节标题44小节，第5节仍缺掩码学习/现代视频语言模型。
+>
+> **下一步**读research/reading/multimodal-video-timesformer-code-v1.md、同名JSONL、video-timesformer-code-acceptance-v1.json。TimeSformer采用路径已经读过，不为恢复重读整仓库。继续固定VideoMAE及所选Qwen视频模型/处理器原文与代码，补第5节；然后第6—8节、Video-MME及定位/顺序协议、C有限实现检查、D完整CPU至多GPU设计、六答案/交互/全章与正式站点验收。原A/B不重跑。
+>
+> 时间注意力不带CLS；空间带CLS后平均更新；线性头给logits，测试默认sum直接累加，与论文/注释softmax平均不同。GLOBAL64结合8卡batch8是每卡1/累积8，4卡batch4累积16；尾窗无额外step。源码CLS的x[:B]、字符串模块初始化、保存结果重复labels、梯度None/日志样本数均仅为已定位疑点，未声称运行复现，C须给可核例子。
+>
+> 2d03f4首次13作者算术通过并核24源身份；无Torch/上游导入执行。5.1—5.11由a6bc28/6d884d分段复读，来源补接后静态v6为122公式35显示/8表4代码/9来源/零warning；候选56269B/SHA4367d650b438b544b95630c80b6e8963c5f488747772faa35abbfcded523e063。v5保留。源和许可只在.references，逐文件已读状态另存，采集not_read不回填。
+>
+> 94676采集会话由32c88a终态结束，无待轮询句柄。e427f7只查包元数据，einops/fvcore/av未找到；未安装、未下载权重、未运行模型/媒体/浏览器或GPU作业。旧A/B、论文15页、1610/69Lab106/Gloo失败与12558B历史尾保持。正式1611仍无，235+7站点不公开；无新16编代理。本批提交号以git/origin实际核实，完整整书范围继续。
+
+## 此前第4节与TimeSformer原文批次（历史记录）
+
 > **最新续作定位（2026-10-17，第4节与TimeSformer原文）**：Goal active。父4cb685cd3f89ab0d31f506a89869406871154f03由f2d6a9核洁净=origin/main且PRIVATE。本批视频候选增第4节九小节，现四节33小节；TimeSformer正式正文12页+补充3页图文读完并有15条具体台账，尚未读代码。正式1611仍无，站点235+7未构建。
 >
 > **下一步**读research/reading/multimodal-video-section4-review-v1.md、multimodal-video-timesformer-paper-v1.md及video-section4-paper-acceptance-v1.json。第4节已写完并作者复读，不为恢复重写或重跑A/B。先固定TimeSformer采用代码并核CLS/时间空间重排/位置插值/分类头/测试裁剪与batch口径，再读VideoMAE、实际Qwen视频处理器及Video-MME/定位顺序协议；接着写第5—8节、C有限实现检查/D完整CPU至多GPU设计、六答案、交互与全章/正式站点验收。
