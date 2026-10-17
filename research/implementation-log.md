@@ -2559,3 +2559,14 @@ eac40a取得两1000条类别表后Git0.4.3引用422，原失败保留；f38df6�
 e0b432/ed8f08全文自审C规格，1544ec修C02隐含真实数据依赖并冻结21源。163dcb首轮噪声表绝对1e-17容差失败，e38c14终态；c995ac确认最大差1.0408340855860843e-17。6c4bae另冻结v2，8b0699修正尺度容差并拒错误beta表后15项通过，12产物；原协议/失败不改。只运行手工ClassEmbedder512512参数与旧预处理小数组/调度，没有完整LDM/权重/采样/训练/FID/GPU。a7b010审阅15项结果，长数组机器核。
 
 接收latent-image-c-design-acceptance-v1.json，573旧绑定保持；软件MIT原文三份和来源说明加入，THIRD_PARTY_NOTICES补记，不将软件许可套权重/数据。8a9f5a核PRIVATE，docs未改，无build/browser/论文/Datawhale新信用/独立代理。B163/A121/384图及前七节候选保持，Lab108与旧失败保持。下一步D完整资源/分布式/恢复与C跨表门槛，再第8节/六答案/交互/正式1613；全书goal active。
+
+
+## 2026-10-18：Lab109 D分工与资源恢复设计
+
+父c0ed439e9c0fd201f5c505c0061c09092c627039，f47585洁净/HEAD=origin/main，上轮C为progress。固定53训练配置、250作业；21完整训练登记是B别名，只算一次。222000登记更新中99000已有B、新增123000；诊断12584，均未执行。C门槛definition_resolved=true、runtime_satisfied=false，旧c-bindings历史pending不改。
+
+146d5c取得5官方文档/源，714942实际选读Torch1.7两函数78行；此前Torch2.9/Lightning/环境记录复用不重复计。补正B与C指标新建环境为NumPy1.26.4支持的Python3.12系列，实际patch/wheel仍需运行门槛，旧3.13.7观测报告保持；C历史环境不变。
+
+6f1069/a90ad4全文作者自审D规格/环境补充，冻前明确world1未包装本体、双优化器D real/fake合批一次forward，以及C独立进程不建训练梯度组。d1b323冻结13源，9ef160首次23项纯标准库检查通过、13产物；0366f5全文读报告。452节点跨表图无环，C50k/13000批分片/尾批保持，缓存variance49/3对错误27/4、双优化器新fake2119/8000对旧11/40和半轮恢复拒绝为手算证据，没有Torch/模型/进程组/GPU。
+
+接收latent-image-d-design-acceptance-v1.json，612旧绑定保持。caa761核PRIVATE，候选/正式docs未改、无build/browser/独立代理/论文/Datawhale新增。Lab109 A证据与B/C/D设计齐备，完整执行器未实现、B163/C35/D250全未启动；下一步A读者入口、第8节/六答案/交互/正式1613。旧Lab108与失败保持，全书范围不变，goal active。

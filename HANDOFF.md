@@ -1,21 +1,23 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，Lab109 C主规格）**：Goal active。父79ccda5442c21109b5fe1115e83ad99d90634bed，0f8350洁净且HEAD=origin/main，上轮B有实际进展。本批接收research/latent-image-c-design-acceptance-v1.json。整书未完成/未公开。
+> **最新续作定位（2026-10-18，Lab109 D已完成设计）**：Goal active。父c0ed439e9c0fd201f5c505c0061c09092c627039，f47585洁净/HEAD=origin/main，上轮C为progress。接收research/latent-image-d-design-acceptance-v1.json。整书未完成/未公开。
 >
-> **下一步直接做D**：读Lab109 B_SPEC/C_SPEC、b/c-design/plan/bindings和research/reading/multimodal-latent-image-c-open-v1.md。B163与C35模型作业均未启动，主设计已固定。D闭合CPU/单GPU/DDP训练、全局分母/累积/AMP/EMA时钟、冻结AE缓存、恢复与资源；C独立样本多GPU分片/解码/指标/磁盘，并定义D-C-inference-resource-preflight。用新绑定说明补齐设计，不伪造运行通过。然后A读者入口、第8节、六答案、交互/正式1613。
+> **下一步直接回正文**：Lab109 A证据索引/B/C/D分层设计齐备，整理A读者入口，然后写1613第8节与六题完整推导答案，再交互/全章复读/严格公式链接/构建/本地网页验收和正式接入。不要再重做已定实验方案、重跑旧检查或扩成无关源码审计。完整模型执行仍按用户要求作为设计交付，默认不训练/下载权重/租GPU。
 >
-> C固定LDM a506df5756472e2ebaf9078affdde2c4f1502cd4的cin256-v2：f4、64²3连续潜、VQ8192×3、context512、1001类含null1000；scale1/use_ema=false，公开权重是否EMA导出和空条件训练概率仍未知。与cin.zip的f8/分类器路径分开。d0f217 HEAD200/1827378153B/ETag6ceb93e9-5db6bed07cb6f，只读头，权重正文0字节、实际SHA未知。环境/数据/特征器/完整模型仍未验证，runtime_satisfied=false。
+> D_SPEC、d-profiles/plan/bindings固定53训练配置和250作业；35FP32+18混合、B五/C四环境，global24。21完整学习登记是B别名共享一次实际运行；222000登记更新含已有B99000，新增123000，诊断12584。C的D-C-inference-resource-preflight定义闭合，runtime_satisfied/all_reports_passed保持false；旧c-bindings.pending是历史，原文件不改。
 >
-> eac40a两类别表取得后Git0.4.3引用422，原manifest complete=false及失败记录保持；f38df6使用PyPI sdist3172871B/SHA358318cc2f8b5ef5a2cb9834d751172cc4c64fa1ef9c8ed9bb9a0ac7afa25b87，101成员只展开3文件未安装。Alb许可21行全文、两代码158行选读，类别各1000机器解析/各4条人工读。短边OpenCV线性、最近偶数取整和中心crop已核，非LSUN/PILbicubic。旧LDM/taming/评价阅读不重计。
+> 训练按全局发生槽分片；推理按完整规范批分片，C50000保留13000批/每类尾批2，原eta0消耗设备RNG按batch身份固定。缓存CPU FP32/batch1，KL存μ/ℓ并重抽；设备比较diff使用B规范缓存。双优化器诊断G=VQ-first、D101281参数，前4循环无D、24循环G24/D20，G更新后重算fake，D real/fake合批一次forward；仅整轮提交，FP32不推广混合精度原子性。
 >
-> 1544ec冻结v1；163dcb第8项噪声表容差失败，e38c14确认exit1，c995ac差1.0408340855860843e-17；原script/freeze/report保持。6c4bae冻结v2，8b0699按尺度float64容差且拒错误schedule后15项通过，12产物在results/c-design-v2。只手工ClassEmbedder512512参数(5,1,512)前向/非法索引、具体DDIM表及小数组预处理；未构造完整LDM、未读checkpoint、无optimizer/模型采样/真实FID/GPU。当前Torch2.9.1+cpu/OpenCV4.12，不称原旧环境复现。
+> d1b323冻结13源/SHAbe40b8b1a8e665e86948de90e4ee7b8284e833bdfacccea2cafd3d9687694d7b；9ef160首轮23项纯标准库核对通过，13产物在results/d-design-first-v1。452节点跨表图无环、21别名去重；variance49/3对错误27/4、新fake的φ2119/8000对旧11/40、半循环检查点拒绝都是手算/声明证据。没有Torch导入、模型、optimizer、进程组或CUDA。6f1069/a90ad4全文自审，0366f5读报告/最终双优化器段，无独立审阅。
 >
-> C35作业含Notebook24、18诊断、6个50000、重建/恢复/CPU/终点/人工条件审查。生成301376、重建50400、NFE112725280、API19533360、人工6312×2皆计划；50000原始图39.32GB，必须在D纳入存储预算。原采样最后a_prev=abar[0]、eta0耗随机流保持；CPU移植与a_prev=1修改独立。e0b432/ed8f08全文自审，a7b010读15结果；无独立代理。
+> ENVIRONMENT_ADDENDUM修正新建B与C指标器为Python3.12系列/NumPy1.26.4，实际patch/wheel需D01；旧3.13.7观测报告保持，C历史3.8.5/Torch1.7不变。146d5c取得5文档/源，714942只新读Torch1.7 set_deterministic328—400/is_deterministic402—406共78行；旧Torch2.9/Lightning/环境证据不重复信用。
 >
-> 原B四路线163作业/18设计检查、A121旧检查、384图216/72/96及11材料检查保持，未重跑。前七节123小节仍151804B/SHA4aef497e88df67e3807592083ddd3daec27e34e62613f0698f6a0d30d5b4133f；c574bf静态593公式/130显示式/10表/38来源。第8节/六答案/交互/正式接入仍待；正式237内容+7导航，旧1612构建/网页及失败证据保持。
+> C35作业和15修正后有限检查保持，原容差失败及获取422保留；cin256-v2 f4/64²3/VQ8192×3/context512/classes1001，权重只HEAD1827378153B、正文0字节/SHA未知，完整环境/权重/图集/特征器均未验证。C单个50k输出原数组预算52019200000B，D预留58294861824B，实际空间/峰值不编造。B163/18检查、A121旧检查、384图216/72/96及11材料检查均保持，未重跑。
 >
-> 全部历史阅读按ledger保留：GenEval21页/7文件888行、LDM47、VAE/CFG各14、VQ47、LPIPS14、ADM45；TTUR只5—7页，implementation34/34文字已读，execution13全文3679行/2部分589行。不要再全面审计已读/未采用代码。Lab108 B60/C28/D102未启动、C门槛false，旧Gloo失败不改。
+> 前七节123小节仍151804B/SHA4aef497e88df67e3807592083ddd3daec27e34e62613f0698f6a0d30d5b4133f；c574bf静态593公式/130显示式/10表/38来源。第8节/六答案/交互/正式接入未完成；正式237内容+7导航，1612旧构建/网页/失败证据保持。本批docs未改，无build/browser。
 >
-> 本批三份MIT原字节许可与C_SOURCES、THIRD_PARTY_NOTICES已补；不把软件许可套到独立权重/数据。8a9f5a核PRIVATE，持续私有commit/push。无新论文/Datawhale信用、build/browser/代理；1503—1514审阅已完成11发现关闭，旧授权不扩16xx。17方向/家族/带读/真实Datawhale/最终公开范围全部保持。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
+> 历史阅读按ledger：GenEval21页与7文件888行、LDM47、VAE/CFG各14、VQ47、LPIPS14、ADM45；TTUR只5—7页；implementation34/34文字、execution13全文3679行/2部分589行。Lab108 B60/C28/D102未启动且门槛false，旧Gloo失败保持。1503—1514独立审阅已完成11发现关闭，授权不扩16xx。
+>
+> caa761核PRIVATE，持续私有commit/push；本批无新论文/Datawhale信用/代理或云费。17方向、模型家族、原文带读、真实Datawhale逐篇阅读及全首版公开全部保持。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
 
 下方保留历史迁移记录。
 

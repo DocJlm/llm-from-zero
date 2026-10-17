@@ -1,6 +1,6 @@
 # Lab109：潜表示与条件图像生成
 
-目前已固定原创图形输入、划分、评分合同、A层既有算例索引、B层四路线完整设计，以及C层原始LDM复现规格。D多GPU与恢复规格仍在编写，C的跨D资源门槛尚待闭合；完整模型训练和采样均未执行，也没有完整实验执行器。
+目前已固定原创图形输入、划分、评分合同、A层既有算例索引，以及B/C/D的分层实验设计。D已补齐C跨表资源门槛的定义，实际运行门槛仍未通过；完整模型训练和采样均未执行，也没有完整实验执行器。新建环境先读[版本补充说明](ENVIRONMENT_ADDENDUM_V1.md)，旧运行报告的观测版本不直接充当安装配方。
 
 配套章节目前是[1613候选正文](../../research/reading/multimodal-latent-image-course-candidate.md)，尚未接入正式课程。先读[原创材料规格](B_INPUTS_V1.md)和[既有算例范围](A_SCOPE_V1.md)。新材料是按整数规则画出的32×32图形，不是生成模型输出。
 
@@ -47,3 +47,15 @@ python -X utf8 labs/109-latent-image-generation/c_verify_design_v2.py --out labs
 ```
 
 该命令不会获取checkpoint或运行35作业。已有报告可直接读取；[研究与阅读记录](../../research/reading/multimodal-latent-image-c-open-v1.md)区分实际选读、获取失败、局部检查与未执行项。
+
+## D：多阶段、分布式与恢复
+
+[D_SPEC_V1.md](D_SPEC_V1.md)固定53个训练配置和[250个作业](d-plan-v1.json)，覆盖全局批量/累积、FP32/BF16/FP16、EMA/缓存、双优化器顺序、完整检查点、激活重算，以及保持规范批次的多GPU推理。[跨表绑定](d-bindings-v1.json)将21个完整训练登记映射到B，执行一次、计数一次；C门槛definition_resolved=true，runtime_satisfied=false。旧C绑定中的pending是当时状态，原文件保持。
+
+[首轮有限报告](results/d-design-first-v1/report.json)23项通过，包含452节点跨表依赖、槽位/尾批分配、预算去重和有理数反例。缓存方差合并得到49/3，错误平均分片方差是27/4；先更新生成器再重算fake会改变判别器的下一次更新。它们是有限算术，没有Torch导入、模型训练、进程组、GPU、显存或吞吐实测。
+
+```powershell
+python -X utf8 labs/109-latent-image-generation/d_verify_design.py --out labs/109-latent-image-generation/results/my-d-design
+```
+
+此命令只核设计并写入新目录，不启动250作业。实际完整实验由读者按已定义问题与资源显式选择，当前全部保留not_started。接收和阅读范围见[D研究记录](../../research/reading/multimodal-latent-image-d-resources-v1.md)。接下来整理A读者入口，将实验写回第8节并完成六份答案、交互和正式章节。

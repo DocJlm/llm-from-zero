@@ -1,0 +1,418 @@
+{
+  "started_at": "2026-10-17T20:27:52.370329+00:00",
+  "environment": {
+    "python": "3.13.7",
+    "stdlib_only": true
+  },
+  "source_freeze": {
+    "path": "research/latent-image-d-design-freeze-v1.json",
+    "bytes": 2603,
+    "sha256": "be40b8b1a8e665e86948de90e4ee7b8284e833bdfacccea2cafd3d9687694d7b"
+  },
+  "checks": [
+    {
+      "name": "53 profiles preserve specified precision/device coverage",
+      "passed": true
+    },
+    {
+      "name": "every profile retains global batch24",
+      "passed": true
+    },
+    {
+      "name": "all250 jobs and B/C states remain unstarted",
+      "passed": true,
+      "groups": {
+        "D01": 9,
+        "D02": 35,
+        "D03": 53,
+        "D05": 53,
+        "D04": 18,
+        "D06": 48,
+        "D07": 20,
+        "D08": 9,
+        "D09": 3,
+        "D10": 2
+      }
+    },
+    {
+      "name": "internal250-job graph is acyclic",
+      "passed": true
+    },
+    {
+      "name": "B/C/D aliases and C gate have no cross-table dependency cycle",
+      "passed": true,
+      "nodes": 452
+    },
+    {
+      "name": "five topologies give every global occurrence exactly one owner",
+      "passed": true,
+      "topologies": [
+        "B-cpu1",
+        "B-cpu2",
+        "B-gpu1",
+        "B-gpu2",
+        "B-gpu4"
+      ]
+    },
+    {
+      "name": "data replacement duplicates do not imply ownership duplicates",
+      "passed": true,
+      "authored_source_ids": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2
+      ],
+      "unique_occurrences": 24
+    },
+    {
+      "name": "21 full-training aliases resolve to matching existing B jobs",
+      "passed": true,
+      "canonical_jobs": [
+        "AT-AE-101",
+        "AT-AE-202",
+        "AT-AE-303",
+        "AT-KL-101",
+        "AT-KL-202",
+        "AT-KL-303",
+        "AT-VQ-101",
+        "AT-VQ-202",
+        "AT-VQ-303",
+        "DT-PIX-101",
+        "DT-PIX-202",
+        "DT-PIX-303",
+        "DT-AE-101",
+        "DT-AE-202",
+        "DT-AE-303",
+        "DT-KL-101",
+        "DT-KL-202",
+        "DT-KL-303",
+        "DT-VQ-101",
+        "DT-VQ-202",
+        "DT-VQ-303"
+      ]
+    },
+    {
+      "name": "full budgets count shared work once",
+      "passed": true,
+      "registered": 222000,
+      "already_registered_in_B": 99000,
+      "additional": 123000,
+      "presentations": 5328000
+    },
+    {
+      "name": "new complete-run quality slots are explicit",
+      "passed": true,
+      "new_reconstruction": 12672,
+      "new_generation": 43008
+    },
+    {
+      "name": "diagnostic budgets separate dual-optimizer phases",
+      "passed": true,
+      "single_optimizer_updates": 12320,
+      "dual_optimizer_updates": 264,
+      "total": 12584
+    },
+    {
+      "name": "inference repeats and warmup are separate from quality samples",
+      "passed": true,
+      "totals": {
+        "measurement_slots": 148224,
+        "branch_example_evals": 18951168,
+        "forward_API_calls": 304512,
+        "warmup_API_calls": 1200
+      }
+    },
+    {
+      "name": "diagnostic inference preserves canonical batch membership",
+      "passed": true
+    },
+    {
+      "name": "full C per-class tail batches survive every replica count",
+      "passed": true,
+      "ownership": {
+        "1": {
+          "slots": [
+            50000
+          ],
+          "batches": [
+            13000
+          ],
+          "tail_batches": [
+            1000
+          ]
+        },
+        "2": {
+          "slots": [
+            25000,
+            25000
+          ],
+          "batches": [
+            6500,
+            6500
+          ],
+          "tail_batches": [
+            500,
+            500
+          ]
+        },
+        "4": {
+          "slots": [
+            12500,
+            12500,
+            12500,
+            12500
+          ],
+          "batches": [
+            3250,
+            3250,
+            3250,
+            3250
+          ],
+          "tail_batches": [
+            250,
+            250,
+            250,
+            250
+          ]
+        }
+      }
+    },
+    {
+      "name": "C device seed identity follows batch rather than owner rank",
+      "passed": true,
+      "batch_id": 14,
+      "owner_world2": 0,
+      "owner_world4": 2,
+      "device_seed": 1425313866409963330,
+      "boundary": "hash mapping only, no device RNG calls"
+    },
+    {
+      "name": "posterior cache moments merge with counts and between-shard means",
+      "passed": true,
+      "mean": "5",
+      "second": "124/3",
+      "variance": "49/3",
+      "wrong_average_variance": "27/4"
+    },
+    {
+      "name": "dual-optimizer fake recomputation changes the second update",
+      "passed": true,
+      "theta_after_G": "281/400",
+      "phi_with_new_fake": "2119/8000",
+      "phi_with_stale_fake": "11/40",
+      "boundary": "authored scalar hinge arithmetic, not neural training"
+    },
+    {
+      "name": "dual clocks reject a half-cycle checkpoint",
+      "passed": true,
+      "at_cycle7": {
+        "committed_cycle": 7,
+        "G_steps": 7,
+        "D_steps": 3,
+        "phase": "committed"
+      },
+      "rejected": {
+        "committed_cycle": 8,
+        "G_steps": 8,
+        "D_steps": 3,
+        "phase": "after_G_before_D"
+      },
+      "last": {
+        "committed_cycle": 24,
+        "G_steps": 24,
+        "D_steps": 20,
+        "phase": "committed"
+      }
+    },
+    {
+      "name": "new discriminator shape and parameter arithmetic agree",
+      "passed": true,
+      "parameters": 101281,
+      "spatial_path": [
+        16,
+        8,
+        7,
+        6
+      ],
+      "model_constructed": false
+    },
+    {
+      "name": "state and ring accounting does not pretend to measure memory",
+      "passed": true,
+      "resources": {
+        "AE-first": {
+          "parameters": 449095,
+          "dense_training_state_bytes": 7185520,
+          "parameter_bytes": 1796380,
+          "ideal_ring_send_world2": 1796380,
+          "ideal_ring_send_world4": 2694570,
+          "measured_peak_memory": null,
+          "actual_network_bytes": null
+        },
+        "KL-first": {
+          "parameters": 449355,
+          "dense_training_state_bytes": 7189680,
+          "parameter_bytes": 1797420,
+          "ideal_ring_send_world2": 1797420,
+          "ideal_ring_send_world4": 2696130,
+          "measured_peak_memory": null,
+          "actual_network_bytes": null
+        },
+        "VQ-first": {
+          "parameters": 449351,
+          "dense_training_state_bytes": 7189616,
+          "parameter_bytes": 1797404,
+          "ideal_ring_send_world2": 1797404,
+          "ideal_ring_send_world4": 2696106,
+          "measured_peak_memory": null,
+          "actual_network_bytes": null
+        },
+        "PIX-diff": {
+          "parameters": 267523,
+          "dense_training_state_bytes": 5350460,
+          "parameter_bytes": 1070092,
+          "ideal_ring_send_world2": 1070092,
+          "ideal_ring_send_world4": 1605138,
+          "measured_peak_memory": null,
+          "actual_network_bytes": null
+        },
+        "AE-diff": {
+          "parameters": 268100,
+          "dense_training_state_bytes": 5362000,
+          "parameter_bytes": 1072400,
+          "ideal_ring_send_world2": 1072400,
+          "ideal_ring_send_world4": 1608600,
+          "measured_peak_memory": null,
+          "actual_network_bytes": null
+        },
+        "KL-diff": {
+          "parameters": 268100,
+          "dense_training_state_bytes": 5362000,
+          "parameter_bytes": 1072400,
+          "ideal_ring_send_world2": 1072400,
+          "ideal_ring_send_world4": 1608600,
+          "measured_peak_memory": null,
+          "actual_network_bytes": null
+        },
+        "VQ-diff": {
+          "parameters": 268100,
+          "dense_training_state_bytes": 5362000,
+          "parameter_bytes": 1072400,
+          "ideal_ring_send_world2": 1072400,
+          "ideal_ring_send_world4": 1608600,
+          "measured_peak_memory": null,
+          "actual_network_bytes": null
+        }
+      }
+    },
+    {
+      "name": "C large-output reserve includes latent and feature storage",
+      "passed": true,
+      "array_budget": 52019200000,
+      "free_space_requirement": 58294861824,
+      "actual_free_space": null
+    },
+    {
+      "name": "C gate definition is closed while execution remains false",
+      "passed": true
+    },
+    {
+      "name": "new B and C feature environment target is compatible-series metadata only",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "model_runs": 0,
+  "optimizer_steps": 0,
+  "process_groups_started": 0,
+  "CUDA_calls": 0,
+  "network_access": false,
+  "prior_labs_rerun": false,
+  "check_count": 23,
+  "jobs_not_started": 250,
+  "runtime_satisfied": false,
+  "artifacts": [
+    {
+      "path": "labs/109-latent-image-generation/results/d-design-first-v1/inference-partitions.json",
+      "bytes": 973104,
+      "sha256": "c909675639f6081745f0f7e5d756e1d4b38f5a774bb8f60155e072459a37a2d7"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/d-design-first-v1/merged-job-order.json",
+      "bytes": 13161,
+      "sha256": "b09a49ccd60a37f6664a3b048a76ebfd6d78c72fd2b5444dafcb051f4d3986ae"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/d-design-first-v1/resource-and-counterexamples.json",
+      "bytes": 5429,
+      "sha256": "03e51d127a50c2ff519647047573c6d6ef8cf3f7f72bb47fa93bda4040e09254"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/d-design-first-v1/source-d-bindings-v1.json",
+      "bytes": 7817,
+      "sha256": "df69d7b7a940e098284e4041d285e4194da87f397075fb09014374ab00d2b5ef"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/d-design-first-v1/source-d-discriminator-layout-v1.json",
+      "bytes": 1622,
+      "sha256": "959062bff99d48066355011828c9ad20ea01b34dcbac5f4284d06f196a0d5359"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/d-design-first-v1/source-d-plan-v1.json",
+      "bytes": 117133,
+      "sha256": "07e73e9cbeebdf23aeb959b56175f39b236443c5cf7a6ed731c8e42a77ecd81a"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/d-design-first-v1/source-d-profiles-v1.json",
+      "bytes": 36963,
+      "sha256": "853bc0fe3447fcb79f8c32606e12e4e4a27860a7000808593a7f633ba98bbbbf"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/d-design-first-v1/source-D_SPEC_V1.md",
+      "bytes": 20290,
+      "sha256": "a02b5198bcf1365af67a5e1b47adf50710c3ab84b9a85bd09ae6010c52eb1a2b"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/d-design-first-v1/source-d_verify_design.py",
+      "bytes": 15175,
+      "sha256": "b605b3af32e4f72099b1f590df8d86baedfe54d06eab9d8d82afadb0c9694086"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/d-design-first-v1/source-ENVIRONMENT_ADDENDUM_V1.md",
+      "bytes": 1636,
+      "sha256": "84a195da78db431c67c47e2b0601f130dcfe6302ee06b52bef20c0faa7700c00"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/d-design-first-v1/source-latent-image-d-design-freeze-v1.json",
+      "bytes": 2603,
+      "sha256": "be40b8b1a8e665e86948de90e4ee7b8284e833bdfacccea2cafd3d9687694d7b"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/d-design-first-v1/training-partitions.json",
+      "bytes": 7628,
+      "sha256": "d5d67c7fdaf1ace54f5034e38b09a9bba23ca3472d2bd8e8bc7f65d30e52fef7"
+    }
+  ],
+  "finished_at": "2026-10-17T20:27:52.653126+00:00"
+}
