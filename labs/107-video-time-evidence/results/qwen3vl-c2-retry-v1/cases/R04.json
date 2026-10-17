@@ -1,0 +1,42 @@
+{
+  "category": "project_rejection",
+  "input_case": {
+    "id": "R04",
+    "base_case": "P01",
+    "mutation": "indices_short",
+    "operation": "set",
+    "path": [
+      "metadata",
+      0,
+      "frames_indices"
+    ],
+    "value": [
+      0,
+      4,
+      10
+    ],
+    "expected_error_code": "indices_length"
+  },
+  "actual": null,
+  "exception": {
+    "type": "C2InputError",
+    "module": "qwen3vl_c2",
+    "message": "Source index count must equal the supplied frame count.",
+    "error_code": "indices_length",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2_probe.py\", line 298, in run\n    actual=serial(core.reject(target_case,target_inputs))\n                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2.py\", line 284, in reject\n    validate_envelope(data,inputs[\"envelope_limits\"])\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2.py\", line 83, in validate_envelope\n    fail(\"indices_length\", \"Source index count must equal the supplied frame count.\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2.py\", line 22, in fail\n    raise C2InputError(code, message)\nqwen3vl_c2.C2InputError: Source index count must equal the supplied frame count.\n"
+  },
+  "stdout": "",
+  "stderr": "",
+  "logs": [],
+  "checks": [
+    {
+      "name": "project_exception_type",
+      "passed": true
+    },
+    {
+      "name": "exact_error_code",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

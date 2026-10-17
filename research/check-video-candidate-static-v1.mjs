@@ -38,7 +38,7 @@ for (const p of data.prerequisites) {
 const localLinks = [...content.matchAll(/\]\((\/zh-cn\/[^)#]+)(?:#[^)]*)?\)/g)].map(x=>x[1])
 for (const url of localLinks) assert.ok(fs.existsSync('docs'+url+'.md'), url)
 const report = {
-  scope: 'Partial1611 candidate sections1-4 and5.1-5.28 only; section5 awaits finite C2 checks and review; strict Markdown/math/link checks, not full chapter/browser acceptance',
+  scope: 'Partial1611 candidate sections1-4 and5.1-5.28 only; section5 awaits whole-section review; C2 finite runtime is recorded separately; strict Markdown/math/link checks, not full chapter/browser acceptance',
   candidate: { path:file, bytes:bytes.length, sha256:crypto.createHash('sha256').update(bytes).digest('hex') },
   sections:headings(2), subsections:headings(3), math:formulas.length,
   display_math:formulas.filter(m=>m[1]!==undefined).length,

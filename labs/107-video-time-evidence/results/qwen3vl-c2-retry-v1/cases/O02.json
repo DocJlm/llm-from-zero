@@ -1,0 +1,39 @@
+{
+  "category": "upstream_observation",
+  "input_case": {
+    "id": "O02",
+    "kind": "sampling_conflict",
+    "metadata": {
+      "total_num_frames": 16,
+      "fps": 10
+    },
+    "num_frames": 4,
+    "fps": 2,
+    "expected_exception": "ValueError",
+    "message_contains": [
+      "mutually exclusive"
+    ]
+  },
+  "actual": null,
+  "exception": {
+    "type": "ValueError",
+    "module": "builtins",
+    "message": "`num_frames` and `fps` are mutually exclusive arguments, please use only one!",
+    "error_code": null,
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2_probe.py\", line 296, in run\n    actual=serial(core.observe(target_case,target_inputs,runtime))\n                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2.py\", line 265, in observe\n    return runtime.video_processor.sample_frames(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        VideoMetadata(**case[\"metadata\"]), num_frames=case[\"num_frames\"], fps=case[\"fps\"],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\transformers\\models\\qwen3_vl\\video_processing_qwen3_vl.py\", line 153, in sample_frames\n    raise ValueError(\"`num_frames` and `fps` are mutually exclusive arguments, please use only one!\")\nValueError: `num_frames` and `fps` are mutually exclusive arguments, please use only one!\n"
+  },
+  "stdout": "",
+  "stderr": "",
+  "logs": [],
+  "checks": [
+    {
+      "name": "exact_exception_type",
+      "passed": true
+    },
+    {
+      "name": "all_message_fragments",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

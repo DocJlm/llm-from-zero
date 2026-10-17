@@ -63,10 +63,18 @@ python labs/107-video-time-evidence/videomae_c1_probe.py --output labs/107-video
 已有目录、results外路径与python -O均已实际拒绝。M01—M04执行上游24行TubeMaskingGenerator，P01—P06执行本项目CPU float64运算；不构建视频编码器、解码器或优化器。results.json保存完整mask、标签、人工构造预测及数值，report.json保存逐例比对与八个原异常；原输入的actual_results=null不回填。
 
 
-## C2：Qwen3-VL输入合同的执行前材料
+## C2：Qwen3-VL输入合同与实际运行
 
-[C2_QWEN3VL_SPEC_V1.md](C2_QWEN3VL_SPEC_V1.md)、作者生成器与两个JSON已保存；actual_results=null保持。17正常项、3上游限制观察、14项目拒绝项分开定义，独立预期包含172032个完整打包参照标量。当前58项标准库材料检查通过，**尚未执行C2处理器、分词器或模型**，也尚无C2核对器可供运行。
+[C2_QWEN3VL_SPEC_V1.md](C2_QWEN3VL_SPEC_V1.md)、作者生成器和两个JSON是在执行前冻结的原件，actual_results=null继续保留。172032个参照值和58项标准库材料检查不是模型运行结果。
 
-固定模型小文件为Qwen3-VL-2B-Instruct的89644892提交、代码为Transformers4.57.3的47b0e478。配置、来源身份、1372行基类选读、分词数据的结构检查及两次作者检查修正见[输入合同记录](../../research/reading/multimodal-video-qwen3vl-contract-v1.md)。
+首次results/qwen3vl-c2-first-v1因写results.json发生OSError而中止：保存11项完整输出，报告另有1项通过但输出未落盘，其余未运行。原14文件和错误不改写。修复结果保存方式后，在新results/qwen3vl-c2-retry-v1完成17/17正常用例、3/3指定上游限制、14/14项目拒绝，共176项细节核对；48文件含34份逐例结果，均与汇总一致。完整边界见[实际运行记录](../../research/reading/multimodal-video-qwen3vl-c2-runtime-v1.md)。
 
-后续先核冻结版本已私有提交，再实现core与runner；首轮使用新results/qwen3vl-c2-first-v1目录。正常项运行真实处理器及有限组件；预设宽4单头注意力和未绑定辅助方法调用均有明确边界，不实例化完整2B模型、不加载预训练权重。完整视频语义推理与训练实验仍单独设计。
+需要固定本地2B模型小文件、匹配源码及已安装的Transformers4.57.3、CPU PyTorch、TorchVision、NumPy与tokenizers。程序核身份并启用离线模式，不自动下载权重或安装依赖。选择本Lab results下未使用的新目录：
+
+~~~sh
+python labs/107-video-time-evidence/qwen3vl_c2_probe.py --output labs/107-video-time-evidence/results/my-qwen3vl-c2-run
+~~~
+
+已有首轮目录、已有重试目录、results外路径和python -O四项已实际拒绝，两个目录62文件保持不变。元数据与数值张量分开保存，正常项核对全部像素、token、位置和有限组件输出；指定原生异常和本项目error_code分别检查。O01缺辅助方法、O02采样参数冲突和O03截断丢视频token是被记录的限制，不能解释成这些功能全部可用。
+
+本轮仅调用真实处理器与有限方法；A01为宽4/单头、作者指定全部权重的原生注意力组件，没有完整2B前向、模型训练或语义视频回答。CPU至多GPU完整模型实验设计D、TimeSformer其余检查与章节验收仍继续。

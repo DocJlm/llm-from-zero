@@ -1,0 +1,1000 @@
+{
+  "schema": "qwen3vl-c2-v1",
+  "actual_results": null,
+  "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "transformers_commit": "47b0e478f324b54f177ea7998a0791870fdd0324",
+  "videos": [
+    {
+      "id": "c4",
+      "shape_TCHW": [
+        4,
+        3,
+        64,
+        96
+      ],
+      "dtype": "float32",
+      "recipe": {
+        "kind": "coordinate",
+        "offset": 0,
+        "value": "offset + 100000*t + 10000*c + 100*y + x"
+      },
+      "metadata": {
+        "total_num_frames": 16,
+        "fps": 10,
+        "frames_indices": [
+          0,
+          4,
+          10,
+          14
+        ]
+      }
+    },
+    {
+      "id": "a4",
+      "shape_TCHW": [
+        4,
+        3,
+        32,
+        64
+      ],
+      "dtype": "float32",
+      "recipe": {
+        "kind": "coordinate",
+        "offset": 1000000,
+        "value": "offset + 100000*t + 10000*c + 100*y + x"
+      },
+      "metadata": {
+        "total_num_frames": 4,
+        "fps": 2,
+        "frames_indices": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "b2",
+      "shape_TCHW": [
+        2,
+        3,
+        64,
+        32
+      ],
+      "dtype": "float32",
+      "recipe": {
+        "kind": "coordinate",
+        "offset": 2000000,
+        "value": "offset + 100000*t + 10000*c + 100*y + x"
+      },
+      "metadata": {
+        "total_num_frames": 2,
+        "fps": 2,
+        "frames_indices": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "a4b",
+      "shape_TCHW": [
+        4,
+        3,
+        32,
+        64
+      ],
+      "dtype": "float32",
+      "recipe": {
+        "kind": "coordinate",
+        "offset": 3000000,
+        "value": "offset + 100000*t + 10000*c + 100*y + x"
+      },
+      "metadata": {
+        "total_num_frames": 4,
+        "fps": 2,
+        "frames_indices": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "odd3",
+      "shape_TCHW": [
+        3,
+        3,
+        32,
+        32
+      ],
+      "dtype": "float32",
+      "recipe": {
+        "kind": "coordinate",
+        "offset": 4000000,
+        "value": "offset + 100000*t + 10000*c + 100*y + x"
+      },
+      "metadata": {
+        "total_num_frames": 16,
+        "fps": 10,
+        "frames_indices": [
+          0,
+          4,
+          10
+        ]
+      }
+    },
+    {
+      "id": "small2",
+      "shape_TCHW": [
+        2,
+        3,
+        32,
+        32
+      ],
+      "dtype": "float32",
+      "recipe": {
+        "kind": "coordinate",
+        "offset": 5000000,
+        "value": "offset + 100000*t + 10000*c + 100*y + x"
+      },
+      "metadata": {
+        "total_num_frames": 2,
+        "fps": 2,
+        "frames_indices": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "raw16",
+      "shape_TCHW": [
+        16,
+        3,
+        32,
+        32
+      ],
+      "dtype": "float32",
+      "recipe": {
+        "kind": "coordinate",
+        "offset": 6000000,
+        "value": "offset + 100000*t + 10000*c + 100*y + x"
+      },
+      "metadata": {
+        "total_num_frames": 16,
+        "fps": 10,
+        "frames_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "id": "rgb2",
+      "shape_TCHW": [
+        2,
+        3,
+        32,
+        32
+      ],
+      "dtype": "uint8",
+      "recipe": {
+        "kind": "constant_rgb",
+        "rgb": [
+          0,
+          128,
+          255
+        ]
+      },
+      "metadata": {
+        "total_num_frames": 2,
+        "fps": 2,
+        "frames_indices": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "normal_cases": [
+    {
+      "id": "V01",
+      "kind": "video_pack",
+      "videos": [
+        "c4"
+      ]
+    },
+    {
+      "id": "V02",
+      "kind": "video_pack",
+      "videos": [
+        "a4",
+        "b2",
+        "a4b"
+      ]
+    },
+    {
+      "id": "V03",
+      "kind": "video_pack",
+      "videos": [
+        "odd3"
+      ]
+    },
+    {
+      "id": "V04",
+      "kind": "video_pack",
+      "videos": [
+        "rgb2"
+      ],
+      "normalize_rgb": true
+    },
+    {
+      "id": "V05",
+      "kind": "video_pack",
+      "videos": [
+        "raw16"
+      ],
+      "sample_fps": 2
+    },
+    {
+      "id": "P01",
+      "kind": "processor",
+      "rows": [
+        {
+          "videos": [
+            "c4"
+          ],
+          "question": "Q"
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "kind": "processor",
+      "rows": [
+        {
+          "videos": [
+            "c4",
+            "odd3"
+          ],
+          "question": "Q"
+        },
+        {
+          "videos": [
+            "small2"
+          ],
+          "question": "A"
+        }
+      ],
+      "padding_side": "right"
+    },
+    {
+      "id": "P03",
+      "kind": "processor",
+      "rows": [
+        {
+          "videos": [
+            "c4"
+          ],
+          "question": "Q"
+        }
+      ],
+      "omit_metadata": true,
+      "allow_missing_metadata_observation": true
+    },
+    {
+      "id": "P04",
+      "kind": "processor",
+      "rows": [
+        {
+          "videos": [
+            "c4"
+          ],
+          "question": "Q"
+        }
+      ],
+      "metadata_override": [
+        {
+          "total_num_frames": 106,
+          "fps": 1000,
+          "frames_indices": [
+            100,
+            102,
+            103,
+            105
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "kind": "text_only",
+      "text": [
+        "Q"
+      ]
+    },
+    {
+      "id": "T01",
+      "kind": "timestamp_helper",
+      "indices": [
+        0,
+        4,
+        10
+      ],
+      "fps": 10,
+      "forms": [
+        "list",
+        "ndarray"
+      ]
+    },
+    {
+      "id": "T02",
+      "kind": "timestamp_helper",
+      "indices": [
+        0,
+        4,
+        10,
+        14
+      ],
+      "fps": 20,
+      "forms": [
+        "list"
+      ]
+    },
+    {
+      "id": "I01",
+      "kind": "rope_positions",
+      "input_ids": [
+        [
+          1,
+          151652,
+          151656,
+          151656,
+          151656,
+          151656,
+          151656,
+          151656,
+          151653,
+          2,
+          151652,
+          151656,
+          151656,
+          151656,
+          151656,
+          151656,
+          151656,
+          151653,
+          3
+        ]
+      ],
+      "video_grid_thw": [
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "attention_mask": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "I02",
+      "kind": "rope_padding",
+      "first_row_case": "I01",
+      "second_row": [
+        1,
+        151652,
+        151656,
+        151653,
+        2
+      ],
+      "second_grid": [
+        1,
+        2,
+        2
+      ],
+      "sides": [
+        "left",
+        "right"
+      ],
+      "pad_id": 151643
+    },
+    {
+      "id": "I03",
+      "kind": "interleaved_frequency_tags",
+      "shape": [
+        3,
+        1,
+        2,
+        64
+      ],
+      "recipe": "10000*axis + 100*sequence_position + frequency_index",
+      "mrope_section": [
+        24,
+        20,
+        20
+      ]
+    },
+    {
+      "id": "A01",
+      "kind": "vision_attention",
+      "hidden_size": 4,
+      "num_heads": 1,
+      "dtype": "float64",
+      "implementation": "eager",
+      "cu_seqlens": [
+        0,
+        2,
+        6
+      ],
+      "values": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          10,
+          20,
+          30,
+          40
+        ],
+        [
+          20,
+          30,
+          40,
+          50
+        ],
+        [
+          30,
+          40,
+          50,
+          60
+        ],
+        [
+          40,
+          50,
+          60,
+          70
+        ]
+      ],
+      "qkv_weight": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "qkv_bias": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "output_weight": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "output_bias": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "position_cos": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "position_sin": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "second_group_perturbation": 100,
+      "merged_control_cu_seqlens": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "D01",
+      "kind": "deepstack_add",
+      "shape": [
+        2,
+        5,
+        3
+      ],
+      "hidden_recipe": "100*batch + 10*position + channel",
+      "visual_mask": [
+        [
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          true
+        ]
+      ],
+      "visual_values": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          7,
+          8,
+          9
+        ],
+        [
+          10,
+          11,
+          12
+        ]
+      ]
+    }
+  ],
+  "envelope_limits": {
+    "max_videos": 3,
+    "max_rows": 2,
+    "max_frames": 16,
+    "max_height": 96,
+    "max_width": 96,
+    "max_total_input_scalars": 500000
+  },
+  "upstream_observations": [
+    {
+      "id": "O01",
+      "kind": "video_count_helper",
+      "video_sizes": [
+        [
+          4,
+          64,
+          96
+        ]
+      ],
+      "expected_exception": "AttributeError",
+      "message_contains": [
+        "get_number_of_video_patches"
+      ]
+    },
+    {
+      "id": "O02",
+      "kind": "sampling_conflict",
+      "metadata": {
+        "total_num_frames": 16,
+        "fps": 10
+      },
+      "num_frames": 4,
+      "fps": 2,
+      "expected_exception": "ValueError",
+      "message_contains": [
+        "mutually exclusive"
+      ]
+    },
+    {
+      "id": "O03",
+      "kind": "truncation",
+      "base_case": "P01",
+      "max_length": 1,
+      "expected_exception": "ValueError",
+      "message_contains": [
+        "Mismatch in",
+        "video",
+        "token count"
+      ]
+    }
+  ],
+  "project_rejections": [
+    {
+      "id": "R01",
+      "base_case": "P01",
+      "mutation": "fps_zero",
+      "operation": "set",
+      "path": [
+        "metadata",
+        0,
+        "fps"
+      ],
+      "value": 0,
+      "expected_error_code": "fps_positive"
+    },
+    {
+      "id": "R02",
+      "base_case": "P01",
+      "mutation": "fps_negative",
+      "operation": "set",
+      "path": [
+        "metadata",
+        0,
+        "fps"
+      ],
+      "value": -10,
+      "expected_error_code": "fps_positive"
+    },
+    {
+      "id": "R03",
+      "base_case": "P01",
+      "mutation": "fps_boolean",
+      "operation": "set",
+      "path": [
+        "metadata",
+        0,
+        "fps"
+      ],
+      "value": true,
+      "expected_error_code": "fps_type"
+    },
+    {
+      "id": "R04",
+      "base_case": "P01",
+      "mutation": "indices_short",
+      "operation": "set",
+      "path": [
+        "metadata",
+        0,
+        "frames_indices"
+      ],
+      "value": [
+        0,
+        4,
+        10
+      ],
+      "expected_error_code": "indices_length"
+    },
+    {
+      "id": "R05",
+      "base_case": "P01",
+      "mutation": "boolean_index",
+      "operation": "set",
+      "path": [
+        "metadata",
+        0,
+        "frames_indices",
+        1
+      ],
+      "value": true,
+      "expected_error_code": "index_type"
+    },
+    {
+      "id": "R06",
+      "base_case": "P01",
+      "mutation": "index_out_of_range",
+      "operation": "set",
+      "path": [
+        "metadata",
+        0,
+        "frames_indices",
+        3
+      ],
+      "value": 16,
+      "expected_error_code": "index_range"
+    },
+    {
+      "id": "R07",
+      "base_case": "P01",
+      "mutation": "decreasing_indices",
+      "operation": "set",
+      "path": [
+        "metadata",
+        0,
+        "frames_indices",
+        2
+      ],
+      "value": 3,
+      "expected_error_code": "index_order"
+    },
+    {
+      "id": "R08",
+      "base_case": "P01",
+      "mutation": "metadata_count",
+      "operation": "set",
+      "path": [
+        "metadata"
+      ],
+      "value": [],
+      "expected_error_code": "metadata_count"
+    },
+    {
+      "id": "R09",
+      "base_case": "P01",
+      "mutation": "channels_four",
+      "operation": "set",
+      "path": [
+        "videos",
+        0,
+        "shape_TCHW",
+        1
+      ],
+      "value": 4,
+      "expected_error_code": "channel_count"
+    },
+    {
+      "id": "R10",
+      "base_case": "P01",
+      "mutation": "height_not_divisible",
+      "operation": "set",
+      "path": [
+        "videos",
+        0,
+        "shape_TCHW",
+        2
+      ],
+      "value": 65,
+      "expected_error_code": "spatial_multiple"
+    },
+    {
+      "id": "R11",
+      "base_case": "P01",
+      "mutation": "resample_presampled",
+      "operation": "set",
+      "path": [
+        "do_sample_frames"
+      ],
+      "value": true,
+      "expected_error_code": "resample_presampled"
+    },
+    {
+      "id": "R12",
+      "base_case": "P01",
+      "mutation": "placeholder_count",
+      "operation": "set",
+      "path": [
+        "rows",
+        0,
+        "video_count"
+      ],
+      "value": 0,
+      "expected_error_code": "placeholder_count"
+    },
+    {
+      "id": "R13",
+      "base_case": "P01",
+      "mutation": "resource_bound",
+      "operation": "set",
+      "path": [
+        "videos",
+        0,
+        "shape_TCHW",
+        0
+      ],
+      "value": 32,
+      "expected_error_code": "resource_bound"
+    },
+    {
+      "id": "R14",
+      "base_case": "P01",
+      "mutation": "fps_nan",
+      "operation": "set",
+      "path": [
+        "metadata",
+        0,
+        "fps"
+      ],
+      "value": {
+        "$float": "nan"
+      },
+      "expected_error_code": "fps_finite"
+    }
+  ]
+}

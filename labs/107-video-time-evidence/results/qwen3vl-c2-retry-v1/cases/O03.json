@@ -1,0 +1,37 @@
+{
+  "category": "upstream_observation",
+  "input_case": {
+    "id": "O03",
+    "kind": "truncation",
+    "base_case": "P01",
+    "max_length": 1,
+    "expected_exception": "ValueError",
+    "message_contains": [
+      "Mismatch in",
+      "video",
+      "token count"
+    ]
+  },
+  "actual": null,
+  "exception": {
+    "type": "ValueError",
+    "module": "builtins",
+    "message": "Mismatch in `video` token count between text and `input_ids`. Got ids=[0] and text=[12]. Likely due to `truncation='max_length'`. Please disable truncation or increase `max_length`.",
+    "error_code": null,
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2_probe.py\", line 296, in run\n    actual=serial(core.observe(target_case,target_inputs,runtime))\n                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2.py\", line 270, in observe\n    return run_processor(original,inputs,runtime,{\"truncation\":True,\"max_length\":case[\"max_length\"]})\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2.py\", line 147, in run_processor\n    output = runtime.processor(text=raw_text, videos=arrays, padding=True,\n                               return_tensors=None, **options)\n  File \"C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\transformers\\models\\qwen3_vl\\processing_qwen3_vl.py\", line 239, in __call__\n    self._check_special_mm_tokens(text, text_inputs, modalities=[\"image\", \"video\"])\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\transformers\\processing_utils.py\", line 1772, in _check_special_mm_tokens\n    raise ValueError(\n    ...<2 lines>...\n    )\nValueError: Mismatch in `video` token count between text and `input_ids`. Got ids=[0] and text=[12]. Likely due to `truncation='max_length'`. Please disable truncation or increase `max_length`.\n"
+  },
+  "stdout": "",
+  "stderr": "",
+  "logs": [],
+  "checks": [
+    {
+      "name": "exact_exception_type",
+      "passed": true
+    },
+    {
+      "name": "all_message_fragments",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

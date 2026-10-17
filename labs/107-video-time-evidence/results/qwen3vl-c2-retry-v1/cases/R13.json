@@ -1,0 +1,39 @@
+{
+  "category": "project_rejection",
+  "input_case": {
+    "id": "R13",
+    "base_case": "P01",
+    "mutation": "resource_bound",
+    "operation": "set",
+    "path": [
+      "videos",
+      0,
+      "shape_TCHW",
+      0
+    ],
+    "value": 32,
+    "expected_error_code": "resource_bound"
+  },
+  "actual": null,
+  "exception": {
+    "type": "C2InputError",
+    "module": "qwen3vl_c2",
+    "message": "T/H/W exceeds the declared finite CPU limit.",
+    "error_code": "resource_bound",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2_probe.py\", line 298, in run\n    actual=serial(core.reject(target_case,target_inputs))\n                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2.py\", line 284, in reject\n    validate_envelope(data,inputs[\"envelope_limits\"])\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2.py\", line 58, in validate_envelope\n    fail(\"resource_bound\", \"T/H/W exceeds the declared finite CPU limit.\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2.py\", line 22, in fail\n    raise C2InputError(code, message)\nqwen3vl_c2.C2InputError: T/H/W exceeds the declared finite CPU limit.\n"
+  },
+  "stdout": "",
+  "stderr": "",
+  "logs": [],
+  "checks": [
+    {
+      "name": "project_exception_type",
+      "passed": true
+    },
+    {
+      "name": "exact_error_code",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

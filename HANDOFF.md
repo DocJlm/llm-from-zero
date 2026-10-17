@@ -1,4 +1,20 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17，C2有限运行完成，保留首轮失败）**：Goal active。父1ddfe4cb9aaf1ab24837c380bdbd94080e55ef94由e7f526核实际私有远端与冻结身份，ad678d洁净。C2首次结果写入失败；修复核对器保存后，新目录完整17/17正常、3/3上游限制观察、14/14项目拒绝通过，176细项。不能把首次写成成功，也不能把有限CPU输入/组件检查当完整2B推理。
+>
+> **下一步**读research/reading/multimodal-video-qwen3vl-c2-runtime-v1.md与video-qwen3vl-c2-run-acceptance-v1.json。C2已完成对应有限合同，不重跑A/B/C1/C2。继续Video-MME与时间定位/顺序原始协议、长视频的分段/压缩/回查与第6—8节，同时完成TimeSformer其余C和第5节总审校；D完整CPU至多GPU模型实验、六解答/交互/全章及正式1611仍待，整书余项不删。报告剩余22页保留未读，若完整带读/采用对应结论需补齐。
+>
+> 首次715546→76c7a0终态exit1，results/qwen3vl-c2-first-v1有14文件12961705B。report记12项计算/核对通过，但results仅V01–V05/P01–P05/T01共11项完整输出；T02输出未落盘，其余22not_run。fatal为覆盖results.json时OSError errno22，OS层原因未知。5d20b2失败身份清单保存于video-qwen3vl-c2-first-failure-v1.json；原14文件保持。
+>
+> 核对器改为每例独立文件、fsync后原子发布、最终汇总，核心和冻结4原件均未改。799798→5c7cce终态exit0，results/qwen3vl-c2-retry-v1共48文件21824194B；c5326c核34case文件与汇总/报告身份一致，无残留临时文件。成功report63510B/SHA50b22064c1a4a902ac35632bfa2cac5f19ee88c4f7e6cb90496f30f1fab1459f，results9703677B/SHAaa2408accc3e389f701eed64fd0a60ca9e3eb11cce77d34035e0ba60bf663a77。首轮report40013B/SHAe97ec1776f20c8baea9495eb2a48173f858f76a3ca9c8755acf5e4388ea693a6。
+>
+> 当前core14856B/SHA7d8671fd4b7dd9df98865bf13723950aebc8153ac4212bba7835222a1c938ba6，两轮相同；runner21519B/SHAd7c58eefc2099e185be49636ff3583a5ecee792f3d8e4aca64b1274a713e8e00，首轮旧runner副本保留。3cbfe2查核心无文件/expected访问；预期字段不给核心。213751额外固定feature_extraction_utils并读100–235共136行；metadata先单独保存，再原生convert_to_tensors(pt)，没有改上游。
+>
+> 实际Transformers4.57.3、Torch包2.9.1/模块2.9.1+cpu、TorchVision0.24.1、NumPy1.26.4、tokenizers0.22.1，CPU单线程，无完整2B模型/权重/optimizer/媒体/GPU/网络或安装。P01实际37总token/12视频位置、48×1536；P02有效55/18、像素60×1536；缺metadata实退24fps并换0起索引；0.101/0.104时间文字碰撞为0.1；位置delta -6和[-6,-14]；注意力组隔离/DeepStack仅视觉位置均已核。O01实际缺get_number_of_video_patches；O02参数冲突；O03截断0/12，按具体异常而非任意失败计通过。
+>
+> 753a86四CLI拒绝均exit2，首轮/重试共62文件前后SHA不变，拒绝路径未创建且未再跑用例。f4df0a复读候选5.22/5.24/5.25实际证据，9945f3静态v14通过61小节/165公式47显示/11表6代码/19来源/零warning；87900B/SHAad4d0b29695661b0cc73ab094e5b61f8248c1ebc1043a0d1b134374b4b359955，v13保留但scope仍旧C2待运行，v14已更正。正式1611仍无，235+7站点未构建。冻结actual_results=null、旧A/B/C1/1610/Lab106/Gloo失败及12558B历史尾保持。没有新论文/Datawhale全文、新16编代理或费用；无待轮询句柄。持续私有备份，本批提交号以git/origin实核。
+
+## 此前C2执行前冻结批次（历史记录）
+
 > **最新续作定位（2026-10-17，C2执行前合同与材料）**：Goal active。父b4dc341beeb66155d98fa0f6c7a97d3c6e922001由上一轮60a41f核私有远端，517c8c/5967c4核本地洁净。本批固定2B小文件及基类阅读、四C2执行前原件；没有C2实际运行，没有新模型/GPU/媒体、依赖安装或代理。
 >
 > **下一步**读research/reading/multimodal-video-qwen3vl-contract-v1.md、video-qwen3vl-c2-freeze-acceptance-v1.json和labs/107-video-time-evidence/C2_QWEN3VL_SPEC_V1.md。先核四原件已私有远端，再实现qwen3vl_c2.py及qwen3vl_c2_probe.py，首次目录results/qwen3vl-c2-first-v1。17正常、3上游限制观察、14项目拒绝分开统计；核心不读expected，真实固定处理器/分词器与有限方法/注意力组件调用，不能改写算法冒充上游。保存完整结果、首轮错误及所有配置。A/B/C1不重跑。其后第5节审校、Video-MME/定位顺序协议、第6—8节、其他C、完整D、六解答/交互/全章及正式站点继续，整书范围不缩减。

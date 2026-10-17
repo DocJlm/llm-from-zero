@@ -1,0 +1,40 @@
+{
+  "category": "upstream_observation",
+  "input_case": {
+    "id": "O01",
+    "kind": "video_count_helper",
+    "video_sizes": [
+      [
+        4,
+        64,
+        96
+      ]
+    ],
+    "expected_exception": "AttributeError",
+    "message_contains": [
+      "get_number_of_video_patches"
+    ]
+  },
+  "actual": null,
+  "exception": {
+    "type": "AttributeError",
+    "module": "builtins",
+    "message": "'Qwen3VLVideoProcessor' object has no attribute 'get_number_of_video_patches'",
+    "error_code": null,
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2_probe.py\", line 296, in run\n    actual=serial(core.observe(target_case,target_inputs,runtime))\n                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\qwen3vl_c2.py\", line 263, in observe\n    return runtime.processor._get_num_multimodal_tokens(video_sizes=case[\"video_sizes\"])\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\transformers\\models\\qwen3_vl\\processing_qwen3_vl.py\", line 279, in _get_num_multimodal_tokens\n    self.video_processor.get_number_of_video_patches(*video_size, videos_kwargs)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Qwen3VLVideoProcessor' object has no attribute 'get_number_of_video_patches'\n"
+  },
+  "stdout": "",
+  "stderr": "",
+  "logs": [],
+  "checks": [
+    {
+      "name": "exact_exception_type",
+      "passed": true
+    },
+    {
+      "name": "all_message_fragments",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
