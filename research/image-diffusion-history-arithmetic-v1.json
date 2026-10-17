@@ -1,0 +1,160 @@
+{
+  "created_at": "2026-10-17T15:03:48.738060+00:00",
+  "scope": "Exact rational and scalar math, original examples; no randomness/model/training/metric run",
+  "script": {
+    "path": "research/check-image-diffusion-history-v1.py",
+    "bytes": 4449,
+    "sha256": "c4fc0c39dba41a49184a740587d428d643a6270cfb73960e13b547bdd513bbe8"
+  },
+  "checks": [
+    {
+      "name": "Langevin one-step variance from N(0,1)",
+      "actual": 1.04,
+      "expected": 1.04
+    },
+    {
+      "name": "Langevin invariant variance",
+      "actual": 1.1111111111111112,
+      "expected": 1.1111111111111112
+    },
+    {
+      "name": "Langevin fixed-point variance equation",
+      "actual": 1.1111111111111112,
+      "expected": 1.1111111111111112
+    },
+    {
+      "name": "Removing stochastic term shrinks variance",
+      "actual": 0.64,
+      "expected": 0.64
+    },
+    {
+      "name": "Stable variance identity h=1/10",
+      "actual": 1.0256410256410255,
+      "expected": 1.0256410256410255
+    },
+    {
+      "name": "Stable variance identity h=1/2",
+      "actual": 1.1428571428571428,
+      "expected": 1.1428571428571428
+    },
+    {
+      "name": "Stable variance identity h=1",
+      "actual": 1.3333333333333333,
+      "expected": 1.3333333333333333
+    },
+    {
+      "name": "Stable variance identity h=3",
+      "actual": 4.0,
+      "expected": 4.0
+    },
+    {
+      "name": "Uniform loss estimate mean",
+      "actual": 5.0,
+      "expected": 5.0
+    },
+    {
+      "name": "Uniform loss estimate variance",
+      "actual": 9.0,
+      "expected": 9.0
+    },
+    {
+      "name": "Weighted loss estimate mean",
+      "actual": 5.0,
+      "expected": 5.0
+    },
+    {
+      "name": "Weighted loss estimate variance",
+      "actual": 0.0,
+      "expected": 0.0
+    },
+    {
+      "name": "Omitting inverse-probability weight changes objective",
+      "actual": 3.4,
+      "expected": 3.4
+    },
+    {
+      "name": "Average rather than sum requires another divisor",
+      "actual": 2.5,
+      "expected": 2.5
+    },
+    {
+      "name": "Respaced beta",
+      "actual": 0.8333333333333334,
+      "expected": 0.8333333333333334
+    },
+    {
+      "name": "Respaced posterior beta",
+      "actual": 0.37037037037037035,
+      "expected": 0.37037037037037035
+    },
+    {
+      "name": "Geometric variance midpoint",
+      "actual": 0.5555555555555556,
+      "expected": 0.5555555555555556
+    },
+    {
+      "name": "Arithmetic midpoint differs",
+      "actual": 0.6018518518518519,
+      "expected": 0.6018518518518519
+    },
+    {
+      "name": "Eq12 RHS matches previous-state mean, not x0",
+      "actual": 0.039348392917727334,
+      "expected": 0.0393483929177272
+    },
+    {
+      "name": "Reconstructed x0 gives original noisy point",
+      "actual": 0.5,
+      "expected": 0.5
+    },
+    {
+      "name": "Two distinct output variables",
+      "x0": -0.4193357945186592,
+      "mean_previous": 0.039348392917727334,
+      "different": true
+    },
+    {
+      "name": "Sigma squared weighted DSM equals epsilon MSE",
+      "actual": 0.05780000000000002,
+      "expected": 0.05779999999999999
+    },
+    {
+      "name": "Ideal cosine starts at one",
+      "actual": 1.0,
+      "expected": 1.0
+    },
+    {
+      "name": "Clipped cosine last beta",
+      "actual": 0.999,
+      "expected": 0.999
+    },
+    {
+      "name": "Clipping changes actual cumulative terminal signal",
+      "ideal": 3.749982237642683e-33,
+      "actual_product": 2.4287669070348542e-09,
+      "different": true
+    },
+    {
+      "name": "Three seeds presentations per configuration",
+      "actual": 384000.0,
+      "expected": 384000.0
+    },
+    {
+      "name": "Two paired hardware configurations total work",
+      "actual": 768000.0,
+      "expected": 768000.0
+    },
+    {
+      "name": "Ten noise levels times one hundred inner updates",
+      "actual": 1000.0,
+      "expected": 1000.0
+    }
+  ],
+  "passed": true,
+  "count": 28,
+  "limits": [
+    "No neural training or GPU execution",
+    "NLL/FID values in prose are reported historical source values, not recomputed",
+    "Finite loss importance example does not establish optimal gradient sampling"
+  ]
+}
