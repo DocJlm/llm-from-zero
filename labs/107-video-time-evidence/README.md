@@ -1,12 +1,12 @@
 # Lab107：从视频时间轴到可回看的证据
 
-2026-10-17：A处理器已首次实跑，23/23用例、22/22拒绝边界通过；结果在results/first-run-v1。B七条真实编码/解码路线已首次7/7通过并复看九PNG；视频章前四节及5.1—5.11候选已写，现44小节并通过静态v6；TimeSformer论文图文已读，固定代码采用范围2931行本批读完。13项作者算术通过，尚非C模型验收；第5节余项、第6—8节、C/D和正式接入继续。先读[TIMELINE_SPEC_V1.md](TIMELINE_SPEC_V1.md)；完整章节制作路线见[1611设计](../../research/reading/multimodal-video-intake-design-v1.md)。
+2026-10-17：A处理器已首次实跑，23/23用例、22/22拒绝边界通过；结果在results/first-run-v1。B七条真实编码/解码路线已首次7/7通过并复看九PNG；视频章前四节及5.1—5.20候选已写，现53小节并通过静态v8。TimeSformer与VideoMAE采用范围已读；C1四件材料包含10用例/8拒绝，22材料关系核对通过但处理器尚未运行。第5节现代视频余项、第6—8节、C/D及正式接入继续。先读[TIMELINE_SPEC_V1.md](TIMELINE_SPEC_V1.md)；完整章节制作路线见[1611设计](../../research/reading/multimodal-video-intake-design-v1.md)。
 
 | 层 | 要回答的问题 | 当前状态 |
 |---|---|---|
 | A 精确时间与采样 | 同一7帧序列为什么会漏掉短事件；时间/重复/分母怎样保留 | 首次标准库实跑23/23、22/22；原输入/预期保持，候选映射/误差/分母完整保存 |
 | B 真实短媒体 | 编码、解码、帧重排、seek和轨道起点实际留下什么 | 七路线首次7/7；158原产物、九PNG目视与三CLI保护核对通过，未播放或运行模型 |
-| C 视频模型采用实现 | 视觉时间组、位置、掩码和训练标签如何组织 | TimeSformer采用范围已读并记11全文/7局部文件；模型、依赖与有限实现检查未运行，后续掩码/现代视频路径仍待读 |
+| C 视频模型采用实现 | 视觉时间组、位置、掩码和训练标签如何组织 | TimeSformer/VideoMAE采用范围已读；C1掩码/目标10用例与8拒绝材料已冻结，待处理器首次运行；其余模型和现代视频路径继续 |
 | D CPU至多GPU完整设计 | 如何控制时长、采样、序列和资源比较模型 | 待固定真实模型、处理器、材料、评价与训练方案；不默认执行下载或收费作业 |
 
 A的状态和时间是作者构造。A中保存的content_id是内容等价标签，不能称图像摘要或模型识别结果；B另行生成了实际像素并保存其摘要，两种身份不能混用。来源快照在.references，版本和实际阅读范围在research/manifests与research/reading；不随仓库提交上游代码或工具二进制。
@@ -45,3 +45,10 @@ python labs/107-video-time-evidence/media_probe.py --output labs/107-video-time-
 本版记录了使用的FFmpeg/FFprobe二进制身份。如果工具改变，应建立新实验版本；核对器不会自动下载或安装工具。结果包含实际命令和原stderr、ffprobe、解码RGB/PCM、逐帧误差、时钟差值与PNG。首次运行的九张PNG已实际查看；原报告里的visual_review_complete=false仍保留导出时状态，后续目视在[运行记录](../../research/reading/multimodal-video-media-runtime-v1.md)登记。
 
 FFV1五路线RGB逐字节相同；H.264 RGB路线实际8张B帧，最大通道差2、最坏MSE67/9216。两轨分别归零时，样本和画面都不变却产生50ms偏移；共同裁剪保留对应。B02八帧的duration未给出数值，B07近似区间只取到PTS0，原字段和精确筛选差异均保留。这些是固定素材和命令的结果，不泛化为模型理解率或所有媒体格式的表现。
+
+
+## C1执行前材料
+
+[C1_VIDEOMAE_SPEC_V1.md](C1_VIDEOMAE_SPEC_V1.md)固定VideoMAE掩码数量、tube重复、目标排列、逐通道归一、MSE分母与显示统计量的有限检查。输入/独立预期和作者生成器已保存；actual_results=null保持，后续实际结果另存。当前仅22项标准库材料关系核对通过，不是C1处理器、上游mask生成器或模型运行结果。处理器完成后再补运行命令。
+
+原文26页图文、固定代码2108行采用范围与具体边界见[VideoMAE阅读和冻结记录](../../research/reading/multimodal-video-videomae-primary-v1.md)。C1将区分实际上游mask生成器与本项目CPU张量合同；不会把重建显示使用原统计量的例子当成真实模型预测。

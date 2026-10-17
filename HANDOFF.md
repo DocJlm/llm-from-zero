@@ -1,4 +1,16 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17，VideoMAE与C1执行前冻结）**：Goal active。父2943a90fed0c18363728b1821bb7806b93cc04be由11557f核洁净。VideoMAE正式主文16页/补充10页全部图文已读，固定14ef8d8实现采用范围2108行已读；候选新增5.12—5.20，现53小节。第5节现代视频语言、第6—8节和正式1611仍未完成，235+7站点未构建。
+>
+> **下一步**读research/reading/multimodal-video-videomae-primary-v1.md、video-videomae-freeze-acceptance-v1.json及labs/107-video-time-evidence/C1_VIDEOMAE_SPEC_V1.md。先核四冻结原件，实现videomae_c1_probe.py并首次运行到新的results/videomae-c1-first-v1；M01—M04只加载已读24行上游masking_generator，P01—P06是本项目CPU张量合同，分别标记，不称上游训练/整模型复现。被测计算不读expected，外层再比对；10例/8拒绝真实结果、完整mask/目标/错误原文另存，不能回填actual_results=null。之后现代Qwen视频原文/处理器、Video-MME/定位顺序协议、第5节余项和第6—8节、C其余/D完整CPU至多GPU设计、六答案/交互/正式验收继续。
+>
+> ea8985/3412由28092d采集终态完成；39fc26至03854b逐页文字与随后PNG看完，0b1cc9存26页台账，唯一论文包1、Datawhale新全文0。988cdc/c85d4d固定代码14ef8d856287c94ef1f985fe30f958eb4ec2c55d，14文件3245行缓存，实际10全文/3局部/1未读共2108行；源与原许可只在.references，采集not_read保持。
+>
+> b6c25a/69c2f3复读新增九小节，8f6e8d修三句并静态v8通过：53小节/152公式42显示/9表4代码/12来源/零warning；候选69886B/SHAf16ee2b688a9f46763518c06d91aad3fb22240b85e19386ec8d19f7901fdc4f3。关键是每通道512值、无偏方差与sqrt外epsilon、1408mask/160visible、输出与mask标签同序；可视化脚本使用原图统计量不等于模型独立预测原RGB。小数据75%/3200或4800轮、论文/公开batch1024/2048分开。
+>
+> 26f664生成四C1材料，8f6e8d的22检查仅标准库材料关系，不是C1实跑；处理器尚无，正常10/拒绝8都未执行。新论文/代码阅读已完对应范围，不从下载状态重读。旧A/B、TimeSformer、1610/69Lab106/Gloo失败与12558B历史尾保持。无待轮询句柄、安装、权重、媒体/模型/GPU/新16编代理或费用。保持私有；本批提交号以git/origin实际核实，整书范围不缩小。
+
+## 此前TimeSformer代码与5.1—5.11批次（历史记录）
+
 > **最新续作定位（2026-10-17，TimeSformer代码与5.1—5.11）**：Goal active。父bae19e4435ea1f5fc5f610140f38a87d3596f0f7由922473核洁净。官方代码固定a5ef29a7b7264baff199a30b3306ac27de901133，22文件5653行缓存，实际读2931行（11全文/7局部/4未读），不等于完整仓库通读或模型执行。新候选到5.11，现5节标题44小节，第5节仍缺掩码学习/现代视频语言模型。
 >
 > **下一步**读research/reading/multimodal-video-timesformer-code-v1.md、同名JSONL、video-timesformer-code-acceptance-v1.json。TimeSformer采用路径已经读过，不为恢复重读整仓库。继续固定VideoMAE及所选Qwen视频模型/处理器原文与代码，补第5节；然后第6—8节、Video-MME及定位/顺序协议、C有限实现检查、D完整CPU至多GPU设计、六答案/交互/全章与正式站点验收。原A/B不重跑。
