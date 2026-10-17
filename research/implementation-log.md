@@ -2519,3 +2519,14 @@ b8e2b5首次3项CPU机制通过：手工参数0→1→1、原batch-end/EMA影子
 第六节16小节完成，13186f/2ce6c9全文自审正文/笔记，85e48c读最终状态补记。13186f严格静态550公式/123显示式/9表/32来源零warning，前五节正文保持；候选前六节105小节132137B/SHA1a3dbedbf304792c18357a1950a4b4e4d0f2cecd4bfc2f5631979f2880efdfd1。接收latent-image-section6-acceptance-v1.json，502旧绑定保持。
 
 85e48c核PRIVATE；docs/labs和237内容+7导航未改，无新构建/浏览器/权重/图集/云费/独立代理/Datawhale信用。Lab108 B60/C28/D102未启动、C门槛false。下一步第7节评价和Lab109具体输入/完整A/B/C/D设计，再第8节、六答案、交互/正式1613；模型权重与运行兼容/空条件训练来源仍需真实门槛。17方向/家族/精读/Datawhale及完整首版公开全部保留，Goal active，持续私有commit/push。
+
+
+## 2026-10-18：条件评价与1613第七节
+
+父55caef06a84dde7075e3e97796c1342aa55dc942；上一阶段第六节progress。GenEval正式21页全部文字/图版与作者7文件888行实际阅读，4个Python共689行。作者提交af4902f24d3ca90ebbb446dd9891a59e0f82725f；553提示全部机器解析、仅第1/81/180/260/354/454行人工读，其余547不记人工通读。README外链图未取。实际逐页/逐文件观察及工具身份在evaluation-v1笔记与ledger，获取清单不是阅读证明。
+
+8876c2首次5项有限CPU检查冻结：条件交换保边缘统计、原evaluate计数、原relative_position额外归一化门槛、微/宏/any-success和缺失分母、条件均值与分布采样的MSE。没有检测器/CLIP/生成模型/真实FID/原summary脚本运行。论文above不等号和22点计数基线差异已记录，不能把评分器agreement当生成质量。
+
+第七节18小节完成，fa1480/93fc62全文作者自审。5f7a42原静态保留；修正“评分器判对”含混后c574bf最终v2通过593公式/130显示式/10表/38来源且前六节保持，候选前七节123小节151804B/SHA4aef497e88df67e3807592083ddd3daec27e34e62613f0698f6a0d30d5b4133f。接收latent-image-section7-acceptance-v1.json，514旧绑定保持。
+
+c28ecc核PRIVATE；未改docs/labs，无新build/browser/代理/Datawhale全文信用；无模型权重/图像集下载、无云费。Lab108 B60/C28/D102未启动、C runtime_satisfied=false。下一步Lab109原创具体输入及完整A/B/C/D，再第8节/六答案/交互/正式1613。正式237内容+7导航及全书剩余范围保持，Goal active，持续私有备份。

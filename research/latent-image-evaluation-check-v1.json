@@ -1,0 +1,368 @@
+{
+  "created_at": "2026-10-17T18:51:50.079808+00:00",
+  "source": {
+    "path": "research/check-latent-image-evaluation-v1.py",
+    "bytes": 7624,
+    "sha256": "c2a40aa068f2c9a2249a694120f6fb698ca7ef3b015505f71fbc2b796e7567b8"
+  },
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "1.26.4",
+    "device": "cpu"
+  },
+  "original_definitions": {
+    "source": {
+      "path": ".references/multimodal-latent-image/evaluation-v1/repo/evaluation/evaluate_images.py",
+      "bytes": 11597,
+      "sha256": "c0fdeb8315f7d3ed72b56f466652afba5216f854109c6eeea339f9982474ea46"
+    },
+    "ranges": [
+      {
+        "name": "relative_position",
+        "start": 140,
+        "end": 157
+      },
+      {
+        "name": "evaluate",
+        "start": 160,
+        "end": 220
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "Swapping all conditions preserves the marginal while failing every conditional pair",
+      "passed": true,
+      "conditions": [
+        "A",
+        "B"
+      ],
+      "reference_features": [
+        -1.0,
+        1.0
+      ],
+      "generated_features": [
+        1.0,
+        -1.0
+      ],
+      "gaussian_moment_distance": 0.0,
+      "paired_feature_mse": 4.0,
+      "conditional_success": 0.0,
+      "boundary": "Two hand-defined scalar features and exact labels; not Inception features or a measured image FID."
+    },
+    {
+      "name": "Original evaluator distinguishes existence from exact counting through an exclusion clause",
+      "passed": true,
+      "cases": [
+        {
+          "case": "presence_with_extra_objects",
+          "expected": true,
+          "actual": true,
+          "reason": ""
+        },
+        {
+          "case": "exact_two",
+          "expected": true,
+          "actual": true,
+          "reason": ""
+        },
+        {
+          "case": "three_rejects_exact_two",
+          "expected": false,
+          "actual": false,
+          "reason": "expected dog<3, found 3"
+        },
+        {
+          "case": "missing_rejects_presence",
+          "expected": false,
+          "actual": false,
+          "reason": "expected dog>=1, found 0"
+        }
+      ],
+      "boundary": "Manual detected-object records, no detector thresholding, image decoding, color classifier or model execution."
+    },
+    {
+      "name": "Original direction normalization is stricter than the paper single-axis inequality",
+      "passed": true,
+      "threshold": 0.1,
+      "paper_horizontal_rule_accepts_gap_point5": true,
+      "cases": [
+        {
+          "case": "small_horizontal_gap",
+          "box_a": [
+            -1.0,
+            -1.0,
+            1.0,
+            1.0,
+            0.99
+          ],
+          "box_b": [
+            -0.5,
+            -1.0,
+            1.5,
+            1.0,
+            0.99
+          ],
+          "actual": [],
+          "expected": []
+        },
+        {
+          "case": "larger_horizontal_gap",
+          "box_a": [
+            -1.0,
+            -1.0,
+            1.0,
+            1.0,
+            0.99
+          ],
+          "box_b": [
+            0.0,
+            -1.0,
+            2.0,
+            1.0,
+            0.99
+          ],
+          "actual": [
+            "left of"
+          ],
+          "expected": [
+            "left of"
+          ]
+        },
+        {
+          "case": "above",
+          "box_a": [
+            -1.0,
+            -2.0,
+            1.0,
+            0.0,
+            0.99
+          ],
+          "box_b": [
+            -1.0,
+            -1.0,
+            1.0,
+            1.0,
+            0.99
+          ],
+          "actual": [
+            "above"
+          ],
+          "expected": [
+            "above"
+          ]
+        },
+        {
+          "case": "small_diagonal",
+          "box_a": [
+            -1.0,
+            -1.0,
+            1.0,
+            1.0,
+            0.99
+          ],
+          "box_b": [
+            0.0,
+            0.0,
+            2.0,
+            2.0,
+            0.99
+          ],
+          "actual": [],
+          "expected": []
+        },
+        {
+          "case": "larger_diagonal",
+          "box_a": [
+            -1.0,
+            -1.0,
+            1.0,
+            1.0,
+            0.99
+          ],
+          "box_b": [
+            1.0,
+            1.0,
+            3.0,
+            3.0,
+            0.99
+          ],
+          "actual": [
+            "above",
+            "left of"
+          ],
+          "expected": [
+            "above",
+            "left of"
+          ]
+        },
+        {
+          "case": "coincident",
+          "box_a": [
+            -1.0,
+            -1.0,
+            1.0,
+            1.0,
+            0.99
+          ],
+          "box_b": [
+            -1.0,
+            -1.0,
+            1.0,
+            1.0,
+            0.99
+          ],
+          "actual": [],
+          "expected": []
+        }
+      ],
+      "boundary": "Synthetic boxes; original function only. The paper above inequality has the opposite sign to its coordinate semantics and this implementation."
+    },
+    {
+      "name": "Image micro-average, task macro-average, prompt any-success and completion have different denominators",
+      "passed": true,
+      "manual_rows": [
+        {
+          "task": "A",
+          "prompt": "a1",
+          "sample": 0,
+          "correct": true
+        },
+        {
+          "task": "A",
+          "prompt": "a1",
+          "sample": 1,
+          "correct": false
+        },
+        {
+          "task": "A",
+          "prompt": "a1",
+          "sample": 2,
+          "correct": false
+        },
+        {
+          "task": "A",
+          "prompt": "a1",
+          "sample": 3,
+          "correct": false
+        },
+        {
+          "task": "A",
+          "prompt": "a2",
+          "sample": 0,
+          "correct": true
+        },
+        {
+          "task": "A",
+          "prompt": "a2",
+          "sample": 1,
+          "correct": false
+        },
+        {
+          "task": "A",
+          "prompt": "a2",
+          "sample": 2,
+          "correct": false
+        },
+        {
+          "task": "A",
+          "prompt": "a2",
+          "sample": 3,
+          "correct": false
+        },
+        {
+          "task": "B",
+          "prompt": "b1",
+          "sample": 0,
+          "correct": false
+        },
+        {
+          "task": "B",
+          "prompt": "b1",
+          "sample": 1,
+          "correct": false
+        },
+        {
+          "task": "B",
+          "prompt": "b1",
+          "sample": 2,
+          "correct": false
+        },
+        {
+          "task": "B",
+          "prompt": "b1",
+          "sample": 3,
+          "correct": false
+        }
+      ],
+      "observed_images": 12,
+      "planned_images": 16,
+      "missing": [
+        [
+          "b2",
+          0
+        ],
+        [
+          "b2",
+          1
+        ],
+        [
+          "b2",
+          2
+        ],
+        [
+          "b2",
+          3
+        ]
+      ],
+      "micro": 0.16666666666666666,
+      "per_task": {
+        "A": 0.25,
+        "B": 0.0
+      },
+      "macro": 0.125,
+      "any_success_per_observed_prompt": 0.6666666666666666,
+      "completion": 0.75,
+      "successful_deliveries_per_planned_image": 0.125,
+      "boundary": "Arithmetic on two invented tasks, not the six-task GenEval result. Missing images remain unknown model outcomes; delivery rate is separately defined."
+    },
+    {
+      "name": "A point estimate can minimize squared error while a correct conditional sampler preserves both modes",
+      "passed": true,
+      "conditional_modes": [
+        [
+          1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "probabilities": [
+        0.5,
+        0.5
+      ],
+      "point_estimate": [
+        0.0,
+        0.0
+      ],
+      "expected_per_pixel_mse_point": 1.0,
+      "expected_per_pixel_mse_independent_sample": 2.0,
+      "observation": "mean of the two pixels",
+      "observation_values": [
+        0.0,
+        0.0
+      ],
+      "boundary": "Exhaustive two-pixel conditional example; reuses the earlier collision idea to check a new expected-risk comparison. No trained model or perceptual metric."
+    }
+  ],
+  "detector_run": false,
+  "clip_run": false,
+  "generative_model_run": false,
+  "summary_script_run": false,
+  "real_image_metrics": false,
+  "model_weights_or_image_datasets_downloaded": false,
+  "passed": true,
+  "check_count": 5
+}

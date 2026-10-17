@@ -1,8 +1,8 @@
 # 1613潜表示与条件图像生成：输入与章节设计
 
-最新状态（2026-10-18，父624517ae）：实际读训练/数据/框架13文件3679行全文及2文件589行部分，固定Lightning1.4.2提交核累积/EMA/恢复。3项CPU机制通过，第6节16小节完成；候选前六节105小节，550公式/123显示式严格静态，前五节保持。接收`../latent-image-section6-acceptance-v1.json`。最初implementation34/34文件文字已读；新增依赖部分范围如实保留。第7—8节、六答案、Lab109具体输入/完整设计、交互与正式1613仍待，Goal active。
+最新状态（2026-10-18，父55caef06）：GenEval正式21页文字/页图、7文件888行全文已读，553提示机器解析而仅6条人工阅读。5项有限检查通过；第7节18小节完成，前七节123小节、593公式/130显示式/38来源严格静态，前六节正文保持。接收`../latent-image-section7-acceptance-v1.json`。Lab109具体输入/完整A/B/C/D设计、第8节、六答案、交互与正式1613仍待；所有模型未运行，Goal active。
 
-下文保留父ff5cf679起步时的结构与输入合同；旧表中“已取得但未读”对应当时状态，最新阅读以`multimodal-latent-image-vae-cfg-v1.md`、`multimodal-latent-image-vq-v1.md`、`multimodal-latent-image-implementation-v1.md`、`multimodal-latent-image-diffusion-code-v1.md`、`multimodal-latent-image-condition-code-v1.md`、`multimodal-latent-image-guidance-v1.md`、`multimodal-latent-image-execution-v1.md`及各自ledger为准。
+下文保留父ff5cf679起步时的结构与输入合同；旧表中“已取得但未读”对应当时状态，最新阅读以`multimodal-latent-image-vae-cfg-v1.md`、`multimodal-latent-image-vq-v1.md`、`multimodal-latent-image-implementation-v1.md`、`multimodal-latent-image-diffusion-code-v1.md`、`multimodal-latent-image-condition-code-v1.md`、`multimodal-latent-image-guidance-v1.md`、`multimodal-latent-image-execution-v1.md`、`multimodal-latent-image-evaluation-v1.md`及各自ledger为准。
 
 ## 这一单元从什么问题开始
 
@@ -27,7 +27,7 @@
 
 ## 八节正文的具体合同
 
-八节结构保留；当前第1—6节已形成候选，其余待写，不计正式全书覆盖数。1613作为潜表示/条件生成完整单元；旧curriculum v1把LDM、DiT与flow放在一行，现在按负载细分，后续内容保留。
+八节结构保留；当前第1—7节已形成候选，其余待写，不计正式全书覆盖数。1613作为潜表示/条件生成完整单元；旧curriculum v1把LDM、DiT与flow放在一行，现在按负载细分，后续内容保留。
 
 | 节 | 读者需要解决的问题 | 必须给出的解释、算例和验收点 |
 | --- | --- | --- |
@@ -61,7 +61,7 @@
 
 ## 下一步的明确顺序
 
-1. 第7节评价继续沿用已核重建/生成、条件遵循和覆盖来源；只补实际需要的证据，不把未采用深度/边缘或DDP启动段自动扩成全面审计。main/setup、ImagePaths与采用更新时钟已读，按execution ledger去重；空条件训练来源仍保留未知。
-2. 前6节候选已完成。冻结Lab109原创具体输入与完整A/B/C/D训练/采样/评价/资源/随机恢复合同，再写第8节；保留原数据分片、EMA精度及classifier接口等缺口，不把有限检查当完整原环境运行。
+1. 第7节评价已完成，按evaluation ledger采用GenEval历史方法及原代码几何/汇总边界；不重复评价研究。立即冻结Lab109原创输入、独立评分与完整A/B/C/D设计；空条件训练来源、特定模型权重和依赖运行门槛仍如实处理。
+2. 前7节候选已完成。冻结Lab109原创具体输入与完整A/B/C/D训练/采样/评价/资源/随机恢复合同，再写第8节；保留原数据分片、EMA精度及classifier接口等缺口，不把有限检查当完整原环境运行。
 3. 按上述八节写完整原创中文正文与六份答案；冻结Lab109的具体输入、全部训练/采样/评价/资源设计，再做有必要的小规模检查。
 4. 交互、作者全章复读、严格公式/链接/构建与本地整页验收后，才接入正式1613。每批持续私有commit/push；全书完整验收后再公开仓库和Pages。

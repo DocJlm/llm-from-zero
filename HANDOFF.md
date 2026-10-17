@@ -1,21 +1,19 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1613第六节）**：Goal active。父624517aed492adf04440f3de50b8be0de7ca1796，e01d9f洁净且HEAD=origin/main，上轮第五节progress。接收research/latent-image-section6-acceptance-v1.json。前六节105小节；正式237内容+7导航，整书未完成/未公开。
+> **最新续作定位（2026-10-18，1613第七节）**：Goal active。父55caef06a84dde7075e3e97796c1342aa55dc942；上轮第六节progress。接收research/latent-image-section7-acceptance-v1.json。前七节123小节，正式237内容+7导航，整书未完成/未公开。
 >
-> **下一步**读research/reading/multimodal-latent-image-execution-v1.md及ledger、course-candidate和intake。推进第7节评价，冻结Lab109原创具体输入及完整A/B/C/D设计，再第8节、六答案、交互与正式验收。main741/setup13/taming VQ404已读；最初implementation34/34文字读取闭合，不再把它们当未读。权重/依赖/预处理运行合同和空条件训练来源仍有真实缺口，不能把采样入口当训练证明。
+> **下一步**直接冻结Lab109原创具体输入与独立评价、完整A/B/C/D设计，再第8节、六答案、交互和正式1613。读course-candidate、intake-v1与evaluation-v1笔记/ledger，不重复开评价大范围研究。Lab109目录尚无；模型/权重/运行依赖和空条件训练来源须如实设置门槛。
 >
-> 新data-v1含LDM base23/lsun92/imagenet394与cin-ldm-vq-f8配置98，dd2cfd取得4文件。execution-deps-v1由4c5464取得8文件；taming base70/utils169、Lightning epoch446/batch683/native_amp97/checkpoint449全文；taming imagenet只1—285/558，DDP只1—166和269—406/453。共13全文3679行、2部分589行=4268实际阅读行。后续未采用范围不自动扩成全面审计。Lightning1.4.2固定b845c449a89f72c78570462aa1a0d05d2f91a6b4，未安装旧框架；LDM/taming仍a506df5/3ba01b2。Datawhale本轮新增0，旧论文与README媒体范围保持。
+> 本批GenEval NeurIPS2023正式21页全部文字及页图实际阅读；7文件888行全文，其中Python4文件689行。作者快照af4902f24d3ca90ebbb446dd9891a59e0f82725f。553提示metadata全部机器解析、只有1/81/180/260/354/454行人工读；README外链图未取，引用工作不扩信用。论文above不等号、计数22点的基线版本、代码位置归一化与宏微/缺失分母均记具体观察。
 >
-> 核配置合并/实际学习率、先裁后缩与先缩后裁、子集类别编号、两优化器、累积/EMA/scheduler时钟和checkpoint字段。默认DDP find_unused_parameters=True补上未用词表头处理依据，但不当真实DDP执行。原main默认CUDA callback和SIGUSR等跨平台边界、ImageNet构造自动准备/标签/参数覆盖、cin f8 ckpt_path指YAML都保留。native AMP returnFalse不是成功标志；默认完整checkpoint也不保证逐rank RNG/数据游标及位级恢复。
+> 8876c2首次5项CPU检查已冻结：交换条件边缘统计不变、原evaluate计数、原relative_position几何、微宏/any-success与缺失样本、条件采样期望MSE。仅手工数组和AST纯函数，没有检测器/CLIP/生成模型、图像FID或原summary脚本执行；不重跑旧检查。
 >
-> b8e2b5首次3项CPU机制通过，research/check-latent-image-execution-v1.py及latent-image-execution-check-v1.json冻结。原EMA与batch-end在手工参数0→1→1上得到0/.75/.9230769，仅参数变化调用则.8181818；只模型改double时注册EMA仍0；原worker_init_fn在单进程mock元数据中10/3丢编号9。无优化器、Trainer、完整图像模型、真实worker或DDP。旧24/27/28/10/10/7/7与Lab108不重跑。
+> 第七节18小节经fa1480/93fc62全文作者自审，非独立审阅。首次静态5f7a42保留；修正评分器预测阳性率表述后，c574bf v2通过593公式/130显示式/10表/38来源零warning，前六节正文保持。候选151804B/SHA4aef497e88df67e3807592083ddd3daec27e34e62613f0698f6a0d30d5b4133f。第8节、六答案、Lab109、交互与正式接入仍待。
 >
-> 第六节16小节完成，13186f/2ce6c9全文作者自审，85e48c最终笔记补记回读。13186f静态550公式/123显示式/9表/32来源零warning、前五节正文保持。候选132137B/SHA1a3dbedbf304792c18357a1950a4b4e4d0f2cecd4bfc2f5631979f2880efdfd1。第7—8节/六答案/Lab109目录与完整设计/交互/正式1613仍待。自审不称独立审阅。
+> 历次证据按各ledger保留：LDM47、VAE/CFG各14、VQ47、LPIPS14、ADM45页实际图文阅读；TTUR只5—7页、CleanFID15页旧范围不扩。原implementation34/34文字已读，execution-v1新增13全文3679行/2部分589行；未采用依赖段不扩大审计。Lightning1.4.2固定b845c449a89f72c78570462aa1a0d05d2f91a6b4；原main/预处理/EMA/恢复缺口保留，历史框架未安装。
 >
-> 上轮ADM正式15+补充30页全部文本/页图已读，guidance ledger保留；CFG/VAE14各、LDM47、VQ47、LPIPS14等不重复计。原LDM classifier连续噪声接口与ddpm不匹配的静态缺口、文本0.18215/BERT1280/32、Churches样本std/L1、日志随机流与预处理采用范围继续保留。
+> 正式1612仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，旧构建307.57秒/整页验收及原失败保留。本批未改docs/labs，无新build/browser；Lab108 B60/C28/D102未启动、C runtime_satisfied=false。旧随机CPU前向不当训练/权重验证，Lab106/107 Gloo失败与Lab107 D114未执行保持。
 >
-> 正式1612仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，旧最终构建307.57秒/整页验收有效，原失败保留。本轮docs/labs未改、无新build/browser，所有exec终态。Lab108 B60/C28/D102未启动、C runtime_satisfied=false；旧随机CPU前向不当训练/权重验证。Lab106/107 Gloo失败和Lab107 D114未执行保持。
->
-> 1503—1514独立审阅早已完成、11发现关闭，不重派；旧授权不扩到16xx。本轮无新代理。DiT/flow、图像视频、统一多模态/综合项目从1614起顺延；17编/家族/原文带读/相关Datawhale真实阅读及全首版公开全部保留。85e48c核PRIVATE，持续私有commit/push，完整验收后才公开/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+> 1503—1514独立审阅已完成、11发现关闭，旧授权不扩到16xx。本批无代理、无新增Datawhale阅读信用、无云费/模型权重/图集。c28ecc核PRIVATE，持续commit/push；完整首版后才公开/Pages。第17编、家族/带读、真实Datawhale阅读和全部后续范围保留。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下方保留历史迁移记录。
 
