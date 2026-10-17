@@ -1,19 +1,19 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17，Lab108 A1首次运行与扩散第4节）**：Goal active。父b85160f6a247fa438bfe55e4a13bc8c156e54d3b，8ff1fb洁净。本轮1612候选到四节31小节，正式1612仍无；236内容+7导航/正式1611沿用已验收状态。
+> **最新续作定位（2026-10-17，1612第5节与U-Net形状算表）**：Goal active。父3bb97e6f5f72f3c070e6d60683b98d457498e955，980b03洁净。本轮候选五节45小节，正式1612仍无；236内容+7导航及正式1611沿用原验收。
 >
-> **下一步**先读research/image-diffusion-a-run-acceptance-v1.json及reading/multimodal-image-diffusion-a-runtime-v1.md。继续第5节U-Net输入/输出、逐层形状、skip、时间嵌入、attention和参数/激活预算；继而接读DDIM等第6节采样采用的一手材料，闭合训练/EMA/恢复/采样协议与B/C/D完整资源设计，再第7—8/六解答/交互/全章/正式页。不重复本A1、旧语音/视频Lab或指标。
+> **下一步**先读research/image-diffusion-unet-acceptance-v1.json及reading/multimodal-image-diffusion-unet-v1.md。按第6节采用范围接读DDIM等采样一手材料，写训练/数据/随机数/EMA/恢复/采样协议，闭合B/C/D完整资源设计，再第7—8/六解答/交互/全章/正式页。不重复A1、形状算表、旧语音/视频Lab或指标。
 >
-> Lab108原A_SPEC/a-inputs/a-reference保持，输入SHA1ad98c71267132703b58ee86a85b45ca34d7154a735361527e77a0d1f25c9a1f、参考SHAe09fbbd6c86787d471dad2e992b3c1cf53daf80950e9d406198ad47f33c2e76d。原actual_results=null是执行前材料字段，实际运行另存，不能再说“Lab108尚无运行器/未执行”。schema/core/verify/run与A_IMPLEMENTATION的8冻结文件在首轮后未变。
+> 56abd4先冻结3作者文件/4上游身份，再AST与unet_layout.py首轮exit0。results/unet-layout-first-v1五文件：328语义参数条目、35,746,307参数、10结构参数检查和时间嵌入/GN小数组通过；不是TensorFlow图变量导出/模型前向。report2065B/SHAf7851ed2825caf5a5aea16ba31a105bd3b7cb730aacc12c43e337a6a200da3d8；layout98523B/SHA42f5ac6117d71067d327789c024a8a88aededc6d15ee8879202cbf093be986d1。12跳接与6注意力存储均标条件估算，不是实测显存。输入/脚本/合同冻结未改。
 >
-> cf680c首轮exit0，results/first-run-v1有23文件，12/12正常、17/17预期拒绝、1199字段/数值/结构核对；实际报告SHA31812bfff0ff11bdc146a1f7192b98b4f1c7da8d24e1c857c327d981f72ea3c6。961c50十CLI保护全exit2且首轮产物SHA不变。A10原1045点不等1045独立实验；6ec319另对254内部概率作只读Simpson积分，最大差1.1709383462843448e−16，两尾另核，不重跑计算器。没有TF导入、模型/训练、随机采样或云费。
+> 当前候选research/reading/multimodal-image-diffusion-course-candidate.md为61282B/SHAfc326444f2f6e8fd1b6588927c4ea368887a31a89cd62f40e544c0da2729b58d。新增第5节14小节，原1—4读者正文保持；74ae11/efaa5d全文作者复读，967a30静态v3通过281公式65显示/11表/8来源/3正文内链/零warning。无独立新代理、无本批站点build/browser。
 >
-> 第4节完整11小节包含ELBO与KL差值、三个项、固定方差常数、噪声权重、t=1离散bin、时间sum/mean、像素分母、score条件平均及clip边界；真实A12/A09/A10算术接入，不假称模型效果。d325a9/8fe3b4全文作者复读。421dc3静态v2通过229公式53显示/7表/7来源/1正文内链/零warning。当前候选research/reading/multimodal-image-diffusion-course-candidate.md为40564B/SHA55663a9ae03160c1366ec694f15f1dfa056ae3f5355b0142930292cc2bc7ca97，原1—3读者正文保持。
+> DDPM固定1e0dceb3b3495bbe19116a5e1b3596cd0706c543的unet/nn及CIFAR配置复读，不增加原8全文1279行+TPU wrapper361行的唯一计数。5383ad另取TensorFlow1.15固定590d6eef7e91a6a7392c8ffffb7b58f2e0c8bc6b的源码/许可/元数据三件45419B；normalization.py实际读1—16/159—391共249行，含完整group_norm函数，但文件局部，LICENSE未全文读。新论文/Datawhale全文0，未导入TF，不vendor代码。
 >
-> DDPM正式12页+补充13页仍沿用完整图文阅读；代码1e0dceb3b3495bbe19116a5e1b3596cd0706c543为8全文1279行+TPU wrapper1—235/390—515共361行，合计1640含README/requirements。另一个diffusion_utils.py299行仍未读。没有根LICENSE，不vendor原代码。原16资产100147764B/53派生/25阅读辅助保持，原默认编码失败保留。新论文/Datawhale全文计数本轮0；旧两Notebook图片附件视觉缺口仍在，不抹掉。
+> 先前Lab108 A1见image-diffusion-a-run-acceptance-v1.json：cf680c首次12正常/17拒绝/1199字段数值结构点、961c50十CLI保护、6ec319仅保存结果独立积分。首轮23文件、保护9文件、8冻结源保持，原actual_results=null属于执行前材料，真实输出另存。A1报告SHA31812bfff0ff11bdc146a1f7192b98b4f1c7da8d24e1c857c327d981f72ea3c6。没有模型训练/权重/数据集下载/云费。
 >
-> 1611及七交互见video-integration-acceptance-v1.json，正式文件166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2不变。旧Lab106/107和失败不重跑，D114模型作业仍未执行；Qwen视频报告保持20/42页。HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不改。
+> DDPM正文12页+补充13页图文已读；16原资产/53派生/25阅读辅助和最初编码失败保持，diffusion_utils.py299行仍未读。旧Datawhale两Notebook图片附件视觉缺口不抹掉，Qwen视频报告仍20/42页。正式1611为166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2；Lab106/107及旧失败不重跑，D114模型作业仍未执行。
 >
-> 潜空间/流匹配、图像视频生成、统一多模态、综合证据、17编、家族、原文带读、真实Datawhale阅读及完整首版公开范围均保持。旧1503—1514代理授权不外推16编，本批无新代理。持续私有commit/push，完整验收后才公开，Goal active。
+> HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不改。潜空间/流匹配、图像视频生成、统一多模态、综合证据、17编、家族、原文带读、真实Datawhale阅读与最终完整首版公开范围保持。旧1503—1514代理授权不外推16编，本批无新代理。e72590确认PRIVATE/main；持续私有commit/push，完整验收后才公开，Goal active。
 
 下方保留历史迁移记录。
 

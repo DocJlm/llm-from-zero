@@ -1,0 +1,38 @@
+{
+  "scope": "Authored shape/parameter reference before calculator execution; not model measurements",
+  "config": {
+    "side": 32,
+    "input_channels": 3,
+    "base_channels": 128,
+    "multipliers": [1, 2, 2, 2],
+    "residual_blocks_per_down_level": 2,
+    "attention_sides": [16],
+    "groups": 32,
+    "output_channels": 3,
+    "bytes_per_scalar": 4,
+    "batches_for_storage": [1, 16, 128]
+  },
+  "manual_reference": {
+    "residual_channel_pairs_in_order": [[128,128],[128,128],[128,256],[256,256],[256,256],[256,256],[256,256],[256,256],[256,256],[256,256],[512,256],[512,256],[512,256],[512,256],[512,256],[512,256],[512,256],[512,256],[384,256],[384,128],[256,128],[256,128]],
+    "attention_side_channels_in_order": [[16,256],[16,256],[4,256],[16,256],[16,256],[16,256]],
+    "skip_shapes_HWC_in_push_order": [[32,32,128],[32,32,128],[32,32,128],[16,16,128],[16,16,256],[16,16,256],[8,8,256],[8,8,256],[8,8,256],[4,4,256],[4,4,256],[4,4,256]],
+    "downsample_channels": [128,256,256],
+    "upsample_convolution_channels": [256,256,256],
+    "skip_elements_per_sample": 618496,
+    "score_elements_all_attention_per_sample": 327936,
+    "time_MLP_parameters": 328704,
+    "learned_variance_head_extra_parameters": 3459
+  },
+  "time_indices": [0, 1, 999],
+  "authored_group_norm": {
+    "shape_NHWC": [1,1,1,4],
+    "groups": 2,
+    "epsilon": 0.000001,
+    "x": [-1,1,5,5],
+    "gamma": [1,1,1,1],
+    "offset": [0,0,0,0],
+    "expected_group_means": [0,5],
+    "expected_group_variances": [1,0],
+    "expected_output": [-0.999999500000375,0.999999500000375,0,0]
+  }
+}

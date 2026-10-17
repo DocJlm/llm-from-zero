@@ -1,0 +1,5405 @@
+{
+  "scope": "Authored integer/shape accounting, not TensorFlow graph or measured peak memory",
+  "config": {
+    "side": 32,
+    "input_channels": 3,
+    "base_channels": 128,
+    "multipliers": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "residual_blocks_per_down_level": 2,
+    "attention_sides": [
+      16
+    ],
+    "groups": 32,
+    "output_channels": 3,
+    "bytes_per_scalar": 4,
+    "batches_for_storage": [
+      1,
+      16,
+      128
+    ]
+  },
+  "output_HWC": [
+    32,
+    32,
+    3
+  ],
+  "variables": [
+    {
+      "name": "time_mlp/first/weight",
+      "shape": [
+        128,
+        512
+      ],
+      "parameters": 65536,
+      "kind": "time_mlp"
+    },
+    {
+      "name": "time_mlp/first/bias",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "time_mlp"
+    },
+    {
+      "name": "time_mlp/second/weight",
+      "shape": [
+        512,
+        512
+      ],
+      "parameters": 262144,
+      "kind": "time_mlp"
+    },
+    {
+      "name": "time_mlp/second/bias",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "time_mlp"
+    },
+    {
+      "name": "input/weight",
+      "shape": [
+        3,
+        3,
+        3,
+        128
+      ],
+      "parameters": 3456,
+      "kind": "conv"
+    },
+    {
+      "name": "input/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "conv"
+    },
+    {
+      "name": "down0/block0/norm1/gamma",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down0/block0/norm1/offset",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down0/block0/conv1/weight",
+      "shape": [
+        3,
+        3,
+        128,
+        128
+      ],
+      "parameters": 147456,
+      "kind": "conv"
+    },
+    {
+      "name": "down0/block0/conv1/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "conv"
+    },
+    {
+      "name": "down0/block0/time/weight",
+      "shape": [
+        512,
+        128
+      ],
+      "parameters": 65536,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down0/block0/time/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down0/block0/norm2/gamma",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down0/block0/norm2/offset",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down0/block0/conv2/weight",
+      "shape": [
+        3,
+        3,
+        128,
+        128
+      ],
+      "parameters": 147456,
+      "kind": "conv"
+    },
+    {
+      "name": "down0/block0/conv2/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "conv"
+    },
+    {
+      "name": "down0/block1/norm1/gamma",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down0/block1/norm1/offset",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down0/block1/conv1/weight",
+      "shape": [
+        3,
+        3,
+        128,
+        128
+      ],
+      "parameters": 147456,
+      "kind": "conv"
+    },
+    {
+      "name": "down0/block1/conv1/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "conv"
+    },
+    {
+      "name": "down0/block1/time/weight",
+      "shape": [
+        512,
+        128
+      ],
+      "parameters": 65536,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down0/block1/time/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down0/block1/norm2/gamma",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down0/block1/norm2/offset",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down0/block1/conv2/weight",
+      "shape": [
+        3,
+        3,
+        128,
+        128
+      ],
+      "parameters": 147456,
+      "kind": "conv"
+    },
+    {
+      "name": "down0/block1/conv2/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "conv"
+    },
+    {
+      "name": "down0/sample/weight",
+      "shape": [
+        3,
+        3,
+        128,
+        128
+      ],
+      "parameters": 147456,
+      "kind": "conv"
+    },
+    {
+      "name": "down0/sample/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "conv"
+    },
+    {
+      "name": "down1/block0/norm1/gamma",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down1/block0/norm1/offset",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down1/block0/conv1/weight",
+      "shape": [
+        3,
+        3,
+        128,
+        256
+      ],
+      "parameters": 294912,
+      "kind": "conv"
+    },
+    {
+      "name": "down1/block0/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "down1/block0/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down1/block0/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down1/block0/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down1/block0/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down1/block0/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "down1/block0/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "down1/block0/shortcut/weight",
+      "shape": [
+        128,
+        256
+      ],
+      "parameters": 32768,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "down1/block0/shortcut/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "down1/block0/attention/norm/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down1/block0/attention/norm/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down1/block0/attention/q/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block0/attention/q/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block0/attention/k/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block0/attention/k/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block0/attention/v/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block0/attention/v/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block0/attention/output/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block0/attention/output/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block1/norm1/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down1/block1/norm1/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down1/block1/conv1/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "down1/block1/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "down1/block1/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down1/block1/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down1/block1/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down1/block1/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down1/block1/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "down1/block1/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "down1/block1/attention/norm/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down1/block1/attention/norm/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down1/block1/attention/q/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block1/attention/q/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block1/attention/k/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block1/attention/k/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block1/attention/v/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block1/attention/v/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block1/attention/output/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/block1/attention/output/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "down1/sample/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "down1/sample/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "down2/block0/norm1/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down2/block0/norm1/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down2/block0/conv1/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "down2/block0/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "down2/block0/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down2/block0/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down2/block0/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down2/block0/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down2/block0/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "down2/block0/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "down2/block1/norm1/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down2/block1/norm1/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down2/block1/conv1/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "down2/block1/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "down2/block1/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down2/block1/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down2/block1/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down2/block1/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down2/block1/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "down2/block1/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "down2/sample/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "down2/sample/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "down3/block0/norm1/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down3/block0/norm1/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down3/block0/conv1/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "down3/block0/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "down3/block0/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down3/block0/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down3/block0/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down3/block0/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down3/block0/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "down3/block0/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "down3/block1/norm1/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down3/block1/norm1/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down3/block1/conv1/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "down3/block1/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "down3/block1/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down3/block1/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "down3/block1/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down3/block1/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "down3/block1/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "down3/block1/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "middle/block0/norm1/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "middle/block0/norm1/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "middle/block0/conv1/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "middle/block0/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "middle/block0/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "middle/block0/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "middle/block0/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "middle/block0/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "middle/block0/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "middle/block0/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "middle/attention/norm/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "middle/attention/norm/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "middle/attention/q/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "middle/attention/q/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "middle/attention/k/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "middle/attention/k/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "middle/attention/v/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "middle/attention/v/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "middle/attention/output/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "middle/attention/output/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "middle/block1/norm1/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "middle/block1/norm1/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "middle/block1/conv1/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "middle/block1/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "middle/block1/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "middle/block1/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "middle/block1/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "middle/block1/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "middle/block1/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "middle/block1/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/block0/norm1/gamma",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up3/block0/norm1/offset",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up3/block0/conv1/weight",
+      "shape": [
+        3,
+        3,
+        512,
+        256
+      ],
+      "parameters": 1179648,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/block0/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/block0/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up3/block0/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up3/block0/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up3/block0/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up3/block0/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/block0/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/block0/shortcut/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up3/block0/shortcut/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up3/block1/norm1/gamma",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up3/block1/norm1/offset",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up3/block1/conv1/weight",
+      "shape": [
+        3,
+        3,
+        512,
+        256
+      ],
+      "parameters": 1179648,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/block1/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/block1/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up3/block1/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up3/block1/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up3/block1/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up3/block1/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/block1/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/block1/shortcut/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up3/block1/shortcut/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up3/block2/norm1/gamma",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up3/block2/norm1/offset",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up3/block2/conv1/weight",
+      "shape": [
+        3,
+        3,
+        512,
+        256
+      ],
+      "parameters": 1179648,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/block2/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/block2/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up3/block2/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up3/block2/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up3/block2/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up3/block2/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/block2/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/block2/shortcut/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up3/block2/shortcut/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up3/sample/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "up3/sample/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/block0/norm1/gamma",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up2/block0/norm1/offset",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up2/block0/conv1/weight",
+      "shape": [
+        3,
+        3,
+        512,
+        256
+      ],
+      "parameters": 1179648,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/block0/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/block0/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up2/block0/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up2/block0/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up2/block0/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up2/block0/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/block0/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/block0/shortcut/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up2/block0/shortcut/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up2/block1/norm1/gamma",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up2/block1/norm1/offset",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up2/block1/conv1/weight",
+      "shape": [
+        3,
+        3,
+        512,
+        256
+      ],
+      "parameters": 1179648,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/block1/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/block1/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up2/block1/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up2/block1/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up2/block1/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up2/block1/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/block1/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/block1/shortcut/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up2/block1/shortcut/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up2/block2/norm1/gamma",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up2/block2/norm1/offset",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up2/block2/conv1/weight",
+      "shape": [
+        3,
+        3,
+        512,
+        256
+      ],
+      "parameters": 1179648,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/block2/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/block2/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up2/block2/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up2/block2/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up2/block2/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up2/block2/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/block2/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/block2/shortcut/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up2/block2/shortcut/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up2/sample/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "up2/sample/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/block0/norm1/gamma",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block0/norm1/offset",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block0/conv1/weight",
+      "shape": [
+        3,
+        3,
+        512,
+        256
+      ],
+      "parameters": 1179648,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/block0/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/block0/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up1/block0/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up1/block0/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block0/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block0/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/block0/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/block0/shortcut/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up1/block0/shortcut/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up1/block0/attention/norm/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block0/attention/norm/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block0/attention/q/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block0/attention/q/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block0/attention/k/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block0/attention/k/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block0/attention/v/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block0/attention/v/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block0/attention/output/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block0/attention/output/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block1/norm1/gamma",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block1/norm1/offset",
+      "shape": [
+        512
+      ],
+      "parameters": 512,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block1/conv1/weight",
+      "shape": [
+        3,
+        3,
+        512,
+        256
+      ],
+      "parameters": 1179648,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/block1/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/block1/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up1/block1/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up1/block1/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block1/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block1/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/block1/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/block1/shortcut/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up1/block1/shortcut/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up1/block1/attention/norm/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block1/attention/norm/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block1/attention/q/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block1/attention/q/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block1/attention/k/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block1/attention/k/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block1/attention/v/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block1/attention/v/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block1/attention/output/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block1/attention/output/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block2/norm1/gamma",
+      "shape": [
+        384
+      ],
+      "parameters": 384,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block2/norm1/offset",
+      "shape": [
+        384
+      ],
+      "parameters": 384,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block2/conv1/weight",
+      "shape": [
+        3,
+        3,
+        384,
+        256
+      ],
+      "parameters": 884736,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/block2/conv1/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/block2/time/weight",
+      "shape": [
+        512,
+        256
+      ],
+      "parameters": 131072,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up1/block2/time/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up1/block2/norm2/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block2/norm2/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block2/conv2/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/block2/conv2/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/block2/shortcut/weight",
+      "shape": [
+        384,
+        256
+      ],
+      "parameters": 98304,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up1/block2/shortcut/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up1/block2/attention/norm/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block2/attention/norm/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up1/block2/attention/q/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block2/attention/q/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block2/attention/k/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block2/attention/k/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block2/attention/v/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block2/attention/v/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block2/attention/output/weight",
+      "shape": [
+        256,
+        256
+      ],
+      "parameters": 65536,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/block2/attention/output/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "attention_projection"
+    },
+    {
+      "name": "up1/sample/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        256
+      ],
+      "parameters": 589824,
+      "kind": "conv"
+    },
+    {
+      "name": "up1/sample/bias",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "conv"
+    },
+    {
+      "name": "up0/block0/norm1/gamma",
+      "shape": [
+        384
+      ],
+      "parameters": 384,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up0/block0/norm1/offset",
+      "shape": [
+        384
+      ],
+      "parameters": 384,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up0/block0/conv1/weight",
+      "shape": [
+        3,
+        3,
+        384,
+        128
+      ],
+      "parameters": 442368,
+      "kind": "conv"
+    },
+    {
+      "name": "up0/block0/conv1/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "conv"
+    },
+    {
+      "name": "up0/block0/time/weight",
+      "shape": [
+        512,
+        128
+      ],
+      "parameters": 65536,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up0/block0/time/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up0/block0/norm2/gamma",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up0/block0/norm2/offset",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up0/block0/conv2/weight",
+      "shape": [
+        3,
+        3,
+        128,
+        128
+      ],
+      "parameters": 147456,
+      "kind": "conv"
+    },
+    {
+      "name": "up0/block0/conv2/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "conv"
+    },
+    {
+      "name": "up0/block0/shortcut/weight",
+      "shape": [
+        384,
+        128
+      ],
+      "parameters": 49152,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up0/block0/shortcut/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up0/block1/norm1/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up0/block1/norm1/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up0/block1/conv1/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        128
+      ],
+      "parameters": 294912,
+      "kind": "conv"
+    },
+    {
+      "name": "up0/block1/conv1/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "conv"
+    },
+    {
+      "name": "up0/block1/time/weight",
+      "shape": [
+        512,
+        128
+      ],
+      "parameters": 65536,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up0/block1/time/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up0/block1/norm2/gamma",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up0/block1/norm2/offset",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up0/block1/conv2/weight",
+      "shape": [
+        3,
+        3,
+        128,
+        128
+      ],
+      "parameters": 147456,
+      "kind": "conv"
+    },
+    {
+      "name": "up0/block1/conv2/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "conv"
+    },
+    {
+      "name": "up0/block1/shortcut/weight",
+      "shape": [
+        256,
+        128
+      ],
+      "parameters": 32768,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up0/block1/shortcut/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up0/block2/norm1/gamma",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up0/block2/norm1/offset",
+      "shape": [
+        256
+      ],
+      "parameters": 256,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up0/block2/conv1/weight",
+      "shape": [
+        3,
+        3,
+        256,
+        128
+      ],
+      "parameters": 294912,
+      "kind": "conv"
+    },
+    {
+      "name": "up0/block2/conv1/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "conv"
+    },
+    {
+      "name": "up0/block2/time/weight",
+      "shape": [
+        512,
+        128
+      ],
+      "parameters": 65536,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up0/block2/time/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "time_projection"
+    },
+    {
+      "name": "up0/block2/norm2/gamma",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up0/block2/norm2/offset",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "up0/block2/conv2/weight",
+      "shape": [
+        3,
+        3,
+        128,
+        128
+      ],
+      "parameters": 147456,
+      "kind": "conv"
+    },
+    {
+      "name": "up0/block2/conv2/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "conv"
+    },
+    {
+      "name": "up0/block2/shortcut/weight",
+      "shape": [
+        256,
+        128
+      ],
+      "parameters": 32768,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "up0/block2/shortcut/bias",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "channel_projection"
+    },
+    {
+      "name": "output_norm/gamma",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "output_norm/offset",
+      "shape": [
+        128
+      ],
+      "parameters": 128,
+      "kind": "group_norm"
+    },
+    {
+      "name": "output/weight",
+      "shape": [
+        3,
+        3,
+        128,
+        3
+      ],
+      "parameters": 3456,
+      "kind": "conv"
+    },
+    {
+      "name": "output/bias",
+      "shape": [
+        3
+      ],
+      "parameters": 3,
+      "kind": "conv"
+    }
+  ],
+  "parameter_tensors": 328,
+  "parameters": 35746307,
+  "parameters_by_kind": {
+    "time_mlp": 328704,
+    "conv": 29952003,
+    "group_norm": 28416,
+    "time_projection": 2560896,
+    "channel_projection": 1297280,
+    "attention_projection": 1579008
+  },
+  "parameters_by_stage": {
+    "time_mlp": 328704,
+    "input": 3584,
+    "down0": 870272,
+    "down1": 3480320,
+    "down2": 3215104,
+    "down3": 2625024,
+    "middle": 2888704,
+    "up3": 6692608,
+    "up2": 6692608,
+    "up1": 7155712,
+    "up0": 1789952,
+    "output_norm": 256,
+    "output": 3459
+  },
+  "operations": [
+    {
+      "name": "input",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        3
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down0/block0/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        128
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down0/block0/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        128
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down0/block0/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          32,
+          32,
+          128
+        ],
+        [
+          32,
+          32,
+          128
+        ]
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ]
+    },
+    {
+      "name": "down0/block1/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        128
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down0/block1/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        128
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down0/block1/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          32,
+          32,
+          128
+        ],
+        [
+          32,
+          32,
+          128
+        ]
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ]
+    },
+    {
+      "name": "down0/sample",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        128
+      ],
+      "output_HWC": [
+        16,
+        16,
+        128
+      ],
+      "kernel": 3,
+      "stride": 2
+    },
+    {
+      "name": "down1/block0/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        16,
+        16,
+        128
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down1/block0/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        16,
+        16,
+        256
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down1/block0/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          16,
+          16,
+          128
+        ],
+        [
+          16,
+          16,
+          256
+        ]
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ]
+    },
+    {
+      "name": "down1/block1/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        16,
+        16,
+        256
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down1/block1/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        16,
+        16,
+        256
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down1/block1/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          16,
+          16,
+          256
+        ],
+        [
+          16,
+          16,
+          256
+        ]
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ]
+    },
+    {
+      "name": "down1/sample",
+      "kind": "conv",
+      "input_HWC": [
+        16,
+        16,
+        256
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ],
+      "kernel": 3,
+      "stride": 2
+    },
+    {
+      "name": "down2/block0/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        8,
+        8,
+        256
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down2/block0/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        8,
+        8,
+        256
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down2/block0/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          8,
+          8,
+          256
+        ],
+        [
+          8,
+          8,
+          256
+        ]
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ]
+    },
+    {
+      "name": "down2/block1/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        8,
+        8,
+        256
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down2/block1/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        8,
+        8,
+        256
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down2/block1/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          8,
+          8,
+          256
+        ],
+        [
+          8,
+          8,
+          256
+        ]
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ]
+    },
+    {
+      "name": "down2/sample",
+      "kind": "conv",
+      "input_HWC": [
+        8,
+        8,
+        256
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 2
+    },
+    {
+      "name": "down3/block0/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down3/block0/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down3/block0/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          4,
+          4,
+          256
+        ],
+        [
+          4,
+          4,
+          256
+        ]
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ]
+    },
+    {
+      "name": "down3/block1/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down3/block1/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "down3/block1/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          4,
+          4,
+          256
+        ],
+        [
+          4,
+          4,
+          256
+        ]
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ]
+    },
+    {
+      "name": "middle/block0/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "middle/block0/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "middle/block0/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          4,
+          4,
+          256
+        ],
+        [
+          4,
+          4,
+          256
+        ]
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ]
+    },
+    {
+      "name": "middle/block1/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "middle/block1/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "middle/block1/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          4,
+          4,
+          256
+        ],
+        [
+          4,
+          4,
+          256
+        ]
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ]
+    },
+    {
+      "name": "up3/block0/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        512
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up3/block0/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up3/block0/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          4,
+          4,
+          512
+        ],
+        [
+          4,
+          4,
+          256
+        ]
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ]
+    },
+    {
+      "name": "up3/block1/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        512
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up3/block1/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up3/block1/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          4,
+          4,
+          512
+        ],
+        [
+          4,
+          4,
+          256
+        ]
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ]
+    },
+    {
+      "name": "up3/block2/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        512
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up3/block2/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up3/block2/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          4,
+          4,
+          512
+        ],
+        [
+          4,
+          4,
+          256
+        ]
+      ],
+      "output_HWC": [
+        4,
+        4,
+        256
+      ]
+    },
+    {
+      "name": "up3/resize",
+      "kind": "nearest_resize",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ]
+    },
+    {
+      "name": "up3/sample",
+      "kind": "conv",
+      "input_HWC": [
+        8,
+        8,
+        256
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up2/block0/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        8,
+        8,
+        512
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up2/block0/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        8,
+        8,
+        256
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up2/block0/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          8,
+          8,
+          512
+        ],
+        [
+          8,
+          8,
+          256
+        ]
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ]
+    },
+    {
+      "name": "up2/block1/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        8,
+        8,
+        512
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up2/block1/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        8,
+        8,
+        256
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up2/block1/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          8,
+          8,
+          512
+        ],
+        [
+          8,
+          8,
+          256
+        ]
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ]
+    },
+    {
+      "name": "up2/block2/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        8,
+        8,
+        512
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up2/block2/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        8,
+        8,
+        256
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up2/block2/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          8,
+          8,
+          512
+        ],
+        [
+          8,
+          8,
+          256
+        ]
+      ],
+      "output_HWC": [
+        8,
+        8,
+        256
+      ]
+    },
+    {
+      "name": "up2/resize",
+      "kind": "nearest_resize",
+      "input_HWC": [
+        8,
+        8,
+        256
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ]
+    },
+    {
+      "name": "up2/sample",
+      "kind": "conv",
+      "input_HWC": [
+        16,
+        16,
+        256
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up1/block0/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        16,
+        16,
+        512
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up1/block0/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        16,
+        16,
+        256
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up1/block0/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          16,
+          16,
+          512
+        ],
+        [
+          16,
+          16,
+          256
+        ]
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ]
+    },
+    {
+      "name": "up1/block1/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        16,
+        16,
+        512
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up1/block1/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        16,
+        16,
+        256
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up1/block1/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          16,
+          16,
+          512
+        ],
+        [
+          16,
+          16,
+          256
+        ]
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ]
+    },
+    {
+      "name": "up1/block2/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        16,
+        16,
+        384
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up1/block2/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        16,
+        16,
+        256
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up1/block2/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          16,
+          16,
+          384
+        ],
+        [
+          16,
+          16,
+          256
+        ]
+      ],
+      "output_HWC": [
+        16,
+        16,
+        256
+      ]
+    },
+    {
+      "name": "up1/resize",
+      "kind": "nearest_resize",
+      "input_HWC": [
+        16,
+        16,
+        256
+      ],
+      "output_HWC": [
+        32,
+        32,
+        256
+      ]
+    },
+    {
+      "name": "up1/sample",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        256
+      ],
+      "output_HWC": [
+        32,
+        32,
+        256
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up0/block0/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        384
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up0/block0/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        128
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up0/block0/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          32,
+          32,
+          384
+        ],
+        [
+          32,
+          32,
+          128
+        ]
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ]
+    },
+    {
+      "name": "up0/block1/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        256
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up0/block1/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        128
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up0/block1/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          32,
+          32,
+          256
+        ],
+        [
+          32,
+          32,
+          128
+        ]
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ]
+    },
+    {
+      "name": "up0/block2/conv1",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        256
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up0/block2/conv2",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        128
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ],
+      "kernel": 3,
+      "stride": 1
+    },
+    {
+      "name": "up0/block2/add",
+      "kind": "residual_add",
+      "input_HWC": [
+        [
+          32,
+          32,
+          256
+        ],
+        [
+          32,
+          32,
+          128
+        ]
+      ],
+      "output_HWC": [
+        32,
+        32,
+        128
+      ]
+    },
+    {
+      "name": "output",
+      "kind": "conv",
+      "input_HWC": [
+        32,
+        32,
+        128
+      ],
+      "output_HWC": [
+        32,
+        32,
+        3
+      ],
+      "kernel": 3,
+      "stride": 1
+    }
+  ],
+  "residuals": [
+    {
+      "name": "down0/block0",
+      "input_HWC": [
+        32,
+        32,
+        128
+      ],
+      "output_channels": 128
+    },
+    {
+      "name": "down0/block1",
+      "input_HWC": [
+        32,
+        32,
+        128
+      ],
+      "output_channels": 128
+    },
+    {
+      "name": "down1/block0",
+      "input_HWC": [
+        16,
+        16,
+        128
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "down1/block1",
+      "input_HWC": [
+        16,
+        16,
+        256
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "down2/block0",
+      "input_HWC": [
+        8,
+        8,
+        256
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "down2/block1",
+      "input_HWC": [
+        8,
+        8,
+        256
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "down3/block0",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "down3/block1",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "middle/block0",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "middle/block1",
+      "input_HWC": [
+        4,
+        4,
+        256
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "up3/block0",
+      "input_HWC": [
+        4,
+        4,
+        512
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "up3/block1",
+      "input_HWC": [
+        4,
+        4,
+        512
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "up3/block2",
+      "input_HWC": [
+        4,
+        4,
+        512
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "up2/block0",
+      "input_HWC": [
+        8,
+        8,
+        512
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "up2/block1",
+      "input_HWC": [
+        8,
+        8,
+        512
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "up2/block2",
+      "input_HWC": [
+        8,
+        8,
+        512
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "up1/block0",
+      "input_HWC": [
+        16,
+        16,
+        512
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "up1/block1",
+      "input_HWC": [
+        16,
+        16,
+        512
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "up1/block2",
+      "input_HWC": [
+        16,
+        16,
+        384
+      ],
+      "output_channels": 256
+    },
+    {
+      "name": "up0/block0",
+      "input_HWC": [
+        32,
+        32,
+        384
+      ],
+      "output_channels": 128
+    },
+    {
+      "name": "up0/block1",
+      "input_HWC": [
+        32,
+        32,
+        256
+      ],
+      "output_channels": 128
+    },
+    {
+      "name": "up0/block2",
+      "input_HWC": [
+        32,
+        32,
+        256
+      ],
+      "output_channels": 128
+    }
+  ],
+  "attentions": [
+    {
+      "name": "down1/block0/attention",
+      "shape_HWC": [
+        16,
+        16,
+        256
+      ],
+      "tokens": 256,
+      "score_shape_per_sample": [
+        256,
+        256
+      ],
+      "score_elements_per_sample": 65536
+    },
+    {
+      "name": "down1/block1/attention",
+      "shape_HWC": [
+        16,
+        16,
+        256
+      ],
+      "tokens": 256,
+      "score_shape_per_sample": [
+        256,
+        256
+      ],
+      "score_elements_per_sample": 65536
+    },
+    {
+      "name": "middle/attention",
+      "shape_HWC": [
+        4,
+        4,
+        256
+      ],
+      "tokens": 16,
+      "score_shape_per_sample": [
+        16,
+        16
+      ],
+      "score_elements_per_sample": 256
+    },
+    {
+      "name": "up1/block0/attention",
+      "shape_HWC": [
+        16,
+        16,
+        256
+      ],
+      "tokens": 256,
+      "score_shape_per_sample": [
+        256,
+        256
+      ],
+      "score_elements_per_sample": 65536
+    },
+    {
+      "name": "up1/block1/attention",
+      "shape_HWC": [
+        16,
+        16,
+        256
+      ],
+      "tokens": 256,
+      "score_shape_per_sample": [
+        256,
+        256
+      ],
+      "score_elements_per_sample": 65536
+    },
+    {
+      "name": "up1/block2/attention",
+      "shape_HWC": [
+        16,
+        16,
+        256
+      ],
+      "tokens": 256,
+      "score_shape_per_sample": [
+        256,
+        256
+      ],
+      "score_elements_per_sample": 65536
+    }
+  ],
+  "skips_pushed": [
+    {
+      "name": "input",
+      "shape_HWC": [
+        32,
+        32,
+        128
+      ],
+      "elements_per_sample": 131072
+    },
+    {
+      "name": "down0/block0",
+      "shape_HWC": [
+        32,
+        32,
+        128
+      ],
+      "elements_per_sample": 131072
+    },
+    {
+      "name": "down0/block1",
+      "shape_HWC": [
+        32,
+        32,
+        128
+      ],
+      "elements_per_sample": 131072
+    },
+    {
+      "name": "down0/sample",
+      "shape_HWC": [
+        16,
+        16,
+        128
+      ],
+      "elements_per_sample": 32768
+    },
+    {
+      "name": "down1/block0",
+      "shape_HWC": [
+        16,
+        16,
+        256
+      ],
+      "elements_per_sample": 65536
+    },
+    {
+      "name": "down1/block1",
+      "shape_HWC": [
+        16,
+        16,
+        256
+      ],
+      "elements_per_sample": 65536
+    },
+    {
+      "name": "down1/sample",
+      "shape_HWC": [
+        8,
+        8,
+        256
+      ],
+      "elements_per_sample": 16384
+    },
+    {
+      "name": "down2/block0",
+      "shape_HWC": [
+        8,
+        8,
+        256
+      ],
+      "elements_per_sample": 16384
+    },
+    {
+      "name": "down2/block1",
+      "shape_HWC": [
+        8,
+        8,
+        256
+      ],
+      "elements_per_sample": 16384
+    },
+    {
+      "name": "down2/sample",
+      "shape_HWC": [
+        4,
+        4,
+        256
+      ],
+      "elements_per_sample": 4096
+    },
+    {
+      "name": "down3/block0",
+      "shape_HWC": [
+        4,
+        4,
+        256
+      ],
+      "elements_per_sample": 4096
+    },
+    {
+      "name": "down3/block1",
+      "shape_HWC": [
+        4,
+        4,
+        256
+      ],
+      "elements_per_sample": 4096
+    }
+  ],
+  "concatenations": [
+    {
+      "name": "up3/block0",
+      "current_HWC": [
+        4,
+        4,
+        256
+      ],
+      "skip": "down3/block1",
+      "skip_HWC": [
+        4,
+        4,
+        256
+      ],
+      "concat_HWC": [
+        4,
+        4,
+        512
+      ]
+    },
+    {
+      "name": "up3/block1",
+      "current_HWC": [
+        4,
+        4,
+        256
+      ],
+      "skip": "down3/block0",
+      "skip_HWC": [
+        4,
+        4,
+        256
+      ],
+      "concat_HWC": [
+        4,
+        4,
+        512
+      ]
+    },
+    {
+      "name": "up3/block2",
+      "current_HWC": [
+        4,
+        4,
+        256
+      ],
+      "skip": "down2/sample",
+      "skip_HWC": [
+        4,
+        4,
+        256
+      ],
+      "concat_HWC": [
+        4,
+        4,
+        512
+      ]
+    },
+    {
+      "name": "up2/block0",
+      "current_HWC": [
+        8,
+        8,
+        256
+      ],
+      "skip": "down2/block1",
+      "skip_HWC": [
+        8,
+        8,
+        256
+      ],
+      "concat_HWC": [
+        8,
+        8,
+        512
+      ]
+    },
+    {
+      "name": "up2/block1",
+      "current_HWC": [
+        8,
+        8,
+        256
+      ],
+      "skip": "down2/block0",
+      "skip_HWC": [
+        8,
+        8,
+        256
+      ],
+      "concat_HWC": [
+        8,
+        8,
+        512
+      ]
+    },
+    {
+      "name": "up2/block2",
+      "current_HWC": [
+        8,
+        8,
+        256
+      ],
+      "skip": "down1/sample",
+      "skip_HWC": [
+        8,
+        8,
+        256
+      ],
+      "concat_HWC": [
+        8,
+        8,
+        512
+      ]
+    },
+    {
+      "name": "up1/block0",
+      "current_HWC": [
+        16,
+        16,
+        256
+      ],
+      "skip": "down1/block1",
+      "skip_HWC": [
+        16,
+        16,
+        256
+      ],
+      "concat_HWC": [
+        16,
+        16,
+        512
+      ]
+    },
+    {
+      "name": "up1/block1",
+      "current_HWC": [
+        16,
+        16,
+        256
+      ],
+      "skip": "down1/block0",
+      "skip_HWC": [
+        16,
+        16,
+        256
+      ],
+      "concat_HWC": [
+        16,
+        16,
+        512
+      ]
+    },
+    {
+      "name": "up1/block2",
+      "current_HWC": [
+        16,
+        16,
+        256
+      ],
+      "skip": "down0/sample",
+      "skip_HWC": [
+        16,
+        16,
+        128
+      ],
+      "concat_HWC": [
+        16,
+        16,
+        384
+      ]
+    },
+    {
+      "name": "up0/block0",
+      "current_HWC": [
+        32,
+        32,
+        256
+      ],
+      "skip": "down0/block1",
+      "skip_HWC": [
+        32,
+        32,
+        128
+      ],
+      "concat_HWC": [
+        32,
+        32,
+        384
+      ]
+    },
+    {
+      "name": "up0/block1",
+      "current_HWC": [
+        32,
+        32,
+        128
+      ],
+      "skip": "down0/block0",
+      "skip_HWC": [
+        32,
+        32,
+        128
+      ],
+      "concat_HWC": [
+        32,
+        32,
+        256
+      ]
+    },
+    {
+      "name": "up0/block2",
+      "current_HWC": [
+        32,
+        32,
+        128
+      ],
+      "skip": "input",
+      "skip_HWC": [
+        32,
+        32,
+        128
+      ],
+      "concat_HWC": [
+        32,
+        32,
+        256
+      ]
+    }
+  ],
+  "skip_elements_per_sample": 618496,
+  "score_elements_per_sample": 327936,
+  "storage_examples": [
+    {
+      "batch_of_this_call": 1,
+      "saved_skip_bytes": 2473984,
+      "all_score_matrices_bytes_if_retained": 1311744
+    },
+    {
+      "batch_of_this_call": 16,
+      "saved_skip_bytes": 39583744,
+      "all_score_matrices_bytes_if_retained": 20987904
+    },
+    {
+      "batch_of_this_call": 128,
+      "saved_skip_bytes": 316669952,
+      "all_score_matrices_bytes_if_retained": 167903232
+    }
+  ],
+  "weight_bytes_float32": 142985228,
+  "five_states_bytes_float32": 714926140,
+  "learned_variance_head_extra_parameters": 3459,
+  "time_embedding": {
+    "frequencies": [
+      1.0,
+      0.8639884494839686,
+      0.746476040841712,
+      0.6449466771037623,
+      0.5572264795507174,
+      0.4814372420784345,
+      0.41595621630718466,
+      0.3593813663804627,
+      0.310501349512486,
+      0.26826957952797253,
+      0.23178181806008916,
+      0.20025681360431177,
+      0.17301957388458938,
+      0.14948691337092332,
+      0.1291549665014884,
+      0.11158839925077482,
+      0.09641108804907499,
+      0.08329806647658265,
+      0.07196856730011517,
+      0.06218001087320915,
+      0.05372281118324027,
+      0.046415888336127774,
+      0.04010279139495206,
+      0.034648348557303664,
+      0.029935772947204883,
+      0.02586416205275968,
+      0.02234633726916593,
+      0.019306977288832496,
+      0.016681005372000585,
+      0.014412195967188533,
+      0.012451970847350322,
+      0.01075835898542179,
+      0.00929509789880649,
+      0.008030857221391512,
+      0.0069385678787371825,
+      0.005994842503189405,
+      0.005179474679231206,
+      0.0044750062972504475,
+      0.003866353752192409,
+      0.0033404849835132425,
+      0.0028861404414300858,
+      0.002493592004984158,
+      0.0021544346900318825,
+      0.00186140668735512,
+      0.0016082338776670414,
+      0.0013894954943731372,
+      0.0012005080577484068,
+      0.0010372250954070572,
+      0.0008961505019466037,
+      0.0007742636826811261,
+      0.0006689548786914139,
+      0.0005779692884153309,
+      0.0004993587893473143,
+      0.00043144022614437797,
+      0.0003727593720314938,
+      0.000322059791872108,
+      0.0002782559402207124,
+      0.0002404099183509969,
+      0.0002077113925966454,
+      0.00017946024402973164,
+      0.0001550515779832623,
+      0.0001339627724518015,
+      0.00011574228805920575,
+      9.999999999999991e-05
+    ],
+    "embeddings": {
+      "0": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "1": [
+        0.8414709848078965,
+        0.7604387421101088,
+        0.6790560912805963,
+        0.6011558273454018,
+        0.5288342785062254,
+        0.46305352458855487,
+        0.40406479507263726,
+        0.3516951886634713,
+        0.3055360500559816,
+        0.2650633092875034,
+        0.22971205708425507,
+        0.1989210186711737,
+        0.17215761928063333,
+        0.14893078760616885,
+        0.128796193418704,
+        0.1113569608086182,
+        0.0962617990317789,
+        0.08320177167531917,
+        0.07190645682527368,
+        0.06213995029868588,
+        0.05369697298249206,
+        0.04639922346473126,
+        0.04009204314798815,
+        0.034641416369818975,
+        0.029931301987883407,
+        0.02586127848964531,
+        0.022344477508946737,
+        0.019305777835066425,
+        0.016680231784624494,
+        0.014411697042821055,
+        0.012451649066890147,
+        0.010758151453775348,
+        0.009294964051764346,
+        0.008030770897091899,
+        0.006938512204121477,
+        0.005994806596009094,
+        0.00517945152100403,
+        0.004474991361423704,
+        0.0038663441193781353,
+        0.0033404787708605083,
+        0.002886136434599782,
+        0.002493589420791995,
+        0.0021544330233656027,
+        0.0018614056124441776,
+        0.0016082331844067706,
+        0.0013894950472572146,
+        0.001200507769382471,
+        0.0010372249094264018,
+        0.0008961503819989963,
+        0.0007742636053213145,
+        0.0006689548287984601,
+        0.0005779692562370359,
+        0.0004993587685940298,
+        0.0004314402127596161,
+        0.00037275936339903603,
+        0.0003220597863046331,
+        0.00027825593662998796,
+        0.00024040991603517108,
+        0.00020771139110306122,
+        0.0001794602430664495,
+        0.00015505157736199666,
+        0.0001339627720511183,
+        0.00011574228780078645,
+        9.999999983333325e-05,
+        0.5403023058681398,
+        0.649409670006534,
+        0.7340863878963555,
+        0.7991318234488384,
+        0.8487251061897485,
+        0.8863303184288105,
+        0.914730365398956,
+        0.9361145732606481,
+        0.9521805092083059,
+        0.9642310107383797,
+        0.9732586351171614,
+        0.980015524535618,
+        0.9850694158908927,
+        0.988847622489434,
+        0.9916710848667777,
+        0.9937804723778123,
+        0.9953560498872579,
+        0.9965327215852413,
+        0.9974113802573314,
+        0.9980674459057749,
+        0.9985572768211733,
+        0.9989229760406304,
+        0.9991959908227314,
+        0.9993998060195394,
+        0.9995519582099323,
+        0.9996655412060981,
+        0.9997503309951201,
+        0.9998136261034769,
+        0.9998608752559583,
+        0.9998961461013568,
+        0.9999224752127112,
+        0.9999421294141465,
+        0.9999568008885565,
+        0.9999677528394595,
+        0.9999759282344717,
+        0.9999820309854954,
+        0.9999865865510105,
+        0.9999899871760293,
+        0.9999925256636424,
+        0.9999944205852258,
+        0.9999958350995672,
+        0.9999968910010674,
+        0.9999976792064809,
+        0.9999982675830723,
+        0.9999987067921761,
+        0.9999990346512909,
+        0.9999992793902882,
+        0.999999462082099,
+        0.9999995984571658,
+        0.9999997002578899,
+        0.9999997762496935,
+        0.9999998329757555,
+        0.9999998753204024,
+        0.9999999069296671,
+        0.9999999305252261,
+        0.9999999481387457,
+        0.9999999612868161,
+        0.9999999711015357,
+        0.9999999784279888,
+        0.9999999838970105,
+        0.9999999879795041,
+        0.9999999910269878,
+        0.9999999933018614,
+        0.999999995
+      ],
+      "999": [
+        -0.026460752737064126,
+        0.7267088255747884,
+        -0.9215701759170688,
+        -0.27177448590011616,
+        -0.5706961641849462,
+        -0.2879915207340555,
+        0.7513000835401457,
+        0.7710080095444721,
+        0.7357846148872134,
+        -0.8225806167917104,
+        -0.8003148331435831,
+        -0.844361889807512,
+        -0.05892421178665221,
+        -0.9937596298242722,
+        -0.21872997388909796,
+        -0.9987638003399685,
+        0.8794451541126785,
+        0.9992993207244817,
+        0.3523044623249377,
+        -0.6548787803771858,
+        -0.25902562485928604,
+        0.6848642293578691,
+        0.7018675073844428,
+        -0.0561514698323487,
+        -0.9981578980254521,
+        0.6484576893106868,
+        -0.3267307056626543,
+        0.4242327000787169,
+        -0.8170991665735378,
+        0.9662312192847493,
+        -0.1265118085658826,
+        -0.9694117564269463,
+        0.13852822844249726,
+        0.9857795604209386,
+        0.6039469701583352,
+        -0.29010604514031174,
+        -0.895204605439253,
+        -0.9708947214009973,
+        -0.6600570822451561,
+        -0.19430789162308507,
+        0.25547439832877045,
+        0.605579788747136,
+        0.8356485008858456,
+        0.9586008649616315,
+        0.9993581986850945,
+        0.9833584846485168,
+        0.9317879477975939,
+        0.8604681882809078,
+        0.7803681575455647,
+        0.698636086590726,
+        0.6196415453959515,
+        0.5458400104413463,
+        0.47842428312628615,
+        0.4177875420080513,
+        0.3638395042326185,
+        0.3162156016734255,
+        0.2744115272546134,
+        0.23786727298906502,
+        0.20601777590656892,
+        0.1783219308471519,
+        0.15427786536015364,
+        0.13342968491697316,
+        0.11536907313167642,
+        0.09973391573129901,
+        0.9996498529808264,
+        -0.6869456185402973,
+        -0.3882118118504161,
+        -0.9623609659653324,
+        -0.8211613046074376,
+        -0.9576329589071619,
+        0.6599607446451419,
+        0.636825446428039,
+        -0.6772156233396237,
+        -0.5686485108382587,
+        0.5995799928703082,
+        0.535773272047689,
+        -0.998262459108486,
+        0.11154280851549986,
+        -0.9757854264757567,
+        -0.049707857834185076,
+        -0.47600023204587527,
+        0.037428165859275754,
+        -0.9358854448200039,
+        0.7557339366547526,
+        -0.9658704497323937,
+        -0.7286706988386812,
+        -0.7123075193186922,
+        -0.998422261588586,
+        0.060669684434741904,
+        0.7612506979792167,
+        -0.9451174773419355,
+        0.9055532100235311,
+        -0.5764971396154798,
+        -0.25767660134266485,
+        0.991965101348525,
+        -0.2454401077681127,
+        -0.9903584855619622,
+        -0.1680436200999641,
+        0.7970245022811827,
+        0.9569945049858162,
+        0.44565537627223956,
+        -0.23950665952261063,
+        -0.7512154472440055,
+        -0.980940591092545,
+        -0.9668158210323995,
+        -0.7957845936313257,
+        -0.5492645837547137,
+        -0.2847531943540086,
+        -0.03582165156554317,
+        0.181675784489218,
+        0.36300305830550295,
+        0.5095041677519156,
+        0.6253203488524428,
+        0.7154771963614184,
+        0.7848849311964888,
+        0.8378894217027631,
+        0.8781288090679517,
+        0.9085447538469807,
+        0.9314616552278265,
+        0.9486873527449986,
+        0.961612351059298,
+        0.9712976682978013,
+        0.9785482491990422,
+        0.9839721992916993,
+        0.988027499748825,
+        0.9910582824349723,
+        0.9933226952832286,
+        0.995014143644653
+      ]
+    },
+    "parameter_count": 0,
+    "MLP_executed": false
+  },
+  "authored_group_norm": {
+    "input": {
+      "shape_NHWC": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "groups": 2,
+      "epsilon": 1e-06,
+      "x": [
+        -1,
+        1,
+        5,
+        5
+      ],
+      "gamma": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "offset": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_group_means": [
+        0,
+        5
+      ],
+      "expected_group_variances": [
+        1,
+        0
+      ],
+      "expected_output": [
+        -0.999999500000375,
+        0.999999500000375,
+        0,
+        0
+      ]
+    },
+    "means": [
+      0.0,
+      5.0
+    ],
+    "variances": [
+      1.0,
+      0.0
+    ],
+    "output": [
+      -0.999999500000375,
+      0.999999500000375,
+      0.0,
+      0.0
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Lab108：从给定噪声到图像扩散
 
-目前完成A1有限CPU算术的首次运行。B/C/D低维与小图学习、开放模型以及CPU至多GPU完整实验设计仍待补齐；本目录不代表模型已经学会画图。
+目前完成A1有限CPU算术和独立U-Net形状/参数算表的首次运行。B/C/D低维与小图学习、开放模型以及CPU至多GPU完整实验设计仍待补齐；本目录不代表模型已经学会画图。
 
 配套候选：[从噪声到图片，扩散在学什么](../../research/reading/multimodal-image-diffusion-course-candidate.md)。来源范围：[DDPM原文及采用代码阅读](../../research/reading/multimodal-image-diffusion-ddpm-primary-v1.md)。正式1612尚未接入。
 
@@ -29,3 +29,19 @@ python -X utf8 labs/108-image-diffusion/run.py --out labs/108-image-diffusion/re
 `--out`必须不存在。输入/参照可分别用`--input`和`--reference`传入；这个版本严格采用A1合同，不会自动接受任意新实验格式。正常退出码0表示本轮全部符合参照；计算或比较失败为1，文件/输入预检错误为2。旧结果不可覆盖，不应为了得到绿色结果而修改既定参考。
 
 给定数字正确，只能说明这些数学与程序合同得到有限核对。学习是否成功、图像质量如何、模型实际显存和运行时间是多少，都需要各自的完整设计与运行证据。
+
+## U-Net形状与参数算表
+
+这是另外固定材料、另外执行的整数/形状算术，没有重跑A1，也没有构建或运行TensorFlow网络。[UNET_LAYOUT_SPEC_V1.md](UNET_LAYOUT_SPEC_V1.md)和[unet-layout-input-v1.json](unet-layout-input-v1.json)列出32×32×3、base128、倍率[1,2,2,2]、固定方差输出的采用配置，以及人工列明的22个残差块、6个注意力块、12份跳接参照。
+
+[unet_layout.py](unet_layout.py)按配置生成逐变量形状/计数，再用人工通道列表的独立分块公式核对。[首次报告](results/unet-layout-first-v1/report.json)保存10项结构/参数检查通过，时间嵌入和教学GroupNorm数组另核；[完整算表](results/unet-layout-first-v1/layout.json)有328个语义变量条目、35,746,307个参数。名字是本算表的语义路径，不能当作TensorFlow图变量名导出。输入、脚本与合同的执行前身份见[冻结清单](../../research/image-diffusion-unet-layout-freeze-v1.json)，首次目录还保存它们的副本。
+
+缓存12份稠密float32跳接按单张图计为2,473,984字节；所有六份注意力分数矩阵若各保留一份，另为1,311,744字节。两者是指定保存假设下的算术，不是实际峰值。时间嵌入只算给定0/1/999的sin/cos，不执行512维MLP；另设四数两组的GroupNorm例子也不代表原网络前向。
+
+需要自行复算时，使用一个新的输出目录：
+
+```powershell
+python -X utf8 labs/108-image-diffusion/unet_layout.py --out labs/108-image-diffusion/results/my-layout
+```
+
+这个工具只服务固定的结构算表，不是通用模型配置解析器。其首轮结果已保存，续作可直接读取。[采用源码与作者审校范围](../../research/reading/multimodal-image-diffusion-unet-v1.md)说明归一化来源、参数公式和未执行的模型部分。

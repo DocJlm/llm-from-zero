@@ -66,3 +66,14 @@ Lab108 A_SPEC与a-inputs/a-reference为执行前材料：12正常/17拒绝，108
 第4节4.1—4.11写成：联合路径、Jensen/ELBO差值、贝叶斯消去三项、固定/学习方差KL、噪声参数化及权重、真实A12/A09/A10数值、时间与像素分母、离散bin、条件/边缘score、clip边界。421dc3确认原1—3读者正文保持，新增两已读源与Lab108链接；d325a9/8fe3b4第4节全文复读。严格静态v2通过四节31小节、229公式53显示/7表/7来源/1正文内链、零warning；候选40564B/SHA55663a9ae03160c1366ec694f15f1dfa056ae3f5355b0142930292cc2bc7ca97。
 
 具体范围见multimodal-image-diffusion-a-runtime-v1.md及image-diffusion-a-run-acceptance-v1.json。新论文/Datawhale全文0、新代理0、公开0；236内容+7导航/正式1611仍沿用原验收，本批无站点构建或浏览器。不要重复本A1及旧Lab106/107。下一步第5节U-Net/时间嵌入/形状预算，再DDIM等采用资料、第6—8/B/C/D/六解答/交互与正式1612；原全书/家族/带读/真实阅读/最终公开范围保持，Goal active，持续私有commit/push。
+
+
+## 2026-10-17：1612第5节与U-Net形状参数算表
+
+父3bb97e6f5f72f3c070e6d60683b98d457498e955，980b03洁净，上一轮progress。复读已读DDPM unet/nn和CIFAR配置；新取得TensorFlow1.15固定590d6eef7e91a6a7392c8ffffb7b58f2e0c8bc6b的GroupNorm源码/许可/提交元数据三文件45419B，5383ad实际读normalization.py的1—16、159—391共249行，完整采用group_norm函数但文件局部，LICENSE仅取得。新论文/Datawhale全文0，旧DDPM唯一全文计数不增加。逐项观察见multimodal-image-diffusion-unet-v1-ledger.json。
+
+56abd4先冻结三个作者材料/实现与四个采用源，AST后首次执行原创unet_layout.py，exit0。results/unet-layout-first-v1五文件保持：328语义变量条目、35,746,307参数，10结构/参数比较及sin/cos与另设四数两组GN核对通过。两种计数为逐变量与人工通道列表分块求和，不是独立代理或真实TF图。报告2065B/SHAf7851ed2825caf5a5aea16ba31a105bd3b7cb730aacc12c43e337a6a200da3d8；layout98523B/SHA42f5ac6117d71067d327789c024a8a88aededc6d15ee8879202cbf093be986d1。无卷积/MLP/softmax/网络前向或训练；没有重跑原A1。
+
+第5节14小节包含NHWC输入输出、卷积、GN统计/2C、时间sin/cos与MLP、残差时间加法、下行/中间/上行12次配对、六注意力、参数计数、缓存/状态条件估算、输出方差接口和跨时间权重共享。74ae11/efaa5d全文作者复读；967a30静态v3五节45小节、281公式65显示、11表、8来源、2先修/6related、3正文内链、零warning。候选61282B/SHAfc326444f2f6e8fd1b6588927c4ea368887a31a89cd62f40e544c0da2729b58d。4ab43e原1—4读者正文保持。
+
+范围见multimodal-image-diffusion-unet-v1.md及image-diffusion-unet-acceptance-v1.json。B=1/16/128的skip与score明确条件保存量，20P五份float32状态不冒称峰值。本批无新代理/权重/训练/云费/公开，无新site build/browser；236内容+7导航和正式1611沿用原验收。e72590确认PRIVATE/main。下一步第6节采用DDIM等一手材料、训练/EMA/恢复/采样协议与B/C/D完整设计，再7—8/六解答/交互/整章集成；其余多模态、17编、家族、带读、Datawhale和全书最终公开范围保持，Goal active。

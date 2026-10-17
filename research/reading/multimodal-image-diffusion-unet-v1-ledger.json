@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-17",
+  "scope": "Section5 adopted normalization source; partial file, not whole TensorFlow or model execution",
+  "reader": "root",
+  "upstream_commit": "590d6eef7e91a6a7392c8ffffb7b58f2e0c8bc6b",
+  "acquisition_manifest": "research/manifests/multimodal-image-diffusion-tf115-groupnorm-v1.json",
+  "new_unique_full_code_files": 0,
+  "new_unique_partial_code_files": 1,
+  "new_unique_paper_or_Datawhale_full_readings": 0,
+  "entry": {
+    "source": {
+      "path": ".references/multimodal-image-diffusion/tf115-groupnorm-v1/normalization.py",
+      "url": "https://raw.githubusercontent.com/tensorflow/tensorflow/590d6eef7e91a6a7392c8ffffb7b58f2e0c8bc6b/tensorflow/contrib/layers/python/layers/normalization.py",
+      "bytes": 17061,
+      "sha256": "70af7bbaf45db5b76fe20c87fdcd7d739fa2f81bd55f572a439737143ed62d87"
+    },
+    "file_lines": 391,
+    "read_ranges_inclusive": [
+      [
+        1,
+        16
+      ],
+      [
+        159,
+        391
+      ]
+    ],
+    "lines_actually_read": 249,
+    "adopted_function_range_inclusive": [
+      172,
+      391
+    ],
+    "state": "partial_file_full_group_norm_function",
+    "evidence_tool": "5383ad",
+    "observations": [
+      "NHWC uses groups32 by default; group statistics span H,W and within-group channels, excluding batch.",
+      "center and scale default true, gamma/beta shape [C], hence 2C trainable parameters rather than 2G.",
+      "epsilon1e-6 and variance denominator M; constant-group authored example stays finite.",
+      "Channels must be divisible by groups, groups no larger than channels; no running mean/variance state in this function.",
+      "Lines159-169 are an instance_norm tail only, not complete reading of that function."
+    ]
+  },
+  "license_state": "LICENSE acquired, not fully read; Apache2 header read at1-16; no source implementation vendored",
+  "rereads_not_new_unique_full_files": [
+    {
+      "source": "DDPM unet.py145 lines",
+      "tools": [
+        "5cd530",
+        "bda2a2"
+      ],
+      "observations": "Two down blocks and three up blocks per level;12 skips, middle attention unconditional; time added after conv1, normalize ignores temb."
+    },
+    {
+      "source": "DDPM nn.py109 lines",
+      "tools": [
+        "5cd530"
+      ],
+      "observations": "sin/cos frequencies use half_dim-1; dense and nin have biases; initialization clamps scale to1e-10."
+    },
+    {
+      "source": "DDPM run_cifar.py denoise_fn configuration excerpt",
+      "tools": [
+        "9a9ad9"
+      ],
+      "observations": "base128, multipliers[1,2,2,2], attention side16 override model defaults; no new full-file reading claim."
+    }
+  ],
+  "execution": "No TensorFlow import, convolution, full network forward or training; only separately authored shape/integer and tiny scalar arithmetic"
+}
