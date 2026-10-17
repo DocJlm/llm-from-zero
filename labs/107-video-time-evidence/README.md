@@ -1,11 +1,11 @@
 # Lab107：从视频时间轴到可回看的证据
 
-2026-10-17：A处理器已首次实跑，23/23用例、22/22拒绝边界通过；结果在results/first-run-v1。视频章前三节24小节候选已写，B/C/D及正式网站接入继续。先读[TIMELINE_SPEC_V1.md](TIMELINE_SPEC_V1.md)；完整章节制作路线见[1611设计](../../research/reading/multimodal-video-intake-design-v1.md)。
+2026-10-17：A处理器已首次实跑，23/23用例、22/22拒绝边界通过；结果在results/first-run-v1。B七条真实编码/解码路线已首次7/7通过并复看九PNG；视频章前三节24小节候选已写，C/D及剩余正文/正式接入继续。先读[TIMELINE_SPEC_V1.md](TIMELINE_SPEC_V1.md)；完整章节制作路线见[1611设计](../../research/reading/multimodal-video-intake-design-v1.md)。
 
 | 层 | 要回答的问题 | 当前状态 |
 |---|---|---|
 | A 精确时间与采样 | 同一7帧序列为什么会漏掉短事件；时间/重复/分母怎样保留 | 首次标准库实跑23/23、22/22；原输入/预期保持，候选映射/误差/分母完整保存 |
-| B 真实短媒体 | 编码、解码、帧重排、seek和轨道起点实际留下什么 | 7条路线、10件原件已冻结；70材料关系核对通过，尚未编码/解码 |
+| B 真实短媒体 | 编码、解码、帧重排、seek和轨道起点实际留下什么 | 七路线首次7/7；158原产物、九PNG目视与三CLI保护核对通过，未播放或运行模型 |
 | C 视频模型采用实现 | 视觉时间组、位置、掩码和训练标签如何组织 | 待原文/代码接读与有限检查 |
 | D CPU至多GPU完整设计 | 如何控制时长、采样、序列和资源比较模型 | 待固定真实模型、处理器、材料、评价与训练方案；不默认执行下载或收费作业 |
 
@@ -31,4 +31,17 @@ results.json保留23项实际输出，report.json记录逐项比对和22个真�
 
 ## B执行前材料
 
-[MEDIA_SPEC_V1.md](MEDIA_SPEC_V1.md)与media-plan-v1.json固定七条媒体路线。materials-v1保存4种RGB状态、13帧/8帧序列与合成PCM，已按全部坐标/样本核对。当前只完成原始材料生成；编码、解码和播放都尚未执行，actual_results=null。冻结10件原件后再写核对器，运行记录必须另存新目录。
+[MEDIA_SPEC_V1.md](MEDIA_SPEC_V1.md)与media-plan-v1.json固定七条媒体路线。materials-v1保存4种RGB状态、13帧/8帧序列与合成PCM，已按全部坐标/样本核对。冻结时只完成原始材料生成，actual_results=null保持；随后真实编码/解码结果单独保存在results/media-first-v1，没有回写原计划。未播放音视频。
+
+
+## 运行B
+
+固定工具和原件身份核对后，才会执行七条媒体路线。输出必须是本Lab results下的新目录；保留失败，不覆盖现有记录：
+
+```sh
+python labs/107-video-time-evidence/media_probe.py --output labs/107-video-time-evidence/results/my-media-run
+```
+
+本版记录了使用的FFmpeg/FFprobe二进制身份。如果工具改变，应建立新实验版本；核对器不会自动下载或安装工具。结果包含实际命令和原stderr、ffprobe、解码RGB/PCM、逐帧误差、时钟差值与PNG。首次运行的九张PNG已实际查看；原报告里的visual_review_complete=false仍保留导出时状态，后续目视在[运行记录](../../research/reading/multimodal-video-media-runtime-v1.md)登记。
+
+FFV1五路线RGB逐字节相同；H.264 RGB路线实际8张B帧，最大通道差2、最坏MSE67/9216。两轨分别归零时，样本和画面都不变却产生50ms偏移；共同裁剪保留对应。B02八帧的duration未给出数值，B07近似区间只取到PTS0，原字段和精确筛选差异均保留。这些是固定素材和命令的结果，不泛化为模型理解率或所有媒体格式的表现。

@@ -1,4 +1,16 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17，B实跑完成）**：Goal active。B的10原件先在5fa25314d2a540b29913780eadbab219e3ae4e29提交/私有push，e6d910核=origin/main；355c2a首次七条真实媒体路线7/7，九PNG已逐张目视。A23/23、22/22与前三节24小节候选保持，正式1611仍无，235+7站点未构建。
+>
+> **下一步**读research/reading/multimodal-video-media-runtime-v1.md与video-media-run-acceptance-v1.json，优先写第4节音画共同时间/裁剪/字幕映射，采用已存B04—B06与A时钟算术。B02/B05/B06帧duration没有可用值，不能用相邻PTS差或format.duration伪装实测末帧终点；B07区间探测实得PTS0，精确筛应.20/.24。然后固定并读第5节采用的视频架构/模型/处理器原文与代码，长视频/定位/完整CPU至多GPU设计、其余四节/六答案/交互/正式站点继续。A/B已运行，不为恢复重跑。
+>
+> media-first-v1共158文件2109754B，report244905B/SHAe01bb211560f195b9c2c340378f6ecfbb32c8797589852dde4b598255b5d458e；media_probe.py16257B/SHA7a4366ba9cb285db56906b634fa4f3462353103d88b69f9d68beda9bde9ddbc9与原副本同。41实际命令含六编码/各探测解码/B07/九预览，完整原stdout/stderr/argv/ffprobe/raw/像素与时钟报告保存。原报告visual_review_complete=false保留导出时状态，后续目视在新收据记录，不回填原件。
+>
+> 五FFV1路线RGB逐字节相同；H264RGB路线8个B帧/包PTS倒序，最大通道差2/最坏MSE67/9216。B04视频时基1/64000、首1秒，音频1/48000、首.95；8160样本信号与灯都1.12，音频逐帧时间误差0。B05各自归零后灯.12/信号.17，偏差.05；B06公共裁剪后六视频PTS.02… .22、PCM12000样本且信号/灯都.02，末帧duration未知。B02完整八帧含E0，不隐藏标记或补duration。
+>
+> af5471核158身份及三CLI拒绝exit2，旧产物不变；863fbc/27d15e九PNG实际查看，ecadd0无本Lab残留ffmpeg/ffprobe进程。九单PNG image2命名提示保留，未为清除提示重跑。无待轮询句柄，未播放音视频、无模型/GPU/新16编代理/安装/费用；三源+已有filter共751行局部阅读，不算新增论文/Datawhale全文。冻结A/B、旧1610/Lab106/Gloo失败与历史12558B交接尾保持。下一提交号以git log/origin核实，完整整书目标与最终公开条件不变。
+
+## 此前B执行前冻结批次（历史记录）
+
 > **最新续作定位（2026-10-17，B执行前冻结）**：Goal active。父dab70f0e2a6021c7ec9fd701e8c12dcbe27d086c由d9b3a5核洁净=origin/main。A23/23、22/22与前三节24小节已完成上批检查，不重跑。本批新增B七条媒体路线及10件素材/规格冻结，70项独立材料关系核对通过，尚未编码/解码。
 >
 > **下一步**读research/reading/multimodal-video-media-freeze-v1.md、video-media-freeze-acceptance-v1.json和labs/107-video-time-evidence/MEDIA_SPEC_V1.md。实现B核对器，按media-plan-v1.json在新结果目录实际执行七路线，完整保存首轮失败/原stdout/stderr/ffprobe/解码字节，导出PNG逐张复核。不得改冻结像素、时间、B03误差阈值迎合输出。B02含第8帧E0终点标记，duration仅观察；B07不先假定seek正确或必错。之后第4节及模型原文/长视频/定位/完整资源设计、全章六答案/交互/正式1611继续。

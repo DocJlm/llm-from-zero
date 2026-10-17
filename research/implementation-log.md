@@ -2104,3 +2104,16 @@ c232ea核7产物与源码/冻结输入副本完全相同，report10201B/SHA71ed0
 新增1611前三节24小节候选，23523e/6a6f2f完整分段复读。676895改三处措辞并严格静态v2：28552B/SHAc11d99adbdf512077a3dbd983d05a0e4873a16d08d09ec4d6def1c3225ca41d8，39公式/14显示、4表/4代码块、6来源、2先修/4相关/2正文内链，零warning。固定FFmpeg资料沿用上批实际选读，没有新增通读、独立代理、图像/媒体/模型/GPU执行或安装。
 
 Lab README/路线/HANDOFF更新，历史12558B尾保持。范围和身份见video-timeline-run-acceptance-v1.json及reading/multimodal-video-timeline-runtime-v1.md。正式1611未建，235+7站点未构建；下一步B原始像素/音画时间/编码规格冻结后实跑，再第4节、模型原文/长视频/定位与完整资源设计，整书目标active并继续私有push，未公开。
+
+
+## 2026-10-17：Lab107 B素材冻结、七路线真实编码解码
+
+d9b3a5核父dab70f0e洁净=origin/main。9c6e18取三固定FFmpeg文字源和六帮助，ebe790补两帮助及逐项台账；实际选读751行/四文件，均局部，无新增论文/Datawhale全文。3b6719生成4原RGB状态/13与8帧序列/26880非人声PCM，575aa2按24576像素位置与26880样本核70关系。10原件和7路线规格先于运行在5fa25314提交并5d1bf0私有推送，source快照仍排除。
+
+新增media_probe.py16257B/SHA7a4366ba9cb285db56906b634fa4f3462353103d88b69f9d68beda9bde9ddbc9；e6d910语法及父=origin核对，355c2a首次media-first-v1终态7/7、九PNG导出，41条实际FFmpeg/FFprobe命令。158文件2109754B，report244905B/SHAe01bb211560f195b9c2c340378f6ecfbb32c8797589852dde4b598255b5d458e。六媒体/六RGB/三PCM、原计划/规格/源码、argv/stdout/stderr/ffprobe/逐帧与样本证据保留。
+
+863fbc/27d15e复查：五FFV1路线像素完全相同，H264实际8个B帧，最大差2/最坏MSE67/9216；包PTS倒序。音画1/.95秒起点保持，信号与灯同在1.12；分别归零变.17/.12产生50ms，公共裁剪均.02且PCM精确12000样本。B02含8帧E0且duration未知；B05/B06的帧duration也无可用值，format.duration原读数分别保存，不臆造播放终点。B07区间探测只有PTS0，全解码精确筛为.20/.24。
+
+九PNG逐张目视完成；image2单PNG命名提示保留，九命令exit0且图可查看，不称零警告。af5471核158身份和源码副本，三CLI拒绝exit2且未改原产物、未重跑媒体；ecadd0无本Lab遗留ffmpeg/ffprobe进程。完整范围见reading/multimodal-video-media-runtime-v1.md和video-media-run-acceptance-v1.json。
+
+A冻结/实跑、前三节候选与历史交接尾保持；未播放音视频、无模型/GPU/安装/新代理或费用。正式1611仍无，235+7站点未构建公开。下一步写第4节并继续模型原文/采用实现、长视频/定位与CPU至多GPU完整设计，整书Goal active，成果持续私有push。
