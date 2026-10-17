@@ -1,6 +1,6 @@
 # Lab108：从给定噪声到图像扩散
 
-目前完成A1有限CPU算术和独立U-Net形状/参数算表的首次运行。B/C/D低维与小图学习、开放模型以及CPU至多GPU完整实验设计仍待补齐；本目录不代表模型已经学会画图。
+目前完成A1有限CPU算术、独立U-Net形状/参数算表和DDIM有限标量算术的首次运行。B/C/D低维与小图学习、开放模型以及CPU至多GPU完整实验设计仍待补齐；本目录不代表模型已经学会画图。
 
 配套候选：[从噪声到图片，扩散在学什么](../../research/reading/multimodal-image-diffusion-course-candidate.md)。来源范围：[DDPM原文及采用代码阅读](../../research/reading/multimodal-image-diffusion-ddpm-primary-v1.md)。正式1612尚未接入。
 
@@ -45,3 +45,19 @@ python -X utf8 labs/108-image-diffusion/unet_layout.py --out labs/108-image-diff
 ```
 
 这个工具只服务固定的结构算表，不是通用模型配置解析器。其首轮结果已保存，续作可直接读取。[采用源码与作者审校范围](../../research/reading/multimodal-image-diffusion-unet-v1.md)说明归一化来源、参数公式和未执行的模型部分。
+
+## DDIM有限标量算术
+
+[DDIM_ARITHMETIC_V1.md](DDIM_ARITHMETIC_V1.md)与[给定输入/参照](ddim-arithmetic-input-v1.json)在执行前固定，原始actual_results=null保持；实际输出另存。[ddim_arithmetic.py](ddim_arithmetic.py)只用标准库，按给定的累计系数、状态、预测噪声和z计算，不调用训练模型或上游脚本。
+
+[首次报告](results/ddim-arithmetic-first-v1/report.json)有28/28数值/结构比较和8/8预期拒绝；[逐项结果](results/ddim-arithmetic-first-v1/result.json)包含eta0/1、大方差DDPM、干净端点、两种clip约定、已知x0的条件协方差、原文损失系数的有理数复核、源码uniform表达式的列表算术、整批数量和另设EMA小例。
+
+在a_t=.36、a_s=.64、x_t=.5、预测噪声.25下，eta0结果.55；eta1均值.484375，另加指定z=.5后约.73241419。两种clip约定另例给.2与1.1。完整均值差KL和噪声加权KL均为175/288，原文打印的系数不能通过这组独立算术。说明见[DDIM阅读与技术核对](../../research/reading/multimodal-image-diffusion-ddim-primary-v1.md)。这不是图像质量、精确模型恢复或GPU性能验收。
+
+自行复算时使用新目录：
+
+```powershell
+python -X utf8 labs/108-image-diffusion/ddim_arithmetic.py --out labs/108-image-diffusion/results/my-ddim-arithmetic
+```
+
+本工具只接受既定标量合同，eta限制在[0,1]；没有定义任意形状的通用采样API。既有首轮输出可直接阅读，续作不需要再次运行。

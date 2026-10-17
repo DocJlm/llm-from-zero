@@ -2302,3 +2302,16 @@ Lab108 A_SPEC与a-inputs/a-reference为执行前材料：12正常/17拒绝，108
 第5节14小节包含NHWC输入输出、卷积、GN统计/2C、时间sin/cos与MLP、残差时间加法、下行/中间/上行12次配对、六注意力、参数计数、缓存/状态条件估算、输出方差接口和跨时间权重共享。74ae11/efaa5d全文作者复读；967a30静态v3五节45小节、281公式65显示、11表、8来源、2先修/6related、3正文内链、零warning。候选61282B/SHAfc326444f2f6e8fd1b6588927c4ea368887a31a89cd62f40e544c0da2729b58d。4ab43e原1—4读者正文保持。
 
 范围见multimodal-image-diffusion-unet-v1.md及image-diffusion-unet-acceptance-v1.json。B=1/16/128的skip与score明确条件保存量，20P五份float32状态不冒称峰值。本批无新代理/权重/训练/云费/公开，无新site build/browser；236内容+7导航和正式1611沿用原验收。e72590确认PRIVATE/main。下一步第6节采用DDIM等一手材料、训练/EMA/恢复/采样协议与B/C/D完整设计，再7—8/六解答/交互/整章集成；其余多模态、17编、家族、带读、Datawhale和全书最终公开范围保持，Goal active。
+
+
+## 2026-10-17：DDIM完整原文阅读、有限算术与1612第6节
+
+父23b6615da69cc0e870b184d30fc99bff7beb46ab，afc892洁净，上一轮progress。OpenReview入口验证页未绕过，采用作者arXiv2010.02502v4；DDIM代码固定e8df66cf02e457719930748b5c26e37e3126dfdd。9940fc启动、25a9de终态exit0，取得15源10956259B、45派生，11代码blob SHA核对。实际读22页全部文字/原图，13图3表及编号至67公式；11代码/支持全文1244行，33观察见ddim-v1-ledger。models/diffusion.py/自定义dataset/外链/权重不在本次通读范围，新Datawhale全文0。
+
+重点采用修正：alpha与bar_alpha对应；原p2 Eq2下界方向、p14 Eq30缺均值差系数A²/噪声权重打印式不照抄；均值差重新推得gamma=A²(1−a_t)/(2sigma²a_t)，有限例175/162，两路KL175/288。保留正方差与不共享时间参数理想条件，不能外推共享U-Net或sigma0；C1有疑问的扩展联合/索引记法不作为已证明密度采用。正文直接定义所选子序列条件更新。
+
+7d0626先冻结三作者文件、AST后首次运行ddim_arithmetic.py，exit0，28数值结构点/8预期拒绝通过，五文件。report911B/SHA2af72e7b509f62d01def18c12b888c4758e582b00008a0d24f68a232e0f4a87d，result12950B/SHA46195f543877326cfba7b734d3b62ac8e2ad407a783441bbe27c7d88d7cffe3a。8afa3d只读核输出，不重跑。eta0结果.55与eta1删噪声.484375不同，clip两约定.2/1.1；uniform请求333实际334次、50000/64向下整批49984都为源码表达式算术，不是上游执行或图片生成。
+
+第6节20小节覆盖尺度、时间抽样、MSE分母、优化/EMA、恢复/验证、DDPM与DDIM、正方差权重、时间列表、clip、随机流、ODE和完整实验记录。7c3c57/506b16/3aa7ae全文复读，9afa02静态v4六节65小节、392公式87显示/16表/17来源/3正文内链、零warning。候选88753B/SHA3caea723e7b30496c343f148b21260f0763439eaf87c1af8a31ed1ae090a6a32；16ffe2确认原1—5读者正文保持。intake顶端/进度表同步为当前六节，原逐批历史保留。
+
+详见multimodal-image-diffusion-ddim-primary-v1.md和image-diffusion-ddim-acceptance-v1.json。旧A1/U-Net/语音视频Lab及失败、94DDPM+3TF参考保持，无新代理/模型权重/数据集/训练/云费/公开；本批无site build/browser，236内容+7导航/正式1611沿用原验收。39eb05确认PRIVATE/main。下一步第7评价/排错及B/C/D完整实验设计，随后第8/六解答/交互/全章/正式1612；其余多模态、17编、家族、带读、Datawhale和最终全书公开范围不变，Goal active。
