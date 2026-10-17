@@ -2163,3 +2163,14 @@ aef24e核父79cc8a9cf523d1329d174fb67ddce786b9018fd3洁净，bed2dc核四冻结�
 候选只更新制作状态、5.14实际mask及5.17错位损失例；670095静态v9通过：53小节/153公式42显示/9表4代码/12来源/零warning，70374B/SHA9560bfd533b7f8b5d623aaaf6f5fd6ee08309b9ef7686e752fb9c9369a4a7003。阅读记录、原输入actual_results=null与历史规格不回填。详见reading/multimodal-video-videomae-c1-runtime-v1.md及video-videomae-c1-run-acceptance-v1.json。
 
 无新论文/Datawhale全文、媒体或整模型/GPU/安装/新代理/费用；旧A/B、两模型原文/源码台账、1610/69Lab106/Gloo失败及12558B历史尾保持。正式1611仍无，235+7站点未构建公开，无待轮询句柄。继续现代Qwen视频原文/处理器、第5节余项、第6—8节、C其余和D完整设计、六解答/交互/全章与正式站点验收，Goal active，持续私有push。
+
+
+## 2026-10-17：Qwen3-VL视频语言路径采用阅读与八小节候选
+
+先完成C1批24文件索引校验/提交/私有推送：fcc04e逐字节、917ad0提交、e5a6bb推送，aed110核78f3efb60f986acc545be3ea06dad7b14bad286c与实际远端一致且PRIVATE/洁净。C1不重跑。
+
+现代视频采用Qwen3-VL。固定报告2511.21631v2，42页PDF与42文字/42PNG、landing和渲染stdout/stderr共88资产；af99e3终态完成。Poppler两条字体提示保留，实际图文选读20页见20ab5b及multimodal-video-qwen3vl-paper-v1.jsonl，其余22页未读，不增完整论文计数。阅读覆盖架构、训练、视频数据、5.9评测、消融/找针和视频提示；不将未核大表排名写成公平比较。
+
+代码Qwen96588727与Transformers47b0e478由455122/46c570终态固定14文件+2metadata；六安装Python文件与快照逐字节相同，未导入执行。实际7全文/1局部/6缓存未读、2667行，4c9971台账按范围记录；读到时间中点/一位小数/缺fps24、列表及裁剪metadata差异、两帧打包/2×2合并、视觉组注意力、MRoPE与DeepStack。静态疑点和待补基类/实际型号配置记于primary笔记，不伪装错误实测。
+
+候选新增5.21—5.28，共61小节；5469ab/3ef082作者复读，67db41核13作者算术与旧正文保持。补指令数据链接后9414b7静态v11通过165公式47显示/11表6代码/17来源/零warning；v10保留。Qwen有限C2未冻结/运行，下一步先固定小型号合同与独立预期；原A/B/C1、1610/Lab106/Gloo失败保留，正式1611仍无，235+7站点无新构建。没有权重、安装、媒体/模型/GPU运行、新代理或费用。整书Goal仍active，仅私有备份。

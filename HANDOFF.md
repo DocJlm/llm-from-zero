@@ -1,4 +1,18 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17，Qwen3-VL采用阅读与5.21—5.28）**：Goal active。C1批24文件已由917ad0提交、e5a6bb推送，aed110核78f3efb60f986acc545be3ea06dad7b14bad286c=HEAD=origin=实际远端、洁净且PRIVATE。当前新增现代视频语言路线八小节，候选61小节；没有C2执行、正式1611或网站构建。
+>
+> **下一步**读research/reading/multimodal-video-qwen3vl-primary-v1.md及video-qwen3vl-reading-acceptance-v1.json。C1首轮13产物与旧A/B不重跑。Qwen路线先固定实际小型号config/tokenizer/preprocessor并补基类metadata路径，设计完整坐标/时间/占位/位置/DeepStack与拒绝用例，先冻结独立预期并私有提交后再跑C2；所读源码疑点未当实测。然后第5节审校、Video-MME与定位/顺序原始协议、第6—8节、TimeSformer其余C、D完整CPU至多GPU实验设计、六解答/交互/全章与正式接入继续，整书余项不删。
+>
+> 报告固定arXiv2511.21631v2，af99e3采集42页/88资产；实际图文读1–14、20、24–25、33、38–39共20页。其余22页未读，20ab5b台账不称全文；如做完整报告带读/采用其余结论须补读。原PDF/42PNG和渲染stderr两条字体提示均保留。引用报告排名大表未核，不补造曲线。
+>
+> 代码固定Qwen96588727e44c78b25ba03ea03b8e12f7e64fd0da（utils0.0.14）和Transformers47b0e478f324b54f177ea7998a0791870fdd0324（与已安装4.57.3六Python文件相同）。455122/46c570采集终态，14源文件+2metadata；4c9971台账7全文/1局部/6未读共2667行。modeling仅1–338、564–1244，modular/主README/旧图像处理器/完整LICENSE/模型doc未读；没有上游执行或权重。
+>
+> 核心：indices/fps分组首尾中点、文字一位小数，缺fps回退24；不是直接用PTS。工具裁剪后索引与原片索引随后端而异，列表合成metadata不恢复采样历史；Qwen3示例patch16、metadata和禁止二次sample/resize配套。视觉两帧局部块、空间2×2合并、分时间组视觉注意力、LLM因果序列分开。MRoPE组内t0+偏移，DeepStack仅加视觉位置、不增序列但有成本。
+>
+> 5469ab/3ef082作者分段复读新增八节；67db41核13作者算术及旧读者正文逐字节保持，不是运行检查。9414b7静态v11通过：61小节/165公式47显示/11表6代码/17来源/4本地正文链接/零warning，86227B/SHA78be8ac62678dfede016dd755bf4c303af04f15c979e719248c753b050102cdf；v10保留。235+7正式页不变。无新Datawhale或完整论文计数、代理、模型/媒体/GPU、安装或费用。历史尾12558B、1610/Lab10669份与失败证据保持。仍只私有备份，本批提交号以git/origin实核。
+
+## 此前C1首次执行批次（历史记录）
+
 > **最新续作定位（2026-10-17，C1首次执行完成）**：Goal active。父79cc8a9cf523d1329d174fb67ddce786b9018fd3已私有推送，bed2dc核实际远端与四冻结/五源一致。669dde首次C1为10/10正常例、8/8拒绝，三CLI保护也通过；13原产物保存，不为恢复重跑。候选现53小节，第5节现代视频语言与第6—8节仍未完整，正式1611无、站点235+7未构建。
 >
 > **下一步**读research/reading/multimodal-video-videomae-c1-runtime-v1.md与video-videomae-c1-run-acceptance-v1.json。C1已完成本轮有限合同，不再按旧冻结说明重新实现/运行。继续固定并读实际采用的现代Qwen视频模型/处理器原文与代码，补第5节语言连接/时间表达，再接Video-MME与定位/顺序协议、第6—8节、TimeSformer等C其余有限实现检查、D完整CPU至多GPU设计、六答案/交互/全章与正式站点验收。保留全部整书后续范围。

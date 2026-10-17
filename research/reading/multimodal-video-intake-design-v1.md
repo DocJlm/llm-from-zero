@@ -1,6 +1,6 @@
 # 1611制作设计：视频里的先后关系怎样保留
 
-2026-10-17，从已私有推送feb8cf825c3eb72d477a4e69b69ea1b47cf2fe90的1610接续。上一批是实际进展：语音生成正式页、八交互及本地网站验收完成。本文件是制作设计；当前A处理器首次23/23、22/22通过，前四节及5.1—5.20候选已写，共53小节且严格静态v9通过，记录见multimodal-video-timeline-runtime-v1.md。B七条真实媒体路线现已首次7/7通过并复看九PNG，见multimodal-video-media-runtime-v1.md；1611正式页、其余正文及模型结果尚未完成。
+2026-10-17，从已私有推送feb8cf825c3eb72d477a4e69b69ea1b47cf2fe90的1610接续。上一批是实际进展：语音生成正式页、八交互及本地网站验收完成。本文件是制作设计；当前A处理器首次23/23、22/22通过，前四节及5.1—5.28候选已写，共61小节且严格静态v11通过，记录见multimodal-video-timeline-runtime-v1.md。B七条真实媒体路线现已首次7/7通过并复看九PNG，见multimodal-video-media-runtime-v1.md；1611正式页、其余正文及模型结果尚未完成。
 
 拟路径docs/zh-cn/course/16-multimodal/video-time-evidence.md，id course-video-time-evidence、order1611；Lab107拟目录labs/107-video-time-evidence。先修1601/1602的像素与视觉序列，关联1605/1607的坐标/证据、1608/1609的声音时间和第12编资源核算。后续扩散、流匹配、统一模型与证据助手范围不删减。
 
@@ -33,6 +33,6 @@ C为视频模型采用实现与有限形状/位置/标签检查，D为CPU至多G
 
 已固定并按采用范围选读FFmpeg时间/探测/滤镜合同，具体记录在multimodal-video-timing-primary-v1.md及JSONL，来源快照不提交。Datawhale相关旧全文台账保持，不增加虚假已读。旧Qwen2-VL报告与已读实现可以按身份复用；此前视频处理器只有局部阅读，不能跳过。
 
-TimeSformer正式正文12页和补充3页已逐页读文字与原页图，记录见multimodal-video-timesformer-paper-v1.md及15行台账，采集manifest保持原状态。代码已固定a5ef29a7b7264baff199a30b3306ac27de901133并按采用范围读2931行，11全文/7局部/4仅缓存文件；见multimodal-video-timesformer-code-v1.md与逐文件台账，没有运行模型。VideoMAE正式16页与补充10页图文已读，代码14ef8d856287c94ef1f985fe30f958eb4ec2c55d采用范围2108行已读，见multimodal-video-videomae-primary-v1.md及两份台账。C1掩码/目标四原件在79cc8a9c先提交后运行，首轮10/10正常用例与8/8拒绝通过；见multimodal-video-videomae-c1-runtime-v1.md，结果区分上游mask与本项目CPU张量合同，不代表整模型复现。待按本书采用路线固定并阅读Qwen2.5-VL或Qwen3-VL实际采用的视频时间/采样/处理器实现；最终路线由一手资料与可检查代码决定。Video-MME及至少一种时间定位/事件顺序协议须回到原始材料，不能只抄基准名称或榜单。未知闭源编码、训练数据与评测细节保留未知。
+TimeSformer正式正文12页和补充3页已逐页读文字与原页图，记录见multimodal-video-timesformer-paper-v1.md及15行台账，采集manifest保持原状态。代码已固定a5ef29a7b7264baff199a30b3306ac27de901133并按采用范围读2931行，11全文/7局部/4仅缓存文件；见multimodal-video-timesformer-code-v1.md与逐文件台账，没有运行模型。VideoMAE正式16页与补充10页图文已读，代码14ef8d856287c94ef1f985fe30f958eb4ec2c55d采用范围2108行已读，见multimodal-video-videomae-primary-v1.md及两份台账。C1掩码/目标四原件在79cc8a9c先提交后运行，首轮10/10正常用例与8/8拒绝通过；见multimodal-video-videomae-c1-runtime-v1.md，结果区分上游mask与本项目CPU张量合同，不代表整模型复现。现代路线已采用Qwen3-VL：固定2511.21631v2的42页PDF，本批图文选读20页，其余22页未读；代码Qwen工具96588727与Transformers47b0e478，实际7文件全文/1局部/6未读共2667行，见multimodal-video-qwen3vl-primary-v1.md及两份台账。5.21—5.28已接语言序列、时间文字、视觉组/空间合并、MRoPE、DeepStack与监督目标；没有Qwen处理器或模型执行。C2先补实际小型号配置/分词器及基类metadata采用路径，再冻结独立预期后运行；仅视频计数变量、非默认temporal/merge和后端时间参考差异保留待查。Video-MME及至少一种时间定位/事件顺序协议须回到原始材料，不能只抄基准名称或榜单。未知闭源编码、训练数据与评测细节保留未知。
 
-八节中的模型/长视频/评测段目前是阅读与写作要求，不是已有结论。A已完成实跑核对、B七路线已实跑，第4节已依据共同时钟/裁剪证据写成并作者复读；5.1—5.20已接TimeSformer与VideoMAE，C1首次有限核对已完成，当前接现代模型原文/处理器，补第5节余项及训练/评测和完整资源设计，再全章审校、六答案、交互与站点接入。未授权新的16编子代理；作者制作继续。完整首版前仅私有备份。
+模型段目前有已注明来源范围的候选正文；长视频与评测完整段仍是阅读和写作要求。A已完成实跑核对、B七路线已实跑，第4节已依据共同时钟/裁剪证据写成并作者复读；5.1—5.28已接TimeSformer、VideoMAE与Qwen3-VL，C1首次有限核对已完成；当前先做C2小型号合同与预期冻结，再有限运行、审校第5节，并补长视频/评测和完整资源设计，再全章审校、六答案、交互与站点接入。未授权新的16编子代理；作者制作继续。完整首版前仅私有备份。
