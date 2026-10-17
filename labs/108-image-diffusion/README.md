@@ -1,6 +1,6 @@
 # Lab108：从给定噪声到图像扩散
 
-目前完成A1有限CPU算术、独立U-Net形状/参数算表、DDIM标量算术和评价反例算术的首次运行；B低维/原创小图的完整设计及原创输入材料已完成。C固定开放实现、D CPU至多GPU设计仍待补齐。本目录不代表模型已经学会画图，也没有真实图像FID评测。
+目前完成A1有限CPU算术、独立U-Net形状/参数算表、DDIM标量算术和评价反例算术的首次运行；B完整设计/原创材料、C固定开放实现的完整设计/有限接口检查已完成。D CPU至多GPU设计仍待补齐。本目录不代表模型已经学会画图，也没有真实图像FID评测。新建环境先读[环境补充说明](ENVIRONMENT_ADDENDUM_V1.md)，不要把旧报告中的观测版本直接当作安装配方。
 
 配套候选：[从噪声到图片，扩散在学什么](../../research/reading/multimodal-image-diffusion-course-candidate.md)。来源范围：[DDPM原文及采用代码阅读](../../research/reading/multimodal-image-diffusion-ddpm-primary-v1.md)。正式1612尚未接入。
 
@@ -91,3 +91,11 @@ python -X utf8 labs/108-image-diffusion/b_materials.py --out labs/108-image-diff
 ```
 
 此命令只生成材料和有限核对，不启动60作业、不联网、不下载权重或图集。已有首轮可直接读取，不必重跑。
+
+## C：固定开放实现与真实图像实验设计
+
+[C_SPEC_V1.md](C_SPEC_V1.md)给出Diffusers0.35.2、固定CIFAR公开模型、数据读取/去重划分、采样、从零训练、评价及完整输出协议。[28作业计划](c-plan-v1.json)全部not_started，完整执行器未实现；图集、生成权重、Inception权重尚未下载，相关本地SHA与真实划分数保持空。
+
+[有限库检查合同](C_LIBRARY_PROBE_SPEC_V1.md)与[首次结果](results/c-library-first-v1/report.json)分开保存：18项检查通过，一次随机初始化CPU网络前向确认35,746,307参数/328张量和逐模块形状。没有训练或完整反向链。DDIM时间表目标不一致、截短DDPM末步噪声、clip和EMA的真实行为保存在[逐项检查](results/c-library-first-v1/checks.json)，不把这些有限检查当作模型质量验收。
+
+实际源码/许可阅读范围、取得清单与环境修正见[C研究记录](../../research/reading/multimodal-image-diffusion-c-open-v1.md)。下一步D补齐分布式/累积/恢复/资源门槛，再接入章节与交互。已保存首轮直接读取，无需重复执行。

@@ -1,0 +1,568 @@
+{
+  "version": "C-plan-v1",
+  "actual_results": null,
+  "complete_executor_implemented": false,
+  "library_probe_is_separate": "results/c-library-first-v1/report.json",
+  "assets": {
+    "diffusers_commit": "b71269675ec1b85193107a691dd35c308e46f0a5",
+    "model_revision": "267b167dc01f0e4e61923ea244e8b988f84deb80",
+    "model_weight_local_verified": false,
+    "dataset_archive_sha256": null,
+    "actual_train_dev_counts": null,
+    "inception_weight_sha256": null
+  },
+  "external_gates_pending": [
+    "D_accumulation_and_exact_resume_before_full_training"
+  ],
+  "totals": {
+    "jobs": 28,
+    "training_updates": 300000,
+    "training_example_presentations": 38400000,
+    "sample_slots": 802060,
+    "sample_equivalent_network_evaluations": 182607000,
+    "network_batch_calls": 2860500
+  },
+  "jobs": [
+    {
+      "id": "C01-assets",
+      "group": "C01",
+      "depends_on": [],
+      "gate": "local_assets_environment_dataset_identity",
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C02-ddim100",
+      "group": "C02",
+      "depends_on": [
+        "C01-assets"
+      ],
+      "sampler": "ddim100",
+      "sampling_seed": 11,
+      "sample_count": 4,
+      "batch": 1,
+      "nfe_per_sample": 100,
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C02-ddim50",
+      "group": "C02",
+      "depends_on": [
+        "C01-assets"
+      ],
+      "sampler": "ddim50",
+      "sampling_seed": 11,
+      "sample_count": 4,
+      "batch": 1,
+      "nfe_per_sample": 50,
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C02-ddpm1000",
+      "group": "C02",
+      "depends_on": [
+        "C01-assets"
+      ],
+      "sampler": "ddpm1000",
+      "sampling_seed": 11,
+      "sample_count": 4,
+      "batch": 1,
+      "nfe_per_sample": 1000,
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C03-ddim50-11",
+      "group": "C03",
+      "depends_on": [
+        "C02-ddim50"
+      ],
+      "sampler": "ddim50",
+      "sampling_seed": 11,
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "state": "public_pretrained",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C03-ddim50-22",
+      "group": "C03",
+      "depends_on": [
+        "C02-ddim50"
+      ],
+      "sampler": "ddim50",
+      "sampling_seed": 22,
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "state": "public_pretrained",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C03-ddim50-33",
+      "group": "C03",
+      "depends_on": [
+        "C02-ddim50"
+      ],
+      "sampler": "ddim50",
+      "sampling_seed": 33,
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "state": "public_pretrained",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C03-ddpm1000-11",
+      "group": "C03",
+      "depends_on": [
+        "C02-ddpm1000"
+      ],
+      "sampler": "ddpm1000",
+      "sampling_seed": 11,
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 1000,
+      "state": "public_pretrained",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C03-ddpm1000-22",
+      "group": "C03",
+      "depends_on": [
+        "C02-ddpm1000"
+      ],
+      "sampler": "ddpm1000",
+      "sampling_seed": 22,
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 1000,
+      "state": "public_pretrained",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C03-ddpm1000-33",
+      "group": "C03",
+      "depends_on": [
+        "C02-ddpm1000"
+      ],
+      "sampler": "ddpm1000",
+      "sampling_seed": 33,
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 1000,
+      "state": "public_pretrained",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C04-101",
+      "group": "C04",
+      "depends_on": [
+        "C01-assets"
+      ],
+      "training_seed": 101,
+      "updates": 100000,
+      "global_batch": 128,
+      "microbatch": 16,
+      "accumulation": 8,
+      "external_gate": "D_accumulation_and_exact_resume_before_full_training",
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C04-202",
+      "group": "C04",
+      "depends_on": [
+        "C01-assets"
+      ],
+      "training_seed": 202,
+      "updates": 100000,
+      "global_batch": 128,
+      "microbatch": 16,
+      "accumulation": 8,
+      "external_gate": "D_accumulation_and_exact_resume_before_full_training",
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C04-303",
+      "group": "C04",
+      "depends_on": [
+        "C01-assets"
+      ],
+      "training_seed": 303,
+      "updates": 100000,
+      "global_batch": 128,
+      "microbatch": 16,
+      "accumulation": 8,
+      "external_gate": "D_accumulation_and_exact_resume_before_full_training",
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C05-101",
+      "group": "C05",
+      "depends_on": [
+        "C04-101"
+      ],
+      "training_seed": 101,
+      "states": [
+        "step0",
+        "final_raw",
+        "final_EMA"
+      ],
+      "splits": [
+        "dev",
+        "official_test"
+      ],
+      "code_times": [
+        0,
+        9,
+        49,
+        99,
+        249,
+        499,
+        749,
+        999
+      ],
+      "sample_count": null,
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C05-202",
+      "group": "C05",
+      "depends_on": [
+        "C04-202"
+      ],
+      "training_seed": 202,
+      "states": [
+        "step0",
+        "final_raw",
+        "final_EMA"
+      ],
+      "splits": [
+        "dev",
+        "official_test"
+      ],
+      "code_times": [
+        0,
+        9,
+        49,
+        99,
+        249,
+        499,
+        749,
+        999
+      ],
+      "sample_count": null,
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C05-303",
+      "group": "C05",
+      "depends_on": [
+        "C04-303"
+      ],
+      "training_seed": 303,
+      "states": [
+        "step0",
+        "final_raw",
+        "final_EMA"
+      ],
+      "splits": [
+        "dev",
+        "official_test"
+      ],
+      "code_times": [
+        0,
+        9,
+        49,
+        99,
+        249,
+        499,
+        749,
+        999
+      ],
+      "sample_count": null,
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C06-101-11",
+      "group": "C06",
+      "depends_on": [
+        "C04-101"
+      ],
+      "training_seed": 101,
+      "sampling_seed": 11,
+      "sampler": "ddim50",
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "state": "final_EMA",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C06-101-22",
+      "group": "C06",
+      "depends_on": [
+        "C04-101"
+      ],
+      "training_seed": 101,
+      "sampling_seed": 22,
+      "sampler": "ddim50",
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "state": "final_EMA",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C06-101-33",
+      "group": "C06",
+      "depends_on": [
+        "C04-101"
+      ],
+      "training_seed": 101,
+      "sampling_seed": 33,
+      "sampler": "ddim50",
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "state": "final_EMA",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C06-202-11",
+      "group": "C06",
+      "depends_on": [
+        "C04-202"
+      ],
+      "training_seed": 202,
+      "sampling_seed": 11,
+      "sampler": "ddim50",
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "state": "final_EMA",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C06-202-22",
+      "group": "C06",
+      "depends_on": [
+        "C04-202"
+      ],
+      "training_seed": 202,
+      "sampling_seed": 22,
+      "sampler": "ddim50",
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "state": "final_EMA",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C06-202-33",
+      "group": "C06",
+      "depends_on": [
+        "C04-202"
+      ],
+      "training_seed": 202,
+      "sampling_seed": 33,
+      "sampler": "ddim50",
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "state": "final_EMA",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C06-303-11",
+      "group": "C06",
+      "depends_on": [
+        "C04-303"
+      ],
+      "training_seed": 303,
+      "sampling_seed": 11,
+      "sampler": "ddim50",
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "state": "final_EMA",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C06-303-22",
+      "group": "C06",
+      "depends_on": [
+        "C04-303"
+      ],
+      "training_seed": 303,
+      "sampling_seed": 22,
+      "sampler": "ddim50",
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "state": "final_EMA",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C06-303-33",
+      "group": "C06",
+      "depends_on": [
+        "C04-303"
+      ],
+      "training_seed": 303,
+      "sampling_seed": 33,
+      "sampler": "ddim50",
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "state": "final_EMA",
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C07-initial",
+      "group": "C07",
+      "depends_on": [
+        "C04-101"
+      ],
+      "training_seed": 101,
+      "source_state": "C04-101 step0 identity",
+      "sampling_seed": 11,
+      "sampler": "ddim50",
+      "sample_count": 50000,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "metrics": [
+        "FID_official_test10000",
+        "FID_original_train50000"
+      ],
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C08-clip-rederive",
+      "group": "C08",
+      "depends_on": [
+        "C02-ddim50"
+      ],
+      "sampling_seed": 11,
+      "sampler": "ddim50",
+      "variant": "clip-rederive",
+      "sample_count": 1024,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "metrics": [
+        "paired_raw_tensor_difference",
+        "pixel_statistics",
+        "fixed_contact_sheet"
+      ],
+      "FID_reported": false,
+      "status": "not_started",
+      "actual_results": null
+    },
+    {
+      "id": "C08-leading",
+      "group": "C08",
+      "depends_on": [
+        "C02-ddim50"
+      ],
+      "sampling_seed": 11,
+      "sampler": "ddim50",
+      "variant": "leading",
+      "sample_count": 1024,
+      "batch": 64,
+      "nfe_per_sample": 50,
+      "metrics": [
+        "paired_raw_tensor_difference",
+        "pixel_statistics",
+        "fixed_contact_sheet"
+      ],
+      "FID_reported": false,
+      "status": "not_started",
+      "actual_results": null
+    }
+  ]
+}

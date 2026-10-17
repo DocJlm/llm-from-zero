@@ -1,21 +1,21 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17，Lab108 B设计/原创材料）**：Goal active。父fea6168a2f22780cc95b465b3cd84a4df50f4e25，2ab414洁净，上一轮progress。七节84小节候选保持，正式1612仍无；236内容+7导航及正式1611沿用验收。
+> **最新续作定位（2026-10-17，Lab108 C开放实现）**：Goal active。父ce820ca2b3e081f7388b253d275b1884538ca4f7，ca9014洁净，上轮progress。七节84小节候选保持，正式1612仍无；236内容+7导航及正式1611沿用验收。
 >
-> **下一步**先读research/image-diffusion-b-acceptance-v1.json、reading/multimodal-image-diffusion-b-design-v1.md及labs/108-image-diffusion/B_SPEC_V1.md。继续固定C开放实现的源码/模型/数据/许可/推理训练合同，D CPU至单/多GPU、等价性/恢复/资源完整设计，再第8节、六完整解答、交互和正式1612。不默认下载权重/图集/付费GPU或执行全训练；不重复旧A1/U-Net/DDIM/评价/B材料、Lab106/107或指标。
+> **下一步**先读research/image-diffusion-c-acceptance-v1.json、reading/multimodal-image-diffusion-c-open-v1.md、labs/108-image-diffusion/C_SPEC_V1.md和ENVIRONMENT_ADDENDUM_V1.md。完成D CPU/单卡/2卡/4卡、累积/精度/通信、精确恢复/资源记录，并闭合C的external_gate D_accumulation_and_exact_resume_before_full_training，再第8、六完整解答、交互/正式1612。不默认下载权重/图集/付费GPU或跑全训练；不重复旧A/B/结构/DDIM/评价/C有限检查、旧Lab106/107或指标。
 >
-> B_SPEC13节22053B/SHA35fe9b1f686060d1e7c88c7b37e4ee1fbcb78a60c1dd9955dbf6d223ded5aafd。B1八峰高斯三划分8192/2048/2048点；B2原创16×16双像素宽条纹960/240/240图，30几何模式共享、按亮度划分，不称新形状泛化。两个网络参数算术54274/50929，B训练器未实现。60作业全部not_started/actual_results=null；21,000主训练更新/80恢复诊断、69,440输出槽均为计划。
+> C固定Diffusers0.35.2/b71269675ec1b85193107a691dd35c308e46f0a5（2025-10-15），模型google/ddpm-cifar10-32/267b167dc01f0e4e61923ea244e8b988f84deb80。a161fa取得28资产5531311B、wheel703文件，22blob/11源码-wheel核对；仅代码/配置/元数据，无模型/Inception/CIFAR下载。16全文3395+9局部2401=5796行，25条观察，README图/Colab/CIFAR报告和多数库文件未读，见c-open-v1-ledger。
 >
-> 6407bf执行前冻结5作者文件，a5eb8b首次材料生成exit0，22/22检查，results/b-materials-first-v1共22文件2212445B。1440正对照识别正确，四反例无效；12解析oracle控制最大条件路径差8.88e-16、密度梯度差分差3.2321e-10。9c98be读实际结果并看原创联系表；接收时只读核保存数组/行像素身份，不重生成。没有Torch导入、网络构建、训练或模型采样。
+> d1bab2冻结4项，682f3c启动session3411、fe20cd exit0，c-library-first-v1八产物18检查通过；一次随机初始化CPU前向35746307参数/328张量、六单头SDPA，原始输出保存。baece3读实际报告/检查。DDIM50linspace19、333trailing1处列表/目标错位；DDPM50trailing/fixed_large末步19仍加噪声。C采用DDPM1000leading、DDIM100/50trailing；clip差异/EMA实核。无完整链/训练/预训练权重或GPU实测。
 >
-> 新查四官方API采用部分：NumPy1.26 PCG64/随机兼容、Torch2.9 GroupNorm/Adam；64e008缓存4 HTML共362615B，manifest b-api-v1。不是论文/教程/上游代码全文。CPU/PyTorch2.9.1版本信息不等于GPU兼容或完整运行证据。
+> C_SPEC十节21259B/SHA9445825e2b754a6bff01997a200b18c5e071de92ca6da100ddc6442f1ab16f31。28完整作业均not_started/actual_results=null；计划300000更新/38400000样本呈现/802060输出槽，全部非实测。完整C执行器未实现；数据本地SHA/真实train-dev数/Inception权重SHA为空，需实际取得后登记。C07依赖C04-101并复用step0。D跨作业门槛尚待设计。
 >
-> 候选research/reading/multimodal-image-diffusion-course-candidate.md保持114313B/SHA276e126e5d5f80223272a8fb041784785213fbe11f760b041379686f56a2770f。第7节19小节作者全文复读562884/fcf48a/af1de0；5cdf09最终v6七节84小节、427公式99显示/18表/26来源/5内链/零warning。正式1611保持166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2。
+> ENVIRONMENT_ADDENDUM修正B_SPEC把旧Python3.13.7/NumPy1.26.4观测直接称作可复现基础环境的过宽表述。NumPy1.26.4官方支持3.9—3.12，新建环境用CPython3.12系列，在C01/D锁patch、全部wheel与CPU/CUDA构建；旧真实报告不改。181a2a另存5页/元数据，未安装新环境。SciPy协议选择1.16.3；CPU有限检查不证明新环境/完整GPU流程兼容。
 >
-> 第7节评价来源：TTUR仅5—7页；Clean-FID15页/偏差12页全图文；代码/支持10全文1011+2局部695=1706行，42条观察。两次PDF Unicode失败及离线恢复保持，见evaluation-primary-v1/acceptance-v1。4f1452评价反例17比较4拒绝不是图像FID。原第6节DDIM22页全图文/11全文1244行/28比较8拒绝、U-Net35746307参数、A1十二正常十七拒绝/1199字段十CLI保护均沿用证据，不重跑。
+> B原13节设计与材料保持：B1八峰8192/2048/2048点，B2原创条纹960/240/240图；B60作业全未启动，训练器未实现。6407bf冻结5项，a5eb8b首次22检查/22产物；1440正对照及四反例、参数算术54274/50929，不是学习结果。见b-acceptance-v1，勿重跑。
 >
-> 原DDPM正式12+补13页已实际图文读完、8全文1279+TPU wrapper361=1640行；diffusion_utils.py299仍未读。TFGroupNorm只读249行、LICENSE未全文；旧Datawhale Notebook图片缺口、Qwen视频20/42页、Lab106/107失败和D114未执行模型作业保持。上游快照排除，不复制无许可代码，不把取得/索引当通读。
+> 七节候选保持114313B/SHA276e126e5d5f80223272a8fb041784785213fbe11f760b041379686f56a2770f；最终v6为427公式99显示/18表/26来源/5内链/零warning。正式1611保持166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2。第7评价来源/两次Unicode失败、DDIM22页全图文与权重修正、原DDPM25页全图文、U-Net参数/A1旧证据沿用各acceptance。旧Datawhale图片缺口、Qwen20/42页、Lab106/107失败与D114未执行作业保持。
 >
-> HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。9c98be确认PRIVATE/main。本批无新论文/Datawhale全文/代理/模型权重/外部数据集/训练/云费/公开、无site build/browser。旧1503—1514代理授权不外推16编；潜空间/流匹配、图像视频生成、统一多模态、17编/家族/带读/真实阅读和完整首版公开范围不缩。持续私有commit/push，完整验收后才公开，Goal active。
+> HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。70be5c确认PRIVATE/main。本批无新Datawhale/论文全文/代理、无模型权重/外部图集/完整训练/云费/公开、无site build/browser。旧1503—1514代理授权不外推16编。潜空间/流匹配、图像视频生成、统一多模态、17编/家族/带读/真实阅读和完整首版公开范围保持；持续私有commit/push，完整验收后才公开。
 
 下方保留历史迁移记录。
 

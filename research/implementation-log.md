@@ -2339,3 +2339,14 @@ a5eb8b首次生成原创材料exit0，22/22有限检查、22文件2212445B，未
 60个作业全部not_started/actual_results=null，21,000主训练更新/80恢复诊断、69,440输出槽是计划；B训练器未实现。4官方API采用部分实际查阅并缓存，不增论文/Datawhale/上游代码通读。来源和完整边界见reading/multimodal-image-diffusion-b-design-v1.md，接收见image-diffusion-b-acceptance-v1.json。
 
 七节84小节候选及原A/U-Net/DDIM/评价全部输出保持；正式1612仍无，236内容+7导航与正式1611沿用验收，无新build/browser。下一步固定C开放实现、D CPU至多GPU完整设计，再第8/六解答/交互/正式接入。其余多模态/17编/家族/带读/真实Datawhale与整书公开范围保持；9c98be确认PRIVATE/main，Goal active，持续私有commit/push。
+
+
+## 2026-10-17：Lab108 C开放实现设计与有限接口
+
+父ce820ca2b3e081f7388b253d275b1884538ca4f7，ca9014洁净，上一轮progress。固定Diffusers0.35.2/b71269675ec1b85193107a691dd35c308e46f0a5、模型267b167dc01f0e4e61923ea244e8b988f84deb80；a161fa取得28资产5531311B、wheel解压703文件，22blob/11源码-wheel对应通过；权重/图集未取。最终25文字/代码条目：16全文3395行+9局部2401行，总5796；README链接图片不冒称已看，未读范围见c-open-v1-ledger。
+
+d1bab2先冻结4项，682f3c启动有限库检查session3411，fe20cd exit0，18项通过/8产物。一次随机初始化CPU前向实际35746307参数/328张量、六处单头SDPA；无训练/完整链/预训练权重。baece3读全报告/检查。DDIM50linspace19、333trailing1个目标错位和DDPM50trailing/fixed_large末步噪声保留为真实反例；采用组合完整1000DDPM及100/50trailing DDIM，clip/EMA另核。运行环境字段不能当安装配方：ENVIRONMENT_ADDENDUM明确NumPy1.26.4官方支持3.9—3.12，新环境选3.12并锁实际patch/wheel，旧报告不改。
+
+C_SPEC十节21259B/SHA9445825e2b754a6bff01997a200b18c5e071de92ca6da100ddc6442f1ab16f31，28完整作业全部not_started/actual_results=null。数据binary/去重hash划分、三采样器、三种子100k训练、EMA/恢复、完整分母/FID/固定近邻子集与资源合同已写；完整执行器未实现。D累积/精确恢复external_gate待闭合。作者复读f44ee9/2dbf36、修订后035405核采用差异；来源及边界见reading/multimodal-image-diffusion-c-open-v1.md，接收见image-diffusion-c-acceptance-v1.json。
+
+原A/B/U-Net/DDIM/评价和七节84小节候选保持，正式1612仍无；236内容+7导航/正式1611沿用旧验收。本批无新Datawhale/论文全文、代理、真实图集/生成权重/完整训练/云费/公开，无site build/browser。70be5c确认PRIVATE/main。下一步D CPU/单卡/2卡/4卡及累积/精度/通信/恢复/资源，再第8/六解答/交互/正式接入。其余多模态、17编、家族、带读、实际Datawhale阅读与完整公开范围不缩，Goal active，持续私有commit/push。
