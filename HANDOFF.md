@@ -1,21 +1,21 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，Lab109 B完整设计）**：Goal active。父07100164eb659e6ff8b5c41f0c6bc40dc6f5ff8e，7e490e核洁净/HEAD=origin/main。上一goal轮有实际进展，本轮接收research/latent-image-b-design-acceptance-v1.json。整书未完成/未公开。
+> **最新续作定位（2026-10-18，Lab109 C主规格）**：Goal active。父79ccda5442c21109b5fe1115e83ad99d90634bed，0f8350洁净且HEAD=origin/main，上轮B有实际进展。本批接收research/latent-image-c-design-acceptance-v1.json。整书未完成/未公开。
 >
-> **下一步直接做C/D**：读labs/109-latent-image-generation/B_SPEC_V1.md、b-design/b-plan及research/reading/multimodal-latent-image-b-design-v1.md。B四路线已完整固定，不重复改起步方案或重跑材料。C确定具体原始LDM开放模型、提交/配置/权重身份与许可、预处理/采样/运行门槛；D补CPU至多GPU、多阶段/多优化器、累积/AMP/EMA、缓存/恢复/资源矩阵。再A读者入口、第8节、六答案、交互/正式1613。
+> **下一步直接做D**：读Lab109 B_SPEC/C_SPEC、b/c-design/plan/bindings和research/reading/multimodal-latent-image-c-open-v1.md。B163与C35模型作业均未启动，主设计已固定。D闭合CPU/单GPU/DDP训练、全局分母/累积/AMP/EMA时钟、冻结AE缓存、恢复与资源；C独立样本多GPU分片/解码/指标/磁盘，并定义D-C-inference-resource-preflight。用新绑定说明补齐设计，不伪造运行通过。然后A读者入口、第8节、六答案、交互/正式1613。
 >
-> B固定PIX像素扩散、AE/KL/VQ潜扩散（8×8×4）。三AE参数449095/449355/449351，PIX/LAT去噪267523/268100；是形状算术，未构造模型。KL缓存μ/ℓ后每次重抽，方差含后验项；VQ扩散连续z_e、末端除s32后量化解码；条件3token含null/type，整条件.1丢弃；CFG s1单分支/s3两分支stacked。B用MSE不用GAN/LPIPS，不冒称原LDM复现。
+> C固定LDM a506df5756472e2ebaf9078affdde2c4f1502cd4的cin256-v2：f4、64²3连续潜、VQ8192×3、context512、1001类含null1000；scale1/use_ema=false，公开权重是否EMA导出和空条件训练概率仍未知。与cin.zip的f8/分类器路径分开。d0f217 HEAD200/1827378153B/ETag6ceb93e9-5db6bed07cb6f，只读头，权重正文0字节、实际SHA未知。环境/数据/特征器/完整模型仍未验证，runtime_satisfied=false。
 >
-> 作业163：G5/AT9/X9/AR9/DT12/DE12/S96/Z4/R7，全部not_started且actual_results=null；训练器未实现。主训练99000更新/2376000呈现，另恢复280更新；重建8064槽、生成307200槽、单分支样本评估18481152、batch调用393216、末端单图解码230400，都是计划。潜终点KL门槛须等真实训练缓存，未通过或执行任何模型门槛。
+> eac40a两类别表取得后Git0.4.3引用422，原manifest complete=false及失败记录保持；f38df6使用PyPI sdist3172871B/SHA358318cc2f8b5ef5a2cb9834d751172cc4c64fa1ef9c8ed9bb9a0ac7afa25b87，101成员只展开3文件未安装。Alb许可21行全文、两代码158行选读，类别各1000机器解析/各4条人工读。短边OpenCV线性、最近偶数取整和中心crop已核，非LSUN/PILbicubic。旧LDM/taming/评价阅读不重计。
 >
-> 30be9c先冻结12文件（freeze SHA9abf880dfe864da3f8ba51d4e813064fb2dacd505d00637dd452cc24db7b557c），8584e9首次18项设计检查通过，11文件在results/b-design-first-v1。像素abar256=1.736657074838338e-6、训练图终点KL=.00194336522709756；仅协议算术。477e1f临时预读括号SyntaxError、81d6ee修正预读保留。05f6d5/836997全文自审规格，f92960全文读报告与最终补充；无独立审阅。
+> 1544ec冻结v1；163dcb第8项噪声表容差失败，e38c14确认exit1，c995ac差1.0408340855860843e-17；原script/freeze/report保持。6c4bae冻结v2，8b0699按尺度float64容差且拒错误schedule后15项通过，12产物在results/c-design-v2。只手工ClassEmbedder512512参数(5,1,512)前向/非法索引、具体DDIM表及小数组预处理；未构造完整LDM、未读checkpoint、无optimizer/模型采样/真实FID/GPU。当前Torch2.9.1+cpu/OpenCV4.12，不称原旧环境复现。
 >
-> 原Lab109输入和15个材料首轮产物保持：24条件×16变体384图，216/72/96划分；4e8504首次11项材料检查，Δ=.038689277351499976、半径Δ/4；只人工看24条件v00图。A索引原九批121有限检查，未重跑。训练不得读评价模板全集。B_INPUTS写成时未有完整B，其历史文字不改，以新B_SPEC为准。
+> C35作业含Notebook24、18诊断、6个50000、重建/恢复/CPU/终点/人工条件审查。生成301376、重建50400、NFE112725280、API19533360、人工6312×2皆计划；50000原始图39.32GB，必须在D纳入存储预算。原采样最后a_prev=abar[0]、eta0耗随机流保持；CPU移植与a_prev=1修改独立。e0b432/ed8f08全文自审，a7b010读15结果；无独立代理。
 >
-> 1613前七节123小节保持151804B/SHA4aef497e88df67e3807592083ddd3daec27e34e62613f0698f6a0d30d5b4133f；c574bf严格静态593公式/130显示式/10表/38来源。第8节、六答案、交互、正式接入仍待。本批docs未改，无新build/browser。正式237内容+7导航；1612既有307.57秒构建/整页验收及失败记录保持。
+> 原B四路线163作业/18设计检查、A121旧检查、384图216/72/96及11材料检查保持，未重跑。前七节123小节仍151804B/SHA4aef497e88df67e3807592083ddd3daec27e34e62613f0698f6a0d30d5b4133f；c574bf静态593公式/130显示式/10表/38来源。第8节/六答案/交互/正式接入仍待；正式237内容+7导航，旧1612构建/网页及失败证据保持。
 >
-> GenEval21页图文/7文件888行已读，553提示仅6条人工读；LDM47、VAE/CFG各14、VQ47、LPIPS14、ADM45及各ledger保持，TTUR只5—7页。implementation34/34文字已读，execution新增13全文3679行/2部分589行；不要再全面审计已读或未采用代码。Lab108 B60/C28/D102未启动、C runtime_satisfied=false，旧Gloo失败不改。
+> 全部历史阅读按ledger保留：GenEval21页/7文件888行、LDM47、VAE/CFG各14、VQ47、LPIPS14、ADM45；TTUR只5—7页，implementation34/34文字已读，execution13全文3679行/2部分589行。不要再全面审计已读/未采用代码。Lab108 B60/C28/D102未启动、C门槛false，旧Gloo失败不改。
 >
-> 1503—1514独立审阅已完成、11发现关闭，旧授权不扩16xx。本批无代理/新上游通读/Datawhale信用。c36001核PRIVATE，持续私有commit/push，完整首版后才公开/Pages；17方向/家族/带读/真实Datawhale阅读全部保留。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+> 本批三份MIT原字节许可与C_SOURCES、THIRD_PARTY_NOTICES已补；不把软件许可套到独立权重/数据。8a9f5a核PRIVATE，持续私有commit/push。无新论文/Datawhale信用、build/browser/代理；1503—1514审阅已完成11发现关闭，旧授权不扩16xx。17方向/家族/带读/真实Datawhale/最终公开范围全部保持。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
 
 下方保留历史迁移记录。
 

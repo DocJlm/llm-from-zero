@@ -1,0 +1,162 @@
+{
+  "started_at": "2026-10-17T19:54:14.436910+00:00",
+  "source_freeze": {
+    "path": "research/latent-image-c-design-freeze-v1.json",
+    "bytes": 4554,
+    "sha256": "5a523d05c94fe2252d4c4a95c73a092da3881e9310dc73c28d2749fbba6660e6"
+  },
+  "checks": [
+    {
+      "name": "35 explicit jobs retain unstarted states and external runtime gates",
+      "passed": true,
+      "groups": {
+        "assets": 1,
+        "reference": 1,
+        "model_gate": 1,
+        "notebook": 1,
+        "diagnostic": 18,
+        "full": 6,
+        "reconstruction": 2,
+        "rfid": 1,
+        "resume": 1,
+        "CPU_port": 1,
+        "endpoint": 1,
+        "human": 1
+      },
+      "external_gates": [
+        {
+          "id": "D-C-inference-resource-preflight",
+          "definition_pending": true,
+          "satisfied": false
+        }
+      ]
+    },
+    {
+      "name": "internal job DAG has no cycle",
+      "passed": true,
+      "topological_order": [
+        "C00",
+        "C01",
+        "C02",
+        "C03",
+        "C04-n20-s0-r11",
+        "C04-n20-s0-r22",
+        "C04-n20-s1-r11",
+        "C04-n20-s1-r22",
+        "C04-n20-s3-r11",
+        "C04-n20-s3-r22",
+        "C04-n250-s0-r11",
+        "C04-n250-s0-r22",
+        "C04-n250-s1-r11",
+        "C04-n250-s1-r22",
+        "C04-n250-s3-r11",
+        "C04-n250-s3-r22",
+        "C04-n50-s0-r11",
+        "C04-n50-s0-r22",
+        "C04-n50-s1-r11",
+        "C04-n50-s1-r22",
+        "C04-n50-s3-r11",
+        "C04-n50-s3-r22",
+        "C06-continuous",
+        "C06-quantized",
+        "C07",
+        "C08",
+        "C09",
+        "C05-s1-r11",
+        "C05-s1-r22",
+        "C05-s1-r33",
+        "C05-s3-r11",
+        "C05-s3-r22",
+        "C05-s3-r33",
+        "C10",
+        "C11"
+      ]
+    },
+    {
+      "name": "complete diagnostic and full-generation grids",
+      "passed": true
+    },
+    {
+      "name": "independent full output/NFE/class-tail/API budget arithmetic",
+      "passed": true,
+      "totals": {
+        "generation_slots": 301376,
+        "reconstruction_slots": 50400,
+        "decode_examples": 351776,
+        "branch_example_evals": 112725280,
+        "forward_API_calls": 19533360
+      }
+    },
+    {
+      "name": "human audit retains every planned item and both raters",
+      "passed": true,
+      "annotations": 12624,
+      "people_contacted": false
+    },
+    {
+      "name": "adopted config is f4/VQ3/8192/class1001, not f8 or text model",
+      "passed": true,
+      "config": {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/configs/latent-diffusion/cin256-v2.yaml",
+        "bytes": 1553,
+        "sha256": "b06c64afb41956e1fcc2abaeb3d217ae0edb1a201d09f35e7d656ce61396e779"
+      }
+    },
+    {
+      "name": "HEAD identity remains separate from an unknown weight digest",
+      "passed": true,
+      "weight_bytes_advertised": 1827378153,
+      "weight_bytes_read": 0
+    },
+    {
+      "name": "source schedule bound to actual C values",
+      "passed": false,
+      "beta0": 0.0015,
+      "beta_last": 0.0195
+    }
+  ],
+  "loaded_definitions": [
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/ldm/modules/diffusionmodules/util.py",
+        "bytes": 9561,
+        "sha256": "5dd19ed7536cc9095ab5d3ca4c09bde5283c0779207a1aa019c05565a2502dca"
+      },
+      "definitions": [
+        {
+          "name": "make_beta_schedule",
+          "start": 21,
+          "end": 43
+        },
+        {
+          "name": "make_ddim_timesteps",
+          "start": 46,
+          "end": 60
+        },
+        {
+          "name": "make_ddim_sampling_parameters",
+          "start": 63,
+          "end": 74
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.9.1+cpu",
+    "numpy": "1.26.4",
+    "opencv": "4.12.0",
+    "device": "cpu"
+  },
+  "full_LDM_constructed": false,
+  "weights_downloaded": false,
+  "checkpoint_loaded": false,
+  "image_datasets_downloaded": false,
+  "original_legacy_environment_reproduced": false,
+  "optimizer_updates": 0,
+  "model_sampling": false,
+  "passed": false,
+  "failure": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\109-latent-image-generation\\c_verify_design.py\", line 101, in main\n    check('source schedule bound to actual C values',beta.shape==(1000,) and np.all(beta>0) and np.all(beta<1) and\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        np.allclose(beta,manual,rtol=0,atol=1e-17),beta0=float(beta[0]),beta_last=float(beta[-1]))\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\109-latent-image-generation\\c_verify_design.py\", line 59, in check\n    if not passed:raise AssertionError(name)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: source schedule bound to actual C values\n",
+  "check_count": 8,
+  "finished_at": "2026-10-17T19:54:14.477387+00:00"
+}

@@ -1,0 +1,760 @@
+{
+  "started_at": "2026-10-17T19:55:38.044336+00:00",
+  "source_freeze": {
+    "path": "research/latent-image-c-design-freeze-v2.json",
+    "bytes": 5684,
+    "sha256": "5d4b047e90bee6ae5b515119f63890ea57404cc91fe35909766f738b03f0316e"
+  },
+  "checks": [
+    {
+      "name": "35 explicit jobs retain unstarted states and external runtime gates",
+      "passed": true,
+      "groups": {
+        "assets": 1,
+        "reference": 1,
+        "model_gate": 1,
+        "notebook": 1,
+        "diagnostic": 18,
+        "full": 6,
+        "reconstruction": 2,
+        "rfid": 1,
+        "resume": 1,
+        "CPU_port": 1,
+        "endpoint": 1,
+        "human": 1
+      },
+      "external_gates": [
+        {
+          "id": "D-C-inference-resource-preflight",
+          "definition_pending": true,
+          "satisfied": false
+        }
+      ]
+    },
+    {
+      "name": "internal job DAG has no cycle",
+      "passed": true,
+      "topological_order": [
+        "C00",
+        "C01",
+        "C02",
+        "C03",
+        "C04-n20-s0-r11",
+        "C04-n20-s0-r22",
+        "C04-n20-s1-r11",
+        "C04-n20-s1-r22",
+        "C04-n20-s3-r11",
+        "C04-n20-s3-r22",
+        "C04-n250-s0-r11",
+        "C04-n250-s0-r22",
+        "C04-n250-s1-r11",
+        "C04-n250-s1-r22",
+        "C04-n250-s3-r11",
+        "C04-n250-s3-r22",
+        "C04-n50-s0-r11",
+        "C04-n50-s0-r22",
+        "C04-n50-s1-r11",
+        "C04-n50-s1-r22",
+        "C04-n50-s3-r11",
+        "C04-n50-s3-r22",
+        "C06-continuous",
+        "C06-quantized",
+        "C07",
+        "C08",
+        "C09",
+        "C05-s1-r11",
+        "C05-s1-r22",
+        "C05-s1-r33",
+        "C05-s3-r11",
+        "C05-s3-r22",
+        "C05-s3-r33",
+        "C10",
+        "C11"
+      ]
+    },
+    {
+      "name": "complete diagnostic and full-generation grids",
+      "passed": true
+    },
+    {
+      "name": "independent full output/NFE/class-tail/API budget arithmetic",
+      "passed": true,
+      "totals": {
+        "generation_slots": 301376,
+        "reconstruction_slots": 50400,
+        "decode_examples": 351776,
+        "branch_example_evals": 112725280,
+        "forward_API_calls": 19533360
+      }
+    },
+    {
+      "name": "human audit retains every planned item and both raters",
+      "passed": true,
+      "annotations": 12624,
+      "people_contacted": false
+    },
+    {
+      "name": "adopted config is f4/VQ3/8192/class1001, not f8 or text model",
+      "passed": true,
+      "config": {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/configs/latent-diffusion/cin256-v2.yaml",
+        "bytes": 1553,
+        "sha256": "b06c64afb41956e1fcc2abaeb3d217ae0edb1a201d09f35e7d656ce61396e779"
+      }
+    },
+    {
+      "name": "HEAD identity remains separate from an unknown weight digest",
+      "passed": true,
+      "weight_bytes_advertised": 1827378153,
+      "weight_bytes_read": 0
+    },
+    {
+      "name": "source schedule bound to actual C values",
+      "passed": true,
+      "beta0": 0.0015,
+      "beta_last": 0.0195,
+      "maximum_absolute_error": 1.0408340855860843e-17,
+      "tolerance": "8*float64_epsilon*max(abs(source),abs(independent_formula)) per element",
+      "wrong_uniform_beta_schedule_rejected": true,
+      "correction": "v1 used absolute1e-17 and failed at1.0408340855860843e-17; source and experimental protocol unchanged"
+    },
+    {
+      "name": "original chosen DDIM tables preserve noisy final previous alpha",
+      "passed": true,
+      "tables": {
+        "20": {
+          "indices_ascending": [
+            1,
+            51,
+            101,
+            151,
+            201,
+            251,
+            301,
+            351,
+            401,
+            451,
+            501,
+            551,
+            601,
+            651,
+            701,
+            751,
+            801,
+            851,
+            901,
+            951
+          ],
+          "first_previous_alpha": 0.9984999895095825,
+          "first_previous_is_clean": false,
+          "max_model_index": 951,
+          "dtype_selected": "float32",
+          "dtype_previous": "float64"
+        },
+        "50": {
+          "indices_ascending": [
+            1,
+            21,
+            41,
+            61,
+            81,
+            101,
+            121,
+            141,
+            161,
+            181,
+            201,
+            221,
+            241,
+            261,
+            281,
+            301,
+            321,
+            341,
+            361,
+            381,
+            401,
+            421,
+            441,
+            461,
+            481,
+            501,
+            521,
+            541,
+            561,
+            581,
+            601,
+            621,
+            641,
+            661,
+            681,
+            701,
+            721,
+            741,
+            761,
+            781,
+            801,
+            821,
+            841,
+            861,
+            881,
+            901,
+            921,
+            941,
+            961,
+            981
+          ],
+          "first_previous_alpha": 0.9984999895095825,
+          "first_previous_is_clean": false,
+          "max_model_index": 981,
+          "dtype_selected": "float32",
+          "dtype_previous": "float64"
+        },
+        "250": {
+          "indices_ascending": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21,
+            25,
+            29,
+            33,
+            37,
+            41,
+            45,
+            49,
+            53,
+            57,
+            61,
+            65,
+            69,
+            73,
+            77,
+            81,
+            85,
+            89,
+            93,
+            97,
+            101,
+            105,
+            109,
+            113,
+            117,
+            121,
+            125,
+            129,
+            133,
+            137,
+            141,
+            145,
+            149,
+            153,
+            157,
+            161,
+            165,
+            169,
+            173,
+            177,
+            181,
+            185,
+            189,
+            193,
+            197,
+            201,
+            205,
+            209,
+            213,
+            217,
+            221,
+            225,
+            229,
+            233,
+            237,
+            241,
+            245,
+            249,
+            253,
+            257,
+            261,
+            265,
+            269,
+            273,
+            277,
+            281,
+            285,
+            289,
+            293,
+            297,
+            301,
+            305,
+            309,
+            313,
+            317,
+            321,
+            325,
+            329,
+            333,
+            337,
+            341,
+            345,
+            349,
+            353,
+            357,
+            361,
+            365,
+            369,
+            373,
+            377,
+            381,
+            385,
+            389,
+            393,
+            397,
+            401,
+            405,
+            409,
+            413,
+            417,
+            421,
+            425,
+            429,
+            433,
+            437,
+            441,
+            445,
+            449,
+            453,
+            457,
+            461,
+            465,
+            469,
+            473,
+            477,
+            481,
+            485,
+            489,
+            493,
+            497,
+            501,
+            505,
+            509,
+            513,
+            517,
+            521,
+            525,
+            529,
+            533,
+            537,
+            541,
+            545,
+            549,
+            553,
+            557,
+            561,
+            565,
+            569,
+            573,
+            577,
+            581,
+            585,
+            589,
+            593,
+            597,
+            601,
+            605,
+            609,
+            613,
+            617,
+            621,
+            625,
+            629,
+            633,
+            637,
+            641,
+            645,
+            649,
+            653,
+            657,
+            661,
+            665,
+            669,
+            673,
+            677,
+            681,
+            685,
+            689,
+            693,
+            697,
+            701,
+            705,
+            709,
+            713,
+            717,
+            721,
+            725,
+            729,
+            733,
+            737,
+            741,
+            745,
+            749,
+            753,
+            757,
+            761,
+            765,
+            769,
+            773,
+            777,
+            781,
+            785,
+            789,
+            793,
+            797,
+            801,
+            805,
+            809,
+            813,
+            817,
+            821,
+            825,
+            829,
+            833,
+            837,
+            841,
+            845,
+            849,
+            853,
+            857,
+            861,
+            865,
+            869,
+            873,
+            877,
+            881,
+            885,
+            889,
+            893,
+            897,
+            901,
+            905,
+            909,
+            913,
+            917,
+            921,
+            925,
+            929,
+            933,
+            937,
+            941,
+            945,
+            949,
+            953,
+            957,
+            961,
+            965,
+            969,
+            973,
+            977,
+            981,
+            985,
+            989,
+            993,
+            997
+          ],
+          "first_previous_alpha": 0.9984999895095825,
+          "first_previous_is_clean": false,
+          "max_model_index": 997,
+          "dtype_selected": "float32",
+          "dtype_previous": "float64"
+        }
+      }
+    },
+    {
+      "name": "original ClassEmbedder preserves IDs and null row using manual weights",
+      "passed": true,
+      "output_shape": [
+        5,
+        1,
+        512
+      ],
+      "parameters": 512512,
+      "boundary": "one manually filled ClassEmbedder, no released weights or full model, no backward"
+    },
+    {
+      "name": "original class lookup rejects index1001",
+      "passed": true
+    },
+    {
+      "name": "selected old preprocessing functions match an independent bilinear/crop fixture",
+      "passed": true,
+      "input_shape": [
+        4,
+        6,
+        3
+      ],
+      "resized_shape": [
+        2,
+        3,
+        3
+      ],
+      "output": [
+        [
+          [
+            20,
+            35,
+            20
+          ],
+          [
+            100,
+            35,
+            60
+          ]
+        ],
+        [
+          [
+            20,
+            175,
+            60
+          ],
+          [
+            100,
+            175,
+            100
+          ]
+        ]
+      ],
+      "boundary": "Albumentations0.4.3 function bodies with current OpenCV4.12; not full historical environment or real-image preprocessing"
+    },
+    {
+      "name": "crop-before-resize gives different pixels on the same fixture",
+      "passed": true,
+      "alternative": [
+        [
+          [
+            60,
+            35,
+            40
+          ],
+          [
+            140,
+            35,
+            80
+          ]
+        ],
+        [
+          [
+            60,
+            175,
+            80
+          ],
+          [
+            140,
+            175,
+            120
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "old rounding and odd crop offset are explicit",
+      "passed": true,
+      "tie_rounding": [
+        2,
+        4,
+        4
+      ],
+      "crop_coords": [
+        0,
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "full-output disk arithmetic is not a runtime measurement",
+      "passed": true,
+      "disk": {
+        "raw_float32_50000": 39321600000,
+        "uint8_50000": 9830400000,
+        "features_float32_50000": 409600000,
+        "latent_float32_50000": 2457600000,
+        "measured_peak_memory": null,
+        "measured_seconds": null
+      }
+    }
+  ],
+  "loaded_definitions": [
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/ldm/modules/diffusionmodules/util.py",
+        "bytes": 9561,
+        "sha256": "5dd19ed7536cc9095ab5d3ca4c09bde5283c0779207a1aa019c05565a2502dca"
+      },
+      "definitions": [
+        {
+          "name": "make_beta_schedule",
+          "start": 21,
+          "end": 43
+        },
+        {
+          "name": "make_ddim_timesteps",
+          "start": 46,
+          "end": 60
+        },
+        {
+          "name": "make_ddim_sampling_parameters",
+          "start": 63,
+          "end": 74
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/ldm/modules/encoders/modules.py",
+        "bytes": 6872,
+        "sha256": "af126f268be34661bd7e13561325186e2d7d975879f5c976a7b088220635e4c3"
+      },
+      "definitions": [
+        {
+          "name": "ClassEmbedder",
+          "start": 21,
+          "end": 33
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/c-deps-v1/albumentations/albumentations/augmentations/functional.py",
+        "bytes": 56193,
+        "sha256": "d0e6aa4687ea52ddb29a83fe062511761af379d8c5fa9396f75ec11a60f0b094"
+      },
+      "definitions": [
+        {
+          "name": "preserve_channel_dim",
+          "start": 61,
+          "end": 75
+        },
+        {
+          "name": "get_num_channels",
+          "start": 90,
+          "end": 91
+        },
+        {
+          "name": "_maybe_process_in_chunks",
+          "start": 154,
+          "end": 183
+        },
+        {
+          "name": "resize",
+          "start": 197,
+          "end": 200
+        },
+        {
+          "name": "get_center_crop_coords",
+          "start": 287,
+          "end": 292
+        },
+        {
+          "name": "center_crop",
+          "start": 295,
+          "end": 306
+        },
+        {
+          "name": "_func_max_size",
+          "start": 693,
+          "end": 701
+        },
+        {
+          "name": "smallest_max_size",
+          "start": 709,
+          "end": 711
+        },
+        {
+          "name": "py3round",
+          "start": 1792,
+          "end": 1797
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.9.1+cpu",
+    "numpy": "1.26.4",
+    "opencv": "4.12.0",
+    "device": "cpu"
+  },
+  "full_LDM_constructed": false,
+  "weights_downloaded": false,
+  "checkpoint_loaded": false,
+  "image_datasets_downloaded": false,
+  "original_legacy_environment_reproduced": false,
+  "optimizer_updates": 0,
+  "model_sampling": false,
+  "passed": true,
+  "jobs_not_started": 35,
+  "ClassEmbedder_constructed": true,
+  "ClassEmbedder_weight_source": "manual fixture",
+  "runtime_satisfied": false,
+  "artifacts": [
+    {
+      "path": "labs/109-latent-image-generation/results/c-design-v2/budget-and-storage.json",
+      "bytes": 443,
+      "sha256": "3ae235d9626622521c784ebe5aa56cdad083bb0afee0f7ac6462f5b58d78c3fe"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/c-design-v2/preprocess-input.npy",
+      "bytes": 200,
+      "sha256": "89ab6da1c3527e24dfc80c8d53ab1789a805baed7e0641ae238a89cd4837eb3b"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/c-design-v2/preprocess-output.npy",
+      "bytes": 140,
+      "sha256": "760045a7e869157ddf436238edce67c5a9fe8c0cdab52e3cee2b27053f4ba358"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/c-design-v2/preprocess-reference.json",
+      "bytes": 1776,
+      "sha256": "c2cafe129ce36081439be5a38ddb35054c7792e066319078c7aea5ef9e341a76"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/c-design-v2/schedule.json",
+      "bytes": 58380,
+      "sha256": "95051d94caf30becab5b5eff3c059a73f1157a353c333d547e1e309227ea593f"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/c-design-v2/source-c-bindings-v1.json",
+      "bytes": 851,
+      "sha256": "2b609e539eca50ee19ceaa66ffae6dc3a4cb49299135d6302994e4592724edc6"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/c-design-v2/source-c-design-v1.json",
+      "bytes": 13396,
+      "sha256": "5e7c1a5e7a89cf1d9ebed81a4e9bdc654c3b120031676c4964f52e5dbc0350f1"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/c-design-v2/source-c-plan-v1.json",
+      "bytes": 95629,
+      "sha256": "094e1eadd4fb2e6ac0ee687cfa5f193262dc5a93535db4897b073aaaa6f0efef"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/c-design-v2/source-C_SPEC_V1.md",
+      "bytes": 18064,
+      "sha256": "00baa0a32f7a4dc2fcdaf32a618ab5c6f7b846dffb8069fa7fe8723d3b827d79"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/c-design-v2/source-c_verify_design_v2.py",
+      "bytes": 12893,
+      "sha256": "57f77eb73438fef57094701382c0d4b584ce54bd8cb421838cca8807876d3b07"
+    },
+    {
+      "path": "labs/109-latent-image-generation/results/c-design-v2/source-latent-image-c-design-freeze-v2.json",
+      "bytes": 5684,
+      "sha256": "5d4b047e90bee6ae5b515119f63890ea57404cc91fe35909766f738b03f0316e"
+    }
+  ],
+  "check_count": 15,
+  "finished_at": "2026-10-17T19:55:38.508835+00:00"
+}

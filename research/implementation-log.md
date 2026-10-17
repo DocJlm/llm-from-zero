@@ -2548,3 +2548,14 @@ c28ecc核PRIVATE；未改docs/labs，无新build/browser/代理/Datawhale全文�
 847403生成设计/逐变量/作业JSON；477e1f临时预读有括号SyntaxError未改文件，81d6ee修正完成预读。30be9c冻结12文件，8584e9首轮18项设计检查通过，保存11文件，无Torch导入/模型构造/训练/采样。像素终点KL=.00194336522709756、潜路线须待实际训练缓存，不把数学门槛当模型运行。主99000更新、额外恢复280、生成307200槽/NFE18481152/API393216/末端解码230400都是预算。
 
 05f6d5/836997全文作者自审B规格，f92960全文读首轮报告与最终补充；没有独立代理。本批接收latent-image-b-design-acceptance-v1.json，551旧绑定保持，原384图/A121/候选前七节不改。c36001核PRIVATE，docs未改，无build/browser/新上游或Datawhale阅读信用。下一步C具体原始LDM模型/权重/许可/运行门槛、D多阶段与多GPU完整设计，再第8节/六答案/交互/正式1613；全书完整范围和goal active保持。
+
+
+## 2026-10-18：Lab109 C原始类别LDM复现规格
+
+父79ccda5442c21109b5fe1115e83ad99d90634bed，0f8350核洁净/HEAD=origin/main，上轮B为progress。C采用a506df5的cin256-v2、64²3/VQ8192×3/context512/classes1001；d0f217仅HEAD作者权重HTTP200/1827378153B，未读正文、SHA未知。35作业全部not_started，完整权重/图集/特征器/历史lock未取得或通过，runtime_satisfied=false；D-C资源门槛待D定义。
+
+eac40a取得两1000条类别表后Git0.4.3引用422，原失败保留；f38df6改用已核PyPI0.4.3 sdist3172871B/101成员，只展开3文件未安装。新增Alb许可21行全文、两源文件158行选读；两标签表只人工核ID25/187/448/992，其余机器解析。默认短边OpenCV线性/最近偶数/中心裁剪证据明确，原LDM/taming/Clean-FID阅读不重复计。官方文档采用范围在ledger。
+
+e0b432/ed8f08全文自审C规格，1544ec修C02隐含真实数据依赖并冻结21源。163dcb首轮噪声表绝对1e-17容差失败，e38c14终态；c995ac确认最大差1.0408340855860843e-17。6c4bae另冻结v2，8b0699修正尺度容差并拒错误beta表后15项通过，12产物；原协议/失败不改。只运行手工ClassEmbedder512512参数与旧预处理小数组/调度，没有完整LDM/权重/采样/训练/FID/GPU。a7b010审阅15项结果，长数组机器核。
+
+接收latent-image-c-design-acceptance-v1.json，573旧绑定保持；软件MIT原文三份和来源说明加入，THIRD_PARTY_NOTICES补记，不将软件许可套权重/数据。8a9f5a核PRIVATE，docs未改，无build/browser/论文/Datawhale新信用/独立代理。B163/A121/384图及前七节候选保持，Lab108与旧失败保持。下一步D完整资源/分布式/恢复与C跨表门槛，再第8节/六答案/交互/正式1613；全书goal active。

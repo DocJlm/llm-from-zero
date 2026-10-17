@@ -1,0 +1,417 @@
+{
+  "version": "lab109-c-original-ldm-v1",
+  "spec": "C_SPEC_V1.md",
+  "actual_results": null,
+  "source": {
+    "ldm_revision": "a506df5756472e2ebaf9078affdde2c4f1502cd4",
+    "taming_revision": "3ba01b241669f5ade541ce990f7650a3b8f65318",
+    "identities": [
+      {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/configs/latent-diffusion/cin256-v2.yaml",
+        "bytes": 1553,
+        "sha256": "b06c64afb41956e1fcc2abaeb3d217ae0edb1a201d09f35e7d656ce61396e779"
+      },
+      {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/environment.yaml",
+        "bytes": 644,
+        "sha256": "20ea8e14e381233c8b6edb32fe4d2187e97a86ecea685a636bcd6f3dd8708062"
+      },
+      {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/LICENSE",
+        "bytes": 1102,
+        "sha256": "2ba3d36721ed0263cbc1050936ba34809d296fe629d802f7bc453007faefbdb3"
+      },
+      {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/ldm/models/diffusion/ddpm.py",
+        "bytes": 67425,
+        "sha256": "e5c085c54758952a13540fb69e9b7a6dccb46ae420c6bb2c589c51afab64013e"
+      },
+      {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/ldm/models/diffusion/ddim.py",
+        "bytes": 10908,
+        "sha256": "3086330c774355809af6c4ce02220a01811187a01a7d0be5cc914c4ac07e4a48"
+      },
+      {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/ldm/modules/diffusionmodules/util.py",
+        "bytes": 9561,
+        "sha256": "5dd19ed7536cc9095ab5d3ca4c09bde5283c0779207a1aa019c05565a2502dca"
+      },
+      {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/ldm/models/autoencoder.py",
+        "bytes": 17619,
+        "sha256": "8ba30483454b431e0642c229f286fe387c60130c26516cd392594186f9b4a4e5"
+      },
+      {
+        "path": ".references/multimodal-latent-image/implementation-v1/ldm/ldm/modules/encoders/modules.py",
+        "bytes": 6872,
+        "sha256": "af126f268be34661bd7e13561325186e2d7d975879f5c976a7b088220635e4c3"
+      },
+      {
+        "path": ".references/multimodal-latent-image/guidance-v1/ldm/scripts/latent_imagenet_diffusion.ipynb",
+        "bytes": 4172390,
+        "sha256": "e5c902f4438a4cf2a0ba72288aadfdca8e919f276754e48a18d24d3ac2fd03bf"
+      },
+      {
+        "path": ".references/multimodal-latent-image/execution-deps-v1/taming/taming/data/base.py",
+        "bytes": 2609,
+        "sha256": "9b58ada3f5530a77fa9d4805175962799cf7ec483e01fff4f208db0ea697d54e"
+      },
+      {
+        "path": ".references/multimodal-latent-image/c-inputs-v1/ldm/data/index_synset.yaml",
+        "bytes": 14890,
+        "sha256": "27fe5e01f57534b91799986355bfc94eba6d2ecf637ad2973e53e17adc65c7d2"
+      },
+      {
+        "path": ".references/multimodal-latent-image/c-inputs-v1/ldm/data/imagenet_clsidx_to_label.txt",
+        "bytes": 30563,
+        "sha256": "750d4ebc68779bfee985bebb302d73ccab5d73a949c6448482fde67795a0152a"
+      },
+      {
+        "path": ".references/multimodal-latent-image/c-deps-v1/albumentations/albumentations/augmentations/transforms.py",
+        "bytes": 108303,
+        "sha256": "19d76fbd600f433e6be05bccdaf79452e79297adcb1f572a4698f710cd18242e"
+      },
+      {
+        "path": ".references/multimodal-latent-image/c-deps-v1/albumentations/albumentations/augmentations/functional.py",
+        "bytes": 56193,
+        "sha256": "d0e6aa4687ea52ddb29a83fe062511761af379d8c5fa9396f75ec11a60f0b094"
+      }
+    ],
+    "original_config": {
+      "model": {
+        "base_learning_rate": 0.0001,
+        "target": "ldm.models.diffusion.ddpm.LatentDiffusion",
+        "params": {
+          "linear_start": 0.0015,
+          "linear_end": 0.0195,
+          "num_timesteps_cond": 1,
+          "log_every_t": 200,
+          "timesteps": 1000,
+          "first_stage_key": "image",
+          "cond_stage_key": "class_label",
+          "image_size": 64,
+          "channels": 3,
+          "cond_stage_trainable": true,
+          "conditioning_key": "crossattn",
+          "monitor": "val/loss",
+          "use_ema": false,
+          "unet_config": {
+            "target": "ldm.modules.diffusionmodules.openaimodel.UNetModel",
+            "params": {
+              "image_size": 64,
+              "in_channels": 3,
+              "out_channels": 3,
+              "model_channels": 192,
+              "attention_resolutions": [
+                8,
+                4,
+                2
+              ],
+              "num_res_blocks": 2,
+              "channel_mult": [
+                1,
+                2,
+                3,
+                5
+              ],
+              "num_heads": 1,
+              "use_spatial_transformer": true,
+              "transformer_depth": 1,
+              "context_dim": 512
+            }
+          },
+          "first_stage_config": {
+            "target": "ldm.models.autoencoder.VQModelInterface",
+            "params": {
+              "embed_dim": 3,
+              "n_embed": 8192,
+              "ddconfig": {
+                "double_z": false,
+                "z_channels": 3,
+                "resolution": 256,
+                "in_channels": 3,
+                "out_ch": 3,
+                "ch": 128,
+                "ch_mult": [
+                  1,
+                  2,
+                  4
+                ],
+                "num_res_blocks": 2,
+                "attn_resolutions": [],
+                "dropout": 0.0
+              },
+              "lossconfig": {
+                "target": "torch.nn.Identity"
+              }
+            }
+          },
+          "cond_stage_config": {
+            "target": "ldm.modules.encoders.modules.ClassEmbedder",
+            "params": {
+              "n_classes": 1001,
+              "embed_dim": 512,
+              "key": "class_label"
+            }
+          }
+        }
+      }
+    },
+    "notebook_is_not_training_provenance": true
+  },
+  "published_model": {
+    "name": "cin256-v2",
+    "weight_url": "https://ommer-lab.com/files/latent-diffusion/nitro/cin/model.ckpt",
+    "head_observation": {
+      "url": "https://ommer-lab.com/files/latent-diffusion/nitro/cin/model.ckpt",
+      "method": "HEAD",
+      "body_bytes_read": 0,
+      "http_status": 200,
+      "final_url_without_query": "https://ommer-lab.com/files/latent-diffusion/nitro/cin/model.ckpt",
+      "headers": {
+        "Content-Length": "1827378153",
+        "ETag": "\"6ceb93e9-5db6bed07cb6f\"",
+        "Last-Modified": "Wed, 30 Mar 2022 09:11:08 GMT",
+        "Accept-Ranges": "bytes",
+        "Content-Type": null
+      }
+    },
+    "local_weight_sha256": null,
+    "local_weight_bytes": null,
+    "weight_downloaded": false,
+    "independent_weight_license": "not established in adopted source",
+    "missing_or_unexpected_keys": null,
+    "model_constructed": false,
+    "full_runtime_satisfied": false,
+    "image_shape": [
+      3,
+      256,
+      256
+    ],
+    "latent_shape": [
+      3,
+      64,
+      64
+    ],
+    "vq_codes": 8192,
+    "embedding_dimension": 512,
+    "class_count_including_null": 1001,
+    "null_id": 1000,
+    "scale_factor": 1,
+    "scale_by_std": false,
+    "use_ema": false,
+    "exported_weights_prior_EMA_history": null,
+    "empty_condition_training_probability": null
+  },
+  "selected_classes": [
+    {
+      "id": 25,
+      "synset": "n01629819",
+      "label": "European fire salamander, Salamandra salamandra"
+    },
+    {
+      "id": 187,
+      "synset": "n02094433",
+      "label": "Yorkshire terrier"
+    },
+    {
+      "id": 448,
+      "synset": "n02843684",
+      "label": "birdhouse"
+    },
+    {
+      "id": 992,
+      "synset": "n12998815",
+      "label": "agaric"
+    }
+  ],
+  "class_map_records": 1000,
+  "classes_actually_human_read": [
+    25,
+    187,
+    448,
+    992
+  ],
+  "runtime": {
+    "reference": "isolated Linux x86_64 historical source recipe, actual complete lock required",
+    "target_base": {
+      "python": "3.8.5",
+      "torch": "1.7.0",
+      "torchvision": "0.8.1",
+      "numpy": "1.19.2",
+      "lightning": "1.4.2",
+      "albumentations": "0.4.3",
+      "opencv": "4.1.2.30",
+      "omegaconf": "2.1.1",
+      "einops": "0.3.0"
+    },
+    "complete_environment_lock_sha256": null,
+    "dependency_resolution_satisfied": false,
+    "safe_inspection_runtime": "separate modern Torch reader, CPU weights_only=True",
+    "unsafe_pickle_fallback": false,
+    "device_reference": "cuda",
+    "CPU_port": "model.device buffer routing only, separate patch and comparison",
+    "load_all_forward_parameters": true,
+    "unknown_or_missing_parameters": "fail and report",
+    "network_during_model_run": false
+  },
+  "data": {
+    "source": "official ILSVRC2012 validation and official labels",
+    "expected_images": 50000,
+    "expected_per_class": 50,
+    "selected_reconstruction_images": 200,
+    "downloaded": false,
+    "manifest_sha256": null,
+    "automatic_download": false,
+    "preserve_duplicate_groups": true,
+    "subset_reindexing": false,
+    "preprocess": {
+      "decode": "PIL open, convert non-RGB to RGB",
+      "exif_transpose": false,
+      "uint8": true,
+      "shortest_side": 256,
+      "resize": "Albumentations0.4.3 SmallestMaxSize / OpenCV INTER_LINEAR",
+      "rounding": "py3round nearest-even",
+      "crop": "256 center using floor offsets",
+      "flip": false,
+      "normalization": "(uint8/127.5 -1).astype(float32)",
+      "tensor_layout": "NCHW"
+    }
+  },
+  "sampling": {
+    "parameterization": "eps",
+    "T": 1000,
+    "beta_start": 0.0015,
+    "beta_end": 0.0195,
+    "beta_formula": "linspace(sqrt(start),sqrt(end),1000,float64)^2",
+    "scale_factor": 1,
+    "steps": [
+      20,
+      50,
+      250
+    ],
+    "original_indices": "arange(0,1000,1000//S)+1",
+    "original_final_previous_alpha": "abar[0], not1",
+    "eta": 0,
+    "temperature": 1,
+    "noise_dropout": 0,
+    "repeat_noise": false,
+    "quantize_denoised": false,
+    "cfg_scales": [
+      0,
+      1,
+      3
+    ],
+    "branch_counts": {
+      "0": 2,
+      "1": 1,
+      "3": 2
+    },
+    "CFG_order": [
+      "unconditional",
+      "conditional"
+    ],
+    "seed_string": "Lab109-C-v1|sampling_seed|class_id|slot_in_class",
+    "seed_hash": "first8 SHA256 bytes big endian modulo2**63",
+    "initial_noise": "per slot CPU Torch float32(1,3,64,64), explicit x_T",
+    "eta0_still_consumes_device_noise": true,
+    "classes_per_diagnostic": 4,
+    "diagnostic_per_class": 16,
+    "full_per_class": 50,
+    "main_batch_per_class": 4,
+    "notebook_batch_per_class": 6,
+    "save_unclipped_float_output": true,
+    "display": "uint8(255*clip((x+1)/2,0,1)); truncation",
+    "full_sampler_implemented": false
+  },
+  "evaluation": {
+    "reference_images": 50000,
+    "clean_fid_revision": "e88c4d6269a4bbf04c04deeb578475b57719acee",
+    "mode": "clean",
+    "name": "Lab109-C-ImageNet-val-clean-v1",
+    "feature_dimension": 2048,
+    "feature_weights_url": "https://nvlabs-fi-cdn.nvidia.com/stylegan2-ada-pytorch/pretrained/metrics/inception-2015-12-05.pt",
+    "feature_weights_sha256": null,
+    "feature_weights_downloaded": false,
+    "reference_stats_sha256": null,
+    "real_and_generated": "canonical uint8 RGB to per-channel float PIL bicubic299; (x-128)/128",
+    "stats_dtype": "float64",
+    "covariance_denominator": "n-1",
+    "require_complete_slots": true,
+    "compare_to_paper3_6": false,
+    "reconstruction_data_range": 2,
+    "raw_and_display_mse_separate": true,
+    "small200_reconstruction_fid": false,
+    "human_review_slots": 6312,
+    "reviewers": 2,
+    "planned_annotations": 12624,
+    "people_contacted": false,
+    "human_questions": [
+      "target confirmed / not confirmed / uncertain",
+      "realism1-5"
+    ],
+    "primary_condition_success": "both reviewers confirm; all planned slots remain in denominator",
+    "annotation_order": "hash of slot_id; sampler settings hidden",
+    "target_feature_environment": {
+      "python": "3.13.7",
+      "torch": "2.9.1",
+      "numpy": "1.26.4",
+      "pillow": "12.0.0",
+      "scipy": "1.16.3"
+    }
+  },
+  "comparisons": {
+    "resume": {
+      "samples": 64,
+      "steps": 50,
+      "split": [
+        17,
+        33
+      ],
+      "cfg": 3,
+      "seed": 11,
+      "two_trajectories": true,
+      "same_environment_requirement": "bitwise latent/output/RNG equality"
+    },
+    "CPU_port": {
+      "samples_per_device": 4,
+      "devices": [
+        "reference_cuda",
+        "adapted_cpu"
+      ],
+      "steps": 20,
+      "cfg": 3,
+      "batch": 1,
+      "first_forward_atol": 0.0001,
+      "first_forward_rtol": 0.0001,
+      "full_chain": "report max/mean numerical error, not bitwise claim"
+    },
+    "endpoint": {
+      "samples": 64,
+      "steps": 50,
+      "cfg": 3,
+      "seed": 11,
+      "only_change": "last a_prev=1; all selected indices unchanged",
+      "paired_reference": "C04-n50-s3-r11"
+    }
+  },
+  "expected": {
+    "jobs": 35,
+    "generation_slots": 301376,
+    "reconstruction_slots": 50400,
+    "total_image_outputs": 351776,
+    "branch_example_evals": 112725280,
+    "forward_API_calls": 19533360,
+    "human_slots": 6312,
+    "annotations": 12624
+  },
+  "execution": {
+    "default_start": false,
+    "optimizer_updates": 0,
+    "explicit_job_and_budget_required": true,
+    "complete_runner_implemented": false,
+    "default_wall_time_limit_seconds": 3600,
+    "model_or_reference_images_committed": false,
+    "auto_cloud_spending": false
+  }
+}

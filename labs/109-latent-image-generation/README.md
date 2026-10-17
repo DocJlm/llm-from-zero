@@ -1,6 +1,6 @@
 # Lab109：潜表示与条件图像生成
 
-目前已固定原创图形输入、划分、评分合同、A层既有算例索引，以及B层四路线的完整实验设计。C开放实现复现、D多GPU与恢复规格仍在编写；模型训练和采样均未执行，也没有可执行的训练器。
+目前已固定原创图形输入、划分、评分合同、A层既有算例索引、B层四路线完整设计，以及C层原始LDM复现规格。D多GPU与恢复规格仍在编写，C的跨D资源门槛尚待闭合；完整模型训练和采样均未执行，也没有完整实验执行器。
 
 配套章节目前是[1613候选正文](../../research/reading/multimodal-latent-image-course-candidate.md)，尚未接入正式课程。先读[原创材料规格](B_INPUTS_V1.md)和[既有算例范围](A_SCOPE_V1.md)。新材料是按整数规则画出的32×32图形，不是生成模型输出。
 
@@ -33,3 +33,17 @@ python -X utf8 labs/109-latent-image-generation/b_verify_design.py --out labs/10
 ```
 
 此命令不会启动163个作业、导入Torch或重新生成384图。已有首轮直接读取。[B设计接收记录](../../research/reading/multimodal-latent-image-b-design-v1.md)保存实际检查、自审和下一步范围。
+
+## C：原始类别条件LDM
+
+[C_SPEC_V1.md](C_SPEC_V1.md)采用作者cin256-v2代码/配置与权重入口，固定类别映射、ImageNet验证预处理、原DDIM规则、重建、生成/人工条件评价，以及独立的CPU移植与终点修改对照。[35作业](c-plan-v1.json)全部not_started，[运行绑定](c-bindings-v1.json)中的runtime_satisfied=false：权重只做过HEAD查询，完整权重/数据/特征器与历史环境尚未取得或验证。
+
+[修正后的有限报告](results/c-design-v2/report.json)15项通过。实际只执行手工填值的512512参数ClassEmbedder前向、指定配置的调度算术，以及旧预处理函数配当前OpenCV的小数组；没有完整LDM、权重加载、训练、真实图像FID或GPU运行。第一次过严浮点容差导致的[失败报告](results/c-design-first-v1/report.json)保持原样；修正比较容差并加入错误schedule对照，未改变实验协议。
+
+需要另行复核时，先按[来源说明](C_SOURCES_V1.md)准备固定源码快照，再使用新目录：
+
+```powershell
+python -X utf8 labs/109-latent-image-generation/c_verify_design_v2.py --out labs/109-latent-image-generation/results/my-c-design
+```
+
+该命令不会获取checkpoint或运行35作业。已有报告可直接读取；[研究与阅读记录](../../research/reading/multimodal-latent-image-c-open-v1.md)区分实际选读、获取失败、局部检查与未执行项。

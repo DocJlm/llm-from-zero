@@ -30,3 +30,9 @@
 ## Lab96本地Vue入口
 
 `labs/96-assistant-delivery/ui/src/book-base.css` 从上述easy-vibe衍生的`docs/.vitepress/theme/upstream.css`第1–68行改编正文节奏、间距和蓝色色值；使用作用域样式，移除上游品牌/导航及全局溢出隐藏。作者与CC BY-NC-SA 4.0许可沿用前述归属。任务、来源、阶段、笔记与回执界面为本项目编写。详细来源/修改和构建身份见该ui/SOURCES.md及其独立package-lock.json；Vue等依赖保持各自许可。
+
+## Lab109原始LDM配置与有限源码接口
+
+`labs/109-latent-image-generation/c-design-v1.json`保留CompVis LDM固定提交的cin256-v2配置解析值；有限检查从本地固定上游快照读取原ClassEmbedder、调度和Albumentations0.4.3预处理函数。原实现不随此实验复制发布，任务设计、手工输入、预算和检查包装由本项目编写；CPU设备适配及干净终点修改单列为计划对照，未改写上游快照。
+
+来源、固定版本、修改范围及软件许可见`labs/109-latent-image-generation/C_SOURCES_V1.md`。LDM、taming与Albumentations的MIT原文分别按原字节保存在该目录的`licenses/`，保留原版权与格式。软件许可不替代独立模型权重、ImageNet数据或其他特征器的使用条件；本仓库不分发这些权重和真实图像数据。
