@@ -1,0 +1,247 @@
+{
+  "scope": "Finite author arithmetic and read-only saved-source checks; no experiments rerun",
+  "script": {
+    "path": "research/check-video-section4-source-math-v1.py",
+    "bytes": 5622,
+    "sha256": "204de9192e9e452486626b427f5da5522f48a3ee5a4f8802c083933c89a10773"
+  },
+  "sources": [
+    {
+      "path": "labs/107-video-time-evidence/results/first-run-v1/results.json",
+      "bytes": 85638,
+      "sha256": "7cfbd34bf191463ac9f2c4fdb32caf10e6809b39fb88f143133e9cdf922f16d7"
+    },
+    {
+      "path": "labs/107-video-time-evidence/results/media-first-v1/report.json",
+      "bytes": 244905,
+      "sha256": "e01bb211560f195b9c2c340378f6ecfbb32c8797589852dde4b598255b5d458e"
+    }
+  ],
+  "checks": [
+    {
+      "id": "S4-01-shared-onset",
+      "actual": [
+        "28/25",
+        "28/25"
+      ],
+      "expected": [
+        "28/25",
+        "28/25"
+      ],
+      "passed": true,
+      "scope": "Saved B04 PTS/time_base and decoded signal index"
+    },
+    {
+      "id": "S4-02-independent-zero",
+      "actual": [
+        "1/20",
+        "1/20"
+      ],
+      "expected": [
+        "1/20",
+        "1/20"
+      ],
+      "passed": true,
+      "scope": "Coordinate arithmetic compared with saved B05"
+    },
+    {
+      "id": "S4-03-audio-crop",
+      "actual": [
+        7200,
+        19200,
+        12000,
+        960
+      ],
+      "expected": [
+        7200,
+        19200,
+        12000,
+        960
+      ],
+      "passed": true,
+      "scope": "Half-open sample interval; boundaries are exactly integral here"
+    },
+    {
+      "id": "S4-04-video-crop",
+      "actual": [
+        [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          "1/50",
+          "3/50",
+          "1/10",
+          "7/50",
+          "9/50",
+          "11/50"
+        ]
+      ],
+      "expected": [
+        [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          "1/50",
+          "3/50",
+          "1/10",
+          "7/50",
+          "9/50",
+          "11/50"
+        ]
+      ],
+      "passed": true,
+      "scope": "PTS inclusion policy, not display-interval overlap"
+    },
+    {
+      "id": "S4-05-audio-extent",
+      "actual": [
+        9184,
+        2816,
+        "1/4"
+      ],
+      "expected": [
+        9184,
+        2816,
+        "1/4"
+      ],
+      "passed": true,
+      "scope": "Cumulative sample coverage with continuous sample clock"
+    },
+    {
+      "id": "S4-06-duration-evidence",
+      "actual": [
+        "11/50",
+        true,
+        "11/50"
+      ],
+      "expected": [
+        "11/50",
+        true,
+        "11/50"
+      ],
+      "passed": true,
+      "scope": "Keep absent video duration and observed format summary distinct from audio coverage"
+    },
+    {
+      "id": "S4-07-subtitle-map",
+      "actual": [
+        "28/25",
+        "5/4"
+      ],
+      "expected": [
+        "28/25",
+        "5/4"
+      ],
+      "passed": true,
+      "scope": "Author-added label only; not ASR or an action boundary"
+    },
+    {
+      "id": "S4-08-affine-clock",
+      "actual": [
+        [
+          "-1/20",
+          "2001/20"
+        ],
+        "1/10"
+      ],
+      "expected": [
+        [
+          "-1/20",
+          "2001/20"
+        ],
+        "1/10"
+      ],
+      "passed": true,
+      "scope": "Authored affine clock, not measured device drift"
+    },
+    {
+      "id": "S4-09-inverse-reference",
+      "actual": [
+        3,
+        71680,
+        "28/25"
+      ],
+      "expected": [
+        3,
+        71680,
+        "28/25"
+      ],
+      "passed": true,
+      "scope": "B06 image0 maps to B04 CFR frame3, not authored VFR frame label3"
+    },
+    {
+      "id": "S4-10-seek-is-not-filter",
+      "actual": [
+        [
+          "0"
+        ],
+        [
+          "1/5",
+          "6/25"
+        ],
+        false
+      ],
+      "expected": [
+        [
+          "0"
+        ],
+        [
+          "1/5",
+          "6/25"
+        ],
+        false
+      ],
+      "passed": true,
+      "scope": "Existing first probe output; no seek rerun"
+    },
+    {
+      "id": "TS-01-paper-score-count",
+      "actual": [
+        1569,
+        206,
+        "1569/206"
+      ],
+      "expected": [
+        1569,
+        206,
+        "1569/206"
+      ],
+      "passed": true,
+      "scope": "Author arithmetic using paper per-query comparison counts; not FLOP/runtime/memory ratio or code validation"
+    },
+    {
+      "id": "TS-02-parameter-gap",
+      "actual": "71/2",
+      "expected": "71/2",
+      "passed": true,
+      "scope": "Million parameters, author subtraction of Table1 values; distinct model capacities"
+    },
+    {
+      "id": "TS-03-rounded-window-example",
+      "actual": [
+        "408",
+        49
+      ],
+      "expected": [
+        "408",
+        49
+      ],
+      "passed": true,
+      "scope": "Hypothetical nonoverlap fixed8.5s windows for exactly410s; paper uses rounded/average quantities, so this is not a claimed paper error"
+    }
+  ],
+  "passed": true,
+  "count": 13,
+  "media_or_model_execution": false,
+  "new_performance_results": false
+}

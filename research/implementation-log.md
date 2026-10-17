@@ -2117,3 +2117,12 @@ d9b3a5核父dab70f0e洁净=origin/main。9c6e18取三固定FFmpeg文字源和六
 九PNG逐张目视完成；image2单PNG命名提示保留，九命令exit0且图可查看，不称零警告。af5471核158身份和源码副本，三CLI拒绝exit2且未改原产物、未重跑媒体；ecadd0无本Lab遗留ffmpeg/ffprobe进程。完整范围见reading/multimodal-video-media-runtime-v1.md和video-media-run-acceptance-v1.json。
 
 A冻结/实跑、前三节候选与历史交接尾保持；未播放音视频、无模型/GPU/安装/新代理或费用。正式1611仍无，235+7站点未构建公开。下一步写第4节并继续模型原文/采用实现、长视频/定位与CPU至多GPU完整设计，整书Goal active，成果持续私有push。
+
+
+## 2026-10-17：视频第4节与TimeSformer完整原文阅读
+
+接续4cb685cd3f89ab0d31f506a89869406871154f03，f2d6a9核洁净=origin/main且PRIVATE。第4节九小节把保存的B04—B07与A仿射时钟接入音画/文字共同时间、裁剪及模型引用回查。4862ab全文复读，a42995明确双标记的分母非零和时间顺序条件；静态v4为四节33小节/73公式25显示/6表4代码/零warning，候选39311B/SHA11cd64e2a54c9e86b9c83b658e507570685d4a8b1e2612da4cae43c135ff9043。673db0首次13项只读源算术通过；A/B不重跑。
+
+44a26d/77903→43ec0d固定TimeSformer正式PDF正文12页与补充3页、逐页文字与PNG。624cf7的layout第3页大空白导致截断，保留原件，9e2d33新增plain并补读；后续逐段文字与原页图核对完整，补2—3首次图像批溢出不计，分别重看后登记。dcef7a保存15条逐页实际观察与采用边界，新增唯一论文包1、Datawhale全文0、源码全文0；采集not_read状态不回填。下载/渲染不当通读，参考书目不当引用作品已读。
+
+阅读发现需保持参数容量、预训练与测试视图差异；分解注意力比较项计数不是速度倍数；长覆盖分类不是问答/定位验证；热图非因果证明。完整范围见reading/multimodal-video-timesformer-paper-v1.md及reading/multimodal-video-section4-review-v1.md。README/制作路线/HANDOFF更新；正式1611未建立，235+7站点未构建，无媒体或模型执行、权重/安装/新代理/云费用。继续第5—8节、采用代码C/完整设计D、六解答/交互/全章与站点验收，整书Goal active，仅私有备份。

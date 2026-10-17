@@ -25,8 +25,8 @@ assert.equal(warnings.length, 0)
 assert.equal((html.match(/class="katex"/g) ?? []).length, formulas.length)
 const headings = level => tokens.filter(t => t.type === 'heading_open' && t.tag === `h${level}`).length
 assert.equal(headings(1), 1)
-assert.equal(headings(2), 3)
-assert.equal(headings(3), 24)
+assert.equal(headings(2), 4)
+assert.equal(headings(3), 33)
 const pages = collectPages(), byId = new Map(pages.map(p => [p.id,p]))
 assert.equal(pages.length, 242)
 assert.ok(!byId.has(data.id))
@@ -38,7 +38,7 @@ for (const p of data.prerequisites) {
 const localLinks = [...content.matchAll(/\]\((\/zh-cn\/[^)#]+)(?:#[^)]*)?\)/g)].map(x=>x[1])
 for (const url of localLinks) assert.ok(fs.existsSync('docs'+url+'.md'), url)
 const report = {
-  scope: 'Partial1611 candidate sections1-3 only; strict Markdown/math/link checks, not full chapter/browser acceptance',
+  scope: 'Partial1611 candidate sections1-4 only; strict Markdown/math/link checks, not full chapter/browser acceptance',
   candidate: { path:file, bytes:bytes.length, sha256:crypto.createHash('sha256').update(bytes).digest('hex') },
   sections:headings(2), subsections:headings(3), math:formulas.length,
   display_math:formulas.filter(m=>m[1]!==undefined).length,

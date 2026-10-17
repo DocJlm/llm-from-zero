@@ -1,4 +1,16 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17，第4节与TimeSformer原文）**：Goal active。父4cb685cd3f89ab0d31f506a89869406871154f03由f2d6a9核洁净=origin/main且PRIVATE。本批视频候选增第4节九小节，现四节33小节；TimeSformer正式正文12页+补充3页图文读完并有15条具体台账，尚未读代码。正式1611仍无，站点235+7未构建。
+>
+> **下一步**读research/reading/multimodal-video-section4-review-v1.md、multimodal-video-timesformer-paper-v1.md及video-section4-paper-acceptance-v1.json。第4节已写完并作者复读，不为恢复重写或重跑A/B。先固定TimeSformer采用代码并核CLS/时间空间重排/位置插值/分类头/测试裁剪与batch口径，再读VideoMAE、实际Qwen视频处理器及Video-MME/定位顺序协议；接着写第5—8节、C有限实现检查/D完整CPU至多GPU设计、六答案、交互与全章/正式站点验收。
+>
+> 4862ab复读第4节，a42995澄清仿射双标记分母非零与同序；最终候选39311B/SHA11cd64e2a54c9e86b9c83b658e507570685d4a8b1e2612da4cae43c135ff9043，静态v4四节33小节/73公式25显示/6表4代码/6来源/零warning，v3保留。673db0首次13项有限算术通过，只读旧A/B，含50ms偏移、.02公共裁剪/12000样本、末帧duration未知、仿射/原索引回查及B07真实差异。
+>
+> TimeSformer43ec0d下载/渲染终态完成；624cf7第3页layout截断未计已读，9e2d33增plain保留旧抽取，后续正文与补充完整分段读；补2—3首次图像溢出未计，分别重看后dcef7a登记15行。manifest保留采集not_read，实际范围在reading台账。新唯一论文包1，Datawhale/源码新全文0；未播放论文视频或执行模型，注意力计算量/参数/预训练/视图数/长覆盖分类的边界已记录。
+>
+> 历史A23/23+22/22、B七路线7/7及九PNG、158原产物、旧1610/69份Lab106/Gloo失败均保持；本批无媒体重跑、权重下载、安装、新16编代理、GPU费用或公开Pages。原历史12558B交接尾不改，无待轮询句柄。当前批提交号以git/origin实时核实；完整整书范围不缩小。
+
+## 此前B实跑批次（历史记录）
+
 > **最新续作定位（2026-10-17，B实跑完成）**：Goal active。B的10原件先在5fa25314d2a540b29913780eadbab219e3ae4e29提交/私有push，e6d910核=origin/main；355c2a首次七条真实媒体路线7/7，九PNG已逐张目视。A23/23、22/22与前三节24小节候选保持，正式1611仍无，235+7站点未构建。
 >
 > **下一步**读research/reading/multimodal-video-media-runtime-v1.md与video-media-run-acceptance-v1.json，优先写第4节音画共同时间/裁剪/字幕映射，采用已存B04—B06与A时钟算术。B02/B05/B06帧duration没有可用值，不能用相邻PTS差或format.duration伪装实测末帧终点；B07区间探测实得PTS0，精确筛应.20/.24。然后固定并读第5节采用的视频架构/模型/处理器原文与代码，长视频/定位/完整CPU至多GPU设计、其余四节/六答案/交互/正式站点继续。A/B已运行，不为恢复重跑。
