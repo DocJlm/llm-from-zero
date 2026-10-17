@@ -2363,3 +2363,12 @@ dd2bc4/731b7a作者全文复读、a93575冻结前修订随机重复种子/恢复
 接收读取器首次542c1e在任何维护文件写入前KeyError: updates退出：B计划字段实际是optimizer_updates，C才是updates。失败身份/行号/范围保留image-diffusion-d-acceptance-attempt1.json，随后按两种既有schema明确读取并额外核种子与global batch；没有修改冻结计划或重跑有限核对器。
 
 七节84小节候选、正式1611/236内容+7导航、旧A/B/C/结构/DDIM/评价以及Lab106/107保持。6d1e95确认仓库PRIVATE/main；无站点build/browser、新代理、权重/图集下载、云费用或公开。本批接收见image-diffusion-d-acceptance-v1.json。下一步第8实验正文、六完整答案、交互；采用的历史资料与旧Datawhale视觉缺口须处理，再整章正式1612验收。其他多模态、17编、家族/原文精读、实际Datawhale阅读和完整首版公开范围保持，Goal active，持续私有commit/push。
+
+
+## 2026-10-17：1612第8节与六份完整解答
+
+父4642fcb0809ef0ee341585936d6e3d4695c02900，00e3a6洁净，上轮D为progress。本批将A—D设计接入第8节18小节，并完成六份推导答案。候选154365B/SHAb9db9e513b01f66c159cfd9e2ac6448f5bb6087d8c159f77fb6bb8d53974acdc，八节102主小节+六题；正文1—7字节保持，仅前置状态/来源增加。来源34，采用原C/D阅读记录，无新下载/上游全文阅读。
+
+649ab5/2cdac4全文复读新增第8节，2aba8a/632a9b读六题；明确B固定验证矩阵、SGD教学参数与真实B不同、round/floor不同、子矩阵不是全部完成。e2468c v7严格静态通过：538公式116显示、23表、六details、2前置8关联5正文链接、零warning。90a86f答案核对40项通过，旧结果仅读回；新双点后验直接归一高斯似然，给定SGD/EMA用有理数，不是模型训练。见reading/multimodal-image-diffusion-section8-v1.md及image-diffusion-section8-acceptance-v1.json。
+
+旧271绑定文件保持，B60/C28/D102模型作业全未启动、C运行门槛仍false。正式1612/交互尚无，236内容+7导航/正式1611沿用旧验收，无build/browser、新代理、训练/权重/图集/云费用或公开。下一步交互、采用历史来源与旧Datawhale七图视觉缺口，再整章正式接入验收。其他多模态、17编、模型家族/原文精读、真实Datawhale阅读及完整首版公开范围保留，Goal active，持续私有commit/push。
