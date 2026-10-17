@@ -1,0 +1,25 @@
+{
+  "scope": "Author-created parser and denominator examples; no real benchmark, media, model or leaderboard evaluation",
+  "upstream_revision": "afd52cfe3dde5b3685e0d4f760c10c756860c758",
+  "upstream_sha256": "5ab5d0304b61f6285d75553cdb46377f2f29cba84963bd7879cc2efa435d46c3",
+  "template_sha256": "2fc0ff5bc908882bbc9d55092cbdd9d67792ef08d90f0d26153d6870ae92e630",
+  "parser_cases": [
+    {"id":"P01", "response":"A", "expected":"A"},
+    {"id":"P02", "response":"Answer: D.", "expected":"D"},
+    {"id":"P03", "response":"Best answer: D", "expected":"B"},
+    {"id":"P04", "response":"After reviewing, I choose D.", "expected":"A"},
+    {"id":"P05", "response":"a", "expected":""},
+    {"id":"P06", "response":"unknown", "expected":""},
+    {"id":"P07", "response":"Best option: D", "expected":"B"},
+    {"id":"P08", "response":"The correct option is C", "expected":"C"},
+    {"id":"P09", "response":"Answer: B or D", "expected":"B"}
+  ],
+  "score_cases": [
+    {"id":"S01", "responses_per_video":["A","B","B"], "expected_parsed":900, "expected_correct":300, "expected_printed_overall_percent":33.3},
+    {"id":"S02", "responses_per_video":["A","unknown","unknown"], "expected_parsed":300, "expected_correct":300, "expected_printed_overall_percent":100.0},
+    {"id":"S03", "responses_per_video":["unknown","unknown","unknown"], "expected_parsed":0, "expected_correct":0, "expected_printed_overall_percent":0.0}
+  ],
+  "score_fixture": {"videos":300, "questions_per_video":3, "duration":"short", "domain":"Knowledge", "sub_category":"Humanity & History", "task_type":"Counting Problem", "ground_truth":"A", "missing":false},
+  "template_expected_error":"JSONDecodeError",
+  "actual_results":null
+}
