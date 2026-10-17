@@ -1,0 +1,346 @@
+[
+  {
+    "id": "R01",
+    "input": {
+      "op": "marginal",
+      "x0": "1",
+      "betas": [],
+      "t": 1
+    },
+    "expected_error": "schedule_length",
+    "status": "rejected",
+    "actual_error": {
+      "code": "schedule_length",
+      "detail": "Expected2..4096 beta values"
+    },
+    "passed": true,
+    "input_sha256": "f04a3a6896bbf2c8bb69231c389570c64050a4c765486a2971d44d5b8df8915e"
+  },
+  {
+    "id": "R02",
+    "input": {
+      "op": "marginal",
+      "x0": "1",
+      "betas": [
+        "9/25"
+      ],
+      "t": 1
+    },
+    "expected_error": "schedule_length",
+    "status": "rejected",
+    "actual_error": {
+      "code": "schedule_length",
+      "detail": "Expected2..4096 beta values"
+    },
+    "passed": true,
+    "input_sha256": "3d45eb026dfa2b31d3b324ced824fd50e6abdad9b24569746b63cfa61cc0b997"
+  },
+  {
+    "id": "R03",
+    "input": {
+      "op": "marginal",
+      "x0": "1",
+      "betas": [
+        "0",
+        "9/25"
+      ],
+      "t": 1
+    },
+    "expected_error": "beta_range",
+    "status": "rejected",
+    "actual_error": {
+      "code": "beta_range",
+      "detail": "beta must be in the open interval (0, 1)"
+    },
+    "passed": true,
+    "input_sha256": "5437997beac4bcd502e94cdadad404f0dd354ac0fe5a8999da76bf49864b9a76"
+  },
+  {
+    "id": "R04",
+    "input": {
+      "op": "marginal",
+      "x0": "1",
+      "betas": [
+        "1",
+        "9/25"
+      ],
+      "t": 1
+    },
+    "expected_error": "beta_range",
+    "status": "rejected",
+    "actual_error": {
+      "code": "beta_range",
+      "detail": "beta must be in the open interval (0, 1)"
+    },
+    "passed": true,
+    "input_sha256": "f46480fde72892c0d65f11739d6185126c19fc9b63af0459c19058ab196fdfab"
+  },
+  {
+    "id": "R05",
+    "input": {
+      "op": "marginal",
+      "x0": "1",
+      "betas": [
+        "-1/5",
+        "9/25"
+      ],
+      "t": 1
+    },
+    "expected_error": "beta_range",
+    "status": "rejected",
+    "actual_error": {
+      "code": "beta_range",
+      "detail": "beta must be in the open interval (0, 1)"
+    },
+    "passed": true,
+    "input_sha256": "42a2370965baac5308cc9fc77c3f460996bcd518d7bf186363299d8aa31bfea8"
+  },
+  {
+    "id": "R06",
+    "input": {
+      "op": "marginal",
+      "x0": "1",
+      "betas": [
+        "6/5",
+        "9/25"
+      ],
+      "t": 1
+    },
+    "expected_error": "beta_range",
+    "status": "rejected",
+    "actual_error": {
+      "code": "beta_range",
+      "detail": "beta must be in the open interval (0, 1)"
+    },
+    "passed": true,
+    "input_sha256": "f6ea07cf0cbd72d8751c4ec8680d380b97ccebd881d75976d92034f83b42dacc"
+  },
+  {
+    "id": "R07",
+    "input": {
+      "op": "marginal",
+      "x0": "1",
+      "betas": [
+        true,
+        "9/25"
+      ],
+      "t": 1
+    },
+    "expected_error": "numeric_type",
+    "status": "rejected",
+    "actual_error": {
+      "code": "numeric_type",
+      "detail": "Expected a finite number or rational string; booleans are not numbers"
+    },
+    "passed": true,
+    "input_sha256": "1e723237c0504f2a1cf1055c6e08faf5ed05240a44eadaaa98f40c17cdb5d61f"
+  },
+  {
+    "id": "R08",
+    "input": {
+      "op": "marginal",
+      "x0": "1",
+      "betas": [
+        "NaN",
+        "9/25"
+      ],
+      "t": 1
+    },
+    "expected_error": "numeric_type",
+    "status": "rejected",
+    "actual_error": {
+      "code": "numeric_type",
+      "detail": "Invalid rational syntax"
+    },
+    "passed": true,
+    "input_sha256": "87983f877ee13385300e689420a856d98dcb7ed754ba7b35a3baad7a72422752"
+  },
+  {
+    "id": "R09",
+    "input": {
+      "op": "marginal",
+      "x0": "1",
+      "betas": [
+        "9/25",
+        "9/25"
+      ],
+      "t": -1
+    },
+    "expected_error": "time_range",
+    "status": "rejected",
+    "actual_error": {
+      "code": "time_range",
+      "detail": "Expected an integer in [1, 2]"
+    },
+    "passed": true,
+    "input_sha256": "4404b06c7e9aeac0cd573016023ed28af7cf85ecc275033ab9b291262e283595"
+  },
+  {
+    "id": "R10",
+    "input": {
+      "op": "marginal",
+      "x0": "1",
+      "betas": [
+        "9/25",
+        "9/25"
+      ],
+      "t": 0
+    },
+    "expected_error": "time_range",
+    "status": "rejected",
+    "actual_error": {
+      "code": "time_range",
+      "detail": "Expected an integer in [1, 2]"
+    },
+    "passed": true,
+    "input_sha256": "cfaf3e24069e89676c2b7a457d3f015ccce3f7d169bb95dae743a7c1f21a6430"
+  },
+  {
+    "id": "R11",
+    "input": {
+      "op": "marginal",
+      "x0": "1",
+      "betas": [
+        "9/25",
+        "9/25"
+      ],
+      "t": 3
+    },
+    "expected_error": "time_range",
+    "status": "rejected",
+    "actual_error": {
+      "code": "time_range",
+      "detail": "Expected an integer in [1, 2]"
+    },
+    "passed": true,
+    "input_sha256": "8045ea44ba17c936e96fab5a8452a0fb4d13ab43c16928451145d9853847d23f"
+  },
+  {
+    "id": "R12",
+    "input": {
+      "op": "noise_mse",
+      "target": [],
+      "prediction": []
+    },
+    "expected_error": "shape",
+    "status": "rejected",
+    "actual_error": {
+      "code": "shape",
+      "detail": "Expected a nonempty rectangular matrix"
+    },
+    "passed": true,
+    "input_sha256": "d73d7cf01cfe22b3e0585e36dfb395c8f7d99444bf830b95addc1a7a8ed2d3ee"
+  },
+  {
+    "id": "R13",
+    "input": {
+      "op": "image_forward_display",
+      "x0": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "-1"
+        ]
+      ],
+      "noise": [
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "beta": "9/25",
+      "display_rule": "clip_rescale_floor"
+    },
+    "expected_error": "shape",
+    "status": "rejected",
+    "actual_error": {
+      "code": "shape",
+      "detail": "Matrices must have identical shapes"
+    },
+    "passed": true,
+    "input_sha256": "d7d75924dd74782000af08b6baa2500292b8134f718eed5b453f80e5bf4b8a06"
+  },
+  {
+    "id": "R14",
+    "input": {
+      "op": "noise_mse",
+      "target": [
+        [
+          "1"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "prediction": [
+        [
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "expected_error": "shape",
+    "status": "rejected",
+    "actual_error": {
+      "code": "shape",
+      "detail": "Matrix must be rectangular with at most512 scalars"
+    },
+    "passed": true,
+    "input_sha256": "09a9d24314208a9b6f875e959084b44b009db72afb3eff43c8115a543364d37a"
+  },
+  {
+    "id": "R15",
+    "input": {
+      "op": "discrete_decoder",
+      "levels": 256,
+      "mean": "0",
+      "std": "0"
+    },
+    "expected_error": "std_range",
+    "status": "rejected",
+    "actual_error": {
+      "code": "std_range",
+      "detail": "Standard deviation must be positive"
+    },
+    "passed": true,
+    "input_sha256": "44ce23dd8a103cbb248f89d4fd49be788841ae19f58053c6c273e567b02ece75"
+  },
+  {
+    "id": "R16",
+    "input": {
+      "op": "discrete_decoder",
+      "levels": 256,
+      "mean": "0",
+      "std": "-1"
+    },
+    "expected_error": "std_range",
+    "status": "rejected",
+    "actual_error": {
+      "code": "std_range",
+      "detail": "Standard deviation must be positive"
+    },
+    "passed": true,
+    "input_sha256": "0075e34575f676ae11b1f4721ac75874a6ac1f094e2f9a55c65bd1b6945fc2cb"
+  },
+  {
+    "id": "R17",
+    "input": {
+      "op": "unregistered"
+    },
+    "expected_error": "unknown_operation",
+    "status": "rejected",
+    "actual_error": {
+      "code": "unknown_operation",
+      "detail": "Unsupported operation"
+    },
+    "passed": true,
+    "input_sha256": "a088a9d1b30c3601f675693ca9fda3d08ac22b55aa5f7af086786dcbfab12184"
+  }
+]

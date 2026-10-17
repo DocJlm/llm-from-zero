@@ -1,19 +1,19 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17，连续图像扩散1612起步）**：Goal active。父ac795cc70a9670a197127bc5466b2b909833acda，7fb0c3洁净。1611及七交互已正式验收，236内容+7导航；本轮1612只在research形成前三节20小节候选，正式页尚无。
+> **最新续作定位（2026-10-17，Lab108 A1首次运行与扩散第4节）**：Goal active。父b85160f6a247fa438bfe55e4a13bc8c156e54d3b，8ff1fb洁净。本轮1612候选到四节31小节，正式1612仍无；236内容+7导航/正式1611沿用已验收状态。
 >
-> **下一步**先读research/image-diffusion-intake-acceptance-v1.json、reading/multimodal-image-diffusion-intake-design-v1.md和primary笔记。Lab108 A_SPEC/a-inputs/a-reference已固定执行前材料（12正常/17拒绝），尚无计算实现/运行器/实际结果。实现独立计算与比较、严格输入/唯一输出目录后首次有限CPU运行，保留失败；再写第4节完整ELBO/后验KL/噪声权重/简化目标/首步解码与score关系。其他第5—8节/六完整答案/B/C/D资源设计/交互仍待完成。
+> **下一步**先读research/image-diffusion-a-run-acceptance-v1.json及reading/multimodal-image-diffusion-a-runtime-v1.md。继续第5节U-Net输入/输出、逐层形状、skip、时间嵌入、attention和参数/激活预算；继而接读DDIM等第6节采样采用的一手材料，闭合训练/EMA/恢复/采样协议与B/C/D完整资源设计，再第7—8/六解答/交互/全章/正式页。不重复本A1、旧语音/视频Lab或指标。
 >
-> DDPM NeurIPS2020正式12页+补充13页（印刷13—25）全部文字/原页图已读；34条台账multimodal-image-diffusion-ddpm-v1-ledger.json。作者固定1e0dceb3b3495bbe19116a5e1b3596cd0706c543：8文件全文1279行，TPU wrapper仅1—235/390—515共361行，总1640；另一个diffusion_utils.py299行仅取得未读。不可把后缀2的阅读外推。没有TF导入/训练/权重/图集或云费。根目录无LICENSE，不vendor原代码。
+> Lab108原A_SPEC/a-inputs/a-reference保持，输入SHA1ad98c71267132703b58ee86a85b45ca34d7154a735361527e77a0d1f25c9a1f、参考SHAe09fbbd6c86787d471dad2e992b3c1cf53daf80950e9d406198ad47f33c2e76d。原actual_results=null是执行前材料字段，实际运行另存，不能再说“Lab108尚无运行器/未执行”。schema/core/verify/run与A_IMPLEMENTATION的8冻结文件在首轮后未变。
 >
-> 下载16资产100147764B；dd4d14默认pdftotext编码失败，原脚本/错误/坏编码提取保存。8fcb0a用显式UTF8本地恢复，原代码blob SHA核合，不重下载；53派生+25阅读辅助文件均.references忽略。公式以页图为准，辅助文本只去LaTeXiT及压空白。旧Datawhale两扩散Notebook/两utilities读过的台账仅复查，本轮无新增教程通读，旧图附件视觉缺口不抹掉。
+> cf680c首轮exit0，results/first-run-v1有23文件，12/12正常、17/17预期拒绝、1199字段/数值/结构核对；实际报告SHA31812bfff0ff11bdc146a1f7192b98b4f1c7da8d24e1c857c327d981f72ea3c6。961c50十CLI保护全exit2且首轮产物SHA不变。A10原1045点不等1045独立实验；6ec319另对254内部概率作只读Simpson积分，最大差1.1709383462843448e−16，两尾另核，不重跑计算器。没有TF导入、模型/训练、随机采样或云费。
 >
-> 当前候选research/reading/multimodal-image-diffusion-course-candidate.md为22977B/SHA4c31f959d9633f48cb5a2805c2892b75854738554d423970d3817d99fd3daaa6；55d06a/10cbc4全文复读，c8a3bd严格静态128公式26显示/4表/5来源/零warning。原创两步beta9/25、x0=1、noise[-1,1/2]给路径[1,1/5,23/50]；后验系数20/41、var9/41、mean146/205，双点最小噪声MSE16/9、平稳高斯反向方差9/25分开。
+> 第4节完整11小节包含ELBO与KL差值、三个项、固定方差常数、噪声权重、t=1离散bin、时间sum/mean、像素分母、score条件平均及clip边界；真实A12/A09/A10算术接入，不假称模型效果。d325a9/8fe3b4全文作者复读。421dc3静态v2通过229公式53显示/7表/7来源/1正文内链/零warning。当前候选research/reading/multimodal-image-diffusion-course-candidate.md为40564B/SHA55663a9ae03160c1366ec694f15f1dfa056ae3f5355b0142930292cc2bc7ca97，原1—3读者正文保持。
 >
-> 108d9b只做九条Fraction作者解析算术核对，不能写Lab108通过。a-inputs SHA1ad98c71267132703b58ee86a85b45ca34d7154a735361527e77a0d1f25c9a1f、a-reference SHAe09fbbd6c86787d471dad2e992b3c1cf53daf80950e9d406198ad47f33c2e76d；actual_results=null。不要改参考迁就后续实现；A10是全部bin输出加解析端点/总和/对称约束，不是256个伪实测概率。
+> DDPM正式12页+补充13页仍沿用完整图文阅读；代码1e0dceb3b3495bbe19116a5e1b3596cd0706c543为8全文1279行+TPU wrapper1—235/390—515共361行，合计1640含README/requirements。另一个diffusion_utils.py299行仍未读。没有根LICENSE，不vendor原代码。原16资产100147764B/53派生/25阅读辅助保持，原默认编码失败保留。新论文/Datawhale全文计数本轮0；旧两Notebook图片附件视觉缺口仍在，不抹掉。
 >
-> 正式1611仍166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2；video-integration-acceptance-v1.json沿用，旧Lab106/107及失败不重跑。D114模型作业仍未执行，默认无完整训练/权重下载/云GPU。Qwen视频报告保持20/42页选读。HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不改。
+> 1611及七交互见video-integration-acceptance-v1.json，正式文件166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2不变。旧Lab106/107和失败不重跑，D114模型作业仍未执行；Qwen视频报告保持20/42页。HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不改。
 >
-> 依原计划继续DDIM/必要历史原文、潜空间/流匹配、图像视频生成、统一多模态、综合证据任务、17编、模型家族、原文带读、真实Datawhale阅读及全书公开验收。旧1503—1514并行审查授权不外推新16编代理，本批未创建代理。持续私有commit/push，完整首版验收后才公开，Goal保持active。
+> 潜空间/流匹配、图像视频生成、统一多模态、综合证据、17编、家族、原文带读、真实Datawhale阅读及完整首版公开范围均保持。旧1503—1514代理授权不外推16编，本批无新代理。持续私有commit/push，完整验收后才公开，Goal active。
 
 下方保留历史迁移记录。
 

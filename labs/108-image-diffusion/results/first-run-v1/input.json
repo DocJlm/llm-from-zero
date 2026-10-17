@@ -1,0 +1,405 @@
+{
+  "schema": "image-diffusion-a-inputs-v1",
+  "scope": "Authored finite arithmetic, not training, random draws or model output",
+  "cases": [
+    {
+      "id": "A01",
+      "op": "one_step_moments",
+      "x_previous": "1/2",
+      "beta": "9/25"
+    },
+    {
+      "id": "A02",
+      "op": "forward_path",
+      "x0": "1",
+      "betas": [
+        "9/25",
+        "9/25"
+      ],
+      "noise": [
+        "-1",
+        "1/2"
+      ]
+    },
+    {
+      "id": "A03",
+      "op": "marginal",
+      "x0": "1",
+      "betas": [
+        "9/25",
+        "9/25"
+      ],
+      "t": 2,
+      "path_noise": [
+        "-1",
+        "1/2"
+      ]
+    },
+    {
+      "id": "A04",
+      "op": "cross_time_covariance",
+      "betas": [
+        "9/25",
+        "9/25"
+      ],
+      "times": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "A05",
+      "op": "known_x0_posterior",
+      "x0": "1",
+      "xt": "23/50",
+      "betas": [
+        "9/25",
+        "9/25"
+      ],
+      "t": 2
+    },
+    {
+      "id": "A06",
+      "op": "symmetric_binary_posterior",
+      "signal_coefficient": "4/5",
+      "noise_std": "3/5",
+      "observation": "0"
+    },
+    {
+      "id": "A07",
+      "op": "stationary_gaussian_reverse",
+      "xt": "1",
+      "betas": [
+        "9/25",
+        "9/25"
+      ],
+      "t": 2
+    },
+    {
+      "id": "A08",
+      "op": "reverse_mean_clip",
+      "xt": "4/5",
+      "epsilon_prediction": "-2",
+      "betas": [
+        "9/25",
+        "9/25"
+      ],
+      "t": 1,
+      "extra_noise": "5",
+      "clip_range": [
+        "-1",
+        "1"
+      ]
+    },
+    {
+      "id": "A09",
+      "op": "noise_mse",
+      "target": [
+        [
+          "1",
+          "-1"
+        ],
+        [
+          "2",
+          "0"
+        ]
+      ],
+      "prediction": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "A10",
+      "op": "discrete_decoder",
+      "levels": 256,
+      "mean": "0",
+      "std": "1"
+    },
+    {
+      "id": "A11",
+      "op": "image_forward_display",
+      "x0": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "-1"
+        ]
+      ],
+      "noise": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "-1",
+          "1/2"
+        ]
+      ],
+      "beta": "9/25",
+      "display_rule": "clip_rescale_floor"
+    },
+    {
+      "id": "A12",
+      "op": "noise_loss_weight",
+      "betas": [
+        "9/25",
+        "9/25"
+      ],
+      "t": 2,
+      "xt": "1/2",
+      "epsilon": "1",
+      "epsilon_prediction": "1/2",
+      "variance_choices": [
+        "posterior",
+        "beta"
+      ],
+      "clip_denoised": false
+    }
+  ],
+  "rejections": [
+    {
+      "id": "R01",
+      "case": {
+        "op": "marginal",
+        "x0": "1",
+        "betas": [],
+        "t": 1
+      },
+      "expected_error": "schedule_length",
+      "reason": "empty"
+    },
+    {
+      "id": "R02",
+      "case": {
+        "op": "marginal",
+        "x0": "1",
+        "betas": [
+          "9/25"
+        ],
+        "t": 1
+      },
+      "expected_error": "schedule_length",
+      "reason": "one"
+    },
+    {
+      "id": "R03",
+      "case": {
+        "op": "marginal",
+        "x0": "1",
+        "betas": [
+          "0",
+          "9/25"
+        ],
+        "t": 1
+      },
+      "expected_error": "beta_range",
+      "reason": "zero"
+    },
+    {
+      "id": "R04",
+      "case": {
+        "op": "marginal",
+        "x0": "1",
+        "betas": [
+          "1",
+          "9/25"
+        ],
+        "t": 1
+      },
+      "expected_error": "beta_range",
+      "reason": "one_beta"
+    },
+    {
+      "id": "R05",
+      "case": {
+        "op": "marginal",
+        "x0": "1",
+        "betas": [
+          "-1/5",
+          "9/25"
+        ],
+        "t": 1
+      },
+      "expected_error": "beta_range",
+      "reason": "negative"
+    },
+    {
+      "id": "R06",
+      "case": {
+        "op": "marginal",
+        "x0": "1",
+        "betas": [
+          "6/5",
+          "9/25"
+        ],
+        "t": 1
+      },
+      "expected_error": "beta_range",
+      "reason": "above_one"
+    },
+    {
+      "id": "R07",
+      "case": {
+        "op": "marginal",
+        "x0": "1",
+        "betas": [
+          true,
+          "9/25"
+        ],
+        "t": 1
+      },
+      "expected_error": "numeric_type",
+      "reason": "bool"
+    },
+    {
+      "id": "R08",
+      "case": {
+        "op": "marginal",
+        "x0": "1",
+        "betas": [
+          "NaN",
+          "9/25"
+        ],
+        "t": 1
+      },
+      "expected_error": "numeric_type",
+      "reason": "nonfinite"
+    },
+    {
+      "id": "R09",
+      "case": {
+        "op": "marginal",
+        "x0": "1",
+        "betas": [
+          "9/25",
+          "9/25"
+        ],
+        "t": -1
+      },
+      "expected_error": "time_range"
+    },
+    {
+      "id": "R10",
+      "case": {
+        "op": "marginal",
+        "x0": "1",
+        "betas": [
+          "9/25",
+          "9/25"
+        ],
+        "t": 0
+      },
+      "expected_error": "time_range"
+    },
+    {
+      "id": "R11",
+      "case": {
+        "op": "marginal",
+        "x0": "1",
+        "betas": [
+          "9/25",
+          "9/25"
+        ],
+        "t": 3
+      },
+      "expected_error": "time_range"
+    },
+    {
+      "id": "R12",
+      "case": {
+        "op": "noise_mse",
+        "target": [],
+        "prediction": []
+      },
+      "expected_error": "shape"
+    },
+    {
+      "id": "R13",
+      "case": {
+        "op": "image_forward_display",
+        "x0": [
+          [
+            "-1",
+            "1"
+          ],
+          [
+            "1",
+            "-1"
+          ]
+        ],
+        "noise": [
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "beta": "9/25",
+        "display_rule": "clip_rescale_floor"
+      },
+      "expected_error": "shape"
+    },
+    {
+      "id": "R14",
+      "case": {
+        "op": "noise_mse",
+        "target": [
+          [
+            "1"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        "prediction": [
+          [
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "expected_error": "shape"
+    },
+    {
+      "id": "R15",
+      "case": {
+        "op": "discrete_decoder",
+        "levels": 256,
+        "mean": "0",
+        "std": "0"
+      },
+      "expected_error": "std_range"
+    },
+    {
+      "id": "R16",
+      "case": {
+        "op": "discrete_decoder",
+        "levels": 256,
+        "mean": "0",
+        "std": "-1"
+      },
+      "expected_error": "std_range"
+    },
+    {
+      "id": "R17",
+      "case": {
+        "op": "unregistered"
+      },
+      "expected_error": "unknown_operation"
+    }
+  ],
+  "actual_results": null
+}
