@@ -1,17 +1,17 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，VAE/CFG与1613第一节）**：Goal active。父725c082b1d788d45e3f5aa9b8ade1164d084c00c，24d4d2洁净，上轮起步为progress。最新接收research/latent-image-vae-cfg-acceptance-v1.json。1613候选仅第1节12小节，正式目录保持237内容+7导航，整书未完成/未公开。
+> **最新续作定位（2026-10-18，VQ原文与1613第二节）**：Goal active。父438dc84710f269d0df256299a66e3de69509cd20，484f8b洁净，上轮第一节为progress。最新接收research/latent-image-vq-acceptance-v1.json；候选前两节35小节，正式目录仍237内容+7导航，整书未完成/未公开。
 >
-> **下一步**读research/reading/multimodal-latent-image-vae-cfg-v1.md及ledger、multimodal-latent-image-course-candidate.md、multimodal-latent-image-intake-v1.md。VAE v11/CFG v1各14页图文现已全读；连同上轮LDM12+35，本获取批次75页全读，固定身份在research/manifests/multimodal-latent-image-primary-v1.json，缓存.references/multimodal-latent-image/primary-v1/。旧LDM ledger的VAE/CFG未读是历史，不回写旧证据。接着核采用VQ/感知-对抗表示原文与LDM最小源码/许可，再写第2节及余下章节。作者代码仍未读未运行，无需重取/重渲染已读PDF。
+> **下一步**读research/reading/multimodal-latent-image-vq-v1.md及ledger、multimodal-latent-image-course-candidate.md和intake-v1。VQ-VAE10/VQGAN正式11+补充26共47页实际图文全读，身份在research/manifests/multimodal-latent-image-vq-primary-v1.json，缓存.references/multimodal-latent-image/vq-primary-v1/。此前LDM47、VAE14、CFG14也保持完整阅读记录；这些论文不用重新获取/渲染。接着核LPIPS独立原文、LDM及必要依赖的固定源码/许可，尤其连续潜编码解码/抽样/缩放、量化beta/EMA、感知-对抗损失，然后推进第3节训练/采样及余下全章。
 >
-> a1996c首次27项解析核对通过，research/check-latent-image-vae-cfg-v1.py与latent-image-vae-cfg-check-v1.json冻结；覆盖ELBO两KL/重参数化/归约/信息分解、s=1+w、空条件偏差、后验权重边缘score及幂密度前向族不一致（方差差9/56）。不是模型实测。VAE正文名称/符号与CFG FID文字、T512/1024等疑点记录在逐页笔记，不把印刷问题变成未经检查的代码缺陷。旧24项/旧Lab不重跑。
+> a48357首次28项CPU float64小张量/解析检查通过，research/check-latent-image-vq-v1.py及latent-image-vq-check-v1.json已冻结。直接核直通/码本/commitment各梯度路径与硬量化零局部导数，另核编号重命名、bit/困惑度、条件均值/特征盲区、重建分数下界反例。没有优化器步/模型训练。重建矩距离2.5-1.25sqrt3而同decoder换先验后0，是解析特征反例，不是Inception FID实测。旧24/27项与Lab108旧结果不重跑。
 >
-> 候选17435B/SHA375236a1a65f571961db930cd1a9c478652e8fbbe0b850f3cabff3d390e9cf29，第一节12小节已写：数组/字节、潜坐标/信息损失、重建与生成/聚合后验、两阶段/尺度、条件/评价成本。cb7eb8全文复读，随后两处文字澄清；d08fff复读研究记录并澄清信息独立性。最终275ba6严格静态73公式/17显示式/2表/4来源零warning，旧初版静态保留。第2—8节、六答案、Lab109完整规格/目录、交互及正式1613均未完成；不要把第一节静态当整章验收。
+> 候选现43130B/SHA767a396ab7e0182c09739daeed618c4d67088b5f4391d9ee5e070f9128205177；第1节12+第2节23小节，第1节正文保持。35d6f9读回乱码未计阅读，b47eaaUTF8全文读第二节，随后补完成平方/负ELBO显式推导与编号措辞；12c0cc读研究笔记并最终静态225公式/48显示式/3表/7来源零warning。第3—8节、六题答案、Lab109完整设计/目录、交互与正式1613仍待完成。具体LPIPS与作者源码未读，不把一般特征距离/论文说明当实际实现已核。
 >
-> 正式1612见research/image-diffusion-formal-acceptance-v1.json，正文仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，八节109主小节/六答案/七交互。既有609公式/129显示式/最终构建307.57秒及完整本地整页验证有效；手机同页侧栏修补与原失败保留。浏览器/预览已停止，本轮docs/labs未改，无新build/browser。
+> VQ原文Eq3最小化损失符号、其他码likelihood未必零、VQGAN因果遮罩方向/梯度比缺范数/重建FID下界等疑点分别记录，不能冒称作者代码已有同样bug。补充图文和参考全部读过，但外链音视频未播放，所引论文不新增全文信用，Datawhale本轮没有新通读。Python3.13.7/Torch2.9.1+cpu为实际小检查环境，不是全套新安装配方。
 >
-> Lab108 A/B/C/D冻结产物/原失败保持，B60/C28/D102完整作业未启动，C runtime_satisfied=false；C既有一次随机初始化CPU前向不是权重/训练验收。Lab106/107含原Gloo失败不重跑；Lab107 D114未执行。Qwen3-VL20/42页、原diffusion_utils.py未读、2019/2021外部补充未读等缺口保留各台账范围。旧Datawhale没有新增阅读信用。
+> 正式1612与Lab108保持research/image-diffusion-formal-acceptance-v1.json等旧验收：1612仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，八节109主小节/六答案/七交互，既有最终构建307.57秒及整页验收有效；侧栏修补/原失败保留。浏览器/预览已停止，本轮docs/labs未改，无新build/browser。Lab108 B60/C28/D102未启动，C runtime_satisfied=false；C既有随机初始化CPU前向不是权重/训练验证。Lab106/107含Gloo失败、Lab107 D114未执行等保持，别重跑。
 >
-> DiT/flow、图像视频生成、统一多模态及综合项目从1614起按依赖顺延，旧curriculum编号仅历史，不删范围。第17编、模型家族、论文/博客带读、相关Datawhale逐篇阅读及完整首版公开全部保留。无新代理、模型训练、权重/图集/GPU/云费或公开；1503—1514旧代理授权不扩到16xx。持续私有commit/push，完整首版验收后才公开仓库/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+> DiT/flow、图像视频生成、统一多模态及综合项目从1614起按依赖顺延，17编/模型家族/原文带读/相关Datawhale真实逐篇阅读和完整首版公开全部保留。无新代理、权重/图集/GPU/云费或公开，1503—1514旧代理授权不扩到16xx。持续私有commit/push，完整首版验收后才公开仓库/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下方保留历史迁移记录。
 

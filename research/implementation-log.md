@@ -2439,3 +2439,16 @@ a1996c首次27项确定性解析检查通过：线性高斯ELBO/gap/梯度、单
 接收latent-image-vae-cfg-acceptance-v1.json。正式1613/Lab109/交互尚无，docs/labs未改，237内容+7导航保持，无新build/browser/代理/权重/图集/GPU/云费/公开。Lab108 B60/C28/D102作业未启动、C runtime_satisfied=false保持，旧实验不重跑。
 
 下一步VQ/表示损失一手依赖与LDM采用源码，再完成第2—8节、六答案、Lab109 CPU至多GPU完整设计和交互/正式整页验收。DiT/flow/视频/统一多模态、第17编、家族、精读、相关Datawhale和完整首版公开均保留；Goal active，持续私有commit/push。
+
+
+## 2026-10-18：VQ原文47页、28项梯度核对与1613第二节
+
+父438dc84710f269d0df256299a66e3de69509cd20，484f8b洁净，上轮VAE/CFG第一节为progress。取得并实际逐页阅读VQ-VAE NeurIPS2017正式10页、VQGAN CVPR2021正式11+补充26，共两工作/三PDF/47页全部文字与图表。获取068455→c98717，实际阅读见reading/multimodal-latent-image-vq-v1.md及ledger，外部音频/视频未播放、作者代码/LPIPS独立原文未读，未新增Datawhale通读信用。上游快照不提交。
+
+核清连续编码/离散编号/码向量、直通替代梯度、码本与commitment分工、常数KL与另训先验、感知/局部对抗重建；原文损失符号、因果遮罩方向、梯度比缺范数、图表方向/尺寸/设置差别保留，不当已核作者代码错误。重建FID下界断言用固定decoder、两码均被使用的有限矩距离反例纠正。
+
+a48357首次28项通过：CPU float64小张量自动微分与独立算术，验证重建/码本/commitment的梯度分工、硬量化真实有限差分、等距/编号、KL/bit/困惑度、似然界、均值重建/特征与局部盲区、矩距离反例。Python3.13.7/Torch2.9.1+cpu仅记录现环境；没有优化器步、模型训练或权重/图集/GPU。旧24项、27项和Lab108检查不重跑。
+
+候选增加第2节23小节，前两节35小节。首次文字回读35d6f9是stdout编码乱码，不计已复读；b47eaa改用PowerShell UTF8完整读完第二节。随后补完成平方和负ELBO显式式子，澄清零起编号对应码本行；12c0cc完整读研究笔记。ecdaaf初静态225公式/46显示式，最终12c0cc为225公式/48显示式/3表/7来源零warning。候选43130B/SHA767a396ab7e0182c09739daeed618c4d67088b5f4391d9ee5e070f9128205177，第一节正文保持。不是全章或浏览器验收。
+
+接收latent-image-vq-acceptance-v1.json。正式1613/Lab109/交互仍无，docs/labs未改，237内容+7导航保持；无新构建/浏览器/代理/云费/公开。Lab108 B60/C28/D102作业未启动、C实际门槛false保持。下一步LPIPS及固定作者源码/许可，再第3—8节、六答案、完整实验设计与交互/正式页。其他多模态/17编/家族/精读/Datawhale和完整首版公开范围不缩，Goal active，持续私有commit/push。

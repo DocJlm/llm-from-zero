@@ -1,0 +1,772 @@
+{
+  "created_at": "2026-10-17T16:57:37.413810+00:00",
+  "reader": "root",
+  "human_observations": {
+    "path": "research/reading/multimodal-latent-image-vq-v1.md",
+    "bytes": 17144,
+    "sha256": "053f19bf9651fb8764b323e994d42a8b17eb7bbe714e15bc50dea7c966c76ba1"
+  },
+  "acquisition": {
+    "path": "research/manifests/multimodal-latent-image-vq-primary-v1.json",
+    "bytes": 24034,
+    "sha256": "d88372a1c33d94969d37f400a792ca45a29e473102b8633990b16c01e88fbbfa"
+  },
+  "sources": [
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017.pdf",
+        "bytes": 3122746,
+        "sha256": "c3dd7f0ac995d1f69014a9fbbb00384cf54df8d6ff88c71788b147d7eb5231d9",
+        "url": "https://papers.nips.cc/paper_files/paper/2017/file/7a98af17e63a0ac09ce2e96d03992fbc-Paper.pdf",
+        "final_url": "https://papers.nips.cc/paper_files/paper/2017/file/7a98af17e63a0ac09ce2e96d03992fbc-Paper.pdf",
+        "mime": "application/pdf",
+        "reading_state": "acquired_not_read"
+      },
+      "status": "full_text_and_all_page_images_read",
+      "pages": [
+        {
+          "page": 1,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-01.txt",
+            "bytes": 3835,
+            "sha256": "389811e26e011acefaa6ac60d2b24e76794be0095897c3cefd7158228926d816"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-01.png",
+            "bytes": 215356,
+            "sha256": "dc3442999013f54d6c51ebf2c91efb16fb47bfa59740ae8edbe7c6989f58bee1"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "连续编码输出经向量量化得到离散表示，再学自回归先验；不能把“encoder输出离散”理解为网络最后一层本身是整数运算。避免posterior collapse是本方法动机与观察，不保证任意训练不会退化或所有码都使用。"
+        },
+        {
+          "page": 2,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-02.txt",
+            "bytes": 4499,
+            "sha256": "ff64c66e9e815c1b83d0e601066857f95c3c88d703f138fc80afeaafcc9aea4a"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-02.png",
+            "bytes": 251620,
+            "sha256": "c689719ac1e78ebce793886fe5691818aeffc6129a680ac72a39de83a92d5aa6"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "VIMCO/Gumbel等是相关路线，本文未证明所有离散估计器在任意设置劣于VQ。对语音抽象语义、低方差等断言保留本文任务范围；直通梯度是有偏替代，不因无分类抽样就自动正确。没有新增相关引文全文信用。"
+        },
+        {
+          "page": 3,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-03.txt",
+            "bytes": 3758,
+            "sha256": "8f6e85c427a6ea5493168ea8e30519bd10ec5d4c442098045b69ad9b30dbfea3"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-03.png",
+            "bytes": 218189,
+            "sha256": "df3690c38c473b5b222348ddf87f6baf5a9e06662ff7d353229a0b169bab198e"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "K是码本条目数、D是每个向量宽度；z_e、离散编号k、查表z_q三者分开。one-hot确定性后验配均匀先验，单位置KL为log K，多位置独立均匀先验为N log K。最近邻映射在非边界处对z_e的真实导数为0，边界通常不可导；原文“no real gradient”须精确解释。等距如何定需实现明确。"
+        },
+        {
+          "page": 4,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-04.txt",
+            "bytes": 3763,
+            "sha256": "55a97fd7dfb806e6e2d2cc89532db23c20701759aa49c0fe924b840debe9727d"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-04.png",
+            "bytes": 243067,
+            "sha256": "d2c4c98f009236c3d52d301e0db41a31df860c13f9bad6863dd84000d8087422"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "三项损失分别更新decoder/encoder/codebook，论文说明重建梯度不传码本，码本另由中项更新，commitment更新encoder。Eq3把log likelihood与两个正惩罚同加，若作为最小化loss需改成负log likelihood；正文还把重建概率写p(z给定zq)而不是p(x给定zq)。EMA码本更新被提及但明确未用于本篇实验。beta.25依重建尺度，不是所有归约通用。末段“收敛后其他码对x不分配质量”并无一般保证。"
+        },
+        {
+          "page": 5,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-05.txt",
+            "bytes": 3216,
+            "sha256": "f863162d193335693e7bc60b4bd77470a99355d4777b7ccd4b602571e5fb853a"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-05.png",
+            "bytes": 411572,
+            "sha256": "52c82b98a7eaec5e8283a046f5fc9865565be80f1f712bab1ba392f39588c562"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "固定编码器后另训PixelCNN/WaveNet先验，联合训练作为未来方向；不能把学好重建直接当先验已学。单个选中码的log联合概率确为log evidence下界，但不保证近似紧。CIFAR比较4.51/4.67/5.14 bits/dim来自下界似然，转成负log的bits/dim相应是上界，不称精确似然。128²RGB到32²个K512编号的42.67倍是理想固定9bit/码的payload比，未含码本、网络或文件头。"
+        },
+        {
+          "page": 6,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-06.txt",
+            "bytes": 2238,
+            "sha256": "458bbe8c5a062b367bb93845733f3ff00c42f8fadde213bfcc90b36ad48062c9"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-06.png",
+            "bytes": 689307,
+            "sha256": "9db1bc76d9893701464125b9bf2bba28988692fec8d0f11502f1841531e73409"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图2重建与图3先验样本区分；感知/GAN损失此时留作未来，不倒填进原VQ-VAE。DM-Lab正文84²/21²，图4caption写128²不一致，不能任选尺寸。第二级仅3个K512码是27bit，图像细节可由强decoder随机补，不等于27bit保存全部像素。"
+        },
+        {
+          "page": 7,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-07.txt",
+            "bytes": 3568,
+            "sha256": "cc06e6b2f1989e3c9f16ac4a58c398a7a00fdef66dbc9d64c5e0c5bca7f3c20c"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-07.png",
+            "bytes": 390878,
+            "sha256": "c72745b12c38d5d49c103a8edd342be74627a4752ebd7338a6c3f1f3cbd1be22"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图5二阶段重建保留总体布局而纹理可不同。图6波形不能替代听音，外链音频本轮未听。VCTK109人、64倍时域下采样与后面LibriSpeech460人、128倍/320潜步设置不同；speaker ID是额外条件，不能笼统称整条管线完全无任何标签。caption/正文误指Fig7的音频现象，实际Fig7为视频。"
+        },
+        {
+          "page": 8,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-08.txt",
+            "bytes": 4002,
+            "sha256": "112574a5fdefb8ba63a3e9a16d8dc9c00299f6f781e5e7614efc4bd269fb4fce"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-08.png",
+            "bytes": 310408,
+            "sha256": "e97224c8d30ad848ddf4559bceade5434b081f630f98216c6d35195441218c70"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "128码/25Hz对41音素的49.3%是训练后标签映射分析，7.2%是最频音素基线，不是均匀随机1/41；未据此保证一码等一音素。视频给前6帧、动作条件生成后10帧，所有图片由潜序列再解码，有限展示不证明任意长时几何一致。未听音频，不复述为本轮主观听感。"
+        },
+        {
+          "page": 9,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-09.txt",
+            "bytes": 4122,
+            "sha256": "637dbf29a2ada7f447a030beaf6cc6d2541e899b66d05ededfc39f602d22b344"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-09.png",
+            "bytes": 226904,
+            "sha256": "b47b6eda22c9176aebef622acf1b3a57f937fccb350b111b4cffbbc0f5216d70"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "实际阅读参考1—21，包括STE、Gumbel、GAN、PixelCNN与Adam入口；这些是引用清单，不能据此宣布作者实现或其他原文读完。"
+        },
+        {
+          "page": 10,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-10.txt",
+            "bytes": 4133,
+            "sha256": "db1ebc15fa651bfcf10d0ba903e8416023f53f52bb33c32dbf97484798f58daf"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqvae-nips2017/page-10.png",
+            "bytes": 230650,
+            "sha256": "612009712d0dede67b9e77bce332b8449f78426d7ad043ae9e997ca3f9dd9990"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "实际阅读参考22—42，VAE/WaveNet/LibriSpeech及语音数据来源；VQ表示与自回归先验共同构成该实验，不能让下游扩散语境覆盖掉这段历史。"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021.pdf",
+        "bytes": 6893801,
+        "sha256": "281d029c1bdebeeef87b4dcd2c6695108b97c20307f87a7d0240549f57bbcaae",
+        "url": "https://openaccess.thecvf.com/content/CVPR2021/papers/Esser_Taming_Transformers_for_High-Resolution_Image_Synthesis_CVPR_2021_paper.pdf",
+        "final_url": "https://openaccess.thecvf.com/content/CVPR2021/papers/Esser_Taming_Transformers_for_High-Resolution_Image_Synthesis_CVPR_2021_paper.pdf",
+        "mime": "application/pdf",
+        "reading_state": "acquired_not_read"
+      },
+      "status": "full_text_and_all_page_images_read",
+      "pages": [
+        {
+          "page": 1,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-01.txt",
+            "bytes": 3781,
+            "sha256": "c7881c3ca5ffa7fb777e71cc1c02456f271acdbab138b62ea56bc01fb5d56455"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-01.png",
+            "bytes": 649957,
+            "sha256": "f35fada4d85b518b2497e87249ce272980fa309f7477d97b780db7d03ebb31ac"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "主张利用CNN表示压缩再以Transformer建模组成，图1为1280×460；不是用Transformer直接输出所有像素，也不是潜扩散。对“无任何局部先验”只适用这里的基本结构，不能推广现代全部Transformer。"
+        },
+        {
+          "page": 2,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-02.txt",
+            "bytes": 7311,
+            "sha256": "ee4e6217813583baf643a852fd1a7e2fb3c255b09fbe1f1120b98b2ac01190bc"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-02.png",
+            "bytes": 307034,
+            "sha256": "1ebe8742f566730f920fc82230d09717229910141090414efd6e15c82edd91d3"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "权重共享主要带来平移等变结构，原文称spatial invariance过于概括，边界/步幅也影响性质。QK转置按行查询、列键递增时间时应遮上三角未来，原文写below diagonal方向疑误，采用明确索引自推。密集attention序列二次成本不等全部计算只按N²变化。"
+        },
+        {
+          "page": 3,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-03.txt",
+            "bytes": 4457,
+            "sha256": "af1a961425ce0113902c301041d6730843be5284977bf12567e9d6cb01582860"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-03.png",
+            "bytes": 323678,
+            "sha256": "84a37484a7e010f204198f6dc9ffa77d7ab32523f83d56f55b4adbc3ca575bcc"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图2中Transformer学习离散编号序列，VQGAN负责encoder/quantizer/decoder及patch判别器。码本“视觉组成部分”不是保证每个ID对应某个语义物体；码本向量和编号不可混用，生成图不等重建原件。"
+        },
+        {
+          "page": 4,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-04.txt",
+            "bytes": 6318,
+            "sha256": "b3b7b3f6344fbab7b68a324fcc4d425b415d464c21159acd9527f9c08c0c8a5d"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-04.png",
+            "bytes": 266673,
+            "sha256": "bc498a9201f4a0be224af4e8cf324a504e587d2de83f62cef5bc9cd26d7cac32"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "Eq4标准VQ正惩罚与commitment，随后把像素L2替换/扩展为感知损失并加局部对抗目标。Eq7印梯度之比而未写范数，向量不能直接相除得到标量，实际范数/epsilon/clamp/detach须源码核查。最小化生成器与最大化判别器不同，不能对同一符号所有参数一起下降。最低分辨率有非局部注意力，故第一阶段并非纯局部卷积。条件序列前置，NLL只在图像目标编号算。"
+        },
+        {
+          "page": 5,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-05.txt",
+            "bytes": 6830,
+            "sha256": "2ae0be79d61fecab902f5277043186b28ae3208682f3560fa5cd9204f975830c"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-05.png",
+            "bytes": 309318,
+            "sha256": "5e78bb7935b5626df4d00b5772f3d2e58150517d01718ac8f70389d554ac8ea4"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "滑窗高分辨率依赖近似平稳统计/空间条件，或额外坐标，不能变成任意尺寸全局一致保证。16×16序列/12GB的限制是当时配置，非当前通用资源上限。表1分别同训练时间与同步数；PixelSNAIL约快2倍是其历史观察。语义图第一阶段使用类别交叉熵，不应照搬照片的RGB感知目标。"
+        },
+        {
+          "page": 6,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-06.txt",
+            "bytes": 6694,
+            "sha256": "86d274d0f1c4408cf9e71b4c8322ba39998775d3cb930646e74511b7193ec0a6"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-06.png",
+            "bytes": 587246,
+            "sha256": "737135a6553293e2f453f32ab2680bf5510802c0f9b9df445b52680ef07ce213"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "五类条件任务共用方法不等于同一组权重；256图像/16潜格与更高分辨率滑窗设置区分。f1基线是RGB k-means，其他f是学习VQGAN，不能把所有行当只改一个超参。训练裁剪边长16f，固定token窗口但像素上下文不同。"
+        },
+        {
+          "page": 7,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-07.txt",
+            "bytes": 3647,
+            "sha256": "e123e932fd96fa751627837a7ebb3cac30760a49e6fb2ce55f3a0cb451700f45"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-07.png",
+            "bytes": 958236,
+            "sha256": "3b4f590ddcca42a42e6c6887eccf5d277712ff59e0ed6327e064b3e208f16eb2"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图5/6分别空间条件生成与SR/深度/边缘，不是成对真实图还原。FacesHQ随f提高改善整体结构来自当前固定窗口设置；f并非越大总越好。CIFAR FID改善18.63%/速度14.08倍是论文实验，不是本项目测量。表2重算验证协议与引用结果区分，参数比较注明第三方估算。"
+        },
+        {
+          "page": 8,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-08.txt",
+            "bytes": 6014,
+            "sha256": "b4bc426afdb7a73f920c21bbdbb043f23f6f22ac5f24cbaaebe17789c913b2b8"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-08.png",
+            "bytes": 553389,
+            "sha256": "93d27c2eca5825b9749ac0d395a527b47e9709b60905b01a6b8c2b565081eae9"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图7时间基准Titan X/7258秒，t1/topk100和固定256窗口均限定。表3是生成FID，表5是重建FID；表4拒绝采样与重建参照FID*另外标。原文将重建FID称生成FID下界且称无法低于254.4，这是未经一般证明的断言，本书用固定decoder换先验的有限反例核查，不当定理。dim Z在表中是码本大小，非每个向量宽度。"
+        },
+        {
+          "page": 9,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-09.txt",
+            "bytes": 8046,
+            "sha256": "33fd97556faac36d1b6d530365c04cb87064ffcaa96743fcf205fa2092099699"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-09.png",
+            "bytes": 324379,
+            "sha256": "56bf40e21b26cd032032662c3492c0f7703324c4928e5444a20a43744c23614a"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "正式参考1—26实际读完；感知loss、GAN、pix2pix等依赖入口已定位，未据此声称全文已读。引用页码含补充位置，不能误当本11页PDF页号。"
+        },
+        {
+          "page": 10,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-10.txt",
+            "bytes": 7839,
+            "sha256": "d6234b3ead017f9c0b2498feb3150062b2ae197342bcc8a7940d70467720dc80"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-10.png",
+            "bytes": 320541,
+            "sha256": "30034dcdb28923c72e09b9c96f382ea1f2698934be5a16dd5836436f0770b9aa"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "参考27—55前部包含torch-fidelity0.2.0、GAN/flow/VAE与数据集；与LDM引用的另一版fidelity区分。所引第三方实现不代表作者验证其全部行为。"
+        },
+        {
+          "page": 11,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-11.txt",
+            "bytes": 5260,
+            "sha256": "c1556cc92387bfdb468e37ec7656e29d1fbf425c192ef12896f0b9dbf9c9daee"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021/page-11.png",
+            "bytes": 251401,
+            "sha256": "9383eaebd4683f7813c0dbb80d70e33f3fd604ae2410fa38a3d87fa3173b83a1"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "参考55余部—74含LPIPS、原VQVAE、VQ-VAE2与Attention；原VQVAE书目写2018但已核正式NeurIPS2017，以原出版记录为历史依据。LPIPS独立原文与代码本批仍未读。"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp.pdf",
+        "bytes": 14760745,
+        "sha256": "673a227fcaa32d455e7549a1c15096e1c3340792ebb82703020a8a074f21b6fa",
+        "url": "https://openaccess.thecvf.com/content/CVPR2021/supplemental/Esser_Taming_Transformers_for_CVPR_2021_supplemental.pdf",
+        "final_url": "https://openaccess.thecvf.com/content/CVPR2021/supplemental/Esser_Taming_Transformers_for_CVPR_2021_supplemental.pdf",
+        "mime": "application/pdf",
+        "reading_state": "acquired_not_read"
+      },
+      "status": "full_text_and_all_page_images_read",
+      "pages": [
+        {
+          "page": 1,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-01.txt",
+            "bytes": 4717,
+            "sha256": "80085177cc845454b90c2d1e943d0b3428d1be7e5dd51333f41f7c348c4a3010"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-01.png",
+            "bytes": 219460,
+            "sha256": "bc2c7983c5edd00518fa60b282ea5e3a0b414ec689400091c258277e5f66ac29"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "AE下采样/非局部块/上采样，无跨encoder-decoder跳接；不应把DDPM U-Net长skip直接搬来。对抗权重初期0、至少一epoch是作者经验建议，具体启用步数待代码。2—4卡合计48GB不能自动视为单模型可用统一48GB。B称重建误差随f下降，与后文图8相反，图表需独立核。"
+        },
+        {
+          "page": 2,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-02.txt",
+            "bytes": 4033,
+            "sha256": "81bf9f3214990135e17a9755c5ab596f5a450257777fed3c050804d0a1332dbd"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-02.png",
+            "bytes": 224434,
+            "sha256": "509b18692a6f1769a9948815689fb27ea64cb8e6002ad0a1ff5f44e62342dd7b"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "表7的nz为码向量宽，码本大小另列，length(s)含条件prefix；257/512/340不能统称256图像token。beta.25、dropout及不同层数是历史配置。样例VQVAE2/MSP取自各自公开补充，BigGAN由公开模型生成，非全部同环境重跑。"
+        },
+        {
+          "page": 3,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-03.txt",
+            "bytes": 4424,
+            "sha256": "c85812c46ed52e0b399af7d867d0a4980ece50dd34af1531d7b6d2e01784674b"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-03.png",
+            "bytes": 244591,
+            "sha256": "6186885dac826f53edefc80a1c5de894a57759b23d2edbab07b25ae2e16431c7"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "六种排列固定初始化与预算比较，文字“five”但实际列六项。row-major此设置NLL4.767最好，subsample5.015较差，不是所有数据/模型的排列定理。高分辨率补充图来源与设置已说明，外部ImageGPT例取官网而非本项目复现。"
+        },
+        {
+          "page": 4,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-04.txt",
+            "bytes": 2875,
+            "sha256": "a582bbafc19c262f5c692fdec1cf667a6136873c0dd49460cfe4592f6ba49cf5"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-04.png",
+            "bytes": 1118466,
+            "sha256": "6ba70a4051e07da9754f411d75975b3b87b93f7d58af732da88086c2b5ca3546"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图8LPIPS重建误差f2=.11、f16=.38、f64=.66，确认不是随f下降；NLL总量同时受token数变化影响，不可用不同表示的原始总NLL独立证明谁“更懂分布”。图9同架构f16的VQVAE更糊，VQGAN更锐仍不保证原件细节正确。图10景观f32较可用与人脸临界不同。"
+        },
+        {
+          "page": 5,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-05.txt",
+            "bytes": 259,
+            "sha256": "6072755875ee410f6509e91ea8afbf684fab999e907784500a38b3e20b42dcbe"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-05.png",
+            "bytes": 1346824,
+            "sha256": "af0cd420ba9d20c3f0f295aa4bee0937f1fe6466d548acf85ca198960ca88a7b"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图11按28 spotted salamander与97 drake比较四模型，纹理/姿态差异可见；每列来源不同，不能从这页精选网格计算公平分数或推断同种子对照。"
+        },
+        {
+          "page": 6,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-06.txt",
+            "bytes": 257,
+            "sha256": "92c58c4c5f6766b32da7116cc8fa4329a8ea9fa8a95d017b0f9692f499cacf15"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-06.png",
+            "bytes": 1258627,
+            "sha256": "6bd3de3617fb05140960753a6592e9301b037287fc5a5468ce44a505420a72a0"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图12类108 sea anemone与141 redshank，颜色和局部清晰度各异；类别例图不足以确认所有结构/语义，未新增样本生成执行信用。"
+        },
+        {
+          "page": 7,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-07.txt",
+            "bytes": 213,
+            "sha256": "89f7c4cc31dc09ba26da3c2dc1e90ca1e94c7ba710411a9527fc999196acc22f"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-07.png",
+            "bytes": 1126046,
+            "sha256": "f98fb5af4acd204b42db6d53c5645cc10b6519cc385bb603a58c55fa4b3ce4f9"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图13类11 goldfinch/22 bald eagle，不同尺度与视角让视觉选择影响判断；只能当定性示例，不代替随机采样分母和完整评测集。"
+        },
+        {
+          "page": 8,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-08.txt",
+            "bytes": 203,
+            "sha256": "0f23f48295194040bd995e79f8855ed508029ce601e3a87b1360934cf11b2878"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-08.png",
+            "bytes": 1323320,
+            "sha256": "f7fdbcfe0f68807f84b128111adb668378e1667ab00d4fc14b1cd1f2419cfad7"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图14tench/ostrich网格，tench常伴人抱鱼的构图，表明类别条件会包含数据中的共现模式；不据此推断人物身份或所有样本都有固定背景。"
+        },
+        {
+          "page": 9,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-09.txt",
+            "bytes": 340,
+            "sha256": "ab0a6a5134ab86c0d9ef025dd40579a96e84a59efd8b79b6243c5d2337fee49b"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-09.png",
+            "bytes": 845320,
+            "sha256": "e71a587fd7ea73029d4b86784967a38ea18a2083abe8c0dbffee0de7bbbebf1d"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图15半图补全，VQGAN路径f16/S-FLCKR，iGPT图源外部，分辨率明显不同；锐利程度不能独立归因某个同预算架构变动，补全部分也不是GT。"
+        },
+        {
+          "page": 10,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-10.txt",
+            "bytes": 340,
+            "sha256": "45108947789e045db71033cfda1cf64daafd668a5c9d34ebd85dfdbe3417cdce"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-10.png",
+            "bytes": 958630,
+            "sha256": "2d06174ce0824c235fa0a51a3aa05b57874e24d4aa74ec82869e2fad616c8f47"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图16山河/石柱补全同样左输入、上本文下iGPT，三种补全的树木/前景可变化；输入条件没有给出全部真实下半图信息。"
+        },
+        {
+          "page": 11,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-11.txt",
+            "bytes": 138,
+            "sha256": "abef8a9de0305382d546fb041e98b8528e90a85ccf13f4781852fbc0a9c15e78"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-11.png",
+            "bytes": 1487437,
+            "sha256": "3464d768cffb398d3576d3ffd5b01f7263e8a7c869f8b1a7de7f35ebe34ed57b"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图17为正式图5大版，三个景观尺寸1280×832/1024×416/1280×240；同图放大不新增实验，语义条件图未在本页展示。"
+        },
+        {
+          "page": 12,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-12.txt",
+            "bytes": 140,
+            "sha256": "ab11ce3d7088cc1e9735ba5bbeb9fd71a96820ef4903fd2df7a206962eaa7fc7"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-12.png",
+            "bytes": 1566735,
+            "sha256": "094fa8311ddb3fcaabe06d9e70875203fb805eab4134087ba0464bc5af7c3cbb"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图18海面/海岸/树林三种景观，尺寸1536×512/1840×1024/1536×620；滑窗大图展示不等于证明任意全局长距离关系，不能计算未报告的成功率。"
+        },
+        {
+          "page": 13,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-13.txt",
+            "bytes": 151,
+            "sha256": "48641c271dd17a1a67eb6378eb3f5d0285888c9c55e32a20dea6f2f23d9fe61f"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-13.png",
+            "bytes": 1236504,
+            "sha256": "a197bb80928aafad1e4b3b2c9bf5cc14b53bca0285d8f484196a76c2e5062eee"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图19四个横向景观，最长2048宽；图中云层/水面连贯是定性观察，不能据整页视觉宣称无接缝或恢复真实地点。"
+        },
+        {
+          "page": 14,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-14.txt",
+            "bytes": 138,
+            "sha256": "dde0a61ca8449dc8f3deddbf13cef08b7b8e09770cbb4d954dd1db96c767fa49"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-14.png",
+            "bytes": 1507828,
+            "sha256": "87ad12cae0414382f6a3f974414d00b63f38261f4cb5e34b32cef3879f364111"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图20实际四个竖幅景观，caption仍列三组横幅尺寸，明显不能逐图对应，保留尺寸未知；不复制caption当每幅图真实尺寸。"
+        },
+        {
+          "page": 15,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-15.txt",
+            "bytes": 119,
+            "sha256": "ae657670459937da469b049715ade5c9be9765866a175022ca86f389c737e9fc"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-15.png",
+            "bytes": 1270277,
+            "sha256": "12bb752b734e2bfcd2a13f309505b032bb159278ea60209b209a35b53a185a55"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图21 f16深度条件动物样例，相同深度轮廓可变颜色/纹理；不是同一动物的多角度重建，个别结构仍不自然。"
+        },
+        {
+          "page": 16,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-16.txt",
+            "bytes": 119,
+            "sha256": "f60f30ff769d51cfc13b801b1007d607d9d0f4621107de8628e36c92cc7ec067"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-16.png",
+            "bytes": 1067830,
+            "sha256": "867066ca93837972366f7c593e3089561ebee72bdd822b383237feedb4b70327"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图22 f16深度条件三种输出，背景和毛色改变，几何约束与身份/纹理不唯一；不能只看整体轮廓就说细节完全遵循深度。"
+        },
+        {
+          "page": 17,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-17.txt",
+            "bytes": 217,
+            "sha256": "7eb8a7b247adbb229b0edd86e0d5e66751ccf0028b183dc7afe7315982fdff56"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-17.png",
+            "bytes": 1231823,
+            "sha256": "342627acaeebb5cdf464d483d409dd44a26886a56ef1c256882dac005012cd05"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图23边缘到图像f8主动限制感受野以产生创意组合，存在局部替换/不协调；原文自己把它当创意用途，不能套成全局一致复现证据。"
+        },
+        {
+          "page": 18,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-18.txt",
+            "bytes": 148,
+            "sha256": "de2f2a746cb7bf20577aebcc11c05452cb97db002d14cbdfe4011eb980cea6cd"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-18.png",
+            "bytes": 1380476,
+            "sha256": "8c0818ef3488d8b956facf9cb9d36c6991865a8f9ab6329831f97578436ad98d"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图24随机SR，同低清图下羽毛/皮毛/仪表细节变化；不是观测到的新真实细节。caption f16与表7 IN-SR m3有设置差别待源码/配置定位，不默认为同一个checkpoint。"
+        },
+        {
+          "page": 19,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-19.txt",
+            "bytes": 134,
+            "sha256": "a2460afd34e3f89ec11ad8c02c29f6cbd7e20e92bf40fe71d1b1af81ddb48582"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-19.png",
+            "bytes": 841182,
+            "sha256": "ba237f700a8adffcec14e89ef8265347b1a772be89f938d8de51825594a919df"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图25 f16语义景观，同布局下昼夜/天空变化；空间语义和外观条件分开评价，具体水面/树枝不是硬约束。"
+        },
+        {
+          "page": 20,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-20.txt",
+            "bytes": 134,
+            "sha256": "b4aaac292cb03e873ebd6cc40812cc05bd74cda7affa85a5a8b46d09ec08f323"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-20.png",
+            "bytes": 884052,
+            "sha256": "d0d21d58491b728178d979a5a39f18aa0fa60b8a3f1dc3d52786c7768f72762e"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图26 f32语义景观，对应河道/天空大区域但天气和地貌纹理可变；与f16页的布局不同，不拿跨页图直接作单变量因果比较。"
+        },
+        {
+          "page": 21,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-21.txt",
+            "bytes": 117,
+            "sha256": "d975cf25bf4dc737ec4bb8100b93ee65aa1abce242d94684054969ebc97724b0"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-21.png",
+            "bytes": 1053410,
+            "sha256": "7a57fc11b795d4c7da097126e2ace732f77c90808ca0ac90c33c70983f1f0bd5"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图27无条件Churches & Towers多比例输出；建筑部件与尺度有不协调处，不能仅据标题宣称全部物理几何成立。"
+        },
+        {
+          "page": 22,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-22.txt",
+            "bytes": 134,
+            "sha256": "e0e9df68b1185f7b3e0205f70145fea74ff8cc17d354ef695c26b5b5a51e936f"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-22.png",
+            "bytes": 1290961,
+            "sha256": "b8c8d5cbb8d69013e358dc79220d5bc844cb38cdae043d6dc626efc941ee4e71"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图28ADE20K给条件/GT/本文/SPADE；部分物件位置受限而纹理、光照改变。GT只有一个实例，不要求所有合理样本等于GT，但也不能让多样性掩盖条件错误。"
+        },
+        {
+          "page": 23,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-23.txt",
+            "bytes": 138,
+            "sha256": "0143fc225c1f1513d732cd00df8c43e79bb9d9462dc2d4b6200912c1e0dde902"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-23.png",
+            "bytes": 1314781,
+            "sha256": "11cf3551deb981530c623a5711c9670d7264f0575b5a4c941f1599adfdcc334c"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图29COCO-Stuff同四列，车辆文字/物体细节不可靠；真实图中的清晰字样不能算生成图已经正确写出，图中没有字符级评分。"
+        },
+        {
+          "page": 24,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-24.txt",
+            "bytes": 423,
+            "sha256": "75d8a1315d29c33fe0ac973b4ba3e09f5a0c8376504ece1781058522139d8025"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-24.png",
+            "bytes": 821061,
+            "sha256": "1c7c0af485915321980130b2fd008588a08274a260459d661498dc7486af3dc3"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图30深度、图31关键点、图32类别条件三种任务；class exemplar只是类别示例，不是作为参考图输入的证据。不同条件可约束不同维度，不能混称图生图。"
+        },
+        {
+          "page": 25,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-25.txt",
+            "bytes": 3403,
+            "sha256": "0f23937c7cec6c79bfc4668bdbdf1ce68e8d643ebd8676843ff97bec942fb14f"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-25.png",
+            "bytes": 443158,
+            "sha256": "64449d6aeae4ecfd3e32eb58674e4ac4875355e3a7ad71f4aea332f67c827f2a"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图33类别例、图34六种排列及训练/验证损失实际看完。caption称Transformer permutation invariant不准确：无位置/无因果mask的self-attention通常是等变，带位置/AR结构更不具该不变性；排列实验证据仅说明该训练任务受预测顺序影响。"
+        },
+        {
+          "page": 26,
+          "text": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-26.txt",
+            "bytes": 210,
+            "sha256": "caadcb9dc54d61b4801ee2f14234ef12978f8c8cc394aef43d90530da691eac6"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/vq-primary-v1/vqgan-cvpr2021-supp/page-26.png",
+            "bytes": 1041025,
+            "sha256": "724937220edb23d0fdff496d6907b6247dfd7be9893c3216a94d5de08a7c5109"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图35各排列随机网格，subsample等较偏纹理，但并非所有图完全无结构；与图34单实验NLL相互参照，不能由少量网格断言某排列永远失败。"
+        }
+      ]
+    }
+  ],
+  "new_pdf_pages_read": 47,
+  "new_page_images_viewed": 47,
+  "works": 2,
+  "pdfs": 3,
+  "author_code_read_or_executed": false,
+  "external_audio_video_played": false,
+  "lpips_primary_read": false,
+  "new_datawhale_credit": false,
+  "cited_papers_counted_as_read": false
+}
