@@ -1,0 +1,25 @@
+{
+  "version": "lab109-original-shapes-v1",
+  "status": "authored_before_material_execution",
+  "actual_results": null,
+  "image": {"height": 32, "width": 32, "channels": 3, "dtype": "uint8", "layout": "NHWC", "background": [16,16,16], "detail_color": [240,240,240]},
+  "colors": [{"id":"red","rgb":[224,64,64]},{"id":"green","rgb":[64,192,80]},{"id":"blue","rgb":[64,96,224]}],
+  "shapes": ["square","disk"],
+  "positions": [{"id":"upper_left","center_xy":[8,8]},{"id":"upper_right","center_xy":[23,8]},{"id":"lower_left","center_xy":[8,23]},{"id":"lower_right","center_xy":[23,23]}],
+  "jitter_xy": [[-1,-1],[-1,1],[1,-1],[1,1]],
+  "radii": [4,5],
+  "detail_dx": [-1,1],
+  "detail_dy_inclusive": [-2,2],
+  "holdout_conditions": [
+    ["red","square","upper_left"], ["green","square","upper_right"], ["blue","square","lower_left"],
+    ["red","disk","lower_right"], ["green","disk","upper_left"], ["blue","disk","upper_right"]
+  ],
+  "variant_id": "4*jitter_index + 2*radius_index + detail_index",
+  "seen_condition_dev_rule": "(jitter_index + radius_index + detail_index) % 4 == 0",
+  "iteration_order": ["color","shape","position","jitter","radius","detail"],
+  "expected": {"conditions":24,"variants_per_condition":16,"images":384,"train":216,"dev":72,"combination_holdout":96,"detail_pixels":5,"square_area_by_radius":[81,121],"disk_area_by_radius":[49,81]},
+  "scorer": {"space":"float64 RGB [0,1] without clipping or resizing", "distance":"RMSE over all 32*32*3 coordinates", "library":"all384 authored images", "acceptance_radius":"minimum distinct library RMSE / 4", "tie_policy":"reject if nearest distances tie within 1e-12", "condition_check":"match color, shape and position of the uniquely accepted template", "no_match":"invalid; not assigned a mode"},
+  "training_access": {"allowed_image_file":"train.npy", "forbidden_image_files":["dev.npy","combination_holdout.npy","evaluation-library.npy"], "normalization":"float32(u)/127.5 - 1", "augmentation":"none", "target_seen_conditions":"uniform over12 train variants; full16 legality/coverage is a separate generalization diagnostic", "target_holdout_conditions":"uniform over16 authored variants as a generalization target, not a training-distribution claim"},
+  "generation_evaluation_design": {"samples_per_condition":128,"conditions":24,"planned_samples_per_checkpoint":3072,"all_samples_retained":true,"best_of_filter":false,"actual_results":null},
+  "limits": ["finite template fidelity does not measure natural-image quality", "no text encoder; discrete color/shape/position conditions only", "no model training or inference in material generation"]
+}

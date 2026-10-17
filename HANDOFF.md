@@ -1,19 +1,19 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1613第七节）**：Goal active。父55caef06a84dde7075e3e97796c1342aa55dc942；上轮第六节progress。接收research/latent-image-section7-acceptance-v1.json。前七节123小节，正式237内容+7导航，整书未完成/未公开。
+> **最新续作定位（2026-10-18，Lab109原创输入）**：Goal active。父35037ec4c9f01dc979b3903f765d6e2407886e90，d609b5核HEAD=origin/main=实际远端。接收research/latent-image-materials-acceptance-v1.json。本轮连续完成第七节私有备份与Lab109原创输入，均为progress。整书未完成/未公开。
 >
-> **下一步**直接冻结Lab109原创具体输入与独立评价、完整A/B/C/D设计，再第8节、六答案、交互和正式1613。读course-candidate、intake-v1与evaluation-v1笔记/ledger，不重复开评价大范围研究。Lab109目录尚无；模型/权重/运行依赖和空条件训练来源须如实设置门槛。
+> **下一步直接完成设计**：读labs/109-latent-image-generation/B_INPUTS_V1.md、b-inputs-v1.json及research/reading/multimodal-latent-image-materials-v1.md。输入已冻结，不再重写起步方案。完成B明确的网络/损失/预算/随机流与像素/潜扩散完整训练采样作业矩阵，C具体原始LDM模型/配置/权重/许可与运行门槛，D多阶段/多优化器/CPU至多GPU/缓存/恢复/资源合同。然后A读者入口、第8节、六答案、交互与正式1613。
 >
-> 本批GenEval NeurIPS2023正式21页全部文字及页图实际阅读；7文件888行全文，其中Python4文件689行。作者快照af4902f24d3ca90ebbb446dd9891a59e0f82725f。553提示metadata全部机器解析、只有1/81/180/260/354/454行人工读；README外链图未取，引用工作不扩信用。论文above不等号、计数22点的基线版本、代码位置归一化与宏微/缺失分母均记具体观察。
+> Lab109已建目录；A只索引原九批121项有限检查，不重跑。B原创32×32 RGB：24颜色/形状/位置条件，每条件16抖动/半径/细线变体，共384图；216train/72dev/96完整条件组合留出。9928c0冻结6源，103548启动、4e8504确认首轮11项材料检查全过，15产物在results/materials-first-v1。所有模型运行0，B/C/D完整规格仍待，不能称Lab109已完整验收。
 >
-> 8876c2首次5项CPU检查已冻结：交换条件边缘统计不变、原evaluate计数、原relative_position几何、微宏/any-success与缺失样本、条件采样期望MSE。仅手工数组和AST纯函数，没有检测器/CLIP/生成模型、图像FID或原summary脚本执行；不重跑旧检查。
+> Δ=.038689277351499976，接受半径Δ/4；最近一对是绿方形r4与绿圆盘r5，同面积81而8像素不同，独立手算SSE299008。384原图识别、384错颜色、384抹线与中点/阈值/坏输入已核。view_image只实际看24条件v00联系表，不宣称人工看全部384。保存数组/显示副本分开；训练器禁止读评价模板全集。原始合同actual_results=null，首轮报告独立保存。
 >
-> 第七节18小节经fa1480/93fc62全文作者自审，非独立审阅。首次静态5f7a42保留；修正评分器预测阳性率表述后，c574bf v2通过593公式/130显示式/10表/38来源零warning，前六节正文保持。候选151804B/SHA4aef497e88df67e3807592083ddd3daec27e34e62613f0698f6a0d30d5b4133f。第8节、六答案、Lab109、交互与正式接入仍待。
+> 1613前七节123小节保持151804B/SHA4aef497e88df67e3807592083ddd3daec27e34e62613f0698f6a0d30d5b4133f。c574bf严格静态593公式/130显示式/10表/38来源零warning，前六节保持。第七节fa1480/93fc62作者全文自审；本批不改候选/docs，无新build/browser。第8节/六答案/交互/正式接入仍未完成。
 >
-> 历次证据按各ledger保留：LDM47、VAE/CFG各14、VQ47、LPIPS14、ADM45页实际图文阅读；TTUR只5—7页、CleanFID15页旧范围不扩。原implementation34/34文字已读，execution-v1新增13全文3679行/2部分589行；未采用依赖段不扩大审计。Lightning1.4.2固定b845c449a89f72c78570462aa1a0d05d2f91a6b4；原main/预处理/EMA/恢复缺口保留，历史框架未安装。
+> GenEval正式21页图文、7文件888行实际读取；553提示仅6条人工读，其他机器解析。8876c2的5项评价检查保持；无检测器/CLIP/生成模型/真实FID/原summary运行。LDM47、VAE/CFG各14、VQ47、LPIPS14、ADM45页及全部逐页/逐文件观察按各ledger保留；TTUR只5—7页。implementation34/34文字已读，execution新增13全文3679行/2部分589行；未采用依赖不扩成审计。
 >
-> 正式1612仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，旧构建307.57秒/整页验收及原失败保留。本批未改docs/labs，无新build/browser；Lab108 B60/C28/D102未启动、C runtime_satisfied=false。旧随机CPU前向不当训练/权重验证，Lab106/107 Gloo失败与Lab107 D114未执行保持。
+> 正式1612仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，旧307.57秒构建/网页验收及原失败保留；正式237内容+7导航。Lab108 B60/C28/D102未启动、C runtime_satisfied=false；Lab106/107 Gloo失败、Lab107 D114未执行保持。不把随机CPU前向当训练/权重复现。
 >
-> 1503—1514独立审阅已完成、11发现关闭，旧授权不扩到16xx。本批无代理、无新增Datawhale阅读信用、无云费/模型权重/图集。c28ecc核PRIVATE，持续commit/push；完整首版后才公开/Pages。第17编、家族/带读、真实Datawhale阅读和全部后续范围保留。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+> 1503—1514独立审阅已完成、11发现关闭，旧授权不扩16xx；本批无新代理或Datawhale阅读信用。持续私有commit/push，完整首版后才公开/Pages。17方向、模型家族、原文带读、真实Datawhale阅读与全部后续范围保留。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下方保留历史迁移记录。
 
