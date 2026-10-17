@@ -1,8 +1,8 @@
 # 1613潜表示与条件图像生成：输入与章节设计
 
-最新状态（2026-10-18，父6784b175）：新增LDM训练/采样/辅助/条件入口6源码2581行、3配置230行全文阅读，10项CPU有限检查通过。候选第3节16小节写完，前三节51小节，352公式/72显示式严格静态通过，前两节正文保持。接收`../latent-image-section3-acceptance-v1.json`。固定获取批次累计28/34文件已读，余6文件及新发现实际依赖继续核；第4—8节、六答案、Lab109完整设计、交互与正式1613仍待完成，Goal active。
+最新状态（2026-10-18，父fd3d5a85）：新增AE/UNet/文本Transformer/EMA/调度5源码2611行全文阅读，7项CPU小组件核对通过。第4节17小节完成，候选前四节68小节，409公式/91显示式严格静态，前三节正文保持。接收`../latent-image-section4-acceptance-v1.json`。原批次30/34文件及新增3/3依赖已读；第5—8节、六答案、Lab109完整设计、交互与正式1613仍待完成，Goal active。
 
-下文保留父ff5cf679起步时的结构与输入合同；旧表中“已取得但未读”对应当时状态，最新阅读以`multimodal-latent-image-vae-cfg-v1.md`、`multimodal-latent-image-vq-v1.md`、`multimodal-latent-image-implementation-v1.md`、`multimodal-latent-image-diffusion-code-v1.md`及各自ledger为准。
+下文保留父ff5cf679起步时的结构与输入合同；旧表中“已取得但未读”对应当时状态，最新阅读以`multimodal-latent-image-vae-cfg-v1.md`、`multimodal-latent-image-vq-v1.md`、`multimodal-latent-image-implementation-v1.md`、`multimodal-latent-image-diffusion-code-v1.md`、`multimodal-latent-image-condition-code-v1.md`及各自ledger为准。
 
 ## 这一单元从什么问题开始
 
@@ -27,7 +27,7 @@
 
 ## 八节正文的具体合同
 
-八节结构保留；当前第1—3节已形成候选，其余待写，不计正式全书覆盖数。1613作为潜表示/条件生成完整单元；旧curriculum v1把LDM、DiT与flow放在一行，现在按负载细分，后续内容保留。
+八节结构保留；当前第1—4节已形成候选，其余待写，不计正式全书覆盖数。1613作为潜表示/条件生成完整单元；旧curriculum v1把LDM、DiT与flow放在一行，现在按负载细分，后续内容保留。
 
 | 节 | 读者需要解决的问题 | 必须给出的解释、算例和验收点 |
 | --- | --- | --- |
@@ -61,7 +61,7 @@
 
 ## 下一步的明确顺序
 
-1. 继续读固定缓存Encoder/Decoder model、openaimodel、实际训练入口及新发现EMA/调度/x_transformer/数据预处理等采用依赖；ddpm/ddim、attention、condition入口与三配置已全文读过，按最新ledger去重。
-2. 推进第4节条件与cross-attention、第5节CFG及观测引导；第3节训练/采样候选已完成。核训练空条件来源、条件编码与注意力、具体资源/随机恢复合同，保留原代码缺口，不把小方法检查当完整原环境运行。
+1. 核第5节采用的classifier/观测引导一手资料与源码，沿用已完整阅读的CFG/LDM原文；继续实际训练入口与数据预处理、空条件训练来源。AE/UNet/x_transformer/EMA/调度已读，按最新ledger去重。
+2. 完成第5节CFG与观测引导，再第6—8节实现/评价/完整实验设计。前4节候选已完成，仍须固定具体资源/随机恢复合同，保留原代码缺口，不把小组件检查当完整原环境运行。
 3. 按上述八节写完整原创中文正文与六份答案；冻结Lab109的具体输入、全部训练/采样/评价/资源设计，再做有必要的小规模检查。
 4. 交互、作者全章复读、严格公式/链接/构建与本地整页验收后，才接入正式1613。每批持续私有commit/push；全书完整验收后再公开仓库和Pages。

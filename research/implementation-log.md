@@ -2478,3 +2478,16 @@ a48357首次28项通过：CPU float64小张量自动微分与独立算术，验�
 第三节16小节完成，前三节51小节。00cf28初静态352公式/72显示式/4表/14来源零warning；4c6684全文复读第三节，ae8c3a复读研究笔记，随后把DDIM较早时间改为r避免与潜尺度s重名。00d620最终静态同计数，前两节正文保持，候选69381B/SHAd33399e91b93b0e0f75fc02e09c800a960ac681e45e279ce281594e46379f024。不是完整章节或网页验收。
 
 接收latent-image-section3-acceptance-v1.json，472项旧绑定文件保持。正式1613/Lab109/交互仍无，docs/labs未改、237内容+7导航保持；Lab108 B60/C28/D102未启动且C门槛false。无新代理/构建/浏览器/云费/公开。下一步网络/实际依赖与第4—5节，再余章/六答案/完整实验设计/交互；其他多模态、17编、家族、精读、Datawhale和完整首版公开范围保持，Goal active，继续私有commit/push。
+
+
+## 2026-10-18：条件网络依赖2611行与1613第四节
+
+父fd3d5a8507ebaee3dcedde9124cf51d939e34999，e011c8洁净且HEAD=origin/main，上轮第三节为progress。本轮完整读AE model835、UNet openaimodel961及补取的x_transformer641/EMA76/lr_scheduler98，共5文件2611行。补取同一LDM a506df5提交，33fdac核Git blob/SHA256，无新论文/权重/图集。原批次30/34及新依赖3/3已读；原attention/encoder不重计。
+
+核多分辨率条件传递、图像AE与UNet长跳连区别、文本双向位置编码、M=1类别分支、全遮罩边界及零初始化；half转换占位、checkpoint开关、unused词表头、EMA/调度时钟等留实现台账，不扩全仓审计。
+
+dbb8d3首次7项CPU小组件全部通过：原CrossAttention手工矩阵输出(0,.8)/(-.2,1.2)、配对排列不变性、词序先改再加位置差异、遮罩重归一化及全False非零、ClassEmbedder单位置与梯度、32通道两位置SpatialTransformer零投影及原checkpoint反向、Wrapper形状分派。只小组件/记录器，无完整UNet/文本模型、优化器步、训练或预训练权重。旧检查不重跑。
+
+第四节17小节写完，ed04af全文复读第四节，1a6185全文复读研究笔记及结果尾部。6e8420严格静态409公式/91显示式/4表/17来源零warning，前三节正文保持；候选前4节68小节，86046B/SHA911daa035a943e084dd30fcef359210e4c169a9e25161e1301d50c445d8c82c1。不是完整章节/站点验收。
+
+接收latent-image-section4-acceptance-v1.json，481项旧绑定文件保持。docs/labs未改、237内容+7导航保持；Lab108 B60/C28/D102未启动、C门槛false。无新Datawhale全文信用/代理/构建/浏览器/云费/公开。下一步第5节classifier/CFG/观测引导采用一手证据与训练入口/数据/空条件来源，继而余章/六答案/Lab109完整设计/交互。其他多模态/17编/家族/精读/Datawhale及完整首版公开全部保留，Goal active，继续私有commit/push。

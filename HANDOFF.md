@@ -1,19 +1,19 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1613第三节）**：Goal active。父6784b175db77fbf30ee00af7b991853cadc90865，f6c992洁净且HEAD=origin/main，上轮表示源码为progress。最新接收research/latent-image-section3-acceptance-v1.json；前三节51小节，正式仍237内容+7导航，整书未完成/未公开。
+> **最新续作定位（2026-10-18，1613第四节）**：Goal active。父fd3d5a8507ebaee3dcedde9124cf51d939e34999，e011c8洁净且HEAD=origin/main，上轮第三节为progress。最新接收research/latent-image-section4-acceptance-v1.json；前四节68小节，正式仍237内容+7导航，整书未完成/未公开。
 >
-> **下一步**读research/reading/multimodal-latent-image-diffusion-code-v1.md及ledger、course-candidate和intake。固定LDM a506df5756472e2ebaf9078affdde2c4f1502cd4缓存.references/multimodal-latent-image/implementation-v1/ldm/，原获取清单implementation-v1.json。继续实际读Encoder/Decoder model.py835行、openaimodel.py961、main.py741，以及采用路径所需EMA/调度/x_transformer/数据预处理；其他原批次未读README362、setup13、taming/models/vqgan.py404。不要因读了入口就把依赖标成已读，不需重取已固定论文/源码。
+> **下一步**读research/reading/multimodal-latent-image-condition-code-v1.md及ledger、course-candidate和intake。推进第5节classifier/CFG/观测引导：先核实际采用一手资料及代码，CFG14/LDM47页旧全文不要重复计；再查实际训练入口/数据预处理及空条件训练来源。固定LDM a506df5756472e2ebaf9078affdde2c4f1502cd4缓存implementation-v1/ldm/，还未读README362、setup13、main741及taming/models/vqgan404。模型/条件/EMA/调度已读，不要重新下载或冒称所有运行依赖都验证。
 >
-> 本轮新增ddpm1445、ddim203、diffusionmodules/util267、ldm/util203、encoders/modules202、attention261共6源码2581行及三配置230行实际全文读完；原批次累计28/34文件已读，余6文件见新ledger，新增依赖另外列待核。上轮13源码2289行/6配置许可331行与LPIPS14页不重计。更早LDM47/VAE14/CFG14/VQ47图文阅读保持，Datawhale本轮无新增。
+> 本轮AE model.py835、openaimodel.py961完整已读；新增condition-deps-v1缓存中x_transformer641/EMA76/lr_scheduler98亦完整已读，共2611行。33fdac取得3文件并核Git blob/SHA256，清单research/manifests/multimodal-latent-image-condition-deps-v1.json。原获取批次累计30/34已读、新依赖3/3已读。上轮6源码2581/3配置230、再前13源码2289/6说明许可331和LPIPS14页保持；原attention261/encoders202只沿用，不重计。旧LDM47/VAE14/CFG14/VQ47图文已读，Datawhale本轮无新增。
 >
-> 569ee0首次10项CPU有限检查通过，research/check-latent-image-training-v1.py与latent-image-training-check-v1.json已冻结。核原beta调度、DDIM实际步数/越界拒绝、样本std、目标后验sample/条件mode、缓存方差5/4/1、噪声MSE.065/干净潜MSE.0365625、逆scale梯度、第一阶段锁eval、L1/L2风险与DDIM单步eta0随机状态。只手工数组/数学分布/小模块、源码方法；完整LDM/AE/UNet、CUDA schedule、全采样链与训练未运行，无权重/图集/优化器步。旧24/27/28/10项与Lab108不重跑。
+> dbb8d3首次7项通过，research/check-latent-image-conditioning-v1.py及latent-image-conditioning-check-v1.json冻结：手工Q/K/V经原CrossAttention输出(0,.8)/(-.2,1.2)；配对排列/先词序再位置差异；部分遮罩重归一化、全False输出(0,1)；单类别M1值分支仍有梯度；一个32通道两位置SpatialTransformer组件零投影恒等及原checkpoint反向；Wrapper三分支形状。无完整UNet/文本模型/预训练权重/优化器步/训练。沿用已固定einops0.3.0隔离wheel，无新安装；旧24/27/28/10/10项与Lab108不重跑。
 >
-> 新第三节16小节，前三节51小节候选69381B/SHAd33399e91b93b0e0f75fc02e09c800a960ac681e45e279ce281594e46379f024。4c6684全文复读第三节、ae8c3a复读研究笔记；将DDIM较早时间改为r避免潜尺度s重名，00d620最终静态352公式/72显示式/4表/14来源零warning，前两节正文保持。接着第4节条件/cross-attention、第5节CFG/观测引导；第6—8节、六答案、Lab109完整设计/目录、交互、正式1613仍待完成。
+> 第四节17小节完成，候选前四节68小节86046B/SHA911daa035a943e084dd30fcef359210e4c169a9e25161e1301d50c445d8c82c1。ed04af全文复读第四节、1a6185全文复读笔记；6e8420最终严格静态409公式/91显示式/4表/17来源零warning，前三节正文保持。第5—8节、六答案、Lab109目录/完整设计、交互及正式1613仍待完成。
 >
-> 原LDM txt2img-1p4B-eval.yaml明确有scale_factor0.18215与BERTEmbedder1280/32层，不能说常数只属于后来SD；Churches是scale_by_std=True且loss_type=l1。flatten.std用默认样本分母，不减均值。第一阶段eval锁定与参数冻结/无梯度编码已核；通用CFG丢条件尚未在已读训练入口找到，不能由采样支持推断训练支持。DDIM register_buffer强制CUDA、步数+1/终点等边界已记录。其他可选代码疑点不扩为全仓审计。
+> 已核网络条件传递与文本位置编码；M1权重恒1不等于整网忽略图像，空字符串/padding/全遮罩不是无条件训练的同义词，attention图不当语义标注。原openaimodel半精度转换函数是pass、AttentionBlock checkpoint硬True；文本wrapper创建未用to_logits头；EMA跨dtype/累积时钟及实际DDP unused处理仍须结合入口核。原LDM文本配置0.18215/BERT1280/32层、Churches样本std/L1等前轮结论保持，不默认CLIP/统一尺度。
 >
 > 正式1612与Lab108保持旧验收：1612仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，最终构建307.57秒及整页验收有效，原失败保留。浏览器/预览已停止，本轮docs/labs未改，无新build/browser。Lab108 B60/C28/D102全未启动、C runtime_satisfied=false；旧C随机CPU前向不是训练/权重验证。Lab106/107 Gloo失败与Lab107 D114未执行等保持。
 >
-> DiT/flow、图像视频生成、统一多模态及综合项目从1614起按依赖顺延；17编/家族/原文带读/相关Datawhale真实逐篇阅读与完整首版公开全部保留。无新代理、GPU/云费/公开；1503—1514旧代理授权不扩到16xx。持续私有commit/push，完整首版验收后才公开仓库/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+> DiT/flow、图像视频生成、统一多模态与综合项目从1614起按依赖顺延；17编/家族/原文带读/相关Datawhale真实逐篇阅读及完整首版公开全部保留。无新代理、GPU/云费/公开；1503—1514旧代理授权不扩到16xx。持续私有commit/push，完整首版验收后才公开仓库/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下方保留历史迁移记录。
 
