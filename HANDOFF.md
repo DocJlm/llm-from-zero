@@ -1,4 +1,12 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17，B执行前冻结）**：Goal active。父dab70f0e2a6021c7ec9fd701e8c12dcbe27d086c由d9b3a5核洁净=origin/main。A23/23、22/22与前三节24小节已完成上批检查，不重跑。本批新增B七条媒体路线及10件素材/规格冻结，70项独立材料关系核对通过，尚未编码/解码。
+>
+> **下一步**读research/reading/multimodal-video-media-freeze-v1.md、video-media-freeze-acceptance-v1.json和labs/107-video-time-evidence/MEDIA_SPEC_V1.md。实现B核对器，按media-plan-v1.json在新结果目录实际执行七路线，完整保存首轮失败/原stdout/stderr/ffprobe/解码字节，导出PNG逐张复核。不得改冻结像素、时间、B03误差阈值迎合输出。B02含第8帧E0终点标记，duration仅观察；B07不先假定seek正确或必错。之后第4节及模型原文/长视频/定位/完整资源设计、全章六答案/交互/正式1611继续。
+>
+> 9c6e18/ebe790新增三固定FFmpeg文字源与八帮助记录，bea92d/655021局部读751文档行，不是全文。3b6719生成96×64四RGB状态、13/8帧raw和26880个PCM样本；575aa2按24576像素位置/26880样本独立核70项关系。当前只有原始素材，actual_results=null，无媒体、播放器、模型或GPU执行；无新论文/Datawhale全文、安装、代理或费用，站点235+7保持。历史12558B尾、A四原件与7运行产物均保持；无待轮询句柄。
+
+## 此前A实跑与前三节候选批次（历史记录）
+
 > **最新续作定位（2026-10-17）**：完整Goal active。父b67090ace03cbd02abe3a771b96f0c3559d472c5由bb9a61核洁净=origin/main。本批Lab107 A首次实跑23/23、22/22通过；1611前三节24小节候选已写并作者复读/严格静态v2通过。未完成全章/全书，正式站点235+7保持。
 >
 > **下一步**读research/reading/multimodal-video-timeline-runtime-v1.md与video-timeline-run-acceptance-v1.json。A23+22及三CLI保护已完成，不为恢复重跑。继续冻结B原创像素、音画时间与编码合同，再实际FFmpeg编码/解码（源版本已固定）；写第4节，并推进模型原文/采用实现、长视频、定位评测、CPU至多GPU完整设计，最后补其余五节/六答案/交互/正式1611。当前无B媒体或模型结果，只有A作者算术；禁止把作者state/content_id真值传给模型。
