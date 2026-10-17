@@ -1,21 +1,21 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17，Lab108 C开放实现）**：Goal active。父ce820ca2b3e081f7388b253d275b1884538ca4f7，ca9014洁净，上轮progress。七节84小节候选保持，正式1612仍无；236内容+7导航及正式1611沿用验收。
+> **最新续作定位（2026-10-17，Lab108 D资源设计）**：Goal active。父b2f0f9c697ca57f3c3b34f1bb7456461be9349d4，918edc洁净，上轮C是progress。七节84小节候选保持，正式1612仍无；236内容+7导航及正式1611沿用验收。
 >
-> **下一步**先读research/image-diffusion-c-acceptance-v1.json、reading/multimodal-image-diffusion-c-open-v1.md、labs/108-image-diffusion/C_SPEC_V1.md和ENVIRONMENT_ADDENDUM_V1.md。完成D CPU/单卡/2卡/4卡、累积/精度/通信、精确恢复/资源记录，并闭合C的external_gate D_accumulation_and_exact_resume_before_full_training，再第8、六完整解答、交互/正式1612。不默认下载权重/图集/付费GPU或跑全训练；不重复旧A/B/结构/DDIM/评价/C有限检查、旧Lab106/107或指标。
+> **下一步**读research/image-diffusion-d-acceptance-v1.json、reading/multimodal-image-diffusion-d-resources-v1.md及labs/108-image-diffusion/D_SPEC_V1.md。A/B/C/D分层设计已齐，继续第8实验正文、六完整推导答案、交互；处理采用的2015/2019/Improved DDPM历史来源范围和旧Datawhale七图视觉缺口，再整章审校/正式1612/网站验收。不默认下载模型权重/真实图集、付费GPU或运行完整训练；不重复已接收A/B/C/结构/DDIM/评价/D有限程序、旧Lab106/107或Gloo失败。
 >
-> C固定Diffusers0.35.2/b71269675ec1b85193107a691dd35c308e46f0a5（2025-10-15），模型google/ddpm-cifar10-32/267b167dc01f0e4e61923ea244e8b988f84deb80。a161fa取得28资产5531311B、wheel703文件，22blob/11源码-wheel核对；仅代码/配置/元数据，无模型/Inception/CIFAR下载。16全文3395+9局部2401=5796行，25条观察，README图/Colab/CIFAR报告和多数库文件未读，见c-open-v1-ledger。
+> D十三节23638B/SHA0ed5c02f49fa08e31e761baaeaacc528de90e51e924b3fa1e7020c5892a25c6a，16配置102作业全not_started/actual_results=null，执行器未实现。CPU/单卡/2卡/4卡固定global batch，损失W/G或W/N；AMP成功更新时钟、精确恢复、资源/通信/重算与推理分工已定义。九个完整训练别名复用B六项/C三项，不重复运行。C gate definition_resolved=true、runtime_satisfied=false，各gate_passed=false。预执行材料保持；将来真实门槛证据另存。
 >
-> d1bab2冻结4项，682f3c启动session3411、fe20cd exit0，c-library-first-v1八产物18检查通过；一次随机初始化CPU前向35746307参数/328张量、六单头SDPA，原始输出保存。baece3读实际报告/检查。DDIM50linspace19、333trailing1处列表/目标错位；DDPM50trailing/fixed_large末步19仍加噪声。C采用DDPM1000leading、DDIM100/50trailing；clip差异/EMA实核。无完整链/训练/预训练权重或GPU实测。
+> D来源13件2134713B，Torch2.9.1/d38164a545b4a4e4e0cf73ce67173f70574890b6两blob核对。实际源代码仅三局部686行、九页文档采用范围；无新论文/Datawhale全文。dd2bc4/731b7a作者复读，a93575修订种子重复/模型与优化器恢复顺序/DDP重建桶逐位限制/新初始化。d805e9冻结七文件，4ce2a9首轮40检查/八产物134355B，02ca96读全结果；是声明/分工/有理数与给定溢出时钟算术，不是Torch/DDP/AMP/GPU模型实跑。D06计划1569000更新中321000是B/C别名，新增1248000；诊断3736更新也未执行。
 >
-> C_SPEC十节21259B/SHA9445825e2b754a6bff01997a200b18c5e071de92ca6da100ddc6442f1ab16f31。28完整作业均not_started/actual_results=null；计划300000更新/38400000样本呈现/802060输出槽，全部非实测。完整C执行器未实现；数据本地SHA/真实train-dev数/Inception权重SHA为空，需实际取得后登记。C07依赖C04-101并复用step0。D跨作业门槛尚待设计。
+> C沿用image-diffusion-c-acceptance-v1.json：Diffusers0.35.2/b71269675ec1b85193107a691dd35c308e46f0a5、模型google/ddpm-cifar10-32/267b167dc01f0e4e61923ea244e8b988f84deb80。28资产5531311B、wheel703文件、22blob/11源码-wheel对应；16全文3395+9局部2401=5796行。d1bab2冻结、682f3c启动session3411/fe20cd完成18项有限库检查；一次随机初始化CPU前向35746307参数/328张量/六单头SDPA，无权重/完整链/训练/GPU。C_SPEC十节21259B/SHA9445825e2b754a6bff01997a200b18c5e071de92ca6da100ddc6442f1ab16f31，28作业未启动，完整执行器未实现；数据SHA/真实划分数/Inception权重SHA为空。
 >
-> ENVIRONMENT_ADDENDUM修正B_SPEC把旧Python3.13.7/NumPy1.26.4观测直接称作可复现基础环境的过宽表述。NumPy1.26.4官方支持3.9—3.12，新建环境用CPython3.12系列，在C01/D锁patch、全部wheel与CPU/CUDA构建；旧真实报告不改。181a2a另存5页/元数据，未安装新环境。SciPy协议选择1.16.3；CPU有限检查不证明新环境/完整GPU流程兼容。
+> C有限库反例保留：DDIM50linspace19处、333trailing1处目标错位，DDPM50trailing/fixed_large末步19仍加噪声；采用完整DDPM1000leading及DDIM100/50trailing，clip/EMA实际差异见报告。ENVIRONMENT_ADDENDUM区分旧Python3.13.7/NumPy1.26.4观测与新安装配方；官方NumPy1.26.4支持3.9—3.12，新环境CPython3.12系列并锁实际patch/wheel，旧报告不改，未安装新环境。
 >
-> B原13节设计与材料保持：B1八峰8192/2048/2048点，B2原创条纹960/240/240图；B60作业全未启动，训练器未实现。6407bf冻结5项，a5eb8b首次22检查/22产物；1440正对照及四反例、参数算术54274/50929，不是学习结果。见b-acceptance-v1，勿重跑。
+> B沿用b-acceptance-v1：13节完整设计，B1八峰8192/2048/2048点，B2原创条纹960/240/240图。6407bf冻结，a5eb8b首次22检查/22产物，1440正对照及四反例，54274/50929是参数算术；60模型/采样/恢复作业全未执行，训练器未实现。A1/U-Net/DDIM/评价有限证据沿用各acceptance；失败与原始产物保留，勿重跑。
 >
-> 七节候选保持114313B/SHA276e126e5d5f80223272a8fb041784785213fbe11f760b041379686f56a2770f；最终v6为427公式99显示/18表/26来源/5内链/零warning。正式1611保持166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2。第7评价来源/两次Unicode失败、DDIM22页全图文与权重修正、原DDPM25页全图文、U-Net参数/A1旧证据沿用各acceptance。旧Datawhale图片缺口、Qwen20/42页、Lab106/107失败与D114未执行作业保持。
+> 七节候选保持114313B/SHA276e126e5d5f80223272a8fb041784785213fbe11f760b041379686f56a2770f；v6为427公式99显示/18表/26来源/5内链/零warning。正式1611保持166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2。DDPM主/补25页及DDIM22页全图文、Clean-FID15页/偏差论文12页全图文、TTUR5—7页局部按原ledger；原diffusion_utils.py未读、Qwen20/42页、旧Datawhale视觉缺口及Lab106/107失败和D114未执行状态不扩大。
 >
-> HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。70be5c确认PRIVATE/main。本批无新Datawhale/论文全文/代理、无模型权重/外部图集/完整训练/云费/公开、无site build/browser。旧1503—1514代理授权不外推16编。潜空间/流匹配、图像视频生成、统一多模态、17编/家族/带读/真实阅读和完整首版公开范围保持；持续私有commit/push，完整验收后才公开。
+> HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。6d1e95确认PRIVATE/main。本批无site build/browser、新代理、权重/图集/完整训练/云费用或公开。旧1503—1514独立审阅授权不外推16编。潜空间/流匹配、图像视频生成、统一多模态、17编、模型家族、原文精读、实际Datawhale阅读及整书完整公开范围不缩；持续私有commit/push，完整首版验收后才公开。
 
 下方保留历史迁移记录。
 

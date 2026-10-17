@@ -2350,3 +2350,16 @@ d1bab2先冻结4项，682f3c启动有限库检查session3411，fe20cd exit0，18
 C_SPEC十节21259B/SHA9445825e2b754a6bff01997a200b18c5e071de92ca6da100ddc6442f1ab16f31，28完整作业全部not_started/actual_results=null。数据binary/去重hash划分、三采样器、三种子100k训练、EMA/恢复、完整分母/FID/固定近邻子集与资源合同已写；完整执行器未实现。D累积/精确恢复external_gate待闭合。作者复读f44ee9/2dbf36、修订后035405核采用差异；来源及边界见reading/multimodal-image-diffusion-c-open-v1.md，接收见image-diffusion-c-acceptance-v1.json。
 
 原A/B/U-Net/DDIM/评价和七节84小节候选保持，正式1612仍无；236内容+7导航/正式1611沿用旧验收。本批无新Datawhale/论文全文、代理、真实图集/生成权重/完整训练/云费/公开，无site build/browser。70be5c确认PRIVATE/main。下一步D CPU/单卡/2卡/4卡及累积/精度/通信/恢复/资源，再第8/六解答/交互/正式接入。其余多模态、17编、家族、带读、实际Datawhale阅读与完整公开范围不缩，Goal active，持续私有commit/push。
+
+
+## 2026-10-17：Lab108 D完整设计与有限声明核对
+
+父b2f0f9c697ca57f3c3b34f1bb7456461be9349d4，918edc洁净，上一轮C为progress。Torch2.9.1固定d38164a545b4a4e4e0cf73ce67173f70574890b6，13件来源2134713B/2代码blob；实际选读三个文件686行、九页文档采用范围，非全库通读，无新论文/Datawhale全文。HTML选择器局部失败及随后替代阅读如实记于d-resources-v1笔记。
+
+D_SPEC十三节23638B/SHA0ed5c02f49fa08e31e761baaeaacc528de90e51e924b3fa1e7020c5892a25c6a，16配置102作业全not_started/actual_results=null，执行器未实现。覆盖CPU/单卡/2卡/4卡、分母/累积、AMP、检查点、通信/内存/计时、激活重算、推理分工。九个D06与B/C别名去重：1569000完整训练计划更新中321000重复列入既有计划，新增1248000，均非实测。C外部门槛definition_resolved=true，runtime_satisfied=false；所需报告与同一训练别名绑定，不能以声明检查冒充通过。
+
+dd2bc4/731b7a作者全文复读、a93575冻结前修订随机重复种子/恢复构建顺序/逐位恢复限制/新初始化。d805e9冻结七文件，4ce2a9首次有限核对exit0，40检查通过，八产物134355B；02ca96全读结果。本次接收仅核身份与已有结果、反向核保存槽位owner和D07共同seed11，未重跑程序。梯度21/5与错误19/4、41/8裁剪后都为1；给定溢出状态计数不是GradScaler实跑。无模型/进程组/GPU/训练更新。
+
+接收读取器首次542c1e在任何维护文件写入前KeyError: updates退出：B计划字段实际是optimizer_updates，C才是updates。失败身份/行号/范围保留image-diffusion-d-acceptance-attempt1.json，随后按两种既有schema明确读取并额外核种子与global batch；没有修改冻结计划或重跑有限核对器。
+
+七节84小节候选、正式1611/236内容+7导航、旧A/B/C/结构/DDIM/评价以及Lab106/107保持。6d1e95确认仓库PRIVATE/main；无站点build/browser、新代理、权重/图集下载、云费用或公开。本批接收见image-diffusion-d-acceptance-v1.json。下一步第8实验正文、六完整答案、交互；采用的历史资料与旧Datawhale视觉缺口须处理，再整章正式1612验收。其他多模态、17编、家族/原文精读、实际Datawhale阅读和完整首版公开范围保持，Goal active，持续私有commit/push。

@@ -1,0 +1,367 @@
+{
+  "version": "D-profiles-v1",
+  "actual_results": null,
+  "models": {
+    "B1": {
+      "parameters": 54274,
+      "global_batch": 256,
+      "updates": 3000,
+      "shape": [
+        2
+      ]
+    },
+    "B2": {
+      "parameters": 50929,
+      "global_batch": 32,
+      "updates": 4000,
+      "shape": [
+        1,
+        16,
+        16
+      ]
+    },
+    "C": {
+      "parameters": 35746307,
+      "global_batch": 128,
+      "updates": 100000,
+      "shape": [
+        3,
+        32,
+        32
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "id": "B1-cpu",
+      "model": "B1",
+      "route": "cpu",
+      "world_size": 1,
+      "microbatch": 64,
+      "accumulation": 4,
+      "global_batch": 256,
+      "precision": "fp32",
+      "full_training_seeds": [
+        101,
+        202,
+        303
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "B2-cpu",
+      "model": "B2",
+      "route": "cpu",
+      "world_size": 1,
+      "microbatch": 4,
+      "accumulation": 8,
+      "global_batch": 32,
+      "precision": "fp32",
+      "full_training_seeds": [
+        101,
+        202,
+        303
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "B2-cpu2",
+      "model": "B2",
+      "route": "cpu2",
+      "world_size": 2,
+      "microbatch": 2,
+      "accumulation": 8,
+      "global_batch": 32,
+      "precision": "fp32",
+      "full_training_seeds": [
+        101,
+        202,
+        303
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "C-cpu",
+      "model": "C",
+      "route": "cpu",
+      "world_size": 1,
+      "microbatch": 1,
+      "accumulation": 128,
+      "global_batch": 128,
+      "precision": "fp32",
+      "full_training_seeds": [],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "B2-gpu1",
+      "model": "B2",
+      "route": "gpu1",
+      "world_size": 1,
+      "microbatch": 8,
+      "accumulation": 4,
+      "global_batch": 32,
+      "precision": "fp32",
+      "full_training_seeds": [
+        101,
+        202,
+        303
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "B2-gpu2",
+      "model": "B2",
+      "route": "gpu2",
+      "world_size": 2,
+      "microbatch": 8,
+      "accumulation": 2,
+      "global_batch": 32,
+      "precision": "fp32",
+      "full_training_seeds": [
+        101,
+        202,
+        303
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "B2-gpu4",
+      "model": "B2",
+      "route": "gpu4",
+      "world_size": 4,
+      "microbatch": 8,
+      "accumulation": 1,
+      "global_batch": 32,
+      "precision": "fp32",
+      "full_training_seeds": [
+        101,
+        202,
+        303
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "C-gpu1-fp32",
+      "model": "C",
+      "route": "gpu1",
+      "world_size": 1,
+      "microbatch": 16,
+      "accumulation": 8,
+      "global_batch": 128,
+      "precision": "fp32",
+      "full_training_seeds": [
+        101,
+        202,
+        303
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "C-gpu2-fp32",
+      "model": "C",
+      "route": "gpu2",
+      "world_size": 2,
+      "microbatch": 16,
+      "accumulation": 4,
+      "global_batch": 128,
+      "precision": "fp32",
+      "full_training_seeds": [
+        101,
+        202,
+        303
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "C-gpu4-fp32",
+      "model": "C",
+      "route": "gpu4",
+      "world_size": 4,
+      "microbatch": 16,
+      "accumulation": 2,
+      "global_batch": 128,
+      "precision": "fp32",
+      "full_training_seeds": [
+        101,
+        202,
+        303
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "C-gpu1-bf16",
+      "model": "C",
+      "route": "gpu1",
+      "world_size": 1,
+      "microbatch": 16,
+      "accumulation": 8,
+      "global_batch": 128,
+      "precision": "bf16",
+      "full_training_seeds": [
+        101
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "C-gpu2-bf16",
+      "model": "C",
+      "route": "gpu2",
+      "world_size": 2,
+      "microbatch": 16,
+      "accumulation": 4,
+      "global_batch": 128,
+      "precision": "bf16",
+      "full_training_seeds": [
+        101
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "C-gpu4-bf16",
+      "model": "C",
+      "route": "gpu4",
+      "world_size": 4,
+      "microbatch": 16,
+      "accumulation": 2,
+      "global_batch": 128,
+      "precision": "bf16",
+      "full_training_seeds": [
+        101
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "C-gpu1-fp16",
+      "model": "C",
+      "route": "gpu1",
+      "world_size": 1,
+      "microbatch": 16,
+      "accumulation": 8,
+      "global_batch": 128,
+      "precision": "fp16",
+      "full_training_seeds": [
+        101
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "C-gpu2-fp16",
+      "model": "C",
+      "route": "gpu2",
+      "world_size": 2,
+      "microbatch": 16,
+      "accumulation": 4,
+      "global_batch": 128,
+      "precision": "fp16",
+      "full_training_seeds": [
+        101
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    },
+    {
+      "id": "C-gpu4-fp16",
+      "model": "C",
+      "route": "gpu4",
+      "world_size": 4,
+      "microbatch": 16,
+      "accumulation": 2,
+      "global_batch": 128,
+      "precision": "fp16",
+      "full_training_seeds": [
+        101
+      ],
+      "activation_checkpointing": false,
+      "actual_results": null
+    }
+  ],
+  "source_contracts": [
+    {
+      "path": "labs/108-image-diffusion/B_SPEC_V1.md",
+      "bytes": 22053,
+      "sha256": "35fe9b1f686060d1e7c88c7b37e4ee1fbcb78a60c1dd9955dbf6d223ded5aafd"
+    },
+    {
+      "path": "labs/108-image-diffusion/b-design-v1.json",
+      "bytes": 3086,
+      "sha256": "5f63d2ae60344c969a9a5373135fed5bf1d1f61287afe59202edfbbc946fff13"
+    },
+    {
+      "path": "labs/108-image-diffusion/b-plan-v1.json",
+      "bytes": 22032,
+      "sha256": "7ce13cdf6ac75fcb992f8ecc4798f1809364fd7aac6ae756cecf0c89e7bf29ae"
+    },
+    {
+      "path": "labs/108-image-diffusion/C_SPEC_V1.md",
+      "bytes": 21259,
+      "sha256": "9445825e2b754a6bff01997a200b18c5e071de92ca6da100ddc6442f1ab16f31"
+    },
+    {
+      "path": "labs/108-image-diffusion/c-plan-v1.json",
+      "bytes": 12742,
+      "sha256": "1c19205f7a79b4627f60bef91d2bb099835026ff3d1ab8effd80c078113f263f"
+    },
+    {
+      "path": "labs/108-image-diffusion/ENVIRONMENT_ADDENDUM_V1.md",
+      "bytes": 1749,
+      "sha256": "a2c037efafee0fccb51ab7d4c428e961d488d23e803d1bab881db1ecf8a088c9"
+    },
+    {
+      "path": "labs/108-image-diffusion/results/c-library-first-v1/model-structure.json",
+      "bytes": 60722,
+      "sha256": "edc07a7c1576add3f065c95c135c8fd711d45afae691ff2f1a35eea22a58f207"
+    }
+  ],
+  "ddp": {
+    "init_sync": true,
+    "broadcast_buffers": true,
+    "find_unused_parameters": false,
+    "static_graph": false,
+    "gradient_as_bucket_view": true,
+    "bucket_cap_mb": 25,
+    "custom_comm_hook": false,
+    "join": false
+  },
+  "fp16_scaler": {
+    "init_scale": 65536,
+    "growth_factor": 2,
+    "backoff_factor": 0.5,
+    "growth_interval": 2000,
+    "max_attempts_per_global_batch": 8,
+    "protocol_min_scale": 1
+  },
+  "fp32_tolerance": {
+    "atol": 1e-06,
+    "rtol": 0.0001,
+    "gradient_relative_l2_max": 0.0001
+  },
+  "mixed_precision_tolerance": {
+    "loss_relative_max": 0.02,
+    "gradient_relative_l2_max": 0.05,
+    "denominator_floor": 1e-12
+  },
+  "executor_implemented": false,
+  "diagnostic_random_streams": {
+    "base": 108400000,
+    "task_stride": 10000,
+    "correctness_variant": 0,
+    "resource_variant": 1,
+    "timing_repeat_changes_seed": false,
+    "time_offset": 100,
+    "noise_offset": 200
+  }
+}

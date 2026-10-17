@@ -1,6 +1,6 @@
 # Lab108：从给定噪声到图像扩散
 
-目前完成A1有限CPU算术、独立U-Net形状/参数算表、DDIM标量算术和评价反例算术的首次运行；B完整设计/原创材料、C固定开放实现的完整设计/有限接口检查已完成。D CPU至多GPU设计仍待补齐。本目录不代表模型已经学会画图，也没有真实图像FID评测。新建环境先读[环境补充说明](ENVIRONMENT_ADDENDUM_V1.md)，不要把旧报告中的观测版本直接当作安装配方。
+目前完成A1有限CPU算术、独立U-Net形状/参数算表、DDIM标量算术和评价反例算术的首次运行；B完整设计/原创材料、C固定开放实现设计/有限接口检查、D CPU至多GPU完整设计均已完成。本目录不代表模型已经学会画图，也没有真实图像FID评测。新建环境先读[环境补充说明](ENVIRONMENT_ADDENDUM_V1.md)，不要把旧报告中的观测版本直接当作安装配方。
 
 配套候选：[从噪声到图片，扩散在学什么](../../research/reading/multimodal-image-diffusion-course-candidate.md)。来源范围：[DDPM原文及采用代码阅读](../../research/reading/multimodal-image-diffusion-ddpm-primary-v1.md)。正式1612尚未接入。
 
@@ -98,4 +98,18 @@ python -X utf8 labs/108-image-diffusion/b_materials.py --out labs/108-image-diff
 
 [有限库检查合同](C_LIBRARY_PROBE_SPEC_V1.md)与[首次结果](results/c-library-first-v1/report.json)分开保存：18项检查通过，一次随机初始化CPU网络前向确认35,746,307参数/328张量和逐模块形状。没有训练或完整反向链。DDIM时间表目标不一致、截短DDPM末步噪声、clip和EMA的真实行为保存在[逐项检查](results/c-library-first-v1/checks.json)，不把这些有限检查当作模型质量验收。
 
-实际源码/许可阅读范围、取得清单与环境修正见[C研究记录](../../research/reading/multimodal-image-diffusion-c-open-v1.md)。下一步D补齐分布式/累积/恢复/资源门槛，再接入章节与交互。已保存首轮直接读取，无需重复执行。
+实际源码/许可阅读范围、取得清单与环境修正见[C研究记录](../../research/reading/multimodal-image-diffusion-c-open-v1.md)。D已补齐分布式/累积/恢复/资源门槛的定义，实际运行门槛仍未通过；下一步接入章节与交互。已保存首轮直接读取，无需重复执行。
+
+## D：CPU、单卡、多卡、累积与恢复
+
+[D_SPEC_V1.md](D_SPEC_V1.md)固定16配置、[102作业](d-plan-v1.json)，涵盖损失分母、DDP分工、AMP溢出时钟、精确恢复、内存/通信与计时、激活重算及推理分工。[跨表绑定](d-bindings-v1.json)去重9个B/C完整训练别名，并补齐C外部门槛的定义；全部模型作业仍未启动，runtime_satisfied=false，完整执行器未实现。
+
+[首轮设计检查](results/d-design-first-v1/report.json)40项通过，[保存结果](results/d-design-first-v1/result.json)包含分工、预算与给定有理数反例。全局梯度21/5与两种错误均值19/4、41/8不同，裁剪后却都为1；它解释为何必须比较裁剪前梯度。这些是有限算术，不是DDP/GPU训练实测。
+
+[研究记录](../../research/reading/multimodal-image-diffusion-d-resources-v1.md)说明686行实际源码选读、文档范围、修订和验证边界。需要复核自己的副本时使用新目录：
+
+```powershell
+python -X utf8 labs/108-image-diffusion/d_verify_design.py --out labs/108-image-diffusion/results/my-d-design
+```
+
+此命令只核声明与给定算术，不执行102作业。已有结果直接读取；下一步是章节第8节、六份完整答案、交互和整章接入。
