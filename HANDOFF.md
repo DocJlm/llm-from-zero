@@ -1,4 +1,16 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17，C1首次执行完成）**：Goal active。父79cc8a9cf523d1329d174fb67ddce786b9018fd3已私有推送，bed2dc核实际远端与四冻结/五源一致。669dde首次C1为10/10正常例、8/8拒绝，三CLI保护也通过；13原产物保存，不为恢复重跑。候选现53小节，第5节现代视频语言与第6—8节仍未完整，正式1611无、站点235+7未构建。
+>
+> **下一步**读research/reading/multimodal-video-videomae-c1-runtime-v1.md与video-videomae-c1-run-acceptance-v1.json。C1已完成本轮有限合同，不再按旧冻结说明重新实现/运行。继续固定并读实际采用的现代Qwen视频模型/处理器原文与代码，补第5节语言连接/时间表达，再接Video-MME与定位/顺序协议、第6—8节、TimeSformer等C其余有限实现检查、D完整CPU至多GPU设计、六答案/交互/全章与正式站点验收。保留全部整书后续范围。
+>
+> 运行环境NumPy1.26.4/torch2.9.1+cpu/float64/CPU线程1；上游只执行已读24行masking_generator，P项是本项目明确编写的张量合同，未执行上游训练、编码器/解码器/权重/优化器。核心不读expected，由独立坐标循环/Fraction参照比对完整结果。可见160/80/392/6，目标错位MSE0→400，人工加2预测MSE4，恒色块相同零输出配原统计量恢复两色；不称模型能力。
+>
+> 429794核13文件257095B：report15964B/SHA81cf721329b605bf901eae2a321e122626414920b45d17c58fd4f171c2016c5c，results124173B/SHA3c6930069beb45f12d06f056092f57f91693dc292279421bf026d3e36d8d33e0；六副本逐字节同，stderr0B。33341c已有目录/越界路径/-O三拒绝exit2，13文件前后SHA不变，无新目录，未重跑。原冻结JSON actual_results=null及冻结说明保持历史状态。
+>
+> 670095候选静态v9为153公式42显示/9表4代码/12来源/零warning，70374B/SHA9560bfd533b7f8b5d623aaaf6f5fd6ee08309b9ef7686e752fb9c9369a4a7003；只改制作注和5.14/5.17实际证据。源阅读与原件不重做；新论文/Datawhale全文0。无待轮询句柄、媒体/整模型/GPU、权重下载、安装、新16编代理或费用。旧A/B、1610/Lab106/Gloo失败和12558B历史尾保持。继续私有备份，本批提交号以git/origin实际核实，不公开半成品。
+
+## 此前VideoMAE与C1材料冻结批次（历史记录）
+
 > **最新续作定位（2026-10-17，VideoMAE与C1执行前冻结）**：Goal active。父2943a90fed0c18363728b1821bb7806b93cc04be由11557f核洁净。VideoMAE正式主文16页/补充10页全部图文已读，固定14ef8d8实现采用范围2108行已读；候选新增5.12—5.20，现53小节。第5节现代视频语言、第6—8节和正式1611仍未完成，235+7站点未构建。
 >
 > **下一步**读research/reading/multimodal-video-videomae-primary-v1.md、video-videomae-freeze-acceptance-v1.json及labs/107-video-time-evidence/C1_VIDEOMAE_SPEC_V1.md。先核四冻结原件，实现videomae_c1_probe.py并首次运行到新的results/videomae-c1-first-v1；M01—M04只加载已读24行上游masking_generator，P01—P06是本项目CPU张量合同，分别标记，不称上游训练/整模型复现。被测计算不读expected，外层再比对；10例/8拒绝真实结果、完整mask/目标/错误原文另存，不能回填actual_results=null。之后现代Qwen视频原文/处理器、Video-MME/定位顺序协议、第5节余项和第6—8节、C其余/D完整CPU至多GPU设计、六答案/交互/正式验收继续。

@@ -1,0 +1,332 @@
+{
+  "scope": "Actual pinned upstream mask generator plus project CPU tensor contracts; no full model",
+  "started_at": "2026-10-17T05:49:57.180090+00:00",
+  "python": "3.13.7",
+  "freeze_receipt": {
+    "path": "research/video-videomae-freeze-acceptance-v1.json",
+    "bytes": 64068,
+    "sha256": "b34c927f0a5c40bb435036749817d4a0ba55632f38ddf1c82f2d261e53bad9aa"
+  },
+  "frozen_files": [
+    {
+      "path": "labs/107-video-time-evidence/C1_VIDEOMAE_SPEC_V1.md",
+      "bytes": 4277,
+      "sha256": "21053f035ec17f44648fc362d1ec58c2b0c80189100bec26b205be0b8ba0a78f"
+    },
+    {
+      "path": "labs/107-video-time-evidence/author_videomae_c1_materials_v1.py",
+      "bytes": 5164,
+      "sha256": "58b3ebda9b1ff26f6916fca5a90640c462f0180e7a957a986ad51034ad8fe82a"
+    },
+    {
+      "path": "labs/107-video-time-evidence/videomae-c1-inputs-v1.json",
+      "bytes": 11122,
+      "sha256": "a1375713387724b0f9a98fb087c4985c0be252992e65c6004ee82e077da74456"
+    },
+    {
+      "path": "labs/107-video-time-evidence/videomae-c1-expected-v1.json",
+      "bytes": 2837,
+      "sha256": "bf17f192412548d3b089c03069eababbddfe8023031fbb026fa55ea3124a4581"
+    }
+  ],
+  "processor": {
+    "path": "labs/107-video-time-evidence/videomae_c1.py",
+    "bytes": 10829,
+    "sha256": "a0d60cbc02627b30e2d4bb521b665ad6c37428eeb63301284c019640455e5ca6"
+  },
+  "runner": {
+    "path": "labs/107-video-time-evidence/videomae_c1_probe.py",
+    "bytes": 16171,
+    "sha256": "1614ba740a0ac7ee88530355043d87177b862aae6c7ad3d7a1cd7ccc707ecca2"
+  },
+  "runtime": {
+    "numpy": "1.26.4",
+    "torch": "2.9.1+cpu",
+    "tensor_dtype": "torch.float64",
+    "tensor_device": "cpu",
+    "torch_threads": 1
+  },
+  "cases": [
+    {
+      "id": "M01",
+      "passed": true,
+      "scope": "actual_pinned_upstream_TubeMaskingGenerator"
+    },
+    {
+      "id": "M02",
+      "passed": true,
+      "scope": "actual_pinned_upstream_TubeMaskingGenerator"
+    },
+    {
+      "id": "M03",
+      "passed": true,
+      "scope": "actual_pinned_upstream_TubeMaskingGenerator"
+    },
+    {
+      "id": "M04",
+      "passed": true,
+      "scope": "actual_pinned_upstream_TubeMaskingGenerator"
+    },
+    {
+      "id": "P01",
+      "passed": true,
+      "scope": "project_CPU_float64_tensor_contract"
+    },
+    {
+      "id": "P02",
+      "passed": true,
+      "scope": "project_CPU_index_and_label_contract"
+    },
+    {
+      "id": "P03",
+      "passed": true,
+      "scope": "project_CPU_float64_target_contract"
+    },
+    {
+      "id": "P04",
+      "passed": true,
+      "scope": "project_CPU_constructed_prediction_not_model_output"
+    },
+    {
+      "id": "P05",
+      "passed": true,
+      "scope": "project_CPU_inverse_display_with_original_statistics_not_model_output"
+    },
+    {
+      "id": "P06",
+      "passed": true,
+      "scope": "project_CPU_constructed_prediction_and_permuted_target"
+    }
+  ],
+  "rejections": [
+    {
+      "id": "R01",
+      "input": {
+        "id": "R01",
+        "operation": "validate_generator",
+        "grid": [
+          8,
+          14,
+          14
+        ],
+        "ratio": 0
+      },
+      "passed": true,
+      "expected_error_code": "ratio_range",
+      "scope": "project_adapter_rejection_not_upstream_validation",
+      "exception_type": "C1InputError",
+      "error_code": "ratio_range",
+      "message": "ratio must be strictly between zero and one",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1_probe.py\", line 222, in run\n    execute(copy.deepcopy(case), module.TubeMaskingGenerator)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 127, in execute\n    validate_generator(payload['grid'], ratio)\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 32, in validate_generator\n    raise C1InputError('ratio_range', 'ratio must be strictly between zero and one')\nvideomae_c1.C1InputError: ratio must be strictly between zero and one\n"
+    },
+    {
+      "id": "R02",
+      "input": {
+        "id": "R02",
+        "operation": "validate_generator",
+        "grid": [
+          8,
+          14,
+          14
+        ],
+        "ratio": 1
+      },
+      "passed": true,
+      "expected_error_code": "ratio_range",
+      "scope": "project_adapter_rejection_not_upstream_validation",
+      "exception_type": "C1InputError",
+      "error_code": "ratio_range",
+      "message": "ratio must be strictly between zero and one",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1_probe.py\", line 222, in run\n    execute(copy.deepcopy(case), module.TubeMaskingGenerator)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 127, in execute\n    validate_generator(payload['grid'], ratio)\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 32, in validate_generator\n    raise C1InputError('ratio_range', 'ratio must be strictly between zero and one')\nvideomae_c1.C1InputError: ratio must be strictly between zero and one\n"
+    },
+    {
+      "id": "R03",
+      "input": {
+        "id": "R03",
+        "operation": "validate_generator",
+        "grid": [
+          8,
+          14,
+          14
+        ],
+        "ratio_special": "nan"
+      },
+      "passed": true,
+      "expected_error_code": "ratio_finite",
+      "scope": "project_adapter_rejection_not_upstream_validation",
+      "exception_type": "C1InputError",
+      "error_code": "ratio_finite",
+      "message": "ratio must be finite",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1_probe.py\", line 222, in run\n    execute(copy.deepcopy(case), module.TubeMaskingGenerator)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 127, in execute\n    validate_generator(payload['grid'], ratio)\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 30, in validate_generator\n    raise C1InputError('ratio_finite', 'ratio must be finite')\nvideomae_c1.C1InputError: ratio must be finite\n"
+    },
+    {
+      "id": "R04",
+      "input": {
+        "id": "R04",
+        "operation": "validate_generator",
+        "grid": [
+          8,
+          0,
+          14
+        ],
+        "ratio": 0.9
+      },
+      "passed": true,
+      "expected_error_code": "positive_dimension",
+      "scope": "project_adapter_rejection_not_upstream_validation",
+      "exception_type": "C1InputError",
+      "error_code": "positive_dimension",
+      "message": "grid[1] must be positive",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1_probe.py\", line 222, in run\n    execute(copy.deepcopy(case), module.TubeMaskingGenerator)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 127, in execute\n    validate_generator(payload['grid'], ratio)\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 26, in validate_generator\n    positive_int(size, f'grid[{index}]')\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 18, in positive_int\n    raise C1InputError('positive_dimension', f'{name} must be positive')\nvideomae_c1.C1InputError: grid[1] must be positive\n"
+    },
+    {
+      "id": "R05",
+      "input": {
+        "id": "R05",
+        "operation": "validate_generator",
+        "grid": [
+          true,
+          14,
+          14
+        ],
+        "ratio": 0.9
+      },
+      "passed": true,
+      "expected_error_code": "integer_type",
+      "scope": "project_adapter_rejection_not_upstream_validation",
+      "exception_type": "C1InputError",
+      "error_code": "integer_type",
+      "message": "grid[0] must be an integer, not bool",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1_probe.py\", line 222, in run\n    execute(copy.deepcopy(case), module.TubeMaskingGenerator)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 127, in execute\n    validate_generator(payload['grid'], ratio)\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 26, in validate_generator\n    positive_int(size, f'grid[{index}]')\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 16, in positive_int\n    raise C1InputError('integer_type', f'{name} must be an integer, not {type(value).__name__}')\nvideomae_c1.C1InputError: grid[0] must be an integer, not bool\n"
+    },
+    {
+      "id": "R06",
+      "input": {
+        "id": "R06",
+        "operation": "validate_generator",
+        "grid": [
+          2,
+          2,
+          3
+        ],
+        "ratio": 0.1
+      },
+      "passed": true,
+      "expected_error_code": "empty_mask_or_visible",
+      "scope": "project_adapter_rejection_not_upstream_validation",
+      "exception_type": "C1InputError",
+      "error_code": "empty_mask_or_visible",
+      "message": "rounded mask must leave both masked and visible positions",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1_probe.py\", line 222, in run\n    execute(copy.deepcopy(case), module.TubeMaskingGenerator)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 127, in execute\n    validate_generator(payload['grid'], ratio)\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 36, in validate_generator\n    raise C1InputError('empty_mask_or_visible', 'rounded mask must leave both masked and visible positions')\nvideomae_c1.C1InputError: rounded mask must leave both masked and visible positions\n"
+    },
+    {
+      "id": "R07",
+      "input": {
+        "id": "R07",
+        "operation": "validate_target_masks",
+        "token_count": 4,
+        "masks": [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "passed": true,
+      "expected_error_code": "unequal_mask_counts",
+      "scope": "project_adapter_rejection_not_upstream_validation",
+      "exception_type": "C1InputError",
+      "error_code": "unequal_mask_counts",
+      "message": "each sample must have the same number of masked positions",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1_probe.py\", line 222, in run\n    execute(copy.deepcopy(case), module.TubeMaskingGenerator)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 130, in execute\n    validate_target_masks(payload['masks'], payload['token_count'])\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 57, in validate_target_masks\n    raise C1InputError('unequal_mask_counts', 'each sample must have the same number of masked positions')\nvideomae_c1.C1InputError: each sample must have the same number of masked positions\n"
+    },
+    {
+      "id": "R08",
+      "input": {
+        "id": "R08",
+        "operation": "validate_target_masks",
+        "token_count": 4,
+        "masks": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "passed": true,
+      "expected_error_code": "mask_shape",
+      "scope": "project_adapter_rejection_not_upstream_validation",
+      "exception_type": "C1InputError",
+      "error_code": "mask_shape",
+      "message": "mask length does not match token count",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1_probe.py\", line 222, in run\n    execute(copy.deepcopy(case), module.TubeMaskingGenerator)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 130, in execute\n    validate_target_masks(payload['masks'], payload['token_count'])\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\labs\\107-video-time-evidence\\videomae_c1.py\", line 49, in validate_target_masks\n    raise C1InputError('mask_shape', 'mask length does not match token count')\nvideomae_c1.C1InputError: mask length does not match token count\n"
+    }
+  ],
+  "passed": true,
+  "fatal_error": null,
+  "models_or_weights_or_optimizer_or_GPU_or_media_executed": false,
+  "finished_at": "2026-10-17T05:50:03.413003+00:00",
+  "positive_passed": 10,
+  "rejections_passed": 8,
+  "artifacts_except_report_and_parent_command_capture": [
+    {
+      "path": "labs/107-video-time-evidence/results/videomae-c1-first-v1/author_videomae_c1_materials_v1.py",
+      "bytes": 5164,
+      "sha256": "58b3ebda9b1ff26f6916fca5a90640c462f0180e7a957a986ad51034ad8fe82a"
+    },
+    {
+      "path": "labs/107-video-time-evidence/results/videomae-c1-first-v1/C1_VIDEOMAE_SPEC_V1.md",
+      "bytes": 4277,
+      "sha256": "21053f035ec17f44648fc362d1ec58c2b0c80189100bec26b205be0b8ba0a78f"
+    },
+    {
+      "path": "labs/107-video-time-evidence/results/videomae-c1-first-v1/freeze-receipt.json",
+      "bytes": 64068,
+      "sha256": "b34c927f0a5c40bb435036749817d4a0ba55632f38ddf1c82f2d261e53bad9aa"
+    },
+    {
+      "path": "labs/107-video-time-evidence/results/videomae-c1-first-v1/results.json",
+      "bytes": 124173,
+      "sha256": "3c6930069beb45f12d06f056092f57f91693dc292279421bf026d3e36d8d33e0"
+    },
+    {
+      "path": "labs/107-video-time-evidence/results/videomae-c1-first-v1/sources.json",
+      "bytes": 1874,
+      "sha256": "0459674c44d8d3e58ba3b4d9a3d8b56b7f718b3359e61eb6779c9400e973cb0c"
+    },
+    {
+      "path": "labs/107-video-time-evidence/results/videomae-c1-first-v1/videomae-c1-expected-v1.json",
+      "bytes": 2837,
+      "sha256": "bf17f192412548d3b089c03069eababbddfe8023031fbb026fa55ea3124a4581"
+    },
+    {
+      "path": "labs/107-video-time-evidence/results/videomae-c1-first-v1/videomae-c1-inputs-v1.json",
+      "bytes": 11122,
+      "sha256": "a1375713387724b0f9a98fb087c4985c0be252992e65c6004ee82e077da74456"
+    },
+    {
+      "path": "labs/107-video-time-evidence/results/videomae-c1-first-v1/videomae_c1.py",
+      "bytes": 10829,
+      "sha256": "a0d60cbc02627b30e2d4bb521b665ad6c37428eeb63301284c019640455e5ca6"
+    },
+    {
+      "path": "labs/107-video-time-evidence/results/videomae-c1-first-v1/videomae_c1_probe.py",
+      "bytes": 16171,
+      "sha256": "1614ba740a0ac7ee88530355043d87177b862aae6c7ad3d7a1cd7ccc707ecca2"
+    }
+  ]
+}

@@ -2150,3 +2150,16 @@ A冻结/实跑、前三节候选与历史交接尾保持；未播放音视频、
 26f664生成C1规格/作者生成器/输入/独立预期四原件，10正常例/8拒绝声明及192坐标标签。8f6e8d首次22材料关系核对通过，没有导入NumPy/Torch/上游；actual_results=null，不计C1处理器或拒绝实跑。四件身份在video-videomae-freeze-acceptance-v1.json，下一步先核冻结再实现和首次运行C1，保留原结果/失败，不读预期来生成被测输出。
 
 详情见reading/multimodal-video-videomae-primary-v1.md及逐页/逐文件台账。旧A/B、TimeSformer、1610/Lab106/Gloo失败及12558B交接历史尾保持；无模型/媒体重跑、权重/安装/新代理/云费用。正式1611仍无，235+7站点未构建公开。C1之后续现代处理器/第5节余项、第6—8节、C其余/D完整设计、六答案/交互/全章与站点验收，Goal active，持续私有push。
+
+
+## 2026-10-17：C1首次执行、八拒绝与三CLI保护
+
+aef24e核父79cc8a9cf523d1329d174fb67ddce786b9018fd3洁净，bed2dc核四冻结原件/五来源及实际远端一致，2bb332核PRIVATE。新增videomae_c1.py10829B/SHAa0d60cbc02627b30e2d4bb521b665ad6c37428eeb63301284c019640455e5ca6及videomae_c1_probe.py16171B/SHA1614ba740a0ac7ee88530355043d87177b862aae6c7ad3d7a1cd7ccc707ecca2；aa47cf语法及无文件/expected读取边界检查。核心只接输入；独立评价层核完整坐标、mask和数值。
+
+669dde首次终态exit0：10/10正常用例、8/8拒绝通过。NumPy1.26.4、torch2.9.1+cpu、float64、线程1；M01—M04实际执行固定上游24行mask生成器，P01—P06为本项目CPU张量合同，不导入上游训练引擎/模型，不使用权重或优化器。mask可见160/80/392及小网格6；两视频decoder顺序分开；均值/无偏方差及sqrt外epsilon符合预期；96标量SSE384/MSE4，正确/错位目标MSE0/400，两恒色块归一0且同零预测配原统计恢复两种色。
+
+429794核13文件257095B与六副本、原报告身份一致；report15964B/SHA81cf721329b605bf901eae2a321e122626414920b45d17c58fd4f171c2016c5c，results124173B/SHA3c6930069beb45f12d06f056092f57f91693dc292279421bf026d3e36d8d33e0。完整输入/目标/实际mask/原异常与argv/stdout/stderr保留，stderr0B，无fatal。33341c三CLI拒绝exit2，13原产物前后SHA不变、拒绝路径不创建，未重跑C1。
+
+候选只更新制作状态、5.14实际mask及5.17错位损失例；670095静态v9通过：53小节/153公式42显示/9表4代码/12来源/零warning，70374B/SHA9560bfd533b7f8b5d623aaaf6f5fd6ee08309b9ef7686e752fb9c9369a4a7003。阅读记录、原输入actual_results=null与历史规格不回填。详见reading/multimodal-video-videomae-c1-runtime-v1.md及video-videomae-c1-run-acceptance-v1.json。
+
+无新论文/Datawhale全文、媒体或整模型/GPU/安装/新代理/费用；旧A/B、两模型原文/源码台账、1610/69Lab106/Gloo失败及12558B历史尾保持。正式1611仍无，235+7站点未构建公开，无待轮询句柄。继续现代Qwen视频原文/处理器、第5节余项、第6—8节、C其余和D完整设计、六解答/交互/全章与正式站点验收，Goal active，持续私有push。
