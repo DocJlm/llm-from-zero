@@ -25,8 +25,13 @@ assert.equal(warnings.length, 0)
 assert.equal((html.match(/class="katex"/g) ?? []).length, formulas.length)
 const headings = level => tokens.filter(t => t.type === 'heading_open' && t.tag === `h${level}`).length
 assert.equal(headings(1), 1)
-assert.equal(headings(2), 5)
-assert.equal(headings(3), 61)
+assert.equal(headings(2), 9)
+assert.equal(headings(3), 104)
+assert.equal((content.match(/^### [1-8]\.\d+ /gm) ?? []).length, 98)
+assert.equal((html.match(/<details>/g) ?? []).length, 6)
+assert.equal((html.match(/<\/details>/g) ?? []).length, 6)
+assert.equal(data.sources.length, 32)
+assert.equal(new Set(data.sources.map(s => s.url)).size, 32)
 const pages = collectPages(), byId = new Map(pages.map(p => [p.id,p]))
 assert.equal(pages.length, 242)
 assert.ok(!byId.has(data.id))
@@ -38,9 +43,9 @@ for (const p of data.prerequisites) {
 const localLinks = [...content.matchAll(/\]\((\/zh-cn\/[^)#]+)(?:#[^)]*)?\)/g)].map(x=>x[1])
 for (const url of localLinks) assert.ok(fs.existsSync('docs'+url+'.md'), url)
 const report = {
-  scope: 'Partial1611 candidate sections1-4 and5.1-5.28 only; section5 author review and C1/C2/C3 finite runtimes are recorded separately; strict Markdown/math/link checks, not full chapter/browser acceptance',
+  scope: 'Assembled1611 candidate eight sections plus six exercises; semantic review and finite runtime evidence remain separate; strict Markdown/math/link checks, not fullchapter/browser acceptance',
   candidate: { path:file, bytes:bytes.length, sha256:crypto.createHash('sha256').update(bytes).digest('hex') },
-  sections:headings(2), subsections:headings(3), math:formulas.length,
+  sections:headings(2), numbered_main_sections:8, subsections:headings(3), numbered_main_subsections:98, exercise_answers:6, math:formulas.length,
   display_math:formulas.filter(m=>m[1]!==undefined).length,
   tables:tokens.filter(t=>t.type==='table_open').length,
   fenced_code_blocks:tokens.filter(t=>t.type==='fence').length,

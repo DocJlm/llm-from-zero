@@ -1,21 +1,19 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17，Lab107 D完整设计、第8节及六解答）**：Goal active。父1658371d45567d544e1758a1c255b288346425a9由9887f4确认洁净。正式1611仍无，235内容+7导航保持，本批无站点构建/浏览器验收。
+> **最新续作定位（2026-10-17，视频八节合并与作者语义审校）**：Goal active。父898fa08dd7cfad7df4b83be8d69c69048095ff78由171cbd确认洁净。统一主候选现已完整八节98主小节+六练习，正式1611仍无；235内容+7导航未构建/公开。
 >
-> **下一步**读labs/107-video-time-evidence/D_SPEC_V1.md、research/reading/multimodal-video-d-resources-v1.md与video-d-design-acceptance-v1.json。第6/7/8三份独立候选都已有，D完整设计及六完整解答完成；下一批整合八节、全章语义/来源复核、交互和正式1611。主前五节不为迁移重跑。全书17方向/家族/原文带读/真实Datawhale阅读/站点公开验收不删减。
+> **下一步**读research/reading/multimodal-video-whole-chapter-review-v1.md和video-whole-chapter-acceptance-v1.json。开始现有VitePress/Vue体系内的视频章交互（精确时间抽帧、音画参考系、视觉分组/预算、区间/完整分母、累积等），再正式1611、构建和宽/窄屏浏览器验收。八节与六答分段作者审校已完成，不要再把第6/7/8视为未合并；作者审校不是独立子代理复核。全书17方向/模型家族/原文带读/真实Datawhale阅读/公开站点验收范围不变。
 >
-> D有d-materials-v1.json和d-plan-v1.json：120来源组80/20/20划分，480短源/720平衡视图/6长源，114作业；全部新媒体SHA为空、status=not_started/actual_results=null。三路线为TimeSformer小核心从零、VideoMAE掩码预训练/迁移/随机对照、固定Qwen3VL2B问答/低秩微调。CPU/单卡/DDP2/4/FSDP2/续训/长视频/在线前缀合同完整。用户要求完整设计，不默认把114作业全跑完，不下载权重、不租云GPU。
+> 2946b2按四草稿SHA合并，原第6/7/8独立稿保持；原前五节读者正文在初合并时逐字节不变，新增13来源及四处相关章节内链。b3f7c9随后六处语义澄清：七画面不等七状态、平均前独立帧条件、PTS不等已到达、max_position配置预算、certificate总时长不等跨度、解析限A/B/C/D。当前主稿research/reading/multimodal-video-course-candidate.md为166517B/SHAa6450ac81b1531f243fe8f45d3d21cdfbbc4b7929caac8e96a38f05da4c530de；静态v18为291公式73显示/22表/7代码/32来源/八内链/六答案/零warning。v17初合并收据保持。
 >
-> 31e319只生成设计JSON；46ed86首次25项设计检查过。作者复读纠正验证原片数为80、像素中心和预训练ID排序；df5ecf新版校验器参数阶段因re局部变量遮蔽exit1，失败源码/错误保留video-d-plan-validator-failure-v1.json。修别名后4a04f5的v2共27项通过；补依赖/FSDP策略与slot措辞后fca3d2最终v3仍27项通过。倒放32源不是全翻标签，重算B27/C5，已写明同帧不能确定严格先后。没有D模型/媒体/优化器执行。
+> 本轮全文读第1—4节e3543d/9bfdef/5e179a/407d9e，第6节947c84，第7节881348/d085b8。第5节复用已审校记录并由f0e049核49112B/SHA3bb7e8c5b6ee43812e2f955a6bf3e5489946e33e2f0619db1268ec0061c4728a完全未变；第8节/六题复用上一轮通读，仅四处内链差异本轮全文审阅。653a16复核原FFprobe B04/B06/B07字段，fd4a83复读原Video-MME定义及固定config，没有新论文/Datawhale通读。
 >
-> 第8节research/reading/multimodal-video-experiments-candidate-v1.md为24723B/SHA01237214a3ae0147a7404d18ee9e820854e04ee208085439aeda380a654ac9cd，8.1—8.12及六完整折叠答案；e8bd06/3ebb28全文读完。9bd3ab最终静态v2通过51公式9显示/2表/1代码/4来源/零warning。练习inputs SHAade28bc60e42e2728e7a369653eba6728d3c213bc428ede2a5727417cac9f921，9c14fb六题标准库核对过；E01只读取旧A结果，未重跑处理器。
+> 原独立第6节18292B/SHA464657b81bf72200751a05961a2175ed2c4354a7f563331d798f0566bceb704b、第7节27737B/SHA6ecb4351d665ad36557e79976d97df244ee6073fe26423632babe01f93f4e622、第8节24723B/SHA01237214a3ae0147a7404d18ee9e820854e04ee208085439aeda380a654ac9cd均保留，它们不是本轮六处修订后的最新统一正文。六题输入SHAade28bc60e42e2728e7a369653eba6728d3c213bc428ede2a5727417cac9f921、9c14fb算术结果不变，不重算旧实验。
 >
-> 5a2253采集4小型官方文档/损失源码805761B，仅选读DDP/FSDP2/Qwen条目及loss28—68；固定Qwen modeling新增读389—473/1245—1382共223行，仍非全文。没有新论文/Datawhale通读；Qwen报告仍20/42页，余22页相应采用或完整带读时补。权重元数据4255140312B是上游声明，不是本地下载或显存实测。
+> Lab107 D_SPEC/d-materials/d-plan已完成三模型CPU至多GPU完整设计：120来源组，480短源（320/80/80）、720观察视图（480/120/120）、6长源、114作业。D模型/新媒体未执行，actual_results=null；用户只要求完整设计，不默认全跑114作业/下载权重/租云GPU。设计v3的27项检查、前两版及df5ecf验证器参数错误/源码保留。Qwen报告仍20/42页、余22页采用相应结论或完整带读时再补。
 >
-> 主候选保持92438B/SHA9c7c6c7dd6144531fb04ece8f14967732eb6981fbf0babb98ad49feee0be1c29，61小节、静态v16和第5节作者审校保持。第6节保持18292B/SHA464657b81bf72200751a05961a2175ed2c4354a7f563331d798f0566bceb704b（12小节）；第7节保持27737B/SHA6ecb4351d665ad36557e79976d97df244ee6073fe26423632babe01f93f4e622（13小节）。DrVideo/TALL/Video-MME的既有图文阅读、有限指标与原失败均保留，第6/7/8尚未合入主候选。
+> 不重跑A/B/C1/C2/C3或旧语音/Video-MME/TALL/DrVideo预算。A11、B169、C1首轮13/四冻结、C2首轮失败14/完整重试48/四冻结、C3首轮15/四冻结、Lab106原69含Gloo失败、正式1610均保持。C3为11正常/2限制、512叶子有限核对；D未执行不能改成模型通过。HANDOFF历史标记后的12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不改。
 >
-> 不重跑A/B/C1/C2/C3或旧语音/指标。C3首轮6da5e2 exit0，11正常/2限制、512叶子、15文件57277B；C2首轮76c7a0保存失败14文件和5c7cce成功重试48文件都保留。A11、B169、C1首轮13/四冻结、C2失败14/重试48/四冻结、C3首轮15/四冻结、Lab106原69含Gloo失败、正式1610保持。HANDOFF历史标记后的12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不改。
->
-> 无新16编子代理，旧1503–1514授权不外推。上游快照/依赖/权重/凭据不提交；原创成果和研究证据持续私有commit/push。完整首版通过全部验收才公开仓库和GitHubPages，Goal保持active。
+> 本批未创建视频交互组件/新16编代理，旧1503–1514授权不外推。上游快照/依赖/凭据/权重不提交；原创成果持续私有commit/push。完整首版全部验收后才公开仓库和GitHubPages；Goal active。
 
 下方保留历史迁移记录。
 

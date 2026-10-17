@@ -1,6 +1,6 @@
 # Lab107：从视频时间轴到可回看的证据
 
-2026-10-17：A/B/C1/C2/C3已完成各自有限运行；C2首轮保存失败仍保留。D完整实验设计现已登记114作业、480短源/720平衡视图/6长源，全部模型结果为空；27项设计检查通过。视频章第8节12小节与六完整解答已写成，六题算术和严格静态通过；第6/7/8尚未并入主候选，交互/全章/正式1611继续。完整路线见[1611设计](../../research/reading/multimodal-video-intake-design-v1.md)。
+2026-10-17：A/B/C1/C2/C3已有各自有限运行，D完整实验设计114作业保持未执行。视频章八节98主小节与六完整解答已合并，并完成分段作者语义审校；最新严格静态v18通过291公式/73显示、32来源、八正文内链。交互、正式1611及网站验收继续。旧实验和失败记录不重跑、不改写；完整路线见[1611设计](../../research/reading/multimodal-video-intake-design-v1.md)。
 
 | 层 | 要回答的问题 | 当前状态 |
 |---|---|---|
@@ -106,3 +106,8 @@ CPU、单GPU、DDP2/4、FSDP2、尾窗/续训、长视频粗细检索、字幕/�
 exercise-inputs-v1.json另登记六题材料；标准库首次六题核对通过，第一题只读取旧A结果，其余计算作者条件。结果在research/video-exercise-arithmetic-v1.json，不回写actual_results、不重跑既有Lab。
 
 最终设计收据为research/video-d-plan-validation-v3.json，27项通过，绑定最后的D_SPEC说明；先前v1/v2与验证器错误保持。第8节补清进程rank/矩阵秩后静态v2通过，六练习原件与结果不变。
+
+
+## 八节合并与作者审校
+
+当前统一书稿为research/reading/multimodal-video-course-candidate.md，独立第6/7/8草稿继续保留历史身份。合并与六处语义澄清见[全章作者审校记录](../../research/reading/multimodal-video-whole-chapter-review-v1.md)。时间/媒体、模型有限合同、D计划及六题原件/结果均未重跑；当前还没有正式1611或视频交互组件的浏览器验收。
