@@ -1,0 +1,314 @@
+{
+  "scope": "original finite arithmetic; no training or generated image metrics",
+  "started_at": "2026-10-17T21:58:28.940134+00:00",
+  "python": "3.13.7",
+  "script_sha256": "6a1c95d6f496aacc3ca3e83119ca9038fcb52e6d81c633e110b3941c6e416108",
+  "checks": [
+    {
+      "name": "patch_channel_order_and_inverse",
+      "passed": true,
+      "result": {
+        "input": [
+          [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              8,
+              9,
+              10,
+              11
+            ],
+            [
+              12,
+              13,
+              14,
+              15
+            ]
+          ],
+          [
+            [
+              100,
+              101,
+              102,
+              103
+            ],
+            [
+              104,
+              105,
+              106,
+              107
+            ],
+            [
+              108,
+              109,
+              110,
+              111
+            ],
+            [
+              112,
+              113,
+              114,
+              115
+            ]
+          ]
+        ],
+        "patches_cuv": [
+          [
+            0,
+            1,
+            4,
+            5,
+            100,
+            101,
+            104,
+            105
+          ],
+          [
+            2,
+            3,
+            6,
+            7,
+            102,
+            103,
+            106,
+            107
+          ],
+          [
+            8,
+            9,
+            12,
+            13,
+            108,
+            109,
+            112,
+            113
+          ],
+          [
+            10,
+            11,
+            14,
+            15,
+            110,
+            111,
+            114,
+            115
+          ]
+        ],
+        "first_output_patch_uvc": [
+          0,
+          100,
+          1,
+          101,
+          4,
+          104,
+          5,
+          105
+        ],
+        "raw_inverse_equal": true
+      }
+    },
+    {
+      "name": "linear_projection_is_not_raw_rearrangement",
+      "passed": true,
+      "result": {
+        "collision_patch": [
+          1,
+          0,
+          3,
+          6,
+          100,
+          101,
+          104,
+          105
+        ],
+        "both_outputs": [
+          "5/2",
+          "205/2",
+          "4",
+          "100"
+        ]
+      }
+    },
+    {
+      "name": "six_latent_shapes",
+      "passed": true,
+      "result": [
+        {
+          "latent_size": 32,
+          "patch": 2,
+          "tokens": 256,
+          "raw_features": 16,
+          "head_features": 32
+        },
+        {
+          "latent_size": 32,
+          "patch": 4,
+          "tokens": 64,
+          "raw_features": 64,
+          "head_features": 128
+        },
+        {
+          "latent_size": 32,
+          "patch": 8,
+          "tokens": 16,
+          "raw_features": 256,
+          "head_features": 512
+        },
+        {
+          "latent_size": 64,
+          "patch": 2,
+          "tokens": 1024,
+          "raw_features": 16,
+          "head_features": 32
+        },
+        {
+          "latent_size": 64,
+          "patch": 4,
+          "tokens": 256,
+          "raw_features": 64,
+          "head_features": 128
+        },
+        {
+          "latent_size": 64,
+          "patch": 8,
+          "tokens": 64,
+          "raw_features": 256,
+          "head_features": 512
+        }
+      ]
+    },
+    {
+      "name": "principal_block_macs_not_wall_time",
+      "passed": true,
+      "result": {
+        "T4_d8": 3328,
+        "T16_d8": 16384,
+        "ratio": "64/13",
+        "attention_matrix_element_ratio": 16,
+        "convention": "one multiply-accumulate=one MAC; FLOPs approximately twice MACs; omitted terms listed in chapter"
+      }
+    },
+    {
+      "name": "zero_head_then_gate_then_branch_gradient",
+      "passed": true,
+      "result": {
+        "scope": "scalar chain-rule illustration, not a DiT training run",
+        "trace": [
+          {
+            "step": 0,
+            "w": "0",
+            "g": "0",
+            "a": "3",
+            "y": "0",
+            "dw": "-2",
+            "dg": "0",
+            "da": "0"
+          },
+          {
+            "step": 1,
+            "w": "1/5",
+            "g": "0",
+            "a": "3",
+            "y": "2/5",
+            "dw": "-6/5",
+            "dg": "-18/25",
+            "da": "0"
+          },
+          {
+            "step": 2,
+            "w": "8/25",
+            "g": "9/125",
+            "a": "3",
+            "y": "2432/3125",
+            "dw": "-210672/390625",
+            "dg": "-33264/78125",
+            "da": "-99792/9765625"
+          }
+        ]
+      }
+    },
+    {
+      "name": "guidance_channels_and_untouched_variance",
+      "passed": true,
+      "result": {
+        "cond": [
+          1,
+          2,
+          3,
+          4,
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ],
+        "null": [
+          0.5,
+          1,
+          1.5,
+          2,
+          -0.1,
+          -0.2,
+          -0.3,
+          -0.4
+        ],
+        "scale": 3,
+        "guided3": [
+          2.0,
+          4,
+          6.0,
+          4,
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ],
+        "guided4": [
+          2.0,
+          4,
+          6.0,
+          8,
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      }
+    },
+    {
+      "name": "learned_range_zero_and_unclamped_extrapolation",
+      "passed": true,
+      "result": {
+        "min": 0.01,
+        "max": 0.1,
+        "v0_variance": 0.0316227766016838,
+        "v3_variance": 1.0
+      }
+    },
+    {
+      "name": "fixed_updates_differ_from_fixed_compute",
+      "passed": true,
+      "result": {
+        "small_updates": 100,
+        "large_updates_under_equal_principal_macs": 20,
+        "budget_macs": 332800,
+        "unused_macs": 5120,
+        "scope": "illustrative one-block forward budget; no measured throughput"
+      }
+    }
+  ],
+  "model_runs": 0,
+  "network_calls": 0,
+  "gpu_used": false,
+  "passed": true,
+  "finished_at": "2026-10-17T21:58:28.940749+00:00"
+}

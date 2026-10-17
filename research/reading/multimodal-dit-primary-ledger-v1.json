@@ -1,0 +1,636 @@
+{
+  "created_at": "2026-10-17T22:03:43.910246+00:00",
+  "reader": "main author",
+  "independent_review": false,
+  "note": {
+    "path": "research/reading/multimodal-dit-primary-v1.md",
+    "bytes": 13043,
+    "sha256": "8a6d5439bc5f52cd8e53c92d0def34634be06326dbf2b2d8d540b3b9a1a29b91"
+  },
+  "commit": "ed81ce2229091fd4ecc9a223645f95cf379d582b",
+  "papers": [
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/dit-formal.pdf",
+        "bytes": 6422951,
+        "sha256": "29cc26d5497bb7d40ff2d02fdf6e6c9cdebd1167a8b7c3b1ecf012336768a6bf"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-01.txt",
+            "bytes": 2588,
+            "sha256": "585dda6da6781f4e7a88c4e3b348d47cca68d29b9be2ce8896b962a2e4b498fd"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-01.png",
+            "bytes": 1044987,
+            "sha256": "cc82fb29fedd5549a079a712fed5fb48aeb8d493b31f5f7230a6f81fcdc6fdc0"
+          },
+          "text_tool": "68b008",
+          "page_image_viewed": true,
+          "observation": "图1明确是挑选样本，256与512混排。摘要的2.27是作者历史ImageNet256 FID，不是当前最优、不代表本项目复现。先用完整管线定位Transformer替换哪一段。"
+        },
+        {
+          "page": 2,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-02.txt",
+            "bytes": 4612,
+            "sha256": "6d96ba8dcc2a3b19abf0141eba4348a6fc7f8d896c7a7dfce5ffd7c7477863aa"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-02.png",
+            "bytes": 360421,
+            "sha256": "b75289a3964c68ec021b9c5fb220b3842769f904a9d2b9aa690dddc472a57efe"
+          },
+          "text_tool": "68b008",
+          "page_image_viewed": true,
+          "observation": "图2左固定400K更新，气泡表示网络单次前向计算；右含不同架构和指导条件。不能把气泡大小理解为整个训练成本或实时延迟。文字提出U-Net归纳偏置在其设置中并非必要，不外推为卷积处处无效。"
+        },
+        {
+          "page": 3,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-03.txt",
+            "bytes": 7263,
+            "sha256": "093fd825e490871119ec88f15a788c757f2dcf8c238c4cb256491a8714302826"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-03.png",
+            "bytes": 374306,
+            "sha256": "fbad6260159b9b7998557692f9a8463fe42164f5b1052482e490e5772435e70f"
+          },
+          "text_tool": "01b82e",
+          "page_image_viewed": true,
+          "observation": "图3把noise与协方差分两路输出。前向加噪、epsilon MSE与方差项分开。原文负变分目标首项在页图上写成`-p(x0|x1)`，缺少log；本书须用规范负对数似然，不能照抄这处简写/疑误。"
+        },
+        {
+          "page": 4,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-04.txt",
+            "bytes": 6036,
+            "sha256": "6ae4004c8d74db184b39d46f7acf205524803adebd9db15805b0f498cf2abea0"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-04.png",
+            "bytes": 431331,
+            "sha256": "27a8cc70e16f1a87255e84fbcd12ab493d3ea7e7970ed7ccacbf86efbf0abcc6"
+          },
+          "text_tool": "01b82e",
+          "page_image_viewed": true,
+          "observation": "潜空间32×32×4是256图对应例子，patch按潜坐标取。p减半，T变4倍。CFG段用比例号混合score和epsilon，不能照抄为有相同单位和符号的等式；沿用1613已推导的score到epsilon关系。in-context是附加t/c两个token，与文字模型提示学习不是一回事。"
+        },
+        {
+          "page": 5,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-05.txt",
+            "bytes": 6515,
+            "sha256": "57c2b5f165ea5bcbb924239335c72d1bbee89d125eaa29b886034d84e07721e8"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-05.png",
+            "bytes": 414645,
+            "sha256": "f137a0dce49a10cbc4f6cbecd514857ebef88051f9d59aca3691398bbccc8240"
+          },
+          "text_tool": "92ac2a",
+          "page_image_viewed": true,
+          "observation": "表1列四组深宽头数；adaLN将同一条件调制广播到所有位置，但归一化输入仍各位置不同。adaLN-Zero门控使残差块初始恒等；正文另说最终线性层置零，须区分块与整个网络。"
+        },
+        {
+          "page": 6,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-06.txt",
+            "bytes": 4083,
+            "sha256": "b60c10c1eda882ed104d911e171aab03d12eeb5c2da7fa2d57b3e064948ed486"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-06.png",
+            "bytes": 413896,
+            "sha256": "10cbcdcc60d1fe5179931df019180ca471eaf32cd4be50bdc99ef3bfa737bdff"
+          },
+          "text_tool": "92ac2a",
+          "page_image_viewed": true,
+          "observation": "图6控制patch或模型配置看训练曲线。AdamW常数1e-4、weight_decay0、batch256、EMA .9999；1000步linear .0001→.02。论文原训练JAX/TPU，FID通常50K、250 DDPM、ADM TensorFlow套件；不能用本机CPU或另一个FID实现的数冒充。"
+        },
+        {
+          "page": 7,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-07.txt",
+            "bytes": 668,
+            "sha256": "23069aec7cb41f2141275713446062a93520ce94d82d3319b62981c0d553ef09"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-07.png",
+            "bytes": 1612527,
+            "sha256": "46c56285d858dc453aa622e5f44d5898413614ffedffea4e0515806e44131048"
+          },
+          "text_tool": "3715d0",
+          "page_image_viewed": true,
+          "observation": "图7固定起始/采样噪声和类别，横向增模型、纵向减patch，动物与景物逐渐清晰；这是挑出的可视化对照，不是覆盖所有样本的统计保证。"
+        },
+        {
+          "page": 8,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-08.txt",
+            "bytes": 4577,
+            "sha256": "37a6a3f53c2a96130673730b53f181b1e1190ef72c54283c17f5712c45a78f49"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-08.png",
+            "bytes": 396843,
+            "sha256": "367a42fcde0f1126094d337ef1e02e3fe5ed257c8b927ad4eb0aed17abdda851"
+          },
+          "text_tool": "3715d0",
+          "page_image_viewed": true,
+          "observation": "图8报告单次GFLOPs与400K时FID相关系数-0.93；图9另按GFLOPs×batch×steps×3估总训练计算。原文已经区分固定步数与总算量，教学也必须区分；3是反向约两倍前向的近似，不是设备计时。"
+        },
+        {
+          "page": 9,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-09.txt",
+            "bytes": 6506,
+            "sha256": "d50f62e3185381816134d8b681ffa87ac21b1b017bb2119e300fb42c8210deb5"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-09.png",
+            "bytes": 432746,
+            "sha256": "bac8ed6479514d17eafe7500a0c95dd9e3fc94da17cc0954427f1dadffe2c3e6"
+          },
+          "text_tool": "ab29b8",
+          "page_image_viewed": true,
+          "observation": "表2的256 CFG1.5得到2.27/IS278.24/precision.83/recall.57；512表3为3.04，StyleGAN-XL为2.41，所以512只能说胜于表中先前扩散模型。图10是FID-10K且400K权重，不能与表2的7M/FID-50K混排。"
+        },
+        {
+          "page": 10,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-10.txt",
+            "bytes": 7759,
+            "sha256": "fe18a44a695168069b3f444508bf242e370f63a0f3e18879271d6b9298838a46"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-10.png",
+            "bytes": 456699,
+            "sha256": "38fb4e856662efa2cf46b7b1f811a49619f7d73daca56be4a33f51e8d1ac9f0b"
+          },
+          "text_tool": "ab29b8",
+          "page_image_viewed": true,
+          "observation": "引文1–33覆盖JAX、GAN、ViT、DDPM、CFG、VAE等来源；正文来自哪些前作可追溯，但这些条目不是额外正文阅读。"
+        },
+        {
+          "page": 11,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-11.txt",
+            "bytes": 7357,
+            "sha256": "57803c41207a303d25b1cd87feb97fcbc828732a718e74645770966cacc17148"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-formal/page-11.png",
+            "bytes": 442185,
+            "sha256": "2bac0a05b094a2affe640ca100a16d232af2e56113915a5b2e5974dbc94d4a1e"
+          },
+          "text_tool": "ab29b8",
+          "page_image_viewed": true,
+          "observation": "引文34–63包含LDM、U-Net、Mask/AR图像与规模规律。后续模型扩展需另取得原文，不能由此推断实现已读。"
+        }
+      ],
+      "count": 11
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/dit-supp.pdf",
+        "bytes": 38892848,
+        "sha256": "83344f0f6c1380e80119418f5970af9fe3ff0d2ec7c48b4e29f38f764a9a5387"
+      },
+      "pages": [
+        {
+          "page": 1,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-01.txt",
+            "bytes": 3205,
+            "sha256": "a7df052ccd9a54fea31e44aa2fb658ae7b03225988fd077b27a2e44f946b6d77"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-01.png",
+            "bytes": 1035988,
+            "sha256": "1c109d19ab869b4a3b138c1d871224b19c8415f408fa47291490c6925317c2e0"
+          },
+          "text_tool": "22938b",
+          "page_image_viewed": true,
+          "observation": "图11仍是精选样本，512用CFG6、256用4，与表中1.5不同。附录A披露只引导前三潜通道；四通道1.375与三通道1.5得到相近FID是经验观察，不是可逐样本替换的恒等式。"
+        },
+        {
+          "page": 2,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-02.txt",
+            "bytes": 7444,
+            "sha256": "9bd3499757bd0d1cce91b5873eeb6fcbd73b7a530d629204e5d7972b690c5611"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-02.png",
+            "bytes": 362275,
+            "sha256": "58aed5930dff961b96840b96cb90caf26eae0df1df6cf801ce4b837ecda86c6e"
+          },
+          "text_tool": "22938b",
+          "page_image_viewed": true,
+          "observation": "表4列12配置及更长训练版本，参数/GFLOPs不含84M VAE；分析用ft-MSE，表2/3最终用ft-EMA。表5给原始/ft-MSE/ft-EMA FID2.46/2.30/2.27，解码器属于完整协议。512无指导11.93与主表12.03对应不同decoder设置，不能随意选一个覆盖另一个。"
+        },
+        {
+          "page": 3,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-03.txt",
+            "bytes": 411,
+            "sha256": "cb50f92cfcf9623222b4c61b4da4278357ac20566c45489df160dd77ff786b85"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-03.png",
+            "bytes": 173908,
+            "sha256": "61c8de34d5c56e067b414f8f7634be2deb689c7e4f181d197205ee4206b23e80"
+          },
+          "text_tool": "5d6dea",
+          "page_image_viewed": true,
+          "observation": "图12五种指标随总训练计算及前向GFLOPs变化；相关系数分别-0.93/-0.86/.90/.93/.86。precision与recall并非完全等价，不把相关性改写成精确幂律。"
+        },
+        {
+          "page": 4,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-04.txt",
+            "bytes": 272,
+            "sha256": "a7a588c649c920e8b4bec60dcac89b0fee7f70518d47b0520762445dc1e76c93"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-04.png",
+            "bytes": 266868,
+            "sha256": "ad9e76597ab6f72cdd5439ec0f14728902f29c0edbc199f86c22075a30ac6b29"
+          },
+          "text_tool": "5d6dea",
+          "page_image_viewed": true,
+          "observation": "图13明确训练loss含MSE与KL，图中迭代范围不一。不能把训练loss曲线当FID，或从光滑趋势推断所有种子同样稳定。"
+        },
+        {
+          "page": 5,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-05.txt",
+            "bytes": 473,
+            "sha256": "bb3f5fc4842031786f1dde4c28b93294de02b169a3aabb969706150b04b96481"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-05.png",
+            "bytes": 1195846,
+            "sha256": "0fd61fa8f69b506af193b53328ce0581281a7d1ded4c1216e5c3601123fed283"
+          },
+          "text_tool": "5d6dea",
+          "page_image_viewed": true,
+          "observation": "图14北极狼/15火山，512、CFG4，多个视角/背景；作者标为uncurated，仍不等于给出了完整抽样随机协议。"
+        },
+        {
+          "page": 6,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-06.txt",
+            "bytes": 489,
+            "sha256": "0afdeb2feb47eccf0412e07d128c06dea615aa8da2c92e11caef9e406f11b526"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-06.png",
+            "bytes": 1320172,
+            "sha256": "d6a00ce701c5293484aae56b82db84d78b3a0b10f122ac8777dd1c6cda4e71ef"
+          },
+          "text_tool": "5d6dea",
+          "page_image_viewed": true,
+          "observation": "图16哈士奇/17凤头鹦鹉，512、CFG4；可见正侧脸及多主体构图，类别控制不等于可控制数量或方位。"
+        },
+        {
+          "page": 7,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-07.txt",
+            "bytes": 473,
+            "sha256": "3067ff5c0f7086078f7528c0b2602560318d862a6bbf2a9490e832a82c0b1237"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-07.png",
+            "bytes": 1246181,
+            "sha256": "99635f10487dfd788f205b184a2a7b71558a1cf1d54223ae8f5ec38775470e85"
+          },
+          "text_tool": "4bd660",
+          "page_image_viewed": true,
+          "observation": "图18悬崖/19气球，512、CFG4；场景远近、气球数量变化，不可用类别标签代替位置或计数评测。"
+        },
+        {
+          "page": 8,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-08.txt",
+            "bytes": 471,
+            "sha256": "682a73c5cdc8ab5f892cebc3947ed9a7452d89ef30232d69a7ae9e8da0cf3340"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-08.png",
+            "bytes": 1507221,
+            "sha256": "8f7adc3a256e0a1bbc4b11c713cbf61fff3d115e426893508db2d8234ca616cf"
+          },
+          "text_tool": "4bd660",
+          "page_image_viewed": true,
+          "observation": "图20狮子/21水獭，512、CFG4；水獭干地/水面均有，标签未限制背景。"
+        },
+        {
+          "page": 9,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-09.txt",
+            "bytes": 471,
+            "sha256": "ed7b0dc10ed48963e030164bd53ad547dff50287e0278100ae8cef0b2d971d60"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-09.png",
+            "bytes": 1467900,
+            "sha256": "7a5250c6394c6aa4201f1ab3d23d1b1ca67c4573368aa04570c096d5ea8e8296"
+          },
+          "text_tool": "4bd660",
+          "page_image_viewed": true,
+          "observation": "图22小熊猫/23熊猫，512、CFG2；姿势/背景不同。不能跨类别与CFG4拼图做严格指导强度因果比较。"
+        },
+        {
+          "page": 10,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-10.txt",
+            "bytes": 470,
+            "sha256": "9254104db431483a8862970be08c24b00627402c24d0a238222252d690ca33bc"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-10.png",
+            "bytes": 1534314,
+            "sha256": "0f5d55345ae057a2efd8a31123dbba856de4da24fea2c379eb2ac56f012193fb"
+          },
+          "text_tool": "4bd660",
+          "page_image_viewed": true,
+          "observation": "图24珊瑚礁/25金刚鹦鹉，512、CFG1.5；复杂纹理/多鸟。页图展示不同条件下多样性，不提供固定噪声的同类引导消融。"
+        },
+        {
+          "page": 11,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-11.txt",
+            "bytes": 474,
+            "sha256": "11d09e662f1347e502e5db3cd1d5a32cfa78c7e6ea1b16cd0445f601ef438957"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-11.png",
+            "bytes": 1476707,
+            "sha256": "29013caa54e5989c603a5b2ff2c5cee11bd8b6661c1a55472b9aeac919eadef1"
+          },
+          "text_tool": "5bef08",
+          "page_image_viewed": true,
+          "observation": "图26金刚鹦鹉/27狗拉雪橇，256、CFG4；大量小图保留，无法仅凭拼图判断对象关系始终正确。"
+        },
+        {
+          "page": 12,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-12.txt",
+            "bytes": 486,
+            "sha256": "089f36ad23f3c13cae770fa07e6d28bd54118e7312158a67632eb7a59dca131c"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-12.png",
+            "bytes": 1366589,
+            "sha256": "d06d2c0bcca64a5587778288d026cebf8dc8f0c9a357f73e9a3d13c0fbe6b5e3"
+          },
+          "text_tool": "5bef08",
+          "page_image_viewed": true,
+          "observation": "图28北极狐/29红海龟，256、CFG4；雪地和水下背景明显，但无独立真实样本基准供本批量化。"
+        },
+        {
+          "page": 13,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-13.txt",
+            "bytes": 476,
+            "sha256": "83f2d4fab23fde48eab59d580f4f32e076d42b3c3b523e40d45a07ea6d5efaa5"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-13.png",
+            "bytes": 1446209,
+            "sha256": "6ad22786719ca6a20f0e3f0fe0c852c3be749452a505d505c50c4958d6285a45"
+          },
+          "text_tool": "5bef08",
+          "page_image_viewed": true,
+          "observation": "图30金毛/31湖岸，256、CFG2；主体、光照与景物变化。阅读样本不是生成或人工质量评分实验。"
+        },
+        {
+          "page": 14,
+          "status": "full_text_and_page_image_read",
+          "text": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-14.txt",
+            "bytes": 475,
+            "sha256": "d51989a4910bc0bf26efbb90eeab7a0acbb9c97b095023c931f3b06d1cd22194"
+          },
+          "image": {
+            "path": ".references/multimodal-dit/primary-v1/dit-supp/page-14.png",
+            "bytes": 1393070,
+            "sha256": "2ccb5e5cd5bce0d522d668e7bd992245d632c93d641626d3aca40f272c04eb53"
+          },
+          "text_tool": "5bef08",
+          "page_image_viewed": true,
+          "observation": "图32航天飞机/33冰淇淋，256、CFG1.5；发射/停放和盛装形态丰富，不据缩略图声称细节无错。"
+        }
+      ],
+      "count": 14
+    }
+  ],
+  "code": [
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/repo/models.py",
+        "bytes": 14995,
+        "sha256": "1b8031a1340a3d1045c0bdb382334068f5f20e32edf67b3e6aba961ba91846ca"
+      },
+      "git_blob": "c90eeba7b2eee18b40b2128045248795b4b38d91",
+      "observation": "`modulate`用1+scale；两个LN无可学习affine，eps1e-6；六组调制输出全部置零，final modulation与final linear也置零。位置参数requires_grad=false；`unpatchify`文档称NHWC但实际返回NCHW，块内像素顺序p,q,c，不能与输入卷积权重的c,p,q展开混用。只实现adaLN-Zero，不含论文全部四种block。",
+      "status": "full_text_read",
+      "lines": 370
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/repo/train.py",
+        "bytes": 10949,
+        "sha256": "b58b7632563e1485f465f13245335bc665f3c451e9ed62f89405f52ffe0f7c2a"
+      },
+      "git_blob": "7cfee8089bf569cbcdb525b543d93dab3b0a3be8",
+      "observation": "CUDA+NCCL必需；种子依world_size/rank，ImageFolder/中心裁剪/随机翻转，VAE posterior.sample×.18215，uniform t；AdamW/每优化步EMA。DDP用device_ids=[rank]而前面device=rank%本机卡数，原入口描述单节点；不能声称多节点无修改。保存无所有rank RNG/数据游标，也无resume入口。EMA更新包括冻结pos_embed，作者TODO已提醒微小数值漂移。",
+      "status": "full_text_read",
+      "lines": 269
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/repo/sample.py",
+        "bytes": 3269,
+        "sha256": "e82038ecd6d6303208b6a9940705f9c3cd49219f5d76e2caa8d07813d086e2dc"
+      },
+      "git_blob": "a4152afd88980fa2bd1564573153d727adfa84e5",
+      "observation": "CPU可用不代表低成本；默认XL/2权重和VAE自动下载。默认decoder mse/CFG4/250步；永远拼两路，即使CFG1。只给8个固定类别，空类写死1000；扩成自定义类别时须同步。",
+      "status": "full_text_read",
+      "lines": 83
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/repo/sample_ddp.py",
+        "bytes": 7411,
+        "sha256": "ec13a25a6bd8891e480524cb264bcc9c8d9c7eac01cdeb3d46d040c48fa6013e"
+      },
+      "git_blob": "0a6b1ab6fb722990ec862dba66dc2075021e2ac9",
+      "observation": "此处默认ema/CFG1.5，与sample.py不同。仅CFG>1拼两路；按global batch向上取整生成，最后npz取前N。每rank先随机抽z再随机抽类别，world_size改变流；不是固定50/类。量化用clamp(127.5*x+128)后uint8；列表加stack使峰值内存高于裸数组。",
+      "status": "full_text_read",
+      "lines": 166
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/repo/download.py",
+        "bytes": 1713,
+        "sha256": "f9ea211a0fa8f5ad18e3b3059dbcad38d8e6598a308bc0de744758bcb649a857"
+      },
+      "git_blob": "de22d459a3b2a23b130b2b0fedbe9433907e6376",
+      "observation": "两个固定权重名会自动下载；自定义检查点优先取ema。没有发布SHA校验或受控权重反序列化策略；当前只读源，未调用。",
+      "status": "full_text_read",
+      "lines": 50
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/repo/environment.yml",
+        "bytes": 186,
+        "sha256": "e1825669f8e8d121a6d4a8406c63e732ba7fbf07a13f146a9a7a17c51792da3e"
+      },
+      "git_blob": "b5abcab94f68b3309957095f56be989f8daaf19b",
+      "observation": "Python>=3.8、Torch>=1.13、CUDA11.7，但timm/diffusers/accelerate均未锁版本；它不是可复现环境lock。实际采用依赖和权重身份留后续门槛。",
+      "status": "full_text_read",
+      "lines": 13
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/repo/README.md",
+        "bytes": 9303,
+        "sha256": "0da1296e884de4289c8d082ea6213c07f8dc8840016a6a9f112e80054708c831"
+      },
+      "git_blob": "1337ab3468781cd9077f8735af344bef40544216",
+      "observation": "作者说明权重JAX移植，PyTorch FP32重评2.21；训练对照400K且TF32关闭，当前脚本开启TF32。resume/AMP为TODO。外链fast-DiT速度是另一仓库声明，本批未读/未验证，不采用为资源实测。两张README外链样本图片未获取，不记像素阅读。",
+      "status": "full_text_read",
+      "lines": 163
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/repo/LICENSE.txt",
+        "bytes": 19334,
+        "sha256": "7c6858d0e71dc8b858255270ad4b5004e80b5b058bf5bbc408a28430d6ddbf4b"
+      },
+      "git_blob": "a115f899f8d09ef3b1def4a16c7bae1a0bd50fbe",
+      "observation": "全文标题CC BY-NC4.0；记录作者版权/修改标识/来源要求。后续若复用源码保留原许可，不把上游改成项目默认许可；当前只缓存不提交上游实现。",
+      "status": "full_text_read",
+      "lines": 400
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/repo/diffusion/__init__.py",
+        "bytes": 1622,
+        "sha256": "0128da38ee27ab91b78458809f9c50d188d7377b60cc73d3ee777bca8029425d"
+      },
+      "git_blob": "8c536a98da92c4d051458803737661e5ecf974c2",
+      "observation": "默认1000linear、EPSILON、LEARNED_RANGE、MSE。默认不是纯MSE：gaussian实现会额外加vb；未启用rescale_learned_sigmas。",
+      "status": "full_text_read",
+      "lines": 46
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/repo/diffusion/diffusion_utils.py",
+        "bytes": 3189,
+        "sha256": "4bc929a713a1136bd96b5d88605f41707bf484fbabe448b0407764eb21502add"
+      },
+      "git_blob": "e493a6a3ecb91e553a53cc7eadee5cc0d1753060",
+      "observation": "normal_kl、离散Gaussian端点CDF和mean/std语义可核；continuous helper不在实际import路径，且其返回标准化变量log_prob没有减log_scale，不将它作为正确连续密度教材。这里只记录疑点，不扩成无关工具全面审计。",
+      "status": "full_text_read",
+      "lines": 88
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/repo/diffusion/respace.py",
+        "bytes": 5485,
+        "sha256": "9dde1492dd9d03e47caa12c7a7293dd7a5af1a79f3ddb0629f1692d97c856903"
+      },
+      "git_blob": "0a2cc0435d1ace54466585db9043b284973d454e",
+      "observation": "普通字符串250按含端点分段舍入，不等同ddim250整数步长；新beta由相邻保留alpha累积比值构成；WrappedModel把缩短时钟映回原始t。重排时钟和DDIM更新器不是同一选择。",
+      "status": "full_text_read",
+      "lines": 129
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/repo/diffusion/gaussian_diffusion.py",
+        "bytes": 34326,
+        "sha256": "d7d095d98ff4666e565d0a854790992e24cc09a4ac75e8eaae9a4ee186a8887b"
+      },
+      "git_blob": "ccbcefeca4348e2e627d22723b50492c894e66ba",
+      "observation": "训练每样本mean_flat MSE+vb，vb把epsilon输出detach后仍经variance分支传到共享网络，不能称全主干不受vb影响。learned-range值未clamp；零输出v=0对应对数方差中点，不是方差0。t0用离散像素NLL函数处理潜变量，不称为严格连续潜密度下界。p_sample即使t0仍抽噪声再mask；最终alpha_prev=1，与Lab109旧DDIM端点不能混淆。",
+      "status": "full_text_read",
+      "lines": 873
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-dit/primary-v1/repo/run_DiT.ipynb",
+        "bytes": 5222,
+        "sha256": "4d4cb430495eaa7526ff47b5543baf0be67ff1251e44983c137875dcec308607"
+      },
+      "git_blob": "63f511a6aabb85df53e877820ed618c621fde849",
+      "observation": "4 markdown/3 code完整读取，所有代码无执行计数、无保存输出图。克隆main与pip upgrade不锁版本；slider允许采样0但下游不是有效零步生成。它是采样教程，不是训练课/配套练习；本批不执行。",
+      "status": "all_markdown_code_and_saved_output_fields_read",
+      "cells": 7,
+      "markdown_cells": 4,
+      "code_cells": 3,
+      "saved_outputs": 0,
+      "executed_in_this_run": false,
+      "tool": "e73690"
+    }
+  ],
+  "summary": {
+    "pdf_pages_read": 25,
+    "full_text_files": 12,
+    "full_text_lines": 2650,
+    "notebook_cells": 7
+  },
+  "excluded": [
+    "timestep_sampler.py",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "README external sample images",
+    "timm/diffusers dependencies",
+    "weights",
+    "datasets",
+    "linked papers"
+  ],
+  "datawhale": {
+    "new_full_read_credit": false,
+    "prior_record": "research/reading/language-batch11o.jsonl",
+    "revisited_source_lines": [
+      548,
+      567
+    ],
+    "remote_images_viewed": false
+  },
+  "execution_evidence": "research/dit-execution-check-v1.json",
+  "full_models_run": false,
+  "weights_downloaded": false
+}

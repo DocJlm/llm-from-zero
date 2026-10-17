@@ -2597,3 +2597,12 @@ d6571d/bf1cc9/0fc7a1/faed36复读1—3节51小节，修3.9误差相等措辞，�
 e30c39确认全站构建exit0，命令344.65秒，保留chunk提示。84c90c布局5项/76横滚、8782f9交互9项、06dac7阅读5项、9cf7a8搜索3项、5f5741目录9项均通过且诊断空；24图全部已看。ef5e6b关闭独立预览浏览器/Node23888，012b0a主动停止exit1；f1d35b PRIVATE。本轮无新模型/上游全文/Datawhale信用/代理或云费，B163/C35/D250与runtimefalse不变。
 
 接收latent-image-formal-acceptance-v1.json，候选仅更新维护注记，所有旧失败保留。下一步1614起DiT/flow matching及剩余多模态/17编/家族/原文/Datawhale；全书未完成未公开，Goal active，持续私有commit/push。
+
+
+## 2026-10-18：1614 DiT阅读、第一节与Lab110有限起步
+
+父757218ce1aad7dbd14bc030336501118c3437ce3，上一正式1613轮为progress。DiT ICCV11页/supp14页全部文字+页图、固定ed81ce2的12文本2650行与Notebook7单元实际读取；逐页/逐文件观察、来源SHA与未读边界单独落盘。两获取manifest保留历史状态，不把下载当阅读；旧Datawhale只回读20行，无新增通读。
+
+第一节12小节候选17628B/SHAeaf97ee3af15866df2ea772cbf96a5e55962c8cb301c56b4490cc9490e3eb58d，aaa2ef/233296作者复读，068ba3严格77公式/13显示式/两表/4来源通过。Lab110 fad213标准库8组与064309固定扩散辅助代码CPU5组首次通过；模型/权重/数据/GPU执行0，B/C/D完整规格仍待。本批新增阅读和算术，不是原历史环境复现或正式1614验收。
+
+接收dit-intake-acceptance-v1.json；d8d379核PRIVATE。下一步核timm依赖并写第2—4节/原创输入，继续余章与完整设计、答案/交互/正式验收；flow另篇及全书剩余范围保持。旧章节/失败/计划不变，目录238+7；无新浏览器服务或代理。持续私有commit/push，Goal active。

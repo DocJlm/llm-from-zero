@@ -1,21 +1,19 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1613正式章节完成）**：Goal active。父254ecd8e6fb6179667c92b875a36a2c57e13cb02，1bec68洁净，上一六交互轮为progress。接收research/latent-image-formal-acceptance-v1.json。整书未完成/未公开。
+> **最新续作定位（2026-10-18，1614 DiT起步）**：Goal active；父757218ce1aad7dbd14bc030336501118c3437ce3。1613已完成，本批读DiT并完成第一节，属于progress。接收research/dit-intake-acceptance-v1.json；整书未完成/未公开。
 >
-> **下一步推进1614起的DiT/flow matching及后续多模态**：先看curriculum-multimodal与已有研究/Datawhale记录，按知识负载确定篇章及Lab110起的完整设计，再采用一手论文/源码制作；不重做1613或重跑旧算例。图像/视频生成、统一多模态、17编、家族专题、论文博客带读、Datawhale逐篇真实阅读和首版公开仍全部保留。默认无权重/图集下载、完整训练/GPU费用。
+> **下一步直接继续1614**：核定timm的PatchEmbed/Attention/Mlp实际依赖源码，推进第2—4节及原创小任务，再后半章、Lab110 B/C/D完整设计、六答案/六交互/全章复读/正式站点验收。不要重读本批25页或重跑已有13组检查来增加次数。flow matching分后续单元，视频生成、统一多模态、17编、家族、论文博客、Datawhale逐篇阅读与完整首版公开全部保留。
 >
-> 正式docs/zh-cn/course/16-multimodal/latent-image-generation.md：8节141主小节+6完整答案+6解析交互，189535B/SHAb300c6d3272366c667cedea2312ebc7cfc9f4260d08574f5fa8835bbffa54d51。92b16d严格静态768公式/154显示/11表/38来源；formal由候选只移除制作注记，候选本轮末尾只更新维护状态。1612仅新增related，旧整文件SHA对应增加前；本批新身份168284B/SHA5c12bce8c647100f1f9fe592e04790d8febef2b134dbb1f0685ae178c09faa96。正式目录238内容+7导航。
+> 候选research/reading/multimodal-dit-course-candidate.md第一节12小节，17628B/SHAeaf97ee3af15866df2ea772cbf96a5e55962c8cb301c56b4490cc9490e3eb58d；aaa2ef/233296作者复读，068ba3严格77公式/13显示式/2表/4来源通过。只有第一节，没有正式1614；正式目录仍238内容+7导航。八节/六题/Lab110合同见multimodal-dit-intake-v1.md。
 >
-> 作者全章复读在reading/multimodal-latent-image-author-review-full-v1.json，前三节片段SHA保持，a58ad3/9ba711/b331ee/2e4ab5/71eafb/fcc2f3/b68190读4—8与六答案。只补4.12交互另一组K/V说明、5.10 s对应γ与练习5用词、来源状态；没有新上游/Datawhale信用或独立审阅。1503—1514独立审阅11发现早已关闭，不重派、不扩16xx授权。
+> DiT正式ICCV11页+supp14页全部文字/页图已读；12文本2650行+Notebook7单元实际读，1ff9cf ledger。源ed81ce2229091fd4ecc9a223645f95cf379d582b，.references/multimodal-dit/primary-v1缓存不提交；两获取manifest保留acquired_not_read历史状态，当前阅读看新ledger。timm/diffusers依赖/weights/data/未采用timestep_sampler/README两图未读或未下载；Notebook输出空，未执行。Datawhale只是旧diy-llm9章记录与548–567行回看，无新增全文信用。
 >
-> e30c39全站构建exit0，命令344.65秒，原chunk提示保留。output/playwright/latent1613-formal：84c90c布局5项/76实际横滚，8782f9交互9项含六JSON剪贴板，06dac7阅读5项含22px/收藏刷新/scrollY20000恢复/进度键盘回顶/1612往返/Lab109链接，9cf7a8搜索3项含正文“第三个键”跳4.12，5f5741目录9项全部通过。24张实际视口截图均已审，所有诊断空。ef5e6b关闭浏览器latent1613formal并核命令停预览Node23888，012b0aexit1来自主动停止，无后台预览。
+> Lab110 a_foundations.py标准库8组首次通过fad213；check-dit-execution-v1.py固定辅助代码5组CPU通过064309，Torch2.9.1+cpu/NP1.26.4/Python3.13.7，非原历史环境复现。没有DiT/VAE实例、训练、生成图或GPU。ordinary250末999对ddim250末996；零方差参数是几何平均；vb detach只针对epsilon叶输出；t0抽噪再mask；离散端点不等于连续潜密度。源probe小数值见独立报告；完整B/C/D尚未冻结。
 >
-> 六交互源组件26986B/SHA4f6a1bac17aa016c84ffc4473c66ea2330f151fe4f92d6bb02ed71f9cdded941，旧局部Node11组/控件30项/图审15图保持，不重复计。Lab109 A121旧检查、材料11、B18、C修正15、D23均有限；旧C浮点初失败/获取422、局部favicon与End横滚失败保持。完整实验执行器未实现，用户要求以设计交付，不将模型未运行误记为本章未接入。
+> 原论文/code区别已记录：只有前三潜通道CFG，ft-MSE分析与ft-EMA最终成绩，作者JAX/TPU与PyTorch移植，final head0与identity block不同，variance值未clamp，原训练无完整resume/AMP、EMA仍更新冻结位置。原始code许可证CC BY-NC4.0，未提交上游实现；flow/SiT等没有冒记阅读。
 >
-> Lab109 B163/C35/D250全not_started/actual_results=null，D runtimefalse、C门槛定义已闭合但实际未过。D53配置、21个B别名去重；222000完整登记含B99000、新123000，诊断12584均预算。原创384图216/72/96，缓存CPU FP32/batch1/KL存μℓ再抽；global24。C推理50k/13000规范批，数组52019200000B/空间预留58294861824B是预算。
+> 1613正式latent-image-generation.md保持189535B/SHAb300c6d3272366c667cedea2312ebc7cfc9f4260d08574f5fa8835bbffa54d51，8节141主小节/6答案/6交互，旧768公式/154显示与构建/24图/搜索收藏等验收见latent-image-formal-acceptance-v1.json。本批不重复网站构建；无新浏览器/预览进程。1503–1514独立审阅11发现已关闭，本批不重派、不扩16xx授权。
 >
-> 新建B/C指标环境按ENVIRONMENT_ADDENDUM用Python3.12系列/NumPy1.26.4，实际patch/wheel待门槛；旧3.13.7有限报告保持，C历史3.8.5/Torch1.7未验证。cin256-v2 f4/64²3/VQ8192×3/context512/classes1001，权重仅HEAD1827378153B，正文0/SHA未知，无真实图集/特征器权重。Lab108 B60/C28/D102全未启动/runtimefalse，旧Gloo与1612网页失败保持。
->
-> f1d35b核PRIVATE，每批持续commit/push；全书完整验收后才公开仓库/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
+> Lab109 B163/C35/D250、Lab108 B60/C28/D102均not_started/actual_results=null/runtimefalse；旧失败与所有证据保持。默认无权重/图集下载、完整训练/GPU费用。d8d379核PRIVATE，每批持续commit/push；首版完整验收后才公开仓库与Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下方保留历史迁移记录。
 

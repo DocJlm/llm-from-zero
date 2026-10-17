@@ -1,0 +1,139 @@
+{
+  "started_at": "2026-10-17T21:58:28.960067+00:00",
+  "scope": "CPU fixed tensors and schedules from pinned diffusion helpers, not full model reproduction",
+  "commit": "ed81ce2229091fd4ecc9a223645f95cf379d582b",
+  "python": "3.13.7",
+  "sources": [
+    {
+      "path": ".references/multimodal-dit/primary-v1/repo/diffusion/__init__.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/DiT/ed81ce2229091fd4ecc9a223645f95cf379d582b/diffusion/__init__.py",
+      "bytes": 1622,
+      "sha256": "0128da38ee27ab91b78458809f9c50d188d7377b60cc73d3ee777bca8029425d",
+      "git_blob": "8c536a98da92c4d051458803737661e5ecf974c2",
+      "reading_state": "acquired_not_read"
+    },
+    {
+      "path": ".references/multimodal-dit/primary-v1/repo/diffusion/diffusion_utils.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/DiT/ed81ce2229091fd4ecc9a223645f95cf379d582b/diffusion/diffusion_utils.py",
+      "bytes": 3189,
+      "sha256": "4bc929a713a1136bd96b5d88605f41707bf484fbabe448b0407764eb21502add",
+      "git_blob": "e493a6a3ecb91e553a53cc7eadee5cc0d1753060",
+      "reading_state": "acquired_not_read"
+    },
+    {
+      "path": ".references/multimodal-dit/primary-v1/repo/diffusion/gaussian_diffusion.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/DiT/ed81ce2229091fd4ecc9a223645f95cf379d582b/diffusion/gaussian_diffusion.py",
+      "bytes": 34326,
+      "sha256": "d7d095d98ff4666e565d0a854790992e24cc09a4ac75e8eaae9a4ee186a8887b",
+      "git_blob": "ccbcefeca4348e2e627d22723b50492c894e66ba",
+      "reading_state": "acquired_not_read"
+    },
+    {
+      "path": ".references/multimodal-dit/primary-v1/repo/diffusion/respace.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/DiT/ed81ce2229091fd4ecc9a223645f95cf379d582b/diffusion/respace.py",
+      "bytes": 5485,
+      "sha256": "9dde1492dd9d03e47caa12c7a7293dd7a5af1a79f3ddb0629f1692d97c856903",
+      "git_blob": "0a2cc0435d1ace54466585db9043b284973d454e",
+      "reading_state": "acquired_not_read"
+    }
+  ],
+  "checks": [
+    {
+      "name": "respacing_preserves_alpha_but_differs_from_ddim_indices",
+      "passed": true,
+      "result": {
+        "ordinary_first": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20,
+          24,
+          28
+        ],
+        "ordinary_last": [
+          971,
+          975,
+          979,
+          983,
+          987,
+          991,
+          995,
+          999
+        ],
+        "ddim_first": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20,
+          24,
+          28
+        ],
+        "ddim_last": [
+          968,
+          972,
+          976,
+          980,
+          984,
+          988,
+          992,
+          996
+        ],
+        "max_alpha_error": 5.421010862427522e-20,
+        "map_sha256": "7f97d5d99bddbe14aa5277b58bf5353371a765e288252a4fe4c38092bdc88355"
+      }
+    },
+    {
+      "name": "zero_head_parameter_is_positive_geometric_variance",
+      "passed": true,
+      "result": {
+        "t": 5,
+        "actual": 0.00017605529865249991,
+        "expected": 0.00017605535991495672
+      }
+    },
+    {
+      "name": "hybrid_loss_detaches_epsilon_for_vb_only",
+      "passed": true,
+      "result": {
+        "loss": 0.46428370475769043,
+        "mse": 0.38777780532836914,
+        "vb": 0.07650589942932129,
+        "vb_epsilon_grad_nonzero": 0,
+        "vb_variance_grad_nonzero": 16,
+        "scope": "leaf-output gradients; shared-backbone gradients are not asserted zero"
+      }
+    },
+    {
+      "name": "last_ddpm_step_masks_noise_but_consumes_rng",
+      "passed": true,
+      "result": {
+        "equal_mean": true,
+        "rng_changed": true
+      }
+    },
+    {
+      "name": "discretized_endpoint_is_not_continuous_latent_log_density",
+      "passed": true,
+      "result": {
+        "x": 2,
+        "mean": 2,
+        "sigma": 1,
+        "discretized": -0.6900230646133423,
+        "continuous": -0.9189385175704956,
+        "t0_loss_finite": true,
+        "scope": "semantic counterexample, not an upstream patch"
+      }
+    }
+  ],
+  "model_runs": 0,
+  "gpu_used": false,
+  "weight_downloads": 0,
+  "torch": "2.9.1+cpu",
+  "numpy": "1.26.4",
+  "passed": true,
+  "finished_at": "2026-10-17T21:58:38.984959+00:00"
+}
