@@ -1,21 +1,17 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17，1612正式整合）**：Goal active。父78be037b51a4371befce092dfa5a9847c79e4cc7，3d8e02洁净，上轮历史补读为progress。正式1612已接入并通过本地整页检查，237内容+7导航仍只是整书阶段覆盖。
+> **最新续作定位（2026-10-18，1613潜表示起步）**：Goal active。父ff5cf679500ff14726ecd368a3e4d87be428a8f9，199f73初始洁净，上轮1612正式整合为progress。最新接收research/latent-image-intake-acceptance-v1.json。本轮只是新章研究起步，正式目录保持237内容+7导航，整书未完成/未公开。
 >
-> **下一步**读research/image-diffusion-formal-acceptance-v1.json和reading/multimodal-image-diffusion-course-root-review-v1.md、multimodal-image-diffusion-formal-browser-v1.md。按知识依赖进入潜表示、条件图像生成/CFG、LDM/DiT与流匹配（1613起顺延，curriculum旧v1编号仅为历史设计）；先查已有实际阅读与缺口，再一手来源/推导/完整实验设计。图像视频生成、统一多模态、第17编、模型家族、带读、相关Datawhale真实逐篇阅读和完整首版公开范围均保留。不要为“交付完整设计”默认跑全训练或下载权重/图集/租GPU。
+> **下一步**先读research/reading/multimodal-latent-image-intake-v1.md、multimodal-latent-image-ldm-v1.md及ledger、multimodal-latent-image-foundations-v1.md。固定来源见research/manifests/multimodal-latent-image-primary-v1.json，缓存.references/multimodal-latent-image/primary-v1/。75页已获取，其中LDM正式12+补充35共47页图文全读；VAE14与CFG14仍正文未读，作者代码未读未运行。不要重取/重渲染或把下载算已读。先实际读VAE/CFG，再核采用VQ/感知-对抗表示原文及LDM最小源码路径。
 >
-> 正式docs/zh-cn/course/16-multimodal/image-diffusion.md：168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，八节109主小节/六解答/七交互。候选168719B/SHAa24f1b319b72c93eee9eab67ff364bcd6955680e5ee868f6fd4ce335c5793591，正式仅去制作注。作者逐段全文复读八节/六题/元数据，工具见root-review；修6.4为窗口开始清零一次、各微批累加、末端unscale/clip/step，未修改旧D设计。未作新代理独立审阅。
+> LDM逐页记录已区分原始学习的文本条件编码器与后来的SD CLIP、VQ量化前连续潜变量、标量尺度与有效SNR、重建/生成/条件遵循和实际成本。Q/K/V尺寸、t=1正方差边界、引导Eq16正负号、88×8潜形状及表18算术疑点如实记录；独立数学结论不冒充已核作者代码。旧Datawhale仅复核相关旧观察，无新增通读信用，引用清单不算所引论文已读。
 >
-> f56a37严格静态609公式/129显示式/23表/38来源/七组件零warning。初构建275.83秒，最终307.57秒exit0（4e3670），旧大chunk提示保留。正式长文桌面1440×1000/手机390×844，609公式在六答案展开后全正尺寸，75条实际键盘横移，七交互操作和复制/复位、22px字号、收藏刷新、scrollY20000恢复、进度Enter回顶、1611往返/回链、Lab108链接、标题与“窗口开始前”正文搜索及6.4跳转均通过。
+> 8b4f54首次24项有限确定性检查全部通过；research/check-latent-image-foundations-v1.py与结果latent-image-foundations-check-v1.json已冻结，不重跑来增证据。它们核64/48/12比、重建/先验反例、缩放/SNR、内点后验/先验KL、注意力小矩阵和观测引导方向，无模型/训练实测。1613八节、六题和Lab109 A/B/C/D只是起步合同；尚无候选/正式正文、交互、Lab109目录或完整规格。按原文→正文/完整设计→必要检查→交互/整页验收推进。
 >
-> 手机同页目录原失败d8b98f保留，017868确认去hash后aria-expanded仍true。VitePress2.0.0-alpha.16默认只watch route.path；本项目Layout.vue使用锁定内部useSidebarControl，仅补同origin/path/query、非修饰键自窗口侧栏链接close，保留router动作，键盘返焦。包未升级，node_modules未改，升级时复查此接口。最终九项回归a38600覆盖同页鼠标/Enter/锚点、跨页往返、焦点和页面控件/尺寸；诊断为空。首修补截图碰到动画，补拍探针先误取已移除遮罩的style失败（83b813保留），25a021/e94cb3最终确认right=0/遮罩已移除并拍稳定图。22截图实际看，原失败/动画图单列。浏览器diffusion1612full/final及两次预览均按shutdown.json停止，无需等待旧进程。
+> 正式1612见research/image-diffusion-formal-acceptance-v1.json：docs/zh-cn/course/16-multimodal/image-diffusion.md仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，八节109主小节/六答案/七交互，609公式/129显示式。上一轮最终构建307.57秒和本地整页/搜索/收藏/恢复/移动验收已通过；手机同页侧栏修补与原失败均保留。浏览器与预览已停止，本轮未改docs/labs或重跑构建。1611只在上一轮加related，当前166405B/SHAe9c72f3635e2348679874c2308fb32f22afb134ea00bcfb25a7f6db292440328。
 >
-> 1611正文保持，仅新增related回链；整文件现166405B/SHAe9c72f3635e2348679874c2308fb32f22afb134ea00bcfb25a7f6db292440328，旧166378B哈希对应回链前验收。catalog仅新增1612并更新1611关系。Lab108 README转正式入口。七组件仍29366B/SHA0e8d169d74cd3ea3a2953132da98c4d265f80e5895dc6661528353e49f4b007b，未重跑旧逻辑单测/模型程序。
+> Lab108 A/B/C/D冻结产物与原失败保持，B60/C28/D102完整作业未启动，C runtime_satisfied=false；C仅既有随机初始化CPU前向，不是公开权重/完整训练。Lab106/107（含原Gloo失败）及旧有限检查不重跑；Lab107 D114未执行。其余阅读缺口如Qwen3-VL20/42页、原diffusion_utils.py未读、2019/2021外部补充未读，保持各自台账边界。
 >
-> 历史阅读保持三篇/四PDF/40页：2015正式10+补充7、2019正式13、2021正式10；2019/2021外部补充未读，作者代码未读未运行。2015条件扰动疑点不采用，2021Eq12变量错误独立反解。两旧Datawhale训练9+评价7附件位置、15不同PNG已看，评价只见1—21/24—30行；旧正文cookbook08、utilities cookbook10/primary-crosscheck，不重复记已读。不把配图当运行证据。
->
-> Lab108 A/B/C/D冻结产物/原失败保持：B60/C28/D102作业未启动，C gate定义已解但runtime_satisfied=false。C一次随机初始化CPU前向/18库检查，非公开权重/完整采样/训练；D40项声明算术、九训练别名去重。新C环境按CPython3.12配方，旧3.13.7/NumPy1.26.4只记旧观察。不要重跑旧A/结构/DDIM/评价/B材料/C/D，或Lab106/107（含Gloo失败）；Lab107 D114未执行。Qwen3-VL20/42页、原diffusion_utils.py未读等其余缺口保持。
->
-> 持续私有commit/push；完整首版验收后才公开仓库/Pages。无新代理、模型训练、GPU/云费、权重/图集或公开。本章本地验收不等全书完成。HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+> DiT/flow、图像视频生成、统一多模态与综合项目按知识负载从1614起顺延；旧curriculum v1编号仅是历史设计，不删任何范围。第17编、模型家族、论文/博客带读、相关Datawhale真实逐篇阅读及完整首版公开仍全部保留。没有新代理、模型训练、权重/图集/GPU/云费或公开；不要把1503—1514的旧代理授权扩到16xx。持续私有commit/push，完整首版验收后才公开仓库与Pages。HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下方保留历史迁移记录。
 

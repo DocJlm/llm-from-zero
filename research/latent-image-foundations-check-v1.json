@@ -1,0 +1,285 @@
+{
+  "created_at": "2026-10-17T16:05:16.779997+00:00",
+  "scope": "Original finite deterministic arithmetic; no model inference/training or author-code execution",
+  "checks": [
+    {
+      "name": "spatial-sites",
+      "observed": 64.0,
+      "expected": 64,
+      "passed": true,
+      "meaning": "f=8 reduces spatial sites by 64"
+    },
+    {
+      "name": "scalar-count",
+      "observed": 48.0,
+      "expected": 48,
+      "passed": true,
+      "meaning": "RGB to four latent channels changes the ratio"
+    },
+    {
+      "name": "raw-f32-memory",
+      "observed": [
+        3145728,
+        65536
+      ],
+      "expected": [
+        3145728,
+        65536
+      ],
+      "passed": true,
+      "meaning": "Only contiguous element payload; no activations or allocator overhead"
+    },
+    {
+      "name": "u8-input-vs-f32-latent",
+      "observed": 12.0,
+      "expected": 12,
+      "passed": true,
+      "meaning": "Raw payload ratio changes with dtype; neither side is a PNG/JPEG file"
+    },
+    {
+      "name": "encoder-collision",
+      "observed": [
+        0.0,
+        0.0
+      ],
+      "expected": [
+        0,
+        0
+      ],
+      "passed": true,
+      "meaning": "Two distinct examples are mapped to one latent"
+    },
+    {
+      "name": "collision-reconstruction",
+      "observed": [
+        1.0,
+        1.0
+      ],
+      "expected": [
+        1,
+        1
+      ],
+      "passed": true,
+      "meaning": "This deterministic decoder cannot recover both originals"
+    },
+    {
+      "name": "perfect-reconstruction-bad-prior",
+      "observed": [
+        0.0,
+        0.5
+      ],
+      "expected": [
+        0,
+        0.5
+      ],
+      "passed": true,
+      "meaning": "Identity AE plus a point-mass prior: zero reconstruction error but half the finite modes covered"
+    },
+    {
+      "name": "divide-std-not-center",
+      "observed": [
+        2.0,
+        1.0
+      ],
+      "expected": [
+        2,
+        1
+      ],
+      "passed": true,
+      "meaning": "LDM F equation divides by a pooled standard deviation; it does not subtract mean"
+    },
+    {
+      "name": "effective-snr-scale",
+      "observed": [
+        3.5555555555555562,
+        32.00000000000001,
+        9.0
+      ],
+      "expected": [
+        3.5555555555555554,
+        32,
+        9
+      ],
+      "passed": true,
+      "meaning": "Multiplying latent by three multiplies signal variance/SNR by nine"
+    },
+    {
+      "name": "posterior-interior",
+      "observed": [
+        0.43750000000000006,
+        0.24609375,
+        0.42187499999999994,
+        0.5468750000000001
+      ],
+      "expected": [
+        0.4375,
+        0.24609375,
+        0.421875,
+        0.546875
+      ],
+      "passed": true,
+      "meaning": "Positive-variance s<t interval; alpha is cumulative amplitude"
+    },
+    {
+      "name": "snr-x0-weight",
+      "observed": 0.6076388888888891,
+      "expected": 0.6076388888888888,
+      "passed": true,
+      "meaning": "Mean Gaussian KL gives the x0 squared-error coefficient"
+    },
+    {
+      "name": "snr-equivalent-expression",
+      "observed": 0.6076388888888891,
+      "expected": 0.6076388888888888,
+      "passed": true,
+      "meaning": "Independent SNR difference agrees for an interior interval"
+    },
+    {
+      "name": "kl-vs-reconstruction",
+      "observed": 0.38888888888888895,
+      "expected": 0.3888888888888889,
+      "passed": true,
+      "meaning": "Direct density KL equals 175/288 times the squared error 0.64"
+    },
+    {
+      "name": "boundary-is-not-interior",
+      "observed": true,
+      "expected": true,
+      "passed": true,
+      "meaning": "sigma_0=0 must not be treated as positive-variance Gaussian KL"
+    },
+    {
+      "name": "prior-not-only-snr",
+      "observed": 0.72,
+      "expected": 0.72,
+      "passed": true,
+      "meaning": "Same alpha/sigma/dimension, different x0 norms change terminal KL"
+    },
+    {
+      "name": "cross-attention-shapes",
+      "observed": [
+        2,
+        3,
+        2,
+        2
+      ],
+      "expected": [
+        2,
+        3,
+        2,
+        2
+      ],
+      "passed": true,
+      "meaning": "Two image queries attend to three condition positions and return two image-position outputs"
+    },
+    {
+      "name": "cross-attention-row-normalization",
+      "observed": [
+        1.0,
+        1.0
+      ],
+      "expected": [
+        1,
+        1
+      ],
+      "passed": true,
+      "meaning": "Softmax normalizes over condition positions"
+    },
+    {
+      "name": "cross-attention-values",
+      "observed": [
+        [
+          1.2033362780393577,
+          0.7966637219606423
+        ],
+        [
+          0.7966637219606423,
+          1.2033362780393577
+        ]
+      ],
+      "expected": [
+        [
+          1.2033362780393577,
+          0.7966637219606423
+        ],
+        [
+          0.7966637219606423,
+          1.2033362780393577
+        ]
+      ],
+      "passed": true,
+      "meaning": "Independent scalar expansion verifies weighted values"
+    },
+    {
+      "name": "wrong-query-width-rejected",
+      "observed": true,
+      "expected": true,
+      "passed": true,
+      "meaning": "A 2-wide image feature cannot use a 3-row query projection"
+    },
+    {
+      "name": "score-to-epsilon-sign",
+      "observed": [
+        -0.65,
+        1.15
+      ],
+      "expected": [
+        -0.65,
+        1.15
+      ],
+      "passed": true,
+      "meaning": "Bayes score increment versus printed plus sign in LDM supplemental Eq16"
+    },
+    {
+      "name": "guidance-conditional-gradient",
+      "observed": 1.5,
+      "expected": 1.5,
+      "passed": true,
+      "meaning": "Gradient of negative half squared observation residual, including dx0/dzt=1/alpha"
+    },
+    {
+      "name": "guidance-x0-movement",
+      "observed": [
+        0.4375,
+        1.1125,
+        -0.2375
+      ],
+      "expected": [
+        0.4375,
+        1.1125,
+        -0.2375
+      ],
+      "passed": true,
+      "meaning": "Under the stated simple predictor only, corrected sign moves toward the target"
+    },
+    {
+      "name": "guidance-residual-direction",
+      "observed": [
+        0.72,
+        0.1378125,
+        1.7578125
+      ],
+      "expected": [
+        0.72,
+        0.1378125,
+        1.7578125
+      ],
+      "passed": true,
+      "meaning": "Finite counterexample, not a guarantee that arbitrary large guidance decreases nonlinear image loss"
+    },
+    {
+      "name": "guidance-gradient-finite-difference",
+      "observed": 1.4999999999987246,
+      "expected": 1.5,
+      "passed": true,
+      "meaning": "Central difference of the scalar quadratic objective"
+    }
+  ],
+  "passed": true,
+  "source": {
+    "path": "research/check-latent-image-foundations-v1.py",
+    "bytes": 8953,
+    "sha256": "4cfc05b2306c16f2637128aed56f3dc048b544cf7f139ed99fb7069af587144e"
+  },
+  "check_count": 24
+}

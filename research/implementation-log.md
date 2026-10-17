@@ -2409,3 +2409,18 @@ a08596确认PRIVATE/main。接收image-diffusion-history-acceptance-v1.json；B6
 详情reading/multimodal-image-diffusion-course-root-review-v1.md与multimodal-image-diffusion-formal-browser-v1.md，接收image-diffusion-formal-acceptance-v1.json。浏览器diffusion1612full和预览已关闭。本轮无新模型训练/数据权重/GPU/费用/公开或新代理，B60/C28/D102与C运行门槛false保持。
 
 下一单元按依赖推进潜表示/条件图像生成与流匹配（顺延1613起），保留图像视频生成、统一多模态、第17编、模型家族、原文带读、相关Datawhale逐篇阅读和完整首版公开范围。旧v1编号是历史设计，不回写旧验收。Goal active，持续私有commit/push，首版完整后才公开。
+
+
+## 2026-10-18：1613潜表示起步、LDM逐页阅读与24项有限核对
+
+父ff5cf679500ff14726ecd368a3e4d87be428a8f9，199f73初始洁净，上轮1612正式整合为progress。按完整多模态方案进入潜表示与条件生成，不把旧curriculum一行的负载挤成概述；DiT/flow、图像视频生成、统一多模态及后续全书范围均保留。
+
+取得固定LDM正式12+补充35、VAE14、CFG14共75页，仅LDM47页现已全部实际读文字和页图。47条逐页观察、PDF/逐页文本/PNG身份与真实未读范围见reading/multimodal-latent-image-ldm-v1.md及ledger；VAE/CFG28页仍取得未读，LDM作者代码未读未运行。引用清单不扩增所引论文信用，旧Datawhale仅读回相关观察，不新增全文信用。先前一批图片/文本返回截断，未按该批算已读，已分批补看。
+
+主要教学发现：重建质量不同于生成先验；VQ-LDM在量化前连续z扩散；原始文本条件编码器不是后续SD CLIP；尺度改变有效SNR。原文Q/K/V尺寸、t=1高斯KL边界、Eq16引导符号、88×8形状与表18数值不一致分别记录，数学采用点独立推导，其余待源码核实，不把印刷问题当已发现代码缺陷。
+
+8b4f54首次24项确定性检查通过：空间/标量/字节比64/48/12，重建碰撞与坏先验反例，非零均值缩放/SNR，内点后验与终端KL，交叉注意力形状/数值及观测梯度引导方向。完整推导见reading/multimodal-latent-image-foundations-v1.md，结果latent-image-foundations-check-v1.json；无模型前向/训练/实际硬件测量。
+
+reading/multimodal-latent-image-intake-v1.md写明八节正文合同、六题范围与Lab109 A/B/C/D起步设计。尚无1613候选/正式页、交互或Lab109目录/冻结规格，不增加正式目录数。正式1612与Lab108全部文件保持，无新构建/浏览器，也不重跑旧实验。Lab108 B60/C28/D102全未启动、C实际门槛false不变。
+
+接收latent-image-intake-acceptance-v1.json。下一步实际读VAE/CFG并核采用VQ/表示损失原文与LDM最小代码路径，再完整正文、答案、实验设计、交互与本地验收。无新代理、权重/数据集/GPU/云费/公开，持续私有commit/push。第17编、家族、精读、相关Datawhale及完整首版公开不缩，Goal active。
