@@ -1,19 +1,19 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1613第四节）**：Goal active。父fd3d5a8507ebaee3dcedde9124cf51d939e34999，e011c8洁净且HEAD=origin/main，上轮第三节为progress。最新接收research/latent-image-section4-acceptance-v1.json；前四节68小节，正式仍237内容+7导航，整书未完成/未公开。
+> **最新续作定位（2026-10-18，1613第五节）**：Goal active。父b60dfb30905906c286798588f8ade5e10c61550f；9147a3核HEAD和续作采集，上轮第四节为progress。最新接收research/latent-image-section5-acceptance-v1.json。候选前五节89小节；正式仍237内容+7导航，整书未完成/未公开。
 >
-> **下一步**读research/reading/multimodal-latent-image-condition-code-v1.md及ledger、course-candidate和intake。推进第5节classifier/CFG/观测引导：先核实际采用一手资料及代码，CFG14/LDM47页旧全文不要重复计；再查实际训练入口/数据预处理及空条件训练来源。固定LDM a506df5756472e2ebaf9078affdde2c4f1502cd4缓存implementation-v1/ldm/，还未读README362、setup13、main741及taming/models/vqgan404。模型/条件/EMA/调度已读，不要重新下载或冒称所有运行依赖都验证。
+> **下一步**读research/reading/multimodal-latent-image-guidance-v1.md及ledger、course-candidate和intake，继续核LDM main741/setup13、数据预处理、taming/models/vqgan404的采用路径和空条件训练来源，再第6—8节实现/评价/完整实验设计。固定LDM仍a506df5756472e2ebaf9078affdde2c4f1502cd4；README362已读文字，外链图/GIF未全部查看，不再当未读全文。模型/条件/EMA/调度/引导采用源码已读，按ledger去重，不重下论文或权重。
 >
-> 本轮AE model.py835、openaimodel.py961完整已读；新增condition-deps-v1缓存中x_transformer641/EMA76/lr_scheduler98亦完整已读，共2611行。33fdac取得3文件并核Git blob/SHA256，清单research/manifests/multimodal-latent-image-condition-deps-v1.json。原获取批次累计30/34已读、新依赖3/3已读。上轮6源码2581/3配置230、再前13源码2289/6说明许可331和LPIPS14页保持；原attention261/encoders202只沿用，不重计。旧LDM47/VAE14/CFG14/VQ47图文已读，Datawhale本轮无新增。
+> 本批ADM正式15+补充30共45页全部文本/页图、79引文/checklist已读。缓存guidance-v1，采集49c13f→e6f6f6终态，15源文件；guided-diffusion固定22e0df8183507e13a7813f8d38d51b072ca1e67c。8源码2375行，新增README/许可197行及旧LDM README362行；类别Notebook13单元全部文字/代码/保存输出和唯一图已看，历史2022/K80/37秒不当本轮执行。原批31/34、条件依赖3/3、引导11/11已读；Datawhale新增0。旧LDM47/VAE14/CFG14/VQ47/LPIPS14页等不重复计。
 >
-> dbb8d3首次7项通过，research/check-latent-image-conditioning-v1.py及latent-image-conditioning-check-v1.json冻结：手工Q/K/V经原CrossAttention输出(0,.8)/(-.2,1.2)；配对排列/先词序再位置差异；部分遮罩重归一化、全False输出(0,1)；单类别M1值分支仍有梯度；一个32通道两位置SpatialTransformer组件零投影恒等及原checkpoint反向；Wrapper三分支形状。无完整UNet/文本模型/预训练权重/优化器步/训练。沿用已固定einops0.3.0隔离wheel，无新安装；旧24/27/28/10/10项与Lab108不重跑。
+> dc1e5e首次7项CPU通过，research/check-latent-image-guidance-v1.py及latent-image-guidance-check-v1.json冻结：标签归一化梯度.5/.2、原cond_fn局部求导与batch求和、均值引导.035714对改分数后验均值.111803、clip后1.16499、两类respacing/容量拒绝、去噪器分类器原时间一致、观测完整梯度2.28与停止epsilon3.0。标量断言有requires_grad转float警告，原件保留；未训练/加载完整模型、无优化器步或权重图集。旧24/27/28/10/10/7与Lab108不重跑。
 >
-> 第四节17小节完成，候选前四节68小节86046B/SHA911daa035a943e084dd30fcef359210e4c169a9e25161e1301d50c445d8c82c1。ed04af全文复读第四节、1a6185全文复读笔记；6e8420最终严格静态409公式/91显示式/4表/17来源零warning，前三节正文保持。第5—8节、六答案、Lab109目录/完整设计、交互及正式1613仍待完成。
+> 第五节21小节，67e3cb/1c5e82全文作者复读；补正观测正尺度与条件独立后89d57a最终静态540公式/119显示式/5表/24来源零warning，前四节正文保持。候选111149B/SHAb69078f7c30d2de051b92c5eae18055ad9bb12b9317a817d7902bddb401c4f99。v1静态538保留。第6—8节、六答案、Lab109目录/完整设计、交互与正式1613仍待，不能把自审称独立审阅。
 >
-> 已核网络条件传递与文本位置编码；M1权重恒1不等于整网忽略图像，空字符串/padding/全遮罩不是无条件训练的同义词，attention图不当语义标注。原openaimodel半精度转换函数是pass、AttentionBlock checkpoint硬True；文本wrapper创建未用to_logits头；EMA跨dtype/累积时钟及实际DDP unused处理仍须结合入口核。原LDM文本配置0.18215/BERT1280/32层、Churches样本std/L1等前轮结论保持，不默认CLIP/统一尺度。
+> 本批区分DDPM均值/分数路径、归一化变量、CFG两种尺度及空条件、真实条件训练与采样入口、obs全链和近似。LDM classifier.py访问连续噪声属性并多传q_sample参数，与同提交ddpm静态不匹配，未运行；txt2img前置.cuda、inpaint未显式eval等记录待完整路径处理。原文本配置0.18215/BERT1280/32层、Churches样本std/L1、EMA/调度时钟与unused词表头等前轮结论保持。
 >
-> 正式1612与Lab108保持旧验收：1612仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，最终构建307.57秒及整页验收有效，原失败保留。浏览器/预览已停止，本轮docs/labs未改，无新build/browser。Lab108 B60/C28/D102全未启动、C runtime_satisfied=false；旧C随机CPU前向不是训练/权重验证。Lab106/107 Gloo失败与Lab107 D114未执行等保持。
+> 正式1612仍168249B/SHA74ae489a67ee6437e33107b82f35de8794a3ff2fa35fcd7eb9c8a8057fb63e70，旧最终构建307.57秒/整页验收有效，原失败保留。本轮docs/labs未改、无新build/browser；所有执行已结束。Lab108 B60/C28/D102未启动、C runtime_satisfied=false；旧随机CPU前向不当训练/权重验证。Lab106/107 Gloo失败、Lab107 D114未执行保持。
 >
-> DiT/flow、图像视频生成、统一多模态与综合项目从1614起按依赖顺延；17编/家族/原文带读/相关Datawhale真实逐篇阅读及完整首版公开全部保留。无新代理、GPU/云费/公开；1503—1514旧代理授权不扩到16xx。持续私有commit/push，完整首版验收后才公开仓库/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+> 1503—1514四原六补充独立审阅已完成、11项关闭，本轮22a9c6复核后没有重派；旧用户授权不扩到16xx。DiT/flow、图像视频、统一多模态/综合项目从1614起顺延；17编/家族/原文带读/相关Datawhale真实逐篇阅读和全首版公开都保留。432465核PRIVATE，持续私有commit/push，完整验收后才公开/Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下方保留历史迁移记录。
 

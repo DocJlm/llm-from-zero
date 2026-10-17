@@ -2491,3 +2491,18 @@ dbb8d3首次7项CPU小组件全部通过：原CrossAttention手工矩阵输出(0
 第四节17小节写完，ed04af全文复读第四节，1a6185全文复读研究笔记及结果尾部。6e8420严格静态409公式/91显示式/4表/17来源零warning，前三节正文保持；候选前4节68小节，86046B/SHA911daa035a943e084dd30fcef359210e4c169a9e25161e1301d50c445d8c82c1。不是完整章节/站点验收。
 
 接收latent-image-section4-acceptance-v1.json，481项旧绑定文件保持。docs/labs未改、237内容+7导航保持；Lab108 B60/C28/D102未启动、C门槛false。无新Datawhale全文信用/代理/构建/浏览器/云费/公开。下一步第5节classifier/CFG/观测引导采用一手证据与训练入口/数据/空条件来源，继而余章/六答案/Lab109完整设计/交互。其他多模态/17编/家族/精读/Datawhale及完整首版公开全部保留，Goal active，继续私有commit/push。
+
+
+## 2026-10-18：分类器引导45页、执行路径与1613第五节
+
+父b60dfb30905906c286798588f8ade5e10c61550f；9147a3核HEAD和待续采集，Goal active，上轮第四节为progress。22a9c6复核1503—1514四原/六补充审阅已完成、11发现关闭，不重复派审；未将旧授权扩到16编。
+
+ADM NeurIPS2021正式15页/补充30页全部文字和每张页图已实际读，含推导、79引文/checklist及所有随机/按类样本网格。guided-diffusion固定22e0df8，LDM仍a506df5；8源码2375行和559行README/许可完整阅读，类别Notebook13单元全部文字/代码/保存文本及唯一嵌入图读完。Notebook安装冲突/K80/下载/37秒均为作者2022历史输出，没有当前运行。旧阅读和Datawhale不重计。来源与逐页观察见reading/multimodal-latent-image-guidance-v1.md及ledger。
+
+核出DDPM均值与DDIM分数修正有限步系数不同、标签归一化梯度不能省Z(x)、时间映射需同样作用分类器；原LDM分类器连续噪声接口与本提交ddpm不匹配，静态记录未声称运行。空文本/类别1000采样入口不代替训练来源。
+
+dc1e5e首次7项CPU有限检查通过：0.5对0.2归一化梯度、原cond_fn求和/局部梯度、两种均值位移、clip后越界、两类时间选择/容量拒绝、原respacing映射一致、观测完整2.28与停止epsilon导数3.0。标量比较触发PyTorch requires_grad转float警告，保留原件；无完整模型、优化器、预训练权重/图集/GPU/云费。
+
+第五节21小节完成，67e3cb/1c5e82全文自审正文和笔记；补观测条件独立/正尺度边界后89d57a最终严格静态540公式/119显示式/5表/24来源，前四节正文保持。候选前五节89小节111149B/SHAb69078f7c30d2de051b92c5eae18055ad9bb12b9317a817d7902bddb401c4f99；v1静态538也保留。作者自审不是独立审阅。
+
+接收latent-image-section5-acceptance-v1.json，491旧绑定保持。docs/labs与237内容+7导航未改，不新建构建/浏览器；Lab108 B60/C28/D102未启动、C门槛false。432465核PRIVATE。下一步main/setup/数据与空条件训练来源，再第6—8节、六题、Lab109设计、交互及正式1613。17方向/家族/带读/Datawhale与完整首版公开全部保留，Goal active，持续私有commit/push。
