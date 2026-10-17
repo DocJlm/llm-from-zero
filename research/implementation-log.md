@@ -2328,3 +2328,14 @@ Lab108 A_SPEC与a-inputs/a-reference为执行前材料：12正常/17拒绝，108
 第7节19小节完成，562884/fcf48a/af1de0全文复读。初静态v5保留；仅把负值排错行限定为FID后，5cdf09最终v6七节84小节、427公式99显示/18表/26来源/5内链、零warning。候选114313B/SHA276e126e5d5f80223272a8fb041784785213fbe11f760b041379686f56a2770f。技术范围见multimodal-image-diffusion-evaluation-primary-v1.md；接收见image-diffusion-evaluation-acceptance-v1.json。
 
 无新Datawhale全文/代理/权重/数据集/训练/云费/公开，无site build/browser，236内容+7导航和正式1611保持；0200c5确认PRIVATE/main。下一步冻结B低维/原创小图完整合同，再完成C开放实现/D CPU至多GPU设计、第8/六完整答案/交互/正式1612，不重复旧有限算例。其余多模态/17编/家族/带读/真实Datawhale和最终完整公开范围不变，Goal active。
+
+
+## 2026-10-17：Lab108 B完整设计与原创材料
+
+父fea6168a2f22780cc95b465b3cd84a4df50f4e25，2ab414洁净，上一轮progress。B_SPEC13节22053B/SHA35fe9b1f686060d1e7c88c7b37e4ee1fbcb78a60c1dd9955dbf6d223ded5aafd，固定八峰二维高斯与16×16条纹、两小网络、数据/随机流/Adam/EMA、采样/评价、精确恢复和资源合同。c19f2c/ba6488全文作者复读，冻结前澄清亮度内插/边界、模式内部塌缩判据、连接顺序和末步随机流。6407bf冻结5作者文件；不是独立代理审阅。
+
+a5eb8b首次生成原创材料exit0，22/22有限检查、22文件2212445B，未导入Torch/构建网络/训练或模型采样。B1三划分8192/2048/2048点，B2为960/240/240图；1440正对照全识别正确、4负对照无效。参数算术54274/50929；abar_T .0003890648676820474。9c98be读完整结果并看原创联系表。保存后另按行metadata/坐标独立核全部条纹像素和SHA；没有重生成材料。
+
+60个作业全部not_started/actual_results=null，21,000主训练更新/80恢复诊断、69,440输出槽是计划；B训练器未实现。4官方API采用部分实际查阅并缓存，不增论文/Datawhale/上游代码通读。来源和完整边界见reading/multimodal-image-diffusion-b-design-v1.md，接收见image-diffusion-b-acceptance-v1.json。
+
+七节84小节候选及原A/U-Net/DDIM/评价全部输出保持；正式1612仍无，236内容+7导航与正式1611沿用验收，无新build/browser。下一步固定C开放实现、D CPU至多GPU完整设计，再第8/六解答/交互/正式接入。其余多模态/17编/家族/带读/真实Datawhale与整书公开范围保持；9c98be确认PRIVATE/main，Goal active，持续私有commit/push。

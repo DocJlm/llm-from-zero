@@ -1,6 +1,6 @@
 # Lab108：从给定噪声到图像扩散
 
-目前完成A1有限CPU算术、独立U-Net形状/参数算表、DDIM标量算术和评价反例算术的首次运行。B/C/D低维与小图学习、开放模型以及CPU至多GPU完整实验设计仍待补齐；本目录不代表模型已经学会画图，也没有真实图像FID评测。
+目前完成A1有限CPU算术、独立U-Net形状/参数算表、DDIM标量算术和评价反例算术的首次运行；B低维/原创小图的完整设计及原创输入材料已完成。C固定开放实现、D CPU至多GPU设计仍待补齐。本目录不代表模型已经学会画图，也没有真实图像FID评测。
 
 配套候选：[从噪声到图片，扩散在学什么](../../research/reading/multimodal-image-diffusion-course-candidate.md)。来源范围：[DDPM原文及采用代码阅读](../../research/reading/multimodal-image-diffusion-ddpm-primary-v1.md)。正式1612尚未接入。
 
@@ -75,3 +75,19 @@ python -X utf8 labs/108-image-diffusion/evaluation_arithmetic.py --out labs/108-
 ```
 
 首轮五文件与三个执行前材料保持；续作直接读取，不重复运行已接收的有限算例。
+
+## B：低维分布与原创小图的完整设计
+
+[B_SPEC_V1.md](B_SPEC_V1.md)固定二维八峰高斯和16×16条纹两任务，包含数据划分、解析去噪参照、两个网络、训练/EMA/随机流、三采样器、质量判据、恢复、资源记录及失败处理。[机器可读设计](b-design-v1.json)与[60个作业](b-plan-v1.json)均为执行前材料；网络训练器尚未实现，全部模型/解析采样/恢复作业保留not_started。
+
+[材料首轮报告](results/b-materials-first-v1/report.json)记录22项检查通过，保存22文件：12,288个二维点与标签、1,440张原创条纹与逐行来源、调度、逐变量算表、12组解析控制和[原创图案联系表](results/b-materials-first-v1/b2-original-contact.png)。这些图案按公式绘制，不是模型生成图。全部条纹正对照识别正确，四种反例被拒绝；两个网络的54,274/50,929参数是形状算术，没有构建网络。
+
+冻结身份见[五文件清单](../../research/image-diffusion-b-materials-freeze-v1.json)，实际范围与来源见[B设计/验证记录](../../research/reading/multimodal-image-diffusion-b-design-v1.md)。B2测试的是共享几何中的亮度插值；B1标准高斯起点与有限步反向仍有近似，不把oracle采样当作精确目标。完整训练、模型质量、实际CPU/GPU资源均保持未执行。
+
+需要生成自己的材料副本时使用不存在的目录：
+
+```powershell
+python -X utf8 labs/108-image-diffusion/b_materials.py --out labs/108-image-diffusion/results/my-b-materials
+```
+
+此命令只生成材料和有限核对，不启动60作业、不联网、不下载权重或图集。已有首轮可直接读取，不必重跑。

@@ -1,0 +1,210 @@
+{
+  "version": "B-v1",
+  "kind": "authored_pre_execution_material",
+  "actual_results": null,
+  "schedule": {
+    "T": 256,
+    "beta_start": 0.0001,
+    "beta_end": 0.06,
+    "terminal_abar_max": 0.001
+  },
+  "B1": {
+    "centers": [
+      [
+        -1,
+        -1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "sigma": 0.1,
+    "splits": {
+      "train": [
+        1024,
+        108101
+      ],
+      "dev": [
+        256,
+        108102
+      ],
+      "test": [
+        256,
+        108103
+      ]
+    },
+    "parameters": 54274,
+    "batch": 256,
+    "updates": 3000,
+    "lr": 0.001,
+    "checkpoints": [
+      0,
+      300,
+      1000,
+      3000
+    ],
+    "sample_count": 2048,
+    "clip_x0": false,
+    "radius": 0.35,
+    "quality_thresholds": {
+      "validity_min": 0.95,
+      "coverage": 8,
+      "tv_max": 0.1,
+      "min_valid_per_mode": 32,
+      "mode_mean_distance_max": 0.05,
+      "mode_mean_axis_variance_interval": [
+        0.005,
+        0.02
+      ]
+    }
+  },
+  "B2": {
+    "shape": [
+      1,
+      16,
+      16
+    ],
+    "bar_width": 2,
+    "modes": 30,
+    "contrasts": 48,
+    "split_remainders": {
+      "train": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "dev": [
+        0
+      ],
+      "test": [
+        3
+      ]
+    },
+    "parameters": 50929,
+    "batch": 32,
+    "updates": 4000,
+    "lr": 0.0002,
+    "checkpoints": [
+      0,
+      400,
+      2000,
+      4000
+    ],
+    "sample_count": 960,
+    "clip_x0": true,
+    "classifier": {
+      "rmse_max": 0.1,
+      "amplitude_interval": [
+        0.45,
+        1.05
+      ],
+      "margin_min": 0.02
+    },
+    "quality_thresholds": {
+      "validity_min": 0.9,
+      "coverage": 30,
+      "tv_max": 0.15,
+      "ecdf_max": 0.15
+    }
+  },
+  "training_seeds": [
+    101,
+    202,
+    303
+  ],
+  "sampling_seeds": [
+    11,
+    22
+  ],
+  "evaluation_times": [
+    1,
+    2,
+    8,
+    32,
+    64,
+    128,
+    192,
+    256
+  ],
+  "samplers": {
+    "ddpm256": 256,
+    "ddim64": 64,
+    "ddim16": 16
+  },
+  "sample_batch": 64,
+  "ema_decay": 0.999,
+  "optimizer": {
+    "name": "Adam",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "amsgrad": false,
+    "foreach": false,
+    "fused": false,
+    "grad_clip": 1
+  },
+  "materials": {
+    "numpy": "1.26.4",
+    "pillow": "12.0.0",
+    "maximum_output_bytes": 8000000,
+    "expected_B1_counts": [
+      8192,
+      2048,
+      2048
+    ],
+    "expected_B2_counts": [
+      960,
+      240,
+      240
+    ]
+  },
+  "expected_controls": {
+    "positive_images": 1440,
+    "negative_images": 4,
+    "B1_population_mean": [
+      0,
+      0
+    ],
+    "B1_population_covariance": [
+      [
+        0.76,
+        0
+      ],
+      [
+        0,
+        0.76
+      ]
+    ]
+  },
+  "training_runner_implemented": false,
+  "complete_model_execution": false
+}

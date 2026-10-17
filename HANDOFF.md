@@ -1,21 +1,21 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17，1612第7节评价）**：Goal active。父e61c7b11fc2d359c5b44806c25812d74dae51f92，9160be洁净。本轮候选七节84小节，正式1612仍无；236内容+7导航及正式1611沿用原验收。
+> **最新续作定位（2026-10-17，Lab108 B设计/原创材料）**：Goal active。父fea6168a2f22780cc95b465b3cd84a4df50f4e25，2ab414洁净，上一轮progress。七节84小节候选保持，正式1612仍无；236内容+7导航及正式1611沿用验收。
 >
-> **下一步**先读research/image-diffusion-evaluation-acceptance-v1.json及reading/multimodal-image-diffusion-evaluation-primary-v1.md。优先冻结B已知低维/原创小图的任务、数据/网络、优化/EMA/恢复、评价和预算，再完成C固定开放实现/D CPU至多GPU全部设计、第8/六完整解答/交互/整章正式接入。不重复A1/U-Net/DDIM/评价反例、旧语音视频Lab或指标；不默认下载权重/数据或跑云训练。
+> **下一步**先读research/image-diffusion-b-acceptance-v1.json、reading/multimodal-image-diffusion-b-design-v1.md及labs/108-image-diffusion/B_SPEC_V1.md。继续固定C开放实现的源码/模型/数据/许可/推理训练合同，D CPU至单/多GPU、等价性/恢复/资源完整设计，再第8节、六完整解答、交互和正式1612。不默认下载权重/图集/付费GPU或执行全训练；不重复旧A1/U-Net/DDIM/评价/B材料、Lab106/107或指标。
 >
-> 候选research/reading/multimodal-image-diffusion-course-candidate.md为114313B/SHA276e126e5d5f80223272a8fb041784785213fbe11f760b041379686f56a2770f。第7节19小节覆盖FID定义/矩阵根/矩近似反例/参照与前处理/偏差/误差条/全局统计/IS-KID边界/复制/资源/排错；562884/fcf48a/af1de0全文作者复读。初v5保留，负值排错仅限定FID后5cdf09最终v6通过427公式99显示/18表/26来源/5内链/零warning。原1—6读者正文保持；非整章或独立代理验收。
+> B_SPEC13节22053B/SHA35fe9b1f686060d1e7c88c7b37e4ee1fbcb78a60c1dd9955dbf6d223ded5aafd。B1八峰高斯三划分8192/2048/2048点；B2原创16×16双像素宽条纹960/240/240图，30几何模式共享、按亮度划分，不称新形状泛化。两个网络参数算术54274/50929，B训练器未实现。60作业全部not_started/actual_results=null；21,000主训练更新/80恢复诊断、69,440输出槽均为计划。
 >
-> 新评价阅读：TTUR正式12页仅5—7图文；Clean-FID arXiv2104.11222v3全部15页；FID偏差1911.07023v3全部12页。新全文2/局部1，30页实际图文。TTUR代码ec6561000644ef798b4a358846b1aee481332045，Clean e88c4d6269a4bbf04c04deeb578475b57719acee；10全文1011+2局部695=1706行。Clean fid.py只读1—344/507—570/576—602/645—724/896—1063；TTURLICENSE只1—12/201。42观察在evaluation-v1-ledger。没有底层Inception/CLIP模型阅读或运行。
+> 6407bf执行前冻结5作者文件，a5eb8b首次材料生成exit0，22/22检查，results/b-materials-first-v1共22文件2212445B。1440正对照识别正确，四反例无效；12解析oracle控制最大条件路径差8.88e-16、密度梯度差分差3.2321e-10。9c98be读实际结果并看原创联系表；接收时只读核保存数组/行像素身份，不重生成。没有Torch导入、网络构建、训练或模型采样。
 >
-> evaluation-v1取得22源9879115B、82派生、12blob SHA通过。4484fd首次UTF8解码失败，e8258a首次修复严格UTF16失败；5c2310确认9相邻有效代理对+2被$隔开的单元，纠正原10对初判。1f6818离线完成，无重下载；原all.txt101036B/SHA5cedda8095cf519e713691361c4e88e82288503bb4173b6726d96e2d4d4808e9不改，另立可读副本合并9对、两单元可见转义，按原图读，两个失败JSON/旧脚本保持。39页提取不等39页通读。
+> 新查四官方API采用部分：NumPy1.26 PCG64/随机兼容、Torch2.9 GroupNorm/Adam；64e008缓存4 HTML共362615B，manifest b-api-v1。不是论文/教程/上游代码全文。CPU/PyTorch2.9.1版本信息不等于GPU兼容或完整运行证据。
 >
-> 4f1452冻结EVALUATION_ARITHMETIC/输入/脚本三个作者文件、AST后首次有限算术exit0，17比较/4拒绝，results/evaluation-arithmetic-first-v1五文件；bfce2e只读核实际结果。输入actual_results=null是事前材料，真实产物另存。两八点高斯距离0/经验W2平方1，平均批次距离15/7而全组0。不是图像FID、训练或模型质量实验。
+> 候选research/reading/multimodal-image-diffusion-course-candidate.md保持114313B/SHA276e126e5d5f80223272a8fb041784785213fbe11f760b041379686f56a2770f。第7节19小节作者全文复读562884/fcf48a/af1de0；5cdf09最终v6七节84小节、427公式99显示/18表/26来源/5内链/零warning。正式1611保持166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2。
 >
-> 原DDIM第6节/22页全图文/11全文1244行/28比较8拒绝见image-diffusion-ddim-acceptance-v1.json；p14漏A²的权重修正与sigma0/共享参数条件保持。原U-Net35,746,307参数见unet-acceptance；A1十二正常十七拒绝/1199字段、十CLI保护/独立积分见a-run-acceptance。上述已接收有限程序与输出不重跑。
+> 第7节评价来源：TTUR仅5—7页；Clean-FID15页/偏差12页全图文；代码/支持10全文1011+2局部695=1706行，42条观察。两次PDF Unicode失败及离线恢复保持，见evaluation-primary-v1/acceptance-v1。4f1452评价反例17比较4拒绝不是图像FID。原第6节DDIM22页全图文/11全文1244行/28比较8拒绝、U-Net35746307参数、A1十二正常十七拒绝/1199字段十CLI保护均沿用证据，不重跑。
 >
-> 原DDPM正式12+补13页全图文，8全文1279+TPU wrapper361=1640行；diffusion_utils.py299行仍未读。DDPM94+TF3+DDIM60=157原缓存身份保持；TFGroupNorm只读249行，LICENSE未全文。旧Datawhale两Notebook图片缺口、Qwen视频20/42页、Lab106/107失败与D114未执行模型作业保持。正式1611为166378B/SHAbf4875fcbb63031c62f9db364af27d7594429f688315e01d73b701196def8de2。
+> 原DDPM正式12+补13页已实际图文读完、8全文1279+TPU wrapper361=1640行；diffusion_utils.py299仍未读。TFGroupNorm只读249行、LICENSE未全文；旧Datawhale Notebook图片缺口、Qwen视频20/42页、Lab106/107失败和D114未执行模型作业保持。上游快照排除，不复制无许可代码，不把取得/索引当通读。
 >
-> HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不改。本批无新Datawhale全文/代理/权重/数据集/训练/云费/公开，无site build/browser。潜空间/流匹配、图像视频生成、统一多模态、17编/家族/带读/Datawhale与完整首版公开范围保持。旧1503—1514代理授权不外推16编。0200c5确认PRIVATE/main；持续私有commit/push，完整验收后才公开，Goal active。
+> HANDOFF历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。9c98be确认PRIVATE/main。本批无新论文/Datawhale全文/代理/模型权重/外部数据集/训练/云费/公开、无site build/browser。旧1503—1514代理授权不外推16编；潜空间/流匹配、图像视频生成、统一多模态、17编/家族/带读/真实阅读和完整首版公开范围不缩。持续私有commit/push，完整验收后才公开，Goal active。
 
 下方保留历史迁移记录。
 
