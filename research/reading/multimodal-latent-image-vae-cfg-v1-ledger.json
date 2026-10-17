@@ -1,0 +1,480 @@
+{
+  "created_at": "2026-10-17T16:28:42.109693+00:00",
+  "reader": "root",
+  "sources": [
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/primary-v1/vae-v11.pdf",
+        "bytes": 3926758,
+        "sha256": "bdcb63b79ed88f64f8ee2d43a721930d01dde5441a4dba20ecaa2342b34e017c",
+        "url": "https://arxiv.org/pdf/1312.6114v11",
+        "final_url": "https://arxiv.org/pdf/1312.6114v11",
+        "mime": "application/pdf",
+        "reading_state": "acquired_not_read"
+      },
+      "status": "full_text_and_all_page_images_read",
+      "pages": [
+        {
+          "page": 1,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-01.txt",
+            "bytes": 5525,
+            "sha256": "35abfd970c28c12a0116510243fcfd5a2741aab859f931b35b29eb7b9c0c1448"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-01.png",
+            "bytes": 206882,
+            "sha256": "82445267d95fc3be98861a03923559c788d72aaf018d91db14f4de79010d89e3"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "SGVB是可微随机下界估计，AEVB是同时学习近似推断网络与生成参数的算法；不是把确定性AE随便加噪声就得到完整概率模型。页边2022是v11修订日期，历史起点仍需保留2013/ICLR2014，不叫2022新方法。"
+        },
+        {
+          "page": 2,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-02.txt",
+            "bytes": 3861,
+            "sha256": "5e9477256db994d7f195747adeb377e100ce80cd26134d65cdd67bfd5b15d738"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-02.png",
+            "bytes": 202275,
+            "sha256": "d1151eb28fdaaa8056e65eb87d5b92650aa065f725b5a6d368e4b7ed4c69cd59"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图1实线为先验/似然生成路径，虚线为给定观测的近似后验；真实后验、近似后验与先验必须分开。全局参数也做变分推断只在附录推导，本文主实验未执行该扩展。连续潜变量可对应离散观测，不能把观测也强制称连续。"
+        },
+        {
+          "page": 3,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-03.txt",
+            "bytes": 4567,
+            "sha256": "ebc96fa40a2b2a2487105d1011fd37ed235ec257bbb97c29c062c2fe06fa8e18"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-03.png",
+            "bytes": 222225,
+            "sha256": "082d9a8c9369807567f0d3574d1f52dd1b666a62aa4687c810ea55f9aec41bce"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "Eq1的gap是KL(q后验近似对真实后验)，Eq3的正则是KL(q对先验)，二者不是同一KL。encoder/decoder输出分布，非只输出一张图。Eq6随机估计的期望是ELBO，但单个Monte Carlo值不保证始终低于log evidence。score-function一行下标写成对q求梯度，采用时应对参数phi求导并说明f是否显含phi。"
+        },
+        {
+          "page": 4,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-04.txt",
+            "bytes": 4245,
+            "sha256": "94687ed084b2186e3523a95cfab58a13352223e8ef496da443722793c8673e72"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-04.png",
+            "bytes": 227244,
+            "sha256": "2fd5cbe119a03399a6ba80da72258ea874d792b2f0d7712d685cb6564db3b0ec"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "Eq7把可解析KL与采样重建项分开；解析KL不需要抽一个z来估。Eq8的N/M估全数据求和，与常用batch mean目标差一个全局尺度；不能只给重建项除像素数而不改变KL权重。L=1/M=100是本文实验设置，不是一般充分性定理。文字把log p说成probability density不严谨，应是对数密度/质量。重参数化换分布保留随机性，不是把epsilon删掉。"
+        },
+        {
+          "page": 5,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-05.txt",
+            "bytes": 4784,
+            "sha256": "a71973ea5e7abae8b7822eba4fbf8d3ea7c7329b0870011e56529e825eef8810"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-05.png",
+            "bytes": 239951,
+            "sha256": "13c3b143397d805a6c8a692bfb86e85b662f056945075621eccccdeb49ac00db"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "高斯例为z=mu+sigma乘epsilon，sigma是标准差，输出log variance时须乘exp(ell/2)。对角协方差在书中明确写diag(sigma²)，不照抄向量sigma²I的简写。Eq10是最大化负KL加期望log likelihood；最小化损失应翻号。第三类组合例中“Gamma为指数之和”只直接覆盖整数形状，“Dirichlet为weighted sum”不够精确，后者需归一化独立Gamma；本章不采用这些非高斯构造。"
+        },
+        {
+          "page": 6,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-06.txt",
+            "bytes": 4880,
+            "sha256": "8e0c512185e8b1147eccb6b52349b4a96284d34aec0dbd583781ab70e978df50"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-06.png",
+            "bytes": 265362,
+            "sha256": "15650453467ec5c4abcc47cacae38ba7e08b2752ed226de2ba71da7e1babf9c7"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "相关工作承认Rezende等独立方向，不把历史写成单一路线。关于互信息的文字称最大化条件熵，固定H(X)时I=H(X)-H(X给定Z)应对应最小化后者，不能照搬符号。实验段generative model(encoder)/variational approximation(decoder)名称颠倒，与第3页定义相反；按概率路径采用。MNIST/Frey是不同观测似然，不据此说VAE只能用于某模态。"
+        },
+        {
+          "page": 7,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-07.txt",
+            "bytes": 5238,
+            "sha256": "c2ab99a1a605374093d957cfe3338b666f52ffdd8c7c2006751fa64997b128d9"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-07.png",
+            "bytes": 240072,
+            "sha256": "5669650dba40325f22c0087426996efbfb4274bca91815164ccce2d8e68527fa"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图2纵轴是每样本估计ELBO，横轴训练样本呈现数；不是每秒吞吐图或当前硬件承诺。MNIST的负值与Frey正对数密度值不矛盾，连续密度可大于1。500/200隐藏单元、Adagrad、M100/L1与参数MAP先验是历史实验设置；更高潜维没有观察到更严重过拟合不等于永不发生。边缘似然实验另用100隐藏/3潜维，不能合并设置。"
+        },
+        {
+          "page": 8,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-08.txt",
+            "bytes": 2960,
+            "sha256": "77a7db6f9a2ae2b9ab5d877747876d4f16e3fbb0e09d05d6bce0ba231c9888f0"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-08.png",
+            "bytes": 148887,
+            "sha256": "e47d6e2d0ef7453f1cb3808be36e11bf961e5470a96f9b905667b2c3171dcd12"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图3是估计边缘log likelihood，不是图2同一ELBO；1000和50000训练样本两面板的泛化差距应分别读。MCEM不具备同样的摊销推断优势。未来工作中的卷积/层级/时序/全局参数只说明当时范围，不作为这些方向今日未实现的判断。"
+        },
+        {
+          "page": 9,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-09.txt",
+            "bytes": 3588,
+            "sha256": "1c3b605d0ad74104fa46c5bdf9cbb39ceb177daa28ede47d35784a8877349fcb"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-09.png",
+            "bytes": 215634,
+            "sha256": "b6288f07af641885ed0727c705f40679985a3410a7087abcf8de3bc1747f66ed"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "17条参考文献实际读完，只作出处/历史关系；独立重参数化工作与wake-sleep等不因被引就计全文。Appendix A在此引出图4/5，正文阅读范围包含后续附录，不止到结论。"
+        },
+        {
+          "page": 10,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-10.txt",
+            "bytes": 1540,
+            "sha256": "62d6ccec2aced7b054663f88441b088836de20655bf590a8be80f014c4e8da3c"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-10.png",
+            "bytes": 337274,
+            "sha256": "a0b46a58fdf2ac3fc57bdf507b55f4c60666ef72cadc51a717c8b415c904474a"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图4用单位方格经高斯逆CDF得到潜坐标，非在z平面等间隔；CDF端点0/1不能直接送入有限数实现。图5不同潜维的随机样本不是同一二维插值。附录B先算E_q log p，q_theta与正文q_phi记号混用，推导按固定x下q的均值/方差独立整理。"
+        },
+        {
+          "page": 11,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-11.txt",
+            "bytes": 3021,
+            "sha256": "ac2678f238c8b2dd06772107dfde9977b89db440a1a53a7b0dd041acdf74845e"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-11.png",
+            "bytes": 149791,
+            "sha256": "c4d0046971acbf1304a2a4ad0791e2c21c50406231b704c3a761bf65f7b710c9"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "负KL闭式是半数求和(1+log sigma²-mu²-sigma²)；必须区分sigma与variance。Bernoulli decoder的逐维log likelihood对应二值支持；把灰度当软标签BCE需要另解释目标，不自动等于原二值观测模型。Gaussian decoder若方差可学，log variance项不能丢掉。编码器使用同结构时输入输出交换、参数归phi。"
+        },
+        {
+          "page": 12,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-12.txt",
+            "bytes": 3453,
+            "sha256": "39389d2ea8f099b6292a21da1c18e804059d1110d858bb4823d7cf244fae6917"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-12.png",
+            "bytes": 169091,
+            "sha256": "e14a0e589f560db4313046c02115fd30baef28da13e40d9d9b22589dca6801f9"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "附录D对后验样本拟密度再取新后验样本，估计的是evidence倒数的期望再取倒数；有限样本反演不保证无偏，支持与尾部条件不能省略。E给HMC/MCEM的实际步骤与1000个评测点；不将这些推断循环归入AEVB每样本encoder成本。F开始对全局theta变分，区别于本文MAP实验。"
+        },
+        {
+          "page": 13,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-13.txt",
+            "bytes": 3391,
+            "sha256": "98f2f60ed81e1f2cc3e8c5e2d4b29f2c3677d87ca6b0e3621d74f8897caeb998"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-13.png",
+            "bytes": 170501,
+            "sha256": "57fc0037ba8f81997dddc90608e21413dbf45620926dd6296152ec3db3fbd6ca"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "F先引外层L含log p_theta(X)，再用内层ELBO替代，得到更低的联合界；Eq22若沿用同一L符号易遗漏这一差别。每个局部项乘N，全局参数KL不乘N，数据抽样由算法2明确。F.1把参数先验写N(z;0,I)有变量笔误，依theta解释；此扩展暂不作为本章实现规格。"
+        },
+        {
+          "page": 14,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-14.txt",
+            "bytes": 1690,
+            "sha256": "045dd87325eed8b3b50bb1e7bda29fb2642ef83a6a9583cb9b182f37e20e22e7"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/vae-v11/page-14.png",
+            "bytes": 89610,
+            "sha256": "6fdfe298dfaedec4649deff1000c432f3f761b6d10cc3679389cbbb485c9f9a9"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "算法2每次重采数据、epsilon和zeta，随机源分离。Eq24参数KL项仍带求和外的l、theta/z维度共用J且likelihood缺清晰条件竖线，记符号疑点而不逐字实现。全局VB已读不等主实验已验证，本书本阶段采用普通VAE点估计生成参数路径。"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": ".references/multimodal-latent-image/primary-v1/cfg-v1.pdf",
+        "bytes": 3773509,
+        "sha256": "ccbdf2da65903ed579d35240165aba2d0e9ad6f015ade81af6e30823eb0a7f24",
+        "url": "https://arxiv.org/pdf/2207.12598v1",
+        "final_url": "https://arxiv.org/pdf/2207.12598v1",
+        "mime": "application/pdf",
+        "reading_state": "acquired_not_read"
+      },
+      "status": "full_text_and_all_page_images_read",
+      "pages": [
+        {
+          "page": 1,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-01.txt",
+            "bytes": 4685,
+            "sha256": "2d5ab64db7a70b58cddae364dba0751ba9a9d8bbde46475280f5f31d45b0862d"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-01.png",
+            "bytes": 438961,
+            "sha256": "f419f9e0abc25844f5200a51bdc6ea42a4d9f53ec2bc8aa66321dda5c5964b61"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "页脚确认短版发表于NeurIPS2021workshop，本固定稿是2022-07-26 arXiv v1；没有取得/逐段比较短版，不能声称两版完全等同。图1是64²类别条件狗图随引导变化，不能当文本遵循评测。核心目标是质量/多样性取舍，不是所有指标单调变好。"
+        },
+        {
+          "page": 2,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-02.txt",
+            "bytes": 3721,
+            "sha256": "aa5dc486f3aac6f89c5d5919f226f0fe9c2d7a2d514ab4a00d9396f10634b615"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-02.png",
+            "bytes": 247911,
+            "sha256": "fac9f10ba6cf6a8e77bd799e9eac13c5a4b9f9854120630e8403e5dc897d24cd"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图2画三类高斯条件经引导后归一化密度的混合，不是三峰都简单缩方差。lambda为log SNR，前向噪声增加时lambda下降，反向上升；Eq1中alpha²=sigmoid(lambda)，sigma²=1-alpha²。前后向方差下标与lambda大小关系需逐一保留。有限端点Gaussian初始近似不能只因步数无穷就忽略边界误差。"
+        },
+        {
+          "page": 3,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-03.txt",
+            "bytes": 4541,
+            "sha256": "338c7674cbd009fb99149bdcff357851db0a15a31a52127700740ac88c929e52"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-03.png",
+            "bytes": 256627,
+            "sha256": "6a8a2377bb062329fb5872a2b410425583dd33da766b3acb7b83b5c6130d9e42"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "Eq5训练epsilon均方误差，均匀lambda与非均匀cosine抽样有不同时间权重；与变分目标联系还省略decoder/prior边界。epsilon=-sigma乘score，不把epsilon本身叫梯度。无约束网络不保证保守场，并非每个网络必定不保守。v是方差对数插值的常数，离散有限步仍影响采样，不等于本书默认学习方差。"
+        },
+        {
+          "page": 4,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-04.txt",
+            "bytes": 4479,
+            "sha256": "9a8c48fdcbd851f262f7cbb771de41a0a0ddc1f9b0669a9330d64e3429490d6b"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-04.png",
+            "bytes": 234616,
+            "sha256": "920ccac5cae659930c0855e9b974fe3b9cb7107b7d7aaff5363a90b98080e10b"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "算法1从配对(x,c)取样，再以p_uncond丢弃条件，训练的是同一个去噪器。null token的具体表示须随代码核，不默认零向量或训练未见的空串。classifier guidance明确epsilon减w*sigma*grad log classifier，支持上轮对LDM补充Eq16正号的独立纠正。条件模型的额外w对应无条件模型的w+1，前提是理想一致的分布/score。"
+        },
+        {
+          "page": 5,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-05.txt",
+            "bytes": 4513,
+            "sha256": "bf6bb7805ee2398fdc31a25041b85dff7edeb37b168b7238ef61017f020aa9d9"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-05.png",
+            "bytes": 233624,
+            "sha256": "1a68c7012148fdf621083399f7a4c185fc221c09c03048637686582c09afb34f"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "Eq6为(1+w)epsilon_c-w epsilon_u；改写epsilon_u+s(epsilon_c-epsilon_u)时s=1+w，w0等于s1条件基线，s0才是无条件基线。算法2最后一步直接输出x估计，先前才抽随机反向噪声。隐式分类器解释对精确score成立；网络近似差值未必是某个标量分类器的梯度。每个噪声层的密度形式不单独证明完整反向采样终点恰等某个幂密度。"
+        },
+        {
+          "page": 6,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-06.txt",
+            "bytes": 1481,
+            "sha256": "d6736da557c78d5569c96c9a83527be2809b7946a1b9f2ae3b268b74b6858a77"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-06.png",
+            "bytes": 999798,
+            "sha256": "b3c298a59e38f1c7dc85e8e85eacf341e3fc1994f93f815bfe708131a9eae48f"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图3左右无引导/强引导w3的猫、狗、火山例，右侧饱和色更明显；不将饱和自动等于感知质量提升。架构沿用class-guided配置但改连续时间，参数量更少不代表推理计算也更少。实验自述是原理验证，不能转写成所有任务最优超参。"
+        },
+        {
+          "page": 7,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-07.txt",
+            "bytes": 3615,
+            "sha256": "2c0b63b9a95170b164162cc5a143ca901a01560568df7d89ad258d85a69acc10"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-07.png",
+            "bytes": 175372,
+            "sha256": "fc5bf3ab68ec61286518ae09ba81a9010f8e79b7a26305714cb46a167519d3b2"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "表1每个设置50k样本，p_uncond三列按.1/.2/.5对应，不能横纵错配。w0→.1 FID1.8→1.55，之后w4到26.22而IS持续上升；正文“FID monotonically decreasing”与表/图方向相反。logSNR端点±20、64模型400k步/v.3、128模型2.7M步/v.2，各自限定。不得把引导越强说成FID越低。"
+        },
+        {
+          "page": 8,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-08.txt",
+            "bytes": 4509,
+            "sha256": "868342b77eb651986e224867356856876342a69964d545a1a0a2cc7dbf09ef9c"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-08.png",
+            "bytes": 204842,
+            "sha256": "c572df5c14f1c62a812c881405d52b4bd016e259e87f0ce177ec476288ec2bee"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "p_uncond=.5在IS/FID前沿较弱是固定容量/训练预算结果，不是无条件比例越低越好或.1普遍最优。表2列T128/256/1024，w.3对应FID3.04/2.43/2.43；每步两路去噪，论文指出近似等计算时T128不胜ADM-G。批合并可减少调用次数但不抹掉两路样本计算，不能直接承诺恰好两倍墙钟时间。"
+        },
+        {
+          "page": 9,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-09.txt",
+            "bytes": 3823,
+            "sha256": "4e6852b753dfd736b08a2c591a1f309ade3fb6d6c3d67c56eb0302426c1cebe8"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-09.png",
+            "bytes": 206639,
+            "sha256": "87124f3537d061ef92778c2a3eadb1c89f2174b0f647c217de77fb2bba024d12"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图5图例第三条印T512，而正文与表2是1024，保留不一致，不能自行猜哪个真实。讨论中“由类别条件得到无条件score”需对混合密度求导，权重是p(c给定z)，不是直接按类别先验平均score；只知道条件score还缺相对密度归一化信息。减少无条件log density/增加条件项是方向解释，不是每一步似然单调保证。"
+        },
+        {
+          "page": 10,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-10.txt",
+            "bytes": 3323,
+            "sha256": "44d23ea9147a563530eb87d7a641a0dbe1e65f80494cb4d7fe991d953be126fa"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-10.png",
+            "bytes": 207432,
+            "sha256": "a7d1b35da4e7f1073370f08e4ace3623c96c4ed85d7640fc35bee9c4862c6bed"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "结论与引用前半实际已读；纯生成方式改善分类器指标不等于已证明评测无偏、无训练泄漏或全语义正确。外部引用DDPM/ADM/VDM/VQ-VAE2等本轮不增加全文信用。"
+        },
+        {
+          "page": 11,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-11.txt",
+            "bytes": 1826,
+            "sha256": "879bf7a93ec11ee0c6bd18d831bc7548c496ba3fe564a95b01eade956a2f82d0"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-11.png",
+            "bytes": 116763,
+            "sha256": "5e6cb12a440d91cbd70504abbba0547ac166300c8a9b769446cc02752b44c3d4"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "引用后半含score matching/EBM、2015/2019/SDE及LOGAN；方法关系可作为下一依赖入口，不把这些标题当本轮技术核查已完成。原始CFG论文没有本书需要的完整作者代码执行证据。"
+        },
+        {
+          "page": 12,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-12.txt",
+            "bytes": 527,
+            "sha256": "ee4277a3d8a88246347ee708c24ea9d98c53698cb59bdec7c96b9236d32c5afb"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-12.png",
+            "bytes": 1269618,
+            "sha256": "7a09ef4602f04f0fd347814d6ae806c19fa41e52416c10d90a610dceeafc0dc8"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图6固定同一随机种子分别w0/1/3，左随机类别、右单类；狗图姿态趋同，FID1.8/12.6/24.83却恶化、IS53.71/170.1/250.4提高。分数来自对应评测集，不能称网格这些少数图计算出的指标。"
+        },
+        {
+          "page": 13,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-13.txt",
+            "bytes": 517,
+            "sha256": "ab3a9d2e25930d37d6d554a1f240c43ce720db39491ddc367ba5048d4172a3d7"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-13.png",
+            "bytes": 1495598,
+            "sha256": "49bc3243d84bc21140fc7a78b94ffa2744e7abd938744bdfb1bbe169d25863c1"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图7为128²相同种子w0/1/4，FID7.27/7.86/21.53，IS82.45/297.98/421.03，和表2T256对应。条件增强的取舍依尺度/指标，不把w换成同数字s。个别形状仍不自然，类别显著性不能代替结构正确性。"
+        },
+        {
+          "page": 14,
+          "text": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-14.txt",
+            "bytes": 219,
+            "sha256": "2c5f7f0a51759b762505d2024a92b8796a4763376c88bfa68da35b18140ef93c"
+          },
+          "rendered_image": {
+            "path": ".references/multimodal-latent-image/primary-v1/cfg-v1/page-14.png",
+            "bytes": 1322308,
+            "sha256": "408fe352236019bc9f9c20c2a01835ac51eb4ad65899c4509ffe31ebccd3f90f"
+          },
+          "status": "text_and_page_image_actually_read",
+          "observation": "图8猫/蝴蝶/汉堡/室内餐厅成对展示w3变化；主体更典型、颜色更强，也仍有局部模糊/结构问题。caption没有重申同种子，不把上一图说明自动套来。本页只有定性图，不推出任何泛化成功率。"
+        }
+      ]
+    }
+  ],
+  "human_observations": {
+    "path": "research/reading/multimodal-latent-image-vae-cfg-v1.md",
+    "bytes": 17942,
+    "sha256": "5dc08f5e068e3356ffbccbff1f21ce65f4b2b6881c30f15c53574182648be6db"
+  },
+  "acquisition_manifest": {
+    "path": "research/manifests/multimodal-latent-image-primary-v1.json",
+    "bytes": 36972,
+    "sha256": "7c005829a670d62ea1c956d4caf31d86ce5b5c9e2a968239ceb8c96611ab542e"
+  },
+  "text_pages_read_this_batch": 28,
+  "page_images_viewed_this_batch": 28,
+  "previous_LDM_reading": {
+    "path": "research/reading/multimodal-latent-image-ldm-v1-ledger.json",
+    "bytes": 44823,
+    "sha256": "6227eed74d7ce74779cde04fc6d132efc145d6a980044733573e3e61e583804e"
+  },
+  "cumulative_batch_pdf_pages_read": 75,
+  "previous_LDM_pages_recredited": false,
+  "supersedes_previous_unread_status_for": [
+    "vae-v11",
+    "cfg-v1"
+  ],
+  "cited_papers_counted_as_read": false,
+  "new_datawhale_reading": false,
+  "author_code_read_or_executed": false
+}

@@ -1,0 +1,310 @@
+{
+  "created_at": "2026-10-17T16:20:14.736768+00:00",
+  "scope": "Deterministic analytic VAE/CFG examples; no model inference, training, dataset or author-code execution",
+  "checks": [
+    {
+      "name": "posterior-from-precisions",
+      "observed": [
+        0.5,
+        0.5
+      ],
+      "expected": [
+        0.5,
+        0.5
+      ],
+      "passed": true,
+      "boundary": "Analytic scalar Gaussian model, not an encoder prediction"
+    },
+    {
+      "name": "elbo-identity",
+      "observed": 0.15499818537713228,
+      "expected": 0.15499818537713228,
+      "passed": true,
+      "boundary": "Gap to true posterior KL is distinct from regularizer KL to prior"
+    },
+    {
+      "name": "two-kl-values",
+      "observed": [
+        0.031571775657104895,
+        0.15499818537713228
+      ],
+      "expected": [
+        0.03157177565710485,
+        0.15499818537713222
+      ],
+      "passed": true,
+      "boundary": "Both positive and different at q=N(.2,.8)"
+    },
+    {
+      "name": "tight-bound-at-true-posterior",
+      "observed": -1.5155121234846454,
+      "expected": -1.5155121234846454,
+      "passed": true,
+      "boundary": "Only this exact analytic posterior makes the gap zero"
+    },
+    {
+      "name": "one-noise-value-is-not-a-pointwise-bound",
+      "observed": 0.25,
+      "expected": 0.25,
+      "passed": true,
+      "boundary": "At chosen epsilon=0, analytic-KL plus one reconstruction term exceeds log evidence; this was not a random draw"
+    },
+    {
+      "name": "pathwise-parameter-gradients",
+      "observed": [
+        -0.6000000000061512,
+        0.29999999999752447
+      ],
+      "expected": [
+        -0.6,
+        0.3
+      ],
+      "passed": true,
+      "boundary": "Derivatives of expected negative ELBO with respect to mu and log variance"
+    },
+    {
+      "name": "two-point-quadratic-expectation",
+      "observed": 1.6705103088617776,
+      "expected": 1.6705103088617776,
+      "passed": true,
+      "boundary": "Exact for this quadratic only, not Gaussian Monte Carlo samples or a universal integration rule"
+    },
+    {
+      "name": "two-point-pathwise-gradients",
+      "observed": [
+        -0.6,
+        0.30000000000000004
+      ],
+      "expected": [
+        -0.6,
+        0.3
+      ],
+      "passed": true,
+      "boundary": "Noise is held fixed while differentiating the transformed sample"
+    },
+    {
+      "name": "detached-reconstruction-loses-gradients",
+      "observed": [
+        0.2,
+        -0.09999999999999998
+      ],
+      "expected": [
+        0.2,
+        -0.1
+      ],
+      "passed": true,
+      "boundary": "Remaining KL gradients after wrongly detaching the latent differ from full gradients"
+    },
+    {
+      "name": "variance-vs-standard-deviation",
+      "observed": [
+        0.7999999999999999,
+        0.6400000000000001
+      ],
+      "expected": [
+        0.8,
+        0.64
+      ],
+      "passed": true,
+      "boundary": "Using exp(logvar) as sampling standard deviation produces the wrong variance"
+    },
+    {
+      "name": "reduction-changes-relative-kl",
+      "observed": [
+        1.5,
+        3
+      ],
+      "expected": [
+        1.5,
+        3
+      ],
+      "passed": true,
+      "boundary": "Mean only over reconstruction pixels is not a common scaling of the total negative ELBO"
+    },
+    {
+      "name": "aggregate-vs-per-example",
+      "observed": [
+        0.0,
+        0.3680642071684971
+      ],
+      "expected": [
+        0,
+        0.3680642071684971
+      ],
+      "passed": true,
+      "boundary": "Matching aggregate posterior to prior does not mean each conditional posterior equals prior"
+    },
+    {
+      "name": "information-plus-aggregate-kl",
+      "observed": 0.3680642071684971,
+      "expected": 0.3680642071684971,
+      "passed": true,
+      "boundary": "KL chain rule with explicit finite sums"
+    },
+    {
+      "name": "cfg-endpoints",
+      "observed": [
+        [
+          0.8,
+          0.1
+        ],
+        [
+          0.19999999999999996,
+          -0.4
+        ]
+      ],
+      "expected": [
+        [
+          0.8,
+          0.1
+        ],
+        [
+          0.2,
+          -0.4
+        ]
+      ],
+      "passed": true,
+      "boundary": "s0 unconditional; s1 conditional; this is not the original paper w convention"
+    },
+    {
+      "name": "cfg-scale-conversion",
+      "observed": [
+        -1.6000000000000003,
+        -1.9000000000000001
+      ],
+      "expected": [
+        -1.6000000000000003,
+        -1.9
+      ],
+      "passed": true,
+      "boundary": "Original w=3 is s=4, not s=3"
+    },
+    {
+      "name": "cfg-extrapolation",
+      "observed": [
+        -1.6000000000000003,
+        -1.9
+      ],
+      "expected": [
+        -1.6,
+        -1.9
+      ],
+      "passed": true,
+      "boundary": "s>1 is extrapolation and may amplify branch errors, not a convex average"
+    },
+    {
+      "name": "conditioning-drop-mixture-loss",
+      "observed": 2.6,
+      "expected": 2.6,
+      "passed": true,
+      "boundary": "Independent condition dropping changes branch weighting while keeping the same data marginal"
+    },
+    {
+      "name": "class-dependent-drop-bias",
+      "observed": [
+        0.1,
+        0.9
+      ],
+      "expected": [
+        0.1,
+        0.9
+      ],
+      "passed": true,
+      "boundary": "Class-dependent dropping would bias null-branch data away from the original .5/.5 marginal"
+    },
+    {
+      "name": "marginal-score-posterior-weights",
+      "observed": [
+        0.8807970779778824,
+        -0.2384058440442351
+      ],
+      "expected": [
+        0.8807970779778823,
+        -0.2384058440442351
+      ],
+      "passed": true,
+      "boundary": "Correct weights depend on the observed noisy point"
+    },
+    {
+      "name": "marginal-score-density-derivative",
+      "observed": -0.23840584405521167,
+      "expected": -0.2384058440442351,
+      "passed": true,
+      "boundary": "Derivative of log mixture agrees with posterior-weighted conditional scores"
+    },
+    {
+      "name": "prior-weighted-score-is-wrong",
+      "observed": -1.0,
+      "expected": -1,
+      "passed": true,
+      "boundary": "Prior-weighted average differs from the correct value about -.2384"
+    },
+    {
+      "name": "nonconservative-field",
+      "observed": 2,
+      "expected": 2,
+      "passed": true,
+      "boundary": "Integral of F=(-y,x) around the unit square is nonzero, so it has no scalar potential"
+    },
+    {
+      "name": "guided-example-valid-joint",
+      "observed": true,
+      "expected": true,
+      "passed": true,
+      "boundary": "A genuine conditional component can sit inside this chosen unconditional Gaussian"
+    },
+    {
+      "name": "clean-guided-density",
+      "observed": [
+        1.1428571428571428,
+        0.5714285714285714
+      ],
+      "expected": [
+        1.1428571428571428,
+        0.5714285714285714
+      ],
+      "passed": true,
+      "boundary": "Normalized pc^2/pu at the clean layer"
+    },
+    {
+      "name": "noisy-guided-density",
+      "observed": [
+        0.8838834764831844,
+        0.625
+      ],
+      "expected": [
+        0.8838834764831844,
+        0.625
+      ],
+      "passed": true,
+      "boundary": "Take powers after noising each original distribution"
+    },
+    {
+      "name": "forward-clean-guided-density",
+      "observed": [
+        0.8081220356417687,
+        0.7857142857142857
+      ],
+      "expected": [
+        0.8081220356417687,
+        0.7857142857142857
+      ],
+      "passed": true,
+      "boundary": "Noise the already-powered clean density"
+    },
+    {
+      "name": "guided-density-time-inconsistency",
+      "observed": 0.1607142857142857,
+      "expected": 0.16071428571428573,
+      "passed": true,
+      "boundary": "Pointwise guided score does not alone establish an exact endpoint power-density sampler"
+    }
+  ],
+  "passed": true,
+  "source": {
+    "path": "research/check-latent-image-vae-cfg-v1.py",
+    "bytes": 9423,
+    "sha256": "cea3b0e4aca91a43d02f1e28e00149c9c88ce60f2765c49458126ed5dee12c64"
+  },
+  "check_count": 27
+}

@@ -2424,3 +2424,18 @@ a08596确认PRIVATE/main。接收image-diffusion-history-acceptance-v1.json；B6
 reading/multimodal-latent-image-intake-v1.md写明八节正文合同、六题范围与Lab109 A/B/C/D起步设计。尚无1613候选/正式页、交互或Lab109目录/冻结规格，不增加正式目录数。正式1612与Lab108全部文件保持，无新构建/浏览器，也不重跑旧实验。Lab108 B60/C28/D102全未启动、C实际门槛false不变。
 
 接收latent-image-intake-acceptance-v1.json。下一步实际读VAE/CFG并核采用VQ/表示损失原文与LDM最小代码路径，再完整正文、答案、实验设计、交互与本地验收。无新代理、权重/数据集/GPU/云费/公开，持续私有commit/push。第17编、家族、精读、相关Datawhale及完整首版公开不缩，Goal active。
+
+
+## 2026-10-18：VAE/CFG全文、27项解析核对与1613第一节
+
+父725c082b1d788d45e3f5aa9b8ade1164d084c00c，24d4d2洁净，上轮1613起步为progress。本轮直接读已有固定缓存：VAE arXiv1312.6114v11与CFG2207.12598v1各14页全部文字/图表/附录，28条逐页观察。加上旧LDM47页，本获取批次75页均实际图文阅读，旧ledger的VAE/CFG未读状态只保留历史，新ledger明确覆盖。不重新下载/渲染，不重计LDM或旧Datawhale，作者代码仍未读未运行。
+
+VAE核两种KL、解析正则/采样重建、log variance参数化、归约和聚合后验；原文编码器名称/互信息方向等笔误按概率定义处理，附录全局VB/HMC不直接进入实现。CFG核w与s=1+w、丢条件/共享参数/两路计算，FID下降文字与表格相反、T512/1024标注冲突如实保留。逐时刻幂密度不自动证明精确终点采样，网络场不保证保守。
+
+a1996c首次27项确定性解析检查通过：线性高斯ELBO/gap/梯度、单个估计不是逐点界、两点二次求积、归约、KL信息分解、CFG混合、条件丢弃偏差、后验权重的边缘score以及有效联合分布的前向族反例（方差差9/56）。不是模型运行/训练，不重跑上轮24项。推导与范围见reading/multimodal-latent-image-vae-cfg-v1.md，结果latent-image-vae-cfg-check-v1.json。
+
+1613候选第一节12小节已写。cb7eb8全文复读候选、d08fff全文复读研究笔记；澄清恒等解码例的高斯输入后果、三问题标题以及“失去信息不要求等于先验”的研究句子。最终候选17435B/SHA375236a1a65f571961db930cd1a9c478652e8fbbe0b850f3cabff3d390e9cf29。09eaba初静态通过，275ba6文字审校后最终静态73公式/17显示式/2表/4来源零warning；只检查第一节，不是完整章节/网站验收。
+
+接收latent-image-vae-cfg-acceptance-v1.json。正式1613/Lab109/交互尚无，docs/labs未改，237内容+7导航保持，无新build/browser/代理/权重/图集/GPU/云费/公开。Lab108 B60/C28/D102作业未启动、C runtime_satisfied=false保持，旧实验不重跑。
+
+下一步VQ/表示损失一手依赖与LDM采用源码，再完成第2—8节、六答案、Lab109 CPU至多GPU完整设计和交互/正式整页验收。DiT/flow/视频/统一多模态、第17编、家族、精读、相关Datawhale和完整首版公开均保留；Goal active，持续私有commit/push。
