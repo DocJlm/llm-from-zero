@@ -1,21 +1,21 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-17，TimeSformer C3首轮与第5节作者审校）**：Goal active。父3f96da44b3aa6d2cd1091d669bd042acf647f2c9由30cb8f确认洁净；075806确认仓库PRIVATE/main。正式1611仍无；235内容+7导航保持，本批无站点构建/浏览器验收。
+> **最新续作定位（2026-10-17，Lab107 D完整设计、第8节及六解答）**：Goal active。父1658371d45567d544e1758a1c255b288346425a9由9887f4确认洁净。正式1611仍无，235内容+7导航保持，本批无站点构建/浏览器验收。
 >
-> **下一步**读research/reading/multimodal-video-timesformer-c3-runtime-v1.md、multimodal-video-section5-author-review-v1.md与video-timesformer-c3-run-acceptance-v1.json。C1/C2/C3有限合同及第5节28小节作者审校已完成；接下来制作D完整CPU至多GPU模型推理/训练设计、第8节与六完整解答，再整合前七节、交互/全章/正式1611。第6/7已有独立初稿。全书17方向/模型家族/原文带读/实际Datawhale阅读/研究与站点公开验收不删减。
+> **下一步**读labs/107-video-time-evidence/D_SPEC_V1.md、research/reading/multimodal-video-d-resources-v1.md与video-d-design-acceptance-v1.json。第6/7/8三份独立候选都已有，D完整设计及六完整解答完成；下一批整合八节、全章语义/来源复核、交互和正式1611。主前五节不为迁移重跑。全书17方向/家族/原文带读/真实Datawhale阅读/站点公开验收不删减。
 >
-> C3四材料在b5ba0a/0841ae运行前冻结SHA，未先单独提交；两个actual_results=null保持。6da5e2首轮exit0：11正常+2指定限制、512标量/结构叶子匹配；results/timesformer-c3-first-v1共15文件57277B，report21631B/SHA8c6d4af7043129210a9e4195553f7eca11e64c69a84cebd6fd12c14d33f975f6。707730三CLI保护exit2，原15文件保持，无重跑。核心/运行器SHA分别ce0c215026a54039b1608f9c1fa37b8957e30bb74da51e7e4ce61029c09293a0、5ebaed954a696911cd49baf48949bcf177e6e80de4c5baceb812edc1815a0f94。
+> D有d-materials-v1.json和d-plan-v1.json：120来源组80/20/20划分，480短源/720平衡视图/6长源，114作业；全部新媒体SHA为空、status=not_started/actual_results=null。三路线为TimeSformer小核心从零、VideoMAE掩码预训练/迁移/随机对照、固定Qwen3VL2B问答/低秩微调。CPU/单卡/DDP2/4/FSDP2/续训/长视频/在线前缀合同完整。用户要求完整设计，不默认把114作业全跑完，不下载权重、不租云GPU。
 >
-> 原TimeSformer a5ef29a AST类/函数体、实际Torch2.9.1+cpu及隔离einops0.8.1。aa5cf1只取得官方纯Python wheel解包，未全局安装，依赖源未通读；旧Iterable显式兼容，DropPath0。小核心前向、原Block/采样/累加/插值和标量SGD已执行；没有预训练权重/完整训练入口/语义视频评价/GPU。初始化、CLS来源、插值、logits聚合、尾窗、None梯度、日志计数和两份labels保存的具体条件见运行记录，不泛化成完整模型表现。
+> 31e319只生成设计JSON；46ed86首次25项设计检查过。作者复读纠正验证原片数为80、像素中心和预训练ID排序；df5ecf新版校验器参数阶段因re局部变量遮蔽exit1，失败源码/错误保留video-d-plan-validator-failure-v1.json。修别名后4a04f5的v2共27项通过；补依赖/FSDP策略与slot措辞后fca3d2最终v3仍27项通过。倒放32源不是全翻标签，重算B27/C5，已写明同帧不能确定严格先后。没有D模型/媒体/优化器执行。
 >
-> 主候选现92438B/SHA9c7c6c7dd6144531fb04ece8f14967732eb6981fbf0babb98ad49feee0be1c29，前四节及5.1—5.28共61小节。8ddd4d/47621a/3b6841完整分段复读第5节、3edbf3复读新增差异；eec5c0静态v16为176公式47显示/11表/6代码/19来源/4正文链接/零warning。v15与README换行定位初次写前失败留真实记录；未改读者前四节或5.12—5.28。作者审校不等于独立子代理复核。
+> 第8节research/reading/multimodal-video-experiments-candidate-v1.md为24723B/SHA01237214a3ae0147a7404d18ee9e820854e04ee208085439aeda380a654ac9cd，8.1—8.12及六完整折叠答案；e8bd06/3ebb28全文读完。9bd3ab最终静态v2通过51公式9显示/2表/1代码/4来源/零warning。练习inputs SHAade28bc60e42e2728e7a369653eba6728d3c213bc428ede2a5727417cac9f921，9c14fb六题标准库核对过；E01只读取旧A结果，未重跑处理器。
 >
-> 第6节multimodal-video-long-context-candidate-v1.md保持18292B/SHA464657b81bf72200751a05961a2175ed2c4354a7f563331d798f0566bceb704b，6.1—6.12/26公式7显示/3表/4来源。DrVideo正文11+补充6页图文、13源码1658行已读；77f4ea原10Python中9语法过、captioner23行SyntaxError保持，未运行API模型。7dcf68条件预算算术不是模型或显存实测，不重跑。
+> 5a2253采集4小型官方文档/损失源码805761B，仅选读DDP/FSDP2/Qwen条目及loss28—68；固定Qwen modeling新增读389—473/1245—1382共223行，仍非全文。没有新论文/Datawhale通读；Qwen报告仍20/42页，余22页相应采用或完整带读时补。权重元数据4255140312B是上游声明，不是本地下载或显存实测。
 >
-> 第7节multimodal-video-evaluation-candidate-v1.md保持27737B/SHA6ecb4351d665ad36557e79976d97df244ee6073fe26423632babe01f93f4e622，7.1—7.13/38公式10显示/6表/8来源。Video-MME旧版13页图文/6文件812行和fac7be解析观察；TALL正文9+补充1页图文/6非空源码923行及068eaf16指标项已完成。Video-MME v2只摘要版本史partial；Qwen3报告仍20/42页已读，余22页采用相应结论或完整带读时补。第6/7未并主候选。
+> 主候选保持92438B/SHA9c7c6c7dd6144531fb04ece8f14967732eb6981fbf0babb98ad49feee0be1c29，61小节、静态v16和第5节作者审校保持。第6节保持18292B/SHA464657b81bf72200751a05961a2175ed2c4354a7f563331d798f0566bceb704b（12小节）；第7节保持27737B/SHA6ecb4351d665ad36557e79976d97df244ee6073fe26423632babe01f93f4e622（13小节）。DrVideo/TALL/Video-MME的既有图文阅读、有限指标与原失败均保留，第6/7/8尚未合入主候选。
 >
-> 不重跑A/B/C1/C2/C3、Video-MME/TALL或旧语音实验。C2首轮76c7a0 exit1原14文件保留；修保存后5c7cce重试17正常/3限制/14拒绝全过、176细项/48文件。A11、B169、C1首轮13/四冻结、C2失败14/成功48/四冻结、Lab106原69含Gloo失败、正式1610与历史尾12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。历史尾指标记之后的字节，不含标记本身。
+> 不重跑A/B/C1/C2/C3或旧语音/指标。C3首轮6da5e2 exit0，11正常/2限制、512叶子、15文件57277B；C2首轮76c7a0保存失败14文件和5c7cce成功重试48文件都保留。A11、B169、C1首轮13/四冻结、C2失败14/重试48/四冻结、C3首轮15/四冻结、Lab106原69含Gloo失败、正式1610保持。HANDOFF历史标记后的12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不改。
 >
-> 无新16编子代理，旧1503–1514授权不外推；无云GPU费用。上游.references/、依赖/凭据/虚拟环境不提交；原创内容与研究证据持续私有commit/push。完整首版通过全部验收后才公开仓库和GitHubPages，Goal保持active。
+> 无新16编子代理，旧1503–1514授权不外推。上游快照/依赖/权重/凭据不提交；原创成果和研究证据持续私有commit/push。完整首版通过全部验收才公开仓库和GitHubPages，Goal保持active。
 
 下方保留历史迁移记录。
 
