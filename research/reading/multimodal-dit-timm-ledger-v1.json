@@ -1,0 +1,177 @@
+{
+  "created_at": "2026-10-17T22:25:15.465464+00:00",
+  "reader": "main author",
+  "independent": false,
+  "note": {
+    "path": "research/reading/multimodal-dit-timm-v1.md",
+    "bytes": 6658,
+    "sha256": "60b863e66e1ff1c31a8da4ef105ca5789e4d7c53ab3ce642e1dc69c66e26bee8"
+  },
+  "commit": "78c3724f4545c0067d0b4d2f7df6337196be01ce",
+  "tag": "v1.0.22",
+  "files": [
+    {
+      "name": "timm/models/vision_transformer.py",
+      "source": {
+        "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/models/vision_transformer.py",
+        "bytes": 193138,
+        "sha256": "fbbfd91ae654ec3d32ccea05002177efee21281c6db73493c4ea79acc3d7b212"
+      },
+      "line_start": 1,
+      "line_end": 175,
+      "file_total_lines": 4461,
+      "status": "partial_text_read",
+      "read_fragment_sha256": "37c9ef8b7d7528b2af6bc463f18fb0a803c2847ebf3f1e78123e895179e171f9",
+      "observation": "`744157`读导入与普通Block，Attention/PatchEmbed/Mlp来自timm.layers；这是当前导入桥接，不是原DiT直接使用这个标准ViT Block，也不是193138B整文件通读。",
+      "tool": "744157",
+      "official_tag_match": true
+    },
+    {
+      "name": "timm/layers/patch_embed.py",
+      "source": {
+        "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/layers/patch_embed.py",
+        "bytes": 24324,
+        "sha256": "7b7e670f8e6a2828752a65297025fb903fc2fbe0298617a3cd29d804be1455aa"
+      },
+      "line_start": 1,
+      "line_end": 150,
+      "file_total_lines": 648,
+      "status": "partial_text_read",
+      "read_fragment_sha256": "b7e8f474641423a997dfc3a084ab3eb83c30d513b73510703030deed402a8f73",
+      "observation": "`6220df`完整读实际PatchEmbed类到142行及下个类开头；卷积kernel=stride=p，flatten后transpose；strict_img_size分支只验证与配置尺寸相等，构造5/p2会floor丢边。动态pad和输出格式有独立选项，原DiT没启用。未读后续重采样/3D等方法正文。",
+      "tool": "6220df",
+      "official_tag_match": true
+    },
+    {
+      "name": "timm/layers/attention.py",
+      "source": {
+        "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/layers/attention.py",
+        "bytes": 9218,
+        "sha256": "5fcb14cb16e7382a4845d7aa97328253745827a6f1399e60632ad527fd8c1e07"
+      },
+      "line_start": 1,
+      "line_end": 231,
+      "file_total_lines": 231,
+      "status": "full_text_read",
+      "read_fragment_sha256": "5fcb14cb16e7382a4845d7aa97328253745827a6f1399e60632ad527fd8c1e07",
+      "observation": "`6220df`普通Attention完整QKV/头切分/scale/softmax/V/输出投影；SDPA默认可启用。后半AttentionRope也实际读过，但原DiT未采用它，不把RoPE加到本章原始架构。手工add mask与SDPA布尔mask语义不可混用，本批验证无mask路径。",
+      "tool": "6220df",
+      "official_tag_match": true
+    },
+    {
+      "name": "timm/layers/mlp.py",
+      "source": {
+        "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/layers/mlp.py",
+        "bytes": 10659,
+        "sha256": "c024128a1c7e2a55ebc5e33a7c94c585ae1e960cd032b39b08445ea30f05c5a5"
+      },
+      "line_start": 1,
+      "line_end": 290,
+      "file_total_lines": 290,
+      "status": "full_text_read",
+      "read_fragment_sha256": "c024128a1c7e2a55ebc5e33a7c94c585ae1e960cd032b39b08445ea30f05c5a5",
+      "observation": "`fe8fe9`Mlp逐位置fc1→activation→drop1→norm→fc2→drop2，原DiT使用tanh-GELU、drop0/normIdentity；其他GLU/GRN等类已读但不因阅读加入本书本单元模型定义。",
+      "tool": "fe8fe9",
+      "official_tag_match": true
+    },
+    {
+      "name": "timm/layers/config.py",
+      "source": {
+        "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/layers/config.py",
+        "bytes": 4577,
+        "sha256": "59ec44335504ed70c5c3a02a7cf91d943c6435ee87c1006063730835783fa4e5"
+      },
+      "line_start": 1,
+      "line_end": 165,
+      "file_total_lines": 165,
+      "status": "full_text_read",
+      "read_fragment_sha256": "59ec44335504ed70c5c3a02a7cf91d943c6435ee87c1006063730835783fa4e5",
+      "observation": "`fe8fe9`SDPA可用/导出模式/环境flag决定fused设置，改变全局flag通常影响后续构造，不等于已构造层全部即时变更。有限测试显式改所测模块fused_attn并记录默认观察。",
+      "tool": "fe8fe9",
+      "official_tag_match": true
+    },
+    {
+      "name": "timm/layers/helpers.py",
+      "source": {
+        "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/layers/helpers.py",
+        "bytes": 1053,
+        "sha256": "f552ea203f238ddc3f527dbbd05deb40bbcdcfdbd032137d9adb3b924fcc6bf6"
+      },
+      "line_start": 1,
+      "line_end": 43,
+      "file_total_lines": 43,
+      "status": "full_text_read",
+      "read_fragment_sha256": "f552ea203f238ddc3f527dbbd05deb40bbcdcfdbd032137d9adb3b924fcc6bf6",
+      "observation": "`fe8fe9`to_2tuple把标量复制两份或接受可迭代输入，不能替代正数/整除验证；extend_tuple与make_divisible未作为本章模型步骤。",
+      "tool": "fe8fe9",
+      "official_tag_match": true
+    },
+    {
+      "name": "timm/layers/format.py",
+      "source": {
+        "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/layers/format.py",
+        "bytes": 1109,
+        "sha256": "8b4d8d2d76d65cfbf8589092505e0c9d28d0a7af7df941abe59deb9cc664dfae"
+      },
+      "line_start": 1,
+      "line_end": 58,
+      "file_total_lines": 58,
+      "status": "full_text_read",
+      "read_fragment_sha256": "8b4d8d2d76d65cfbf8589092505e0c9d28d0a7af7df941abe59deb9cc664dfae",
+      "observation": "`fe8fe9`NCHW到NLC要flatten空间再transpose；permute可能是视图而非实际复制内存，故第一节1.3一句改成轴含义/读取顺序，不改数值。",
+      "tool": "fe8fe9",
+      "official_tag_match": true
+    },
+    {
+      "name": "LICENSE",
+      "source": {
+        "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/LICENSE",
+        "bytes": 11343,
+        "sha256": "71b111620fa32c17a80ccd6db2da759d31a591e497d8b5f382174f59d1b59d49"
+      },
+      "line_start": 1,
+      "line_end": 201,
+      "file_total_lines": 201,
+      "status": "full_text_read",
+      "read_fragment_sha256": "71b111620fa32c17a80ccd6db2da759d31a591e497d8b5f382174f59d1b59d49",
+      "observation": "`6bee9f`官方Apache2.0，保留原作者/许可/修改说明；与DiT主体CC BY-NC4.0分别记录，不相互覆盖。当前不把上游源码或PDF提交。",
+      "tool": "6bee9f",
+      "official_tag_match": true
+    },
+    {
+      "name": "本地timm/layers/trace_utils.py",
+      "source": {
+        "path": ".references/multimodal-dit/timm-1.0.22-v1/installed/timm/layers/trace_utils.py",
+        "bytes": 335,
+        "sha256": "71b66e7ce6862a685318431ce764009eacc64537e7e2fbf3aac00e25a2ca250f"
+      },
+      "line_start": 1,
+      "line_end": 13,
+      "file_total_lines": 13,
+      "status": "full_text_read",
+      "read_fragment_sha256": "71b66e7ce6862a685318431ce764009eacc64537e7e2fbf3aac00e25a2ca250f",
+      "observation": "`6bee9f`优先从torch导入_assert，否则Python assert；只存本地快照身份，未另声称已逐字比对该文件的官方tag。",
+      "tool": "6bee9f",
+      "official_tag_match": false
+    }
+  ],
+  "full_files": 7,
+  "full_lines": 1001,
+  "partial_files": 2,
+  "partial_lines": 325,
+  "original_dit_training_environment": false,
+  "new_pdf_reading": false,
+  "new_datawhale_credit": false,
+  "not_claimed": [
+    "whole timm repository",
+    "unread remainder of two partial files",
+    "all imported dependencies",
+    "pretrained weights",
+    "VAE execution",
+    "original ImageNet training or FID reproduction"
+  ],
+  "execution_reports": [
+    "research/dit-components-check-v1.json",
+    "research/dit-gradient-cfg-check-v1.json"
+  ]
+}

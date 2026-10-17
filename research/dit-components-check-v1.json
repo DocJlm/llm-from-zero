@@ -1,0 +1,340 @@
+{
+  "started_at": "2026-10-17T22:13:39.543455+00:00",
+  "python": "3.13.7",
+  "scope": "finite fixed tensors; one random tiny DiT and three illustrative SGD updates; no image task training",
+  "sources": [
+    {
+      "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/models/vision_transformer.py",
+      "bytes": 193138,
+      "sha256": "fbbfd91ae654ec3d32ccea05002177efee21281c6db73493c4ea79acc3d7b212"
+    },
+    {
+      "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/layers/patch_embed.py",
+      "bytes": 24324,
+      "sha256": "7b7e670f8e6a2828752a65297025fb903fc2fbe0298617a3cd29d804be1455aa"
+    },
+    {
+      "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/layers/attention.py",
+      "bytes": 9218,
+      "sha256": "5fcb14cb16e7382a4845d7aa97328253745827a6f1399e60632ad527fd8c1e07"
+    },
+    {
+      "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/layers/mlp.py",
+      "bytes": 10659,
+      "sha256": "c024128a1c7e2a55ebc5e33a7c94c585ae1e960cd032b39b08445ea30f05c5a5"
+    },
+    {
+      "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/layers/config.py",
+      "bytes": 4577,
+      "sha256": "59ec44335504ed70c5c3a02a7cf91d943c6435ee87c1006063730835783fa4e5"
+    },
+    {
+      "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/layers/helpers.py",
+      "bytes": 1053,
+      "sha256": "f552ea203f238ddc3f527dbbd05deb40bbcdcfdbd032137d9adb3b924fcc6bf6"
+    },
+    {
+      "path": ".references/multimodal-dit/timm-1.0.22-v1/upstream/timm/layers/format.py",
+      "bytes": 1109,
+      "sha256": "8b4d8d2d76d65cfbf8589092505e0c9d28d0a7af7df941abe59deb9cc664dfae"
+    },
+    {
+      "path": "D:\\零基础入门大模型\\.references\\multimodal-dit\\primary-v1\\repo\\models.py",
+      "bytes": 14995,
+      "sha256": "1b8031a1340a3d1045c0bdb382334068f5f20e32edf67b3e6aba961ba91846ca"
+    }
+  ],
+  "checks": [
+    {
+      "name": "conv_patch_equals_declared_hand_projection",
+      "passed": true,
+      "result": {
+        "shape": [
+          1,
+          4,
+          4
+        ],
+        "output": [
+          [
+            [
+              2.5,
+              102.5,
+              4.0,
+              100.0
+            ],
+            [
+              4.5,
+              104.5,
+              4.0,
+              100.0
+            ],
+            [
+              10.5,
+              110.5,
+              4.0,
+              100.0
+            ],
+            [
+              12.5,
+              112.5,
+              4.0,
+              100.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "configured_size_check_does_not_prove_divisibility",
+      "passed": true,
+      "result": {
+        "mismatched_input_rejected": true,
+        "configured_5_patch2_tokens": 4,
+        "last_row_column_ignored": true,
+        "recommendation": "validate positive dimensions and exact divisibility before constructing the original model"
+      }
+    },
+    {
+      "name": "fixed_2d_positions_width_before_height",
+      "passed": true,
+      "result": {
+        "d4_grid2": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.8414709848078965,
+            0.5403023058681398,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.8414709848078965,
+            0.5403023058681398
+          ],
+          [
+            0.8414709848078965,
+            0.5403023058681398,
+            0.8414709848078965,
+            0.5403023058681398
+          ]
+        ],
+        "max_error": 0.0
+      }
+    },
+    {
+      "name": "two_heads_and_cpu_sdpa_match_hand_weights",
+      "passed": true,
+      "result": {
+        "head0_weights": [
+          [
+            0.75,
+            0.25
+          ],
+          [
+            0.25,
+            0.75
+          ]
+        ],
+        "head1_self_weight": 0.9878048780487805,
+        "actual": [
+          [
+            [
+              0.75,
+              0.24999999999999994,
+              1.975609756097561,
+              0.024390243902438994
+            ],
+            [
+              0.24999999999999994,
+              0.75,
+              0.024390243902438994,
+              1.975609756097561
+            ]
+          ]
+        ],
+        "fused_default_observed": true,
+        "cpu_sdpa_max_error": 5.551115123125783e-17,
+        "scope": "no mask/dropout; not a GPU kernel benchmark"
+      }
+    },
+    {
+      "name": "pointwise_mlp_tanh_gelu_and_token_permutation",
+      "passed": true,
+      "result": {
+        "output": [
+          [
+            [
+              2.795789684696052,
+              -2.113405703479498
+            ],
+            [
+              3.3541692710680078,
+              -1.053857567155089
+            ]
+          ]
+        ],
+        "token_permutation_equivariant": true
+      }
+    },
+    {
+      "name": "layernorm_population_variance_and_broadcast_modulation",
+      "passed": true,
+      "result": {
+        "means": [
+          4,
+          5
+        ],
+        "population_variance": 5,
+        "normalized": [
+          [
+            [
+              -1.3416406523358153,
+              -0.4472135507786051,
+              0.4472135507786051,
+              1.3416406523358153
+            ],
+            [
+              -1.3416406523358153,
+              -0.4472135507786051,
+              0.4472135507786051,
+              1.3416406523358153
+            ]
+          ]
+        ],
+        "modulated": [
+          [
+            [
+              -1.0124609785037229,
+              -0.4472135507786051,
+              -0.7763932246106975,
+              2.0
+            ],
+            [
+              -1.0124609785037229,
+              -0.4472135507786051,
+              -0.7763932246106975,
+              2.0
+            ]
+          ]
+        ],
+        "scale_minus_one_collapses_feature_to_shift": true
+      }
+    },
+    {
+      "name": "timestep_frequency_embedding",
+      "passed": true,
+      "result": {
+        "output": [
+          [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.5403023362159729,
+            0.9999499917030334,
+            0.8414709568023682,
+            0.009999833069741726
+          ]
+        ],
+        "frequencies": [
+          1,
+          0.01
+        ]
+      }
+    },
+    {
+      "name": "tiny_parameter_count_includes_modulation_excludes_fixed_positions",
+      "passed": true,
+      "result": {
+        "trainable": 15104,
+        "frozen_positions": 64,
+        "all_parameters": 15168,
+        "parts": {
+          "patch": 144,
+          "time_mlp": 4384,
+          "class_table": 64,
+          "two_blocks": 9696,
+          "final_modulation": 544,
+          "final_linear": 272
+        }
+      }
+    },
+    {
+      "name": "actual_unpatchify_matches_named_axes",
+      "passed": true,
+      "result": {
+        "shape": [
+          1,
+          4,
+          4,
+          4
+        ],
+        "first_channel": [
+          [
+            0.0,
+            4.0,
+            16.0,
+            20.0
+          ],
+          [
+            8.0,
+            12.0,
+            24.0,
+            28.0
+          ],
+          [
+            32.0,
+            36.0,
+            48.0,
+            52.0
+          ],
+          [
+            40.0,
+            44.0,
+            56.0,
+            60.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "null_label_is_extra_embedding_and_eval_disables_random_drop",
+      "passed": true,
+      "result": {
+        "forced_labels": [
+          0,
+          3,
+          2
+        ],
+        "table_rows": 4,
+        "null_embedding_nonzero": true,
+        "eval_rng_unchanged": true
+      }
+    }
+  ],
+  "failures": [
+    {
+      "error": "RuntimeError('mat1 and mat2 must have the same dtype, but got Float and Double')",
+      "checks_completed": 10
+    }
+  ],
+  "gpu_used": false,
+  "weights_downloaded": false,
+  "full_training_runs": 0,
+  "image_quality_metrics": null,
+  "tiny_dit_instances": 1,
+  "illustrative_updates": 0,
+  "torch": "2.9.1+cpu",
+  "numpy": "1.26.4",
+  "timm": "1.0.22",
+  "passed": false,
+  "finished_at": "2026-10-17T22:13:51.160025+00:00"
+}

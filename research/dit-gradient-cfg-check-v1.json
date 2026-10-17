@@ -1,0 +1,77 @@
+{
+  "started_at": "2026-10-17T22:15:05.873947+00:00",
+  "scope": "only pending tiny-model gradient and controlled CFG checks; earlier ten not rerun",
+  "previous_failure": {
+    "path": "research/dit-components-check-v1.json",
+    "sha256": "7cd53005b91df82a9dddfebd303d289b074244a62fd772bd2bfc8bb3bd2e94fd"
+  },
+  "precision_change": "original FP32 full-model path; no upstream code change",
+  "checks": [
+    {
+      "name": "identity_blocks_zero_head_and_staged_gradient",
+      "passed": true,
+      "initial_identities": [
+        true,
+        true
+      ],
+      "initial_output_all_zero": true,
+      "scope": "three tiny-array SGD updates; not diffusion task training"
+    },
+    {
+      "name": "actual_cfg_wrapper_guides_first_three_only",
+      "passed": true,
+      "conditional_output": [
+        2.0,
+        4.0,
+        6.0,
+        4.0,
+        0.10000000149011612,
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645
+      ],
+      "unconditional_rest": [
+        2.0,
+        -0.10000000149011612,
+        -0.20000000298023224,
+        -0.30000001192092896,
+        -0.4000000059604645
+      ],
+      "scope": "controlled callback with original C4 convention, not sampling"
+    }
+  ],
+  "tiny_dit_instances": 1,
+  "illustrative_updates": 3,
+  "full_training_runs": 0,
+  "gpu_used": false,
+  "weights_downloaded": false,
+  "gradient_trace": [
+    {
+      "step": 0,
+      "loss": 0.22669292986392975,
+      "head": 0.6051865816116333,
+      "gate_weight": 0.0,
+      "attention_qkv": 0.0,
+      "mlp_first": 0.0
+    },
+    {
+      "step": 1,
+      "loss": 0.22289513051509857,
+      "head": 0.599462628364563,
+      "gate_weight": 1.5019995771581307e-05,
+      "attention_qkv": 0.0,
+      "mlp_first": 0.0
+    },
+    {
+      "step": 2,
+      "loss": 0.2191699594259262,
+      "head": 0.5938120484352112,
+      "gate_weight": 2.9940734748379327e-05,
+      "attention_qkv": 3.897337563785186e-09,
+      "mlp_first": 1.835018914597697e-09
+    }
+  ],
+  "torch": "2.9.1+cpu",
+  "passed": true,
+  "finished_at": "2026-10-17T22:15:10.978923+00:00"
+}

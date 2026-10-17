@@ -1,19 +1,21 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1614 DiT起步）**：Goal active；父757218ce1aad7dbd14bc030336501118c3437ce3。1613已完成，本批读DiT并完成第一节，属于progress。接收research/dit-intake-acceptance-v1.json；整书未完成/未公开。
+> **最新续作定位（2026-10-18，1614 DiT前四节）**：Goal active；父a9712ca87c6f099d7add7848e90f2c26dbb19445，5500af洁净。上轮起步与本轮前四节均progress。接收research/dit-section4-acceptance-v1.json；整书未完成/未公开。
 >
-> **下一步直接继续1614**：核定timm的PatchEmbed/Attention/Mlp实际依赖源码，推进第2—4节及原创小任务，再后半章、Lab110 B/C/D完整设计、六答案/六交互/全章复读/正式站点验收。不要重读本批25页或重跑已有13组检查来增加次数。flow matching分后续单元，视频生成、统一多模态、17编、家族、论文博客、Datawhale逐篇阅读与完整首版公开全部保留。
+> **下一步从1614第5节继续**：计算/参数/同预算比较、作者实际训练采样第6节、评价第7节；随后冻结Lab110 B/C/D完整设计与原创材料，完成第8/六答案/六交互/全章复读/正式站点验收。已读DiT25页和已通过旧13组/新12组不重跑来增加次数。flow matching分后续单元；视频生成、统一多模态、17编、家族、论文博客、Datawhale逐篇阅读与全首版公开全部保留。
 >
-> 候选research/reading/multimodal-dit-course-candidate.md第一节12小节，17628B/SHAeaf97ee3af15866df2ea772cbf96a5e55962c8cb301c56b4490cc9490e3eb58d；aaa2ef/233296作者复读，068ba3严格77公式/13显示式/2表/4来源通过。只有第一节，没有正式1614；正式目录仍238内容+7导航。八节/六题/Lab110合同见multimodal-dit-intake-v1.md。
+> 候选reading/multimodal-dit-course-candidate.md前四节49小节，52756B/SHA6c1d3625789ce3632e7b2f0f02bffae9f173b93b3a40a8f3769a4d3aa3baa7ed；a50353严格303公式/52显示式/3表/8来源通过。6807a1/437caa/2b5768新增第2—4节全文作者复读。第一节只改1.3轴顺序措辞，避免把view等同内存复制；数值/其他正文保持。正式1614仍无，站点238内容+7导航。
 >
-> DiT正式ICCV11页+supp14页全部文字/页图已读；12文本2650行+Notebook7单元实际读，1ff9cf ledger。源ed81ce2229091fd4ecc9a223645f95cf379d582b，.references/multimodal-dit/primary-v1缓存不提交；两获取manifest保留acquired_not_read历史状态，当前阅读看新ledger。timm/diffusers依赖/weights/data/未采用timestep_sampler/README两图未读或未下载；Notebook输出空，未执行。Datawhale只是旧diy-llm9章记录与548–567行回看，无新增全文信用。
+> 当前采用timm1.0.22官方commit78c3724f4545c0067d0b4d2f7df6337196be01ce，03b89a核7个已装Python文件与官方字节相同，不是作者历史lock。新增7全文1001行含LICENSE/本地trace_utils13行，2局部325行（vision_transformer1–175，patch_embed1–150），325d24 ledger。attention231/mlp290/config165/helpers43/format58/Apache许可201全文；未读部分与其他导入模块不计。
 >
-> Lab110 a_foundations.py标准库8组首次通过fad213；check-dit-execution-v1.py固定辅助代码5组CPU通过064309，Torch2.9.1+cpu/NP1.26.4/Python3.13.7，非原历史环境复现。没有DiT/VAE实例、训练、生成图或GPU。ordinary250末999对ddim250末996；零方差参数是几何平均；vb detach只针对epsilon叶输出；t0抽噪再mask；离散端点不等于连续潜密度。源probe小数值见独立报告；完整B/C/D尚未冻结。
+> check-dit-components-v1.py在34ffbb exit1：前10项已过，整网double测试碰到时间嵌入固定float32，Float/Double失败报告原样保留。check-dit-gradient-cfg-v1.py只补两项，851db5 exit0，原FP32路径下3次固定数组SGD验证头→门→分支；未重跑前10项。共构造2微型DiT（失败例0更新/成功例3更新），不是完整图像训练；无权重/数据/GPU。细节reading/multimodal-dit-timm-v1.md，结果f302b7完整读回。
 >
-> 原论文/code区别已记录：只有前三潜通道CFG，ft-MSE分析与ft-EMA最终成绩，作者JAX/TPU与PyTorch移植，final head0与identity block不同，variance值未clamp，原训练无完整resume/AMP、EMA仍更新冻结位置。原始code许可证CC BY-NC4.0，未提交上游实现；flow/SiT等没有冒记阅读。
+> 新检查要点：5/p2严格尺寸仍可floor丢边，Lab应构造前验证整除；实际投影/双头3/4和81/82/SDPA/LN/MLP/位置/时钟/空类/逆重排通过；小模型15104trainable+64固定位置。原CFG wrapper硬写前三通道，只按C4控制回调核验，不可直接用于小C2并称历史协议。原DiT源码/依赖未修改。源缓存.references/multimodal-dit保持不提交。
 >
-> 1613正式latent-image-generation.md保持189535B/SHAb300c6d3272366c667cedea2312ebc7cfc9f4260d08574f5fa8835bbffa54d51，8节141主小节/6答案/6交互，旧768公式/154显示与构建/24图/搜索收藏等验收见latent-image-formal-acceptance-v1.json。本批不重复网站构建；无新浏览器/预览进程。1503–1514独立审阅11发现已关闭，本批不重派、不扩16xx授权。
+> 前批DiT正式11+supp14全部文字/页图、固定ed81ce2229091fd4ecc9a223645f95cf379d582b的12文本2650行/Notebook7单元已读；8原创算术+5扩散辅助核对原样保持。新论文/Datawhale全文信用0；原作者README两样本图、未采用timestep_sampler、diffusers实际依赖、weights/data未读/未下载。完整B/C/D尚未冻结，别把Lab109未运行权重当现成输入。
 >
-> Lab109 B163/C35/D250、Lab108 B60/C28/D102均not_started/actual_results=null/runtimefalse；旧失败与所有证据保持。默认无权重/图集下载、完整训练/GPU费用。d8d379核PRIVATE，每批持续commit/push；首版完整验收后才公开仓库与Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+> 1613正式189535B/SHAb300c6d3272366c667cedea2312ebc7cfc9f4260d08574f5fa8835bbffa54d51，8节141主小节/6答案/6交互、旧768公式/154显示与构建/24图审等验收保持。本轮未改docs前端，无全站重建/新浏览器服务。1503–1514独立审阅已关闭，不重派、不扩16xx授权。
+>
+> Lab109 B163/C35/D250、Lab108 B60/C28/D102均未启动/null/runtimefalse；旧失败保留。持续私有commit/push，完整首版验收后才公开仓库与Pages。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2不变。
 
 下方保留历史迁移记录。
 
