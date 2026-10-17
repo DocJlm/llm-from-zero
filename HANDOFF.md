@@ -1,4 +1,16 @@
 # 《零基础入门大模型》换机交接
+> **最新续作定位（2026-10-17）**：完整Goal active。父feb8cf825c3eb72d477a4e69b69ea1b47cf2fe90由f8719d核洁净=origin/main，1610正式章已验收。本批推进1611视频：八节制作路线、FFmpeg时间合同选读，以及Lab107 A执行前23输入/手算预期和22拒绝声明冻结；34材料关系核对通过，不是处理器或媒体运行。
+>
+> **下一步**读research/reading/multimodal-video-intake-design-v1.md、multimodal-video-timeline-freeze-v1.md、video-timeline-freeze-acceptance-v1.json与labs/107-video-time-evidence/TIMELINE_SPEC_V1.md，先实现A并真实核对23用例/22拒绝，输出到新目录，保留首轮差异。输入/预期/规格/作者生成器四文件已冻结，不改预期迎合实现。随后冻结B原创像素/媒体编码合同再实际FFmpeg解码；继续视频模型/长视频/定位评测和CPU至多GPU完整设计、八节正文/六答案/交互/正式1611。当前1611正文/处理器/媒体均无，站点235+7不变。
+>
+> cd3c31固定FFmpeg fa5a6055422a9e38905de9274e63f245cef96c57，对应现有20240718工具，不是最新版声明；源在.references，manifest保存九下载身份与两个本地二进制/版本身份。41ae01/41fc1b/ebd164选读1691行，只有129行许可全文，其余七份文档/代码部分；0072ec逐项台账与Datawhale三旧条目映射，新论文/Datawhale全文0。未跑媒体、未安装工具。
+>
+> eff642作者材料：7帧非零起点/VFR、40ms闪灯；四槽最近帧F1/F3/F4/F6漏灯，八槽只有5唯一帧/3内容，50ms容差后7/8。2ae614为34条有限材料关系核对，不执行采样处理器或拒绝例；两JSON actual_results=null。包PTS/DTS表独立于7帧，content_id只是标签而非像素SHA，B桥接须保留原probe的0 duration未知含义，模型不接收真值state标签。
+>
+> 旧1610/所有Lab106原件与Gloo失败不重跑，历史12558B交接尾保持。无待轮询句柄、新16编代理、权重/模型/音频下载、真人素材或GPU费用；没有站点构建/公开。新提交号以git log/origin/main实时核实。全书扩散/流匹配/统一多模态/证据助手、第17编、家族/原文/相关阅读及最终公开范围继续。
+
+## 此前1610正式接入批次定位（历史记录）
+
 > **最新续作定位（2026-10-17）**：完整Goal active。1610《模型怎样发出声音并参与对话》正式接入完成：九节88小节、六完整答案、八交互，476公式/106显示；全站235内容+7导航。父c8931c4b96beaff2a8e9c0fd92ad1d099bf9f41a，仓库75a479核PRIVATE/main。当前批提交号应以git log及origin/main实时核实，不能把本文父提交当新提交。
 >
 > **下一步**先读research/reading/multimodal-speech-generation-site-review-v1.md与speech-generation-integration-acceptance-v1.json；1610本地作者验收已完成，不从旧摘要重新写作/重跑。转入视频时间轴与时序证据，拟正式1611，依curriculum-multimodal.md保留的完整范围设计来源阅读与原创CPU小实验及模型实验方案，再推进扩散/流匹配/统一多模态、证据助手、第17编、家族/原文和最终公开。尚无16编独立子代理审阅授权，不沿用15编授权启动新代理。

@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "scope": "Author-declared finite timing materials, not observed FFmpeg/model data",
+  "actual_results": null,
+  "source": {
+    "source_id": "authored-vfr-seven",
+    "time_base": [
+      1,
+      1000
+    ],
+    "origin_tick": "1000",
+    "end_tick": "1520",
+    "timestamp_provenance": "author_declared_pts_not_ffprobe_output",
+    "frames": [
+      {
+        "frame_id": "F0",
+        "pts_tick": "1000",
+        "duration_tick": "40",
+        "content_id": "left-dark",
+        "state": {
+          "card": "left",
+          "lamp_on": false
+        }
+      },
+      {
+        "frame_id": "F1",
+        "pts_tick": "1040",
+        "duration_tick": "80",
+        "content_id": "slot-dark",
+        "state": {
+          "card": "slot",
+          "lamp_on": false
+        }
+      },
+      {
+        "frame_id": "F2",
+        "pts_tick": "1120",
+        "duration_tick": "40",
+        "content_id": "slot-light",
+        "state": {
+          "card": "slot",
+          "lamp_on": true
+        }
+      },
+      {
+        "frame_id": "F3",
+        "pts_tick": "1160",
+        "duration_tick": "160",
+        "content_id": "slot-dark",
+        "state": {
+          "card": "slot",
+          "lamp_on": false
+        }
+      },
+      {
+        "frame_id": "F4",
+        "pts_tick": "1320",
+        "duration_tick": "80",
+        "content_id": "right-dark",
+        "state": {
+          "card": "right",
+          "lamp_on": false
+        }
+      },
+      {
+        "frame_id": "F5",
+        "pts_tick": "1400",
+        "duration_tick": "40",
+        "content_id": "right-dark",
+        "state": {
+          "card": "right",
+          "lamp_on": false
+        }
+      },
+      {
+        "frame_id": "F6",
+        "pts_tick": "1440",
+        "duration_tick": "80",
+        "content_id": "right-dark",
+        "state": {
+          "card": "right",
+          "lamp_on": false
+        }
+      }
+    ]
+  },
+  "event_truth": {
+    "lamp_on": [
+      "3/25",
+      "4/25"
+    ],
+    "truth_provenance": "authored_state_interval"
+  },
+  "packet_table": {
+    "id": "authored-four-reordered",
+    "time_base": [
+      1,
+      1000
+    ],
+    "origin_tick": "1000",
+    "packets": [
+      {
+        "id": "P0",
+        "pts_tick": "1000",
+        "dts_tick": "920",
+        "pict_type": "I"
+      },
+      {
+        "id": "P1",
+        "pts_tick": "1120",
+        "dts_tick": "960",
+        "pict_type": "P"
+      },
+      {
+        "id": "P2",
+        "pts_tick": "1040",
+        "dts_tick": "1000",
+        "pict_type": "B"
+      },
+      {
+        "id": "P3",
+        "pts_tick": "1080",
+        "dts_tick": "1040",
+        "pict_type": "B"
+      }
+    ],
+    "scope": "Separate pedagogical table, not the seven-frame source or measured compressed packets"
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "operation": "normalize"
+    },
+    {
+      "id": "T02",
+      "operation": "uniform_slots",
+      "count": 4,
+      "policy": "nearest_pts"
+    },
+    {
+      "id": "T03",
+      "operation": "uniform_slots",
+      "count": 8,
+      "policy": "nearest_pts"
+    },
+    {
+      "id": "T04",
+      "operation": "uniform_slots",
+      "count": 8,
+      "policy": "nearest_pts",
+      "max_error": "1/20"
+    },
+    {
+      "id": "T05",
+      "operation": "sample",
+      "queries": [
+        "2/25"
+      ],
+      "policy": "nearest_pts"
+    },
+    {
+      "id": "T06",
+      "operation": "sample",
+      "queries": [
+        "1/4"
+      ],
+      "policy": "nearest_pts",
+      "max_error": "2/25"
+    },
+    {
+      "id": "T07",
+      "operation": "sample",
+      "queries": [
+        "1/4"
+      ],
+      "policy": "causal_previous"
+    },
+    {
+      "id": "T08",
+      "operation": "sample",
+      "queries": [
+        "1/4"
+      ],
+      "policy": "causal_previous",
+      "max_error": "2/25"
+    },
+    {
+      "id": "T09",
+      "operation": "sample",
+      "queries": [
+        "-1/1000",
+        "0",
+        "1/25",
+        "3/25",
+        "4/25",
+        "8/25",
+        "2/5",
+        "11/25",
+        "13/25"
+      ],
+      "policy": "hold_interval"
+    },
+    {
+      "id": "T10",
+      "operation": "sample",
+      "source_edits": [
+        {
+          "path": [
+            "frames",
+            3,
+            "duration_tick"
+          ],
+          "value": "40"
+        }
+      ],
+      "queries": [
+        "11/50"
+      ],
+      "policy": "hold_interval"
+    },
+    {
+      "id": "T11",
+      "operation": "sample",
+      "source_edits": [
+        {
+          "path": [
+            "frames",
+            6,
+            "duration_tick"
+          ],
+          "value": null
+        }
+      ],
+      "queries": [
+        "1/2"
+      ],
+      "policy": "hold_interval"
+    },
+    {
+      "id": "T12",
+      "operation": "sample",
+      "queries": [
+        "441/1000",
+        "89/200",
+        "9/20"
+      ],
+      "policy": "nearest_pts"
+    },
+    {
+      "id": "T13",
+      "operation": "packet_order",
+      "packet_table": "authored-four-reordered"
+    },
+    {
+      "id": "T14",
+      "operation": "rate_counterexample",
+      "frame_index": 3,
+      "assumed_constant_rate": "25",
+      "authored_count_over_span_rate": "175/13"
+    },
+    {
+      "id": "T15",
+      "operation": "audio_clock",
+      "audio_time_base": [
+        1,
+        48000
+      ],
+      "audio_start_tick": "45600",
+      "sample_offset": "8160"
+    },
+    {
+      "id": "T16",
+      "operation": "crop",
+      "interval": [
+        "1/10",
+        "7/20"
+      ],
+      "selection": "pts_inside",
+      "reset_origin": "1/10"
+    },
+    {
+      "id": "T17",
+      "operation": "crop",
+      "interval": [
+        "1/10",
+        "7/20"
+      ],
+      "selection": "interval_overlap",
+      "reset_origin": "1/10"
+    },
+    {
+      "id": "T18",
+      "operation": "interval_iou",
+      "truth": [
+        "3/25",
+        "4/25"
+      ],
+      "predictions": [
+        [
+          "1/10",
+          "1/5"
+        ],
+        [
+          "0",
+          "1/10"
+        ],
+        null
+      ]
+    },
+    {
+      "id": "T19",
+      "operation": "affine_clock",
+      "scale": "1001/1000",
+      "offset": "-1/20",
+      "local_times": [
+        "0",
+        "100"
+      ]
+    },
+    {
+      "id": "T20",
+      "operation": "tick_precision",
+      "origin_tick": "9007199254740992",
+      "pts_tick": "9007199254740993",
+      "time_base": [
+        1,
+        1000
+      ]
+    },
+    {
+      "id": "T21",
+      "operation": "sample",
+      "queries": [],
+      "policy": "nearest_pts"
+    },
+    {
+      "id": "T22",
+      "operation": "sample",
+      "source_edits": [
+        {
+          "path": [
+            "frames"
+          ],
+          "value": []
+        }
+      ],
+      "queries": [
+        "0"
+      ],
+      "policy": "nearest_pts"
+    },
+    {
+      "id": "T23",
+      "operation": "sample",
+      "queries": [
+        "2/25"
+      ],
+      "policy": "nearest_pts",
+      "max_error": "1/25"
+    }
+  ],
+  "rejection_cases": [
+    {
+      "id": "N01",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "time_base",
+            1
+          ],
+          "value": 0
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "invalid_time_base"
+    },
+    {
+      "id": "N02",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "time_base",
+            0
+          ],
+          "value": 0
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "invalid_time_base"
+    },
+    {
+      "id": "N03",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "time_base",
+            1
+          ],
+          "value": true
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "invalid_time_base"
+    },
+    {
+      "id": "N04",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "frames",
+            2,
+            "pts_tick"
+          ],
+          "value": null
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "missing_pts"
+    },
+    {
+      "id": "N05",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "frames",
+            2,
+            "pts_tick"
+          ],
+          "value": "1040"
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "non_increasing_pts"
+    },
+    {
+      "id": "N06",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "frames",
+            3,
+            "pts_tick"
+          ],
+          "value": "1100"
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "non_increasing_pts"
+    },
+    {
+      "id": "N07",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "frames",
+            1,
+            "frame_id"
+          ],
+          "value": "F0"
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "duplicate_frame_id"
+    },
+    {
+      "id": "N08",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "frames",
+            2,
+            "duration_tick"
+          ],
+          "value": "-1"
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "invalid_duration"
+    },
+    {
+      "id": "N09",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "frames",
+            2,
+            "duration_tick"
+          ],
+          "value": "0"
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "invalid_duration"
+    },
+    {
+      "id": "N10",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "frames",
+            2,
+            "duration_tick"
+          ],
+          "value": "80"
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "overlapping_duration"
+    },
+    {
+      "id": "N11",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "frames",
+            6,
+            "duration_tick"
+          ],
+          "value": "81"
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "duration_exceeds_end"
+    },
+    {
+      "id": "N12",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "origin_tick"
+          ],
+          "value": "1001"
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "pts_out_of_segment"
+    },
+    {
+      "id": "N13",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "end_tick"
+          ],
+          "value": "1000"
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "invalid_segment"
+    },
+    {
+      "id": "N14",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "frames",
+            0,
+            "pts_tick"
+          ],
+          "value": "1000.5"
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "invalid_tick"
+    },
+    {
+      "id": "N15",
+      "operation": "normalize",
+      "source_edits": [
+        {
+          "path": [
+            "frames",
+            0,
+            "pts_tick"
+          ],
+          "value": "9223372036854775808"
+        }
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "tick_out_of_int64"
+    },
+    {
+      "id": "N16",
+      "operation": "sample",
+      "queries": [
+        "0"
+      ],
+      "policy": "nearest_pts",
+      "max_error": "-1",
+      "expected_status": "rejected",
+      "expected_reason": "invalid_tolerance"
+    },
+    {
+      "id": "N17",
+      "operation": "uniform_slots",
+      "count": 0,
+      "policy": "nearest_pts",
+      "expected_status": "rejected",
+      "expected_reason": "invalid_count"
+    },
+    {
+      "id": "N18",
+      "operation": "uniform_slots",
+      "count": true,
+      "policy": "nearest_pts",
+      "expected_status": "rejected",
+      "expected_reason": "invalid_count"
+    },
+    {
+      "id": "N19",
+      "operation": "sample",
+      "queries": [
+        "0"
+      ],
+      "policy": "invented",
+      "expected_status": "rejected",
+      "expected_reason": "unknown_policy"
+    },
+    {
+      "id": "N20",
+      "operation": "sample",
+      "queries": [
+        "nan"
+      ],
+      "policy": "nearest_pts",
+      "expected_status": "rejected",
+      "expected_reason": "invalid_fraction"
+    },
+    {
+      "id": "N21",
+      "operation": "interval_iou",
+      "truth": [
+        "0",
+        "0"
+      ],
+      "predictions": [
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "invalid_interval"
+    },
+    {
+      "id": "N22",
+      "operation": "affine_clock",
+      "scale": "0",
+      "offset": "0",
+      "local_times": [
+        "0"
+      ],
+      "expected_status": "rejected",
+      "expected_reason": "invalid_clock_scale"
+    }
+  ],
+  "validation_precedence": "Parse types/ranges, validate segment, all frame identities and PTS order, then duration spans; then operation arguments."
+}

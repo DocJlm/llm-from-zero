@@ -2082,3 +2082,14 @@ REAL_MODEL_INTAKE_V1.md列CPU至多GPU及双工D01—D10制作起点，5a52a6完
 初轮21截图复看定位码表列宽和手机SVG小字，修后再构建189.52秒成功（118878），保留中断构建日志及原chunk-size提示。1b4c35最终桌面/手机八组件无页面溢出，全部476公式可见，宽表可键盘横滑；a70b30读回字号22、书签刷新恢复20000px、Enter回顶和1608/1609互链通过。33f2ec标题/正文1572864000搜索及9.4锚点点击通过，最终17张截图逐张查看。搜索dialog定位失败保留，按现场容器修正检查器，未改产品；浏览器监听窗口无error/warning/HTTP失败。
 
 eb6e92/1fe751关闭浏览器与预览，75a479确认无遗留会话/4177进程。最终来源/源码/证据身份及69旧Lab文件、12558B交接历史尾的复核见speech-generation-integration-acceptance-v1.json；详细范围见reading/multimodal-speech-generation-site-review-v1.md。README数量和制作路线更新。没有新通读、代理、模型/权重下载、安装、真人音频或GPU费用；真实DDP/Gloo失败原件不变。下一主线1611视频，再扩散/流匹配/统一模型和整书其余范围；Goal active，持续私有备份，未公开Pages。
+
+
+## 2026-10-17：1611视频时间合同与Lab107 A材料冻结
+
+f8719d核前批feb8cf825c3eb72d477a4e69b69ea1b47cf2fe90洁净且等于origin/main，1610已完成正式接入。新1611八节设计独立按视频时间/时序证据组织，Lab107分A精确算术、B真实短媒体、C模型采用实现、D完整推理/训练设计；未把Goal缩成抽帧工具或重写旧语音章。
+
+a7823e确认现有FFmpeg/ffprobe N-116328-gfa5a605542-20240718；cd3c31固定完整commit fa5a6055422a9e38905de9274e63f245cef96c57，取得八文档/源码和提交元数据，源全在.references。41ae01/41fc1b/ebd164实际选读1691行：七部分文档/代码与一份129行许可全文；0072ec落逐项JSONL和Datawhale旧条目映射，新论文/Datawhale全文0。PTS/DTS/启发式时间、流/格式单位、read_intervals包级边界、fps/trim/setpts区别成为规格依据，未解码/编码媒体。
+
+eff642生成七帧VFR作者表、23输入/手算预期和22拒绝声明；2ae614的34材料关系检查通过，尚非处理器验收，actual_results=null。四槽漏掉40ms闪灯，八槽只有5唯一帧/3内容，50ms容差7/8；另有时钟/裁剪/IoU/缺失/2^53精度与包重排。四件执行前原件身份在video-timeline-freeze-acceptance-v1.json，README注明FFmpeg duration0须按未知桥接及模型不接收真值标签。
+
+1611尚无正式正文/处理器/媒体/模型结果，站点235+7保持且不重构建。HANDOFF历史12558B尾保留，无待轮询句柄、安装、代理、权重/音频下载、真人素材或GPU费用。下一步先执行A23+22，再冻结B和接读视频模型/长视频/评测，整书其余范围与私有备份/完整验收后公开不变，Goal active。
