@@ -2756,3 +2756,14 @@ d9805a标准库14/14首次通过，98b1f9全文读回；无模型/更新/网络/
 初版解析图颜色自动范围不同，另存ba451d共享色阶图并实际看；初版G目标有1点超出[-4,4]，80dc2f单独新图以[-4.75,4.75]全显示，实际看图。原源/初版图/报告保持。发现FP32 .02/.98分别舍入至.01999999955/.98000001907，数值v2只细化阶段时间/同精度端点检查；78e70a定点5110阶段通过，b305b5读回，不重跑前16项。采用清单b-adopted-v1.json同时绑定最终主规格/细则/合同/计划和全部证据。
 
 接收flow-b-design-acceptance-v1.json。候选正文和正式1614/旧Lab/41项A及原FP64失败原样，239+7保持；本轮无全量ODE计划/模型/优化器/GPU/新Datawhale/新独立代理/网页构建。下一轮直接C作者路径和D CPU至多GPU/AMP/恢复/资源设计，再第7—8节/六题/交互/正式验收。252c2c确认PRIVATE，持续私有commit/push；不把备份当整书完成，Goal active，最终公开仍在全书验收后。
+
+
+## 2026-10-18：Lab111 C作者来源、权重复现设计与类型边界
+
+父42f42f6897add069c5e61ee83c03ca22b8ea4795，f2077d本轮开始洁净；上一轮与本轮均progress。取得SD3 other_impls、RF运行/评测/数据/骨干/EMA等新源，七新全文1950行；TFGAN2.0.0只读586/1170行，两tokenizer卡仅文字。固定仓库树Git blob/发布wheel校验通过。初始猜错run_lib_rectified_flow.py404后由实际main导入改取run_lib.py；访问SD3 gated raw401保持，不接受条件不绕过。公开模型卡文字和API/LFS元数据分开，模型权重、图集、Inception未下载，词表机器资产不算教学通读。Context7未返回所需接口，文档HTML局部查找不给完整阅读信用。
+
+870201接口8检查通过（真实本地CLIP、假T5、玩具加载器与源循环算术），bc1d54全部检查紧凑读回；84bb2a新C设计11检查通过，f7831b全部读回。补b12bec新CPU类型1探针通过、2927ef全读，3次无参数core/6分支，无CUDA验证：状态Half→Float，原s_in仍Half。C数值细则要求保存该恢复状态、乘1000后再.float、一次process_out、明确RF误差坐标/特征分块阈值。原A/B已过检查及失败不重跑。
+
+完成C_SPEC_V1/C_NUMERIC_DETAILS及来源/提示/合同/175作业图，c-adopted-v1共同绑定。6RF权重H/P、33组全量三指标、固定SD3八提示/两seed/九P对照与恢复/人工分母齐全。RF计划路径1661584、评分1650000图，SD3主160+恢复4；RK45总调用保持未知，175作业全not_started/null/runtimefalse，D资源待。41aa20/71265f全文作者复读主规格，2927ef细则/结果读回及措辞修正；非独立审阅。
+
+接收flow-c-design-acceptance-v1.json；下一轮D完整CPU至多GPU/AMP/归约/内存磁盘/恢复与跨B/C门槛，再第7—8节/六答案/交互/正式1615。候选六节/239+7/1614及旧Lab全保持，本轮无build/browser/新代理/新Datawhale信用。源码缓存与tokenizer/wheel不提交，原历史后缀12558B不动。持续私有commit/push，Goal active；完整首版验收后公开。

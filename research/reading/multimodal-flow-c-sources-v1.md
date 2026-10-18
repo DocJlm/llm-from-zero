@@ -1,0 +1,23 @@
+# Lab111 C：作者复现入口与实际阅读范围
+
+本轮在固定版本上完整读了SD3 `other_impls.py`492行，以及RF六个新增文本1458行；新增七文本1950行。RF新取utils.py与旧快照逐字节相同，只记重复映射，不增加阅读信用。TF-GAN2.0.0的classifier_metrics.py只读六段共586/1170行，并非完整库。逐文件范围、具体观察和工具证据见同名ledger。
+
+SD3参考库累计所选六文本1843行，其他来源未因此自动变成已读。other_impls把CLIP-L/G的隐藏与pooled选择分开，T5乘K的sqrt抵消SDPA缩放、跨层复用相对位置偏置；文本包装器逐词调用tokenizer，权重参数实际忽略。CLIP只补齐不截断，T5只设min77。空CLIP-L的EOS填充与G的0填充不同，不能把编码器缓存只按原prompt字符串而忽略wrapper/version。
+
+固定SD3模型API公开返回revision `19b7f516efea082d257947e057e6f419e26fd497`，四个选定权重文件的长度与发布LFS SHA可见；没有取得模型正文。raw README、所请求LICENSE路径和text_encoders/README均401；随后API确认许可实际文件名LICENSE.md，但没有因此反复尝试受限内容。公开主模型卡页面文字已读，固定版本许可全文与text_encoders说明未读；没有点击接受条件或填写联系信息。公共卡说明、固定API快照与原始受限文件不能混成相同证据层级。[公共模型卡](https://huggingface.co/stabilityai/stable-diffusion-3-medium)。
+
+两个tokenizer仓库固定为CLIP `32bd64288804d66eefd0ccbe215aa642df71cc41`、T5 `3db67ab1af984cf10548a73467f0e5bca2aaaeb2`，只取得README和分词资产，未取模型权重。README文字完整读，T5尾部模型引用图未看；词表、merges、tokenizer.json/spiece作为机器资产记录身份，不将词表下载称教学资料通读。T5卡声明Apache2，CLIP卡文字未给完整许可；不得据架构名称替SD3打包编码器完成权重许可核验。
+
+RF原evaluate即便不做loss/bpd仍构造CIFAR数据管线，datasets含download_and_prepare；C包装会明确跳过这段不需要的图集获取。model utils始终DataParallel，conditional指时间；恢复strict=False与EMA zip无法证明权重完整。EMA还含按num_updates调整decay的历史语义，不能只看配置的.999999就认定训练全程相同。NCSNpp主体/配置已读，layers/layerspp等依赖内部未读，不称整个模型实现审计完成。
+
+RF循环生成50,176再取50,000，glob顺序未显式排序；不等于已经观察到某个平台的真实返回顺序。H保存实际列表，P按ID排。TF-GAN的IS对完整logits一次求边缘分布，FID用FP64非偏协方差与SVD平方根；KID是多项式核、等分块估计，默认dtype/顺序必须保持。它的块标准误与跨seed统计不同。只有当参考和生成都为50,000时，才是49块、29块1020和20块1021；参考实际M未下载，保持未知。
+
+`c_interfaces.py`通过870201（session40310已exit0）8项有限检查，bc1d54逐项紧凑读回：真实本地CLIP tokenizer、原SDTokenizer/Load_into的AST选择定义、假T5分词器和小参数fixture。没有加载预训练网络或TF-GAN。load_into玩具确实跳过未知键、保留缺失bias，并将2×2参数set_成3×2；因此需要加载前覆盖核验。长CLIP例82位置与77表的错误来自小张量相加，非完整CLIP推理；T5真实分词没有执行。末项尺寸检查只证明floor除法让1025和1024同为128，不宣称已经运行零尺寸拒绝器。
+
+`c_verify_design.py`84bb2a的11项静态/有限检查通过，f7831b全读结果：新源码Git blob与旧固定树相符、TF-GAN源与发布wheel相符、175作业DAG完整、所有not_started/null/runtimefalse、固定NFE计数与adaptive未知分开。C方案完整冻结；不是175次实验已完成。20个门槛包含尚未绑定的D档案，权重加载、生成、特征模型、人工图像审查均未运行。
+
+最后复读65b48f/bef9c5确认原网络输出.float及VAE autocast。b12bec另补一次新Half→Float类型探针：三次替身core调用，求解状态Half/Float/Float、传模型sigma仍Half；.314159舍入至.314208984375，2927ef全读结果。源包装器保留，采样器仅移除CUDA autocast用于CPU小数组；没有真实CUDA或学习网络验证。C数值细则据此要求恢复原s_in及其dtype，并明确process_out只调用一次，不能从已提升FP32的中途x重建s_in。timestep先按sigma dtype乘1000后才.float，顺序按源纠正；累计本轮8+11+1项有限检查。
+
+Context7定位后未返回所问tokenizer接口；所取4.46.3文档页的局部查找未找到local_files_only字段，不能将该HTML当完整API读过。本轮依据实际transformers4.57.3离线CLIP调用记录已核范围，其余环境兼容仍在门槛。不安装或全局改包。
+
+原论文/Guide页面信用、候选六节、Lab111 A/B以及此前旧Lab结果/失败保持。本轮无新增Datawhale逐篇信用，无新代理、站点构建或浏览器。下一步D完整资源/AMP/分布式/恢复设计，再第7—8节、六题、交互与正式1615验收。原始源码、tokenizer资产、TF-GAN wheel均只在.references，不提交。

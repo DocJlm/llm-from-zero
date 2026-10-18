@@ -1,6 +1,20 @@
 # 《零基础入门大模型》换机交接
 
-> **最新续作定位（2026-10-18，Lab111 B材料与完整设计）**：Goal active。父bcbadef64b1a0c103a90a3b7b438ec0a0398f70d。本轮与上一轮均progress；e0cb39接续检查。接收research/flow-b-design-acceptance-v1.json；仓库252c2c确认PRIVATE，完整首版尚未完成。
+> **最新续作定位（2026-10-18，Lab111 C来源与完整设计）**：Goal active。父42f42f6897add069c5e61ee83c03ca22b8ea4795，f2077d本轮开始洁净；上一轮与本轮均progress。接收research/flow-c-design-acceptance-v1.json。完整首版未完成，继续私有备份。
+>
+> **下一步直接D完整设计**：读labs/111-flow-matching/c-adopted-v1.json、C_SPEC_V1.md、C_NUMERIC_DETAILS_V1.md及B采用清单。补CPU/单GPU/多GPU、全局配对/累积归约、AMP/EMA/失败步、整批自适应求解、条件缓存/卸载、资源测量/预算、完整恢复与B/C跨D门槛。然后第7—8节、六答案/交互/正式1615。禁止把设计元数据当训练或图像结果，不默认下载权重/图集/完整生成或云GPU。
+>
+> **C本轮**：新七源码1950行全读（SD3other492、RF六文1458），TFGAN2.0.0只读586/1170行，两tokenizer README文字已读/T5图未看。RF utils重复29行不加信用。具体范围reading/multimodal-flow-c-sources-v1-ledger.json；源/tokenizer/wheel只.references不提交。公共SD3卡文本已读，固定raw README/请求LICENSE/text_encoders文401、实际许可名LICENSE.md全文未读，未接受条件；API可见revision19b7f516和发布LFS SHA，不是已下载。RF正确run_lib.py由main导入定位；初始错误路径404保留。
+>
+> 175C作业：20门槛、RF48diag/12细参考/12比较/18H全量/15P全量/33指标/1恢复；SD3 1H/9P/1decode审计/1恢复/1人工；3汇总。全not_started/null/runtimefalse，D绑定null。RF计划1,661,584路径、1,650,000评分图；固定NFE小计18180批调用/2129568分支样本，RK45总计未知。SD3主160图+恢复4图、人工320条尚未派发。
+>
+> **实际有限检查**：870201/session40310 exit0接口8项，bc1d54全部检查紧凑读回；真实CLIP，假T5/小参数loader，非模型。84bb2a设计11项，f7831b全读。b12bec类型探针1项，2927ef全读：3次无参数core、6分支；CPU仅去采样CUDA autocast，非真CUDA验收。FP16初态→FP32后续state，固定s_in仍FP16，模型时间先该dtype乘1000后.float。恢复必须保留s_in，不能从FP32中途x重建。process_out自身就是一次z/1.5305+.0609，之后直接decode，避免主规格一句话误读成两次。细则为采用规范；旧A/B均不重跑。
+>
+> **保持**：候选1615六节96小节86954B/SHA02ef45601b7b647046675f9c9267a43a4cf8d067a482f23a7d2ed0dae4d11c34；查154相关原文已限定论文77协议，无需改正文。正式1615不存在，239+7，无本轮build/browser/新代理/新Datawhale。B1249作业及27材料设计检查、A41项和FP64失败保持。获取session76235已80a03c终结，环境查询45528已6c3c8c终结，当前无活会话待poll。历史12558B保持；全书验收后公开。
+>
+
+
+> **此前续作定位（2026-10-18，Lab111 B材料与完整设计）**：Goal active。父bcbadef64b1a0c103a90a3b7b438ec0a0398f70d。本轮与上一轮均progress；e0cb39接续检查。接收research/flow-b-design-acceptance-v1.json；仓库252c2c确认PRIVATE，完整首版尚未完成。
 >
 > **下一步直接Lab111 C/D**：先读labs/111-flow-matching/README.md和b-adopted-v1.json，采用B_SPEC_V1.md与B_NUMERIC_DETAILS_V2.md（v1保留历史）；C补作者原实验/权重/数据/评测路径，优先SD3尚未读other_impls/权重卡与许可及真正采用的来源，D补CPU/单卡/多卡、AMP/全局批、精度/恢复/资源门槛。然后第7—8节、六答案/交互/正式1615。无默认训练、权重/数据下载或云GPU费用。不要把计划作业或材料检查当模型结果。
 >
