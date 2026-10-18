@@ -1,12 +1,12 @@
 # Lab111：路径、速度与生成误差
 
-配套1615《从噪声走向数据，速度该怎样学习》。目前前四节候选正文与A的25组有限计算已形成（首轮11组、路径/reflow轮14组）；完整A/B/C/D设计、模型训练与正式网页仍未完成。
+配套1615《从噪声走向数据，速度该怎样学习》。目前前六节候选正文与A的41项有限核对已完成（11+14+15+1），另保留一次FP64似然分支失败。完整A/B/C/D设计、模型训练与正式网页仍未完成。
 
 ## 先读已保存的机制证据
 
 首轮输出在[results/a-foundations-v1.json](results/a-foundations-v1.json)，由原创标准库脚本[a_foundations.py](a_foundations.py)产生，11组通过：四坐标插值/MSE、时间反向与非线性变换、正终点噪声、条件平均损失分解、准确高斯整体轨迹、非零回归损失下界、连续性方程有限差分、等NFE求解器比较、原论文score符号核对、独立配对与平移配对的成本、上游棋盘密度注释核对。
 
-这里没有Torch模型、优化器更新、网络调用或GPU操作。小型标量ODE的数值积分不算生成模型采样；论文表格和Notebook自带训练日志也不算本项目结果。
+首轮这里没有Torch模型、优化器更新、网络调用或GPU操作。小型标量ODE的数值积分不算生成模型采样；论文表格和Notebook自带训练日志也不算本项目结果。
 
 ```powershell
 python -X utf8 labs/111-flow-matching/a_foundations.py
@@ -24,15 +24,29 @@ python -X utf8 labs/111-flow-matching/a_paths_reflow.py
 
 同样拒绝覆盖已有结果。该轮只用Python标准库，未导入作者训练模块。核对作者配置时用AST读常量，其余采用原创公式；没有模型权重、更新、采样或图像质量测量。4096区间Simpson求积是解析函数的数值积分，尾批/训练循环计数是源码算术，不是作者实验的历史运行记录。新脚本绑定两份新清单中的缓存身份，缓存须按清单另行取得。
 
+## 真实求解器与SD3接口的第三组证据
+
+[a_solvers_sd3.py](a_solvers_sd3.py)的首轮[报告](results/a-solvers-sd3-v1.json)包含16项，15通过、1失败。实际调用固定torchdiffeq源码与已读Guide/SD3缓存中的指定定义，给定解析函数和小张量：内部步/输出网格/NFE、插值额外调用、自适应拒绝步/越过输出端点、RMS判据、场偏置、似然符号/源密度归约/随机迹、SD3网格/CFG/缩放与文本形状算术。
+
+失败发生在Guide图像形状的Hutchinson分支：输入FP64、内部随机符号投影FP32，einsum类型不匹配。原报告和脚本保持。[a_likelihood_fp32.py](a_likelihood_fp32.py)只补这一范围，FP32检查1项通过，见[定点报告](results/a-likelihood-fp32-v1.json)。它同时保留图像形状在精确散度分支越界的证据；未修改上游，也未证明FP64分支已修复。阅读结果无需重跑原失败脚本。
+
+```powershell
+# 在具备清单绑定的缓存、Torch和Scipy的个人副本中运行；输出存在时会拒绝覆盖。
+python -X utf8 labs/111-flow-matching/a_solvers_sd3.py
+python -X utf8 labs/111-flow-matching/a_likelihood_fp32.py
+```
+
+本轮Torch2.9.1+cpu，求解器源码固定`657943ac`（自报0.2.5），只加入本次进程的路径，没有全局安装包。SD3采样器的CUDA autocast装饰器在抽取时明确移除，保留no_grad，以CPU固定数组核对；没有加载SD3、VAE或文本编码器权重，没有优化器更新。自动微分仅用于已知场的空间导数，不能称作生成模型训练。所得NFE是这些指定数值程序的真实计数，不是图像模型耗时测量。
+
 ## 当前计划与未完成项
 
 | 路线 | 要回答的问题 | 当前范围 |
 | --- | --- | --- |
-| A | 时间/路径/条件平均/数值求解怎样分别改变结果 | 两轮共25组有限计算完成；后续求解器与完整教学入口待补 |
+| A | 时间/路径/条件平均/数值求解怎样分别改变结果 | 41完成项与1份FP64失败保留；完整教学入口及任务相关补核待整理 |
 | B | 同一原创分布上怎样比较路径、配对、模型误差与求解误差 | 原创材料、划分、模型、预算、评价分母与完整矩阵尚未冻结 |
-| C | 原论文、后续Guide和Rectified Flow实现各实际规定了什么 | FM v2全文、RF v1全文/所选15文本、Guide所选18页与前轮连续源码已读；具体完整复现设计仍待，无论文复现实测 |
+| C | 原论文、后续Guide、RF与SD3实现各实际规定了什么 | FM/RF/SD3所选版本全文、Guide累计23页、指定源码已读；部分求解与包装函数有限执行；完整权重/评测复现设计仍待 |
 | D | CPU、单卡、多卡怎样保持训练目标与计量一致 | 全局批/累积、恢复、样本ID、求解器NFE与资源完整设计尚待 |
 
 不默认执行完整训练、下载权重或真实图像数据，也不产生云GPU费用。完整设计将明确已执行与未执行项，而不是用未训练模型编造质量曲线。
 
-来源范围、已发现的符号/注释差异和后续队列见[研究入口](../../research/reading/multimodal-flow-intake-v1.md)、[首轮阅读记录](../../research/reading/multimodal-flow-primary-v1.md)和[RF/Guide阅读记录](../../research/reading/multimodal-flow-rf-guide-v1.md)。固定Guide源码声明CC BY-NC4.0；RF若干所选文件保留Apache2来源头，不据此概括全库许可。上游源码保持缓存原样，数学与教学代码为原创，没有复制其训练实现进入本实验。
+来源范围、已发现的符号/注释差异和后续队列见[研究入口](../../research/reading/multimodal-flow-intake-v1.md)、[首轮阅读记录](../../research/reading/multimodal-flow-primary-v1.md)、[RF/Guide记录](../../research/reading/multimodal-flow-rf-guide-v1.md)及[求解器/SD3记录](../../research/reading/multimodal-flow-sd3-solvers-v1.md)。固定Guide源码声明CC BY-NC4.0，SD3参考与torchdiffeq分别有MIT声明，SD3注明部分依赖来源Apache2；代码许可不代替权重许可。RF若干文件保留Apache2来源头，不概括全库许可。上游源码保持缓存原样，仅通过记录明确的AST抽取与源码目录做有限调用，不把训练实现复制进入本实验。

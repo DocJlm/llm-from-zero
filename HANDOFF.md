@@ -1,19 +1,23 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1615前四节）**：Goal active。父50713292268853138117c3e73d406c5451011cdb，0b020e核本轮开始洁净；上一1615起步轮与本轮均progress。接收research/flow-section4-acceptance-v1.json；完整首版尚未完成未公开。
+> **最新续作定位（2026-10-18，1615前六节）**：Goal active。父74a9c5e7e5f5c8835f4541ffb5452643adac983a，e509cc核本轮开始洁净；上一轮与本轮均progress。接收research/flow-section6-acceptance-v1.json；完整首版尚未完成未公开。
 >
-> **下一步第5—6节与Lab111完整设计**：先读research/reading/multimodal-flow-intake-v1.md、multimodal-flow-rf-guide-v1.md及ledger。接读实际采用的Guide求解/似然章节和现代图像flow一手论文/实现，再写NFE/CFG/数值误差及模型组合；推进原创材料、完整A/B/C/D、后四节、六完整答案、交互与正式整页验收。Multisample原文仍仅摘要，Guide未读65页不标全文。不要重跑已过25组或旧Lab，默认无完整模型训练/权重数据下载/云GPU费用。
+> **下一步优先Lab111原创材料/完整B/C/D**：读research/reading/multimodal-flow-intake-v1.md、multimodal-flow-sd3-solvers-v1.md及ledger，开始受控原创分布/输入、模型/配对/路径/求解误差矩阵与CPU至多GPU完整设计，再第7—8节研究证据/实验讲解、六份完整答案、交互和正式整页验证。材料/训练/权重/指标复现都未完成；不要以源码辅助检查冒充模型复现。Multisample原文仍仅摘要，Guide未读60页不标全文；额外现代家族按实际采用调查。已过41项与旧Lab不重跑，无默认完整训练/模型权重下载/云GPU费用。
 >
-> **1615候选**research/reading/multimodal-flow-course-candidate.md56526B/SHA3386af521eea82f271ac2ab00749db576c44ba5538210d0e84125c96a8dccdb6；前四节61小节。43c4a5严格静态427公式/60显示/2表/7来源，无警告；前两节21705正文bytes与父提交完全一致。73a625/eb88e7全文作者复读新增第3—4节，无修改，不称独立审阅。正式flow-matching.md不存在，239内容+7导航未变；本轮无build/browser/新代理。
+> **1615候选**research/reading/multimodal-flow-course-candidate.md86954B/SHA02ef45601b7b647046675f9c9267a43a4cf8d067a482f23a7d2ed0dae4d11c34；六节96小节。064c27严格568公式/72显示/4表/11来源无警告，前四节53728正文bytes与父提交严格一致。9e0256/6e5647作者全文复读第5—6节，无修改，不称独立审阅。正式flow-matching.md仍不存在；239内容+7导航未变，无本轮build/browser/新代理。
 >
-> **新RF全文**arXiv2209.03003v1，41页18024983B/SHAd81790cb6988ef480002adcc84000d4f44855b11fb868001fd53aad133bc3a74；全部文字与页图实际读。文字8c83ab/a8877c/5b9dc3/12e680/75e2f9/f3c5ab/c86e2b；OpenReview验证未绕过，不标正式会议PDF。**Guide部分**2412.06264v1，83页18573090B/SHA520d9cd0f62856033b5f61c6920b3447c4f33ba349eae718113abb3c5b6d096d，实际18页：1—3、25—34、71—75文字及图；其余65页未读。一次合并输出被截断未记信用，之后分批补读受影响图文。清单保持获取时状态，真实阅读以8c6a04生成的ledger为准。
+> **SD3正式论文全读**ICML2024 PMLR235 esser24a，28页9828401B/SHAe3db32f3c0630f6d137f0867802b7ae13b1508e329ae89f11e401010a6021ffe；全部文本/页图实际读。b61fde第3页截断后239791补全，其他页d6dfa5/6863af/0d228f/41b880/0ce2d0；arXiv2403.03206v1只元数据，不能混版本。Guide2412.06264v1本轮a8f596读11—15及图，累计1—3、11—15、25—34、71—75共23/83页，未读60页。88a002保存逐页/文件具体观察ledger。
 >
-> **RF所选源码**gnobitab/RectifiedFlow固定5a1fd4dd3ea7db764ce370a84ce35f9c8b15fde6，15文本1633行全读：03a330 losses/sde_lib、caf9f7 sampling/run_lib_reflow、dc875f README/main/utils、1ad0b6八配置。README三图、Colab、模型/数据/评测依赖及其余配置未读，不标整库。离线EMA教师RK45；在线固定EMA教师20步Euler；t0=.001、t*999、LPIPS预测z0+score；整批向下取整、含终值更新循环、Euler总dt1与RK45区间.999的区别均记。源码/论文实际历史执行不明。部分文件Apache2头不等于全库许可结论，上游快照不提交。
+> **SD3所选源码**Stability-AI/sd3-ref@883b836841679d8791a5e346c861dd914fbb618d，5文本1351行全读，a09ba3 README/requirements/infer，ce2d17 impls，ff63cd/f81724 mmdit；other_impls/tokenizer内部、权重及卡未读，不标整库。README有MIT及HF部分Apache2说明，权重许可另核。双流QKV/末层context pre_only、154x4096拼接、latent缩放1.5305/偏移.0609、CFG总双路、sigmas实际网格已核。BaseModel未传qk_norm默认None，不能按论文推断真实权重启用。论文1K CLIP-FID/阶段/DPO与其他计量分开。
 >
-> **采用处的核对**：RF逆时钟需要1-r，式13漏平方独立重推；高维直固定点不等于全局OT，O(1/K)是min_k S；详细表2RF蒸馏4.85/.50、3RF5.21/.51，不拼引言最优值。Guide p30 VP/VE标签与公式互换、Code5/6/7示例问题不照抄；p31 Table1经看图确认正确，疑似OCR负号已排除；p72混合次序按既定定义核。只核本书采用处，不扩成整个上游审计。
+> **torchdiffeq**657943acefa826ef04c025ebeb1ff5e9d60dc268自报0.2.5，23文本获取、13全文1810行读。758b03/9411fc/ad62d7/2ee806/f80451；未读其余10源码/README图/FAQ/examples/tests。源码只加入当前进程路径，无全局安装。真实固定网格、cubic额外调用、DOPRI拒绝步/越输出端点、RMS批范数已有限核。说明书摘要不算全库通读。
 >
-> **Lab111 A新增14组**d9805a首轮通过，98b1f9全部报告读回：四路径转换/权重/端点/score/导数/抽样权重/ST/逆时钟、S+V积分、理想高斯reflow、R90非OT反例、三点配对、教师偏置与作者配置算术。a_paths_reflow.py15131B/SHA2992115294f906b077bc5255502c0e519f6ec245b2db21df5eb3c5d65ec91d53，标准库Python3.13.7；无模型/optimizer/GPU/网络或上游执行。4096区间Simpson不是训练结果。原11组保持，累计25组；B/C/D材料/模型/矩阵/完整资源设计仍待。
+> **Lab111 A新证据及失败**4cca37/session19915终结f57ebc exit1：16项中15通过，1个Guide图像Hutchinson FP64输入/FP32投影einsum类型失败。原脚本/报告保留，7090a1已读全部16结果与失败栈。47b7bd只补FP32一项通过，误差9.06e-6，6e5647全部读回；精确散度图像形状仍IndexError。没有修上游或宣称FP64已支持。旧25+新15+补1=41完成项，另保留原失败。a_solvers_sd3.py18812B/SHA c9b474cf4cf0478348aad6b18d4d2e5afc4fd246f78e7dcc72295208d79ae625；a_likelihood_fp32.py3829B/SHA db0ed39db7a52f01d5ae8141457485e0f4c6badfa007488e7d5287045c90c10a。Torch2.9.1+cpu；无学习权重/optimizer/GPU/网络。执行了指定源码辅助函数/ODE，不称无上游执行；SD3 sampler只去CUDA autocast用于CPU解析替身，保留no_grad，非真模型FP16验证。
 >
-> **前轮FM/Guide信用保持**：flow-intake-acceptance-v1.json和multimodal-flow-primary-v1.md/ledger；FM2210.02747v2全28页，Guide库11568d37所选12文本1532行/Notebook22单元213源行、三原文字输出两图已读但未执行。FM附录score符号与Notebook密度注释/CC BY-NC4.0许可问题保持，不据此认领历史训练失败。没有新增Datawhale通读信用。
+> 数值重点：10固定步Euler/中点/Heun2/RK4真实NFE10/20/20/40；4步/11输出cubic额外10调用。DOPRI例17尝试15接收2拒绝103调用、最大求值t1.0214116；误差容差不是FID。二维伸缩高斯似然误差1.333e-5。SD3四步4批调用/8分支含g0/1/5；末正sigma1/112、timestep非shift逆。参数化与时间分布、采样网格重分配与时钟变换均分开。
+>
+> **此前1615信用保持**：flow-intake-acceptance-v1.json、flow-section4-acceptance-v1.json及primary/rf-guide阅读记录。FM v2全28页，RF v1全41页，RF所选15文本1633行；Guide库11568d37所选12文本1532行/Notebook22单元213源行与三文字两图已读未执行。原score/平方/逆时钟/recall/许可/密度疑点保持，Guide p31符号疑点已看图排除。新SD3纸上drop46.4/46.3、熵与logit措辞、常图均值遗漏均按采用处限定核查；无新增Datawhale信用，不扩成全上游审计。
+>
+> 获取92373/73190分别aff909/c32270 exit0；检查19915已exit1且失败有后续，47b7bd补核exit0，无活进程待poll。原始PDF/源码/页图/源码runtime只在.references不提交。
 >
 > **1614正式保持**docs/zh-cn/course/16-multimodal/diffusion-transformer.md130154B/SHA762924cbea8ed7688ba91a25c7b87fa377c15ba6bf08dc920f53f371b6e118f6；八节110主小节/六答案/六交互已作者复读/构建/整页验收。见dit-formal-acceptance-v1.json与reading/multimodal-dit-formal-v1.md。568公式/96显示/36整页组与1动画补核、28图看/27采用；48局部宽内容键盘横移。旧sidebar过渡图保留。browserdit1614formal与preview4184/PID29644/session96552已关，build81999exit0；无待poll进程。
 >
