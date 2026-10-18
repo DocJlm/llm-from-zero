@@ -1,6 +1,6 @@
 # Lab114：让图像和声音证据回到原件
 
-本目录在制作1618综合项目。A层身份/定位、材料包/候选机械核查、接入Lab96同库的持久审核/保存/回执，以及固定Qwen图像直入适配已实现；CPU至多GPU完整实验设计已写明。可安装新版界面、ASR派生接入、B原创素材、第8节和网站验收仍待。既有A/材料包/持久检查保持；新增真实处理器和运行状态32项、v2解码补充10项通过。完整权重生成没有执行，这些不是OCR/ASR成绩或完整助手验收。
+本目录在制作1618综合项目。A层身份/定位、材料包/候选机械核查、接入Lab96同库的持久审核/保存/回执、固定Qwen图像直入适配和原生Whisper派生证据接入已实现；CPU至多GPU完整实验设计已写明。可安装新版界面、B原创素材、第8节和网站验收仍待。既有检查保持；新增ASR前端与证据链37项通过。完整权重推理没有执行，这些不是OCR/ASR成绩或完整助手验收。
 
 完整方案为[1618制作设计](../../research/reading/multimodal-evidence-assistant-intake-design-v1.md)；冻结合同的旧文档指针由[路径勘正](CONTRACT_PATH_CLARIFICATION_V1.md)说明，原合同和运行身份保持。
 
@@ -85,7 +85,7 @@ python -X utf8 labs/114-multimodal-evidence/workspace_cli_v2.py status --workspa
 
 ## 真实图像输入与模型运行记录
 
-当前入口model_cli_v2.py、qwen_adapter_v2.py，持久扩展workspace_model_v1.py。[先行合同](MODEL_ADAPTER_CONTRACT_V1.md)、[解码修复说明](MODEL_DECODE_CLARIFICATION_V2.md)和[完整实验设计](MODEL_EXPERIMENT_DESIGN_V1.md)分别说明实现边界、保留失败现场和后续比较方法。旧operator_supplied候选不改，新模型候选绑定run_id；检查器的模拟原答明确标为authored_control。
+Qwen适配器仍为qwen_adapter_v2.py；新入口model_cli_v3.py使用含ASR来源核对的持久层，旧model_cli_v2与首次证据保留。[先行合同](MODEL_ADAPTER_CONTRACT_V1.md)、[解码修复说明](MODEL_DECODE_CLARIFICATION_V2.md)和[完整实验设计](MODEL_EXPERIMENT_DESIGN_V1.md)分别说明实现边界、保留失败现场和后续比较方法。旧operator_supplied候选不改，新模型候选绑定run_id；检查器的模拟原答明确标为authored_control。
 
 采用固定Qwen2-VL-2B-Instruct，模型版本、11件元数据、7件采用源码和两片权重期待摘要列在qwen-model-lock-v1.json。preflight只调用真实处理器和分词器；run才尝试本地权重加载与生成。两者都不下载文件或请求API。实际检查使用已有.venv-resolution（Pillow12.3.0、Transformers4.57.3、Torch2.9.1+cpu等），与A层Pillow12.0.0环境分别记录；不是独立安装版验收。
 
@@ -114,3 +114,41 @@ preflight输出实际prompt、messages、inputs.npz和report.json。报告中给
 明确决定放弃缺失运行时使用abandon和新的独立operation_id；之后需要新attempt才能再运行。这个动作不清除旧记录。查看原答/输入产物的源码API是ModelWorkspace.read_model(run_id, artifact='response.raw'或'inputs.npz'等)，返回可还原Base64；撤权后这些接口隐藏内容。新候选仍用旧review/save的显式操作者动作，不自动审核或保存笔记。
 
 [首轮32项](results/model-first-v1/report.json)包含真实处理器、重复slot、上下文和特殊标记拒绝、原答归档、截断/坏JSON、撤权、缺权重CLI和重试；[v2十项](results/model-decode-v2/report.json)检查生成前缀/解码失败的token保留、内部特殊标记、失败归档和实际CLI阶段记录。没有真实视觉模型答案。这个本地运行层和操作者共享磁盘信任边界，origin不是对有数据库写权限者的真实性证明。
+
+## 将原生语音转写变成可引用的派生证据
+
+新流程使用workspace_cli_v3.py、asr_cli_v1.py、model_cli_v3.py。持久层workspace_asr_v1.py继承新验证器；packet_v4.py生成含ASR来源的lab114.packet.v2包，同时兼容旧v1。旧版本保持，旧候选验证器遇到新schema会明确拒绝，不把来源降成操作者备注。[ASR合同](ASR_DERIVATION_CONTRACT_V1.md)规定完整边界。
+
+转写先绑定task_id、bundle_id与view_id，然后才准备回答attempt。因此一个有来源记录的转写可被后续问题引用；只复制文字、改origin为asr_model不会通过核对。原生输出字典保留text、language、segments、tokens和预测时间。默认引用回到整个实际转写窗口，预测段时间不自动变成逐字定位。transcript_ready仅表示有结构可用的派生文字，不证明听对或完整覆盖了声音。
+
+准备一个preflight请求文件，例如asr-preflight.json（此处catalog/view来自既有bundle-v1，需已采用进自己的工作库）：
+
+~~~json
+{
+  "bundle_id": "703d527116d3e3abe834d97eac55f72f0971e6020651b940fdb8fa9fa2e66df2",
+  "view_id": "audio-01-clip",
+  "settings": {"device": "cpu", "fp16": false, "language": "zh", "seed": 20261019}
+}
+~~~
+
+这个示例是一段合成纯音，没有老师讲话；preflight只检查其真实波形和声学前端。采用的原生Whisper源码及mel资产需已在本地，18件身份列在whisper-model-lock-v1.json；原获取流程见Lab104/105，程序不代替读者下载。沿用现有.venv-asr源码环境时：
+
+~~~powershell
+.\.venv-asr\Scripts\python.exe -X utf8 labs/114-multimodal-evidence/asr_cli_v1.py preflight --workspace $studyWorkspace --request asr-preflight.json --source-dir .references/multimodal-audio/whisper/code --output labs/114-multimodal-evidence/results/my-asr-preflight
+~~~
+
+实际首轮1秒片段转换成16000个float32样本，原生前端在末尾补30秒后得到80×3100特征；输入仍是原片段，不把补齐区域说成真实声音。asr-inputs.npz保存波形和log-Mel。无需ffmpeg，输入必须已经是16kHz/单声道/PCM16；其他格式先独立转换并登记，不隐含重采样。
+
+准备真实语音模型运行时，请求文件在以上字段外增加实际task_id与独立operation_id，显式执行run并提供--weights指向已核的本地tiny.pt。可以放在本Lab忽略的local-data/weights/，不要将权重或私人录音提交。模型和源身份固定；CPU要求fp16=false，CUDA明确设备，没有自动回退。本地路径加载绕过alias下载，采用word_timestamps=false；不能拿此路径声称已实现alias特定的词时间对齐。
+
+~~~powershell
+.\.venv-asr\Scripts\python.exe -X utf8 labs/114-multimodal-evidence/asr_cli_v1.py run --workspace $studyWorkspace --request asr-run.json --source-dir .references/multimodal-audio/whisper/code --weights labs/114-multimodal-evidence/local-data/weights/tiny.pt
+~~~
+
+回执result.run_id用于status请求（仅run_id一个字段）。status返回不可变派生记录，内含derivation_id、文字、ASR运行/原答身份和source_selector；原样加入workspace_cli_v3.py的prepare.derivations，把plan文字slot的derivation_id设为实际返回值。随后用model_cli_v3.py生成回答，或提交明确操作者候选，再走显式review/save。ASR本身不会审核或保存学习笔记。
+
+同operation_id重复run只查看原启动回执；状态查询返回0不表示识别成功。首次run返回0包括transcript_ready与empty_transcript，空结果没有派生证据；已归档失败返回3；请求/文件/提交错误返回2。started_result_missing保留中断不确定性；显式abandon使用run_id与新的operation_id。模型调用时间上限控制器仍属于D设计，当前入口不把token上限冒称墙钟超时。
+
+运行期间换版/撤权仍可归档原答，但不创建可用派生。已创建派生随原件变成历史/撤权；历史原答可回看，重新准备当前包须核当前源，撤权后原答、派生及相关回执内容隐藏。
+
+[首轮37项](results/asr-first-v1/report.json)核真实原生前端、PCM整数对照、NPZ产物、同库原答→派生→材料包→引用→未审核笔记、来源篡改/错窗口/未知run拒绝、旧schema兼容、坏JSON/UTF8/空结果/错语言、换版/撤权、实际CLI和Qwen读取新派生文字。所有转写结果均标为asr_control作者输入；真实CLI缺权重按失败归档，没有执行ASR识别或VLM生成。B原创语音、核听和独立安装版仍待制作。

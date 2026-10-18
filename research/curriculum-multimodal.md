@@ -1,5 +1,19 @@
 # 第十六编：从可追溯的感知输入到多模态模型
 
+> **最新续作定位（Lab114原生ASR派生接入）**：2026-10-19，Goal active，父7a35e309。ASR适配与同库派生证据链已实现，不再列待首次实现。当前统一入口workspace_cli_v3.py/model_cli_v3.py/asr_cli_v1.py；Qwen仍qwen_adapter_v2，原生Whisper用whisper_adapter_v1。持久层workspace_v3→workspace_model_v2→workspace_asr_v1，packet_v4兼容旧v1，含ASR包用v2。
+>
+> **真实检查**：764c36首轮37项全过，11199终止exit0。真实PCM整数对照、原生log-Mel/NPZ、转写原答→登记派生→包→引用原窗口→unreviewed笔记、篡改/旧schema/坏结果/换版/撤权、五个实际CLI。1秒view=16000样本，原窗[8000,24000)，前端80×3100；Qwen-v3读作者派生318token。全部转写文字为asr_control；完整ASR/VLM未执行，缺tiny.pt真实归档失败并幂等查询，没有权重下载。
+>
+> **采用边界**：固定原生源码31243bad24cc746f07d4c8bfdd2d974872cb1803，ad73fc核18源/资产身份与11首次源副本。已有.venv-asr从固定源码目录导入，不安装whisper包；实际依赖见preflight报告。只本地tiny.pt路径加载/word_timestamps=False，不将alias head/词时间混用；预测段时间保留但不升级为字符对齐。
+>
+> **正文与设计**：七节正文仅更新制作状态，去掉该行后整文件与父完全相同；现67087B/SHAb8fec5bc4860e0b239b05baf917436ed170c090abb74cd8104d942323e6c6ec4。仍74小节/81公式30显示/10来源4图，静态v5是前次历史身份，本批未重跑未变公式。D完整设计保持，B图声仍未制作/核听，正式站仍244+7。
+>
+> **直接继续**：优先B原创图页/实际语音来源与核对、受限新素材导入、新Vue本地界面、统一依赖与独立安装；第8节六题/交互、全章审校正式1618/站点。不要重做已通过A/packet/持久/Qwen/ASR矩阵，不把可选GPU执行设计变成默认成本。详见assistant-asr-v1、assistant-intake-v5及research/evidence-assistant-asr-acceptance-v1.json。
+>
+> **运行与总范围**：11199及五子进程均终止，无待poll；上轮本轮progress。无新代理/依赖安装/模型推理/GPU/TTS/核听/build/browser/论文或Datawhale信用。前文多模态收束、第17编、模型家族、原文、Datawhale和整书验收/完整首版公开保持；继续私有同步。历史后缀12558B固定、课程前缀、日志追加。
+>
+
+
 > **最新续作定位（1618第7节、Qwen运行适配与D设计）**：2026-10-19，Goal active，父f31298de。继续带assistant的candidate；旧六节正文保持，新增第7节12小节。现67072B/SHA0d788cfbf51cd30fa07e58c40df38a6488e8ebfbfe29d16c5fd8bba39887975a，7节74小节/81公式30显示/10来源4图。a78bbb作者完整读回，4dc426严格静态v5通过，正式站仍244+7。
 >
 > **已实现而不重复做**：Lab114当前model_cli_v2.py/qwen_adapter_v2.py，持久运行层workspace_model_v1.py；图像真实字节直入固定Qwen2-VL-2B/Transformers4.57.3处理器，启动落盘后释放旧写锁、结束归档原答/输入/候选。模型不计算packet SHA、不自动审核保存。v1与首轮产物保留；v2修复生成后前缀/解码失败丢token和异常阶段不明。

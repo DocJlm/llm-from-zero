@@ -3071,3 +3071,13 @@ e61149保留v1，以v2加当前阶段投影与读取ID类型边界；aff51c限�
 正文新增7.1—7.12，a78bbb完整作者读回。4dc426静态v5通过：67072B/0d788cfb、7节74小节81公式30显示10来源4图，旧六节正文保持。D设计完整写出A六题/B八题、图声来源与核听、三轴条件、CPU/单卡/精度/2和4副本/双卡分层、ASR固定身份、分母/计时/内存/恢复/训练独立条件；B仍计划。采用turn893处理器源码指定路径和turn894 Accelerate device_map/hooks段，375be5缓存两文档，下载不等于整页读完；无新增论文/Datawhale信用。
 
 abd667核首次源副本、旧六节/旧1607保持。下一步B素材/Whisper派生、新素材输入/新Vue与独立安装、第8节题解交互/审校正式1618；D设计不重复写，GPU扩展仍可选设计，不默认跑大模型。全书后续范围保持，Goal active。88529/56119/80331均终止，无活进程。无新代理、依赖安装、VLM/ASR/OCR/TTS、权重、GPU/DDP、build/browser；正式244+7。历史后缀12558B固定、课程前缀、日志追加，持续私有同步。验收清单research/evidence-assistant-model-acceptance-v1.json。
+
+## 2026-10-19 — Lab114原生Whisper派生证据接入
+
+父7a35e309，1c9f93核工作区/最新交接，上轮本轮progress。289979新路径护栏，先ASR_DERIVATION_CONTRACT后实现，faf58c固定18源/资产锁与新packet/workspace版本。原生tiny本地路径加载防alias下载，显式16kHz单声道PCM16/语言/精度、word_timestamps=False；原生frontend先行且不加载权重。原答、运行、派生、窗口与当前状态同库核，含ASR包v2，旧包v1继续可用。新CLI workspace-v3/model-v3/asr-v1，旧Qwen适配与旧全部矩阵保持。
+
+02ae90启动11199，3f778e确认仍活，不重启；764c36终止exit0首轮37全过。7543f2完整读报告：独立PCM整数对照、真实native80×3100特征/NPZ、原窗[8000,24000)、作者控制转写→新包→引用→unreviewed笔记、改字/来源/窗口/runID拒绝、旧schema拒绝、坏UTF8/JSON/空/错语/坏段、换版/撤权/迟到归档。五实际CLI含新Qwen-v3读取派生，318token零图像。完整ASR/VLM均0，缺权重真失败归档，重试只观察。素材是纯音，不伪称人声、转写准确率或核听。
+
+a822c8与7543f2限定阅读原生load_model/transcribe/log_mel采用范围，Context7 main仅定位，采用固定commit源；没有整库/论文/Datawhale新增信用。9f541b已有asr依赖/Pillow12.3/jsonschema4.26，whisper未安装，固定源导入身份实际核，不安装。25097f完整读ASRWorkspace/CLI，正文仅改状态行；ad73fc核11源副本、18上游身份、去状态行后全文不变，当前67087B/b8fec5bc。公式不重跑，前静态v5保持历史身份。
+
+README补ASR流程/退出码/来源与时间边界；.gitignore加114/local-data。下一步B原创图声/核对、受限新素材导入、新Vue/独立安装、第8节题解交互、全章审校正式1618/站点；D设计已完成不重写。全书后续保持，Goal active。11199和所有子进程结束，无活句柄，无新代理/依赖/权重/推理/GPU/TTS/核听/build/browser；正式244+7。历史后缀12558B固定、课程前缀、日志追加，持续私有commit/push。清单research/evidence-assistant-asr-acceptance-v1.json。
