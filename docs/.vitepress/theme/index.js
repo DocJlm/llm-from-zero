@@ -29,6 +29,7 @@ import SpeechGenerationLab from './components/SpeechGenerationLab.vue'
 import VideoTimeLab from './components/VideoTimeLab.vue'
 import ImageDiffusionLab from './components/ImageDiffusionLab.vue'
 import LatentImageLab from './components/LatentImageLab.vue'
+import DiffusionTransformerLab from './components/DiffusionTransformerLab.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 
 export default {
@@ -58,6 +59,7 @@ export default {
     app.component('VideoTimeLab', VideoTimeLab)
     app.component('ImageDiffusionLab', ImageDiffusionLab)
     app.component('LatentImageLab', LatentImageLab)
+    app.component('DiffusionTransformerLab', DiffusionTransformerLab)
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {

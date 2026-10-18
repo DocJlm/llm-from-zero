@@ -2670,3 +2670,16 @@ f80df7有限CPU8项首次通过，e76ac0逐项读回：源FID统计二维理论7
 84169b静态因patch紧贴数学起始符产生6条中文误入数学警告，24e203定位；修为配置列表后，c3d94b仍发现568公式仅渲染567，cf0b5a定位另一处patch$a$并改“输入块”。两次失败分别保存failure-v1/v2，未放宽检查。d4fe23通过static-v1；dbc4db/178fe8完整读新第8节与六答案，索引125澄清从0计后9a1929通过static-v2。三次窄改均可逆恢复初始候选，不重跑数值、不覆盖报告。
 
 最终候选130086B/SHA3d5d68e5f70e8603b79fdd59c2ac535a80838b484fc31ebc1c79d21a1f85a9de，八节110主小节+六答案，568公式/96显示/9表/24来源。接收dit-section8-acceptance-v1.json；B419/C54/D660全未启动/runtimefalse、旧输入/设计/失败保持。下一步六交互、全章复读、正式1614接入与整页验收。正式238+7不变，无前端/build/browser/独立代理；持续私有push，全书Goal active、未公开。
+
+
+## 2026-10-18：1614六类交互与局部网页验收
+
+父ee5d7a41d1c7bfba4d37afec0615c10278c7825a，7bde4c核洁净，上一第8节轮与本轮均progress。新增DiffusionTransformerLab.vue/utils/dit.mjs/data/dit-examples.json；33b54a只读导出8来源与7模型预算，主题仅import/注册两处，候选1.9/2.8/3.11/4.8/5.11/6.15各加一组件，正文保持。Vue官方useId等仅采用条款查询，无新论文/Datawhale全文信用。
+
+cc12ae首轮Node10项9通过，标量项因严格区分-0/0中断；保留numeric-v1与可逆断言修正，0fbb19只补scalar项1/1通过。计算模块/数据没改，旧9项未重跑，不计完整模型实验。3e122e/7ef3fe/d887dd三版静态SFC+568公式/96显示/9表/24来源通过；最终组件29657B/SHA3168554b6ba945685a02c144c1f3fa20dcb14ce105acd0a5748d3806808abaff，候选130408B/SHA9d87c98f57bf337be34b20c185c8f0ecee180ace9e9a2ec1158e22a463defc7b。
+
+74ed72浏览器真实控件33通过（含六实际剪贴板/键盘展开、分支判断、唯一ID/标签）；0c07d8首visual已过5项后手机视口找桌面主题开关超时，失败及15图保留。图审修注意力标签避线、手机预算表头换行和舍入/滚动说明；d62709最终10项过，605b46另核图注圆下→圆旁与三图。35PNG全部查看，采用17图（图注后3张替换）；源/图片身份与边界见screenshot-review-v1.json。无页面异常/console警告/请求失败，未称全站无障碍认证。
+
+0a094a/b6a00c/1732cb全文作者复读1/2/3节共37小节，无正文修订；第4—8/六答案的整章连续审阅仍待。4da387/ed8e27/31fb93确认对应三版兼容构建exit0，最终命令162.19秒/构建器157.53秒，输入身份未变；保留大chunk提示。正式238+7，不能当正式1614整页搜索/收藏/阅读恢复已验收。
+
+7e2b66关dit1614浏览器，32e249核PID14204确为tmp/dit-preview/5184后停止，4cc270确认preview session53503主动退出1；三个build均终结，无活会话。766385核PRIVATE。接收dit-interactions-acceptance-v1.json，下一步从第4节继续全章审阅，再正式接入及整页验收。B419/C54/D660及旧失败/结果保持未启动/runtimefalse，无模型/GPU/权重图集下载；持续私有push，全书Goal active、未公开。

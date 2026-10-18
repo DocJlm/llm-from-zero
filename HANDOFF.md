@@ -1,17 +1,25 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1614八节与六答案）**：Goal active；父643167c684147441d16c99f4f5b0a43b57e98c6e，ebbb81起点洁净。上轮D与本轮均progress。接收research/dit-section8-acceptance-v1.json。整书未完成未公开。
+> **最新续作定位（2026-10-18，1614六交互局部验收）**：Goal active，父ee5d7a41d1c7bfba4d37afec0615c10278c7825a，7bde4c洁净。上一第8节轮与本轮均progress。接收research/dit-interactions-acceptance-v1.json；整书未完成未公开。
 >
-> **下一步直接六类解析交互**：切块/拼回、位置与全局注意力、条件调制、零门梯度阶段、参数与算量、CFG通道与采样计数。按当前VitePress/Vue组件结构，核数字/复制/复位/键盘/手机/明暗主题；然后作者全章复读、正式1614与related接入、严格公式/链接/全站构建/整页验收。不要重开已齐备的B/C/D设计或重复旧来源和检查；完整runner/全矩阵执行不是默认制作前置，默认无云GPU费用。
+> **下一步从第4节接续整章复读**：第1—3节共37小节已经0a094a/b6a00c/1732cb全文作者复读，无正文改动。继续第4—8节与六答案，核文字/六交互边界，再正式1614接入、related/导航、严格公式/链接、全站构建、本地整页答案/交互/搜索/收藏/阅读恢复/手机验收。已过局部组件不重复重做；只核整页整合或新变动。不要再开已齐备B/C/D设计或重跑旧实验，完整runner/全矩阵执行不作为默认前置，无默认云GPU费用。
 >
-> **候选**research/reading/multimodal-dit-course-candidate.md：130086B/SHA3d5d68e5f70e8603b79fdd59c2ac535a80838b484fc31ebc1c79d21a1f85a9de，八节110主小节+六完整答案。前七节正文86576B精确保留；新增第8节18小节，来源24（新增7项是既有C/D采用范围）。9a1929最终static-v2：568公式/96显示/9表/24来源，无警告。未正式接入，正式站点238内容+7导航，本轮无frontend/build/browser。
+> **候选**reading/multimodal-dit-course-candidate.md130408B/SHA9d87c98f57bf337be34b20c185c8f0ecee180ace9e9a2ec1158e22a463defc7b，八节110主小节+六答案+六组件。仅在1.9/2.8/3.11/4.8/5.11/6.15末尾插入DiffusionTransformerLab，正文原字节保持；d887dd最终static-v3：568公式/96显示/9表/24来源，SFC无错。正式页仍不存在，正式站点238内容+7导航。
 >
-> dbc4db全读8.1—8.9/练习1—3；178fe8全读8.10—8.18/练习4—6；35b356全读A指南/读取器/9组结果。仅新增内容作者自审，无全章复读或独立代理信用。下一步全章审阅仍必须完成。
+> **组件**docs/.vitepress/theme/components/DiffusionTransformerLab.vue29657B/SHA3168554b6ba945685a02c144c1f3fa20dcb14ce105acd0a5748d3806808abaff；utils/dit.mjs7777B/SHA86b2bb211d90c8c88c3d4b8693489f6d8783aa3e53ed82dcc426e809bd00158d；data/dit-examples.json3834B/SHA5fd7f2410fac67ba9eef76ccb3b1ec3fc4ef69b5319121016dcdfa7ac0ab7a0d。33b54a只读导出8旧来源/7预算模型，主题仅两新增行。六模式patch/attention/modulation/gradient/budget/guidance，全部解析而非模型成绩。
 >
-> **A入口**labs/110-diffusion-transformer/A_GUIDE_V1.md、a_read_evidence.py、a-evidence-v1.json。f2cf43索引5份旧报告8+5+10+2+10=35完成案例，组件报告整体false并保留FP64 Float/Double失败；后续FP32两项/三次固定数组SGD不覆盖旧报告。CLI只读核SHA/显示，all_saved_reports_passed=false是正确历史状态，不误判读取失败。
+> cc12ae Node10项先9过、scalar项因strictEqual(-0,0)中断；numeric-v1保留。test-correction-v1把数学零断言改为===0，无容差/无产品改动；0fbb19只按name-pattern补scalar项1/1通过，前9不重跑。原测试源码可逆恢复原SHA，utils/data保持。不要把此处首失败和旧A的FP64模型失败混为一谈。
 >
-> 9cc590首次dit-answers-check-v1.json9组通过：六题数组/广播/有理数三轮梯度+中心差分/简化主体预算/CFG方差时间与尾批/审计分母，以及六CLI正常模式、五非法请求、身份不符拒绝；旧五报告前后SHA相同。无Torch/模型/optimizer/进程组/GPU/网络，旧数值脚本未执行。练习4的425984 MAC只计简化主体，不能替换B完整主要矩阵预算3436544。
+> **局部浏览器**74ed72 controls-v1共33真实控件检查通过，含六实际剪贴板/键盘展开、CFG作者s≤1单分支、重排和模型预算；无异常/console warning/error/失败请求。首visual-v1在已过5项后因手机视口找桌面主题开关超时，0c07d8保留；dde462桌面快照找到真实开关，修测试视口。
 >
-> **本轮静态失败与可逆修复**：84169b因小patch紧贴数学起始符，将“、加宽/、加深”识别为数学，6警告；24e203定位后改四配置列表。c3d94b第二次568提取/567渲染，cf0b5a定位输入patch$a$，改输入块$a$；failure-v1/v2保留。d4fe23通过static-v1（130079B）。作者再将“第125个压缩索引”澄清“压缩索引125（从0计）”，author-correction-v1保存，9a1929最终v2通过。逆三改可恢复数值报告绑定的初始130030B/SHA16b7dcfaa4e75c92d9aed26e75fa8e636e25e2ad9184c72a080f0a2a3ab0e061；不覆盖原静态/数值报告，不重跑数值。记录见reading/multimodal-dit-section8-v1.md。
+> 首15截图全看，修标签避开连线、预算表头换行、舍入与宽表滚动说明；visual-corrections-v1保存逆修复链，7ef3fe静态v2。d62709最终visual10项过，手机预算数字不再靠横滚；另外四宽表ArrowRight移动185/240/88/129px。浅色两指定文字对比5.8015/5.3716，深色8.0990/7.5722，非全站WCAG认证。
+>
+> 最终17图也全看，图注圆下→圆旁另修，caption-correction-v1保存；605b46核图注及三替换图。35PNG全部已看，采用17（替换3 attention，其他14模式未变）。完整清单见output/playwright/dit1614/screenshot-review-v1.json。长组件图同宽高视口，只捕捉时隐藏fixture导航；真实390×844视口图未隐藏导航。严禁把局部fixture称为正式1614全页验收。
+>
+> 4da387/ed8e27/31fb93确认三版全站兼容build exit0；最终build-v3命令162.189秒、构建器157.53秒，当前源身份一致，chunk>500k提示原样保留。source/log/output在output/playwright/dit1614。7e2b66关浏览器dit1614；32e249核唯一Node PID14204命令为tmp/dit-preview/5184后停；4cc270确认session53503 exit1是主动停止。三个build会话均终结，无待poll进程。独立fixture源在research/dit-local-preview-v1.json，tmp不提交。766385核仓库PRIVATE。
+>
+> 研究记录reading/multimodal-dit-interactions-v1.md。使用frontend-design/Playwright/verification技能；Vue官方useId等只局部条款查询。没有新模型源码/论文/Datawhale全文信用、新独立代理或公开部署。
+>
+> **A与上轮保持**：A_GUIDE/a_read_evidence/a-evidence绑定5旧报告35完成案例+1 FP64失败；read-only总览false是正确历史状态，FP32两项/三次固定数组SGD不覆盖旧报告。9cc590上轮新答案9组全过，原候选130030B及两次数学分隔符排版失败/索引125澄清可由上轮receipt逆恢复；不用重跑。当前六答案新增交互前已作者复读，但第4—8/六答案的本轮整章连续审阅仍须接续。
 >
 > **D冻结**：15节21874B/SHA9b7bf98d3724ef1157cc61cc9c8cd6b699d1e38c7644fd4d141b15e4049277e6，与D_NUMERIC_DETAILS共同采用。2aca2e生成4JSON，53e5df13项标准库/d5dee5读回。126训练配置/660未启动作业、66个B训练别名；新62完整训练243000计划更新、诊断30096、B/D唯一完整训练581301。B419+C54+D660=1133作业无环，另1虚拟根。B/C跨D资源定义已闭合，runtimefalse；旧B/C pending字段不改，读取D绑定补充。
 >
