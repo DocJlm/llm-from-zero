@@ -1,0 +1,40 @@
+async page => {
+  const checks=[],shots=[],assert=(v,m)=>{if(!v)throw Error(m)}
+  const capture=async name=>{const path='output/playwright/unified1617-formal/'+name+'.png';await page.screenshot({path});shots.push(path)}
+  try{
+    await page.getByRole('navigation',{name:'相关讲解与实验',exact:true}).getByRole('link',{name:'让同一张小图接受四种任务',exact:true}).click()
+    await page.waitForURL('**/labs/unified-multimodal')
+    assert((await page.locator('.vp-doc h1').innerText()).startsWith('让同一张小图接受四种任务'),'lab title')
+    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await capture('lab-desktop-top')
+    const lab=await page.locator('.vp-doc').evaluate(e=>({h2:e.querySelectorAll('h2').length,code:e.querySelectorAll('pre').length,mathErrors:e.querySelectorAll('.katex-error').length}))
+    assert(lab.h2===8&&lab.code===11&&lab.mathErrors===0,'lab structure');checks.push({lab})
+    await page.setViewportSize({width:390,height:844})
+    await page.waitForFunction(()=>{const s=document.querySelector('.VPSidebar');return !s||s.getBoundingClientRect().right<=1})
+    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await capture('lab-mobile-top')
+    const menu=page.getByRole('button',{name:'目录',exact:true});assert(await menu.count()===1,'mobile directory button')
+    await menu.click();const sidebar=page.locator('#VPSidebarNav');await sidebar.waitFor({state:'visible'})
+    assert((await sidebar.ariaSnapshot()).includes('让同一张小图接受四种任务'),'new lab sidebar link')
+    await sidebar.getByRole('link',{name:'让同一张小图接受四种任务',exact:true}).click()
+    await page.waitForFunction(()=>!document.querySelector('.VPSidebar.open'))
+    await page.waitForFunction(()=>{const s=document.querySelector('.VPSidebar');return !s||s.getBoundingClientRect().right<=1})
+    checks.push({mobileCurrentPageMenuCloses:true})
+    const code=page.locator('.vp-doc pre').first()
+    await code.evaluate(e=>scrollTo({top:scrollY+e.getBoundingClientRect().top-150,behavior:'instant'}))
+    const metrics=await code.evaluate(e=>({client:e.clientWidth,scroll:e.scrollWidth,tabindex:e.getAttribute('tabindex'),overflow:getComputedStyle(e).overflowX}))
+    assert(metrics.scroll>metrics.client&&metrics.overflow==='auto','long command locally scrollable')
+    await code.focus();await code.press('ArrowRight');await page.waitForFunction(()=>document.querySelector('.vp-doc pre').scrollLeft>0)
+    checks.push({commandScroll:metrics,keyboardScroll:true});await capture('lab-mobile-command')
+    await page.setViewportSize({width:1440,height:1000})
+    await page.getByRole('navigation',{name:'Main Navigation',exact:true}).getByRole('link',{name:'实验手册',exact:true}).click()
+    await page.waitForURL('**/zh-cn/labs/')
+    const dir=page.locator('.content-directory');assert((await dir.ariaSnapshot()).includes('筛选本目录'),'lab directory observed')
+    await dir.getByRole('searchbox',{name:'筛选本目录',exact:true}).fill('让同一张小图接受四种任务')
+    const links=dir.locator('.directory-group a');assert(await links.count()===1,'single lab directory match')
+    await links.first().click();await page.waitForURL('**/labs/unified-multimodal')
+    await page.locator('.vp-doc').getByRole('link',{name:'课程中的四条路线与六道题',exact:true}).click()
+    await page.waitForURL('**/course/16-multimodal/unified-multimodal')
+    checks.push({labDirectoryAndCourseBacklink:true})
+    assert(Object.values(page.unifiedFormalQA).every(a=>!a.length),'diagnostics')
+    return {passed:true,checks,shots,diagnostics:page.unifiedFormalQA}
+  }catch(e){return {passed:false,error:String(e),checks,shots,diagnostics:page.unifiedFormalQA}}
+}

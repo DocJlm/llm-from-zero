@@ -19,4 +19,6 @@ outline: false
 
 读过流匹配与视频生成后，可以从[轨迹算例与视频生成实验](./video-generation)开始：先用CPU枚举反例，再设计小模型训练、真实模型比较与多GPU恢复。
 
+继续读到统一理解与生成时，可以让[同一张小图接受问答、重建、生成和编辑](./unified-multimodal)，比较共享参数、信息损失与各任务的失败分母。
+
 <ContentDirectory kind="lab" />

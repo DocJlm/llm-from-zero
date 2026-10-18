@@ -1,0 +1,40 @@
+{
+  "passed": false,
+  "url": "http://127.0.0.1:4188/llm-from-zero/zh-cn/course/16-multimodal/unified-multimodal",
+  "title": "理解和生成，究竟共享了什么 | 零基础入门大模型",
+  "counts": {
+    "h1": "理解和生成，究竟共享了什么 ​",
+    "h2": 9,
+    "h3": 122,
+    "math": 312,
+    "mathErrors": 0,
+    "details": 13
+  },
+  "modes": [
+    "vocabulary",
+    "representation",
+    "sampling",
+    "attention",
+    "reduction",
+    "evaluation"
+  ],
+  "header": "- banner:\n  - link \"零基础入门大模型\":\n    - /url: /llm-from-zero/\n  - button \"搜索教程\": 搜索\n  - navigation \"Main Navigation\":\n    - text: Main Navigation\n    - link \"系统课程\":\n      - /url: /llm-from-zero/zh-cn/course/\n    - link \"模型专题\":\n      - /url: /llm-from-zero/zh-cn/models/\n    - link \"论文带读\":\n      - /url: /llm-from-zero/zh-cn/papers/\n    - link \"实验手册\":\n      - /url: /llm-from-zero/zh-cn/labs/\n    - link \"资源对照\":\n      - /url: /llm-from-zero/zh-cn/resources/\n    - link \"我的阅读\":\n      - /url: /llm-from-zero/zh-cn/reading\n  - switch \"切换为深色\"\n  - link \"github\":\n    - /url: https://github.com/DocJlm/llm-from-zero",
+  "toolbar": "- text: 第十六编 · 从图像和声音到多模态模型\n- button \"收藏本篇\"\n- button \"阅读设置\"",
+  "pager": "- navigation \"Pager\":\n  - text: Pager\n  - link \"上一节 怎样让生成的画面连续发生\":\n    - /url: /llm-from-zero/zh-cn/course/16-multimodal/video-generation\n  - link \"下一节 模型专题\":\n    - /url: /llm-from-zero/zh-cn/models/",
+  "related": "- navigation \"相关讲解与实验\":\n  - heading \"相关讲解与实验\" [level=2]\n  - list:\n    - listitem:\n      - text: 课程\n      - link \"怎样在潜空间按条件生成图片\":\n        - /url: /llm-from-zero/zh-cn/course/16-multimodal/latent-image-generation\n    - listitem:\n      - text: 课程\n      - link \"从噪声走向数据，速度该怎样学习\":\n        - /url: /llm-from-zero/zh-cn/course/16-multimodal/flow-matching\n    - listitem:\n      - text: 课程\n      - link \"视频里的先后关系怎样保留\":\n        - /url: /llm-from-zero/zh-cn/course/16-multimodal/video-time-evidence\n    - listitem:\n      - text: 实验\n      - link \"让同一张小图接受四种任务\":\n        - /url: /llm-from-zero/zh-cn/labs/unified-multimodal",
+  "firstWidget": "- region \"先限定图像，概率改变了哪一层\":\n  - text: 02 / 概率 解析算例 · 无模型运行\n  - heading \"先限定图像，概率改变了哪一层\" [level=3]\n  - paragraph: 联合表含两项文字和三枚图码。给所有图像logit加同一个数，看看它怎样改变“该不该输出图像”，却不改变图内相对比例。\n  - text: 所有图像logit加 0\n  - slider \"所有图像logit加 0\": \"0\"\n  - text: 目标局部图码\n  - combobox \"目标局部图码\":\n    - option \"0 → 联合3\"\n    - option \"1 → 联合4\" [selected]\n    - option \"2 → 联合2\"\n  - checkbox \"只在图码内归一化，排除文字\"\n  - text: 只在图码内归一化，排除文字\n  - region \"联合词表概率与梯度\":\n    - table:\n      - rowgroup:\n        - row \"联合ID / 含义 当前概率 对该logit的梯度\":\n          - columnheader \"联合ID / 含义\"\n          - columnheader \"当前概率\"\n          - columnheader \"对该logit的梯度\"\n      - rowgroup:\n        - row \"0 / 文字：左 30% 0.3\":\n          - rowheader \"0 / 文字：左\"\n          - cell \"30%\"\n          - cell \"0.3\"\n        - row \"1 / 文字：右 10% 0.1\":\n          - rowheader \"1 / 文字：右\"\n          - cell \"10%\"\n          - cell \"0.1\"\n        - row \"2 / 局部图码2 20% 0.2\":\n          - rowheader \"2 / 局部图码2\"\n          - cell \"20%\"\n          - cell \"0.2\"\n        - row \"3 / 局部图码0 10% 0.1\":\n          - rowheader \"3 / 局部图码0\"\n          - cell \"10%\"\n          - cell \"0.1\"\n        - row \"4 / 局部图码1 ← 目标 30% -0.7\":\n          - rowheader \"4 / 局部图码1 ← 目标\"\n          - cell \"30%\"\n          - cell \"-0.7\"\n  - text: 完整表中的图像总概率\n  - strong: 60%\n  - text: 当前目标概率\n  - strong: 30%\n  - text: 当前交叉熵\n  - strong: \"1.203973\"\n  - paragraph: 完整CE 1.203973 = 类型项 0.510826 + 图内项 0.693147\n  - paragraph: 联合ID与局部图码须映射；限制候选改变了归一化。梯度针对独立logit变量，不保证一次共享网络参数更新后，每个logit都按相同方向变化。\n  - text: 显示值经舍入；宽表和记录可横向滚动\n  - button \"复位本例\"\n  - button \"复制当前记录\"\n  - status\n  - group: 查看完整输入、结果与来源",
+  "diagnostics": {
+    "errors": [],
+    "console": [
+      {
+        "type": "error",
+        "text": "Hydration completed but contains mismatches."
+      }
+    ],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  "cli_exit_code": 0,
+  "elapsed_seconds": 3.127432500012219,
+  "raw_file": "output/playwright/unified1617-formal/init-cli.txt"
+}

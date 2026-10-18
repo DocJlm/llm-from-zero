@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, ref, useId, watch } from 'vue'
+import { computed, onMounted, reactive, ref, useId, watch } from 'vue'
 import saved from '../data/unified-multimodal-examples.json'
 import { representationExample, vocabularyExample, attentionExample, samplingExample, reductionExample, evaluationExample, teachingRecord } from '../utils/unified-multimodal.mjs'
 
@@ -21,6 +21,10 @@ const defaults={
   evaluation:{returned:88,parsed:80,correct:64,colorA:'blue',answerA:'blue',colorB:'blue',answerB:'red',promptPositions:40,branches:2,replicas:1}
 }
 const state=reactive(JSON.parse(JSON.stringify(defaults))), copied=ref('')
+// Math.log/exp may differ by one ULP across Node and browser engines.
+// Keep rounded teaching output in SSR; reveal full browser precision after hydration.
+const mounted=ref(false)
+onMounted(()=>{mounted.value=true})
 const mode=computed(()=>Object.hasOwn(titles,props.mode)?props.mode:'representation'),title=computed(()=>titles[mode.value])
 const functions={representation:representationExample,vocabulary:vocabularyExample,attention:attentionExample,sampling:samplingExample,reduction:reductionExample,evaluation:evaluationExample}
 watch(()=>state.evaluation.returned,v=>{state.evaluation.parsed=Math.min(v,state.evaluation.parsed)},{flush:'sync'})
@@ -159,7 +163,7 @@ async function copyRecord(){
 
     <footer><span>显示值经舍入；宽表和记录可横向滚动</span><button type="button" @click="reset">复位本例</button><button type="button" @click="copyRecord">复制当前记录</button></footer>
     <p class="copy-status" role="status">{{ copied }}</p>
-    <details class="raw"><summary>查看完整输入、结果与来源</summary><pre tabindex="0">{{ record }}</pre></details>
+    <details class="raw"><summary>查看完整输入、结果与来源</summary><pre tabindex="0">{{ mounted ? record : '完整精度记录将在页面就绪后显示' }}</pre></details>
   </section>
 </template>
 

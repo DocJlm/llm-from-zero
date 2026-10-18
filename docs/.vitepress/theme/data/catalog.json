@@ -3716,6 +3716,54 @@
     "link": "/zh-cn/papers/code-llama"
   },
   {
+    "id": "lab-unified-multimodal",
+    "title": "让同一张小图接受四种任务",
+    "description": "从可重建的方块数据开始，比较共享与独立小模型，再设计固定Janus的理解生成实验、评价与多GPU恢复。",
+    "kind": "lab",
+    "part": "多模态生成实验",
+    "order": 127,
+    "prerequisites": [
+      {
+        "id": "course-unified-multimodal",
+        "title": "理解和生成，究竟共享了什么",
+        "link": "/zh-cn/course/16-multimodal/unified-multimodal"
+      },
+      {
+        "id": "course-python-install-environments",
+        "title": "安装 Python、运行文件与隔离依赖",
+        "link": "/zh-cn/course/02-computer-python/python-install-environments"
+      }
+    ],
+    "related": [
+      "course-latent-image-generation",
+      "lab-video-generation",
+      "resource-memory-ledger"
+    ],
+    "hardware": "数据生成只需Python标准库；B可用CPU；C和多GPU部分提供固定版本与完整实验设计",
+    "code": "labs/113-unified-multimodal/README.md",
+    "sourceChecked": "2026-10-19T00:00:00.000Z",
+    "sources": [
+      {
+        "title": "PyTorch历史版本安装说明",
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "version": "2026-10-19复核2.9.1的Windows/Linux CPU wheel源，固定历史版本而非最新版"
+      },
+      {
+        "title": "原版Janus源码",
+        "url": "https://github.com/deepseek-ai/Janus/tree/78aa8ad49dfb6f97470b230e0c4258a3454f65f7",
+        "version": "采用19文件固定身份；完整模型环境与权重运行未验证"
+      },
+      {
+        "title": "Janus-1.3B固定模型资产",
+        "url": "https://huggingface.co/deepseek-ai/Janus-1.3B/tree/2cf2f4092e27d56c18860bb21ff910fb54cd77cb",
+        "version": "pad修复后的7个非权重文件；权重只有服务端长度与SHA声明，未下载"
+      }
+    ],
+    "slug": "labs/unified-multimodal",
+    "link": "/zh-cn/labs/unified-multimodal",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/113-unified-multimodal/README.md"
+  },
+  {
     "id": "paper-llama-3",
     "title": "Llama 3.1带读：数据、系统和后训练怎样一起决定结果",
     "description": "精读Herd报告的数据选择、规模预测、四维并行、DPO改法、评测扰动及多模态接入，用小算例核对预算与证据。",
@@ -13710,7 +13758,8 @@
     "related": [
       "course-diffusion-transformer",
       "course-latent-image-generation",
-      "lab-video-generation"
+      "lab-video-generation",
+      "course-unified-multimodal"
     ],
     "goals": [
       "用一个反例解释逐帧正确为何不能保证运动正确",
@@ -13946,5 +13995,256 @@
     "slug": "course/16-multimodal/video-generation",
     "link": "/zh-cn/course/16-multimodal/video-generation",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/112-video-generation/README.md"
+  },
+  {
+    "id": "course-unified-multimodal",
+    "title": "理解和生成，究竟共享了什么",
+    "description": "从同一张方块图的回答、重建与生成出发，分清视觉表示、词表、骨干、注意力和训练目标各自怎样共享。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1617,
+    "prerequisites": [
+      {
+        "id": "course-video-generation",
+        "title": "怎样让生成的画面连续发生",
+        "link": "/zh-cn/course/16-multimodal/video-generation"
+      }
+    ],
+    "related": [
+      "course-latent-image-generation",
+      "course-flow-matching",
+      "course-video-time-evidence",
+      "lab-unified-multimodal"
+    ],
+    "goals": [
+      "沿一次请求分清共享界面、共享骨干与共享生成过程",
+      "用具体数组说明任务所需信息和重建误差的关系",
+      "区分同一输出词表与按模态选择的预测头",
+      "沿公开实现核对表示、监督位置与生成历史"
+    ],
+    "sources": [
+      {
+        "title": "Janus原始技术报告",
+        "url": "https://arxiv.org/abs/2410.13848v1",
+        "version": "2024-10-17，24页全部文字与页图已读；不与Janus-Pro或CVPR版合并"
+      },
+      {
+        "title": "原版Janus模型包装与嵌入替换",
+        "url": "https://github.com/deepseek-ai/Janus/blob/78aa8ad49dfb6f97470b230e0c4258a3454f65f7/janus/models/modeling_vlm.py",
+        "version": "固定2024-10-23提交，272行全文静态阅读；没有运行完整模型"
+      },
+      {
+        "title": "原版Janus投影模块",
+        "url": "https://github.com/deepseek-ai/Janus/blob/78aa8ad49dfb6f97470b230e0c4258a3454f65f7/janus/models/projector.py",
+        "version": "100行全文；构造默认值与模型资产配置分开"
+      },
+      {
+        "title": "原版Janus图像生成入口",
+        "url": "https://github.com/deepseek-ai/Janus/blob/78aa8ad49dfb6f97470b230e0c4258a3454f65f7/generation_inference.py",
+        "version": "116行全文；固定长度自回归、CFG双分支与独立生成嵌入"
+      },
+      {
+        "title": "原版Janus输入处理",
+        "url": "https://github.com/deepseek-ai/Janus/blob/78aa8ad49dfb6f97470b230e0c4258a3454f65f7/janus/models/processing_vlm.py",
+        "version": "415行全文；推理占位符与mask不是完整训练标签实现"
+      },
+      {
+        "title": "Chameleon技术报告v2",
+        "url": "https://arxiv.org/abs/2405.09818v2",
+        "version": "2025-03-21版本，27页文字与页图全文；原研究发表于2024年"
+      },
+      {
+        "title": "Chameleon联合词表与图码映射",
+        "url": "https://github.com/facebookresearch/chameleon/blob/dbbe47fdbc7a3cc4982ae931fea75e227262e70a/chameleon/inference/vocab.py",
+        "version": "固定2024-07-29提交，全文静态阅读；未下载实际tokenizer资产"
+      },
+      {
+        "title": "Chameleon图像编码入口",
+        "url": "https://github.com/facebookresearch/chameleon/blob/dbbe47fdbc7a3cc4982ae931fea75e227262e70a/chameleon/inference/image_tokenizer.py",
+        "version": "全文；透明背景合成、中心裁剪和32乘32图码还原"
+      },
+      {
+        "title": "Chameleon共享Transformer",
+        "url": "https://github.com/facebookresearch/chameleon/blob/dbbe47fdbc7a3cc4982ae931fea75e227262e70a/chameleon/inference/transformer.py",
+        "version": "全文；QK归一化轴、残差分支归一化和独立输入输出参数"
+      },
+      {
+        "title": "Chameleon输入与解码状态切换",
+        "url": "https://github.com/facebookresearch/chameleon/blob/dbbe47fdbc7a3cc4982ae931fea75e227262e70a/chameleon/inference/chameleon.py",
+        "version": "全文；默认文字输出、固定图码块和历史拼接，不等于公开权重支持全部代码分支"
+      },
+      {
+        "title": "Chameleon逐token生成循环",
+        "url": "https://github.com/facebookresearch/chameleon/blob/dbbe47fdbc7a3cc4982ae931fea75e227262e70a/chameleon/inference/generation.py",
+        "version": "全文；预测、输出约束、采样和追加历史"
+      },
+      {
+        "title": "Chameleon输出约束与条件引导",
+        "url": "https://github.com/facebookresearch/chameleon/blob/dbbe47fdbc7a3cc4982ae931fea75e227262e70a/chameleon/inference/logits_processor.py",
+        "version": "全文；主入口调用的允许集合与三分支CFG"
+      },
+      {
+        "title": "Chameleon推理缓存适配",
+        "url": "https://github.com/facebookresearch/chameleon/blob/dbbe47fdbc7a3cc4982ae931fea75e227262e70a/chameleon/inference/model_adapter.py",
+        "version": "全文；新建缓存、提示预填与后续单token计算"
+      },
+      {
+        "title": "Meta发布Chameleon的说明",
+        "url": "https://ai.meta.com/blog/meta-fair-research-new-releases/",
+        "version": "2024-06-18发布，2026-10-18核读Chameleon段；研究模型与混合输入文字输出发布版本分开"
+      },
+      {
+        "title": "Chameleon来源许可",
+        "url": "https://github.com/facebookresearch/chameleon/blob/dbbe47fdbc7a3cc4982ae931fea75e227262e70a/LICENSE",
+        "version": "固定提交全文；Chameleon Research License，来源属性不与本书原创代码许可混用"
+      },
+      {
+        "title": "原版Janus的VQ实现",
+        "url": "https://github.com/deepseek-ai/Janus/blob/78aa8ad49dfb6f97470b230e0c4258a3454f65f7/janus/models/vq_model.py",
+        "version": "527行全文；最近码、单位化、直通估计与解码布局"
+      },
+      {
+        "title": "原版Janus的SigLIP实现",
+        "url": "https://github.com/deepseek-ai/Janus/blob/78aa8ad49dfb6f97470b230e0c4258a3454f65f7/janus/models/siglip_vit.py",
+        "version": "681行全文；读取实际模型名称和层选择，不把默认so400m当采用配置"
+      },
+      {
+        "title": "原版Janus对话模板",
+        "url": "https://github.com/deepseek-ai/Janus/blob/78aa8ad49dfb6f97470b230e0c4258a3454f65f7/janus/utils/conversation.py",
+        "version": "348行全文；原版deepseek注册及角色边界"
+      },
+      {
+        "title": "原版Janus模型配置",
+        "url": "https://huggingface.co/deepseek-ai/Janus-1.3B/blob/2cf2f4092e27d56c18860bb21ff910fb54cd77cb/config.json",
+        "version": "2024-10-20固定资产，全部字段读取；没有下载权重"
+      },
+      {
+        "title": "原版Janus图像预处理配置",
+        "url": "https://huggingface.co/deepseek-ai/Janus-1.3B/blob/2cf2f4092e27d56c18860bb21ff910fb54cd77cb/preprocessor_config.json",
+        "version": "全部字段读取；do_normalize为false"
+      },
+      {
+        "title": "Janus修复后的tokenizer配置",
+        "url": "https://huggingface.co/deepseek-ai/Janus-1.3B/blob/2cf2f4092e27d56c18860bb21ff910fb54cd77cb/tokenizer_config.json",
+        "version": "结构及采用字段核查；与修复前pad空值比较，不称整份词表人工通读"
+      },
+      {
+        "title": "原版Janus处理器配置",
+        "url": "https://huggingface.co/deepseek-ai/Janus-1.3B/blob/2cf2f4092e27d56c18860bb21ff910fb54cd77cb/processor_config.json",
+        "version": "全部字段读取；576位置、deepseek模板"
+      },
+      {
+        "title": "Janus后续处理器配置对照",
+        "url": "https://huggingface.co/deepseek-ai/Janus-1.3B/blob/56c70f4d34ca802c96254aea598b7d8e58e73840/processor_config.json",
+        "version": "2025-01-27固定提交；模板名deepseek_old，不能直接配旧代码"
+      },
+      {
+        "title": "Janus后续图像预处理对照",
+        "url": "https://huggingface.co/deepseek-ai/Janus-1.3B/blob/56c70f4d34ca802c96254aea598b7d8e58e73840/preprocessor_config.json",
+        "version": "全部字段读取；do_normalize变为true，分别记录输入范围"
+      },
+      {
+        "title": "Janus原版资产发布说明",
+        "url": "https://huggingface.co/deepseek-ai/Janus-1.3B/blob/2cf2f4092e27d56c18860bb21ff910fb54cd77cb/README.md",
+        "version": "文字全文；pad配置修复及代码与模型许可说明，未额外审读嵌入图片"
+      },
+      {
+        "title": "原版Janus图像预处理实现",
+        "url": "https://github.com/deepseek-ai/Janus/blob/78aa8ad49dfb6f97470b230e0c4258a3454f65f7/janus/models/image_processing_vlm.py",
+        "version": "208行已读并复核；长边缩放、填充、rescale与normalize分开"
+      },
+      {
+        "title": "Show-o技术报告v7",
+        "url": "https://arxiv.org/abs/2408.12528v7",
+        "version": "2025-09-08修订，25页文字与页图全部读；原版Show-o，不与Show-o2合并"
+      },
+      {
+        "title": "原版Show-o模型、损失与生成循环",
+        "url": "https://github.com/showlab/Show-o/blob/c17244dacbba21e1c40be24bb257298c4f6dee28/models/modeling_showo.py",
+        "version": "2025-01-23固定提交全文；用原创张量隔离检查损失和生成循环，没有加载模型"
+      },
+      {
+        "title": "Show-o采样与遮罩调度",
+        "url": "https://github.com/showlab/Show-o/blob/c17244dacbba21e1c40be24bb257298c4f6dee28/models/sampling.py",
+        "version": "全文；隔离检查并列阈值和Gumbel随机排序"
+      },
+      {
+        "title": "Show-o格式与注意力构造",
+        "url": "https://github.com/showlab/Show-o/blob/c17244dacbba21e1c40be24bb257298c4f6dee28/training/prompting_utils.py",
+        "version": "全文；单图与交错图块函数的适用范围分别检查"
+      },
+      {
+        "title": "Show-o训练遮罩与标签",
+        "url": "https://github.com/showlab/Show-o/blob/c17244dacbba21e1c40be24bb257298c4f6dee28/training/utils.py",
+        "version": "全文静态阅读；采用默认mask分支，不将可选配置名字当已验证行为"
+      },
+      {
+        "title": "Show-o训练器采用片段",
+        "url": "https://github.com/showlab/Show-o/blob/c17244dacbba21e1c40be24bb257298c4f6dee28/training/train.py",
+        "version": "阅读1—100、461—620行，核输入、任务拼接和损失权重；未通读或运行整个训练器"
+      },
+      {
+        "title": "Show-o的512图像推理配置",
+        "url": "https://github.com/showlab/Show-o/blob/c17244dacbba21e1c40be24bb257298c4f6dee28/configs/showo_demo_512x512.yaml",
+        "version": "全文；1024图码、8192码本、58498联合槽位，模型资产未下载"
+      },
+      {
+        "title": "Show-o第二阶段训练配置",
+        "url": "https://github.com/showlab/Show-o/blob/c17244dacbba21e1c40be24bb257298c4f6dee28/configs/showo_pretraining_stage2.yaml",
+        "version": "全文；三任务批量和系数，不将路径配置当作数据已经取得"
+      },
+      {
+        "title": "Show-o原版发布与复现说明",
+        "url": "https://github.com/showlab/Show-o/blob/c17244dacbba21e1c40be24bb257298c4f6dee28/README.md",
+        "version": "文字全文；内部数据处理依赖与当时未发布功能分开记账"
+      },
+      {
+        "title": "Show-o采用的Phi包装片段",
+        "url": "https://github.com/showlab/Show-o/blob/c17244dacbba21e1c40be24bb257298c4f6dee28/models/phi.py",
+        "version": "阅读229—335、1071—1110行；QK归一化与use_cache设置，不称完整模型实现已审阅"
+      },
+      {
+        "title": "Transfusion原始论文",
+        "url": "https://arxiv.org/abs/2408.11039v1",
+        "version": "2024-08-20版本，23页文字、公式、表格与页图全部阅读；不与后续会议版本混合"
+      },
+      {
+        "title": "Meta的Transfusion研究出版页",
+        "url": "https://ai.meta.com/research/publications/transfusion-predict-the-next-token-and-diffuse-images-with-one-multi-modal-model/",
+        "version": "2024-09-05出版说明，2026-10-19复核标题、摘要、论文入口与作者；页面无该工作专属实现入口，通用GitHub导航不当代码发布证明"
+      },
+      {
+        "title": "PyTorch 2.9交叉熵归约说明",
+        "url": "https://docs.pytorch.org/docs/2.9/generated/torch.nn.CrossEntropyLoss.html",
+        "version": "核读类别目标、ignore_index及mean/sum公式；与概率目标的不同分母分开，不称整站通读"
+      },
+      {
+        "title": "PyTorch 2.9分布式梯度与累积说明",
+        "url": "https://docs.pytorch.org/docs/2.9/generated/torch.nn.parallel.DistributedDataParallel.html",
+        "version": "核读默认梯度平均、输入自行分片、no_sync及通信hook边界；本章只作原创标量归约检查，不称已运行DDP"
+      },
+      {
+        "title": "原版Janus依赖声明",
+        "url": "https://github.com/deepseek-ai/Janus/blob/78aa8ad49dfb6f97470b230e0c4258a3454f65f7/pyproject.toml",
+        "version": "固定版本全文复核；最低版本声明不是作者完整环境锁"
+      },
+      {
+        "title": "原版Janus模型许可",
+        "url": "https://github.com/deepseek-ai/Janus/blob/78aa8ad49dfb6f97470b230e0c4258a3454f65f7/LICENSE-MODEL",
+        "version": "固定版本91行全文复核；与LICENSE-CODE分开，不分发权重"
+      },
+      {
+        "title": "Transformers 4.38.2本地模型加载参数",
+        "url": "https://huggingface.co/docs/transformers/v4.38.2/en/main_classes/model",
+        "version": "采用from_pretrained的local_files_only、use_safetensors和output_loading_info范围；不称完整框架源码审计"
+      },
+      {
+        "title": "Pillow的显式缩放滤镜",
+        "url": "https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.resize",
+        "version": "2026-10-19核resize/NEAREST采用段落；本批Pillow12.0.0实际检查整数放大和PNG读回，文档版本与运行版本分别登记"
+      }
+    ],
+    "slug": "course/16-multimodal/unified-multimodal",
+    "link": "/zh-cn/course/16-multimodal/unified-multimodal"
   }
 ]

@@ -32,6 +32,7 @@ import LatentImageLab from './components/LatentImageLab.vue'
 import DiffusionTransformerLab from './components/DiffusionTransformerLab.vue'
 import FlowMatchingLab from './components/FlowMatchingLab.vue'
 import VideoGenerationLab from './components/VideoGenerationLab.vue'
+import UnifiedMultimodalLab from './components/UnifiedMultimodalLab.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 
 export default {
@@ -64,6 +65,7 @@ export default {
     app.component('DiffusionTransformerLab', DiffusionTransformerLab)
     app.component('FlowMatchingLab', FlowMatchingLab)
     app.component('VideoGenerationLab', VideoGenerationLab)
+    app.component('UnifiedMultimodalLab', UnifiedMultimodalLab)
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {
