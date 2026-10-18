@@ -23,4 +23,6 @@ outline: false
 
 把图像与声音接回学习任务时，继续做[可以回看原件的证据笔记](./multimodal-evidence-assistant)，从安装和逐句审核走到换版、撤权与原保存回执。
 
+准备独立研究时，先用[同一份题表核对平均对象和未决结果](./research-question)，再决定实际模型比较的条件。
+
 <ContentDirectory kind="lab" />

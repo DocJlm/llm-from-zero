@@ -1,0 +1,1 @@
+async page => ({passed:true,weights:await page.locator('.rq-lab[data-research-mode="weights"]').ariaSnapshot(),states:await page.locator('.rq-lab[data-research-mode="states"]').ariaSnapshot(),labels:await page.locator('.rq-lab select').evaluateAll(es=>es.map(e=>({id:e.id,labels:[...e.labels].map(l=>l.textContent)}))),diagnostics:page.researchQA})

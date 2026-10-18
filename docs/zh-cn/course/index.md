@@ -15,4 +15,6 @@ outline: false
 
 每篇开头列出先修知识。读到公式时，先确认每个符号表示什么；运行代码时，先看输入和输出，再改一个条件观察变化。练习的答案放在折叠区，做完以后再打开核对。
 
+已有一个可运行的学习助手以后，从[写清这次研究要回答什么](./17-independent-research/formulating-research-questions)开始，把问题、比较条件和允许的结论连起来。
+
 <ContentDirectory kind="course" />

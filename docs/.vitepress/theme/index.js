@@ -34,6 +34,7 @@ import FlowMatchingLab from './components/FlowMatchingLab.vue'
 import VideoGenerationLab from './components/VideoGenerationLab.vue'
 import UnifiedMultimodalLab from './components/UnifiedMultimodalLab.vue'
 import EvidenceNotebookLab from './components/EvidenceNotebookLab.vue'
+import ResearchQuestionLab from './components/ResearchQuestionLab.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 
 export default {
@@ -68,6 +69,7 @@ export default {
     app.component('VideoGenerationLab', VideoGenerationLab)
     app.component('UnifiedMultimodalLab', UnifiedMultimodalLab)
     app.component('EvidenceNotebookLab', EvidenceNotebookLab)
+    app.component('ResearchQuestionLab', ResearchQuestionLab)
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {

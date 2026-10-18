@@ -1,0 +1,106 @@
+---
+id: lab-research-question
+title: 先数清楚，你究竟比较了什么
+description: 用八题作者算例比较题目与父材料权重，保留超时、未运行和条件分母，并完成一页研究约定。
+kind: lab
+part: 独立研究实验
+order: 129
+prerequisites:
+  - id: course-formulating-research-questions
+    title: 先写清楚，这次研究要回答什么
+    link: /zh-cn/course/17-independent-research/formulating-research-questions
+  - id: course-python-install-environments
+    title: 安装 Python、运行文件与隔离依赖
+    link: /zh-cn/course/02-computer-python/python-install-environments
+related:
+  - course-comparing-uncertain-scores
+  - lab-multimodal-evidence-assistant
+hardware: Python标准库和CPU即可；这是计数与研究设计练习，不运行模型
+code: labs/115-research-question/README.md
+sources:
+  - title: Improving Reproducibility in Machine Learning Research
+    url: https://jmlr.org/papers/v22/20-303.html
+    version: JMLR2021正式20页；采用主张与证据范围，不采用其问卷数据作为本实验数据
+---
+
+# 先数清楚，你究竟比较了什么
+
+同一组结果，按题目平均得到3/8，按父材料平均却得到1/3。这里没有换模型，改变的是“每个观察位置应占多大分量”。先把这件事算清楚，再决定自己的研究要平均谁。
+
+本实验的八题全部是作者计数设定。A和B只是两条件的名字，没有实际运行检索器或模型。超时也只是数据中明确标出的情形，不能从本实验报告得出某个模型的成功率、速度或稳定性。
+
+## 1 准备文件与Python
+
+下载[Lab115练习包](/labs/115-research-question/research-question-v1.zip)，解压后保留`labs`目录结构。在解压根目录打开终端，需要Python 3.12或更新版本；程序只用标准库，不必安装模型框架。仓库中已有相同文件的读者可以直接在仓库根目录操作。
+
+先打开`labs/115-research-question/author-cases-v1.json`。P1包含Q1、Q2；P2包含Q3、Q4；P3包含Q5—Q8。每题同时列出A与B，避免两条件只保留各自成功的题。
+
+单独下载的[作者题表](/labs/115-research-question/author-cases-v1.json)和[研究卡](/labs/115-research-question/study-question-v1.json)方便检查内容；[文件校验值](/labs/115-research-question/SHA256SUMS.txt)用于确认版本。它们不是运行成绩证明。
+
+## 2 运行前先写下手算
+
+原表中，A成功3题，B成功6题。B的Q6设为超时，没有答案质量判断，按预先声明的端到端任务政策贡献0。逐题B减A为：
+
+~~~text
+Q1  Q2  Q3  Q4  Q5  Q6  Q7  Q8
+ 0   1  -1   1   1   0   0   1
+~~~
+
+全部八题等权：差值合计3，除以8，得到3/8。三份材料内部的平均差分别为1/2、0、1/2；若材料各占同样权重，再平均得到1/3。
+
+B完成了7题，其中6题成功，所以完成比例是7/8，完成后的成功比例是6/7。全部计划问题上的成功比例仍是6/8。把三项写在纸上，避免只记一个最好看的百分比。
+
+## 3 保存一次实际计数
+
+在解压或仓库根目录运行，输出路径必须尚不存在：
+
+~~~powershell
+python -X utf8 labs/115-research-question/summarize_v1.py --input labs/115-research-question/author-cases-v1.json --output labs/115-research-question/results/my-count
+~~~
+
+程序在新目录保存原输入字节、当前脚本副本与`report.json`。报告中的`question_weighted_difference`应为`3/8`，`equal_parent_difference`应为`1/3`；B的`task_success`用约分形式写成`3/4`，与6/8相同。
+
+保留`input_sha256`和原输入可以确认计算使用了哪份题表。它们不能证明这些题真的被模型回答过，也不能判断人工给出的成功标签是否合理。这个程序只负责所声明的计数合同。
+
+若再次使用同一个输出目录，程序会拒绝，已有结果保持原样。给下一次练习换一个新目录名，方便比较两次到底改了什么。
+
+## 4 把一个超时位置改成尚未运行
+
+先将作者题表另存为`my-cases.json`。只找到Q6的B，把`state`从`timeout`改为`not_run`，`success`仍为`null`。不要修改A或其他七题。
+
+~~~powershell
+python -X utf8 labs/115-research-question/summarize_v1.py --input my-cases.json --output labs/115-research-question/results/my-unresolved-count
+~~~
+
+现在B仍已知有6个成功，但Q6最终可能成功或失败。因此B的范围为3/4至7/8；减去A的3/8，差值范围为3/8至1/2。最终点估计应为空。这个范围来自未取得的结果，不是抽样置信区间，也没有把未知题的成功概率设为一半。
+
+在[课程互动](/zh-cn/course/17-independent-research/formulating-research-questions)中，还可以把这个位置暂设为完成且成功、完成但未成功，核对两种结局正好落在上述范围两端。所有切换都只是作者例子。
+
+## 5 错误怎样帮助你检查记录
+
+| 记录问题 | 程序为什么拒绝 | 应该修什么 |
+| --- | --- | --- |
+| 重复题ID | 同一观察位置可能被重复计数 | 核题目身份，不能为提高权重随手复制 |
+| 题目缺A或B | 失去同一计划题的配对位置 | 补实际状态，未运行就记未运行 |
+| complete但没有布尔判断 | 已完成不等于已经判定 | 完成审核或使用更完整的状态设计，不填假标签 |
+| timeout却填写success=false | 把未得到答案改成了已判错 | 保留null，由任务政策映射端到端失败 |
+
+这些检查不能证明整项研究没有问题。题表里若把一个错误答案人工标成成功，计数程序不会自动发现。研究问题、输入策略、评分依据与数据代表性仍需另外核查。
+
+实验提供的八项检查核手算、未运行范围、重复/缺失、标签约束和全超时/全未运行边界。首次结果还验证已有输出目录不被覆盖；它们不属于模型实验。
+
+## 6 把研究卡中的空缺补成可执行决定
+
+`study-question-v1.json`提出的是另一件工作：在共同上下文预算下，比较前两段与前四段输入策略。状态仍为`design_only`，实际结果为空。作者计数表没有为这项模型研究提供结果。
+
+真正运行之前，需要决定并保存：具体材料与问题、父材料分组、模型与分词器版本、各段怎样装入512-token上下文预算、实际完整输入、输出与解码设置、评分准则、资源限制与失败/重试规则。
+
+例如，四段都放不下时，是按顺序放入完整段、截断末段，还是每段分配相同预算？三种选择会产生不同输入，不能只在配置里写“4”就认为条件已经完整。共同预算也不保证实际token数或耗时相同，这些量仍需记录。
+
+把每项决定写成别人能照做的内容，再检查哪些决定已经受开发结果影响。研究卡是帮助暴露缺口的工具，不是只要字段齐全就自动合格的申请表。
+
+## 7 完成这次练习后交什么
+
+交出两份输入、两份真实计数报告和自己的说明：为什么3/8与1/3都算对；为什么6/7不能替换6/8；为什么未运行范围不是置信区间。再附一页自己的研究约定，区分主要结果、辅助结果与暂时不能得出的结论。
+
+计数只需CPU。把这八行数据搬到GPU不会增加研究证据；后续真实训练或助手综合项目才需要完整的CPU、单GPU与多GPU条件设计。此处先把研究问题和结果口径固定下来。

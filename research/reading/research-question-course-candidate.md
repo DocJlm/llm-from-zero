@@ -13,6 +13,7 @@ prerequisites:
     title: 小幅领先值得相信吗
     link: /zh-cn/course/14-evaluation-reliability/comparing-uncertain-scores
 related:
+  - lab-research-question
   - course-designing-task-evaluation
   - course-data-splits-generalization
   - course-retrieval-answer-evaluation
@@ -34,7 +35,7 @@ sources:
 
 # 先写清楚，这次研究要回答什么
 
-> 制作状态：1701八节与六题答案已完成第一次全章作者复读，Lab115八项有限检查及一次作者表汇总通过；不是模型实测。交互、正式页与站点验收尚待；来源和运行范围分别记录。
+> 制作状态：1701作者复读与Lab115有限检查完成，两处互动已加入并核算；正式课程、实验页和下载包在本批接入。生产站检查另存，不代表整书验收或模型成绩。
 
 你已经做出了一个能回看原件的学习助手。现在想改进它：原来给模型看检索结果中的前两段，改成前四段，会不会答得更好？
 
@@ -181,6 +182,8 @@ $$\widehat\Delta=\sum_{i=1}^{n}w_i d_i,\qquad w_i\geq0,\quad\sum_i w_i=1.$$
 
 本表只有作者设定值，没有从目标问题分布随机抽样，也没有多次模型运行。因此这里只做精确计数，不给它配一条看起来正式的置信区间。如何处理配对、父材料分组和不同随机层次，继续用[小幅领先值得相信吗](/zh-cn/course/14-evaluation-reliability/comparing-uncertain-scores)的方法判断适用条件。
 
+<ResearchQuestionLab mode="weights" />
+
 ## 4 失败、未知和未运行不能挤成一个0
 
 ### 4.1 超时可以是任务失败，但不是“答案答错”
@@ -216,6 +219,8 @@ Lab115为了把计数问题缩小，要求每个`complete`条目都有明确布�
 如果共同材料文件坏了，A与B都失败，差值仍为0。但这没有告诉你两种输入策略是否同样有效。应先识别共同执行缺陷，再在新修订中安排受影响的比较。
 
 保留原失败不意味着永远不能修复。正确做法是保留原输入、原因和结果身份；写明修复影响哪些运行；使用修订后的条件重做这些部分。把旧目录删掉以后只留最后绿色报告，会丢掉研究实际经历了什么。
+
+<ResearchQuestionLab mode="states" />
 
 ## 5 在结果出现之前安排选择和修改
 

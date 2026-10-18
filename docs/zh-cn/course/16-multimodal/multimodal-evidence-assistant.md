@@ -10,6 +10,7 @@ prerequisites:
     title: 理解和生成，究竟共享了什么
     link: /zh-cn/course/16-multimodal/unified-multimodal
 related:
+  - course-formulating-research-questions
   - lab-multimodal-evidence-assistant
   - course-delivering-a-debuggable-assistant
   - course-image-resolution-and-documents
