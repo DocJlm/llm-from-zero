@@ -1,6 +1,22 @@
 # 《零基础入门大模型》换机交接
 
-> **最新续作定位（2026-10-18，1616第5节/重建引导/Self Forcing）**：Goal active。父d92704e78ea8cd46ab0e8b1424aad85d6562f172，38ca7a本批开始洁净；上一轮与本轮均progress。接收research/video-generation-continuation-acceptance-v1.json。180bb2核PRIVATE，首版未完成不公开。
+> **最新续作定位（2026-10-18，1616第6节/官方SAT v1.0/C4）**：Goal active。父45672f7f6b812c807c881b15f92d5d38f5db1982，4c682b开始洁净；上一轮与本轮均progress。接收research/video-generation-release-acceptance-v1.json。3188fc核PRIVATE，完整首版前不公开。
+>
+> **下一步直接第7节**：读reading/multimodal-video-generation-release-v1.md、C_RELEASE_CONTRACT_V2.md与intake最新前缀。候选1—6节已齐；采用FVD/VBench等评价来源时实际阅读全文与必要实现，不能把引用列表计通读；接第8节、完整B/C/D模型/训练/采样/启动恢复/输出与资源设计，六答案/交互/全章作者复读/正式1616。统一理解生成/收束/17方向/家族/论文博客/Datawhale/最终公开全范围保留。用户要完整实验设计，不默认下载权重/全训/云GPU。
+>
+> **采用路线改变**：turn857view1的SAT README说明后期main只支持1.5；turn858view0官方v1.0用于原2B/5B/I2V，11d57b解析固定4aebdb4b661d351f35c329d8433dfce3b3929907。不再把后期7a1af715构造器改tuple去强配旧5B。ab1ae5取得18文本、ace448补3工具，快照仅.references；实际19文件2682行/11全文，release-code台账逐项范围；LICENSE与此前Apache完全相同复用，不新增阅读。vae_modules/utils仅下载未读，其他部分文件不计全文。无新论文/Datawhale/视频/16xx代理。ffaf3e只读查ledger字段/猜路径失败，beec30/2c0ef7按实际格式修正，非阻塞。
+>
+> **C4首轮56262e**：C401/402/403/407通过，C404—406因作者AST环境漏原DEFAULT_GUIDER常量而NameError、未进入solver，33525d全值/栈已读。原规格/输入/脚本/report保持。864d9b只补常量并复核三失败项通过，5ca7ac全系数/值已读；没有重跑四过项。首轮12源23AST（含5原采样语句），复核11源18定义。原Conv2d patch2、13→49/11→41/9→33、单帧多帧scale.7/逆scale、原50步SDE solver的50batch/100分支/97随机调用已有限检查；非完整模型/VAE/T5/GPU。
+>
+> **显式适配与结果**：c_release_interfaces_v1.py保留原文件身份，提供cover-center PNG、形状计划及派生progress CFG；原CFG仍N−训练t、24次下降、末1.123397946，reader i/(N−1)首1末7，不称质量改善。C406同进程内存恢复47+3步与不中断8.553137779逐位同，丢历史8.511298180/错RNG8.504354477；没有磁盘/跨进程/全模型恢复。C407仅实际65×64 RGB几何/写入，非全EXIF/alpha组合；原图+2PNG 5ca7ac逐张看过。原云盘权重未取得、实际bytes/SHA/加载未知；完整C/D须按本地自备权重设计，不能把下载当完成前提或阻塞。
+>
+> **正文与审读**112424B/SHAf511041c88030eadd994b5a76eb90a53e8d2f746e9c0f93807f044187cef1088，7045d5严格370公式97显示6表33来源；0b4b71/1dc1e3新14小节全文读，前84337正文bytes原样。C合同7045d5读后改源图误句，04bfea读回合同句与研究记录。正式仍240+7，无1616、build/browser；完整B/C/D尚未完成。
+>
+> **保留**：B family-v2的260段/全帧隔离证据与v1反例；旧C1/C2/C3/R报告及失败警告，Guide23/83、Multisample摘要等边界原样。读者入口仍需完整权重/依赖/初始化、样本矩阵、媒体读回、持久恢复和评测；不要称本批已整模型运行。HANDOFF历史12558B原样、日志仅追加，无活会话待poll。
+>
+
+
+> **此前续作定位（2026-10-18，1616第5节/重建引导/Self Forcing）**：Goal active。父d92704e78ea8cd46ab0e8b1424aad85d6562f172，38ca7a本批开始洁净；上一轮与本轮均progress。接收research/video-generation-continuation-acceptance-v1.json。180bb2核PRIVATE，首版未完成不公开。
 >
 > **下一步第6—8节与完整B/C/D**：读reading/multimodal-video-generation-continuation-v1.md和intake新前缀。第1—5节候选已齐，直接接第6节源码路径与C采用入口（输入、帧数、旧patch、CFG、I2V scale、模型身份许可等未完成），第7节实际采用评价来源时再阅读，第8节/完整B/C/D模型训练采样恢复资源设计，然后六答案/交互/正式1616。统一理解生成/收束/17方向/家族/原文/Datawhale/最终公开全范围保留。用户要求完整实验设计，不默认下载权重、跑全训或云GPU。
 >

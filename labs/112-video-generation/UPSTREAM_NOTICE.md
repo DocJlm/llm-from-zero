@@ -43,3 +43,9 @@ R06/R07采用 [guandeh17/Self-Forcing固定提交](https://github.com/guandeh17/
 修改范围是执行环境与依赖：缩小成一层一头的两槽缓存，采用恒等投影、不启用QK归一化，并用明确的CPU缩放点积softmax替代外部注意力核。R07另将实例的注意力窗口设为2以检查驱逐边界。没有执行原CUDA Flash/Flex内核、完整Wan模型或训练入口。其余R检查是本项目的解析/标量教学例，不归为上游模型运行。细节见 [R规格](R_CONTINUATION_SPEC_V1.md)。
 
 保留上游Apache License 2.0原始完整字节：[LICENSE-SELF-FORCING-APACHE-2.0.txt](LICENSE-SELF-FORCING-APACHE-2.0.txt)。上游许可附录使用字面版权占位符，本项目不代填年份或版权人。源仓库归属通过上述固定链接保留；代码许可不替代Wan及其他模型权重的许可，本批没有下载或分发权重。论文和网页图像只用于本地阅读，没有作为本书原创图片或实验结果发布。
+
+## CogVideoX SAT v1.0采用路径
+
+C4采用官方[v1.0提交4aebdb4](https://github.com/zai-org/CogVideo/tree/4aebdb4b661d351f35c329d8433dfce3b3929907)。该提交的代码LICENSE与已保存的LICENSE-COG-APACHE-2.0.txt逐字节相同。原版模型参数另见[固定MODEL_LICENSE](https://github.com/zai-org/CogVideo/blob/4aebdb4b661d351f35c329d8433dfce3b3929907/MODEL_LICENSE)，本项目未下载或分发模型。
+
+原AST定义与采样入口选定语句保留；C4的小卷积、双Upsample代替完整VAE、记录编码器、常值/线性预测替身与白名单依赖替代在规格和报告中明示。首轮脚手架遗漏常量的失败原样保留，限定复核不修改上游。c_release_interfaces_v1.py为本项目的显式几何预处理与进度CFG适配；派生sampler仍使用原solver更新，但denoise/CFG政策改变，不应归属为上游官方修复或模型质量结果。

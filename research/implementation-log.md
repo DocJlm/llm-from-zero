@@ -2866,3 +2866,12 @@ B初版ffd1a9通过首帧范围检查，6cde2c全帧审计发现跨split215/173/
 820038首轮执行R八有限检查通过，f134fc全部值读回，规格先于运行。3源4AST，原KV/RoPE配明确替代CPU attention，其他解析/标量例和输入autograd；无预训练权重、优化器、完整训练、GPU或视频质量结果。脚本51行torch.tensor复制建议UserWarning保留于研究记录/接收收据，不修改原脚本/report来重跑消除。
 
 第5节16小节完成作者复读cee76f/59763f，5.9修正一般K措辞并c2088b读回。2baf21严格336公式85显示6表27来源，候选92232B、前64038正文bytes原样。研究记录6bf73d读回，R规格180bb2读回。正式仍240+7、无1616，无build/browser/独立代理审阅。本批接收video-generation-continuation-acceptance-v1.json；后续6—8节/完整B/C/D/六答案交互正式页及整书原范围全部保留，Goal active。180bb2核PRIVATE，持续私有备份；HANDOFF历史保持、日志仅追加。
+
+
+## 2026-10-18：1616公开实现段、官方SAT v1.0与C4
+
+父45672f7f6b812c807c881b15f92d5d38f5db1982，4c682b洁净；上一轮/本轮progress。官方SAT版本说明turn857view1/turn858view0改变采用方向：原5B固定v1.0 4aebdb4，不强配后期1.5主分支。实际19文2682行/11全文，来源范围见release-code ledger，无新论文/Datawhale，模型权重未取得。MODEL_LICENSE和Apache分对象核对，源码快照不提交。
+
+56262e C4首轮四过三失败，33525d全部读回；三项因为脚手架漏DEFAULT_GUIDER常量而构造NameError，并非模型失败。保留原规格/输入/脚本/report，864d9b只复核失败三项通过；5ca7ac全部50项系数/恢复值与三PNG查看。原Conv2d空间patch、3+2解码49帧、scale.7、50步SDE solver随机97次均有有限证据；reader progress CFG明确改动，内存恢复不是持久检查点。无完整模型/权重/训练/GPU。C采用合同v2和读者接口已保存，完整C仍待作业矩阵/本地权重身份/媒体/恢复/评测设计。
+
+候选第6节14小节0b4b71/1dc1e3全文读，7045d5严格370公式97显示6表33来源通过，112424B，旧84337正文bytes保持。C合同源图误句改后04bfea读回，研究记录同次阅读。正式240+7、无1616、无build/browser/新代理。下一步第7节评价原文，后8节/完整B/C/D/六题解交互正式页以及整书原范围不缩减。3188fc核PRIVATE，接收video-generation-release-acceptance-v1.json，Goal active，继续私有同步；历史后缀保持、日志仅追加。

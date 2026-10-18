@@ -1,5 +1,9 @@
 # 第十六编：从可追溯的感知输入到多模态模型
 
+> 2026-10-18续作：候选1—6节已齐，78小节/370公式/97显示/6表/33来源。第6节14小节作者全文复读，前84337正文bytes保持。官方说明将原5B导向SAT v1.0，已固定4aebdb4b661d351f35c329d8433dfce3b3929907，实际选读19文2682行/11全文；停止把后期1.5构造器强配旧配置。C4首轮四过三脚手架NameError，原件保留，限定复核三项通过；reader预处理/形状计划/进度CFG与C采用合同v2已写。无权重/完整模型/GPU，内存恢复不是磁盘检查点。下一步第7节FVD/VBench等实际采用原文与必要代码，后第8节/完整B/C/D/六答案交互正式1616。见reading/multimodal-video-generation-release-v1.md与video-generation-release-acceptance-v1.json。Goal active、私有制作，正式240+7，整书17方向/家族/原文/Datawhale/最终公开范围不缩减。
+>
+
+
 > 2026-10-18续作：1616候选第1—5节已齐，64小节/336公式/85显示/6表/27来源；新增5.1—5.16已作者全文复读，前64038正文bytes保持。Self Forcing v2全19页图文、固定33593df3源码9文件1811行（8全文）实际阅读。R首次八项CPU机制检查通过，原tensor复制建议警告保留；无权重/训练/GPU/完整视频管线，旧A未重跑。下一步第6节已采用源码和C读者接口，第7节评价原文按需实际阅读，第8节与完整B/C/D设计，随后六答案/交互/正式1616。详见reading/multimodal-video-generation-continuation-v1.md及video-generation-continuation-acceptance-v1.json。正式240+7、1616未接入，Goal active、私有制作；整书17方向/家族/原文/Datawhale/最终公开范围不缩减。
 >
 
