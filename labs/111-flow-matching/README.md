@@ -1,6 +1,6 @@
 # Lab111：路径、速度与生成误差
 
-配套1615《从噪声走向数据，速度该怎样学习》。目前前六节候选正文与A的41项有限核对已完成（11+14+15+1），另保留一次FP64似然分支失败。B原创材料和完整算法设计已冻结，材料10项、设计16项及时间边界1项有限核对通过；C复现设计也已冻结，新增8项接口、11项设计与1项精度核对通过；D设计、完整教学入口、模型训练与正式网页仍未完成。
+配套1615《从噪声走向数据，速度该怎样学习》。目前前六节候选正文与A的41项有限核对已完成（11+14+15+1），另保留一次FP64似然分支失败。B原创材料和完整算法设计已冻结，材料10项、设计16项及时间边界1项有限核对通过；C复现设计也已冻结，新增8项接口、11项设计与1项精度核对通过；D执行与资源设计已冻结；完整教学入口、模型训练与正式网页仍未完成。
 
 ## 先读已保存的机制证据
 
@@ -50,7 +50,7 @@ python -X utf8 labs/111-flow-matching/a_likelihood_fp32.py
 
 29个配置分成全程生成F、内部区间运输P、教师重配对R、一步蒸馏D及三种图像路径。87个训练作业计划318450次成功更新；其余作业分别保存诊断、教师配对、同一模型数值参照、解析参照、采样和汇总。1249是设计作业数，不是完成数。P从p_.02走到p_.98，不能与纯噪声到数据的F混排名；独立配对的解析场也不能替批内指派或学习教师作真值。
 
-实际证据是[材料报告](results/materials-first-v1/report.json)、[16项设计检查](results/b-design-check-v1.json)与[1项时间边界检查](results/b-time-boundary-v1.json)。新检查未实例化网络、执行优化器或全量采样计划。第一版图片/报告和原数值细则保持；修订图避免色阶不一致和一个点落在旧坐标范围外的问题。所有训练与质量结果仍为null，D及实际前向/梯度/恢复门槛尚待，阅读现有报告不必重跑脚本。
+实际证据是[材料报告](results/materials-first-v1/report.json)、[16项设计检查](results/b-design-check-v1.json)与[1项时间边界检查](results/b-time-boundary-v1.json)。新检查未实例化网络、执行优化器或全量采样计划。第一版图片/报告和原数值细则保持；修订图避免色阶不一致和一个点落在旧坐标范围外的问题。所有训练与质量结果仍为null，实际前向/梯度/恢复门槛尚待，D定义见下文，阅读现有报告不必重跑脚本。
 
 ## C：作者权重、实际输入与评测分开锁定
 
@@ -58,7 +58,17 @@ python -X utf8 labs/111-flow-matching/a_likelihood_fp32.py
 
 实际运行仅为[8项接口核对](results/c-interfaces-v1.json)、[11项设计核对](results/c-design-check-v1.json)及[1项类型探针](results/c-dtype-probe-v1.json)。真实CLIP分词已执行，T5仅以假分词器核包装长度规则；小参数加载器与无参数替身core不是预训练模型。源码显示并经类型探针核到FP16初态随后升FP32，而s_in保留原dtype；恢复要同时保存它。process_out本身完成一次缩放，之后直接VAE解码。
 
-六个RF权重、SD3权重和Inception均未下载；RF参考特征实际M未知，SD3固定许可全文与文件访问条件仍是运行门槛。来源/分词资产只在忽略目录保存，正文信用见[C阅读记录](../../research/reading/multimodal-flow-c-sources-v1.md)。所有175项仍not_started/null，D资源档案尚未完成，无默认训练或模型生成。
+六个RF权重、SD3权重和Inception均未下载；RF参考特征实际M未知，SD3固定许可全文与文件访问条件仍是运行门槛。来源/分词资产只在忽略目录保存，正文信用见[C阅读记录](../../research/reading/multimodal-flow-c-sources-v1.md)。所有175项仍not_started/null，D资源档案定义已补齐、实际门槛未通过，无默认训练或模型生成。
+
+## D：保留实验含义，再比较设备
+
+采用[d-adopted-v1.json](d-adopted-v1.json)、[D主规格](D_SPEC_V1.md)和[资源细则](D_NUMERIC_DETAILS_V1.md)，配合[228配置](d-profiles-v1.json)、[作业计划](d-plan-v1.json)、[资源算术](d-resources-v1.json)、[FP32移植补充](d-resource-addendum-v1.json)与[B/C有效门槛](d-bindings-v1.json)。原B/C文件保留历史状态，新绑定只补齐定义，runtime仍false。
+
+全局64点指派在分rank前完成；加权损失按全局样本数归约；自适应RF求解器保留一份完整误差控制；SD3恢复保留原s_in的dtype。CPU实例单独核环境和模型，不要求先取得GPU成功标志。87个B训练和2个C恢复作业明确复用；D新增109完整训练的398450更新仅是计划，与B去重后的716900也不是已完成量。
+
+实际证据是[4项机制例子](results/d-mechanisms-v1/report.json)和[17项设计校验](results/d-design-check-v1.json)。前者有真实CPU仿射autograd和无参数ODE替身checkpoint，后者是完整联合图与有限算术/状态检查；无DDP、optimizer更新、真实模型或GPU计量。22544384/23068672B只是两种SD3保存策略的每图数组载荷，不是实际显存。全部1390个D逻辑作业保持not_started/null。
+
+下一步把A/B/C/D写成完整的读者操作入口，完成1615第7—8节、练习解答与交互，再做正式网页验收。来源与作者复读范围见[D研究记录](../../research/reading/multimodal-flow-d-resources-v1.md)。阅读既有报告不必重跑已完成检查。
 
 ## 当前计划与未完成项
 
@@ -67,8 +77,8 @@ python -X utf8 labs/111-flow-matching/a_likelihood_fp32.py
 | A | 时间/路径/条件平均/数值求解怎样分别改变结果 | 41完成项与1份FP64失败保留；完整教学入口及任务相关补核待整理 |
 | B | 同一原创分布上怎样比较路径、配对、模型误差与求解误差 | 两种连续总体与512张旧原创图输入；29配置/1249作业完整设计冻结，全部not_started/null，运行门槛未通过 |
 | C | 原论文、后续Guide、RF与SD3实现各实际规定了什么 | 六个RF发布权重与SD3 Medium的175作业完整设计冻结；20项有限核对通过；真实权重、生成、评分、人工审查均未运行 |
-| D | CPU、单卡、多卡怎样保持训练目标与计量一致 | 全局批/累积、恢复、样本ID、求解器NFE与资源完整设计尚待 |
+| D | CPU、单卡、多卡怎样保持训练目标与计量一致 | 228训练配置/1390逻辑作业，联合2814节点定义闭合；21项有限检查通过，真实设备/模型门槛均未执行 |
 
-不默认执行完整训练、下载权重或真实图像数据，也不产生云GPU费用。完整设计将明确已执行与未执行项，而不是用未训练模型编造质量曲线。
+不默认执行完整训练、下载权重或真实图像数据，也不产生云GPU费用。完整设计已区分有限检查与未运行模型；没有用未训练模型编造质量曲线。
 
 来源范围、已发现的符号/注释差异和后续队列见[研究入口](../../research/reading/multimodal-flow-intake-v1.md)、[首轮阅读记录](../../research/reading/multimodal-flow-primary-v1.md)、[RF/Guide记录](../../research/reading/multimodal-flow-rf-guide-v1.md)及[求解器/SD3记录](../../research/reading/multimodal-flow-sd3-solvers-v1.md)。固定Guide源码声明CC BY-NC4.0，SD3参考与torchdiffeq分别有MIT声明，SD3注明部分依赖来源Apache2；代码许可不代替权重许可。RF若干文件保留Apache2来源头，不概括全库许可。上游源码保持缓存原样，仅通过记录明确的AST抽取与源码目录做有限调用，不把训练实现复制进入本实验。

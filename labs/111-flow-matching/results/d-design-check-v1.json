@@ -1,0 +1,246 @@
+{
+  "scope": "D static contracts, finite partition/state/resource arithmetic, not model execution",
+  "checks": [
+    {
+      "name": "B_C_and_D_identity_bindings",
+      "passed": true,
+      "detail": {
+        "records": 15,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "all_228_profile_partitions_and_mask_denominators",
+      "passed": true,
+      "detail": {
+        "FP32": 174,
+        "AMP": 54,
+        "sample": [
+          {
+            "profile": "G/F-v-uniform/cpu-full/FP32",
+            "global_batch": 64,
+            "rank_valid_slots": [
+              53
+            ]
+          },
+          {
+            "profile": "G/F-v-uniform/cpu-accum/FP32",
+            "global_batch": 64,
+            "rank_valid_slots": [
+              53
+            ]
+          },
+          {
+            "profile": "G/F-v-uniform/cpu2/FP32",
+            "global_batch": 64,
+            "rank_valid_slots": [
+              29,
+              24
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "combined_B_C_D_topological_order",
+      "passed": true,
+      "detail": {
+        "B": 1249,
+        "C": 175,
+        "D": 1390,
+        "logical_total": 2814,
+        "aliases": 89,
+        "non_alias_nodes": 2725
+      }
+    },
+    {
+      "name": "cycles_and_missing_dependencies_are_rejected",
+      "passed": true,
+      "detail": {
+        "cycle_rejected": true,
+        "missing_rejected": true
+      }
+    },
+    {
+      "name": "CPU_instances_do_not_require_canonical_CUDA_gates",
+      "passed": true,
+      "detail": [
+        {
+          "instance": "D:C-instance/RF/cpu1/R1",
+          "ancestors": 2,
+          "hidden_GPU_requirements": false
+        },
+        {
+          "instance": "D:C-instance/RF/cpu1/D2",
+          "ancestors": 2,
+          "hidden_GPU_requirements": false
+        },
+        {
+          "instance": "D:C-instance/S/cpu-fp32",
+          "ancestors": 2,
+          "hidden_GPU_requirements": false
+        },
+        {
+          "instance": "D:C-instance/MET/cpu1",
+          "ancestors": 2,
+          "hidden_GPU_requirements": false
+        }
+      ]
+    },
+    {
+      "name": "B_post_training_work_requires_its_inference_profile",
+      "passed": true,
+      "detail": "teacher generation and diagnostics/reference/sampling use explicit canonical trained-model profiling; it depends only on its training, not downstream quality"
+    },
+    {
+      "name": "definition_resolution_is_not_runtime_success",
+      "passed": true,
+      "detail": {
+        "D_not_started": 1390,
+        "B_C_runtime_states_untouched": true
+      }
+    },
+    {
+      "name": "complete_training_and_alias_updates_are_unique",
+      "passed": true,
+      "detail": {
+        "new_updates": 398450,
+        "B_updates_once": 318450,
+        "combined_unique_updates": 716900
+      }
+    },
+    {
+      "name": "diagnostic_updates_have_a_separate_denominator",
+      "passed": true,
+      "detail": {
+        "trajectory_updates": 52896,
+        "extra_mask_gradients_and_failure_attempts_not_counted_as_success": true
+      }
+    },
+    {
+      "name": "all_new_training_has_diagnostics_and_matching_references",
+      "passed": true,
+      "detail": {
+        "training_diagnostic_branch_samples": 2093056,
+        "references": 99,
+        "D_maps_without_ODE_reference": 10
+      }
+    },
+    {
+      "name": "new_teacher_chains_are_not_canonical_pool_aliases",
+      "passed": true,
+      "detail": {
+        "pair_jobs": 4,
+        "teacher_branch_samples": 15728640,
+        "all_new_students_have_distinct_IDs": true
+      }
+    },
+    {
+      "name": "canonical_inference_batches_not_individual_rows_are_sharded",
+      "passed": true,
+      "detail": {
+        "profiles": 116,
+        "new_quality_samples_from_timing_repeats": false
+      }
+    },
+    {
+      "name": "C_resource_profiles_keep_global_adaptive_controller",
+      "passed": true,
+      "detail": {
+        "RF_paths": 21504,
+        "SD3_images": 252,
+        "unknown_adaptive_NFE_preserved": true
+      }
+    },
+    {
+      "name": "C_restore_baselines_are_aliased_and_dtype_state_required",
+      "passed": true,
+      "detail": {
+        "new_restore_paths": 64,
+        "canonical_C_restore_paths_not_repeated": 20
+      }
+    },
+    {
+      "name": "state_ring_and_source_array_sizes_are_arithmetic_only",
+      "passed": true,
+      "detail": {
+        "training_state_bytes": {
+          "M64": 194600,
+          "M128": 716840,
+          "PIX-D64L4P4": 6729408
+        },
+        "ring_sending_W4": "6P, receiving separately6P",
+        "teacher_declared_arrays": 122880,
+        "actual_peaks": null
+      }
+    },
+    {
+      "name": "resource_policy_keeps_unknown_dimensions_and_measured_values_empty",
+      "passed": true,
+      "detail": {
+        "example_payloads": [
+          0,
+          123456789,
+          5104386048
+        ],
+        "policy_reserves_not_actual_sizes": [
+          2818572288,
+          2972893275,
+          9199054848
+        ],
+        "SD3_declared_array_bytes_per_image": 22544384
+      }
+    },
+    {
+      "name": "incomplete_commit_descriptions_fail_closed",
+      "passed": true,
+      "detail": {
+        "rejected_fixtures": 5,
+        "scope": "metadata logic only; not DDP process/filesystem recovery"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "path": "labs/111-flow-matching/D_SPEC_V1.md",
+      "bytes": 21782,
+      "sha256": "c56701a628719c7d03a9fb0d93064ab61f125417ce2022c761df7cda15d61947"
+    },
+    {
+      "path": "labs/111-flow-matching/d_design.py",
+      "bytes": 22201,
+      "sha256": "2fec860a71b78b6f777bad4fd26dc96d447f8abb32a028a74fedd0b56ce1a586"
+    },
+    {
+      "path": "labs/111-flow-matching/d_verify_design.py",
+      "bytes": 11747,
+      "sha256": "16921f8aa29abb720280c714f6ad543d4427f67d2b38b3c308fb06b6b93a76e0"
+    },
+    {
+      "path": "labs/111-flow-matching/d-profiles-v1.json",
+      "bytes": 85208,
+      "sha256": "0c6bdcd4e2f7cda5c91dd42d84c4dbb5a14a2eedaa1f5c2bb20973d95b632aad"
+    },
+    {
+      "path": "labs/111-flow-matching/d-plan-v1.json",
+      "bytes": 849877,
+      "sha256": "9bad17f29fafa3748c83bb8c015d623039c01f3f45ca395ea0ff0fd509c81934"
+    },
+    {
+      "path": "labs/111-flow-matching/d-resources-v1.json",
+      "bytes": 2151,
+      "sha256": "919a9b285311c0b83552605b0df6fd90d2b2c943593bee2c1a30186c1cf00dae"
+    },
+    {
+      "path": "labs/111-flow-matching/d-bindings-v1.json",
+      "bytes": 822978,
+      "sha256": "38749e0f61d28d8d11edc1a792e7d029049ddd74439d2c8990fe98a982f2c40e"
+    }
+  ],
+  "Torch_imported": false,
+  "optimizer_updates": 0,
+  "GPU_used": false,
+  "runtime_gates_passed": false,
+  "actual_times_peaks_scores": null,
+  "passed": true
+}

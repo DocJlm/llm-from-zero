@@ -1,0 +1,99 @@
+{
+  "scope": "global assignment, weighted affine gradients and parameter-free ODE checkpoint fixtures",
+  "checks": [
+    {
+      "name": "global_assignment_is_not_four_independent_assignments",
+      "passed": true,
+      "detail": {
+        "global_cost": 97.77176441753134,
+        "local_cost": 140.266564232961,
+        "changed_source_matches": 59,
+        "both_target_multisets_preserved": true,
+        "note": "64-point new fixture; not the old six-point exhaustive test"
+      }
+    },
+    {
+      "name": "weighted_noise_residual_and_converted_velocity_gradient",
+      "passed": true,
+      "detail": {
+        "max_abs_gradient_error": 2.220446049250313e-15,
+        "native_weighted_loss": 2.995953330324765,
+        "converted_loss": 2.995953330324766,
+        "valid_slots": 53,
+        "precision": "FP64",
+        "model": "explicit six-parameter affine residual, not M64 training"
+      }
+    },
+    {
+      "name": "rank_average_uses_W_over_valid_count_not_weight_sum",
+      "passed": true,
+      "detail": {
+        "max_abs_error": 1.7763568394002505e-15,
+        "W": 4,
+        "micro": 8,
+        "accumulation": 2,
+        "valid_denominator": 53,
+        "incorrect_weight_normalization_gradient_ratio": 0.016999284248597802,
+        "DDP_collective_simulated_by_arithmetic": true
+      }
+    },
+    {
+      "name": "checkpoint_must_restore_original_s_in_dtype",
+      "passed": true,
+      "detail": {
+        "correct_bitwise_equal": true,
+        "incorrect_rebuilt_s_in_max_abs_error": 1.3202428817749023e-05,
+        "x_dtype_at_checkpoint": "torch.float32",
+        "saved_s_in_dtype": "torch.float16",
+        "parameter_free_core_calls": 10,
+        "real_CUDA_or_model_resume": false,
+        "source_modification": "only sample_euler CUDA autocast decorator removed; no_grad retained"
+      }
+    }
+  ],
+  "torch": "2.9.1+cpu",
+  "scipy": "1.16.3",
+  "optimizer_updates": 0,
+  "learned_model_runs": 0,
+  "GPU_used": false,
+  "process_group_created": false,
+  "DDP_executed": false,
+  "real_CUDA_autocast_verified": false,
+  "old_completed_checks_rerun": false,
+  "inputs": [
+    {
+      "path": "labs/111-flow-matching/d_mechanisms.py",
+      "bytes": 8962,
+      "sha256": "dc3f6d34a1e63e6ae4928dbcb0a930e720e1b62e47d24e4f6e5cd1f2bf0b6926"
+    },
+    {
+      "path": "labs/111-flow-matching/results/materials-first-v1/M8/diag-dev-noise.npy",
+      "bytes": 4224,
+      "sha256": "dfac608ab525df40d39859c72fc1c85e3e88213b950f0a637ef94ca438d514de"
+    },
+    {
+      "path": "labs/111-flow-matching/results/materials-first-v1/M8/diag-dev-target.npy",
+      "bytes": 4224,
+      "sha256": "002e774c4f3ddad53f1f8765ba789b69f80211e383bfc0f125b77a725785df52"
+    },
+    {
+      "path": ".references/multimodal-flow/sd3-solvers-v1/sd3-ref/sd3_impls.py",
+      "bytes": 16393,
+      "sha256": "6abad58948cd36e0e69e14b0b131b421d799eccee4f5953eb6d37f3634220821"
+    }
+  ],
+  "parameter_free_core_calls": 10,
+  "passed": true,
+  "files": [
+    {
+      "path": "labs/111-flow-matching/results/d-mechanisms-v1/assignment.npz",
+      "bytes": 34330,
+      "sha256": "e795733a508055c39eae4ac5c6ce2903e08853f2351582805a891d125f73cbb1"
+    },
+    {
+      "path": "labs/111-flow-matching/results/d-mechanisms-v1/toy-state.pt",
+      "bytes": 2145,
+      "sha256": "5589fb1f5f1930477fd0fdd0ca407acbe5e3dde73abe9afa62e5a3c4c760e23f"
+    }
+  ]
+}

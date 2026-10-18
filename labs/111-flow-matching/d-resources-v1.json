@@ -1,0 +1,63 @@
+{
+  "models": [
+    {
+      "model": "M64",
+      "P": 9730,
+      "F": 0,
+      "training_state_payload_bytes": 194600,
+      "checkpoint_payload_bytes": 155680,
+      "FP32_gradient_bytes": 38920,
+      "ring_send_bytes_by_world": {
+        "1": 0,
+        "2": 38920,
+        "4": 58380
+      },
+      "actual_peak": null
+    },
+    {
+      "model": "M128",
+      "P": 35842,
+      "F": 0,
+      "training_state_payload_bytes": 716840,
+      "checkpoint_payload_bytes": 573472,
+      "FP32_gradient_bytes": 143368,
+      "ring_send_bytes_by_world": {
+        "1": 0,
+        "2": 143368,
+        "4": 215052
+      },
+      "actual_peak": null
+    },
+    {
+      "model": "PIX-D64L4P4",
+      "P": 334832,
+      "F": 4096,
+      "training_state_payload_bytes": 6729408,
+      "checkpoint_payload_bytes": 5390080,
+      "FP32_gradient_bytes": 1339328,
+      "ring_send_bytes_by_world": {
+        "1": 0,
+        "2": 1339328,
+        "4": 2008992
+      },
+      "actual_peak": null
+    }
+  ],
+  "global_assignment_cost_matrix_bytes": 32768,
+  "teacher_pool_declared_array_bytes": 122880,
+  "teacher_pool_payload_assumption": "sourceFP64 + inputFP32 + coarseFP32 + fineFP32, each2D; relative_errorFP64",
+  "PIX_single_attention_matrix": "microbatch*4*64*64*4 bytes; not full activation memory",
+  "RF_full_sampling_arrays": "Ngen*(2*3*32*32*4 + 2*3*32*32) plus metadata/features; initial/final FP32 and two uint8 budgets",
+  "RF_features": "4*Ngen*(d_pool+d_logits)+4*M*d_pool plus FP64 casts/covariance/SVD and KID temporaries; dimensions unknown until gate",
+  "SD3_arrays_per_image_declared_bytes": 22544384,
+  "SD3_array_assumption": "initial noiseFP32, initial stateFP16, final model-domainFP32, final decoder-domainFP32, RGBFP32 and twoRGBuint8",
+  "SD3_published_weight_file_bytes": 15761034658,
+  "actual_weight_tensor_bytes": null,
+  "reference_M": null,
+  "feature_dimensions": null,
+  "metadata_reserve_bytes": 536870912,
+  "disk_policy": "ceil(5*(declared_payload+metadata_reserve)/4)+2GiB; reserve not upper bound",
+  "default_wallclock_seconds": 3600,
+  "initial_free_RAM_VRAM_fraction_policy": 0.8,
+  "actual_times_peaks_costs": null
+}

@@ -1,6 +1,20 @@
 # 《零基础入门大模型》换机交接
 
-> **最新续作定位（2026-10-18，Lab111 C来源与完整设计）**：Goal active。父42f42f6897add069c5e61ee83c03ca22b8ea4795，f2077d本轮开始洁净；上一轮与本轮均progress。接收research/flow-c-design-acceptance-v1.json。完整首版未完成，继续私有备份。
+> **最新续作定位（2026-10-18，Lab111 D完整设计）**：Goal active。父ce13514983633d479399f34eaf948b112f96fd2b，27b654本轮开始洁净；上一轮与本轮均progress。接收research/flow-d-design-acceptance-v1.json；bbb072核PRIVATE。完整首版未完成，继续私有备份。
+>
+> **下一步直接1615后两节与读者入口**：读labs/111-flow-matching/README.md、d-adopted-v1.json及research/reading/multimodal-flow-d-resources-v1.md。B/C/D设计已齐，runtime仍false；把A真实41项+原失败及完整路线写成读者操作入口，结合已读FM/RF/SD3原表和C评测说明写第7—8节，再六份答案、交互、作者全章复读、正式静态/构建/整页验收。不要默认启动训练/权重或图集下载/完整生成/云GPU。Guide未读60页、Multisample仍仅摘要、Datawhale缺口保持；采用新来源时按实际范围阅读。
+>
+> **D冻结**：D_SPEC_V1.md21782B/SHA c56701a628719c7d03a9fb0d93064ab61f125417ce2022c761df7cda15d61947，另D_NUMERIC_DETAILS/d-resource-addendum解释native22544384与全FP32port23068672B/图只是保存载荷。228训练配置174FP32+54AMP，1390D作业；联合B1249+C175+D1390=2814节点，89别名后2725非别名。87B训练/2C恢复不重复；109新完整训练398450计划更新，B/D去重716900，另52896诊断轨迹更新。全not_started/null，definition_resolved true不等于runtime通过。
+>
+> **有限证据**：16bbc2四机制通过，194df7全读：64点全局vs四局部指派97.7718/140.2666；53有效槽仿射梯度误差2.22e-15/1.78e-15，无DDP；保存s_in的无参数ODE恢复逐位相同，重建差1.32e-5，10次fake core。保留requires_grad转scalar日志warning。6fcb10生成器参数同名TypeError在JSON写入前失败，12d422修正首次生成；519706首轮检查前修订草案门槛/热身并留身份。06e9fe设计17项通过、4d468c全读；1b7acd/b72050全文作者复读、bbb072读资源补充。旧A/B/C检查和报告未重跑/未覆盖。
+>
+> D要点：全批64指派再切rank，W/样本分母而非权重和；每个成功窗一次unscale，EMA只随成功；RF自适应一份完整batch控制器；SD3原s_in及dtype必须恢复，process_out一次；CPU实例无隐藏GPU祖先，bootstrap/训练后profile分开无循环。实际模型峰值/M/d/k/秒数/成本均未知，预留政策不当测量。运行时总完成应同时看B/C/D三个aggregate根。
+>
+> **保持**：候选六节96小节86954B/SHA02ef45601b7b647046675f9c9267a43a4cf8d067a482f23a7d2ed0dae4d11c34不改；正式1615仍不存在，239内容+7导航。本轮无网页build/browser/新代理/新Datawhale/新论文页信用。旧Lab与A41+失败/B27/C20证据保持。检索session24567已d29945 exit0，当前无活会话待poll。历史后缀12558B固定；全书完成验收后才公开仓库/Pages。
+>
+
+
+> **此前续作定位（2026-10-18，Lab111 C来源与完整设计）**：Goal active。父42f42f6897add069c5e61ee83c03ca22b8ea4795，f2077d本轮开始洁净；上一轮与本轮均progress。接收research/flow-c-design-acceptance-v1.json。完整首版未完成，继续私有备份。
 >
 > **下一步直接D完整设计**：读labs/111-flow-matching/c-adopted-v1.json、C_SPEC_V1.md、C_NUMERIC_DETAILS_V1.md及B采用清单。补CPU/单GPU/多GPU、全局配对/累积归约、AMP/EMA/失败步、整批自适应求解、条件缓存/卸载、资源测量/预算、完整恢复与B/C跨D门槛。然后第7—8节、六答案/交互/正式1615。禁止把设计元数据当训练或图像结果，不默认下载权重/图集/完整生成或云GPU。
 >
