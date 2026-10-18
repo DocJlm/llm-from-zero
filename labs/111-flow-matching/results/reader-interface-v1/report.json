@@ -1,0 +1,1291 @@
+{
+  "created_at": "2026-10-18T08:03:10.099242+00:00",
+  "scope": "new learner CLI end-to-end checks; historical 110 cases only read, not rerun",
+  "scripts": [
+    {
+      "path": "labs/111-flow-matching/a_playground.py",
+      "bytes": 7165,
+      "sha256": "f112d2b45bdbd6e7404032038647e67cfb581a40f9c4768de7325e9072532359"
+    },
+    {
+      "path": "labs/111-flow-matching/a_read_evidence.py",
+      "bytes": 3060,
+      "sha256": "853b4d974d65a5cd2aca263193261c36b3dd2bdea0108992fc4beeffeda779ba"
+    },
+    {
+      "path": "research/check-flow-reader-interface-v1.py",
+      "bytes": 7652,
+      "sha256": "bdf312a8aaff64cfe1d33747c26c7fc64a94f9949ff0fa988a481958aa0d6bcf"
+    }
+  ],
+  "checks": [
+    {
+      "name": "default_four_coordinate_path",
+      "passed": true,
+      "evidence": {
+        "created_at": "2026-10-18T08:03:07.025316+00:00",
+        "mode": "new_standard_library_calculation",
+        "script_sha256": "f112d2b45bdbd6e7404032038647e67cfb581a40f9c4768de7325e9072532359",
+        "python": "3.13.7",
+        "learned_model_runs": 0,
+        "optimizer_updates": 0,
+        "network_access": false,
+        "result": {
+          "calculation": "given_endpoints_conditional_path",
+          "path": "linear",
+          "time": 0.25,
+          "dt": 0.1,
+          "noise_endpoint": [
+            2.0,
+            -1.0,
+            0.0,
+            3.0
+          ],
+          "data_endpoint": [
+            0.0,
+            3.0,
+            2.0,
+            -1.0
+          ],
+          "alpha": 0.25,
+          "sigma": 0.75,
+          "alpha_dot": 1.0,
+          "sigma_dot": -1.0,
+          "position": [
+            1.5,
+            0.0,
+            0.5,
+            2.0
+          ],
+          "velocity": [
+            -2.0,
+            4.0,
+            2.0,
+            -4.0
+          ],
+          "Euler_next": [
+            1.3,
+            0.4,
+            0.7,
+            1.6
+          ],
+          "exact_conditional_next": [
+            1.3,
+            0.3999999999999998,
+            0.7,
+            1.6
+          ],
+          "local_error_L2": 2.220446049250313e-16,
+          "interpretation": "端点已给定的条件路径；不是学习到的边缘速度或生成图像"
+        }
+      }
+    },
+    {
+      "name": "curved_path_has_nonzero_local_Euler_error",
+      "passed": true,
+      "evidence": {
+        "created_at": "2026-10-18T08:03:07.123659+00:00",
+        "mode": "new_standard_library_calculation",
+        "script_sha256": "f112d2b45bdbd6e7404032038647e67cfb581a40f9c4768de7325e9072532359",
+        "python": "3.13.7",
+        "learned_model_runs": 0,
+        "optimizer_updates": 0,
+        "network_access": false,
+        "result": {
+          "calculation": "given_endpoints_conditional_path",
+          "path": "cosine",
+          "time": 0.25,
+          "dt": 0.1,
+          "noise_endpoint": [
+            2.0,
+            -1.0,
+            0.0,
+            3.0
+          ],
+          "data_endpoint": [
+            0.0,
+            3.0,
+            2.0,
+            -1.0
+          ],
+          "alpha": 0.3826834323650898,
+          "sigma": 0.9238795325112867,
+          "alpha_dot": 1.4512265760697154,
+          "sigma_dot": -0.6011177298843463,
+          "position": [
+            1.8477590650225735,
+            0.22417076458398255,
+            0.7653668647301796,
+            2.3889551651687704
+          ],
+          "velocity": [
+            -1.2022354597686926,
+            4.954797458093492,
+            2.902453152139431,
+            -3.254579765722754
+          ],
+          "Euler_next": [
+            1.7275355190457042,
+            0.7196505103933317,
+            1.0556121799441227,
+            2.063497188596495
+          ],
+          "exact_conditional_next": [
+            1.7052803287081846,
+            0.7148555297937541,
+            1.0449971294318976,
+            2.035421928346328
+          ],
+          "local_error_L2": 0.03767207017674008,
+          "interpretation": "端点已给定的条件路径；不是学习到的边缘速度或生成图像"
+        }
+      }
+    },
+    {
+      "name": "cosine_endpoints_exact",
+      "passed": true,
+      "evidence": {
+        "endpoints": [
+          [
+            2,
+            -1,
+            0,
+            3
+          ],
+          [
+            0,
+            3,
+            2,
+            -1
+          ]
+        ]
+      }
+    },
+    {
+      "name": "invalid_inputs_rejected",
+      "passed": true,
+      "evidence": {
+        "arguments": [
+          [
+            "pair",
+            "--noise",
+            "1",
+            "2",
+            "--target",
+            "1"
+          ],
+          [
+            "pair",
+            "--time",
+            ".95",
+            "--dt",
+            ".1"
+          ],
+          [
+            "pair",
+            "--noise",
+            "nan"
+          ],
+          [
+            "pair",
+            "--dt",
+            "-.1"
+          ],
+          [
+            "gaussian",
+            "--method",
+            "rk4",
+            "--nfe",
+            "6"
+          ],
+          [
+            "budget",
+            "--nfe",
+            "0"
+          ],
+          [
+            "budget",
+            "--nfe",
+            "4100"
+          ]
+        ],
+        "observed_exit_codes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "name": "Euler_one_step_collapses_to_mean",
+      "passed": true,
+      "evidence": {
+        "created_at": "2026-10-18T08:03:08.176661+00:00",
+        "mode": "new_standard_library_calculation",
+        "script_sha256": "f112d2b45bdbd6e7404032038647e67cfb581a40f9c4768de7325e9072532359",
+        "python": "3.13.7",
+        "learned_model_runs": 0,
+        "optimizer_updates": 0,
+        "network_access": false,
+        "result": {
+          "method": "euler",
+          "steps": 1,
+          "field_evaluations": 1,
+          "start": [
+            1.0,
+            1.0
+          ],
+          "target_mean": [
+            2.0,
+            -1.0
+          ],
+          "added_first_coordinate_velocity_bias": 0.0,
+          "numerical_endpoint": [
+            2.0,
+            -1.0
+          ],
+          "true_field_exact_endpoint": [
+            3.0,
+            0.0
+          ],
+          "used_field_exact_endpoint": [
+            3.0,
+            0.0
+          ],
+          "solver_error_vector": [
+            -1.0,
+            -1.0
+          ],
+          "given_field_bias_error_vector": [
+            0.0,
+            0.0
+          ],
+          "endpoint_error_vector": [
+            -1.0,
+            -1.0
+          ],
+          "solver_error_L2": 1.4142135623730951,
+          "given_field_bias_error_L2": 0.0,
+          "endpoint_error_L2": 1.4142135623730951,
+          "saved_path": [
+            {
+              "step": 0,
+              "t": 0.0,
+              "position": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "step": 1,
+              "t": 1.0,
+              "position": [
+                2.0,
+                -1.0
+              ]
+            }
+          ],
+          "interpretation": "标准高斯独立端点路径的解析速度；bias是人为加入的场偏差，不是模型训练结果"
+        }
+      }
+    },
+    {
+      "name": "same_NFE_different_steps_known_exact_endpoint",
+      "passed": true,
+      "evidence": {
+        "created_at": "2026-10-18T08:03:08.268596+00:00",
+        "mode": "new_standard_library_calculation",
+        "script_sha256": "f112d2b45bdbd6e7404032038647e67cfb581a40f9c4768de7325e9072532359",
+        "python": "3.13.7",
+        "learned_model_runs": 0,
+        "optimizer_updates": 0,
+        "network_access": false,
+        "result": {
+          "per_method_nfe": 16,
+          "total_field_evaluations": 48,
+          "methods": [
+            {
+              "method": "euler",
+              "steps": 16,
+              "field_evaluations": 16,
+              "start": [
+                1.0,
+                1.0
+              ],
+              "target_mean": [
+                2.0,
+                -1.0
+              ],
+              "added_first_coordinate_velocity_bias": 0.0,
+              "numerical_endpoint": [
+                2.9227042240597725,
+                -0.07729577594022796
+              ],
+              "true_field_exact_endpoint": [
+                3.0,
+                0.0
+              ],
+              "used_field_exact_endpoint": [
+                3.0,
+                0.0
+              ],
+              "solver_error_vector": [
+                -0.07729577594022752,
+                -0.07729577594022796
+              ],
+              "given_field_bias_error_vector": [
+                0.0,
+                0.0
+              ],
+              "endpoint_error_vector": [
+                -0.07729577594022752,
+                -0.07729577594022796
+              ],
+              "solver_error_L2": 0.10931273464882205,
+              "given_field_bias_error_L2": 0.0,
+              "endpoint_error_L2": 0.10931273464882205,
+              "saved_path": [
+                {
+                  "step": 0,
+                  "t": 0.0,
+                  "position": [
+                    1.0,
+                    1.0
+                  ]
+                },
+                {
+                  "step": 1,
+                  "t": 0.0625,
+                  "position": [
+                    1.0625,
+                    0.875
+                  ]
+                },
+                {
+                  "step": 2,
+                  "t": 0.125,
+                  "position": [
+                    1.129424778761062,
+                    0.754424778761062
+                  ]
+                },
+                {
+                  "step": 3,
+                  "t": 0.1875,
+                  "position": [
+                    1.2016592920353983,
+                    0.6391592920353982
+                  ]
+                },
+                {
+                  "step": 4,
+                  "t": 0.25,
+                  "position": [
+                    1.2802177587749828,
+                    0.5302177587749826
+                  ]
+                },
+                {
+                  "step": 5,
+                  "t": 0.3125,
+                  "position": [
+                    1.3662068708362336,
+                    0.42870687083623343
+                  ]
+                },
+                {
+                  "step": 6,
+                  "t": 0.375,
+                  "position": [
+                    1.460746314500498,
+                    0.3357463145004978
+                  ]
+                },
+                {
+                  "step": 7,
+                  "t": 0.4375,
+                  "position": [
+                    1.5648420111328363,
+                    0.2523420111328361
+                  ]
+                },
+                {
+                  "step": 8,
+                  "t": 0.5,
+                  "position": [
+                    1.679229057115408,
+                    0.17922905711540787
+                  ]
+                },
+                {
+                  "step": 9,
+                  "t": 0.5625,
+                  "position": [
+                    1.804229057115408,
+                    0.11672905711540787
+                  ]
+                },
+                {
+                  "step": 10,
+                  "t": 0.625,
+                  "position": [
+                    1.9396787349171836,
+                    0.06467873491718337
+                  ]
+                },
+                {
+                  "step": 11,
+                  "t": 0.6875,
+                  "position": [
+                    2.0849634035912183,
+                    0.02246340359121818
+                  ]
+                },
+                {
+                  "step": 12,
+                  "t": 0.75,
+                  "position": [
+                    2.2391399818209945,
+                    -0.01086001817900574
+                  ]
+                },
+                {
+                  "step": 13,
+                  "t": 0.8125,
+                  "position": [
+                    2.4010969809120444,
+                    -0.036403019087956026
+                  ]
+                },
+                {
+                  "step": 14,
+                  "t": 0.875,
+                  "position": [
+                    2.569697934895867,
+                    -0.05530206510413333
+                  ]
+                },
+                {
+                  "step": 15,
+                  "t": 0.9375,
+                  "position": [
+                    2.743879810989619,
+                    -0.06862018901038133
+                  ]
+                },
+                {
+                  "step": 16,
+                  "t": 1.0,
+                  "position": [
+                    2.9227042240597725,
+                    -0.07729577594022796
+                  ]
+                }
+              ],
+              "interpretation": "标准高斯独立端点路径的解析速度；bias是人为加入的场偏差，不是模型训练结果"
+            },
+            {
+              "method": "midpoint",
+              "steps": 8,
+              "field_evaluations": 16,
+              "start": [
+                1.0,
+                1.0
+              ],
+              "target_mean": [
+                2.0,
+                -1.0
+              ],
+              "added_first_coordinate_velocity_bias": 0.0,
+              "numerical_endpoint": [
+                2.9997288806663978,
+                -0.0002711193336023404
+              ],
+              "true_field_exact_endpoint": [
+                3.0,
+                0.0
+              ],
+              "used_field_exact_endpoint": [
+                3.0,
+                0.0
+              ],
+              "solver_error_vector": [
+                -0.0002711193336022433,
+                -0.0002711193336023404
+              ],
+              "given_field_bias_error_vector": [
+                0.0,
+                0.0
+              ],
+              "endpoint_error_vector": [
+                -0.0002711193336022433,
+                -0.0002711193336023404
+              ],
+              "solver_error_L2": 0.0003834206386019167,
+              "given_field_bias_error_L2": 0.0,
+              "endpoint_error_L2": 0.0003834206386019167,
+              "saved_path": [
+                {
+                  "step": 0,
+                  "t": 0.0,
+                  "position": [
+                    1.0,
+                    1.0
+                  ]
+                },
+                {
+                  "step": 1,
+                  "t": 0.125,
+                  "position": [
+                    1.133849557522124,
+                    0.7588495575221239
+                  ]
+                },
+                {
+                  "step": 2,
+                  "t": 0.25,
+                  "position": [
+                    1.29049915481754,
+                    0.5404991548175401
+                  ]
+                },
+                {
+                  "step": 3,
+                  "t": 0.375,
+                  "position": [
+                    1.4787752482084993,
+                    0.35377524820849926
+                  ]
+                },
+                {
+                  "step": 4,
+                  "t": 0.5,
+                  "position": [
+                    1.7070109195289693,
+                    0.2070109195289694
+                  ]
+                },
+                {
+                  "step": 5,
+                  "t": 0.625,
+                  "position": [
+                    1.9787651016683223,
+                    0.10376510166832231
+                  ]
+                },
+                {
+                  "step": 6,
+                  "t": 0.75,
+                  "position": [
+                    2.2904253238078662,
+                    0.04042532380786609
+                  ]
+                },
+                {
+                  "step": 7,
+                  "t": 0.875,
+                  "position": [
+                    2.633677749650367,
+                    0.008677749650367148
+                  ]
+                },
+                {
+                  "step": 8,
+                  "t": 1.0,
+                  "position": [
+                    2.9997288806663978,
+                    -0.0002711193336023404
+                  ]
+                }
+              ],
+              "interpretation": "标准高斯独立端点路径的解析速度；bias是人为加入的场偏差，不是模型训练结果"
+            },
+            {
+              "method": "rk4_3_8",
+              "steps": 4,
+              "field_evaluations": 16,
+              "start": [
+                1.0,
+                1.0
+              ],
+              "target_mean": [
+                2.0,
+                -1.0
+              ],
+              "added_first_coordinate_velocity_bias": 0.0,
+              "numerical_endpoint": [
+                3.000063211239711,
+                6.321123971161219e-05
+              ],
+              "true_field_exact_endpoint": [
+                3.0,
+                0.0
+              ],
+              "used_field_exact_endpoint": [
+                3.0,
+                0.0
+              ],
+              "solver_error_vector": [
+                6.321123971098075e-05,
+                6.321123971161219e-05
+              ],
+              "given_field_bias_error_vector": [
+                0.0,
+                0.0
+              ],
+              "endpoint_error_vector": [
+                6.321123971098075e-05,
+                6.321123971161219e-05
+              ],
+              "solver_error_L2": 8.939419249413222e-05,
+              "given_field_bias_error_L2": 0.0,
+              "endpoint_error_L2": 8.939419249413222e-05,
+              "saved_path": [
+                {
+                  "step": 0,
+                  "t": 0.0,
+                  "position": [
+                    1.0,
+                    1.0
+                  ]
+                },
+                {
+                  "step": 1,
+                  "t": 0.25,
+                  "position": [
+                    1.2905422446406054,
+                    0.5405422446406054
+                  ]
+                },
+                {
+                  "step": 2,
+                  "t": 0.5,
+                  "position": [
+                    1.707001158788044,
+                    0.20700115878804415
+                  ]
+                },
+                {
+                  "step": 3,
+                  "t": 0.75,
+                  "position": [
+                    2.2905992687798733,
+                    0.04059926877987369
+                  ]
+                },
+                {
+                  "step": 4,
+                  "t": 1.0,
+                  "position": [
+                    3.000063211239711,
+                    6.321123971161219e-05
+                  ]
+                }
+              ],
+              "interpretation": "标准高斯独立端点路径的解析速度；bias是人为加入的场偏差，不是模型训练结果"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "small_solver_error_does_not_remove_given_field_bias",
+      "passed": true,
+      "evidence": {
+        "created_at": "2026-10-18T08:03:08.358380+00:00",
+        "mode": "new_standard_library_calculation",
+        "script_sha256": "f112d2b45bdbd6e7404032038647e67cfb581a40f9c4768de7325e9072532359",
+        "python": "3.13.7",
+        "learned_model_runs": 0,
+        "optimizer_updates": 0,
+        "network_access": false,
+        "result": {
+          "method": "rk4_3_8",
+          "steps": 16,
+          "field_evaluations": 64,
+          "start": [
+            1.0,
+            1.0
+          ],
+          "target_mean": [
+            2.0,
+            -1.0
+          ],
+          "added_first_coordinate_velocity_bias": 0.2,
+          "numerical_endpoint": [
+            3.249290355616562,
+            6.926714990734134e-08
+          ],
+          "true_field_exact_endpoint": [
+            3.0,
+            0.0
+          ],
+          "used_field_exact_endpoint": [
+            3.249290096056092,
+            0.0
+          ],
+          "solver_error_vector": [
+            2.5956047000619265e-07,
+            6.926714990734134e-08
+          ],
+          "given_field_bias_error_vector": [
+            0.2492900960560922,
+            0.0
+          ],
+          "endpoint_error_vector": [
+            0.2492903556165622,
+            6.926714990734134e-08
+          ],
+          "solver_error_L2": 2.6864395702513344e-07,
+          "given_field_bias_error_L2": 0.2492900960560922,
+          "endpoint_error_L2": 0.24929035561657184,
+          "saved_path": [
+            {
+              "step": 0,
+              "t": 0.0,
+              "position": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "step": 1,
+              "t": 0.0625,
+              "position": [
+                1.076700040241574,
+                0.8770810229765127
+              ]
+            },
+            {
+              "step": 2,
+              "t": 0.125,
+              "position": [
+                1.1574117738604228,
+                0.7588834609859565
+              ]
+            },
+            {
+              "step": 3,
+              "t": 0.1875,
+              "position": [
+                1.2431971884602206,
+                0.6463539508048676
+              ]
+            },
+            {
+              "step": 4,
+              "t": 0.25,
+              "position": [
+                1.3353087660516703,
+                0.5405692934888822
+              ]
+            },
+            {
+              "step": 5,
+              "t": 0.3125,
+              "position": [
+                1.435154719175649,
+                0.4426901529967939
+              ]
+            },
+            {
+              "step": 6,
+              "t": 0.375,
+              "position": [
+                1.5442103330041106,
+                0.353868654387672
+              ]
+            },
+            {
+              "step": 7,
+              "t": 0.4375,
+              "position": [
+                1.6638678009728702,
+                0.27510921887058915
+              ]
+            },
+            {
+              "step": 8,
+              "t": 0.5,
+              "position": [
+                1.7952437054488932,
+                0.2071063323459753
+              ]
+            },
+            {
+              "step": 9,
+              "t": 0.5625,
+              "position": [
+                1.938997225670849,
+                0.1501092429113261
+              ]
+            },
+            {
+              "step": 10,
+              "t": 0.625,
+              "position": [
+                2.0952269036782067,
+                0.1038686972003275
+              ]
+            },
+            {
+              "step": 11,
+              "t": 0.6875,
+              "position": [
+                2.263487219457643,
+                0.06769020736237732
+              ]
+            },
+            {
+              "step": 12,
+              "t": 0.75,
+              "position": [
+                2.442911133578903,
+                0.040569353641275126
+              ]
+            },
+            {
+              "step": 13,
+              "t": 0.8125,
+              "position": [
+                2.6323824709323604,
+                0.021354013666360284
+              ]
+            },
+            {
+              "step": 14,
+              "t": 0.875,
+              "position": [
+                2.8306987765825973,
+                0.008883525630992093
+              ]
+            },
+            {
+              "step": 15,
+              "t": 0.9375,
+              "position": [
+                3.0366904957703666,
+                0.002081089623548014
+              ]
+            },
+            {
+              "step": 16,
+              "t": 1.0,
+              "position": [
+                3.249290355616562,
+                6.926714990734134e-08
+              ]
+            }
+          ],
+          "interpretation": "标准高斯独立端点路径的解析速度；bias是人为加入的场偏差，不是模型训练结果"
+        }
+      }
+    },
+    {
+      "name": "large_allowed_budget_counts_all_calls_but_limits_trace",
+      "passed": true,
+      "evidence": {
+        "nfe": 4096,
+        "trace_points": 33
+      }
+    },
+    {
+      "name": "exclusive_output_preserves_existing_bytes_and_invalid_input_creates_no_file",
+      "passed": true,
+      "evidence": {
+        "path": "labs/111-flow-matching/results/reader-interface-v1/learner-example.json",
+        "bytes": 1104,
+        "sha256": "66dc63c036caf40bb982dadbc128745b5a993bd1b6c4c68512f6c44976aebc53"
+      }
+    },
+    {
+      "name": "read_saved_cases_does_not_rerun_them",
+      "passed": true,
+      "evidence": {
+        "mode": "read_saved_evidence",
+        "verified_report_files": 12,
+        "new_checks_run": 0,
+        "models_run": 0,
+        "files_written": 0,
+        "groups": [
+          {
+            "id": "foundations",
+            "cases": 11,
+            "recorded_passed": 11,
+            "recorded_failed": 0
+          },
+          {
+            "id": "paths",
+            "cases": 14,
+            "recorded_passed": 14,
+            "recorded_failed": 0
+          },
+          {
+            "id": "solvers",
+            "cases": 16,
+            "recorded_passed": 15,
+            "recorded_failed": 1
+          },
+          {
+            "id": "likelihood-fp32",
+            "cases": 1,
+            "recorded_passed": 1,
+            "recorded_failed": 0
+          },
+          {
+            "id": "materials",
+            "cases": 10,
+            "recorded_passed": 10,
+            "recorded_failed": 0
+          },
+          {
+            "id": "b-design",
+            "cases": 16,
+            "recorded_passed": 16,
+            "recorded_failed": 0
+          },
+          {
+            "id": "b-time",
+            "cases": 1,
+            "recorded_passed": 1,
+            "recorded_failed": 0
+          },
+          {
+            "id": "c-interfaces",
+            "cases": 8,
+            "recorded_passed": 8,
+            "recorded_failed": 0
+          },
+          {
+            "id": "c-design",
+            "cases": 11,
+            "recorded_passed": 11,
+            "recorded_failed": 0
+          },
+          {
+            "id": "c-dtype",
+            "cases": 1,
+            "recorded_passed": 1,
+            "recorded_failed": 0
+          },
+          {
+            "id": "d-mechanisms",
+            "cases": 4,
+            "recorded_passed": 4,
+            "recorded_failed": 0
+          },
+          {
+            "id": "d-design",
+            "cases": 17,
+            "recorded_passed": 17,
+            "recorded_failed": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "historical_failure_and_scoped_followup_remain_separate",
+      "passed": true,
+      "evidence": {
+        "failure": {
+          "mode": "read_saved_evidence",
+          "verified_report_files": 12,
+          "new_checks_run": 0,
+          "models_run": 0,
+          "files_written": 0,
+          "group": "solvers",
+          "saved_scope": "CPU fixed tensors, analytic fields and selected source wrappers; no learned weights or training",
+          "report": "results/a-solvers-sd3-v1.json",
+          "saved_failed_cases": [
+            {
+              "case_number": 11,
+              "saved_case": {
+                "name": "Guide_exact_divergence_image_shape_limit",
+                "passed": false,
+                "exception": "RuntimeError",
+                "message": "expected scalar type Double but found Float",
+                "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\111-flow-matching\\a_solvers_sd3.py\", line 41, in decorate\n    evidence = fn()\n  File \"D:\\零基础入门大模型\\labs\\111-flow-matching\\a_solvers_sd3.py\", line 278, in _\n    source, density = solver.compute_likelihood(x, log_p0=logp, step_size=0.05, method=\"midpoint\", exact_divergence=False)\n                      ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\.references\\multimodal-flow\\primary-v1\\repo\\flow_matching\\solver\\ode_solver.py\", line 187, in compute_likelihood\n    sol, log_det = odeint(\n                   ~~~~~~^\n        dynamics_func,\n        ^^^^^^^^^^^^^^\n    ...<5 lines>...\n        rtol=rtol,\n        ^^^^^^^^^^\n    )\n    ^\n  File \"D:\\零基础入门大模型\\.references\\multimodal-flow\\sd3-solvers-v1\\torchdiffeq-src\\torchdiffeq\\_impl\\odeint.py\", line 95, in odeint\n    solution = solver.integrate(t)\n  File \"D:\\零基础入门大模型\\.references\\multimodal-flow\\sd3-solvers-v1\\torchdiffeq-src\\torchdiffeq\\_impl\\solvers.py\", line 114, in integrate\n    dy, f0 = self._step_func(self.func, t0, dt, t1, y0)\n             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\.references\\multimodal-flow\\sd3-solvers-v1\\torchdiffeq-src\\torchdiffeq\\_impl\\fixed_grid.py\", line 19, in _step_func\n    f0 = func(t0, y0, perturb=Perturb.NEXT if self.perturb else Perturb.NONE)\n  File \"C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1775, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1786, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"D:\\零基础入门大模型\\.references\\multimodal-flow\\sd3-solvers-v1\\torchdiffeq-src\\torchdiffeq\\_impl\\misc.py\", line 197, in forward\n    return self.base_func(t, y)\n           ~~~~~~~~~~~~~~^^^^^^\n  File \"C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1775, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1786, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"D:\\零基础入门大模型\\.references\\multimodal-flow\\sd3-solvers-v1\\torchdiffeq-src\\torchdiffeq\\_impl\\misc.py\", line 165, in forward\n    return self.mul * self.base_func(-t, y)\n                      ~~~~~~~~~~~~~~^^^^^^^\n  File \"C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1775, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1786, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"D:\\零基础入门大模型\\.references\\multimodal-flow\\sd3-solvers-v1\\torchdiffeq-src\\torchdiffeq\\_impl\\misc.py\", line 144, in forward\n    f = self.base_func(t, _flat_to_shape(y, (), self.shapes))\n  File \"D:\\零基础入门大模型\\.references\\multimodal-flow\\primary-v1\\repo\\flow_matching\\solver\\ode_solver.py\", line 168, in dynamics_func\n    ut_dot_z = torch.einsum(\n        \"ij,ij->i\", ut.flatten(start_dim=1), z.flatten(start_dim=1)\n    )\n  File \"C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\torch\\functional.py\", line 373, in einsum\n    return _VF.einsum(equation, operands)  # type: ignore[attr-defined]\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nRuntimeError: expected scalar type Double but found Float\n"
+              }
+            }
+          ]
+        },
+        "followup": {
+          "mode": "read_saved_evidence",
+          "verified_report_files": 12,
+          "new_checks_run": 0,
+          "models_run": 0,
+          "files_written": 0,
+          "group": "likelihood-fp32",
+          "saved_scope": "targeted FP32 image-shaped likelihood and exact-divergence boundary only",
+          "report": "results/a-likelihood-fp32-v1.json",
+          "case_number": 1,
+          "saved_case": {
+            "created_at": "2026-10-18T05:59:17.268033+00:00",
+            "script": {
+              "path": "labs/111-flow-matching/a_likelihood_fp32.py",
+              "bytes": 3829,
+              "sha256": "db0ed39db7a52f01d5ae8141457485e0f4c6badfa007488e7d5287045c90c10a"
+            },
+            "previous_report": {
+              "path": "labs/111-flow-matching/results/a-solvers-sd3-v1.json",
+              "bytes": 26613,
+              "sha256": "78433eb8f4b866247f0b6f20b1742639a7d7756dc3a7a45f573d3688e8796421"
+            },
+            "previous_failure_preserved": true,
+            "old_passed_cases_rerun": 0,
+            "scope": "targeted FP32 image-shaped likelihood and exact-divergence boundary only",
+            "source_extractions": [
+              {
+                "source": {
+                  "path": ".references/multimodal-flow/primary-v1/repo/flow_matching/solver/solver.py",
+                  "bytes": 434,
+                  "sha256": "7337e460d7fee96f76707ba662fa67125002ee1803b614d75b4f3bd244c6ee6c"
+                },
+                "symbol": "Solver",
+                "lines": [
+                  12,
+                  17
+                ],
+                "adaptation": "none"
+              },
+              {
+                "source": {
+                  "path": ".references/multimodal-flow/primary-v1/repo/flow_matching/utils/utils.py",
+                  "bytes": 2980,
+                  "sha256": "f49d63c3e75a3ed5cb42d432cde43a7ecc72fa9bd270aeba5068765556ae349d"
+                },
+                "symbol": "gradient",
+                "lines": [
+                  65,
+                  90
+                ],
+                "adaptation": "none"
+              },
+              {
+                "source": {
+                  "path": ".references/multimodal-flow/primary-v1/repo/flow_matching/solver/ode_solver.py",
+                  "bytes": 8830,
+                  "sha256": "911d385753b59b4e172d7edfd3664524e5051e9a840079187c98b005fdf17485"
+                },
+                "symbol": "ODESolver",
+                "lines": [
+                  17,
+                  203
+                ],
+                "adaptation": "none"
+              }
+            ],
+            "passed": true,
+            "completed_checks": 1,
+            "input_shape": [
+              3,
+              1,
+              2,
+              2
+            ],
+            "input_dtype": "torch.float32",
+            "expected_exact_branch_IndexError": "index 1 is out of bounds for dimension 1 with size 1",
+            "Hutchinson_output_shape": [
+              3
+            ],
+            "actual_log_density": [
+              -5.816403388977051,
+              -5.816403388977051,
+              -5.816403388977051
+            ],
+            "analytic_log_density": [
+              -5.816394329071045,
+              -5.816394329071045,
+              -5.816394329071045
+            ],
+            "max_error": 9.059906005859375e-06,
+            "FP64_input_probe_expression_dtype": "torch.float32",
+            "upstream_modified": false,
+            "FP64_Hutchinson_supported_by_this_snapshot": false,
+            "arbitrary_image_exact_divergence_supported": false,
+            "learned_model_runs": 0,
+            "optimizer_updates": 0,
+            "GPU_used": false
+          }
+        }
+      }
+    },
+    {
+      "name": "invalid_evidence_selections_rejected",
+      "passed": true,
+      "evidence": {
+        "arguments": [
+          [
+            "--group",
+            "unknown"
+          ],
+          [
+            "--case",
+            "1"
+          ],
+          [
+            "--group",
+            "solvers",
+            "--case",
+            "0"
+          ],
+          [
+            "--group",
+            "solvers",
+            "--case",
+            "17"
+          ],
+          [
+            "--group",
+            "solvers",
+            "--case",
+            "1",
+            "--failures-only"
+          ]
+        ],
+        "exit_code": 2
+      }
+    },
+    {
+      "name": "cache_free_reader_and_tamper_detection_in_disposable_copy",
+      "passed": true,
+      "evidence": {
+        "upstream_cache_copied": false,
+        "tampered_copy_exit_code": 2,
+        "original_reports_unchanged": true
+      }
+    }
+  ],
+  "passed": true,
+  "learned_model_runs": 0,
+  "optimizer_updates": 0,
+  "network_access": false,
+  "historical_reports_before": [
+    {
+      "path": "labs/111-flow-matching/results/a-foundations-v1.json",
+      "bytes": 12632,
+      "sha256": "b093788df79a09c5f659ed868513ca1bec0e5dde8c904d4d1e12552ffa030c50"
+    },
+    {
+      "path": "labs/111-flow-matching/results/a-paths-reflow-v1.json",
+      "bytes": 20379,
+      "sha256": "303455fb3db0c9e53717097eb2c2120d2c03b64536fa6214af67e217a22d0a9b"
+    },
+    {
+      "path": "labs/111-flow-matching/results/a-solvers-sd3-v1.json",
+      "bytes": 26613,
+      "sha256": "78433eb8f4b866247f0b6f20b1742639a7d7756dc3a7a45f573d3688e8796421"
+    },
+    {
+      "path": "labs/111-flow-matching/results/a-likelihood-fp32-v1.json",
+      "bytes": 2433,
+      "sha256": "7cfe84c793e25d22fa5858dc32bd0c7fec1b0080289a08ffe87b7d144fe7ae7e"
+    },
+    {
+      "path": "labs/111-flow-matching/results/materials-first-v1/report.json",
+      "bytes": 35794,
+      "sha256": "51d62cd13830b1e06a6ddb6445cfb971b9d90ae8b2fd408ee15e671a66a5c5a1"
+    },
+    {
+      "path": "labs/111-flow-matching/results/b-design-check-v1.json",
+      "bytes": 6371,
+      "sha256": "3a1d0ce679f80d5dd6fdaa10fd207dc4c54074688ebd7fb8f11afb9e303f6019"
+    },
+    {
+      "path": "labs/111-flow-matching/results/b-time-boundary-v1.json",
+      "bytes": 3406,
+      "sha256": "304aa3b283a9549096e730af423821ace90a4491b3af29d7354ffe4ffb2eb7a1"
+    },
+    {
+      "path": "labs/111-flow-matching/results/c-interfaces-v1.json",
+      "bytes": 27262,
+      "sha256": "c3f5fe206dbf063c7ccbb7b54261fabaa86813f5dc4a95413297567e71f1c4ea"
+    },
+    {
+      "path": "labs/111-flow-matching/results/c-design-check-v1.json",
+      "bytes": 4536,
+      "sha256": "ddfd619914e2fb5f33fcb385bdaffa0a729e2ccc4b54c43747516624ab1d4151"
+    },
+    {
+      "path": "labs/111-flow-matching/results/c-dtype-probe-v1.json",
+      "bytes": 1895,
+      "sha256": "5f3ef6028d400b3a876ff931b14592e64b53c0fbf8aa860227a7554fa52ee88f"
+    },
+    {
+      "path": "labs/111-flow-matching/results/d-mechanisms-v1/report.json",
+      "bytes": 3365,
+      "sha256": "71ba7ab30242a1eb9d13ddf45c5c4cbf258a5229f23abec71f652276b263b768"
+    },
+    {
+      "path": "labs/111-flow-matching/results/d-design-check-v1.json",
+      "bytes": 6707,
+      "sha256": "08d9664c4feb5ab53cc67e4135372c97fee0c350a5b5b1a346c34d9d78de2933"
+    }
+  ],
+  "historical_reports_after": [
+    {
+      "path": "labs/111-flow-matching/results/a-foundations-v1.json",
+      "bytes": 12632,
+      "sha256": "b093788df79a09c5f659ed868513ca1bec0e5dde8c904d4d1e12552ffa030c50"
+    },
+    {
+      "path": "labs/111-flow-matching/results/a-paths-reflow-v1.json",
+      "bytes": 20379,
+      "sha256": "303455fb3db0c9e53717097eb2c2120d2c03b64536fa6214af67e217a22d0a9b"
+    },
+    {
+      "path": "labs/111-flow-matching/results/a-solvers-sd3-v1.json",
+      "bytes": 26613,
+      "sha256": "78433eb8f4b866247f0b6f20b1742639a7d7756dc3a7a45f573d3688e8796421"
+    },
+    {
+      "path": "labs/111-flow-matching/results/a-likelihood-fp32-v1.json",
+      "bytes": 2433,
+      "sha256": "7cfe84c793e25d22fa5858dc32bd0c7fec1b0080289a08ffe87b7d144fe7ae7e"
+    },
+    {
+      "path": "labs/111-flow-matching/results/materials-first-v1/report.json",
+      "bytes": 35794,
+      "sha256": "51d62cd13830b1e06a6ddb6445cfb971b9d90ae8b2fd408ee15e671a66a5c5a1"
+    },
+    {
+      "path": "labs/111-flow-matching/results/b-design-check-v1.json",
+      "bytes": 6371,
+      "sha256": "3a1d0ce679f80d5dd6fdaa10fd207dc4c54074688ebd7fb8f11afb9e303f6019"
+    },
+    {
+      "path": "labs/111-flow-matching/results/b-time-boundary-v1.json",
+      "bytes": 3406,
+      "sha256": "304aa3b283a9549096e730af423821ace90a4491b3af29d7354ffe4ffb2eb7a1"
+    },
+    {
+      "path": "labs/111-flow-matching/results/c-interfaces-v1.json",
+      "bytes": 27262,
+      "sha256": "c3f5fe206dbf063c7ccbb7b54261fabaa86813f5dc4a95413297567e71f1c4ea"
+    },
+    {
+      "path": "labs/111-flow-matching/results/c-design-check-v1.json",
+      "bytes": 4536,
+      "sha256": "ddfd619914e2fb5f33fcb385bdaffa0a729e2ccc4b54c43747516624ab1d4151"
+    },
+    {
+      "path": "labs/111-flow-matching/results/c-dtype-probe-v1.json",
+      "bytes": 1895,
+      "sha256": "5f3ef6028d400b3a876ff931b14592e64b53c0fbf8aa860227a7554fa52ee88f"
+    },
+    {
+      "path": "labs/111-flow-matching/results/d-mechanisms-v1/report.json",
+      "bytes": 3365,
+      "sha256": "71ba7ab30242a1eb9d13ddf45c5c4cbf258a5229f23abec71f652276b263b768"
+    },
+    {
+      "path": "labs/111-flow-matching/results/d-design-check-v1.json",
+      "bytes": 6707,
+      "sha256": "08d9664c4feb5ab53cc67e4135372c97fee0c350a5b5b1a346c34d9d78de2933"
+    }
+  ]
+}

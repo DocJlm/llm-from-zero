@@ -1,6 +1,21 @@
 # Lab111：路径、速度与生成误差
 
-配套1615《从噪声走向数据，速度该怎样学习》。目前前六节候选正文与A的41项有限核对已完成（11+14+15+1），另保留一次FP64似然分支失败。B原创材料和完整算法设计已冻结，材料10项、设计16项及时间边界1项有限核对通过；C复现设计也已冻结，新增8项接口、11项设计与1项精度核对通过；D执行与资源设计已冻结；完整教学入口、模型训练与正式网页仍未完成。
+配套1615《从噪声走向数据，速度该怎样学习》。目前八节候选正文、A读者入口与B/C/D完整设计已完成本轮制作，六题解答、交互和正式网页验收尚待。A旧41项有限核对（11+14+15+1）与一次FP64似然失败保持；B有27项、C有20项、D有21项有限检查。新读者入口另有13项检查通过，旧报告没有重跑；模型训练、完整生成与真实设备计量尚未执行。
+
+## 从这里开始：四个数、一个准确场、一份原报告
+
+先读[A操作指南](A_GUIDE_V1.md)，在仓库根目录依次试下面的标准库命令：
+
+```powershell
+python -X utf8 labs/111-flow-matching/a_playground.py pair
+python -X utf8 labs/111-flow-matching/a_playground.py budget --nfe 16
+python -X utf8 labs/111-flow-matching/a_playground.py gaussian --method rk4 --nfe 64 --bias 0.2
+python -X utf8 labs/111-flow-matching/a_read_evidence.py
+```
+
+前三条重新计算小数组，显示路径、等NFE误差与已知场偏差，不训练模型。最后一条只读12组历史报告；索引包含110条记录、109通过与1原失败，混合多种有限检查，不能称为110次模型实验。它核对文件身份、不需要上游缓存。需要保存自己的新计算，在子命令后加`--output`和新文件名；默认只打印，拒绝覆盖已有文件。
+
+入口的[13项新检查](results/reader-interface-v1/report.json)覆盖数学预期、实际NFE、防覆盖、无缓存副本读取与篡改检测。下面各节保留旧证据的来源与复做条件；旧脚本是历史生产程序，不能当作首次学习时必跑的启动入口。
 
 ## 先读已保存的机制证据
 
@@ -9,6 +24,7 @@
 首轮这里没有Torch模型、优化器更新、网络调用或GPU操作。小型标量ODE的数值积分不算生成模型采样；论文表格和Notebook自带训练日志也不算本项目结果。
 
 ```powershell
+# 仅在已准备对应缓存的新结果版本中复做；日常阅读用a_read_evidence.py。
 python -X utf8 labs/111-flow-matching/a_foundations.py
 ```
 
@@ -19,6 +35,7 @@ python -X utf8 labs/111-flow-matching/a_foundations.py
 [a_paths_reflow.py](a_paths_reflow.py)生成[results/a-paths-reflow-v1.json](results/a-paths-reflow-v1.json)，14组通过：四种路径下的输出转换、误差权重、端点拒绝、条件/边缘score区别、路径导数、时间密度补偿、线性至余弦的尺度时间转换、逆时钟、平方成本的S+V分解、解析高斯reflow、直而非全局OT的二维旋转反例、三点批内指派、教师偏置继承、作者配置算术。
 
 ```powershell
+# 历史程序的复做入口，已有报告时会拒绝覆盖。
 python -X utf8 labs/111-flow-matching/a_paths_reflow.py
 ```
 
@@ -68,13 +85,13 @@ python -X utf8 labs/111-flow-matching/a_likelihood_fp32.py
 
 实际证据是[4项机制例子](results/d-mechanisms-v1/report.json)和[17项设计校验](results/d-design-check-v1.json)。前者有真实CPU仿射autograd和无参数ODE替身checkpoint，后者是完整联合图与有限算术/状态检查；无DDP、optimizer更新、真实模型或GPU计量。22544384/23068672B只是两种SD3保存策略的每图数组载荷，不是实际显存。全部1390个D逻辑作业保持not_started/null。
 
-下一步把A/B/C/D写成完整的读者操作入口，完成1615第7—8节、练习解答与交互，再做正式网页验收。来源与作者复读范围见[D研究记录](../../research/reading/multimodal-flow-d-resources-v1.md)。阅读既有报告不必重跑已完成检查。
+A操作指南与1615第7—8节已经补齐读者路线；下一步完成六题解答、交互、全章复读与正式网页验收。来源与作者复读范围见[D研究记录](../../research/reading/multimodal-flow-d-resources-v1.md)。阅读既有报告不必重跑已完成检查。
 
 ## 当前计划与未完成项
 
 | 路线 | 要回答的问题 | 当前范围 |
 | --- | --- | --- |
-| A | 时间/路径/条件平均/数值求解怎样分别改变结果 | 41完成项与1份FP64失败保留；完整教学入口及任务相关补核待整理 |
+| A | 时间/路径/条件平均/数值求解怎样分别改变结果 | 41完成项与1份FP64失败保留；新标准库操作指南与只读入口完成，13项新入口检查通过 |
 | B | 同一原创分布上怎样比较路径、配对、模型误差与求解误差 | 两种连续总体与512张旧原创图输入；29配置/1249作业完整设计冻结，全部not_started/null，运行门槛未通过 |
 | C | 原论文、后续Guide、RF与SD3实现各实际规定了什么 | 六个RF发布权重与SD3 Medium的175作业完整设计冻结；20项有限核对通过；真实权重、生成、评分、人工审查均未运行 |
 | D | CPU、单卡、多卡怎样保持训练目标与计量一致 | 228训练配置/1390逻辑作业，联合2814节点定义闭合；21项有限检查通过，真实设备/模型门槛均未执行 |

@@ -1,6 +1,20 @@
 # 《零基础入门大模型》换机交接
 
-> **最新续作定位（2026-10-18，Lab111 D完整设计）**：Goal active。父ce13514983633d479399f34eaf948b112f96fd2b，27b654本轮开始洁净；上一轮与本轮均progress。接收research/flow-d-design-acceptance-v1.json；bbb072核PRIVATE。完整首版未完成，继续私有备份。
+> **最新续作定位（2026-10-18，1615八节与A读者入口）**：Goal active。父18ea0165078e98c29b31b4645165ecbeaa21e50f，4f80f3确认上轮四个新入口文件已成功落盘；上一轮与本轮均progress。接收research/flow-section8-acceptance-v1.json。13b761核PRIVATE；完整首版未完成，继续私有备份。
+>
+> **下一步直接六份完整解答和六项机制交互**：读research/reading/multimodal-flow-course-candidate.md、multimodal-flow-section8-v1.md、labs/111-flow-matching/A_GUIDE_V1.md；练习合同在multimodal-flow-intake-v1.md。围绕时间/条件平均/参数化/准确高斯与等NFE/配对蒸馏/分母与资源完成解答、交互，再全章作者复读、正式1615接入/静态/构建/整页浏览器。不要重做已过A入口或旧Lab检查，不默认启动完整训练、权重/图集下载、模型生成或云GPU。
+>
+> **候选八节**124512B/SHA69a7258ff2fc1ce4a49773aaf18bc08ea08351847205a45eaa3e6a95f764ab2d；131小节，18fed2严格630公式/80显示/8表/15来源，无警告。前六节83131正文bytes与父严格一致；维护头和来源扩充，第7—8节35小节追加。f7ae01首轮629公式报告保留，作者复读后收紧重建FID上限措辞、补asinh定义。74f0d6/1cb076、21e4d2/42e190全文读新两节，4475e1读A指南，6aa02a读修订，非全章/独立审阅。
+>
+> **A入口**a_playground.py只标准库，pair/gaussian/budget，无模型；NFE各方法16共48，RK4为3/8。bias只第一坐标，准确场偏差b*sqrt2*asinh1；默认bias.2误差.249290096。a_read_evidence.py只核12旧报告/110历史记录109通过1失败，缓存不必取得，不导入原脚本。d16680新13项通过，包括独占输出、无缓存副本与篡改拒绝；原报告身份不变，历史110项未重跑。A_GUIDE 9668B，README读者入口补齐，582e52核49链接。结果在results/reader-interface-v1，不覆盖旧报告。
+>
+> **论文复读**固定FMv2、RFv1、SD3PMLR表格与附录，见新ledger的文字/页图范围；没有新增论文页/整库/Datawhale信用。FM IN32表1/4差异未解释，正文取CIFAR一致行；RF4.85对应表格Recall.50，不混.51；SD3名次与FID、重建与生成分开。Guide仍23/83页，60页未读；Multisample仍仅摘要。B/C/D设计及旧失败全保留，所有模型/设备runtimefalse。
+>
+> **正式页仍不存在**，239内容+7导航不变，本批无build/browser/新代理。HANDOFF历史后缀12558B固定，implementation-log仅追加。当前无活会话待poll；完整17方向/家族/原文/Datawhale与最终首版公开范围不缩减。
+>
+
+
+> **此前续作定位（2026-10-18，Lab111 D完整设计）**：Goal active。父ce13514983633d479399f34eaf948b112f96fd2b，27b654本轮开始洁净；上一轮与本轮均progress。接收research/flow-d-design-acceptance-v1.json；bbb072核PRIVATE。完整首版未完成，继续私有备份。
 >
 > **下一步直接1615后两节与读者入口**：读labs/111-flow-matching/README.md、d-adopted-v1.json及research/reading/multimodal-flow-d-resources-v1.md。B/C/D设计已齐，runtime仍false；把A真实41项+原失败及完整路线写成读者操作入口，结合已读FM/RF/SD3原表和C评测说明写第7—8节，再六份答案、交互、作者全章复读、正式静态/构建/整页验收。不要默认启动训练/权重或图集下载/完整生成/云GPU。Guide未读60页、Multisample仍仅摘要、Datawhale缺口保持；采用新来源时按实际范围阅读。
 >
