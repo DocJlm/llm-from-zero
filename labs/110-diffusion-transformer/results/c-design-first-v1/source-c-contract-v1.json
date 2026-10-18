@@ -1,0 +1,245 @@
+{
+  "version": "lab110-c-contract-v1",
+  "created_at": "2026-10-18T02:20:32.488579+00:00",
+  "bindings": [
+    {
+      "path": "labs/110-diffusion-transformer/C_SPEC_V1.md",
+      "bytes": 19382,
+      "sha256": "b2a6596440f89ad9bba8ea085c3b53c64835e472e2e7548eb3d9ef135e098c9c"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/C_SOURCES_V1.md",
+      "bytes": 2309,
+      "sha256": "bcf3d3de26c3895823abd598185df609256daabba3e8f05bc1c6f2386056c91d"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/c-sources-v1.json",
+      "bytes": 10569,
+      "sha256": "dbf12e2dabd4d78d5e6e139e07840403f3fd6f3a48fdd20d54b9f5f4410b396e"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/c-plan-v1.json",
+      "bytes": 41371,
+      "sha256": "3a57601202f5d0d81c5af43f3f4ce0935e4e2ba8231f6f0249972c0ca821538e"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/c_design.py",
+      "bytes": 12880,
+      "sha256": "2c39c57e39b29fb4d3dfb426c640bf1593c5db368a68b56989b552d8e6178fd8"
+    }
+  ],
+  "definition_complete_within_C": true,
+  "runtime_satisfied": false,
+  "full_runner_present": false,
+  "cross_D_gates": [
+    {
+      "id": "D-C-inference-resource-preflight",
+      "definition_complete": false,
+      "runtime_satisfied": false
+    },
+    {
+      "id": "D-C-evaluation-resource-preflight",
+      "definition_complete": false,
+      "runtime_satisfied": false
+    }
+  ],
+  "environment_targets": {
+    "generation": {
+      "python": "3.12.x unresolved patch",
+      "torch": "2.9.1",
+      "torchvision": "0.24.1",
+      "timm": "1.0.22",
+      "diffusers": "0.35.2",
+      "numpy": "1.26.4",
+      "complete_transitive_lock": null,
+      "validated": false
+    },
+    "evaluation": {
+      "platform": "Linux x86_64",
+      "python": "3.10.x unresolved patch",
+      "tensorflow-cpu": "2.12.0",
+      "numpy": "1.23.5",
+      "scipy": "1.10.1",
+      "complete_transitive_lock": null,
+      "validated": false
+    }
+  },
+  "required_before_execution": [
+    "source and actual asset hashes",
+    "complete environment locks",
+    "specified dependency gates",
+    "selected D resource gate",
+    "full implementation and failure recording"
+  ],
+  "generation_settings": {
+    "dtype": "float32",
+    "tf32_matmul": false,
+    "tf32_cudnn": false,
+    "cudnn_benchmark": false,
+    "timm_fused_attention": false,
+    "VAE_processor": "AttnProcessor",
+    "VAE_slicing": false,
+    "VAE_tiling": false,
+    "VAE_scale_inverse": 0.18215,
+    "VAE_output_tanh": false,
+    "compile": false,
+    "autocast": false
+  },
+  "class_ids": [
+    207,
+    360,
+    387,
+    974,
+    88,
+    979,
+    417,
+    279
+  ],
+  "paired_noise": {
+    "seed_rule": "SHA256 UTF-8 first 8 bytes big-endian mod 2**63",
+    "key": "Lab110/C/v1|pool|sampling_seed|resolution|global_id|purpose",
+    "purposes": [
+      "label",
+      "initial",
+      "step:<original_t>:conditional",
+      "step:<original_t>:null"
+    ],
+    "generator": "torch.Generator CPU, one sample per draw, locked environment",
+    "normal_shape": "[4,resolution/8,resolution/8] float32",
+    "label_shape": "[1] int64 randint[0,1000)",
+    "model_or_CFG_in_seed": false,
+    "t0_and_eta0_noise_named": true
+  },
+  "sample_archive": {
+    "required_keys": [
+      "arr_0"
+    ],
+    "dtype": "uint8",
+    "order": "C",
+    "shape": "[50000,R,R,3]",
+    "forbidden_keys": [
+      "mu",
+      "sigma",
+      "mu_s",
+      "sigma_s"
+    ],
+    "incomplete_batches_have_metrics": false,
+    "display_placeholders_in_metrics": false,
+    "best_of_filter": false
+  },
+  "reference_archive": {
+    "required_keys": [
+      "arr_0",
+      "mu",
+      "sigma",
+      "mu_s",
+      "sigma_s"
+    ],
+    "actual_image_count": null,
+    "actual_feature_dimensions": null,
+    "actual_sha256": null,
+    "missing_statistics_fallback_to_subset": false
+  },
+  "artifacts_by_kind": {
+    "gate": [
+      "manifest.json",
+      "resolved-environment.json",
+      "input-identities.json",
+      "gate-result.json",
+      "original-log.txt"
+    ],
+    "sample": [
+      "manifest.json",
+      "config.json",
+      "input-slots.jsonl",
+      "initial-noise-f32.npy",
+      "final-latents-f32.npy",
+      "step-noise-digests.jsonl",
+      "slots.jsonl",
+      "png/{global_id}.png",
+      "sample.npz"
+    ],
+    "decode": [
+      "manifest.json",
+      "source-latents-ref.json",
+      "slots.jsonl",
+      "png/{global_id}.png",
+      "sample.npz"
+    ],
+    "requantize": [
+      "manifest.json",
+      "source-float-RGB-ref.json",
+      "pixel-differences.jsonl",
+      "slots.jsonl",
+      "png/{global_id}.png"
+    ],
+    "metric": [
+      "manifest.json",
+      "schema.json",
+      "features-pool.npy",
+      "features-spatial.npy",
+      "statistics.npz",
+      "metrics.json",
+      "original-log.txt"
+    ],
+    "human_review": [
+      "manifest.json",
+      "blinded-order.json",
+      "rater-1.jsonl",
+      "rater-2.jsonl",
+      "agreement-and-disagreements.json"
+    ],
+    "resume": [
+      "manifest.json",
+      "continuous/",
+      "interrupted/",
+      "checkpoint-after-100.pt",
+      "COMMITTED.json",
+      "comparison.json"
+    ]
+  },
+  "sample_artifact_exceptions": {
+    "H_demo": "grid.png follows author save_image; per-image raw/float evidence and slots retained; no FID NPZ required",
+    "P_diag": "decoded-float-RGB-f32.npy and contact.png additionally mandatory; no 50K metric claim"
+  },
+  "attempt_policy": "results/c-runs-v1/{job_id}/{attempt_id}, immutable separate attempts; retain failures",
+  "manifest_fields": [
+    "job_id",
+    "attempt_id",
+    "source_hashes",
+    "environment_hashes",
+    "asset_hashes",
+    "dependency_artifact_hashes",
+    "settings",
+    "started_at",
+    "ended_at",
+    "status",
+    "error",
+    "planned_counts",
+    "actual_counts",
+    "output_hashes"
+  ],
+  "checkpoint_fields": [
+    "next_compressed_index",
+    "next_original_t",
+    "given_and_null_latents",
+    "input_ids",
+    "noise_key_rules_and_step_digests",
+    "source_model_decoder_environment_hashes",
+    "RNG_states",
+    "numeric_settings"
+  ],
+  "metric_protocol": {
+    "guided_diffusion_commit": "22e0df8183507e13a7813f8d38d51b072ca1e67c",
+    "pool": "pool_3:0",
+    "spatial": "mixed_6/conv:0 first 7 channels",
+    "IS_split_size": 5000,
+    "manifold_k": 3,
+    "distance_precision": "FP16 first; nonfinite -> FP32, original code",
+    "clamp_percentile": null
+  },
+  "actual_results": null,
+  "model_jobs_executed": 0,
+  "default_weight_dataset_download": false,
+  "default_cloud_GPU_cost": false
+}

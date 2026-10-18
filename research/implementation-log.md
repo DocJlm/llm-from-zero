@@ -2635,3 +2635,16 @@ B_SPEC_V1.md15节26755B，7a7875/619ad0/13c6b9全文作者复读；d4284e布局/
 933a6a设计9组首次通过，494080完整读回；独立公式核参数/MAC、DAG/预算/分母与有限DDIM，像素末端KL实算0.001938800025061358，LAT缓存不存在/KL=null。模型实例/更新/GPU0，旧A不重跑，419项not_started/null、runtime gate false。复读后的B_NUMERIC_DETAILS_V1.md额外明确误差单位、系数舍入、RNG/裁剪/恢复日志与失败包装，312764已读；原主规格、合同与检查字节不覆盖，不倒填新增条款已被旧检查验证。
 
 接收dit-b-design-acceptance-v1.json，候选前七节及全部旧绑定证据保持；无新论文/教程通读信用、独立代理、前端/构建/浏览器。下一步直接C作者权重/VAE/评测与D CPU至多GPU资源/恢复完整设计，再第8/六答案/六交互/正式验收。站点238+7，全书未完成未公开，持续私有push，Goal active。
+
+
+## 2026-10-18：Lab110 C作者路径与评测完整设计
+
+父3805628589ef48fe06d0c104e7bae70429d0811c，02583d洁净，上轮B与本轮C均progress。新读固定guided-diffusion评测器653行与选定diffusers0.35.2 decoder/加载片段、模型卡去重文字和软件许可；c9029c ledger17项2533直接/83重复卡，另Keras24行。权重/参考NPZ/Inception仅HEAD/元数据，正文0；94705已ef18a1退出0。上下游版本/哈希与未知边界独立保存，没有新论文/Datawhale通读信用。
+
+C_SPEC_V1.md12节19382B，2689b5/e7eeb9/e76ac0全文作者复读，df8d0d生成54未启动作业与合同。H保留作者循环，P按ID配对噪声，通道/更新器/网格/decoder/量化分开；9个50K指标批/450000计划图，主去噪400624/解码450688/输出450752，分支样本187866400/API12523900，原始全量uint8像素117964800000B；门槛及特征/PR另计。所有结果null/runtimefalse，无完整runner。
+
+f80df7有限CPU8项首次通过，e76ac0逐项读回：源FID统计二维理论7、自距离0；源NPZ流式/内存回退、尾批和截断拒绝；源read_statistics会优先信任mu，主生成归档因此禁止缓存统计。当前NP1.26.4缺np.bool与SciPy1.16.3的disp弃用保留，未import TF/特征图、未load模型权重/GPU。C_INPUT_DETAILS_V1.md复读后补具体门槛输入及匿名审查规则，ec1056已读；原主规格/合同/检查字节不改，不倒填新增条款已测。
+
+985e88/060589核八类发现旧LDM 360/417 WNID冲突，采用Keras发布MD5已核表，原编号不变；Lab109原选四条另核一致。新增勘误并只在其README顶部加说明，旧原件和冻结设计/结果保持。三软件许可原字节复制并补THIRD_PARTY_NOTICES。
+
+接收dit-c-design-acceptance-v1.json。下一步直接D CPU至多GPU、B global batch/累积/AMP/EMA/RNG恢复、C H/P分片/解码/评测/磁盘内存与两个跨表资源门槛，再第8/六答案/六交互/正式验收。B419、候选前七节、全部旧失败保持；正式238+7不变，无新独立代理/构建/浏览器。全书Goal active，持续私有push，未公开。

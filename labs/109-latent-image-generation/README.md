@@ -1,5 +1,7 @@
 # Lab109：潜表示与条件图像生成
 
+> 2026-10-18类别映射补充：核Lab110八类时发现旧LDM index_synset的360（水獭）/417（气球）WNID冲突，见[两项勘误](../../research/reading/multimodal-imagenet-classmap-errata-v1.md)。本Lab原选25/187/448/992四类另核一致；完整1000类目录映射仍须逐项核验，不能由四类正确推断全表正确。旧源/规格/结果保持，所有模型作业仍未启动。
+
 目前已固定原创图形输入、划分、评分合同、A层既有算例索引，以及B/C/D的分层实验设计。D已补齐C跨表资源门槛的定义，实际运行门槛仍未通过；完整模型训练和采样均未执行，也没有完整实验执行器。新建环境先读[版本补充说明](ENVIRONMENT_ADDENDUM_V1.md)，旧运行报告的观测版本不直接充当安装配方。
 
 配套章节为[怎样在潜空间按条件生成图片](../../docs/zh-cn/course/16-multimodal/latent-image-generation.md)。[候选稿](../../research/reading/multimodal-latent-image-course-candidate.md)保留制作状态与记录。先从[A读者入口](A_GUIDE_V1.md)选择一个能手算的案例，再读[原创材料规格](B_INPUTS_V1.md)；[既有算例范围](A_SCOPE_V1.md)保持历史说明。新材料是按整数规则画出的32×32图形，不是生成模型输出。

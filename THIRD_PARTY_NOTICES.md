@@ -36,3 +36,10 @@
 `labs/109-latent-image-generation/c-design-v1.json`保留CompVis LDM固定提交的cin256-v2配置解析值；有限检查从本地固定上游快照读取原ClassEmbedder、调度和Albumentations0.4.3预处理函数。原实现不随此实验复制发布，任务设计、手工输入、预算和检查包装由本项目编写；CPU设备适配及干净终点修改单列为计划对照，未改写上游快照。
 
 来源、固定版本、修改范围及软件许可见`labs/109-latent-image-generation/C_SOURCES_V1.md`。LDM、taming与Albumentations的MIT原文分别按原字节保存在该目录的`licenses/`，保留原版权与格式。软件许可不替代独立模型权重、ImageNet数据或其他特征器的使用条件；本仓库不分发这些权重和真实图像数据。
+
+
+## Lab110 DiT与评测来源
+
+Lab110的原创实验设计与有限检查包装由本项目编写。C固定DiT作者实现、guided-diffusion评测器与选定diffusers decoder路径；上游代码仅在本地.references缓存，有限检查按名称提取已读的统计/NPZ函数，没有导入模型下载入口或改变缓存原件。
+
+来源、版本及修改边界见`labs/110-diffusion-transformer/C_SOURCES_V1.md`。原DiT CC BY-NC4.0、OpenAI guided-diffusion MIT、diffusers Apache2许可按原字节保存在该Lab的`licenses/`。H/P随机输入组织、CFG/采样器及decoder/量化对照均明确标为本书设计。模型卡、权重、图集和特征器的条件分别记录，本仓库不分发预训练权重或ImageNet真实图集。

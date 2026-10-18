@@ -1,25 +1,27 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，Lab110 B材料/完整设计）**：Goal active；父c62f5b786919d956155077ddf6d3302b2aa3a305。本轮与上轮均progress。接收research/dit-b-design-acceptance-v1.json；全书未完成/未公开。B设计完成不等于模型执行完成。
+> **最新续作定位（2026-10-18，Lab110 C完整设计）**：Goal active；父3805628589ef48fe06d0c104e7bae70429d0811c，02583d洁净。上轮B和本轮C均progress。接收research/dit-c-design-acceptance-v1.json；全书未完成未公开，设计不等于模型执行。
 >
-> **下一步直接C、D完整设计**：C固定原作者DiT权重/VAE、timm/diffusers、历史采样/前三通道CFG/量化、评测器及参考统计，核可得性门槛；D闭合CPU至多GPU、global batch/累积/AMP/EMA、全部RNG/游标/原子恢复、尾批、采样分片与内存/存储/计算资源。其后第8节、六答案、六交互、全章复读/正式验收；不要重复既有算术来替代设计。不默认下载大权重/图集或启动完整训练。
+> **下一步直接D CPU至多GPU完整设计**：B global batch24/累积/DDP/AMP/EMA/冻结位置、第一阶段与cache、所有RNG/游标/原子恢复；C H/P采样分片、H随机流与P按ID不变性的区别、解码/注意力/NPZ封装、评测特征与PR全行内存、磁盘与计算量。必须闭合c-contract-v1.json中的D-C-inference-resource-preflight和D-C-evaluation-resource-preflight定义，实际runtime仍false；不要覆盖冻结C原件，另建D绑定。再A入口、第8节/六答案/六交互/全章复读/正式验收。不继续以重复阅读或算术替代完整设计。
 >
-> **B入口labs/110-diffusion-transformer/README.md**：B_INPUTS_V1.md和b-inputs-v1.json冻结32条件×16变体=512原创图；train288/dev96/组合holdout128。四因素条件嵌入，禁止32行联合类别表；评分分global模板、端点、连接与全条件，seen12训练模式和合法16模式/holdout分别计，失败格始终保留。
+> **C入口labs/110-diffusion-transformer/README.md**：C_SPEC_V1.md12节19382B/SHAb2a6596440f89ad9bba8ea085c3b53c64835e472e2e7548eb3d9ef135e098c9c，2689b5/e7eeb9/e76ac0全读。df8d0d生成54项/9门槛/11种P协议，原作者循环H与配对输入P分开；ec1056读c-contract摘要/产物与C_INPUT_DETAILS_V1.md4576B/SHA56db114f19299928c2b785c6a2de7b2bb516c471b623b3e1c5b91b88f74986b4。细则与主规范共同采用；旧规格/合同/8项报告不重写，不倒填新增门槛已测。
 >
-> 53413e材料11组首次通过，报告results/materials-first-v1/report.json；首contact长标签裁切保留，ca98cc仅修显示写contact-v2.png，旧16文件/11检查未重跑。contact-v2/variants/controls已实际看，原图同保留；材料不是模型生成图。
+> C54全not_started/null、runtimefalse、无完整runner。9个50K指标批共450000计划图；主去噪400624/解码450688/输出450752，分支样本187866400/API12523900；原始全量uint8像素117964800000B，不含封装/PNG/潜图/特征/模型；门槛前向与指标计算另计。H256三seed、H512单seed，P全量seed11；P09复用潜换MSE，P10只重做诊断量化。704槽×2人条件审查只是设计，未分派/未发消息。
 >
-> B_SPEC_V1.md15节26755B/SHA2d4504a7e6adaf68fc311b037f8c0adef7e462656f4010bd399f1bfce16db4a1；7a7875/619ad0/13c6b9全读。b-layout-v1.json15去噪器+449095参数AE，b-plan-v1.json419未启动作业/3alias。ab7e54产物合同；复读补B_NUMERIC_DETAILS_V1.md（312764已读）与原合同共同采用，旧主规格/合同/报告不覆盖；新增细则未倒填成旧检查已验证。作者审阅见reading/multimodal-dit-b-design-review-v1.md，无新独立代理。
+> f80df7有限CPU8项首次通过，e76ac0逐项读回：独立DAG/预算、源FID统计二维理论7实得7/自距离0/坏协方差拒绝；小NPZ C序streaming/Fortran内存路径、尾批3+1和截断拒绝；原read_statistics信任自带mu，故生成归档禁止旧统计；np.bool当前缺失与SciPy disp弃用警告保留。Python3.13.7/NP1.26.4/SciPy1.16.3，只提取已读源码函数/统计方法，无TensorFlow导入、特征图、真实图像指标、权重/模型或GPU。旧A/B未重跑。
 >
-> 933a6a设计9组首轮通过，494080完整读报告：独立参数/MAC公式、DAG、预算、采样分母、有限DDIM。63独立去噪训练计划329301更新，AE9000、CPU恢复160另计；280采样/控制计划286720槽、分支样本25624576/API536576、LAT解码260096；另去噪诊断样本1032192/API32256、AE重建1536。所有作业not_started/null、runtime_gate=false，无完整runner/模型实例/训练/采样；像素末端KL实算0.001938800025061358，潜缓存尚无、LAT KL=null。第一阶段本任务重训，不借Lab109未执行权重。
+> **C采用来源**：reading/multimodal-dit-c-sources-v1.md及ledger，c9029c；17项2533行直接/83重复卡映射，另Keras24行，不是17全文。guided-diffusion22e0df8183507e13a7813f8d38d51b072ca1e67c evaluator653行全读；diffusers0.35.2/b71269675ec1b85193107a691dd35c308e46f0a5只读ledger范围。模型卡六图未看；Context7的RAE片段不用于AutoencoderKL结论。完整代码/权重/.references不提交，3软件许可原字节复制至Lab110/licenses。
 >
-> **1614候选保持前七节**：reading/multimodal-dit-course-candidate.md91627B/SHA8269f363241bd9fba7286b21ddaf23d43ce17e860d4cf04eae78eb8ef95dce39，92小节/396公式/66显示/7表/17来源。9b0a3d静态v2、d43bd7/bfbdd3/fabc05第5—7节全文复读，旧两句CFG修正有可重建记录。正式1614仍无，站点238内容+7导航。
+> 作者DiT ed81ce2两权重HEAD200，2562700611775B/5122704152777B，实际SHA未知；VAE EMA f04b2c4b98319346dad8c65879f680b1997b204a/MSE31f26fdeee1355a5c34592e401dd41e45d25a493，bin各334707217B，发布LFS SHA见c-sources-v1.json，不能用HEAD Xet ETag替代。256/512参考NPZ头2037122530B/857466338B、Inception95673916B；正文0字节，数组数/shape及实际SHA未知。34997b三HEAD，获取94705已ef18a1退出0，无活进程。生成/评测两套环境仅目标版本与wheel元数据，不是已解析lock。
 >
-> DiT正式11+supp14全图文、ed81ce2229091fd4ecc9a223645f95cf379d582b的12文本2650行/Notebook7单元已读，详见primary-v1/ledger与manifest；缓存.references不提交。timm1.0.22官方78c3724f4545c0067d0b4d2f7df6337196be01ce选定7全文1001行/2局部325行已读、7已装文件匹配；非作者历史lock。README两展示图/未采用timestep_sampler/diffusers实际依赖/weights/data仍未补读或未下载。
+> **类表勘误**：985e88/060589核作者八类和Keras发布MD5，旧LDM index_synset360/417与Keras冲突，采用n02444819 otter/n02782093 balloon；class ID不变。reading/multimodal-imagenet-classmap-errata-v1.md及Lab109 README顶部说明，旧源/规格/报告不改。Lab109选25/187/448/992另核一致，完整1000类仍需逐项核验；没有扩大为全表人工通读。903505旧标签片段缺括号解析失败，c6385d显式包裹后读回，失败留记录。
 >
-> Datawhale9.5两图已补看，原3afe8d3固定快照、e5ba96 ledger；原940行正文早已读，本次不新增全文信用。2305.18619为所引Likelihood-Based Diffusion Language Models，旧参考2305.13048误指RWKV；只读元数据/摘要，两PDF未全文读。其他图像缺口保留。
+> **B保持**：512原创图/train288-dev96-hold128；53413e11组，ca98cc contact-v2只改标签，旧16文件/检查不动。B15去噪器+449095参数AE需本任务重训；419未启动作业/3alias，933a6a9组/494080读回。B_SPEC和B_NUMERIC_DETAILS共同冻结；无AE/cache/模型成绩，不借Lab109未执行权重。
 >
-> 旧A8原创/5扩散辅助/组件10+2/预算10检查不重跑；旧FP64失败34ffbb保留，851db5仅补FP32两项与3次固定数组SGD，非完整生成训练。1613正式验收保持，Lab109 B163/C35/D250、Lab108 B60/C28/D102全部未启动/null/runtimefalse，旧失败不覆盖。本轮无前端改动/全站构建/浏览器进程。
+> **1614候选仍前七节92小节**：91627B/SHA8269f363241bd9fba7286b21ddaf23d43ce17e860d4cf04eae78eb8ef95dce39；9b0a3d静态396公式/66显示/7表/17来源，d43bd7/bfbdd3/fabc05第5—7节全读。DiT论文正式11+supp14页图文、作者12文本2650行/Notebook7单元旧已读；timm1.0.22旧7全文1001行/2局部325行，源码匹配。README两展示图/未用timestep_sampler仍未补读；本轮无新论文或Datawhale全文信用。
 >
-> 1503–1514独立审阅授权已完成关闭，不重派、不扩16xx。flow matching独立后续单元、视频/统一多模态、17编、模型家族、论文博客、Datawhale逐篇及全首版公开范围保持。持续私有commit/push，首版完整验收后才公开仓库/Pages；Goal只能全部完成后complete。
+> 旧A8原创/5辅助/组件10+2/预算10不重跑；FP64失败34ffbb与FP32只补2项/3次固定数组SGD保留。Datawhale9.5两图已补看及错引核实，其他图缺口保持，2305.18619/误指RWKV两PDF未通读。1613已正式验收，站点238内容+7导航，本轮无前端/构建/浏览器。Lab109 B163/C35/D250、Lab108 B60/C28/D102全部未启动/null/runtimefalse，旧失败不覆盖。
+>
+> 1503–1514独立审阅授权已完成，不重派、不扩16xx。flow matching单独后续单元、视频/统一多模态、17编、模型家族、论文博客、Datawhale逐篇及全首版公开范围保持。持续私有commit/push，完整验收后才公开仓库/Pages；默认无权重/图集/完整模型运行或云GPU费用。全部完成后才goal complete。
 >
 > 历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
