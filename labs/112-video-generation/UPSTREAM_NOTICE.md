@@ -27,3 +27,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## CogVideoX有限源码检查
+
+C2采用 [zai-org/CogVideo固定提交](https://github.com/zai-org/CogVideo/tree/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2) 中已实际阅读的定义，来源行范围、完整文件SHA与实际AST节点保存在研究台账和运行报告。上游函数语句未修改；缩小随机网络、受控权重、size1分布式查询替代和记录父类等实验适配已在 [C2规格](C2_COG_TEMPORAL_SPEC_V1.md) 中逐项声明。上游源码仍只在不提交的.references缓存里。
+
+代码为Apache License 2.0，归属 `Copyright 2024 CogVideo Model Team @ Zhipu AI`。本目录保留原始完整许可字节：[LICENSE-COG-APACHE-2.0.txt](LICENSE-COG-APACHE-2.0.txt)。README对2B和5B模型使用不同许可说明，本批未下载、加载或分发任何模型权重，也没有把代码许可扩展为所有模型的许可。论文图像、视频和全文快照仅用于本地阅读，没有复制进课程或发行包。

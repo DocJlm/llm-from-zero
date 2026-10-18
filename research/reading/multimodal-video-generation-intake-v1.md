@@ -1,5 +1,9 @@
 # 1616：怎样让生成的画面连续发生
 
+> 2026-10-18续作：CogVideoX2408.06072v3全部30页文字与页图已读；官方7a1af715选定11文件共3141行，其中6文件全文，精确范围见Cog台账。Lab112 C2首轮7通过/1异常类型预判失败，原始脚本/规格/报告保持；仅C207复核正确确认ValueError（非模型功能成功）。候选第1—3节已齐，34小节、154公式/43显示/4表，原32844正文bytes不变。下一步冻结B原创短片输入、C采用合同，并实际读取CogTransformer/条件/采样源码写第4节及后续；完整B/C/D、六答案/交互/正式1616仍未完成。Cog不再仅摘要；Wan仍仅入口。见multimodal-video-generation-cog-v1.md和video-generation-cog-acceptance-v1.json。Goal active，首版未完成，私有制作。
+>
+
+
 > 2026-10-18续作：SVD2311.15127v1全部30页图文已读；固定官方e8cd6576的18文件选读2997行，其中10文件全文，其余严格列范围。Lab112 C1六项有限源码/接口检查及一项输入缺陷复现首轮达到预期；无预训练模型或GPU。候选已有1—2节及3.1—3.10，118公式/34显示通过，前两节20641正文bytes保持。第3节仍不完整，下一步CogVideoX2408.06072v3全文与时间压缩/因果VAE采用源码，随后B材料/C边界与余正文。详见multimodal-video-generation-svd-v1.md及video-generation-svd-acceptance-v1.json；旧起步段为历史记录，当前SVD已不再仅摘要。Goal active，首版未完成，私有制作。
 >
 

@@ -1,6 +1,20 @@
 # 《零基础入门大模型》换机交接
 
-> **最新续作定位（2026-10-18，SVD全文/采用源码/1616第3节前半）**：Goal active。父c7b133a49e3d2940602c0dc7878426be36cd5ecc，e5525e核开始洁净；上一轮与本轮均progress。接收research/video-generation-svd-acceptance-v1.json。558478核PRIVATE，首版未完成未公开。
+> **最新续作定位（2026-10-18，CogVideoX全文/时间VAE/1616第3节完成候选）**：Goal active。父c5ca5fe48faf3b39b8fe287e1eb7a7f7033ef074；上一轮与本轮均progress。接收research/video-generation-cog-acceptance-v1.json；30187a核PRIVATE，首版未完成，不公开。
+>
+> **下一步**：读reading/multimodal-video-generation-cog-v1.md与intake新前缀；第3节已到3.16，不再从SVD/Cog摘要阶段重启。冻结B原创短片输入和C采用合同，继续实际读CogTransformer/条件/采样源码，写第4节及余4—8；随后完整B/C/D、六题解/交互/正式1616。Wan仍入口元数据，确有采用必要才读对应报告/代码，不能混2.1/2.2。全书17方向、家族、原文、Datawhale、统一多模态/收束、最终公开范围保留。
+>
+> **阅读**：Cog2408.06072v3 PDF14790587B/SHA699795d3cfdf7acef250e0e28043b001e31ae7ab101f35fd079370c43f6473f3；全30页文字/页图已读，逐页ledger。23页prompt仅参考材料；28页说明总分单独0—5，解决表4非子项求和疑问。表3的5B五最佳/实际四项、表5序列700k/表6max82k口径仍不擅释。源zai-org/CogVideo 7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2，a79edc/b1f9de取得11文；实际3141行/6全文，source ledger清楚，其余未读，快照不提交。未看视频/新增引用论文或Datawhale。
+>
+> **C2实际**：e6ed8a首轮7过1败（C207预猜RuntimeError，实际ValueError），42bf6a全值/栈读回；734323只复核C207并确认decoder0调用。原first report/脚本/规格不可覆盖。C201首帧池化17→5→17，C202不对齐16→4→13；C203单层因果缓存等价，C204 GN跨时间；C205原小随机Encoder391040/Decoder621987，末帧扰动令首latent变约.198373，不是预训练重建。C206原engine+wrapper+显式记录父类/原无卷积upsampler，13latent去首分六块输出形状48，不是完整视频生成。6源32AST；CP只size1查询替代，无后端/通信/训练/GPU/权重/数据。
+>
+> **正文与采用**：候选47205B/SHA4af496d4cff741174c90c8d4e3b9592457306d94540b1f212aa08f2bfc1a2956，07439f严格154公式43显示4表12来源通过，30187a/fdcd6f新段全文作者读回。以前32844正文bytes原样；1—3节共34小节，1616整章未完。3.11首帧形状，3.12C16与C4标量/位置数，3.13缓存先用后清，3.14因果卷积不等于整体因果，3.15采样路径帧数，3.16比较协议。官方1.0/1.5与包装器分开。
+>
+> **保留**：SVD输入65×64缺陷仍待完整读者入口修复；Cog输入对齐/裁剪/首帧/媒体fps在C设计明确。新代码无需再次跑A/C1/旧模型；C2七通过不重跑。正式仍240内容+7导航、无1616，无build/browser或16xx新代理。HANDOFF历史12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持，日志仅追加。没有活进程待poll。本批早期patch缺Begin Patch被拒、无修改，随后修正；不混为源下载/模型失败。
+>
+
+
+> **此前续作定位（2026-10-18，SVD全文/采用源码/1616第3节前半）**：Goal active。父c7b133a49e3d2940602c0dc7878426be36cd5ecc，e5525e核开始洁净；上一轮与本轮均progress。接收research/video-generation-svd-acceptance-v1.json。558478核PRIVATE，首版未完成未公开。
 >
 > **下一步直接CogVideoX v3与时间压缩VAE**：读reading/multimodal-video-generation-svd-v1.md及intake最新前缀。固定2408.06072v3实际阅读全文和采用官方VAE/缓存/首帧边界/Transformer源码，写第3节后半，再冻结B原创短片材料与C采用边界；然后4—8节、完整B/C/D、六答案/交互/正式页。CogVideoX/Wan当前仍仅入口摘要；不能混搜索v1、Wan2.1报告/2.2实现。SVD当前30页已读，不再从摘要阶段重启。
 >

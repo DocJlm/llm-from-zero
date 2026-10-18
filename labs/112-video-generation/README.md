@@ -1,6 +1,6 @@
 # Lab112：从一串画面到连贯的视频生成
 
-当前已完成 A 的七组确定性机制检查，以及 C1 的六项有限源码/接口检查和一项输入缺陷复现。B/C/D 的完整训练、模型和资源设计还在制作。有限检查通过不表示真实视频生成质量已经验证。
+当前已有 A 的七组确定性机制检查、C1 的六项有限源码/接口检查和一项输入缺陷复现，以及 C2 的七项有限检查和一项输入边界复核。C2首轮的异常类型预判失败完整保留。B/C/D 的完整训练、模型和资源设计还在制作，有限检查不表示真实视频生成质量已经验证。
 
 从项目根目录运行：
 
@@ -28,6 +28,10 @@ SVD的有限代码路线见 [C1规格](C1_SVD_LATENT_SPEC_V1.md)、[输入](c1-i
 
 C1验证了空间编码/解码的小随机配置、时间卷积边界、分块包装、归一化、逐帧CFG与输出参数化；还复现了原采样脚本的65×64输入异常。该异常被保留为缺陷证据，没有当作输入处理成功。没有加载预训练权重或生成视频，详见 [采用来源与实际检查范围](../../research/reading/multimodal-video-generation-svd-v1.md)。
 
-后续 B 将设计原创短片和小模型的条件运动学习；C 将继续固定所选公开视频模型的表示、条件、采样器与评测实现，并修复读者入口采用的输入路径；D 将明确 CPU、单卡、多卡的运行与恢复、比较分母和资源记录。版本、材料、超参和完整作业表需在采用源阅读后补齐，目前不能照此 README 声称 B/C/D 已可完整复现。
+CogVideoX的时间压缩路线见 [C2规格](C2_COG_TEMPORAL_SPEC_V1.md)、[原输入](c2-inputs-v1.json)、[首轮脚本](c2_cog_probe.py) 和 [首轮结果](results/c2-cog-first-v1/report.json)。其中七项有限检查涉及首帧、压缩、缓存、归一化、小随机Encoder/Decoder、采样包装和标量计数；它们已在首轮通过。C207在预期的空列表拼接处得到ValueError，原规格猜成RuntimeError，故首轮是七过一失败。原脚本按原断言重跑仍会在这一项报失败，保留它是为了复核历史，不将它作为完整生成入口。
+
+随后只复核C207，见 [异常类型修正说明](C2_BOUNDARY_RECHECK_V1.md)、[单项脚本](c2_cog_boundary_recheck.py) 和 [复核结果](results/c2-cog-boundary-recheck-v1/report.json)。这次正确确认了输入边界异常；没有修复上游、没有重跑其他七项，也不计视频生成成功。C206仅用原控制方法/包装器和明确的形状适配器，C205才执行原Encoder/Decoder的小随机配置，两者不可混称预训练VAE实测。完整研究范围见 [CogVideoX采用记录](../../research/reading/multimodal-video-generation-cog-v1.md)。
+
+后续 B 将设计原创短片和小模型的条件运动学习；C 将继续固定所选公开视频模型的条件、采样器与评测实现，并明确SVD输入修复、CogVideoX帧数和首帧策略；D 将明确 CPU、单卡、多卡的运行与恢复、比较分母和资源记录。版本、材料、超参和完整作业表需在采用源阅读后补齐，目前不能照此 README 声称 B/C/D 已可完整复现。
 
 教学草稿与采用依据见 [1616制作路线](../../research/reading/multimodal-video-generation-intake-v1.md)、[VDM实际阅读记录](../../research/reading/multimodal-video-generation-vdm-v1.jsonl)。正式课程尚未接入，整书仍为私有制作状态。
