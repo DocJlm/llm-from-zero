@@ -1,0 +1,443 @@
+{
+  "started_at": "2026-10-18T03:50:31.844468+00:00",
+  "python": "3.13.7",
+  "scope": "new exercise arithmetic and read-only CLI behavior; not model experiments",
+  "sources": [
+    {
+      "path": "labs/110-diffusion-transformer/a_read_evidence.py",
+      "bytes": 4160,
+      "sha256": "dab2b7f9660e93d89eb9e271d1d42353a1c052b31cedf919061dbae0a20947cb"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/a-evidence-v1.json",
+      "bytes": 1841,
+      "sha256": "1a0a68953027cdfe065c312847934b4893effc4ee8ef11dd82bfb5acfa727822"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/A_GUIDE_V1.md",
+      "bytes": 4446,
+      "sha256": "bc1c9d77a28a7bdbb13ac843f87dbc2bdea6722854407bc4920b2683cfb346f5"
+    },
+    {
+      "path": "research/reading/multimodal-dit-course-candidate.md",
+      "bytes": 130030,
+      "sha256": "16b7dcfaa4e75c92d9aed26e75fa8e636e25e2ad9184c72a080f0a2a3ab0e061"
+    },
+    {
+      "path": "research/check-dit-answers-v1.py",
+      "bytes": 11701,
+      "sha256": "014288bf7a42ded4e57bba1c3c1b7dfcb8f95c6a81908c55c06b29229423b62b"
+    }
+  ],
+  "checks": [
+    {
+      "name": "exercise1_axis_inverse_and_noninjective_projection",
+      "passed": true,
+      "result": {
+        "patches": [
+          [
+            0,
+            1,
+            4,
+            5,
+            20,
+            21,
+            24,
+            25
+          ],
+          [
+            2,
+            3,
+            6,
+            7,
+            22,
+            23,
+            26,
+            27
+          ],
+          [
+            8,
+            9,
+            12,
+            13,
+            28,
+            29,
+            32,
+            33
+          ],
+          [
+            10,
+            11,
+            14,
+            15,
+            30,
+            31,
+            34,
+            35
+          ]
+        ],
+        "left_output_uvc": [
+          0,
+          20,
+          1,
+          21,
+          4,
+          24,
+          5,
+          25
+        ],
+        "wrong_x001": 20,
+        "correct_x001": 1,
+        "projection": [
+          "5/2",
+          "45/2",
+          "4",
+          "20"
+        ],
+        "all_coordinates_restored": true
+      }
+    },
+    {
+      "name": "exercise2_positionwise_LN_broadcast_and_gate_derivative",
+      "passed": true,
+      "result": {
+        "mean": [
+          2.0,
+          4.0
+        ],
+        "population_variance": [
+          1.0,
+          4.0
+        ],
+        "modulation": [
+          [
+            -1.75,
+            -0.5
+          ],
+          [
+            -1.75,
+            -0.5
+          ]
+        ],
+        "residual": [
+          [
+            2.0,
+            3.0
+          ],
+          [
+            3.0,
+            6.0
+          ]
+        ],
+        "gate_gradient": [
+          4,
+          -6
+        ],
+        "finite_difference": [
+          4.000000000559112,
+          -6.000000000838668
+        ],
+        "scale_gradient": [
+          -2,
+          2
+        ],
+        "shift_gradient": [
+          2,
+          2
+        ],
+        "hand_example_epsilon": 0,
+        "real_spec_epsilon_not_removed": true
+      }
+    },
+    {
+      "name": "exercise3_simultaneous_SGD_exact_trace_and_independent_finite_difference",
+      "passed": true,
+      "result": {
+        "trace": [
+          {
+            "step": 1,
+            "w": "0",
+            "g": "0",
+            "a": "2",
+            "y": "0",
+            "gradients": [
+              "-1",
+              "0",
+              "0"
+            ]
+          },
+          {
+            "step": 2,
+            "w": "1/4",
+            "g": "0",
+            "a": "2",
+            "y": "1/4",
+            "gradients": [
+              "-3/4",
+              "-3/8",
+              "0"
+            ]
+          },
+          {
+            "step": 3,
+            "w": "7/16",
+            "g": "3/32",
+            "a": "2",
+            "y": "133/256",
+            "gradients": [
+              "-2337/4096",
+              "-861/2048",
+              "-2583/131072"
+            ]
+          }
+        ],
+        "step3_finite_difference": [
+          -0.5705566406277729,
+          -0.42041015625021716,
+          -0.019706726077373116
+        ],
+        "scope": "scalar illustration only; optimizer_steps stays zero"
+      }
+    },
+    {
+      "name": "exercise4_separate_projection_parameters_principal_budget_and_attention",
+      "passed": true,
+      "result": {
+        "rows": [
+          {
+            "configuration": "base",
+            "T": 16,
+            "principal_MACs": 425984,
+            "updates": 4000,
+            "remaining_MACs": 0,
+            "input_parameters": 544,
+            "head_parameters": 528,
+            "fixed_position_bytes": 2048,
+            "one_attention_bytes": 4096
+          },
+          {
+            "configuration": "small_patch",
+            "T": 64,
+            "principal_MACs": 2097152,
+            "updates": 812,
+            "remaining_MACs": 1048576,
+            "input_parameters": 160,
+            "head_parameters": 132,
+            "fixed_position_bytes": 8192,
+            "one_attention_bytes": 65536
+          },
+          {
+            "configuration": "wide",
+            "T": 16,
+            "principal_MACs": 1638400,
+            "updates": 1040,
+            "remaining_MACs": 0,
+            "input_parameters": 1088,
+            "head_parameters": 1040,
+            "fixed_position_bytes": 4096,
+            "one_attention_bytes": 4096
+          },
+          {
+            "configuration": "deep",
+            "T": 16,
+            "principal_MACs": 851968,
+            "updates": 2000,
+            "remaining_MACs": 0,
+            "input_parameters": 544,
+            "head_parameters": 528,
+            "fixed_position_bytes": 2048,
+            "one_attention_bytes": 4096
+          }
+        ],
+        "budget": 1703936000,
+        "full_B_model_budget": false,
+        "measured_time": null
+      }
+    },
+    {
+      "name": "exercise5_CFG_variance_time_map_and_sampling_units",
+      "passed": true,
+      "result": {
+        "CFG4": [
+          "3/2",
+          "-7/2",
+          "4",
+          "7"
+        ],
+        "CFG3": [
+          "3/2",
+          "-7/2",
+          "4",
+          "4"
+        ],
+        "CFG3_scale0": [
+          0,
+          1,
+          1,
+          4
+        ],
+        "variance": [
+          0.010000000000000004,
+          0.029999999999999995,
+          0.08999999999999998,
+          0.8099999999999993
+        ],
+        "ordinary_last": 999,
+        "ddim_last": 996,
+        "mapped125": [
+          502,
+          500
+        ],
+        "actual_images": 64,
+        "extra_images": 14,
+        "API_calls": 2000,
+        "branch_samples": 32000,
+        "source_sampler_executed": false
+      }
+    },
+    {
+      "name": "exercise6_audit_denominators_gradient_scale_and_retry_clocks",
+      "passed": true,
+      "result": {
+        "quality_fractions": {
+          "decode": "31/32",
+          "conditional_given_decoded": "28/31",
+          "successful_delivery": "7/8"
+        },
+        "correct_scalar_fixture_gradient": "25/2",
+        "wrong_extra_division": "25/4",
+        "given_retry_fixture": {
+          "attempts": 2,
+          "successful": 1,
+          "optimizer": 1,
+          "EMA": 1,
+          "scaler_updates": 2
+        },
+        "one_PR_distance_buffer_bytes": 2000000000,
+        "GradScaler_or_DDP_executed": false,
+        "peak_memory_or_cost_measured": false
+      }
+    },
+    {
+      "name": "reader_six_successful_modes_preserve_failed_report_and_completed_cases",
+      "passed": true,
+      "result": {
+        "modes": [
+          {
+            "arguments": [],
+            "exit_code": 0,
+            "saved_report_passed": null
+          },
+          {
+            "arguments": [
+              "--group",
+              "foundations"
+            ],
+            "exit_code": 0,
+            "saved_report_passed": true
+          },
+          {
+            "arguments": [
+              "--group",
+              "foundations",
+              "--case",
+              "1"
+            ],
+            "exit_code": 0,
+            "saved_report_passed": true
+          },
+          {
+            "arguments": [
+              "--group",
+              "components"
+            ],
+            "exit_code": 0,
+            "saved_report_passed": false
+          },
+          {
+            "arguments": [
+              "--group",
+              "gradient-cfg"
+            ],
+            "exit_code": 0,
+            "saved_report_passed": true
+          },
+          {
+            "arguments": [
+              "--group",
+              "components",
+              "--case",
+              "10"
+            ],
+            "exit_code": 0,
+            "saved_report_passed": false
+          }
+        ],
+        "old_numeric_runs": 0
+      }
+    },
+    {
+      "name": "reader_rejects_five_invalid_requests",
+      "passed": true,
+      "result": {
+        "cases": [
+          {
+            "arguments": [
+              "--case",
+              "1"
+            ],
+            "exit_code": 2
+          },
+          {
+            "arguments": [
+              "--group",
+              "unknown"
+            ],
+            "exit_code": 2
+          },
+          {
+            "arguments": [
+              "--group",
+              "components",
+              "--case",
+              "0"
+            ],
+            "exit_code": 2
+          },
+          {
+            "arguments": [
+              "--group",
+              "components",
+              "--case",
+              "11"
+            ],
+            "exit_code": 2
+          },
+          {
+            "arguments": [
+              "--execute"
+            ],
+            "exit_code": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "reader_identity_mismatch_refused_without_modifying_frozen_reports",
+      "passed": true,
+      "result": {
+        "identity_error_expected": true,
+        "old_reports_unchanged": 5,
+        "filesystem_tampering": false
+      }
+    }
+  ],
+  "model_runs": 0,
+  "optimizer_steps": 0,
+  "GPU_calls": 0,
+  "old_numerical_scripts_rerun": false,
+  "network_calls": 0,
+  "passed": true,
+  "finished_at": "2026-10-18T03:50:32.973944+00:00",
+  "check_count": 9
+}
