@@ -1,5 +1,20 @@
 # 第十六编：从可追溯的感知输入到多模态模型
 
+> **本批分页补充**：217108最终UI构建，8547fa五项明确作者123任务响应控制通过，后台刷新后仍加载到第3页；无真实DB写入。最后界面冻结final-source-v2，旧12项/HTTP证据按各自版本保留。分页服务42585与浏览器均结束；连接令牌文件只留忽略local-data，提交扫描不含凭据。
+
+
+> **最新续作定位（1618本地Vue/HTTP源码应用）**：2026-10-19，Goal active，父a195ed58。web_cli_v1/web_service_v1/web_workspace_v1、ui/web-v1已接入真实同库流程，复用Lab96/easy-vibe。上传图声字节/仅ID媒体、选框/声音区间、人工或配置模型候选、逐句审核、保存回执/笔记历史/当前可见范围均已落地；不要继续列为待首次实现。
+>
+> **真实验收**：5d0cc4 HTTP34项/66请求；4378e6追加11项/6请求含新bundle详情与受控睡眠父子进程停止。浏览器真实创建/上传/作者观察/r1待审→独立审核→r2支持，4c037a最终12项交互通过，ac082d最终控制台0/0；桌面/390px手机截图实看。原favicon/同view轮询重载、撤权编辑状态/恢复笔记缺陷有原文件与修复记录。不把静音音频控件检查当听核，ASR/VLM生成均0，无权重/GPU/新代理。
+>
+> **下一步独立安装**：当前仍源码依赖Lab96，基础环境Python3.13.7/Pillow12.0/jsonschema4.25.1。独立llm-evidence-assistant应依赖未改旧0.1.0.dev1轮子，统一发行依赖、包内导入/资源/许可，实际仓库外wheel安装和流程后才称独立发行通过。详见research/reading/multimodal-evidence-assistant-intake-v7.md与multimodal-evidence-assistant-web-v1.md、research/evidence-assistant-web-acceptance-v1.json。再做第8节六题/交互、全章审校正式1618/网站，不重做旧矩阵/D设计。
+>
+> **正文与范围**：仅制作状态改动，67175B/SHAd2a18c19a58f6482a86957ee5776e548f7f2f96634074c560f2132350e85e5d0；0cfa41去状态行其余字节与父完全相同，七节74小节81公式30显示10来源4图不重渲染。正式仍244+7。原旧1607不带assistant文件禁止覆盖。B音频用户听核问题仍pending、不重复问，公开前TTS再分发审核待。第17编、家族、原文、Datawhale、全书验收/完整公开全范围保持。
+>
+> **运行与同步**：24336/61240/19519/91333均终止，707b6d关闭浏览器，无待poll；控制子进程终止。最终作者QA库冻结在research/evidence-assistant-browser-v1/workspace-final，不含连接令牌。实际npm ci35包与UI构建；无主站build/正式1618/新论文或Datawhale通读。上轮本轮progress，继续私有commit/push。历史后缀12558B固定，课程前缀、日志追加。
+>
+
+
 > **最新续作定位（B原创素材与受限新资料导入）**：2026-10-19，Goal active，父21f605de。四张1200×1600原创讲义及两段本地Huihui TTS已生成，主讲18.915秒/更正13.74秒，16kHz mono PCM16。四图与仅6的90×109裁剪已视觉核对；不可再把B全部写成只有计划。完整来源/脚本/字体摘要/问题参考见material-b-v1。
 >
 > **待用户听核，其他工作继续**：音频输入工具明确不支持，已显示两WAV并发出逐句对照speech-scripts的异步问题，尚无答复。material-review-v1为pending_user_reply；不要重复问，也不能把脚本/波形/自动识别当听核。收到答复需绑定现有WAV SHA与实际核对范围。B05/06声音参考仍待；公开前还需记录系统TTS产物再分发条件，字体/引擎文件不发布。

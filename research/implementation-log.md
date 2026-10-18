@@ -3091,3 +3091,17 @@ README补ASR流程/退出码/来源与时间边界；.gitignore加114/local-data
 问题参考/输入分开，B01—04/B07可按视觉参考，B05/06声音参考待核，B08迁移作业未冒称完成。3da4e6缓存两SAPI文档、turn897只采用格式枚举/Open/Speak路径，3202b8无参GetStorageFileName探索失败不计有效API；不计整篇/整库阅读。ef09c9核项目CC BY-NC-SA与第三方说明，字体/引擎文件不提交，公开前核语音产物再分发条件。
 
 e75fe7核五源码副本、图页生成器身份，正文仅状态行更新67129B/ac18db02，其余与父完全相同；不重渲染81旧公式，正式244+7。下一步Vue本地界面/字节上传/ID媒体、依赖统一与独立安装、第8节题解交互/审校正式1618/站点；已有素材初稿/导入/D设计/旧矩阵不重做。24236与子进程终止，无待poll，音频用户问题pending但其他工作继续。两次TTS真实发生，其他无推理/权重/GPU/代理/依赖/build/browser/论文/Datawhale信用，Goal active全书范围不缩。历史后缀12558B固定、课程前缀、日志追加，持续私有同步。清单research/evidence-assistant-material-acceptance-v1.json。
+
+## 2026-10-19 — Lab114本地Vue/HTTP与浏览器闭环
+
+父a195ed58，Goal active，上轮本轮progress。先WEB_APPLICATION_CONTRACT，再复用Lab96有界loopback服务/同库Store，新增web_workspace字节上传与派生视图、仅ID媒体/库分页/历史笔记、后台固定配置模型进程；Vue前端复用旧锁与easy-vibe衍生base。npm ci35包，旧依赖/源码未改；新版界面独立构建成web-v1+SHA清单。
+
+5d0cc4首次HTTP34项/66请求通过，真实作者材料与事务/回执；配置Qwen子进程缺权重退出3，未造答案。浏览器原始上传与作者观察→3cddf1未审r1→cf7ac3显式审核→6aba09支持r2；旧r1不改。首轮favicon404和watch新数组导致媒体poll重载有before-fix现场，primitive watcher修复；原图放大/受控框选择补齐。0a013c静音播放18.915秒素材，531881区间停止观察1.23132，非听核/非样本精确播放。
+
+35adc6撤权去原图/回答并释放Blob；随后修复加载问题/草稿清理、隐藏笔记恢复与背景切标签，before-scope-fix保留。32228b最终构建成功，4c037a最终12交互检查全过、ac082d控制台0/0，桌面/手机/原图/历史笔记/音频截图实看。4378e6追加11项/6HTTP，a7f8fb完整读报告，新bundle详情与受控睡眠父子25784/7376停止通过；没有真实模型300秒超时试验。
+
+707b6d关闭浏览器，3f55fb终止最后服务91333；其他服务已终止。8f0e42停服后冻结作者QA库，SQLite integrity ok，1attempt/2note/14operation，无连接令牌。源码实际Python3.13.7/Pillow12.0/jsonschema4.25.1，独立安装尚待。README补真实启动/上传/审核/保存及中断边界；0cfa41正文仅状态变动67175B/d2a18c19，其余字节不改，旧81公式不重渲染，正式244+7无主站build。指定API文档/旧模块部分阅读不计论文或Datawhale通读。
+
+下一步统一新包/旧轮子依赖、仓库外实际安装，再第8节/六题交互/全章审校正式1618。B语音原问题pending，其他工作继续；无ASR/VLM/权重/GPU/新代理/公开部署。全书完整范围保持，持续私有同步，HANDOFF固定历史后缀/课程前缀/日志追加。清单research/evidence-assistant-web-acceptance-v1.json。
+
+收尾发现分页poll重置offset，before-pagination-fix保留原组件，仅修末页偏移/首屏刷新分离。217108新构建，8547fa明确作者123任务响应控制五项通过，真实偏移0/50/0/100/0；不写实际DB。最终源final-source-v2，旧12项证据按版本保存。897cd3控制台0/0，0e398a关闭浏览器，4321d2分页服务42585 Ctrl+C终止exit1。最初连接信息路径误放labs，f4b527已移入忽略local-data，提交前扫描实际令牌/路径不入库。
