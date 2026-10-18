@@ -2984,3 +2984,14 @@ PyTorch2.9官方CE/DDP采用段落核查，Context7部分main片段不记固定�
 00010e启动77790，74b5bc继续同live handle，4fffbf exit0九组首次全过；四次真实optimizer（1+1+2），参数/AdamW/next_step/RNG/profile逐位恢复；微批梯度差5.96e-8，32步DDIM解析oracle误差0；四请求2步sample raw保存，mixed2图8文本ref，图像不可解析且真值不可用。无全训练质量声明。1ffdab读实际日志和元数据。37f8f4另核R全覆盖选择资格反例、计划12/24k/80640与资源整数；未增加训练。旧选择规则部分R失败的条件MSE偏差用b_select_complete补资格，旧模型/检查点/九组原件不改；D16P非动态程序固定下界由独立说明纠正。
 
 b97ce7/f28fb8/03a7d3作者读完整B/D、补充和新增README。d21044核源/规格/配置、8正常tensorSHA、29链接和正文保持，PRIVATE。无预训练权重/GPU/新依赖/新独立代理/Datawhale信用。C公开模型采用/资源、正文第8节、题解交互、全章审校与正式1617仍待续；整书后续范围不缩。12全训与120验证均计划not_started，用户要求完整实验设计，不自动扩大为必须全跑。无活session/浏览器/服务。HANDOFF历史后缀和旧prefix保留，curriculum前缀新增，implementation-log仅追加。清单research/unified-b-experiment-acceptance-v1.json。
+
+
+## 2026-10-19 — Lab113完整C设计与1617实验正文
+
+父670427d69f586c62c23b6cfcd37e6cf29ae48731；初47e07c洁净，后a3be6f续同批未提交文件，goal actual active，上轮本轮均progress。C原版Janus源码78aa8ad、资产2cf2f40固定，19源/7非权重SHA，4.18GB权重仅服务端声明。d2201b读3入口77物理行含重复许可，5d65da框架仅101指定行；旧文件复读不重算，snapshot not_read原件不改，实际ledger另写。许可/候选环境/CPU至多GPU采用和恢复设计完整，未安装环境或下载模型。
+
+51f419生成98图与1446请求计划，全部not_started。d5e69c七组首次通过：资产、整数像素/PNG、矩阵/配对/分片、严格解析、三步替代CFG/cache、原生/缩图反例与分母、缺权重CLI门槛。无Janus导入/权重/optimizer/GPU。312095/ed5bf3作者随后读全运行器，发现未被七组覆盖的execute缺hashlib导入。补充先规格，另存仅导入修复的v2，941029重现旧错误并检验真实循环在替代对象下正常6条、普通错误继续、模拟OOM后1错误5缺失。v1、七组原件及失败保持，不把替代运行当Janus质量或实际OOM。代码阶段计时未完整实现，README明确当前逐请求及空CPU RSS，图码由record归档SHA覆盖。
+
+新增第8节16小节，2d5a9d/86348c读回全部，0ff800修订8.5并静态v14通过；149126B/SHA1899f7d123fcd442baa707d23aeff1404b87efd01f5860886657e45d8ef17b2e，110小节209公式59显示9表44来源。旧1—7节119106正文bytes保持。a078ff/405bf0读设计/README，5ab820/a8d3d9读计划/评价器；eff393读README补充。两输入人工看图，98全量只称程序像素检查。旧1503–1514独立审阅接收记录已关闭全部发现，不重派新代理。
+
+fb3cab核157身份绑定、12输出SHA、36链接、旧B/数据无改动；d94abc确认PRIVATE。HANDOFF/课程只加前缀，日志仅追加，历史后缀12558B保持。无新论文/Datawhale/正式页/build/browser/GPU；无活会话。下一步六完整题解、交互、全章作者审校、正式1617与网站验收；B/C/D设计已写，不默认执行B12训练/C1446请求。全书17方向/家族/原文/实际通读/首版完整验收后公开范围保持。接收清单research/unified-c-experiment-acceptance-v1.json。

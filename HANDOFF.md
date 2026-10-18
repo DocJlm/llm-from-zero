@@ -1,5 +1,15 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Lab113完整C与1617第8节）**：2026-10-19，Goal实际active。C原版Janus固定采用/输入/请求/运行/评价/资源恢复设计完成，B/C/D完整设计均已写。98张PNG、6预检+1440主请求均not_started，权重只有服务端元数据，未下载或加载。见research/unified-c-experiment-acceptance-v1.json与reading/multimodal-unified-intake-v8.md。
+>
+> **真实检查与修复**：d5e69c七组首次PASS，0模型/optimizer/GPU。作者完整读回发现v1 execute缺hashlib导入；正式入口c_runtime_v2.py，原v1与报告保留。941029重现旧NameError并以替代对象检查六条正常落盘、普通错误继续、模拟OOM后1错误5缺失，不冒称真实Janus/实际OOM。fb3cab核157身份、12输出SHA、36链接及旧B/数据不变。候选环境未安装；代码只给逐请求测量，分阶段测量留给真实实验。
+>
+> **正文与下一步**：新增8.1—8.16，作者2d5a9d/86348c完整读；8.5区分带噪目标可见范围和干净答案泄漏，0ff800读回并静态v14通过。现1—8节110小节/209公式/59显示/9表/44来源，149126B/SHA1899f7d123fcd442baa707d23aeff1404b87efd01f5860886657e45d8ef17b2e；旧119106正文bytes原样。直接续六道完整题解、机制交互、全章作者审校、正式1617/Lab113及网站验收，不重复把C/第8节列未写。用户只要求完整实验设计，不默认全跑B12训练/C1446模型请求。
+>
+> **范围与状态**：新增3入口77物理行全文含重复许可，框架文件仅指定101行；没有新论文/Datawhale信用。旧1503—1514独立审阅已完成且0未关闭项，不复派或扩大授权。上轮与本轮progress，a3be6f确认父670427d6，d94abc仓库PRIVATE，持续私有提交推送。正式仍242+7，无新build/browser/代理；无活进程。完整后续范围不缩，历史后缀12558B保持，curriculum加前缀、implementation-log只追加。
+>
+
+
 > **最新续作定位（Lab113完整B与D资源）**：2026-10-19，Goal实际active。B原创Transformer/训练/采样/恢复/选点/mixed编排已实现，B完整设计及D的B资源/并行方案完成。shared84759参数、separate339036，full/brightness_blind，12全训作业计划全not_started。详见research/unified-b-experiment-acceptance-v1.json与reading/multimodal-unified-intake-v7.md。
 >
 > **真实验证**：4fffbf九组首次全过，实际4次optimizer调用，CPU连续2步与1步磁盘恢复到2步的参数/AdamW/next_step/RNG/protocol逐位相同。B07仅四请求两步、保留全672分母；B09两图八文字ref匹配但图像不可解析，真值不可用。37f8f4补R覆盖选点资格/计划和整数资源核查，无新增训练。b_select_complete_v1.py是读者正式入口，旧select保留；D_MEMORY_CLARIFICATION解释16P非动态程序固定下界。d21044核源/配置/8正常tensor SHA/链接，故意损坏文件保留。无预训练权重/GPU/新安装。

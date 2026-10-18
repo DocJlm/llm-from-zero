@@ -2,7 +2,7 @@
 
 [合同说明](DATA_AND_EVALUATION_CLARIFICATIONS_V1.md)纠正了控制样本按seed列表序号交替亮度的措辞，并明确G的背景任务域；原合同、代码和已运行结果身份保持。
 
-本实验已有576张原创16×16小图、4032条请求、数据/评价器及七组数据检查。B原创小模型、训练/采样/恢复和显式图文编排已实现，完整B设计与D资源方案已写；九组B有限检查通过，实际只有4次optimizer调用，没有完整训练成绩。C开放模型采用、第8节及全章交付仍待续。
+本实验已有完整B/C/D设计及有限实现：数据/评价七组、B九组、C七组检查通过。B实际只有4次optimizer调用；C已固定资产与1446请求计划，未下载或运行预训练权重。完整训练和真实模型质量没有被这些检查替代。第8节已写，题解、交互、全章审校与正式接入仍待续。
 
 先读[数据与评价合同](DATA_AND_EVALUATION_V1.md)，再看[数据/评价实现](data_eval_v1.py)。数据文件的`input`是模型允许读取的内容，`target`只用于监督和评价。场景ID只作加载键，不能把它携带的属性拼进模型提示。
 
@@ -43,7 +43,7 @@ python -X utf8 labs/113-unified-multimodal/data_eval_v1.py evaluate --data labs/
 
 评价器不会替输出裁剪数值、修正大小或选择最好的一次采样。缺失结果计入分母；重复ID、陌生ID或混入另一split的记录会拒绝。结果保存逐项状态、按任务分母、G逐条件亮度分布及输入身份。全部请求失败时条件质量为null，不能伪装成0误差。
 
-解释与推导位于[1617候选正文第7节](../../research/reading/multimodal-unified-course-candidate.md)，尚未接入正式站点。此前Janus/Chameleon/Show-o/Transfusion有限机制与实际来源仍在research台账，本批不重复执行或扩大其验证信用。下一步是C开放模型采用与资源补充、第8节，再练习、交互与正式章节。
+解释与推导位于[1617候选正文第7—8节](../../research/reading/multimodal-unified-course-candidate.md)，尚未接入正式站点。此前Janus/Chameleon/Show-o/Transfusion实际阅读与有限机制仍在research台账，不重复计信用。下一步是练习、交互、全章作者审校与正式章节。
 
 ## B模型的训练、采样与恢复
 
@@ -99,6 +99,64 @@ mixed先生成两张图，每张后面用实际生成像素回答四问，文本
 
 shared配置的G和Q调用同一核心；separate配置按任务调用各自核心。两者输出格式相同，不意味着两者内部都共享参数。
 
-[D资源与恢复](D_RESOURCE_AND_RECOVERY_V1.md)给出CPU、单GPU、多GPU独立作业/推理、DDP与模型切分边界，列出全局分母、随机流、状态、计时与OOM处理。当前CLI是单进程；没有执行GPU/DDP/模型切分或云作业。D中的字节计算是结构账本，不是显存实测。C选定公开模型后还需具体资产/接口与资源补充。
+[D资源与恢复](D_RESOURCE_AND_RECOVERY_V1.md)给出CPU、单GPU、多GPU独立作业/推理、DDP与模型切分边界，列出全局分母、随机流、状态、计时与OOM处理。当前B CLI是单进程；没有执行GPU/DDP/模型切分或云作业。D中的字节计算是结构账本，不是显存实测。C的具体资产、接口及资源补充已写在[完整C设计](C_EXPERIMENT_DESIGN_V1.md)中。
 
 [16P算例校正](D_MEMORY_CLARIFICATION_V1.md)明确了动态任务与grad=None的影响：16P是假设完整参数/梯度/两个矩同时驻留的算账，不是当前程序每一步的固定内存下界。
+
+## C原版Janus的固定采用与请求
+
+读[完整C设计](C_EXPERIMENT_DESIGN_V1.md)、[源与资产清单](c-release-v1.json)、[许可及修改说明](C_THIRD_PARTY_NOTICE.md)。源码固定78aa8ad，模型资产固定2cf2f40；Q/G走公开入口，codec_R仅为VQ编码解码诊断，不冒称统一模型的重建或编辑能力。
+
+[计划清单](results/c-plan-v1/requests.jsonl)包含6预检及1440主请求（Q1152、G192、codec_R96），[输入索引](results/c-plan-v1/inputs.json)绑定98张PNG的原始16与384像素身份。所有模型job均not_started，计划器只生成原创输入与JSON：
+
+~~~powershell
+python -X utf8 labs/113-unified-multimodal/c_plan_eval_v1.py plan --output labs/113-unified-multimodal/results/my-c-plan
+~~~
+
+[C七组首轮报告](results/c-first-v1/report.json)验证19源/7非权重身份、98图整数放大与PNG读回、计划/分片/配对、严格答案解析、三步替代评分器、原生/缩图反例和缺资产门槛。没有导入Janus模型或加载权重。synthetic-controls文件使用绘图规则和真值，只检查评分器；不是模型输出。缺model.safetensors时CLI退出1是预期拒绝，不能记作完整模型运行失败或成功。
+
+作者随后在未覆盖的execute路径发现v1缺少hashlib导入。[补充说明](C_RUNTIME_ADDENDUM_V2.md)保留原件，正式入口改为[c_runtime_v2.py](c_runtime_v2.py)。[补充结果](results/c-runtime-v2/report.json)重现旧错误，并以替代模型对象检查真实请求循环：六条正常落盘、普通错误后继续、模拟OOM后保留一条错误及五条缺失。它没有导入Janus，也不表示真实模型或候选环境已验证。
+
+## C环境与本地模型准备
+
+只有决定实际运行C时才准备独立环境和权重。约4.18GB权重未由本批取得。候选使用Python3.10与[固定直接依赖](c-environment-candidate-v1.txt)，未在完整Janus上验证，安装后还需记录全部实际依赖版本与wheel构建。
+
+~~~powershell
+py -3.10 -m venv .references/c-janus-venv
+.references/c-janus-venv/Scripts/python.exe -m pip install -r labs/113-unified-multimodal/c-environment-candidate-v1.txt
+git clone --no-checkout https://github.com/deepseek-ai/Janus.git .references/c-janus-source
+git -C .references/c-janus-source checkout 78aa8ad49dfb6f97470b230e0c4258a3454f65f7
+~~~
+
+从[指定模型修订](https://huggingface.co/deepseek-ai/Janus-1.3B/tree/2cf2f4092e27d56c18860bb21ff910fb54cd77cb)取得c-release清单中的7个非权重文件及model.safetensors，保存在.references/c-janus-model，文件名保持。源码目录保留LICENSE-CODE/LICENSE-MODEL；模型使用条件由原许可说明。本适配器不会代为下载、接受账户条件或改用最新版。
+
+先做本地身份与环境核查：
+
+~~~powershell
+.references/c-janus-venv/Scripts/python.exe labs/113-unified-multimodal/c_runtime_v2.py audit --source-dir .references/c-janus-source --model-dir .references/c-janus-model --output labs/113-unified-multimodal/results/my-c-audit
+~~~
+
+若只检查非权重，可加--metadata-only，此时local_weight_verified和complete_model_ready为false，不是运行许可或全链路通过证明。实际加载还会核对missing/unexpected等键、pad/图像标记、模板与归一化。候选环境不匹配或权重缺失时停止，不在已有工作环境自动升级依赖。
+
+## C预检、分片和汇总
+
+下面示范CPU float32入口；显式使用支持bf16的GPU时改为--device cuda --dtype bfloat16，并把设备/精度差异记入结果。这里没有GPU运行成绩或显存承诺。
+
+~~~powershell
+.references/c-janus-venv/Scripts/python.exe labs/113-unified-multimodal/c_runtime_v2.py run --plan labs/113-unified-multimodal/results/my-c-plan --stage preflight --source-dir .references/c-janus-source --model-dir .references/c-janus-model --device cpu --dtype float32 --output labs/113-unified-multimodal/results/my-c-preflight
+python -X utf8 labs/113-unified-multimodal/c_plan_eval_v1.py evaluate --plan labs/113-unified-multimodal/results/my-c-plan --stage preflight --runs labs/113-unified-multimodal/results/my-c-preflight --output labs/113-unified-multimodal/results/my-c-preflight-metrics
+~~~
+
+确认来源、输出、原生图片和分母后再以--stage main运行主清单；不根据测试效果临时调提示/阈值。--rank与--world-size只把固定请求分给独立完整模型，当前每worker仍需装下整模型；不是参数并行。每worker写新目录，完成后将全部目录传给evaluate的--runs，重复ID拒绝，漏项计入全1440分母。
+
+中断后可用--job-id明确重试原计划请求，写到新目录；汇总时必须选择每个ID的一条最终记录并保留旧尝试作为审计，不能把重复尝试同时塞入评分器。未实现图码生成中途KV恢复；同seed从头重跑不是从第300码继续。
+
+每条G保存384原生PNG、float原件/越界比例、576图码及16探针。Q保留raw文字/token、模板长度与像素范围；codec_R的结果单列。原生结构和缩图模板结果分栏，人工审阅表仍待填写。实际性能、全部模型请求和候选环境都需运行后据实记录，不把请求计划或有限检查充当成绩。
+
+图码列表位于每条record.json；归档时对记录文件计算SHA，覆盖其中图码与解码设置。运行器已给PNG/raw单独SHA，尚不单独给图码列表一个摘要。归档示例：
+
+~~~powershell
+Get-ChildItem -LiteralPath 'labs/113-unified-multimodal/results/my-c-preflight' -Filter record.json -Recurse -File | Get-FileHash -Algorithm SHA256 | Export-Csv -LiteralPath 'labs/113-unified-multimodal/results/my-c-record-sha.csv' -NoTypeInformation -Encoding UTF8
+~~~
+
+当前计时与CUDA峰值字段覆盖每条请求，CPU RSS为null。C设计中的加载、视觉编码、语言解码、VQ各阶段测量是实际运行时进一步加测的项目，当前CLI没有提供分阶段实测。未运行的硬件数据保持空缺。
