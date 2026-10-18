@@ -1,6 +1,22 @@
 # 《零基础入门大模型》换机交接
 
-> **最新续作定位（2026-10-18，1615六解答/六交互/全章复读）**：Goal active。父4aa677cb99a2319af4f329b249ced0cb3b99a0c9，cb2455核开始洁净；上一轮与本轮均progress。接收research/flow-interactions-acceptance-v1.json；f3c750核PRIVATE。完整首版未完成，继续私有备份。
+> **最新续作定位（2026-10-18，1615正式页完成）**：Goal active。父497e1564198260df21adeaf08d161a8ac0dfe2f1，677feb核开始洁净；上一轮与本轮均progress。接收research/flow-formal-acceptance-v1.json。5429b5核PRIVATE，完整首版仍未完成未公开。
+>
+> **下一步1616视频生成单元**：先读research/curriculum-multimodal.md及reading/multimodal-flow-formal-v1.md，建立读者问题/采用一手来源/原创输入与完整CPU至多GPU实验合同，再实际阅读全文与采用源码。区分已完成1611视频理解和视频生成（以当前catalog实际标题/编号为准），从图像扩散/DiT/flow到时间轴/时空表示/一致性/计算预算，后续统一理解生成、多模态收束、第17编/家族/论文博客/Datawhale全范围不缩减。不能拿摘要/下载当通读；不得默认云GPU、权重/真实图集下载或全训练。1615已完成的数值/全章阅读/整页检查不无理由重跑。
+>
+> **正式1615**docs/zh-cn/course/16-multimodal/flow-matching.md139947B/SHAaa7fce2a24d9a9d67c0622ff63121bd48670978ec3c09e2fd43a322a0d62071c，候选140343B/SHAf2780dbcc4de8f192980d137c2946cb3ab24b64ac4c492ec3d9a541e070818b1原样，仅去制作注记。前置1614只增加related，130179B/SHA9b01d862f5143b36751931cf73f91036c9bf13f886be375ce700eb0980767dd6。catalog240内容+7导航，只新增本章和该related；组件/utils/data均与父相同。
+>
+> **验收**42ed9a严格781公式/99显示/8表/15来源、8节131小节/6答案/6交互；17313f正式build exit0、182.54秒，源身份稳定，大chunk提示保留。7cd0fc正式页初始化，b14153布局5组/47横滚、5b6769交互12组、6479ea阅读5组、a8ffbf搜索目录4组、16d104导航9组；全部诊断空。正文积分因子命中8.4，收藏scrollY20000刷新保持。9723bb图审疑点几何检查后，a0fd7b补全部99显示式两端可达/34宽式；93f31e补2截图，1f9e79回顶淡出完成补1组，共37有效组。
+>
+> **截图**36PNG已逐张查看，采用32：初始答案1/2/4横向偏移与回顶淡出图保留，后补3零滚动答案图、1右端图与1淡出完成图。output/playwright/flow1615-formal/screenshot-review-v1.json精确绑定。无产品CSS/正文修复、无重复旧模型检查。e259b6准备脚本的内联Python引号SyntaxError发生在写入前，改保存文件处理，不重启构建。
+>
+> **无活会话**：构建38651、布局1188、导航63181已终结；e6558c关browser flow1615formal，6349b4核preview.config.mjs/4186 PID39008后停止，f4a2b2 session9459 exit1为主动结束，5429b5确认PID/监听均无。不要重新poll已终结句柄。
+>
+> Lab111 B1249/C175/D1390及联合设计runtimefalse，实际模型/权重/GPU无新增；旧110报告109通过1失败、A13入口和UI10/30保持。Guide仍23/83已读、余60页；Multisample仍摘要，无新论文/Datawhale信用。HANDOFF历史12558B固定、implementation-log仅追加，持续私有commit/push，全首版验收后才公开仓库与Pages。
+>
+
+
+> **此前续作定位（2026-10-18，1615六解答/六交互/全章复读）**：Goal active。父4aa677cb99a2319af4f329b249ced0cb3b99a0c9，cb2455核开始洁净；上一轮与本轮均progress。接收research/flow-interactions-acceptance-v1.json；f3c750核PRIVATE。完整首版未完成，继续私有备份。
 >
 > **下一步直接正式1615接入与整页验收**：候选research/reading/multimodal-flow-course-candidate.md已完成八节131主小节、六完整答案与六FlowMatchingLab插入。先读multimodal-flow-interactions-v1.md和flow-author-review-full-v1.json；正式docs/zh-cn/course/16-multimodal/flow-matching.md仍不存在。接入去除制作注记，补相关导航/课程索引、刷新catalog、构建并对整页正文/答案/交互、搜索、书签、阅读恢复、手机/深色实际验收。已有独立组件/数值和全章作者阅读不要无理由重跑；没有16xx新代理授权。
 >

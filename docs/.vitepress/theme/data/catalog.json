@@ -13393,6 +13393,7 @@
       }
     ],
     "related": [
+      "course-flow-matching",
       "course-image-diffusion",
       "course-visual-sequences",
       "course-training-memory-lifecycle"
@@ -13530,5 +13531,112 @@
     "slug": "course/16-multimodal/diffusion-transformer",
     "link": "/zh-cn/course/16-multimodal/diffusion-transformer",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/110-diffusion-transformer/README.md"
+  },
+  {
+    "id": "course-flow-matching",
+    "title": "从噪声走向数据，速度该怎样学习",
+    "description": "从一份可手算的数组出发，理解条件路径、速度回归与整体分布的关系，再区分路径设计、数值求解和模型结构。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1615,
+    "prerequisites": [
+      {
+        "id": "course-diffusion-transformer",
+        "title": "把去噪网络换成Transformer",
+        "link": "/zh-cn/course/16-multimodal/diffusion-transformer"
+      }
+    ],
+    "related": [
+      "course-image-diffusion",
+      "course-latent-image-generation"
+    ],
+    "goals": [
+      "用具体数组区分位置、速度、步长和下一步状态",
+      "解释单个样本的条件速度怎样提供整体速度场的训练信号",
+      "区分条件直线、生成轨迹与全局最优传输",
+      "核对时间方向、参数化、采样器和函数评估次数",
+      "设计能够分别观察模型误差与数值误差的实验"
+    ],
+    "code": "labs/111-flow-matching/README.md",
+    "sources": [
+      {
+        "title": "Flow Matching for Generative Modeling",
+        "url": "https://arxiv.org/abs/2210.02747v2",
+        "version": "arXiv v2，2023-02-08；28页含附录，采用时区分符号疑点"
+      },
+      {
+        "title": "Flow Matching Guide配套连续路径实现",
+        "url": "https://github.com/facebookresearch/flow_matching/blob/11568d37f8d5a080e12aa7b5305d9c35ae07d136/flow_matching/path/affine.py",
+        "version": "固定提交11568d37；后续Guide实现，不是2023论文实验环境"
+      },
+      {
+        "title": "条件直线路径与其他时间安排",
+        "url": "https://github.com/facebookresearch/flow_matching/blob/11568d37f8d5a080e12aa7b5305d9c35ae07d136/flow_matching/path/scheduler/scheduler.py",
+        "version": "同一固定提交；CondOT、VP与导数字段"
+      },
+      {
+        "title": "Flow Straight and Fast—Rectified Flow",
+        "url": "https://arxiv.org/abs/2209.03003v1",
+        "version": "arXiv v1，2022-09-07；41页含附录，区分理想定理与作者实验"
+      },
+      {
+        "title": "Flow Matching Guide and Code",
+        "url": "https://arxiv.org/abs/2412.06264v1",
+        "version": "arXiv v1；采用第3.4.1—3.7、第4.7—4.10节与第10节，不声称83页通读"
+      },
+      {
+        "title": "Rectified Flow速度损失与蒸馏分支",
+        "url": "https://github.com/gnobitab/RectifiedFlow/blob/5a1fd4dd3ea7db764ce370a84ce35f9c8b15fde6/ImageGeneration/losses.py",
+        "version": "固定提交5a1fd4dd；配合所读配置与采样器核对"
+      },
+      {
+        "title": "Rectified Flow教师配对与再训练",
+        "url": "https://github.com/gnobitab/RectifiedFlow/blob/5a1fd4dd3ea7db764ce370a84ce35f9c8b15fde6/ImageGeneration/run_lib_reflow.py",
+        "version": "同一固定提交；离线RK45与在线20步Euler分开"
+      },
+      {
+        "title": "Scaling Rectified Flow Transformers for High-Resolution Image Synthesis",
+        "url": "https://proceedings.mlr.press/v235/esser24a.html",
+        "version": "ICML 2024，PMLR235正式28页，含补充材料；历史实验协议"
+      },
+      {
+        "title": "SD3官方微型推理参考实现",
+        "url": "https://github.com/Stability-AI/sd3-ref/blob/883b836841679d8791a5e346c861dd914fbb618d/sd3_impls.py",
+        "version": "固定提交883b8368；采用包装、CFG、潜变量格式与Euler路径"
+      },
+      {
+        "title": "SD3输入组织与MM-DiT双流结构",
+        "url": "https://github.com/Stability-AI/sd3-ref/blob/883b836841679d8791a5e346c861dd914fbb618d/mmdit.py",
+        "version": "同一固定提交，配合sd3_infer.py；仅推理参考，无训练器"
+      },
+      {
+        "title": "torchdiffeq固定与自适应求解规则",
+        "url": "https://github.com/rtqichen/torchdiffeq/blob/657943acefa826ef04c025ebeb1ff5e9d60dc268/FURTHER_DOCUMENTATION.md",
+        "version": "固定提交657943ac，自报0.2.5；采用所读求解器与明确选项"
+      },
+      {
+        "title": "Rectified Flow评测循环与样本截取",
+        "url": "https://github.com/gnobitab/RectifiedFlow/blob/5a1fd4dd3ea7db764ce370a84ce35f9c8b15fde6/ImageGeneration/run_lib.py",
+        "version": "固定提交5a1fd4dd；实际文件列表、数量与历史评测角色分开记录"
+      },
+      {
+        "title": "SD3文本包装与加载器",
+        "url": "https://github.com/Stability-AI/sd3-ref/blob/883b836841679d8791a5e346c861dd914fbb618d/other_impls.py",
+        "version": "固定提交883b8368；区分真实CLIP分词、小张量加载器与替身检查"
+      },
+      {
+        "title": "PyTorch分布式数据并行的梯度平均与no_sync",
+        "url": "https://docs.pytorch.org/docs/2.9/generated/torch.nn.parallel.DistributedDataParallel.html",
+        "version": "官方2.9文档采用条款；本章归约示例不冒充实际DDP运行"
+      },
+      {
+        "title": "PyTorch混合精度的梯度累积",
+        "url": "https://docs.pytorch.org/docs/2.9/notes/amp_examples.html#gradient-accumulation",
+        "version": "官方2.9文档采用条款；累积窗口、unscale与成功更新分开"
+      }
+    ],
+    "slug": "course/16-multimodal/flow-matching",
+    "link": "/zh-cn/course/16-multimodal/flow-matching",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/111-flow-matching/README.md"
   }
 ]

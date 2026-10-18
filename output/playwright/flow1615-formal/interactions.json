@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "mode": "path",
+      "reverseAtDataEndpoint": true
+    },
+    {
+      "mode": "average",
+      "posteriorEndpoint": true
+    },
+    {
+      "mode": "convert",
+      "nullBoundaryVisible": true
+    },
+    {
+      "mode": "coupling",
+      "straightBiasedTeacher": true
+    },
+    {
+      "mode": "solver",
+      "equalNFEAndBias": true,
+      "selectedPlot": true
+    },
+    {
+      "mode": "denominator",
+      "emptyRanks": true,
+      "failedDenominator": true
+    },
+    {
+      "mode": "path",
+      "keyboardDetails": true,
+      "completeClipboard": true
+    },
+    {
+      "mode": "average",
+      "keyboardDetails": true,
+      "completeClipboard": true
+    },
+    {
+      "mode": "convert",
+      "keyboardDetails": true,
+      "completeClipboard": true
+    },
+    {
+      "mode": "coupling",
+      "keyboardDetails": true,
+      "completeClipboard": true
+    },
+    {
+      "mode": "solver",
+      "keyboardDetails": true,
+      "completeClipboard": true
+    },
+    {
+      "mode": "denominator",
+      "keyboardDetails": true,
+      "completeClipboard": true
+    }
+  ],
+  "snapshots": {
+    "path": "- region \"位置相同，速度为什么变了\":\n  - text: 01 / 时钟 解析算例 · 无模型运行\n  - heading \"位置相同，速度为什么变了\" [level=3]\n  - paragraph: 固定四坐标端点 (2,−1,0,3) 与 (0,3,2,−1)。滑动读者时钟 s，观察它对应的路径时间 t；速度须乘 dt/ds。\n  - text: 条件路径\n  - combobox \"条件路径\":\n    - option \"线性系数\" [selected]\n    - option \"正弦 / 余弦系数\"\n  - text: 时钟关系\n  - combobox \"时钟关系\":\n    - option \"t = s\" [selected]\n    - option \"t = 1 − s\"\n    - option \"t = s²\"\n  - text: 读者时钟 s = 0.25\n  - slider \"读者时钟 s = 0.25\": \"0.25\"\n  - text: 请求步长 Δs = 0.1\n  - slider \"请求步长 Δs = 0.1\": \"0.1\"\n  - img \"第一、二坐标投影，当前位置(1.5, 0)，Euler下一点(1.3, 0.4)\": \"-0.3 2.4 x₂ x₁\"\n  - paragraph: 灰虚线：给定端点的路径；实心点：当前位置；橙色点：一步Euler；空心圈：直接代入下一时刻。坐标范围随输入变化，图只投影前两维。\n  - text: 路径时间 t / dt/ds\n  - strong: 0.25 / 1\n  - text: 实际步长 Δs\n  - strong: \"0.1\"\n  - text: 四维局部误差 L2\n  - strong: \"2.220e-16\"\n  - region \"四坐标路径数值表\":\n    - table:\n      - rowgroup:\n        - row \"坐标 当前位置 对s的速度 Euler下一点 准确下一点\":\n          - columnheader \"坐标\"\n          - columnheader \"当前位置\"\n          - columnheader \"对s的速度\"\n          - columnheader \"Euler下一点\"\n          - columnheader \"准确下一点\"\n      - rowgroup:\n        - row \"1 1.5 -2 1.3 1.3\":\n          - rowheader \"1\"\n          - cell \"1.5\"\n          - cell \"-2\"\n          - cell \"1.3\"\n          - cell \"1.3\"\n        - row \"2 0 4 0.4 0.4\":\n          - rowheader \"2\"\n          - cell \"0\"\n          - cell \"4\"\n          - cell \"0.4\"\n          - cell \"0.4\"\n        - row \"3 0.5 2 0.7 0.7\":\n          - rowheader \"3\"\n          - cell \"0.5\"\n          - cell \"2\"\n          - cell \"0.7\"\n          - cell \"0.7\"\n        - row \"4 2 -4 1.6 1.6\":\n          - rowheader \"4\"\n          - cell \"2\"\n          - cell \"-4\"\n          - cell \"1.6\"\n          - cell \"1.6\"\n  - paragraph: 接近s=1时，实际步长取请求值与剩余时间的较小者；到终点时不再前进。这是已知端点的条件路径，没有使用训练网络预测未知终点。\n  - text: 显示值经过舍入；宽表可横向滚动，完整精度见记录\n  - button \"复位本例\"\n  - button \"复制当前记录\"\n  - status\n  - group: 查看完整输入、结果与来源",
+    "average": "- region \"同一位置的两种答案，怎样取平均\":\n  - text: 02 / 标签 解析算例 · 无模型运行\n  - heading \"同一位置的两种答案，怎样取平均\" [level=3]\n  - paragraph: 两种端点配对在同一输入 x=0、t=1/2 相遇，速度标签分别是−2与+2。这里指定该输入处的条件概率，研究一次平方误差回归。\n  - text: 标签+2的概率 p = 0.75\n  - slider \"标签+2的概率 p = 0.75\": \"0.75\"\n  - text: 当前预测 a = 0\n  - slider \"当前预测 a = 0\": \"0\"\n  - text: 标签 −2 25% 标签 +2 75%\n  - button \"把预测改为条件平均\"\n  - text: 最优预测 4p−2\n  - strong: \"1\"\n  - text: 不可消除的标签方差\n  - strong: \"3\"\n  - text: 当前期望损失\n  - strong: \"4\"\n  - img \"期望损失由标签方差3与额外误差1相加\"\n  - paragraph: 共同刻度0—36；绿色段是标签方差，橙色段是预测偏离条件平均增加的损失。\n  - paragraph: 4 = 3 + 1\n  - paragraph: 最优预测不必等于任意一张卡的标签。p不为0或1时，最小损失仍为正；这一个输入处的回归例子不构成完整分布路径的证明。\n  - text: 显示值经过舍入；宽表可横向滚动，完整精度见记录\n  - button \"复位本例\"\n  - button \"复制当前记录\"\n  - status\n  - group: 查看完整输入、结果与来源",
+    "convert": "- region \"预测误差怎样变成速度误差\":\n  - text: 03 / 输出 解析算例 · 无模型运行\n  - heading \"预测误差怎样变成速度误差\" [level=3]\n  - paragraph: 固定源噪声−1与数据3。给原生输出加一个可控误差，再用相应路径的公式转成速度；观察同样大小的误差在不同时刻怎样被放大。\n  - text: 转换所用路径\n  - combobox \"转换所用路径\":\n    - option \"线性\" [selected]\n    - option \"正弦 / 余弦\"\n  - text: 原生预测对象\n  - combobox \"原生预测对象\":\n    - option \"噪声端点\" [selected]\n    - option \"数据端点\"\n    - option \"速度\"\n  - text: 时间 t = 0.25\n  - slider \"时间 t = 0.25\": \"0.25\"\n  - text: 原生输出误差 = 0.5\n  - slider \"原生输出误差 = 0.5\": \"0.5\"\n  - text: 中间位置 x 0 正确速度 4 原生预测 -0.5 转换后的速度 2 原生平方误差\n  - strong: \"0.25\"\n  - text: 所需平方误差权重\n  - strong: \"16\"\n  - text: 速度平方误差\n  - strong: \"4\"\n  - paragraph: 0.25 × 16 = 4\n  - paragraph: alpha=0.25，sigma=0.75，alpha导数=1，sigma导数=-1。这里采用已知端点标签；实际模型输出须按自己的训练目标解释。\n  - text: 显示值经过舍入；宽表可横向滚动，完整精度见记录\n  - button \"复位本例\"\n  - button \"复制当前记录\"\n  - status\n  - group: 查看完整输入、结果与来源",
+    "coupling": "- region \"线段都很直，终点却可能配错\":\n  - text: 04 / 配对 解析算例 · 无模型运行\n  - heading \"线段都很直，终点却可能配错\" [level=3]\n  - paragraph: 四个源点位于(±1,±1)，期望目标将它们全部右移3。比较固定倒序配对、这四点内的最小成本配对与一个有偏教师给定的终点。\n  - text: 端点怎样配对\n  - combobox \"端点怎样配对\":\n    - option \"固定倒序：4、3、2、1\" [selected]\n    - option \"四点批内最小平方成本\"\n    - option \"给定教师：每点右移3+b\"\n  - text: 条件线段时间 t = 0.5\n  - slider \"条件线段时间 t = 0.5\": \"0.5\"\n  - text: 给定教师偏差 b = 0.5\n  - slider \"给定教师偏差 b = 0.5\" [disabled]: \"0.5\"\n  - img \"四对条件直线，端点顺序4、3、2、1，总成本68\": 1 2 3 4 -1.4 4.3 x₂ x₁\n  - paragraph: 带编号空心点：源；方框：期望目标；橙点：本次配对终点；绿色实心点：中间位置。线段可能重合。这里画的是给定配对，不是学习后的边缘ODE。\n  - text: 四对总平方成本\n  - strong: \"68\"\n  - text: 对期望目标的最小批内成本\n  - strong: \"36\"\n  - text: 终点均值对期望的偏移\n  - strong: \"0\"\n  - paragraph: 三种设置的条件线段加速度都为0。直线不保证配对成本最低；若教师终点有偏，沿它画得再直也仍有偏。四点枚举24种排列，不声称求出了连续总体的全局OT。\n  - text: 显示值经过舍入；宽表可横向滚动，完整精度见记录\n  - button \"复位本例\"\n  - button \"复制当前记录\"\n  - status\n  - group: 查看完整输入、结果与来源",
+    "solver": "- region \"把同一个场走准，还差哪种误差\":\n  - text: 05 / 求解 解析算例 · 无模型运行\n  - heading \"把同一个场走准，还差哪种误差\" [level=3]\n  - paragraph: 准确高斯场的起点是(1,1)，真终点是(3,0)。可给第一坐标速度加常数b；三个求解器各用相同NFE，比较数值误差与场偏差。\n  - text: 每种方法的NFE\n  - combobox \"每种方法的NFE\":\n    - option \"4\"\n    - option \"8\"\n    - option \"16\" [selected]\n    - option \"32\"\n    - option \"64\"\n    - option \"128\"\n  - text: 第一坐标速度偏差 b = 0\n  - slider \"第一坐标速度偏差 b = 0\": \"0\"\n  - text: 图中观察的方法\n  - combobox \"图中观察的方法\":\n    - option \"Euler\" [selected]\n    - option \"显式中点\"\n    - option \"RK4 · 3/8规则\"\n  - img \"高斯轨迹；euler终点(2.9227, -0.0773)，同场误差0.10931，总误差0.10931\": 0.7 3.4 x₂ x₁\n  - paragraph: 灰虚线 / 空心圈：无偏准确场；绿线 / 实心点：加入b后的准确场；橙线 / 小点：数值轨迹。b=0时两条准确轨迹重合。坐标范围会随输入变化。\n  - region \"相同NFE求解器误差表\":\n    - table:\n      - rowgroup:\n        - row \"方法 步数 实际NFE 对加偏场误差 对原真值总误差\":\n          - columnheader \"方法\"\n          - columnheader \"步数\"\n          - columnheader \"实际NFE\"\n          - columnheader \"对加偏场误差\"\n          - columnheader \"对原真值总误差\"\n      - rowgroup:\n        - row \"euler 16 16 0.10931 0.10931\":\n          - rowheader \"euler\"\n          - cell \"16\"\n          - cell \"16\"\n          - cell \"0.10931\"\n          - cell \"0.10931\"\n        - row \"midpoint 8 16 0.00038 0.00038\":\n          - rowheader \"midpoint\"\n          - cell \"8\"\n          - cell \"16\"\n          - cell \"0.00038\"\n          - cell \"0.00038\"\n        - row \"rk4 4 16 8.939e-5 8.939e-5\":\n          - rowheader \"rk4\"\n          - cell \"4\"\n          - cell \"16\"\n          - cell \"8.939e-5\"\n          - cell \"8.939e-5\"\n  - text: 三方法合计场调用\n  - strong: \"48\"\n  - text: 给定场偏差造成的终点误差\n  - strong: \"0\"\n  - paragraph: 这是解析速度的计算，b是人为偏差，不是训练曲线。增加求解预算不会自动消除场偏差；完整记录中的误差向量可以相加，L2长度一般不能相加。\n  - text: 显示值经过舍入；宽表可横向滚动，完整精度见记录\n  - button \"复位本例\"\n  - button \"复制当前记录\"\n  - status\n  - group: 查看完整输入、结果与来源",
+    "denominator": "- region \"分给几张卡，题目都应保持相同\":\n  - text: 06 / 分母 解析算例 · 无模型运行\n  - heading \"分给几张卡，题目都应保持相同\" [level=3]\n  - paragraph: 给定标量预测θ=1，标签 yᵢ=i mod 3−1，权重wᵢ交替为1、4。第i条有效记录循环分到i mod W号rank，比较全批梯度与按W/B缩放后的平均。\n  - text: rank数 W\n  - combobox \"rank数 W\":\n    - option \"1\"\n    - option \"2\"\n    - option \"4\" [selected]\n    - option \"8\"\n  - text: 每rank微批容量\n  - combobox \"每rank微批容量\":\n    - option \"4\"\n    - option \"8\" [selected]\n    - option \"16\"\n  - text: 全局有效样本 B = 53\n  - slider \"全局有效样本 B = 53\": \"53\"\n  - text: rank 0 · 14条 2.2642 已乘 W/B 的梯度 rank 1 · 13条 7.8491 已乘 W/B 的梯度 rank 2 · 13条 1.8113 已乘 W/B 的梯度 rank 3 · 13条 8.4528 已乘 W/B 的梯度 全批平均梯度\n  - strong: \"5.09434\"\n  - text: rank梯度再平均\n  - strong: \"5.09434\"\n  - text: 误用权重和作分母\n  - strong: \"2.06107\"\n  - paragraph: 4 rank × 8 容量 × 2 累积轮 = 64槽；11槽不计入有效分母53。\n  - paragraph: 这里用算术模拟rank平均，没有运行DDP。空rank仍参与平均，贡献为0；把分母换成权重和会改变目标，而不是修复尾批。\n  - heading \"生成评测：计划32个槽，失败留在哪里\" [level=4]\n  - text: 返回有效输出 = 24\n  - slider \"返回有效输出 = 24\": \"24\"\n  - text: 其中满足条件 = 20\n  - slider \"其中满足条件 = 20\": \"20\"\n  - text: 计划槽中的成功率\n  - strong: 62.5%\n  - text: 有效返回中的成功率\n  - strong: 83.33%\n  - text: 失败或缺失槽\n  - strong: \"8\"\n  - paragraph: 改变“返回有效输出”时，成功数最多保持到新的有效数；这是题目计数，不是模型成绩。全部失败时有效子集比例未定义，计划成功率仍为0%。\n  - text: 显示值经过舍入；宽表可横向滚动，完整精度见记录\n  - button \"复位本例\"\n  - button \"复制当前记录\"\n  - status\n  - group: 查看完整输入、结果与来源"
+  },
+  "diagnostics": {
+    "errors": [],
+    "console": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  "scope": "integration actions on the formal page; does not rerun old numeric or full fixture matrix",
+  "cli_exit_code": 0
+}

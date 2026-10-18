@@ -10,6 +10,7 @@ prerequisites:
     title: 怎样在潜空间按条件生成图片
     link: /zh-cn/course/16-multimodal/latent-image-generation
 related:
+  - course-flow-matching
   - course-image-diffusion
   - course-visual-sequences
   - course-training-memory-lifecycle
