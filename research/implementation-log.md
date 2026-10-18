@@ -2909,3 +2909,14 @@ E首轮ac8b13报告序列化失败原样保留；f36671仅JSON标量编码修正
 Goal状态说明：本轮get_goal两次实际返回blocked，用户已要求继续，制作已实际推进；现有状态接口不提供resume，不能把旧前缀的active当作当前状态，也没有重新标blocked/paused/complete。私有备份继续，尚未公开。浏览器PID5380与4187预览均已关闭，无待poll会话。
 
 实验及交互104个非README文件与父版本一致，README仅更新入口和状态。环境安装示例未实际新建安装。首次失败及限定复核不覆盖原件，stdout/stderr按原字节保存。正式页与Lab阅读页构建后未再变更；发布仍等待完整首版。
+
+
+## 2026-10-18：1617启动、Janus通读与候选前两节
+
+2026-10-18续作：正式1616之后开始1617统一理解与生成。Janus 2410.13848v1全部24页文字/页图实际阅读；原版78aa8ad49dfb6f97470b230e0c4258a3454f65f7源码/README/许可13文件1860物理行全文读（含重复许可与示例，不称独立行）。候选第1—2节16小节已写、作者读回，25公式/10显示/2表/5来源严格检查通过。246672标准库核印刷数字与原创算例：GQA 48.7→59.1约21.36%而非v1正文30%；粗表示最佳均值MSE1/4、原件身份上界1/2；合并词表损失分解成立。没有上游模型、权重、训练或GPU。 详见research/unified-janus-intake-acceptance-v1.json与reading/multimodal-unified-intake-v1.md。
+
+下一步直接读Chameleon固定原论文与公开功能边界，补共享离散序列；再核Janus模型配置/tokenizer修复与必要VQ/模板，接Show-o/Transfusion混合目标、训练/评价/完整Lab113设计、题解交互及正式1617。已缓存但未读Janus VQ/SigLIP/conversation不计阅读。JanusFlow/Pro、BAGEL、Emu3仍仅各自注明的发现范围。完整章尚未完成；统一单元之后继续证据综合项目/多模态收束、第17编、家族、原文、Datawhale与最终全书公开，不缩范围。
+
+本轮get_goal已确认active，上一轮5147b5f2与本轮均progress。初7cbe3b确认洁净。主站仍242内容+7导航，未创建正式1617或Lab113实现，没有全站重建、浏览器或新代理信用。本轮没有新Datawhale通读，已有start-mllm第三章疑点只复用。73d39f核仓库PRIVATE，无公开部署、无活会话待poll。
+
+本批使用PDF技能，已有Poppler与PyMuPDF。原论文、源文件和页图仅缓存.references；源许可分别记录。README/许可合并输出的201-token截断缺口已82b303补读，其他读取范围按台账记录。没有将摘要/发现或下载计正文通读。候选补明教师强制与delta记号，主站和旧实验文件保持。
