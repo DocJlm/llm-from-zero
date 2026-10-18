@@ -3081,3 +3081,13 @@ abd667核首次源副本、旧六节/旧1607保持。下一步B素材/Whisper派
 a822c8与7543f2限定阅读原生load_model/transcribe/log_mel采用范围，Context7 main仅定位，采用固定commit源；没有整库/论文/Datawhale新增信用。9f541b已有asr依赖/Pillow12.3/jsonschema4.26，whisper未安装，固定源导入身份实际核，不安装。25097f完整读ASRWorkspace/CLI，正文仅改状态行；ad73fc核11源副本、18上游身份、去状态行后全文不变，当前67087B/b8fec5bc。公式不重跑，前静态v5保持历史身份。
 
 README补ASR流程/退出码/来源与时间边界；.gitignore加114/local-data。下一步B原创图声/核对、受限新素材导入、新Vue/独立安装、第8节题解交互、全章审校正式1618/站点；D设计已完成不重写。全书后续保持，Goal active。11199和所有子进程结束，无活句柄，无新代理/依赖/权重/推理/GPU/TTS/核听/build/browser；正式244+7。历史后缀12558B固定、课程前缀、日志追加，持续私有commit/push。清单research/evidence-assistant-asr-acceptance-v1.json。
+
+## 2026-10-19 — B原创图声素材与新资料受限导入
+
+父21f605de，82bdbf核工作区/前计划，上轮本轮progress。7da9f7核本地Huihui声音，66a50c新路径护栏，先MATERIAL_B_CONTRACT后生成/导入。45ae54四张1200×1600图页，图像工具逐张视觉核对12/9/6、十二题分类、Q08更正及图内指令对照；1549a0核90×109裁剪只含6。62cf41实际本地SAPI TTS生成主讲/更正，494530核18.915/13.74秒、PCM16mono16kHz及真实SHA，无麦克风/网络。音频工具返回不支持输入，已显示两WAV并异步请用户对照脚本听核，尚无回复；不可标已听或把脚本当参考转写。
+
+通用import_bundle_v1先校验字节/身份/来源/唯一ID/边界容量，再新建目录，精确PNG裁剪/WAV样本切片；独立字节API用于未来上传，CLI路径只属于本地操作者。494530初导6源8view/cat0ed362a0；首次矩阵前加写出路径guard与build运行身份，旧目录保留，新catalog一致。344daf启动24236，80058c终止exit0首轮31全过，af02a6读全报告：独立像素/样本对照、原件不改、拒绝路径/重复ID/边界/坏摘要/旧目录/透明图/超限；真实新中文图Qwen预处理538token→作者候选→未审核笔记。无ASR/VLM答案。
+
+问题参考/输入分开，B01—04/B07可按视觉参考，B05/06声音参考待核，B08迁移作业未冒称完成。3da4e6缓存两SAPI文档、turn897只采用格式枚举/Open/Speak路径，3202b8无参GetStorageFileName探索失败不计有效API；不计整篇/整库阅读。ef09c9核项目CC BY-NC-SA与第三方说明，字体/引擎文件不提交，公开前核语音产物再分发条件。
+
+e75fe7核五源码副本、图页生成器身份，正文仅状态行更新67129B/ac18db02，其余与父完全相同；不重渲染81旧公式，正式244+7。下一步Vue本地界面/字节上传/ID媒体、依赖统一与独立安装、第8节题解交互/审校正式1618/站点；已有素材初稿/导入/D设计/旧矩阵不重做。24236与子进程终止，无待poll，音频用户问题pending但其他工作继续。两次TTS真实发生，其他无推理/权重/GPU/代理/依赖/build/browser/论文/Datawhale信用，Goal active全书范围不缩。历史后缀12558B固定、课程前缀、日志追加，持续私有同步。清单research/evidence-assistant-material-acceptance-v1.json。

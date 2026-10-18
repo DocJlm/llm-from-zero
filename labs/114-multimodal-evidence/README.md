@@ -1,6 +1,6 @@
 # Lab114：让图像和声音证据回到原件
 
-本目录在制作1618综合项目。A层身份/定位、材料包/候选机械核查、接入Lab96同库的持久审核/保存/回执、固定Qwen图像直入适配和原生Whisper派生证据接入已实现；CPU至多GPU完整实验设计已写明。可安装新版界面、B原创素材、第8节和网站验收仍待。既有检查保持；新增ASR前端与证据链37项通过。完整权重推理没有执行，这些不是OCR/ASR成绩或完整助手验收。
+本目录在制作1618综合项目。身份/定位、材料包/候选、同库审核/保存、Qwen与Whisper适配、受限新素材导入均已实现；CPU至多GPU完整实验设计已写明。B原创讲义与TTS语音已生成，讲义已视觉核对，语音听核/时间参考仍待。可安装新版界面、第8节和网站验收继续制作。既有检查保持，新素材导入/源流程31项通过；完整权重推理没有执行，不称模型成绩或完整助手验收。
 
 完整方案为[1618制作设计](../../research/reading/multimodal-evidence-assistant-intake-design-v1.md)；冻结合同的旧文档指针由[路径勘正](CONTRACT_PATH_CLARIFICATION_V1.md)说明，原合同和运行身份保持。
 
@@ -151,4 +151,36 @@ preflight输出实际prompt、messages、inputs.npz和report.json。报告中给
 
 运行期间换版/撤权仍可归档原答，但不创建可用派生。已创建派生随原件变成历史/撤权；历史原答可回看，重新准备当前包须核当前源，撤权后原答、派生及相关回执内容隐藏。
 
-[首轮37项](results/asr-first-v1/report.json)核真实原生前端、PCM整数对照、NPZ产物、同库原答→派生→材料包→引用→未审核笔记、来源篡改/错窗口/未知run拒绝、旧schema兼容、坏JSON/UTF8/空结果/错语言、换版/撤权、实际CLI和Qwen读取新派生文字。所有转写结果均标为asr_control作者输入；真实CLI缺权重按失败归档，没有执行ASR识别或VLM生成。B原创语音、核听和独立安装版仍待制作。
+[首轮37项](results/asr-first-v1/report.json)核真实原生前端、PCM整数对照、NPZ产物、同库原答→派生→材料包→引用→未审核笔记、来源篡改/错窗口/未知run拒绝、旧schema兼容、坏JSON/UTF8/空结果/错语言、换版/撤权、实际CLI和Qwen读取新派生文字。所有转写结果均标为asr_control作者输入；真实CLI缺权重按失败归档，没有执行ASR识别或VLM生成。B原创语音现已另行生成，核听和独立安装版仍待。
+
+## 原创B素材与自己的资料
+
+[B素材目录](material-b-v1/)包含三张“分母”讲义及一张图内指令对照页，两段本地Huihui TTS讲解。全部数字是作者设定的教学例子。speech-scripts.json是生成输入，不是已核听的转写；实际音频为18.915秒/13.74秒，格式与信号已检查，听核/词时间仍未完成。material-review-v1.json记录视觉核对和当前听核状态；questions-reference-v1.json把作者评审规则与模型输入分开，B05/B06仍待语音参考。
+
+可使用现成results/material-b-bundle-v1（6源/8视图），目录身份为0ed362a05cffc429233db2ab72a0c29463fbb8b043d252cfb1c644ab5dc38920。B1-number只有数字6，没有表头或分母；B5-first-second严格取首16000样本，不声称它恰好对应某个词。完整B资料由通用导入器生成，没有为这些ID写死处理分支。
+
+用自己的新PNG或WAV时，创建下列请求，路径相对请求文件；SHA替换为读者明确选定原件的实际摘要，provenance写来源和使用说明。图像要求单帧RGB PNG；声音要求单声道PCM16 WAV，ASR另要求16kHz。读取失败、透明图、超限或越界会拒绝，不自动转换后假装原件未变。
+
+~~~json
+{
+  "schema": "lab114.import.v1",
+  "assets": [{
+    "asset_id": "MyPage",
+    "kind": "image",
+    "path": "my-page.png",
+    "expected_sha256": "替换为实际SHA256",
+    "provenance": "我自己制作的学习笔记"
+  }],
+  "views": [{"view_id": "MyPage-full", "source_id": "MyPage", "selector": {"kind": "full"}}]
+}
+~~~
+
+~~~powershell
+python -X utf8 labs/114-multimodal-evidence/import_bundle_v1.py --request my-import.json --output labs/114-multimodal-evidence/local-data/my-bundle
+~~~
+
+输出目录必须是新的；原文件不动。读取build.json中的catalog_sha256，再用workspace_cli_v3.py adopt登记采用，之后prepare可选择新view_id。导入并不自动改变当前工作库；本地操作者选择文件的动作与模型候选严格分开。程序化上传可以调用make_bundle(字节资产列表, 视图列表)，不传磁盘路径；浏览器接口尚待接入，不应把本地CLI路径参数暴露给模型或远程客户端。
+
+需要裁剪时，selector使用整数像素box或半开sample_frame区间；导入器只做精确裁剪，不隐含缩放/重采样。源asset/view ID由英文字母开头，只含字母、数字、下划线或短横线，最长32字符；原件的SHA与变换一起登记。限制为16源/64视图、单件20MiB/总64MiB、图片4M像素、音频480000帧。自己的材料放local-data可避免误随仓库备份提交。
+
+[31项导入检查](results/import-first-v1/report.json)包含独立逐像素/样本对照、原件不变、坏摘要/重复ID/路径/边界/已有目录拒绝，以及新中文讲义→实际Qwen处理器→作者候选→未审核笔记的同库流程。新图预处理为538token、1图，未运行VLM生成；TTS合成不是ASR识别，也不是音频已经听核的证明。

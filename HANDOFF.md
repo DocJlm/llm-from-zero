@@ -1,5 +1,19 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（B原创素材与受限新资料导入）**：2026-10-19，Goal active，父21f605de。四张1200×1600原创讲义及两段本地Huihui TTS已生成，主讲18.915秒/更正13.74秒，16kHz mono PCM16。四图与仅6的90×109裁剪已视觉核对；不可再把B全部写成只有计划。完整来源/脚本/字体摘要/问题参考见material-b-v1。
+>
+> **待用户听核，其他工作继续**：音频输入工具明确不支持，已显示两WAV并发出逐句对照speech-scripts的异步问题，尚无答复。material-review-v1为pending_user_reply；不要重复问，也不能把脚本/波形/自动识别当听核。收到答复需绑定现有WAV SHA与实际核对范围。B05/06声音参考仍待；公开前还需记录系统TTS产物再分发条件，字体/引擎文件不发布。
+>
+> **已完成导入**：import_bundle_v1提供操作者字节API/本地CLI，先核SHA/来源/ID/解码/容量再新建目录；精确像素裁剪/样本切片，无隐含缩放/重采样。模型/浏览器不得借CLI路径读取任意磁盘。B包6源8view，catalog SHA0ed362a05cffc429233db2ab72a0c29463fbb8b043d252cfb1c644ab5dc38920。80058c首轮31项全过，24236终止；新中文图实际Qwen预处理538token，作者候选→unreviewed笔记，非模型答案。
+>
+> **正文与证据**：e75fe7核五首次源副本、图页生成器身份与仅状态行变化；当前67129B/SHAac18db027e517d5daecf03615acbc56f82cab73bdc853293d58eecbdb217e579。七节74小节81公式30显示10来源4图不变，不重渲染旧公式；正式站244+7。详情assistant-material-v1、assistant-intake-v6、research/evidence-assistant-material-acceptance-v1.json。
+>
+> **直接继续**：基于旧Lab96/easy-vibe实现新Vue本地界面，上传字节/仅ID回看媒体；统一依赖和脱离源码安装；第8节六题/交互、全章审校正式1618/网站。B初稿与导入已做，D设计与旧A/packet/持久/Qwen/ASR矩阵不要重做。当前业务入口仍workspace_cli_v3/model_cli_v3/asr_cli_v1，独立包未验收。
+>
+> **状态与全范围**：24236及子进程终止，无待poll；用户听核问题仍pending，上轮本轮progress，非整体阻塞。本轮有两次实际TTS产物，无ASR/VLM推理/权重/GPU/新代理/依赖/build/browser/论文或Datawhale信用。第17编、家族、原文、Datawhale、整书验收与完整公开范围保持；继续私有同步。历史后缀12558B固定，课程前缀，日志追加。
+>
+
+
 > **最新续作定位（Lab114原生ASR派生接入）**：2026-10-19，Goal active，父7a35e309。ASR适配与同库派生证据链已实现，不再列待首次实现。当前统一入口workspace_cli_v3.py/model_cli_v3.py/asr_cli_v1.py；Qwen仍qwen_adapter_v2，原生Whisper用whisper_adapter_v1。持久层workspace_v3→workspace_model_v2→workspace_asr_v1，packet_v4兼容旧v1，含ASR包用v2。
 >
 > **真实检查**：764c36首轮37项全过，11199终止exit0。真实PCM整数对照、原生log-Mel/NPZ、转写原答→登记派生→包→引用原窗口→unreviewed笔记、篡改/旧schema/坏结果/换版/撤权、五个实际CLI。1秒view=16000样本，原窗[8000,24000)，前端80×3100；Qwen-v3读作者派生318token。全部转写文字为asr_control；完整ASR/VLM未执行，缺tiny.pt真实归档失败并幂等查询，没有权重下载。
