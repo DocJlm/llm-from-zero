@@ -1,0 +1,39 @@
+### Result
+{"passed":true,"checks":["readable contained SVG text light path","readable contained SVG text light coupling","readable contained SVG text light solver","readable contained SVG text dark solver"],"labels":[{"theme":"light","mode":"path","rows":[{"text":"-0.3","x":52,"y":222.2611083984375,"w":52.76134490966797,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"2.4","x":418.4099426269531,"y":222.2611083984375,"w":40.9969482421875,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"x₂","x":8,"y":7.261102199554443,"w":26.393362045288086,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"x₁","x":475.0000305175781,"y":198.26109313964844,"w":26.393362045288086,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118}]},{"theme":"light","mode":"coupling","rows":[{"text":"1","x":66.92982482910156,"y":157.40924072265625,"w":13.196681022644043,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"2","x":209.38595581054688,"y":157.40924072265625,"w":13.196681022644043,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"3","x":66.92982482910156,"y":21.11295509338379,"w":13.196681022644043,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"4","x":209.38595581054688,"y":21.11295509338379,"w":14.6178617477417,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"-1.4","x":52,"y":222.2611083984375,"w":54.186492919921875,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"4.3","x":418.4099426269531,"y":222.2611083984375,"w":39.59004211425781,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"x₂","x":8,"y":7.261102199554443,"w":26.393362045288086,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"x₁","x":475.0000305175781,"y":198.26109313964844,"w":26.393362045288086,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118}]},{"theme":"light","mode":"solver","rows":[{"text":"0.7","x":52,"y":222.2611083984375,"w":39.59004211425781,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"3.4","x":418.4099426269531,"y":222.2611083984375,"w":40.9969482421875,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"x₂","x":8,"y":7.261102199554443,"w":26.393362045288086,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"x₁","x":475.0000305175781,"y":198.26109313964844,"w":26.393362045288086,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118}]},{"theme":"dark","mode":"solver","rows":[{"text":"0.7","x":52,"y":222.2611083984375,"w":39.59004211425781,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"3.4","x":418.4099426269531,"y":222.2611083984375,"w":40.9969482421875,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"x₂","x":8,"y":7.261102199554443,"w":26.393362045288086,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118},{"text":"x₁","x":475.0000305175781,"y":198.26109313964844,"w":26.393362045288086,"h":29.2357234954834,"font":24,"effectiveFont":14.870588235294118}]}],"screenshots":["v2-mobile-path.png","v2-mobile-coupling.png","v2-mobile-solver.png","mobile-viewport-v2.png","v2-dark-390-solver.png"],"diagnostics":{"errors":[],"warnings":[],"failed":[]},"scope":"targeted mobile font correction only; previous controls and numeric tests not rerun"}
+### Ran Playwright code
+```js
+await (async page => {
+  const checks=[],screenshots=[],labels=[],modes=['path','coupling','solver'];
+  const w=m=>page.locator('[data-flow-mode="'+m+'"]'),assert=(v,m)=>{if(!v)throw Error(m)};
+  let style;
+  const measure=async(theme,mode)=>{
+    const rows=await w(mode).locator('svg text').evaluateAll(nodes=>nodes.map(e=>{const b=e.getBBox(),svg=e.ownerSVGElement,ratio=svg.getBoundingClientRect().width/510;return {text:e.textContent,x:b.x,y:b.y,w:b.width,h:b.height,font:parseFloat(getComputedStyle(e).fontSize),effectiveFont:parseFloat(getComputedStyle(e).fontSize)*ratio}}));
+    assert(rows.every(r=>r.font===24&&r.effectiveFont>=14&&r.x>=0&&r.y>=0&&r.x+r.w<=510&&r.y+r.h<=260),'readable contained labels '+theme+' '+mode);
+    labels.push({theme,mode,rows});checks.push('readable contained SVG text '+theme+' '+mode);
+  };
+  try{
+    await page.setViewportSize({width:390,height:3800});
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.flow-lab svg text')).fontSize==='24px');
+    style=await page.addStyleTag({content:'.VPNav{visibility:hidden!important}'});
+    for(const mode of modes){
+      await measure('light',mode);const file='v2-mobile-'+mode+'.png';await w(mode).screenshot({path:'output/playwright/flow1615/'+file,scale:'css'});screenshots.push(file);
+    }
+    await style.evaluate(e=>e.remove());style=null;await page.setViewportSize({width:390,height:844});
+    await w('path').scrollIntoViewIfNeeded();await page.screenshot({path:'output/playwright/flow1615/mobile-viewport-v2.png',scale:'css'});screenshots.push('mobile-viewport-v2.png');
+    await page.setViewportSize({width:1440,height:1000});await page.getByRole('switch',{name:'Switch to dark theme',exact:true}).click();
+    await page.setViewportSize({width:390,height:3800});style=await page.addStyleTag({content:'.VPNav{visibility:hidden!important}'});
+    await measure('dark','solver');await w('solver').screenshot({path:'output/playwright/flow1615/v2-dark-390-solver.png',scale:'css'});screenshots.push('v2-dark-390-solver.png');
+    await style.evaluate(e=>e.remove());style=null;await page.setViewportSize({width:1440,height:1000});
+    await page.getByRole('switch',{name:'Switch to light theme',exact:true}).click();
+    const root=await page.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert(root.width===root.scroll,'root no overflow');
+    assert(!page.flowQA.errors.length&&!page.flowQA.warnings.length&&!page.flowQA.failed.length,'runtime diagnostics');
+    return {passed:true,checks,labels,screenshots,diagnostics:page.flowQA,scope:'targeted mobile font correction only; previous controls and numeric tests not rerun'};
+  }catch(error){return {passed:false,checks,error:String(error),labels,screenshots,diagnostics:page.flowQA}}
+  finally{if(style)await style.evaluate(e=>e.remove())}
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:5186/
+- Page Title: 把路径与误差放到同一张纸上 | Flow Matching · 本地交互
+

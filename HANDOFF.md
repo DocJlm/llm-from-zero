@@ -1,6 +1,22 @@
 # 《零基础入门大模型》换机交接
 
-> **最新续作定位（2026-10-18，1615八节与A读者入口）**：Goal active。父18ea0165078e98c29b31b4645165ecbeaa21e50f，4f80f3确认上轮四个新入口文件已成功落盘；上一轮与本轮均progress。接收research/flow-section8-acceptance-v1.json。13b761核PRIVATE；完整首版未完成，继续私有备份。
+> **最新续作定位（2026-10-18，1615六解答/六交互/全章复读）**：Goal active。父4aa677cb99a2319af4f329b249ced0cb3b99a0c9，cb2455核开始洁净；上一轮与本轮均progress。接收research/flow-interactions-acceptance-v1.json；f3c750核PRIVATE。完整首版未完成，继续私有备份。
+>
+> **下一步直接正式1615接入与整页验收**：候选research/reading/multimodal-flow-course-candidate.md已完成八节131主小节、六完整答案与六FlowMatchingLab插入。先读multimodal-flow-interactions-v1.md和flow-author-review-full-v1.json；正式docs/zh-cn/course/16-multimodal/flow-matching.md仍不存在。接入去除制作注记，补相关导航/课程索引、刷新catalog、构建并对整页正文/答案/交互、搜索、书签、阅读恢复、手机/深色实际验收。已有独立组件/数值和全章作者阅读不要无理由重跑；没有16xx新代理授权。
+>
+> **最终候选**140343B/SHAf2780dbcc4de8f192980d137c2946cb3ab24b64ac4c492ec3d9a541e070818b1；83312a严格781公式/99显示/8表/15来源，SFC无错。前八节除六组件插入和4.16一处“分母→比较对象”修正外原119641bytes可逆恢复。三个correction/status JSON保留首版静态身份链。FlowMatchingLab.vue28369B/SHAda37eb5d0d669ad5a3d11980f5e851d3c3e6f5b6d5ac6f64174d7cd1314ba860，utils10706B/SHA5d2a25573d2db5988908b602072d5864cd28948e5dc55d68a775441910aeba81；data五份旧证据身份只读。
+>
+> **实际检查**02b733新Node10/10；cf1759真实控件24过后CRLF逐字符断言失败，cb251a诊断LF→Windows CRLF且完整JSON同，e8d82c只补六复制/键盘记录项通过。无产品计算修正，旧24不重跑。104622布局11项通过；17PNG全看后移动SVG字16→24，aeda7b补4项实际14.87px/包含边界，5新PNG全看。总22查看、最终17选用清单output/playwright/flow1615/screenshot-review-v1.json。指定浅/深对比5.30/9.13，非全站认证。错误/警告/请求失败在有效fixture测试内全空。
+>
+> **作者全文审阅完成**1—2节44b666/30a34b，3—4节d4adfe/1a3c55，5—6节a64b6c/6bf097，7—8节96caa6/78568c；六题7a552d/4b208a，前言及修正f3c750。不是独立代理。4.16旧句不能共用分母不准确，两指标可共用样本数；4322b7改为必须分别选择比较对象。其余旧正文保持。
+>
+> **构建/进程**58fcbc v1 exit0/194.37秒，fedd25最终v2 exit0/170.48秒，源身份各稳定，大chunk原提示保留；均是现有239+7兼容，不是正式1615全页。9459f3初次PS引号失败与浏览器404/重载错误保持；6dc01c保存脚本建fixture后正常。975665关本次browser flow1615；7481b1核PID9636是5186/本fixture后停止，388dd4 session3249 exit1为主动终止。20654、46832、18274、80008均已终结，无待poll会话。
+>
+> B/C/D模型、GPU、生成、质量仍not_started/null/runtimefalse，旧110报告未重跑，A13入口检查保留。无新增论文/源码整读或Datawhale信用；Guide仍23/83页、余60页，Multisample摘要边界不变。HANDOFF历史12558B固定、implementation-log仅追加。全17方向/家族/原文/Datawhale与最终首版公开范围不缩减。
+>
+
+
+> **此前续作定位（2026-10-18，1615八节与A读者入口）**：Goal active。父18ea0165078e98c29b31b4645165ecbeaa21e50f，4f80f3确认上轮四个新入口文件已成功落盘；上一轮与本轮均progress。接收research/flow-section8-acceptance-v1.json。13b761核PRIVATE；完整首版未完成，继续私有备份。
 >
 > **下一步直接六份完整解答和六项机制交互**：读research/reading/multimodal-flow-course-candidate.md、multimodal-flow-section8-v1.md、labs/111-flow-matching/A_GUIDE_V1.md；练习合同在multimodal-flow-intake-v1.md。围绕时间/条件平均/参数化/准确高斯与等NFE/配对蒸馏/分母与资源完成解答、交互，再全章作者复读、正式1615接入/静态/构建/整页浏览器。不要重做已过A入口或旧Lab检查，不默认启动完整训练、权重/图集下载、模型生成或云GPU。
 >
