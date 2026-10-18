@@ -1,5 +1,15 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（1617第7节与Lab113数据评价）**：2026-10-18，Goal实际active。第7节16小节完成，现1—7节94小节、202公式/57显示/7表/40来源，130255B/SHA d9d83a536160eb4d4ea0e86632b69b76f2a2318418ba34bbac347f94593fc43c；旧正文97148B保持。91ef8c/80d55b作者读全新节，a1aec2修订读回与静态v11通过。见research/unified-training-evaluation-acceptance-v1.json与reading/multimodal-unified-intake-v6.md。
+>
+> **Lab113实际成果**：576原创小图、4032任务（train2688/validation672/test672），数据/评价器可执行。77df3f首轮七组CPU检查通过：独立像素重建/隔离、表示上界、四任务oracle与复制编辑反例、覆盖/拒绝、条件组、标量归约/采样权重。04ead3核身份和保存结果：oracle672全对、复制输入E96全失败，均为标签控制，不是模型。原规格“seed奇偶”用单独说明纠正为列表序号奇偶，原件不改。无模型/权重/optimizer/GPU/新依赖。
+>
+> **直接继续**：完整B小模型/共享与表示对照/训练采样CLI/恢复与选点，C公开模型采用和作业，D CPU至多GPU资源/归约/恢复；补交错输出协议评价、第8节、题解交互、全章作者审校和正式1617。数据/评分不等完整Lab，不再重做已读四论文及本批七组。后续证据综合项目、多模态收束、第17编、家族、原文、Datawhale、全书验收与最终公开全范围保留。
+>
+> **状态与保留**：上轮与本轮均progress；当前get_goal active，旧blocked前缀是历史。04ead3仓库PRIVATE，持续提交推送，完整首版前不公开。正式242+7，无新build/browser/代理/Datawhale信用，无活进程。HANDOFF历史后缀12558B保持，curriculum仅加前缀，implementation-log仅追加。
+>
+
+
 > **最新续作定位（1617第6节与Transfusion原文）**：2026-10-18续作：Transfusion2408.11039v1全部23页文字/页图已读，23条具体记录，23c3f5核49项缓存身份。候选新增第6节16小节，现1—6节78小节、184公式/53显示/6表/38来源，107803B/SHA1b816099abedb6dbd24c737cae046440171e9230196965cf4e2d6a913856c660。e9aa81最终静态v9通过，c0450f/b2c554作者读全新节，e9aa81/faeac6读回修订；旧正文73723B不变。详见research/unified-transfusion-intake-acceptance-v1.json、reading/multimodal-unified-intake-v5.md。
 >
 > **有限检查与边界**：预先规格后的原创九组CPU机制，570591首轮七组通过、两组整数dtype构造失败保留；e46cfd仅修复两组后通过。5f6870读完报告，身份23c3f5匹配。无上游模型执行、权重、优化器、GPU、新依赖。原文epsilon、图文监督位置、同图attention、损失分母、图前噪声、原位去噪/KV、压缩预算和实验口径已讲清；官方未公开边界不靠第三方flow实现填补。

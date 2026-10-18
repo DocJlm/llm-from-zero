@@ -2964,3 +2964,14 @@ Goal本轮实际active，父b4c7eccc与本轮均progress；f8f4cd确认PRIVATE�
 九组原创有限CPU检查先规格：570591首轮7过2个dtype错误；原件不改，e46cfd仅两处显式float64修复后重跑失败两组通过，5f6870读报告。没有官方源码执行/完整模型/权重/optimizer/GPU/新依赖，不生成训练曲线或实测时延。第一次合并读页输出不可见后1—3页重新读；e9aa81公式字符串误匹配旧节后faeac6重读新6.7；30555已取得完成，末次poll返回Unknown process id，无重复下载。
 
 get_goal实际blocked，用户授权下继续制作；现有工具无resume，没有再次设置状态或伪报active。23c3f5确认PRIVATE。下一步完整训练评价/受控对照、Lab113设计、题解交互、全章审校/正式1617；后续完整目标不缩。主站242+7，无新build/browser/独立代理/Datawhale信用。HANDOFF历史后缀12558B不变，日志仅追加。本批清单见research/unified-transfusion-intake-acceptance-v1.json。
+
+
+## 2026-10-18 — 1617训练评价与Lab113数据/评分
+
+父00058a0e3a7bac511257c398c42147f13f3f4358。f39293起始洁净，get_goal实际active，本轮与上轮均progress。新增7.1—7.16，候选130255B/SHA d9d83a536160eb4d4ea0e86632b69b76f2a2318418ba34bbac347f94593fc43c，94小节/202公式/57显示/7表/40来源；旧正文97148B保留。91ef8c/80d55b读全新节，a1aec2三处修订读回、静态v11通过，旧v10保存。
+
+Lab113先规格后实现，91c361生成576图/4032任务，384/96/96图与2688/672/672请求。77df3f七组首轮通过，独立重建所有像素、派生split、任务评分/覆盖/拒绝/G条件组、全局均值梯度与曝光系数；实际build/evaluate CLI。oracle672全对与复制输入E96全失败是规则控制；无模型、权重、optimizer、GPU、新安装。04ead3源/数据/规格身份不变并读保存结果。原规格seed奇偶措辞错误，CLARIFICATIONS_V1明确实际为固定列表序号，原件不变且不重跑。
+
+PyTorch2.9官方CE/DDP采用段落核查，Context7部分main片段不记固定版本源码通读。无新模型论文/Datawhale/代理信用。全文训练评价说明不等完整Lab；下一步B模型训练采样与恢复选点、C/D完整采用/资源、交错输出、第8节、题解交互、全章审校与正式1617。主站242+7，无全站build/browser；整书后续范围不缩。
+
+起步glob/文件名/长输出问题已用限定真实路径处理，说明写入JS/上下文错误未落盘后改正；均非模型失败/阻塞。04ead3仓库PRIVATE，继续授权commit/push。HANDOFF历史后缀保持、curriculum加前缀、日志仅追加；无活服务或浏览器。清单见research/unified-training-evaluation-acceptance-v1.json。

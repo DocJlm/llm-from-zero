@@ -1,5 +1,15 @@
 # 第十六编：从可追溯的感知输入到多模态模型
 
+> **最新续作定位（1617第7节与Lab113数据评价）**：2026-10-18，Goal实际active。第7节16小节完成，现1—7节94小节、202公式/57显示/7表/40来源，130255B/SHA d9d83a536160eb4d4ea0e86632b69b76f2a2318418ba34bbac347f94593fc43c；旧正文97148B保持。91ef8c/80d55b作者读全新节，a1aec2修订读回与静态v11通过。见research/unified-training-evaluation-acceptance-v1.json与reading/multimodal-unified-intake-v6.md。
+>
+> **Lab113实际成果**：576原创小图、4032任务（train2688/validation672/test672），数据/评价器可执行。77df3f首轮七组CPU检查通过：独立像素重建/隔离、表示上界、四任务oracle与复制编辑反例、覆盖/拒绝、条件组、标量归约/采样权重。04ead3核身份和保存结果：oracle672全对、复制输入E96全失败，均为标签控制，不是模型。原规格“seed奇偶”用单独说明纠正为列表序号奇偶，原件不改。无模型/权重/optimizer/GPU/新依赖。
+>
+> **直接继续**：完整B小模型/共享与表示对照/训练采样CLI/恢复与选点，C公开模型采用和作业，D CPU至多GPU资源/归约/恢复；补交错输出协议评价、第8节、题解交互、全章作者审校和正式1617。数据/评分不等完整Lab，不再重做已读四论文及本批七组。后续证据综合项目、多模态收束、第17编、家族、原文、Datawhale、全书验收与最终公开全范围保留。
+>
+> **状态与保留**：上轮与本轮均progress；当前get_goal active，旧blocked前缀是历史。04ead3仓库PRIVATE，持续提交推送，完整首版前不公开。正式242+7，无新build/browser/代理/Datawhale信用，无活进程。HANDOFF历史后缀12558B保持，curriculum仅加前缀，implementation-log仅追加。
+>
+
+
 > 2026-10-18续作：正式1616之后开始1617统一理解与生成。Janus 2410.13848v1全部24页文字/页图实际阅读；原版78aa8ad49dfb6f97470b230e0c4258a3454f65f7源码/README/许可13文件1860物理行全文读（含重复许可与示例，不称独立行）。候选第1—2节16小节已写、作者读回，25公式/10显示/2表/5来源严格检查通过。246672标准库核印刷数字与原创算例：GQA 48.7→59.1约21.36%而非v1正文30%；粗表示最佳均值MSE1/4、原件身份上界1/2；合并词表损失分解成立。没有上游模型、权重、训练或GPU。 详见research/unified-janus-intake-acceptance-v1.json与reading/multimodal-unified-intake-v1.md。
 > 下一步直接读Chameleon固定原论文与公开功能边界，补共享离散序列；再核Janus模型配置/tokenizer修复与必要VQ/模板，接Show-o/Transfusion混合目标、训练/评价/完整Lab113设计、题解交互及正式1617。已缓存但未读Janus VQ/SigLIP/conversation不计阅读。JanusFlow/Pro、BAGEL、Emu3仍仅各自注明的发现范围。完整章尚未完成；统一单元之后继续证据综合项目/多模态收束、第17编、家族、原文、Datawhale与最终全书公开，不缩范围。
 > 本轮get_goal已确认active，上一轮5147b5f2与本轮均progress。初7cbe3b确认洁净。主站仍242内容+7导航，未创建正式1617或Lab113实现，没有全站重建、浏览器或新代理信用。本轮没有新Datawhale通读，已有start-mllm第三章疑点只复用。73d39f核仓库PRIVATE，无公开部署、无活会话待poll。
