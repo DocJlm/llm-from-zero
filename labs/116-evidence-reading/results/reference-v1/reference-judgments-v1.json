@@ -1,0 +1,13 @@
+{
+  "schema": "lab116.reference-judgments.v1",
+  "origin": "author_review_of_selected_fixed_sources_not_automatic_fact_checking",
+  "judgments": [
+    {"claim_id":"C1","judgment":"not_supported","reason":"脚注4仍要求基座；约35MB是任务增量，不能独立替代整个模型。","revised_claim":"该作者条件下可单独保存较小任务增量，部署仍需相应基座和配置。","unknown":"读者实际模型的训练/推理峰值与可用硬件，未由该报告给出。"},
+    {"claim_id":"C2","judgment":"denominator_mismatch","reason":"两脚注数的吞吐增幅约32.62%；固定工作量、忽略其他阶段时的用时降幅约24.59%。正文25%措辞不唯一确定分母。","revised_claim":"保留作者报告的两吞吐数，再明确标注本书按不同分母计算的比例。","unknown":"不能只因时间降幅接近25%便断言作者当时采用了该计算。"},
+    {"claim_id":"C3","judgment":"contradicted_by_reported_points","reason":"表5两方案WikiSQL均73.7，MultiNLI为91.3与91.7；四矩阵rank2、Q/V rank4，表15均18.8M。","revised_claim":"在这些已报告点值和预算下，Q/V没有逐项高于四矩阵；不能从点差直接生成显著性结论。","unknown":"没有逐次seed记录及统计检验，不能声称广泛任务排序或某模块单独的因果收益。"},
+    {"claim_id":"C4","judgment":"version_and_implementation_mismatch","reason":"论文写A Gaussian/B zero；该commit的Linear实际调用A kaiming_uniform_与B zeros_，附近注释还把因子次序写反。","revised_claim":"分别报告论文初始化描述与固定代码的初始化调用，限定到该Linear实现。","unknown":"未运行上游包，也未证明这处版本差异对训练质量的影响。"},
+    {"claim_id":"C5","judgment":"missing_merge_conditions","reason":"无额外分支的论证依赖预先合并；源码未合并分支仍计算适配器路径。","revised_claim":"在适用的线性与运行条件下可先合并增量；未合并、动态多任务、量化等另定条件。","unknown":"没有实际硬件计时，不能从代码存在或代数等价推导任意场景的延迟值。"},
+    {"claim_id":"C6","judgment":"printed_equality_inconsistent","reason":"由D²=p−S与phi=S/p得到1−D²/p；印刷(1−D²)/p在p=2,D=0时为1/2，前一定义为1。","revised_claim":"该版本此等式需区分原印刷与按定义推导的表达，反例定位的是这一步代数。","unknown":"对应分析程序未核，不能认定作者计算采用了印刷错误式或整篇结果无效。"},
+    {"claim_id":"C7","judgment":"causal_claim_not_established","reason":"作者报告关联，同时明确潜在协变量与尚无确定质量影响证据。","revised_claim":"该报告描述计划实施和若干关联，具体因果效果仍需进一步研究。","unknown":"观察不能唯一识别清单本身的贡献，也不能反向宣布清单毫无价值。"}
+  ]
+}

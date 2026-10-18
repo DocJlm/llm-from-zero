@@ -1,0 +1,21 @@
+{
+  "schema": "lab116.reading-task.v1",
+  "purpose": "人工核对改写主张；程序不判断证据充分性",
+  "claim_origin": "本书作者为阅读练习改写的待核句，不是原作者逐字引文",
+  "sources": [
+    {"id":"lora-v2","title":"LoRA: Low-Rank Adaptation of Large Language Models","version":"arXiv:2106.09685v2","url":"https://arxiv.org/abs/2106.09685v2","pdf_url":"https://arxiv.org/pdf/2106.09685v2","pdf_sha256":"e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a"},
+    {"id":"loralib-fixed","title":"Microsoft loralib/layers.py","version":"c4593f060e6a368d7bb5af5273b8e42810cdef90","url":"https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib/layers.py","sha256":"ea9fa6bd0930dfbf5af08440f6c71aeab3408cf07d3cca7620c86c45ea730797","note":"后续固定代码快照，不声称是2021论文当时提交"},
+    {"id":"pineau-2021","title":"Improving Reproducibility in Machine Learning Research","version":"JMLR22(164),2021","url":"https://jmlr.org/papers/v22/20-303.html","pdf_url":"https://jmlr.org/papers/volume22/20-303/20-303.pdf","pdf_sha256":"09e3ba1d1c3dc7111bc3dc112f40c5d0f3d9dbc4b8198ef8bdc48eb852f4da29"}
+  ],
+  "claims": [
+    {"id":"C1","statement":"只拿到约35MB的LoRA任务增量，就可以独立运行文中的GPT-3 175B。","source_hints":[{"id":"lora-v2","location":"p5 §4.2及脚注4"}],"question":"被缩小的是哪个对象？哪些对象仍然需要？"},
+    {"id":"C2","statement":"脚注32.5到43.1 tokens/s per V100，意味着吞吐相对增加25%。","source_hints":[{"id":"lora-v2","location":"p5 §4.2正文及脚注5"}],"question":"分别按吞吐和固定工作量时间写分母；哪些是作者数字，哪些是你的计算？"},
+    {"id":"C3","statement":"固定预算表中，Q/V方案在每项指标上都优于四矩阵方案。","source_hints":[{"id":"lora-v2","location":"p10表5；p23表15相应两行"}],"question":"预算、rank、验证指标和点值是否支持这句全称判断？"},
+    {"id":"C4","statement":"固定代码Linear按论文所述，直接用Gaussian分布初始化A。","source_hints":[{"id":"lora-v2","location":"p4 §4.1"},{"id":"loralib-fixed","location":"L119—125"}],"question":"分别读论文、代码注释和实际调用；是否能推知所有版本的行为或模型表现？"},
+    {"id":"C5","statement":"只要挂上LoRA模块，不管运行分支怎样，推理一定没有额外延迟。","source_hints":[{"id":"lora-v2","location":"p4—5的合并说明与限制"},{"id":"loralib-fixed","location":"L12—29、L90—153"}],"question":"何时会形成合并权重？未合并分支还做什么？纸面等价能证明实际速度吗？"},
+    {"id":"C6","statement":"附录G印刷的相似度最后一个等式对任意正整数p都符合前页定义。","source_hints":[{"id":"lora-v2","location":"p23距离定义；p24相似度等式"}],"question":"取p=2且两子空间相同，逐个代入；这个反例能否证明上游分析代码也错了？"},
+    {"id":"C7","statement":"复现计划报告已经证明，填写清单会提高论文质量。","source_hints":[{"id":"pineau-2021","location":"p12图5及§6；p13未决问题"}],"question":"图中比较对象怎样形成？正文如何限定观察与因果效果？"}
+  ],
+  "submission_fields": ["claim_id","source_version","locations_read","observation","my_calculation_or_inference","judgment_and_reason","what_remains_unknown","revised_claim"],
+  "model_execution": false
+}
