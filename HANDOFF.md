@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（1617第3节与Chameleon通读）**：2026-10-18续作：Chameleon 2405.09818v2全部27页文字与页图已读，dbbe47f固定提交12文件2257物理行全文静态读（含重复许可/说明）；新增1617第3节16小节。现候选前三节32小节、73公式/24显示/3表/15来源，fff908最终静态v3通过，旧1—2节15296正文字节原样。83c5ef预先规格后的9组CPU机制全过，无上游模型/权重/优化器/GPU。表11总体58.8%与混合子集60.4%已分清；4.8T/4.4T等来源差异保留。详见research/unified-chameleon-intake-acceptance-v1.json与reading/multimodal-unified-intake-v2.md。
+>
+> **继续位置**：下一步直接核原版Janus资产config/tokenizer与必要VQ/SigLIP/模板及CFG修复，写两视觉路径追踪；再读Show-o/Transfusion，补混合目标、训练评价、完整Lab113设计、题解交互和正式1617。Janus已缓存未读内部文件、其他发现论文均不计新增通读。统一单元之后仍有证据综合项目、多模态收束、第17编、家族、原文带读、Datawhale及全书公开，范围不缩。
+>
+> **状态与保留**：本轮get_goal实际确认active；父c9928545与本轮均progress。主站仍242内容+7导航，未正式1617，无新全站build/浏览器/代理/Datawhale信用。90452a确认PRIVATE，持续私有备份；无公开发布或费用。Chameleon论文研究图像生成、源码分支与混合输入文字输出发布版本分别记账；未拿受限资产。无活会话待poll，HANDOFF历史后缀不动，implementation-log仅追加。 下列前缀为历史，不把旧blocked当当前状态。
+>
+
+
 > **最新续作定位（1617启动、Janus通读与前两节）**：2026-10-18续作：正式1616之后开始1617统一理解与生成。Janus 2410.13848v1全部24页文字/页图实际阅读；原版78aa8ad49dfb6f97470b230e0c4258a3454f65f7源码/README/许可13文件1860物理行全文读（含重复许可与示例，不称独立行）。候选第1—2节16小节已写、作者读回，25公式/10显示/2表/5来源严格检查通过。246672标准库核印刷数字与原创算例：GQA 48.7→59.1约21.36%而非v1正文30%；粗表示最佳均值MSE1/4、原件身份上界1/2；合并词表损失分解成立。没有上游模型、权重、训练或GPU。 详见research/unified-janus-intake-acceptance-v1.json与reading/multimodal-unified-intake-v1.md。
 >
 > **继续位置**：下一步直接读Chameleon固定原论文与公开功能边界，补共享离散序列；再核Janus模型配置/tokenizer修复与必要VQ/模板，接Show-o/Transfusion混合目标、训练/评价/完整Lab113设计、题解交互及正式1617。已缓存但未读Janus VQ/SigLIP/conversation不计阅读。JanusFlow/Pro、BAGEL、Emu3仍仅各自注明的发现范围。完整章尚未完成；统一单元之后继续证据综合项目/多模态收束、第17编、家族、原文、Datawhale与最终全书公开，不缩范围。
