@@ -3117,3 +3117,15 @@ e75fe7核五源码副本、图页生成器身份，正文仅状态行更新67129
 5f7bb6仓库外已装exe启动65537，6ed46a浏览器7项通过，真实r3保存而r1仍待审，桌面与390px图实看，f09835控制台0/0。670cbd关浏览器、06494d服务exit0；7b7cb0冻结库integrity ok且端口关闭。缺依赖补验终态库独立保存。23b3b6生成两轮子/步骤/约束/校验ZIP并逐成员核字节，未公开上传。
 
 b65067核12旧许可身份与候选仅状态行变化67166B/ee52a700，其余正文不动，旧81公式不重渲染；正式244+7无主站build。turn899只采用setuptools指定配置/数据文件与PyPA build流程，非整篇/整库/论文/Datawhale阅读；e77099读项目设计/合同/新identity与cli。所有句柄与子进程终止，无待poll；Temp保留新venv、作者资料，私有连接文件不复制。下一步第8节带做、六题/机制交互、全章审校正式1618与网站，后续全书范围不缩。B听核原问题pending、不重复问，无权重/完整ASR/VLM/GPU/新代理。持续私有commit/push，历史后缀固定/课程前缀/日志追加。清单research/evidence-assistant-distribution-acceptance-v1.json。
+
+## 2026-10-19 — 1618第8节、六题与六机制
+
+父305e2f4b，7298ab核干净/前批安装验收；上轮本轮progress。新增第8节14带做与6完整推导，校正6.14源码/独立版状态和7.2素材说明，六组件插入对应机制处。9047fb/c1cbc8/8aae9a完整读回新增节，补两种实际笔记编辑入口、样本切片结束编号不是改写原连续结束时间。be722c严格静态v8通过：89962B/fffb0aed，八节94小节102公式36显示10来源4图。全章其他部分本轮未重新通读，正式244+7不变。
+
+version_walkthrough_v1在4ff179第4条已成功命令后读中文stdout失败，-I忽略PYTHONUTF8环境；现场保留。v2显式-I -X utf8，29ed6f→5e64b2 exit0，9项26实际命令核同LessonPage换版、原笔记历史/旧字节、旧候选保存拒绝、新包/新修订、两版撤权、恢复不回滚与原回执。无模型答案，作者控制文本存unreviewed。
+
+新EvidenceNotebookLab六模式和evidence-notebook.mjs，2041af18 Node通过，4图/5时间用既有Python纯定位函数对照（非媒体/模型再运行）。局部SSR预览首CSS路径/fav404修正；130d36暴露历史保存被拒后仍跳选中末修订，保留before-selection-fix后仅成功新增才切换。55921f修后8项通过，焦点3px精确断言因实际2.4px失败；2dfbbb核可见solid，bc55a7限定修正检查并完成手机滚动。
+
+11图实看发现暗色表格/按钮对比不足，136abf格子合格但按钮3.21；33bafd查Vue把:global(.dark) .en-lab编译成.dark导致变量覆盖。e96f72核后用.dark .en-lab，d0af48最终SSR6 ID一致、暗色对比度9以上、手机无溢出。acceptance-summary按未受影响8+修后8+焦点手机2合成18不同项，失败原日志不改。df4c74最后console0/0；bec433关浏览器，4bf89f SSR50376 exit0，be722c端口关；无活句柄。
+
+turn900仅采用Vue useId和MDN BigInt指定规则，Context7辅助定位，不计论文/整库/Datawhale通读。下一步完整审1—8与正式1618/Lab114/目录下载映射及主站build/browser全套；C安装/D设计不重复。B原听核问题pending、不重复问，TTS再分发审计待，全书后续范围保持。没有新代理/模型/权重/GPU/项目依赖安装/公开站；持续私有提交，历史后缀固定/课程前缀/日志追加。清单research/evidence-assistant-guided-acceptance-v1.json。

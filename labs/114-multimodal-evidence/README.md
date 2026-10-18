@@ -1,6 +1,6 @@
 # Lab114：让图像和声音证据回到原件
 
-本目录在制作1618综合项目。身份/定位、材料包/候选、同库审核/保存、Qwen与Whisper适配、受限新素材导入均已实现；CPU至多GPU完整实验设计已写明。B原创讲义与TTS语音已生成，讲义已视觉核对，语音听核/时间参考仍待。新版Vue本地界面、HTTP流程与独立安装基础流程已验收；第8节和网站验收继续制作。既有检查保持，新素材导入/源流程31项通过；完整权重推理没有执行，不称模型成绩或完整助手验收。
+本目录在制作1618综合项目。身份/定位、材料包/候选、同库审核/保存、Qwen与Whisper适配、受限新素材导入均已实现；CPU至多GPU完整实验设计已写明。B原创讲义与TTS语音已生成，讲义已视觉核对，语音听核/时间参考仍待。新版Vue本地界面、HTTP流程与独立安装基础流程已验收；第8节带读、六题与六个机制交互已成稿并完成局部检查；全章审校和网站验收继续制作。既有检查保持，新素材导入/源流程31项通过；完整权重推理没有执行，不称模型成绩或完整助手验收。
 
 完整方案为[1618制作设计](../../research/reading/multimodal-evidence-assistant-intake-design-v1.md)；冻结合同的旧文档指针由[路径勘正](CONTRACT_PATH_CLARIFICATION_V1.md)说明，原合同和运行身份保持。
 
@@ -233,8 +233,23 @@ llm-evidence-assistant0.1.0.dev1依赖未改llm-study-assistant0.1.0.dev1，Pill
 
 实际从v2源码归档构建wheel，随后在仓库外新venv安装，通过25项有限检查、18个命令与42次HTTP请求。覆盖真实上传/精确选区、明确操作者候选、未审核保存→独立审核→新修订、原回执、撤权、两次重启、配置资源缺失时真实后台子进程失败归档，以及破坏安装资源时拒绝启动。另在已安装程序的浏览器中保存第三修订并回看第一版，七项通过，桌面和390px手机截图已核对，控制台0错误0警告。
 
-[构建结果](results/distribution-build-v2/report.json)、[仓库外安装结果](results/distribution-install-v1/report.json)与[安装版浏览器记录](../../research/evidence-assistant-install-browser-v1/report.json)分别说明验证范围。仅验证Windows/Python3.13.7的基础安装，不据此宣称跨平台、真实ASR/VLM质量或整章完成。B语音听核仍待；第8节、六题/交互与正式1618网站尚待接入。
+[构建结果](results/distribution-build-v2/report.json)、[仓库外安装结果](results/distribution-install-v1/report.json)与[安装版浏览器记录](../../research/evidence-assistant-install-browser-v1/report.json)分别说明验证范围。仅验证Windows/Python3.13.7的基础安装，不据此宣称跨平台、真实ASR/VLM质量或整章完成。B语音听核仍待；第8节、六题和机制交互现已在候选章中完成，正式1618网站仍待审校接入。
 
 构建源在distribution-v1，源码映射为source-projection.json；更改运行层或重建ui后用tools/refresh_manifest.py重新登记，再python -m build。最初构建的日志编码问题保留在DISTRIBUTION_BUILD_LOG_CLARIFICATION_V1；v2日志完整。构建器清理临时展开目录时曾遇Windows文件占用，少量残留已保存在v2/cleanup-residue，归档与安装身份不受影响。原结果和原轮子均未覆盖。
 
 额外的[三项缺可选依赖检查](results/distribution-missing-dependency-v1/report.json)在旧锁核过真实Qwen元数据/Whisper源之后，让基础环境的缺torch错误经过已安装入口归档；没有模型计算或转写派生。这与上面的资源路径缺失是两个不同失败位置。
+
+
+## 同一资料的换版、历史与可见范围
+
+第8节补充version_walkthrough_v2.py，用已安装的应用命令真实走完“原图6→更正图7”。两个原件采用同一个LessonPage资产ID，不同资料包保留各自字节身份；新版本不会改写旧笔记。这个流程与浏览器再次上传并生成新资产ID不同。
+
+在仓库根目录运行，指定已经安装独立包的Python环境和一个尚不存在的输出目录：
+
+~~~powershell
+python -X utf8 labs/114-multimodal-evidence/version_walkthrough_v2.py --python "你的安装环境/Scripts/python.exe" --output labs/114-multimodal-evidence/results/my-version-walkthrough
+~~~
+
+候选是明确的作者控制文本，保存为未审核笔记，不当模型成绩。脚本读回旧图字节，验证旧候选保存被拒绝、第二版需新材料包、隐藏资产后两版都不可读、恢复权限不回滚版本，并保留原保存回执。实际v2九项检查/26命令通过，见[报告](results/version-walkthrough-v2/report.json)。原始v1在读取中文命令输出时失败，独立模式忽略了环境UTF-8设置；v2为子解释器显式加-X utf8，旧脚本和失败目录保留。
+
+六个书站机制交互位于EvidenceNotebookLab.vue，演示逆坐标、原件采样时钟、机械/语义分层、保存快照、回执恢复和完整分母。图像/时间数值与既有Python定位纯函数对照，其余为明确作者状态算例；它们不操作真实库。第8节与六道完整题解在研究候选章中，正式章节及完整网站审校还未完成。
