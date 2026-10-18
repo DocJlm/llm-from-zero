@@ -1,6 +1,6 @@
 # Lab114：让图像和声音证据回到原件
 
-本目录在制作1618综合项目。A层身份/定位、材料包/候选机械核查，以及接入Lab96同库的持久审核/保存/回执和CLI已实现；完整模型设计与适配、可安装新版界面、正文后半和网站验收仍待。A层49项及只读CLI12项、材料包首轮42项检查通过；持久层首轮42项、补充14项及v2读取复核另有实际记录。这些都不是OCR/ASR成绩或完整助手验收。
+本目录在制作1618综合项目。A层身份/定位、材料包/候选机械核查、接入Lab96同库的持久审核/保存/回执，以及固定Qwen图像直入适配已实现；CPU至多GPU完整实验设计已写明。可安装新版界面、ASR派生接入、B原创素材、第8节和网站验收仍待。既有A/材料包/持久检查保持；新增真实处理器和运行状态32项、v2解码补充10项通过。完整权重生成没有执行，这些不是OCR/ASR成绩或完整助手验收。
 
 完整方案为[1618制作设计](../../research/reading/multimodal-evidence-assistant-intake-design-v1.md)；冻结合同的旧文档指针由[路径勘正](CONTRACT_PATH_CLARIFICATION_V1.md)说明，原合同和运行身份保持。
 
@@ -82,3 +82,35 @@ python -X utf8 labs/114-multimodal-evidence/workspace_cli_v2.py status --workspa
 已有演示不能重新init覆盖。重试同一保存时保留原operation_id及完整原请求；查看原回执后再判断是否需要新操作。同ID不同内容会拒绝。换版仍可回看历史但不允许旧候选新保存；撤权隐藏候选/笔记/媒体，旧回执只保留有限提交状态。
 
 [首轮持久检查](results/workspace-first-v1/report.json)含真实提交前/后子进程退出、旧新写者锁、读者导致COMMIT busy后回滚和重新打开；[补充检查](results/workspace-edges-v1/report.json)核旧表全部记录不变、审核边界、坏UTF-8原体、媒体撤权和任务owner。[v2读取](results/workspace-read-v2/report.json)与[真实CLI演示](results/workspace-walkthrough-v1/walkthrough.json)另存。故障只作用于检查器创建的副本，未做断电或磁盘故障测试；不要把损坏副本当普通工作库使用。
+
+## 真实图像输入与模型运行记录
+
+当前入口model_cli_v2.py、qwen_adapter_v2.py，持久扩展workspace_model_v1.py。[先行合同](MODEL_ADAPTER_CONTRACT_V1.md)、[解码修复说明](MODEL_DECODE_CLARIFICATION_V2.md)和[完整实验设计](MODEL_EXPERIMENT_DESIGN_V1.md)分别说明实现边界、保留失败现场和后续比较方法。旧operator_supplied候选不改，新模型候选绑定run_id；检查器的模拟原答明确标为authored_control。
+
+采用固定Qwen2-VL-2B-Instruct，模型版本、11件元数据、7件采用源码和两片权重期待摘要列在qwen-model-lock-v1.json。preflight只调用真实处理器和分词器；run才尝试本地权重加载与生成。两者都不下载文件或请求API。实际检查使用已有.venv-resolution（Pillow12.3.0、Transformers4.57.3、Torch2.9.1+cpu等），与A层Pillow12.0.0环境分别记录；不是独立安装版验收。
+
+先用workspace_cli_v2.py的prepare为自己的真实问题创建新attempt，保存返回的attempt_id。下面的值由读者替换，不是有效预置运行ID；已有已回答attempt不能再启动模型：
+
+~~~powershell
+$studyWorkspace = '你的工作库路径'
+$studyAttempt = 'prepare实际返回的attempt_id'
+$studyModel = '含固定元数据的本地模型目录'
+.\.venv-resolution\Scripts\python.exe -X utf8 labs/114-multimodal-evidence/model_cli_v2.py preflight --workspace $studyWorkspace --attempt $studyAttempt --model-dir $studyModel --output labs/114-multimodal-evidence/results/my-model-preflight
+~~~
+
+preflight输出实际prompt、messages、inputs.npz和report.json。报告中给出各图像slot的grid、token/patch区间以及张量身份；不加载权重，不保存候选。已保存的首次示例见results/model-first-v1/preflight：低分辨率条件中两次同页各60个视觉token，总输入541token。该数只适用于记录中的模板、图片和参数。
+
+确认已具备qwen-model-lock-v1.json中两片完整权重并准备执行完整模型时，显式调用：
+
+~~~powershell
+.\.venv-resolution\Scripts\python.exe -X utf8 labs/114-multimodal-evidence/model_cli_v2.py run --workspace $studyWorkspace --attempt $studyAttempt --model-dir $studyModel --operation-id reader-model-001
+.\.venv-resolution\Scripts\python.exe -X utf8 labs/114-multimodal-evidence/model_cli_v2.py status --workspace $studyWorkspace --attempt $studyAttempt
+~~~
+
+默认CPU FP32、max_pixels200704、上下文8192、输出上限512。--settings接受与qwen_adapter_v2.py中DEFAULTS完全相同字段的JSON；CUDA须显式device如cuda:0及dtype，不会自动回退到CPU或改精度。当前没有墙钟超时控制器，输出上限不是超时。完整实验的多副本/切分与300秒控制器另列待实现，不由本入口冒充。
+
+退出码0表示所请求命令完成；run首次执行只有candidate_passed才返回0，已归档的生成失败/格式失败等返回3；请求、文件或提交错误返回2。status及同operation_id重试是查询，返回0不代表模型成功，须看结果状态。started_result_missing表示启动已落盘但结果尚缺，不能推断模型没执行。
+
+明确决定放弃缺失运行时使用abandon和新的独立operation_id；之后需要新attempt才能再运行。这个动作不清除旧记录。查看原答/输入产物的源码API是ModelWorkspace.read_model(run_id, artifact='response.raw'或'inputs.npz'等)，返回可还原Base64；撤权后这些接口隐藏内容。新候选仍用旧review/save的显式操作者动作，不自动审核或保存笔记。
+
+[首轮32项](results/model-first-v1/report.json)包含真实处理器、重复slot、上下文和特殊标记拒绝、原答归档、截断/坏JSON、撤权、缺权重CLI和重试；[v2十项](results/model-decode-v2/report.json)检查生成前缀/解码失败的token保留、内部特殊标记、失败归档和实际CLI阶段记录。没有真实视觉模型答案。这个本地运行层和操作者共享磁盘信任边界，origin不是对有数据库写权限者的真实性证明。

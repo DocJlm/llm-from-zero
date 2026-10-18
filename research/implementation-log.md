@@ -3059,3 +3059,15 @@ e61149保留v1，以v2加当前阶段投影与读取ID类型边界；aff51c限�
 正文第6节14小节，8497f1完整作者读回；72120e确认旧五节正文原字节保持，f98e43静态v4：53876B/79e4eadd，62小节73公式26显示8来源4图4JSON块。SQLite文档只采用Transaction2.1—2.3、Isolation相关段和EXTRA，turn891/Context7/d5a582按实际范围记录；6c4b05缓存三件不计全文，无新增论文/Datawhale信用。实际COMMIT busy现象不被BEGIN成功描述抹去。
 
 8497f1发现实际jsonschema4.25.1与旧pyproject4.26.0不一致，3b0724保存源码环境Python3.13.7/SQLite3.50.4/Pillow12.0.0/jsonschema4.25.1；新增SOURCE_ENVIRONMENT/requirements-source，未改旧pin或安装新包，不称安装验收。110538核55原产物和v1源副本、3缓存SHA、旧站/原Lab96/101/104/1607/A/packet不改，PRIVATE。下一步B素材/真实模型适配/完整D、第7—8节、新Vue界面/独立包统一依赖与安装、题解交互/正式1618；全书后续范围保持。无模型/ASR/OCR/tokenizer/optimizer/GPU/DDP/新代理/build/browser，正式244+7。历史后缀12558B固定、课程前缀、日志追加。清单research/evidence-assistant-state-acceptance-v1.json。
+
+## 2026-10-19 — 1618第7节、固定Qwen图像适配与完整D设计
+
+父f31298de，666a4c核干净/最新交接，上轮本轮progress。08d490路径护栏，先MODEL_ADAPTER_CONTRACT后实现，6b432b锁固定Qwen2-VL-2B元数据11件/采用源码7件/权重期待2片。真实PIL图像/文字槽顺序进入模板和处理器，保存prompt/张量/映射；同库model_run先落盘，关闭Store写者后处理，结束原答/候选/回执同事务。原operator来源、旧A/packet/workspace与Lab96均不改。
+
+6a8beb启动88529，等待期间64eb53确认具体PID仍活，不重启；dd7c9b只独立诊断处理器初始化，55c0f6原检查终止32全过。911169读实际报告：541输入token、每图60视觉token、480×1176像素数组、重复块和NPZ真实一致；作者控制覆盖坏JSON/UTF8/截断/缺失/撤权/幂等，真实CLI无权重返回3且归档失败，重试不重生成。没有完整模型调用。
+
+读回发现生成已返回但解码出错会丢ID，3b1b29保留v1并新增v2先存完整返回序列/前缀、已有原解码和执行阶段。2aa6f1补查56119，5ac238终止十项全过；8b7638读v2报告/生成/CLI，首轮DB不变。00d6ef记录已有resolution环境Pillow12.3.0/jsonschema4.26.0等，区别上轮全局源码环境，不安装、不改旧依赖、不称独立发行验收。
+
+正文新增7.1—7.12，a78bbb完整作者读回。4dc426静态v5通过：67072B/0d788cfb、7节74小节81公式30显示10来源4图，旧六节正文保持。D设计完整写出A六题/B八题、图声来源与核听、三轴条件、CPU/单卡/精度/2和4副本/双卡分层、ASR固定身份、分母/计时/内存/恢复/训练独立条件；B仍计划。采用turn893处理器源码指定路径和turn894 Accelerate device_map/hooks段，375be5缓存两文档，下载不等于整页读完；无新增论文/Datawhale信用。
+
+abd667核首次源副本、旧六节/旧1607保持。下一步B素材/Whisper派生、新素材输入/新Vue与独立安装、第8节题解交互/审校正式1618；D设计不重复写，GPU扩展仍可选设计，不默认跑大模型。全书后续范围保持，Goal active。88529/56119/80331均终止，无活进程。无新代理、依赖安装、VLM/ASR/OCR/TTS、权重、GPU/DDP、build/browser；正式244+7。历史后缀12558B固定、课程前缀、日志追加，持续私有同步。验收清单research/evidence-assistant-model-acceptance-v1.json。

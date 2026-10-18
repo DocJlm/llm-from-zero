@@ -1,5 +1,19 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（1618第7节、Qwen运行适配与D设计）**：2026-10-19，Goal active，父f31298de。继续带assistant的candidate；旧六节正文保持，新增第7节12小节。现67072B/SHA0d788cfbf51cd30fa07e58c40df38a6488e8ebfbfe29d16c5fd8bba39887975a，7节74小节/81公式30显示/10来源4图。a78bbb作者完整读回，4dc426严格静态v5通过，正式站仍244+7。
+>
+> **已实现而不重复做**：Lab114当前model_cli_v2.py/qwen_adapter_v2.py，持久运行层workspace_model_v1.py；图像真实字节直入固定Qwen2-VL-2B/Transformers4.57.3处理器，启动落盘后释放旧写锁、结束归档原答/输入/候选。模型不计算packet SHA、不自动审核保存。v1与首轮产物保留；v2修复生成后前缀/解码失败丢token和异常阶段不明。
+>
+> **实际证据**：55c0f6首轮32项通过，5ac238解码补10项通过。真实处理器/分词器已执行：低分辨率双同页541token、两段60视觉token、480×1176像素张量。全部生成回答均作者控制；实际CLI缺完整权重归档generation_failed，重试只查回执。没有VLM generate/forward、ASR/OCR/TTS、权重下载或GPU。00d6ef新检查沿用.venv-resolution/Pillow12.3.0/jsonschema4.26.0，与旧全局源码环境分别记录。
+>
+> **D设计已完成**：MODEL_EXPERIMENT_DESIGN_V1已规定A六题、B八题/原创分母小课计划、三轴消融、CPU/单卡/精度/2与4副本/双卡分层、评分分母、计时/内存/恢复和训练独立条件。B图声仍未制作/核听；多副本/切分/墙钟控制器是可选执行设计，不能当当前CLI功能，不默认跑大模型。
+>
+> **直接继续**：B原创图页/实际语音来源与核对、原生Whisper派生证据接口、自由新素材输入、新Vue界面和独立安装包；第8节六题/交互、全章审校与正式1618/网站验收。详见reading/multimodal-evidence-assistant-model-v1.md和assistant-intake-v4.md、research/evidence-assistant-model-acceptance-v1.json。不要再把第7节/D完整设计列为待首次制作。
+>
+> **范围与运行状态**：前文多模态收束、第17编、家族、原文、Datawhale与整书验收/完整首版公开保持。上轮本轮progress；无新代理/依赖安装/论文或Datawhale信用/build/browser，无活句柄：88529/56119/80331均终止。abd667核源副本/旧六节/旧1607不改；历史后缀12558B固定、课程前缀、日志追加。继续私有commit/push，不公开半成品。
+>
+
+
 > **最新续作定位（1618持久同库后端与第6节）**：2026-10-19，Goal active，父1ebffc0c。正文仍用research/reading/multimodal-evidence-assistant-course-candidate.md；旧五节保持，新增第6节14小节，现53876B/SHA79e4eaddaeb4cbb542b95d806090fe74d0377699237cd510007650f6da8ccb26，六节62小节/73公式/26显示/8来源/4图。8497f1作者完整读新节，f98e43严格静态v4通过。旧1607同名研究稿未改。
 >
 > **真实同库实现**：Lab114复用未改Lab96 Store/jsonio写锁/事务/snapshot，媒体字节、当前状态、候选、人工审核、笔记修订与回执进入同一app.sqlite3的三扩展表，旧任务/actor/全局写审核开关实际生效。packet_v3只抽字节读取接口。当前workspace_cli_v2.py/workspace_v2.py；v1与首次结果保留。持久后端和第6节不要再列待首次制作，但新版UI/独立发行仍待。

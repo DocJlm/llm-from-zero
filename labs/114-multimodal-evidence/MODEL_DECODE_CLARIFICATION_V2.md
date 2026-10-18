@@ -1,0 +1,7 @@
+# v2：生成返回后仍要保留失败现场
+
+首轮32项保留在model-first-v1，v1源码及副本保持。作者读回发现v1在模型已返回序列但前缀校验或tokenizer解码抛错时，只会归档异常而丢失已返回token；异常报告也没有显式区分权重未加载、模型调用前和调用已开始。
+
+qwen_adapter_v2.py将解码拆成decode_generation：先保存完整返回序列及预期前缀，校验/解码失败返回termination=error，保留已得到的原解码；不生成候选。模型加载/调用阶段写入本地progress_report。model_cli_v2.py在异常归档时包含该阶段；当前入口改用v2。存储层与协议未改。
+
+补充检查仅针对这些新增分支和v2实际CLI缺权重归档，不重跑32项矩阵。作者控制的tokenizer不是模型；固定真实tokenizer的解码检查也只证明解码行为，不证明模型生成。完整权重加载、forward和generate仍未执行。
