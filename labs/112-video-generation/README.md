@@ -50,7 +50,7 @@ C4见[预先规格](C4_RELEASE_SPEC_V1.md)、[输入](c4-inputs-v1.json)、[首�
 
 首轮保留一条PyTorch复制tensor的构造建议警告，不影响八项断言；原脚本和报告保持以便核查，未为消除该警告重跑。读取上述报告不需要重新取得上游源码；执行R脚本需要规格所列Python/PyTorch环境与固定缓存。采用与未读范围见 [续接研究记录](../../research/reading/multimodal-video-generation-continuation-v1.md)。
 
-教学草稿与采用依据见 [1616制作路线](../../research/reading/multimodal-video-generation-intake-v1.md)、[VDM实际阅读记录](../../research/reading/multimodal-video-generation-vdm-v1.jsonl)。正式课程尚未接入，整书仍为私有制作状态。
+正式课程见[怎样让生成的画面连续发生](../../docs/zh-cn/course/16-multimodal/video-generation.md)，从标准库算例开始的读者入口见[视频生成实验手册](../../docs/zh-cn/labs/video-generation.md)。采用依据仍保留在[1616制作路线](../../research/reading/multimodal-video-generation-intake-v1.md)和[VDM实际阅读记录](../../research/reading/multimodal-video-generation-vdm-v1.jsonl)。整书仍为私有制作状态。
 
 E评测检查见[预先规格](E_EVALUATION_SPEC_V1.md)、[输入](e-inputs-v1.json)与[原检查器](e_evaluation_probe.py)。首轮在报告JSON序列化时因NumPy int32失败，未留下逐项报告；[失败记录](results/e-evaluation-first-v1/failure.json)和原文件保持，不能将其记为九项通过。
 
@@ -98,6 +98,6 @@ python -X utf8 labs/112-video-generation/c_job_plan_v1.py --output labs/112-vide
 
 已有[96条请求](results/c-plan-v1/requests.jsonl)、[输入及SHA](results/c-plan-v1/inputs.json)、[计划报告](results/c-plan-v1/report.json)和[运行记录模板](results/c-plan-v1/runtime-template.json)。它们不是已生成视频，实际权重/运行/耗时/显存/分数保持null或not_started。SVD原入口未显式传容器fps，7fps输出适配尚须按C设计在实际运行时实现；原水印/过滤器保留。Cog reader-CFG、完整模型磁盘采样恢复、媒体读回也需按合同实际接入验证。
 
-D给CPU、单GPU、多GPU独立推理/数据并行/模型切分的具体工作分配、全局分母、随机数、通信/恢复和计时边界；不把理论tensor大小当实测峰值，也不默认产生云GPU费用。完整实验设计已经写成独立文件。六份完整题解与六个机制交互现已加入候选稿并完成本地交互验收，下一步是全章审校与正式课程接入。
+D给CPU、单GPU、多GPU独立推理/数据并行/模型切分的具体工作分配、全局分母、随机数、通信/恢复和计时边界；不把理论tensor大小当实测峰值，也不默认产生云GPU费用。完整实验设计已经写成独立文件。六份完整题解与六个机制交互已完成全章作者整合审校并接入正式课程，实验入口、导航、构建与阅读功能验收见[正式接入记录](../../research/reading/multimodal-video-generation-formal-v1.md)。
 
-交互涵盖联合轨迹、两时间轴、注意力/mask、潜形状与分块、Gaussian条件修正及分母；使用解析算例和已存证据，不运行模型。公式/边界、键盘、复位、记录复制、空分母、手机宽度和暗色检查见[交互研究记录](../../research/reading/multimodal-video-interactions-v1.md)。原视觉检查末尾的程序化焦点断言失败、真实键盘复核与两行UI修正分别保留。正式页面尚未接入，不把独立本地fixture当整章或公开站点验收。
+交互涵盖联合轨迹、两时间轴、注意力/mask、潜形状与分块、Gaussian条件修正及分母；使用解析算例和已存证据，不运行模型。公式/边界、键盘、复位、记录复制、空分母、手机宽度和暗色检查见[交互研究记录](../../research/reading/multimodal-video-interactions-v1.md)。原视觉检查末尾的程序化焦点断言失败、真实键盘复核与两行UI修正分别保留。正式页面另有生产构建与浏览器证据；不把局部验收当作整书完成或公开发布。

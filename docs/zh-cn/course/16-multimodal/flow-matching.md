@@ -10,6 +10,7 @@ prerequisites:
     title: 把去噪网络换成Transformer
     link: /zh-cn/course/16-multimodal/diffusion-transformer
 related:
+  - course-video-generation
   - course-image-diffusion
   - course-latent-image-generation
 goals:

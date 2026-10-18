@@ -1,0 +1,15 @@
+### Result
+{"passed":true,"shot":"output/playwright/video-generation1616-formal/mobile390-joint-settled.png","math":[{"text":"1+1/62=712≈0.583333.\\frac{1+1/6}{2}=\\frac7{12}\\approx0.583333. 21+1/6​=127​≈0.583333.","tag":"SPAN","class":"katex-display","width":234,"scroll":235,"tabindex":"0","overflow":"auto","parent":{"tag":"P","class":"katex-block","width":234,"scroll":234,"tabindex":null,"overflow":"visible"}},{"text":"1×1+3×(1/6)1+3=38=0.375.\\frac{1\\times1+3\\times(1/6)}{1+3}=\\frac38=0.375. 1+31×1+3×(1/6)​=83​=0.375.","tag":"SPAN","class":"katex-display","width":234,"scroll":281,"tabindex":"0","overflow":"auto","parent":{"tag":"P","class":"katex-block","width":234,"scroll":234,"tabindex":null,"overflow":"visible"}},{"text":"45872×4×4=733952 字节.45872\\times4\\times4=733952\\ \\text{字节}. 45872×4×4=733952 字节.","tag":"SPAN","class":"katex-display","width":234,"scroll":263,"tabindex":"0","overflow":"auto","parent":{"tag":"P","class":"katex-block","width":234,"scroll":234,"tabindex":null,"overflow":"visible"}}],"diagnostics":{"errors":[],"console":[],"failedRequests":[],"badResponses":[]}}
+### Ran Playwright code
+```js
+await (async page => {
+  await page.setViewportSize({width:390,height:1100});
+  await page.waitForFunction(()=>{const s=document.querySelector('.VPSidebar');return !s||s.getBoundingClientRect().right<=1});
+  const root=page.locator('[data-video-generation-mode="joint"]');await root.evaluate(e=>scrollTo({top:scrollY+e.getBoundingClientRect().top-120,behavior:'instant'}));
+  await page.screenshot({path:'output/playwright/video-generation1616-formal/mobile390-joint-settled.png'});
+  await page.setViewportSize({width:320,height:1100});
+  const answer=page.locator('.vp-doc details:not(.raw)').last();if(await answer.getAttribute('open')===null)await answer.locator('summary').click();
+  return {passed:true,shot:'output/playwright/video-generation1616-formal/mobile390-joint-settled.png',math:await answer.locator('.katex-display').evaluateAll(es=>es.map(e=>({text:e.textContent.slice(-150),tag:e.tagName,class:e.className,width:e.clientWidth,scroll:e.scrollWidth,tabindex:e.getAttribute('tabindex'),overflow:getComputedStyle(e).overflowX,parent:{tag:e.parentElement.tagName,class:e.parentElement.className,width:e.parentElement.clientWidth,scroll:e.parentElement.scrollWidth,tabindex:e.parentElement.getAttribute('tabindex'),overflow:getComputedStyle(e.parentElement).overflowX}}))),diagnostics:page.videoFormalQA};
+}
+)(page);
+```

@@ -17,4 +17,6 @@ outline: false
 
 读过矩阵乘法和注意力以后，可以继续做 [MLA、MoE 与 MTP 的缩小实验](./deepseek-mechanisms)。它用 CPU 核对公式、路由和索引，帮助你区分“机制实现正确”与“模型训练有效”。
 
+读过流匹配与视频生成后，可以从[轨迹算例与视频生成实验](./video-generation)开始：先用CPU枚举反例，再设计小模型训练、真实模型比较与多GPU恢复。
+
 <ContentDirectory kind="lab" />

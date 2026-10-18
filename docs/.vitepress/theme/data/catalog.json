@@ -3620,6 +3620,54 @@
     "link": "/zh-cn/papers/llama-2"
   },
   {
+    "id": "lab-video-generation",
+    "title": "从轨迹算例到视频生成实验",
+    "description": "先在CPU上检验联合轨迹，再按固定数据划分设计小模型训练、真实视频模型比较和多GPU恢复。",
+    "kind": "lab",
+    "part": "多模态生成实验",
+    "order": 126,
+    "prerequisites": [
+      {
+        "id": "course-video-generation",
+        "title": "怎样让生成的画面连续发生",
+        "link": "/zh-cn/course/16-multimodal/video-generation"
+      },
+      {
+        "id": "course-python-install-environments",
+        "title": "安装 Python、运行文件与隔离依赖",
+        "link": "/zh-cn/course/02-computer-python/python-install-environments"
+      }
+    ],
+    "related": [
+      "course-flow-matching",
+      "course-video-time-evidence",
+      "resource-memory-ledger"
+    ],
+    "hardware": "A仅需Python标准库；B可用CPU；C与多GPU部分提供完整实验设计",
+    "code": "labs/112-video-generation/README.md",
+    "sourceChecked": "2026-10-18T00:00:00.000Z",
+    "sources": [
+      {
+        "title": "PyTorch历史版本安装说明",
+        "url": "https://pytorch.org/get-started/previous-versions/",
+        "version": "采用2.9.1的Windows/Linux CPU安装源，不表示最新版本"
+      },
+      {
+        "title": "NumPy 1.26.4发布包",
+        "url": "https://pypi.org/project/numpy/1.26.4/",
+        "version": "本页环境示例采用Python 3.12"
+      },
+      {
+        "title": "Pillow 12.0.0发布包",
+        "url": "https://pypi.org/project/pillow/12.0.0/",
+        "version": "绘制与预处理首图，不下载生成模型"
+      }
+    ],
+    "slug": "labs/video-generation",
+    "link": "/zh-cn/labs/video-generation",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/112-video-generation/README.md"
+  },
+  {
     "id": "paper-code-llama",
     "title": "Code Llama带读：怎样教模型补上程序中间的一段",
     "description": "从代码继续训练、PSM/SPM中间补全到长上下文微调和执行反馈，逐项读懂训练目标、分词边界与评测条件。",
@@ -13547,6 +13595,7 @@
       }
     ],
     "related": [
+      "course-video-generation",
       "course-image-diffusion",
       "course-latent-image-generation"
     ],
@@ -13638,5 +13687,264 @@
     "slug": "course/16-multimodal/flow-matching",
     "link": "/zh-cn/course/16-multimodal/flow-matching",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/111-flow-matching/README.md"
+  },
+  {
+    "id": "course-video-generation",
+    "title": "怎样让生成的画面连续发生",
+    "description": "从方块的四个位置出发，逐步推导视频联合关系、潜表示、条件续接、采样与评价，并设计CPU到多GPU实验。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1616,
+    "prerequisites": [
+      {
+        "id": "course-flow-matching",
+        "title": "从噪声走向数据，速度该怎样学习",
+        "link": "/zh-cn/course/16-multimodal/flow-matching"
+      },
+      {
+        "id": "course-video-time-evidence",
+        "title": "视频里的先后关系怎样保留",
+        "link": "/zh-cn/course/16-multimodal/video-time-evidence"
+      }
+    ],
+    "related": [
+      "course-diffusion-transformer",
+      "course-latent-image-generation",
+      "lab-video-generation"
+    ],
+    "goals": [
+      "用一个反例解释逐帧正确为何不能保证运动正确",
+      "区分媒体时间、噪声时间和网络里的序列位置",
+      "算清空间与时间注意力的形状和计算规模",
+      "理解整段共同去噪与按片段续接的关系",
+      "沿固定发布版本核对潜变量、条件与采样接口",
+      "为视频评价和CPU至多GPU实验保留正确分母与恢复状态"
+    ],
+    "code": "labs/112-video-generation/README.md",
+    "sources": [
+      {
+        "title": "Video Diffusion Models",
+        "url": "https://arxiv.org/abs/2204.03458v2",
+        "version": "arXiv v2，2022-06-22；15页含附录，采用时区分历史架构、公式疑点与实验条件"
+      },
+      {
+        "title": "Stable Video Diffusion",
+        "url": "https://arxiv.org/abs/2311.15127v1",
+        "version": "arXiv v1，2023-11-25；30页含附录，历史训练与发布实现分别核对"
+      },
+      {
+        "title": "SVD发布配置",
+        "url": "https://github.com/Stability-AI/generative-models/blob/e8cd657656fa5d61688191730d0e03242bf4ed44/scripts/sampling/configs/svd.yaml",
+        "version": "固定提交e8cd6576；图像编码与时间解码路径"
+      },
+      {
+        "title": "空间编码器与解码器",
+        "url": "https://github.com/Stability-AI/generative-models/blob/e8cd657656fa5d61688191730d0e03242bf4ed44/sgm/modules/diffusionmodules/model.py",
+        "version": "同一提交；采用所读算子与Encoder/Decoder，不宣称整库阅读"
+      },
+      {
+        "title": "时间解码与混合算子",
+        "url": "https://github.com/Stability-AI/generative-models/blob/e8cd657656fa5d61688191730d0e03242bf4ed44/sgm/modules/autoencoding/temporal_ae.py",
+        "version": "同一提交；VideoDecoder默认conv-only及AE3DConv"
+      },
+      {
+        "title": "主潜变量缩放与分块",
+        "url": "https://github.com/Stability-AI/generative-models/blob/e8cd657656fa5d61688191730d0e03242bf4ed44/sgm/models/diffusion.py",
+        "version": "同一提交；采用初始化及encode_first_stage/decode_first_stage"
+      },
+      {
+        "title": "图像条件的编码包装",
+        "url": "https://github.com/Stability-AI/generative-models/blob/e8cd657656fa5d61688191730d0e03242bf4ed44/sgm/modules/encoders/modules.py",
+        "version": "同一提交；采用917—1054行中的条件包装，非CLIP主体阅读"
+      },
+      {
+        "title": "CogVideoX论文",
+        "url": "https://arxiv.org/abs/2408.06072v3",
+        "version": "arXiv v3，2025-03-26；30页含附录，时间压缩与实际发布调用分别核对"
+      },
+      {
+        "title": "CogVideoX时间编码和解码",
+        "url": "https://github.com/zai-org/CogVideo/blob/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2/sat/vae_modules/cp_enc_dec.py",
+        "version": "固定提交7a1af715；全文件，首帧、因果卷积、归一化与缓存"
+      },
+      {
+        "title": "较晚快照中保留的CogVideoX旧5B配置",
+        "url": "https://github.com/zai-org/CogVideo/blob/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2/sat/configs/cogvideox_5b.yaml",
+        "version": "7a1af715中的旧配置，用于版本混用反例；本章原5B运行基底另采用官方v1.0"
+      },
+      {
+        "title": "CogVideoX采样引擎",
+        "url": "https://github.com/zai-org/CogVideo/blob/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2/sat/diffusion_video.py",
+        "version": "同一提交；采用实际阅读的1—265行，尤其decode_first_stage"
+      },
+      {
+        "title": "CogVideoX第一阶段包装器",
+        "url": "https://github.com/zai-org/CogVideo/blob/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2/sat/vae_modules/autoencoder.py",
+        "version": "同一提交；采用1—230及480—660行，区分模块默认值与包装器覆盖"
+      },
+      {
+        "title": "CogVideoX文本与条件丢弃",
+        "url": "https://github.com/zai-org/CogVideo/blob/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2/sat/sgm/modules/encoders/modules.py",
+        "version": "固定提交；完整条件包装，不包含T5模型主体的阅读或运行"
+      },
+      {
+        "title": "CogVideoX联合Transformer",
+        "url": "https://github.com/zai-org/CogVideo/blob/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2/sat/dit_video_concat.py",
+        "version": "同一提交；全899行，patch、RoPE、AdaLN与输出路径"
+      },
+      {
+        "title": "CogVideoX视频训练损失",
+        "url": "https://github.com/zai-org/CogVideo/blob/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2/sat/sgm/modules/diffusionmodules/loss.py",
+        "version": "同一提交；VideoDiffusionLoss与clean重建权重"
+      },
+      {
+        "title": "CogVideoX输出参数化",
+        "url": "https://github.com/zai-org/CogVideo/blob/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2/sat/sgm/modules/diffusionmodules/denoiser_scaling.py",
+        "version": "同一提交；VideoScaling的输入为sqrt累计alpha"
+      },
+      {
+        "title": "CogVideoX动态CFG",
+        "url": "https://github.com/zai-org/CogVideo/blob/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2/sat/sgm/modules/diffusionmodules/guiders.py",
+        "version": "同一提交；系数公式与调用索引分开核对"
+      },
+      {
+        "title": "CogVideoX采样调用",
+        "url": "https://github.com/zai-org/CogVideo/blob/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2/sat/sgm/modules/diffusionmodules/sampling.py",
+        "version": "同一提交；采用1—110及470—825行，未执行完整采样更新"
+      },
+      {
+        "title": "CogVideoX分层抽时间位置",
+        "url": "https://github.com/zai-org/CogVideo/blob/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2/sat/sgm/modules/diffusionmodules/sigma_sampling.py",
+        "version": "同一提交；实际开启条件、分组和整数除法边界"
+      },
+      {
+        "title": "CogVideoX零端点信噪比时间表",
+        "url": "https://github.com/zai-org/CogVideo/blob/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2/sat/sgm/modules/diffusionmodules/discretizer.py",
+        "version": "同一提交；完整阅读，取点、系数变换和返回索引分别核对"
+      },
+      {
+        "title": "CogVideoX原5B图像条件配置",
+        "url": "https://github.com/zai-org/CogVideo/blob/7a1af7154511e0ce4e4be8d62faa8c5e5a3532d2/sat/configs/cogvideox_5b_i2v.yaml",
+        "version": "同一提交；32输入通道、16输出通道、两种条件丢弃和版本适配边界"
+      },
+      {
+        "title": "Self Forcing",
+        "url": "https://arxiv.org/abs/2506.08009v2",
+        "version": "arXiv v2，2025-11-10；19页含附录，训练退出步与推理过程、长时退化限制分别核对"
+      },
+      {
+        "title": "Self Forcing训练rollout",
+        "url": "https://github.com/guandeh17/Self-Forcing/blob/33593df3e81fa3ec10239271dd2c100facac6de1/pipeline/self_forcing_training.py",
+        "version": "固定提交33593df3；全267行，采用控制逻辑而非运行完整训练"
+      },
+      {
+        "title": "Self Forcing流匹配时间表",
+        "url": "https://github.com/guandeh17/Self-Forcing/blob/33593df3e81fa3ec10239271dd2c100facac6de1/utils/scheduler.py",
+        "version": "同一提交；全194行，实际噪声系数、端点与索引查询"
+      },
+      {
+        "title": "Self Forcing预测转换",
+        "url": "https://github.com/guandeh17/Self-Forcing/blob/33593df3e81fa3ec10239271dd2c100facac6de1/utils/wan_wrapper.py",
+        "version": "同一提交；全311行，包装与预测转换，不含Wan/T5/VAE主体的完整阅读"
+      },
+      {
+        "title": "Self Forcing因果缓存",
+        "url": "https://github.com/guandeh17/Self-Forcing/blob/33593df3e81fa3ec10239271dd2c100facac6de1/wan/modules/causal_model.py",
+        "version": "同一提交；采用1—346行，包含完整CausalWanSelfAttention和全局时间RoPE"
+      },
+      {
+        "title": "Self Forcing推理入口",
+        "url": "https://github.com/guandeh17/Self-Forcing/blob/33593df3e81fa3ec10239271dd2c100facac6de1/pipeline/causal_inference.py",
+        "version": "同一提交；全312行，区分有界KV与保存全部输出后解码的入口"
+      },
+      {
+        "title": "CogVideoX原版SAT发布说明",
+        "url": "https://github.com/zai-org/CogVideo/releases/tag/v1.0",
+        "version": "官方要求原版2B、5B与5B-I2V采用v1.0；本章固定其4aebdb4提交，区别后期1.5主分支"
+      },
+      {
+        "title": "CogVideoX v1.0原5B配置",
+        "url": "https://github.com/zai-org/CogVideo/blob/4aebdb4b661d351f35c329d8433dfce3b3929907/sat/configs/cogvideox_5b.yaml",
+        "version": "本章实际采用的原版配置；与同提交卷积patch、缩放、求解器和采样入口配套"
+      },
+      {
+        "title": "CogVideoX v1.0采样入口",
+        "url": "https://github.com/zai-org/CogVideo/blob/4aebdb4b661d351f35c329d8433dfce3b3929907/sat/sample_video.py",
+        "version": "全259行；首位置保留、序列分块与媒体输出"
+      },
+      {
+        "title": "CogVideoX v1.0引擎",
+        "url": "https://github.com/zai-org/CogVideo/blob/4aebdb4b661d351f35c329d8433dfce3b3929907/sat/diffusion_video.py",
+        "version": "全353行；单帧和多帧的缩放、条件与采样包装"
+      },
+      {
+        "title": "CogVideoX v1.0空间patch与骨干接口",
+        "url": "https://github.com/zai-org/CogVideo/blob/4aebdb4b661d351f35c329d8433dfce3b3929907/sat/dit_video_concat.py",
+        "version": "采用1—60、251—343、350—410及588—808行；并非本版本全文件阅读"
+      },
+      {
+        "title": "CogVideoX v1.0求解器",
+        "url": "https://github.com/zai-org/CogVideo/blob/4aebdb4b661d351f35c329d8433dfce3b3929907/sat/sgm/modules/diffusionmodules/sampling.py",
+        "version": "采用1—105及442—763行；实际默认VPSDEDPMPP2M、动态CFG调用与随机状态"
+      },
+      {
+        "title": "CogVideoX v1.0模型许可",
+        "url": "https://github.com/zai-org/CogVideo/blob/4aebdb4b661d351f35c329d8433dfce3b3929907/MODEL_LICENSE",
+        "version": "全71行；模型参数许可与仓库Apache代码许可分开"
+      },
+      {
+        "title": "FVD原论文",
+        "url": "https://arxiv.org/abs/1812.01717v2",
+        "version": "arXiv v2，2019-03-27；17页含附录，全部图文；历史实验条件不作通用阈值"
+      },
+      {
+        "title": "FVD官方参考实现",
+        "url": "https://github.com/google-research/google-research/blob/3ef52111c1fabc301880818f5a547570e926a76b/frechet_video_distance/frechet_video_distance.py",
+        "version": "固定提交3ef52111；143行全文，未读TF-GAN和I3D内部实现，未执行网络"
+      },
+      {
+        "title": "VBench CVPR2024正文",
+        "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Huang_VBench_Comprehensive_Benchmark_Suite_for_Video_Generative_Models_CVPR_2024_paper.pdf",
+        "version": "会议正式版12页全部图文；不与arXiv v1或后续扩展套件混用"
+      },
+      {
+        "title": "VBench CVPR2024补充材料",
+        "url": "https://openaccess.thecvf.com/content/CVPR2024/supplemental/Huang_VBench_Comprehensive_Benchmark_CVPR_2024_supplemental.pdf",
+        "version": "18页全部图文；方法、归一化、人类标注和表A4数据分别核对"
+      },
+      {
+        "title": "VBench采用代码快照",
+        "url": "https://github.com/Vchitect/VBench/tree/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490",
+        "version": "采用fd18b3d0的已读范围；2026快照不称2024论文精确历史代码，不含整库或第三方网络通读"
+      },
+      {
+        "title": "VBench主体一致性汇总",
+        "url": "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench/subject_consistency.py",
+        "version": "82行全文；负余弦截断、变长片段分母与模拟汇总分别核对"
+      },
+      {
+        "title": "VBench颜色条件与覆盖",
+        "url": "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/vbench/color.py",
+        "version": "105行全文；对象颜色可用帧、零覆盖排除与除零边界"
+      },
+      {
+        "title": "VBench总分",
+        "url": "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/scripts/cal_final_score.py",
+        "version": "全85行及constant.py全146行；原版16维权重，非雷达图坐标归一化"
+      },
+      {
+        "title": "VBench时长协议说明",
+        "url": "https://github.com/Vchitect/VBench/blob/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/README-FAQ.md",
+        "version": "全35行；原VBench小于5秒与Long范围，按采用版本区分"
+      },
+      {
+        "title": "SVD原采样与媒体输出入口",
+        "url": "https://github.com/Stability-AI/generative-models/blob/e8cd657656fa5d61688191730d0e03242bf4ed44/scripts/sampling/simple_video_sample.py",
+        "version": "已读固定源码的24—40及238—275行复核；fps_id与最终未显式传fps的mimwrite分开"
+      }
+    ],
+    "slug": "course/16-multimodal/video-generation",
+    "link": "/zh-cn/course/16-multimodal/video-generation",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/112-video-generation/README.md"
   }
 ]

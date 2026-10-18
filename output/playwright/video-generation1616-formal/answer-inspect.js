@@ -1,0 +1,1 @@
+async page => ({passed:true,answers:await page.locator('.vp-doc details').evaluateAll(es=>es.map(e=>({class:e.className,open:e.open,summary:e.querySelector('summary')?.textContent,math:e.querySelectorAll('.katex').length,errors:e.querySelectorAll('.katex-error').length,visible:e.getBoundingClientRect().height}))),diagnostics:page.videoFormalQA})

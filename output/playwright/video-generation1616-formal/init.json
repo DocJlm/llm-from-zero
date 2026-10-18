@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "url": "http://127.0.0.1:4187/llm-from-zero/zh-cn/course/16-multimodal/video-generation",
+  "title": "怎样让生成的画面连续发生 | 零基础入门大模型",
+  "modes": [
+    "joint",
+    "clocks",
+    "cost",
+    "condition",
+    "latent",
+    "denominator"
+  ],
+  "header": "- banner:\n  - link \"零基础入门大模型\":\n    - /url: /llm-from-zero/\n  - button \"搜索教程\": 搜索\n  - navigation \"Main Navigation\":\n    - text: Main Navigation\n    - link \"系统课程\":\n      - /url: /llm-from-zero/zh-cn/course/\n    - link \"模型专题\":\n      - /url: /llm-from-zero/zh-cn/models/\n    - link \"论文带读\":\n      - /url: /llm-from-zero/zh-cn/papers/\n    - link \"实验手册\":\n      - /url: /llm-from-zero/zh-cn/labs/\n    - link \"资源对照\":\n      - /url: /llm-from-zero/zh-cn/resources/\n    - link \"我的阅读\":\n      - /url: /llm-from-zero/zh-cn/reading\n  - switch \"切换为深色\"\n  - link \"github\":\n    - /url: https://github.com/DocJlm/llm-from-zero",
+  "toolbar": "- text: 第十六编 · 从图像和声音到多模态模型\n- button \"收藏本篇\"\n- button \"阅读设置\"",
+  "pager": "- navigation \"Pager\":\n  - text: Pager\n  - link \"上一节 从噪声走向数据，速度该怎样学习\":\n    - /url: /llm-from-zero/zh-cn/course/16-multimodal/flow-matching\n  - link \"下一节 模型专题\":\n    - /url: /llm-from-zero/zh-cn/models/",
+  "related": "- navigation \"相关讲解与实验\":\n  - heading \"相关讲解与实验\" [level=2]\n  - list:\n    - listitem:\n      - text: 课程\n      - link \"把去噪网络换成Transformer\":\n        - /url: /llm-from-zero/zh-cn/course/16-multimodal/diffusion-transformer\n    - listitem:\n      - text: 课程\n      - link \"怎样在潜空间按条件生成图片\":\n        - /url: /llm-from-zero/zh-cn/course/16-multimodal/latent-image-generation\n    - listitem:\n      - text: 实验\n      - link \"从轨迹算例到视频生成实验\":\n        - /url: /llm-from-zero/zh-cn/labs/video-generation\n    - listitem:\n      - text: 源码\n      - link \"打开配套实验源码\":\n        - /url: https://github.com/DocJlm/llm-from-zero/blob/main/labs/112-video-generation/README.md",
+  "widget": "- region \"每帧都对，整段为什么仍会跳动\":\n  - text: 01 / 轨迹 解析算例 · 无模型运行\n  - heading \"每帧都对，整段为什么仍会跳动\" [level=3]\n  - paragraph: 四帧位置是 j 加上−1或+1偏移。合格要求每一步都恰好向右移动1；两个方案在每帧使用同样的偏移概率。\n  - text: 偏移怎样抽取\n  - combobox \"偏移怎样抽取\":\n    - option \"每帧独立抽\" [selected]\n    - option \"整段只抽一次\"\n  - text: 偏移+1的概率 p = 0.5\n  - slider \"偏移+1的概率 p = 0.5\": \"0.5\"\n  - text: 观察一条轨迹\n  - combobox \"观察一条轨迹\":\n    - option \"0 · -1, 0, 1, 2\" [selected]\n    - option \"1 · -1, 0, 1, 4\"\n    - option \"2 · -1, 0, 3, 2\"\n    - option \"3 · -1, 0, 3, 4\"\n    - option \"4 · -1, 2, 1, 2\"\n    - option \"5 · -1, 2, 1, 4\"\n    - option \"6 · -1, 2, 3, 2\"\n    - option \"7 · -1, 2, 3, 4\"\n    - option \"8 · 1, 0, 1, 2\"\n    - option \"9 · 1, 0, 1, 4\"\n    - option \"10 · 1, 0, 3, 2\"\n    - option \"11 · 1, 0, 3, 4\"\n    - option \"12 · 1, 2, 1, 2\"\n    - option \"13 · 1, 2, 1, 4\"\n    - option \"14 · 1, 2, 3, 2\"\n    - option \"15 · 1, 2, 3, 4\"\n  - img \"选中轨迹位置-1, 0, 1, 2，概率6.25%\": 帧0 帧1 帧2 帧3 位置\n  - paragraph: 灰虚线是两条合格轨迹；橙线是当前观察对象。可以选中概率为0的组合，此时它并不会被当前分布产生。\n  - text: 整段合格概率\n  - strong: 12.5%\n  - text: 非零概率轨迹数\n  - strong: \"16\"\n  - text: 当前轨迹概率 / 合格\n  - strong: 6.25% / 是\n  - region \"每帧边缘概率\":\n    - table:\n      - rowgroup:\n        - row \"帧 位置 j−1 概率 位置 j+1 概率\":\n          - columnheader \"帧\"\n          - columnheader \"位置 j−1 概率\"\n          - columnheader \"位置 j+1 概率\"\n      - rowgroup:\n        - row \"0 50% 50%\":\n          - rowheader \"0\"\n          - cell \"50%\"\n          - cell \"50%\"\n        - row \"1 50% 50%\":\n          - rowheader \"1\"\n          - cell \"50%\"\n          - cell \"50%\"\n        - row \"2 50% 50%\":\n          - rowheader \"2\"\n          - cell \"50%\"\n          - cell \"50%\"\n        - row \"3 50% 50%\":\n          - rowheader \"3\"\n          - cell \"50%\"\n          - cell \"50%\"\n  - paragraph: p=1/2时，独立方案只有2/16合格，共享方案全部合格；边缘表仍相同。p=0或1时，所有选择退化为同一偏移，不能再用这个退化例子证明学到了时间关系。\n  - text: 显示值经过舍入；宽表可横向滚动，完整精度和来源见记录\n  - button \"复位本例\"\n  - button \"复制当前记录\"\n  - status\n  - group: 查看完整输入、结果与来源",
+  "counts": {
+    "h2": 9,
+    "h3": 120,
+    "math": 534,
+    "mathErrors": 0,
+    "details": 12
+  },
+  "diagnostics": {
+    "errors": [],
+    "console": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  "cli_exit_code": 0,
+  "elapsed_seconds": 5.718,
+  "command": [
+    "cmd",
+    "/d",
+    "/c",
+    "npx.cmd --yes --package @playwright/cli@0.1.22 playwright-cli --session video1616formal run-code --filename output/playwright/video-generation1616-formal/init.js"
+  ],
+  "raw_files": [
+    {
+      "path": "output/playwright/video-generation1616-formal/init-cli.txt",
+      "bytes": 7135,
+      "sha256": "6660578fda8fb90c4ed1e603d431c91d915c69e737b556bade590811431282d6"
+    },
+    {
+      "path": "output/playwright/video-generation1616-formal/init-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
