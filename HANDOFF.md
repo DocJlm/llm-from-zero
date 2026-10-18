@@ -1,17 +1,19 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1615前两节）**：Goal active。父08bd61ddda0435243ea7e0751915ee9ee5b1d648，d7307f核洁净；上一1614正式轮与本轮均progress。接收research/flow-intake-acceptance-v1.json；完整首版尚未完成未公开。
+> **最新续作定位（2026-10-18，1615前四节）**：Goal active。父50713292268853138117c3e73d406c5451011cdb，0b020e核本轮开始洁净；上一1615起步轮与本轮均progress。接收research/flow-section4-acceptance-v1.json；完整首版尚未完成未公开。
 >
-> **下一步RF原文/源码与第3—4节**：先读research/reading/multimodal-flow-intake-v1.md、multimodal-flow-primary-v1.md及ledger。RF2209.03003/作者仓库、Multisample FM仅检索摘要；Guide2412.06264v1仅摘要，不能因读代码而标论文已读。继续一手论文/实现的采用范围，讲路径/参数化、RF/reflow/耦合，再余章与Lab111原创任务/完整A/B/C/D、六完整答案、交互及正式验收。不要重跑已过的A或旧Lab，默认无完整训练/云GPU费用。
+> **下一步第5—6节与Lab111完整设计**：先读research/reading/multimodal-flow-intake-v1.md、multimodal-flow-rf-guide-v1.md及ledger。接读实际采用的Guide求解/似然章节和现代图像flow一手论文/实现，再写NFE/CFG/数值误差及模型组合；推进原创材料、完整A/B/C/D、后四节、六完整答案、交互与正式整页验收。Multisample原文仍仅摘要，Guide未读65页不标全文。不要重跑已过25组或旧Lab，默认无完整模型训练/权重数据下载/云GPU费用。
 >
-> **1615候选**research/reading/multimodal-flow-course-candidate.md23622B/SHA54cff72321cd2b3351adc8c74abdf3dfe87c4f6417e98c85824539c25c5720a9；前两节28小节。6c9c29严格静态146公式/33显示/1表/3来源、先修与内链通过，2d42a9全文作者复读无修改。正式flow-matching.md不存在，正式站点239内容+7导航未变；本轮无build/browser/新代理。
+> **1615候选**research/reading/multimodal-flow-course-candidate.md56526B/SHA3386af521eea82f271ac2ab00749db576c44ba5538210d0e84125c96a8dccdb6；前四节61小节。43c4a5严格静态427公式/60显示/2表/7来源，无警告；前两节21705正文bytes与父提交完全一致。73a625/eb88e7全文作者复读新增第3—4节，无修改，不称独立审阅。正式flow-matching.md不存在，239内容+7导航未变；本轮无build/browser/新代理。
 >
-> **已读FM**arXiv2210.02747v2，2023-02-08，28页25147129B/SHA5eeb39ba516396924aba4787452f9d0abdee88467a4d0c264d9f66cad0c5ee14。636d35获取并渲染，901291/13c8df/d0edfe/13ae72/049b25分组全文读取；28页图全部view_image。页眉Preprint，不能称已读OpenReview会议正式版。原web因PDF体积过大不能读，OpenReview显示验证页；固定arXiv直接获取成功。原PDF/提取/页图只在.references不提交。
+> **新RF全文**arXiv2209.03003v1，41页18024983B/SHAd81790cb6988ef480002adcc84000d4f44855b11fb868001fd53aad133bc3a74；全部文字与页图实际读。文字8c83ab/a8877c/5b9dc3/12e680/75e2f9/f3c5ab/c86e2b；OpenReview验证未绕过，不标正式会议PDF。**Guide部分**2412.06264v1，83页18573090B/SHA520d9cd0f62856033b5f61c6920b3447c4f33ba349eae718113abb3c5b6d096d，实际18页：1—3、25—34、71—75文字及图；其余65页未读。一次合并输出被截断未记信用，之后分批补读受影响图文。清单保持获取时状态，真实阅读以8c6a04生成的ledger为准。
 >
-> **已读Guide所选源码**11568d37f8d5a080e12aa7b5305d9c35ae07d136（commit2026-01-05），99ef96取得13文件且Git blob匹配。12文本1532行全读：9b51e4的README/setup/environment/path/path_sample/scheduler，fd889b的affine/ode_solver/solver/model_wrapper/utils，280e45的LICENSE。Notebook22单元9文字/13代码共213源行280e45全读，03e035提取3原文字输出/2PNG且全看，不执行。README展示图/badges、其他代码/Notebook/图像训练器/torchdiffeq没读。后续Guide不是2023论文实验代码；无新Datawhale全文信用。
+> **RF所选源码**gnobitab/RectifiedFlow固定5a1fd4dd3ea7db764ce370a84ce35f9c8b15fde6，15文本1633行全读：03a330 losses/sde_lib、caf9f7 sampling/run_lib_reflow、dc875f README/main/utils、1ad0b6八配置。README三图、Colab、模型/数据/评测依赖及其余配置未读，不标整库。离线EMA教师RK45；在线固定EMA教师20步Euler；t0=.001、t*999、LPIPS预测z0+score；整批向下取整、含终值更新循环、Euler总dt1与RK45区间.999的区别均记。源码/论文实际历史执行不明。部分文件Apache2头不等于全库许可结论，上游快照不提交。
 >
-> **来源疑点**FM页19 eq43将score目标写成正(x-mu)/sigma²，与eq42定义不符；页20 eq46若s是真score也与页18eq40/路径导数冲突。A第9项alpha.6/sigma.8/data2/current1/beta2，真实score.3125，正确反向速度1.3125，原eq46按真score读得.6875。保留原文，不据此断言历史训练错。p16无偏是log密度，不是指数后密度；Table1/4部分ImageNet32 NLL数字不同，不静默合并。Guide Notebook原8方格坐标/.45，真实密度.45²/8=.0253125，色条注释1/32不符；setup MIT classifier与明确CC BY-NC4.0 LICENSE不同，未把代码改标MIT。仅核本书采用范围。
+> **采用处的核对**：RF逆时钟需要1-r，式13漏平方独立重推；高维直固定点不等于全局OT，O(1/K)是min_k S；详细表2RF蒸馏4.85/.50、3RF5.21/.51，不拼引言最优值。Guide p30 VP/VE标签与公式互换、Code5/6/7示例问题不照抄；p31 Table1经看图确认正确，疑似OCR负号已排除；p72混合次序按既定定义核。只核本书采用处，不扩成整个上游审计。
 >
-> **Lab111 A**labs/111-flow-matching/a_foundations.py首轮3b7a21标准库11组通过，4418b7完整读回：精确插值/MSE、时间重参数化/反向、正终点噪声、条件平均差常数、准确高斯轨迹/一步坍缩、非零损失下界、20点连续性有限差分、等NFE三个标量ODE方法、score符号、耦合成本9vs5、密度注释。模型实例/optimizer/网络/GPU0；脚本拒绝覆盖。B/C/D仅范围合同，材料/模型/矩阵/资源还未冻结，不称完整实验设计已完成。
+> **Lab111 A新增14组**d9805a首轮通过，98b1f9全部报告读回：四路径转换/权重/端点/score/导数/抽样权重/ST/逆时钟、S+V积分、理想高斯reflow、R90非OT反例、三点配对、教师偏置与作者配置算术。a_paths_reflow.py15131B/SHA2992115294f906b077bc5255502c0e519f6ec245b2db21df5eb3c5d65ec91d53，标准库Python3.13.7；无模型/optimizer/GPU/网络或上游执行。4096区间Simpson不是训练结果。原11组保持，累计25组；B/C/D材料/模型/矩阵/完整资源设计仍待。
+>
+> **前轮FM/Guide信用保持**：flow-intake-acceptance-v1.json和multimodal-flow-primary-v1.md/ledger；FM2210.02747v2全28页，Guide库11568d37所选12文本1532行/Notebook22单元213源行、三原文字输出两图已读但未执行。FM附录score符号与Notebook密度注释/CC BY-NC4.0许可问题保持，不据此认领历史训练失败。没有新增Datawhale通读信用。
 >
 > **1614正式保持**docs/zh-cn/course/16-multimodal/diffusion-transformer.md130154B/SHA762924cbea8ed7688ba91a25c7b87fa377c15ba6bf08dc920f53f371b6e118f6；八节110主小节/六答案/六交互已作者复读/构建/整页验收。见dit-formal-acceptance-v1.json与reading/multimodal-dit-formal-v1.md。568公式/96显示/36整页组与1动画补核、28图看/27采用；48局部宽内容键盘横移。旧sidebar过渡图保留。browserdit1614formal与preview4184/PID29644/session96552已关，build81999exit0；无待poll进程。
 >
