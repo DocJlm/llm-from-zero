@@ -3037,3 +3037,13 @@ ff5599关闭浏览器，1771bb有意Ctrl-C预览exit1；f9ee0c确认5185无监�
 新候选第1—3节28小节，3928d5/c503b7/ab020a作者完整分段读回；00de67读回代码/README/措辞。整文件补丁一行缺前导加号失败且未落盘，改分节写入；2c68f3静态v1通过57公式/19显示/4图/4来源。提交前7bf5cd暴露新稿误用了旧1607两文件名，3a1a0b核旧候选65950B/647c8af3、旧设计10882B/202f8a91；c7377a逐字节恢复旧稿，新1618移到multimodal-evidence-assistant-course-candidate.md及assistant-intake-design-v1.md。新正文23911B/55fc5390不变，ff6a24静态v2仅复核新路径；v1原路径报告保留并说明映射。冻结合同旧指针由独立PATH_CLARIFICATION纠正，不改源/预期/结果。805583旧稿diff为空，所有旧正式内容/实验未改。
 
 完整助手、模型可见媒体包/派生文字、审核/保存、B/C/D、后半章、六题交互、正式1618与网站验收仍待。下一步直接第4节与对应材料包合同，不能把CLI定位层或文字桥接替代最终项目。后续多模态收束、第17编、家族、原文、Datawhale、全书验收与完整首版公开全范围保持。7bf5cd仓库PRIVATE；无活进程/新代理/依赖安装。历史12558B固定、课程前缀、日志追加。接收清单research/evidence-locator-acceptance-v1.json。
+
+## 2026-10-19 — 1618材料包/候选机械核查与第4—5节
+
+父d0e4fb6aeb6f54f761fbd46317759ec809c8ac2f，9fb658初始干净/active，上轮本轮progress。53e02b先核新路径未使用，再写PACKET_AND_CANDIDATE_V1合同及packet/CLI。实际PNG投影、重复有序slot、来源隔离、四预算与前缀裁剪、当前状态及类型引用均实现；没有把内部对象冒充厂商API或模型执行。派生文字仅operator_note/authored_control，真实ASR/OCR/后端适配仍待。
+
+8aa75f首次42项全过；a628c0读全部项状态及关键数值：PNG5666→7556字符、双图11332B、文字171B、内部16095B。预算减1删T1，重复引用[8,11)/[17,20)，parent原样本[8000,24000)，错列机械valid仍unreviewed。raw/CLI/坏JSON/破坏副本保留。c70543完成核心/CLI读回，发现v1后续claim错误阶段误标citation；97bfe5保留v1加v2，唯一核心改动每claim重置claim_shape，CLI只换import。2cf4c4重现与限定四项通过，13c873真实v2 CLI退出2/正确阶段/完整原体，未重跑全42或旧49/12。366b5a核57产物、源码副本和v2唯一差异、旧Lab/站/1607不变。
+
+正文新增4/5各十小节，5b0b81/09a3cd实际完整读回。0a7a88核前三节正文原样，7c8a93静态v3：41046B/b082a523，48小节、71公式/24显示、5来源、4图、3JSON块。新增RFC4648第4节实际读取0e7abd，下载与阅读分开，不称全文或新论文/Datawhale通读。包摘要信封由可信运行层关联、原始响应与结束状态由后续适配保存；不要求模型计算自引用SHA。README给packet_cli_v2真实用法，仍明确无笔记保存/回执。
+
+下一步第6节与持久审核/当前状态/笔记版本/回执恢复、本地应用接入；再B素材/真实模型适配与完整D/7—8节/六题交互/正式1618。完整多模态收束、第17编、家族、原文、Datawhale、整书验收与最终公开范围不缩。366b5a PRIVATE；无新模型/tokenizer/ASR/OCR/optimizer/GPU/DDP/新代理/依赖/浏览器/build，正式仍244+7，无活句柄。历史后缀12558B固定、课程前缀、日志追加。清单research/evidence-assistant-packet-acceptance-v1.json。

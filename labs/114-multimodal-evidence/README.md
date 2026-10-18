@@ -1,6 +1,6 @@
 # Lab114：让图像和声音证据回到原件
 
-本目录在制作1618综合项目。当前只完成A层媒体身份、派生视图与引用位置解析；完整模型设计、本地助手接入、保存回执、正文后半和网站验收仍待。已有49项有限检查通过，不是OCR/ASR成绩或完整助手验收。
+本目录在制作1618综合项目。A层身份/定位及材料包/候选机械核查已实现；完整模型设计与适配、本地助手接入、持久审核/保存、正文后半和网站验收仍待。A层49项及只读CLI12项、材料包首轮42项检查通过；这些都不是OCR/ASR成绩或完整助手验收。
 
 完整方案为[1618制作设计](../../research/reading/multimodal-evidence-assistant-intake-design-v1.md)；冻结合同的旧文档指针由[路径勘正](CONTRACT_PATH_CLARIFICATION_V1.md)说明，原合同和运行身份保持。
 
@@ -35,3 +35,26 @@ python -X utf8 labs/114-multimodal-evidence/probe_locators_v1.py --bundle labs/1
 现有context图保留行号，但裁掉了表头上缘；number图只有数字，没有页码和行列。完整字段判读应回到full视图。几何映射正确不会补回被裁掉的上下文。
 
 源码为本项目原创；采用素材保持原课程来源，外部文档只使用必要接口概念。范围与版本见research/reading/multimodal-evidence-primary-v1.md。本A层是有限内部合同，不自称完整W3C Web Annotation/Media Fragments实现。
+
+## 材料包与候选引用
+
+[材料包合同](PACKET_AND_CANDIDATE_V1.md)把有序slot、实际PNG载荷、派生文字、当前状态、字节预算和回答引用连起来。图片重复出现时保留两个slot；文字当前只接受操作者备注/明确作者控制，不能把它标成ASR/OCR运行。模型可见对象不含维护路径、策略或作者参考。
+
+正式入口是packet_cli_v2.py，核心packet_v2.py。v1首轮42项产物保持，v2只修复第二条主张格式错误的阶段标签；[补充说明](PACKET_CLARIFICATION_V2.md)解释修复及后端包身份关联方式，限定4项复核和一条真实CLI拒绝已通过。
+
+生成一份新的内部材料包：
+
+~~~powershell
+python -X utf8 labs/114-multimodal-evidence/packet_cli_v2.py build --bundle labs/114-multimodal-evidence/results/bundle-v1 --catalog-sha256 703d527116d3e3abe834d97eac55f72f0971e6020651b940fdb8fa9fa2e66df2 --state labs/114-multimodal-evidence/examples/operator-state.json --plan labs/114-multimodal-evidence/examples/packet-plan-v1.json --derivations labs/114-multimodal-evidence/examples/derivations-v1.json --output labs/114-multimodal-evidence/results/my-packet
+~~~
+
+输出packet.json与实际预算、保留项、排除项。这个内部对象仍需后端适配，不是可直接发送到任意API的协议，也没有执行模型或tokenizer。两图一备注示例为PNG11332 B、文字171 UTF-8 B、内部规范对象16095 B，不能把这些字节数当token数或显存。
+
+检查已有的作者候选，用它实际绑定的旧包，不伪造一次新模型响应：
+
+~~~powershell
+$taskPacket = Get-Content -Encoding UTF8 labs/114-multimodal-evidence/results/packet-first-v1/packet.json | ConvertFrom-Json
+python -X utf8 labs/114-multimodal-evidence/packet_cli_v2.py check --bundle labs/114-multimodal-evidence/results/bundle-v1 --catalog-sha256 703d527116d3e3abe834d97eac55f72f0971e6020651b940fdb8fa9fa2e66df2 --state labs/114-multimodal-evidence/examples/operator-state.json --packet labs/114-multimodal-evidence/results/packet-first-v1/packet.json --expected-packet-sha256 $taskPacket.packet_sha256 --candidate labs/114-multimodal-evidence/results/packet-first-v1/candidate-authored.json --output labs/114-multimodal-evidence/results/my-candidate-check
+~~~
+
+成功只有mechanical_status=passed、semantic_support=unreviewed。换成同目录wrong-column-mechanically-valid.raw，也会得到合法位置但未审核的结果；它引用了DETAIL的81，却说VALUE为81。程序没有替人工判读签字。超限、坏JSON、模态错用、包/资料换版会保留拒绝，读取上限内的candidate.raw逐字节保存。没有保存笔记或业务回执。
