@@ -57,3 +57,9 @@ C4采用官方[v1.0提交4aebdb4](https://github.com/zai-org/CogVideo/tree/4aebd
 E按白名单动态提取[VBench固定提交](https://github.com/Vchitect/VBench/tree/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490)的7文件、22个AST节点（15定义与7常量），原函数体保持，文本快照不提交。人工帧/特征/光流/检测标签、恒等模型、模拟rank汇总及未运行的依赖在规格明确；首轮报告器失败后只修JSON标量转换，未改上游。项目归属与固定路径保存在manifest和报告，许可完整字节见[LICENSE-VBENCH-APACHE-2.0.txt](LICENSE-VBENCH-APACHE-2.0.txt)。根LICENSE附录的字面年份/姓名占位符不代填；两仓库许可空白等价，字节SHA分别保存。
 
 代码许可不等于I3D、DINO、CLIP、RAFT、AMT、GRiT、MUSIQ等模型或训练数据的许可。本批没有下载或分发它们的权重，不执行排行榜提交。论文原图/全文仅本地阅读；本章使用原创文字、公式与人工控制例，不把作者视频或原实验分数称为本项目结果。
+
+## B完整实验与C原创输入
+
+b_flow_experiment_v1.py、b_design_probe_v1.py和c_job_plan_v1.py为本项目原创。B用PyTorch基本卷积/归一化/优化器构造小模型，没有复制SVD/Cog预训练骨干。results/b-design-first-v1中的一步checkpoint来自本项目有限检查，另外两份刻意无效checkpoint用于拒绝测试；它们不是上游预训练模型。NumPy/PyTorch/Pillow依赖不随项目分发。
+
+C四张首图按Pillow几何规则生成，8张预处理图来自本项目已声明的prepare_image，不含上游图片或模型输出。C运行设计保留采用SVD的水印/过滤流程；明确7fps媒体输出和完整模型恢复仍是待实际运行时接入验证的适配要求，不冒称上游已有该接口。本批没有下载模型权重、改变外部仓库或调用收费服务。

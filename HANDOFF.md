@@ -1,5 +1,23 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（2026-10-18，1616第8节与完整B/C/D设计）**：Goal active。父1dad1e3e341915e27a64cbc29812f723ee5aa419；b0ffb8确认开始洁净。接收research/video-experiment-design-acceptance-v1.json。本轮及上轮均progress，无待poll会话，不是阻塞。整书未完成，继续私有备份，不公开。
+>
+> **下一步直接六份完整题解与机制交互**：先读research/reading/multimodal-video-experiment-design-v1.md和Lab112 README。候选1—8节齐，完整B/C/D设计已写；不要再将它们列为未写。六题覆盖联合/边缘、两时间轴/噪声、时空注意力/mask、VAE形状、条件/续接、评测/资源；随后全章作者复读、正式1616与导航/实验页/必要浏览器验收。统一理解生成、综合项目/收束、第17编、模型家族/原文/Datawhale/首版最终公开全范围保持。用户仅要求完整实验设计，不默认下载权重或跑完整训练/云GPU。
+>
+> **B已交付**：B_EXPERIMENT_DESIGN_V1.md与b-experiment-v1.json先冻结，b_flow_experiment_v1.py原创直线路径流匹配模型，只预测后8帧。逐帧45488、时间耦合45872参数，单帧GroupNorm/共同空间初始化/时间卷积0初始；global8、micro2、计划2000步×2架构×3seed，固定验证选择与4采样seed，完整训练未执行。原family-v2 160/40/40/20段、9帧64²与旧v1泄漏反例保持。
+>
+> **B有限证据**：398691首次六项全过，a77772全部值/产物读回。B01共同函数相同/受控跨帧变化，B02常速度32步误差2.6226e-6，B03真实3次optimizer调用（连续两步与磁盘恢复第二步），参数/AdamW/CPU Generator逐位一致；一步checkpoint590733B，SHA1806e6eb19fa7057c5ca03474e05833fc6cc2f54ddca2fd4ff6c2ba19596eff4。B04未来8帧复制4.5s/反向9s与覆盖/失败分母，B05未训练2步数组首帧保真（非画质），B06数据/状态/协议/覆盖写入拒绝。deliberately两个pt是坏状态测试，不能作训练模型。原规格/输入/脚本按报告身份冻结。CPU3.13.7/torch2.9.1+cpu/NumPy1.26.4，1线程，无GPU/预训练模型。当前resume自动身份未含任意CLI微批，README要求保持micro2；完整train/sample/evaluate串联和六个全训仍未执行，不夸大证据。
+>
+> **额外无训练对照**：b42b7a controls CLI验证集40条件×3=120项，e99566汇总读回：oracle成功1/误差0，copy成功0/未来水平MAE6.75，reverse成功0/13.5。optimizer0，非学习模型质量。旧A/C/R/E均没重跑。
+>
+> **C/D设计完成、实际运行未做**：C_EXPERIMENT_DESIGN_V1.md三路线各32请求，c_job_plan_v1.py于016fd7生成96唯一not_started请求、4原创首图+8预处理PNG；逐张尺寸/像素SHA读回，已看四图montage与SVD红球图，均本项目Pillow规则。权重/加载/运行/媒体/时间/显存/分数仍null。092a7e复核SVD mimwrite没显式fps；7fps保存与读回是待实际执行的输出适配，保留原水印/过滤，fps_id6不等容器fps。Cog仍原SAT v1.0、两CFG；自定义局部窗0..31/17..48重叠15帧，整段身份事件另查，不冒充完整VBench/Long。C完整模型跨进程采样恢复也只设计，不能挪用B或C4证据。D_RESOURCE_AND_RECOVERY_V1.md补CPU/单GPU/DDP/独立推理/模型切分、全局分母、RNG、计时/OOM/恢复，未运行GPU或造资源结果。
+>
+> **正文与验收**：candidate158539B/SHA0a28c9dc72c64c7aa9d16392957011c50d0c59eb23c7b083e0ae5710f2b4b460；108小节436公式110显示7表43来源。旧静态v1保留，8.12作者措辞修订后fdbbac静态v2通过，e99566/b6d536作者复读；前1—7节128646正文bytes不变。正式仍240+7，无1616/build/browser。六答案/交互/全章与全书未完，不mark complete。
+>
+> **历史保持**：E报告序列化失败和九项复核、C4首轮四过三失败与限定复核、C1/2/3/R所有原记录、B family-v2与首版反例保持。本批没有新增论文/Datawhale/第三方通读或16xx代理信用，仅复核既读采用入口。HANDOFF历史12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持，日志仅追加；下列较旧前缀为历史定位。
+>
+
+
 > **最新续作定位（2026-10-18，1616第7节/FVD与VBench/E）**：Goal active。父a006b46be5f2dab498630896a60d1d5ebc99bb3a；558117起始洁净，e1c4fd确认仅本批待交成果。接收research/video-evaluation-acceptance-v1.json。3ab7fc核PRIVATE，保持完整首版前不公开。此前与本轮均progress，不是阻塞。
 >
 > **下一步直接第8节及完整B/C/D**：先看research/reading/multimodal-video-evaluation-v1.md、Lab112 README、B_DATA_CONTRACT_V2.md与C_RELEASE_CONTRACT_V2.md。1—7节候选已齐；B按已有family-v2 160/40/40/20段、9帧64²补完整小模型/训练/采样/基线/指标/恢复；C按官方原版SAT v1.0补模型作业、条件缓存/磁盘恢复/媒体输出读回/自定义评价；D补CPU到多GPU资源设计。然后六答案/交互/全章作者审校/正式1616。统一理解生成、综合项目、第17编、家族/原文/Datawhale/最终公开全部保留。用户要完整设计，不默认下载权重、全训或云GPU。

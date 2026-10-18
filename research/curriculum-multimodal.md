@@ -1,5 +1,9 @@
 # 第十六编：从可追溯的感知输入到多模态模型
 
+> 2026-10-18续作：候选1—8节已齐，108小节/436公式/110显示/7表/43来源；第8节14小节e99566全文复读，b6d536将C输出适配明确为待执行设计要求，fdbbac静态v2通过，前128646正文bytes保持。完整B/C/D实验设计已写，B有原创小模型及train/sample/evaluate/controls接口；398691六项有限检查首轮通过，实际3次optimizer调用、同CPU/micro2磁盘恢复参数/AdamW/RNG逐位一致，无完整训练。b42b7a执行验证集120解析控制项，非生成质量。C已生成96请求与12原始/预处理图，全部模型运行/媒体/指标not_started。下一步六完整题解、机制交互、全章审校/正式1616。见multimodal-video-experiment-design-v1.md及video-experiment-design-acceptance-v1.json。正式240+7，Goal active、私有制作；全书17方向/家族/原文/Datawhale/最终公开范围不缩减。
+>
+
+
 > 2026-10-18续作：候选1—7节已齐，94小节/406公式/105显示/7表/42来源；新增7.1—7.16作者全文复读，前103073正文bytes保持。FVDv2全17页、VBench CVPR2024正文12页+supp18页图文全部实际阅读；代码21文件2736独立行，19全文/1部分/1许可去重。E首轮报告器NumPy int32序列化失败未产生逐项报告，原件保留；只修JSON标量转换后九项重跑通过，7来源22AST，人工特征/流/检测标签，无完整指标模型或GPU。下一步第8节与完整B/C/D模型/训练/采样/恢复/媒体读回/评测/资源设计，随后六答案交互全章审校正式1616。采用与证据见multimodal-video-evaluation-v1.md及video-evaluation-acceptance-v1.json。正式240+7，Goal active、私有制作；整书17方向/家族/原文/Datawhale/最终公开范围不缩减。
 >
 

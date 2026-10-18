@@ -1,6 +1,6 @@
 # Lab112：从一串画面到连贯的视频生成
 
-当前已有 A、C1—C4与R的有限机制/源码检查、B原创材料family-v2和C采用合同。原始失败、接口异常和B初版数据划分反例完整保留。B/C/D 的完整训练、模型和资源设计还在制作，有限检查不表示真实视频生成质量已经验证。
+当前已有A、C1—C4、R、E的有限检查，B family-v2材料、小模型训练/采样实现与六组有限检查，以及完整B/C/D实验设计。C的96条请求计划已经生成，真实模型运行与媒体/质量结果仍为not_started。原始失败、接口异常和B初版数据划分反例完整保留；有限检查不表示完整训练或真实视频生成质量已经验证。
 
 从项目根目录运行：
 
@@ -42,7 +42,7 @@ python -X utf8 labs/112-video-generation/b_build_data_v2.py --output labs/112-vi
 
 [首版合同](B_DATA_CONTRACT_V1.md)与[首版结果](results/b-data-first-v1/report.json)保留为划分反例：首帧没有重叠，全部帧却有重叠。[独立像素审计](results/b-data-independent-audit-v1.json)重构两版各2340帧，确认v2训练/验证/测试及训练、验证与OOD之间的全部帧精确重叠为0。test与OOD有意共用场景；零重复仍不等于真实视频泛化。
 
-[C采用合同v2](C_RELEASE_CONTRACT_V2.md)按官方发布说明将原版5B的运行基底固定为SAT v1.0，补明确的预处理、帧数、scale和CFG教学变体。[v1合同](C_ADOPTION_CONTRACT_V1.md)保留历史；不继续把后期1.5实现与旧5B配置强配。后续B继续小模型训练/采样/指标设计；C完善完整模型作业与评测；D列CPU、单卡、多卡运行/恢复和资源记录。目前不能照此README声称完整B/C/D已可复现。
+[C采用合同v2](C_RELEASE_CONTRACT_V2.md)按官方发布说明将原版5B的运行基底固定为SAT v1.0，补明确的预处理、帧数、scale和CFG教学变体。[v1合同](C_ADOPTION_CONTRACT_V1.md)保留历史；不继续把后期1.5实现与旧5B配置强配。完整实验方案现见[B设计](B_EXPERIMENT_DESIGN_V1.md)、[C设计](C_EXPERIMENT_DESIGN_V1.md)与[D资源/恢复设计](D_RESOURCE_AND_RECOVERY_V1.md)。方案交付与实际训练、权重加载、完整模型/多卡运行分开记录。
 
 C4见[预先规格](C4_RELEASE_SPEC_V1.md)、[输入](c4-inputs-v1.json)、[首轮脚本](c4_release_probe.py)及[首轮报告](results/c4-release-first-v1/report.json)。首轮四项通过、三项因检查脚手架缺少DEFAULT_GUIDER常量而失败；保留原件。[限定复核](C4_SAMPLER_RECHECK_V1.md)只重查失败三项，[结果](results/c4-sampler-recheck-v1/report.json)通过，没有重跑原已过四项。它执行原solver的小张量循环和明确的预测替身，不是完整模型视频生成。读者适配单独在[c_release_interfaces_v1.py](c_release_interfaces_v1.py)，不改上游快照。
 
@@ -61,3 +61,41 @@ python -X utf8 labs/112-video-generation/e_evaluation_report_recheck_v1.py --out
 ```
 
 需要固定上游文本缓存、NumPy、PyTorch CPU和OpenCV，实际版本见报告。原[E适配](e_evaluation_interfaces_v1.py)提供透明矩距离和覆盖预检。E执行原MAE、汇总、条件分母等选定方法，人工替代特征、光流和检测标签；没有下载权重、解码真实视频或运行完整FVD/VBench。原警告、单帧NaN、短序列动态误判和零覆盖除零均作为边界证据保留，不当作模型失败。完整采用与范围见[评测研究记录](../../research/reading/multimodal-video-evaluation-v1.md)。
+
+## B小模型的训练、采样与评价
+
+[完整设计](B_EXPERIMENT_DESIGN_V1.md)、[配置](b-experiment-v1.json)、[程序](b_flow_experiment_v1.py)采用同首帧+[方向,速度]预测后8帧。逐帧版45488参数，时间耦合版45872参数，目标是原创直线路径流匹配。训练/采样均需显式调用，不下载模型。默认CPU；完整GPU与多卡方案见D，当前程序不是DDP入口。
+
+[有限检查脚本](b_design_probe_v1.py)的[首轮报告](results/b-design-first-v1/report.json)六组通过，含真实3次optimizer调用和磁盘恢复逐位对照。`after-step1.pt`仅为这次一步小模型恢复样本；`deliberately-invalid.pt`及`deliberately-wrong-protocol.pt`是拒绝测试材料；`untrained-two-step.npy`是未训练两步输出，均不能当作训练好的模型或质量展示。旧A/C/R/E不重跑。
+
+以下是完整作业命令示例，需自行选择新的输出目录。三训练seed为11/29/47，两架构为independent/coupled；2000是计划总更新数。当前只执行过上述有限检查，未运行六个完整训练作业：
+
+```powershell
+python -X utf8 labs/112-video-generation/b_flow_experiment_v1.py train --architecture coupled --seed 11 --updates 2000 --micro-batch 2 --output labs/112-video-generation/results/my-b-coupled11
+python -X utf8 labs/112-video-generation/b_flow_experiment_v1.py sample --checkpoint labs/112-video-generation/results/my-b-coupled11/step-000200.pt --split validation --output labs/112-video-generation/results/my-b-val200
+python -X utf8 labs/112-video-generation/b_flow_experiment_v1.py evaluate --samples labs/112-video-generation/results/my-b-val200 --output labs/112-video-generation/results/my-b-val200-metrics
+```
+
+对所有预定200步检查点依次评价验证集，按成功率、有效定位误差、较早步数选点；无有效定位时误差按最差候选处理，不把null当0。冻结选择后再用`--split test`及`--split test_speed_ood`分别采样评价，四个固定采样种子全部保留。`--mode frame-only`、`motion-only`、`shuffled`用于条件消融，不能拿测试/消融输出再挑选主模型。
+
+恢复示例使用同seed、同架构、同设备、同环境与`--micro-batch 2`，`--updates`为续跑到的总步数，输出目录仍须是新目录：
+
+```powershell
+python -X utf8 labs/112-video-generation/b_flow_experiment_v1.py train --architecture coupled --seed 11 --updates 400 --micro-batch 2 --resume labs/112-video-generation/results/my-b-coupled11/step-000200.pt --output labs/112-video-generation/results/my-b-resume400
+```
+
+checkpoint自动校验代码/配置/数据及torch/device身份；当前没有把任意CLI微批改动写入checkpoint身份，逐位恢复必须由调用者保持相同微批2。完整train/sample/evaluate三个CLI串联及完整2000步运行未作为本批检查，不能从六项有限结果推定训练质量。代码可以读回已保存结果，不需重新训练。
+
+无训练对照可直接运行`controls --split validation --output 新目录`。已有[验证集控制结果](results/b-controls-validation-v1/controls.json)覆盖40条件×真实目标/复制首帧/反向轨迹共120项：真实目标成功率1，复制与反向0；未来水平MAE分别0、6.75、13.5。后两项利用已知生成规则，是评价器对照，不是模型生成成绩。
+
+## C请求计划与资源设计
+
+[计划器](c_job_plan_v1.py)只绘制首图并生成请求：
+
+```powershell
+python -X utf8 labs/112-video-generation/c_job_plan_v1.py --output labs/112-video-generation/results/my-c-plan
+```
+
+已有[96条请求](results/c-plan-v1/requests.jsonl)、[输入及SHA](results/c-plan-v1/inputs.json)、[计划报告](results/c-plan-v1/report.json)和[运行记录模板](results/c-plan-v1/runtime-template.json)。它们不是已生成视频，实际权重/运行/耗时/显存/分数保持null或not_started。SVD原入口未显式传容器fps，7fps输出适配尚须按C设计在实际运行时实现；原水印/过滤器保留。Cog reader-CFG、完整模型磁盘采样恢复、媒体读回也需按合同实际接入验证。
+
+D给CPU、单GPU、多GPU独立推理/数据并行/模型切分的具体工作分配、全局分母、随机数、通信/恢复和计时边界；不把理论tensor大小当实测峰值，也不默认产生云GPU费用。下一步课程制作是六份题解、交互和全章审校，完整实验设计已经写成独立文件。
