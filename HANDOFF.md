@@ -1,5 +1,23 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（2026-10-18，1616六题与六交互本地验收）**：Goal active。父4970763538973de3ae9c05cbec13b70872233055；79322b起始洁净。本轮与上轮均progress。接收research/video-generation-interactions-acceptance-v1.json。完整首版前持续私有备份，不公开。
+>
+> **下一步全章作者整合审校与正式1616**：读research/reading/multimodal-video-interactions-v1.md及候选。1—8节、六完整题解、六机制交互、Lab112完整B/C/D设计均已写，不再列为待制作。需要全章技术/语言/来源/前后口径审校，再在docs/.vitepress/theme/index.js注册VideoGenerationLab，建立正式video-generation.md与Lab112阅读入口、更新导航/索引/catalog，进行正式build与搜索/阅读进度/书签/手机必要验证。当前主站未注册新组件、未建正式1616；局部fixture通过不等整章或全站完成。统一理解生成/综合项目/收束/第17编/家族/原文/Datawhale/最终公开全范围保留。用户只要完整实验设计，不默认下载权重或全训/云GPU。
+>
+> **六题与计算**：第9节六details/完整推导，dec5a1读题1—3、13af0c读4—6，未做整章全文复读。VideoGenerationLab.vue+utils/video-generation.mjs+data/video-generation-examples.json六模式joint/clocks/cost/latent/condition/denominator。解析枚举、矩与形状、Gaussian、分母；无模型/视频。condition是练习5二维z0例，区别正文5.6三维R例。预先spec后60a948七组计算/编译全过，绑定6既有来源身份，不重跑A/C/R/E/B。使用frontend-design、Playwright技能，Context7核Vue3.5.29 useId/computed官方文档；无新论文/Datawhale/代理信用。初rg显式glob路径错已改目录-g，不是阻塞。
+>
+> **实际浏览器**：tmp/video-generation-preview隔离fixture，源清单research/video-generation-local-preview-v1.json。CLI0.1.22，初session40218/5184，浏览器video-generation1616/PID33572。13043d快照后ffe86f functional通过：45 ID唯一0无label、六默认记录、输入/键盘/复位、空分母null与控件夹紧、真实clipboard及模拟拒绝回退，六答案实际展开98KaTeX/0错误、pageerror0。
+>
+> **视觉失败原件与修正**：5772c1 visual-v1 passed=false，前面1440/390/320明暗5组布局都无横溢出、button/select44px；最后程序化focus非keyboard导致focus-visible断言失败。78bf88真实ArrowRight .5→.55与Tab复核solid2px通过，无焦点CSS改动。原18张长图有固定导航叠加，实际只看3张初图；改用更高视口/卡片top120截图、不隐藏CSS，15张content图全看。随后只两行改组件：reset清复制反馈，footer提示宽表横滚。fd7c71证明反向可精确重建旧组件SHA，计算/data未变，限定复核复位/三宽度/真实键盘横滚通过；2张final图已看。当前组件23584B/SHAf3fe407a1781a9d27dabaa3f0d79c862d94ec9d06c9d012dc477bd8a1d50a7fe；旧7f5f401...保留报告。所有旧失败/截图不删。
+>
+> **正文**：candidate173292B/SHA90049a944e2b75935461a78eb054829b04fc812587c4fd222b3094bfdbdf3d2c；534公式129显示7表43来源，六题+六组件，114三级标题。91bad1旧静态v1保留，状态文案更新后0c6f25静态v2通过。插入标签之外父1—8节146646正文bytes原样。主站仍240+7，无全站build/browser或发布；全章未完成。
+>
+> **清理/健康**：console errors0/warnings0。旧技能参考network命令在已安装CLI不存在，退出1保存；327166读CLI帮助改requests，2becf3退出0，但默认省略387静态请求，不能声称全部HTTP资产已审计。2becf3关闭浏览器；d5269f Ctrl-C终止自建server（exit1属有意中断）；2ea09c明确5184无监听/PID33572不存在。无活session待poll。未来预览从本批manifest的fixture源重建或新目录，创建器拒绝覆盖证据。
+>
+> **保持与待续**：B原六检查/3次optimizer/一步checkpoint/120控制项、C96 not_started与12首图、D资源设计均保持；原C1—C4/R/E失败及限定复核保持。用户授权1503–1514独立审阅不扩张到16xx，没有新spawn。HANDOFF历史12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2原样，日志仅追加。以下旧前缀为历史定位。
+>
+
+
 > **最新续作定位（2026-10-18，1616第8节与完整B/C/D设计）**：Goal active。父1dad1e3e341915e27a64cbc29812f723ee5aa419；b0ffb8确认开始洁净。接收research/video-experiment-design-acceptance-v1.json。本轮及上轮均progress，无待poll会话，不是阻塞。整书未完成，继续私有备份，不公开。
 >
 > **下一步直接六份完整题解与机制交互**：先读research/reading/multimodal-video-experiment-design-v1.md和Lab112 README。候选1—8节齐，完整B/C/D设计已写；不要再将它们列为未写。六题覆盖联合/边缘、两时间轴/噪声、时空注意力/mask、VAE形状、条件/续接、评测/资源；随后全章作者复读、正式1616与导航/实验页/必要浏览器验收。统一理解生成、综合项目/收束、第17编、模型家族/原文/Datawhale/首版最终公开全范围保持。用户仅要求完整实验设计，不默认下载权重或跑完整训练/云GPU。

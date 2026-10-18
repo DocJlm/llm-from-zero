@@ -1,0 +1,968 @@
+### Page
+- Page URL: http://127.0.0.1:5184/
+- Page Title: 看清一段视频里的联系 | 视频生成 · 本地交互
+### Snapshot
+```yaml
+- generic [ref=e3]:
+  - link "Skip to content" [ref=e4] [cursor=pointer]:
+    - /url: "#VPContent"
+  - banner:
+    - generic:
+      - generic:
+        - generic:
+          - link "视频生成 · 本地交互" [ref=e6] [cursor=pointer]:
+            - /url: /
+          - switch "Switch to dark theme" [ref=e10] [cursor=pointer]
+  - generic [ref=e24]:
+    - main [ref=e25]:
+      - generic [ref=e27]:
+        - heading [level=1] [ref=e28]:
+          - text: 看清一段视频里的联系
+          - link "Permalink to “看清一段视频里的联系”" [ref=e29] [cursor=pointer]:
+            - /url: "#看清一段视频里的联系"
+            - text: "#"
+        - paragraph [ref=e30]: 六个解析交互与六道完整题解的本地检查页。这里不运行模型。
+        - heading [level=2] [ref=e31]:
+          - text: 1. joint
+          - link "Permalink to “1. joint”" [ref=e32] [cursor=pointer]:
+            - /url: "#_1-joint"
+            - text: "#"
+        - region [ref=e33]:
+          - generic [ref=e34]:
+            - generic [ref=e35]: 01 / 轨迹
+            - generic [ref=e36]: 解析算例 · 无模型运行
+          - heading "每帧都对，整段为什么仍会跳动" [level=3] [ref=e37]
+          - paragraph [ref=e38]: 四帧位置是 j 加上−1或+1偏移。合格要求每一步都恰好向右移动1；两个方案在每帧使用同样的偏移概率。
+          - generic [ref=e39]:
+            - generic [ref=e40]:
+              - text: 偏移怎样抽取
+              - combobox "偏移怎样抽取" [ref=e41]:
+                - option "每帧独立抽" [selected]
+                - option "整段只抽一次"
+            - generic [ref=e42]:
+              - text: 偏移+1的概率 p = 0.5
+              - slider "偏移+1的概率 p = 0.5" [ref=e43]: "0.5"
+            - generic [ref=e44]:
+              - text: 观察一条轨迹
+              - combobox "观察一条轨迹" [ref=e45]:
+                - option "0 · -1, 0, 1, 2" [selected]
+                - option "1 · -1, 0, 1, 4"
+                - option "2 · -1, 0, 3, 2"
+                - option "3 · -1, 0, 3, 4"
+                - option "4 · -1, 2, 1, 2"
+                - option "5 · -1, 2, 1, 4"
+                - option "6 · -1, 2, 3, 2"
+                - option "7 · -1, 2, 3, 4"
+                - option "8 · 1, 0, 1, 2"
+                - option "9 · 1, 0, 1, 4"
+                - option "10 · 1, 0, 3, 2"
+                - option "11 · 1, 0, 3, 4"
+                - option "12 · 1, 2, 1, 2"
+                - option "13 · 1, 2, 1, 4"
+                - option "14 · 1, 2, 3, 2"
+                - option "15 · 1, 2, 3, 4"
+          - img "选中轨迹位置-1, 0, 1, 2，概率6.25%" [ref=e46]:
+            - generic [ref=e51]: 帧0
+            - generic [ref=e54]: 帧1
+            - generic [ref=e57]: 帧2
+            - generic [ref=e60]: 帧3
+            - generic [ref=e63]: 位置
+          - paragraph [ref=e64]: 灰虚线是两条合格轨迹；橙线是当前观察对象。可以选中概率为0的组合，此时它并不会被当前分布产生。
+          - generic [ref=e65]:
+            - generic [ref=e66]:
+              - generic [ref=e67]: 整段合格概率
+              - strong [ref=e68]: 12.5%
+            - generic [ref=e69]:
+              - generic [ref=e70]: 非零概率轨迹数
+              - strong [ref=e71]: "16"
+            - generic [ref=e72]:
+              - generic [ref=e73]: 当前轨迹概率 / 合格
+              - strong [ref=e74]: 6.25% / 是
+          - region "每帧边缘概率" [ref=e75]:
+            - table [ref=e76]:
+              - rowgroup [ref=e77]:
+                - row [ref=e78]:
+                  - columnheader "帧" [ref=e79]
+                  - columnheader "位置 j−1 概率" [ref=e80]
+                  - columnheader "位置 j+1 概率" [ref=e81]
+              - rowgroup [ref=e82]:
+                - row [ref=e83]:
+                  - rowheader "0" [ref=e84]
+                  - cell "50%" [ref=e85]
+                  - cell "50%" [ref=e86]
+                - row [ref=e87]:
+                  - rowheader "1" [ref=e88]
+                  - cell "50%" [ref=e89]
+                  - cell "50%" [ref=e90]
+                - row [ref=e91]:
+                  - rowheader "2" [ref=e92]
+                  - cell "50%" [ref=e93]
+                  - cell "50%" [ref=e94]
+                - row [ref=e95]:
+                  - rowheader "3" [ref=e96]
+                  - cell "50%" [ref=e97]
+                  - cell "50%" [ref=e98]
+          - paragraph [ref=e99]: p=1/2时，独立方案只有2/16合格，共享方案全部合格；边缘表仍相同。p=0或1时，所有选择退化为同一偏移，不能再用这个退化例子证明学到了时间关系。
+          - generic [ref=e100]:
+            - generic [ref=e101]: 显示数值经过舍入，完整精度和来源见记录
+            - button "复位本例" [ref=e102] [cursor=pointer]
+            - button "复制当前记录" [ref=e103] [cursor=pointer]
+          - status
+          - group [ref=e104]:
+            - generic "查看完整输入、结果与来源" [ref=e105] [cursor=pointer]
+        - heading [level=2] [ref=e106]:
+          - text: 2. clocks
+          - link "Permalink to “2. clocks”" [ref=e107] [cursor=pointer]:
+            - /url: "#_2-clocks"
+            - text: "#"
+        - region [ref=e108]:
+          - generic [ref=e109]:
+            - generic [ref=e110]: 02 / 时钟
+            - generic [ref=e111]: 解析算例 · 无模型运行
+          - heading "换噪声水平，与播放下一帧有什么不同" [level=3] [ref=e112]
+          - paragraph [ref=e113]: 固定干净值[1,2,3,4]与噪声[1,−1,1,−1]。每个噪声水平都包含四个媒体位置；改变播放fps只改变这些位置的时间戳。
+          - generic [ref=e114]:
+            - generic [ref=e115]:
+              - text: 整段噪声状态
+              - combobox "整段噪声状态" [ref=e116]:
+                - option "α=4/5，σ=3/5" [selected]
+                - option "α=3/5，σ=4/5"
+            - generic [ref=e117]:
+              - text: 播放帧率
+              - combobox "播放帧率" [ref=e118]:
+                - option "4 fps" [selected]
+                - option "8 fps"
+          - generic [ref=e119]:
+            - generic [ref=e120]:
+              - text: 帧0 · 0秒
+              - generic [ref=e121]: "1.4"
+              - text: αx + σε
+            - generic [ref=e122]:
+              - text: 帧1 · 0.25秒
+              - generic [ref=e123]: "1"
+              - text: αx + σε
+            - generic [ref=e124]:
+              - text: 帧2 · 0.5秒
+              - generic [ref=e125]: "3"
+              - text: αx + σε
+            - generic [ref=e126]:
+              - text: 帧3 · 0.75秒
+              - generic [ref=e127]: "2.6"
+              - text: αx + σε
+          - generic [ref=e128]:
+            - generic [ref=e129]:
+              - generic [ref=e130]: 首末观测跨度
+              - strong [ref=e131]: 0.75 秒
+            - generic [ref=e132]:
+              - generic [ref=e133]: 恒定fps播放覆盖
+              - strong [ref=e134]: 1 秒
+          - heading "另外比较噪声分布的协方差" [level=4] [ref=e135]
+          - paragraph [ref=e136]: 让每坐标方差保持1，坐标间协方差为λ。下面计算分布的矩，不是用上方一个固定噪声向量估计协方差。
+          - generic [ref=e137]:
+            - text: 相关程度 λ = 0
+            - slider "相关程度 λ = 0" [ref=e138]: "0"
+          - region "四坐标噪声协方差矩阵" [ref=e139]:
+            - table [ref=e140]:
+              - rowgroup [ref=e141]:
+                - row [ref=e142]:
+                  - rowheader "坐标0" [ref=e143]
+                  - cell "1" [ref=e144]
+                  - cell "0" [ref=e145]
+                  - cell "0" [ref=e146]
+                  - cell "0" [ref=e147]
+                - row [ref=e148]:
+                  - rowheader "坐标1" [ref=e149]
+                  - cell "0" [ref=e150]
+                  - cell "1" [ref=e151]
+                  - cell "0" [ref=e152]
+                  - cell "0" [ref=e153]
+                - row [ref=e154]:
+                  - rowheader "坐标2" [ref=e155]
+                  - cell "0" [ref=e156]
+                  - cell "0" [ref=e157]
+                  - cell "1" [ref=e158]
+                  - cell "0" [ref=e159]
+                - row [ref=e160]:
+                  - rowheader "坐标3" [ref=e161]
+                  - cell "0" [ref=e162]
+                  - cell "0" [ref=e163]
+                  - cell "0" [ref=e164]
+                  - cell "1" [ref=e165]
+          - generic [ref=e166]:
+            - generic [ref=e167]:
+              - generic [ref=e168]: 期望平方范数
+              - strong [ref=e169]: "4"
+            - generic [ref=e170]:
+              - generic [ref=e171]: 相邻噪声差的方差
+              - strong [ref=e172]: "2"
+          - paragraph [ref=e173]: λ=0是独立坐标的矩，λ=1是完全共享的矩。每帧方差与总平方范数不变，整段分布仍改变；不能直接把训练噪声换成共享噪声并假定模型仍匹配。
+          - generic [ref=e174]:
+            - generic [ref=e175]: 显示数值经过舍入，完整精度和来源见记录
+            - button "复位本例" [ref=e176] [cursor=pointer]
+            - button "复制当前记录" [ref=e177] [cursor=pointer]
+          - status
+          - group [ref=e178]:
+            - generic "查看完整输入、结果与来源" [ref=e179] [cursor=pointer]
+        - heading [level=2] [ref=e180]:
+          - text: 3. cost
+          - link "Permalink to “3. cost”" [ref=e181] [cursor=pointer]:
+            - /url: "#_3-cost"
+            - text: "#"
+        - region [ref=e182]:
+          - generic [ref=e183]:
+            - generic [ref=e184]: 03 / 联系
+            - generic [ref=e185]: 解析算例 · 无模型运行
+          - heading "谁可以看谁，需要多少得分槽" [level=3] [ref=e186]
+          - paragraph [ref=e187]: 固定batch2、3头、每得分4字节。先算得分槽，再看视频与独立图片在时间块里允许哪些联系。
+          - generic [ref=e188]:
+            - generic [ref=e189]:
+              - text: 帧数 F = 4
+              - slider "帧数 F = 4" [ref=e190]: "4"
+            - generic [ref=e191]:
+              - text: 每帧空间位置 S = 6
+              - slider "每帧空间位置 S = 6" [ref=e192]: "6"
+          - region "注意力得分槽与载荷" [ref=e193]:
+            - table [ref=e194]:
+              - rowgroup [ref=e195]:
+                - row [ref=e196]:
+                  - columnheader "结构" [ref=e197]
+                  - columnheader "当前槽数" [ref=e198]
+                  - columnheader "帧数翻倍后的倍率" [ref=e199]
+                  - columnheader "声明的得分字节载荷" [ref=e200]
+              - rowgroup [ref=e201]:
+                - row [ref=e202]:
+                  - rowheader "全时空 (FS)²" [ref=e203]
+                  - cell "576" [ref=e204]
+                  - cell "4" [ref=e205]
+                  - cell "13,824" [ref=e206]
+                - row [ref=e207]:
+                  - rowheader "空间＋时间 FS²+SF²" [ref=e208]
+                  - cell "240" [ref=e209]
+                  - cell "2.8" [ref=e210]
+                  - cell "5,760" [ref=e211]
+          - paragraph [ref=e212]: 这是得分数组元素数的算术。分解的两项未必同时存活；没有测量峰值显存、总FLOPs或速度。
+          - generic [ref=e213]:
+            - generic [ref=e214]:
+              - text: 同一视频的时间槽 = 3
+              - slider "同一视频的时间槽 = 3" [ref=e215]: "3"
+            - generic [ref=e216]:
+              - text: 独立图片数 = 2
+              - slider "独立图片数 = 2" [ref=e217]: "2"
+          - region "时间块允许矩阵" [ref=e218]:
+            - table [ref=e219]:
+              - rowgroup [ref=e220]:
+                - row [ref=e221]:
+                  - columnheader "查询 / 键" [ref=e222]
+                  - columnheader "V0" [ref=e223]
+                  - columnheader "V1" [ref=e224]
+                  - columnheader "V2" [ref=e225]
+                  - columnheader "I0" [ref=e226]
+                  - columnheader "I1" [ref=e227]
+              - rowgroup [ref=e228]:
+                - row [ref=e229]:
+                  - rowheader "V0" [ref=e230]
+                  - cell "1" [ref=e231]
+                  - cell "1" [ref=e232]
+                  - cell "1" [ref=e233]
+                  - cell "·" [ref=e234]
+                  - cell "·" [ref=e235]
+                - row [ref=e236]:
+                  - rowheader "V1" [ref=e237]
+                  - cell "1" [ref=e238]
+                  - cell "1" [ref=e239]
+                  - cell "1" [ref=e240]
+                  - cell "·" [ref=e241]
+                  - cell "·" [ref=e242]
+                - row [ref=e243]:
+                  - rowheader "V2" [ref=e244]
+                  - cell "1" [ref=e245]
+                  - cell "1" [ref=e246]
+                  - cell "1" [ref=e247]
+                  - cell "·" [ref=e248]
+                  - cell "·" [ref=e249]
+                - row [ref=e250]:
+                  - rowheader "I0" [ref=e251]
+                  - cell "·" [ref=e252]
+                  - cell "·" [ref=e253]
+                  - cell "·" [ref=e254]
+                  - cell "1" [ref=e255]
+                  - cell "·" [ref=e256]
+                - row [ref=e257]:
+                  - rowheader "I1" [ref=e258]
+                  - cell "·" [ref=e259]
+                  - cell "·" [ref=e260]
+                  - cell "·" [ref=e261]
+                  - cell "·" [ref=e262]
+                  - cell "1" [ref=e263]
+          - paragraph [ref=e264]: 允许位置 11 个；零logit输出 [2, 2, 2, 10, 20]；错误全连接会全部变成 7.2。
+          - paragraph [ref=e265]: V属于同一视频，I各是一张独立图片；1表示允许，点表示禁止。此处视频共同去噪，视频块不是因果下三角。
+          - generic [ref=e266]:
+            - generic [ref=e267]: 显示数值经过舍入，完整精度和来源见记录
+            - button "复位本例" [ref=e268] [cursor=pointer]
+            - button "复制当前记录" [ref=e269] [cursor=pointer]
+          - status
+          - group [ref=e270]:
+            - generic "查看完整输入、结果与来源" [ref=e271] [cursor=pointer]
+        - heading [level=2] [ref=e272]:
+          - text: 4. latent
+          - link "Permalink to “4. latent”" [ref=e273] [cursor=pointer]:
+            - /url: "#_4-latent"
+            - text: "#"
+        - region [ref=e274]:
+          - generic [ref=e275]:
+            - generic [ref=e276]: 04 / 形状
+            - generic [ref=e277]: 解析算例 · 无模型运行
+          - heading "首块与后续块，怎样合成49帧" [level=3] [ref=e278]
+          - paragraph [ref=e279]: 固定原Cog SAT v1.0的16通道latent、60×90空间和2×2空间patch。这里按已采用的形状规则计算，不构造模型。
+          - generic [ref=e280]:
+            - generic [ref=e281]:
+              - text: 潜时间位置
+              - combobox "潜时间位置" [ref=e282]:
+                - option "9 → 33像素帧"
+                - option "11 → 41像素帧"
+                - option "13 → 49像素帧" [selected]
+            - generic [ref=e283]:
+              - checkbox "加入I2V图像条件通道" [ref=e284]
+              - text: 加入I2V图像条件通道
+            - generic [ref=e285]:
+              - checkbox "合并CFG两分支batch" [checked] [ref=e286]
+              - text: 合并CFG两分支batch
+          - generic [ref=e287]: 采样 BTCHW：1 × 13 × 16 × 60 × 90VAE BCTHW：1 × 16 × 13 × 60 × 90patch权重：3072 × 16 × 2 × 2
+          - generic [ref=e288]:
+            - generic [ref=e289]:
+              - generic [ref=e290]: 视觉＋文本 = 联合token
+              - strong [ref=e291]: 17,550 + 226 = 17,776
+            - generic [ref=e292]:
+              - generic [ref=e293]: 网络分支batch
+              - strong [ref=e294]: "2"
+            - generic [ref=e295]:
+              - generic [ref=e296]: 单份bf16 latent载荷
+              - strong [ref=e297]: 2,246,400 B
+          - generic [ref=e298]:
+            - checkbox "故意错误：每一块都按首块规则处理" [ref=e299]
+            - text: 故意错误：每一块都按首块规则处理
+          - generic [ref=e300]:
+            - generic [ref=e301]:
+              - text: "[0, 3)"
+              - generic [ref=e302]: 3 → 9帧
+              - text: 首块
+            - generic [ref=e303]:
+              - text: "[3, 5)"
+              - generic [ref=e304]: 2 → 8帧
+              - text: 后续块
+            - generic [ref=e305]:
+              - text: "[5, 7)"
+              - generic [ref=e306]: 2 → 8帧
+              - text: 后续块
+            - generic [ref=e307]:
+              - text: "[7, 9)"
+              - generic [ref=e308]: 2 → 8帧
+              - text: 后续块
+            - generic [ref=e309]:
+              - text: "[9, 11)"
+              - generic [ref=e310]: 2 → 8帧
+              - text: 后续块
+            - generic [ref=e311]:
+              - text: "[11, 13)"
+              - generic [ref=e312]: 2 → 8帧
+              - text: 后续块
+          - paragraph [ref=e313]: 解码合计 49 帧；正确合同要求 49 帧。
+          - paragraph [ref=e314]: CFG改变batch，不把单分支序列翻倍。I2V增加patch输入通道，不把生成latent的16通道改成32。长度正确也不证明缓存、缩放和像素解码都正确。
+          - generic [ref=e315]:
+            - generic [ref=e316]: 显示数值经过舍入，完整精度和来源见记录
+            - button "复位本例" [ref=e317] [cursor=pointer]
+            - button "复制当前记录" [ref=e318] [cursor=pointer]
+          - status
+          - group [ref=e319]:
+            - generic "查看完整输入、结果与来源" [ref=e320] [cursor=pointer]
+        - heading [level=2] [ref=e321]:
+          - text: 5. condition
+          - link "Permalink to “5. condition”" [ref=e322] [cursor=pointer]:
+            - /url: "#_5-condition"
+            - text: "#"
+        - region [ref=e323]:
+          - generic [ref=e324]:
+            - generic [ref=e325]: 05 / 已知信息
+            - generic [ref=e326]: 解析算例 · 无模型运行
+          - heading "准确条件均值与重建引导差在哪里" [level=3] [ref=e327]
+          - paragraph [ref=e328]: 二维零均值单位方差Gaussian数据，相关系数ρ；观察带噪z=(0,0)，再给定干净xₐ。比较准确均值和近似重建引导，σ²=1−α²。
+          - generic [ref=e329]:
+            - generic [ref=e330]:
+              - text: 数据相关 ρ = 0.6
+              - slider "数据相关 ρ = 0.6" [ref=e331]: "0.6"
+            - generic [ref=e332]:
+              - text: 信号系数 α = 0.8
+              - slider "信号系数 α = 0.8" [ref=e333]: "0.8"
+            - generic [ref=e334]:
+              - text: 已知干净 xₐ = 1
+              - slider "已知干净 xₐ = 1" [ref=e335]: "1"
+            - generic [ref=e336]:
+              - text: 近似引导权重 = 1
+              - slider "近似引导权重 = 1" [ref=e337]: "1"
+          - generic [ref=e338]:
+            - checkbox "故意切断重建对输入的梯度（校正变0）" [ref=e339]
+            - text: 故意切断重建对输入的梯度（校正变0）
+          - generic [ref=e340]:
+            - generic [ref=e341]:
+              - generic [ref=e342]: 准确条件均值
+              - strong [ref=e343]: "0.28067"
+            - generic [ref=e344]:
+              - generic [ref=e345]: 准确score恒等式
+              - strong [ref=e346]: "0.28067"
+            - generic [ref=e347]:
+              - generic [ref=e348]: 近似重建引导后的均值
+              - strong [ref=e349]: "0.16215"
+          - generic [ref=e350]: 未附加干净条件的均值：0Kₐᵦ = 0.2026875；Pₐₐ = 0.3249756近似与准确均值的绝对差：0.1185153
+          - paragraph [ref=e351]: 默认准确值135/481，近似值2160/13321。某一点调权重碰巧相等不证明完整条件采样正确；冻结网络参数也不等于切断输入梯度。α限制在小于1的范围，避免把零噪声下不一致的观测硬算成有效条件。
+          - generic [ref=e352]:
+            - generic [ref=e353]: 显示数值经过舍入，完整精度和来源见记录
+            - button "复位本例" [ref=e354] [cursor=pointer]
+            - button "复制当前记录" [ref=e355] [cursor=pointer]
+          - status
+          - group [ref=e356]:
+            - generic "查看完整输入、结果与来源" [ref=e357] [cursor=pointer]
+        - heading [level=2] [ref=e358]:
+          - text: 6. denominator
+          - link "Permalink to “6. denominator”" [ref=e359] [cursor=pointer]:
+            - /url: "#_6-denominator"
+            - text: "#"
+        - region [ref=e360]:
+          - generic [ref=e361]:
+            - generic [ref=e362]: 06 / 分母
+            - generic [ref=e363]: 解析算例 · 无模型运行
+          - heading "同一份结果，换个汇总单位会怎样" [level=3] [ref=e364]
+          - paragraph [ref=e365]: 给定A两帧得1、B四帧得1/6。分数固定，只改变汇总的观察单位，不在此重新运行特征网络。
+          - generic [ref=e366]:
+            - text: 主体一致性汇总
+            - combobox "主体一致性汇总" [ref=e367]:
+              - option "按有效比较项加权" [selected]
+              - option "每段视频等权"
+          - generic [ref=e368]:
+            - generic [ref=e369]:
+              - text: A · 2帧
+              - generic [ref=e370]: 权重 1
+              - text: 分数 1
+            - generic [ref=e371]:
+              - text: B · 4帧
+              - generic [ref=e372]: 权重 3
+              - text: 分数 0.16667
+          - paragraph [ref=e373]: 汇总分数 0.375；比较项口径为3/8，视频口径为7/12。
+          - heading "颜色：八帧里有多少真正进入分母" [level=4] [ref=e374]
+          - generic [ref=e375]:
+            - generic [ref=e376]:
+              - text: 可用目标描述帧 = 2
+              - slider "可用目标描述帧 = 2" [ref=e377]: "2"
+            - generic [ref=e378]:
+              - text: 其中有红球证据 = 1
+              - slider "其中有红球证据 = 1" [ref=e379]: "1"
+          - generic [ref=e380]:
+            - generic [ref=e381]:
+              - generic [ref=e382]: 条件颜色分数
+              - strong [ref=e383]: 50%
+            - generic [ref=e384]:
+              - generic [ref=e385]: 可用帧覆盖率
+              - strong [ref=e386]: 25%
+            - generic [ref=e387]:
+              - generic [ref=e388]: 全部帧中的红球证据
+              - strong [ref=e389]: 12.5%
+          - heading "请求：96条计划的失败是否保留" [level=4] [ref=e390]
+          - generic [ref=e391]:
+            - generic [ref=e392]:
+              - text: 有效返回 = 80
+              - slider "有效返回 = 80" [ref=e393]: "80"
+            - generic [ref=e394]:
+              - text: 其中满足任务 = 60
+              - slider "其中满足任务 = 60" [ref=e395]: "60"
+          - generic [ref=e396]:
+            - generic [ref=e397]:
+              - generic [ref=e398]: 按96条计划计算
+              - strong [ref=e399]: 62.5%
+            - generic [ref=e400]:
+              - generic [ref=e401]: 仅有效返回中计算
+              - strong [ref=e402]: 75%
+            - generic [ref=e403]:
+              - generic [ref=e404]: 失败或缺失请求
+              - strong [ref=e405]: "16"
+          - paragraph [ref=e406]: 降低有效数时，成功数也限制在有效数以内；空有效集合的比例未定义。这里是题目给定的计数，不是C的运行结果，不能写回未执行的96条请求。
+          - generic [ref=e407]:
+            - generic [ref=e408]: 显示数值经过舍入，完整精度和来源见记录
+            - button "复位本例" [ref=e409] [cursor=pointer]
+            - button "复制当前记录" [ref=e410] [cursor=pointer]
+          - status
+          - group [ref=e411]:
+            - generic "查看完整输入、结果与来源" [ref=e412] [cursor=pointer]
+        - heading [level=2] [ref=e413]:
+          - text: 9. 六道题，把关系与分母算清楚
+          - link "Permalink to “9. 六道题，把关系与分母算清楚”" [ref=e414] [cursor=pointer]:
+            - /url: "#_9-六道题-把关系与分母算清楚"
+            - text: "#"
+        - heading [level=3] [ref=e415]:
+          - text: 练习1：四帧边缘分布相同，为什么合格概率相差八倍
+          - link "Permalink to “练习1：四帧边缘分布相同，为什么合格概率相差八倍”" [ref=e416] [cursor=pointer]:
+            - /url: "#练习1-四帧边缘分布相同-为什么合格概率相差八倍"
+            - text: "#"
+        - paragraph [ref=e417]: 有四个媒体时刻，基准位置为[0,1,2,3]。偏移取−1或+1，各以一半概率发生。方案A只抽一次偏移并用于全段；方案B为每帧独立抽偏移。把每一步位移恰好为1定义为本题的合格轨迹。
+        - list [ref=e418]:
+          - listitem [ref=e419]: 写出方案A的全部轨迹和每帧边缘，证明方案B具有相同的四个边缘。
+          - listitem [ref=e420]:
+            - text: 计算两方案的合格概率。若+1概率改成
+            - generic [ref=e421]:
+              - math [ref=e423]:
+                - generic [ref=e424]: p
+              - generic [ref=e428]: p
+            - text: ，且仍保持帧间独立，合格概率是多少？
+          - listitem [ref=e429]: 如果生成器永远输出第一帧不动，它在本题是否合格？为什么相邻帧很相似不能代替运动判据？
+        - group [ref=e430]:
+          - generic "展开完整解答" [ref=e431] [cursor=pointer]
+        - heading [level=3] [ref=e432]:
+          - text: 练习2：一段视频为什么有两根时间轴
+          - link "Permalink to “练习2：一段视频为什么有两根时间轴”" [ref=e433] [cursor=pointer]:
+            - /url: "#练习2-一段视频为什么有两根时间轴"
+            - text: "#"
+        - paragraph [ref=e434]:
+          - text: 固定干净坐标
+          - generic [ref=e435]:
+            - math [ref=e437]:
+              - generic [ref=e439]:
+                - generic [ref=e440]: x
+                - generic [ref=e441]: =
+                - generic [ref=e442]: (
+                - generic [ref=e443]: "1"
+                - generic [ref=e444]: ","
+                - generic [ref=e445]: "2"
+                - generic [ref=e446]: ","
+                - generic [ref=e447]: "3"
+                - generic [ref=e448]: ","
+                - generic [ref=e449]: "4"
+                - generic [ref=e450]: )
+            - generic [aria-hidden] [ref=e451]:
+              - generic [ref=e452]: x =
+              - generic [ref=e453]: (1, 2, 3, 4)
+          - text: 和噪声
+          - generic [ref=e454]:
+            - math [ref=e456]:
+              - generic [ref=e458]:
+                - generic [ref=e459]: ϵ
+                - generic [ref=e460]: =
+                - generic [ref=e461]: (
+                - generic [ref=e462]: "1"
+                - generic [ref=e463]: ","
+                - generic [ref=e464]: −
+                - generic [ref=e465]: "1"
+                - generic [ref=e466]: ","
+                - generic [ref=e467]: "1"
+                - generic [ref=e468]: ","
+                - generic [ref=e469]: −
+                - generic [ref=e470]: "1"
+                - generic [ref=e471]: )
+            - generic [aria-hidden] [ref=e472]:
+              - generic [ref=e473]: ϵ =
+              - generic [ref=e474]: (1, −1, 1, −1)
+          - text: 。媒体帧时刻为
+          - generic [ref=e475]:
+            - math [ref=e477]:
+              - generic [ref=e479]:
+                - generic [ref=e480]: (
+                - generic [ref=e481]: "0"
+                - generic [ref=e482]: ","
+                - generic [ref=e483]: "1"
+                - generic [ref=e484]: /
+                - generic [ref=e485]: "4"
+                - generic [ref=e486]: ","
+                - generic [ref=e487]: "1"
+                - generic [ref=e488]: /
+                - generic [ref=e489]: "2"
+                - generic [ref=e490]: ","
+                - generic [ref=e491]: "3"
+                - generic [ref=e492]: /
+                - generic [ref=e493]: "4"
+                - generic [ref=e494]: )
+            - generic [ref=e496]: (0, 1/4, 1/2, 3/4)
+          - text: 秒。两个噪声状态分别采用
+          - generic [ref=e497]:
+            - math [ref=e499]:
+              - generic [ref=e501]:
+                - generic [ref=e502]: (
+                - generic [ref=e503]: α
+                - generic [ref=e504]: ","
+                - generic [ref=e505]: σ
+                - generic [ref=e506]: )
+                - generic [ref=e507]: =
+                - generic [ref=e508]: (
+                - generic [ref=e509]: "4"
+                - generic [ref=e510]: /
+                - generic [ref=e511]: "5"
+                - generic [ref=e512]: ","
+                - generic [ref=e513]: "3"
+                - generic [ref=e514]: /
+                - generic [ref=e515]: "5"
+                - generic [ref=e516]: )
+            - generic [aria-hidden] [ref=e517]:
+              - generic [ref=e518]: (α, σ) =
+              - generic [ref=e519]: (4/5, 3/5)
+          - text: 与
+          - generic [ref=e520]:
+            - math [ref=e522]:
+              - generic [ref=e524]:
+                - generic [ref=e525]: (
+                - generic [ref=e526]: "3"
+                - generic [ref=e527]: /
+                - generic [ref=e528]: "5"
+                - generic [ref=e529]: ","
+                - generic [ref=e530]: "4"
+                - generic [ref=e531]: /
+                - generic [ref=e532]: "5"
+                - generic [ref=e533]: )
+            - generic [ref=e535]: (3/5, 4/5)
+          - text: ，均按
+          - generic [ref=e536]:
+            - math [ref=e538]:
+              - generic [ref=e540]:
+                - generic [ref=e541]: z
+                - generic [ref=e542]: =
+                - generic [ref=e543]: α
+                - generic [ref=e544]: x
+                - generic [ref=e545]: +
+                - generic [ref=e546]: σ
+                - generic [ref=e547]: ϵ
+            - generic [aria-hidden] [ref=e548]:
+              - generic [ref=e549]: z =
+              - generic [ref=e550]: αx +
+              - generic [ref=e551]: σϵ
+          - text: 构造。
+        - list [ref=e552]:
+          - listitem [ref=e553]: 算出两个完整状态。为什么不能把它们叫“视频的前两帧”？
+          - listitem [ref=e554]: 将播放帧率从4改成8，但保持四个位置值不变，媒体时间戳与噪声状态分别怎样改变？首末观测跨度与四帧播放覆盖长度是多少？
+          - listitem [ref=e555]: 比较四维独立零均值、单位方差噪声与一个这样的噪声复制四次的协方差、期望平方范数和相邻差方差。
+        - group [ref=e556]:
+          - generic "展开完整解答" [ref=e557] [cursor=pointer]
+        - heading [level=3] [ref=e558]:
+          - text: 练习3：分解注意力省了哪些槽，掩码又允许谁看谁
+          - link "Permalink to “练习3：分解注意力省了哪些槽，掩码又允许谁看谁”" [ref=e559] [cursor=pointer]:
+            - /url: "#练习3-分解注意力省了哪些槽-掩码又允许谁看谁"
+            - text: "#"
+        - paragraph [ref=e560]:
+          - text: 设每段
+          - generic [ref=e561]:
+            - math [ref=e563]:
+              - generic [ref=e565]:
+                - generic [ref=e566]: F
+                - generic [ref=e567]: =
+                - generic [ref=e568]: "4"
+            - generic [aria-hidden] [ref=e569]:
+              - generic [ref=e570]: F =
+              - generic [ref=e571]: "4"
+          - text: 帧，每帧
+          - generic [ref=e572]:
+            - math [ref=e574]:
+              - generic [ref=e576]:
+                - generic [ref=e577]: S
+                - generic [ref=e578]: =
+                - generic [ref=e579]: "6"
+            - generic [aria-hidden] [ref=e580]:
+              - generic [ref=e581]: S =
+              - generic [ref=e582]: "6"
+          - text: 个空间位置，batch2、3个头、每个得分以4字节保存。全时空注意力得分槽为
+          - generic [ref=e583]:
+            - math [ref=e585]:
+              - generic [ref=e587]:
+                - generic [ref=e588]: (
+                - generic [ref=e589]: F
+                - generic [ref=e590]: S
+                - generic [ref=e591]:
+                  - generic [ref=e592]: )
+                  - generic [ref=e593]: "2"
+            - generic [ref=e595]:
+              - text: (FS
+              - generic [ref=e596]:
+                - text: )
+                - generic [ref=e597]: "2"
+          - text: ；先空间后时间的两张得分张量槽数之和为
+          - generic [ref=e602]:
+            - math [ref=e604]:
+              - generic [ref=e606]:
+                - generic [ref=e607]: F
+                - generic [ref=e608]:
+                  - generic [ref=e609]: S
+                  - generic [ref=e610]: "2"
+                - generic [ref=e611]: +
+                - generic [ref=e612]: S
+                - generic [ref=e613]:
+                  - generic [ref=e614]: F
+                  - generic [ref=e615]: "2"
+            - generic [aria-hidden] [ref=e616]:
+              - generic [ref=e617]:
+                - text: F
+                - generic [ref=e618]:
+                  - text: S
+                  - generic [ref=e619]: "2"
+                - text: +
+              - generic [ref=e624]:
+                - text: S
+                - generic [ref=e625]:
+                  - text: F
+                  - generic [ref=e626]: "2"
+          - text: 。
+        - list [ref=e631]:
+          - listitem [ref=e632]: 计算两种槽数及声明的得分字节载荷。帧数变为8时，各增长多少倍？
+          - listitem [ref=e633]: 另一时间块有三个同一视频的槽，以及两张独立图片各一个槽。写出允许矩阵的块结构、允许位置数，并对值[1,2,3,10,20]计算零logit时的加权结果。
+          - listitem [ref=e634]: 为什么这张掩码不是下三角？为什么上述载荷不能直接叫实际峰值显存？
+        - group [ref=e635]:
+          - generic "展开完整解答" [ref=e636] [cursor=pointer]
+        - heading [level=3] [ref=e637]:
+          - text: 练习4：49帧怎样通过时间压缩、patch与分块解码
+          - link "Permalink to “练习4：49帧怎样通过时间压缩、patch与分块解码”" [ref=e638] [cursor=pointer]:
+            - /url: "#练习4-49帧怎样通过时间压缩、patch与分块解码"
+            - text: "#"
+        - paragraph [ref=e639]: 采用本章原SAT v1.0合同：像素视频49帧、720×480；空间缩小8倍，时间保留首帧后压缩4倍，latent16通道；空间patch为2×2；文本226个token，模型宽度3072。解码第一块3个潜位置，后面每块2个。
+        - list [ref=e640]:
+          - listitem [ref=e641]: 写出batch1的采样BTCHW形状、VAE BCTHW形状、visual token数和联合序列长度。
+          - listitem [ref=e642]: T2V与I2V patch权重形状分别是什么？CFG两分支怎样改变batch和序列长度？
+          - listitem [ref=e643]: 算出13个潜位置的解码分块与各块输出帧数。如果每一块都错误地当成“整个视频的第一块”，会得到多少帧？
+          - listitem [ref=e644]: 一份bf16采样latent的字节数是多少？它能否代表完整生成显存？
+        - group [ref=e645]:
+          - generic "展开完整解答" [ref=e646] [cursor=pointer]
+        - heading [level=3] [ref=e647]:
+          - text: 练习5：已知干净前帧，为什么还需要一项条件修正
+          - link "Permalink to “练习5：已知干净前帧，为什么还需要一项条件修正”" [ref=e648] [cursor=pointer]:
+            - /url: "#练习5-已知干净前帧-为什么还需要一项条件修正"
+            - text: "#"
+        - paragraph [ref=e649]:
+          - text: 数据
+          - generic [ref=e650]:
+            - math [ref=e652]:
+              - generic [ref=e654]:
+                - generic [ref=e655]: (
+                - generic [ref=e656]:
+                  - generic [ref=e657]: x
+                  - generic [ref=e658]: a
+                - generic [ref=e659]: ","
+                - generic [ref=e660]:
+                  - generic [ref=e661]: x
+                  - generic [ref=e662]: b
+                - generic [ref=e663]: )
+            - generic [ref=e665]:
+              - text: (
+              - generic [ref=e666]:
+                - text: x
+                - generic [ref=e667]: a
+              - text: ","
+              - generic [ref=e675]:
+                - text: x
+                - generic [ref=e676]: b
+              - text: )
+          - text: 为零均值高斯，协方差
+          - generic [ref=e684]:
+            - math [ref=e686]:
+              - generic [ref=e688]:
+                - generic [ref=e689]: Σ
+                - generic [ref=e690]: =
+                - generic [ref=e691]:
+                  - generic [ref=e692]: "["
+                  - generic [ref=e694]:
+                    - generic [ref=e695]:
+                      - generic [ref=e696]: "1"
+                      - generic [ref=e701]:
+                        - generic [ref=e702]: "3"
+                        - generic [ref=e703]: /
+                        - generic [ref=e704]: "5"
+                    - generic [ref=e705]:
+                      - generic [ref=e708]:
+                        - generic [ref=e709]: "3"
+                        - generic [ref=e710]: /
+                        - generic [ref=e711]: "5"
+                      - generic [ref=e712]: "1"
+                  - generic [ref=e715]: "]"
+            - generic [aria-hidden] [ref=e716]:
+              - generic [ref=e717]: Σ =
+              - generic [ref=e719]:
+                - generic [ref=e720]: "["
+                - generic [ref=e722]:
+                  - generic [ref=e726]:
+                    - generic [ref=e727]: "1"
+                    - generic [ref=e728]: 3/5
+                  - generic [ref=e735]:
+                    - generic [ref=e736]: 3/5
+                    - generic [ref=e737]: "1"
+                - generic [ref=e741]: "]"
+          - text: 。取
+          - generic [ref=e742]:
+            - math [ref=e744]:
+              - generic [ref=e746]:
+                - generic [ref=e747]: α
+                - generic [ref=e748]: =
+                - generic [ref=e749]: "4"
+                - generic [ref=e750]: /
+                - generic [ref=e751]: "5"
+                - generic [ref=e752]: ","
+                - generic [ref=e753]: σ
+                - generic [ref=e754]: =
+                - generic [ref=e755]: "3"
+                - generic [ref=e756]: /
+                - generic [ref=e757]: "5"
+            - generic [aria-hidden] [ref=e758]:
+              - generic [ref=e759]: α =
+              - generic [ref=e760]: 4/5, σ =
+              - generic [ref=e761]: 3/5
+          - text: ，独立标准高斯加噪后观察
+          - generic [ref=e762]:
+            - math [ref=e764]:
+              - generic [ref=e766]:
+                - generic [ref=e767]: z
+                - generic [ref=e768]: =
+                - generic [ref=e769]: (
+                - generic [ref=e770]: "0"
+                - generic [ref=e771]: ","
+                - generic [ref=e772]: "0"
+                - generic [ref=e773]: )
+            - generic [aria-hidden] [ref=e774]:
+              - generic [ref=e775]: z =
+              - generic [ref=e776]: (0, 0)
+          - text: ，另给定干净
+          - generic [ref=e777]:
+            - math [ref=e779]:
+              - generic [ref=e781]:
+                - generic [ref=e782]:
+                  - generic [ref=e783]: x
+                  - generic [ref=e784]: a
+                - generic [ref=e785]: =
+                - generic [ref=e786]: "1"
+            - generic [aria-hidden] [ref=e787]:
+              - generic [ref=e788]:
+                - generic [ref=e789]:
+                  - text: x
+                  - generic [ref=e790]: a
+                - text: =
+              - generic [ref=e798]: "1"
+          - text: 。
+        - list [ref=e799]:
+          - listitem [ref=e800]:
+            - text: 先固定
+            - generic [ref=e801]:
+              - math [ref=e803]:
+                - generic [ref=e806]:
+                  - generic [ref=e807]: x
+                  - generic [ref=e808]: a
+              - generic [ref=e811]:
+                - text: x
+                - generic [ref=e812]: a
+            - text: ，再结合
+            - generic [ref=e820]:
+              - math [ref=e822]:
+                - generic [ref=e824]:
+                  - generic [ref=e825]:
+                    - generic [ref=e826]: z
+                    - generic [ref=e827]: b
+                  - generic [ref=e828]: =
+                  - generic [ref=e829]: "0"
+              - generic [aria-hidden] [ref=e830]:
+                - generic [ref=e831]:
+                  - generic [ref=e832]:
+                    - text: z
+                    - generic [ref=e833]: b
+                  - text: =
+                - generic [ref=e841]: "0"
+            - text: ，直接求
+            - generic [ref=e842]:
+              - math [ref=e844]:
+                - generic [ref=e847]:
+                  - generic [ref=e848]: x
+                  - generic [ref=e849]: b
+              - generic [ref=e852]:
+                - text: x
+                - generic [ref=e853]: b
+            - text: 的准确条件均值。
+          - listitem [ref=e861]:
+            - text: 已知未附加干净条件时，重建均值为
+            - generic [ref=e862]:
+              - math [ref=e864]:
+                - generic [ref=e866]:
+                  - generic [ref=e867]: K
+                  - generic [ref=e868]: z
+              - generic [ref=e870]: Kz
+            - text: ，其中
+            - generic [ref=e871]:
+              - math [ref=e873]:
+                - generic [ref=e875]:
+                  - generic [ref=e876]:
+                    - generic [ref=e877]: K
+                    - generic [ref=e878]:
+                      - generic [ref=e879]: a
+                      - generic [ref=e880]: b
+                  - generic [ref=e881]: =
+                  - generic [ref=e882]: "2700"
+                  - generic [ref=e883]: /
+                  - generic [ref=e884]: "13321"
+              - generic [aria-hidden] [ref=e885]:
+                - generic [ref=e886]:
+                  - generic [ref=e887]:
+                    - text: K
+                    - generic [ref=e888]: ab
+                  - text: =
+                - generic [ref=e897]: 2700/13321
+            - text: ，后验
+            - generic [ref=e898]:
+              - math [ref=e900]:
+                - generic [ref=e902]:
+                  - generic [ref=e903]:
+                    - generic [ref=e904]: P
+                    - generic [ref=e905]:
+                      - generic [ref=e906]: a
+                      - generic [ref=e907]: a
+                  - generic [ref=e908]: =
+                  - generic [ref=e909]: "4329"
+                  - generic [ref=e910]: /
+                  - generic [ref=e911]: "13321"
+              - generic [aria-hidden] [ref=e912]:
+                - generic [ref=e913]:
+                  - generic [ref=e914]:
+                    - text: P
+                    - generic [ref=e915]: aa
+                  - text: =
+                - generic [ref=e924]: 4329/13321
+            - text: 。用准确条件score校正核对答案，并与权重1的近似重建引导
+            - generic [ref=e925]:
+              - math [ref=e927]:
+                - generic [ref=e929]:
+                  - generic [ref=e930]: α
+                  - generic [ref=e931]:
+                    - generic [ref=e932]: K
+                    - generic [ref=e933]:
+                      - generic [ref=e934]: a
+                      - generic [ref=e935]: b
+              - generic [ref=e937]:
+                - text: α
+                - generic [ref=e938]:
+                  - text: K
+                  - generic [ref=e939]: ab
+            - text: 比较。
+          - listitem [ref=e948]:
+            - text: 若把重建均值对输入
+            - generic [ref=e949]:
+              - math [ref=e951]:
+                - generic [ref=e954]:
+                  - generic [ref=e955]: z
+                  - generic [ref=e956]: b
+              - generic [ref=e959]:
+                - text: z
+                - generic [ref=e960]: b
+            - text: 的梯度detach掉，校正是多少？固定网络参数与切断输入梯度是否同一件事？
+          - listitem [ref=e968]: 每块5帧、相邻重叠2帧，20块共得到多少个不重复时间位置？接缝完全相同能否证明新内容一直在正确运动？
+        - group [ref=e969]:
+          - generic "展开完整解答" [ref=e970] [cursor=pointer]
+        - heading [level=3] [ref=e971]:
+          - text: 练习6：同一批结果，换个分母会改变什么
+          - link "Permalink to “练习6：同一批结果，换个分母会改变什么”" [ref=e972] [cursor=pointer]:
+            - /url: "#练习6-同一批结果-换个分母会改变什么"
+            - text: "#"
+        - paragraph [ref=e973]: 两段视频A、B分别有2帧和4帧，已算出的主体一致性分数分别为1和1/6。另有8帧的颜色判断，其中1帧识别为红球、1帧为蓝球、其余6帧没有可用目标描述。
+        - list [ref=e974]:
+          - listitem [ref=e975]: 求主体一致性按视频等权、按有效相邻比较项数加权的两个结果。颜色条件分数、覆盖率和全帧红球证据比例分别是多少？
+          - listitem [ref=e976]: 若归一化质量组为1、语义组为0，而总分采用质量:语义=4:1，总分多少？能否叫“任务成功概率”？
+          - listitem [ref=e977]: 某次变长/不等量实验有4个rank，有效数[3,2,2,1]，梯度分子[3,4,6,4]。目标按8个有效样本平均。计算正确梯度，以及先各求局部均值再等权平均的错误结果；给出DDP平均前的正确缩放。
+          - listitem [ref=e978]: 对45872参数的B模型，float32参数、梯度、Adam两个状态共多少字节？实验计划96请求但只有80段成功生成，其中60段满足任务，分别怎样报告分母？
+        - group [ref=e979]:
+          - generic "展开完整解答" [ref=e980] [cursor=pointer]
+    - contentinfo
+```
+

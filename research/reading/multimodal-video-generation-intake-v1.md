@@ -1,5 +1,9 @@
 # 1616：怎样让生成的画面连续发生
 
+> 2026-10-18续作：1616第1—8节加六份完整题解、六个机制交互候选已齐；114小节/534公式/129显示/7表/43来源。dec5a1/13af0c六题全文复读，旧146646正文bytes除六组件标签外保持。60a948七组计算/编译通过；ffe86f浏览器功能通过，45唯一ID/0无label、6题展开98公式无错。5772c1视觉布局五组通过但末程序化焦点断言失败，78bf88真实ArrowRight/Tab复核通过；15张内容长图和2张最终受影响图已实际看。仅两行UI修复（复位清复制提示、加宽表滚动提示），fd7c71限定编译/浏览器复核通过，计算未重跑。0c6f25候选静态v2通过。下一步全章作者整合审校再注册VideoGenerationLab、正式1616/Lab112/导航/构建/阅读功能验证。主站尚无注册/正式页，仍240+7；完整B/C/D设计与旧实验证据保持，C96未运行。见multimodal-video-interactions-v1.md及video-generation-interactions-acceptance-v1.json。Goal active、持续私有备份，全书17方向/家族/原文/Datawhale/最终公开范围不缩减。
+>
+
+
 > 2026-10-18续作：候选1—8节已齐，108小节/436公式/110显示/7表/43来源；第8节14小节e99566全文复读，b6d536将C输出适配明确为待执行设计要求，fdbbac静态v2通过，前128646正文bytes保持。完整B/C/D实验设计已写，B有原创小模型及train/sample/evaluate/controls接口；398691六项有限检查首轮通过，实际3次optimizer调用、同CPU/micro2磁盘恢复参数/AdamW/RNG逐位一致，无完整训练。b42b7a执行验证集120解析控制项，非生成质量。C已生成96请求与12原始/预处理图，全部模型运行/媒体/指标not_started。下一步六完整题解、机制交互、全章审校/正式1616。见multimodal-video-experiment-design-v1.md及video-experiment-design-acceptance-v1.json。正式240+7，Goal active、私有制作；全书17方向/家族/原文/Datawhale/最终公开范围不缩减。
 >
 

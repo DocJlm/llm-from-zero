@@ -98,4 +98,6 @@ python -X utf8 labs/112-video-generation/c_job_plan_v1.py --output labs/112-vide
 
 已有[96条请求](results/c-plan-v1/requests.jsonl)、[输入及SHA](results/c-plan-v1/inputs.json)、[计划报告](results/c-plan-v1/report.json)和[运行记录模板](results/c-plan-v1/runtime-template.json)。它们不是已生成视频，实际权重/运行/耗时/显存/分数保持null或not_started。SVD原入口未显式传容器fps，7fps输出适配尚须按C设计在实际运行时实现；原水印/过滤器保留。Cog reader-CFG、完整模型磁盘采样恢复、媒体读回也需按合同实际接入验证。
 
-D给CPU、单GPU、多GPU独立推理/数据并行/模型切分的具体工作分配、全局分母、随机数、通信/恢复和计时边界；不把理论tensor大小当实测峰值，也不默认产生云GPU费用。下一步课程制作是六份题解、交互和全章审校，完整实验设计已经写成独立文件。
+D给CPU、单GPU、多GPU独立推理/数据并行/模型切分的具体工作分配、全局分母、随机数、通信/恢复和计时边界；不把理论tensor大小当实测峰值，也不默认产生云GPU费用。完整实验设计已经写成独立文件。六份完整题解与六个机制交互现已加入候选稿并完成本地交互验收，下一步是全章审校与正式课程接入。
+
+交互涵盖联合轨迹、两时间轴、注意力/mask、潜形状与分块、Gaussian条件修正及分母；使用解析算例和已存证据，不运行模型。公式/边界、键盘、复位、记录复制、空分母、手机宽度和暗色检查见[交互研究记录](../../research/reading/multimodal-video-interactions-v1.md)。原视觉检查末尾的程序化焦点断言失败、真实键盘复核与两行UI修正分别保留。正式页面尚未接入，不把独立本地fixture当整章或公开站点验收。

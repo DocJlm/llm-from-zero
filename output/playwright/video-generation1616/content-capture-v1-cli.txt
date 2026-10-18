@@ -1,0 +1,35 @@
+### Result
+{"passed":true,"scope":"content screenshots in taller viewports so fixed site navigation stays outside each component; no CSS hidden or changed","screenshots":[{"path":"output/playwright/video-generation1616/content-desktop-light-joint.png","width":1440,"height":1558,"card_top":119.84375,"card_height":1357.046875},{"path":"output/playwright/video-generation1616/content-desktop-light-clocks.png","width":1440,"height":1566,"card_top":119.890625,"card_height":1365.46875},{"path":"output/playwright/video-generation1616/content-desktop-light-cost.png","width":1440,"height":1401,"card_top":120.359375,"card_height":1200.015625},{"path":"output/playwright/video-generation1616/content-desktop-light-latent.png","width":1440,"height":1449,"card_top":120.375,"card_height":1248.65625},{"path":"output/playwright/video-generation1616/content-desktop-light-condition.png","width":1440,"height":1180,"card_top":120.03125,"card_height":979.875},{"path":"output/playwright/video-generation1616/content-desktop-light-denominator.png","width":1440,"height":1485,"card_top":119.90625,"card_height":1284.28125},{"path":"output/playwright/video-generation1616/content-mobile-light-joint.png","width":390,"height":1861,"card_top":119.875,"card_height":1660.703125},{"path":"output/playwright/video-generation1616/content-mobile-light-clocks.png","width":390,"height":2078,"card_top":119.578125,"card_height":1877.375},{"path":"output/playwright/video-generation1616/content-mobile-light-cost.png","width":390,"height":1723,"card_top":119.953125,"card_height":1522.34375},{"path":"output/playwright/video-generation1616/content-mobile-light-latent.png","width":390,"height":1974,"card_top":120.296875,"card_height":1773.46875},{"path":"output/playwright/video-generation1616/content-mobile-light-condition.png","width":390,"height":1657,"card_top":119.765625,"card_height":1456.5625},{"path":"output/playwright/video-generation1616/content-mobile-light-denominator.png","width":390,"height":2093,"card_top":120.328125,"card_height":1892.5625},{"path":"output/playwright/video-generation1616/content-desktop-dark-condition.png","width":1440,"height":1180,"card_top":120.03125,"card_height":979.875},{"path":"output/playwright/video-generation1616/content-mobile-dark-latent.png","width":390,"height":1974,"card_top":120.296875,"card_height":1773.46875},{"path":"output/playwright/video-generation1616/content-narrow-dark-denominator.png","width":320,"height":2177,"card_top":119.9375,"card_height":1976.84375}]}
+### Ran Playwright code
+```js
+await (async (page) => {
+  const report={passed:false,scope:'content screenshots in taller viewports so fixed site navigation stays outside each component; no CSS hidden or changed',screenshots:[]}
+  const modes=['joint','clocks','cost','latent','condition','denominator']
+  async function capture(mode,width,label){
+    const root=page.locator(`[data-video-generation-mode="${mode}"]`)
+    await page.setViewportSize({width,height:1000})
+    const size=await root.boundingBox();const height=Math.ceil(size.height)+200
+    await page.setViewportSize({width,height})
+    await root.evaluate(e=>window.scrollTo(0,window.scrollY+e.getBoundingClientRect().top-120))
+    const box=await root.boundingBox()
+    if(box.y<110 || box.y+box.height>height)throw new Error('Card cannot fit below navigation')
+    const path=`output/playwright/video-generation1616/content-${label}-${mode}.png`
+    await root.screenshot({path});report.screenshots.push({path,width,height,card_top:box.y,card_height:box.height})
+  }
+  try{
+    for(const mode of modes)await capture(mode,1440,'desktop-light')
+    for(const mode of modes)await capture(mode,390,'mobile-light')
+    await page.setViewportSize({width:1440,height:1000})
+    await page.getByRole('switch',{name:'Switch to dark theme',exact:true}).click();await page.locator('html.dark').waitFor()
+    await capture('condition',1440,'desktop-dark')
+    await capture('latent',390,'mobile-dark')
+    await capture('denominator',320,'narrow-dark')
+    await page.setViewportSize({width:1440,height:1000})
+    await page.getByRole('switch',{name:'Switch to light theme',exact:true}).click();await page.locator('html:not(.dark)').waitFor()
+    report.passed=true
+  }catch(error){report.error=String(error.stack)}
+  return report
+}
+)(page);
+```
+
