@@ -1,41 +1,25 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1614六交互局部验收）**：Goal active，父ee5d7a41d1c7bfba4d37afec0615c10278c7825a，7bde4c洁净。上一第8节轮与本轮均progress。接收research/dit-interactions-acceptance-v1.json；整书未完成未公开。
+> **最新续作定位（2026-10-18，1614正式验收）**：Goal active。父0a94b8d386e805413bd9980239581a4c579de3ae，611870核洁净；上一六交互轮与本轮均progress。接收research/dit-formal-acceptance-v1.json，详读research/reading/multimodal-dit-formal-v1.md。完整首版尚未完成、未公开。
 >
-> **下一步从第4节接续整章复读**：第1—3节共37小节已经0a094a/b6a00c/1732cb全文作者复读，无正文改动。继续第4—8节与六答案，核文字/六交互边界，再正式1614接入、related/导航、严格公式/链接、全站构建、本地整页答案/交互/搜索/收藏/阅读恢复/手机验收。已过局部组件不重复重做；只核整页整合或新变动。不要再开已齐备B/C/D设计或重跑旧实验，完整runner/全矩阵执行不作为默认前置，无默认云GPU费用。
+> **下一步独立1615 flow matching**：先调查一手论文/源码与读者的问题，建立路径、速度、采样的具体算例和原创实验完整设计，再写完整单元。DiT骨干不等于flow目标；视频/统一多模态、第17编、家族专题、论文博客与Datawhale逐篇、整书验收仍待。无需重开Lab110已齐备设计或默认全矩阵模型执行。
 >
-> **候选**reading/multimodal-dit-course-candidate.md130408B/SHA9d87c98f57bf337be34b20c185c8f0ecee180ace9e9a2ec1158e22a463defc7b，八节110主小节+六答案+六组件。仅在1.9/2.8/3.11/4.8/5.11/6.15末尾插入DiffusionTransformerLab，正文原字节保持；d887dd最终static-v3：568公式/96显示/9表/24来源，SFC无错。正式页仍不存在，正式站点238内容+7导航。
+> **正式1614**docs/zh-cn/course/16-multimodal/diffusion-transformer.md130154B/SHA762924cbea8ed7688ba91a25c7b87fa377c15ba6bf08dc920f53f371b6e118f6；八节110主小节、六答案与六交互。候选仅维护注记另存，正文不变；1613只加related，目录正式239内容+7导航。作者全章复读已完成：旧1—3节37小节，611870/b66e02/ff61dd/82b4dc读余73小节与六答案；没有新独立代理。
 >
-> **组件**docs/.vitepress/theme/components/DiffusionTransformerLab.vue29657B/SHA3168554b6ba945685a02c144c1f3fa20dcb14ce105acd0a5748d3806808abaff；utils/dit.mjs7777B/SHA86b2bb211d90c8c88c3d4b8693489f6d8783aa3e53ed82dcc426e809bd00158d；data/dit-examples.json3834B/SHA5fd7f2410fac67ba9eef76ccb3b1ec3fc4ef69b5319121016dcdfa7ac0ab7a0d。33b54a只读导出8旧来源/7预算模型，主题仅两新增行。六模式patch/attention/modulation/gradient/budget/guidance，全部解析而非模型成绩。
+> **CFG勘误**：6.13正文已正确；旧交互和其测试把s<1误当作者单分支。d21e27复核同一缓存sample_ddp.py80—81行：s≥1断言后才s>1双路。修utils/组件/两测试，cd4cb6两项通过，其他八项未重跑。s<1实际向量/采样计数null，页面“不执行”，代数仍显示；教学固定双路仍可s0。断言在模型加载之后，不代表全进程零成本。旧controls-v1等历史错误保留，最新采用errata-v1与formal证据；不新增论文/源码整库/Datawhale阅读信用。
 >
-> cc12ae Node10项先9过、scalar项因strictEqual(-0,0)中断；numeric-v1保留。test-correction-v1把数学零断言改为===0，无容差/无产品改动；0fbb19只按name-pattern补scalar项1/1通过，前9不重跑。原测试源码可逆恢复原SHA，utils/data保持。不要把此处首失败和旧A的FP64模型失败混为一谈。
+> **正式验证**16aea0静态：568公式/96显示/9表/24来源，无警告。e814e0全站build exit0/168.24秒，输入身份未变；chunk-size提示保留。output/playwright/dit1614-formal保存全部源/报告/截图/原CLI。整页layout5、interactions14、reading5、search3、navigation9共36组通过；48处超宽内容实际键盘横移。收藏/scrollY20000刷新保留，1613往返，搜索正文4.9精准定位，目录同页/键盘/跨页通过。无监听范围内页面/console/请求异常。
 >
-> **局部浏览器**74ed72 controls-v1共33真实控件检查通过，含六实际剪贴板/键盘展开、CFG作者s≤1单分支、重排和模型预算；无异常/console warning/error/失败请求。首visual-v1在已过5项后因手机视口找桌面主题开关超时，0c07d8保留；dde462桌面快照找到真实开关，修测试视口。
+> **截图**28张已逐张看，采用27。mobile-sidebar-fixed截到关闭过渡，旧图保留；55716c只补等待动画结束/right=-32后的mobile-sidebar-settled，已看，无产品改动/整套重跑。宽公式局部横滚与焦点框正常，不冒称全页逐像素或全站无障碍认证。64f605关dit1614formal；071415核唯一PID29644 preview.config.mjs/4184后停，60e998 session96552 exit1是主动停；build81999已终结0，无待poll进程。
 >
-> 首15截图全看，修标签避开连线、预算表头换行、舍入与宽表滚动说明；visual-corrections-v1保存逆修复链，7ef3fe静态v2。d62709最终visual10项过，手机预算数字不再靠横滚；另外四宽表ArrowRight移动185/240/88/129px。浅色两指定文字对比5.8015/5.3716，深色8.0990/7.5722，非全站WCAG认证。
+> **Lab110 A**只读入口A_GUIDE_V1.md/a_read_evidence.py/a-evidence-v1.json绑定五旧报告35已完成案例与FP64失败；后续两项FP32/三次固定数组SGD不覆盖旧false。六新题9组有限检查、两次公式分隔符排版失败与修复、旧负零断言/主题控件超时及全部局部图审均保留。旧验收链见dit-interactions/section8/d-design/c-design/b-design等acceptance。没有重跑旧实验。
 >
-> 最终17图也全看，图注圆下→圆旁另修，caption-correction-v1保存；605b46核图注及三替换图。35PNG全部已看，采用17（替换3 attention，其他14模式未变）。完整清单见output/playwright/dit1614/screenshot-review-v1.json。长组件图同宽高视口，只捕捉时隐藏fixture导航；真实390×844视口图未隐藏导航。严禁把局部fixture称为正式1614全页验收。
+> **Lab110 B/C/D完整设计冻结**：B512原创图288/96/128，15去噪器与确定性AE，419作业；C作者H/P路径与两decoder/五指标、54作业；D126配置/660作业，66B别名，新62完整训练243000计划更新，诊断30096，B/D唯一581301。1133联合作业无环；全部not_started/null。B/C跨D门槛定义闭合，runtime仍false。主规范与各NUMERIC/INPUT_DETAILS补充共同采用，未实现完整runner/ZIP64 50K writer，不把有限检查等同完整运行。此前A/B/C/D各来源/输入/脚本/报告/失败字节保留。
 >
-> 4da387/ed8e27/31fb93确认三版全站兼容build exit0；最终build-v3命令162.189秒、构建器157.53秒，当前源身份一致，chunk>500k提示原样保留。source/log/output在output/playwright/dit1614。7e2b66关浏览器dit1614；32e249核唯一Node PID14204命令为tmp/dit-preview/5184后停；4cc270确认session53503 exit1是主动停止。三个build会话均终结，无待poll进程。独立fixture源在research/dit-local-preview-v1.json，tmp不提交。766385核仓库PRIVATE。
+> **来源未知保留**：原DiT25页图文/12文本2650行/7Notebook单元已读，timm7全文1001行+2局部325行已核；未看README两展示图与未采用源码不补信用。C评测器653行等选定源已读，9资产仅HEAD，权重/参考实际hash、M/K未知，VAE模型卡六图未看。Datawhale9.5两图旧已看/错引已核，其他图/PDF缺口保持。旧np.bool/SciPy警告、ImageNet360/417勘误、DiT原许可证第53行尾空格保持。
 >
-> 研究记录reading/multimodal-dit-interactions-v1.md。使用frontend-design/Playwright/verification技能；Vue官方useId等只局部条款查询。没有新模型源码/论文/Datawhale全文信用、新独立代理或公开部署。
+> 1613正式已验收；Lab109 B163/C35/D250、Lab108 B60/C28/D102同样未启动/null/runtimefalse。1503–1514独立审阅授权已经用完，不扩展到16xx。全17方向和家族/原文/Datawhale范围不变。
 >
-> **A与上轮保持**：A_GUIDE/a_read_evidence/a-evidence绑定5旧报告35完成案例+1 FP64失败；read-only总览false是正确历史状态，FP32两项/三次固定数组SGD不覆盖旧报告。9cc590上轮新答案9组全过，原候选130030B及两次数学分隔符排版失败/索引125澄清可由上轮receipt逆恢复；不用重跑。当前六答案新增交互前已作者复读，但第4—8/六答案的本轮整章连续审阅仍须接续。
->
-> **D冻结**：15节21874B/SHA9b7bf98d3724ef1157cc61cc9c8cd6b699d1e38c7644fd4d141b15e4049277e6，与D_NUMERIC_DETAILS共同采用。2aca2e生成4JSON，53e5df13项标准库/d5dee5读回。126训练配置/660未启动作业、66个B训练别名；新62完整训练243000计划更新、诊断30096、B/D唯一完整训练581301。B419+C54+D660=1133作业无环，另1虚拟根。B/C跨D资源定义已闭合，runtimefalse；旧B/C pending字段不改，读取D绑定补充。
->
-> D将bootstrap加载、资源计量、完整执行分开。CPU P按环境实例化不隐含GPU，G05仍双设备/H仍CUDA-NCCL；保持规范批、H尾批成本、AMP成功/尝试时钟、20vs7+13完整恢复。PR整行缓存4*r*max(N,M)，实际M/K未知；K13/M17只是检查输入。磁盘计初始/最终潜及PNG/NPZ，512MiB元数据与1.25+2GiB只是预留政策。全部峰值/速度/费用null。旧13项与后来补充细则边界见D资源reading/ledger，未实现ZIP64 50K writer。
->
-> **B冻结**：512原创图288/96/128；53413e材料11组、ca98cc contact-v2仅标签，旧16文件不动。15去噪器+449095参数确定性AE，419未启动作业/3别名，933a6a9组/494080读回；B_SPEC与B_NUMERIC_DETAILS共同采用。无真实AE/cache/成绩，不借Lab109未执行权重。
->
-> **C冻结**：12节19382B/SHAb2a6596440f89ad9bba8ea085c3b53c64835e472e2e7548eb3d9ef135e098c9c，与C_INPUT_DETAILS共同采用。54未启动作业，H/P分开，9个50K指标批/450000计划图；主去噪400624/解码450688/输出450752，分支样本187866400/API12523900。f80df7有限8项/e76ac0读回，无TF/特征/权重/模型/GPU；二维FID7不是模型成绩。旧np.bool与SciPy警告保留。
->
-> C来源c9029c ledger17项2533直接行/83重复卡映射，另Keras24行；evaluator653全读，diffusers0.35.2仅指定片段。9资产HEAD200正文0，真实权重/参考hash与M/K未知，6模型卡图未看。旧获取94705已ef18a1退出0。类表360/417冲突见勘误，Lab109四选另核一致；旧源/表/规格/报告保持。DiT许可证第53行原尾空格不得删。
->
-> 旧1614正式11+supp14页图文、作者12文本2650行/Notebook7单元已读；timm1.0.22旧7全文1001行/2局部325行，SHA匹配。README两展示图/未用timestep_sampler未补读。Datawhale9.5两图已看/错引已核，其他图缺口与两PDF未通读保持；本轮无新上游/论文/Datawhale信用。
->
-> 1613正式已验收；Lab109 B163/C35/D250、Lab108 B60/C28/D102仍未启动/null/runtimefalse，旧失败保持。1503–1514独立审阅授权已完成，不重派、不扩16xx。
->
-> flow matching后续单元、视频/统一多模态、第17编、模型家族、论文博客、Datawhale逐篇与完整首版范围不变。每批持续私有commit/push；完整验收后才公开DocJlm/llm-from-zero和Pages，已有授权。全部交付完成后才goal complete。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+> 每批持续commit/push到DocJlm/llm-from-zero私有仓库，备份不等于公开验收。完整首版通过后才公开仓库和GitHub Pages，已有授权无需重问。默认无云GPU费用。只有所有内容、阅读、验证和公开站点完成后才能goal complete。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下方保留历史迁移记录。
 

@@ -155,19 +155,20 @@ async function copy() {
       <div class="controls">
         <label :for="uid+'-scale'">CFG强度 s={{ fmt(scale,2) }}<input :id="uid+'-scale'" v-model.number="scale" type="range" min="0" max="5" step="0.25"></label>
         <label :for="uid+'-channels'">参与混合的噪声通道<select :id="uid+'-channels'" v-model.number="channels"><option :value="3">前三通道；第4通道保留条件值</option><option :value="4">全部四通道</option></select></label>
-        <label :for="uid+'-entry'">执行入口<select :id="uid+'-entry'" v-model="entry"><option value="author-ddp">作者批量入口：s&gt;1才双分支</option><option value="always-two">教学比较：固定双分支</option></select></label>
+        <label :for="uid+'-entry'">执行入口<select :id="uid+'-entry'" v-model="entry"><option value="author-ddp">作者批量：s≥1，s&gt;1双分支</option><option value="always-two">教学比较：固定双分支</option></select></label>
       </div>
       <div class="actions"><button type="button" @click="scale=0">观察s=0</button><button type="button" @click="scale=1">观察s=1</button><button type="button" @click="scale=1.5">观察s=1.5</button></div>
-      <div class="scroll" tabindex="0" aria-label="CFG四通道混合与实际执行结果"><table><thead><tr><th>噪声通道</th><th>条件 / 空条件</th><th>代数混合</th><th>所选入口实际采用</th></tr></thead><tbody><tr v-for="(v,i) in guidance.conditional" :key="i" :class="{fourth:i===3}"><th>{{ i+1 }} {{ i===3&&channels===3?'· 保留':'' }}</th><td>{{ fmt(v) }} / {{ fmt(guidance.unconditional[i]) }}</td><td>{{ fmt(guidance.algebraic_mix[i]) }}</td><td class="result">{{ fmt(guidance.effective_noise[i]) }}</td></tr></tbody></table></div>
-      <p class="note" aria-live="polite"><template v-if="guidance.branches===1">此入口在s≤1时只算条件分支，没有执行左边的双分支混合；s=0也不会自动改成空条件。</template><template v-else>现在确实采用双分支混合。前三通道模式在s=0时仍保留第4通道条件值，因此不等于完整空条件向量。</template> 方差输出不参与这里的噪声混合。</p>
+      <div class="scroll" tabindex="0" aria-label="CFG四通道混合与实际执行结果"><table><thead><tr><th>噪声通道</th><th>条件 / 空条件</th><th>代数混合</th><th>所选入口实际采用</th></tr></thead><tbody><tr v-for="(v,i) in guidance.conditional" :key="i" :class="{fourth:i===3}"><th>{{ i+1 }} {{ i===3&&channels===3?'· 保留':'' }}</th><td>{{ fmt(v) }} / {{ fmt(guidance.unconditional[i]) }}</td><td>{{ fmt(guidance.algebraic_mix[i]) }}</td><td class="result">{{ guidance.valid_execution?fmt(guidance.effective_noise[i]):'不执行' }}</td></tr></tbody></table></div>
+      <p class="note" aria-live="polite"><template v-if="!guidance.valid_execution">作者批量入口要求s≥1，当前配置被拒绝，不进入采样。左列仍展示代数混合，不能把它当作该入口的输出。</template><template v-else-if="guidance.branches===1">此入口在s=1时只算条件分支，没有执行左边的双分支混合。</template><template v-else>现在确实采用双分支混合。前三通道模式在s=0时仍保留第4通道条件值，因此不等于完整空条件向量。</template> 方差输出不参与这里的噪声混合。</p>
       <div class="controls compact">
         <label :for="uid+'-images'">请求图数<select :id="uid+'-images'" v-model.number="images"><option v-for="n in [50,70,1024,50000]" :key="n" :value="n">{{ n }}</option></select></label>
         <label :for="uid+'-world'">进程数<select :id="uid+'-world'" v-model.number="world"><option v-for="n in [1,2,4]" :key="n" :value="n">{{ n }}</option></select></label>
         <label :for="uid+'-batch'">每进程批量<select :id="uid+'-batch'" v-model.number="batch"><option :value="8">8</option><option :value="16">16</option></select></label>
         <label :for="uid+'-steps'">采样更新次数<select :id="uid+'-steps'" v-model.number="steps"><option v-for="n in [50,250,1000]" :key="n" :value="n">{{ n }}</option></select></label>
       </div>
-      <div class="stats" aria-live="polite"><div><small>补齐后的图槽 / 额外槽</small><strong>{{ fmt(guidance.actual_images,0) }} / {{ fmt(guidance.extra_images,0) }}</strong></div><div><small>网络API调用</small><strong>{{ fmt(guidance.network_calls,0) }}</strong></div><div><small>单分支样本计算量</small><strong>{{ fmt(guidance.branch_sample_evaluations,0) }}</strong></div></div>
-      <p class="legend">按作者整批补齐规则计量；保留请求图数，不丢掉额外槽的计算。当前每次调用{{ guidance.branches===1?'一':'两' }}分支。这里没有实际采样，次数也没有指定DDPM或DDIM更新方程。</p>
+      <div v-if="guidance.valid_execution" class="stats" aria-live="polite"><div><small>补齐后的图槽 / 额外槽</small><strong>{{ fmt(guidance.actual_images,0) }} / {{ fmt(guidance.extra_images,0) }}</strong></div><div><small>网络API调用</small><strong>{{ fmt(guidance.network_calls,0) }}</strong></div><div><small>单分支样本计算量</small><strong>{{ fmt(guidance.branch_sample_evaluations,0) }}</strong></div></div>
+      <p v-else class="formula" role="status">采样预算不适用：所选入口拒绝当前强度。</p>
+      <p class="legend"><template v-if="guidance.valid_execution">按作者整批补齐规则计量；保留请求图数，不丢掉额外槽的计算。当前每次调用{{ guidance.branches===1?'一':'两' }}分支。</template><template v-else>拒绝不等于一次实测零成本运行；这里只记录该入口没有执行这套采样。</template>这里没有实际采样，次数也没有指定DDPM或DDIM更新方程。</p>
     </template>
 
     <footer><span>显示值四舍五入；宽表可横向滚动，完整精度见记录</span><button type="button" @click="reset">复位本例</button><button type="button" @click="copy">复制当前记录</button></footer>

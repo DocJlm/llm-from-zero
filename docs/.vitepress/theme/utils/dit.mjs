@@ -95,11 +95,18 @@ export function cfgAndSampling({ scale = 1.5, channels = 3, entry = 'author-ddp'
   integer(images, 'images', 1, 50000); choice(world, [1, 2, 4]); choice(batch, [8, 16]); choice(steps, [50, 250, 1000])
   const conditional = [1, -2, 3, 4], unconditional = [0, 1, 1, -2]
   const mixed = conditional.map((v, i) => i < channels ? unconditional[i] + scale * (v - unconditional[i]) : v)
-  const branches = entry === 'author-ddp' && scale <= 1 ? 1 : 2
-  const rounds = Math.ceil(images / (world * batch)), actual = rounds * world * batch
-  return { conditional, unconditional, algebraic_mix: mixed, effective_noise: branches === 1 ? conditional : mixed,
-    branches, rounds, planned_images: images, actual_images: actual, extra_images: actual - images,
-    network_calls: rounds * world * steps, branch_sample_evaluations: actual * steps * branches,
+  // The author entry asserts scale >= 1 before deciding whether to use CFG.
+  // A rejected configuration still has an algebraic mix, but no executed sampling budget.
+  const validExecution = entry !== 'author-ddp' || scale >= 1
+  const branches = validExecution ? (entry === 'author-ddp' && scale === 1 ? 1 : 2) : null
+  const rounds = validExecution ? Math.ceil(images / (world * batch)) : null
+  const actual = validExecution ? rounds * world * batch : null
+  return { conditional, unconditional, algebraic_mix: mixed,
+    valid_execution: validExecution, rejection_reason: validExecution ? null : 'Author sample_ddp requires cfg_scale >= 1 before sampling.',
+    effective_noise: validExecution ? (branches === 1 ? conditional : mixed) : null,
+    branches, rounds, planned_images: images, actual_images: actual, extra_images: validExecution ? actual - images : null,
+    network_calls: validExecution ? rounds * world * steps : null, branch_sample_evaluations: validExecution ? actual * steps * branches : null,
+    author_entry_contract: { source: 'https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/sample_ddp.py#L80-L81', minimum_cfg_scale: 1, dual_branch_condition: 'cfg_scale > 1' },
     variance_outputs_guided: false, time_grid_does_not_define_update_rule: true, generated_images: false }
 }
 

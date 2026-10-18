@@ -1,0 +1,21 @@
+{
+  "failed_terminal_tool": "a9e769",
+  "exit_code": 1,
+  "error": "KeyError: 'passed' at original line138",
+  "cause": "initial page inventory has URL/title/modes/diagnostics and no passed field; functional phase reports do have passed",
+  "repair": "validate exact initial URL, title, six modes and diagnostics; retain all functional phase pass assertions",
+  "original_script_sha256": "15bb42891bd1bf4b63ada0ca27bc37897bc3d65e090e8eea4a514762bd596123",
+  "corrected_script_sha256": "bc0917eb381c0cf118c6c4f00ecdfcb65f85d24c68f59c79a9a75509bf12bae8",
+  "changes": [
+    {
+      "before": "    assert r['passed'] and r['cli_exit_code'] == 0 and not any(r['diagnostics'].values()), phase",
+      "after": "    assert r['cli_exit_code'] == 0 and not any(r['diagnostics'].values()), phase\n    if phase == 'init':\n        assert r['url'] == 'http://127.0.0.1:4184/llm-from-zero/zh-cn/course/16-multimodal/diffusion-transformer'\n        assert r['title'] == '把去噪网络换成Transformer | 零基础入门大模型'\n        assert r['modes'] == static['interaction_modes']\n    else:\n        assert r['passed'], phase"
+    },
+    {
+      "before": "    'accept-dit-formal-v1.py', 'check-dit-formal-v1.mjs',",
+      "after": "    'accept-dit-formal-v1.py', 'dit-formal-receipt-correction-v1.json', 'check-dit-formal-v1.mjs',"
+    }
+  ],
+  "product_sources_changed": false,
+  "browser_or_model_checks_rerun": false
+}

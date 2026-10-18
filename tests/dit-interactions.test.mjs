@@ -67,14 +67,22 @@ test('actual B models preserve budget alias and distinguish parameters from matr
 test('CFG channel algebra is separate from the actual author single-branch decision', () => {
   const baseline=cfgAndSampling();assert.deepEqual(baseline.effective_noise,[1.5,-3.5,4,4])
   assert.deepEqual(cfgAndSampling({channels:4}).algebraic_mix,[1.5,-3.5,4,7])
-  const zero=cfgAndSampling({scale:0});assert.equal(zero.branches,1);assert.deepEqual(zero.effective_noise,[1,-2,3,4]);assert.deepEqual(zero.algebraic_mix,[0,1,1,4])
+  for(const scale of [0,.5,.999999]){
+    const rejected=cfgAndSampling({scale});assert.equal(rejected.valid_execution,false);assert.equal(rejected.branches,null);assert.equal(rejected.effective_noise,null)
+    for(const field of ['rounds','actual_images','extra_images','network_calls','branch_sample_evaluations'])assert.equal(rejected[field],null)
+    assert.match(rejected.rejection_reason,/cfg_scale >= 1/)
+  }
+  const zero=cfgAndSampling({scale:0});assert.deepEqual(zero.algebraic_mix,[0,1,1,4])
+  assert.equal(cfgAndSampling({scale:1}).branches,1);assert.equal(cfgAndSampling({scale:1.000001}).branches,2)
   assert.deepEqual(cfgAndSampling({scale:0,channels:4,entry:'always-two'}).effective_noise,[0,1,1,-2])
   for(const entry of ['author-ddp','always-two'])assert.deepEqual(cfgAndSampling({scale:1,entry}).effective_noise,[1,-2,3,4])
 })
 test('sampling tail and API/branch-sample units remain separate over all selectable sizes', () => {
   const r=cfgAndSampling();assert.equal(r.actual_images,64);assert.equal(r.extra_images,14);assert.equal(r.network_calls,2000);assert.equal(r.branch_sample_evaluations,32000)
   for(const images of [50,70,1024,50000])for(const world of [1,2,4])for(const batch of [8,16])for(const steps of [50,250,1000])for(const scale of [0,1,1.5])for(const entry of ['author-ddp','always-two']){
-    const r=cfgAndSampling({images,world,batch,steps,scale,entry});assert.ok(r.actual_images>=images&&r.extra_images<world*batch)
+    const r=cfgAndSampling({images,world,batch,steps,scale,entry})
+    if(entry==='author-ddp'&&scale<1){assert.equal(r.valid_execution,false);assert.equal(r.network_calls,null);continue}
+    assert.equal(r.valid_execution,true);assert.ok(r.actual_images>=images&&r.extra_images<world*batch)
     const batchesPerRank=Math.ceil(images/world/batch);assert.equal(r.network_calls,batchesPerRank*world*steps)
     assert.equal(r.branch_sample_evaluations,r.network_calls*batch*r.branches)
   }

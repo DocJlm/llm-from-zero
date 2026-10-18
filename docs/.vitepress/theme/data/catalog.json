@@ -13168,6 +13168,7 @@
       }
     ],
     "related": [
+      "course-diffusion-transformer",
       "course-image-inputs",
       "course-visual-sequences",
       "course-logarithms-entropy-cross-entropy",
@@ -13376,5 +13377,158 @@
     "slug": "course/16-multimodal/latent-image-generation",
     "link": "/zh-cn/course/16-multimodal/latent-image-generation",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/109-latent-image-generation/README.md"
+  },
+  {
+    "id": "course-diffusion-transformer",
+    "title": "把去噪网络换成Transformer",
+    "description": "用同一份带噪潜数组追踪切块、条件调制与噪声预测，分清模型结构、扩散目标和计算预算。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1614,
+    "prerequisites": [
+      {
+        "id": "course-latent-image-generation",
+        "title": "怎样在潜空间按条件生成图片",
+        "link": "/zh-cn/course/16-multimodal/latent-image-generation"
+      }
+    ],
+    "related": [
+      "course-image-diffusion",
+      "course-visual-sequences",
+      "course-training-memory-lifecycle"
+    ],
+    "goals": [
+      "从输入输出辨认Transformer替换了生成过程中的哪一段",
+      "区分潜数组切块、线性投影、输出重排与词表编码",
+      "追踪时间和类别怎样进入注意力与条件归一化",
+      "用梯度和算量解释初始化、patch大小和模型规模",
+      "按原论文与实现的实际设置设计可比较的实验"
+    ],
+    "code": "labs/110-diffusion-transformer/README.md",
+    "sources": [
+      {
+        "title": "DiT正式论文",
+        "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Peebles_Scalable_Diffusion_Models_with_Transformers_ICCV_2023_paper.pdf",
+        "version": "ICCV2023正式11页，完整图文阅读；历史实验结论"
+      },
+      {
+        "title": "DiT补充材料",
+        "url": "https://openaccess.thecvf.com/content/ICCV2023/supplemental/Peebles_Scalable_Diffusion_Models_ICCV_2023_supplemental.pdf",
+        "version": "14页完整图文阅读；条件通道、解码器和计算设置"
+      },
+      {
+        "title": "DiT模型定义",
+        "url": "https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/models.py",
+        "version": "固定提交全文370行；所选timm依赖另列，原历史环境未锁定"
+      },
+      {
+        "title": "DiT采用的扩散训练与采样实现",
+        "url": "https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/diffusion/gaussian_diffusion.py",
+        "version": "固定提交全文873行，区分噪声与方差分支"
+      },
+      {
+        "title": "本章采用的patch投影依赖",
+        "url": "https://github.com/huggingface/pytorch-image-models/blob/78c3724f4545c0067d0b4d2f7df6337196be01ce/timm/layers/patch_embed.py",
+        "version": "timm1.0.22，局部1至150行；非论文历史环境锁定"
+      },
+      {
+        "title": "本章采用的注意力依赖",
+        "url": "https://github.com/huggingface/pytorch-image-models/blob/78c3724f4545c0067d0b4d2f7df6337196be01ce/timm/layers/attention.py",
+        "version": "timm1.0.22，全文231行，采用普通Attention路径"
+      },
+      {
+        "title": "本章采用的前馈层依赖",
+        "url": "https://github.com/huggingface/pytorch-image-models/blob/78c3724f4545c0067d0b4d2f7df6337196be01ce/timm/layers/mlp.py",
+        "version": "timm1.0.22，全文290行，采用Mlp路径"
+      },
+      {
+        "title": "依赖库融合注意力配置",
+        "url": "https://github.com/huggingface/pytorch-image-models/blob/78c3724f4545c0067d0b4d2f7df6337196be01ce/timm/layers/config.py",
+        "version": "timm1.0.22，全文165行；设置与实际执行分开记录"
+      },
+      {
+        "title": "DiT训练入口",
+        "url": "https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/train.py",
+        "version": "全文269行；预处理、后验抽样、优化器和EMA"
+      },
+      {
+        "title": "DiT少量展示采样入口",
+        "url": "https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/sample.py",
+        "version": "全文83行；与批量入口默认值分开"
+      },
+      {
+        "title": "DiT批量采样与评测数组入口",
+        "url": "https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/sample_ddp.py",
+        "version": "全文166行；尾批、随机流与uint8转换"
+      },
+      {
+        "title": "扩散配置与损失类型",
+        "url": "https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/diffusion/__init__.py",
+        "version": "全文46行；默认epsilon、learned-range与MSE加变分项"
+      },
+      {
+        "title": "采样时间重排实现",
+        "url": "https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/diffusion/respace.py",
+        "version": "全文129行；普通250与ddim250的区别"
+      },
+      {
+        "title": "高斯KL与离散端点函数",
+        "url": "https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/diffusion/diffusion_utils.py",
+        "version": "全文88行；实际采用离散端点路径，连续潜语义另作分析"
+      },
+      {
+        "title": "作者权重加载辅助函数",
+        "url": "https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/download.py",
+        "version": "全文50行；仅读源，未调用下载或加载权重"
+      },
+      {
+        "title": "作者环境文件",
+        "url": "https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/environment.yml",
+        "version": "全文13行；宽泛依赖说明，不是完整环境锁"
+      },
+      {
+        "title": "作者PyTorch移植与评测说明",
+        "url": "https://github.com/facebookresearch/DiT/blob/ed81ce2229091fd4ecc9a223645f95cf379d582b/README.md",
+        "version": "全文163行文字；外链展示图不由本条计已读"
+      },
+      {
+        "title": "固定版本的原图像评价器",
+        "url": "https://github.com/openai/guided-diffusion/blob/22e0df8183507e13a7813f8d38d51b072ca1e67c/evaluations/evaluator.py",
+        "version": "全文653行；NPZ统计读取、特征与五指标路径，未运行真实图像评价"
+      },
+      {
+        "title": "本章采用的VAE解码入口",
+        "url": "https://github.com/huggingface/diffusers/blob/b71269675ec1b85193107a691dd35c308e46f0a5/src/diffusers/models/autoencoders/autoencoder_kl.py",
+        "version": "diffusers0.35.2，局部1至329行；明确decode与尺度变换的边界"
+      },
+      {
+        "title": "本章采用的VAE解码器",
+        "url": "https://github.com/huggingface/diffusers/blob/b71269675ec1b85193107a691dd35c308e46f0a5/src/diffusers/models/autoencoders/vae.py",
+        "version": "局部181至317行；选定Decoder路径，其他分支未通读"
+      },
+      {
+        "title": "分布式梯度的采用合同",
+        "url": "https://docs.pytorch.org/docs/2.9/generated/torch.nn.parallel.DistributedDataParallel.html",
+        "version": "PyTorch2.9局部条款；输入划分、默认梯度平均、no_sync及初始化"
+      },
+      {
+        "title": "混合精度的有效批量边界",
+        "url": "https://docs.pytorch.org/docs/2.9/notes/amp_examples.html",
+        "version": "PyTorch2.9局部条款；累积、unscale与step/update，非运行证据"
+      },
+      {
+        "title": "激活重算与状态边界",
+        "url": "https://docs.pytorch.org/docs/2.9/checkpoint.html",
+        "version": "PyTorch2.9局部条款；非重入、RNG与determinism_check的实际范围"
+      },
+      {
+        "title": "CUDA精度与计时口径",
+        "url": "https://docs.pytorch.org/docs/2.9/notes/cuda.html",
+        "version": "PyTorch2.9局部条款；精度开关、同步计时与内存字段"
+      }
+    ],
+    "slug": "course/16-multimodal/diffusion-transformer",
+    "link": "/zh-cn/course/16-multimodal/diffusion-transformer",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/110-diffusion-transformer/README.md"
   }
 ]
