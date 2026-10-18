@@ -2975,3 +2975,12 @@ Lab113先规格后实现，91c361生成576图/4032任务，384/96/96图与2688/6
 PyTorch2.9官方CE/DDP采用段落核查，Context7部分main片段不记固定版本源码通读。无新模型论文/Datawhale/代理信用。全文训练评价说明不等完整Lab；下一步B模型训练采样与恢复选点、C/D完整采用/资源、交错输出、第8节、题解交互、全章审校与正式1617。主站242+7，无全站build/browser；整书后续范围不缩。
 
 起步glob/文件名/长输出问题已用限定真实路径处理，说明写入JS/上下文错误未落盘后改正；均非模型失败/阻塞。04ead3仓库PRIVATE，继续授权commit/push。HANDOFF历史后缀保持、curriculum加前缀、日志仅追加；无活服务或浏览器。清单见research/unified-training-evaluation-acceptance-v1.json。
+
+
+## 2026-10-19 — Lab113完整B、有限实现和D资源
+
+父2e22fd0017304c4f20240a9dd5e3fc66922e742b，dabd48洁净，goal actual active；上轮与本轮progress。先B规格/配置后原创2层64维4头模型：shared84759/separate339036，输入full/brightness_blind，Q11类与图像epsilon，69/133序列。train/sample/select/mixed真实CLI及CPU完整更新边界checkpoint。新状态说明之外119106主正文bytes不变，34a0e7候选静态v12通过，94小节/202公式/57显示/7表/40来源，130292B/SHA8f037080ee803009f2bb749a4c05b5f90b3c460ade82c922be6a96d4c43f9d3b。
+
+00010e启动77790，74b5bc继续同live handle，4fffbf exit0九组首次全过；四次真实optimizer（1+1+2），参数/AdamW/next_step/RNG/profile逐位恢复；微批梯度差5.96e-8，32步DDIM解析oracle误差0；四请求2步sample raw保存，mixed2图8文本ref，图像不可解析且真值不可用。无全训练质量声明。1ffdab读实际日志和元数据。37f8f4另核R全覆盖选择资格反例、计划12/24k/80640与资源整数；未增加训练。旧选择规则部分R失败的条件MSE偏差用b_select_complete补资格，旧模型/检查点/九组原件不改；D16P非动态程序固定下界由独立说明纠正。
+
+b97ce7/f28fb8/03a7d3作者读完整B/D、补充和新增README。d21044核源/规格/配置、8正常tensorSHA、29链接和正文保持，PRIVATE。无预训练权重/GPU/新依赖/新独立代理/Datawhale信用。C公开模型采用/资源、正文第8节、题解交互、全章审校与正式1617仍待续；整书后续范围不缩。12全训与120验证均计划not_started，用户要求完整实验设计，不自动扩大为必须全跑。无活session/浏览器/服务。HANDOFF历史后缀和旧prefix保留，curriculum前缀新增，implementation-log仅追加。清单research/unified-b-experiment-acceptance-v1.json。

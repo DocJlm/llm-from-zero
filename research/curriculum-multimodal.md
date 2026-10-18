@@ -1,5 +1,15 @@
 # 第十六编：从可追溯的感知输入到多模态模型
 
+> **最新续作定位（Lab113完整B与D资源）**：2026-10-19，Goal实际active。B原创Transformer/训练/采样/恢复/选点/mixed编排已实现，B完整设计及D的B资源/并行方案完成。shared84759参数、separate339036，full/brightness_blind，12全训作业计划全not_started。详见research/unified-b-experiment-acceptance-v1.json与reading/multimodal-unified-intake-v7.md。
+>
+> **真实验证**：4fffbf九组首次全过，实际4次optimizer调用，CPU连续2步与1步磁盘恢复到2步的参数/AdamW/next_step/RNG/protocol逐位相同。B07仅四请求两步、保留全672分母；B09两图八文字ref匹配但图像不可解析，真值不可用。37f8f4补R覆盖选点资格/计划和整数资源核查，无新增训练。b_select_complete_v1.py是读者正式入口，旧select保留；D_MEMORY_CLARIFICATION解释16P非动态程序固定下界。d21044核源/配置/8正常tensor SHA/链接，故意损坏文件保留。无预训练权重/GPU/新安装。
+>
+> **直接继续**：C公开模型固定版本/资产/许可/必要采用路径、真实请求/评分适配和资源针对性补充；随后第8节组织B/C/D，题解/交互、全章作者审校、正式1617与Lab113网站验收。B完整设计和有限实现不再列待首次制作。用户只要求完整设计，不默认跑12全训、120验证点、GPU/云作业。mixed是显式G→Q程序编排，不能称自主混合解码。
+>
+> **状态与保留**：本轮与上轮均progress，get_goal actual active，d21044仓库PRIVATE持续提交push。候选仅更新状态，119106正文bytes原样；34a0e7静态v12通过，1—7节94小节/202公式/57显示/7表/40来源，130292B/SHA8f037080ee803009f2bb749a4c05b5f90b3c460ade82c922be6a96d4c43f9d3b。正式仍242+7，无第8正文/全站build/browser/新代理/Datawhale信用。77790已exit0，无待poll进程。完整后续范围保持；HANDOFF历史后缀12558B不变、curriculum加前缀、日志仅追加。
+>
+
+
 > **最新续作定位（1617第7节与Lab113数据评价）**：2026-10-18，Goal实际active。第7节16小节完成，现1—7节94小节、202公式/57显示/7表/40来源，130255B/SHA d9d83a536160eb4d4ea0e86632b69b76f2a2318418ba34bbac347f94593fc43c；旧正文97148B保持。91ef8c/80d55b作者读全新节，a1aec2修订读回与静态v11通过。见research/unified-training-evaluation-acceptance-v1.json与reading/multimodal-unified-intake-v6.md。
 >
 > **Lab113实际成果**：576原创小图、4032任务（train2688/validation672/test672），数据/评价器可执行。77df3f首轮七组CPU检查通过：独立像素重建/隔离、表示上界、四任务oracle与复制编辑反例、覆盖/拒绝、条件组、标量归约/采样权重。04ead3核身份和保存结果：oracle672全对、复制输入E96全失败，均为标签控制，不是模型。原规格“seed奇偶”用单独说明纠正为列表序号奇偶，原件不改。无模型/权重/optimizer/GPU/新依赖。
