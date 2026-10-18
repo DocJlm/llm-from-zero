@@ -1,5 +1,9 @@
 # 1616：怎样让生成的画面连续发生
 
+> 2026-10-18续作：SVD2311.15127v1全部30页图文已读；固定官方e8cd6576的18文件选读2997行，其中10文件全文，其余严格列范围。Lab112 C1六项有限源码/接口检查及一项输入缺陷复现首轮达到预期；无预训练模型或GPU。候选已有1—2节及3.1—3.10，118公式/34显示通过，前两节20641正文bytes保持。第3节仍不完整，下一步CogVideoX2408.06072v3全文与时间压缩/因果VAE采用源码，随后B材料/C边界与余正文。详见multimodal-video-generation-svd-v1.md及video-generation-svd-acceptance-v1.json；旧起步段为历史记录，当前SVD已不再仅摘要。Goal active，首版未完成，私有制作。
+>
+
+
 2026-10-18，从已推送且核PRIVATE的 `b3e431da24f3c222a139230310d7ffe975c88c42` 继续。1615正式页已完成，本单元正式页尚未创建。目标保持完整视频生成教学与CPU至多GPU实验设计，不以这份路线或 A 检查代替最终交付。
 
 拟正式路径 `docs/zh-cn/course/16-multimodal/video-generation.md`，id `course-video-generation`，order1616；实验为 `labs/112-video-generation`。先修1611的视频时间与序列、1612连续扩散、1613潜表示、1614 DiT、1615 Flow Matching。原课程设计中的旧拟编号保留历史状态，当前按已完成catalog顺延。

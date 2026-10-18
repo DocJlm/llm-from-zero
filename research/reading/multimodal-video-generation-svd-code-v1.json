@@ -1,0 +1,435 @@
+{
+  "commit": "e8cd657656fa5d61688191730d0e03242bf4ed44",
+  "scope": "actual selected line reading; not whole repository",
+  "files": [
+    {
+      "source_path": "LICENSE-CODE",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/LICENSE-CODE",
+        "bytes": 1068,
+        "sha256": "512253f7b27e32cfdd3fc3088fb2ba1fa3f07f1df00b94d503fb3959a11af52d"
+      },
+      "ranges": [
+        [
+          1,
+          21
+        ]
+      ],
+      "read_lines": 21,
+      "total_lines": 21,
+      "full_file_read": true,
+      "tool_evidence": [
+        "e6af39"
+      ],
+      "observation": "MIT代码许可全文读；不能替代权重许可。"
+    },
+    {
+      "source_path": "model_licenses/LICENSE-SVD",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/model_licenses/LICENSE-SVD",
+        "bytes": 5921,
+        "sha256": "4784d57b8781650fa5332ba7fa5b98e1138873894793df3128eaa25c7056e3da"
+      },
+      "ranges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "read_lines": 31,
+      "total_lines": 31,
+      "full_file_read": true,
+      "tool_evidence": [
+        "e6af39"
+      ],
+      "observation": "固定版本模型许可全文读，相关在线AUP未逐条核；未下载/分发模型，不作完整法律意见。"
+    },
+    {
+      "source_path": "README.md",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/README.md",
+        "bytes": 23497,
+        "sha256": "06c52638c03fb2a966cdbb1de6946b3dc2f1fcef47faed6e583d906f6a10d557"
+      },
+      "ranges": [
+        [
+          100,
+          140
+        ]
+      ],
+      "read_lines": 41,
+      "total_lines": 391,
+      "full_file_read": false,
+      "tool_evidence": [
+        "72821f"
+      ],
+      "observation": "只读这段文字；SVD使用图像编码器与时间解码器、XT25帧。所链GIF/其他资源未读，非整个README。"
+    },
+    {
+      "source_path": "scripts/sampling/configs/svd.yaml",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/scripts/sampling/configs/svd.yaml",
+        "bytes": 4613,
+        "sha256": "ed8acc3aae70d5877eeeb6a141867e543e2cc4b230dc155c07cad8e86ae279c8"
+      },
+      "ranges": [
+        [
+          1,
+          146
+        ]
+      ],
+      "read_lines": 146,
+      "total_lines": 146,
+      "full_file_read": true,
+      "tool_evidence": [
+        "e6af39"
+      ],
+      "observation": "第一阶段二维Encoder/VideoDecoder，scale0.18215；条件编码ModeOnly且其包装scale缺省1；去噪8输入/4输出和VScaling分开。"
+    },
+    {
+      "source_path": "scripts/sampling/configs/svd_image_decoder.yaml",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/scripts/sampling/configs/svd_image_decoder.yaml",
+        "bytes": 4007,
+        "sha256": "61107f819c4cea1520749be7ed56068ea8542e45203463cf52d4f9ae7e2cae99"
+      },
+      "ranges": [
+        [
+          1,
+          129
+        ]
+      ],
+      "read_lines": 129,
+      "total_lines": 129,
+      "full_file_read": true,
+      "tool_evidence": [
+        "72821f"
+      ],
+      "observation": "全文另读消除前次输出截断；此变体第一阶段AutoencoderKL、ckpt不同，不把两种解码器只当同一开关。"
+    },
+    {
+      "source_path": "scripts/sampling/simple_video_sample.py",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/scripts/sampling/simple_video_sample.py",
+        "bytes": 13706,
+        "sha256": "e3713d78b9aeeb3da411aa20a70322ded02622a3745b0f1c4ba2c2f13c0a4a52"
+      },
+      "ranges": [
+        [
+          1,
+          350
+        ]
+      ],
+      "read_lines": 350,
+      "total_lines": 350,
+      "full_file_read": true,
+      "tool_evidence": [
+        "e492ac"
+      ],
+      "observation": "全文读；F局部变量8是空间缩放，不是帧数；形状num_frames,4,H/8,W/8；单样本循环、解码分块、fps条件与未显式传fps的媒体写入分开。非64输入的input_image先引用缺陷C07已复现。"
+    },
+    {
+      "source_path": "sgm/models/autoencoder.py",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/sgm/models/autoencoder.py",
+        "bytes": 22678,
+        "sha256": "2de9811387535097444b5d51cef19ed422f0e86dcf48a2842a74ba218370e465"
+      },
+      "ranges": [
+        [
+          1,
+          231
+        ],
+        [
+          437,
+          522
+        ],
+        [
+          602,
+          615
+        ]
+      ],
+      "read_lines": 331,
+      "total_lines": 615,
+      "full_file_read": false,
+      "tool_evidence": [
+        "6f2750"
+      ],
+      "observation": "只读构造/encode/decode和Legacy/KL/ModeOnly指定范围；regularizer默认sample与条件mode不同；其余训练、日志等未读。"
+    },
+    {
+      "source_path": "sgm/models/diffusion.py",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/sgm/models/diffusion.py",
+        "bytes": 12498,
+        "sha256": "6d040820214a734bd41b6553dd41b29758fed012912ef7dc798acaef25abfc83"
+      },
+      "ranges": [
+        [
+          1,
+          152
+        ]
+      ],
+      "read_lines": 152,
+      "total_lines": 341,
+      "full_file_read": false,
+      "tool_evidence": [
+        "6f2750"
+      ],
+      "observation": "只读初始化及encode/decode路径；主latent乘/除scale一次，decode将每块长度当timesteps，无跨块状态传递；153—341未读。"
+    },
+    {
+      "source_path": "sgm/modules/autoencoding/temporal_ae.py",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/autoencoding/temporal_ae.py",
+        "bytes": 11747,
+        "sha256": "7f459f27f3eb2eecc11d473564a31956608926480d8076102dd73f00e8682dee"
+      },
+      "ranges": [
+        [
+          1,
+          347
+        ]
+      ],
+      "read_lines": 347,
+      "total_lines": 347,
+      "full_file_read": true,
+      "tool_evidence": [
+        "72821f"
+      ],
+      "observation": "全文；VideoDecoder默认conv-only，不启时间注意力；时间残差和输出AE3DConv仍跨帧，padding两侧，不能当因果解码。"
+    },
+    {
+      "source_path": "sgm/modules/autoencoding/regularizers/__init__.py",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/autoencoding/regularizers/__init__.py",
+        "bytes": 877,
+        "sha256": "0a8c247f7d8f2eb5a1c17a223cdf9238c5e80522c39c0c0479d3740475c290ec"
+      },
+      "ranges": [
+        [
+          1,
+          31
+        ]
+      ],
+      "read_lines": 31,
+      "total_lines": 31,
+      "full_file_read": true,
+      "tool_evidence": [
+        "6f2750"
+      ],
+      "observation": "全文；sample默认True，与AutoencoderKLModeOnly配置sampleFalse明确区分。"
+    },
+    {
+      "source_path": "sgm/modules/diffusionmodules/model.py",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/diffusionmodules/model.py",
+        "bytes": 24004,
+        "sha256": "6d95bd724ab68794601394b8f307e47a03fdd68c12406ef358019decce8eeddd"
+      },
+      "ranges": [
+        [
+          1,
+          311
+        ],
+        [
+          487,
+          748
+        ]
+      ],
+      "read_lines": 573,
+      "total_lines": 748,
+      "full_file_read": false,
+      "tool_evidence": [
+        "d26377"
+      ],
+      "observation": "读取依赖算子和Encoder/Decoder；4层倍率产生3次空间下采样，double_z输出8通道是均值和logvar，不是最终8通道latent；中间Model类未读。"
+    },
+    {
+      "source_path": "sgm/modules/diffusionmodules/denoiser_scaling.py",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/diffusionmodules/denoiser_scaling.py",
+        "bytes": 1869,
+        "sha256": "9a0c497f912308c6677d9875dc2501969026e40c6ac7b74f5529e275d1edc710"
+      },
+      "ranges": [
+        [
+          1,
+          59
+        ]
+      ],
+      "read_lines": 59,
+      "total_lines": 59,
+      "full_file_read": true,
+      "tool_evidence": [
+        "e492ac"
+      ],
+      "observation": "全文；所选VScalingWithEDMcNoise的c_out为负，与默认EDMScaling不是可直接互换参数。"
+    },
+    {
+      "source_path": "sgm/modules/diffusionmodules/guiders.py",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/diffusionmodules/guiders.py",
+        "bytes": 5870,
+        "sha256": "b35a0b26a30c6c1562bb92fdfbd0c239bfda760993df22678d3987bf7a2f2061"
+      },
+      "ranges": [
+        [
+          1,
+          175
+        ]
+      ],
+      "read_lines": 175,
+      "total_lines": 175,
+      "full_file_read": true,
+      "tool_evidence": [
+        "e492ac"
+      ],
+      "observation": "全文；LinearPredictionGuider按(b t)还原、逐帧权重、再折回，输入分支顺序uc/c；其他类读过但未作为本章运行路径。"
+    },
+    {
+      "source_path": "sgm/modules/encoders/modules.py",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/encoders/modules.py",
+        "bytes": 35240,
+        "sha256": "34fcab1823eee227fe04be0917ed16c27fb3b68234652a9e9e99bdf27c44b35b"
+      },
+      "ranges": [
+        [
+          917,
+          1054
+        ]
+      ],
+      "read_lines": 138,
+      "total_lines": 1054,
+      "full_file_read": false,
+      "tool_evidence": [
+        "6f2750"
+      ],
+      "observation": "只读末尾嵌入包装；VideoPredictionEmbedder默认scale1、条件帧复制与图像嵌入接口。前916行与CLIP实际编码器主体未读。"
+    },
+    {
+      "source_path": "sgm/modules/distributions/distributions.py",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/distributions/distributions.py",
+        "bytes": 3095,
+        "sha256": "18708d985e0bbe9b0681146297977dce4c0eb4e6dbeea295d88adbfdd950b0b1"
+      },
+      "ranges": [
+        [
+          1,
+          102
+        ]
+      ],
+      "read_lines": 102,
+      "total_lines": 102,
+      "full_file_read": true,
+      "tool_evidence": [
+        "6f2750"
+      ],
+      "observation": "全文；通道维切mean/logvar并夹logvar，mode取mean；运行只采用mode，未做完整后验采样检验。"
+    },
+    {
+      "source_path": "sgm/modules/diffusionmodules/openaimodel.py",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/diffusionmodules/openaimodel.py",
+        "bytes": 33447,
+        "sha256": "ab223e6b0ed8273b1bfb9e72bde8f0006ef292e30ac1bc492ecbb76df0b69bc1"
+      },
+      "ranges": [
+        [
+          1,
+          69
+        ],
+        [
+          260,
+          412
+        ]
+      ],
+      "read_lines": 222,
+      "total_lines": 903,
+      "full_file_read": false,
+      "tool_evidence": [
+        "d3c227"
+      ],
+      "observation": "只读导入/基类与ResBlock相关范围；时间栈用normalization后Conv3d，skip_t_emb及零初始化分支明确；无完整UNet阅读/运行信用。"
+    },
+    {
+      "source_path": "sgm/modules/diffusionmodules/util.py",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/diffusionmodules/util.py",
+        "bytes": 13386,
+        "sha256": "2b086ba8a33ed3408646683b72137ea7be8531e37e0afb5fd44eb86042dac70e"
+      },
+      "ranges": [
+        [
+          184,
+          201
+        ],
+        [
+          264,
+          329
+        ]
+      ],
+      "read_lines": 84,
+      "total_lines": 399,
+      "full_file_read": false,
+      "tool_evidence": [
+        "d3c227"
+      ],
+      "observation": "读取checkpoint相关段与归一化/卷积工具；实际ResBlock从torch.utils导入checkpoint，未把此处同名函数认作它的实际调用；GroupNorm32统计仍依赖输入。"
+    },
+    {
+      "source_path": "sgm/util.py",
+      "identity": {
+        "path": ".references/multimodal-video-generation/svd-v1/code/sgm/util.py",
+        "bytes": 8466,
+        "sha256": "90bcac05721c6de439965c1206a6c44755048e08602f61de3636b1cb01c6bf96"
+      },
+      "ranges": [
+        [
+          1,
+          22
+        ],
+        [
+          98,
+          103
+        ],
+        [
+          131,
+          154
+        ],
+        [
+          192,
+          204
+        ]
+      ],
+      "read_lines": 65,
+      "total_lines": 275,
+      "full_file_read": false,
+      "tool_evidence": [
+        "d3c227",
+        "587906"
+      ],
+      "observation": "只读指定辅助范围，partialclass/default/exists/append_dims；未读取整个工具库。"
+    }
+  ],
+  "read_lines": 2997,
+  "runtime_report": {
+    "path": "labs/112-video-generation/results/c1-svd-first-v1/report.json",
+    "bytes": 13943,
+    "sha256": "d7ca37a4572790c9e9c1c49b2a7d32f962f534277fd46ccefef6e2cce3054a49"
+  },
+  "runtime_summary": "6 finite source/interface checks and 1 expected CLI defect, no pretrained models",
+  "framework_docs": [
+    {
+      "url": "https://docs.pytorch.org/docs/2.9/generated/torch.nn.GroupNorm.html",
+      "read_scope": "operation, statistics, eval behavior, shape and parameters"
+    },
+    {
+      "url": "https://docs.pytorch.org/docs/2.9/generated/torch.nn.Conv3d.html",
+      "read_scope": "signature and displayed operation/stride/padding description"
+    }
+  ],
+  "new_Datawhale_credit": false
+}

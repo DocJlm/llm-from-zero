@@ -1,0 +1,451 @@
+{
+  "started_at": "2026-10-18T09:47:26.010098+00:00",
+  "command": [
+    "labs/112-video-generation/c1_svd_probe.py",
+    "--output",
+    "labs/112-video-generation/results/c1-svd-first-v1"
+  ],
+  "scope": "seven finite CPU source/interface checks, including one expected input-path defect",
+  "source_commit": "e8cd657656fa5d61688191730d0e03242bf4ed44",
+  "checks": [
+    {
+      "id": "C01",
+      "label": "small original spatial autoencoder shape",
+      "passed": true,
+      "detail": {
+        "moments": [
+          3,
+          8,
+          2,
+          3
+        ],
+        "mode": [
+          3,
+          4,
+          2,
+          3
+        ],
+        "decoded": [
+          3,
+          3,
+          16,
+          24
+        ],
+        "encoder_parameters": 147048,
+        "decoder_parameters": 220387,
+        "repeat_frame_max_difference": 0.0,
+        "random_initialization": true,
+        "reconstruction_quality_measured": false,
+        "temporal_decoder_executed": false
+      }
+    },
+    {
+      "id": "C02",
+      "label": "actual temporal convolution boundary",
+      "passed": true,
+      "detail": {
+        "full": [
+          3.0,
+          6.0,
+          9.0,
+          7.0
+        ],
+        "split": [
+          3.0,
+          3.0,
+          7.0,
+          7.0
+        ],
+        "second_after_future_perturbation": 16,
+        "weights": "controlled ones, zero biases; actual AE3DConv only"
+      }
+    },
+    {
+      "id": "C03",
+      "label": "original decode wrapper with recording adapter",
+      "passed": true,
+      "detail": {
+        "full": [
+          3.0,
+          6.0,
+          9.0,
+          12.0,
+          9.0
+        ],
+        "split": [
+          3.0,
+          3.0,
+          7.0,
+          7.0,
+          5.0
+        ],
+        "full_calls": [
+          {
+            "timesteps": 5,
+            "latent": [
+              1.0,
+              2.0,
+              3.0,
+              4.0,
+              5.0
+            ]
+          }
+        ],
+        "split_calls": [
+          {
+            "timesteps": 2,
+            "latent": [
+              1.0,
+              2.0
+            ]
+          },
+          {
+            "timesteps": 2,
+            "latent": [
+              3.0,
+              4.0
+            ]
+          },
+          {
+            "timesteps": 1,
+            "latent": [
+              5.0
+            ]
+          }
+        ],
+        "substitutions": [
+          "first_stage_model adapter",
+          "VideoDecoder type marker"
+        ],
+        "original_engine_method_unmodified": true,
+        "full_video_decoder": false
+      }
+    },
+    {
+      "id": "C04",
+      "label": "actual normalization temporal statistics",
+      "passed": true,
+      "detail": {
+        "full_channel": [
+          -1.3416354656219482,
+          -0.4472118616104126,
+          0.44721174240112305,
+          1.3416354656219482
+        ],
+        "split_channel": [
+          -0.9999799728393555,
+          0.9999799728393555,
+          -0.9999799728393555,
+          0.9999799728393555
+        ],
+        "mode": "eval",
+        "actual_helper": "normalization -> GroupNorm32",
+        "full_time_resblock_executed": false
+      }
+    },
+    {
+      "id": "C05",
+      "label": "original frame-axis guidance",
+      "passed": true,
+      "detail": {
+        "scale": [
+          [
+            1.0,
+            1.5,
+            2.0,
+            2.5
+          ]
+        ],
+        "output": [
+          20.0,
+          25.0,
+          30.0,
+          35.0,
+          20.0,
+          25.0,
+          30.0,
+          35.0
+        ],
+        "sigma_change_affects_output": false,
+        "learned_denoiser_executed": false
+      }
+    },
+    {
+      "id": "C06",
+      "label": "original V scaling with EDM noise input",
+      "passed": true,
+      "detail": {
+        "c_skip": 0.1,
+        "c_out": -0.9486832980505138,
+        "c_in": 0.31622776601683794,
+        "c_noise": 0.27465307216702745
+      }
+    },
+    {
+      "id": "C07",
+      "label": "expected CLI resize limitation",
+      "passed": true,
+      "detail": {
+        "outcome": "expected upstream limitation observed",
+        "exception": "UnboundLocalError",
+        "message": "cannot access local variable 'input_image' where it is not associated with a value",
+        "trace": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\labs\\112-video-generation\\c1_svd_probe.py\", line 212, in input_path_probe\n    env['sample'](input_path=str(image_path), device='cpu', output_folder=str(output/'unused-media-output'))\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\.references\\multimodal-video-generation\\svd-v1\\code\\scripts\\sampling\\simple_video_sample.py\", line 171, in sample\n    input_image = input_image.resize((width, height))\n                  ^^^^^^^^^^^\nUnboundLocalError: cannot access local variable 'input_image' where it is not associated with a value\n",
+        "input": {
+          "path": "labs/112-video-generation/results/c1-svd-first-v1/original-rgb-65x64.png",
+          "bytes": 185,
+          "sha256": "62e7b75366c3c1ef7d98820b945090ccb5592b4c7d9cccffbb8e3ae832886ca7"
+        },
+        "load_model_stub_calls": [
+          {
+            "config": "scripts/sampling/configs/svd.yaml",
+            "device": "cpu"
+          }
+        ],
+        "actual_models_loaded": 0,
+        "preprocessing_passed": false,
+        "sampling_called": false
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "file": "sgm/util.py",
+      "name": "exists",
+      "start": 137,
+      "end": 138,
+      "original_segment_sha256": "4c785b30e242fab8fd6aead41b884497fd0deacf1340a0844d41a0c57464bdfe"
+    },
+    {
+      "file": "sgm/util.py",
+      "name": "default",
+      "start": 147,
+      "end": 150,
+      "original_segment_sha256": "183573d9ffdb047015e72f9ffa2a9f1f06fc3a0326645a2ffe97fd8040209b83"
+    },
+    {
+      "file": "sgm/util.py",
+      "name": "append_dims",
+      "start": 192,
+      "end": 199,
+      "original_segment_sha256": "ee169f072ba00f600f8acc000db82f4807765393cf6ff9fc27cf970f2b7993ff"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/model.py",
+      "name": "nonlinearity",
+      "start": 47,
+      "end": 49,
+      "original_segment_sha256": "65da911f25739d42fded4777b546666775b48a7eb402604f878cbe35aa4cc73a"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/model.py",
+      "name": "Normalize",
+      "start": 52,
+      "end": 55,
+      "original_segment_sha256": "ef91af0fb4475a5cf82a346f5e80bc3271ccc421d9e3e3e038c51fed32f17bb4"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/model.py",
+      "name": "Upsample",
+      "start": 58,
+      "end": 71,
+      "original_segment_sha256": "a72df0f600018c343f34f69cf9cc4fe117d07473fedd3f0d9ba8194b940da9d0"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/model.py",
+      "name": "Downsample",
+      "start": 74,
+      "end": 91,
+      "original_segment_sha256": "ab18280550962d6f2900a0d1bf1d6b364a2e91a07679b83c22d5e5eb4f326026"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/model.py",
+      "name": "ResnetBlock",
+      "start": 94,
+      "end": 151,
+      "original_segment_sha256": "d6e91e169f7fa69dd44672f5c77b8068939304b08f5bbfe62cb5cc8d38f894dd"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/model.py",
+      "name": "AttnBlock",
+      "start": 161,
+      "end": 201,
+      "original_segment_sha256": "0d5f3d02a75bcee06c3e82d3f152a64a5064d90e392116812b9ec85970afd716"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/model.py",
+      "name": "make_attn",
+      "start": 277,
+      "end": 309,
+      "original_segment_sha256": "f54d9d7b84c5cc4d40507edaac989f5558a112ff59372856dbbf7ce4727a1703"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/model.py",
+      "name": "Encoder",
+      "start": 487,
+      "end": 601,
+      "original_segment_sha256": "8c5dea3c448bd63756b8d1a1dfe83b1cd0f3742abf3ef72335fcdd25beb4e4c0"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/model.py",
+      "name": "Decoder",
+      "start": 604,
+      "end": 748,
+      "original_segment_sha256": "923d5561ba21a9b6c0db97f56f785c4f0dfcf02a2a53a348c8ff444ac782a339"
+    },
+    {
+      "file": "sgm/modules/autoencoding/temporal_ae.py",
+      "name": "AE3DConv",
+      "start": 84,
+      "end": 105,
+      "original_segment_sha256": "3e035a9628f136e54ff6274a1ee3b08826c361ae531a661e2579f0892277b2b1"
+    },
+    {
+      "file": "sgm/modules/distributions/distributions.py",
+      "name": "DiagonalGaussianDistribution",
+      "start": 24,
+      "end": 72,
+      "original_segment_sha256": "fde6dc3c9ccc3a197ddba79320c99429b7f02224435eb83abc779e723ef4694c"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/util.py",
+      "name": "normalization",
+      "start": 289,
+      "end": 295,
+      "original_segment_sha256": "f5c26378335850d1bafc7ad5025754752742890297933f3858d939ac4099645a"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/util.py",
+      "name": "GroupNorm32",
+      "start": 304,
+      "end": 306,
+      "original_segment_sha256": "a2be69cd5b465778e459b56f806ffe9b00a0174a3a041ce0e315104b2bf27f10"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/guiders.py",
+      "name": "Guider",
+      "start": 13,
+      "end": 21,
+      "original_segment_sha256": "d9a16fb0f7bbf7b00e1423b7d78a7237aa6d95d60e792f0b0d2b5e0d7820df19"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/guiders.py",
+      "name": "LinearPredictionGuider",
+      "start": 60,
+      "end": 99,
+      "original_segment_sha256": "eef6f3b15f1b04baef7a7e569bc5563a6ceca9200597e0048faa0ad36905fc47"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/denoiser_scaling.py",
+      "name": "DenoiserScaling",
+      "start": 7,
+      "end": 12,
+      "original_segment_sha256": "da109d258c2f8074f311a8ae4d89a430a779562ee6ac3ab5a98ccb2e3ee5f935"
+    },
+    {
+      "file": "sgm/modules/diffusionmodules/denoiser_scaling.py",
+      "name": "VScalingWithEDMcNoise",
+      "start": 51,
+      "end": 59,
+      "original_segment_sha256": "2d28ad6e507b1c3a89d7af90c2f822b8e0918b7cba046f16e9e7c0684da355f7"
+    },
+    {
+      "file": "sgm/models/diffusion.py",
+      "name": "DiffusionEngine.decode_first_stage",
+      "start": 118,
+      "end": 135,
+      "original_segment_sha256": "8db0645944b230c17f50b627fd6cda995a4854fa5c7e8df990faddaa243a85bb"
+    },
+    {
+      "file": "scripts/sampling/simple_video_sample.py",
+      "name": "sample",
+      "start": 24,
+      "end": 275,
+      "original_segment_sha256": "c9d4d9ef84ad24ad6fb71d851bf7c9a03761d7199b4e4024781c73944599f668"
+    }
+  ],
+  "source_files": [
+    {
+      "path": ".references/multimodal-video-generation/svd-v1/code/scripts/sampling/simple_video_sample.py",
+      "bytes": 13706,
+      "sha256": "e3713d78b9aeeb3da411aa20a70322ded02622a3745b0f1c4ba2c2f13c0a4a52"
+    },
+    {
+      "path": ".references/multimodal-video-generation/svd-v1/code/sgm/models/diffusion.py",
+      "bytes": 12498,
+      "sha256": "6d040820214a734bd41b6553dd41b29758fed012912ef7dc798acaef25abfc83"
+    },
+    {
+      "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/autoencoding/temporal_ae.py",
+      "bytes": 11747,
+      "sha256": "7f459f27f3eb2eecc11d473564a31956608926480d8076102dd73f00e8682dee"
+    },
+    {
+      "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/diffusionmodules/denoiser_scaling.py",
+      "bytes": 1869,
+      "sha256": "9a0c497f912308c6677d9875dc2501969026e40c6ac7b74f5529e275d1edc710"
+    },
+    {
+      "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/diffusionmodules/guiders.py",
+      "bytes": 5870,
+      "sha256": "b35a0b26a30c6c1562bb92fdfbd0c239bfda760993df22678d3987bf7a2f2061"
+    },
+    {
+      "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/diffusionmodules/model.py",
+      "bytes": 24004,
+      "sha256": "6d95bd724ab68794601394b8f307e47a03fdd68c12406ef358019decce8eeddd"
+    },
+    {
+      "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/diffusionmodules/util.py",
+      "bytes": 13386,
+      "sha256": "2b086ba8a33ed3408646683b72137ea7be8531e37e0afb5fd44eb86042dac70e"
+    },
+    {
+      "path": ".references/multimodal-video-generation/svd-v1/code/sgm/modules/distributions/distributions.py",
+      "bytes": 3095,
+      "sha256": "18708d985e0bbe9b0681146297977dce4c0eb4e6dbeea295d88adbfdd950b0b1"
+    },
+    {
+      "path": ".references/multimodal-video-generation/svd-v1/code/sgm/util.py",
+      "bytes": 8466,
+      "sha256": "90bcac05721c6de439965c1206a6c44755048e08602f61de3636b1cb01c6bf96"
+    }
+  ],
+  "warnings": [],
+  "failure": null,
+  "learned_model_runs": 0,
+  "pretrained_weights_downloaded": false,
+  "full_pipeline_run": false,
+  "optimizer_updates": 0,
+  "GPU_used": false,
+  "inputs": [
+    {
+      "path": "labs/112-video-generation/C1_SVD_LATENT_SPEC_V1.md",
+      "bytes": 4395,
+      "sha256": "7db121e5455c56ed567bef65db5228dd0e3f2ea1a199049e4256180578bd0f51"
+    },
+    {
+      "path": "labs/112-video-generation/c1-inputs-v1.json",
+      "bytes": 872,
+      "sha256": "4b71c1bb10ed27ddce490afa950ce147e947bab03aa77f3f4af640693278dd3a"
+    },
+    {
+      "path": "labs/112-video-generation/c1_svd_probe.py",
+      "bytes": 15148,
+      "sha256": "ea53b7ae85626e49022ca8c745279ea775da1f0409949d8e7f65efe50e4fb852"
+    }
+  ],
+  "runtime": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.9.1+cpu",
+    "einops": "0.8.1",
+    "device": "cpu",
+    "threads": 1,
+    "einops_manifest": {
+      "path": "research/manifests/multimodal-video-timesformer-runtime-v1.json",
+      "bytes": 7970,
+      "sha256": "37239ba2e093c1b1bae680854bc86e0a6e45c2bfca9d98e7a7d1c60dbd465ddc"
+    }
+  },
+  "passed": true,
+  "finished_at": "2026-10-18T09:47:31.384249+00:00"
+}

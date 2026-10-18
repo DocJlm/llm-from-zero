@@ -1,5 +1,9 @@
 # 第十六编：从可追溯的感知输入到多模态模型
 
+> 2026-10-18续作：SVD2311.15127v1全部30页图文已读；固定官方e8cd6576的18文件选读2997行，其中10文件全文，其余严格列范围。Lab112 C1六项有限源码/接口检查及一项输入缺陷复现首轮达到预期；无预训练模型或GPU。候选已有1—2节及3.1—3.10，118公式/34显示通过，前两节20641正文bytes保持。第3节仍不完整，下一步CogVideoX2408.06072v3全文与时间压缩/因果VAE采用源码，随后B材料/C边界与余正文。详见reading/multimodal-video-generation-svd-v1.md及video-generation-svd-acceptance-v1.json；旧起步段为历史记录，当前SVD已不再仅摘要。Goal active，首版未完成，私有制作。
+>
+
+
 > 2026-10-18：1616视频生成已有前两节18小节候选，严格78公式/20显示通过；VDM v2全部15页图文已读，Lab112 A首次七组精确算术检查通过。正式页未接入，B/C/D完整设计待续；下一步SVD/CogVideoX固定全文及视频VAE采用实现。见reading/multimodal-video-generation-intake-v1.md与video-generation-intake-acceptance-v1.json。1615正式版保持，240内容+7导航，Goal active、私有制作。
 >
 
