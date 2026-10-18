@@ -1,0 +1,1589 @@
+{
+  "version": "lab110-d-bindings-v1",
+  "created_at": "2026-10-18T03:14:22.189173+00:00",
+  "sources": [
+    {
+      "path": "labs/110-diffusion-transformer/D_SPEC_V1.md",
+      "bytes": 21874,
+      "sha256": "9b7bf98d3724ef1157cc61cc9c8cd6b699d1e38c7644fd4d141b15e4049277e6"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/B_SPEC_V1.md",
+      "bytes": 26755,
+      "sha256": "2d4504a7e6adaf68fc311b037f8c0adef7e462656f4010bd399f1bfce16db4a1"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/B_NUMERIC_DETAILS_V1.md",
+      "bytes": 4297,
+      "sha256": "f114cdd3ab0dfcac01164a0b241ce1244e0a4fbbc0faaaa5514856884b4682fd"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/b-plan-v1.json",
+      "bytes": 225606,
+      "sha256": "bf8e7d14cb3c5d4e30da340f18ca11ee835ed9ab2cf74c63dbf92a48d0029901"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/b-layout-v1.json",
+      "bytes": 237451,
+      "sha256": "d4fdd6bb27507f51af1093c355f564ce6f3edc7306de3a7df7e2716480bdbdeb"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/b-artifact-contract-v1.json",
+      "bytes": 9522,
+      "sha256": "7ead2c77fe1d96e638494f1d3934f9b7b8678171daee9e1a1af9cdf3a30ff600"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/C_SPEC_V1.md",
+      "bytes": 19382,
+      "sha256": "b2a6596440f89ad9bba8ea085c3b53c64835e472e2e7548eb3d9ef135e098c9c"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/C_INPUT_DETAILS_V1.md",
+      "bytes": 4576,
+      "sha256": "56db114f19299928c2b785c6a2de7b2bb516c471b623b3e1c5b91b88f74986b4"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/c-plan-v1.json",
+      "bytes": 41371,
+      "sha256": "3a57601202f5d0d81c5af43f3f4ce0935e4e2ba8231f6f0249972c0ca821538e"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/c-contract-v1.json",
+      "bytes": 6757,
+      "sha256": "e0a86b8a5f1541a8fe61e37dd212d9c623838bc95cb8c41c45216af24120a781"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/d_design.py",
+      "bytes": 19927,
+      "sha256": "4cf85de7ea7137e767dd1b2cb218a13ffe1dc6d7c9ecfc55befbdbe6ae104b8f"
+    }
+  ],
+  "B_gate": {
+    "id": "D_resource_envelope",
+    "definition_resolved": true,
+    "runtime_satisfied": false,
+    "phases": {
+      "train": "D05 selected config and relevant real cache parity",
+      "cache_export": "CPU bootstrap capacity then export; parity follows",
+      "step0_control": "bootstrap finite same-shape inference capacity; no trained-weight profile dependency",
+      "trained_inference": "D09 selected model/environment; raw/EMA streamed one model at a time"
+    }
+  },
+  "C_gates": [
+    {
+      "id": "D-C-inference-resource-preflight",
+      "definition_resolved": true,
+      "runtime_satisfied": false,
+      "bootstrap": "selected D01 and explicit memory/wall/disk admission, then C load gates",
+      "release": "selected D10 report plus exact source/asset identities and live resource limits"
+    },
+    {
+      "id": "D-C-evaluation-resource-preflight",
+      "definition_resolved": true,
+      "runtime_satisfied": false,
+      "bootstrap": "E D01 and C G01/G04/G07 or G08 metadata/shape gates",
+      "release": "D11 E10000 selected resolution and disk/RAM admission; continue live monitoring",
+      "alternative": "E1024 separately requires D13 full-feature membership equivalence"
+    }
+  ],
+  "additional_dependencies_canonical_paths": {
+    "B:ae-101": [
+      "D05-AE--B-cpu-full--fp32"
+    ],
+    "B:recon-101": [
+      "D01-B-cpu-full"
+    ],
+    "B:cache-101": [
+      "D01-B-cpu-full"
+    ],
+    "B:ae-202": [
+      "D05-AE--B-cpu-full--fp32"
+    ],
+    "B:recon-202": [
+      "D01-B-cpu-full"
+    ],
+    "B:cache-202": [
+      "D01-B-cpu-full"
+    ],
+    "B:ae-303": [
+      "D05-AE--B-cpu-full--fp32"
+    ],
+    "B:recon-303": [
+      "D01-B-cpu-full"
+    ],
+    "B:cache-303": [
+      "D01-B-cpu-full"
+    ],
+    "B:train-fixed-D64-L4-P2-101": [
+      "D05-D64-L4-P2--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-fixed-D64-L4-P2-202": [
+      "D05-D64-L4-P2--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-fixed-D64-L4-P2-303": [
+      "D05-D64-L4-P2--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-fixed-D64-L4-P1-101": [
+      "D05-D64-L4-P1--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-budget-D64-L4-P1-101": [
+      "D05-D64-L4-P1--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-fixed-D64-L4-P1-202": [
+      "D05-D64-L4-P1--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-budget-D64-L4-P1-202": [
+      "D05-D64-L4-P1--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-fixed-D64-L4-P1-303": [
+      "D05-D64-L4-P1--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-budget-D64-L4-P1-303": [
+      "D05-D64-L4-P1--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-fixed-D64-L4-P4-101": [
+      "D05-D64-L4-P4--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-budget-D64-L4-P4-101": [
+      "D05-D64-L4-P4--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-fixed-D64-L4-P4-202": [
+      "D05-D64-L4-P4--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-budget-D64-L4-P4-202": [
+      "D05-D64-L4-P4--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-fixed-D64-L4-P4-303": [
+      "D05-D64-L4-P4--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-budget-D64-L4-P4-303": [
+      "D05-D64-L4-P4--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-fixed-D32-L2-P2-101": [
+      "D05-D32-L2-P2--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-budget-D32-L2-P2-101": [
+      "D05-D32-L2-P2--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-fixed-D32-L2-P2-202": [
+      "D05-D32-L2-P2--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-budget-D32-L2-P2-202": [
+      "D05-D32-L2-P2--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-fixed-D32-L2-P2-303": [
+      "D05-D32-L2-P2--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-budget-D32-L2-P2-303": [
+      "D05-D32-L2-P2--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-fixed-D64-L8-P2-101": [
+      "D05-D64-L8-P2--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-budget-D64-L8-P2-101": [
+      "D05-D64-L8-P2--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-fixed-D64-L8-P2-202": [
+      "D05-D64-L8-P2--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-budget-D64-L8-P2-202": [
+      "D05-D64-L8-P2--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-fixed-D64-L8-P2-303": [
+      "D05-D64-L8-P2--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-budget-D64-L8-P2-303": [
+      "D05-D64-L8-P2--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-fixed-D128-L4-P2-101": [
+      "D05-D128-L4-P2--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-budget-D128-L4-P2-101": [
+      "D05-D128-L4-P2--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-fixed-D128-L4-P2-202": [
+      "D05-D128-L4-P2--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-budget-D128-L4-P2-202": [
+      "D05-D128-L4-P2--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-fixed-D128-L4-P2-303": [
+      "D05-D128-L4-P2--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-budget-D128-L4-P2-303": [
+      "D05-D128-L4-P2--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-fixed-D64-L4-P2-adaLN-101": [
+      "D05-D64-L4-P2-adaLN--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-fixed-D64-L4-P2-adaLN-202": [
+      "D05-D64-L4-P2-adaLN--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-fixed-D64-L4-P2-adaLN-303": [
+      "D05-D64-L4-P2-adaLN--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-fixed-D64-L4-P2-cross-101": [
+      "D05-D64-L4-P2-cross--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-fixed-D64-L4-P2-cross-202": [
+      "D05-D64-L4-P2-cross--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-fixed-D64-L4-P2-cross-303": [
+      "D05-D64-L4-P2-cross--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-fixed-D64-L4-P2-context-101": [
+      "D05-D64-L4-P2-context--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-fixed-D64-L4-P2-context-202": [
+      "D05-D64-L4-P2-context--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-fixed-D64-L4-P2-context-303": [
+      "D05-D64-L4-P2-context--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-fixed-D64-L4-P2-random-mod-101": [
+      "D05-D64-L4-P2-random-mod--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-fixed-D64-L4-P2-random-mod-202": [
+      "D05-D64-L4-P2-random-mod--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-fixed-D64-L4-P2-random-mod-303": [
+      "D05-D64-L4-P2-random-mod--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-fixed-D64-L4-P2-random-head-101": [
+      "D05-D64-L4-P2-random-head--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-fixed-D64-L4-P2-random-head-202": [
+      "D05-D64-L4-P2-random-head--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-fixed-D64-L4-P2-random-head-303": [
+      "D05-D64-L4-P2-random-head--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-fixed-D64-L4-P2-random-both-101": [
+      "D05-D64-L4-P2-random-both--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-fixed-D64-L4-P2-random-both-202": [
+      "D05-D64-L4-P2-random-both--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-fixed-D64-L4-P2-random-both-303": [
+      "D05-D64-L4-P2-random-both--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-fixed-U32-LAT-101": [
+      "D05-U32-LAT--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-budget-U32-LAT-101": [
+      "D05-U32-LAT--B-cpu-full--fp32",
+      "D08-canonical-101"
+    ],
+    "B:train-fixed-U32-LAT-202": [
+      "D05-U32-LAT--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-budget-U32-LAT-202": [
+      "D05-U32-LAT--B-cpu-full--fp32",
+      "D08-canonical-202"
+    ],
+    "B:train-fixed-U32-LAT-303": [
+      "D05-U32-LAT--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-budget-U32-LAT-303": [
+      "D05-U32-LAT--B-cpu-full--fp32",
+      "D08-canonical-303"
+    ],
+    "B:train-fixed-D64-L4-P4-PIX-101": [
+      "D05-D64-L4-P4-PIX--B-cpu-full--fp32"
+    ],
+    "B:train-fixed-D64-L4-P4-PIX-202": [
+      "D05-D64-L4-P4-PIX--B-cpu-full--fp32"
+    ],
+    "B:train-fixed-D64-L4-P4-PIX-303": [
+      "D05-D64-L4-P4-PIX--B-cpu-full--fp32"
+    ],
+    "B:train-fixed-U32-PIX-101": [
+      "D05-U32-PIX--B-cpu-full--fp32"
+    ],
+    "B:train-fixed-U32-PIX-202": [
+      "D05-U32-PIX--B-cpu-full--fp32"
+    ],
+    "B:train-fixed-U32-PIX-303": [
+      "D05-U32-PIX--B-cpu-full--fp32"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-101": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-101-S64-g1-n11": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-101-S64-g1-n22": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-101-S64-g3-n11": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-101-S64-g3-n22": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-202": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-202-S64-g1-n11": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-202-S64-g1-n22": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-202-S64-g3-n11": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-202-S64-g3-n22": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-303": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-303-S64-g1-n11": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-303-S64-g1-n22": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-303-S64-g3-n11": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-303-S64-g3-n22": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P1-101": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P1-101-S64-g1-n11": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P1-101-S64-g1-n22": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P1-101-S64-g3-n11": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P1-101-S64-g3-n22": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:diagnose-train-budget-D64-L4-P1-101": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P1-101-S64-g1-n11": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P1-101-S64-g1-n22": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P1-101-S64-g3-n11": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P1-101-S64-g3-n22": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P1-202": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P1-202-S64-g1-n11": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P1-202-S64-g1-n22": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P1-202-S64-g3-n11": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P1-202-S64-g3-n22": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:diagnose-train-budget-D64-L4-P1-202": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P1-202-S64-g1-n11": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P1-202-S64-g1-n22": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P1-202-S64-g3-n11": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P1-202-S64-g3-n22": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P1-303": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P1-303-S64-g1-n11": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P1-303-S64-g1-n22": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P1-303-S64-g3-n11": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P1-303-S64-g3-n22": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:diagnose-train-budget-D64-L4-P1-303": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P1-303-S64-g1-n11": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P1-303-S64-g1-n22": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P1-303-S64-g3-n11": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P1-303-S64-g3-n22": [
+      "D09-D64-L4-P1-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P4-101": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-101-S64-g1-n11": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-101-S64-g1-n22": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-101-S64-g3-n11": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-101-S64-g3-n22": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:diagnose-train-budget-D64-L4-P4-101": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P4-101-S64-g1-n11": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P4-101-S64-g1-n22": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P4-101-S64-g3-n11": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P4-101-S64-g3-n22": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P4-202": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-202-S64-g1-n11": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-202-S64-g1-n22": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-202-S64-g3-n11": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-202-S64-g3-n22": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:diagnose-train-budget-D64-L4-P4-202": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P4-202-S64-g1-n11": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P4-202-S64-g1-n22": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P4-202-S64-g3-n11": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P4-202-S64-g3-n22": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P4-303": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-303-S64-g1-n11": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-303-S64-g1-n22": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-303-S64-g3-n11": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-303-S64-g3-n22": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:diagnose-train-budget-D64-L4-P4-303": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P4-303-S64-g1-n11": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P4-303-S64-g1-n22": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P4-303-S64-g3-n11": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:sample-train-budget-D64-L4-P4-303-S64-g3-n22": [
+      "D09-D64-L4-P4-cpu1"
+    ],
+    "B:diagnose-train-fixed-D32-L2-P2-101": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D32-L2-P2-101-S64-g1-n11": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D32-L2-P2-101-S64-g1-n22": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D32-L2-P2-101-S64-g3-n11": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D32-L2-P2-101-S64-g3-n22": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:diagnose-train-budget-D32-L2-P2-101": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-budget-D32-L2-P2-101-S64-g1-n11": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-budget-D32-L2-P2-101-S64-g1-n22": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-budget-D32-L2-P2-101-S64-g3-n11": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-budget-D32-L2-P2-101-S64-g3-n22": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:diagnose-train-fixed-D32-L2-P2-202": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D32-L2-P2-202-S64-g1-n11": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D32-L2-P2-202-S64-g1-n22": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D32-L2-P2-202-S64-g3-n11": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D32-L2-P2-202-S64-g3-n22": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:diagnose-train-budget-D32-L2-P2-202": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-budget-D32-L2-P2-202-S64-g1-n11": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-budget-D32-L2-P2-202-S64-g1-n22": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-budget-D32-L2-P2-202-S64-g3-n11": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-budget-D32-L2-P2-202-S64-g3-n22": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:diagnose-train-fixed-D32-L2-P2-303": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D32-L2-P2-303-S64-g1-n11": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D32-L2-P2-303-S64-g1-n22": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D32-L2-P2-303-S64-g3-n11": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D32-L2-P2-303-S64-g3-n22": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:diagnose-train-budget-D32-L2-P2-303": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-budget-D32-L2-P2-303-S64-g1-n11": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-budget-D32-L2-P2-303-S64-g1-n22": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-budget-D32-L2-P2-303-S64-g3-n11": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:sample-train-budget-D32-L2-P2-303-S64-g3-n22": [
+      "D09-D32-L2-P2-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L8-P2-101": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L8-P2-101-S64-g1-n11": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L8-P2-101-S64-g1-n22": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L8-P2-101-S64-g3-n11": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L8-P2-101-S64-g3-n22": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:diagnose-train-budget-D64-L8-P2-101": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-budget-D64-L8-P2-101-S64-g1-n11": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-budget-D64-L8-P2-101-S64-g1-n22": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-budget-D64-L8-P2-101-S64-g3-n11": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-budget-D64-L8-P2-101-S64-g3-n22": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L8-P2-202": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L8-P2-202-S64-g1-n11": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L8-P2-202-S64-g1-n22": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L8-P2-202-S64-g3-n11": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L8-P2-202-S64-g3-n22": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:diagnose-train-budget-D64-L8-P2-202": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-budget-D64-L8-P2-202-S64-g1-n11": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-budget-D64-L8-P2-202-S64-g1-n22": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-budget-D64-L8-P2-202-S64-g3-n11": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-budget-D64-L8-P2-202-S64-g3-n22": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L8-P2-303": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L8-P2-303-S64-g1-n11": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L8-P2-303-S64-g1-n22": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L8-P2-303-S64-g3-n11": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L8-P2-303-S64-g3-n22": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:diagnose-train-budget-D64-L8-P2-303": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-budget-D64-L8-P2-303-S64-g1-n11": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-budget-D64-L8-P2-303-S64-g1-n22": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-budget-D64-L8-P2-303-S64-g3-n11": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:sample-train-budget-D64-L8-P2-303-S64-g3-n22": [
+      "D09-D64-L8-P2-cpu1"
+    ],
+    "B:diagnose-train-fixed-D128-L4-P2-101": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D128-L4-P2-101-S64-g1-n11": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D128-L4-P2-101-S64-g1-n22": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D128-L4-P2-101-S64-g3-n11": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D128-L4-P2-101-S64-g3-n22": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:diagnose-train-budget-D128-L4-P2-101": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-budget-D128-L4-P2-101-S64-g1-n11": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-budget-D128-L4-P2-101-S64-g1-n22": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-budget-D128-L4-P2-101-S64-g3-n11": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-budget-D128-L4-P2-101-S64-g3-n22": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:diagnose-train-fixed-D128-L4-P2-202": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D128-L4-P2-202-S64-g1-n11": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D128-L4-P2-202-S64-g1-n22": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D128-L4-P2-202-S64-g3-n11": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D128-L4-P2-202-S64-g3-n22": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:diagnose-train-budget-D128-L4-P2-202": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-budget-D128-L4-P2-202-S64-g1-n11": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-budget-D128-L4-P2-202-S64-g1-n22": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-budget-D128-L4-P2-202-S64-g3-n11": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-budget-D128-L4-P2-202-S64-g3-n22": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:diagnose-train-fixed-D128-L4-P2-303": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D128-L4-P2-303-S64-g1-n11": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D128-L4-P2-303-S64-g1-n22": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D128-L4-P2-303-S64-g3-n11": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-fixed-D128-L4-P2-303-S64-g3-n22": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:diagnose-train-budget-D128-L4-P2-303": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-budget-D128-L4-P2-303-S64-g1-n11": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-budget-D128-L4-P2-303-S64-g1-n22": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-budget-D128-L4-P2-303-S64-g3-n11": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:sample-train-budget-D128-L4-P2-303-S64-g3-n22": [
+      "D09-D128-L4-P2-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-adaLN-101": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-adaLN-101-S64-g1-n11": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-adaLN-101-S64-g1-n22": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-adaLN-101-S64-g3-n11": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-adaLN-101-S64-g3-n22": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-adaLN-202": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-adaLN-202-S64-g1-n11": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-adaLN-202-S64-g1-n22": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-adaLN-202-S64-g3-n11": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-adaLN-202-S64-g3-n22": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-adaLN-303": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-adaLN-303-S64-g1-n11": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-adaLN-303-S64-g1-n22": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-adaLN-303-S64-g3-n11": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-adaLN-303-S64-g3-n22": [
+      "D09-D64-L4-P2-adaLN-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-cross-101": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-cross-101-S64-g1-n11": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-cross-101-S64-g1-n22": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-cross-101-S64-g3-n11": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-cross-101-S64-g3-n22": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-cross-202": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-cross-202-S64-g1-n11": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-cross-202-S64-g1-n22": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-cross-202-S64-g3-n11": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-cross-202-S64-g3-n22": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-cross-303": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-cross-303-S64-g1-n11": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-cross-303-S64-g1-n22": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-cross-303-S64-g3-n11": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-cross-303-S64-g3-n22": [
+      "D09-D64-L4-P2-cross-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-context-101": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-context-101-S64-g1-n11": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-context-101-S64-g1-n22": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-context-101-S64-g3-n11": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-context-101-S64-g3-n22": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-context-202": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-context-202-S64-g1-n11": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-context-202-S64-g1-n22": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-context-202-S64-g3-n11": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-context-202-S64-g3-n22": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-context-303": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-context-303-S64-g1-n11": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-context-303-S64-g1-n22": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-context-303-S64-g3-n11": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-context-303-S64-g3-n22": [
+      "D09-D64-L4-P2-context-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-random-mod-101": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-mod-101-S64-g1-n11": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-mod-101-S64-g1-n22": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-mod-101-S64-g3-n11": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-mod-101-S64-g3-n22": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-random-mod-202": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-mod-202-S64-g1-n11": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-mod-202-S64-g1-n22": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-mod-202-S64-g3-n11": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-mod-202-S64-g3-n22": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-random-mod-303": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-mod-303-S64-g1-n11": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-mod-303-S64-g1-n22": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-mod-303-S64-g3-n11": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-mod-303-S64-g3-n22": [
+      "D09-D64-L4-P2-random-mod-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-random-head-101": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-head-101-S64-g1-n11": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-head-101-S64-g1-n22": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-head-101-S64-g3-n11": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-head-101-S64-g3-n22": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-random-head-202": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-head-202-S64-g1-n11": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-head-202-S64-g1-n22": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-head-202-S64-g3-n11": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-head-202-S64-g3-n22": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-random-head-303": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-head-303-S64-g1-n11": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-head-303-S64-g1-n22": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-head-303-S64-g3-n11": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-head-303-S64-g3-n22": [
+      "D09-D64-L4-P2-random-head-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-random-both-101": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-both-101-S64-g1-n11": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-both-101-S64-g1-n22": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-both-101-S64-g3-n11": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-both-101-S64-g3-n22": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-random-both-202": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-both-202-S64-g1-n11": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-both-202-S64-g1-n22": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-both-202-S64-g3-n11": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-both-202-S64-g3-n22": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P2-random-both-303": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-both-303-S64-g1-n11": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-both-303-S64-g1-n22": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-both-303-S64-g3-n11": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P2-random-both-303-S64-g3-n22": [
+      "D09-D64-L4-P2-random-both-cpu1"
+    ],
+    "B:diagnose-train-fixed-U32-LAT-101": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-fixed-U32-LAT-101-S64-g1-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-fixed-U32-LAT-101-S64-g1-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-fixed-U32-LAT-101-S64-g3-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-fixed-U32-LAT-101-S64-g3-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:diagnose-train-budget-U32-LAT-101": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-budget-U32-LAT-101-S64-g1-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-budget-U32-LAT-101-S64-g1-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-budget-U32-LAT-101-S64-g3-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-budget-U32-LAT-101-S64-g3-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:diagnose-train-fixed-U32-LAT-202": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-fixed-U32-LAT-202-S64-g1-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-fixed-U32-LAT-202-S64-g1-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-fixed-U32-LAT-202-S64-g3-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-fixed-U32-LAT-202-S64-g3-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:diagnose-train-budget-U32-LAT-202": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-budget-U32-LAT-202-S64-g1-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-budget-U32-LAT-202-S64-g1-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-budget-U32-LAT-202-S64-g3-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-budget-U32-LAT-202-S64-g3-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:diagnose-train-fixed-U32-LAT-303": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-fixed-U32-LAT-303-S64-g1-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-fixed-U32-LAT-303-S64-g1-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-fixed-U32-LAT-303-S64-g3-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-fixed-U32-LAT-303-S64-g3-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:diagnose-train-budget-U32-LAT-303": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-budget-U32-LAT-303-S64-g1-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-budget-U32-LAT-303-S64-g1-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-budget-U32-LAT-303-S64-g3-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-train-budget-U32-LAT-303-S64-g3-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P4-PIX-101": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-PIX-101-S64-g1-n11": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-PIX-101-S64-g1-n22": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-PIX-101-S64-g3-n11": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-PIX-101-S64-g3-n22": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P4-PIX-202": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-PIX-202-S64-g1-n11": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-PIX-202-S64-g1-n22": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-PIX-202-S64-g3-n11": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-PIX-202-S64-g3-n22": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:diagnose-train-fixed-D64-L4-P4-PIX-303": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-PIX-303-S64-g1-n11": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-PIX-303-S64-g1-n22": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-PIX-303-S64-g3-n11": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-D64-L4-P4-PIX-303-S64-g3-n22": [
+      "D09-D64-L4-P4-PIX-cpu1"
+    ],
+    "B:diagnose-train-fixed-U32-PIX-101": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-U32-PIX-101-S64-g1-n11": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-U32-PIX-101-S64-g1-n22": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-U32-PIX-101-S64-g3-n11": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-U32-PIX-101-S64-g3-n22": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:diagnose-train-fixed-U32-PIX-202": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-U32-PIX-202-S64-g1-n11": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-U32-PIX-202-S64-g1-n22": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-U32-PIX-202-S64-g3-n11": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-U32-PIX-202-S64-g3-n22": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:diagnose-train-fixed-U32-PIX-303": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-U32-PIX-303-S64-g1-n11": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-U32-PIX-303-S64-g1-n22": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-U32-PIX-303-S64-g3-n11": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:sample-train-fixed-U32-PIX-303-S64-g3-n22": [
+      "D09-U32-PIX-cpu1"
+    ],
+    "B:sample-short-D64-L4-P2-101-g1-n11": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-short-D64-L4-P2-101-g1-n22": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-short-D64-L4-P2-101-g3-n11": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-short-D64-L4-P2-101-g3-n22": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-short-D64-L4-P2-202-g1-n11": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-short-D64-L4-P2-202-g1-n22": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-short-D64-L4-P2-202-g3-n11": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-short-D64-L4-P2-202-g3-n22": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-short-D64-L4-P2-303-g1-n11": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-short-D64-L4-P2-303-g1-n22": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-short-D64-L4-P2-303-g3-n11": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-short-D64-L4-P2-303-g3-n22": [
+      "D09-D64-L4-P2-cpu1"
+    ],
+    "B:sample-short-U32-LAT-101-g1-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-short-U32-LAT-101-g1-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-short-U32-LAT-101-g3-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-short-U32-LAT-101-g3-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-short-U32-LAT-202-g1-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-short-U32-LAT-202-g1-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-short-U32-LAT-202-g3-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-short-U32-LAT-202-g3-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-short-U32-LAT-303-g1-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-short-U32-LAT-303-g1-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-short-U32-LAT-303-g3-n11": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:sample-short-U32-LAT-303-g3-n22": [
+      "D09-U32-LAT-cpu1"
+    ],
+    "B:initial-D64-L4-P2": [
+      "D01-B-cpu-full"
+    ],
+    "B:initial-U32-LAT": [
+      "D01-B-cpu-full"
+    ],
+    "B:initial-D64-L4-P4-PIX": [
+      "D01-B-cpu-full"
+    ],
+    "B:initial-U32-PIX": [
+      "D01-B-cpu-full"
+    ],
+    "B:resume-D64-L4-P2": [
+      "D01-B-cpu-full"
+    ],
+    "B:resume-U32-LAT": [
+      "D01-B-cpu-full"
+    ],
+    "B:resume-D64-L4-P4-PIX": [
+      "D01-B-cpu-full"
+    ],
+    "B:resume-U32-PIX": [
+      "D01-B-cpu-full"
+    ],
+    "C:G00": [
+      "D01-C-gpu1"
+    ],
+    "C:G01": [
+      "D01-E-cpu1"
+    ],
+    "C:G02": [
+      "D01-C-gpu1"
+    ],
+    "C:G03": [
+      "D01-C-gpu1"
+    ],
+    "C:G04": [
+      "D01-E-cpu1"
+    ],
+    "C:G05": [
+      "D01-C-gpu1",
+      "D01-C-cpu1"
+    ],
+    "C:G06": [
+      "D01-C-gpu1"
+    ],
+    "C:G07": [
+      "D01-E-cpu1"
+    ],
+    "C:G08": [
+      "D01-E-cpu1"
+    ],
+    "C:H-demo-256": [
+      "D10-H-256-gpu1"
+    ],
+    "C:H-demo-512": [
+      "D10-H-512-gpu1"
+    ],
+    "C:H-full-256-seed0": [
+      "D10-H-256-gpu1"
+    ],
+    "C:H-full-256-seed1": [
+      "D10-H-256-gpu1"
+    ],
+    "C:H-full-256-seed2": [
+      "D10-H-256-gpu1"
+    ],
+    "C:H-full-512-seed0": [
+      "D10-H-512-gpu1"
+    ],
+    "C:P00-diag-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P00-diag-seed22": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P01-diag-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P01-diag-seed22": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P02-diag-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P02-diag-seed22": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P03-diag-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P03-diag-seed22": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P04-diag-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P04-diag-seed22": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P05-diag-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P05-diag-seed22": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P06-diag-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P06-diag-seed22": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P07-diag-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P07-diag-seed22": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P08-diag-seed11": [
+      "D10-P-512-gpu1"
+    ],
+    "C:P08-diag-seed22": [
+      "D10-P-512-gpu1"
+    ],
+    "C:P09-diag-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P09-diag-seed22": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P10-diag-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P10-diag-seed22": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P00-full-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P01-full-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P02-full-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P03-full-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:P09-full-seed11": [
+      "D10-P-256-gpu1"
+    ],
+    "C:metric-H-full-256-seed0": [
+      "D11-E10000-256"
+    ],
+    "C:metric-H-full-256-seed1": [
+      "D11-E10000-256"
+    ],
+    "C:metric-H-full-256-seed2": [
+      "D11-E10000-256"
+    ],
+    "C:metric-H-full-512-seed0": [
+      "D11-E10000-512"
+    ],
+    "C:metric-P00-full-seed11": [
+      "D11-E10000-256"
+    ],
+    "C:metric-P01-full-seed11": [
+      "D11-E10000-256"
+    ],
+    "C:metric-P02-full-seed11": [
+      "D11-E10000-256"
+    ],
+    "C:metric-P03-full-seed11": [
+      "D11-E10000-256"
+    ],
+    "C:metric-P09-full-seed11": [
+      "D11-E10000-256"
+    ],
+    "C:human-condition-review": [],
+    "C:resume-256": [
+      "D10-P-256-gpu1"
+    ],
+    "C:resume-512": [
+      "D10-P-512-gpu1"
+    ]
+  },
+  "canonical_C_environment": "C-gpu1",
+  "C_bootstrap_environment_instances": {
+    "replace_for_selected_environment": [
+      "G00",
+      "G02",
+      "G03",
+      "G06"
+    ],
+    "CPU_P_environment": "C-cpu1",
+    "CPU_P_requires_GPU": false,
+    "G05_always_requires": [
+      "C-cpu1",
+      "C-gpu1"
+    ],
+    "H_requires_CUDA_NCCL": true,
+    "environment_hash_is_part_of_gate_identity": true
+  },
+  "all_other_profiles": "same phase separation with selected environment; no bootstrap waits for its own future profiling",
+  "D07_evaluation_environment": "B-cpu-full",
+  "old_B_C_files_modified": false,
+  "reference_feature_cache": "keyed by reference NPZ/graph/environment/batch, explicit reference-pool.npy and reference-spatial.npy",
+  "deadline_seconds_default": 3600,
+  "runtime_executor_present": false
+}

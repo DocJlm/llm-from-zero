@@ -1,27 +1,31 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，Lab110 C完整设计）**：Goal active；父3805628589ef48fe06d0c104e7bae70429d0811c，02583d洁净。上轮B和本轮C均progress。接收research/dit-c-design-acceptance-v1.json；全书未完成未公开，设计不等于模型执行。
+> **最新续作定位（2026-10-18，Lab110 D完整设计）**：Goal active；父af6384c2390e0e8c9dbec5b29d1e6a828561c1dc，89ea2a起点洁净。上轮C和本轮D均progress。接收research/dit-d-design-acceptance-v1.json；全书未完成未公开。
 >
-> **下一步直接D CPU至多GPU完整设计**：B global batch24/累积/DDP/AMP/EMA/冻结位置、第一阶段与cache、所有RNG/游标/原子恢复；C H/P采样分片、H随机流与P按ID不变性的区别、解码/注意力/NPZ封装、评测特征与PR全行内存、磁盘与计算量。必须闭合c-contract-v1.json中的D-C-inference-resource-preflight和D-C-evaluation-resource-preflight定义，实际runtime仍false；不要覆盖冻结C原件，另建D绑定。再A入口、第8节/六答案/六交互/全章复读/正式验收。不继续以重复阅读或算术替代完整设计。
+> **下一步直接A读者入口及1614第8节/六答案**：A既有35组有限证据和3次固定数组SGD保留；B原创材料/完整设计、C作者路径、D跨设备/资源/恢复现已齐。制作A只读入口，将A/B/C/D讲成读者可操作路线，再六交互/全章复读/正式整页验收。不继续用重复阅读、预算或旧检查代替正文。完整模型runner/全矩阵执行不是默认前置，默认无GPU费用。
 >
-> **C入口labs/110-diffusion-transformer/README.md**：C_SPEC_V1.md12节19382B/SHAb2a6596440f89ad9bba8ea085c3b53c64835e472e2e7548eb3d9ef135e098c9c，2689b5/e7eeb9/e76ac0全读。df8d0d生成54项/9门槛/11种P协议，原作者循环H与配对输入P分开；ec1056读c-contract摘要/产物与C_INPUT_DETAILS_V1.md4576B/SHA56db114f19299928c2b785c6a2de7b2bb516c471b623b3e1c5b91b88f74986b4。细则与主规范共同采用；旧规格/合同/8项报告不重写，不倒填新增门槛已测。
+> **D入口labs/110-diffusion-transformer/README.md**：D_SPEC_V1.md15节21874B/SHA9b7bf98d3724ef1157cc61cc9c8cd6b699d1e38c7644fd4d141b15e4049277e6，85dbb7/739360/2e2bbb全读；D_NUMERIC_DETAILS_V1.md共同采用，b1c854已读。原规格/4JSON/设计检查脚本/首轮快照不改，不倒填新增细则已测。
 >
-> C54全not_started/null、runtimefalse、无完整runner。9个50K指标批共450000计划图；主去噪400624/解码450688/输出450752，分支样本187866400/API12523900；原始全量uint8像素117964800000B，不含封装/PNG/潜图/特征/模型；门槛前向与指标计算另计。H256三seed、H512单seed，P全量seed11；P09复用潜换MSE，P10只重做诊断量化。704槽×2人条件审查只是设计，未分派/未发消息。
+> 2aca2e生成d-profiles/plan/resources/bindings-v1：96FP32+30AMP、660作业/66个B别名。D新增62完整训练243000计划更新、诊断30096；B原338301复用，唯一完整训练581301。5个新AE、57个新去噪器（含4个真实GPU AE→cache→denoiser链）；所有not_started/null。D07规范CPU评测，D09 B四规模、D10 C十三profile、D11两分辨率两PR块、D12六重算对照、D13完整特征分块等价。
 >
-> f80df7有限CPU8项首次通过，e76ac0逐项读回：独立DAG/预算、源FID统计二维理论7实得7/自距离0/坏协方差拒绝；小NPZ C序streaming/Fortran内存路径、尾批3+1和截断拒绝；原read_statistics信任自带mu，故生成归档禁止旧统计；np.bool当前缺失与SciPy disp弃用警告保留。Python3.13.7/NP1.26.4/SciPy1.16.3，只提取已读源码函数/统计方法，无TensorFlow导入、特征图、真实图像指标、权重/模型或GPU。旧A/B未重跑。
+> 53e5df标准库13组通过，d5dee5逐项读回；report10054B/SHAfc9acdd2d9c4d57076e7051ef0eb437e8730ce9c73602a53657d41ed4bd69ffe，results/d-design-first-v1共14文件。B419+C54+D660=1133作业无环（另1虚拟根）；故意循环边拒绝、CPU P独立bootstrap、24/17槽分母、H尾批、重试/提交模拟、缓存方差和字节计数。无Torch/模型/optimizer/进程组/CUDA/网络，旧检查未重跑。
 >
-> **C采用来源**：reading/multimodal-dit-c-sources-v1.md及ledger，c9029c；17项2533行直接/83重复卡映射，另Keras24行，不是17全文。guided-diffusion22e0df8183507e13a7813f8d38d51b072ca1e67c evaluator653行全读；diffusers0.35.2/b71269675ec1b85193107a691dd35c308e46f0a5只读ledger范围。模型卡六图未看；Context7的RAE片段不用于AutoencoderKL结论。完整代码/权重/.references不提交，3软件许可原字节复制至Lab110/licenses。
+> B D_resource_envelope与C D-C-inference-resource-preflight/D-C-evaluation-resource-preflight定义闭合，runtimefalse。原C合同中的pending历史字段不覆盖，读取D绑定补充。加载先bootstrap，随后资源profiling，完整作业再依赖它。CPU P环境实例与gpu1分开，G05仍双设备/H仍CUDA-NCCL。C PR整行缓存4*r*max(N,M)，真实M/K未知；K13/M17只是有限检查。C磁盘同时计初始/最终潜及PNG/NPZ，512MiB元数据预留与1.25+2GiB政策不是大小上界。峰值/速度/费用null。
 >
-> 作者DiT ed81ce2两权重HEAD200，2562700611775B/5122704152777B，实际SHA未知；VAE EMA f04b2c4b98319346dad8c65879f680b1997b204a/MSE31f26fdeee1355a5c34592e401dd41e45d25a493，bin各334707217B，发布LFS SHA见c-sources-v1.json，不能用HEAD Xet ETag替代。256/512参考NPZ头2037122530B/857466338B、Inception95673916B；正文0字节，数组数/shape及实际SHA未知。34997b三HEAD，获取94705已ef18a1退出0，无活进程。生成/评测两套环境仅目标版本与wheel元数据，不是已解析lock。
+> 研究reading/multimodal-dit-d-resources-v1.md及ledger记录PyTorch2.9采用条款、旧缓存复用和作者复读。局部DDP/AMP/checkpoint/CUDA文档复查，不增加整页/整库/论文/Datawhale信用。细则补三精度flag、相对误差分母、后验→更新后状态、分离参照阶段、同刻RSS/逐卡准入、完整20步恢复日志和运行产物；未实施ZIP64 50K写入器。
 >
-> **类表勘误**：985e88/060589核作者八类和Keras发布MD5，旧LDM index_synset360/417与Keras冲突，采用n02444819 otter/n02782093 balloon；class ID不变。reading/multimodal-imagenet-classmap-errata-v1.md及Lab109 README顶部说明，旧源/规格/报告不改。Lab109选25/187/448/992另核一致，完整1000类仍需逐项核验；没有扩大为全表人工通读。903505旧标签片段缺括号解析失败，c6385d显式包裹后读回，失败留记录。
+> **B保持**：512原创图/train288-dev96-hold128，53413e11组材料；ca98cc contact-v2仅缩标签，旧16文件/检查不动。B15去噪器+449095参数确定性AE，419未启动作业/3别名，933a6a9组/494080读回；B_SPEC/B_NUMERIC_DETAILS共同采用。真实AE/cache/成绩尚无，不借Lab109未执行权重。材料/report/布局/计划全冻。
 >
-> **B保持**：512原创图/train288-dev96-hold128；53413e11组，ca98cc contact-v2只改标签，旧16文件/检查不动。B15去噪器+449095参数AE需本任务重训；419未启动作业/3alias，933a6a9组/494080读回。B_SPEC和B_NUMERIC_DETAILS共同冻结；无AE/cache/模型成绩，不借Lab109未执行权重。
+> **C保持**：C_SPEC12节19382B/SHAb2a6596440f89ad9bba8ea085c3b53c64835e472e2e7548eb3d9ef135e098c9c，C_INPUT_DETAILS共同采用；2689b5/e7eeb9/e76ac0全读、ec1056细则/合同。54未启动作业，H作者循环/P按ID配对输入分开，9个50K指标批/450000计划图；主去噪400624/解码450688/输出450752、分支样本187866400/API12523900。f80df7有限8项/e76ac0读回，无TF/特征/权重/模型/GPU；二维FID7不是模型成绩。旧np.bool与SciPy警告保留。
 >
-> **1614候选仍前七节92小节**：91627B/SHA8269f363241bd9fba7286b21ddaf23d43ce17e860d4cf04eae78eb8ef95dce39；9b0a3d静态396公式/66显示/7表/17来源，d43bd7/bfbdd3/fabc05第5—7节全读。DiT论文正式11+supp14页图文、作者12文本2650行/Notebook7单元旧已读；timm1.0.22旧7全文1001行/2局部325行，源码匹配。README两展示图/未用timestep_sampler仍未补读；本轮无新论文或Datawhale全文信用。
+> C来源reading/multimodal-dit-c-sources-v1.md及ledger，c9029c：17项2533直接行/83重复卡映射，另Keras24行；evaluator653全读、diffusers0.35.2只指定片段。9资产HEAD200正文0，权重/参考实际hash、M/K仍未知，6模型卡图未看。94705已ef18a1退出0。原类表360/417冲突已记勘误，Lab109四选另核一致；旧表/规格/报告保持。软件许可原文保留，DiT-CC-BY-NC-4.0.txt第53行原尾空格不得删，既有提交不改。
 >
-> 旧A8原创/5辅助/组件10+2/预算10不重跑；FP64失败34ffbb与FP32只补2项/3次固定数组SGD保留。Datawhale9.5两图已补看及错引核实，其他图缺口保持，2305.18619/误指RWKV两PDF未通读。1613已正式验收，站点238内容+7导航，本轮无前端/构建/浏览器。Lab109 B163/C35/D250、Lab108 B60/C28/D102全部未启动/null/runtimefalse，旧失败不覆盖。
+> **1614前七节候选保持**：research/reading/multimodal-dit-course-candidate.md91627B/SHA8269f363241bd9fba7286b21ddaf23d43ce17e860d4cf04eae78eb8ef95dce39；92小节/396公式/66显示/7表/17来源，9b0a3d静态。d43bd7/bfbdd3/fabc05第5—7全读，两CFG措辞修正保留可恢复差异。正式11+supp14页图文、作者12文本2650行/Notebook7单元旧已读；timm1.0.22旧7全文1001行/2局部325行，SHA核匹配。README两展示图/未用timestep_sampler仍未补读。
 >
-> 1503–1514独立审阅授权已完成，不重派、不扩16xx。flow matching单独后续单元、视频/统一多模态、17编、模型家族、论文博客、Datawhale逐篇及全首版公开范围保持。持续私有commit/push，完整验收后才公开仓库/Pages；默认无权重/图集/完整模型运行或云GPU费用。全部完成后才goal complete。
+> A8基础+5辅助+组件10/2+10预算=35组不重跑；34ffbb FP64失败与851db5 FP32只补2项/3次SGD保留。Datawhale9.5两图已看/错引已核，其他图缺口保持，2305.18619和误指RWKV两个PDF未通读。
+>
+> 1613正式已验收；站点238内容+7导航。本轮无前端/构建/浏览器。Lab109 B163/C35/D250、Lab108 B60/C28/D102仍未启动/null/runtimefalse，旧失败保持。1503–1514独立审阅授权已完成，不重派、不扩16xx。
+>
+> flow matching后续单元、视频/统一多模态、第17编、模型家族、论文博客、Datawhale逐篇和首版整体验收/公开范围保持。每批持续私有commit/push；完整验收后才公开DocJlm/llm-from-zero和Pages，已有授权。所有交付完成后才goal complete。
 >
 > 历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 

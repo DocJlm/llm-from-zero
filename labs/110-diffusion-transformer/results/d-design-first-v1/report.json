@@ -1,0 +1,324 @@
+{
+  "started_at": "2026-10-18T03:20:09.888751+00:00",
+  "scope": "finite declared-input design checks only",
+  "sources": [
+    {
+      "path": "labs/110-diffusion-transformer/D_SPEC_V1.md",
+      "bytes": 21874,
+      "sha256": "9b7bf98d3724ef1157cc61cc9c8cd6b699d1e38c7644fd4d141b15e4049277e6"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/d-profiles-v1.json",
+      "bytes": 34757,
+      "sha256": "292a3bf27d472c95e71c58d0135861d86ce729c1370cc1dc569196b633b4a8a4"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/d-plan-v1.json",
+      "bytes": 403151,
+      "sha256": "bdfc849a83cb4356c4f256c02b66bbbdd7d7729db630a7ca94ab09852b13b472"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/d-bindings-v1.json",
+      "bytes": 47982,
+      "sha256": "99f6f64610c04b7bce512f19901571de4afe48f825b2816a883d0a5d01f90977"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/d-resources-v1.json",
+      "bytes": 8864,
+      "sha256": "ca65d0e9240b31b7b175846812729e786b8407c2419665b6eb7aafd26ac3cf60"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/d_design.py",
+      "bytes": 19927,
+      "sha256": "4cf85de7ea7137e767dd1b2cb218a13ffe1dc6d7c9ecfc55befbdbe6ae104b8f"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/d_verify_design.py",
+      "bytes": 17913,
+      "sha256": "6507e7be1af4f91951c3ced5e182b94386f768a074503e78f4c79d38ead856a7"
+    }
+  ],
+  "checks": [
+    {
+      "name": "frozen_B_C_inputs_and_definition_only_runtime_state",
+      "passed": true,
+      "result": {
+        "B_jobs": 419,
+        "C_jobs": 54,
+        "D_jobs": 660,
+        "runtime_satisfied": false
+      }
+    },
+    {
+      "name": "all_training_profiles_cover_each_global_occurrence_once",
+      "passed": true,
+      "result": {
+        "environments": 6,
+        "configurations": 126,
+        "global_batch": 24,
+        "FP32": 96,
+        "AMP": 30
+      }
+    },
+    {
+      "name": "masked_17_slot_denominator_counterexample",
+      "passed": true,
+      "result": {
+        "rank_valid_counts": [
+          6,
+          5,
+          3,
+          3
+        ],
+        "rank_sums": [
+          "48",
+          "48",
+          "24",
+          "33"
+        ],
+        "correct_gradient_mean": "9",
+        "wrong_mean_of_rank_means": "183/20",
+        "scalar_fixture_not_neural_gradient": true
+      }
+    },
+    {
+      "name": "merged_1133_job_graph_has_no_bootstrap_cycle",
+      "passed": true,
+      "result": {
+        "jobs": 1133,
+        "virtual_roots": 1,
+        "D_groups": {
+          "D01": 11,
+          "D02": 96,
+          "D03": 126,
+          "D05": 126,
+          "D04": 30,
+          "D08": 5,
+          "D06": 62,
+          "D07": 119,
+          "D09": 60,
+          "D10": 13,
+          "D11": 4,
+          "D12": 6,
+          "D13": 2
+        }
+      }
+    },
+    {
+      "name": "wrong_cycle_edges_rejected_and_CPU_P_bootstrap_independent",
+      "passed": true,
+      "result": {
+        "negative_edges": 2,
+        "CPU_P_requires_GPU": false,
+        "actual_process_groups": 0
+      }
+    },
+    {
+      "name": "full_learning_aliases_and_diagnostic_clocks_separated",
+      "passed": true,
+      "result": {
+        "B_aliases": 66,
+        "B_updates": 338301,
+        "new_full_trainings": 62,
+        "new_full_updates": 243000,
+        "unique_full_updates": 581301,
+        "diagnostic_updates": 30096,
+        "own_GPU_AE_denoisers": 4,
+        "no_alias_to_cpu_accum": true
+      }
+    },
+    {
+      "name": "synthetic_retry_clock_and_commit_counterexamples",
+      "passed": true,
+      "result": {
+        "state": {
+          "batches_created": 2,
+          "attempts": 3,
+          "successful": 2,
+          "optimizer": 2,
+          "EMA": 2,
+          "scaler_updates": 3
+        },
+        "rejected_cases": [
+          "missing_rank",
+          "bad_hash",
+          "partial_window",
+          "different_step",
+          "nonfinite_after_step"
+        ],
+        "GradScaler_executed": false,
+        "real_recovery_tested": false
+      }
+    },
+    {
+      "name": "whole_batch_partition_invariance_and_full_50000_coverage",
+      "passed": true,
+      "result": {
+        "cases": 9,
+        "B_slots": 1024,
+        "P_full_slots": 50000,
+        "same_batch_membership_and_order": true,
+        "actual_Torch_noise_draws": 0
+      }
+    },
+    {
+      "name": "author_H_tail_cost_is_not_discarded",
+      "passed": true,
+      "result": {
+        "actual_counts": [
+          72,
+          80,
+          96
+        ],
+        "extra_counts": [
+          2,
+          10,
+          26
+        ],
+        "different_W_not_claimed_paired_noise": true
+      }
+    },
+    {
+      "name": "cache_statistic_merge_keeps_between_partition_variance",
+      "passed": true,
+      "result": {
+        "mean": "9",
+        "variance": "107/3",
+        "wrong_weighted_within_variance": "11/3",
+        "canonical_B_two_pass_stays_authoritative": true
+      }
+    },
+    {
+      "name": "state_and_ring_tensor_arithmetic_not_peak_measurements",
+      "passed": true,
+      "result": {
+        "B_models": 16,
+        "C_DiT_weight_tensor_bytes": {
+          "256": 2700518528,
+          "512": 2704057472
+        },
+        "VAE_actual_parameter_count": null,
+        "measured_peaks": null
+      }
+    },
+    {
+      "name": "disk_keeps_initial_and_final_latents_and_both_pixel_copies",
+      "passed": true,
+      "result": {
+        "synthetic_dimensions_only": true,
+        "storage": [
+          {
+            "R": 256,
+            "fixture_K": 13,
+            "payload_plus_metadata": 22281843184,
+            "policy_reservation": 29999787628,
+            "initial_noise_bytes": 819200000,
+            "final_latent_bytes": 819200000,
+            "actual_K": null
+          },
+          {
+            "R": 512,
+            "fixture_K": 13,
+            "payload_plus_metadata": 86179443184,
+            "policy_reservation": 109871787628,
+            "initial_noise_bytes": 3276800000,
+            "final_latent_bytes": 3276800000,
+            "actual_K": null
+          }
+        ],
+        "partition_copy_can_double_distance_buffer": true,
+        "policy_is_not_proven_upper_bound": true
+      }
+    },
+    {
+      "name": "quality_counts_profile_repeats_and_warmups_are_separate",
+      "passed": true,
+      "result": {
+        "quality_samples": 58368,
+        "profile_repeated_outputs": 186072,
+        "profile_branch_samples": 24459360,
+        "profile_API_calls": 422790,
+        "model_warmup_calls": 2760,
+        "model_warmup_samples": 120400,
+        "decoder_warmup_calls": 1620,
+        "decoder_warmup_images": 37920
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "labs/110-diffusion-transformer/results/d-design-first-v1/bootstrap-negative-cases.json",
+      "bytes": 556,
+      "sha256": "40ca5f784d131fd89a73023fc92f033791453146cf5bb9c1e982e38025105351"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/results/d-design-first-v1/canonical-inference-partitions.json",
+      "bytes": 2949,
+      "sha256": "515953009dd95f321050b2ab2e8c7bce10ab96af2f92f28fd55e4d38dd43029e"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/results/d-design-first-v1/combined-job-order.json",
+      "bytes": 48628,
+      "sha256": "a95103fb37ecca9f8b9744aecae4abb64376a0bf9777b0b0d45a967564ae3bed"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/results/d-design-first-v1/H-tail-partitions.json",
+      "bytes": 3919,
+      "sha256": "4e4c02c39cff9ff8b804b5d8e1dad8da84ea9ee362d770c7e066c115b8fef44c"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/results/d-design-first-v1/resource-arithmetic.json",
+      "bytes": 765,
+      "sha256": "aaa40b132fbe808abb28503c629b77cf6f2397ffee87d5c0caa5dca4c45350d4"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/results/d-design-first-v1/source-d-bindings-v1.json",
+      "bytes": 47982,
+      "sha256": "99f6f64610c04b7bce512f19901571de4afe48f825b2816a883d0a5d01f90977"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/results/d-design-first-v1/source-d-plan-v1.json",
+      "bytes": 403151,
+      "sha256": "bdfc849a83cb4356c4f256c02b66bbbdd7d7729db630a7ca94ab09852b13b472"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/results/d-design-first-v1/source-d-profiles-v1.json",
+      "bytes": 34757,
+      "sha256": "292a3bf27d472c95e71c58d0135861d86ce729c1370cc1dc569196b633b4a8a4"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/results/d-design-first-v1/source-d-resources-v1.json",
+      "bytes": 8864,
+      "sha256": "ca65d0e9240b31b7b175846812729e786b8407c2419665b6eb7aafd26ac3cf60"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/results/d-design-first-v1/source-d_design.py",
+      "bytes": 19927,
+      "sha256": "4cf85de7ea7137e767dd1b2cb218a13ffe1dc6d7c9ecfc55befbdbe6ae104b8f"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/results/d-design-first-v1/source-D_SPEC_V1.md",
+      "bytes": 21874,
+      "sha256": "9b7bf98d3724ef1157cc61cc9c8cd6b699d1e38c7644fd4d141b15e4049277e6"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/results/d-design-first-v1/source-d_verify_design.py",
+      "bytes": 17913,
+      "sha256": "6507e7be1af4f91951c3ced5e182b94386f768a074503e78f4c79d38ead856a7"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/results/d-design-first-v1/training-partitions.json",
+      "bytes": 7513,
+      "sha256": "94b070eafe67470adf45cf5a59a92485a39972b8da6dbfb19b723720f849115a"
+    }
+  ],
+  "passed": true,
+  "Torch_imported": false,
+  "model_runs": 0,
+  "optimizer_steps": 0,
+  "process_groups": 0,
+  "CUDA_calls": 0,
+  "network_requests": 0,
+  "old_checks_rerun": false,
+  "finished_at": "2026-10-18T03:20:10.558328+00:00"
+}
