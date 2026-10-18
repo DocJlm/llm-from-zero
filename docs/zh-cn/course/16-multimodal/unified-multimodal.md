@@ -10,6 +10,7 @@ prerequisites:
     title: 怎样让生成的画面连续发生
     link: /zh-cn/course/16-multimodal/video-generation
 related:
+  - course-multimodal-evidence-assistant
   - course-latent-image-generation
   - course-flow-matching
   - course-video-time-evidence

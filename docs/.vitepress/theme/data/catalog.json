@@ -3855,6 +3855,53 @@
     "link": "/zh-cn/papers/olmo-1"
   },
   {
+    "id": "lab-multimodal-evidence-assistant",
+    "title": "做一份能回看原件的证据笔记",
+    "description": "安装本地学习助手，把图像、声音窗口、逐句审核和笔记修订连起来，再设计完整模型与多GPU比较。",
+    "kind": "lab",
+    "part": "多模态应用实验",
+    "order": 128,
+    "prerequisites": [
+      {
+        "id": "course-multimodal-evidence-assistant",
+        "title": "让学习助手的图像和声音证据可以回看",
+        "link": "/zh-cn/course/16-multimodal/multimodal-evidence-assistant"
+      },
+      {
+        "id": "course-python-install-environments",
+        "title": "安装 Python、运行文件与隔离依赖",
+        "link": "/zh-cn/course/02-computer-python/python-install-environments"
+      }
+    ],
+    "related": [
+      "course-delivering-a-debuggable-assistant",
+      "lab-unified-multimodal",
+      "resource-memory-ledger"
+    ],
+    "hardware": "基础笔记流程使用CPU；完整模型和多GPU比较另有固定条件与实验设计",
+    "code": "labs/114-multimodal-evidence/README.md",
+    "sources": [
+      {
+        "title": "SQLite Transaction",
+        "url": "https://www.sqlite.org/lang_transaction.html",
+        "version": "采用读写事务与COMMIT busy相关段落；持久恢复有独立进程检查"
+      },
+      {
+        "title": "Transformers Qwen2-VL processor",
+        "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/qwen2_vl/processing_qwen2_vl.py",
+        "version": "固定处理器路径；预处理成功不等于完整模型生成"
+      },
+      {
+        "title": "原生Whisper转写源码",
+        "url": "https://github.com/openai/whisper/blob/31243bad24cc746f07d4c8bfdd2d974872cb1803/whisper/transcribe.py",
+        "version": "采用转写参数与返回字段；本入口关闭词时间"
+      }
+    ],
+    "slug": "labs/multimodal-evidence-assistant",
+    "link": "/zh-cn/labs/multimodal-evidence-assistant",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/114-multimodal-evidence/README.md"
+  },
+  {
     "id": "paper-olmo-2",
     "title": "带读 OLMo 2：一次改进，究竟改了哪几个条件",
     "description": "按58页报告追踪稳定性、数据筛选、中间训练、参数平均与后训练，重算关键实验，检查控制变量、资源分母和留出集。",
@@ -14011,6 +14058,7 @@
       }
     ],
     "related": [
+      "course-multimodal-evidence-assistant",
       "course-latent-image-generation",
       "course-flow-matching",
       "course-video-time-evidence",
@@ -14246,5 +14294,94 @@
     ],
     "slug": "course/16-multimodal/unified-multimodal",
     "link": "/zh-cn/course/16-multimodal/unified-multimodal"
+  },
+  {
+    "id": "course-multimodal-evidence-assistant",
+    "title": "让学习助手的图像和声音证据可以回看",
+    "description": "从同一个数字出现在不同表格位置开始，把文件版本、图像区域、声音时间段和回答中的主张逐项连起来。",
+    "kind": "course",
+    "part": "第十六编 · 从图像和声音到多模态模型",
+    "order": 1618,
+    "prerequisites": [
+      {
+        "id": "course-unified-multimodal",
+        "title": "理解和生成，究竟共享了什么",
+        "link": "/zh-cn/course/16-multimodal/unified-multimodal"
+      }
+    ],
+    "related": [
+      "lab-multimodal-evidence-assistant",
+      "course-delivering-a-debuggable-assistant",
+      "course-image-resolution-and-documents",
+      "course-audio-inputs",
+      "course-video-time-evidence"
+    ],
+    "goals": [
+      "区分证据能定位、原件未变和主张受支持",
+      "把裁剪图的区域逆映射到原页，并保留信息丢失边界",
+      "从片段时间定位原声音样本，明确采样与播放的不同合同",
+      "把模型输入、派生文字、审核与保存放进可核查的同一流程"
+    ],
+    "code": "labs/114-multimodal-evidence/README.md",
+    "sources": [
+      {
+        "title": "W3C Web Annotation Data Model",
+        "url": "https://www.w3.org/TR/2017/REC-annotation-model-20170223/",
+        "version": "只采用4.2/4.2.1选择器与4.3/4.3.1状态的指定段落；内部合同非完整标准实现"
+      },
+      {
+        "title": "W3C Media Fragments URI 1.0 basic",
+        "url": "https://www.w3.org/TR/2012/REC-media-frags-20120925/",
+        "version": "采用4.2.1时间半开区间与4.2.2空间矩形指定段落；未实现完整URI处理算法"
+      },
+      {
+        "title": "Pillow tutorial",
+        "url": "https://github.com/python-pillow/Pillow/blob/12.0.0/docs/handbook/tutorial.rst",
+        "version": "固定12.0.0第140—158行裁剪与像素边界；A定位采用12.0.0，Qwen处理器环境另记12.3.0"
+      },
+      {
+        "title": "Python wave",
+        "url": "https://docs.python.org/3.13/library/wave.html",
+        "version": "2026-10-19缓存；open/getparams/readframes/setpos/writeframes采用段落，非全模块阅读"
+      },
+      {
+        "title": "RFC4648 Base64",
+        "url": "https://www.rfc-editor.org/rfc/rfc4648.html#section-4",
+        "version": "只采用第4节分组与padding规则；未通读整篇RFC"
+      },
+      {
+        "title": "SQLite Transaction",
+        "url": "https://www.sqlite.org/lang_transaction.html",
+        "version": "采用2.1—2.3读写事务、IMMEDIATE与COMMIT busy语义；本章另有实际进程检查"
+      },
+      {
+        "title": "SQLite Isolation",
+        "url": "https://www.sqlite.org/isolation.html",
+        "version": "采用单写者、回滚日志与读取快照相关段落，不泛化BEGIN成功后所有情况均无busy"
+      },
+      {
+        "title": "SQLite PRAGMA synchronous",
+        "url": "https://www.sqlite.org/pragma.html#pragma_synchronous",
+        "version": "采用EXTRA在DELETE journal模式的限定说明；未做断电测试"
+      },
+      {
+        "title": "Transformers Qwen2-VL processor",
+        "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/qwen2_vl/processing_qwen2_vl.py",
+        "version": "固定4.57.3采用PIL输入、图像占位展开和张量返回路径；实际分词与图像处理不等于完整生成"
+      },
+      {
+        "title": "原生Whisper转写源码",
+        "url": "https://github.com/openai/whisper/blob/31243bad24cc746f07d4c8bfdd2d974872cb1803/whisper/transcribe.py",
+        "version": "固定提交，采用转写参数与返回字段段落；入口关闭词时间，非全文件阅读"
+      },
+      {
+        "title": "Accelerate big model inference",
+        "url": "https://huggingface.co/docs/accelerate/v1.12.0/en/concept_guides/big_model_inference",
+        "version": "采用device_map、dispatch hooks和推理限制段；双卡切分是设计，未执行"
+      }
+    ],
+    "slug": "course/16-multimodal/multimodal-evidence-assistant",
+    "link": "/zh-cn/course/16-multimodal/multimodal-evidence-assistant",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/114-multimodal-evidence/README.md"
   }
 ]

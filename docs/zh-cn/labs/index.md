@@ -21,4 +21,6 @@ outline: false
 
 继续读到统一理解与生成时，可以让[同一张小图接受问答、重建、生成和编辑](./unified-multimodal)，比较共享参数、信息损失与各任务的失败分母。
 
+把图像与声音接回学习任务时，继续做[可以回看原件的证据笔记](./multimodal-evidence-assistant)，从安装和逐句审核走到换版、撤权与原保存回执。
+
 <ContentDirectory kind="lab" />

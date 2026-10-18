@@ -1,0 +1,52 @@
+[
+  {
+    "before": "Lab114这一层已经构造并核对真实PNG载荷；它使用内部model-input合同，还没有把该对象直接交给某个厂商模型。记录中的model_execution=not_started和token_count=null保留这个边界。后续适配器要把内部对象转换为具体处理器/消息格式，并保留转换后的身份。",
+    "after": "Lab114的材料准备层构造并核对真实PNG载荷，使用内部model-input合同；准备材料本身不执行模型。这个阶段记录的model_execution=not_started和token_count=null保留这一边界。第7节的Qwen适配器再把内部对象转换为实际处理器输入，并保留转换后的身份。",
+    "reason": "区分准备层与已实现的处理器适配"
+  },
+  {
+    "before": "当前材料包入口接受operator_note和authored_control，其他生产者先拒绝。将origin随手写成asr，不会变成一次ASR运行；接入真实转写时，需要由实际适配器保存相应原始产物，而不是借改字段跳过这一工作。",
+    "after": "普通文字可登记为operator_note或authored_control。持久工作库还接受asr_model和明确模拟的asr_control，但必须通过同库的转写来源核查：运行已经产生可用转写，派生记录与已保存记录一致，文字与原始响应一致，响应摘要和当前声音窗口也相符。只改origin字段不能通过这一检查。asr_model说明文字来自已记录的实际转写路径，不保证转写正确；asr_control仍然只是作者控制。",
+    "reason": "packet_v4与workspace_asr_v1实际派生合同"
+  },
+  {
+    "before": "这不是要求模型计算文件摘要。当前CLI接收的是操作者提交的候选信封，里面带实际packet_sha256；后端接入时，可信运行层应把已发请求的包身份与实际响应关联，并保留模型原始响应字节。",
+    "after": "这不是要求模型计算文件摘要。工作库CLI接收操作者提交的候选信封，里面带实际packet_sha256；已实现的模型运行层则在程序侧关联已准备材料与本次响应，并保留模型原始响应字节。两条入口都不能让候选任意声称自己看过另一份材料。",
+    "reason": "区分操作者信封与已有模型运行层"
+  },
+  {
+    "before": "这条路径可以用作者给定候选实际走通，且明确标operator_supplied。以后接模型时，再由真实后端提供原始响应，不用把目前的作者文字改名成“模型实测”。",
+    "after": "这条路径可以用作者给定候选实际走通，且明确标operator_supplied。模型入口由后端提供原始响应并记录运行身份；检查时使用的模拟响应仍标为作者控制。已有作者文字不会因接入模型入口就改名成“模型实测”。",
+    "reason": "已有后端实现不等于真实生成成绩"
+  },
+  {
+    "before": "创建尝试时，原件记录state=prepared。",
+    "after": "创建尝试时，尝试记录state=prepared。",
+    "reason": "修正记录对象"
+  },
+  {
+    "before": "直接换一个operation_id再次提交，可能制造重复笔记或多一次修订。",
+    "after": "若连笔记ID也换掉后重新提交，可能制造重复笔记；若读取了新的修订号后再作为新操作保存，可能多出一次修订。仅换operation_id、仍用同一笔记和旧预期修订号，会遇到版本冲突。",
+    "reason": "与实际CAS及8.19四种重试情况一致"
+  },
+  {
+    "before": "完整比较计划另设控制器300秒上限与最多两次尝试；控制器尚未接入的入口不能声称自己已经提供这个保障。",
+    "after": "完整比较计划另设每题300秒上限与最多两次尝试。现有Web后台对自己启动的单个模型子进程设置300秒等待上限，超时或关闭时尝试停止该进程树；直接运行模型或ASR的CLI不因此获得这个控制器。多副本、双卡切分的调度和两次尝试策略仍属于比较设计，需要相应实现与终止行为验证。",
+    "reason": "单Web子进程与多卡控制器范围分开"
+  },
+  {
+    "before": "  - course-delivering-a-debuggable-assistant",
+    "after": "  - lab-multimodal-evidence-assistant\r\n  - course-delivering-a-debuggable-assistant",
+    "reason": "课程与实验互链"
+  },
+  {
+    "before": "  - title: Accelerate big model inference",
+    "after": "  - title: 原生Whisper转写源码\r\n    url: https://github.com/openai/whisper/blob/31243bad24cc746f07d4c8bfdd2d974872cb1803/whisper/transcribe.py\r\n    version: 固定提交，采用转写参数与返回字段段落；入口关闭词时间，非全文件阅读\r\n  - title: Accelerate big model inference",
+    "reason": "补充ASR来源且不扩张阅读信用"
+  },
+  {
+    "before": "MODEL_EXPERIMENT_DESIGN_V1.md",
+    "after": "MODEL_EXPERIMENT_DESIGN_V2.md",
+    "reason": "链接修订设计，保留v1"
+  }
+]

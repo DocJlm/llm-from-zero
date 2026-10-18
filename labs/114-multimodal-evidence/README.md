@@ -1,6 +1,8 @@
 # Lab114：让图像和声音证据回到原件
 
-本目录在制作1618综合项目。身份/定位、材料包/候选、同库审核/保存、Qwen与Whisper适配、受限新素材导入均已实现；CPU至多GPU完整实验设计已写明。B原创讲义与TTS语音已生成，讲义已视觉核对，语音听核/时间参考仍待。新版Vue本地界面、HTTP流程与独立安装基础流程已验收；第8节带读、六题与六个机制交互已成稿并完成局部检查；全章审校和网站验收继续制作。既有检查保持，新素材导入/源流程31项通过；完整权重推理没有执行，不称模型成绩或完整助手验收。
+正式课程1618与Lab114实验页已接入本地VitePress站点，入口分别为docs/zh-cn/course/16-multimodal/multimodal-evidence-assistant.md与docs/zh-cn/labs/multimodal-evidence-assistant.md。八节正文、六题题解和六个机制交互已逐段审校；站点生产与浏览器结果以research/evidence-formal-build-v1及output/playwright/evidence1618-formal为准。完整实验设计采用MODEL_EXPERIMENT_DESIGN_V2.md，旧版本和首次运行证据保留。B音频听核及公开再分发审计仍待，完整权重推理未执行，整书尚未验收或公开。
+
+以下按实现阶段保留历史入口：独立packet_v2只接受早期文字来源；当前同库packet_v4/workspace_asr_v1增加已核来源的ASR派生，model_cli_v3是当前源码模型入口，独立安装包提供llm-evidence命令。历史段落的“当前”指该阶段，不覆盖后面的已完成实现。
 
 完整方案为[1618制作设计](../../research/reading/multimodal-evidence-assistant-intake-design-v1.md)；冻结合同的旧文档指针由[路径勘正](CONTRACT_PATH_CLARIFICATION_V1.md)说明，原合同和运行身份保持。
 
@@ -252,4 +254,4 @@ python -X utf8 labs/114-multimodal-evidence/version_walkthrough_v2.py --python "
 
 候选是明确的作者控制文本，保存为未审核笔记，不当模型成绩。脚本读回旧图字节，验证旧候选保存被拒绝、第二版需新材料包、隐藏资产后两版都不可读、恢复权限不回滚版本，并保留原保存回执。实际v2九项检查/26命令通过，见[报告](results/version-walkthrough-v2/report.json)。原始v1在读取中文命令输出时失败，独立模式忽略了环境UTF-8设置；v2为子解释器显式加-X utf8，旧脚本和失败目录保留。
 
-六个书站机制交互位于EvidenceNotebookLab.vue，演示逆坐标、原件采样时钟、机械/语义分层、保存快照、回执恢复和完整分母。图像/时间数值与既有Python定位纯函数对照，其余为明确作者状态算例；它们不操作真实库。第8节与六道完整题解在研究候选章中，正式章节及完整网站审校还未完成。
+六个书站机制交互位于EvidenceNotebookLab.vue，演示逆坐标、原件采样时钟、机械/语义分层、保存快照、回执恢复和完整分母。图像/时间数值与既有Python定位纯函数对照，其余为明确作者状态算例；它们不操作真实库。第8节与六道完整题解已进入正式1618；全书完成状态及本批生产站检查以页首记录为准。
