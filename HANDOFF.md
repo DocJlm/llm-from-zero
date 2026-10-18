@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（1617第4节与Janus两路径）**：2026-10-18续作：原版Janus必要VQ/SigLIP/Conversation三文件1556物理行全文读，合计16原版文件已读。固定13个非权重资产：7小配置全字段+README文字全文、1重复配置、4选定结构字段；不称全词表通读。新增第4节14小节，候选现1—4节46小节、107公式/32显示/5表/26来源，b95c3f静态v5通过，旧1—3节36186正文字节保持。6a2083八组CPU机制首次全过，本地tokenizers与原创张量，无Janus模型/权重/优化器/GPU。详见research/unified-janus-paths-intake-acceptance-v1.json与reading/multimodal-unified-intake-v3.md。
+>
+> **继续位置**：下一步直接通读Show-o与Transfusion固定原文及必要采用代码，写离散/连续混合目标、时间条件、注意力范围与生成组织；再完整训练评价/Lab113 CPU至多GPU设计、题解交互、作者全章审校和正式1617。Janus原版必要内部/资产已处理，不再列主要断点。Show-o仅2408.12528v7元数据、Transfusion仅2408.11039v1元数据；其他发现不计通读。之后证据综合项目、多模态收束、第17编、家族、原文、Datawhale和完整首版公开范围不缩。
+>
+> **状态与保留**：Goal本轮实际active，父b4c7eccc与本轮均progress；f8f4cd确认PRIVATE，持续私有备份。正式仍242内容+7导航，无正式1617、全站build/browser、新代理或Datawhale信用。13资产与新3源码身份68b7dc通过。历史/后续预处理false/true、模板deepseek/deepseek_old分别记录；权重只从API记录同一4178706382B与SHA声明，未下载本体。14229a GBK打印错误与4e8b2f大JSON截断用UTF-8和限定字段解决，未冒充全读。无活进程待poll。 HANDOFF历史后缀与旧前缀保持，implementation-log仅追加。
+>
+
+
 > **最新续作定位（1617第3节与Chameleon通读）**：2026-10-18续作：Chameleon 2405.09818v2全部27页文字与页图已读，dbbe47f固定提交12文件2257物理行全文静态读（含重复许可/说明）；新增1617第3节16小节。现候选前三节32小节、73公式/24显示/3表/15来源，fff908最终静态v3通过，旧1—2节15296正文字节原样。83c5ef预先规格后的9组CPU机制全过，无上游模型/权重/优化器/GPU。表11总体58.8%与混合子集60.4%已分清；4.8T/4.4T等来源差异保留。详见research/unified-chameleon-intake-acceptance-v1.json与reading/multimodal-unified-intake-v2.md。
 >
 > **继续位置**：下一步直接核原版Janus资产config/tokenizer与必要VQ/SigLIP/模板及CFG修复，写两视觉路径追踪；再读Show-o/Transfusion，补混合目标、训练评价、完整Lab113设计、题解交互和正式1617。Janus已缓存未读内部文件、其他发现论文均不计新增通读。统一单元之后仍有证据综合项目、多模态收束、第17编、家族、原文带读、Datawhale及全书公开，范围不缩。

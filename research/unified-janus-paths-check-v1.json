@@ -1,0 +1,292 @@
+{
+  "scope": "Finite original CPU tensors and selected local config/tokenizer operations; no Janus model run.",
+  "started_at": "2026-10-18T14:46:13.476756+00:00",
+  "python": "3.13.7",
+  "torch": "2.9.1+cpu",
+  "tokenizers": "0.22.1",
+  "device": "cpu",
+  "threads": 1,
+  "model_runs": 0,
+  "optimizer_calls": 0,
+  "weights_downloaded": false,
+  "input": {
+    "path": "research/unified-janus-paths-inputs-v1.json",
+    "bytes": 1062,
+    "sha256": "352ef284df96f15799df7123db20e6ade9dcbcef87b331f50962f24078e1cafd"
+  },
+  "spec": {
+    "path": "research/unified-janus-paths-spec-v1.md",
+    "bytes": 3071,
+    "sha256": "9f1db5743af623adb0e65ab852d42680f4db329a4b8024f012271a5361707cd8"
+  },
+  "script": {
+    "path": "research/check-unified-janus-paths-v1.py",
+    "bytes": 10466,
+    "sha256": "b0a7d0f8e239f05ef0802f2f79bde25276fc75023ce976e26ae0d9b0964dcef7"
+  },
+  "manifests": [
+    {
+      "path": "research/manifests/multimodal-unified-janus-assets-v1.json",
+      "bytes": 8173,
+      "sha256": "25ce1876567ac3514803a3d6a529ac83a86a99ac5dd2895219d54f33b9aefb71"
+    },
+    {
+      "path": "research/manifests/multimodal-unified-janus-code-v1.json",
+      "bytes": 7715,
+      "sha256": "3dd7a2401369990785a41a0781339555c547fc414c7ef77492e271530319dac0"
+    }
+  ],
+  "checks": [
+    {
+      "name": "assets_and_shapes",
+      "passed": true,
+      "evidence": {
+        "asset_files_verified": 13,
+        "understanding": [
+          576,
+          1024,
+          2048
+        ],
+        "generation": [
+          16384,
+          8,
+          2048
+        ],
+        "grid": [
+          24,
+          24
+        ],
+        "four_upsamples": 384,
+        "vq_constructor": "called without config params; inspected defaults coincide"
+      }
+    },
+    {
+      "name": "selected_tokenizer_operations",
+      "passed": true,
+      "evidence": {
+        "special_ids": {
+          "<｜begin▁of▁sentence｜>": 100000,
+          "<｜end▁of▁sentence｜>": 100001,
+          "<｜▁pad▁｜>": 100015,
+          "<begin_of_image>": 100016,
+          "<end_of_image>": 100593
+        },
+        "original_runtime_vocab_size": 100594,
+        "added_placeholder": 100594,
+        "prompt_ids": [
+          100000,
+          5726,
+          25,
+          207,
+          1615,
+          22957,
+          1263,
+          6752,
+          185,
+          185,
+          77398,
+          25,
+          100016
+        ],
+        "image0_text_id": 100017,
+        "note": "Local tokenizers runtime only; no full VLChatProcessor or model loading"
+      }
+    },
+    {
+      "name": "asset_revision_boundaries",
+      "passed": true,
+      "evidence": {
+        "old_missing_pad_falls_back_to_eos": 100001,
+        "repaired_pad": 100015,
+        "old_registered_templates": [
+          "llava_llama2",
+          "llama-2",
+          "deepseek",
+          "plain",
+          "alignment"
+        ],
+        "current_requested_template": "deepseek_old",
+        "current_asset_old_source_pair": "rejected by static name check; full loader not executed",
+        "configuration_json_equal": true
+      }
+    },
+    {
+      "name": "pixel_scaling_difference",
+      "passed": true,
+      "evidence": {
+        "original_scaled": [
+          0.0,
+          0.4980392156862745,
+          1.0
+        ],
+        "current_normalized": [
+          -1.0,
+          -0.0039215686274509665,
+          1.0
+        ],
+        "scope": "pointwise arithmetic only, not interpolation or quality comparison"
+      }
+    },
+    {
+      "name": "per_sample_mask_correspondence",
+      "passed": true,
+      "evidence": {
+        "correct_output": [
+          [
+            [
+              10.0,
+              0.0
+            ],
+            [
+              11.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              20.0,
+              1.0
+            ],
+            [
+              21.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        ],
+        "wrong_output": [
+          [
+            [
+              10.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              11.0,
+              0.0
+            ],
+            [
+              20.0,
+              1.0
+            ],
+            [
+              21.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        ],
+        "destination_counts": [
+          1,
+          3
+        ],
+        "feature_counts": [
+          2,
+          2
+        ],
+        "invalid_pair_rejected_by_per_row_check": true
+      }
+    },
+    {
+      "name": "vq_forward_and_surrogate_gradient",
+      "passed": true,
+      "evidence": {
+        "chosen_code": 1,
+        "normalized_input": [
+          0.6,
+          0.8
+        ],
+        "forward_value": [
+          0.0,
+          1.0
+        ],
+        "surrogate_raw_input_gradient": [
+          -0.064,
+          0.04799999999999999
+        ],
+        "actual_hard_argmin_finite_difference": [
+          0.0,
+          0.0
+        ],
+        "codebook_loss_gradient": [
+          -0.6,
+          0.19999999999999996
+        ],
+        "commit_input_gradient": [
+          0.15,
+          -0.04999999999999999
+        ],
+        "note": "Surrogate gradient is not the derivative of the discrete nearest-code map"
+      }
+    },
+    {
+      "name": "cfg_probability_and_shared_history",
+      "passed": true,
+      "evidence": {
+        "probabilities_by_scale": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.8,
+            0.2
+          ],
+          [
+            0.9411764705882353,
+            0.058823529411764705
+          ]
+        ],
+        "interleaved_branch_codes": [
+          7,
+          7,
+          3,
+          3,
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "name": "code_shape_and_namespace_rejections",
+      "passed": true,
+      "evidence": {
+        "accepted_length": 576,
+        "rejected_cases": 5
+      }
+    }
+  ],
+  "passed": true,
+  "finished_at": "2026-10-18T14:46:13.708233+00:00"
+}
