@@ -1,0 +1,23 @@
+{
+  "schema": "lab115.study-question.v1",
+  "study_id": "learning-context-policy-v1",
+  "status": "design_only",
+  "question": "在同一冻结学习材料与问题集合、同一模型和共同输入预算下，前四段策略相对前两段策略的全部计划问题任务成功比例是否更高？",
+  "population_scope": "本次冻结的材料与问题；尚未提供可代表广泛用户任务的抽样框",
+  "unit": "question, grouped by parent material",
+  "contrast": "input construction policy B minus A; not the isolated causal effect of paragraph count",
+  "conditions": {
+    "A": {"retrieval_candidates": 2, "context_token_budget": 512},
+    "B": {"retrieval_candidates": 4, "context_token_budget": 512}
+  },
+  "fixed": ["同一资料与检索排序", "同一模型修订与分词器", "同一问题及任务要求", "同一输出上限与解码设置", "同一上下文预算与预先声明的装包规则", "同一盲化评分准则"],
+  "required_before_model_execution": ["冻结资料、问题及其父材料组", "明确每段预算/截断/排除顺序并保存实际输入", "填入真实模型、tokenizer、环境、参数身份", "固定开发与确认集合及选择策略", "写明失败与停止条件并核执行器实际能力"],
+  "primary_outcome": "complete answer covers required facts and every key claim is supported, with execution failure counted as task failure",
+  "primary_weighting": "equal question weight within the frozen target set",
+  "secondary_outcomes": ["completion fraction", "success conditional on completion", "equal parent-material average", "input tokens", "elapsed time and resource records"],
+  "state_policy": {"complete": "success must be an explicit boolean", "timeout": "no answer-quality label; end-to-end task success is zero", "not_run": "unresolved; report a range, no final point estimate"},
+  "decision_policy": "先报告差值和逐题变化；是否采用还取决于预先声明的实际收益、资源与不确定性，不按本作者算例作模型决策",
+  "amendment_policy": "保留原版本，新增版本与理由，记录是否已看到确认结果；不能悄悄修改主要结果",
+  "model_execution": false,
+  "actual_results": null
+}
