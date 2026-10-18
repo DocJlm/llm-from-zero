@@ -1,0 +1,54 @@
+{
+  "version": "lab111-population-and-markers-v1",
+  "status": "authored_before_material_generation",
+  "actual_model_results": null,
+  "vector_dimension": 2,
+  "source": {"type": "standard_normal", "mean": [0, 0], "diagonal_variance": [1, 1]},
+  "distributions": [
+    {"id": "G", "title": "Translated anisotropic Gaussian", "weights": [1], "means": [[1.25, -0.75]], "stds": [[0.6, 1.1]]},
+    {"id": "M8", "title": "Eight destinations with unequal mass", "weights": [0.05, 0.1, 0.15, 0.2, 0.2, 0.15, 0.1, 0.05],
+      "means": [[-2, 0], [-1.4, 1.4], [0, 2], [1.4, 1.4], [2, 0], [1.4, -1.4], [0, -2], [-1.4, -1.4]],
+      "stds": [[0.15, 0.15], [0.15, 0.15], [0.15, 0.15], [0.15, 0.15], [0.15, 0.15], [0.15, 0.15], [0.15, 0.15], [0.15, 0.15]]}
+  ],
+  "counter_random": {
+    "key": "Lab111/B1/v1|dataset|stream|seed|index|channel",
+    "encoding": "UTF-8 ASCII fields; decimal nonnegative integers; no spaces",
+    "uniform": "i = big_endian_uint64(SHA256(key)[0:8]) >> 12; u=(i+0.5)/2^52",
+    "normal_pair": "sqrt(-2*log(u))*[cos(2*pi*v),sin(2*pi*v)] using distinct u/v keys and Python binary64 math",
+    "component": "first cumulative weight strictly greater than component uniform; final component catches upper rounding",
+    "channels": ["noise-u", "noise-v", "component", "target-u", "target-v"],
+    "runtime_note": "training stream is defined by counter IDs, not limited to the material witness; lock implementation and save actual input hashes"
+  },
+  "material_streams": [
+    {"id": "training-witness", "seed": 101, "count": 128, "role": "first128 online training records; not an exhaustive finite training set"},
+    {"id": "diag-dev", "seed": 404, "count": 256, "role": "fixed dev conditional paths; no gradients"},
+    {"id": "diag-test", "seed": 404, "count": 1024, "role": "fixed test conditional paths; no gradients or model selection"},
+    {"id": "sample-dev", "seed": 505, "count": 1024, "role": "source samples and separate bridge endpoint audit fields"},
+    {"id": "sample-test", "seed": 505, "count": 4096, "role": "source samples and separate bridge endpoint audit fields"},
+    {"id": "reference-dev", "seed": 606, "count": 1024, "role": "independent target population reference; evaluation only"},
+    {"id": "reference-test", "seed": 606, "count": 4096, "role": "independent target population reference; evaluation only"}
+  ],
+  "training_stream": {"id": "training-witness", "seeds": [101, 202, 303], "global_batch": 64,
+    "global_index": "successful_update_zero_based*64+slot; failed attempts reuse the same indices",
+    "component_label_in_model": false, "online_population_sampling": true},
+  "bridge": {"delta": 0.02, "start": "delta*data + (1-delta)*noise", "end_time": 0.98,
+    "claim": "interior probability-path transport, not unconditional generation from pure Gaussian to clean data",
+    "model_may_read": ["start_position", "time"], "model_may_not_read": ["clean_data", "source_noise", "component_label"]},
+  "oracle": {"coupling": "independent source and target only", "paths": ["linear", "cosine"],
+    "component_variance": "alpha^2*target_std^2 + sigma^2",
+    "component_mean": "alpha*target_mean",
+    "velocity": "posterior weighted [alpha_dot*mean + (alpha_dot*alpha*std^2+sigma_dot*sigma)/variance * (x-alpha*mean)]",
+    "conditional_velocity_variance": "posterior within-component variance Delta^2*std^2/variance plus between-component velocity variance",
+    "not_valid_for": ["batch assignment coupling", "learned teacher reflow coupling"]},
+  "image_reuse": {
+    "directory": "labs/110-diffusion-transformer/results/materials-first-v1",
+    "spec": "labs/110-diffusion-transformer/b-inputs-v1.json",
+    "scorer_source": "labs/110-diffusion-transformer/b_materials.py",
+    "scorer_contract": "labs/110-diffusion-transformer/results/materials-first-v1/scorer-contract.json",
+    "counts": {"train": 288, "dev": 96, "combination_holdout": 128, "library": 512},
+    "shape": [32, 32, 3], "condition_fields": ["orientation_index", "shape_index", "color_index", "connection_index"],
+    "training_representation": "PIX only, float32(uint8)/127.5-1 then NCHW; no autoencoder dependency",
+    "new_images_generated": false, "old_training_outputs_reused": false,
+    "restriction": "evaluation library, dev, holdout and geometry-only metadata never enter training gradients"
+  }
+}

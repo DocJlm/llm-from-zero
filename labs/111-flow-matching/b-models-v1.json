@@ -1,0 +1,754 @@
+{
+  "version": "lab111-B-v1",
+  "models": [
+    {
+      "id": "M64",
+      "architecture": "three_hidden_SiLU_MLP",
+      "input_features": 19,
+      "hidden_widths": [
+        64,
+        64,
+        64
+      ],
+      "output_features": 2,
+      "variables": [
+        {
+          "name": "fc0.weight",
+          "shape": [
+            64,
+            19
+          ],
+          "elements": 1216,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "fc0.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "fc1.weight",
+          "shape": [
+            64,
+            64
+          ],
+          "elements": 4096,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "fc1.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "fc2.weight",
+          "shape": [
+            64,
+            64
+          ],
+          "elements": 4096,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "fc2.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "fc3.weight",
+          "shape": [
+            2,
+            64
+          ],
+          "elements": 128,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "fc3.bias",
+          "shape": [
+            2
+          ],
+          "elements": 2,
+          "trainable": true,
+          "init": "zero"
+        }
+      ],
+      "trainable_parameters": 9730,
+      "fixed_state_values": 0,
+      "principal_forward_macs_per_sample": 9536,
+      "runtime_verified": false
+    },
+    {
+      "id": "M128",
+      "architecture": "three_hidden_SiLU_MLP",
+      "input_features": 19,
+      "hidden_widths": [
+        128,
+        128,
+        128
+      ],
+      "output_features": 2,
+      "variables": [
+        {
+          "name": "fc0.weight",
+          "shape": [
+            128,
+            19
+          ],
+          "elements": 2432,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "fc0.bias",
+          "shape": [
+            128
+          ],
+          "elements": 128,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "fc1.weight",
+          "shape": [
+            128,
+            128
+          ],
+          "elements": 16384,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "fc1.bias",
+          "shape": [
+            128
+          ],
+          "elements": 128,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "fc2.weight",
+          "shape": [
+            128,
+            128
+          ],
+          "elements": 16384,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "fc2.bias",
+          "shape": [
+            128
+          ],
+          "elements": 128,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "fc3.weight",
+          "shape": [
+            2,
+            128
+          ],
+          "elements": 256,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "fc3.bias",
+          "shape": [
+            2
+          ],
+          "elements": 2,
+          "trainable": true,
+          "init": "zero"
+        }
+      ],
+      "trainable_parameters": 35842,
+      "fixed_state_values": 0,
+      "principal_forward_macs_per_sample": 35456,
+      "runtime_verified": false
+    },
+    {
+      "id": "PIX-D64L4P4",
+      "architecture": "Lab110_D64-L4-P4-PIX",
+      "source_layout": {
+        "path": "labs/110-diffusion-transformer/b-layout-v1.json",
+        "bytes": 237451,
+        "sha256": "d4fdd6bb27507f51af1093c355f564ce6f3edc7306de3a7df7e2716480bdbdeb"
+      },
+      "source_model_id": "D64-L4-P4-PIX",
+      "config": {
+        "d": 64,
+        "depth": 4,
+        "patch": 4,
+        "side": 32,
+        "channels": 3,
+        "block": "adaln_zero",
+        "random_mod": false,
+        "random_head": false
+      },
+      "trainable_parameters": 334832,
+      "fixed_state_values": 4096,
+      "principal_forward_macs_per_sample": 15200256,
+      "variables": [
+        {
+          "name": "patch.weight",
+          "shape": [
+            64,
+            3,
+            4,
+            4
+          ],
+          "elements": 3072,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "patch.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "position",
+          "shape": [
+            1,
+            64,
+            64
+          ],
+          "elements": 4096,
+          "trainable": false,
+          "init": "fixed_2d_sincos_width_first"
+        },
+        {
+          "name": "time.fc1.weight",
+          "shape": [
+            64,
+            256
+          ],
+          "elements": 16384,
+          "trainable": true,
+          "init": "normal_std_0.02"
+        },
+        {
+          "name": "time.fc1.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "time.fc2.weight",
+          "shape": [
+            64,
+            64
+          ],
+          "elements": 4096,
+          "trainable": true,
+          "init": "normal_std_0.02"
+        },
+        {
+          "name": "time.fc2.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "condition.orientation.weight",
+          "shape": [
+            5,
+            64
+          ],
+          "elements": 320,
+          "trainable": true,
+          "init": "normal_std_0.02"
+        },
+        {
+          "name": "condition.shape.weight",
+          "shape": [
+            3,
+            64
+          ],
+          "elements": 192,
+          "trainable": true,
+          "init": "normal_std_0.02"
+        },
+        {
+          "name": "condition.color.weight",
+          "shape": [
+            3,
+            64
+          ],
+          "elements": 192,
+          "trainable": true,
+          "init": "normal_std_0.02"
+        },
+        {
+          "name": "condition.connection.weight",
+          "shape": [
+            3,
+            64
+          ],
+          "elements": 192,
+          "trainable": true,
+          "init": "normal_std_0.02"
+        },
+        {
+          "name": "blocks.0.modulation.weight",
+          "shape": [
+            384,
+            64
+          ],
+          "elements": 24576,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.0.modulation.bias",
+          "shape": [
+            384
+          ],
+          "elements": 384,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.0.self_attention.qkv.weight",
+          "shape": [
+            192,
+            64
+          ],
+          "elements": 12288,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.0.self_attention.qkv.bias",
+          "shape": [
+            192
+          ],
+          "elements": 192,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.0.self_attention.out.weight",
+          "shape": [
+            64,
+            64
+          ],
+          "elements": 4096,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.0.self_attention.out.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.0.mlp.fc1.weight",
+          "shape": [
+            256,
+            64
+          ],
+          "elements": 16384,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.0.mlp.fc1.bias",
+          "shape": [
+            256
+          ],
+          "elements": 256,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.0.mlp.fc2.weight",
+          "shape": [
+            64,
+            256
+          ],
+          "elements": 16384,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.0.mlp.fc2.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.1.modulation.weight",
+          "shape": [
+            384,
+            64
+          ],
+          "elements": 24576,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.1.modulation.bias",
+          "shape": [
+            384
+          ],
+          "elements": 384,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.1.self_attention.qkv.weight",
+          "shape": [
+            192,
+            64
+          ],
+          "elements": 12288,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.1.self_attention.qkv.bias",
+          "shape": [
+            192
+          ],
+          "elements": 192,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.1.self_attention.out.weight",
+          "shape": [
+            64,
+            64
+          ],
+          "elements": 4096,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.1.self_attention.out.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.1.mlp.fc1.weight",
+          "shape": [
+            256,
+            64
+          ],
+          "elements": 16384,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.1.mlp.fc1.bias",
+          "shape": [
+            256
+          ],
+          "elements": 256,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.1.mlp.fc2.weight",
+          "shape": [
+            64,
+            256
+          ],
+          "elements": 16384,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.1.mlp.fc2.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.2.modulation.weight",
+          "shape": [
+            384,
+            64
+          ],
+          "elements": 24576,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.2.modulation.bias",
+          "shape": [
+            384
+          ],
+          "elements": 384,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.2.self_attention.qkv.weight",
+          "shape": [
+            192,
+            64
+          ],
+          "elements": 12288,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.2.self_attention.qkv.bias",
+          "shape": [
+            192
+          ],
+          "elements": 192,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.2.self_attention.out.weight",
+          "shape": [
+            64,
+            64
+          ],
+          "elements": 4096,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.2.self_attention.out.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.2.mlp.fc1.weight",
+          "shape": [
+            256,
+            64
+          ],
+          "elements": 16384,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.2.mlp.fc1.bias",
+          "shape": [
+            256
+          ],
+          "elements": 256,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.2.mlp.fc2.weight",
+          "shape": [
+            64,
+            256
+          ],
+          "elements": 16384,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.2.mlp.fc2.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.3.modulation.weight",
+          "shape": [
+            384,
+            64
+          ],
+          "elements": 24576,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.3.modulation.bias",
+          "shape": [
+            384
+          ],
+          "elements": 384,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.3.self_attention.qkv.weight",
+          "shape": [
+            192,
+            64
+          ],
+          "elements": 12288,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.3.self_attention.qkv.bias",
+          "shape": [
+            192
+          ],
+          "elements": 192,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.3.self_attention.out.weight",
+          "shape": [
+            64,
+            64
+          ],
+          "elements": 4096,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.3.self_attention.out.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.3.mlp.fc1.weight",
+          "shape": [
+            256,
+            64
+          ],
+          "elements": 16384,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.3.mlp.fc1.bias",
+          "shape": [
+            256
+          ],
+          "elements": 256,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "blocks.3.mlp.fc2.weight",
+          "shape": [
+            64,
+            256
+          ],
+          "elements": 16384,
+          "trainable": true,
+          "init": "xavier_flat"
+        },
+        {
+          "name": "blocks.3.mlp.fc2.bias",
+          "shape": [
+            64
+          ],
+          "elements": 64,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "final.modulation.weight",
+          "shape": [
+            128,
+            64
+          ],
+          "elements": 8192,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "final.modulation.bias",
+          "shape": [
+            128
+          ],
+          "elements": 128,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "final.head.weight",
+          "shape": [
+            48,
+            64
+          ],
+          "elements": 3072,
+          "trainable": true,
+          "init": "zero"
+        },
+        {
+          "name": "final.head.bias",
+          "shape": [
+            48
+          ],
+          "elements": 48,
+          "trainable": true,
+          "init": "zero"
+        }
+      ],
+      "operations": [
+        "patch conv kernel=stride=p; fixed image-only positions",
+        "shared time MLP and four factor embeddings; no random drop inside model",
+        "4 blocks=adaln_zero; all LN affine=false eps1e-6; attention heads4; MLP ratio4/tanh-GELU",
+        "final norm (adaptive only for adaLN variants), linear, unpatchify NCHW; epsilon only"
+      ],
+      "continuous_time_input": "1000*t into unchanged256-dimensional time embedding",
+      "output_meaning": "velocity, no variance head",
+      "runtime_verified": false
+    }
+  ],
+  "runtime_verified": false
+}

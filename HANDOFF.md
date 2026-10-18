@@ -1,5 +1,17 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1615前六节）**：Goal active。父74a9c5e7e5f5c8835f4541ffb5452643adac983a，e509cc核本轮开始洁净；上一轮与本轮均progress。接收research/flow-section6-acceptance-v1.json；完整首版尚未完成未公开。
+
+> **最新续作定位（2026-10-18，Lab111 B材料与完整设计）**：Goal active。父bcbadef64b1a0c103a90a3b7b438ec0a0398f70d。本轮与上一轮均progress；e0cb39接续检查。接收research/flow-b-design-acceptance-v1.json；仓库252c2c确认PRIVATE，完整首版尚未完成。
+>
+> **下一步直接Lab111 C/D**：先读labs/111-flow-matching/README.md和b-adopted-v1.json，采用B_SPEC_V1.md与B_NUMERIC_DETAILS_V2.md（v1保留历史）；C补作者原实验/权重/数据/评测路径，优先SD3尚未读other_impls/权重卡与许可及真正采用的来源，D补CPU/单卡/多卡、AMP/全局批、精度/恢复/资源门槛。然后第7—8节、六答案/交互/正式1615。无默认训练、权重/数据下载或云GPU费用。不要把计划作业或材料检查当模型结果。
+>
+> **本轮B**：原创G/M8各11648记录，总23296，42NPY+14IDJSON+2源快照+2初版图=60文件及report；原图保留，visual-v2两张已实际看。10材料检查ce7fbe，设计16项9471d2/ba451d；初次5c1e3d括号SyntaxError无数值执行，修后才通过。FP32端点定点78e70a/b305b5通过5110阶段时间，数值v2只改该段/标题/状态，其余v1不动。新报告全不含训练结果，旧41项A和FP64失败未重跑。
+>
+> 29配置/87训练/1249总作业，318450计划更新、18940800训练卡。M64 9730参数/9536主要MAC，M128 35842/35456，PIX 334832/15200256；同预算wide1075步。教师12、诊断87、模型reference90、模型采样906、解析reference6/采样60、汇总1。全not_started/null/runtimefalse；D绑定null。独立场不用于OT/reflow真值，P内部运输与F全程分开，失败样本进分母。C/D未完成，不是Goal blocked。
+>
+> **保持不变**：候选1615六节96小节86954B/SHA02ef45601b7b647046675f9c9267a43a4cf8d067a482f23a7d2ed0dae4d11c34；正式页不存在，239内容+7导航，本轮无build/browser/新代理/新Datawhale通读。此前阅读与1614正式/旧Lab状态见下。SciPy仅官方API页/运行时docstring读，非算法全实现或Multisample原文。所有脚本已终结，无待poll进程。历史后缀12558B不动；持续私有push，全书验收后公开。
+>
+
+> **此前续作定位（2026-10-18，1615前六节）**：Goal active。父74a9c5e7e5f5c8835f4541ffb5452643adac983a，e509cc核本轮开始洁净；上一轮与本轮均progress。接收research/flow-section6-acceptance-v1.json；完整首版尚未完成未公开。
 >
 > **下一步优先Lab111原创材料/完整B/C/D**：读research/reading/multimodal-flow-intake-v1.md、multimodal-flow-sd3-solvers-v1.md及ledger，开始受控原创分布/输入、模型/配对/路径/求解误差矩阵与CPU至多GPU完整设计，再第7—8节研究证据/实验讲解、六份完整答案、交互和正式整页验证。材料/训练/权重/指标复现都未完成；不要以源码辅助检查冒充模型复现。Multisample原文仍仅摘要，Guide未读60页不标全文；额外现代家族按实际采用调查。已过41项与旧Lab不重跑，无默认完整训练/模型权重下载/云GPU费用。
 >

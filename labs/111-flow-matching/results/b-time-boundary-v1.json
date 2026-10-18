@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "checks": 1,
+  "scope": "targeted time contract only",
+  "inputs": [
+    {
+      "path": "labs/111-flow-matching/B_NUMERIC_DETAILS_V1.md",
+      "bytes": 7753,
+      "sha256": "63ee29522a6b698c1bbbbdc53e4e69fd2d09a581851f33fac57aebaaaf96fbc7"
+    },
+    {
+      "path": "labs/111-flow-matching/B_NUMERIC_DETAILS_V2.md",
+      "bytes": 8187,
+      "sha256": "49fc55b5bb7ff54d8aa58bc238bf448f0cf8619bf3f2f0bbf48be92954841712"
+    },
+    {
+      "path": "labs/111-flow-matching/b_time_boundary_check.py",
+      "bytes": 2487,
+      "sha256": "2c1065cb1c1cfebed4bf3dbf48df849c7dfc3c6e032dffaa03c4270c8c31d7dc"
+    }
+  ],
+  "stages_checked": 5110,
+  "FP64_rejected": 0,
+  "FP32_rejected": 0,
+  "endpoint_fixture": {
+    "start_FP64": 0.02,
+    "start_cast_FP32": 0.019999999552965164,
+    "end_FP64": 0.98,
+    "end_cast_FP32": 0.9800000190734863,
+    "direct_FP32_vs_FP64_interval_rejects_start": true,
+    "direct_FP32_vs_FP64_interval_rejects_end": true
+  },
+  "revision_diff": [
+    {
+      "old_line": 1,
+      "new_line": 1,
+      "old": [
+        "# Lab111 B v1 数值细则"
+      ],
+      "new": [
+        "# Lab111 B v2 数值细则"
+      ]
+    },
+    {
+      "old_line": 3,
+      "new_line": 3,
+      "old": [
+        "本文件补足B主规格的随机键、离散积分与指标归约，和主规格、三个设计JSON共同采用；没有改动或执行既有计划。`results/b-design-check-v1.json`将同时绑定这些文件。`b-contract-v1.json`的原始绑定保持，不能只读取它而遗漏本细则。C/D执行档案尚待补齐。"
+      ],
+      "new": [
+        "本文件补足B主规格的随机键、离散积分与指标归约，和主规格、三个设计JSON共同采用；没有改动或执行既有计划。v2仅明确FP32区间端点与RK阶段时间，替代v1作为采用版本；v1及其16项检查原报告保留。两版其余正文相同，定点边界报告绑定v2与差异。最终采用清单见`b-adopted-v1.json`，不能只读取原始`b-contract-v1.json`而遗漏本细则。C/D执行档案尚待补齐。"
+      ]
+    },
+    {
+      "old_line": 25,
+      "new_line": 25,
+      "old": [
+        "均匀网格第i点在FP64按`a+(b-a)*i/steps`构造，端点显式设a/b；h取相邻两点差。模型求值的时间和状态为FP32，h及阶段状态算术为FP32；解析oracle求值与状态全为FP64。用函数入口计数，拒绝非有限或超出既定区间的时间，不通过夹紧偷偷修正。模型reference比较同一模型、同一精度；更细FP32网格也不保证数学准确。"
+      ],
+      "new": [
+        "均匀网格第i点在FP64按`a+(b-a)*i/steps`构造，端点显式设a/b；h取相邻两点差。阶段时刻由相邻FP64网格ta/tb与固定阶段分数c计算`(1-c)*ta+c*tb`，c=0/1直接取ta/tb，避免累加FP32 h产生越界；状态中的h与算术为FP32。先核FP64阶段时间有限且在[a,b]内，再转FP32传给模型；模型入口使用[float32(a),float32(b)]作边界检查，不能拿FP32时间与十进制端点的FP64值直接比较。0.02/0.98的转换舍入不是越界，也不通过clamp修正错误阶段。解析oracle时间、状态、边界全为FP64。用函数入口计数。模型reference比较同一模型、同一精度；更细FP32网格也不保证数学准确。"
+      ]
+    }
+  ],
+  "model_runs": 0,
+  "ODE_integrations": 0,
+  "prior_checks_rerun": false
+}

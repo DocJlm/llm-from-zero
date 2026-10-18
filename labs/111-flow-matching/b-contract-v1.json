@@ -1,0 +1,228 @@
+{
+  "version": "lab111-B-v1",
+  "status": "complete_algorithmic_design_not_executed",
+  "bindings": [
+    {
+      "path": "labs/111-flow-matching/B_SPEC_V1.md",
+      "bytes": 19635,
+      "sha256": "95719d939ab31ecea3ca963dcb50b329b0f251c11a40cb75f4fe0ea05b2c81af"
+    },
+    {
+      "path": "labs/111-flow-matching/b-inputs-v1.json",
+      "bytes": 4336,
+      "sha256": "ca08135017609561fb1ecc9f125af9be406d9c1f54f611dc10c437307f895ebf"
+    },
+    {
+      "path": "labs/111-flow-matching/b_materials.py",
+      "bytes": 11998,
+      "sha256": "d8f5b98d1b8f0c58035732ecbddbf470b30dfbd490f4b00c7942d90c5da9bc29"
+    },
+    {
+      "path": "labs/111-flow-matching/results/materials-first-v1/report.json",
+      "bytes": 35794,
+      "sha256": "51d62cd13830b1e06a6ddb6445cfb971b9d90ae8b2fd408ee15e671a66a5c5a1"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/b-layout-v1.json",
+      "bytes": 237451,
+      "sha256": "d4fdd6bb27507f51af1093c355f564ce6f3edc7306de3a7df7e2716480bdbdeb"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/B_SPEC_V1.md",
+      "bytes": 26755,
+      "sha256": "2d4504a7e6adaf68fc311b037f8c0adef7e462656f4010bd399f1bfce16db4a1"
+    }
+  ],
+  "normalization": {
+    "vector": "no normalization",
+    "image": "uint8/127.5-1, NCHW"
+  },
+  "intervals": {
+    "full": [
+      0,
+      1
+    ],
+    "bridge": [
+      0.02,
+      0.98
+    ],
+    "one_step": [
+      0,
+      1
+    ]
+  },
+  "training": {
+    "optimizer": "Adam",
+    "lr": 0.0002,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "clip_l2": 1.0,
+    "ema": 0.99,
+    "precision_reference": "CPU_FP32",
+    "checkpoint_selection": "final_EMA",
+    "initialization": "per_tensor_SHA_seed_and_explicit_rule",
+    "warmstart_rule": "copy_teacher_EMA_reset_optimizer_step_EMA"
+  },
+  "diagnostics": {
+    "full_times": [
+      0,
+      0.05,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      0.875,
+      0.95,
+      1
+    ],
+    "bridge_times": [
+      0.02,
+      0.05,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      0.875,
+      0.95,
+      0.98
+    ],
+    "weights": [
+      "raw",
+      "EMA"
+    ],
+    "image_conditions": [
+      "given",
+      "null"
+    ],
+    "no_test_selection": true
+  },
+  "vector_metrics": {
+    "sliced_w2_squared_directions": 64,
+    "direction_angle": "pi*j/64",
+    "mmd": "unbiased_squared",
+    "rbf_sigmas": [
+      0.1,
+      0.5,
+      1,
+      2
+    ],
+    "accumulation": "FP64 blocked fixed order",
+    "failure_primary_metric": null,
+    "other_metrics": [
+      "mean_error_L2",
+      "raw_second_moment_error_Frobenius",
+      "mean_true_target_NLL",
+      "M8_posterior_mass_TV"
+    ],
+    "bridge_reference": "reconstruct reference-stream noise with frozen counter, mix .98 data+.02 noise, save arrays and SHA at metric run"
+  },
+  "image_metrics": {
+    "scorer_contract": {
+      "path": "labs/110-diffusion-transformer/results/materials-first-v1/scorer-contract.json",
+      "bytes": 18037,
+      "sha256": "cb2a8f548b77b5f0e2dc2d775895f216d925f79de2a962c4854191af1b064dc8"
+    },
+    "slots": 1024,
+    "conditions": 32,
+    "noise_slots_per_condition": 32,
+    "no_clip_before_score": true,
+    "seen_target": "12 training modes uniform plus other bucket",
+    "holdout_target": "16 legal modes uniform plus other bucket"
+  },
+  "common_runtime_gates": [
+    "input_identity",
+    "model_layout_and_initialization",
+    "training_visibility",
+    "loss_global_reduction",
+    "bounded_forward_gradient",
+    "checkpoint_restore",
+    "D_execution_profile_resources"
+  ],
+  "runtime_gate_evidence": null,
+  "D_profile_binding": null,
+  "artifact_fields": {
+    "training": [
+      "raw",
+      "EMA",
+      "Adam",
+      "RNG",
+      "counter_and_cursor",
+      "checkpoints",
+      "training_log",
+      "manifest"
+    ],
+    "teacher_pairs": [
+      "source",
+      "coarse_endpoint",
+      "fine_endpoint",
+      "point_error",
+      "split_IDs",
+      "teacher_identity",
+      "calls",
+      "manifest"
+    ],
+    "diagnostic": [
+      "per_record_metrics",
+      "group_metrics",
+      "failures",
+      "input_hashes",
+      "weight_hashes",
+      "calls"
+    ],
+    "reference": [
+      "coarse",
+      "fine",
+      "convergence",
+      "all_slot_IDs",
+      "weight_identity",
+      "calls",
+      "manifest"
+    ],
+    "oracle_reference": [
+      "coarse",
+      "fine",
+      "exact_G_if_applicable",
+      "convergence",
+      "input_identity",
+      "analytic_calls",
+      "manifest"
+    ],
+    "vector_sample": [
+      "all_points",
+      "slot_IDs",
+      "finite_mask",
+      "solver_errors",
+      "reference_identity",
+      "population_metrics",
+      "calls",
+      "manifest"
+    ],
+    "image_sample": [
+      "raw_float_normalized",
+      "per_slot_RGB_metrics",
+      "all_slot_IDs",
+      "failures",
+      "calls",
+      "fixed_display_slots",
+      "manifest"
+    ],
+    "aggregate": [
+      "all_attempt_identities",
+      "seed_metrics",
+      "paired_differences",
+      "work_ledger",
+      "limitations"
+    ]
+  },
+  "states": {
+    "planned": "not_started",
+    "missing_results": null,
+    "successful_commit": "COMMITTED",
+    "failure": "retain attempt; do not silently skip samples or relax thresholds"
+  },
+  "actual_model_results": null
+}
