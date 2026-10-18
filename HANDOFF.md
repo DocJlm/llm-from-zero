@@ -1,5 +1,15 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（1617六机制交互已局部验收）**：2026-10-19，Goal active，父cabe550e。UnifiedMultimodalLab.vue与纯计算/来源数据已完成六模式，候选插入词表、表示、采样、mask、归约、评价。八节、六完整题解和完整B/C/D设计都已完成写作。详见research/unified-interactions-acceptance-v1.json与reading/multimodal-unified-intake-v10.md。
+>
+> **真实验证与保留**：872820七组计算/编译首轮PASS；eceda7真实浏览器功能全过，54ID唯一、0无label、六答案101公式。visual-v1过三浅色布局后窄屏找桌面主题开关超时，原失败保留；visual-v2只续暗色/键盘/截图，7bbb3a通过。16张不同截图均已看；仅桌面归约选项截断，归档旧组件后缩短标签，70d2ce三宽度限定复核和新图通过。原计算/数据不变，不重复旧B/C或整组通过检查。
+>
+> **候选与下一步**：5c2cc8静态v16通过，177280B/SHAe466f1f133a1ffcec530f3c170d67f6a08a1919719267445bb94cb43ebf534ce，116源小节/310公式/105显示/12表/44来源，六details/六组件。67f5a9删除标签后恢复164714旧正文bytes，最终组件27481B/SHA8efce1cb27ef11b7eec2a2b9d170c9bccc0c0f40a7ef420f4b18f106c88d4acf。直接续全章作者整合审校，再注册主题组件、正式1617/Lab113入口/导航互链、生产构建和必要网站验收；不要把六交互重新列待制作。正式仍242+7，本轮不是全章/全站验收。
+>
+> **状态和清理**：b63431初始干净，上轮与本轮progress。79480b console Errors0/Warnings0；ff5599关浏览器unified1617/PID36116，1771bb有意Ctrl-C预览49377/5185，f9ee0c确认PID和监听都不存在，无待poll。67f5a9仓库PRIVATE，持续提交push不公开。没有模型/optimizer/GPU/新代理/论文或Datawhale通读；B12全训/C1446请求不默认执行。全书其余范围保持，历史后缀12558B固定，课程加前缀、日志仅追加。
+>
+
+
 > **最新续作定位（1617六完整题解）**：2026-10-19，Goal actual active，父03502519。第9节六题及完整解答完成，涵盖信息损失/重建目标、联合词表、混合监督/mask/cache、遮罩后验/CFG、归约/共享梯度、联合评价/资源恢复。B/C/D完整设计、八节正文和六题都不再列为待写。见research/unified-exercises-acceptance-v1.json与reading/multimodal-unified-intake-v9.md。
 >
 > **真实核查**：预先spec-v1后888d31六组标准库有限枚举/算术首次全过，无模型/optimizer/GPU/DDP/安装。02520a、b577e4、4260e7作者读回全部六题。v1和数值报告原件保留，v2仅三处精确表述；e220ab读回修订及静态v15通过。完整候选176962B/SHAd3d8c1f99ef6ead9f5fd56f4e0726638b7deca07008596be26c270826b101726，8核心节+第9练习节，116小节/310公式/105显示/12表/44来源；题干答案101公式、解答内80。原八节136957正文bytes保持。

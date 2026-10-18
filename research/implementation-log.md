@@ -3004,3 +3004,16 @@ fb3cab核157身份绑定、12输出SHA、36链接、旧B/数据无改动；d94ab
 02520a、b577e4、4260e7从保存文件完整读1—2、3—4、5—6；旧章只复读必要采用段落，无上游新增通读信用。v1与数值报告绑定原件保留，v2仅改三处：logit独立变量假设、箭头信息方向、后验逐事件向量。e220ab读回三处且静态v15通过。候选176962B/SHAd3d8c1f99ef6ead9f5fd56f4e0726638b7deca07008596be26c270826b101726，116小节310公式105显示12表44来源；题干+答案101公式、答案80。六details渲染存在，不当浏览器功能验收；原八节136957正文bytes保留。LabREADME更新真实进度，正文/实验互链仍候选。
 
 3ed15f核五源身份、三处差异、Lab实现/结果未改并确认PRIVATE。开头长目录输出截断未当通读，一次无效补丁上下文及一次JS语法错误均未落盘，纠正后写入；有限算术没有失败。无新论文/Datawhale/独立代理/正式页/build/browser；旧1503–1514独立审阅不重复或扩大。下一步机制交互、全章作者审校、正式1617/Lab113和网站验收；其后证据综合项目、多模态收束、第17编、家族、原文、真实通读与完整首版公开全范围保持。B/C/D设计、八节、六完整题解已写，B12全训/C1446真实模型请求不默认执行。HANDOFF历史后缀固定、课程加前缀、日志仅追加，无待poll进程。清单research/unified-exercises-acceptance-v1.json。
+
+
+## 2026-10-19 — 1617六机制交互与局部浏览器验收
+
+父cabe550e7144248406260f5714acbf9d28f38e62，b63431初始洁净，goal actual active，上轮本轮progress。先multimodal-unified-interactions-spec-v1.md，后六模式Vue/纯计算/锚点数据。采用frontend-design/Playwright，Vue官方useId/computed只选定片段，不增原文通读信用。872820七组计算/编译首轮PASS，覆盖已有六题锚点、独立闭式/集合、概率/空分母/输入拒绝与JSON，旧B/C不重跑，无模型/optimizer/GPU/新依赖。
+
+3ee203创建tmp本地fixture，e6255b预览49377/5185，f5a082隔离浏览器unified1617/PID36116。大快照截断后e81600保存全件并只读控件，9d4d7f/953fa9实际展开动态选择/KV。eceda7功能全过，54ID唯一且0无label/标题关联缺失；六模式改变/端点/复位、缺失计数级联、实际图文配对、KV复制、真实本项目记录clipboard读回/模拟拒绝回退、六题101公式、0pageerror。未读取用户原剪贴板。
+
+visual-v1三浅色布局已过，之后在320宽度找桌面theme switch超时，0958b5保留passed=false；e5e5ce确认mobile navigation。只修检查路径，visual-v2复用前三结果、续暗色/键盘/截图，7bbb3a通过：真实键盘focus-visible2px solid与矩阵scrollLeft40。15长内容图全看过，短视口另核1440/390/320明暗6组；长图不当手机一屏。最后窄KV图自动缩小后用original再看。桌面归约长选项截断，先归档旧27491B组件再仅短文字，70d2ce三宽度限定复核与第16图通过，不重跑全部逻辑。79480b console Errors0/Warnings0。
+
+六标签插于1.6/2.4/5.12/6.7/7.6/7.12后。5c2cc8静态v16通过，候选177280B/SHAe466f1f133a1ffcec530f3c170d67f6a08a1919719267445bb94cb43ebf534ce，116小节310公式105显示12表44来源六details六组件。67f5a9核原164714正文恢复、旧组件身份及唯一标签逆变换、未改纯计算/数据、最终Vue编译。最终组件27481B/SHA8efce1cb27ef11b7eec2a2b9d170c9bccc0c0f40a7ef420f4b18f106c88d4acf。检查脚本首次工具字符串反引号语法错误未落盘，改普通拼接后首轮实际执行通过。
+
+ff5599关闭浏览器，1771bb有意Ctrl-C预览exit1；f9ee0c确认5185无监听且PID36116不存在，无活进程。67f5a9 PRIVATE，授权持续私有commit/push；未公开、无主站注册/正式1617/生产build。本轮无新模型、论文/Datawhale通读或代理。下一步全章作者审校、正式1617/Lab113与网站验收；后续证据综合项目、多模态收束、第17编、家族、原文、真实通读、整书与完整首版公开范围不缩。B/C/D完整设计已写，不默认执行B12/C1446。HANDOFF后缀固定、课程前缀、日志追加。清单research/unified-interactions-acceptance-v1.json。

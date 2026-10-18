@@ -1,0 +1,1177 @@
+### Page
+- Page URL: http://127.0.0.1:5185/
+- Page Title: 沿着图文的表示、计算与评价走一遍 | 统一多模态 · 本地交互
+### Snapshot
+```yaml
+- generic [ref=f1e3]:
+  - link "Skip to content" [ref=f1e4] [cursor=pointer]:
+    - /url: "#VPContent"
+  - banner:
+    - generic:
+      - generic:
+        - generic:
+          - link "统一多模态 · 本地交互" [ref=f1e6] [cursor=pointer]:
+            - /url: /
+          - button "mobile navigation" [ref=f1e9] [cursor=pointer]
+  - button "Return to top" [ref=f1e17] [cursor=pointer]
+  - generic [ref=f1e22]:
+    - main [ref=f1e23]:
+      - generic [ref=f1e25]:
+        - heading [level=1] [ref=f1e26]:
+          - text: 沿着图文的表示、计算与评价走一遍
+          - link "Permalink to “沿着图文的表示、计算与评价走一遍”" [ref=f1e27] [cursor=pointer]:
+            - /url: "#沿着图文的表示、计算与评价走一遍"
+            - text: "#"
+        - paragraph [ref=f1e28]: 六个解析交互与六道完整题解的本地检查页。这里不运行模型。
+        - heading [level=2] [ref=f1e29]:
+          - text: 1. representation
+          - link "Permalink to “1. representation”" [ref=f1e30] [cursor=pointer]:
+            - /url: "#_1-representation"
+            - text: "#"
+        - region [ref=f1e31]:
+          - generic [ref=f1e32]:
+            - generic [ref=f1e33]: 01 / 信息
+            - generic [ref=f1e34]: 解析算例 · 无模型运行
+          - heading "同一个表示，能找回哪一张原图" [level=3] [ref=f1e35]
+          - paragraph [ref=f1e36]: 两张四像素图的平均值都是1。解码器只能看到这个平均值；改变先验与输出策略，分别观察重建误差和原件命中率。
+          - generic [ref=f1e37]:
+            - generic [ref=f1e38]:
+              - text: 原件A的概率 = 75%
+              - slider "原件A的概率 = 75%" [ref=f1e39]: "0.75"
+            - generic [ref=f1e40]:
+              - text: 怎样输出
+              - combobox "怎样输出" [ref=f1e41]:
+                - option "输出条件均值" [selected]
+                - option "总选更常见的原件"
+                - option "按原分布独立抽取"
+          - generic [ref=f1e42]:
+            - figure "原件A · 75%" [ref=f1e43]:
+              - generic "0, 0, 2, 2" [ref=f1e45]:
+                - generic [ref=f1e46]: "0"
+                - generic [ref=f1e47]: "0"
+                - generic [ref=f1e48]: "2"
+                - generic [ref=f1e49]: "2"
+              - generic [ref=f1e50]: 编码后：1
+            - figure "原件B · 25%" [ref=f1e51]:
+              - generic "2, 2, 0, 0" [ref=f1e53]:
+                - generic [ref=f1e54]: "2"
+                - generic [ref=f1e55]: "2"
+                - generic [ref=f1e56]: "0"
+                - generic [ref=f1e57]: "0"
+              - generic [ref=f1e58]: 编码后：1
+            - figure "确定输出" [ref=f1e59]:
+              - generic "0.5, 0.5, 1.5, 1.5" [ref=f1e61]:
+                - generic [ref=f1e62]: "0.5"
+                - generic [ref=f1e63]: "0.5"
+                - generic [ref=f1e64]: "1.5"
+                - generic [ref=f1e65]: "1.5"
+              - generic [ref=f1e66]: 当前展示概率：100%
+          - generic [ref=f1e67]:
+            - generic [ref=f1e68]:
+              - generic [ref=f1e69]: 期望四坐标MSE
+              - strong [ref=f1e70]: "0.75"
+            - generic [ref=f1e71]:
+              - generic [ref=f1e72]: 命中当前原件
+              - strong [ref=f1e73]: 0%
+            - generic [ref=f1e74]:
+              - generic [ref=f1e75]: 回答“有非零像素”
+              - strong [ref=f1e76]: 100%
+          - paragraph [ref=f1e77]: 均值最小化MSE，却可能不是任何一张真实原图。独立抽样保持总体分布，未补回当前原件的身份。此处计算分布与期望，没有真的随机抽图；概率为0的展示对象不会被当前分布产生。
+          - generic [ref=f1e78]:
+            - generic [ref=f1e79]: 显示值经舍入；宽表和记录可横向滚动
+            - button "复位本例" [ref=f1e80] [cursor=pointer]
+            - button "复制当前记录" [ref=f1e81] [cursor=pointer]
+          - status
+          - group [ref=f1e82]:
+            - generic "查看完整输入、结果与来源" [ref=f1e83] [cursor=pointer]
+        - heading [level=2] [ref=f1e84]:
+          - text: 2. vocabulary
+          - link "Permalink to “2. vocabulary”" [ref=f1e85] [cursor=pointer]:
+            - /url: "#_2-vocabulary"
+            - text: "#"
+        - region [ref=f1e86]:
+          - generic [ref=f1e87]:
+            - generic [ref=f1e88]: 02 / 概率
+            - generic [ref=f1e89]: 解析算例 · 无模型运行
+          - heading "先限定图像，概率改变了哪一层" [level=3] [ref=f1e90]
+          - paragraph [ref=f1e91]: 联合表含两项文字和三枚图码。给所有图像logit加同一个数，看看它怎样改变“该不该输出图像”，却不改变图内相对比例。
+          - generic [ref=f1e92]:
+            - generic [ref=f1e93]:
+              - text: 所有图像logit加 0
+              - slider "所有图像logit加 0" [ref=f1e94]: "0"
+            - generic [ref=f1e95]:
+              - text: 目标局部图码
+              - combobox "目标局部图码" [ref=f1e96]:
+                - option "0 → 联合3"
+                - option "1 → 联合4" [selected]
+                - option "2 → 联合2"
+          - generic [ref=f1e97]:
+            - checkbox "只在图码内归一化，排除文字" [ref=f1e98]
+            - text: 只在图码内归一化，排除文字
+          - region "联合词表概率与梯度" [ref=f1e99]:
+            - table [ref=f1e100]:
+              - rowgroup [ref=f1e101]:
+                - row [ref=f1e102]:
+                  - columnheader "联合ID / 含义" [ref=f1e103]
+                  - columnheader "当前概率" [ref=f1e104]
+                  - columnheader "对该logit的梯度" [ref=f1e105]
+              - rowgroup [ref=f1e106]:
+                - row [ref=f1e107]:
+                  - rowheader "0 / 文字：左" [ref=f1e108]
+                  - cell "30%" [ref=f1e109]
+                  - cell "0.3" [ref=f1e113]
+                - row [ref=f1e114]:
+                  - rowheader "1 / 文字：右" [ref=f1e115]
+                  - cell "10%" [ref=f1e116]
+                  - cell "0.1" [ref=f1e120]
+                - row [ref=f1e121]:
+                  - rowheader "2 / 局部图码2" [ref=f1e122]
+                  - cell "20%" [ref=f1e123]
+                  - cell "0.2" [ref=f1e127]
+                - row [ref=f1e128]:
+                  - rowheader "3 / 局部图码0" [ref=f1e129]
+                  - cell "10%" [ref=f1e130]
+                  - cell "0.1" [ref=f1e134]
+                - row [ref=f1e135]:
+                  - rowheader "4 / 局部图码1 ← 目标" [ref=f1e136]
+                  - cell "30%" [ref=f1e137]
+                  - cell "-0.7" [ref=f1e141]
+          - generic [ref=f1e142]:
+            - generic [ref=f1e143]:
+              - generic [ref=f1e144]: 完整表中的图像总概率
+              - strong [ref=f1e145]: 60%
+            - generic [ref=f1e146]:
+              - generic [ref=f1e147]: 当前目标概率
+              - strong [ref=f1e148]: 30%
+            - generic [ref=f1e149]:
+              - generic [ref=f1e150]: 当前交叉熵
+              - strong [ref=f1e151]: "1.203973"
+          - paragraph [ref=f1e152]: 完整CE 1.203973 = 类型项 0.510826 + 图内项 0.693147
+          - paragraph [ref=f1e153]: 联合ID与局部图码须映射；限制候选改变了归一化。梯度针对独立logit变量，不保证一次共享网络参数更新后，每个logit都按相同方向变化。
+          - generic [ref=f1e154]:
+            - generic [ref=f1e155]: 显示值经舍入；宽表和记录可横向滚动
+            - button "复位本例" [ref=f1e156] [cursor=pointer]
+            - button "复制当前记录" [ref=f1e157] [cursor=pointer]
+          - status
+          - group [ref=f1e158]:
+            - generic "查看完整输入、结果与来源" [ref=f1e159] [cursor=pointer]
+        - heading [level=2] [ref=f1e160]:
+          - text: 3. attention
+          - link "Permalink to “3. attention”" [ref=f1e161] [cursor=pointer]:
+            - /url: "#_3-attention"
+            - text: "#"
+        - region [ref=f1e162]:
+          - generic [ref=f1e163]:
+            - generic [ref=f1e164]: 03 / 可见范围
+            - generic [ref=f1e165]: 解析算例 · 无模型运行
+          - heading "一条跨图连边，怎样让后文绕进来" [level=3] [ref=f1e166]
+          - paragraph [ref=f1e167]: A0/A1是第一张图，B0/B1是第二张图。选一行查看它能读哪些位置，再改变未来文字u的数值，检查是否能经第二张图绕回A0。
+          - generic [ref=f1e168]:
+            - generic [ref=f1e169]:
+              - text: 可见范围
+              - combobox "可见范围" [ref=f1e170]:
+                - option "外部因果，同图双向" [selected]
+                - option "全部按因果顺序"
+                - option "故意把两图并成一个块"
+            - generic [ref=f1e171]:
+              - text: 查看查询行
+              - combobox "查看查询行" [ref=f1e172]:
+                - option "0 / BOS"
+                - option "1 / t"
+                - option "2 / BOI"
+                - option "3 / A0" [selected]
+                - option "4 / A1"
+                - option "5 / EOI"
+                - option "6 / u"
+                - option "7 / BOI"
+                - option "8 / B0"
+                - option "9 / B1"
+                - option "10 / EOI"
+                - option "11 / v"
+                - option "12 / EOS"
+            - generic [ref=f1e173]:
+              - text: 后文u的数值 = 7
+              - slider "后文u的数值 = 7" [ref=f1e174]: "7"
+          - region "混合序列允许矩阵" [ref=f1e175]:
+            - table [ref=f1e176]:
+              - rowgroup [ref=f1e177]:
+                - row [ref=f1e178]:
+                  - columnheader "查询↓ / 键→" [ref=f1e179]
+                  - columnheader "0 BOS" [ref=f1e180]: 0BOS
+                  - columnheader "1 t" [ref=f1e181]: 1t
+                  - columnheader "2 BOI" [ref=f1e182]: 2BOI
+                  - columnheader "3 A0" [ref=f1e183]: 3A0
+                  - columnheader "4 A1" [ref=f1e184]: 4A1
+                  - columnheader "5 EOI" [ref=f1e185]: 5EOI
+                  - columnheader "6 u" [ref=f1e186]: 6u
+                  - columnheader "7 BOI" [ref=f1e187]: 7BOI
+                  - columnheader "8 B0" [ref=f1e188]: 8B0
+                  - columnheader "9 B1" [ref=f1e189]: 9B1
+                  - columnheader "10 EOI" [ref=f1e190]: 10EOI
+                  - columnheader "11 v" [ref=f1e191]: 11v
+                  - columnheader "12 EOS" [ref=f1e192]: 12EOS
+              - rowgroup [ref=f1e193]:
+                - row [ref=f1e194]:
+                  - rowheader "0 / BOS" [ref=f1e195]
+                  - cell "1" [ref=f1e196]
+                  - cell "·" [ref=f1e197]
+                  - cell "·" [ref=f1e198]
+                  - cell "·" [ref=f1e199]
+                  - cell "·" [ref=f1e200]
+                  - cell "·" [ref=f1e201]
+                  - cell "·" [ref=f1e202]
+                  - cell "·" [ref=f1e203]
+                  - cell "·" [ref=f1e204]
+                  - cell "·" [ref=f1e205]
+                  - cell "·" [ref=f1e206]
+                  - cell "·" [ref=f1e207]
+                  - cell "·" [ref=f1e208]
+                - row [ref=f1e209]:
+                  - rowheader "1 / t" [ref=f1e210]
+                  - cell "1" [ref=f1e211]
+                  - cell "1" [ref=f1e212]
+                  - cell "·" [ref=f1e213]
+                  - cell "·" [ref=f1e214]
+                  - cell "·" [ref=f1e215]
+                  - cell "·" [ref=f1e216]
+                  - cell "·" [ref=f1e217]
+                  - cell "·" [ref=f1e218]
+                  - cell "·" [ref=f1e219]
+                  - cell "·" [ref=f1e220]
+                  - cell "·" [ref=f1e221]
+                  - cell "·" [ref=f1e222]
+                  - cell "·" [ref=f1e223]
+                - row [ref=f1e224]:
+                  - rowheader "2 / BOI" [ref=f1e225]
+                  - cell "1" [ref=f1e226]
+                  - cell "1" [ref=f1e227]
+                  - cell "1" [ref=f1e228]
+                  - cell "·" [ref=f1e229]
+                  - cell "·" [ref=f1e230]
+                  - cell "·" [ref=f1e231]
+                  - cell "·" [ref=f1e232]
+                  - cell "·" [ref=f1e233]
+                  - cell "·" [ref=f1e234]
+                  - cell "·" [ref=f1e235]
+                  - cell "·" [ref=f1e236]
+                  - cell "·" [ref=f1e237]
+                  - cell "·" [ref=f1e238]
+                - row [ref=f1e239]:
+                  - rowheader "3 / A0" [ref=f1e240]
+                  - cell "1" [ref=f1e241]
+                  - cell "1" [ref=f1e242]
+                  - cell "1" [ref=f1e243]
+                  - cell "1" [ref=f1e244]
+                  - cell "1" [ref=f1e245]
+                  - cell "·" [ref=f1e246]
+                  - cell "·" [ref=f1e247]
+                  - cell "·" [ref=f1e248]
+                  - cell "·" [ref=f1e249]
+                  - cell "·" [ref=f1e250]
+                  - cell "·" [ref=f1e251]
+                  - cell "·" [ref=f1e252]
+                  - cell "·" [ref=f1e253]
+                - row [ref=f1e254]:
+                  - rowheader "4 / A1" [ref=f1e255]
+                  - cell "1" [ref=f1e256]
+                  - cell "1" [ref=f1e257]
+                  - cell "1" [ref=f1e258]
+                  - cell "1" [ref=f1e259]
+                  - cell "1" [ref=f1e260]
+                  - cell "·" [ref=f1e261]
+                  - cell "·" [ref=f1e262]
+                  - cell "·" [ref=f1e263]
+                  - cell "·" [ref=f1e264]
+                  - cell "·" [ref=f1e265]
+                  - cell "·" [ref=f1e266]
+                  - cell "·" [ref=f1e267]
+                  - cell "·" [ref=f1e268]
+                - row [ref=f1e269]:
+                  - rowheader "5 / EOI" [ref=f1e270]
+                  - cell "1" [ref=f1e271]
+                  - cell "1" [ref=f1e272]
+                  - cell "1" [ref=f1e273]
+                  - cell "1" [ref=f1e274]
+                  - cell "1" [ref=f1e275]
+                  - cell "1" [ref=f1e276]
+                  - cell "·" [ref=f1e277]
+                  - cell "·" [ref=f1e278]
+                  - cell "·" [ref=f1e279]
+                  - cell "·" [ref=f1e280]
+                  - cell "·" [ref=f1e281]
+                  - cell "·" [ref=f1e282]
+                  - cell "·" [ref=f1e283]
+                - row [ref=f1e284]:
+                  - rowheader "6 / u" [ref=f1e285]
+                  - cell "1" [ref=f1e286]
+                  - cell "1" [ref=f1e287]
+                  - cell "1" [ref=f1e288]
+                  - cell "1" [ref=f1e289]
+                  - cell "1" [ref=f1e290]
+                  - cell "1" [ref=f1e291]
+                  - cell "1" [ref=f1e292]
+                  - cell "·" [ref=f1e293]
+                  - cell "·" [ref=f1e294]
+                  - cell "·" [ref=f1e295]
+                  - cell "·" [ref=f1e296]
+                  - cell "·" [ref=f1e297]
+                  - cell "·" [ref=f1e298]
+                - row [ref=f1e299]:
+                  - rowheader "7 / BOI" [ref=f1e300]
+                  - cell "1" [ref=f1e301]
+                  - cell "1" [ref=f1e302]
+                  - cell "1" [ref=f1e303]
+                  - cell "1" [ref=f1e304]
+                  - cell "1" [ref=f1e305]
+                  - cell "1" [ref=f1e306]
+                  - cell "1" [ref=f1e307]
+                  - cell "1" [ref=f1e308]
+                  - cell "·" [ref=f1e309]
+                  - cell "·" [ref=f1e310]
+                  - cell "·" [ref=f1e311]
+                  - cell "·" [ref=f1e312]
+                  - cell "·" [ref=f1e313]
+                - row [ref=f1e314]:
+                  - rowheader "8 / B0" [ref=f1e315]
+                  - cell "1" [ref=f1e316]
+                  - cell "1" [ref=f1e317]
+                  - cell "1" [ref=f1e318]
+                  - cell "1" [ref=f1e319]
+                  - cell "1" [ref=f1e320]
+                  - cell "1" [ref=f1e321]
+                  - cell "1" [ref=f1e322]
+                  - cell "1" [ref=f1e323]
+                  - cell "1" [ref=f1e324]
+                  - cell "1" [ref=f1e325]
+                  - cell "·" [ref=f1e326]
+                  - cell "·" [ref=f1e327]
+                  - cell "·" [ref=f1e328]
+                - row [ref=f1e329]:
+                  - rowheader "9 / B1" [ref=f1e330]
+                  - cell "1" [ref=f1e331]
+                  - cell "1" [ref=f1e332]
+                  - cell "1" [ref=f1e333]
+                  - cell "1" [ref=f1e334]
+                  - cell "1" [ref=f1e335]
+                  - cell "1" [ref=f1e336]
+                  - cell "1" [ref=f1e337]
+                  - cell "1" [ref=f1e338]
+                  - cell "1" [ref=f1e339]
+                  - cell "1" [ref=f1e340]
+                  - cell "·" [ref=f1e341]
+                  - cell "·" [ref=f1e342]
+                  - cell "·" [ref=f1e343]
+                - row [ref=f1e344]:
+                  - rowheader "10 / EOI" [ref=f1e345]
+                  - cell "1" [ref=f1e346]
+                  - cell "1" [ref=f1e347]
+                  - cell "1" [ref=f1e348]
+                  - cell "1" [ref=f1e349]
+                  - cell "1" [ref=f1e350]
+                  - cell "1" [ref=f1e351]
+                  - cell "1" [ref=f1e352]
+                  - cell "1" [ref=f1e353]
+                  - cell "1" [ref=f1e354]
+                  - cell "1" [ref=f1e355]
+                  - cell "1" [ref=f1e356]
+                  - cell "·" [ref=f1e357]
+                  - cell "·" [ref=f1e358]
+                - row [ref=f1e359]:
+                  - rowheader "11 / v" [ref=f1e360]
+                  - cell "1" [ref=f1e361]
+                  - cell "1" [ref=f1e362]
+                  - cell "1" [ref=f1e363]
+                  - cell "1" [ref=f1e364]
+                  - cell "1" [ref=f1e365]
+                  - cell "1" [ref=f1e366]
+                  - cell "1" [ref=f1e367]
+                  - cell "1" [ref=f1e368]
+                  - cell "1" [ref=f1e369]
+                  - cell "1" [ref=f1e370]
+                  - cell "1" [ref=f1e371]
+                  - cell "1" [ref=f1e372]
+                  - cell "·" [ref=f1e373]
+                - row [ref=f1e374]:
+                  - rowheader "12 / EOS" [ref=f1e375]
+                  - cell "1" [ref=f1e376]
+                  - cell "1" [ref=f1e377]
+                  - cell "1" [ref=f1e378]
+                  - cell "1" [ref=f1e379]
+                  - cell "1" [ref=f1e380]
+                  - cell "1" [ref=f1e381]
+                  - cell "1" [ref=f1e382]
+                  - cell "1" [ref=f1e383]
+                  - cell "1" [ref=f1e384]
+                  - cell "1" [ref=f1e385]
+                  - cell "1" [ref=f1e386]
+                  - cell "1" [ref=f1e387]
+                  - cell "1" [ref=f1e388]
+          - paragraph [ref=f1e389]: 1为允许，·为禁止，+为相对“外部因果、同图双向”多开的非法边。暖色边框标出选中行；表格可用键盘横向滚动。
+          - paragraph [ref=f1e390]: 当前行可读：0/BOS，1/t，2/BOI，3/A0，4/A1
+          - generic [ref=f1e391]:
+            - generic [ref=f1e392]:
+              - generic [ref=f1e393]: 允许格 / 非法新增格
+              - strong [ref=f1e394]: 93 / 0
+            - generic [ref=f1e395]:
+              - generic [ref=f1e396]: 两层后A0的数值
+              - strong [ref=f1e397]: "0"
+            - generic [ref=f1e398]:
+              - generic [ref=f1e399]: u能否经两层传入A0
+              - strong [ref=f1e400]: 不能
+          - paragraph [ref=f1e401]: 每层只对允许位置做均匀平均，初始仅u有数值，其余为0。这是数据依赖算例，不是训练后注意力权重。故意合并两图时，u→B→A形成绕路；u=0时数值恰为0也不能证明没有这条依赖。
+          - generic [ref=f1e402]:
+            - generic [ref=f1e403]: 显示值经舍入；宽表和记录可横向滚动
+            - button "复位本例" [ref=f1e404] [cursor=pointer]
+            - button "复制当前记录" [ref=f1e405] [cursor=pointer]
+          - status
+          - group [ref=f1e406]:
+            - generic "查看完整输入、结果与来源" [ref=f1e407] [cursor=pointer]
+        - heading [level=2] [ref=f1e408]:
+          - text: 4. sampling
+          - link "Permalink to “4. sampling”" [ref=f1e409] [cursor=pointer]:
+            - /url: "#_4-sampling"
+            - text: "#"
+        - region [ref=f1e410]:
+          - generic [ref=f1e411]:
+            - generic [ref=f1e412]: 04 / 采样
+            - generic [ref=f1e413]: 解析算例 · 无模型运行
+          - heading "恢复哪个码，与重新遮哪个位置" [level=3] [ref=f1e414]
+          - paragraph [ref=f1e415]: 真实码A或B可以被遮成M，M以后只留在M。先算“最后看见M时，上一步可能是什么”，再把它与生成时的选码、重遮罩分开。
+          - generic [ref=f1e416]:
+            - generic [ref=f1e417]:
+              - text: 原始A概率
+              - combobox "原始A概率" [ref=f1e418]:
+                - option "0"
+                - option "1/4"
+                - option "1/2"
+                - option "2/3" [selected]
+                - option "1"
+            - generic [ref=f1e419]:
+              - text: 第一步遮罩概率 = 25%
+              - slider "第一步遮罩概率 = 25%" [ref=f1e420]: "0.25"
+            - generic [ref=f1e421]:
+              - text: 第二步遮罩概率
+              - combobox "第二步遮罩概率" [ref=f1e422]:
+                - option "0"
+                - option "1/3"
+                - option "2/3" [selected]
+                - option "1"
+          - paragraph [ref=f1e423]: 两步后为M的概率：75%
+          - region "前一步状态的后验" [ref=f1e424]:
+            - table [ref=f1e425]:
+              - rowgroup [ref=f1e426]:
+                - row [ref=f1e427]:
+                  - columnheader "已知条件" [ref=f1e428]
+                  - columnheader "上一步A" [ref=f1e429]
+                  - columnheader "上一步B" [ref=f1e430]
+                  - columnheader "上一步M" [ref=f1e431]
+              - rowgroup [ref=f1e432]:
+                - row [ref=f1e433]:
+                  - rowheader "只知道最后是M" [ref=f1e434]
+                  - cell "44.44%" [ref=f1e435]
+                  - cell "22.22%" [ref=f1e436]
+                  - cell "33.33%" [ref=f1e437]
+                - row [ref=f1e438]:
+                  - rowheader "还知道原件是A" [ref=f1e439]
+                  - cell "66.67%" [ref=f1e440]
+                  - cell "0%" [ref=f1e441]
+                  - cell "33.33%" [ref=f1e442]
+          - paragraph [ref=f1e443]: 条件事件概率为0时显示“未定义”。原始A概率为0时，不能把“原件是A”的后验硬算成一项观测结果。
+          - heading "四个候选：下一轮重新遮住谁" [level=4] [ref=f1e444]
+          - generic [ref=f1e445]:
+            - generic [ref=f1e446]:
+              - text: 并列处理
+              - combobox "并列处理" [ref=f1e447]:
+                - option "严格低于第二小阈值" [selected]
+                - option "稳定排序，确实取一个"
+            - generic [ref=f1e448]:
+              - checkbox "让前两项置信度并列0.2" [checked] [ref=f1e449]
+              - text: 让前两项置信度并列0.2
+          - generic [ref=f1e450]:
+            - generic [ref=f1e451]:
+              - text: 位置0 · 0.2
+              - generic [ref=f1e452]: A → A
+            - generic [ref=f1e453]:
+              - text: 位置1 · 0.2
+              - generic [ref=f1e454]: B → B
+            - generic [ref=f1e455]:
+              - text: 位置2 · 0.8
+              - generic [ref=f1e456]: A → A
+            - generic [ref=f1e457]:
+              - text: 位置3 · 0.9
+              - generic [ref=f1e458]: B → B
+          - paragraph [ref=f1e459]: 目标重遮1个；实际 0 个。完整候选 [A, B, A, B] 与下轮工作输入分别保存。
+          - heading "另一条自回归路线：CFG与类别温度" [level=4] [ref=f1e460]
+          - paragraph [ref=f1e461]: 固定条件logit为[ln4,0]，无条件为[0,0]；下面直接计算两个类别的概率，没有运行图码模型。
+          - generic [ref=f1e462]:
+            - generic [ref=f1e463]:
+              - text: CFG权重 = 2
+              - slider "CFG权重 = 2" [ref=f1e464]: "2"
+            - generic [ref=f1e465]:
+              - text: 类别温度 = 1
+              - slider "类别温度 = 1" [ref=f1e466]: "1"
+          - generic [ref=f1e467]:
+            - generic [ref=f1e468]:
+              - generic [ref=f1e469]: 类别0概率
+              - strong [ref=f1e470]: 94.12%
+            - generic [ref=f1e471]:
+              - generic [ref=f1e472]: 类别1概率
+              - strong [ref=f1e473]: 5.88%
+          - paragraph [ref=f1e474]: 类别温度改变选哪枚码，重遮罩规则改变哪些位置留待下一轮。稳定取一是明确替代规则，不冒称原严格阈值算法也一定遮一个；前向损坏、后验计算与生成控制也不是同一步操作。
+          - generic [ref=f1e475]:
+            - generic [ref=f1e476]: 显示值经舍入；宽表和记录可横向滚动
+            - button "复位本例" [ref=f1e477] [cursor=pointer]
+            - button "复制当前记录" [ref=f1e478] [cursor=pointer]
+          - status
+          - group [ref=f1e479]:
+            - generic "查看完整输入、结果与来源" [ref=f1e480] [cursor=pointer]
+        - heading [level=2] [ref=f1e481]:
+          - text: 5. reduction
+          - link "Permalink to “5. reduction”" [ref=f1e482] [cursor=pointer]:
+            - /url: "#_5-reduction"
+            - text: "#"
+        - region [ref=f1e483]:
+          - generic [ref=f1e484]:
+            - generic [ref=f1e485]: 05 / 权重
+            - generic [ref=f1e486]: 解析算例 · 无模型运行
+          - heading "两边都取平均，为什么合起来不对" [level=3] [ref=f1e487]
+          - paragraph [ref=f1e488]: 四条目标固定为[2,−1,−1,−1]。每条梯度为2(θ−y)，把样本切成两组，观察哪个平均给每条样本相同权重。
+          - generic [ref=f1e489]:
+            - generic [ref=f1e490]:
+              - text: 共享参数θ = 0.5
+              - slider "共享参数θ = 0.5" [ref=f1e491]: "0.5"
+            - generic [ref=f1e492]:
+              - text: 第一组样本数 = 1
+              - slider "第一组样本数 = 1" [ref=f1e493]: "1"
+            - generic [ref=f1e494]:
+              - text: 怎样归约
+              - combobox "怎样归约" [ref=f1e495]:
+                - option "直接对四样本取平均"
+                - option "错误：本地均值再等rank平均" [selected]
+                - option "按有效量补偿rank平均"
+                - option "同进程micro加权累积"
+          - region "每样本的有效梯度权重" [ref=f1e496]:
+            - table [ref=f1e497]:
+              - rowgroup [ref=f1e498]:
+                - row [ref=f1e499]:
+                  - columnheader "样本 / 目标" [ref=f1e500]
+                  - columnheader "所在组" [ref=f1e501]
+                  - columnheader "单样本梯度" [ref=f1e502]
+                  - columnheader "当前有效权重" [ref=f1e503]
+              - rowgroup [ref=f1e504]:
+                - row [ref=f1e505]:
+                  - rowheader "0 / 2" [ref=f1e506]
+                  - cell "0" [ref=f1e507]
+                  - cell "-3" [ref=f1e508]
+                  - cell "0.5" [ref=f1e509]
+                - row [ref=f1e510]:
+                  - rowheader "1 / -1" [ref=f1e511]
+                  - cell "1" [ref=f1e512]
+                  - cell "3" [ref=f1e513]
+                  - cell "0.16667" [ref=f1e514]
+                - row [ref=f1e515]:
+                  - rowheader "2 / -1" [ref=f1e516]
+                  - cell "1" [ref=f1e517]
+                  - cell "3" [ref=f1e518]
+                  - cell "0.16667" [ref=f1e519]
+                - row [ref=f1e520]:
+                  - rowheader "3 / -1" [ref=f1e521]
+                  - cell "1" [ref=f1e522]
+                  - cell "3" [ref=f1e523]
+                  - cell "0.16667" [ref=f1e524]
+          - generic [ref=f1e525]:
+            - generic [ref=f1e526]:
+              - generic [ref=f1e527]: 当前汇总梯度
+              - strong [ref=f1e528]: "0"
+            - generic [ref=f1e529]:
+              - generic [ref=f1e530]: 正确全局梯度
+              - strong [ref=f1e531]: "1.5"
+            - generic [ref=f1e532]:
+              - generic [ref=f1e533]: 绝对差
+              - strong [ref=f1e534]: "1.5"
+          - paragraph [ref=f1e535]: 本地均值梯度：[-3, 3]补偿rank平均时，本地损失乘 [0.5, 1.5]，随后通信再平均。同进程micro累积乘 [0.25, 0.75]，不再按rank平均。
+          - heading "每步只选一种任务时，还多一个采样概率" [level=4] [ref=f1e536]
+          - generic [ref=f1e537]:
+            - text: 选Q的概率 = 75%
+            - slider "选Q的概率 = 75%" [ref=f1e538]: "0.75"
+          - paragraph [ref=f1e539]: 目标各占一半；选中Q/G后损失应分别乘：0.66667 / 2。
+          - paragraph [ref=f1e540]: 2/2切分时，错误rank均值可能恰好与全局一致；换回1/3才能看见问题。任务权重修正的是期望梯度，不保证有限训练轨迹相同。这里没有执行DDP、梯度通信或参数更新。
+          - generic [ref=f1e541]:
+            - generic [ref=f1e542]: 显示值经舍入；宽表和记录可横向滚动
+            - button "复位本例" [ref=f1e543] [cursor=pointer]
+            - button "复制当前记录" [ref=f1e544] [cursor=pointer]
+          - status
+          - group [ref=f1e545]:
+            - generic "查看完整输入、结果与来源" [ref=f1e546] [cursor=pointer]
+        - heading [level=2] [ref=f1e547]:
+          - text: 6. evaluation
+          - link "Permalink to “6. evaluation”" [ref=f1e548] [cursor=pointer]:
+            - /url: "#_6-evaluation"
+            - text: "#"
+        - region [ref=f1e549]:
+          - generic [ref=f1e550]:
+            - generic [ref=f1e551]: 06 / 评价
+            - generic [ref=f1e552]: 解析算例 · 无模型运行
+          - heading "单项各对一半，组合可能一次也没对" [level=3] [ref=f1e553]
+          - paragraph [ref=f1e554]: 先保留全部96条计划，再逐层查看返回、解析和正确。下面的数由你设定，不是Lab113模型运行成绩。
+          - generic [ref=f1e555]:
+            - generic [ref=f1e556]:
+              - text: 返回文字 = 88
+              - slider "返回文字 = 88" [ref=f1e557]: "88"
+            - generic [ref=f1e558]:
+              - text: 其中可解析 = 80
+              - slider "其中可解析 = 80" [ref=f1e559]: "80"
+            - generic [ref=f1e560]:
+              - text: 其中正确 = 64
+              - slider "其中正确 = 64" [ref=f1e561]: "64"
+          - generic [ref=f1e562]:
+            - generic [ref=f1e563]:
+              - generic [ref=f1e564]: 全96条准确率
+              - strong [ref=f1e565]: 66.67%
+            - generic [ref=f1e566]:
+              - generic [ref=f1e567]: 可解析部分准确率
+              - strong [ref=f1e568]: 80%
+            - generic [ref=f1e569]:
+              - generic [ref=f1e570]: 返回 / 可解析覆盖
+              - strong [ref=f1e571]: 91.67% / 83.33%
+          - paragraph [ref=f1e572]: 缺失 8；返回但不可解析 8；可解析但答错 16。
+          - heading "两条图文：答案要对实际生成的图片负责" [level=4] [ref=f1e573]
+          - generic [ref=f1e574]:
+            - generic [ref=f1e575]:
+              - paragraph [ref=f1e576]: slot A · 要求红色
+              - generic [ref=f1e577]: 蓝色图片
+              - generic [ref=f1e578]:
+                - text: 实际图像颜色
+                - combobox "实际图像颜色" [ref=f1e579]:
+                  - option "红"
+                  - option "蓝" [selected]
+              - generic [ref=f1e580]:
+                - text: 后续问答说
+                - combobox "后续问答说" [ref=f1e581]:
+                  - option "红"
+                  - option "蓝" [selected]
+              - paragraph [ref=f1e582]: 生成条件错 · 依据图片回答对 · 同时失败
+            - generic [ref=f1e583]:
+              - paragraph [ref=f1e584]: slot B · 要求蓝色
+              - generic [ref=f1e585]: 蓝色图片
+              - generic [ref=f1e586]:
+                - text: 实际图像颜色
+                - combobox "实际图像颜色" [ref=f1e587]:
+                  - option "红"
+                  - option "蓝" [selected]
+              - generic [ref=f1e588]:
+                - text: 后续问答说
+                - combobox "后续问答说" [ref=f1e589]:
+                  - option "红" [selected]
+                  - option "蓝"
+              - paragraph [ref=f1e590]: 生成条件对 · 依据图片回答错 · 同时失败
+          - generic [ref=f1e591]:
+            - generic [ref=f1e592]:
+              - generic [ref=f1e593]: 生成 / 视觉问答
+              - strong [ref=f1e594]: 50% / 50%
+            - generic [ref=f1e595]:
+              - generic [ref=f1e596]: 逐slot同时成功
+              - strong [ref=f1e597]: 0%
+            - generic [ref=f1e598]:
+              - generic [ref=f1e599]: 直接相乘两个边缘
+              - strong [ref=f1e600]: 25%
+          - paragraph [ref=f1e601]: 默认两项都对一半，却在不同slot成功，联合为0。图像ref已假定正确；若引用错位，还需要先修正配对，不能只看两个总分。
+          - group [ref=f1e602]:
+            - generic "把同一请求的KV占用算清楚" [ref=f1e603] [cursor=pointer]
+            - option "1"
+            - option "2（CFG）" [selected]
+          - generic [ref=f1e604]:
+            - generic [ref=f1e605]: 显示值经舍入；宽表和记录可横向滚动
+            - button "复位本例" [ref=f1e606] [cursor=pointer]
+            - button "复制当前记录" [ref=f1e607] [cursor=pointer]
+          - status
+          - group [ref=f1e608]:
+            - generic "查看完整输入、结果与来源" [active] [ref=f1e609] [cursor=pointer]
+        - heading [level=2] [ref=f1e610]:
+          - text: 9 六道题，沿着输入、预测和评价走一遍
+          - link "Permalink to “9 六道题，沿着输入、预测和评价走一遍”" [ref=f1e611] [cursor=pointer]:
+            - /url: "#_9-六道题-沿着输入、预测和评价走一遍"
+            - text: "#"
+        - heading [level=3] [ref=f1e612]:
+          - text: 练习1：输出更像原来的分布，为什么仍可能更不像当前原件
+          - link "Permalink to “练习1：输出更像原来的分布，为什么仍可能更不像当前原件”" [ref=f1e613] [cursor=pointer]:
+            - /url: "#练习1-输出更像原来的分布-为什么仍可能更不像当前原件"
+            - text: "#"
+        - paragraph [ref=f1e614]: 为了把信息损失算清楚，先把图片缩成四个灰度数。输入只有两种：
+        - paragraph [ref=f1e615]:
+          - group "公式，较宽时可左右滚动" [ref=f1e616]:
+            - generic [ref=f1e617]:
+              - math [ref=f1e619]:
+                - generic [ref=f1e621]:
+                  - generic [ref=f1e622]:
+                    - generic [ref=f1e623]: x
+                    - generic [ref=f1e624]: A
+                  - generic [ref=f1e625]: =
+                  - generic [ref=f1e626]: (
+                  - generic [ref=f1e627]: "0"
+                  - generic [ref=f1e628]: ","
+                  - generic [ref=f1e629]: "0"
+                  - generic [ref=f1e630]: ","
+                  - generic [ref=f1e631]: "2"
+                  - generic [ref=f1e632]: ","
+                  - generic [ref=f1e633]: "2"
+                  - generic [ref=f1e634]: )
+                  - generic [ref=f1e635]: ","
+                  - generic [ref=f1e636]:
+                    - generic [ref=f1e637]: x
+                    - generic [ref=f1e638]: B
+                  - generic [ref=f1e639]: =
+                  - generic [ref=f1e640]: (
+                  - generic [ref=f1e641]: "2"
+                  - generic [ref=f1e642]: ","
+                  - generic [ref=f1e643]: "2"
+                  - generic [ref=f1e644]: ","
+                  - generic [ref=f1e645]: "0"
+                  - generic [ref=f1e646]: ","
+                  - generic [ref=f1e647]: "0"
+                  - generic [ref=f1e648]: )
+                  - generic [ref=f1e649]: ","
+              - generic [aria-hidden] [ref=f1e650]:
+                - generic [ref=f1e651]:
+                  - generic [ref=f1e652]:
+                    - text: x
+                    - generic [ref=f1e653]: A
+                  - text: =
+                - generic [ref=f1e661]:
+                  - text: (0, 0, 2, 2),
+                  - generic [ref=f1e662]:
+                    - text: x
+                    - generic [ref=f1e663]: B
+                  - text: =
+                - generic [ref=f1e671]: (2, 2, 0, 0),
+        - paragraph [ref=f1e672]: 出现概率分别为3/4与1/4。编码器只保留四个数的平均值，所以两种输入的表示都是1。下游程序只能看到这个表示，不能看到原件编号；程序自己抽取的随机数与当前原件独立。
+        - list [ref=f1e673]:
+          - listitem [ref=f1e674]: 如果问题是“图中是否存在非零像素”，只看表示能否总答对？如果任务改成恢复当前四个数，能否总做对？
+          - listitem [ref=f1e675]:
+            - text: 用四个坐标的平均平方误差评价重建。求最好的确定输出及其期望误差，再比较“总输出
+            - generic [ref=f1e676]:
+              - math [ref=f1e678]:
+                - generic [ref=f1e681]:
+                  - generic [ref=f1e682]: x
+                  - generic [ref=f1e683]: A
+              - generic [ref=f1e686]:
+                - text: x
+                - generic [ref=f1e687]: A
+            - text: ”的误差。
+          - listitem [ref=f1e695]:
+            - text: 一个生成器以3/4概率输出
+            - generic [ref=f1e696]:
+              - math [ref=f1e698]:
+                - generic [ref=f1e701]:
+                  - generic [ref=f1e702]: x
+                  - generic [ref=f1e703]: A
+              - generic [ref=f1e706]:
+                - text: x
+                - generic [ref=f1e707]: A
+            - text: 、以1/4概率输出
+            - generic [ref=f1e715]:
+              - math [ref=f1e717]:
+                - generic [ref=f1e720]:
+                  - generic [ref=f1e721]: x
+                  - generic [ref=f1e722]: B
+              - generic [ref=f1e725]:
+                - text: x
+                - generic [ref=f1e726]: B
+            - text: 。它的输出分布与原图分布相同，期望重建误差和命中当前原件的概率分别是多少？
+          - listitem [ref=f1e734]: 如果评价标准改成“必须一模一样地找回原件”，最佳确定策略是什么？它为什么与第2问不同？
+        - group [ref=f1e735]:
+          - generic "展开完整解答" [ref=f1e736] [cursor=pointer]
+        - heading [level=3] [ref=f1e737]:
+          - text: 练习2：先限定“只能画图”，会不会改变同一个目标的损失
+          - link "Permalink to “练习2：先限定“只能画图”，会不会改变同一个目标的损失”" [ref=f1e738] [cursor=pointer]:
+            - /url: "#练习2-先限定-只能画图-会不会改变同一个目标的损失"
+            - text: "#"
+        - paragraph [ref=f1e739]: 一个原创小模型有五个联合词表项。为突出编号需要映射，局部图码故意没有按联合编号排序：
+        - table [ref=f1e740]:
+          - rowgroup [ref=f1e741]:
+            - row [ref=f1e742]:
+              - columnheader "联合编号" [ref=f1e743]
+              - columnheader "含义" [ref=f1e744]
+              - columnheader [ref=f1e745]:
+                - generic [ref=f1e746]:
+                  - math [ref=f1e748]:
+                    - generic [ref=f1e750]:
+                      - generic [ref=f1e751]: exp
+                      - generic: ⁡
+                      - generic [ref=f1e752]: (
+                      - generic [ref=f1e753]: logit
+                      - generic [ref=f1e754]: )
+                  - generic [ref=f1e756]:
+                    - text: exp(
+                    - generic [ref=f1e757]: logit
+                    - text: )
+          - rowgroup [ref=f1e758]:
+            - row [ref=f1e759]:
+              - cell "0" [ref=f1e760]
+              - cell "文字“左”" [ref=f1e761]
+              - cell "3" [ref=f1e762]
+            - row [ref=f1e763]:
+              - cell "1" [ref=f1e764]
+              - cell "文字“右”" [ref=f1e765]
+              - cell "1" [ref=f1e766]
+            - row [ref=f1e767]:
+              - cell "2" [ref=f1e768]
+              - cell "局部图码2" [ref=f1e769]
+              - cell "2" [ref=f1e770]
+            - row [ref=f1e771]:
+              - cell "3" [ref=f1e772]
+              - cell "局部图码0" [ref=f1e773]
+              - cell "1" [ref=f1e774]
+            - row [ref=f1e775]:
+              - cell "4" [ref=f1e776]
+              - cell "局部图码1" [ref=f1e777]
+              - cell "3" [ref=f1e778]
+        - paragraph [ref=f1e779]: 目标是局部图码1。所有对数均为自然对数。
+        - list [ref=f1e780]:
+          - listitem [ref=f1e781]: 将目标转换成联合编号。分别计算完整词表中的目标概率、输出属于图像的总概率，以及已知输出属于图像时的目标概率。
+          - listitem [ref=f1e782]: 计算完整交叉熵与只在三个图码中归一化的交叉熵，写出二者的关系。
+          - listitem [ref=f1e783]: 对五个logit分别求梯度，解释为什么限制图码后的损失不再推动文字logit降低。
+          - listitem [ref=f1e784]: 如果生成器已经选到局部图码1，把整数1直接送进语言嵌入表是否正确？共享Transformer是否要求两张嵌入表相同？
+        - group [ref=f1e785]:
+          - generic "展开完整解答" [ref=f1e786] [cursor=pointer]
+        - heading [level=3] [ref=f1e787]:
+          - text: 练习3：两张图片都能内部互看，为什么不能把它们标成同一个块
+          - link "Permalink to “练习3：两张图片都能内部互看，为什么不能把它们标成同一个块”" [ref=f1e788] [cursor=pointer]:
+            - /url: "#练习3-两张图片都能内部互看-为什么不能把它们标成同一个块"
+            - text: "#"
+        - paragraph [ref=f1e789]: 考虑下面一条没有padding、没有跨文档拼接的原创混合序列。A与B分别是一张图片，每张只有两个连续潜位置：
+        - generic [ref=f1e790]:
+          - button "Copy Code" [ref=f1e791] [cursor=pointer]
+          - generic [ref=f1e792]: text
+          - code [ref=f1e794]:
+            - generic [ref=f1e795]: 位置： 0 1 2 3 4 5 6 7 8 9 10 11 12
+            - generic [ref=f1e796]: 输入：BOS t BOI A0 A1 EOI u BOI B0 B1 EOI v EOS
+        - paragraph [ref=f1e797]:
+          - text: 本题允许位置
+          - generic [ref=f1e798]:
+            - math [ref=f1e800]:
+              - generic [ref=f1e801]: i
+            - generic [ref=f1e805]: i
+          - text: 读取
+          - generic [ref=f1e806]:
+            - math [ref=f1e808]:
+              - generic [ref=f1e809]: j
+            - generic [ref=f1e813]: j
+          - text: ，当且仅当
+          - generic [ref=f1e814]:
+            - math [ref=f1e816]:
+              - generic [ref=f1e818]:
+                - generic [ref=f1e819]: j
+                - generic [ref=f1e820]: ≤
+                - generic [ref=f1e821]: i
+            - generic [aria-hidden] [ref=f1e822]:
+              - generic [ref=f1e823]: j ≤
+              - generic [ref=f1e824]: i
+          - text: ，或二者是同一张图片的潜位置。BOI、EOI作为普通边界位置，不属于图像双向块。
+        - paragraph [ref=f1e825]: 同时自行规定监督合同：文字头在位置0、1、5、6、10、11分别预测t、BOI、u、BOI、v、EOS；四个图像位置原位预测噪声；两个BOI输入和最后的EOS输入不计损失。EOI由生成控制流程插入，不另设预测EOI的目标。这是本题的明确设计，不补写论文未公开的训练细节。
+        - list [ref=f1e826]:
+          - listitem [ref=f1e827]: 写出位置3、6、8各自可读的键集合，并计算13×13允许矩阵中共有多少格为1。
+          - listitem [ref=f1e828]: 若错误地允许任意两个图像潜位置互看，会多开放哪些格？说明第一张图怎样在两层计算中读到未来文字u。
+          - listitem [ref=f1e829]:
+            - text: 对A给定
+            - generic [ref=f1e830]:
+              - math [ref=f1e832]:
+                - generic [ref=f1e834]:
+                  - generic [ref=f1e835]: x
+                  - generic [ref=f1e836]: =
+                  - generic [ref=f1e837]: (
+                  - generic [ref=f1e838]: "2"
+                  - generic [ref=f1e839]: ","
+                  - generic [ref=f1e840]: −
+                  - generic [ref=f1e841]: "1"
+                  - generic [ref=f1e842]: )
+              - generic [aria-hidden] [ref=f1e843]:
+                - generic [ref=f1e844]: x =
+                - generic [ref=f1e845]: (2, −1)
+            - text: 、
+            - generic [ref=f1e846]:
+              - math [ref=f1e848]:
+                - generic [ref=f1e850]:
+                  - generic [ref=f1e851]: ϵ
+                  - generic [ref=f1e852]: =
+                  - generic [ref=f1e853]: (
+                  - generic [ref=f1e854]: −
+                  - generic [ref=f1e855]: "1"
+                  - generic [ref=f1e856]: ","
+                  - generic [ref=f1e857]: "2"
+                  - generic [ref=f1e858]: )
+              - generic [aria-hidden] [ref=f1e859]:
+                - generic [ref=f1e860]: ϵ =
+                - generic [ref=f1e861]: (−1, 2)
+            - text: ，并令
+            - generic [ref=f1e862]:
+              - math [ref=f1e864]:
+                - generic [ref=f1e866]:
+                  - generic [ref=f1e867]: z
+                  - generic [ref=f1e868]: =
+                  - generic [ref=f1e869]: (
+                  - generic [ref=f1e870]: "4"
+                  - generic [ref=f1e871]: /
+                  - generic [ref=f1e872]: "5"
+                  - generic [ref=f1e873]: )
+                  - generic [ref=f1e874]: x
+                  - generic [ref=f1e875]: +
+                  - generic [ref=f1e876]: (
+                  - generic [ref=f1e877]: "3"
+                  - generic [ref=f1e878]: /
+                  - generic [ref=f1e879]: "5"
+                  - generic [ref=f1e880]: )
+                  - generic [ref=f1e881]: ϵ
+              - generic [aria-hidden] [ref=f1e882]:
+                - generic [ref=f1e883]: z =
+                - generic [ref=f1e884]: (4/5)x +
+                - generic [ref=f1e885]: (3/5)ϵ
+            - text: 。求两个带噪值，写清两个噪声监督目标的所在位置，并用正确预测恢复
+            - generic [ref=f1e886]:
+              - math [ref=f1e888]:
+                - generic [ref=f1e889]: x
+              - generic [ref=f1e893]: x
+            - text: 。
+          - listitem [ref=f1e894]: 去噪时A的数值或时间条件改变了，哪些缓存可能继续使用，哪些必须重算？为什么不能把每轮A追加成一张新图片？
+        - group [ref=f1e895]:
+          - generic "展开完整解答" [ref=f1e896] [cursor=pointer]
+        - heading [level=3] [ref=f1e897]:
+          - text: 练习4：遮住一枚图码以后，反向推断为什么还需要原图条件
+          - link "Permalink to “练习4：遮住一枚图码以后，反向推断为什么还需要原图条件”" [ref=f1e898] [cursor=pointer]:
+            - /url: "#练习4-遮住一枚图码以后-反向推断为什么还需要原图条件"
+            - text: "#"
+        - paragraph [ref=f1e899]: 用A、B表示两种真实图码，M表示MASK。原始码为A的概率2/3，为B的概率1/3。第一步以1/4概率把真实码变成M，第二步以2/3概率把仍可见的真实码变成M；已经是M的状态继续为M，不发生A与B之间的直接替换。
+        - list [ref=f1e900]:
+          - listitem [ref=f1e901]: 求两步后为M的概率。已知原码为A且两步后为M时，第一步为A或M的后验概率分别是多少？
+          - listitem [ref=f1e902]: 如果只知道两步后为M，不知道原码，第一步为A、B、M的后验又是多少？为什么不能从“前向是马尔可夫过程”推得原码条件可以删除？
+          - listitem [ref=f1e903]: 四个图像位置的候选置信度为[0.2,0.2,0.8,0.9]。某重遮罩规则把第二小值作为阈值，只遮住严格低于阈值的位置，目标是遮一个。它实际遮几个？怎样定义一个确实遮一个的替代规则，并说明这是否仍是原规则？
+          - listitem [ref=f1e904]:
+            - text: 另一条自回归生成路线使用条件logit
+            - generic [ref=f1e905]:
+              - math [ref=f1e907]:
+                - generic [ref=f1e909]:
+                  - generic [ref=f1e910]: (
+                  - generic [ref=f1e911]: log
+                  - generic: ⁡
+                  - generic [ref=f1e912]: "4"
+                  - generic [ref=f1e913]: ","
+                  - generic [ref=f1e914]: "0"
+                  - generic [ref=f1e915]: )
+              - generic [ref=f1e917]:
+                - text: (
+                - generic [ref=f1e918]: log
+                - text: 4, 0)
+            - text: 、无条件logit
+            - generic [ref=f1e919]:
+              - math [ref=f1e921]:
+                - generic [ref=f1e923]:
+                  - generic [ref=f1e924]: (
+                  - generic [ref=f1e925]: "0"
+                  - generic [ref=f1e926]: ","
+                  - generic [ref=f1e927]: "0"
+                  - generic [ref=f1e928]: )
+              - generic [ref=f1e930]: (0, 0)
+            - text: ，按
+            - generic [ref=f1e931]:
+              - math [ref=f1e933]:
+                - generic [ref=f1e935]:
+                  - generic [ref=f1e936]: z
+                  - generic [ref=f1e937]: =
+                  - generic [ref=f1e938]:
+                    - generic [ref=f1e939]: z
+                    - generic [ref=f1e940]: u
+                  - generic [ref=f1e941]: +
+                  - generic [ref=f1e942]: w
+                  - generic [ref=f1e943]: (
+                  - generic [ref=f1e944]:
+                    - generic [ref=f1e945]: z
+                    - generic [ref=f1e946]: c
+                  - generic [ref=f1e947]: −
+                  - generic [ref=f1e948]:
+                    - generic [ref=f1e949]: z
+                    - generic [ref=f1e950]: u
+                  - generic [ref=f1e951]: )
+              - generic [aria-hidden] [ref=f1e952]:
+                - generic [ref=f1e953]: z =
+                - generic [ref=f1e954]:
+                  - generic [ref=f1e955]:
+                    - text: z
+                    - generic [ref=f1e956]: u
+                  - text: +
+                - generic [ref=f1e964]:
+                  - text: w(
+                  - generic [ref=f1e965]:
+                    - text: z
+                    - generic [ref=f1e966]: c
+                  - text: −
+                - generic [ref=f1e974]:
+                  - generic [ref=f1e975]:
+                    - text: z
+                    - generic [ref=f1e976]: u
+                  - text: )
+            - text: 做CFG。求
+            - generic [ref=f1e984]:
+              - math [ref=f1e986]:
+                - generic [ref=f1e988]:
+                  - generic [ref=f1e989]: w
+                  - generic [ref=f1e990]: =
+                  - generic [ref=f1e991]: "2"
+              - generic [aria-hidden] [ref=f1e992]:
+                - generic [ref=f1e993]: w =
+                - generic [ref=f1e994]: "2"
+            - text: 时温度1与温度2的两个类别概率；这是否等同于提高重遮罩排序的随机温度？
+        - group [ref=f1e995]:
+          - generic "展开完整解答" [ref=f1e996] [cursor=pointer]
+        - heading [level=3] [ref=f1e997]:
+          - text: 练习5：两个进程都算了平均，为什么合起来可能不是全局平均
+          - link "Permalink to “练习5：两个进程都算了平均，为什么合起来可能不是全局平均”" [ref=f1e998] [cursor=pointer]:
+            - /url: "#练习5-两个进程都算了平均-为什么合起来可能不是全局平均"
+            - text: "#"
+        - paragraph [ref=f1e999]:
+          - text: 一个共享标量参数为
+          - generic [ref=f1e1000]:
+            - math [ref=f1e1002]:
+              - generic [ref=f1e1004]:
+                - generic [ref=f1e1005]: θ
+                - generic [ref=f1e1006]: =
+                - generic [ref=f1e1007]: "1"
+                - generic [ref=f1e1008]: /
+                - generic [ref=f1e1009]: "2"
+            - generic [aria-hidden] [ref=f1e1010]:
+              - generic [ref=f1e1011]: θ =
+              - generic [ref=f1e1012]: 1/2
+          - text: ，四条样本的目标为[2,−1,−1,−1]，单样本损失为
+          - generic [ref=f1e1013]:
+            - math [ref=f1e1015]:
+              - generic [ref=f1e1017]:
+                - generic [ref=f1e1018]: (
+                - generic [ref=f1e1019]: θ
+                - generic [ref=f1e1020]: −
+                - generic [ref=f1e1021]: "y"
+                - generic [ref=f1e1022]:
+                  - generic [ref=f1e1023]: )
+                  - generic [ref=f1e1024]: "2"
+            - generic [aria-hidden] [ref=f1e1025]:
+              - generic [ref=f1e1026]: (θ −
+              - generic [ref=f1e1027]:
+                - text: "y"
+                - generic [ref=f1e1028]:
+                  - text: )
+                  - generic [ref=f1e1029]: "2"
+          - text: 。rank0得到第一条，rank1得到后三条；假设通信过程把两个rank的梯度等权平均。
+        - list [ref=f1e1034]:
+          - listitem [ref=f1e1035]: 求正确的四样本平均梯度，以及“每rank先取本地均值再等权平均”的梯度。怎样修正本地系数？如果它们是同一进程内的两个microbatch，系数又是多少？
+          - listitem [ref=f1e1036]: 另有两张图片，逐坐标平方误差分别为[1,9]与[4,4,4,4,4,4]。每图先平均再平均，与八个坐标直接平均，分别是多少？哪一个符合“每张图总权重相同”？
+          - listitem [ref=f1e1037]:
+            - text: 每步随机选一个任务，Q被选中概率3/4、G概率1/4。目标希望是
+            - generic [ref=f1e1038]:
+              - math [ref=f1e1040]:
+                - generic [ref=f1e1042]:
+                  - generic [ref=f1e1043]: J
+                  - generic [ref=f1e1044]: =
+                  - generic [ref=f1e1045]: (
+                  - generic [ref=f1e1046]:
+                    - generic [ref=f1e1047]: L
+                    - generic [ref=f1e1048]: Q
+                  - generic [ref=f1e1049]: +
+                  - generic [ref=f1e1050]:
+                    - generic [ref=f1e1051]: L
+                    - generic [ref=f1e1052]: G
+                  - generic [ref=f1e1053]: )
+                  - generic [ref=f1e1054]: /
+                  - generic [ref=f1e1055]: "2"
+              - generic [aria-hidden] [ref=f1e1056]:
+                - generic [ref=f1e1057]: J =
+                - generic [ref=f1e1058]:
+                  - text: (
+                  - generic [ref=f1e1059]:
+                    - text: L
+                    - generic [ref=f1e1060]: Q
+                  - text: +
+                - generic [ref=f1e1068]:
+                  - generic [ref=f1e1069]:
+                    - text: L
+                    - generic [ref=f1e1070]: G
+                  - text: )/2
+            - text: ，各任务内部已正确求均值。分别应乘什么系数？
+          - listitem [ref=f1e1078]:
+            - text: 若在当前参数处，两个任务的二维梯度为
+            - generic [ref=f1e1079]:
+              - math [ref=f1e1081]:
+                - generic [ref=f1e1083]:
+                  - generic [ref=f1e1084]:
+                    - generic [ref=f1e1085]: g
+                    - generic [ref=f1e1086]: Q
+                  - generic [ref=f1e1087]: =
+                  - generic [ref=f1e1088]: (
+                  - generic [ref=f1e1089]: "1"
+                  - generic [ref=f1e1090]: ","
+                  - generic [ref=f1e1091]: "0"
+                  - generic [ref=f1e1092]: )
+              - generic [aria-hidden] [ref=f1e1093]:
+                - generic [ref=f1e1094]:
+                  - generic [ref=f1e1095]:
+                    - text: g
+                    - generic [ref=f1e1096]: Q
+                  - text: =
+                - generic [ref=f1e1104]: (1, 0)
+            - text: 、
+            - generic [ref=f1e1105]:
+              - math [ref=f1e1107]:
+                - generic [ref=f1e1109]:
+                  - generic [ref=f1e1110]:
+                    - generic [ref=f1e1111]: g
+                    - generic [ref=f1e1112]: G
+                  - generic [ref=f1e1113]: =
+                  - generic [ref=f1e1114]: (
+                  - generic [ref=f1e1115]: −
+                  - generic [ref=f1e1116]: "2"
+                  - generic [ref=f1e1117]: ","
+                  - generic [ref=f1e1118]: "1"
+                  - generic [ref=f1e1119]: )
+              - generic [aria-hidden] [ref=f1e1120]:
+                - generic [ref=f1e1121]:
+                  - generic [ref=f1e1122]:
+                    - text: g
+                    - generic [ref=f1e1123]: G
+                  - text: =
+                - generic [ref=f1e1131]: (−2, 1)
+            - text: ，取等任务平均后做一次步长0.1的SGD更新。两个任务损失的一阶变化各是多少？总目标下降是否保证每个任务都下降？
+        - group [ref=f1e1132]:
+          - generic "展开完整解答" [ref=f1e1133] [cursor=pointer]
+        - heading [level=3] [ref=f1e1134]:
+          - text: 练习6：每项看起来都不错，为什么组合成功率仍可能为零
+          - link "Permalink to “练习6：每项看起来都不错，为什么组合成功率仍可能为零”" [ref=f1e1135] [cursor=pointer]:
+            - /url: "#练习6-每项看起来都不错-为什么组合成功率仍可能为零"
+            - text: "#"
+        - paragraph [ref=f1e1136]: 下面各表都是为计算设计的假设记录，不是Lab113实跑结果。
+        - paragraph [ref=f1e1137]: 一组Q预定96条，返回文字88条，其中80条能按预定枚举解析，64条回答正确。另有两份R结果：甲完成96个格式有效重建，条件平均MSE为12；乙只有24个有效重建，其条件平均MSE为1，其余72个失败或缺失。
+        - paragraph [ref=f1e1138]: 两条混合输出已经确认图像ref正确，除颜色之外的条件都合格：
+        - table [ref=f1e1139]:
+          - rowgroup [ref=f1e1140]:
+            - row [ref=f1e1141]:
+              - columnheader "图像slot" [ref=f1e1142]
+              - columnheader "要求生成的颜色" [ref=f1e1143]
+              - columnheader "实际图片颜色" [ref=f1e1144]
+              - columnheader "后续问答说出的颜色" [ref=f1e1145]
+          - rowgroup [ref=f1e1146]:
+            - row [ref=f1e1147]:
+              - cell "A" [ref=f1e1148]
+              - cell "红" [ref=f1e1149]
+              - cell "蓝" [ref=f1e1150]
+              - cell "蓝" [ref=f1e1151]
+            - row [ref=f1e1152]:
+              - cell "B" [ref=f1e1153]
+              - cell "蓝" [ref=f1e1154]
+              - cell "蓝" [ref=f1e1155]
+              - cell "红" [ref=f1e1156]
+        - list [ref=f1e1157]:
+          - listitem [ref=f1e1158]: 计算Q的返回覆盖率、可解析覆盖率、全请求准确率与可解析条件准确率。为什么不能只报告最后一个数？
+          - listitem [ref=f1e1159]: 按Lab113的完整R覆盖选点资格，甲乙谁能进入后续排序？能否仅凭乙的MSE更小就说它重建得更好？
+          - listitem [ref=f1e1160]: 计算两条混合输出中的生成条件成功率、按实际图像计算的问答正确率，以及两者同时成功的比例。能否把前两个比例相乘得到第三个？
+          - listitem [ref=f1e1161]: C主计划有96图、每图4问、每问3条件；生成24条件、4种子、2个CFG设置；codec_R每图一次。算出请求总数。分给两worker各720条后，一边718成功、1错误、1缺失，另一边720成功，最终分母应是多少？
+          - listitem [ref=f1e1162]: 做一个明确的KV账：24层、16个KV头、每头128维、bf16每数2字节、CFG两分支，假定缓存已经包含40个提示位置与576个图码位置。缓存有多少字节和MiB？复制到两张卡独立推理，单卡是否减半？这份记录是否足以承诺显存或精确恢复生成？
+        - group [ref=f1e1163]:
+          - generic "展开完整解答" [ref=f1e1164] [cursor=pointer]
+    - contentinfo
+```
