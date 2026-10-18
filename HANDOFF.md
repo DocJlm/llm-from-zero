@@ -1,5 +1,17 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（1618前三节与Lab114定位层）**：2026-10-19，Goal active，父f953826d。1617正式验收已闭合，继续原批准可回看图像/声音证据综合项目，顺延为1618/Lab114。新候选必须使用research/reading/multimodal-evidence-assistant-course-candidate.md，新完整设计为multimodal-evidence-assistant-intake-design-v1.md；不含assistant的同名文件属于旧1607，已逐字节恢复，不能覆盖。
+>
+> **本批真实成果**：新候选23911B/SHA55fc5390d7c992686197b8e7a5ef558d89a596d94bc50373e7245e2a149849b4，三节28小节/57公式/19显示/4来源/4图，作者完整分段读回，ff6a24静态v2通过。Lab114先合同后实现，7d17d5四资产十视图，3bdd32首次49检查通过；13c019只读CLI另12检查通过。位置有效仍unreviewed，错列/原件/时间/版本边界均保留。仅4张图实际看，合成音非人声且未播放，无OCR/ASR或模型质量。
+>
+> **命名事故已恢复**：7bf5cd发现同名旧研究稿被覆盖，3a1a0b确认属1607，c7377a恢复旧候选65950B/647c8af3与旧设计10882B/202f8a91，新1618移到assistant路径且内容SHA不变。静态v1旧路径作为历史保留，v2指新路径；冻结合同旧设计指针用CONTRACT_PATH_CLARIFICATION_V1.md纠正。旧正式页/实验/研究稿最终无改动。详见reading/multimodal-evidence-locator-runtime-v1.md、intake-v1.md与research/evidence-locator-acceptance-v1.json。
+>
+> **直接继续**：第4节模型实际输入、媒体槽/派生OCR-ASR/材料包/预算，接候选机械核查与人工审核、版本/权限/保存回执、本地助手实际接入；完整B/C/D实验、后半章、六题/交互、正式1618与网站验收。Lab96仍是文本接口，不能把图片路径塞quote或仅文字桥接当完整多模态支持。前三节/A不重做，也不等于完整项目。后续多模态收束、第17编、家族、原文、Datawhale、全书验收/最终公开范围保持。
+>
+> **边界与状态**：上轮本轮均progress，7bf5cd PRIVATE，持续私有commit/push。没有新模型/optimizer/GPU/DDP/权重/项目依赖/独立代理/论文或Datawhale通读；四文档只记指定部分阅读。无活进程或待poll。正式仍244+7，无本批build/browser/正式1618。历史后缀12558B固定、课程前缀、日志追加，完整首版前不公开。
+>
+
+
 > **最新续作定位（1617与Lab113正式接入已验收）**：2026-10-19，Goal active，父b1bd7e03。全章第1—9节作者逐段审校、六完整题解、六交互与完整B/C/D设计已接入正式网站源码。主站244内容+7导航。正式1617为178055B/SHA7c7d1613687e76354961fab71856582ec0895aa0be0c0383b57a4ba56e9ef996，116源小节/312公式/105显示/12表/44来源；Lab八节十一命令块。详见research/unified-formal-acceptance-v1.json与reading/multimodal-unified-intake-v11.md。
 >
 > **真实修复与网站检查**：145项测试全过；首轮build成功但浏览器原始JSON因Node/Chrome末位精度不同发生水合错误，旧组件与失败保留。仅改为mounted后显示完整精度，v2静态与生产build成功199.7615秒。最终组件27771B/SHA8dae42b10b4c6ea1ab4105ce83f0d1244d4b79741c82bd43950cdf82437dfd48。生产浏览器公式/六交互、正文搜索、收藏/20000px书签恢复、阅读设置、前章/实验/目录互链、手机菜单与公式/命令键盘滚动通过，最终错误警告均0。15图实看；旧查询、动画和路由暂态图保存，稳定图替代。检查脚本CRLF比较与顶部控件超时只限定补验，原失败不改。
