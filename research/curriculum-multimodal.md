@@ -1,5 +1,19 @@
 # 第十六编：从可追溯的感知输入到多模态模型
 
+> **最新续作定位（1618持久同库后端与第6节）**：2026-10-19，Goal active，父1ebffc0c。正文仍用research/reading/multimodal-evidence-assistant-course-candidate.md；旧五节保持，新增第6节14小节，现53876B/SHA79e4eaddaeb4cbb542b95d806090fe74d0377699237cd510007650f6da8ccb26，六节62小节/73公式/26显示/8来源/4图。8497f1作者完整读新节，f98e43严格静态v4通过。旧1607同名研究稿未改。
+>
+> **真实同库实现**：Lab114复用未改Lab96 Store/jsonio写锁/事务/snapshot，媒体字节、当前状态、候选、人工审核、笔记修订与回执进入同一app.sqlite3的三扩展表，旧任务/actor/全局写审核开关实际生效。packet_v3只抽字节读取接口。当前workspace_cli_v2.py/workspace_v2.py；v1与首次结果保留。持久后端和第6节不要再列待首次制作，但新版UI/独立发行仍待。
+>
+> **实际检查**：38f007首轮42项含真实提交前退出73回滚、提交后退出74笔记/回执保留且原ID重试仍修订1、旧新写者锁、COMMIT busy回滚、撤权/换版/破坏副本。f18524补14项核旧表记录一致、审核覆盖、坏UTF-8及媒体/owner。v2补当前阶段投影和读ID类型，aff51c限定10项通过；581755十二独立CLI演示走完prepare/作者候选/审核/保存/重开/媒体。均无模型或人工外部代理判读信用。110538核55首轮产物及源码副本/旧文件身份。
+>
+> **环境与交接**：本批实际Python3.13.7/SQLite3.50.4/Pillow12.0.0/jsonschema4.25.1，旧Lab96发行声明jsonschema4.26.0；3b0724记录差异，未改旧pin或安装新包。SOURCE_ENVIRONMENT_V1与requirements-source-v1界定源码验证，不能当安装版验收。详见reading/multimodal-evidence-assistant-state-v1.md、assistant-intake-v3.md和research/evidence-assistant-state-acceptance-v1.json。
+>
+> **直接继续**：B原创讲解素材与真实模型适配、完整D资源/多GPU设计及第7—8节；接新版Vue界面、统一依赖/脱离源码安装、六题与交互、全章审校/正式1618/网站验收。不能把源码CLI当完整应用发行，不能仅文字桥接替代直接图像路径。后续多模态收束、第17编、家族、原文、Datawhale、整书验收与完整首版公开全范围保持。
+>
+> **状态**：上轮本轮progress，110538 PRIVATE，持续私有commit/push、不公开。无模型/ASR/OCR/tokenizer/optimizer/GPU/DDP/新代理/依赖安装/论文或Datawhale通读；只SQLite指定文档段落。68906和8828均终止，无活进程/待poll；站仍244+7，无本批build/browser/正式1618。历史后缀12558B固定、课程前缀、日志追加。
+>
+
+
 > **最新续作定位（1618材料包/候选与第4—5节）**：2026-10-19，Goal active，父d0e4fb6a。新正文仍用research/reading/multimodal-evidence-assistant-course-candidate.md；原前三节保持，新增第4/5各10小节，现41046B/SHAb082a523ec1c2a23ea3b136baed41bbd9e60759c9866e828e6ad328f3f7ec680，五节48小节/71公式/24显示/5来源/4图。5b0b81/09a3cd完整读新两节，7c8a93严格静态v3通过。不要覆盖不含assistant的旧1607研究稿。
 >
 > **真实实现与检查**：Lab114先PACKET_AND_CANDIDATE_V1合同后材料包/候选实现，8aa75f首次42项全过；实际图像载荷、重复slot/顺序、预算整项删后缀、派生文字来源、引用/当前状态均核。5666B PNG→7556字符；双图11332B、备注171B、内部规范对象16095B。合法错列仍unreviewed，备注引用只带parent窗口，非ASR/词时间。原输入/坏件/CLI及57产物保留。

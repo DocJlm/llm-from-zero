@@ -1,0 +1,743 @@
+{
+  "passed": true,
+  "matrix_completed": true,
+  "count": 42,
+  "checks": [
+    {
+      "id": "enable-existing-legacy-task",
+      "passed": true,
+      "actual": {
+        "task": {
+          "schema_version": "lab96.v1",
+          "kind": "task",
+          "task_id": "task-mm",
+          "owner_id": "local-reader",
+          "title": "图像和声音回看",
+          "created_at_us": 1792350609901702
+        },
+        "status": {
+          "namespace": "lab114.mm.v1",
+          "owner_id": "local-reader",
+          "state": {
+            "allowed_assets": [],
+            "current_heads": {},
+            "revision": 0
+          },
+          "legacy_allow_review": true,
+          "legacy_allow_note_write": true
+        }
+      },
+      "expected": null
+    },
+    {
+      "id": "adopt-real-media",
+      "passed": true,
+      "actual": {
+        "namespace": "lab114.mm.v1",
+        "operation_id": "adopt-1",
+        "owner_id": "local-reader",
+        "request_sha256": "44e21e7a03f99e9588e0a09ef96003e9999298c1266b719bb447237ca751f0f8",
+        "action": "adopt_bundle",
+        "task_id": null,
+        "packet_id": null,
+        "result": {
+          "bundle_id": "703d527116d3e3abe834d97eac55f72f0971e6020651b940fdb8fa9fa2e66df2",
+          "state_revision": 1,
+          "assets": 4,
+          "unique_blobs": 11
+        },
+        "outcome": "committed",
+        "created_at_ns": 1792350610670409800,
+        "visibility": "current"
+      },
+      "expected": null
+    },
+    {
+      "id": "adopt-retry-same-receipt",
+      "passed": true,
+      "actual": {
+        "action": "adopt_bundle",
+        "created_at_ns": 1792350610670409800,
+        "namespace": "lab114.mm.v1",
+        "operation_id": "adopt-1",
+        "outcome": "committed",
+        "owner_id": "local-reader",
+        "packet_id": null,
+        "request_sha256": "44e21e7a03f99e9588e0a09ef96003e9999298c1266b719bb447237ca751f0f8",
+        "result": {
+          "assets": 4,
+          "bundle_id": "703d527116d3e3abe834d97eac55f72f0971e6020651b940fdb8fa9fa2e66df2",
+          "state_revision": 1,
+          "unique_blobs": 11
+        },
+        "task_id": null,
+        "visibility": "current"
+      },
+      "expected": null
+    },
+    {
+      "id": "prepare-idempotent",
+      "passed": true,
+      "actual": {
+        "first": {
+          "namespace": "lab114.mm.v1",
+          "operation_id": "prepare-1",
+          "owner_id": "local-reader",
+          "request_sha256": "b7d195a591436a6db2e319c5495238fb093e260d00c2a2843d52f195769ba486",
+          "action": "prepare",
+          "task_id": "task-mm",
+          "packet_id": "af4305fb325eec347758ffe9d16c36b3c877160b75785f398cc9e5afdac32c29",
+          "result": {
+            "attempt_id": "attempt-78cfb27eaabe46cd9f2619588dc2b884",
+            "packet_sha256": "af4305fb325eec347758ffe9d16c36b3c877160b75785f398cc9e5afdac32c29",
+            "state": "prepared"
+          },
+          "outcome": "committed",
+          "created_at_ns": 1792350610835227200,
+          "visibility": "current"
+        },
+        "retry": {
+          "action": "prepare",
+          "created_at_ns": 1792350610835227200,
+          "namespace": "lab114.mm.v1",
+          "operation_id": "prepare-1",
+          "outcome": "committed",
+          "owner_id": "local-reader",
+          "packet_id": "af4305fb325eec347758ffe9d16c36b3c877160b75785f398cc9e5afdac32c29",
+          "request_sha256": "b7d195a591436a6db2e319c5495238fb093e260d00c2a2843d52f195769ba486",
+          "result": {
+            "attempt_id": "attempt-78cfb27eaabe46cd9f2619588dc2b884",
+            "packet_sha256": "af4305fb325eec347758ffe9d16c36b3c877160b75785f398cc9e5afdac32c29",
+            "state": "prepared"
+          },
+          "task_id": "task-mm",
+          "visibility": "current"
+        }
+      },
+      "expected": null
+    },
+    {
+      "id": "prepare-unknown-task",
+      "passed": true,
+      "actual": {
+        "error": "record_missing",
+        "outcome": "not_committed"
+      },
+      "expected": {
+        "error": "record_missing"
+      }
+    },
+    {
+      "id": "ten-views-file-db-equivalent",
+      "passed": true,
+      "actual": [
+        {
+          "view": "page-01-full",
+          "location_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "view": "page-01-context",
+          "location_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "view": "page-01-number",
+          "location_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "view": "page-02-full",
+          "location_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "view": "page-02-context",
+          "location_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "view": "page-02-number",
+          "location_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "view": "audio-01-full",
+          "location_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "view": "audio-01-clip",
+          "location_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "view": "audio-02-full",
+          "location_equal": true,
+          "bytes_equal": true
+        },
+        {
+          "view": "audio-02-clip",
+          "location_equal": true,
+          "bytes_equal": true
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "persist-candidate",
+      "passed": true,
+      "actual": {
+        "namespace": "lab114.mm.v1",
+        "operation_id": "submit-1",
+        "owner_id": "local-reader",
+        "request_sha256": "df578987949c3e1ae289b4dc375c37169b96026d537a7528281ff8e8c4a9df5c",
+        "action": "submit_candidate",
+        "task_id": "task-mm",
+        "packet_id": "af4305fb325eec347758ffe9d16c36b3c877160b75785f398cc9e5afdac32c29",
+        "result": {
+          "attempt_id": "attempt-78cfb27eaabe46cd9f2619588dc2b884",
+          "candidate_sha256": "ce7d7c8859beedd46d7d6fd5de49f9fbb8f31e1a50ca625480db3bda82bdbde6",
+          "mechanical_status": "passed"
+        },
+        "outcome": "committed",
+        "created_at_ns": 1792350611302645300,
+        "visibility": "current"
+      },
+      "expected": null
+    },
+    {
+      "id": "candidate-retry",
+      "passed": true,
+      "actual": {
+        "action": "submit_candidate",
+        "created_at_ns": 1792350611302645300,
+        "namespace": "lab114.mm.v1",
+        "operation_id": "submit-1",
+        "outcome": "committed",
+        "owner_id": "local-reader",
+        "packet_id": "af4305fb325eec347758ffe9d16c36b3c877160b75785f398cc9e5afdac32c29",
+        "request_sha256": "df578987949c3e1ae289b4dc375c37169b96026d537a7528281ff8e8c4a9df5c",
+        "result": {
+          "attempt_id": "attempt-78cfb27eaabe46cd9f2619588dc2b884",
+          "candidate_sha256": "ce7d7c8859beedd46d7d6fd5de49f9fbb8f31e1a50ca625480db3bda82bdbde6",
+          "mechanical_status": "passed"
+        },
+        "task_id": "task-mm",
+        "visibility": "current"
+      },
+      "expected": null
+    },
+    {
+      "id": "one-candidate-per-attempt",
+      "passed": true,
+      "actual": {
+        "error": "attempt_already_answered",
+        "outcome": "not_committed"
+      },
+      "expected": {
+        "error": "attempt_already_answered"
+      }
+    },
+    {
+      "id": "save-unreviewed",
+      "passed": true,
+      "actual": {
+        "namespace": "lab114.mm.v1",
+        "operation_id": "save-1",
+        "owner_id": "local-reader",
+        "request_sha256": "ea5a6122363de71917aed7eb6c91eb26bff97362e3a111e214529519a62a6fbe",
+        "action": "save_note",
+        "task_id": "task-mm",
+        "packet_id": "af4305fb325eec347758ffe9d16c36b3c877160b75785f398cc9e5afdac32c29",
+        "result": {
+          "note_id": "study-note",
+          "revision_id": "note-revision-0374d43123ee4612b2c95b03b97e698f",
+          "revision": 1,
+          "saved_review_state": "unreviewed"
+        },
+        "outcome": "committed",
+        "created_at_ns": 1792350611542358000,
+        "visibility": "current"
+      },
+      "expected": null
+    },
+    {
+      "id": "review-coverage",
+      "passed": true,
+      "actual": {
+        "error": "review_coverage",
+        "outcome": "not_committed"
+      },
+      "expected": {
+        "error": "review_coverage"
+      }
+    },
+    {
+      "id": "review-candidate-binding",
+      "passed": true,
+      "actual": {
+        "error": "candidate_binding",
+        "outcome": "not_committed"
+      },
+      "expected": {
+        "error": "candidate_binding"
+      }
+    },
+    {
+      "id": "explicit-author-review",
+      "passed": true,
+      "actual": {
+        "namespace": "lab114.mm.v1",
+        "operation_id": "review-1",
+        "owner_id": "local-reader",
+        "request_sha256": "b3632a43bec4348e4e814152b9bb8d94416f23c7be5dc90b5ee895bc194242f0",
+        "action": "review",
+        "task_id": "task-mm",
+        "packet_id": "af4305fb325eec347758ffe9d16c36b3c877160b75785f398cc9e5afdac32c29",
+        "result": {
+          "review_id": "review-4564eaaf554a474393ed1407c6b5f3a1",
+          "revision": 1,
+          "overall": "supported"
+        },
+        "outcome": "committed",
+        "created_at_ns": 1792350611833212400,
+        "visibility": "current"
+      },
+      "expected": null
+    },
+    {
+      "id": "later-review-does-not-rewrite-note",
+      "passed": true,
+      "actual": {
+        "overall": "unreviewed"
+      },
+      "expected": null
+    },
+    {
+      "id": "note-new-revision",
+      "passed": true,
+      "actual": {
+        "namespace": "lab114.mm.v1",
+        "operation_id": "save-2",
+        "owner_id": "local-reader",
+        "request_sha256": "2d7e40ae746a36de49efd092b1874d638f3ef6f227f4c0526e2161943c1f2757",
+        "action": "save_note",
+        "task_id": "task-mm",
+        "packet_id": "af4305fb325eec347758ffe9d16c36b3c877160b75785f398cc9e5afdac32c29",
+        "result": {
+          "note_id": "study-note",
+          "revision_id": "note-revision-0bc04cc9115a4e5db59a124c9890e053",
+          "revision": 2,
+          "saved_review_state": "supported"
+        },
+        "outcome": "committed",
+        "created_at_ns": 1792350612022771900,
+        "visibility": "current"
+      },
+      "expected": null
+    },
+    {
+      "id": "old-note-revision-readable",
+      "passed": true,
+      "actual": {
+        "revision": 1,
+        "review": {
+          "overall": "unreviewed"
+        }
+      },
+      "expected": null
+    },
+    {
+      "id": "note-revision-conflict",
+      "passed": true,
+      "actual": {
+        "error": "note_revision_conflict",
+        "outcome": "not_committed"
+      },
+      "expected": {
+        "error": "note_revision_conflict"
+      }
+    },
+    {
+      "id": "same-operation-different-body",
+      "passed": true,
+      "actual": {
+        "error": "operation_conflict",
+        "outcome": "not_committed"
+      },
+      "expected": {
+        "error": "operation_conflict"
+      }
+    },
+    {
+      "id": "same-operation-original-revision",
+      "passed": true,
+      "actual": 2,
+      "expected": null
+    },
+    {
+      "id": "unsupported-can-be-saved-honestly",
+      "passed": true,
+      "actual": {
+        "namespace": "lab114.mm.v1",
+        "operation_id": "save-adverse",
+        "owner_id": "local-reader",
+        "request_sha256": "b9ab11f1ac5fec5a55e9db888141421490281746a609df0ffc5f0e7bbfcd3bec",
+        "action": "save_note",
+        "task_id": "task-mm",
+        "packet_id": "af4305fb325eec347758ffe9d16c36b3c877160b75785f398cc9e5afdac32c29",
+        "result": {
+          "note_id": "adverse-note",
+          "revision_id": "note-revision-5bcc1a4a54e04722b23d0fa566e51b55",
+          "revision": 1,
+          "saved_review_state": "unsupported"
+        },
+        "outcome": "committed",
+        "created_at_ns": 1792350612436503500,
+        "visibility": "current"
+      },
+      "expected": null
+    },
+    {
+      "id": "legacy-writer-lock-shared",
+      "passed": true,
+      "actual": {
+        "opened": false,
+        "code": "workspace_busy"
+      },
+      "expected": null
+    },
+    {
+      "id": "legacy-reader-with-mm-writer",
+      "passed": true,
+      "actual": {
+        "opened": true,
+        "tasks": [
+          "task-mm"
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "commit-busy-rollback",
+      "passed": true,
+      "actual": {
+        "error": "transaction_not_committed",
+        "outcome": "not_committed"
+      },
+      "expected": {
+        "error": "transaction_not_committed"
+      }
+    },
+    {
+      "id": "busy-note-and-receipt-absent",
+      "passed": true,
+      "actual": {
+        "namespace": "lab114.mm.v1",
+        "operation_id": "save-busy",
+        "outcome": "not_found"
+      },
+      "expected": null
+    },
+    {
+      "id": "actual-process-before_commit",
+      "passed": true,
+      "actual": {
+        "exit": 73,
+        "journal_before_reopen": true,
+        "receipt": {
+          "namespace": "lab114.mm.v1",
+          "operation_id": "save-fault",
+          "outcome": "not_found"
+        },
+        "note_count": 0
+      },
+      "expected": null
+    },
+    {
+      "id": "actual-process-after_commit",
+      "passed": true,
+      "actual": {
+        "exit": 74,
+        "journal_before_reopen": false,
+        "receipt": {
+          "action": "save_note",
+          "created_at_ns": 1792350620959271100,
+          "namespace": "lab114.mm.v1",
+          "operation_id": "save-fault",
+          "outcome": "committed",
+          "owner_id": "local-reader",
+          "packet_id": "af4305fb325eec347758ffe9d16c36b3c877160b75785f398cc9e5afdac32c29",
+          "request_sha256": "629a94efd66f5c978b796da7d645887107fa105db0b1d923d22c5696a678328c",
+          "result": {
+            "note_id": "fault-note",
+            "revision": 1,
+            "revision_id": "note-revision-2e741e32c0e94c91a3860c9239ae09ad",
+            "saved_review_state": "unsupported"
+          },
+          "task_id": "task-mm",
+          "visibility": "current"
+        },
+        "retry": {
+          "action": "save_note",
+          "created_at_ns": 1792350620959271100,
+          "namespace": "lab114.mm.v1",
+          "operation_id": "save-fault",
+          "outcome": "committed",
+          "owner_id": "local-reader",
+          "packet_id": "af4305fb325eec347758ffe9d16c36b3c877160b75785f398cc9e5afdac32c29",
+          "request_sha256": "629a94efd66f5c978b796da7d645887107fa105db0b1d923d22c5696a678328c",
+          "result": {
+            "note_id": "fault-note",
+            "revision": 1,
+            "revision_id": "note-revision-2e741e32c0e94c91a3860c9239ae09ad",
+            "saved_review_state": "unsupported"
+          },
+          "task_id": "task-mm",
+          "visibility": "current"
+        },
+        "note_revision": 1
+      },
+      "expected": null
+    },
+    {
+      "id": "media-survives-external-path-change",
+      "passed": true,
+      "actual": {
+        "bytes": 5666,
+        "sha256": "90acec4dd7491be06cf08c55740beb9351b9c49ac699f8a454675c288d6e5c33"
+      },
+      "expected": null
+    },
+    {
+      "id": "revoke-redacts-content-and-digests",
+      "passed": true,
+      "actual": {
+        "note": {
+          "note_id": "study-note",
+          "visibility": "redacted"
+        },
+        "attempt": {
+          "attempt_id": "attempt-78cfb27eaabe46cd9f2619588dc2b884",
+          "visibility": "redacted"
+        },
+        "receipt": {
+          "namespace": "lab114.mm.v1",
+          "operation_id": "save-2",
+          "outcome": "committed",
+          "visibility": "redacted"
+        }
+      },
+      "expected": null
+    },
+    {
+      "id": "save-revoked",
+      "passed": true,
+      "actual": {
+        "error": "source_forbidden",
+        "outcome": "not_committed"
+      },
+      "expected": {
+        "error": "source_forbidden"
+      }
+    },
+    {
+      "id": "review-revoked",
+      "passed": true,
+      "actual": {
+        "error": "source_forbidden",
+        "outcome": "not_committed"
+      },
+      "expected": {
+        "error": "source_forbidden"
+      }
+    },
+    {
+      "id": "readopt-keeps-revocation",
+      "passed": true,
+      "actual": {
+        "allowed_assets": [
+          "page-01",
+          "page-02"
+        ],
+        "current_heads": {
+          "audio-01": "d006e9b9dab3d40819222ad45bb9673731f6fc3474634af9b7916db30ebc6f0f",
+          "audio-02": "0b855fdeb840c8d28cc13d8f10d3b8d43ba546faba7a058b22a9f0cf318ca75b",
+          "page-01": "90acec4dd7491be06cf08c55740beb9351b9c49ac699f8a454675c288d6e5c33",
+          "page-02": "5bb748475acd4920e39d75e5f5e4a08fff502fbb51917bb3e4307034fca19894"
+        },
+        "revision": 3
+      },
+      "expected": null
+    },
+    {
+      "id": "historical-readable-not-current",
+      "passed": true,
+      "actual": {
+        "visibility": "historical",
+        "note_revision": 2
+      },
+      "expected": null
+    },
+    {
+      "id": "save-stale",
+      "passed": true,
+      "actual": {
+        "error": "source_stale",
+        "outcome": "not_committed"
+      },
+      "expected": {
+        "error": "source_stale"
+      }
+    },
+    {
+      "id": "old-media-remains-exact",
+      "passed": true,
+      "actual": {
+        "locator_status": "valid",
+        "semantic_support": "unreviewed",
+        "visibility": "historical",
+        "view_id": "page-01-full",
+        "source_id": "page-01",
+        "source_sha256": "90acec4dd7491be06cf08c55740beb9351b9c49ac699f8a454675c288d6e5c33",
+        "view_sha256": "90acec4dd7491be06cf08c55740beb9351b9c49ac699f8a454675c288d6e5c33",
+        "source_decoded_identity_sha256": "32eb9ad5a6a36b766e64665511fcbe8383cb6d6d0afce08991f590e6a23c8efe",
+        "source_box_fraction": [
+          "0",
+          "0",
+          "800",
+          "1300"
+        ],
+        "source_pixel_cover": [
+          0,
+          0,
+          800,
+          1300
+        ],
+        "view_box_fraction": [
+          "0",
+          "0",
+          "800",
+          "1300"
+        ],
+        "meaning": "inverse continuous edge geometry; not recovery of lost pixels or model attention"
+      },
+      "expected": null
+    },
+    {
+      "id": "bad-candidate-recorded-not-approved",
+      "passed": true,
+      "actual": {
+        "namespace": "lab114.mm.v1",
+        "operation_id": "submit-bad",
+        "owner_id": "local-reader",
+        "request_sha256": "df36d9f059f68f265b8e47f2f2fb01eda1fb7025094a951e8a4fbc6a54a622f5",
+        "action": "submit_candidate",
+        "task_id": "task-mm",
+        "packet_id": "b940024010b6d12e0bc103ec69bdd5702a5eceeba5a5869b3d7bfe7b9b4d54b1",
+        "result": {
+          "attempt_id": "attempt-ae81757084614b3bb6ad795cae01f0d5",
+          "candidate_sha256": "d38245cfdb5d2239d67fe2a719312768b668a6928d8d97d04fbce83215e50b44",
+          "mechanical_status": "rejected"
+        },
+        "outcome": "committed",
+        "created_at_ns": 1792350623445389100,
+        "visibility": "current"
+      },
+      "expected": null
+    },
+    {
+      "id": "bad-candidate-not-saveable",
+      "passed": true,
+      "actual": {
+        "error": "candidate_not_passed",
+        "outcome": "not_committed"
+      },
+      "expected": {
+        "error": "candidate_not_passed"
+      }
+    },
+    {
+      "id": "legacy-write-policy-applies",
+      "passed": true,
+      "actual": {
+        "error": "note_write_forbidden",
+        "outcome": "not_committed"
+      },
+      "expected": {
+        "error": "note_write_forbidden"
+      }
+    },
+    {
+      "id": "legacy-review-policy-applies",
+      "passed": true,
+      "actual": {
+        "error": "review_forbidden",
+        "outcome": "not_committed"
+      },
+      "expected": {
+        "error": "review_forbidden"
+      }
+    },
+    {
+      "id": "blob-corruption-detected",
+      "passed": true,
+      "actual": {
+        "error": "blob_digest",
+        "outcome": null
+      },
+      "expected": {
+        "error": "blob_digest"
+      }
+    },
+    {
+      "id": "record-corruption-detected",
+      "passed": true,
+      "actual": {
+        "error": "record_digest",
+        "outcome": null
+      },
+      "expected": {
+        "error": "record_digest"
+      }
+    },
+    {
+      "id": "legacy-still-reads-tasks",
+      "passed": true,
+      "actual": {
+        "schema_version": "lab96.v1",
+        "kind": "task_page",
+        "items": [
+          {
+            "created_at_us": 1792350609901702,
+            "kind": "task",
+            "owner_id": "local-reader",
+            "schema_version": "lab96.v1",
+            "task_id": "task-mm",
+            "title": "图像和声音回看"
+          }
+        ],
+        "next_cursor": null
+      },
+      "expected": null
+    },
+    {
+      "id": "read-only-cli-no-write",
+      "passed": true,
+      "actual": {
+        "exit": 0,
+        "stdout": "{\"status\": \"ok\", \"result\": {\"namespace\": \"lab114.mm.v1\", \"owner_id\": \"local-reader\", \"state\": {\"allowed_assets\": [\"audio-01\", \"audio-02\", \"page-01\", \"page-02\"], \"current_heads\": {\"audio-01\": \"d006e9b9dab3d40819222ad45bb9673731f6fc3474634af9b7916db30ebc6f0f\", \"audio-02\": \"0b855fdeb840c8d28cc13d8f10d3b8d43ba546faba7a058b22a9f0cf318ca75b\", \"page-01\": \"5bb748475acd4920e39d75e5f5e4a08fff502fbb51917bb3e4307034fca19894\", \"page-02\": \"5bb748475acd4920e39d75e5f5e4a08fff502fbb51917bb3e4307034fca19894\"}, \"revision\": 5}, \"legacy_allow_review\": false, \"legacy_allow_note_write\": false}}\n"
+      },
+      "expected": null
+    }
+  ],
+  "fatal": null,
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "sqlite": "3.50.4",
+  "elapsed_seconds": 17.622652000020025,
+  "model_runs": 0,
+  "optimizer_calls": 0,
+  "GPU_used": false,
+  "scope": "real local SQLite integration and controlled process exits; not power-loss durability"
+}

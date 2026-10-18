@@ -3047,3 +3047,15 @@ ff5599关闭浏览器，1771bb有意Ctrl-C预览exit1；f9ee0c确认5185无监�
 正文新增4/5各十小节，5b0b81/09a3cd实际完整读回。0a7a88核前三节正文原样，7c8a93静态v3：41046B/b082a523，48小节、71公式/24显示、5来源、4图、3JSON块。新增RFC4648第4节实际读取0e7abd，下载与阅读分开，不称全文或新论文/Datawhale通读。包摘要信封由可信运行层关联、原始响应与结束状态由后续适配保存；不要求模型计算自引用SHA。README给packet_cli_v2真实用法，仍明确无笔记保存/回执。
 
 下一步第6节与持久审核/当前状态/笔记版本/回执恢复、本地应用接入；再B素材/真实模型适配与完整D/7—8节/六题交互/正式1618。完整多模态收束、第17编、家族、原文、Datawhale、整书验收与最终公开范围不缩。366b5a PRIVATE；无新模型/tokenizer/ASR/OCR/optimizer/GPU/DDP/新代理/依赖/浏览器/build，正式仍244+7，无活句柄。历史后缀12558B固定、课程前缀、日志追加。清单research/evidence-assistant-packet-acceptance-v1.json。
+
+## 2026-10-19 — 1618同库持久审核/笔记/回执及第6节
+
+父1ebffc0ca99437ac750549162764bfb6b0b32ceb，0f87f9初始干净/active，上轮本轮progress。先读旧Store217/jsonio124全文与Runtime限定范围，f80f81确认新路径未用，先WORKSPACE_CONTRACT再bridge/SQLiteBundle/Workspace/CLI。旧Store的写锁/BEGIN IMMEDIATE/DELETE/EXTRA/snapshot真实复用，旧任务/actor/全局policy开关生效，扩展三表记录不可变对象/head/BLOB。packet_v3只抽读catalog/view bytes接口，旧A/packet-v1-v2保持。
+
+aa238d运行68906，38f007终止exit0首次42全过：十视图文件/DB一致、idempotent、审查快照/修订、同库旧新锁、busy rollback、撤权历史与损坏拒绝。独立检查器实际在COMMIT前退出73（重开note0/receipt not_found），提交后返回前退出74（note r1/receipt committed，原ID重试仍r1）。故障只在新副本，非断电证明。0c49de实际读保存42项及关键输出。f18524补14项含旧表全部记录摘要、坏UTF-8 Base64、审核边界/媒体撤权/任务owner，并只读补核首次busy的note/head及receipt均0。旧表一致核后再加foreign-owner作者控制，未冒称多用户认证。
+
+e61149保留v1，以v2加当前阶段投影与读取ID类型边界；aff51c限定10项通过、重现旧ProgrammingError、首次DB SHA不变。2780c5/359124/0c49de完整读当前Workspace/CLI。a2c560运行演示8828，581755终止exit0：12独立CLI用真实返回ID走完初始化/任务/enable/adopt/prepare/作者候选和审核/save/重开/媒体，不把作者fixture当模型成绩。无活句柄。
+
+正文第6节14小节，8497f1完整作者读回；72120e确认旧五节正文原字节保持，f98e43静态v4：53876B/79e4eadd，62小节73公式26显示8来源4图4JSON块。SQLite文档只采用Transaction2.1—2.3、Isolation相关段和EXTRA，turn891/Context7/d5a582按实际范围记录；6c4b05缓存三件不计全文，无新增论文/Datawhale信用。实际COMMIT busy现象不被BEGIN成功描述抹去。
+
+8497f1发现实际jsonschema4.25.1与旧pyproject4.26.0不一致，3b0724保存源码环境Python3.13.7/SQLite3.50.4/Pillow12.0.0/jsonschema4.25.1；新增SOURCE_ENVIRONMENT/requirements-source，未改旧pin或安装新包，不称安装验收。110538核55原产物和v1源副本、3缓存SHA、旧站/原Lab96/101/104/1607/A/packet不改，PRIVATE。下一步B素材/真实模型适配/完整D、第7—8节、新Vue界面/独立包统一依赖与安装、题解交互/正式1618；全书后续范围保持。无模型/ASR/OCR/tokenizer/optimizer/GPU/DDP/新代理/build/browser，正式244+7。历史后缀12558B固定、课程前缀、日志追加。清单research/evidence-assistant-state-acceptance-v1.json。

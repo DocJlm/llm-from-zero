@@ -1,0 +1,7 @@
+# 持久层v2读取状态与边界说明
+
+作者读回发现，v1的不可变attempt原件始终保留创建时的prepared，候选结果另存；读取接口没有单独投影当前阶段。v2在允许读取时增加顶层state=prepared/candidate_passed/candidate_rejected，原attempt及全部数据库记录不改，撤权时仍仅返回ID与redacted，不暴露候选状态。
+
+同时为read_note的note_id/可选revision_id、SQLiteBundle的bundle_id以及read_media的view_id显式检查类型，避免列表/对象类型进入SQLite绑定或字典查找造成未处理TypeError；adopt的folder也先核类型。没有改变正常保存/审核/事务逻辑或数据格式。当前入口为workspace_cli_v2.py、workspace_v2.py，v1和首次42项/补充14项全部保留。
+
+候选原体在BLOB中保留，读取时提供candidate_body_base64；UTF-8解码失败的text preview为null，不能用替代字符显示冒充原始字节。该行为已在v1补充检查中实际验证。

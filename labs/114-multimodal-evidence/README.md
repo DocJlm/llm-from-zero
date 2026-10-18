@@ -1,6 +1,6 @@
 # Lab114：让图像和声音证据回到原件
 
-本目录在制作1618综合项目。A层身份/定位及材料包/候选机械核查已实现；完整模型设计与适配、本地助手接入、持久审核/保存、正文后半和网站验收仍待。A层49项及只读CLI12项、材料包首轮42项检查通过；这些都不是OCR/ASR成绩或完整助手验收。
+本目录在制作1618综合项目。A层身份/定位、材料包/候选机械核查，以及接入Lab96同库的持久审核/保存/回执和CLI已实现；完整模型设计与适配、可安装新版界面、正文后半和网站验收仍待。A层49项及只读CLI12项、材料包首轮42项检查通过；持久层首轮42项、补充14项及v2读取复核另有实际记录。这些都不是OCR/ASR成绩或完整助手验收。
 
 完整方案为[1618制作设计](../../research/reading/multimodal-evidence-assistant-intake-design-v1.md)；冻结合同的旧文档指针由[路径勘正](CONTRACT_PATH_CLARIFICATION_V1.md)说明，原合同和运行身份保持。
 
@@ -58,3 +58,27 @@ python -X utf8 labs/114-multimodal-evidence/packet_cli_v2.py check --bundle labs
 ~~~
 
 成功只有mechanical_status=passed、semantic_support=unreviewed。换成同目录wrong-column-mechanically-valid.raw，也会得到合法位置但未审核的结果；它引用了DETAIL的81，却说VALUE为81。程序没有替人工判读签字。超限、坏JSON、模态错用、包/资料换版会保留拒绝，读取上限内的candidate.raw逐字节保存。没有保存笔记或业务回执。
+
+## 接入原工作库，保存审核和笔记
+
+上述独立packet命令不保存笔记；这一层使用workspace_cli_v2.py与workspace_v2.py，接到Lab96真实Store和旧任务表。媒体原字节作为数据库BLOB保存；当前资料状态、候选、人工审核、笔记修订与回执一起可回查。[持久合同](WORKSPACE_CONTRACT_V1.md)定义边界，[v2说明](WORKSPACE_READ_CLARIFICATION_V2.md)保留读取阶段和错误ID的修复范围。
+
+当前为仓库源码入口，复用未改的labs/96-assistant-delivery/src；本批实际使用Python3.13.7、Pillow12.0.0和jsonschema4.25.1，直接依赖见requirements-source-v1.txt。它与旧发行包声明的jsonschema4.26.0不同，[环境说明](SOURCE_ENVIRONMENT_V1.md)记录这个边界。legacy_bridge_v1.py核旧Store/jsonio身份，不是已打包的独立发行版。不会自动安装依赖、启动模型或开启公网服务。
+
+先运行一个明确标为作者输入的完整演示。它会在新目录中执行12个真实CLI进程，依次创建工作库和任务、启用扩展、采用原件、准备材料、提交作者候选/审核、保存笔记，然后重开读取笔记、原回执与媒体：
+
+~~~powershell
+python -X utf8 labs/114-multimodal-evidence/workspace_walkthrough_v1.py --output labs/114-multimodal-evidence/results/my-workspace-walkthrough
+~~~
+
+输出内每个*.request.json和stdout/stderr都是实际输入输出；walkthrough.json明确candidate/review为作者示例、model_runs=0。创建后的工作库在my-study子目录，可继续只读查看：
+
+~~~powershell
+python -X utf8 labs/114-multimodal-evidence/workspace_cli_v2.py status --workspace labs/114-multimodal-evidence/results/my-workspace-walkthrough/my-study
+~~~
+
+新操作用CLI对应action和独立--request JSON文件。可接受字段列在workspace_cli_v2.py的FIELDS；attempt/packet/candidate身份从实际回执取，不复制别次运行的ID。save需要独立operation_id与expected_note_revision，review必须覆盖每个主张并写理由。未经人工审核也可保存学习草稿，但review_snapshot仍为unreviewed，不会自动提升。后补审核不回写旧笔记；新版本要另行保存。
+
+已有演示不能重新init覆盖。重试同一保存时保留原operation_id及完整原请求；查看原回执后再判断是否需要新操作。同ID不同内容会拒绝。换版仍可回看历史但不允许旧候选新保存；撤权隐藏候选/笔记/媒体，旧回执只保留有限提交状态。
+
+[首轮持久检查](results/workspace-first-v1/report.json)含真实提交前/后子进程退出、旧新写者锁、读者导致COMMIT busy后回滚和重新打开；[补充检查](results/workspace-edges-v1/report.json)核旧表全部记录不变、审核边界、坏UTF-8原体、媒体撤权和任务owner。[v2读取](results/workspace-read-v2/report.json)与[真实CLI演示](results/workspace-walkthrough-v1/walkthrough.json)另存。故障只作用于检查器创建的副本，未做断电或磁盘故障测试；不要把损坏副本当普通工作库使用。
