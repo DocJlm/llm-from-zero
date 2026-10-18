@@ -1,5 +1,17 @@
 # 第十六编：从可追溯的感知输入到多模态模型
 
+> **最新续作定位（1618独立安装基础流程已验收）**：2026-10-19，Goal active，父067e5da1。新增llm-evidence-assistant0.1.0.dev1，依赖未改旧Lab96轮子/Pillow12.3/jsonschema4.26；17复用模块仅相对导入/AST等价、新bridge连已安装旧包、45包内成员启动核对。源码、wheel/sdist和含两轮子的本地安装ZIP均已落盘，不再列为待首次制作。
+>
+> **实际证据**：44b2e0 v2由sdist构建wheel，SHA9e0369915da4e2874378c676d195736876bf7259b7d8e0b1a2b3fee5dbd4ad41；f9d5aa仓库外新venv25检查/18命令/42HTTP；995bbf补3检查/5命令，真实采用元数据/源核完后缺torch归档，无派生。6ed46a安装版浏览器7项通过，实际保存r3而r1待审保留；两图已看、f09835控制台0/0。首构建stdout编码失败和v2清理残留按版本保留，不改原证据。
+>
+> **直接继续第8节**：按原设计带做新素材→提问→引用→逐句审核→保存→重开→变更/撤权，完成六题推导/失败排查与机制交互、全章审校正式1618/网站。详见research/reading/multimodal-evidence-assistant-intake-v8.md、assistant-distribution-v1.md和research/evidence-assistant-distribution-acceptance-v1.json。D完整实验设计和旧矩阵保持，不默认模型/GPU运行。
+>
+> **正文与未完范围**：仅状态行变动67166B/SHAee52a700a3672476a714cbc0fea55042c1d4551624c6739ff3048696a84e7111，七节74小节81公式30显示10来源4图不重渲染，正式244+7。B音频原听核问题仍pending、不重复问；TTS公开再分发审核待。第17编、家族、原文、Datawhale、整书验收/完整公开全范围保持，不将开发包验收当整书完成。
+>
+> **运行与同步**：96704/61471/70342/65537及所有子进程终止，浏览器关闭，7b7cb0监听关闭/冻结DB完整。仓库外Temp/lab114-installed-0nymncrf保留venv和作者库，仅取非敏感证据，连接信息不入库。实际有构建/基础依赖安装，无新torch/权重/ASR或VLM推理/GPU/代理/论文或Datawhale通读；无主站build/公开部署。上轮本轮progress，继续私有提交。历史后缀12558B固定、课程前缀、日志追加。
+>
+
+
 > **本批分页补充**：217108最终UI构建，8547fa五项明确作者123任务响应控制通过，后台刷新后仍加载到第3页；无真实DB写入。最后界面冻结final-source-v2，旧12项/HTTP证据按各自版本保留。分页服务42585与浏览器均结束；连接令牌文件只留忽略local-data，提交扫描不含凭据。
 
 

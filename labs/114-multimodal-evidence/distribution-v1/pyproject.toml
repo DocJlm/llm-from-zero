@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-evidence-assistant"
+version = "0.1.0.dev1"
+description = "Local image and audio evidence, explicit review and immutable study notes"
+requires-python = ">=3.12"
+dependencies = ["llm-study-assistant==0.1.0.dev1", "Pillow==12.3.0", "jsonschema==4.26.0"]
+license = "CC-BY-NC-SA-4.0"
+license-files = ["src/llm_evidence_assistant/licenses/*.md", "src/llm_evidence_assistant/licenses/*.txt"]
+readme = "README.md"
+
+[project.scripts]
+llm-evidence = "llm_evidence_assistant.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["llm_evidence_assistant"]
+namespaces = false
+
+[tool.setuptools.package-data]
+llm_evidence_assistant = ["*.json", "web-v1/index.html", "web-v1/assets/*", "licenses/*"]

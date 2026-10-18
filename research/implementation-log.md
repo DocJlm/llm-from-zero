@@ -3105,3 +3105,15 @@ e75fe7核五源码副本、图页生成器身份，正文仅状态行更新67129
 下一步统一新包/旧轮子依赖、仓库外实际安装，再第8节/六题交互/全章审校正式1618。B语音原问题pending，其他工作继续；无ASR/VLM/权重/GPU/新代理/公开部署。全书完整范围保持，持续私有同步，HANDOFF固定历史后缀/课程前缀/日志追加。清单research/evidence-assistant-web-acceptance-v1.json。
 
 收尾发现分页poll重置offset，before-pagination-fix保留原组件，仅修末页偏移/首屏刷新分离。217108新构建，8547fa明确作者123任务响应控制五项通过，真实偏移0/50/0/100/0；不写实际DB。最终源final-source-v2，旧12项证据按版本保存。897cd3控制台0/0，0e398a关闭浏览器，4321d2分页服务42585 Ctrl+C终止exit1。最初连接信息路径误放labs，f4b527已移入忽略local-data，提交前扫描实际令牌/路径不入库。
+
+## 2026-10-19 — Lab114独立发行与仓库外安装
+
+父067e5da1，ce1bd1确认干净现状/已完成界面；上轮本轮progress。96905f解析18模块闭包，先发行合同后生成distribution-v1：17模块仅相对导入并反向AST等价，一个安装版bridge验证旧包，新增发行身份/统一入口；45包内成员，两模型锁/既有Vue成品/原许可。旧Lab96轮子和源码不改，基础依赖统一Pillow12.3/jsonschema4.26。
+
+6bbfda→efdd3b首构建归档通过但stdout编码线程失败，原结果保留；7e3a7d→44b2e0 v2字节日志完整，sdist→wheel逐件核。e4ad8c读32344字符日志尾，28f671揭示Windows临时展开目录清理WinError32/145，a0df3d按已核绝对路径移残留至v2/cleanup-residue保留。实际包清单712b1cd7，v2 wheel9e036991/142592B；不把清理问题说成无告警。
+
+28aa84启动70342，f9d5aa exit0安装版25检查/18命令/42HTTP；f7cd74读全检查项，仓库外新venv非editable，无PYTHONPATH/源目录注入，pip check与doctor通过，基本环境没有模型框架。真实图声/导入/引用/作者候选/审核/r1-r2/回执/重开/撤权、子进程缺资源失败、改坏资源拒绝并恢复均证实。995bbf另3检查/5命令真实元数据/Whisper源核完后缺torch归档，无模型/派生。81d668读两个真实错误，额外读不存在5.stdout不计证据。
+
+5f7bb6仓库外已装exe启动65537，6ed46a浏览器7项通过，真实r3保存而r1仍待审，桌面与390px图实看，f09835控制台0/0。670cbd关浏览器、06494d服务exit0；7b7cb0冻结库integrity ok且端口关闭。缺依赖补验终态库独立保存。23b3b6生成两轮子/步骤/约束/校验ZIP并逐成员核字节，未公开上传。
+
+b65067核12旧许可身份与候选仅状态行变化67166B/ee52a700，其余正文不动，旧81公式不重渲染；正式244+7无主站build。turn899只采用setuptools指定配置/数据文件与PyPA build流程，非整篇/整库/论文/Datawhale阅读；e77099读项目设计/合同/新identity与cli。所有句柄与子进程终止，无待poll；Temp保留新venv、作者资料，私有连接文件不复制。下一步第8节带做、六题/机制交互、全章审校正式1618与网站，后续全书范围不缩。B听核原问题pending、不重复问，无权重/完整ASR/VLM/GPU/新代理。持续私有commit/push，历史后缀固定/课程前缀/日志追加。清单research/evidence-assistant-distribution-acceptance-v1.json。

@@ -1,6 +1,6 @@
 # Lab114：让图像和声音证据回到原件
 
-本目录在制作1618综合项目。身份/定位、材料包/候选、同库审核/保存、Qwen与Whisper适配、受限新素材导入均已实现；CPU至多GPU完整实验设计已写明。B原创讲义与TTS语音已生成，讲义已视觉核对，语音听核/时间参考仍待。新版Vue本地界面与HTTP流程已完成源码检查；独立安装包、第8节和网站验收继续制作。既有检查保持，新素材导入/源流程31项通过；完整权重推理没有执行，不称模型成绩或完整助手验收。
+本目录在制作1618综合项目。身份/定位、材料包/候选、同库审核/保存、Qwen与Whisper适配、受限新素材导入均已实现；CPU至多GPU完整实验设计已写明。B原创讲义与TTS语音已生成，讲义已视觉核对，语音听核/时间参考仍待。新版Vue本地界面、HTTP流程与独立安装基础流程已验收；第8节和网站验收继续制作。既有检查保持，新素材导入/源流程31项通过；完整权重推理没有执行，不称模型成绩或完整助手验收。
 
 完整方案为[1618制作设计](../../research/reading/multimodal-evidence-assistant-intake-design-v1.md)；冻结合同的旧文档指针由[路径勘正](CONTRACT_PATH_CLARIFICATION_V1.md)说明，原合同和运行身份保持。
 
@@ -213,4 +213,28 @@ Web后台一次接收一个模型子进程，使用300秒等待上限；超时�
 
 源码环境的有限验收：首次HTTP34项/66请求，限定补充11项/6请求，真实浏览器完成上传→作者观察→审核→两版笔记，最终12项交互补查及桌面/390px手机截图。报告分别在results/web-first-v1、results/web-followup-v1与../../research/evidence-assistant-browser-v1。静音播放仅验证控件，不计B语音听核，也没有ASR/VLM生成成绩。
 
-预编译界面可直接运行；修改界面时在ui目录执行npm ci --ignore-scripts --no-audit --no-fund和npm run build。后者生成静态文件及字节清单，服务启动时逐件核对。来源与许可见ui/SOURCES.md。这个批次仍依赖仓库内Lab96源码；独立wheel、统一发行依赖和仓库外安装验收尚未完成，不把当前源码网页称作可独立安装发行版。
+预编译界面可直接运行；修改界面时在ui目录执行npm ci --ignore-scripts --no-audit --no-fund和npm run build。后者生成静态文件及字节清单，服务启动时逐件核对。来源与许可见ui/SOURCES.md。上面的web_cli_v1是源码入口，仍复用仓库内Lab96源码。现另有独立wheel，入口和实际验收见下一节；两个运行条件分别保留。
+
+
+## 安装独立版本
+
+[本地安装包](results/llm-evidence-assistant-0.1.0.dev1-local.zip)把两个必需的课程轮子、校验值、依赖版本约束和[安装步骤](results/standalone-release-v1/INSTALL.md)放在一起。它不含模型权重、TTS语音或私人工作库；首次安装需要联网取得小型Python依赖。已经解压时，在该目录执行：
+
+~~~powershell
+python -m venv .venv-evidence
+.\.venv-evidence\Scripts\python.exe -m pip install --index-url https://pypi.org/simple -c .\constraints.txt .\llm_study_assistant-0.1.0.dev1-py3-none-any.whl .\llm_evidence_assistant-0.1.0.dev1-py3-none-any.whl
+.\.venv-evidence\Scripts\llm-evidence.exe doctor
+.\.venv-evidence\Scripts\llm-evidence.exe serve --workspace .\my-study --initialize --connection-file .\session-001.json
+~~~
+
+llm-evidence-assistant0.1.0.dev1依赖未改llm-study-assistant0.1.0.dev1，Pillow12.3.0与jsonschema4.26.0。17个复用模块只改包内相对导入，一个新bridge连接已安装旧包；安装身份与45件包内文件在启动时核对。Vue预编译资源、两模型身份清单和许可随wheel分发，模型本身不在包里。
+
+已有--qwen-python/--asr-python指向的额外环境也需要安装这两个同版本轮子，再按模型锁准备额外依赖与本地源。程序不能借源码目录补救一个缺包的环境。独立命令有doctor、serve、workspace、model、asr、import、resolve；也可使用python -m llm_evidence_assistant。使用各子命令--help查看原实验字段。
+
+实际从v2源码归档构建wheel，随后在仓库外新venv安装，通过25项有限检查、18个命令与42次HTTP请求。覆盖真实上传/精确选区、明确操作者候选、未审核保存→独立审核→新修订、原回执、撤权、两次重启、配置资源缺失时真实后台子进程失败归档，以及破坏安装资源时拒绝启动。另在已安装程序的浏览器中保存第三修订并回看第一版，七项通过，桌面和390px手机截图已核对，控制台0错误0警告。
+
+[构建结果](results/distribution-build-v2/report.json)、[仓库外安装结果](results/distribution-install-v1/report.json)与[安装版浏览器记录](../../research/evidence-assistant-install-browser-v1/report.json)分别说明验证范围。仅验证Windows/Python3.13.7的基础安装，不据此宣称跨平台、真实ASR/VLM质量或整章完成。B语音听核仍待；第8节、六题/交互与正式1618网站尚待接入。
+
+构建源在distribution-v1，源码映射为source-projection.json；更改运行层或重建ui后用tools/refresh_manifest.py重新登记，再python -m build。最初构建的日志编码问题保留在DISTRIBUTION_BUILD_LOG_CLARIFICATION_V1；v2日志完整。构建器清理临时展开目录时曾遇Windows文件占用，少量残留已保存在v2/cleanup-residue，归档与安装身份不受影响。原结果和原轮子均未覆盖。
+
+额外的[三项缺可选依赖检查](results/distribution-missing-dependency-v1/report.json)在旧锁核过真实Qwen元数据/Whisper源之后，让基础环境的缺torch错误经过已安装入口归档；没有模型计算或转写派生。这与上面的资源路径缺失是两个不同失败位置。
