@@ -1,0 +1,357 @@
+{
+  "created_at": "2026-10-18T01:45:55.856071+00:00",
+  "scope": "design validation, not model execution",
+  "script": {
+    "path": "research/check-dit-b-design-v1.py",
+    "bytes": 13909,
+    "sha256": "89513ebeb1c84f0036cac5dbfbf718a2c768f55ba4095b2f04b97d84173b4870"
+  },
+  "environment": {
+    "python": "3.13.7",
+    "numpy": "1.26.4"
+  },
+  "checks": [
+    {
+      "name": "frozen_sources_and_material_evidence_preserved",
+      "passed": true,
+      "result": {
+        "material_groups": 11,
+        "old_material_files": 16,
+        "model_execution": false
+      }
+    },
+    {
+      "name": "closed_form_parameter_and_MAC_crosscheck",
+      "passed": true,
+      "result": {
+        "models": [
+          {
+            "model": "D64-L4-P2",
+            "parameters": 330704,
+            "fixed_values": 1024,
+            "MACs": 3436544
+          },
+          {
+            "model": "D64-L4-P1",
+            "parameters": 329156,
+            "fixed_values": 4096,
+            "MACs": 14839808
+          },
+          {
+            "model": "D64-L4-P4",
+            "parameters": 336896,
+            "fixed_values": 256,
+            "MACs": 954368
+          },
+          {
+            "model": "D32-L2-P2",
+            "parameters": 50736,
+            "fixed_values": 512,
+            "MACs": 465920
+          },
+          {
+            "model": "D64-L8-P2",
+            "parameters": 629456,
+            "fixed_values": 1024,
+            "MACs": 6811648
+          },
+          {
+            "model": "D128-L4-P2",
+            "parameters": 1275792,
+            "fixed_values": 2048,
+            "MACs": 13385728
+          },
+          {
+            "model": "D64-L4-P2-adaLN",
+            "parameters": 297424,
+            "fixed_values": 1024,
+            "MACs": 3403776
+          },
+          {
+            "model": "D64-L4-P2-cross",
+            "parameters": 289104,
+            "fixed_values": 1024,
+            "MACs": 4059136
+          },
+          {
+            "model": "D64-L4-P2-context",
+            "parameters": 222544,
+            "fixed_values": 1024,
+            "MACs": 4407808
+          },
+          {
+            "model": "D64-L4-P2-random-mod",
+            "parameters": 330704,
+            "fixed_values": 1024,
+            "MACs": 3436544
+          },
+          {
+            "model": "D64-L4-P2-random-head",
+            "parameters": 330704,
+            "fixed_values": 1024,
+            "MACs": 3436544
+          },
+          {
+            "model": "D64-L4-P2-random-both",
+            "parameters": 330704,
+            "fixed_values": 1024,
+            "MACs": 3436544
+          },
+          {
+            "model": "U32-LAT",
+            "parameters": 286948,
+            "fixed_values": 0,
+            "MACs": 7266304
+          },
+          {
+            "model": "D64-L4-P4-PIX",
+            "parameters": 334832,
+            "fixed_values": 4096,
+            "MACs": 15200256
+          },
+          {
+            "model": "U32-PIX",
+            "parameters": 286371,
+            "fixed_values": 0,
+            "MACs": 114688000
+          }
+        ],
+        "AE_encoder": 223556,
+        "AE_decoder": 225539,
+        "AE_MACs": 122257408
+      }
+    },
+    {
+      "name": "factorized_embeddings_and_exact_initialization_ablation",
+      "passed": true,
+      "result": {
+        "factor_tables": [
+          5,
+          3,
+          3,
+          3
+        ],
+        "init_2x2": true,
+        "final_adaptive_modulation_always_zero": true
+      }
+    },
+    {
+      "name": "job_DAG_aliases_and_honest_runtime_state",
+      "passed": true,
+      "result": {
+        "jobs": 419,
+        "aliases": 3,
+        "kinds": {
+          "first_stage_train": 3,
+          "first_stage_reconstruct": 3,
+          "latent_cache": 3,
+          "denoiser_train": 63,
+          "denoising_diagnostic": 63,
+          "sample": 276,
+          "initial_denoiser_control": 4,
+          "resume_diagnostic": 4
+        },
+        "all_not_started": true
+      }
+    },
+    {
+      "name": "training_budgets_and_unspent_remainders",
+      "passed": true,
+      "result": {
+        "unique_trainings": 63,
+        "denoiser_updates": 329301,
+        "first_stage_updates": 9000,
+        "resume_updates": 160,
+        "budget_rows": [
+          {
+            "model": "D64-L4-P1",
+            "updates": 926,
+            "unused_MACs": 4513792
+          },
+          {
+            "model": "D64-L4-P4",
+            "updates": 14403,
+            "unused_MACs": 413696
+          },
+          {
+            "model": "D32-L2-P2",
+            "updates": 29503,
+            "unused_MACs": 138240
+          },
+          {
+            "model": "D64-L8-P2",
+            "updates": 2018,
+            "unused_MACs": 270336
+          },
+          {
+            "model": "D128-L4-P2",
+            "updates": 1026,
+            "unused_MACs": 12419072
+          },
+          {
+            "model": "U32-LAT",
+            "updates": 1891,
+            "unused_MACs": 5595136
+          }
+        ]
+      }
+    },
+    {
+      "name": "sampling_and_diagnostic_denominators",
+      "passed": true,
+      "result": {
+        "sampling_jobs": 280,
+        "planned_sample_slots": 286720,
+        "branch_sample_evaluations": 25624576,
+        "network_api_calls": 536576,
+        "latent_decoder_images": 260096,
+        "diagnostic_sample_forwards": 1032192,
+        "diagnostic_calls": 32256,
+        "AE_recon_images": 1536
+      }
+    },
+    {
+      "name": "schedule_unique_endpoints_and_actual_pixel_terminal_KL",
+      "passed": true,
+      "result": {
+        "abar256": 1.736657074838338e-06,
+        "times": {
+          "16": [
+            1,
+            18,
+            35,
+            52,
+            69,
+            86,
+            103,
+            120,
+            137,
+            154,
+            171,
+            188,
+            205,
+            222,
+            239,
+            256
+          ],
+          "64": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21,
+            25,
+            29,
+            33,
+            37,
+            41,
+            45,
+            49,
+            53,
+            57,
+            61,
+            65,
+            69,
+            73,
+            77,
+            81,
+            86,
+            90,
+            94,
+            98,
+            102,
+            106,
+            110,
+            114,
+            118,
+            122,
+            126,
+            130,
+            134,
+            138,
+            142,
+            146,
+            150,
+            154,
+            158,
+            162,
+            166,
+            171,
+            175,
+            179,
+            183,
+            187,
+            191,
+            195,
+            199,
+            203,
+            207,
+            211,
+            215,
+            219,
+            223,
+            227,
+            231,
+            235,
+            239,
+            243,
+            247,
+            251,
+            256
+          ]
+        },
+        "pixel_train_mean_norm2": 2232.792802768167,
+        "pixel_KL_nats": 0.001938800025061358,
+        "LAT_KL": null,
+        "LAT_cache_not_created": true
+      }
+    },
+    {
+      "name": "finite_DDIM_clip_scale_and_failure_bin_arithmetic",
+      "passed": true,
+      "result": {
+        "DDIM_oracle_error": 9.992007221626409e-16,
+        "terminal_time_zero_is_x0": true,
+        "clip_epsilon_rederived": true,
+        "scale_is_not_centering": true,
+        "all_failure_TV": 1.0,
+        "model_used": false
+      }
+    },
+    {
+      "name": "artifact_requirements_and_scope_boundary",
+      "passed": true,
+      "result": {
+        "sections": 15,
+        "artifact_kinds": 8,
+        "model_run_directory_absent": true,
+        "full_runner_present": false,
+        "C_and_D_pending": true
+      }
+    }
+  ],
+  "passed": true,
+  "model_instances": 0,
+  "training_updates": 0,
+  "gpu_used": false,
+  "material_checks_rerun": false,
+  "actual_model_results": null,
+  "sources": [
+    {
+      "path": "labs/110-diffusion-transformer/b-layout-v1.json",
+      "bytes": 237451,
+      "sha256": "d4fdd6bb27507f51af1093c355f564ce6f3edc7306de3a7df7e2716480bdbdeb"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/b-plan-v1.json",
+      "bytes": 225606,
+      "sha256": "bf8e7d14cb3c5d4e30da340f18ca11ee835ed9ab2cf74c63dbf92a48d0029901"
+    },
+    {
+      "path": "labs/110-diffusion-transformer/b-artifact-contract-v1.json",
+      "bytes": 9522,
+      "sha256": "7ead2c77fe1d96e638494f1d3934f9b7b8678171daee9e1a1af9cdf3a30ff600"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "version": "lab110-paired-markers-v1",
+  "status": "authored_before_material_generation",
+  "actual_model_results": null,
+  "image": {"height":32,"width":32,"channels":3,"dtype":"uint8","layout":"NHWC","background":[16,16,16]},
+  "palette": {"connector":[192,192,192],"red":[224,64,64],"blue":[64,112,224]},
+  "orientations": [
+    {"id":"horizontal","anchors_xy":[[7,16],[24,16]]},
+    {"id":"vertical","anchors_xy":[[16,7],[16,24]]},
+    {"id":"diagonal_down","anchors_xy":[[7,7],[24,24]]},
+    {"id":"diagonal_up","anchors_xy":[[7,24],[24,7]]}
+  ],
+  "marker_shapes":["disk","square"],
+  "color_orders":["red_blue","blue_red"],
+  "connections":["linked","gap"],
+  "jitter_xy":[[-1,-1],[-1,1],[1,-1],[1,1]],
+  "marker_radii":[2,3],
+  "line_brush_radii":[0,1],
+  "rendering": {
+    "centerline":"inclusive integer Bresenham; endpoints move by the same jitter",
+    "line_brush":"Chebyshev square radius0 or1 around each centerline point",
+    "gap":"erase line pixels in Chebyshev radius2 around floor((A+B)/2)",
+    "marker":"filled disk dx^2+dy^2<=r^2 or square max(abs(dx),abs(dy))<=r",
+    "layer_order":["background","connector_with_optional_gap","marker_A","marker_B"],
+    "anti_aliasing":false
+  },
+  "condition_id":"8*orientation_index + 4*shape_index + 2*color_index + connection_index",
+  "variant_id":"4*jitter_index + 2*radius_index + brush_index",
+  "iteration_order":["orientation","marker_shape","color_order","connection","jitter","marker_radius","line_brush_radius"],
+  "combination_holdout_rule":"shape_index == orientation_index % 2 and color_index == (connection_index xor (orientation_index // 2))",
+  "seen_condition_dev_rule":"(jitter_index + 2*radius_index + brush_index) % 4 == 0",
+  "expected":{"conditions":32,"seen_conditions":24,"holdout_conditions":8,"variants_per_condition":16,"images":512,"train":288,"dev":96,"combination_holdout":128,"disk_area_by_radius":[13,29],"square_area_by_radius":[25,49]},
+  "model_condition": {
+    "fields":["orientation_index","shape_index","color_index","connection_index"],
+    "factorized_embeddings_required":true,
+    "joint_condition_id_embedding_forbidden":true,
+    "unconditioned_variants":["jitter_index","radius_index","brush_index"],
+    "reason":"holdout combinations use factor values seen in training; an untrained joint-class embedding would not test recombination"
+  },
+  "scorer": {
+    "input":"float64 RGB [0,1], exact32x32x3, finite; no clipping or resizing",
+    "global_library":"all512 templates, evaluation only",
+    "global_distance":"RMSE over all3072 normalized coordinates",
+    "global_acceptance_radius":"minimum distinct template RMSE / 4",
+    "tie_tolerance":1e-12,
+    "endpoint_roi":"two inclusive9x9 boxes of radius4 around unjittered requested-orientation anchors",
+    "endpoint_library":"unique ROI projections for the requested orientation; collapse equal projections, preserve all equivalent IDs",
+    "endpoint_acceptance_radius":"minimum distinct projected RMSE / 4, separate per orientation",
+    "endpoint_success":"unique accepted projected template has requested marker_shape and color_order",
+    "foreground_threshold":"max_channel(abs(pixel-background/255)) > 0.25",
+    "foreground_connectivity":8,
+    "relation_diagnostic":"endpoint projection accepted and foreground component_count equals1 for linked or2 for gap; does not assert exact connector geometry",
+    "full_condition_success":"global unique accepted template matches all four requested factors",
+    "all_requested_slots_retained":true,
+    "invalid_input":"all success flags false, numerical distances null, preserve reason"
+  },
+  "training_access": {
+    "allowed_image_file":"train.npy",
+    "allowed_metadata_file":"train.jsonl; only the four declared condition fields enter the model",
+    "forbidden_training_images":["dev.npy","combination_holdout.npy","evaluation-library.npy"],
+    "normalization":"float32(u)/127.5 - 1",
+    "augmentation":"none",
+    "seen_primary_target":"uniform over12 train variants per seen condition",
+    "seen_legal_target":"all16 modes; dev-mode coverage reported separately",
+    "holdout_target":"all16 legal modes as recombination evaluation, not an observed training distribution"
+  },
+  "limits":["finite template task, not natural-image quality","categorical factors, not text prompts","connectivity diagnostic is not proof of exact full-image fidelity","no learned encoder or trained weights are created by material generation"]
+}
