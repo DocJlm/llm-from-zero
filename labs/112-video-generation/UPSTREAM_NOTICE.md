@@ -35,3 +35,11 @@ C2采用 [zai-org/CogVideo固定提交](https://github.com/zai-org/CogVideo/tree
 代码为Apache License 2.0，归属 `Copyright 2024 CogVideo Model Team @ Zhipu AI`。本目录保留原始完整许可字节：[LICENSE-COG-APACHE-2.0.txt](LICENSE-COG-APACHE-2.0.txt)。README对2B和5B模型使用不同许可说明，本批未下载、加载或分发任何模型权重，也没有把代码许可扩展为所有模型的许可。论文图像、视频和全文快照仅用于本地阅读，没有复制进课程或发行包。
 
 C3沿用相同固定提交和代码许可，实际提取范围见运行报告；基础Mixin、依赖工厂、toy网络、文本嵌入、size1并行查询与广播等替代见 [C3规格](C3_CONDITIONING_SPEC_V1.md)。没有在本项目复制SAT或T5完整实现。B两版数据生成器与像素审计为本项目原创，方块图像由规则绘制，不来自上游论文样图或模型输出。
+
+## Self Forcing有限源码检查
+
+R06/R07采用 [guandeh17/Self-Forcing固定提交](https://github.com/guandeh17/Self-Forcing/tree/33593df3e81fa3ec10239271dd2c100facac6de1) 的FlowMatchScheduler、flow预测转换、CausalWanSelfAttention及causal_rope_apply，共三个来源文件、四个AST定义。完整文件身份与节点字节摘要在首轮报告中记录；上游函数体保留，快照只存在不提交的.references目录。
+
+修改范围是执行环境与依赖：缩小成一层一头的两槽缓存，采用恒等投影、不启用QK归一化，并用明确的CPU缩放点积softmax替代外部注意力核。R07另将实例的注意力窗口设为2以检查驱逐边界。没有执行原CUDA Flash/Flex内核、完整Wan模型或训练入口。其余R检查是本项目的解析/标量教学例，不归为上游模型运行。细节见 [R规格](R_CONTINUATION_SPEC_V1.md)。
+
+保留上游Apache License 2.0原始完整字节：[LICENSE-SELF-FORCING-APACHE-2.0.txt](LICENSE-SELF-FORCING-APACHE-2.0.txt)。上游许可附录使用字面版权占位符，本项目不代填年份或版权人。源仓库归属通过上述固定链接保留；代码许可不替代Wan及其他模型权重的许可，本批没有下载或分发权重。论文和网页图像只用于本地阅读，没有作为本书原创图片或实验结果发布。

@@ -1,6 +1,6 @@
 # Lab112：从一串画面到连贯的视频生成
 
-当前已有 A 与 C1—C3 的有限机制/源码检查、B原创材料family-v2和C采用合同。原始失败、接口异常和B初版数据划分反例完整保留。B/C/D 的完整训练、模型和资源设计还在制作，有限检查不表示真实视频生成质量已经验证。
+当前已有 A、C1—C3与R的有限机制/源码检查、B原创材料family-v2和C采用合同。原始失败、接口异常和B初版数据划分反例完整保留。B/C/D 的完整训练、模型和资源设计还在制作，有限检查不表示真实视频生成质量已经验证。
 
 从项目根目录运行：
 
@@ -43,5 +43,9 @@ python -X utf8 labs/112-video-generation/b_build_data_v2.py --output labs/112-vi
 [首版合同](B_DATA_CONTRACT_V1.md)与[首版结果](results/b-data-first-v1/report.json)保留为划分反例：首帧没有重叠，全部帧却有重叠。[独立像素审计](results/b-data-independent-audit-v1.json)重构两版各2340帧，确认v2训练/验证/测试及训练、验证与OOD之间的全部帧精确重叠为0。test与OOD有意共用场景；零重复仍不等于真实视频泛化。
 
 [C采用合同](C_ADOPTION_CONTRACT_V1.md)列明所选SVD/Cog参考和仍待修正的输入、帧数、patch与CFG步序。后续B继续小模型训练/采样/指标设计；C完善完整模型接口与评测；D列CPU、单卡、多卡运行/恢复和资源记录。目前不能照此README声称完整B/C/D已可复现。研究范围详见[本批采用记录](../../research/reading/multimodal-video-generation-conditioning-v1.md)。
+
+续接与缓存的R检查见 [预先规格](R_CONTINUATION_SPEC_V1.md)、[输入](r-inputs-v1.json)、[检查脚本](r_continuation_probe.py)和[首轮报告](results/r-continuation-first-v1/report.json)。八项在CPU上通过，分别检查准确条件均值与近似引导、输入梯度、跨噪声级条件、重叠帧与运动反例、误差传播、原Flow时间表、原KV状态逻辑和截断梯度。R06/R07从固定Self Forcing快照提取四个定义；R07明确以受控CPU注意力核替代上游GPU依赖。没有运行完整Self Forcing训练、Wan或视频生成。
+
+首轮保留一条PyTorch复制tensor的构造建议警告，不影响八项断言；原脚本和报告保持以便核查，未为消除该警告重跑。读取上述报告不需要重新取得上游源码；执行R脚本需要规格所列Python/PyTorch环境与固定缓存。采用与未读范围见 [续接研究记录](../../research/reading/multimodal-video-generation-continuation-v1.md)。
 
 教学草稿与采用依据见 [1616制作路线](../../research/reading/multimodal-video-generation-intake-v1.md)、[VDM实际阅读记录](../../research/reading/multimodal-video-generation-vdm-v1.jsonl)。正式课程尚未接入，整书仍为私有制作状态。

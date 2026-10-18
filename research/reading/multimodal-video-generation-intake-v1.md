@@ -1,5 +1,9 @@
 # 1616：怎样让生成的画面连续发生
 
+> 2026-10-18续作：1616候选第1—5节已齐，64小节/336公式/85显示/6表/27来源；新增5.1—5.16已作者全文复读，前64038正文bytes保持。Self Forcing v2全19页图文、固定33593df3源码9文件1811行（8全文）实际阅读。R首次八项CPU机制检查通过，原tensor复制建议警告保留；无权重/训练/GPU/完整视频管线，旧A未重跑。下一步第6节已采用源码和C读者接口，第7节评价原文按需实际阅读，第8节与完整B/C/D设计，随后六答案/交互/正式1616。详见multimodal-video-generation-continuation-v1.md及video-generation-continuation-acceptance-v1.json。正式240+7、1616未接入，Goal active、私有制作；整书17方向/家族/原文/Datawhale/最终公开范围不缩减。
+>
+
+
 > 2026-10-18续作：候选第1—4节已齐，48小节/234公式/62显示/5表，新增4.1—4.14作者全文复读，前43077正文bytes原样。Cog条件/Transformer/训练/采样选读18文件3071行（14全文），C3七有限检查+一预期旧配置TypeError达到预期；CFG真实50次调用24次下降，未修复或测画质。B原创材料采用family-v2：160/40/40/20段；首版首帧去重仍有全帧交叉，原件保留，独立重构两版各2340帧确认v2隔离集合零重叠。C采用合同已写，完整B/C/D、模型入口修复、5—8节/六答案/交互仍待续。下一步第5节片段续接及重建引导，从已有VDM全文/ A06出发；需要新长视频材料时再实际阅读。见multimodal-video-generation-conditioning-v1.md及video-generation-conditioning-acceptance-v1.json。Goal active，私有制作，整书范围不缩减。
 >
 

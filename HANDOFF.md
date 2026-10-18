@@ -1,6 +1,20 @@
 # 《零基础入门大模型》换机交接
 
-> **最新续作定位（2026-10-18，1616第4节/条件源码/B素材family-v2）**：Goal active。父4664b706323085c1d473470d63bc6f001e041701，e73ef4确认开始洁净；上一轮与本轮均progress。接收research/video-generation-conditioning-acceptance-v1.json。cb773e核PRIVATE，首版未完成不公开。
+> **最新续作定位（2026-10-18，1616第5节/重建引导/Self Forcing）**：Goal active。父d92704e78ea8cd46ab0e8b1424aad85d6562f172，38ca7a本批开始洁净；上一轮与本轮均progress。接收research/video-generation-continuation-acceptance-v1.json。180bb2核PRIVATE，首版未完成不公开。
+>
+> **下一步第6—8节与完整B/C/D**：读reading/multimodal-video-generation-continuation-v1.md和intake新前缀。第1—5节候选已齐，直接接第6节源码路径与C采用入口（输入、帧数、旧patch、CFG、I2V scale、模型身份许可等未完成），第7节实际采用评价来源时再阅读，第8节/完整B/C/D模型训练采样恢复资源设计，然后六答案/交互/正式1616。统一理解生成/收束/17方向/家族/原文/Datawhale/最终公开全范围保留。用户要求完整实验设计，不默认下载权重、跑全训或云GPU。
+>
+> **实际新阅读**：Self Forcing2506.08009v2全19页文字与页图，PDF3902279B/SHA4374996e5afedccea389065da9371662f7ba04ec8e635aa4eacb3e1781043169。51ad45/ca89be/cd5e02/f29bba/3f68c8/1d40ec/d9d7e6全部页，逐页ledger；项目文字页已读、视频未播。固定33593df3e81fa3ec10239271dd2c100facac6de1源码9文1811行/8全文，causal_model只1—346行，未读全Wan/T5/VAE/外部kernel。该提交Sep2025早于论文v2Nov2025。DF2407.01392v4仍仅元数据摘要，Wan报告仍未通读；Datawhale新增0，16xx无新代理。VDM仅p4复核e48198，不重复全文信用。
+>
+> **R首轮820038**：八CPU有限检查通过，f134fc全部结果读回。R01三维精确均值773/2269、RG约.231375；输入autograd/矩阵/差分一致；R02观测转置链；R03跨级条件与边缘重抽不同；R04零接缝误差仍停；R05标量误差非视频曲线；R06原shift5/flow转换，t0最近档sigma约5/1004非0；R07原KV/RoPE配作者CPU attention、恒等投影，两槽最终V[3,4]，非Wan/原GPU核；R08标量完整梯度96与detach32。3来源4AST。Python3.13.7，torch2.9.1+cpu，1线程。脚本51行tensor复制建议UserWarning保留，未重跑消除；无优化器/权重/训练/GPU/完整管线，原输入/脚本/report冻结，旧A不重跑。
+>
+> **正文**92232B/SHA35732a5d9f5bbf7ec2fa71f413e9474ddb2a56edbbbcba3944793b4e4315e867；2baf21严格336公式85显示6表27来源通过；cee76f/59763f新段全文作者复读，c2088b读回5.9任意K表述。前64038正文bytes原样。第5节区分精确score/各向同性近似、训练前向历史/截断梯度、context0非零sigma、全局RoPE/局部槽、缓存有界/全输出保存。正式仍240+7、无1616、无build/browser；全章与完整B/C/D未完成。
+>
+> **已有边界保持**：B当前family-v2的260段与独立全帧隔离检查、v1重叠反例不动；C1异常/C2七过一失败与单项复核/C3七有限+一旧patch接口异常均原样。Guide23/83、Multisample摘要等旧边界保持。原许可字节与改动声明已补。HANDOFF历史12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持，日志仅追加；无活会话待poll。
+>
+
+
+> **此前续作定位（2026-10-18，1616第4节/条件源码/B素材family-v2）**：Goal active。父4664b706323085c1d473470d63bc6f001e041701，e73ef4确认开始洁净；上一轮与本轮均progress。接收research/video-generation-conditioning-acceptance-v1.json。cb773e核PRIVATE，首版未完成不公开。
 >
 > **下一步第5节**：读reading/multimodal-video-generation-conditioning-v1.md和intake新前缀。第1—4节候选已齐，接片段续接/replacement/重建引导完整推导与近似界，从已读VDM2204.03458v2及A06解析例出发；不重复通读VDM/SVD/Cog，不把尚未采用新长视频文献算已读。然后第6—8节、完整B/C/D训练/采样/恢复/资源设计、六答案/交互/正式1616。统一理解生成/收束/17方向/家族/原文/Datawhale/最终公开全范围保留。
 >

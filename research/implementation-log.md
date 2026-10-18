@@ -2857,3 +2857,12 @@ HANDOFF历史不改、日志仅追加，收据video-generation-cog-acceptance-v1
 B初版ffd1a9通过首帧范围检查，6cde2c全帧审计发现跨split215/173/113重叠；原件保留。66da16按颜色+y家族修正v2，160训练/40验证/40测试/20速度外推，方向颜色均衡；487691不同NumPy算法重构两版各2340帧与完整SHA，v2五组隔离比较零重叠，v1与OOD还重叠80/52。4d19b9和64167c两拼图已看，非模型结果。完整B训练/模型/资源设计尚未完成，C采用合同明确后续接口修复。
 
 候选第4节14小节已完整作者复读945c97/e87c6e，440894严格234公式62显示5表21来源通过；70427B，旧43077正文bytes原样。正式1616未建，240+7不变，无build/browser/新代理。下一步第5节续接重建引导，随后6—8/完整B/C/D/六题解交互/正式页。cb773e核PRIVATE，Goal active，全书原范围不缩减，持续私有备份。HANDOFF历史保持、日志仅追加，接收video-generation-conditioning-acceptance-v1.json。
+
+
+## 2026-10-18：1616续接重建引导、Self Forcing与R有限检查
+
+父d92704e78ea8cd46ab0e8b1424aad85d6562f172，38ca7a开始洁净；上一轮/本轮progress。新增Self Forcing v2全19页文字/页图实际阅读及固定33593df3代码9文1811行/8全文；逐页/逐文件观察和身份单独保存。代码早于论文v2，未扩大到Wan主体、DF原文、视频或Datawhale；VDMp4只复核，旧A不重跑。论文随机退出与推理全步、截断梯度、印刷flow约定、context0最近非零档、有界cache与整段output保存的边界进入正文。
+
+820038首轮执行R八有限检查通过，f134fc全部值读回，规格先于运行。3源4AST，原KV/RoPE配明确替代CPU attention，其他解析/标量例和输入autograd；无预训练权重、优化器、完整训练、GPU或视频质量结果。脚本51行torch.tensor复制建议UserWarning保留于研究记录/接收收据，不修改原脚本/report来重跑消除。
+
+第5节16小节完成作者复读cee76f/59763f，5.9修正一般K措辞并c2088b读回。2baf21严格336公式85显示6表27来源，候选92232B、前64038正文bytes原样。研究记录6bf73d读回，R规格180bb2读回。正式仍240+7、无1616，无build/browser/独立代理审阅。本批接收video-generation-continuation-acceptance-v1.json；后续6—8节/完整B/C/D/六答案交互正式页及整书原范围全部保留，Goal active。180bb2核PRIVATE，持续私有备份；HANDOFF历史保持、日志仅追加。
