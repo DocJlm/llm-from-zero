@@ -1,5 +1,9 @@
 # 第十六编：从可追溯的感知输入到多模态模型
 
+> 2026-10-18：1616视频生成已有前两节18小节候选，严格78公式/20显示通过；VDM v2全部15页图文已读，Lab112 A首次七组精确算术检查通过。正式页未接入，B/C/D完整设计待续；下一步SVD/CogVideoX固定全文及视频VAE采用实现。见reading/multimodal-video-generation-intake-v1.md与video-generation-intake-acceptance-v1.json。1615正式版保持，240内容+7导航，Goal active、私有制作。
+>
+
+
 > 2026-10-18 1615正式接入：139947B/SHAaa7fce2a24d9a9d67c0622ff63121bd48670978ec3c09e2fd43a322a0d62071c，八节131主小节/六答案/六交互，781公式99显示严格通过；候选原样、正式仅去制作注记。目录240内容+7导航，新增1615及1614关联；17313f正式构建通过，37组整页/定点检查通过，36图全看/32采用。B/C/D仍not_started/null/runtimefalse。接收flow-formal-acceptance-v1.json；下一步1616视频生成的一手阅读、原创实验与完整教学，再统一多模态/后续整书范围。Goal active，私有备份未公开。
 >
 

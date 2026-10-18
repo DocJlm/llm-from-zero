@@ -1,6 +1,18 @@
 # 《零基础入门大模型》换机交接
 
-> **最新续作定位（2026-10-18，1615正式页完成）**：Goal active。父497e1564198260df21adeaf08d161a8ac0dfe2f1，677feb核开始洁净；上一轮与本轮均progress。接收research/flow-formal-acceptance-v1.json。5429b5核PRIVATE，完整首版仍未完成未公开。
+> **最新续作定位（2026-10-18，1616前两节与Lab112 A）**：Goal active。父b3e431da24f3c222a139230310d7ffe975c88c42；上一轮与本轮均progress。1615正式验收86文件已逐字节提交，ee3916推送、05b455核HEAD/origin/远端一致且PRIVATE；本批76e8ec再核PRIVATE。接收research/video-generation-intake-acceptance-v1.json，首版未完成未公开。
+>
+> **下一步直接视频潜表示原文与采用实现**：读research/reading/multimodal-video-generation-intake-v1.md及其discovery清单。SVD2311.15127v1、CogVideoX2408.06072v3、Wan2503.20314v2目前仅入口/摘要，正文和代码0；Wan2.2仅定位。按教学依赖接读SVD全文与CogVideoX v3/选用VAE、Transformer和采样源码，固定版本后写第3节及B原创材料、C采用边界；然后余正文、B/C/D完整CPU至多GPU设计、六答案/交互/正式页。不要混CogVideoX搜索v1与v3，或将Wan2.1报告当Wan2.2。
+>
+> **已完成1616范围**：候选reading/multimodal-video-generation-course-candidate.md22071B/SHA4bda5452367376597f31d994560ab1858ba878a3713830cee75ac1314a1cdfe9，2节18小节，0e3763严格78公式/20显示/2表通过；a71976、9b8888全文作者复读，修正2.1轴合并/2.4掩码条件，0e3763、76e8ec看最终句。仅候选，正式docs不存在，240内容+7导航未变，无新build/browser/16xx代理。
+>
+> **来源与实验**：VDM2204.03458v2的15页文字/页图全部读，含附录，24fba8/d94ea3/95edf6/6248a7；cbbd88取得固定PDF8008990B/SHA564428dc63dfe59725377fbcf0b108e1fcc3378b82f32c5b042ce861679da96f。逐页ledger在reading，快照仅.references。式6后解释与前文alpha不一致留记录，未看演示视频/代码/模型，不增加引用论文或Datawhale信用。Lab112 A规格/输入/预期先写，5ca432首次七组通过，b190fd全部读回，76e8ec规格全文读；精确有理数/有限枚举/解析高斯，非训练或autograd。B/C/D完整设计未冻结，禁止写已完成或运行。
+>
+> **保持与范围**：1615及旧实验/失败均不重跑；Flow Guide仍23/83页、Multisample摘要。未下载新模型/数据集、无GPU/费用。HANDOFF历史12558B保持，implementation-log仅追加；接收收据以父收据身份和核对总数承接旧证据，不再重复复制千余行身份表。所有17方向、家族/原文/Datawhale/统一多模态和最终公开验收均保留。无活会话：97882/f5f5d2提交核对结束，93528/9e0c68检索无命中exit1；其余本批命令同步完成。
+>
+
+
+> **此前续作定位（2026-10-18，1615正式页完成）**：Goal active。父497e1564198260df21adeaf08d161a8ac0dfe2f1，677feb核开始洁净；上一轮与本轮均progress。接收research/flow-formal-acceptance-v1.json。5429b5核PRIVATE，完整首版仍未完成未公开。
 >
 > **下一步1616视频生成单元**：先读research/curriculum-multimodal.md及reading/multimodal-flow-formal-v1.md，建立读者问题/采用一手来源/原创输入与完整CPU至多GPU实验合同，再实际阅读全文与采用源码。区分已完成1611视频理解和视频生成（以当前catalog实际标题/编号为准），从图像扩散/DiT/flow到时间轴/时空表示/一致性/计算预算，后续统一理解生成、多模态收束、第17编/家族/论文博客/Datawhale全范围不缩减。不能拿摘要/下载当通读；不得默认云GPU、权重/真实图集下载或全训练。1615已完成的数值/全章阅读/整页检查不无理由重跑。
 >
