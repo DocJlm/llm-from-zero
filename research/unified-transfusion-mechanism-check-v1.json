@@ -1,0 +1,333 @@
+{
+  "passed": false,
+  "date": "2026-10-18",
+  "finished_at_utc": "2026-10-18T15:30:00.537581+00:00",
+  "python": "3.13.7",
+  "torch": "2.9.1+cpu",
+  "device": "cpu",
+  "scope": "Original finite CPU mechanisms only; no official model execution, weights, optimizer, generation benchmark or GPU",
+  "groups": [
+    {
+      "name": "patch_layout",
+      "passed": true,
+      "observed": {
+        "layouts": [
+          {
+            "k": 1,
+            "shape": [
+              1024,
+              8
+            ],
+            "scalar_count": 8192
+          },
+          {
+            "k": 2,
+            "shape": [
+              256,
+              32
+            ],
+            "scalar_count": 8192
+          },
+          {
+            "k": 4,
+            "shape": [
+              64,
+              128
+            ],
+            "scalar_count": 8192
+          },
+          {
+            "k": 8,
+            "shape": [
+              16,
+              512
+            ],
+            "scalar_count": 8192
+          }
+        ],
+        "first_2x2_patch": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271
+        ],
+        "proves": "reordering only"
+      }
+    },
+    {
+      "name": "epsilon_target",
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\research\\check-unified-transfusion-mechanisms-v1.py\", line 28, in record\n    results.append({'name': name, 'passed': True, 'observed': fn()})\n                                                              ~~^^\n  File \"D:\\零基础入门大模型\\research\\check-unified-transfusion-mechanisms-v1.py\", line 58, in epsilon_target\n    close(recovered, x0)\n    ~~~~~^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\research\\check-unified-transfusion-mechanisms-v1.py\", line 23, in close\n    torch.testing.assert_close(torch.as_tensor(a), torch.as_tensor(b), rtol=0, atol=1e-10)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\site-packages\\torch\\testing\\_comparison.py\", line 1589, in assert_close\n    raise error_metas[0].to_error(msg)\nAssertionError: The values for attribute 'dtype' do not match: torch.float64 != torch.int64.\n"
+    },
+    {
+      "name": "time_and_information",
+      "passed": true,
+      "observed": {
+        "same_x0_and_xt_different_epsilon": [
+          0.0,
+          0.25000000000000006
+        ],
+        "discrete_noise_Bayes_accuracy": {
+          "1.0": 1.0,
+          "0.5": 0.75,
+          "0.0": 0.5
+        },
+        "boundary": "finite analogy, not Gaussian noise or a measured captioning model"
+      }
+    },
+    {
+      "name": "attention_boundary",
+      "passed": true,
+      "observed": {
+        "allowed_keys": [
+          [
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          [
+            10
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "two_layer_future_invariance": true,
+        "second_document_isolated": true,
+        "wrong_all_images_rule_leak_at_first_image": 3.7037037037037033
+      }
+    },
+    {
+      "name": "supervision_routes",
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\research\\check-unified-transfusion-mechanisms-v1.py\", line 28, in record\n    results.append({'name': name, 'passed': True, 'observed': fn()})\n                                                              ~~^^\n  File \"D:\\零基础入门大模型\\research\\check-unified-transfusion-mechanisms-v1.py\", line 118, in routing\n    logits = torch.tensor(spec['ce_logits'], requires_grad=True)\nRuntimeError: Only Tensors of floating point and complex dtype can require gradients\n"
+    },
+    {
+      "name": "loss_denominators",
+      "passed": true,
+      "observed": {
+        "image_mean": 5.0,
+        "coordinate_mean": 6.333333333333333,
+        "fixed_image_mean": 7.5,
+        "wrong_patch_reductions": [
+          15.0,
+          30.0
+        ],
+        "ce_gradient": -0.4501660026875221,
+        "image_gradient": 0.3999999999999999,
+        "combined_gradient": 1.549833997312478,
+        "optimizer_calls": 0,
+        "boundary": "original mean convention, not verified official reduction"
+      }
+    },
+    {
+      "name": "generation_state_cache",
+      "passed": true,
+      "observed": {
+        "length_during_three_replacements": [
+          7,
+          7,
+          7
+        ],
+        "final_sequence": [
+          "text0",
+          "text1",
+          "BOI",
+          1.0,
+          0.0,
+          -1.0,
+          -2.0,
+          "EOI",
+          "next-text"
+        ],
+        "wrong_append_length_after_initial_plus_three_updates": 19,
+        "old_image_K": [
+          [
+            1.0,
+            2.0
+          ],
+          [
+            -1.0,
+            3.0
+          ]
+        ],
+        "new_image_K": [
+          [
+            2.0,
+            4.0
+          ],
+          [
+            -1.0,
+            3.0
+          ]
+        ],
+        "boundary": "synthetic replacement trace, not a denoising solver or official KV cache"
+      }
+    },
+    {
+      "name": "compression_budget",
+      "passed": true,
+      "observed": {
+        "image_positions": [
+          1024,
+          256,
+          64,
+          16
+        ],
+        "image_only_reduction": 64,
+        "length_with_100_text_and_markers": [
+          1126,
+          118
+        ],
+        "total_length_ratio": 9.542372881355933,
+        "quadratic_term_ratio": 91.05688020683712,
+        "images_at_fixed_2560_patch_budget": [
+          10,
+          160
+        ],
+        "measured_latency": null
+      }
+    },
+    {
+      "name": "printed_metrics",
+      "passed": true,
+      "observed": {
+        "inverse_fitted_FLOP_ratio": 34.48275862068965,
+        "same_budget_FID_ratio": 1.7619047619047619,
+        "CIDEr_relative_gains": [
+          0.15748031496062992,
+          0.044510385756676554
+        ],
+        "U_Net_accuracy_change_points": -0.10000000000000142,
+        "boundary": "paper-reported numbers and arithmetic, no new benchmark measurement"
+      }
+    }
+  ],
+  "identities": [
+    {
+      "path": "research/unified-transfusion-mechanism-spec-v1.md",
+      "bytes": 3655,
+      "sha256": "68108ea9c3748c3a55bb526ce6fbbb8875b93f55a382413fba3ffee6a9e48f63"
+    },
+    {
+      "path": "research/unified-transfusion-mechanism-inputs-v1.json",
+      "bytes": 1247,
+      "sha256": "2c9953a7050eed12cad4b7b1672e31a6b57478344d17dfb7aa66ddf82085c744"
+    },
+    {
+      "path": "research/check-unified-transfusion-mechanisms-v1.py",
+      "bytes": 10983,
+      "sha256": "af6bbe17fff254c39f793e2972b6cd3d9098ed1ec47f1b5c09c0a6a8ac9e8ec8"
+    },
+    {
+      "path": ".references/multimodal-unified/transfusion-v1/paper.pdf",
+      "bytes": 14087563,
+      "sha256": "22fc9b47e2df5da239e61b3530f468597a4a1329c789e6587191824d61b6c10f"
+    }
+  ],
+  "weights_downloaded": 0,
+  "model_runs": 0,
+  "optimizer_calls": 0,
+  "dependency_installs": 0
+}

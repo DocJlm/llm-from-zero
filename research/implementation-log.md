@@ -2953,3 +2953,14 @@ Goal本轮实际active，父b4c7eccc与本轮均progress；f8f4cd确认PRIVATE�
 本轮get_goal实际active，上轮与本轮均progress；4f5779确认PRIVATE，持续私有备份。主站仍242内容+7导航，无正式1617、新build/browser/代理/Datawhale信用。60d140核25页/16已读记录资产及执行源SHA。纯mask后验与印刷混合矩阵行和、.31/.24差异、单图mask函数范围、零温度并列、返回值和累计温度已明确。取得快照不等全文，omni_attention未读；下载56492/38202均完成，无活会话。
 
 作者f11471/7f5a93读全部新增16小节，0d700b补明概率空间、零温度并列条件、round措辞后复读；09b781旧静态v6保留。初ab3090组合输出截断，prompting用5d8e88/eeb1d3/8aad00完整三段补齐，其余实际部分阅读单列。论文引用不计上游通读。模型类方法确有AST隔离执行，但self为原创固定logit评分器、共5次评分，未加载模型；三注意力函数有限输入对照不证明所有padding/变长情形。完整实验仍待制作，不标goal完成。
+
+
+## 2026-10-18 — 1617 Transfusion原文与第6节
+
+父f9ecba3c548f4ca5f8945ac50e01b79fc1ab3a03。原文2408.11039v1的23页文字/页图通读，逐页记录非批量空标，49项缓存身份23c3f5核对；上游不提交。Meta出版页核采用段落，会议版本和第三方flow实现只发现、不计通读。
+
+新增6.1—6.16，候选107803B/SHA1b816099abedb6dbd24c737cae046440171e9230196965cf4e2d6a913856c660，1—6节78小节/184公式/53显示/6表/38来源；旧正文73723B保持。c0450f/b2c554作者读全，e9aa81/faeac6修订读回，静态v8/v9分别保留，最终v9通过。原版epsilon目标、VAE压缩、标签/attention边界、分母、噪声条件、生成覆盖/KV、预算及表格口径已落实。
+
+九组原创有限CPU检查先规格：570591首轮7过2个dtype错误；原件不改，e46cfd仅两处显式float64修复后重跑失败两组通过，5f6870读报告。没有官方源码执行/完整模型/权重/optimizer/GPU/新依赖，不生成训练曲线或实测时延。第一次合并读页输出不可见后1—3页重新读；e9aa81公式字符串误匹配旧节后faeac6重读新6.7；30555已取得完成，末次poll返回Unknown process id，无重复下载。
+
+get_goal实际blocked，用户授权下继续制作；现有工具无resume，没有再次设置状态或伪报active。23c3f5确认PRIVATE。下一步完整训练评价/受控对照、Lab113设计、题解交互、全章审校/正式1617；后续完整目标不缩。主站242+7，无新build/browser/独立代理/Datawhale信用。HANDOFF历史后缀12558B不变，日志仅追加。本批清单见research/unified-transfusion-intake-acceptance-v1.json。
