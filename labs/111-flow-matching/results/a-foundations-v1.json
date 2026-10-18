@@ -1,0 +1,554 @@
+{
+  "created_at": "2026-10-18T05:08:20.490846+00:00",
+  "python": "3.13.7",
+  "script": {
+    "path": "labs/111-flow-matching/a_foundations.py",
+    "bytes": 9051,
+    "sha256": "264f44f1b797ef51dde2d2aca628413750d0080fa6c6cd10e448c58ab387782a"
+  },
+  "sources": [
+    {
+      "path": "research/manifests/multimodal-flow-primary-v1.json",
+      "bytes": 12387,
+      "sha256": "c441b6c2cc0b0765e56750878a04d67aa5ea509dc04bc82814b6c8b82f107641"
+    },
+    {
+      "path": "research/manifests/multimodal-flow-code-v1.json",
+      "bytes": 10131,
+      "sha256": "bcd590957fbfbada3cbfdc95461e4f2efc2f193aff65ae9882c76a5381f0804d"
+    },
+    {
+      "path": ".references/multimodal-flow/primary-v1/flow-matching-v2.pdf",
+      "bytes": 25147129,
+      "sha256": "5eeb39ba516396924aba4787452f9d0abdee88467a4d0c264d9f66cad0c5ee14"
+    },
+    {
+      "path": ".references/multimodal-flow/primary-v1/repo/examples/2d_flow_matching.ipynb",
+      "bytes": 522686,
+      "sha256": "efc044a0eebc432253174c2469021e44ee6850f8663589bffda71d8c5a9737d2"
+    }
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "affine_pair_and_MSE",
+      "passed": true,
+      "result": {
+        "x0": [
+          2.0,
+          -1.0,
+          0.0,
+          3.0
+        ],
+        "x1": [
+          0.0,
+          3.0,
+          2.0,
+          -1.0
+        ],
+        "velocity": [
+          -2.0,
+          4.0,
+          2.0,
+          -4.0
+        ],
+        "path": [
+          {
+            "t": 0.0,
+            "x_t": [
+              2.0,
+              -1.0,
+              0.0,
+              3.0
+            ]
+          },
+          {
+            "t": 0.25,
+            "x_t": [
+              1.5,
+              0.0,
+              0.5,
+              2.0
+            ]
+          },
+          {
+            "t": 0.5,
+            "x_t": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "t": 1.0,
+            "x_t": [
+              0.0,
+              3.0,
+              2.0,
+              -1.0
+            ]
+          }
+        ],
+        "predicted_velocity": [
+          -1,
+          3,
+          2,
+          -3
+        ],
+        "mean_loss": 0.75
+      }
+    },
+    {
+      "name": "clock_chain_rule",
+      "passed": true,
+      "result": {
+        "t": 0.25,
+        "g_t": 0.0625,
+        "x_g_t": [
+          1.875,
+          -0.75,
+          0.125,
+          2.75
+        ],
+        "d_x_g_t": [
+          -1.0,
+          2.0,
+          1.0,
+          -2.0
+        ],
+        "reverse_velocity": [
+          2.0,
+          -4.0,
+          -2.0,
+          4.0
+        ],
+        "forgetting_clock_derivative_changes_target": true
+      }
+    },
+    {
+      "name": "positive_endpoint_noise",
+      "passed": true,
+      "result": {
+        "sigma_min": 0.1,
+        "terminal_sample": [
+          0.2,
+          2.9,
+          2.0,
+          -0.7
+        ],
+        "velocity": [
+          -1.8,
+          3.9,
+          2.0,
+          -3.7
+        ],
+        "terminal_is_not_exact_x1": true
+      }
+    },
+    {
+      "name": "conditional_mean_loss_decomposition",
+      "passed": true,
+      "result": {
+        "posterior_weights": [
+          0.75,
+          0.25
+        ],
+        "targets": [
+          2,
+          -2
+        ],
+        "best_prediction": 1,
+        "irreducible_variance": 3,
+        "trials": [
+          {
+            "prediction": -3.0,
+            "CFM": 19.0,
+            "FM": 16.0,
+            "gradient_both": -8.0
+          },
+          {
+            "prediction": 0.0,
+            "CFM": 4.0,
+            "FM": 1.0,
+            "gradient_both": -2.0
+          },
+          {
+            "prediction": 1.0,
+            "CFM": 3.0,
+            "FM": 0.0,
+            "gradient_both": 0.0
+          },
+          {
+            "prediction": 2.5,
+            "CFM": 5.25,
+            "FM": 2.25,
+            "gradient_both": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "straight_conditionals_do_not_make_one_step_marginal",
+      "passed": true,
+      "result": {
+        "mean": [
+          2.0,
+          -1.0
+        ],
+        "initial": [
+          1.0,
+          1.0
+        ],
+        "exact_path": [
+          {
+            "t": 0.0,
+            "x": [
+              1.0,
+              1.0
+            ],
+            "velocity": [
+              1.0,
+              -2.0
+            ]
+          },
+          {
+            "t": 0.25,
+            "x": [
+              1.290569415042095,
+              0.5405694150420949
+            ],
+            "velocity": [
+              1.367544467966324,
+              -1.632455532033676
+            ]
+          },
+          {
+            "t": 0.5,
+            "x": [
+              1.7071067811865475,
+              0.20710678118654757
+            ],
+            "velocity": [
+              2.0,
+              -1.0
+            ]
+          },
+          {
+            "t": 0.75,
+            "x": [
+              2.290569415042095,
+              0.04056941504209488
+            ],
+            "velocity": [
+              2.632455532033676,
+              -0.367544467966324
+            ]
+          },
+          {
+            "t": 1.0,
+            "x": [
+              3.0,
+              0.0
+            ],
+            "velocity": [
+              3.0,
+              0.0
+            ]
+          }
+        ],
+        "straight_chord_midpoint": [
+          2.0,
+          0.5
+        ],
+        "one_Euler_step": [
+          2.0,
+          -1.0
+        ],
+        "exact_endpoint": [
+          3.0,
+          0.0
+        ],
+        "model_error": 0,
+        "learned_model": false
+      }
+    },
+    {
+      "name": "nonzero_minimum_regression_loss",
+      "passed": true,
+      "result": [
+        {
+          "t": 0.0,
+          "per_coordinate_MSE": 1.0,
+          "two_coordinate_sum": 2.0
+        },
+        {
+          "t": 0.25,
+          "per_coordinate_MSE": 1.6,
+          "two_coordinate_sum": 3.2
+        },
+        {
+          "t": 0.5,
+          "per_coordinate_MSE": 2.0,
+          "two_coordinate_sum": 4.0
+        },
+        {
+          "t": 0.75,
+          "per_coordinate_MSE": 1.6,
+          "two_coordinate_sum": 3.2
+        },
+        {
+          "t": 1.0,
+          "per_coordinate_MSE": 1.0,
+          "two_coordinate_sum": 2.0
+        }
+      ]
+    },
+    {
+      "name": "Gaussian_mass_conservation",
+      "passed": true,
+      "result": {
+        "cases": [
+          {
+            "t": 0.1,
+            "x": -2.0,
+            "residual": -7.632783294297951e-12
+          },
+          {
+            "t": 0.1,
+            "x": 0.0,
+            "residual": -3.330669073875469e-10
+          },
+          {
+            "t": 0.1,
+            "x": 1.0,
+            "residual": 2.2204460492503128e-11
+          },
+          {
+            "t": 0.1,
+            "x": 3.0,
+            "residual": 1.7347234759768069e-12
+          },
+          {
+            "t": 0.3,
+            "x": -2.0,
+            "residual": -7.836613302725226e-11
+          },
+          {
+            "t": 0.3,
+            "x": 0.0,
+            "residual": 3.330669073875469e-10
+          },
+          {
+            "t": 0.3,
+            "x": 1.0,
+            "residual": -4.662936703425657e-10
+          },
+          {
+            "t": 0.3,
+            "x": 3.0,
+            "residual": 1.367178939504221e-11
+          },
+          {
+            "t": 0.5,
+            "x": -2.0,
+            "residual": -3.759471033093487e-12
+          },
+          {
+            "t": 0.5,
+            "x": 0.0,
+            "residual": 2.4702462297909733e-10
+          },
+          {
+            "t": 0.5,
+            "x": 1.0,
+            "residual": 0.0
+          },
+          {
+            "t": 0.5,
+            "x": 3.0,
+            "residual": 1.2351231148954867e-10
+          },
+          {
+            "t": 0.8,
+            "x": -2.0,
+            "residual": 1.5551524911588952e-13
+          },
+          {
+            "t": 0.8,
+            "x": 0.0,
+            "residual": -9.15933995315754e-11
+          },
+          {
+            "t": 0.8,
+            "x": 1.0,
+            "residual": 1.3322676295501878e-10
+          },
+          {
+            "t": 0.8,
+            "x": 3.0,
+            "residual": -3.5249581031848715e-10
+          },
+          {
+            "t": 0.9,
+            "x": -2.0,
+            "residual": 2.55465136891897e-13
+          },
+          {
+            "t": 0.9,
+            "x": 0.0,
+            "residual": -4.7184478546569147e-11
+          },
+          {
+            "t": 0.9,
+            "x": 1.0,
+            "residual": -3.0531133177191805e-11
+          },
+          {
+            "t": 0.9,
+            "x": 3.0,
+            "residual": -3.2196467714129535e-10
+          }
+        ],
+        "max_absolute_residual": 4.662936703425657e-10
+      }
+    },
+    {
+      "name": "steps_versus_NFE",
+      "passed": true,
+      "result": [
+        {
+          "method": "euler",
+          "steps": 4,
+          "NFE": 4,
+          "endpoint": 2.44140625,
+          "absolute_error": 0.2768755784590451
+        },
+        {
+          "method": "midpoint",
+          "steps": 2,
+          "NFE": 4,
+          "endpoint": 2.640625,
+          "absolute_error": 0.07765682845904509
+        },
+        {
+          "method": "rk4",
+          "steps": 1,
+          "NFE": 4,
+          "endpoint": 2.708333333333333,
+          "absolute_error": 0.009948495125712054
+        },
+        {
+          "method": "euler",
+          "steps": 8,
+          "NFE": 8,
+          "endpoint": 2.565784513950348,
+          "absolute_error": 0.1524973145086972
+        },
+        {
+          "method": "midpoint",
+          "steps": 4,
+          "NFE": 8,
+          "endpoint": 2.6948556900024414,
+          "absolute_error": 0.023426138456603685
+        },
+        {
+          "method": "rk4",
+          "steps": 2,
+          "NFE": 8,
+          "endpoint": 2.71734619140625,
+          "absolute_error": 0.0009356370527950908
+        },
+        {
+          "method": "euler",
+          "steps": 16,
+          "NFE": 16,
+          "endpoint": 2.6379284973665995,
+          "absolute_error": 0.08035333109244558
+        },
+        {
+          "method": "midpoint",
+          "steps": 8,
+          "NFE": 16,
+          "endpoint": 2.711841238551985,
+          "absolute_error": 0.00644058990706009
+        },
+        {
+          "method": "rk4",
+          "steps": 4,
+          "NFE": 16,
+          "endpoint": 2.718209939201323,
+          "absolute_error": 7.188925772227961e-05
+        },
+        {
+          "method": "euler",
+          "steps": 32,
+          "NFE": 32,
+          "endpoint": 2.6769901293781833,
+          "absolute_error": 0.04129169908086183
+        },
+        {
+          "method": "midpoint",
+          "steps": 16,
+          "NFE": 32,
+          "endpoint": 2.7165935224747666,
+          "absolute_error": 0.001688305984278493
+        },
+        {
+          "method": "rk4",
+          "steps": 8,
+          "NFE": 32,
+          "endpoint": 2.7182768444167347,
+          "absolute_error": 4.9840423104186016e-06
+        }
+      ]
+    },
+    {
+      "name": "paper_score_sign_audit",
+      "passed": true,
+      "result": {
+        "source": "arxiv2210.02747v2 pp18-20 eq40/43/46",
+        "alpha": 0.6,
+        "sigma": 0.8,
+        "data": 2.0,
+        "x": 1.0,
+        "beta": 2.0,
+        "score_direct_derivative": 0.3124999999999999,
+        "velocity_from_probability_flow": 1.3125,
+        "velocity_from_affine_path": 1.3125,
+        "eq46_if_s_means_true_score": 0.6875000000000001,
+        "historical_training_code_checked": false
+      }
+    },
+    {
+      "name": "conditional_OT_is_not_global_pairing",
+      "passed": true,
+      "result": {
+        "two_dimensional_independent_pair_cost": 9,
+        "translation_coupling_cost": 5,
+        "same_Gaussian_marginals": true,
+        "model_training": false
+      }
+    },
+    {
+      "name": "upstream_notebook_density_label",
+      "passed": true,
+      "result": {
+        "occupied_unit_squares": 8,
+        "division_scale": 0.45,
+        "occupied_area": 39.50617283950617,
+        "density": 0.0253125,
+        "density_exact": "81/3200",
+        "upstream_colorbar_comment": 0.03125,
+        "scope": "cell7 generator geometry versus cell21 comment; no training or saved output alteration"
+      }
+    }
+  ],
+  "model_runs": 0,
+  "optimizer_steps": 0,
+  "network_calls": 0,
+  "GPU_used": false,
+  "scope": "exact fractions, deterministic formulas, finite differences and small scalar ODE integration; no model benchmark",
+  "upstream_saved_logs_are_this_run": false,
+  "old_checks_rerun": false
+}

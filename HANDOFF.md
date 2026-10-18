@@ -1,25 +1,27 @@
 # 《零基础入门大模型》换机交接
-> **最新续作定位（2026-10-18，1614正式验收）**：Goal active。父0a94b8d386e805413bd9980239581a4c579de3ae，611870核洁净；上一六交互轮与本轮均progress。接收research/dit-formal-acceptance-v1.json，详读research/reading/multimodal-dit-formal-v1.md。完整首版尚未完成、未公开。
+> **最新续作定位（2026-10-18，1615前两节）**：Goal active。父08bd61ddda0435243ea7e0751915ee9ee5b1d648，d7307f核洁净；上一1614正式轮与本轮均progress。接收research/flow-intake-acceptance-v1.json；完整首版尚未完成未公开。
 >
-> **下一步独立1615 flow matching**：先调查一手论文/源码与读者的问题，建立路径、速度、采样的具体算例和原创实验完整设计，再写完整单元。DiT骨干不等于flow目标；视频/统一多模态、第17编、家族专题、论文博客与Datawhale逐篇、整书验收仍待。无需重开Lab110已齐备设计或默认全矩阵模型执行。
+> **下一步RF原文/源码与第3—4节**：先读research/reading/multimodal-flow-intake-v1.md、multimodal-flow-primary-v1.md及ledger。RF2209.03003/作者仓库、Multisample FM仅检索摘要；Guide2412.06264v1仅摘要，不能因读代码而标论文已读。继续一手论文/实现的采用范围，讲路径/参数化、RF/reflow/耦合，再余章与Lab111原创任务/完整A/B/C/D、六完整答案、交互及正式验收。不要重跑已过的A或旧Lab，默认无完整训练/云GPU费用。
 >
-> **正式1614**docs/zh-cn/course/16-multimodal/diffusion-transformer.md130154B/SHA762924cbea8ed7688ba91a25c7b87fa377c15ba6bf08dc920f53f371b6e118f6；八节110主小节、六答案与六交互。候选仅维护注记另存，正文不变；1613只加related，目录正式239内容+7导航。作者全章复读已完成：旧1—3节37小节，611870/b66e02/ff61dd/82b4dc读余73小节与六答案；没有新独立代理。
+> **1615候选**research/reading/multimodal-flow-course-candidate.md23622B/SHA54cff72321cd2b3351adc8c74abdf3dfe87c4f6417e98c85824539c25c5720a9；前两节28小节。6c9c29严格静态146公式/33显示/1表/3来源、先修与内链通过，2d42a9全文作者复读无修改。正式flow-matching.md不存在，正式站点239内容+7导航未变；本轮无build/browser/新代理。
 >
-> **CFG勘误**：6.13正文已正确；旧交互和其测试把s<1误当作者单分支。d21e27复核同一缓存sample_ddp.py80—81行：s≥1断言后才s>1双路。修utils/组件/两测试，cd4cb6两项通过，其他八项未重跑。s<1实际向量/采样计数null，页面“不执行”，代数仍显示；教学固定双路仍可s0。断言在模型加载之后，不代表全进程零成本。旧controls-v1等历史错误保留，最新采用errata-v1与formal证据；不新增论文/源码整库/Datawhale阅读信用。
+> **已读FM**arXiv2210.02747v2，2023-02-08，28页25147129B/SHA5eeb39ba516396924aba4787452f9d0abdee88467a4d0c264d9f66cad0c5ee14。636d35获取并渲染，901291/13c8df/d0edfe/13ae72/049b25分组全文读取；28页图全部view_image。页眉Preprint，不能称已读OpenReview会议正式版。原web因PDF体积过大不能读，OpenReview显示验证页；固定arXiv直接获取成功。原PDF/提取/页图只在.references不提交。
 >
-> **正式验证**16aea0静态：568公式/96显示/9表/24来源，无警告。e814e0全站build exit0/168.24秒，输入身份未变；chunk-size提示保留。output/playwright/dit1614-formal保存全部源/报告/截图/原CLI。整页layout5、interactions14、reading5、search3、navigation9共36组通过；48处超宽内容实际键盘横移。收藏/scrollY20000刷新保留，1613往返，搜索正文4.9精准定位，目录同页/键盘/跨页通过。无监听范围内页面/console/请求异常。
+> **已读Guide所选源码**11568d37f8d5a080e12aa7b5305d9c35ae07d136（commit2026-01-05），99ef96取得13文件且Git blob匹配。12文本1532行全读：9b51e4的README/setup/environment/path/path_sample/scheduler，fd889b的affine/ode_solver/solver/model_wrapper/utils，280e45的LICENSE。Notebook22单元9文字/13代码共213源行280e45全读，03e035提取3原文字输出/2PNG且全看，不执行。README展示图/badges、其他代码/Notebook/图像训练器/torchdiffeq没读。后续Guide不是2023论文实验代码；无新Datawhale全文信用。
 >
-> **截图**28张已逐张看，采用27。mobile-sidebar-fixed截到关闭过渡，旧图保留；55716c只补等待动画结束/right=-32后的mobile-sidebar-settled，已看，无产品改动/整套重跑。宽公式局部横滚与焦点框正常，不冒称全页逐像素或全站无障碍认证。64f605关dit1614formal；071415核唯一PID29644 preview.config.mjs/4184后停，60e998 session96552 exit1是主动停；build81999已终结0，无待poll进程。
+> **来源疑点**FM页19 eq43将score目标写成正(x-mu)/sigma²，与eq42定义不符；页20 eq46若s是真score也与页18eq40/路径导数冲突。A第9项alpha.6/sigma.8/data2/current1/beta2，真实score.3125，正确反向速度1.3125，原eq46按真score读得.6875。保留原文，不据此断言历史训练错。p16无偏是log密度，不是指数后密度；Table1/4部分ImageNet32 NLL数字不同，不静默合并。Guide Notebook原8方格坐标/.45，真实密度.45²/8=.0253125，色条注释1/32不符；setup MIT classifier与明确CC BY-NC4.0 LICENSE不同，未把代码改标MIT。仅核本书采用范围。
 >
-> **Lab110 A**只读入口A_GUIDE_V1.md/a_read_evidence.py/a-evidence-v1.json绑定五旧报告35已完成案例与FP64失败；后续两项FP32/三次固定数组SGD不覆盖旧false。六新题9组有限检查、两次公式分隔符排版失败与修复、旧负零断言/主题控件超时及全部局部图审均保留。旧验收链见dit-interactions/section8/d-design/c-design/b-design等acceptance。没有重跑旧实验。
+> **Lab111 A**labs/111-flow-matching/a_foundations.py首轮3b7a21标准库11组通过，4418b7完整读回：精确插值/MSE、时间重参数化/反向、正终点噪声、条件平均差常数、准确高斯轨迹/一步坍缩、非零损失下界、20点连续性有限差分、等NFE三个标量ODE方法、score符号、耦合成本9vs5、密度注释。模型实例/optimizer/网络/GPU0；脚本拒绝覆盖。B/C/D仅范围合同，材料/模型/矩阵/资源还未冻结，不称完整实验设计已完成。
 >
-> **Lab110 B/C/D完整设计冻结**：B512原创图288/96/128，15去噪器与确定性AE，419作业；C作者H/P路径与两decoder/五指标、54作业；D126配置/660作业，66B别名，新62完整训练243000计划更新，诊断30096，B/D唯一581301。1133联合作业无环；全部not_started/null。B/C跨D门槛定义闭合，runtime仍false。主规范与各NUMERIC/INPUT_DETAILS补充共同采用，未实现完整runner/ZIP64 50K writer，不把有限检查等同完整运行。此前A/B/C/D各来源/输入/脚本/报告/失败字节保留。
+> **1614正式保持**docs/zh-cn/course/16-multimodal/diffusion-transformer.md130154B/SHA762924cbea8ed7688ba91a25c7b87fa377c15ba6bf08dc920f53f371b6e118f6；八节110主小节/六答案/六交互已作者复读/构建/整页验收。见dit-formal-acceptance-v1.json与reading/multimodal-dit-formal-v1.md。568公式/96显示/36整页组与1动画补核、28图看/27采用；48局部宽内容键盘横移。旧sidebar过渡图保留。browserdit1614formal与preview4184/PID29644/session96552已关，build81999exit0；无待poll进程。
 >
-> **来源未知保留**：原DiT25页图文/12文本2650行/7Notebook单元已读，timm7全文1001行+2局部325行已核；未看README两展示图与未采用源码不补信用。C评测器653行等选定源已读，9资产仅HEAD，权重/参考实际hash、M/K未知，VAE模型卡六图未看。Datawhale9.5两图旧已看/错引已核，其他图/PDF缺口保持。旧np.bool/SciPy警告、ImageNet360/417勘误、DiT原许可证第53行尾空格保持。
+> 1614 CFG勘误保持：作者s<1拒绝/s=1单路/s>1双路；旧s≤1单路报告只历史保留，修复后两个定点测试与formal证据有效。断言在模型加载后，不代表全进程零成本。Lab110A五旧报告35完成案例与FP64失败、负零断言/排版/主题控件测试失败均保留，旧验证脚本不重跑。
 >
-> 1613正式已验收；Lab109 B163/C35/D250、Lab108 B60/C28/D102同样未启动/null/runtimefalse。1503–1514独立审阅授权已经用完，不扩展到16xx。全17方向和家族/原文/Datawhale范围不变。
+> **Lab110 B/C/D冻结**：B512原创图288/96/128、15去噪器/AE、419作业；C54作业H/P与两decoder/五指标；D126配置/660作业、66B别名、新62训练243000计划更新/诊断30096，B/D唯一581301。1133联合DAG无环，全部not_started/null，跨D门槛定义闭合/runtimefalse。主规范与数值细则共同采用，无默认完整runner/50K执行。旧来源、设计、报告与失败保持。
 >
-> 每批持续commit/push到DocJlm/llm-from-zero私有仓库，备份不等于公开验收。完整首版通过后才公开仓库和GitHub Pages，已有授权无需重问。默认无云GPU费用。只有所有内容、阅读、验证和公开站点完成后才能goal complete。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
+> 1613/Lab109 B163/C35/D250、1612/Lab108 B60/C28/D102保持未启动/null/runtimefalse。旧DiT/VAE/评测来源的未读图、HEAD不等于权重、实际hash/M/K未知、Datawhale图/PDF缺口不改。详见各旧receipt/reading；原许可证尾空格不删。
+>
+> 全部17方向、后续图像/视频生成/统一多模态、第17编、模型家族、论文博客和Datawhale逐篇范围不变。1503—1514独立审阅授权已用完，不扩16xx。每批持续commit/push到DocJlm/llm-from-zero私有仓库，备份不等于验收。完整首版通过后才公开仓库/Pages，已有授权无需重问。所有交付完成后才能goal complete。历史标记后12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持。
 
 下方保留历史迁移记录。
 
