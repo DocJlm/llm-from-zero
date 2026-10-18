@@ -1,6 +1,22 @@
 # 《零基础入门大模型》换机交接
 
-> **最新续作定位（2026-10-18，CogVideoX全文/时间VAE/1616第3节完成候选）**：Goal active。父c5ca5fe48faf3b39b8fe287e1eb7a7f7033ef074；上一轮与本轮均progress。接收research/video-generation-cog-acceptance-v1.json；30187a核PRIVATE，首版未完成，不公开。
+> **最新续作定位（2026-10-18，1616第4节/条件源码/B素材family-v2）**：Goal active。父4664b706323085c1d473470d63bc6f001e041701，e73ef4确认开始洁净；上一轮与本轮均progress。接收research/video-generation-conditioning-acceptance-v1.json。cb773e核PRIVATE，首版未完成不公开。
+>
+> **下一步第5节**：读reading/multimodal-video-generation-conditioning-v1.md和intake新前缀。第1—4节候选已齐，接片段续接/replacement/重建引导完整推导与近似界，从已读VDM2204.03458v2及A06解析例出发；不重复通读VDM/SVD/Cog，不把尚未采用新长视频文献算已读。然后第6—8节、完整B/C/D训练/采样/恢复/资源设计、六答案/交互/正式1616。统一理解生成/收束/17方向/家族/原文/Datawhale/最终公开全范围保留。
+>
+> **本批代码**：a6b399/213d2d下载固定7a1af715的16新文，仅.references；另补旧diffusion_video266—316和sgm/util6函数。实际18文件3071行、14全文，conditioning-code ledger精确范围；T5主体/SAT框架/采样器全964行未通读。无新论文/视频/Datawhale/16xx代理信用。文本视觉联合注意力、expert AdaLN非MoE、VP v与clean权重、CFG真实索引、EUS整除/启用边界进入正文。
+>
+> **C3首轮33512c**七有限检查+一预期接口异常达到预期，83e4cd全部值/50CFG/栈读回；12执行源25AST。C301/302两样本v误差与加权clean loss .0625/.25；C303嵌入替身，C304恒等patch，C305Identity注意力依赖；不是T5/完整Transformer。C306原VideoDDIM.denoise传50−训练timestep，首−949末31、24次下降，未执行solver状态更新。C307模拟rank10档4组丢8/9、5组完整；非多卡。C308原5B标量patch2在构造器695行TypeError，未来[1,2,2]适配/权重匹配尚未执行。无预训练权重/真实数据/GPU/训练。
+>
+> **B数据采用v2，v1保留**：ffd1a9首版60首帧组/260段，首帧检查过；6cde2c全帧查出train-val215/train-test173/val-test113重叠。66da16 family-v2按颜色+y12家族，每色4/1/1分组，所有x起点同split；分母160/40/40/20，方向/颜色均衡，OOD与test共场景。487691独立NumPy重构两版各2340帧/全部SHA，v1与OOD还重叠80/52，v2五项隔离均0。两张拼图4d19b9/64167c已看，材料是程序图像非模型生成。当前clips331964B/SHA66f163d446726dda044903e12d61cea4da68f770c05a6252c9f1ea1a9101e1bd；旧输入/脚本/report不可覆盖。完整B模型/超参/作业设计仍待续。
+>
+> **正文**70427B/SHA67aa11456e1719fbdc4546bf1ae78eb9c7f5d1ae38bfad74354d0f618c363103；440894严格234公式62显示5表21来源通过，945c97/e87c6e第4节全文作者读回。先前43077正文bytes保持。4.14固定数据再证分层时间期望、补各rank数据分布要求。正式仍240内容+7导航，无1616，无build/browser；全章尚未完成。
+>
+> **C合同与未完成**：C_ADOPTION_CONTRACT_V1.md固定SVD/Cog教学结构但未完成读者推理：SVD65×64修复、Cog首位/输出帧数、旧patch、CFG采样进度、I2V训练/推理scale差异、5B模型许可及权重身份均需采用阶段明确。不要把当前不运行完整模型等同阻塞或完成；用户要求完整实验设计，不默认下载权重/跑全训/云GPU。旧A/C1/C2不重跑，Guide23/83与其余旧边界保持。HANDOFF历史12558B原样、日志仅追加；无活会话待poll。
+>
+
+
+> **此前续作定位（2026-10-18，CogVideoX全文/时间VAE/1616第3节完成候选）**：Goal active。父c5ca5fe48faf3b39b8fe287e1eb7a7f7033ef074；上一轮与本轮均progress。接收research/video-generation-cog-acceptance-v1.json；30187a核PRIVATE，首版未完成，不公开。
 >
 > **下一步**：读reading/multimodal-video-generation-cog-v1.md与intake新前缀；第3节已到3.16，不再从SVD/Cog摘要阶段重启。冻结B原创短片输入和C采用合同，继续实际读CogTransformer/条件/采样源码，写第4节及余4—8；随后完整B/C/D、六题解/交互/正式1616。Wan仍入口元数据，确有采用必要才读对应报告/代码，不能混2.1/2.2。全书17方向、家族、原文、Datawhale、统一多模态/收束、最终公开范围保留。
 >

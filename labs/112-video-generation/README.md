@@ -1,6 +1,6 @@
 # Lab112：从一串画面到连贯的视频生成
 
-当前已有 A 的七组确定性机制检查、C1 的六项有限源码/接口检查和一项输入缺陷复现，以及 C2 的七项有限检查和一项输入边界复核。C2首轮的异常类型预判失败完整保留。B/C/D 的完整训练、模型和资源设计还在制作，有限检查不表示真实视频生成质量已经验证。
+当前已有 A 与 C1—C3 的有限机制/源码检查、B原创材料family-v2和C采用合同。原始失败、接口异常和B初版数据划分反例完整保留。B/C/D 的完整训练、模型和资源设计还在制作，有限检查不表示真实视频生成质量已经验证。
 
 从项目根目录运行：
 
@@ -32,6 +32,16 @@ CogVideoX的时间压缩路线见 [C2规格](C2_COG_TEMPORAL_SPEC_V1.md)、[原�
 
 随后只复核C207，见 [异常类型修正说明](C2_BOUNDARY_RECHECK_V1.md)、[单项脚本](c2_cog_boundary_recheck.py) 和 [复核结果](results/c2-cog-boundary-recheck-v1/report.json)。这次正确确认了输入边界异常；没有修复上游、没有重跑其他七项，也不计视频生成成功。C206仅用原控制方法/包装器和明确的形状适配器，C205才执行原Encoder/Decoder的小随机配置，两者不可混称预训练VAE实测。完整研究范围见 [CogVideoX采用记录](../../research/reading/multimodal-video-generation-cog-v1.md)。
 
-后续 B 将设计原创短片和小模型的条件运动学习；C 将继续固定所选公开视频模型的条件、采样器与评测实现，并明确SVD输入修复、CogVideoX帧数和首帧策略；D 将明确 CPU、单卡、多卡的运行与恢复、比较分母和资源记录。版本、材料、超参和完整作业表需在采用源阅读后补齐，目前不能照此 README 声称 B/C/D 已可完整复现。
+C3的[规格](C3_CONDITIONING_SPEC_V1.md)、[输入](c3-inputs-v1.json)、[脚本](c3_conditioning_probe.py)和[首轮报告](results/c3-conditioning-first-v1/report.json)覆盖七项有限检查及一项预期接口异常。它核对v目标/加权clean误差、条件丢弃、patch/调制、真实CFG调用索引和分层抽样覆盖。旧5B配置的patch标量与较晚构造器不兼容已复现；原CFG调用50次有24次系数下降，未把它改写成递增曲线，也未测画质影响。
+
+B素材当前采用 [family-v2合同](B_DATA_CONTRACT_V2.md)、[输入](b-data-inputs-v2.json)、[生成器](b_build_data_v2.py)和[数据索引](results/b-data-family-v2/clips.jsonl)。共有160段训练、40段验证、40段常规速度测试、20段速度外推测试，均为程序绘制的9帧方块平移。可重建像素，默认保存索引和拼图，不下载真实视频或训练模型：
+
+```powershell
+python -X utf8 labs/112-video-generation/b_build_data_v2.py --output labs/112-video-generation/results/my-b-data
+```
+
+[首版合同](B_DATA_CONTRACT_V1.md)与[首版结果](results/b-data-first-v1/report.json)保留为划分反例：首帧没有重叠，全部帧却有重叠。[独立像素审计](results/b-data-independent-audit-v1.json)重构两版各2340帧，确认v2训练/验证/测试及训练、验证与OOD之间的全部帧精确重叠为0。test与OOD有意共用场景；零重复仍不等于真实视频泛化。
+
+[C采用合同](C_ADOPTION_CONTRACT_V1.md)列明所选SVD/Cog参考和仍待修正的输入、帧数、patch与CFG步序。后续B继续小模型训练/采样/指标设计；C完善完整模型接口与评测；D列CPU、单卡、多卡运行/恢复和资源记录。目前不能照此README声称完整B/C/D已可复现。研究范围详见[本批采用记录](../../research/reading/multimodal-video-generation-conditioning-v1.md)。
 
 教学草稿与采用依据见 [1616制作路线](../../research/reading/multimodal-video-generation-intake-v1.md)、[VDM实际阅读记录](../../research/reading/multimodal-video-generation-vdm-v1.jsonl)。正式课程尚未接入，整书仍为私有制作状态。
