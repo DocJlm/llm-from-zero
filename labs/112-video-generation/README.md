@@ -51,3 +51,13 @@ C4见[预先规格](C4_RELEASE_SPEC_V1.md)、[输入](c4-inputs-v1.json)、[首�
 首轮保留一条PyTorch复制tensor的构造建议警告，不影响八项断言；原脚本和报告保持以便核查，未为消除该警告重跑。读取上述报告不需要重新取得上游源码；执行R脚本需要规格所列Python/PyTorch环境与固定缓存。采用与未读范围见 [续接研究记录](../../research/reading/multimodal-video-generation-continuation-v1.md)。
 
 教学草稿与采用依据见 [1616制作路线](../../research/reading/multimodal-video-generation-intake-v1.md)、[VDM实际阅读记录](../../research/reading/multimodal-video-generation-vdm-v1.jsonl)。正式课程尚未接入，整书仍为私有制作状态。
+
+E评测检查见[预先规格](E_EVALUATION_SPEC_V1.md)、[输入](e-inputs-v1.json)与[原检查器](e_evaluation_probe.py)。首轮在报告JSON序列化时因NumPy int32失败，未留下逐项报告；[失败记录](results/e-evaluation-first-v1/failure.json)和原文件保持，不能将其记为九项通过。
+
+[限定修正](E_REPORT_RECHECK_V1.md)只修报告保存，九项重跑后的[结果](results/e-evaluation-report-recheck-v1/report.json)全部通过。复现应使用新目录：
+
+```powershell
+python -X utf8 labs/112-video-generation/e_evaluation_report_recheck_v1.py --output labs/112-video-generation/results/my-e-run
+```
+
+需要固定上游文本缓存、NumPy、PyTorch CPU和OpenCV，实际版本见报告。原[E适配](e_evaluation_interfaces_v1.py)提供透明矩距离和覆盖预检。E执行原MAE、汇总、条件分母等选定方法，人工替代特征、光流和检测标签；没有下载权重、解码真实视频或运行完整FVD/VBench。原警告、单帧NaN、短序列动态误判和零覆盖除零均作为边界证据保留，不当作模型失败。完整采用与范围见[评测研究记录](../../research/reading/multimodal-video-evaluation-v1.md)。

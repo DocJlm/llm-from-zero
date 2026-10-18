@@ -49,3 +49,11 @@ R06/R07采用 [guandeh17/Self-Forcing固定提交](https://github.com/guandeh17/
 C4采用官方[v1.0提交4aebdb4](https://github.com/zai-org/CogVideo/tree/4aebdb4b661d351f35c329d8433dfce3b3929907)。该提交的代码LICENSE与已保存的LICENSE-COG-APACHE-2.0.txt逐字节相同。原版模型参数另见[固定MODEL_LICENSE](https://github.com/zai-org/CogVideo/blob/4aebdb4b661d351f35c329d8433dfce3b3929907/MODEL_LICENSE)，本项目未下载或分发模型。
 
 原AST定义与采样入口选定语句保留；C4的小卷积、双Upsample代替完整VAE、记录编码器、常值/线性预测替身与白名单依赖替代在规格和报告中明示。首轮脚手架遗漏常量的失败原样保留，限定复核不修改上游。c_release_interfaces_v1.py为本项目的显式几何预处理与进度CFG适配；派生sampler仍使用原solver更新，但denoise/CFG政策改变，不应归属为上游官方修复或模型质量结果。
+
+## FVD/VBench评价来源
+
+本批阅读[google-research固定提交](https://github.com/google-research/google-research/tree/3ef52111c1fabc301880818f5a547570e926a76b/frechet_video_distance)的FVD调用层，没有在E执行其TensorFlow/TF-GAN/I3D模型；高斯距离帮助函数是本项目原创代数例。来源文件保留Google Research Authors版权头于本地缓存，代码根许可完整字节另存[LICENSE-FVD-APACHE-2.0.txt](LICENSE-FVD-APACHE-2.0.txt)。
+
+E按白名单动态提取[VBench固定提交](https://github.com/Vchitect/VBench/tree/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490)的7文件、22个AST节点（15定义与7常量），原函数体保持，文本快照不提交。人工帧/特征/光流/检测标签、恒等模型、模拟rank汇总及未运行的依赖在规格明确；首轮报告器失败后只修JSON标量转换，未改上游。项目归属与固定路径保存在manifest和报告，许可完整字节见[LICENSE-VBENCH-APACHE-2.0.txt](LICENSE-VBENCH-APACHE-2.0.txt)。根LICENSE附录的字面年份/姓名占位符不代填；两仓库许可空白等价，字节SHA分别保存。
+
+代码许可不等于I3D、DINO、CLIP、RAFT、AMT、GRiT、MUSIQ等模型或训练数据的许可。本批没有下载或分发它们的权重，不执行排行榜提交。论文原图/全文仅本地阅读；本章使用原创文字、公式与人工控制例，不把作者视频或原实验分数称为本项目结果。

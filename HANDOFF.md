@@ -1,5 +1,21 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（2026-10-18，1616第7节/FVD与VBench/E）**：Goal active。父a006b46be5f2dab498630896a60d1d5ebc99bb3a；558117起始洁净，e1c4fd确认仅本批待交成果。接收research/video-evaluation-acceptance-v1.json。3ab7fc核PRIVATE，保持完整首版前不公开。此前与本轮均progress，不是阻塞。
+>
+> **下一步直接第8节及完整B/C/D**：先看research/reading/multimodal-video-evaluation-v1.md、Lab112 README、B_DATA_CONTRACT_V2.md与C_RELEASE_CONTRACT_V2.md。1—7节候选已齐；B按已有family-v2 160/40/40/20段、9帧64²补完整小模型/训练/采样/基线/指标/恢复；C按官方原版SAT v1.0补模型作业、条件缓存/磁盘恢复/媒体输出读回/自定义评价；D补CPU到多GPU资源设计。然后六答案/交互/全章作者审校/正式1616。统一理解生成、综合项目、第17编、家族/原文/Datawhale/最终公开全部保留。用户要完整设计，不默认下载权重、全训或云GPU。
+>
+> **本批阅读**：FVD1812.01717v2全部17页；VBench CVPR2024正文12页和supp18页全部图文，共47页。逐页jsonl与manifest已存；不混用arXiv v1，CVF网页403后官方portal普通读取成功。固定google-research 3ef52111c1fabc301880818f5a547570e926a76b与VBench fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490。实际代码21文件2736独立行，19全文/1部分README/1空白等价许可去重；utils遗漏42—97已18eefa补读，某次完全不可见输出不计信用。2026快照不冒称论文历史精确代码。无第三方骨干全文、权重、视频、数据、Datawhale新信用，也无16xx新代理。
+>
+> **E首轮与修正**：ac8b13九组执行后在报告JSON保存因NumPy int32 TypeError退出，没有report/逐项证据，不能记通过；failure.json绑定原规格/输入/脚本/适配SHA。E_REPORT_RECHECK_V1.md先冻结，f36671仅AST添加JSON default标量.item后重跑九项全过；91a517全值与AST读回。原文件不改；旧A/C/R不重跑。7来源22AST（15定义+7常量），Python3.13.7/NumPy1.26.4/torch2.9.1+cpu/OpenCV4.12/1线程；无I3D/DINO/RAFT/AMT/GRiT等完整指标网络，GPU/训练/真实媒体解码0。
+>
+> **主要结果**：Gaussian平方W2例2和.7712204476543398，同矩不同分布0；分批距离4而全体0；闪烁静态1/黑白黑0/单帧NaN两警告保留；动态T2计数0让零流True；subject原单进程3/8、模拟汇总7/12（不是多卡）；颜色条件.5覆盖.25全帧.125，零覆盖排除/全零除零；Q1/S0总分.8、scene归一可>1；A4四点Spearman.8而Pearson.965075706，后者近印刷.9651，不猜作者内部代码；3取8重复尾帧。全部是有限机制，不称真实生成质量。
+>
+> **正文与边界**：candidate140199B/SHA64d131e5b9c3a7423a22936593b6c09a7a4af2543d152cff07f64016a9b86866；8759c7严格406公式105显示7表42来源通过，591f67/c42fb9第7节全文复读；前1—6节103073正文bytes保持。完整章与B/C/D仍待续，正式240+7，无1616/build/browser。原FAQ<5秒；49/8覆盖6.125秒，不能冒称原短片完整VBench；后续C选定自定义窗口需单列整段事件/覆盖，不混称完整Long。
+>
+> **保留**：C采用SAT v1.0 4aebdb4（不是后期1.5main）；C4原四过三失败与只复核三项、C1/2/3与R原记录保持。B family-v2全帧隔离及v1泄漏反例原样。新代码许可完整字节/归属/依赖替代已保存。HANDOFF历史12558B/SHA1ff59698110228b1b0f72ca88fd2d9c7684dffa0d4b29a37145c2e2e1f9b96c2保持；日志只追加。无活会话待poll，下列较旧前缀仅历史定位。
+>
+
+
 > **最新续作定位（2026-10-18，1616第6节/官方SAT v1.0/C4）**：Goal active。父45672f7f6b812c807c881b15f92d5d38f5db1982，4c682b开始洁净；上一轮与本轮均progress。接收research/video-generation-release-acceptance-v1.json。3188fc核PRIVATE，完整首版前不公开。
 >
 > **下一步直接第7节**：读reading/multimodal-video-generation-release-v1.md、C_RELEASE_CONTRACT_V2.md与intake最新前缀。候选1—6节已齐；采用FVD/VBench等评价来源时实际阅读全文与必要实现，不能把引用列表计通读；接第8节、完整B/C/D模型/训练/采样/启动恢复/输出与资源设计，六答案/交互/全章作者复读/正式1616。统一理解生成/收束/17方向/家族/论文博客/Datawhale/最终公开全范围保留。用户要完整实验设计，不默认下载权重/全训/云GPU。
