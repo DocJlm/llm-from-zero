@@ -1,5 +1,5 @@
 import DefaultTheme from 'vitepress/theme'
-import { onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
+import { onMounted, onBeforeUnmount, nextTick, watch, defineAsyncComponent } from 'vue'
 import { useRoute } from 'vitepress'
 import 'katex/dist/katex.min.css'
 import 'viewerjs/dist/viewer.css'
@@ -82,6 +82,7 @@ export default {
     app.component('FailureEvidenceLab', FailureEvidenceLab)
     app.component('ResearchRecordsLab', ResearchRecordsLab)
     app.component('SmallLmProjectLab', SmallLmProjectLab)
+    app.component('CapabilityProjectLab', defineAsyncComponent(() => import('./components/CapabilityProjectLab.vue')))
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {

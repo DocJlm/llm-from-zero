@@ -19,6 +19,7 @@ prerequisites:
     title: 损失函数：分数、标签与平均分母
     link: /zh-cn/course/04-neural-networks/loss-input-contracts
 related:
+  - course-capability-improvement-project
   - course-reproducing-a-specific-claim
   - course-reading-research-evidence
   - course-qlora-quantized-base

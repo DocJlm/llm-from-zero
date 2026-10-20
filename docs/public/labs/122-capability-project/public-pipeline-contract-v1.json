@@ -1,0 +1,60 @@
+{
+  "schema": "lab122-public-pipeline-v1",
+  "date": "2026-10-21",
+  "purpose": "public-research-v1",
+  "status_at_freeze": "before pretrained weight loading or public study execution",
+  "reference_prepared_manifest_sha256": "d0c014a7bec1f7bc6cc8e24e660c0fb983f5ea7b8a478f155d5165ddfcac4f90",
+  "alternate_preparation": "accept a separately supplied manifest SHA only when all six row-file bytes, tokenizer assets, original dataset identity and current producer sources match the frozen reference; record its actual provenance",
+  "evaluation": {
+    "roles_during_training": ["new-validation", "old-validation"],
+    "generation_max_new_tokens": 64,
+    "generation_batch": 1,
+    "generation_cache": false,
+    "decoding": "full-vocabulary argmax, first ID on exact ties, only im_end151645 stops",
+    "teacher_forced": "one row at a time; content and EOS sums kept separate",
+    "rank_policy": "rank0 evaluates the unwrapped model while other ranks wait; never a rank0-only DDP forward",
+    "all_invalid_outputs_retained": true
+  },
+  "checkpoint": {
+    "observe_steps": [0, 50, 100, 150],
+    "also_save_requested_partial_stop": true,
+    "immutable_files": true,
+    "full_step0": "base reference and initial optimizer/RNG, no duplicate pretrained weights",
+    "full_positive_step": "FP32 model excluding the tied lm_head duplicate, optimizer and complete run state",
+    "lora": "all A/B parameters, optimizer and run state; frozen base identified externally",
+    "per_rank_rng": ["torch_cpu", "current_cuda"],
+    "resume_requires_same_world_size_and_identity": true,
+    "partial_file": "write .part, fsync, rename, then write digest marker; incomplete files are not resumable records",
+    "old_checkpoints_pruned": false
+  },
+  "selection": {
+    "required_complete_trials": 12,
+    "same_cohort_identity": true,
+    "reject_partial_or_missing_trials": true,
+    "one_lr_and_step_per_method_across_all_three_seeds": true,
+    "guardrail_float_epsilon": 1e-12,
+    "baseline_metric_tolerance": 1e-6,
+    "selected_is_not_deployment_approval": true,
+    "no_eligible_candidate": "no confirmation entry for that method; keep development results",
+    "selected_step0": "score the common base once, do not claim an adaptation gain"
+  },
+  "confirmation": {
+    "selection_file_and_external_sha_required": true,
+    "write_bound_inputs_before_parsing_confirmation_examples_for_scoring": true,
+    "roles": ["new-confirmation", "old-confirmation"],
+    "base_once": true,
+    "all_selected_seeds_preserved": true,
+    "no_test_based_reselection": true
+  },
+  "resources": {
+    "record_every_attempt_including_failed": true,
+    "record_cuda_peak_allocated_and_reserved": true,
+    "record_checkpoint_bytes_and_elapsed_phases": true,
+    "currency_cost": null,
+    "checkpoint_array_only_estimate_bytes_full_positive": 7152599040,
+    "checkpoint_array_only_estimate_bytes_lora_positive": 60555264,
+    "estimates_exclude_metadata_and_validation_records": true
+  },
+  "default_pretrained_download": false,
+  "default_gpu_execution_by_author": false
+}

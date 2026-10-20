@@ -13,6 +13,7 @@ prerequisites:
     title: Qwen3 首发系列：规模、训练与思考控制
     link: /zh-cn/models/qwen3
 related:
+  - course-capability-improvement-project
   - lab-qwen3
   - course-data-splits-generalization
   - paper-mimo-7b

@@ -29,4 +29,6 @@ outline: false
 
 把这些约定接到[从原始语料训练一个可复查的小语言模型](./17-independent-research/small-language-model-project)，沿数据、更新、恢复和生成检查完整证据。
 
+接着完成[能力适配综合项目](./17-independent-research/capability-improvement-project)，同时检查新题、旧题、证据不足判断与实际代价。
+
 <ContentDirectory kind="course" />

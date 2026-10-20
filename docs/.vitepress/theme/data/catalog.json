@@ -1165,6 +1165,7 @@
       }
     ],
     "related": [
+      "course-capability-improvement-project",
       "lab-qwen3",
       "course-data-splits-generalization",
       "paper-mimo-7b"
@@ -1293,6 +1294,7 @@
       }
     ],
     "related": [
+      "course-capability-improvement-project",
       "course-inference-local-deployment",
       "paper-qwen3",
       "lab-qwen3",
@@ -4313,6 +4315,62 @@
     "slug": "labs/small-lm-project",
     "link": "/zh-cn/labs/small-lm-project",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/121-small-lm-project/README.md"
+  },
+  {
+    "id": "lab-capability-project",
+    "title": "比较一次能力适配，并保留旧题与原始失败",
+    "description": "从原创记录题、同一CPU基座和六个适配分支，走到恢复、严格评分、旧题四格和固定公开模型的单多GPU研究设计。",
+    "kind": "lab",
+    "part": "独立研究实验",
+    "order": 136,
+    "prerequisites": [
+      {
+        "id": "course-capability-improvement-project",
+        "title": "改进一种能力，同时检查付出了什么代价",
+        "link": "/zh-cn/course/17-independent-research/capability-improvement-project"
+      },
+      {
+        "id": "course-small-sft-training",
+        "title": "让小模型练习回答：完成一次可恢复的 SFT",
+        "link": "/zh-cn/course/10-finetuning/small-sft-training"
+      }
+    ],
+    "related": [
+      "course-lora-low-rank-updates",
+      "course-checking-retained-abilities",
+      "course-chat-templates-labels",
+      "course-linking-results-runs-and-resources",
+      "model-qwen3",
+      "paper-qwen3"
+    ],
+    "goals": [
+      "从父组重建训练、开发与确认题并核严格参考答案",
+      "从同一CPU基座比较全量与LoRA三seed的固定预算",
+      "区分新阶段适配与完整状态恢复",
+      "阅读全部原始错误和同题前后的保持四格",
+      "在新目录完成有限解压检查，明确公开GPU研究尚未执行"
+    ],
+    "code": "labs/122-capability-project/README.md",
+    "sources": [
+      {
+        "title": "固定Qwen3-0.6B来源",
+        "url": "https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca",
+        "version": "模型卡、配置、模板和tokenizer采用范围见课程；包不包含上游tokenizer或预训练权重"
+      },
+      {
+        "title": "LoRA原始论文v2",
+        "url": "https://arxiv.org/abs/2106.09685v2",
+        "version": "低秩增量原理；本实验使用原创实现，初始化和覆盖模块单独固定"
+      },
+      {
+        "title": "PyTorch2.9.1 DDP",
+        "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/torch/nn/parallel/distributed.py",
+        "version": "既读梯度平均与no_sync范围；CPU算式检查不替代真实NCCL"
+      }
+    ],
+    "slug": "labs/capability-project",
+    "link": "/zh-cn/labs/capability-project",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/122-capability-project/README.md"
   },
   {
     "id": "course-files-paths-terminal",
@@ -8021,6 +8079,7 @@
       }
     ],
     "related": [
+      "course-capability-improvement-project",
       "course-reproducing-a-specific-claim",
       "course-reading-research-evidence",
       "course-qlora-quantized-base",
@@ -8352,6 +8411,7 @@
       }
     ],
     "related": [
+      "course-capability-improvement-project",
       "course-choosing-adaptation",
       "course-preferences-reward-models"
     ],
@@ -14903,6 +14963,7 @@
       }
     ],
     "related": [
+      "course-capability-improvement-project",
       "course-learning-from-failed-experiments",
       "lab-controlled-comparisons",
       "course-formulating-research-questions",
@@ -15090,6 +15151,7 @@
       }
     ],
     "related": [
+      "course-capability-improvement-project",
       "lab-small-language-model-project",
       "model-pythia",
       "paper-pythia",
@@ -15144,5 +15206,81 @@
     "slug": "course/17-independent-research/small-language-model-project",
     "link": "/zh-cn/course/17-independent-research/small-language-model-project",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/121-small-lm-project/README.md"
+  },
+  {
+    "id": "course-capability-improvement-project",
+    "title": "改进一种能力，同时检查付出了什么代价",
+    "description": "从同一基座比较全量SFT与LoRA，把记录求和、证据不足、旧题保持、三seed、恢复和资源接成一个项目，并区分参考概率改善与实际回答改善。",
+    "kind": "course",
+    "part": "第十七编 · 独立研究与综合项目",
+    "order": 1708,
+    "prerequisites": [
+      {
+        "id": "course-small-language-model-project",
+        "title": "从原始语料训练一个能复查的小语言模型",
+        "link": "/zh-cn/course/17-independent-research/small-language-model-project"
+      },
+      {
+        "id": "course-lora-low-rank-updates",
+        "title": "只改一小部分参数：LoRA 的低秩增量",
+        "link": "/zh-cn/course/10-finetuning/lora-low-rank-updates"
+      }
+    ],
+    "related": [
+      "lab-capability-project",
+      "course-chat-templates-labels",
+      "course-small-sft-training",
+      "course-checking-retained-abilities",
+      "course-designing-controlled-comparisons",
+      "course-learning-from-failed-experiments",
+      "course-linking-results-runs-and-resources",
+      "course-answer-verifiers",
+      "model-qwen3",
+      "paper-qwen3"
+    ],
+    "goals": [
+      "把能力改进写成包含任务、条件、基线和代价的具体比较",
+      "按父组组织相关变体并固定训练、开发和确认用途",
+      "对齐角色模板、答案标签、停止符和逐题严格评分",
+      "从矩阵形状解释全量与LoRA改变什么、保留什么",
+      "区分参考答案概率、自由生成正确率和旧题条件保持率",
+      "冻结跨seed的共同开发选择并完成CPU至多GPU执行设计"
+    ],
+    "code": "labs/122-capability-project/README.md",
+    "sources": [
+      {
+        "title": "Qwen3-0.6B固定模型卡与配置",
+        "url": "https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca",
+        "version": "采用既有模型卡指定段和config读取；固定后训练模型，不宣称最新，预训练权重未取得"
+      },
+      {
+        "title": "Qwen3固定非思考聊天模板",
+        "url": "https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer_config.json",
+        "version": "采用已核的单轮非思考分支；1680题前缀和标签另有独立重建，不外推全部工具或多轮模板"
+      },
+      {
+        "title": "Transformers v4.57.3 Qwen3实现",
+        "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/qwen3/modeling_qwen3.py",
+        "version": "采用既读形状、共享头及429至503行的forward和labels边界，当前使用原创LoRA"
+      },
+      {
+        "title": "LoRA原始论文v2",
+        "url": "https://arxiv.org/abs/2106.09685v2",
+        "version": "沿用既有26页全文记录；本章采用第4节低秩增量并自行推导梯度，初始化按本项目实现另述"
+      },
+      {
+        "title": "LoRA Learns Less and Forgets Less v2",
+        "url": "https://arxiv.org/html/2405.09673v2",
+        "version": "采用既读第3节、4.3至4.4、4.7指定范围；未读图中精确点或全部附录，不迁移论文成绩"
+      },
+      {
+        "title": "PyTorch2.9.1 DistributedDataParallel",
+        "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/torch/nn/parallel/distributed.py",
+        "version": "沿用400至424、1436至1464行的平均梯度与no_sync范围；本项目真实NCCL运行仍未执行"
+      }
+    ],
+    "slug": "course/17-independent-research/capability-improvement-project",
+    "link": "/zh-cn/course/17-independent-research/capability-improvement-project",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/122-capability-project/README.md"
   }
 ]

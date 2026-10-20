@@ -13,6 +13,7 @@ prerequisites:
     title: 跟着教师学：示范、概率分布与学生自己的前缀
     link: /zh-cn/course/10-finetuning/learning-from-a-teacher
 related:
+  - course-capability-improvement-project
   - course-choosing-adaptation
   - course-preferences-reward-models
 goals:

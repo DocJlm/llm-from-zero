@@ -37,4 +37,6 @@ outline: false
 
 用[小语言模型综合项目](./small-lm-project)，完成原创材料的准备、CPU训练与恢复，并保留全部生成和公开材料的停止决定。
 
+用[能力适配项目](./capability-project)复查同一基座的全量与LoRA结果，保留所有旧题配对、零分母和原始失败。
+
 <ContentDirectory kind="lab" />

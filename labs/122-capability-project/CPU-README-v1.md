@@ -78,7 +78,7 @@ python -B -X utf8 labs/122-capability-project/cpu_train_v1.py --prepared labs/12
 
 LoRA将method改成lora，其他seed使用17082/17083并更换目录。精确恢复另建前5步目录（--until 5），再传--resume与--resume-sha到新目录；until指累计更新上限，默认12，不是额外12步。已有目录、源/数据/环境不符或权重文件冒充完整状态都应拒绝，不能删检查继续。
 
-制作端完整矩阵入口是research/run-capability-cpu-v1.py，其固定参考目录已存在，不能直接重跑覆盖。自己的研究应复制方案到新版本、明确输出路径并保留变更，再完整核查。参考包将来还要按最终章节组织，不能把本阶段文件当作独立读者包已验收。
+制作端完整矩阵入口是research/run-capability-cpu-v1.py，其固定参考目录已存在，不能直接重跑覆盖。自己的研究应复制方案到新版本、明确输出路径并保留变更，再完整核查。读者包保留本Lab和固定原创decoder的目录结构；解压后的有限连接检查使用reader_check_v1.py，实际检查范围另见正式接入记录。
 
 ## 结论范围
 
