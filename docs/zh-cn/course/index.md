@@ -25,4 +25,6 @@ outline: false
 
 遇到没有达到预期的结果时，接着[定位证据停在哪一步](./17-independent-research/learning-from-failed-experiments)，区分执行问题、测量不足和结论精度。
 
+再把[结果、运行和资源重新对应](./17-independent-research/linking-results-runs-and-resources)，让每条结论都能追到采用的条件与原件。
+
 <ContentDirectory kind="course" />

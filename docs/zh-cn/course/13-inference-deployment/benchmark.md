@@ -16,6 +16,7 @@ prerequisites:
     title: 一个人还没答完，下一位能进来吗
     link: /zh-cn/course/13-inference-deployment/serving-schedule
 related:
+  - course-linking-results-runs-and-resources
   - course-designing-task-evaluation
   - course-inference-prefill-decode
   - course-inference-kv-cache

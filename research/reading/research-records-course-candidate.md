@@ -13,6 +13,7 @@ prerequisites:
     title: 选一套能训练、也能接着训练的方案
     link: /zh-cn/course/12-training-systems/training-plan-and-recovery
 related:
+  - lab-research-records
   - course-formulating-research-questions
   - course-designing-controlled-comparisons
   - course-training-profiling
@@ -40,7 +41,7 @@ sources:
 
 # 让结果、运行和资源重新对应
 
-制作状态：完整候选，尚未接入正式目录。Lab120的文件检查、独立读回和作者资源算术已执行；没有新的模型实验或检查点恢复。
+制作状态：1706作者复读与Lab120有限执行已完成；两项保存记录互动、正式页及下载在本批接入，生产站验收另存，不代表真实模型研究或整书验收。
 
 你打开一张比较表，看到“四段资料比两段资料更好”。旁边有两个文件夹，分别叫`final`和`final-new`，还有一份截图。你记得中途改过分词方法，也重试过一次超时，但已经说不清表里采用的是哪次回答。
 
@@ -339,6 +340,8 @@ planned-extension没有开始，程序把它单列为计划，不加入已观察
 
 因此Lab120输出`planned_segments`、`unknown_end_segments`和`total_complete`。这些字段服务本例的解释，不是对未来资源的预测。若一份输入只有计划、没有任何已观察区间，观察包络留空，不能假装测到了“项目耗时0秒”。
 
+<ResearchRecordsLab mode="resources" />
+
 ## 7 交出一份可以核对的包
 
 ### 7.1 先固定交付范围，再列清单
@@ -358,6 +361,8 @@ planned-extension没有开始，程序把它单列为计划，不加入已观察
 独立保存的值本身也需要可信来历。若它就是从同一份已被改动的包中现算出来，再当作“外部预期值”，就没有提供新的约束。摘要也不是数字签名；它没有独立证明作者身份。
 
 Lab120实际检查了这条边界：只改文件时，文件校验失败；文件与对应清单一起改后，无外部锚点的字节检查可通过；继续使用事先保留的旧清单摘要则会拒绝。
+
+<ResearchRecordsLab mode="integrity" />
 
 ### 7.3 新目录验证，先读回，再决定是否执行
 

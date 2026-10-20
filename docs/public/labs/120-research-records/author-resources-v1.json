@@ -1,0 +1,17 @@
+{
+  "schema": "research-records-author-resources-v1",
+  "provenance": "author_assumptions_not_observed_hardware_or_model_runs",
+  "clock": "one_authored_timeline_seconds",
+  "scope": "Separate teaching example, not the cost of archived Lab119. Each row denotes a distinct allocation segment; child spans must not be added again. Device classes are fictional and not equivalent compute units.",
+  "segments": [
+    {"id":"prep","attempt":"prep","status":"succeeded","device_class":"CPU-slot","devices":4,"start":-20,"end":0,"last_observed":null,"resumes_attempt":null},
+    {"id":"a-allocation","attempt":"A","status":"succeeded","device_class":"GPU-A","devices":2,"start":0,"end":120,"last_observed":null,"resumes_attempt":null},
+    {"id":"b-allocation","attempt":"B","status":"failed","device_class":"GPU-A","devices":1,"start":30,"end":90,"last_observed":null,"resumes_attempt":null},
+    {"id":"c-allocation","attempt":"C","status":"interrupted","device_class":"GPU-A","devices":2,"start":120,"end":null,"last_observed":150,"resumes_attempt":null},
+    {"id":"eval-allocation","attempt":"evaluation","status":"succeeded","device_class":"GPU-B","devices":1,"start":100,"end":160,"last_observed":null,"resumes_attempt":null},
+    {"id":"c-next-allocation","attempt":"C-next","status":"succeeded","device_class":"GPU-A","devices":2,"start":180,"end":240,"last_observed":null,"resumes_attempt":"C"},
+    {"id":"planned-allocation","attempt":"planned-extension","status":"planned","device_class":"GPU-A","devices":4,"start":null,"end":null,"last_observed":null,"resumes_attempt":null}
+  ],
+  "unmeasured": ["energy", "money", "FLOPs", "memory_peak", "release_time_of_C"],
+  "allocation_note": "Concurrent rows are assumed to occupy separate allocations. C-next uses a separate allocation; its start does not establish when C released resources."
+}

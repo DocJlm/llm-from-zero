@@ -33,4 +33,6 @@ outline: false
 
 用[失败证据笔记练习](./failure-evidence)，分开保存观察、解释与下一项检查的结果分支。
 
+用[研究记录包练习](./research-records)，核对来源身份，并分开计算已观察占用与未知部分。
+
 <ContentDirectory kind="lab" />

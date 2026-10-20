@@ -39,6 +39,7 @@ import ResearchEvidenceLab from './components/ResearchEvidenceLab.vue'
 import ReplicationTargetLab from './components/ReplicationTargetLab.vue'
 import ControlledComparisonLab from './components/ControlledComparisonLab.vue'
 import FailureEvidenceLab from './components/FailureEvidenceLab.vue'
+import ResearchRecordsLab from './components/ResearchRecordsLab.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 
 export default {
@@ -78,6 +79,7 @@ export default {
     app.component('ReplicationTargetLab', ReplicationTargetLab)
     app.component('ControlledComparisonLab', ControlledComparisonLab)
     app.component('FailureEvidenceLab', FailureEvidenceLab)
+    app.component('ResearchRecordsLab', ResearchRecordsLab)
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {

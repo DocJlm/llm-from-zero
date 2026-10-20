@@ -1,0 +1,561 @@
+{
+  "scope": "view retained real file checks and two authored resource states; no browser verification, model or recovery execution",
+  "anchor": "ac85edb539ea796c1bcc3bc83635a6019a7ed46cd6397a1d6f86507be0c22cb9",
+  "integrity_cases": [
+    {
+      "id": "unchanged",
+      "folder": "labs/120-research-records/results/reference-v2/packet",
+      "manifest_sha256": "ac85edb539ea796c1bcc3bc83635a6019a7ed46cd6397a1d6f86507be0c22cb9",
+      "outcomes": [
+        {
+          "mode": "internal_only",
+          "accepted": true,
+          "verification": {
+            "integrity_matches_manifest": true,
+            "manifest_sha256": "ac85edb539ea796c1bcc3bc83635a6019a7ed46cd6397a1d6f86507be0c22cb9",
+            "files_checked": 8,
+            "external_anchor_supplied": false,
+            "scope": "file bytes relative to supplied manifest/anchor; not authorship, scientific validity or executable recovery"
+          }
+        },
+        {
+          "mode": "prior_anchor",
+          "accepted": true,
+          "verification": {
+            "integrity_matches_manifest": true,
+            "manifest_sha256": "ac85edb539ea796c1bcc3bc83635a6019a7ed46cd6397a1d6f86507be0c22cb9",
+            "files_checked": 8,
+            "external_anchor_supplied": true,
+            "scope": "file bytes relative to supplied manifest/anchor; not authorship, scientific validity or executable recovery"
+          }
+        }
+      ],
+      "inspection": {
+        "actual": {
+          "bytes": 705,
+          "sha256": "f992d596e072e0003ae67045b0072795a6f2ddd9e4e930af6dd0e564ddf766cc"
+        },
+        "listed": {
+          "path": "inspection.json",
+          "bytes": 705,
+          "sha256": "f992d596e072e0003ae67045b0072795a6f2ddd9e4e930af6dd0e564ddf766cc"
+        }
+      }
+    },
+    {
+      "id": "changed_file",
+      "folder": "labs/120-research-records/results/explanatory-variants-v1/changed-file",
+      "manifest_sha256": "ac85edb539ea796c1bcc3bc83635a6019a7ed46cd6397a1d6f86507be0c22cb9",
+      "outcomes": [
+        {
+          "mode": "internal_only",
+          "accepted": false,
+          "error": "packet bytes mismatch: inspection.json",
+          "exception": "ValueError"
+        },
+        {
+          "mode": "prior_anchor",
+          "accepted": false,
+          "error": "packet bytes mismatch: inspection.json",
+          "exception": "ValueError"
+        }
+      ],
+      "inspection": {
+        "actual": {
+          "bytes": 73,
+          "sha256": "b251934f4014715641b439c55f83567ad24a86e0fe7f46fe7c7b03e9745c2d84"
+        },
+        "listed": {
+          "path": "inspection.json",
+          "bytes": 705,
+          "sha256": "f992d596e072e0003ae67045b0072795a6f2ddd9e4e930af6dd0e564ddf766cc"
+        }
+      }
+    },
+    {
+      "id": "changed_file_and_manifest",
+      "folder": "labs/120-research-records/results/explanatory-variants-v1/changed-file-and-manifest",
+      "manifest_sha256": "568c7d53d86336c3720394ae3b16c7cb5fb41dd330aef08e9f3cbb565a1ccb2c",
+      "outcomes": [
+        {
+          "mode": "internal_only",
+          "accepted": true,
+          "verification": {
+            "integrity_matches_manifest": true,
+            "manifest_sha256": "568c7d53d86336c3720394ae3b16c7cb5fb41dd330aef08e9f3cbb565a1ccb2c",
+            "files_checked": 8,
+            "external_anchor_supplied": false,
+            "scope": "file bytes relative to supplied manifest/anchor; not authorship, scientific validity or executable recovery"
+          }
+        },
+        {
+          "mode": "prior_anchor",
+          "accepted": false,
+          "error": "external manifest anchor mismatch",
+          "exception": "ValueError"
+        }
+      ],
+      "inspection": {
+        "actual": {
+          "bytes": 73,
+          "sha256": "b251934f4014715641b439c55f83567ad24a86e0fe7f46fe7c7b03e9745c2d84"
+        },
+        "listed": {
+          "path": "inspection.json",
+          "bytes": 73,
+          "sha256": "b251934f4014715641b439c55f83567ad24a86e0fe7f46fe7c7b03e9745c2d84"
+        }
+      }
+    }
+  ],
+  "resource_states": [
+    {
+      "id": "unknown_end",
+      "summary": {
+        "provenance": "author_assumptions_not_observed_hardware_or_model_runs",
+        "per_device_class": {
+          "CPU-slot": {
+            "known_device_seconds": 80,
+            "complete_for_observed_segments": true
+          },
+          "GPU-A": {
+            "known_device_seconds": 480,
+            "complete_for_observed_segments": false
+          },
+          "GPU-B": {
+            "known_device_seconds": 60,
+            "complete_for_observed_segments": true
+          }
+        },
+        "segments": [
+          {
+            "id": "prep",
+            "status": "succeeded",
+            "observed_seconds": 20,
+            "known_device_seconds": 80,
+            "is_lower_bound": false,
+            "device_class": "CPU-slot"
+          },
+          {
+            "id": "a-allocation",
+            "status": "succeeded",
+            "observed_seconds": 120,
+            "known_device_seconds": 240,
+            "is_lower_bound": false,
+            "device_class": "GPU-A"
+          },
+          {
+            "id": "b-allocation",
+            "status": "failed",
+            "observed_seconds": 60,
+            "known_device_seconds": 60,
+            "is_lower_bound": false,
+            "device_class": "GPU-A"
+          },
+          {
+            "id": "c-allocation",
+            "status": "interrupted",
+            "observed_seconds": 30,
+            "known_device_seconds": 60,
+            "is_lower_bound": true,
+            "device_class": "GPU-A"
+          },
+          {
+            "id": "eval-allocation",
+            "status": "succeeded",
+            "observed_seconds": 60,
+            "known_device_seconds": 60,
+            "is_lower_bound": false,
+            "device_class": "GPU-B"
+          },
+          {
+            "id": "c-next-allocation",
+            "status": "succeeded",
+            "observed_seconds": 60,
+            "known_device_seconds": 120,
+            "is_lower_bound": false,
+            "device_class": "GPU-A"
+          }
+        ],
+        "observed_union": {
+          "intervals": [
+            [
+              -20,
+              160
+            ],
+            [
+              180,
+              240
+            ]
+          ],
+          "seconds": 240
+        },
+        "observed_envelope_seconds": 260,
+        "sum_segment_observed_seconds": 350,
+        "uncovered_within_observed_envelope_seconds": 20,
+        "unknown_end_segments": [
+          "c-allocation"
+        ],
+        "planned_segments": [
+          "planned-allocation"
+        ],
+        "total_complete": false,
+        "scope": "authored allocation arithmetic; envelope and union are not project completion time, busy compute, money or energy",
+        "money": null,
+        "energy": null,
+        "model_executed": false
+      },
+      "fixture": {
+        "schema": "research-records-author-resources-v1",
+        "provenance": "author_assumptions_not_observed_hardware_or_model_runs",
+        "clock": "one_authored_timeline_seconds",
+        "scope": "Separate teaching example, not the cost of archived Lab119. Each row denotes a distinct allocation segment; child spans must not be added again. Device classes are fictional and not equivalent compute units.",
+        "segments": [
+          {
+            "id": "prep",
+            "attempt": "prep",
+            "status": "succeeded",
+            "device_class": "CPU-slot",
+            "devices": 4,
+            "start": -20,
+            "end": 0,
+            "last_observed": null,
+            "resumes_attempt": null
+          },
+          {
+            "id": "a-allocation",
+            "attempt": "A",
+            "status": "succeeded",
+            "device_class": "GPU-A",
+            "devices": 2,
+            "start": 0,
+            "end": 120,
+            "last_observed": null,
+            "resumes_attempt": null
+          },
+          {
+            "id": "b-allocation",
+            "attempt": "B",
+            "status": "failed",
+            "device_class": "GPU-A",
+            "devices": 1,
+            "start": 30,
+            "end": 90,
+            "last_observed": null,
+            "resumes_attempt": null
+          },
+          {
+            "id": "c-allocation",
+            "attempt": "C",
+            "status": "interrupted",
+            "device_class": "GPU-A",
+            "devices": 2,
+            "start": 120,
+            "end": null,
+            "last_observed": 150,
+            "resumes_attempt": null
+          },
+          {
+            "id": "eval-allocation",
+            "attempt": "evaluation",
+            "status": "succeeded",
+            "device_class": "GPU-B",
+            "devices": 1,
+            "start": 100,
+            "end": 160,
+            "last_observed": null,
+            "resumes_attempt": null
+          },
+          {
+            "id": "c-next-allocation",
+            "attempt": "C-next",
+            "status": "succeeded",
+            "device_class": "GPU-A",
+            "devices": 2,
+            "start": 180,
+            "end": 240,
+            "last_observed": null,
+            "resumes_attempt": "C"
+          },
+          {
+            "id": "planned-allocation",
+            "attempt": "planned-extension",
+            "status": "planned",
+            "device_class": "GPU-A",
+            "devices": 4,
+            "start": null,
+            "end": null,
+            "last_observed": null,
+            "resumes_attempt": null
+          }
+        ],
+        "unmeasured": [
+          "energy",
+          "money",
+          "FLOPs",
+          "memory_peak",
+          "release_time_of_C"
+        ],
+        "allocation_note": "Concurrent rows are assumed to occupy separate allocations. C-next uses a separate allocation; its start does not establish when C released resources."
+      }
+    },
+    {
+      "id": "authored_confirmed_end_170",
+      "summary": {
+        "provenance": "author_assumptions_not_observed_hardware_or_model_runs",
+        "per_device_class": {
+          "CPU-slot": {
+            "known_device_seconds": 80,
+            "complete_for_observed_segments": true
+          },
+          "GPU-A": {
+            "known_device_seconds": 520,
+            "complete_for_observed_segments": true
+          },
+          "GPU-B": {
+            "known_device_seconds": 60,
+            "complete_for_observed_segments": true
+          }
+        },
+        "segments": [
+          {
+            "id": "prep",
+            "status": "succeeded",
+            "observed_seconds": 20,
+            "known_device_seconds": 80,
+            "is_lower_bound": false,
+            "device_class": "CPU-slot"
+          },
+          {
+            "id": "a-allocation",
+            "status": "succeeded",
+            "observed_seconds": 120,
+            "known_device_seconds": 240,
+            "is_lower_bound": false,
+            "device_class": "GPU-A"
+          },
+          {
+            "id": "b-allocation",
+            "status": "failed",
+            "observed_seconds": 60,
+            "known_device_seconds": 60,
+            "is_lower_bound": false,
+            "device_class": "GPU-A"
+          },
+          {
+            "id": "c-allocation",
+            "status": "failed",
+            "observed_seconds": 50,
+            "known_device_seconds": 100,
+            "is_lower_bound": false,
+            "device_class": "GPU-A"
+          },
+          {
+            "id": "eval-allocation",
+            "status": "succeeded",
+            "observed_seconds": 60,
+            "known_device_seconds": 60,
+            "is_lower_bound": false,
+            "device_class": "GPU-B"
+          },
+          {
+            "id": "c-next-allocation",
+            "status": "succeeded",
+            "observed_seconds": 60,
+            "known_device_seconds": 120,
+            "is_lower_bound": false,
+            "device_class": "GPU-A"
+          }
+        ],
+        "observed_union": {
+          "intervals": [
+            [
+              -20,
+              170
+            ],
+            [
+              180,
+              240
+            ]
+          ],
+          "seconds": 250
+        },
+        "observed_envelope_seconds": 260,
+        "sum_segment_observed_seconds": 370,
+        "uncovered_within_observed_envelope_seconds": 10,
+        "unknown_end_segments": [],
+        "planned_segments": [
+          "planned-allocation"
+        ],
+        "total_complete": true,
+        "scope": "authored allocation arithmetic; envelope and union are not project completion time, busy compute, money or energy",
+        "money": null,
+        "energy": null,
+        "model_executed": false
+      },
+      "fixture": {
+        "schema": "research-records-author-resources-v1",
+        "provenance": "author_assumptions_not_observed_hardware_or_model_runs",
+        "clock": "one_authored_timeline_seconds",
+        "scope": "Separate teaching example, not the cost of archived Lab119. Each row denotes a distinct allocation segment; child spans must not be added again. Device classes are fictional and not equivalent compute units.",
+        "segments": [
+          {
+            "id": "prep",
+            "attempt": "prep",
+            "status": "succeeded",
+            "device_class": "CPU-slot",
+            "devices": 4,
+            "start": -20,
+            "end": 0,
+            "last_observed": null,
+            "resumes_attempt": null
+          },
+          {
+            "id": "a-allocation",
+            "attempt": "A",
+            "status": "succeeded",
+            "device_class": "GPU-A",
+            "devices": 2,
+            "start": 0,
+            "end": 120,
+            "last_observed": null,
+            "resumes_attempt": null
+          },
+          {
+            "id": "b-allocation",
+            "attempt": "B",
+            "status": "failed",
+            "device_class": "GPU-A",
+            "devices": 1,
+            "start": 30,
+            "end": 90,
+            "last_observed": null,
+            "resumes_attempt": null
+          },
+          {
+            "id": "c-allocation",
+            "attempt": "C",
+            "status": "failed",
+            "device_class": "GPU-A",
+            "devices": 2,
+            "start": 120,
+            "end": 170,
+            "last_observed": null,
+            "resumes_attempt": null
+          },
+          {
+            "id": "eval-allocation",
+            "attempt": "evaluation",
+            "status": "succeeded",
+            "device_class": "GPU-B",
+            "devices": 1,
+            "start": 100,
+            "end": 160,
+            "last_observed": null,
+            "resumes_attempt": null
+          },
+          {
+            "id": "c-next-allocation",
+            "attempt": "C-next",
+            "status": "succeeded",
+            "device_class": "GPU-A",
+            "devices": 2,
+            "start": 180,
+            "end": 240,
+            "last_observed": null,
+            "resumes_attempt": "C"
+          },
+          {
+            "id": "planned-allocation",
+            "attempt": "planned-extension",
+            "status": "planned",
+            "device_class": "GPU-A",
+            "devices": 4,
+            "start": null,
+            "end": null,
+            "last_observed": null,
+            "resumes_attempt": null
+          }
+        ],
+        "unmeasured": [
+          "energy",
+          "money",
+          "FLOPs",
+          "memory_peak",
+          "release_time_of_C"
+        ],
+        "allocation_note": "Concurrent rows are assumed to occupy separate allocations. C-next uses a separate allocation; its start does not establish when C released resources."
+      }
+    }
+  ],
+  "archive_spec": {
+    "schema": "research-records-spec-v1",
+    "provenance": "archived_lab119_execution_not_rerun",
+    "artifacts": [
+      {
+        "id": "input",
+        "path": "archived-evidence/normal-scenarios-v1.json",
+        "original_project_path": "labs/119-failure-evidence/normal-scenarios-v1.json",
+        "bytes": 1017,
+        "sha256": "0798001e406107fe91a016649b08312c2400a9c7c7a16995d02425f2ebd84866"
+      },
+      {
+        "id": "program",
+        "path": "archived-evidence/interpret_v1.py",
+        "original_project_path": "labs/119-failure-evidence/interpret_v1.py",
+        "bytes": 5080,
+        "sha256": "d0b7ca2a8ca9ad34ebfbddf78ce90cc3f111596922887075f4ea5018044647af"
+      },
+      {
+        "id": "result",
+        "path": "archived-evidence/report.json",
+        "original_project_path": "labs/119-failure-evidence/results/reference-v1/execution/report.json",
+        "bytes": 6617,
+        "sha256": "fd815438d36828cac7f0f1a44bc6c0f69d06a64c16bb21f1b8890f39f75233f1"
+      }
+    ],
+    "activity": {
+      "id": "lab119-retained-conditional-arithmetic",
+      "kind": "archived_conditional_arithmetic",
+      "uses": [
+        "input",
+        "program"
+      ],
+      "generates": [
+        "result"
+      ]
+    },
+    "limits": [
+      "Original run observation only; no rerun in Lab120",
+      "Hashes bind bytes, not scientific meaning",
+      "Resource scenario is separate and not the cost of this archived execution"
+    ]
+  },
+  "sources": [
+    {
+      "path": "labs/120-research-records/record-spec-v1.json",
+      "bytes": 1418,
+      "sha256": "69ff9871376295d3b428f5dd992d59517c07bae30851013a684fc24997b61f00"
+    },
+    {
+      "path": "labs/120-research-records/author-resources-v1.json",
+      "bytes": 1847,
+      "sha256": "38b4d026c6858c12b39537e2bbada236035aa15e99a50bea485d8e5b3b28b372"
+    },
+    {
+      "path": "labs/120-research-records/record_packet_v1.py",
+      "bytes": 11520,
+      "sha256": "67d1bd89fedcc9d12901d93f7c0a2b94c262c02da0a8c0510fa7af8678f143cb"
+    },
+    {
+      "path": "labs/120-research-records/results/explanatory-variants-v1/report.json",
+      "bytes": 8922,
+      "sha256": "72d59e74c723b743476ed843beec8fa01fecb0a87d5cf19f2c23bfa8a6cc72a4"
+    },
+    {
+      "path": "labs/120-research-records/results/explanatory-variants-v1/confirmed-end-input.json",
+      "bytes": 2405,
+      "sha256": "07871404e405f0c612ab51029ffaee4409eed0299bd8094375b000f6bb92845f"
+    }
+  ]
+}
