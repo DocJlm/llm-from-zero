@@ -1,5 +1,15 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（1708完整候选与Lab122报告）**：2026-10-21，Goal active，父82809ba7。完整八节36小节、六练习完整答案、六来源；最终候选40192B/SHA b650e00c2d3ae5fedebb0a501c9fc73d93fc66e2161fdf39f6e236c4ce9197bc，62公式10显示，静态v2通过。PROJECT-REPORT已完成，正文NLL与原CPU含EOS均值明确区分。正式仍260+7。见reading/capability-project-report-intake-v1.md及report-acceptance-v1.json。
+>
+> **实际证据**：原七模型35角色从逐例贡献复核正文NLL，全部560旧题原回答、36配对四格派生成results/project-report-v1/reader-evidence.json（855187B），0模型调用/0新优化。作者完整复读后修五处措辞/符号/初始化/确认重启边界，初稿与静态v1保留；main/CPU说明更新并留旧。源数据/模型/训练/生成原件不变。
+>
+> **直接下一步**：把最终候选正式接入1708，6.1附近做“参考概率与严格结果”查看器、6.2附近做“旧题四格及同题原回答”查看器；原生控件/暗色/窄屏/无障碍、只回看保存结果。创建正式course capability-improvement-project与Lab122页、原创读者包及仓库外核查，再目录互链、构建、浏览器/手机下载验收。不要重复旧CPU148/1120、分词或公开入口12更新矩阵。
+>
+> **边界**：本轮无新训练/推理、权重/tokenizer下载、依赖、代理、GPU/NCCL、云费或公开站，无build/browser，无待poll。只复读既有一手阅读记录，不新增论文/Datawhale全文信用。1709—1710/家族/原文/Datawhale/全书公开范围保持；B分项听核/Inter大chunk另核。首LF/历史12558B/课程前缀/日志追加/旧1607保持，持续私有同步。
+>
+
+
 > **最新续作定位（Lab122公开研究入口）**：2026-10-21，Goal active，父2876f748。public_io/evaluate/engine/train/select/confirm与完整单/多GPU、保存恢复、资源、开发共同LR/步和确认冻结已实现；PUBLIC-RESEARCH给完整命令与约129GB全量检查点数组预算。正式仍260+7。见reading/capability-project-public-pipeline-intake-v1.md与public-pipeline-acceptance-v1.json。
 >
 > **实际检查**：小型随机Qwen两方法连续3与新进程1+2，共12更新/192backward/192呈现/5128目标、16checkpoint、112验证/448生成前向；11类逻辑状态/四点验证/下一批相同、17拒绝通过。首轮后仅补确认内循环/资源失败记录，旧源保留；复用三个原状态21题/84生成前向/六组四格复算与故意失败留档通过，0新训练。原CPU148/1120与公开分词不重跑。
