@@ -13,6 +13,7 @@ prerequisites:
     title: 只改一小部分参数：LoRA 的低秩增量
     link: /zh-cn/course/10-finetuning/lora-low-rank-updates
 related:
+  - lab-replication-target
   - course-formulating-research-questions
   - course-comparing-uncertain-scores
   - course-validation-modes-regularization
@@ -48,7 +49,7 @@ sources:
 
 这一课先把目标分清，再做一项边界明确的小复查：加载固定版本的上游`Linear`，检查已知输入下的输出与合并状态。这个例子足够小，可以手算；它也确实走进了那份真实源码，而不是只运行本书自己写的相似公式。
 
-> 制作状态：1703完整候选已完成一次全章作者复读；Lab117首次有限CPU执行、读者源码获取与采用来源已落盘。互动、正式页与站点验收待做，不是论文训练复现或整书验收。
+> 制作状态：1703作者复读与Lab117首次有限检查完成；两项真实记录互动、正式页和读者下载在本批接入，生产站验收另存，不代表论文训练或整书验收。
 
 ## 1 “复现一个方法”还不是可以执行的目标
 
@@ -234,6 +235,8 @@ $$y=\begin{bmatrix}0.751\\-0.229\end{bmatrix}.$$
 
 在非零B条件下，我们另外计算两个故意错误的参考：漏乘缩放，以及重复应用增量。它们不修改上游源码，只用于检查这组输入是否足以让这些错误显现。
 
+<ReplicationTargetLab mode="sensitivity" />
+
 ### 5.3 存储方向不同，不代表数学矩阵不同
 
 某些实现按`[out,in]`保存权重，另一些路径按`[in,out]`保存。Lab117同时检查这两种约定：数学上的$W$保持相同，传入存储时根据开关决定是否转置。
@@ -277,6 +280,8 @@ false true      true      false      false
 第二次eval没有再叠加一份增量，第二次train也没有再减一次。禁止合并时，五个标记都为false，输出仍应符合目标函数，因为它继续计算独立增量分支。
 
 因此，不能把“最后没有合并”单独当错误。先看协议是否允许合并，再看实际分支是否满足该条件。这里的train只是切换模式，没有进行优化器更新。
+
+<ReplicationTargetLab mode="trace" />
 
 ### 6.3 一个接口细节也要按实际版本处理
 

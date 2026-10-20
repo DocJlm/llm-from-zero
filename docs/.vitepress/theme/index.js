@@ -36,6 +36,7 @@ import UnifiedMultimodalLab from './components/UnifiedMultimodalLab.vue'
 import EvidenceNotebookLab from './components/EvidenceNotebookLab.vue'
 import ResearchQuestionLab from './components/ResearchQuestionLab.vue'
 import ResearchEvidenceLab from './components/ResearchEvidenceLab.vue'
+import ReplicationTargetLab from './components/ReplicationTargetLab.vue'
 import MermaidDiagram from './components/MermaidDiagram.vue'
 
 export default {
@@ -72,6 +73,7 @@ export default {
     app.component('EvidenceNotebookLab', EvidenceNotebookLab)
     app.component('ResearchQuestionLab', ResearchQuestionLab)
     app.component('ResearchEvidenceLab', ResearchEvidenceLab)
+    app.component('ReplicationTargetLab', ReplicationTargetLab)
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {

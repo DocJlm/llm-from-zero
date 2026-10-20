@@ -19,4 +19,6 @@ outline: false
 
 接着沿[一条文献结论追查原件、脚注与实现](./17-independent-research/reading-research-evidence)，分清原文观察、自己的计算和还不知道的部分。
 
+找到依据后，先[固定要检查的复现结论](./17-independent-research/reproducing-a-specific-claim)，再决定需要怎样运行与比较。
+
 <ContentDirectory kind="course" />

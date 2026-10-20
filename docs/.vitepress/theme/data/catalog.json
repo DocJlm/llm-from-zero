@@ -4076,6 +4076,53 @@
     "link": "/zh-cn/papers/olmo-3"
   },
   {
+    "id": "lab-replication-target",
+    "title": "用固定实现检查一条有限结论",
+    "description": "取得指定源码与许可，用手算参照检查小层的输出和合并状态，保存版本差异、原始结果与结论边界。",
+    "kind": "lab",
+    "part": "独立研究实验",
+    "order": 131,
+    "prerequisites": [
+      {
+        "id": "course-reproducing-a-specific-claim",
+        "title": "复现之前，先固定要检查的那条结论",
+        "link": "/zh-cn/course/17-independent-research/reproducing-a-specific-claim"
+      },
+      {
+        "id": "course-python-install-environments",
+        "title": "安装 Python、运行文件与隔离依赖",
+        "link": "/zh-cn/course/02-computer-python/python-install-environments"
+      }
+    ],
+    "related": [
+      "lab-evidence-reading",
+      "course-lora-low-rank-updates",
+      "course-validation-modes-regularization"
+    ],
+    "hardware": "固定小层的CPU检查；需要PyTorch，不下载语言模型权重，不做GPU或性能测量",
+    "code": "labs/117-replication-target/README.md",
+    "sources": [
+      {
+        "title": "Microsoft loralib Linear",
+        "url": "https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib/layers.py",
+        "version": "固定commit；只执行本页列出的Linear条件，上游MIT许可随单独取源保存"
+      },
+      {
+        "title": "PyTorch历史版本安装说明",
+        "url": "https://pytorch.org/get-started/previous-versions/#v291",
+        "version": "采用2.9.1 CPU入口；只需要torch，其他环境须记录差异"
+      },
+      {
+        "title": "PyTorch数值准确性",
+        "url": "https://docs.pytorch.org/docs/2.9/notes/numerical_accuracy.html",
+        "version": "采用有限精度和运算次序的边界，不承诺跨平台逐位一致"
+      }
+    ],
+    "slug": "labs/replication-target",
+    "link": "/zh-cn/labs/replication-target",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/117-replication-target/README.md"
+  },
+  {
     "id": "course-files-paths-terminal",
     "title": "文件、路径与终端：让电脑找到你的东西",
     "description": "从建立一个学习文件夹开始，区分文件名、路径与当前目录，学会在 Windows、macOS 或 Linux 终端中查看和进入文件夹。",
@@ -7781,6 +7828,7 @@
       }
     ],
     "related": [
+      "course-reproducing-a-specific-claim",
       "course-reading-research-evidence",
       "course-qlora-quantized-base",
       "course-validation-modes-regularization"
@@ -14538,6 +14586,7 @@
       }
     ],
     "related": [
+      "course-reproducing-a-specific-claim",
       "lab-evidence-reading",
       "course-comparing-uncertain-scores",
       "course-observing-and-intervening",
@@ -14570,5 +14619,68 @@
     "slug": "course/17-independent-research/reading-research-evidence",
     "link": "/zh-cn/course/17-independent-research/reading-research-evidence",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/116-evidence-reading/README.md"
+  },
+  {
+    "id": "course-reproducing-a-specific-claim",
+    "title": "复现之前，先固定要检查的那条结论",
+    "description": "从固定LoRA实现的小层检查出发，写清复现对象、条件差异、数值标准和允许结论，避免把一次运行成功当成整篇论文已复现。",
+    "kind": "course",
+    "part": "第十七编 · 独立研究与综合项目",
+    "order": 1703,
+    "prerequisites": [
+      {
+        "id": "course-reading-research-evidence",
+        "title": "从一句结论找到它真正的依据",
+        "link": "/zh-cn/course/17-independent-research/reading-research-evidence"
+      },
+      {
+        "id": "course-lora-low-rank-updates",
+        "title": "只改一小部分参数：LoRA 的低秩增量",
+        "link": "/zh-cn/course/10-finetuning/lora-low-rank-updates"
+      }
+    ],
+    "related": [
+      "lab-replication-target",
+      "course-formulating-research-questions",
+      "course-comparing-uncertain-scores",
+      "course-validation-modes-regularization"
+    ],
+    "goals": [
+      "把实现行为、实验点值和研究主张拆成不同复现目标",
+      "在执行前固定来源、输入、环境差异和比较标准",
+      "用有辨别力的小输入检查真实实现，并解释浮点误差",
+      "保留失败和条件变更，写出与证据范围相符的结论"
+    ],
+    "code": "labs/117-replication-target/README.md",
+    "sources": [
+      {
+        "title": "Improving Reproducibility in Machine Learning Research",
+        "url": "https://jmlr.org/papers/v22/20-303.html",
+        "version": "JMLR2021；本章重读p3/4/7/10文字及p4图1，继承既有全文阅读"
+      },
+      {
+        "title": "LoRA 原始论文",
+        "url": "https://arxiv.org/abs/2106.09685v2",
+        "version": "固定v2；沿用已读§4的低秩增量与合并条件，不声称本章复现论文训练"
+      },
+      {
+        "title": "Microsoft loralib Linear",
+        "url": "https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib/layers.py",
+        "version": "固定commit；本章重读该文件311行，只对Linear做所列CPU有限执行"
+      },
+      {
+        "title": "PyTorch Numerical accuracy",
+        "url": "https://docs.pytorch.org/docs/2.9/notes/numerical_accuracy.html",
+        "version": "v2.9.1源文采用浮点顺序与批处理范围；比较规则另核已安装2.9.1+cpu的assert_close说明"
+      },
+      {
+        "title": "PyTorch Reproducibility",
+        "url": "https://docs.pytorch.org/docs/2.9/notes/randomness.html",
+        "version": "v2.9.1源文采用seed、环境和确定性边界；不将跨平台位级一致当保证"
+      }
+    ],
+    "slug": "course/17-independent-research/reproducing-a-specific-claim",
+    "link": "/zh-cn/course/17-independent-research/reproducing-a-specific-claim",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/117-replication-target/README.md"
   }
 ]

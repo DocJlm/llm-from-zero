@@ -27,4 +27,6 @@ outline: false
 
 用[七条待核句与算术练习](./evidence-reading)完成一份可回查的原文阅读记录。
 
+沿[固定实现的小层检查](./replication-target)，把协议、实际运行和允许结论对应起来。
+
 <ContentDirectory kind="lab" />
