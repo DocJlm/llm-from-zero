@@ -1,0 +1,58 @@
+{
+  "schema": "controlled-comparisons-study-design-v1",
+  "status": "design_only_not_executed",
+  "primary_question": "在冻结的学习问答任务与输入预算下，资料数量A的效果是否随依据要求B而改变？",
+  "primary_contrast": "(Y11-Y01)-(Y10-Y00), raw task-success proportion scale",
+  "primary_weighting": "equal_question_within_predeclared_task_population",
+  "conditions": ["00", "10", "01", "11"],
+  "same_across_conditions": [
+    "checkpoint and tokenizer identities",
+    "question list, parent-source split, scorer and success rubric",
+    "retriever result ordering and source snapshot",
+    "common maximum input and output budgets",
+    "document boundary and truncation rules",
+    "generation configuration except declared factors"
+  ],
+  "must_record_actual_inputs": [
+    "complete prompt bytes and hash",
+    "effective input token count and selected source spans",
+    "truncation and missing required evidence",
+    "condition, question, parent, generation replicate, run ID and execution order"
+  ],
+  "fixed_checkpoint_design": {
+    "checkpoint": null,
+    "parent_split_manifest": null,
+    "n_questions": null,
+    "generation_replicates": null,
+    "temperature": null,
+    "schedule": "randomize four conditions within each question and generation-replicate block; isolate sessions and caches",
+    "record_count_formula": "4 * Q * G",
+    "unit_limits": "Q questions can share parents; G generation repetitions do not create new parents or training runs"
+  },
+  "training_extension": {
+    "status": "optional_design_not_executed",
+    "example_counts_only": {"conditions": 4, "training_replicates_per_condition": 3, "generation_replicates_per_trained_model": 2, "questions": 8},
+    "planned_training_runs": 12,
+    "planned_evaluation_records": 192,
+    "note": "Here A/B must first be redefined as training-pipeline factors. In the fixed-checkpoint prompt experiment, four inference conditions do not require four separately trained models.",
+    "search_budget": "choose and freeze either shared selected hyperparameters or equal documented search budgets per condition, with separate development data",
+    "gpu_cost": null,
+    "runtime": null
+  },
+  "controls": [
+    {"name": "pipeline_identity", "operation": "different bookkeeping labels resolve to exactly the same frozen request and scoring input", "expected": "same deterministic score for the same archived answer", "status": "not_executed"},
+    {"name": "scorer_sensitivity", "operation": "use a separately authored answer pair differing in one rubric-critical fact", "expected": "the specified rubric distinguishes the pair", "status": "not_executed"},
+    {"name": "irrelevant_material", "operation": "replace added passages with preselected irrelevant passages under the same length and truncation rules", "expected": "no guaranteed numerical null; inspect whether effects are evidence-specific", "status": "not_executed"}
+  ],
+  "failure_policy": "Record timeout/error/not-run before aggregation; preserve planned denominators, report completed coverage, do not silently delete rows. Missing outcomes require a declared treatment and may prevent the primary estimate.",
+  "development_and_confirmation": "Split by parent source before choosing factors, weights, thresholds or controls. Freeze the chosen plan and retain every development trial; any change after confirmation results becomes a new version.",
+  "required_before_real_execution": [
+    "fill all null runtime and source identities",
+    "freeze meaningful input/output budgets and content rules",
+    "choose Q/G and, if relevant, training/search counts based on the target and resources",
+    "define success, failure treatment, effect scale, useful effect threshold and analysis unit",
+    "verify pipeline controls and save results",
+    "archive complete condition schedule before execution"
+  ],
+  "author_fixture_is_not_execution_of_this_plan": true
+}
