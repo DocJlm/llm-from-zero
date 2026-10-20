@@ -1,5 +1,15 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Lab122公开模型前置实现）**：2026-10-21，Goal active，父7a8055c1。固定Qwen tokenizer11.4MB已SHA核；全部1680题非思考模板/答案边界/标签独立重建通过，当前public-foundations-v2清单d0c014a7bec1f7bc6cc8e24e660c0fb983f5ea7b8a478f155d5165ddfcac4f90。完整meta形状596049920/LoRA5046272、196模块及随机小Qwen梯度检查通过，正式仍260+7。见research/reading/capability-project-public-intake-v1.md与public-foundations-acceptance-v1.json。
+>
+> **实际范围与修正**：九前置检查/首轮准备/独立/拒绝0/0/0/1；20/16目标额外反例正确梯度差5.96e-8、错误均值差0.02823，无真实collective/optimizer。依赖草案改现有Transformers4.57.3与原创LoRA，不安装PEFT、不混同保存格式；补充合同初稿“科学条件不变”过宽字段已留旧并更正，v2八payload同字节仅manifest合同SHA变。代码/超参/旧数据与CPU结果不改。
+>
+> **直接下一步**：用public_protocol/model/steps及当前v2准备数据，实现完整public_train/evaluate/select单多GPU入口、per-rank RNG/共同model-Adam-order恢复、rank0非DDP验证同步、资源/失败留档、开发共同LR/step和确认冻结。大权重/运行放现有ignored labs/data/downloads、labs/runs，默认不下载权重/不花云费。之后1708完整报告/正文/练习/交互/包/站点验收；不要重复分词/meta或CPU148步/1120生成。
+>
+> **边界**：未加载预训练Qwen或完整模型forward，无真实DDP/NCCL/CUDA/研究优化，无新全文阅读信用/代理/依赖安装/费用/公开站，无build/browser，命令均终止无待poll。1709—1710/家族/原文/Datawhale/全书完整公开保持；B听核沿用，短窗/词时间/TTS/Inter/大chunk另核。持续私有同步，首LF/历史12558B/课程前缀/日志追加/旧1607保持。
+>
+
+
 > **最新续作定位（Lab122 CPU训练/恢复/固定生成）**：2026-10-21，Goal active，父26f7c360。50144参数公共基座64步、full/LoRA三seed各12、5+7恢复共148真实更新/1184样例/35312目标；六前置检查、完整恢复/下一批相同、九拒绝与14独立权重算式检查通过。见research/reading/capability-project-cpu-intake-v1.md、cpu-acceptance-v1.json及cpu-intake-v1/closure.json。正式仍260+7。
 >
 > **真实结果**：七固定模型五组共1120生成、50565步，完整原ID/字节/错误保留。新旧验证与确认正确全0，NLL新降旧升不等于能力改善。旧训练复制base对2，full均丢2；LoRA各保持1/丢1，17081/83另得1。旧未训练探针保持率null。四生成检查、全1120独立评分/42步骤概率及已有目录拒绝通过，原训练/数据不改。

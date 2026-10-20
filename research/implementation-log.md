@@ -3311,3 +3311,11 @@ fc0f08取得固定TinyStories/nanoGPT元数据和指定源，268f33/7747b6及a37
 9c1e2b四假模型检查/唯一七模型固定生成，2fefbc终止；1120回答50565步/8787批greedyforward，另1120例140批NLL，无过滤/修复/重采。七份新旧验证与确认严格正确全0，NLL新降旧升不作能力改善；新任务全未结束/格式错，拒答分项零不等于会拒答。旧训练复制base2，full均丢2，LoRA各保1丢1，其中17081/83另得1；旧验证确认基座0所以保持率null。ec13a4全摘要/四格及原错误字符串实读。73c24d/2abaef全1120原ID独立评分/计数与42步骤独立argmax/概率通过，最大logp4.966e-7，已有目录拒绝退出1，原权重不变。
 
 279f06/4ce6ae完整训练与adapter作者读回，e08a89完整生成源；f8efbc CPU-README8786B/SHAa755da9e7650f6f42a631e4ada594f9387807b47eaa63a6b849ce3f688112570全读。main README更新并留旧版；训练初报pending不改，closure汇集实际审计/生成。无新论文/Datawhale全文、代理/依赖/公开权重或tokenizer下载/GPU/DDP/费用/公开站、无build/browser，命令均终止。直接固定Qwen完整单多GPU/模板/共享参数/分母/恢复/选模确认/资源设计，再完整1708正文/互动/读者包/站点验收；不要重跑CPU或Lab121矩阵。正式260+7，其他全目标与B分项听核/Inter/大chunk/历史前缀追加及旧1607保持，持续私有push，Goal active。
+
+## 2026-10-21 — Lab122固定Qwen tokenizer、标签与LoRA/全局分母前置实现
+
+父7a8055c1，上一轮/本轮progress。685e58核干净树与已有4.57.3/tokenizers0.22.1/Torch2.9.1环境，草案4.57.1/PEFT改原创普通Linear LoRA，不改原contract/数据/预算且在任何公开效果前声明。1ef42a八来源11709195B含实际tokenizer11422654B/SHAaeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4，无权重；9138b2读固定模板/forward指定段，无新全文信用。2a3968引号语法失败不算模型失败，2b0213实际核前缀/空think/EOS换行，0ab3c9只随机小对象导入检查。
+
+75fcd6/b468e3九检查、准备、独立重建和已有目录拒绝0/0/0/1；b85831读9 tests/OK与两空stderr，1680题完整核对，最大输入137、提示127，新训练7976正文+800EOS。完整meta596049920参数、196LoRA模块/5046272参数，tiny22720/adapter8192做CPU梯度（35构造backward、零step）；不是完整模型或通信。4f66d5补原两rank19/19样例未覆盖的20/16情况，正确maxgrad5.96e-8，错误均值0.02823，5构造backward、零step。全局更新计算核心完成，完整trainer/evaluator/selector/恢复仍待接入。
+
+初稿补充合同scientific_conditions_changed:false过宽，55e500留原字节并改成数据超参未变/软件环境变化；v2真实prepare/independent/拒绝0/0/1，八payload同字节，仅manifest源SHA变，当前d0c014a7bec1f7bc6cc8e24e660c0fb983f5ea7b8a478f155d5165ddfcac4f90。旧检查/源与运行保留。72243c三核心完整作者读回，139cb4完整PUBLIC说明和installed model源匹配固定tag，README留旧后更新。无预训练模型权重/真实GPU或DDP/依赖安装/新代理/费用/公开站，无build/browser，命令终止。直接完整公开单多GPU入口、状态恢复、资源留档、开发共同LR/step与确认冻结，再完整1708；不重跑本批或CPU参考。正式260+7，全目标/B分项/Inter大chunk/历史前缀追加与旧1607保持，持续私有push，Goal active。
