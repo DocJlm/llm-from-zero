@@ -3410,3 +3410,13 @@ e23e3e/59321b主运行退出0，97进程162.440秒、48保存/新进程重开完
 76c2c1独立OS/SQL/blob/版本/936集合/账目audit0：8库10attempt7authoredrun/result6candidate2note2review，14个内外层Job当前确认已死。主6attempt墙钟合10.099553900秒/CPU用户3.25内核1.484375/最大JobMemory56958976B；修后双rank内层2attempt合5.916526300秒。外层/内层资源不重复加；均非模型性能。当前26项是v2十八+v4八，不虚称同版全跑。
 
 零新模型入口/分词/前向/权重/ASR/训练/GPU/下载/代理/云费/公开站，无build/browser；旧80源/矩阵保持。正式262+7，B既有听核不重问，无新增论文/Datawhale阅读。报告BATCH-AND-REVIEW-V1和reading/assistant-research-batch-intake-v1落盘。下一步完整CPU多GPU资源指南/测量边界/综合报告、完整1709八节题解互动包正式站，再其余全目标。Goal active，首LF/历史固定/课程前置/日志append验证后持续私有push。
+
+## 2026-10-21 — 1709完整资源指南、综合报告与八节六答案制作稿
+
+父3a978239，Goal active。先核clean/head/HANDOFF和研究冻结/实际结果，再读四官方版本文档指定meta/CUDA内存/TF32/device-map/cache段；9459d5四HTML880780B入ignored.references，URL/status/SHA入manifest，不计论文或Datawhale全文。原固定Qwen代码构造/共享/缓存与旧adapter生成段指定范围复读，截断处不冒充全文。
+
+0a6ffe首次资源脚本metadata误取bytes，在Torch导入前KeyError；失败源与错误保留resource-design-v1。9483eb/5bfeb7修后v2只meta构造，729唯一张量/2208985600参数，语言1543714304、视觉665271296，lm_head共享嵌入。4/2字节算式8835942400/4417971200B，后者与固定checkpoint索引一致；无真实权重或forward，64.794秒含导入/结构/计数，非推理速度。49607d独立无Torch公式audit0，KV/score数组/源码SHA核回；两卡参数覆盖和共享绑定提案1085836288/1123149312，未实现dispatch/模型切分运行。
+
+RESOURCE-GUIDE-V1八节覆盖CPU机制/完整CPU模型/单GPUFP32BF16/2与4完整副本/单模型切分，固定条件/运行命令/参数KV算式/完整测量规范/失败恢复/资料迁移。RESEARCH-REPORT-V1整合真实材料、14/18与16/18/32/36局部反例、预处理/状态/进程机制、资源与所有失败，模型质量空缺如实保留。1709八节六题完整答案稿存research/assistant-research-resource-intake-v1/candidate-first-draft.md，未接正式站。64d1dd同站Markdown/KaTeX（指南11、稿1）、链接/前置ID、八节六答案静态通过；269目录项仍262+7。
+
+本批0新分词/权重/模型forward/ASR/训练/GPU、无依赖安装/代理/云费/公开部署，无build/browser，原60processor/状态/检索/模型矩阵不重跑。原plan-v4执行源与936条件不改。下一步正式课程/Lab页、真实选择与状态互动、可迁移读者包与来源许可、必要站点/仓库外CLI/桌面移动端验收，再1710及其余全目标。B听核不重问，发布前TTS/词窗与Inter大chunk保留。首LF/历史/课程前置/日志追加核后私有commit/push，Goal active。

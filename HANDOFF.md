@@ -1,5 +1,17 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（1709指南/综合报告/八节制作稿）**：2026-10-21，Goal active，父3a978239。完整RESOURCE-GUIDE-V1.md和RESEARCH-REPORT-V1.md已写，八节六答案制作稿在research/assistant-research-resource-intake-v1/candidate-first-draft.md，尚未接正式站。见reading/assistant-research-resource-intake-v1.md及assistant-research-resource-acceptance-v1.json。正式仍262+7。
+>
+> **直接下一步**：将1709制作稿做成docs/zh-cn课程页与Lab123页，接两个以真实选择/状态记录驱动的互动，准备可迁移读者包及来源/许可，再必要Node/构建/仓库外CLI/桌面手机浏览器验收。当前执行仍plan-v4，936科学条件/旧结果不改。只为具体缺口修执行代码，不重跑原矩阵。然后1710及家族/原文/Datawhale/全书公开继续。
+>
+> **本批实际证据**：resource-design-v1因metadata误取bytes在Torch导入前失败，原源/错误留存；v2固定Torch2.9.1+cpu/Transformers4.57.3只构造meta，729唯一参数张量合2208985600（语言1543714304、视觉665271296），共享lm_head/嵌入同参数。独立无Torch算式audit通过；FP32/BF16元素8835942400/4417971200B，1390位置KV79708160/39854080B，均非RAM/VRAM实测。0预训练权重/模型前向/分词/ASR/训练/GPU。
+>
+> **切分与验证范围**：参数覆盖/共享头同卡核过的双卡map在resource-design-audit-v1/proposed-shard-map.json，两卡1085836288/1123149312参数；仍设计，无dispatch/buffer/通信/生成实测，不进入936主轨。64d1dd站点同Markdown/KaTeX引擎、链接/前置ID及八节六答案静态检查通过（11+1公式），无build/browser/移动端验收，无待poll。
+>
+> **边界与来源**：四官方版本文档指定段读取；880780B HTML存ignored.references/assistant-resource-docs-v1，manifest有URL/SHA，不计论文/Datawhale全文。指南明确全局吞吐窗、prepare/save独立采样、加载前显存峰值与TF32冻结仍未实现/实测，给完整测量规范，旧字段不补造。无依赖/权重下载、代理、云费、公开站；B听核沿用，TTS/词时间与Inter大chunk总审保留。历史首LF/12558B固定SHA/课程前置/日志追加保持，持续私有同步。
+>
+
+
 > **最新续作定位（1709批处理/两次尝试/显式评审）**：2026-10-21，Goal active，父b3351e3e。Lab123 run-rank、原operation恢复、每job最多两次、机械通过请求保存/重开、显式评审与全936分母收集已接。18项主控制+8项新边界通过；独立SQL/OS/版本/账目审计通过。见reading/assistant-research-batch-intake-v1.md、assistant-research-batch-acceptance-v1.json、BATCH-AND-REVIEW-V1.md。正式仍262+7。
 >
 > **当前源版本与失败保留**：当前research-plan-v4/plan.json（schema-v2），936科学条件与v1不变。batch-v1因相对路径freeze失败、0执行；修后batch-v2的18项通过。首双rank batch-extensions-v1遇bootstrap零等待争用，一方退出、一方完成，原件留存。bootstrap改最多5秒等待/其他rank元数据在所属锁下读，v4源的extensions-v2八项通过，两rank实际时段重叠。v2/v3计划及各源快照保留，未假称全部26项同版重跑。
