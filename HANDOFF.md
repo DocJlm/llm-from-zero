@@ -1,5 +1,19 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（1709受控单次入口与完整矩阵）**：2026-10-21，Goal active，父89d2d1bf。Lab123 Windows Job挂起创建/先纳入再恢复/脚本核成员、单次原model_cli执行阶段记录、同操作查询/明确死进程归档已实现。13进程控制、一次真实缺权重入口、作者缺结果恢复及独立OS/SQL/936计划审计通过。见reading/assistant-research-controller-intake-v1.md、assistant-research-controller-acceptance-v1.json、CONTROLLER-AND-PLAN-V1.md。正式仍262+7。
+>
+> **真实失败与修复**：首次PID许可导致exit126（外层启动器PID≠实际脚本），controller-v1/源/失败保留。改CREATE_SUSPENDED→Job指派→许可→ResumeThread并核Job成员，controller-v2十三控制通过。原型及成功阶段8个Job/后代均经当前OS身份确认终止，无待poll。非Windows后端尚未实现，直接拒绝无保护降级。
+>
+> **实际范围**：真实旧CLI额外预处理1次746token，model_file_missing在权重加载前失败，受控50.503秒/processor构造45.148秒；只注册1个local_model run/result，无候选笔记，同ID再调不执行。作者control活时归档拒绝、死后原run明确abandoned，重复只查。0模型前向/权重/ASR/训练/GPU。原60处理器/97进程42状态/24检索48包不重跑。
+>
+> **冻结计划**：research-plan-v1的936任务=900测量+36预热；五配置各180测量，主720/图180；二rank72/108，四rank30/42/42/66，完整模型矩阵均未执行。每请求新进程、加载每次计成本，预热只启动/缓存；每job独立库防128MiB blob上限。单次入口不是完整批调度，不称两次attempt政策已经执行。
+>
+> **直接下一步**：接run-rank/job初始化、同operation/status恢复、明确终止后最多两次实际尝试、失败分类与原代价全保留；机械通过按保存请求存未审note/重开，显式语义评审；收集缺rank/重复/未尝试与全分母资源。新runner加入时保留plan-v1，freeze新源版本保持936科学条件不变。之后完整CPU多GPU指南/报告/1709正文题解交互包/正式站，再其余全目标。
+>
+> **边界**：七微软文档指定段已读，HTML391857B存ignored.references，manifest/来源链接落盘，无论文/Datawhale全文新信用。无权重/依赖下载、代理/云费/公开站、build/browser。B全片听核沿用不重问，短窗/词时间/TTS另核；Inter/大chunk留总审。首LF/历史12558B/课程前缀/日志追加/旧1607保持，持续私有同步。
+>
+
+
 > **最新续作定位（1709固定处理器与图像输入）**：2026-10-21，Goal active，父3732f462。Lab123原48文字投影+六组Full/Number共60输入实际预处理、三个边界控制完成；最终audit-v2重建60序列/12全部图像张量一致、误差0。见reading/assistant-research-processor-intake-v1.md、assistant-research-processor-acceptance-v1.json与PROCESSOR-EVIDENCE-V1.md。正式仍262+7。
 >
 > **实际结果**：主文字atomic17851token/699—782，adjacent18692/705—878；配对10增14减、差−57至+167，合计+841，不称等token/计算。Full缩364×504/grid1,36,26/936patch/234占位；Number1092×84/grid1,6,78/468patch/117占位，总输入每对差119。六原裁剪实看，单位/更正/限制未在视图。预处理112.653秒含首次构造98.425秒，不称模型速度。

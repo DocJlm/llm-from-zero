@@ -12,7 +12,9 @@
 
 固定处理器阶段已完成：48个当前文字投影、六组整图/数值裁剪共60输入实际预处理；三项边界控制通过。单独重建60份token序列与12份全部像素patch，最终全部一致。首次审计漏载tokenizer_config的两个新增视觉标记，失败、诊断与修后v2均保留，原运行未改。详见[处理器输入报告](PROCESSOR-EVIDENCE-V1.md)。仍未加载权重或进行模型前向。
 
-制作仍在进行：下一阶段实现研究自身的受控启动、失败重试/资源/CPU至多GPU完整设计，再做综合报告、完整1709、互动与读者包。正式网站尚未新增本章。
+单次受控启动已实现：Windows Job Object中挂起创建、加入后恢复、实际脚本核成员身份；13项真实进程控制、一次原模型CLI的缺权重失败与同操作只查询、一个作者缺结果恢复控制均通过。Windows原生CPU/内存字段与实际执行阶段留档。五设备配置的936个任务已冻结为计划，未运行完整模型矩阵；见[运行控制与计划](CONTROLLER-AND-PLAN-V1.md)。
+
+制作仍在进行：下一阶段接rank批处理、每任务最多两次尝试、完整失败/资源汇总和显式语义评审，再做CPU至多GPU完整指南、综合报告、完整1709、互动与读者包。当前受控执行后端仅支持Windows，其他系统不静默降级为无保护运行。正式网站尚未新增本章。
 
 下面从仓库根目录运行，使用已经具备Pillow与jsonschema的Python；示例指向本项目现有环境，不会自动安装。输出路径故意使用新的`labs/runs/`目录，已存在时程序拒绝覆盖。先查看本次保存结果即可，不必重复矩阵。
 
@@ -42,4 +44,14 @@
 ```powershell
 & .venv-resolution/Scripts/python.exe -X utf8 labs/123-assistant-research/run_processor_v1.py --prepared labs/runs/lab123-reader-data --retrieval labs/runs/lab123-reader-retrieval --state labs/runs/lab123-reader-state --model-dir .references/multimodal-resolution/qwen2-vl-code-v1/model --output labs/runs/lab123-reader-processor
 & .venv-resolution/Scripts/python.exe -X utf8 labs/123-assistant-research/audit_processor_v1.py --prepared labs/runs/lab123-reader-data --retrieval labs/runs/lab123-reader-retrieval --state labs/runs/lab123-reader-state --processor labs/runs/lab123-reader-processor --model-dir .references/multimodal-resolution/qwen2-vl-code-v1/model --output labs/runs/lab123-reader-processor-audit
+```
+
+下面冻结完整计划并检查当前Windows控制器，仍不启动完整模型矩阵。缺权重检查要求指定目录只含固定元数据，若已有权重会直接拒绝，避免意外加载。
+
+```powershell
+& .venv-resolution/Scripts/python.exe -X utf8 labs/123-assistant-research/build_research_plan_v1.py --prepared labs/runs/lab123-reader-data --retrieval labs/runs/lab123-reader-retrieval --processor labs/runs/lab123-reader-processor --output labs/runs/lab123-reader-plan
+& .venv-resolution/Scripts/python.exe -X utf8 labs/123-assistant-research/probe_controller_v1.py --output labs/runs/lab123-reader-process-controls
+& .venv-resolution/Scripts/python.exe -X utf8 labs/123-assistant-research/probe_controlled_model_v1.py --prepared labs/runs/lab123-reader-data --retrieval labs/runs/lab123-reader-retrieval --model-dir .references/multimodal-resolution/qwen2-vl-code-v1/model --output labs/runs/lab123-reader-controlled-model
+& .venv-resolution/Scripts/python.exe -X utf8 labs/123-assistant-research/probe_controlled_recovery_v1.py --prepared labs/runs/lab123-reader-data --retrieval labs/runs/lab123-reader-retrieval --model-dir .references/multimodal-resolution/qwen2-vl-code-v1/model --output labs/runs/lab123-reader-controlled-recovery
+& .venv-resolution/Scripts/python.exe -X utf8 labs/123-assistant-research/audit_controller_v1.py --controls labs/runs/lab123-reader-process-controls --model labs/runs/lab123-reader-controlled-model --recovery labs/runs/lab123-reader-controlled-recovery --plan labs/runs/lab123-reader-plan --output labs/runs/lab123-reader-controller-audit
 ```

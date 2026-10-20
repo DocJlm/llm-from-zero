@@ -1,0 +1,38 @@
+{
+  "schema": "lab123-execution-protocol-v1",
+  "freeze_scope": "complete model job matrix before any successful model generation",
+  "current_process_backend": "Windows Job Object; fail closed on unsupported OS; POSIX ownership backend not yet implemented",
+  "profiles": [
+    {"id":"cpu-fp32","world_size":1,"device_kind":"cpu","dtype":"float32"},
+    {"id":"gpu-fp32","world_size":1,"device_kind":"cuda","dtype":"float32"},
+    {"id":"gpu-bf16","world_size":1,"device_kind":"cuda","dtype":"bfloat16"},
+    {"id":"replica2-fp32","world_size":2,"device_kind":"cuda","dtype":"float32"},
+    {"id":"replica4-fp32","world_size":4,"device_kind":"cuda","dtype":"float32"}
+  ],
+  "families": ["atomic", "adjacent", "image-full", "image-number"],
+  "measured_repeats": [1,2,3],
+  "warmup": {"question_id":"P01-direct","one_per_family_per_rank":true,"excluded_from_quality_denominators":true},
+  "execution_unit": "fresh owned process per request; loading included every time; warmup warms launch/cache paths, not a resident loaded model",
+  "deadline_seconds": 300,
+  "termination_grace_seconds": 10,
+  "maximum_actual_attempts_per_job": 2,
+  "retry_eligible": ["timed_out", "interrupted_abandoned", "process_failed_before_result"],
+  "retry_ineligible": ["model_file_missing", "model_file_digest", "context_overflow", "device_unavailable", "bf16_unavailable", "source_stale", "source_forbidden", "format_or_citation_rejected", "semantic_failure"],
+  "candidate_selection": "first mechanically accepted fixed-condition candidate; never select by confirmation answer quality",
+  "same_operation": "query existing run and receipt, never regenerate; abandon missing result only after actual process tree termination is confirmed",
+  "partition": "int(sha256(question_id UTF8),16) modulo world_size for measured jobs; warmup is an explicitly separate per-rank task",
+  "workspace": "one dedicated workspace per job, at most two attempts inside it; each rank has one writer at a time",
+  "save_requested": {"main_text_measured":true,"image_diagnostic":false,"warmup":false},
+  "default_saved_review_state": "unreviewed; semantic review remains explicit and separately recorded",
+  "resources": {
+    "process_sampling_seconds":0.1,
+    "Windows":"native job aggregate CPU seconds and PeakJobMemoryUsed/PeakProcessMemoryUsed, including launch helpers; not RSS/VRAM",
+    "phases":["source prepare","durable model start","current source read","processor construct","processor preprocess","weight check/load/generate","mechanical check/archive","optional note save/reopen"],
+    "GPU":"existing adapter synchronizes around generation and records generation peak allocated/reserved; loading peak remains separately unmeasured unless instrumented",
+    "all_failed_attempt_costs_retained":true
+  },
+  "quality_denominator": "24 main questions per policy/profile/repeat; image diagnostics and warmup are separate; repeats are not new parent materials",
+  "model_sharding": "not the replica backend; separate explicit device-map design, no ordinary .to() or DDP label",
+  "default_weight_download":false,
+  "default_cloud_fees":false
+}
