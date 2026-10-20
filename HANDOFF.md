@@ -1,5 +1,17 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（1709新材料持久化与恢复）**：2026-10-21，Goal active，父f557e104。Lab123复用prepared-v2/48原包，完成48作者复录控制保存与新进程重开、42状态/引用/提交边界控制、独立入口只读SQL审计。正式仍262+7。见reading/assistant-research-state-intake-v1.md、assistant-research-state-acceptance-v1.json与STATE-AND-RECOVERY-V1.md。
+>
+> **实际证据**：97进程主链路162.440秒，48笔记均未审核，145 operation、0推理/审核记录。诊断42检查114事件/16.996秒；同note三修订、原回执重试、旧版历史/拒绝新保存、撤权脱敏/重导不授予、五类引用拒绝、900克错误结论显式unsupported、材料命令无写入权、两slot一来源均通过。
+>
+> **真实进程恢复**：关闭后两新工作库副本，COMMIT前退出73恢复not_found/无note；后退出74恢复committed/note1。原操作重试/再试各仅一个修订。a26983只读SQL核48组原包—候选—note—operation/原blob、诊断修订与两故障副本通过，数据库与旧结果不变。不把作者控制48/48称模型或助手成功率，不称断电认证。
+>
+> **直接下一步**：固定Qwen processor检查48个已存当前投影、六组当前图页整图/数值裁剪诊断；已有11元数据在.references/multimodal-resolution/qwen2-vl-code-v1/model，.venv-resolution存在但运行前核版本。再实现研究自身300秒受控入口、失败重试/资源/CPU多GPU方案、完整报告/1709正文题解互动包/站点验收。不要重做97进程/42控制或24检索48包。
+>
+> **边界与范围**：本批0模型/tokenizer/ASR/训练，无下载/依赖/代理/全文信用/GPU/云费/公开站，无build/browser，所有进程终止无待poll。B两WAV/脚本/既有全听核回执SHA实核，不新听音或询问；短窗/词时间/TTS另核。1710、家族/原文/Datawhale和全书公开保持；Inter/大chunk留全站审校。首LF/历史12558B/课程前缀/日志追加/旧1607保持，持续私有同步。
+>
+
+
 > **最新续作定位（1709新材料与检索输入）**：2026-10-21，Goal active，父3a7c2d79。Lab123先冻结两输入政策与六父组/24题，完成18PNG/19文档修订/两bundle及48实际材料包。当前prepared-v2；正式仍262+7。见reading/assistant-research-data-intake-v1.md、assistant-research-data-acceptance-v1.json及Lab123/DATA-AND-EVIDENCE-V1.md。
 >
 > **实际证据**：六合同检查、90段偏移/12裁剪、24主检索+24权限对照、48包来源校验/独立算式复核通过，18图逐张实看。确认12可回答题全指定段保留9/12对11/12；全部18题14/18对16/18，但段落均32/36。相邻扩展补回两题，也使两个未完整题各少一段；不是模型答对率。

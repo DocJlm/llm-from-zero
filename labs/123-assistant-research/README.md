@@ -8,7 +8,9 @@
 
 确认组12道可回答题的“全部指定段落进入输入”为atomic 9/12、adjacent 11/12；全材料分别14/18与16/18，但覆盖段落数均32/36。结果、反例和限制见[材料与输入报告](DATA-AND-EVIDENCE-V1.md)。本轮模型调用为0，不能把这些数叫作答对率、引用支持率或助手整体成功率。
 
-制作仍在进行：下一阶段接工作库/引用/恢复、固定模型预处理和受控研究入口，再做综合报告、完整1709、互动与读者包。正式网站尚未新增本章。
+持久工作库阶段也已完成：48组既有输入经过作者“复录原文”候选保存与新进程重开，共97个进程；另有42项换版、撤权、引用与真实提交边界中断检查。直接只读SQLite审计核回原候选、笔记修订、回执与blob字节，全部通过。结果见[状态与恢复报告](STATE-AND-RECOVERY-V1.md)。保存控制没有回答研究题，不能将48/48计为模型或助手整体成功率。
+
+制作仍在进行：下一阶段接固定模型预处理、图像完整页/裁剪诊断和受控研究入口，再做CPU至多GPU完整设计、综合报告、完整1709、互动与读者包。正式网站尚未新增本章。
 
 下面从仓库根目录运行，使用已经具备Pillow与jsonschema的Python；示例指向本项目现有环境，不会自动安装。输出路径故意使用新的`labs/runs/`目录，已存在时程序拒绝覆盖。先查看本次保存结果即可，不必重复矩阵。
 
@@ -24,3 +26,11 @@
 材料渲染默认读取Windows已有微软雅黑字体；其他环境可传`--font`指定实际可用的中文字体。字体文件不分发，字节摘要和Pillow版本写入清单；更换字体或版本可能改变PNG身份。文档创建时间与packet UUID也会改变新产物身份，复跑不是与已存JSON逐字节相等的承诺。比较时以材料内容、规则和明确的来源身份为准。
 
 所有新输出目录必须不存在。原Lab96/114源码和历史结果不修改，模型或依赖不自动下载，不产生默认云GPU费用。来源、实际运行和未完成范围保存在research记录中。
+
+持久化部分的复跑命令如下，使用上面新生成的材料与检索目录。`run_state_diagnostics_v1.py`只对自己创建并关闭后的工作库副本执行两次进程中断；不会修改已有工作库。它测试明确的COMMIT边界，不模拟断电。已保存的当前证据无需重跑。
+
+```powershell
+& .venv-dense/Scripts/python.exe -X utf8 labs/123-assistant-research/run_state_main_v1.py --prepared labs/runs/lab123-reader-data --retrieval labs/runs/lab123-reader-retrieval --output labs/runs/lab123-reader-state
+& .venv-dense/Scripts/python.exe -X utf8 labs/123-assistant-research/run_state_diagnostics_v1.py --prepared labs/runs/lab123-reader-data --output labs/runs/lab123-reader-state-diagnostics
+& .venv-dense/Scripts/python.exe -X utf8 labs/123-assistant-research/audit_state_v1.py --prepared labs/runs/lab123-reader-data --retrieval labs/runs/lab123-reader-retrieval --main labs/runs/lab123-reader-state --diagnostics labs/runs/lab123-reader-state-diagnostics --output labs/runs/lab123-reader-state-audit
+```

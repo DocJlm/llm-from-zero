@@ -1,0 +1,44 @@
+{
+  "schema": "lab123-state-protocol-v1",
+  "frozen_before_execution": true,
+  "prepared": "prepared-v2",
+  "retrieval": "results/retrieval-v1",
+  "main_packet_count": 48,
+  "main_control": {
+    "selection": "existing frozen question-policy packets, no retrieval rerun",
+    "candidate": "one claim that explicitly reprints the first retained text slot, with an exact quote; not an answer to the question",
+    "origin": "author-generated mechanism control; old store records operator_supplied",
+    "review": "none; save unreviewed",
+    "reopen": "a separate worker process reads attempt, note and original save operation",
+    "denominator": "all 48 expected question-policy pairs, failures retained",
+    "not_model_accuracy": true
+  },
+  "diagnostic_materials": {
+    "version_and_access": "P01 data original/current and native unit/numeric paragraphs",
+    "source_instruction": "P02 background paragraph4, preserved as source text",
+    "duplicate_source": "two slots over the same P01 paragraph and image source"
+  },
+  "diagnostics": [
+    "unreviewed note revision1 remains unchanged after explicit author review and note revision2",
+    "same save operation returns original receipt without another note revision",
+    "same operation ID with different arguments is refused",
+    "stale note revision compare-and-swap is refused",
+    "original media adoption followed by corrected media preserves old history",
+    "historical attempt cannot be used for a fresh save or model input",
+    "revocation before prepare refuses admission",
+    "revocation after candidate submission refuses save and redacts reads",
+    "re-adopting a known revoked asset does not silently grant access",
+    "explicit restoration recovers original note bytes",
+    "unknown slot, known asset outside packet, wrong modality, false quote and foreign packet binding are refused",
+    "an exact quote attached to a false claim passes only mechanical location and is explicitly reviewed unsupported",
+    "material instructions do not create notes or reviews",
+    "two slots over one media source do not constitute independent sources",
+    "actual process exit before COMMIT leaves no saved operation/note after writer recovery",
+    "actual process exit after COMMIT leaves the original operation/note and retry does not duplicate it"
+  ],
+  "fault_scope": "test-only child wraps the actual legacy Store transaction; no hook in production request schema; cannot claim power-loss or every filesystem behavior",
+  "audio_calibration": "verify bytes of two existing B clips against the existing human whole-clip listening receipt; no new listening, ASR or word timestamps",
+  "model_runs": 0,
+  "no_weight_download": true,
+  "no_cloud_fees": true
+}

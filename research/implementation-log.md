@@ -3363,3 +3363,14 @@ b9f016六合同通过；a458cb首次大写ID被旧DocumentInput拒绝，原源�
 开发全指定段5/6对5/6，确认9/12对11/12，合并14/18对16/18；总段均32/36，逐题均值25/27。P05/P06各补一段、P01/P04各丢一段，保留全部失败细节；未知题不空集合满分，限制段6/6对6/6。24题实际20106对20441文本字节，不称等token/计算或模型正确率。报告/设计/清单落盘，正式仍262+7。
 
 0模型/训练/tokenization/ASR/新工作库，无权重/依赖/代理/GPU/云费/公开站，无build/browser或待poll。直接用prepared-v2及48包接工作库/候选/审核/保存/历史换版/撤权/原操作回执/跨进程恢复，再固定processor与受控研究入口、CPU多GPU完整设计和1709报告/正文/交互/包/站点验收；不重跑旧矩阵。其他全目标、B听核分项与Inter/大chunk保持，历史维护约定通过，持续私有push。
+
+
+## 2026-10-21 — 1709新材料的工作库、引用与恢复
+
+父f557e104，Goal active。冻结state-protocol后写state_worker/run_state_main、state_diagnostics/test-only fault child及独立只读SQL审计。原prepared-v2/24榜单/48包/旧80源不改，不重新检索；新packet身份与原projection/bindings逐一对应。48主候选明确复录首slot、不回答原题，所有主note未审核。
+
+e23e3e/59321b主运行退出0，97进程162.440秒、48保存/新进程重开完整矩阵通过；48 attempt/packet/candidate/note与145 operation，0 review/model/asr。924d47/957c89诊断退出0，42检查114事件/16.996秒：note1未审/2作者支持/3更正未审，历史不变、旧版拒写、CAS/原operation、撤权前后拒绝与脱敏/重导不复权/显式恢复、五类引用机械拒绝/禁止保存、900克错结论审核unsupported、材料命令无权限、两slot一来源全部通过。
+
+两个关闭后的新库副本真实os._exit：COMMIT前73恢复not_found/无note，后74恢复committed/note1；同一操作重试和再试仍各一个修订。a26983独立只读SQL审计0：原48包—候选—note—operation、record/blob/head、97进程观察、诊断三修订/撤权/拒绝与两故障库身份通过；读取未改数据库。不是外部语义审阅或断电认证。
+
+14fb54实际表计数再核，B两WAV/脚本/已有完整人类听核回执SHA实核，assistant_listened=false，不重问用户。STATE-AND-RECOVERY报告/README三命令与完整范围落盘。0模型/tokenizer/ASR/训练、下载/依赖/代理/全文阅读信用/GPU/云费/公开站，无build/browser，所有进程已终止。直接固定processor/六组图像整页与裁剪，再300秒真实受控入口/失败重试/资源/CPU多GPU完整设计、1709报告正文题解交互包/正式站；不要重跑本轮矩阵。正式仍262+7，其他全目标/历史约定/B分项/Inter大chunk保持，持续私有同步。
