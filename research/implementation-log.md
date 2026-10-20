@@ -3319,3 +3319,14 @@ fc0f08取得固定TinyStories/nanoGPT元数据和指定源，268f33/7747b6及a37
 75fcd6/b468e3九检查、准备、独立重建和已有目录拒绝0/0/0/1；b85831读9 tests/OK与两空stderr，1680题完整核对，最大输入137、提示127，新训练7976正文+800EOS。完整meta596049920参数、196LoRA模块/5046272参数，tiny22720/adapter8192做CPU梯度（35构造backward、零step）；不是完整模型或通信。4f66d5补原两rank19/19样例未覆盖的20/16情况，正确maxgrad5.96e-8，错误均值0.02823，5构造backward、零step。全局更新计算核心完成，完整trainer/evaluator/selector/恢复仍待接入。
 
 初稿补充合同scientific_conditions_changed:false过宽，55e500留原字节并改成数据超参未变/软件环境变化；v2真实prepare/independent/拒绝0/0/1，八payload同字节，仅manifest源SHA变，当前d0c014a7bec1f7bc6cc8e24e660c0fb983f5ea7b8a478f155d5165ddfcac4f90。旧检查/源与运行保留。72243c三核心完整作者读回，139cb4完整PUBLIC说明和installed model源匹配固定tag，README留旧后更新。无预训练模型权重/真实GPU或DDP/依赖安装/新代理/费用/公开站，无build/browser，命令终止。直接完整公开单多GPU入口、状态恢复、资源留档、开发共同LR/step与确认冻结，再完整1708；不重跑本批或CPU参考。正式260+7，全目标/B分项/Inter大chunk/历史前缀追加与旧1607保持，持续私有push，Goal active。
+
+
+## 2026-10-21 — Lab122公开训练、选模与确认入口
+
+父2876f748，Goal active。public_io/evaluate/engine/train/select/confirm接入固定输入、原LoRA与全局分母，补完整状态/每rank RNG/独占目录/资源失败日志，公开12run开发共同选择与测前确认冻结。全量去共享head重复，LoRA仅A/B；大检查点估算而非实测。未加载预训练权重或执行真实GPU研究。
+
+c31d67至9301eb首轮退出0：随机小Qwen六训练进程12更新/192backward/192呈现/5128目标，16checkpoint、112逐题/448生成前向，两个方法11类状态/四点验证/下一批一致。17拒绝、三CLI help、已有目录及CPU公开门通过。原有CPU148更新/1120生成和分词结果不重跑。
+
+复读发现确认内循环尚未实际评分且资源/准备失败记录不足；保留旧源，只改public_confirm并加零训练集成检查。e3d2a0退出0：原full0/full3/lora3三状态21题/84生成前向，四别名三模型、六组旧题四格独立复算、故意loader失败留档通过。两轮分别绑定源码，训练矩阵没有重跑。b5db4a完整说明与审计读回，ff91e7最终准备数据/源/runtime身份实核。
+
+PUBLIC-RESEARCH完整命令/磁盘下界与验证边界，README/前置说明留旧后更新。无新论文/Datawhale通读、代理、依赖或权重下载、CUDA/NCCL/多rank恢复/研究1800更新/云费/公开站，无build/browser。正式260+7，全部命令终止。直接完整综合报告和1708正文/互动/包/正式验收，再其他全目标；B分项及Inter/大chunk仍另核，历史前缀追加及旧1607保持，持续私有push。

@@ -1,5 +1,15 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Lab122公开研究入口）**：2026-10-21，Goal active，父2876f748。public_io/evaluate/engine/train/select/confirm与完整单/多GPU、保存恢复、资源、开发共同LR/步和确认冻结已实现；PUBLIC-RESEARCH给完整命令与约129GB全量检查点数组预算。正式仍260+7。见reading/capability-project-public-pipeline-intake-v1.md与public-pipeline-acceptance-v1.json。
+>
+> **实际检查**：小型随机Qwen两方法连续3与新进程1+2，共12更新/192backward/192呈现/5128目标、16checkpoint、112验证/448生成前向；11类逻辑状态/四点验证/下一批相同、17拒绝通过。首轮后仅补确认内循环/资源失败记录，旧源保留；复用三个原状态21题/84生成前向/六组四格复算与故意失败留档通过，0新训练。原CPU148/1120与公开分词不重跑。
+>
+> **直接下一步**：完整项目报告、1708正文/推导/练习答案/互动/原创包/正式站验收，再1709—1710、模型家族、原文/Datawhale和全书完整公开。公开预训练GPU1800更新仍未执行，用户范围允许完整设计交付，不默认下权重或花云费。不要再以重复本轮矩阵替代主线制作。
+>
+> **边界**：无预训练权重加载/完整Qwen前向、真实CUDA/BF16/NCCL或多rank恢复，无新全文阅读信用/代理/依赖/费用/公开站，无build/browser。两轮各绑定自己的源，确认改动未冒充重跑矩阵。全部命令终止无待poll；B听核沿用，短窗/词时间/TTS/Inter/大chunk另核。首LF/历史12558B/课程前缀/日志追加/旧1607保持，持续私有同步。
+>
+
+
 > **最新续作定位（Lab122公开模型前置实现）**：2026-10-21，Goal active，父7a8055c1。固定Qwen tokenizer11.4MB已SHA核；全部1680题非思考模板/答案边界/标签独立重建通过，当前public-foundations-v2清单d0c014a7bec1f7bc6cc8e24e660c0fb983f5ea7b8a478f155d5165ddfcac4f90。完整meta形状596049920/LoRA5046272、196模块及随机小Qwen梯度检查通过，正式仍260+7。见research/reading/capability-project-public-intake-v1.md与public-foundations-acceptance-v1.json。
 >
 > **实际范围与修正**：九前置检查/首轮准备/独立/拒绝0/0/0/1；20/16目标额外反例正确梯度差5.96e-8、错误均值差0.02823，无真实collective/optimizer。依赖草案改现有Transformers4.57.3与原创LoRA，不安装PEFT、不混同保存格式；补充合同初稿“科学条件不变”过宽字段已留旧并更正，v2八payload同字节仅manifest合同SHA变。代码/超参/旧数据与CPU结果不改。

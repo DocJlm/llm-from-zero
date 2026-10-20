@@ -1,0 +1,61 @@
+{
+  "schema": "lab122-public-execution-v1",
+  "date": "2026-10-21",
+  "parent_contract_sha256": "c99e253a155be4a37e340dee8743f7e75518d5899ce89d35ff343ffeb480edc2",
+  "prepared_manifest_sha256": "d6590eafbeb5a11cd8033ec93cd7d3c6b3e60d897e7043ebff11260261e24163",
+  "status_at_freeze": "before pretrained model load or research scoring",
+  "dependency_change": {
+    "previous_design": {
+      "transformers": "4.57.1",
+      "peft": "0.17.1"
+    },
+    "runtime": {
+      "transformers": "4.57.3",
+      "tokenizers": "0.22.1",
+      "torch_base_version": "2.9.1"
+    },
+    "peft_runtime_dependency": false,
+    "reason": "use existing verified environment and an original ordinary-Linear LoRA implementation; no shared dependency installation",
+    "format": "lab122-direct-lora-v1, not a PEFT adapter package",
+    "before_any_pretrained_effect_results": true,
+    "data_model_revision_and_hyperparameters_changed": false,
+    "implementation_environment_changed": true,
+    "checkpoint_format_differs_from_peft_design": true
+  },
+  "implementation": {
+    "attention": "eager",
+    "use_cache": false,
+    "trust_remote_code": false,
+    "local_files_only": true,
+    "device_map": null,
+    "parameter_dtype": "float32",
+    "cuda_autocast_dtype": "bfloat16",
+    "single_shift": "provide input_ids=full_ids[:-1] and own labels=full_labels[1:]; never pass labels to model",
+    "padding": "right, explicit attention mask, ignored target -100",
+    "answer_template": "non-thinking generation prefix must be an exact token prefix of completed assistant chat",
+    "end": "strip exactly one terminal newline after im_end; supervise answer body and im_end only",
+    "invalid_generated_ids": "preserve all IDs; all added protocol tokens other than terminal im_end and unmapped output rows are invalid",
+    "raw_text": "invert original ByteLevel vocabulary to bytes, then strict UTF8; no replacement preview as answer",
+    "default_weight_download": false
+  },
+  "training": {
+    "world_sizes": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "global_batch": 16,
+    "microbatch_per_rank": 1,
+    "ddp_backend": "nccl",
+    "ddp_average_correction": "backward(local_nll_sum * world_size / global_target_count)",
+    "no_sync": "all but last local microbatch in each optimizer update",
+    "rank_partition": "one fixed global 16-row batch, interleave rows by rank",
+    "validation": "rank0 uses unwrapped module, all other ranks wait at barriers; never invoke DDP forward on rank0 only",
+    "rng": "fixed CPU permutation generator plus per-rank CPU and current CUDA RNG",
+    "checkpoint": "completed-update boundary, per-rank RNG and common model/Adam/sampler/history, same world size on resume",
+    "large_model_paths": "reader outputs in existing ignored labs/runs/; weights in labs/data/downloads/",
+    "rank_failure": "launcher must terminate remaining ranks; partial directory is not a completed checkpoint"
+  },
+  "scope": "same dataset, seeds, learning rates, rank/alpha/modules and budgets as parent contract; public research execution remains opt-in and unperformed"
+}

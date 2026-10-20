@@ -1,6 +1,6 @@
 # Lab122公开模型：先把输入、目标和参数范围核清楚
 
-本阶段已经使用固定Qwen tokenizer处理全部1680题，独立重建模板与标签，并核对完整架构的meta形状、原创LoRA和小型随机Qwen的梯度。这里还没有加载预训练权重，也没有执行公开研究的150步训练；完整训练、保存恢复、开发选模与确认入口仍在后续制作。
+本阶段已经使用固定Qwen tokenizer处理全部1680题，独立重建模板与标签，并核对完整架构的meta形状、原创LoRA和小型随机Qwen的梯度。这里还没有加载预训练权重，也没有执行公开研究的150步训练。后续已实现训练、保存恢复、开发选模与确认入口，见[公开研究说明](PUBLIC-RESEARCH-v1.md)；下文保留本前置阶段的实际检查范围。
 
 这部分与CPU参考实验分开。CPU的字节词表、50144参数和148次真实更新仍保留原结果；不能把CPU的零正确率搬到Qwen，也不能把下面的tokenizer或随机模型检查称为Qwen能力成绩。
 
@@ -81,4 +81,4 @@ python -B -X utf8 labs/122-capability-project/audit_public_tokens_v1.py --tokeni
 
 九项检查与首轮准备保存在results/public-foundations-v1。之后把补充合同中过宽的“科学条件不变”字段改成明确的“数据/模型提交/超参数不变、软件实现环境改变”，原合同字节另存；results/public-foundations-v2实际重新准备并独立核对，八个有效载荷文件与v1逐字节相同，仅manifest中的补充合同SHA改变。当前使用v2清单；原始研究数据、CPU实验和最初contract没有覆盖，模型权重和上游快照不进入提交。
 
-接下来仍须完成单/多GPU训练CLI、每rank RNG与共同状态保存、资源实计、开发集共同LR/步选择、确认集测前冻结、综合报告和正式1708。大型权重放在现有忽略路径labs/data/downloads，研究运行放labs/runs；小型可审查证据另行导出，不把数GB权重当普通Git附件。
+后续[公开研究入口](PUBLIC-RESEARCH-v1.md)已接入单/多GPU训练CLI、每rank RNG与共同状态保存、资源记录、开发集共同LR/步选择和确认集测前冻结，并完成另一批小型CPU流程检查。仍待综合报告和正式1708验收；真实预训练GPU研究没有执行。大型权重放在现有忽略路径labs/data/downloads，研究运行放labs/runs；小型可审查证据另行导出，不把数GB权重当普通Git附件。
