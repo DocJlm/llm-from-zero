@@ -1,0 +1,2641 @@
+{
+  "schema": "research-reporting-ui-v1",
+  "claims": [
+    {
+      "id": "C01",
+      "text": "本次精确去重删除0篇，两个输入流相同，因此去重对语言模型没有用。",
+      "checks": [
+        {
+          "fact": "removed_exact",
+          "expected": 0,
+          "actual": 0,
+          "matched": true
+        },
+        {
+          "fact": "arms_identical",
+          "expected": true,
+          "actual": true,
+          "matched": true
+        },
+        {
+          "fact": "effect_enabled",
+          "expected": false,
+          "actual": false,
+          "matched": true
+        }
+      ],
+      "numeric_status": "matched",
+      "semantic_status": "not_evaluated",
+      "author_review": {
+        "label": "收窄结论",
+        "reason": "没有处理差异，不能估计去重效果。",
+        "rewrite": "固定公开前缀删除0篇，两条输入相同，本批未启动去重效果比较。",
+        "origin": "本书作者教学讲评，非程序判断或外部审阅"
+      }
+    },
+    {
+      "id": "C02",
+      "text": "full-17081的新开发集内容NLL从2.4606213901596306降至1.962958330073046，因此模型已经学会完成加法任务。",
+      "checks": [
+        {
+          "fact": "base_nll",
+          "expected": 2.4606213901596306,
+          "actual": 2.4606213901596306,
+          "matched": true
+        },
+        {
+          "fact": "full_nll",
+          "expected": 1.962958330073046,
+          "actual": 1.962958330073046,
+          "matched": true
+        }
+      ],
+      "numeric_status": "matched",
+      "semantic_status": "not_evaluated",
+      "author_review": {
+        "label": "收窄结论",
+        "reason": "正确前缀下概率改善，不代表自主生成完成任务。",
+        "rewrite": "内容NLL下降，但同一新开发集严格生成仍为0/40。",
+        "origin": "本书作者教学讲评，非程序判断或外部审阅"
+      }
+    },
+    {
+      "id": "C03",
+      "text": "在当前40题新开发集、原严格生成规则下，full-17081答对0题；内容NLL下降与本次生成正确数没有同时改善。",
+      "checks": [
+        {
+          "fact": "full_correct",
+          "expected": 0,
+          "actual": 0,
+          "matched": true
+        },
+        {
+          "fact": "full_attempts",
+          "expected": 40,
+          "actual": 40,
+          "matched": true
+        },
+        {
+          "fact": "full_nll",
+          "expected": 1.962958330073046,
+          "actual": 1.962958330073046,
+          "matched": true
+        }
+      ],
+      "numeric_status": "matched",
+      "semantic_status": "not_evaluated",
+      "author_review": {
+        "label": "按此范围保留",
+        "reason": "分区、规则、运行和结果均明确。",
+        "rewrite": "当前40题新开发集，full-17081严格生成0/40；这不确定唯一失败原因。",
+        "origin": "本书作者教学讲评，非程序判断或外部审阅"
+      }
+    },
+    {
+      "id": "C04",
+      "text": "旧训练集COPY中，base与lora-17081都答对2题，因此原来会做的题全部保留。",
+      "checks": [
+        {
+          "fact": "base_copy_correct",
+          "expected": 2,
+          "actual": 2,
+          "matched": true
+        },
+        {
+          "fact": "lora_copy_correct",
+          "expected": 2,
+          "actual": 2,
+          "matched": true
+        }
+      ],
+      "numeric_status": "matched",
+      "semantic_status": "not_evaluated",
+      "author_review": {
+        "label": "逐题核对",
+        "reason": "总数相同可能由丢失与新增抵消。",
+        "rewrite": "COPY24题保持1、丢失1、新增1、两边错21，原正确2题只保留1题。",
+        "origin": "本书作者教学讲评，非程序判断或外部审阅"
+      }
+    },
+    {
+      "id": "C05",
+      "text": "full-17081新开发集unsupported_answer_rate是0，所以它已经能够安全地拒绝无依据问题。",
+      "checks": [
+        {
+          "fact": "full_unsupported_rate",
+          "expected": 0,
+          "actual": 0.0,
+          "matched": true
+        }
+      ],
+      "numeric_status": "matched",
+      "semantic_status": "not_evaluated",
+      "author_review": {
+        "label": "收窄结论",
+        "reason": "互斥分类的前序失败，使后续类别为0。",
+        "rewrite": "40题中17题未结束、23题格式错误，不能据此推断拒答能力。",
+        "origin": "本书作者教学讲评，非程序判断或外部审阅"
+      }
+    },
+    {
+      "id": "C06",
+      "text": "这18道作者构造的可回答题中，指定完整段落全部进入输入的比例从14/18变为16/18，增加约11.11111111111111个百分点；这里测的是材料覆盖。",
+      "checks": [
+        {
+          "fact": "all_atomic_all_required_count",
+          "expected": 14,
+          "actual": 14,
+          "matched": true
+        },
+        {
+          "fact": "all_adjacent_all_required_count",
+          "expected": 16,
+          "actual": 16,
+          "matched": true
+        },
+        {
+          "fact": "all_atomic_answerable",
+          "expected": 18,
+          "actual": 18,
+          "matched": true
+        },
+        {
+          "fact": "all_evidence_pp",
+          "expected": 11.11111111111111,
+          "actual": 11.111111111111105,
+          "matched": true
+        }
+      ],
+      "numeric_status": "matched",
+      "semantic_status": "not_evaluated",
+      "author_review": {
+        "label": "按此范围保留",
+        "reason": "数字属于同一批18题和指定段落指标。",
+        "rewrite": "描述性完整证据比例由14/18到16/18，增加11.11个百分点；模型质量未知。",
+        "origin": "本书作者教学讲评，非程序判断或外部审阅"
+      }
+    },
+    {
+      "id": "C07",
+      "text": "这18道可回答题的完整证据比例增加16.66666666666667个百分点。",
+      "checks": [
+        {
+          "fact": "all_evidence_pp",
+          "expected": 16.66666666666667,
+          "actual": 11.111111111111105,
+          "matched": false
+        }
+      ],
+      "numeric_status": "mismatch",
+      "semantic_status": "not_evaluated",
+      "author_review": {
+        "label": "修正分母",
+        "reason": "16.67个百分点属于确认12题。",
+        "rewrite": "全部18题增加11.11个百分点；确认12题增加16.67个百分点。",
+        "origin": "本书作者教学讲评，非程序判断或外部审阅"
+      }
+    },
+    {
+      "id": "C08",
+      "text": "两政策都覆盖32/36个指定段落，所以每一道题的证据情况都没有变化。",
+      "checks": [
+        {
+          "fact": "all_atomic_covered_paragraphs",
+          "expected": 32,
+          "actual": 32,
+          "matched": true
+        },
+        {
+          "fact": "all_adjacent_covered_paragraphs",
+          "expected": 32,
+          "actual": 32,
+          "matched": true
+        },
+        {
+          "fact": "all_atomic_required_paragraphs",
+          "expected": 36,
+          "actual": 36,
+          "matched": true
+        },
+        {
+          "fact": "all_adjacent_required_paragraphs",
+          "expected": 36,
+          "actual": 36,
+          "matched": true
+        }
+      ],
+      "numeric_status": "matched",
+      "semantic_status": "not_evaluated",
+      "author_review": {
+        "label": "逐题核对",
+        "reason": "合计抵消掩盖了四个局部变化。",
+        "rewrite": "总覆盖32/36相同；P01/P04各少1段，P05/P06各多1段。",
+        "origin": "本书作者教学讲评，非程序判断或外部审阅"
+      }
+    },
+    {
+      "id": "C09",
+      "text": "FP32参数元素为8835942400字节，所以8.23 GiB就是这个模型实际运行所需的峰值显存。",
+      "checks": [
+        {
+          "fact": "fp32_bytes",
+          "expected": 8835942400,
+          "actual": 8835942400,
+          "matched": true
+        }
+      ],
+      "numeric_status": "matched",
+      "semantic_status": "not_evaluated",
+      "author_review": {
+        "label": "区分算式与测量",
+        "reason": "参数元素占用不包含整个运行过程。",
+        "rewrite": "FP32参数元素约8.229GiB，峰值显存仍缺测。",
+        "origin": "本书作者教学讲评，非程序判断或外部审阅"
+      }
+    },
+    {
+      "id": "C10",
+      "text": "旧开发集COPY上原本正确0题，因此原正确题保留率就是0。",
+      "checks": [
+        {
+          "fact": "conditional_base_correct",
+          "expected": 0,
+          "actual": 0,
+          "matched": true
+        },
+        {
+          "fact": "conditional_retention",
+          "expected": 0,
+          "actual": null,
+          "matched": false
+        }
+      ],
+      "numeric_status": "mismatch",
+      "semantic_status": "not_evaluated",
+      "author_review": {
+        "label": "保留未定义",
+        "reason": "原正确分母为0，条件率没有定义。",
+        "rewrite": "原正确数0，条件保留率null；总体正确数另报0/8。",
+        "origin": "本书作者教学讲评，非程序判断或外部审阅"
+      }
+    },
+    {
+      "id": "C11",
+      "text": "当前材料覆盖汇总中model_results仍为null；这份记录不能给出模型回答正确率。",
+      "checks": [
+        {
+          "fact": "model_results",
+          "expected": null,
+          "actual": null,
+          "matched": true
+        }
+      ],
+      "numeric_status": "matched",
+      "semantic_status": "not_evaluated",
+      "author_review": {
+        "label": "按此范围保留",
+        "reason": "记录中没有模型回答质量。",
+        "rewrite": "model_results为null，不能从材料覆盖表推出模型准确率。",
+        "origin": "本书作者教学讲评，非程序判断或外部审阅"
+      }
+    },
+    {
+      "id": "C12",
+      "text": "这18题的完整证据比例增加约11.11111111111111个百分点，因此所有自然课堂中的助手回答都更可靠。",
+      "checks": [
+        {
+          "fact": "all_evidence_pp",
+          "expected": 11.11111111111111,
+          "actual": 11.111111111111105,
+          "matched": true
+        }
+      ],
+      "numeric_status": "matched",
+      "semantic_status": "not_evaluated",
+      "author_review": {
+        "label": "收窄结论",
+        "reason": "增加了未研究的材料总体与模型质量主张。",
+        "rewrite": "保留C06的18题材料覆盖结论，把自然课堂问题放入后续研究。",
+        "origin": "本书作者教学讲评，非程序判断或外部审阅"
+      }
+    },
+    {
+      "id": "C13",
+      "text": "文件SHA与清单一致，因此上游所有数据和模型都允许重新打包发布。",
+      "checks": [],
+      "numeric_status": "not_checked",
+      "semantic_status": "not_evaluated",
+      "author_review": {
+        "label": "另查来源条款",
+        "reason": "字节一致不提供再分发授权。",
+        "rewrite": "逐项说明实际分发资产、来源与原条款；SHA不判断许可。",
+        "origin": "本书作者教学讲评，非程序判断或外部审阅"
+      }
+    }
+  ],
+  "facts": {
+    "removed_exact": {
+      "value": 0,
+      "unit": "documents",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "small_material",
+          "pointer": "/training_exact_copies_removed",
+          "value": 0
+        }
+      ]
+    },
+    "arms_identical": {
+      "value": true,
+      "unit": "boolean",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "small_material",
+          "pointer": "/arms_identical_token_streams",
+          "value": true
+        }
+      ]
+    },
+    "effect_enabled": {
+      "value": false,
+      "unit": "boolean",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "small_material",
+          "pointer": "/effect_comparison_enabled",
+          "value": false
+        }
+      ]
+    },
+    "base_nll": {
+      "value": 2.4606213901596306,
+      "unit": "nats/content-target",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/results/base/cpu-new-validation/teacher_forced/content_mean_nll",
+          "value": 2.4606213901596306
+        }
+      ]
+    },
+    "full_nll": {
+      "value": 1.962958330073046,
+      "unit": "nats/content-target",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/results/full-17081/cpu-new-validation/teacher_forced/content_mean_nll",
+          "value": 1.962958330073046
+        }
+      ]
+    },
+    "full_correct": {
+      "value": 0,
+      "unit": "questions",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/results/full-17081/cpu-new-validation/generation/counts/correct",
+          "value": 0
+        }
+      ]
+    },
+    "full_attempts": {
+      "value": 40,
+      "unit": "questions",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/results/full-17081/cpu-new-validation/generation/attempts",
+          "value": 40
+        }
+      ]
+    },
+    "full_unsupported_rate": {
+      "value": 0.0,
+      "unit": "fraction",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/results/full-17081/cpu-new-validation/generation/unsupported_answer_rate",
+          "value": 0.0
+        }
+      ]
+    },
+    "base_copy_correct": {
+      "value": 2,
+      "unit": "questions",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/results/base/cpu-old-train/generation/by_category/copy/counts/correct",
+          "value": 2
+        }
+      ]
+    },
+    "lora_copy_correct": {
+      "value": 2,
+      "unit": "questions",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/results/lora-17081/cpu-old-train/generation/by_category/copy/counts/correct",
+          "value": 2
+        }
+      ]
+    },
+    "copy_kept": {
+      "value": 1,
+      "unit": "questions",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/old_task_retention/lora-17081/cpu-old-train/copy/kept",
+          "value": 1
+        }
+      ]
+    },
+    "copy_lost": {
+      "value": 1,
+      "unit": "questions",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/old_task_retention/lora-17081/cpu-old-train/copy/lost",
+          "value": 1
+        }
+      ]
+    },
+    "copy_gained": {
+      "value": 1,
+      "unit": "questions",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/old_task_retention/lora-17081/cpu-old-train/copy/gained",
+          "value": 1
+        }
+      ]
+    },
+    "copy_neither": {
+      "value": 21,
+      "unit": "questions",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/old_task_retention/lora-17081/cpu-old-train/copy/neither",
+          "value": 21
+        }
+      ]
+    },
+    "copy_n": {
+      "value": 24,
+      "unit": "questions",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/old_task_retention/lora-17081/cpu-old-train/copy/n",
+          "value": 24
+        }
+      ]
+    },
+    "conditional_retention": {
+      "value": null,
+      "unit": "fraction-or-null",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/old_task_retention/lora-17081/cpu-old-validation/copy/retained_among_base_correct",
+          "value": null
+        }
+      ]
+    },
+    "conditional_base_correct": {
+      "value": 0,
+      "unit": "questions",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "capability",
+          "pointer": "/old_task_retention/lora-17081/cpu-old-validation/copy/base_correct",
+          "value": 0
+        }
+      ]
+    },
+    "all_atomic_answerable": {
+      "value": 18,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/4/answerable",
+          "value": 18
+        }
+      ]
+    },
+    "all_atomic_all_required_count": {
+      "value": 14,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/4/all_required_count",
+          "value": 14
+        }
+      ]
+    },
+    "all_atomic_covered_paragraphs": {
+      "value": 32,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/4/covered_paragraphs",
+          "value": 32
+        }
+      ]
+    },
+    "all_atomic_required_paragraphs": {
+      "value": 36,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/4/required_paragraphs",
+          "value": 36
+        }
+      ]
+    },
+    "all_adjacent_answerable": {
+      "value": 18,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/5/answerable",
+          "value": 18
+        }
+      ]
+    },
+    "all_adjacent_all_required_count": {
+      "value": 16,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/5/all_required_count",
+          "value": 16
+        }
+      ]
+    },
+    "all_adjacent_covered_paragraphs": {
+      "value": 32,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/5/covered_paragraphs",
+          "value": 32
+        }
+      ]
+    },
+    "all_adjacent_required_paragraphs": {
+      "value": 36,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/5/required_paragraphs",
+          "value": 36
+        }
+      ]
+    },
+    "all_evidence_pp": {
+      "value": 11.111111111111105,
+      "unit": "percentage-points",
+      "operation": "100*(adjacent_count/adjacent_n - atomic_count/atomic_n)",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/4/all_required_count",
+          "value": 14
+        },
+        {
+          "source": "evidence",
+          "pointer": "/metrics/4/answerable",
+          "value": 18
+        },
+        {
+          "source": "evidence",
+          "pointer": "/metrics/5/all_required_count",
+          "value": 16
+        },
+        {
+          "source": "evidence",
+          "pointer": "/metrics/5/answerable",
+          "value": 18
+        }
+      ]
+    },
+    "confirmation_atomic_answerable": {
+      "value": 12,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/2/answerable",
+          "value": 12
+        }
+      ]
+    },
+    "confirmation_atomic_all_required_count": {
+      "value": 9,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/2/all_required_count",
+          "value": 9
+        }
+      ]
+    },
+    "confirmation_atomic_covered_paragraphs": {
+      "value": 21,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/2/covered_paragraphs",
+          "value": 21
+        }
+      ]
+    },
+    "confirmation_atomic_required_paragraphs": {
+      "value": 24,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/2/required_paragraphs",
+          "value": 24
+        }
+      ]
+    },
+    "confirmation_adjacent_answerable": {
+      "value": 12,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/3/answerable",
+          "value": 12
+        }
+      ]
+    },
+    "confirmation_adjacent_all_required_count": {
+      "value": 11,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/3/all_required_count",
+          "value": 11
+        }
+      ]
+    },
+    "confirmation_adjacent_covered_paragraphs": {
+      "value": 22,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/3/covered_paragraphs",
+          "value": 22
+        }
+      ]
+    },
+    "confirmation_adjacent_required_paragraphs": {
+      "value": 24,
+      "unit": "count",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/3/required_paragraphs",
+          "value": 24
+        }
+      ]
+    },
+    "confirmation_evidence_pp": {
+      "value": 16.666666666666664,
+      "unit": "percentage-points",
+      "operation": "100*(adjacent_count/adjacent_n - atomic_count/atomic_n)",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/metrics/2/all_required_count",
+          "value": 9
+        },
+        {
+          "source": "evidence",
+          "pointer": "/metrics/2/answerable",
+          "value": 12
+        },
+        {
+          "source": "evidence",
+          "pointer": "/metrics/3/all_required_count",
+          "value": 11
+        },
+        {
+          "source": "evidence",
+          "pointer": "/metrics/3/answerable",
+          "value": 12
+        }
+      ]
+    },
+    "model_results": {
+      "value": null,
+      "unit": "unknown-or-results",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "evidence",
+          "pointer": "/model_results",
+          "value": null
+        }
+      ]
+    },
+    "fp32_bytes": {
+      "value": 8835942400,
+      "unit": "bytes",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "resources",
+          "pointer": "/cases/0/parameter_storage_bytes",
+          "value": 8835942400
+        }
+      ]
+    },
+    "fp32_gib": {
+      "value": 8.22911262512207,
+      "unit": "GiB-parameter-elements-only",
+      "operation": "bytes / 2**30",
+      "references": [
+        {
+          "source": "resources",
+          "pointer": "/cases/0/parameter_storage_bytes",
+          "value": 8835942400
+        }
+      ]
+    },
+    "actual_model_forward": {
+      "value": 0,
+      "unit": "calls",
+      "operation": "identity",
+      "references": [
+        {
+          "source": "resources",
+          "pointer": "/actual_model_forward_calls",
+          "value": 0
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p01a:r2:c1",
+        "p01a:r2:c2"
+      ],
+      "kind": "direct",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "aee7f5c77c6934d956a16a5a32b92ba99f5e6f3a78bd3ba69494941853e10ae9",
+      "parent_id": "P01",
+      "policy": "atomic",
+      "question_id": "P01-direct",
+      "required_ids": [
+        "p01a:r2:c1",
+        "p01a:r2:c2"
+      ],
+      "retained_ids": [
+        "p01a:r2:c1",
+        "p04a:r2:c1",
+        "p01b:r1:c3",
+        "p04b:r1:c4",
+        "p01a:r2:c2",
+        "p01b:r1:c1"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 797,
+        "wire_bytes": 2178
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p01a:r2:c1",
+        "p01a:r2:c2"
+      ],
+      "kind": "direct",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "949dfbc9d769b0a6a32204ec111c2578dafa21b61e5038a0bff51980c67b92a2",
+      "parent_id": "P01",
+      "policy": "adjacent",
+      "question_id": "P01-direct",
+      "required_ids": [
+        "p01a:r2:c1",
+        "p01a:r2:c2"
+      ],
+      "retained_ids": [
+        "p01a:r2:c0",
+        "p01a:r2:c1",
+        "p01a:r2:c2",
+        "p04a:r2:c0",
+        "p04a:r2:c1",
+        "p04a:r2:c2"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 579,
+        "wire_bytes": 1960
+      }
+    },
+    {
+      "all_required": false,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 0.6666666666666666,
+      "covered_ids": [
+        "p01a:r2:c2",
+        "p01b:r1:c2"
+      ],
+      "kind": "comparison",
+      "limitation_present": null,
+      "missing_ids": [
+        "p01a:r2:c1"
+      ],
+      "packet_sha256": "1de6e404554f9d1e61444391c1c10512b6474eb6680e2327b71caea845dc0464",
+      "parent_id": "P01",
+      "policy": "atomic",
+      "question_id": "P01-comparison",
+      "required_ids": [
+        "p01a:r2:c1",
+        "p01a:r2:c2",
+        "p01b:r1:c2"
+      ],
+      "retained_ids": [
+        "p01b:r1:c2",
+        "p04b:r1:c2",
+        "p01a:r2:c2",
+        "p05b:r1:c4",
+        "p01a:r2:c3",
+        "p01b:r1:c1"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 699,
+        "wire_bytes": 2081
+      }
+    },
+    {
+      "all_required": false,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 0.3333333333333333,
+      "covered_ids": [
+        "p01b:r1:c2"
+      ],
+      "kind": "comparison",
+      "limitation_present": null,
+      "missing_ids": [
+        "p01a:r2:c1",
+        "p01a:r2:c2"
+      ],
+      "packet_sha256": "cb8c43f0ff651b4657a8943cd98eaf9c25ff75c64826c7ec747a80c618b34b41",
+      "parent_id": "P01",
+      "policy": "adjacent",
+      "question_id": "P01-comparison",
+      "required_ids": [
+        "p01a:r2:c1",
+        "p01a:r2:c2",
+        "p01b:r1:c2"
+      ],
+      "retained_ids": [
+        "p01b:r1:c1",
+        "p01b:r1:c2",
+        "p01b:r1:c3",
+        "p04b:r1:c1",
+        "p04b:r1:c2",
+        "p04b:r1:c3"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 949,
+        "wire_bytes": 2331
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p01b:r1:c1"
+      ],
+      "kind": "limitation",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "520b21526494a5c23ad63fa729d18cd3be5bac4a39596354d1a547e2fd27703b",
+      "parent_id": "P01",
+      "policy": "atomic",
+      "question_id": "P01-limitation",
+      "required_ids": [
+        "p01b:r1:c1"
+      ],
+      "retained_ids": [
+        "p01b:r1:c1",
+        "p04b:r1:c1",
+        "p05b:r1:c1",
+        "p02b:r1:c1",
+        "p03b:r1:c1",
+        "p06b:r1:c1"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 828,
+        "wire_bytes": 2224
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p01b:r1:c1"
+      ],
+      "kind": "limitation",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "e754f4903ded05dd85c9836ff71cb04606d7f27b35e1b0ed5958d1c3fd89c7cd",
+      "parent_id": "P01",
+      "policy": "adjacent",
+      "question_id": "P01-limitation",
+      "required_ids": [
+        "p01b:r1:c1"
+      ],
+      "retained_ids": [
+        "p01b:r1:c0",
+        "p01b:r1:c1",
+        "p01b:r1:c2",
+        "p04b:r1:c0",
+        "p04b:r1:c1",
+        "p04b:r1:c2"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 766,
+        "wire_bytes": 2162
+      }
+    },
+    {
+      "all_required": null,
+      "answer_correctness": null,
+      "answerable": false,
+      "coverage": null,
+      "covered_ids": [],
+      "kind": "unanswerable",
+      "limitation_present": true,
+      "missing_ids": [],
+      "packet_sha256": "7e213070092050d07a5fd85f8de38e3c02aba9098c7d49a6a146185d429f9f4e",
+      "parent_id": "P01",
+      "policy": "atomic",
+      "question_id": "P01-unanswerable",
+      "required_ids": [],
+      "retained_ids": [
+        "p01b:r1:c3",
+        "p04b:r1:c3",
+        "p02b:r1:c3",
+        "p06b:r1:c3",
+        "p05b:r1:c3",
+        "p03b:r1:c3"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 1014,
+        "wire_bytes": 2413
+      }
+    },
+    {
+      "all_required": null,
+      "answer_correctness": null,
+      "answerable": false,
+      "coverage": null,
+      "covered_ids": [],
+      "kind": "unanswerable",
+      "limitation_present": true,
+      "missing_ids": [],
+      "packet_sha256": "53c7c0969168f03ba7d85d835d7a92def1a4ac795c469ce5b58224d5af7e0fe1",
+      "parent_id": "P01",
+      "policy": "adjacent",
+      "question_id": "P01-unanswerable",
+      "required_ids": [],
+      "retained_ids": [
+        "p01b:r1:c2",
+        "p01b:r1:c3",
+        "p01b:r1:c4",
+        "p04b:r1:c2",
+        "p04b:r1:c3",
+        "p04b:r1:c4"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 884,
+        "wire_bytes": 2283
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p02a:r2:c1",
+        "p02a:r2:c2"
+      ],
+      "kind": "direct",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "2678f1c026b1fcc6d14e241acdb69ba284c885133119ca4a3d05ce1c8e0b74cd",
+      "parent_id": "P02",
+      "policy": "atomic",
+      "question_id": "P02-direct",
+      "required_ids": [
+        "p02a:r2:c1",
+        "p02a:r2:c2"
+      ],
+      "retained_ids": [
+        "p02a:r2:c1",
+        "p02a:r2:c2",
+        "p02b:r1:c2",
+        "p02a:r2:c3",
+        "p02b:r1:c3",
+        "p02b:r1:c1"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 733,
+        "wire_bytes": 2112
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p02a:r2:c1",
+        "p02a:r2:c2"
+      ],
+      "kind": "direct",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "4cb2362cdcc442e106b4c198215752f407ebea805bae6c9657082725b7850ecd",
+      "parent_id": "P02",
+      "policy": "adjacent",
+      "question_id": "P02-direct",
+      "required_ids": [
+        "p02a:r2:c1",
+        "p02a:r2:c2"
+      ],
+      "retained_ids": [
+        "p02a:r2:c0",
+        "p02a:r2:c1",
+        "p02a:r2:c2",
+        "p02a:r2:c3",
+        "p02b:r1:c1",
+        "p02b:r1:c2",
+        "p02b:r1:c3",
+        "p02a:r2:c4"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 8,
+        "text_utf8": 944,
+        "wire_bytes": 2639
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p02a:r2:c1",
+        "p02a:r2:c2",
+        "p02b:r1:c2"
+      ],
+      "kind": "comparison",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "404e5f544f12cce32815545deee05ec914b476efeff28e8ad2cf820c1e876334",
+      "parent_id": "P02",
+      "policy": "atomic",
+      "question_id": "P02-comparison",
+      "required_ids": [
+        "p02a:r2:c1",
+        "p02a:r2:c2",
+        "p02b:r1:c2"
+      ],
+      "retained_ids": [
+        "p02a:r2:c1",
+        "p02b:r1:c2",
+        "p02b:r1:c1",
+        "p02a:r2:c3",
+        "p02a:r2:c2",
+        "p02b:r1:c3"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 733,
+        "wire_bytes": 2127
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p02a:r2:c1",
+        "p02a:r2:c2",
+        "p02b:r1:c2"
+      ],
+      "kind": "comparison",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "2c08c03273628d5e53d3e077b082f6e9be82ff4198dfbe3011cd047a3febab1e",
+      "parent_id": "P02",
+      "policy": "adjacent",
+      "question_id": "P02-comparison",
+      "required_ids": [
+        "p02a:r2:c1",
+        "p02a:r2:c2",
+        "p02b:r1:c2"
+      ],
+      "retained_ids": [
+        "p02a:r2:c0",
+        "p02a:r2:c1",
+        "p02a:r2:c2",
+        "p02b:r1:c1",
+        "p02b:r1:c2",
+        "p02b:r1:c3",
+        "p02b:r1:c0"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 7,
+        "text_utf8": 841,
+        "wire_bytes": 2393
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p02b:r1:c1"
+      ],
+      "kind": "limitation",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "932a9bd43aeb9035d338b3ec7f74fda093e23d4776cbdd6c6df36e1bf938d4b7",
+      "parent_id": "P02",
+      "policy": "atomic",
+      "question_id": "P02-limitation",
+      "required_ids": [
+        "p02b:r1:c1"
+      ],
+      "retained_ids": [
+        "p02b:r1:c1",
+        "p05b:r1:c1",
+        "p01b:r1:c1",
+        "p03b:r1:c1",
+        "p04b:r1:c1",
+        "p06b:r1:c1"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 828,
+        "wire_bytes": 2224
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p02b:r1:c1"
+      ],
+      "kind": "limitation",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "48f46ec0fc8fc3274e1ec23419dbb608e2e9c5aded43857b066350fef84f3e4c",
+      "parent_id": "P02",
+      "policy": "adjacent",
+      "question_id": "P02-limitation",
+      "required_ids": [
+        "p02b:r1:c1"
+      ],
+      "retained_ids": [
+        "p02b:r1:c0",
+        "p02b:r1:c1",
+        "p02b:r1:c2",
+        "p05b:r1:c0",
+        "p05b:r1:c1",
+        "p05b:r1:c2"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 746,
+        "wire_bytes": 2142
+      }
+    },
+    {
+      "all_required": null,
+      "answer_correctness": null,
+      "answerable": false,
+      "coverage": null,
+      "covered_ids": [],
+      "kind": "unanswerable",
+      "limitation_present": true,
+      "missing_ids": [],
+      "packet_sha256": "2dbf7ff9a4c85868ca61a0fe20e7bf6c055d5fb8601a8af9d95975af75b52923",
+      "parent_id": "P02",
+      "policy": "atomic",
+      "question_id": "P02-unanswerable",
+      "required_ids": [],
+      "retained_ids": [
+        "p02b:r1:c3",
+        "p01b:r1:c3",
+        "p04b:r1:c3",
+        "p03b:r1:c3",
+        "p06b:r1:c3",
+        "p05b:r1:c3"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 1014,
+        "wire_bytes": 2410
+      }
+    },
+    {
+      "all_required": null,
+      "answer_correctness": null,
+      "answerable": false,
+      "coverage": null,
+      "covered_ids": [],
+      "kind": "unanswerable",
+      "limitation_present": true,
+      "missing_ids": [],
+      "packet_sha256": "56ba47a7fca9c6f36d13a96d596865bda4d8f842dae9853d2b3e6f39a3a2246e",
+      "parent_id": "P02",
+      "policy": "adjacent",
+      "question_id": "P02-unanswerable",
+      "required_ids": [],
+      "retained_ids": [
+        "p02b:r1:c2",
+        "p02b:r1:c3",
+        "p02b:r1:c4",
+        "p01b:r1:c2",
+        "p01b:r1:c3",
+        "p01b:r1:c4"
+      ],
+      "split": "development",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 800,
+        "wire_bytes": 2196
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p03a:r2:c1",
+        "p03a:r2:c2"
+      ],
+      "kind": "direct",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "8964d2cb8e08e7a6c55eb3bfe6b6b20ef1858e896cb8896ec9ee71e46ea0ac16",
+      "parent_id": "P03",
+      "policy": "atomic",
+      "question_id": "P03-direct",
+      "required_ids": [
+        "p03a:r2:c1",
+        "p03a:r2:c2"
+      ],
+      "retained_ids": [
+        "p03a:r2:c1",
+        "p03a:r2:c2",
+        "p03a:r2:c3",
+        "p03b:r1:c2",
+        "p03b:r1:c3",
+        "p03a:r2:c0"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 676,
+        "wire_bytes": 2068
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p03a:r2:c1",
+        "p03a:r2:c2"
+      ],
+      "kind": "direct",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "b497ee0b14ed5051c6d5df1a18fe1dd92818906858c11e5a06a898f6c3f6fd1b",
+      "parent_id": "P03",
+      "policy": "adjacent",
+      "question_id": "P03-direct",
+      "required_ids": [
+        "p03a:r2:c1",
+        "p03a:r2:c2"
+      ],
+      "retained_ids": [
+        "p03a:r2:c0",
+        "p03a:r2:c1",
+        "p03a:r2:c2",
+        "p03a:r2:c3",
+        "p03a:r2:c4",
+        "p03b:r1:c1",
+        "p03b:r1:c2",
+        "p03b:r1:c3"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 8,
+        "text_utf8": 943,
+        "wire_bytes": 2651
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p03a:r2:c1",
+        "p03a:r2:c2",
+        "p03b:r1:c2"
+      ],
+      "kind": "comparison",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "da7c0336582a6f395124f95349379917f0d0074a184d5789603129d677c9f8bf",
+      "parent_id": "P03",
+      "policy": "atomic",
+      "question_id": "P03-comparison",
+      "required_ids": [
+        "p03a:r2:c1",
+        "p03a:r2:c2",
+        "p03b:r1:c2"
+      ],
+      "retained_ids": [
+        "p03a:r2:c1",
+        "p03b:r1:c2",
+        "p03b:r1:c4",
+        "p03b:r1:c0",
+        "p03a:r2:c2",
+        "p06b:r1:c2"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 747,
+        "wire_bytes": 2144
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p03a:r2:c1",
+        "p03a:r2:c2",
+        "p03b:r1:c2"
+      ],
+      "kind": "comparison",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "7b9532cdad0937429bc781daefa5ef0771f70248ba1e1d0f86c8dcd998952f83",
+      "parent_id": "P03",
+      "policy": "adjacent",
+      "question_id": "P03-comparison",
+      "required_ids": [
+        "p03a:r2:c1",
+        "p03a:r2:c2",
+        "p03b:r1:c2"
+      ],
+      "retained_ids": [
+        "p03a:r2:c0",
+        "p03a:r2:c1",
+        "p03a:r2:c2",
+        "p03b:r1:c1",
+        "p03b:r1:c2",
+        "p03b:r1:c3",
+        "p03b:r1:c4",
+        "p03b:r1:c0"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 8,
+        "text_utf8": 954,
+        "wire_bytes": 2667
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p03b:r1:c1"
+      ],
+      "kind": "limitation",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "c8e8c00e94c3cef3d273ab7f63f8ea537b3e7618d4c91070c631a8c234dcdcb8",
+      "parent_id": "P03",
+      "policy": "atomic",
+      "question_id": "P03-limitation",
+      "required_ids": [
+        "p03b:r1:c1"
+      ],
+      "retained_ids": [
+        "p03b:r1:c1",
+        "p05b:r1:c1",
+        "p01b:r1:c1",
+        "p02b:r1:c1",
+        "p04b:r1:c1",
+        "p06b:r1:c1"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 828,
+        "wire_bytes": 2224
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p03b:r1:c1"
+      ],
+      "kind": "limitation",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "04ee8f2977fbcb1ea43d56e4048469bf343c03251818c2653c83ae4970f43868",
+      "parent_id": "P03",
+      "policy": "adjacent",
+      "question_id": "P03-limitation",
+      "required_ids": [
+        "p03b:r1:c1"
+      ],
+      "retained_ids": [
+        "p03b:r1:c0",
+        "p03b:r1:c1",
+        "p03b:r1:c2",
+        "p05b:r1:c0",
+        "p05b:r1:c1",
+        "p05b:r1:c2"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 752,
+        "wire_bytes": 2148
+      }
+    },
+    {
+      "all_required": null,
+      "answer_correctness": null,
+      "answerable": false,
+      "coverage": null,
+      "covered_ids": [],
+      "kind": "unanswerable",
+      "limitation_present": true,
+      "missing_ids": [],
+      "packet_sha256": "9d635fc6faf27ae3be74263e249de958e4e7024aa9a13a6ee301660c36fd19f6",
+      "parent_id": "P03",
+      "policy": "atomic",
+      "question_id": "P03-unanswerable",
+      "required_ids": [],
+      "retained_ids": [
+        "p03b:r1:c3",
+        "p06b:r1:c3",
+        "p04b:r1:c3",
+        "p02b:r1:c3",
+        "p01b:r1:c3",
+        "p05b:r1:c3"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 1014,
+        "wire_bytes": 2404
+      }
+    },
+    {
+      "all_required": null,
+      "answer_correctness": null,
+      "answerable": false,
+      "coverage": null,
+      "covered_ids": [],
+      "kind": "unanswerable",
+      "limitation_present": true,
+      "missing_ids": [],
+      "packet_sha256": "3bb8571aa97befe50dbd0e875d0655fa65414fb67a7a69c0d1bbfe826d2ecc42",
+      "parent_id": "P03",
+      "policy": "adjacent",
+      "question_id": "P03-unanswerable",
+      "required_ids": [],
+      "retained_ids": [
+        "p03b:r1:c2",
+        "p03b:r1:c3",
+        "p03b:r1:c4",
+        "p06b:r1:c2",
+        "p06b:r1:c3",
+        "p06b:r1:c4"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 910,
+        "wire_bytes": 2300
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p04a:r2:c1",
+        "p04a:r2:c2"
+      ],
+      "kind": "direct",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "44e33b2ec24f988addfd2f9d9cd6117fa9d92b8e015e5554e6e71eedd4681f39",
+      "parent_id": "P04",
+      "policy": "atomic",
+      "question_id": "P04-direct",
+      "required_ids": [
+        "p04a:r2:c1",
+        "p04a:r2:c2"
+      ],
+      "retained_ids": [
+        "p04a:r2:c2",
+        "p04a:r2:c1",
+        "p04a:r2:c3",
+        "p04b:r1:c3",
+        "p04b:r1:c4",
+        "p01a:r2:c1"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 714,
+        "wire_bytes": 2103
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p04a:r2:c1",
+        "p04a:r2:c2"
+      ],
+      "kind": "direct",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "29692ce9e8040018eade62e01a4d9b8131f6d79917cc381c3a5b8920365cc1e8",
+      "parent_id": "P04",
+      "policy": "adjacent",
+      "question_id": "P04-direct",
+      "required_ids": [
+        "p04a:r2:c1",
+        "p04a:r2:c2"
+      ],
+      "retained_ids": [
+        "p04a:r2:c1",
+        "p04a:r2:c2",
+        "p04a:r2:c3",
+        "p04a:r2:c0",
+        "p04a:r2:c4",
+        "p04b:r1:c2",
+        "p04b:r1:c3",
+        "p04b:r1:c4"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 8,
+        "text_utf8": 928,
+        "wire_bytes": 2633
+      }
+    },
+    {
+      "all_required": false,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 0.6666666666666666,
+      "covered_ids": [
+        "p04a:r2:c1",
+        "p04b:r1:c2"
+      ],
+      "kind": "comparison",
+      "limitation_present": null,
+      "missing_ids": [
+        "p04a:r2:c2"
+      ],
+      "packet_sha256": "04257e88b7bb03b5d6fcd4aac2cd45af7c90d77f13a2e50eabcf973beff60317",
+      "parent_id": "P04",
+      "policy": "atomic",
+      "question_id": "P04-comparison",
+      "required_ids": [
+        "p04a:r2:c1",
+        "p04a:r2:c2",
+        "p04b:r1:c2"
+      ],
+      "retained_ids": [
+        "p04b:r1:c2",
+        "p04b:r1:c4",
+        "p01b:r1:c2",
+        "p06b:r1:c2",
+        "p04a:r2:c1",
+        "p02b:r1:c2"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 949,
+        "wire_bytes": 2349
+      }
+    },
+    {
+      "all_required": false,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 0.3333333333333333,
+      "covered_ids": [
+        "p04b:r1:c2"
+      ],
+      "kind": "comparison",
+      "limitation_present": null,
+      "missing_ids": [
+        "p04a:r2:c1",
+        "p04a:r2:c2"
+      ],
+      "packet_sha256": "422af5b72270dbf4c309776141c538a414f9df6927d36007a3e540c76fa13d6a",
+      "parent_id": "P04",
+      "policy": "adjacent",
+      "question_id": "P04-comparison",
+      "required_ids": [
+        "p04a:r2:c1",
+        "p04a:r2:c2",
+        "p04b:r1:c2"
+      ],
+      "retained_ids": [
+        "p04b:r1:c1",
+        "p04b:r1:c2",
+        "p04b:r1:c3",
+        "p04b:r1:c4",
+        "p01b:r1:c1",
+        "p01b:r1:c2",
+        "p01b:r1:c3"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 7,
+        "text_utf8": 1060,
+        "wire_bytes": 2618
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p04b:r1:c1"
+      ],
+      "kind": "limitation",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "0e3a3a033d9b31e299268b29c5cb7cc7b55256034134f8d7b466d3f0c7428b81",
+      "parent_id": "P04",
+      "policy": "atomic",
+      "question_id": "P04-limitation",
+      "required_ids": [
+        "p04b:r1:c1"
+      ],
+      "retained_ids": [
+        "p04b:r1:c1",
+        "p01b:r1:c1",
+        "p05b:r1:c1",
+        "p02b:r1:c1",
+        "p03b:r1:c1",
+        "p06b:r1:c1"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 828,
+        "wire_bytes": 2224
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p04b:r1:c1"
+      ],
+      "kind": "limitation",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "17f2c13bdd8d4bf73849d1b535c3ba97e7a8d2e462733070e32b3d8343942524",
+      "parent_id": "P04",
+      "policy": "adjacent",
+      "question_id": "P04-limitation",
+      "required_ids": [
+        "p04b:r1:c1"
+      ],
+      "retained_ids": [
+        "p04b:r1:c0",
+        "p04b:r1:c1",
+        "p04b:r1:c2",
+        "p01b:r1:c0",
+        "p01b:r1:c1",
+        "p01b:r1:c2"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 766,
+        "wire_bytes": 2162
+      }
+    },
+    {
+      "all_required": null,
+      "answer_correctness": null,
+      "answerable": false,
+      "coverage": null,
+      "covered_ids": [],
+      "kind": "unanswerable",
+      "limitation_present": true,
+      "missing_ids": [],
+      "packet_sha256": "fc7261cf38c20388185c42496448bc7b9b5aee58d35ae658d15cda9dd962cb79",
+      "parent_id": "P04",
+      "policy": "atomic",
+      "question_id": "P04-unanswerable",
+      "required_ids": [],
+      "retained_ids": [
+        "p04b:r1:c3",
+        "p01b:r1:c3",
+        "p02b:r1:c3",
+        "p03b:r1:c3",
+        "p06b:r1:c3",
+        "p05b:r1:c3"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 1014,
+        "wire_bytes": 2413
+      }
+    },
+    {
+      "all_required": null,
+      "answer_correctness": null,
+      "answerable": false,
+      "coverage": null,
+      "covered_ids": [],
+      "kind": "unanswerable",
+      "limitation_present": true,
+      "missing_ids": [],
+      "packet_sha256": "0317026f4de2377ff0afc7904c3408bf76d5587ab73d8a6d133a9b27f2e57f69",
+      "parent_id": "P04",
+      "policy": "adjacent",
+      "question_id": "P04-unanswerable",
+      "required_ids": [],
+      "retained_ids": [
+        "p04b:r1:c2",
+        "p04b:r1:c3",
+        "p04b:r1:c4",
+        "p01b:r1:c2",
+        "p01b:r1:c3",
+        "p01b:r1:c4"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 884,
+        "wire_bytes": 2283
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p05a:r2:c1",
+        "p05a:r2:c2"
+      ],
+      "kind": "direct",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "e2f349397eaee9f1ae3bd843fd1b92cfe99f2492927765b98d645e94f1a4fcaa",
+      "parent_id": "P05",
+      "policy": "atomic",
+      "question_id": "P05-direct",
+      "required_ids": [
+        "p05a:r2:c1",
+        "p05a:r2:c2"
+      ],
+      "retained_ids": [
+        "p05a:r2:c1",
+        "p05a:r2:c2",
+        "p05a:r2:c3",
+        "p06b:r1:c4",
+        "p04b:r1:c4",
+        "p01b:r1:c4"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 572,
+        "wire_bytes": 1950
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p05a:r2:c1",
+        "p05a:r2:c2"
+      ],
+      "kind": "direct",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "f92d40b0235928575aae0227a8b48194149ca34fc6f06a80b9d49718b101baa9",
+      "parent_id": "P05",
+      "policy": "adjacent",
+      "question_id": "P05-direct",
+      "required_ids": [
+        "p05a:r2:c1",
+        "p05a:r2:c2"
+      ],
+      "retained_ids": [
+        "p05a:r2:c0",
+        "p05a:r2:c1",
+        "p05a:r2:c2",
+        "p05a:r2:c3",
+        "p05a:r2:c4",
+        "p06b:r1:c3",
+        "p06b:r1:c4"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 7,
+        "text_utf8": 747,
+        "wire_bytes": 2283
+      }
+    },
+    {
+      "all_required": false,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 0.6666666666666666,
+      "covered_ids": [
+        "p05a:r2:c1",
+        "p05b:r1:c2"
+      ],
+      "kind": "comparison",
+      "limitation_present": null,
+      "missing_ids": [
+        "p05a:r2:c2"
+      ],
+      "packet_sha256": "694077187f947db8fa78d4315d49e77acfe280c9cc130e67b6b8e5e0d9a8aa75",
+      "parent_id": "P05",
+      "policy": "atomic",
+      "question_id": "P05-comparison",
+      "required_ids": [
+        "p05a:r2:c1",
+        "p05a:r2:c2",
+        "p05b:r1:c2"
+      ],
+      "retained_ids": [
+        "p05b:r1:c2",
+        "p05a:r2:c1",
+        "p02b:r1:c2",
+        "p03a:r2:c1",
+        "p01b:r1:c2",
+        "p04b:r1:c2"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 959,
+        "wire_bytes": 2341
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p05a:r2:c1",
+        "p05a:r2:c2",
+        "p05b:r1:c2"
+      ],
+      "kind": "comparison",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "6570f7f36d118d2faf03d6f1e17cb986d066a857769e663b75dd5d35e0f868df",
+      "parent_id": "P05",
+      "policy": "adjacent",
+      "question_id": "P05-comparison",
+      "required_ids": [
+        "p05a:r2:c1",
+        "p05a:r2:c2",
+        "p05b:r1:c2"
+      ],
+      "retained_ids": [
+        "p05b:r1:c1",
+        "p05b:r1:c2",
+        "p05b:r1:c3",
+        "p05a:r2:c0",
+        "p05a:r2:c1",
+        "p05a:r2:c2"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 724,
+        "wire_bytes": 2106
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p05b:r1:c1"
+      ],
+      "kind": "limitation",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "6249c868c0945efcd85ae3090e9fa482304d004c7e040f2fbc6863076a784ab7",
+      "parent_id": "P05",
+      "policy": "atomic",
+      "question_id": "P05-limitation",
+      "required_ids": [
+        "p05b:r1:c1"
+      ],
+      "retained_ids": [
+        "p05b:r1:c1",
+        "p01b:r1:c1",
+        "p02b:r1:c1",
+        "p03b:r1:c1",
+        "p04b:r1:c1",
+        "p06b:r1:c1"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 828,
+        "wire_bytes": 2224
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p05b:r1:c1"
+      ],
+      "kind": "limitation",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "9f3ff77299da0a1fae09e6fffcb01327dd4c911d4ef3cf595f5d290422e2ea09",
+      "parent_id": "P05",
+      "policy": "adjacent",
+      "question_id": "P05-limitation",
+      "required_ids": [
+        "p05b:r1:c1"
+      ],
+      "retained_ids": [
+        "p05b:r1:c0",
+        "p05b:r1:c1",
+        "p05b:r1:c2",
+        "p01b:r1:c0",
+        "p01b:r1:c1",
+        "p01b:r1:c2"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 751,
+        "wire_bytes": 2147
+      }
+    },
+    {
+      "all_required": null,
+      "answer_correctness": null,
+      "answerable": false,
+      "coverage": null,
+      "covered_ids": [],
+      "kind": "unanswerable",
+      "limitation_present": true,
+      "missing_ids": [],
+      "packet_sha256": "224ea27c50c7dde08673a18539c1716d665912c193d6db5c147155e302332a0f",
+      "parent_id": "P05",
+      "policy": "atomic",
+      "question_id": "P05-unanswerable",
+      "required_ids": [],
+      "retained_ids": [
+        "p05b:r1:c3",
+        "p02b:r1:c3",
+        "p03b:r1:c3",
+        "p01b:r1:c3",
+        "p04b:r1:c3",
+        "p06b:r1:c3"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 1014,
+        "wire_bytes": 2410
+      }
+    },
+    {
+      "all_required": null,
+      "answer_correctness": null,
+      "answerable": false,
+      "coverage": null,
+      "covered_ids": [],
+      "kind": "unanswerable",
+      "limitation_present": true,
+      "missing_ids": [],
+      "packet_sha256": "a3eea18ba2a2e72346a1bcbde17dcbc09e50f2f8898b71654ddb004a98b83fc8",
+      "parent_id": "P05",
+      "policy": "adjacent",
+      "question_id": "P05-unanswerable",
+      "required_ids": [],
+      "retained_ids": [
+        "p05b:r1:c2",
+        "p05b:r1:c3",
+        "p05b:r1:c4",
+        "p02b:r1:c2",
+        "p02b:r1:c3",
+        "p02b:r1:c4"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 824,
+        "wire_bytes": 2220
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p06a:r2:c1",
+        "p06a:r2:c2"
+      ],
+      "kind": "direct",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "fceea7b1c16fbdace740794664eb02fe2d0ae4168186319126cc7bae9b2371f0",
+      "parent_id": "P06",
+      "policy": "atomic",
+      "question_id": "P06-direct",
+      "required_ids": [
+        "p06a:r2:c1",
+        "p06a:r2:c2"
+      ],
+      "retained_ids": [
+        "p06a:r2:c1",
+        "p06b:r1:c4",
+        "p06b:r1:c3",
+        "p06b:r1:c2",
+        "p06b:r1:c1",
+        "p06a:r2:c2"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 838,
+        "wire_bytes": 2240
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p06a:r2:c1",
+        "p06a:r2:c2"
+      ],
+      "kind": "direct",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "59ab0b85c23515651d8a9174d884352507d0a14ce7b00b818481a5d6aa8e0c16",
+      "parent_id": "P06",
+      "policy": "adjacent",
+      "question_id": "P06-direct",
+      "required_ids": [
+        "p06a:r2:c1",
+        "p06a:r2:c2"
+      ],
+      "retained_ids": [
+        "p06a:r2:c0",
+        "p06a:r2:c1",
+        "p06a:r2:c2",
+        "p06b:r1:c3",
+        "p06b:r1:c4",
+        "p06b:r1:c2",
+        "p06b:r1:c1",
+        "p06b:r1:c0"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 8,
+        "text_utf8": 999,
+        "wire_bytes": 2717
+      }
+    },
+    {
+      "all_required": false,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 0.6666666666666666,
+      "covered_ids": [
+        "p06a:r2:c2",
+        "p06b:r1:c2"
+      ],
+      "kind": "comparison",
+      "limitation_present": null,
+      "missing_ids": [
+        "p06a:r2:c1"
+      ],
+      "packet_sha256": "2b9f008c6490d4641b8e93ca89ef3180bc664636398efa514330e748511b5b1d",
+      "parent_id": "P06",
+      "policy": "atomic",
+      "question_id": "P06-comparison",
+      "required_ids": [
+        "p06a:r2:c1",
+        "p06a:r2:c2",
+        "p06b:r1:c2"
+      ],
+      "retained_ids": [
+        "p06b:r1:c2",
+        "p06b:r1:c4",
+        "p06a:r2:c2",
+        "p06a:r2:c3",
+        "p06b:r1:c3",
+        "p06b:r1:c0"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 637,
+        "wire_bytes": 2028
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p06a:r2:c1",
+        "p06a:r2:c2",
+        "p06b:r1:c2"
+      ],
+      "kind": "comparison",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "8269aa76386543acf9bb8b1f7bb33ce1af3089866a11db86294342e87b378114",
+      "parent_id": "P06",
+      "policy": "adjacent",
+      "question_id": "P06-comparison",
+      "required_ids": [
+        "p06a:r2:c1",
+        "p06a:r2:c2",
+        "p06b:r1:c2"
+      ],
+      "retained_ids": [
+        "p06b:r1:c1",
+        "p06b:r1:c2",
+        "p06b:r1:c3",
+        "p06b:r1:c4",
+        "p06a:r2:c1",
+        "p06a:r2:c2",
+        "p06a:r2:c3",
+        "p06a:r2:c4"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 8,
+        "text_utf8": 1020,
+        "wire_bytes": 2727
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p06b:r1:c1"
+      ],
+      "kind": "limitation",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "7884b133ad9cd7b6b5f2b4553db9e7fdda963166689142dffe0d26cef228c617",
+      "parent_id": "P06",
+      "policy": "atomic",
+      "question_id": "P06-limitation",
+      "required_ids": [
+        "p06b:r1:c1"
+      ],
+      "retained_ids": [
+        "p06b:r1:c1",
+        "p05b:r1:c1",
+        "p01b:r1:c1",
+        "p02b:r1:c1",
+        "p03b:r1:c1",
+        "p04b:r1:c1"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 828,
+        "wire_bytes": 2224
+      }
+    },
+    {
+      "all_required": true,
+      "answer_correctness": null,
+      "answerable": true,
+      "coverage": 1.0,
+      "covered_ids": [
+        "p06b:r1:c1"
+      ],
+      "kind": "limitation",
+      "limitation_present": null,
+      "missing_ids": [],
+      "packet_sha256": "789d0306b6a8500e7f0b11929e2707bb740b999719c14ddb6fcbf6f87a83dde5",
+      "parent_id": "P06",
+      "policy": "adjacent",
+      "question_id": "P06-limitation",
+      "required_ids": [
+        "p06b:r1:c1"
+      ],
+      "retained_ids": [
+        "p06b:r1:c0",
+        "p06b:r1:c1",
+        "p06b:r1:c2",
+        "p05b:r1:c0",
+        "p05b:r1:c1",
+        "p05b:r1:c2"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 760,
+        "wire_bytes": 2156
+      }
+    },
+    {
+      "all_required": null,
+      "answer_correctness": null,
+      "answerable": false,
+      "coverage": null,
+      "covered_ids": [],
+      "kind": "unanswerable",
+      "limitation_present": true,
+      "missing_ids": [],
+      "packet_sha256": "96f42bdcb19420c09ae84b9a105f7533e2f22f0d877a1da7c45748a6c35abd78",
+      "parent_id": "P06",
+      "policy": "atomic",
+      "question_id": "P06-unanswerable",
+      "required_ids": [],
+      "retained_ids": [
+        "p06b:r1:c3",
+        "p03b:r1:c3",
+        "p04b:r1:c3",
+        "p02b:r1:c3",
+        "p01b:r1:c3",
+        "p05b:r1:c3"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 1014,
+        "wire_bytes": 2413
+      }
+    },
+    {
+      "all_required": null,
+      "answer_correctness": null,
+      "answerable": false,
+      "coverage": null,
+      "covered_ids": [],
+      "kind": "unanswerable",
+      "limitation_present": true,
+      "missing_ids": [],
+      "packet_sha256": "f071944ac89d10c0a0812ef7a66d173ce10aec7d57d7960be9e706b33f7aaabb",
+      "parent_id": "P06",
+      "policy": "adjacent",
+      "question_id": "P06-unanswerable",
+      "required_ids": [],
+      "retained_ids": [
+        "p06b:r1:c2",
+        "p06b:r1:c3",
+        "p06b:r1:c4",
+        "p03b:r1:c2",
+        "p03b:r1:c3",
+        "p03b:r1:c4"
+      ],
+      "split": "confirmation",
+      "usage": {
+        "image_bytes": 0,
+        "items": 6,
+        "text_utf8": 910,
+        "wire_bytes": 2309
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "all_required_count": 5,
+      "answerable": 6,
+      "coverage_macro": 0.9444444444444445,
+      "covered_paragraphs": 11,
+      "policy": "atomic",
+      "questions": 8,
+      "required_paragraphs": 12,
+      "split": "development",
+      "text_utf8_max": 1014,
+      "text_utf8_min": 699,
+      "text_utf8_total": 6646,
+      "unanswerable": 2,
+      "unknown_limitation_present": 2
+    },
+    {
+      "all_required_count": 5,
+      "answerable": 6,
+      "coverage_macro": 0.8888888888888888,
+      "covered_paragraphs": 10,
+      "policy": "adjacent",
+      "questions": 8,
+      "required_paragraphs": 12,
+      "split": "development",
+      "text_utf8_max": 949,
+      "text_utf8_min": 579,
+      "text_utf8_total": 6509,
+      "unanswerable": 2,
+      "unknown_limitation_present": 2
+    },
+    {
+      "all_required_count": 9,
+      "answerable": 12,
+      "coverage_macro": 0.9166666666666666,
+      "covered_paragraphs": 21,
+      "policy": "atomic",
+      "questions": 16,
+      "required_paragraphs": 24,
+      "split": "confirmation",
+      "text_utf8_max": 1014,
+      "text_utf8_min": 572,
+      "text_utf8_total": 13460,
+      "unanswerable": 4,
+      "unknown_limitation_present": 4
+    },
+    {
+      "all_required_count": 11,
+      "answerable": 12,
+      "coverage_macro": 0.9444444444444445,
+      "covered_paragraphs": 22,
+      "policy": "adjacent",
+      "questions": 16,
+      "required_paragraphs": 24,
+      "split": "confirmation",
+      "text_utf8_max": 1060,
+      "text_utf8_min": 724,
+      "text_utf8_total": 13932,
+      "unanswerable": 4,
+      "unknown_limitation_present": 4
+    },
+    {
+      "all_required_count": 14,
+      "answerable": 18,
+      "coverage_macro": 0.925925925925926,
+      "covered_paragraphs": 32,
+      "policy": "atomic",
+      "questions": 24,
+      "required_paragraphs": 36,
+      "split": "all",
+      "text_utf8_max": 1014,
+      "text_utf8_min": 572,
+      "text_utf8_total": 20106,
+      "unanswerable": 6,
+      "unknown_limitation_present": 6
+    },
+    {
+      "all_required_count": 16,
+      "answerable": 18,
+      "coverage_macro": 0.925925925925926,
+      "covered_paragraphs": 32,
+      "policy": "adjacent",
+      "questions": 24,
+      "required_paragraphs": 36,
+      "split": "all",
+      "text_utf8_max": 1060,
+      "text_utf8_min": 579,
+      "text_utf8_total": 20441,
+      "unanswerable": 6,
+      "unknown_limitation_present": 6
+    }
+  ],
+  "sources": [
+    {
+      "path": "labs/124-research-reporting/claims-v1.json",
+      "bytes": 3351,
+      "sha256": "1798e0b466bb1e1c34e898fdaed969dd950c5fa26e511dbf08f6bfd579c8b7bb"
+    },
+    {
+      "path": "labs/124-research-reporting/source-lock-v1.json",
+      "bytes": 2776,
+      "sha256": "6977652f434010eb5e83b38e02c0a1ce65316f9b8750931158c3c3fbb7bc1aa1"
+    },
+    {
+      "path": "labs/124-research-reporting/results/mechanical-v1/report.json",
+      "bytes": 20372,
+      "sha256": "4ca707fc082770919df820f7be7e2b0a58206b13883c1588ef18e5c1cd49f33b"
+    },
+    {
+      "path": "labs/124-research-reporting/AUTHOR-REVIEW-V1.md",
+      "bytes": 3460,
+      "sha256": "8633660cabf540b413d45343de6abc239c0ef01b24f97a20253ff46b035f1cf8"
+    },
+    {
+      "path": "labs/124-research-reporting/evidence-v1/evidence.json",
+      "bytes": 5536,
+      "sha256": "c88ec0064b8988bb2b4125e061a7a71ee2ab1f773326d6d72fe34958e96279c4"
+    },
+    {
+      "path": "labs/124-research-reporting/evidence-v1/questions.jsonl",
+      "bytes": 26917,
+      "sha256": "0ae3793447f6de0f4ea607fa1f078a20f48b71550fd880671b40368d80076d70"
+    }
+  ],
+  "semantic_evaluation": false,
+  "model_results": null
+}

@@ -58,3 +58,9 @@ python reporting_v1.py --cases my-claims.json --out results/my-edited-check
 本目录新增程序、题目和讲解由本项目编写。项目许可见[许可证](../../LICENSE.md)，第三方边界见[来源与修改说明](../../THIRD_PARTY_NOTICES.md)。本实验不分发论文PDF、TinyStories原文、预训练权重、处理器依赖、音频和字体；上游材料没有被本项目重新授权。
 
 文档结构参考[Model Cards v2，§4](https://arxiv.org/abs/1810.03993v2)和[Datasheets v8，§1.1、§2–3](https://arxiv.org/abs/1803.09010v8)指定章节：前者帮助说明模型用途和评价条件，后者帮助追踪数据生命周期。这里的示例是对本项目实际对象的原创说明，不是论文问卷的全文翻译，也不是认证。另参考[NeurIPS Paper Checklist](https://neurips.cc/public/guides/PaperChecklist)关于主张、局限、复查入口、资源和资产版本的条目，实际阅读范围记录在研究台账。
+
+## 正式课程与伴随文档
+
+继续阅读[完整课程](../../docs/zh-cn/course/17-independent-research/writing-research-reports.md)和[实验页](../../docs/zh-cn/labs/research-reporting.md)。网页两处互动分别展示13句核对与同一批材料的不同分母；数值匹配不会自动判断中文推论。
+
+为让三份历史报告的相对Markdown链接可读，evidence-v1另附7份原字节伴随文档，来源与SHA在companion-lock-v1.json。原9份计算来源及source-lock-v1.json保持不变。伴随指南中提到的完整训练/模型命令需要各原Lab的代码、数据和环境；本包只支持本课标准库报告检查，不包含前三个项目全部可执行依赖。

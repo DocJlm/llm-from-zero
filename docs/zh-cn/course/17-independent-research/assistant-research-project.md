@@ -13,6 +13,7 @@ prerequisites:
     title: 让结果、运行和资源重新对应
     link: /zh-cn/course/17-independent-research/linking-results-runs-and-resources
 related:
+  - course-writing-research-reports
   - lab-assistant-research
   - course-multimodal-evidence-assistant
   - course-formulating-research-questions

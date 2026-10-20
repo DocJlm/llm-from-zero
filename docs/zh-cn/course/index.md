@@ -33,4 +33,6 @@ outline: false
 
 继续完成[新材料学习助手研究](./17-independent-research/assistant-research-project)，把材料可用性、回答支持和保存回执分别核清。
 
+最后把三个项目的结果写成[可质疑、可复查的研究报告](./17-independent-research/writing-research-reports)，核清每一句结论的对象、分母与范围。
+
 <ContentDirectory kind="course" />

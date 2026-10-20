@@ -1,0 +1,36 @@
+async page => {
+ const checks=[],shots=[];
+ const answers=page.locator('.vp-doc details > summary').filter({hasText:/^参考答案：/});
+ if(await answers.count()!==6)throw Error('six answers');
+ for(let i=0;i<6;i++)await answers.nth(i).click();
+ if(!await answers.evaluateAll(es=>es.every(e=>e.parentElement.open)))throw Error('answers not open');
+ if(await page.locator('.katex-error,.math-render-error').count())throw Error('formula error');
+ for(let i=0;i<6;i++)await answers.nth(i).click();checks.push({sixAnswersOpenedAndClosed:true});
+ await page.locator('.katex-display').first().evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-150,behavior:'instant'}));
+ shots.push('formula-desktop.png');await page.screenshot({path:'output/playwright/reporting1710-formal/'+shots.at(-1),animations:'disabled'});
+ await page.getByRole('button',{name:'阅读设置',exact:true}).click();
+ await page.setViewportSize({width:390,height:844});
+ const font=page.getByRole('slider',{name:/^字号 /});await font.focus();await font.press('End');
+ await page.waitForFunction(()=>{const s=document.querySelector('.VPSidebar');return !s||getComputedStyle(s).display==='none'||s.getBoundingClientRect().right<=1});
+ const layout=await page.evaluate(()=>({font:getComputedStyle(document.querySelector('.vp-doc')).fontSize,width:document.documentElement.scrollWidth,viewport:innerWidth}));
+ if(layout.font!=='22px'||layout.width>layout.viewport+1)throw Error('large text overflow');checks.push(layout);
+ await page.keyboard.press('Escape');
+ await page.locator('.vp-doc h1').evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-100,behavior:'instant'}));
+ shots.push('mobile-large-reading.png');await page.screenshot({path:'output/playwright/reporting1710-formal/'+shots.at(-1),animations:'disabled'});
+ await page.getByRole('button',{name:'阅读设置',exact:true}).click();await page.getByRole('button',{name:'恢复默认',exact:true}).click();await page.keyboard.press('Escape');
+ if(await page.getByRole('button',{name:'收藏本篇',exact:true}).count())await page.getByRole('button',{name:'收藏本篇',exact:true}).click();
+ await page.evaluate(()=>window.scrollTo({top:6000,behavior:'instant'}));
+ await page.waitForFunction(()=>{const b=JSON.parse(localStorage.getItem('llm0-reading-bookmark:'+location.pathname)||'null');return b&&Math.abs(scrollY-6000)<3&&Math.abs(b.scrollY-scrollY)<3},{},{timeout:10000});
+ const before=await page.evaluate(()=>({y:scrollY,bookmark:JSON.parse(localStorage.getItem('llm0-reading-bookmark:'+location.pathname))}));
+ await page.reload();await page.waitForFunction(()=>Math.abs(scrollY-6000)<4,{},{timeout:10000});
+ if(await page.getByRole('button',{name:'已收藏',exact:true}).count()!==1)throw Error('favorite persistence');
+ checks.push({bookmarkBefore:before,restored:await page.evaluate(()=>scrollY),favoritePersisted:true});
+ await page.setViewportSize({width:1280,height:960});
+ await page.getByRole('navigation',{name:'Main Navigation',exact:true}).getByRole('link',{name:'我的阅读',exact:true}).click();await page.waitForURL('**/zh-cn/reading');
+ const library=page.locator('.reading-library');await library.locator('section[aria-labelledby="saved-reading"]').getByRole('link',{name:'把研究写成别人能质疑、复查和继续的报告',exact:true}).click();
+ await page.waitForURL('**/17-independent-research/writing-research-reports');
+ await page.getByRole('button',{name:'已收藏',exact:true}).click();checks.push({readingLibraryRoundtrip:true});
+ await page.evaluate(()=>window.scrollTo({top:6000,behavior:'instant'}));
+ const top=page.getByRole('button',{name:/按回车回到顶部/});await top.waitFor();await top.press('Enter');await page.waitForFunction(()=>scrollY===0,{},{timeout:10000});checks.push({keyboardProgressToTop:true});
+ return {passed:true,counts:{checks:checks.length},checks,shots,diagnostics:page.reportingQA};
+}

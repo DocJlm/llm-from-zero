@@ -41,4 +41,6 @@ outline: false
 
 用[Lab123新材料助手实验](./assistant-research)回看实际选择记录，在新目录完成有限保存重开，并设计CPU至多GPU研究。
 
+用[Lab124报告练习](./research-reporting)区分数值相符与推论成立，按真实记录修改摘要并补齐数据、模型和系统说明。
+
 <ContentDirectory kind="lab" />
