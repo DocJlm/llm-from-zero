@@ -40,7 +40,7 @@ sources:
 
 ## 1 下载以后，先认清包的范围
 
-下载[Lab124报告练习包](/labs/124-research-reporting/research-reporting-v1.zip)，保留根目录下的`labs`、`docs`与`research`结构，先看`START.txt`。也可单独查看[完整报告示例](/labs/124-research-reporting/report-example-v1.txt)、[三种对象的说明示例](/labs/124-research-reporting/documentation-examples-v1.txt)、[13句待核题](/labs/124-research-reporting/claims-v1.json)、[9份证据的来源锁](/labs/124-research-reporting/source-lock-v1.json)及[下载校验值](/labs/124-research-reporting/SHA256SUMS.txt)。
+下载[Lab124报告练习包](/labs/124-research-reporting/research-reporting-v2.zip)，保留根目录下的`labs`、`docs`与`research`结构，先看`START.txt`。也可单独查看[完整报告示例](/labs/124-research-reporting/report-example-v1.txt)、[三种对象的说明示例](/labs/124-research-reporting/documentation-examples-v1.txt)、[13句待核题](/labs/124-research-reporting/claims-v1.json)、[9份证据的来源锁](/labs/124-research-reporting/source-lock-v1.json)及[下载校验值](/labs/124-research-reporting/SHA256SUMS.txt)。
 
 包中包含9份冻结计算来源，共510939字节；另附7份原字节文档，使历史报告的相对文档链接能打开。原记录保留当时路径与运行身份，不会改成你的电脑目录。伴随指南描述的完整训练与模型执行仍需原Lab的数据、代码与环境，本包提供的是报告复查入口。
 

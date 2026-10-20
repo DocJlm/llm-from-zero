@@ -13,6 +13,7 @@ prerequisites:
     title: 选一套能训练、也能接着训练的方案
     link: /zh-cn/course/12-training-systems/training-plan-and-recovery
 related:
+  - resource-memory-ledger
   - course-writing-research-reports
   - course-capability-improvement-project
   - lab-small-language-model-project

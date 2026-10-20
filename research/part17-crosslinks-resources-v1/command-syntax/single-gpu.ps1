@@ -1,0 +1,2 @@
+$lab121DataSha = (Get-FileHash 'labs/121-small-lm-project/results/my-data/manifest.json' -Algorithm SHA256).Hash.ToLowerInvariant()
+python -X utf8 labs/121-small-lm-project/train_distributed_v1.py --profile single_gpu_research --purpose engineering --prepared labs/121-small-lm-project/results/my-data --expected-manifest-sha256 $lab121DataSha --output labs/121-small-lm-project/results/my-one-gpu-check --stop-after 4

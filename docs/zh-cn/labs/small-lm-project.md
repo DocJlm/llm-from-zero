@@ -42,7 +42,7 @@ sources:
 
 ## 1 下载后先选择自己的检查范围
 
-取得[Lab121可运行练习包](/labs/121-small-lm-project/small-lm-project-v2.zip)，解压后保留`labs`和`research`目录结构，从解压根目录运行。先读`START.txt`和`labs/121-small-lm-project/README.md`。
+取得[Lab121可运行练习包](/labs/121-small-lm-project/small-lm-project-v3.zip)，解压后保留`labs`和`research`目录结构，从解压根目录运行。先读`START.txt`和`labs/121-small-lm-project/README.md`。
 
 数据准备与独立重建只需Python标准库。训练和生成使用你已有的独立PyTorch环境，先在同一终端运行下面的检查，确认解释器与Torch来自预期环境：
 
@@ -129,7 +129,7 @@ python -X utf8 labs/121-small-lm-project/audit_generation_v1.py --results labs/1
 
 单GPU研究结构微批16、累积2、长度256，每更新8192个目标；四GPU每rank微批4、累积2，仍为8192。模型参数和Adam状态在每张卡保留完整副本，不是简单除以4。
 
-`DISTRIBUTED-README-v1.md`给出单设备和torchrun入口。工程用途只使用原创fixture，GPU要求显式停在1—4次更新；研究用途另需冻结、非退化的公开材料。前几个微批的前向和反向都置于no_sync，最后一次同步；不同有效标签数时必须重新推导分母。
+`DISTRIBUTED-README-v1.md`给出单设备和torchrun入口。四卡路径要求支持NCCL的Linux/CUDA环境；Windows有CUDA不等于具备该通信后端。工程用途只使用原创fixture，GPU要求显式停在1—4次更新；研究用途另需冻结、非退化的公开材料。前几个微批的前向和反向都置于no_sync，最后一次同步；不同有效标签数时必须重新推导分母。
 
 参考双CPU Gloo运行在设备初始化失败，零更新、没有完成分布式恢复。六个单进程算术/计分/摘要/条件检查通过，不能补写成通信通过。CUDA/NCCL、容量、性能与恢复要在相应后端上执行短程验证；这些是完整实验设计的一部分，不默认租卡或购买算力。
 

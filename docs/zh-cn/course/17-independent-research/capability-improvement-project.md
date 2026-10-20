@@ -13,6 +13,7 @@ prerequisites:
     title: 只改一小部分参数：LoRA 的低秩增量
     link: /zh-cn/course/10-finetuning/lora-low-rank-updates
 related:
+  - resource-memory-ledger
   - course-writing-research-reports
   - course-assistant-research-project
   - lab-capability-project

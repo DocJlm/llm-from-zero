@@ -64,3 +64,5 @@ python reporting_v1.py --cases my-claims.json --out results/my-edited-check
 继续阅读[完整课程](../../docs/zh-cn/course/17-independent-research/writing-research-reports.md)和[实验页](../../docs/zh-cn/labs/research-reporting.md)。网页两处互动分别展示13句核对与同一批材料的不同分母；数值匹配不会自动判断中文推论。
 
 为让三份历史报告的相对Markdown链接可读，evidence-v1另附7份原字节伴随文档，来源与SHA在companion-lock-v1.json。原9份计算来源及source-lock-v1.json保持不变。伴随指南中提到的完整训练/模型命令需要各原Lab的代码、数据和环境；本包只支持本课标准库报告检查，不包含前三个项目全部可执行依赖。
+
+原字节伴随文档保留冻结时版本。其中PUBLIC-RESEARCH-v1.md旧表没有单列LoRA适配器权重4A；完整常驻数组应为4P+16A。当前Lab122运行说明已补齐这一行。这个更正不改变本课九份计算来源、七份伴随原件、13句数值检查或任何模型结果。

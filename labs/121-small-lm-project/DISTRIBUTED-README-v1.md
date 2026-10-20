@@ -39,15 +39,25 @@ $$
 
 ## 先做最多四次的工程检查
 
-下面是已有CUDA环境中的单机执行设计，不会自动租卡或下载权重。用主README的原创材料准备`results/my-data`，先保存其manifest SHA。工程用途只接受原创fixture，并要求显式`--stop-after 1..4`；它沿用研究结构的计划学习率，不把4次检查改称完整训练。
+下面分别给出单卡和四卡的工程检查。单卡需可用CUDA设备；四卡入口还要求支持NCCL的Linux/CUDA环境。PyTorch 2.9文档将Windows列为原型支持，并明确不含NCCL；不能仅凭Windows中CUDA可用就执行同一四卡路径。[固定版本的后端说明](https://docs.pytorch.org/docs/2.9/distributed.html#backends-that-come-with-pytorch)
+
+用主README的原创材料准备`results/my-data`，先保存其manifest SHA。工程用途只接受原创fixture，并要求显式`--stop-after 1..4`；它沿用研究结构的计划学习率，不把4次检查改称完整训练。下面命令不会租卡或下载权重。
+
+单卡示例使用PowerShell：
 
 ~~~powershell
 $lab121DataSha = (Get-FileHash 'labs/121-small-lm-project/results/my-data/manifest.json' -Algorithm SHA256).Hash.ToLowerInvariant()
 python -X utf8 labs/121-small-lm-project/train_distributed_v1.py --profile single_gpu_research --purpose engineering --prepared labs/121-small-lm-project/results/my-data --expected-manifest-sha256 $lab121DataSha --output labs/121-small-lm-project/results/my-one-gpu-check --stop-after 4
-python -m torch.distributed.run --standalone --nnodes=1 --nproc-per-node=4 labs/121-small-lm-project/train_distributed_v1.py --profile four_gpu_research --purpose engineering --prepared labs/121-small-lm-project/results/my-data --expected-manifest-sha256 $lab121DataSha --output labs/121-small-lm-project/results/my-four-gpu-check --stop-after 4
 ~~~
 
-单卡使用一个可用CUDA设备；四卡要求4个设备和NCCL，每个进程选自己的LOCAL_RANK。使用明确FP32和关闭TF32的配置，不在这里混入低精度、分片优化器或张量并行。
+四卡示例在Linux的Bash中运行，从同一份已准备材料计算身份：
+
+~~~bash
+lab121_data_sha=$(python -c "import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('labs/121-small-lm-project/results/my-data/manifest.json').read_bytes()).hexdigest())")
+python -m torch.distributed.run --standalone --nnodes=1 --nproc-per-node=4 labs/121-small-lm-project/train_distributed_v1.py --profile four_gpu_research --purpose engineering --prepared labs/121-small-lm-project/results/my-data --expected-manifest-sha256 "$lab121_data_sha" --output labs/121-small-lm-project/results/my-four-gpu-check --stop-after 4
+~~~
+
+四卡各进程选自己的LOCAL_RANK。两种配置都使用明确FP32并关闭TF32，不混入低精度、分片优化器或张量并行。启动前应核设备数量和实际NCCL可用性；本项目的CPU检查不替代这些硬件条件。
 
 要验证恢复，另开一个新目录用相同命令停在2，再在第三个新目录传入`--resume`、原检查点`--resume-sha256`和`--stop-after 4`。最终逐项比较4与2＋2的模型、优化器、历史、各rank随机状态和下一批样本。只看到文件存在或一次启动成功，不算恢复通过。
 

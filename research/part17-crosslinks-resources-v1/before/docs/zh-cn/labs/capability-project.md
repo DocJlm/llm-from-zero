@@ -1,0 +1,134 @@
+---
+id: lab-capability-project
+title: 比较一次能力适配，并保留旧题与原始失败
+description: 从原创记录题、同一CPU基座和六个适配分支，走到恢复、严格评分、旧题四格和固定公开模型的单多GPU研究设计。
+kind: lab
+part: 独立研究实验
+order: 136
+prerequisites:
+  - id: course-capability-improvement-project
+    title: 改进一种能力，同时检查付出了什么代价
+    link: /zh-cn/course/17-independent-research/capability-improvement-project
+  - id: course-small-sft-training
+    title: 让小模型练习回答：完成一次可恢复的 SFT
+    link: /zh-cn/course/10-finetuning/small-sft-training
+related:
+  - course-lora-low-rank-updates
+  - course-checking-retained-abilities
+  - course-chat-templates-labels
+  - course-linking-results-runs-and-resources
+  - model-qwen3
+  - paper-qwen3
+goals:
+  - 从父组重建训练、开发与确认题并核严格参考答案
+  - 从同一CPU基座比较全量与LoRA三seed的固定预算
+  - 区分新阶段适配与完整状态恢复
+  - 阅读全部原始错误和同题前后的保持四格
+  - 在新目录完成有限解压检查，明确公开GPU研究尚未执行
+code: labs/122-capability-project/README.md
+sources:
+  - title: 固定Qwen3-0.6B来源
+    url: https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca
+    version: 模型卡、配置、模板和tokenizer采用范围见课程；包不包含上游tokenizer或预训练权重
+  - title: LoRA原始论文v2
+    url: https://arxiv.org/abs/2106.09685v2
+    version: 低秩增量原理；本实验使用原创实现，初始化和覆盖模块单独固定
+  - title: PyTorch2.9.1 DDP
+    url: https://github.com/pytorch/pytorch/blob/v2.9.1/torch/nn/parallel/distributed.py
+    version: 既读梯度平均与no_sync范围；CPU算式检查不替代真实NCCL
+---
+
+# 比较一次能力适配，并保留旧题与原始失败
+
+本实验要求模型根据短记录求和：缺项和指定项冲突时说明不足，相同重复只算一份，无关冲突不影响答案。比较同一基座的全量SFT与LoRA，同时看旧查找和复制题，而不是只挑一条下降的loss曲线。
+
+已有原创CPU结果中，七模型的新旧开发与确认题严格正确数全部为零。训练、恢复和评分的有限工程检查通过，但没有得到可用求和能力。公开Qwen轨道交付完整研究设计与入口，不默认下载大权重或租用GPU。
+
+## 1 先读结果，再决定是否需要重做
+
+下载[Lab122可运行练习包](/labs/122-capability-project/capability-project-v1.zip)，解压后保留根目录中的`labs`、`research`结构，先读`START.txt`。原decoder依赖位于`labs/121-small-lm-project/model_v1.py`，它是本项目原创源码的固定版本，不要只拷贝122目录。
+
+包内包含原创数据、代码、小型CPU与随机Qwen检查点、原始错误、完整生成记录、公开模型来源锁和运行设计。**不包含上游tokenizer、预训练模型权重、虚拟环境或依赖**。历史日志中的制作端路径保留为原身份，不自动改写成你的解压目录；新运行应使用新目录。
+
+也可单独下载[研究约定](/labs/122-capability-project/contract-v1.json)、[公开执行约定](/labs/122-capability-project/public-pipeline-contract-v1.json)、[综合报告](/labs/122-capability-project/project-report-v1.txt)、[公开运行说明](/labs/122-capability-project/public-research-v1.txt)和[校验值](/labs/122-capability-project/SHA256SUMS.txt)。这些小文件不能替代完整运行包。
+
+数据制作只需Python标准库；CPU推理/训练需要已有Torch环境。参考产物使用Python3.13.7和Torch2.9.1+cpu。先核当前终端的解释器与依赖，不能把包内记录的版本当成自己已安装：
+
+~~~powershell
+python -c "import sys, torch; print(sys.version); print(torch.__version__)"
+~~~
+
+公开入口另固定Transformers4.57.3、tokenizers0.22.1及相应Torch2.9.1 CUDA构建。不要为阅读静态结果安装整套GPU环境，也不要把CPU与CUDA构建混成同一个恢复身份。
+
+## 2 按父组重新生成题目
+
+120个原创父组先分80/20/20，再派生五类求和题、两种旧任务和两种表达。公开新题800/200/200，旧探针320/80/80；CPU只取预定12/4/4父组。表达不同仍可能共享事实，不能逐行随机分区。
+
+在解压根目录使用不存在的输出路径：
+
+~~~powershell
+python -X utf8 labs/122-capability-project/prepare_v1.py --output labs/122-capability-project/results/my-data
+python -I -X utf8 labs/122-capability-project/audit_data_v1.py --prepared labs/122-capability-project/results/my-data --output labs/122-capability-project/results/my-data-audit.json
+~~~
+
+独立重建不导入生产task/prepare，从原父组重建分区、提示、参考答案及CPU计数。数据准备不运行模型，参考答案不是模型生成成绩。输出目录已存在、父组身份或参考答案类型不符时应保留错误，不覆盖原结果再继续。
+
+## 3 在包外复查两份已有状态
+
+若目的是确认解压后的源码、相对路径、检查点和生成器能连起来，不必重新训练148步或再生成全部1120份回答。下面只从既有base和lora-17081取相同的前8条旧训练题，各完整生成一次，与包内原ID、字节、停止状态和概率核对：
+
+~~~powershell
+python -X utf8 labs/122-capability-project/reader_check_v1.py --output labs/122-capability-project/results/my-reader-check
+~~~
+
+它实际做16次推理，零次优化，不是新的能力评测，也没有在确认集上挑选条件。推理成本仍有记录。检查失败时先看环境和错误字段；不能用删掉原始错误字节来取得通过。
+
+报告中“原正确题保持率”为null的角色，意味着基座正确数为0。另一处旧训练复制题的lora-17081总正确数仍为2，却只保住原来的1题。可到[课程的同题结果查看器](/zh-cn/course/17-independent-research/capability-improvement-project)按类别回看原回答。
+
+## 4 自己训练时，从同一起点分叉
+
+需要实际训练时，先建立新的CPU公共起点。它只用48条旧任务示范、64次更新，不能期待自动成为强模型。然后从该起点运行一个全量分支：
+
+~~~powershell
+python -X utf8 labs/122-capability-project/cpu_train_v1.py --prepared labs/122-capability-project/results/my-data --output labs/122-capability-project/results/my-base --method base --seed 1708001
+$lab122Base = Get-Content -LiteralPath 'labs/122-capability-project/results/my-base/run.json' -Raw | ConvertFrom-Json
+$lab122BaseSha = $lab122Base.checkpoints[-1].sha256
+python -X utf8 labs/122-capability-project/cpu_train_v1.py --prepared labs/122-capability-project/results/my-data --output labs/122-capability-project/results/my-full-17081 --method full --seed 17081 --base labs/122-capability-project/results/my-base/step-064.pt --base-sha $lab122BaseSha
+~~~
+
+LoRA分支把method改为lora并更换输出目录；其余seed固定17082/17083。六分支各12步、batch8，full LR0.001、LoRA LR0.003，均从同一基座新建AdamW。CPU没有开发搜索，不能在本次确认结果上挑最好seed。
+
+基座50144参数，LoRA额外4096参数。基座冻结仍需要向前面适配器传输入梯度；不应对整个网络套no_grad。原始代码中有限值、目标数、冻结与形状检查不是为了方便而可删除的装饰。
+
+## 5 中断恢复和重新开始不是一回事
+
+同一适配run要保存权重、Adam矩与步数、乱序排列和游标、随机状态、计数和历史。新建一个前5步分支后，再在新目录恢复到12步：
+
+~~~powershell
+python -X utf8 labs/122-capability-project/cpu_train_v1.py --prepared labs/122-capability-project/results/my-data --output labs/122-capability-project/results/my-prefix --method full --seed 17081 --base labs/122-capability-project/results/my-base/step-064.pt --base-sha $lab122BaseSha --until 5
+$lab122Prefix = Get-Content -LiteralPath 'labs/122-capability-project/results/my-prefix/run.json' -Raw | ConvertFrom-Json
+$lab122PrefixSha = $lab122Prefix.checkpoints[-1].sha256
+python -X utf8 labs/122-capability-project/cpu_train_v1.py --prepared labs/122-capability-project/results/my-data --output labs/122-capability-project/results/my-resumed --method full --seed 17081 --base labs/122-capability-project/results/my-base/step-064.pt --base-sha $lab122BaseSha --resume labs/122-capability-project/results/my-prefix/step-005.pt --resume-sha $lab122PrefixSha
+~~~
+
+默认累计上限12，所以第二段新增7次更新。参考5/6/12步的完整状态和下一批相同；只读到相同权重不足以证明这点。CPU完整审计要求固定目录结构base、full-17081等以及prefix/resumed，具体组织见CPU-README，不要把任意分散目录直接传给它。
+
+`cpu_generate_v1.py`的`--runs`也接收包含全部七模型的完整矩阵目录，按固定最终步全部评分。它不是单模型随意挑样例的接口。自己的试验先另立目录和完整矩阵，不直接重跑制作端research脚本覆盖参考目录。
+
+## 6 公开研究先核身份，再决定运行资源
+
+固定Qwen3-0.6B提交和四个小资产身份在source-lock中。完整tokenizer已用于1680题模板与标签核查，但未随包再分发；若要重新准备，先自行取得对应固定文件，使用PUBLIC-FOUNDATIONS说明的命令。预训练权重还需完整SHA校验，不从文件名推断正确版本。
+
+PUBLIC-RESEARCH说明包含单GPU、torchrun、部分停止/恢复、12run选择和确认的完整命令。每run800新题三遍、全局16题一次更新、150次更新；全量两LR、LoRA两LR、各三seed，共1800计划更新。普通DDP world1/2/4/8每rank microbatch1，累积16/world次，并用全局有效目标分母修正DDP平均。
+
+全量FP32状态数组下界约9.54GB，LoRA约2.46GB，均未计激活/临时量/通信与碎片，不是显存承诺。18份全量正步检查点仅权重和两Adam矩就约128.75GB，磁盘与RAM也要检查。OOM时保留失败；microbatch已为1，不能暗改长度、量化或数据仍沿用原研究身份。
+
+真实CUDA/BF16/NCCL、完整预训练加载、多rank恢复和公开效果仍未执行。随机小Qwen的12次更新与21例确认内循环只提供有限机制证据，不得填进公开模型效果表。
+
+## 7 冻结选择后，才做确认测量
+
+开发阶段要求12个完整run，0/50/100/150记录齐全。每方法按三seed平均选一个共同LR与步数，先过旧探针下降和不足判断门槛，再按新题宏准确率、正文NLL、较早步和较小LR排序。没有合格候选就不为该方法评分确认题；零步候选与基座合并。
+
+确认文件与外部SHA绑定候选、基座、代码、数据及全部开发试验。它允许确认结果否定开发判断，禁止看确认分数换模型。确认入口不提供逐模型自动续跑；中断后的原记录保留，若重做则在新目录使用相同绑定并计入额外资源。
+
+交付时保留新旧任务分项、七类原始错误、全部seed、同题四格、无法定义的保持率、总搜索成本与失败。当前CPU结果只能支持“有限工程链路与负结果可复查”，不能支持可用求和、通用能力保持或安全性。自己的新预算、回放或奖励条件应另立协议，让下一次比较仍能回答一个具体问题。

@@ -1,0 +1,2 @@
+lab121_data_sha=$(python -c "import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('labs/121-small-lm-project/results/my-data/manifest.json').read_bytes()).hexdigest())")
+python -m torch.distributed.run --standalone --nnodes=1 --nproc-per-node=4 labs/121-small-lm-project/train_distributed_v1.py --profile four_gpu_research --purpose engineering --prepared labs/121-small-lm-project/results/my-data --expected-manifest-sha256 "$lab121_data_sha" --output labs/121-small-lm-project/results/my-four-gpu-check --stop-after 4

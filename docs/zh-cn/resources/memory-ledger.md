@@ -6,7 +6,12 @@ kind: resource
 part: 资源核算
 order: 10
 prerequisites: []
-related: []
+related:
+  - course-small-language-model-project
+  - course-capability-improvement-project
+  - course-assistant-research-project
+  - course-training-memory-lifecycle
+  - course-data-parallel-training
 sourceChecked: 2026-09-19
 sources:
   - title: Hugging Face — GPU memory usage
@@ -160,6 +165,23 @@ ZeRO 按阶段减少这些重复保存的状态：第一阶段分优化器状态
 | ZeRO-3 | 4 | $(2+2+12)/4$ |
 
 12 GB 包括两个 Adam 矩状态和额外主副本。表中没有把激活或临时聚合也除以四，更没有估算训练速度。张量并行、流水线并行、专家并行有不同的切分对象，需要看具体配置。
+
+## 用三个综合项目核一次账
+
+同样写“16字节一个参数”，保存的数组也可能不同。前面的混合精度例子是2字节权重、2字节梯度、4字节主副本和8字节Adam状态；下面两个训练项目则是4字节权重、4字节梯度和8字节Adam状态，没有另存主副本。先写数组，再相加，不能把两种约定叠在一起。
+
+| 项目与条件 | 计入的数组 | 确定条件下的字节数 |
+| --- | --- | ---: |
+| [1707小语言模型](/zh-cn/course/17-independent-research/small-language-model-project)，研究结构4870912参数，FP32全量训练 | 参数、梯度、两份Adam矩 | 77934592 |
+| [1708能力改进](/zh-cn/course/17-independent-research/capability-improvement-project)，P=596049920，FP32全量 | 16P | 9536798720 |
+| 同一1708基座，A=5046272个FP32 LoRA参数 | 冻结基座4P，加适配器权重4A、梯度4A、两份Adam矩8A | 2464940032 |
+| [1709学习助手](/zh-cn/course/17-independent-research/assistant-research-project)，2208985600参数、FP32推理 | 仅参数元素 | 8835942400 |
+
+1708的适配器权重本身还有20185088字节，不能只算冻结基座与梯度、Adam矩。检查点又是另一本账：若保存参数与两份Adam矩、不保存梯度，就是12P或12A；LoRA还需另行取得绑定的基座。上述值都未计激活、临时量、框架、通信和保存副本。
+
+可以在上方计算器选LoRA，填写基座0.59604992B、适配器5.046272M，权重与梯度均32位、优化器8字节、不分片，得到同一已计总量。改成四个普通数据并行进程，每进程这部分不会除以四。
+
+1709使用完整副本时，每卡需要整份参数；它没有梯度与Adam训练状态。按28层、2个KV头、每头128维、1390位置和FP32计算，理想KV另加79708160字节。双卡切分是单独设计，当前Windows进程拥有权后端也不能与1707/1708的Linux/NCCL训练入口混作同一种平台。完整副本、参数切分和DDP分数据解决的是不同问题，具体命令与限制沿各项目实验页阅读。
 
 ## 怎样把估算变成设备判断
 

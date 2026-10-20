@@ -1,6 +1,16 @@
 # 《零基础入门大模型》换机交接
 
 
+> **最新续作定位（第17编跨编/资源/当前包检查）**：2026-10-21，Goal active，父356fa3c6。三综合资源指南与统一资源页核对，修Lab122漏列LoRA权重4A、补Lab121四卡Linux/NCCL及PowerShell/Bash条件；三项目与资源页双向related。见research/reading/part17-crosslinks-resources-v1.md、research/part17-crosslinks-resources-acceptance-v1.json。
+>
+> **当前包与检查**：Lab121v3 239成员、Lab122v2 538、Lab124v2 37，仅文档/清单各3/3/4成员改变；旧ZIP及全部科学程序/数据/权重/结果不变，Lab124九源七伴随锁原字节保留并提示历史漏项。当前10包2984成员许可/来源文件及SHA核回。10Markdown132公式35本地目标、273目录关系、四实际资源计算器对照和三互链通过；Bash/PowerShell只语法，不执行训练。无本批build/browser/HTTP/新模型或GPU。
+>
+> **全书剩余已明确**：当前180课程/20模型/30带读/35实验/1资源+7导航不是首版完成；research/first-edition-remaining-20261021.md按PROJECT完整范围列缺口。旧模型队列补八家族、Meta Muse和专用模型十个待接读入口，不造URL/已读。962JSONL仅元数据核4495唯一Git源键；284条不合旧Git文件格式（含论文分页）需按各自格式对账，不能判未读或伪造补字段。
+>
+> **直接下一步**：转入TinyStories原报告与小模型专题/原文带读，先核既有实际阅读与来源，连接现有Lab121；再补其他家族及多模态分支，不继续仅围绕已写十课做重复数字检查。其余Datawhale真实通读对账、全书审校/许可/性能/最终公开继续。B听核沿用，音频再分发词窗及Inter大chunk保留；无预览/浏览器/待poll/新代理/云费。保持私有，未验收不公开。
+>
+
+
 > **最新续作定位（1707—1710全文复读/跨项目数值）**：2026-10-21，Goal active，父b6f9c76c。四课全文含六题、四主README、三项目报告及Lab124示例等实际复读；17件具体阅读身份见research/part17-projects-review-v1/reading-ledger.json。203源文件的指定跨项目算术核回，没有新模型/分词/训练。完整说明research/reading/part17-projects-review-v1.md。
 >
 > **实际修复**：Lab121主README仍误写没有正式入口，现改当前状态并注明历史报告日期。v1 ZIP不改，v2仍239成员、4445896B，SHA a14044348cff400b6103b7d0c926517691134f9800f2a10684e5924fd23b2a86；236成员原字节不变，只改README/START/MANIFEST。正式Lab链接转v2，SHA清单保留两版。仓库外解压及2标准库CLI重建15数据文件通过，无旧生成重放。

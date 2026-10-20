@@ -46,11 +46,11 @@ sources:
 
 ## 1 先读结果，再决定是否需要重做
 
-下载[Lab122可运行练习包](/labs/122-capability-project/capability-project-v1.zip)，解压后保留根目录中的`labs`、`research`结构，先读`START.txt`。原decoder依赖位于`labs/121-small-lm-project/model_v1.py`，它是本项目原创源码的固定版本，不要只拷贝122目录。
+下载[Lab122可运行练习包](/labs/122-capability-project/capability-project-v2.zip)，解压后保留根目录中的`labs`、`research`结构，先读`START.txt`。原decoder依赖位于`labs/121-small-lm-project/model_v1.py`，它是本项目原创源码的固定版本，不要只拷贝122目录。
 
 包内包含原创数据、代码、小型CPU与随机Qwen检查点、原始错误、完整生成记录、公开模型来源锁和运行设计。**不包含上游tokenizer、预训练模型权重、虚拟环境或依赖**。历史日志中的制作端路径保留为原身份，不自动改写成你的解压目录；新运行应使用新目录。
 
-也可单独下载[研究约定](/labs/122-capability-project/contract-v1.json)、[公开执行约定](/labs/122-capability-project/public-pipeline-contract-v1.json)、[综合报告](/labs/122-capability-project/project-report-v1.txt)、[公开运行说明](/labs/122-capability-project/public-research-v1.txt)和[校验值](/labs/122-capability-project/SHA256SUMS.txt)。这些小文件不能替代完整运行包。
+也可单独下载[研究约定](/labs/122-capability-project/contract-v1.json)、[公开执行约定](/labs/122-capability-project/public-pipeline-contract-v1.json)、[综合报告](/labs/122-capability-project/project-report-v1.txt)、[公开运行说明](/labs/122-capability-project/public-research-v2.txt)和[校验值](/labs/122-capability-project/SHA256SUMS.txt)。这些小文件不能替代完整运行包。
 
 数据制作只需Python标准库；CPU推理/训练需要已有Torch环境。参考产物使用Python3.13.7和Torch2.9.1+cpu。先核当前终端的解释器与依赖，不能把包内记录的版本当成自己已安装：
 
