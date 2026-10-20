@@ -1,0 +1,216 @@
+{
+  "schema": "small-lm-cpu-run-v1",
+  "scope": "author fixture CPU engineering; not a scientific effect estimate",
+  "identity": {
+    "schema": "small-lm-run-identity-v1",
+    "prepared_manifest_sha256": "f3b7fe1047af8dae67f0858385d2f6d6922b88e63ed5e7f26f4bacfa1d88765f",
+    "profiles_sha256": "a6a77cbfd66f3332c547b651b51af9faef012f97bdc0ccce0827cb1b7e279720",
+    "contract_sha256": "786b38a62261b05a1d8747a247d5b8f18f673ef19d5952938542e5a2e269a192",
+    "sources": {
+      "train_v1.py": "aa678e7e484b5aa72234726ec6eff1cc09253f53265a3e36b721c9a41ffbdf42",
+      "model_v1.py": "bdd651397a9c2b5b78d2404f6c97a1c564b1e19f6aec8c39c8ffb1d344146dda",
+      "prepare_v1.py": "2d1a31a64fe77538e0b89c21830364c9cc4bd5622840f2f8fe5699c462503b8d"
+    },
+    "profile_name": "cpu_mechanism",
+    "profile": {
+      "purpose": "bounded engineering verification, not research-quality estimate",
+      "layers": 2,
+      "width": 32,
+      "heads": 4,
+      "context": 32,
+      "world_size": 1,
+      "micro_batch_per_rank": 4,
+      "accumulation": 1,
+      "targets_per_update": 128,
+      "updates": 12,
+      "target_presentations": 1536,
+      "precision": "float32",
+      "threads": 1,
+      "warmup_updates": 2,
+      "minimum_lr": 3e-05,
+      "validation_interval": 4,
+      "checkpoint_interval": 4
+    },
+    "optimizer": {
+      "kind": "AdamW",
+      "learning_rate": 0.0003,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.1,
+      "decay_policy": "matrix_parameters_only",
+      "clip_grad_norm": 1.0,
+      "foreach": false,
+      "fused": false
+    },
+    "architecture": {
+      "kind": "causal_decoder",
+      "normalization": "pre_layer_norm",
+      "layer_norm_eps": 1e-05,
+      "activation": "GELU_exact",
+      "position": "learned_absolute",
+      "ffn_multiplier": 4,
+      "block_bias": true,
+      "output_projection_bias": false,
+      "tied_input_output_embeddings": true,
+      "dropout": 0.0,
+      "weight_init_std": 0.02
+    },
+    "condition": "retain",
+    "seed": 17,
+    "python": "3.13.7",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "threads": 1,
+    "deterministic_algorithms": true
+  },
+  "start_update": 0,
+  "completed_updates": 5,
+  "target_presentations": 640,
+  "new_updates": 5,
+  "new_target_presentations": 640,
+  "parent_checkpoint": null,
+  "parameters": 34784,
+  "parameter_max_delta_this_segment": 0.001268673688173294,
+  "history": [
+    {
+      "update": 1,
+      "target_presentations": 128,
+      "train_mean_nll": 5.557645320892334,
+      "grad_norm_before_clip": 1.4632831811904907,
+      "lr": 0.00015,
+      "window_starts": [
+        [
+          3267,
+          2356,
+          13,
+          2638
+        ]
+      ]
+    },
+    {
+      "update": 2,
+      "target_presentations": 256,
+      "train_mean_nll": 5.565475940704346,
+      "grad_norm_before_clip": 1.423071026802063,
+      "lr": 0.0003,
+      "window_starts": [
+        [
+          2506,
+          2752,
+          446,
+          3115
+        ]
+      ]
+    },
+    {
+      "update": 3,
+      "target_presentations": 384,
+      "train_mean_nll": 5.533911228179932,
+      "grad_norm_before_clip": 1.4107189178466797,
+      "lr": 0.0002933926296998457,
+      "window_starts": [
+        [
+          2486,
+          1557,
+          1816,
+          2967
+        ]
+      ]
+    },
+    {
+      "update": 4,
+      "target_presentations": 512,
+      "train_mean_nll": 5.543274402618408,
+      "grad_norm_before_clip": 1.4416123628616333,
+      "lr": 0.00027421729424061787,
+      "window_starts": [
+        [
+          578,
+          2762,
+          2012,
+          2303
+        ]
+      ]
+    },
+    {
+      "update": 5,
+      "target_presentations": 640,
+      "train_mean_nll": 5.511356353759766,
+      "grad_norm_before_clip": 1.5703352689743042,
+      "lr": 0.00024435100905948387,
+      "window_starts": [
+        [
+          1698,
+          214,
+          908,
+          3676
+        ]
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "update": 4,
+      "score": {
+        "byte_nll": 4219.536806046544,
+        "bytes": 765,
+        "byte_bpb": 7.9575226469696805,
+        "eos_nll": 22.137220143532275,
+        "eos": 4,
+        "eos_mean_nll": 5.534305035883069,
+        "documents": [
+          {
+            "id": "kitchen1",
+            "byte_nll": 1108.6699065666378,
+            "eos_nll": 5.478445684159834,
+            "bytes": 201,
+            "eos": 1
+          },
+          {
+            "id": "kitchen2",
+            "byte_nll": 993.9926647451798,
+            "eos_nll": 5.476915337861798,
+            "bytes": 180,
+            "eos": 1
+          },
+          {
+            "id": "map1",
+            "byte_nll": 1057.9736893893462,
+            "eos_nll": 5.590929560755322,
+            "bytes": 192,
+            "eos": 1
+          },
+          {
+            "id": "map2",
+            "byte_nll": 1058.9005453453806,
+            "eos_nll": 5.590929560755322,
+            "bytes": 192,
+            "eos": 1
+          }
+        ]
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "file": "checkpoint-000004.pt",
+      "bytes": 467099,
+      "sha256": "cff63a1afd8b1d6f30368f5b111cae7ee6809ddf1420a722dc631c525cc94fb2",
+      "completed_updates": 4
+    },
+    {
+      "file": "checkpoint-000005.pt",
+      "bytes": 467163,
+      "sha256": "53887a9baf267abdb2ba0e0d014493bbe4422d5230f80f32c6e72304277ef542",
+      "completed_updates": 5
+    }
+  ],
+  "segment_seconds_including_validation_and_checkpoint_io": 0.249219199991785,
+  "scientific_results": false,
+  "confirmation_scored": false,
+  "GPU_used": false,
+  "energy_and_currency_cost": null
+}

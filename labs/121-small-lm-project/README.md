@@ -1,8 +1,8 @@
 # Lab121：从原始语料组织一项小语言模型研究
 
-**当前阶段：数据准备已实现，模型训练、评测、恢复与GPU/DDP入口仍在制作。** 完整研究合同见`research/reading/small-lm-project-design-v1.md`和`profiles-v1.json`。不要把下面的数据检查当成项目训练已完成，也不要寻找并不存在的模型结果。
+**当前阶段：数据准备与CPU工程训练、评测和磁盘恢复检查已完成；公开语料研究及GPU/DDP入口仍在制作。** 完整研究合同见`research/reading/small-lm-project-design-v1.md`、`profiles-v1.json`及评分前新增的`training-contract-v1.json`。CPU操作和结果解释见[CPU阶段说明](CPU-README-v1.md)，本项目尚未完成正式课程验收。
 
-研究问题是在共同模型、目标呈现预算和确认材料下，比较保留训练精确副本与去重后的表现。这里只固定数据条件，尚未得出哪种更好的结论。
+研究问题是在共同模型、目标呈现预算和确认材料下，比较保留训练精确副本与去重后的表现。现有原创材料与短程CPU运行用于检查工程行为，尚未得出哪种条件更好的科学结论。
 
 ## 已有材料与入口
 
@@ -10,8 +10,10 @@
 - `prepare_v1.py`：标准库原件校验、有限规范化、来源组检查、精确去重/跨split重复暂存、两条件流和共同评测材料。
 - `verify_prepared_v1.py`：不导入生产程序，从原始字节独立重建规范正文、代表、分组和token流。
 - `test_prepare_v1.py`：具体行为和异常检查，包含Unicode、完整目标覆盖、两种副本边界、非法输入和不覆盖原输出。
-- `profiles-v1.json`：完整研究的结构、优化、目标预算、评价与恢复合同，状态仍是training_implementation_pending。
+- `profiles-v1.json`：评分前冻结的结构、优化、目标预算和恢复设计；其中pending字段保留当时状态。当前实现范围与更精确的学习率/基线定义见`training-contract-v1.json`、CPU说明及真实结果，不能把旧pending字段当作当前进度。
 - `source-lock-v1.json`：公开扩展的固定TinyStories入口与文件身份；不随包包含上游完整文本。
+- `model_v1.py`、`train_v1.py`：原创decoder与受限CPU训练，保存完整状态，恢复须匹配数据/配置/代码/环境身份。
+- `test_training_v1.py`、`audit_cpu_v1.py`：因果性/参数/计数前置检查，以及真实连续与恢复对照、拒绝条件、保存权重的独立算式核对。
 
 ## 现在可以运行的命令
 
@@ -27,7 +29,7 @@ python -X utf8 labs/121-small-lm-project/prepare_v1.py --index labs/121-small-lm
 python -X utf8 labs/121-small-lm-project/verify_prepared_v1.py --index labs/121-small-lm-project/data/author-v1/records.jsonl --prepared labs/121-small-lm-project/results/my-data --output labs/121-small-lm-project/results/my-data-audit.json
 ~~~
 
-生产程序不读取任何预期答案文件。检查器与独立验证器各自保存真实输出；本阶段不需要Torch或模型权重。
+生产程序不读取任何预期答案文件。检查器与独立验证器各自保存真实输出；上面的数据阶段只用标准库。CPU训练另需PyTorch，不需要预训练权重。
 
 ## 数据决定怎样发生
 
@@ -51,6 +53,6 @@ python -X utf8 labs/121-small-lm-project/verify_prepared_v1.py --index labs/121-
 
 ## 尚未完成的项目工作
 
-公开源的完整获取/故事转换与固定子集划分、模型、训练、指标、检查点恢复、CPU连续/恢复对照、单GPU与DDP入口均须继续实现。主研究两臂各用seed17/29/43，按最终预算检查点比较；不默认运行完整训练或产生云费用。
+公开源的完整获取/故事转换与固定子集划分、单GPU与DDP入口、研究运行组织及报告仍须实现。CPU连续12与5＋7恢复已经实际通过，证据在`results/cpu-stage-v1/`，不推广到GPU。主研究两臂各用seed17/29/43，按最终预算检查点比较；不默认运行完整训练或产生云费用。
 
-后续还需完整课程正文、练习答案、保存结果互动、独立读者包和网站验收。当前没有正式站点入口，不能将数据阶段或本README当成1707验收完成。
+后续还需完整课程正文、练习答案、保存结果互动、独立读者包和网站验收。当前没有正式站点入口，不能将数据与CPU阶段或本README当成1707验收完成。
