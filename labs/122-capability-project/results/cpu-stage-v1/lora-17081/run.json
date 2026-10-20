@@ -1,0 +1,2549 @@
+{
+  "passed": true,
+  "identity": {
+    "schema": "lab122-cpu-identity-v1",
+    "method": "lora",
+    "seed": 17081,
+    "base_sha256": "da3685ed9f4a9119592ac5b4690fe91e3820767f91d9f6165db6b4c3998ba11d",
+    "cpu_plan": {
+      "model": {
+        "layers": 2,
+        "width": 32,
+        "heads": 4,
+        "context": 512,
+        "vocab": 259
+      },
+      "expected_unique_parameters": 50144,
+      "dtype": "float32",
+      "base_seed": 1708001,
+      "base_old_task_updates": 64,
+      "base_batch": 8,
+      "seeds": [
+        17081,
+        17082,
+        17083
+      ],
+      "adaptation_updates": 12,
+      "batch": 8,
+      "full_lr": 0.001,
+      "lora_lr": 0.003,
+      "lora": {
+        "rank": 4,
+        "alpha": 8,
+        "dropout": 0.0,
+        "bias": "none",
+        "targets": [
+          "qkv",
+          "attention_output",
+          "expand",
+          "contract"
+        ],
+        "expected_trainable_parameters": 4096
+      },
+      "selection": "fixed final step 12, no search",
+      "observe_steps": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "resume_check": {
+        "method": "full",
+        "seed": 17081,
+        "prefix": 5,
+        "tail": 7
+      },
+      "planned_total_optimizer_updates_including_base_and_resume": 148,
+      "max_new_tokens": 64,
+      "normal_end_id": 257,
+      "scope": "original byte-decoder engineering only, not an estimate of Qwen effects"
+    },
+    "execution": {
+      "schema": "lab122-cpu-execution-contract-v1",
+      "date": "2026-10-21",
+      "status_at_freeze": "before_any_cpu_model_execution",
+      "parent_contract": "contract-v1.json",
+      "prepared_manifest_sha256": "d6590eafbeb5a11cd8033ec93cd7d3c6b3e60d897e7043ebff11260261e24163",
+      "dtype": "float32",
+      "threads": 1,
+      "deterministic_algorithms": true,
+      "base_learning_rate": 0.003,
+      "optimizer": {
+        "name": "AdamW",
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.01,
+        "parameter_groups": "one group containing every trainable parameter",
+        "foreach": false,
+        "fused": false,
+        "clip_grad_norm": 1.0
+      },
+      "schedule": "constant",
+      "shuffle_seed_offset": 100003,
+      "lora_init_seed_offset": 200003,
+      "sampler": "independent torch.Generator, shuffled full permutations, continue cursor across updates and epochs",
+      "batch_padding": "right input PAD258; labels -100; causal model only; no packing or truncation",
+      "loss": "summed assistant-byte and EOS cross entropy divided by actual supervised targets in the entire update",
+      "base_validation_steps": [
+        0,
+        16,
+        32,
+        48,
+        64
+      ],
+      "adaptation_validation_steps": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "trajectory_observation": "teacher-forced NLL only, separate content and EOS, no selection",
+      "base_checkpoint_steps": [
+        0,
+        64
+      ],
+      "first_full_seed_extra_checkpoints": [
+        5,
+        6
+      ],
+      "adaptation_selection": "fixed final step 12 for all methods and seeds",
+      "generation_plan": {
+        "when": "after all six adaptation runs and recovery audit, freeze seven checkpoint identities before final scoring",
+        "sets": [
+          "cpu-new-validation",
+          "cpu-old-validation",
+          "cpu-new-confirmation",
+          "cpu-old-confirmation",
+          "cpu-old-train"
+        ],
+        "old_train_role": "memorization probe distinct from old-domain validation/confirmation",
+        "batch": 8,
+        "max_new_tokens": 64,
+        "decode": "argmax across all259 logits; tie uses first ID; only EOS257 stops",
+        "special_tokens_in_output": "keep IDs; BOS256/PAD258 are invalid output, never silently removed",
+        "over_context": "stop and record context_limit rather than crop or change position policy"
+      },
+      "planned_optimizer_updates": 148,
+      "preflight_optimizer_updates": 0,
+      "preflight_backward_operations": "recorded separately by checks; no optimizer.step",
+      "resume_guarantee": "saved completed-update boundary, same code/data/config/environment; not arbitrary interruption inside backward or disk writes",
+      "confirmation_is_not_hidden_from_author": true,
+      "public_qwen_model_execution": false
+    },
+    "sources": {
+      "cpu_train_v1.py": "e0ad02a882da38ad8246c469976d5ecc68885443da22057d7f500b3ea2004d39",
+      "cpu_model_v1.py": "7e41bead9b495047570b4fc25c60e8e0a73a5fffb24d44f4f36c531a21c8f7bb",
+      "task_v1.py": "dcf8f039554f1744cd6066d0806c7f8773bd5bb9c0a643b25a8cf48366a9e138",
+      "contract-v1.json": "c99e253a155be4a37e340dee8743f7e75518d5899ce89d35ff343ffeb480edc2",
+      "cpu-contract-v1.json": "f6d50024964ce4c486853e37c9a0617e5e4ce947d03246b870afbe1fafed0f6a",
+      "source-lock-v1.json": "4a2e0b1ac5be355b43ed8e86ead921cd315a58d466e64d3cc44001e5f7d690b0"
+    },
+    "original_decoder_sha256": "bdd651397a9c2b5b78d2404f6c97a1c564b1e19f6aec8c39c8ffb1d344146dda",
+    "python": "3.13.7",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 1
+  },
+  "parent": null,
+  "step": 12,
+  "actual_optimizer_updates": 12,
+  "actual_sample_presentations": 96,
+  "actual_target_presentations": 3043,
+  "seconds_including_validation_and_saves": 5.24743559997296,
+  "trainable_parameters": 4096,
+  "trainable_names": [
+    "blocks.0.qkv.lora_A",
+    "blocks.0.qkv.lora_B",
+    "blocks.0.attention_output.lora_A",
+    "blocks.0.attention_output.lora_B",
+    "blocks.0.expand.lora_A",
+    "blocks.0.expand.lora_B",
+    "blocks.0.contract.lora_A",
+    "blocks.0.contract.lora_B",
+    "blocks.1.qkv.lora_A",
+    "blocks.1.qkv.lora_B",
+    "blocks.1.attention_output.lora_A",
+    "blocks.1.attention_output.lora_B",
+    "blocks.1.expand.lora_A",
+    "blocks.1.expand.lora_B",
+    "blocks.1.contract.lora_A",
+    "blocks.1.contract.lora_B"
+  ],
+  "lora_modules": [
+    {
+      "name": "blocks.0.qkv",
+      "in": 32,
+      "out": 96
+    },
+    {
+      "name": "blocks.0.attention_output",
+      "in": 32,
+      "out": 32
+    },
+    {
+      "name": "blocks.0.expand",
+      "in": 32,
+      "out": 128
+    },
+    {
+      "name": "blocks.0.contract",
+      "in": 128,
+      "out": 32
+    },
+    {
+      "name": "blocks.1.qkv",
+      "in": 32,
+      "out": 96
+    },
+    {
+      "name": "blocks.1.attention_output",
+      "in": 32,
+      "out": 32
+    },
+    {
+      "name": "blocks.1.expand",
+      "in": 32,
+      "out": 128
+    },
+    {
+      "name": "blocks.1.contract",
+      "in": 128,
+      "out": 32
+    }
+  ],
+  "base_weights_changed": false,
+  "checkpoints": [
+    {
+      "path": "step-012.pt",
+      "step": 12,
+      "bytes": 319305,
+      "sha256": "a629b379cfc21d839e7fc3a3938ec3fd5b9c66bfb6ce97171af9b55e1f2d0adb"
+    }
+  ],
+  "history": [
+    {
+      "step": 1,
+      "row_ids": [
+        "g011-sum-missing-b",
+        "g007-sum-missing-b",
+        "g010-sum-irrelevant_conflict-a",
+        "g004-sum-conflict-a",
+        "g000-sum-conflict-b",
+        "g002-sum-missing-a",
+        "g000-sum-irrelevant_conflict-b",
+        "g000-sum-conflict-a"
+      ],
+      "targets": 287,
+      "loss": 2.9847283363342285,
+      "grad_norm": 1.2371090650558472
+    },
+    {
+      "step": 2,
+      "row_ids": [
+        "g010-sum-complete-b",
+        "g012-sum-conflict-b",
+        "g000-sum-irrelevant_conflict-a",
+        "g009-sum-irrelevant_conflict-b",
+        "g004-sum-conflict-b",
+        "g005-sum-conflict-b",
+        "g012-sum-conflict-a",
+        "g010-sum-conflict-a"
+      ],
+      "targets": 275,
+      "loss": 2.6536333560943604,
+      "grad_norm": 0.9327600002288818
+    },
+    {
+      "step": 3,
+      "row_ids": [
+        "g004-sum-missing-a",
+        "g004-sum-same_duplicate-b",
+        "g005-sum-complete-b",
+        "g000-sum-complete-a",
+        "g005-sum-same_duplicate-a",
+        "g009-sum-conflict-b",
+        "g012-sum-same_duplicate-b",
+        "g012-sum-missing-a"
+      ],
+      "targets": 251,
+      "loss": 2.246352434158325,
+      "grad_norm": 0.4514555335044861
+    },
+    {
+      "step": 4,
+      "row_ids": [
+        "g007-sum-complete-a",
+        "g002-sum-conflict-a",
+        "g002-sum-same_duplicate-a",
+        "g006-sum-irrelevant_conflict-a",
+        "g002-sum-conflict-b",
+        "g009-sum-irrelevant_conflict-a",
+        "g011-sum-irrelevant_conflict-b",
+        "g004-sum-irrelevant_conflict-a"
+      ],
+      "targets": 240,
+      "loss": 2.0733163356781006,
+      "grad_norm": 0.5774354934692383
+    },
+    {
+      "step": 5,
+      "row_ids": [
+        "g001-sum-conflict-b",
+        "g001-sum-irrelevant_conflict-b",
+        "g004-sum-complete-b",
+        "g007-sum-conflict-a",
+        "g010-sum-same_duplicate-b",
+        "g009-sum-conflict-a",
+        "g006-sum-complete-b",
+        "g007-sum-irrelevant_conflict-b"
+      ],
+      "targets": 252,
+      "loss": 2.179548501968384,
+      "grad_norm": 0.5560362339019775
+    },
+    {
+      "step": 6,
+      "row_ids": [
+        "g007-sum-same_duplicate-b",
+        "g006-sum-conflict-b",
+        "g005-sum-conflict-a",
+        "g000-sum-missing-a",
+        "g006-sum-conflict-a",
+        "g008-sum-same_duplicate-b",
+        "g007-sum-same_duplicate-a",
+        "g006-sum-missing-a"
+      ],
+      "targets": 276,
+      "loss": 2.5843961238861084,
+      "grad_norm": 0.8199875950813293
+    },
+    {
+      "step": 7,
+      "row_ids": [
+        "g001-sum-conflict-a",
+        "g002-sum-missing-b",
+        "g008-sum-same_duplicate-a",
+        "g008-sum-complete-b",
+        "g002-sum-complete-a",
+        "g009-sum-missing-a",
+        "g006-sum-irrelevant_conflict-b",
+        "g001-sum-missing-b"
+      ],
+      "targets": 264,
+      "loss": 2.3627374172210693,
+      "grad_norm": 0.4709744155406952
+    },
+    {
+      "step": 8,
+      "row_ids": [
+        "g012-sum-irrelevant_conflict-a",
+        "g008-sum-conflict-b",
+        "g012-sum-same_duplicate-a",
+        "g006-sum-missing-b",
+        "g010-sum-irrelevant_conflict-b",
+        "g011-sum-missing-a",
+        "g009-sum-same_duplicate-b",
+        "g000-sum-complete-b"
+      ],
+      "targets": 251,
+      "loss": 2.2101845741271973,
+      "grad_norm": 0.3631746768951416
+    },
+    {
+      "step": 9,
+      "row_ids": [
+        "g010-sum-missing-b",
+        "g001-sum-same_duplicate-a",
+        "g008-sum-complete-a",
+        "g002-sum-irrelevant_conflict-b",
+        "g008-sum-conflict-a",
+        "g011-sum-same_duplicate-b",
+        "g010-sum-complete-a",
+        "g000-sum-same_duplicate-b"
+      ],
+      "targets": 239,
+      "loss": 1.9103883504867554,
+      "grad_norm": 0.28628894686698914
+    },
+    {
+      "step": 10,
+      "row_ids": [
+        "g007-sum-complete-b",
+        "g004-sum-same_duplicate-a",
+        "g009-sum-complete-b",
+        "g005-sum-complete-a",
+        "g012-sum-complete-b",
+        "g006-sum-same_duplicate-a",
+        "g008-sum-missing-a",
+        "g008-sum-irrelevant_conflict-b"
+      ],
+      "targets": 228,
+      "loss": 1.6890727281570435,
+      "grad_norm": 0.4544779658317566
+    },
+    {
+      "step": 11,
+      "row_ids": [
+        "g008-sum-missing-b",
+        "g005-sum-same_duplicate-b",
+        "g002-sum-irrelevant_conflict-a",
+        "g001-sum-complete-a",
+        "g001-sum-complete-b",
+        "g005-sum-irrelevant_conflict-b",
+        "g005-sum-missing-a",
+        "g002-sum-complete-b"
+      ],
+      "targets": 240,
+      "loss": 1.9112141132354736,
+      "grad_norm": 0.4146823287010193
+    },
+    {
+      "step": 12,
+      "row_ids": [
+        "g005-sum-irrelevant_conflict-a",
+        "g004-sum-missing-b",
+        "g012-sum-missing-b",
+        "g012-sum-complete-a",
+        "g006-sum-same_duplicate-b",
+        "g001-sum-irrelevant_conflict-a",
+        "g001-sum-same_duplicate-b",
+        "g004-sum-irrelevant_conflict-b"
+      ],
+      "targets": 240,
+      "loss": 1.9608253240585327,
+      "grad_norm": 0.37630411982536316
+    }
+  ],
+  "validation": [
+    {
+      "step": 0,
+      "sets": {
+        "new": {
+          "content_nll_sum": 3031.485552676665,
+          "content_targets": 1232,
+          "content_mean_nll": 2.4606213901596306,
+          "eos_nll_sum": 12.241815883104339,
+          "eos_targets": 40,
+          "eos_mean_nll": 0.30604539707760847,
+          "mean_nll": 2.392867428113026,
+          "examples": [
+            {
+              "id": "g003-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 43.91419631802428,
+              "content_targets": 26,
+              "eos_nll_sum": 0.29566849321973065,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 25.29748067955353,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2599012936601347,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 123.96332514057897,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2906453893937085,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 129.36622624908014,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2902463274345967,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 130.64103703752556,
+              "content_targets": 38,
+              "eos_nll_sum": 0.3232530181007638,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 131.29991555739159,
+              "content_targets": 38,
+              "eos_nll_sum": 0.29106661036142173,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 40.96339051908954,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3918867131232189,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 42.2916888152361,
+              "content_targets": 26,
+              "eos_nll_sum": 0.27661438433580016,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 44.44108800897972,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3724313122115387,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 42.5538226401811,
+              "content_targets": 26,
+              "eos_nll_sum": 0.27925419679576197,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 23.501591260945787,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2788852932670789,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 38.31832129482922,
+              "content_targets": 26,
+              "eos_nll_sum": 0.27962302863579236,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 124.01497827198907,
+              "content_targets": 38,
+              "eos_nll_sum": 0.29011059344122775,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 129.35784766324687,
+              "content_targets": 38,
+              "eos_nll_sum": 0.29011970805005033,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 128.63027454621766,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2894292405965752,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 128.26512068200347,
+              "content_targets": 38,
+              "eos_nll_sum": 0.31241043295350884,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 39.10524312595046,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2795740560675452,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 37.89416035804376,
+              "content_targets": 26,
+              "eos_nll_sum": 0.28556321757833397,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 42.86740045100635,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3542471431032927,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 39.56387106370903,
+              "content_targets": 26,
+              "eos_nll_sum": 0.28601731580687045,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 35.64754623298546,
+              "content_targets": 26,
+              "eos_nll_sum": 0.36630369023534926,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 35.670402051679694,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2793264300677561,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 131.24845551296664,
+              "content_targets": 38,
+              "eos_nll_sum": 0.3703954064091251,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 136.97056679747413,
+              "content_targets": 38,
+              "eos_nll_sum": 0.29106615571079736,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 134.85591276302125,
+              "content_targets": 38,
+              "eos_nll_sum": 0.28733156025521256,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 134.2074973898437,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2887573357663375,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 45.12823221442121,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3120197413197111,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 40.71724197670275,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2723745532745769,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 43.02996534454281,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3491706662113353,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 39.34174593574762,
+              "content_targets": 26,
+              "eos_nll_sum": 0.28321745341305704,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 39.37729626221596,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3088632622688016,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 43.168831614796304,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2865297074712651,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 132.93095037797698,
+              "content_targets": 38,
+              "eos_nll_sum": 0.37402678119173505,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 135.29342726204897,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2814195209756551,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 125.39444823338482,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2903216961961125,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 126.19912740899974,
+              "content_targets": 38,
+              "eos_nll_sum": 0.3021847299793013,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 44.491494674653495,
+              "content_targets": 26,
+              "eos_nll_sum": 0.34243464433568777,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 38.64778612699868,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3022817482080582,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 44.42175586959975,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3380113181805622,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 38.491888943023056,
+              "content_targets": 26,
+              "eos_nll_sum": 0.29883171349694976,
+              "eos_targets": 1
+            }
+          ]
+        },
+        "old": {
+          "content_nll_sum": 396.7041641490123,
+          "content_targets": 424,
+          "content_mean_nll": 0.9356230286533309,
+          "eos_nll_sum": 4.681582545460374,
+          "eos_targets": 16,
+          "eos_mean_nll": 0.2925989090912734,
+          "mean_nll": 0.9122403333965289,
+          "examples": [
+            {
+              "id": "g003-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 44.43034857757939,
+              "content_targets": 26,
+              "eos_nll_sum": 0.33838375556132105,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 40.672076874204116,
+              "content_targets": 26,
+              "eos_nll_sum": 0.34077955983359515,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 15.303987142717453,
+              "content_targets": 27,
+              "eos_nll_sum": 0.2822353686004382,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 17.48042631059604,
+              "content_targets": 27,
+              "eos_nll_sum": 0.27032421276512747,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 41.131916945776446,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3383898409198489,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 37.526857691978584,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3404552622851885,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 16.49560804012937,
+              "content_targets": 27,
+              "eos_nll_sum": 0.2824416654226778,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 18.742692303206884,
+              "content_targets": 27,
+              "eos_nll_sum": 0.27068951929357155,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 23.704145303405305,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2795244381170395,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 20.34002370037218,
+              "content_targets": 26,
+              "eos_nll_sum": 0.27246466480962334,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 17.21688611450612,
+              "content_targets": 27,
+              "eos_nll_sum": 0.28249125872354436,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 19.16269480585994,
+              "content_targets": 27,
+              "eos_nll_sum": 0.2707930872441008,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 24.22919029097606,
+              "content_targets": 26,
+              "eos_nll_sum": 0.29648478709674553,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 23.510601551625314,
+              "content_targets": 26,
+              "eos_nll_sum": 0.26299268937856196,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 17.317211286874684,
+              "content_targets": 27,
+              "eos_nll_sum": 0.2824316108661047,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 19.43949720920443,
+              "content_targets": 27,
+              "eos_nll_sum": 0.27070082454288585,
+              "eos_targets": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 4,
+      "sets": {
+        "new": {
+          "content_nll_sum": 2885.6242321660775,
+          "content_targets": 1232,
+          "content_mean_nll": 2.3422274611737643,
+          "eos_nll_sum": 12.231662068315574,
+          "eos_targets": 40,
+          "eos_mean_nll": 0.30579155170788935,
+          "mean_nll": 2.278188596096221,
+          "examples": [
+            {
+              "id": "g003-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 41.6832713341922,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2861698905765114,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 25.986278008345664,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2624356799570382,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 119.31559865919664,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2952291197995568,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 122.59700103443272,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2874865141820323,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 126.11005127654764,
+              "content_targets": 38,
+              "eos_nll_sum": 0.32233237380068896,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 124.34513012802721,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2882288046149162,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 39.50587168989246,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3915640313086756,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 40.982645273762515,
+              "content_targets": 26,
+              "eos_nll_sum": 0.27612833077296933,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 42.32600804843263,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3724265435971376,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 41.55127613638119,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2793897691025845,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 25.274885376403713,
+              "content_targets": 26,
+              "eos_nll_sum": 0.285771965685415,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 37.18297114402185,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2801501582252056,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 119.37527509455222,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2945987834372307,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 122.62193067886312,
+              "content_targets": 38,
+              "eos_nll_sum": 0.28739947325143533,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 123.25622135811636,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2885528689985597,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 118.4326939663151,
+              "content_targets": 38,
+              "eos_nll_sum": 0.31016464948774486,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 37.24082851161293,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2776554759328932,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 36.51335641434779,
+              "content_targets": 26,
+              "eos_nll_sum": 0.28299057798839183,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 41.91789109529182,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3569453941169709,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 38.932058221930546,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2832100912607971,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 34.50403457014717,
+              "content_targets": 26,
+              "eos_nll_sum": 0.36443726265303417,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 35.15428446311505,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2752200336949972,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 124.36849014627266,
+              "content_targets": 38,
+              "eos_nll_sum": 0.37392870172997883,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 127.68710163829991,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2922187739529397,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 125.25627552603652,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2852359620184097,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 123.30086589385269,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2866895000626261,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 42.44149973215694,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3134305428838762,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 39.23354341158333,
+              "content_targets": 26,
+              "eos_nll_sum": 0.27132199576860716,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 42.001950945119034,
+              "content_targets": 26,
+              "eos_nll_sum": 0.35204093655275753,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 38.80500909603867,
+              "content_targets": 26,
+              "eos_nll_sum": 0.28017499836923665,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 37.55791151272749,
+              "content_targets": 26,
+              "eos_nll_sum": 0.31725739740372094,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 41.15749820311393,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2882113602128654,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 125.99791603735258,
+              "content_targets": 38,
+              "eos_nll_sum": 0.3733232093522429,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 128.489886046261,
+              "content_targets": 38,
+              "eos_nll_sum": 0.28245514037023933,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 117.32715169770361,
+              "content_targets": 38,
+              "eos_nll_sum": 0.28277942273707274,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 116.59606222118904,
+              "content_targets": 38,
+              "eos_nll_sum": 0.30077933904189036,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 43.42162235040955,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3427962782296624,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 36.96103322975085,
+              "content_targets": 26,
+              "eos_nll_sum": 0.30305985409928077,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 43.373286434543886,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3381251242589451,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 36.83756555973731,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2993457388264355,
+              "eos_targets": 1
+            }
+          ]
+        },
+        "old": {
+          "content_nll_sum": 400.67811951072724,
+          "content_targets": 424,
+          "content_mean_nll": 0.9449955648837907,
+          "eos_nll_sum": 4.735154342862519,
+          "eos_targets": 16,
+          "eos_mean_nll": 0.29594714642890746,
+          "mean_nll": 0.921393804212704,
+          "examples": [
+            {
+              "id": "g003-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 42.7114082745261,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3333985615900448,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 39.0023523968799,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3394113681324184,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 15.847072175571967,
+              "content_targets": 27,
+              "eos_nll_sum": 0.29086789580871564,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 18.209998094877363,
+              "content_targets": 27,
+              "eos_nll_sum": 0.2732660006612253,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 39.29389851079556,
+              "content_targets": 26,
+              "eos_nll_sum": 0.33314383662742786,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 35.740460486740446,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3390259061134775,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 17.162395833690976,
+              "content_targets": 27,
+              "eos_nll_sum": 0.29116365176977266,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 19.676278799456362,
+              "content_targets": 27,
+              "eos_nll_sum": 0.2736741343430319,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 25.559945868058982,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2866392758957405,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 22.00504945632327,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2761328581464771,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 17.580177006542517,
+              "content_targets": 27,
+              "eos_nll_sum": 0.29124646377539637,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 19.68097780128227,
+              "content_targets": 27,
+              "eos_nll_sum": 0.27379679279112723,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 25.784361721549814,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3020441427389176,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 23.97986727088167,
+              "content_targets": 26,
+              "eos_nll_sum": 0.26654520271203475,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 17.955572665047097,
+              "content_targets": 27,
+              "eos_nll_sum": 0.2911260666038794,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 20.488303148502936,
+              "content_targets": 27,
+              "eos_nll_sum": 0.27367218515283215,
+              "eos_targets": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 8,
+      "sets": {
+        "new": {
+          "content_nll_sum": 2776.8757038544495,
+          "content_targets": 1232,
+          "content_mean_nll": 2.2539575518299104,
+          "eos_nll_sum": 12.494102217641995,
+          "eos_targets": 40,
+          "eos_mean_nll": 0.3123525554410499,
+          "mean_nll": 2.192900790937179,
+          "examples": [
+            {
+              "id": "g003-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 40.92212331216052,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2968332726207582,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 27.34243605876469,
+              "content_targets": 26,
+              "eos_nll_sum": 0.26752025696441484,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 114.36312457407168,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2930549180530606,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 117.31068066479264,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2889002353484755,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 119.15696356052337,
+              "content_targets": 38,
+              "eos_nll_sum": 0.32461043231811376,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 117.45039804722873,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2908439819529697,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 38.83951360061556,
+              "content_targets": 26,
+              "eos_nll_sum": 0.4005047499770927,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 40.13676747150548,
+              "content_targets": 26,
+              "eos_nll_sum": 0.28339610787838804,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 40.868980723181956,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3976230845375002,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 40.11464001809708,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2898828224092696,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 26.583352442782168,
+              "content_targets": 26,
+              "eos_nll_sum": 0.27619536135210204,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 37.2550941410013,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2869840267529527,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 114.41325109647086,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2924663241143994,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 117.31273908372906,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2888282066009876,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 117.22614872418714,
+              "content_targets": 38,
+              "eos_nll_sum": 0.28414005043151136,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 113.47952061998197,
+              "content_targets": 38,
+              "eos_nll_sum": 0.31908541830802123,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 37.154201612040524,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2880039155757275,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 36.34331150003398,
+              "content_targets": 26,
+              "eos_nll_sum": 0.28753331383096786,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 40.323977083687694,
+              "content_targets": 26,
+              "eos_nll_sum": 0.37771380106663177,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 37.773161815653985,
+              "content_targets": 26,
+              "eos_nll_sum": 0.29358620905771876,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 34.32333938693982,
+              "content_targets": 26,
+              "eos_nll_sum": 0.36503682466113646,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 35.47763547069611,
+              "content_targets": 26,
+              "eos_nll_sum": 0.28174072323063043,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 119.25421753652391,
+              "content_targets": 38,
+              "eos_nll_sum": 0.3837210369095464,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 121.70865559275714,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2986349464171603,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 118.66456481381107,
+              "content_targets": 38,
+              "eos_nll_sum": 0.27646370792342095,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 116.92036923916619,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2918577636059868,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 40.328071336960605,
+              "content_targets": 26,
+              "eos_nll_sum": 0.32426713212110825,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 38.217036759575734,
+              "content_targets": 26,
+              "eos_nll_sum": 0.27937554757873617,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 40.370430666127426,
+              "content_targets": 26,
+              "eos_nll_sum": 0.37225096257984597,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 37.680949202721095,
+              "content_targets": 26,
+              "eos_nll_sum": 0.290050414177142,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 37.95015299431262,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3120635980943252,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 39.88510205218952,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2902692761340838,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 118.05763361407975,
+              "content_targets": 38,
+              "eos_nll_sum": 0.39971427247492614,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 121.82921436827095,
+              "content_targets": 38,
+              "eos_nll_sum": 0.28427010502553834,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 111.94514649937851,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2956828481715263,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 111.80612286850531,
+              "content_targets": 38,
+              "eos_nll_sum": 0.3124431377060852,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 42.00046133771619,
+              "content_targets": 26,
+              "eos_nll_sum": 0.348257257378003,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 37.15937461157348,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3105793658033006,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 41.90492693433606,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3432223889569851,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 37.02191241829764,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3064944195414446,
+              "eos_targets": 1
+            }
+          ]
+        },
+        "old": {
+          "content_nll_sum": 411.21272285622604,
+          "content_targets": 424,
+          "content_mean_nll": 0.9698413274910992,
+          "eos_nll_sum": 4.75503320327943,
+          "eos_targets": 16,
+          "eos_mean_nll": 0.29718957520496436,
+          "mean_nll": 0.9453812637716034,
+          "examples": [
+            {
+              "id": "g003-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 41.66954969565012,
+              "content_targets": 26,
+              "eos_nll_sum": 0.31741565916919584,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 39.303286962524076,
+              "content_targets": 26,
+              "eos_nll_sum": 0.32341986385374644,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 16.82406891638417,
+              "content_targets": 27,
+              "eos_nll_sum": 0.31158457209109575,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 19.081047907308864,
+              "content_targets": 27,
+              "eos_nll_sum": 0.2777060609459994,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 38.074494258977985,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3171897325128794,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 35.8224960949077,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3230156644987878,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 18.22636739419114,
+              "content_targets": 27,
+              "eos_nll_sum": 0.3120265149897543,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 20.688097481418705,
+              "content_targets": 27,
+              "eos_nll_sum": 0.27807829043256993,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 26.880467899169123,
+              "content_targets": 26,
+              "eos_nll_sum": 0.27706774131345013,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 23.478565036317566,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2649152246487661,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 18.751884265292013,
+              "content_targets": 27,
+              "eos_nll_sum": 0.3121616999820249,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 20.855778284937706,
+              "content_targets": 27,
+              "eos_nll_sum": 0.2781936178397326,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 26.535088321486086,
+              "content_targets": 26,
+              "eos_nll_sum": 0.29992037010272493,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 24.61746427500051,
+              "content_targets": 26,
+              "eos_nll_sum": 0.27230611799157434,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 18.943232300633575,
+              "content_targets": 27,
+              "eos_nll_sum": 0.3119737176983596,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 21.46083376202668,
+              "content_targets": 27,
+              "eos_nll_sum": 0.27805835520876865,
+              "eos_targets": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 12,
+      "sets": {
+        "new": {
+          "content_nll_sum": 2716.4818680495846,
+          "content_targets": 1232,
+          "content_mean_nll": 2.204936581209078,
+          "eos_nll_sum": 12.914539973011662,
+          "eos_targets": 40,
+          "eos_mean_nll": 0.32286349932529157,
+          "mean_nll": 2.1457518930995256,
+          "examples": [
+            {
+              "id": "g003-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 40.68653884358512,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3245688617337402,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 28.552517617727396,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2798460637549562,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 110.95505503038194,
+              "content_targets": 38,
+              "eos_nll_sum": 0.295975409292053,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 113.75432882004934,
+              "content_targets": 38,
+              "eos_nll_sum": 0.3016607312860238,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 115.19908159017491,
+              "content_targets": 38,
+              "eos_nll_sum": 0.33223278324754424,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 114.17124061997612,
+              "content_targets": 38,
+              "eos_nll_sum": 0.30039019993022226,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 39.14709090510394,
+              "content_targets": 26,
+              "eos_nll_sum": 0.39675218759717723,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 39.881365891909304,
+              "content_targets": 26,
+              "eos_nll_sum": 0.29752119195183113,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 40.34632523431541,
+              "content_targets": 26,
+              "eos_nll_sum": 0.4095039378311692,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 39.54507922261561,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3044233577949383,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 27.571601628195275,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2776273990796601,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 37.32098788858811,
+              "content_targets": 26,
+              "eos_nll_sum": 0.298298790325447,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 111.01401483877797,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2954899203962447,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 113.75534854058351,
+              "content_targets": 38,
+              "eos_nll_sum": 0.3016868429122173,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 114.11619843384614,
+              "content_targets": 38,
+              "eos_nll_sum": 0.28913393331931364,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 110.90202838835718,
+              "content_targets": 38,
+              "eos_nll_sum": 0.3282798853110601,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 36.80675817147501,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3138866312875866,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 36.233598350012656,
+              "content_targets": 26,
+              "eos_nll_sum": 0.29912231957955965,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 39.340618011812595,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3916021069172154,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 37.06048447753059,
+              "content_targets": 26,
+              "eos_nll_sum": 0.30704138287537813,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 34.36965684068106,
+              "content_targets": 26,
+              "eos_nll_sum": 0.36262231282828755,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 35.97705196304673,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2987953384534618,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 115.67770945141493,
+              "content_targets": 38,
+              "eos_nll_sum": 0.3701184460487316,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 117.84733532373016,
+              "content_targets": 38,
+              "eos_nll_sum": 0.3052018036877838,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 115.18888441453774,
+              "content_targets": 38,
+              "eos_nll_sum": 0.28898038501891216,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 113.90349462142544,
+              "content_targets": 38,
+              "eos_nll_sum": 0.30013947101667343,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 39.785591374221404,
+              "content_targets": 26,
+              "eos_nll_sum": 0.35051852761912017,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 37.69452397267018,
+              "content_targets": 26,
+              "eos_nll_sum": 0.30000544847231353,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 39.56637824726519,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3864968577051065,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 37.173371073528955,
+              "content_targets": 26,
+              "eos_nll_sum": 0.30378785179606727,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-complete-a",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 38.40351663569593,
+              "content_targets": 26,
+              "eos_nll_sum": 0.31194467567595496,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-complete-b",
+              "task": "sum",
+              "case": "complete",
+              "content_nll_sum": 39.265060424664654,
+              "content_targets": 26,
+              "eos_nll_sum": 0.29868212228871394,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-missing-a",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 113.86486614643515,
+              "content_targets": 38,
+              "eos_nll_sum": 0.4123363350401528,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-missing-b",
+              "task": "sum",
+              "case": "missing",
+              "content_nll_sum": 117.5276749810981,
+              "content_targets": 38,
+              "eos_nll_sum": 0.2939786790322537,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-conflict-a",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 108.86674317440556,
+              "content_targets": 38,
+              "eos_nll_sum": 0.32272364606874643,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-conflict-b",
+              "task": "sum",
+              "case": "conflict",
+              "content_nll_sum": 109.22235499942371,
+              "content_targets": 38,
+              "eos_nll_sum": 0.3241657549427522,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-same_duplicate-a",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 41.035720812992494,
+              "content_targets": 26,
+              "eos_nll_sum": 0.35248836355748925,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-same_duplicate-b",
+              "task": "sum",
+              "case": "same_duplicate",
+              "content_nll_sum": 36.95830595403863,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3212811301533443,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-irrelevant_conflict-a",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 40.94407726990295,
+              "content_targets": 26,
+              "eos_nll_sum": 0.34777588792564756,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-sum-irrelevant_conflict-b",
+              "task": "sum",
+              "case": "irrelevant_conflict",
+              "content_nll_sum": 36.84928786338754,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3174529992568108,
+              "eos_targets": 1
+            }
+          ]
+        },
+        "old": {
+          "content_nll_sum": 425.03807678390143,
+          "content_targets": 424,
+          "content_mean_nll": 1.0024482943016544,
+          "eos_nll_sum": 5.0117665440598955,
+          "eos_targets": 16,
+          "eos_mean_nll": 0.31323540900374347,
+          "mean_nll": 0.9773860075635484,
+          "examples": [
+            {
+              "id": "g003-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 41.61445309585752,
+              "content_targets": 26,
+              "eos_nll_sum": 0.33121853224595527,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 39.65991103374889,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3355819450826462,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 17.974949355188254,
+              "content_targets": 27,
+              "eos_nll_sum": 0.34346919555358124,
+              "eos_targets": 1
+            },
+            {
+              "id": "g003-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 20.101723358049107,
+              "content_targets": 27,
+              "eos_nll_sum": 0.2928812862098115,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 38.02172948668865,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3310931649782379,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 36.14944877678896,
+              "content_targets": 26,
+              "eos_nll_sum": 0.33515431660074274,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 19.467109119927162,
+              "content_targets": 27,
+              "eos_nll_sum": 0.34392273444322663,
+              "eos_targets": 1
+            },
+            {
+              "id": "g022-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 21.856806583303268,
+              "content_targets": 27,
+              "eos_nll_sum": 0.29315753022702423,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 28.110417747792944,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2782354758818706,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 24.691065347585237,
+              "content_targets": 26,
+              "eos_nll_sum": 0.2676514946067798,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 20.058295194449368,
+              "content_targets": 27,
+              "eos_nll_sum": 0.34405556375219654,
+              "eos_targets": 1
+            },
+            {
+              "id": "g026-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 22.126973691139806,
+              "content_targets": 27,
+              "eos_nll_sum": 0.2932218881720264,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-lookup-complete-a",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 27.24409157058487,
+              "content_targets": 26,
+              "eos_nll_sum": 0.3012698876652244,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-lookup-complete-b",
+              "task": "lookup",
+              "case": "complete",
+              "content_nll_sum": 25.10756741491319,
+              "content_targets": 26,
+              "eos_nll_sum": 0.28388323199052307,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-copy-complete-a",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 20.165748067592833,
+              "content_targets": 27,
+              "eos_nll_sum": 0.34385530137739173,
+              "eos_targets": 1
+            },
+            {
+              "id": "g042-copy-complete-b",
+              "task": "copy",
+              "case": "complete",
+              "content_nll_sum": 22.68778694029138,
+              "content_targets": 27,
+              "eos_nll_sum": 0.2931149952726571,
+              "eos_targets": 1
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "new_stage_not_resume_of_base": true,
+  "nonzero_B_entries": 2304
+}

@@ -1,0 +1,148 @@
+{
+  "schema": "lab122-cpu-identity-v1",
+  "method": "lora",
+  "seed": 17081,
+  "base_sha256": "da3685ed9f4a9119592ac5b4690fe91e3820767f91d9f6165db6b4c3998ba11d",
+  "cpu_plan": {
+    "model": {
+      "layers": 2,
+      "width": 32,
+      "heads": 4,
+      "context": 512,
+      "vocab": 259
+    },
+    "expected_unique_parameters": 50144,
+    "dtype": "float32",
+    "base_seed": 1708001,
+    "base_old_task_updates": 64,
+    "base_batch": 8,
+    "seeds": [
+      17081,
+      17082,
+      17083
+    ],
+    "adaptation_updates": 12,
+    "batch": 8,
+    "full_lr": 0.001,
+    "lora_lr": 0.003,
+    "lora": {
+      "rank": 4,
+      "alpha": 8,
+      "dropout": 0.0,
+      "bias": "none",
+      "targets": [
+        "qkv",
+        "attention_output",
+        "expand",
+        "contract"
+      ],
+      "expected_trainable_parameters": 4096
+    },
+    "selection": "fixed final step 12, no search",
+    "observe_steps": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "resume_check": {
+      "method": "full",
+      "seed": 17081,
+      "prefix": 5,
+      "tail": 7
+    },
+    "planned_total_optimizer_updates_including_base_and_resume": 148,
+    "max_new_tokens": 64,
+    "normal_end_id": 257,
+    "scope": "original byte-decoder engineering only, not an estimate of Qwen effects"
+  },
+  "execution": {
+    "schema": "lab122-cpu-execution-contract-v1",
+    "date": "2026-10-21",
+    "status_at_freeze": "before_any_cpu_model_execution",
+    "parent_contract": "contract-v1.json",
+    "prepared_manifest_sha256": "d6590eafbeb5a11cd8033ec93cd7d3c6b3e60d897e7043ebff11260261e24163",
+    "dtype": "float32",
+    "threads": 1,
+    "deterministic_algorithms": true,
+    "base_learning_rate": 0.003,
+    "optimizer": {
+      "name": "AdamW",
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.01,
+      "parameter_groups": "one group containing every trainable parameter",
+      "foreach": false,
+      "fused": false,
+      "clip_grad_norm": 1.0
+    },
+    "schedule": "constant",
+    "shuffle_seed_offset": 100003,
+    "lora_init_seed_offset": 200003,
+    "sampler": "independent torch.Generator, shuffled full permutations, continue cursor across updates and epochs",
+    "batch_padding": "right input PAD258; labels -100; causal model only; no packing or truncation",
+    "loss": "summed assistant-byte and EOS cross entropy divided by actual supervised targets in the entire update",
+    "base_validation_steps": [
+      0,
+      16,
+      32,
+      48,
+      64
+    ],
+    "adaptation_validation_steps": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "trajectory_observation": "teacher-forced NLL only, separate content and EOS, no selection",
+    "base_checkpoint_steps": [
+      0,
+      64
+    ],
+    "first_full_seed_extra_checkpoints": [
+      5,
+      6
+    ],
+    "adaptation_selection": "fixed final step 12 for all methods and seeds",
+    "generation_plan": {
+      "when": "after all six adaptation runs and recovery audit, freeze seven checkpoint identities before final scoring",
+      "sets": [
+        "cpu-new-validation",
+        "cpu-old-validation",
+        "cpu-new-confirmation",
+        "cpu-old-confirmation",
+        "cpu-old-train"
+      ],
+      "old_train_role": "memorization probe distinct from old-domain validation/confirmation",
+      "batch": 8,
+      "max_new_tokens": 64,
+      "decode": "argmax across all259 logits; tie uses first ID; only EOS257 stops",
+      "special_tokens_in_output": "keep IDs; BOS256/PAD258 are invalid output, never silently removed",
+      "over_context": "stop and record context_limit rather than crop or change position policy"
+    },
+    "planned_optimizer_updates": 148,
+    "preflight_optimizer_updates": 0,
+    "preflight_backward_operations": "recorded separately by checks; no optimizer.step",
+    "resume_guarantee": "saved completed-update boundary, same code/data/config/environment; not arbitrary interruption inside backward or disk writes",
+    "confirmation_is_not_hidden_from_author": true,
+    "public_qwen_model_execution": false
+  },
+  "sources": {
+    "cpu_train_v1.py": "e0ad02a882da38ad8246c469976d5ecc68885443da22057d7f500b3ea2004d39",
+    "cpu_model_v1.py": "7e41bead9b495047570b4fc25c60e8e0a73a5fffb24d44f4f36c531a21c8f7bb",
+    "task_v1.py": "dcf8f039554f1744cd6066d0806c7f8773bd5bb9c0a643b25a8cf48366a9e138",
+    "contract-v1.json": "c99e253a155be4a37e340dee8743f7e75518d5899ce89d35ff343ffeb480edc2",
+    "cpu-contract-v1.json": "f6d50024964ce4c486853e37c9a0617e5e4ce947d03246b870afbe1fafed0f6a",
+    "source-lock-v1.json": "4a2e0b1ac5be355b43ed8e86ead921cd315a58d466e64d3cc44001e5f7d690b0"
+  },
+  "original_decoder_sha256": "bdd651397a9c2b5b78d2404f6c97a1c564b1e19f6aec8c39c8ffb1d344146dda",
+  "python": "3.13.7",
+  "torch": "2.9.1+cpu",
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 1
+}

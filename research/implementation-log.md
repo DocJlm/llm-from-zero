@@ -3303,3 +3303,11 @@ fc0f08取得固定TinyStories/nanoGPT元数据和指定源，268f33/7747b6及a37
 0dd2ce十方法+prepare/independent/已有目录拒绝0/0/0/1，0222e5读10 tests/OK、两空stderr、1680唯一提示、80/20/20父组及CPU12/4/4、最大输入469；manifest d6590eafbeb5a11cd8033ec93cd7d3c6b3e60d897e7043ebff11260261e24163。808b40六错误副本拒绝（五份重算文件哈希）、临时目录安全清理、原件不变；参数/数组下限核算不是模型加载或显存实测。a33b79旧独立审计实际漏小数参考/交换ID，旧源码aa6a6601保存。仅修audit逐行身份/类型规范比较，c0f25e两探针均拒绝，2fafe5原数据v2重建结果同旧；合同/生产源/数据未改，不伪称六旧探针已在新版本重跑。
 
 4e2ed1完整task/prepare与设计后半、c7bd81完整audit/README/首组14题作者回读；未人工通读全部1680题。直接实现CPU基座64+两方法三seed72+5/7恢复12共148计划更新，源冻结后真实执行，再公开tokenizer/单多GPU/选模确认/资源入口与完整1708候选、互动、读者包、正式验收。不重跑本轮已通过数据或Lab121旧矩阵。正式260+7，无占位；本轮无build/browser/代理/依赖/模型加载训练/预训练权重/GPU/费用/公开站，所有命令终止。全目标active，其他项目/家族/原文/Datawhale/完整公开保持，B听核分项和Inter/大chunk另核，历史/前缀/追加/旧1607不变，持续私有push。
+
+## 2026-10-21 — Lab122固定CPU基座、全量/LoRA三seed及恢复/生成
+
+父26f7c360，上一轮/本轮progress。bf264c干净断点、e35e75核Python3.13.7/Torch2.9.1+cpu；补充CPU合同先固定，原数据/contract不改。49992d启动，ef05bc矩阵终止：六前置检查（零optimizer、四构造backward），base64+full/lora三seed各12+prefix5+resume7共148实际更新/1184样例/35312目标，13checkpoint。LoRA4096训练参数、基座50144冻结、各B2304非零；paired种子行序列/目标相同。c185a1审计、49279c读stdout/空stderr：完整5/6/12状态/下一批相同，九拒绝；14独立FP64权重算式最大logit2.066e-6/NLL和2.227e-6，小于先冻2e-5。
+
+9c1e2b四假模型检查/唯一七模型固定生成，2fefbc终止；1120回答50565步/8787批greedyforward，另1120例140批NLL，无过滤/修复/重采。七份新旧验证与确认严格正确全0，NLL新降旧升不作能力改善；新任务全未结束/格式错，拒答分项零不等于会拒答。旧训练复制base2，full均丢2，LoRA各保1丢1，其中17081/83另得1；旧验证确认基座0所以保持率null。ec13a4全摘要/四格及原错误字符串实读。73c24d/2abaef全1120原ID独立评分/计数与42步骤独立argmax/概率通过，最大logp4.966e-7，已有目录拒绝退出1，原权重不变。
+
+279f06/4ce6ae完整训练与adapter作者读回，e08a89完整生成源；f8efbc CPU-README8786B/SHAa755da9e7650f6f42a631e4ada594f9387807b47eaa63a6b849ce3f688112570全读。main README更新并留旧版；训练初报pending不改，closure汇集实际审计/生成。无新论文/Datawhale全文、代理/依赖/公开权重或tokenizer下载/GPU/DDP/费用/公开站、无build/browser，命令均终止。直接固定Qwen完整单多GPU/模板/共享参数/分母/恢复/选模确认/资源设计，再完整1708正文/互动/读者包/站点验收；不要重跑CPU或Lab121矩阵。正式260+7，其他全目标与B分项听核/Inter/大chunk/历史前缀追加及旧1607保持，持续私有push，Goal active。
