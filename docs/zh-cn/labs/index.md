@@ -31,4 +31,6 @@ outline: false
 
 用[四种条件与随机状态练习](./controlled-comparisons)，核对权重、组合差异和实际取数记录。
 
+用[失败证据笔记练习](./failure-evidence)，分开保存观察、解释与下一项检查的结果分支。
+
 <ContentDirectory kind="lab" />

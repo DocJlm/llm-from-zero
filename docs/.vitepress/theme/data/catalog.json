@@ -4170,6 +4170,53 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/118-controlled-comparisons/README.md"
   },
   {
+    "id": "lab-failure-evidence",
+    "title": "给没有达到预期的实验写证据笔记",
+    "description": "区分三份历史记录与五组作者假设，亲手比较零差异检验和等效检验，再为自己的研究安排一项能区分解释的检查。",
+    "kind": "lab",
+    "part": "独立研究实验",
+    "order": 133,
+    "prerequisites": [
+      {
+        "id": "course-learning-from-failed-experiments",
+        "title": "实验没有达到预期，下一步查什么",
+        "link": "/zh-cn/course/17-independent-research/learning-from-failed-experiments"
+      }
+    ],
+    "related": [
+      "course-designing-controlled-comparisons",
+      "course-comparing-uncertain-scores",
+      "lab-controlled-comparisons"
+    ],
+    "goals": [
+      "将存档观察、作者解释和没有证明的结论分开记录",
+      "手算两种区间，解释四种检验组合和相反方向",
+      "保存输入与程序身份，不覆盖原失败或结果",
+      "为下一项检查写出不同结果分支"
+    ],
+    "code": "labs/119-failure-evidence/README.md",
+    "sources": [
+      {
+        "title": "Lakens — Equivalence Tests",
+        "url": "https://pure.tue.nl/ws/portalfiles/portal/80918653/lakeequi2017.pdf",
+        "version": "2017；采用双单侧等效检验的逻辑，当前程序使用已知标准误的正态教学模型"
+      },
+      {
+        "title": "Python statistics — NormalDist",
+        "url": "https://docs.python.org/3.13/library/statistics.html#statistics.NormalDist",
+        "version": "3.13分支文档；只采用分布与分位函数定义，不自动判断真实数据假设"
+      },
+      {
+        "title": "本书历史案例定位",
+        "url": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/119-failure-evidence/archived-cases-v1.json",
+        "version": "三份旧观察、六项原件身份；没有重跑历史模型实验"
+      }
+    ],
+    "slug": "labs/failure-evidence",
+    "link": "/zh-cn/labs/failure-evidence",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/119-failure-evidence/README.md"
+  },
+  {
     "id": "course-files-paths-terminal",
     "title": "文件、路径与终端：让电脑找到你的东西",
     "description": "从建立一个学习文件夹开始，区分文件名、路径与当前目录，学会在 Windows、macOS 或 Linux 终端中查看和进入文件夹。",
@@ -10923,6 +10970,7 @@
       }
     ],
     "related": [
+      "course-learning-from-failed-experiments",
       "course-designing-controlled-comparisons",
       "course-checking-model-judges",
       "course-designing-task-evaluation",
@@ -14753,6 +14801,7 @@
       }
     ],
     "related": [
+      "course-learning-from-failed-experiments",
       "lab-controlled-comparisons",
       "course-formulating-research-questions",
       "course-observing-and-intervening",
@@ -14798,5 +14847,66 @@
     "slug": "course/17-independent-research/designing-controlled-comparisons",
     "link": "/zh-cn/course/17-independent-research/designing-controlled-comparisons",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/118-controlled-comparisons/README.md"
+  },
+  {
+    "id": "course-learning-from-failed-experiments",
+    "title": "实验没有达到预期，下一步查什么",
+    "description": "从保存检查失败、身份校验遗漏和无辨别力的输入出发，区分执行问题、测量问题、不确定和小效应，再用明确假设的区间说明怎样选择下一项检查。",
+    "kind": "course",
+    "part": "第十七编 · 独立研究与综合项目",
+    "order": 1705,
+    "prerequisites": [
+      {
+        "id": "course-designing-controlled-comparisons",
+        "title": "怎样把对照、消融和随机性放进同一项研究",
+        "link": "/zh-cn/course/17-independent-research/designing-controlled-comparisons"
+      },
+      {
+        "id": "course-comparing-uncertain-scores",
+        "title": "小幅领先值得相信吗",
+        "link": "/zh-cn/course/14-evaluation-reliability/comparing-uncertain-scores"
+      }
+    ],
+    "related": [
+      "lab-failure-evidence",
+      "course-reproducing-a-specific-claim",
+      "course-direct-preference-optimization",
+      "course-ppo-clipping",
+      "course-formulating-research-questions"
+    ],
+    "goals": [
+      "将没有达到预期拆成执行、操作、测量、精度与适用条件上的不同问题",
+      "根据真实存档定位失败阶段，不把外层成功或已有文件当成整项研究成功",
+      "解释没有拒绝零差异与支持实际等效的区别",
+      "在已知标准误的正态教学模型中推导双单侧检验及其区间关系",
+      "为下一项检查写出能够区分候选解释的结果分支",
+      "保留原失败、修改和研究边界，写出当前证据支持的有限结论"
+    ],
+    "code": "labs/119-failure-evidence/README.md",
+    "sources": [
+      {
+        "title": "Equivalence Tests — A Practical Primer for t Tests, Correlations, and Meta-Analyses",
+        "url": "https://pure.tue.nl/ws/portalfiles/portal/80918653/lakeequi2017.pdf",
+        "version": "Lakens2017，期刊355—362页；采用355—357及359—360页中的TOST逻辑、门槛和操作化限制，不照搬相关/Meta分析公式或样本量建议"
+      },
+      {
+        "title": "Improving Reproducibility in Machine Learning Research",
+        "url": "https://jmlr.org/papers/v22/20-303.html",
+        "version": "Pineau等JMLR2021；本章重读p7/p10，采用代码可能重复错误与复现报告需要区分方法、结果、主张的提醒"
+      },
+      {
+        "title": "Python statistics — NormalDist",
+        "url": "https://docs.python.org/3.13/library/statistics.html#statistics.NormalDist",
+        "version": "2026-10-20的3.13分支文档；采用正态分布与分位函数定义，教学程序不从真实数据自动推定正态或已知标准误"
+      },
+      {
+        "title": "本书保留的失败与辨别力检查记录",
+        "url": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/119-failure-evidence/archived-cases-v1.json",
+        "version": "三项既有记录的定位和SHA，以及分开的作者解释；原模型/旧实验没有在本章重跑"
+      }
+    ],
+    "slug": "course/17-independent-research/learning-from-failed-experiments",
+    "link": "/zh-cn/course/17-independent-research/learning-from-failed-experiments",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/119-failure-evidence/README.md"
   }
 ]

@@ -23,4 +23,6 @@ outline: false
 
 再把[对照、消融和随机性放进同一设计](./17-independent-research/designing-controlled-comparisons)，让每个差值都有明确的比较条件。
 
+遇到没有达到预期的结果时，接着[定位证据停在哪一步](./17-independent-research/learning-from-failed-experiments)，区分执行问题、测量不足和结论精度。
+
 <ContentDirectory kind="course" />

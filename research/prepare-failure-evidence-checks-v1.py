@@ -1,0 +1,20 @@
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+def save(name,text):
+    with (ROOT/name).open('x',encoding='utf-8') as f:f.write(text)
+s=(ROOT/'research/check-controlled-comparisons-formal-v1.mjs').read_text(encoding='utf-8')
+s=s.replace('controlled-comparisons','failure-evidence').replace('designing-failure-evidence','learning-from-failed-experiments').replace('ControlledComparisonLab','FailureEvidenceLab')
+s=s.replace('(?:factorial|rng)','(?:archive|intervals)').replace("['factorial','rng']","['archive','intervals']")
+s=s.replace('pages.length,261','pages.length,263').replace('[1,8,33]','[1,8,34]').replace('formulas.length,30','formulas.length,27')
+s=s.replace('data.order,1704','data.order,1705').replace('data.order,132','data.order,133').replace('formal1704/Lab118 syntax, 30 strict formulas','formal1705/Lab119 syntax, 27 strict formulas').replace('site_content:254','site_content:256')
+s=s.replace("['course-reproducing-a-specific-claim','course-comparing-uncertain-scores','course-observing-and-intervening']","['course-designing-controlled-comparisons','course-comparing-uncertain-scores']")
+save('research/check-failure-evidence-formal-v1.mjs',s)
+s=(ROOT/'research/check-controlled-comparisons-package-v1.py').read_text(encoding='utf-8')
+s=s.replace('controlled-comparisons','failure-evidence').replace('118-','119-').replace('lab118-','lab119-').replace('compare_v1.py','interpret_v1.py').replace('author-table-v1.json','normal-scenarios-v1.json')
+s=s.replace("['schema','scope','question','parent','rng','source','model_executed','training_executed','confidence_interval']","['schema','input_provenance','assumption','unit','cases','sources','observations_collected','model_executed','archived_experiments_rerun']")
+s=s.replace("'author_scores':32,'rng_paths':4","'conditional_scenarios':5,'archived_experiments_rerun':False")
+save('research/check-failure-evidence-package-v1.py',s)
+s=(ROOT/'research/run-controlled-comparisons-build-v1.py').read_text(encoding='utf-8')
+s=s.replace('controlled-comparisons','failure-evidence').replace('designing-failure-evidence','learning-from-failed-experiments').replace('ControlledComparisonLab','FailureEvidenceLab')
+save('research/run-failure-evidence-build-v1.py',s)
+print('Created three bounded validators; no prior result overwritten.')

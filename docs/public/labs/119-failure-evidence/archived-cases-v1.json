@@ -1,0 +1,120 @@
+{
+  "schema": "failure-evidence-archived-cases-v1",
+  "scope": "selected prior records with explicit author interpretation; no rerun or automated scientific verdict",
+  "cases": [
+    {
+      "id": "saved_check_path",
+      "origin": "archived_project_observation",
+      "evidence": [
+        {
+          "path": "research/reading/ppo-course-saved-verification-path-failure.md",
+          "bytes": 1816,
+          "sha256": "bac69d4ec6934f3b5b05f84b20f38ecdb330e0e204a3d76e011c18cd9b54a936",
+          "location": "complete archival note; traceback excerpt and outer shell status"
+        }
+      ],
+      "observed": {
+        "python_exception": "ValueError",
+        "failure_stage": "storage path identity after numerical verification",
+        "outer_shell_exit_zero_reported": true
+      },
+      "author_interpretation": "保存验证入口的相对/绝对路径不一致，不能据此否定已经完成的clip数值检查，也不能把外层0当Python成功。",
+      "next_discriminating_check": "先用绝对路径核同一份原字节；读回入口另修，不重跑训练制造新结果。",
+      "not_proved": [
+        "PPO mathematics failed",
+        "the original report is invalid",
+        "a model training result improved"
+      ]
+    },
+    {
+      "id": "fixture_identity_blind",
+      "origin": "archived_project_observation",
+      "evidence": [
+        {
+          "path": "research/dpo-lab-identity-regression.json",
+          "bytes": 137,
+          "sha256": "f281b9c90f08f5b67ad4bbf3c067dd0a7e9f679aef76a0daab03df15c38ca82d",
+          "location": "entire two-field regression report"
+        },
+        {
+          "path": "research/reading/dpo-lab-failures.md",
+          "bytes": 2128,
+          "sha256": "c73809e8571979e9468bb836dad7a4ed09098cf76a6ce02cd9df178b88d45499",
+          "location": "memory-fixture identity failure and repair paragraphs"
+        },
+        {
+          "path": "research/dpo-lab-before-identity-fix.py",
+          "bytes": 20957,
+          "sha256": "f070d701be2b3d450042ecc60ad0dbcfd94c2d6ebfbb7887f7f0f927559c7a27",
+          "location": "identity function"
+        },
+        {
+          "path": "labs/55-dpo/dpo.py",
+          "bytes": 21129,
+          "sha256": "c49c8842bf9ec33cb0745fb3fcde722e114f819dfa657d07543604fc365a3637",
+          "location": "identity function"
+        }
+      ],
+      "observed": {
+        "before_fix_identity_equal_despite_changed_label": true,
+        "scope": "static identity regression, no changed-data model training"
+      },
+      "author_interpretation": "原身份绑定磁盘fixture和部分字段，漏掉传入内存fixture的完整身份；身份相同不等于标签没有改变。",
+      "next_discriminating_check": "让只改一个标签的副本进入身份函数，要求身份不同，并检查保存身份不会随外部字典继续变动。",
+      "not_proved": [
+        "a changed-label training run occurred",
+        "DPO has no benefit",
+        "adding a hash proves data are scientifically appropriate"
+      ]
+    },
+    {
+      "id": "zero_increment_control",
+      "origin": "archived_real_cpu_linear_observation_with_authored_wrong_references",
+      "evidence": [
+        {
+          "path": "labs/117-replication-target/results/reference-v1/execution/report.json",
+          "bytes": 190201,
+          "sha256": "6270c52b252ec362ece0b450ffd5be94df5a252634e07ff337b1dae00462e950",
+          "location": "four specified sensitivity-control pointers"
+        }
+      ],
+      "observed": [
+        {
+          "pointer": "/cases/1/sensitivity_controls/0",
+          "zero_b": false,
+          "reference_variant": "missing",
+          "passed": false,
+          "max_abs_error": 0.1170000000000001
+        },
+        {
+          "pointer": "/cases/1/sensitivity_controls/1",
+          "zero_b": false,
+          "reference_variant": "double",
+          "passed": false,
+          "max_abs_error": 0.351
+        },
+        {
+          "pointer": "/cases/8/sensitivity_controls/0",
+          "zero_b": true,
+          "reference_variant": "missing",
+          "passed": true,
+          "max_abs_error": 2.220446049250313e-16
+        },
+        {
+          "pointer": "/cases/8/sensitivity_controls/1",
+          "zero_b": true,
+          "reference_variant": "double",
+          "passed": true,
+          "max_abs_error": 2.220446049250313e-16
+        }
+      ],
+      "author_interpretation": "零B使增量消失，两种故意错误参考仍通过；非零B区分了它们。这说明零增量检查辨别力不足，不是上游源码被改坏。",
+      "next_discriminating_check": "先确认输入确实触发待检分支，再决定是否需要扩大运行；旧非零检查已经完成，不要求重跑。",
+      "not_proved": [
+        "upstream implementation is incorrect",
+        "all LoRA inputs were verified",
+        "model training quality improved"
+      ]
+    }
+  ]
+}
