@@ -1,0 +1,19 @@
+{
+  "schema": "small-lm-generation-plan-v1",
+  "purpose": "save every engineering output from the two already fixed CPU checkpoints; not a language-quality or deduplication-effect estimate",
+  "fixed_before_generation_outputs": true,
+  "temperature": 1.0,
+  "max_new_tokens": 32,
+  "token_policy": "sample byte IDs 0..255 or EOS257; suppress BOS256 and PAD258; EOS stops, otherwise stop after max_new_tokens sampling steps",
+  "context_policy": "keep last model.context token IDs; learned absolute positions restart from zero for each cropped forward",
+  "display_policy": "preserve raw byte file and hex; attempt strict UTF8, label replacement preview separately if invalid",
+  "prompts": [
+    {"id": "empty", "text": "", "sampling_seed": 1701},
+    {"id": "tea", "text": "清晨，阿宁", "sampling_seed": 1702},
+    {"id": "rain", "text": "窗外的雨", "sampling_seed": 1703},
+    {"id": "long-note", "text": "先记录材料的来源，再把每一步观察分别保存。接下来，", "sampling_seed": 1704}
+  ],
+  "conditions": ["retain", "dedup"],
+  "checkpoint_selection": "the already archived final12 CPU checkpoint of each condition, without choosing new checkpoints after reading samples",
+  "comparison_boundary": "same prompts and seed labels do not mean samples represent a controlled estimate of quality; outputs are all retained"
+}

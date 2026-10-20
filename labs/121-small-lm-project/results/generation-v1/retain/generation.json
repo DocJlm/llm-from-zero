@@ -1,0 +1,147 @@
+{
+  "schema": "small-lm-generation-run-v1",
+  "checkpoint_sha256": "1fedfb9a0b2e81d8d361932f814acdf53a5a5b8516b58cb159bd85c5e3f0ab26",
+  "checkpoint_identity": {
+    "schema": "small-lm-run-identity-v1",
+    "prepared_manifest_sha256": "f3b7fe1047af8dae67f0858385d2f6d6922b88e63ed5e7f26f4bacfa1d88765f",
+    "profiles_sha256": "a6a77cbfd66f3332c547b651b51af9faef012f97bdc0ccce0827cb1b7e279720",
+    "contract_sha256": "786b38a62261b05a1d8747a247d5b8f18f673ef19d5952938542e5a2e269a192",
+    "sources": {
+      "train_v1.py": "aa678e7e484b5aa72234726ec6eff1cc09253f53265a3e36b721c9a41ffbdf42",
+      "model_v1.py": "bdd651397a9c2b5b78d2404f6c97a1c564b1e19f6aec8c39c8ffb1d344146dda",
+      "prepare_v1.py": "2d1a31a64fe77538e0b89c21830364c9cc4bd5622840f2f8fe5699c462503b8d"
+    },
+    "profile_name": "cpu_mechanism",
+    "profile": {
+      "purpose": "bounded engineering verification, not research-quality estimate",
+      "layers": 2,
+      "width": 32,
+      "heads": 4,
+      "context": 32,
+      "world_size": 1,
+      "micro_batch_per_rank": 4,
+      "accumulation": 1,
+      "targets_per_update": 128,
+      "updates": 12,
+      "target_presentations": 1536,
+      "precision": "float32",
+      "threads": 1,
+      "warmup_updates": 2,
+      "minimum_lr": 3e-05,
+      "validation_interval": 4,
+      "checkpoint_interval": 4
+    },
+    "optimizer": {
+      "kind": "AdamW",
+      "learning_rate": 0.0003,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.1,
+      "decay_policy": "matrix_parameters_only",
+      "clip_grad_norm": 1.0,
+      "foreach": false,
+      "fused": false
+    },
+    "architecture": {
+      "kind": "causal_decoder",
+      "normalization": "pre_layer_norm",
+      "layer_norm_eps": 1e-05,
+      "activation": "GELU_exact",
+      "position": "learned_absolute",
+      "ffn_multiplier": 4,
+      "block_bias": true,
+      "output_projection_bias": false,
+      "tied_input_output_embeddings": true,
+      "dropout": 0.0,
+      "weight_init_std": 0.02
+    },
+    "condition": "retain",
+    "seed": 17,
+    "python": "3.13.7",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "threads": 1,
+    "deterministic_algorithms": true
+  },
+  "completed_updates": 12,
+  "plan_sha256": "484213a2a18fa6f3dbd8cc1b183ae8032d3e6d25244fbc41a01655a53652bb95",
+  "sources": {
+    "generate_v1.py": "001174c9f34fff787df03beb45df0cbea3ea30299f6bdc7b2dcc6329ae9d551a",
+    "model_v1.py": "bdd651397a9c2b5b78d2404f6c97a1c564b1e19f6aec8c39c8ffb1d344146dda",
+    "train_v1.py": "aa678e7e484b5aa72234726ec6eff1cc09253f53265a3e36b721c9a41ffbdf42",
+    "prepare_v1.py": "2d1a31a64fe77538e0b89c21830364c9cc4bd5622840f2f8fe5699c462503b8d"
+  },
+  "samples": [
+    {
+      "id": "empty",
+      "generated_byte_count": 32,
+      "stop_reason": "step_budget",
+      "raw_sha256": "1e145b37607b127f6f20e614c8eb08a76d43c01008d3da7c53d0f41b6886a30c",
+      "utf8": {
+        "valid_utf8": false,
+        "strict_text": null,
+        "replacement_preview": ";\u000e6\u0019j;_p���Po\u0006J�d\u0011�\u0018�K�Yh\b0r�t\u0015",
+        "decode_error": {
+          "start": 8,
+          "end": 9,
+          "reason": "invalid start byte"
+        }
+      }
+    },
+    {
+      "id": "tea",
+      "generated_byte_count": 32,
+      "stop_reason": "step_budget",
+      "raw_sha256": "e79e98320e84feecbcc6ba9d5024b7590d1b89ea7978bc75960f835ca98aedff",
+      "utf8": {
+        "valid_utf8": false,
+        "strict_text": null,
+        "replacement_preview": "�'*\u0013S%�ɵ�2tD�\u0017�Y\u0019@'��\fO\u001c������",
+        "decode_error": {
+          "start": 0,
+          "end": 1,
+          "reason": "invalid continuation byte"
+        }
+      }
+    },
+    {
+      "id": "rain",
+      "generated_byte_count": 32,
+      "stop_reason": "step_budget",
+      "raw_sha256": "d1ac97dec9e68671e8d6517e8d061e97dbf584011fb583373b99131683dcb185",
+      "utf8": {
+        "valid_utf8": false,
+        "strict_text": null,
+        "replacement_preview": "��H^�M��T�8����9��^EY��mܐ�\\�c�",
+        "decode_error": {
+          "start": 0,
+          "end": 1,
+          "reason": "invalid start byte"
+        }
+      }
+    },
+    {
+      "id": "long-note",
+      "generated_byte_count": 32,
+      "stop_reason": "step_budget",
+      "raw_sha256": "7ff6603279134831112b31e64d62f0cf040a8d319459a0d23fde16db9798080c",
+      "utf8": {
+        "valid_utf8": false,
+        "strict_text": null,
+        "replacement_preview": "C{�o��vȒ\u001b�9�,�IPY:\u0016h�7���ɠ�H$",
+        "decode_error": {
+          "start": 2,
+          "end": 3,
+          "reason": "invalid start byte"
+        }
+      }
+    }
+  ],
+  "all_planned_prompts_saved": true,
+  "model_optimized": false,
+  "GPU_used": false,
+  "scientific_effect_claim": false
+}
