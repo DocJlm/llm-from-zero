@@ -1,0 +1,20 @@
+{
+  "schema": "small-lm-research-profiles-v1",
+  "state": "training_implementation_pending",
+  "tokenizer": {"kind":"fixed_utf8_bytes","vocab_size":259,"bos":256,"eos":257,"pad":258},
+  "architecture": {"kind":"causal_decoder","normalization":"pre_layer_norm","layer_norm_eps":0.00001,"activation":"GELU_exact","position":"learned_absolute","ffn_multiplier":4,"block_bias":true,"output_projection_bias":false,"tied_input_output_embeddings":true,"dropout":0.0,"weight_init_std":0.02},
+  "optimizer": {"kind":"AdamW","learning_rate":0.0003,"betas":[0.9,0.95],"eps":1e-8,"weight_decay":0.1,"decay_policy":"matrix_parameters_only","clip_grad_norm":1.0,"foreach":false,"fused":false},
+  "conditions": ["retain","dedup"],
+  "research_seeds": [17,29,43],
+  "profiles": {
+    "cpu_mechanism": {"purpose":"bounded engineering verification, not research-quality estimate","layers":2,"width":32,"heads":4,"context":32,"world_size":1,"micro_batch_per_rank":4,"accumulation":1,"targets_per_update":128,"updates":12,"target_presentations":1536,"precision":"float32","threads":1,"warmup_updates":2,"minimum_lr":0.00003,"validation_interval":4,"checkpoint_interval":4},
+    "single_gpu_research": {"purpose":"planned fixed-target-budget research on separately frozen public subset","layers":6,"width":256,"heads":8,"context":256,"world_size":1,"micro_batch_per_rank":16,"accumulation":2,"targets_per_update":8192,"updates":2048,"target_presentations":16777216,"precision":"float32","warmup_updates":128,"minimum_lr":0.00003,"validation_interval":128,"checkpoint_interval":128},
+    "four_gpu_research": {"purpose":"planned data-parallel execution of the same research workload; not executed","layers":6,"width":256,"heads":8,"context":256,"world_size":4,"micro_batch_per_rank":4,"accumulation":2,"targets_per_update":8192,"updates":2048,"target_presentations":16777216,"precision":"float32","warmup_updates":128,"minimum_lr":0.00003,"validation_interval":128,"checkpoint_interval":128}
+  },
+  "primary_checkpoint": "final declared target budget, no test-driven or best-test selection",
+  "learning_rate_schedule": "linear warmup over declared warmup updates, then cosine decay to minimum_lr at final update; exact implementation and boundary tests pending",
+  "training_sampling": "fixed-size windows from each condition's concatenated BOS/bytes/EOS stream; all positions are labels; sample RNG separate from model initialization and evaluation",
+  "evaluation": {"common_documents":true,"chunking":"each document separately, consecutive context-sized chunks; every byte and EOS labelled exactly once","primary_metric":"sum byte-label NLL / (number of normalized UTF8 bytes * ln(2))","secondary_metric":"EOS NLL reported separately","uniform_baseline":"all 259 output classes, byte-label bpb=log2(259)","unigram_baseline":"smoothed shared canonical-train counts; exact estimator implementation pending","test_access":"only after final checkpoint identities and protocol are frozen"},
+  "resume_contract": {"boundary":"after committed optimizer/scheduler/data-state update","requires_same_profile_world_size":true,"states":["model","optimizer","completed_updates","target_presentations","learning-rate position","CPU RNG","CUDA RNG if applicable","sampling generator per rank","input and code identities","effective configuration"],"CPU_audit":"continuous 12 versus 5 plus 7 updates on same inputs; compare final parameters, optimizer state, next sampled windows and full loss history","GPU_audit":"new bounded check required; CPU evidence does not prove CUDA/DDP behavior"},
+  "hardware_or_cost_measurements": null
+}
