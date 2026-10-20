@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "scope": "ten tests, one packet build, one isolated reader verification, existing-output and intentional-tamper refusals",
+  "python": "3.13.7",
+  "tests": 10,
+  "manifest_sha256_retained_before_tamper": "ac85edb539ea796c1bcc3bc83635a6019a7ed46cd6397a1d6f86507be0c22cb9",
+  "packet_files": 9,
+  "source_files_unchanged": true,
+  "original_packet_unchanged": true,
+  "old_program_rerun": false,
+  "model_executed": false,
+  "resource_numbers": "author assumptions, not actual hardware timing",
+  "commands": [
+    {
+      "name": "tests",
+      "argv": [
+        "C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "test_record_packet_v1.py"
+      ],
+      "cwd": "D:\\零基础入门大模型\\labs\\120-research-records",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds_not_model_performance": 0.5114990000147372
+    },
+    {
+      "name": "build",
+      "argv": [
+        "C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "labs/120-research-records/record_packet_v1.py",
+        "build",
+        "--spec",
+        "labs/120-research-records/record-spec-v1.json",
+        "--resources",
+        "labs/120-research-records/author-resources-v1.json",
+        "--output",
+        "D:\\零基础入门大模型\\labs\\120-research-records\\results\\reference-v2\\packet"
+      ],
+      "cwd": "D:\\零基础入门大模型",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds_not_model_performance": 0.2723509999923408
+    },
+    {
+      "name": "independent-reader",
+      "argv": [
+        "C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-I",
+        "-X",
+        "utf8",
+        "record_packet_v1.py",
+        "verify",
+        "--packet",
+        ".",
+        "--expected-manifest-sha256",
+        "ac85edb539ea796c1bcc3bc83635a6019a7ed46cd6397a1d6f86507be0c22cb9"
+      ],
+      "cwd": "D:\\零基础入门大模型\\labs\\120-research-records\\results\\reference-v2\\reader-copy",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds_not_model_performance": 0.19164869998348877
+    },
+    {
+      "name": "existing-refusal",
+      "argv": [
+        "C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "labs/120-research-records/record_packet_v1.py",
+        "build",
+        "--spec",
+        "labs/120-research-records/record-spec-v1.json",
+        "--resources",
+        "labs/120-research-records/author-resources-v1.json",
+        "--output",
+        "D:\\零基础入门大模型\\labs\\120-research-records\\results\\reference-v2\\packet"
+      ],
+      "cwd": "D:\\零基础入门大模型",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "seconds_not_model_performance": 0.15378220001002774
+    },
+    {
+      "name": "tamper-refusal",
+      "argv": [
+        "C:\\Users\\___\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-X",
+        "utf8",
+        "labs/120-research-records/record_packet_v1.py",
+        "verify",
+        "--packet",
+        "D:\\零基础入门大模型\\labs\\120-research-records\\results\\reference-v2\\tampered-copy",
+        "--expected-manifest-sha256",
+        "ac85edb539ea796c1bcc3bc83635a6019a7ed46cd6397a1d6f86507be0c22cb9"
+      ],
+      "cwd": "D:\\零基础入门大模型",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "seconds_not_model_performance": 0.16644860000815243
+    }
+  ]
+}
