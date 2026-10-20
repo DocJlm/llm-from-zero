@@ -1,0 +1,29 @@
+{
+  "schema": "lab117.protocol.v1",
+  "record_state": "design_frozen_before_first_execution; actual outcomes belong to separate reports",
+  "target": "fixed Microsoft loralib Linear finite CPU forward/merge/unmerge behavior against an independent exact-decimal reference",
+  "source": {
+    "commit": "c4593f060e6a368d7bb5af5273b8e42810cdef90",
+    "url": "https://raw.githubusercontent.com/microsoft/LoRA/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib/layers.py",
+    "sha256": "ea9fa6bd0930dfbf5af08440f6c71aeab3408cf07d3cca7620c86c45ea730797",
+    "license_url": "https://raw.githubusercontent.com/microsoft/LoRA/c4593f060e6a368d7bb5af5273b8e42810cdef90/LICENSE.md",
+    "paper_time_snapshot": false
+  },
+  "runtime": {"torch": "2.9.1+cpu", "device": "cpu", "threads": 1, "seed": 11703, "deterministic_algorithms": true},
+  "cases": {
+    "nonzero_adapter": {"dtypes":["float64","float32"],"fan_in_fan_out":[false,true],"merge_weights":[false,true]},
+    "zero_adapter_control": {"dtype":"float64","fan_in_fan_out":false,"merge_weights":true}
+  },
+  "operations": ["initial_forward","eval_once","eval_twice","train_once","train_twice"],
+  "comparison": {
+    "rule": "all finite coordinates satisfy abs(actual-reference) <= atol + rtol*abs(reference); same shape and dtype; reference rounded to tested dtype",
+    "float64": {"atol": 1e-12, "rtol": 1e-12},
+    "float32": {"atol": 1e-6, "rtol": 1e-5},
+    "reason": "predeclared teaching thresholds for small bounded inputs; not universal tolerances or chosen after seeing results"
+  },
+  "sensitivity_controls": ["omit alpha/r from the reference","apply the adapter twice in the reference","repeat those wrong references with B=0"],
+  "failure_policy": "save all actual states and discrepancies; do not widen thresholds, replace inputs, edit upstream or erase initial failure",
+  "allowed_conclusion": "finite behavior in these exact conditions; both successful cases and ineffective zero-adapter controls must be reported",
+  "not_claimed": ["paper training quality","GPU memory","latency or throughput","all possible inputs","all LoRA implementations","historical paper environment"],
+  "paper_scale_run": "not_scheduled"
+}

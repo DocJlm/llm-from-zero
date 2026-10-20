@@ -1,0 +1,8060 @@
+{
+  "schema": "lab117.report.v1",
+  "execution_status": "completed",
+  "passed": true,
+  "scope": "fixed Microsoft loralib Linear finite CPU forward/merge/unmerge behavior against an independent exact-decimal reference",
+  "paper_training_reproduced": false,
+  "benchmark_results": null,
+  "runtime": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.9.1+cpu",
+    "cuda_build": null,
+    "device": "cpu",
+    "threads": 1,
+    "deterministic_algorithms": true,
+    "matches_declared_torch_version": true,
+    "explicit_runtime_variation": false
+  },
+  "sources": {
+    "upstream": {
+      "path": "D:\\零基础入门大模型\\.references\\adaptation-primary\\microsoft\\LoRA\\loralib\\layers.py",
+      "bytes": 12651,
+      "sha256": "ea9fa6bd0930dfbf5af08440f6c71aeab3408cf07d3cca7620c86c45ea730797"
+    },
+    "fixture": {
+      "path": "D:\\零基础入门大模型\\labs\\117-replication-target\\fixture-v1.json",
+      "bytes": 395,
+      "sha256": "2dbd7236c9513fa3fa2f6217733cfc6acfc3830a7921f20e01dd116c491066c2"
+    },
+    "protocol": {
+      "path": "D:\\零基础入门大模型\\labs\\117-replication-target\\protocol-v1.json",
+      "bytes": 2182,
+      "sha256": "ebe4401b5ba575b33ad7eb9530a009c10b33f26fe555ba9133568807813d5ef3"
+    },
+    "harness": {
+      "path": "D:\\零基础入门大模型\\labs\\117-replication-target\\replicate_v1.py",
+      "bytes": 8452,
+      "sha256": "7081f3090061e4594d27314eeee7acac61e4bbeac5e3038f88c0d92359fda484"
+    },
+    "oracle": {
+      "path": "D:\\零基础入门大模型\\labs\\117-replication-target\\oracle_v1.py",
+      "bytes": 2798,
+      "sha256": "cc1589889f4d8b86efcbd6002b22d35f48fa511761dc8bf55ad86d0f6a011659"
+    },
+    "installed_module": {
+      "path": "D:\\零基础入门大模型\\.venv-dense\\Lib\\site-packages\\torch\\nn\\modules\\module.py",
+      "bytes": 130069,
+      "sha256": "4385eb888c1ba86393d05b36212eddde134d10f5bed8eaf69580f78835c4454c"
+    },
+    "installed_comparison": {
+      "path": "D:\\零基础入门大模型\\.venv-dense\\Lib\\site-packages\\torch\\testing\\_comparison.py",
+      "bytes": 67746,
+      "sha256": "93a818a17ef4231ec86f906d689dfb716bcbd2ac2e74f5c7ce27cd178ee5a4a8"
+    }
+  },
+  "cases": [
+    {
+      "dtype": "float64",
+      "fan_in_fan_out": false,
+      "merge_weights": false,
+      "zero_b_control": false,
+      "exact_reference": {
+        "scale": "3/2",
+        "delta": [
+          [
+            "-3/20",
+            "-33/200",
+            "51/200"
+          ],
+          [
+            "3/25",
+            "9/100",
+            "-3/25"
+          ]
+        ],
+        "merged": [
+          [
+            "7/20",
+            "-73/200",
+            "71/200"
+          ],
+          [
+            "-9/50",
+            "79/100",
+            "12/25"
+          ]
+        ],
+        "outputs": [
+          [
+            "0",
+            "-3/20"
+          ],
+          [
+            "751/1000",
+            "-229/1000"
+          ],
+          [
+            "497/400",
+            "-53/50"
+          ]
+        ]
+      },
+      "requires_grad": {
+        "weight": false,
+        "bias": true,
+        "lora_A": true,
+        "lora_B": true
+      },
+      "states": [
+        {
+          "operation": "initial_forward",
+          "mode_method_return": "not_called",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_once",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_twice",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_once",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_twice",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        }
+      ],
+      "sensitivity_controls": [
+        {
+          "reference_variant": "missing",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.634,
+              -0.176
+            ],
+            [
+              1.245,
+              -1.09
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.1170000000000001,
+                0.052999999999999964
+              ],
+              [
+                0.0025000000000001688,
+                0.03000000000000047
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.6340000000000001e-12,
+                1.176e-12
+              ],
+              [
+                2.2450000000000002e-12,
+                2.09e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.1170000000000001
+          },
+          "sensitive_for_this_fixture": true
+        },
+        {
+          "reference_variant": "double",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              1.102,
+              -0.388
+            ],
+            [
+              1.235,
+              -0.97
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.351,
+                0.15900000000000006
+              ],
+              [
+                0.00749999999999984,
+                0.08999999999999964
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                2.102e-12,
+                1.388e-12
+              ],
+              [
+                2.235e-12,
+                1.97e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.351
+          },
+          "sensitive_for_this_fixture": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "dtype": "float64",
+      "fan_in_fan_out": false,
+      "merge_weights": true,
+      "zero_b_control": false,
+      "exact_reference": {
+        "scale": "3/2",
+        "delta": [
+          [
+            "-3/20",
+            "-33/200",
+            "51/200"
+          ],
+          [
+            "3/25",
+            "9/100",
+            "-3/25"
+          ]
+        ],
+        "merged": [
+          [
+            "7/20",
+            "-73/200",
+            "71/200"
+          ],
+          [
+            "-9/50",
+            "79/100",
+            "12/25"
+          ]
+        ],
+        "outputs": [
+          [
+            "0",
+            "-3/20"
+          ],
+          [
+            "751/1000",
+            "-229/1000"
+          ],
+          [
+            "497/400",
+            "-53/50"
+          ]
+        ]
+      },
+      "requires_grad": {
+        "weight": false,
+        "bias": true,
+        "lora_A": true,
+        "lora_B": true
+      },
+      "states": [
+        {
+          "operation": "initial_forward",
+          "mode_method_return": "not_called",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_once",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": true,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.35,
+              -0.36500000000000005,
+              0.355
+            ],
+            [
+              -0.18,
+              0.7899999999999999,
+              0.48
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999998
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                2.220446049250313e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.220446049250313e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                5.551115123125783e-17,
+                0.0
+              ],
+              [
+                0.0,
+                1.1102230246251565e-16,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.35e-12,
+                1.365e-12,
+                1.355e-12
+              ],
+              [
+                1.18e-12,
+                1.79e-12,
+                1.48e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1102230246251565e-16
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_twice",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": true,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.35,
+              -0.36500000000000005,
+              0.355
+            ],
+            [
+              -0.18,
+              0.7899999999999999,
+              0.48
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999998
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                2.220446049250313e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.220446049250313e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                5.551115123125783e-17,
+                0.0
+              ],
+              [
+                0.0,
+                1.1102230246251565e-16,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.35e-12,
+                1.365e-12,
+                1.355e-12
+              ],
+              [
+                1.18e-12,
+                1.79e-12,
+                1.48e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1102230246251565e-16
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_once",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.09999999999999998
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                2.7755575615628914e-17
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.7755575615628914e-17
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_twice",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.09999999999999998
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                2.7755575615628914e-17
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.7755575615628914e-17
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        }
+      ],
+      "sensitivity_controls": [
+        {
+          "reference_variant": "missing",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.634,
+              -0.176
+            ],
+            [
+              1.245,
+              -1.09
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.1170000000000001,
+                0.052999999999999964
+              ],
+              [
+                0.0025000000000001688,
+                0.03000000000000047
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.6340000000000001e-12,
+                1.176e-12
+              ],
+              [
+                2.2450000000000002e-12,
+                2.09e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.1170000000000001
+          },
+          "sensitive_for_this_fixture": true
+        },
+        {
+          "reference_variant": "double",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              1.102,
+              -0.388
+            ],
+            [
+              1.235,
+              -0.97
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.351,
+                0.15900000000000006
+              ],
+              [
+                0.00749999999999984,
+                0.08999999999999964
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                2.102e-12,
+                1.388e-12
+              ],
+              [
+                2.235e-12,
+                1.97e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.351
+          },
+          "sensitive_for_this_fixture": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "dtype": "float64",
+      "fan_in_fan_out": true,
+      "merge_weights": false,
+      "zero_b_control": false,
+      "exact_reference": {
+        "scale": "3/2",
+        "delta": [
+          [
+            "-3/20",
+            "-33/200",
+            "51/200"
+          ],
+          [
+            "3/25",
+            "9/100",
+            "-3/25"
+          ]
+        ],
+        "merged": [
+          [
+            "7/20",
+            "-73/200",
+            "71/200"
+          ],
+          [
+            "-9/50",
+            "79/100",
+            "12/25"
+          ]
+        ],
+        "outputs": [
+          [
+            "0",
+            "-3/20"
+          ],
+          [
+            "751/1000",
+            "-229/1000"
+          ],
+          [
+            "497/400",
+            "-53/50"
+          ]
+        ]
+      },
+      "requires_grad": {
+        "weight": false,
+        "bias": true,
+        "lora_A": true,
+        "lora_B": true
+      },
+      "states": [
+        {
+          "operation": "initial_forward",
+          "mode_method_return": "not_called",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_once",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_twice",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_once",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_twice",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        }
+      ],
+      "sensitivity_controls": [
+        {
+          "reference_variant": "missing",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.634,
+              -0.176
+            ],
+            [
+              1.245,
+              -1.09
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.1170000000000001,
+                0.052999999999999964
+              ],
+              [
+                0.0025000000000001688,
+                0.03000000000000047
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.6340000000000001e-12,
+                1.176e-12
+              ],
+              [
+                2.2450000000000002e-12,
+                2.09e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.1170000000000001
+          },
+          "sensitive_for_this_fixture": true
+        },
+        {
+          "reference_variant": "double",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              1.102,
+              -0.388
+            ],
+            [
+              1.235,
+              -0.97
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.351,
+                0.15900000000000006
+              ],
+              [
+                0.00749999999999984,
+                0.08999999999999964
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                2.102e-12,
+                1.388e-12
+              ],
+              [
+                2.235e-12,
+                1.97e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.351
+          },
+          "sensitive_for_this_fixture": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "dtype": "float64",
+      "fan_in_fan_out": true,
+      "merge_weights": true,
+      "zero_b_control": false,
+      "exact_reference": {
+        "scale": "3/2",
+        "delta": [
+          [
+            "-3/20",
+            "-33/200",
+            "51/200"
+          ],
+          [
+            "3/25",
+            "9/100",
+            "-3/25"
+          ]
+        ],
+        "merged": [
+          [
+            "7/20",
+            "-73/200",
+            "71/200"
+          ],
+          [
+            "-9/50",
+            "79/100",
+            "12/25"
+          ]
+        ],
+        "outputs": [
+          [
+            "0",
+            "-3/20"
+          ],
+          [
+            "751/1000",
+            "-229/1000"
+          ],
+          [
+            "497/400",
+            "-53/50"
+          ]
+        ]
+      },
+      "requires_grad": {
+        "weight": false,
+        "bias": true,
+        "lora_A": true,
+        "lora_B": true
+      },
+      "states": [
+        {
+          "operation": "initial_forward",
+          "mode_method_return": "not_called",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_once",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": true,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.35,
+              -0.36500000000000005,
+              0.355
+            ],
+            [
+              -0.18,
+              0.7899999999999999,
+              0.48
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999998
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                2.220446049250313e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.220446049250313e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                5.551115123125783e-17,
+                0.0
+              ],
+              [
+                0.0,
+                1.1102230246251565e-16,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.35e-12,
+                1.365e-12,
+                1.355e-12
+              ],
+              [
+                1.18e-12,
+                1.79e-12,
+                1.48e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1102230246251565e-16
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_twice",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": true,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.35,
+              -0.36500000000000005,
+              0.355
+            ],
+            [
+              -0.18,
+              0.7899999999999999,
+              0.48
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999998
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                2.220446049250313e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.220446049250313e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                5.551115123125783e-17,
+                0.0
+              ],
+              [
+                0.0,
+                1.1102230246251565e-16,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.35e-12,
+                1.365e-12,
+                1.355e-12
+              ],
+              [
+                1.18e-12,
+                1.79e-12,
+                1.48e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1102230246251565e-16
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_once",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.09999999999999998
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                2.7755575615628914e-17
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.7755575615628914e-17
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_twice",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.09999999999999998
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.7510000000000001,
+              -0.22899999999999995
+            ],
+            [
+              1.2425,
+              -1.0599999999999996
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.751,
+              -0.229
+            ],
+            [
+              1.2425,
+              -1.06
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.1102230246251565e-16,
+                5.551115123125783e-17
+              ],
+              [
+                0.0,
+                4.440892098500626e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.7510000000000001e-12,
+                1.229e-12
+              ],
+              [
+                2.2424999999999998e-12,
+                2.06e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 4.440892098500626e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                2.7755575615628914e-17
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.7755575615628914e-17
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        }
+      ],
+      "sensitivity_controls": [
+        {
+          "reference_variant": "missing",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.634,
+              -0.176
+            ],
+            [
+              1.245,
+              -1.09
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.1170000000000001,
+                0.052999999999999964
+              ],
+              [
+                0.0025000000000001688,
+                0.03000000000000047
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.6340000000000001e-12,
+                1.176e-12
+              ],
+              [
+                2.2450000000000002e-12,
+                2.09e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.1170000000000001
+          },
+          "sensitive_for_this_fixture": true
+        },
+        {
+          "reference_variant": "double",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              1.102,
+              -0.388
+            ],
+            [
+              1.235,
+              -0.97
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.351,
+                0.15900000000000006
+              ],
+              [
+                0.00749999999999984,
+                0.08999999999999964
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                2.102e-12,
+                1.388e-12
+              ],
+              [
+                2.235e-12,
+                1.97e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.351
+          },
+          "sensitive_for_this_fixture": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "dtype": "float32",
+      "fan_in_fan_out": false,
+      "merge_weights": false,
+      "zero_b_control": false,
+      "exact_reference": {
+        "scale": "3/2",
+        "delta": [
+          [
+            "-3/20",
+            "-33/200",
+            "51/200"
+          ],
+          [
+            "3/25",
+            "9/100",
+            "-3/25"
+          ]
+        ],
+        "merged": [
+          [
+            "7/20",
+            "-73/200",
+            "71/200"
+          ],
+          [
+            "-9/50",
+            "79/100",
+            "12/25"
+          ]
+        ],
+        "outputs": [
+          [
+            "0",
+            "-3/20"
+          ],
+          [
+            "751/1000",
+            "-229/1000"
+          ],
+          [
+            "497/400",
+            "-53/50"
+          ]
+        ]
+      },
+      "requires_grad": {
+        "weight": false,
+        "bias": true,
+        "lora_A": true,
+        "lora_B": true
+      },
+      "states": [
+        {
+          "operation": "initial_forward",
+          "mode_method_return": "not_called",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.10000000149011612
+            ],
+            [
+              -0.30000001192092896,
+              0.699999988079071,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899997234344482
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_once",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.10000000149011612
+            ],
+            [
+              -0.30000001192092896,
+              0.699999988079071,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899997234344482
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_twice",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.10000000149011612
+            ],
+            [
+              -0.30000001192092896,
+              0.699999988079071,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899997234344482
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_once",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.10000000149011612
+            ],
+            [
+              -0.30000001192092896,
+              0.699999988079071,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899997234344482
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_twice",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.10000000149011612
+            ],
+            [
+              -0.30000001192092896,
+              0.699999988079071,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899997234344482
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        }
+      ],
+      "sensitivity_controls": [
+        {
+          "reference_variant": "missing",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.6340000033378601,
+              -0.17599999904632568
+            ],
+            [
+              1.2450000047683716,
+              -1.090000033378601
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.1170000433921814,
+                0.05299997329711914
+              ],
+              [
+                0.0024999380111694336,
+                0.03000009059906006
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                7.340000033378601e-06,
+                2.7599999904632567e-06
+              ],
+              [
+                1.3450000047683718e-05,
+                1.1900000333786013e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.1170000433921814
+          },
+          "sensitive_for_this_fixture": true
+        },
+        {
+          "reference_variant": "double",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              1.1019999980926514,
+              -0.3880000114440918
+            ],
+            [
+              1.2350000143051147,
+              -0.9700000286102295
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.35099995136260986,
+                0.15900003910064697
+              ],
+              [
+                0.007500052452087402,
+                0.08999991416931152
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                1.2019999980926516e-05,
+                4.880000114440918e-06
+              ],
+              [
+                1.3350000143051148e-05,
+                1.0700000286102296e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.35099995136260986
+          },
+          "sensitive_for_this_fixture": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "dtype": "float32",
+      "fan_in_fan_out": false,
+      "merge_weights": true,
+      "zero_b_control": false,
+      "exact_reference": {
+        "scale": "3/2",
+        "delta": [
+          [
+            "-3/20",
+            "-33/200",
+            "51/200"
+          ],
+          [
+            "3/25",
+            "9/100",
+            "-3/25"
+          ]
+        ],
+        "merged": [
+          [
+            "7/20",
+            "-73/200",
+            "71/200"
+          ],
+          [
+            "-9/50",
+            "79/100",
+            "12/25"
+          ]
+        ],
+        "outputs": [
+          [
+            "0",
+            "-3/20"
+          ],
+          [
+            "751/1000",
+            "-229/1000"
+          ],
+          [
+            "497/400",
+            "-53/50"
+          ]
+        ]
+      },
+      "requires_grad": {
+        "weight": false,
+        "bias": true,
+        "lora_A": true,
+        "lora_B": true
+      },
+      "states": [
+        {
+          "operation": "initial_forward",
+          "mode_method_return": "not_called",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.10000000149011612
+            ],
+            [
+              -0.30000001192092896,
+              0.699999988079071,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899997234344482
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_once",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": true,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.3499999940395355,
+              -0.36500000953674316,
+              0.35500001907348633
+            ],
+            [
+              -0.18000000715255737,
+              0.7899999618530273,
+              0.48000001907348633
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899994254112244
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                5.960464477539063e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                2.9802322387695312e-08
+              ],
+              [
+                0.0,
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ]
+            ],
+            "allowed_errors": [
+              [
+                4.4999999403953555e-06,
+                4.650000095367432e-06,
+                4.5499998927116395e-06
+              ],
+              [
+                2.800000071525574e-06,
+                8.900000214576723e-06,
+                5.799999892711639e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 5.960464477539063e-08
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_twice",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": true,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.3499999940395355,
+              -0.36500000953674316,
+              0.35500001907348633
+            ],
+            [
+              -0.18000000715255737,
+              0.7899999618530273,
+              0.48000001907348633
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899994254112244
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                5.960464477539063e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                2.9802322387695312e-08
+              ],
+              [
+                0.0,
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ]
+            ],
+            "allowed_errors": [
+              [
+                4.4999999403953555e-06,
+                4.650000095367432e-06,
+                4.5499998927116395e-06
+              ],
+              [
+                2.800000071525574e-06,
+                8.900000214576723e-06,
+                5.799999892711639e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 5.960464477539063e-08
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_once",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.09999999403953552
+            ],
+            [
+              -0.30000001192092896,
+              0.6999999284744263,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899991273880005
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                8.940696716308594e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                7.450580596923828e-09
+              ],
+              [
+                0.0,
+                5.960464477539063e-08,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 5.960464477539063e-08
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_twice",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.09999999403953552
+            ],
+            [
+              -0.30000001192092896,
+              0.6999999284744263,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899991273880005
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                8.940696716308594e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                7.450580596923828e-09
+              ],
+              [
+                0.0,
+                5.960464477539063e-08,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 5.960464477539063e-08
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        }
+      ],
+      "sensitivity_controls": [
+        {
+          "reference_variant": "missing",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.6340000033378601,
+              -0.17599999904632568
+            ],
+            [
+              1.2450000047683716,
+              -1.090000033378601
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.1170000433921814,
+                0.05299997329711914
+              ],
+              [
+                0.0024999380111694336,
+                0.03000009059906006
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                7.340000033378601e-06,
+                2.7599999904632567e-06
+              ],
+              [
+                1.3450000047683718e-05,
+                1.1900000333786013e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.1170000433921814
+          },
+          "sensitive_for_this_fixture": true
+        },
+        {
+          "reference_variant": "double",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              1.1019999980926514,
+              -0.3880000114440918
+            ],
+            [
+              1.2350000143051147,
+              -0.9700000286102295
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.35099995136260986,
+                0.15900003910064697
+              ],
+              [
+                0.007500052452087402,
+                0.08999991416931152
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                1.2019999980926516e-05,
+                4.880000114440918e-06
+              ],
+              [
+                1.3350000143051148e-05,
+                1.0700000286102296e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.35099995136260986
+          },
+          "sensitive_for_this_fixture": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "dtype": "float32",
+      "fan_in_fan_out": true,
+      "merge_weights": false,
+      "zero_b_control": false,
+      "exact_reference": {
+        "scale": "3/2",
+        "delta": [
+          [
+            "-3/20",
+            "-33/200",
+            "51/200"
+          ],
+          [
+            "3/25",
+            "9/100",
+            "-3/25"
+          ]
+        ],
+        "merged": [
+          [
+            "7/20",
+            "-73/200",
+            "71/200"
+          ],
+          [
+            "-9/50",
+            "79/100",
+            "12/25"
+          ]
+        ],
+        "outputs": [
+          [
+            "0",
+            "-3/20"
+          ],
+          [
+            "751/1000",
+            "-229/1000"
+          ],
+          [
+            "497/400",
+            "-53/50"
+          ]
+        ]
+      },
+      "requires_grad": {
+        "weight": false,
+        "bias": true,
+        "lora_A": true,
+        "lora_B": true
+      },
+      "states": [
+        {
+          "operation": "initial_forward",
+          "mode_method_return": "not_called",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.10000000149011612
+            ],
+            [
+              -0.30000001192092896,
+              0.699999988079071,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899997234344482
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_once",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.10000000149011612
+            ],
+            [
+              -0.30000001192092896,
+              0.699999988079071,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899997234344482
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_twice",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.10000000149011612
+            ],
+            [
+              -0.30000001192092896,
+              0.699999988079071,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899997234344482
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_once",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.10000000149011612
+            ],
+            [
+              -0.30000001192092896,
+              0.699999988079071,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899997234344482
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_twice",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.10000000149011612
+            ],
+            [
+              -0.30000001192092896,
+              0.699999988079071,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899997234344482
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        }
+      ],
+      "sensitivity_controls": [
+        {
+          "reference_variant": "missing",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.6340000033378601,
+              -0.17599999904632568
+            ],
+            [
+              1.2450000047683716,
+              -1.090000033378601
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.1170000433921814,
+                0.05299997329711914
+              ],
+              [
+                0.0024999380111694336,
+                0.03000009059906006
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                7.340000033378601e-06,
+                2.7599999904632567e-06
+              ],
+              [
+                1.3450000047683718e-05,
+                1.1900000333786013e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.1170000433921814
+          },
+          "sensitive_for_this_fixture": true
+        },
+        {
+          "reference_variant": "double",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              1.1019999980926514,
+              -0.3880000114440918
+            ],
+            [
+              1.2350000143051147,
+              -0.9700000286102295
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.35099995136260986,
+                0.15900003910064697
+              ],
+              [
+                0.007500052452087402,
+                0.08999991416931152
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                1.2019999980926516e-05,
+                4.880000114440918e-06
+              ],
+              [
+                1.3350000143051148e-05,
+                1.0700000286102296e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.35099995136260986
+          },
+          "sensitive_for_this_fixture": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "dtype": "float32",
+      "fan_in_fan_out": true,
+      "merge_weights": true,
+      "zero_b_control": false,
+      "exact_reference": {
+        "scale": "3/2",
+        "delta": [
+          [
+            "-3/20",
+            "-33/200",
+            "51/200"
+          ],
+          [
+            "3/25",
+            "9/100",
+            "-3/25"
+          ]
+        ],
+        "merged": [
+          [
+            "7/20",
+            "-73/200",
+            "71/200"
+          ],
+          [
+            "-9/50",
+            "79/100",
+            "12/25"
+          ]
+        ],
+        "outputs": [
+          [
+            "0",
+            "-3/20"
+          ],
+          [
+            "751/1000",
+            "-229/1000"
+          ],
+          [
+            "497/400",
+            "-53/50"
+          ]
+        ]
+      },
+      "requires_grad": {
+        "weight": false,
+        "bias": true,
+        "lora_A": true,
+        "lora_B": true
+      },
+      "states": [
+        {
+          "operation": "initial_forward",
+          "mode_method_return": "not_called",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.10000000149011612
+            ],
+            [
+              -0.30000001192092896,
+              0.699999988079071,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899997234344482
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_once",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": true,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.3499999940395355,
+              -0.36500000953674316,
+              0.35500001907348633
+            ],
+            [
+              -0.18000000715255737,
+              0.7899999618530273,
+              0.48000001907348633
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899994254112244
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                5.960464477539063e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                2.9802322387695312e-08
+              ],
+              [
+                0.0,
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ]
+            ],
+            "allowed_errors": [
+              [
+                4.4999999403953555e-06,
+                4.650000095367432e-06,
+                4.5499998927116395e-06
+              ],
+              [
+                2.800000071525574e-06,
+                8.900000214576723e-06,
+                5.799999892711639e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 5.960464477539063e-08
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_twice",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": true,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.3499999940395355,
+              -0.36500000953674316,
+              0.35500001907348633
+            ],
+            [
+              -0.18000000715255737,
+              0.7899999618530273,
+              0.48000001907348633
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899994254112244
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                5.960464477539063e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                2.9802322387695312e-08
+              ],
+              [
+                0.0,
+                5.960464477539063e-08,
+                2.9802322387695312e-08
+              ]
+            ],
+            "allowed_errors": [
+              [
+                4.4999999403953555e-06,
+                4.650000095367432e-06,
+                4.5499998927116395e-06
+              ],
+              [
+                2.800000071525574e-06,
+                8.900000214576723e-06,
+                5.799999892711639e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 5.960464477539063e-08
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_once",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.09999999403953552
+            ],
+            [
+              -0.30000001192092896,
+              0.6999999284744263,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899991273880005
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                8.940696716308594e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                7.450580596923828e-09
+              ],
+              [
+                0.0,
+                5.960464477539063e-08,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 5.960464477539063e-08
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_twice",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            3,
+            2
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.20000000298023224,
+              0.09999999403953552
+            ],
+            [
+              -0.30000001192092896,
+              0.6999999284744263,
+              0.6000000238418579
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7510000467300415,
+              -0.22899991273880005
+            ],
+            [
+              1.2425000667572021,
+              -1.059999942779541
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.7509999871253967,
+              -0.2290000021457672
+            ],
+            [
+              1.2424999475479126,
+              -1.059999942779541
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.960464477539063e-08,
+                8.940696716308594e-08
+              ],
+              [
+                1.1920928955078125e-07,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                8.509999871253968e-06,
+                3.290000021457672e-06
+              ],
+              [
+                1.3424999475479128e-05,
+                1.1599999427795411e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 1.1920928955078125e-07
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                7.450580596923828e-09
+              ],
+              [
+                0.0,
+                5.960464477539063e-08,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                6e-06,
+                3.0000000298023224e-06,
+                2.0000000149011615e-06
+              ],
+              [
+                4.00000011920929e-06,
+                7.99999988079071e-06,
+                7.000000238418579e-06
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 5.960464477539063e-08
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        }
+      ],
+      "sensitivity_controls": [
+        {
+          "reference_variant": "missing",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              0.6340000033378601,
+              -0.17599999904632568
+            ],
+            [
+              1.2450000047683716,
+              -1.090000033378601
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.1170000433921814,
+                0.05299997329711914
+              ],
+              [
+                0.0024999380111694336,
+                0.03000009059906006
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                7.340000033378601e-06,
+                2.7599999904632567e-06
+              ],
+              [
+                1.3450000047683718e-05,
+                1.1900000333786013e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.1170000433921814
+          },
+          "sensitive_for_this_fixture": true
+        },
+        {
+          "reference_variant": "double",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15000000596046448
+            ],
+            [
+              1.1019999980926514,
+              -0.3880000114440918
+            ],
+            [
+              1.2350000143051147,
+              -0.9700000286102295
+            ]
+          ],
+          "comparison": {
+            "passed": false,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.35099995136260986,
+                0.15900003910064697
+              ],
+              [
+                0.007500052452087402,
+                0.08999991416931152
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-06,
+                2.500000059604645e-06
+              ],
+              [
+                1.2019999980926516e-05,
+                4.880000114440918e-06
+              ],
+              [
+                1.3350000143051148e-05,
+                1.0700000286102296e-05
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                false,
+                false
+              ],
+              [
+                false,
+                false
+              ]
+            ],
+            "max_abs_error": 0.35099995136260986
+          },
+          "sensitive_for_this_fixture": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "dtype": "float64",
+      "fan_in_fan_out": false,
+      "merge_weights": true,
+      "zero_b_control": true,
+      "exact_reference": {
+        "scale": "3/2",
+        "delta": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "merged": [
+          [
+            "1/2",
+            "-1/5",
+            "1/10"
+          ],
+          [
+            "-3/10",
+            "7/10",
+            "3/5"
+          ]
+        ],
+        "outputs": [
+          [
+            "0",
+            "-3/20"
+          ],
+          [
+            "2/5",
+            "-7/100"
+          ],
+          [
+            "5/4",
+            "-23/20"
+          ]
+        ]
+      },
+      "requires_grad": {
+        "weight": false,
+        "bias": true,
+        "lora_A": true,
+        "lora_B": true
+      },
+      "states": [
+        {
+          "operation": "initial_forward",
+          "mode_method_return": "not_called",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.4,
+              -0.06999999999999992
+            ],
+            [
+              1.25,
+              -1.1499999999999997
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.4,
+              -0.07
+            ],
+            [
+              1.25,
+              -1.15
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.326672684688674e-17
+              ],
+              [
+                0.0,
+                2.220446049250313e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.4e-12,
+                1.07e-12
+              ],
+              [
+                2.25e-12,
+                2.15e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.220446049250313e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_once",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": true,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.4,
+              -0.06999999999999992
+            ],
+            [
+              1.25,
+              -1.1499999999999997
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.4,
+              -0.07
+            ],
+            [
+              1.25,
+              -1.15
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.326672684688674e-17
+              ],
+              [
+                0.0,
+                2.220446049250313e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.4e-12,
+                1.07e-12
+              ],
+              [
+                2.25e-12,
+                2.15e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.220446049250313e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "eval_twice",
+          "mode_method_return": "None",
+          "training": false,
+          "merged": true,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.4,
+              -0.06999999999999992
+            ],
+            [
+              1.25,
+              -1.1499999999999997
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.4,
+              -0.07
+            ],
+            [
+              1.25,
+              -1.15
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.326672684688674e-17
+              ],
+              [
+                0.0,
+                2.220446049250313e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.4e-12,
+                1.07e-12
+              ],
+              [
+                2.25e-12,
+                2.15e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.220446049250313e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_once",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.4,
+              -0.06999999999999992
+            ],
+            [
+              1.25,
+              -1.1499999999999997
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.4,
+              -0.07
+            ],
+            [
+              1.25,
+              -1.15
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.326672684688674e-17
+              ],
+              [
+                0.0,
+                2.220446049250313e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.4e-12,
+                1.07e-12
+              ],
+              [
+                2.25e-12,
+                2.15e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.220446049250313e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        },
+        {
+          "operation": "train_twice",
+          "mode_method_return": "None",
+          "training": true,
+          "merged": false,
+          "stored_weight_shape": [
+            2,
+            3
+          ],
+          "logical_weight": [
+            [
+              0.5,
+              -0.2,
+              0.1
+            ],
+            [
+              -0.3,
+              0.7,
+              0.6
+            ]
+          ],
+          "output": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.4,
+              -0.06999999999999992
+            ],
+            [
+              1.25,
+              -1.1499999999999997
+            ]
+          ],
+          "rounded_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.4,
+              -0.07
+            ],
+            [
+              1.25,
+              -1.15
+            ]
+          ],
+          "output_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.326672684688674e-17
+              ],
+              [
+                0.0,
+                2.220446049250313e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.4e-12,
+                1.07e-12
+              ],
+              [
+                2.25e-12,
+                2.15e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.220446049250313e-16
+          },
+          "weight_comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1.5e-12,
+                1.2e-12,
+                1.1e-12
+              ],
+              [
+                1.3e-12,
+                1.7e-12,
+                1.6e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true,
+                true
+              ],
+              [
+                true,
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 0.0
+          },
+          "torch_assert_close_passed": true,
+          "torch_assert_close_error": null,
+          "flags_passed": true,
+          "passed": true
+        }
+      ],
+      "sensitivity_controls": [
+        {
+          "reference_variant": "missing",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.4,
+              -0.07
+            ],
+            [
+              1.25,
+              -1.15
+            ]
+          ],
+          "comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.326672684688674e-17
+              ],
+              [
+                0.0,
+                2.220446049250313e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.4e-12,
+                1.07e-12
+              ],
+              [
+                2.25e-12,
+                2.15e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.220446049250313e-16
+          },
+          "sensitive_for_this_fixture": false
+        },
+        {
+          "reference_variant": "double",
+          "origin": "deliberately_wrong_author_reference_not_modified_upstream",
+          "rounded_wrong_reference": [
+            [
+              0.0,
+              -0.15
+            ],
+            [
+              0.4,
+              -0.07
+            ],
+            [
+              1.25,
+              -1.15
+            ]
+          ],
+          "comparison": {
+            "passed": true,
+            "absolute_errors": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.326672684688674e-17
+              ],
+              [
+                0.0,
+                2.220446049250313e-16
+              ]
+            ],
+            "allowed_errors": [
+              [
+                1e-12,
+                1.15e-12
+              ],
+              [
+                1.4e-12,
+                1.07e-12
+              ],
+              [
+                2.25e-12,
+                2.15e-12
+              ]
+            ],
+            "coordinate_pass": [
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ],
+              [
+                true,
+                true
+              ]
+            ],
+            "max_abs_error": 2.220446049250313e-16
+          },
+          "sensitive_for_this_fixture": false
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "sensitivity_control_contract_passed": true,
+  "not_claimed": [
+    "paper training quality",
+    "GPU memory",
+    "latency or throughput",
+    "all possible inputs",
+    "all LoRA implementations",
+    "historical paper environment"
+  ],
+  "process_seconds_not_a_model_benchmark": 6.42536839999957
+}

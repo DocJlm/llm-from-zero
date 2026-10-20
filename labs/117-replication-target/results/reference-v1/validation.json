@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "scope": "six contract checks, one finite upstream Linear execution with nine cases/45 states, existing-output refusal; no old Lab53 rerun or model training",
+  "sources": [
+    {
+      "path": "labs/117-replication-target/fixture-v1.json",
+      "bytes": 395,
+      "sha256": "2dbd7236c9513fa3fa2f6217733cfc6acfc3830a7921f20e01dd116c491066c2"
+    },
+    {
+      "path": "labs/117-replication-target/protocol-v1.json",
+      "bytes": 2182,
+      "sha256": "ebe4401b5ba575b33ad7eb9530a009c10b33f26fe555ba9133568807813d5ef3"
+    },
+    {
+      "path": "labs/117-replication-target/oracle_v1.py",
+      "bytes": 2798,
+      "sha256": "cc1589889f4d8b86efcbd6002b22d35f48fa511761dc8bf55ad86d0f6a011659"
+    },
+    {
+      "path": "labs/117-replication-target/replicate_v1.py",
+      "bytes": 8452,
+      "sha256": "7081f3090061e4594d27314eeee7acac61e4bbeac5e3038f88c0d92359fda484"
+    },
+    {
+      "path": "labs/117-replication-target/test_contract_v1.py",
+      "bytes": 2260,
+      "sha256": "f3b2c9d5f39fb45dc55198166195a062f96eb4bcee5835d75becdea00807861f"
+    }
+  ],
+  "commands": [
+    {
+      "name": "contract-checks",
+      "argv": [
+        "D:\\零基础入门大模型\\.venv-dense\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "D:\\零基础入门大模型\\labs\\117-replication-target",
+        "-p",
+        "test_contract_v1.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21426710003288463
+    },
+    {
+      "name": "upstream-linear",
+      "argv": [
+        "D:\\零基础入门大模型\\.venv-dense\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\零基础入门大模型\\labs\\117-replication-target\\replicate_v1.py",
+        "--layers",
+        "D:\\零基础入门大模型\\.references\\adaptation-primary\\microsoft\\LoRA\\loralib\\layers.py",
+        "--output",
+        "D:\\零基础入门大模型\\labs\\117-replication-target\\results\\reference-v1\\execution"
+      ],
+      "exit_code": 0,
+      "seconds": 7.169850300007965
+    },
+    {
+      "name": "existing_output_refused",
+      "argv": [
+        "D:\\零基础入门大模型\\.venv-dense\\Scripts\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\零基础入门大模型\\labs\\117-replication-target\\replicate_v1.py",
+        "--layers",
+        "D:\\零基础入门大模型\\.references\\adaptation-primary\\microsoft\\LoRA\\loralib\\layers.py",
+        "--output",
+        "D:\\零基础入门大模型\\labs\\117-replication-target\\results\\reference-v1\\execution"
+      ],
+      "exit_code": 1,
+      "expected_failure": true,
+      "original_bytes_unchanged": true
+    }
+  ],
+  "upstream_linear_executed": true,
+  "paper_training_reproduced": false,
+  "gpu_used": false
+}
