@@ -1,0 +1,91 @@
+{
+  "schema": "lab123-study-v1",
+  "date": "2026-10-21",
+  "purpose": "study context expansion on new authored learning materials while retaining provenance, permissions and durable notes",
+  "status_at_freeze": "before corpus preparation, retrieval runs or model scoring",
+  "parent_groups": {
+    "development": ["P01", "P02"],
+    "confirmation": ["P03", "P04", "P05", "P06"],
+    "training": [],
+    "author_has_seen_all_materials": true
+  },
+  "main_questions": {
+    "per_parent": ["direct", "comparison", "limitation", "unanswerable"],
+    "total": 24,
+    "answerable": 18,
+    "unanswerable": 6,
+    "scope": "controlled authored records; not natural course sampling or physical experiment measurements"
+  },
+  "retrieval": {
+    "implementation": "unchanged Lab96 positive-IDF BM25, original analyzer, paragraph chunks up to600 codepoints",
+    "top_k": 6,
+    "common_filters": ["current revision only", "allowed collections and denied-document filtering before statistics"],
+    "tie_break": "original Lab96 score descending, doc_id/revision/start/end ascending",
+    "policies": {
+      "atomic": "consider each top-six hit as one packet unit",
+      "adjacent": "consider preceding, hit and following chunks in the same document revision as one indivisible unit; preserve source order within the unit"
+    },
+    "deduplication": "remove previously retained chunk IDs before applying each candidate unit",
+    "budget": {
+      "max_items": 8,
+      "max_text_utf8": 1200,
+      "cut": "stop at the first nonempty unit that would exceed either budget; do not skip ahead, shorten text or use reference labels",
+      "scope": "same ceiling, not equal realized token count or compute"
+    },
+    "no_query_or_parameter_search_after_confirmation": true
+  },
+  "evidence_measurement": {
+    "answerable": "required whole paragraph coverage and whether all predeclared evidence paragraphs survived",
+    "unanswerable": "all-required-evidence score null; report whether the predeclared limitation paragraph survived separately",
+    "not_answer_accuracy": true,
+    "no_semantic_entailment_inferred_from_quote_existence": true
+  },
+  "candidate_and_note_measurement": {
+    "raw_response_and_packet_binding_required": true,
+    "semantic_review_separate_from_mechanical_check": true,
+    "main_success": "predeclared answer facts and source support, with requested save/reopen receipt when applicable",
+    "author_controls_not_model_results": true,
+    "retries": "at most2 actual attempts per condition/question; retain both, fixed candidate and no test-based reselection",
+    "empty_or_failed_attempts_remain_in_full_question_denominator": true
+  },
+  "multimodal": {
+    "new_materials": "18 author-rendered pages representing six data documents at revisions1/2 and six context documents",
+    "text_origin": "native author text and explicitly authored_control text projection, never OCR or ASR",
+    "image_conditions": "same frozen question and selected source; full image and number-only crop are separately labeled diagnostic inputs",
+    "audio": "reuse Lab114 B whole clips and the existing human listening receipt only for provenance calibration; no new-source generalization credit",
+    "audio_not_implemented_by_visual_model": true,
+    "no_new_TTS_or_human_listening_requirement": true
+  },
+  "public_model": {
+    "reuse": "Lab114 model_cli_v3 and qwen_adapter_v2 with fixed model/source lock",
+    "repository": "Qwen/Qwen2-VL-2B-Instruct",
+    "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+    "transformers": "4.57.3",
+    "decode": "greedy, no history, seed20261019, max_new_tokens512, context8192, no silent truncation",
+    "device_conditions": ["CPU FP32", "one GPU FP32", "same GPU BF16 as a distinct condition", "two/four independent full replicas"],
+    "model_sharding": "separate opt-in design requiring explicit checked device map; not implemented by calling ordinary .to()",
+    "wall_clock_seconds": 300,
+    "controller_scope": "must be implemented and checked for the exact launcher before claiming timeout protection",
+    "training_required": false
+  },
+  "state_diagnostics": [
+    "old revision remains readable but cannot silently become current evidence",
+    "revocation before prepare and between generation and save",
+    "same save operation queried after uncertain acknowledgement",
+    "original unreviewed note remains unchanged after later review",
+    "material instruction cannot grant review or save permission",
+    "unknown, out-of-packet and wrong-modality citations",
+    "same media reused twice is not two independent sources",
+    "whole-clip operator listening record is neither ASR result nor word timing"
+  ],
+  "resources": {
+    "record_all_attempts": true,
+    "timing_phases": ["source and state read", "retrieval", "packet construction", "model preprocessing", "generation", "check", "save and reopen"],
+    "no_unmeasured_speed_memory_or_currency_values": true,
+    "replica_partition": "sha256(question_id) integer modulo world size; one complete question-condition per assigned worker",
+    "one_workspace_writer_per_worker": true
+  },
+  "default_download_weights": false,
+  "default_cloud_cost": false,
+  "upstream_snapshots_committed": false
+}
