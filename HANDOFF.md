@@ -1,5 +1,17 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（1709批处理/两次尝试/显式评审）**：2026-10-21，Goal active，父b3351e3e。Lab123 run-rank、原operation恢复、每job最多两次、机械通过请求保存/重开、显式评审与全936分母收集已接。18项主控制+8项新边界通过；独立SQL/OS/版本/账目审计通过。见reading/assistant-research-batch-intake-v1.md、assistant-research-batch-acceptance-v1.json、BATCH-AND-REVIEW-V1.md。正式仍262+7。
+>
+> **当前源版本与失败保留**：当前research-plan-v4/plan.json（schema-v2），936科学条件与v1不变。batch-v1因相对路径freeze失败、0执行；修后batch-v2的18项通过。首双rank batch-extensions-v1遇bootstrap零等待争用，一方退出、一方完成，原件留存。bootstrap改最多5秒等待/其他rank元数据在所属锁下读，v4源的extensions-v2八项通过，两rank实际时段重叠。v2/v3计划及各源快照保留，未假称全部26项同版重跑。
+>
+> **实际结果**：主作者批4job/6次尝试，accepted2/failed2/not_attempted932；另1预热、失败并行的1预热、修后2预热。合计8工作库、10attempt/实际作者启动、7authored run/result、6候选、2未审note、2unsupported review；14个内外层Job均当前OS确认终止，无待poll。错误900克为作者控制，不是模型输出。0新分词/真实模型入口/前向/权重/ASR/训练/GPU，原矩阵不重跑。
+>
+> **直接下一步**：完整CPU至多GPU实验/资源指南、统一时段及prepare/save测量缺口的明确处理、综合研究报告；若补执行字段需新源freeze/新输出，保留v1–v4与失败目录。接着1709完整八节正文/题解/交互/读者包/正式站验证，再1710及其他家族/原文/Datawhale/全书公开。不要重复旧矩阵/缺权重入口或把作者质量当模型成绩。
+>
+> **已知边界**：Windows后端；多GPU模型/切分与POSIX未实测或实现；无全机GPU排他锁/全局吞吐窗，collector吞吐null。rank总时段含初始化保存，但二者未独立CPU内存采样。默认note未审不随review自动改；本版显式review一次，修订走原revision接口。无新网页/论文/Datawhale信用、代理/云费/公开站/build/browser。B听核沿用，TTS/词时间及Inter大chunk待总审。持续私有提交push。
+>
+
+
 > **最新续作定位（1709受控单次入口与完整矩阵）**：2026-10-21，Goal active，父89d2d1bf。Lab123 Windows Job挂起创建/先纳入再恢复/脚本核成员、单次原model_cli执行阶段记录、同操作查询/明确死进程归档已实现。13进程控制、一次真实缺权重入口、作者缺结果恢复及独立OS/SQL/936计划审计通过。见reading/assistant-research-controller-intake-v1.md、assistant-research-controller-acceptance-v1.json、CONTROLLER-AND-PLAN-V1.md。正式仍262+7。
 >
 > **真实失败与修复**：首次PID许可导致exit126（外层启动器PID≠实际脚本），controller-v1/源/失败保留。改CREATE_SUSPENDED→Job指派→许可→ResumeThread并核Job成员，controller-v2十三控制通过。原型及成功阶段8个Job/后代均经当前OS身份确认终止，无待poll。非Windows后端尚未实现，直接拒绝无保护降级。

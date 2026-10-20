@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\123-assistant-research\probe_batch_extensions_v1.py", line 88, in <module>
+    outcome = run_rank(args.plan, args.output, "replica2-fp32", args.rank_worker,
+                       ROOT / ".references/multimodal-resolution/qwen2-vl-code-v1/model", 1,
+                       _control_executor=AuthorExecutor(["accepted_wrong_claim"]))
+  File "D:\零基础入门大模型\labs\123-assistant-research\run_rank_v1.py", line 97, in run_rank
+    root = open_batch(root, plan, model_dir, origin)
+  File "D:\零基础入门大模型\labs\123-assistant-research\batch_common_v1.py", line 69, in open_batch
+    with lease(root / "bootstrap-lock.sqlite3"):
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\___\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "D:\零基础入门大模型\labs\123-assistant-research\batch_common_v1.py", line 18, in lease
+    con.execute("BEGIN EXCLUSIVE")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: database is locked

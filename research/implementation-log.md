@@ -3398,3 +3398,15 @@ e23e3e/59321b主运行退出0，97进程162.440秒、48保存/新进程重开完
 7d4c46 freeze936任务=900测量36预热：五CPU/GPU/2/4完整副本条件各180测量，主720/图180，二rank72/108、四rank30/42/42/66；全部模型计划未执行。每请求加载的新进程、缓存预热、每job独立库和全分母/最多2政策明确。859027另写OS/SQL/矩阵审计0，8个成功阶段Job/控制后代均终止，许可/原记录与完整集合/ID/设备/保存条件通过；e5a8a8失败原型也当前确认已终止，ABI尺寸8/64/144/48/28实核。
 
 当前是单次入口，run-rank/最多两次协调/完整收集/显式语义评审与完整资源指南待接，不能以计划替执行。直接补这些入口，新源freeze保留plan-v1且936条件不变，再完整1709报告正文题解互动包/正式站。0模型前向/权重加载/ASR/训练/新权重依赖/代理/GPU云费/公开站，无build/browser或待poll。正式仍262+7，其他1710/家族/原文/Datawhale/全书公开、B分项和Inter大chunk保持；历史约定通过，持续私有push。
+
+## 2026-10-21 — 1709 rank批处理、两次尝试、保存重开与显式评审
+
+父b3351e3e，Goal active。新增batch_common/run_rank/collect_batch/review_job/freeze_batch_plan及有限作者进程探针；实际模型路径仍controlled+旧CLI，源码版本冻结v2-v4，936条件与原v1不变。每rank写锁、每job独立库、固定操作回执、保留失败成本、默认保存unreviewed、明确评审与全分母已接。
+
+7df451 freeze相对路径失败，7da2df batch-v1无计划失败/0执行，源保留；35b9be修绝对路径并freezev2。104d11/7d0ef4 batch-v2十八检查通过：4主作者job6真实进程尝试、另1预热；两次耗尽无3、重复无执行/DB变更、保存重开、unsupported保留原未审快照、busy184行仍占分母、来源/额外目录拒绝。主汇总accepted2/failed2/not_attempted932。
+
+补评审覆盖预校验与预热质量禁计，771372 freezev3。065a10/ba3673首双rank失败，5ebeae证实bootstrap零等待锁争用，另一方完成1预热；失败与源留extensions-v1。改bootstrap至多5秒等待，rank锁仍非阻塞，job元数据在所属rank锁下核，14f11b freezev4。a4e513/3971b6新extensions-v2八项通过，两实际rank拥有者时段重叠，2独立作者预热；无GPU。
+
+76c2c1独立OS/SQL/blob/版本/936集合/账目audit0：8库10attempt7authoredrun/result6candidate2note2review，14个内外层Job当前确认已死。主6attempt墙钟合10.099553900秒/CPU用户3.25内核1.484375/最大JobMemory56958976B；修后双rank内层2attempt合5.916526300秒。外层/内层资源不重复加；均非模型性能。当前26项是v2十八+v4八，不虚称同版全跑。
+
+零新模型入口/分词/前向/权重/ASR/训练/GPU/下载/代理/云费/公开站，无build/browser；旧80源/矩阵保持。正式262+7，B既有听核不重问，无新增论文/Datawhale阅读。报告BATCH-AND-REVIEW-V1和reading/assistant-research-batch-intake-v1落盘。下一步完整CPU多GPU资源指南/测量边界/综合报告、完整1709八节题解互动包正式站，再其余全目标。Goal active，首LF/历史固定/课程前置/日志append验证后持续私有push。
