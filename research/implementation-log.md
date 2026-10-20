@@ -3432,3 +3432,16 @@ c7f5ac首2089包/74b837仓库外清单及两CLI通过，后核README相对文档
 eead8c阅读末尾回顶超时，aab999保原输出。8a75e6/1463d3三次真实SPA返回均先smooth0后旧timer auto6000。ReadingProgress回顶和拖动明确取消待恢复，保原组件。082565第三build227/255.567秒；6c11e8原源码/6资产核；79341b三次回顶保持0，fb2992真实拖动新位置/书签一致，296582字号/六题/收藏/恢复/阅读库/键盘路径全过。9e5234标题/无结果/正文搜索锚点/目录/前后页related，36a8a4六HTTP下载/最终ZIP及Lab桌面390/返回课程通过。4cf593稳定布局重拍顶部/公式/22px，避免把侧栏过渡帧当最终图；16最终代表原图实看并列清单。末诊断全0，历史Inter/大chunk仍待全书总审。
 
 7d7298关仅本次命名浏览器；首preview关闭保护发现JSON DateTime与字符串比较不等，845f52确认UTC创建时间完全相同，f541d3按ticks核后关9168/4198监听消失，无待poll。无新模型tokenizer/前向/权重/ASR/训练/GPU实验/依赖安装/代理/费用/公开站；原80源、plan-v4科学条件和旧矩阵不改，B听核不重问。正式记录落盘后私有commit/push。直接1710报告与整编收束，再全部家族/原文/Datawhale/许可事实/全书公开验收，Goal active。
+
+
+## 2026-10-21 — 1710研究报告八节制作稿、Lab124与指定段接续审查
+
+父351a23d，Goal active。完整读三项目报告，Model Cards v2物理页3–6§4、Datasheets v8页2–10§1.1/2/3、NeurIPS导言与1–8/12–13采用范围；两页PNG单独实看。源manifest保存URL/状态/字节SHA，原PDF/HTML/提取文本/PNG在ignored.references。Git pdftotext默认编码读取失败、误猜bundled路径不存在、长返回截断均不计阅读成功；改实际Git工具-enc UTF-8后另文件读指定页。ACM两URL403不采用其徽章定义。未计论文或Datawhale全文。
+
+Lab124九份原字节副本510939B从旧Lab121/122/123冻结，原路径/父Git/当前原件一致。新增13句作者辨错题、数值/类型/来源核查CLI、分离作者讲评、完成报告示例及三对象文档说明。1次原CLI产生10数值匹配/2不符/1未检查，语义全部not_evaluated。a162e8独立集合重算48逐题/6汇总，已存1120生成尝试计数与35组内容NLL/保持四格核回；仓库外7实际CLI验证覆盖拒绝、源损坏、NaN、重复JSON键、bool/1与null/0以及中文夸大不被机械理解，临时目录清理。没有重做1120模型生成或原评分。
+
+1710制作稿八节/六完整题解在research/research-reporting-intake-v1/candidate-first-draft.md，涵盖主张/摘要/分母/方法/数据模型系统/失败局限/包/迁移。643dac同站Markdown/KaTeX静态5文件通过，稿6公式，local链接/先修relatedID一致；正式目录271（264+7）不变。9课metadata/标题及1701§3–4、1702§7、1703§6、1704§6、1705§6、1706§5、1707§6、1708§6、1709§8实际复读，part17-reporting-synthesis-v1明确未完成全编技术审查。
+
+本批0模型/处理器/分词/ASR/训练/GPU/权重/依赖安装/代理/云费，未改旧原矩阵，无production build/browser/公开部署；B听核沿用不重问。下一步1710正式课Lab/互动/迁移包/有限站点仓库外浏览器验收，再第17编剩余正文互链与其余全目标。维护首LF/历史12558B固定SHA/课程前置/日志追加核回后私有commit/push，Goal active。
+
+Git暂存首次默认空白检查将Windows CRLF的CR报告为trailing whitespace；随后仅本次命令指定cr-at-eol，保留其余三类空白检查，原字节不变且native exit0。记录见research-reporting-intake-v1/whitespace-check.json；不修改全局Git配置，不通过换行规范化破坏证据SHA。

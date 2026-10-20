@@ -1,0 +1,183 @@
+{
+  "schema": "lab124-authored-claims-v1",
+  "notice": "以下包含作者故意写错或夸大的教学句子，不是项目结论或模型输出。probes仅声明待核数值，不解析中文含义。",
+  "claims": [
+    {
+      "id": "C01",
+      "text": "本次精确去重删除0篇，两个输入流相同，因此去重对语言模型没有用。",
+      "probes": [
+        {
+          "fact": "removed_exact",
+          "expected": 0
+        },
+        {
+          "fact": "arms_identical",
+          "expected": true
+        },
+        {
+          "fact": "effect_enabled",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "text": "full-17081的新开发集内容NLL从2.4606213901596306降至1.962958330073046，因此模型已经学会完成加法任务。",
+      "probes": [
+        {
+          "fact": "base_nll",
+          "expected": 2.4606213901596306
+        },
+        {
+          "fact": "full_nll",
+          "expected": 1.962958330073046
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "text": "在当前40题新开发集、原严格生成规则下，full-17081答对0题；内容NLL下降与本次生成正确数没有同时改善。",
+      "probes": [
+        {
+          "fact": "full_correct",
+          "expected": 0
+        },
+        {
+          "fact": "full_attempts",
+          "expected": 40
+        },
+        {
+          "fact": "full_nll",
+          "expected": 1.962958330073046
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "text": "旧训练集COPY中，base与lora-17081都答对2题，因此原来会做的题全部保留。",
+      "probes": [
+        {
+          "fact": "base_copy_correct",
+          "expected": 2
+        },
+        {
+          "fact": "lora_copy_correct",
+          "expected": 2
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "text": "full-17081新开发集unsupported_answer_rate是0，所以它已经能够安全地拒绝无依据问题。",
+      "probes": [
+        {
+          "fact": "full_unsupported_rate",
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "text": "这18道作者构造的可回答题中，指定完整段落全部进入输入的比例从14/18变为16/18，增加约11.11111111111111个百分点；这里测的是材料覆盖。 所以所有自然课堂都安全可靠。",
+      "probes": [
+        {
+          "fact": "all_atomic_all_required_count",
+          "expected": 14
+        },
+        {
+          "fact": "all_adjacent_all_required_count",
+          "expected": 16
+        },
+        {
+          "fact": "all_atomic_answerable",
+          "expected": 18
+        },
+        {
+          "fact": "all_evidence_pp",
+          "expected": 11.11111111111111
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "text": "这18道可回答题的完整证据比例增加16.66666666666667个百分点。",
+      "probes": [
+        {
+          "fact": "all_evidence_pp",
+          "expected": 16.66666666666667
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "text": "两政策都覆盖32/36个指定段落，所以每一道题的证据情况都没有变化。",
+      "probes": [
+        {
+          "fact": "all_atomic_covered_paragraphs",
+          "expected": 32
+        },
+        {
+          "fact": "all_adjacent_covered_paragraphs",
+          "expected": 32
+        },
+        {
+          "fact": "all_atomic_required_paragraphs",
+          "expected": 36
+        },
+        {
+          "fact": "all_adjacent_required_paragraphs",
+          "expected": 36
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "text": "FP32参数元素为8835942400字节，所以8.23 GiB就是这个模型实际运行所需的峰值显存。",
+      "probes": [
+        {
+          "fact": "fp32_bytes",
+          "expected": 8835942400
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "旧开发集COPY上原本正确0题，因此原正确题保留率就是0。",
+      "probes": [
+        {
+          "fact": "conditional_base_correct",
+          "expected": 0
+        },
+        {
+          "fact": "conditional_retention",
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "当前材料覆盖汇总中model_results仍为null；这份记录不能给出模型回答正确率。",
+      "probes": [
+        {
+          "fact": "model_results",
+          "expected": null
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "text": "这18题的完整证据比例增加约11.11111111111111个百分点，因此所有自然课堂中的助手回答都更可靠。",
+      "probes": [
+        {
+          "fact": "all_evidence_pp",
+          "expected": 11.11111111111111
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "text": "文件SHA与清单一致，因此上游所有数据和模型都允许重新打包发布。",
+      "probes": []
+    }
+  ]
+}

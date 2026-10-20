@@ -1,0 +1,34 @@
+{
+  "reason": "Windows CRLF bytes are intentionally preserved; recognize CR as line terminator while retaining blank-at-eol, blank-at-eof and space-before-tab checks. No global config or source bytes changed.",
+  "runs": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "native_exit": 2,
+      "stdout_bytes": 562829,
+      "stdout_sha256": "775475676001725eaf7ab82d6f452220e569d8b20965581374e48e3246dc6379",
+      "diagnostic_count": 3637,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "native_exit": 0,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diagnostic_count": 0,
+      "stderr": ""
+    }
+  ],
+  "passed_with_crlf_recognized": true
+}
