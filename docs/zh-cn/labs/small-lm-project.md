@@ -42,7 +42,7 @@ sources:
 
 ## 1 下载后先选择自己的检查范围
 
-取得[Lab121可运行练习包](/labs/121-small-lm-project/small-lm-project-v1.zip)，解压后保留`labs`和`research`目录结构，从解压根目录运行。先读`START.txt`和`labs/121-small-lm-project/README.md`。
+取得[Lab121可运行练习包](/labs/121-small-lm-project/small-lm-project-v2.zip)，解压后保留`labs`和`research`目录结构，从解压根目录运行。先读`START.txt`和`labs/121-small-lm-project/README.md`。
 
 数据准备与独立重建只需Python标准库。训练和生成使用你已有的独立PyTorch环境，先在同一终端运行下面的检查，确认解释器与Torch来自预期环境：
 

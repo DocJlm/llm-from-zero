@@ -1,0 +1,201 @@
+<h1>把研究写成别人能质疑、复查和继续的报告</h1>
+<p>现在，你已经有程序、输出文件和几张表。如果把前面三个项目各压成一句话，会得到什么？</p>
+<p>“去重后没变，说明去重无用。”“损失降低，说明模型学会了新能力。”“证据更完整，说明助手回答更可靠。”这三句话都很顺口，也都越过了已有证据。第一个项目的公开语料根本没有形成去重前后的输入差异；第二个项目严格生成仍为0/40；第三个项目还没有模型回答质量结果。</p>
+<p>报告的工作，是让读者知道我们究竟做过什么、发现了什么，以及哪一句还只能当作下一次研究的问题。本课从这些真实结果出发，写出一份读者能沿着文件位置复查，也能明确提出异议的报告。</p>
+<h2>1 一句话里，哪些部分需要证据</h2>
+<p>先看“相邻扩展提高了可靠性”。谁的可靠性？在哪些材料上？与什么比较？提高的是证据覆盖、回答正确、引用支持，还是保存后还能读取？只要其中一项没有写清，读者就可能把最窄的测量理解成最宽的结论。</p>
+<p>把它展开：在六组作者构造的学习记录中，共用同一检索榜单和8段/1200字节上限时，相邻扩展让18道可回答题里“全部指定段落都在输入中”的题数从14变为16。这句话已经接近可检查的主张，因为每个名词都能找到具体对象。</p>
+<table>
+<thead>
+<tr>
+<th>句子中的部分</th>
+<th>本例需要对应的东西</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究对象</td>
+<td>哪六组材料、哪些修订、作者是否看过、是否自然抽样</td>
+</tr>
+<tr>
+<td>比较条件</td>
+<td>单段与相邻扩展的选择规则，共同榜单、预算和停止规则</td>
+</tr>
+<tr>
+<td>测量方式</td>
+<td>什么叫指定段、什么叫完整、未知原因题怎样处理</td>
+</tr>
+<tr>
+<td>结果</td>
+<td>14、16与18分别从哪些逐题记录累计</td>
+</tr>
+<tr>
+<td>解释</td>
+<td>输入证据的完整性变了，能否进一步推出回答改变</td>
+</tr>
+</tbody>
+</table>
+<p>最后一行需要额外证据。即使模型拿到了正确段落，也可能读错数字、误解单位、产生无依据推断，或在保存时失败。把“有机会答对”写成“已经答对”就跨过了未测量的步骤。</p>
+<p>另外两个项目也可以这样改写：</p>
+<ul>
+<li>公开TinyStories固定前缀的精确去重删除数为0，两条训练输入流相同，因此该批材料的去重效果研究停止；这次没有估计去重的效果。</li>
+<li>在CPU微型模型的full-17081分支，新开发集内容NLL由2.460621降至1.962958，原严格生成规则下仍0/40；当前预算没有展示新任务成功。</li>
+</ul>
+<p>这些结论不需要包装成成功。它们告诉后来的研究者，下一步该更换材料、检查输出，还是补充新的测量。<a href="https://neurips.cc/public/guides/PaperChecklist">NeurIPS清单的主张与局限条目</a>要求结论范围与理论或实验依据对应；本课用具体句子练习这种对应关系。</p>
+<ResearchReportingLab mode="claims" />
+<h2>2 用五句话写出一份诚实的摘要</h2>
+<p>摘要不是先说领域很重要，再宣布方法有效。它应让只读这一段的人也不会误会研究范围。可以按“问题—条件—结果—局限—下一步”写五句话，但每一句都要填真实内容。</p>
+<blockquote>
+<p>学习助手可能找到数值却遗漏同一记录中的单位，相邻扩展又可能挤掉其他证据。我们在6组作者构造材料、24道固定问题上，比较共用BM25榜单与8段/1200 UTF-8字节上限的单段保留和相邻扩展。18道可回答题中，全部指定段落进入输入的题数由14增至16，而指定段落总覆盖仍为32/36，局部增益与损失并存。该结果衡量材料可用性，尚无模型回答质量；作者看过全部材料，确认分区只有4个父组。下一步需要在冻结条件下取得真实回答并核查依据，再迁移到更多独立自然材料。</p>
+</blockquote>
+<p>读者现在知道为什么比较、比较了什么、数字是什么，以及不能据此宣称什么。若标题叫“让所有课堂助手更可靠”，仍会误导读者；可以改为“固定材料预算下，相邻扩展怎样改变证据覆盖”。标题、摘要和结论应指向同一个研究对象。</p>
+<p>“我们希望构建可靠助手”可以放在动机里。“已经获得可靠助手”需要任务、质量和部署范围的证据。将目标与已取得成果分开，既不会削弱研究动机，也不会把尚未完成的工作写成结果。</p>
+<p>主报告继续展开方法与结果，附录放详细文件表和命令。不要让正文只剩“见代码”。读者在打开程序之前就应理解比较条件、评价分母和最重要的限制，否则无法判断是否值得投入时间复查。</p>
+<h2>3 给每个百分比带上分母、分区和单位</h2>
+<p>相邻扩展的结果可以写成三个不同的数：完整题比例增加11.11个百分点，相对完整题比例增加约14.29%，确认分区增加16.67个百分点。三个数都可能算对，但不能放在同一句模糊的“提高了多少”后面。</p>
+<p>全部18道可回答题的完整比例是14/18与16/18。绝对差用百分点表示：</p>
+<p class='katex-block'><span v-pre class="katex-display" tabindex="0" role="group" aria-label="公式，较宽时可左右滚动"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mrow><mi>p</mi><mi>p</mi></mrow></msub><mo>=</mo><mn>100</mn><mrow><mo fence="true">(</mo><mfrac><mn>16</mn><mn>18</mn></mfrac><mo>−</mo><mfrac><mn>14</mn><mn>18</mn></mfrac><mo fence="true">)</mo></mrow><mo>≈</mo><mn>11.11.</mn></mrow><annotation encoding="application/x-tex">\Delta_{pp}=100\left(\frac{16}{18}-\frac{14}{18}\right)
+\approx11.11.
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord">Δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">pp</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">18</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">16</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">18</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">14</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">11.11.</span></span></span></span></span></p>
+<p>相对变化以原比例为分母：</p>
+<p class='katex-block'><span v-pre class="katex-display" tabindex="0" role="group" aria-label="公式，较宽时可左右滚动"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mrow><mi>r</mi><mi>e</mi><mi>l</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>16</mn><mi mathvariant="normal">/</mi><mn>18</mn><mo>−</mo><mn>14</mn><mi mathvariant="normal">/</mi><mn>18</mn></mrow><mrow><mn>14</mn><mi mathvariant="normal">/</mi><mn>18</mn></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>14</mn></mfrac><mo>≈</mo><mn>14.29</mn><mi mathvariant="normal">%</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\Delta_{rel}=\frac{16/18-14/18}{14/18}=\frac{2}{14}\approx14.29\%.
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord">Δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.363em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">14/18</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">16/18</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">14/18</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">14</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">14.29%.</span></span></span></span></span></p>
+<p>确认分区只有12道可回答题，变化是9/12到11/12，所以差值为16.67个百分点。报告应先列开发、确认，再在确有用途时给描述性合并。合并不能创造一个从未看过的确认集。</p>
+<p>再看“都覆盖32/36段”。P01/P04各少一段，P05/P06各多一段，总数抵消；每题情况并不相同。逐题覆盖先算比例再平均，也不必等于合并所有段落后的比例。若第i题有<span v-pre class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">r_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>个指定段，实际覆盖<span v-pre class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">c_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>个：</p>
+<p class='katex-block'><span v-pre class="katex-display" tabindex="0" role="group" aria-label="公式，较宽时可左右滚动"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>逐题平均</mtext><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mfrac><msub><mi>c</mi><mi>i</mi></msub><msub><mi>r</mi><mi>i</mi></msub></mfrac><mo separator="true">,</mo><mspace width="2em"/><mtext>合并段落比例</mtext><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>c</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>r</mi><mi>i</mi></msub></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\text{逐题平均}=\frac1n\sum_i\frac{c_i}{r_i},\qquad
+\text{合并段落比例}=\frac{\sum_i c_i}{\sum_i r_i}.
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">逐题平均</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.5991em;vertical-align:-1.2777em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord cjk_fallback">合并段落比例</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4254em;vertical-align:-0.9857em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4397em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.162em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.6897em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.162em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9857em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span></p>
+<p>本例分别为25/27与32/36。前者每题同权，后者让指定段较多的题贡献更多权重。两者都不是模型准确率。</p>
+<p>还有一种不能填成百分比的情况。旧任务的条件保留率是“基线原本答对的题，后来还答对多少”。分母为0时，0/0没有定义，记录应为null并说明原因。它不同于“16道旧开发题中答对0题”的总体0/16。前者缺少可条件化对象，后者是已经测得的零正确数。</p>
+<p>不确定性也要保留单位。本项目同一父材料派生多题，重跑三次仍是那些材料。不能把题数、段数或运行次数都当作独立新来源，再画一条看似很窄的误差线。少量父组的描述性结果可以如实报告；若要推断自然课堂总体，需要说明新的抽样单位、分组和分析假设。</p>
+<ResearchReportingLab mode="denominators" />
+<h2>4 把方法写到别人知道怎样重做，以及怎样查错</h2>
+<p>“用了BM25和相邻扩展”不够。一个复查者至少需要知道：权限什么时候过滤、top几、同分怎样排、相邻能否跨文档、去重发生在预算前还是后、放不下时停止还是跳过、预算按字符、字节还是token计。这些看似细小的决定都可能改变结果。</p>
+<p>先在正文用一个具体例子解释：P01的前两个扩展单元占了六段，第三个单元需要再加三段，超过八段预算，所以整组停止。读者理解了这一步，再看固定版本和程序会容易得多。不要把“固定输入上限”写成“输入长度完全相同”；实际文字token总量为17851与18692。</p>
+<p>复查入口可以分四层：</p>
+<ol>
+<li>报告表格和清楚的指标定义，让人知道要检查什么。</li>
+<li>逐题记录与参考集合，让人可以重新累计分子、分母。</li>
+<li>固定来源、代码版本、环境与实际命令，让人知道用什么重做。</li>
+<li>原输出、失败记录和新旧版本关系，让人能够查明结果为何不同。</li>
+</ol>
+<p>Lab124冻结9份前序记录，只用标准库检查声明数值。在实验目录执行：</p>
+<pre><code class="language-sh">python reporting_v1.py --out results/my-report-check
+</code></pre>
+<p>新输出中的<code>facts.all_evidence_pp</code>列出源文件ID、文件内位置、采用值和算式。<code>/metrics/4/all_required_count</code>是一个JSON Pointer：依次进入<code>metrics</code>、第5个列表元素和<code>all_required_count</code>。<code>source-lock-v1.json</code>再把文件ID接到原目录、父提交和SHA。这样，改错一个表格时能回到具体记录，而不是重新猜数据从哪来。</p>
+<p>SHA相同只表示字节与清单一致。清单本身可以写错，原记录可以有缺陷，引用段也可能不支持结论。因此应同时保留另一种检查方法。例如从逐题<code>required_ids</code>和<code>retained_ids</code>重新做集合交集，核对完整题数和覆盖数，而不只读取原汇总的<code>passed</code>。</p>
+<p>同一作者另写一个程序复算，增加了发现某些实现错误的机会；它没有变成外部独立审阅。移到新目录能够运行，也只说明那条实际运行过的路径。报告需要写出检查了哪一段，不能用“已复现”三个字代替范围。</p>
+<h2>5 分别说明数据、模型和整个系统</h2>
+<p>一张“模型说明”不能回答数据怎样产生，也不能回答保存失败以后会怎样处理。先认清对象，再填写文档。</p>
+<p>数据说明要回答：一条记录是什么，谁产生和选择，哪些记录共享来源，怎样处理与分区，哪些东西没有记录，允许怎样取得和使用，错误怎样更正。<a href="https://arxiv.org/abs/1803.09010v8">Datasheets的生命周期问题</a>提供了这些观察角度。对本例，最关键的回答不是“数据高质量”，而是“六组作者构造材料，作者看过全部内容；原生文字不经过OCR；多个问法共享父组；未知原因题不得补造答案”。</p>
+<p>模型说明要把版本、预期用途、评价条件、训练与评价来源、限制放在一起。<a href="https://arxiv.org/abs/1810.03993v2">Model Cards §4</a>强调这些信息需要结合具体模型和使用情境。Lab122的CPU微型模型是50144参数，full-17081从旧任务base继续12次更新；它不是公开Qwen3-0.6B训练效果的替代证据。新开发集NLL降低而生成0/40，应同时出现在说明里。</p>
+<p>系统说明还要覆盖模型前后的边界。Lab123先判断权限和修订，再检索与装配输入；候选的引文存在检查、语义评审、保存、重开是不同步骤。作者写出的“900克”可以附真实引文并机械通过，说明引文存在无法代替含义判断。某条未审笔记不会因后来追加评审就自动变成已审内容，也应说明。</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>不能省略的本例信息</th>
+<th>写“未知”比猜测更准确的字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据</td>
+<td>作者构造、父组关系、修订、缺失原因、分区</td>
+<td>自然课堂代表性并未测量</td>
+</tr>
+<tr>
+<td>微型模型</td>
+<td>真正运行的结构、更新、损失与生成结果</td>
+<td>更大模型与更多训练后的效果</td>
+</tr>
+<tr>
+<td>助手系统</td>
+<td>输入、权限、候选、评审与持久状态边界</td>
+<td>真实模型质量、完整模型运行峰值</td>
+</tr>
+</tbody>
+</table>
+<p>Lab124的<code>DOCUMENTATION-EXAMPLES-V1.md</code>给出了已填好的三个示例。复用时要替换对象和证据，而不是只换标题。若换成真实课堂数据，“作者构造，无真实学生记录”便不再成立，采集与使用条件需要重新交代。说明中的维护人、修订方式和支持期限也必须符合实际，不能凭模板承诺长期服务。</p>
+<h2>6 让失败和局限改变结论，而不只是占一个小节</h2>
+<p>“数据少、算力有限、未来继续优化”对下一位研究者帮助很小。具体失败应回答：发生在哪个阶段，哪些结果受影响，哪些解释仍成立，下一项检查能够区分什么。</p>
+<table>
+<thead>
+<tr>
+<th>真实观察</th>
+<th>当前允许的判断</th>
+<th>仍不能确认的事</th>
+<th>有区分力的下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>去重后输入完全一致</td>
+<td>本批未形成处理对照</td>
+<td>去重在有重复语料上的效应</td>
+<td>先固定另一个确有处理差异、来源清楚的材料设计</td>
+</tr>
+<tr>
+<td>NLL降但严格生成0/40</td>
+<td>两种指标未同时改善</td>
+<td>唯一根因是训练太少还是格式/任务学习问题</td>
+<td>检查原输出和分类；另定能区分解释的诊断，不改原评分</td>
+</tr>
+<tr>
+<td>证据完整题数增加，模型结果缺失</td>
+<td>材料覆盖发生变化</td>
+<td>回答是否正确、有依据、成功保存</td>
+<td>固定条件取得真实回答，按完整题集合和显式评审计分</td>
+</tr>
+<tr>
+<td>多进程初始化失败</td>
+<td>此次未进入训练更新</td>
+<td>某一个后端原因是否就是根因</td>
+<td>缩到最小初始化/通信诊断，保留原错误与环境</td>
+</tr>
+</tbody>
+</table>
+<p>缺测要与错误分开。没有模型输出不是模型答错；未尝试不是已失败；作者控制通过不是模型答对。即使最终某个演示成功，失败尝试仍消耗资源，也可能说明使用条件更窄。<a href="https://neurips.cc/public/guides/PaperChecklist">NeurIPS资源条目</a>提示报告研究整体与展示实验的成本差别；本项目具体做法是保留准备、失败、恢复和已知缺测的阶段记录。</p>
+<p>资源也有证据层级。参数量乘每元素字节数，是确定条件下的算式；峰值显存是一次运行的测量；“两卡能快一倍”则是需要对照的经验判断。本例FP32参数元素约8.229GiB，不能据此说8.23GiB显卡能够完成推理。副本不合并单卡容量，切分还涉及通信与共享权重位置。这些限制应影响资源建议，而不只放在表格脚注里。</p>
+<p>修改实验后，写新版本与新目录，说明哪项比较还可保留。原来的确认集已经参与设计判断，就不能继续称为新方案从未看过的测试。失败记录有价值，是因为它约束我们下一次能问什么、怎样比较，而不是因为所有失败都天然算作发现。</p>
+<h2>7 交付一个可使用的包，别让检查脚本代替思考</h2>
+<p>一个包应明确：包含哪些正文、程序、原记录、来源和许可；怎样执行一条最小复查命令；预期看到什么；哪些模型、数据、依赖需要另外取得；哪些完整运行没有做过。只给一个下载链接，读者仍然不知道它能验证哪句话。</p>
+<p>Lab124包括9份冻结记录和13句辨错题，不包括前三个项目的全部原材料与依赖。程序输出13句中10句数值相符、2句不符、1句未检查，全部语义状态均为<code>not_evaluated</code>。这不是十句正确、两句错误的自动评分。</p>
+<p>C06说“这18题完整证据比例增加11.11个百分点”，C12在同一数字后加“因此所有自然课堂更可靠”。两句的数值探针相同，程序也会给相同机械结果。读者必须自己指出后半句新增了未研究的材料总体、模型质量和使用情境。</p>
+<p>同理，文件完整不表示许可完整。一个上游模型的配置、权重、论文和训练数据可能分别有不同条件；下载成功、SHA吻合或仓库里有一份LICENSE，都不能代替逐项记录来源与适用范围。发布包保留原许可、修改说明和缺失资产的获取入口，避免把没有分发的文件写成已经包含。关于资产版本与原许可的报告要求可查<a href="https://neurips.cc/public/guides/PaperChecklist">NeurIPS许可和资产条目</a>；本实验不会根据摘要值自动判断使用权。</p>
+<p>复查命令应在新目录保存结果，拒绝覆盖历史。若检查程序本身有错误，保留失败版本和诊断，再输出修正版；不要悄悄改旧记录让它通过。真正便于合作的包，会让读者看到差异在哪里、应该质疑哪一步，而不是只留下一个绿色的“全部通过”。</p>
+<h2>8 把本编的方法交给下一项研究</h2>
+<p>第十七编的各个环节现在可以连起来：1701把目标变成可检查的问题；1702找到原文依据；1703固定要复查的主张；1704安排对照与随机性；1705利用失败缩小解释；1706让结果接回运行和资源；1707–1709把它们用在训练、能力改进和学习助手；本课把这些关系写给下一位读者。</p>
+<p>交付时，选一条主张，从正文的句子出发，走到分母、原记录、来源与方法，再返回结论。只要中间某一环还没有证据，就把它标成下一项工作，或收窄句子。报告不必把所有疑问都解决，但需要让疑问有具体位置。</p>
+<p>在<a href="/zh-cn/labs/research-reporting">Lab124实验页</a>下载报告、证据与标准库检查程序。先自行改写13句辨错题，再展开独立存放的作者讲评。</p>
+<p>完成下面六题，再用同样方式改写自己的项目。</p>
+<p><strong>练习1：改标题和摘要。</strong> 原标题是“去重让所有小模型更高效”。实际观察只有固定公开前缀删除0篇、两条输入流相同、研究停止。给出一个标题和三句摘要。</p>
+<details>
+<summary>参考答案：没有形成对照也能清楚报告</summary>
+<p>标题可写“固定公开语料前缀的精确去重预检查”。摘要：我们原计划比较保留与精确去重在固定训练预算下的效果。该批材料删除0篇，两条训练输入完全一致，因此未启动效果研究，也没有取得去重收益估计。后续先选择来源与处理差异清楚的新材料并冻结设计，再进行训练对照。不能声称无收益，因为没有实际改变处理条件。</p>
+</details>
+<p><strong>练习2：修正百分比。</strong> 一张表把“全部18题14→16”写成“准确率增加16.67%”。至少指出三处问题，并给出可以发表在本报告中的表述。</p>
+<details>
+<summary>参考答案：先固定测量对象，再算差值</summary>
+<p>这里测的是指定证据完整比例，不是回答准确率；全部分母是18，16.67个百分点属于确认12题；百分比与百分点也混用了。可写“在18道作者构造的可回答题中，全部指定段落进入输入的比例由14/18变为16/18，增加11.11个百分点；相对原比例增加14.29%”。主表宜采用前一种，并另列开发和确认。不要把18题说成18份独立自然材料。</p>
+</details>
+<p><strong>练习3：总数没变是否等于保持？</strong> 24道旧训练COPY题，base答对2题，LoRA也答对2题，配对记录为保持1、丢失1、新增1、两边错21。旧开发COPY的基线答对0题，训练者把条件保留率填为100%。怎样改？</p>
+<details>
+<summary>参考答案：逐题对应与条件分母</summary>
+<p>训练COPY的原正确保留率是1/2=50%，总正确数不变来自一次丢失和一次新增抵消。它还是训练诊断结果，不能当未见数据保持结论。旧开发COPY原正确分母为0，条件保留率应是null，理由为基线无正确题；总体正确数可另报0/8。填100%把空条件误写成能力完全保持，填0%也制造了并不存在的条件测量。</p>
+</details>
+<p><strong>练习4：写一段有用的局限。</strong> 已知40题生成中17题未结束、23题格式错误，unsupported_answer_rate为0，NLL下降。请改写“模型已经安全地学会拒答，未来只需加大算力”。</p>
+<details>
+<summary>参考答案：分类顺序让0有了不同含义</summary>
+<p>可写“当前新开发集严格生成没有正确题：17题未结束、23题格式错误。无依据作答分类为0受到前序互斥分类影响，不能推出拒答能力；正确前缀下内容NLL下降也未转化为本次任务成功。下一步先核原生成轨迹与终止/格式错误，再为可区分的原因设计新诊断，原输出和评分保持不变。”单凭这些结果还不能认定扩大算力会解决哪个问题。</p>
+</details>
+<p><strong>练习5：给一份资源说明补齐边界。</strong> 程序计算出2,208,985,600参数、FP32每元素4字节。有人写“已实测8.23GiB峰值，两张4.2GiB显卡可直接运行”。应怎样报告？</p>
+<details>
+<summary>参考答案：参数元素、峰值和切分是三个问题</summary>
+<p>乘积为8,835,942,400字节，除以<span v-pre class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>30</mn></msup></mrow><annotation encoding="application/x-tex">2^{30}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span></span></span></span></span></span></span></span>约8.229GiB，是参数元素占用算式。没有包含缓存、激活、临时量、框架和加载峰值，所以不能称实测峰值，也不能据此挑选刚好等容量的卡。两卡完整副本各自需要容纳模型；若设计切分，需要明确设备映射、共享权重、缓冲区与通信，并实际测量后再判断。未得到的峰值保留缺测。</p>
+</details>
+<p><strong>练习6：让检查通过，但让结论变错。</strong> 保留C06的所有数值探针，在中文句末增加一个未受支持的结论，运行到新目录。程序为什么仍可匹配？最终报告怎样避免误导？</p>
+<details>
+<summary>参考答案：它检查声明数值，不理解整句话</summary>
+<p>例如加“所以所有自然课堂中的助手都回答得更好”。程序只比较预先指定的<code>probes</code>与冻结事实，没有把中文解析成新的待证主张，因而仍匹配。这不证明扩展部分正确。报告应保留材料、政策、段落指标和18题范围，明确模型质量与自然材料泛化尚未取得；将新问题放入后续研究。作者讲评与机械结果分别展示，不能把<code>matched</code>改名为“结论正确”。</p>
+</details>
