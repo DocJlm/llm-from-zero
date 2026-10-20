@@ -13,6 +13,7 @@ prerequisites:
     title: 只改一小部分参数：LoRA 的低秩增量
     link: /zh-cn/course/10-finetuning/lora-low-rank-updates
 related:
+  - course-designing-controlled-comparisons
   - lab-replication-target
   - course-formulating-research-questions
   - course-comparing-uncertain-scores

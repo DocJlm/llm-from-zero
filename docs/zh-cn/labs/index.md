@@ -29,4 +29,6 @@ outline: false
 
 沿[固定实现的小层检查](./replication-target)，把协议、实际运行和允许结论对应起来。
 
+用[四种条件与随机状态练习](./controlled-comparisons)，核对权重、组合差异和实际取数记录。
+
 <ContentDirectory kind="lab" />

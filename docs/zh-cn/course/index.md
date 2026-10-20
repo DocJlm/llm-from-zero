@@ -21,4 +21,6 @@ outline: false
 
 找到依据后，先[固定要检查的复现结论](./17-independent-research/reproducing-a-specific-claim)，再决定需要怎样运行与比较。
 
+再把[对照、消融和随机性放进同一设计](./17-independent-research/designing-controlled-comparisons)，让每个差值都有明确的比较条件。
+
 <ContentDirectory kind="course" />

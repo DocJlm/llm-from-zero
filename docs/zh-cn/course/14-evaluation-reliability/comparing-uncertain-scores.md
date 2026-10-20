@@ -16,6 +16,7 @@ prerequisites:
     title: 适配以后，原来的能力还在吗
     link: /zh-cn/course/10-finetuning/checking-retained-abilities
 related:
+  - course-designing-controlled-comparisons
   - course-checking-model-judges
   - course-designing-task-evaluation
   - course-evaluating-reasoning-training
