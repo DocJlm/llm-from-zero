@@ -17,4 +17,6 @@ outline: false
 
 已有一个可运行的学习助手以后，从[写清这次研究要回答什么](./17-independent-research/formulating-research-questions)开始，把问题、比较条件和允许的结论连起来。
 
+接着沿[一条文献结论追查原件、脚注与实现](./17-independent-research/reading-research-evidence)，分清原文观察、自己的计算和还不知道的部分。
+
 <ContentDirectory kind="course" />

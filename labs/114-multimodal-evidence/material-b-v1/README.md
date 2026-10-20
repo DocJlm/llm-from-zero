@@ -4,7 +4,7 @@
 
 speech-main.wav（18.915秒）与speech-correction.wav（13.74秒）由Windows本地Microsoft Huihui Desktop合成。来源、SAPI版本、固定声音ID、格式和参数见speech-generation.json；没有麦克风、云服务或声音克隆。语音引擎、声音库和微软雅黑字体文件不在本目录分发，字体身份只记录摘要。
 
-speech-scripts.json是预定朗读文本；speech-format-check.json只核字节/格式/波形；material-review-v1.json记录已经完成的视觉检查与待完成的音频听核。不能把生成脚本当作已经核听的参考转写。已经发出实际试听请求，未收到结果前B05/B06保留待审，不填写识别成绩或词时间。
+speech-scripts.json保留原生成输入；speech-format-check.json只核字节/格式/波形；material-review-v1.json保留当时的视觉核查和听核待办。用户已完整试听两段并确认“与脚本一致且清楚”，新material-review-v2.json将这份人工结果绑定原WAV和脚本SHA。questions-reference-v2.json据此开放B05整段语义参考，B06整段更正内容已核；首秒短窗与词时间仍未单独核查。没有新增识别成绩，也不将用户听核写成助手已听过。TTS公开再分发条件仍待最终审计。
 
 questions-reference-v1.json与author-reference.json是维护/评审材料，不给模型。import-request.json只导入四图两音；生成的8个view既有整件，也有只含数字6的裁剪和首16000样本的精确切片。使用build.json中的真实catalog身份采用进工作库，再按view_id组包。
 

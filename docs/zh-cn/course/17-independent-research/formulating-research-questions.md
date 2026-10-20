@@ -13,6 +13,7 @@ prerequisites:
     title: 小幅领先值得相信吗
     link: /zh-cn/course/14-evaluation-reliability/comparing-uncertain-scores
 related:
+  - course-reading-research-evidence
   - lab-research-question
   - course-designing-task-evaluation
   - course-data-splits-generalization

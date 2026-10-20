@@ -1,0 +1,111 @@
+---
+id: lab-evidence-reading
+title: 把一句话连回它实际采用的证据
+description: 完成七条原文阅读记录，手算速度分母、验证点差和定义反例，再与有限算术报告核对。
+kind: lab
+part: 独立研究实验
+order: 130
+prerequisites:
+  - id: course-reading-research-evidence
+    title: 从一句结论找到它真正的依据
+    link: /zh-cn/course/17-independent-research/reading-research-evidence
+  - id: course-python-install-environments
+    title: 安装 Python、运行文件与隔离依赖
+    link: /zh-cn/course/02-computer-python/python-install-environments
+related:
+  - lab-research-question
+  - course-lora-low-rank-updates
+hardware: 人工原文阅读与Python标准库算术；无需GPU，不运行模型
+code: labs/116-evidence-reading/README.md
+sources:
+  - title: LoRA 原始论文
+    url: https://arxiv.org/abs/2106.09685v2
+    version: v2；采用p4—5、表5/15与附录G的指定位置
+  - title: Microsoft loralib Linear
+    url: https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib/layers.py
+    version: 固定commit的相关语句；不代表论文当年实现，不运行上游
+  - title: Improving Reproducibility in Machine Learning Research
+    url: https://jmlr.org/papers/v22/20-303.html
+    version: JMLR2021；采用p12—13图5、讨论与限制
+---
+
+# 把一句话连回它实际采用的证据
+
+“任务增量只有约35MB，所以不需要基座”“吞吐从32.5变成43.1，就是增加25%”“三个网页都这样说，就是三次独立验证”。这些句子各自跳过了一步。练习的重点，是找出跳过了什么，并把条件写回结论。
+
+这里的待核句由本书为教学改写，并非原作者逐字引文。你的主要产物是人工阅读记录；Python只负责几项可复算的算术，不给论文或你的理解自动打分。
+
+## 1 准备原件入口和记录模板
+
+下载[Lab116完整练习包](/labs/116-evidence-reading/evidence-reading-v1.zip)，解压后保持`labs`目录结构。已经有仓库的读者可直接使用相同路径。
+
+在`labs/116-evidence-reading/`中打开`reading-task-v1.json`。它列出七句待核目标、固定原件入口、页码或行号、阅读时需要追问的问题。原论文和第三方源码没有打包；请沿官方入口打开指定版本，不能随手用另一个版本替换。
+
+把`my-reading-template.md`复制为自己的文件，例如`my-reading.md`。模板上的位置只是提示，初始状态都是未读、尚未判断。也可以单独下载[任务与来源](/labs/116-evidence-reading/reading-task-v1.json)、[空白记录模板](/labs/116-evidence-reading/my-reading-template.md)与[文件校验值](/labs/116-evidence-reading/SHA256SUMS.txt)。
+
+做算术时需要Python 3.12或更新版本，仅使用标准库。阅读本身不需要安装模型框架或下载模型权重。
+
+## 2 先独立完成七条阅读记录
+
+每条记录分开写来源版本、实际读过的位置、原文观察、自己的计算或推断、判断与理由、未知项、改写结论。不要先打开参考答案再把内容记成自己已经读过。
+
+| 目标 | 找到位置以后，还要核什么 |
+| --- | --- |
+| C1：小增量能否独立运行 | 脚注4中的基座需求；训练参数、任务文件、运行对象是否混在一起 |
+| C2：速度变了多少 | 脚注5的两数、共同条件；吞吐与固定工作量用时的分母 |
+| C3：是否逐项占优 | 表5的两行点值，表15的参数预算；rank是否同时变化 |
+| C4：代码怎样初始化 | 论文、该commit的注释与实际语句分别写了什么 |
+| C5：是否一定没有额外延迟 | 预先合并、未合并分支和实际计时之间还缺什么 |
+| C6：附录等式是否符合定义 | 原第23—24页图，而非只看PDF抽取文字；定义与印刷末式 |
+| C7：清单是否已证明有效 | 图5的分组、正文对协变量和因果结论的限制 |
+
+“我还没有取得相应分析程序”是一条有用记录。它明确下一步缺什么，比猜测作者实际运行过程更可靠。只读本练习指定位置时，就写这个范围，不记成整篇通读。
+
+## 3 先在纸上算三个问题
+
+第一项使用作者报告的32.5与43.1。吞吐相对增加为106/325，约32.62%；固定工作量、只计逆吞吐时间时，用时相对减少为106/431，约24.59%。说明第二种算法额外假设了什么，而不是只交两个百分比。
+
+第二项取表5的两个条件：Q/V r4与四矩阵r2。WikiSQL均73.7；MultiNLI分别91.3、91.7。后者减前者，点差是0和0.4个百分点。这里没有计算显著性，也没有得到广泛任务上的排名。
+
+第三项使用本书构造的二维例子。相同的两组单位方向给S=2、D²=0；定义S/p给1，印刷末式(1−D²)/p给1/2。彼此正交时S=0、D²=2，两者分别为0与−1/2。这个反例定位的是指定等式；分析代码是否使用了这个式子仍需另查。
+
+## 4 保存一次真实算术报告
+
+在解压根目录或仓库根目录执行，输出目录必须是尚不存在的新路径：
+
+~~~powershell
+python -X utf8 labs/116-evidence-reading/check_arithmetic_v1.py --input labs/116-evidence-reading/numeric-inputs-v1.json --output labs/116-evidence-reading/results/my-arithmetic
+~~~
+
+新目录保留输入原字节、运行程序副本和`report.json`。在报告中核对`rates`的两个精确分数、`table5_second_minus_first_percentage_points`的0与2/5，以及`formula_cases`的两个反例。2/5个百分点就是0.4个百分点，不是相对增加0.4%。
+
+`input_sha256`帮助你确认是哪份输入；它不会核实原论文是否真的写过这些数字。程序也没有自动听读PDF、执行LoRA或测量吞吐。输入文件已经分别标出“作者报告数字的转录”和“本书构造例子”。
+
+再次使用同一个输出目录会被拒绝，原报告保留。下一次运行请换目录名。包内保存的`results/reference-v1/arithmetic/report.json`是作者的有限算术参考，你自己的运行应生成另一份报告。
+
+## 5 对照参考判断时检查理由
+
+完成自己的七条记录后，再打开`reference-judgments-v1.json`。参考判断由作者阅读指定来源后撰写，不能当作程序重新查证了原件。对照时看你的理由有没有覆盖同样的条件、版本与未知项，不必照抄表述。
+
+比如，C4可以准确写“这个commit的Linear对A调用kaiming_uniform_、对B调用zeros_”。再往前一步断言“论文当年的训练一定用了该实现”，就超出了这份后续代码快照提供的证据。
+
+若你与参考判断不同，先把双方具体引用位置并列。可能是版本不同，也可能是一方扩大了主张，或漏读了脚注。发现本书错误时也保留同样可回查的记录，不以“参考答案如此”作为最后理由。
+
+## 6 让检查失败说明一个具体问题
+
+| 现象 | 含义 | 接下来检查 |
+| --- | --- | --- |
+| 输出目录已经存在 | 程序拒绝覆盖先前结果 | 保留旧目录，给新运行换名 |
+| 吞吐填成0 | 不能用除法得到有限的逆吞吐时间 | 核转录；没有有效值就保留未知 |
+| 两行指标列不同 | 不能把不同任务按位置直接相减 | 对齐实际同名指标，别补假数字 |
+| p=1时两式相同 | 特殊情形没暴露印刷末式的问题 | 再看p=2，而非宣布所有维数都成立 |
+
+代码里的六项检查覆盖具体分母、定义反例、特殊维数和所选表格点差。它们通过，也不能保证你正确读完了来源。若手工把数字抄错但仍满足格式，程序可能照样给出一个算对的错误输入结果。
+
+## 7 交出能够复查的阅读过程
+
+交七条人工记录、一份自己实际运行的报告，以及“哪些证据仍缺”的短表。区分原作者测量、本书转录计算、本书构造例子与你自己的推断。没有词句、页码或实现依据的部分保持未知。
+
+用[课程中的两个互动](/zh-cn/course/17-independent-research/reading-research-evidence)再检查分母与反例；互动与本实验一样不会产生模型成绩。之后再选择一个具体待复现主张，决定需要核实现、数据、训练还是测量条件。
+
+本次算术用CPU即可。实际模型训练资源、速度或质量的复现需要另一份完整方案；这几项小计算的耗时不能被写成模型实验成本。

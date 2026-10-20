@@ -3992,6 +3992,52 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/115-research-question/README.md"
   },
   {
+    "id": "lab-evidence-reading",
+    "title": "把一句话连回它实际采用的证据",
+    "description": "完成七条原文阅读记录，手算速度分母、验证点差和定义反例，再与有限算术报告核对。",
+    "kind": "lab",
+    "part": "独立研究实验",
+    "order": 130,
+    "prerequisites": [
+      {
+        "id": "course-reading-research-evidence",
+        "title": "从一句结论找到它真正的依据",
+        "link": "/zh-cn/course/17-independent-research/reading-research-evidence"
+      },
+      {
+        "id": "course-python-install-environments",
+        "title": "安装 Python、运行文件与隔离依赖",
+        "link": "/zh-cn/course/02-computer-python/python-install-environments"
+      }
+    ],
+    "related": [
+      "lab-research-question",
+      "course-lora-low-rank-updates"
+    ],
+    "hardware": "人工原文阅读与Python标准库算术；无需GPU，不运行模型",
+    "code": "labs/116-evidence-reading/README.md",
+    "sources": [
+      {
+        "title": "LoRA 原始论文",
+        "url": "https://arxiv.org/abs/2106.09685v2",
+        "version": "v2；采用p4—5、表5/15与附录G的指定位置"
+      },
+      {
+        "title": "Microsoft loralib Linear",
+        "url": "https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib/layers.py",
+        "version": "固定commit的相关语句；不代表论文当年实现，不运行上游"
+      },
+      {
+        "title": "Improving Reproducibility in Machine Learning Research",
+        "url": "https://jmlr.org/papers/v22/20-303.html",
+        "version": "JMLR2021；采用p12—13图5、讨论与限制"
+      }
+    ],
+    "slug": "labs/evidence-reading",
+    "link": "/zh-cn/labs/evidence-reading",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/116-evidence-reading/README.md"
+  },
+  {
     "id": "paper-olmo-3",
     "title": "带读 OLMo 3：怎样判断一批数据值得继续训练",
     "description": "沿着代理指标、混合约束、microanneal、去污染和OLMoRL公式，检查数据选择与性能变化之间的证据。",
@@ -7735,6 +7781,7 @@
       }
     ],
     "related": [
+      "course-reading-research-evidence",
       "course-qlora-quantized-base",
       "course-validation-modes-regularization"
     ],
@@ -14441,6 +14488,7 @@
       }
     ],
     "related": [
+      "course-reading-research-evidence",
       "lab-research-question",
       "course-designing-task-evaluation",
       "course-data-splits-generalization",
@@ -14469,5 +14517,58 @@
     "slug": "course/17-independent-research/formulating-research-questions",
     "link": "/zh-cn/course/17-independent-research/formulating-research-questions",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/115-research-question/README.md"
+  },
+  {
+    "id": "course-reading-research-evidence",
+    "title": "从一句结论找到它真正的依据",
+    "description": "用LoRA论文的资源数字、消融表、附录与固定代码，练习把作者主张、原文观察、自己的计算和仍未知的部分分开。",
+    "kind": "course",
+    "part": "第十七编 · 独立研究与综合项目",
+    "order": 1702,
+    "prerequisites": [
+      {
+        "id": "course-formulating-research-questions",
+        "title": "先写清楚，这次研究要回答什么",
+        "link": "/zh-cn/course/17-independent-research/formulating-research-questions"
+      },
+      {
+        "id": "course-lora-low-rank-updates",
+        "title": "只改一小部分参数：LoRA 的低秩增量",
+        "link": "/zh-cn/course/10-finetuning/lora-low-rank-updates"
+      }
+    ],
+    "related": [
+      "lab-evidence-reading",
+      "course-comparing-uncertain-scores",
+      "course-observing-and-intervening",
+      "course-qlora-quantized-base"
+    ],
+    "goals": [
+      "从自己的研究问题建立检索与阅读顺序，而不是堆积论文名",
+      "把每个待核结论绑定到固定版本和具体位置",
+      "分清方法、点值、统计判断、代码行为与实际执行证据",
+      "完成一份带条件、理由、未知项和改写结论的阅读记录"
+    ],
+    "code": "labs/116-evidence-reading/README.md",
+    "sources": [
+      {
+        "title": "LoRA 原始论文",
+        "url": "https://arxiv.org/abs/2106.09685v2",
+        "version": "固定v2；本章重读p1/4/5/10/23/24文字与原页图，完整旧阅读范围另记"
+      },
+      {
+        "title": "Microsoft loralib Linear",
+        "url": "https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib/layers.py",
+        "version": "固定commit；本章采用L12—31、90—153静态路径，不当作论文发表时快照或已执行库"
+      },
+      {
+        "title": "Improving Reproducibility in Machine Learning Research",
+        "url": "https://jmlr.org/papers/v22/20-303.html",
+        "version": "JMLR22(164),2021；采用p12—13观察性结论与未决项，继承已有全文阅读"
+      }
+    ],
+    "slug": "course/17-independent-research/reading-research-evidence",
+    "link": "/zh-cn/course/17-independent-research/reading-research-evidence",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/116-evidence-reading/README.md"
   }
 ]

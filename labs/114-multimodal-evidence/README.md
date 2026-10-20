@@ -1,6 +1,6 @@
 # Lab114：让图像和声音证据回到原件
 
-正式课程1618与Lab114实验页已接入本地VitePress站点，入口分别为docs/zh-cn/course/16-multimodal/multimodal-evidence-assistant.md与docs/zh-cn/labs/multimodal-evidence-assistant.md。八节正文、六题题解和六个机制交互已逐段审校；站点生产与浏览器结果以research/evidence-formal-build-v1及output/playwright/evidence1618-formal为准。完整实验设计采用MODEL_EXPERIMENT_DESIGN_V2.md，旧版本和首次运行证据保留。B音频听核及公开再分发审计仍待，完整权重推理未执行，整书尚未验收或公开。
+正式课程1618与Lab114实验页已接入本地VitePress站点，入口分别为docs/zh-cn/course/16-multimodal/multimodal-evidence-assistant.md与docs/zh-cn/labs/multimodal-evidence-assistant.md。八节正文、六题题解和六个机制交互已逐段审校；站点生产与浏览器结果以research/evidence-formal-build-v1及output/playwright/evidence1618-formal为准。完整实验设计采用MODEL_EXPERIMENT_DESIGN_V2.md，旧版本和首次运行证据保留。B两段音频已获用户完整听核确认，绑定记录见material-b-v1/material-review-v2.json；短窗/词时间与公开再分发审计仍待，完整权重推理未执行，整书尚未验收或公开。
 
 以下按实现阶段保留历史入口：独立packet_v2只接受早期文字来源；当前同库packet_v4/workspace_asr_v1增加已核来源的ASR派生，model_cli_v3是当前源码模型入口，独立安装包提供llm-evidence命令。历史段落的“当前”指该阶段，不覆盖后面的已完成实现。
 
@@ -157,7 +157,7 @@ preflight输出实际prompt、messages、inputs.npz和report.json。报告中给
 
 ## 原创B素材与自己的资料
 
-[B素材目录](material-b-v1/)包含三张“分母”讲义及一张图内指令对照页，两段本地Huihui TTS讲解。全部数字是作者设定的教学例子。speech-scripts.json是生成输入，不是已核听的转写；实际音频为18.915秒/13.74秒，格式与信号已检查，听核/词时间仍未完成。material-review-v1.json记录视觉核对和当前听核状态；questions-reference-v1.json把作者评审规则与模型输入分开，B05/B06仍待语音参考。
+[B素材目录](material-b-v1/)包含三张“分母”讲义及一张图内指令对照页，两段本地Huihui TTS讲解。全部数字是作者设定的教学例子。speech-scripts.json保留生成输入；实际音频为18.915秒/13.74秒。用户已完整对照脚本试听并确认一致、清楚，material-review-v2.json将人工结果绑定原音频和脚本；旧v1记录不改。questions-reference-v2.json将B05更新为可用的整段语义参考，B06更正内容已核，首秒短窗和词时间仍待单独检查。人工听核不产生ASR或VLM成绩，公开前TTS再分发审计仍待。
 
 可使用现成results/material-b-bundle-v1（6源/8视图），目录身份为0ed362a05cffc429233db2ab72a0c29463fbb8b043d252cfb1c644ab5dc38920。B1-number只有数字6，没有表头或分母；B5-first-second严格取首16000样本，不声称它恰好对应某个词。完整B资料由通用导入器生成，没有为这些ID写死处理分支。
 

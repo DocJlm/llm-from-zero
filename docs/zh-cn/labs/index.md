@@ -25,4 +25,6 @@ outline: false
 
 准备独立研究时，先用[同一份题表核对平均对象和未决结果](./research-question)，再决定实际模型比较的条件。
 
+用[七条待核句与算术练习](./evidence-reading)完成一份可回查的原文阅读记录。
+
 <ContentDirectory kind="lab" />

@@ -1,5 +1,8 @@
 # 第十六编：从可追溯的感知输入到多模态模型
 
+> **B完整音频听核状态更新**：2026-10-20，用户确认两段均完整试听、与脚本一致且清楚；新material-review-v2/questions-reference-v2绑定原WAV和脚本身份，见reading/evidence-assistant-audio-user-review-v1.md。下方pending为历史，完整两段听核不再待回复、不重复问。短窗/词时间和TTS公开再分发审计未由此通过；第17编已正式到1702，整书仍制作中。
+
+
 > **第17编已开始**：2026-10-19，父dae65f1c。1618本地正式接入已完成；第16编入口映射与仍需全书收束的范围见research/curriculum-independent-research.md。新1701完整候选、来源实读与Lab115首轮检查见reading/research-question-intake-v1.md。下方保留此前状态，不将其早期“待写”当作当前缺章。B音频听核/公开再分发审计及全书家族、原文、Datawhale仍待。上一轮前缀错位已修，历史内容不改。
 
 
