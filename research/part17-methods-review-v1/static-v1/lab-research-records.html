@@ -1,0 +1,64 @@
+<h1>交出一份能核对来源与资源的记录包</h1>
+<p>如果别人拿到你的平均分，却找不到原回答、配置和运行身份，他们还不能检查这个结果。这个练习从更小的对象开始：保留三份已有原件，明确谁使用谁，再把本次检查与另一个资源算例分开交付。</p>
+<p>程序实际执行文件检查、复制和作者设定下的整数算术。它不重新执行归档Lab119程序，不训练模型，也不恢复检查点。</p>
+<h2>1 下载并辨认两类材料</h2>
+<p>下载<a href="/labs/120-research-records/research-records-v1.zip">Lab120完整练习包</a>，解压后保留<code>labs</code>结构，从解压根目录打开终端。Python3.12或更新版本即可，只用标准库，无需另装训练环境。</p>
+<p><code>labs/120-research-records/record-spec-v1.json</code>列出三个对象：Lab119原输入、原执行器、原报告。对应复制件在<code>archived-evidence/</code>，保留原项目路径、字节和SHA。活动字段说明旧计算使用前两项生成第三项；本次只检查报告声明的摘要是否对应实际原件。</p>
+<p><code>author-resources-v1.json</code>则是完全分开的作者纸面表。GPU-A、GPU-B与CPU-slot是示意类别，不是真实设备测量，更不是这份旧报告的成本。<code>research-record-template.md</code>是一份尚未填写的真实研究交接模板。</p>
+<p>也可单独取得<a href="/labs/120-research-records/record-spec-v1.json">记录规格</a>、<a href="/labs/120-research-records/author-resources-v1.json">作者资源表</a>、<a href="/labs/120-research-records/research-record-template.txt">研究记录模板文本</a>与<a href="/labs/120-research-records/SHA256SUMS.txt">文件校验值</a>。单独的规格JSON需要它引用的原件，不能替代完整包。</p>
+<h2>2 沿三份文件核对声明的依赖</h2>
+<p>先从规格中的artifacts找到input、program和result，核其路径与角色，再打开原report.json的sources。这里记录的输入与执行器摘要，应当和前两份原件一致。</p>
+<p>这只是选定依赖的检查，不是对旧进程全部文件访问的监控。报告可能声明了某项来源，但科学含义、算法实现和结论推广仍需要各自证据。</p>
+<p>将旧执行与本次活动分开命名也很重要：旧程序计算五个作者正态情形；现在的程序校验和复制这些原件。本次成功不能被写成“模型重新训练成功”或“原科学结论再次得到验证”。</p>
+<h2>3 建一个新包，另外保留清单身份</h2>
+<p>从解压根目录运行，输出目录必须尚不存在：</p>
+<pre><code class="language-powershell">python -X utf8 labs/120-research-records/record_packet_v1.py build --spec labs/120-research-records/record-spec-v1.json --resources labs/120-research-records/author-resources-v1.json --output labs/120-research-records/results/my-packet
+</code></pre>
+<p>程序先核输入，再创建目录，写八个列入清单的文件，最后写manifest.json并读回。若写入途中失败，部分目录会保留供检查；不能只凭清单文件出现就说所有内容已经正确。</p>
+<p>输出中的manifest_sha256是本次清单摘要。先把它保存在独立记录中，再用下面的只读命令检查收到的包。把中文占位文字替换为先前保留的64位值：</p>
+<pre><code class="language-powershell">python -X utf8 labs/120-research-records/record_packet_v1.py verify --packet labs/120-research-records/results/my-packet --expected-manifest-sha256 在这里填写先前独立保存的64位摘要
+</code></pre>
+<p>建包自检的external_anchor_supplied为false；第二条命令额外提供预期值后为true。这个字段只表示调用者传了预期值，不证明预期值的来源可信，也不是作者签名。</p>
+<h2>4 只在副本中改变文件，再改变清单</h2>
+<p>先把整个新包复制到另一个新目录，在副本里改inspection.json。此时实际文件与清单条目不符，验证应拒绝，原包保持不动。</p>
+<p>再建另一个副本，同时把该文件及清单对应的字节数、SHA一起改掉。省略独立预期清单摘要时，文件可以符合当前清单，内部一致性检查能够通过；继续使用原先保留的清单摘要则会发现变化。</p>
+<table>
+<thead>
+<tr>
+<th>包的状态</th>
+<th>只检查当前包内清单</th>
+<th>另用先前保留的清单身份</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原包未改</td>
+<td>通过</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>只改文件</td>
+<td>拒绝</td>
+<td>拒绝</td>
+</tr>
+<tr>
+<td>文件与清单一起改</td>
+<td>可内部一致</td>
+<td>原清单身份不符，拒绝</td>
+</tr>
+</tbody>
+</table>
+<p>这些情形已有保存的实际校验结果，可在<a href="/zh-cn/course/17-independent-research/linking-results-runs-and-resources">课程中的记录查看器</a>切换。不要从当前可疑包现算一个摘要，再把它叫作“先前独立保留”的值；那没有增加新的约束。</p>
+<h2>5 手算资源表，保留失败与未知结束</h2>
+<p>作者表有六条已观察分配和一条未开始计划。不同设备类别分开计数；并行行假定使用不同分配，C-next另获分配，它的开始不能证明旧C何时释放。</p>
+<p>GPU-A已知占用下界为480设备秒，其中失败B为60，中断C至少已有60；GPU-B为60设备秒，CPU-slot为80槽位秒。不要只保留成功行，也不要把这些类别直接换成统一算力。</p>
+<p>同一作者时间轴上，已观察区间的并集为[−20,160]与[180,240]，共240秒；最早到最晚观察形成260秒包络；各区间历时相加为350秒。20秒未覆盖部分不代表所有设备空闲，因为C的结束仍未知，表也未覆盖全部活动。</p>
+<p>在新副本中另作一个假设：C已确认失败，分配在170秒释放。将C的status改为failed、end改为170、last_observed改为null，保留C-next关系。新算术得到GPU-A520、并集250、未覆盖10；这不是补到了真实硬件测量。原表与新假设应分开保存。</p>
+<h2>6 看看记录包究竟交付了什么</h2>
+<p><code>inspection.json</code>记录本次文件检查范围、输入身份与Python环境。<code>resource-summary.json</code>记录作者表的按类型占用、区间并集、观察包络、未知结束与计划。模型执行、真实恢复为false，钱和能耗为空。</p>
+<p>原记录规格与资源输入也放进包里，三份旧原件仍在archived-evidence/，本次执行器作为独立文件保留。manifest列出八个文件，额外文件、缺失文件、字节改变、重复路径及路径越界会被拒绝。</p>
+<p>完整练习ZIP另带许可、方法来源、原参考包与演示结果，便于查看。它没有包含所有制作日志和故意损坏的完整副本；那些仍按路径保存在完整仓库。研究模板保持未填写，不能把示例结果冒充你的真实研究。</p>
+<h2>7 写出能继续工作的交接</h2>
+<p>用research-record-template.md记录你的结论、来源、最终配置、尝试、失败、恢复边界和资源范围。逐项说明能查看、能重算、能重新执行和能恢复分别有什么证据；本练习没有替你证明后两项。</p>
+<p>现有reference-v2保留十项检查、一次建包、一次隔离目录读回，以及已有输出和改坏副本两项拒绝；首次reference-v1与修正记录仍在完整仓库。另有三包六条校验与两作者资源情形的演示结果。旧Lab119没有重跑。</p>
+<p>CPU足够完成本练习。单GPU或多GPU的真实研究，应另行固定有效工作量、精度、状态布局、恢复与测量规则；未执行部分明确列出。本Lab不下载权重、不发起收费任务，后续综合项目继续补齐训练与评测设计。</p>

@@ -1,0 +1,81 @@
+<h1>用固定实现检查一条有限结论</h1>
+<p>这一回，你会实际加载指定版本的上游<code>Linear</code>，给它一组能手算的小输入，观察合并前后和重复模式切换的结果。要回答的是“这些条件下，这份实现是否符合所声明的数值与状态规则”。</p>
+<p>它不是训练一个语言模型，也不复现论文的任务分数。小输入、两种故意错误的参考和判定阈值都是本书明确给出的教学设计；原始运行与后续阅读记录分别保存。</p>
+<h2>1 先打开协议和输入</h2>
+<p>下载<a href="/labs/117-replication-target/replication-target-v1.zip">Lab117完整练习包</a>，解压后保留<code>labs</code>目录结构，在解压根目录打开终端。已有仓库的读者可以直接使用相同路径。</p>
+<p>在<code>labs/117-replication-target/</code>中打开<code>protocol-v1.json</code>与<code>fixture-v1.json</code>。前者保存目标、源码身份、精度、操作顺序、容差与允许结论；后者给出X、W、偏置、A/B、rank和alpha。不要看到结果以后再偷偷改这里的标准。</p>
+<p>八个非零条件来自两种dtype、两种权重存储方向与合并开关；另有一个零B条件。每个条件都观察初始前向、两次eval和两次train，共45个状态。这里的train只是切换模式，没有优化器更新。</p>
+<p>也可单独下载<a href="/labs/117-replication-target/protocol-v1.json">执行前协议</a>、<a href="/labs/117-replication-target/difference-record-template.txt">差异记录模板（文本版）</a>及<a href="/labs/117-replication-target/SHA256SUMS.txt">文件校验值</a>。模板初始为未运行，不会自动替你判定复现成功。</p>
+<h2>2 准备一个明确的CPU环境</h2>
+<p>本实验需要PyTorch。已有合适环境可直接使用其解释器；另建环境时，Windows示例为：</p>
+<pre><code class="language-powershell">python -m venv .venv-replication
+.venv-replication/Scripts/python.exe -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+</code></pre>
+<p>后续命令统一写出这个解释器的路径，避免没有激活环境却调用了另一个Python。Linux可将路径换为<code>.venv-replication/bin/python</code>；若使用自己的现有环境，也相应替换解释器路径。</p>
+<p>选择具有对应wheel的Python版本。本书首次保存结果使用Python3.13.7与torch2.9.1+cpu，执行设备明确为CPU。这里只安装torch，不需要torchvision、torchaudio或语言模型权重。安装步骤不会为你申请云计算资源。</p>
+<p>macOS官方2.9.1包的标签与这里的CPU wheel不同。采用它或其他版本时，先记录差异，再按第6节显式运行变化条件；不要把另一个环境写成与原记录完全相同。</p>
+<h2>3 取得指定源码，同时保留许可</h2>
+<p>练习包没有包含上游源码。运行下面的取源命令：</p>
+<pre><code class="language-powershell">.venv-replication/Scripts/python.exe -X utf8 labs/117-replication-target/fetch_source_v1.py --output-dir .references/lab117-reader-v1
+</code></pre>
+<p>取源程序只下载固定Microsoft提交的<code>layers.py</code>与MIT许可，核SHA后保存，不执行它们。输出目录必须尚不存在；发生网络或身份错误时，保留失败记录，重试用新的目录名。</p>
+<p>原件放在<code>.references/</code>，与本书自己的运行器分开。程序不会自动退回最新版，也不会在校验失败时修改源码使它通过。手动取得原件时，同样保留固定版本、许可和原字节。</p>
+<p>已经有经核对的相同原件，可以使用现有路径，不必重复下载。真正运行时，仍会在执行前核<code>layers.py</code>的SHA。</p>
+<h2>4 从六项手算检查进入实际执行</h2>
+<p>在相同的解压或仓库根目录运行：</p>
+<pre><code class="language-powershell">.venv-replication/Scripts/python.exe -X utf8 -m unittest discover -s labs/117-replication-target -p test_contract_v1.py -v
+.venv-replication/Scripts/python.exe -X utf8 labs/117-replication-target/replicate_v1.py --layers .references/lab117-reader-v1/layers.py --output labs/117-replication-target/results/my-first-run
+</code></pre>
+<p>第一条只核本书标准库参照与边界：手算输出、错误参考的辨别力、零B的盲点、容差、非有限值和源码身份拒绝。第二条才加载已经核过的上游Linear。</p>
+<p>新结果目录保存当次输入、协议、本书运行器与标量参考副本，以及<code>report.json</code>。报告中的<code>cases</code>应有九组，每组<code>states</code>有五步。实际环境、源码和输入身份都要保留；路径与运行时间可以不同，不能为了让新报告字节相同而改写这些事实。</p>
+<p>比较完成却有不符时，程序仍保存观察，退出码为2。进入运行后的意外异常会留下<code>failure.txt</code>；前置身份或已有目录检查则先拒绝，不会覆盖旧目录。阅读错误信息后再决定下一步，不要把旧结果清空后直接重试。</p>
+<h2>5 读一个具体条件，不只看总通过</h2>
+<p>先找<code>dtype=float64</code>、普通存储方向、允许合并、非零B的一组。沿五个状态查看<code>output</code>、<code>logical_weight</code>、<code>training</code>和<code>merged</code>；再看<code>output_comparison</code>与<code>weight_comparison</code>，核每个坐标的差值和允许量。</p>
+<p>参考输出由十进制有理数计算后舍入到所用dtype。float64使用绝对与相对容差各1e−12；float32使用绝对1e−6、相对1e−5。原记录中的非零小误差保留，不因为满足容差就改成0。</p>
+<p>在<code>sensitivity_controls</code>里，“漏掉缩放”和“重复增量”指本书故意算错的参考，原上游实现并未被修改。非零B条件能区分它们，零B条件却会放过这些错误。用<a href="/zh-cn/course/17-independent-research/reproducing-a-specific-claim">课程中的结果互动</a>切换查看，再回到自己的报告核同一件事。</p>
+<p>还要检查接口行为。该固定子类的eval/train返回None，运行器采用分两行调用并保留原对象；不写<code>layer = layer.eval()</code>。bias仍可训练也被记录，但本次没有优化器，所以不能借此声称完整训练的参数选择已经验证。</p>
+<h2>6 有差异时，保留原标准和原结果</h2>
+<table>
+<thead>
+<tr>
+<th>遇到的问题</th>
+<th>先查什么</th>
+<th>保留什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>源码SHA不符</td>
+<td>是否下载固定提交、文件是否被改写</td>
+<td>实际文件与错误信息，不绕过身份核对</td>
+</tr>
+<tr>
+<td>找不到torch或版本不同</td>
+<td>当前解释器与所用环境</td>
+<td>实际版本、安装或导入错误</td>
+</tr>
+<tr>
+<td>输出超出容差</td>
+<td>输入、精度、缩放、方向和第一次差异</td>
+<td>每坐标差值与原阈值</td>
+</tr>
+<tr>
+<td>结果目录已存在</td>
+<td>是否正在覆盖首次运行</td>
+<td>原目录，另选新输出路径</td>
+</tr>
+<tr>
+<td>零B对错误参考仍通过</td>
+<td>这组输入是否能暴露该错误</td>
+<td>无辨别力的结果，不将它算成充分验证</td>
+</tr>
+</tbody>
+</table>
+<p>如果你有意采用另一个torch版本，先填差异记录，再运行一个新目录：</p>
+<pre><code class="language-powershell">.venv-replication/Scripts/python.exe -X utf8 labs/117-replication-target/replicate_v1.py --layers .references/lab117-reader-v1/layers.py --output labs/117-replication-target/results/my-runtime-variation --allow-runtime-difference
+</code></pre>
+<p>这个开关只允许已声明的版本变化继续执行；它不改变输入、容差，也不把变化环境伪装成原环境。报告会记录实际版本与变化标记。若需要改输入、程序或标准，给新的版本和理由，保留旧失败。</p>
+<h2>7 交付一次别人能够复查的过程</h2>
+<p>复制<code>difference-record-template.md</code>填写目标、参考条件、本次条件、变更影响和仍缺的证据。连同自己的真实运行目录一起交付，说明哪条结论得到支持，哪条仍不能下。</p>
+<p>包内<code>results/reference-v1/execution/report.json</code>是本书此前保存的有限参考，不是你新运行的结果。可以用它对照条件和数值，也应保留你自己的路径、时间、环境及任何不一致。</p>
+<p>本次小层检查只需CPU。若转向论文任务分数、训练显存或服务延迟，就需要另外取得对应模型、数据和评测条件，设计完整的CPU诊断、单卡与多卡步骤。这里的45个状态不是45次训练，整个程序的耗时也不是模型性能基准。</p>

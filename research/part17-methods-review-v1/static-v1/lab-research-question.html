@@ -1,0 +1,69 @@
+<h1>先数清楚，你究竟比较了什么</h1>
+<p>同一组结果，按题目平均得到3/8，按父材料平均却得到1/3。这里没有换模型，改变的是“每个观察位置应占多大分量”。先把这件事算清楚，再决定自己的研究要平均谁。</p>
+<p>本实验的八题全部是作者计数设定。A和B只是两条件的名字，没有实际运行检索器或模型。超时也只是数据中明确标出的情形，不能从本实验报告得出某个模型的成功率、速度或稳定性。</p>
+<h2>1 准备文件与Python</h2>
+<p>下载<a href="/labs/115-research-question/research-question-v1.zip">Lab115练习包</a>，解压后保留<code>labs</code>目录结构。在解压根目录打开终端，需要Python 3.12或更新版本；程序只用标准库，不必安装模型框架。仓库中已有相同文件的读者可以直接在仓库根目录操作。</p>
+<p>先打开<code>labs/115-research-question/author-cases-v1.json</code>。P1包含Q1、Q2；P2包含Q3、Q4；P3包含Q5—Q8。每题同时列出A与B，避免两条件只保留各自成功的题。</p>
+<p>单独下载的<a href="/labs/115-research-question/author-cases-v1.json">作者题表</a>和<a href="/labs/115-research-question/study-question-v1.json">研究卡</a>方便检查内容；<a href="/labs/115-research-question/SHA256SUMS.txt">文件校验值</a>用于确认版本。它们不是运行成绩证明。</p>
+<h2>2 运行前先写下手算</h2>
+<p>原表中，A成功3题，B成功6题。B的Q6设为超时，没有答案质量判断，按预先声明的端到端任务政策贡献0。逐题B减A为：</p>
+<pre><code class="language-text">Q1  Q2  Q3  Q4  Q5  Q6  Q7  Q8
+ 0   1  -1   1   1   0   0   1
+</code></pre>
+<p>全部八题等权：差值合计3，除以8，得到3/8。三份材料内部的平均差分别为1/2、0、1/2；若材料各占同样权重，再平均得到1/3。</p>
+<p>B完成了7题，其中6题成功，所以完成比例是7/8，完成后的成功比例是6/7。全部计划问题上的成功比例仍是6/8。把三项写在纸上，避免只记一个最好看的百分比。</p>
+<h2>3 保存一次实际计数</h2>
+<p>在解压或仓库根目录运行，输出路径必须尚不存在：</p>
+<pre><code class="language-powershell">python -X utf8 labs/115-research-question/summarize_v1.py --input labs/115-research-question/author-cases-v1.json --output labs/115-research-question/results/my-count
+</code></pre>
+<p>程序在新目录保存原输入字节、当前脚本副本与<code>report.json</code>。报告中的<code>question_weighted_difference</code>应为<code>3/8</code>，<code>equal_parent_difference</code>应为<code>1/3</code>；B的<code>task_success</code>用约分形式写成<code>3/4</code>，与6/8相同。</p>
+<p>保留<code>input_sha256</code>和原输入可以确认计算使用了哪份题表。它们不能证明这些题真的被模型回答过，也不能判断人工给出的成功标签是否合理。这个程序只负责所声明的计数合同。</p>
+<p>若再次使用同一个输出目录，程序会拒绝，已有结果保持原样。给下一次练习换一个新目录名，方便比较两次到底改了什么。</p>
+<h2>4 把一个超时位置改成尚未运行</h2>
+<p>先将作者题表另存为<code>my-cases.json</code>。只找到Q6的B，把<code>state</code>从<code>timeout</code>改为<code>not_run</code>，<code>success</code>仍为<code>null</code>。不要修改A或其他七题。</p>
+<pre><code class="language-powershell">python -X utf8 labs/115-research-question/summarize_v1.py --input my-cases.json --output labs/115-research-question/results/my-unresolved-count
+</code></pre>
+<p>现在B仍已知有6个成功，但Q6最终可能成功或失败。因此B的范围为3/4至7/8；减去A的3/8，差值范围为3/8至1/2。最终点估计应为空。这个范围来自未取得的结果，不是抽样置信区间，也没有把未知题的成功概率设为一半。</p>
+<p>在<a href="/zh-cn/course/17-independent-research/formulating-research-questions">课程互动</a>中，还可以把这个位置暂设为完成且成功、完成但未成功，核对两种结局正好落在上述范围两端。所有切换都只是作者例子。</p>
+<h2>5 错误怎样帮助你检查记录</h2>
+<table>
+<thead>
+<tr>
+<th>记录问题</th>
+<th>程序为什么拒绝</th>
+<th>应该修什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重复题ID</td>
+<td>同一观察位置可能被重复计数</td>
+<td>核题目身份，不能为提高权重随手复制</td>
+</tr>
+<tr>
+<td>题目缺A或B</td>
+<td>失去同一计划题的配对位置</td>
+<td>补实际状态，未运行就记未运行</td>
+</tr>
+<tr>
+<td>complete但没有布尔判断</td>
+<td>已完成不等于已经判定</td>
+<td>完成审核或使用更完整的状态设计，不填假标签</td>
+</tr>
+<tr>
+<td>timeout却填写success=false</td>
+<td>把未得到答案改成了已判错</td>
+<td>保留null，由任务政策映射端到端失败</td>
+</tr>
+</tbody>
+</table>
+<p>这些检查不能证明整项研究没有问题。题表里若把一个错误答案人工标成成功，计数程序不会自动发现。研究问题、输入策略、评分依据与数据代表性仍需另外核查。</p>
+<p>实验提供的八项检查核手算、未运行范围、重复/缺失、标签约束和全超时/全未运行边界。首次结果还验证已有输出目录不被覆盖；它们不属于模型实验。</p>
+<h2>6 把研究卡中的空缺补成可执行决定</h2>
+<p><code>study-question-v1.json</code>提出的是另一件工作：在共同上下文预算下，比较前两段与前四段输入策略。状态仍为<code>design_only</code>，实际结果为空。作者计数表没有为这项模型研究提供结果。</p>
+<p>真正运行之前，需要决定并保存：具体材料与问题、父材料分组、模型与分词器版本、各段怎样装入512-token上下文预算、实际完整输入、输出与解码设置、评分准则、资源限制与失败/重试规则。</p>
+<p>例如，四段都放不下时，是按顺序放入完整段、截断末段，还是每段分配相同预算？三种选择会产生不同输入，不能只在配置里写“4”就认为条件已经完整。共同预算也不保证实际token数或耗时相同，这些量仍需记录。</p>
+<p>把每项决定写成别人能照做的内容，再检查哪些决定已经受开发结果影响。研究卡是帮助暴露缺口的工具，不是只要字段齐全就自动合格的申请表。</p>
+<h2>7 完成这次练习后交什么</h2>
+<p>交出两份输入、两份真实计数报告和自己的说明：为什么3/8与1/3都算对；为什么6/7不能替换6/8；为什么未运行范围不是置信区间。再附一页自己的研究约定，区分主要结果、辅助结果与暂时不能得出的结论。</p>
+<p>计数只需CPU。把这八行数据搬到GPU不会增加研究证据；后续真实训练或助手综合项目才需要完整的CPU、单GPU与多GPU条件设计。此处先把研究问题和结果口径固定下来。</p>
