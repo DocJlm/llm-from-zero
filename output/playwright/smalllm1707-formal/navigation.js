@@ -1,0 +1,40 @@
+async page => {
+  const checks=[],shots=[],assert=(v,m)=>{if(!v)throw Error(m)}
+  const capture=async name=>{const path='output/playwright/smalllm1707-formal/'+name+'.png';await page.screenshot({path,animations:'disabled'});shots.push(path)}
+  try{
+    await page.getByRole('navigation',{name:'相关讲解与实验',exact:true}).getByRole('link',{name:'从原始短文走到可复查的小语言模型项目',exact:true}).click()
+    await page.waitForURL('**/labs/small-lm-project')
+    assert((await page.locator('.vp-doc h1').innerText()).startsWith('从原始短文走到可复查的小语言模型项目'),'lab title')
+    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await capture('lab-desktop-top')
+    const lab=await page.locator('.vp-doc').evaluate(e=>({h2:e.querySelectorAll('h2').length,code:e.querySelectorAll('pre').length,mathErrors:e.querySelectorAll('.katex-error').length}))
+    assert(lab.h2===7&&lab.code===6&&lab.mathErrors===0,'lab structure');checks.push({lab})
+    await page.setViewportSize({width:390,height:844})
+    await page.waitForFunction(()=>{const s=document.querySelector('.VPSidebar');return !s||s.getBoundingClientRect().right<=1})
+    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await capture('lab-mobile-top')
+    const menu=page.getByRole('button',{name:'目录',exact:true});assert(await menu.count()===1,'mobile directory button')
+    await menu.click();const sidebar=page.locator('#VPSidebarNav');await sidebar.waitFor({state:'visible'})
+    assert((await sidebar.ariaSnapshot()).includes('从原始短文走到可复查的小语言模型项目'),'new lab sidebar link')
+    await sidebar.getByRole('link',{name:'从原始短文走到可复查的小语言模型项目',exact:true}).click()
+    await page.waitForFunction(()=>!document.querySelector('.VPSidebar.open'))
+    await page.waitForFunction(()=>{const s=document.querySelector('.VPSidebar');return !s||s.getBoundingClientRect().right<=1})
+    checks.push({mobileCurrentPageMenuCloses:true})
+    const code=page.locator('.vp-doc div.language-powershell pre').first()
+    await code.evaluate(e=>scrollTo({top:scrollY+e.getBoundingClientRect().top-150,behavior:'instant'}))
+    const metrics=await code.evaluate(e=>({client:e.clientWidth,scroll:e.scrollWidth,tabindex:e.getAttribute('tabindex'),overflow:getComputedStyle(e).overflowX}))
+    assert(metrics.scroll>metrics.client&&metrics.overflow==='auto','long command locally scrollable')
+    await code.focus();await code.press('ArrowRight');await page.waitForFunction(()=>document.querySelector('.vp-doc div.language-powershell pre').scrollLeft>0)
+    checks.push({commandScroll:metrics,keyboardScroll:true});await capture('lab-mobile-command')
+    await page.setViewportSize({width:1440,height:1000})
+    await page.getByRole('navigation',{name:'Main Navigation',exact:true}).getByRole('link',{name:'实验手册',exact:true}).click()
+    await page.waitForURL('**/zh-cn/labs/')
+    const dir=page.locator('.content-directory');assert((await dir.ariaSnapshot()).includes('筛选本目录'),'lab directory observed')
+    await dir.getByRole('searchbox',{name:'筛选本目录',exact:true}).fill('从原始短文走到可复查的小语言模型项目')
+    const links=dir.locator('.directory-group a');assert(await links.count()===1,'single lab directory match')
+    await links.first().click();await page.waitForURL('**/labs/small-lm-project')
+    await page.locator('.vp-doc').getByRole('link',{name:'课程的生成查看器',exact:true}).click()
+    await page.waitForURL('**/course/17-independent-research/small-language-model-project')
+    checks.push({labDirectoryAndCourseBacklink:true})
+    assert((page.smallLmQA.errors.length===0&&page.smallLmQA.failedRequests.length===0&&page.smallLmQA.badResponses.length===0&&page.smallLmQA.console.every(m=>m.type==='warning'&&m.text==="The resource http://127.0.0.1:4196/llm-from-zero/assets/inter-roman-latin.Di8DUHzh.woff2 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.")&&await page.evaluate(()=>document.fonts.status==='loaded'&&document.fonts.check('16px Inter','ABC 0123'))),'diagnostics')
+    return {passed:true,checks,shots,diagnostics:page.smallLmQA}
+  }catch(e){return {passed:false,error:String(e),checks,shots,diagnostics:page.smallLmQA}}
+}

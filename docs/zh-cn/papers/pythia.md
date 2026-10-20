@@ -13,6 +13,7 @@ prerequisites:
     title: Pythia：把模型的成长过程打开来看
     link: /zh-cn/models/pythia
 related:
+  - course-small-language-model-project
   - lab-checkpoint-observer
   - lab-count-model-parameters
 sources:

@@ -16,6 +16,7 @@ prerequisites:
     title: 不下载模型，也能把参数数清楚
     link: /zh-cn/labs/count-model-parameters
 related:
+  - course-small-language-model-project
   - paper-pythia
   - lab-checkpoint-observer
   - resource-memory-ledger

@@ -16,6 +16,7 @@ prerequisites:
     title: 一次更新慢在哪里，怎样把时间量清楚
     link: /zh-cn/course/12-training-systems/training-profiling
 related:
+  - course-small-language-model-project
   - course-linking-results-runs-and-resources
   - course-training-memory-lifecycle
   - course-activation-recompute

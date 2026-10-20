@@ -27,4 +27,6 @@ outline: false
 
 再把[结果、运行和资源重新对应](./17-independent-research/linking-results-runs-and-resources)，让每条结论都能追到采用的条件与原件。
 
+把这些约定接到[从原始语料训练一个可复查的小语言模型](./17-independent-research/small-language-model-project)，沿数据、更新、恢复和生成检查完整证据。
+
 <ContentDirectory kind="course" />

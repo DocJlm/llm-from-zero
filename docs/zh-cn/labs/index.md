@@ -35,4 +35,6 @@ outline: false
 
 用[研究记录包练习](./research-records)，核对来源身份，并分开计算已观察占用与未知部分。
 
+用[小语言模型综合项目](./small-lm-project)，完成原创材料的准备、CPU训练与恢复，并保留全部生成和公开材料的停止决定。
+
 <ContentDirectory kind="lab" />

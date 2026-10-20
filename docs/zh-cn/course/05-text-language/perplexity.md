@@ -13,6 +13,7 @@ prerequisites:
     title: 数据划分与泛化
     link: /zh-cn/course/03-math-ml/data-splits-and-generalization
 related:
+  - course-small-language-model-project
   - course-next-token-objective
   - course-tokenizers-bpe
   - course-logarithms-entropy-cross-entropy

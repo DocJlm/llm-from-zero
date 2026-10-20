@@ -125,6 +125,7 @@
       }
     ],
     "related": [
+      "course-small-language-model-project",
       "lab-checkpoint-observer",
       "lab-count-model-parameters"
     ],
@@ -221,6 +222,7 @@
       }
     ],
     "related": [
+      "course-small-language-model-project",
       "paper-pythia",
       "lab-checkpoint-observer",
       "resource-memory-ledger"
@@ -4259,6 +4261,60 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/120-research-records/README.md"
   },
   {
+    "id": "lab-small-language-model-project",
+    "title": "从原始短文走到可复查的小语言模型项目",
+    "description": "准备两种训练流，运行受限CPU训练和磁盘恢复，保存全部生成与计分，再核公开子集的停止条件和单卡多卡设计。",
+    "kind": "lab",
+    "part": "独立研究实验",
+    "order": 135,
+    "prerequisites": [
+      {
+        "id": "course-small-language-model-project",
+        "title": "从原始语料训练一个能复查的小语言模型",
+        "link": "/zh-cn/course/17-independent-research/small-language-model-project"
+      },
+      {
+        "id": "course-debugging-training-loop",
+        "title": "模型为什么不学习：从一小批数据开始排查",
+        "link": "/zh-cn/course/04-neural-networks/debugging-a-training-loop"
+      }
+    ],
+    "related": [
+      "course-language-model-evaluation",
+      "course-training-plan-and-recovery",
+      "model-pythia",
+      "paper-pythia"
+    ],
+    "goals": [
+      "从原始文件重建规范正文、精确组、编号流和偏移",
+      "核对连续12次与5加7恢复的完整状态和实际新增工作量",
+      "保存全部固定提示的字节输出并解释严格解码失败",
+      "在公开训练条件相同时停止效果比较",
+      "说明单卡与多卡的目标预算、恢复边界和未执行部分"
+    ],
+    "code": "labs/121-small-lm-project/README.md",
+    "sources": [
+      {
+        "title": "TinyStories固定原版来源",
+        "url": "https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+        "version": "数据卡和原版文件身份；上游全文不在练习包中"
+      },
+      {
+        "title": "PyTorch随机性与恢复",
+        "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/docs/source/notes/randomness.rst",
+        "version": "指定选段与实际CPU检查；不承诺跨版本或设备逐位相同"
+      },
+      {
+        "title": "RFC3629 UTF-8",
+        "url": "https://www.rfc-editor.org/rfc/rfc3629",
+        "version": "第3和4节；字节序列与合法解码的区别"
+      }
+    ],
+    "slug": "labs/small-lm-project",
+    "link": "/zh-cn/labs/small-lm-project",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/121-small-lm-project/README.md"
+  },
+  {
     "id": "course-files-paths-terminal",
     "title": "文件、路径与终端：让电脑找到你的东西",
     "description": "从建立一个学习文件夹开始，区分文件名、路径与当前目录，学会在 Windows、macOS 或 Linux 终端中查看和进入文件夹。",
@@ -6242,6 +6298,7 @@
       }
     ],
     "related": [
+      "course-small-language-model-project",
       "course-next-token-objective",
       "course-tokenizers-bpe",
       "course-logarithms-entropy-cross-entropy"
@@ -10013,6 +10070,7 @@
       }
     ],
     "related": [
+      "course-small-language-model-project",
       "course-linking-results-runs-and-resources",
       "course-training-memory-lifecycle",
       "course-activation-recompute",
@@ -14974,6 +15032,7 @@
       }
     ],
     "related": [
+      "course-small-language-model-project",
       "lab-research-records",
       "course-formulating-research-questions",
       "course-designing-controlled-comparisons",
@@ -15010,5 +15069,80 @@
     "slug": "course/17-independent-research/linking-results-runs-and-resources",
     "link": "/zh-cn/course/17-independent-research/linking-results-runs-and-resources",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/120-research-records/README.md"
+  },
+  {
+    "id": "course-small-language-model-project",
+    "title": "从原始语料训练一个能复查的小语言模型",
+    "description": "把来源、规范化、字节表示、训练更新、恢复、生成和计分接成完整项目，保留原始失败，并在公开子集没有形成去重差别时按约定停止。",
+    "kind": "course",
+    "part": "第十七编 · 独立研究与综合项目",
+    "order": 1707,
+    "prerequisites": [
+      {
+        "id": "course-linking-results-runs-and-resources",
+        "title": "让结果、运行和资源重新对应",
+        "link": "/zh-cn/course/17-independent-research/linking-results-runs-and-resources"
+      },
+      {
+        "id": "course-training-plan-and-recovery",
+        "title": "选一套能训练、也能接着训练的方案",
+        "link": "/zh-cn/course/12-training-systems/training-plan-and-recovery"
+      }
+    ],
+    "related": [
+      "lab-small-language-model-project",
+      "model-pythia",
+      "paper-pythia",
+      "course-designing-controlled-comparisons",
+      "course-learning-from-failed-experiments",
+      "course-language-model-evaluation",
+      "course-causal-attention",
+      "course-debugging-training-loop",
+      "course-multiclass-softmax-cross-entropy"
+    ],
+    "goals": [
+      "从原始文件形成可追溯的训练、验证和确认材料",
+      "把字节编号、窗口、标签和评价分母逐项对应",
+      "说明原创decoder和优化器每次实际更新了什么",
+      "用真实保存与恢复比较检查后续训练轨迹",
+      "保存全部固定提示生成，区分字节输出、合法文字和质量证据",
+      "在条件未形成差异时停止效果比较，并保留CPU至多GPU完整设计"
+    ],
+    "code": "labs/121-small-lm-project/README.md",
+    "sources": [
+      {
+        "title": "TinyStories作者数据卡与原版文件身份",
+        "url": "https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+        "version": "固定revision；采用实际读取的数据卡与文件元数据，全文下载/自动转换不记语义通读"
+      },
+      {
+        "title": "nanoGPT字符准备与训练实现",
+        "url": "https://github.com/karpathy/nanoGPT/tree/3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+        "version": "完整读字符prepare与LICENSE，train.py采用74至132、158至180、276至336行；本项目不复制或运行其训练器"
+      },
+      {
+        "title": "PyTorch随机性与恢复说明",
+        "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/docs/source/notes/randomness.rst",
+        "version": "前115行及同版本random.py、serialization.py指定选段；跨版本/设备一致性不保证"
+      },
+      {
+        "title": "PyTorch DistributedDataParallel",
+        "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/torch/nn/parallel/distributed.py",
+        "version": "采用400至424行与1436至1464行的梯度平均、状态与no_sync范围，实际通信验证另记"
+      },
+      {
+        "title": "PyTorch multinomial文档源",
+        "url": "https://github.com/pytorch/pytorch/blob/v2.9.1/torch/_torch_docs.py",
+        "version": "实际读取7758至7810行；非负有限权重和独立Generator，边界按本项目实际检查说明"
+      },
+      {
+        "title": "RFC3629 UTF-8",
+        "url": "https://www.rfc-editor.org/rfc/rfc3629",
+        "version": "实际读取第3和4节，采用字节结构与非法序列说明；不是整篇通读"
+      }
+    ],
+    "slug": "course/17-independent-research/small-language-model-project",
+    "link": "/zh-cn/course/17-independent-research/small-language-model-project",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/121-small-lm-project/README.md"
   }
 ]
