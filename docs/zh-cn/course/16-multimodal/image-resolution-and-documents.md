@@ -13,6 +13,7 @@ prerequisites:
     title: 一张图片进来，程序实际读到了什么
     link: /zh-cn/course/16-multimodal/image-inputs
 related:
+  - course-assistant-research-project
   - course-visual-sequences
   - course-image-text-alignment
   - course-data-splits-generalization

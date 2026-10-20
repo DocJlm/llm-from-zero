@@ -13,6 +13,7 @@ prerequisites:
     title: 小幅领先值得相信吗
     link: /zh-cn/course/14-evaluation-reliability/comparing-uncertain-scores
 related:
+  - course-assistant-research-project
   - course-capability-improvement-project
   - course-learning-from-failed-experiments
   - lab-controlled-comparisons

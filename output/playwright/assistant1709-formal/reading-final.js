@@ -1,0 +1,32 @@
+async page => {
+ const checks=[],shots=[];
+ const answers=page.getByText('展开完整解答',{exact:true});
+ for(let i=0;i<6;i++)await answers.nth(i).click();
+ if(!await answers.evaluateAll(es=>es.length===6&&es.every(e=>e.parentElement.open)))throw Error('answers did not open');
+ if(await page.locator('.katex-error').count())throw Error('formula error');
+ for(let i=0;i<6;i++)await answers.nth(i).click();checks.push({sixAnswersOpenedAndClosed:true});
+ await page.getByRole('button',{name:'阅读设置',exact:true}).click();
+ if(!(await page.locator('#reading-preferences').ariaSnapshot()).includes('字号'))throw Error('reading settings missing');
+ await page.setViewportSize({width:390,height:844});
+ const font=page.getByRole('slider',{name:/^字号 /});await font.focus();await font.press('End');
+ const layout=await page.evaluate(()=>({font:getComputedStyle(document.querySelector('.vp-doc')).fontSize,width:document.documentElement.scrollWidth,viewport:innerWidth}));
+ if(layout.font!=='22px'||layout.width>layout.viewport+1)throw Error('large text overflow');checks.push(layout);
+ shots.push('final-mobile-large-reading.png');await page.screenshot({path:'output/playwright/assistant1709-formal/'+shots.at(-1)});
+ await page.getByRole('button',{name:'恢复默认',exact:true}).click();await page.keyboard.press('Escape');
+ if(await page.getByRole('button',{name:'收藏本篇',exact:true}).count())await page.getByRole('button',{name:'收藏本篇',exact:true}).click();
+ if(await page.getByRole('button',{name:'已收藏',exact:true}).count()!==1)throw Error('favorite click missing');
+ await page.evaluate(()=>window.scrollTo({top:6000,behavior:'instant'}));
+ await page.waitForFunction(()=>{const b=JSON.parse(localStorage.getItem('llm0-reading-bookmark:'+location.pathname)||'null');return b&&Math.abs(scrollY-6000)<3&&Math.abs(b.scrollY-scrollY)<3},{},{timeout:10000});
+ const before=await page.evaluate(()=>({y:scrollY,bookmark:JSON.parse(localStorage.getItem('llm0-reading-bookmark:'+location.pathname))}));
+ await page.reload();await page.waitForFunction(()=>Math.abs(scrollY-6000)<4,{},{timeout:10000});
+ if(await page.getByRole('button',{name:'已收藏',exact:true}).count()!==1)throw Error('favorite did not persist');
+ checks.push({bookmarkBefore:before,afterY:await page.evaluate(()=>scrollY),favoritePersisted:true});
+ await page.setViewportSize({width:1280,height:960});
+ await page.getByRole('navigation',{name:'Main Navigation',exact:true}).getByRole('link',{name:'我的阅读',exact:true}).click();await page.waitForURL('**/zh-cn/reading');
+ const library=page.locator('.reading-library');if(!(await library.ariaSnapshot()).includes('收藏的文章'))throw Error('reading library missing');
+ await library.locator('section[aria-labelledby="saved-reading"]').getByRole('link',{name:'让学习助手在新材料上可靠工作',exact:true}).click();await page.waitForURL('**/17-independent-research/assistant-research-project');
+ await page.getByRole('button',{name:'已收藏',exact:true}).click();checks.push({readingLibraryRoundtrip:true});
+ await page.evaluate(()=>window.scrollTo({top:6000,behavior:'instant'}));
+ const top=page.getByRole('button',{name:/按回车回到顶部/});await top.waitFor();await top.press('Enter');await page.waitForFunction(()=>scrollY===0,{},{timeout:10000});checks.push({keyboardProgressToTop:true});
+ return {passed:true,counts:{checks:checks.length},checks,shots,diagnostics:page.assistantQA};
+}

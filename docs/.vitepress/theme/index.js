@@ -83,6 +83,7 @@ export default {
     app.component('ResearchRecordsLab', ResearchRecordsLab)
     app.component('SmallLmProjectLab', SmallLmProjectLab)
     app.component('CapabilityProjectLab', defineAsyncComponent(() => import('./components/CapabilityProjectLab.vue')))
+    app.component('AssistantResearchLab', defineAsyncComponent(() => import('./components/AssistantResearchLab.vue')))
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {

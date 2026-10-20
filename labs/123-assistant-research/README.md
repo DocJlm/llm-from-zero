@@ -16,9 +16,9 @@
 
 批处理、每job最多两次尝试、保存重开、明确语义评审和全936清单收集已实现。18主控制+8新边界与独立OS/SQL/账目审计通过；首次相对路径错误、首双rank初始化锁争用及各源码版本保留。当前使用research-plan-v4/plan.json，936科学条件未改；详见[批处理与评审报告](BATCH-AND-REVIEW-V1.md)。作者控制不能计为模型成绩。
 
-完整[CPU至多GPU资源指南](RESOURCE-GUIDE-V1.md)和[综合研究报告](RESEARCH-REPORT-V1.md)已完成。固定meta结构2208985600参数与独立闭式算式核回；双卡提案核了参数覆盖/共享绑定，尚无实际切分模型运行。[1709八节六答案制作稿](../../research/assistant-research-resource-intake-v1/candidate-first-draft.md)已通过Markdown/KaTeX与链接/前置静态检查，等待正式课程/实验页、互动和读者包接入。
+完整[CPU至多GPU资源指南](RESOURCE-GUIDE-V1.md)和[综合研究报告](RESEARCH-REPORT-V1.md)已完成。固定meta结构2208985600参数与独立闭式算式核回；双卡提案核了参数覆盖/共享绑定，尚无实际切分模型运行。[1709完整课程](../../docs/zh-cn/course/17-independent-research/assistant-research-project.md)、[实验页](../../docs/zh-cn/labs/assistant-research.md)和两个保存证据互动已接入；读者包提供固定依赖、真实资料与有限保存重开入口，实际站点验收范围另见research记录。
 
-当前后端仅支持Windows；尚无全机GPU排他锁/统一吞吐窗，准备与保存未独立CPU/内存采样。指南明确后续测量规范，未填造模型性能。正式网站尚未新增本章，当前执行仍research-plan-v4，旧源与原运行保留。
+当前后端仅支持Windows；尚无全机GPU排他锁/统一吞吐窗，准备与保存未独立CPU/内存采样。指南明确后续测量规范，未填造模型性能。当前执行仍research-plan-v4，旧源与原运行保留。
 
 下面从仓库根目录运行，使用已经具备Pillow与jsonschema的Python；示例指向本项目现有环境，不会自动安装。输出路径故意使用新的`labs/runs/`目录，已存在时程序拒绝覆盖。先查看本次保存结果即可，不必重复矩阵。
 
@@ -59,3 +59,7 @@
 & .venv-resolution/Scripts/python.exe -X utf8 labs/123-assistant-research/probe_controlled_recovery_v1.py --prepared labs/runs/lab123-reader-data --retrieval labs/runs/lab123-reader-retrieval --model-dir .references/multimodal-resolution/qwen2-vl-code-v1/model --output labs/runs/lab123-reader-controlled-recovery
 & .venv-resolution/Scripts/python.exe -X utf8 labs/123-assistant-research/audit_controller_v1.py --controls labs/runs/lab123-reader-process-controls --model labs/runs/lab123-reader-controlled-model --recovery labs/runs/lab123-reader-controlled-recovery --plan labs/runs/lab123-reader-plan --output labs/runs/lab123-reader-controller-audit
 ```
+
+## 解压后的有限连接检查
+
+保留根目录labs/research结构与固定Lab96/114源码，先读START.txt和SOURCES.txt。已有Python、Pillow与jsonschema环境后运行 `python -B -X utf8 labs/123-assistant-research/reader_check_v1.py --output labs/runs/my-reader-check`。5个实际进程分别初始化、写入两种P01比较题作者候选并重开；2条未审note，0模型/分词/ASR。原资料/结果只读。参考包不含依赖、上游元数据/tokenizer/权重/字体或B音频；旧日志与batch绑定保留原身份，新研究使用新root。

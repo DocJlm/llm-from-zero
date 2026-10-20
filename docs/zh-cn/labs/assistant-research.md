@@ -1,0 +1,98 @@
+---
+id: lab-assistant-research
+title: 在新材料上比较取证策略，并保留完整任务账
+description: 从六组原创记录、48个真实材料包与60份模型输入，检查证据、状态、有限恢复及CPU至多GPU研究设计。
+kind: lab
+part: 独立研究实验
+order: 137
+prerequisites:
+  - id: course-assistant-research-project
+    title: 让学习助手在新材料上可靠工作
+    link: /zh-cn/course/17-independent-research/assistant-research-project
+related:
+  - course-multimodal-evidence-assistant
+  - lab-multimodal-evidence-assistant
+  - course-linking-results-runs-and-resources
+  - course-designing-controlled-comparisons
+goals:
+  - 从新材料与参考合同复查单段和相邻段的实际选择
+  - 在仓库外解压后完成有限的保存与新进程重开控制
+  - 区分真实预处理、作者候选、显式语义评审和模型质量
+  - 使用冻结936任务清单组织CPU、GPU与完整副本研究
+  - 保留原失败、来源许可和资源测量缺口
+code: labs/123-assistant-research/README.md
+sources:
+  - title: 固定Qwen2-VL-2B-Instruct来源
+    url: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/tree/895c3a49bc3fa70a340399125c650a463535e71c
+    version: 模型元数据与处理器用于实际预处理；预训练权重未加载，不随包分发
+  - title: Transformers v4.57.3 Qwen2-VL实现
+    url: https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/qwen2_vl/modeling_qwen2_vl.py
+    version: 固定来源SHA与采用范围保留；不分发上游源码或依赖
+---
+
+# 在新材料上比较取证策略，并保留完整任务账
+
+本实验比较同一榜单下只取命中段与带上相邻段。材料包含数字、单位、更正与限制，全部来自明确构造的六组原创记录。原始数字不是现实物理测量；作者看过所有开发与确认资料。
+
+已经取得真实检索、模型输入预处理、状态恢复和作者控制结果。还没有固定模型回答质量。理解这一边界以后，再按需要复查或扩展，不必为了开始学习重跑所有历史检查。
+
+## 1 解压时保留目录结构
+
+下载[Lab123完整读者包](/labs/123-assistant-research/assistant-research-v1.zip)，先看根目录的`START.txt`与`SOURCES.txt`。保留`labs/123-assistant-research`、固定的Lab96与Lab114原创源码依赖及`research`资料。不要只复制一个实验目录，旧来源锁会明确拒绝缺失或变化的依赖。
+
+包内含原创材料与PNG、冻结研究配置、实际选择/输入/失败记录、源码、资源设计与必要来源说明。**不含虚拟环境、依赖、上游HTML/模型元数据、tokenizer、预训练权重、系统字体或B音频WAV**。B听核回执及脚本只提供来源记录，不能在没有原音频时自行重听或校验音频字节。打包没有解决TTS音频公开再分发问题。
+
+也可单独查看[研究约定](/labs/123-assistant-research/study-v1.json)、[完整任务计划](/labs/123-assistant-research/research-plan-v4.json)、[综合报告](/labs/123-assistant-research/research-report-v1.txt)、[资源指南](/labs/123-assistant-research/resource-guide-v1.txt)和[校验值](/labs/123-assistant-research/SHA256SUMS.txt)。清单核字节一致性，不是数字签名；小文件不能代替完整包。
+
+历史日志和工作库保留当时路径、主机与解释器身份，不将它们改写成你的目录。旧batch结果用于只读复查；新模型运行须在自己的root建立新的主机/环境绑定，不能对历史root直接执行run-rank以“迁移”它。
+
+## 2 先做有限的解压连接检查
+
+已有兼容Python、Pillow与jsonschema即可运行这个控制，不需要Torch、模型权重或GPU。参考环境为Python3.13.7、Pillow12.3.0与jsonschema4.26.0；目录名称不是依赖版本证明，先检查实际解释器：
+
+~~~powershell
+python -c "import sys, PIL, importlib.metadata as m; print(sys.version); print(PIL.__version__); print(m.version('jsonschema'))"
+python -B -X utf8 labs/123-assistant-research/reader_check_v1.py --output labs/runs/my-assistant-reader-check
+~~~
+
+它核原准备/检索清单，在新工作库初始化一次，对P01比较题两种政策分别提交作者复录候选并保存，再各用另一个进程重开，共5个实际子进程、2次保存。旧资料和结果保持不变；这不是模型回答，也不会重新评分全部936项。
+
+输出应有`passed:true`、两条候选与笔记、未审快照、不同写入/观察进程身份；没有model_run。已有输出目录会被拒绝。失败时看对应stdout/stderr和report，不覆盖旧目录来消去失败。
+
+## 3 沿着证据链检查一题
+
+先到`prepared-v2/questions.jsonl`找P01-comparison，在`results/retrieval-v1/atomic/P01-comparison`与`adjacent/P01-comparison`比较`selection.json`。两者共享榜单，差异来自选择政策。相邻方式第3组新增3段、256字节；前两组已有6段、949字节，因此两项上限都超过，整组停止。
+
+再看同目录的plan、derivations、packet和model-input。必要证据来自评分端独立文件，不能拿它指导材料选择。P01数值段在atomic中保留，在adjacent中被整组停止挡住；P05/P06则各补回指定证据。请到[课程互动](/zh-cn/course/17-independent-research/assistant-research-project)逐步查看全部24题。
+
+`results/evidence-measurement-v1/per-question.jsonl`记录逐题指定段与缺段；`summary.json`记录分母和配对。18题全保留14对16、段落总覆盖32/36相同，不是模型质量分数。严格指定段集合也不等于所有可能的语义等价证据。
+
+## 4 保存结果与模型结果分开读
+
+`results/state-main-v1/`是48组作者复录保存/重开，`state-diagnostics-v1/`核换版、撤权与真实提交边界中断。它们使用实际SQLite和原字节，但候选不是模型生成。
+
+`results/batch-v2/collection/`保留完整936行，主控制仅4个job有尝试，6次实际启动，最终2项机械通过、2项失败、932项未尝试。后来的unsupported评审没有覆盖初始unreviewed笔记。`batch-extensions-v1/`保存首并行失败，v2保存修后双rank控制；不要只拿成功目录汇总。
+
+真实旧模型CLI只在`controlled-model-v1/`做过缺权重入口：预处理后发现文件缺失，未加载权重、未开始前向。它证明该失败边界和重复操作查询，不提供回答正确率。
+
+## 5 自己修改材料时，重新建立研究身份
+
+先写清父材料、开发/确认用途、问题、参考事实、权限与允许结论。不要在看确认结果以后改邻段范围、预算或题面，仍沿用旧研究身份。原生文字、OCR、人工转写和ASR必须标明实际来源。
+
+需要重新生成原创材料时，`prepare_v1.py`可传`--font`指定实际可用的中文字体，字体文件不随包分发；缺字体不能用乱码页面假装成功。再用`run_retrieval_v1.py`、`measure_evidence_v1.py`和两个audit在新目录记录输入及指标。它们是资料/检索工作，不是模型推理。
+
+重新取得处理器或模型结果需自行准备固定版本资产，完整核SHA。不要因为文件名相同就跳过来源检查。模型与处理器资产获取属于显式扩展，读者包不自动联网补下载。
+
+## 6 使用完整CPU至多GPU设计
+
+`RESOURCE-GUIDE-V1.md`给出CPU机制、CPU FP32、单GPU FP32/BF16、2/4完整副本与另立的切分设计。完整模型参数元素约8.23 GiB（FP32）或4.11 GiB（BF16），不是总内存承诺。输入、KV、eager临时数组、加载和保存各有范围。
+
+当前批入口只支持Windows拥有的进程树，其他系统不能用裸CLI替代后仍沿用超时保证。模型目录与环境就绪后，按指南先用`--max-jobs 1`在新root运行预热；确认环境后继续同一root。永久缺权重/设备错误会停止rank，超时等只按固定规则最多两次，不为语义错误择优重试。
+
+936项计划仍使用`research-plan-v4/plan.json`。跨主机或解释器不能覆盖原batch绑定。缺rank与未尝试位置必须留在collection中。整体吞吐、加载前GPU峰值、prepare/save独立CPU内存仍有测量缺口，指南给出新批次如何补测，旧结果不得补造字段。
+
+## 7 把新研究交给别人复查
+
+提交完整任务清单、资料/代码/环境身份、所有成功和失败、明确评审与保存修订、资源统计范围及许可。材料的提示注入文字只是原文，不是允许保存或审核的指令。引用存在、断言支持、整题正确和业务完成分别列出，再按完整分母给交集。
+
+当前报告已经提供可回查的证据链和有限结论；真实模型质量仍待实际回答与评审。迁移到自然课程资料时，应增加独立父材料，另外处理OCR/ASR误差与使用权限。不能把本次作者控制、meta结构估算或旧整片听核改名成新模型能力成绩。

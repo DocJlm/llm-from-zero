@@ -31,4 +31,6 @@ outline: false
 
 接着完成[能力适配综合项目](./17-independent-research/capability-improvement-project)，同时检查新题、旧题、证据不足判断与实际代价。
 
+继续完成[新材料学习助手研究](./17-independent-research/assistant-research-project)，把材料可用性、回答支持和保存回执分别核清。
+
 <ContentDirectory kind="course" />

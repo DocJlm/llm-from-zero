@@ -144,6 +144,13 @@ const clearClickSaveTimer = () => {
   }
 }
 
+const clearBookmarkRestoreTimer = () => {
+  if (restoreTimer) {
+    window.clearTimeout(restoreTimer)
+    restoreTimer = null
+  }
+}
+
 const saveBookmark = (path = currentPath()) => {
   writeReadingBookmark(
     getClientStorage(),
@@ -202,11 +209,10 @@ const updateProgress = () => {
 const restoreBookmark = async () => {
   await nextTick()
 
-  if (restoreTimer) {
-    window.clearTimeout(restoreTimer)
-  }
+  clearBookmarkRestoreTimer()
 
   restoreTimer = window.setTimeout(() => {
+    restoreTimer = null
     articleTitle.value = getArticleTitle()
     updateActiveSection()
 
@@ -254,6 +260,8 @@ const resetRouteState = () => {
 
 // 开始拖拽
 const startDrag = (e) => {
+  // An explicit reading action takes priority over a pending route restoration.
+  clearBookmarkRestoreTimer()
   e.preventDefault()
   
   isDragging.value = true
@@ -346,6 +354,8 @@ const handleClick = () => {
     skipNextClick = false
     return
   }
+
+  clearBookmarkRestoreTimer()
   
   window.scrollTo({
     top: 0,
@@ -372,9 +382,7 @@ onUnmounted(() => {
     clearTimeout(scrollTimer)
   }
   clearBookmarkSaveTimer()
-  if (restoreTimer) {
-    clearTimeout(restoreTimer)
-  }
+  clearBookmarkRestoreTimer()
   clearClickSaveTimer()
   // 清理拖拽事件
   document.removeEventListener('mousemove', onDrag)

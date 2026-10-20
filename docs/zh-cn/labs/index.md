@@ -39,4 +39,6 @@ outline: false
 
 用[能力适配项目](./capability-project)复查同一基座的全量与LoRA结果，保留所有旧题配对、零分母和原始失败。
 
+用[Lab123新材料助手实验](./assistant-research)回看实际选择记录，在新目录完成有限保存重开，并设计CPU至多GPU研究。
+
 <ContentDirectory kind="lab" />
