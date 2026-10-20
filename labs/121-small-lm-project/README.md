@@ -1,6 +1,6 @@
 # Lab121：从原始语料组织一项小语言模型研究
 
-**当前阶段：数据准备与CPU工程训练、评测和磁盘恢复检查已完成；公开语料研究及GPU/DDP入口仍在制作。** 完整研究合同见`research/reading/small-lm-project-design-v1.md`、`profiles-v1.json`及评分前新增的`training-contract-v1.json`。CPU操作和结果解释见[CPU阶段说明](CPU-README-v1.md)，本项目尚未完成正式课程验收。
+**当前阶段：数据准备、CPU训练/恢复、公开语料获取/转换与独立重建已完成。固定公开子集没有精确副本，按协议停止本次去重效果比较。** 单卡/多卡入口与完整设计已写入，通信执行仍需相应后端验证；首次Gloo初始化失败原件已保留。完整合同见`research/reading/small-lm-project-design-v1.md`、`profiles-v1.json`、`training-contract-v1.json`和`distributed-contract-v1.json`。本项目尚未完成正式课程验收。
 
 研究问题是在共同模型、目标呈现预算和确认材料下，比较保留训练精确副本与去重后的表现。现有原创材料与短程CPU运行用于检查工程行为，尚未得出哪种条件更好的科学结论。
 
@@ -14,6 +14,9 @@
 - `source-lock-v1.json`：公开扩展的固定TinyStories入口与文件身份；不随包包含上游完整文本。
 - `model_v1.py`、`train_v1.py`：原创decoder与受限CPU训练，保存完整状态，恢复须匹配数据/配置/代码/环境身份。
 - `test_training_v1.py`、`audit_cpu_v1.py`：因果性/参数/计数前置检查，以及真实连续与恢复对照、拒绝条件、保存权重的独立算式核对。
+- `public_data_v1.py`：完整源下载/校验、固定故事前缀、来源偏移与hash分桶；见[公开语料说明](PUBLIC-DATA-README-v1.md)。
+- `train_distributed_v1.py`：单卡与DDP入口，区分最多4次的原创材料工程检查和有冻结材料的研究；见[分布式设计](DISTRIBUTED-README-v1.md)。入口存在不表示CUDA/NCCL已通过执行验收。
+- [CPU阶段说明](CPU-README-v1.md)：连续12与5＋7恢复的命令、真实结果和局限。
 
 ## 现在可以运行的命令
 
@@ -53,6 +56,8 @@ python -X utf8 labs/121-small-lm-project/verify_prepared_v1.py --index labs/121-
 
 ## 尚未完成的项目工作
 
-公开源的完整获取/故事转换与固定子集划分、单GPU与DDP入口、研究运行组织及报告仍须实现。CPU连续12与5＋7恢复已经实际通过，证据在`results/cpu-stage-v1/`，不推广到GPU。主研究两臂各用seed17/29/43，按最终预算检查点比较；不默认运行完整训练或产生云费用。
+公开子集经独立核对为训练15,902、验证4,098、确认2,000篇，retain/dedup训练流逐字节相同。`research/small-lm-project-public-intake-v1/study-material.json`记录停止决定；真实研究CLI和实际字节流门都拒绝该退化比较。预定三seed/两臂未运行，不把零次效果训练写成六次实验，也不从中推断去重无效。
+
+CPU连续12与5＋7恢复已经实际通过，证据在`results/cpu-stage-v1/`。多卡首轮在进程组建立前失败，完整分布式恢复尚未验收；六项单进程算术/计数/身份/条件检查不能替代通信检查。GPU/NCCL、容量及性能需要有相应后端的环境执行预定短程检查；不默认租卡或运行完整研究训练。
 
 后续还需完整课程正文、练习答案、保存结果互动、独立读者包和网站验收。当前没有正式站点入口，不能将数据与CPU阶段或本README当成1707验收完成。

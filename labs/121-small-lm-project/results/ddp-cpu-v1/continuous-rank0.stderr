@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\121-small-lm-project\train_distributed_v1.py", line 286, in <module>
+    main()
+    ~~~~^^
+  File "D:\零基础入门大模型\labs\121-small-lm-project\train_distributed_v1.py", line 282, in main
+    run(p.parse_args())
+    ~~~^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\121-small-lm-project\train_distributed_v1.py", line 158, in run
+    dist.init_process_group(backend, init_method=args.init_method, rank=rank, world_size=world,
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            timeout=datetime.timedelta(seconds=180 if cpu else 1800))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\distributed\c10d_logger.py", line 81, in wrapper
+    return func(*args, **kwargs)
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\distributed\c10d_logger.py", line 95, in wrapper
+    func_return = func(*args, **kwargs)
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\distributed\distributed_c10d.py", line 1769, in init_process_group
+    default_pg, _ = _new_process_group_helper(
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        world_size,
+        ^^^^^^^^^^^
+    ...<8 lines>...
+        group_desc="default_pg",
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\distributed\distributed_c10d.py", line 1996, in _new_process_group_helper
+    backend_class = ProcessGroupGloo(
+        backend_prefix_store, group_rank, group_size, timeout=timeout
+    )
+RuntimeError: makeDeviceForHostname(): unsupported gloo device
