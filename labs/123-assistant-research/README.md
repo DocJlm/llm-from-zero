@@ -10,7 +10,9 @@
 
 持久工作库阶段也已完成：48组既有输入经过作者“复录原文”候选保存与新进程重开，共97个进程；另有42项换版、撤权、引用与真实提交边界中断检查。直接只读SQLite审计核回原候选、笔记修订、回执与blob字节，全部通过。结果见[状态与恢复报告](STATE-AND-RECOVERY-V1.md)。保存控制没有回答研究题，不能将48/48计为模型或助手整体成功率。
 
-制作仍在进行：下一阶段接固定模型预处理、图像完整页/裁剪诊断和受控研究入口，再做CPU至多GPU完整设计、综合报告、完整1709、互动与读者包。正式网站尚未新增本章。
+固定处理器阶段已完成：48个当前文字投影、六组整图/数值裁剪共60输入实际预处理；三项边界控制通过。单独重建60份token序列与12份全部像素patch，最终全部一致。首次审计漏载tokenizer_config的两个新增视觉标记，失败、诊断与修后v2均保留，原运行未改。详见[处理器输入报告](PROCESSOR-EVIDENCE-V1.md)。仍未加载权重或进行模型前向。
+
+制作仍在进行：下一阶段实现研究自身的受控启动、失败重试/资源/CPU至多GPU完整设计，再做综合报告、完整1709、互动与读者包。正式网站尚未新增本章。
 
 下面从仓库根目录运行，使用已经具备Pillow与jsonschema的Python；示例指向本项目现有环境，不会自动安装。输出路径故意使用新的`labs/runs/`目录，已存在时程序拒绝覆盖。先查看本次保存结果即可，不必重复矩阵。
 
@@ -33,4 +35,11 @@
 & .venv-dense/Scripts/python.exe -X utf8 labs/123-assistant-research/run_state_main_v1.py --prepared labs/runs/lab123-reader-data --retrieval labs/runs/lab123-reader-retrieval --output labs/runs/lab123-reader-state
 & .venv-dense/Scripts/python.exe -X utf8 labs/123-assistant-research/run_state_diagnostics_v1.py --prepared labs/runs/lab123-reader-data --output labs/runs/lab123-reader-state-diagnostics
 & .venv-dense/Scripts/python.exe -X utf8 labs/123-assistant-research/audit_state_v1.py --prepared labs/runs/lab123-reader-data --retrieval labs/runs/lab123-reader-retrieval --main labs/runs/lab123-reader-state --diagnostics labs/runs/lab123-reader-state-diagnostics --output labs/runs/lab123-reader-state-audit
+```
+
+处理器命令使用事先准备并通过旧Lab114锁文件校验的固定元数据目录，不会下载缺失文件。下面沿用本项目已经存在的目录与环境；`.venv-resolution`实际复用了`.venv-dense`内的包，运行清单记录真实源码路径，不能据环境目录名认定隔离。
+
+```powershell
+& .venv-resolution/Scripts/python.exe -X utf8 labs/123-assistant-research/run_processor_v1.py --prepared labs/runs/lab123-reader-data --retrieval labs/runs/lab123-reader-retrieval --state labs/runs/lab123-reader-state --model-dir .references/multimodal-resolution/qwen2-vl-code-v1/model --output labs/runs/lab123-reader-processor
+& .venv-resolution/Scripts/python.exe -X utf8 labs/123-assistant-research/audit_processor_v1.py --prepared labs/runs/lab123-reader-data --retrieval labs/runs/lab123-reader-retrieval --state labs/runs/lab123-reader-state --processor labs/runs/lab123-reader-processor --model-dir .references/multimodal-resolution/qwen2-vl-code-v1/model --output labs/runs/lab123-reader-processor-audit
 ```

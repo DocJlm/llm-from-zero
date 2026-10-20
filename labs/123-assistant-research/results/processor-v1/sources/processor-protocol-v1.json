@@ -1,0 +1,36 @@
+{
+  "schema": "lab123-processor-protocol-v1",
+  "frozen_before_execution": true,
+  "model": "Qwen/Qwen2-VL-2B-Instruct",
+  "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+  "main": "48 existing current workspace packets; exact projection matched to frozen retrieval packets; no writes or repeated retrieval",
+  "image_diagnostics": {
+    "parents": ["P01", "P02", "P03", "P04", "P05", "P06"],
+    "question": "the same frozen direct question for both views of each parent",
+    "source": "current data document revision2; predetermined independently of references and scores",
+    "views": ["Full", "Number"],
+    "route": "image",
+    "slot": "I1",
+    "text_projection": false,
+    "scope": "12 separately labeled modality/context diagnostics; not part of main 48-case comparison"
+  },
+  "settings": {
+    "device": "cpu", "dtype": "float32", "min_pixels": 784,
+    "max_pixels": 200704, "context_limit": 8192,
+    "max_new_tokens": 512, "seed": 20261019
+  },
+  "expected_successful_inputs": 60,
+  "history": "none",
+  "truncation": false,
+  "guard_controls": [
+    "modify the question of P01-direct atomic without resealing: packet_changed before tokenization",
+    "create an explicitly authored marker-control derivation with <|im_start|>: reserved_marker before tokenization",
+    "P01-direct atomic under a separate1024 context setting with512 reserved outputs: context_overflow after tokenization"
+  ],
+  "audit": "separate manual chat serialization and local Rust tokenizer encoding; all image pixels reconstructed with Pillow resize, float rescale/normalize and explicit spatial/channel/temporal patch ordering; not an independent human review",
+  "model_weight_loading": false,
+  "model_forward_calls": 0,
+  "ASR_calls": 0,
+  "automatic_downloads": false,
+  "cloud_fees": false
+}

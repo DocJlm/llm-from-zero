@@ -1,5 +1,17 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（1709固定处理器与图像输入）**：2026-10-21，Goal active，父3732f462。Lab123原48文字投影+六组Full/Number共60输入实际预处理、三个边界控制完成；最终audit-v2重建60序列/12全部图像张量一致、误差0。见reading/assistant-research-processor-intake-v1.md、assistant-research-processor-acceptance-v1.json与PROCESSOR-EVIDENCE-V1.md。正式仍262+7。
+>
+> **实际结果**：主文字atomic17851token/699—782，adjacent18692/705—878；配对10增14减、差−57至+167，合计+841，不称等token/计算。Full缩364×504/grid1,36,26/936patch/234占位；Number1092×84/grid1,6,78/468patch/117占位，总输入每对差119。六原裁剪实看，单位/更正/限制未在视图。预处理112.653秒含首次构造98.425秒，不称模型速度。
+>
+> **真实审计修正**：首次audit-v1只读tokenizer.json，漏tokenizer_config中image_pad/video_pad的151655/151656，48文本一致而12图像错；旧源/失败/逐例差异保留。仅补审计新增项注册，8a37d5最终v2通过，60原结果/旧源/材料/工作库不变。启动.venv-resolution实际读.venv-dense包，真实模块路径与版本已核。
+>
+> **直接下一步**：完整研究自身300秒受控启动器、原operation/status、超时/中断/失败/最多两次尝试、资源分段和CPU至多GPU方案；随后完整报告/1709正文题解互动包/站点验收。复用processor-v1与最终processor-audit-v2，不重跑60预处理或97进程42状态/24检索48包。固定元数据仍在.references/multimodal-resolution/qwen2-vl-code-v1/model，无权重默认下载。
+>
+> **边界与范围**：本批实际tokenization，无模型前向/权重/ASR/训练/下载/依赖/代理/全文阅读信用/GPU/云费/公开站，无build/browser，所有进程终止无待poll。B完整人类听核沿用不重问；短窗/词时间/TTS另核。1710、家族/原文/Datawhale与全书公开保持；Inter/大chunk留全站性能审校。首LF/历史12558B/课程前缀/日志追加/旧1607保持，持续私有同步。
+>
+
+
 > **最新续作定位（1709新材料持久化与恢复）**：2026-10-21，Goal active，父f557e104。Lab123复用prepared-v2/48原包，完成48作者复录控制保存与新进程重开、42状态/引用/提交边界控制、独立入口只读SQL审计。正式仍262+7。见reading/assistant-research-state-intake-v1.md、assistant-research-state-acceptance-v1.json与STATE-AND-RECOVERY-V1.md。
 >
 > **实际证据**：97进程主链路162.440秒，48笔记均未审核，145 operation、0推理/审核记录。诊断42检查114事件/16.996秒；同note三修订、原回执重试、旧版历史/拒绝新保存、撤权脱敏/重导不授予、五类引用拒绝、900克错误结论显式unsupported、材料命令无写入权、两slot一来源均通过。
