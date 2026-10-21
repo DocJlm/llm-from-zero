@@ -1,6 +1,20 @@
 # 《零基础入门大模型》换机交接
 
 
+> **最新续作定位（ChatGLM原文、历史家族两稿与Lab128）**：2026-10-21，Goal active，父9f1cac35。2406.12793v2的19页/4图10表实际读完，10PNG实看；34文件记录=18全文+3完整基线差异+9区段+4重复，45旧记录仅对账。论文/模型两稿各8节6答案，论文4公式；Lab128 CPU和完整单/四卡系统设计完成本批检查，尚未正式接站。见research/reading/chatglm-primary-v1.md与chatglm-primary-acceptance-v1.json。
+>
+> **实际检查**：91缓存SHA、58HTTP（57成功/1根LICENSE 404保留）、19逐页及34文件范围；7发布配置/8缓冲摘要、仓库外2成功12拒绝。八命名uint16缓冲每次448/7168B紧凑、1792/14336B展开；v1/v2共同值一致。5Markdown/4严格公式/28本地链接与280目录通过，0站点build/browser，本批不重算旧250测试。
+>
+> **关键限定**：128K/1M长度8倍且KV组2→4，满长KV元素5→80GiB是16倍，不是峰值；模型与tokenizer声明不同，较小值预算是实验选择。默认ChatGLM3为8K；公开默认单轴位置与报告二维RoPE概述分开。服务0520/Air0605、开放9B/AllTools0116分清，字符/秒、IFEval四分母、裁判/加权/子集不可互换。原报告与开放源码不补猜闭源参数。
+>
+> **未执行/失败**：完整系统最多90格、90预热/270计量均仅设计，真实执行器/环境锁未建，0模型/分词/GPU/权重/收费。现代README文字全读但媒体未看，视觉前向/其余代码/现代报告待接。首来源检查baseline基准路径写错已修，原失败脚本/日志保留；根LICENSE 404后读取实际MODEL_LICENSE，不称无许可。
+>
+> **直接下一步**：research/chatglm-primary-v1/paper-candidate.md、model-candidate.md与labs/128-chatglm-context-budget接三正式页，KV组/长度预算互动、读者包、build/桌面手机/下载验收。当前仍180课程/21模型/33带读/38实验/1资源=273内容+7导航。之后现代GLM、其他家族、多模态与Datawhale/全书目标不缩减。
+>
+> **收尾**：无浏览器/预览/待poll；新代理0，旧B完整听核沿用。首LF/历史12558B/日志追加保留，上游ignored，持续私有commit/push。Inter/大chunk/TTS词窗再分发等整书余项继续，Goal不可complete。
+>
+
+
 > **最新续作定位（GLM-130B两页与Lab127正式接站）**：2026-10-21，Goal active，父b4b43fe7。带读8节6题/4公式、Lab127六节、梯度路径与实际更新两处交互及v3包完成本批有界验收。当前180课程/21模型/33带读/38实验/1资源=273内容+7导航。见research/reading/glm130b-formal-v1.md与glm130b-formal-acceptance-v1.json。
 >
 > **实际检查**：新增6 Node合全站250通过；独立CPU交互参考24梯度行/72更新行，120反向96标量更新。v3仓库外2成功2拒绝另48反向26标量更新，九科学原件未改；主9FP32+可选9FP16仍仅设计，0模型训练/GPU。最终build-v2成功259.25秒（命令262.206秒），大chunk提示保留。当前23成员95063B包SHA 5143e8b46504fcacdfabc443c04f69a260f6b638d87ca1d2cf76d474eeedbacf。

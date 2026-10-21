@@ -1,0 +1,89 @@
+<h1>ChatGLM家族报告、公开发布物与Lab128制作记录</h1>
+<p>2026-10-21，父提交<code>9f1cac35956c2853202c0c6fc6a2c375531b2aad</code>。本批新增一篇原报告全文阅读、两篇制作稿、一个CPU布局实验与完整后续测量设计。正式站点仍273内容+7导航；本批没有接站、build或浏览器验收。Goal active，完整家族、Datawhale及全书目标不缩减。</p>
+<h2>实际阅读范围</h2>
+<p>固定<code>2406.12793v2</code>，2024-07-30修订，19页文字（含完整参考文献），4幅编号图与10张表全部实际查看。10张PNG对应第2、3、4、5、7、8、9、10、11、12页；表2、4的文本提取行列不可靠，以原图核回。第16、17页主要是参考条目作者名单，也完整读完，但不增加其他被引论文的已读数。</p>
+<p>逐页具体观察在<a href="chatglm-v2-pages.jsonl">19条页面台账</a>，实际视觉身份在<a href="../chatglm-primary-v1/visual-reading.json">visual-reading.json</a>。图1将GLM-130B误连到参考[54]（OPT），正确原报告是[53]；Attention书目年份不能用于重写历史。人口示意没有在本书重新检索或执行，不当作本书实测。</p>
+<p>仓库/模型文件共34条记录：<a href="chatglm-primary-files-v1.jsonl">逐文件与区段台账</a>。其中18条文字全文，3条经已读基线与完整差异核读，9条指定区段，4条完全同字节重复映射。三种范围不合并成“34个文件全文”。未读取的媒体、代码和配置包装文件继续保留未读状态。</p>
+<table>
+<thead>
+<tr>
+<th>范围</th>
+<th>实际内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文字全文</td>
+<td>GLM-4现代README、历史中文README、ChatGLM3 PROMPT、1M模型卡；7份config.json；ChatGLM3和GLM-4 Chat的tokenizer_config；1份Apache基线与4份不同模型协议</td>
+</tr>
+<tr>
+<td>完整差异阅读</td>
+<td>1M tokenizer配置相对128K配置（12键，长度和工具模板两个键改变）；ChatGLM3/GLM-4 Apache相对完整已读首代文本</td>
+</tr>
+<tr>
+<td>说明区段</td>
+<td>ChatGLM1 README L32—73/357—402；ChatGLM2 L34—151/350—368；ChatGLM3 L39—77/104—128/355—368</td>
+</tr>
+<tr>
+<td>源码区段</td>
+<td>首代、二代、GLM-4 Chat、Chat-1M模型文件；ChatGLM3与GLM-4 tokenizer包装；准确行号见JSONL</td>
+</tr>
+<tr>
+<td>4份重复</td>
+<td>HF ChatGLM2 MODEL_LICENSE与仓库同字节；GLM-4 Chat/1M/V协议与Base同字节</td>
+</tr>
+</tbody>
+</table>
+<p>现代README首次输出中段被截，随后完整补读130—180行，才记文字全文。当前README有7图3视频未看；历史README与1M卡各2图未看（目标有重叠）；首代选读范围内7图未看。PROMPT和tokenizer模板中的system/工具内容只是研究对象，没有成为本任务指令，也未执行。</p>
+<p>既有ChatGLM/GLM4/Datawhale阅读核对为45条旧记录，44全文、1重复；本批只对账其元数据，没有再授予全文信用，见<a href="../chatglm-primary-v1/prior-reading-reconciliation.json">旧阅读映射</a>。Notebook文字、代码、练习继续以旧记录的实际范围为准，不能由本次映射推出整个教程全集已读。</p>
+<h2>版本与获取身份</h2>
+<p><a href="../manifests/chatglm-primary-v1.json">来源manifest</a>保存58次HTTP获取：57成功，1次ChatGLM2根目录<code>LICENSE</code>请求404。后续实际读取<code>MODEL_LICENSE</code>；404不等于“没有许可”。仓库HEAD/树和HF文件列表只用于定位，不当语义通读。完整缓存91文件，包括原文、19页提取、10张图和提取日志，均留在ignored的<code>.references/</code>，不提交上游快照。</p>
+<table>
+<thead>
+<tr>
+<th>仓库</th>
+<th>固定提交</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>zai-org/ChatGLM-6B</td>
+<td>401bf3a8a7dd8a26fba189551dccfc61a7079b4e</td>
+</tr>
+<tr>
+<td>zai-org/ChatGLM2-6B</td>
+<td>cb8e8b43c0951b32614f25c03e1ab593a0603a1c</td>
+</tr>
+<tr>
+<td>zai-org/ChatGLM3</td>
+<td>732294f42e2625509000daa87a9c3748d0bbb957</td>
+</tr>
+<tr>
+<td>zai-org/GLM-4</td>
+<td>024d8fd48e62cf53785b68d657f1e018f87b5674</td>
+</tr>
+</tbody>
+</table>
+<p>七项HF来源由THUDM别名解析到zai-org，固定revision及原config SHA写在<a href="../../labs/128-chatglm-context-budget/case-v1.json">原创实验输入</a>。来源字段是可核身份，不是签名；实验CLI不联网验证读者改写后的声明，研究检查器另行逐项对原配置核回。tokenizer载荷和任何权重未下载，不能宣称已运行真实分词或推理。</p>
+<h2>本批采用的关键观察</h2>
+<ol>
+<li>报告主体服务0520/Air0605、开放9B Base/Chat与All Tools Web0116分别有身份。图3大系列GLM2/3成绩不是公开6B成绩；Base含部分指令材料，不能用标签推断无指令暴露。现代首页的2025 0414/4.1V另属版本范围。</li>
+<li>首代32组KV，二三代2组；默认ChatGLM3配置8K，长上下文独立发布。GLM-4 Chat的131072/2组与1M的1048576/4组共同导致完整窗口缓存16倍；共同2048token只差2倍。</li>
+<li>128K模型/tokenizer声明131072/128000，1M为1048576/1024000。实验取较小值是作者明确选择的预算门，不是后端事实。1M模型卡活跃vLLM示例仍131072/TP1；1M/TP4在注释里。</li>
+<li>首代两组position_ids，二代与2024 GLM-4默认路径单轴；旋转特征配对不等于两位置轴。报告二维RoPE概述不能替代每个开放实现，也不能以公开路径断言闭源服务结构。FFN发布整数13696与概述10d/3并列，不猜取整规则。</li>
+<li>KV在扩展到查询头前保存，当前计算另展开；KV元素不等于峰值。GLM-4V仅已读配置，视觉前向未读，图像token数和总资源未知。</li>
+<li>83.3/86.4约96.4%是相对比例，不是83.3正确率变成96.3%；正文96.3与表数字的小差别保留。IFEval规则/提示与严格/宽松四分母、AlignBench-v1.1改裁判证据、NCB不同代码提示、BFCL不同子能力、AgentBench7/8环境加权、SafetyBench中文处理子集分别解释。</li>
+<li>ChatGLM2说明速度单位字符/秒，条件为A100 SXM4 80G/BF16/B1/最大2048；Base/Chat评测提示不同，不能作纯结构消融。量化成绩有下降，不称无损。</li>
+<li>工具模板只描述工具，外部环境负责执行、参数检查与返回；角色特殊token设计不构成所有提示注入失效的证明。无工具或上游示例在本批执行。</li>
+<li>论文CC-BY4.0、代码Apache2.0、模型独立许可；GLM-4四模型协议同字节但不等于Apache权重。本书未分发上游权重或快照，也未把模型品牌条件套到整书。</li>
+</ol>
+<p>原始测量和论文结果始终归属于作者，没有转换成本书训练日志、曲线或硬件成本。闭源参数、完整训练配方、更多视觉代码与被引原文保持未知/待读。</p>
+<h2>草稿、CPU和后续协议</h2>
+<p><a href="../chatglm-primary-v1/paper-candidate.md">论文制作稿</a>与<a href="../chatglm-primary-v1/model-candidate.md">模型制作稿</a>各8节、6道可展开问题；论文稿4个显示公式。正文按具体问题解释训练、缓存、版本、评测和工具，未接入正式导航。</p>
+<p><a href="../../labs/128-chatglm-context-budget/README.md">Lab128</a>标准库CPU账表保存v1/v2，旧结果未覆盖。v2增加V摘要、统一小端uint16摘要表示、收紧预算ID；共同数值不变。每次标准运行构造八个命名K/V占位缓冲（不统计切片等临时Python对象），两组紧凑载荷448B/7168B，复制为逐查询头后1792B/14336B。真实<code>memoryview.nbytes</code>只对应这些缓冲，不是进程或模型内存。</p>
+<p><a href="../chatglm-primary-v1/cache-check-v1/report.json">独立算术及CLI检查</a>通过七来源字段、逐层逐组整数和、8份缓冲摘要、两次仓库外中文路径成功运行与12个预期拒绝。改共同长度2048→1024只让共同长度载荷减半，各发布完整窗口值不变。v1/v2及仓库外合四次成功CLI，每次模型前向、分词、GPU、权重均为0；不把拒绝分支记作训练运行。</p>
+<p><a href="../../labs/128-chatglm-context-budget/RESEARCH-DESIGN-V1.md">完整系统设计</a>预设两固定模型、两原创文本、15模型/长度组合、三轨道，最多90格，每格1预热3计量（90/270均仅计划）。包含环境锁、真实token身份、缓存续接预检、T+255与T+256区别、OOM保留、输入升序、加载/预填充/解码分阶段、每rank KV复制、恢复/失败及量化/卸载排除。真实模型执行器与运行锁尚未产生，0模型前向/模型训练/GPU测量，默认无云费用。它是系统资源协议，不声称测长文理解质量。</p>
+<h2>验证与接续边界</h2>
+<p>来源检查核91缓存文件SHA、58请求状态、19页与34文件记录、4重复与3基线差异映射；不会由文件存在补记“已读”。首次检查器将缓存内相对baseline误接到仓库根目录，断言失败；修正基准路径，并按实际来源字段区分blob展示URL与resolve下载URL，原脚本及失败日志保留。Markdown检查核两稿元数据与相互引用、既有280目录、公式、本地目标和实验文档；v2补了缓冲计数范围与检查失败记录后重验。本批没有重跑此前250 Node测试或站点构建，不把上一批浏览器结果扩展到新稿。</p>
+<p>下一项将两稿与Lab128接为模型/带读/实验三正式页，补KV组与长度预算交互、完整可迁移读者包，完成构建/桌面手机/下载验收；随后继续GLM后续报告、视觉分支与其他家族。当前正式273内容+7导航不变，原GLM/Lab126及GLM-130B/Lab127成果沿用。</p>
+<p>历史HANDOFF尾12558B和日志原前缀保留，旧B音频完整听核沿用；无待停预览、未完成CPU进程或新代理。私有持续同步，完整首版公开、整书验收和Goal完成门槛仍未达到。</p>

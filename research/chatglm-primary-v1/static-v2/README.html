@@ -1,0 +1,104 @@
+<h1>Lab128：先认清发布版本，再数KV缓存</h1>
+<p>两个模型都叫9B，一个写128K，一个写1M。你能否只把第一个模型的上下文长度乘8，就得到第二个模型的资源需求？本实验从固定发布配置中抽出必要的整数，用CPU核算，再用很小的真实数组检查“几组KV”究竟存了多少数。</p>
+<p>当前程序仅使用Python标准库，不下载模型或词表，不执行上游代码，也不做模型推理。<code>case-v1.json</code>是本书整理的事实表和原创教学输入；完整上游快照留在研究缓存，未随实验再分发。两份带读/模型制作稿在<code>research/chatglm-primary-v1/</code>，尚未正式接站。</p>
+<h2>1 先跑一次并保存身份</h2>
+<p>已有Python3.10或更新版本即可。从本实验目录运行：</p>
+<pre><code class="language-sh">python -B -X utf8 inspect_cache.py --out results/my-cache-check
+</code></pre>
+<p>输出目录必须尚不存在。程序保存当次输入、脚本副本及<code>report.json</code>，记录输入和代码SHA-256。保存结果使用Python3.13.7；v1保留原件，v2增加V缓存摘要、明确采用小端uint16编码计算数组摘要，并收紧预算样例ID检查。共同数值不变。</p>
+<p>来源标识帮助你定位配置字节，不是签名或硬件保证。程序不会联网检查读者改写后的来源声明；制作阶段另用原配置逐项核回，研究记录保存了这个区别。</p>
+<h2>2 这张账表只数哪一部分</h2>
+<p>假设L层，每批B条序列，每条已有T个进入模型的token，每层有G组KV，每组宽D，每个元素s字节。K和V各一份，元素载荷就是：</p>
+<p><code>2 × L × B × T × G × D × s</code>。</p>
+<p>这里没有模型权重、Q、注意力计算的临时张量、输入输出、视觉编码器、内存分配器或服务预留。它既不是进程内存，也不是显卡峰值。不要把报告字段<code>full_declared_window_KV_GiB</code>改名为“运行模型需要的显存”。1GiB是2³⁰字节，不能与十进制GB混写。</p>
+<p>主表按B=1、声明的FP16/BF16两字节存储和配置序列上限计算：</p>
+<table>
+<thead>
+<tr>
+<th>固定发布项</th>
+<th style="text-align:right">层数</th>
+<th style="text-align:right">查询头</th>
+<th style="text-align:right">KV组</th>
+<th style="text-align:right">配置长度</th>
+<th style="text-align:right">完整缓存元素载荷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGLM-6B</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">2048</td>
+<td style="text-align:right">0.875GiB</td>
+</tr>
+<tr>
+<td>ChatGLM2-6B</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">32768</td>
+<td style="text-align:right">0.875GiB</td>
+</tr>
+<tr>
+<td>ChatGLM3-6B默认版</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8192</td>
+<td style="text-align:right">0.21875GiB</td>
+</tr>
+<tr>
+<td>GLM-4-9B Base</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8192</td>
+<td style="text-align:right">0.3125GiB</td>
+</tr>
+<tr>
+<td>GLM-4-9B-Chat</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">131072</td>
+<td style="text-align:right">5GiB</td>
+</tr>
+<tr>
+<td>GLM-4-9B-Chat-1M</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1048576</td>
+<td style="text-align:right">80GiB</td>
+</tr>
+<tr>
+<td>GLM-4V-9B的语言部分</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8192</td>
+<td style="text-align:right">0.3125GiB</td>
+</tr>
+</tbody>
+</table>
+<p>这些版本的头维均为128。V模型一行只计语言KV，不能漏掉图像处理后声称它与文本模型的总资源相同。默认ChatGLM3的8K也不能代表另有名字的32K/128K发布项。</p>
+<h2>3 为什么窗口8倍，缓存却16倍</h2>
+<p>128K与1M两版的层数和头维相同，长度131072→1048576是8倍，但KV组2→4又是2倍，因此满长缓存是16倍，即5→80GiB。源码也按配置的组数拆分K/V，不能把一个<code>multi_query_attention=true</code>当成“只有1组”。</p>
+<p>在共同2048个已处理token处比较，长窗口版的缓存元素已经是另一版的2倍。程序同时报告共同长度与各自上限，避免把两种比较藏在同一个数里。把所有KV改为逐查询头保存是另一个假设，用于数元素比例，不证明模型能力等价。</p>
+<p>程序还实际构造八个命名的uint16占位缓冲：2层、批量1、8个查询头、头维4。7个token/2组时，两份紧凑缓存共448B；按查询头复制后1792B。56个token/4组时分别7168B和14336B。紧凑载荷同样增长16倍。报告的数组计数只指这八个缓冲，不统计临时切片或其他Python对象。</p>
+<p>第一组查询头到KV组的映射为<code>0,0,0,0,1,1,1,1</code>，第二组为<code>0,0,1,1,2,2,3,3</code>。这里验证的是实际占位数组的复制与字节数，不是浮点注意力结果，也没有申请真实模型那80GiB。</p>
+<h2>4 配置上限不等于可以塞满的用户文字</h2>
+<p>固定128K版本的模型配置写131072，tokenizer配置却声明128000；1M对应1048576与1024000。程序将两者分别显示，并额外计算一个明确的教学规则：取两份声明的较小值作为保守预算门。这个规则是本实验选择，不是声称所有框架自动采用它。</p>
+<p>预算输入是假设已经数好的完整提示token，包括角色前缀、系统文本、历史和生成前缀；还没有在本实验中真正分词。128K样例中，127744提示+256输出预留=128000，刚好通过两声明门；提示再多1个，则仍小于模型配置上限，却超过所选门。</p>
+<p>“配置写得下”仍不保证后端支持、硬件放得下或模型能答好。部分tokenizer的极大<code>model_max_length</code>只是未设有效限制的哨兵，更不能当作无限上下文。到<a href="../../docs/zh-cn/resources/memory-ledger.md">资源账课程</a>继续把权重、缓存与临时工作区分开。</p>
+<h2>5 检查自己改了哪个条件</h2>
+<p>复制<code>case-v1.json</code>为<code>case-short.json</code>，只把<code>comparison_tokens</code>从2048改成1024，再运行：</p>
+<pre><code class="language-sh">python -B -X utf8 inspect_cache.py --case case-short.json --out results/my-short-comparison
+</code></pre>
+<p>共同长度下的KV元素应当减半，而每个发布项按自身配置上限计算的载荷保持不变。若你改的是KV组数而不是T，这两张表都会受影响；不能还说自己只改了输入长度。</p>
+<p>程序拒绝布尔值冒充整数、不整除查询头的KV组、超出小数组边界的输入、预算案例引用输入表中不存在的发布项、重复JSON键和已有输出目录。超预算的教学案例本身仍可写入报告，结果是false；它没有因此启动或拒绝一次模型生成，因为这里根本没有模型执行。</p>
+<h2>6 后续应该实际测什么</h2>
+<p><a href="RESEARCH-DESIGN-V1.md">完整测量协议</a>比较固定128K/1M发布项在短到长输入上的缓存、加载峰值、预填充与解码时延，并分别规定单卡参考实现、单卡服务引擎和四卡服务引擎。模型、输入、软件版本、KV布局及失败记录都要固定；不能看到“四张卡”就把所有内存除以4。</p>
+<p>协议使用原创重复文本做系统工作量，不把生成质量或“读懂一百万token”作为该实验的结论。CPU先完成当前占位数组检查；完整模型执行器、环境兼容检查和硬件测量仍待实现，默认不下载权重或购买GPU。</p>
+<p>读完本实验，应留下两次输入与输出，指出16倍来自哪两个因素，并解释为什么一个长度预算通过仍不足以证明模型能稳定回答。再结合<a href="../../docs/zh-cn/course/13-inference-deployment/kv-cache.md">KV缓存课程</a>区分“已处理token数”“已生成但尚未送回模型的token”和“为将来输出预留的预算”。</p>

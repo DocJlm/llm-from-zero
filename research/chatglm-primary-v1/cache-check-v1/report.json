@@ -1,0 +1,105 @@
+{
+  "passed": true,
+  "scope": "source fields, integer element accounting and actual tiny uint16 layout, not model cache or peak profiling",
+  "release_sources_checked": 7,
+  "independent_buffer_hashes_checked": 8,
+  "canonical_operations": {
+    "small_arrays_allocated": 8,
+    "model_weights_loaded": 0,
+    "tokenizers_executed": 0,
+    "model_forwards": 0,
+    "gpu_runs": 0
+  },
+  "v1_v2_common_results_equal": true,
+  "successful_outside_runs": 2,
+  "expected_refusals": 12,
+  "cli_runs": [
+    {
+      "label": "default",
+      "exit_code": 0,
+      "stdout": "{\"completed\": true, \"releases\": 7, \"small_arrays_allocated\": 8, \"model_weights_loaded\": 0, \"tokenizers_executed\": 0, \"model_forwards\": 0, \"gpu_runs\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "label": "existing-output",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_cache.py [-h] [--case CASE] --out OUT\ninspect_cache.py: error: output directory already exists\n"
+    },
+    {
+      "label": "short-comparison",
+      "exit_code": 0,
+      "stdout": "{\"completed\": true, \"releases\": 7, \"small_arrays_allocated\": 8, \"model_weights_loaded\": 0, \"tokenizers_executed\": 0, \"model_forwards\": 0, \"gpu_runs\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "label": "boolean-layers",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_cache.py [-h] [--case CASE] --out OUT\ninspect_cache.py: error: expected bounded integer for layers\n"
+    },
+    {
+      "label": "nondividing-kv",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_cache.py [-h] [--case CASE] --out OUT\ninspect_cache.py: error: KV groups must divide query heads\n"
+    },
+    {
+      "label": "oversized-probe",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_cache.py [-h] [--case CASE] --out OUT\ninspect_cache.py: error: expected bounded integer for toy.long_tokens\n"
+    },
+    {
+      "label": "wrong-dtype-width",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_cache.py [-h] [--case CASE] --out OUT\ninspect_cache.py: error: this case uses a declared two-byte dtype\n"
+    },
+    {
+      "label": "comparison-over-short-model",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_cache.py [-h] [--case CASE] --out OUT\ninspect_cache.py: error: comparison token count exceeds a declared sequence length\n"
+    },
+    {
+      "label": "unknown-budget-release",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_cache.py [-h] [--case CASE] --out OUT\ninspect_cache.py: error: invalid budget case identity\n"
+    },
+    {
+      "label": "negative-token-count",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_cache.py [-h] [--case CASE] --out OUT\ninspect_cache.py: error: expected bounded integer for prompt_tokens\n"
+    },
+    {
+      "label": "empty-budget-id",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_cache.py [-h] [--case CASE] --out OUT\ninspect_cache.py: error: invalid budget case identity\n"
+    },
+    {
+      "label": "duplicate-json",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_cache.py [-h] [--case CASE] --out OUT\ninspect_cache.py: error: duplicate JSON key: schema\n"
+    },
+    {
+      "label": "nonfinite-json",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_cache.py [-h] [--case CASE] --out OUT\ninspect_cache.py: error: non-finite JSON constant: NaN\n"
+    },
+    {
+      "label": "reserved-filename",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_cache.py [-h] [--case CASE] --out OUT\ninspect_cache.py: error: case filename collides with a saved artifact\n"
+    }
+  ],
+  "temporary_cleaned": true,
+  "model_forwards": 0,
+  "GPU_runs": 0
+}
