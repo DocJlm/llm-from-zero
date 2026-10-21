@@ -1,6 +1,18 @@
 # 《零基础入门大模型》换机交接
 
 
+> **最新续作定位（原始GLM全文与Lab126制作稿）**：2026-10-21，Goal active，父aaf7b9d7。原论文2103.10360v2的16页/4图10表全文已读，11页PNG实看；原仓库434行与GLM-5仓库136行README文字全读，后者性能图未读。八节六题带读稿、Lab126 CPU布局/路径/困惑度反例与完整单四卡设计落盘，尚未接站。见research/reading/glm-primary-intake-v1.md、research/glm-primary-acceptance-v1.json。
+>
+> **实际检查**：63缓存SHA；固定旧源码仅拼接/位置/掩码/loss指定范围，未执行。CPU主例6符号→10输入/5监督/65边；错误A读B导致第二层均值1/12，正确为0。120单空、3空6排列、同A异隐长、7非法输入、仓库外2成功/2拒绝通过。v1源/结果保留，补数组合同后v2数值同一；三Markdown3公式2链接静态通过。6训练/3072生成仅计划，0模型/GPU。
+>
+> **原文关键限定**：GLM-RoBERTa语料实际替换，不能说逐条相同；式4原图缺log，按交叉熵定义纠正讲解，不判原曲线错误；任务表并非每列领先，D4生成内部62/5矛盾不是现实人物事实。pdfinfo本地化解码首失败保留，恢复未编造丢失的HTTP状态；原图补p3/p4提取错位，两个字体警告保留。历史48条GLM账目仅元数据对账（47全文/1重复），不新增上游阅读信用。
+>
+> **直接下一步**：research/glm-primary-intake-v1/paper-candidate.md与labs/126-glm-blank-infilling接正式带读/实验页、A/B可见关系和两层路径互动、可迁移包，再必要build/browser。之后GLM-130B→官方ChatGLM/GLM-4→现代GLM-5原报告/发布配置及家族专题；目前现代仅README文字/API，5.3/Flash公开metadata声明141/62片，权重0下载，不把它们算技术报告已读。当前正式269+7不变。
+>
+> **边界与收尾**：无新模型构造/分词/前向/训练/GPU/依赖安装/收费/新代理；无本批站点build/browser，无预览或待poll。B整片听核沿用，既有Inter/大chunk/TTS词窗再分发等终审余项继续。原缓存ignored不提交，历史12558B/首LF/日志追加保持，私有持续同步，完整目标与公开验收未完成，Goal不可complete。
+>
+
+
 > **最新续作定位（TinyStories三页正式交付）**：2026-10-21，Goal active，父b13b076d。模型7节/原文8节各6题、Lab125七节已接站；三处数值互动和v2可迁移包完成本批有界验收。当前180课程/21模型/31带读/36实验/1资源=269内容+7导航。见research/reading/tinystories-formal-v1.md、research/tinystories-formal-acceptance-v1.json。
 >
 > **实际检查**：新增5数值测试，合全站238通过；最终build-v2成功281.13秒。当前21成员70076B包，SHA e3cda9fccafa11f37ad2da42e7bb1264308956746beed55cdd79aefc9a9c4d8c。仓库外5成功CPU/1预期拒绝，六科学原件未改。浏览器7配置+1教学值/21测量结果/12答案、1365桌面与390浅320深、22px字号、收藏/5000px书签恢复/键盘回顶/搜索锚点/6下载SHA及真实ZIP下载通过。
