@@ -1,0 +1,445 @@
+{
+  "scope": "authored CPU scalar autograd and optimizer steps; no pretrained model, tokenizer, training corpus or GPU",
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "primary_dtype": "float64"
+  },
+  "case": {
+    "schema": "authored-gradient-shrink-v1",
+    "embedding": 2.0,
+    "projection": 3.0,
+    "target": 1.0,
+    "alpha": 0,
+    "learning_rate": 0.01,
+    "weight_decay": 0.1,
+    "adam_epsilon": 1e-08,
+    "clip_norm": 1.0
+  },
+  "gradients": [
+    {
+      "mode": "baseline",
+      "output": 6.0,
+      "loss": 12.5,
+      "embedding_gradient": 15.0,
+      "projection_gradient": 10.0
+    },
+    {
+      "mode": "egs",
+      "output": 6.0,
+      "loss": 12.5,
+      "embedding_gradient": 0.0,
+      "projection_gradient": 10.0
+    },
+    {
+      "mode": "forward_scale",
+      "output": 0.0,
+      "loss": 0.5,
+      "embedding_gradient": -0.0,
+      "projection_gradient": -0.0
+    }
+  ],
+  "shared_output_path": [
+    {
+      "alpha": 1.0,
+      "output": 4.0,
+      "loss": 4.5,
+      "shared_parameter_gradient": 12.0,
+      "expected_gradient": 12.0
+    },
+    {
+      "alpha": 0,
+      "output": 4.0,
+      "loss": 4.5,
+      "shared_parameter_gradient": 6.0,
+      "expected_gradient": 6.0
+    }
+  ],
+  "global_clipping": [
+    {
+      "mode": "baseline",
+      "before": [
+        15.0,
+        10.0
+      ],
+      "norm_before": 18.027756377319946,
+      "after": [
+        0.8320502481840001,
+        0.5547001654560001
+      ],
+      "implementation_note": "PyTorch clip_grad_norm_ uses max_norm / (total_norm + 1e-6), clamped at 1"
+    },
+    {
+      "mode": "egs",
+      "before": [
+        0.0,
+        10.0
+      ],
+      "norm_before": 10.0,
+      "after": [
+        0.0,
+        0.9999999000000102
+      ],
+      "implementation_note": "PyTorch clip_grad_norm_ uses max_norm / (total_norm + 1e-6), clamped at 1"
+    }
+  ],
+  "first_steps": [
+    {
+      "optimizer": "SGD",
+      "mode": "baseline",
+      "embedding_lr_factor": 1.0,
+      "weight_decay": 0.0,
+      "alpha": 0,
+      "output_before": 6.0,
+      "loss_before": 12.5,
+      "gradient": [
+        15.0,
+        10.0
+      ],
+      "before": [
+        2.0,
+        3.0
+      ],
+      "after": [
+        1.85,
+        2.9
+      ],
+      "delta": [
+        0.1499999999999999,
+        0.10000000000000009
+      ]
+    },
+    {
+      "optimizer": "SGD",
+      "mode": "egs",
+      "embedding_lr_factor": 1.0,
+      "weight_decay": 0.0,
+      "alpha": 0,
+      "output_before": 6.0,
+      "loss_before": 12.5,
+      "gradient": [
+        0.0,
+        10.0
+      ],
+      "before": [
+        2.0,
+        3.0
+      ],
+      "after": [
+        2.0,
+        2.9
+      ],
+      "delta": [
+        0.0,
+        0.10000000000000009
+      ]
+    },
+    {
+      "optimizer": "SGD",
+      "mode": "baseline",
+      "embedding_lr_factor": 0,
+      "weight_decay": 0.0,
+      "alpha": 0,
+      "output_before": 6.0,
+      "loss_before": 12.5,
+      "gradient": [
+        15.0,
+        10.0
+      ],
+      "before": [
+        2.0,
+        3.0
+      ],
+      "after": [
+        2.0,
+        2.9
+      ],
+      "delta": [
+        0.0,
+        0.10000000000000009
+      ]
+    },
+    {
+      "optimizer": "AdamW",
+      "mode": "baseline",
+      "embedding_lr_factor": 1.0,
+      "weight_decay": 0.0,
+      "alpha": 0,
+      "output_before": 6.0,
+      "loss_before": 12.5,
+      "gradient": [
+        15.0,
+        10.0
+      ],
+      "before": [
+        2.0,
+        3.0
+      ],
+      "after": [
+        1.9900000000066667,
+        2.99000000001
+      ],
+      "delta": [
+        0.009999999993333342,
+        0.009999999989999786
+      ]
+    },
+    {
+      "optimizer": "AdamW",
+      "mode": "egs",
+      "embedding_lr_factor": 1.0,
+      "weight_decay": 0.0,
+      "alpha": 0,
+      "output_before": 6.0,
+      "loss_before": 12.5,
+      "gradient": [
+        0.0,
+        10.0
+      ],
+      "before": [
+        2.0,
+        3.0
+      ],
+      "after": [
+        2.0,
+        2.99000000001
+      ],
+      "delta": [
+        0.0,
+        0.009999999989999786
+      ]
+    },
+    {
+      "optimizer": "AdamW",
+      "mode": "baseline",
+      "embedding_lr_factor": 0,
+      "weight_decay": 0.0,
+      "alpha": 0,
+      "output_before": 6.0,
+      "loss_before": 12.5,
+      "gradient": [
+        15.0,
+        10.0
+      ],
+      "before": [
+        2.0,
+        3.0
+      ],
+      "after": [
+        2.0,
+        2.99000000001
+      ],
+      "delta": [
+        0.0,
+        0.009999999989999786
+      ]
+    },
+    {
+      "optimizer": "AdamW",
+      "mode": "egs",
+      "embedding_lr_factor": 1.0,
+      "weight_decay": 0.1,
+      "alpha": 0.0,
+      "output_before": 6.0,
+      "loss_before": 12.5,
+      "gradient": [
+        0.0,
+        10.0
+      ],
+      "before": [
+        2.0,
+        3.0
+      ],
+      "after": [
+        1.998,
+        2.98700000001
+      ],
+      "delta": [
+        0.0020000000000000018,
+        0.0129999999899999
+      ]
+    }
+  ],
+  "after_shared_history": [
+    {
+      "second_step_mode": "baseline",
+      "second_step_embedding_lr_factor": 1.0,
+      "shared_first_step_state": {
+        "parameters": [
+          1.9900000000066667,
+          2.99000000001
+        ],
+        "moments": [
+          {
+            "step": 1.0,
+            "exp_avg": 1.4999999999999996,
+            "exp_avg_sq": 11.25000000000001
+          },
+          {
+            "step": 1.0,
+            "exp_avg": 0.9999999999999998,
+            "exp_avg_sq": 5.000000000000004
+          }
+        ]
+      },
+      "shared_first_step_state_sha256": "683f660ef4dac6e34078ec3ed5d9cabb6839f674a3b93aa0ff4591ff72baac4f",
+      "second_output_before": 5.950100000039834,
+      "second_loss_before": 12.251745005197181,
+      "second_delta": [
+        0.009997972233469987,
+        0.009997686890271584
+      ],
+      "after": [
+        1.9800020277731967,
+        2.9800023131197286
+      ]
+    },
+    {
+      "second_step_mode": "egs",
+      "second_step_embedding_lr_factor": 1.0,
+      "shared_first_step_state": {
+        "parameters": [
+          1.9900000000066667,
+          2.99000000001
+        ],
+        "moments": [
+          {
+            "step": 1.0,
+            "exp_avg": 1.4999999999999996,
+            "exp_avg_sq": 11.25000000000001
+          },
+          {
+            "step": 1.0,
+            "exp_avg": 0.9999999999999998,
+            "exp_avg_sq": 5.000000000000004
+          }
+        ]
+      },
+      "shared_first_step_state_sha256": "683f660ef4dac6e34078ec3ed5d9cabb6839f674a3b93aa0ff4591ff72baac4f",
+      "second_output_before": 5.950100000039834,
+      "second_loss_before": 12.251745005197181,
+      "second_delta": [
+        0.006786477461625751,
+        0.009997686890271584
+      ],
+      "after": [
+        1.983213522545041,
+        2.9800023131197286
+      ]
+    },
+    {
+      "second_step_mode": "baseline",
+      "second_step_embedding_lr_factor": 0,
+      "shared_first_step_state": {
+        "parameters": [
+          1.9900000000066667,
+          2.99000000001
+        ],
+        "moments": [
+          {
+            "step": 1.0,
+            "exp_avg": 1.4999999999999996,
+            "exp_avg_sq": 11.25000000000001
+          },
+          {
+            "step": 1.0,
+            "exp_avg": 0.9999999999999998,
+            "exp_avg_sq": 5.000000000000004
+          }
+        ]
+      },
+      "shared_first_step_state_sha256": "683f660ef4dac6e34078ec3ed5d9cabb6839f674a3b93aa0ff4591ff72baac4f",
+      "second_output_before": 5.950100000039834,
+      "second_loss_before": 12.251745005197181,
+      "second_delta": [
+        0.0,
+        0.009997686890271584
+      ],
+      "after": [
+        1.9900000000066667,
+        2.9800023131197286
+      ]
+    }
+  ],
+  "overflow_negative_control": [
+    {
+      "dtype": "torch.float16",
+      "alpha": 1.0,
+      "fixed_inputs": {
+        "embedding": 10,
+        "projection": 100,
+        "target": 1
+      },
+      "output": 1000.0,
+      "fp32_loss": 499000.5,
+      "gradient_arriving_at_shrink": "inf",
+      "embedding_gradient": "inf",
+      "projection_gradient": 9992.0,
+      "scope": "actual CPU scalar backward, not a GPU mixed-precision model run; expected non-finite negative control"
+    },
+    {
+      "dtype": "torch.float16",
+      "alpha": 0,
+      "fixed_inputs": {
+        "embedding": 10,
+        "projection": 100,
+        "target": 1
+      },
+      "output": 1000.0,
+      "fp32_loss": 499000.5,
+      "gradient_arriving_at_shrink": "inf",
+      "embedding_gradient": "nan",
+      "projection_gradient": 9992.0,
+      "scope": "actual CPU scalar backward, not a GPU mixed-precision model run; expected non-finite negative control"
+    },
+    {
+      "dtype": "torch.float32",
+      "alpha": 1.0,
+      "fixed_inputs": {
+        "embedding": 10,
+        "projection": 100,
+        "target": 1
+      },
+      "output": 1000.0,
+      "fp32_loss": 499000.5,
+      "gradient_arriving_at_shrink": 99900.0,
+      "embedding_gradient": 99900.0,
+      "projection_gradient": 9990.0,
+      "scope": "actual CPU scalar backward, not a GPU mixed-precision model run; expected non-finite negative control"
+    },
+    {
+      "dtype": "torch.float32",
+      "alpha": 0,
+      "fixed_inputs": {
+        "embedding": 10,
+        "projection": 100,
+        "target": 1
+      },
+      "output": 1000.0,
+      "fp32_loss": 499000.5,
+      "gradient_arriving_at_shrink": 99900.0,
+      "embedding_gradient": 0.0,
+      "projection_gradient": 9990.0,
+      "scope": "actual CPU scalar backward, not a GPU mixed-precision model run; expected non-finite negative control"
+    }
+  ],
+  "operations": {
+    "backward_calls": 24,
+    "scalar_optimizer_steps": 13,
+    "pretrained_models_loaded": 0,
+    "gpu_runs": 0
+  },
+  "sources": [
+    {
+      "name": "alpha-zero.json",
+      "bytes": 211,
+      "sha256": "ef40fee3515170362bf05dabf1d45b42ee1d45353f2c5760384ca47b1f3ace24"
+    },
+    {
+      "name": "inspect_gradient.py",
+      "bytes": 9536,
+      "sha256": "7232ebb752a5ddf88d076bb98813e8dafca77a4935722daec57266823013cc49"
+    }
+  ]
+}

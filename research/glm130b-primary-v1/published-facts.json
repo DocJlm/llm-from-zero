@@ -1,0 +1,65 @@
+{
+  "scope": "Selected printed configuration and measurement facts, not book-run model results",
+  "paper": "https://arxiv.org/abs/2210.02414v2",
+  "repository_revision": "212215c54f8a9da2deed51455868305235664370",
+  "training_configuration": {
+    "paper_pages": [5, 26, 48],
+    "nodes": 96,
+    "gpus_per_node": 8,
+    "tensor_parallel": 4,
+    "pipeline_parallel": 8,
+    "data_parallel": 24,
+    "world_size": 768,
+    "micro_batch_size": 1,
+    "micro_batches_per_replica": 176,
+    "global_batch_size": 4224,
+    "layers_per_pipeline_stage": [8, 9, 9, 9, 9, 9, 9, 8],
+    "num_layers": 70,
+    "hidden_size": 12288,
+    "attention_heads": 96,
+    "ffn_hidden_size": 32768,
+    "sequence_length": 2048,
+    "short_sequence_length": 512,
+    "aggregated_short_samples": 4,
+    "hfu_percent": 43.3,
+    "mfu_percent": 32.5,
+    "actual_training_history_not_constant": true
+  },
+  "inference_configuration": {
+    "files": ["configs/model_glm_130b.sh", "configs/model_glm_130b_int4.sh"],
+    "vocabulary_capacity": 150528,
+    "fp16_tensor_parallel": 8,
+    "int4_tensor_parallel": 4,
+    "quantized_weights_downloaded": false
+  },
+  "paper_quantization_table2": {
+    "precision": ["FP16", "INT8", "INT4"],
+    "MMLU_accuracy_percent": [44.75, 44.71, 44.80],
+    "LAMBADA_accuracy_percent": [80.21, 80.21, 79.47],
+    "Pile_partial_BPB": [0.634, 0.638, 0.641]
+  },
+  "repository_quantization_table": {
+    "source": "docs/quantization.md",
+    "precision": ["FP16", "INT8", "INT4"],
+    "MMLU_accuracy_percent": [44.751, 44.709, 44.801],
+    "LAMBADA_accuracy_percent": [80.206, 80.206, 79.468],
+    "WikiText2_PPL": [10.901, 10.904, 11.167],
+    "WikiText103_PPL": [10.759, 10.763, 11.046],
+    "PTB_PPL": [18.964, 18.994, 19.535]
+  },
+  "selected_comparisons": {
+    "DRCD_EM_figure8": {"GLM": 77.1, "ERNIE": 29.5},
+    "CMRC2018_EM_figure8": {"GLM": 55.7, "ERNIE": 16.6},
+    "NQ_EM_table18": {"GLM": 11.7, "GPT3": 14.6},
+    "BIG_bench_lite_normalized_table4": {"GLM_0shot": 13.31, "GLM_1shot": 14.91, "GLM_3shot": 15.12, "PaLM_1shot": 37.77},
+    "E2E_table16": {"metrics": ["ROUGE2", "ROUGEL", "BLEURT20"], "GLM_unidirectional": [30.9, 40.0, 65.0], "GPT3": [30.3, 39.2, 64.5]},
+    "GLM110M_LAMBADA_table10": {"original": 29.36, "absmax_INT4_rowwise": 3.26}
+  },
+  "metadata_caveats": [
+    "Table1 prints 1080Ti while body/Table2/README use 2080Ti",
+    "B7 prose quantization interval differs from Equation7 and fixed source denominator",
+    "Table12 includes MRPC and ReCoRD, conflicting with parts of C12/C13",
+    "Stagewise data and EGS changes cannot be reconstructed from a single static configuration",
+    "Paper Table11 text extraction misaligned; recovered by viewing two image crops"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "scope": "actual scalar autograd, independent analytic optimizer checks, CLI input identities; not model stability proof",
+  "canonical_backward_calls": 24,
+  "canonical_scalar_optimizer_steps": 13,
+  "outside_successful_runs": 2,
+  "expected_refusals": 9,
+  "v1_v2_numerical_results_equal": true,
+  "temporary_cleaned": true,
+  "cli_runs": [
+    {
+      "label": "default",
+      "exit_code": 0,
+      "stdout": "{\"completed\": true, \"backward_calls\": 24, \"scalar_optimizer_steps\": 13, \"pretrained_models_loaded\": 0, \"gpu_runs\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "label": "existing-output-refused",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_gradient.py [-h] [--case CASE] --out OUT\ninspect_gradient.py: error: output directory already exists\n"
+    },
+    {
+      "label": "alpha-zero",
+      "exit_code": 0,
+      "stdout": "{\"completed\": true, \"backward_calls\": 24, \"scalar_optimizer_steps\": 13, \"pretrained_models_loaded\": 0, \"gpu_runs\": 0}\n",
+      "stderr": ""
+    },
+    {
+      "label": "boolean",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_gradient.py [-h] [--case CASE] --out OUT\ninspect_gradient.py: error: expected finite numeric value with absolute value <= 10000: alpha\n"
+    },
+    {
+      "label": "out-of-range",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_gradient.py [-h] [--case CASE] --out OUT\ninspect_gradient.py: error: alpha must be in [0, 1]\n"
+    },
+    {
+      "label": "zero-epsilon",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_gradient.py [-h] [--case CASE] --out OUT\ninspect_gradient.py: error: adam_epsilon must be positive\n"
+    },
+    {
+      "label": "huge-integer",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_gradient.py [-h] [--case CASE] --out OUT\ninspect_gradient.py: error: expected finite numeric value with absolute value <= 10000: embedding\n"
+    },
+    {
+      "label": "missing-key",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_gradient.py [-h] [--case CASE] --out OUT\ninspect_gradient.py: error: invalid case schema or keys\n"
+    },
+    {
+      "label": "duplicate",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_gradient.py [-h] [--case CASE] --out OUT\ninspect_gradient.py: error: duplicate JSON key: schema\n"
+    },
+    {
+      "label": "nan",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_gradient.py [-h] [--case CASE] --out OUT\ninspect_gradient.py: error: non-finite JSON constant: NaN\n"
+    },
+    {
+      "label": "reserved-output-name",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: inspect_gradient.py [-h] [--case CASE] --out OUT\ninspect_gradient.py: error: case filename would collide with a saved output artifact\n"
+    }
+  ],
+  "models_loaded": 0,
+  "gpu_runs": 0
+}

@@ -1,0 +1,62 @@
+<h1>Lab127：前向不变，为什么梯度和参数更新会变</h1>
+<p>把一个数送进乘法，再让程序沿着计算关系倒推“哪个数该改多少”，就能检查GLM-130B使用的一种稳定训练技巧。这里把嵌入输出简化成标量e，把后续投影简化成标量w。它们不代表真实模型的词表和网络。</p>
+<p>本实验使用CPU版PyTorch自动求导和优化器，实际执行标量计算与参数更新；不下载权重，不调用模型或GPU。<code>results/cpu-v2/report.json</code>是已保存的运行，环境为Python3.13.7、PyTorch2.9.1+cpu。v1原样保留；v2补输入数值和输出文件名冲突检查，默认数值结果相同。</p>
+<h2>1 跑一次，再对照自己的输入</h2>
+<p>先按<a href="../../docs/zh-cn/course/04-neural-networks/autograd.md">自动求导课程</a>准备Python与PyTorch。在本目录运行：</p>
+<pre><code class="language-sh">python -B -X utf8 inspect_gradient.py --out results/my-gradient-check
+</code></pre>
+<p>输出目录必须尚不存在。程序保存当次输入和程序副本、SHA-256，以及完整结果。输入可以复制后修改，用<code>--case 自己的文件.json</code>指定；不要把输入命名为<code>report.json</code>或程序同名，否则会与保存文件冲突。已有目录、重复JSON键、非有限数、布尔值冒充数值等都会拒绝。</p>
+<p>默认输入为e=2、w=3、目标t=1。预测y=we=6，损失取<code>(y−t)²/2=12.5</code>。沿链式法则算，e的梯度为<code>(we−t)w=15</code>，w的梯度为<code>(we−t)e=10</code>。先自己算，再看结果的<code>gradients</code>。</p>
+<h2>2 detach改的是哪一条路径</h2>
+<p>本书写作<code>h = αe + (1−α)detach(e)</code>。<code>detach</code>保留这个位置的数值，但不让梯度经过该分支。实数运算下h仍等于e，反向只有第一条分支贡献α；浮点运算可能有末位舍入差异。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th style="text-align:right">前向y</th>
+<th style="text-align:right">损失</th>
+<th style="text-align:right">e的梯度</th>
+<th style="text-align:right">w的梯度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原计算</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">12.5</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>EGS，α=0.1</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">12.5</td>
+<td style="text-align:right">1.5</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>直接把e乘0.1</td>
+<td style="text-align:right">0.6</td>
+<td style="text-align:right">0.08</td>
+<td style="text-align:right">−0.12</td>
+<td style="text-align:right">−0.08</td>
+</tr>
+</tbody>
+</table>
+<p>最后一行改变了模型正在解的计算问题。它虽然也出现“乘0.1”，却不能当成EGS。程序使用独立的标量叶子重新建图，不在原张量或其detach视图上作原位修改。</p>
+<p>再看<code>shared_output_path</code>：让同一个e同时出现在输入路径和输出乘法，得到<code>y=e×h</code>。α从1改成0.1时，梯度由12变为6.6，未变成1.2，因为另一条路径仍贡献梯度。这是原创共享参数反例，不是在断言GLM-130B的实际输入输出绑定实现。</p>
+<h2>3 梯度小十倍，更新就小十倍吗</h2>
+<p>先用无动量、无权重衰减的SGD，学习率0.01。原e下降0.15，EGS后下降0.015；单独把e的学习率降为原来的0.1，也下降0.015。在这个单步条件中，二者碰巧一致。</p>
+<p>换成从零状态开始、无权重衰减的AdamW，其第一次梯度贡献近似<code>lr×g/(|g|+ε)</code>。正梯度15和1.5都被自己的尺度归一化，e下降量都约0.01；把学习率降十倍才约0.001。实际的ε=1e-8仍保留，所以结果不是严格完全相同。</p>
+<p><code>after_shared_history</code>先让三个条件完成相同的一次更新，再分开操作。第一步的参数和Adam矩有相同SHA；第二步原条件下降约0.009998，EGS约0.007492，低输入学习率约0.001000。优化器记住了之前的梯度，不能把新梯度的一个倍率直接当作参数步长倍率。</p>
+<p>还有一个单独的反例：新AdamW状态、α=0、weight decay=0.1时，e的梯度为0，e仍从2降到1.998。权重衰减仍在起作用。已有动量也可能在新梯度为0时推动参数。要冻结一个参数，应明确处理优化器与状态，不能只看到“这一支梯度为0”就认定它完全不动。</p>
+<h2>4 全局裁剪会牵动另一层</h2>
+<p>原两梯度向量为(15,10)，范数约18.028；EGS之后为(1.5,10)，范数约10.112。将全局范数上限设为1，PyTorch的实现还在分母加1e-6，裁剪后分别约为(0.83205,0.55470)与(0.14834,0.98894)。</p>
+<p>w的原始梯度一直是10，但裁剪后不同，因为它和e共用一个范数。小模型研究要同时记录裁剪前、裁剪后梯度与实际参数变化。只监控一个总loss，无法看见这些变化从哪里来。</p>
+<h2>5 已经变成无穷大的梯度，缩小还能救回来吗</h2>
+<p>程序另设固定反例e=10、w=100、t=1。前向结果1000，损失用FP32算为499000.5。CPU FP16反向时，到达h的梯度在乘法中已溢出为<code>inf</code>；随后乘0.1仍为<code>inf</code>。同一计算用FP32，梯度99900有限，缩小后为9990。</p>
+<p>因此EGS不是“所有位置的溢出自动消失”。要查首次出现非有限数的位置、损失缩放、计算精度与恢复策略。这次运行是CPU标量反向；GPU矩阵内核和真实混合精度训练有不同累加过程，不能把本例当成A100上的模型稳定性测量。</p>
+<p>将α改为0还会看到固定FP16反例中的<code>0×inf</code>得到<code>nan</code>。报告把这些预期的非有限负对照写成字符串，不会悄悄用0替代。默认一次运行包含24次反向和13次标量优化器step；这些是机制操作次数，不是语言模型训练步数。</p>
+<h2>6 如何继续到模型与多卡研究</h2>
+<p><a href="RESEARCH-DESIGN-V1.md">完整研究设计</a>规定三条件、三个seed、共同材料与预算、CPU检查、单卡和四卡比较，以及单独登记的FP16轨道。训练执行器与模型结果尚未制作；眼前的标量结果不替代那些证据。</p>
+<p>原依据为<a href="https://arxiv.org/abs/2210.02414v2">GLM-130B报告§3</a>、<a href="https://github.com/zai-org/GLM-130B/blob/212215c54f8a9da2deed51455868305235664370/logs/main-log-en.md">官方训练笔记</a>、<a href="https://docs.pytorch.org/docs/2.9/generated/torch.Tensor.detach.html">PyTorch2.9 detach语义</a>和<a href="https://docs.pytorch.org/docs/2.9/generated/torch.optim.AdamW.html">AdamW算法</a>。原报告的EGS经验有实际训练背景；本实验只验证自己明确写出的计算。</p>
