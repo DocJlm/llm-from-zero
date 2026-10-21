@@ -17,4 +17,6 @@ outline: false
 
 读[TinyStories原文](./tinystories)，沿生成材料、评分、重叠与神经元图，判断每项观察能支持多大的结论。
 
+从[原始GLM](./glm)把缺词句子变成输入、标签与位置编号，再检查多层信息路径和论文比较条件。
+
 <ContentDirectory kind="paper" />

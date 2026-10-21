@@ -13,6 +13,7 @@ prerequisites:
     title: 从原始语料训练一个能复查的小语言模型
     link: /zh-cn/course/17-independent-research/small-language-model-project
 related:
+  - paper-glm
   - lab-tinystories-audit
   - model-tinystories
   - model-pythia

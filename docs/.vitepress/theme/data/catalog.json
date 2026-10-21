@@ -4210,6 +4210,7 @@
       }
     ],
     "related": [
+      "paper-glm",
       "lab-tinystories-audit",
       "model-tinystories",
       "model-pythia",
@@ -4243,6 +4244,46 @@
     "slug": "papers/tinystories",
     "link": "/zh-cn/papers/tinystories",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/125-tinystories-audit/README.md"
+  },
+  {
+    "id": "paper-glm",
+    "title": "带读原始GLM：怎样一边看上下文，一边把空补回来",
+    "description": "从一条缺词句子出发，逐项解释片段排列、二维位置、A/B可见关系、监督标签与任务比较，并核对原文附录中的条件。",
+    "kind": "paper",
+    "part": "训练过程与实验方法",
+    "order": 132,
+    "originalTitle": "GLM: General Language Model Pretraining with Autoregressive Blank Infilling",
+    "originalUrl": "https://arxiv.org/abs/2103.10360v2",
+    "code": "labs/126-glm-blank-infilling/README.md",
+    "prerequisites": [
+      {
+        "id": "course-causal-attention",
+        "title": "亲手算一次因果 Attention：Q、K、V 与不能偷看的位置",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "lab-glm-blank-infilling",
+      "course-interpreting-perplexity",
+      "course-reading-research-evidence",
+      "course-small-language-model-project",
+      "paper-tinystories"
+    ],
+    "sources": [
+      {
+        "title": "GLM原论文",
+        "url": "https://arxiv.org/abs/2103.10360v2",
+        "version": "v2，2022-03-17；2021年工作的修订稿，16页正文/参考/附录、4图10表"
+      },
+      {
+        "title": "原GLM固定源码",
+        "url": "https://github.com/THUDM/GLM/tree/4f61ed7237a3b0187f4d62062429348276a78c84",
+        "version": "README及两份配置/软件许可全文；拼接、位置、mask与loss指定范围，非全仓通读"
+      }
+    ],
+    "slug": "papers/glm",
+    "link": "/zh-cn/papers/glm",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/126-glm-blank-infilling/README.md"
   },
   {
     "id": "lab-controlled-comparisons",
@@ -4630,6 +4671,49 @@
     "slug": "labs/tinystories-audit",
     "link": "/zh-cn/labs/tinystories-audit",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/125-tinystories-audit/README.md"
+  },
+  {
+    "id": "lab-glm-blank-infilling",
+    "title": "用CPU检查GLM的补空位置与间接偷看",
+    "description": "从六个教学符号构造输入、标签和两维位置，用两层均值反例检查信息路径，再写出单卡与四卡研究协议。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 140,
+    "prerequisites": [
+      {
+        "id": "course-causal-attention",
+        "title": "亲手算一次因果 Attention：Q、K、V 与不能偷看的位置",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "paper-glm",
+      "course-interpreting-perplexity",
+      "course-small-language-model-project",
+      "lab-small-language-model-project"
+    ],
+    "goals": [
+      "对齐片段生成顺序、输入标签与两维位置",
+      "用多层信息路径解释为何A不能读取B",
+      "区分注意力可见关系、损失mask与真实模型行为",
+      "按共同材料和目标分母设计单卡与四卡补空比较"
+    ],
+    "code": "labs/126-glm-blank-infilling/README.md",
+    "sources": [
+      {
+        "title": "原始GLM论文",
+        "url": "https://arxiv.org/abs/2103.10360v2",
+        "version": "v2，2022-03-17；输入、位置与可见规则依据，不复现原分数"
+      },
+      {
+        "title": "固定原仓库补空构造",
+        "url": "https://github.com/THUDM/GLM/blob/4f61ed7237a3b0187f4d62062429348276a78c84/blocklm_utils.py",
+        "version": "指定选读1–75、172–281行；未执行上游程序"
+      }
+    ],
+    "slug": "labs/glm-blank-infilling",
+    "link": "/zh-cn/labs/glm-blank-infilling",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/126-glm-blank-infilling/README.md"
   },
   {
     "id": "course-files-paths-terminal",
@@ -6731,6 +6815,8 @@
       }
     ],
     "related": [
+      "paper-glm",
+      "lab-glm-blank-infilling",
       "course-autoregressive-sampling",
       "course-language-model-evaluation",
       "course-token-embeddings"
@@ -11193,6 +11279,7 @@
       }
     ],
     "related": [
+      "paper-glm",
       "course-scoring-text-and-code",
       "course-next-token-objective",
       "course-reading-lm-training-results",

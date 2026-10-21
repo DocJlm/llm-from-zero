@@ -19,6 +19,8 @@ prerequisites:
     title: 下一个token的输入与标签
     link: /zh-cn/course/05-text-language/next-token-objective
 related:
+  - paper-glm
+  - lab-glm-blank-infilling
   - course-autoregressive-sampling
   - course-language-model-evaluation
   - course-token-embeddings

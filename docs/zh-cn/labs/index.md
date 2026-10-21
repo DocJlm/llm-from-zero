@@ -45,4 +45,6 @@ outline: false
 
 用[Lab125](./tinystories-audit)在CPU上核参数与测量口径，再按完整协议设计单卡和多卡研究。
 
+用[Lab126](./glm-blank-infilling)检查填空布局、未来信息的间接路径和困惑度公式，按完整协议设计后续训练。
+
 <ContentDirectory kind="lab" />
