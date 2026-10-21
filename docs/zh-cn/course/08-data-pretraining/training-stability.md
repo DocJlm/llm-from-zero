@@ -13,6 +13,8 @@ prerequisites:
     title: 优化器与学习率
     link: /zh-cn/course/04-neural-networks/optimizers-and-learning-rate
 related:
+  - paper-glm130b
+  - lab-glm130b-gradient-shrink
   - course-continued-pretraining
   - course-first-lm-training
   - course-checkpoints-resume

@@ -10,6 +10,8 @@ prerequisites:
     title: 从 NumPy 到 Tensor：形状、类型、设备与存储
     link: ./torch-tensors
 related:
+  - paper-glm130b
+  - lab-glm130b-gradient-shrink
   - course-chain-rule-computation-graphs
   - course-linear-regression-gradient-descent
 goals:

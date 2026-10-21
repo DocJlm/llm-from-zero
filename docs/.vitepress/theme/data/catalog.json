@@ -4263,6 +4263,8 @@
       }
     ],
     "related": [
+      "paper-glm130b",
+      "lab-glm130b-gradient-shrink",
       "lab-glm-blank-infilling",
       "course-interpreting-perplexity",
       "course-reading-research-evidence",
@@ -4331,6 +4333,52 @@
     "slug": "labs/controlled-comparisons",
     "link": "/zh-cn/labs/controlled-comparisons",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/118-controlled-comparisons/README.md"
+  },
+  {
+    "id": "paper-glm130b",
+    "title": "带读GLM-130B：一场大训练怎样跑到结束",
+    "description": "从梯度尖峰和恢复记录出发，读懂双语材料、位置与归一化变化、平台约束、EGS、权重量化及评测的真正边界。",
+    "kind": "paper",
+    "part": "训练过程与实验方法",
+    "order": 133,
+    "originalTitle": "GLM-130B: An Open Bilingual Pre-trained Model",
+    "originalUrl": "https://arxiv.org/abs/2210.02414v2",
+    "code": "labs/127-glm130b-gradient-shrink/README.md",
+    "prerequisites": [
+      {
+        "id": "course-torch-autograd",
+        "title": "自动求导：让手算的链式法则变成可检查的程序",
+        "link": "/zh-cn/course/04-neural-networks/autograd"
+      }
+    ],
+    "related": [
+      "lab-glm130b-gradient-shrink",
+      "paper-glm",
+      "course-training-stability",
+      "course-optimizers-learning-rate",
+      "course-interpreting-perplexity",
+      "course-reading-research-evidence"
+    ],
+    "sources": [
+      {
+        "title": "GLM-130B原报告",
+        "url": "https://arxiv.org/abs/2210.02414v2",
+        "version": "2023-10-25修订；56页正文、书目与附录、21图21表"
+      },
+      {
+        "title": "固定版本的官方仓库",
+        "url": "https://github.com/zai-org/GLM-130B/tree/212215c54f8a9da2deed51455868305235664370",
+        "version": "README、配置、许可、中英文训练笔记、三份推理文档和四份初始化/量化文件文字全读；生成/评测位置函数选读，非全仓通读"
+      },
+      {
+        "title": "官方训练笔记",
+        "url": "https://github.com/zai-org/GLM-130B/blob/212215c54f8a9da2deed51455868305235664370/logs/main-log-en.md",
+        "version": "训练重启与参数调整文字；外链截图和TensorBoard原事件未读取"
+      }
+    ],
+    "slug": "papers/glm130b",
+    "link": "/zh-cn/papers/glm130b",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/127-glm130b-gradient-shrink/README.md"
   },
   {
     "id": "lab-failure-evidence",
@@ -4714,6 +4762,61 @@
     "slug": "labs/glm-blank-infilling",
     "link": "/zh-cn/labs/glm-blank-infilling",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/126-glm-blank-infilling/README.md"
+  },
+  {
+    "id": "lab-glm130b-gradient-shrink",
+    "title": "用CPU区分缩梯度与缩小参数更新",
+    "description": "真实运行标量自动求导、SGD与Adam，检查共享路径、历史矩、裁剪、衰减和半精度溢出，再设计完整模型比较。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 141,
+    "prerequisites": [
+      {
+        "id": "course-torch-autograd",
+        "title": "自动求导：让手算的链式法则变成可检查的程序",
+        "link": "/zh-cn/course/04-neural-networks/autograd"
+      }
+    ],
+    "related": [
+      "paper-glm130b",
+      "paper-glm",
+      "lab-glm-blank-infilling",
+      "course-optimizers-learning-rate",
+      "course-training-stability",
+      "lab-small-language-model-project"
+    ],
+    "goals": [
+      "区分前向数值、局部梯度与参数实际增量",
+      "用Adam历史、共享路径与全局裁剪反驳过度概括",
+      "定位缩放前已发生的半精度溢出",
+      "写出共同数据和目标预算下的单卡与四卡研究"
+    ],
+    "code": "labs/127-glm130b-gradient-shrink/README.md",
+    "sources": [
+      {
+        "title": "GLM-130B原报告",
+        "url": "https://arxiv.org/abs/2210.02414v2",
+        "version": "v2，2023-10-25；EGS机制来源，非本实验的模型结果"
+      },
+      {
+        "title": "官方训练日志",
+        "url": "https://github.com/zai-org/GLM-130B/blob/212215c54f8a9da2deed51455868305235664370/logs/main-log-en.md",
+        "version": "固定文字记录；EGS调度及重启历史"
+      },
+      {
+        "title": "PyTorch detach",
+        "url": "https://docs.pytorch.org/docs/2.9/generated/torch.Tensor.detach.html",
+        "version": "2.9 API语义与共享存储说明"
+      },
+      {
+        "title": "PyTorch AdamW",
+        "url": "https://docs.pytorch.org/docs/2.9/generated/torch.optim.AdamW.html",
+        "version": "2.9签名与更新算法"
+      }
+    ],
+    "slug": "labs/glm130b-gradient-shrink",
+    "link": "/zh-cn/labs/glm130b-gradient-shrink",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/127-glm130b-gradient-shrink/README.md"
   },
   {
     "id": "course-files-paths-terminal",
@@ -5963,6 +6066,8 @@
       }
     ],
     "related": [
+      "paper-glm130b",
+      "lab-glm130b-gradient-shrink",
       "course-chain-rule-computation-graphs",
       "course-linear-regression-gradient-descent"
     ],
@@ -6226,6 +6331,8 @@
       }
     ],
     "related": [
+      "paper-glm130b",
+      "lab-glm130b-gradient-shrink",
       "course-regularization-early-stopping",
       "course-torch-training-step"
     ],
@@ -7495,6 +7602,8 @@
       }
     ],
     "related": [
+      "paper-glm130b",
+      "lab-glm130b-gradient-shrink",
       "course-continued-pretraining",
       "course-first-lm-training",
       "course-checkpoints-resume",

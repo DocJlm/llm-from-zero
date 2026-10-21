@@ -13,6 +13,8 @@ prerequisites:
     title: 亲手算一次因果 Attention：Q、K、V 与不能偷看的位置
     link: /zh-cn/course/06-transformer/causal-attention
 related:
+  - paper-glm130b
+  - lab-glm130b-gradient-shrink
   - lab-glm-blank-infilling
   - course-interpreting-perplexity
   - course-reading-research-evidence

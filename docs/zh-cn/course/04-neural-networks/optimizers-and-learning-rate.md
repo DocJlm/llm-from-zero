@@ -10,6 +10,8 @@ prerequisites:
     title: 损失函数：分数、标签与平均分母
     link: ./loss-input-contracts
 related:
+  - paper-glm130b
+  - lab-glm130b-gradient-shrink
   - course-regularization-early-stopping
   - course-torch-training-step
 goals:

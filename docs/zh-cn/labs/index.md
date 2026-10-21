@@ -47,4 +47,6 @@ outline: false
 
 用[Lab126](./glm-blank-infilling)检查填空布局、未来信息的间接路径和困惑度公式，按完整协议设计后续训练。
 
+用[Lab127](./glm130b-gradient-shrink)实际检查前向、梯度与优化器更新，设计共同材料下的单卡和四卡对照。
+
 <ContentDirectory kind="lab" />

@@ -87,6 +87,7 @@ export default {
     app.component('ResearchReportingLab', defineAsyncComponent(() => import('./components/ResearchReportingLab.vue')))
     app.component('TinyStoriesLab', defineAsyncComponent(() => import('./components/TinyStoriesLab.vue')))
     app.component('GlmInfillingLab', defineAsyncComponent(() => import('./components/GlmInfillingLab.vue')))
+    app.component('GradientShrinkLab', defineAsyncComponent(() => import('./components/GradientShrinkLab.vue')))
     app.component('MermaidDiagram', MermaidDiagram)
   },
   setup() {
