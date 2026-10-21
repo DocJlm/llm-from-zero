@@ -65,7 +65,7 @@ block归一化     N × 4 × d
 
 完整的后续CPU→单卡→多卡协议在[RESEARCH-DESIGN-V1.md](RESEARCH-DESIGN-V1.md)。它另立宽深比较，不接续Lab121已经停止的去重效应比较，也不冒充原论文复现。完整训练执行器、发布权重加载与人工生成评审尚未实现或执行；协议里的预算都是计划值。
 
-已执行的CPU算术报告在[results/cpu-v1/report.json](results/cpu-v1/report.json)。本目录当前是可从私有仓库运行的实验制作稿，尚未形成独立下载包或正式站点实验页。后续接站时保留这些真实边界。
+已执行的CPU算术报告在[results/cpu-v1/report.json](results/cpu-v1/report.json)。完整[实验页](../../docs/zh-cn/labs/tinystories-audit.md)、[模型专题](../../docs/zh-cn/models/tinystories.md)与[原文带读](../../docs/zh-cn/papers/tinystories.md)给出阅读路径；下载包保留这些文档与根许可。网页数值互动不运行模型，后续研究设计继续按计划与实际结果分开。
 
 ## 来源与许可
 

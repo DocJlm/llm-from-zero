@@ -13,6 +13,7 @@ prerequisites:
     title: 模型为什么不学习：从一小批数据开始排查
     link: /zh-cn/course/04-neural-networks/debugging-a-training-loop
 related:
+  - lab-tinystories-audit
   - course-language-model-evaluation
   - course-training-plan-and-recovery
   - model-pythia

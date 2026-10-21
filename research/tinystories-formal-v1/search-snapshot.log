@@ -1,0 +1,303 @@
+### Result
+Found 64 matches for "TinyStories":
+
+- generic [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - complementary [ref=f2e39]:
+      - navigation "Sidebar Navigation" [ref=f2e41]:
+        - generic [ref=f2e163]:
+          - generic [ref=f2e170]:
+            - generic [ref=f2e321]:
+              - button [ref=f2e322] [cursor=pointer]:
+                - heading "小模型与合成数据" [level=3] [ref=f2e324]
+                - button "toggle section" [ref=f2e325]
+              - link [ref=f2e331] [cursor=pointer]:
+                - /url: /llm-from-zero/zh-cn/papers/tinystories
+                - paragraph [ref=f2e332]: TinyStories原文带读：一段像故事的话，究竟证明了什么
+        - generic [ref=f2e335] [cursor=pointer]:
+          - link [ref=f2e337]:
+            - /url: /llm-from-zero/zh-cn/labs/
+
+----
+
+- generic [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - generic [ref=f2e351]:
+      - generic [ref=f2e385]:
+        - main [ref=f2e392]:
+          - generic [ref=f2e394]:
+            - heading [level=1] [ref=f2e395]:
+              - text: TinyStories原文带读：一段像故事的话，究竟证明了什么
+              - link "定位到“TinyStories原文带读：一段像故事的话，究竟证明了什么”" [ref=f2e396] [cursor=pointer]:
+                - /url: "#tinystories原文带读-一段像故事的话-究竟证明了什么"
+                - text: "#"
+            - paragraph [ref=f2e397]: 一个小模型续写了几段英语。人物没有突然换名，前面丢失的东西后来找到了，最后还接了一句道理。你可能会说：“这么小也理解故事了。”但另外一个模型同样能写完整句子，却把“帮助别人下梯子”写成了“自己救了自己”。句子通顺和情节一致，显然是两件事。
+            - paragraph [ref=f2e398]: TinyStories把这类问题放进一个更容易研究的环境：缩窄训练材料的词汇、场景和故事形式，再观察小模型能够学到哪些表现。它的价值不只是几个小模型名称，更在于怎样把“语言能力”拆成可观察的行为，以及这些观察还不能排除什么。
+            - paragraph [ref=f2e399]: 本课固定读2023年5月24日的v2。原文报告、下面的算式和本书已运行的工程实验分开叙述；不把论文图表称为本书重跑结果。
+            - heading [level=2] [ref=f2e400]:
+              - text: 1 先看它改变了什么问题
+
+----
+
+- generic [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - generic [ref=f2e351]:
+      - generic [ref=f2e385]:
+        - main [ref=f2e392]:
+          - generic [ref=f2e394]:
+            - paragraph [ref=f2e402]: 如果让一个小模型同时学习百科事实、程序、新闻、对话与故事，失败可能来自很多地方：容量不够、训练不足、材料过于分散，或某种表示不合适。只看到它接不出一段话，还不能判断“连贯语言本身至少需要十亿参数”。
+            - paragraph [ref=f2e403]: 作者选择缩窄材料。故事使用英语，围绕幼儿可能熟悉的词与简单事件组织。这样，模型仍须处理人物、动作、时间、因果和句法，却少了一部分开放世界知识负担。可以把它理解成一个有意简化的研究环境。
+            - paragraph [ref=f2e404]: 这里并没有把“理解”直接测出来。作者观察的是续写、事实提示、上下文跟踪和指令条件等表现。故事域中能跟住人物，不等于能够可靠处理新闻、医疗问题或任何语言；裁判猜测作品像几岁孩子写的，也不是对模型做了儿童心理测量。
+            - paragraph [ref=f2e405]: 原文图1把一个TinyStories模型与GPT-2 XL的续写并列。它帮助读者看见差异，却不是只改变训练数据的严格对照：模型大小、训练材料与过程都不同。展示结果可以提出研究问题，不能单靠一个例子把差异归因为某一个因素。
+            - heading [level=2] [ref=f2e406]:
+              - text: 2 合成故事不是反复输入“请写个故事”
+              - link "定位到“2 合成故事不是反复输入“请写个故事””" [ref=f2e407] [cursor=pointer]:
+
+----
+
+- generic [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - generic [ref=f2e351]:
+      - generic [ref=f2e385]:
+        - main [ref=f2e392]:
+          - generic [ref=f2e394]:
+            - heading [level=2] [ref=f2e406]:
+              ...
+              - link "定位到“2 合成故事不是反复输入“请写个故事””" [ref=f2e407] [cursor=pointer]:
+                ...
+                - text: "#"
+            - paragraph [ref=f2e408]: 作者发现，仅让大模型自由编故事，即使提高采样温度，内容也可能反复落在相似套路。于是先准备约1500个基础词，分为名词、动词和形容词。每次各抽一个，再抽取若干故事特征，例如对话、冲突、转折或结尾类型，要求生成器把它们放进同一故事。
+            - paragraph [ref=f2e409]: 例如，本书可以构造一项要求：故事中同时出现“小船”“等待”“安静”，并包含一段对话。三个词把生成限制在一个较窄的语言环境中，又迫使不同概念发生组合。提高组合数量与保证语义多样性仍然不同：多个故事可以换了物品，却沿用同一种冲突和和解。
+            - paragraph [ref=f2e410]: TinyStories-Instruct进一步把条件放到故事之前。四类条件是指定词、指定句子、故事特征和摘要。摘要由GPT-3.5另行生成，指定句子从原故事中抽取且不选首句。训练样本取这些条件的随机子集，再接故事正文。
+            - paragraph [ref=f2e411]: 这说明它的“Instruct”具体在做什么：根据故事条件继续生成文本。不能从这个名称推断已经具备通用聊天、安全拒答或工具使用能力。
+            - paragraph [ref=f2e412]: 原版数据、GPT4-only版本、Instruct与组合外推版本也不能混成一份材料。本书Lab121固定的是原版文件及其前缀子集；已经取得并校验文件，不能据此声称语料中每篇故事都经过人工内容检查。
+            - heading [level=2] [ref=f2e413]:
+
+----
+
+- generic [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - generic [ref=f2e351]:
+      - generic [ref=f2e385]:
+        - main [ref=f2e392]:
+          - generic [ref=f2e394]:
+            - heading [level=2] [ref=f2e413]:
+              ...
+              - link "定位到“3 模型名、论文设置和发布配置要分开”" [ref=f2e414] [cursor=pointer]:
+                - /url: "#_3-模型名、论文设置和发布配置要分开"
+                - text: "#"
+            - paragraph [ref=f2e415]: 原文第2页脚注给出的设置是GPT-Neo结构、256局部窗口、512训练上下文，以及保留最常见的约一万个token。发布模型目录中的配置则需要单独打开。
+            - paragraph [ref=f2e416]: 例如，固定的TinyStories-1M配置写着隐藏宽度64、8层、16头、词表50257、位置槽2048，全局与局部注意力交替。这里的2048是配置容量，不是原文报告的训练序列长度；词表容量也不能自动等同于训练时有效使用了哪些token。
+            - paragraph [ref=f2e417]: 沿对应Transformers 4.28实现，Q/K/V投影没有bias，输出投影有bias；前馈层中间宽度为4d，两次LayerNorm各有缩放与偏移，词嵌入和输出头默认绑定。按这些构造约定，唯一参数数是：
+            - paragraph [ref=f2e418]:
+              - group "公式，较宽时可左右滚动" [ref=f2e419]:
+
+----
+
+- generic [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - generic [ref=f2e351]:
+      - generic [ref=f2e385]:
+        - main [ref=f2e392]:
+          - generic [ref=f2e394]:
+            - paragraph [ref=f2e740]:
+              - link "Lab121" [ref=f2e741] [cursor=pointer]:
+                - /url: /llm-from-zero/zh-cn/labs/small-lm-project
+              - text: 已经提供原始材料准备、字节模型、训练恢复、完整生成和CPU至多GPU设计。它能帮助检查一条真实实验链路，但它的原创中文材料、字节词表、结构和短预算都不同于论文，不是TinyStories结果的复现。
+            - paragraph [ref=f2e742]: Lab121固定公开子集的两条去重训练流相同，因此停止的是那项去重效果比较。这个决定不意味着不能研究TinyStories，也不意味着TinyStories论文失败。若要研究宽度、深度或词表，应另立问题和协议，保留原停止记录。
+            - paragraph [ref=f2e743]:
+              - link "Lab125" [ref=f2e744] [cursor=pointer]:
+                - /url: /llm-from-zero/zh-cn/labs/tinystories-audit
+              - text: 已经把下面第一层做成可下载运行的标准库练习，并为后续宽深比较写出数据、更新、恢复和评价协议。其评分与概率数值是原创教学输入，尚无该协议的训练或生成结果。
+            - paragraph [ref=f2e745]: 可以分三层安排后续工作：
+            - list [ref=f2e746]:
+
+----
+
+- generic [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - generic [ref=f2e351]:
+      - generic [ref=f2e385]:
+        - contentinfo [ref=f2e777]:
+          - navigation "相关讲解与实验" [ref=f2e778]:
+            - list [ref=f2e780]:
+              - listitem [ref=f2e781]:
+                - generic [ref=f2e782]: 实验
+                - link "用CPU把TinyStories的模型身份与测量口径算清楚" [ref=f2e783] [cursor=pointer]:
+                  - /url: /llm-from-zero/zh-cn/labs/tinystories-audit
+              - listitem [ref=f2e784]:
+                - generic [ref=f2e785]: 模型
+                - link "TinyStories模型专题：先认清拿到的是哪一个小模型" [ref=f2e786] [cursor=pointer]:
+                  - /url: /llm-from-zero/zh-cn/models/tinystories
+              - listitem [ref=f2e787]:
+                - generic [ref=f2e788]: 模型
+                - link "Pythia：把模型的成长过程打开来看" [ref=f2e789] [cursor=pointer]:
+
+----
+
+- generic [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - generic [ref=f2e351]:
+      - generic [ref=f2e385]:
+        - contentinfo [ref=f2e777]:
+          - navigation "相关讲解与实验" [ref=f2e778]:
+            - list [ref=f2e780]:
+              - listitem [ref=f2e802]:
+                - generic [ref=f2e803]: 源码
+                - link "打开配套实验源码" [ref=f2e804] [cursor=pointer]:
+                  - /url: https://github.com/DocJlm/llm-from-zero/blob/main/labs/125-tinystories-audit/README.md
+          - link "在 GitHub 上改进这一页" [ref=f2e807] [cursor=pointer]:
+            - /url: https://github.com/DocJlm/llm-from-zero/edit/main/docs/zh-cn/papers/tinystories.md
+          - navigation "Pager" [ref=f2e809]:
+            - link "上一节 带读 OLMo 3：怎样判断一批数据值得继续训练" [ref=f2e812] [cursor=pointer]:
+              - /url: /llm-from-zero/zh-cn/papers/olmo-3
+
+----
+
+- generic [ref=f2e1]:
+  - button [expanded] [ref=f2e819]:
+    - generic [ref=f2e821]:
+      - generic [ref=f2e822]:
+        - generic "搜索" [ref=f2e823]
+        - searchbox [active] [ref=f2e825]: TinyStories
+        - generic [ref=f2e826]:
+          - button "显示详细内容" [ref=f2e827] [cursor=pointer]
+          - button "清空" [ref=f2e829] [cursor=pointer]
+      - listbox [ref=f2e842]:
+        - option [selected] [ref=f2e843]:
+          - link "TinyStories模型专题：先认清拿到的是哪一个小模型" [ref=f2e844] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/models/tinystories#tinystories模型专题-先认清拿到的是哪一个小模型
+            - generic [ref=f2e846]:
+              - generic [ref=f2e847]: "#"
+              - generic [ref=f2e849]:
+                - mark [ref=f2e850]: TinyStories
+                - text: 模型专题：先认清拿到的是哪一个小模型
+        - option [ref=f2e851]:
+          - link "TinyStories原文带读：一段像故事的话，究竟证明了什么" [ref=f2e852] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/papers/tinystories#tinystories原文带读-一段像故事的话-究竟证明了什么
+            - generic [ref=f2e854]:
+              - generic [ref=f2e855]: "#"
+              - generic [ref=f2e857]:
+                - mark [ref=f2e858]: TinyStories
+                - text: 原文带读：一段像故事的话，究竟证明了什么
+        - option [ref=f2e859]:
+          - link "用CPU把TinyStories的模型身份与测量口径算清楚" [ref=f2e860] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/labs/tinystories-audit#用cpu把tinystories的模型身份与测量口径算清楚
+            - generic [ref=f2e862]:
+              - generic [ref=f2e863]: "#"
+              - generic [ref=f2e865]:
+                - text: 用CPU把
+                - mark [ref=f2e866]: TinyStories
+                - text: 的模型身份与测量口径算清楚
+        - option [ref=f2e867]:
+          - link "TinyStories模型专题：先认清拿到的是哪一个小模型 > 4 发布项的身份比页面名称更具体" [ref=f2e868] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/models/tinystories#_4-发布项的身份比页面名称更具体
+            - generic [ref=f2e870]:
+              - generic [ref=f2e871]: "#"
+              - generic [ref=f2e873]:
+                - mark [ref=f2e874]: TinyStories
+                - text: 模型专题：先认清拿到的是哪一个小模型
+              - generic [ref=f2e876]: 4 发布项的身份比页面名称更具体
+        - option [ref=f2e878]:
+          - link "用CPU把TinyStories的模型身份与测量口径算清楚 > 2 让一次运行留下可核对的输入" [ref=f2e879] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/labs/tinystories-audit#_2-让一次运行留下可核对的输入
+            - generic [ref=f2e881]:
+              - generic [ref=f2e882]: "#"
+              - generic [ref=f2e884]:
+                - text: 用CPU把
+                - mark [ref=f2e885]: TinyStories
+                - text: 的模型身份与测量口径算清楚
+              - generic [ref=f2e887]: 2 让一次运行留下可核对的输入
+        - option [ref=f2e889]:
+          - link "TinyStories模型专题：先认清拿到的是哪一个小模型 > 1 这个系列把研究范围缩在故事里" [ref=f2e890] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/models/tinystories#_1-这个系列把研究范围缩在故事里
+            - generic [ref=f2e892]:
+              - generic [ref=f2e893]: "#"
+              - generic [ref=f2e895]:
+                - mark [ref=f2e896]: TinyStories
+                - text: 模型专题：先认清拿到的是哪一个小模型
+              - generic [ref=f2e898]: 1 这个系列把研究范围缩在故事里
+        - option [ref=f2e900]:
+          - link "TinyStories原文带读：一段像故事的话，究竟证明了什么 > 7 怎样接到本书的实验，而不换掉问题" [ref=f2e901] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/papers/tinystories#_7-怎样接到本书的实验-而不换掉问题
+            - generic [ref=f2e903]:
+              - generic [ref=f2e904]: "#"
+              - generic [ref=f2e906]:
+                - mark [ref=f2e907]: TinyStories
+                - text: 原文带读：一段像故事的话，究竟证明了什么
+              - generic [ref=f2e909]: 7 怎样接到本书的实验，而不换掉问题
+        - option [ref=f2e911]:
+          - link "用CPU把TinyStories的模型身份与测量口径算清楚 > 7 把本实验接回真正的问题" [ref=f2e912] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/labs/tinystories-audit#_7-把本实验接回真正的问题
+            - generic [ref=f2e914]:
+              - generic [ref=f2e915]: "#"
+              - generic [ref=f2e917]:
+                - text: 用CPU把
+                - mark [ref=f2e918]: TinyStories
+                - text: 的模型身份与测量口径算清楚
+              - generic [ref=f2e920]: 7 把本实验接回真正的问题
+        - option [ref=f2e922]:
+          - link "用CPU把TinyStories的模型身份与测量口径算清楚 > 3 不借模型名字，自己把参数加一遍" [ref=f2e923] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/labs/tinystories-audit#_3-不借模型名字-自己把参数加一遍
+            - generic [ref=f2e925]:
+              - generic [ref=f2e926]: "#"
+              - generic [ref=f2e928]:
+                - text: 用CPU把
+                - mark [ref=f2e929]: TinyStories
+                - text: 的模型身份与测量口径算清楚
+              - generic [ref=f2e931]: 3 不借模型名字，自己把参数加一遍
+        - option [ref=f2e933]:
+          - link "TinyStories原文带读：一段像故事的话，究竟证明了什么 > 1 先看它改变了什么问题" [ref=f2e934] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/papers/tinystories#_1-先看它改变了什么问题
+            - generic [ref=f2e936]:
+              - generic [ref=f2e937]: "#"
+              - generic [ref=f2e939]:
+                - mark [ref=f2e940]: TinyStories
+                - text: 原文带读：一段像故事的话，究竟证明了什么
+              - generic [ref=f2e942]: 1 先看它改变了什么问题
+        - option [ref=f2e944]:
+          - link "TinyStories模型专题：先认清拿到的是哪一个小模型 > 5 一段完整输出怎样变成研究记录" [ref=f2e945] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/models/tinystories#_5-一段完整输出怎样变成研究记录
+            - generic [ref=f2e947]:
+              - generic [ref=f2e948]: "#"
+              - generic [ref=f2e950]:
+                - mark [ref=f2e951]: TinyStories
+                - text: 模型专题：先认清拿到的是哪一个小模型
+              - generic [ref=f2e953]: 5 一段完整输出怎样变成研究记录
+        - option [ref=f2e955]:
+          - link "TinyStories原文带读：一段像故事的话，究竟证明了什么 > 2 合成故事不是反复输入“请写个故事”" [ref=f2e956] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/papers/tinystories#_2-合成故事不是反复输入-请写个故事
+            - generic [ref=f2e958]:
+              - generic [ref=f2e959]: "#"
+              - generic [ref=f2e961]:
+                - mark [ref=f2e962]: TinyStories
+                - text: 原文带读：一段像故事的话，究竟证明了什么
+              - generic [ref=f2e964]: 2 合成故事不是反复输入“请写个故事”
+        - option [ref=f2e966]:
+          - link "TinyStories原文带读：一段像故事的话，究竟证明了什么 > 3 模型名、论文设置和发布配置要分开" [ref=f2e967] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/papers/tinystories#_3-模型名、论文设置和发布配置要分开
+            - generic [ref=f2e969]:
+              - generic [ref=f2e970]: "#"
+              - generic [ref=f2e972]:
+                - mark [ref=f2e973]: TinyStories
+                - text: 原文带读：一段像故事的话，究竟证明了什么
+              - generic [ref=f2e975]: 3 模型名、论文设置和发布配置要分开
+        - option [ref=f2e977]:
+          - link "TinyStories模型专题：先认清拿到的是哪一个小模型 > 6 CPU、单卡与多卡分别解决什么" [ref=f2e978] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/models/tinystories#_6-cpu、单卡与多卡分别解决什么
+            - generic [ref=f2e980]:
+              - generic [ref=f2e981]: "#"
+              - generic [ref=f2e983]:
+                - mark [ref=f2e984]: TinyStories
+                - text: 模型专题：先认清拿到的是哪一个小模型
+              - generic [ref=f2e986]: 6 CPU、单卡与多卡分别解决什么
+        - option [ref=f2e988]:
+          - link "TinyStories模型专题：先认清拿到的是哪一个小模型 > 7 六道练习：在下载前就能避免的错误" [ref=f2e989] [cursor=pointer]:
+            - /url: /llm-from-zero/zh-cn/models/tinystories#_7-六道练习-在下载前就能避免的错误
+            - generic [ref=f2e991]:
+              - generic [ref=f2e992]: "#"
+              - generic [ref=f2e994]:
+                - mark [ref=f2e995]: TinyStories
+                - text: 模型专题：先认清拿到的是哪一个小模型
+              - generic [ref=f2e997]: 7 六道练习：在下载前就能避免的错误
+        - option [ref=f2e999]:

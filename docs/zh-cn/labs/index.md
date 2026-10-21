@@ -43,4 +43,6 @@ outline: false
 
 用[Lab124报告练习](./research-reporting)区分数值相符与推论成立，按真实记录修改摘要并补齐数据、模型和系统说明。
 
+用[Lab125](./tinystories-audit)在CPU上核参数与测量口径，再按完整协议设计单卡和多卡研究。
+
 <ContentDirectory kind="lab" />

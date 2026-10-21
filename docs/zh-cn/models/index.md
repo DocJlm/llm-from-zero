@@ -33,4 +33,6 @@ outline: false
 
 [gpt-oss](./gpt-oss) 则把低比特权重的问题摆到了眼前：32个数怎样装进17字节，为什么只选4个专家仍要保存全部专家，以及滑动窗口为何不一定减少当前程序的缓存分配。
 
+从[TinyStories](./tinystories)区分模型名称、结构容量与发布文件身份，并把小模型的故事任务放回明确的研究范围。
+
 <ContentDirectory kind="model" />

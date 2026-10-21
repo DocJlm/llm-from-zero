@@ -228,6 +228,7 @@
       }
     ],
     "related": [
+      "model-tinystories",
       "course-small-language-model-project",
       "paper-pythia",
       "lab-checkpoint-observer",
@@ -3277,6 +3278,65 @@
     "link": "/zh-cn/papers/gemini-1-5"
   },
   {
+    "id": "model-tinystories",
+    "title": "TinyStories模型专题：先认清拿到的是哪一个小模型",
+    "description": "从故事条件、GPT-Neo结构、词表与位置参数、发布文件身份到完整输出评测，建立一条可以复查的小模型研究路径。",
+    "kind": "model",
+    "part": "开放训练与研究型模型",
+    "order": 121,
+    "family": "TinyStories / TinyStories-Instruct",
+    "versions": [
+      "原报告v2，2023-05-24",
+      "作者名下14个发布项的固定配置，2026-10-21核查"
+    ],
+    "sourceChecked": "2026-10-21T00:00:00.000Z",
+    "code": "labs/125-tinystories-audit/README.md",
+    "prerequisites": [
+      {
+        "id": "lab-count-model-parameters",
+        "title": "不下载模型，也能把参数数清楚",
+        "link": "/zh-cn/labs/count-model-parameters"
+      }
+    ],
+    "related": [
+      "lab-tinystories-audit",
+      "model-pythia",
+      "paper-tinystories",
+      "course-small-language-model-project",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "TinyStories原报告",
+        "url": "https://arxiv.org/abs/2305.07759v2",
+        "version": "27页正文与全部24个编号图表；不把图表当成本书重跑"
+      },
+      {
+        "title": "作者模型发布列表",
+        "url": "https://huggingface.co/roneneldan",
+        "version": "2026-10-21获取14项TinyStories模型；逐项固定revision、config及文件元数据"
+      },
+      {
+        "title": "TinyStories-1M配置",
+        "url": "https://huggingface.co/roneneldan/TinyStories-1M/blob/77f1b168e219585646439073245fe87e56b3023e/config.json",
+        "version": "配置全文；未读取权重张量"
+      },
+      {
+        "title": "TinyStories-33M模型卡",
+        "url": "https://huggingface.co/roneneldan/TinyStories-33M/blob/2ad0a164221b7c4d21cac7c46aec74f6f98dbfc8/README.md",
+        "version": "模型卡全文；其超参与许可文字只按该发布项采用"
+      },
+      {
+        "title": "对应GPT-Neo实现",
+        "url": "https://github.com/huggingface/transformers/blob/04ab5605fbb4ef207b10bf2772d88c53fc242e83/src/transformers/models/gpt_neo/modeling_gpt_neo.py",
+        "version": "4.28.1构造范围及绑定权重相关实现；4.28.0同文件字节一致；非全源码通读"
+      }
+    ],
+    "slug": "models/tinystories",
+    "link": "/zh-cn/models/tinystories",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/125-tinystories-audit/README.md"
+  },
+  {
     "id": "paper-gemini-2-5",
     "title": "Gemini 2.5带读：训练模型思考，还要算清每次思考的代价",
     "description": "解释稀疏分布蒸馏、可验证与偏好奖励、推理预算、训练有效进度，以及长任务中模型与工具各自承担的工作。",
@@ -4133,6 +4193,58 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/117-replication-target/README.md"
   },
   {
+    "id": "paper-tinystories",
+    "title": "TinyStories原文带读：一段像故事的话，究竟证明了什么",
+    "description": "沿合成材料、宽深模型、GPT-4评分、重叠检查和神经元图，分清短故事生成的实证、计算口径与未排除的解释。",
+    "kind": "paper",
+    "part": "小模型与合成数据",
+    "order": 131,
+    "originalTitle": "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?",
+    "originalUrl": "https://arxiv.org/abs/2305.07759v2",
+    "code": "labs/125-tinystories-audit/README.md",
+    "prerequisites": [
+      {
+        "id": "course-small-language-model-project",
+        "title": "从原始语料训练一个能复查的小语言模型",
+        "link": "/zh-cn/course/17-independent-research/small-language-model-project"
+      }
+    ],
+    "related": [
+      "lab-tinystories-audit",
+      "model-tinystories",
+      "model-pythia",
+      "paper-pythia",
+      "course-reading-research-evidence",
+      "course-comparing-uncertain-scores",
+      "course-writing-research-reports"
+    ],
+    "sources": [
+      {
+        "title": "TinyStories原报告",
+        "url": "https://arxiv.org/abs/2305.07759v2",
+        "version": "v2，2023-05-24；27页全文及24个编号图表，曲线不作像素取数"
+      },
+      {
+        "title": "TinyStories-1M固定配置",
+        "url": "https://huggingface.co/roneneldan/TinyStories-1M/blob/77f1b168e219585646439073245fe87e56b3023e/config.json",
+        "version": "固定发布配置，完整读取；没有读取权重张量"
+      },
+      {
+        "title": "TinyStories-33M固定模型卡",
+        "url": "https://huggingface.co/roneneldan/TinyStories-33M/blob/2ad0a164221b7c4d21cac7c46aec74f6f98dbfc8/README.md",
+        "version": "完整读取；该卡超参和MIT文字不自动套用其他发布项"
+      },
+      {
+        "title": "固定GPT-Neo结构实现",
+        "url": "https://github.com/huggingface/transformers/blob/04ab5605fbb4ef207b10bf2772d88c53fc242e83/src/transformers/models/gpt_neo/modeling_gpt_neo.py",
+        "version": "构造与初始化指定范围；权重绑定另外核通用实现指定范围，非整文件通读"
+      }
+    ],
+    "slug": "papers/tinystories",
+    "link": "/zh-cn/papers/tinystories",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/125-tinystories-audit/README.md"
+  },
+  {
     "id": "lab-controlled-comparisons",
     "title": "用四种条件检查一个比较设计",
     "description": "从同一批题的四格记录开始，手算条件作用和组合差异，切换父材料权重，再运行随机状态演示，给真实研究留下清楚的比较约定。",
@@ -4288,6 +4400,7 @@
       }
     ],
     "related": [
+      "lab-tinystories-audit",
       "course-language-model-evaluation",
       "course-training-plan-and-recovery",
       "model-pythia",
@@ -4469,6 +4582,54 @@
     "slug": "labs/research-reporting",
     "link": "/zh-cn/labs/research-reporting",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/124-research-reporting/README.md"
+  },
+  {
+    "id": "lab-tinystories-audit",
+    "title": "用CPU把TinyStories的模型身份与测量口径算清楚",
+    "description": "复算14项发布配置，用重复词、归一化端点、概率树与缺失评分反例，解释数字究竟在比较什么。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 139,
+    "prerequisites": [
+      {
+        "id": "lab-count-model-parameters",
+        "title": "不下载模型，也能把参数数清楚",
+        "link": "/zh-cn/labs/count-model-parameters"
+      }
+    ],
+    "related": [
+      "model-tinystories",
+      "paper-tinystories",
+      "course-small-language-model-project",
+      "lab-small-language-model-project"
+    ],
+    "goals": [
+      "从固定配置复算唯一参数，区分名称、容量、文件与峰值",
+      "用具体反例说明归一化、重复计数、贪心与分组缺失",
+      "保留完整输入身份和未定义结果，解释实际运行边界",
+      "按固定协议设计CPU、单卡和四卡宽深比较"
+    ],
+    "code": "labs/125-tinystories-audit/README.md",
+    "sources": [
+      {
+        "title": "TinyStories原报告",
+        "url": "https://arxiv.org/abs/2305.07759v2",
+        "version": "v2，2023-05-24；实验问题来源，本实验不复现原分数"
+      },
+      {
+        "title": "TinyStories-1M固定配置",
+        "url": "https://huggingface.co/roneneldan/TinyStories-1M/blob/77f1b168e219585646439073245fe87e56b3023e/config.json",
+        "version": "14项事实表中的一个固定来源；没有包含权重"
+      },
+      {
+        "title": "固定GPT-Neo结构实现",
+        "url": "https://github.com/huggingface/transformers/blob/04ab5605fbb4ef207b10bf2772d88c53fc242e83/src/transformers/models/gpt_neo/modeling_gpt_neo.py",
+        "version": "构造与初始化指定范围，另核默认权重绑定；非整个文件通读"
+      }
+    ],
+    "slug": "labs/tinystories-audit",
+    "link": "/zh-cn/labs/tinystories-audit",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/125-tinystories-audit/README.md"
   },
   {
     "id": "course-files-paths-terminal",
@@ -15255,6 +15416,9 @@
       }
     ],
     "related": [
+      "model-tinystories",
+      "paper-tinystories",
+      "lab-tinystories-audit",
       "resource-memory-ledger",
       "course-writing-research-reports",
       "course-capability-improvement-project",

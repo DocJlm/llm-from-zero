@@ -1,0 +1,99 @@
+---
+id: lab-tinystories-audit
+title: 用CPU把TinyStories的模型身份与测量口径算清楚
+description: 复算14项发布配置，用重复词、归一化端点、概率树与缺失评分反例，解释数字究竟在比较什么。
+kind: lab
+part: 开放模型与研究实验
+order: 139
+prerequisites:
+  - id: lab-count-model-parameters
+    title: 不下载模型，也能把参数数清楚
+    link: /zh-cn/labs/count-model-parameters
+related:
+  - model-tinystories
+  - paper-tinystories
+  - course-small-language-model-project
+  - lab-small-language-model-project
+goals:
+  - 从固定配置复算唯一参数，区分名称、容量、文件与峰值
+  - 用具体反例说明归一化、重复计数、贪心与分组缺失
+  - 保留完整输入身份和未定义结果，解释实际运行边界
+  - 按固定协议设计CPU、单卡和四卡宽深比较
+code: labs/125-tinystories-audit/README.md
+sources:
+  - title: TinyStories原报告
+    url: https://arxiv.org/abs/2305.07759v2
+    version: v2，2023-05-24；实验问题来源，本实验不复现原分数
+  - title: TinyStories-1M固定配置
+    url: https://huggingface.co/roneneldan/TinyStories-1M/blob/77f1b168e219585646439073245fe87e56b3023e/config.json
+    version: 14项事实表中的一个固定来源；没有包含权重
+  - title: 固定GPT-Neo结构实现
+    url: https://github.com/huggingface/transformers/blob/04ab5605fbb4ef207b10bf2772d88c53fc242e83/src/transformers/models/gpt_neo/modeling_gpt_neo.py
+    version: 构造与初始化指定范围，另核默认权重绑定；非整个文件通读
+---
+
+# 用CPU把TinyStories的模型身份与测量口径算清楚
+
+看到“1M”，先别把100万写进资源表。看到两个不同模型名，也先别把它们当成两次独立训练。这个实验让你从可复算的配置开始，再检查几种容易把结论带偏的数值口径。
+
+模型数据来自固定发布配置和作者文件元数据；评分、概率树与重复词片段是本书原创教学输入。默认程序只做标准库算术，不生成模型文本，也不调用评分服务。
+
+## 1 下载一份能独立运行的练习
+
+下载[Lab125完整练习包](/labs/125-tinystories-audit/tinystories-audit-v2.zip)，解压后保留根目录结构，先读`START.txt`。也可以单独查看[14项事实表](/labs/125-tinystories-audit/facts-v1.json)、[原创教学输入](/labs/125-tinystories-audit/examples-v1.json)、[一次CPU算术结果](/labs/125-tinystories-audit/cpu-report-v1.json)、[完整研究协议](/labs/125-tinystories-audit/research-design-v1.txt)和[下载校验值](/labs/125-tinystories-audit/SHA256SUMS.txt)。
+
+包中有程序、输入、已保存的算术结果、12个待用原创提示、三篇配套页面的Markdown、来源记录及根许可。没有论文PDF、原故事语料、上游源码、分词器、模型权重或依赖。Markdown中的站内导航是完整网站路径；本包支持实验和伴随文档阅读，不是一份离线整站。
+
+## 2 让一次运行留下可核对的输入
+
+已有Python 3.10或更新版本即可。从解压根目录运行：
+
+```sh
+python -B -X utf8 labs/125-tinystories-audit/audit.py --out labs/runs/my-tinystories-check
+```
+
+`--out`必须是新的目录。输出`report.json`记录程序与两个输入的SHA-256，便于判断两次结果是否来自同一套字节。默认应有14项模型配置、12种声明权重摘要；模型前向、训练更新和裁判调用均为0。
+
+再对同一个输出目录运行一次，程序应拒绝覆盖。换新目录重跑，才是一份新的计算记录。摘要说明字节身份，不替你证明作者原始训练怎样执行，也不等于再分发许可。
+
+## 3 不借模型名字，自己把参数加一遍
+
+打开结果中`models`的TinyStories-1M项。词嵌入3216448、位置嵌入131072、8个block398336、最终归一化128，相加为3745984。Q/K/V没有bias，输出与前馈有bias，默认绑定的输出矩阵只计一次。
+
+到[模型专题的参数互动](/zh-cn/models/tinystories)把词表/位置改成教学假设10000/512，其余沿用d64/N8，得到1071232。减少的是嵌入容量，不是程序偷偷少加了几层。这个条件是本书构造的说明例，不能反推它就是论文原运行。
+
+再看普通/指令单层和双层的声明摘要分组。14个名称不是14套不同权重；后续若研究输入格式差异，可以明确共享权重，但不能据页面数量增加独立训练重复数。实际下载后还要自己核文件摘要，本程序没有完成这一步。
+
+## 4 改一处输入，看数值为什么变
+
+复制`examples-v1.json`为自己的一份，运行时用`--examples`指定副本、用新的`--out`保存结果。每次只改一处，先预测，再对照结果。
+
+1. 把`overlap.reference`从`red boat`改为`red boat red boat`。默认候选的三个二元组都有足够的参照次数，存在式与裁剪式均为3/3。若参照仍只有一次`red boat`，两者分别是2/3与1/3。
+2. 把`normalization.new_maximum`改为8。原分7、最小3不变，新旧端点相同，都得到4/5。若把最大值改为3，分母为0，结果为`null`，不该把它显示成0分。
+3. 把概率树中B后x/y从0.9/0.1改为0.5/0.5，保持每行概率和为1。此时A→x的0.3仍是贪心结果，也成为完整路径最大值；原反例B→x的0.36不再存在。不是所有概率树都使贪心失败，但一个成立的反例足以否定“总能整段最优”。
+
+原文没有公开到足以逐项核定本批采用的重叠实现，因此这里明确列出自己的定义；不把一个同名指标当成相同算法。网页[归一化与重复计数互动](/zh-cn/papers/tinystories)可以先帮你形成预期，Python保存完整结果。
+
+## 5 缺少一次评分，平均值会怎样偏移
+
+原创表中三个提示各有两次评分：9/9、3/3、6/6。平衡时按输出或按提示平均都得到6。第二个提示少一次3分后，按已取得的五条输出平均为33/5=6.6，先按提示平均仍为6。
+
+程序同时记录应有6条、取得5条、缺失1条。它不会把缺失补成0，也不会伪造第六次评分。按提示平均只是重新赋权，不自动消除“困难输出更容易评分失败”的偏差。
+
+可以把某个提示两次都设为`null`，观察哪些条件均值变得未定义、哪一种平均只覆盖剩下的提示。报告时保留这些分母，说明目标是同一提示的新采样还是新提示上的表现。这里没有模型输出或统计区间实验。
+
+## 6 把下一步写成一份完整研究协议
+
+包内`RESEARCH-DESIGN-V1.md`另立宽深比较：两配置d64/N8与d128/N2，共享字节词表、固定材料和目标预算。两者矩阵主项相等，但总参数447808与494720不同；这不是纯深度效应，也不是原论文复现。
+
+协议规定每配置三个初始化seed、1024次更新、每次32768目标。单卡每微批2条×累积32×长度512；四卡每rank每微批2条×累积8×长度512，全球目标相同。普通DDP每卡仍保留完整模型和优化器状态，不能将单卡参数显存简单除以4。
+
+先在CPU检查数据分母与保存恢复，再按相同长度做单卡短预检；多卡使用Linux/CUDA/NCCL，核rank、分发、梯度缩放和共同保存。损失、NaN、尾段、OOM、计时窗和失败身份均有规定。现有CPU算术脚本没有实现这一训练执行器，协议也没有训练结果。
+
+12个原创待用提示每次保留完整输出、生成ID、采样与停止原因。六个计划训练各12题、每题一份贪心与三份采样，共288条是未来设计数；提示文件的`outputs`仍为`null`。不能把这个计划数写进实测分母。
+
+## 7 把本实验接回真正的问题
+
+[Lab121](/zh-cn/labs/small-lm-project)已有材料准备、真实小规模CPU训练和保存恢复链路。它的去重对照因为两条训练流相同而停止，这条历史决定继续保留。TinyStories的新宽深比较需要新协议和执行结果；不通过换标题来改变旧实验结论。
+
+本实验结束时，你应能交出参数各项、不同重叠定义、原分与端点、概率树完整路径和评分缺失分母，并逐项说明它们没有测到什么。接下来读[模型专题](/zh-cn/models/tinystories)辨认发布物，读[原文带读](/zh-cn/papers/tinystories)追查研究证据，再决定哪些模型行为值得实际测量。
