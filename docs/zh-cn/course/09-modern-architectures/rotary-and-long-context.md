@@ -19,6 +19,9 @@ prerequisites:
     title: 换一批材料接着训练
     link: /zh-cn/course/08-data-pretraining/continued-pretraining
 related:
+  - model-chatglm-glm4
+  - paper-chatglm
+  - lab-chatglm-context-budget
   - course-causal-attention
   - course-architecture-budgets
   - model-qwen3

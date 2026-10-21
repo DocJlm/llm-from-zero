@@ -21,4 +21,6 @@ outline: false
 
 沿[GLM-130B训练记录](./glm130b)，区分梯度缩放与参数更新、最终配置与中间恢复，以及量化结果的适用条件。
 
+[ChatGLM家族报告](./chatglm)把服务、开放模型和工具系统放在一起。沿着版本身份、缓存、评测分母和工具证据，读清每项结论的条件。
+
 <ContentDirectory kind="paper" />

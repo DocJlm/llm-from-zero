@@ -35,4 +35,6 @@ outline: false
 
 从[TinyStories](./tinystories)区分模型名称、结构容量与发布文件身份，并把小模型的故事任务放回明确的研究范围。
 
+[ChatGLM到2024 GLM-4](./chatglm-glm4)把双语对话、KV分组、长窗口与工具格式串起来；先认清固定发布版本，再比较资源和评测。
+
 <ContentDirectory kind="model" />

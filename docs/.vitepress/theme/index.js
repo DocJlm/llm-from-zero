@@ -6,6 +6,7 @@ import 'viewerjs/dist/viewer.css'
 import './upstream.css'
 import './style.css'
 import Layout from './Layout.vue'
+import ChatGlmContextLab from './components/ChatGlmContextLab.vue'
 import ChapterIntroduction from './components/ChapterIntroduction.vue'
 import MemoryEstimator from './components/MemoryEstimator.vue'
 import OneParameterLab from './components/OneParameterLab.vue'
@@ -87,6 +88,7 @@ export default {
     app.component('ResearchReportingLab', defineAsyncComponent(() => import('./components/ResearchReportingLab.vue')))
     app.component('TinyStoriesLab', defineAsyncComponent(() => import('./components/TinyStoriesLab.vue')))
     app.component('GlmInfillingLab', defineAsyncComponent(() => import('./components/GlmInfillingLab.vue')))
+    app.component('ChatGlmContextLab', ChatGlmContextLab)
     app.component('GradientShrinkLab', defineAsyncComponent(() => import('./components/GradientShrinkLab.vue')))
     app.component('MermaidDiagram', MermaidDiagram)
   },

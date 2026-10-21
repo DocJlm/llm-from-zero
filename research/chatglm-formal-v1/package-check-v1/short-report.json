@@ -1,0 +1,220 @@
+{
+  "scope": "declared release KV element ledger and small original storage probe, not measured model inference memory",
+  "environment": {
+    "python": "3.13.7",
+    "probe_storage": "uint16",
+    "dependencies": "standard library only"
+  },
+  "comparison_tokens": 1024,
+  "release_ledgers": [
+    {
+      "id": "chatglm-6b",
+      "layers": 28,
+      "query_heads": 32,
+      "kv_heads": 32,
+      "sequence_length": 2048,
+      "full_declared_window_KV_bytes": 939524096,
+      "full_declared_window_KV_GiB": 0.875,
+      "at_comparison_tokens_KV_bytes": 469762048,
+      "hypothetical_per_query_head_KV_bytes_at_comparison": 469762048,
+      "element_reduction_factor": 1,
+      "tokenizer_max_length_text": null
+    },
+    {
+      "id": "chatglm2-6b",
+      "layers": 28,
+      "query_heads": 32,
+      "kv_heads": 2,
+      "sequence_length": 32768,
+      "full_declared_window_KV_bytes": 939524096,
+      "full_declared_window_KV_GiB": 0.875,
+      "at_comparison_tokens_KV_bytes": 29360128,
+      "hypothetical_per_query_head_KV_bytes_at_comparison": 469762048,
+      "element_reduction_factor": 16,
+      "tokenizer_max_length_text": null
+    },
+    {
+      "id": "chatglm3-6b",
+      "layers": 28,
+      "query_heads": 32,
+      "kv_heads": 2,
+      "sequence_length": 8192,
+      "full_declared_window_KV_bytes": 234881024,
+      "full_declared_window_KV_GiB": 0.21875,
+      "at_comparison_tokens_KV_bytes": 29360128,
+      "hypothetical_per_query_head_KV_bytes_at_comparison": 469762048,
+      "element_reduction_factor": 16,
+      "tokenizer_max_length_text": "1000000000000000019884624838656"
+    },
+    {
+      "id": "glm-4-9b",
+      "layers": 40,
+      "query_heads": 32,
+      "kv_heads": 2,
+      "sequence_length": 8192,
+      "full_declared_window_KV_bytes": 335544320,
+      "full_declared_window_KV_GiB": 0.3125,
+      "at_comparison_tokens_KV_bytes": 41943040,
+      "hypothetical_per_query_head_KV_bytes_at_comparison": 671088640,
+      "element_reduction_factor": 16,
+      "tokenizer_max_length_text": null
+    },
+    {
+      "id": "glm-4-9b-chat",
+      "layers": 40,
+      "query_heads": 32,
+      "kv_heads": 2,
+      "sequence_length": 131072,
+      "full_declared_window_KV_bytes": 5368709120,
+      "full_declared_window_KV_GiB": 5.0,
+      "at_comparison_tokens_KV_bytes": 41943040,
+      "hypothetical_per_query_head_KV_bytes_at_comparison": 671088640,
+      "element_reduction_factor": 16,
+      "tokenizer_max_length_text": "128000"
+    },
+    {
+      "id": "glm-4-9b-chat-1m",
+      "layers": 40,
+      "query_heads": 32,
+      "kv_heads": 4,
+      "sequence_length": 1048576,
+      "full_declared_window_KV_bytes": 85899345920,
+      "full_declared_window_KV_GiB": 80.0,
+      "at_comparison_tokens_KV_bytes": 83886080,
+      "hypothetical_per_query_head_KV_bytes_at_comparison": 671088640,
+      "element_reduction_factor": 8,
+      "tokenizer_max_length_text": "1024000"
+    },
+    {
+      "id": "glm-4v-9b",
+      "layers": 40,
+      "query_heads": 32,
+      "kv_heads": 2,
+      "sequence_length": 8192,
+      "full_declared_window_KV_bytes": 335544320,
+      "full_declared_window_KV_GiB": 0.3125,
+      "at_comparison_tokens_KV_bytes": 41943040,
+      "hypothetical_per_query_head_KV_bytes_at_comparison": 671088640,
+      "element_reduction_factor": 16,
+      "tokenizer_max_length_text": null
+    }
+  ],
+  "budget_cases": [
+    {
+      "id": "128k-fit",
+      "release": "glm-4-9b-chat",
+      "prompt_tokens": 127744,
+      "reserved_new_tokens": 256,
+      "total_tokens": 128000,
+      "model_declared_limit": 131072,
+      "fits_model_declaration": true,
+      "combined_declared_guard_limit": 128000,
+      "fits_combined_declared_guard": true,
+      "note": "authored already-counted token budget; no text tokenization, automatic truncation or backend support test"
+    },
+    {
+      "id": "128k-tokenizer-over-by-one",
+      "release": "glm-4-9b-chat",
+      "prompt_tokens": 127745,
+      "reserved_new_tokens": 256,
+      "total_tokens": 128001,
+      "model_declared_limit": 131072,
+      "fits_model_declaration": true,
+      "combined_declared_guard_limit": 128000,
+      "fits_combined_declared_guard": false,
+      "note": "authored already-counted token budget; no text tokenization, automatic truncation or backend support test"
+    },
+    {
+      "id": "1m-tokenizer-fit",
+      "release": "glm-4-9b-chat-1m",
+      "prompt_tokens": 1023744,
+      "reserved_new_tokens": 256,
+      "total_tokens": 1024000,
+      "model_declared_limit": 1048576,
+      "fits_model_declaration": true,
+      "combined_declared_guard_limit": 1024000,
+      "fits_combined_declared_guard": true,
+      "note": "authored already-counted token budget; no text tokenization, automatic truncation or backend support test"
+    },
+    {
+      "id": "1m-config-fit-tokenizer-over",
+      "release": "glm-4-9b-chat-1m",
+      "prompt_tokens": 1048320,
+      "reserved_new_tokens": 256,
+      "total_tokens": 1048576,
+      "model_declared_limit": 1048576,
+      "fits_model_declaration": true,
+      "combined_declared_guard_limit": 1024000,
+      "fits_combined_declared_guard": false,
+      "note": "authored already-counted token budget; no text tokenization, automatic truncation or backend support test"
+    }
+  ],
+  "toy_probes": [
+    {
+      "tokens": 7,
+      "kv_groups": 2,
+      "query_to_kv_group": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "compact_buffer_bytes": 448,
+      "materialized_query_head_buffer_bytes": 1792,
+      "expansion_factor": 4,
+      "compact_k_sha256": "0e68524de431b5c4e896bc8f331608ad60c22fb10b28a3d86e3ed6babd444222",
+      "expanded_k_sha256": "c5ec1cc4d1ad41f4b79264363020e6c963fa0b0a5aeaf1704f1ba63dd982e920",
+      "compact_v_sha256": "14da51bd5a1b969b6d474b0a2016a38c016f2a8205ed077628fa89f8bf33224d",
+      "expanded_v_sha256": "5cd117f4a5b72fbdcfa386112368e4f0e30dce3eae921c9687d5a977790c5a58",
+      "hash_encoding": "little-endian uint16",
+      "scope": "actual tiny uint16 placeholder buffers, no floating attention or process/GPU memory measurement"
+    },
+    {
+      "tokens": 56,
+      "kv_groups": 4,
+      "query_to_kv_group": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "compact_buffer_bytes": 7168,
+      "materialized_query_head_buffer_bytes": 14336,
+      "expansion_factor": 2,
+      "compact_k_sha256": "8dbcd64ad6d4b98d01bfdd8e9103080b68eb197a09593498df9c41cf61cd4d08",
+      "expanded_k_sha256": "f206cce4437a79173569e7e8c577aeb95a942315f3a34c996a636119d3153ab3",
+      "compact_v_sha256": "af3e6203ad389f1e8ec731c4a6c1b3460a0337889e985679994c70f597cafcd9",
+      "expanded_v_sha256": "6ae58f49cc3dcab40cbb28e6bd4ffec8fd0c5317b91f838d825f2a4041bdb75e",
+      "hash_encoding": "little-endian uint16",
+      "scope": "actual tiny uint16 placeholder buffers, no floating attention or process/GPU memory measurement"
+    }
+  ],
+  "toy_compact_ratio": 16.0,
+  "operations": {
+    "small_arrays_allocated": 8,
+    "model_weights_loaded": 0,
+    "tokenizers_executed": 0,
+    "model_forwards": 0,
+    "gpu_runs": 0
+  },
+  "sources": [
+    {
+      "name": "case-short.json",
+      "bytes": 6605,
+      "sha256": "215d7ec8294352d31131f42c894047586bac07362f637a943bbc315e52a61344"
+    },
+    {
+      "name": "inspect_cache.py",
+      "bytes": 10837,
+      "sha256": "45b77bc6460374abed2e2de4b5ae81a6bb38af7da5e4c0f37f057cd964803520"
+    }
+  ]
+}

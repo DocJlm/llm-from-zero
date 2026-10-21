@@ -16,6 +16,9 @@ prerequisites:
     title: 旋转位置与长上下文：公式能延伸到哪里
     link: /zh-cn/course/09-modern-architectures/rotary-and-long-context
 related:
+  - model-chatglm-glm4
+  - paper-chatglm
+  - lab-chatglm-context-budget
   - course-inference-cache-allocation
   - course-training-memory-lifecycle
   - course-hybrid-attention

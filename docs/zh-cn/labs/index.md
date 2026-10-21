@@ -49,4 +49,6 @@ outline: false
 
 用[Lab127](./glm130b-gradient-shrink)实际检查前向、梯度与优化器更新，设计共同材料下的单卡和四卡对照。
 
+[Lab128：先认清发布版本，再数KV缓存](./chatglm-context-budget)用标准库CPU小数组核算分组与字节数，并检查模型/tokenizer声明和输出预留。
+
 <ContentDirectory kind="lab" />

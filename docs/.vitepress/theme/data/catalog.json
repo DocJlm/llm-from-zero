@@ -3337,6 +3337,63 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/125-tinystories-audit/README.md"
   },
   {
+    "id": "model-chatglm-glm4",
+    "title": "ChatGLM到2024 GLM-4：聊天、长文与工具怎样接起来",
+    "description": "沿着一个双语资料助手的变化，读懂公开6B到9B发布物的训练、KV分组、位置、对话格式和资源边界。",
+    "kind": "model",
+    "part": "开放权重模型的历史演进",
+    "order": 122,
+    "family": "GLM",
+    "versions": [
+      "ChatGLM-6B",
+      "ChatGLM2-6B",
+      "ChatGLM3-6B默认版及其独立长上下文发布",
+      "2024 GLM-4-9B Base、Chat、Chat-1M与GLM-4V入口"
+    ],
+    "sourceChecked": "2026-10-21T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-multi-head-attention",
+        "title": "多个头怎样一起读：拆分、独立权重与输出投影",
+        "link": "/zh-cn/course/06-transformer/multi-head"
+      }
+    ],
+    "related": [
+      "paper-glm",
+      "paper-glm130b",
+      "paper-chatglm",
+      "course-rotary-long-context",
+      "course-structured-output",
+      "course-limited-tools",
+      "resource-memory-ledger",
+      "lab-chatglm-context-budget"
+    ],
+    "sources": [
+      {
+        "title": "ChatGLM家族报告",
+        "url": "https://arxiv.org/abs/2406.12793v2",
+        "version": "2024-07-30修订；19页全文和4图10表"
+      },
+      {
+        "title": "ChatGLM2发布说明",
+        "url": "https://github.com/zai-org/ChatGLM2-6B/blob/cb8e8b43c0951b32614f25c03e1ab593a0603a1c/README.md",
+        "version": "L34—151、350—368文字与表格；非全文"
+      },
+      {
+        "title": "ChatGLM3对话格式",
+        "url": "https://github.com/zai-org/ChatGLM3/blob/732294f42e2625509000daa87a9c3748d0bbb957/PROMPT.md",
+        "version": "完整文字和示例；未执行示例"
+      },
+      {
+        "title": "2024 GLM-4发布说明的固定保留文件",
+        "url": "https://github.com/zai-org/GLM-4/blob/024d8fd48e62cf53785b68d657f1e018f87b5674/README_zh_240605.md",
+        "version": "文字全文；包含后续更新，两个外链图未查看"
+      }
+    ],
+    "slug": "models/chatglm-glm4",
+    "link": "/zh-cn/models/chatglm-glm4"
+  },
+  {
     "id": "paper-gemini-2-5",
     "title": "Gemini 2.5带读：训练模型思考，还要算清每次思考的代价",
     "description": "解释稀疏分布蒸馏、可验证与偏好奖励、推理预算、训练有效进度，以及长任务中模型与工具各自承担的工作。",
@@ -4352,6 +4409,9 @@
       }
     ],
     "related": [
+      "model-chatglm-glm4",
+      "paper-chatglm",
+      "lab-chatglm-context-budget",
       "lab-glm130b-gradient-shrink",
       "paper-glm",
       "course-training-stability",
@@ -4426,6 +4486,58 @@
     "slug": "labs/failure-evidence",
     "link": "/zh-cn/labs/failure-evidence",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/119-failure-evidence/README.md"
+  },
+  {
+    "id": "paper-chatglm",
+    "title": "带读ChatGLM：一个家族报告里有哪些不同的模型",
+    "description": "从一次长文提问和工具计算进入ChatGLM家族报告，分清训练、发布物、上下文、评测分母与系统能力。",
+    "kind": "paper",
+    "part": "训练过程与实验方法",
+    "order": 134,
+    "originalTitle": "ChatGLM: A Family of Large Language Models from GLM-130B to GLM-4 All Tools",
+    "originalUrl": "https://arxiv.org/abs/2406.12793v2",
+    "code": "labs/128-chatglm-context-budget/README.md",
+    "prerequisites": [
+      {
+        "id": "course-inference-kv-cache",
+        "title": "留下K/V以后，哪些计算可以省下来",
+        "link": "/zh-cn/course/13-inference-deployment/kv-cache"
+      }
+    ],
+    "related": [
+      "paper-glm",
+      "paper-glm130b",
+      "model-chatglm-glm4",
+      "lab-chatglm-context-budget",
+      "course-rotary-long-context",
+      "course-limited-tools",
+      "course-reading-research-evidence"
+    ],
+    "sources": [
+      {
+        "title": "ChatGLM家族报告v2",
+        "url": "https://arxiv.org/abs/2406.12793v2",
+        "version": "2024-07-30修订；19页全文、全部4图10表"
+      },
+      {
+        "title": "官方GLM-4历史说明",
+        "url": "https://github.com/zai-org/GLM-4/blob/024d8fd48e62cf53785b68d657f1e018f87b5674/README_zh_240605.md",
+        "version": "固定提交的文字、表格与命令全读；文件中含后续更新，外链两图未看"
+      },
+      {
+        "title": "固定128K发布配置",
+        "url": "https://huggingface.co/zai-org/glm-4-9b-chat/blob/bd8234fe5e0c09c48637a92abb0c797cb5fa0e73/config.json",
+        "version": "配置全文，模型源码仅指定区段；未加载模型"
+      },
+      {
+        "title": "固定1M发布配置",
+        "url": "https://huggingface.co/zai-org/glm-4-9b-chat-1m/blob/f8579ac096986e44ba24a5060d2fb79bedb56ef3/config.json",
+        "version": "配置全文、模型卡文字全文、模型源码指定区段；模型卡两图未看"
+      }
+    ],
+    "slug": "papers/chatglm",
+    "link": "/zh-cn/papers/chatglm",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/128-chatglm-context-budget/README.md"
   },
   {
     "id": "lab-research-records",
@@ -4817,6 +4929,55 @@
     "slug": "labs/glm130b-gradient-shrink",
     "link": "/zh-cn/labs/glm130b-gradient-shrink",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/127-glm130b-gradient-shrink/README.md"
+  },
+  {
+    "id": "lab-chatglm-context-budget",
+    "title": "先认清发布版本，再数KV缓存",
+    "description": "用标准库CPU小数组验证KV分组与存储字节，区分长度声明、输出预留和实际模型资源，再设计单卡及四卡测量。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 142,
+    "prerequisites": [
+      {
+        "id": "course-inference-kv-cache",
+        "title": "留下K/V以后，哪些计算可以省下来",
+        "link": "/zh-cn/course/13-inference-deployment/kv-cache"
+      }
+    ],
+    "related": [
+      "model-chatglm-glm4",
+      "paper-chatglm",
+      "course-rotary-long-context",
+      "course-multi-head-attention",
+      "resource-memory-ledger"
+    ],
+    "goals": [
+      "按固定配置核算缓存元素，而不误称显存峰值",
+      "区分共同长度比较与各自上限比较",
+      "把完整提示、输出预留和实际已处理token分开",
+      "设计保留版本、失败和并行布局的系统测量"
+    ],
+    "code": "labs/128-chatglm-context-budget/README.md",
+    "sources": [
+      {
+        "title": "ChatGLM家族报告",
+        "url": "https://arxiv.org/abs/2406.12793v2",
+        "version": "v2，2024-07-30；方法背景，不是本实验的模型测量"
+      },
+      {
+        "title": "固定128K发布配置",
+        "url": "https://huggingface.co/zai-org/glm-4-9b-chat/blob/bd8234fe5e0c09c48637a92abb0c797cb5fa0e73/config.json",
+        "version": "模型配置；另核同revision tokenizer长度声明"
+      },
+      {
+        "title": "固定1M发布配置",
+        "url": "https://huggingface.co/zai-org/glm-4-9b-chat-1m/blob/f8579ac096986e44ba24a5060d2fb79bedb56ef3/config.json",
+        "version": "模型配置；另核同revision tokenizer长度声明"
+      }
+    ],
+    "slug": "labs/chatglm-context-budget",
+    "link": "/zh-cn/labs/chatglm-context-budget",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/128-chatglm-context-budget/README.md"
   },
   {
     "id": "course-files-paths-terminal",
@@ -7881,6 +8042,9 @@
       }
     ],
     "related": [
+      "model-chatglm-glm4",
+      "paper-chatglm",
+      "lab-chatglm-context-budget",
       "course-causal-attention",
       "course-architecture-budgets",
       "model-qwen3",
@@ -10795,6 +10959,9 @@
       }
     ],
     "related": [
+      "model-chatglm-glm4",
+      "paper-chatglm",
+      "lab-chatglm-context-budget",
       "course-inference-cache-allocation",
       "course-training-memory-lifecycle",
       "course-hybrid-attention"

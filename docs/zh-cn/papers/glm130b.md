@@ -13,6 +13,9 @@ prerequisites:
     title: 自动求导：让手算的链式法则变成可检查的程序
     link: /zh-cn/course/04-neural-networks/autograd
 related:
+  - model-chatglm-glm4
+  - paper-chatglm
+  - lab-chatglm-context-budget
   - lab-glm130b-gradient-shrink
   - paper-glm
   - course-training-stability
