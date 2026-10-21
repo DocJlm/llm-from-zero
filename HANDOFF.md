@@ -1,6 +1,16 @@
 # 《零基础入门大模型》换机交接
 
 
+> **最新续作定位（TinyStories原文/模型与Lab125制作稿）**：2026-10-21，Goal active，父b996ec66。原报告v2的27页正文、全部24编号图表已读，新增1篇全文；作者14配置/3份可得README及固定4.28实现指定范围已读。两稿8节/7节各6题、Lab125原创CPU算术与完整单/多卡设计已落盘，未正式接站。见research/reading/tinystories-primary-v1.md、research/tinystories-intake-acceptance-v1.json。
+>
+> **关键发现与实际检查**：发布1M配置按默认绑定结构为3745984参数；14名称只有12种声明权重SHA，两个普通/指令组共摘要，尚未下载验证权重。11份README404如实保留，33M卡许可/超参不扩给其他项。92缓存文件SHA、14逐张量形状/闭式/CPU核算相符；仓库外中文路径成功且拒绝覆盖、重复JSON键、布尔评分。5Markdown/5公式/6本地目标静态通过，两稿12完整答案。27文本/18实际图页；密集图未逐点取数，Poppler两字体警告保留。
+>
+> **直接下一步**：两稿在research/tinystories-intake-v1/{paper,model}-candidate.md，Lab125在labs/125-tinystories-audit。制作正式模型/带读/实验页，转换稿间相对链接，接真实数值互动与可迁移包，然后build、仓库外与桌面手机验收。当前正式266内容+7导航；不要重新把已读论文或旧Lab121去重停止实验当下一轮任务。
+>
+> **真实边界**：Lab125评分/概率为原创教学输入；12待用提示无输出，6训练/288生成仅计划。0模型构造/权重/分词/前向/训练/GPU/收费/依赖安装/新代理，本批无build/browser/HTTP验收。初始化L368—382补读，不计全源码。既有B音频听核沿用，Inter/大chunk/TTS再分发词窗等整书余项不替代完成；首版完成前保持私有持续同步，Goal不可标complete。
+>
+
+
 > **最新续作定位（第17编跨编/资源/当前包检查）**：2026-10-21，Goal active，父356fa3c6。三综合资源指南与统一资源页核对，修Lab122漏列LoRA权重4A、补Lab121四卡Linux/NCCL及PowerShell/Bash条件；三项目与资源页双向related。见research/reading/part17-crosslinks-resources-v1.md、research/part17-crosslinks-resources-acceptance-v1.json。
 >
 > **当前包与检查**：Lab121v3 239成员、Lab122v2 538、Lab124v2 37，仅文档/清单各3/3/4成员改变；旧ZIP及全部科学程序/数据/权重/结果不变，Lab124九源七伴随锁原字节保留并提示历史漏项。当前10包2984成员许可/来源文件及SHA核回。10Markdown132公式35本地目标、273目录关系、四实际资源计算器对照和三互链通过；Bash/PowerShell只语法，不执行训练。无本批build/browser/HTTP/新模型或GPU。
