@@ -805,3 +805,6 @@ $$
 
 
 继续到[GLM-V带读](/zh-cn/papers/glmv)区分奖励验证、筛样与跨域证据，再用[Lab130](/zh-cn/labs/glmv-curriculum-sampling)检查有效组预算和领域占比。
+
+
+沿[MiniMax‑M1专题](/zh-cn/models/minimax-m1)与[CISPO带读](/zh-cn/papers/minimax-m1-cispo)继续检查概率比、停止梯度与题组分母，再用[Lab137](/zh-cn/labs/cispo-weights)核对实际梯度和恢复。

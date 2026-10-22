@@ -47,4 +47,6 @@ outline: false
 
 [MiniMax‑01](./minimax01)把线性状态、softmax历史缓存与视觉位置预算放在一起，分清长窗口与找对答案。
 
+[MiniMax‑M1](./minimax-m1)接续线性状态模型，解释长回答强化学习中的权重、长度与精度。
+
 <ContentDirectory kind="model" />

@@ -33,4 +33,6 @@ outline: false
 
 [MiniMax‑01带读](./minimax01)从三步状态、分块与信息丢失反例，读到长上下文训练与评测分母。
 
+[MiniMax‑M1/CISPO带读](./minimax-m1-cispo)用一个概率比区分停止梯度、裁剪与长度分母。
+
 <ContentDirectory kind="paper" />

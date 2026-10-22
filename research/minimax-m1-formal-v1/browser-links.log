@@ -1,0 +1,16 @@
+### Result
+{"passed":true,"steps":[{"from":"http://127.0.0.1:4200/llm-from-zero/zh-cn/papers/minimax-m1-cispo","label":"配套专题","to":"http://127.0.0.1:4200/llm-from-zero/zh-cn/models/minimax-m1"},{"from":"http://127.0.0.1:4200/llm-from-zero/zh-cn/models/minimax-m1","label":"CISPO带读","to":"http://127.0.0.1:4200/llm-from-zero/zh-cn/papers/minimax-m1-cispo"},{"from":"http://127.0.0.1:4200/llm-from-zero/zh-cn/papers/minimax-m1-cispo","label":"Lab137","to":"http://127.0.0.1:4200/llm-from-zero/zh-cn/labs/cispo-weights"}]}
+### Ran Playwright code
+```js
+await (async page => {
+ const steps=[];
+ for(const [name,suffix]of [['配套专题','/models/minimax-m1'],['CISPO带读','/papers/minimax-m1-cispo'],['Lab137','/labs/cispo-weights']]){
+  const from=page.url();await page.locator('.vp-doc').getByRole('link',{name,exact:true}).click();await page.waitForFunction(s=>location.pathname.endsWith(s),suffix);await page.locator('.vp-doc h1').waitFor({state:'visible'});steps.push({from,label:name,to:page.url()});
+ }
+ page.__mmAudit.crosslinks=steps;return {passed:true,steps};
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4200/llm-from-zero/zh-cn/labs/cispo-weights
+- Page Title: Lab137：截住权重，怎样保留学习信号？ | 零基础入门大模型

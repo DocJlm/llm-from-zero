@@ -61,4 +61,6 @@ outline: false
 
 [Lab136：线性状态与历史回答](./lightning-state)提供精确分数、严格响应关联和CPU至多GPU训练设计。
 
+[Lab137：截住权重](./cispo-weights)提供数据生成、奖励合同、四目标小模型检查和完整训练设计。
+
 <ContentDirectory kind="lab" />

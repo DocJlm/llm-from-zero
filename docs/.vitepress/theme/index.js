@@ -11,6 +11,8 @@ import ActionCreditLab from './components/ActionCreditLab.vue'
 import MhcMixingLab from './components/MhcMixingLab.vue'
 import LightningStateLab from './components/LightningStateLab.vue'
 import MiniMaxImageBudget from './components/MiniMaxImageBudget.vue'
+import CispoWeightLab from './components/CispoWeightLab.vue'
+import ResponseLengthLab from './components/ResponseLengthLab.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -64,6 +66,8 @@ export default {
     app.component('MhcMixingLab', MhcMixingLab)
     app.component('LightningStateLab', LightningStateLab)
     app.component('MiniMaxImageBudget', MiniMaxImageBudget)
+    app.component('CispoWeightLab', CispoWeightLab)
+    app.component('ResponseLengthLab', ResponseLengthLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)
