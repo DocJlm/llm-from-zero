@@ -3688,3 +3688,16 @@ glm45formal关闭，预览PTY86721 Ctrl-C终态退出1，4198无监听，无待p
 768任务键/六设置三种子18run、147456 RL轨迹/3538944新动作token上限全设计，critic额外批复用预热数据；生成器/训练器未实现。正式288内容+7导航不变，下一mHC/Flash链路/IndexPool133及SAO134和GLM53正式集成。其余全家族、多模态、Datawhale和总验收保留。
 
 无浏览器/预览或待poll；首LF/历史12558B尾/日志前缀保护，B音频确认沿用，持续私有备份。详reading/sao-primary-v1.md与sao-primary-acceptance-v1.json。Goal active。
+
+
+## 2026-10-22 mHC v2全文、矩阵边界与Lab135
+
+父8ac11cff。19页文字/14页实际PNG，8图5表20式44参考条目；19页渲染全终态0。3来源HEAD复核200/83缓存ignored，原PDF nonexclusive许可不再分发。旧抽取950代理码元仅合并466对，18落单显式标记并回看像素，不猜公式；失败获取/恢复过程保留。
+
+带读候选8节6答案5公式，Lab135标准库两成功运行各1134向量/196乘积/100有限归一化/4差分组件，同SHA；2CLI拒绝及每run6函数拒绝。固定DS收缩、均值与信息损失、20轮列误差0.0243902、动态Jacobian范数5、整数重算与I/O元素量分别解释，不冒充训练或硬件测量。
+
+Flash固定源码两类12上游/12独立前向、24次autograd.grad、48对梯度张量通过；最大前向差2.98e-7/梯度差9.54e-7。0完整模型/分词/真实权重/decoder/cache/优化器/GPU/费用/新依赖/新代理，明确本批有有限上游执行和反向。GLM53候选补mHC来源与理论边界，原字节存before。
+
+65536任务键、六设置三种子18run/1843200训练token均设计未执行，验证与测试预算另列。五文档16本地文件链接/5严格KaTeX通过，非浏览器/全站验收；正式288内容+7导航不变。继续Flash配置/缓存/视觉、IndexPool133及SAO134/mHC135/GLM53正式集成，全家族/多模态/Datawhale与整书验收继续。
+
+无待poll/预览；HANDOFF首LF与历史尾、日志前缀、inbox非GLM对象保护。B听核确认沿用，持续私有备份。详reading/mhc-primary-v1.md、mhc-primary-acceptance-v1.json。Goal active。
