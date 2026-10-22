@@ -45,4 +45,6 @@ outline: false
 
 [GLM 5.1到5.2](./glm51-glm52)把长任务预算、跨层索引和MTP加速接在一起。
 
+[MiniMax‑01](./minimax01)把线性状态、softmax历史缓存与视觉位置预算放在一起，分清长窗口与找对答案。
+
 <ContentDirectory kind="model" />

@@ -1,0 +1,13 @@
+### Result
+{"started":"2026-10-22T20:48:24.630Z"}
+### Ran Playwright code
+```js
+await (async page => {
+ page.__mmAudit={started:new Date().toISOString(),errors:[],console:[],failedRequests:[]}
+ page.on('pageerror',e=>page.__mmAudit.errors.push(String(e)))
+ page.on('console',m=>{if(['error','warning'].includes(m.type()))page.__mmAudit.console.push({type:m.type(),text:m.text()})})
+ page.on('requestfailed',r=>page.__mmAudit.failedRequests.push({url:r.url(),failure:r.failure()}))
+ return {started:page.__mmAudit.started}
+}
+)(page);
+```

@@ -385,3 +385,6 @@ python -X utf8 labs/44-latent-hybrid/verify_saved.py labs/44-latent-hybrid/runs/
 两层共 $10+3=13$ 个每序列槽，故为 $2\times13\times(2+2)\times2=208$ 字节。若局部层也分配整长缓存，则为 $2\times20\times4\times2=320$ 字节。它们是给定形状与精度的条件预算，不是本章 float64 实验的测量值，也不包括权重、优化器或 attention 中间量。换精度不改变结构可达性，但会改变数值误差与实现支持条件。
 
 </details>
+
+
+沿[MiniMax‑01专题](/zh-cn/models/minimax01)看70个线性层与10个softmax层怎样组合，再用[原报告带读](/zh-cn/papers/minimax01)和[Lab136](/zh-cn/labs/lightning-state)核对状态、分块与历史回答。

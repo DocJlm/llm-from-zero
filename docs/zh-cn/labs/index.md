@@ -59,4 +59,6 @@ outline: false
 
 [Lab132：草稿被拒绝之后](./bebop-rejection)精确枚举输出分布，核对梯度与额外token的位置。
 
+[Lab136：线性状态与历史回答](./lightning-state)提供精确分数、严格响应关联和CPU至多GPU训练设计。
+
 <ContentDirectory kind="lab" />

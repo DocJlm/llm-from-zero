@@ -9,6 +9,8 @@ import './branch-labs.css'
 import IndexPoolLab from './components/IndexPoolLab.vue'
 import ActionCreditLab from './components/ActionCreditLab.vue'
 import MhcMixingLab from './components/MhcMixingLab.vue'
+import LightningStateLab from './components/LightningStateLab.vue'
+import MiniMaxImageBudget from './components/MiniMaxImageBudget.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -60,6 +62,8 @@ export default {
     app.component('IndexPoolLab', IndexPoolLab)
     app.component('ActionCreditLab', ActionCreditLab)
     app.component('MhcMixingLab', MhcMixingLab)
+    app.component('LightningStateLab', LightningStateLab)
+    app.component('MiniMaxImageBudget', MiniMaxImageBudget)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)

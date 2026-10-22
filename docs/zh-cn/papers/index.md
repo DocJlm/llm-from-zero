@@ -31,4 +31,6 @@ outline: false
 
 [Bebop带读](./bebop)从残差校正检查接受率目标、条件前缀与熵的适用边界。
 
+[MiniMax‑01带读](./minimax01)从三步状态、分块与信息丢失反例，读到长上下文训练与评测分母。
+
 <ContentDirectory kind="paper" />
