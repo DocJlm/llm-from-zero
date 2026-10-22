@@ -1,0 +1,171 @@
+{
+  "status": "data_tiny_model_and_loss_core_implemented_full_training_pipeline_not_implemented",
+  "worlds": {
+    "a_min": 0,
+    "b_max": 99,
+    "canonical": "0 <= a <= b <= 99",
+    "count": 5050,
+    "split_order": "sort by SHA256 UTF8 m1-world-v1:137:{a:02d}:{b:02d}",
+    "SFT": 1010,
+    "RL": 3030,
+    "validation": 505,
+    "test": 505
+  },
+  "vocabulary": [
+    "PAD",
+    "BOS",
+    "EOS",
+    "Q",
+    "+",
+    "=",
+    "ANS",
+    "RECHECK",
+    "WORK",
+    "SEP",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "model": {
+    "layers": 2,
+    "width": 128,
+    "heads": 4,
+    "head_dim": 32,
+    "FFN_width": 512,
+    "FFN": "two matrices ReLU",
+    "norms_per_layer": 2,
+    "final_norm": true,
+    "bias": false,
+    "tied_embeddings": false,
+    "dropout": 0,
+    "position": "RoPE without learned position table",
+    "dtype": "float32",
+    "RMS_epsilon": 1e-05,
+    "RoPE_base": 10000
+  },
+  "seeds": [
+    137,
+    138,
+    139
+  ],
+  "methods": [
+    "ppo_group_sample_mean",
+    "ppo_group_token_mean",
+    "cispo_group_sample_mean",
+    "cispo_group_token_mean"
+  ],
+  "loss": {
+    "ppo_low": 0.8,
+    "ppo_high": 1.2,
+    "cispo_low": 0,
+    "cispo_high": 1.2,
+    "KL": 0,
+    "advantage": "group population std; zero std group rejected before update",
+    "outer_mean": "mean over complete question groups",
+    "old_logprob": "frozen raw model distribution; not top-p renormalized; actual sampling distribution logged separately"
+  },
+  "SFT": {
+    "updates": 1000,
+    "batch": 64,
+    "learning_rate": 0.0003,
+    "warmup": 100,
+    "schedule": "cosine to zero",
+    "templates_per_world": 2
+  },
+  "RL": {
+    "accepted_rollout_batches": 600,
+    "groups_per_rollout": 16,
+    "responses_per_group": 8,
+    "max_attempted_groups_per_rollout": 64,
+    "groups_per_update": 8,
+    "epochs_per_rollout": 8,
+    "learning_rate": 1e-05,
+    "temperature": 1,
+    "top_p": 0.95,
+    "diagnostic_top_p": 1,
+    "prompt_tokens": 8,
+    "length_stages": [
+      {
+        "batches": 200,
+        "max_response": 16
+      },
+      {
+        "batches": 200,
+        "max_response": 24
+      },
+      {
+        "batches": 200,
+        "max_response": 32
+      }
+    ]
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "gradient_norm_limit": 1
+  },
+  "evaluation": {
+    "every_rollouts": 50,
+    "include_step_zero": true,
+    "validation_responses_per_world": 4,
+    "test_responses_per_world": 16,
+    "max_response": 32,
+    "selection": [
+      "highest validation correctness",
+      "lowest truncation rate",
+      "shortest mean response",
+      "earliest checkpoint"
+    ]
+  },
+  "distributed": [
+    {
+      "world_size": 1,
+      "device": "CPU",
+      "micro_groups_per_rank": 1,
+      "accumulation": 8
+    },
+    {
+      "world_size": 1,
+      "device": "GPU",
+      "micro_groups_per_rank": 2,
+      "accumulation": 4
+    },
+    {
+      "world_size": 2,
+      "device": "GPU",
+      "micro_groups_per_rank": 2,
+      "accumulation": 2
+    },
+    {
+      "world_size": 4,
+      "device": "GPU",
+      "micro_groups_per_rank": 1,
+      "accumulation": 2
+    },
+    {
+      "world_size": 8,
+      "device": "GPU",
+      "micro_groups_per_rank": 1,
+      "accumulation": 1
+    }
+  ],
+  "implementation_scope": {
+    "data": true,
+    "tiny_decoder_and_four_losses": true,
+    "fixed_synthetic_batch_checkpoint_diagnostic": true,
+    "online_sampler_SFT_RL_trainer": false,
+    "full_training_checkpoint_and_DDP_entry": false
+  }
+}

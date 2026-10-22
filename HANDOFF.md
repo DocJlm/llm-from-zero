@@ -1,6 +1,18 @@
 # 《零基础入门大模型》换机交接
 
 
+> **最新续作定位（Lab137便携练习）**：2026-10-23，Goal active，父33886d99。新增labs/137-cispo-weights：算术、5050世界/2020教师数据、奖励/停止合同、398976参数普通注意力核心和四损失/恢复诊断、完整CPU至8GPU训练设计/25成员ZIP。README及更新两候选各8节6答案/4公式23本地链接，正式仍297+7。详research/reading/cispo-lab-v1.md及cispo-lab-acceptance-v1.json。
+>
+> **实际运行**：算术/预算/导出各2次；数据检查3次，各2020教师/9奖励/13拒绝，额外3个改自报SHA的损坏包仍拒绝。模型v1 19前向196反向3更新、v2及解包各20/197/3，合59/590/9诊断调用；各分支最多连续2步，不是9run。最终180标量梯度/四目标19参数张量、填充/因果/题组累加、固定batch模型/Adam/RNG恢复通过。0在线策略回答/完整SFT-RL/GPU/DDP/费用/新依赖/代理。
+>
+> **最终包与边界**：research/cispo-lab-v1/lab137-cispo-weights-v2.zip，324900B/25成员，SHA2fde87c3dceaf9d4346aa4b3fa214268da8ae198bf37d6bd618e920273247ff7。真实外部中文空格目录解包，README五命令退出0、输出同参考；9CLI拒绝无写。包无上游/依赖/预训练权重/随机检查点。生成器/模型/损失已实现，在线采样/完整训练循环/采样恢复/DDP入口仍设计，不冒称12计划run已执行。v2仅修README命令数标题与manifest，代码/命令/数据同已执行v1，继承范围明确。
+>
+> **直接下一步**：用research/cispo-lab-v1新版model-candidate.md、paper-candidate.md与Lab137，接M1模型/CISPO带读/实验正式页、两类交互、下载导航与浏览器验收。后续所有MiniMax版本、多模态、其他家族/Datawhale/整书公开范围保留；B音频沿确认。
+>
+> **收尾**：旧251+113上游缓存未改，唯一新外部资料是PyTorch2.9.1CPU安装段；全部命令终态，无浏览器/预览/代理待poll，两个外部temp已清。首LF/历史12558B尾/日志前缀/非MiniMax对象保护，持续私有commit/push，不提前公开/启Pages/标complete。
+>
+
+
 > **最新续作定位（MiniMax‑M1/CISPO原文）**：2026-10-23，Goal active，父d2b17eb4。2506.13585v1的22页文本/8页PNG、4图2表7式/85书目，另1GitHub图已读；34文件范围账（含重复映射/6翻译未读），三英文指南全文含代码。两候选各8节6答案/4显示式、完整CPU至8GPU训练设计已写。正式仍297+7。详research/reading/minimax-m1-primary-v1.md及minimax-m1-primary-acceptance-v1.json。
 >
 > **固定与边界**：GitHub2abb4f45、HF40k2d1d1c2/80k8d1494b；1701行M1远程模型只改名便同已读Text01，不冒称重读/运行M1权重。无公开CISPO训练器；80K后期联合归一化/阈值未完整公开。17指标13升3降1平，SWE486分母，Claude预算32K/64K差异保留；图2半步数不是半时长。vLLM PR19592三hunk/采用源码已读，未跑后端。5Python示例AST4过1缺逗号失败。

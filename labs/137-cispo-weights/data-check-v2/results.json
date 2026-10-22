@@ -1,0 +1,250 @@
+{
+  "passed": true,
+  "worlds": 5050,
+  "order_variants_checked": 10100,
+  "synthetic_teacher_responses_checked": 2020,
+  "split_counts": {
+    "SFT": 1010,
+    "RL": 3030,
+    "validation": 505,
+    "test": 505
+  },
+  "reward_controls": [
+    {
+      "words": [
+        "ANS",
+        "1",
+        "5",
+        "EOS"
+      ],
+      "stop_reason": "eos",
+      "max_response": 32,
+      "result": {
+        "reward": 1.0,
+        "correct": true,
+        "reason": "correct",
+        "parsed_answer": 15,
+        "response_tokens": 4
+      }
+    },
+    {
+      "words": [
+        "ANS",
+        "1",
+        "6",
+        "EOS"
+      ],
+      "stop_reason": "eos",
+      "max_response": 32,
+      "result": {
+        "reward": 0.0,
+        "correct": false,
+        "reason": "wrong_answer",
+        "parsed_answer": 16,
+        "response_tokens": 4
+      }
+    },
+    {
+      "words": [
+        "ANS",
+        "0",
+        "1",
+        "5",
+        "EOS"
+      ],
+      "stop_reason": "eos",
+      "max_response": 32,
+      "result": {
+        "reward": 0.0,
+        "correct": false,
+        "reason": "invalid_format",
+        "parsed_answer": null,
+        "response_tokens": 5
+      }
+    },
+    {
+      "words": [
+        "ANS",
+        "EOS"
+      ],
+      "stop_reason": "eos",
+      "max_response": 32,
+      "result": {
+        "reward": 0.0,
+        "correct": false,
+        "reason": "invalid_format",
+        "parsed_answer": null,
+        "response_tokens": 2
+      }
+    },
+    {
+      "words": [
+        "ANS",
+        "ANS",
+        "1",
+        "5",
+        "EOS"
+      ],
+      "stop_reason": "eos",
+      "max_response": 32,
+      "result": {
+        "reward": 0.0,
+        "correct": false,
+        "reason": "invalid_format",
+        "parsed_answer": null,
+        "response_tokens": 5
+      }
+    },
+    {
+      "words": [
+        "PAD",
+        "ANS",
+        "1",
+        "5",
+        "EOS"
+      ],
+      "stop_reason": "eos",
+      "max_response": 32,
+      "result": {
+        "reward": 0.0,
+        "correct": false,
+        "reason": "invalid_format",
+        "parsed_answer": null,
+        "response_tokens": 5
+      }
+    },
+    {
+      "words": [
+        "WORK",
+        "3",
+        "+",
+        "1",
+        "2",
+        "=",
+        "1",
+        "5",
+        "SEP",
+        "ANS",
+        "1",
+        "5",
+        "EOS"
+      ],
+      "stop_reason": "eos",
+      "max_response": 32,
+      "result": {
+        "reward": 1.0,
+        "correct": true,
+        "reason": "correct",
+        "parsed_answer": 15,
+        "response_tokens": 13
+      }
+    },
+    {
+      "words": [
+        "WORK",
+        "WORK",
+        "WORK",
+        "WORK",
+        "WORK",
+        "WORK",
+        "WORK",
+        "WORK",
+        "WORK",
+        "WORK",
+        "WORK",
+        "WORK",
+        "WORK",
+        "WORK",
+        "WORK",
+        "WORK"
+      ],
+      "stop_reason": "length",
+      "max_response": 16,
+      "result": {
+        "reward": -0.2,
+        "correct": false,
+        "reason": "length_truncation",
+        "response_tokens": 16
+      }
+    },
+    {
+      "words": [
+        "ANS",
+        "1",
+        "5",
+        "EOS"
+      ],
+      "stop_reason": "eos",
+      "max_response": 4,
+      "result": {
+        "reward": 1.0,
+        "correct": true,
+        "reason": "correct",
+        "parsed_answer": 15,
+        "response_tokens": 4
+      }
+    }
+  ],
+  "contract_rejections": [
+    {
+      "case": "empty",
+      "error": "invalid token IDs"
+    },
+    {
+      "case": "bad_id",
+      "error": "invalid token IDs"
+    },
+    {
+      "case": "boolean_id",
+      "error": "invalid token IDs"
+    },
+    {
+      "case": "short_length_capture",
+      "error": "length stop contradicts capture"
+    },
+    {
+      "case": "EOS_as_length",
+      "error": "length stop contradicts capture"
+    },
+    {
+      "case": "extra_after_EOS",
+      "error": "EOS stop contradicts capture"
+    },
+    {
+      "case": "missing_EOS",
+      "error": "EOS stop contradicts capture"
+    },
+    {
+      "case": "unknown_stop",
+      "error": "EOS stop contradicts capture"
+    },
+    {
+      "case": "over_cap",
+      "error": "response exceeds declared cap"
+    },
+    {
+      "case": "bad_advantage_group",
+      "input": "[1, 1]",
+      "error": "zero variance group must be rejected/resampled"
+    },
+    {
+      "case": "bad_advantage_group",
+      "input": "[0, 0]",
+      "error": "zero variance group must be rejected/resampled"
+    },
+    {
+      "case": "bad_advantage_group",
+      "input": "[1]",
+      "error": "at least two responses per group"
+    },
+    {
+      "case": "bad_advantage_group",
+      "input": "[nan, 0]",
+      "error": "finite numeric rewards required"
+    }
+  ],
+  "model_generated_responses": 0,
+  "data_manifest_sha256": "4a3dc796b7d5f15de5a8426541ab417ff57c7d7243780f3e63d5e7e0ce6165a7",
+  "script_sha256": "8ea8360ec50826a1f81a8219153d9e0c768d1203f0012bb82e61061af19161fe",
+  "task_data_sha256": "ebfd1c59d96bd3c8c0635b10bd3999e2300c9f946c3303c03c8c8e72707e41e9"
+}
