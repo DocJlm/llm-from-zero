@@ -6,6 +6,8 @@ import 'viewerjs/dist/viewer.css'
 import './upstream.css'
 import './style.css'
 import Layout from './Layout.vue'
+import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
+import IndexReuseLab from './components/IndexReuseLab.vue'
 import Glm5AsyncLab from './components/Glm5AsyncLab.vue'
 import GlmvCurriculumLab from './components/GlmvCurriculumLab.vue'
 import Glm45RewardLab from './components/Glm45RewardLab.vue'
@@ -91,6 +93,8 @@ export default {
     app.component('ResearchReportingLab', defineAsyncComponent(() => import('./components/ResearchReportingLab.vue')))
     app.component('TinyStoriesLab', defineAsyncComponent(() => import('./components/TinyStoriesLab.vue')))
     app.component('GlmInfillingLab', defineAsyncComponent(() => import('./components/GlmInfillingLab.vue')))
+    app.component('RejectionSamplingLab', RejectionSamplingLab)
+    app.component('IndexReuseLab', IndexReuseLab)
     app.component('Glm5AsyncLab', Glm5AsyncLab)
     app.component('GlmvCurriculumLab', GlmvCurriculumLab)
     app.component('Glm45RewardLab', Glm45RewardLab)

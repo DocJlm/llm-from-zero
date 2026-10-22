@@ -15,6 +15,9 @@ prerequisites:
     title: PPO究竟截断了什么：旧回答、概率比与裁剪
     link: /zh-cn/course/11-reinforcement/ppo-clipping
 related:
+  - model-glm51-glm52
+  - paper-bebop
+  - lab-bebop-rejection
   - paper-glm5
   - lab-glm5-async-credit
   - model-glm45
@@ -132,3 +135,5 @@ Agent裁判能点击和观察页面，仍需核对裁判误判。报告给出130
 
 没有。能启动、逐项检查通过、整项任务全通过是三个条件，应分别报告样本集合、分母和结果。
 </details>
+
+沿着[GLM 5.1到5.2](/zh-cn/models/glm51-glm52)继续看长任务、IndexCache与MTP的后续变化。

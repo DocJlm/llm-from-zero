@@ -1,5 +1,16 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（GLM5.1/5.2、Bebop正式批与IndexCache）**：2026-10-22，Goal active，父9e4ddc3d。三正式页、两组件三模式/五实例、Lab132便携包完成本批有界验收。现180课程/26模型/38带读/43实验/1资源=288内容+7导航。见research/reading/glm-next-formal-v1.md与glm-next-formal-acceptance-v1.json。
+>
+> **阅读与实证**：IndexCache18页文字/13页PNG、4编号图2额外图5表1算法读完；原Bebop/两博客/32文件与Datawhale旧读态不重复计。新增CPU共243反向/193向量更新/720FD，0语言模型/随机rollout/GPU/费用/依赖/代理；12run/28704768节点仍设计。
+>
+> **网页与包**：287测试，两build终态0；最终30状态532数值108条件、12答案4公式、字号/5000px书签/收藏/键盘/3搜索及第6节落点通过。40最终图实看、排除错位首图1张，有效39。21成员120839B包/九HTTP资产/真实下载同SHA bf1505a08785825dc7eac5b22d2910353326a2ce854e1a6360127e8fc29c1489，原Lab132五文件未变，仓库外1成功2拒绝。
+>
+> **直接下一步**：GLM5.3/Flash、5.1视频/15未映射图、其他全家族/多模态/全体Datawhale正文Notebook练习媒体与全书覆盖/性能/许可/上线验收继续，不缩减范围。B完整听核沿确认。IndexCache采集manifest保留当时not_read，最终读态以阅读台账为准。
+>
+> **收尾**：glmnextformal已关，预览停止4198无监听，无构建/CPU/浏览器待poll；首LF/历史尾12558B/日志前缀保留。持续私有commit/push，首版完整前不公开、不启Pages、不标complete。
+>
+
 
 > **最新续作定位（GLM5.1/5.2、Bebop与Lab132研究批）**：2026-10-22，Goal active，父78d43645。本批Bebop30页/26原页PNG+图10局部、两官方博客完整可见正文/12可用图态、32文件或区段按范围登记；两候选稿各8节6答案，Lab132落盘。正式仍285内容+7导航，未新增正式网页。见research/reading/glm-next-primary-v1.md及glm-next-primary-acceptance-v1.json。
 >

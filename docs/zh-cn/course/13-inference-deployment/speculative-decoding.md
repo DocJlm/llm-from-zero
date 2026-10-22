@@ -16,6 +16,9 @@ prerequisites:
     title: 从 logits 到一句话：每一步怎样选下一个 token
     link: /zh-cn/course/05-text-language/sampling
 related:
+  - model-glm51-glm52
+  - paper-bebop
+  - lab-bebop-rejection
   - course-inference-local-deployment
   - course-multi-token-prediction
   - course-inference-serving-schedule
@@ -534,3 +537,5 @@ B已经从接受分支得到 $1/3$，又从拒绝分支得到 $(5/12)(1/3)=5/36$
 [Chen等，2302.01318v1](https://arxiv.org/abs/2302.01318v1)更集中讨论分布式大模型的实际执行。§Conditional Scoring解释小段并行验证为何可能接近单步耗时，补充定理证明相同的接受与修正原则。读它时先把目标q、草稿p换成本章记号；写代码用固定本轮起点和接受计数，避免循环索引与被更新的总长度混在一起。
 
 一篇论文里的多次target evaluation可以描述不同条件位置，不等于真实后端串行跑了多次完整提示；表里的平均token时间也不能直接叫TTFT。把公式所说的随机变量、程序所做的调用和计时范围逐一对上，才知道这份加速结论适用于哪里。
+
+在[Bebop带读](/zh-cn/papers/bebop)中继续检查接受率训练目标，用[Lab132](/zh-cn/labs/bebop-rejection)验证完整条件树和额外token位置。

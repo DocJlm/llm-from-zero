@@ -57,4 +57,6 @@ outline: false
 
 [Lab131：同样的权重数值，为什么会反向更新](./glm5-async-credit)可复算五种目标，并检查轨迹编号与分母。
 
+[Lab132：草稿被拒绝之后](./bebop-rejection)精确枚举输出分布，核对梯度与额外token的位置。
+
 <ContentDirectory kind="lab" />

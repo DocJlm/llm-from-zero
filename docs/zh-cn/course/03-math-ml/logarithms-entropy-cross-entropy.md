@@ -10,6 +10,9 @@ prerequisites:
     title: 随机变量与分布：平均多少，又会波动多少
     link: ./random-variables-and-distributions
 related:
+  - model-glm51-glm52
+  - paper-bebop
+  - lab-bebop-rejection
   - course-probability-from-counts
   - course-model-parameters-training
 goals:
@@ -424,3 +427,5 @@ $-\log_2(1/8)=3$ bit。换成自然对数，得到 $3\ln2\approx2.079442$ nat。
 </details>
 
 现在已经能把“概率预测得怎么样”写成一个数。这个数还只是检查结果；要让参数根据它改善，需要把参数、预测和损失连成一条计算链，再研究改变参数时损失怎样变化。
+
+[Bebop带读](/zh-cn/papers/bebop)给出熵与最大概率同时增加的三分类反例，再用[Lab132](/zh-cn/labs/bebop-rejection)区分梯度界与训练效果。

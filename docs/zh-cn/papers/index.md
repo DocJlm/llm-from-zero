@@ -29,4 +29,6 @@ outline: false
 
 [GLM-5带读](./glm5)比较重要性权重是否求导，拆开硬mask、PPO和CISPO。
 
+[Bebop带读](./bebop)从残差校正检查接受率目标、条件前缀与熵的适用边界。
+
 <ContentDirectory kind="paper" />

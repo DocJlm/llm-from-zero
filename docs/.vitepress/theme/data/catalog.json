@@ -3835,6 +3835,9 @@
       }
     ],
     "related": [
+      "model-glm51-glm52",
+      "paper-bebop",
+      "lab-bebop-rejection",
       "paper-glm5",
       "lab-glm5-async-credit",
       "model-glm45",
@@ -3998,6 +4001,62 @@
     ],
     "slug": "papers/code-llama",
     "link": "/zh-cn/papers/code-llama"
+  },
+  {
+    "id": "model-glm51-glm52",
+    "title": "GLM 5.1到5.2：多给时间之后，还要解决什么？",
+    "description": "区分长任务预算、跨层索引复用、百万上下文与MTP接受长度，核对实际配置和评测分母。",
+    "kind": "model",
+    "part": "开放权重模型的现代演进",
+    "order": 126,
+    "family": "GLM",
+    "sourceChecked": "2026-10-22",
+    "versions": [
+      "GLM-5.1",
+      "GLM-5.2"
+    ],
+    "prerequisites": [
+      {
+        "id": "course-inference-speculative-decoding",
+        "title": "先让便宜模型猜几步，大模型怎样确认",
+        "link": "/zh-cn/course/13-inference-deployment/speculative-decoding"
+      }
+    ],
+    "related": [
+      "paper-bebop",
+      "lab-bebop-rejection",
+      "model-glm5",
+      "course-multi-token-prediction"
+    ],
+    "sources": [
+      {
+        "title": "GLM-5.1官方发布文章",
+        "url": "https://z.ai/blog/glm-5.1",
+        "version": "2026-04-07，完整可见正文与指定图态；视频未完整观看"
+      },
+      {
+        "title": "GLM-5.2官方发布文章",
+        "url": "https://z.ai/blog/glm-5.2",
+        "version": "2026-06-16，完整可见正文与六图"
+      },
+      {
+        "title": "Bebop原报告v1",
+        "url": "https://arxiv.org/abs/2606.12370v1",
+        "version": "30页全文，图表与算法核读"
+      },
+      {
+        "title": "IndexCache原报告v1",
+        "url": "https://arxiv.org/abs/2603.12201v1",
+        "version": "18页全文，13页图像覆盖图表与公式"
+      },
+      {
+        "title": "固定SGLang拒绝采样核函数",
+        "url": "https://github.com/sgl-project/sglang/blob/bffef64776ad9003ef93415a76d016952c39a19a/python/sglang/srt/speculative/reject_sampling.py",
+        "version": "核函数与选定调用区段静态读取"
+      }
+    ],
+    "slug": "models/glm51-glm52",
+    "link": "/zh-cn/models/glm51-glm52"
   },
   {
     "id": "lab-unified-multimodal",
@@ -5029,6 +5088,60 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/123-assistant-research/README.md"
   },
   {
+    "id": "paper-bebop",
+    "title": "带读Bebop：把“多接受几个字”写成训练目标",
+    "description": "从分布重叠和残差校正推导接受率，检查条件前缀、TV梯度、熵假设与额外token位置。",
+    "kind": "paper",
+    "part": "训练过程与实验方法",
+    "order": 138,
+    "originalTitle": "Breaking Entropy Bounds: Accelerating RL Training via MTP with Rejection Sampling",
+    "originalUrl": "https://arxiv.org/abs/2606.12370v1",
+    "code": "labs/132-bebop-rejection/README.md",
+    "prerequisites": [
+      {
+        "id": "course-inference-speculative-decoding",
+        "title": "先让便宜模型猜几步，大模型怎样确认",
+        "link": "/zh-cn/course/13-inference-deployment/speculative-decoding"
+      }
+    ],
+    "related": [
+      "model-glm51-glm52",
+      "lab-bebop-rejection",
+      "model-glm5",
+      "course-multi-token-prediction"
+    ],
+    "sources": [
+      {
+        "title": "GLM-5.1官方发布文章",
+        "url": "https://z.ai/blog/glm-5.1",
+        "version": "2026-04-07，完整可见正文与指定图态；视频未完整观看"
+      },
+      {
+        "title": "GLM-5.2官方发布文章",
+        "url": "https://z.ai/blog/glm-5.2",
+        "version": "2026-06-16，完整可见正文与六图"
+      },
+      {
+        "title": "Bebop原报告v1",
+        "url": "https://arxiv.org/abs/2606.12370v1",
+        "version": "30页全文，图表与算法核读"
+      },
+      {
+        "title": "IndexCache原报告v1",
+        "url": "https://arxiv.org/abs/2603.12201v1",
+        "version": "18页全文，13页图像覆盖图表与公式"
+      },
+      {
+        "title": "固定SGLang拒绝采样核函数",
+        "url": "https://github.com/sgl-project/sglang/blob/bffef64776ad9003ef93415a76d016952c39a19a/python/sglang/srt/speculative/reject_sampling.py",
+        "version": "核函数与选定调用区段静态读取"
+      }
+    ],
+    "slug": "papers/bebop",
+    "link": "/zh-cn/papers/bebop",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/132-bebop-rejection/README.md"
+  },
+  {
     "id": "lab-research-reporting",
     "title": "用真实记录修改一份研究报告",
     "description": "核对13句主张的数值、分母和解释，沿文件位置复查结果，并完成数据、模型与系统说明。",
@@ -5399,6 +5512,65 @@
     "slug": "labs/glm5-async-credit",
     "link": "/zh-cn/labs/glm5-async-credit",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/131-glm5-async-credit/README.md"
+  },
+  {
+    "id": "lab-bebop-rejection",
+    "title": "草稿被拒绝之后，怎样保留正确的输出分布？",
+    "description": "精确枚举概率分布和条件树，再用解析梯度、自动求导与有限差分检查TV等目标。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 146,
+    "code": "labs/132-bebop-rejection/README.md",
+    "hardware": "CPU；单GPU与多GPU训练方案另列设计",
+    "goals": [
+      "验证拒绝后的残差校正保持目标分布",
+      "区分条件接受率、草稿数量和输出数量",
+      "检查熵论断、TV梯度与位置差一的边界",
+      "设计有数据划分和预算的CPU至多GPU训练"
+    ],
+    "prerequisites": [
+      {
+        "id": "course-inference-speculative-decoding",
+        "title": "先让便宜模型猜几步，大模型怎样确认",
+        "link": "/zh-cn/course/13-inference-deployment/speculative-decoding"
+      }
+    ],
+    "related": [
+      "model-glm51-glm52",
+      "paper-bebop",
+      "model-glm5",
+      "course-multi-token-prediction"
+    ],
+    "sources": [
+      {
+        "title": "GLM-5.1官方发布文章",
+        "url": "https://z.ai/blog/glm-5.1",
+        "version": "2026-04-07，完整可见正文与指定图态；视频未完整观看"
+      },
+      {
+        "title": "GLM-5.2官方发布文章",
+        "url": "https://z.ai/blog/glm-5.2",
+        "version": "2026-06-16，完整可见正文与六图"
+      },
+      {
+        "title": "Bebop原报告v1",
+        "url": "https://arxiv.org/abs/2606.12370v1",
+        "version": "30页全文，图表与算法核读"
+      },
+      {
+        "title": "IndexCache原报告v1",
+        "url": "https://arxiv.org/abs/2603.12201v1",
+        "version": "18页全文，13页图像覆盖图表与公式"
+      },
+      {
+        "title": "固定SGLang拒绝采样核函数",
+        "url": "https://github.com/sgl-project/sglang/blob/bffef64776ad9003ef93415a76d016952c39a19a/python/sglang/srt/speculative/reject_sampling.py",
+        "version": "核函数与选定调用区段静态读取"
+      }
+    ],
+    "slug": "labs/bebop-rejection",
+    "link": "/zh-cn/labs/bebop-rejection",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/132-bebop-rejection/README.md"
   },
   {
     "id": "course-files-paths-terminal",
@@ -6166,6 +6338,9 @@
       }
     ],
     "related": [
+      "model-glm51-glm52",
+      "paper-bebop",
+      "lab-bebop-rejection",
       "course-probability-from-counts",
       "course-model-parameters-training"
     ],
@@ -8463,6 +8638,9 @@
       }
     ],
     "related": [
+      "model-glm51-glm52",
+      "paper-bebop",
+      "lab-bebop-rejection",
       "model-chatglm-glm4",
       "paper-chatglm",
       "lab-chatglm-context-budget",
@@ -11676,6 +11854,9 @@
       }
     ],
     "related": [
+      "model-glm51-glm52",
+      "paper-bebop",
+      "lab-bebop-rejection",
       "course-inference-local-deployment",
       "course-multi-token-prediction",
       "course-inference-serving-schedule",

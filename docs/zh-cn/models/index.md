@@ -43,4 +43,6 @@ outline: false
 
 [GLM-5](./glm5)从长任务的等待、概率与版本记录，连接注意力设计与异步训练。
 
+[GLM 5.1到5.2](./glm51-glm52)把长任务预算、跨层索引和MTP加速接在一起。
+
 <ContentDirectory kind="model" />

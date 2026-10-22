@@ -1,0 +1,9 @@
+### Result
+{"client":569,"scroll":601,"table":601,"cells":[{"text":"层","width":100,"font":"14px","padding":"8.8px 7.2px","white":"nowrap"},{"text":"索引来源","width":100,"font":"14px","padding":"8.8px 7.2px","white":"nowrap"},{"text":"原选位置","width":100,"font":"14px","padding":"8.8px 7.2px","white":"nowrap"},{"text":"实际位置","width":100,"font":"14px","padding":"8.8px 7.2px","white":"nowrap"},{"text":"原局部输出","width":100,"font":"14px","padding":"8.8px 7.2px","white":"nowrap"},{"text":"复用后输出","width":100,"font":"14px","padding":"8.8px 7.2px","white":"nowrap"}]}
+### Ran Playwright code
+```js
+await (async page => { await page.goto('http://127.0.0.1:4198/llm-from-zero/zh-cn/models/glm51-glm52'); await page.setViewportSize({width:1365,height:1000});return await page.locator('.index-scroll').evaluate(el=>({client:el.clientWidth,scroll:el.scrollWidth,table:el.querySelector('table').getBoundingClientRect().width,cells:[...el.querySelectorAll('th')].slice(0,6).map(e=>({text:e.innerText,width:e.getBoundingClientRect().width,font:getComputedStyle(e).fontSize,padding:getComputedStyle(e).padding,white:getComputedStyle(e).whiteSpace}))}));})(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4198/llm-from-zero/zh-cn/models/glm51-glm52
+- Page Title: GLM 5.1到5.2：多给时间之后，还要解决什么？ | 零基础入门大模型

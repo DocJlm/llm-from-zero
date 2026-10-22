@@ -19,6 +19,9 @@ prerequisites:
     title: 换一批材料接着训练
     link: /zh-cn/course/08-data-pretraining/continued-pretraining
 related:
+  - model-glm51-glm52
+  - paper-bebop
+  - lab-bebop-rejection
   - model-chatglm-glm4
   - paper-chatglm
   - lab-chatglm-context-budget
@@ -406,3 +409,5 @@ $\theta_0=10000^0=1$，$\theta_1=10000^{-1/2}=0.01$，角度分别为 10 和 0.1
 不能。`detach()` 保留数值但切断历史计算图，后续查询通过旧 K/V 返回前面输入及投影权重的梯度路径被截断了。若只是推理，这通常不需要保留；若是在做跨块训练等价检查，就会改变梯度。Lab43 特意保留图并比较梯度，同时明确这种做法没有获得推理缓存的训练内存优势。
 
 </details>
+
+[GLM 5.1到5.2](/zh-cn/models/glm51-glm52)用索引复用说明：上下文上限、计算成本和长任务质量需要分别核对。
