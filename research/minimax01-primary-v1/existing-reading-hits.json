@@ -1,0 +1,1079 @@
+[
+  {
+    "record_file": "research/reading/easy-vibe-root-15.jsonl",
+    "line": 1,
+    "raw_row_sha256": "ec173b4414970692f332d5b83e45a8022231c5a6aecad23c0783c2cedbb18b6a",
+    "existing": {
+      "repository": "datawhalechina/easy-vibe",
+      "commit": "130e9b75b28b524e8cc74e615fd9733a4e2b330d",
+      "path": "docs/zh-cn/stage-1/integrating-ai-capabilities/index.md",
+      "status": "full_text_read",
+      "read_scope": "完整Markdown、curl/Python示例、任务状态与提示词；截图未查看，未调用付费API，当前模型ID须另查官方。",
+      "knowledge_points": [
+        "先定义输入输出与任务，再选择模态和服务",
+        "官方最小请求→服务端封装→页面状态",
+        "文本/视觉JSON、音频二进制和异步视频task_id区别"
+      ],
+      "technical_caveats": [
+        "提示词要求JSON不保证schema正确，应使用受支持结构化输出并验证",
+        ".env.local是否加载/忽略依框架和Git配置，服务端代理还需鉴权/限额避免开放转发",
+        "视频示例说这只背包但请求未含参考图参数，不能保持给定商品身份",
+        "Minimax hex输出需要解码保存/播放，不能直接把字符串当音频；Python视觉示例未提取/打印response",
+        "deepseek-v4-flash、Qwen3-VL、Seedream和speech-2.8等只记录此快照所写，未由本轮一手文档核验可用性",
+        "流式块不必等于一个字或token；重试创建长任务前需判断是否已受理；webhook需验证来源和重复事件",
+        "看图材质推断应标不确定，提示词不改变图像缺少的证据"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/foundations-005.jsonl",
+    "line": 3,
+    "raw_row_sha256": "5031d8a9d141e33a5dcb6cda1822281de6028d95fb526edf656d473e41777845",
+    "existing": {
+      "repository": "datawhalechina/math-for-ai",
+      "commit": "8a73d6b3c037981f575b877c77b7c7eda9ea32cc",
+      "path": "docs/ch7/ch7_2.md",
+      "status": "full_text_read",
+      "read_scope": "固定提交 Markdown 全部正文、公式与题目文本已读；图片和外部文献未检查，未逐题完成所有证明/数值复算。",
+      "knowledge_points": [
+        "约束示性函数、Lagrangian、原问题与对偶、minimax弱对偶、对偶函数为仿射函数下确界因而凹、等式乘子无符号限制。"
+      ],
+      "technical_caveats": [
+        "7.22对偶误写min应max；无界域一般应用inf/sup而不是声称极值取得。非凸Lagrangian求导零不代表全局极小，不能直接得到正确对偶函数；对偶凹也不意味计算它或求解总高效。示性函数0/∞需和概率0/1指示函数区分。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/language-batch09e.jsonl",
+    "line": 16,
+    "raw_row_sha256": "69551582c7f13e1198f0a0c216db94f6f49f3dcd7bce5ff52df302152884b65d",
+    "existing": {
+      "repository": "datawhalechina/base-llm",
+      "commit": "b46efecd456cde9b3b0a572d289996dd106a1425",
+      "path": "Extra-chapter/minimax-api-tutorial/readme.md",
+      "status": "full_text_read",
+      "read_scope": "完整正文、四类示例、对照表/练习/引用入口阅读；未调用API，未以外链入口冒充官方文档全文。",
+      "knowledge_points": [
+        "兼容OpenAI SDK的base_url/key/model；单轮、stream delta、多轮history、长文分析与usage。"
+      ],
+      "technical_caveats": [
+        "MiniMax-M3/512K、M2.7/204K、temperature(0,1]均为上游声明，本批未官方核实，发布前要按时间与endpoint核查。",
+        "完全兼容SDK过强，能力/流字段/错误语义需逐项核查；本地不必高显存GPU，CPU/Apple可用；本地不必更低延迟，成本不止购机；云API版本未必固定。",
+        "长文例子实际短摘要，不构成512K能力验证；上下文窗口不等于最大输入，须预留输出/推理预算；长窗仍需检索和质量评测。",
+        "缺timeout/retry/输出上限/usage为空保护/流choice为空/错误处理；长对话无限history；自称仅两处修改还需要model；链接chapter5/14_GPT.md与实际目录需核对。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/language-batch09e.jsonl",
+    "line": 17,
+    "raw_row_sha256": "e3ad4b9738bfb2c6cbd24b203ed94413031f02f96f3936bc4a3d4d3d0e83fe90",
+    "existing": {
+      "repository": "datawhalechina/base-llm",
+      "commit": "b46efecd456cde9b3b0a572d289996dd106a1425",
+      "path": "Extra-chapter/minimax-api-tutorial/code/01_basic_chat.py",
+      "status": "full_text_read",
+      "read_scope": "完整源码含docstring/示例文本/入口阅读，未执行、未发API请求。",
+      "knowledge_points": [
+        "先验证MINIMAX_API_KEY，构造客户端单轮请求并打印usage。"
+      ],
+      "technical_caveats": [
+        "未设max_tokens/超时/错误处理，usage或content可能空；model/date/temperature限制仅上游未核验；无实际调用证据。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/language-batch09e.jsonl",
+    "line": 18,
+    "raw_row_sha256": "868e67b2aa53d12316aa6ef95c44076ff04d5619860304dc1382391f76c261c0",
+    "existing": {
+      "repository": "datawhalechina/base-llm",
+      "commit": "b46efecd456cde9b3b0a572d289996dd106a1425",
+      "path": "Extra-chapter/minimax-api-tutorial/code/02_streaming.py",
+      "status": "full_text_read",
+      "read_scope": "完整源码含docstring/示例文本/入口阅读，未执行、未发API请求。",
+      "knowledge_points": [
+        "stream=True循环delta.content即时print flush。"
+      ],
+      "technical_caveats": [
+        "无choice空数组/usage-only事件保护；遗漏reasoning或tool事件；无finish_reason/断流恢复/关闭stream；模型参数未核实。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/language-batch09e.jsonl",
+    "line": 19,
+    "raw_row_sha256": "c68796f02a877ea8360752f4df98ff66f23846371cfc6cdb5cd159c842897878",
+    "existing": {
+      "repository": "datawhalechina/base-llm",
+      "commit": "b46efecd456cde9b3b0a572d289996dd106a1425",
+      "path": "Extra-chapter/minimax-api-tutorial/code/03_multi_turn.py",
+      "status": "full_text_read",
+      "read_scope": "完整源码含docstring/示例文本/入口阅读，未执行、未发API请求。",
+      "knowledge_points": [
+        "history保存system/user/assistant、quit与空白处理。"
+      ],
+      "technical_caveats": [
+        "history无限增长增加输入成本与窗口风险；API失败在append user后退出，无恢复/裁剪策略；assistant content None未处理；需要版本与usage记录。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/language-batch09e.jsonl",
+    "line": 20,
+    "raw_row_sha256": "31397177cd8db156bb4cc44a49fa7188ee5d8c56698ed674bd330c4ce24350c0",
+    "existing": {
+      "repository": "datawhalechina/base-llm",
+      "commit": "b46efecd456cde9b3b0a572d289996dd106a1425",
+      "path": "Extra-chapter/minimax-api-tutorial/code/04_long_context.py",
+      "status": "full_text_read",
+      "read_scope": "完整源码含docstring/示例文本/入口阅读，未执行、未发API请求。",
+      "knowledge_points": [
+        "可传document或论文摘要/引言样例，要求100字摘要三创新点，打印usage。"
+      ],
+      "technical_caveats": [
+        "约短节选不是512K压力测试；打印最大512K输入混淆总窗口；无token预算/引用定位/截断检查；未验证报告数字与原论文全篇，本篇只提供节选；不得把模拟样例称长窗能力实测。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/language-batch10a.jsonl",
+    "line": 1,
+    "raw_row_sha256": "bb63efd6163024196d14fbbf625260a4c1f28138f0282391ef8b7045b4804892",
+    "existing": {
+      "repository": "datawhalechina/base-llm",
+      "commit": "b46efecd456cde9b3b0a572d289996dd106a1425",
+      "path": "Extra-chapter/minimax-api-tutorial/code/test_minimax_tutorial.py",
+      "status": "full_text_read",
+      "read_scope": "完整源码所有mock/test/helper读取；没有执行。",
+      "knowledge_points": [
+        "MagicMock替代SDK，动态导入四脚本，检查model/temp/message/base_url与缺key。"
+      ],
+      "technical_caveats": [
+        "缺key测试clear environ后导入load_dotenv仍可能读取本地.env，测试不隔离；部分缺key测试未mock客户端存在意外调用风险。",
+        "temperature helper吞所有异常且None跳过断言可假通过；多轮测试只问一轮，MagicMock保存可变messages引用，未验证发送时快照；流测试未验证输出/空choice/断流。",
+        "model名称、长窗口、参数约束都是硬编码预期，不证明服务存在或兼容；未进行网络测试。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/language-batch11o.jsonl",
+    "line": 1,
+    "raw_row_sha256": "c3d0eb65510735aced54838d93abfa0bb370225d0ecdc3a360b8a0ebcec39006",
+    "existing": {
+      "repository": "datawhalechina/diy-llm",
+      "commit": "3afe8d3883167c1417d796f50c24e1f039f34a01",
+      "path": "docs/zh/chapter9/chapter9_Scaling_Laws.md",
+      "status": "full_text_read",
+      "read_scope": "940行全部正文、公式、表格、参考文献，分4段读取；远端图片仅读链接/图注及作者解读，未目视图本体；外链论文未由本条计已读。",
+      "knowledge_points": [
+        "从均值估计的1/n起步解释双对数幂律，再串联数据/模型/计算、batch/LR、Chinchilla三种拟合和训练与推理生命周期成本。",
+        "覆盖数据重复、混配、架构对照、μP、Cerebras-GPT、MiniCPM WSD、DeepSeek LLM、Llama3/Hunyuan/MiniMax。"
+      ],
+      "technical_caveats": [
+        "1/n是负幂幂函数不是通常意义多项式；log-log斜率为-alpha不是1/n^alpha，alpha/sigma符号混用。含不可约常数的总loss对数不严格线性，须区分excess loss。",
+        "二维Lipschitz直方图偏差平方h²、方差1/(nh^d)，平衡率n^(-2/(d+2))；不能从d=2推广为n^(-1/d)，缺光滑性假设，更不能把所有固定神经网叫非参数并由斜率唯一反推内在维度。",
+        "幂律中数据指数增长对应误差指数衰减，非线性下降；模型容量上限不是Bayes不可约误差。数据混合只改截距、4epochs等价新数据/40epochs毫无价值、O O D均有效等均是受条件限制的经验，不是定律。",
+        "重复公式R_D应说明首遍以外重复次数，否则R_D=1已超过一遍数据；“大模型新数据比质量更重要”不由单一数据池实验普遍推出。",
+        "参数量-loss曲线不能直接推出计算效率恒定倍数；embedding查表不代表输出lm_head无计算，N计数必须明确。μP主要宽度迁移，深度/数据/训练时长迁移非自动保证；初始化variance与std的r缩放混用。",
+        "GPT3数据不足应称undertrained而原文括号Over-trained。Chinchilla20比例不是所有任务通用常数；方法3原alpha~0.34/beta~0.28并不双0.35，三种方法有差异。Mistral7B训练token披露需一手核实，不能把~110写定值。",
+        "M=D/N越大模型相对更小不意味着更容易过拟合。L(C,M)用同一个eta只在alpha=beta成立；通用Nopt/Dopt指数为(beta-alpha)/(alpha+beta)，文中复用eta=alpha/2造成混乱。",
+        "Cerebras小调优模型先写10M又40M；MiniCPM192比值应给预算/数据/计数/拟合方法，不可证明“超越Chinchilla”；WSD40N/80N的N是参数关联tokens不自动等于优化步数。",
+        "MiniCPM套壳事件年份、型号与泛化评价应查原始来源；与教学无关叙事可删。参考文献多个链接和正文不符：Kolachina正文P12-1003/末尾C12-1080，Tay/Gulrajani编号不一致，2301.00000及2503.00000形似占位必须核实。",
+        "作者转述Tatsu语句无时间戳/讲义页，图9.28链接缺扩展名；59组图像尚需逐图核查不能以文字解读替代。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/language-batch11p.jsonl",
+    "line": 1,
+    "raw_row_sha256": "f3f451e3593543700a8f5ad85af1cdab1fc92ba61130dd0aec59201ae75000ed",
+    "existing": {
+      "repository": "datawhalechina/diy-llm",
+      "commit": "3afe8d3883167c1417d796f50c24e1f039f34a01",
+      "path": "docs/zh/chapter10/推理.md",
+      "status": "full_text_read",
+      "read_scope": "1188行全部正文、代码块、ASCII图、公式、表格、练习与参考文献，分5段读完；远端图像/动画只读标记图注未逐图观看，外链论文与X帖子未计全文。",
+      "knowledge_points": [
+        "从teacher forcing与生成输入差异，到prefill/decode和KV，再用AI=FLOPs/HBM bytes比较MLP/注意力，连接TTFT/ITL/吞吐与调度。",
+        "包括提示压缩、SSM、线性注意力、LLaDA2.0块扩散、推测与级联解码、DeepSeek MTP与Gemma4草稿结构。"
+      ],
+      "technical_caveats": [
+        "开头“训练算力/推理带宽”的绝对二分与后文prefill矛盾，训练也受内存/通信/优化器瓶颈限制。训练通常直接CE不需“从概率选择token”；并非所有训练都必须生成响应再更新。",
+        "E2E已含TTFT且TTFT含排队，再加排队会重复；ITL样本分布与TPOT=(E2E-TTFT)/(output_tokens-1)要区分。TTFT结尾又从请求进入模型开始口径不一。规模化服务和Cursor行数无确切日期来源不可引用。",
+        "Decode新输入token同时计算Q/K/V，先纳入当前KV再attention，不是仅Q从cache出答案后把未来未前向token的KV追加。Attention输出还需残差/FFN/层和lm_head才是词表logits；KV字节公式应2*B*L*S*Hkv*dh*bytes，原用head数*hidden维度会重复乘。",
+        "NumPy缓存例子不prefill整个prefix，只加入末token；context算完未参与输出，真正生成由manual_logits查表决定；使用argmax却解释成随机采样/未训练矩阵，无法展示KV如何改变预测。",
+        "线性注意力每decode步O(d²)对长度固定，softmax带cache单步O(nd)，原文与总长O(n²d)混淆；训练可parallel scan，前缀累加不代表不能并行训练。ReLU不是无条件softmax近似，非负输入隐藏全零分母风险。L=5代码输出仅4行，偏差不保证逐位置单调下降；KimiK3/KDA与MiniMax版本/7+1层配比需原报告核实。",
+        "MLP HBM公式中间tensor只计写回不计读取，必须明确融合/缓存假设；标准FFN未融合中间至少写+读而非仅一个BTF。AI≈BT要求D,F≫BT非只≫B，prefill长T尤其不能省。",
+        "GQA投影FLOPs应4BTD(D+Dkv)，非人为多乘H后的8BTD²；GQA确实减少KV投影算力。投影bytes漏QKV写入/输出投影输入，称单kernel不准确。",
+        "注意力只算QKV各读一次/输出一次是理想流量下界，prefill FA多个Q块重读KV；GQA理想AI=TS/(T+S*Hkv/H)，prefillT=S时S/(1+Hkv/H)、decode长S时H/Hkv，不是两种情况一概S/2与1。",
+        "“cache变长AI不断下降”与其MHA核心式S/(1+S)实际上递增趋1矛盾；权重/缓存共同占比需分别算，不等于有效batch自动变1。",
+        "视觉prompt压缩应图像编码器非CLIP文本编码器；固定维向量不保证信息无损或固定token数；prompt tuning与逐样本上下文压缩需分开，泛化强弱不能一概而论。",
+        "Mamba是selective SSM不宜笼统叫线性注意力；S5与S4本已离散化，不是首次给S4加离散化。扩散并行不保证显存不受限，语言联合分布可双向建模，生成顺序与因果逻辑不是一回事。",
+        "LLaDA2.0的文档mask与blockmask混为一谈：块扩散通常块内双向、访问前面块，非把全部attention限制单块；“保留少量global”并非必然结构。MDLM/BDLM是生成/训练框架，不只是注意力策略，架构/阶段/评测分数须回报告。",
+        "标准随机推测解码保持目标分布需accept=min(1,p/q)和拒绝后归一化max(p-q,0)，不能只比较token一致或目标置信度；级联改变输出分布没有保证质量不低于大模型，Speculative Cascades也不等于整block全收全拒。",
+        "给定标准MHA+4d FFN每token每层主要FLOPs约24d²+4nd，而16d²+2nd无架构推导；隐藏状态25*128bytes仅一份大小，不能称读写流量。",
+        "DeepSeek MTP把前级hidden与后移的真实token embedding拼接训练，文字只讲隐状态递进漏关键条件输入；推理draft需要真实采样token反馈。Gemma4来源是X帖且新信息，参数/共享KV/候选词表等应官方报告核实。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/language-batch28b.jsonl",
+    "line": 1,
+    "raw_row_sha256": "bb087499a727f62fe3730490e190dddeb1088d612021d9ef1f6821a97113f602",
+    "existing": {
+      "repository": "datawhalechina/diy-llm",
+      "commit": "3afe8d3883167c1417d796f50c24e1f039f34a01",
+      "path": "docs/en/chapter9/chapter9_Scaling_Laws.md",
+      "status": "full_text_read",
+      "read_scope": "72494字符按0:19000、19000:37500、37500:56000、56000:end连续阅读全文，含公式、表格、引文与参考文献。无可执行代码。约59个编号图组仅URL、图注与正文解释已读，未打开图像或所引外部论文。",
+      "knowledge_points": [
+        "小模型实验用于选择数据/参数/计算分配、形状、优化器、学习率和batch；历史线索从Cortes、Banko、Kolachina、Hestness到Kaplan/Chinchilla。",
+        "区分统计样本复杂度最坏情况界与经验幂律；均值估计MSE=方差/n是可计算例子；数据曲线有随机区、幂律区和容量/误差地板。",
+        "联合损失L(N,D)=E+A*N^-alpha+B*D^-beta与C约6ND，IsoFLOP包络、每预算最优run、联合拟合是不同估计方法；20 tokens/parameter对应特定历史训练计算目标。",
+        "数据混合、质量池扩展、重复epoch有效token折损需与新增独立样本区分；最优配比依计算预算与评测分布变化。",
+        "muP宽度超参迁移、临界batch与梯度噪声、WSD保存稳定段并分叉退火，均用于减少昂贵搜索；Cerebras、MiniCPM、DeepSeek、Llama、Hunyuan与MiniMax展示不同验证路线。"
+      ],
+      "technical_caveats": [
+        "直方图回归从二维推广d维的指数错误：在Lipschitz假设下bias平方O(h平方)、variance O(1/(n*h^d))，最优h~n^-1/(d+2)，MSE~n^-2/(d+2)，并非n^-1/d；一般光滑度beta为2beta/(2beta+d)。不能把拟合alpha直接解释为内在维度定理。",
+        "容量近似误差不等于不可约Bayes误差；多数类预测不等于均匀随机猜测。幂律是log-log直线，带地板须先减E；不是普通坐标指数数据换线性误差，也不能凭有限曲线证明普遍严格规律。",
+        "VC界省略置信项/对数/分布假设；历史首次和跨领域物理定律说法需原始来源。数据混合斜率不变、OOD指数不变、广泛数据一定最好均仅有限实验。",
+        "重复4epoch近似新数据、40次无效不是通则；有效数据公式RD应是首遍之后的额外重复数，RD=0时已为UD。指数增益不在40精确为零；数据新颖性与质量不能绝对排序。",
+        "相同FLOPs不等于相同墙钟或费用，通信/带宽/利用率重要；6ND忽略长上下文attention等项。排除embedding参数的拟合约定不表示绑定输出投影没有计算。",
+        "FFN比例1至10、头维64/128、深宽同参差异小等必须限定数据与预算；同参不自动同计算/延迟。muP不是任意深度/数据/优化器都能无条件迁移，标准差sigma与方差文字混淆，输入输出隐藏层缩放各有约定。",
+        "临界batch描述计算步数与梯度噪声，不等于最大硬件吞吐batch或必须采用最大batch。",
+        "Chinchilla三法并非都精确0.5；联合拟合alpha约.34 beta约.28时计算指数约.46/.54。20 tokens/param不是全生命周期推理成本最优。",
+        "将L(C,M)两项都写C^-eta、eta=alpha/2，隐含alpha=beta。一般Nopt=[alpha*A/(beta*B)]^(1/(alpha+beta))*(C/6)^(beta/(alpha+beta))，Dopt=(C/6)/Nopt；N/D中的C指数为(beta-alpha)/(alpha+beta)。原文K、eta定义不完整。",
+        "M=D/N更大意味着相对更小模型，不能据此推断更易过拟合；唯一token与重复token不同。",
+        "WSD里的40N/80N/4N/8N通常为相对参数的token预算，不是optimizer steps；8/80=10%稳定段但8/88约9.09%全程。预算/数据匹配才能比较cosine；不能据图宣称普遍优于其他调度或免调参。",
+        "MiniCPM的batch拟合1.21e9/L^6.24依特定C4 loss和分词单位，192与95.6的数据参数比依预算/拟合目标；Mistral7B约110倍token需要公开数据证据。Stanford/MiniCPM事件日期疑误且与方法无关。",
+        "引用标识不一致：Kolachina正文P12-1003/文末C12-1080；Hashimoto PMLRv139hashimoto21a/arxiv2110.05893；Tay2207.10551/2203.00559；diffusion2305.18619/2305.13048；Abnar MoE的2503.00000疑占位。图9-28无扩展名与重复SuperGLUE引文待查，不可当已核原文。",
+        "推理成本占主导取决生命周期调用量；Cerebras首个使用muP、40M与10M搜索模型的叙述有冲突，DeepSeekLLM不自动等于官方V1命名。Llama/Hunyuan只有IsoFLOP无其他细节的绝对断言与后文两阶段NLL到下游拟合相冲突。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/language-batch30a.jsonl",
+    "line": 1,
+    "raw_row_sha256": "ccf8c72d0f9e3d7fa48ec1b1c7b408ad3c723925f39528c8a7125981a43b16f1",
+    "existing": {
+      "repository": "datawhalechina/diy-llm",
+      "commit": "3afe8d3883167c1417d796f50c24e1f039f34a01",
+      "path": "docs/en/chapter10/chapter10_Inference.md",
+      "status": "full_text_read",
+      "read_scope": "104589字符按0:19000、19000:38500、38500:58000、58000:77000、77000:95000、95000:end完整文字、公式、表格、ASCII流程图、NumPy KV与linearattention示例、练习/参考入口阅读。18幅编号图另开篇图/动画仅路径图注和正文解读，未打开媒体、外部论文/推文/源码。未执行代码。",
+      "knowledge_points": [
+        "区分TTFT、ITL/TPOT、E2E与系统token吞吐；同模型随prompt长度、输出长度、batch、queue与cache不同而有不同成本。",
+        "teacherforcing使用已知前缀可并行所有位置，AR decode仅新token沿层前向，缓存历史KV避免重复token计算；prefill与decode形状不同。",
+        "算术强度为FLOPs/HBMbytes，MLP在权重占主导时约BT；attention读各请求历史KV且queryheads与KVheads决定复用，需独立计算projection和core。",
+        "continuous batching重排请求、prefill/completion长度与KV页管理影响延迟分位数；prompt压缩含hard选择/摘要、softvector与图像文档压缩，均须质量检验。",
+        "SSM用固定尺寸递归状态，linearattention可用prefix矩阵和归一向量；diffusion/BDLM用去噪步骤与块大小换串行深度，结构收益不能只看单次forward。",
+        "draft-target speculative与cascade routing目标不同；DeepSeekMTP是辅助训练目标及draft构件，需与inference接受算法分开。"
+      ],
+      "technical_caveats": [
+        "训练并非都要sample tokens再loss，MLE只计算目标logprob；sampling不可微不等于所有训练不能采样（RL另目标）。mask对角与label shift要一致，图f(x1..xi)的yi对应xi+1，文字说条件到i-1有offbyone。",
+        "训练compute/inferencememory只是常见形状情形，prefill/大batchdecode/communication可计算或通信受限。AR可用exact speculation多token验证，不能无条件称无法任何并行生成；推理成本占主导/日word或code量需来源日期和实际生命周期。",
+        "E2E≈TTFT+(Nout-1)*TPOT，TTFT已包括queuing，原文又加queue重复计数；ITL可有分布/streambuffering差异。",
+        "decode当前输入token也要算新Q/K/V并加入cache后attention，而非只Q；attention输出是hidden非直接vocablogits，需O/FFN/后续层及lm_head。KVbytes=2*L*B*S*Hkv*dh*bytes，不能H乘完整D再重复头数。",
+        "AR输入改动时可保留修改位置以前cache，非都重算；双向/扩散条件不变部分可cache但普通AR缓存公式不直接适用。跨用户/权重/position/cache一致性条件缺少。",
+        "NumPy例只缓存prefix最后一个token，未prefill整个prefix；context计算后完全未用，输出只manual_logits[last_id]的bigram规则。argmax确定性却说随机采样/未训练导致输出问题，描述与代码矛盾。minlen改token在print之后，打印概率/预测与最终token可能不同；空prefix未处理。",
+        "MiniMax被称MINMAX，7比1/80层是具体型号不得泛化；全局softmaxattention与localattention混用。cached dense每token core O(Sd)而非O(S平方d)，总长生成才平方；linear每tokenO(d平方)对S常数，不是每步对S线性。",
+        "linearattention使用非负phi不意味着任意ReLU就是softmax可靠近似；Q/K全正rand令ReLU没作用。复杂度O(L*d平方)非O(L*d)，训练可parallel scan/chunk而非必须串行。归一分母需零保护，global版本适合非因果任务不能称普遍wrong。",
+        "linear示例L=5输出文字仅4词且有emoji、代码未构词表；差异大小不必随位置单调递减，第一token不保证最大。future effect不是正确值加独立未来项（归一分母变）；最后相同仅同集合和精度。KimiK3/KDA归属需具体版本原报告。",
+        "MLP HBM流量公式只数中间write没数后续read，非fused与fused边界混合；SwiGLU gate/up写出后elementwise读取、乘积写出/down读取等均要说明，不能称所有完整kernel总量。简化条件D,F远大BT而非仅B；称分母除2DF实际只约去2。",
+        "GQA投影FLOPs应4*BT*D*(D+Dkv)，不是多乘H变8BTD平方；减少KV投影参数就减少其matmul FLOPs。core FLOPs相同是queryheads不变，不能与projection混用。",
+        "projection流量漏Q/K/V写出和O输入等，core又读这些，组合边界需完整一致。core MHA 4BTSD只matmul，不含softmax/mask，causalprefill可近半；单次读完QKV是理想下界，实际tiling可能重复HBM，不是无条件FA实际IO。",
+        "prefillGQA coreAI=S/(1+Dkv/D)，非两种情况都S/2；decodeGQA趋D/Dkv=H/Hkv，非都趋1。长context整体可KV占主导但实际batch并不因此变1，MLP仍复用权重；单请求延迟不只KV可有权重/collective/queue/compute。",
+        "quantweight不自动quantKV，两种精度/scale/metadata分开；tensorparallel增加aggregate带宽也加collectives，不保证降延迟。长cache慢不表示不cache更快，需相同算法对照。",
+        "softprompt tuning任务向量不等于自动压缩任意新文档，需要context encoder/训练目标；prefix注入每层KV也非只是原始embedding追加。图像压缩encoder应视觉encoder，CLIP text encoder不能读图；视觉token非保证固定数量/无信息损失。",
+        "SSM推理更新state不更新训练所得权重矩阵；Mamba并非简单numerical stability改版或通称linearattention，核心selection/inputdependence需说明。S5的MIMO parallel scan不同S4多SISO卷积，简单称通过离散化才可convolution不够准确。",
+        "diffusion并行不保证不受memory或更快，仍需多步/全vocab/attention；语言序列token因果因式分解不等于真实语义必须按时间生成，confidence-shortcut/answer-first结论需对应模型/实验。离散maskdiffusion无需一律连续noise映射回token。",
+        "LLaDA2.0训练先warmup block再stable再cooldown、SFT/DPO的阶段描述前后不一致，必须回原报告。documentmask隔离不同文档，不是把同一文档的所有block隔离；BDLM可看所有已完成前块，并非local-only和偷偷保留global补丁。",
+        "MDLM/BDLM是生成/建模范式，不只是attention策略；训练cache与去噪cache不同。73.18平均分与73.60的task集合/预算不可省，某任务领先不证明所有结构化agent任务比AR更强。",
+        "标准随机speculative需alpha=min(1,p/q)，拒绝从normalized max(p-q,0)采样、全接受额外targettoken及cache裁剪；文字只比“是否一致”、整块重生成并不能证明精确分布，greedy匹配是单独特例。",
+        "cascade confidence routing不保证质量不低于大模型，错误可高置信；speculative cascades改变目标routing分布，不能重复称最大模型保证全部质量，且不必多级模型整block全弃。图曲线不证明普遍因果优势。",
+        "小模型例activation25*128*1只是一份向量容量，称read/write流量漏次数；perlayer16d平方+2nd与本篇4D平方MHA+2FFN F=4D推24d平方+4Sd不一致，必须解释F/乘加计数。总体复杂度O(Ld平方)漏长KV项。",
+        "DeepSeekMTP除了上层hidden还输入移位真实token embedding（训练teacherforcing），只说连续hidden无离散token遗漏关键条件；推理draft会用已生成token。并行MTP不同未来头不实际条件于未知token序列。",
+        "Gemma4 May2026具体cache共享、vocabcluster方案只有推文链接，尚未查一手内容，不能当已核模型细节。cluster候选剪枝若用于target会改变分布；若仅draft且target精确校正可维持分布，要分开。",
+        "AR允许回滚/重采样/编辑并从首修改位置重算cache，不必一定换bidirectional架构；错误不必影响全部后续或不可纠正。习题“selectivehierarchicalpredictiondriven”是提案，无实现/测量不能写成现成效果。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch143-multi-role-workflow-and-schema-evidence.jsonl",
+    "line": 1,
+    "raw_row_sha256": "9a27f28ea86ab2337f0a9f8d1323e675576e799b9e6a2d9412deff960ec8676b",
+    "existing": {
+      "repository": "datawhalechina/hello-agents",
+      "commit": "b4aca1af44b7a492b4bfdec5aa100d556c65db54",
+      "path": "code/chapter5/HelloAgent_fastgptCase.json",
+      "status": "full_text_read",
+      "read_scope": "原JSON含UTF-8 BOM，771819字节。按JSON语义无损规整后222911字符逐段全读：0:14000/14000:35000/35000:58000/58000:80000/80000:104000/104000:128000/128000:151000/151000:175000/175000:199000/199000:末尾。全部36节点、34边、chatConfig及工具说明/输入schema已读。10个完全相同的子树用原JSON路径映射去重；各子树内容与SHA核相等，展开后的JSON与原文件解析结果完全相等。没有跳过独有值，原始空白/转义排版非逐行复读。",
+      "knowledge_points": [
+        "入口按4类问题路由；画像表单→风险角色→技术角色→基本角色→新闻角色→整合→DOCX，是显式串行工作流；新闻支路再调用音频，教育支路将问题与回答拼接后导出。",
+        "角色node选择GLM、DeepSeek、豆包等模型与独立prompt；部分history=0、部分6或12，角色名称和连线不是模型训练或团队研究的证据。整合节点接收四段answerText，未直接接收全部工具原始结果。",
+        "快照内有新闻21种、图表25种、股票12种、基金73种、MiniMax9种工具定义，多处重复配置相等；schema含required/type/enum/default及自然语言条件。",
+        "知识库节点实际datasets=[]、searchMode=embedding、usingReRank=false、查询扩展开启；不能因为intro写语义和全文检索就认为当前配置已做混合检索。limit=5000单位需框架核实，不把它直接叫5000条或token。"
+      ],
+      "technical_caveats": [
+        "配置中MCP toolSet url为空、headerSecret为空，依赖工作区pluginId及外部服务；工具定义不等于可直接运行的服务实现，均未固定/访问外部源码或接口。",
+        "chatConfig定时cron空字符串且autoExecute.open=false；“提醒调仓”只是默认prompt，不能写成已自动安排通知。",
+        "通用咨询节点是无selectedTools的chatNode，却在prompt声称实时资讯能力；没有实际输入/工具轨迹不得据persona声称实时联网。",
+        "技术角色prompt要求调用股票工具查询K线，已列股票12个工具主要是当前行情/资金/板块，未见名为历史K线的工具；搜索工具可能另提供材料，未测运行，不断言整条路线无法完成。",
+        "教育节点prompt“必须知识库检索”但datasets为空；插件如何处理空集合未核。搜索includeRawContent等boolean字段保存空字符串，也需框架类型转换核实。",
+        "说明文字约束≠JSON Schema约束：多个工具在description说最多20项却无maxItems，部分称可选但列入required；图表数据格式正确也不证明数字来自原数据。",
+        "MiniMax语音工具description返回输出文件路径，音频角色却要求可下载链接，服务路径如何转可访问URL依赖外部实现；视频description列到Hailuo02但schema默认2.3，不能沿用为当前型号支持结论。",
+        "maxToken、temperature、vision/reasoning开关是平台请求配置，不是已验证模型上下文容量/支持能力；没有实际调用日志、质量评测或开销记录。",
+        "基金工具含AI生成资讯解读检索；这些返回不能自动当一手新闻证据。风险评分、蒙特卡洛结果等接口说明未提供本地算法/假设，本次不核金融内容、不作投资建议。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch35-self04.jsonl",
+    "line": 2,
+    "raw_row_sha256": "d64326885029269cf4436ea55239aeaefb1f598a93f042e7a819f6c41289ef5c",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/GLM-4.7-Flash/02-GLM-4.7-Flash SGLang 部署调用.md",
+      "status": "full_text_read",
+      "read_scope": "全部18264字符，分0:15000/末段；长生成输出完整，截图未审。",
+      "knowledge_points": [
+        "4卡TP4，8卡Python TP4/EP2，CLI8卡TP8；EAGLE3步4draft配置。",
+        "工具示例用json.loads，输出固定22°C/72°F的演示函数。"
+      ],
+      "technical_caveats": [
+        "脚本TP4EP2不应直接解释为总卡数4×2，EP/TP组拓扑需核固定SGLang；与CLI TP8不同。",
+        "启动--served-model-name glm-4.7-flash但请求用ZhipuAI/...与zai-org/...；实际校验规则未固定。",
+        "completions保存结果model=MiniMaxAI/MiniMax-M2，不能佐证GLM4.7；流式prompt报告与输出公司前景不同。",
+        "输出“微软开源LLaMA”“零一万物Alex Wang”等错配及商业预测，只作作者生成结果，不作事实。",
+        "天气函数没有真实查询、映射表没用、返回结果未回给模型，不能称完整天气Agent。",
+        "镜像链接Step-3.5-Flash、源码clone无commit；正文引用后文参数建议但未提供；媒体/端口/内存限制须实核。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch41-self02.jsonl",
+    "line": 1,
+    "raw_row_sha256": "eef9f5e20ec72cac904548d9520a3fd0a778a03f748c0e17c33b88433ebd8bf8",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2.7/1-MiniMax-M2.7-vLLM.md",
+      "status": "full_text_read",
+      "read_scope": "全文全部正文/命令/代码；无插图。链接官方部署文档/模型卡未在本条固定通读。",
+      "knowledge_points": [
+        "4卡TP/8卡TP+EP、minimax_m2工具和appendthink解析。"
+      ],
+      "technical_caveats": [
+        "220GB仅权重来源引述，dtype/量化/上下文/并发未齐；compute7.0不保证所有量化kernel支持。",
+        "vLLM latest/模型revision未锁，无实际结果；PIECEWISE只针对所述graph非法访问，不是任何CUDA错误通解。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch41-self02.jsonl",
+    "line": 2,
+    "raw_row_sha256": "fe84a33e36e153b036bf9dd52e3a6da88fc2889b73fabcb3b7af082e341fb430",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2.7/2-MiniMax-M2.7-SGLang.md",
+      "status": "full_text_read",
+      "read_scope": "全文全部正文/命令/代码；无插图。链接官方部署文档/模型卡未在本条固定通读。",
+      "knowledge_points": [
+        "TP4或TP8EP8，memfraction.85，0.5.4.post1为作者要求。"
+      ],
+      "technical_caveats": [
+        "MiniMax-M2家族支持不自动证明0.5.4.post1完整支持M2.7某revision；官方链接未固定，仍待兼容核。",
+        "没有maxcontext/batch/精度和输出实证，220GB不等整体最低VRAM。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch41-self02.jsonl",
+    "line": 3,
+    "raw_row_sha256": "9eafe536964abb82b08234a2b725702ea1abadff18a62e2edea53e3da69ea063",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2.7/3-MiniMax-M2.7-Transformers.md",
+      "status": "full_text_read",
+      "read_scope": "全文全部正文/命令/代码；无插图。链接官方部署文档/模型卡未在本条固定通读。",
+      "knowledge_points": [
+        "TF4.57.1、remote实现、template直接tokenize、256new并切掉输入再decode。"
+      ],
+      "technical_caveats": [
+        "模型默认dtype/量化由config和实现决定不能由220GB反推；device_mapauto与inputcuda需核实际放置。",
+        "消息content对象列表要求该tokenizer模板支持；没有真实输出/峰值，testedin说明不算本次测试。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch41-self02.jsonl",
+    "line": 4,
+    "raw_row_sha256": "27294b8818097bac1fc2a26f5f68c58bc2f7e9c140fddb56d2a6553eeb57111d",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2.5/1-MiniMax-M2.5-vLLM.md",
+      "status": "full_text_read",
+      "read_scope": "全文全部正文/命令/代码；无插图。链接官方部署文档/模型卡未在本条固定通读。",
+      "knowledge_points": [
+        "明确196k单序列 vs 40万/300万全服务KV总token；权重220GB+每1M缓存240GB；TP/EP。"
+      ],
+      "technical_caveats": [
+        "性能80.2/51.3/76.3及100tps1美元/小时是引述，非本次本地吞吐/成本；输入token、API档位/日期未齐。",
+        "vllm.utils launch_server_cmd/wait_for_server可用性待固定源码，不能从SGLang同名函数迁移就认定vLLM有。",
+        "只有GPU数不检查容量/带宽；220/240GB缺量化/KV精度定义；PIECEWISE不是所有OOM/CUDA错误解法。",
+        "weather只返回Getting字符串，无真实天气也无结果回传模型/长链；工具白名单定义未用、忽略name直接weather、无空toolcall处理。",
+        "框架/modelmaster未锁；提cf3eacfe58fa9e745c2854782ada884a9f992cf7修复提交，但未实际读该diff；topk20推荐未发入请求。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch41-self02.jsonl",
+    "line": 5,
+    "raw_row_sha256": "d780219f8f0812c4f35d8ccb4adbbb23b8a902b10d301f7a55b1103864cf62f6",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2.5/2-MiniMax-M2.5-SGLang.md",
+      "status": "full_text_read",
+      "read_scope": "全文全部正文/命令/代码；无插图。链接官方部署文档/模型卡未在本条固定通读。",
+      "knowledge_points": [
+        ".85静态内存，4卡TP与8卡TP/EP，SDKtextstream和工具parse。"
+      ],
+      "technical_caveats": [
+        ".85调低限制池能减预留但也少KV容量，不能当模型权重本身不够时解决；无本篇峰值。",
+        "SGLang版本>=.5.4.post1与模型revision未fixed；加载半小时为估计不承诺。",
+        "工具示例仅获取arguments+mock字符串，无二次结果回传；不会因此验证复杂Agent能力；SOTA分数未附任务脚手架。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch41-self02.jsonl",
+    "line": 6,
+    "raw_row_sha256": "9bd88c8f6be48b253a1e74654c64253b88ee70d272f23d970c4074ca5d41ca28",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2.5/3-MiniMax-M2.5-Transformers.md",
+      "status": "full_text_read",
+      "read_scope": "全文全部正文/命令/代码；无插图。链接官方部署文档/模型卡未在本条固定通读。",
+      "knowledge_points": [
+        "TF4.57.1直接加载、单轮/人工给定多轮context。"
+      ],
+      "technical_caveats": [
+        "batchdecode整个generated_ids含prompt且不skip特殊符号，输出不是纯新答；M2.7版已切除。",
+        "ModelScope下载但MODEL_PATH仍HFid，未切本地会重下载；没有显式dtype/quantconfig，220GB条件不完整。",
+        "末尾pip-U与开头fixed4.57.1矛盾；“开源/SOTA/最新”需版本、许可证和评测证据，本文只算部署二手教程。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 1,
+    "raw_row_sha256": "1ab3f63c09bcf39bc66c580623985fc50b4fce43234ce2802701547ea208650d",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2/1-MiniMax-M2-Blog.md",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "230B总量/10B激活为作者引述；门控MLP是act(w1(x))*w3(x)再w2，index_add按token聚合所选专家输出。",
+        "register_buffer的correction_bias不应计成普通可训练权重；jitter在训练时对hidden逐元素乘uniform(1-e,1+e)。"
+      ],
+      "technical_caveats": [
+        "Sigmoid归一化、bias究竟只改变选专家还是输出权重不能从省略route函数确定；需固定PR42028实现。",
+        "抖动减轻集中是机制猜测/作者解释，代码存在不等消融证明。图加号与乘噪声源码不一致。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 2,
+    "raw_row_sha256": "8c585fe55698eb8a960ba6e4ca52b2828ec0b1cfb3f7294aaa1ff1f2dc99811e",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2/2-MiniMax-M2-vLLM.md",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "完成、聊天、流式、工具调用四种接口；参考8×96G、220GB权重和240GB/百万KV条件。"
+      ],
+      "technical_caveats": [
+        "from vLLM.utils大小写及launch_server_cmd接口需固定源码；正文夹入SGLang的tp-size/mem-fraction-static提示，不能直接复用。",
+        "自我介绍输出多模态、1万QPS、92.3%准确率、50亿数据、200ms等均无证据；HTTP200只证明请求返回。",
+        "reasoning_parser配置后示例content仍含think且reasoning_tokens=0，不能据该字段推断未推理；实际版本/模板需追溯。",
+        "工具例只处理第一call，返回Getting字符串，未把结果回送；低温/top_p不保证确定性；top_k20只建议未实际传。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 3,
+    "raw_row_sha256": "12dd49f076eed792d0e5b51a4f7a0e6a6340ceaac1c63b955cad7d95d9140241",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2/3-MiniMax-M2-SGLang.md",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "sglang0.5.5，TP4或TP8+EP8，静态池.85；完整读三组生成结果和工具调用对象。"
+      ],
+      "technical_caveats": [
+        "模型自述ABAB6.5sM2、1.9T/90B、多模态/音频60%降低均是无出处输出，不可作家族资料。",
+        "reasoning_content=None并不证明模型无推理；max-model-len是否有效需固定SGLangCLI。",
+        "降低mem-fraction-static不会缩小权重，GPU数量非充分资源条件；启动/显存截图尚未读取。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 4,
+    "raw_row_sha256": "297d13d463fef518ccf7d1430f397007b69b3dbdde788fb8a6494d73e59e11ea",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2/4-MiniMax-M2-EvalScope.md",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "IQuiz报告IQ33/40、EQ51/80合84/120=.7；AIME只前5题且temperature0/max65536；LCB仅10题、BFCL六子集各3题。"
+      ],
+      "technical_caveats": [
+        "LiveCodeBench命令work-dir行缺续行符，下一行--limit10会成为独立命令；报告10题需核真实命令。",
+        "BFCL子集分数按每组3题合13/18=.7222，表NON_LIVE=.8055/OVERALL=.0806不是该简单平均，需固定evalscope1.1.1和BFCL聚合规则，不能擅判为框架错误或直接全榜排名。",
+        "AIME5/5非完整AIME；LCB0/10需原始失败/抽取/沙箱日志；release_latest、cache和模型revision未固定。",
+        "功能调用六子集不覆盖Web搜索或完整长期Agent，官方bench图未读。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 5,
+    "raw_row_sha256": "38304c1f9cf1854cbf7e37243d964844676f0b1d4a581a5dda7f691b85a6ab65",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/1-MiniMax-M3-vLLM.md",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "给出512K上下文与128K输出主张，并区分并发总KV容量；新增image_url请求。"
+      ],
+      "technical_caveats": [
+        "220GB权重资源数沿用M2且未给量化格式；与同目录BF16约796GiB需明确checkpoint区别。",
+        "只vllm latest无支持版本/真实日志；helper、minimax_m2 parser兼容需固定实现；PIECEWISE不是所有CUDA异常通解。",
+        "最大生成数只是上限，仍受模型上下文、输入长度、EOS和资源约束；工具仍无返回模型循环。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 6,
+    "raw_row_sha256": "cbf868cede2226744be70132fb064db4d3316f8035b5fa731581facd70373e9d",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/2-MiniMax-M3-SGLang.md",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "TP/EP、chat/stream/vision/tool请求各自完整流程，模型名与服务请求对应。"
+      ],
+      "technical_caveats": [
+        "无固定SGLang支持版本及输出，512K/128K与220GB必须核官方checkpoint/config；不把升级latest视为可复现方案。",
+        "mem-fraction静态池缩小≠权重压缩；top_k未传；视频/音频不支持是本篇时间条件说法待一手核。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 7,
+    "raw_row_sha256": "25f46bcf9fceb56e8881a36383d3537a4a2887ca23dc9b59f442d1a1f9c51592",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/3-MiniMax-M3-Transformers.md",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "AutoModelForCausalLM加载，tokenizer模板，完整生成序列decode；多轮是手工给定历史。"
+      ],
+      "technical_caveats": [
+        "4.57.1与同目录训练5.12.1/AutoModelForMultimodalLM存在支持路线差异，需固定模型config；当前示例仅文本且没有视觉processor。",
+        "未设dtype/量化不能照搬220GB；device_mapauto后输入cuda未检查输入embedding落点；131072max_new_tokens不是持续输出保证。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 8,
+    "raw_row_sha256": "252f820ca12d34e1521db4435f82adaf7cc90efe4fe8a1ab778f395c31e70da6",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/4-MiniMax-M3-BF16-LoRA及SwanLab可视化.md",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "作者报告427060285184参数、20152320LoRA、59shards/796GiB；ZeRO3CPU分片，rank0分组加载完整expert层；r8alpha16qkvo。",
+        "作者报告4样本1step189.85秒、Trainer313.1秒、loss65.6567和adapter40,376,216bytes；明确无质量提升/无重载评估。"
+      ],
+      "technical_caveats": [
+        "1step/4样本与后文3epoch曲线需区分不同run；曲线尚未看，外部SwanLab未访问。",
+        "pin_memoryfalse减少额外复制/锁页成本的实际机制需核版本；所有OOM数值均作者报告，不作硬件保证。",
+        "50步2.6小时只189.85秒线性估算，示例改128→256长度不可当实测；220GB推理资源不可无量化条件套到BF16。",
+        "仅源码检查发现labels对全序列训练、collator可能屏蔽eos=pad、主rank保存条件缺方法调用，详配套记录。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 9,
+    "raw_row_sha256": "0389eddfc9d142e8401c417ae282a963735b25418bc893eaa16f30dba3b56c1b",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/finetune/train/finetune_m3_bf16_zero3.py",
+      "status": "full_text_read",
+      "read_scope": "完整7187字节源代码；未执行或导入。",
+      "knowledge_points": [
+        "HfDeepSpeedConfig保活在加载前启用ZeRO3；model_type要求minimax_m3_vl；仅语言attention匹配LoRA；reentrant+inputgrads、cacheoff。",
+        "labels=input_ids.copy并用LMcollator，训练对象含用户文本而非仅assistant；4样本、8rank、batch1需检查分布式补样。"
+      ],
+      "technical_caveats": [
+        "if trainer.is_world_process_zero少()，若固定版本沿用方法定义则boundmethod恒真，各rank均写tokenizer/metadata；需原框架定点确认，未实际多rank复现。",
+        "pad=eos时LMcollator可能将真实EOS一并mask；模板文本再次tokenize默认add_special_tokens可能重复特殊符号，需固定tokenizer/collator核查。",
+        "全量prompt参与loss，不是completion-only；truncation可能仅保留问题；无eval_dataset/seed显式记录/dataSHA/续训参数；保存不等重载成功。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 10,
+    "raw_row_sha256": "35ed6a17c9b35e51934cd95e632c0f652996b2ac1aa471dfc9309f535e55883f",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/finetune/patches/transformers-5.12.1-zero3-streaming.patch",
+      "status": "full_text_read",
+      "read_scope": "5717字节完整补丁；所有上下文/删除/新增行已读，未应用。",
+      "knowledge_points": [
+        "逐key按expert层regex分组；rank0读取tensor并做转换，广播keys/buffers，其他rank构造None字典参与ZeROcollective；每组del。"
+      ],
+      "technical_caveats": [
+        "完整patch不等完整Transformers5.12.1上下文；buffer广播、error_msgs初始化、缺失键转换/None处理和峰值仍需固定上游+运行核。",
+        "仅匹配language_model.model.layers.N.block_sparse_moe.experts，不能泛化其他MoE命名；并非严格每次一个物理shard。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 11,
+    "raw_row_sha256": "70bc2663ad8395f38ff8aeaae904d5897d19bfb44929034f3a8adf0ffb9c5514",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/finetune/bin/apply_transformers_patch.sh",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "限定5.12.1，forward/reverse dryrun区分首次/已打，cp-n保留原文件。"
+      ],
+      "technical_caveats": [
+        "实际目标只site.getsitepackages()[0]，多环境/不同安装布局可能不匹配；只版本号不证明文件SHA；未执行patch。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 12,
+    "raw_row_sha256": "0b360bd597bdf239c6e47770216363e8425b36abb7380b6a5c3073511fd062f0",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/finetune/bin/download_model.py",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "fresh目录检查850GiB，ModelScope输出localdir/workers8。"
+      ],
+      "technical_caveats": [
+        "已有不完整目录跳过空间检查；未固定revision/核59shards或hash；代码不会因为目录存在自动证明完整下载。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 13,
+    "raw_row_sha256": "9f18ba0ecf9d2bd14c6d4e8610b8c667809d045bcd5db4e3ee30068c452d3ec1",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/finetune/bin/source_env.sh",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "配置缓存路径、CUDA轮子backend、conda环境和可选secret；不存在环境返回失败。"
+      ],
+      "technical_caveats": [
+        "源码source本地.env可执行shell，仅阅读没有加载；默认镜像不等模型revision固定，需保存实际依赖hash。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 14,
+    "raw_row_sha256": "e5fc8ce59790a4605d602274dcbd33f1e5b4d9ae080c20b7322d26f55c9ffce7",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/finetune/train/deepspeed_zero3_cpu_offload.json",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "BF16auto；ZeRO3参数CPU卸载pinfalse，live/reuse2e8、prefetch5e7、gather_savefalse。"
+      ],
+      "technical_caveats": [
+        "未配置optimizeroffload，不应写成参数与优化器都移CPU；auto值依赖Trainer合并；gatherfalse与adapter保存结果需重载验证。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 15,
+    "raw_row_sha256": "4ff1ec36936484a71882208dfe4e9de3a2722ac50c5bc68fcc23133c681bcef1",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/finetune/train/run_m3_bf16_zero3_tmux.sh",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "8进程torchrun；maxsteps默认-1/3epoch、length256；PIPESTATUS0保存训练退出状态。"
+      ],
+      "technical_caveats": [
+        "外层拼tmux命令的路径未shellquote，空格/特殊字符会破坏；进入训练前source失败不写终态；并非所有无文件都说明仍运行。",
+        "50step/256和smoke1step128资源不同；无续训resume选项。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 16,
+    "raw_row_sha256": "55feb095211cf260db0cde2f69b751f28347c370f59743061b15d001a1ddd0bf",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/finetune/requirements.txt",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "固定transformers5.12.1/peft.19.1/deepspeed.18.9等9依赖，Torch2.11cu130只注释另装。"
+      ],
+      "technical_caveats": [
+        "未含transitivehash/CUDA驱动/模型revision；不在本环境安装或验证兼容。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 17,
+    "raw_row_sha256": "03a1d5156a2657b14171b40e0e420b01424bce7db6f6b7176bb0c1ad4566286d",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/finetune/data/tiny_qa.jsonl",
+      "status": "full_text_read",
+      "read_scope": "全部正文、命令、代码及文本结果已逐段完整阅读；正文外原始框架/模型卡未由本条代读，未读取的引用图片另列缺口。",
+      "knowledge_points": [
+        "4条短中文改写/日志知识instruction-response，无图像无thinking。"
+      ],
+      "technical_caveats": [
+        "无验证集；8rank下4样本的补齐重复需固定采样器确认。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 18,
+    "raw_row_sha256": "f56e1eeb98b10c76abe082003772c30fe9bedd833a597316d3b66b983afbe745",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/finetune/.gitignore",
+      "status": "non_tutorial",
+      "read_scope": "全部文本读取并判定为辅助配置/占位。",
+      "knowledge_points": [
+        "排除缓存、训练输出、日志和本地密钥。"
+      ],
+      "technical_caveats": [
+        "不执行环境加载；忽略规则本身不能证明历史提交不含敏感数据，也未开展无关审计。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 19,
+    "raw_row_sha256": "c1d7fb5dda9ceb4743f49e31cf12c609ddc87af657b4e9f9b9396eac8c035418",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/finetune/secrets/.gitignore",
+      "status": "non_tutorial",
+      "read_scope": "全部文本读取并判定为辅助配置/占位。",
+      "knowledge_points": [
+        "默认忽略secret目录内容，仅允许示例和gitignore。"
+      ],
+      "technical_caveats": [
+        "不执行环境加载；忽略规则本身不能证明历史提交不含敏感数据，也未开展无关审计。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 20,
+    "raw_row_sha256": "e3fcd2e562ab589ece6905b5880c93f0d401ea1f292aba3d550c529b52ae204a",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/finetune/secrets/env.example",
+      "status": "non_tutorial",
+      "read_scope": "全部文本读取并判定为辅助配置/占位。",
+      "knowledge_points": [
+        "仅SWANLAB_API_KEY=replace_me占位，无真实凭证。"
+      ],
+      "technical_caveats": [
+        "不执行环境加载；忽略规则本身不能证明历史提交不含敏感数据，也未开展无关审计。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 21,
+    "raw_row_sha256": "0bc6112de5cc7851ad8be92c1cc3268247ccc50e335271f326cf822d1514da56",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2/images/01-01.png",
+      "status": "full_text_read",
+      "read_scope": "固定Git blob核验；透明图以System.Drawing DrawImageUnscaled置白画布，实际查看全部文字/箭头；派生显示副本systems-render-m2-01.png。",
+      "knowledge_points": [
+        "三层示意展开到preNorm attention/MLP及QK归一化/RoPE/V汇聚。"
+      ],
+      "technical_caveats": [
+        "图为简化概览，未画因果mask/scale和最终norm，不能作为完整实现；MoE噪声加号与正文乘噪声不同。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 22,
+    "raw_row_sha256": "5ff0d332930628d577057cbd035c6783e31cf13de0b146f790c6cf703b7ac470",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2/images/01-02.png",
+      "status": "full_text_read",
+      "read_scope": "固定Git blob核验；透明图以System.Drawing DrawImageUnscaled置白画布，实际查看全部文字/箭头；派生显示副本systems-render-m2-02.png。",
+      "knowledge_points": [
+        "门控分支与线性分支逐元素乘后输出线性。"
+      ],
+      "technical_caveats": [
+        "Gate节点未展开activation，仅结合正文act(w1)才能完整说明。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self01.jsonl",
+    "line": 23,
+    "raw_row_sha256": "07b48852147e414a5036ad5216bd400c2c6011edfc2aa022f65e01d753eeece6",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2/images/01-03.png",
+      "status": "full_text_read",
+      "read_scope": "固定Git blob核验；透明图以System.Drawing DrawImageUnscaled置白画布，实际查看全部文字/箭头；派生显示副本systems-render-m2-03.png。",
+      "knowledge_points": [
+        "topk选择、所有专家池、所选专家加权求和。"
+      ],
+      "technical_caveats": [
+        "图加号暗示加性噪声而源码对hidden乘uniform；sigmoid/bias/归一化未画；expert0..k仅示意不是精确定义k+1专家。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self02.jsonl",
+    "line": 1,
+    "raw_row_sha256": "4d1a08b609d0c0ff13a48ac7fefc25809012057d4a531a883a55dafd155effc2",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2/images/fig-3-2-sglang-server-start.png",
+      "status": "full_text_read",
+      "read_scope": "固定Gitblob下载核验后view_image实际完整阅读所有文字、图例、轴/曲线和数值；无原始曲线文件或外部评测复现。",
+      "knowledge_points": [
+        "2025-11-07服务ready且models/model_info/generate200；默认top_k40、temperature1、top_p.95，正文建议top_k20。"
+      ],
+      "technical_caveats": [
+        "截图底注说明CI环境吞吐不代表实际性能；只6newtoken探活不能做吞吐基准。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self02.jsonl",
+    "line": 2,
+    "raw_row_sha256": "89142cdb461bc22478a13b5c38aa2601ec8f343301d1d32f9167d1444953b252",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2/images/fig-3-3-sglang-memory-cost.png",
+      "status": "full_text_read",
+      "read_scope": "固定Gitblob下载核验后view_image实际完整阅读所有文字、图例、轴/曲线和数值；无原始曲线文件或外部评测复现。",
+      "knowledge_points": [
+        "8张RTXPRO6000各89049MiB/97887MiB，利用率0%；schedulerTP0_EP0到TP7_EP7各89038MiB。"
+      ],
+      "technical_caveats": [
+        "显存89049MiB约86.962GiB，是进程/池驻留非纯权重；空闲GPU0%不等不占显存；驱动CUDA13.0不是torch构建版本。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self02.jsonl",
+    "line": 3,
+    "raw_row_sha256": "dbebe7861be027a11c9a024dabe2dcb4b0de6ec7ead34b0363759af805bd5a4c",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M2/images/fig-4-2-minimax-benchmark-results.png",
+      "status": "full_text_read",
+      "read_scope": "固定Gitblob下载核验后view_image实际完整阅读所有文字、图例、轴/曲线和数值；无原始曲线文件或外部评测复现。",
+      "knowledge_points": [
+        "8图：SWEbench M2=69.4/Claude77.2/GPT5thinking74.9；MultiSWE36.2/Claude44.3；Terminal46.3/Claude50；Artifacts66.8/GPT73；tau2=77.2/Claude84.7；GAIAtext75.7/GPT76.4；Browse44/GPT54.9；FinSearchglobal65.5最高。"
+      ],
+      "technical_caveats": [
+        "模型图例明确DeepSeekV3.2/GLM4.6/KimiK20905/Gemini2.5Pro/ClaudeSonnet4.5/GPT5thinking；未标harness/工具/预算/重复数，不直接比较总体智力。",
+        "MultiSWE部分模型无柱，不视作0分；不同任务纵向不能直接相加。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  },
+  {
+    "record_file": "research/reading/systems-batch42-self02.jsonl",
+    "line": 4,
+    "raw_row_sha256": "93fb3209910f5ef240bcd4fbba8c9a6a199f03b5a7047ed3b16ac1977efe020d",
+    "existing": {
+      "repository": "datawhalechina/self-llm",
+      "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+      "path": "models/MiniMax-M3/images/minimax-m3-bf16-lora-3epoch-swanlab.png",
+      "status": "full_text_read",
+      "read_scope": "固定Gitblob下载核验后view_image实际完整阅读所有文字、图例、轴/曲线和数值；无原始曲线文件或外部评测复现。",
+      "knowledge_points": [
+        "六面板3step/epoch3；loss约65.65→65.56→64.70；gradnorm第二步约365后下降；LR2e-4→约6.7e-5；runtime约445s、samples/sec.027。"
+      ],
+      "technical_caveats": [
+        "以上曲线读数是像素近似非原始数据；3step曲线与正文1step313.1s报告属于不同run证据，不混合。",
+        "无validation/生成任务结果，训练loss下降不足以证明模型效果提升。"
+      ]
+    },
+    "new_full_read_credit": false,
+    "classification_pending_human_review": true
+  }
+]
