@@ -44,7 +44,7 @@ Flash的IndexPool把四个索引键合成一组。固定实现不是统一做算
 
 还有因果性：在第六个位置做查询时，不能用第八个词的信息生成一张“五到八”的组卡。完整组最后一个位置尚不可见，就不能选这组；可见但没成组的尾部单独处理。左侧padding也不是书，它不应改变真实词的分组。
 
-四个词被压成一个索引向量会丢信息。即使先看卡片更快，也可能把最相关的书架排低。需要比较找回率与计算量，而不是从压缩比例推断任务质量。[固定索引器实现](https://github.com/huggingface/transformers/blob/360d22e2d1183af882ad437bfc74ce3337065f5d/src/transformers/models/glm5_next/modeling_glm5_next.py#L773)
+四个词被压成一个索引向量会丢信息。即使先看卡片更快，也可能把最相关的书架排低。需要比较找回率与计算量，而不是从压缩比例推断任务质量。[Lab133](../../labs/133-index-pool/README.md)把因果分组和尾部保留做成可运行实验，并实际训练1152参数的池化门。三个种子在这组随机键任务上没有稳定优于均匀池；这个结果提醒我们先核对数据、指标和预算，不能把“可训练”直接写成“更准确”。[固定索引器实现](https://github.com/huggingface/transformers/blob/360d22e2d1183af882ad437bfc74ce3337065f5d/src/transformers/models/glm5_next/modeling_glm5_next.py#L773)
 
 ## 5. 线性状态和四路残差怎样配合
 
