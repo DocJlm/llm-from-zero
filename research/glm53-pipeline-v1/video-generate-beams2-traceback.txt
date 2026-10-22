@@ -1,0 +1,52 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\research\glm53-pipeline-v1\check-real-processor.py", line 31, in record
+    try:row={'name':name,'passed':True,**fn()}
+                                         ~~^^
+  File "D:\零基础入门大模型\research\glm53-pipeline-v1\check-real-processor.py", line 69, in <lambda>
+    record(f'{kind}-generate-beams{beams}',lambda kind=kind,beams=beams:generate(kind,beams))
+                                                                        ~~~~~~~~^^^^^^^^^^^^
+  File "D:\零基础入门大模型\research\glm53-pipeline-v1\check-real-processor.py", line 63, in generate
+    out=model.generate(**data,max_new_tokens=2,do_sample=False,num_beams=beams,eos_token_id=None,
+      pad_token_id=config.text_config.pad_token_id)
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\generation\utils.py", line 2995, in generate
+    result = decoding_method(
+        self,
+    ...<5 lines>...
+        **model_kwargs,
+    )
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\generation\utils.py", line 3701, in _beam_search
+    model_outputs = self._prefill(
+        input_ids,
+    ...<2 lines>...
+        is_first_iteration=not generation_config.is_assistant,
+    )
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\generation\utils.py", line 4307, in _prefill
+    return self(**model_inputs, return_dict=True)
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1881, in _call_impl
+    return inner()
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1829, in inner
+    result = forward_call(*args, **kwargs)
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\utils\generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\models\glm5_next\modeling_glm5_next.py", line 2240, in forward
+    outputs = self.model(
+        input_ids=input_ids,
+    ...<11 lines>...
+        **kwargs,
+    )
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\utils\generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\models\glm5_next\modeling_glm5_next.py", line 2037, in forward
+    video_embeds = torch.cat(mm_encoder_outputs["video"].pooler_output, dim=0).to(
+                   ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: torch.cat(): expected a non-empty list of Tensors

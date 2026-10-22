@@ -1,0 +1,67 @@
+{
+  "source_method_calls": 3,
+  "model_instantiations": 0,
+  "model_forward_calls": 0,
+  "rows": [
+    {
+      "case": "image-only",
+      "observed_feature_lengths": {
+        "image": [
+          16,
+          16
+        ]
+      },
+      "expected_feature_lengths": {
+        "image": [
+          16,
+          16
+        ]
+      },
+      "matches_expected": true,
+      "raw_video_token_count": 0,
+      "expanded_image_token_count": 16
+    },
+    {
+      "case": "video-only",
+      "observed_feature_lengths": {
+        "video": []
+      },
+      "expected_feature_lengths": {
+        "video": [
+          32,
+          32
+        ]
+      },
+      "matches_expected": false,
+      "raw_video_token_count": 0,
+      "expanded_image_token_count": 32
+    },
+    {
+      "case": "mixed",
+      "observed_feature_lengths": {
+        "image": [
+          16,
+          16
+        ],
+        "video": []
+      },
+      "expected_feature_lengths": {
+        "image": [
+          16,
+          16
+        ],
+        "video": [
+          32,
+          32
+        ]
+      },
+      "matches_expected": false,
+      "raw_video_token_count": 0,
+      "expanded_image_token_count": 48
+    }
+  ],
+  "diagnosis": "expanded video frame placeholders use image_token_id; helper counts video_token_id and does not separate spans when counting image tokens",
+  "upstream_files_modified": false,
+  "workaround_applied": false,
+  "GPU_calls": 0
+}
