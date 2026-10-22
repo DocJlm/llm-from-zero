@@ -5,6 +5,10 @@ import 'katex/dist/katex.min.css'
 import 'viewerjs/dist/viewer.css'
 import './upstream.css'
 import './style.css'
+import './branch-labs.css'
+import IndexPoolLab from './components/IndexPoolLab.vue'
+import ActionCreditLab from './components/ActionCreditLab.vue'
+import MhcMixingLab from './components/MhcMixingLab.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -53,6 +57,9 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
+    app.component('IndexPoolLab', IndexPoolLab)
+    app.component('ActionCreditLab', ActionCreditLab)
+    app.component('MhcMixingLab', MhcMixingLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)

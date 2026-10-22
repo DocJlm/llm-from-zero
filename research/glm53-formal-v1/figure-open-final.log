@@ -1,0 +1,11 @@
+### Result
+{"classes":"viewer-container viewer-backdrop viewer-fixed viewer-fade viewer-transition viewer-in","controls":[{"action":"hide","role":null,"label":null},{"action":"zoom-in","role":"button","label":"放大"},{"action":"zoom-out","role":"button","label":"缩小"},{"action":"one-to-one","role":"button","label":"原始大小"},{"action":"reset","role":"button","label":"重置"},{"action":"prev","role":"button","label":"上一张"},{"action":"play","role":"button","label":"播放图片"},{"action":"next","role":"button","label":"下一张"},{"action":"mix","role":"button","label":"关闭图片"}]}
+### Ran Playwright code
+```js
+await (async page => {
+ await page.locator('.vp-doc img[alt="真实验证点与同一测试集上的对照"]').click()
+ const overlay=page.locator('.viewer-container');await overlay.waitFor({state:'visible'})
+ return {classes:await overlay.getAttribute('class'),controls:await overlay.locator('[data-viewer-action]').evaluateAll(xs=>xs.map(x=>({action:x.dataset.viewerAction,role:x.getAttribute('role'),label:x.getAttribute('aria-label')})))}
+}
+)(page);
+```

@@ -1,0 +1,33 @@
+### Result
+{"passed":true,"name":"sao","title":"带读SAO：少等一组，怎样把学习信号接稳\n​","sections":8,"formulas":5,"answers":["single-rollout是否表示batch size等于1？\n\n不是。它说每个prompt采一条轨迹；论文训练批仍为128条。入队资格与梯度更新批量是两个设置。","把观察token的loss设0，为什么仍可能算错优势？\n\n它们可能已经参与价值差分和折扣递推，影响更早动作的优势。应先明确动作链，再算优势，而不是最后才把观察loss清零。","跳过观察会让模型不知道工具结果吗？\n\n不会。观察仍进入下一动作的状态表示；只是不作为演员采样动作参与这条优势递推链。","EV等于1是否说明价值预测准确？\n\n不一定。常数偏差不增加残差方差，EV可能很好而MSE很大；回报方差0时还不能直接使用这个比值。","SAO编码29.8相对GRPO加DIS27.0，是提高多少？\n\n是2.8个百分点；相对百分比约10.37%。两种口径应标明，不能写成提高6个百分点或把它当GLM5.2的得分。","公式没有stop-gradient标记时，能直接假定它已经detach吗？\n\n不能。需要看实现或明确自己的教学选择。相同前向值可以有不同梯度；本书分别保留论文写法、未知项和已验证的小实验计算图。"],"internal_fragment_links":[{"href":"#带读sao-少等一组-怎样把学习信号接稳","exists":true},{"href":"#_1-一个任务做完了-为什么还不能学","exists":true},{"href":"#_2-旧答案的概率要从哪里来","exists":true},{"href":"#_3-双侧屏蔽与ppo裁剪不一样","exists":true},{"href":"#_4-只有一次回答-优势从哪里来","exists":true},{"href":"#_5-跳过观察-是跳过哪一条边","exists":true},{"href":"#_6-论文的实验究竟证明到哪里","exists":true},{"href":"#_7-风格变化实验不是现实用户在线训练","exists":true},{"href":"#_8-六个核对题","exists":true}],"screenshots":["output/playwright/glm53-formal/final-v2/article-sao-heading.png","output/playwright/glm53-formal/final-v2/article-sao-formula.png","output/playwright/glm53-formal/final-v2/article-sao-answers.png","output/playwright/glm53-formal/final-v2/article-sao-390-evidence.png","output/playwright/glm53-formal/final-v2/article-sao-320-dark.png"]}
+### Ran Playwright code
+```js
+await (async page => {
+ const name=page.url().split('/').pop(),expected={
+  glm53:{sections:8,answers:6,formulas:0},sao:{sections:8,answers:6,formulas:5},mhc:{sections:8,answers:6,formulas:5},
+  'index-pool':{sections:8,answers:6,formulas:1},'sao-credit':{sections:6,answers:0,formulas:0},'mhc-mixing':{sections:6,answers:0,formulas:0}
+ }[name]
+ if(!expected)throw new Error('unknown article')
+ const screenshots=[],answers=[]
+ async function shot(suffix,target){await page.mouse.move(1,1);await target.evaluate(el=>scrollTo(0,el.getBoundingClientRect().top+scrollY-100));await page.waitForFunction(()=>document.getAnimations().filter(a=>Number.isFinite(a.effect?.getTiming().iterations)).every(a=>a.playState!=='running'));const path='output/playwright/glm53-formal/final-v2/article-'+name+'-'+suffix+'.png';await page.screenshot({path});screenshots.push(path);if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1))throw new Error('article horizontal overflow '+name+' '+suffix)}
+ await page.setViewportSize({width:1365,height:1000});await page.emulateMedia({colorScheme:'light'})
+ const title=await page.locator('.vp-doc h1').innerText(),headings=await page.locator('.vp-doc h2').allTextContents()
+ if(headings.length!==expected.sections)throw new Error('section count '+name)
+ await shot('heading',page.locator('.vp-doc h1'))
+ const formulas=await page.locator('.vp-doc .katex-display').count();if(formulas!==expected.formulas)throw new Error('display formula count '+name)
+ if(formulas)await shot('formula',page.locator('.vp-doc .katex-display').first())
+ const details=await page.locator('.vp-doc details').all();if(details.length!==expected.answers)throw new Error('answer count')
+ for(const d of details){await d.locator('summary').click();if(await d.getAttribute('open')===null||await d.locator('p').count()===0)throw new Error('missing opened answer');answers.push(await d.innerText())}
+ if(details.length)await shot('answers',details[0])
+ const evidence=page.locator('.vp-doc h2').nth(Math.min(5,headings.length-1))
+ await page.setViewportSize({width:390,height:844});await shot('390-evidence',evidence)
+ await page.setViewportSize({width:320,height:780});await page.emulateMedia({colorScheme:'dark'});await page.waitForFunction(()=>document.documentElement.classList.contains('dark'));await shot('320-dark',evidence)
+ const broken=await page.locator('.vp-doc img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src));if(broken.length)throw new Error('broken image')
+ const links=await page.locator('.vp-doc a[href]').evaluateAll(as=>as.filter(a=>a.hash&&a.origin===location.origin&&a.pathname===location.pathname).map(a=>({href:a.getAttribute('href'),exists:!!document.getElementById(decodeURIComponent(a.hash.slice(1)))})))
+ if(links.some(x=>!x.exists))throw new Error('missing same-page anchor')
+ await page.setViewportSize({width:1365,height:1000});await page.emulateMedia({colorScheme:'light'})
+ const report={passed:true,name,title,sections:headings.length,formulas,answers,internal_fragment_links:links,screenshots}
+ page.__glm53Audit.articles??=[];page.__glm53Audit.articles.push(report);return report
+}
+)(page);
+```

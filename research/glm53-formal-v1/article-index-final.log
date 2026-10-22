@@ -1,0 +1,33 @@
+### Result
+{"passed":true,"name":"index-pool","title":"先选分组卡片，再回到原位置\n​","sections":8,"formulas":1,"answers":["池4、完整组预算8，为什么可能选11个位置？\n\n两张完整卡片展开为8个原位置；已可见但不满四个的尾部再加最多3个。预算和实际选择数要分开报告。","左边多补三个padding，第一组从哪里开始？\n\n从第一个有效位置开始。padding既不组成卡片，也不占有效位置名额；把选择坐标减去左padding长度，应与未填充输入一致。","第六个词为何不能使用第五到第八个词的完整卡片？\n\n这张卡片包含尚未可见的第七、第八个词，可能改变排序。应只使用完整的第一组，并直接保留第五、第六个词。","找回率0.75是不是一定比0.25覆盖了更多重要信息？\n\n不是。若被漏掉的一个位置承载了几乎全部教师概率，找回三个低概率位置仍会丢掉主要质量。至少同时报告找回率、概率质量和实际位置数。","为什么按序列切分，而不把所有查询打乱切分？\n\n同一序列的五个查询共享原键；拆开后可能让同一段底层数据同时进入训练和测试。按序列切分与按序列重采样能保留这个依赖关系。","训练没有稳定超过均匀池，这个实验还有什么结论？\n\n分组、因果性、尾部和恢复检查仍有明确证据；训练结果则限制了这组数据与参数化下能作的能力宣称。不能把实现正确等同于任务提升，也不能用这个小任务否定真实模型中的方法。"],"internal_fragment_links":[{"href":"#先选分组卡片-再回到原位置","exists":true},{"href":"#_1-同一组的不同通道-可以用不同权重","exists":true},{"href":"#_2-没读到组尾-就不能使用完整卡片","exists":true},{"href":"#_3-从一个命令开始","exists":true},{"href":"#_4-不仅检查一个漂亮例子","exists":true},{"href":"#_5-找回率与概率质量-为什么会给出不同印象","exists":true},{"href":"#_6-真正训练1152个参数-结果怎样","exists":true},{"href":"#_7-怎样检查梯度与恢复","exists":true},{"href":"#_8-六个核对题","exists":true}],"screenshots":["output/playwright/glm53-formal/final-v2/article-index-pool-heading.png","output/playwright/glm53-formal/final-v2/article-index-pool-formula.png","output/playwright/glm53-formal/final-v2/article-index-pool-answers.png","output/playwright/glm53-formal/final-v2/article-index-pool-390-evidence.png","output/playwright/glm53-formal/final-v2/article-index-pool-320-dark.png"]}
+### Ran Playwright code
+```js
+await (async page => {
+ const name=page.url().split('/').pop(),expected={
+  glm53:{sections:8,answers:6,formulas:0},sao:{sections:8,answers:6,formulas:5},mhc:{sections:8,answers:6,formulas:5},
+  'index-pool':{sections:8,answers:6,formulas:1},'sao-credit':{sections:6,answers:0,formulas:0},'mhc-mixing':{sections:6,answers:0,formulas:0}
+ }[name]
+ if(!expected)throw new Error('unknown article')
+ const screenshots=[],answers=[]
+ async function shot(suffix,target){await page.mouse.move(1,1);await target.evaluate(el=>scrollTo(0,el.getBoundingClientRect().top+scrollY-100));await page.waitForFunction(()=>document.getAnimations().filter(a=>Number.isFinite(a.effect?.getTiming().iterations)).every(a=>a.playState!=='running'));const path='output/playwright/glm53-formal/final-v2/article-'+name+'-'+suffix+'.png';await page.screenshot({path});screenshots.push(path);if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1))throw new Error('article horizontal overflow '+name+' '+suffix)}
+ await page.setViewportSize({width:1365,height:1000});await page.emulateMedia({colorScheme:'light'})
+ const title=await page.locator('.vp-doc h1').innerText(),headings=await page.locator('.vp-doc h2').allTextContents()
+ if(headings.length!==expected.sections)throw new Error('section count '+name)
+ await shot('heading',page.locator('.vp-doc h1'))
+ const formulas=await page.locator('.vp-doc .katex-display').count();if(formulas!==expected.formulas)throw new Error('display formula count '+name)
+ if(formulas)await shot('formula',page.locator('.vp-doc .katex-display').first())
+ const details=await page.locator('.vp-doc details').all();if(details.length!==expected.answers)throw new Error('answer count')
+ for(const d of details){await d.locator('summary').click();if(await d.getAttribute('open')===null||await d.locator('p').count()===0)throw new Error('missing opened answer');answers.push(await d.innerText())}
+ if(details.length)await shot('answers',details[0])
+ const evidence=page.locator('.vp-doc h2').nth(Math.min(5,headings.length-1))
+ await page.setViewportSize({width:390,height:844});await shot('390-evidence',evidence)
+ await page.setViewportSize({width:320,height:780});await page.emulateMedia({colorScheme:'dark'});await page.waitForFunction(()=>document.documentElement.classList.contains('dark'));await shot('320-dark',evidence)
+ const broken=await page.locator('.vp-doc img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src));if(broken.length)throw new Error('broken image')
+ const links=await page.locator('.vp-doc a[href]').evaluateAll(as=>as.filter(a=>a.hash&&a.origin===location.origin&&a.pathname===location.pathname).map(a=>({href:a.getAttribute('href'),exists:!!document.getElementById(decodeURIComponent(a.hash.slice(1)))})))
+ if(links.some(x=>!x.exists))throw new Error('missing same-page anchor')
+ await page.setViewportSize({width:1365,height:1000});await page.emulateMedia({colorScheme:'light'})
+ const report={passed:true,name,title,sections:headings.length,formulas,answers,internal_fragment_links:links,screenshots}
+ page.__glm53Audit.articles??=[];page.__glm53Audit.articles.push(report);return report
+}
+)(page);
+```

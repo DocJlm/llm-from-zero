@@ -1,0 +1,17 @@
+### Result
+{"passed":true,"keyboardZoom":true,"escapeCloses":true,"before":{"x":68.30000305175781,"y":245.6875,"width":1229.4000701904297,"height":443.60003662109375},"after":{"x":64.13750457763672,"y":244.1999969482422,"width":1237.7000198364258,"height":446.58753967285156},"screenshots":["output/playwright/glm53-formal/final-v2/figure-zoom-desktop.png"]}
+### Ran Playwright code
+```js
+await (async page => {
+ const overlay=page.locator('.viewer-container'),img=overlay.locator('img:visible').first()
+ const before=await img.boundingBox()
+ await overlay.getByRole('button',{name:'放大',exact:true}).focus();await overlay.getByRole('button',{name:'放大',exact:true}).press('Enter')
+ await page.waitForFunction(width=>{const img=document.querySelector('.viewer-canvas img');return img&&img.getBoundingClientRect().width>width+1},before.width)
+ const after=await img.boundingBox()
+ const path='output/playwright/glm53-formal/final-v2/figure-zoom-desktop.png';await page.screenshot({path})
+ await page.keyboard.press('Escape');await overlay.waitFor({state:'hidden'})
+ const report={passed:true,keyboardZoom:true,escapeCloses:true,before,after,screenshots:[path]}
+ page.__glm53Audit.figure=report;return report
+}
+)(page);
+```

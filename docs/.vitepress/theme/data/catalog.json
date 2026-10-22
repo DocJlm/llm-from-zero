@@ -4107,6 +4107,64 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/113-unified-multimodal/README.md"
   },
   {
+    "id": "model-glm53",
+    "title": "GLM 5.3与Flash：任务训练与混合架构",
+    "description": "从任务验证、SAO、IndexPool与四路残差理解Flash混合架构，检查真实配置与多模态路径的适用边界。",
+    "kind": "model",
+    "part": "开放权重模型的现代演进",
+    "order": 127,
+    "sourceChecked": "2026-10-23",
+    "prerequisites": [
+      {
+        "id": "course-causal-attention",
+        "title": "亲手算一次因果Attention",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "paper-sao",
+      "paper-mhc",
+      "lab-index-pool",
+      "lab-sao-credit",
+      "lab-mhc-mixing"
+    ],
+    "sources": [
+      {
+        "title": "GLM-5.3官方发布文章",
+        "url": "https://z.ai/blog/glm-5.3",
+        "version": "2026年8月快照，完整可见正文与指定图像"
+      },
+      {
+        "title": "GLM-5.3-Flash官方发布文章",
+        "url": "https://z.ai/blog/glm-5.3-flash",
+        "version": "2026年8月快照，完整可见正文与指定图像"
+      },
+      {
+        "title": "固定Transformers模型实现",
+        "url": "https://github.com/huggingface/transformers/blob/360d22e2d1183af882ad437bfc74ce3337065f5d/src/transformers/models/glm5_next/modeling_glm5_next.py",
+        "version": "360d22e2；模型文件累计全文、配置/处理器及选定框架代码；随机小模型检查"
+      },
+      {
+        "title": "SAO原报告v1",
+        "url": "https://arxiv.org/abs/2607.07508v1",
+        "version": "14页全文和14页图像，CC BY 4.0"
+      },
+      {
+        "title": "mHC原报告v2",
+        "url": "https://arxiv.org/abs/2512.24880v2",
+        "version": "19页文字、14页图像覆盖图表公式；arXiv非独占分发许可"
+      }
+    ],
+    "family": "GLM",
+    "versions": [
+      "GLM-5.3",
+      "GLM-5.3-Flash"
+    ],
+    "navTitle": "GLM 5.3与Flash",
+    "slug": "models/glm53",
+    "link": "/zh-cn/models/glm53"
+  },
+  {
     "id": "paper-llama-3",
     "title": "Llama 3.1带读：数据、系统和后训练怎样一起决定结果",
     "description": "精读Herd报告的数据选择、规模预测、四维并行、DPO改法、评测扰动及多模态接入，用小算例核对预算与证据。",
@@ -5190,6 +5248,40 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/124-research-reporting/README.md"
   },
   {
+    "id": "paper-sao",
+    "title": "带读SAO：少等一组，怎样把学习信号接稳",
+    "description": "区分单rollout与batch、行为概率与当前概率，沿动作链计算GAE并核对DIS和critic的边界。",
+    "kind": "paper",
+    "part": "训练过程与实验方法",
+    "order": 139,
+    "sourceChecked": "2026-10-23",
+    "prerequisites": [
+      {
+        "id": "course-ppo-clipping",
+        "title": "PPO究竟截断了什么",
+        "link": "/zh-cn/course/11-reinforcement/ppo-clipping"
+      }
+    ],
+    "related": [
+      "model-glm53",
+      "paper-mhc",
+      "lab-index-pool",
+      "lab-sao-credit",
+      "lab-mhc-mixing"
+    ],
+    "sources": [
+      {
+        "title": "SAO原报告v1",
+        "url": "https://arxiv.org/abs/2607.07508v1",
+        "version": "14页全文和14页图像，CC BY 4.0"
+      }
+    ],
+    "originalUrl": "https://arxiv.org/abs/2607.07508v1",
+    "originalTitle": "Single-Rollout Asynchronous Optimization for Agentic Reinforcement Learning",
+    "slug": "papers/sao",
+    "link": "/zh-cn/papers/sao"
+  },
+  {
     "id": "lab-tinystories-audit",
     "title": "用CPU把TinyStories的模型身份与测量口径算清楚",
     "description": "复算14项发布配置，用重复词、归一化端点、概率树与缺失评分反例，解释数字究竟在比较什么。",
@@ -5236,6 +5328,50 @@
     "slug": "labs/tinystories-audit",
     "link": "/zh-cn/labs/tinystories-audit",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/125-tinystories-audit/README.md"
+  },
+  {
+    "id": "paper-mhc",
+    "title": "带读mHC：多路残差为什么要约束混合",
+    "description": "从两路平均推导双随机混合，区分信息收缩、有限Sinkhorn误差与输入相关权重的Jacobian。",
+    "kind": "paper",
+    "part": "训练过程与实验方法",
+    "order": 140,
+    "sourceChecked": "2026-10-23",
+    "prerequisites": [
+      {
+        "id": "course-residual-normalization-ffn",
+        "title": "残差、归一化与前馈网络",
+        "link": "/zh-cn/course/06-transformer/residual-normalization-ffn"
+      }
+    ],
+    "related": [
+      "model-glm53",
+      "paper-sao",
+      "lab-index-pool",
+      "lab-sao-credit",
+      "lab-mhc-mixing"
+    ],
+    "sources": [
+      {
+        "title": "mHC原报告v2",
+        "url": "https://arxiv.org/abs/2512.24880v2",
+        "version": "19页文字、14页图像覆盖图表公式；arXiv非独占分发许可"
+      },
+      {
+        "title": "固定Transformers模型实现",
+        "url": "https://github.com/huggingface/transformers/blob/360d22e2d1183af882ad437bfc74ce3337065f5d/src/transformers/models/glm5_next/modeling_glm5_next.py",
+        "version": "360d22e2；模型文件累计全文、配置/处理器及选定框架代码；随机小模型检查"
+      },
+      {
+        "title": "GLM-5.3-Flash官方发布文章",
+        "url": "https://z.ai/blog/glm-5.3-flash",
+        "version": "2026年8月快照，完整可见正文与指定图像"
+      }
+    ],
+    "originalUrl": "https://arxiv.org/abs/2512.24880v2",
+    "originalTitle": "mHC: Manifold-Constrained Hyper-Connections",
+    "slug": "papers/mhc",
+    "link": "/zh-cn/papers/mhc"
   },
   {
     "id": "lab-glm-blank-infilling",
@@ -5571,6 +5707,130 @@
     "slug": "labs/bebop-rejection",
     "link": "/zh-cn/labs/bebop-rejection",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/132-bebop-rejection/README.md"
+  },
+  {
+    "id": "lab-index-pool",
+    "title": "先选分组卡片，再回到原位置",
+    "description": "验证因果池化与尾部选择，实际训练1152参数池化门，保留三种子未稳定改善的结果。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 147,
+    "sourceChecked": "2026-10-23",
+    "prerequisites": [
+      {
+        "id": "course-causal-attention",
+        "title": "亲手算一次因果Attention",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "model-glm53",
+      "paper-sao",
+      "paper-mhc",
+      "lab-sao-credit",
+      "lab-mhc-mixing"
+    ],
+    "sources": [
+      {
+        "title": "GLM-5.3-Flash官方发布文章",
+        "url": "https://z.ai/blog/glm-5.3-flash",
+        "version": "2026年8月快照，完整可见正文与指定图像"
+      },
+      {
+        "title": "固定Transformers模型实现",
+        "url": "https://github.com/huggingface/transformers/blob/360d22e2d1183af882ad437bfc74ce3337065f5d/src/transformers/models/glm5_next/modeling_glm5_next.py",
+        "version": "360d22e2；模型文件累计全文、配置/处理器及选定框架代码；随机小模型检查"
+      }
+    ],
+    "code": "labs/133-index-pool/README.md",
+    "hardware": "CPU；单GPU与多GPU扩展方案另列",
+    "goals": [
+      "验证因果池化与尾部选择，实际训练1152参数池化门，保留三种子未稳定改善的结果。"
+    ],
+    "slug": "labs/index-pool",
+    "link": "/zh-cn/labs/index-pool",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/133-index-pool/README.md"
+  },
+  {
+    "id": "lab-sao-credit",
+    "title": "观察不是动作：把优势沿正确的链传回去",
+    "description": "用精确分数比较动作链GAE、错误loss mask、终止bootstrap及虚拟组等待。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 148,
+    "sourceChecked": "2026-10-23",
+    "prerequisites": [
+      {
+        "id": "course-ppo-clipping",
+        "title": "PPO究竟截断了什么",
+        "link": "/zh-cn/course/11-reinforcement/ppo-clipping"
+      }
+    ],
+    "related": [
+      "model-glm53",
+      "paper-sao",
+      "paper-mhc",
+      "lab-index-pool",
+      "lab-mhc-mixing"
+    ],
+    "sources": [
+      {
+        "title": "SAO原报告v1",
+        "url": "https://arxiv.org/abs/2607.07508v1",
+        "version": "14页全文和14页图像，CC BY 4.0"
+      }
+    ],
+    "code": "labs/134-sao-credit/README.md",
+    "hardware": "CPU；单GPU与多GPU扩展方案另列",
+    "goals": [
+      "用精确分数比较动作链GAE、错误loss mask、终止bootstrap及虚拟组等待。"
+    ],
+    "slug": "labs/sao-credit",
+    "link": "/zh-cn/labs/sao-credit",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/134-sao-credit/README.md"
+  },
+  {
+    "id": "lab-mhc-mixing",
+    "title": "多路混合保留了什么",
+    "description": "用精确矩阵、有限归一化与动态权重导数检验残差混合的理论边界。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 149,
+    "sourceChecked": "2026-10-23",
+    "prerequisites": [
+      {
+        "id": "course-residual-normalization-ffn",
+        "title": "残差、归一化与前馈网络",
+        "link": "/zh-cn/course/06-transformer/residual-normalization-ffn"
+      }
+    ],
+    "related": [
+      "model-glm53",
+      "paper-sao",
+      "paper-mhc",
+      "lab-index-pool",
+      "lab-sao-credit"
+    ],
+    "sources": [
+      {
+        "title": "mHC原报告v2",
+        "url": "https://arxiv.org/abs/2512.24880v2",
+        "version": "19页文字、14页图像覆盖图表公式；arXiv非独占分发许可"
+      },
+      {
+        "title": "固定Transformers模型实现",
+        "url": "https://github.com/huggingface/transformers/blob/360d22e2d1183af882ad437bfc74ce3337065f5d/src/transformers/models/glm5_next/modeling_glm5_next.py",
+        "version": "360d22e2；模型文件累计全文、配置/处理器及选定框架代码；随机小模型检查"
+      }
+    ],
+    "code": "labs/135-mhc-mixing/README.md",
+    "hardware": "CPU；单GPU与多GPU扩展方案另列",
+    "goals": [
+      "用精确矩阵、有限归一化与动态权重导数检验残差混合的理论边界。"
+    ],
+    "slug": "labs/mhc-mixing",
+    "link": "/zh-cn/labs/mhc-mixing",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/135-mhc-mixing/README.md"
   },
   {
     "id": "course-files-paths-terminal",

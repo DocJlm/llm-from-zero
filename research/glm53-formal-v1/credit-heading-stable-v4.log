@@ -1,0 +1,20 @@
+### Result
+{"passed":true,"path":"output/playwright/glm53-formal/final-v4/credit-heading-desktop-stable.png","scrollY":692.7999877929688,"headingTop":-474.8000183105469,"command":"python -B -X utf8 run.py --out my-sao-credit\n"}
+### Ran Playwright code
+```js
+await (async page => {
+ await page.setViewportSize({width:1365,height:1000});await page.emulateMedia({colorScheme:'light'})
+ await page.goto('http://127.0.0.1:4198/llm-from-zero/zh-cn/labs/sao-credit')
+ await page.locator('.vp-doc h1').waitFor()
+ await page.evaluate(async()=>{await document.fonts.ready;document.documentElement.style.scrollBehavior='auto';scrollTo({top:0,behavior:'instant'});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))})
+ await page.waitForFunction(()=>scrollY===0&&document.querySelector('.vp-doc h1').getBoundingClientRect().top>80&&document.querySelector('.vp-doc h1').getBoundingClientRect().top<500)
+ const path='output/playwright/glm53-formal/final-v4/credit-heading-desktop-stable.png'
+ await page.screenshot({path,animations:'disabled'})
+ const report={passed:true,path,scrollY:await page.evaluate(()=>scrollY),headingTop:await page.locator('.vp-doc h1').evaluate(el=>el.getBoundingClientRect().top),command:await page.locator('.vp-doc pre code').first().innerText()}
+ page.__glm53Audit.headingRecapture=report;return report
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4198/llm-from-zero/zh-cn/labs/sao-credit
+- Page Title: 观察不是动作：把优势沿正确的链传回去 | 零基础入门大模型
