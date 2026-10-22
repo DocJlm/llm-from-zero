@@ -1,0 +1,16 @@
+### Result
+{"status":"captured_not_yet_viewed","images":[{"index":6,"path":".references/glm-next-primary-v1/blogs/glm-5.2-image-06.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.2-blog/20260617-012551.png","alt":"img_v3_0212n_dd3e6c79-bb10-4959-9080-56eb8525b92g","naturalWidth":6006,"naturalHeight":3894},{"index":7,"path":".references/glm-next-primary-v1/blogs/glm-5.2-image-07.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.2-blog/20260617-012836.png","alt":"img_v3_0212o_51684a16-c33f-4429-aea5-9f5f7cdfc30g","naturalWidth":4239,"naturalHeight":2799},{"index":8,"path":".references/glm-next-primary-v1/blogs/glm-5.2-image-08.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.2-blog/20260617-010855.png","alt":"img_v3_0212n_3ea7ea95-4c53-4192-b613-00eccaa27b9g","naturalWidth":6166,"naturalHeight":4094},{"index":9,"path":".references/glm-next-primary-v1/blogs/glm-5.2-image-09.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.2-blog/20260617-013338.png","alt":"img_v3_0212n_f94802c4-f734-4deb-860f-1f6402907bag","naturalWidth":4000,"naturalHeight":2206},{"index":10,"path":".references/glm-next-primary-v1/blogs/glm-5.2-image-10.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.2-blog/rJRliw0WGx.png","alt":"image","naturalWidth":1280,"naturalHeight":457},{"index":11,"path":".references/glm-next-primary-v1/blogs/glm-5.2-image-11.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.2-blog/rJip3TCbGl.png","alt":"CleanShot 2026-06-16 at 21.16.26@2x","naturalWidth":1972,"naturalHeight":878}]}
+### Ran Playwright code
+```js
+await (async page => {
+ if(page.url()!=='https://z.ai/blog/glm-5.2')throw new Error('wrong source')
+ await page.setViewportSize({width:1365,height:1000});const rows=[]
+ for(const i of [6,7,8,9,10,11]){
+  const el=page.locator('img').nth(i);await el.scrollIntoViewIfNeeded();await el.evaluate(img=>img.decode())
+  const file='.references/glm-next-primary-v1/blogs/glm-5.2-image-'+String(i).padStart(2,'0')+'.png'
+  await el.screenshot({path:file});rows.push({index:i,path:file,...await el.evaluate(img=>({src:img.currentSrc,alt:img.alt,naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight}))})
+ }
+ return {status:'captured_not_yet_viewed',images:rows}
+}
+)(page);
+```
