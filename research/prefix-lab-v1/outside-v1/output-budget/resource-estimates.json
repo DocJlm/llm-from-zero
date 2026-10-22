@@ -1,0 +1,67 @@
+{
+  "kind": "design_estimates_not_measurements",
+  "parameters": 398976,
+  "FP32_parameter_gradient_Adam_payload_bytes": 6383616,
+  "FP64_parameter_gradient_Adam_payload_bytes": 12767232,
+  "global_worlds": 8,
+  "requests_per_world": 4,
+  "max_positions_per_request": 64,
+  "unshared_input_position_upper_bound": 2048,
+  "one_layer_one_FP32_attention_matrix_bytes": 2097152,
+  "not_peak_memory": true,
+  "dense_tree_mask_can_cost_more_than_saved_prefix_work": true,
+  "DDP_gradient_mean_layouts": [
+    {
+      "devices": 1,
+      "worlds_per_rank_microbatch": 1,
+      "accumulations": 8,
+      "local_world_loss_sum_multiplier": "1/8",
+      "effective_global_world_coefficient": "1/8",
+      "actual_distributed_execution": false
+    },
+    {
+      "devices": 1,
+      "worlds_per_rank_microbatch": 2,
+      "accumulations": 4,
+      "local_world_loss_sum_multiplier": "1/8",
+      "effective_global_world_coefficient": "1/8",
+      "actual_distributed_execution": false
+    },
+    {
+      "devices": 2,
+      "worlds_per_rank_microbatch": 2,
+      "accumulations": 2,
+      "local_world_loss_sum_multiplier": "1/4",
+      "effective_global_world_coefficient": "1/8",
+      "actual_distributed_execution": false
+    },
+    {
+      "devices": 4,
+      "worlds_per_rank_microbatch": 1,
+      "accumulations": 2,
+      "local_world_loss_sum_multiplier": "1/2",
+      "effective_global_world_coefficient": "1/8",
+      "actual_distributed_execution": false
+    },
+    {
+      "devices": 8,
+      "worlds_per_rank_microbatch": 1,
+      "accumulations": 1,
+      "local_world_loss_sum_multiplier": "1",
+      "effective_global_world_coefficient": "1/8",
+      "actual_distributed_execution": false
+    }
+  ],
+  "whole_world_stays_on_one_rank": true,
+  "cloud_fees": 0,
+  "observed_GPU_results": false,
+  "orig_argv": [
+    "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "C:\\Users\\___\\AppData\\Local\\Temp\\Lab138 中文 空格 69kvrmrx\\resource-budget.py",
+    "--out",
+    "output-budget"
+  ]
+}

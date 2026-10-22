@@ -1,6 +1,18 @@
 # 《零基础入门大模型》换机交接
 
 
+> **最新续作定位（Lab138前缀共享）**：2026-10-23，Goal active，父2e3a693b。新增labs/138-prefix-requests：512教师请求、严格消息/工具ID合同、虚拟队列JSON恢复、398976参数三路径祖先attention/loss/梯度/五步诊断恢复与完整CPU至8GPU设计。README及两新版候选各8节6答案，训练设计8节。正式仍300+7。详research/reading/prefix-lab-v1.md及prefix-lab-acceptance-v1.json。
+>
+> **实际核查**：三seed两精度全预测/19参数梯度；7状态边界/填充/累加/两错误对照通过。每次1074前向122反向72优化器调用（45原步27重放，最长5步）。v1清理失败、v2/v3与最终包外部成功，合4296/488/288，非288训练run。512请求23合同拒绝/3改SHA损坏包拒绝；标准库1215/45/16及45队列恢复/4更新广播例每次，两次成功。
+>
+> **最终包**：85373B/27成员，research/prefix-lab-v1/lab138-prefix-requests-v1.zip，SHA323af1633394f328fdda93a98c219affe89683e7cc54cc50ff653e9bd5d1e6ec。仓库外中文空格五命令退出0、数值/数据/恢复SHA一致，8CLI拒绝无写，外部temp清。原30Lab137与575缓存未改。原失败/日志wrapper错误保留；遗留检查点递归删除被策略拦截，已核路径并保留移入ignored实验缓存，SHA记v1-checkpoint-archive.json。
+>
+> **直接下一步**：以research/prefix-lab-v1两新版候选与Lab138接正式M2/Forge/实验三页、相关交互、下载/导航/搜索/浏览器验收。当前无实际加速、在线采样/完整训练/GPU/DDP/费用/新依赖/代理；计时矩阵等仍设计。所有后续MiniMax/多模态/其他家族/Datawhale/整书公开范围继续。
+>
+> **收尾**：全部命令终态，无浏览器/预览/代理待poll，B音频沿用户确认；首LF/12558B尾/日志前缀/非MiniMax对象保护，持续私有commit/push，不提前公开/启Pages/标complete。
+>
+
+
 > **最新续作定位（M2源码与消息合同）**：2026-10-23，Goal active，父2924701b。固定模型707行（旧697为类末尾，保留历史）、配置200、模板165、token配置495结构全文与5英文指南读完；23博客媒体实际看，1重复/2品牌。详research/reading/minimax-m2-code-v1.md与minimax-m2-code-acceptance-v1.json。正式仍300+7。
 >
 > **新证据**：sigmoid+bias选专家、未加bias权重；QK拆头前norm；固定HF路径无MTP，不能推广后端。模板最后user边界/工具ID缺校验/BOS200034对generation200019明确；4中译仅代码映射未读正文。M2.1图文数据量单位冲突/CSR与ISR/历史榜单和Meta图归属保留。
