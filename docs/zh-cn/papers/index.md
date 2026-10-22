@@ -23,4 +23,6 @@ outline: false
 
 [ChatGLM家族报告](./chatglm)把服务、开放模型和工具系统放在一起。沿着版本身份、缓存、评测分母和工具证据，读清每项结论的条件。
 
+[GLM-4.5带读](./glm45)从奖励怎样连到梯度开始，核对平均方式、长交互和图表证据。
+
 <ContentDirectory kind="paper" />

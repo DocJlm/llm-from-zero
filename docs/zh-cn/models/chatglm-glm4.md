@@ -17,6 +17,9 @@ prerequisites:
     title: 多个头怎样一起读：拆分、独立权重与输出投影
     link: /zh-cn/course/06-transformer/multi-head
 related:
+  - model-glm45
+  - paper-glm45
+  - lab-glm45-reward-gradients
   - paper-glm
   - paper-glm130b
   - paper-chatglm
@@ -165,3 +168,6 @@ GLM-4V-9B的发布配置除了语言层，还列出63层、宽1792、patch14、�
 <summary>6. 本文已经证明1M模型读懂了100万token吗？</summary>
 没有。配置与系统预算只能限定可请求的范围和部分资源下界；理解能力需要不同证据位置、答案、干扰项与失败条件的质量实验。配套CPU实验仅核整数与小型存储布局。
 </details>
+
+
+继续到[GLM-4.5带读](/zh-cn/papers/glm45)核原文中的奖励与轨迹，再用[Lab129](/zh-cn/labs/glm45-reward-gradients)比较两种归约的更新方向。

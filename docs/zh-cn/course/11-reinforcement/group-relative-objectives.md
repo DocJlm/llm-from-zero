@@ -16,6 +16,9 @@ prerequisites:
     title: 这次比平常好多少：基线、价值与优势估计
     link: /zh-cn/course/11-reinforcement/baselines-values-advantages
 related:
+  - model-glm45
+  - paper-glm45
+  - lab-glm45-reward-gradients
   - course-answer-verifiers
   - course-policy-gradients-from-expectations
   - course-preferences-reward-models
@@ -793,3 +796,6 @@ $$
 最终奖励中的长度代价也仍是回答级信号。把它广播给所有token，不等于得到了每一步推理是否正确的标签。
 
 </details>
+
+
+继续到[GLM-4.5带读](/zh-cn/papers/glm45)核原文中的奖励与轨迹，再用[Lab129](/zh-cn/labs/glm45-reward-gradients)比较两种归约的更新方向。

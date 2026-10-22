@@ -37,4 +37,6 @@ outline: false
 
 [ChatGLM到2024 GLM-4](./chatglm-glm4)把双语对话、KV分组、长窗口与工具格式串起来；先认清固定发布版本，再比较资源和评测。
 
+[GLM-4.5与Air](./glm45)沿着稀疏计算、混合思考和工具协议，区分结构、训练状态与运行条件。
+
 <ContentDirectory kind="model" />

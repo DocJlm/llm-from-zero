@@ -16,6 +16,9 @@ prerequisites:
     title: 自动求导：让手算的链式法则变成可检查的程序
     link: /zh-cn/course/04-neural-networks/autograd
 related:
+  - model-glm45
+  - paper-glm45
+  - lab-glm45-reward-gradients
   - course-probability-from-counts
   - course-learning-from-a-teacher
   - course-preferences-reward-models
@@ -602,3 +605,6 @@ AB的第一步奖励1、第二步奖励-1，初始q_A=3/4。计算after_A坐标�
 </details>
 
 剩下一个实际问题：即使梯度平均方向正确，单次反馈仍然很抖。对一道本来就简单的题拿3分，与对一道很难的题拿3分，也可能意味着不同的改进。下一步需要一个有条件的参照：当前策略从这个状态继续，平常能得到多少回报。
+
+
+继续到[GLM-4.5带读](/zh-cn/papers/glm45)核原文中的奖励与轨迹，再用[Lab129](/zh-cn/labs/glm45-reward-gradients)比较两种归约的更新方向。

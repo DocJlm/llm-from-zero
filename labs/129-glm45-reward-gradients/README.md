@@ -38,7 +38,7 @@ python -B -X utf8 run.py --out results/my-first-run
 
 默认学习率是0.1，每个目标只做一次标量梯度上升。主例theta分别从0变成0.0125和−0.00625。这里写的是最大化目标，所以沿正梯度走；如果改成最小化loss，必须给整个目标加负号。
 
-结果中的objective_before可以是0而autograd_gradient非零。两条轨迹在theta=0处的log概率相同，正负项的值抵消；它们随theta变化的速度不同，导数不抵消。“这个点的值是0”与“整个函数恒为0”是两件事。
+结果中的objective_before可以是0而autograd_gradient非零。按回答平均时，两条轨迹在theta=0处的平均log概率相同，正负项的值抵消；它们随theta变化的速度不同，导数不抵消。按token平均则因长度权重不同，目标值约为0.173287，并没有抵消成0。“这个点的值是0”与“整个函数恒为0”是两件事。
 
 也可改变起点，观察概率已经不再各占一半时的梯度：
 
@@ -71,7 +71,7 @@ GLM-4.5报告第10页展示的式子，把固定旧策略样本的奖励减去�
 
 另外计算的是教学用log概率加权目标。它能展示梯度路径和归约的差别，但没有复现GRPO的完整实现：没有新旧概率比、裁剪、采样、标准差归一化、温度调度或语言模型。报告另述基于GRPO且不使用KL，不代表所有缺少的细节都可以任意补上。
 
-回到主线，可先读[从期望分数推导策略梯度](../../docs/zh-cn/course/11-reinforcement/policy-gradients-from-expectations.md)，再读[组内相对目标](../../docs/zh-cn/course/11-reinforcement/group-relative-objectives.md)。模型结构与训练阶段见[模型制作稿](../../research/glm45-primary-v1/model-candidate.md)，具体原文证据见[论文制作稿](../../research/glm45-primary-v1/paper-candidate.md)。
+回到主线，可先读[从期望分数推导策略梯度](../../docs/zh-cn/course/11-reinforcement/policy-gradients-from-expectations.md)，再读[组内相对目标](../../docs/zh-cn/course/11-reinforcement/group-relative-objectives.md)。模型结构与训练阶段见[模型专题](../../docs/zh-cn/models/glm45.md)，具体原文证据见[论文带读](../../docs/zh-cn/papers/glm45.md)。
 
 ## 5 已有检查如何复核
 

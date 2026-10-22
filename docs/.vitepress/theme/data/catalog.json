@@ -3359,6 +3359,9 @@
       }
     ],
     "related": [
+      "model-glm45",
+      "paper-glm45",
+      "lab-glm45-reward-gradients",
       "paper-glm",
       "paper-glm130b",
       "paper-chatglm",
@@ -3530,6 +3533,66 @@
     ],
     "slug": "papers/gemini-3",
     "link": "/zh-cn/papers/gemini-3"
+  },
+  {
+    "id": "model-glm45",
+    "title": "GLM-4.5与Air：稀疏计算、混合思考和工具协议",
+    "description": "从一次程序修复任务出发，理解GLM-4.5的MoE、注意力形状、后训练、对话模板与发布物边界。",
+    "kind": "model",
+    "part": "开放权重模型的现代演进",
+    "order": 123,
+    "family": "GLM",
+    "versions": [
+      "GLM-4.5 Base与混合思考版",
+      "GLM-4.5-Air Base与混合思考版"
+    ],
+    "sourceChecked": "2026-10-22T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-multi-head-attention",
+        "title": "多个头怎样一起读：拆分、独立权重与输出投影",
+        "link": "/zh-cn/course/06-transformer/multi-head"
+      }
+    ],
+    "related": [
+      "lab-glm45-reward-gradients",
+      "model-chatglm-glm4",
+      "paper-glm45",
+      "course-group-relative-policy-optimization",
+      "course-rotary-long-context",
+      "course-structured-output",
+      "course-limited-tools",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "GLM-4.5报告v1",
+        "url": "https://arxiv.org/abs/2508.06471v1",
+        "version": "26页全文、全部13图12表"
+      },
+      {
+        "title": "GLM-4.5固定模型卡",
+        "url": "https://huggingface.co/zai-org/GLM-4.5/blob/cbb2c7cfb52fa128a9660cb1a7a78e017899e115/README.md",
+        "version": "文字全文；两幅外链图未看"
+      },
+      {
+        "title": "GLM-4.5-Air固定配置",
+        "url": "https://huggingface.co/zai-org/GLM-4.5-Air/blob/a24ceef6ce4f3536971efe9b778bdaa1bab18daa/config.json",
+        "version": "全文，与独立Base仓库配置字节同一但权重身份不同"
+      },
+      {
+        "title": "Transformers 4.54.0实现",
+        "url": "https://github.com/huggingface/transformers/blob/3fd456b200ba434e567412cc4517309482653f60/src/transformers/models/glm4_moe/modeling_glm4_moe.py",
+        "version": "注意力、路由、MoE、主模型及LM前向指定区段；未执行"
+      },
+      {
+        "title": "固定4.5对话模板",
+        "url": "https://huggingface.co/zai-org/GLM-4.5/blob/cbb2c7cfb52fa128a9660cb1a7a78e017899e115/chat_template.jinja",
+        "version": "103行全文；Air模板字节同一"
+      }
+    ],
+    "slug": "models/glm45",
+    "link": "/zh-cn/models/glm45"
   },
   {
     "id": "lab-llama-routing",
@@ -4637,6 +4700,52 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/121-small-lm-project/README.md"
   },
   {
+    "id": "paper-glm45",
+    "title": "带读GLM-4.5：分数、梯度和工具轨迹怎样接起来",
+    "description": "从一道有两份答案的题进入GLM-4.5报告，理解数据阶段、专家训练、奖励归约、长交互与评测证据。",
+    "kind": "paper",
+    "part": "训练过程与实验方法",
+    "order": 135,
+    "originalTitle": "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models",
+    "originalUrl": "https://arxiv.org/abs/2508.06471v1",
+    "code": "labs/129-glm45-reward-gradients/README.md",
+    "prerequisites": [
+      {
+        "id": "course-policy-gradients-from-expectations",
+        "title": "分数怎样产生梯度：从两种选择到整段回答",
+        "link": "/zh-cn/course/11-reinforcement/policy-gradients-from-expectations"
+      }
+    ],
+    "related": [
+      "lab-glm45-reward-gradients",
+      "paper-chatglm",
+      "model-glm45",
+      "course-group-relative-policy-optimization",
+      "course-reading-research-evidence",
+      "course-limited-tools"
+    ],
+    "sources": [
+      {
+        "title": "GLM-4.5原报告v1",
+        "url": "https://arxiv.org/abs/2508.06471v1",
+        "version": "2025-08-08；26页全文、13图12表已读"
+      },
+      {
+        "title": "固定大版发布配置",
+        "url": "https://huggingface.co/zai-org/GLM-4.5/blob/cbb2c7cfb52fa128a9660cb1a7a78e017899e115/config.json",
+        "version": "43行全文；未加载权重"
+      },
+      {
+        "title": "固定Air发布配置",
+        "url": "https://huggingface.co/zai-org/GLM-4.5-Air/blob/a24ceef6ce4f3536971efe9b778bdaa1bab18daa/config.json",
+        "version": "43行全文；未加载权重"
+      }
+    ],
+    "slug": "papers/glm45",
+    "link": "/zh-cn/papers/glm45",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/129-glm45-reward-gradients/README.md"
+  },
+  {
     "id": "lab-capability-project",
     "title": "比较一次能力适配，并保留旧题与原始失败",
     "description": "从原创记录题、同一CPU基座和六个适配分支，走到恢复、严格评分、旧题四格和固定公开模型的单多GPU研究设计。",
@@ -4978,6 +5087,44 @@
     "slug": "labs/chatglm-context-budget",
     "link": "/zh-cn/labs/chatglm-context-budget",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/128-chatglm-context-budget/README.md"
+  },
+  {
+    "id": "lab-glm45-reward-gradients",
+    "title": "奖励的平均是零，参数为什么还会动",
+    "description": "用CPU自动求导和网页解析式检查奖励中心化、长度归约与环境位置，再设计单卡至四卡的小模型训练。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 143,
+    "prerequisites": [
+      {
+        "id": "course-policy-gradients-from-expectations",
+        "title": "分数怎样产生梯度：从两种选择到整段回答",
+        "link": "/zh-cn/course/11-reinforcement/policy-gradients-from-expectations"
+      }
+    ],
+    "related": [
+      "model-glm45",
+      "paper-glm45",
+      "course-group-relative-policy-optimization",
+      "course-limited-tools"
+    ],
+    "goals": [
+      "区分一个目标的数值与导数",
+      "比较按回答和按有效token归约的不同权重",
+      "排除外部环境位置，保留可复查的错误对照",
+      "设计有固定批次与全局分母的小模型研究"
+    ],
+    "code": "labs/129-glm45-reward-gradients/README.md",
+    "sources": [
+      {
+        "title": "GLM-4.5报告v1",
+        "url": "https://arxiv.org/abs/2508.06471v1",
+        "version": "第9—10页启发问题；本实验为原创标量构造，不是GLM训练复现"
+      }
+    ],
+    "slug": "labs/glm45-reward-gradients",
+    "link": "/zh-cn/labs/glm45-reward-gradients",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/129-glm45-reward-gradients/README.md"
   },
   {
     "id": "course-files-paths-terminal",
@@ -9135,6 +9282,9 @@
       }
     ],
     "related": [
+      "model-glm45",
+      "paper-glm45",
+      "lab-glm45-reward-gradients",
       "course-probability-from-counts",
       "course-learning-from-a-teacher",
       "course-preferences-reward-models"
@@ -9369,6 +9519,9 @@
       }
     ],
     "related": [
+      "model-glm45",
+      "paper-glm45",
+      "lab-glm45-reward-gradients",
       "course-answer-verifiers",
       "course-policy-gradients-from-expectations",
       "course-preferences-reward-models"

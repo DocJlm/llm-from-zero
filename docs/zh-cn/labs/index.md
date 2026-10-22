@@ -51,4 +51,6 @@ outline: false
 
 [Lab128：先认清发布版本，再数KV缓存](./chatglm-context-budget)用标准库CPU小数组核算分组与字节数，并检查模型/tokenizer声明和输出预留。
 
+[Lab129：奖励的平均是零，参数为什么还会动](./glm45-reward-gradients)用真实CPU求导和两处交互，检查长度权重与环境位置。
+
 <ContentDirectory kind="lab" />
