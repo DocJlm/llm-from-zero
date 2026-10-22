@@ -1,0 +1,264 @@
+{
+  "passed": true,
+  "AST_blocks": [
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/tool_calling_guide.md",
+      "block": 1,
+      "source_start_line": 14,
+      "AST": "pass"
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/tool_calling_guide.md",
+      "block": 2,
+      "source_start_line": 71,
+      "AST": "fail",
+      "source_error_line": 78,
+      "message": "invalid syntax. Perhaps you forgot a comma?",
+      "source_text": "          \"parameters\": {"
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/tool_calling_guide.md",
+      "block": 3,
+      "source_start_line": 242,
+      "AST": "pass"
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/tool_calling_guide.md",
+      "block": 4,
+      "source_start_line": 397,
+      "AST": "pass"
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/tool_calling_guide.md",
+      "block": 5,
+      "source_start_line": 437,
+      "AST": "pass"
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/mlx_deploy_guide.md",
+      "block": 1,
+      "source_start_line": 35,
+      "AST": "pass"
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/hf/docs/transformers_deploy_guide.md",
+      "block": 1,
+      "source_start_line": 40,
+      "AST": "pass"
+    }
+  ],
+  "AST_pass": 6,
+  "AST_fail": 1,
+  "upstream_parser_cases": [
+    {
+      "name": "valid-flat",
+      "synthetic_text": "<minimax:tool_call><invoke name=\"lookup\"><parameter name=\"n\">2</parameter></invoke></minimax:tool_call>",
+      "returned": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "n": 2
+          }
+        }
+      ],
+      "stdout": "",
+      "no_tool_executed": true
+    },
+    {
+      "name": "valid-wrapped",
+      "synthetic_text": "<minimax:tool_call><invoke name=\"lookup\"><parameter name=\"n\">2</parameter></invoke></minimax:tool_call>",
+      "returned": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "n": 2
+          }
+        }
+      ],
+      "stdout": "",
+      "no_tool_executed": true
+    },
+    {
+      "name": "boolean-invalid-coerced",
+      "synthetic_text": "<minimax:tool_call><invoke name=\"lookup\"><parameter name=\"flag\">maybe</parameter></invoke></minimax:tool_call>",
+      "returned": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "flag": false
+          }
+        }
+      ],
+      "stdout": "",
+      "no_tool_executed": true
+    },
+    {
+      "name": "integer-invalid-kept-string",
+      "synthetic_text": "<minimax:tool_call><invoke name=\"lookup\"><parameter name=\"n\">two</parameter></invoke></minimax:tool_call>",
+      "returned": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "n": "two"
+          }
+        }
+      ],
+      "stdout": "",
+      "no_tool_executed": true
+    },
+    {
+      "name": "string-null-becomes-none",
+      "synthetic_text": "<minimax:tool_call><invoke name=\"lookup\"><parameter name=\"text\">null</parameter></invoke></minimax:tool_call>",
+      "returned": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "text": null
+          }
+        }
+      ],
+      "stdout": "",
+      "no_tool_executed": true
+    },
+    {
+      "name": "invalid-array-kept-string",
+      "synthetic_text": "<minimax:tool_call><invoke name=\"lookup\"><parameter name=\"items\">[bad]</parameter></invoke></minimax:tool_call>",
+      "returned": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "items": "[bad]"
+          }
+        }
+      ],
+      "stdout": "",
+      "no_tool_executed": true
+    },
+    {
+      "name": "missing-required-accepted",
+      "synthetic_text": "<minimax:tool_call><invoke name=\"lookup\"></invoke></minimax:tool_call>",
+      "returned": [
+        {
+          "name": "lookup",
+          "arguments": {}
+        }
+      ],
+      "stdout": "",
+      "no_tool_executed": true
+    },
+    {
+      "name": "unknown-tool-accepted",
+      "synthetic_text": "<minimax:tool_call><invoke name=\"unlisted\"><parameter name=\"x\">abc</parameter></invoke></minimax:tool_call>",
+      "returned": [
+        {
+          "name": "unlisted",
+          "arguments": {
+            "x": "abc"
+          }
+        }
+      ],
+      "stdout": "",
+      "no_tool_executed": true
+    },
+    {
+      "name": "unknown-parameter-accepted",
+      "synthetic_text": "<minimax:tool_call><invoke name=\"lookup\"><parameter name=\"extra\">abc</parameter></invoke></minimax:tool_call>",
+      "returned": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "extra": "abc"
+          }
+        }
+      ],
+      "stdout": "",
+      "no_tool_executed": true
+    },
+    {
+      "name": "duplicate-last-wins",
+      "synthetic_text": "<minimax:tool_call><invoke name=\"lookup\"><parameter name=\"n\">1</parameter><parameter name=\"n\">2</parameter></invoke></minimax:tool_call>",
+      "returned": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "n": 2
+          }
+        }
+      ],
+      "stdout": "",
+      "no_tool_executed": true
+    },
+    {
+      "name": "missing-end-empty",
+      "synthetic_text": "<minimax:tool_call><invoke name=\"lookup\"><parameter name=\"n\">1</parameter></invoke>",
+      "returned": [],
+      "stdout": "",
+      "no_tool_executed": true
+    },
+    {
+      "name": "inside-think-still-parsed",
+      "synthetic_text": "<think><minimax:tool_call><invoke name=\"lookup\"><parameter name=\"n\">3</parameter></invoke></minimax:tool_call></think>EXPLANATION",
+      "returned": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "n": 3
+          }
+        }
+      ],
+      "stdout": "",
+      "no_tool_executed": true
+    },
+    {
+      "name": "nonfinite-overflow-empties-whole-batch",
+      "synthetic_text": "<minimax:tool_call><invoke name=\"lookup\"><parameter name=\"n\">1</parameter></invoke></minimax:tool_call><minimax:tool_call><invoke name=\"lookup\"><parameter name=\"n\">Infinity</parameter></invoke></minimax:tool_call>",
+      "returned": [],
+      "stdout": "Failed to parse tool calls: cannot convert float infinity to integer\n",
+      "no_tool_executed": true
+    },
+    {
+      "name": "empty-output",
+      "synthetic_text": "plain answer",
+      "returned": [],
+      "stdout": "",
+      "no_tool_executed": true
+    }
+  ],
+  "case_count": 14,
+  "executed_scope": "Only reviewed three pure parsing functions and stdlib imports;no HTTP client/example/tool execution.",
+  "parser_sha256": "e19077d15149598cc38c648cbed6032e517e61b4f0f7c2e45be13c0919d4d993",
+  "translation_mapping": [
+    {
+      "en": "github/docs/tool_calling_guide.md",
+      "cn": "github/docs/tool_calling_guide_cn.md",
+      "en_blocks": 9,
+      "cn_blocks": 9,
+      "exact_fenced_blocks_equal": true,
+      "translation_prose_read": false
+    },
+    {
+      "en": "github/docs/sglang_deploy_guide.md",
+      "cn": "github/docs/sglang_deploy_guide_cn.md",
+      "en_blocks": 5,
+      "cn_blocks": 5,
+      "exact_fenced_blocks_equal": true,
+      "translation_prose_read": false
+    },
+    {
+      "en": "github/docs/vllm_deploy_guide.md",
+      "cn": "github/docs/vllm_deploy_guide_cn.md",
+      "en_blocks": 6,
+      "cn_blocks": 6,
+      "exact_fenced_blocks_equal": true,
+      "translation_prose_read": false
+    },
+    {
+      "en": "hf/docs/transformers_deploy_guide.md",
+      "cn": "hf/docs/transformers_deploy_guide_cn.md",
+      "en_blocks": 3,
+      "cn_blocks": 3,
+      "exact_fenced_blocks_equal": true,
+      "translation_prose_read": false
+    }
+  ]
+}

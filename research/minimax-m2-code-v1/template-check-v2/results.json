@@ -1,0 +1,123 @@
+{
+  "passed": true,
+  "scope": "Actual fixed Jinja template through installed Transformers compiler;synthetic message markers,no model/tokenizer/API/tool execution.",
+  "cases": [
+    {
+      "name": "default-system",
+      "outcome": "rendered",
+      "path": "research/minimax-m2-code-v1/template-check-v2/default-system.txt",
+      "sha256": "7533654de9da4e67b56aa8a801e9a3fbe7220b0aa00b93ad3f2fdedb0e58bd5c"
+    },
+    {
+      "name": "latest-reasoning",
+      "outcome": "rendered",
+      "path": "research/minimax-m2-code-v1/template-check-v2/latest-reasoning.txt",
+      "sha256": "a5424cbc84b2ca20e8a783816bf1383287d266867c0919dbfad1b5a8361025f4"
+    },
+    {
+      "name": "new-user-drops-old-reasoning",
+      "outcome": "rendered",
+      "path": "research/minimax-m2-code-v1/template-check-v2/new-user-drops-old-reasoning.txt",
+      "sha256": "c5e2c09f80fd1d0fde3fa2f9b0c5d3c2d716e0273c1f2efe4735144d779fb278"
+    },
+    {
+      "name": "embedded-latest",
+      "outcome": "rendered",
+      "path": "research/minimax-m2-code-v1/template-check-v2/embedded-latest.txt",
+      "sha256": "a5424cbc84b2ca20e8a783816bf1383287d266867c0919dbfad1b5a8361025f4"
+    },
+    {
+      "name": "embedded-old",
+      "outcome": "rendered",
+      "path": "research/minimax-m2-code-v1/template-check-v2/embedded-old.txt",
+      "sha256": "f33b2585d0131e8d9fed50c3e7f8072b9eabe202e038112e2935324920c60ac2"
+    },
+    {
+      "name": "empty-explicit-reasoning-bypasses-embedded-split",
+      "outcome": "rendered",
+      "path": "research/minimax-m2-code-v1/template-check-v2/empty-explicit-reasoning-bypasses-embedded-split.txt",
+      "sha256": "be91dfaeb5ef26565fa8126d2d44d071070e11f1a454fafb56b01148f3cb43d4"
+    },
+    {
+      "name": "multiple-embedded-blocks",
+      "outcome": "rendered",
+      "path": "research/minimax-m2-code-v1/template-check-v2/multiple-embedded-blocks.txt",
+      "sha256": "6cf1e03b6d6799437a5da82837a4cd3ef9894f8a1adb9612b2896c4f95a57ecc"
+    },
+    {
+      "name": "wrapped-tools",
+      "outcome": "rendered",
+      "path": "research/minimax-m2-code-v1/template-check-v2/wrapped-tools.txt",
+      "sha256": "e32ecb3f479f452f1047d07de358d9910b32a1ce5a9e7bc8bd53b977e0625c51"
+    },
+    {
+      "name": "flat-tools-rejected",
+      "outcome": "expected_rejection",
+      "exception": "TypeError",
+      "message": "Object of type Undefined is not JSON serializable"
+    },
+    {
+      "name": "object-arguments",
+      "outcome": "rendered",
+      "path": "research/minimax-m2-code-v1/template-check-v2/object-arguments.txt",
+      "sha256": "e24322a2f131b07c49f5cb0214c88d034d6f42168e76e9d30ad239b379a71f72"
+    },
+    {
+      "name": "json-string-arguments-rejected",
+      "outcome": "expected_rejection",
+      "exception": "UndefinedError",
+      "message": "'str object' has no attribute 'items'"
+    },
+    {
+      "name": "orphan-tool-rejected",
+      "outcome": "expected_rejection",
+      "exception": "TemplateError",
+      "message": "Message has tool role, but there was no previous assistant message with a tool call!"
+    },
+    {
+      "name": "tool-ids-correct",
+      "outcome": "rendered",
+      "path": "research/minimax-m2-code-v1/template-check-v2/tool-ids-correct.txt",
+      "sha256": "af539cd6de393e0e8835a827930ecf0c009d513592f889eb2e6b0c70dde390f9"
+    },
+    {
+      "name": "tool-ids-swapped",
+      "outcome": "rendered",
+      "path": "research/minimax-m2-code-v1/template-check-v2/tool-ids-swapped.txt",
+      "sha256": "af539cd6de393e0e8835a827930ecf0c009d513592f889eb2e6b0c70dde390f9"
+    },
+    {
+      "name": "user-between-call-and-result",
+      "outcome": "rendered",
+      "path": "research/minimax-m2-code-v1/template-check-v2/user-between-call-and-result.txt",
+      "sha256": "659ea1869b996e45b993160a96724cdbbef2f97af85fe8156b7cdb833193aa43"
+    },
+    {
+      "name": "nontext-and-late-system",
+      "outcome": "rendered",
+      "path": "research/minimax-m2-code-v1/template-check-v2/nontext-and-late-system.txt",
+      "sha256": "a91ded23c33f38984a4d7efe4d69814735fef61eacf48e8ea87fdb6ed0db2fc1"
+    }
+  ],
+  "case_count": 16,
+  "rejections": 3,
+  "observations": [
+    "Last-user boundary determines reasoning retention, not blanket all-history retention.",
+    "Explicit empty reasoning_content bypasses embedded think extraction;multiple embedded blocks lose middle content.",
+    "Wrapped tool schema and object arguments required by template;API JSON-string arguments need normalization.",
+    "Template does not validate tool_call_id association or late role ordering;caller must validate.",
+    "Image parts and later system/developer roles omitted in this text template."
+  ],
+  "template_sha256": "86cd6e574dec52bf6d7e678c5b46ceb5223d68b3a1130bbbc09d0a2dc0909438",
+  "source_script_sha256": "c9f266e74945dd3b53aa6b4eeeffcfb3226537142762d75a1c87f92c2dee9539",
+  "orig_argv": [
+    ".venv-resolution/Scripts/python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "research/minimax-m2-code-v1/check-template.py",
+    "--out",
+    "research/minimax-m2-code-v1/template-check-v2"
+  ],
+  "model_calls": 0
+}

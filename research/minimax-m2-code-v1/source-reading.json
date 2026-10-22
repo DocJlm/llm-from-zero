@@ -1,0 +1,156 @@
+{
+  "sources": [
+    {
+      "path": ".references/minimax-m2-primary-v1/hf/modeling_minimax_m2.py",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/757303d492a50514c312788b5247a4f696a4c6a3/modeling_minimax_m2.py",
+      "sha256": "57124f326f3c4948f6ca30943e078528f7cbdf7b4e4e91513d1bf47361654e2d",
+      "lines": 707,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "完整707行（原697是最后类的结束行，漏计文件尾__all__）；本批分1–236/237–500/501–707实际读，不倒改旧批次阅读记录。",
+        "MLP为SiLU(w1*x)*(w3*x)后w2，无偏置；路由先FP32 sigmoid，加e_score_correction_bias只用于top-k选择，混合权重仍用未加bias的sigmoid并在入选项归一化。",
+        "e_score_correction_bias是无梯度buffer，不是Parameter；仅说明此公开推理路径的保存方式，不否定论文训练中另有更新规则。训练更新规则未在此文件给出。",
+        "辅助负载函数对logits用softmax且不加correction bias，与实际路由分布不同；可作为另一正则目标，不能把它的top-k图当实际专家流量，也不能只凭不同公式断言作者bug。",
+        "Q/K RMSNorm作用于拆头前整个投影；完整配置Q6144/K1024，rotary64/每头128；不画成每个头单独norm。每层构造普通attention；sliding_window决定full/SWA，不使用attn_type_list。",
+        "完整构造/forward没有MTP模块或支路。微型实例开关use_mtp/num_mtp_modules不改变参数schema。结论只限这份HF远程文件，未审vLLM/SGLang后端，不能推广成全平台无MTP。",
+        "原@check_model_inputs在当前4.57.3前向入口失败；指南指定4.57.1同名函数接口不同。只在新副本加括号适配后8前向/1反向检查通过，原文件未改。",
+        "logits_to_keep切末端；loss含shift后CE，只有请求router_logits时才加辅助项。微型grad有限不证明真实训练稳定或完整FP8权重可运行。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/hf/configuration_minimax_m2.py",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/757303d492a50514c312788b5247a4f696a4c6a3/configuration_minimax_m2.py",
+      "sha256": "035abed680c1ead2d374621917f0bf6e0dc6647804dee0bf7c037d8fa74500c1",
+      "lines": 200,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "200行全文含docstring与构造。默认规格/示例含MiniMax7B、Mistral遗留字样；发布模型应取固定config.json，不能引用类默认值充当发布规格。",
+        "MTP字段由kwargs保留不代表模块已构造；头数与head_dim独立，use_qk_norm、rotary_dim、sliding_window需沿实际模型路径核对。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/hf/chat_template.jinja",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/757303d492a50514c312788b5247a4f696a4c6a3/chat_template.jinja",
+      "sha256": "86cd6e574dec52bf6d7e678c5b46ceb5223d68b3a1130bbbc09d0a2dc0909438",
+      "lines": 165,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "165行全文。只处理首system；后续system/developer被忽略。visible_text只拼text项，忽略image项；token表有vision标记不证明本模型视觉通路。",
+        "用last_user_index界定历史：最新user之后assistant思考保留，同一工具循环仍可用；更早user轮次思考删去。不能笼统说所有历史思考都保留。",
+        "reasoning_content为字符串时优先走显式分支，空字符串也会绕过嵌入think拆分；多个think块仅保留首reasoning和末content，非无损通用解析器。",
+        "工具定义需要tool.function包裹，tool_calls.arguments需dict.items；API JSON字符串须先正规化。字符串值不做XML转义。",
+        "拒绝孤立tool仅基于前面出现call名字，不关联tool_call_id；交换两个结果ID渲染完全相同，插入新user也未重置调用记录。渲染层不能当schema/授权/顺序校验器。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/hf/tokenizer_config.json",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/757303d492a50514c312788b5247a4f696a4c6a3/tokenizer_config.json",
+      "sha256": "60e392fea8d47660584deb3c6a716aab7b9f11fed24bc494baf5eb7ba809e882",
+      "lines": 495,
+      "read_scope": "entire structured JSON,all top fields and54added records;not BPE tokenizer",
+      "observations": [
+        "完整结构化JSON读取，54个added记录与全部顶层字段；495行文件按结构阅读，不另称BPE词表通读。",
+        "模板bos_token为]~!b[即200034；generation_config bos为角色标记]~b]即200019；EOS[e~[均200020。模板入口和裸生成入口不能重复加错标记。",
+        "200000–200049 special=true，200050–200053的think/tool标记special=false。tokenizer model_max_length40960000不等config196608的能力声明；未取tokenizer.json、未做BPE编码/解码。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/tool_calling_guide.md",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M2/blob/2e575efec12773cdc5d811341089512452bfb468/docs/tool_calling_guide.md",
+      "sha256": "190d447a434e5e1fdee04c6182bdc5a7d859f534bf210bc0dda5b9bac1be2811",
+      "lines": 485,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "485行全文含9代码块、手动解析器与示例。7份Python块全局AST审查中的工具指南第2块缺逗号（块从71行开始，报错78行附近）；保留失败，未执行完整示例。",
+        "示例flat工具schema与模板wrapped schema不一致；必须说明客户端规范化层。天气函数是固定演示回复，不是天气实查。",
+        "仅提取并执行已读的3个纯解析函数与stdlib imports；14合成输入显示未知函数/参数、缺required、错误类型、重复参数、think内工具标记等仍可能接受。Infinity转int异常会清空整批结果。未执行任何解析出的工具。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/hf/docs/transformers_deploy_guide.md",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/757303d492a50514c312788b5247a4f696a4c6a3/docs/transformers_deploy_guide.md",
+      "sha256": "327af5ff513fdcfbb743c94c3ff1e0b27fe8d6a199daaf18d91e452001f1d739",
+      "lines": 90,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "90行全文；指定transformers4.57.1、Linux/Python3.9–3.12、约220GB权重空间。当前检查Python3.13.7/4.57.3是不同环境，不能以当前失败判定原指南指定组合失败，也不能用适配微型结果宣布原部署通过。",
+        "指南版本的check_model_inputs(func)与安装版工厂接口不同；核官方固定函数，不安装旧版、不装载真实权重。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/sglang_deploy_guide.md",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M2/blob/2e575efec12773cdc5d811341089512452bfb468/docs/sglang_deploy_guide.md",
+      "sha256": "2c9ed23862e20c8a545488f9b4a04a8f463a41b604879e83ec5da9327139fe41",
+      "lines": 118,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "118行全文；安装v0.5.4.post1而故障段建议>=post3，记录内部版本差异；400K/3M容量示例不能当config192Ki以上单序列质量验证。",
+        "未执行安装、服务、FP8、GPU、多卡或后端代码；这些是历史部署资料，不作为当前直接安装建议。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/vllm_deploy_guide.md",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M2/blob/2e575efec12773cdc5d811341089512452bfb468/docs/vllm_deploy_guide.md",
+      "sha256": "1acd72322fe333368283c7b3a8b92563487e434b761d9f1704cbf2161168265d",
+      "lines": 116,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "116行全文；nightly、triton_kernels3.5.0、推理parser/append_think与PIECEWISE workaround属于此历史版本组合。",
+        "工具/思考分离与实际请求模板必须配套核验；未运行此后端，不把声明吞吐/长上下文容量当本书实测。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/mlx_deploy_guide.md",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M2/blob/2e575efec12773cdc5d811341089512452bfb468/docs/mlx_deploy_guide.md",
+      "sha256": "d20eca2300bcc00407c27d6925c9b7fdddba320cb7ffb90d4a0a9b4f1660f786",
+      "lines": 70,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "70行全文；社区4bit权重、256GB/M3 Ultra例子是指南环境，不代表本次运行或通用最低规格。",
+        "只读指南文本和命令，未取得/审阅MLX后端或量化权重，没有Apple设备性能结果。"
+      ]
+    }
+  ],
+  "translation_mapping": [
+    {
+      "en": "github/docs/tool_calling_guide.md",
+      "cn": "github/docs/tool_calling_guide_cn.md",
+      "en_blocks": 9,
+      "cn_blocks": 9,
+      "exact_fenced_blocks_equal": true,
+      "translation_prose_read": false
+    },
+    {
+      "en": "github/docs/sglang_deploy_guide.md",
+      "cn": "github/docs/sglang_deploy_guide_cn.md",
+      "en_blocks": 5,
+      "cn_blocks": 5,
+      "exact_fenced_blocks_equal": true,
+      "translation_prose_read": false
+    },
+    {
+      "en": "github/docs/vllm_deploy_guide.md",
+      "cn": "github/docs/vllm_deploy_guide_cn.md",
+      "en_blocks": 6,
+      "cn_blocks": 6,
+      "exact_fenced_blocks_equal": true,
+      "translation_prose_read": false
+    },
+    {
+      "en": "hf/docs/transformers_deploy_guide.md",
+      "cn": "hf/docs/transformers_deploy_guide_cn.md",
+      "en_blocks": 3,
+      "cn_blocks": 3,
+      "exact_fenced_blocks_equal": true,
+      "translation_prose_read": false
+    }
+  ],
+  "CN_prose_credit": 0,
+  "new_Datawhale_credit": 0,
+  "new_paper_full_read_credit": 0,
+  "compatibility_source_scope": {
+    "4.57.1": "Official commit8cb5963cc22174954e7dca2c0a3320b7dc2f4edc generic.py947–1106 check_model_inputs fullfunction actuallyread;rest file notcredited;not installed or executed.",
+    "4.57.3": "Installed check_model_inputs fullfunction actuallyread;bounded snapshot local-compat-source.json;whole generic.py notcredited.",
+    "template_compiler": "Installed _compile_jinja_template completefunction actuallyread;ImmutableSandboxedEnvironment,tojson override,raise_exception,AssistantTracker andloopcontrols;not entire dependency source."
+  }
+}

@@ -1,0 +1,476 @@
+{
+  "date": "2026-10-23",
+  "parent_commit": "2924701b9e2911758f9617a9242779f8a52a4b3d",
+  "existing_pinned_sources": [
+    {
+      "path": ".references/minimax-m2-primary-v1/hf/modeling_minimax_m2.py",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/757303d492a50514c312788b5247a4f696a4c6a3/modeling_minimax_m2.py",
+      "sha256": "57124f326f3c4948f6ca30943e078528f7cbdf7b4e4e91513d1bf47361654e2d",
+      "lines": 707,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "完整707行（原697是最后类的结束行，漏计文件尾__all__）；本批分1–236/237–500/501–707实际读，不倒改旧批次阅读记录。",
+        "MLP为SiLU(w1*x)*(w3*x)后w2，无偏置；路由先FP32 sigmoid，加e_score_correction_bias只用于top-k选择，混合权重仍用未加bias的sigmoid并在入选项归一化。",
+        "e_score_correction_bias是无梯度buffer，不是Parameter；仅说明此公开推理路径的保存方式，不否定论文训练中另有更新规则。训练更新规则未在此文件给出。",
+        "辅助负载函数对logits用softmax且不加correction bias，与实际路由分布不同；可作为另一正则目标，不能把它的top-k图当实际专家流量，也不能只凭不同公式断言作者bug。",
+        "Q/K RMSNorm作用于拆头前整个投影；完整配置Q6144/K1024，rotary64/每头128；不画成每个头单独norm。每层构造普通attention；sliding_window决定full/SWA，不使用attn_type_list。",
+        "完整构造/forward没有MTP模块或支路。微型实例开关use_mtp/num_mtp_modules不改变参数schema。结论只限这份HF远程文件，未审vLLM/SGLang后端，不能推广成全平台无MTP。",
+        "原@check_model_inputs在当前4.57.3前向入口失败；指南指定4.57.1同名函数接口不同。只在新副本加括号适配后8前向/1反向检查通过，原文件未改。",
+        "logits_to_keep切末端；loss含shift后CE，只有请求router_logits时才加辅助项。微型grad有限不证明真实训练稳定或完整FP8权重可运行。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/hf/configuration_minimax_m2.py",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/757303d492a50514c312788b5247a4f696a4c6a3/configuration_minimax_m2.py",
+      "sha256": "035abed680c1ead2d374621917f0bf6e0dc6647804dee0bf7c037d8fa74500c1",
+      "lines": 200,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "200行全文含docstring与构造。默认规格/示例含MiniMax7B、Mistral遗留字样；发布模型应取固定config.json，不能引用类默认值充当发布规格。",
+        "MTP字段由kwargs保留不代表模块已构造；头数与head_dim独立，use_qk_norm、rotary_dim、sliding_window需沿实际模型路径核对。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/hf/chat_template.jinja",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/757303d492a50514c312788b5247a4f696a4c6a3/chat_template.jinja",
+      "sha256": "86cd6e574dec52bf6d7e678c5b46ceb5223d68b3a1130bbbc09d0a2dc0909438",
+      "lines": 165,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "165行全文。只处理首system；后续system/developer被忽略。visible_text只拼text项，忽略image项；token表有vision标记不证明本模型视觉通路。",
+        "用last_user_index界定历史：最新user之后assistant思考保留，同一工具循环仍可用；更早user轮次思考删去。不能笼统说所有历史思考都保留。",
+        "reasoning_content为字符串时优先走显式分支，空字符串也会绕过嵌入think拆分；多个think块仅保留首reasoning和末content，非无损通用解析器。",
+        "工具定义需要tool.function包裹，tool_calls.arguments需dict.items；API JSON字符串须先正规化。字符串值不做XML转义。",
+        "拒绝孤立tool仅基于前面出现call名字，不关联tool_call_id；交换两个结果ID渲染完全相同，插入新user也未重置调用记录。渲染层不能当schema/授权/顺序校验器。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/hf/tokenizer_config.json",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/757303d492a50514c312788b5247a4f696a4c6a3/tokenizer_config.json",
+      "sha256": "60e392fea8d47660584deb3c6a716aab7b9f11fed24bc494baf5eb7ba809e882",
+      "lines": 495,
+      "read_scope": "entire structured JSON,all top fields and54added records;not BPE tokenizer",
+      "observations": [
+        "完整结构化JSON读取，54个added记录与全部顶层字段；495行文件按结构阅读，不另称BPE词表通读。",
+        "模板bos_token为]~!b[即200034；generation_config bos为角色标记]~b]即200019；EOS[e~[均200020。模板入口和裸生成入口不能重复加错标记。",
+        "200000–200049 special=true，200050–200053的think/tool标记special=false。tokenizer model_max_length40960000不等config196608的能力声明；未取tokenizer.json、未做BPE编码/解码。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/tool_calling_guide.md",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M2/blob/2e575efec12773cdc5d811341089512452bfb468/docs/tool_calling_guide.md",
+      "sha256": "190d447a434e5e1fdee04c6182bdc5a7d859f534bf210bc0dda5b9bac1be2811",
+      "lines": 485,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "485行全文含9代码块、手动解析器与示例。7份Python块全局AST审查中的工具指南第2块缺逗号（块从71行开始，报错78行附近）；保留失败，未执行完整示例。",
+        "示例flat工具schema与模板wrapped schema不一致；必须说明客户端规范化层。天气函数是固定演示回复，不是天气实查。",
+        "仅提取并执行已读的3个纯解析函数与stdlib imports；14合成输入显示未知函数/参数、缺required、错误类型、重复参数、think内工具标记等仍可能接受。Infinity转int异常会清空整批结果。未执行任何解析出的工具。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/hf/docs/transformers_deploy_guide.md",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/757303d492a50514c312788b5247a4f696a4c6a3/docs/transformers_deploy_guide.md",
+      "sha256": "327af5ff513fdcfbb743c94c3ff1e0b27fe8d6a199daaf18d91e452001f1d739",
+      "lines": 90,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "90行全文；指定transformers4.57.1、Linux/Python3.9–3.12、约220GB权重空间。当前检查Python3.13.7/4.57.3是不同环境，不能以当前失败判定原指南指定组合失败，也不能用适配微型结果宣布原部署通过。",
+        "指南版本的check_model_inputs(func)与安装版工厂接口不同；核官方固定函数，不安装旧版、不装载真实权重。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/sglang_deploy_guide.md",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M2/blob/2e575efec12773cdc5d811341089512452bfb468/docs/sglang_deploy_guide.md",
+      "sha256": "2c9ed23862e20c8a545488f9b4a04a8f463a41b604879e83ec5da9327139fe41",
+      "lines": 118,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "118行全文；安装v0.5.4.post1而故障段建议>=post3，记录内部版本差异；400K/3M容量示例不能当config192Ki以上单序列质量验证。",
+        "未执行安装、服务、FP8、GPU、多卡或后端代码；这些是历史部署资料，不作为当前直接安装建议。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/vllm_deploy_guide.md",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M2/blob/2e575efec12773cdc5d811341089512452bfb468/docs/vllm_deploy_guide.md",
+      "sha256": "1acd72322fe333368283c7b3a8b92563487e434b761d9f1704cbf2161168265d",
+      "lines": 116,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "116行全文；nightly、triton_kernels3.5.0、推理parser/append_think与PIECEWISE workaround属于此历史版本组合。",
+        "工具/思考分离与实际请求模板必须配套核验；未运行此后端，不把声明吞吐/长上下文容量当本书实测。"
+      ]
+    },
+    {
+      "path": ".references/minimax-m2-primary-v1/github/docs/mlx_deploy_guide.md",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M2/blob/2e575efec12773cdc5d811341089512452bfb468/docs/mlx_deploy_guide.md",
+      "sha256": "d20eca2300bcc00407c27d6925c9b7fdddba320cb7ffb90d4a0a9b4f1660f786",
+      "lines": 70,
+      "read_scope": "complete file including prose/code",
+      "observations": [
+        "70行全文；社区4bit权重、256GB/M3 Ultra例子是指南环境，不代表本次运行或通用最低规格。",
+        "只读指南文本和命令，未取得/审阅MLX后端或量化权重，没有Apple设备性能结果。"
+      ]
+    }
+  ],
+  "new_external_sources": [
+    {
+      "source": "m2-launch.html",
+      "index": 1,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffilecdn.minimax.chat%2Fpublic%2F92084bb1-5fb4-44d9-bab1-ce7f2de81a62.png&w=3840&q=75",
+      "url": "https://filecdn.minimax.chat/public/92084bb1-5fb4-44d9-bab1-ce7f2de81a62.png",
+      "filename": "m2-launch-01.png",
+      "path": ".references/minimax-m2-code-v1/m2-launch-01.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://filecdn.minimax.chat/public/92084bb1-5fb4-44d9-bab1-ce7f2de81a62.png",
+      "bytes": 94784,
+      "sha256": "c1dba24109c35229bdf54a54a78ea0bfdb506ff4c039e3423702ab0bfcdc1313",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m2-launch.html",
+      "index": 2,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffilecdn.minimax.chat%2Fpublic%2F6379df73-178f-4d3e-849e-8bc52619328c.PNG&w=3840&q=75",
+      "url": "https://filecdn.minimax.chat/public/6379df73-178f-4d3e-849e-8bc52619328c.PNG",
+      "filename": "m2-launch-02.PNG",
+      "path": ".references/minimax-m2-code-v1/m2-launch-02.PNG",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://filecdn.minimax.chat/public/6379df73-178f-4d3e-849e-8bc52619328c.PNG",
+      "bytes": 1046882,
+      "sha256": "e39fcd28e1096c62fad03588c9191d8ef6cc4889bbe1c867fb705cc2030d738b",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m2-launch.html",
+      "index": 3,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffilecdn.minimax.chat%2Fpublic%2F3cdfba08-4c91-4c43-9faf-2a934a122d0e.PNG&w=3840&q=75",
+      "url": "https://filecdn.minimax.chat/public/3cdfba08-4c91-4c43-9faf-2a934a122d0e.PNG",
+      "filename": "m2-launch-03.PNG",
+      "path": ".references/minimax-m2-code-v1/m2-launch-03.PNG",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://filecdn.minimax.chat/public/3cdfba08-4c91-4c43-9faf-2a934a122d0e.PNG",
+      "bytes": 235365,
+      "sha256": "5344d21aee4c547e5ca9fd3203cf9f93dabedd61451e1608db37e0b33d769f13",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m2-launch.html",
+      "index": 4,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffilecdn.minimax.chat%2Fpublic%2F788b51a6-ab6a-4e81-96b2-a2b4632c2eca.jpg&w=3840&q=75",
+      "url": "https://filecdn.minimax.chat/public/788b51a6-ab6a-4e81-96b2-a2b4632c2eca.jpg",
+      "filename": "m2-launch-04.jpg",
+      "path": ".references/minimax-m2-code-v1/m2-launch-04.jpg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "final_url": "https://filecdn.minimax.chat/public/788b51a6-ab6a-4e81-96b2-a2b4632c2eca.jpg",
+      "bytes": 264923,
+      "sha256": "b040eabcf71be4de5d9f2df2fc92e336204ed28cc654fe4d6b2878c779142a27",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m2-launch.html",
+      "index": 5,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffilecdn.minimax.chat%2Fpublic%2F4a6f4ea5-6ddf-4ca3-8546-68908cb8892c.png&w=3840&q=75",
+      "url": "https://filecdn.minimax.chat/public/4a6f4ea5-6ddf-4ca3-8546-68908cb8892c.png",
+      "filename": "m2-launch-05.png",
+      "path": ".references/minimax-m2-code-v1/m2-launch-05.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://filecdn.minimax.chat/public/4a6f4ea5-6ddf-4ca3-8546-68908cb8892c.png",
+      "bytes": 266673,
+      "sha256": "7c57d6d976d16e27689199e6df726b80811dcd942e7f20672a1b9835e96356b2",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m2-launch.html",
+      "index": 6,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffilecdn.minimax.chat%2Fpublic%2F6f66bf3f-e0d0-4399-ac68-4b61544e6f64.jpeg&w=3840&q=75",
+      "url": "https://filecdn.minimax.chat/public/6f66bf3f-e0d0-4399-ac68-4b61544e6f64.jpeg",
+      "filename": "m2-launch-06.jpeg",
+      "path": ".references/minimax-m2-code-v1/m2-launch-06.jpeg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "final_url": "https://filecdn.minimax.chat/public/6f66bf3f-e0d0-4399-ac68-4b61544e6f64.jpeg",
+      "bytes": 42587,
+      "sha256": "98210d5b4b5bf03a018240355dcf57a6fd6bdec55492e73c5a226b49e34a7eb0",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m2-launch.html",
+      "index": 7,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffilecdn.minimax.chat%2Fpublic%2Fa790c753-9a89-461c-b3ef-24a39a225734.jpeg&w=3840&q=75",
+      "url": "https://filecdn.minimax.chat/public/a790c753-9a89-461c-b3ef-24a39a225734.jpeg",
+      "filename": "m2-launch-07.jpeg",
+      "path": ".references/minimax-m2-code-v1/m2-launch-07.jpeg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "final_url": "https://filecdn.minimax.chat/public/a790c753-9a89-461c-b3ef-24a39a225734.jpeg",
+      "bytes": 43820,
+      "sha256": "b4dcdac33edd84ba642c5d471ddf435c022540d698c1e15b44a28e6e8c079c1f",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m2-launch.html",
+      "index": 8,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffilecdn.minimax.chat%2Fpublic%2Feb1f2af3-9ebf-4286-b242-e47016e4cdb8.jpeg&w=3840&q=75",
+      "url": "https://filecdn.minimax.chat/public/eb1f2af3-9ebf-4286-b242-e47016e4cdb8.jpeg",
+      "filename": "m2-launch-08.jpeg",
+      "path": ".references/minimax-m2-code-v1/m2-launch-08.jpeg",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "final_url": "https://filecdn.minimax.chat/public/eb1f2af3-9ebf-4286-b242-e47016e4cdb8.jpeg",
+      "bytes": 41758,
+      "sha256": "6d6a3034abba89aab9f9bc8808ec6dc37c94d4a0afa1f1dfdd65fab42628196c",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m2-launch.html",
+      "index": 9,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffilecdn.minimax.chat%2Fpublic%2F889bb8c5-8bc9-4376-9b22-15b6e4202c31.webp&w=3840&q=75",
+      "url": "https://filecdn.minimax.chat/public/889bb8c5-8bc9-4376-9b22-15b6e4202c31.webp",
+      "filename": "m2-launch-09.webp",
+      "path": ".references/minimax-m2-code-v1/m2-launch-09.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "final_url": "https://filecdn.minimax.chat/public/889bb8c5-8bc9-4376-9b22-15b6e4202c31.webp",
+      "bytes": 21356,
+      "sha256": "9bda823a1953d7c06e923bd7757ab38bd4dce897bece20550e886fc9a68acc4c",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 1,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2Fb3a9491f-c3b6-42e8-b659-6a7d2dd8158a.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/b3a9491f-c3b6-42e8-b659-6a7d2dd8158a.png",
+      "filename": "m21-posttraining-01.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-01.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/b3a9491f-c3b6-42e8-b659-6a7d2dd8158a.png",
+      "bytes": 1256698,
+      "sha256": "abf65316a65d66602a913ab4be1b6c1783af5df19d7214be2c352508625a9d77",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 2,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2F1469185b-922c-4247-99a2-66c712306a49.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/1469185b-922c-4247-99a2-66c712306a49.png",
+      "filename": "m21-posttraining-02.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-02.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/1469185b-922c-4247-99a2-66c712306a49.png",
+      "bytes": 440304,
+      "sha256": "18d414eb8d218e7140d8999061f962e0fa081a3e08d82b8b5c163d194648ba08",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 3,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2Ff7af80a5-2de0-459b-8215-f681f1c156ff.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/f7af80a5-2de0-459b-8215-f681f1c156ff.png",
+      "filename": "m21-posttraining-03.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-03.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/f7af80a5-2de0-459b-8215-f681f1c156ff.png",
+      "bytes": 184095,
+      "sha256": "cbb4d06bf72806a95d84d694d835f1900fbfaa7cf7d343b57937435f40226160",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 4,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2F3639df54-0ae5-46d4-968e-bf028f3796e1.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/3639df54-0ae5-46d4-968e-bf028f3796e1.png",
+      "filename": "m21-posttraining-04.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-04.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/3639df54-0ae5-46d4-968e-bf028f3796e1.png",
+      "bytes": 1526753,
+      "sha256": "43fff0ab52c735d20c191f71e33b2cfe4ba86c7422f6b30d3b6d3b5e502a9809",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 5,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2Fbd2bb732-f35f-4435-bb65-73f07c8e37d7.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/bd2bb732-f35f-4435-bb65-73f07c8e37d7.png",
+      "filename": "m21-posttraining-05.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-05.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/bd2bb732-f35f-4435-bb65-73f07c8e37d7.png",
+      "bytes": 381140,
+      "sha256": "119aebf908f8b3d26909b98eb48f5ef0c2aaf0e57d5b8a52bf919c759da63a84",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 6,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2F21787880-2d3e-4db1-8d06-3498288fcdc0.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/21787880-2d3e-4db1-8d06-3498288fcdc0.png",
+      "filename": "m21-posttraining-06.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-06.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/21787880-2d3e-4db1-8d06-3498288fcdc0.png",
+      "bytes": 592819,
+      "sha256": "1847fec4c33bb197adec84b04ac468cbf4cc3f4ad5e313a57921c43c2f4af126",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 7,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2F15b5e48a-92d6-4f4a-a1b4-0bd312166f12.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/15b5e48a-92d6-4f4a-a1b4-0bd312166f12.png",
+      "filename": "m21-posttraining-07.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-07.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/15b5e48a-92d6-4f4a-a1b4-0bd312166f12.png",
+      "bytes": 274154,
+      "sha256": "98d0f9f3d8ca6691cea175d25a497ed59cad3bf532683cc65da8c6f2795ce05d",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 8,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2F67fe3d7c-75bb-407b-85cc-8278ee7aa4b1.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/67fe3d7c-75bb-407b-85cc-8278ee7aa4b1.png",
+      "filename": "m21-posttraining-08.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-08.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/67fe3d7c-75bb-407b-85cc-8278ee7aa4b1.png",
+      "bytes": 1420734,
+      "sha256": "0574987f54f6a142d635dbafd6e04df8cad6bb78cb220d71057e8a6c3bcde22e",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 9,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2Fd0f5c852-1564-4916-a310-0c68b9cdc94d.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/d0f5c852-1564-4916-a310-0c68b9cdc94d.png",
+      "filename": "m21-posttraining-09.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-09.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/d0f5c852-1564-4916-a310-0c68b9cdc94d.png",
+      "bytes": 591717,
+      "sha256": "e5f73d888e600f5499fc5ac05a9049752c7872e9f4d514f28880833cbdd3ea9f",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 10,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2Fb2f640d5-cbc6-4863-9c08-d872aa4bad7c.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/b2f640d5-cbc6-4863-9c08-d872aa4bad7c.png",
+      "filename": "m21-posttraining-10.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-10.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/b2f640d5-cbc6-4863-9c08-d872aa4bad7c.png",
+      "bytes": 512248,
+      "sha256": "d5bc04055e9f0e8ec55744fb56047c45e1e2d17d78613ee44f40c0e5a11f0895",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 11,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2F2b9c93b2-2c75-43fa-9e18-ed0b1fa8fd65.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/2b9c93b2-2c75-43fa-9e18-ed0b1fa8fd65.png",
+      "filename": "m21-posttraining-11.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-11.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/2b9c93b2-2c75-43fa-9e18-ed0b1fa8fd65.png",
+      "bytes": 1225457,
+      "sha256": "53a38fc8f78c4085e59fa154e529c4c4b443def10d5ee3d4c0e54c0cf901ad47",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 12,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2Fec7ee0c6-a041-48c7-8aa7-b8480a34775f.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/ec7ee0c6-a041-48c7-8aa7-b8480a34775f.png",
+      "filename": "m21-posttraining-12.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-12.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/ec7ee0c6-a041-48c7-8aa7-b8480a34775f.png",
+      "bytes": 1750657,
+      "sha256": "9b7f1f53dfa8cc840ddf16385c37c628e490696bcc54c39f128fde44ecfd5bac",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 13,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2F9f2bbc9c-1e45-430d-9380-293b70d0af0c.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/9f2bbc9c-1e45-430d-9380-293b70d0af0c.png",
+      "filename": "m21-posttraining-13.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-13.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/9f2bbc9c-1e45-430d-9380-293b70d0af0c.png",
+      "bytes": 609279,
+      "sha256": "be076815bd5ff32dbfd344cdafa98bfc97852a3c7d12dbd5dac07afd5ec9df92",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "source": "m21-posttraining.html",
+      "index": 14,
+      "referenced_src": "/_next/image?url=https%3A%2F%2Ffile.cdn.minimax.io%2Fpublic%2F4fc21803-0653-4cad-a056-80ec8a30dc7c.png&w=3840&q=75",
+      "url": "https://file.cdn.minimax.io/public/4fc21803-0653-4cad-a056-80ec8a30dc7c.png",
+      "filename": "m21-posttraining-14.png",
+      "path": ".references/minimax-m2-code-v1/m21-posttraining-14.png",
+      "status": 200,
+      "content_type": "image/png",
+      "final_url": "https://file.cdn.minimax.io/public/4fc21803-0653-4cad-a056-80ec8a30dc7c.png",
+      "bytes": 214158,
+      "sha256": "eaaec7e5558b8cfb3f2c9c824d06352fd4093c92460fed5bd8a6673a7cb3fb60",
+      "state": "downloaded_not_viewed"
+    },
+    {
+      "path": ".references/minimax-m2-code-v1/transformers-4.57.1-head.json",
+      "url": "https://api.github.com/repos/huggingface/transformers/commits/v4.57.1",
+      "status": 200,
+      "bytes": 42340,
+      "sha256": "a4dd5f4c846d13ccbf4c5339d23a0de77c90753f6b0a24dfe2085023b424c5ab"
+    },
+    {
+      "path": ".references/minimax-m2-code-v1/transformers-4.57.1-generic.py",
+      "url": "https://raw.githubusercontent.com/huggingface/transformers/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc/src/transformers/utils/generic.py",
+      "status": 200,
+      "bytes": 40753,
+      "sha256": "b117ffb2e9d513def41ce596eb82057b8e2811c6edf29ffd0bb634979240ebed"
+    }
+  ],
+  "reading_states": "../minimax-m2-code-v1/source-reading.json andmedia-reading.json",
+  "cache_lock": "../minimax-m2-code-v1/cache-file-index.json",
+  "local_dependency_functions": [
+    {
+      "installed_version": "4.57.3",
+      "original_file": "D:\\零基础入门大模型\\.venv-dense\\Lib\\site-packages\\transformers\\utils\\generic.py",
+      "original_sha256": "fbf7e36280e99ba927a2253d6990fd0f59800cfb1de9c98088b9fe0d2532277b",
+      "line_range": [
+        947,
+        1118
+      ],
+      "slice_path": ".references/minimax-m2-code-v1/installed-4.57.3-check-model-inputs.py",
+      "slice_sha256": "96792141a4be90e5a31636bc33ba3d06311582086e32b342dac943850a958e38",
+      "signature": "def check_model_inputs(tie_last_hidden_states=True):",
+      "reading_scope": "This function body only;whole generic.py not credited."
+    },
+    {
+      "slice": ".references/minimax-m2-code-v1/installed-compile-jinja-template.py",
+      "sha256": "eecd733cd59de1d335fb68c45fa93c1a7619e65e5a81ad628b4bffa3742b673e"
+    }
+  ],
+  "upstream_snapshots_ignored_not_committed": true
+}
