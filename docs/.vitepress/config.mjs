@@ -5,6 +5,7 @@ import { buildSidebar, sections } from './content.mjs'
 import { checkMathOutput } from './math-output.mjs'
 import { mermaidFences } from './mermaid-fence.mjs'
 import { tokenizeSearch } from './search-tokenizer.mjs'
+import { deferInterFontPreload } from './font-preload.mjs'
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -14,6 +15,7 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: false,
+  transformHtml: deferInterFontPreload,
   sitemap: { hostname: 'https://docjlm.github.io/llm-from-zero/' },
   head: [
     ['meta', { name: 'theme-color', content: '#0071e3' }],

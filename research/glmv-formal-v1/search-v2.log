@@ -1,0 +1,18 @@
+### Result
+{"passed":true,"queries":[{"query":"多采一些答案","links":[{"text":"#多采一些答案，就能凑齐训练组吗","href":"/llm-from-zero/zh-cn/labs/glmv-curriculum-sampling#多采一些答案-就能凑齐训练组吗"},{"text":"#实验手册","href":"/llm-from-zero/zh-cn/labs/#实验手册"},{"text":"#多采一些答案，就能凑齐训练组吗6. 下一步怎样做真正的视觉训练实验","href":"/llm-from-zero/zh-cn/labs/glmv-curriculum-sampling#_6-下一步怎样做真正的视觉训练实验"},{"text":"#多采一些答案，就能凑齐训练组吗1. 从四枚硬币开始","href":"/llm-from-zero/zh-cn/labs/glmv-curriculum-sampling#_1-从四枚硬币开始"},{"text":"#多采一些答案，就能凑齐训练组吗2. 运行并找到输出","href":"/llm-from-zero/zh-cn/labs/glmv-curriculum-sampling#_2-运行并找到输出"},{"text":"#多采一些答案，就能凑齐训练组吗3. 平均够用和高概率够用","href":"/llm-from-zero/zh-cn/labs/glmv-curriculum-sampling#_3-平均够用和高概率够用"},{"text":"#多采一些答案，就能凑齐训练组吗4. EMA 平滑的是哪个量？","href":"/llm-from-zero/zh-cn/labs/glmv-curriculum-sampling#_4-ema-平滑的是哪个量"},{"text":"#多采一些答案，就能凑齐训练组吗5. 保留组数之外，还有两种分母","href":"/llm-from-zero/zh-cn/labs/glmv-curriculum-sampling#_5-保留组数之外-还有两种分母"}]},{"query":"从看清一张图","links":[{"text":"#GLM-V：从看清一张图到筛选一组回答","href":"/llm-from-zero/zh-cn/models/glmv#glm-v-从看清一张图到筛选一组回答"},{"text":"#GLM-V：从看清一张图到筛选一组回答1. 同一张收据，为什么“看见了”还会答错？","href":"/llm-from-zero/zh-cn/models/glmv#_1-同一张收据-为什么-看见了-还会答错"},{"text":"#GLM-V：从看清一张图到筛选一组回答7. 一张领先表不能替代完整证据","href":"/llm-from-zero/zh-cn/models/glmv#_7-一张领先表不能替代完整证据"},{"text":"#GLM-V：从看清一张图到筛选一组回答2. 三个部件怎样交接图片","href":"/llm-from-zero/zh-cn/models/glmv#_2-三个部件怎样交接图片"},{"text":"#GLM-V：从看清一张图到筛选一组回答3. 先分清型号，再比较上下文和成本","href":"/llm-from-zero/zh-cn/models/glmv#_3-先分清型号-再比较上下文和成本"},{"text":"#GLM-V：从看清一张图到筛选一组回答4. 会写思考标签，不等于接口都通用","href":"/llm-from-zero/zh-cn/models/glmv#_4-会写思考标签-不等于接口都通用"},{"text":"#GLM-V：从看清一张图到筛选一组回答5. 从文本工具调用走到视觉工具返回","href":"/llm-from-zero/zh-cn/models/glmv#_5-从文本工具调用走到视觉工具返回"},{"text":"#GLM-V：从看清一张图到筛选一组回答6. 为什么要挑“还不会全对，也不是全错”的题","href":"/llm-from-zero/zh-cn/models/glmv#_6-为什么要挑-还不会全对-也不是全错-的题"},{"text":"#GLM-V：从看清一张图到筛选一组回答8. 把机制与发布物接回自己的实验","href":"/llm-from-zero/zh-cn/models/glmv#_8-把机制与发布物接回自己的实验"}]}],"screenshots":["output/playwright/glmv-formal/search-lab-v2.png","output/playwright/glmv-formal/search-model-v2.png"],"wait_condition":"first result must match the new query target, not merely any prior result"}
+### Ran Playwright code
+```js
+await (async page => {
+ const queries=[],screenshots=[]
+ for(const [q,suffix,key,name] of [['多采一些答案','/labs/glmv-curriculum-sampling#','多采一些答案','lab'],['从看清一张图','/models/glmv#','从看清一张图','model']]){
+  await page.getByRole('searchbox').fill(q)
+  await page.waitForFunction(({suffix,key})=>{const a=document.querySelector('[role="option"] a');return a?.getAttribute('href')?.includes(suffix)&&a.textContent.includes(key)},{suffix,key})
+  const value=await page.getByRole('searchbox').inputValue();if(value!==q)throw new Error('query input')
+  const links=await page.getByRole('option').getByRole('link').evaluateAll(a=>a.map(x=>({text:x.textContent,href:x.getAttribute('href')})))
+  const file='output/playwright/glmv-formal/search-'+name+'-v2.png';await page.screenshot({path:file});screenshots.push(file);queries.push({query:value,links})
+ }
+ await page.getByRole('searchbox').press('Escape')
+ return {passed:true,queries,screenshots,wait_condition:'first result must match the new query target, not merely any prior result'}
+}
+)(page);
+```

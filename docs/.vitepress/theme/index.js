@@ -6,6 +6,7 @@ import 'viewerjs/dist/viewer.css'
 import './upstream.css'
 import './style.css'
 import Layout from './Layout.vue'
+import GlmvCurriculumLab from './components/GlmvCurriculumLab.vue'
 import Glm45RewardLab from './components/Glm45RewardLab.vue'
 import ChatGlmContextLab from './components/ChatGlmContextLab.vue'
 import ChapterIntroduction from './components/ChapterIntroduction.vue'
@@ -89,6 +90,7 @@ export default {
     app.component('ResearchReportingLab', defineAsyncComponent(() => import('./components/ResearchReportingLab.vue')))
     app.component('TinyStoriesLab', defineAsyncComponent(() => import('./components/TinyStoriesLab.vue')))
     app.component('GlmInfillingLab', defineAsyncComponent(() => import('./components/GlmInfillingLab.vue')))
+    app.component('GlmvCurriculumLab', GlmvCurriculumLab)
     app.component('Glm45RewardLab', Glm45RewardLab)
     app.component('ChatGlmContextLab', ChatGlmContextLab)
     app.component('GradientShrinkLab', defineAsyncComponent(() => import('./components/GradientShrinkLab.vue')))

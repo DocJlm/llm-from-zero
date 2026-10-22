@@ -25,4 +25,6 @@ outline: false
 
 [GLM-4.5带读](./glm45)从奖励怎样连到梯度开始，核对平均方式、长交互和图表证据。
 
+[GLM-V带读](./glmv)把平均保留组数、凑齐概率、倍率EMA与跨域证据拆开核对。
+
 <ContentDirectory kind="paper" />

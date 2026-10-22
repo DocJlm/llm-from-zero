@@ -3555,6 +3555,9 @@
       }
     ],
     "related": [
+      "model-glmv",
+      "paper-glmv",
+      "lab-glmv-curriculum-sampling",
       "lab-glm45-reward-gradients",
       "model-chatglm-glm4",
       "paper-glm45",
@@ -3727,6 +3730,48 @@
     ],
     "slug": "labs/olmo-training",
     "link": "/zh-cn/labs/olmo-training"
+  },
+  {
+    "id": "model-glmv",
+    "title": "GLM-V：从看清一张图到筛选一组回答",
+    "description": "从收据识别出发，理解视觉编码、位置与模板、视觉工具、课程采样及评测分母。",
+    "kind": "model",
+    "part": "开放权重模型的现代演进",
+    "order": 124,
+    "family": "GLM",
+    "versions": [
+      "GLM-4.1V-9B Base与Thinking",
+      "GLM-4.5V",
+      "GLM-4.6V与Flash"
+    ],
+    "sourceChecked": "2026-10-22T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-group-relative-policy-optimization",
+        "title": "同一道题多答几次：组内相对奖励",
+        "link": "/zh-cn/course/11-reinforcement/group-relative-objectives"
+      }
+    ],
+    "related": [
+      "paper-glmv",
+      "lab-glmv-curriculum-sampling",
+      "model-glm45",
+      "course-visual-evidence-evaluation"
+    ],
+    "sources": [
+      {
+        "title": "GLM-V报告v6",
+        "url": "https://arxiv.org/abs/2507.01006v6",
+        "version": "42页全文、20图3表；2026-01-01"
+      },
+      {
+        "title": "固定GLM-V代码仓库",
+        "url": "https://github.com/zai-org/GLM-V/tree/933a49c79979de86cb09bf558d9beb1f10e35b76",
+        "version": "README等九文件实际阅读；非全仓"
+      }
+    ],
+    "slug": "models/glmv",
+    "link": "/zh-cn/models/glmv"
   },
   {
     "id": "lab-olmo-rl",
@@ -4717,6 +4762,9 @@
       }
     ],
     "related": [
+      "model-glmv",
+      "paper-glmv",
+      "lab-glmv-curriculum-sampling",
       "lab-glm45-reward-gradients",
       "paper-chatglm",
       "model-glm45",
@@ -4800,6 +4848,45 @@
     "slug": "labs/capability-project",
     "link": "/zh-cn/labs/capability-project",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/122-capability-project/README.md"
+  },
+  {
+    "id": "paper-glmv",
+    "title": "带读GLM-V：奖励有差异，才有比较信号",
+    "description": "逐段读视觉表征、奖励验证、动态扩采样和跨域消融，用精确概率拆开平均够用与实际凑齐。",
+    "kind": "paper",
+    "part": "训练过程与实验方法",
+    "order": 136,
+    "originalTitle": "GLM-4.5V and GLM-4.1V-Thinking: Towards Versatile Multimodal Reasoning with Scalable Reinforcement Learning",
+    "originalUrl": "https://arxiv.org/abs/2507.01006v6",
+    "code": "labs/130-glmv-curriculum-sampling/README.md",
+    "prerequisites": [
+      {
+        "id": "course-group-relative-policy-optimization",
+        "title": "同一道题多答几次：组内相对奖励",
+        "link": "/zh-cn/course/11-reinforcement/group-relative-objectives"
+      }
+    ],
+    "related": [
+      "model-glmv",
+      "lab-glmv-curriculum-sampling",
+      "model-glm45",
+      "course-visual-evidence-evaluation"
+    ],
+    "sources": [
+      {
+        "title": "GLM-V报告v6",
+        "url": "https://arxiv.org/abs/2507.01006v6",
+        "version": "42页全文、20图3表；2026-01-01"
+      },
+      {
+        "title": "固定GLM-V代码仓库",
+        "url": "https://github.com/zai-org/GLM-V/tree/933a49c79979de86cb09bf558d9beb1f10e35b76",
+        "version": "README等九文件实际阅读；非全仓"
+      }
+    ],
+    "slug": "papers/glmv",
+    "link": "/zh-cn/papers/glmv",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/130-glmv-curriculum-sampling/README.md"
   },
   {
     "id": "lab-assistant-research",
@@ -5125,6 +5212,49 @@
     "slug": "labs/glm45-reward-gradients",
     "link": "/zh-cn/labs/glm45-reward-gradients",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/129-glm45-reward-gradients/README.md"
+  },
+  {
+    "id": "lab-glmv-curriculum-sampling",
+    "title": "多采一些答案，就能凑齐训练组吗",
+    "description": "用精确分数穷举检查组内差异、二项概率、EMA顺序与领域覆盖，再设计单卡至多卡的视觉RL实验。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 144,
+    "code": "labs/130-glmv-curriculum-sampling/README.md",
+    "goals": [
+      "区分平均保留数和凑齐目标的概率",
+      "检查倍率EMA与有效率EMA的区别",
+      "保留领域、评测与分布式更新的正确分母",
+      "设计有预算上限与可恢复状态的视觉训练实验"
+    ],
+    "prerequisites": [
+      {
+        "id": "course-group-relative-policy-optimization",
+        "title": "同一道题多答几次：组内相对奖励",
+        "link": "/zh-cn/course/11-reinforcement/group-relative-objectives"
+      }
+    ],
+    "related": [
+      "model-glmv",
+      "paper-glmv",
+      "model-glm45",
+      "course-visual-evidence-evaluation"
+    ],
+    "sources": [
+      {
+        "title": "GLM-V报告v6",
+        "url": "https://arxiv.org/abs/2507.01006v6",
+        "version": "42页全文、20图3表；2026-01-01"
+      },
+      {
+        "title": "固定GLM-V代码仓库",
+        "url": "https://github.com/zai-org/GLM-V/tree/933a49c79979de86cb09bf558d9beb1f10e35b76",
+        "version": "README等九文件实际阅读；非全仓"
+      }
+    ],
+    "slug": "labs/glmv-curriculum-sampling",
+    "link": "/zh-cn/labs/glmv-curriculum-sampling",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/130-glmv-curriculum-sampling/README.md"
   },
   {
     "id": "course-files-paths-terminal",
@@ -9519,6 +9649,9 @@
       }
     ],
     "related": [
+      "model-glmv",
+      "paper-glmv",
+      "lab-glmv-curriculum-sampling",
       "model-glm45",
       "paper-glm45",
       "lab-glm45-reward-gradients",
@@ -13694,6 +13827,9 @@
       }
     ],
     "related": [
+      "model-glmv",
+      "paper-glmv",
+      "lab-glmv-curriculum-sampling",
       "course-audio-inputs",
       "course-multimodal-instruction-data",
       "course-image-resolution-and-documents",

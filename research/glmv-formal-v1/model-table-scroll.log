@@ -1,0 +1,6 @@
+### Result
+{"passed":true,"metrics":{"width":301,"client":257,"left":44},"screenshots":["output/playwright/glmv-formal/model-320-table-right.png"]}
+### Ran Playwright code
+```js
+await (async page => {await page.setViewportSize({width:320,height:780});const t=page.locator('.vp-doc table');const metrics=await t.evaluate(el=>{el.scrollLeft=el.scrollWidth;return {width:el.scrollWidth,client:el.clientWidth,left:el.scrollLeft}});if(metrics.left<=0)throw new Error('table not scrollable');await t.evaluate(el=>scrollTo(0,el.getBoundingClientRect().top+scrollY-100));await page.screenshot({path:'output/playwright/glmv-formal/model-320-table-right.png'});await page.setViewportSize({width:1365,height:1000});return {passed:true,metrics,screenshots:['output/playwright/glmv-formal/model-320-table-right.png']}})(page);
+```

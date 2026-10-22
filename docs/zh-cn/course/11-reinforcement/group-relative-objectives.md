@@ -16,6 +16,9 @@ prerequisites:
     title: 这次比平常好多少：基线、价值与优势估计
     link: /zh-cn/course/11-reinforcement/baselines-values-advantages
 related:
+  - model-glmv
+  - paper-glmv
+  - lab-glmv-curriculum-sampling
   - model-glm45
   - paper-glm45
   - lab-glm45-reward-gradients
@@ -799,3 +802,6 @@ $$
 
 
 继续到[GLM-4.5带读](/zh-cn/papers/glm45)核原文中的奖励与轨迹，再用[Lab129](/zh-cn/labs/glm45-reward-gradients)比较两种归约的更新方向。
+
+
+继续到[GLM-V带读](/zh-cn/papers/glmv)区分奖励验证、筛样与跨域证据，再用[Lab130](/zh-cn/labs/glmv-curriculum-sampling)检查有效组预算和领域占比。

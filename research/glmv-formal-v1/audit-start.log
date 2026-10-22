@@ -1,0 +1,14 @@
+### Result
+{"started":"2026-10-22T10:16:38.359Z"}
+### Ran Playwright code
+```js
+await (async page => {
+ page.__glmvAudit={started:new Date().toISOString(),errors:[],console:[],responses:[],failedRequests:[]}
+ page.on('pageerror',e=>page.__glmvAudit.errors.push(String(e)))
+ page.on('console',m=>{if(['error','warning'].includes(m.type()))page.__glmvAudit.console.push({type:m.type(),text:m.text()})})
+ page.on('response',r=>{if(r.url().startsWith('http://127.0.0.1:4198/'))page.__glmvAudit.responses.push({url:r.url(),status:r.status()})})
+ page.on('requestfailed',r=>page.__glmvAudit.failedRequests.push({url:r.url(),failure:r.failure()}))
+ return {started:page.__glmvAudit.started}
+}
+)(page);
+```

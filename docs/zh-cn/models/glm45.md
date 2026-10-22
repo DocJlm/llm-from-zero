@@ -15,6 +15,9 @@ prerequisites:
     title: 多个头怎样一起读：拆分、独立权重与输出投影
     link: /zh-cn/course/06-transformer/multi-head
 related:
+  - model-glmv
+  - paper-glmv
+  - lab-glmv-curriculum-sampling
   - lab-glm45-reward-gradients
   - model-chatglm-glm4
   - paper-glm45
@@ -167,3 +170,6 @@ sources:
 </details>
 
 下一步可在[Lab129](/zh-cn/labs/glm45-reward-gradients)亲手观察奖励归约怎样改变梯度，再读[组内相对目标](/zh-cn/course/11-reinforcement/group-relative-objectives)与[受限工具调用](/zh-cn/course/15-applications/limited-tools)。
+
+
+继续到[GLM-V带读](/zh-cn/papers/glmv)区分奖励验证、筛样与跨域证据，再用[Lab130](/zh-cn/labs/glmv-curriculum-sampling)检查有效组预算和领域占比。

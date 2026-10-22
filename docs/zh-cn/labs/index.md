@@ -53,4 +53,6 @@ outline: false
 
 [Lab129：奖励的平均是零，参数为什么还会动](./glm45-reward-gradients)用真实CPU求导和两处交互，检查长度权重与环境位置。
 
+[Lab130：多采一些答案，就能凑齐训练组吗](./glmv-curriculum-sampling)用精确概率和交互检查采样预算与分母。
+
 <ContentDirectory kind="lab" />

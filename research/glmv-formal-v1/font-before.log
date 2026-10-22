@@ -1,0 +1,15 @@
+### Result
+{
+  "root": "\"Inter\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+  "body": "Inter, \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+  "loaded": [
+    "Inter"
+  ],
+  "preloads": [
+    "http://127.0.0.1:4198/llm-from-zero/assets/inter-roman-latin.Di8DUHzh.woff2"
+  ]
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => ({root:getComputedStyle(document.documentElement).getPropertyValue(\'--vp-font-family-base\'),body:getComputedStyle(document.body).fontFamily,loaded:[...document.fonts].filter(f=>f.status===\'loaded\').map(f=>f.family),preloads:[...document.querySelectorAll(\'link[rel=preload][as=font]\')].map(e=>e.href)})');
+```

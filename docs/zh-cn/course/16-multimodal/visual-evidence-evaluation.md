@@ -13,6 +13,9 @@ prerequisites:
     title: 小字、表格与多图为什么更难
     link: /zh-cn/course/16-multimodal/image-resolution-and-documents
 related:
+  - model-glmv
+  - paper-glmv
+  - lab-glmv-curriculum-sampling
   - course-audio-inputs
   - course-multimodal-instruction-data
   - course-image-resolution-and-documents
@@ -748,3 +751,6 @@ $$
 若参考本身标错或题意含糊，记录争议、进行人工复核，形成新的标注/协议版本并重新计算受影响比较。不要静默改参考来消除裁判分歧，也不要将两个模型同意的一句话当作额外图像证据。
 
 </details>
+
+
+继续到[GLM-V带读](/zh-cn/papers/glmv)区分奖励验证、筛样与跨域证据，再用[Lab130](/zh-cn/labs/glmv-curriculum-sampling)检查有效组预算和领域占比。

@@ -39,4 +39,6 @@ outline: false
 
 [GLM-4.5与Air](./glm45)沿着稀疏计算、混合思考和工具协议，区分结构、训练状态与运行条件。
 
+[GLM-V](./glmv)从图像表征、消息协议和视觉工具，读到课程筛样的领域覆盖。
+
 <ContentDirectory kind="model" />
