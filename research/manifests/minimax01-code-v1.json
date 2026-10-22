@@ -1,0 +1,296 @@
+{
+  "date": "2026-10-23",
+  "fixed_revisions": {
+    "legacy_text": "a7351bf2bee0e1253919d349f1ad304e6dac13e9",
+    "VL": "308b79934be140a43a0fb80f82b4e20d0ebe3cb8",
+    "GitHub": "57cf223b177e99636c7711a0f179e9fdc9c38e8a",
+    "transformers": "360d22e2d1183af882ad437bfc74ce3337065f5d",
+    "native_hf": "f7ce01366e8585a8948f19aedc8e20628c6965e5"
+  },
+  "reading_ledger": "research/reading/minimax01-code-files-v1.jsonl",
+  "file_records": 14,
+  "new_acquisitions": {
+    "checked_utc": "2026-10-22T19:09:06.773402+00:00",
+    "hf_native_revision": "f7ce01366e8585a8948f19aedc8e20628c6965e5",
+    "sources": [
+      {
+        "url": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-Text-01-hf",
+        "final_url": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-Text-01-hf",
+        "status": 200,
+        "path": ".references/minimax01-code-v1/hf-native-meta.json",
+        "bytes": 23548,
+        "sha256": "5b508cf27c1415cc1fde5ce0bdc5de091976234743c3fc3c98394dde6744513f",
+        "read_scope": "revision_and_metadata_only"
+      },
+      {
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01-hf/resolve/f7ce01366e8585a8948f19aedc8e20628c6965e5/config.json",
+        "final_url": "https://huggingface.co/api/resolve-cache/models/MiniMaxAI/MiniMax-Text-01-hf/f7ce01366e8585a8948f19aedc8e20628c6965e5/config.json?%2FMiniMaxAI%2FMiniMax-Text-01-hf%2Fresolve%2Ff7ce01366e8585a8948f19aedc8e20628c6965e5%2Fconfig.json=&etag=%22285ce3ff1b238018e71e06ca3cc8e41d390f9a18%22",
+        "status": 200,
+        "path": ".references/minimax01-code-v1/hf-native-config.json",
+        "bytes": 3005,
+        "sha256": "1aabc3ed6909534c7a8fea1163e836d6346f8d7cd5a262550fb6b30ded723cf7",
+        "read_scope": "full_122_line_config_read_and_loaded"
+      },
+      {
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01-hf/resolve/f7ce01366e8585a8948f19aedc8e20628c6965e5/tokenizer_config.json",
+        "final_url": "https://huggingface.co/api/resolve-cache/models/MiniMaxAI/MiniMax-Text-01-hf/f7ce01366e8585a8948f19aedc8e20628c6965e5/tokenizer_config.json?%2FMiniMaxAI%2FMiniMax-Text-01-hf%2Fresolve%2Ff7ce01366e8585a8948f19aedc8e20628c6965e5%2Ftokenizer_config.json=&etag=%22132f7857d77cc103da6aba654882ca94c2660e8a%22",
+        "status": 200,
+        "path": ".references/minimax01-code-v1/hf-native-tokenizer_config.json",
+        "bytes": 1388,
+        "sha256": "d05871685edb59ee3c46eba393fa3dbfab6aa8b6560a41e58b5baab01d1f19cd",
+        "read_scope": "duplicate_template_values_read_and_mapped"
+      }
+    ],
+    "weights_downloaded": false,
+    "tokenizer_payload_downloaded": false
+  },
+  "read_sources": [
+    {
+      "source_path": ".references/minimax01-primary-v1/hf-text/modeling_minimax_text_01.py",
+      "source_sha256": "ab1a67af846499682f5218f7121b3951ebbe154b2a25f7df358431dcaeaba498",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/a7351bf2bee0e1253919d349f1ad304e6dac13e9/modeling_minimax_text_01.py",
+      "status": "cumulative_full_text_read",
+      "total_lines": 1701,
+      "new_read_ranges": [
+        [
+          357,
+          1701
+        ]
+      ],
+      "knowledge_and_caveats": "RoPE只旋转rotary_dim；普通Attention误用hidden_size reshape，默认Decoder实际选Flash。Flash使用tuple KV，attn_mask被额外参数吞掉；top2权重重归一化、推理无容量丢弃。postnorm归一化后的残差；共享专家可选。Model从首softmax读旧长度，逐层斜率随深度衰减；一层时分母0是静态限制，未执行。训练checkpoint传参路径未验证。LM移位CE与路由损失；generation只留末词、未传position_ids；reorder误把线性张量当tuple。分类头末非padding位置与三种损失已读但未执行。",
+      "new_Datawhale_full_read_credit": false,
+      "prior_read_ranges": [
+        [
+          1,
+          356
+        ]
+      ],
+      "cumulative_read_ranges": [
+        [
+          1,
+          1701
+        ]
+      ],
+      "reread_ranges": [
+        [
+          1,
+          356
+        ]
+      ]
+    },
+    {
+      "source_path": ".references/minimax01-primary-v1/hf-text/configuration_minimax_text_01.py",
+      "source_sha256": "2a8b85d11eacf2b3340bdd56b950cbeae500fe29b850f3f43761300a67bd56ed",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/a7351bf2bee0e1253919d349f1ad304e6dac13e9/configuration_minimax_text_01.py",
+      "status": "full_text_read",
+      "total_lines": 152,
+      "new_read_ranges": [
+        [
+          1,
+          152
+        ]
+      ],
+      "knowledge_and_caveats": "默认小架构不是发布配置；额外head_dim/rotary_dim/attention_type经kwargs传入。num_key_value_heads=None回退查询头。文档示例与复制的sliding描述不是已执行保证；旧版类未实际配置加载。",
+      "new_Datawhale_full_read_credit": false
+    },
+    {
+      "source_path": ".references/minimax01-primary-v1/hf-vl/configuration_minimax_vl_01.py",
+      "source_sha256": "db2bc6fc0bf00b4adb440c011a2303e43ad44b2334c42b8cad75c24064859a10",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-VL-01/blob/308b79934be140a43a0fb80f82b4e20d0ebe3cb8/configuration_minimax_vl_01.py",
+      "status": "full_text_read",
+      "total_lines": 127,
+      "new_read_ranges": [
+        [
+          1,
+          127
+        ]
+      ],
+      "knowledge_and_caveats": "vision_config字典进入CONFIG_MAPPING，text_config字典进入自定义MiniMaxText01Config；default/full视觉特征策略校验，默认网格与实际发布28网格区分。该类未实例化；不推断实际视觉词元数。",
+      "new_Datawhale_full_read_credit": false
+    },
+    {
+      "source_path": ".references/minimax01-primary-v1/github/docs/transformers_deployment_guide.md",
+      "source_sha256": "f0fb791e4f7d7107c70daef2ce1f778fcd573042aa2e1411ce16da4612639347",
+      "url": "https://github.com/MiniMax-AI/MiniMax-01/blob/57cf223b177e99636c7711a0f179e9fdc9c38e8a/docs/transformers_deployment_guide.md",
+      "status": "full_text_read",
+      "total_lines": 110,
+      "new_read_ranges": [
+        [
+          1,
+          110
+        ]
+      ],
+      "knowledge_and_caveats": "指南说明转换内置支持；旧文仍说-hf权重未上传，与现已可取配置的状态不同。示例字符串content与所取模板content列表不一致需另做模板执行。GPU/Flash安装和示例未运行。",
+      "new_Datawhale_full_read_credit": false
+    },
+    {
+      "source_path": ".references/minimax01-primary-v1/github/inference/minimax-text-01.py",
+      "source_sha256": "74fc5580dcfb0777205f911c83db69c1c0403cc3d0112ded6329716b24cf9a98",
+      "url": "https://github.com/MiniMax-AI/MiniMax-01/blob/57cf223b177e99636c7711a0f179e9fdc9c38e8a/inference/minimax-text-01.py",
+      "status": "full_text_read",
+      "total_lines": 100,
+      "new_read_ranges": [
+        [
+          1,
+          100
+        ]
+      ],
+      "knowledge_and_caveats": "权重默认或int8；int8检查至少8卡，层数须整除world_size。手动层切分device_map不等于tensor parallel；顶层嵌入首卡/norm与lm_head末卡，trust_remote_code及固定eos200020。main未执行，不引用为本机成本。",
+      "new_Datawhale_full_read_credit": false
+    },
+    {
+      "source_path": ".references/minimax01-primary-v1/hf-vl/modeling_minimax_text_01.py",
+      "source_sha256": "27ba3f3a87c850eee92568e9246e12a2fe948a4b10f4630d53c21896ecc64d9e",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-VL-01/blob/308b79934be140a43a0fb80f82b4e20d0ebe3cb8/modeling_minimax_text_01.py",
+      "status": "duplicate_body_with_read_delta",
+      "total_lines": 1703,
+      "new_read_ranges": [
+        [
+          31,
+          49
+        ],
+        [
+          969,
+          978
+        ]
+      ],
+      "knowledge_and_caveats": "逐行差异已读：配置导入移动；shared_intermediate列表/元组取首项，其他正文匹配已读Text。不是第二份独立1703行通读信用。",
+      "new_Datawhale_full_read_credit": false,
+      "mapped_to": ".references/minimax01-primary-v1/hf-text/modeling_minimax_text_01.py",
+      "diff_path": "research/minimax01-code-v1/text-vl-difference.patch"
+    },
+    {
+      "source_path": ".references/minimax01-primary-v1/hf-vl/configuration_minimax_text_01.py",
+      "source_sha256": "2a8b85d11eacf2b3340bdd56b950cbeae500fe29b850f3f43761300a67bd56ed",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-VL-01/blob/308b79934be140a43a0fb80f82b4e20d0ebe3cb8/configuration_minimax_text_01.py",
+      "status": "byte_identical_duplicate_mapped",
+      "total_lines": 152,
+      "new_read_ranges": [],
+      "knowledge_and_caveats": "VL文本配置与已读Text文件逐字相同。",
+      "new_Datawhale_full_read_credit": false,
+      "mapped_to": ".references/minimax01-primary-v1/hf-text/configuration_minimax_text_01.py"
+    },
+    {
+      "source_path": ".references/minimax01-primary-v1/hf-text/main.py",
+      "source_sha256": "74fc5580dcfb0777205f911c83db69c1c0403cc3d0112ded6329716b24cf9a98",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/a7351bf2bee0e1253919d349f1ad304e6dac13e9/main.py",
+      "status": "byte_identical_duplicate_mapped",
+      "total_lines": 100,
+      "new_read_ranges": [],
+      "knowledge_and_caveats": "HF示例与已读GitHub推理脚本逐字相同。",
+      "new_Datawhale_full_read_credit": false,
+      "mapped_to": ".references/minimax01-primary-v1/github/inference/minimax-text-01.py"
+    },
+    {
+      "source_path": ".references/glm53-pipeline-v1/source/src/transformers/models/minimax/configuration_minimax.py",
+      "source_sha256": "52c8be9bde8670cb3cf39368f55e5ae22392019089ac9291aab47bf38f49878b",
+      "url": "https://github.com/huggingface/transformers/blob/360d22e2d1183af882ad437bfc74ce3337065f5d/src/transformers/models/minimax/configuration_minimax.py",
+      "status": "full_text_read",
+      "total_lines": 131,
+      "new_read_ranges": [
+        [
+          1,
+          131
+        ]
+      ],
+      "knowledge_and_caveats": "严格类型配置；default交替层顺序与实际7+1不同；旧字段由配置基类保留，rotary_dim未被本模型RoPE消费；默认num_hidden_layers=32不是发布80。实际发布配置加载与小模型配置均检查。",
+      "new_Datawhale_full_read_credit": false
+    },
+    {
+      "source_path": ".references/glm53-pipeline-v1/source/src/transformers/models/minimax/modeling_minimax.py",
+      "source_sha256": "cf43b6a6076a5ac5948ca9e8e20b70a982832d8e6b1192b8e34588241bda9caa",
+      "url": "https://github.com/huggingface/transformers/blob/360d22e2d1183af882ad437bfc74ce3337065f5d/src/transformers/models/minimax/modeling_minimax.py",
+      "status": "full_text_read",
+      "total_lines": 889,
+      "new_read_ranges": [
+        [
+          1,
+          889
+        ]
+      ],
+      "knowledge_and_caveats": "全889行：状态与KV双容器，继承长度/重排/reset及batch扩展的边界；线性分块与逐词、mask乘qkv、MLP专家打包张量与top2路由；归一化后残差、原生CE与路由损失。训练支持实际1反向。RoPE默认全head_dim，与旧rotary_dim部分旋转不同。分类/标注/QA仅pass到泛型父类，不宣称已读其实现。",
+      "new_Datawhale_full_read_credit": false
+    },
+    {
+      "source_path": ".references/minimax01-code-v1/hf-native-config.json",
+      "source_sha256": "1aabc3ed6909534c7a8fea1163e836d6346f8d7cd5a262550fb6b30ded723cf7",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01-hf/blob/f7ce01366e8585a8948f19aedc8e20628c6965e5/config.json",
+      "status": "full_text_read",
+      "total_lines": 122,
+      "new_read_ranges": [
+        [
+          1,
+          122
+        ]
+      ],
+      "knowledge_and_caveats": "layer_types是70线性10full；因子字段重命名；model_type=minimax、无旧auto_map，保留rotary_dim64/rope_theta10M/max10240000。实际native加载后cos宽128，未加载权重或读取转换器。",
+      "new_Datawhale_full_read_credit": false
+    },
+    {
+      "source_path": ".references/minimax01-code-v1/hf-native-tokenizer_config.json",
+      "source_sha256": "d05871685edb59ee3c46eba393fa3dbfab6aa8b6560a41e58b5baab01d1f19cd",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-Text-01-hf/blob/f7ce01366e8585a8948f19aedc8e20628c6965e5/tokenizer_config.json",
+      "status": "duplicate_JSON_value_mapped",
+      "total_lines": 10,
+      "new_read_ranges": [],
+      "knowledge_and_caveats": "全10行已看并与旧模板JSON值对照相同；要求content文本列表而非示例裸字符串，函数/tools/generation分支相同。未加载tokenizer或执行Jinja。",
+      "new_Datawhale_full_read_credit": false,
+      "mapped_to": ".references/minimax01-primary-v1/hf-text/tokenizer_config.json",
+      "byte_identical": true
+    },
+    {
+      "source_path": ".references/glm53-pipeline-v1/source/src/transformers/cache_utils.py",
+      "source_sha256": "36c4cd52d66f39fdb51fa2fc92cfc43e2e8b152e07f7c2a17186eac1e81237e7",
+      "url": "https://github.com/huggingface/transformers/blob/360d22e2d1183af882ad437bfc74ce3337065f5d/src/transformers/cache_utils.py",
+      "status": "partial_text_read",
+      "total_lines": 2334,
+      "new_read_ranges": [
+        [
+          90,
+          192
+        ],
+        [
+          1452,
+          1540
+        ],
+        [
+          1672,
+          1694
+        ],
+        [
+          1779,
+          1807
+        ],
+        [
+          1915,
+          2007
+        ]
+      ],
+      "knowledge_and_caveats": "读取采用的动态层拼接、lazy槽位补齐、默认长度、batch选择/重复、reorder/reset及DynamicCache初始化。MiniMax未传config而补普通DynamicLayer，导致第0槽位空长度，reorder/reset只遍历layers。不是全部cache_utils通读。",
+      "new_Datawhale_full_read_credit": false
+    },
+    {
+      "source_path": ".references/glm53-pipeline-v1/source/src/transformers/masking_utils.py",
+      "source_sha256": "03912b9f8910358966351495075895ef0e8f5048f15226271d700ea268fef08c",
+      "url": "https://github.com/huggingface/transformers/blob/360d22e2d1183af882ad437bfc74ce3337065f5d/src/transformers/masking_utils.py",
+      "status": "partial_text_read",
+      "total_lines": 1570,
+      "new_read_ranges": [
+        [
+          1443,
+          1473
+        ]
+      ],
+      "knowledge_and_caveats": "create_recurrent_attention_mask只在2D有效遮罩/多词段保留尾段；单词生成假定非padding并省略遮罩。4D不会自动给线性层提供padding；不能把去padding等同样本隔离。其他mask构造依赖未全文审计。",
+      "new_Datawhale_full_read_credit": false
+    }
+  ],
+  "web_discovery": {
+    "url": "https://huggingface.co/docs/transformers/main/en/model_doc/minimax",
+    "read_scope": "visible page133-188 architecture/license/native usage excerpt only; not full page or linked models",
+    "used_for": "locate separate native -hf route, not current model recommendations"
+  },
+  "new_Datawhale_credit": 0,
+  "full_paper_reread": false,
+  "sources_not_committed": true
+}

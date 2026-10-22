@@ -1,0 +1,77 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\research\minimax01-code-v1\check-native.py", line 29, in attempt
+    result=fn();row={'name':name,'outcome':'returned','result':result}
+  File "D:\零基础入门大模型\research\minimax01-code-v1\check-native.py", line 50, in automatic
+    y=model(ids[:,split:],past_key_values=copy.deepcopy(cache),use_cache=True).logits
+      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1881, in _call_impl
+    return inner()
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1829, in inner
+    result = forward_call(*args, **kwargs)
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\utils\generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\models\minimax\modeling_minimax.py", line 829, in forward
+    outputs: MoeModelOutputWithPast = self.model(
+                                      ~~~~~~~~~~^
+        input_ids=input_ids,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\utils\generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\utils\output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\models\minimax\modeling_minimax.py", line 685, in forward
+    hidden_states = decoder_layer(
+        hidden_states,
+    ...<5 lines>...
+        **kwargs,
+    )
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\models\minimax\modeling_minimax.py", line 563, in forward
+    hidden_states, _ = self.self_attn(
+                       ~~~~~~~~~~~~~~^
+        hidden_states=hidden_states,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\models\minimax\modeling_minimax.py", line 434, in forward
+    attn_output, attn_weights = attention_interface(
+                                ~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<7 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\零基础入门大模型\.references\glm53-pipeline-v1\source\src\transformers\models\minimax\modeling_minimax.py", line 381, in eager_attention_forward
+    attn_weights = attn_weights + attention_mask
+                   ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+RuntimeError: The size of tensor a (255) must match the size of tensor b (127) at non-singleton dimension 3

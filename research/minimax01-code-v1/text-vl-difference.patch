@@ -1,0 +1,29 @@
+--- Text fixed release
++++ VL text variant
+@@ -31,7 +31,6 @@
+     replace_return_docstrings,
+ )
+ from transformers.utils.import_utils import is_torch_fx_available
+-from .configuration_minimax_text_01 import MiniMaxText01Config
+ 
+ if is_flash_attn_2_available():
+     from flash_attn import flash_attn_func, flash_attn_varlen_func
+@@ -43,7 +42,8 @@
+ # It means that the function will not be traced through and simply appear as a node in the graph.
+ if is_torch_fx_available():
+     _prepare_4d_causal_attention_mask = torch.fx.wrap(_prepare_4d_causal_attention_mask)
+-    
++
++from .configuration_minimax_text_01 import MiniMaxText01Config
+ use_triton = eval(os.environ.get("use_triton", default="False"))
+ debug = eval(os.environ.get("debug", default="False"))
+ do_eval = eval(os.environ.get("do_eval", default="False"))
+@@ -969,6 +969,8 @@
+         self.layernorm_mlp_beta = getattr(config, 'layernorm_mlp_beta', 1)
+ 
+         shared_intermediate = getattr(config, 'shared_intermediate_size', 0)
++        if isinstance(shared_intermediate, (list, tuple)):
++            shared_intermediate = shared_intermediate[0]
+         self.shared_moe = False
+         if shared_intermediate > 0:
+             self.shared_moe = True

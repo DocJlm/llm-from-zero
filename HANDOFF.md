@@ -1,6 +1,18 @@
 # 《零基础入门大模型》换机交接
 
 
+> **最新续作定位（MiniMax文本缓存与生成）**：2026-10-23，Goal active，父8c2d4301。旧Text补357—1701累计全读，原生Transformers模型889行与配置全读；14范围账含4重复/差异映射、2依赖局部。模型候选和代码伴读各8节6答案/22本地引用，正式仍294+7。详research/reading/minimax01-code-v1.md与minimax01-code-acceptance-v1.json。
+>
+> **版本与执行**：旧Text a7351bf2/VL308b7993；原生360d22e2及-hf配置f7ce0136。旧版18数值场景/16前缀、54线性入口、6词MoE参考及遮罩参数记录器；不是完整旧模型/Flash内核。原生两个22492参数7线性+1softmax模型35入口33完成，3 generate返回；1反向75有限非零梯度/0优化器。独立target新增einops0.8.1一包，0GPU/费用/新代理/分词图像运行。
+>
+> **必须保留的边界**：旧版缓存忽略新段mask、训练/do_eval返回None、Decoder mask参数丢失、线性cache reorder越界；普通eager投影reshape问题并非默认Flash路径。原生默认长度读空layer0，多词续算2报错；显式位置/mask四组一致。单词错位置被放大诊断证实；reorder/reset遗漏线性状态，batch repeat/select尾槽越界，crop明确不支持。generate返回不抵消边界。原生实际全128维RoPE与旧rotary_dim64不同，转换权重语义未评。
+>
+> **直接下一步**：读VL图像/处理器/模型视觉合并与采用编码器链路，核MR-NIAH真实数据/响应适配，完成Lab136训练/资源设计、包、交互与正式集成。M1/CISPO至后续全部版本、多模态、其他家族、Datawhale和全书范围继续；B音频确认沿用。
+>
+> **收尾**：251旧缓存/4采用原生文件SHA未变，新增来源3项HTTP200；所有命令终态，无浏览器/预览/代理待poll。维护首LF、历史12558B尾、日志前缀、非MiniMax对象；持续私有commit/push，首版验收前不公开/启Pages/标complete。
+>
+
+
 > **最新续作定位（MiniMax01全文与算术核查）**：2026-10-23，Goal active，父a50985cb。2501.08313v1的68页文本、48页PNG与1细节已读，17图14表16编号式/114主书目；图17外圈微字和嵌套案例科学图保留具体范围。8节6答案带读候选已写，正式仍294内容+7导航。详research/reading/minimax01-primary-v1.md及minimax01-primary-acceptance-v1.json。
 >
 > **固定来源/旧账**：GitHub57cf223b、HF Text a7351bf2/VL308b7993，共42获取项。10实际文件范围+4许可重复映射，Text模型只读1—356行，剩余代码不冒称已读。47旧记录对账（39直接MiniMax/4相关/3上下文/1数学同名），0新Datawhale通读信用；既有7图不重新记看图。
