@@ -16,6 +16,9 @@ prerequisites:
     title: 分数怎样产生梯度：从两种选择到整段回答
     link: /zh-cn/course/11-reinforcement/policy-gradients-from-expectations
 related:
+  - model-glm5
+  - paper-glm5
+  - lab-glm5-async-credit
   - course-learning-from-scores
   - course-preferences-reward-models
 goals:
@@ -782,3 +785,6 @@ $$
 可以先核对日志对应的参数时点、old身份、KL方向与估计式、有效分母、早停是否回退，以及更新后是否重新计算诊断。随后用事先保留的问题评价正确性、格式、拒答和原有能力，并同时记录生成长度与采样、评分、训练成本。验收条件应在看结果前确定，不能只选最漂亮的一条训练曲线。
 
 </details>
+
+
+继续到[GLM-5带读](/zh-cn/papers/glm5)区分异步任务里的概率、权重和梯度，再用[Lab131](/zh-cn/labs/glm5-async-credit)复算与检查轨迹记录。

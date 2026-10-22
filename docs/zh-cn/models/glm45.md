@@ -15,6 +15,9 @@ prerequisites:
     title: 多个头怎样一起读：拆分、独立权重与输出投影
     link: /zh-cn/course/06-transformer/multi-head
 related:
+  - model-glm5
+  - paper-glm5
+  - lab-glm5-async-credit
   - model-glmv
   - paper-glmv
   - lab-glmv-curriculum-sampling
@@ -173,3 +176,6 @@ sources:
 
 
 继续到[GLM-V带读](/zh-cn/papers/glmv)区分奖励验证、筛样与跨域证据，再用[Lab130](/zh-cn/labs/glmv-curriculum-sampling)检查有效组预算和领域占比。
+
+
+继续到[GLM-5带读](/zh-cn/papers/glm5)区分异步任务里的概率、权重和梯度，再用[Lab131](/zh-cn/labs/glm5-async-credit)复算与检查轨迹记录。

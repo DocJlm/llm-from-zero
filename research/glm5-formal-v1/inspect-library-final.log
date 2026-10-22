@@ -1,0 +1,6 @@
+### Result
+{"url":"http://127.0.0.1:4198/llm-from-zero/zh-cn/reading","favorites":"[\"paper-glm5\"]","links":[{"text":"​","href":"#我的阅读与收藏"},{"text":"带读GLM-5：公式里的权重，还要不要再求一次导？","href":"/llm-from-zero/zh-cn/papers/glm5"},{"text":"同样的权重数值，为什么会反向更新？","href":"/llm-from-zero/zh-cn/labs/glm5-async-credit"},{"text":"GLM-5：一段任务跨过几次模型更新","href":"/llm-from-zero/zh-cn/models/glm5"},{"text":"带读GLM-5：公式里的权重，还要不要再求一次导？","href":"/llm-from-zero/zh-cn/papers/glm5"}]}
+### Ran Playwright code
+```js
+await (async page => ({url:page.url(),favorites:await page.evaluate(()=>localStorage.getItem('llm0-favorites-v1')),links:await page.getByRole('main').getByRole('link').evaluateAll(a=>a.map(x=>({text:x.textContent,href:x.getAttribute('href')})))}))(page);
+```

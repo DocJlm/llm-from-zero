@@ -13,6 +13,9 @@ prerequisites:
     title: 分数怎样产生梯度：从两种选择到整段回答
     link: /zh-cn/course/11-reinforcement/policy-gradients-from-expectations
 related:
+  - model-glm5
+  - paper-glm5
+  - lab-glm5-async-credit
   - model-glmv
   - paper-glmv
   - lab-glmv-curriculum-sampling
@@ -185,3 +188,6 @@ Air还有一个不能靠解释消掉的内部差异：图1给代理55.2、编码
 
 
 继续到[GLM-V带读](/zh-cn/papers/glmv)区分奖励验证、筛样与跨域证据，再用[Lab130](/zh-cn/labs/glmv-curriculum-sampling)检查有效组预算和领域占比。
+
+
+继续到[GLM-5带读](/zh-cn/papers/glm5)区分异步任务里的概率、权重和梯度，再用[Lab131](/zh-cn/labs/glm5-async-credit)复算与检查轨迹记录。

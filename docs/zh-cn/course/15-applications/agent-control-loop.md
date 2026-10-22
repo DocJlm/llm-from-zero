@@ -16,6 +16,9 @@ prerequisites:
     title: 这次错误发生在检索，还是发生在回答
     link: /zh-cn/course/15-applications/retrieval-answer-evaluation
 related:
+  - model-glm5
+  - paper-glm5
+  - lab-glm5-async-credit
   - course-delivering-a-debuggable-assistant
   - course-task-state-and-memory
   - course-structured-output
@@ -886,3 +889,6 @@ $$
 最后的对照仍需回到三个原问题逐项检查：取得了哪些材料，回答哪些陈述有支持，未知或缺资料是否说明得当。一个进程停止、一个JSON通过，或一条轨迹看起来合理，都不能独自完成这些判断。
 
 </details>
+
+
+继续到[GLM-5带读](/zh-cn/papers/glm5)区分异步任务里的概率、权重和梯度，再用[Lab131](/zh-cn/labs/glm5-async-credit)复算与检查轨迹记录。

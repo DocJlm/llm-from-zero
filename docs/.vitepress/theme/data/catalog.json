@@ -3555,6 +3555,9 @@
       }
     ],
     "related": [
+      "model-glm5",
+      "paper-glm5",
+      "lab-glm5-async-credit",
       "model-glmv",
       "paper-glmv",
       "lab-glmv-curriculum-sampling",
@@ -3810,6 +3813,52 @@
     "slug": "labs/olmo-rl",
     "link": "/zh-cn/labs/olmo-rl",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/48-olmo-rl"
+  },
+  {
+    "id": "model-glm5",
+    "title": "GLM-5：一段任务跨过几次模型更新",
+    "description": "从等待工具返回的长任务出发，理解DSA、MTP、异步强化学习、动作概率记录和工程评测。",
+    "kind": "model",
+    "part": "开放权重模型的现代演进",
+    "order": 125,
+    "family": "GLM",
+    "versions": [
+      "GLM-5",
+      "GLM-5-FP8"
+    ],
+    "sourceChecked": "2026-10-22T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-ppo-clipping",
+        "title": "PPO究竟截断了什么：旧回答、概率比与裁剪",
+        "link": "/zh-cn/course/11-reinforcement/ppo-clipping"
+      }
+    ],
+    "related": [
+      "paper-glm5",
+      "lab-glm5-async-credit",
+      "model-glm45",
+      "course-agent-control-loop"
+    ],
+    "sources": [
+      {
+        "title": "GLM-5原报告v2",
+        "url": "https://arxiv.org/abs/2602.15763v2",
+        "version": "2026-02-24，40页全文及13图13表"
+      },
+      {
+        "title": "固定GLM-5发布配置",
+        "url": "https://huggingface.co/zai-org/GLM-5/blob/c183ef8c61faee82855eca1ed9bb3a9a7ce3b0b2/config.json",
+        "version": "配置与选定配套实际读取，未运行模型"
+      },
+      {
+        "title": "固定slime损失函数",
+        "url": "https://github.com/THUDM/slime/blob/18868a79b0b083a093798a94ed0f8cb4f71b9c14/slime/utils/ppo_utils.py",
+        "version": "选定区段，十月代码不等于二月训练快照"
+      }
+    ],
+    "slug": "models/glm5",
+    "link": "/zh-cn/models/glm5"
   },
   {
     "id": "paper-llama-2",
@@ -4762,6 +4811,9 @@
       }
     ],
     "related": [
+      "model-glm5",
+      "paper-glm5",
+      "lab-glm5-async-credit",
       "model-glmv",
       "paper-glmv",
       "lab-glmv-curriculum-sampling",
@@ -4887,6 +4939,50 @@
     "slug": "papers/glmv",
     "link": "/zh-cn/papers/glmv",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/130-glmv-curriculum-sampling/README.md"
+  },
+  {
+    "id": "paper-glm5",
+    "title": "带读GLM-5：公式里的权重，还要不要再求一次导？",
+    "description": "拆开旧权重与计算后端，比较硬mask、PPO和CISPO，检验同值异梯度与评测分母。",
+    "kind": "paper",
+    "part": "训练过程与实验方法",
+    "order": 137,
+    "originalTitle": "GLM-5: from Vibe Coding to Agentic Engineering",
+    "originalUrl": "https://arxiv.org/abs/2602.15763v2",
+    "code": "labs/131-glm5-async-credit/README.md",
+    "prerequisites": [
+      {
+        "id": "course-ppo-clipping",
+        "title": "PPO究竟截断了什么：旧回答、概率比与裁剪",
+        "link": "/zh-cn/course/11-reinforcement/ppo-clipping"
+      }
+    ],
+    "related": [
+      "model-glm5",
+      "lab-glm5-async-credit",
+      "model-glm45",
+      "course-agent-control-loop"
+    ],
+    "sources": [
+      {
+        "title": "GLM-5原报告v2",
+        "url": "https://arxiv.org/abs/2602.15763v2",
+        "version": "2026-02-24，40页全文及13图13表"
+      },
+      {
+        "title": "固定GLM-5发布配置",
+        "url": "https://huggingface.co/zai-org/GLM-5/blob/c183ef8c61faee82855eca1ed9bb3a9a7ce3b0b2/config.json",
+        "version": "配置与选定配套实际读取，未运行模型"
+      },
+      {
+        "title": "固定slime损失函数",
+        "url": "https://github.com/THUDM/slime/blob/18868a79b0b083a093798a94ed0f8cb4f71b9c14/slime/utils/ppo_utils.py",
+        "version": "选定区段，十月代码不等于二月训练快照"
+      }
+    ],
+    "slug": "papers/glm5",
+    "link": "/zh-cn/papers/glm5",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/131-glm5-async-credit/README.md"
   },
   {
     "id": "lab-assistant-research",
@@ -5255,6 +5351,54 @@
     "slug": "labs/glmv-curriculum-sampling",
     "link": "/zh-cn/labs/glmv-curriculum-sampling",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/130-glmv-curriculum-sampling/README.md"
+  },
+  {
+    "id": "lab-glm5-async-credit",
+    "title": "同样的权重数值，为什么会反向更新？",
+    "description": "用标量自动求导、解析式与有限差分比较五种目标，再检查token编号、轨迹版本和补组。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 145,
+    "code": "labs/131-glm5-async-credit/README.md",
+    "goals": [
+      "区分目标的前向数值和梯度",
+      "比较硬mask、PPO裁剪与CISPO权重截断",
+      "保留token、采样概率、版本和有效分母",
+      "设计CPU至多GPU的有界异步训练实验"
+    ],
+    "prerequisites": [
+      {
+        "id": "course-ppo-clipping",
+        "title": "PPO究竟截断了什么：旧回答、概率比与裁剪",
+        "link": "/zh-cn/course/11-reinforcement/ppo-clipping"
+      }
+    ],
+    "related": [
+      "model-glm5",
+      "paper-glm5",
+      "model-glm45",
+      "course-agent-control-loop"
+    ],
+    "sources": [
+      {
+        "title": "GLM-5原报告v2",
+        "url": "https://arxiv.org/abs/2602.15763v2",
+        "version": "2026-02-24，40页全文及13图13表"
+      },
+      {
+        "title": "固定GLM-5发布配置",
+        "url": "https://huggingface.co/zai-org/GLM-5/blob/c183ef8c61faee82855eca1ed9bb3a9a7ce3b0b2/config.json",
+        "version": "配置与选定配套实际读取，未运行模型"
+      },
+      {
+        "title": "固定slime损失函数",
+        "url": "https://github.com/THUDM/slime/blob/18868a79b0b083a093798a94ed0f8cb4f71b9c14/slime/utils/ppo_utils.py",
+        "version": "选定区段，十月代码不等于二月训练快照"
+      }
+    ],
+    "slug": "labs/glm5-async-credit",
+    "link": "/zh-cn/labs/glm5-async-credit",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/131-glm5-async-credit/README.md"
   },
   {
     "id": "course-files-paths-terminal",
@@ -9587,6 +9731,9 @@
       }
     ],
     "related": [
+      "model-glm5",
+      "paper-glm5",
+      "lab-glm5-async-credit",
       "course-learning-from-scores",
       "course-preferences-reward-models"
     ],
@@ -13119,6 +13266,9 @@
       }
     ],
     "related": [
+      "model-glm5",
+      "paper-glm5",
+      "lab-glm5-async-credit",
       "course-delivering-a-debuggable-assistant",
       "course-task-state-and-memory",
       "course-structured-output",

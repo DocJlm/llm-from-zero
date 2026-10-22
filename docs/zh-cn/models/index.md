@@ -41,4 +41,6 @@ outline: false
 
 [GLM-V](./glmv)从图像表征、消息协议和视觉工具，读到课程筛样的领域覆盖。
 
+[GLM-5](./glm5)从长任务的等待、概率与版本记录，连接注意力设计与异步训练。
+
 <ContentDirectory kind="model" />

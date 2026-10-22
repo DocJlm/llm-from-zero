@@ -55,4 +55,6 @@ outline: false
 
 [Lab130：多采一些答案，就能凑齐训练组吗](./glmv-curriculum-sampling)用精确概率和交互检查采样预算与分母。
 
+[Lab131：同样的权重数值，为什么会反向更新](./glm5-async-credit)可复算五种目标，并检查轨迹编号与分母。
+
 <ContentDirectory kind="lab" />

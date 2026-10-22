@@ -27,4 +27,6 @@ outline: false
 
 [GLM-V带读](./glmv)把平均保留组数、凑齐概率、倍率EMA与跨域证据拆开核对。
 
+[GLM-5带读](./glm5)比较重要性权重是否求导，拆开硬mask、PPO和CISPO。
+
 <ContentDirectory kind="paper" />
