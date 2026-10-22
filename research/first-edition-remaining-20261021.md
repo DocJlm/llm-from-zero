@@ -1,5 +1,7 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-22续更：GLM5.3/Flash两博客/11图、四固定发布物与选定源码完成本批41条阅读核；8节候选与实验设计，正式仍288内容+7导航。下一SAO/mHC原文、Flash配置/缓存/视觉路径、原创池化实验与正式集成；全书其余范围保留，详reading/glm53-primary-v1.md。
+
 > 2026-10-22续更：GLM5.1/5.2与Bebop三正式页、IndexCache18页全文、Lab132包完成本批有界验收；现288内容+7导航、287测试、39有效最终图。下一5.3/Flash及全家族/多模态/Datawhale正文Notebook练习媒体与整书验收，以下早期计数/下一步为历史，以reading/glm-next-formal-v1.md和本条为准。
 
 > 2026-10-22续更：GLM5.1/5.2官方博客、Bebop30页、32文件范围与Lab132完成研究批；两个候选稿尚未正式集成。正式仍285内容+7导航。下一IndexCache全文（目前仅摘要），再两稿/Lab132三页/交互/包/网页验收，5.3等其余范围继续。当前证据以reading/glm-next-primary-v1.md及glm-next-primary-acceptance-v1.json为准，不把旧下步/计数当现状。

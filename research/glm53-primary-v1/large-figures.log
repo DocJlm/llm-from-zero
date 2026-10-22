@@ -1,0 +1,19 @@
+### Result
+{"url":"https://z.ai/blog/glm-5.3","shots":[{"index":5,"path":".references/glm53-primary-v1/blogs/glm-5.3-image-5.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.3-blog/S1UsYfhUGl.png","bounds":{"x":320.015625,"y":533,"width":959.96875,"height":567.0625}},{"index":6,"path":".references/glm53-primary-v1/blogs/glm-5.3-image-6.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.3-blog/SyHnYGhUMg.png","bounds":{"x":320.015625,"y":208.125,"width":959.96875,"height":683.203125}},{"index":7,"path":".references/glm53-primary-v1/blogs/glm-5.3-image-7.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.3-blog/20260814-124300.png","bounds":{"x":320.015625,"y":374.828125,"width":959.96875,"height":350.5625}}],"other_media":[]}
+### Ran Playwright code
+```js
+await (async page => {
+ await page.setViewportSize({width:1600,height:1100})
+ const flash=page.url().endsWith('glm-5.3-flash'),indices=flash?[5,6,7,8,9,10,11,12]:[5,6,7],name=flash?'glm-5.3-flash':'glm-5.3',shots=[]
+ for(const n of indices){
+  const el=page.locator('img').nth(n)
+  await el.scrollIntoViewIfNeeded()
+  await el.evaluate(e=>e.decode())
+  const path='.references/glm53-primary-v1/blogs/'+name+'-image-'+n+'.png'
+  await el.screenshot({path})
+  shots.push({index:n,path,src:await el.getAttribute('src'),bounds:await el.boundingBox()})
+ }
+ return {url:page.url(),shots,other_media:await page.locator('video,iframe,canvas').evaluateAll(es=>es.map(e=>({tag:e.tagName,src:e.getAttribute('src'),title:e.getAttribute('title')})))}
+}
+)(page);
+```

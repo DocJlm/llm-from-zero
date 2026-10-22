@@ -1,0 +1,19 @@
+### Result
+{"url":"https://z.ai/blog/glm-5.3-flash","shots":[{"index":5,"path":".references/glm53-primary-v1/blogs/glm-5.3-flash-image-5.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.3-flash-blog/ryTOUL3vGe.png","bounds":{"x":320,"y":671,"width":456,"height":256.5}},{"index":6,"path":".references/glm53-primary-v1/blogs/glm-5.3-flash-image-6.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.3-flash-blog/S10CTLhwzg.png","bounds":{"x":786,"y":671,"width":494,"height":254.421875}},{"index":7,"path":".references/glm53-primary-v1/blogs/glm-5.3-flash-image-7.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.3-flash-blog/Sy_ehD3wzx.png","bounds":{"x":320,"y":230,"width":959.984375,"height":639.71875}},{"index":8,"path":".references/glm53-primary-v1/blogs/glm-5.3-flash-image-8.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.3-flash-blog/rJG_RLhPzl.png","bounds":{"x":320,"y":501.71875,"width":959.984375,"height":598.546875}},{"index":9,"path":".references/glm53-primary-v1/blogs/glm-5.3-flash-image-9.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.3-flash-blog/H1hAKXnDMx.png","bounds":{"x":320.015625,"y":208.265625,"width":959.96875,"height":683.203125}},{"index":10,"path":".references/glm53-primary-v1/blogs/glm-5.3-flash-image-10.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.3-flash-blog/HyqVZw2wze.png","bounds":{"x":320.015625,"y":589.96875,"width":959.96875,"height":510.390625}},{"index":11,"path":".references/glm53-primary-v1/blogs/glm-5.3-flash-image-11.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.3-flash-blog/SyYfF83Pze.jpg","bounds":{"x":320,"y":421.640625,"width":460.796875,"height":257.15625}},{"index":12,"path":".references/glm53-primary-v1/blogs/glm-5.3-flash-image-12.png","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.3-flash-blog/Hy1xDIhwzl.jpg","bounds":{"x":790.796875,"y":421.640625,"width":460.796875,"height":258.015625}}],"other_media":[{"tag":"IFRAME","src":"https://z-cdn-media.chatglm.cn/prompts-rich-media-resources/5.3-flash-blog/Eight_Worlds_Planetary_Archive.pdf","title":null}]}
+### Ran Playwright code
+```js
+await (async page => {
+ await page.setViewportSize({width:1600,height:1100})
+ const flash=page.url().endsWith('glm-5.3-flash'),indices=flash?[5,6,7,8,9,10,11,12]:[5,6,7],name=flash?'glm-5.3-flash':'glm-5.3',shots=[]
+ for(const n of indices){
+  const el=page.locator('img').nth(n)
+  await el.scrollIntoViewIfNeeded()
+  await el.evaluate(e=>e.decode())
+  const path='.references/glm53-primary-v1/blogs/'+name+'-image-'+n+'.png'
+  await el.screenshot({path})
+  shots.push({index:n,path,src:await el.getAttribute('src'),bounds:await el.boundingBox()})
+ }
+ return {url:page.url(),shots,other_media:await page.locator('video,iframe,canvas').evaluateAll(es=>es.map(e=>({tag:e.tagName,src:e.getAttribute('src'),title:e.getAttribute('title')})))}
+}
+)(page);
+```
