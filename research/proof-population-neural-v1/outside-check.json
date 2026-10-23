@@ -1,0 +1,299 @@
+{
+  "passed": true,
+  "retained_directory": "C:\\Users\\___\\AppData\\Local\\Temp\\llm-lab144-training-8mq14_s4",
+  "members_verified": 81,
+  "commands": [
+    {
+      "label": "g3",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "neural/train.py",
+        "--data",
+        "data-v2",
+        "--stage",
+        "G",
+        "--updates",
+        "3",
+        "--global-batch",
+        "2",
+        "--dev-problems",
+        "2",
+        "--out",
+        "my-g3"
+      ],
+      "exit_code": 0,
+      "seconds": 9.42771720001474
+    },
+    {
+      "label": "model",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "neural/check-model.py",
+        "--data",
+        "data-v2",
+        "--checkpoint",
+        "my-g3/checkpoint.pt",
+        "--out",
+        "my-model-check"
+      ],
+      "exit_code": 0,
+      "seconds": 6.024211500072852
+    },
+    {
+      "label": "prepare-v",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "neural/prepare.py",
+        "--data",
+        "data-v2",
+        "--stage",
+        "V",
+        "--source",
+        "my-g3/checkpoint.pt",
+        "--limit",
+        "2",
+        "--dev-limit",
+        "1",
+        "--sample-tokens",
+        "8",
+        "--out",
+        "my-corpus-v"
+      ],
+      "exit_code": 0,
+      "seconds": 8.013220300083049
+    },
+    {
+      "label": "v3",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "neural/train.py",
+        "--data",
+        "data-v2",
+        "--stage",
+        "V",
+        "--source",
+        "my-g3/checkpoint.pt",
+        "--corpus",
+        "my-corpus-v",
+        "--updates",
+        "3",
+        "--global-batch",
+        "2",
+        "--dev-problems",
+        "1",
+        "--out",
+        "my-v3"
+      ],
+      "exit_code": 0,
+      "seconds": 8.261468900018372
+    },
+    {
+      "label": "prepare-f",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "neural/prepare.py",
+        "--data",
+        "data-v2",
+        "--stage",
+        "F",
+        "--source",
+        "my-g3/checkpoint.pt",
+        "--verifier",
+        "my-v3/checkpoint.pt",
+        "--limit",
+        "2",
+        "--dev-limit",
+        "1",
+        "--sample-tokens",
+        "8",
+        "--out",
+        "my-corpus-f"
+      ],
+      "exit_code": 0,
+      "seconds": 10.214061700040475
+    },
+    {
+      "label": "f3",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "neural/train.py",
+        "--data",
+        "data-v2",
+        "--stage",
+        "F",
+        "--source",
+        "my-g3/checkpoint.pt",
+        "--verifier",
+        "my-v3/checkpoint.pt",
+        "--corpus",
+        "my-corpus-f",
+        "--updates",
+        "3",
+        "--global-batch",
+        "2",
+        "--dev-problems",
+        "1",
+        "--out",
+        "my-f3"
+      ],
+      "exit_code": 0,
+      "seconds": 8.759079200099222
+    },
+    {
+      "label": "rl1",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "neural/train.py",
+        "--data",
+        "data-v2",
+        "--stage",
+        "G-RL",
+        "--source",
+        "my-g3/checkpoint.pt",
+        "--updates",
+        "1",
+        "--max-attempts",
+        "1",
+        "--global-batch",
+        "1",
+        "--sample-tokens",
+        "8",
+        "--dev-problems",
+        "1",
+        "--out",
+        "my-rl1"
+      ],
+      "exit_code": 0,
+      "seconds": 8.49230429995805
+    },
+    {
+      "label": "sample",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "neural/sample.py",
+        "--data",
+        "data-v2",
+        "--source",
+        "my-g3/checkpoint.pt",
+        "--split",
+        "test",
+        "--limit",
+        "2",
+        "--max-tokens",
+        "64",
+        "--out",
+        "my-sample"
+      ],
+      "exit_code": 0,
+      "seconds": 5.145549800014123
+    }
+  ],
+  "commands_succeeded": 8,
+  "byte_identical_outputs": [
+    {
+      "external": "my-model-check/results.json",
+      "original": "labs/144-proof-population/neural/model-check-v2/results.json",
+      "sha256": "53ab63ffca3220e294b14241ad37b54304f04ba832735356d68a19b6ed4d750e"
+    },
+    {
+      "external": "my-corpus-v/examples.jsonl",
+      "original": "labs/144-proof-population/neural/corpus-v1/examples.jsonl",
+      "sha256": "d3596fd2be6c0c4be48e27b916166851059ca632863a1508ee04d05493fbdd83"
+    },
+    {
+      "external": "my-corpus-v/generation-records.jsonl",
+      "original": "labs/144-proof-population/neural/corpus-v1/generation-records.jsonl",
+      "sha256": "ecbae099084cdd5fb7fc834fb6c5b265071e042ddc5c5946424fcd36d8cac261"
+    },
+    {
+      "external": "my-corpus-v/MANIFEST.json",
+      "original": "labs/144-proof-population/neural/corpus-v1/MANIFEST.json",
+      "sha256": "c16951ecdf1c1eea73a277ec5a22ef97c10fa5c3cddad8b58da7aa9f5aef8067"
+    },
+    {
+      "external": "my-corpus-f/examples.jsonl",
+      "original": "labs/144-proof-population/neural/corpus-f1/examples.jsonl",
+      "sha256": "2c84cb85241ce92ca7d1279dda6d24b6aa92cce056a5236eb94e70171c5bc961"
+    },
+    {
+      "external": "my-corpus-f/generation-records.jsonl",
+      "original": "labs/144-proof-population/neural/corpus-f1/generation-records.jsonl",
+      "sha256": "6c8cf163e00d0044a67050f53b9e7777573215eab189f0027c77df7e70dc1305"
+    },
+    {
+      "external": "my-corpus-f/MANIFEST.json",
+      "original": "labs/144-proof-population/neural/corpus-f1/MANIFEST.json",
+      "sha256": "e6a35d23b0fa90fa84f466160416fb115748ca00bea75f89b192dc3ea6a3527e"
+    },
+    {
+      "external": "my-sample/results.json",
+      "original": "labs/144-proof-population/neural/sample-v1/results.json",
+      "sha256": "548852b17450d4e60dd87b42137962a731ebe01075e9b308e92bb334e30d6354"
+    }
+  ],
+  "byte_identical_count": 8,
+  "training_states": [
+    {
+      "stage": "G",
+      "updates": 3,
+      "attempts": 3,
+      "payload_sha256": "bc926a5926af4f158bfcebfb33e773c6bb2605d6cec6ceff6e1d94c30c900765",
+      "weights_sha256": "72c6ade792faa14f09fe85e75d077557c484deda0d3c0e441223e0a659e90075",
+      "optimizer_sha256": "641fa021761f78a56ba45644b4baf747cba845024a1fc4c42a104e3a5c33e241",
+      "training_JSON_equal_except_wall_seconds": true
+    },
+    {
+      "stage": "V",
+      "updates": 3,
+      "attempts": 3,
+      "payload_sha256": "f6b0355472298654cf16b46b74ebeb0964f7620316614eeb51ddf0669eff63ad",
+      "weights_sha256": "1983d971ee7b9e64cd98f49b7bbccd587b887fc9006ae4c7859628a17e4de8b6",
+      "optimizer_sha256": "fbb40a2c2202836429d1f0be4b26709d230fd1e6f49a4028a4e60c313ae2ac13",
+      "training_JSON_equal_except_wall_seconds": true
+    },
+    {
+      "stage": "F",
+      "updates": 3,
+      "attempts": 3,
+      "payload_sha256": "54e3b1d706d9157bd6cc605d7083bdbe542b342bbef2f0071a40c9e864aa2c18",
+      "weights_sha256": "7c62c5ddb10e421005258855aa72a90fc568306d496cb47b3a3eb71b48dfd923",
+      "optimizer_sha256": "49888296401ba116e5882049bc4f9b331698ba7d729af2547765f9c4e26bbec7",
+      "training_JSON_equal_except_wall_seconds": true
+    },
+    {
+      "stage": "G-RL",
+      "updates": 0,
+      "attempts": 1,
+      "payload_sha256": "02de9dce4470dbb48ac292678d20b2909c04491f2274a63056d1f537d9f55802",
+      "weights_sha256": "72c6ade792faa14f09fe85e75d077557c484deda0d3c0e441223e0a659e90075",
+      "optimizer_sha256": "989ae38be6213948c0af8da67e23b9e42e2291420586ae3bcdef6682f4ea84a7",
+      "training_JSON_equal_except_wall_seconds": true
+    }
+  ],
+  "deleted": false,
+  "scope": "Training-stage package; no neural search, GPU or full training completion claim"
+}

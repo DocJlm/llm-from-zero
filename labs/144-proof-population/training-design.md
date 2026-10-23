@@ -1,6 +1,6 @@
 # Lab144设计：证明候选、错误裁判与最后一次选择
 
-状态：标准库CPU核心已实现：640题/6400配方、精确内核、教学规则搜索、轮次边界恢复和评估。可运行命令见README；G/V/F/G-RL模型、训练及CUDA/DDP入口仍是下述待实施规格，不能当作已运行结果。原方法与完整输出阅读记录在research/maxproof-primary-v1及maxproof-outputs-v1。默认不使用收费API或云GPU，不以完整训练作为制作验收前提。
+状态：标准库CPU核心及neural目录训练入口已实现。G/V/F各3次更新、G的1+2恢复、实际采样和RL全零奖励跳过分支有短诊断；CUDA/多进程入口有设计与分母检查，尚无GPU执行证据。在线神经搜索、局部PATCH、排序及正式交互仍待完成。当前命令与边界以neural/README.md为准。原方法与完整输出阅读记录在research/maxproof-primary-v1及maxproof-outputs-v1。默认不使用收费API或云GPU，不以完整训练作为制作验收前提。
 
 ## 1. 研究问题和三个不同的正确性对象
 
@@ -38,7 +38,7 @@
 
 ## 4. 小模型学习与完整训练计划
 
-模型基线拟用2层因果Transformer、宽96、4头、前馈宽384、上下文256。数字用符号化编码，词表在实现时冻结；输入含题目和任务标记，输出为受限证书、批评结构或两候选排序标签。输出嵌入可共享，参数总数/可训练数由实际实现逐张量计算，设计阶段不写假数值。
+模型基线已实现2层因果Transformer、宽96、4头、前馈宽384、上下文256。固定320项JSON/UTF-8词表，数字按符号及每位编码；输入含题目和任务标记，生成证书或批评结构。输出嵌入共享，实际279168参数。长序列以128目标token分段、256上下文训练，保留全部目标但不保留全部历史条件；生成滚动最后256位置。排序任务仍待接入。
 
 阶段G：正确证书SFT，2000优化更新，global batch16，AdamW，学习率3e-4，weight decay0.01，梯度裁剪1.0，100步warmup后余弦降至3e-5。只在训练题生成SFT候选；开发集用于固定早停/选择，测试集不得进入训练或阈值选择。三个seed144/145/146分别保存。
 
@@ -48,7 +48,7 @@
 
 这些步数是完整计划，不是已跑日志。制作验收仅需实际小样本前向、梯度、若干更新和恢复检查；完整各阶段及三个seed可由读者按资源执行。
 
-计划训练入口逐阶段明确为：`python -B train.py --data data-v2 --stage G --updates 2000 --seed 144 --device cpu --out runs/g-144`，随后V使用`--stage V --source runs/g-144 --updates 2000 --out runs/v-144`，F使用`--stage F --source runs/g-144 --verifier runs/v-144 --updates 1000 --accept strict --out runs/f-144`。每个命令都保留相同data/seed/device参数；可选RL使用`--stage G-RL --source runs/g-144 --updates 1000 --out runs/rl-144`。其余seed替换144并用新输出目录。实现时CLI必须拒绝遗漏跨阶段依赖、数据SHA不一致和覆盖旧目录。
+实际入口为`python -B neural/train.py --data data-v2 --stage G --updates 2000 --seed 144 --device cpu --out runs/g-144`。V/F先用neural/prepare.py生成有来源标记的离线语料，训练需同时传`--corpus`及`--source <G目录>/checkpoint.pt`；F另需`--verifier <V目录>/checkpoint.pt`。完整可解析命令见neural/README.md第4节。prepare混合实际G样本与受控候选，F教师为经内核检查的参考证书，不宣称模型已生成成功修补。当前F只训练整份REWRITE，局部PATCH与兄弟摘要仍待接入。可选RL使用同一train.py的`--stage G-RL`，显式分开更新预算和尝试预算。其余seed替换144并用新输出目录，遗漏依赖、数据身份不符或覆盖目录均拒绝。
 
 ## 5. 搜索协议与公平对照
 
@@ -58,13 +58,13 @@
 
 对照为单次生成、纯采样、仅PATCH、仅REWRITE、双模式；聚合有单裁判/均值/最低分；最终选择有最高分/固定种子括号/左右交换复核。以实际总token上限为主预算，角色调用数作辅记录；完整生成后计费的超预算最后调用必须单独计入，不能删除。对同题同seed配对比较，冻结模型与数据版本。
 
-规则模式已实现CLI：`python -B search.py --data my-data --split test --limit 4 --config configs/search-small.json --out my-search`与`python -B evaluate.py --data my-data --run my-search --out my-evaluation`。当前只有rules模式；真实模型和回放模式待实施，未知输出不能用设计轨迹补齐。规则预算单位是明确命名的JSON词法单位；未来模型token预算仍需实际分词器，不能相互替代。
+规则模式已实现CLI：`python -B search.py --data my-data --split test --limit 4 --config configs/search-small.json --out my-search`与`python -B evaluate.py --data my-data --run my-search --out my-evaluation`。该搜索入口当前只有rules模式；神经模型已有单次采样，在线搜索和回放仍待接入，未知输出不能用设计轨迹补齐。规则预算是JSON词法单位；neural/sample.py记录固定分词器的真实输入输出token及实际处理上下文token，两者不能相互替代。
 
 ## 6. CPU、单GPU与资源计算
 
 CPU先做精确内核、规则搜索、模型短诊断；完整训练为可选设计。单GPU以同一数据/模型配置执行，bf16支持时优先保留fp32统计；fp16需GradScaler并记录被跳过更新，不能把非有限损失当成有效步数。
 
-模型环境基线沿用已固定的Lab143：Python3.13.7、numpy2.3.5、torch2.9.1；CPU核心只需标准库。`environment.py --device cpu --out my-environment`已记录解释器和可选包元数据，不导入torch、不探测CUDA；模型的requirements与CUDA检查还需实施。GPU需同版本带CUDA的PyTorch构建与匹配驱动，以环境检查记录为准，不把CPU包的存在当成CUDA可用。单GPU计划命令保持参数，只改`--device cuda --precision bf16`并换输出目录；完整命令在实现验收时逐条核CLI解析。
+模型环境基线沿用已固定的Lab143：Python3.13.7、numpy2.3.5、torch2.9.1；CPU核心只需标准库，神经requirements在neural目录。旧environment.py只读包元数据；神经训练才实际导入torch并按device检查CUDA/bf16可用性。GPU需同版本带CUDA的PyTorch构建与匹配驱动，不把CPU包存在当成CUDA可用。单GPU命令加`--device cuda --precision bf16`并换输出目录，G-RL当前要求fp32。默认不安装或运行GPU环境。
 
 内存估算以实际参数P为输入：fp32参数/梯度/Adam两状态约16P字节，再单列激活、临时张量、词表输出与检查点副本；混合精度若保留fp32主权重须另算。自注意力激活依batch、头数和L²增长，不能只用参数量估显存。读取输出日志的峰值显存、walltime和tokens/s，只有实际运行后才填写。
 
@@ -78,7 +78,7 @@ CPU先做精确内核、规则搜索、模型短诊断；完整训练为可选�
 
 检查点保存模型、优化器、scheduler、RNG、数据游标、完整配置及SHA。搜索快照另含候选原文与规范hash、父代关系、验证全样本和被选批评、各轮摘要、待处理队列、实际预算、早停原因、锦标赛括号和每张票。以原子方式写新文件后确认完整性；坏SHA、版本差异、缺失模型状态、重复请求ID均拒绝恢复。
 
-计划DDP入口为`torchrun --standalone --nproc_per_node=2 train.py --data data-v2 --stage G --updates 2000 --seed 144 --device cuda --distributed ddp --global-batch 16 --out runs/g-144-ddp2`；4/8卡只替换进程数和目录。短恢复入口为`--stop-after 1`，再在新目录用`--resume <checkpoint>`接续同一总计划；必须区分总目标更新数与这次新增步数。
+DDP入口为`torchrun --standalone --nproc_per_node=2 neural/train.py --data data-v2 --stage G --updates 2000 --seed 144 --device cuda --distributed ddp --global-batch 16 --out runs/g-144-ddp2`；4/8卡只替换进程数和目录。监督使用DDP平均与全局token修正；G-RL按整题分片、局部目标先除全局分母，再手动梯度SUM，不能当作同一DDP封装。当前只作代数分片检查，尚无实际多进程/GPU执行证据。短恢复入口为`--stop-after 1`，再在新目录用`--resume <checkpoint>`接续同一总计划；总目标更新数与本次新增步数分别保存。
 
 必要检查为CPU连续3更新对照1+2恢复；搜索完整2轮对照第1轮结束恢复，逐项比较轨迹、选择、预算和RNG。GPU因数值非确定性可按事先声明的容差比较张量，并分别核离散ID/计数精确一致；不能把两种标准混写。
 
@@ -88,4 +88,4 @@ CPU先做精确内核、规则搜索、模型短诊断；完整训练为可选�
 
 内容要配合“同一份候选被不同裁判看待”和“池内有好答案却选错”的交互，显示输入、判断理由、已知真值、预算及独立性假设。真实模型输出与规则模拟视觉区分。论文原图只作为阅读证据，不复制进原创站点。
 
-当前方法研究、报告71页文字阅读、限定范围精确核查，以及Lab144标准库数据/证明/规则搜索/轮次边界恢复已完成本批。仅有CPU核心版便携材料；模型、训练、神经角色接入、实际分词器、训练恢复及网页交互仍未完成。下一步实现这些模型阶段并作必要短诊断，再完成全Lab便携包与正式集成。既有314篇内容/7导航不因本设计增加，goal保持active。
+当前方法研究、报告71页文字阅读、限定核查、标准库核心，以及神经训练入口/分词器/必要短诊断与CPU训练恢复已有证据。完整训练与GPU仍是可选设计；在线神经角色接入、PATCH与排序、全Lab便携包及网页交互仍未完成。下一接神经搜索并完成最终选择/预算/恢复，再全Lab与正式集成。既有314篇内容/7导航不因本设计增加，goal保持active。

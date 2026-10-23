@@ -5,6 +5,7 @@
 - 640个多项式/归纳题、受限证书内核、规则裁判、搜索/恢复代码及错误配方是本书原创教学实现。不同协议的标签、分数和规则输出不冒充MiniMax实测。
 - 两个有限见证承接本书对附录的独立检查：五数相邻合并的失败/成功路径，以及4×4五矩形覆盖。它们是小算例，不复制完整比赛题解，不解决一般游戏或2025规模铺砖。
 - 严格JSON、非覆盖输出与版本/SHA检查的工程约定沿用本项目先前实验。`proposal.py`用稠密系数生成，`kernel.py`用稀疏系数验证，另有直接整数代入；代入只作辅查，最终恒等式判定仍依精确符号规则。
-- 当前只有标准库CPU核心，没有神经网络训练、模型API、GPU或付费服务。训练设计保留Python3.13.7、numpy2.3.5、torch2.9.1的既有环境路线；核心无需安装这些可选包。
+- 本页所述规则核心仅用标准库。新增neural目录已有原创小模型训练与实际采样，采用Python3.13.7、numpy2.3.5、torch2.9.1的既有环境；短诊断范围见neural/README.md。没有使用MiniMax权重、生成API、GPU或付费服务，完整训练与GPU仍属可选设计。
+- 神经实现定点核对[PyTorch 2.9 SDPA](https://docs.pytorch.org/docs/2.9/generated/torch.nn.functional.scaled_dot_product_attention.html)、[DDP](https://docs.pytorch.org/docs/2.9/generated/torch.nn.parallel.DistributedDataParallel.html)和[torch.load](https://docs.pytorch.org/docs/2.9/generated/torch.load.html)的采用段落。阅读范围和HTML快照下载403记录在research/proof-population-neural-v1/api-reading.md，不计全文通读。
 
-规则模式按JSON词法单位计量预算；未来模型模式必须使用真实分词器并记录输入输出token，不能直接把当前数字当作模型成本。
+规则模式按JSON词法单位计量预算；neural目录采用冻结词表并记录真实输入输出token。模型计数尚待接入在线搜索，不能直接把规则模式数字当作模型成本。
