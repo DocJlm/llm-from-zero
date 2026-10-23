@@ -1,5 +1,8 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **2026-10-24 Lab146续作**：v2数据去重、原创模型/模式协议、短训练与生成恢复、评分/读隔离、便携包完成；旧v1初值重叠已保留并替代，详reading/mode-boundaries-lab-v1.md。下一Dense/A13B/带读/Lab146四正式页与本地验收。正式319+7，完整训练与多GPU仍完整设计；其他混元/家族/多模态/Datawhale/整书公开范围不缩，Goal active。
+
+
 > **2026-10-24代码合同续作**：Dense/A13B采用语言源码、词表及CPU合同完成本批；见reading/hunyuan-dense-a13b-code-v1.md。直接Lab146实现及正式集成，其他混元/家族/多模态/Datawhale与整书公开范围保持；正式319+7，Goal active。
 
 

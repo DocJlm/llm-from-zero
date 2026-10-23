@@ -1,0 +1,44 @@
+{
+  "parameters": 732544,
+  "parts": {
+    "embedding_tied": 17088,
+    "attention": 49152,
+    "shared_or_dense_FFN": 73728,
+    "routed_experts": 589824,
+    "routers": 2048,
+    "normalizations": 704
+  },
+  "FP32_training_parameter_bytes": 11720704,
+  "FP32_inference_weights_bytes": 2930176,
+  "BF16_weights_shape_only_bytes": 1465088,
+  "KV_FP32_bytes": 262144,
+  "KV_BF16_shape_only_bytes": 131072,
+  "one_attention_score_tensor_FP32_bytes": 1048576,
+  "batch": 1,
+  "tokens": 256,
+  "implemented_model_context": 256,
+  "parallel_design": [
+    {
+      "cards": 2,
+      "DDP_global_batch": 32,
+      "DDP_sequences_per_rank": 16,
+      "DDP_FP32_parameter_state_per_rank_bytes": 11720704,
+      "expert_parallel_parameters_per_rank": 437632
+    },
+    {
+      "cards": 4,
+      "DDP_global_batch": 32,
+      "DDP_sequences_per_rank": 8,
+      "DDP_FP32_parameter_state_per_rank_bytes": 11720704,
+      "expert_parallel_parameters_per_rank": 290176
+    },
+    {
+      "cards": 8,
+      "DDP_global_batch": 32,
+      "DDP_sequences_per_rank": 4,
+      "DDP_FP32_parameter_state_per_rank_bytes": 11720704,
+      "expert_parallel_parameters_per_rank": 216448
+    }
+  ],
+  "scope": "Shape estimates, not allocated memory/peak RSS/latency or GPU runs; CLI cached generation is one request at a time. Mixed precision training retains FP32 parameters and Adam states."
+}

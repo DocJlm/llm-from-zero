@@ -1,0 +1,10 @@
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import katex from 'katex';import MarkdownIt from 'markdown-it';import {fileURLToPath} from 'node:url';
+const D=path.dirname(fileURLToPath(import.meta.url)),R=path.resolve(D,'../..'),L=path.join(R,'labs/146-mode-boundaries'),md=new MarkdownIt({html:true}),rows=[],links=[];let formulas=0;
+const files=[...['dense-candidate.md','a13b-candidate.md','paper-candidate.md','lab-candidate.md','experiment-design.md'].map(n=>path.join(D,n)),path.join(L,'README.md'),path.join(L,'training-design.md')];
+for(const p of files){const s=fs.readFileSync(p,'utf8'),sections=[...s.matchAll(/^## /gm)].length,answers=[...s.matchAll(/<summary>/g)].length;const design=p.endsWith('design.md');if(sections!==8||answers!==(design?0:6))throw Error(p+' structure');let math=0;
+ for(const m of s.matchAll(/\$\$([\s\S]+?)\$\$/g)){katex.renderToString(m[1],{displayMode:true,strict:'error',throwOnError:true});math++;formulas++}
+ for(const m of s.matchAll(/\]\(([^)]+)\)/g)){if(/^https?:/.test(m[1]))continue;const target=m[1].startsWith('/zh-cn/')?path.join(R,'docs',m[1]+'.md'):path.resolve(path.dirname(p),m[1]);if(!fs.existsSync(target))throw Error('Missing link '+target);links.push({source:path.relative(R,p).replaceAll('\\','/'),target:path.relative(R,target).replaceAll('\\','/')})}
+ if(s.includes('TODO')||s.includes('待补正文'))throw Error('placeholder');const html=md.render(s);if([...html.matchAll(/<details>/g)].length!==answers||[...html.matchAll(/<\/details>/g)].length!==answers)throw Error('details');
+ rows.push({path:path.relative(R,p).replaceAll('\\','/'),bytes:fs.statSync(p).size,sha256:crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'),sections,answers,math});}
+if(formulas!==10)throw Error('math total '+formulas);
+const result={passed:true,files:rows,strict_display_formulas:formulas,links,formal_integration:false,browser_build:false};fs.writeFileSync(path.join(D,'draft-check.json'),JSON.stringify(result,null,2)+'\n',{flag:'w'});console.log(JSON.stringify({passed:true,files:rows.length,formulas,links:links.length}));

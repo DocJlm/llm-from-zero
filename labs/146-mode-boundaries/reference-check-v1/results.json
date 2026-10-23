@@ -1,0 +1,216 @@
+{
+  "passed": true,
+  "routing_cases": 140,
+  "source_identity_cases": 14,
+  "resources": [
+    {
+      "name": "moe",
+      "parameters": 732544,
+      "parts": {
+        "embedding_tied": 17088,
+        "attention": 49152,
+        "shared_or_dense_FFN": 73728,
+        "routed_experts": 589824,
+        "routers": 2048,
+        "normalizations": 704
+      },
+      "FP32_training_parameter_bytes": 11720704,
+      "FP32_inference_weights_bytes": 2930176,
+      "BF16_weights_shape_only_bytes": 1465088,
+      "KV_FP32_bytes": 262144,
+      "KV_BF16_shape_only_bytes": 131072,
+      "one_attention_score_tensor_FP32_bytes": 1048576,
+      "batch": 1,
+      "tokens": 256,
+      "implemented_model_context": 256,
+      "parallel_design": [
+        {
+          "cards": 2,
+          "DDP_global_batch": 32,
+          "DDP_sequences_per_rank": 16,
+          "DDP_FP32_parameter_state_per_rank_bytes": 11720704,
+          "expert_parallel_parameters_per_rank": 437632
+        },
+        {
+          "cards": 4,
+          "DDP_global_batch": 32,
+          "DDP_sequences_per_rank": 8,
+          "DDP_FP32_parameter_state_per_rank_bytes": 11720704,
+          "expert_parallel_parameters_per_rank": 290176
+        },
+        {
+          "cards": 8,
+          "DDP_global_batch": 32,
+          "DDP_sequences_per_rank": 4,
+          "DDP_FP32_parameter_state_per_rank_bytes": 11720704,
+          "expert_parallel_parameters_per_rank": 216448
+        }
+      ],
+      "scope": "Shape estimates, not allocated memory/peak RSS/latency or GPU runs; CLI cached generation is one request at a time. Mixed precision training retains FP32 parameters and Adam states."
+    },
+    {
+      "name": "dense-compute",
+      "parameters": 288128,
+      "parts": {
+        "embedding_tied": 17088,
+        "attention": 49152,
+        "shared_or_dense_FFN": 221184,
+        "routed_experts": 0,
+        "routers": 0,
+        "normalizations": 704
+      },
+      "FP32_training_parameter_bytes": 4610048,
+      "FP32_inference_weights_bytes": 1152512,
+      "BF16_weights_shape_only_bytes": 576256,
+      "KV_FP32_bytes": 262144,
+      "KV_BF16_shape_only_bytes": 131072,
+      "one_attention_score_tensor_FP32_bytes": 1048576,
+      "batch": 1,
+      "tokens": 256,
+      "implemented_model_context": 256,
+      "parallel_design": [
+        {
+          "cards": 2,
+          "DDP_global_batch": 32,
+          "DDP_sequences_per_rank": 16,
+          "DDP_FP32_parameter_state_per_rank_bytes": 4610048,
+          "expert_parallel_parameters_per_rank": null
+        },
+        {
+          "cards": 4,
+          "DDP_global_batch": 32,
+          "DDP_sequences_per_rank": 8,
+          "DDP_FP32_parameter_state_per_rank_bytes": 4610048,
+          "expert_parallel_parameters_per_rank": null
+        },
+        {
+          "cards": 8,
+          "DDP_global_batch": 32,
+          "DDP_sequences_per_rank": 4,
+          "DDP_FP32_parameter_state_per_rank_bytes": 4610048,
+          "expert_parallel_parameters_per_rank": null
+        }
+      ],
+      "scope": "Shape estimates, not allocated memory/peak RSS/latency or GPU runs; CLI cached generation is one request at a time. Mixed precision training retains FP32 parameters and Adam states."
+    },
+    {
+      "name": "dense-parameter",
+      "parameters": 730496,
+      "parts": {
+        "embedding_tied": 17088,
+        "attention": 49152,
+        "shared_or_dense_FFN": 663552,
+        "routed_experts": 0,
+        "routers": 0,
+        "normalizations": 704
+      },
+      "FP32_training_parameter_bytes": 11687936,
+      "FP32_inference_weights_bytes": 2921984,
+      "BF16_weights_shape_only_bytes": 1460992,
+      "KV_FP32_bytes": 262144,
+      "KV_BF16_shape_only_bytes": 131072,
+      "one_attention_score_tensor_FP32_bytes": 1048576,
+      "batch": 1,
+      "tokens": 256,
+      "implemented_model_context": 256,
+      "parallel_design": [
+        {
+          "cards": 2,
+          "DDP_global_batch": 32,
+          "DDP_sequences_per_rank": 16,
+          "DDP_FP32_parameter_state_per_rank_bytes": 11687936,
+          "expert_parallel_parameters_per_rank": null
+        },
+        {
+          "cards": 4,
+          "DDP_global_batch": 32,
+          "DDP_sequences_per_rank": 8,
+          "DDP_FP32_parameter_state_per_rank_bytes": 11687936,
+          "expert_parallel_parameters_per_rank": null
+        },
+        {
+          "cards": 8,
+          "DDP_global_batch": 32,
+          "DDP_sequences_per_rank": 4,
+          "DDP_FP32_parameter_state_per_rank_bytes": 11687936,
+          "expert_parallel_parameters_per_rank": null
+        }
+      ],
+      "scope": "Shape estimates, not allocated memory/peak RSS/latency or GPU runs; CLI cached generation is one request at a time. Mixed precision training retains FP32 parameters and Adam states."
+    }
+  ],
+  "source_geometry": [
+    {
+      "snapshot": "current:Hunyuan-0.5B-Instruct",
+      "KV_bytes": 25769803776,
+      "projection_width": 2048
+    },
+    {
+      "snapshot": "current:Hunyuan-0.5B-Pretrain",
+      "KV_bytes": 25769803776,
+      "projection_width": 2048
+    },
+    {
+      "snapshot": "current:Hunyuan-1.8B-Instruct",
+      "KV_bytes": 17179869184,
+      "projection_width": 2048
+    },
+    {
+      "snapshot": "current:Hunyuan-1.8B-Pretrain",
+      "KV_bytes": 17179869184,
+      "projection_width": 2048
+    },
+    {
+      "snapshot": "current:Hunyuan-4B-Instruct",
+      "KV_bytes": 38654705664,
+      "projection_width": 4096
+    },
+    {
+      "snapshot": "current:Hunyuan-4B-Pretrain",
+      "KV_bytes": 38654705664,
+      "projection_width": 4096
+    },
+    {
+      "snapshot": "current:Hunyuan-7B-Instruct",
+      "KV_bytes": 34359738368,
+      "projection_width": 4096
+    },
+    {
+      "snapshot": "current:Hunyuan-7B-Instruct-0124",
+      "KV_bytes": 34359738368,
+      "projection_width": 4096
+    },
+    {
+      "snapshot": "current:Hunyuan-7B-Pretrain",
+      "KV_bytes": 34359738368,
+      "projection_width": 4096
+    },
+    {
+      "snapshot": "current:Hunyuan-7B-Pretrain-0124",
+      "KV_bytes": 34359738368,
+      "projection_width": 4096
+    },
+    {
+      "snapshot": "current:Hunyuan-A13B-Instruct",
+      "KV_bytes": 34359738368,
+      "projection_width": 4096
+    },
+    {
+      "snapshot": "current:Hunyuan-A13B-Pretrain",
+      "KV_bytes": 34359738368,
+      "projection_width": 4096
+    },
+    {
+      "snapshot": "historical:Hunyuan-7B-Instruct-0124",
+      "KV_bytes": 34359738368,
+      "projection_width": 4096
+    },
+    {
+      "snapshot": "historical:Hunyuan-7B-Pretrain-0124",
+      "KV_bytes": 34359738368,
+      "projection_width": 4096
+    }
+  ],
+  "source_scope": "Regression metadata from the book primary-source audit, not rerunning pretrained models",
+  "model_calls": 0
+}
