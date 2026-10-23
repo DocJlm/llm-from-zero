@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "name": "vocabulary_identity",
+      "passed": true,
+      "ordinary_entries": 127957,
+      "special_entries": 209,
+      "effective_vocab": 128166,
+      "max_token_id": 128165,
+      "base_unused_embedding_rows": 346,
+      "instruct_unused_embedding_rows": 858,
+      "source_rank_order_matches_columns": true
+    },
+    {
+      "name": "unicode_roundtrip",
+      "passed": true,
+      "cases": [
+        {
+          "text": "你好，缓存。",
+          "ids": [
+            109419,
+            3922,
+            119358,
+            1811
+          ],
+          "decoded": "你好，缓存。"
+        },
+        {
+          "text": "日本語 / 한국어",
+          "ids": [
+            101694,
+            125726,
+            611,
+            62398,
+            89059,
+            255,
+            32179
+          ],
+          "decoded": "日本語 / 한국어"
+        },
+        {
+          "text": "  line\r\nnext\t",
+          "ids": [
+            220,
+            1584,
+            319,
+            3684,
+            197
+          ],
+          "decoded": "  line\r\nnext\t"
+        },
+        {
+          "text": "é",
+          "ids": [
+            978
+          ],
+          "decoded": "é"
+        },
+        {
+          "text": "é",
+          "ids": [
+            978
+          ],
+          "decoded": "é"
+        },
+        {
+          "text": "🧪🙂",
+          "ids": [
+            9468,
+            100,
+            103,
+            9468,
+            19044
+          ],
+          "decoded": "🧪🙂"
+        },
+        {
+          "text": "0123456789",
+          "ids": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "decoded": "0123456789"
+        },
+        {
+          "text": "<|extra_0|>是文字",
+          "ids": [
+            127962,
+            21043,
+            88435
+          ],
+          "decoded": "<|extra_0|>是文字"
+        }
+      ],
+      "NFC_not_raw_bytes": true
+    }
+  ],
+  "model_runs": 0,
+  "weights_downloaded": false,
+  "upstream_training_script_executed": false,
+  "pristine_initialized": true,
+  "passed": false,
+  "failure": {
+    "class": "SecurityError",
+    "message": "access to attribute 'update' of 'dict' object is unsafe.",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\research\\hunyuan-code-v1\\check-tokenizer.py\", line 37, in <module>\n    a=tokenizer.apply_chat_template(messages,tokenize=False,add_generation_prompt=False);b=tokenizer.apply_chat_template(messages,tokenize=False,add_generation_prompt=True);assert a==b\n  File \"D:\\零基础入门大模型\\.venv-dense\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 1667, in apply_chat_template\n    rendered_chat, generation_indices = render_jinja_template(\n                                        ~~~~~~~~~~~~~~~~~~~~~^\n        conversations=conversations,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n        **template_kwargs,\n        ^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"D:\\零基础入门大模型\\.venv-dense\\Lib\\site-packages\\transformers\\utils\\chat_template_utils.py\", line 539, in render_jinja_template\n    rendered_chat = compiled_template.render(\n        messages=chat,\n    ...<3 lines>...\n        **kwargs,\n    )\n  File \"D:\\零基础入门大模型\\.venv-dense\\Lib\\site-packages\\jinja2\\environment.py\", line 1295, in render\n    self.environment.handle_exception()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"D:\\零基础入门大模型\\.venv-dense\\Lib\\site-packages\\jinja2\\environment.py\", line 942, in handle_exception\n    raise rewrite_traceback_stack(source=source)\n  File \"<template>\", line 1, in top-level template code\n  File \"D:\\零基础入门大模型\\.venv-dense\\Lib\\site-packages\\jinja2\\sandbox.py\", line 399, in call\n    if not __self.is_safe_callable(__obj):\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"D:\\零基础入门大模型\\.venv-dense\\Lib\\site-packages\\jinja2\\sandbox.py\", line 265, in is_safe_callable\n    getattr(obj, \"unsafe_callable\", False) or getattr(obj, \"alters_data\", False)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\njinja2.exceptions.SecurityError: access to attribute 'update' of 'dict' object is unsafe.\n"
+  }
+}

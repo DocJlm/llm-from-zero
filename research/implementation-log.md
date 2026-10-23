@@ -4074,3 +4074,13 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 **本批成果**：八节六题候选+八节Lab145完整CPU至8GPU设计；270缓存/40学习率/5367原创路由算术、4严格式通过。保留LR0.31方向冲突、容量N不产生溢出、逐层缓存物理去重待核、HF根config非JSON及base/instruct词表/窗口差异；两误推HF路径401和中文URL路径脚本失败已定位，旧日志保留。
 
 **直接下一**：固定采用源码Flash/SDPA/缓存/词表/损失与优化器合同和必要小检查→Lab145便携实现→Large正式专题/带读/交互/下载；后续混元各版本、多模态、其他家族/Datawhale/整书验收公开保留。正式316+7不变，1300旧缓存/136Lab144/623源锁保持；0新模型/GPU/API生成/权重/依赖/代理/费用/新Datawhale信用，旧B不转移、受阻目录不碰，未开浏览器或预览，未公开/complete。
+
+
+## 2026-10-23 Hunyuan-Large源码与CPU合同
+
+
+**最新续作定位（Large采用源码与CPU合同完成，Lab145直接下一）**：2026-10-23，Goal active，父dd6cb23e。modeling累计1715/本批补1114、train381、tokenizer343及采用文档已读，6份HF代码AST去重/四字典同字节。详reading/hunyuan-large-code-v1.md与hunyuan-large-code-acceptance-v1.json。
+
+**实际检查**：138080参数随机小模型；全批含失败31根前向尝试/29完成、1backward+1aux梯度调用、0更新，另3gate/1MoE。最终8模型+1key_norm+5分词组通过。两路径缓存恢复精确，逐步后仍逐层storage；SDPA回退漏KV实报并单列修补；均衡aux未接CE、Top1权重/RNG/padding工作量已核。字典128166有效ID，模板/分隔符错mask和零目标已复现。
+
+**下一与边界**：直接Lab145便携数据/路由/owner缓存/小模型/恢复/评分/资源实现，再Large三正式页/交互下载验收；新版model/paper候选各8节6题、完整设计8节/8严格式已存hunyuan-code-v1。保留原cacheAPI失败、验收存储系数笔误和Jinja空system拒绝；namespace兼容不削弱沙箱。0GPU/API生成/权重/依赖/代理/费用，原LR0.31方向未知；正式316+7、1400旧缓存/623源锁/136Lab144不变，旧B不转移、受阻目录不碰、未开预览，未公开/complete。

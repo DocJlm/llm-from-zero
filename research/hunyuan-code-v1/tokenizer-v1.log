@@ -1,0 +1,35 @@
+loading tokenizer
+vocabulary_identity
+unicode_roundtrip
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\research\hunyuan-code-v1\check-tokenizer.py", line 37, in <module>
+    a=tokenizer.apply_chat_template(messages,tokenize=False,add_generation_prompt=False);b=tokenizer.apply_chat_template(messages,tokenize=False,add_generation_prompt=True);assert a==b
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\transformers\tokenization_utils_base.py", line 1667, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+                                        ~~~~~~~~~~~~~~~~~~~~~^
+        conversations=conversations,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **template_kwargs,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\transformers\utils\chat_template_utils.py", line 539, in render_jinja_template
+    rendered_chat = compiled_template.render(
+        messages=chat,
+    ...<3 lines>...
+        **kwargs,
+    )
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 1, in top-level template code
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\jinja2\sandbox.py", line 399, in call
+    if not __self.is_safe_callable(__obj):
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\jinja2\sandbox.py", line 265, in is_safe_callable
+    getattr(obj, "unsafe_callable", False) or getattr(obj, "alters_data", False)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jinja2.exceptions.SecurityError: access to attribute 'update' of 'dict' object is unsafe.

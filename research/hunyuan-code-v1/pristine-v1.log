@@ -1,0 +1,40 @@
+HunYuanForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+past_key_values should not be None in from_legacy_cache()
+{
+  "environment": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.9.1+cpu",
+    "transformers": "4.57.3",
+    "tiktoken": "0.12.0"
+  },
+  "phases": [
+    {
+      "phase": "import",
+      "passed": true
+    },
+    {
+      "phase": "construct",
+      "passed": true
+    },
+    {
+      "phase": "forward_without_cache",
+      "passed": true,
+      "shape": [
+        1,
+        4,
+        64
+      ]
+    }
+  ],
+  "weights_downloaded": false,
+  "generation": false,
+  "parameters": 138080,
+  "failure": {
+    "class": "AttributeError",
+    "message": "'DynamicCache' object has no attribute 'get_usable_length'",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\零基础入门大模型\\research\\hunyuan-code-v1\\pristine.py\", line 16, in <module>\n    with torch.no_grad():out=m(input_ids=torch.tensor([[3,4,5,6]]),use_cache=True)\n                             ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\.venv-dense\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1775, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\.venv-dense\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1786, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"D:\\零基础入门大模型\\.references\\hunyuan-intake-v1\\large\\repo\\models\\modeling_hunyuan.py\", line 1484, in forward\n    outputs = self.model(\n        input_ids=input_ids,\n    ...<7 lines>...\n        return_dict=return_dict,\n    )\n  File \"D:\\零基础入门大模型\\.venv-dense\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1775, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"D:\\零基础入门大模型\\.venv-dense\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1786, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"D:\\零基础入门大模型\\.references\\hunyuan-intake-v1\\large\\repo\\models\\modeling_hunyuan.py\", line 1306, in forward\n    past_key_values_length = past_key_values.get_usable_length(seq_length)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'DynamicCache' object has no attribute 'get_usable_length'. Did you mean: 'get_seq_length'?\n"
+  }
+}
