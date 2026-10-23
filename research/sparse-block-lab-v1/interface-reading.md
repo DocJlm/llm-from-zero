@@ -1,0 +1,17 @@
+# 采用接口定点核查
+
+2026-10-23，固定MSA提交80434d7f67877c6570ca19cac444b84bc9855dac。两份原始源文件仅在.references，SHA与URL见interface-acquisition.json。本批sparse_index_utils.py共411行完整静读；interface.py共2011行，仅读1–301、600–767、1221–1330，其他部分不计通读。末段为decode plan中段，未称完整类阅读。
+
+上一批adapter分页调用同时传page_table/cu_seqlens_k疑点已解决：实际sparse_atten_func明确把cu_seqlens_q/k列为必传关键字，719–733检查它们并把page_table同时送入validator；paged validator也校验二者。旧CuTe README的互斥说明不符合此固定版本。无需改adapter。
+
+另两处README差异也直接影响使用：分页K/V实际布局[num_pages,Hkv,page_size,D]，不是[num_pages,page_size,Hkv,D]；page_size必须等于blk_kv，而非只需整除。输入BF16或FP8，FP16仅可作partial_dtype，不能由旧表中的float16支持推断Q/K/V可用。元数据前缀校验主要检查dtype/shape/contiguous，不等于检查每一个数值有效性；教材的严格参考另验证起点、单调性、范围、重复与因果性。
+
+CPU仅抽取已经完整读的_validate_cu_seqlens与_validate_csr_varlen_inputs，用真实CPU张量检查一正四负；不导入CUDA模块、不调用forward，不声称CPU支持GPU内核。正确分页布局、同时存在cu_k/page_table通过；FP16、页64/块128、旧README轴序、head维不匹配拒绝。结果upstream-metadata-check.json。
+
+sparse_index_utils的反向CSR是block-major再batch的packed row map，各行存batch-local query ID，按row和query稳定排序。不是把每个batch的所有块先连续接起来；示例不等长batch可暴露误用。参考会拒绝大于该batch逻辑块数的索引，但负数均当padding，不严格区分-1/-2；dense反变换在超topK时会截断，不能用它证明任意输入都无损。教材参考显式拒绝重复、非法padding、超预算，保持选择合同。
+
+生产build_k2q_csr要求调用者提供total_k等host提示以避免runtime读回，委派给SM100 builder；本批只读包装，不执行builder。decode plan片段先验证CUDA元数据、head128、头整除，再交给prepare_decode_schedule，本文未把未读调度核的检查冒充本段本地检查。
+
+后续原创参考用明确row_keys描述相同block-major/batch顺序，并提供独立集合对照、CSR往返和密集masked attention数值参考。数学参考不复制完整上游实现，也不输出硬件速度宣称。
+
+Lab140的原创CSR使用可变长列表，不采用上游定长张量的-1尾部padding，因此所有负块号都拒绝；两种表示转换时须显式去掉padding。程序检索控制的local是纯最近块，微型模型的local对照则为首块加最近块，二者名称相近但合同不同，不能把程序控制分数归到训练对照。

@@ -1,6 +1,20 @@
 # 《零基础入门大模型》换机交接
 
 
+> **最新续作定位（Lab140因果选块与索引器梯度）**：2026-10-23，Goal active，父b00063e9。原创labs/140-sparse-blocks完成512世界/1024请求、world级320/96/96、严格CSR/LSE与程序控制、97280参数CPU梯度/三步恢复诊断。README8节6答案、完整训练设计8节。正式仍305内容+7导航。详research/reading/sparse-block-lab-v1.md与sparse-block-lab-acceptance-v1.json。
+>
+> **实际结果**：27几何/每次1152数值对照、13数据负例/9CSR负例；27648程序控制非模型分数。CPU每次20前向14反向6更新含重放，v1/v2/v3及两次包外总100/70/30，最长3步，无完整训练/生成/GPU。修复boolCSR行及SHA格式两缺口，旧源码/结果和实际v1接受v2拒绝回归保留。
+>
+> **接口**：MSA interface2011行仅579行定点读、sparse_index_utils411行全读；实际分页同时需cu_k/page_table，布局Hkv在page前、页等于块、输入BF16/FP8；旧README不同。元数据CPU一正四负，不称完整CUDA运行。原M3/MSA两候选已更新并连接Lab140。
+>
+> **便携包**：research/sparse-block-lab-v1/lab140-sparse-blocks-v2.zip，645414B/31成员，SHA6217f93fb9d09224d810173964360acfa84ba5a052999b21e8a13e98770a1e83。最终v2中文空格包外六命令各0，15输出逐字节同参考；旧v1及运行证据保留，覆盖拒绝且无改。临时.references/lab140-external-run递归删除被自动审批blocked by policy拒绝，进程未启动，保持忽略目录原位，不换壳/移动绕过。
+>
+> **直接下一步**：M3/MSA/Lab140三正式页与原创交互/下载、本地网页验收；再其他MiniMax/多模态/家族/Datawhale和整书验收公开。200步3seed/多GPU保留完整设计不新增强制实跑。B音频确认沿用。
+>
+> **保护**：944旧缓存与57Lab139 SHA保持，docs/tests未改；所有已启动命令终态，无新浏览器/预览/依赖/费用/代理。首LF/12558B历史尾/日志前缀/非MiniMax对象保护，持续私有commit/push，未公开/Pages/complete。
+>
+
+
 > **最新续作定位（M3/M3.1与MSA一手研究）**：2026-10-23，Goal active，父00b34bcd。80远程源/205缓存固定SHA；发布正文107/34行、模型卡/配置差异/三处理器/模板/DSpark、MSA采用README/adapter/许可已读。MSA v2全文30页，原页实看21（1–12、22–30），14图6表19式。12静态图完整、两GIF各抽5帧，不计完整动画。正式仍305内容+7导航。详research/reading/minimax-m3-primary-v1.md与minimax-m3-primary-acceptance-v1.json。
 >
 > **新证据**：M3.1官方HF固定9e7ebaca已公开非gated、48根分片+1DSpark，仅取索引不取权重；不得再用10/19“稍后开放”描述当前。全稀疏注意力仍前三层dense FFN、混合MXFP8/NVFP4、模板adaptive/effort且旧thinking_mode无效。M3OSWorld75.2/70.06来源冲突保留；MSA索引二次项、KL逐头条件化、LSE加权合并与128K质量/1M效率分开。

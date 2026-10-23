@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "source_sha256": "cf87862c2acdbc24a884bf2dd5090ef0c49657705befb21c5611885ff0b4aa04",
+  "functions": [
+    {
+      "name": "_validate_cu_seqlens",
+      "first_line": 139,
+      "last_line": 154
+    },
+    {
+      "name": "_validate_csr_varlen_inputs",
+      "first_line": 161,
+      "last_line": 299
+    }
+  ],
+  "scope": "Extracted metadata validation only on CPU;not sparse_atten_func execution orGPUkernels",
+  "paged_with_both_metadata_accepted": true,
+  "required_keywords": [
+    "cu_seqlens_q",
+    "cu_seqlens_k",
+    "max_seqlen_q",
+    "max_seqlen_k"
+  ],
+  "expected_rejections": [
+    {
+      "case": "fp16_QKV",
+      "exception": "TypeError",
+      "message": "CSR sparse forward supports only torch.bfloat16 and torch.float8_e4m3fn Q/K/V, got torch.float16"
+    },
+    {
+      "case": "page64_block128",
+      "exception": "ValueError",
+      "message": "Unsupported Sparse Page Attention page_size=64 for blk_kv=128; require page_size == blk_kv"
+    },
+    {
+      "case": "README_paged_layout",
+      "exception": "ValueError",
+      "message": "q.shape[1] must be divisible by Hkv"
+    },
+    {
+      "case": "wrong_head_dim",
+      "exception": "ValueError",
+      "message": "q, k, v must have the same head dimension"
+    }
+  ],
+  "torch": "2.9.1+cpu",
+  "model_forwards": 0,
+  "GPU_calls": 0
+}
