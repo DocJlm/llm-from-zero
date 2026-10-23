@@ -1,0 +1,11 @@
+file:///D:/%E9%9B%B6%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8%E5%A4%A7%E6%A8%A1%E5%9E%8B/research/reference-voice-lab-v1/check-docs.mjs:3
+for(const name of names){const raw=fs.readFileSync(name),s=raw.toString('utf8'),sections=(s.match(/^## /gm)||[]).length,answers=(s.match(/<details>/g)||[]).length;if(sections!==8||answers!==(name.includes('training-design')?0:6))throw new Error('structure '+name);let formulas=0;for(const m of s.matchAll(/\$\$([\s\S]*?)\$\$/g)){katex.renderToString(m[1],{displayMode:true,strict:'error',throwOnError:true});formulas++}for(const m of s.matchAll(/\]\(([^)]+)\)/g)){const href=m[1];if(href.startsWith('http'))continue;const target=href.startsWith('/zh-cn/')?'docs'+href+'.md':path.resolve(path.dirname(name),href);if(!fs.existsSync(target))throw new Error('missing '+target)}files.push({path:name,bytes:raw.length,sha256:crypto.createHash('sha256').update(raw).digest('hex'),sections,answers,formulas})}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^
+
+Error: missing D:\零基础入门大模型\research\reference-voice-lab-v1\experiment-design.md
+    at file:///D:/%E9%9B%B6%E5%9F%BA%E7%A1%80%E5%85%A5%E9%97%A8%E5%A4%A7%E6%A8%A1%E5%9E%8B/research/reference-voice-lab-v1/check-docs.mjs:3:645
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.2
