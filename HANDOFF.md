@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Lab147核心实现完成）**：2026-10-24，Goal active，父863f1ed9。1024两账本世界/6144题/18432模式样本、独立解释器、auto结构选择、原创S/A/S/S混合740996参数及四控制已实现；详reading/state-budget-core-v1.md和state-budget-core-acceptance-v1.json。当前data-v2/protocol-v2/model-check-v2，完整Lab未完成。
+>
+> **修正与实测**：题面D0/D1不触发reset，仅独立样本隔离；最长监督280/目标130，context512/预算160。v1补查初值越界和±100答案范围已修，旧源/包保留，五JSONL同字节。36核心/78坐标差分/3状态块/14坏缓存、整模型梯度与长目标通过；全批167根前向尝试111完成、188求导/5反向/0更新，无质量结果。46成员965376B核心v2包外5命令（4成功1预期拒绝）/9同字节。
+>
+> **直接下一与保留**：接train/generate/checkpoint/scoring、6与2+4训练恢复、生成中断、真实答案读隔离/评分及完整便携包，再TurboS/T1正式集成。HY2原文和其余家族/多模态/Datawhale/整书范围保持。旧1944缓存/65历史源/72Lab145/99Lab146/90正式源/八候选锁不变，正式323+7。0GPU/API/依赖/权重/新代理/费用/阅读信用，无预览；旧B与旧审阅不扩，持续私有备份，未公开/complete。
+>
+
+
 > **最新续作定位（TurboS采用源码与CPU合同完成）**：2026-10-24，Goal active，父9a3aea17。复用Mamba2既有全文/历史源码和Lab51，新固定e9594ce1采用构造及接口；48核心/6整块/4预填充恢复/分支检查通过。详reading/hunyuan-turbos-code-v1.md及hunyuan-turbos-code-acceptance-v1.json，最终cpu-contracts-v3。
 >
 > **实际范围**：原函数体AST抽取，GPU scan/Norm与形状操作显式CPU替代；不是原生完整包运行。108次autograd求导、0优化更新/语言模型训练。Inf重置NaN、组/D失败先改卷积、dt_limit不同路径、宽1空裁剪与cache dtype已核；两导入失败和错误Lab51链接原件留存。三候选/完整设计/采用清单已更新。

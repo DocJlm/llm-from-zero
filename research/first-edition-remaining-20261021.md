@@ -1,5 +1,8 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-24续更：Lab147核心数据/协议/混合模型及有限CPU/包外验收完成；采用data-v2/bytes147-v2，见reading/state-budget-core-v1.md。下一训练/生成落盘恢复、读隔离/独立评分与完整Lab包，后正式集成。其余整书范围保持，正式323+7，Goal active，未公开。
+
+
 > 2026-10-24续更：TurboS采用Mamba2构造源码/CPU合同完成，48核心/6整块及缓存边界已核，最终cpu-contracts-v3；详reading/hunyuan-turbos-code-v1.md。直接Lab147实现与正式集成；HY2原文及其余整书范围保留。正式323+7，Goal active，持续私有备份，未公开。
 
 
