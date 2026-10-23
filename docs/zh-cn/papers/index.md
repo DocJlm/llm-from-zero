@@ -37,4 +37,6 @@ outline: false
 
 [MiniMax‑M2/Forge带读](./minimax-m2-forge)用窗口取样和共享前缀，追踪系统改动是否改变训练目标。
 
+[MSA带读](./minimax-msa)从选块预算讲到KL教师和LSE合并，并区分质量与效率证据。
+
 <ContentDirectory kind="paper" />

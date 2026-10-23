@@ -1,0 +1,17 @@
+### Result
+{"passed":true,"results":["http://127.0.0.1:4202/llm-from-zero/zh-cn/labs/sparse-blocks","http://127.0.0.1:4202/llm-from-zero/zh-cn/models/minimax-m3","http://127.0.0.1:4202/llm-from-zero/zh-cn/papers/minimax-msa","http://127.0.0.1:4202/llm-from-zero/zh-cn/course/06-transformer/causal-attention"]}
+### Ran Playwright code
+```js
+await (async page => {
+ const results=[];
+ await page.locator('.vp-doc').getByRole('link',{name:'Lab140',exact:true}).first().click();await page.waitForURL('**/labs/sparse-blocks');results.push(page.url());
+ await page.locator('.vp-doc').getByRole('link',{name:'M3/M3.1专题',exact:true}).first().click();await page.waitForURL('**/models/minimax-m3');results.push(page.url());
+ await page.locator('.vp-doc').getByRole('link',{name:'MSA带读',exact:true}).first().click();await page.waitForURL('**/papers/minimax-msa');results.push(page.url());
+ await page.getByRole('link',{name:'亲手算一次因果Attention',exact:true}).click();await page.waitForURL('**/course/06-transformer/causal-attention');results.push(page.url());
+ const report={passed:true,results};page.__msaAudit.links=report;return report;
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4202/llm-from-zero/zh-cn/course/06-transformer/causal-attention
+- Page Title: 亲手算一次因果 Attention：Q、K、V 与不能偷看的位置 | 零基础入门大模型

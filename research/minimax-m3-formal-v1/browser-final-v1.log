@@ -1,0 +1,14 @@
+### Result
+{"passed":true,"article_kinds":["lab","model","paper"],"interactions_states":17,"interactions_values":51,"responsive_scenes":17,"viewport_capture_scenes":17,"search_ranks":[1,1,3,12],"font":"22px","bookmark_before":3530,"bookmark_restored":3530.39990234375,"crosslinks_clicked":6,"download":{"passed":true,"filename":"sparse-blocks-v2.zip","saved_path":"output/playwright/minimax-m3-formal/download-sparse-blocks-v2.zip","url":"http://127.0.0.1:4202/llm-from-zero/labs/140-sparse-blocks/sparse-blocks-v2.zip"},"errors":[],"console":[],"failed_requests":[{"url":"http://127.0.0.1:4202/llm-from-zero/labs/140-sparse-blocks/sparse-blocks-v2.zip","failure":{"errorText":"net::ERR_ABORTED"}}],"unexpected_failed_requests":[]}
+### Ran Playwright code
+```js
+await (async page => {
+ const a=page.__msaAudit;if(!a)throw new Error('audit absent');
+ for(const k of ['interactions','responsive','visual','search','reading','code','download','links','backlinks','paperFormulas'])if(!a[k]?.passed)throw new Error('missing '+k);
+ if(a.articles?.length!==3||!a.articles.every(x=>x.passed)||a.errors.length||a.console.length)throw new Error('page errors or articles');
+ if(!a.tableFormula?.every(x=>x.passed)||a.tableFormula?.length!==1)throw new Error('table test');
+ const unexpected=a.failedRequests.filter(x=>x.url!==a.download.url||x.failure?.errorText!=='net::ERR_ABORTED');if(unexpected.length)throw new Error(JSON.stringify(unexpected));
+ return {passed:true,article_kinds:a.articles.map(x=>x.kind),interactions_states:a.interactions.states.length,interactions_values:a.interactions.states.reduce((n,x)=>n+Object.keys(x.actual).length,0),responsive_scenes:a.responsive.checks.length,viewport_capture_scenes:a.visual.states.length,search_ranks:a.search.queries.map(x=>x.rank),font:a.reading.computed,bookmark_before:a.reading.before.scrollY,bookmark_restored:a.reading.restored,crosslinks_clicked:a.links.results.length+a.backlinks.results.length,download:a.download,errors:a.errors,console:a.console,failed_requests:a.failedRequests,unexpected_failed_requests:unexpected};
+}
+)(page);
+```

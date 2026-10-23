@@ -53,4 +53,6 @@ outline: false
 
 [MiniMax M2.1到M2.7](./minimax-m2-followups)区分模型、工作流程与评测设置，保留图文冲突和时间分母。
 
+[MiniMax M3到M3.1](./minimax-m3)拆开长任务的注意力、视觉token、量化与草稿解码成本。
+
 <ContentDirectory kind="model" />

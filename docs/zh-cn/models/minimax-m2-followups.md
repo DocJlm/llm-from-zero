@@ -150,6 +150,8 @@ $$
 
 分发许可也要指向具体文件：M2.1 的固定 LICENSE 在 MIT 文本后添加商业界面署名条件；M2.5 分开 LICENSE-CODE 与 LICENSE-MODEL，模型卡旧 LICENSE 链接不够准确；M2.7 固定许可对商业使用另设书面授权条件。教学引用不把这些发布物笼统标成标准 MIT；使用或再分发时须按选定版本和具体材料核查。[M2.1许可](https://github.com/MiniMax-AI/MiniMax-M2.1/blob/5acd9f34710fdacc213d932b437c62eac2d5682f/LICENSE)、[M2.5模型许可](https://github.com/MiniMax-AI/MiniMax-M2.5/blob/0fe00c843c16e7081a9631daeafc11288f5f871c/LICENSE-MODEL)、[M2.7许可](https://github.com/MiniMax-AI/MiniMax-M2.7/blob/1e267c3e155b30bd4156beaaf7042dd0b585d8e3/LICENSE)。
 
+继续读[M3到M3.1](/zh-cn/models/minimax-m3)，观察稀疏注意力、多模态、量化和草稿解码怎样改变长任务成本。
+
 ## 8. 用六道题检查自己
 
 1. 31.3分钟降至22.8分钟，能写“耗时减少37%”吗？

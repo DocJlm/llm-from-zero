@@ -17,6 +17,8 @@ import WindowFifoLab from './components/WindowFifoLab.vue'
 import SharedPrefixLab from './components/SharedPrefixLab.vue'
 import DenominatorLab from './components/DenominatorLab.vue'
 import SelectionBiasLab from './components/SelectionBiasLab.vue'
+import SparseBlocksLab from './components/SparseBlocksLab.vue'
+import ProbabilityMergeLab from './components/ProbabilityMergeLab.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -76,6 +78,8 @@ export default {
     app.component('SharedPrefixLab', SharedPrefixLab)
     app.component('DenominatorLab', DenominatorLab)
     app.component('SelectionBiasLab', SelectionBiasLab)
+    app.component('SparseBlocksLab', SparseBlocksLab)
+    app.component('ProbabilityMergeLab', ProbabilityMergeLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)

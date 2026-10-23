@@ -67,4 +67,6 @@ outline: false
 
 [Lab139：工作流程选择](./workflow-selection)用原创档案、开发集选优与CPU恢复诊断，检查成绩的来源。
 
+[Lab140：因果选块](./sparse-blocks)用原创修订档案、严格CSR和CPU梯度恢复检查证据完整性。
+
 <ContentDirectory kind="lab" />

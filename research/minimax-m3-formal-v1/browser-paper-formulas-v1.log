@@ -1,0 +1,11 @@
+### Result
+{"passed":true,"checks":[{"index":0,"client":257,"scroll":372,"overflow":"auto","tabindex":"0","keyboard_moved":2.4000000953674316},{"index":1,"client":257,"scroll":318,"overflow":"auto","tabindex":"0","keyboard_moved":2.4000000953674316},{"index":2,"client":257,"scroll":512,"overflow":"auto","tabindex":"0","keyboard_moved":1.600000023841858}],"screenshots":["output/playwright/minimax-m3-formal/paper-formula-0-320.png","output/playwright/minimax-m3-formal/paper-formula-1-320.png","output/playwright/minimax-m3-formal/paper-formula-2-320.png"]}
+### Ran Playwright code
+```js
+await (async page => {
+ const checks=[],screenshots=[];await page.setViewportSize({width:320,height:1000});const formulas=page.locator('.vp-doc .katex-display');if(await formulas.count()!==3)throw new Error('formula count');
+ for(let i=0;i<3;i++){const formula=formulas.nth(i);await formula.evaluate(el=>scrollTo({top:el.getBoundingClientRect().top+scrollY-120,behavior:'instant'}));const geometry=await formula.evaluate(el=>({client:el.clientWidth,scroll:el.scrollWidth,overflow:getComputedStyle(el).overflowX,tabindex:el.getAttribute('tabindex')}));let moved=0;if(geometry.scroll>geometry.client){if(geometry.overflow!=='auto'||geometry.tabindex!=='0')throw new Error('scroll missing');await formula.evaluate(el=>el.scrollLeft=0);await formula.focus();await formula.press('ArrowRight');await page.waitForFunction(()=>document.activeElement?.scrollLeft>0);moved=await formula.evaluate(el=>el.scrollLeft);await formula.evaluate(el=>el.scrollLeft=0);}const path=`output/playwright/minimax-m3-formal/paper-formula-${i}-320.png`;await page.screenshot({path});screenshots.push(path);checks.push({index:i,...geometry,keyboard_moved:moved});}
+ if(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1))throw new Error('page overflow');await page.setViewportSize({width:1365,height:1000});const report={passed:true,checks,screenshots};page.__msaAudit.paperFormulas=report;return report;
+}
+)(page);
+```
