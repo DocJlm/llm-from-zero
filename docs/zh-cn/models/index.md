@@ -57,4 +57,6 @@ outline: false
 
 [MiniMax H3](./minimax-h3)把参考图片、视频和声音放进同一条序列，核对开放Base、潜在几何与双模态去噪。
 
+[MiniMax Music3](./minimax-music3)把时间帧和码本深度分开，再用连续隐藏状态与分窗Flow合成声音。
+
 <ContentDirectory kind="model" />

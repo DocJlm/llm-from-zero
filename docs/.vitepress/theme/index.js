@@ -21,6 +21,8 @@ import SparseBlocksLab from './components/SparseBlocksLab.vue'
 import ProbabilityMergeLab from './components/ProbabilityMergeLab.vue'
 import AvReferenceLab from './components/AvReferenceLab.vue'
 import AvClockLab from './components/AvClockLab.vue'
+import MusicHierarchyLab from './components/MusicHierarchyLab.vue'
+import MusicWindowLab from './components/MusicWindowLab.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -84,6 +86,8 @@ export default {
     app.component('ProbabilityMergeLab', ProbabilityMergeLab)
     app.component('AvReferenceLab', AvReferenceLab)
     app.component('AvClockLab', AvClockLab)
+    app.component('MusicHierarchyLab', MusicHierarchyLab)
+    app.component('MusicWindowLab', MusicWindowLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)

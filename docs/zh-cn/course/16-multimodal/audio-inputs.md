@@ -1081,6 +1081,8 @@ pooled = selected.sum(axis=0) / valid.sum()
 
 在[H3音画生成](/zh-cn/models/minimax-h3#reference-order)中，左右声道共享编码器参数但仍保留各自的序列行；[Lab141](/zh-cn/labs/av-layout)用原创提示音检查它们的身份与时间。
 
+在[Music3专题](/zh-cn/models/minimax-music3#time-and-depth)与[Lab142](/zh-cn/labs/music-hierarchy)里，同一时间帧可以有八码本层；位深、采样率、语义帧率和潜在帧率是不同量。
+
 ## 8. 从一个文件追到一次可复查的输入
 
 ### 8.1 先找两次处理最早在哪里不同

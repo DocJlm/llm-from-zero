@@ -1,0 +1,17 @@
+### Result
+{"passed":true,"states":[{"name":"full-design-390","y":110.3125},{"name":"full-design-gpu-390","y":109.6624984741211},{"name":"model-version-table-390","y":109.75},{"name":"model-version-table-320","y":110.125}],"geometry":[{"width":390,"client":327,"scroll":327,"overflow":"auto","wheel_moved":0},{"width":320,"client":257,"scroll":257,"overflow":"auto","wheel_moved":0}],"screenshots":["output/playwright/minimax-music3-formal/full-design-390.png","output/playwright/minimax-music3-formal/full-design-gpu-390.png","output/playwright/minimax-music3-formal/model-version-table-390.png","output/playwright/minimax-music3-formal/model-version-table-320.png"]}
+### Ran Playwright code
+```js
+await (async page => {
+ const screenshots=[],states=[];await page.emulateMedia({reducedMotion:'reduce'});
+ async function shot(name,target){await target.evaluate(el=>scrollTo({top:el.getBoundingClientRect().top+scrollY-110,behavior:'instant'}));await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const path=`output/playwright/minimax-music3-formal/${name}.png`;await page.screenshot({path});screenshots.push(path);if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw new Error('page overflow');states.push({name,y:(await target.boundingBox()).y})}
+ await page.goto('http://127.0.0.1:4204/llm-from-zero/zh-cn/labs/music-hierarchy');await page.waitForLoadState('networkidle');await page.setViewportSize({width:390,height:1000});await shot('full-design-390',page.locator('#full-design'));await shot('full-design-gpu-390',page.locator('.vp-doc h3').filter({hasText:'6. 2/4/8 GPU扩展'}));
+ await page.goto('http://127.0.0.1:4204/llm-from-zero/zh-cn/models/minimax-music3');await page.waitForLoadState('networkidle');const geometry=[];
+ for(const width of [390,320]){await page.setViewportSize({width,height:1000});const table=page.locator('.vp-doc table').first(),g=await table.evaluate(e=>({client:e.clientWidth,scroll:e.scrollWidth,overflow:getComputedStyle(e).overflowX}));let moved=0;if(g.scroll>g.client){await table.evaluate(e=>e.scrollLeft=0);await table.hover();await page.mouse.wheel(300,0);await page.waitForFunction(()=>document.querySelector('.vp-doc table').scrollLeft>0);moved=await table.evaluate(e=>e.scrollLeft)}geometry.push({width,...g,wheel_moved:moved});await table.evaluate(e=>e.scrollLeft=0);await shot('model-version-table-'+width,table)}
+ await page.setViewportSize({width:1365,height:1000});const report={passed:true,states,geometry,screenshots};page.__musicAudit.visual=report;return report;
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4204/llm-from-zero/zh-cn/models/minimax-music3
+- Page Title: MiniMax Music3：先决定下一帧，再补齐这一帧 | 零基础入门大模型

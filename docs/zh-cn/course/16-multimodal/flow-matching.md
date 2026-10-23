@@ -1484,6 +1484,8 @@ SD3第7页表3的4、8、16潜通道对应2.41、1.56、1.06 FID，评价的是�
 
 [H3专题](/zh-cn/models/minimax-h3)用一次主干同时预测两模态速度；[Lab141](/zh-cn/labs/av-layout#full-design)给出分模态损失分母、调度网格和完整实验路线。
 
+[Music3专题](/zh-cn/models/minimax-music3#overlap-crops)把Flow用于重叠音乐窗口；[Lab142](/zh-cn/labs/music-hierarchy#full-design)核对跨窗状态、全局损失分母和完整实验路线。
+
 ## 8. 从四个数开始，把完整实验接起来
 
 ### 8.1 第一次操作，只改一条路径

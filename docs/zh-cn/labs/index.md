@@ -71,4 +71,6 @@ outline: false
 
 [Lab141：音画条件与布局](./av-layout)用原创小车世界检查素材顺序、时钟、两模态梯度与恢复。
 
+[Lab142：层次音乐实验](./music-hierarchy)用原创动机、训练集RVQ与小模型检查深度因果性和跨窗裁切。
+
 <ContentDirectory kind="lab" />

@@ -146,6 +146,8 @@ $$
 
 [独立算术参考](/labs/141-av-layout/interactive-arithmetic-reference-v1.json)和[交互计算源码](/labs/141-av-layout/interactive-arithmetic.mjs.txt)可核对；接着做[Lab141](/zh-cn/labs/av-layout)，从原创小车条件检查数据、梯度与恢复。
 
+继续看[Music3](/zh-cn/models/minimax-music3)：联合音画与层次音乐生成采用不同序列组织，去噪步数和调用次数也要分别核对。
+
 ## 8. 用六个问题检查自己是否区分了这些层次
 
 <details><summary>开放Base是否意味着能在本地完整复现官方2K系统？</summary>
