@@ -1,0 +1,694 @@
+{
+  "passed": true,
+  "environment": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.9.1+cpu",
+    "threads": 1,
+    "cuda_used": false
+  },
+  "source_commit": "e9594ce1c732d97440f0332fdc43170a2294dbfa",
+  "extractions": [
+    {
+      "path": ".references/hunyuan-turbos-code-v1/mamba_ssm/modules/ssd_minimal.py",
+      "sha256": "6442a9fe25a6792258df657392ab1fab4dd873ee777d9dd5783cc76030218e07",
+      "definitions": [
+        {
+          "name": "segsum_unstable",
+          "start": 14,
+          "end": 21
+        },
+        {
+          "name": "segsum",
+          "start": 23,
+          "end": 32
+        },
+        {
+          "name": "ssd_minimal_discrete",
+          "start": 34,
+          "end": 78
+        }
+      ],
+      "body_modified": false
+    },
+    {
+      "path": ".references/hunyuan-turbos-code-v1/mamba_ssm/ops/triton/layernorm_gated.py",
+      "sha256": "eb6252e247b90f1c8a75946efbc1a221e0c4da701b6757ddae49f3495cf7a42f",
+      "definitions": [
+        {
+          "name": "rms_norm_ref",
+          "start": 18,
+          "end": 39
+        }
+      ],
+      "body_modified": false
+    },
+    {
+      "path": ".references/hunyuan-turbos-code-v1/mamba_ssm/ops/triton/selective_state_update.py",
+      "sha256": "4bc67389730c9fd0ad40569b9ee48de88c699bc9612fbc4607eb5d38c1b4a9b9",
+      "definitions": [
+        {
+          "name": "selective_state_update_ref",
+          "start": 224,
+          "end": 285
+        }
+      ],
+      "body_modified": false
+    },
+    {
+      "path": ".references/hunyuan-turbos-code-v1/mamba_ssm/modules/mamba2.py",
+      "sha256": "605e4439ff0baec8d8acaf4a191d9f0570eea9900065a065909124c472b08707",
+      "definitions": [
+        {
+          "name": "Mamba2",
+          "start": 37,
+          "end": 383
+        }
+      ],
+      "body_modified": false
+    },
+    {
+      "path": ".references/selective-state/repos/mamba/8ffd905c91d207f5c0cc84fc2a2fb748655094f0/mamba_ssm/modules/mamba2.py",
+      "sha256": "00047ab959febb752c0d95bac138f198478e73c3ae636604e7b3e86db7889aa2",
+      "definitions": [
+        {
+          "name": "Mamba2",
+          "start": 35,
+          "end": 381
+        }
+      ],
+      "body_modified": false
+    },
+    {
+      "path": ".references/hunyuan-turbos-code-v1/mamba_ssm/utils/generation.py",
+      "sha256": "ae59067ba50941640e34129149daa55dd13b98c25db47d8e2cc432d876ba34f4",
+      "definitions": [
+        {
+          "name": "InferenceParams",
+          "start": 18,
+          "end": 34
+        }
+      ],
+      "body_modified": false
+    }
+  ],
+  "counts": {
+    "original_ssd_minimal": {
+      "attempts": 52,
+      "completed": 49
+    },
+    "independent_core_recurrence": {
+      "attempts": 49,
+      "completed": 49
+    },
+    "adapted_original_forward": {
+      "attempts": 33,
+      "completed": 32
+    },
+    "cpu_scan_substitute": {
+      "attempts": 11,
+      "completed": 11
+    },
+    "independent_block": {
+      "attempts": 7,
+      "completed": 7
+    },
+    "original_step": {
+      "attempts": 71,
+      "completed": 69
+    },
+    "adapted_historical_forward": {
+      "attempts": 1,
+      "completed": 0
+    },
+    "original_selective_state_update_ref": {
+      "attempts": 3,
+      "completed": 3
+    }
+  },
+  "checks": [
+    {
+      "name": "minimal intermediate group count requires explicit expansion",
+      "type": "RuntimeError",
+      "message": "einsum(): subscript h has size 4 for operand 2 which does not broadcast with previously seen size 2"
+    },
+    {
+      "name": "minimal rejects ragged length",
+      "type": "AssertionError",
+      "message": ""
+    },
+    {
+      "name": "minimal initial state needs chunk axis",
+      "type": "RuntimeError",
+      "message": "Tensors must have same number of dimensions: got 4 and 5"
+    },
+    {
+      "name": "exact reset via -inf log is unsafe in minimal prefix subtraction",
+      "nonfinite_output_elements": 72,
+      "nonfinite_final_elements": 24
+    },
+    {
+      "name": "prefill then token decode",
+      "split": 1,
+      "max_output_error": 2.9802322387695312e-08,
+      "max_final_cache_error": 5.820766091346741e-11
+    },
+    {
+      "name": "prefill then token decode",
+      "split": 2,
+      "max_output_error": 1.1920928955078125e-07,
+      "max_final_cache_error": 2.3283064365386963e-10
+    },
+    {
+      "name": "prefill then token decode",
+      "split": 4,
+      "max_output_error": 2.384185791015625e-07,
+      "max_final_cache_error": 2.3283064365386963e-10
+    },
+    {
+      "name": "prefill then token decode",
+      "split": 8,
+      "max_output_error": 3.5762786865234375e-07,
+      "max_final_cache_error": 4.470348358154297e-08
+    },
+    {
+      "name": "fork by explicit cloned two-part cache",
+      "passed": true,
+      "branches_distinct": true
+    },
+    {
+      "name": "grouped fallback",
+      "type": "AssertionError",
+      "message": "Only support ngroups=1 for this inference code path",
+      "conv_already_mutated": true
+    },
+    {
+      "name": "per-channel D fallback",
+      "type": "RuntimeError",
+      "message": "The size of tensor a (16) must match the size of tensor b (4) at non-singleton dimension 1",
+      "conv_already_mutated": true
+    },
+    {
+      "name": "step does not apply dt_limit",
+      "max_gap_to_clipped_forward_substitute": 0.0015991795808076859
+    },
+    {
+      "name": "full class conv width1 produces empty fallback slice",
+      "type": "RuntimeError",
+      "message": "cannot reshape tensor of 0 elements into shape [2, 0, -1, 4] because the unspecified dimension size -1 can be any value and is ambiguous"
+    },
+    {
+      "name": "historical dconv typo before CPU scan",
+      "type": "AttributeError",
+      "message": "'Mamba2' object has no attribute 'dconv'"
+    },
+    {
+      "name": "cache dtype and reset metadata",
+      "default": [
+        "torch.bfloat16",
+        "torch.bfloat16"
+      ],
+      "explicit": [
+        "torch.float32",
+        "torch.float32"
+      ],
+      "reset_offset": 0,
+      "retained_batch": 2,
+      "requested_batch": 1,
+      "reset_leaves_tensors": true,
+      "note": "Normal full prefill overwrites both tensors; direct manual cache reuse requires caller validation."
+    },
+    {
+      "name": "direct grouped state update reference",
+      "groups": 1,
+      "passed": true
+    },
+    {
+      "name": "direct grouped state update reference",
+      "groups": 2,
+      "passed": true
+    },
+    {
+      "name": "direct grouped state update reference",
+      "groups": 4,
+      "passed": true
+    }
+  ],
+  "optimizer_updates": 0,
+  "backward_calls": 0,
+  "autograd_grad_calls": 108,
+  "shape_adapter": {
+    "rearrange": "19 explicit torch shape patterns; unknown patterns refuse",
+    "repeat": "two explicit torch patterns",
+    "sentinel_checks": 3,
+    "external_einops_installed": false,
+    "functorch_import": "v2 refused under Python3.13 before any model computation"
+  },
+  "core_equivalence": [
+    {
+      "dtype": "torch.float64",
+      "groups": 1,
+      "block_len": 1,
+      "nonzero_initial": false,
+      "max_output_state_error": 8.881784197001252e-16,
+      "max_all_five_input_grad_error": 8.326672684688674e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 1,
+      "block_len": 1,
+      "nonzero_initial": true,
+      "max_output_state_error": 4.440892098500626e-16,
+      "max_all_five_input_grad_error": 2.7755575615628914e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 1,
+      "block_len": 2,
+      "nonzero_initial": false,
+      "max_output_state_error": 4.440892098500626e-16,
+      "max_all_five_input_grad_error": 4.163336342344337e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 1,
+      "block_len": 2,
+      "nonzero_initial": true,
+      "max_output_state_error": 5.551115123125783e-16,
+      "max_all_five_input_grad_error": 5.551115123125783e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 1,
+      "block_len": 3,
+      "nonzero_initial": false,
+      "max_output_state_error": 4.440892098500626e-16,
+      "max_all_five_input_grad_error": 4.163336342344337e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 1,
+      "block_len": 3,
+      "nonzero_initial": true,
+      "max_output_state_error": 6.661338147750939e-16,
+      "max_all_five_input_grad_error": 4.163336342344337e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 1,
+      "block_len": 6,
+      "nonzero_initial": false,
+      "max_output_state_error": 4.440892098500626e-16,
+      "max_all_five_input_grad_error": 4.163336342344337e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 1,
+      "block_len": 6,
+      "nonzero_initial": true,
+      "max_output_state_error": 4.996003610813204e-16,
+      "max_all_five_input_grad_error": 5.551115123125783e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 2,
+      "block_len": 1,
+      "nonzero_initial": false,
+      "max_output_state_error": 3.885780586188048e-16,
+      "max_all_five_input_grad_error": 2.7755575615628914e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 2,
+      "block_len": 1,
+      "nonzero_initial": true,
+      "max_output_state_error": 2.220446049250313e-16,
+      "max_all_five_input_grad_error": 2.7755575615628914e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 2,
+      "block_len": 2,
+      "nonzero_initial": false,
+      "max_output_state_error": 4.440892098500626e-16,
+      "max_all_five_input_grad_error": 2.7755575615628914e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 2,
+      "block_len": 2,
+      "nonzero_initial": true,
+      "max_output_state_error": 4.440892098500626e-16,
+      "max_all_five_input_grad_error": 5.551115123125783e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 2,
+      "block_len": 3,
+      "nonzero_initial": false,
+      "max_output_state_error": 8.881784197001252e-16,
+      "max_all_five_input_grad_error": 8.326672684688674e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 2,
+      "block_len": 3,
+      "nonzero_initial": true,
+      "max_output_state_error": 8.881784197001252e-16,
+      "max_all_five_input_grad_error": 1.1102230246251565e-16
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 2,
+      "block_len": 6,
+      "nonzero_initial": false,
+      "max_output_state_error": 3.3306690738754696e-16,
+      "max_all_five_input_grad_error": 2.0816681711721685e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 2,
+      "block_len": 6,
+      "nonzero_initial": true,
+      "max_output_state_error": 3.3306690738754696e-16,
+      "max_all_five_input_grad_error": 5.551115123125783e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 4,
+      "block_len": 1,
+      "nonzero_initial": false,
+      "max_output_state_error": 4.440892098500626e-16,
+      "max_all_five_input_grad_error": 3.469446951953614e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 4,
+      "block_len": 1,
+      "nonzero_initial": true,
+      "max_output_state_error": 4.440892098500626e-16,
+      "max_all_five_input_grad_error": 2.7755575615628914e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 4,
+      "block_len": 2,
+      "nonzero_initial": false,
+      "max_output_state_error": 2.220446049250313e-16,
+      "max_all_five_input_grad_error": 2.7755575615628914e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 4,
+      "block_len": 2,
+      "nonzero_initial": true,
+      "max_output_state_error": 5.551115123125783e-16,
+      "max_all_five_input_grad_error": 4.163336342344337e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 4,
+      "block_len": 3,
+      "nonzero_initial": false,
+      "max_output_state_error": 4.440892098500626e-16,
+      "max_all_five_input_grad_error": 2.7755575615628914e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 4,
+      "block_len": 3,
+      "nonzero_initial": true,
+      "max_output_state_error": 6.661338147750939e-16,
+      "max_all_five_input_grad_error": 5.551115123125783e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 4,
+      "block_len": 6,
+      "nonzero_initial": false,
+      "max_output_state_error": 4.440892098500626e-16,
+      "max_all_five_input_grad_error": 5.551115123125783e-17
+    },
+    {
+      "dtype": "torch.float64",
+      "groups": 4,
+      "block_len": 6,
+      "nonzero_initial": true,
+      "max_output_state_error": 4.440892098500626e-16,
+      "max_all_five_input_grad_error": 5.551115123125783e-17
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 1,
+      "block_len": 1,
+      "nonzero_initial": false,
+      "max_output_state_error": 1.7881393432617188e-07,
+      "max_all_five_input_grad_error": 2.2351741790771484e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 1,
+      "block_len": 1,
+      "nonzero_initial": true,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 2.9802322387695312e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 1,
+      "block_len": 2,
+      "nonzero_initial": false,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 2.9802322387695312e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 1,
+      "block_len": 2,
+      "nonzero_initial": true,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 2.9802322387695312e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 1,
+      "block_len": 3,
+      "nonzero_initial": false,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 1.4901161193847656e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 1,
+      "block_len": 3,
+      "nonzero_initial": true,
+      "max_output_state_error": 1.9371509552001953e-07,
+      "max_all_five_input_grad_error": 2.2351741790771484e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 1,
+      "block_len": 6,
+      "nonzero_initial": false,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 1.4901161193847656e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 1,
+      "block_len": 6,
+      "nonzero_initial": true,
+      "max_output_state_error": 3.5762786865234375e-07,
+      "max_all_five_input_grad_error": 1.4901161193847656e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 2,
+      "block_len": 1,
+      "nonzero_initial": false,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 1.4901161193847656e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 2,
+      "block_len": 1,
+      "nonzero_initial": true,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 1.4901161193847656e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 2,
+      "block_len": 2,
+      "nonzero_initial": false,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 1.4901161193847656e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 2,
+      "block_len": 2,
+      "nonzero_initial": true,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 1.862645149230957e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 2,
+      "block_len": 3,
+      "nonzero_initial": false,
+      "max_output_state_error": 4.76837158203125e-07,
+      "max_all_five_input_grad_error": 3.725290298461914e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 2,
+      "block_len": 3,
+      "nonzero_initial": true,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 2.9802322387695312e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 2,
+      "block_len": 6,
+      "nonzero_initial": false,
+      "max_output_state_error": 4.76837158203125e-07,
+      "max_all_five_input_grad_error": 2.9802322387695312e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 2,
+      "block_len": 6,
+      "nonzero_initial": true,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 2.9802322387695312e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 4,
+      "block_len": 1,
+      "nonzero_initial": false,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 1.4901161193847656e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 4,
+      "block_len": 1,
+      "nonzero_initial": true,
+      "max_output_state_error": 1.7881393432617188e-07,
+      "max_all_five_input_grad_error": 1.4901161193847656e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 4,
+      "block_len": 2,
+      "nonzero_initial": false,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 1.4901161193847656e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 4,
+      "block_len": 2,
+      "nonzero_initial": true,
+      "max_output_state_error": 2.980232238769531e-07,
+      "max_all_five_input_grad_error": 2.9802322387695312e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 4,
+      "block_len": 3,
+      "nonzero_initial": false,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 1.4901161193847656e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 4,
+      "block_len": 3,
+      "nonzero_initial": true,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 2.2351741790771484e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 4,
+      "block_len": 6,
+      "nonzero_initial": false,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 2.9802322387695312e-08
+    },
+    {
+      "dtype": "torch.float32",
+      "groups": 4,
+      "block_len": 6,
+      "nonzero_initial": true,
+      "max_output_state_error": 2.384185791015625e-07,
+      "max_all_five_input_grad_error": 2.2351741790771484e-08
+    }
+  ],
+  "block_equivalence": [
+    {
+      "config": {},
+      "parameters": 586,
+      "forward_error": 9.313225746154785e-10,
+      "all_parameter_and_input_gradient_error": 2.9103830456733704e-11,
+      "step_error": 7.450580596923828e-09,
+      "state_error": 6.984919309616089e-10,
+      "conv_error": 8.940696716308594e-08
+    },
+    {
+      "config": {
+        "rmsnorm": true
+      },
+      "parameters": 602,
+      "forward_error": 5.960464477539063e-08,
+      "all_parameter_and_input_gradient_error": 1.4901161193847656e-08,
+      "step_error": 1.7881393432617188e-07,
+      "state_error": 4.656612873077393e-10,
+      "conv_error": 2.9802322387695312e-08
+    },
+    {
+      "config": {
+        "rmsnorm": true,
+        "norm_before_gate": true
+      },
+      "parameters": 602,
+      "forward_error": 1.4901161193847656e-08,
+      "all_parameter_and_input_gradient_error": 3.4924596548080444e-10,
+      "step_error": 2.9802322387695312e-08,
+      "state_error": 9.313225746154785e-10,
+      "conv_error": 2.9802322387695312e-08
+    },
+    {
+      "config": {
+        "d_ssm": 8
+      },
+      "parameters": 524,
+      "forward_error": 1.862645149230957e-09,
+      "all_parameter_and_input_gradient_error": 7.275957614183426e-12,
+      "step_error": 1.0244548320770264e-08,
+      "state_error": 1.1641532182693481e-10,
+      "conv_error": 5.960464477539063e-08
+    },
+    {
+      "config": {
+        "ngroups": 2,
+        "rmsnorm": true
+      },
+      "parameters": 680,
+      "forward_error": 1.1920928955078125e-07,
+      "all_parameter_and_input_gradient_error": 2.9802322387695312e-08
+    },
+    {
+      "config": {
+        "D_has_hdim": true
+      },
+      "parameters": 598,
+      "forward_error": 1.862645149230957e-09,
+      "all_parameter_and_input_gradient_error": 1.4551915228366852e-11
+    }
+  ]
+}

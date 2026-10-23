@@ -4159,3 +4159,13 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 >
 > **下一与保留**：固定读Mamba2采用算法/源码→必要CPU合同→Lab147→正式页/交互；HY2.0原文续查，混元其余语言/多模态、家族/Datawhale/整书公开范围不缩。新221缓存/36网络源有SHA，旧1698缓存/72Lab145/99Lab146/90正式源/六候选锁保持；正式323+7。0新模型/GPU/生成API/依赖/代理/费用，无browser/preview；旧B与旧审阅不扩，私有持续备份，未公开/complete。
 >
+
+
+## 2026-10-24 TurboS采用源码与CPU合同
+
+> **最新续作定位（TurboS采用源码与CPU合同完成）**：2026-10-24，Goal active，父9a3aea17。复用Mamba2既有全文/历史源码和Lab51，新固定e9594ce1采用构造及接口；48核心/6整块/4预填充恢复/分支检查通过。详reading/hunyuan-turbos-code-v1.md及hunyuan-turbos-code-acceptance-v1.json，最终cpu-contracts-v3。
+>
+> **实际范围**：原函数体AST抽取，GPU scan/Norm与形状操作显式CPU替代；不是原生完整包运行。108次autograd求导、0优化更新/语言模型训练。Inf重置NaN、组/D失败先改卷积、dt_limit不同路径、宽1空裁剪与cache dtype已核；两导入失败和错误Lab51链接原件留存。三候选/完整设计/采用清单已更新。
+>
+> **直接下一与保留**：落实Lab147原创数据、协议、SSM/注意力/MoE、缓存、训练/生成恢复、独立评分/读隔离和包外验收，再正式页/交互。HY2原文及其余家族/多模态/Datawhale/整书范围保持。旧1919缓存/65历史源码/72Lab145/99Lab146/90正式源/七候选锁不变；新25缓存，正式323+7。0GPU/API/依赖/权重/代理/费用/新论文信用，无browser/preview；旧B和旧审阅不扩，持续私有备份，未公开/complete。
+>

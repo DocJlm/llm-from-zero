@@ -1,5 +1,8 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-24续更：TurboS采用Mamba2构造源码/CPU合同完成，48核心/6整块及缓存边界已核，最终cpu-contracts-v3；详reading/hunyuan-turbos-code-v1.md。直接Lab147实现与正式集成；HY2原文及其余整书范围保留。正式323+7，Goal active，持续私有备份，未公开。
+
+
 > 2026-10-24续更：TurboS/T1原文首批、版本映射与三候选/Lab147完整设计完成，详reading/hunyuan-turbos-primary-v1.md。下一Mamba2采用算法/源码/CPU合同和Lab147；HY2原文缺口仍在，其他家族/多模态/Datawhale/整书公开范围保留。正式323+7、Goal active、未公开。
 
 

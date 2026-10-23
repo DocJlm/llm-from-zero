@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（TurboS采用源码与CPU合同完成）**：2026-10-24，Goal active，父9a3aea17。复用Mamba2既有全文/历史源码和Lab51，新固定e9594ce1采用构造及接口；48核心/6整块/4预填充恢复/分支检查通过。详reading/hunyuan-turbos-code-v1.md及hunyuan-turbos-code-acceptance-v1.json，最终cpu-contracts-v3。
+>
+> **实际范围**：原函数体AST抽取，GPU scan/Norm与形状操作显式CPU替代；不是原生完整包运行。108次autograd求导、0优化更新/语言模型训练。Inf重置NaN、组/D失败先改卷积、dt_limit不同路径、宽1空裁剪与cache dtype已核；两导入失败和错误Lab51链接原件留存。三候选/完整设计/采用清单已更新。
+>
+> **直接下一与保留**：落实Lab147原创数据、协议、SSM/注意力/MoE、缓存、训练/生成恢复、独立评分/读隔离和包外验收，再正式页/交互。HY2原文及其余家族/多模态/Datawhale/整书范围保持。旧1919缓存/65历史源码/72Lab145/99Lab146/90正式源/七候选锁不变；新25缓存，正式323+7。0GPU/API/依赖/权重/代理/费用/新论文信用，无browser/preview；旧B和旧审阅不扩，持续私有备份，未公开/complete。
+>
+
+
 > **最新续作定位（TurboS/T1原文首批完成）**：2026-10-24，Goal active，父a078e313。TurboS26页文本/10原页、5PDF变体映射、T1中英说明/链接图、官方时间线已核；详reading/hunyuan-turbos-primary-v1.md与hunyuan-turbos-primary-acceptance-v1.json。TurboS3固定仓库为旧版同题报告，不当独立新代；HY2.0仅一手事件/接口/退役，完整原技术文章仍待固定。
 >
 > **发现与检查**：AMF/MF无法直接还原7A57M64F；23项等权78.69与原AVG77.9分开；UB7/StyleCtrl13、输出词元比与费用分开。25/23/14表格行核原图；5461仿射序列、92844前缀/109227切分/16383贡献/64结合律、96条件资源与标量精度算例通过。三候选8节6题、Lab147完整8节设计/6严格式，尚无Lab147实现。
