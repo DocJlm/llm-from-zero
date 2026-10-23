@@ -1,0 +1,13 @@
+"""Standard-library parameter/cache estimates, not peak-memory measurements."""
+from common import require,integer
+def layer_counts(c):
+ require(c['mix'] in ['hybrid','state','attention'] and c['layers']==4,'Layer schedule');return (3,1) if c['mix']=='hybrid' else ((4,0) if c['mix']=='state' else (0,4))
+def parameter_parts(c):
+ ns,na=layer_counts(c);h=c['hidden'];d=c['ssm_heads']*c['ssm_head_dim'];channels=d+2*c['ssm_groups']*c['state_dim'];e=c['experts'] if c['ffn_type']=='moe' else 0
+ return {'embedding_tied':c['vocab']*h,'outer_norms':(2*c['layers']+1)*h,'attention_projections':na*h*(2*c['q_heads']+2*c['kv_heads'])*c['head_dim'],'SSM_projection_conv_time_skip_norm':ns*(h*(2*d+2*c['ssm_groups']*c['state_dim']+c['ssm_heads'])+channels*(c['conv_width']+1)+d*h+3*c['ssm_heads']+d),'shared_or_dense_FFN':c['layers']*3*h*c['ffn'],'routed_experts':c['layers']*e*3*h*c['ffn'],'routers':c['layers']*h*e}
+def cache_bytes(c,length,batch=1,ssm_bytes=4,activation_bytes=4):
+ require(integer(length,0,1048576) and integer(batch,1,4096),'Cache bounds');ns,na=layer_counts(c);d=c['ssm_heads']*c['ssm_head_dim'];ssm=ns*batch*d*c['state_dim']*ssm_bytes;conv=ns*batch*(d+2*c['ssm_groups']*c['state_dim'])*c['conv_width']*activation_bytes;kv=2*na*batch*length*c['kv_heads']*c['head_dim']*activation_bytes;return {'SSM_bytes':ssm,'convolution_bytes':conv,'KV_bytes':kv,'total_bytes':ssm+conv+kv}
+def resources(c,batch=1,tokens=256):
+ require(integer(batch,1,4096) and integer(tokens,1,1048576),'Resource bounds');parts=parameter_parts(c);p=sum(parts.values());ns,na=layer_counts(c);parallel=[]
+ for cards in [2,4,8]:parallel.append({'cards':cards,'DDP_global_questions':32,'DDP_global_mode_samples':96,'questions_per_rank':32//cards,'mode_samples_per_rank':96//cards,'FP32_parameter_gradient_Adam_bytes_per_rank':16*p,'EP_parameter_count_per_rank':p-parts['routed_experts']+parts['routed_experts']//cards if c['ffn_type']=='moe' and c['experts']%cards==0 else None})
+ return {'parameters':p,'parts':parts,'FP32_parameter_gradient_Adam_bytes':16*p,'FP32_weights_bytes':4*p,'BF16_weights_shape_only_bytes':2*p,'cache_FP32':cache_bytes(c,tokens,batch),'cache_BF16_activations_FP32_SSM_shape_only':cache_bytes(c,tokens,batch,4,2),'one_attention_score_tensor_FP32_bytes':batch*c['q_heads']*tokens*tokens*4 if na else 0,'one_full_state_history_tensor_shape_bytes':ns*batch*tokens*c['ssm_heads']*c['ssm_head_dim']*c['state_dim']*4,'batch':batch,'tokens':tokens,'implemented_context':c['context'],'parallel_design':parallel,'scope':'Shape estimates; exclude temporary copies, allocator, Python, optimizer scalar steps and other activations. No peak/RSS/speed or GPU measurements.'}

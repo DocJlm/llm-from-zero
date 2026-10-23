@@ -4,7 +4,7 @@
 
 甲账本写着A仓有3件，乙账本也有A仓，却有7件。问两份账本的A仓分别有多少，模型必须同时保留它们；读到乙账本不能清空甲账本。这里的账本ID是题目内容。模型的reset只用于拼在一起、彼此独立的样本，遇到reset才清空卷积、SSM和对应注意力历史。
 
-本目录已实现原创数据、独立解释器、短答/演算/自主协议、纯注意力/纯状态/混合模型和核心检查。训练CLI、训练与生成中途恢复、真实生成的独立评分、答案读取隔离及完整Lab便携包仍待接入；当前检查不等于学会解题，也没有训练结果。完整实施方案见[training-design.md](training-design.md)。
+本目录已实现原创数据、独立解释器、三模式协议、五种模型对照、训练/生成与检查点、独立评分和恢复检查。固定CPU短运行完成6次更新；连续6与2+4恢复的完整状态一致。它用于检验实验链条，18次真实生成仍全部未解析成功、未答对，不能声称已经学会解题。完整三seed训练、RL与单至八GPU实验设计见[training-design.md](training-design.md)。
 
 ## 2. 先手算一份记录
 
@@ -60,6 +60,21 @@ build-data、check-data、check-protocol只需标准库；reference/state/model�
 
 核心36组比较FP32/64、长度1/7/12、块长1/2/5、重置/padding/零衰减及全部输入梯度；另有空序列和全padding身份检查。独立标量oracle对78坐标作156次有限差分目标计算，最大误差3.34e-12；整段Conv1d参考对卷积宽1/4核全部参数和输入梯度。完整模型核因果前缀、同行影响、左右/中间padding、重置、分块/缓存续接、分支、14种坏缓存拒绝无副作用、全部参数梯度和aux损失连接。原始JSON保留误差和计数，不把通过包装成质量提升。
 
+先运行下面的小规模训练，再生成并独立评分；每个输出目录都要是新目录。`--batch-questions 2`表示2道题各取3种模式，即每次更新6个样本。
+
+```bash
+python labs/147-state-budget/train.py --data labs/147-state-budget/data-v2 --out labs/147-state-budget/my-train --updates 6 --batch-questions 2 --validate-every 3 --validation-questions 2
+python labs/147-state-budget/generate.py --data labs/147-state-budget/data-v2 --checkpoint labs/147-state-budget/my-train/checkpoint.pt --out labs/147-state-budget/my-generated --limit 6 --max-new 160
+python labs/147-state-budget/evaluate.py --data labs/147-state-budget/data-v2 --samples labs/147-state-budget/my-generated/samples.json --out labs/147-state-budget/my-score
+python labs/147-state-budget/estimate.py --out labs/147-state-budget/my-estimate
+```
+
+train只读训练和验证文件，generate只读公开题面；实际审计子进程已封锁答案/世界文件，先确认封锁生效，再执行训练与生成且没有触发受保护读取。独立evaluate才读取答案并用oracle重新计算。训练loss先对每样本目标词元平均，再对样本平均，不能让长证书仅凭更长就占更大权重。
+
+训练加`--stop-after 2`在第2次更新后保存；恢复时指定原checkpoint、相同总计划6和其他设置，把输出改到新目录并去掉stop-after。生成加`--stop-after 163`按累计输出词元停下；原运行中此时完成第一个请求、第二个请求生成3词元。加`--resume .../generation.pt`接着跑，冻结输出与连续生成同字节。这里验收的是明确保存边界，未承诺任意断电前最后一个词元都已落盘。
+
+检查点保存模型、优化器、完整计划、游标、RNG和验证历史；生成还保存请求顺序、卷积/SSM/KV、解析器和独立采样RNG。身份或关键状态损坏会拒绝，已核29种训练和25种生成变异。校验还区分可能从未激活的专家与始终参与计算的参数；后者缺失Adam状态不能静默当新优化器。`.pt`留在本地并记录哈希，便携包用确定配方重建，不分发上游权重。
+
 ## 7. 怎样解释状态容量与现有边界
 
 最小反例是两段输入[1,2]和[0,3]，固定a=B=C=1。最后状态都是3，但第一个历史值不同；只看最后的总和无法恢复被压掉的信息。这个例子说明有限摘要与完整历史的区别，不据此断言任何训练后的SSM都无法做具体检索题。
@@ -68,7 +83,11 @@ build-data、check-data、check-protocol只需标准库；reference/state/model�
 
 当前采用data-v2与bytes147-v2。补查发现原版缺初始余额范围检查，且错误拒绝合法合计±100；现分别在事件前检查[-50,50]初始值、允许[-100,100]规范答案。五份样本JSONL与原版同字节，变化在验证合同和manifest身份；旧记录与旧核心包保留。
 
-当前完成的是核心实现。训练checkpoint、生成中断文件和读隔离尚未实现，不要拿内存中可以续算就宣称磁盘恢复已验收。完整训练、RL和多GPU设计仍保留；默认没有云费用。公开版本仍要等待全书首版验收。
+相同上限160的18请求实际输出1818词元：short638、trace637、auto543；差异预算short32/trace160输出1377：184/621/572。两次均0正确、0可解析，自主模式六次都没有生成合法选择。上限由可见模式决定，坏协议也不从分母删除。差异预算改变了共享随机流消耗，后续请求不保证相同抽样轨迹；这些数字是两个诊断运行，不能归因为纯预算效应或闭源模型能力。
+
+六道题来自同一世界；世界级bootstrap虽有输出，但单世界区间不能代表泛化置信度。timings.json记录实际模型调用和采样分量，不是包含分词/传输/文件加载的端到端首词元延迟；并行诊断进程的耗时不作速度基准。正式速度研究按完整设计控制预热、设备同步、进程与token-ready测点。
+
+当前采用runtime-source-v2：补查发现旧校验允许缺优化器状态、负二阶动量和缺验证历史，修正后重跑；v1原源、权重哈希、输出和日志保留，v1/v2模型与训练日志仍一致。完整三seed学习、RL和多GPU保持完整扩展设计；默认没有云费用。公开版本仍等待全书首版验收。
 
 ## 8. 自测与答案
 

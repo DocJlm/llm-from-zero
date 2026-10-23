@@ -8,6 +8,8 @@
 
 完整模型的S/A/S/S、字节协议、账本DSL、固定规则教师、独立解释器、可复算证书和缓存拥有者均为原创教学选择，不冒充TurboS/T1内部实现。主控制去掉Lab146的q/k额外归一化，使用明确头维与固定RoPE；这一选择计入参数公式。闭源模型的性能及成本不能由这些小算例推出。
 
-source-contracts.json记录本批采用源身份和实际实现差异；详细阅读与有界源执行在research/reading/hunyuan-turbos-code-v1.md。当前目录仍是Lab147核心阶段，完整训练、生成和包外全流程完成范围由后续验收继续登记。
+source-contracts.json记录本批采用源身份和实际实现差异；详细阅读与有界源执行在research/reading/hunyuan-turbos-code-v1.md。本版已接入训练、生成、检查点、独立评分和读取隔离。恢复实现沿本书Lab145/146改造：三元组问题批量、独立状态缓存、合法模式的动态预算、严格Adam状态与验证历史校验。完整三seed学习、RL、多GPU是完整扩展设计，尚非实测。
 
 数据/协议v2补齐初始余额范围及合法合计±100，保留五份样本JSONL原字节；v1原源和包保留，避免把早期检查通过当作边界完整证明。
+
+运行采用runtime-source-v2。校验修正前的13模块快照及真实运行保留在research/state-budget-recovery-v1/before/runtime-v1；新旧模型和训练日志一致，变化是拒绝不完整/非法恢复状态。计时为实际组件读数，未伪造成生产TTFT、GPU性能或云费用。
