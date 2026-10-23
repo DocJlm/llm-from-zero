@@ -69,4 +69,6 @@ outline: false
 
 [Lab140：因果选块](./sparse-blocks)用原创修订档案、严格CSR和CPU梯度恢复检查证据完整性。
 
+[Lab141：音画条件与布局](./av-layout)用原创小车世界检查素材顺序、时钟、两模态梯度与恢复。
+
 <ContentDirectory kind="lab" />

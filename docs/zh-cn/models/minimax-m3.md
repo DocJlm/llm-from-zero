@@ -127,6 +127,8 @@ M3报告Terminal Bench 2.1，M3.1报告4.0；M3的OSWorld-Verified与M3.1的OSWo
 
 配套[Lab140](/zh-cn/labs/sparse-blocks)把相同事实移动到不同块边界，展示为什么“命中含键名的块”仍可能漏掉值；它另用一个97280参数decoder检查KL梯度和跨warmup恢复。程序检索成绩、模型梯度诊断与作者成品基准各有不同证据范围。
 
+接着读[H3音画生成](/zh-cn/models/minimax-h3)，区分理解多模态输入与联合生成视频、声音的不同路径。
+
 ## 8. 自己核对一次
 
 <details><summary>为什么428B总参数与23B激活参数不矛盾？</summary>MoE每token只调用部分专家，但所有专家仍须存储或在需要时加载。激活计算量与总权重容量不同。</details>

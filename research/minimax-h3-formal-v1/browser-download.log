@@ -1,0 +1,14 @@
+### Result
+{"passed":true,"filename":"av-layout-v1.zip","saved_path":"output/playwright/minimax-h3-formal/download-av-layout-v1.zip","url":"http://127.0.0.1:4203/llm-from-zero/labs/141-av-layout/av-layout-v1.zip"}
+### Ran Playwright code
+```js
+await (async page => {
+ const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'Lab141完整练习包',exact:true}).click()]);const path='output/playwright/minimax-h3-formal/download-av-layout-v1.zip';await download.saveAs(path)
+ const error=await download.failure();if(error)throw new Error(error)
+ const report={passed:true,filename:download.suggestedFilename(),saved_path:path,url:download.url()};page.__h3Audit.download=report;return report
+}
+)(page);
+```
+### Events
+- Downloading file av-layout-v1.zip ...
+- Downloaded file av-layout-v1.zip to ".playwright-cli\av-layout-v1.zip"

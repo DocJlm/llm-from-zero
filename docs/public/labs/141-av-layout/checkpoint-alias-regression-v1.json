@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "label": "old",
+      "shared_tensor_storage": true,
+      "saved_optimizer_mutated_after_resume": true,
+      "saved_step_after_update": 2.0,
+      "actual_losses": [
+        4.687593837357311,
+        4.217449666380481
+      ],
+      "final_weights_sha256": "30949a121cb7e64ccc00f172036f3e37c00eec79015a72ebd955d21e7bc80ae9",
+      "calls": {
+        "forward": 2,
+        "backward": 2,
+        "optimizer_updates": 2
+      }
+    },
+    {
+      "label": "fixed",
+      "shared_tensor_storage": false,
+      "saved_optimizer_mutated_after_resume": false,
+      "saved_step_after_update": 1.0,
+      "actual_losses": [
+        4.687593837357311,
+        4.217449666380481
+      ],
+      "final_weights_sha256": "30949a121cb7e64ccc00f172036f3e37c00eec79015a72ebd955d21e7bc80ae9",
+      "calls": {
+        "forward": 2,
+        "backward": 2,
+        "optimizer_updates": 2
+      }
+    }
+  ],
+  "fix": "Deep-copy optimizer payload before load_state_dict; prior checkpoint stays immutable",
+  "total_additional_calls": {
+    "forward": 4,
+    "backward": 4,
+    "optimizer_updates": 4
+  }
+}

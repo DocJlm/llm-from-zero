@@ -55,4 +55,6 @@ outline: false
 
 [MiniMax M3到M3.1](./minimax-m3)拆开长任务的注意力、视觉token、量化与草稿解码成本。
 
+[MiniMax H3](./minimax-h3)把参考图片、视频和声音放进同一条序列，核对开放Base、潜在几何与双模态去噪。
+
 <ContentDirectory kind="model" />

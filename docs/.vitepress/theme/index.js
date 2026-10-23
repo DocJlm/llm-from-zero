@@ -19,6 +19,8 @@ import DenominatorLab from './components/DenominatorLab.vue'
 import SelectionBiasLab from './components/SelectionBiasLab.vue'
 import SparseBlocksLab from './components/SparseBlocksLab.vue'
 import ProbabilityMergeLab from './components/ProbabilityMergeLab.vue'
+import AvReferenceLab from './components/AvReferenceLab.vue'
+import AvClockLab from './components/AvClockLab.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -80,6 +82,8 @@ export default {
     app.component('SelectionBiasLab', SelectionBiasLab)
     app.component('SparseBlocksLab', SparseBlocksLab)
     app.component('ProbabilityMergeLab', ProbabilityMergeLab)
+    app.component('AvReferenceLab', AvReferenceLab)
+    app.component('AvClockLab', AvClockLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)

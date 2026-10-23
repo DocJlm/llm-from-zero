@@ -1,0 +1,13 @@
+### Result
+{"passed":true,"article_kinds":["model","lab"],"layout_states":48,"budget_states":3,"invalid_inputs":2,"keyboard_schedule_states":6,"responsive_scenes":14,"extra_visual_scenes":8,"material_capture":{"passed":true,"before":{"x":24,"y":129.66250610351562,"width":327.20001220703125,"height":122.69999694824219},"after":{"x":24,"y":129.66250610351562,"width":327.20001220703125,"height":122.69999694824219},"screenshots":["output/playwright/minimax-h3-formal/original-material-v2-390.png"],"replaces_invalid_capture":"original-material-390.png","note":"Previous capture landed on earlier section during post-reload bookmark restoration; this capture checks visible image bounds before/after."},"search_ranks":[1,1,1],"font":"22px","bookmark_before":4000,"bookmark_restored":4000,"crosslinks_clicked":6,"copied_command_blocks":4,"download":{"passed":true,"filename":"av-layout-v1.zip","saved_path":"output/playwright/minimax-h3-formal/download-av-layout-v1.zip","url":"http://127.0.0.1:4203/llm-from-zero/labs/141-av-layout/av-layout-v1.zip"},"errors":[],"console":[],"failed_requests":[{"url":"http://127.0.0.1:4203/llm-from-zero/labs/141-av-layout/av-layout-v1.zip","failure":{"errorText":"net::ERR_ABORTED"}}],"unexpected_failed_requests":[]}
+### Ran Playwright code
+```js
+await (async page => {
+ const a=page.__h3Audit;if(!a)throw new Error('audit absent');
+ for(const k of ['interactions','responsive','search','reading','code','download','links','visual','material'])if(!a[k]?.passed)throw new Error('missing '+k);
+ if(a.articles?.length!==2||!a.articles.every(x=>x.passed)||a.errors.length||a.console.length)throw new Error('page errors or articles');
+ const unexpected=a.failedRequests.filter(x=>x.url!==a.download.url||x.failure?.errorText!=='net::ERR_ABORTED');if(unexpected.length)throw new Error(JSON.stringify(unexpected));
+ return {passed:true,article_kinds:a.articles.map(x=>x.kind),layout_states:a.interactions.layout_states,budget_states:a.interactions.budgets.length,invalid_inputs:a.interactions.invalid_inputs,keyboard_schedule_states:a.interactions.keyboard_schedule_states.length,responsive_scenes:a.responsive.checks.length,extra_visual_scenes:a.visual.states.length,material_capture:a.material,search_ranks:a.search.queries.map(x=>x.rank),font:a.reading.computed,bookmark_before:a.reading.before.scrollY,bookmark_restored:a.reading.restored,crosslinks_clicked:a.links.results.length,copied_command_blocks:a.code.checks.length,download:a.download,errors:a.errors,console:a.console,failed_requests:a.failedRequests,unexpected_failed_requests:unexpected};
+}
+)(page);
+```
