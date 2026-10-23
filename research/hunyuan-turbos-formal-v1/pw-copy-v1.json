@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "copies": [
+    {
+      "index": 0,
+      "length": 40,
+      "text": "D0:1,2|A,A,3|T,A,B,2|C,B,9|R,A,1,A|K,B,8"
+    },
+    {
+      "index": 1,
+      "length": 90,
+      "text": "python build-data.py --out my-data\r\npython check-data.py --data my-data --out my-data-check"
+    },
+    {
+      "index": 2,
+      "length": 415,
+      "text": "python train.py --data data-v2 --out my-full --updates 6 --batch-questions 2 --validate-every 3 --validation-questions 2\r\npython train.py --data data-v2 --out my-paused --updates 6 --batch-questions 2 --validate-every 3 --validation-questions 2 --stop-after 2\r\npython train.py --data data-v2 --out my-resumed --updates 6 --batch-questions 2 --validate-every 3 --validation-questions 2 --resume my-paused/checkpoint.pt"
+    },
+    {
+      "index": 3,
+      "length": 196,
+      "text": "python generate.py --data data-v2 --checkpoint my-full/checkpoint.pt --out my-generated --limit 6 --max-new 160\r\npython evaluate.py --data data-v2 --samples my-generated/samples.json --out my-score"
+    },
+    {
+      "index": 4,
+      "length": 45,
+      "text": "python estimate.py --out my-resource-estimate"
+    }
+  ]
+}

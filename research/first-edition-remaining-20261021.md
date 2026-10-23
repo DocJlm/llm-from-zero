@@ -1,5 +1,8 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-24续更：TurboS/T1/带读/Lab147四正式页与两交互/119资源本地验收，正式327+7，349测试/一构建。下一混元后续语言与多模态及原家族/Datawhale/整书范围不缩，HY2原文仍缺；详reading/hunyuan-turbos-formal-v1.md。Goal active、持续私有备份、未公开。
+
+
 > 2026-10-24续更：Lab147训练/生成恢复/独立评分/读隔离及完整CPU包外验收完成，采用runtime-source-v2；见reading/state-budget-recovery-v1.md。下一TurboS/T1/带读/Lab147四正式页、交互和下载验收；完整学习/RL/多GPU仍设计，其他整书范围保持。正式323+7，Goal active，未公开。
 
 

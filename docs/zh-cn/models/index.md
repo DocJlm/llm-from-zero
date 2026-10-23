@@ -65,4 +65,6 @@ outline: false
 
 [混元Dense](/zh-cn/models/hunyuan-dense)核对同名版本与显式头维；[A13B](/zh-cn/models/hunyuan-a13b)继续比较64选8、快慢模式与完整参数账。
 
+[TurboS](/zh-cn/models/hunyuan-turbos)把混合状态与自主预算分开检查；[T1](/zh-cn/models/hunyuan-t1)继续核底座变化、后训练分母与历史服务条件。
+
 <ContentDirectory kind="model" />

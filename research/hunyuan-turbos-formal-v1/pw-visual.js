@@ -1,0 +1,17 @@
+async page => {
+ const kind=page.url().includes('/models/hunyuan-turbos')?'turbos':page.url().includes('/models/')?'t1':page.url().includes('/papers/')?'paper':'lab',screenshots=[],layouts=[],answers=[]
+ await page.locator('[data-state-carry]').waitFor();await page.locator('[data-adaptive-budget]').waitFor()
+ if(await page.locator('.vp-doc h2').count()!==8||await page.locator('.vp-doc details').count()!==6||await page.locator('.katex-error').count())throw Error('Article structure')
+ const formulas=await page.locator('.vp-doc .katex-display').count();if(formulas!==({turbos:3,t1:0,paper:2,lab:1}[kind]))throw Error('Formulas')
+ for(let i=0;i<6;i++){const el=page.locator('.vp-doc details').nth(i);await el.locator('summary').click();if(await el.getAttribute('open')===null||(await el.innerText()).length<30)throw Error('Answer');answers.push(i+1);await el.locator('summary').click()}
+ for(const dark of [false,true])for(const width of [320,390,768,1365]){
+  await page.setViewportSize({width,height:1000});await page.emulateMedia({colorScheme:dark?'dark':'light',reducedMotion:'reduce'});await page.waitForFunction(d=>document.documentElement.classList.contains('dark')===d,dark)
+  const row=await page.evaluate(()=>{const over=[];for(const root of document.querySelectorAll('[data-state-carry],[data-adaptive-budget]')){const r=root.getBoundingClientRect();for(const e of root.querySelectorAll('p,li,label,button,strong,small')){const b=e.getBoundingClientRect();if(b.width&&(b.left<r.left-1||b.right>r.right+1))over.push({text:e.textContent.slice(0,50),left:b.left,right:b.right,rootLeft:r.left,rootRight:r.right})}}return {width:innerWidth,dark:document.documentElement.classList.contains('dark'),client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,over}})
+  if(row.scroll>row.client+1||row.over.length)throw Error('Overflow '+JSON.stringify(row));layouts.push(row)
+ }
+ await page.setViewportSize({width:1365,height:1600});await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});await page.waitForFunction(()=>!document.documentElement.classList.contains('dark'))
+ for(const [name,selector]of [['shape','[data-state-carry]'],['mode','[data-adaptive-budget]']]){await page.locator(selector).evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-100));await page.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));const file='output/playwright/hunyuan-turbos-formal/'+kind+'-'+name+'-wide-v1.png';await page.screenshot({path:file,animations:'disabled',timeout:15000});screenshots.push(file)}
+ const width=kind==='paper'?390:320;await page.setViewportSize({width,height:844});await page.emulateMedia({colorScheme:kind==='turbos'?'light':'dark',reducedMotion:'reduce'})
+ for(const [name,selector]of [['shape-top','[data-state-carry]'],['shape-results','[data-state-carry] .state-comparison'],['mode-top','[data-adaptive-budget]'],['mode-results','[data-adaptive-budget] .budget-verdict']]){await page.locator(selector).evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-135));await page.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));const file='output/playwright/hunyuan-turbos-formal/'+kind+'-'+name+'-'+width+'-v1.png';await page.screenshot({path:file,animations:'disabled',timeout:15000});screenshots.push(file)}
+ await page.setViewportSize({width:1365,height:1000});await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});return {passed:true,kind,url:page.url(),headings:8,answers,formulas,layouts,screenshots,errors:page.__hunyuanAudit.errors}
+}

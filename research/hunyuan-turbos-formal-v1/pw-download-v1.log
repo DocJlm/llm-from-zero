@@ -1,0 +1,12 @@
+### Result
+{"passed":true,"filename":"state-budget-v2.zip","path":"output/playwright/hunyuan-turbos-formal/state-budget-download-v2.zip","url":"http://127.0.0.1:4208/llm-from-zero/labs/147-state-budget/state-budget-v2.zip"}
+### Ran Playwright code
+```js
+await (async page => {
+ const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'下载完整Lab147 v2实验包',exact:true}).click()]);const saved='output/playwright/hunyuan-turbos-formal/state-budget-download-v2.zip';await download.saveAs(saved);const error=await download.failure();if(error)throw Error(error);return {passed:true,filename:download.suggestedFilename(),path:saved,url:download.url()}
+}
+)(page);
+```
+### Events
+- Downloading file state-budget-v2.zip ...
+- Downloaded file state-budget-v2.zip to ".playwright-cli\state-budget-v2.zip"

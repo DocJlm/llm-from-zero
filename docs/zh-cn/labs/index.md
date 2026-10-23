@@ -81,4 +81,6 @@ outline: false
 
 [Lab146：同题两种输出](/zh-cn/labs/mode-boundaries)提供原创整数世界、严格协议、小模型与训练/生成恢复实验。
 
+[Lab147](/zh-cn/labs/state-budget)用两账本、三模式和原创混合模型，检查完整缓存、训练生成恢复与独立失败评分。
+
 <ContentDirectory kind="lab" />

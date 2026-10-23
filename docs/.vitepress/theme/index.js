@@ -31,6 +31,8 @@ import ExpertCapacityLab from './components/ExpertCapacityLab.vue'
 import KVStorageLab from './components/KVStorageLab.vue'
 import HeadGeometryLab from './components/HeadGeometryLab.vue'
 import ModeBoundaryLab from './components/ModeBoundaryLab.vue'
+import StateCarryLab from './components/StateCarryLab.vue'
+import AdaptiveBudgetLab from './components/AdaptiveBudgetLab.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -104,6 +106,8 @@ export default {
     app.component('KVStorageLab', KVStorageLab)
     app.component('HeadGeometryLab', HeadGeometryLab)
     app.component('ModeBoundaryLab', ModeBoundaryLab)
+    app.component('StateCarryLab', StateCarryLab)
+    app.component('AdaptiveBudgetLab', AdaptiveBudgetLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)

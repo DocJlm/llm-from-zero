@@ -45,4 +45,6 @@ outline: false
 
 [A13B带读](/zh-cn/papers/hunyuan-a13b)把报告版本、训练阶段、模式边界和表格分母逐项对齐。
 
+[TurboS带读](/zh-cn/papers/hunyuan-turbos)从层数约束、状态贡献、教师标签和表格分母读原文，不把未公开规则补成配置。
+
 <ContentDirectory kind="paper" />

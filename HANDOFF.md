@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（TurboS/T1/Lab147四正式页本批完成）**：2026-10-24，Goal active，父e5b3333d。models/hunyuan-turbos、models/hunyuan-t1、papers/hunyuan-turbos、labs/state-budget，两交互/119资源本地验收；正式327内容+7导航（180课程/40模型/48带读/58实验/1资源）。详reading/hunyuan-turbos-formal-v1.md及hunyuan-turbos-formal-acceptance-v1.json。
+>
+> **验证**：349测试/一构建、81状态恢复+160配置/2919协议前缀DOM、32明暗布局/8大字号、24答案/6公式、五搜索[1, 1, 1, 1, 1]/12互链/5复制/四篇收藏与刷新恢复；1357链接/453路径，106成员1169808B下载同原包。38PNG实看17；原6步训练18请求0正确0解析如实保留，无本批神经运行。
+>
+> **直接下一与保留**：混元后续语言（HY2原文缺口、Hy3/Hy4）、相关多模态及其余家族/Datawhale/整书范围继续；家族未完成。1944缓存/65历史源/72Lab145/99Lab146/105Lab147/十候选锁和14本地张量不变，新136正式源锁。0GPU/API/上游模型下载/依赖/新代理/费用/阅读信用，旧B/旧审阅不扩。浏览器关闭、预览核PID停止且终态；持续私有备份，未公开/Pages/complete。
+>
+
+
 > **最新续作定位（Lab147完整CPU流程本批完成）**：2026-10-24，Goal active，父73e0658c。训练/生成/检查点/独立评分/资源CLI与真实答案读隔离已接；采用runtime-source-v2、data-v2。详reading/state-budget-recovery-v1.md和state-budget-recovery-acceptance-v1.json；完整三seed/RL/多GPU仍设计，正式页未接。
 >
 > **验证与真实结果**：6与2+4完整训练payload/日志精确；163词元暂停（1完成+3inflight）恢复到1818词元同输出字节。29训练/25生成坏payload拒绝、实际读隔离通过。相同160预算18请求0正确0解析；split32/160输出1377也0/18，非纯预算因果对照。旧校验漏Adam状态/负方差/验证历史已修重跑，原源/记录留存。106成员1169808B包外11命令（10成功1覆盖拒绝）/13同字节、2步payload精确。

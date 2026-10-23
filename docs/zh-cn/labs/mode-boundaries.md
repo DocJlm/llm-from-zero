@@ -272,6 +272,8 @@ checkpoint包含模型/优化器/调度、步数、全局数据游标、模式�
 
 [运行摘要](/labs/146-mode-boundaries/execution-summary.json)保留短检查与完整训练的区别；两个交互另附[逐状态参考](/labs/146-mode-boundaries/interactive-reference.json)和[计算源码](/labs/146-mode-boundaries/interactive-calculation.mjs.txt)。
 
+[Lab147](/zh-cn/labs/state-budget)从两种强制模式继续到auto，并加入局部卷积、SSM矩阵与注意力混合缓存；两份账本的同名实体不能靠清空上下文区分。
+
 ## 8. 六个自查问题
 
 <details><summary>1. 用户输入同样的答案标记，会变成结构ID吗？</summary>
