@@ -1,5 +1,8 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-24续更：Hy3采用骨干/分词合同与训练数据反例完成，88CPU检查/19数据案例，完整模型/服务和Lab148仍未实现；下一按hunyuan-hy3-code-v1/adoption-next.md。正式327+7，全部家族/阅读/整书验收公开范围保持，Goal active。
+
+
 > 2026-10-24续更：Hy3预览/正式原文、模板有限检查及两候选/Lab148完整设计已成，正式327+7未变。下一采用源码/CPU合同与Lab148实现，HY2缺口、Hy4和其他既定家族/多模态/Datawhale/整书继续；见reading/hunyuan-hy3-primary-v1.md。Goal active，持续私有备份。
 
 
