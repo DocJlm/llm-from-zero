@@ -1,0 +1,6 @@
+import argparse,math
+from common import fresh,save,load,require,number
+from worlds import read_bundle
+p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--sample',required=True);p.add_argument('--output',required=True);a=p.parse_args();examples,refs,data_id=read_bundle(a.data);s=load(a.sample);require(s['data_id']==data_id,'Sample data identity mismatch');e=next(e for e in examples if e['id']==s['world_id']);ys=s['features'];require(0<len(ys)<=len(e['features']) and all(type(v) is list and len(v)==8 and all(number(x) for x in v) for v in ys),'Invalid generated features');xs=e['features'][:len(ys)]
+mse=sum((x-y)**2 for xx,yy in zip(xs,ys) for x,y in zip(xx,yy))/(len(ys)*8);f0=sum(abs(x[5]-y[5])*12 for x,y in zip(xs,ys))/len(ys);envelope=sum(abs(x[4]-y[4]) for x,y in zip(xs,ys))/len(ys);correct=sum(all((y[k]>=0)==(x[k]>=0) for k in range(3)) for x,y in zip(xs,ys))
+out=fresh(a.output);save(out/'scores.json',{'data_id':data_id,'world_id':e['id'],'original_split':e['split'],'samples':1,'frames':len(ys),'full_frames':len(e['features']),'MSE_unclipped':mse,'pitch_control_absolute_error_semitones':f0,'envelope_absolute_error':envelope,'symbol_three_bit_accuracy':correct/len(ys),'scope':'Program-control metrics;not human speech WER,SIM orlistening','actual_listening':False});print({'MSE_unclipped':mse,'frames':len(ys)})

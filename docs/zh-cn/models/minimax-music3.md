@@ -167,6 +167,8 @@ $$
 
 交互的[独立算术参考](/labs/142-music-hierarchy/interactive-arithmetic-reference-v1.json)与[计算源码](/labs/142-music-hierarchy/interactive-arithmetic.mjs.txt)可逐项核对。
 
+继续比较[Speech声音条件](/zh-cn/models/minimax-speech)：参考编码器与配对提示是不同输入路径，后续可逆密度也要与Flow生成分开。
+
 ## 8. 六个自查问题
 
 <details><summary>给第一行加上[Verse]，为什么模型少唱了一句？</summary>

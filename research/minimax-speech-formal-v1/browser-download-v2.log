@@ -1,0 +1,14 @@
+### Result
+{"passed":true,"filename":"reference-voice-v1.zip","saved_path":"output/playwright/minimax-speech-formal/v2/download-reference-voice-v1.zip","url":"http://127.0.0.1:4205/llm-from-zero/labs/143-reference-voice/reference-voice-v1.zip"}
+### Ran Playwright code
+```js
+await (async page => {
+ const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'Lab143完整练习包',exact:true}).click()]);const path='output/playwright/minimax-speech-formal/v2/download-reference-voice-v1.zip';await download.saveAs(path)
+ const error=await download.failure();if(error)throw new Error(error)
+ const report={passed:true,filename:download.suggestedFilename(),saved_path:path,url:download.url()};page.__speechAudit.download=report;return report
+}
+)(page);
+```
+### Events
+- Downloading file reference-voice-v1.zip ...
+- Downloaded file reference-voice-v1.zip to ".playwright-cli\reference-voice-v1.zip"

@@ -1,0 +1,12 @@
+from pathlib import Path
+import json,hashlib
+R=Path(__file__).resolve().parents[2];D=Path(__file__).resolve().parent;p=R/'docs/.vitepress/theme/components/ReferencePrefixLab.vue';before=p.read_bytes();assert before==(D/'ReferencePrefixLab-v1.vue.txt').read_bytes();old='>查询↓</th>'.encode();new='>行↓</th>'.encode();assert before.count(old)==1;after=before.replace(old,new,1);p.write_bytes(after)
+(D/'layout-fix.json').write_text(json.dumps({'cause':'320px header text40.35px exceeded its30.96px cell','before_maximum_overflow_px':json.loads((D/'browser-header-check.json').read_bytes())['maximum_overflow'],'change':'Only visible first table header shortened from查询↓to行↓;row-query explanation retained','before_sha256':hashlib.sha256(before).hexdigest(),'after_sha256':hashlib.sha256(after).hexdigest(),'only_header_text_changed':True,'numerical_util_unchanged':True},ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+V=D/'browser-v2';V.mkdir()
+for p in D.glob('browser-*.js'):
+ s=p.read_text(encoding='utf8').replace('output/playwright/minimax-speech-formal/','output/playwright/minimax-speech-formal/v2/')
+ if p.name=='browser-header-check.js':s=s.replace("return {cells,maximum_overflow:Math.max(...cells.map(x=>x.overflow))};","const report={passed:true,cells,maximum_overflow:Math.max(...cells.map(x=>x.overflow))};if(report.maximum_overflow>1||cells[0].label!=='行↓')throw new Error('header text does not fit');page.__speechAudit.header=report;return report;")
+ if p.name=='browser-final.js':s=s.replace("['interactions','responsive'","['header','interactions','responsive'").replace('article_kinds:a.articles.map(x=>x.kind),','article_kinds:a.articles.map(x=>x.kind),header:a.header,')
+ (V/p.name).write_text(s,encoding='utf8')
+s=(D/'start-preview.py').read_text(encoding='utf8').replace("'preview.log'","'preview-v2.log'").replace("'preview-owner.json'","'preview-v2-owner.json'").replace("'preview-status.json'","'preview-v2-status.json'");(D/'start-preview-v2.py').write_text(s,encoding='utf8')
+s=(D/'run-browser-group.py').read_text(encoding='utf8').replace("('browser-responsive','browser-responsive.js')","('browser-responsive','browser-responsive.js'),('browser-header-check','browser-header-check.js')").replace("'browser-group-'+group+'.json'","'browser-group-'+group+'-v2.json'").replace("str(D/'pw.py'),label,","str(D/'pw.py'),label+'-v2',").replace('str(D/name)','str(D/\'browser-v2\'/name)');(D/'run-browser-v2.py').write_text(s,encoding='utf8');print({'only_header_changed':True,'v1_evidence_preserved':True})

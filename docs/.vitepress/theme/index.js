@@ -23,6 +23,8 @@ import AvReferenceLab from './components/AvReferenceLab.vue'
 import AvClockLab from './components/AvClockLab.vue'
 import MusicHierarchyLab from './components/MusicHierarchyLab.vue'
 import MusicWindowLab from './components/MusicWindowLab.vue'
+import ReferencePrefixLab from './components/ReferencePrefixLab.vue'
+import AffineDensityLab from './components/AffineDensityLab.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -88,6 +90,8 @@ export default {
     app.component('AvClockLab', AvClockLab)
     app.component('MusicHierarchyLab', MusicHierarchyLab)
     app.component('MusicWindowLab', MusicWindowLab)
+    app.component('ReferencePrefixLab', ReferencePrefixLab)
+    app.component('AffineDensityLab', AffineDensityLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)

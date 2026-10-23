@@ -59,4 +59,6 @@ outline: false
 
 [MiniMax Music3](./minimax-music3)把时间帧和码本深度分开，再用连续隐藏状态与分窗Flow合成声音。
 
+[MiniMax Speech](./minimax-speech)从参考声音和目标内容的隔离，讲到可学习条件、潜在密度和评测取舍。
+
 <ContentDirectory kind="model" />

@@ -73,4 +73,6 @@ outline: false
 
 [Lab142：层次音乐实验](./music-hierarchy)用原创动机、训练集RVQ与小模型检查深度因果性和跨窗裁切。
 
+[Lab143：参考条件与可逆密度](./reference-voice)检查跨层泄漏、梯度分母、恢复和声音条件适配。
+
 <ContentDirectory kind="lab" />

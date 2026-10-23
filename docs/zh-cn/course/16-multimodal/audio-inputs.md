@@ -1083,6 +1083,8 @@ pooled = selected.sum(axis=0) / valid.sum()
 
 在[Music3专题](/zh-cn/models/minimax-music3#time-and-depth)与[Lab142](/zh-cn/labs/music-hierarchy)里，同一时间帧可以有八码本层；位深、采样率、语义帧率和潜在帧率是不同量。
 
+[Speech专题](/zh-cn/models/minimax-speech#reference-modes)与[Lab143](/zh-cn/labs/reference-voice)把参考音频、参考转写和目标内容分开登记，检查同一录音被误用为答案的风险。
+
 ## 8. 从一个文件追到一次可复查的输入
 
 ### 8.1 先找两次处理最早在哪里不同

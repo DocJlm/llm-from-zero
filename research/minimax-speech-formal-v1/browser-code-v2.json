@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "index": 0,
+      "copy_matches": true,
+      "commands": "python -B build-data.py --output my-data\npython -B check-data.py --data my-data --output my-data-check\npython -B run-reference.py --output my-reference\npython -B resource-budget.py --output my-budget"
+    },
+    {
+      "index": 1,
+      "copy_matches": true,
+      "commands": "python -m pip install -r requirements-cpu.txt\npython -B check-model.py --data my-data --output my-model-check"
+    },
+    {
+      "index": 2,
+      "copy_matches": true,
+      "commands": "python -B train.py --data my-data --stage Encoder --steps 500 --output my-encoder\npython -B train.py --data my-data --stage AR --mode joint --steps 2000 --output my-AR\npython -B train.py --data my-data --stage AR --mode frozen --encoder-checkpoint my-encoder/checkpoint.pt --steps 2000 --output my-frozen\npython -B train.py --data my-data --stage AR --mode prompt --steps 2000 --output my-prompt\npython -B train.py --data my-data --stage Latent --mode plain --steps 1000 --output my-plain\npython -B train.py --data my-data --stage Latent --mode flow --steps 1000 --output my-latent\npython -B train.py --data my-data --stage Flow --ar-checkpoint my-AR/checkpoint.pt --latent-checkpoint my-latent/checkpoint.pt --steps 1000 --output my-flow"
+    },
+    {
+      "index": 3,
+      "copy_matches": true,
+      "commands": "python -B train.py --data my-data --stage PVC --ar-checkpoint my-AR/checkpoint.pt --voice 14 --adapt-worlds 4 --steps 100 --output my-PVC\npython -B sample.py --data my-data --ar-checkpoint my-AR/checkpoint.pt --pvc-checkpoint my-PVC/checkpoint.pt --world 904 --output my-adapted"
+    },
+    {
+      "index": 4,
+      "copy_matches": true,
+      "commands": "python -B sample.py --data my-data --ar-checkpoint my-AR/checkpoint.pt --latent-checkpoint my-latent/checkpoint.pt --flow-checkpoint my-flow/checkpoint.pt --world 0 --flow-steps 20 --output my-sample\npython -B score-samples.py --data my-data --sample my-sample/sample.json --output my-score\npython -B render-material.py --data my-data --output my-material\npython -B check-material.py --material my-material --output my-material-check"
+    }
+  ],
+  "geometry": [
+    {
+      "width": 390,
+      "name": "code",
+      "client": 375,
+      "scroll": 1580,
+      "overflow": "auto",
+      "tabindex": "0",
+      "keyboard_moved": 0.800000011920929
+    },
+    {
+      "width": 390,
+      "name": "formula",
+      "client": 327,
+      "scroll": 327,
+      "overflow": "auto",
+      "tabindex": "0",
+      "keyboard_moved": 0
+    },
+    {
+      "width": 320,
+      "name": "code",
+      "client": 305,
+      "scroll": 1580,
+      "overflow": "auto",
+      "tabindex": "0",
+      "keyboard_moved": 8
+    },
+    {
+      "width": 320,
+      "name": "formula",
+      "client": 257,
+      "scroll": 257,
+      "overflow": "auto",
+      "tabindex": "0",
+      "keyboard_moved": 0
+    }
+  ]
+}
