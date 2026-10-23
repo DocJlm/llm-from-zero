@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import katex from 'katex';
+const root=process.cwd(),dir=path.join(root,'research/maxproof-outputs-v1'),file=path.join(dir,'paper-candidate.md');
+const text=fs.readFileSync(file,'utf8'),meta=JSON.parse(text.match(/^---\r?\n([\s\S]*?)\r?\n---/)[1]);
+const assert=(x,m)=>{if(!x)throw Error(m)};
+assert(meta.draftState.includes('尚未正式集成'),'draft status');
+const sections=[...text.matchAll(/^## (\d+)\./gm)].map(x=>+x[1]);assert(JSON.stringify(sections)==='[1,2,3,4,5,6,7,8]','sections');
+assert((text.match(/<details>/g)||[]).length===6&&(text.match(/<\/details>/g)||[]).length===6,'answers');
+const formulas=[...text.matchAll(/\$\$([\s\S]*?)\$\$/g)].map(x=>x[1]);for(const f of formulas)katex.renderToString(f,{throwOnError:true,strict:'error',displayMode:true});
+const targets=new Set([...text.matchAll(/\]\((\/zh-cn\/[^)#]+)(?:#[^)]*)?\)/g)].map(x=>x[1]).concat(meta.prerequisites.map(x=>x.link)));
+for(const t of targets)assert(fs.existsSync(path.join(root,'docs',t+'.md'))||fs.existsSync(path.join(root,'docs',t,'index.md')),'link '+t);
+const design=fs.readFileSync(path.join(dir,'experiment-design.md'),'utf8');assert((design.match(/^## \d+\./gm)||[]).length===8,'design sections');assert(design.includes('待实现接口')&&design.includes('尚未建立'),'honest design state');
+assert(meta.sources[0].version.includes('71页文本读完'),'source reading state');
+const result={passed:true,candidate_sections:8,answers:6,strict_display_formulas:formulas.length,local_links:targets.size,full_design_sections:8,formal_integration:false,full_report_text_read:true,full_contest_proofs_verified:false};
+fs.writeFileSync(path.join(dir,'draft-check.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
