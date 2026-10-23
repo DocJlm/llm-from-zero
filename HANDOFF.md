@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Lab148原创核心已成）**：2026-10-24，Goal active，父e2452ac2。labs/148-rule-drafts当前data-v2/model-v4/targets-v3；512世界/3072题/9216模式目标独立核算，四主层单MTP总395632参数。详reading/rule-drafts-core-v1.md及rule-drafts-core-acceptance-v1.json；完整训练/推测恢复/评分与正式页未接，正式327+7。
+>
+> **检查与修复**：284模型/18目标、14坐标有限差分、121422协议前缀；MTP中间padding位置缺口已修，data-v2去掉缺失题输入MISSING捷径。旧源/结果/包保留；全批30求导/6backward/168有限差分目标、0更新，非学习质量。当前30成员309360B核心包仓库外7命令（6成功1预期覆盖拒绝）/12结果同字节。
+>
+> **直接下一与保留**：按rule-drafts-core-v1/adoption-next.md接训练6与2+4/完整payload、目标与单双候选采样/未验证候选恢复、读隔离/独立评分/完整包外，再Hy3三正式页。2272缓存/65历史源/72Lab145/99Lab146/105Lab147/136正式源/十三旧候选锁/14本地张量不变；新Lab43文件/八候选锁，无上游权重/依赖/GPU/API/代理/费用/browser/preview；旧B/旧审阅不扩，其他家族/多模态/Datawhale/整书验收公开继续，私有备份，未complete。
+>
+
+
 > **最新续作定位（Hy3当前采用边界已核，直接实现Lab148）**：2026-10-24，Goal active，父9b22f0ee。补齐四训练指南、两补丁/入口，固定verl批量/损失、vLLM消息/拒绝采用段；两候选和Lab148完整设计更新。详reading/hunyuan-hy3-integration-v1.md及hunyuan-hy3-integration-acceptance-v1.json，正式327+7，Lab148仍未实现。
 >
 > **实际检查**：62合同/24求导/0神经前向或更新。mini128乘n16→2048轨迹、默认epoch1计划一更新；seq-mean-token-mean不等于完整DrGRPO，IcePop双界置零。工具字符串解析/坏参数空对象、ID交换不改两模板文本。纯函数适配及单进程DP模拟，非完整RL/服务。v1语法失败源与日志保留，v2成功。

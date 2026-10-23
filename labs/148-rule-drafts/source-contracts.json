@@ -1,0 +1,29 @@
+{
+  "implementation": "original-rule-drafts148-core-v4",
+  "model": "Four main layers with dense first, three8Top2+shared MoE; one additional MTP",
+  "upstream_weights_or_code_imported": false,
+  "source_references": [
+    {
+      "repo": "huggingface/transformers",
+      "commit": "3e80155a968c1080f11b2710e8b31741ac5ab0ed",
+      "path": "src/transformers/models/hy_v3/modeling_hy_v3.py",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "vllm-project/vllm",
+      "commit": "1a1540480dd202a14067cac3eb5c2449f6fd38ef",
+      "path": "vllm/model_executor/models/hy_v3_mtp.py",
+      "license": "Apache-2.0"
+    }
+  ],
+  "differences": [
+    "Original byte codec/data/certificates and small architecture; not checkpoint-compatible",
+    "Stable tie-breaking for experts; frozen router correction buffer",
+    "FP64 tests retain FP64 normalization, lower-precision accumulatesFP32",
+    "Explicit causal document masks, ownership-bound cloned reference caches",
+    "MTP actual consumed positions retained over invalid adjacent-pair gaps",
+    "Missing-rule category metadata never appears as MISSING query kind in model input"
+  ],
+  "status": "core verified; full training/speculative recovery/scoring pending",
+  "data_version": "data-v2-no-missing-label-in-input"
+}
