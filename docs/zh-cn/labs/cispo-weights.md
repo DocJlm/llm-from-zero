@@ -202,6 +202,8 @@ GPU只在用户现有资源允许时进行，无默认云费用。单GPU先FP32�
 
 [完整设计文本](/labs/137-cispo-weights/training-design-v1.txt)、[设计配置](/labs/137-cispo-weights/training-design.json)和[资源预算结果](/labs/137-cispo-weights/resource-estimates-v1.json)均在练习包中。
 
+[Lab138](/zh-cn/labs/prefix-requests)沿用本实验的世界划分与普通注意力规格，进一步比较独立请求、普通批处理和前缀树的梯度与恢复。
+
 ## 8. 六个核对题
 
 <details><summary>一个回答没有EOS，可以直接记为错误奖励0吗？</summary>

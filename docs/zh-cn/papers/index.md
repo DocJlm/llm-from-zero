@@ -35,4 +35,6 @@ outline: false
 
 [MiniMax‑M1/CISPO带读](./minimax-m1-cispo)用一个概率比区分停止梯度、裁剪与长度分母。
 
+[MiniMax‑M2/Forge带读](./minimax-m2-forge)用窗口取样和共享前缀，追踪系统改动是否改变训练目标。
+
 <ContentDirectory kind="paper" />

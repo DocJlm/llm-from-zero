@@ -1,0 +1,13 @@
+### Result
+{"passed":true,"steps":[{"from":"http://127.0.0.1:4201/llm-from-zero/zh-cn/labs/prefix-requests","label":"MiniMax‑M2专题","to":"http://127.0.0.1:4201/llm-from-zero/zh-cn/models/minimax-m2"},{"from":"http://127.0.0.1:4201/llm-from-zero/zh-cn/models/minimax-m2","label":"系列报告带读","to":"http://127.0.0.1:4201/llm-from-zero/zh-cn/papers/minimax-m2-forge"},{"from":"http://127.0.0.1:4201/llm-from-zero/zh-cn/papers/minimax-m2-forge","label":"Lab138","to":"http://127.0.0.1:4201/llm-from-zero/zh-cn/labs/prefix-requests"}]}
+### Ran Playwright code
+```js
+await (async page => {
+ const steps=[];
+ for(const [name,suffix]of [['MiniMax‑M2专题','/models/minimax-m2'],['系列报告带读','/papers/minimax-m2-forge'],['Lab138','/labs/prefix-requests']]){
+  const from=page.url();await page.locator('.vp-doc').getByRole('link',{name,exact:true}).click();await page.waitForFunction(s=>location.pathname.endsWith(s),suffix);await page.locator('.vp-doc h1').waitFor({state:'visible'});steps.push({from,label:name,to:page.url()});
+ }
+ page.__mmAudit.crosslinks=steps;return {passed:true,steps};
+}
+)(page);
+```

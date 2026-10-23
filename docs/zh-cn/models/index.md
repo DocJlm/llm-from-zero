@@ -49,4 +49,6 @@ outline: false
 
 [MiniMax‑M1](./minimax-m1)接续线性状态模型，解释长回答强化学习中的权重、长度与精度。
 
+[MiniMax‑M2](./minimax-m2)把全层注意力、工具历史与长任务训练接起来，保留首发和系列报告的时间边界。
+
 <ContentDirectory kind="model" />

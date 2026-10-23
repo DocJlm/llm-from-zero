@@ -1,0 +1,14 @@
+### Result
+{"passed":true,"filename":"prefix-requests-v1.zip","saved_path":"output/playwright/minimax-m2-formal/v1/download-prefix-requests-v1.zip","url":"http://127.0.0.1:4201/llm-from-zero/labs/138-prefix-requests/prefix-requests-v1.zip"}
+### Ran Playwright code
+```js
+await (async page => {
+ const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'Lab138完整练习包',exact:true}).click()]);const path='output/playwright/minimax-m2-formal/v1/download-prefix-requests-v1.zip';await download.saveAs(path)
+ const error=await download.failure();if(error)throw new Error(error)
+ const report={passed:true,filename:download.suggestedFilename(),saved_path:path,url:download.url()};page.__mmAudit.download=report;return report
+}
+)(page);
+```
+### Events
+- Downloading file prefix-requests-v1.zip ...
+- Downloaded file prefix-requests-v1.zip to ".playwright-cli\prefix-requests-v1.zip"

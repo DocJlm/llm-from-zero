@@ -63,4 +63,6 @@ outline: false
 
 [Lab137：截住权重](./cispo-weights)提供数据生成、奖励合同、四目标小模型检查和完整训练设计。
 
+[Lab138：共享前缀](./prefix-requests)核实际请求、祖先mask、每份损失和三路径小模型恢复。
+
 <ContentDirectory kind="lab" />

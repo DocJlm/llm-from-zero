@@ -1,0 +1,11 @@
+### Result
+{"passed":true,"started":"2026-10-22T23:55:47.465Z","finished":"2026-10-23T00:05:13.497Z","errors":[],"console":[],"failed_requests":[{"url":"http://127.0.0.1:4201/llm-from-zero/labs/138-prefix-requests/prefix-requests-v1.zip","failure":{"errorText":"net::ERR_ABORTED"}}],"download_handoffs":[{"url":"http://127.0.0.1:4201/llm-from-zero/labs/138-prefix-requests/prefix-requests-v1.zip","failure":{"errorText":"net::ERR_ABORTED"}}],"unexpected_failed_requests":[],"interaction_passed":true,"mobile_passed":true,"code_passed":true,"article_kinds":["lab","model","paper"],"reading_passed":true,"search_passed":true,"download_passed":true,"crosslinks":[{"from":"http://127.0.0.1:4201/llm-from-zero/zh-cn/labs/prefix-requests","label":"MiniMax‑M2专题","to":"http://127.0.0.1:4201/llm-from-zero/zh-cn/models/minimax-m2"},{"from":"http://127.0.0.1:4201/llm-from-zero/zh-cn/models/minimax-m2","label":"系列报告带读","to":"http://127.0.0.1:4201/llm-from-zero/zh-cn/papers/minimax-m2-forge"},{"from":"http://127.0.0.1:4201/llm-from-zero/zh-cn/papers/minimax-m2-forge","label":"Lab138","to":"http://127.0.0.1:4201/llm-from-zero/zh-cn/labs/prefix-requests"}]}
+### Ran Playwright code
+```js
+await (async page => {
+ const a=page.__mmAudit;if(!a)throw new Error('audit missing');
+ const handed=a.failedRequests.filter(x=>x.url===a.download?.url&&x.failure?.errorText==='net::ERR_ABORTED'&&a.download.passed),unexpected=a.failedRequests.filter(x=>!handed.includes(x));
+ return {passed:!a.errors.length&&!a.console.length&&!unexpected.length,started:a.started,finished:new Date().toISOString(),errors:a.errors,console:a.console,failed_requests:a.failedRequests,download_handoffs:handed,unexpected_failed_requests:unexpected,interaction_passed:a.interactions?.passed,mobile_passed:a.mobile?.passed,code_passed:a.code?.passed,article_kinds:a.articles?.map(x=>x.kind),reading_passed:a.reading?.passed,search_passed:a.search?.passed,download_passed:a.download?.passed,crosslinks:a.crosslinks};
+}
+)(page);
+```

@@ -13,6 +13,8 @@ import LightningStateLab from './components/LightningStateLab.vue'
 import MiniMaxImageBudget from './components/MiniMaxImageBudget.vue'
 import CispoWeightLab from './components/CispoWeightLab.vue'
 import ResponseLengthLab from './components/ResponseLengthLab.vue'
+import WindowFifoLab from './components/WindowFifoLab.vue'
+import SharedPrefixLab from './components/SharedPrefixLab.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -68,6 +70,8 @@ export default {
     app.component('MiniMaxImageBudget', MiniMaxImageBudget)
     app.component('CispoWeightLab', CispoWeightLab)
     app.component('ResponseLengthLab', ResponseLengthLab)
+    app.component('WindowFifoLab', WindowFifoLab)
+    app.component('SharedPrefixLab', SharedPrefixLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)
