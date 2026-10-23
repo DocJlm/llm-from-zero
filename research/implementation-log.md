@@ -4219,3 +4219,13 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 >
 > **直接下一与保留**：按hunyuan-hy3-code-v1/adoption-next.md核必要剩余训练补丁/指南、RL单位与服务外层→原创Lab148完整实现→正式页。2197缓存/65历史源/72Lab145/99Lab146/105Lab147/136正式源/十一旧候选锁/14本地张量不变；新51缓存和八文件候选锁。无上游权重/依赖/GPU/API/代理/费用/browser/preview；旧B/旧审阅不扩，HY2/Hy4及其余家族、多模态、Datawhale/整书范围继续，私有备份，未公开/complete。
 >
+
+
+## 2026-10-24 Hy3训练与服务采用边界
+
+> **最新续作定位（Hy3当前采用边界已核，直接实现Lab148）**：2026-10-24，Goal active，父9b22f0ee。补齐四训练指南、两补丁/入口，固定verl批量/损失、vLLM消息/拒绝采用段；两候选和Lab148完整设计更新。详reading/hunyuan-hy3-integration-v1.md及hunyuan-hy3-integration-acceptance-v1.json，正式327+7，Lab148仍未实现。
+>
+> **实际检查**：62合同/24求导/0神经前向或更新。mini128乘n16→2048轨迹、默认epoch1计划一更新；seq-mean-token-mean不等于完整DrGRPO，IcePop双界置零。工具字符串解析/坏参数空对象、ID交换不改两模板文本。纯函数适配及单进程DP模拟，非完整RL/服务。v1语法失败源与日志保留，v2成功。
+>
+> **直接下一与保留**：按hunyuan-hy3-integration-v1/adoption-next.md实现原创512世界/独立解释器/字节协议、四主层单MTP、训练/候选恢复/评分/包外，再正式集成；未采用完整框架不扩大成前置审计。2248缓存/65历史源/72Lab145/99Lab146/105Lab147/136正式源/十二旧候选锁/14张量不变；新24缓存/八文件候选锁。无GPU/权重/依赖/API/代理/费用/browser/preview；旧B/旧审阅不扩，HY2/Hy4及其余家族、多模态、Datawhale/整书公开范围继续，私有备份，未complete。
+>
