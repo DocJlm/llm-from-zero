@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Dense/A13B原文与协议首批完成）**：2026-10-24，Goal active，父b225e54d。A13B14页文本/6原页，arXiv14页去重/10差异块/2原页；四README全读、三个小Dense变体映射。12当前+2历史检查点、4模板已核。详reading/hunyuan-dense-a13b-intake-v1.md与hunyuan-dense-a13b-intake-acceptance-v1.json。
+>
+> **本批检查**：168形状算术、216模板组合（192成功/24原模板拒绝）、8原创解析夹具、14基础行/20模式行/4平均；三候选各8节6题及Lab146完整CPU至8GPU设计/4严格式。0124身份漂移、显式头维、strip删sea、11/14与原12/14冲突已记录。作者模板脚本语法失败原件保留，修正v2通过；无模型运行。
+>
+> **直接下一**：完整采用Dense/MoE/旧发布源码与小张量/分词合同→Lab146实现→Dense/A13B正式页、交互和下载；其余混元/多模态/家族/Datawhale/整书公开范围保持。240新缓存有SHA，旧1420缓存/72Lab145/84正式源及三批候选锁不变；正式319+7。本批0模型/训练/GPU/生成API/依赖/代理/费用，无预览；旧B听核和1503–1514审阅已闭环，不重问/扩派。持续私有备份，未公开/complete。
+>
+
+
 
 > **最新续作定位（Large/Lab145正式三页完成本批）**：2026-10-23，Goal active，父0a1d9509。models/hunyuan-large、papers/hunyuan-large、labs/expert-cache及两个原创交互/69资源本地验收；正式319内容+7导航（180课程/36模型/46带读/56实验/1资源）。详reading/hunyuan-large-formal-v1.md与hunyuan-large-formal-acceptance-v1.json。
 >
