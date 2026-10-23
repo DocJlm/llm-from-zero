@@ -1,6 +1,18 @@
 # 《零基础入门大模型》换机交接
 
 
+> **最新续作定位（M3/M3.1与MSA一手研究）**：2026-10-23，Goal active，父00b34bcd。80远程源/205缓存固定SHA；发布正文107/34行、模型卡/配置差异/三处理器/模板/DSpark、MSA采用README/adapter/许可已读。MSA v2全文30页，原页实看21（1–12、22–30），14图6表19式。12静态图完整、两GIF各抽5帧，不计完整动画。正式仍305内容+7导航。详research/reading/minimax-m3-primary-v1.md与minimax-m3-primary-acceptance-v1.json。
+>
+> **新证据**：M3.1官方HF固定9e7ebaca已公开非gated、48根分片+1DSpark，仅取索引不取权重；不得再用10/19“稍后开放”描述当前。全稀疏注意力仍前三层dense FFN、混合MXFP8/NVFP4、模板adaptive/effort且旧thinking_mode无效。M3OSWorld75.2/70.06来源冲突保留；MSA索引二次项、KL逐头条件化、LSE加权合并与128K质量/1M效率分开。
+>
+> **检查/候选**：253有界CPU算术/模板/resize检查退出0，23成功渲染；0模型前反向更新/GPU/费用/新依赖/新代理。模型/带读候选各8节6答案，完整实验设计8节含CPU至8GPU，数据/小训练尚为设计。17旧阅读只映射，无新增Datawhale信用。用户B音频完整试听确认沿用。
+>
+> **直接下一步**：定点核adapter与实际interface合同，再原创Lab140便携实现、M3/MSA正式内容/交互/下载与网页验收；继续其他MiniMax/多模态/家族/Datawhale及全书验收公开。昂贵训练不新增强制实跑门槛。不要把当前GPU文档静读称完整内核审计或把抽帧称完整视频。
+>
+> **保护/收尾**：739旧缓存和57Lab139文件SHA保持，docs/labs/tests未改，所有命令终态，无新浏览器/预览。两个采集上限失败及重试保留，临时签名重定向查询串已移除。首LF/12558B尾/日志前缀/非MiniMax对象按字节保护；持续私有commit/push，不提前公开/Pages/complete。
+>
+
+
 > **最新续作定位（M2后续版本/Lab139正式集成）**：2026-10-23，Goal active，父61777bb3。models/minimax-m2-followups与labs/workflow-selection两正式页、分母/选择概率两交互、59下载完成本批本地验收；正式305内容+7导航（180课程/31模型/43带读/50实验/1资源）。各8节6答案、共4公式，实验正文完整8节CPU至8GPU设计。详research/reading/minimax-followups-formal-v1.md与minimax-followups-formal-acceptance-v1.json。
 >
 > **验收**：308测试；100个K/2100概率格/20时间对/64穷举参考。正文初检因制作措辞失败后修正；两次构建成功，v2修手机标签半宽及舍入说明。最终浏览器12状态36值、13响应式场景、12答案/4公式、表格滚轮/公式代码键盘/复制、互链；搜索1/1/5/1、22px字号/收藏/4000px恢复通过。初次书签带搜索hash超时，按既有锚点优先规则改测试无hash入口，未改网站行为。
