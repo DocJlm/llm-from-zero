@@ -1,0 +1,1 @@
+async page => ({url:page.url(),state:await page.evaluate(()=>({scrollY,font:getComputedStyle(document.querySelector('.vp-doc p')).fontSize,hash:location.hash,bookmark:JSON.parse(localStorage.getItem('llm0-reading-bookmark:'+location.pathname)||'null'),favorites:JSON.parse(localStorage.getItem('llm0-favorites-v1')||'[]')}))})

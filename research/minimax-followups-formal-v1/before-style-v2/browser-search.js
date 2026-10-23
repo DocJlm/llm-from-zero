@@ -1,0 +1,8 @@
+async page => {
+ await page.setViewportSize({width:1365,height:1000});await page.getByRole('button',{name:'搜索教程',exact:true}).click();const queries=[],screenshots=[];
+ for(const [query,suffix,key,name]of [['M2.1到M2.7 分数提高时','/models/minimax-m2-followups#','分数提高时','model'],['Lab139 改工作流程','/labs/workflow-selection#','Lab139','lab'],['读懂保存的程序控制结果','/labs/workflow-selection#world-level-score','读懂保存','world'],['一个不需要模型的 越试越好 算例','/models/minimax-m2-followups#selection-bias','一个不需要模型','section']]){
+  await page.getByRole('searchbox').fill(query);await page.waitForFunction(({suffix,key})=>Array.from(document.querySelectorAll('[role="option"] a')).some(a=>a.getAttribute('href')?.includes(suffix)&&a.textContent.includes(key)),{suffix,key});const links=await page.getByRole('option').getByRole('link').evaluateAll(as=>as.map(a=>({text:a.textContent,href:a.getAttribute('href')})));queries.push({query,rank:links.findIndex(x=>x.href.includes(suffix)&&x.text.includes(key))+1,links});const path=`output/playwright/minimax-followups-formal/v1/search-${name}.png`;await page.screenshot({path});screenshots.push(path)
+ }
+ await page.getByRole('option').getByRole('link').filter({hasText:'一个不需要模型'}).first().click();await page.waitForFunction(()=>location.pathname.endsWith('/models/minimax-m2-followups')&&location.hash==='#selection-bias');await page.waitForFunction(()=>{const h=document.getElementById('selection-bias');return h&&h.getBoundingClientRect().top>=0&&h.getBoundingClientRect().top<400});const landing={url:page.url(),top:await page.locator('#selection-bias').evaluate(el=>el.getBoundingClientRect().top)};
+ const report={passed:true,queries,landing,screenshots};page.__mmAudit.search=report;return report;
+}

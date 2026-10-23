@@ -1,0 +1,24 @@
+### Result
+{"passed":true,"states":[{"label":"time-default","expected":{"speed":37.28070175438596,"time":27.156549520766774,"saved":8.5},"actual":{"speed":"37.28%","time":"27.16%","saved":"8.5分钟"}},{"label":"耗时减半","expected":{"speed":100,"time":50,"saved":15},"actual":{"speed":"100.00%","time":"50.00%","saved":"15.0分钟"}},{"label":"反而更慢","expected":{"speed":-19.999999999999996,"time":-25,"saved":-5},"actual":{"speed":"-20.00%","time":"-25.00%","saved":"-5.0分钟"}},{"label":"time-boundary","expected":{"speed":59900,"time":99.8333333333,"saved":59.9},"actual":{"speed":"59900.00%","time":"99.83%","saved":"59.9分钟"}},{"label":"time-keyboard","expected":{"speed":37.71929824561402,"time":27.388535031847127,"saved":8.6},"actual":{"speed":"37.72%","time":"27.39%","saved":"8.6分钟"}},{"label":"selection-default","expected":{"mean":67.02522232546744,"tail":18.87010679884208,"heldout":50},"actual":{"mean":"67.03%","tail":"18.87%","heldout":"50.00%"}},{"label":"selection-1","expected":{"mean":50,"tail":2.0694732666015625,"heldout":50},"actual":{"mean":"50.00%","tail":"2.07%","heldout":"50.00%"}},{"label":"selection-2","expected":{"mean":56.26853438097896,"tail":4.09611933719134,"heldout":50},"actual":{"mean":"56.27%","tail":"4.10%","heldout":"50.00%"}},{"label":"selection-100","expected":{"mean":77.31971107609837,"tail":87.6459588737178,"heldout":50},"actual":{"mean":"77.32%","tail":"87.65%","heldout":"50.00%"}},{"label":"selection-range37","expected":{"mean":73.36935905035486,"tail":53.87149858636836,"heldout":50},"actual":{"mean":"73.37%","tail":"53.87%","heldout":"50.00%"}},{"label":"selection-keyboard","expected":{"mean":56.26853438097896,"tail":4.09611933719134,"heldout":50},"actual":{"mean":"56.27%","tail":"4.10%","heldout":"50.00%"}},{"label":"selection-reset","expected":{"mean":67.02522232546744,"tail":18.87010679884208,"heldout":50},"actual":{"mean":"67.03%","tail":"18.87%","heldout":"50.00%"}}],"distribution_rows":21,"probabilities":["0.00%","0.00%","0.00%","0.00%","0.00%","0.04%","0.29%","1.40%","4.60%","10.63%","17.62%","21.41%","19.42%","13.39%","7.10%","2.92%","0.92%","0.22%","0.04%","0.00%","0.00%"],"screenshots":[]}
+### Ran Playwright code
+```js
+await (async page => {
+ const states=[],screenshots=[],d=page.locator('[data-denominator]'),s=page.locator('[data-selection-bias]');
+ const check=async(root,values,label)=>{const actual={};for(const [k,v]of Object.entries(values)){const str=await root.locator(`[data-value="${k}"]`).innerText();actual[k]=str;const n=Number(str.replace('%','').replace('分钟',''));if(!Number.isFinite(n)||Math.abs(n-v)>.00501)throw new Error(JSON.stringify({label,k,v,str}));}states.push({label,expected:values,actual});};
+ const ref=k=>{let cdf=0,previous=0,mean=0,tail=0;const choose=(n,r)=>{let c=1;for(let j=1;j<=r;j++)c=c*(n-j+1)/j;return c};for(let i=0;i<=20;i++){cdf+=choose(20,i)/1048576;const next=Math.min(1,cdf)**k,p=next-previous;mean+=i*p/20;if(i>=15)tail+=p;previous=next}return{mean:mean*100,tail:tail*100,heldout:50}};
+ await page.setViewportSize({width:1365,height:1000});await check(d,{speed:100*(31.3/22.8-1),time:100*(31.3-22.8)/31.3,saved:8.5},'time-default');
+ for(const [label,old,current]of [['耗时减半',30,15],['反而更慢',20,25]]){await d.getByRole('button',{name:label,exact:true}).click();await check(d,{speed:100*(old/current-1),time:100*(old-current)/old,saved:old-current},label)}
+ await d.locator('[data-control="old"]').fill('60');
+ await d.locator('[data-control="current"]').fill('0.1');await check(d,{speed:59900,time:99.8333333333,saved:59.9},'time-boundary');
+ await d.getByRole('button',{name:'恢复历史例子',exact:true}).click();await d.locator('[data-control="old"]').focus();await d.locator('[data-control="old"]').press('ArrowRight');await check(d,{speed:100*(31.4/22.8-1),time:100*(31.4-22.8)/31.4,saved:8.6},'time-keyboard');await d.getByRole('button',{name:'恢复历史例子',exact:true}).click();
+ await check(s,ref(10),'selection-default');
+ for(const k of [1,2,100]){await s.getByRole('button',{name:`${k}个候选`,exact:true}).click();await check(s,ref(k),'selection-'+k)}
+ await s.locator('[data-control="candidates"]').fill('37');await check(s,ref(37),'selection-range37');
+ await s.locator('[data-control="candidates"]').focus();await s.locator('[data-control="candidates"]').press('Home');await s.locator('[data-control="candidates"]').press('ArrowRight');await check(s,ref(2),'selection-keyboard');
+ await s.getByText('查看全部21种分数的概率',{exact:true}).click();if(await s.locator('tbody tr').count()!==21)throw new Error('distribution rows');
+ const probabilities=await s.locator('tbody td').allTextContents();if(probabilities.length!==21)throw new Error('probability values');
+ await s.getByRole('button',{name:'恢复10个候选',exact:true}).click();await check(s,ref(10),'selection-reset');
+ const report={passed:true,states,distribution_rows:21,probabilities,screenshots};page.__mmAudit.interactions=report;return report;
+}
+)(page);
+```

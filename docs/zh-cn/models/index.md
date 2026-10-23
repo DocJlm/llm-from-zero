@@ -51,4 +51,6 @@ outline: false
 
 [MiniMax‑M2](./minimax-m2)把全层注意力、工具历史与长任务训练接起来，保留首发和系列报告的时间边界。
 
+[MiniMax M2.1到M2.7](./minimax-m2-followups)区分模型、工作流程与评测设置，保留图文冲突和时间分母。
+
 <ContentDirectory kind="model" />

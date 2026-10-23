@@ -124,6 +124,8 @@ M2.1博客还展示了同一模型配不同代码代理流程的SWE分数74.0、
 
 首发网页top-k写20，后来固定仓库和生成配置写40。历史限时免费和价格同样带日期，不能当作当前报价。许可证文件含附加条件，应以[固定LICENSE](https://github.com/MiniMax-AI/MiniMax-M2/blob/2e575efec12773cdc5d811341089512452bfb468/LICENSE)为准，而不是只看MIT徽章。
 
+继续读[M2.1到M2.7](/zh-cn/models/minimax-m2-followups)，分别核对后续独立发布物、模板与评测条件，再用[Lab139](/zh-cn/labs/workflow-selection)检查流程选择。
+
 ## 8. 六个核对题
 
 <details><summary>每个词激活约10B参数，能否按10B估算全部权重？</summary>

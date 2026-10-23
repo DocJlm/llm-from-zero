@@ -65,4 +65,6 @@ outline: false
 
 [Lab138：共享前缀](./prefix-requests)核实际请求、祖先mask、每份损失和三路径小模型恢复。
 
+[Lab139：工作流程选择](./workflow-selection)用原创档案、开发集选优与CPU恢复诊断，检查成绩的来源。
+
 <ContentDirectory kind="lab" />

@@ -15,6 +15,8 @@ import CispoWeightLab from './components/CispoWeightLab.vue'
 import ResponseLengthLab from './components/ResponseLengthLab.vue'
 import WindowFifoLab from './components/WindowFifoLab.vue'
 import SharedPrefixLab from './components/SharedPrefixLab.vue'
+import DenominatorLab from './components/DenominatorLab.vue'
+import SelectionBiasLab from './components/SelectionBiasLab.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -72,6 +74,8 @@ export default {
     app.component('ResponseLengthLab', ResponseLengthLab)
     app.component('WindowFifoLab', WindowFifoLab)
     app.component('SharedPrefixLab', SharedPrefixLab)
+    app.component('DenominatorLab', DenominatorLab)
+    app.component('SelectionBiasLab', SelectionBiasLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)
