@@ -1,0 +1,139 @@
+{
+  "commands": [
+    {
+      "label": "build",
+      "script": "build-data.py",
+      "arguments": [
+        "--out",
+        "outside-data"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "data",
+      "script": "check-data.py",
+      "arguments": [
+        "--data",
+        "outside-data",
+        "--out",
+        "outside-data-check"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "routing",
+      "script": "check-routing.py",
+      "arguments": [
+        "--out",
+        "outside-routing"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "reference",
+      "script": "check-reference.py",
+      "arguments": [
+        "--out",
+        "outside-reference"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "estimate",
+      "script": "estimate.py",
+      "arguments": [
+        "--out",
+        "outside-estimate"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "frozen-score",
+      "script": "evaluate.py",
+      "arguments": [
+        "--data",
+        "outside-data",
+        "--samples",
+        "generate-full-v2/samples.json",
+        "--out",
+        "outside-frozen-score"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "overwrite",
+      "script": "build-data.py",
+      "arguments": [
+        "--out",
+        "outside-data"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 1,
+      "expected": 1
+    },
+    {
+      "label": "train",
+      "script": "train.py",
+      "arguments": [
+        "--data",
+        "outside-data",
+        "--out",
+        "outside-train",
+        "--updates",
+        "1",
+        "--batch",
+        "2"
+      ],
+      "neural_imports_blocked": false,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "generate",
+      "script": "generate.py",
+      "arguments": [
+        "--data",
+        "outside-data",
+        "--out",
+        "outside-generate",
+        "--checkpoint",
+        "outside-train/checkpoint.pt",
+        "--limit",
+        "2",
+        "--max-new",
+        "2"
+      ],
+      "neural_imports_blocked": false,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "live-score",
+      "script": "evaluate.py",
+      "arguments": [
+        "--data",
+        "outside-data",
+        "--samples",
+        "outside-generate/samples.json",
+        "--out",
+        "outside-live-score"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    }
+  ],
+  "external_directory": "C:\\Users\\___\\AppData\\Local\\Temp\\llm145-portable-9n5qsag_\\145-expert-cache"
+}

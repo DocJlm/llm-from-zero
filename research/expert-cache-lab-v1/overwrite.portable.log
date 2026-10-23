@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,runpy,importlib.abc,os;sys.path.insert(0,os.getcwd());exec('class Block(importlib.abc.MetaPathFinder):\n def find_spec(self,fullname,path=None,target=None):\n  if fullname.split(".")[0] in ["torch","numpy"]: raise RuntimeError("Forbidden neural import: "+fullname)');sys.meta_path.insert(0,Block());sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name='__main__');assert 'torch' not in sys.modules and 'numpy' not in sys.modules
+                                                                                                                                                                                                                                                                                                                                                ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "build-data.py", line 11, in <module>
+    if __name__=='__main__':run()
+                            ~~~^^
+  File "build-data.py", line 9, in run
+    out=new_dir(a.out);write_jsonl(out/'worlds.jsonl',worlds);write_jsonl(out/'public-problems.jsonl',[{k:v for k,v in r.items() if k not in ['answer','certificate']} for r in rows]);write_jsonl(out/'train.jsonl',[r for r in rows if r['split']=='train']);write_jsonl(out/'validation.jsonl',[r for r in rows if r['split']=='validation']);write_jsonl(out/'answers.jsonl',[{'id':r['id'],'world_id':r['world_id'],'answer':r['answer'],'certificate':r['certificate']} for r in rows])
+  File "C:\Users\___\AppData\Local\Temp\llm145-portable-9n5qsag_\145-expert-cache\common.py", line 21, in new_dir
+    p=Path(p);require(not p.exists(),'Output exists; choose a fresh directory');p.mkdir(parents=True);return p
+              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\___\AppData\Local\Temp\llm145-portable-9n5qsag_\145-expert-cache\common.py", line 6, in require
+    if not ok:raise ValueError(message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Output exists; choose a fresh directory

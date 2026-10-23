@@ -1,0 +1,290 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "label": "build",
+      "script": "build-data.py",
+      "arguments": [
+        "--out",
+        "outside-data"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "data",
+      "script": "check-data.py",
+      "arguments": [
+        "--data",
+        "outside-data",
+        "--out",
+        "outside-data-check"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "routing",
+      "script": "check-routing.py",
+      "arguments": [
+        "--out",
+        "outside-routing"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "reference",
+      "script": "check-reference.py",
+      "arguments": [
+        "--out",
+        "outside-reference"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "estimate",
+      "script": "estimate.py",
+      "arguments": [
+        "--out",
+        "outside-estimate"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "frozen-score",
+      "script": "evaluate.py",
+      "arguments": [
+        "--data",
+        "outside-data",
+        "--samples",
+        "generate-full-v2/samples.json",
+        "--out",
+        "outside-frozen-score"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "overwrite",
+      "script": "build-data.py",
+      "arguments": [
+        "--out",
+        "outside-data"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 1,
+      "expected": 1
+    },
+    {
+      "label": "train",
+      "script": "train.py",
+      "arguments": [
+        "--data",
+        "outside-data",
+        "--out",
+        "outside-train",
+        "--updates",
+        "1",
+        "--batch",
+        "2"
+      ],
+      "neural_imports_blocked": false,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "generate",
+      "script": "generate.py",
+      "arguments": [
+        "--data",
+        "outside-data",
+        "--out",
+        "outside-generate",
+        "--checkpoint",
+        "outside-train/checkpoint.pt",
+        "--limit",
+        "2",
+        "--max-new",
+        "2"
+      ],
+      "neural_imports_blocked": false,
+      "exit_code": 0,
+      "expected": 0
+    },
+    {
+      "label": "live-score",
+      "script": "evaluate.py",
+      "arguments": [
+        "--data",
+        "outside-data",
+        "--samples",
+        "outside-generate/samples.json",
+        "--out",
+        "outside-live-score"
+      ],
+      "neural_imports_blocked": true,
+      "exit_code": 0,
+      "expected": 0
+    }
+  ],
+  "external_directory": "C:\\Users\\___\\AppData\\Local\\Temp\\llm145-portable-9n5qsag_\\145-expert-cache",
+  "package_members_verified": 62,
+  "same_byte_outputs": [
+    {
+      "source": "data-v2/answers.jsonl",
+      "external": "outside-data/answers.jsonl",
+      "sha256": "8f26248b2343ebb1cab5f3745699d9366b0ee01383ea9c4f4fa79dca55362293"
+    },
+    {
+      "source": "data-v2/MANIFEST.json",
+      "external": "outside-data/MANIFEST.json",
+      "sha256": "424e2d2717969d028c9ea9501e072df4fbc2bafe9bafb8cfd14b741d4cc7de1b"
+    },
+    {
+      "source": "data-v2/public-problems.jsonl",
+      "external": "outside-data/public-problems.jsonl",
+      "sha256": "6c94377d4413e8f1d4da3a7e7ab1b8adbde2d5cebd17a9a188d3e61739774a06"
+    },
+    {
+      "source": "data-v2/train.jsonl",
+      "external": "outside-data/train.jsonl",
+      "sha256": "14c53b5fc6595d770b6987d8355a11d128ba5f8d28dffc42f5ce0a189f764e9e"
+    },
+    {
+      "source": "data-v2/validation.jsonl",
+      "external": "outside-data/validation.jsonl",
+      "sha256": "127436582fc06953da38183189176fc31517171a8468add847fe9780cf5c55bf"
+    },
+    {
+      "source": "data-v2/worlds.jsonl",
+      "external": "outside-data/worlds.jsonl",
+      "sha256": "677e4a0ddcd8f02e6e161270cb014c8d784bf4c5d028d3826790443ddf5ecbe3"
+    },
+    {
+      "source": "data-check-v2/results.json",
+      "external": "outside-data-check/results.json",
+      "sha256": "7ea1de09b0bf198198f38e83d63a33a9f41163d4e2ac5ed8a8c5448461d176be"
+    },
+    {
+      "source": "routing-check-v1/results.json",
+      "external": "outside-routing/results.json",
+      "sha256": "646f41d9eba11475b1fd1ab2ca9a479c51989915d06900c5ece68b7e4ad9c90c"
+    },
+    {
+      "source": "reference-check-v1/results.json",
+      "external": "outside-reference/results.json",
+      "sha256": "bbb7d88d0f1efc898365295c1d2c293c5ad24ab146e4e7b8e9998cf339e9a5e2"
+    },
+    {
+      "source": "estimate-v1/estimates.json",
+      "external": "outside-estimate/estimates.json",
+      "sha256": "5b27c706058a75b33fa0995257b2413b8cc0e06cf82594498abb9bcdb6daf468"
+    },
+    {
+      "source": "score-v2/results.json",
+      "external": "outside-frozen-score/results.json",
+      "sha256": "d250875eb2fc3e675eb295be4108b8543409e4f7e0246e47459f9089388180e6"
+    }
+  ],
+  "overwrite_refused_previous_bytes_preserved": true,
+  "training_payload_exact": true,
+  "training_model_sha256": "d5fad5ba4dea4fd1aec0d33f5b4178fae64d56264c84b8d8a35c62eeb8f1bb35",
+  "training_summary": {
+    "completed": true,
+    "step": 1,
+    "cursor": 2,
+    "parameters": 550880,
+    "model_sha256": "d5fad5ba4dea4fd1aec0d33f5b4178fae64d56264c84b8d8a35c62eeb8f1bb35",
+    "dataset_sha256": "f4823c51a413043248eeebcdf1ed0afdf1ffbaecf41787e702ca909565f374a9",
+    "checkpoint_sha256": "1b465f9866605ad08b6974d848e15a7ffd60ca663d4346e8181a5eeb4fe8d5f8",
+    "payload_sha256": "4b8f81584d6ea77a7a64bdd1c2c0d5adf77509287cadc45efb0194ec72c485ea",
+    "settings": {
+      "updates": 1,
+      "batch": 2,
+      "seed": 145,
+      "lr": 0.0003,
+      "expert_multiplier": 0.31,
+      "aux": 0.03,
+      "device": "cpu",
+      "precision": "fp32",
+      "schedule": "cosine_to0.1",
+      "validate_every": 100,
+      "save_every": 100
+    },
+    "model_config": {
+      "layers": 4,
+      "width": 64,
+      "heads": 4,
+      "kv_heads": 2,
+      "ffn": 128,
+      "experts": 4,
+      "share": 2,
+      "context": 256,
+      "window": 32,
+      "capacity": 8,
+      "mode": "recycle",
+      "route_seed": 145,
+      "vocab": 261
+    },
+    "forward_calls": 1,
+    "backward_calls": 1,
+    "optimizer_updates_this_invocation": 1,
+    "validation": [],
+    "elapsed_seconds": 0.2057332992553711,
+    "scope": "Short runs are interface/training checks, not established task ability"
+  },
+  "generation_summary": {
+    "complete": true,
+    "completed_requests": 2,
+    "selected_requests": 2,
+    "generated_tokens_cumulative": 4,
+    "forward_calls_this_invocation": 4,
+    "processed_positions_this_invocation": 305,
+    "forward_calls_cumulative": 4,
+    "processed_positions_cumulative": 305,
+    "generation_checkpoint_sha256": "b886404db8849103596c3ee613bb2440b1ed8b8bee0d1f77b62f50a02a0dc892",
+    "source_sha256": "d3c022e20d760a35b4f746cf19dd8373cecad92b82096657da7befdaa7f2d86d",
+    "private_answers_read": false
+  },
+  "live_score": {
+    "passed": true,
+    "scope": "Frozen actual model outputs; no regeneration",
+    "requests": 2,
+    "correct": 0,
+    "accuracy": 0.0,
+    "parsed": 0,
+    "parse_rate": 0.0,
+    "unanswerable_requests": 0,
+    "refusal_accuracy": null,
+    "rows": [
+      {
+        "id": "w0384-0",
+        "task": "latest",
+        "parsed": false,
+        "correct": false,
+        "gold_absent": false,
+        "refused": false
+      },
+      {
+        "id": "w0384-1",
+        "task": "sum",
+        "parsed": false,
+        "correct": false,
+        "gold_absent": false,
+        "refused": false
+      }
+    ],
+    "all_failures_in_denominator": true
+  },
+  "new_dependencies": 0,
+  "temporary_directory_removed": false
+}

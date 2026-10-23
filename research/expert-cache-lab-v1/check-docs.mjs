@@ -1,0 +1,7 @@
+import fs from 'node:fs';import path from 'node:path';import katex from 'katex';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';
+const d=path.dirname(fileURLToPath(import.meta.url)),r=path.resolve(d,'../..');
+const specs=[['model-candidate.md',6],['paper-candidate.md',6],['experiment-design.md',0],['../../labs/145-expert-cache/README.md',6],['../../labs/145-expert-cache/training-design.md',0]];
+let formulas=0;const records=[];
+for(const [name,answers]of specs){const p=path.resolve(d,name),s=fs.readFileSync(p,'utf8');if((s.match(/^## /gm)||[]).length!==8||(s.match(/<summary>/g)||[]).length!==answers)throw Error('structure '+name);for(const m of s.matchAll(/\$\$([\s\S]+?)\$\$/g)){katex.renderToString(m[1],{displayMode:true,throwOnError:true,strict:'error'});formulas++}if(/TODO|待补正文/.test(s))throw Error('placeholder');records.push({path:path.relative(r,p).replaceAll('\\','/'),sections:8,answers,sha256:crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')});}
+let links=0;for(const name of ['README.md','training-design.md','LICENSE.md','SOURCES.md']){const p=path.join(r,'labs/145-expert-cache',name),s=fs.readFileSync(p,'utf8');for(const m of s.matchAll(/\]\(([^)]+)\)/g)){if(!/^https?:/.test(m[1])){if(!fs.existsSync(path.resolve(path.dirname(p),m[1])))throw Error('link '+m[1]);links++}}}
+const result={passed:true,files:records,strict_display_formulas:formulas,local_links:links,formal_integration:false};fs.writeFileSync(path.join(d,'draft-check.json'),JSON.stringify(result,null,2)+'\n');console.log(result);

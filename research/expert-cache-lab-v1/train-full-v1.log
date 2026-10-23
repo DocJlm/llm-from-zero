@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\145-expert-cache\train.py", line 5, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "D:\零基础入门大模型\labs\145-expert-cache\train.py", line 4, in main
+    p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--out',required=True);p.add_argument('--config');p.add_argument('--resume');p.add_argument('--updates',type=int,default=1000);p.add_argument('--stop-after',type=int);p.add_argument('--batch',type=int,default=32);p.add_argument('--seed',type=int,default=145);p.add_argument('--lr',type=float,default=3e-4);p.add_argument('--expert-multiplier',type=float,default=.31);p.add_argument('--aux',type=float,default=.03);p.add_argument('--device',choices=['cpu','cuda'],default='cpu');p.add_argument('--precision',choices=['fp32','bf16'],default='fp32');p.add_argument('--threads',type=int,default=1);p.add_argument('--validate-every',type=int,default=100);p.add_argument('--save-every',type=int,default=100);run(p.parse_args())
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~~^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\145-expert-cache\training.py", line 48, in run
+    if step%args.save_every==0:checkpoint.save(out/f'checkpoint-step{step:06d}.pt',payload(model,opt,step,cursor,settings,data_id))
+                               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\145-expert-cache\checkpoint.py", line 31, in save
+    path=Path(path);require(not path.exists(),'Checkpoint already exists');x=cpu_tree(payload);x['payload_sha256']=payload_digest(x);torch.save(x,path);return x['payload_sha256']
+                                                                                                                   ~~~~~~~~~~~~~~^^^
+  File "D:\零基础入门大模型\labs\145-expert-cache\checkpoint.py", line 18, in payload_digest
+    def payload_digest(x):return digest(tree_identity(x))
+                                        ~~~~~~~~~~~~~^^^
+  File "D:\零基础入门大模型\labs\145-expert-cache\checkpoint.py", line 15, in tree_identity
+    if isinstance(x,dict):return {'dict':[[str(k),tree_identity(v)] for k,v in sorted(x.items(),key=lambda p:str(p[0]))]}
+                                                  ~~~~~~~~~~~~~^^^
+  File "D:\零基础入门大模型\labs\145-expert-cache\checkpoint.py", line 15, in tree_identity
+    if isinstance(x,dict):return {'dict':[[str(k),tree_identity(v)] for k,v in sorted(x.items(),key=lambda p:str(p[0]))]}
+                                                  ~~~~~~~~~~~~~^^^
+  File "D:\零基础入门大模型\labs\145-expert-cache\checkpoint.py", line 15, in tree_identity
+    if isinstance(x,dict):return {'dict':[[str(k),tree_identity(v)] for k,v in sorted(x.items(),key=lambda p:str(p[0]))]}
+                                                  ~~~~~~~~~~~~~^^^
+  [Previous line repeated 1 more time]
+  File "D:\零基础入门大模型\labs\145-expert-cache\checkpoint.py", line 14, in tree_identity
+    if isinstance(x,torch.Tensor):return {'tensor':str(x.dtype),'shape':list(x.shape),'sha256':hashlib.sha256(x.detach().cpu().contiguous().view(torch.uint8).numpy().tobytes()).hexdigest()}
+                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+RuntimeError: self.dim() cannot be 0 to view Float as Byte (different element sizes)

@@ -1,0 +1,666 @@
+{
+  "date": "2026-10-23",
+  "parent_commit": "4795c6cc6477a8f7eb859d4b0e87c143d4c5cc53",
+  "goal": "active",
+  "scope": "Original Lab145 CPU implementation, recovery and portable package; formal integration next",
+  "passed_bounded_acceptance": true,
+  "checks": {
+    "data-check-v2": {
+      "path": "labs/145-expert-cache/data-check-v2/results.json",
+      "bytes": 506,
+      "sha256": "7ea1de09b0bf198198f38e83d63a33a9f41163d4e2ac5ed8a8c5448461d176be"
+    },
+    "routing-check-v1": {
+      "path": "labs/145-expert-cache/routing-check-v1/results.json",
+      "bytes": 268,
+      "sha256": "646f41d9eba11475b1fd1ab2ca9a479c51989915d06900c5ece68b7e4ad9c90c"
+    },
+    "cache-check-v2": {
+      "path": "labs/145-expert-cache/cache-check-v2/results.json",
+      "bytes": 2247,
+      "sha256": "07eb861e2155e546770edd3e47e66756e7af654b8ab3e0bcf20c7908829e4b99"
+    },
+    "model-check-v1": {
+      "path": "labs/145-expert-cache/model-check-v1/results.json",
+      "bytes": 1054,
+      "sha256": "eff1d833fdf063dd32e7d332703f3667f838209ed8e8c50c81a44cccb6131cab"
+    },
+    "owner-check-v1": {
+      "path": "labs/145-expert-cache/owner-check-v1/results.json",
+      "bytes": 684,
+      "sha256": "8b465145632dcd89b21aded7fa446654af890200ff4c43d4cb983b0594e3376e"
+    },
+    "score-v2": {
+      "path": "labs/145-expert-cache/score-v2/results.json",
+      "bytes": 1227,
+      "sha256": "d250875eb2fc3e675eb295be4108b8543409e4f7e0246e47459f9089388180e6"
+    },
+    "recovery-check-v1": {
+      "path": "labs/145-expert-cache/recovery-check-v1/results.json",
+      "bytes": 3235,
+      "sha256": "83db63dae9d3f773b83373a0dcb0e994c63c8650e2d15fd77ef7d9610caa4d5e"
+    },
+    "reference-check-v1": {
+      "path": "labs/145-expert-cache/reference-check-v1/results.json",
+      "bytes": 228,
+      "sha256": "bbb7d88d0f1efc898365295c1d2c293c5ad24ab146e4e7b8e9998cf339e9a5e2"
+    }
+  },
+  "worlds": 512,
+  "problems": 3072,
+  "parameters": 550880,
+  "batch_route_cases": 5367,
+  "causal_cases": 1458,
+  "checkpoint_rejections": 26,
+  "cache_rejections": 12,
+  "execution": {
+    "passed": true,
+    "rows": [
+      {
+        "run": "train-full-v1",
+        "root_forwards": 3,
+        "backwards": 3,
+        "updates": 3,
+        "status": "failed during scalar checkpoint hashing after actual updates",
+        "evidence": "train-full-v1/metrics.jsonl and train-full-v1.log"
+      },
+      {
+        "run": "cache-check-v1",
+        "root_forwards": 14,
+        "backwards": 0,
+        "updates": 0,
+        "status": "post-forward exact-equality assertion failed",
+        "count_basis": "preserved script: 1full+2*(4chunks+2restore)+1future before first-mode assertion; stack points to that assertion"
+      },
+      {
+        "run": "train-full-v2",
+        "root_forwards": 6,
+        "backwards": 6,
+        "updates": 6,
+        "status": "complete invocation"
+      },
+      {
+        "run": "train-paused-v2",
+        "root_forwards": 2,
+        "backwards": 2,
+        "updates": 2,
+        "status": "complete invocation"
+      },
+      {
+        "run": "train-resumed-v2",
+        "root_forwards": 4,
+        "backwards": 4,
+        "updates": 4,
+        "status": "complete invocation"
+      },
+      {
+        "run": "recovery-check-v1/isolated-training",
+        "root_forwards": 1,
+        "backwards": 1,
+        "updates": 1,
+        "status": "complete invocation"
+      },
+      {
+        "run": "cache-check-v2",
+        "root_forwards": 42,
+        "backwards": 0,
+        "updates": 0,
+        "status": "passed"
+      },
+      {
+        "run": "model-check-v1",
+        "root_forwards": 3,
+        "backwards": 4,
+        "updates": 0,
+        "status": "passed"
+      },
+      {
+        "run": "owner-check-v1",
+        "root_forwards": 4,
+        "backwards": 0,
+        "updates": 0,
+        "status": "passed"
+      },
+      {
+        "run": "generate-full-v1",
+        "root_forwards": 48,
+        "backwards": 0,
+        "updates": 0,
+        "generated_tokens_this_invocation": 48,
+        "processed_positions": 948,
+        "status": "superseded EOS policy"
+      },
+      {
+        "run": "generate-paused-v1",
+        "root_forwards": 4,
+        "backwards": 0,
+        "updates": 0,
+        "generated_tokens_this_invocation": 4,
+        "processed_positions": 154,
+        "status": "superseded EOS policy"
+      },
+      {
+        "run": "generate-full-v2",
+        "root_forwards": 44,
+        "backwards": 0,
+        "updates": 0,
+        "generated_tokens_this_invocation": 44,
+        "processed_positions": 944,
+        "status": "passed"
+      },
+      {
+        "run": "generate-paused-v2",
+        "root_forwards": 4,
+        "backwards": 0,
+        "updates": 0,
+        "generated_tokens_this_invocation": 4,
+        "processed_positions": 154,
+        "status": "passed"
+      },
+      {
+        "run": "generate-resumed-v2",
+        "root_forwards": 40,
+        "backwards": 0,
+        "updates": 0,
+        "generated_tokens_this_invocation": 40,
+        "processed_positions": 790,
+        "status": "passed"
+      },
+      {
+        "run": "recovery-check-v1/isolated-generation",
+        "root_forwards": 1,
+        "backwards": 0,
+        "updates": 0,
+        "generated_tokens_this_invocation": 1,
+        "processed_positions": 151,
+        "status": "passed"
+      },
+      {
+        "run": "portable-training",
+        "root_forwards": 1,
+        "backwards": 1,
+        "updates": 1,
+        "status": "passed"
+      },
+      {
+        "run": "portable-generation",
+        "root_forwards": 4,
+        "backwards": 0,
+        "updates": 0,
+        "generated_tokens_this_invocation": 4,
+        "processed_positions": 305,
+        "status": "passed"
+      }
+    ],
+    "totals_including_failed_and_superseded_runs": {
+      "root_forwards": 225,
+      "backwards": 21,
+      "updates": 17
+    },
+    "root_forwards_completed": 225,
+    "direct_expert_calls": 1,
+    "backward_total_includes_direct_expert_backward": true,
+    "longest_continuous_training_updates": 6,
+    "nested_expert_module_calls_not_added_as_root_forward": true,
+    "full_three_seed_training_executed": false,
+    "GPU_DDP_runs": 0
+  },
+  "final_generation_requests": 6,
+  "final_generation_tokens": 44,
+  "correct": 0,
+  "parseable": 0,
+  "training_recovery_full_payload_exact": true,
+  "generation_recovery_full_payload_exact": true,
+  "package_members": 62,
+  "package_bytes": 272337,
+  "portable_commands": 10,
+  "portable_expected_refusals": 1,
+  "same_byte_outputs": 11,
+  "source_identity": "d3c022e20d760a35b4f746cf19dd8373cecad92b82096657da7befdaa7f2d86d",
+  "formal_content": 316,
+  "navigation": 7,
+  "formal_integration": false,
+  "Lab145_implemented": true,
+  "DDP_expert_parallel_implemented": false,
+  "full_training_GPU_executed": false,
+  "old_cache_files_unchanged": 1420,
+  "formal_source_files_unchanged": 623,
+  "Lab144_files_unchanged": 136,
+  "upstream_downloads": 0,
+  "new_reading_credit": 0,
+  "new_dependencies": 0,
+  "new_agents": 0,
+  "generation_API_calls": 0,
+  "fees": 0,
+  "browser_preview": false,
+  "public_release": false,
+  "full_edition_complete": false,
+  "commands_before_finalization": [
+    {
+      "label": "cache-v1",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/check-cache.py",
+        "--out",
+        "labs/145-expert-cache/cache-check-v1"
+      ],
+      "exit_code": 1,
+      "seconds": 27.598193645477295,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\cache-v1.log"
+    },
+    {
+      "label": "cache-v2",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/check-cache.py",
+        "--out",
+        "labs/145-expert-cache/cache-check-v2"
+      ],
+      "exit_code": 0,
+      "seconds": 6.3382887840271,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\cache-v2.log"
+    },
+    {
+      "label": "check-data-v1",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/check-data.py",
+        "--data",
+        "labs/145-expert-cache/data-v1",
+        "--out",
+        "labs/145-expert-cache/data-check-v1"
+      ],
+      "exit_code": 0,
+      "seconds": 1.649357557296753,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\check-data-v1.log"
+    },
+    {
+      "label": "check-data-v2",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/check-data.py",
+        "--data",
+        "labs/145-expert-cache/data-v2",
+        "--out",
+        "labs/145-expert-cache/data-check-v2"
+      ],
+      "exit_code": 0,
+      "seconds": 1.844836711883545,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\check-data-v2.log"
+    },
+    {
+      "label": "data-v1",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/build-data.py",
+        "--out",
+        "labs/145-expert-cache/data-v1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.6179571151733398,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\data-v1.log"
+    },
+    {
+      "label": "data-v2",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/build-data.py",
+        "--out",
+        "labs/145-expert-cache/data-v2"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5680186748504639,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\data-v2.log"
+    },
+    {
+      "label": "drafts-v1",
+      "command": [
+        "node",
+        "research/expert-cache-lab-v1/check-docs.mjs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.4949526786804199,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\drafts-v1.log"
+    },
+    {
+      "label": "estimate-v1",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/estimate.py",
+        "--out",
+        "labs/145-expert-cache/estimate-v1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.13472414016723633,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\estimate-v1.log"
+    },
+    {
+      "label": "generate-full-v1",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/generate.py",
+        "--data",
+        "labs/145-expert-cache/data-v2",
+        "--checkpoint",
+        "labs/145-expert-cache/train-full-v2/checkpoint.pt",
+        "--out",
+        "labs/145-expert-cache/generate-full-v1"
+      ],
+      "exit_code": 0,
+      "seconds": 43.022135972976685,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\generate-full-v1.log"
+    },
+    {
+      "label": "generate-full-v2",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/generate.py",
+        "--data",
+        "labs/145-expert-cache/data-v2",
+        "--checkpoint",
+        "labs/145-expert-cache/train-full-v2/checkpoint.pt",
+        "--out",
+        "labs/145-expert-cache/generate-full-v2"
+      ],
+      "exit_code": 0,
+      "seconds": 4.439633131027222,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\generate-full-v2.log"
+    },
+    {
+      "label": "generate-paused-v1",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/generate.py",
+        "--data",
+        "labs/145-expert-cache/data-v2",
+        "--checkpoint",
+        "labs/145-expert-cache/train-full-v2/checkpoint.pt",
+        "--out",
+        "labs/145-expert-cache/generate-paused-v1",
+        "--stop-after",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 43.10841703414917,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\generate-paused-v1.log"
+    },
+    {
+      "label": "generate-paused-v2",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/generate.py",
+        "--data",
+        "labs/145-expert-cache/data-v2",
+        "--checkpoint",
+        "labs/145-expert-cache/train-full-v2/checkpoint.pt",
+        "--out",
+        "labs/145-expert-cache/generate-paused-v2",
+        "--stop-after",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 3.843952178955078,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\generate-paused-v2.log"
+    },
+    {
+      "label": "generate-resumed-v2",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/generate.py",
+        "--data",
+        "labs/145-expert-cache/data-v2",
+        "--checkpoint",
+        "labs/145-expert-cache/train-full-v2/checkpoint.pt",
+        "--out",
+        "labs/145-expert-cache/generate-resumed-v2",
+        "--resume",
+        "labs/145-expert-cache/generate-paused-v2/generation.pt"
+      ],
+      "exit_code": 0,
+      "seconds": 9.94302487373352,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\generate-resumed-v2.log"
+    },
+    {
+      "label": "model-check-v1",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/check-model.py",
+        "--out",
+        "labs/145-expert-cache/model-check-v1"
+      ],
+      "exit_code": 0,
+      "seconds": 15.191999673843384,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\model-check-v1.log"
+    },
+    {
+      "label": "owners-v1",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/check-owners.py",
+        "--out",
+        "labs/145-expert-cache/owner-check-v1"
+      ],
+      "exit_code": 0,
+      "seconds": 4.44827127456665,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\owners-v1.log"
+    },
+    {
+      "label": "package-v1",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "research/expert-cache-lab-v1/package.py"
+      ],
+      "exit_code": 0,
+      "seconds": 20.591639280319214,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\package-v1.log"
+    },
+    {
+      "label": "recovery-v1",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/check-recovery.py",
+        "--root",
+        "labs/145-expert-cache",
+        "--out",
+        "labs/145-expert-cache/recovery-check-v1"
+      ],
+      "exit_code": 0,
+      "seconds": 11.743643760681152,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\recovery-v1.log"
+    },
+    {
+      "label": "reference-v1",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/check-reference.py",
+        "--out",
+        "labs/145-expert-cache/reference-check-v1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.44600701332092285,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\reference-v1.log"
+    },
+    {
+      "label": "routing-v1",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/check-routing.py",
+        "--out",
+        "labs/145-expert-cache/routing-check-v1"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7915773391723633,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\routing-v1.log"
+    },
+    {
+      "label": "score-v2",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/evaluate.py",
+        "--data",
+        "labs/145-expert-cache/data-v2",
+        "--samples",
+        "labs/145-expert-cache/generate-full-v2/samples.json",
+        "--out",
+        "labs/145-expert-cache/score-v2"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5557653903961182,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\score-v2.log"
+    },
+    {
+      "label": "train-full-v1",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/train.py",
+        "--data",
+        "labs/145-expert-cache/data-v2",
+        "--out",
+        "labs/145-expert-cache/train-full-v1",
+        "--updates",
+        "6",
+        "--batch",
+        "2",
+        "--save-every",
+        "3"
+      ],
+      "exit_code": 1,
+      "seconds": 16.24431610107422,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\train-full-v1.log"
+    },
+    {
+      "label": "train-full-v2",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/train.py",
+        "--data",
+        "labs/145-expert-cache/data-v2",
+        "--out",
+        "labs/145-expert-cache/train-full-v2",
+        "--updates",
+        "6",
+        "--batch",
+        "2",
+        "--save-every",
+        "3"
+      ],
+      "exit_code": 0,
+      "seconds": 40.313406467437744,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\train-full-v2.log"
+    },
+    {
+      "label": "train-paused-v2",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/train.py",
+        "--data",
+        "labs/145-expert-cache/data-v2",
+        "--out",
+        "labs/145-expert-cache/train-paused-v2",
+        "--updates",
+        "6",
+        "--batch",
+        "2",
+        "--save-every",
+        "3",
+        "--stop-after",
+        "2"
+      ],
+      "exit_code": 0,
+      "seconds": 40.24420762062073,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\train-paused-v2.log"
+    },
+    {
+      "label": "train-resumed-v2",
+      "command": [
+        ".venv-resolution/Scripts/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "labs/145-expert-cache/train.py",
+        "--data",
+        "labs/145-expert-cache/data-v2",
+        "--out",
+        "labs/145-expert-cache/train-resumed-v2",
+        "--updates",
+        "6",
+        "--batch",
+        "2",
+        "--save-every",
+        "3",
+        "--resume",
+        "labs/145-expert-cache/train-paused-v2/checkpoint.pt"
+      ],
+      "exit_code": 0,
+      "seconds": 49.29069399833679,
+      "log": "D:\\零基础入门大模型\\research\\expert-cache-lab-v1\\train-resumed-v2.log"
+    }
+  ],
+  "next": "Large three formal pages,interactions,downloads andsite acceptance; rest of approved book unchanged"
+}

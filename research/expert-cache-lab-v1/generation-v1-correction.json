@@ -1,0 +1,9 @@
+{
+  "reason": "CPU float logits were a view; masking all markers also modified the source EOS value before restoration, unintentionally forbidding EOS.",
+  "repair": "Clone logits and mask only PAD/BOS/USER/ANSWER; EOS stays eligible. Preserve v1 source and actual outputs; final runs use v2.",
+  "old_full_forward_calls": 48,
+  "old_paused_forward_calls": 4,
+  "old_outputs_retained_not_final_acceptance": true,
+  "training_checkpoint_unchanged": true,
+  "old_generation_checkpoints_not_resumed_under_changed_policy": true
+}

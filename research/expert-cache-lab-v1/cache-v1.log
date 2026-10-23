@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\145-expert-cache\check-cache.py", line 31, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "D:\零基础入门大模型\labs\145-expert-cache\check-cache.py", line 30, in main
+    p=argparse.ArgumentParser();p.add_argument('--out',required=True);a=p.parse_args();out=new_dir(a.out);r=run(out);write_json(out/'results.json',r);print(r)
+                                                                                                            ~~~^^^^^
+  File "D:\零基础入门大模型\labs\145-expert-cache\check-cache.py", line 19, in run
+    altered=ids.clone();altered[:,-2:]=torch.tensor([[24,25],[26,27]]);future=m(altered,valid,keys)['logits'];attempts+=1;assert torch.equal(full[:,:-2],future[:,:-2]),'Future routing leakage'
+                                                                                                                                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Future routing leakage

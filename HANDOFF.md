@@ -1,6 +1,14 @@
 # 《零基础入门大模型》换机交接
 
 
+> **最新续作定位（Lab145便携实验完成，Large正式三页下一）**：2026-10-23，Goal active，父4795c6cc。512世界/3072题、550880参数原创因果MoE/ownerKV、训练6与2+4恢复/生成44token恢复、独立评分/资源/包外验证完成。详reading/expert-cache-lab-v1.md及expert-cache-lab-acceptance-v1.json。
+>
+> **实际验收**：5367批+1458因果路由、26坏checkpoint/12坏cache、真实答案文件读取封锁；6请求正确0/解析0。含失败与包外225根前向/21反向/17更新，最长连续6步。62成员272337B包外10命令（9成功+1预期覆盖拒绝）、11同字节、短训练payload精确；8节6题与9严格式。原bootstrap/舍入断言/标量哈希/EOS视图错误及v1产物保留。
+>
+> **下一与边界**：直接Large模型/带读/Lab145三正式页、交互/下载验收；其余家族/多模态/Datawhale/全书公开范围保留。单CPU/CUDA入口实现，三seed完整训练/多GPU仍完整扩展设计。正式316+7、1420旧缓存/623源锁/136Lab144不变。0GPU/API/权重/依赖/代理/费用/新增上游通读；旧B试听仅原素材，受阻目录不触碰，无浏览器/预览，持续私有备份，未公开/complete。
+>
+
+
 > **最新续作定位（Large采用源码与CPU合同完成，Lab145直接下一）**：2026-10-23，Goal active，父dd6cb23e。modeling累计1715/本批补1114、train381、tokenizer343及采用文档已读，6份HF代码AST去重/四字典同字节。详reading/hunyuan-large-code-v1.md与hunyuan-large-code-acceptance-v1.json。
 >
 > **实际检查**：138080参数随机小模型；全批含失败31根前向尝试/29完成、1backward+1aux梯度调用、0更新，另3gate/1MoE。最终8模型+1key_norm+5分词组通过。两路径缓存恢复精确，逐步后仍逐层storage；SDPA回退漏KV实报并单列修补；均衡aux未接CE、Top1权重/RNG/padding工作量已核。字典128166有效ID，模板/分隔符错mask和零目标已复现。
