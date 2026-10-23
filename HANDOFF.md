@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Hy3原文与协议首批完成）**：2026-10-24，Goal active，父4d755137。preview/正式中英卡、两官方文章文本、四配置与采用模板、RL中文指南和10图已按范围读；两候选8节6题、Lab148完整8节设计已成。详reading/hunyuan-hy3-primary-v1.md及hunyuan-hy3-primary-acceptance-v1.json，尚无Lab148实现/正式集成。
+>
+> **检查与发现**：192模板160成功32预期拒绝+9边界；20/30/40表行与96资源情形，7严格式。显式Q8192/H4096、Dense13312/专家1536、192选8+共享、80GiB条件主KV；effort拒绝/保留规则和token拼写变化。评测集合/模式/脚手架及std/variance差异保留；RL图不是本批实测。
+>
+> **直接下一与保留**：按hunyuan-hy3-primary-v1/adoption-next.md核完整采用源码、分词/MTP/缓存/必要CPU合同→Lab148→正式页；HY2原文仍受验证、Hy4只有架构局部，余家族/多模态/Datawhale/整书继续。1944缓存/65历史源/72Lab145/99Lab146/105Lab147/136正式源/十旧候选锁/14本地张量不变；新253缓存含派生输出，正式327+7。0神经/训练/GPU/生成API/依赖/代理/费用/新增论文或Datawhale信用，无browser/preview；旧B/旧审阅不扩，持续私有备份，未公开/complete。
+>
+
+
 > **最新续作定位（TurboS/T1/Lab147四正式页本批完成）**：2026-10-24，Goal active，父e5b3333d。models/hunyuan-turbos、models/hunyuan-t1、papers/hunyuan-turbos、labs/state-budget，两交互/119资源本地验收；正式327内容+7导航（180课程/40模型/48带读/58实验/1资源）。详reading/hunyuan-turbos-formal-v1.md及hunyuan-turbos-formal-acceptance-v1.json。
 >
 > **验证**：349测试/一构建、81状态恢复+160配置/2919协议前缀DOM、32明暗布局/8大字号、24答案/6公式、五搜索[1, 1, 1, 1, 1]/12互链/5复制/四篇收藏与刷新恢复；1357链接/453路径，106成员1169808B下载同原包。38PNG实看17；原6步训练18请求0正确0解析如实保留，无本批神经运行。

@@ -1,5 +1,8 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-24续更：Hy3预览/正式原文、模板有限检查及两候选/Lab148完整设计已成，正式327+7未变。下一采用源码/CPU合同与Lab148实现，HY2缺口、Hy4和其他既定家族/多模态/Datawhale/整书继续；见reading/hunyuan-hy3-primary-v1.md。Goal active，持续私有备份。
+
+
 > 2026-10-24续更：TurboS/T1/带读/Lab147四正式页与两交互/119资源本地验收，正式327+7，349测试/一构建。下一混元后续语言与多模态及原家族/Datawhale/整书范围不缩，HY2原文仍缺；详reading/hunyuan-turbos-formal-v1.md。Goal active、持续私有备份、未公开。
 
 
