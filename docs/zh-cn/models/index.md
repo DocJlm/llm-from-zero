@@ -61,4 +61,6 @@ outline: false
 
 [MiniMax Speech](./minimax-speech)从参考声音和目标内容的隔离，讲到可学习条件、潜在密度和评测取舍。
 
+[混元Large](/zh-cn/models/hunyuan-large)把总参数、路由容量和跨层缓存分别算清，再核对公开源码实际怎样保存历史。
+
 <ContentDirectory kind="model" />

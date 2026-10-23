@@ -328,6 +328,8 @@ $$
 
 进一步看[MSA带读](/zh-cn/papers/minimax-msa)与[Lab140](/zh-cn/labs/sparse-blocks)：选历史块之前也要遮住未来，当前块仍须遵守token级因果性。
 
+[Lab145缓存实验](/zh-cn/labs/expert-cache#cache-contract)继续检查注意力之外的路由是否也保持因果性；[Large带读](/zh-cn/papers/hunyuan-large#source-and-storage)区分KV来源、变换与实际存储。
+
 ## 练习
 
 ### 1. Q、K、V分别有多大？

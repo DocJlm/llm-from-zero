@@ -5876,6 +5876,56 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/126-glm-blank-infilling/README.md"
   },
   {
+    "id": "model-hunyuan-large",
+    "title": "Hunyuan-Large：只调用一个专家，为什么还要装下全部专家",
+    "description": "把专家容量、跨层历史、实际存储和优化器损失接起来，区分报告、固定源码与原创实验。",
+    "kind": "model",
+    "part": "稀疏专家与长上下文",
+    "order": 140,
+    "sourceChecked": "2026-10-23",
+    "prerequisites": [
+      {
+        "id": "course-mixture-of-experts",
+        "title": "MoE路由、容量与参数账",
+        "link": "/zh-cn/course/09-modern-architectures/mixture-of-experts"
+      },
+      {
+        "id": "course-causal-attention",
+        "title": "因果注意力与不能偷看的位置",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "lab-expert-cache",
+      "paper-hunyuan-large",
+      "course-scaling-laws"
+    ],
+    "sources": [
+      {
+        "title": "Hunyuan-Large技术报告v3",
+        "url": "https://arxiv.org/abs/2411.02265v3",
+        "version": "固定2024报告v3；18页文本/10原页已核，4图6表3原式；不代表后续型号"
+      },
+      {
+        "title": "固定官方发布源码",
+        "url": "https://github.com/Tencent-Hunyuan/Tencent-Hunyuan-Large/tree/cdc37358aa7ce74f4883ae639726804a63ea99f6",
+        "version": "modeling1715行、train381行、tokenizer343行及采用配置；Flash仅静态阅读，非全部仓库"
+      },
+      {
+        "title": "固定Hugging Face发布版本",
+        "url": "https://huggingface.co/tencent/Tencent-Hunyuan-Large/tree/023bb217c7f4fdfabd7308a344994b0e9ac7359c",
+        "version": "预训练/指令配置、四字典去重与六份HF代码AST映射；未下载权重"
+      }
+    ],
+    "family": "Hunyuan",
+    "versions": [
+      "Hunyuan-Large 2024"
+    ],
+    "navTitle": "混元Large专家与缓存",
+    "slug": "models/hunyuan-large",
+    "link": "/zh-cn/models/hunyuan-large"
+  },
+  {
     "id": "paper-minimax01",
     "title": "带读MiniMax‑01：长窗口为什么还会找错答案",
     "description": "用可手算状态与信息丢失反例阅读MiniMax‑01，保留缩放、数据和长上下文评测的条件。",
@@ -6417,6 +6467,53 @@
     "slug": "labs/bebop-rejection",
     "link": "/zh-cn/labs/bebop-rejection",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/132-bebop-rejection/README.md"
+  },
+  {
+    "id": "paper-hunyuan-large",
+    "title": "带读Hunyuan-Large：同一个“共享”，为什么算出不同的内存",
+    "description": "把专家容量、跨层历史、实际存储和优化器损失接起来，区分报告、固定源码与原创实验。",
+    "kind": "paper",
+    "part": "架构与系统",
+    "order": 146,
+    "sourceChecked": "2026-10-23",
+    "prerequisites": [
+      {
+        "id": "course-mixture-of-experts",
+        "title": "MoE路由、容量与参数账",
+        "link": "/zh-cn/course/09-modern-architectures/mixture-of-experts"
+      },
+      {
+        "id": "course-causal-attention",
+        "title": "因果注意力与不能偷看的位置",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "lab-expert-cache",
+      "model-hunyuan-large",
+      "course-scaling-laws"
+    ],
+    "sources": [
+      {
+        "title": "Hunyuan-Large技术报告v3",
+        "url": "https://arxiv.org/abs/2411.02265v3",
+        "version": "固定2024报告v3；18页文本/10原页已核，4图6表3原式；不代表后续型号"
+      },
+      {
+        "title": "固定官方发布源码",
+        "url": "https://github.com/Tencent-Hunyuan/Tencent-Hunyuan-Large/tree/cdc37358aa7ce74f4883ae639726804a63ea99f6",
+        "version": "modeling1715行、train381行、tokenizer343行及采用配置；Flash仅静态阅读，非全部仓库"
+      },
+      {
+        "title": "固定Hugging Face发布版本",
+        "url": "https://huggingface.co/tencent/Tencent-Hunyuan-Large/tree/023bb217c7f4fdfabd7308a344994b0e9ac7359c",
+        "version": "预训练/指令配置、四字典去重与六份HF代码AST映射；未下载权重"
+      }
+    ],
+    "originalTitle": "Hunyuan-Large: An Open-Source MoE Model with 52 Billion Activated Parameters by Tencent",
+    "originalUrl": "https://arxiv.org/abs/2411.02265v3",
+    "slug": "papers/hunyuan-large",
+    "link": "/zh-cn/papers/hunyuan-large"
   },
   {
     "id": "lab-index-pool",
@@ -7042,6 +7139,60 @@
     "slug": "labs/proof-population",
     "link": "/zh-cn/labs/proof-population",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/144-proof-population/README.md"
+  },
+  {
+    "id": "lab-expert-cache",
+    "title": "Lab145：专家排满之后，历史只存一份",
+    "description": "从原创档案世界检查因果路由、共享缓存、辅助损失、训练恢复与独立评分。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 159,
+    "sourceChecked": "2026-10-23",
+    "prerequisites": [
+      {
+        "id": "course-mixture-of-experts",
+        "title": "MoE路由、容量与参数账",
+        "link": "/zh-cn/course/09-modern-architectures/mixture-of-experts"
+      },
+      {
+        "id": "course-causal-attention",
+        "title": "因果注意力与不能偷看的位置",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "model-hunyuan-large",
+      "paper-hunyuan-large",
+      "course-mixture-of-experts",
+      "course-causal-attention"
+    ],
+    "sources": [
+      {
+        "title": "Hunyuan-Large技术报告v3",
+        "url": "https://arxiv.org/abs/2411.02265v3",
+        "version": "固定2024报告v3；18页文本/10原页已核，4图6表3原式；不代表后续型号"
+      },
+      {
+        "title": "固定官方发布源码",
+        "url": "https://github.com/Tencent-Hunyuan/Tencent-Hunyuan-Large/tree/cdc37358aa7ce74f4883ae639726804a63ea99f6",
+        "version": "modeling1715行、train381行、tokenizer343行及采用配置；Flash仅静态阅读，非全部仓库"
+      },
+      {
+        "title": "固定Hugging Face发布版本",
+        "url": "https://huggingface.co/tencent/Tencent-Hunyuan-Large/tree/023bb217c7f4fdfabd7308a344994b0e9ac7359c",
+        "version": "预训练/指令配置、四字典去重与六份HF代码AST映射；未下载权重"
+      }
+    ],
+    "code": "labs/145-expert-cache/README.md",
+    "hardware": "标准库CPU；可选PyTorch单进程CPU/CUDA；完整2/4/8GPU扩展设计",
+    "goals": [
+      "区分整批回收与自回归的因果容量",
+      "验证来源共享是否对应物理存储共享",
+      "核对真实梯度、断点恢复、数据隔离和评分分母"
+    ],
+    "slug": "labs/expert-cache",
+    "link": "/zh-cn/labs/expert-cache",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/145-expert-cache/README.md"
   },
   {
     "id": "course-files-paths-terminal",

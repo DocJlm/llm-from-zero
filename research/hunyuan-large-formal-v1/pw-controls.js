@@ -1,0 +1,15 @@
+async page => {
+ const reference=await page.evaluate(async()=>await (await fetch('/llm-from-zero/labs/145-expert-cache/interactive-reference-v1.json')).json())
+ const result=await page.evaluate(async reference=>{
+  const route=document.querySelector('[data-expert-capacity]'),kv=document.querySelector('[data-kv-storage]'),tick=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+  const set=(root,values)=>{for(const [key,value]of Object.entries(values)){const e=root.querySelector('[data-control="'+key+'"]');if(!e)throw Error('Missing '+key);e.value=String(value);e.dispatchEvent(new Event('change',{bubbles:true}))}}
+  for(const row of reference.routing){set(route,row.input);await tick();const chosen=[...route.querySelectorAll('[data-token]')].map(x=>Number(x.dataset.chosen)),loads=[...route.querySelectorAll('[data-load]')].map(x=>Number(x.textContent));if(JSON.stringify(chosen)!==JSON.stringify(row.chosen)||JSON.stringify(loads)!==JSON.stringify(row.loads))throw Error('Route trace '+JSON.stringify(row.input));for(const key of ['accepted','dropped','reassigned','sharedRows','prefixChanges'])if(Number(route.querySelector('[data-value="'+key+'"]').textContent)!==row[key])throw Error('Route output '+key)}
+  for(const row of reference.kv){set(kv,{preset:row.input.preset});await tick();set(kv,row.input);await tick();for(const key of ['selectedBytes','mhaBytes','layerBytes','groupBytes']){const value=kv.querySelector('[data-value="'+key+'"]').dataset.number;if(value!==(row[key]===null?'unknown':String(row[key])))throw Error('KV '+key+JSON.stringify(row.input))}if(Number(kv.querySelector('[data-value="groups"]').textContent)!==row.groups)throw Error('Groups')}
+  const ids=[...document.querySelectorAll('[data-expert-capacity] [id],[data-kv-storage] [id]')].map(e=>e.id);if(new Set(ids).size!==ids.length)throw Error('Duplicate IDs');for(const label of document.querySelectorAll('.branch-controls label'))if(!document.getElementById(label.htmlFor))throw Error('Missing label target')
+  return {routing_states:reference.routing.length,kv_states:reference.kv.length,unique_ids:ids.length,labels_valid:true}
+ },reference)
+ await page.getByRole('button',{name:'恢复逐个回收',exact:true}).click();await page.getByRole('button',{name:'恢复四层教学形状',exact:true}).click()
+ const control=page.getByRole('combobox',{name:'每位专家容量',exact:true});await control.focus();await control.press('Home');await control.press('ArrowDown');await page.waitForFunction(()=>document.querySelector('[data-expert-capacity] [data-control="capacity"]').value==='1')
+ await page.getByRole('button',{name:'恢复逐个回收',exact:true}).click();await page.getByRole('button',{name:'查看400、40、20GiB的条件',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-kv-storage] [data-value="selectedBytes"]').dataset.number===String(20*2**30));await page.getByRole('button',{name:'恢复四层教学形状',exact:true}).click()
+ return {passed:true,...result,keyboard_select:true,large_preset_button:true,errors:page.__hunyuanAudit.errors}
+}

@@ -1,0 +1,12 @@
+### Result
+{"passed":true,"filename":"expert-cache-v1.zip","path":"output/playwright/hunyuan-large-formal/expert-cache-download-v1.zip","url":"http://127.0.0.1:4206/llm-from-zero/labs/145-expert-cache/expert-cache-v1.zip"}
+### Ran Playwright code
+```js
+await (async page => {
+ const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'下载完整实验包',exact:true}).click()]);const saved='output/playwright/hunyuan-large-formal/expert-cache-download-v1.zip';await download.saveAs(saved);const error=await download.failure();if(error)throw Error(error);return {passed:true,filename:download.suggestedFilename(),path:saved,url:download.url()}
+}
+)(page);
+```
+### Events
+- Downloading file expert-cache-v1.zip ...
+- Downloaded file expert-cache-v1.zip to ".playwright-cli\expert-cache-v1.zip"

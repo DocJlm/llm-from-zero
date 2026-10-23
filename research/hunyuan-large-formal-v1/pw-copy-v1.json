@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "copies": [
+    {
+      "index": 0,
+      "length": 240,
+      "text": "python -B build-data.py --out my-data\r\npython -B check-data.py --data my-data --out my-data-check\r\npython -B check-routing.py --out my-routing-check\r\npython -B check-reference.py --out my-reference-check\r\npython -B estimate.py --out my-estimate"
+    },
+    {
+      "index": 1,
+      "length": 91,
+      "text": "python -B check-cache.py --out my-cache-check\r\npython -B check-model.py --out my-model-check"
+    },
+    {
+      "index": 2,
+      "length": 307,
+      "text": "python -B train.py --data my-data --updates 6 --batch 2 --save-every 3 --out my-full\r\npython -B train.py --data my-data --updates 6 --batch 2 --save-every 3 --stop-after 2 --out my-paused\r\npython -B train.py --data my-data --updates 6 --batch 2 --save-every 3 --resume my-paused/checkpoint.pt --out my-resumed"
+    },
+    {
+      "index": 3,
+      "length": 415,
+      "text": "python -B generate.py --data my-data --checkpoint my-full/checkpoint.pt --out my-generated\r\npython -B generate.py --data my-data --checkpoint my-full/checkpoint.pt --stop-after 4 --out my-gen-paused\r\npython -B generate.py --data my-data --checkpoint my-full/checkpoint.pt --resume my-gen-paused/generation.pt --out my-gen-resumed\r\npython -B evaluate.py --data my-data --samples my-generated/samples.json --out my-score"
+    },
+    {
+      "index": 4,
+      "length": 98,
+      "text": "python -B evaluate.py --data data-v2 --samples generate-full-v2/samples.json --out my-frozen-score"
+    }
+  ]
+}

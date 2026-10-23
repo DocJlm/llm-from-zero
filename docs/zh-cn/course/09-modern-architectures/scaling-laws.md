@@ -383,6 +383,8 @@ python -X utf8 labs/41-architecture-scaling/verify_saved.py labs/41-architecture
 
 检查时先看单位：把50当成50个参数，而不是50M，会把结果改变很多；再看是否把唯一$U$错当总呈现$D$；最后看损失类型，不要把`surface`中的函数值叫作模型训练NLL。源码SHA不符时，校验器会要求先核查新旧实现；不要直接删掉检查来制造“复现成功”。
 
+[混元Large专题](/zh-cn/models/hunyuan-large)追踪10M至1B小模型的规模拟合为何仍是对52B激活参数的外推，并保留数据与工程取舍。
+
 ## 练习：读数之前先读条件
 
 ### 1. 固定预算的一条曲线

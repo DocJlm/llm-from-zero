@@ -348,6 +348,8 @@ python -X utf8 labs/49-moe-mtp/verify_saved.py
 
 如果结果不对，先看形状和行号。常见错误包括收回时覆盖而非相加；把未选专家 FFN 和 router 的梯度混为一谈；把 padding 算进负载；队伍编号从 1 开始却仍用 `<C`；或者在差分时刚好跨过 TopK 边界。完整程序会检查有限数、维度、合法 $k$ 与容量条件。
 
+[混元Large专题](/zh-cn/models/hunyuan-large#capacity-order)进一步区分报告回收、发布容量和自回归分配顺序；[Lab145](/zh-cn/labs/expert-cache)可运行完整缩小实验。
+
 ## 练习
 
 ### 1. 一层 MoE 到底有多少参数

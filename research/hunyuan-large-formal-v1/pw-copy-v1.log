@@ -1,0 +1,11 @@
+### Result
+{"passed":true,"copies":[{"index":0,"length":240,"text":"python -B build-data.py --out my-data\r\npython -B check-data.py --data my-data --out my-data-check\r\npython -B check-routing.py --out my-routing-check\r\npython -B check-reference.py --out my-reference-check\r\npython -B estimate.py --out my-estimate"},{"index":1,"length":91,"text":"python -B check-cache.py --out my-cache-check\r\npython -B check-model.py --out my-model-check"},{"index":2,"length":307,"text":"python -B train.py --data my-data --updates 6 --batch 2 --save-every 3 --out my-full\r\npython -B train.py --data my-data --updates 6 --batch 2 --save-every 3 --stop-after 2 --out my-paused\r\npython -B train.py --data my-data --updates 6 --batch 2 --save-every 3 --resume my-paused/checkpoint.pt --out my-resumed"},{"index":3,"length":415,"text":"python -B generate.py --data my-data --checkpoint my-full/checkpoint.pt --out my-generated\r\npython -B generate.py --data my-data --checkpoint my-full/checkpoint.pt --stop-after 4 --out my-gen-paused\r\npython -B generate.py --data my-data --checkpoint my-full/checkpoint.pt --resume my-gen-paused/generation.pt --out my-gen-resumed\r\npython -B evaluate.py --data my-data --samples my-generated/samples.json --out my-score"},{"index":4,"length":98,"text":"python -B evaluate.py --data data-v2 --samples generate-full-v2/samples.json --out my-frozen-score"}]}
+### Ran Playwright code
+```js
+await (async page => {
+ const buttons=page.locator('.vp-doc div[class*="language-"] button.copy');const count=await buttons.count();if(count<5)throw Error('Missing code blocks');await page.context().grantPermissions(['clipboard-read','clipboard-write']);const copies=[]
+ for(let i=0;i<5;i++){const b=buttons.nth(i);await b.scrollIntoViewIfNeeded();const expected=await b.locator('..').locator('code').innerText();await b.click({force:true});await page.waitForFunction(text=>navigator.clipboard.readText().then(value=>value.trim()===text.trim()),expected);copies.push({index:i,length:expected.length,text:await page.evaluate(()=>navigator.clipboard.readText())})}
+ return {passed:true,copies}
+}
+)(page);
+```

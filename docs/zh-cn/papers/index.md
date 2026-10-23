@@ -41,4 +41,6 @@ outline: false
 
 [MaxProof带读](./maxproof)从共同盲点和局部修补，追到候选池、比较括号与最终选择。
 
+[Hunyuan-Large带读](/zh-cn/papers/hunyuan-large)沿来源、归一化、存储和损失的调用链，检查报告与发布实现各自支持什么结论。
+
 <ContentDirectory kind="paper" />

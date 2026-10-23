@@ -77,4 +77,6 @@ outline: false
 
 [Lab144：证明候选与独立检查](./proof-population)记录每步证书、裁判分数、真实token预算、恢复与回放。
 
+[Lab145：专家路由与共享缓存](/zh-cn/labs/expert-cache)用原创档案世界核容量、因果性、训练/生成恢复和独立评分。
+
 <ContentDirectory kind="lab" />

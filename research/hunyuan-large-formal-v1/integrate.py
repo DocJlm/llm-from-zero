@@ -1,0 +1,65 @@
+from pathlib import Path
+import json,re,hashlib,zipfile,shutil
+R=Path(__file__).resolve().parents[2];D=Path(__file__).resolve().parent;L=R/'labs/145-expert-cache';A=R/'docs/public/labs/145-expert-cache';A.mkdir(parents=True,exist_ok=False)
+def read(p):return json.loads(p.read_bytes())
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def write(p,s):
+ with p.open('x',encoding='utf8',newline='\n') as f:f.write(s)
+def record(p):return {'path':p.relative_to(R).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p)}
+def once(s,old,new):assert s.count(old)==1,(old,s.count(old));return s.replace(old,new,1)
+pack=read(R/'research/expert-cache-lab-v1/package-manifest.json');archive=R/pack['zip_path'];assert sha(archive)==pack['zip_sha256'];mapping={}
+with zipfile.ZipFile(archive) as z:
+ assert len(z.namelist())==62
+ for name in z.namelist():
+  assert name.startswith('145-expert-cache/');relative=name.removeprefix('145-expert-cache/');assert relative and '..' not in Path(relative).parts
+  data=z.read(name);dest=relative+'.txt' if Path(relative).suffix in ['.py','.md','.jsonl'] else relative;target=A/dest;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data);mapping[name]=dest
+ for row in pack['files']:assert hashlib.sha256(z.read('145-expert-cache/'+row['path'])).hexdigest()==row['sha256']==sha(L/row['path'])
+shutil.copyfile(archive,A/'expert-cache-v1.zip');shutil.copyfile(D/'arithmetic-reference.json',A/'interactive-reference-v1.json');shutil.copyfile(R/'docs/.vitepress/theme/utils/expert-cache.mjs',A/'interactive-calculation.mjs.txt')
+portable=read(R/'research/expert-cache-lab-v1/portability-check.json');execution=read(R/'research/expert-cache-lab-v1/execution-summary.json')
+summary={'scope':'Bounded original CPU checks, not complete training or Hunyuan capability','parameter_count':550880,'longest_training_updates':6,'final_requests':6,'final_output_tokens':44,'correct':0,'parseable':0,'training_payload_exact':True,'generation_payload_exact':True,'totals_including_failures':execution['totals_including_failed_and_superseded_runs'],'portable_commands':[{'label':x['label'],'exit_code':x['exit_code'],'expected':x['expected'],'neural_imports_blocked':x['neural_imports_blocked']} for x in portable['commands']],'same_byte_outputs':len(portable['same_byte_outputs']),'portable_training_payload_exact':True,'GPU_executed':False,'source_record_sha256':sha(R/'research/expert-cache-lab-v1/portability-check.json')}
+write(A/'execution-summary-v1.json',json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
+code=read(R/'research/hunyuan-code-v1/model-check-v2.json');code_summary={'scope':'Selected fixed-source CPU diagnostics; not original full dependency environment or pretrained weights','github_commit':'cdc37358aa7ce74f4883ae639726804a63ea99f6','hf_commit':'023bb217c7f4fdfabd7308a344994b0e9ac7359c','original_cache_error':'AttributeError: get_usable_length missing in installed DynamicCache','diagnostic_compatibility':code['compatibility'],'code_record_sha256':sha(R/'research/hunyuan-code-v1/model-check-v2.json'),'key_norm_record_sha256':sha(R/'research/hunyuan-code-v1/keynorm-check.json'),'tokenizer_record_sha256':sha(R/'research/hunyuan-code-v1/tokenizer-check-v2.json'),'reported_storage':{'prefill3_tensor_bytes':1536,'prefill3_unique_storage_bytes':1152,'length6_tensor_bytes':3072,'length6_unique_storage_bytes':3072},'source_weights_loaded':False,'diagnostic_parameters':138080,'SDPA_output_attentions_original_missing_kv_states':True,'SDPA_fix_scope':'Explicitly pass kv_states in diagnostic fallback; original failure preserved','aux_in_final_CE_loss':False,'vocab_ordinary':127957,'vocab_special':209,'vocab_total':128166,'learning_rate_ratio_direction_resolved':False}
+write(A/'upstream-code-checks-v1.json',json.dumps(code_summary,ensure_ascii=False,indent=2)+'\n');write(A/'asset-map-v1.json',json.dumps(mapping,ensure_ascii=False,indent=2)+'\n')
+write(A/'SHA256SUMS.txt',''.join(sha(p)+'  '+p.relative_to(A).as_posix()+'\n' for p in sorted(A.rglob('*')) if p.is_file()))
+write(D/'published-assets.json',json.dumps([record(p) for p in sorted(A.rglob('*')) if p.is_file()],ensure_ascii=False,indent=2)+'\n');write(D/'asset-mapping.json',json.dumps(mapping,ensure_ascii=False,indent=2)+'\n')
+sources=[{'title':'Hunyuan-Large技术报告v3','url':'https://arxiv.org/abs/2411.02265v3','version':'固定2024报告v3；18页文本/10原页已核，4图6表3原式；不代表后续型号'}, {'title':'固定官方发布源码','url':'https://github.com/Tencent-Hunyuan/Tencent-Hunyuan-Large/tree/cdc37358aa7ce74f4883ae639726804a63ea99f6','version':'modeling1715行、train381行、tokenizer343行及采用配置；Flash仅静态阅读，非全部仓库'}, {'title':'固定Hugging Face发布版本','url':'https://huggingface.co/tencent/Tencent-Hunyuan-Large/tree/023bb217c7f4fdfabd7308a344994b0e9ac7359c','version':'预训练/指令配置、四字典去重与六份HF代码AST映射；未下载权重'}]
+# Use the authoritative cached metadata for the repository identifier, not a guessed model path.
+intake=read(R/'research/manifests/hunyuan-code-v1.json');hf_urls=[x.get('url','') for x in intake['sources'] if 'huggingface.co/' in x.get('url','')];assert hf_urls
+hf_base=hf_urls[0].split('/resolve/')[0];assert '/resolve/' in hf_urls[0];sources[2]['url']=hf_base+'/tree/023bb217c7f4fdfabd7308a344994b0e9ac7359c'
+prereq=[{'id':'course-mixture-of-experts','title':'MoE路由、容量与参数账','link':'/zh-cn/course/09-modern-architectures/mixture-of-experts'},{'id':'course-causal-attention','title':'因果注意力与不能偷看的位置','link':'/zh-cn/course/06-transformer/causal-attention'}]
+for kind,slug,candidate,order in [('model','models/hunyuan-large','model-candidate.md',140),('paper','papers/hunyuan-large','paper-candidate.md',146)]:
+ body=(R/'research/expert-cache-lab-v1'/candidate).read_text(encoding='utf8');body=re.sub(r'\n> [^\n]+\n','\n',body,count=1)
+ body=body.replace('精确commit、读取行号和原页校验值见本批研究清单。','采用版本列在本页来源中；[固定源码核查摘要](/labs/145-expert-cache/upstream-code-checks-v1.json)与[Lab145实验](/zh-cn/labs/expert-cache)可分别核对。').replace('固定版本、补读范围、原失败及诊断结果见本批研究记录。','采用版本列在本页来源中，另见[固定源码核查摘要](/labs/145-expert-cache/upstream-code-checks-v1.json)和[Lab145](/zh-cn/labs/expert-cache)。')
+ body=body.replace('完整CPU至8GPU方案与已实现单进程范围分别见`labs/145-expert-cache/README.md`和`training-design.md`；三seed完整训练和DDP仍是扩展设计。','完整CPU至8GPU方案与单进程实现见[Lab145](/zh-cn/labs/expert-cache#full-design)；三seed完整训练和DDP仍是扩展设计。')
+ title=body.splitlines()[0][2:];meta={'id':kind+'-hunyuan-large','title':title,'description':'把专家容量、跨层历史、实际存储和优化器损失接起来，区分报告、固定源码与原创实验。','kind':kind,'part':'稀疏专家与长上下文' if kind=='model' else '架构与系统','order':order,'sourceChecked':'2026-10-23','prerequisites':prereq,'related':['lab-expert-cache',('paper' if kind=='model' else 'model')+'-hunyuan-large','course-scaling-laws'],'sources':sources}
+ if kind=='model':meta.update(family='Hunyuan',versions=['Hunyuan-Large 2024'],navTitle='混元Large专家与缓存')
+ else:meta.update(originalTitle='Hunyuan-Large: An Open-Source MoE Model with 52 Billion Activated Parameters by Tencent',originalUrl=sources[0]['url'])
+ if kind=='model':
+  body=once(body,'## 3. 第一名专家满了，剩下的词元怎么办','## 3. 第一名专家满了，剩下的词元怎么办 {#capacity-order}')
+  body=once(body,'## 4. 两层共用历史，省的是哪一份存储','先试一个调度算例：只改后四个偏好，观察前四个的去向。它比较分配顺序，回收时用可复算的空槽轮选；报告的随机回收与Lab145固定种子抽取另有明确规则。\n\n<ExpertCapacityLab />\n\n## 4. 两层共用历史，省的是哪一份存储 {#kv-storage}')
+  body=once(body,'## 5. 专家的学习率，为什么不能照抄一个0.31','切换归一化和存储方式，再比较两个百分比各自用了哪个基线：\n\n<KVStorageLab />\n\n## 5. 专家的学习率，为什么不能照抄一个0.31 {#learning-rate-direction}')
+  body=once(body,'普通与SDPA在该小配置均如此，不能外推为所有GPU后端的结果。','普通与SDPA在该小配置均如此，不能外推为所有GPU后端的结果。这里先保留原缓存API不兼容的失败，后续诊断只绑定已核的Transformers4.41.2 Cache类，其他工具仍为4.57.3，未称完整旧依赖环境复现。')
+  intro='先读[MoE主线](/zh-cn/course/09-modern-architectures/mixture-of-experts)和[因果注意力](/zh-cn/course/06-transformer/causal-attention)。本页范围是2024年的Large，后续型号分别研究；继续深挖可看[原文带读](/zh-cn/papers/hunyuan-large)与[Lab145](/zh-cn/labs/expert-cache)。\n\n'
+ else:
+  body=once(body,'## 3. 从原始投影走到实际缓存','## 3. 从原始投影走到实际缓存 {#source-and-storage}')
+  body=once(body,'这个实验用FP32、2个KV头、8维头；没有加载Large权重。','这个实验用FP32、2个KV头、8维头；没有加载Large权重。原缓存API失败后，诊断只绑定已核的Transformers4.41.2 Cache类，仍配合4.57.3其他工具，因此不是完整旧依赖环境复现。')
+  body=once(body,'## 4. 看见回收代码，不等于训练用了回收','下面把来源组、归一化与保存方式分别改变，检查算式何时能解释实际存储。\n\n<KVStorageLab />\n\n## 4. 看见回收代码，不等于训练用了回收 {#routing-order}')
+  body=once(body,'## 5. 0.31需要分清谁除以谁','在缩小自回归实验里，还应检查未来词元会不会改变前方分配。整批预留偏好与逐个到达是两个合同；下方用确定轮选观察这一差别，不假装运行了报告中的随机训练过程。\n\n<ExpertCapacityLab />\n\n## 5. 0.31需要分清谁除以谁 {#learning-rate-ratio}')
+  intro='可先读[混元Large专题](/zh-cn/models/hunyuan-large)，再沿报告表2、图2和学习率公式读到固定源码。亲手检查数据、缓存和恢复见[Lab145](/zh-cn/labs/expert-cache)。\n\n'
+ body=body.replace(body.splitlines()[0]+'\n',body.splitlines()[0]+'\n\n'+intro,1);write(R/('docs/zh-cn/'+slug+'.md'),'---\n'+json.dumps(meta,ensure_ascii=False,indent=2)+'\n---\n\n'+body)
+body=(L/'README.md').read_text(encoding='utf8');body=body.replace('[SOURCES.md](SOURCES.md)','[来源与原创改动](/labs/145-expert-cache/SOURCES.md.txt)').replace('[training-design.md](training-design.md)','[完整实验设计](#full-design)')
+body=once(body,'## 1. 用一个档案问题看两种开销','## 1. 用一个档案问题看两种开销 {#download-and-start}')
+body=once(body,'只有 Python 标准库也能生成数据','先读[混元Large专题](/zh-cn/models/hunyuan-large)和[原文带读](/zh-cn/papers/hunyuan-large)。[下载完整实验包](/labs/145-expert-cache/expert-cache-v1.zip)，解压进入`145-expert-cache`目录。也可先看[原始讲解](/labs/145-expert-cache/README.md.txt)、[逐文件SHA](/labs/145-expert-cache/SHA256SUMS.txt)、[代码](/labs/145-expert-cache/model.py.txt)与[冻结成绩](/labs/145-expert-cache/score-v2/results.json)。包内已有结果作为对照，示例命令统一写入新名称。\n\n只有 Python 标准库也能生成数据')
+body=once(body,'## 4. 共享历史需要共享哪些运算','下面用一个窗口内的8个词元观察顺序。空槽轮选只是交互算例，训练代码的随机键规则见包内`routing.py`。\n\n<ExpertCapacityLab />\n\n## 4. 共享历史需要共享哪些运算 {#cache-contract}')
+body=once(body,'## 5. 真正接入损失，再检查恢复','<KVStorageLab />\n\n## 5. 真正接入损失，再检查恢复 {#training-recovery}')
+body=once(body,'## 6. 保存真正生成的内容，让评分独立重算','## 6. 保存真正生成的内容，让评分独立重算 {#generation-score}')
+body=once(body,'## 7. 把完整实验和资源边界写清','## 7. 把完整实验和资源边界写清 {#full-design}')
+design=(L/'training-design.md').read_text(encoding='utf8');design=design[design.index('## 1.'):].replace('## ','### ');design=design.replace('后续正式页连接模型专题/原文带读/主线MoE与注意力，再验收交互、下载和阅读功能。','可回到[模型专题](/zh-cn/models/hunyuan-large)和[原文带读](/zh-cn/papers/hunyuan-large)，对照原论文假设与本实验采用的规则。')
+body=once(body,'## 8. 六个自查问题',design+'\n\n交互可用[独立参考](/labs/145-expert-cache/interactive-reference-v1.json)和[计算源码](/labs/145-expert-cache/interactive-calculation.mjs.txt)重算；实际检查范围见[运行摘要](/labs/145-expert-cache/execution-summary-v1.json)。\n\n## 8. 六个自查问题')
+meta={'id':'lab-expert-cache','title':'Lab145：专家排满之后，历史只存一份','description':'从原创档案世界检查因果路由、共享缓存、辅助损失、训练恢复与独立评分。','kind':'lab','part':'开放模型与研究实验','order':159,'sourceChecked':'2026-10-23','prerequisites':prereq,'related':['model-hunyuan-large','paper-hunyuan-large','course-mixture-of-experts','course-causal-attention'],'sources':sources,'code':'labs/145-expert-cache/README.md','hardware':'标准库CPU；可选PyTorch单进程CPU/CUDA；完整2/4/8GPU扩展设计','goals':['区分整批回收与自回归的因果容量','验证来源共享是否对应物理存储共享','核对真实梯度、断点恢复、数据隔离和评分分母']};write(R/'docs/zh-cn/labs/expert-cache.md','---\n'+json.dumps(meta,ensure_ascii=False,indent=2)+'\n---\n\n'+body)
+p=R/'docs/.vitepress/theme/index.js';s=p.read_bytes().decode();nl='\r\n' if '\r\n' in s else '\n';anchor="import ProofSelectionLab from './components/ProofSelectionLab.vue'";s=once(s,anchor,anchor+nl+"import ExpertCapacityLab from './components/ExpertCapacityLab.vue'"+nl+"import KVStorageLab from './components/KVStorageLab.vue'");anchor="    app.component('ProofSelectionLab', ProofSelectionLab)";s=once(s,anchor,anchor+nl+"    app.component('ExpertCapacityLab', ExpertCapacityLab)"+nl+"    app.component('KVStorageLab', KVStorageLab)");p.write_bytes(s.encode())
+notes={'models/index.md':'[混元Large](/zh-cn/models/hunyuan-large)把总参数、路由容量和跨层缓存分别算清，再核对公开源码实际怎样保存历史。','papers/index.md':'[Hunyuan-Large带读](/zh-cn/papers/hunyuan-large)沿来源、归一化、存储和损失的调用链，检查报告与发布实现各自支持什么结论。','labs/index.md':'[Lab145：专家路由与共享缓存](/zh-cn/labs/expert-cache)用原创档案世界核容量、因果性、训练/生成恢复和独立评分。','course/09-modern-architectures/mixture-of-experts.md':'[混元Large专题](/zh-cn/models/hunyuan-large#capacity-order)进一步区分报告回收、发布容量和自回归分配顺序；[Lab145](/zh-cn/labs/expert-cache)可运行完整缩小实验。','course/09-modern-architectures/scaling-laws.md':'[混元Large专题](/zh-cn/models/hunyuan-large)追踪10M至1B小模型的规模拟合为何仍是对52B激活参数的外推，并保留数据与工程取舍。','course/06-transformer/causal-attention.md':'[Lab145缓存实验](/zh-cn/labs/expert-cache#cache-contract)继续检查注意力之外的路由是否也保持因果性；[Large带读](/zh-cn/papers/hunyuan-large#source-and-storage)区分KV来源、变换与实际存储。'}
+insertions=[]
+for name,note in notes.items():
+ p=R/'docs/zh-cn'/name;before=p.read_bytes();s=before.decode();match=re.search(r'\r?\n<ContentDirectory' if name.endswith('/index.md') else r'\r?\n## 8\.',s);assert match,name;nl='\r\n' if match.group().startswith('\r') else '\n';addition=nl+note+nl;s=s[:match.start()]+addition+s[match.start():];assert s.replace(addition,'',1).encode()==before;p.write_bytes(s.encode());insertions.append({'path':p.relative_to(R).as_posix(),'addition':addition,'old_sha256':hashlib.sha256(before).hexdigest()})
+write(D/'backlink-insertions.json',json.dumps(insertions,ensure_ascii=False,indent=2)+'\n');print({'pages':3,'widgets':2,'assets':len(list(A.rglob('*'))),'source_hf':sources[2]['url']})

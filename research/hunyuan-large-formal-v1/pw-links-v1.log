@@ -1,0 +1,15 @@
+### Result
+{"passed":true,"results":[{"from":"models/","to":"/models/hunyuan-large","url":"http://127.0.0.1:4206/llm-from-zero/zh-cn/models/hunyuan-large"},{"from":"papers/","to":"/papers/hunyuan-large","url":"http://127.0.0.1:4206/llm-from-zero/zh-cn/papers/hunyuan-large"},{"from":"labs/","to":"/labs/expert-cache","url":"http://127.0.0.1:4206/llm-from-zero/zh-cn/labs/expert-cache"},{"from":"course/09-modern-architectures/mixture-of-experts","to":"/models/hunyuan-large#capacity-order","url":"http://127.0.0.1:4206/llm-from-zero/zh-cn/models/hunyuan-large#capacity-order"},{"from":"course/09-modern-architectures/scaling-laws","to":"/models/hunyuan-large","url":"http://127.0.0.1:4206/llm-from-zero/zh-cn/models/hunyuan-large"},{"from":"course/06-transformer/causal-attention","to":"/labs/expert-cache#cache-contract","url":"http://127.0.0.1:4206/llm-from-zero/zh-cn/labs/expert-cache#cache-contract"},{"from":"models/hunyuan-large","to":"/papers/hunyuan-large","url":"http://127.0.0.1:4206/llm-from-zero/zh-cn/papers/hunyuan-large"},{"from":"papers/hunyuan-large","to":"/labs/expert-cache","url":"http://127.0.0.1:4206/llm-from-zero/zh-cn/labs/expert-cache"},{"from":"labs/expert-cache","to":"/models/hunyuan-large","url":"http://127.0.0.1:4206/llm-from-zero/zh-cn/models/hunyuan-large"}]}
+### Ran Playwright code
+```js
+await (async page => {
+ const base='http://127.0.0.1:4206/llm-from-zero/zh-cn/',results=[]
+ const pairs=[['models/','/models/hunyuan-large'],['papers/','/papers/hunyuan-large'],['labs/','/labs/expert-cache'],['course/09-modern-architectures/mixture-of-experts','/models/hunyuan-large#capacity-order'],['course/09-modern-architectures/scaling-laws','/models/hunyuan-large'],['course/06-transformer/causal-attention','/labs/expert-cache#cache-contract'],['models/hunyuan-large','/papers/hunyuan-large'],['papers/hunyuan-large','/labs/expert-cache'],['labs/expert-cache','/models/hunyuan-large']]
+ for(const [from,to]of pairs){await page.goto(base+from);await page.locator('.vp-doc h1').waitFor();const hrefs=await page.locator('.vp-doc a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),href=hrefs.find(h=>h?.endsWith(to));if(!href)throw Error('Missing link '+from+' '+to);for(const a of await page.locator('.vp-doc a').all()){if(await a.getAttribute('href')===href){await a.click();break}}await page.waitForFunction(to=>location.pathname+location.hash==='/llm-from-zero/zh-cn'+to,to);await page.locator('.vp-doc h1').waitFor();results.push({from,to,url:page.url()})}
+ return {passed:true,results}
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4206/llm-from-zero/zh-cn/models/hunyuan-large
+- Page Title: Hunyuan-Large：只调用一个专家，为什么还要装下全部专家 | 零基础入门大模型
