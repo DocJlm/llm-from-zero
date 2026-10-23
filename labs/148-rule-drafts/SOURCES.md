@@ -9,6 +9,11 @@
 
 前期实际阅读范围与62/88项采用检查分别保存在研究目录hunyuan-hy3-primary-v1、hunyuan-hy3-code-v1、hunyuan-hy3-integration-v1。本包的原始运行结果属于原创Lab148；没有把先前模板/源码检查当作本模型的训练结果。
 
-core-v3修正中间padding留下的MTP位置缺口，保留消费词元真实位置；新增EOS后续拒绝与数值配置检查。旧实现/检查和实际失败在research/rule-drafts-core-v1保留。完整训练与推测恢复尚未实现，不以核心包替代完整实验交付。
+core-v3修正中间padding留下的MTP位置缺口，保留消费词元真实位置；新增EOS后续拒绝与数值配置检查。旧实现/检查和实际失败在research/rule-drafts-core-v1保留。训练、完整推测生成/恢复与独立评分已在recovery-v1接入；旧core包保留，当前完整便携交付另有版本，不能混用结果身份。
 
 数据v2移除输入中MISSING任务名，缺失与已知规则统一CURRENT查询；任务类别保留在元数据供分组评分。原v1的512缺失题存在名称捷径，旧源/数据/核心包均保留；当前core-v4包采用data-v2和已修复的MTP计算。
+
+
+新增checkpoint/training/generation/sampling/scoring及检查脚本为本书原创，沿用Lab147的恢复、读审计和失败分母思路，随机接受推导沿用Lab78。没有导入上游服务或原生训练框架。Lab148明确采用目标锚、单辅助层递推、目标核验后教师缓存刷新、只屏蔽PAD和每请求RNG；不是对vLLM吞吐或Hy3完整MTP实现的复现。原文阅读范围仍以前期台账为准，本批未增加论文或Datawhale通读信用。
+
+本书原创内容沿用仓库CC BY-NC-SA 4.0许可；上游链接的Apache-2.0来源保持原版权归属。本包不含依赖、上游快照或权重。CPU诊断输出是真实运行，scoring-controls中的正确输出明确是人工评分控制，不是训练成果。

@@ -1,5 +1,5 @@
 {
-  "implementation": "original-rule-drafts148-core-v4",
+  "implementation": "original-rule-drafts148-recovery-v1",
   "model": "Four main layers with dense first, three8Top2+shared MoE; one additional MTP",
   "upstream_weights_or_code_imported": false,
   "source_references": [
@@ -22,8 +22,11 @@
     "FP64 tests retain FP64 normalization, lower-precision accumulatesFP32",
     "Explicit causal document masks, ownership-bound cloned reference caches",
     "MTP actual consumed positions retained over invalid adjacent-pair gaps",
-    "Missing-rule category metadata never appears as MISSING query kind in model input"
+    "Missing-rule category metadata never appears as MISSING query kind in model input",
+    "Target anchor then one/two recursively reused MTP proposals; verified-prefix teacher cache refresh overhead",
+    "Only PAD masked, no grammar or gold-answer constrained sampling",
+    "Per-request CPU RNG; pending proposal states replayed before exact saved-state continuation"
   ],
-  "status": "core verified; full training/speculative recovery/scoring pending",
+  "status": "CPU training/speculative generation/recovery/scoring implemented; full learning and GPU remain designs",
   "data_version": "data-v2-no-missing-label-in-input"
 }

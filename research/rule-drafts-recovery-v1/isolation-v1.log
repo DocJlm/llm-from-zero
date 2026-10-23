@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\148-rule-drafts\check-isolation.py", line 34, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "D:\零基础入门大模型\labs\148-rule-drafts\check-isolation.py", line 32, in main
+    results.append({'name':name,'exit_code':proc.returncode,'audit':read_json(proof) if proof.exists() else None});write_json(out/'results.json',{'passed':False,'children':results});require(proc.returncode==0 and results[-1]['audit']['passed'],'Isolation child '+name)
+                                                                                                                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\148-rule-drafts\common.py", line 20, in write_json
+    with Path(p).open('xb') as f:f.write(json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False).encode()+b'\n')
+         ~~~~~~~~~~~~^^^^^^
+  File "C:\Users\___\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'D:\\零基础入门大模型\\labs\\148-rule-drafts\\isolation-v1\\results.json'

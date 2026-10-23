@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\148-rule-drafts\generate.py", line 4, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--checkpoint',required=True);p.add_argument('--out',required=True);p.add_argument('--split',choices=['validation','test','heldout_wrapper'],default='test');p.add_argument('--limit',type=int,default=6);p.add_argument('--modes',choices=['all','direct','brief','audit'],default='all');p.add_argument('--max-new',type=int,default=256);p.add_argument('--depth',type=int,choices=[0,1,2],default=2);p.add_argument('--seed',type=int,default=148);p.add_argument('--temperature',type=float,default=0.);p.add_argument('--threads',type=int,default=2);p.add_argument('--resume');p.add_argument('--stop-after-operations',type=int);p.add_argument('--pause-on-pending-after',type=int);run(p.parse_args())
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~~^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\148-rule-drafts\generation.py", line 124, in run
+    loaded=checkpoint.load(a.resume,'generation148-v1');validate_state(loaded,rows,m,s,trained['payload_sha256'],data_id);state={k:v for k,v in loaded.items() if k!='payload_sha256'};validation_counters=dict(model.COUNTERS)
+  File "D:\零基础入门大模型\labs\148-rule-drafts\checkpoint.py", line 41, in load
+    x=torch.load(path,map_location='cpu',weights_only=True);require(isinstance(x,dict) and x.get('kind')==kind and 'payload_sha256' in x,'Checkpoint kind');require(payload_digest({k:v for k,v in x.items() if k!='payload_sha256'})==x['payload_sha256'],'Payload checksum');require(x.get('source_sha256')==source_identity() and x.get('codec_sha256')==codec.IDENTITY and x.get('runtime')==runtime(),'Source/codec/runtime identity');return x
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\serialization.py", line 1484, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\serialization.py", line 759, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\serialization.py", line 740, in __init__
+    super().__init__(open(name, mode))
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'labs/148-rule-drafts/generate-random-ready-pause-v1/generation.pt'

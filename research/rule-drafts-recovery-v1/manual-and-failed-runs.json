@@ -1,0 +1,28 @@
+{
+  "manual_probe": {
+    "description": "Unwrapped actual greedy smoke cache replay from the preceding context; terminal session77257 exit0, printed smoke_state_replayed true",
+    "captured_model_counters": false,
+    "derived_model_calls": {
+      "main": 3,
+      "draft": 3
+    },
+    "optimizer_updates": 0,
+    "scope": "Counts derived from the three-request replay path, not a captured counter snapshot"
+  },
+  "failures": [
+    {
+      "run": "isolation-v1",
+      "cause": "Checker wrote the same exclusive results.json twice; actual training1update and generation both exit0; source snapshot preserved",
+      "fix": "Separate child result filenames, isolation-v2 succeeds",
+      "runtime_changed": false
+    },
+    {
+      "run": "random-ready-resume-v1",
+      "cause": "Dependent resume launched before paused producer reached terminal status; checkpoint did not yet exist",
+      "fix": "Waited for pause exit0, reran resume-v2 in fresh output; succeeded",
+      "neural_forwards_before_failure": 0,
+      "optimizer_updates": 0,
+      "runtime_changed": false
+    }
+  ]
+}

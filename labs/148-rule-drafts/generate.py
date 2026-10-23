@@ -1,0 +1,4 @@
+import argparse
+from generation import run
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--checkpoint',required=True);p.add_argument('--out',required=True);p.add_argument('--split',choices=['validation','test','heldout_wrapper'],default='test');p.add_argument('--limit',type=int,default=6);p.add_argument('--modes',choices=['all','direct','brief','audit'],default='all');p.add_argument('--max-new',type=int,default=256);p.add_argument('--depth',type=int,choices=[0,1,2],default=2);p.add_argument('--seed',type=int,default=148);p.add_argument('--temperature',type=float,default=0.);p.add_argument('--threads',type=int,default=2);p.add_argument('--resume');p.add_argument('--stop-after-operations',type=int);p.add_argument('--pause-on-pending-after',type=int);run(p.parse_args())
