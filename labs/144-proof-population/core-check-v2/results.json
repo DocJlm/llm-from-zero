@@ -1,0 +1,352 @@
+{
+  "passed": true,
+  "mode": "rules",
+  "groups": {
+    "dataset": {
+      "passed": true,
+      "problems": 640,
+      "recipes": 6400,
+      "splits": {
+        "train": 384,
+        "dev": 64,
+        "test": 64,
+        "unseen": 128
+      },
+      "sha_and_generation_contracts": true
+    },
+    "direct_integer_substitution": {
+      "cases": 2560,
+      "scope": "Independent arithmetic crosscheck, not the proof decision"
+    },
+    "kernel_rejections": {
+      "certificate_cases": [
+        {
+          "name": "boolean_coefficient",
+          "result": {
+            "accepted": false,
+            "verdict": "fundamentally_wrong",
+            "errors": [
+              {
+                "step": 0,
+                "code": "schema",
+                "reason": "Coefficients must be sorted, unique, nonzero integers"
+              }
+            ],
+            "checked_steps": 0
+          }
+        },
+        {
+          "name": "duplicate_degree",
+          "result": {
+            "accepted": false,
+            "verdict": "fundamentally_wrong",
+            "errors": [
+              {
+                "step": 0,
+                "code": "schema",
+                "reason": "Coefficients must be sorted, unique, nonzero integers"
+              }
+            ],
+            "checked_steps": 0
+          }
+        },
+        {
+          "name": "zero_coefficient_entry",
+          "result": {
+            "accepted": false,
+            "verdict": "fundamentally_wrong",
+            "errors": [
+              {
+                "step": 0,
+                "code": "schema",
+                "reason": "Coefficients must be sorted, unique, nonzero integers"
+              }
+            ],
+            "checked_steps": 0
+          }
+        },
+        {
+          "name": "too_large_degree",
+          "result": {
+            "accepted": false,
+            "verdict": "fundamentally_wrong",
+            "errors": [
+              {
+                "step": 0,
+                "code": "bounds",
+                "reason": "Polynomial exceeds exact kernel bounds"
+              }
+            ],
+            "checked_steps": 0
+          }
+        },
+        {
+          "name": "wrong_intermediate_correct_endpoints",
+          "result": {
+            "accepted": false,
+            "verdict": "has_errors",
+            "errors": [
+              {
+                "step": 5,
+                "code": "coefficient",
+                "reason": "Step coefficients do not follow from its inputs"
+              }
+            ],
+            "checked_steps": 5
+          }
+        },
+        {
+          "name": "cycle",
+          "result": {
+            "accepted": false,
+            "verdict": "fundamentally_wrong",
+            "errors": [
+              {
+                "step": 0,
+                "code": "reference",
+                "reason": "Input must refer to a preceding step"
+              }
+            ],
+            "checked_steps": 0
+          }
+        },
+        {
+          "name": "future_reference",
+          "result": {
+            "accepted": false,
+            "verdict": "fundamentally_wrong",
+            "errors": [
+              {
+                "step": 2,
+                "code": "reference",
+                "reason": "Input must refer to a preceding step"
+              }
+            ],
+            "checked_steps": 2
+          }
+        },
+        {
+          "name": "duplicate_id",
+          "result": {
+            "accepted": false,
+            "verdict": "fundamentally_wrong",
+            "errors": [
+              {
+                "step": 1,
+                "code": "reference",
+                "reason": "Step IDs must be unique"
+              }
+            ],
+            "checked_steps": 1
+          }
+        },
+        {
+          "name": "empty_steps",
+          "result": {
+            "accepted": false,
+            "verdict": "fundamentally_wrong",
+            "errors": [
+              {
+                "step": null,
+                "code": "schema",
+                "reason": "Certificate needs bounded steps"
+              }
+            ],
+            "checked_steps": 0
+          }
+        },
+        {
+          "name": "unknown_rule",
+          "result": {
+            "accepted": false,
+            "verdict": "fundamentally_wrong",
+            "errors": [
+              {
+                "step": 0,
+                "code": "rule",
+                "reason": "Rule does not match expression"
+              }
+            ],
+            "checked_steps": 0
+          }
+        },
+        {
+          "name": "missing_conclusion",
+          "result": {
+            "accepted": false,
+            "verdict": "minor_gaps",
+            "errors": [
+              {
+                "step": 13,
+                "code": "missing",
+                "reason": "Required conclusion fields missing"
+              }
+            ],
+            "checked_steps": 14
+          }
+        },
+        {
+          "name": "different_problem",
+          "result": {
+            "accepted": false,
+            "verdict": "fundamentally_wrong",
+            "errors": [
+              {
+                "step": null,
+                "code": "goal",
+                "reason": "Certificate belongs to another statement"
+              }
+            ],
+            "checked_steps": 0
+          }
+        },
+        {
+          "name": "wrong_conclusion_kind",
+          "result": {
+            "accepted": false,
+            "verdict": "fundamentally_wrong",
+            "errors": [
+              {
+                "step": 13,
+                "code": "goal",
+                "reason": "Induction and ring inference are not interchangeable"
+              }
+            ],
+            "checked_steps": 14
+          }
+        },
+        {
+          "name": "extra_schema_field",
+          "result": {
+            "accepted": false,
+            "verdict": "fundamentally_wrong",
+            "errors": [
+              {
+                "step": null,
+                "code": "schema",
+                "reason": "Certificate schema mismatch"
+              }
+            ],
+            "checked_steps": 0
+          }
+        },
+        {
+          "name": "overlong_style",
+          "result": {
+            "accepted": false,
+            "verdict": "fundamentally_wrong",
+            "errors": [
+              {
+                "step": null,
+                "code": "schema",
+                "reason": "Style field invalid"
+              }
+            ],
+            "checked_steps": 0
+          }
+        }
+      ],
+      "false_statement": true,
+      "finite_sampling_trap": true,
+      "bad_induction_base": true,
+      "induction_domain_restriction": true
+    },
+    "proof_identity": {
+      "rename_style_and_unused_padding_deduplicated": true,
+      "expanded_route_distinct": true,
+      "distinct_does_not_mean_independent": true
+    },
+    "judge_contracts": {
+      "rejected_scores": [
+        "nan",
+        "inf",
+        "bool",
+        "below",
+        "above"
+      ],
+      "empty_duplicate_and_contradictory_rejected": true,
+      "paired_min_critique_and_stable_tie": true
+    },
+    "rehash_does_not_bypass_split_contract": true,
+    "round_boundary_recovery": {
+      "byte_canonical_equal": true,
+      "calls": 164,
+      "candidates": 32,
+      "units": 248702,
+      "no_mid_request_resume_claim": true
+    },
+    "bad_checkpoints": {
+      "cases": [
+        "payload_digest",
+        "changed_source",
+        "changed_dataset",
+        "changed_config",
+        "missing_rng",
+        "bad_rng",
+        "pending_midrequest",
+        "changed_units",
+        "duplicate_request",
+        "changed_output",
+        "changed_candidate",
+        "self_parent",
+        "changed_selected",
+        "changed_fitness",
+        "missing_verify",
+        "resume_terminal"
+      ],
+      "count": 16,
+      "scope": "Integrity and structural checks, not authentication of an adversarially rewritten entire history"
+    },
+    "budget": {
+      "last_completed_request_charged": true,
+      "no_fake_complete_candidate": true,
+      "overshoot_units": 1220
+    },
+    "protocol_variants": [
+      {
+        "selection": "paper_top4_always",
+        "aggregate": "single",
+        "phase": "finished",
+        "calls": 25
+      },
+      {
+        "selection": "paper_top4_always",
+        "aggregate": "mean",
+        "phase": "finished",
+        "calls": 25
+      },
+      {
+        "selection": "paper_top4_always",
+        "aggregate": "min",
+        "phase": "finished",
+        "calls": 25
+      },
+      {
+        "selection": "blog_perfect_else_top4",
+        "aggregate": "single",
+        "phase": "finished",
+        "calls": 19
+      },
+      {
+        "selection": "blog_perfect_else_top4",
+        "aggregate": "mean",
+        "phase": "finished",
+        "calls": 19
+      },
+      {
+        "selection": "blog_perfect_else_top4",
+        "aggregate": "min",
+        "phase": "finished",
+        "calls": 19
+      }
+    ],
+    "oracle_separation": {
+      "private_files_absent": true,
+      "kernel_and_dataset_imports_blocked": true,
+      "subprocess_exit": 0,
+      "stdout": "finished"
+    }
+  },
+  "neural_model_runs": 0,
+  "generation_API_calls": 0
+}

@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\144-proof-population\build-data.py", line 4, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--out',required=True);a=p.parse_args();print(build(new_output(a.out)))
+                                                                                             ~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\144-proof-population\dataset.py", line 61, in build
+    files=artifacts()
+  File "D:\零基础入门大模型\labs\144-proof-population\dataset.py", line 53, in artifacts
+    rows=generate();public=[r['problem'] for r in rows];refs=[];recipes=[]
+  File "D:\零基础入门大模型\labs\144-proof-population\dataset.py", line 47, in generate
+    key=semantic_key(p)
+  File "D:\零基础入门大模型\labs\144-proof-population\kernel.py", line 65, in semantic_key
+    validate_problem(p)
+    ~~~~~~~~~~~~~~~~^^^
+  File "D:\零基础入门大模型\labs\144-proof-population\kernel.py", line 54, in validate_problem
+    need(set(p)=={'id','kind','domain','left','right'} and p['domain']=='Z','schema','Ring problem requires fixed integer domain');poly(p['left']);poly(p['right'])
+                                                                                                                                                   ~~~~^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\144-proof-population\kernel.py", line 43, in poly
+    def poly(expr):return expr_info(expr)[0]
+                          ~~~~~~~~~^^^^^^
+  File "D:\零基础入门大模型\labs\144-proof-population\kernel.py", line 35, in expr_info
+    need(len(expr)==3,'schema','Binary operation arity');a,na=expr_info(expr[1],depth+1);b,nb=expr_info(expr[2],depth+1);count=1+na+nb;poly=plus(a,b) if tag=='add' else times(a,b)
+                                                              ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\144-proof-population\kernel.py", line 35, in expr_info
+    need(len(expr)==3,'schema','Binary operation arity');a,na=expr_info(expr[1],depth+1);b,nb=expr_info(expr[2],depth+1);count=1+na+nb;poly=plus(a,b) if tag=='add' else times(a,b)
+                                                              ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\144-proof-population\kernel.py", line 35, in expr_info
+    need(len(expr)==3,'schema','Binary operation arity');a,na=expr_info(expr[1],depth+1);b,nb=expr_info(expr[2],depth+1);count=1+na+nb;poly=plus(a,b) if tag=='add' else times(a,b)
+                                                              ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  [Previous line repeated 1 more time]
+  File "D:\零基础入门大模型\labs\144-proof-population\kernel.py", line 31, in expr_info
+    need(len(expr)==2 and integer(expr[1]) and abs(expr[1])<=1000000,'schema','Invalid integer literal');return trim({0:expr[1]}),1
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\144-proof-population\kernel.py", line 9, in need
+    if not test:raise Invalid(code,reason)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+kernel.Invalid: Invalid integer literal

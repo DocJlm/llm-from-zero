@@ -1,0 +1,305 @@
+{
+  "passed": true,
+  "scope": "CPU rules only; no neural training/GPU/API generation",
+  "retained_directory": "C:\\Users\\___\\AppData\\Local\\Temp\\llm-lab144-core-qsfhu16z",
+  "archive_sha256": "e1cbbea1e1aaeaa842c3c4f63df49ec94ec1eacb53d6ee7e6df08a472ff9e30e",
+  "members_verified": 51,
+  "commands": [
+    {
+      "label": "data",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "build-data.py",
+        "--out",
+        "my-data"
+      ],
+      "exit_code": 0,
+      "seconds": 4.536104200058617
+    },
+    {
+      "label": "data-check",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "check-data.py",
+        "--data",
+        "my-data",
+        "--out",
+        "my-data-check"
+      ],
+      "exit_code": 0,
+      "seconds": 4.507168299984187
+    },
+    {
+      "label": "core",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "check-core.py",
+        "--data",
+        "my-data",
+        "--out",
+        "my-core-check",
+        "--scratch",
+        "my-scratch"
+      ],
+      "exit_code": 0,
+      "seconds": 9.50710629997775
+    },
+    {
+      "label": "reference",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "check-reference.py",
+        "--out",
+        "my-reference"
+      ],
+      "exit_code": 0,
+      "seconds": 0.12999789998866618
+    },
+    {
+      "label": "search",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "search.py",
+        "--data",
+        "my-data",
+        "--split",
+        "test",
+        "--limit",
+        "4",
+        "--config",
+        "configs/search-small.json",
+        "--out",
+        "my-search"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2416110000340268
+    },
+    {
+      "label": "evaluate",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "evaluate.py",
+        "--data",
+        "my-data",
+        "--run",
+        "my-search",
+        "--out",
+        "my-evaluation"
+      ],
+      "exit_code": 0,
+      "seconds": 0.27597229997627437
+    },
+    {
+      "label": "full",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "search.py",
+        "--data",
+        "my-data",
+        "--split",
+        "test",
+        "--limit",
+        "4",
+        "--config",
+        "configs/search-resume.json",
+        "--out",
+        "my-full"
+      ],
+      "exit_code": 0,
+      "seconds": 0.36545789998490363
+    },
+    {
+      "label": "paused",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "search.py",
+        "--data",
+        "my-data",
+        "--split",
+        "test",
+        "--limit",
+        "4",
+        "--config",
+        "configs/search-resume.json",
+        "--stop-after-round",
+        "1",
+        "--out",
+        "my-paused"
+      ],
+      "exit_code": 0,
+      "seconds": 0.30886510002892464
+    },
+    {
+      "label": "resumed",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "search.py",
+        "--data",
+        "my-data",
+        "--split",
+        "test",
+        "--limit",
+        "4",
+        "--config",
+        "configs/search-resume.json",
+        "--resume",
+        "my-paused/checkpoint.json",
+        "--out",
+        "my-resumed"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5176621999125928
+    }
+  ],
+  "commands_succeeded": 9,
+  "byte_identical_outputs": [
+    {
+      "external": "my-data/candidate-recipes.jsonl",
+      "original": "labs/144-proof-population/data-v2/candidate-recipes.jsonl",
+      "sha256": "8e25711a0be9eed1fa76b1170042774695e9c344d98ceca0e7177a9a5e1cf5e5"
+    },
+    {
+      "external": "my-data/MANIFEST.json",
+      "original": "labs/144-proof-population/data-v2/MANIFEST.json",
+      "sha256": "747e605cfec3a206496a20333219792b8e56103b09c93819094cb758d3f24b78"
+    },
+    {
+      "external": "my-data/metadata.jsonl",
+      "original": "labs/144-proof-population/data-v2/metadata.jsonl",
+      "sha256": "7e6a85f51786613bcf21d313607eda11d34061c3868c7bb41ecb32f213f707d1"
+    },
+    {
+      "external": "my-data/problems.jsonl",
+      "original": "labs/144-proof-population/data-v2/problems.jsonl",
+      "sha256": "fb90efaa363e936078b1d72c526c06d530f17694f61b709d905cf82090fc0628"
+    },
+    {
+      "external": "my-data/reference-certificates.jsonl",
+      "original": "labs/144-proof-population/data-v2/reference-certificates.jsonl",
+      "sha256": "de2145b070c07648f5d441aab7408d5350a4f9ee351536bfc19445a35cbc95cc"
+    },
+    {
+      "external": "my-data-check/results.json",
+      "original": "labs/144-proof-population/data-check-v1/results.json",
+      "sha256": "dfc5536315b50e8d84bab50a74a857c793d78fdcf620de3f3eb0624ae897e6fd"
+    },
+    {
+      "external": "my-core-check/full-checkpoint.json",
+      "original": "labs/144-proof-population/core-check-v2/full-checkpoint.json",
+      "sha256": "966253808833eb0bebad3cdff9fd0cb04a315b7cac345416d257dec592f14a77"
+    },
+    {
+      "external": "my-core-check/paused-checkpoint.json",
+      "original": "labs/144-proof-population/core-check-v2/paused-checkpoint.json",
+      "sha256": "c6c06c4738992dc134b08b6d625e759daa89c9eb3bd59054bbfbedf0314a1c18"
+    },
+    {
+      "external": "my-core-check/results.json",
+      "original": "labs/144-proof-population/core-check-v2/results.json",
+      "sha256": "d04a6d102a4e3c3a05ea9b2d35919781873f141578ec0ff29570cf9bd4bea839"
+    },
+    {
+      "external": "my-core-check/resume-config.json",
+      "original": "labs/144-proof-population/core-check-v2/resume-config.json",
+      "sha256": "c25a1ba69a3e68b41175b15b61c18fd00e756db873362f0737d01b80c611f22c"
+    },
+    {
+      "external": "my-core-check/resumed-checkpoint.json",
+      "original": "labs/144-proof-population/core-check-v2/resumed-checkpoint.json",
+      "sha256": "966253808833eb0bebad3cdff9fd0cb04a315b7cac345416d257dec592f14a77"
+    },
+    {
+      "external": "my-reference/results.json",
+      "original": "labs/144-proof-population/reference-v1/results.json",
+      "sha256": "b334558f5727634aff65274679974f7b8d96a7bc2e05ffeb5d9f593da9e529c1"
+    },
+    {
+      "external": "my-search/checkpoint.json",
+      "original": "labs/144-proof-population/search-small-v1/checkpoint.json",
+      "sha256": "b9a5d81a32a5fe39f285ab524dc2896129772920e488d94ac5cd0d4437b2065b"
+    },
+    {
+      "external": "my-search/results.json",
+      "original": "labs/144-proof-population/search-small-v1/results.json",
+      "sha256": "613c3e9159c41c7f559017a2c2d540d44512f6a01588ad5eca839a91bca39f57"
+    },
+    {
+      "external": "my-evaluation/results.json",
+      "original": "labs/144-proof-population/evaluation-v1/results.json",
+      "sha256": "bf4bc223d75214c8ae6680a6a1888fa9b034b719adbb7d047d8e77ae370fb24b"
+    },
+    {
+      "external": "my-full/checkpoint.json",
+      "original": "labs/144-proof-population/search-full-v1/checkpoint.json",
+      "sha256": "966253808833eb0bebad3cdff9fd0cb04a315b7cac345416d257dec592f14a77"
+    },
+    {
+      "external": "my-full/results.json",
+      "original": "labs/144-proof-population/search-full-v1/results.json",
+      "sha256": "90d01f6b2a6090660d6a5ac69a016477fd0b4246e4bf760b7bc402df3ce3cd6e"
+    },
+    {
+      "external": "my-paused/checkpoint.json",
+      "original": "labs/144-proof-population/search-paused-v1/checkpoint.json",
+      "sha256": "c6c06c4738992dc134b08b6d625e759daa89c9eb3bd59054bbfbedf0314a1c18"
+    },
+    {
+      "external": "my-paused/results.json",
+      "original": "labs/144-proof-population/search-paused-v1/results.json",
+      "sha256": "ff095f1bd8780982bcfe88f006e9a3608d55127ff7a9fe438a2ab3614c04c1c3"
+    },
+    {
+      "external": "my-resumed/checkpoint.json",
+      "original": "labs/144-proof-population/search-resumed-v1/checkpoint.json",
+      "sha256": "966253808833eb0bebad3cdff9fd0cb04a315b7cac345416d257dec592f14a77"
+    },
+    {
+      "external": "my-resumed/results.json",
+      "original": "labs/144-proof-population/search-resumed-v1/results.json",
+      "sha256": "90d01f6b2a6090660d6a5ac69a016477fd0b4246e4bf760b7bc402df3ce3cd6e"
+    }
+  ],
+  "byte_identical_count": 21,
+  "full_vs_resumed_identical": true,
+  "overwrite_rejected": {
+    "command": [
+      "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "build-data.py",
+      "--out",
+      "my-data"
+    ],
+    "exit_code": 1,
+    "existing_data_unchanged": true
+  },
+  "cleanup_performed": false
+}
