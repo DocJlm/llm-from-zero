@@ -1,0 +1,613 @@
+{
+  "scope": "Seven actual-reading JSONL files found by targeted keyword search; inventories andsummary duplicates excluded",
+  "records": [
+    {
+      "record_file": "research/reading/language-batch11o.jsonl",
+      "line": 1,
+      "row_sha256": "c3d0eb65510735aced54838d93abfa0bb370225d0ecdc3a360b8a0ebcec39006",
+      "classification": "cross_family_context_or_reference_only",
+      "existing": {
+        "repository": "datawhalechina/diy-llm",
+        "commit": "3afe8d3883167c1417d796f50c24e1f039f34a01",
+        "path": "docs/zh/chapter9/chapter9_Scaling_Laws.md",
+        "status": "full_text_read",
+        "read_scope": "940行全部正文、公式、表格、参考文献，分4段读取；远端图片仅读链接/图注及作者解读，未目视图本体；外链论文未由本条计已读。",
+        "knowledge_points": [
+          "从均值估计的1/n起步解释双对数幂律，再串联数据/模型/计算、batch/LR、Chinchilla三种拟合和训练与推理生命周期成本。",
+          "覆盖数据重复、混配、架构对照、μP、Cerebras-GPT、MiniCPM WSD、DeepSeek LLM、Llama3/Hunyuan/MiniMax。"
+        ],
+        "writing_observations": [
+          "从统计玩具例子引出工程选择是可借鉴的知识桥；大段图注推论缺拟合误差区间，“严格/完美/必然”表达超出证据。",
+          "开头10万H100场景与零基础距离大，可改为固定小算力预算后逐级扩展。"
+        ],
+        "technical_caveats": [
+          "1/n是负幂幂函数不是通常意义多项式；log-log斜率为-alpha不是1/n^alpha，alpha/sigma符号混用。含不可约常数的总loss对数不严格线性，须区分excess loss。",
+          "二维Lipschitz直方图偏差平方h²、方差1/(nh^d)，平衡率n^(-2/(d+2))；不能从d=2推广为n^(-1/d)，缺光滑性假设，更不能把所有固定神经网叫非参数并由斜率唯一反推内在维度。",
+          "幂律中数据指数增长对应误差指数衰减，非线性下降；模型容量上限不是Bayes不可约误差。数据混合只改截距、4epochs等价新数据/40epochs毫无价值、O O D均有效等均是受条件限制的经验，不是定律。",
+          "重复公式R_D应说明首遍以外重复次数，否则R_D=1已超过一遍数据；“大模型新数据比质量更重要”不由单一数据池实验普遍推出。",
+          "参数量-loss曲线不能直接推出计算效率恒定倍数；embedding查表不代表输出lm_head无计算，N计数必须明确。μP主要宽度迁移，深度/数据/训练时长迁移非自动保证；初始化variance与std的r缩放混用。",
+          "GPT3数据不足应称undertrained而原文括号Over-trained。Chinchilla20比例不是所有任务通用常数；方法3原alpha~0.34/beta~0.28并不双0.35，三种方法有差异。Mistral7B训练token披露需一手核实，不能把~110写定值。",
+          "M=D/N越大模型相对更小不意味着更容易过拟合。L(C,M)用同一个eta只在alpha=beta成立；通用Nopt/Dopt指数为(beta-alpha)/(alpha+beta)，文中复用eta=alpha/2造成混乱。",
+          "Cerebras小调优模型先写10M又40M；MiniCPM192比值应给预算/数据/计数/拟合方法，不可证明“超越Chinchilla”；WSD40N/80N的N是参数关联tokens不自动等于优化步数。",
+          "MiniCPM套壳事件年份、型号与泛化评价应查原始来源；与教学无关叙事可删。参考文献多个链接和正文不符：Kolachina正文P12-1003/末尾C12-1080，Tay/Gulrajani编号不一致，2301.00000及2503.00000形似占位必须核实。",
+          "作者转述Tatsu语句无时间戳/讲义页，图9.28链接缺扩展名；59组图像尚需逐图核查不能以文字解读替代。"
+        ],
+        "course_mapping": [
+          "规模规律/从经验拟合到外推风险",
+          "资源预算/训练最优与服务总成本",
+          "小模型/数据重复及WSD",
+          "论文带读/Kaplan与Chinchilla"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/language-batch28b.jsonl",
+      "line": 1,
+      "row_sha256": "bb087499a727f62fe3730490e190dddeb1088d612021d9ef1f6821a97113f602",
+      "classification": "cross_family_context_or_reference_only",
+      "existing": {
+        "repository": "datawhalechina/diy-llm",
+        "commit": "3afe8d3883167c1417d796f50c24e1f039f34a01",
+        "path": "docs/en/chapter9/chapter9_Scaling_Laws.md",
+        "status": "full_text_read",
+        "read_scope": "72494字符按0:19000、19000:37500、37500:56000、56000:end连续阅读全文，含公式、表格、引文与参考文献。无可执行代码。约59个编号图组仅URL、图注与正文解释已读，未打开图像或所引外部论文。",
+        "knowledge_points": [
+          "小模型实验用于选择数据/参数/计算分配、形状、优化器、学习率和batch；历史线索从Cortes、Banko、Kolachina、Hestness到Kaplan/Chinchilla。",
+          "区分统计样本复杂度最坏情况界与经验幂律；均值估计MSE=方差/n是可计算例子；数据曲线有随机区、幂律区和容量/误差地板。",
+          "联合损失L(N,D)=E+A*N^-alpha+B*D^-beta与C约6ND，IsoFLOP包络、每预算最优run、联合拟合是不同估计方法；20 tokens/parameter对应特定历史训练计算目标。",
+          "数据混合、质量池扩展、重复epoch有效token折损需与新增独立样本区分；最优配比依计算预算与评测分布变化。",
+          "muP宽度超参迁移、临界batch与梯度噪声、WSD保存稳定段并分叉退火，均用于减少昂贵搜索；Cerebras、MiniCPM、DeepSeek、Llama、Hunyuan与MiniMax展示不同验证路线。"
+        ],
+        "writing_observations": [
+          "开场十万H100假设离零基础较远；可先做固定一千万token预算下三个小模型的配置选择，再扩展到生产规模。",
+          "均值估计例子适合保留；每个拟合图应解释坐标、误差地板、区间、留出预测和重复seed，避免把拟合精度写成物理定律证明。",
+          "族谱广度有帮助，但反复使用严格、保证、最优后再补例外，容易误导；公式须首次定义符号和单位。"
+        ],
+        "technical_caveats": [
+          "直方图回归从二维推广d维的指数错误：在Lipschitz假设下bias平方O(h平方)、variance O(1/(n*h^d))，最优h~n^-1/(d+2)，MSE~n^-2/(d+2)，并非n^-1/d；一般光滑度beta为2beta/(2beta+d)。不能把拟合alpha直接解释为内在维度定理。",
+          "容量近似误差不等于不可约Bayes误差；多数类预测不等于均匀随机猜测。幂律是log-log直线，带地板须先减E；不是普通坐标指数数据换线性误差，也不能凭有限曲线证明普遍严格规律。",
+          "VC界省略置信项/对数/分布假设；历史首次和跨领域物理定律说法需原始来源。数据混合斜率不变、OOD指数不变、广泛数据一定最好均仅有限实验。",
+          "重复4epoch近似新数据、40次无效不是通则；有效数据公式RD应是首遍之后的额外重复数，RD=0时已为UD。指数增益不在40精确为零；数据新颖性与质量不能绝对排序。",
+          "相同FLOPs不等于相同墙钟或费用，通信/带宽/利用率重要；6ND忽略长上下文attention等项。排除embedding参数的拟合约定不表示绑定输出投影没有计算。",
+          "FFN比例1至10、头维64/128、深宽同参差异小等必须限定数据与预算；同参不自动同计算/延迟。muP不是任意深度/数据/优化器都能无条件迁移，标准差sigma与方差文字混淆，输入输出隐藏层缩放各有约定。",
+          "临界batch描述计算步数与梯度噪声，不等于最大硬件吞吐batch或必须采用最大batch。",
+          "Chinchilla三法并非都精确0.5；联合拟合alpha约.34 beta约.28时计算指数约.46/.54。20 tokens/param不是全生命周期推理成本最优。",
+          "将L(C,M)两项都写C^-eta、eta=alpha/2，隐含alpha=beta。一般Nopt=[alpha*A/(beta*B)]^(1/(alpha+beta))*(C/6)^(beta/(alpha+beta))，Dopt=(C/6)/Nopt；N/D中的C指数为(beta-alpha)/(alpha+beta)。原文K、eta定义不完整。",
+          "M=D/N更大意味着相对更小模型，不能据此推断更易过拟合；唯一token与重复token不同。",
+          "WSD里的40N/80N/4N/8N通常为相对参数的token预算，不是optimizer steps；8/80=10%稳定段但8/88约9.09%全程。预算/数据匹配才能比较cosine；不能据图宣称普遍优于其他调度或免调参。",
+          "MiniCPM的batch拟合1.21e9/L^6.24依特定C4 loss和分词单位，192与95.6的数据参数比依预算/拟合目标；Mistral7B约110倍token需要公开数据证据。Stanford/MiniCPM事件日期疑误且与方法无关。",
+          "引用标识不一致：Kolachina正文P12-1003/文末C12-1080；Hashimoto PMLRv139hashimoto21a/arxiv2110.05893；Tay2207.10551/2203.00559；diffusion2305.18619/2305.13048；Abnar MoE的2503.00000疑占位。图9-28无扩展名与重复SuperGLUE引文待查，不可当已核原文。",
+          "推理成本占主导取决生命周期调用量；Cerebras首个使用muP、40M与10M搜索模型的叙述有冲突，DeepSeekLLM不自动等于官方V1命名。Llama/Hunyuan只有IsoFLOP无其他细节的绝对断言与后文两阶段NLL到下游拟合相冲突。"
+        ],
+        "course_mapping": [
+          "数学/偏差方差与幂律",
+          "训练系统/计算预算与规模拟合",
+          "数据/重复与质量",
+          "模型/MiniCPM与Cerebras",
+          "实验/IsoFLOP与超参迁移"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/systems-batch37-self01.jsonl",
+      "line": 1,
+      "row_sha256": "ffe4a8d33932e8914e9dc86c759cc37c402867e11478d0ef00bb45a23998385b",
+      "classification": "direct_Hunyuan_tutorial_or_figure",
+      "existing": {
+        "repository": "datawhalechina/self-llm",
+        "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+        "read_date": "2026-09-19",
+        "status": "full_text_read",
+        "execution": "静态阅读全文/Notebook代码及作者输出；未执行上游或模型。",
+        "course_mapping": [
+          "09MoE/GQA",
+          "10SFT/LoRA",
+          "11推理",
+          "12训练资源",
+          "13部署",
+          "14评测",
+          "15工具"
+        ],
+        "path": "models/Hunyuan-A13B-Instruct/01-Hunyuan-A13B-Instruct 模型架构解析 Blog.md",
+        "record_kind": "independent_article",
+        "read_scope": "全文/表格，两架构图固定blob下载并实际查看全部像素文字；CSDN外链文章未读。",
+        "knowledge_points": [
+          "共享专家、稀疏路由、SwiGLU、GQA与快慢模式概念。"
+        ],
+        "writing_observations": [
+          "应逐token举topk加共享计算例子，避免泛化宣传词充当解释。"
+        ],
+        "technical_caveats": [
+          "同文前段64非共享/激活8，表和结尾16/Top1直接矛盾；不能沿用为A13B事实。",
+          "称encoder/decoder堆叠与配套NB纯decoder结构不符；共享=通用/路由=领域专家是比喻不能保证语义分工。",
+          "GQA关键是多Q共享KV而非简单Q分组；MoE新增专家不等于几乎零成本，通信/存储/路由开销缺失。",
+          "Switch均衡loss与Hunyuan创新归属仅二手CSDN，无原始证据/消融。"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/systems-batch37-self01.jsonl",
+      "line": 2,
+      "row_sha256": "330a33563093ec2424401801aae611a44a19a966c97cddd9950c0ffc5fcefb6e",
+      "classification": "direct_Hunyuan_tutorial_or_figure",
+      "existing": {
+        "repository": "datawhalechina/self-llm",
+        "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+        "read_date": "2026-09-19",
+        "status": "full_text_read",
+        "execution": "静态阅读全文/Notebook代码及作者输出；未执行上游或模型。",
+        "course_mapping": [
+          "09MoE/GQA",
+          "10SFT/LoRA",
+          "11推理",
+          "12训练资源",
+          "13部署",
+          "14评测",
+          "15工具"
+        ],
+        "path": "models/Hunyuan-A13B-Instruct/02-Hunyuan-A13B-Instruct-vLLM.md",
+        "record_kind": "independent_article",
+        "read_scope": "24791字符全文/所有提示、生成、代码；0:17500及余部。两截图未阅。",
+        "knowledge_points": [
+          "vLLM0.10.0、TP4、8192context、推理和tool两个parser；单回合工具结果回注并处理多个调用。"
+        ],
+        "writing_observations": [
+          "展示finishreason/token预算及具体结果检查比自我介绍看起来正确更可靠。"
+        ],
+        "technical_caveats": [
+          "官方4H20建议需固定来源/容量/精度；降memoryutil不减权重占用；max_tokens8000加prompt需<=8192。",
+          "模型自称HunyuanT1/多模态，不能作身份或能力证明；快排生成解释错称不改原list，代码先做交换，切片版空间也非仅O(log n)；随机pivot仅换值不移末尾会破坏该分区实现。",
+          "AIME输出含-56为余数的术语不严谨，但整除关系成立；不需要重做已保存AIME审计。",
+          "天气函数明确mock，末评准确实时天气过度；unit仅切符号未换算，json失败默默{}、无schema校验；可提炼协议不可当外部事实检索成功。"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/systems-batch37-self01.jsonl",
+      "line": 3,
+      "row_sha256": "e19065be8c77be4342297e9545e4ceb8e1a6742393e058a01acb3a0879ad87cd",
+      "classification": "direct_Hunyuan_tutorial_or_figure",
+      "existing": {
+        "repository": "datawhalechina/self-llm",
+        "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+        "read_date": "2026-09-19",
+        "status": "full_text_read",
+        "execution": "静态阅读全文/Notebook代码及作者输出；未执行上游或模型。",
+        "course_mapping": [
+          "09MoE/GQA",
+          "10SFT/LoRA",
+          "11推理",
+          "12训练资源",
+          "13部署",
+          "14评测",
+          "15工具"
+        ],
+        "path": "models/Hunyuan-A13B-Instruct/03-Hunyuan-A13B-Instruct-SGLang部署调用.md",
+        "record_kind": "independent_article",
+        "read_scope": "17827字符全文/所有JSON及生成，0:14000及余部；两图未阅。",
+        "knowledge_points": [
+          "SGLang>=0.4.6.post4、TP2、qwen3推理parser、模板开关及rawcompletion区别。"
+        ],
+        "writing_observations": [
+          "将思考开关和输出解析拆开，分别验证stop及字段。"
+        ],
+        "technical_caveats": [
+          "source max_tokens600而保存completion_tokens300且finishlength，服务模型路径多处autodl-fs/tmp不一致，不能确信同配置。",
+          "curl把SDK extra_body原封嵌入JSON而非扩展字段平铺，需固定服务端schema；流式断言无论开关都content未经固定版核实。",
+          "生成内容称GPT4/Llama2/PaLM2万亿参数、千亿门槛才有推理等不是可靠知识，不能用于书中基础定义。",
+          "servermax32768来自作者输出，不证明原生最大上下文或所有硬件支持；服务启动无完整设备容量。"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/systems-batch37-self01.jsonl",
+      "line": 4,
+      "row_sha256": "41dfcb996635aeca6e191459a42f5f69afb82c0ce1cd676e711ebd9a6a58cefb",
+      "classification": "direct_Hunyuan_tutorial_or_figure",
+      "existing": {
+        "repository": "datawhalechina/self-llm",
+        "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+        "read_date": "2026-09-19",
+        "status": "full_text_read",
+        "execution": "静态阅读全文/Notebook代码及作者输出；未执行上游或模型。",
+        "course_mapping": [
+          "09MoE/GQA",
+          "10SFT/LoRA",
+          "11推理",
+          "12训练资源",
+          "13部署",
+          "14评测",
+          "15工具"
+        ],
+        "path": "models/Hunyuan-A13B-Instruct/04-Hunyuan-A13B-Instruct EvalScope 并发测试.md",
+        "record_kind": "independent_article",
+        "read_scope": "全文与CLI/TaskConfig；4图未阅。",
+        "knowledge_points": [
+          "iQuiz服务模式、eval_batch_size16、生成4096。"
+        ],
+        "writing_observations": [
+          "内容与标题/真实被测模型核对必须成为验收步骤。"
+        ],
+        "technical_caveats": [
+          "标题混元并发测试，全文模型/路径/部署命令/日志目录均Qwen3-8B；实际上不是混元并发性能报告。",
+          "只有iQuiz选择题评测非吞吐并发压测；未报告并发延迟/吞吐；IQ/EQ非人类心理量表等价。",
+          "Python无evalbatch与CLI16不同；低温度不自动更精确，未固定Evalscope版本。"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/systems-batch37-self01.jsonl",
+      "line": 5,
+      "row_sha256": "b36f62ebf9586361b9333c6d2a5c74b41345f62e47d99de0e78b0ff305338d16",
+      "classification": "direct_Hunyuan_tutorial_or_figure",
+      "existing": {
+        "repository": "datawhalechina/self-llm",
+        "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+        "read_date": "2026-09-19",
+        "status": "full_text_read",
+        "execution": "静态阅读全文/Notebook代码及作者输出；未执行上游或模型。",
+        "course_mapping": [
+          "09MoE/GQA",
+          "10SFT/LoRA",
+          "11推理",
+          "12训练资源",
+          "13部署",
+          "14评测",
+          "15工具"
+        ],
+        "path": "models/Hunyuan-A13B-Instruct/05-Hunyuan-A13B-Instruct-LoRA及SwanLab可视化记录.md",
+        "record_kind": "independent_article",
+        "read_scope": "全文/模型与模板/训练代码及TrainOutput，图与线上SwanLab未打开。",
+        "knowledge_points": [
+          "LoRA r8alpha32七模块，batch4accum4一epoch，SwanLabCallback。"
+        ],
+        "writing_observations": [
+          "模板展示应与训练字符串逐token对照，明确固定模型源。"
+        ],
+        "technical_caveats": [
+          "master下载并手改hunyuan.py logger需记录patch和modelrevision；正文缺getpeft/map数据，不能单独完成训练。",
+          "正文imstart template与NB startoftext/extra标签不符；pad当EOS、额外<s>；fastmode被强制空think。",
+          "作者233step/4321秒/3.313loss无硬件条件/留出评测，不能训练资源保证；最终whoareyou答HunYuan不是甄嬛效果证据。",
+          "推理缺addgenerationprompt且无训练system，regex[0]在无answer标签时失败；没有执行这份源码。"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/systems-batch37-self01.jsonl",
+      "line": 6,
+      "row_sha256": "8eaae603aad690d7d5406716cf0507ed80d4870e86c8ac84ba49c0dcd6350898",
+      "classification": "direct_Hunyuan_tutorial_or_figure",
+      "existing": {
+        "repository": "datawhalechina/self-llm",
+        "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+        "read_date": "2026-09-19",
+        "status": "full_text_read",
+        "execution": "静态阅读全文/Notebook代码及作者输出；未执行上游或模型。",
+        "course_mapping": [
+          "09MoE/GQA",
+          "10SFT/LoRA",
+          "11推理",
+          "12训练资源",
+          "13部署",
+          "14评测",
+          "15工具"
+        ],
+        "path": "models/Hunyuan-A13B-Instruct/05-Hunyuan-A13B-Instruct-LoRA.ipynb",
+        "record_kind": "notebook",
+        "read_scope": "29全部单元/全部text/HTML输出；0:14分页17000补齐，14:29完整，排除widget。",
+        "knowledge_points": [
+          "作者模块树32层hidden4096、64×3072路由专家+共享、GQA Q4096KV1024；364642304LoRA/80757825536all。",
+          "233/233 TrainOutput、23loss行；dataset3729；模型重载有520101632字节offload buffer警告。"
+        ],
+        "writing_observations": [
+          "模板/模块打印与训练输出保留在同一Notebook利于发现细节不一致。"
+        ],
+        "technical_caveats": [
+          "cell8 actualtemplate startoftext/extra4/extra0/eos，训练却imstart/imend+pad；与正文抄写模板不同。",
+          "cell15 enableinput注释掉但作者train已完成；不能笼统说所有gradientcheckpoint都必须同一开关。",
+          "模型hash缺失、输出加载4shards不足以核实实际权重版本；日志数值只作作者保存结果。",
+          "最终英答HunYuan无甄嬛system且未独立评分；trainloss降低不证明任务遵循改善。"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/systems-batch37-self02.jsonl",
+      "line": 1,
+      "row_sha256": "7b105d32eb12e664271eb003c7b82a83c21fdaf65001d2ef6b4cbd6a74814529",
+      "classification": "direct_Hunyuan_tutorial_or_figure",
+      "existing": {
+        "repository": "datawhalechina/self-llm",
+        "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+        "read_date": "2026-09-19",
+        "status": "full_text_read",
+        "execution": "静态阅读全文/Notebook代码及作者输出；未执行上游或模型。",
+        "course_mapping": [
+          "09MoE/GQA",
+          "10SFT/LoRA",
+          "11推理",
+          "12训练资源",
+          "13部署",
+          "14评测",
+          "15工具"
+        ],
+        "path": "models/Hunyuan-A13B-Instruct/images/01-01混元大模型A13B架构图.jpg",
+        "record_kind": "figure",
+        "read_scope": "固定blob哈希下载后使用view_image查看整个图及文字；未访问外部CSDN。",
+        "knowledge_points": [
+          "思维导图列1共享+64路由/训练8激活、SwiGLU、GQA、快慢思考。"
+        ],
+        "writing_observations": [
+          "选中路径用实线、其余虚线易懂，但需明确topk和权重求和。"
+        ],
+        "technical_caveats": [
+          "知识点关系图不是Transformer计算图，未画QKV/残差/路由权重/shape；训练阶段8不意味着推理自动改Top1。"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/systems-batch37-self02.jsonl",
+      "line": 2,
+      "row_sha256": "e1698d621544db214c42f195717019647b8e282dec7a4fdbbeb694fb3b490534",
+      "classification": "direct_Hunyuan_tutorial_or_figure",
+      "existing": {
+        "repository": "datawhalechina/self-llm",
+        "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+        "read_date": "2026-09-19",
+        "status": "full_text_read",
+        "execution": "静态阅读全文/Notebook代码及作者输出；未执行上游或模型。",
+        "course_mapping": [
+          "09MoE/GQA",
+          "10SFT/LoRA",
+          "11推理",
+          "12训练资源",
+          "13部署",
+          "14评测",
+          "15工具"
+        ],
+        "path": "models/Hunyuan-A13B-Instruct/images/01-02-共享专家和混合专家.png",
+        "record_kind": "figure",
+        "read_scope": "固定blob哈希下载后使用view_image查看整个图及文字；未访问外部CSDN。",
+        "knowledge_points": [
+          "CSDN水印截图全文写16专家Top1，单token连共享MLP和门控/专家MLP1。"
+        ],
+        "writing_observations": [
+          "选中路径用实线、其余虚线易懂，但需明确topk和权重求和。"
+        ],
+        "technical_caveats": [
+          "该图与同文章另一图64/8不一致；图中两盒都MLP_n、实虚线示选中/未选中但无权重合并公式；未核CSDN原文章模型版本。"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/systems-batch37-self03.jsonl",
+      "line": 1,
+      "row_sha256": "eea36e4819d3c41b8228a96464e5a8c8a07499a9e2a6ccf6a3ccfa470d085be2",
+      "classification": "direct_Hunyuan_tutorial_or_figure",
+      "existing": {
+        "repository": "datawhalechina/self-llm",
+        "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+        "read_date": "2026-09-19",
+        "status": "full_text_read",
+        "record_kind": "independent_article",
+        "execution": "静态阅读全文与代码；未执行下载/安装/模型/上游脚本；截图/GIF未审。",
+        "course_mapping": [
+          "12资源",
+          "13推理部署",
+          "14评测",
+          "15RAG/工具",
+          "16多模态"
+        ],
+        "path": "models/Hunyuan3D-2/01-Hunyuan3D-2 系列模型部署.md",
+        "read_scope": "正文全部段落/命令/内嵌代码和文本输出；外部仓库、链接、图像/GIF不计通读。",
+        "knowledge_points": [
+          "源码/torch依赖与自定义rasterizer/可微renderer编译；标准/mv/mini权重目录。"
+        ],
+        "writing_observations": [
+          "先解释形状和纹理两阶段所需模块，再让读者选下载范围。"
+        ],
+        "technical_caveats": [
+          "git与weights master不固定；pip/setup含编译过程与平台前提，不能称通用一键部署。",
+          "正文56+28+23=107GB却称106GB，均近似历史2025.3.20盘占用，不等于显存；全repo可含重复变体。",
+          "cd最后停differentiable_renderer未明确回根目录，后续相对路径需补。"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/systems-batch37-self03.jsonl",
+      "line": 2,
+      "row_sha256": "73187519939361d4ea2029092ab45d3723fa9d862515a964c7796b9eaafd7e7d",
+      "classification": "direct_Hunyuan_tutorial_or_figure",
+      "existing": {
+        "repository": "datawhalechina/self-llm",
+        "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+        "read_date": "2026-09-19",
+        "status": "full_text_read",
+        "record_kind": "independent_article",
+        "execution": "静态阅读全文与代码；未执行下载/安装/模型/上游脚本；截图/GIF未审。",
+        "course_mapping": [
+          "12资源",
+          "13推理部署",
+          "14评测",
+          "15RAG/工具",
+          "16多模态"
+        ],
+        "path": "models/Hunyuan3D-2/02-Hunyuan3D-2 系列模型代码调用.md",
+        "read_scope": "正文全部段落/命令/内嵌代码和文本输出；外部仓库、链接、图像/GIF不计通读。",
+        "knowledge_points": [
+          "FlowMatching shape pipeline、50steps/octree380/chunks20000、seed12345，shape→paint导出GLB。"
+        ],
+        "writing_observations": [
+          "同一鲸鱼从单视图到多视图，具体尾巴缺失是值得比较的观察；但应固定输入和指标。"
+        ],
+        "technical_caveats": [
+          "先convertRGBA再ifmodeRGB导致BackgroundRemover分支永远不进入；RGBA不等于背景已移除。",
+          "称多视图纹理实际上shape用front/left/back，paint只传front；不能说纹理直接多视图条件。",
+          "27秒7GB/15秒4GB/36秒7GB/14GB/18GB6min作者报告缺GPU型号/峰值口径；time无显式同步，未复现。",
+          "外部utils.py/pipelines.py行号无commit；未读取实际模型/FlowMatching公式，不把API说明当训练原理。"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/systems-batch37-self03.jsonl",
+      "line": 3,
+      "row_sha256": "5af7a88b2ed7cdf41241aeb6d4c38a3990105f47ff7c1d321a6b0f297ea5259b",
+      "classification": "direct_Hunyuan_tutorial_or_figure",
+      "existing": {
+        "repository": "datawhalechina/self-llm",
+        "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+        "read_date": "2026-09-19",
+        "status": "full_text_read",
+        "record_kind": "independent_article",
+        "execution": "静态阅读全文与代码；未执行下载/安装/模型/上游脚本；截图/GIF未审。",
+        "course_mapping": [
+          "12资源",
+          "13推理部署",
+          "14评测",
+          "15RAG/工具",
+          "16多模态"
+        ],
+        "path": "models/Hunyuan3D-2/03-Hunyuan3D-2 系列模型Gradio部署.md",
+        "read_scope": "正文全部段落/命令/内嵌代码和文本输出；外部仓库、链接、图像/GIF不计通读。",
+        "knowledge_points": [
+          "Gradio参数选择mini/mv/base、低显存、flashvdm、turboVAE路径映射。"
+        ],
+        "writing_observations": [
+          "标准/Turbo应给真实不同权重/步数并解释质量取舍。"
+        ],
+        "technical_caveats": [
+          "标准与Turbo六条命令逐字相同均turbo；无法形成对照。",
+          "gradio.py vs gradio_app.py混称；修改默认参数与CLI路径重复且映射key需配实际输入路径；外部源码未固定核查。"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/systems-batch37-self03.jsonl",
+      "line": 4,
+      "row_sha256": "3726fdee95436c3089e042bb7b5db5d1342fec356aedaf20d66799b76615d6ed",
+      "classification": "direct_Hunyuan_tutorial_or_figure",
+      "existing": {
+        "repository": "datawhalechina/self-llm",
+        "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+        "read_date": "2026-09-19",
+        "status": "full_text_read",
+        "record_kind": "independent_article",
+        "execution": "静态阅读全文与代码；未执行下载/安装/模型/上游脚本；截图/GIF未审。",
+        "course_mapping": [
+          "12资源",
+          "13推理部署",
+          "14评测",
+          "15RAG/工具",
+          "16多模态"
+        ],
+        "path": "models/Hunyuan3D-2/04-Hunyuan3D-2 系列模型API Server.md",
+        "read_scope": "正文全部段落/命令/内嵌代码和文本输出；外部仓库、链接、图像/GIF不计通读。",
+        "knowledge_points": [
+          "ModelWorker、并发上限5、enable_tex与base64请求输出GLB。"
+        ],
+        "writing_observations": [
+          "图像请求到文件输出应显示HTTP状态/ContentType再判断模型是否成功。"
+        ],
+        "technical_caveats": [
+          "curl无fail/状态判定，可把JSON错误响应存.glb；输出文件存在不是有效网格证明。",
+          "端口默认示例8081与启动8080需辨；main只示部分配置无法确认subfolder传递；并发5不是各卡可承受资源。"
+        ]
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/systems-batch38-self02.jsonl",
+      "line": 1,
+      "row_sha256": "4e26b504d52c161ebb64e4bd6ebb4020226079b00762329620ac03f57575b412",
+      "classification": "direct_Hunyuan_tutorial_or_figure",
+      "existing": {
+        "repository": "datawhalechina/self-llm",
+        "commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf",
+        "read_date": "2026-09-19",
+        "status": "full_text_read",
+        "execution": "静态全文/实际图像阅读；没有运行上游、安装、模型或GPU实验。",
+        "path": "models/Hy3/01-Hy3-vLLM docker部署调用.md",
+        "read_scope": "全部文字/表格/命令/代码；无图。",
+        "knowledge_points": [
+          "作者列295B总/21B激活/3.8BMTP、80+1层、GQA64/8与256K；4H20 FP8权重/FP8KV部署。"
+        ],
+        "writing_observations": [
+          "用参数、权重精度、KV精度和上下文一起解释资源条件有课程价值，但型号发布事实要一手核实。"
+        ],
+        "technical_caveats": [
+          "2026-07-06发布时间、Apache2及架构数值仅本教程作者声明，原模型卡未固定核查。",
+          "下载Tencent-Hunyuan/Hy3但挂载Hy3-FP8目录，模型精度/路径未闭合；说宿主无需Python却用ModelScope Python下载且没装。",
+          "served-model-name hy3-fp8但请求hy3；工具baseport8085与启动40061不一致。",
+          "vLLM.25.1与docker tag无digest，未实测256K，权重约300GB不代表完整内存。",
+          "模拟天气固定28且单位变化无换算；没有工具调用结果却总结准确，不能当效果证据。"
+        ],
+        "course_mapping": [
+          "09MoE",
+          "12参数/精度/资源",
+          "13部署",
+          "15工具调用"
+        ],
+        "record_kind": "independent_article"
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/minimax-m1-pages-v1.jsonl",
+      "line": 2,
+      "row_sha256": "78404c209a4bf369faafe4fde4e4deb9ff376ad4ec2e75f7b8e8392feec9e40d",
+      "classification": "cross_family_context_or_reference_only",
+      "existing": {
+        "page": 2,
+        "text_path": ".references/minimax-m1-primary-v1/page-02.txt",
+        "text_sha256": "94810ddda8f06b65097d77e930a9466dea3ecd121850afc94d8a250eb14ae0b0",
+        "text_read": "entire_extracted_page",
+        "visual_actually_viewed": false,
+        "visual_path": null,
+        "visual_sha256": null,
+        "note": "混合每7线性接1softmax；100K约25%FLOPs是作者理论比较，不能推广等比例省时。7.5T继续预训练先于SFT/RL。相关工作列混元T1只是当时披露状态。",
+        "visual_scope": null,
+        "new_Datawhale_credit": false
+      },
+      "new_full_read_credit": false
+    },
+    {
+      "record_file": "research/reading/minimax-m1-pages-v1.jsonl",
+      "line": 20,
+      "row_sha256": "f30b0de150c17bf34654e289954dc1d60db9b3230d3debae9429221a2448927d",
+      "classification": "cross_family_context_or_reference_only",
+      "existing": {
+        "page": 20,
+        "text_path": ".references/minimax-m1-primary-v1/page-20.txt",
+        "text_sha256": "2b2b3e7664547437b2e81a50d57715d4165828ea12b7a9ae46cd7f8dba249b7f",
+        "text_read": "entire_extracted_page",
+        "visual_actually_viewed": false,
+        "visual_path": null,
+        "visual_sha256": null,
+        "note": "参考含DAPO前的DeepSeekMath/HybridFlow/混元T1与高熵少数token研究；当前只读书目，不读被链接网页。",
+        "visual_scope": null,
+        "new_Datawhale_credit": false
+      },
+      "new_full_read_credit": false
+    }
+  ],
+  "matched_records": 17,
+  "new_Datawhale_credit": 0,
+  "observations": [
+    "A13B tutorial16/Top1 conflicts withits64/Top8 passage; mustcheck version-specific primary.",
+    "Hy3 tutorial modelnames/paths/ports mismatched; actual officialsource notproved by tutorial.",
+    "Hunyuan3D tutorials text alreadyread butlinkedmedia/source notallread.",
+    "Two scaling chapterlanguages haveprior readnotes; notnew Large-report reading."
+  ]
+}
