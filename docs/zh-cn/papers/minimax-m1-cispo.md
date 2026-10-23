@@ -139,6 +139,8 @@ $$
 
 沿[MiniMax‑M2/Forge带读](/zh-cn/papers/minimax-m2-forge)继续检查任务顺序、真实请求状态和共享前缀是否保持原损失。
 
+继续读[MaxProof](/zh-cn/papers/maxproof)，观察CISPO遇到长证明与生成式裁判时，错误定位、保守聚合和std过滤各自依赖什么假设。
+
 ## 8. 六个核对题
 
 <details><summary>旧概率2%、当前5%、正优势1，上界1.2。PPO和CISPO一定都停止更新吗？</summary>

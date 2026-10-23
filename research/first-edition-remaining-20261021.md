@@ -1,5 +1,7 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-23续更：MaxProof/Lab144两正式页、两交互与128资产本地验收完成；正式316+7，331测试/一构建、675DOM状态、搜索/书签/下载通过。下一核MiniMax既定范围与缺口，再其他家族/多模态/Datawhale和整书验收公开。在线/P/R GPU保持扩展设计，完整训练/GPU可选；详reading/maxproof-formal-v1.md。
+
 
 > 2026-10-23续更：Lab144在线CPU搜索/PATCH/排序/token预算/恢复/回放完成本批；两题16候选均无有效证明，16token仅接口诊断。121成员包外10命令0、五模型SHA一致、9JSON同字节。下一MaxProof/Lab144正式集成，再整书其余范围；正式314+7不变，GPU/完整训练仍可选设计。详reading/proof-population-online-v1.md。
 

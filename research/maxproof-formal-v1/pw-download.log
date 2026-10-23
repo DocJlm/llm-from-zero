@@ -1,0 +1,15 @@
+### Result
+{"passed":true,"filename":"proof-population-v1.zip","saved_path":"output/playwright/maxproof-formal/download-proof-population-v1.zip","url":"http://127.0.0.1:4205/llm-from-zero/labs/144-proof-population/proof-population-v1.zip"}
+### Ran Playwright code
+```js
+await (async page => {
+ const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'Lab144 CPU练习包',exact:true}).click()])
+ const path='output/playwright/maxproof-formal/download-proof-population-v1.zip';await download.saveAs(path)
+ const failure=await download.failure();if(failure)throw Error(failure)
+ return {passed:true,filename:download.suggestedFilename(),saved_path:path,url:download.url()}
+}
+)(page);
+```
+### Events
+- Downloading file proof-population-v1.zip ...
+- Downloaded file proof-population-v1.zip to ".playwright-cli\proof-population-v1.zip"

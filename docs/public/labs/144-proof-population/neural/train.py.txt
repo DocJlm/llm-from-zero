@@ -1,0 +1,6 @@
+import argparse
+from training import run
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--stage',choices=['G','V','F','G-RL'],required=True);p.add_argument('--source');p.add_argument('--verifier');p.add_argument('--corpus');p.add_argument('--accept',choices=['strict','minor_gaps'],default='strict');p.add_argument('--updates',type=int);p.add_argument('--max-attempts',type=int);p.add_argument('--stop-after',type=int);p.add_argument('--resume');p.add_argument('--global-batch',type=int,default=16);p.add_argument('--seed',type=int,default=144);p.add_argument('--lr',type=float,default=3e-4);p.add_argument('--sample-tokens',type=int,default=512);p.add_argument('--device',choices=['cpu','cuda'],default='cpu');p.add_argument('--precision',choices=['fp32','bf16','fp16'],default='fp32');p.add_argument('--distributed',choices=['none','ddp'],default='none');p.add_argument('--threads',type=int,default=1);p.add_argument('--dev-problems',type=int,default=64);p.add_argument('--out',required=True);a=p.parse_args()
+ a.updates=a.updates if a.updates is not None else {'G':2000,'V':2000,'F':1000,'G-RL':1000}[a.stage];a.max_attempts=a.max_attempts if a.max_attempts is not None else a.updates*10;run(a)
+if __name__=='__main__':main()

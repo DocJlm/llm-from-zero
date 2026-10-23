@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "index": 0,
+      "copy_matches": true,
+      "commands": "python -B build-data.py --out my-data\npython -B check-data.py --data my-data --out my-data-check\npython -B check-core.py --data my-data --out my-core-check --scratch my-core-scratch"
+    },
+    {
+      "index": 1,
+      "copy_matches": true,
+      "commands": "python -B search.py --data my-data --split test --limit 4 --config configs/search-small.json --out my-search\npython -B evaluate.py --data my-data --run my-search --out my-evaluation"
+    },
+    {
+      "index": 2,
+      "copy_matches": true,
+      "commands": "python -B neural/search-online.py --data data-v2 --config neural/configs/online-small.json --split test --limit 2 --g runs/g-144/checkpoint.pt --v runs/v-144/checkpoint.pt --f runs/f-144/checkpoint.pt --patch runs/patch-144/checkpoint.pt --rank runs/rank-144/checkpoint.pt --out searches/online-small\npython -B neural/evaluate-online.py --data data-v2 --run searches/online-small --out scores/online-small"
+    },
+    {
+      "index": 3,
+      "copy_matches": true,
+      "commands": "python -B neural/search-online.py --data data-v2 --config neural/configs/online-small.json --split test --limit 2 --replay neural/online-full-v2/checkpoint.json --out my-replay"
+    },
+    {
+      "index": 4,
+      "copy_matches": true,
+      "commands": "python -B check-reference.py --out my-reference"
+    }
+  ],
+  "geometry": [
+    {
+      "width": 390,
+      "name": "code",
+      "client": 390,
+      "scroll": 410,
+      "overflow": "auto",
+      "tabindex": "0",
+      "keyboard_moved": 1
+    },
+    {
+      "width": 390,
+      "name": "formula",
+      "client": 342,
+      "scroll": 475,
+      "overflow": "auto",
+      "tabindex": "0",
+      "keyboard_moved": 2
+    },
+    {
+      "width": 320,
+      "name": "code",
+      "client": 320,
+      "scroll": 410,
+      "overflow": "auto",
+      "tabindex": "0",
+      "keyboard_moved": 2
+    },
+    {
+      "width": 320,
+      "name": "formula",
+      "client": 272,
+      "scroll": 475,
+      "overflow": "auto",
+      "tabindex": "0",
+      "keyboard_moved": 6
+    }
+  ]
+}

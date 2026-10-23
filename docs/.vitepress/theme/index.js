@@ -25,6 +25,8 @@ import MusicHierarchyLab from './components/MusicHierarchyLab.vue'
 import MusicWindowLab from './components/MusicWindowLab.vue'
 import ReferencePrefixLab from './components/ReferencePrefixLab.vue'
 import AffineDensityLab from './components/AffineDensityLab.vue'
+import JudgeAgreementLab from './components/JudgeAgreementLab.vue'
+import ProofSelectionLab from './components/ProofSelectionLab.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -92,6 +94,8 @@ export default {
     app.component('MusicWindowLab', MusicWindowLab)
     app.component('ReferencePrefixLab', ReferencePrefixLab)
     app.component('AffineDensityLab', AffineDensityLab)
+    app.component('JudgeAgreementLab', JudgeAgreementLab)
+    app.component('ProofSelectionLab', ProofSelectionLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)

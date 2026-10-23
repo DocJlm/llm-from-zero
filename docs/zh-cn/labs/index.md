@@ -75,4 +75,6 @@ outline: false
 
 [Lab143：参考条件与可逆密度](./reference-voice)检查跨层泄漏、梯度分母、恢复和声音条件适配。
 
+[Lab144：证明候选与独立检查](./proof-population)记录每步证书、裁判分数、真实token预算、恢复与回放。
+
 <ContentDirectory kind="lab" />
