@@ -1,5 +1,8 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-24续更：TurboS/T1原文首批、版本映射与三候选/Lab147完整设计完成，详reading/hunyuan-turbos-primary-v1.md。下一Mamba2采用算法/源码/CPU合同和Lab147；HY2原文缺口仍在，其他家族/多模态/Datawhale/整书公开范围保留。正式323+7、Goal active、未公开。
+
+
 > 2026-10-24续更：Dense/A13B/带读/Lab146四正式页与两交互/74资源本地验收；正式323+7、343测试/一构建。下一混元其余语言/多模态及原家族/Datawhale/整书范围不缩，详reading/hunyuan-dense-a13b-formal-v1.md；Goal active、持续私有备份、未公开。
 
 

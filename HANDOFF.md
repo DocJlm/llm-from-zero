@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（TurboS/T1原文首批完成）**：2026-10-24，Goal active，父a078e313。TurboS26页文本/10原页、5PDF变体映射、T1中英说明/链接图、官方时间线已核；详reading/hunyuan-turbos-primary-v1.md与hunyuan-turbos-primary-acceptance-v1.json。TurboS3固定仓库为旧版同题报告，不当独立新代；HY2.0仅一手事件/接口/退役，完整原技术文章仍待固定。
+>
+> **发现与检查**：AMF/MF无法直接还原7A57M64F；23项等权78.69与原AVG77.9分开；UB7/StyleCtrl13、输出词元比与费用分开。25/23/14表格行核原图；5461仿射序列、92844前缀/109227切分/16383贡献/64结合律、96条件资源与标量精度算例通过。三候选8节6题、Lab147完整8节设计/6严格式，尚无Lab147实现。
+>
+> **下一与保留**：固定读Mamba2采用算法/源码→必要CPU合同→Lab147→正式页/交互；HY2.0原文续查，混元其余语言/多模态、家族/Datawhale/整书公开范围不缩。新221缓存/36网络源有SHA，旧1698缓存/72Lab145/99Lab146/90正式源/六候选锁保持；正式323+7。0新模型/GPU/生成API/依赖/代理/费用，无browser/preview；旧B与旧审阅不扩，私有持续备份，未公开/complete。
+>
+
+
 > **最新续作定位（Dense/A13B/Lab146四正式页本批完成）**：2026-10-24，Goal active，父7fd3a6b4。models/hunyuan-dense、models/hunyuan-a13b、papers/hunyuan-a13b、labs/mode-boundaries，两交互/74资源本地验收；正式323内容+7导航（180课程/38模型/47带读/57实验/1资源）。详reading/hunyuan-dense-a13b-formal-v1.md及hunyuan-dense-a13b-formal-acceptance-v1.json。
 >
 > **验证**：343测试/一构建、348解析+72形状DOM状态、10额外协议边界、32明暗布局/8大字号、24答案/8公式、五搜索[1, 1, 1, 1, 1]/12互链/5复制/四篇收藏与刷新恢复；1338链接/404路径，68成员336664B下载同原包。38PNG实看14；旧ZIP根目录、未编号标题和候选公式计数断言失败及修正留存。

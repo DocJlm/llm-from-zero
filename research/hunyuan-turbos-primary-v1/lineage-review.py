@@ -1,0 +1,21 @@
+from pathlib import Path
+import json,hashlib,re
+R=Path(__file__).resolve().parents[2];D=Path(__file__).resolve().parent;C=R/'.references/hunyuan-turbos-primary-v1'
+def rec(p):return {'path':p.relative_to(R).as_posix(),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+def put(name,v):
+ with (D/name).open('x',encoding='utf8',newline='\n') as f:json.dump(v,f,ensure_ascii=False,indent=2);f.write('\n')
+inv=json.loads((D/'repository-inventory.json').read_bytes());assert all(not x['truncated'] for x in inv.values());tree={k:{x['path'] for x in v['tree'] if x['type']=='blob'} for k,v in inv.items()}
+assert tree['TurboS3']=={'Hunyuan-Turbos_Report.pdf','README.md'}
+missing=['Hunyuan_TurboS_Report.pdf','Figures/intro_p_v1.png','Figures/table3.png','Figures/table4.png'];assert all(x not in tree['TurboS3'] for x in missing)
+assert all(not any(p.endswith(x) for x in ['.py','.safetensors','.bin','.pt']) for files in tree.values() for p in files)
+query=json.loads((C/'discovery/public-list-1.json').read_bytes());assert query['code']==0 and query['data']['totalNum']==len(query['data']['list'])==11
+records={'passed':True,'repositories_model_source_or_weights_in_checked_tree':False,'tree_scope':{k:len(v) for k,v in tree.items()},'TurboS3_missing_relative_links':missing,'version_identity':json.loads((D/'version-review.json').read_bytes()),'events':[
+ {'event':'T1-Preview on Yuanbao','when':'2025-02 mid-month','base':'medium-scale Hunyuan','evidence':rec(C/'T1/README.md')},
+ {'event':'TurboS fixed API version20250226','when':'2025-02-26','not_same_as_20250416_evaluation':True,'evidence':rec(C/'official/release-history.decoded.html')},
+ {'event':'T1 formal release','when':'2025-03-21','base':'TurboS','evidence':rec(C/'official/t1-release.decoded.html')},
+ {'event':'HY2.0 Think / Instruct listed in official product history','when':['2025-11-09','2025-11-11'],'base_changed_from_TurboS':True,'evidence':rec(C/'official/release-history.decoded.html')},
+ {'event':'Listed old language APIs retired','when':'2026-06-22','scope':'Tencent Hunyuan platform models named in notice; no global all-products claim','old_platform_full_shutdown':'2026-09-30','evidence':rec(C/'official/retirement.decoded.html')}
+ ],'ADP_rows_actually_read':{'scope':'Only four rows in model table; extracted text around T1/TurboS/HY2.0, not entire article','T1':{'max_input_k':32,'max_output_k':64},'TurboS_latest':{'max_input_k':32,'max_output_k':16},'HY2_Think':{'max_input_k':128,'max_output_k':64},'HY2_Instruct':{'max_input_k':128,'max_output_k':16},'not_context_quality_guarantees':True,'evidence':rec(C/'official/adp-model-introduction.decoded.html')},'HY2_primary_technical_gap':{'reprint_url':'https://developer.cloud.tencent.com/article/2598835','reprint_explicitly_labels_itself_reproduced':True,'original_link_extracted_from_public_sourceLink':'https://mp.weixin.qq.com/s/bIZq1KOEVUJIrBRgHiyZkA','web_open_failed':True,'direct_fetch_returned_environment_verification_page':True,'original_article_not_read':True,'reprint_parameters_and_training_claims_not_adopted_as_verified_primary':True,'official_home_all_public_list_readonly_query':{'count':11,'HY2_entry_found':False,'no_absence_on_entire_internet_claim':True,'evidence':rec(C/'discovery/public-list-1.json')},'first_public_list_request_404':'Used page origin before inspecting API-host mapping; fixed to api.hunyuan.tencent.com for same public read endpoint; original failure retained','no_private_or_admin_endpoints_called':True},'public_service_calls_were_metadata_only':True,'new_inference_API_calls':0}
+put('lineage-review.json',records)
+with (R/'research/reading/hunyuan-turbos-files-v1.jsonl').open('a',encoding='utf8',newline='\n') as f:f.write(json.dumps({'path':records['ADP_rows_actually_read']['evidence']['path'],'sha256':records['ADP_rows_actually_read']['evidence']['sha256'],'status':'partial_table_rows_read','scope':'Four named rows: hunyuan-T1-latest, hunyuan-turbos-latest, HY2.0 Think andInstruct','observation':'Separate service input/output caps from architecture context andquality; current availability uses later retirement notices.'},ensure_ascii=False)+'\n')
+print({'passed':True,'formal_model_source_repos':0,'missing_S3_links':4,'HY2_full_original_read':False,'ADP_rows':4,'official_public_list_items':11})
