@@ -1,0 +1,1 @@
+async page => ({range:await page.locator('[data-mode-boundary] input[type=range]').evaluate(el=>({value:el.value,max:el.max,disabled:el.disabled,focused:el===document.activeElement})),result:await page.locator('[data-mode-boundary] .mode-result').innerText(),controls:await page.locator('[data-mode-boundary] select').evaluateAll(es=>es.map(e=>({id:e.id,value:e.value})))})

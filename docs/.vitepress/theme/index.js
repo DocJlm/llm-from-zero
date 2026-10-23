@@ -29,6 +29,8 @@ import JudgeAgreementLab from './components/JudgeAgreementLab.vue'
 import ProofSelectionLab from './components/ProofSelectionLab.vue'
 import ExpertCapacityLab from './components/ExpertCapacityLab.vue'
 import KVStorageLab from './components/KVStorageLab.vue'
+import HeadGeometryLab from './components/HeadGeometryLab.vue'
+import ModeBoundaryLab from './components/ModeBoundaryLab.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -100,6 +102,8 @@ export default {
     app.component('ProofSelectionLab', ProofSelectionLab)
     app.component('ExpertCapacityLab', ExpertCapacityLab)
     app.component('KVStorageLab', KVStorageLab)
+    app.component('HeadGeometryLab', HeadGeometryLab)
+    app.component('ModeBoundaryLab', ModeBoundaryLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)

@@ -5977,6 +5977,68 @@
     "link": "/zh-cn/papers/minimax01"
   },
   {
+    "id": "model-hunyuan-dense",
+    "title": "混元 Dense：同样叫7B，怎样确认拿到的是哪一个模型",
+    "description": "从0124到七月Dense，检查版本身份、显式头维、缓存和模板模式。",
+    "kind": "model",
+    "part": "稀疏专家与长上下文",
+    "order": 141,
+    "sourceChecked": "2026-10-24",
+    "prerequisites": [
+      {
+        "id": "course-mixture-of-experts",
+        "title": "MoE路由、容量与参数账",
+        "link": "/zh-cn/course/09-modern-architectures/mixture-of-experts"
+      },
+      {
+        "id": "course-causal-attention",
+        "title": "因果注意力与历史缓存",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "model-hunyuan-a13b",
+      "paper-hunyuan-a13b",
+      "lab-mode-boundaries",
+      "model-hunyuan-large"
+    ],
+    "sources": [
+      {
+        "title": "0124固定发布仓库",
+        "url": "https://github.com/Tencent-Hunyuan/Tencent-Hunyuan-7B-0124/tree/e79ba85e925e2d6ee7c8ffe4ca3228979af37645",
+        "version": "一月发布与后续修改分开；未下载原模型权重"
+      },
+      {
+        "title": "七月Dense固定发布仓库",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan-7B/tree/49c25a00ec7e9cd57b9914408eecad9754c77462",
+        "version": "采用README、模板、分词与语言代码；14个当前/历史配置独立固定"
+      },
+      {
+        "title": "A13B固定技术报告与源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan-A13B/tree/2798f3c8b6a69e0ce93950b0d2417203cf950fa0",
+        "version": "GitHub报告14页全文/6原页；采用源码通读与已读基底差异映射"
+      },
+      {
+        "title": "A13B arXiv v1",
+        "url": "https://arxiv.org/abs/2609.27284v1",
+        "version": "14页与GitHub版对齐，实际读全部10差异块及2原页；不重复计全文"
+      },
+      {
+        "title": "Transformers 4.57.3原生混元实现",
+        "url": "https://github.com/huggingface/transformers/tree/v4.57.3/src/transformers/models",
+        "version": "采用hunyuan_v1_dense/hunyuan_v1_moe代码与相关位置/分词接口；非完整框架通读"
+      }
+    ],
+    "family": "Hunyuan",
+    "versions": [
+      "Dense 0124",
+      "Dense 2025-07"
+    ],
+    "navTitle": "混元Dense版本与模式",
+    "slug": "models/hunyuan-dense",
+    "link": "/zh-cn/models/hunyuan-dense"
+  },
+  {
     "id": "lab-glm130b-gradient-shrink",
     "title": "用CPU区分缩梯度与缩小参数更新",
     "description": "真实运行标量自动求导、SGD与Adam，检查共享路径、历史矩、裁剪、衰减和半精度溢出，再设计完整模型比较。",
@@ -6130,6 +6192,67 @@
     "slug": "labs/chatglm-context-budget",
     "link": "/zh-cn/labs/chatglm-context-budget",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/128-chatglm-context-budget/README.md"
+  },
+  {
+    "id": "model-hunyuan-a13b",
+    "title": "Hunyuan-A13B：专家选得更多，回答也要更长吗",
+    "description": "沿64选8、训练阶段和快慢模式，分清参数、预算与评测分母。",
+    "kind": "model",
+    "part": "稀疏专家与长上下文",
+    "order": 142,
+    "sourceChecked": "2026-10-24",
+    "prerequisites": [
+      {
+        "id": "course-mixture-of-experts",
+        "title": "MoE路由、容量与参数账",
+        "link": "/zh-cn/course/09-modern-architectures/mixture-of-experts"
+      },
+      {
+        "id": "course-causal-attention",
+        "title": "因果注意力与历史缓存",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "model-hunyuan-dense",
+      "paper-hunyuan-a13b",
+      "lab-mode-boundaries",
+      "model-hunyuan-large"
+    ],
+    "sources": [
+      {
+        "title": "0124固定发布仓库",
+        "url": "https://github.com/Tencent-Hunyuan/Tencent-Hunyuan-7B-0124/tree/e79ba85e925e2d6ee7c8ffe4ca3228979af37645",
+        "version": "一月发布与后续修改分开；未下载原模型权重"
+      },
+      {
+        "title": "七月Dense固定发布仓库",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan-7B/tree/49c25a00ec7e9cd57b9914408eecad9754c77462",
+        "version": "采用README、模板、分词与语言代码；14个当前/历史配置独立固定"
+      },
+      {
+        "title": "A13B固定技术报告与源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan-A13B/tree/2798f3c8b6a69e0ce93950b0d2417203cf950fa0",
+        "version": "GitHub报告14页全文/6原页；采用源码通读与已读基底差异映射"
+      },
+      {
+        "title": "A13B arXiv v1",
+        "url": "https://arxiv.org/abs/2609.27284v1",
+        "version": "14页与GitHub版对齐，实际读全部10差异块及2原页；不重复计全文"
+      },
+      {
+        "title": "Transformers 4.57.3原生混元实现",
+        "url": "https://github.com/huggingface/transformers/tree/v4.57.3/src/transformers/models",
+        "version": "采用hunyuan_v1_dense/hunyuan_v1_moe代码与相关位置/分词接口；非完整框架通读"
+      }
+    ],
+    "family": "Hunyuan",
+    "versions": [
+      "A13B 2025"
+    ],
+    "navTitle": "混元A13B多专家与模式",
+    "slug": "models/hunyuan-a13b",
+    "link": "/zh-cn/models/hunyuan-a13b"
   },
   {
     "id": "paper-minimax-m2-forge",
@@ -6514,6 +6637,64 @@
     "originalUrl": "https://arxiv.org/abs/2411.02265v3",
     "slug": "papers/hunyuan-large",
     "link": "/zh-cn/papers/hunyuan-large"
+  },
+  {
+    "id": "paper-hunyuan-a13b",
+    "title": "带读Hunyuan-A13B：从模型名字追到输入、分母和运行条件",
+    "description": "对齐两个报告版本，从图表和源码检查输入边界、数值与未知条件。",
+    "kind": "paper",
+    "part": "架构与系统",
+    "order": 147,
+    "sourceChecked": "2026-10-24",
+    "prerequisites": [
+      {
+        "id": "course-mixture-of-experts",
+        "title": "MoE路由、容量与参数账",
+        "link": "/zh-cn/course/09-modern-architectures/mixture-of-experts"
+      },
+      {
+        "id": "course-causal-attention",
+        "title": "因果注意力与历史缓存",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "model-hunyuan-dense",
+      "model-hunyuan-a13b",
+      "lab-mode-boundaries",
+      "model-hunyuan-large"
+    ],
+    "sources": [
+      {
+        "title": "0124固定发布仓库",
+        "url": "https://github.com/Tencent-Hunyuan/Tencent-Hunyuan-7B-0124/tree/e79ba85e925e2d6ee7c8ffe4ca3228979af37645",
+        "version": "一月发布与后续修改分开；未下载原模型权重"
+      },
+      {
+        "title": "七月Dense固定发布仓库",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan-7B/tree/49c25a00ec7e9cd57b9914408eecad9754c77462",
+        "version": "采用README、模板、分词与语言代码；14个当前/历史配置独立固定"
+      },
+      {
+        "title": "A13B固定技术报告与源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan-A13B/tree/2798f3c8b6a69e0ce93950b0d2417203cf950fa0",
+        "version": "GitHub报告14页全文/6原页；采用源码通读与已读基底差异映射"
+      },
+      {
+        "title": "A13B arXiv v1",
+        "url": "https://arxiv.org/abs/2609.27284v1",
+        "version": "14页与GitHub版对齐，实际读全部10差异块及2原页；不重复计全文"
+      },
+      {
+        "title": "Transformers 4.57.3原生混元实现",
+        "url": "https://github.com/huggingface/transformers/tree/v4.57.3/src/transformers/models",
+        "version": "采用hunyuan_v1_dense/hunyuan_v1_moe代码与相关位置/分词接口；非完整框架通读"
+      }
+    ],
+    "originalTitle": "Hunyuan-A13B Technical Report",
+    "originalUrl": "https://arxiv.org/abs/2609.27284v1",
+    "slug": "papers/hunyuan-a13b",
+    "link": "/zh-cn/papers/hunyuan-a13b"
   },
   {
     "id": "lab-index-pool",
@@ -7193,6 +7374,70 @@
     "slug": "labs/expert-cache",
     "link": "/zh-cn/labs/expert-cache",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/145-expert-cache/README.md"
+  },
+  {
+    "id": "lab-mode-boundaries",
+    "title": "Lab146：同一道题，两种输出，边界要由谁决定",
+    "description": "用原创整数世界检查模式输入、严格解析、无丢弃路由、恢复与独立评分。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 160,
+    "sourceChecked": "2026-10-24",
+    "prerequisites": [
+      {
+        "id": "course-mixture-of-experts",
+        "title": "MoE路由、容量与参数账",
+        "link": "/zh-cn/course/09-modern-architectures/mixture-of-experts"
+      },
+      {
+        "id": "course-causal-attention",
+        "title": "因果注意力与历史缓存",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "model-hunyuan-dense",
+      "model-hunyuan-a13b",
+      "paper-hunyuan-a13b",
+      "model-hunyuan-large"
+    ],
+    "sources": [
+      {
+        "title": "0124固定发布仓库",
+        "url": "https://github.com/Tencent-Hunyuan/Tencent-Hunyuan-7B-0124/tree/e79ba85e925e2d6ee7c8ffe4ca3228979af37645",
+        "version": "一月发布与后续修改分开；未下载原模型权重"
+      },
+      {
+        "title": "七月Dense固定发布仓库",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan-7B/tree/49c25a00ec7e9cd57b9914408eecad9754c77462",
+        "version": "采用README、模板、分词与语言代码；14个当前/历史配置独立固定"
+      },
+      {
+        "title": "A13B固定技术报告与源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan-A13B/tree/2798f3c8b6a69e0ce93950b0d2417203cf950fa0",
+        "version": "GitHub报告14页全文/6原页；采用源码通读与已读基底差异映射"
+      },
+      {
+        "title": "A13B arXiv v1",
+        "url": "https://arxiv.org/abs/2609.27284v1",
+        "version": "14页与GitHub版对齐，实际读全部10差异块及2原页；不重复计全文"
+      },
+      {
+        "title": "Transformers 4.57.3原生混元实现",
+        "url": "https://github.com/huggingface/transformers/tree/v4.57.3/src/transformers/models",
+        "version": "采用hunyuan_v1_dense/hunyuan_v1_moe代码与相关位置/分词接口；非完整框架通读"
+      }
+    ],
+    "code": "labs/146-mode-boundaries/README.md",
+    "hardware": "标准库CPU；可选PyTorch单CPU/CUDA；2/4/8GPU完整扩展设计",
+    "goals": [
+      "把模式指令、用户文字、可信预填和新输出分开",
+      "核显式头维、逐层缓存、因果路由与辅助损失",
+      "对真实失败输出独立计分，验证训练和生成中途恢复"
+    ],
+    "slug": "labs/mode-boundaries",
+    "link": "/zh-cn/labs/mode-boundaries",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/146-mode-boundaries/README.md"
   },
   {
     "id": "course-files-paths-terminal",

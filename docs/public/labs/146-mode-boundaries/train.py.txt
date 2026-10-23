@@ -1,0 +1,4 @@
+import argparse
+from training import run
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--out',required=True);p.add_argument('--config');p.add_argument('--updates',type=int,default=1000);p.add_argument('--batch',type=int,default=32);p.add_argument('--seed',type=int,default=146);p.add_argument('--lr',type=float,default=3e-4);p.add_argument('--aux',type=float,default=.01);p.add_argument('--device',choices=['cpu','cuda'],default='cpu');p.add_argument('--precision',choices=['fp32','bf16'],default='fp32');p.add_argument('--threads',type=int,default=1);p.add_argument('--validate-every',type=int,default=100);p.add_argument('--validation-limit',type=int,default=0);p.add_argument('--save-every',type=int,default=100);p.add_argument('--resume');p.add_argument('--stop-after',type=int);run(p.parse_args())

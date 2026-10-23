@@ -350,6 +350,8 @@ python -X utf8 labs/49-moe-mtp/verify_saved.py
 
 [混元Large专题](/zh-cn/models/hunyuan-large#capacity-order)进一步区分报告回收、发布容量和自回归分配顺序；[Lab145](/zh-cn/labs/expert-cache)可运行完整缩小实验。
 
+[A13B专题](/zh-cn/models/hunyuan-a13b)进一步比较无丢弃TopK与依赖整组容量的分配；[Lab146](/zh-cn/labs/mode-boundaries#model-contract)给出原创因果路由和辅助损失检查。
+
 ## 练习
 
 ### 1. 一层 MoE 到底有多少参数

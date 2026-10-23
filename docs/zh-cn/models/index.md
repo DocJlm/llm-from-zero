@@ -63,4 +63,6 @@ outline: false
 
 [混元Large](/zh-cn/models/hunyuan-large)把总参数、路由容量和跨层缓存分别算清，再核对公开源码实际怎样保存历史。
 
+[混元Dense](/zh-cn/models/hunyuan-dense)核对同名版本与显式头维；[A13B](/zh-cn/models/hunyuan-a13b)继续比较64选8、快慢模式与完整参数账。
+
 <ContentDirectory kind="model" />

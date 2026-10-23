@@ -79,4 +79,6 @@ outline: false
 
 [Lab145：专家路由与共享缓存](/zh-cn/labs/expert-cache)用原创档案世界核容量、因果性、训练/生成恢复和独立评分。
 
+[Lab146：同题两种输出](/zh-cn/labs/mode-boundaries)提供原创整数世界、严格协议、小模型与训练/生成恢复实验。
+
 <ContentDirectory kind="lab" />

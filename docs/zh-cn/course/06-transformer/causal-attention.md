@@ -330,6 +330,8 @@ $$
 
 [Lab145缓存实验](/zh-cn/labs/expert-cache#cache-contract)继续检查注意力之外的路由是否也保持因果性；[Large带读](/zh-cn/papers/hunyuan-large#source-and-storage)区分KV来源、变换与实际存储。
 
+[Dense显式头维交互](/zh-cn/models/hunyuan-dense#position-boundary)检查Q投影与KV形状为何不总由隐藏宽度均分；[Lab146](/zh-cn/labs/mode-boundaries#training-recovery)继续验证请求绑定与缓存恢复。
+
 ## 练习
 
 ### 1. Q、K、V分别有多大？

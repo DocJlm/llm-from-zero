@@ -43,4 +43,6 @@ outline: false
 
 [Hunyuan-Large带读](/zh-cn/papers/hunyuan-large)沿来源、归一化、存储和损失的调用链，检查报告与发布实现各自支持什么结论。
 
+[A13B带读](/zh-cn/papers/hunyuan-a13b)把报告版本、训练阶段、模式边界和表格分母逐项对齐。
+
 <ContentDirectory kind="paper" />

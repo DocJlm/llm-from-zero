@@ -1,0 +1,4 @@
+import argparse
+from generation import run
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--checkpoint',required=True);p.add_argument('--out',required=True);p.add_argument('--split',choices=['validation','test','unseen'],default='test');p.add_argument('--limit',type=int,default=6);p.add_argument('--modes',choices=['both','fast','trace'],default='both');p.add_argument('--max-new',type=int,default=64);p.add_argument('--prefill',choices=['none','fast-empty'],default='none');p.add_argument('--seed',type=int,default=146);p.add_argument('--temperature',type=float,default=.7);p.add_argument('--device',choices=['cpu','cuda'],default='cpu');p.add_argument('--threads',type=int,default=1);p.add_argument('--resume');p.add_argument('--stop-after',type=int);run(p.parse_args())
