@@ -1,5 +1,8 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **2026-10-24代码合同续作**：Dense/A13B采用语言源码、词表及CPU合同完成本批；见reading/hunyuan-dense-a13b-code-v1.md。直接Lab146实现及正式集成，其他混元/家族/多模态/Datawhale与整书公开范围保持；正式319+7，Goal active。
+
+
 > **2026-10-24续作**：Dense/A13B原文、模板与三候选/Lab146完整设计完成研究批，见reading/hunyuan-dense-a13b-intake-v1.md。正式仍319+7；完整采用源码/小配置合同、Lab146实现及正式集成待续。其他混元语言/多模态、其他家族、Datawhale与整书公开验收范围不缩，Goal active。
 
 

@@ -1,0 +1,574 @@
+[
+  {
+    "kind": "replace",
+    "base_lines": [
+      63,
+      63
+    ],
+    "new_lines": [
+      63,
+      71
+    ],
+    "base_text": "def topkgating(logits: Tensor, topk: int):",
+    "new_text": "def topkgating(\n        logits: Tensor, \n        topk: int, \n        group_limited_greedy: bool=False, \n        n_group: int=None, \n        topk_group: int=None, \n        norm_topk_prob: bool=False,\n        routed_scaling_factor: float=1.0\n    ):"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      66,
+      65
+    ],
+    "new_lines": [
+      74,
+      95
+    ],
+    "base_text": "",
+    "new_text": "\n    if group_limited_greedy:\n        group_shape = list(gates.shape[:-1])+[n_group,gates.shape[-1] // n_group]\n        group_scores = (\n            gates.reshape(group_shape).max(dim=-1).values\n        )  # [n, n_group]\n        group_idx = torch.topk(\n            group_scores, topk_group, dim=-1, sorted=False\n        )[\n            1\n        ]  # [n, top_k_group]\n        group_mask = torch.zeros_like(group_scores)  # [n, n_group]\n        group_mask.scatter_(1, group_idx, 1)  # [n, n_group]\n        score_mask = (\n            group_mask.unsqueeze(-1)\n            .expand(\n                group_shape\n            )\n            .reshape(list(gates.shape))\n        )  # [n, e]\n        gates = gates.masked_fill(~score_mask.bool(), 0.0)\n"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      79,
+      82
+    ],
+    "new_lines": [
+      109,
+      115
+    ],
+    "base_text": "    gates_s = torch.clamp(\n        torch.matmul(expert_mask.float(), gates.unsqueeze(-1)).sum(dim=1), min=torch.finfo(gates.dtype).eps\n    )\n    router_probs = gates / gates_s",
+    "new_text": "    if norm_topk_prob and topk > 1:\n        gates_s = torch.clamp(\n            torch.matmul(expert_mask.float(), gates.unsqueeze(-1)).sum(dim=1), min=torch.finfo(gates.dtype).eps\n        )\n        router_probs = gates / gates_s\n    else:\n        router_probs = gates * routed_scaling_factor"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      126,
+      126
+    ],
+    "new_lines": [
+      159,
+      159
+    ],
+    "base_text": "    exp_capacity_rate = exp_counts_capacity / (logits.shape[0]*topk)",
+    "new_text": "    exp_capacity_rate = exp_counts_capacity / (logits.shape[0] * topk)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      170,
+      170
+    ],
+    "new_lines": [
+      203,
+      203
+    ],
+    "base_text": "        drop_idx = drop_mask.nonzero().view(-1)",
+    "new_text": "        drop_idx = drop_mask.nonzero().reshape(-1)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      256,
+      256
+    ],
+    "new_lines": [
+      289,
+      289
+    ],
+    "base_text": "        inv_freq = inv_freq.bfloat16()",
+    "new_text": "        # inv_freq = inv_freq.bfloat16()"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      359,
+      358
+    ],
+    "new_lines": [
+      392,
+      496
+    ],
+    "base_text": "",
+    "new_text": "# Inverse dim formula to find dim based on number of rotations\ndef yarn_find_correction_dim(\n    num_rotations, dim, base=10000, max_position_embeddings=2048\n):\n    return (dim * math.log(max_position_embeddings / (num_rotations * 2 * math.pi))) / (\n        2 * math.log(base)\n    )\n\n\n# Find dim range bounds based on rotations\ndef yarn_find_correction_range(\n    low_rot, high_rot, dim, base=10000, max_position_embeddings=2048\n):\n    low = math.floor(\n        yarn_find_correction_dim(low_rot, dim, base, max_position_embeddings)\n    )\n    high = math.ceil(\n        yarn_find_correction_dim(high_rot, dim, base, max_position_embeddings)\n    )\n    return max(low, 0), min(high, dim - 1)  # Clamp values just in case\n\n\ndef yarn_get_mscale(scale=1, mscale=1):\n    if scale <= 1:\n        return 1.0\n    return 0.1 * mscale * math.log(scale) + 1.0\n\n\ndef yarn_linear_ramp_mask(min, max, dim):\n    if min == max:\n        max += 0.001  # Prevent singularity\n\n    linear_func = (torch.arange(dim, dtype=torch.float32) - min) / (max - min)\n    ramp_func = torch.clamp(linear_func, 0, 1)\n    return ramp_func\n\n\nclass DeepseekV2YarnRotaryEmbedding(HunYuanRotaryEmbedding):\n\n    def __init__(\n        self,\n        dim,\n        max_position_embeddings=2048,\n        base=10000,\n        device=None,\n        scaling_factor=1.0,\n        original_max_position_embeddings=4096,\n        beta_fast=32,\n        beta_slow=1,\n        mscale=1,\n        mscale_all_dim=0,\n    ):\n        self.scaling_factor = scaling_factor\n        self.original_max_position_embeddings = original_max_position_embeddings\n        self.beta_fast = beta_fast\n        self.beta_slow = beta_slow\n        self.mscale = mscale\n        self.mscale_all_dim = mscale_all_dim\n        super().__init__(dim, max_position_embeddings, base, device)\n\n    def _set_cos_sin_cache(self, seq_len, device, dtype):\n        self.max_seq_len_cached = seq_len\n        dim = self.dim\n\n        freq_extra = 1.0 / (\n            self.base\n            ** (torch.arange(0, dim, 2, dtype=torch.float32, device=device) / dim)\n        )\n        freq_inter = 1.0 / (\n            self.scaling_factor\n            * self.base\n            ** (torch.arange(0, dim, 2, dtype=torch.float32, device=device) / dim)\n        )\n\n        low, high = yarn_find_correction_range(\n            self.beta_fast,\n            self.beta_slow,\n            dim,\n            self.base,\n            self.original_max_position_embeddings,\n        )\n        inv_freq_mask = 1.0 - yarn_linear_ramp_mask(low, high, dim // 2).to(\n            device=device, dtype=torch.float32\n        )\n        inv_freq = freq_inter * (1 - inv_freq_mask) + freq_extra * inv_freq_mask\n        self.register_buffer(\"inv_freq\", inv_freq, persistent=False)\n\n        t = torch.arange(seq_len, device=device, dtype=torch.float32)\n\n        freqs = torch.outer(t, inv_freq)\n\n        _mscale = float(\n            yarn_get_mscale(self.scaling_factor, self.mscale)\n            / yarn_get_mscale(self.scaling_factor, self.mscale_all_dim)\n        )\n\n        emb = torch.cat((freqs, freqs), dim=-1)\n        self.register_buffer(\n            \"cos_cached\", (emb.cos() * _mscale).to(dtype), persistent=False\n        )\n        self.register_buffer(\n            \"sin_cached\", (emb.sin() * _mscale).to(dtype), persistent=False\n        )\n\n"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      366,
+      366
+    ],
+    "new_lines": [
+      504,
+      504
+    ],
+    "base_text": "def apply_rotary_pos_emb(q, k, cos, sin, position_ids, unsqueeze_dim=1):",
+    "new_text": "def apply_rotary_pos_emb(q, k, cos, sin, position_ids, unsqueeze_dim=1, mla=False):"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      389,
+      388
+    ],
+    "new_lines": [
+      527,
+      534
+    ],
+    "base_text": "",
+    "new_text": "\n    if mla:\n        b, h, s, d = q.shape\n        q = q.reshape(b, h, s, d // 2, 2).transpose(4, 3).reshape(b, h, s, d)\n\n        b, h, s, d = k.shape\n        k = k.reshape(b, h, s, d // 2, 2).transpose(4, 3).reshape(b, h, s, d)\n"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      395,
+      395
+    ],
+    "new_lines": [
+      541,
+      544
+    ],
+    "base_text": "    def __init__(self, config: HunYuanConfig, layer_idx=None, is_shared_mlp=False):",
+    "new_text": "    \"\"\"\n    使用 SwiGLU 的 MLP\n    \"\"\"\n    def __init__(self, config: HunYuanConfig, layer_idx=None, is_shared_mlp=False, is_moe=False):"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      400,
+      406
+    ],
+    "new_lines": [
+      549,
+      562
+    ],
+    "base_text": "        if is_shared_mlp:\n            self.intermediate_size = config.intermediate_size * config.num_shared_expert\n        else:\n            self.intermediate_size = config.intermediate_size\n        self.gate_proj = nn.Linear(self.hidden_size, self.intermediate_size, bias=False)\n        self.up_proj = nn.Linear(self.hidden_size, self.intermediate_size, bias=False)\n        self.down_proj = nn.Linear(self.intermediate_size, self.hidden_size, bias=False)",
+    "new_text": "\n        self.intermediate_size = config.intermediate_size\n        if is_shared_mlp or is_moe:\n            # 如果是 moe 的话，优先用 moe_intermediate_size\n            if config.moe_intermediate_size is not None:\n                self.intermediate_size = config.moe_intermediate_size if isinstance(config.moe_intermediate_size, int) else config.moe_intermediate_size[layer_idx]\n            \n            if is_shared_mlp:\n                num_shared_expert = config.num_shared_expert if isinstance(config.num_shared_expert, int) else config.num_shared_expert[layer_idx]\n                self.intermediate_size *= num_shared_expert\n\n        self.intermediate_size *= 2     # SwiGLU\n        self.gate_and_up_proj = nn.Linear(self.hidden_size, self.intermediate_size, bias=config.mlp_bias)\n        self.down_proj = nn.Linear(self.intermediate_size // 2, self.hidden_size, bias=config.mlp_bias)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      410,
+      427
+    ],
+    "new_lines": [
+      566,
+      568
+    ],
+    "base_text": "        if self.config.pretraining_tp > 1:\n            slice = self.intermediate_size // self.config.pretraining_tp\n            gate_proj_slices = self.gate_proj.weight.split(slice, dim=0)\n            up_proj_slices = self.up_proj.weight.split(slice, dim=0)\n            down_proj_slices = self.down_proj.weight.split(slice, dim=1)\n\n            gate_proj = torch.cat(\n                [F.linear(x, gate_proj_slices[i]) for i in range(self.config.pretraining_tp)], dim=-1\n            )\n            up_proj = torch.cat([F.linear(x, up_proj_slices[i]) for i in range(self.config.pretraining_tp)], dim=-1)\n\n            intermediate_states = (self.act_fn(gate_proj) * up_proj).split(slice, dim=2)\n            down_proj = [\n                F.linear(intermediate_states[i], down_proj_slices[i]) for i in range(self.config.pretraining_tp)\n            ]\n            down_proj = sum(down_proj)\n        else:\n            down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))",
+    "new_text": "        gate_and_up_proj = self.gate_and_up_proj(x)\n        x1, x2 = gate_and_up_proj.chunk(2, dim=2)\n        down_proj = self.down_proj(x1 * self.act_fn(x2))"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      437,
+      437
+    ],
+    "new_lines": [
+      578,
+      578
+    ],
+    "base_text": "        self.moe_topk = config.moe_topk",
+    "new_text": "        self.moe_topk = config.moe_topk if isinstance(config.moe_topk, int) else config.moe_topk[layer_idx]"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      441,
+      441
+    ],
+    "new_lines": [
+      582,
+      589
+    ],
+    "base_text": "        self.wg = nn.Linear(config.hidden_size, config.num_experts, bias=False, dtype=torch.float32)",
+    "new_text": "        num_experts = config.num_experts if isinstance(config.num_experts, int) else config.num_experts[layer_idx]\n        self.wg = nn.Linear(config.hidden_size, num_experts, bias=False, dtype=torch.float32)\n\n        # DeepSeek gating args\n        self.routed_scaling_factor = config.routed_scaling_factor\n        self.n_group = config.n_group\n        self.topk_group = config.topk_group\n        self.group_limited_greedy = config.group_limited_greedy"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      452,
+      452
+    ],
+    "new_lines": [
+      600,
+      600
+    ],
+    "base_text": "            gate_output = topkgating(logits, self.moe_topk)",
+    "new_text": "            gate_output = topkgating(logits, self.moe_topk, group_limited_greedy=self.group_limited_greedy, n_group=self.n_group, topk_group=self.topk_group, routed_scaling_factor=self.routed_scaling_factor)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      463,
+      463
+    ],
+    "new_lines": [
+      611,
+      611
+    ],
+    "base_text": "        self.num_experts = config.num_experts",
+    "new_text": "        self.num_experts = config.num_experts if isinstance(config.num_experts, int) else config.num_experts[layer_idx]"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      468,
+      468
+    ],
+    "new_lines": [
+      616,
+      616
+    ],
+    "base_text": "            [HunYuanMLP(config, layer_idx=layer_idx, is_shared_mlp=False) for _ in range(config.num_experts)]",
+    "new_text": "            [HunYuanMLP(config, layer_idx=layer_idx, is_shared_mlp=False, is_moe=True) for _ in range(self.num_experts)]"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      531,
+      531
+    ],
+    "new_lines": [
+      679,
+      680
+    ],
+    "base_text": "        self.head_dim = self.hidden_size // self.num_heads",
+    "new_text": "        # self.head_dim = self.hidden_size // self.num_heads\n        self.head_dim = config.attention_head_dim"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      538,
+      537
+    ],
+    "new_lines": [
+      687,
+      688
+    ],
+    "base_text": "",
+    "new_text": "        self.hidden_size_q = self.head_dim * self.num_heads\n        self.hidden_size_kv = self.head_dim * self.num_key_value_heads"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      539,
+      542
+    ],
+    "new_lines": [
+      690,
+      700
+    ],
+    "base_text": "        if (self.head_dim * self.num_heads) != self.hidden_size:\n            raise ValueError(\n                f\"hidden_size must be divisible by num_heads (got `hidden_size`: {self.hidden_size}\"\n                f\" and `num_heads`: {self.num_heads}).\"",
+    "new_text": "        # if (self.head_dim * self.num_heads) != self.hidden_size:\n        #     raise ValueError(\n        #         f\"hidden_size must be divisible by num_heads (got `hidden_size`: {self.hidden_size}\"\n        #         f\" and `num_heads`: {self.num_heads}).\"\n        #     )\n\n        if self.attention_type == 'self':\n            self.qkv_proj = nn.Linear(\n                self.hidden_size,\n                self.hidden_size_q + 2 * self.hidden_size_kv,\n                bias=config.attention_bias"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      544,
+      543
+    ],
+    "new_lines": [
+      702,
+      703
+    ],
+    "base_text": "",
+    "new_text": "        else:\n            self.q_proj = nn.Linear(self.hidden_size, self.hidden_size_q, bias=config.attention_bias)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      545,
+      553
+    ],
+    "new_lines": [
+      705,
+      705
+    ],
+    "base_text": "        self.q_proj = nn.Linear(self.hidden_size, self.num_heads * self.head_dim, bias=config.attention_bias)\n        if self.attention_type == 'self':\n            self.k_proj = nn.Linear(\n                self.hidden_size, self.num_key_value_heads * self.head_dim, bias=config.attention_bias\n            )\n            self.v_proj = nn.Linear(\n                self.hidden_size, self.num_key_value_heads * self.head_dim, bias=config.attention_bias\n            )\n        self.o_proj = nn.Linear(self.num_heads * self.head_dim, self.hidden_size, bias=config.attention_bias)",
+    "new_text": "        self.o_proj = nn.Linear(self.hidden_size_q, self.hidden_size, bias=config.attention_bias)"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      592,
+      591
+    ],
+    "new_lines": [
+      744,
+      762
+    ],
+    "base_text": "",
+    "new_text": "            elif scaling_type == \"yarn\":\n                kwargs = {\n                    key: self.config.rope_scaling[key]\n                    for key in [\n                        \"original_max_position_embeddings\",\n                        \"beta_fast\",\n                        \"beta_slow\",\n                        \"mscale\",\n                        \"mscale_all_dim\",\n                    ]\n                    if key in self.config.rope_scaling\n                }\n                self.rotary_emb = DeepseekV2YarnRotaryEmbedding(\n                    self.qk_rope_head_dim,\n                    max_position_embeddings=self.max_position_embeddings,\n                    scaling_factor=scaling_factor,\n                    base=self.rope_theta,\n                    **kwargs,\n                )"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      596,
+      596
+    ],
+    "new_lines": [
+      767,
+      767
+    ],
+    "base_text": "        return tensor.view(bsz, seq_len, self.num_heads, self.head_dim).transpose(1, 2).contiguous()",
+    "new_text": "        return tensor.reshape(bsz, seq_len, self.num_heads, self.head_dim).transpose(1, 2).contiguous()"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      617,
+      622
+    ],
+    "new_lines": [
+      788,
+      796
+    ],
+    "base_text": "        if self.config.pretraining_tp > 1:\n            query_slices = self.q_proj.weight.split(\n                (self.num_heads * self.head_dim) // self.config.pretraining_tp, dim=0\n            )\n            query_states = [F.linear(hidden_states, query_slices[i]) for i in range(self.config.pretraining_tp)]\n            query_states = torch.cat(query_states, dim=-1)",
+    "new_text": "        if self.attention_type == \"cross\" and kv_states is not None and isinstance(kv_states, tuple):\n            query_states = self.q_proj(hidden_states)\n            orig_key_states, orig_value_states = kv_states\n            key_states, value_states = kv_states\n        else:\n            qkv_states = self.qkv_proj(hidden_states)\n            qkv_states = qkv_states.reshape(bsz, q_len, self.num_key_value_heads, self.num_key_value_groups + 2, self.head_dim)\n            query_states, key_states, value_states = torch.split(qkv_states, (self.num_key_value_groups, 1, 1), dim=3)\n            orig_key_states, orig_value_states = key_states, value_states"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      624,
+      651
+    ],
+    "new_lines": [
+      798,
+      800
+    ],
+    "base_text": "            if self.attention_type == \"cross\" and kv_states is not None and isinstance(kv_states, tuple):\n                orig_key_states, orig_value_states = kv_states\n                key_states, value_states = kv_states\n            else:\n                key_value_slicing = (self.num_key_value_heads * self.head_dim) // self.config.pretraining_tp\n                key_slices = self.k_proj.weight.split(key_value_slicing, dim=0)\n                value_slices = self.v_proj.weight.split(key_value_slicing, dim=0)\n\n                key_states = [F.linear(hidden_states, key_slices[i]) for i in range(self.config.pretraining_tp)]\n                key_states = torch.cat(key_states, dim=-1)\n\n                value_states = [F.linear(hidden_states, value_slices[i]) for i in range(self.config.pretraining_tp)]\n                value_states = torch.cat(value_states, dim=-1)\n                orig_key_states, orig_value_states = key_states, value_states\n\n        else:\n            query_states = self.q_proj(hidden_states)\n            if self.attention_type == \"cross\" and kv_states is not None and isinstance(kv_states, tuple):\n                orig_key_states, orig_value_states = kv_states\n                key_states, value_states = kv_states\n            else:\n                key_states = self.k_proj(hidden_states)\n                value_states = self.v_proj(hidden_states)\n                orig_key_states, orig_value_states = key_states, value_states\n\n        query_states = query_states.view(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)\n        key_states = key_states.view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)\n        value_states = value_states.view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)",
+    "new_text": "        query_states = query_states.reshape(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)\n        key_states = key_states.reshape(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)\n        value_states = value_states.reshape(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      704,
+      704
+    ],
+    "new_lines": [
+      853,
+      853
+    ],
+    "base_text": "        attn_output = attn_output.reshape(bsz, q_len, self.hidden_size)",
+    "new_text": "        attn_output = attn_output.reshape(bsz, q_len, -1)"
+  },
+  {
+    "kind": "delete",
+    "base_lines": [
+      754,
+      754
+    ],
+    "new_lines": [
+      903,
+      902
+    ],
+    "base_text": "        query_states = self.q_proj(hidden_states)",
+    "new_text": ""
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      756,
+      755
+    ],
+    "new_lines": [
+      904,
+      904
+    ],
+    "base_text": "",
+    "new_text": "            query_states = self.q_proj(hidden_states)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      759,
+      760
+    ],
+    "new_lines": [
+      908,
+      910
+    ],
+    "base_text": "            key_states = self.k_proj(hidden_states)\n            value_states = self.v_proj(hidden_states)",
+    "new_text": "            qkv_states = self.qkv_proj(hidden_states)\n            qkv_states = qkv_states.reshape(bsz, q_len, self.num_key_value_heads, self.num_key_value_groups + 2, self.head_dim)\n            query_states, key_states, value_states = torch.split(qkv_states, (self.num_key_value_groups, 1, 1), dim=3)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      766,
+      768
+    ],
+    "new_lines": [
+      916,
+      918
+    ],
+    "base_text": "        query_states = query_states.view(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)\n        key_states = key_states.view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)\n        value_states = value_states.view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)",
+    "new_text": "        query_states = query_states.reshape(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)\n        key_states = key_states.reshape(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)\n        value_states = value_states.reshape(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      818,
+      818
+    ],
+    "new_lines": [
+      968,
+      968
+    ],
+    "base_text": "        attn_output = attn_output.reshape(bsz, q_len, self.hidden_size).contiguous()",
+    "new_text": "        attn_output = attn_output.reshape(bsz, q_len, -1).contiguous()"
+  },
+  {
+    "kind": "delete",
+    "base_lines": [
+      957,
+      957
+    ],
+    "new_lines": [
+      1107,
+      1106
+    ],
+    "base_text": "        query_states = self.q_proj(hidden_states)",
+    "new_text": ""
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      959,
+      958
+    ],
+    "new_lines": [
+      1108,
+      1108
+    ],
+    "base_text": "",
+    "new_text": "            query_states = self.q_proj(hidden_states)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      962,
+      963
+    ],
+    "new_lines": [
+      1112,
+      1114
+    ],
+    "base_text": "            key_states = self.k_proj(hidden_states)\n            value_states = self.v_proj(hidden_states)",
+    "new_text": "            qkv_states = self.qkv_proj(hidden_states)\n            qkv_states = qkv_states.reshape(bsz, q_len, self.num_key_value_heads, self.num_key_value_groups + 2, self.head_dim)\n            query_states, key_states, value_states = torch.split(qkv_states, (self.num_key_value_groups, 1, 1), dim=3)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      966,
+      968
+    ],
+    "new_lines": [
+      1117,
+      1119
+    ],
+    "base_text": "        query_states = query_states.view(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)\n        key_states = key_states.view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)\n        value_states = value_states.view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)",
+    "new_text": "        query_states = query_states.reshape(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)\n        key_states = key_states.reshape(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)\n        value_states = value_states.reshape(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      1014,
+      1014
+    ],
+    "new_lines": [
+      1165,
+      1165
+    ],
+    "base_text": "        attn_output = attn_output.reshape(bsz, q_len, self.hidden_size)",
+    "new_text": "        attn_output = attn_output.reshape(bsz, q_len, -1)"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      1021,
+      1020
+    ],
+    "new_lines": [
+      1172,
+      1713
+    ],
+    "base_text": "",
+    "new_text": "# Copied from transformers.models.llama.modeling_llama.LlamaAttention with Llama->DeepseekV2\nclass DeepseekV2Attention(nn.Module):\n    \"\"\"Multi-headed attention from 'Attention Is All You Need' paper\"\"\"\n\n    def __init__(self, config: HunYuanConfig, layer_idx: Optional[int] = None):\n        super().__init__()\n        self.config = config\n        self.layer_idx = layer_idx\n        # layer_idx 从 0 开始\n        self.attention_type = 'cross' if config.use_cla and layer_idx % config.cla_share_factor != 0 else 'self'\n        if layer_idx is None:\n            logger.warning_once(\n                f\"Instantiating {self.__class__.__name__} without passing `layer_idx` is not recommended and will \"\n                \"to errors during the forward call, if caching is used. Please make sure to provide a `layer_idx` \"\n                \"when creating this class.\"\n            )\n\n        self.attention_dropout = config.attention_dropout\n        self.hidden_size = config.hidden_size\n        self.num_heads = config.num_attention_heads\n\n        self.max_position_embeddings = config.max_position_embeddings\n        self.rope_theta = config.rope_theta\n        self.q_lora_rank = config.q_lora_rank\n        self.qk_rope_head_dim = config.qk_rope_head_dim\n        self.kv_lora_rank = config.kv_lora_rank\n        self.v_head_dim = config.v_head_dim\n        self.qk_nope_head_dim = config.qk_nope_head_dim\n        self.q_head_dim = config.qk_nope_head_dim + config.qk_rope_head_dim\n\n        self.is_causal = True\n\n        if self.q_lora_rank is None:\n            self.q_proj = nn.Linear(\n                self.hidden_size, self.num_heads * self.q_head_dim, bias=False\n            )\n        else:\n            self.q_a_proj = nn.Linear(\n                self.hidden_size, config.q_lora_rank, bias=config.attention_bias\n            )\n            self.q_a_layernorm = HunYuanRMSNorm(config.q_lora_rank)\n            self.q_b_proj = nn.Linear(\n                config.q_lora_rank, self.num_heads * self.q_head_dim, bias=False\n            )\n\n        self.kv_a_proj_with_mqa = nn.Linear(\n            self.hidden_size,\n            config.kv_lora_rank + config.qk_rope_head_dim,\n            bias=config.attention_bias,\n        )\n        self.kv_a_layernorm = HunYuanRMSNorm(config.kv_lora_rank)\n        self.kv_b_proj = nn.Linear(\n            config.kv_lora_rank,\n            self.num_heads\n            * (self.q_head_dim - self.qk_rope_head_dim + self.v_head_dim),\n            bias=False,\n        )\n\n        self.o_proj = nn.Linear(\n            self.num_heads * self.v_head_dim,\n            self.hidden_size,\n            bias=config.attention_bias,\n        )\n        self._init_rope()\n\n        self.softmax_scale = self.q_head_dim ** (-0.5)\n        if self.config.rope_scaling is not None:\n            mscale_all_dim = self.config.rope_scaling.get(\"mscale_all_dim\", 0)\n            scaling_factor = self.config.rope_scaling[\"factor\"]\n            if mscale_all_dim:\n                mscale = yarn_get_mscale(scaling_factor, mscale_all_dim)\n                self.softmax_scale = self.softmax_scale * mscale * mscale\n\n    def _init_rope(self):\n        if self.config.rope_scaling is None:\n            self.rotary_emb = HunYuanRotaryEmbedding(\n                self.qk_rope_head_dim,\n                max_position_embeddings=self.max_position_embeddings,\n                base=self.rope_theta,\n            )\n        else:\n            scaling_type = self.config.rope_scaling[\"type\"]\n            scaling_factor = self.config.rope_scaling[\"factor\"]\n            if scaling_type == \"linear\":\n                self.rotary_emb = HunYuanLinearScalingRotaryEmbedding(\n                    self.qk_rope_head_dim,\n                    max_position_embeddings=self.max_position_embeddings,\n                    scaling_factor=scaling_factor,\n                    base=self.rope_theta,\n                )\n            elif scaling_type == \"dynamic\":\n                self.rotary_emb = HunYuanDynamicNTKAlphaRotaryEmbedding(\n                    self.qk_rope_head_dim,\n                    max_position_embeddings=self.max_position_embeddings,\n                    scaling_alpha=scaling_factor,\n                    base=self.rope_theta,\n                )\n            elif scaling_type == \"yarn\":\n                kwargs = {\n                    key: self.config.rope_scaling[key]\n                    for key in [\n                        \"original_max_position_embeddings\",\n                        \"beta_fast\",\n                        \"beta_slow\",\n                        \"mscale\",\n                        \"mscale_all_dim\",\n                    ]\n                    if key in self.config.rope_scaling\n                }\n                self.rotary_emb = DeepseekV2YarnRotaryEmbedding(\n                    self.qk_rope_head_dim,\n                    max_position_embeddings=self.max_position_embeddings,\n                    scaling_factor=scaling_factor,\n                    base=self.rope_theta,\n                    **kwargs,\n                )\n            else:\n                raise ValueError(f\"Unknown RoPE scaling type {scaling_type}\")\n\n    def _shape(self, tensor: torch.Tensor, seq_len: int, bsz: int):\n        return (\n            tensor.reshape(bsz, seq_len, self.num_heads, self.v_head_dim)\n            .transpose(1, 2)\n            .contiguous()\n        )\n\n    def forward(\n        self,\n        hidden_states: torch.Tensor,\n        attention_mask: Optional[torch.Tensor] = None,\n        position_ids: Optional[torch.LongTensor] = None,\n        past_key_value: Optional[Cache] = None,\n        output_attentions: bool = False,\n        use_cache: bool = False,\n        kv_states: torch.Tensor = None,\n        **kwargs,\n    ) -> Tuple[torch.Tensor, Optional[torch.Tensor], Optional[Tuple[torch.Tensor]]]:\n        if \"padding_mask\" in kwargs:\n            warnings.warn(\n                \"Passing `padding_mask` is deprecated and will be removed in v4.37. Please make sure use `attention_mask` instead.`\"\n            )\n        bsz, q_len, _ = hidden_states.size()\n\n        if self.q_lora_rank is None:\n            q = self.q_proj(hidden_states)\n        else:\n            q = self.q_b_proj(self.q_a_layernorm(self.q_a_proj(hidden_states)))\n        q = q.reshape(bsz, q_len, self.num_heads, self.q_head_dim).transpose(1, 2)\n        q_nope, q_pe = torch.split(\n            q, [self.qk_nope_head_dim, self.qk_rope_head_dim], dim=-1\n        )\n\n        norm_compressed_kv = (None, None)\n        if self.attention_type == \"cross\" and kv_states is not None and isinstance(kv_states, tuple):\n            norm_compressed_kv = kv_states\n            kv = (\n                self.kv_b_proj(compressed_kv)\n                .reshape(bsz, q_len, self.num_heads, self.qk_nope_head_dim + self.v_head_dim)\n                .transpose(1, 2)\n            )\n            k_nope, value_states = torch.split(\n                kv, [self.qk_nope_head_dim, self.v_head_dim], dim=-1\n            )\n            k_pe = self.qk_rope_a_proj_with_mqa(hidden_states) # [b, s, qk_rope_head_dim]\n            k_pe = k_pe.reshape(bsz, 1, q_len, self.qk_rope_head_dim) # [b, s, 1, qk_rope_head_dim]\n        else:\n            compressed_kv = self.kv_a_proj_with_mqa(hidden_states)\n            compressed_kv, k_pe = torch.split(\n                compressed_kv, [self.kv_lora_rank, self.qk_rope_head_dim], dim=-1\n            )\n            k_pe = k_pe.reshape(bsz, q_len, 1, self.qk_rope_head_dim).transpose(1, 2)\n            kv = (\n                self.kv_b_proj(self.kv_a_layernorm(compressed_kv))\n                .reshape(bsz, q_len, self.num_heads, self.qk_nope_head_dim + self.v_head_dim)\n                .transpose(1, 2)\n            )\n\n            k_nope, value_states = torch.split(\n                kv, [self.qk_nope_head_dim, self.v_head_dim], dim=-1\n            )\n\n        kv_seq_len = value_states.shape[-2]\n        if past_key_value is not None:\n            if self.layer_idx is None:\n                raise ValueError(\n                    f\"The cache structure has changed since version v4.36. If you are using {self.__class__.__name__} \"\n                    \"for auto-regressive decoding with k/v caching, please make sure to initialize the attention class \"\n                    \"with a layer index.\"\n                )\n            kv_seq_len += past_key_value.get_usable_length(kv_seq_len, self.layer_idx)\n        cos, sin = self.rotary_emb(value_states, seq_len=kv_seq_len)\n\n        q_pe, k_pe = apply_rotary_pos_emb(q_pe, k_pe, cos, sin, position_ids, mla=True)\n\n        query_states = k_pe.new_empty(bsz, self.num_heads, q_len, self.q_head_dim)\n        query_states[:, :, :, : self.qk_nope_head_dim] = q_nope\n        query_states[:, :, :, self.qk_nope_head_dim :] = q_pe\n\n        key_states = k_pe.new_empty(bsz, self.num_heads, q_len, self.q_head_dim)\n        key_states[:, :, :, : self.qk_nope_head_dim] = k_nope\n        key_states[:, :, :, self.qk_nope_head_dim :] = k_pe\n        if past_key_value is not None:\n            cache_kwargs = {\"sin\": sin, \"cos\": cos}  # Specific to RoPE models\n            key_states, value_states = past_key_value.update(\n                key_states, value_states, self.layer_idx, cache_kwargs\n            )\n\n        attn_weights = (\n            torch.matmul(query_states, key_states.transpose(2, 3)) * self.softmax_scale\n        )\n\n        if attn_weights.size() != (bsz, self.num_heads, q_len, kv_seq_len):\n            raise ValueError(\n                f\"Attention weights should be of size {(bsz, self.num_heads, q_len, kv_seq_len)}, but is\"\n                f\" {attn_weights.size()}\"\n            )\n        assert attention_mask is not None\n        if attention_mask is not None:\n            if attention_mask.size() != (bsz, 1, q_len, kv_seq_len):\n                raise ValueError(\n                    f\"Attention mask should be of size {(bsz, 1, q_len, kv_seq_len)}, but is {attention_mask.size()}\"\n                )\n            attn_weights = attn_weights + attention_mask\n\n        # upcast attention to fp32\n        attn_weights = nn.functional.softmax(\n            attn_weights, dim=-1, dtype=torch.float32\n        ).to(query_states.dtype)\n        attn_weights = nn.functional.dropout(\n            attn_weights, p=self.attention_dropout, training=self.training\n        )\n        attn_output = torch.matmul(attn_weights, value_states)\n\n        if attn_output.size() != (bsz, self.num_heads, q_len, self.v_head_dim):\n            raise ValueError(\n                f\"`attn_output` should be of size {(bsz, self.num_heads, q_len, self.v_head_dim)}, but is\"\n                f\" {attn_output.size()}\"\n            )\n\n        attn_output = attn_output.transpose(1, 2).contiguous()\n\n        attn_output = attn_output.reshape(bsz, q_len, self.num_heads * self.v_head_dim)\n\n        attn_output = self.o_proj(attn_output)\n\n        if not output_attentions:\n            attn_weights = None\n\n        return attn_output, attn_weights, past_key_value, norm_compressed_kv\n\n\n# Copied from transformers.models.llama.modeling_llama.LlamaFlashAttention2 with Llama->DeepseekV2\nclass DeepseekV2FlashAttention2(DeepseekV2Attention):\n    \"\"\"\n    DeepseekV2 flash attention module. This module inherits from `DeepseekV2Attention` as the weights of the module stays\n    untouched. The only required change would be on the forward pass where it needs to correctly call the public API of\n    flash attention and deal with padding tokens in case the input contains any of them.\n    \"\"\"\n\n    def __init__(self, *args, **kwargs):\n        super().__init__(*args, **kwargs)\n\n        # TODO: Should be removed once Flash Attention for RoCm is bumped to 2.1.\n        # flash_attn<2.1 generates top-left aligned causal mask, while what is needed here is bottom-right alignement, that was made default for flash_attn>=2.1. This attribute is used to handle this difference. Reference: https://github.com/Dao-AILab/flash-attention/releases/tag/v2.1.0.\n        # Beware that with flash_attn<2.1, using q_seqlen != k_seqlen (except for the case q_seqlen == 1) produces a wrong mask (top-left).\n        self._flash_attn_uses_top_left_mask = not is_flash_attn_greater_or_equal_2_10()\n\n    def forward(\n        self,\n        hidden_states: torch.Tensor,\n        attention_mask: Optional[torch.LongTensor] = None,\n        position_ids: Optional[torch.LongTensor] = None,\n        past_key_value: Optional[Cache] = None,\n        output_attentions: bool = False,\n        use_cache: bool = False,\n        kv_states: torch.Tensor = None,\n        **kwargs,\n    ) -> Tuple[torch.Tensor, Optional[torch.Tensor], Optional[Tuple[torch.Tensor]]]:\n        # DeepseekV2FlashAttention2 attention does not support output_attentions\n        if \"padding_mask\" in kwargs:\n            warnings.warn(\n                \"Passing `padding_mask` is deprecated and will be removed in v4.37. Please make sure use `attention_mask` instead.`\"\n            )\n\n            # overwrite attention_mask with padding_mask\n            attention_mask = kwargs.pop(\"padding_mask\")\n\n        output_attentions = False\n\n        bsz, q_len, _ = hidden_states.size()\n\n        if self.q_lora_rank is None:\n            q = self.q_proj(hidden_states)\n        else:\n            q = self.q_b_proj(self.q_a_layernorm(self.q_a_proj(hidden_states)))\n        q = q.reshape(bsz, q_len, self.num_heads, self.q_head_dim).transpose(1, 2)\n        q_nope, q_pe = torch.split(\n            q, [self.qk_nope_head_dim, self.qk_rope_head_dim], dim=-1\n        )\n\n        # Flash attention requires the input to have the shape\n        # batch_size x seq_length x head_dim x hidden_dim\n        # therefore we just need to keep the original shape\n        norm_compressed_kv = (None, None)\n        if self.attention_type == \"cross\" and kv_states is not None and isinstance(kv_states, tuple):\n            norm_compressed_kv = kv_states\n            kv = (\n                self.kv_b_proj(compressed_kv)\n                .reshape(bsz, q_len, self.num_heads, self.qk_nope_head_dim + self.v_head_dim)\n                .transpose(1, 2)\n            )\n            k_nope, value_states = torch.split(\n                kv, [self.qk_nope_head_dim, self.v_head_dim], dim=-1\n            )\n            k_pe = self.qk_rope_a_proj_with_mqa(hidden_states) # [b, s, qk_rope_head_dim]\n            k_pe = k_pe.reshape(bsz, 1, q_len, self.qk_rope_head_dim) # [b, s, 1, qk_rope_head_dim]\n        else:\n            compressed_kv = self.kv_a_proj_with_mqa(hidden_states)\n            compressed_kv, k_pe = torch.split(\n                compressed_kv, [self.kv_lora_rank, self.qk_rope_head_dim], dim=-1\n            )\n            k_pe = k_pe.reshape(bsz, q_len, 1, self.qk_rope_head_dim).transpose(1, 2)\n            kv = (\n                self.kv_b_proj(self.kv_a_layernorm(compressed_kv))\n                .reshape(bsz, q_len, self.num_heads, self.qk_nope_head_dim + self.v_head_dim)\n                .transpose(1, 2)\n            )\n\n            k_nope, value_states = torch.split(\n                kv, [self.qk_nope_head_dim, self.v_head_dim], dim=-1\n            )\n\n        kv_seq_len = value_states.shape[-2]\n        if past_key_value is not None:\n            kv_seq_len += past_key_value.get_usable_length(kv_seq_len, self.layer_idx)\n\n        cos, sin = self.rotary_emb(value_states, seq_len=kv_seq_len)\n        q_pe, k_pe = apply_rotary_pos_emb(q_pe, k_pe, cos, sin, position_ids, mla=True)\n\n        query_states = k_pe.new_empty(bsz, self.num_heads, q_len, self.q_head_dim)\n        query_states[:, :, :, : self.qk_nope_head_dim] = q_nope\n        query_states[:, :, :, self.qk_nope_head_dim :] = q_pe\n\n        key_states = k_pe.new_empty(bsz, self.num_heads, q_len, self.q_head_dim)\n        key_states[:, :, :, : self.qk_nope_head_dim] = k_nope\n        key_states[:, :, :, self.qk_nope_head_dim :] = k_pe\n\n        if self.q_head_dim != self.v_head_dim:\n            value_states = F.pad(value_states, [0, self.q_head_dim - self.v_head_dim])\n\n        if past_key_value is not None:\n            cache_kwargs = {\"sin\": sin, \"cos\": cos}  # Specific to RoPE models\n            key_states, value_states = past_key_value.update(\n                key_states, value_states, self.layer_idx, cache_kwargs\n            )\n\n        # TODO: These transpose are quite inefficient but Flash Attention requires the layout [batch_size, sequence_length, num_heads, head_dim]. We would need to refactor the KV cache\n        # to be able to avoid many of these transpose/reshape/view.\n        query_states = query_states.transpose(1, 2)\n        key_states = key_states.transpose(1, 2)\n        value_states = value_states.transpose(1, 2)\n\n        dropout_rate = self.attention_dropout if self.training else 0.0\n\n        # In PEFT, usually we cast the layer norms in float32 for training stability reasons\n        # therefore the input hidden states gets silently casted in float32. Hence, we need\n        # cast them back in the correct dtype just to be sure everything works as expected.\n        # This might slowdown training & inference so it is recommended to not cast the LayerNorms\n        # in fp32. (DeepseekV2RMSNorm handles it correctly)\n\n        input_dtype = query_states.dtype\n        if input_dtype == torch.float32:\n            # Handle the case where the model is quantized\n            if hasattr(self.config, \"_pre_quantization_dtype\"):\n                target_dtype = self.config._pre_quantization_dtype\n            elif torch.is_autocast_enabled():\n                target_dtype = torch.get_autocast_gpu_dtype()\n            else:\n                target_dtype = (\n                    self.q_proj.weight.dtype\n                    if self.q_lora_rank is None\n                    else self.q_a_proj.weight.dtype\n                )\n\n            logger.warning_once(\n                f\"The input hidden states seems to be silently casted in float32, this might be related to\"\n                f\" the fact you have upcasted embedding or layer norm layers in float32. We will cast back the input in\"\n                f\" {target_dtype}.\"\n            )\n\n            query_states = query_states.to(target_dtype)\n            key_states = key_states.to(target_dtype)\n            value_states = value_states.to(target_dtype)\n\n        attn_output = self._flash_attention_forward(\n            query_states,\n            key_states,\n            value_states,\n            attention_mask,\n            q_len,\n            dropout=dropout_rate,\n            softmax_scale=self.softmax_scale,\n        )\n        if self.q_head_dim != self.v_head_dim:\n            attn_output = attn_output[:, :, :, : self.v_head_dim]\n\n        attn_output = attn_output.reshape(\n            bsz, q_len, self.num_heads * self.v_head_dim\n        ).contiguous()\n        attn_output = self.o_proj(attn_output)\n\n        if not output_attentions:\n            attn_weights = None\n\n        return attn_output, attn_weights, past_key_value, norm_compressed_kv\n\n    def _flash_attention_forward(\n        self,\n        query_states,\n        key_states,\n        value_states,\n        attention_mask,\n        query_length,\n        dropout=0.0,\n        softmax_scale=None,\n    ):\n        \"\"\"\n        Calls the forward method of Flash Attention - if the input hidden states contain at least one padding token\n        first unpad the input, then computes the attention scores and pad the final attention scores.\n\n        Args:\n            query_states (`torch.Tensor`):\n                Input query states to be passed to Flash Attention API\n            key_states (`torch.Tensor`):\n                Input key states to be passed to Flash Attention API\n            value_states (`torch.Tensor`):\n                Input value states to be passed to Flash Attention API\n            attention_mask (`torch.Tensor`):\n                The padding mask - corresponds to a tensor of size `(batch_size, seq_len)` where 0 stands for the\n                position of padding tokens and 1 for the position of non-padding tokens.\n            dropout (`int`, *optional*):\n                Attention dropout\n            softmax_scale (`float`, *optional*):\n                The scaling of QK^T before applying softmax. Default to 1 / sqrt(head_dim)\n        \"\"\"\n        if not self._flash_attn_uses_top_left_mask:\n            causal = self.is_causal\n        else:\n            # TODO: Remove the `query_length != 1` check once Flash Attention for RoCm is bumped to 2.1. For details, please see the comment in DeepseekV2FlashAttention2 __init__.\n            causal = self.is_causal and query_length != 1\n\n        # Contains at least one padding token in the sequence\n        if attention_mask is not None:\n            batch_size = query_states.shape[0]\n            (\n                query_states,\n                key_states,\n                value_states,\n                indices_q,\n                cu_seq_lens,\n                max_seq_lens,\n            ) = self._upad_input(\n                query_states, key_states, value_states, attention_mask, query_length\n            )\n\n            cu_seqlens_q, cu_seqlens_k = cu_seq_lens\n            max_seqlen_in_batch_q, max_seqlen_in_batch_k = max_seq_lens\n\n            attn_output_unpad = flash_attn_varlen_func(\n                query_states,\n                key_states,\n                value_states,\n                cu_seqlens_q=cu_seqlens_q,\n                cu_seqlens_k=cu_seqlens_k,\n                max_seqlen_q=max_seqlen_in_batch_q,\n                max_seqlen_k=max_seqlen_in_batch_k,\n                dropout_p=dropout,\n                softmax_scale=softmax_scale,\n                causal=causal,\n            )\n\n            attn_output = pad_input(\n                attn_output_unpad, indices_q, batch_size, query_length\n            )\n        else:\n            attn_output = flash_attn_func(\n                query_states,\n                key_states,\n                value_states,\n                dropout,\n                softmax_scale=softmax_scale,\n                causal=causal,\n            )\n\n        return attn_output\n\n    def _upad_input(\n        self, query_layer, key_layer, value_layer, attention_mask, query_length\n    ):\n        indices_k, cu_seqlens_k, max_seqlen_in_batch_k = _get_unpad_data(attention_mask)\n        batch_size, kv_seq_len, num_key_value_heads, head_dim = key_layer.shape\n\n        key_layer = index_first_axis(\n            key_layer.reshape(batch_size * kv_seq_len, num_key_value_heads, head_dim),\n            indices_k,\n        )\n        value_layer = index_first_axis(\n            value_layer.reshape(batch_size * kv_seq_len, num_key_value_heads, head_dim),\n            indices_k,\n        )\n        if query_length == kv_seq_len:\n            query_layer = index_first_axis(\n                query_layer.reshape(batch_size * kv_seq_len, self.num_heads, head_dim),\n                indices_k,\n            )\n            cu_seqlens_q = cu_seqlens_k\n            max_seqlen_in_batch_q = max_seqlen_in_batch_k\n            indices_q = indices_k\n        elif query_length == 1:\n            max_seqlen_in_batch_q = 1\n            cu_seqlens_q = torch.arange(\n                batch_size + 1, dtype=torch.int32, device=query_layer.device\n            )  # There is a memcpy here, that is very bad.\n            indices_q = cu_seqlens_q[:-1]\n            query_layer = query_layer.squeeze(1)\n        else:\n            # The -q_len: slice assumes left padding.\n            attention_mask = attention_mask[:, -query_length:]\n            query_layer, indices_q, cu_seqlens_q, max_seqlen_in_batch_q = unpad_input(\n                query_layer, attention_mask\n            )\n\n        return (\n            query_layer,\n            key_layer,\n            value_layer,\n            indices_q,\n            (cu_seqlens_q, cu_seqlens_k),\n            (max_seqlen_in_batch_q, max_seqlen_in_batch_k),\n        )\n\n"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      1025,
+      1024
+    ],
+    "new_lines": [
+      1718,
+      1722
+    ],
+    "base_text": "",
+    "new_text": "}\n\nMLA_ATTENTION_CLASSES = {\n    \"eager\": DeepseekV2Attention,\n    \"flash_attention_2\": DeepseekV2FlashAttention2,"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      1034,
+      1034
+    ],
+    "new_lines": [
+      1732,
+      1738
+    ],
+    "base_text": "        self.self_attn = HUNYUAN_ATTENTION_CLASSES[config._attn_implementation](config=config, layer_idx=layer_idx)",
+    "new_text": "        if config.use_mla:\n            if config._attn_implementation == \"sdpa\":\n                print(\"[Warning] Using MLA with SDPA attention is not supported, will use eager instead.\")\n                config._attn_implementation = \"eager\"\n            self.self_attn = MLA_ATTENTION_CLASSES[config._attn_implementation](config=config, layer_idx=layer_idx)\n        else:\n            self.self_attn = HUNYUAN_ATTENTION_CLASSES[config._attn_implementation](config=config, layer_idx=layer_idx)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      1036,
+      1036
+    ],
+    "new_lines": [
+      1740,
+      1740
+    ],
+    "base_text": "        if config.num_experts > 1:",
+    "new_text": "        if ((isinstance(config.num_experts, int) and config.num_experts > 1) or (isinstance(config.num_experts, list) and max(config.num_experts) > 1)) and layer_idx >= config.moe_layer_num_skipped:"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      1039,
+      1039
+    ],
+    "new_lines": [
+      1743,
+      1743
+    ],
+    "base_text": "            self.mlp = HunYuanMLP(config, layer_idx=layer_idx, is_shared_mlp=False)",
+    "new_text": "            self.mlp = HunYuanMLP(config, layer_idx=layer_idx, is_shared_mlp=False, is_moe=False)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      1512,
+      1513
+    ],
+    "new_lines": [
+      2216,
+      2217
+    ],
+    "base_text": "            shift_logits = shift_logits.view(-1, self.config.vocab_size)\n            shift_labels = shift_labels.view(-1)",
+    "new_text": "            shift_logits = shift_logits.reshape(-1, self.config.vocab_size)\n            shift_labels = shift_labels.reshape(-1)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      1701,
+      1701
+    ],
+    "new_lines": [
+      2405,
+      2405
+    ],
+    "base_text": "                loss = loss_fct(pooled_logits.view(-1, self.num_labels), labels.view(-1))",
+    "new_text": "                loss = loss_fct(pooled_logits.reshape(-1, self.num_labels), labels.reshape(-1))"
+  }
+]

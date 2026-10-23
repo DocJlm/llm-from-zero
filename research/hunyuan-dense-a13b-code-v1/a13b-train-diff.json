@@ -1,0 +1,184 @@
+[
+  {
+    "kind": "replace",
+    "base_lines": [
+      239,
+      239
+    ],
+    "new_lines": [
+      239,
+      239
+    ],
+    "base_text": "# full 模型训练时，需要修改 config.json 以及拷贝模型与配置文件支持 Auto load",
+    "new_text": "# for full model training, change the config.json, copy the model and configuration to support Auto load"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      245,
+      245
+    ],
+    "new_lines": [
+      245,
+      245
+    ],
+    "base_text": "            # 拷贝tokenizer, 模型和配置文件",
+    "new_text": "            # copy tokenizer, model and configration files"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      247,
+      246
+    ],
+    "new_lines": [
+      247,
+      247
+    ],
+    "base_text": "",
+    "new_text": "            hy_model_path = os.path.join(args.model_name_or_path, 'hunyuan.py')"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      249,
+      248
+    ],
+    "new_lines": [
+      250,
+      250
+    ],
+    "base_text": "",
+    "new_text": "            shutil.copy(hy_model_path, os.path.join(output_dir, 'hunyuan.py'))"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      267,
+      267
+    ],
+    "new_lines": [
+      269,
+      269
+    ],
+    "base_text": "            # 修改 config.json，增加 auto_map",
+    "new_text": "            # modify config.json, add auto_map"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      272,
+      273
+    ],
+    "new_lines": [
+      274,
+      275
+    ],
+    "base_text": "                    \"AutoModel\": \"modeling_hunyuan.HunyuanModel\",\n                    \"AutoModelForCausalLM\": \"modeling_hunyuan.HunYuanForCausalLM\"",
+    "new_text": "                    \"AutoModel\": \"hunyuan.HunYuanModel\",\n                    \"AutoModelForCausalLM\": \"hunyuan.HunYuanMoEV1ForCausalLM\""
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      308,
+      308
+    ],
+    "new_lines": [
+      310,
+      310
+    ],
+    "base_text": "        from models.modeling_hunyuan import HunYuanForCausalLM, HunYuanMoE",
+    "new_text": "        from models.modeling_hunyuan import HunYuanMoEV1ForCausalLM, HunYuanMoE"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      312,
+      312
+    ],
+    "new_lines": [
+      314,
+      314
+    ],
+    "base_text": "        # 定义模型",
+    "new_text": "        # model defination"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      314,
+      317
+    ],
+    "new_lines": [
+      316,
+      319
+    ],
+    "base_text": "            vocab_size=tokenizer.vocab_size,  # 词表大小\n            hidden_size=model_args.hidden_size,        # 隐藏层大小\n            intermediate_size=model_args.intermediate_size,  # FFN 层大小\n            max_position_embeddings=training_args.model_max_length,   # 最大序列长度",
+    "new_text": "            vocab_size=tokenizer.vocab_size,  # vocab size\n            hidden_size=model_args.hidden_size,        # hidden layer size\n            intermediate_size=model_args.intermediate_size,  # FFN layer size\n            max_position_embeddings=training_args.model_max_length,   # maximum sequence length"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      319,
+      323
+    ],
+    "new_lines": [
+      321,
+      325
+    ],
+    "base_text": "            num_experts=model_args.num_experts,  # expert 数量\n            num_attention_heads=model_args.num_attention_heads,  # 多头注意力头数\n            num_key_value_heads=model_args.num_key_value_heads,  # GQA 时的 key value 头数\n            num_hidden_layers=model_args.num_layers,    # Transformer 层数\n            cla_share_factor=model_args.cla_share_factor,  # CLA 因子",
+    "new_text": "            num_experts=model_args.num_experts,  # expert number\n            num_attention_heads=model_args.num_attention_heads,  # multihead attention number\n            num_key_value_heads=model_args.num_key_value_heads,  # key value number for GQA\n            num_hidden_layers=model_args.num_layers,    # Transformer layer\n            cla_share_factor=model_args.cla_share_factor,  # CLA factor"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      326,
+      326
+    ],
+    "new_lines": [
+      328,
+      328
+    ],
+    "base_text": "            num_shared_expert=model_args.num_shared_expert,",
+    "new_text": "            num_shared_expert=[model_args.num_shared_expert],"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      333,
+      333
+    ],
+    "new_lines": [
+      335,
+      335
+    ],
+    "base_text": "            model = HunYuanForCausalLM(config)",
+    "new_text": "            model = HunYuanMoEV1ForCausalLM(config)"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      341,
+      341
+    ],
+    "new_lines": [
+      343,
+      343
+    ],
+    "base_text": "        # 定义 Lora 配置",
+    "new_text": "        # define Lora configuration"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      352,
+      352
+    ],
+    "new_lines": [
+      354,
+      354
+    ],
+    "base_text": "    # 用 zero3 的时候不切分 MoE 参数",
+    "new_text": "    # donnot split MoE weights when using zero3"
+  }
+]

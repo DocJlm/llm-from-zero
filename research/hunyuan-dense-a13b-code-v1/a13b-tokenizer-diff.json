@@ -1,0 +1,431 @@
+[
+  {
+    "kind": "delete",
+    "base_lines": [
+      1,
+      4
+    ],
+    "new_lines": [
+      1,
+      0
+    ],
+    "base_text": "# coding=utf-8\n# Copyright (C) 2024 THL A29 Limited, a Tencent company.  All rights reserved.\n\nimport os",
+    "new_text": ""
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      7,
+      7
+    ],
+    "new_lines": [
+      3,
+      3
+    ],
+    "base_text": "import tiktoken",
+    "new_text": "import os"
+  },
+  {
+    "kind": "delete",
+    "base_lines": [
+      9,
+      9
+    ],
+    "new_lines": [
+      5,
+      4
+    ],
+    "base_text": "from transformers import PreTrainedTokenizer, AddedToken",
+    "new_text": ""
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      12,
+      11
+    ],
+    "new_lines": [
+      7,
+      8
+    ],
+    "base_text": "",
+    "new_text": "import tiktoken\nfrom transformers import PreTrainedTokenizer, AddedToken"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      17,
+      24
+    ],
+    "new_lines": [
+      14,
+      16
+    ],
+    "base_text": "PAT_STR = r\"\"\"(?i:'s|'t|'re|'ve|'m|'ll|'d)|\"\"\" \\\n          r\"\"\"[^\\r\\n\\p{L}\\p{N}]?\\p{L}+|\"\"\" \\\n          r\"\"\"\\p{N}|\"\"\" \\\n          r\"\"\" ?[^\\s\\p{L}\\p{N}]+[\\r\\n]*|\"\"\" \\\n          r\"\"\"\\s*[\\r\\n]+|\"\"\" \\\n          r\"\"\"\\s+(?!\\S)|\"\"\" \\\n          r\"\"\"\\s+\"\"\"\n# default eod_token and bod_token of our base model",
+    "new_text": "\nPAT_STR = r\"\"\"(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\\r\\n\\p{L}\\p{N}]?\\p{L}+|\\p{N}| ?[^\\s\\p{L}\\p{N}]+[\\r\\n]*|\\s*[\\r\\n]+|\\s+(?!\\S)|\\s+\"\"\"\n# PAT_STR = r\"\"\"(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\\r\\n\\p{L}\\p{N}]?\\p{L}+|\\p{N}{1,3}| ?[^\\s\\p{L}\\p{N}]+[\\r\\n]*|\\s*[\\r\\n]+|\\s+(?!\\S)|\\s+\"\"\""
+  },
+  {
+    "kind": "delete",
+    "base_lines": [
+      27,
+      28
+    ],
+    "new_lines": [
+      19,
+      18
+    ],
+    "base_text": "\n# extra flag token for other training",
+    "new_text": ""
+  },
+  {
+    "kind": "delete",
+    "base_lines": [
+      31,
+      31
+    ],
+    "new_lines": [
+      21,
+      20
+    ],
+    "base_text": "",
+    "new_text": ""
+  },
+  {
+    "kind": "delete",
+    "base_lines": [
+      34,
+      34
+    ],
+    "new_lines": [
+      23,
+      22
+    ],
+    "base_text": "# extra special tokens for the tokenizer",
+    "new_text": ""
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      38,
+      38
+    ],
+    "new_lines": [
+      26,
+      28
+    ],
+    "base_text": "EXTRAS = tuple((f\"<|extra_{i}|>\" for i in range(204)))",
+    "new_text": "EXTRAS = tuple((f\"<|extra_{i}|>\" for i in range(205)))\n# changed to use actual index to avoid misconfiguration with vocabulary expansion\n"
+  },
+  {
+    "kind": "delete",
+    "base_lines": [
+      42,
+      42
+    ],
+    "new_lines": [
+      32,
+      31
+    ],
+    "base_text": "",
+    "new_text": ""
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      44,
+      43
+    ],
+    "new_lines": [
+      33,
+      34
+    ],
+    "base_text": "",
+    "new_text": "    # with open(tiktoken_bpe_file, \"rb\", encoding=\"utf-8\") as f:\n    #     contents = f.read()"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      46,
+      46
+    ],
+    "new_lines": [
+      37,
+      37
+    ],
+    "base_text": "    for i, line in enumerate(open(tiktoken_bpe_file, \"rb\")):",
+    "new_text": "    for line in open(tiktoken_bpe_file, \"rb\"):"
+  },
+  {
+    "kind": "delete",
+    "base_lines": [
+      49,
+      49
+    ],
+    "new_lines": [
+      40,
+      39
+    ],
+    "base_text": "            # skip duplicated tokens, this should not happen",
+    "new_text": ""
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      51,
+      51
+    ],
+    "new_lines": [
+      41,
+      41
+    ],
+    "base_text": "                raise ValueError(f\"!ERROR: duplicated token {token} in your vocab file\")",
+    "new_text": "                continue"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      54,
+      53
+    ],
+    "new_lines": [
+      44,
+      45
+    ],
+    "base_text": "",
+    "new_text": "    global SPECIAL_START_ID\n    SPECIAL_START_ID=rank"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      56,
+      55
+    ],
+    "new_lines": [
+      48,
+      50
+    ],
+    "base_text": "",
+    "new_text": "# NOTE: Please use the code line to check `SPECIAL_START_ID` right, this will affect the SPECIAL_START_ID\n# _load_tiktoken_bpe('/apdcephfs/share_1502809/shaneshu/tokenizer_exp/other_tokenizer_vocab/hy/' + VOCAB_FILES_NAMES['vocab_file'])\n# print(SPECIAL_START_ID)"
+  },
+  {
+    "kind": "delete",
+    "base_lines": [
+      57,
+      57
+    ],
+    "new_lines": [
+      52,
+      51
+    ],
+    "base_text": "# special tokens for pretrain and finetune models",
+    "new_text": ""
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      73,
+      73
+    ],
+    "new_lines": [
+      67,
+      67
+    ],
+    "base_text": "",
+    "new_text": "# NOTE: Unused Token ID starts from 127962"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      76,
+      75
+    ],
+    "new_lines": [
+      70,
+      71
+    ],
+    "base_text": "",
+    "new_text": "class HYTokenizer(PreTrainedTokenizer):\n    \"\"\"hunyuan tokenizer.\"\"\""
+  },
+  {
+    "kind": "delete",
+    "base_lines": [
+      77,
+      127
+    ],
+    "new_lines": [
+      73,
+      72
+    ],
+    "base_text": "class HYTokenizer(PreTrainedTokenizer):\n    \"\"\"\n    HunYuan Tokenizer Initialization. We extend `tiktoken` vocab and\n        the default EOD & BOD special tokens are used for base model.\n\n    Args:\n        vocab_file (`str`):\n            Path to the vocabulary file.\n\n        errors (`str`):\n            How to handle errors in decoding UTF-8 byte sequences.\n            use ignore if you are in streaming inference\n\n        bod_token (`str` or `tokenizers.AddedToken`, *optional*, defaults to `\"\"<|startoftext|>\"\"`):\n            The beginning of document token that was used for training. can be modified by your task.\n            default to be `<|startoftext|>` for released base model.\n\n        eod_token (`str` or `tokenizers.AddedToken`, *optional*, defaults to `\"\"<|endoftext|>\"\"`):\n            The end of document token that was used for training. can be modified by your task.\n            default to be `<|endoftext|>` for released base model.\n\n        bos_token (`str` or `tokenizers.AddedToken`, *optional*, defaults to `None`):\n            The start or sep special token that was used for some training tasks.\n            default to be `<|startoftext|>` for released base model.\n            It can be set to `<|bos|>` when you training for some other task\n\n        eos_token (`str` or `tokenizers.AddedToken`, *optional*, defaults to `None`):\n            The end or sep special token that was used for some training tasks.\n            default to be `<|endoftext|>` for released base model.\n            It can be set to `<|eos|>` when you training for some other task\n\n        pad_token (`str` or `tokenizers.AddedToken`, *optional*):\n            A special token used to make arrays of tokens the same size for batching purpose. Will then be ignored by\n            attention mechanisms or loss computation.\n\n        special_vocab_file (str, *optional*):\n            Customed special extra vocab file, same format with hy.tiktoken.\n            **Be careful** to use the extra special vocab, it will may cause the model loading collapse.\n            The data line be like:\n                `PHxhYmN8Pg== 0`\n            the id followed `base64.encode(str)` is unused, we will reset them in case of collision\n\n        add_bod_token (`bool`, *optional*, defaults to `True`):\n            Whether or not to add an `bos_token` at the start of documents.\n            This will effect `build_inputs_with_special_tokens` method\n\n        add_eod_token (`bool`, *optional*, defaults to `False`):\n            Whether or not to add an `eos_token` at the end of documents.\n            This will effect `build_inputs_with_special_tokens` method\n\n    \"\"\"",
+    "new_text": ""
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      134,
+      140
+    ],
+    "new_lines": [
+      79,
+      79
+    ],
+    "base_text": "        bod_token=\"<|startoftext|>\",\n        eod_token=\"<|endoftext|>\",\n        bos_token=\"<|startoftext|>\",\n        eos_token=\"<|endoftext|>\",\n        pad_token=\"<|pad|>\",\n        add_bod_token=True,\n        add_eod_token=True,",
+    "new_text": "        extra_vocab_file=None,"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      145,
+      145
+    ],
+    "new_lines": [
+      84,
+      87
+    ],
+    "base_text": "        self.errors = errors",
+    "new_text": "        # how to handle errors in decoding UTF-8 byte sequences\n        # use ignore if you are in streaming inference\n        self.errors = errors  \n"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      151,
+      150
+    ],
+    "new_lines": [
+      93,
+      106
+    ],
+    "base_text": "",
+    "new_text": "\n        # try load extra vocab from file\n        if extra_vocab_file is not None:\n            used_ids = set(self.mergeable_ranks.values()) | set(self.special_tokens.values())\n            extra_mergeable_ranks = _load_tiktoken_bpe(extra_vocab_file)\n            for token, index in extra_mergeable_ranks.items():\n                if token in self.mergeable_ranks:\n                    logger.info(f\"extra token {token} exists, skipping\")\n                    continue\n                if index in used_ids:\n                    logger.info(f'the index {index} for extra token {token} exists, skipping')\n                    continue\n                self.mergeable_ranks[token] = index\n            # the index may be sparse after this, but don't worry tiktoken.Encoding will handle this"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      167,
+      167
+    ],
+    "new_lines": [
+      123,
+      123
+    ],
+    "base_text": "        self.tokenizer = enc",
+    "new_text": "        self.tokenizer = enc  # type: tiktoken.Encoding"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      169,
+      178
+    ],
+    "new_lines": [
+      125,
+      129
+    ],
+    "base_text": "        self.bod_token, self.bod_id = bod_token, self.special_tokens[bod_token]\n        self.eod_token, self.eod_id = eod_token, self.special_tokens[eod_token]\n        self.bos_token, self.bos_id = bos_token, self.special_tokens[bos_token]\n        self.eos_token, self.eos_id = eos_token, self.special_tokens[eos_token]\n        self.pad_token, self.pad_id = pad_token, self.special_tokens[pad_token]\n\n        self._num_special_token = len(self.special_tokens)\n\n        self.add_bod_token = add_bod_token\n        self.add_eod_token = add_eod_token",
+    "new_text": "        self.eod_id = self.tokenizer.eot_token\n        self.bod_id = self.special_tokens[STARTOFTEXT]\n        self.bos_id = self.special_tokens[BOSTOKEN]\n        self.eos_id = self.special_tokens[EOSTOKEN]\n        self.pad_id = self.special_tokens[PADTOKEN]"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      181,
+      180
+    ],
+    "new_lines": [
+      132,
+      132
+    ],
+    "base_text": "",
+    "new_text": "        # for pickle lovers"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      186,
+      185
+    ],
+    "new_lines": [
+      138,
+      138
+    ],
+    "base_text": "",
+    "new_text": "        # tokenizer is not python native; don't pass it; rebuild it"
+  },
+  {
+    "kind": "delete",
+    "base_lines": [
+      199,
+      199
+    ],
+    "new_lines": [
+      152,
+      151
+    ],
+    "base_text": "        \"\"\"Return the vocabulary as a dictionary, without special tokens.\"\"\"",
+    "new_text": ""
+  },
+  {
+    "kind": "delete",
+    "base_lines": [
+      218,
+      225
+    ],
+    "new_lines": [
+      170,
+      169
+    ],
+    "base_text": "    def build_inputs_with_special_tokens(self, token_ids_0, token_ids_1=None):\n        bod_token_id = [self.bod_id] if self.add_bod_token else []\n        eod_token_id = [self.eod_id] if self.add_eod_token else []\n        output = bod_token_id + token_ids_0 + eod_token_id\n        if token_ids_1 is not None:\n            output = output + bod_token_id + token_ids_1 + eod_token_id\n        return output\n",
+    "new_text": ""
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      230,
+      231
+    ],
+    "new_lines": [
+      174,
+      174
+    ],
+    "base_text": "    ) -> List[Tuple[int, str]]:\n        \"\"\"do not support adding tokens\"\"\"",
+    "new_text": "    ) -> int:"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      246,
+      247
+    ],
+    "new_lines": [
+      189,
+      190
+    ],
+    "base_text": "        file_path = os.path.join(save_directory, \"hy.tiktoken\")\n        with open(file_path, \"w\", encoding=\"utf8\") as w:",
+    "new_text": "        file_path = os.path.join(save_directory, \"hunyuan.tiktoken\")\n        with open(file_path, \"w\", encoding=\"utf-8\") as w:"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      249,
+      249
+    ],
+    "new_lines": [
+      192,
+      192
+    ],
+    "base_text": "                line = base64.b64encode(k).decode(\"utf8\") + \" \" + str(v) + \"\\n\"",
+    "new_text": "                line = base64.b64encode(k).decode(\"utf-8\") + \" \" + str(v) + \"\\n\""
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      344,
+      343
+    ],
+    "new_lines": [
+      287,
+      298
+    ],
+    "base_text": "",
+    "new_text": "\n# tests\nif __name__ == \"__main__\":\n    tokenizer = HYTokenizer.from_pretrained('./other_tokenizer_vocab/hy')\n    text = '你好，世界'\n    tokens = tokenizer.tokenize(text)\n    print(tokens)\n    ids = tokenizer.convert_tokens_to_ids(tokens)\n    print(ids)\n    text2 = tokenizer.convert_tokens_to_string(tokens)\n    print(text2)\n    ids2 = tokenizer.convert_tokens_to_ids(tokens)"
+  }
+]

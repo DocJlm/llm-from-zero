@@ -1,0 +1,132 @@
+[
+  {
+    "kind": "delete",
+    "base_lines": [
+      1,
+      1
+    ],
+    "new_lines": [
+      1,
+      0
+    ],
+    "base_text": "# coding=utf-8",
+    "new_text": ""
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      3,
+      2
+    ],
+    "new_lines": [
+      2,
+      13
+    ],
+    "base_text": "",
+    "new_text": "#\n# Licensed under the TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT (the \"License\");\n# you may not use this file except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#     https://github.com/Tencent/Tencent-Hunyuan-Large/blob/main/License.docx\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License."
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      66,
+      66
+    ],
+    "new_lines": [
+      77,
+      78
+    ],
+    "base_text": "    expert_capacity = topk * gates.shape[0]",
+    "new_text": "    # expert_capacity = topk * gates.shape[0]\n    expert_capacity = max(topk, topk * gates.shape[0] // gates.shape[1])"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      256,
+      256
+    ],
+    "new_lines": [
+      268,
+      268
+    ],
+    "base_text": "        inv_freq = inv_freq.bfloat16()",
+    "new_text": "        # inv_freq = inv_freq.bfloat16()"
+  },
+  {
+    "kind": "insert",
+    "base_lines": [
+      268,
+      267
+    ],
+    "new_lines": [
+      280,
+      280
+    ],
+    "base_text": "",
+    "new_text": "        self.inv_freq = 1.0 / (self.base ** (torch.arange(0, self.dim, 2).float().to(device) / self.dim))"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      276,
+      276
+    ],
+    "new_lines": [
+      289,
+      289
+    ],
+    "base_text": "        if seq_len > self.max_seq_len_cached:",
+    "new_text": "        if seq_len > self.max_seq_len_cached or self.inv_freq.dtype != torch.float32:"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      401,
+      401
+    ],
+    "new_lines": [
+      414,
+      414
+    ],
+    "base_text": "            self.intermediate_size = config.intermediate_size * config.num_shared_expert",
+    "new_text": "            self.intermediate_size = config.intermediate_size * config.num_shared_expert[0]"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      452,
+      452
+    ],
+    "new_lines": [
+      465,
+      465
+    ],
+    "base_text": "            gate_output = topkgating(logits, self.moe_topk)",
+    "new_text": "            gate_output = topkgating(logits, self.moe_topk[0])"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      1407,
+      1407
+    ],
+    "new_lines": [
+      1420,
+      1420
+    ],
+    "base_text": "class HunYuanForCausalLM(HunYuanPreTrainedModel):",
+    "new_text": "class HunYuanMoEV1ForCausalLM(HunYuanPreTrainedModel):"
+  },
+  {
+    "kind": "replace",
+    "base_lines": [
+      1537,
+      1537
+    ],
+    "new_lines": [
+      1550,
+      1550
+    ],
+    "base_text": "                max_cache_length = past_key_values.get_max_length()",
+    "new_text": "                max_cache_length = past_key_values.get_max_cache_shape()"
+  }
+]

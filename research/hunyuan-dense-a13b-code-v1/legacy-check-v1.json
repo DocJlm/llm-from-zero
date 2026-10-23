@@ -1,0 +1,173 @@
+{
+  "counts": {
+    "root_forward_attempts": 13,
+    "root_forward_completed": 11,
+    "direct_gate_calls": 7,
+    "direct_MoE_calls": 2,
+    "backward": 0,
+    "optimizer_updates": 0
+  },
+  "checks": [
+    {
+      "name": "legacy_capacity_prefix_counterexample",
+      "passed": true,
+      "cases": [
+        {
+          "tokens": 1,
+          "capacity": 2,
+          "selected_assignments": 2,
+          "accepted_assignments": 2,
+          "kept_weight_sums": [
+            1.0
+          ],
+          "capacity_rate": 1.0
+        },
+        {
+          "tokens": 2,
+          "capacity": 2,
+          "selected_assignments": 4,
+          "accepted_assignments": 4,
+          "kept_weight_sums": [
+            1.0,
+            1.0
+          ],
+          "capacity_rate": 1.0
+        },
+        {
+          "tokens": 3,
+          "capacity": 2,
+          "selected_assignments": 6,
+          "accepted_assignments": 4,
+          "kept_weight_sums": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "capacity_rate": 0.6666666865348816
+        },
+        {
+          "tokens": 4,
+          "capacity": 2,
+          "selected_assignments": 8,
+          "accepted_assignments": 4,
+          "kept_weight_sums": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "capacity_rate": 0.5
+        },
+        {
+          "tokens": 5,
+          "capacity": 2,
+          "selected_assignments": 10,
+          "accepted_assignments": 4,
+          "kept_weight_sums": [
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "capacity_rate": 0.4000000059604645
+        },
+        {
+          "tokens": 8,
+          "capacity": 4,
+          "selected_assignments": 16,
+          "accepted_assignments": 8,
+          "kept_weight_sums": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "capacity_rate": 0.5
+        },
+        {
+          "tokens": 16,
+          "capacity": 8,
+          "selected_assignments": 32,
+          "accepted_assignments": 16,
+          "kept_weight_sums": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "capacity_rate": 0.5
+        }
+      ],
+      "n3_third_token_all_routed_paths_dropped": true,
+      "n8_same_third_token_retained": true,
+      "scope": "Same first three gate logits; group size changes effective computation, despite causal attention"
+    },
+    {
+      "name": "legacy_flags_and_layer_lists",
+      "passed": true,
+      "drop_flag_true_false_same": true,
+      "selected_k_each_layer": [
+        2,
+        2
+      ],
+      "shared_width_each_layer": [
+        48,
+        48
+      ],
+      "scope": "Published adapter uses first list element; no claim actual uniform64/8 config differs by layer"
+    },
+    {
+      "name": "remote_gradient_checkpoint_logger_error",
+      "passed": true,
+      "error": "name 'logger' is not defined"
+    },
+    {
+      "name": "original_remote_cache_API_error",
+      "passed": true,
+      "error": "'DynamicCache' object has no attribute 'get_usable_length'",
+      "transformers": "4.57.3"
+    },
+    {
+      "name": "remote_capacity_full_incremental_difference",
+      "passed": true,
+      "max_error": 0.004847794771194458,
+      "interpretation": "Capacity changes with tokens in each call, not ordinary rounding; this path is not the no-drop native implementation"
+    },
+    {
+      "name": "historical_Dense_fused_projection_cache",
+      "passed": true,
+      "max_error": 8.940696716308594e-08,
+      "fused_QKV": true,
+      "packed_up_gate": true,
+      "MLA_executed": false
+    }
+  ],
+  "GPU": false,
+  "pretrained_weights": false,
+  "upstream_files_modified": false,
+  "parameters_A13B_small": 56768,
+  "cache_adapter": {
+    "source": ".references/hunyuan-code-v1/transformers-v4.41.2/cache_utils.py",
+    "sha256": "8250bb0612ec005b28139bc2e04a3549fc18419f7f59cc3034a3e64bacd26252",
+    "scope": "Previously reviewed lines1–188 rebound in diagnostic namespaces; no full original environment reproduction"
+  },
+  "parameters_0124_small": 19648,
+  "passed": true
+}

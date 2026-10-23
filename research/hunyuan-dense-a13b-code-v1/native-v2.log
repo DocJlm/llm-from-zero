@@ -1,0 +1,18 @@
+dense_head_dim_None_original_error
+dense_eager_cache_padding_causality
+dense_sdpa_cache_padding_causality
+dense_backend_agreement
+dense_loss_contract
+dense_alpha_dynamic_boundary
+moe_head_dim_None_original_error
+moe_eager_cache_padding_causality
+moe_sdpa_cache_padding_causality
+moe_backend_agreement
+moe_loss_contract
+moe_alpha_dynamic_boundary
+native_sparse_work
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\research\hunyuan-dense-a13b-code-v1\check-native.py", line 55, in <module>
+    top1=moe.HunYuanMoEV1Moe(cfg(HunYuanMoEV1Config,moe_topk=1),layer_idx=0);y=top1(torch.randn(1,5,24));report['counts']['direct_MoE_calls']+=1;y.square().sum().backward();report['counts']['backward']+=1;grad=top1.gate.wg.weight.grad.abs().max().item();assert grad<1e-10;record('native_top1_normalization',maximum_router_grad=grad,scope='Selected probability divided by itself; no auxiliary objective in native block')
+                                                                                                                                                                                                                                                                     ^^^^^^^^^^
+AssertionError

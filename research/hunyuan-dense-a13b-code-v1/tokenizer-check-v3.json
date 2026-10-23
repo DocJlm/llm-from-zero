@@ -1,0 +1,259 @@
+{
+  "checks": [
+    {
+      "name": "fast_dictionary_identity",
+      "passed": true,
+      "groups": [
+        {
+          "paths": [
+            ".references/hunyuan-dense-a13b-code-v1/tencent/Hunyuan-0.5B-Instruct/tokenizer.json",
+            ".references/hunyuan-dense-a13b-code-v1/tencent/Hunyuan-0.5B-Pretrain/tokenizer.json",
+            ".references/hunyuan-dense-a13b-code-v1/tencent/Hunyuan-1.8B-Instruct/tokenizer.json",
+            ".references/hunyuan-dense-a13b-code-v1/tencent/Hunyuan-1.8B-Pretrain/tokenizer.json",
+            ".references/hunyuan-dense-a13b-code-v1/tencent/Hunyuan-4B-Instruct/tokenizer.json",
+            ".references/hunyuan-dense-a13b-code-v1/tencent/Hunyuan-4B-Pretrain/tokenizer.json"
+          ],
+          "sha256": "74186d78208d63b25f33f91b9daac2900f29ae678a198b131c889e87710870e4",
+          "vocabulary_size": 120818,
+          "max_id": 120817,
+          "bos_id": 120000,
+          "eos_id": 120020,
+          "pad_id": 120002
+        },
+        {
+          "paths": [
+            ".references/hunyuan-dense-a13b-code-v1/tencent/Hunyuan-7B-Instruct/tokenizer.json",
+            ".references/hunyuan-dense-a13b-code-v1/tencent/Hunyuan-A13B-Instruct/tokenizer.json"
+          ],
+          "sha256": "4185389a69284fdd3ebf737c6120bbeee36cbed9763151fa5bac5986a39e05d4",
+          "vocabulary_size": 128166,
+          "max_id": 128165,
+          "bos_id": 127958,
+          "eos_id": 127960,
+          "pad_id": 127961
+        }
+      ],
+      "json_files": 8,
+      "tokenizer_instances": 2
+    },
+    {
+      "name": "legacy_dictionary_identity",
+      "passed": true,
+      "files": 6,
+      "sha256": "51e1bf20514dc78d5496f9b791af3127eadcc906c830184bf954d5b11d60573f",
+      "unique_regular_tokens": 127957,
+      "row_rank_equals_declared": true,
+      "no_full_prose_read_credit": true
+    },
+    {
+      "name": "early_original_roundtrip",
+      "passed": true,
+      "vocab_size": 128167,
+      "max_id": 128166,
+      "regular_get_vocab_length": 127957,
+      "cases": [
+        {
+          "text": "你好，世界",
+          "ids": [
+            109419,
+            3922,
+            100561
+          ],
+          "decoded": "你好，世界"
+        },
+        {
+          "text": "12题，9有回答，6有依据。",
+          "ids": [
+            16,
+            17,
+            34972,
+            3922,
+            24,
+            19361,
+            100901,
+            3922,
+            21,
+            19361,
+            102664,
+            1811
+          ],
+          "decoded": "12题，9有回答，6有依据。"
+        },
+        {
+          "text": "é",
+          "ids": [
+            978
+          ],
+          "decoded": "é"
+        },
+        {
+          "text": "<|extra_0|>quoted boundary",
+          "ids": [
+            127962,
+            64825,
+            19254
+          ],
+          "decoded": "<|extra_0|>quoted boundary"
+        },
+        {
+          "text": "<|extra_204|>",
+          "ids": [
+            128166
+          ],
+          "decoded": "<|extra_204|>"
+        }
+      ],
+      "compatibility": "No patch needed: unlike the previously checked Large tokenizer, this original constructor succeeds. Earlier expected-error assertion was incorrect."
+    },
+    {
+      "name": "a13b_original_roundtrip",
+      "passed": true,
+      "vocab_size": 128167,
+      "max_id": 128166,
+      "regular_get_vocab_length": 127957,
+      "cases": [
+        {
+          "text": "你好，世界",
+          "ids": [
+            109419,
+            3922,
+            100561
+          ],
+          "decoded": "你好，世界"
+        },
+        {
+          "text": "12题，9有回答，6有依据。",
+          "ids": [
+            16,
+            17,
+            34972,
+            3922,
+            24,
+            19361,
+            100901,
+            3922,
+            21,
+            19361,
+            102664,
+            1811
+          ],
+          "decoded": "12题，9有回答，6有依据。"
+        },
+        {
+          "text": "é",
+          "ids": [
+            978
+          ],
+          "decoded": "é"
+        },
+        {
+          "text": "<|extra_0|>quoted boundary",
+          "ids": [
+            127962,
+            64825,
+            19254
+          ],
+          "decoded": "<|extra_0|>quoted boundary"
+        },
+        {
+          "text": "<|extra_204|>",
+          "ids": [
+            128166
+          ],
+          "decoded": "<|extra_204|>"
+        }
+      ],
+      "compatibility": "No patch needed: unlike the previously checked Large tokenizer, this original constructor succeeds. Earlier expected-error assertion was incorrect."
+    },
+    {
+      "name": "modern7B_Pretrain_missing_tokenizer_module",
+      "passed": true,
+      "error": "D:\\零基础入门大模型\\tmp\\hunyuan-dense-a13b-code-v1\\7b-pretrain-local does not appear to have a file named tokenization_hy.py. Checkout 'https://huggingface.co/D:\\零基础入门大模型\\tmp\\hunyuan-dense-a13b-code-v1\\7b-pretrain-local/tree/main' for available files.",
+      "published_vocab_slots": 128166,
+      "known_other_adapter_max_id": 128166,
+      "scope": "The compatible older adapter has one ID outside these slots, but is not claimed to be the missing official tokenizer implementation"
+    },
+    {
+      "name": "real_tokenizer_training_boundary_counterexamples",
+      "passed": true,
+      "cases": [
+        {
+          "model": "Hunyuan-0.5B-Instruct",
+          "quoted_role_marker_id": 120007,
+          "marker_positions": [
+            5,
+            11
+          ],
+          "input_user_segment_mistakenly_supervised": true,
+          "one_token_truncation_zero_targets": true,
+          "full_labels": [
+            -100,
+            -100,
+            -100,
+            -100,
+            -100,
+            120007,
+            739,
+            575,
+            2308,
+            549,
+            21681,
+            120007,
+            120029,
+            120030,
+            120031,
+            20,
+            120032,
+            120020
+          ]
+        },
+        {
+          "model": "Hunyuan-7B-Instruct",
+          "quoted_role_marker_id": 127962,
+          "marker_positions": [
+            3,
+            9
+          ],
+          "input_user_segment_mistakenly_supervised": true,
+          "one_token_truncation_zero_targets": true,
+          "full_labels": [
+            -100,
+            -100,
+            -100,
+            127962,
+            656,
+            539,
+            4320,
+            420,
+            12929,
+            127962,
+            14023,
+            771,
+            1500,
+            27963,
+            1822,
+            9399,
+            29,
+            20,
+            524,
+            9399,
+            29,
+            127960
+          ]
+        }
+      ],
+      "source_classes_executed": [
+        "SFTDataset",
+        "DataCollatorForSupervisedDataset"
+      ],
+      "training_not_run": true
+    }
+  ],
+  "tokenizer_constructor_attempts": 5,
+  "tokenizer_constructed": 4,
+  "model_runs": 0,
+  "optimizer_updates": 0,
+  "source_files_modified": false,
+  "runtime": "Existing .venv-asr Python3.13.7/Transformers4.57.3/Torch2.9.1cpu/tiktoken0.12.0; no dependency installation",
+  "passed": true
+}
