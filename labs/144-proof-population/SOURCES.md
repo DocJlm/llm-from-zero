@@ -8,4 +8,4 @@
 - 本页所述规则核心仅用标准库。新增neural目录已有原创小模型训练与实际采样，采用Python3.13.7、numpy2.3.5、torch2.9.1的既有环境；短诊断范围见neural/README.md。没有使用MiniMax权重、生成API、GPU或付费服务，完整训练与GPU仍属可选设计。
 - 神经实现定点核对[PyTorch 2.9 SDPA](https://docs.pytorch.org/docs/2.9/generated/torch.nn.functional.scaled_dot_product_attention.html)、[DDP](https://docs.pytorch.org/docs/2.9/generated/torch.nn.parallel.DistributedDataParallel.html)和[torch.load](https://docs.pytorch.org/docs/2.9/generated/torch.load.html)的采用段落。阅读范围和HTML快照下载403记录在research/proof-population-neural-v1/api-reading.md，不计全文通读。
 
-规则模式按JSON词法单位计量预算；neural目录采用冻结词表并记录真实输入输出token。模型计数尚待接入在线搜索，不能直接把规则模式数字当作模型成本。
+规则模式按JSON词法单位计量预算；neural目录的在线搜索采用冻结词表，分列逻辑提示词、采样/评分输出与实际处理上下文token。PATCH/RANK适配是本书原创分工，来源和诊断范围见neural/ONLINE.md，不宣称重建原团队私有系统，也不把规则模式数字当作模型成本。

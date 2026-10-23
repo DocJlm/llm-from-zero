@@ -1,6 +1,6 @@
 # Lab144设计：证明候选、错误裁判与最后一次选择
 
-状态：标准库CPU核心及neural目录训练入口已实现。G/V/F各3次更新、G的1+2恢复、实际采样和RL全零奖励跳过分支有短诊断；CUDA/多进程入口有设计与分母检查，尚无GPU执行证据。在线神经搜索、局部PATCH、排序及正式交互仍待完成。当前命令与边界以neural/README.md为准。原方法与完整输出阅读记录在research/maxproof-primary-v1及maxproof-outputs-v1。默认不使用收费API或云GPU，不以完整训练作为制作验收前提。
+状态：标准库CPU核心、神经训练、在线PATCH/排序/搜索/轮次恢复与回放已有有限检查。G/V/F及PATCH/RANK各3次更新；原G的1+2恢复、RL全零奖励跳过分支保留。GPU/多进程训练有设计与分母检查，在线入口当前为CPU，尚无GPU执行证据。正式交互仍待完成。命令分别见neural/README.md与neural/ONLINE.md。原方法与完整输出阅读记录在research/maxproof-primary-v1及maxproof-outputs-v1。默认不使用收费API或云GPU，不以完整训练作为制作验收前提。
 
 ## 1. 研究问题和三个不同的正确性对象
 
@@ -38,7 +38,7 @@
 
 ## 4. 小模型学习与完整训练计划
 
-模型基线已实现2层因果Transformer、宽96、4头、前馈宽384、上下文256。固定320项JSON/UTF-8词表，数字按符号及每位编码；输入含题目和任务标记，生成证书或批评结构。输出嵌入共享，实际279168参数。长序列以128目标token分段、256上下文训练，保留全部目标但不保留全部历史条件；生成滚动最后256位置。排序任务仍待接入。
+模型基线已实现2层因果Transformer、宽96、4头、前馈宽384、上下文256。固定320项JSON/UTF-8词表，数字按符号及每位编码；输入含题目和任务标记，生成证书或批评结构。输出嵌入共享，实际279168参数。长序列以128目标token分段、256上下文训练，保留全部目标但不保留全部历史条件；生成滚动最后256位置。PATCH/RANK用同架构做独立任务适配；排序均衡截取左右证书头尾，并非通读完整长证明。
 
 阶段G：正确证书SFT，2000优化更新，global batch16，AdamW，学习率3e-4，weight decay0.01，梯度裁剪1.0，100步warmup后余弦降至3e-5。只在训练题生成SFT候选；开发集用于固定早停/选择，测试集不得进入训练或阈值选择。三个seed144/145/146分别保存。
 
@@ -48,7 +48,7 @@
 
 这些步数是完整计划，不是已跑日志。制作验收仅需实际小样本前向、梯度、若干更新和恢复检查；完整各阶段及三个seed可由读者按资源执行。
 
-实际入口为`python -B neural/train.py --data data-v2 --stage G --updates 2000 --seed 144 --device cpu --out runs/g-144`。V/F先用neural/prepare.py生成有来源标记的离线语料，训练需同时传`--corpus`及`--source <G目录>/checkpoint.pt`；F另需`--verifier <V目录>/checkpoint.pt`。完整可解析命令见neural/README.md第4节。prepare混合实际G样本与受控候选，F教师为经内核检查的参考证书，不宣称模型已生成成功修补。当前F只训练整份REWRITE，局部PATCH与兄弟摘要仍待接入。可选RL使用同一train.py的`--stage G-RL`，显式分开更新预算和尝试预算。其余seed替换144并用新输出目录，遗漏依赖、数据身份不符或覆盖目录均拒绝。
+实际入口为`python -B neural/train.py --data data-v2 --stage G --updates 2000 --seed 144 --device cpu --out runs/g-144`。V/F先用neural/prepare.py生成有来源标记的离线语料，训练需同时传`--corpus`及`--source <G目录>/checkpoint.pt`；F另需`--verifier <V目录>/checkpoint.pt`。完整命令见neural/README.md第4节。prepare混合实际G样本与受控候选，F教师为经内核检查的参考证书，不宣称模型已生成成功修补。F只训练整份REWRITE，局部PATCH另在train-online-roles.py以单字段目标适配，RANK以左右/平局标签适配，各1000更新为完整预算。当前离线F/PATCH未训练非空兄弟摘要，须把在线该输入变化作为独立对照。可选RL显式分开更新和尝试预算；seed144/145/146分别运行，不覆盖旧目录。
 
 ## 5. 搜索协议与公平对照
 
@@ -58,7 +58,7 @@
 
 对照为单次生成、纯采样、仅PATCH、仅REWRITE、双模式；聚合有单裁判/均值/最低分；最终选择有最高分/固定种子括号/左右交换复核。以实际总token上限为主预算，角色调用数作辅记录；完整生成后计费的超预算最后调用必须单独计入，不能删除。对同题同seed配对比较，冻结模型与数据版本。
 
-规则模式已实现CLI：`python -B search.py --data my-data --split test --limit 4 --config configs/search-small.json --out my-search`与`python -B evaluate.py --data my-data --run my-search --out my-evaluation`。该搜索入口当前只有rules模式；神经模型已有单次采样，在线搜索和回放仍待接入，未知输出不能用设计轨迹补齐。规则预算是JSON词法单位；neural/sample.py记录固定分词器的真实输入输出token及实际处理上下文token，两者不能相互替代。
+规则入口为search.py/evaluate.py，沿用JSON词法计数。在线模型入口为neural/search-online.py及neural/evaluate-online.py，完整命令见neural/ONLINE.md；保存实际G/V/F/PATCH/RANK输出，拒绝用参考答案补齐失败。模型预算按固定分词器的逻辑提示词、采样/评分输出计量，实际处理上下文另记；结构摘要是CPU操作，不冒充模型调用。回放可不加载torch和权重，只检查给定输出与处理轨迹一致，不证明原输出的模型来源。
 
 ## 6. CPU、单GPU与资源计算
 
@@ -88,4 +88,4 @@ DDP入口为`torchrun --standalone --nproc_per_node=2 neural/train.py --data dat
 
 内容要配合“同一份候选被不同裁判看待”和“池内有好答案却选错”的交互，显示输入、判断理由、已知真值、预算及独立性假设。真实模型输出与规则模拟视觉区分。论文原图只作为阅读证据，不复制进原创站点。
 
-当前方法研究、报告71页文字阅读、限定核查、标准库核心，以及神经训练入口/分词器/必要短诊断与CPU训练恢复已有证据。完整训练与GPU仍是可选设计；在线神经角色接入、PATCH与排序、全Lab便携包及网页交互仍未完成。下一接神经搜索并完成最终选择/预算/恢复，再全Lab与正式集成。既有314篇内容/7导航不因本设计增加，goal保持active。
+当前方法研究、报告71页文字阅读、限定核查、标准库核心、神经训练及在线搜索/单字段PATCH/排序/预算/恢复/回放已有有限证据。完整训练与GPU仍是可选设计，在线多GPU与P/R的GPU适配未实现，扩展步骤见ONLINE.md。继续统一Lab交付检查及MaxProof/Lab144正式页面、交互、下载和本地验收；整书其余范围不变。既有314篇内容/7导航不因本设计增加，goal保持active。
