@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lab139 response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "value",
+    "evidence",
+    "revision"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "answer",
+        "refuse"
+      ]
+    },
+    "value": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": -64,
+      "maximum": 128
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5",
+          "d6",
+          "d7",
+          "d8",
+          "d9",
+          "d10",
+          "d11"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "revision": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "answer"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

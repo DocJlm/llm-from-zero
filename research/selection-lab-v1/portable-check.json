@@ -1,0 +1,148 @@
+{
+  "passed": true,
+  "archive_sha256": "c20525d1cfa52fe511efde9866bb0e19a59c77f91acb19c8024e79f9d2006be7",
+  "commands": [
+    {
+      "label": "data",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "build-data.py",
+        "--output",
+        "my-data"
+      ],
+      "exit_code": 0,
+      "seconds": 0.44724535942077637
+    },
+    {
+      "label": "data-check",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "check-data.py",
+        "--data",
+        "my-data",
+        "--output",
+        "my-data-check"
+      ],
+      "exit_code": 0,
+      "seconds": 12.742106914520264
+    },
+    {
+      "label": "probability",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "probability.py",
+        "--output",
+        "my-probability"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2975475788116455
+    },
+    {
+      "label": "control",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "run.py",
+        "--data",
+        "my-data",
+        "--output",
+        "my-control",
+        "--include-invalid-test-selection"
+      ],
+      "exit_code": 0,
+      "seconds": 10.073095560073853
+    },
+    {
+      "label": "requests",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "export-requests.py",
+        "--data",
+        "my-data",
+        "--output",
+        "my-requests"
+      ],
+      "exit_code": 0,
+      "seconds": 1.25154709815979
+    },
+    {
+      "label": "budget",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "resource-budget.py",
+        "--output",
+        "my-budget"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2088305950164795
+    },
+    {
+      "label": "model",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "check-model.py",
+        "--requests",
+        "my-requests/requests.jsonl",
+        "--output",
+        "my-model-check"
+      ],
+      "exit_code": 0,
+      "seconds": 38.677765130996704
+    }
+  ],
+  "external_path": "C:\\Users\\___\\AppData\\Local\\Temp\\Lab139 中文 空格 m4jblk1t",
+  "outside_temp_removed": true,
+  "exact_data_requests_probability_budget_and_data_check": true,
+  "control_rows_equal_excluding_walltime": 6144,
+  "model_numeric_and_restore_equal": true,
+  "model_actual_counts": {
+    "backwards": 24,
+    "forwards": 27,
+    "optimizer_steps": 5
+  },
+  "negative_CLI_no_write": [
+    {
+      "args": [
+        "build-data.py",
+        "--output",
+        "my-data"
+      ],
+      "exit_code": 1,
+      "diagnostic": "Traceback (most recent call last):\r\n  File \"C:\\Users\\___\\AppData\\Local\\Temp\\Lab139 中文 空格 m4jblk1t\\读者 实验\\build-data.py\", line 27, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \"C:\\Users\\___\\AppData\\Local\\Temp\\Lab139 中文 空格 m4jblk1t\\读者 实验\\build-data.py\", line 8, in main\r\n    out=fresh(args.output);assignment=split_worlds();splits={};all_worlds=[]\r\n  File \"C:\\Users\\___\\AppData\\Local\\Temp\\Lab139 中文 空格 m4jblk1t\\读者 实验\\common.py\", line 17, in fresh\r\n    if p.exists():raise ValueError('Output already exists; preserve it and choose another output path.')\r\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nValueError: Output already exists; preserve it and choose another output path.\r\n"
+    },
+    {
+      "args": [
+        "export-requests.py",
+        "--data",
+        "my-data",
+        "--split",
+        "test",
+        "--output",
+        "should-not-exist"
+      ],
+      "exit_code": 2,
+      "diagnostic": "usage: export-requests.py [-h] --data DATA [--split {train,dev}]\r\n                          --output OUTPUT\r\nexport-requests.py: error: argument --split: invalid choice: 'test' (choose from train, dev)\r\n"
+    }
+  ],
+  "scope": "Seven readercommands,includingCPUdiagnostic;notfulltraining or realmodelgeneration"
+}
