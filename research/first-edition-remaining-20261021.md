@@ -1,5 +1,7 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-23续更：Lab142原创192世界/RVQ/层次AR+Flow有限诊断/完整设计/52成员便携包完成本批，包外9命令0/17输出一致；正式310+7。下一Music3/Lab142正式页交互下载验收，再Speech/MaxProof、其他家族/多模态/Datawhale和整书公开。新WAV未听，完整神经训练/GPU不新增强制实跑。详reading/music-hierarchy-lab-v1.md。
+
 > 2026-10-23续更：Music3固定一手/采用源码、574隔离检查、8节6答案候选及完整8节实验设计完成本批；正式310+7。下一Lab142原创RVQ/音乐素材与便携实现，再Music3正式集成；Speech/MaxProof、其他家族/多模态/Datawhale和整书公开继续。新音频未试听，完整训练/GPU仍设计不新增强制实跑。详reading/minimax-music3-primary-v1.md。
 
 > 2026-10-23续更：H3/Lab141两正式页、两个交互、171下载和本批本地验收完成，正式310+7；317测试/构建、浏览器/搜索/书签/移动与下载通过，工具参数失败和1张无效截图保留。下一Music3原文/配置/源码/音频，再Speech/MaxProof、其他家族/多模态/Datawhale和整书验收公开；完整训练/GPU不新增强制实跑。详reading/minimax-h3-formal-v1.md。
