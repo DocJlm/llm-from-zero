@@ -1,0 +1,20 @@
+### Result
+{"probe_only":true,"results":[{"slug":"models/hunyuan-video","body":320,"viewport":320,"offenders":[]},{"slug":"papers/hunyuan-video","body":355,"viewport":320,"offenders":[{"tag":"SPAN","cls":"katex","text":"0.0189,0.3618,0.0108,0.62890.0189,0.3618,0.0108,0.62890.0189,0.3618,0.0108,0.6289","right":355.34375},{"tag":"SPAN","cls":"katex-html","text":"0.0189,0.3618,0.0108,0.6289","right":355.34375},{"tag":"SPAN","cls":"katex-base","text":"0.0189,0.3618,0.0108,0.6289","right":355.34375},{"tag":"SPAN","cls":"mord","text":"0.6289","right":355.34375}]},{"slug":"papers/hunyuan-video15","body":320,"viewport":320,"offenders":[]},{"slug":"labs/turning-boat","body":320,"viewport":320,"offenders":[]}]}
+### Ran Playwright code
+```js
+await (async page => {
+ const pages=['models/hunyuan-video','papers/hunyuan-video','papers/hunyuan-video15','labs/turning-boat'],results=[];
+ await page.setViewportSize({width:320,height:900});
+ for(const slug of pages){
+  await page.goto('http://127.0.0.1:4212/llm-from-zero/zh-cn/'+slug);await page.locator('.reading-toolbar').waitFor();
+  await page.getByRole('button',{name:'阅读设置',exact:true}).click();await page.locator('#reading-preferences input[min="16"]').fill('22');await page.keyboard.press('Escape');
+  if(slug.startsWith('labs'))await page.locator('#full-design summary').click();
+  const result=await page.evaluate(()=>({body:document.body.scrollWidth,viewport:innerWidth,offenders:[...document.querySelectorAll('.vp-doc *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&!e.closest('.katex-mathml,.katex-display,table,pre')}).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,130),right:e.getBoundingClientRect().right})).slice(0,25)}));results.push({slug,...result});
+ }
+ return {probe_only:true,results};
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4212/llm-from-zero/zh-cn/labs/turning-boat
+- Page Title: 让纸船按顺序转弯 | 零基础入门大模型

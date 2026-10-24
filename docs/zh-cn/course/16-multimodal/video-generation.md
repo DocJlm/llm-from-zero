@@ -2080,6 +2080,9 @@ $$
 
 [H3专题](/zh-cn/models/minimax-h3#frame-alignment)展示实际分块帧数边界；[Lab141](/zh-cn/labs/av-layout)把音画条件与位置时钟逐行核对。
 
+
+继续阅读：[混元视频模型](/zh-cn/models/hunyuan-video)、[HunyuanVideo带读](/zh-cn/papers/hunyuan-video)、[Video 1.5带读](/zh-cn/papers/hunyuan-video15)与[纸船转弯实验](/zh-cn/labs/turning-boat)。先备概念见[视频生成](/zh-cn/course/16-multimodal/video-generation)、[视频时间证据](/zh-cn/course/16-multimodal/video-time-evidence)与[Flow Matching](/zh-cn/course/16-multimodal/flow-matching)。
+
 ## 9 六道题，把关系与分母算清楚
 
 ### 练习1：四帧边缘分布相同，为什么合格概率相差八倍

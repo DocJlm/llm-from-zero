@@ -1,3 +1,5 @@
+import VideoSparseBlocksLab from './components/VideoSparseBlocksLab.vue'
+import VideoConditionLab from './components/VideoConditionLab.vue'
 import ImageConditionMaskLab from './components/ImageConditionMaskLab.vue'
 import ImageLatentPathLab from './components/ImageLatentPathLab.vue'
 import DefaultTheme from 'vitepress/theme'
@@ -126,6 +128,8 @@ export default {
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('ImageLatentPathLab', ImageLatentPathLab)
     app.component('ImageConditionMaskLab', ImageConditionMaskLab)
+    app.component('VideoConditionLab', VideoConditionLab)
+    app.component('VideoSparseBlocksLab', VideoSparseBlocksLab)
     app.component('OneParameterLab', OneParameterLab)
     app.component('SamplingLab', SamplingLab)
     app.component('AttentionLab', AttentionLab)

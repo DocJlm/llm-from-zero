@@ -146,6 +146,9 @@ A13B里的13B是每次计算激活参数的口径。未被当前token选中的�
 
 原始提示、检查点、图像与评分必须保持配对。挑出一张标题正确的展示图可以帮助讲解，却不能代替完整样本集的文字准确率。
 
+
+继续阅读：[混元视频模型](/zh-cn/models/hunyuan-video)、[HunyuanVideo带读](/zh-cn/papers/hunyuan-video)、[Video 1.5带读](/zh-cn/papers/hunyuan-video15)与[纸船转弯实验](/zh-cn/labs/turning-boat)。先备概念见[视频生成](/zh-cn/course/16-multimodal/video-generation)、[视频时间证据](/zh-cn/course/16-multimodal/video-time-evidence)与[Flow Matching](/zh-cn/course/16-multimodal/flow-matching)。
+
 ## 8. 六个检查问题
 
 <details class="check-question"><summary>1. 两路特征都是“文字”，为什么不能直接按通道拼接？</summary>

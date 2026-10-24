@@ -1846,6 +1846,9 @@ D安排两条轨迹：一条连续执行32例更新与24例尾窗更新；另一
 
 失败也属于这条链。未开始的作业不伪装成模型答错；已启动批次中超时、缺失和格式失败不从完整请求分母消失。重试另建attempt，原始响应保留。这样得到的表才能区分素材没有准备好、模型没有看到证据、模型答错、解析器读错和实验条件发生了变化。
 
+
+继续阅读：[混元视频模型](/zh-cn/models/hunyuan-video)、[HunyuanVideo带读](/zh-cn/papers/hunyuan-video)、[Video 1.5带读](/zh-cn/papers/hunyuan-video15)与[纸船转弯实验](/zh-cn/labs/turning-boat)。先备概念见[视频生成](/zh-cn/course/16-multimodal/video-generation)、[视频时间证据](/zh-cn/course/16-multimodal/video-time-evidence)与[Flow Matching](/zh-cn/course/16-multimodal/flow-matching)。
+
 ## 动手练习：把时间、目标和分母对齐
 
 下面的表和数值都是作者教学材料。第1题复用已经保存的七帧时间合同；其他题为条件推导，不是模型成绩、训练日志或硬件测量。

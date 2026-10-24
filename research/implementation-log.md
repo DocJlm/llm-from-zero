@@ -4434,3 +4434,13 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 >
 > **直接下一与保持**：按turning-boat-recovery-v1/adoption-next.md接视频模型/两带读/Lab四正式页和交互。正式341+7不变；3124旧缓存/65历史/31锁/旧Lab含5223 Lab151与16484核心Lab152/324正式源/303旧张量保持，3说明有before，新增.pt精确排除。新2本地框架快照仅部分读；508本地/508包外pt只本地。首次容器根名比较失败保留，原数值/PNG无分歧，未改生产代码。无新GPU/推理API/下载权重/安装/代理/费用/Datawhale信用，无新browser/preview，旧Chrome空白页关闭未知；旧试听/审阅不扩。所有既定范围继续，私有备份，未complete。
 >
+
+
+## 2026-10-25 混元视频与Lab152正式集成
+
+> **最新续作定位（混元视频/Lab152四正式页完成）**：2026-10-25，Goal active，父5af88202。models/hunyuan-video、papers/hunyuan-video/video15、labs/turning-boat，两交互与64资源完成本地验收；正式345内容+7导航（180课程/45模型/56带读/63实验/1资源）。见reading/hunyuan-video-formal-v1.md与hunyuan-video-formal-acceptance-v1.json。
+>
+> **验证与边界**：379测试/两构建，192交互状态，32种22px明暗/宽度布局，24答案/9设计节/46公式，搜索/收藏/阅读进度/复制/互链/导航及实际19382成员下载通过。首轮长行内公式在320px溢出已修复复验；首次STA装饰器适配失败也保留。Lab代码与48条质量全0不变；完整2000步/三种子/GPU仍设计。本批3次真实STA函数调用/27行，不是GPU核或神经运行。
+>
+> **直接下一与保持**：按hunyuan-video-formal-v1/adoption-next.md进入Foley/AuK声音关键一手资料，再混元其余多模态/专用、全部家族/17方向/Datawhale/整书公开验收。65旧源锁、8可逆互链、所有Lab Git内容保持；本批仅重哈希采用STA源，不新增全文/媒体信用或宣称重读全部缓存。自有Playwright与4212预览已关闭且终态，旧Chrome空白页关闭状态仍未知。旧试听/审阅授权不扩，0新权重/依赖/API/GPU/代理/费用；私有备份，未公开/complete。
+>

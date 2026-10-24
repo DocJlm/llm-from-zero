@@ -162,6 +162,9 @@ CogVideoX的49帧按8fps输出，覆盖时长为49/8秒，首末时间戳间隔�
 
 恢复时记录所有rank状态、分片映射与随机流，避免每卡复制同一随机状态后重复生成噪声。计时分别记录加载、首次可观看输出、稳定生成、解码与保存；有重叠窗口时，吞吐只计算新增帧。得到这些记录之后，才适合比较不同设备安排是否解决了原来的问题。
 
+
+继续阅读：[混元视频模型](/zh-cn/models/hunyuan-video)、[HunyuanVideo带读](/zh-cn/papers/hunyuan-video)、[Video 1.5带读](/zh-cn/papers/hunyuan-video15)与[纸船转弯实验](/zh-cn/labs/turning-boat)。先备概念见[视频生成](/zh-cn/course/16-multimodal/video-generation)、[视频时间证据](/zh-cn/course/16-multimodal/video-time-evidence)与[Flow Matching](/zh-cn/course/16-multimodal/flow-matching)。
+
 ## 8 交回一份能复查的记录
 
 从A开始的读者可以交回输入、输出与一段解释：为什么边缘分布相同仍不能保证正确运动。完成B时，再加入训练条件、验证选点规则、全部测试种子、失败分母和恢复记录。采用C/D方案时，还要提交参数与源码身份、媒体读回结果、每次尝试及完整计时边界。
