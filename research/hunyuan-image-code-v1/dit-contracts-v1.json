@@ -1,0 +1,600 @@
+{
+  "passed": true,
+  "torch": "2.9.1+cpu",
+  "CPU_only": true,
+  "checks": [
+    "self_qknorm_False_manual_oracle",
+    "self_qknorm_False_gradient",
+    "self_qknorm_False_nonzero_gradient",
+    "cross_qknorm_False_manual_oracle",
+    "cross_qknorm_False_gradient_0",
+    "cross_qknorm_False_gradient_1",
+    "cross_qknorm_False_text_gets_gradient",
+    "self_qknorm_True_manual_oracle",
+    "self_qknorm_True_gradient",
+    "self_qknorm_True_nonzero_gradient",
+    "cross_qknorm_True_manual_oracle",
+    "cross_qknorm_True_gradient_0",
+    "cross_qknorm_True_gradient_1",
+    "cross_qknorm_True_text_gets_gradient",
+    "project_then_per_head_LN_not_pre_projection_LN",
+    "grid_4_2_8_shape",
+    "grid_4_2_8_row_major_x_first",
+    "grid_5_3_8_shape",
+    "grid_5_3_8_row_major_x_first",
+    "grid_3_5_8_shape",
+    "grid_3_5_8_row_major_x_first",
+    "grid_5_5_8_shape",
+    "grid_5_5_8_row_major_x_first",
+    "grid_7_2_9_shape",
+    "grid_7_2_9_row_major_x_first",
+    "integer_ratio_actual_x2_4_y0_2_4_6",
+    "rounded_resize_not_constant_translation",
+    "real_vs_complex_rope_q",
+    "real_vs_complex_rope_k",
+    "head_first_rope_q",
+    "head_first_rope_k",
+    "self_scores_constant_xy_translation",
+    "q_only_cross_scores_not_translation_invariant",
+    "encode_prompt_2prompts_1images_alignment",
+    "encode_prompt_negative_2_1_same_alignment",
+    "encode_prompt_1prompts_2images_alignment",
+    "encode_prompt_negative_1_2_same_alignment",
+    "encode_prompt_2prompts_2images_alignment",
+    "encode_prompt_negative_2_2_same_alignment",
+    "v_x0_round_trip",
+    "v_oracle",
+    "q_sample_oracle",
+    "v_not_linear_noise_minus_data",
+    "v_fixture_shapes_independently_checked"
+  ],
+  "check_count": 44,
+  "executed_source_definitions": [
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/modules/attn_layers.py",
+      "sha256": "4141962c97fda13f797b8c25d98853801c76d5f202bc2a31cd5d082349032153",
+      "definition": "reshape_for_broadcast",
+      "lines": [
+        19,
+        80
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/modules/attn_layers.py",
+      "sha256": "4141962c97fda13f797b8c25d98853801c76d5f202bc2a31cd5d082349032153",
+      "definition": "rotate_half",
+      "lines": [
+        83,
+        87
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/modules/attn_layers.py",
+      "sha256": "4141962c97fda13f797b8c25d98853801c76d5f202bc2a31cd5d082349032153",
+      "definition": "apply_rotary_emb",
+      "lines": [
+        90,
+        135
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/modules/attn_layers.py",
+      "sha256": "4141962c97fda13f797b8c25d98853801c76d5f202bc2a31cd5d082349032153",
+      "definition": "CrossAttention",
+      "lines": [
+        329,
+        461
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/modules/attn_layers.py",
+      "sha256": "4141962c97fda13f797b8c25d98853801c76d5f202bc2a31cd5d082349032153",
+      "definition": "Attention",
+      "lines": [
+        464,
+        546
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/modules/posemb_layers.py",
+      "sha256": "ac45a5928c16c61af90e0b220a3e2f5586c1a256b157ae956702e875c7840568",
+      "definition": "_to_tuple",
+      "lines": [
+        6,
+        10
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/modules/posemb_layers.py",
+      "sha256": "ac45a5928c16c61af90e0b220a3e2f5586c1a256b157ae956702e875c7840568",
+      "definition": "get_fill_resize_and_crop",
+      "lines": [
+        13,
+        33
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/modules/posemb_layers.py",
+      "sha256": "ac45a5928c16c61af90e0b220a3e2f5586c1a256b157ae956702e875c7840568",
+      "definition": "get_meshgrid",
+      "lines": [
+        36,
+        59
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/modules/posemb_layers.py",
+      "sha256": "ac45a5928c16c61af90e0b220a3e2f5586c1a256b157ae956702e875c7840568",
+      "definition": "get_2d_rotary_pos_embed",
+      "lines": [
+        127,
+        151
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/modules/posemb_layers.py",
+      "sha256": "ac45a5928c16c61af90e0b220a3e2f5586c1a256b157ae956702e875c7840568",
+      "definition": "get_2d_rotary_pos_embed_from_grid",
+      "lines": [
+        154,
+        171
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/modules/posemb_layers.py",
+      "sha256": "ac45a5928c16c61af90e0b220a3e2f5586c1a256b157ae956702e875c7840568",
+      "definition": "get_1d_rotary_pos_embed",
+      "lines": [
+        174,
+        210
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/diffusion/pipeline.py",
+      "sha256": "ee864a7896de0ee1ba63ab0fa038bd78636f56cab4b06bb5cb2139975b7bb815",
+      "definition": "StableDiffusionPipeline.encode_prompt",
+      "lines": [
+        271,
+        456
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/diffusion/gaussian_diffusion.py",
+      "sha256": "e2eb82fc221adbbb3c6262fdb33c6ad0f4ec38808c291244a6e9ed93afad9c61",
+      "definition": "_extract_into_tensor",
+      "lines": [
+        1371,
+        1384
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/diffusion/gaussian_diffusion.py",
+      "sha256": "e2eb82fc221adbbb3c6262fdb33c6ad0f4ec38808c291244a6e9ed93afad9c61",
+      "definition": "GaussianDiffusion.q_sample",
+      "lines": [
+        264,
+        282
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/diffusion/gaussian_diffusion.py",
+      "sha256": "e2eb82fc221adbbb3c6262fdb33c6ad0f4ec38808c291244a6e9ed93afad9c61",
+      "definition": "GaussianDiffusion._predict_xstart_from_v",
+      "lines": [
+        440,
+        445
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/dit/hydit/diffusion/gaussian_diffusion.py",
+      "sha256": "e2eb82fc221adbbb3c6262fdb33c6ad0f4ec38808c291244a6e9ed93afad9c61",
+      "definition": "GaussianDiffusion._velocity_from_xstart_and_noise",
+      "lines": [
+        463,
+        468
+      ]
+    }
+  ],
+  "details": {
+    "attention": [
+      {
+        "kind": "self",
+        "qk_norm": false,
+        "output_max_abs": 1.1920928955078125e-07,
+        "gradient_max_abs": 1.1920928955078125e-07
+      },
+      {
+        "kind": "cross",
+        "qk_norm": false,
+        "output_max_abs": 1.1920928955078125e-07,
+        "gradient_max_abs": 1.1920928955078125e-07
+      },
+      {
+        "kind": "self",
+        "qk_norm": true,
+        "output_max_abs": 1.1920928955078125e-07,
+        "gradient_max_abs": 2.8312206268310547e-07
+      },
+      {
+        "kind": "cross",
+        "qk_norm": true,
+        "output_max_abs": 1.1920928955078125e-07,
+        "gradient_max_abs": 1.6391277313232422e-07
+      }
+    ],
+    "geometry": {
+      "rows": [
+        {
+          "hw": [
+            4,
+            2
+          ],
+          "S": 8,
+          "start": [
+            0,
+            2
+          ],
+          "stop": [
+            8,
+            6
+          ],
+          "x": [
+            2.0,
+            4.0
+          ],
+          "y": [
+            0.0,
+            2.0,
+            4.0,
+            6.0
+          ]
+        },
+        {
+          "hw": [
+            5,
+            3
+          ],
+          "S": 8,
+          "start": [
+            0,
+            2
+          ],
+          "stop": [
+            8,
+            7
+          ],
+          "x": [
+            2.0,
+            3.6666667461395264,
+            5.333333492279053
+          ],
+          "y": [
+            0.0,
+            1.600000023841858,
+            3.200000047683716,
+            4.800000190734863,
+            6.400000095367432
+          ]
+        },
+        {
+          "hw": [
+            3,
+            5
+          ],
+          "S": 8,
+          "start": [
+            2,
+            0
+          ],
+          "stop": [
+            7,
+            8
+          ],
+          "x": [
+            0.0,
+            1.600000023841858,
+            3.200000047683716,
+            4.800000190734863,
+            6.400000095367432
+          ],
+          "y": [
+            2.0,
+            3.6666667461395264,
+            5.333333492279053
+          ]
+        },
+        {
+          "hw": [
+            5,
+            5
+          ],
+          "S": 8,
+          "start": [
+            0,
+            0
+          ],
+          "stop": [
+            8,
+            8
+          ],
+          "x": [
+            0.0,
+            1.600000023841858,
+            3.200000047683716,
+            4.800000190734863,
+            6.400000095367432
+          ],
+          "y": [
+            0.0,
+            1.600000023841858,
+            3.200000047683716,
+            4.800000190734863,
+            6.400000095367432
+          ]
+        },
+        {
+          "hw": [
+            7,
+            2
+          ],
+          "S": 9,
+          "start": [
+            0,
+            3
+          ],
+          "stop": [
+            9,
+            6
+          ],
+          "x": [
+            3.0,
+            4.5
+          ],
+          "y": [
+            0.0,
+            1.2857142686843872,
+            2.5714285373687744,
+            3.857142925262451,
+            5.142857074737549,
+            6.4285712242126465,
+            7.714285850524902
+          ]
+        }
+      ],
+      "noninteger_paper_zero_x": [
+        1.5999999999999996,
+        3.2,
+        4.8
+      ],
+      "noninteger_code_minus_paper": [
+        0.40000000000000036,
+        0.4666667461395262,
+        0.5333334922790529
+      ],
+      "scope": "Paper continuous equation vs current integer crop helper, not a quality comparison."
+    },
+    "rope": {
+      "real_complex_equivalent": true,
+      "head_first_equivalent": true,
+      "self_translation_max_abs": 9.5367431640625e-07,
+      "q_only_cross_translation_max_abs": 12.065399169921875,
+      "scope": "Small FP32 source functions, no Flash/CUDA/FP16/full trained model."
+    },
+    "batch_prompt_mask": {
+      "rows": [
+        {
+          "prompts": [
+            "A",
+            "B"
+          ],
+          "images_per_prompt": 1,
+          "embedding_row_tags": [
+            11.0,
+            21.0
+          ],
+          "masks": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "expected_masks": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "aligned": true
+        },
+        {
+          "prompts": [
+            "A"
+          ],
+          "images_per_prompt": 2,
+          "embedding_row_tags": [
+            11.0,
+            11.0
+          ],
+          "masks": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "expected_masks": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "aligned": true
+        },
+        {
+          "prompts": [
+            "A",
+            "B"
+          ],
+          "images_per_prompt": 2,
+          "embedding_row_tags": [
+            11.0,
+            11.0,
+            21.0,
+            21.0
+          ],
+          "masks": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "expected_masks": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "aligned": false
+        }
+      ],
+      "finding": "Two differing prompts with two images each produce embedding order A,A,B,B but mask order A,B,A,B. The standard single-prompt CLI is not this failing case.",
+      "fixture_scope": "Actual upstream encode_prompt control flow; fake non-neural tokenizer/encoder; no tokenizer correctness or pretrained-model quality claim."
+    },
+    "v_prediction": {
+      "roundtrip_max_abs": 5.960464477539063e-08,
+      "alpha": [
+        0.2,
+        0.6,
+        0.9
+      ],
+      "sigma": [
+        0.9797958971132712,
+        0.8,
+        0.4358898943540673
+      ],
+      "v": [
+        [
+          [
+            [
+              -0.39595919847488403,
+              0.725857138633728
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              -0.3400000333786011,
+              -0.320000022649765
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0.7607669830322266,
+              0.5484659671783447
+            ]
+          ]
+        ]
+      ],
+      "linear_flow_noise_minus_data": [
+        [
+          [
+            [
+              -1.2000000476837158,
+              0.8999999761581421
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              -0.30000001192092896,
+              -0.5
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              1.0,
+              0.2999999523162842
+            ]
+          ]
+        ]
+      ],
+      "scope": "Three actual algebra methods; assert_shape is a disclosed no-op fixture and input shapes independently checked. No Gaussian sampler/training loss executed."
+    }
+  },
+  "calls": {
+    "upstream_attention_forward": 2,
+    "upstream_cross_attention_forward": 2,
+    "transparent_encode_prompt_driver": 3,
+    "autograd_calls": 8,
+    "optimizer_steps": 0,
+    "full_DiT_or_End2End_forward": 0,
+    "pretrained_text_encoder_calls": 0,
+    "Flash_GPU_calls": 0
+  },
+  "new_weights": 0,
+  "new_dependencies": 0,
+  "GPU": 0,
+  "training_completed": false,
+  "full_environment_compatibility_claim": false
+}

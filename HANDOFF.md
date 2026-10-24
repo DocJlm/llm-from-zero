@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（混元图像采用源码批次完成）**：2026-10-24，Goal active，父94777751。固定源码35文件：33全文/1部分/1可选Taylor容器未读；四组CPU共131检查，15真实小组件顶层前向、9autograd、0优化器，12次明示非模型替身驱动。三候选v2各8节6题；详reading/hunyuan-image-code-v1.md、hunyuan-image-code-v1/adoption-contract.md及hunyuan-image-code-acceptance-v1.json。
+>
+> **直接下一**：原创“改一格，留住其他格”的完整设计、实现、训练/采样恢复，再正式模型页、两带读、Lab和交互。当前仅实验方向，未占Lab编号、未完成设计。正式337+7不变；完整生成模型未跑，不能将缓存小对照或解析场Euler恢复称模型复现。
+>
+> **保持**：2885旧缓存/65历史/25候选锁/六Lab/240当前正式源/78张量通过；旧Lab150质量全0保持。无新GPU/推理API/权重/依赖/代理/费用/Datawhale信用，无新browser/preview，旧Chrome空白页关闭未知。旧审阅/试听授权不扩，全部家族、多模态、17方向、Datawhale和公开验收继续，私有备份，未complete。
+>
+
+
 > **最新续作定位（混元图像生成原文批次完成）**：2026-10-24，Goal active，父804d1ae8。DiT v1与Image3 v3共42页文字/22页图表，20直接全文+5去重全文+2部分，另6图；97逐项阅读记录。三候选各8节6题，10组54算术检查通过。详reading/hunyuan-image-primary-v1.md与hunyuan-image-primary-acceptance-v1.json。
 >
 > **边界与直接下一**：正式337+7不变；采用源码、原创图像实验完整设计/实现、正式页交互待续，按hunyuan-image-primary-v1/adoption-next.md。2.1独立报告未取得、3.5官网仅JS壳、20B与80B少步身份分开。0神经/GPU/推理API/权重/依赖/新代理/费用/Datawhale信用；旧试听审阅不扩。

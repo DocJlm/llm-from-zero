@@ -1,0 +1,417 @@
+{
+  "passed": true,
+  "checks": [
+    "HunyuanImage-3.0_missing_patch_field_uses_actual_default",
+    "HunyuanImage-3.0_missing_MoE_impl_uses_eager",
+    "HunyuanImage-3.0-Instruct_missing_patch_field_uses_actual_default",
+    "HunyuanImage-3.0-Instruct_missing_MoE_impl_uses_eager",
+    "HunyuanImage-3.0-Instruct-Distil_missing_patch_field_uses_actual_default",
+    "HunyuanImage-3.0-Instruct-Distil_missing_MoE_impl_uses_eager",
+    "2D_position_grid_with_half_shift_truncation",
+    "text_only_RoPE_matches_1D_frequency_order_cos",
+    "text_only_RoPE_matches_1D_frequency_order_sin",
+    "text_before_image_unchanged",
+    "text_after_image_unchanged",
+    "cached_Gen_queries_match_full_recompute",
+    "prefix_KV_preserved",
+    "dynamic_Gen_KV_overwritten",
+    "cache_capacity_not_extended",
+    "grouped_QKV_and_post_RoPE_RMS_oracle",
+    "easy_gate_ignores_drop_tokens_setting",
+    "easy_gate_keeps_two_normalized_experts",
+    "both_MoE_forward_branches_call_easy",
+    "unused_default_capacity_branch_can_drop",
+    "Euler_3plus5_matches_8_exactly",
+    "MeanFlow_r_is_next_timestep_ending_zero",
+    "scheduler_index_reaches_8",
+    "integer_index_not_accepted_as_timestep",
+    "gen_image_dispatch_reads_config_not_diff_infer_steps_kwargs",
+    "explicit_generation_config_controls_image_steps"
+  ],
+  "check_count": 26,
+  "executed_source": [
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/configuration_hunyuan_image_3.py",
+      "sha256": "81f629324ffdeb92e6b5f20a2b2e5d5583a547963211d10f9d86f597f91a9b65",
+      "definition": "HunyuanImage3Config",
+      "lines": [
+        22,
+        311
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "default",
+      "lines": [
+        113,
+        114
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "repeat_kv",
+      "lines": [
+        128,
+        137
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "topkgating",
+      "lines": [
+        232,
+        338
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "_to_tuple",
+      "lines": [
+        345,
+        351
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "get_meshgrid_nd",
+      "lines": [
+        354,
+        400
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "build_2d_rope",
+      "lines": [
+        403,
+        484
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "build_batch_2d_rope",
+      "lines": [
+        487,
+        516
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "rotate_half",
+      "lines": [
+        519,
+        523
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "apply_rotary_pos_emb",
+      "lines": [
+        526,
+        555
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "HunyuanRMSNorm",
+      "lines": [
+        1025,
+        1043
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "HunyuanTopKGate",
+      "lines": [
+        1092,
+        1139
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "HunyuanImage3SDPAAttention",
+      "lines": [
+        1257,
+        1370
+      ]
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "HunyuanStaticCache.update",
+      "lines": [
+        906,
+        970
+      ],
+      "harness_class": "CacheHarness"
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/hunyuan_image_3_pipeline.py",
+      "sha256": "d2c440805d40958d0f339438421b57051a7d448f16ee7592bb4fab8c5c5c8a6b",
+      "definition": "FlowMatchDiscreteScheduler.step_index",
+      "lines": [
+        214,
+        218
+      ],
+      "harness_class": "SchedulerHarness"
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/hunyuan_image_3_pipeline.py",
+      "sha256": "d2c440805d40958d0f339438421b57051a7d448f16ee7592bb4fab8c5c5c8a6b",
+      "definition": "FlowMatchDiscreteScheduler.begin_index",
+      "lines": [
+        221,
+        225
+      ],
+      "harness_class": "SchedulerHarness"
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/hunyuan_image_3_pipeline.py",
+      "sha256": "d2c440805d40958d0f339438421b57051a7d448f16ee7592bb4fab8c5c5c8a6b",
+      "definition": "FlowMatchDiscreteScheduler.get_timestep_r",
+      "lines": [
+        253,
+        256
+      ],
+      "harness_class": "SchedulerHarness"
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/hunyuan_image_3_pipeline.py",
+      "sha256": "d2c440805d40958d0f339438421b57051a7d448f16ee7592bb4fab8c5c5c8a6b",
+      "definition": "FlowMatchDiscreteScheduler.set_timesteps",
+      "lines": [
+        258,
+        297
+      ],
+      "harness_class": "SchedulerHarness"
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/hunyuan_image_3_pipeline.py",
+      "sha256": "d2c440805d40958d0f339438421b57051a7d448f16ee7592bb4fab8c5c5c8a6b",
+      "definition": "FlowMatchDiscreteScheduler.index_for_timestep",
+      "lines": [
+        299,
+        311
+      ],
+      "harness_class": "SchedulerHarness"
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/hunyuan_image_3_pipeline.py",
+      "sha256": "d2c440805d40958d0f339438421b57051a7d448f16ee7592bb4fab8c5c5c8a6b",
+      "definition": "FlowMatchDiscreteScheduler._init_step_index",
+      "lines": [
+        313,
+        319
+      ],
+      "harness_class": "SchedulerHarness"
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/hunyuan_image_3_pipeline.py",
+      "sha256": "d2c440805d40958d0f339438421b57051a7d448f16ee7592bb4fab8c5c5c8a6b",
+      "definition": "FlowMatchDiscreteScheduler.scale_model_input",
+      "lines": [
+        321,
+        322
+      ],
+      "harness_class": "SchedulerHarness"
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/hunyuan_image_3_pipeline.py",
+      "sha256": "d2c440805d40958d0f339438421b57051a7d448f16ee7592bb4fab8c5c5c8a6b",
+      "definition": "FlowMatchDiscreteScheduler.sd3_time_shift",
+      "lines": [
+        334,
+        335
+      ],
+      "harness_class": "SchedulerHarness"
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/hunyuan_image_3_pipeline.py",
+      "sha256": "d2c440805d40958d0f339438421b57051a7d448f16ee7592bb4fab8c5c5c8a6b",
+      "definition": "FlowMatchDiscreteScheduler.step",
+      "lines": [
+        337,
+        419
+      ],
+      "harness_class": "SchedulerHarness"
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/hunyuan_image_3_pipeline.py",
+      "sha256": "d2c440805d40958d0f339438421b57051a7d448f16ee7592bb4fab8c5c5c8a6b",
+      "definition": "FlowMatchDiscreteScheduler.first_order_method",
+      "lines": [
+        421,
+        424
+      ],
+      "harness_class": "SchedulerHarness"
+    },
+    {
+      "path": ".references/hunyuan-image-code-v1/image30/hunyuan_image_3/modeling_hunyuan_image_3.py",
+      "sha256": "0dd3ec2592ab7458534a6b22eb0c16864aaee9c1869e4a1422ab5e308e02a71b",
+      "definition": "HunyuanImage3ForCausalMM.generate",
+      "lines": [
+        3088,
+        3222
+      ],
+      "harness_class": "GenerateHarness"
+    }
+  ],
+  "details": {
+    "config_resolution": {
+      "rows": [
+        {
+          "name": "HunyuanImage-3.0",
+          "model_version": "HunyuanImage-3.0",
+          "patch_size": 1,
+          "patch_embed_hidden_dim": 1024,
+          "moe_impl": "eager",
+          "cond_token_attn_type": "joint_full",
+          "vit_max_patches": 1024
+        },
+        {
+          "name": "HunyuanImage-3.0-Instruct",
+          "model_version": "HunyuanImage-3.0-Instruct",
+          "patch_size": 1,
+          "patch_embed_hidden_dim": 1024,
+          "moe_impl": "eager",
+          "cond_token_attn_type": "joint_full",
+          "vit_max_patches": 1024
+        },
+        {
+          "name": "HunyuanImage-3.0-Instruct-Distil",
+          "model_version": "HunyuanImage-3.0-Instruct",
+          "patch_size": 1,
+          "patch_embed_hidden_dim": 1024,
+          "moe_impl": "eager",
+          "cond_token_attn_type": "joint_full",
+          "vit_max_patches": 1024
+        }
+      ],
+      "scope": "Actual config class on fixed JSON, no model or HF auto_map execution."
+    },
+    "positions": {
+      "coordinates": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "scope": "Actual scalar RoPE helpers; half-integer image offset is truncated by .long(), not treated as a continuous coordinate."
+    },
+    "attention_cache": {
+      "full_sequence_tokens": 27,
+      "updated_query_tokens": 7,
+      "cache_shape": [
+        1,
+        2,
+        27,
+        4
+      ],
+      "cached_vs_fresh_max_abs": 3.725290298461914e-08,
+      "independent_oracle_max_abs": 5.960464477539063e-08,
+      "scope": "One real small attention layer with source update method and preallocated tensor storage fixture. Not a full decoder/checkpoint or native transformers StaticCache compatibility test."
+    },
+    "gate": {
+      "actual_forward_call_modes": [
+        "easy",
+        "easy"
+      ],
+      "easy_drop_setting_equal": true,
+      "alternate_default_kept_assignments": [
+        12,
+        6
+      ],
+      "scope": "Actual small gate twice; default topkgating separately illustrated. Full MoE with CUDA/FlashInfer not executed."
+    },
+    "Euler": {
+      "r_values": [
+        954.54541015625,
+        900.0,
+        833.3333129882812,
+        750.0,
+        642.8571166992188,
+        500.0,
+        300.0,
+        0.0
+      ],
+      "continuous": [
+        0.23943495750427246,
+        -0.5762898921966553
+      ],
+      "split_resume": [
+        0.23943495750427246,
+        -0.5762898921966553
+      ],
+      "scope": "Deterministic original analytic vector field, actual schedule/Euler methods, synthetic config/state. No neural flow learning or full generation checkpoint recovery."
+    },
+    "generation_dispatch": {
+      "kwargs_request_steps": 8,
+      "self_config_steps": 50,
+      "observed_default_steps": 50,
+      "observed_explicit_config_steps": 8,
+      "scope": "Actual gen_image branch with fake tokenizer metadata and capturing pipeline; no model, API or image generation."
+    }
+  },
+  "calls": {
+    "Image3_attention_forward": 3,
+    "Image3_gate_forward": 2,
+    "transparent_generate_driver": 2,
+    "autograd_calls": 0,
+    "optimizer_steps": 0,
+    "full_model_MoE_VAE_forward": 0,
+    "GPU": 0
+  },
+  "CPU_only": true,
+  "weights_downloaded": 0,
+  "new_dependencies": 0,
+  "full_environment_compatibility_claim": false,
+  "training_or_image_quality_claim": false
+}
