@@ -332,6 +332,8 @@ $$
 
 [Dense显式头维交互](/zh-cn/models/hunyuan-dense#position-boundary)检查Q投影与KV形状为何不总由隐藏宽度均分；[Lab146](/zh-cn/labs/mode-boundaries#training-recovery)继续验证请求绑定与缓存恢复。
 
+在[Hy4选址交互](/zh-cn/models/hunyuan-hy4)中，只读有效因果位置，并把没有值向量的sink放回softmax分母；[Lab149](/zh-cn/labs/index-reuse#model-contract)给出完整小模型合同。
+
 ## 练习
 
 ### 1. Q、K、V分别有多大？

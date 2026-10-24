@@ -1,0 +1,30 @@
+"""Independent output scoring. Model forward/generation modules are not imported."""
+from pathlib import Path
+import hashlib,collections,json
+import codec,oracle,runtime_data
+from common import require,output_dir,write_json,canonical
+def ratio(a,b):return a/b if b else None
+def score_rows(public,answers,predictions):
+ pmap={r['id']:r for r in public};amap={r['id']:r for r in answers};require(len(pmap)==len(public) and len(amap)==len(answers),'Duplicate public/answer IDs');seen=set();items=[]
+ for pred in predictions:
+  require(type(pred) is dict and set(pred)=={'id','world_id','split','kind','length','style','mode','output_ids','finish_reason','trace','raw_text','pad_sampling_excluded'},'Prediction fields');pid=pred['id'];require(pid not in seen and pid in pmap and pid in amap,'Prediction join/duplicate');seen.add(pid);row=pmap[pid];label=amap[pid];require(all(pred[k]==row[k] for k in ['world_id','split','kind','length','style','mode']),'Prediction metadata');gold=oracle.solve(row['prompt']);require(label['answer']==gold['answer'] and label['evidence']==gold['evidence'],'Gold differs independent oracle')
+  parsed=None;error=None
+  try:parsed=codec.parse(pred['output_ids'],row['mode'])
+  except (ValueError,UnicodeError) as e:error=type(e).__name__+': '+str(e)
+  correct=parsed is not None and parsed['answer']==gold['answer'];cert=None;completeness=None
+  if row['mode']=='evidence':
+   cert=parsed is not None and parsed['evidence']==gold['evidence'];actual=set(parsed['evidence']) if parsed is not None else set();expected=set(gold['evidence']);completeness=(len(actual&expected)/len(expected)) if expected else (1. if parsed is not None and actual==set() else 0.)
+  needed={eid:set(range(3+pair[0],3+pair[1])) for eid,pair in row['record_byte_spans'].items() if eid in gold['evidence']};allneeded=set().union(*needed.values()) if needed else set();step_recalls=[];step_hits=[];union=set()
+  require(type(pred['trace']) is list and len(pred['trace'])==len(pred['output_ids']),'Trace count');prefix=len(codec.prompt(row['prompt'],row['mode']))
+  for n,tr in enumerate(pred['trace']):
+   require(tr['output_index']==n and tr['input_length']==prefix+n and tr['token']==pred['output_ids'][n] and type(tr['selected']) is list,'Trace timing');positions=set()
+   for layer in tr['selected']:require(type(layer) is list and all(type(x) is int and 0<=x<prefix+n for x in layer),'Trace bounds');positions.update(layer)
+   union.update(positions)
+   if allneeded:step_recalls.append(len(positions&allneeded)/len(allneeded));step_hits.append(all(bool(positions&span) for span in needed.values()))
+  item={'id':pid,'world_id':row['world_id'],'kind':row['kind'],'mode':row['mode'],'length':row['length'],'style':row['style'],'format_valid':parsed is not None,'answer_correct':correct,'evidence_exact':cert,'evidence_completeness':completeness,'truth_NA':gold['answer']=='NA','predicted_NA':parsed is not None and parsed['answer']=='NA','error':error,'output_tokens':len(pred['output_ids']),'mean_step_evidence_token_recall':sum(step_recalls)/len(step_recalls) if step_recalls else None,'mean_step_all_records_hit':sum(step_hits)/len(step_hits) if step_hits else None,'union_evidence_token_recall':len(union&allneeded)/len(allneeded) if allneeded else None,'union_all_records_hit':all(bool(union&span) for span in needed.values()) if needed else None};items.append(item)
+ def aggregate(xs):
+  n=len(xs);e=[r for r in xs if r['evidence_exact'] is not None];tp=sum(r['predicted_NA'] and r['truth_NA'] for r in xs);pp=sum(r['predicted_NA'] for r in xs);ap=sum(r['truth_NA'] for r in xs);coverage=[r for r in xs if r['mean_step_evidence_token_recall'] is not None]
+  return {'requests':n,'format_valid':sum(r['format_valid'] for r in xs),'answer_correct':sum(r['answer_correct'] for r in xs),'format_rate':ratio(sum(r['format_valid'] for r in xs),n),'accuracy':ratio(sum(r['answer_correct'] for r in xs),n),'evidence_requests':len(e),'evidence_exact':sum(r['evidence_exact'] for r in e),'evidence_exact_rate':ratio(sum(r['evidence_exact'] for r in e),len(e)),'evidence_completeness_mean':sum(r['evidence_completeness'] for r in e)/len(e) if e else None,'NA_true_positive':tp,'NA_predicted':pp,'NA_actual':ap,'NA_precision':ratio(tp,pp),'NA_recall':ratio(tp,ap),'evidence_trace_requests':len(coverage),'mean_request_step_token_recall':sum(r['mean_step_evidence_token_recall'] for r in coverage)/len(coverage) if coverage else None,'worlds':len({r['world_id'] for r in xs})}
+ groups={key:{str(v):aggregate([r for r in items if r[key]==v]) for v in dict.fromkeys(r[key] for r in items)} for key in ['kind','mode','length','style']};return {'overall':aggregate(items),'groups':groups,'items':items,'coverage_definition':'For each predicted token, union selected input positions across layers; byte spans +3. Record hit means at least one selected byte, not semantic use or full reading. Average steps per request then requests; invalid outputs remain included.','uncertainty':'No bootstrap interval for the default single-world diagnostic; full design resamples worlds.'}
+def run(a):
+ run=Path(a.run);summary=json.loads((run/'summary.json').read_bytes());require(summary['completed'] is True,'Cannot score an incomplete request set');data=(run/'outputs.jsonl').read_bytes();require(hashlib.sha256(data).hexdigest()==summary['outputs_sha256'],'Output file identity');predictions=[json.loads(line) for line in data.decode().splitlines()];require([r['id'] for r in predictions]==summary['request_ids'] and len(predictions)==summary['completed_requests'],'Complete output denominator');public,data_id=runtime_data.public(a.data);answers,answer_id=runtime_data.load(a.data,'answers');require(data_id==answer_id==summary['dataset_sha256'],'Scoring data identity');result=score_rows(public,answers,predictions);result.update(passed=True,source_run=str(run),model_sha256=summary['model_sha256'],training_payload_sha256=summary['training_payload_sha256'],source_output_sha256=summary['outputs_sha256'],dataset_sha256=data_id,all_failed_outputs_retained_in_denominator=True);out=output_dir(a.out);write_json(out/'scores.json',result);print(result['overall'])

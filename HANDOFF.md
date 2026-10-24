@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+> **进行中：Hy4三正式页已接入，等待最终构建与完整页面验收**（2026-10-24，父bacb92b5）。本批目录research/hunyuan-hy4-formal-v1，详continuation-state.json。三页/两交互/129资源，当前333内容+7导航；360测试、13公式、96选址/54四流DOM与模型页首轮布局通过。build-v1已exit0；修订两处读者说明后的build-v2正在运行，必须先核实际进程/原session终态，不因等待时间长重启。完整验收和最终私有备份仍待续；Goal active，未公开或complete。
+>
+
+
 > **最新续作定位（Lab149完整CPU流程本批完成）**：2026-10-24，Goal active，父7ad4ceec。训练/完整状态、普通生成/恢复、独立评分/实际读隔离已接，采用data-v1/runtime-source-v1、设计v5。详reading/index-reuse-recovery-v1.md与index-reuse-recovery-acceptance-v1.json；完整学习/GPU仍设计，Hy4正式页未接，正式330+7。
 >
 > **实际检查**：6与2+4完整545张量/其余payload及日志精确；随机0/1/7/跨请求9及贪心7恢复同状态/输出。29训练/31生成坏状态拒绝，11合成评分控制。真实greedy128、12请求1536词元，正确0/协议0。119成员1886770B完整包外9流程命令（8成功1覆盖拒绝），六数据同字节/实际隔离；原父脚本-S末核失败保留，v2仅核已有状态通过。

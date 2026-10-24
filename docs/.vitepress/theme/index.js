@@ -35,6 +35,8 @@ import StateCarryLab from './components/StateCarryLab.vue'
 import AdaptiveBudgetLab from './components/AdaptiveBudgetLab.vue'
 import RuleRevisionLab from './components/RuleRevisionLab.vue'
 import DraftVerificationLab from './components/DraftVerificationLab.vue'
+import Hy4IndexPathLab from './components/Hy4IndexPathLab.vue'
+import Hy4FourStreamsLab from './components/Hy4FourStreamsLab.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -112,6 +114,8 @@ export default {
     app.component('AdaptiveBudgetLab', AdaptiveBudgetLab)
     app.component('RuleRevisionLab', RuleRevisionLab)
     app.component('DraftVerificationLab', DraftVerificationLab)
+    app.component('Hy4IndexPathLab', Hy4IndexPathLab)
+    app.component('Hy4FourStreamsLab', Hy4FourStreamsLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)

@@ -1,0 +1,29 @@
+"""Compare complete generation state and reject rehashed malformed states."""
+from pathlib import Path
+import argparse,copy,io,json
+import torch
+import checkpoint,generation,runtime_data,cache,codec
+from common import output_dir,write_json,require
+def load(p):return checkpoint.load(p,'generation149-v1')
+def memory_load(x):
+ x=checkpoint.cpu_tree(x);x.pop('payload_sha256',None);x['payload_sha256']=checkpoint.payload_sha(x);b=io.BytesIO();torch.save(x,b);b.seek(0);return load(b)
+def main(data,runs,out):
+ torch.set_num_threads(2);torch.set_default_dtype(torch.float32);torch.use_deterministic_algorithms(True);root=Path(runs);out=output_dir(out);public,_=runtime_data.public(data);base=load(root/'generate-random-full-v1/checkpoint.pt');selected=generation.select(public,base['settings']);generation.validate_generation(base,selected);pairs=[]
+ for count in [0,1,7,9]:
+  pause=load(root/f'generate-random-pause{count}-v1/checkpoint.pt');resume=load(root/f'generate-random-resume{count}-v1/checkpoint.pt');generation.validate_generation(pause,selected);generation.validate_generation(resume,selected);require(pause['total_output_tokens']==count,'Pause boundary');require(checkpoint.payload_sha(base)==checkpoint.payload_sha(resume),'Complete generation payload');require((root/'generate-random-full-v1/outputs.jsonl').read_bytes()==(root/f'generate-random-resume{count}-v1/outputs.jsonl').read_bytes(),'Output bytes');pairs.append({'pause':count,'completed_requests_at_pause':pause['cursor'],'active_output_tokens_at_pause':len(pause['active']['output']) if pause['active'] else None,'complete_payload_exact':True,'output_bytes_exact':True})
+ reverse=load(root/'generate-random-reverse-v1/checkpoint.pt');generation.validate_generation(reverse,generation.select(public,reverse['settings']));normal={x['id']:x for x in base['completed']};reversed_items={x['id']:x for x in reverse['completed']};require(normal.keys()==reversed_items.keys() and all(checkpoint.payload_sha(normal[k])==checkpoint.payload_sha(reversed_items[k]) for k in normal),'Per-request order invariance')
+ active=load(root/'generate-random-pause7-v1/checkpoint.pt');examples=[]
+ def add(name,fn):x=copy.deepcopy(active);fn(x);examples.append((name,x))
+ add('source mismatch',lambda x:x.__setitem__('source_sha256','0'*64));add('codec mismatch',lambda x:x.__setitem__('codec_sha256','0'*64));add('runtime mismatch',lambda x:x['runtime'].__setitem__('torch','other'));add('unknown field',lambda x:x.__setitem__('unknown',1));add('cursor mismatch',lambda x:x.__setitem__('cursor',1));add('total mismatch',lambda x:x.__setitem__('total_output_tokens',8));add('boolean total',lambda x:x.__setitem__('total_output_tokens',True));add('missing active',lambda x:x.__setitem__('active',None));add('active ID mismatch',lambda x:x['active'].__setitem__('id','other'));add('active prefix mismatch',lambda x:x['active']['prefix'].__setitem__(0,0));add('active EOS',lambda x:x['active']['output'].__setitem__(0,codec.EOS));add('active PAD',lambda x:x['active']['output'].__setitem__(0,codec.PAD));add('active bad integer',lambda x:x['active']['output'].__setitem__(0,True));add('RNG dtype',lambda x:x['active'].__setitem__('rng',x['active']['rng'].float()));add('trace missing step',lambda x:x['active']['trace'].pop());add('trace alignment',lambda x:x['active']['trace'][0].__setitem__('input_length',0));add('trace wrong token',lambda x:x['active']['trace'][0].__setitem__('token',(x['active']['output'][0]+1)%256));add('trace bad key position',lambda x:x['active']['trace'][0]['selected'][0].__setitem__(0,999999));add('negative temperature',lambda x:x['settings'].__setitem__('temperature',-1));add('training identity syntax',lambda x:x.__setitem__('training_payload_sha256','bad'));add('wrong data identity syntax',lambda x:x.__setitem__('dataset_sha256','bad'));add('wrong model digest',lambda x:x.__setitem__('model_sha256','0'*64));add('request order mismatch',lambda x:x['request_ids'].reverse());add('untracked global RNG',lambda x:x.__setitem__('global_sampling_rng_used',True))
+ def cached(name,fn):
+  def edit(x):fn(x['active']['cache']);x['active']['cache']['sha256']=cache.payload_sha(x['active']['cache'])
+  add(name,edit)
+ cached('cache owner',lambda c:c.__setitem__('request','other'));cached('cache positions',lambda c:c['positions'].__setitem__((0,0),4));cached('cache IDs differ from committed output',lambda c:c['ids'].__setitem__((0,0),8));cached('cache missing index',lambda c:c['layers'][0].__setitem__('index',None));cached('cache NaN',lambda c:c['layers'][0]['latent'].fill_(float('nan')));cached('cache next logits shape',lambda c:c.__setitem__('last_logits',c['last_logits'][:,:-1]));cached('cache weight identity',lambda c:c.__setitem__('weights','0'*64))
+ results=[]
+ for name,x in examples:
+  try:generation.validate_generation(memory_load(x),selected)
+  except (ValueError,TypeError,RuntimeError,KeyError,IndexError) as e:results.append({'name':name,'rejected':True,'error':type(e).__name__+': '+str(e)})
+  else:raise AssertionError('Accepted malformed generation payload: '+name)
+ result={'passed':True,'recovery_pairs':pairs,'per_request_reversed_order_payloads_exact':True,'full_payload_sha256':base['payload_sha256'],'completed_requests':base['cursor'],'total_tokens':base['total_output_tokens'],'rejections':results,'rejection_count':len(results),'neural_forward_calls':0,'optimizer_updates':0,'scope':'Cap8 random state recovery, not sufficient output budget for task quality'};write_json(out/'results.json',result);print({k:result[k] for k in ['passed','completed_requests','total_tokens','rejection_count','full_payload_sha256']})
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--runs',required=True);p.add_argument('--out',required=True);a=p.parse_args();main(a.data,a.runs,a.out)

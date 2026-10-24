@@ -49,4 +49,6 @@ outline: false
 
 [Hy3发布材料带读](/zh-cn/papers/hunyuan-hy3)把30/40项表、模板版本和训练分母放回各自条件，不用一张曲线替代因果证据。
 
+[Hy4原文带读](/zh-cn/papers/hunyuan-hy4)沿固定配置、主干实现、模板与评测脚注逐项核对，不用一张总表代替消融。
+
 <ContentDirectory kind="paper" />

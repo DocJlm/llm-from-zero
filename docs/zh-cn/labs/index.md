@@ -85,4 +85,6 @@ outline: false
 
 [Lab148](/zh-cn/labs/rule-drafts)用规则撤销与三模式证书，检查主/单/双候选、完整训练状态与待核草稿恢复。
 
+[Lab149](/zh-cn/labs/index-reuse)用跨册档案比较选址复用与四路残差，提供完整CPU训练、生成恢复和独立评分。
+
 <ContentDirectory kind="lab" />

@@ -69,4 +69,6 @@ outline: false
 
 [Hy3规则与草稿](/zh-cn/models/hunyuan-hy3)继续核固定尺寸、两版协议和单层MTP，区分公开进步、实现合同与未知训练细节。
 
+[Hy4选址与四流](/zh-cn/models/hunyuan-hy4)把压缩KV、稀疏选址、跨层位置复用和残差流拆开，说明哪些开销仍然存在。
+
 <ContentDirectory kind="model" />

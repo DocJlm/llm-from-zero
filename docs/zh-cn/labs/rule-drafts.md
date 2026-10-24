@@ -297,6 +297,8 @@ Hy2完整原技术文章仍未取得，Hy4当前只完成来源定位与架构�
 
 本核心包不包含其他Lab；上面的Lab49/78链接用于整书仓库中的互读，固定上游来源列在SOURCES.md。
 
+[Lab149](/zh-cn/labs/index-reuse#committed-recovery)回到普通生成，把每个已提交词元、当前选址与末步logits绑定，比较位置复用与四流更新。
+
 ## 8. 六个自查问题
 
 <details><summary>1. 撤销e3之后，为什么不能把所有历史都清空？</summary>

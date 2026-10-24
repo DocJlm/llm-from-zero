@@ -1,0 +1,13 @@
+### Result
+{"passed":true,"paths":96,"layer_results":576,"streams":54,"stream_rows":216,"reset":true,"errors":[]}
+### Ran Playwright code
+```js
+await (async page=>{
+ const response=await page.request.get('http://127.0.0.1:4210/llm-from-zero/labs/149-index-reuse/interactive-reference.json');if(!response.ok())throw Error('Reference response');const reference=await response.json(),paths=[],streams=[];
+ const a=page.locator('[data-hy4-index]'),b=page.locator('[data-hy4-streams]');await a.waitFor();await b.waitFor();
+ for(const row of reference.paths){for(const [key,value]of Object.entries(row.input))await a.locator('[data-control="'+key+'"]').selectOption(String(value));await page.waitForFunction(({want})=>document.querySelector('[data-hy4-index] [data-value="work"]').textContent.includes(want+' 次选址'),{want:row.expected.full});const actual=await a.locator('[data-layer]').evaluateAll(es=>es.map(e=>({selected:e.querySelector('[data-value="selected"]').textContent.trim(),output:Number(e.querySelector('[data-value="output"]').textContent)})));for(let i=0;i<6;i++){if(actual[i].selected!==row.expected.rows[i].selected.join(', ')||Math.abs(actual[i].output-row.expected.rows[i].output)>.000051)throw Error('Index visible mismatch '+JSON.stringify({input:row.input,i,actual:actual[i]}))}paths.push(row.input)}
+ for(const row of reference.streams){for(const [key,value]of Object.entries(row.input))await b.locator('[data-control="'+key+'"]').selectOption(String(value));const actual=await b.evaluate(root=>{const get=(el,key)=>Number(el.querySelector('[data-value="'+key+'"]').textContent);return {sum:get(root,'sum'),z:get(root,'z'),update:get(root,'update'),head:get(root,'head'),rows:[...root.querySelectorAll('[data-stream]')].map(e=>({read:get(e,'read'),write:get(e,'write'),after:get(e,'after')}))}});for(const [a,k]of [['sum','readSum'],['z','z'],['update','update'],['head','output']])if(Math.abs(actual[a]-row.expected[k])>.0000051)throw Error('Stream visible scalar '+a);for(let m=0;m<4;m++)for(const k of ['read','write','after'])if(Math.abs(actual.rows[m][k]-row.expected[k][m])>.0000051)throw Error('Stream row '+k);streams.push(row.input)}
+ await a.getByRole('button',{name:'回到两组复用的例子',exact:true}).click();await b.getByRole('button',{name:'回到四路初始门的例子',exact:true}).click();if(await a.locator('[data-control="pattern"]').inputValue()!=='group'||await b.locator('[data-control="input"]').inputValue()!=='split')throw Error('Reset');return {passed:true,paths:paths.length,layer_results:paths.length*6,streams:streams.length,stream_rows:streams.length*4,reset:true,errors:page.__hunyuanAudit.errors}
+}
+)(page);
+```
