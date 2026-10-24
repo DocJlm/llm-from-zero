@@ -4344,3 +4344,13 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 >
 > **直接下一与保持**：按hunyuan-ocr-formal-v1/adoption-next.md进入混元关键图像生成，再其余多模态/家族/Datawhale/整书验收公开。2760缓存/65历史/六Lab/24锁/78张量保持，新102正式源锁。0GPU/API/权重/依赖/新代理/费用/阅读信用；旧B与审阅不扩。Playwright会话关闭、预览停止且终态，旧Chrome隔离空白页关闭状态未知。私有备份，未公开/complete。
 >
+
+
+## 2026-10-24 混元图像生成原文与候选
+
+> **最新续作定位（混元图像生成原文批次完成）**：2026-10-24，Goal active，父804d1ae8。DiT v1与Image3 v3共42页文字/22页图表，20直接全文+5去重全文+2部分，另6图；97逐项阅读记录。三候选各8节6题，10组54算术检查通过。详reading/hunyuan-image-primary-v1.md与hunyuan-image-primary-acceptance-v1.json。
+>
+> **边界与直接下一**：正式337+7不变；采用源码、原创图像实验完整设计/实现、正式页交互待续，按hunyuan-image-primary-v1/adoption-next.md。2.1独立报告未取得、3.5官网仅JS壳、20B与80B少步身份分开。0神经/GPU/推理API/权重/依赖/新代理/费用/Datawhale信用；旧试听审阅不扩。
+>
+> **保持**：2760旧缓存/65历史/六Lab/24候选锁/240当前正式源/78张量通过；新125缓存88463167B仅本地。Git LFS指针已取实际图并核OID；临时重定向签名不提交。无新browser/preview，旧Chrome空白页关闭未知。私有备份，全部既定范围继续，未公开/complete。
+>

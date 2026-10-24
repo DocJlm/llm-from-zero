@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（混元图像生成原文批次完成）**：2026-10-24，Goal active，父804d1ae8。DiT v1与Image3 v3共42页文字/22页图表，20直接全文+5去重全文+2部分，另6图；97逐项阅读记录。三候选各8节6题，10组54算术检查通过。详reading/hunyuan-image-primary-v1.md与hunyuan-image-primary-acceptance-v1.json。
+>
+> **边界与直接下一**：正式337+7不变；采用源码、原创图像实验完整设计/实现、正式页交互待续，按hunyuan-image-primary-v1/adoption-next.md。2.1独立报告未取得、3.5官网仅JS壳、20B与80B少步身份分开。0神经/GPU/推理API/权重/依赖/新代理/费用/Datawhale信用；旧试听审阅不扩。
+>
+> **保持**：2760旧缓存/65历史/六Lab/24候选锁/240当前正式源/78张量通过；新125缓存88463167B仅本地。Git LFS指针已取实际图并核OID；临时重定向签名不提交。无新browser/preview，旧Chrome空白页关闭未知。私有备份，全部既定范围继续，未公开/complete。
+>
+
+
 > **最新续作定位（混元OCR/Lab150四正式页完成）**：2026-10-24，Goal active，父46ac6906。models/hunyuan-ocr、papers/hunyuan-ocr10/15、labs/faithful-cells，两交互/82资源本地验收；正式337内容+7导航（180课程/43模型/52带读/61实验/1资源）。详reading/hunyuan-ocr-formal-v1.md与hunyuan-ocr-formal-acceptance-v1.json。
 >
 > **验证与边界**：369测试/三构建；288卡片、36草稿/96阶段DOM；32明暗/8大字布局、24题/8公式，六搜索[1, 1, 1, 1, 1, 1]、四篇收藏进度刷新、4复制/4互链/移动导航；1392链接/426路径，4009成员4214926B实际下载同原包。旧24请求正确全0保留，本批0神经运行，完整学习/GPU仍设计。
