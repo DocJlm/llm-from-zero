@@ -53,4 +53,7 @@ outline: false
 
 [OCR1.0](/zh-cn/papers/hunyuan-ocr10)从不同任务奖励入手；[OCR1.5](/zh-cn/papers/hunyuan-ocr15)继续看异常拼写、训练分母和长输出草稿。
 
+
+继续阅读：[混元图像家族](/zh-cn/models/hunyuan-image)、[HunyuanDiT带读](/zh-cn/papers/hunyuan-dit)、[Image 3.0带读](/zh-cn/papers/hunyuan-image30)与[改一格，留住其他格](/zh-cn/labs/preserve-edits)。先备概念见[潜空间生成](/zh-cn/course/16-multimodal/latent-image-generation)、[Diffusion Transformer](/zh-cn/course/16-multimodal/diffusion-transformer)、[flow matching](/zh-cn/course/16-multimodal/flow-matching)与[统一多模态](/zh-cn/course/16-multimodal/unified-multimodal)。
+
 <ContentDirectory kind="paper" />

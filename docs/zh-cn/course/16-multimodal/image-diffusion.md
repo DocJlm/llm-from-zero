@@ -2231,6 +2231,9 @@ B列出60作业，C列出28作业，D列出102作业；这些是覆盖问题的�
 
 未执行项保留空结果，失败项保留异常和实际完成范围。研究结论可以是“发现某路线没有保持梯度”或“这个预算未达到覆盖门槛”，不必都写成成功。把这些记录与本章的概率、网络和采样公式连接起来，实验才真正解释了从噪声到图片之间发生了什么。
 
+
+继续阅读：[混元图像家族](/zh-cn/models/hunyuan-image)、[HunyuanDiT带读](/zh-cn/papers/hunyuan-dit)、[Image 3.0带读](/zh-cn/papers/hunyuan-image30)与[改一格，留住其他格](/zh-cn/labs/preserve-edits)。先备概念见[潜空间生成](/zh-cn/course/16-multimodal/latent-image-generation)、[Diffusion Transformer](/zh-cn/course/16-multimodal/diffusion-transformer)、[flow matching](/zh-cn/course/16-multimodal/flow-matching)与[统一多模态](/zh-cn/course/16-multimodal/unified-multimodal)。
+
 ## 动手练习：把一条路径、一个分母和一次更新算完整
 
 下面使用作者给定的小数组，练习中出现的网络输出、梯度和噪声不代表训练日志。先独立计算，再展开解答；每题还要求说清结果没有证明什么。

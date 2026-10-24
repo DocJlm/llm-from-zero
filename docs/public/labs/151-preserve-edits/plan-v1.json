@@ -1,0 +1,27 @@
+{
+  "schema": "preserve-edits-learning-plan-v1",
+  "status": "complete_design_not_training_results",
+  "arms": ["text", "clean", "noisy"],
+  "seeds": [151, 152, 153],
+  "data_schema": "preserve-edits-data-v1",
+  "train_selector": {"split": "train", "role": "single"},
+  "validation_selector": {"split": "val", "role": "single"},
+  "full_learning": {
+    "updates": 3000, "global_batch": 16, "optimizer": "AdamW",
+    "learning_rate": 0.0003, "betas": [0.9, 0.95], "weight_decay": 0.01,
+    "clip_gradient_norm": 1.0, "warmup_updates": 100, "final_lr": 0.00003,
+    "validation_every": 100, "selection": "lowest_frozen_validation_weighted_flow_MSE_then_earliest"
+  },
+  "CPU_diagnostic": {"updates": 6, "global_batch": 4, "micro_batch": 2, "resume_split": [2, 4]},
+  "flow": {"path": "x_t=(1-t)*target+t*noise", "target": "noise-target", "train_t_interval": [0.001, 0.999], "pixel_range": [-1, 1], "foreground_weight": 4, "background_weight": 1, "loss_denominator": "three_times_global_pixel_weight_sum"},
+  "generation": {"solver": "Euler", "direction": "1_to_0", "steps": 16, "diagnostic_steps": 8, "time_shift": 1.0, "prefix_cache_arms": ["text", "clean"], "noisy_condition_noise": "fixed_eta_per_request_reweighted_at_current_t"},
+  "scoring": {"object_template_MSE_max": 0.02, "glyph_template_MSE_max": 0.02, "center_tolerance_pixels": 1, "keep_MAE_max": 0.02, "total_MAE_max": 0.02, "extra_ink_fraction_max": 0.005, "bootstrap_unit": "world"},
+  "DDP_plan": [
+    {"gpus": 1, "micro_per_rank": 4, "accumulation": 4},
+    {"gpus": 2, "micro_per_rank": 4, "accumulation": 2},
+    {"gpus": 4, "micro_per_rank": 4, "accumulation": 1},
+    {"gpus": 8, "micro_per_rank": 2, "accumulation": 1}
+  ],
+  "no_default_paid_compute": true,
+  "training_and_recovery_implemented": false
+}

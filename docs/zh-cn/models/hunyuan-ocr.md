@@ -152,6 +152,9 @@ OCR1.5的CHAOS评测则故意改图中单词的一部分，观察模型是否保
 
 [Lab150](/zh-cn/labs/faithful-cells#full-design)把这些问题缩到可核的原创卡片：同一世界成对改字、改数量、复制格、擦空和遮挡，模型只看像素。逐字、单元格、结构、无字与遮挡分别计分，再在目标冻结后研究并行草稿。继续阅读[OCR1.0原文](/zh-cn/papers/hunyuan-ocr10)、[OCR1.5原文](/zh-cn/papers/hunyuan-ocr15)和主线[视觉证据评价](/zh-cn/course/16-multimodal/visual-evidence-evaluation)。
 
+
+继续阅读：[混元图像家族](/zh-cn/models/hunyuan-image)、[HunyuanDiT带读](/zh-cn/papers/hunyuan-dit)、[Image 3.0带读](/zh-cn/papers/hunyuan-image30)与[改一格，留住其他格](/zh-cn/labs/preserve-edits)。先备概念见[潜空间生成](/zh-cn/course/16-multimodal/latent-image-generation)、[Diffusion Transformer](/zh-cn/course/16-multimodal/diffusion-transformer)、[flow matching](/zh-cn/course/16-multimodal/flow-matching)与[统一多模态](/zh-cn/course/16-multimodal/unified-multimodal)。
+
 ## 8. 用问题检查理解
 
 <details><summary>1. 图片上写BXTA，输出更熟悉的BETA，算识别正确吗？</summary>

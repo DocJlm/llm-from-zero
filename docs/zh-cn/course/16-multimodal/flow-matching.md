@@ -1722,6 +1722,9 @@ python -X utf8 labs/111-flow-matching/a_playground.py budget --nfe 16 --output l
 
 本章带走的实验方法仍可继续使用：先写清输入与输出表示，找能手算的局部问题；再分别检查训练目标、生成求解、完整任务质量和资源；每改变一种条件，都留下能够区分原因的对照。后续模型的复杂性会增加，这几种证据的含义却不该互相替代。
 
+
+继续阅读：[混元图像家族](/zh-cn/models/hunyuan-image)、[HunyuanDiT带读](/zh-cn/papers/hunyuan-dit)、[Image 3.0带读](/zh-cn/papers/hunyuan-image30)与[改一格，留住其他格](/zh-cn/labs/preserve-edits)。先备概念见[潜空间生成](/zh-cn/course/16-multimodal/latent-image-generation)、[Diffusion Transformer](/zh-cn/course/16-multimodal/diffusion-transformer)、[flow matching](/zh-cn/course/16-multimodal/flow-matching)与[统一多模态](/zh-cn/course/16-multimodal/unified-multimodal)。
+
 ## 动手练习：从路径导数查到实验分母
 
 下面的端点、概率、模型片段和计数都是题目给定。它们用于推导和审计，不是训练日志。先独立写出每个量的含义、时钟与分母，再展开完整解答。

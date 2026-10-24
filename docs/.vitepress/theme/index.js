@@ -1,3 +1,5 @@
+import ImageConditionMaskLab from './components/ImageConditionMaskLab.vue'
+import ImageLatentPathLab from './components/ImageLatentPathLab.vue'
 import DefaultTheme from 'vitepress/theme'
 import { onMounted, onBeforeUnmount, nextTick, watch, defineAsyncComponent } from 'vue'
 import { useRoute } from 'vitepress'
@@ -122,6 +124,8 @@ export default {
     app.component('OcrDraftRoundLab', OcrDraftRoundLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
+    app.component('ImageLatentPathLab', ImageLatentPathLab)
+    app.component('ImageConditionMaskLab', ImageConditionMaskLab)
     app.component('OneParameterLab', OneParameterLab)
     app.component('SamplingLab', SamplingLab)
     app.component('AttentionLab', AttentionLab)

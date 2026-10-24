@@ -1790,6 +1790,9 @@ python -X utf8 labs/113-unified-multimodal/c_plan_eval_v1.py plan --output labs/
 
 当问答错了、生成图越界了，或一次恢复无法重现时，先沿这条记录链定位：输入是否相同，表示是否保留信息，监督与可见范围是否正确，程序是否完成预定过程，评分是否使用正确分母。然后再决定修改哪一项，并为它建立新的对照，而不是用一个“模型不够大”的结论跳过这些检查。
 
+
+继续阅读：[混元图像家族](/zh-cn/models/hunyuan-image)、[HunyuanDiT带读](/zh-cn/papers/hunyuan-dit)、[Image 3.0带读](/zh-cn/papers/hunyuan-image30)与[改一格，留住其他格](/zh-cn/labs/preserve-edits)。先备概念见[潜空间生成](/zh-cn/course/16-multimodal/latent-image-generation)、[Diffusion Transformer](/zh-cn/course/16-multimodal/diffusion-transformer)、[flow matching](/zh-cn/course/16-multimodal/flow-matching)与[统一多模态](/zh-cn/course/16-multimodal/unified-multimodal)。
+
 ## 9 六道题，沿着输入、预测和评价走一遍
 
 ### 练习1：输出更像原来的分布，为什么仍可能更不像当前原件

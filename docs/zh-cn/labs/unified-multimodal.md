@@ -193,6 +193,9 @@ git -C .references/c-janus-source checkout 78aa8ad49dfb6f97470b230e0c4258a3454f6
 
 每条请求单独记录失败；OOM会停止该worker，剩余请求保持未执行。重试使用新目录与明确job-id，汇总时每个ID只能有一条选定记录，旧尝试仍保存。当前只实现按请求重跑，没有图码中途KV恢复。替代模型对象的运行器检查不等真实Janus已经跑通。
 
+
+继续阅读：[混元图像家族](/zh-cn/models/hunyuan-image)、[HunyuanDiT带读](/zh-cn/papers/hunyuan-dit)、[Image 3.0带读](/zh-cn/papers/hunyuan-image30)与[改一格，留住其他格](/zh-cn/labs/preserve-edits)。先备概念见[潜空间生成](/zh-cn/course/16-multimodal/latent-image-generation)、[Diffusion Transformer](/zh-cn/course/16-multimodal/diffusion-transformer)、[flow matching](/zh-cn/course/16-multimodal/flow-matching)与[统一多模态](/zh-cn/course/16-multimodal/unified-multimodal)。
+
 ## 8 选择设备时，保持同一份实验合同
 
 | 运行方式 | 可以怎样分工 | 不能据此宣称什么 |

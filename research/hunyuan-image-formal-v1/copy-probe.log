@@ -1,0 +1,9 @@
+### Result
+{"clipboard":"python -B build-data.py --out data-new\r\npython -B check-data.py --data data-new --out data-check-new\r\npython -B check-protocol.py --data data-new --out protocol-new\r\npython -B check-model.py --out model-new\r\npython -B check-score.py --data data-new --out score-new","blocks":["python -B verify-workflow.py --data data-v1 --out workflow-new","python -B build-data.py --out data-new\npython -B check-data.py --data data-new --out data-check-new\npython -B check-protocol.py --data data-new --out protocol-new\npython -B check-model.py --out model-new\npython -B check-score.py --data data-new --out score-new","python -B prepare-views.py --data data-v1 --out views-new\npython -B train.py --data data-v1 --views views-new --arm clean --seed 151 --out learning-clean-151\npython -B generate.py --data data-v1 --views views-new --checkpoint learning-clean-151/checkpoint.pt --algorithm cached --selection single --limit 0 --out generated-new\npython -B evaluate.py --data data-v1 --views views-new --predictions generated-new --selection single --limit 0 --out scores-new"]}
+### Ran Playwright code
+```js
+await (async page => { return {clipboard:await page.evaluate(()=>navigator.clipboard.readText()),blocks:await page.locator('div[class*=language-] pre code').allTextContents()}; })(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4211/llm-from-zero/zh-cn/labs/preserve-edits
+- Page Title: 改一格，留住其他格 | 零基础入门大模型

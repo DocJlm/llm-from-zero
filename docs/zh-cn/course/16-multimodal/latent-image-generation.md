@@ -2461,6 +2461,9 @@ D已有23项标准库检查核了分母、依赖、别名、分片和有理数�
 
 可以从一个条件、一条路线开始练习读取协议，但只有按预先固定的完整计划执行，才填写对应完整实验的结论。先看表示丢了什么，再看潜分布学了什么，最后看条件和执行怎样改变结果，能让一张失败图成为可定位的问题，而不是一句笼统的“生成效果不好”。
 
+
+继续阅读：[混元图像家族](/zh-cn/models/hunyuan-image)、[HunyuanDiT带读](/zh-cn/papers/hunyuan-dit)、[Image 3.0带读](/zh-cn/papers/hunyuan-image30)与[改一格，留住其他格](/zh-cn/labs/preserve-edits)。先备概念见[潜空间生成](/zh-cn/course/16-multimodal/latent-image-generation)、[Diffusion Transformer](/zh-cn/course/16-multimodal/diffusion-transformer)、[flow matching](/zh-cn/course/16-multimodal/flow-matching)与[统一多模态](/zh-cn/course/16-multimodal/unified-multimodal)。
+
 ## 动手练习：追踪表示、条件和一次完整更新
 
 下面的数组、分布、网络输出和运行片段均为题目给定，用来做推导与审计，不是模型训练日志。先独立写出计算过程，再展开答案；每题都要说明自己的结论适用到哪里。

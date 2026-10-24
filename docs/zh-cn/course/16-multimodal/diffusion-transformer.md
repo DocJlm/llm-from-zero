@@ -1716,6 +1716,9 @@ Lab110的B、C、D已分别给出完整实验设计，作业计划与结果分�
 
 本章始终保留扩散题目，只研究负责预测的Transformer及相关执行协议。下一步研究flow matching时，需要重新解释概率路径、目标向量场和采样更新；研究视频或文本条件时，也要重新定义序列与条件接口。模型里都出现Transformer，并不意味着这些问题已经被同一个“DiT”名称解答了。
 
+
+继续阅读：[混元图像家族](/zh-cn/models/hunyuan-image)、[HunyuanDiT带读](/zh-cn/papers/hunyuan-dit)、[Image 3.0带读](/zh-cn/papers/hunyuan-image30)与[改一格，留住其他格](/zh-cn/labs/preserve-edits)。先备概念见[潜空间生成](/zh-cn/course/16-multimodal/latent-image-generation)、[Diffusion Transformer](/zh-cn/course/16-multimodal/diffusion-transformer)、[flow matching](/zh-cn/course/16-multimodal/flow-matching)与[统一多模态](/zh-cn/course/16-multimodal/unified-multimodal)。
+
 ## 动手练习：从数组顺序查到实验分母
 
 下面的数组、权重和运行片段均为题目给定，用于计算或审计，不是模型训练记录。先独立列出每一步的对象、形状和分母，再展开解答。

@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（混元图像/Lab151四正式页完成）**：2026-10-24，Goal active，父399c4ff7。models/hunyuan-image、papers/hunyuan-dit/image30、labs/preserve-edits，两原创交互与67资源完成本地验收；正式341内容+7导航（180课程/44模型/54带读/62实验/1资源）。见reading/hunyuan-image-formal-v1.md和hunyuan-image-formal-acceptance-v1.json。
+>
+> **验证与边界**：374测试/两构建、395实际交互状态、32明暗22px布局、24答案/9设计节/6公式、搜索/四收藏进度/3复制/4互链/移动导航/实际下载5223成员通过。768px旧顶部导航溢出经6px间距修复并新构建验收。Lab151仅README澄清18条组成，运行源与其余5222包成员不变；当前18输出质量全0，完整学习与GPU仍设计，本批0神经。
+>
+> **直接下一**：按hunyuan-image-formal-v1/adoption-next.md进入混元视频与声音关键一手资料，继续其余多模态/专用/全部家族/Datawhale/17方向/整书验收公开。2923缓存/65历史/28候选锁/旧Lab与5223当前Lab151文件/303张量保持，11可逆互链；首次错误记录保留。旧试听与审阅授权不扩。自有Playwright与预览已关且终态，旧Chrome隔离空白页仍未知。私有备份，未公开/complete。
+>
+
+
 > **最新续作定位（Lab151完整CPU流程完成）**：2026-10-24，Goal active，父dd3ddd5b。视图隔离、三组6与2+4完整状态（254/257/257张量）、13生成恢复/29坏生成状态、15文件评分及实际读取已接。18主要请求质量各项全0；详reading/preserve-edits-recovery-v1.md与preserve-edits-recovery-acceptance-v1.json。
 >
 > **实际范围与直接下一**：本地825、包外793个Editor入口，重复合计72更新/144backward，最长仍6步；full-cache差低于1e-6且PNG同。5223成员18001160B包外fresh流程通过，33生成状态/读日志、七评分、两图同。按preserve-edits-recovery-v1/adoption-next.md接图像模型/两带读/Lab151四正式页及两交互；完整3000步三种子/GPU仅设计，正式337+7未变。
