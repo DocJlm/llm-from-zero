@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\151-preserve-edits\check-evaluation.py", line 65, in <module>
+    ap=argparse.ArgumentParser();ap.add_argument('--data',type=Path,required=True);ap.add_argument('--views',type=Path,required=True);ap.add_argument('--generation-record',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args();main(a.data,a.views,a.generation_record,a.out)
+                                                                                                                                                                                                                                                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\151-preserve-edits\check-evaluation.py", line 46, in main
+    for kind in ['broken_png','wrong_dimensions','wrong_mode','broken_raw','nonfinite_raw']:check_case(kind,lambda root,r,kind=kind:mutate_file(root,r,kind),3)
+                                                                                            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\151-preserve-edits\check-evaluation.py", line 27, in check_case
+    root,rows=fixture(name);change(root,rows);result=evaluate.evaluate(d,root,'single',4)
+                                                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\151-preserve-edits\evaluate.py", line 60, in evaluate
+    require(len(groups[rid])==1,'missing prediction' if not groups[rid] else 'duplicate predictions');row=groups[rid][0];p,clip=load_prediction(root,row,b)
+                                                                                                                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\151-preserve-edits\evaluate.py", line 33, in load_prediction
+    raw=torch.load(rp,map_location='cpu',weights_only=True);require(type(raw) is dict and set(raw)=={'id','pixels','raw_sha256'} and raw['id']==rid,'raw record fields');z=raw['pixels']
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\serialization.py", line 1546, in load
+    return _legacy_load(
+        opened_file,
+    ...<2 lines>...
+        **pickle_load_args,
+    )
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\serialization.py", line 1802, in _legacy_load
+    magic_number = pickle_module.load(f, **pickle_load_args)
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\_weights_only_unpickler.py", line 576, in load
+    return Unpickler(file, encoding=encoding).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\_weights_only_unpickler.py", line 417, in load
+    state = self.stack.pop()
+IndexError: pop from empty list

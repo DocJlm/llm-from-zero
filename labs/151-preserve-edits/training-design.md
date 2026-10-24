@@ -2,6 +2,8 @@
 
 设计v1，2026-10-24。本实验的数据、字形、模型与评分为本书原创，研究条件图、连续生成和可复用前缀；不复现Hunyuan的规模或图像质量。设计中的步骤数、样本数与硬件方案不是已运行成绩。实际完成范围以README和结果记录为准。
 
+实施补充：主设计的三组、三种子、3000更新和评分阈值保持。运行时真值拆分、分支未用参数、容器/张量身份与短流程设置的具体约定见文末第9节；plan-v1.json仍是初始设计快照。
+
 ## 1. 要回答的问题
 
 一张小图有四个位置，三个位置放着彩色形状，底部写两个字符。指令说“把右上格改成绿色”，其他对象、位置和标签都应保留。仅让目标格变绿还不够：如果左下对象消失，编辑仍然失败。
@@ -89,3 +91,15 @@ DDP恢复先要求相同world size、rank数据游标与每rank RNG，并由barr
 包外在新目录解包重建数据、模型检查和短流程，比较非时间产物与模块来源，拒绝输出覆盖。之后接模型专题、DiT与Image3带读、Lab151，增加VAE形状/通道计算与Cond/Gen掩码交互，互链既有扩散、DiT、flow matching和统一多模态课。完成公式、搜索、导航、答案、下载、移动/大字、书签/进度验收；当前设计不增加正式页计数。
 
 来源与区别见SOURCES.md。Goal的其他模型家族、Datawhale真实阅读和全书公开验收均继续。
+
+## 9. CPU实施中明确下来的约定
+
+离线prepare-views把统一private/truth.jsonl拆成train/val/test三个文件，train/val只保留single。运行时使用2412/318/399条视图，图片不重复复制；训练、验证、生成、评分按角色打开各自文件。`source_data_hint`只是原始默认目录布局提示，实际加载路径由显式`--data`给出，数据身份绑定原manifest及视图manifest。生成不读取测试或统一真值，恢复核验可以重读已经提交请求的合法源图。
+
+短诊断采用updates6/global4/micro2/warmup1/每2步验证/验证前4条，完整训练仍采用原3000/global16/warmup100/每100步全验证。验证噪声按请求ID固定，三组训练共用相同样本和epsilon/time/eta流。重采样区间固定1000次、seed151、世界为整组单位、95%百分位；缺失/无效输出只在未定义的连续误差中缺值，在成功率分母中仍计失败。
+
+text分支的condition_proj没有梯度，clean/noisy分支的null没有梯度；实际Adam覆盖按分支验证49/50个参数状态。架构参数总量相同，实际条件投影算量及已分配状态不完全相同，不能称相同FLOPs。16P是所有参数均分配状态时的条件算术。未来DDP实现先按这些未用参数处理归约，例如显式`find_unused_parameters=True`并核对每rank梯度；不能直接假定默认包装能处理该图，也不在未经验证时开启static_graph。[PyTorch 2.9参数说明](https://docs.pytorch.org/docs/2.9/generated/torch.nn.parallel.DistributedDataParallel.html)。
+
+恢复比较以完整tensor/primitive payload、原始张量和PNG为准，同时验证每份文件自己的hash。PyTorch将tensor storage和pickle元数据放在ZIP成员中；不同路径入口可以改变容器根名，容器字节不同不自动意味着张量不同。[保存格式说明](https://docs.pytorch.org/docs/2.9/notes/serialization.html)。本次对所有差异核了规范化成员内容与实际tensor值，没有省略文件完整性检查。使用weights_only加载不保证损坏文件不会触发解析异常，文件评分须将该失败留在分母，不能临时改为加载任意Python对象。
+
+oracle_chain和rollout_chain从同一冻结链清单取前N链，第二步请求逐条配对。rollout的第二步输入为第一步实际输出按同一规则导出的像素；评分的保持误差也相对这个实际提供的源图，整图目标仍是原始两步指令的真值。分别报告首步、最终步和两步都成功，不用正确中间图替代真实链式结果。

@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Lab151完整CPU流程完成）**：2026-10-24，Goal active，父dd3ddd5b。视图隔离、三组6与2+4完整状态（254/257/257张量）、13生成恢复/29坏生成状态、15文件评分及实际读取已接。18主要请求质量各项全0；详reading/preserve-edits-recovery-v1.md与preserve-edits-recovery-acceptance-v1.json。
+>
+> **实际范围与直接下一**：本地825、包外793个Editor入口，重复合计72更新/144backward，最长仍6步；full-cache差低于1e-6且PNG同。5223成员18001160B包外fresh流程通过，33生成状态/读日志、七评分、两图同。按preserve-edits-recovery-v1/adoption-next.md接图像模型/两带读/Lab151四正式页及两交互；完整3000步三种子/GPU仅设计，正式337+7未变。
+>
+> **保持与边界**：2920旧缓存/65历史/27锁/六旧Lab与4637核心成员/240正式源/78旧张量保持；Lab151三份说明有before。新3来源仅部分阅读；225本地/184包外pt文件（含损坏反例）仅本地。生成容器根名、坏pt解析、HTML403记录保留；旧试听/审阅授权不扩，0GPU/API/下载权重/安装/新代理/费用/Datawhale信用。无新browser/preview，旧Chrome空白页关闭未知；全部家族/多模态/17方向/阅读/公开验收继续，私有备份，未complete。
+>
+
+
 > **最新续作定位（Lab151完整设计与核心完成）**：2026-10-24，Goal active，父0a7f7022。原创“改一格，留住其他格”512世界/4096像素图/3584请求，402/53/57世界划分；155744参数小模型、51模型/22协议/11评分检查，核心包外重建通过。详reading/preserve-edits-core-v1.md与preserve-edits-core-acceptance-v1.json。
 >
 > **直接下一**：按preserve-edits-core-v1/adoption-next.md接真实短训练、6与2+4完整状态、Euler生成0/1/7及跨请求恢复、文件级评分和实际读审计，再模型/两带读/Lab151四正式页与两交互。当前0优化器更新；oracle/copy/white是评分校验，不是模型质量。完整3000步三种子/1至8GPU仅设计。

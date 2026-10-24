@@ -2,7 +2,7 @@
 
 原图右下角是蓝圆，指令要求把它改成绿色。若生成图把圆改对，却删掉左下角的三角形，编辑仍然失败。这个实验用原创小图，把“改对目标”和“保留其他内容”分开检查。
 
-当前已实现数据、严格指令协议、155744参数小模型、连续训练目标、缓存对照和独立像素评分核心。训练更新、完整检查点、生成恢复、读取审计与正式站点仍待后续实现。现有检查不代表模型已经学会编辑。
+当前已实现数据、严格指令协议、155744参数小模型、实际训练、完整检查点、Euler生成恢复、读取审计和独立文件/像素评分。已运行的是每组6步的CPU诊断；18条主要请求虽能生成合法图片，编辑、保持、对象、标签和整图成功项仍全为0。完整学习和正式站点集成继续按设计推进。
 
 ## 先看能独立核对的样本
 
@@ -39,10 +39,41 @@ python -B estimate.py --out estimates-new
 
 协议22项检查覆盖全部请求与非法值、BOS/EOS/PAD和图像连通分组。评分11项检查使用oracle/复制原图/全白等确定性对照：3584个oracle都通过；复制原图保持项全对，但编辑项和整图成功为0；全白在512个删除请求上能碰巧满足修改项，整图仍为0。这些是评分器校验结果，不是学习模型准确率。
 
+## 运行实际训练、恢复与评分
+
+完整短流程使用一个新输出目录，先派生真值视图，再执行三组训练与生成恢复、文件评分和对照图：
+
+```powershell
+python -B verify-workflow.py --data data-v1 --out workflow-new
+```
+
+离线准备程序将原始统一真值拆成train2412、val318、test399条。训练和验证视图只保留各自单步请求；测试还含57个链式第二步。图片继续使用原data-v1，运行器不读原始combined truth后再过滤。当前请求的源图、恢复核验所需的已提交源图和评分真值都有对应角色的实际open记录；三个越界探针被拒绝。这覆盖采用的Python读取路径，不是通用操作系统沙箱。
+
+三组6步连续与2+4恢复的模型、Adam、最优选点、数据游标、Python/NumPy/Torch及专用随机流完整一致。text状态含254张量，clean/noisy各257，计入了最佳模型、优化器和随机状态；它们不是参数数量。text没有condition_proj梯度，另两组没有null梯度，因此Adam分别有49与50个参数状态，不能用“每个参数都应有状态”误判恢复。
+
+生成恢复覆盖13个用例，包括0/1/7步、跨请求以及链式第二步。相同算法的完整payload、原始张量和PNG精确一致；full与cached在8步输出上的最大差为text约9.54e−7、clean约7.15e−7，均小于5e−6，导出PNG也相同。缓存比较没有测量加速倍数。恢复比较逐个核对文件自身hash，并区分张量内容与PyTorch容器根目录名，不要求不同路径下的容器字节相同。
+
+先看[三种条件的实际输出](results/gallery-v1/single-comparison.png)和[配对链式输出](results/gallery-v1/chain-comparison.png)。第一步的实际输出确实被用作第二步条件；正确中间图对照使用同一组第二步请求。三组各4条单步、2条正确中间图第二步、4条真实链式步骤，共18条主要请求；另8条cached输出只是执行对照，不重复当作独立质量样本。当前图像仍为噪声，不能把恢复成功说成编辑成功。
+
+文件评分另有15项反例：缺失、重复、损坏PNG/张量、错误尺寸/模式、非有限值、交换图片、错误源身份等均保留冻结分母。评分核原始张量与PNG转换的一致性；连续误差只在有效图片上有定义，其分母另列。世界级区间用1000次固定种子的重采样，保留同一世界内相关编辑。
+
+也可以逐步运行。以下是一个三组计划中的clean种子151；不要将它当成已完成全部三种子：
+
+```powershell
+python -B prepare-views.py --data data-v1 --out views-new
+python -B train.py --data data-v1 --views views-new --arm clean --seed 151 --out learning-clean-151
+python -B generate.py --data data-v1 --views views-new --checkpoint learning-clean-151/checkpoint.pt --algorithm cached --selection single --limit 0 --out generated-new
+python -B evaluate.py --data data-v1 --views views-new --predictions generated-new --selection single --limit 0 --out scores-new
+```
+
+训练默认3000更新/global16，使用验证集选点。暂停用`--stop-after`，恢复用相同完整设置及`--resume`和新输出目录；训练只在完整优化器步边界保存。生成的stop-after是跨请求累计的去噪步数，按相同请求清单恢复。noisy组只能用`--algorithm full`；`oracle_chain`与`rollout_chain`的limit单位是链数，后者每链有两个输出。评分命令的selection/limit必须匹配生成时冻结的清单。
+
+下载与备份保留源、数据、PNG、记录及校验值；模型/优化器和原始张量pt文件留本地。运行workflow可重新生成这些张量，随后执行评分。只加载自己运行得到的检查点；校验值用于发现不一致，不是来源认证。
+
 ## 完整学习与资源设计
 
-[完整设计](training-design.md)冻结三组×三个种子、3000更新/global16、验证选点、世界级评分区间、训练6与2+4恢复、生成0/1/7及跨请求恢复、坏状态拒绝与实际读取边界。源码入口只提供已实现部分，后续再接train/generate/evaluate/workflow命令。
+[完整设计](training-design.md)冻结三组×三个种子、3000更新/global16、验证选点、世界级评分区间和CPU至八GPU方案。plan-v1.json保留设计时状态；现有运行采用说明见runtime-adopted-v1.json。短程诊断不等同于这套完整学习矩阵。
 
-资源估算按实际参数清点：FP32权重622976字节，权重/梯度/两份Adam矩合计2491904字节；每请求前缀KV110592字节，单层显式attention分数300304字节。它们不含全部激活和临时内存，不是训练峰值。1/2/4/8GPU计划固定global16，分别安排micro/累计4/4、4/2、4/1、2/1；无GPU实测、费用或加速承诺。
+资源估算按实际参数清点：FP32权重622976字节，若所有参数都分配梯度和两份Adam矩，合计2491904字节；各条件分支的未用参数实际没有Adam状态。每请求前缀KV110592字节，单层显式attention分数300304字节。这些不含全部激活和临时内存，不是训练峰值。1/2/4/8GPU计划固定global16，分别安排micro/累计4/4、4/2、4/1、2/1，并明确处理未使用参数；无GPU实测、费用或加速承诺。
 
 来源、固定版本与原创区别见[SOURCES.md](SOURCES.md)。正式课程页与交互将在完整CPU流程和包外验收后接入，不把此目录自动计入已验收正式内容。
