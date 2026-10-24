@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（OCR采用核查、三候选与Lab150完整设计完成）**：2026-10-24，Goal active，父0e5e919f。10完整/3部分源码、32规则/12损失/19设计预检通过；模型与两带读各8节6题，Lab150完整设计v2已成。详reading/hunyuan-ocr-integration-v1.md与hunyuan-ocr-integration-acceptance-v1.json。正式333+7保持，Lab150尚未实现/训练。
+>
+> **直接下一**：按hunyuan-ocr-integration-v1/adoption-next.md实现Lab150原创字形/卡片/独立oracle、小模型与完整CPU训练生成恢复，再四正式页/两交互/下载验收。设计修正合并消融1024预算、独立mask、pending与规范随机状态；729协议模板/64离散路径/192标量恢复不是神经KV实跑。
+>
+> **证据与保持**：IS分母−4.875对论文−6.5、归一化小数点等边界保留；1求导/0神经与更新。2753旧缓存/65历史/五Lab/21候选锁/145正式源/51张量保持，新7缓存与17文件锁。0GPU/推理API/权重/安装/新代理/费用，无browser/preview；旧听核/审阅不扩。其余多模态/家族/Datawhale/整书验收公开继续，私有备份，未complete。
+>
+
+
 > **最新续作定位（OCR图像/位置/草稿源码与CPU合同完成）**：2026-10-24，Goal active，父580efe5d。19完整文件/1部分、30几何打包/3RoPE对照/8草稿合同；详reading/hunyuan-ocr-code-v1.md与hunyuan-ocr-code-acceptance-v1.json。正式333+7保持，Lab150尚无完整设计/代码。
 >
 > **采用与下一**：max_pixels覆盖/4096²占位16514、行主序与学习压缩已核；原生/旧RoPE空间轴不等价，batch图序号及packed路径差异保留。真实小组件4次/求导6次/0更新，2driver用透明替身，不称神经草稿运行。按hunyuan-ocr-code-v1/adoption-next.md补必要评分/后处理→候选正文/Lab150完整设计与实现；不以修完上游全工具链为前提。
