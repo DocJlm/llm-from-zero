@@ -6961,6 +6961,75 @@
     "link": "/zh-cn/papers/hunyuan-a13b"
   },
   {
+    "id": "model-hunyuan-ocr",
+    "title": "混元文字视觉：看见一个字，还是猜出一个词",
+    "description": "把通用视觉理解与OCR两版分开，沿像素、位置、结构和忠实转写理解混元文字视觉。",
+    "kind": "model",
+    "part": "多模态与推理模型",
+    "order": 147,
+    "sourceChecked": "2026-10-24",
+    "prerequisites": [
+      {
+        "id": "course-loss-input-contracts",
+        "title": "损失函数：分数、标签与平均分母",
+        "link": "/zh-cn/course/04-neural-networks/loss-input-contracts"
+      },
+      {
+        "id": "course-image-inputs",
+        "title": "一张图片进来，程序实际读到了什么",
+        "link": "/zh-cn/course/16-multimodal/image-inputs"
+      }
+    ],
+    "related": [
+      "paper-hunyuan-ocr10",
+      "paper-hunyuan-ocr15",
+      "lab-faithful-cells",
+      "model-hunyuan-hy4",
+      "lab-rule-drafts"
+    ],
+    "sources": [
+      {
+        "title": "HunyuanVision固定发布说明",
+        "url": "https://github.com/Tencent-Hunyuan/HunyuanVision/tree/61895cecc18a2ede2c8f8c921b9bec26130625f8",
+        "version": "README与作者图像示例；此快照未开放完整报告/权重"
+      },
+      {
+        "title": "HunyuanOCR1.0 Technical Report v2",
+        "url": "https://arxiv.org/abs/2511.19575v2",
+        "version": "36物理页报告；作者训练与评测结果"
+      },
+      {
+        "title": "HunyuanOCR1.5 Technical Report v3",
+        "url": "https://arxiv.org/abs/2607.04884v3",
+        "version": "41物理页报告；数据、忠实转写、奖励与DFlash"
+      },
+      {
+        "title": "HunyuanOCR固定训练与推理源码",
+        "url": "https://github.com/Tencent-Hunyuan/HunyuanOCR/tree/1ef4179e53cf860f7e6fd8276a292e5d05b3e927",
+        "version": "按采用范围核图像、位置、草稿、评分与后处理；未认证完整原生框架"
+      },
+      {
+        "title": "HunyuanOCR固定模型配置",
+        "url": "https://huggingface.co/tencent/HunyuanOCR/tree/47644ecc4fc854efa4f505155158831f36773ee4",
+        "version": "根目录1.5、v1.0归档与DFlash配置分开；无权重下载"
+      },
+      {
+        "title": "verl-HYOCR固定损失实现",
+        "url": "https://github.com/pspdada/verl-HYOCR/tree/24a15dab4813ce4962b43144b20da2a0a54254f5",
+        "version": "只核采用的IS权重、默认聚合与配置；CPU代数不是完整RL复现"
+      }
+    ],
+    "family": "Hunyuan",
+    "versions": [
+      "Vision固定发布说明",
+      "OCR1.0",
+      "OCR1.5"
+    ],
+    "navTitle": "混元视觉与OCR",
+    "slug": "models/hunyuan-ocr",
+    "link": "/zh-cn/models/hunyuan-ocr"
+  },
+  {
     "id": "lab-index-pool",
     "title": "先选分组卡片，再回到原位置",
     "description": "验证因果池化与尾部选择，实际训练1152参数池化门，保留三种子未稳定改善的结果。",
@@ -7332,6 +7401,65 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/136-lightning-state/README.md"
   },
   {
+    "id": "paper-hunyuan-ocr10",
+    "title": "带读HunyuanOCR1.0：一页文字为何需要几种不同的奖励",
+    "description": "从定位、读字与字段绑定三个失败，拆开统一OCR模型的训练阶段、任务奖励与评测条件。",
+    "kind": "paper",
+    "part": "架构与系统",
+    "order": 151,
+    "sourceChecked": "2026-10-24",
+    "prerequisites": [
+      {
+        "id": "course-loss-input-contracts",
+        "title": "损失函数：分数、标签与平均分母",
+        "link": "/zh-cn/course/04-neural-networks/loss-input-contracts"
+      },
+      {
+        "id": "course-image-inputs",
+        "title": "一张图片进来，程序实际读到了什么",
+        "link": "/zh-cn/course/16-multimodal/image-inputs"
+      }
+    ],
+    "related": [
+      "model-hunyuan-ocr",
+      "paper-hunyuan-ocr15",
+      "lab-faithful-cells",
+      "model-hunyuan-hy4",
+      "lab-rule-drafts"
+    ],
+    "sources": [
+      {
+        "title": "HunyuanOCR1.0 Technical Report v2",
+        "url": "https://arxiv.org/abs/2511.19575v2",
+        "version": "36物理页报告；作者训练与评测结果"
+      },
+      {
+        "title": "HunyuanOCR1.5 Technical Report v3",
+        "url": "https://arxiv.org/abs/2607.04884v3",
+        "version": "41物理页报告；数据、忠实转写、奖励与DFlash"
+      },
+      {
+        "title": "HunyuanOCR固定训练与推理源码",
+        "url": "https://github.com/Tencent-Hunyuan/HunyuanOCR/tree/1ef4179e53cf860f7e6fd8276a292e5d05b3e927",
+        "version": "按采用范围核图像、位置、草稿、评分与后处理；未认证完整原生框架"
+      },
+      {
+        "title": "HunyuanOCR固定模型配置",
+        "url": "https://huggingface.co/tencent/HunyuanOCR/tree/47644ecc4fc854efa4f505155158831f36773ee4",
+        "version": "根目录1.5、v1.0归档与DFlash配置分开；无权重下载"
+      },
+      {
+        "title": "verl-HYOCR固定损失实现",
+        "url": "https://github.com/pspdada/verl-HYOCR/tree/24a15dab4813ce4962b43144b20da2a0a54254f5",
+        "version": "只核采用的IS权重、默认聚合与配置；CPU代数不是完整RL复现"
+      }
+    ],
+    "originalTitle": "HunyuanOCR Technical Report",
+    "originalUrl": "https://arxiv.org/abs/2511.19575v2",
+    "slug": "papers/hunyuan-ocr10",
+    "link": "/zh-cn/papers/hunyuan-ocr10"
+  },
+  {
     "id": "lab-cispo-weights",
     "title": "Lab137：截住权重，怎样保留学习信号？",
     "description": "用确定性加法数据、标量与小模型核对权重、奖励、梯度和固定batch恢复。",
@@ -7387,6 +7515,65 @@
     "slug": "labs/cispo-weights",
     "link": "/zh-cn/labs/cispo-weights",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/137-cispo-weights/README.md"
+  },
+  {
+    "id": "paper-hunyuan-ocr15",
+    "title": "带读HunyuanOCR1.5：熟悉的词为什么会盖过眼前的字",
+    "description": "从异常拼写、训练分母和长输出草稿，追踪OCR1.5的机制及证据边界。",
+    "kind": "paper",
+    "part": "架构与系统",
+    "order": 152,
+    "sourceChecked": "2026-10-24",
+    "prerequisites": [
+      {
+        "id": "course-loss-input-contracts",
+        "title": "损失函数：分数、标签与平均分母",
+        "link": "/zh-cn/course/04-neural-networks/loss-input-contracts"
+      },
+      {
+        "id": "course-image-inputs",
+        "title": "一张图片进来，程序实际读到了什么",
+        "link": "/zh-cn/course/16-multimodal/image-inputs"
+      }
+    ],
+    "related": [
+      "model-hunyuan-ocr",
+      "paper-hunyuan-ocr10",
+      "lab-faithful-cells",
+      "model-hunyuan-hy4",
+      "lab-rule-drafts"
+    ],
+    "sources": [
+      {
+        "title": "HunyuanOCR1.0 Technical Report v2",
+        "url": "https://arxiv.org/abs/2511.19575v2",
+        "version": "36物理页报告；作者训练与评测结果"
+      },
+      {
+        "title": "HunyuanOCR1.5 Technical Report v3",
+        "url": "https://arxiv.org/abs/2607.04884v3",
+        "version": "41物理页报告；数据、忠实转写、奖励与DFlash"
+      },
+      {
+        "title": "HunyuanOCR固定训练与推理源码",
+        "url": "https://github.com/Tencent-Hunyuan/HunyuanOCR/tree/1ef4179e53cf860f7e6fd8276a292e5d05b3e927",
+        "version": "按采用范围核图像、位置、草稿、评分与后处理；未认证完整原生框架"
+      },
+      {
+        "title": "HunyuanOCR固定模型配置",
+        "url": "https://huggingface.co/tencent/HunyuanOCR/tree/47644ecc4fc854efa4f505155158831f36773ee4",
+        "version": "根目录1.5、v1.0归档与DFlash配置分开；无权重下载"
+      },
+      {
+        "title": "verl-HYOCR固定损失实现",
+        "url": "https://github.com/pspdada/verl-HYOCR/tree/24a15dab4813ce4962b43144b20da2a0a54254f5",
+        "version": "只核采用的IS权重、默认聚合与配置；CPU代数不是完整RL复现"
+      }
+    ],
+    "originalTitle": "HunyuanOCR 1.5 Technical Report",
+    "originalUrl": "https://arxiv.org/abs/2607.04884v3",
+    "slug": "papers/hunyuan-ocr15",
+    "link": "/zh-cn/papers/hunyuan-ocr15"
   },
   {
     "id": "lab-prefix-requests",
@@ -8100,6 +8287,71 @@
     "slug": "labs/index-reuse",
     "link": "/zh-cn/labs/index-reuse",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/149-index-reuse/README.md"
+  },
+  {
+    "id": "lab-faithful-cells",
+    "title": "Lab150：卡片上改了一个字，模型会照着抄吗",
+    "description": "用原创卡片和独立真值验证视觉语言小模型、完整状态恢复、目标确认草稿与含失败的评分。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 164,
+    "sourceChecked": "2026-10-24",
+    "prerequisites": [
+      {
+        "id": "course-loss-input-contracts",
+        "title": "损失函数：分数、标签与平均分母",
+        "link": "/zh-cn/course/04-neural-networks/loss-input-contracts"
+      },
+      {
+        "id": "course-image-inputs",
+        "title": "一张图片进来，程序实际读到了什么",
+        "link": "/zh-cn/course/16-multimodal/image-inputs"
+      }
+    ],
+    "related": [
+      "model-hunyuan-ocr",
+      "paper-hunyuan-ocr10",
+      "paper-hunyuan-ocr15",
+      "model-hunyuan-hy4",
+      "lab-rule-drafts"
+    ],
+    "sources": [
+      {
+        "title": "HunyuanOCR1.0 Technical Report v2",
+        "url": "https://arxiv.org/abs/2511.19575v2",
+        "version": "36物理页报告；作者训练与评测结果"
+      },
+      {
+        "title": "HunyuanOCR1.5 Technical Report v3",
+        "url": "https://arxiv.org/abs/2607.04884v3",
+        "version": "41物理页报告；数据、忠实转写、奖励与DFlash"
+      },
+      {
+        "title": "HunyuanOCR固定训练与推理源码",
+        "url": "https://github.com/Tencent-Hunyuan/HunyuanOCR/tree/1ef4179e53cf860f7e6fd8276a292e5d05b3e927",
+        "version": "按采用范围核图像、位置、草稿、评分与后处理；未认证完整原生框架"
+      },
+      {
+        "title": "HunyuanOCR固定模型配置",
+        "url": "https://huggingface.co/tencent/HunyuanOCR/tree/47644ecc4fc854efa4f505155158831f36773ee4",
+        "version": "根目录1.5、v1.0归档与DFlash配置分开；无权重下载"
+      },
+      {
+        "title": "verl-HYOCR固定损失实现",
+        "url": "https://github.com/pspdada/verl-HYOCR/tree/24a15dab4813ce4962b43144b20da2a0a54254f5",
+        "version": "只核采用的IS权重、默认聚合与配置；CPU代数不是完整RL复现"
+      }
+    ],
+    "code": "labs/150-faithful-cells/README.md",
+    "hardware": "PyTorch与Pillow CPU流程；单至8GPU完整学习设计",
+    "goals": [
+      "区分字符、位置、结构和可见证据",
+      "核对视觉压缩、四轴位置与草稿确认",
+      "验证完整训练/生成恢复和保留失败分母"
+    ],
+    "slug": "labs/faithful-cells",
+    "link": "/zh-cn/labs/faithful-cells",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/150-faithful-cells/README.md"
   },
   {
     "id": "course-files-paths-terminal",

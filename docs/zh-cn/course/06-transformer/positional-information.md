@@ -276,6 +276,8 @@ python -X utf8 labs/27-multihead-position/check_examples.py
 
 这些对照验证具体计算的性质。要证明模型在阅读任务中正确处理顺序，还要回到训练数据和任务评测中去。
 
+[混元文字视觉](/zh-cn/models/hunyuan-ocr)把序列、宽、高和图序号分配到旋转对；[Lab150](/zh-cn/labs/faithful-cells)明确自己的布局，并用独立方程检查。
+
 ## 练习
 
 ### 1. 输出不变与置换等变是同一回事吗？

@@ -1,5 +1,8 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-24续更：混元OCR四正式页、两交互/82资源本地验收；正式337+7，369测试/三构建。下一按hunyuan-ocr-formal-v1/adoption-next.md进入关键图像生成，再其余多模态/家族/Datawhale/整书验收公开。Goal active，私有备份。
+
+
 > 2026-10-24续更：Lab150完整CPU训练/生成恢复/独立评分/读隔离/包外通过，实际最长6步，24请求质量全0；正式333+7未变。下一按faithful-cells-recovery-v1/adoption-next.md接模型/两带读/Lab四正式页、两交互与下载阅读验收，再其余已批准多模态/家族/Datawhale/整书公开。Goal active、私有备份，不把CPU流程等同完整学习或全书完成。
 
 

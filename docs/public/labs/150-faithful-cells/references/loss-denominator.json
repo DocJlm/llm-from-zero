@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "invalid_threshold_True"
+    },
+    {
+      "name": "invalid_threshold_"
+    },
+    {
+      "name": "invalid_threshold_5_0.2"
+    },
+    {
+      "name": "invalid_threshold_0"
+    },
+    {
+      "name": "upper_lower_order"
+    },
+    {
+      "name": "icepop_zero_outside_and_detach",
+      "weights": [
+        [
+          0.0,
+          0.25,
+          1.0,
+          4.0,
+          0.0
+        ]
+      ],
+      "oob_fraction": 0.25
+    },
+    {
+      "name": "original_response_mask_unchanged"
+    },
+    {
+      "name": "token_mean_keeps_zero_IS_tokens_in_denominator",
+      "source_loss": -4.875,
+      "valid_token_count": 4,
+      "kept_token_count": 3,
+      "paper_retained_token_mean": -6.5
+    },
+    {
+      "name": "policy_gradient_matches_explicit_denominator"
+    },
+    {
+      "name": "all_filtered_returns_zero_PG_not_a_skip_event",
+      "full_optimizer_or_KL_skip_not_verified": true
+    },
+    {
+      "name": "global_denominator_DP_algebra",
+      "real_distributed_run": false
+    },
+    {
+      "name": "DP_requires_global_count"
+    }
+  ],
+  "checks_count": 12,
+  "sources": [
+    {
+      "path": ".references/hunyuan-ocr-integration-v1/verl/verl/trainer/ppo/rollout_corr_helper.py",
+      "sha256": "cc7cd16dde46e122fa267a2b7319910d2b1558fdd9724d3cc9eae248a2822f86",
+      "node": "_parse_rollout_is_threshold",
+      "lines": [
+        93,
+        129
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-integration-v1/verl/verl/trainer/ppo/rollout_corr_helper.py",
+      "sha256": "cc7cd16dde46e122fa267a2b7319910d2b1558fdd9724d3cc9eae248a2822f86",
+      "node": "compute_rollout_correction_weights",
+      "lines": [
+        520,
+        655
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-integration-v1/verl/verl/trainer/ppo/core_algos.py",
+      "sha256": "9114f9e16c87e4c9ebf2fa016baf733c9bbc819766b53c8968aaa9e8abcd7916",
+      "node": "agg_loss",
+      "lines": [
+        1138,
+        1199
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-integration-v1/verl/verl/trainer/ppo/core_algos.py",
+      "sha256": "9114f9e16c87e4c9ebf2fa016baf733c9bbc819766b53c8968aaa9e8abcd7916",
+      "node": "compute_policy_loss_vanilla",
+      "lines": [
+        1279,
+        1369
+      ]
+    }
+  ],
+  "fork_revision": "24a15dab4813ce4962b43144b20da2a0a54254f5",
+  "adaptations": [
+    "Selected source methods only, decorators removed, annotations postponed",
+    "Metrics-only compute_is_metrics stubbed; masked sum/mean supplied as elementary tensor reductions",
+    "Transparent config carrier and unused AlgoConfig type; no full trainer/Ray/FSDP"
+  ],
+  "scope": "Published helper and PPO aggregation algebra; full training does not run. Paper kept-token denominator and current helper/vanilla composition differ.",
+  "accounting": {
+    "autograd_calls": 1,
+    "neural_calls": 0,
+    "optimizer_updates": 0,
+    "real_GPU_or_DDP": false
+  }
+}

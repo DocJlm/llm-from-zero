@@ -71,4 +71,6 @@ outline: false
 
 [Hy4选址与四流](/zh-cn/models/hunyuan-hy4)把压缩KV、稀疏选址、跨层位置复用和残差流拆开，说明哪些开销仍然存在。
 
+[混元文字视觉](/zh-cn/models/hunyuan-ocr)把通用看图问答与OCR1.0/1.5分开，追踪字形、空间位置、结构和忠实转写。
+
 <ContentDirectory kind="model" />

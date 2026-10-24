@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（混元OCR/Lab150四正式页完成）**：2026-10-24，Goal active，父46ac6906。models/hunyuan-ocr、papers/hunyuan-ocr10/15、labs/faithful-cells，两交互/82资源本地验收；正式337内容+7导航（180课程/43模型/52带读/61实验/1资源）。详reading/hunyuan-ocr-formal-v1.md与hunyuan-ocr-formal-acceptance-v1.json。
+>
+> **验证与边界**：369测试/三构建；288卡片、36草稿/96阶段DOM；32明暗/8大字布局、24题/8公式，六搜索[1, 1, 1, 1, 1, 1]、四篇收藏进度刷新、4复制/4互链/移动导航；1392链接/426路径，4009成员4214926B实际下载同原包。旧24请求正确全0保留，本批0神经运行，完整学习/GPU仍设计。
+>
+> **直接下一与保持**：按hunyuan-ocr-formal-v1/adoption-next.md进入混元关键图像生成，再其余多模态/家族/Datawhale/整书验收公开。2760缓存/65历史/六Lab/24锁/78张量保持，新102正式源锁。0GPU/API/权重/依赖/新代理/费用/阅读信用；旧B与审阅不扩。Playwright会话关闭、预览停止且终态，旧Chrome隔离空白页关闭状态未知。私有备份，未公开/complete。
+>
+
+
 > **最新续作定位（Lab150完整CPU流程完成）**：2026-10-24，Goal active，父4c8d6dd2。采用data-v1/runtime-source-v2：目标/草稿训练、完整状态、普通/草稿生成恢复、独立评分与实际读审计已接。6与2+4完整payload精确（347/201张量），训练坏状态26/27、生成24；详reading/faithful-cells-recovery-v1.md与faithful-cells-recovery-acceptance-v1.json。正式333+7保持。
 >
 > **实际范围与直接下一**：24请求3072词元AR/草稿逐字同，质量三项全0；随机0/1/7/跨请求13恢复同输出，活跃前缀容差5e-6、实差0。4009成员4214926B包外29命令（28成功1覆盖拒绝）、58产物同字节/9模块来源；23读日志/3越界探针。按faithful-cells-recovery-v1/adoption-next.md接四正式页/两交互/下载与本地验收，再所有既定范围。

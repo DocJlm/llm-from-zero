@@ -87,4 +87,6 @@ outline: false
 
 [Lab149](/zh-cn/labs/index-reuse)用跨册档案比较选址复用与四路残差，提供完整CPU训练、生成恢复和独立评分。
 
+[Lab150](/zh-cn/labs/faithful-cells)用原创像素卡片验证完整CPU训练、草稿确认、状态恢复与独立含失败评分。
+
 <ContentDirectory kind="lab" />

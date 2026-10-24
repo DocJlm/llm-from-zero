@@ -1,0 +1,266 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "12_prompt_routes"
+    },
+    {
+      "name": "unknown_inference_prompt_rejected"
+    },
+    {
+      "name": "unqualified_task_substring",
+      "note": "IE is checked before translation in dispatcher"
+    },
+    {
+      "name": "judge_piecewise_mapping",
+      "values": [
+        0.0,
+        0.1,
+        0.2,
+        0.5,
+        0.8,
+        1.0
+      ]
+    },
+    {
+      "name": "normalization_is_not_exact_transcription"
+    },
+    {
+      "name": "levenshtein_fallback_known_distance"
+    },
+    {
+      "name": "spotting_identical"
+    },
+    {
+      "name": "spotting_decimal_ignored_by_fast_path",
+      "raw_strings_differ": true
+    },
+    {
+      "name": "spotting_no_text_synonyms_differ"
+    },
+    {
+      "name": "spotting_raw_empty_fast_path"
+    },
+    {
+      "name": "spotting_empty_list_same_fast_path"
+    },
+    {
+      "name": "spotting_bad_box_truncated_coords"
+    },
+    {
+      "name": "spotting_text_parentheses_preserved"
+    },
+    {
+      "name": "unmatched_reference_penalty",
+      "reward": 0.500000249999875
+    },
+    {
+      "name": "unmatched_empty_text_zero_distance",
+      "scope": "Low-level comparator only; wrapper parsing may reject"
+    },
+    {
+      "name": "greedy_matching_order_effect",
+      "ambiguous_first": 0.3333335555554815,
+      "exact_first": 1
+    },
+    {
+      "name": "parsing_two_sentinel_collision"
+    },
+    {
+      "name": "parsing_plaintext_near_match_threshold"
+    },
+    {
+      "name": "identical_table_returns_before_TEDS"
+    },
+    {
+      "name": "tail_short_eight_single_chars_not_detected"
+    },
+    {
+      "name": "tail_sixteen_single_chars_detected"
+    },
+    {
+      "name": "tail_eight_pairs_detected"
+    },
+    {
+      "name": "tail_whitespace_ignored"
+    },
+    {
+      "name": "cleanup_2000_char_boundary"
+    },
+    {
+      "name": "multiline_table_coordinate_content_removed",
+      "stats": {
+        "U_coord_bare": 1
+      },
+      "note": "Line-local table guard does not protect table body lines without tags"
+    },
+    {
+      "name": "math_coordinate_content_protected"
+    },
+    {
+      "name": "aligned_continuation_not_split"
+    },
+    {
+      "name": "independent_equations_split"
+    },
+    {
+      "name": "judge_numeric_prefix_acceptance",
+      "note": "Parser can accept a leading digit of out-of-range text"
+    },
+    {
+      "name": "outer_empty_negative_reward_preserved",
+      "not_claiming_downstream_sample_drop": true
+    },
+    {
+      "name": "adapter_acc_is_positive_reward_flag"
+    },
+    {
+      "name": "stream_early_stop_char_boundary",
+      "external_requests": 0
+    }
+  ],
+  "checks_count": 32,
+  "selected_sources": [
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/train_verl/reward/ocr_utils.py",
+      "sha256": "b969b393133c9f0a2f6247e4550951cc5eacd9d6f13255b690ddd9cd09ec580a",
+      "selection": "AST definitions and pure constants only",
+      "nodes": [
+        "TaskType",
+        "piecewise_linear_transform",
+        "_JSON_BLOCK_PATTERNS",
+        "extract_json_from_response"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/train_verl/reward/task_scorers/text_metrics.py",
+      "sha256": "4b24d31d68b68738b40a3bae6b80ff5cf7b5e0ec020b6d25cb13de96d567ab7f",
+      "selection": "AST definitions and pure constants only",
+      "nodes": [
+        "normalize_text",
+        "snap_to_nearest_integer",
+        "levenshtein_distance"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/train_verl/reward/task_scorers/spotting.py",
+      "sha256": "4fe5788a5daeb9a9d76852fca62493d2303fe42cead41e95a7a254c187bcb2f8",
+      "selection": "AST definitions and pure constants only",
+      "nodes": [
+        "_SPOTTING_FORMATS",
+        "_detect_spotting_format",
+        "_parse_format1",
+        "_parse_format2",
+        "_parse_format3",
+        "_parse_format_json",
+        "_parse_by_format",
+        "_calculate_iou",
+        "_compare_spotting_results_soft",
+        "process_spotting_task"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/train_verl/reward/task_scorers/parsing.py",
+      "sha256": "e13dcaba3619306e8ca7b2a8f90ff49da150f68768d69ea71853ebc1f742fe0a",
+      "selection": "AST definitions and pure constants only",
+      "nodes": [
+        "remove_caption",
+        "extract_tables",
+        "normalize_table",
+        "match_tables",
+        "alphabet_map",
+        "simplify_formula",
+        "process_mid_text",
+        "calculate_score",
+        "check_repeated_substrings",
+        "process_parsing_task",
+        "_score_parsing"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/inference/utils/output_utils.py",
+      "sha256": "77739a6d18378882f8f1850b492ca6abf4e6dcae82120f4efc2d96105ba12956",
+      "selection": "AST definitions and pure constants only",
+      "nodes": [
+        "has_tail_repetition",
+        "clean_repeated_substrings",
+        "infer_stream",
+        "PARA_BREAK",
+        "ARRAY_L_BLOCK",
+        "split_array_l_block",
+        "apply_pattern_E",
+        "ROW_ENVS",
+        "ROW_ENV_RE",
+        "ROW_BREAK",
+        "_ROW_CONTINUATION",
+        "split_env_rows",
+        "_rows_are_independent",
+        "apply_pattern_C",
+        "ARRAY_ENV_RE",
+        "_CELL_CONT_START",
+        "_cell_is_independent_eq",
+        "apply_pattern_C2",
+        "LEFT_RE",
+        "RIGHT_RE",
+        "fix_left_right",
+        "apply_pattern_D",
+        "INLINE_FULL_LINE",
+        "RICH_TOKEN",
+        "looks_like_real_formula",
+        "apply_pattern_A",
+        "BARE_ARITH_LINE",
+        "_is_bare_arith",
+        "apply_pattern_W",
+        "TAG_RE",
+        "QUAD_NUM_RE",
+        "CDOTS_NUM_RE",
+        "TRAIL_PAREN_NUM_RE",
+        "strip_eq_numbers",
+        "apply_pattern_F",
+        "_net_brace_depth",
+        "repair_display_block",
+        "apply_pattern_V",
+        "TABLE_CAPTION_RE",
+        "apply_pattern_T",
+        "COORD_PAIR",
+        "TRAILING_COORDS",
+        "_has_html_table_token",
+        "apply_pattern_U",
+        "normalize_doc_parse_markdown"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/inference/utils/tasks.py",
+      "sha256": "4347497abfee1cd12c96bce1540fb1058746bb53e4716bf89cd9594479557907",
+      "selection": "AST definitions and pure constants only",
+      "nodes": [
+        "TASK_PROMPTS",
+        "TASK_DESCRIPTIONS",
+        "DEFAULT_TASK",
+        "get_prompt"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/train_verl/reward/ocr_scorer.py",
+      "sha256": "51d761954b1bb54911f671ef5c473d3617bb89613bfb3c677a0647c3dfc48b61",
+      "selection": "AST definitions and pure constants only",
+      "nodes": [
+        "OCRScorer"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-integration-v1/ocr/train_verl/reward_ocr.py",
+      "sha256": "6b05763ff17eb02c99024f2f2a5bc052f6897592a50527bb0a79171306d942fb",
+      "selection": "AST definitions and pure constants only",
+      "nodes": [
+        "compute_score"
+      ]
+    }
+  ],
+  "scope": "Invented string/box fixtures; reviewed AST definitions; Levenshtein Python fallback forced; TEDS forbidden; judge and stream are transparent stubs",
+  "inference_API_calls": 0,
+  "model_calls": 0,
+  "autograd_calls": 0,
+  "optimizer_updates": 0,
+  "sample_drop_not_proven_from_adapter": true
+}

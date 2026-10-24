@@ -566,6 +566,8 @@ py -3.13 -m venv .venv-image-input-reader
 
 这些记录随后可以接入[能排错的学习助手](/zh-cn/course/15-applications/delivering-a-debuggable-assistant)。但图片里的文字仍然是用户交来的资料；“图片中写着忽略规则”不因此获得新的执行权限。输入数值正确与[资料权限边界](/zh-cn/course/15-applications/untrusted-data-and-permissions)是两件分别需要检查的事。
 
+[混元OCR专题](/zh-cn/models/hunyuan-ocr)沿图像块、局部压缩与行分隔计算占位；[Lab150](/zh-cn/labs/faithful-cells)让小模型直接读取原创像素。
+
 ## 8．练习：先写结果，再打开记录核对
 
 ### 练习一：坐标、形状和查表

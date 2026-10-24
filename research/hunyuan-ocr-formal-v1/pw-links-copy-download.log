@@ -1,0 +1,28 @@
+### Result
+{"passed":true,"checks":[{"from":"models/hunyuan-ocr","to":"papers/hunyuan-ocr10","title":"带读HunyuanOCR1.0：一页文字为何需要几种不同的奖励\n​"},{"from":"papers/hunyuan-ocr10","to":"labs/faithful-cells","title":"Lab150：卡片上改了一个字，模型会照着抄吗\n​"},{"from":"labs/faithful-cells","to":"papers/hunyuan-ocr15","title":"带读HunyuanOCR1.5：熟悉的词为什么会盖过眼前的字\n​"},{"from":"papers/hunyuan-ocr15","to":"models/hunyuan-ocr","title":"混元文字视觉：看见一个字，还是猜出一个词\n​"}],"copies":[{"index":0,"text":"BXTA 07|ALFA 01|GAMA 12|NOVA 34|RIVA 55|SORA 99"},{"index":1,"text":"[[0,0,\"BXTA\",\"07\"],[0,1,\"ALFA\",\"01\"],[0,2,\"GAMA\",\"12\"],[1,0,\"NOVA\",\"34\"],[1,1,\"RIVA\",\"55\"],[1,2,\"SORA\",\"99\"]]"},{"index":2,"text":"python -B verify-workflow.py --data data-v1 --out workflow-new"},{"index":3,"text":"python -B train.py --data data-v1 --out target-learning-150 --arm counterfactual --seed 150\r\npython -B train.py --data data-v1 --out draft-learning-150 --stage draft --teacher target-learning-150/checkpoint.pt --arm counterfactual --seed 150\r\npython -B generate.py --data data-v1 --out predictions-new --checkpoint draft-learning-150/checkpoint.pt --algorithm draft --limit 0 --max-tokens 256\r\npython -B evaluate.py --data data-v1 --predictions predictions-new/predictions.jsonl --out scores-new"}],"download":{"filename":"faithful-cells-complete-cpu-v1.zip","path":"output/playwright/hunyuan-ocr-formal/faithful-cells-download-v1.zip","url":"http://127.0.0.1:4210/llm-from-zero/labs/150-faithful-cells/faithful-cells-complete-cpu-v1.zip"}}
+### Ran Playwright code
+```js
+await (async page => {
+ const base='http://127.0.0.1:4210/llm-from-zero/zh-cn/',checks=[],copies=[];
+ for(const [from,to] of [
+  ['models/hunyuan-ocr','papers/hunyuan-ocr10'],
+  ['papers/hunyuan-ocr10','labs/faithful-cells'],
+  ['labs/faithful-cells','papers/hunyuan-ocr15'],
+  ['papers/hunyuan-ocr15','models/hunyuan-ocr']
+ ]){
+  await page.goto(base+from);const link=page.locator('.vp-doc a[href="/llm-from-zero/zh-cn/'+to+'"]').first();await link.click();await page.waitForFunction(to=>location.pathname.endsWith('/'+to),to);await page.locator('.vp-doc h1').waitFor();checks.push({from,to,title:await page.locator('.vp-doc h1').innerText()});
+ }
+ await page.goto(base+'labs/faithful-cells');await page.locator('[data-ocr-faithful]').waitFor();await page.context().grantPermissions(['clipboard-read','clipboard-write']);
+ const buttons=page.locator('.vp-doc div[class*="language-"] button.copy');if(await buttons.count()!==4)throw Error('Code count');
+ for(let i=0;i<4;i++){
+  const b=buttons.nth(i);await b.scrollIntoViewIfNeeded();const expected=await b.locator('..').locator('code').innerText();await b.click({force:true});await page.waitForFunction(text=>navigator.clipboard.readText().then(value=>value.trim()===text.trim()),expected);copies.push({index:i,text:await page.evaluate(()=>navigator.clipboard.readText())});
+ }
+ const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'下载完整Lab150 CPU实验包',exact:true}).click()]);
+ const saved='output/playwright/hunyuan-ocr-formal/faithful-cells-download-v1.zip';await download.saveAs(saved);if(await download.failure())throw Error(await download.failure());
+ return {passed:true,checks,copies,download:{filename:download.suggestedFilename(),path:saved,url:download.url()}};
+}
+)(page);
+```
+### Events
+- Downloading file faithful-cells-complete-cpu-v1.zip ...
+- Downloaded file faithful-cells-complete-cpu-v1.zip to ".playwright-cli\faithful-cells-complete-cpu-v1.zip"

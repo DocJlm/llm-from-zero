@@ -185,6 +185,8 @@ Terminal-Bench 2.1使用Claude Code、最高500轮与12小时、16CPU/32GB；这
 
 163位专家、203项任务、四分制均分2.99，以及两组胜平负比例，分别是人数、任务量、评分和配对结果，不能互相代入置信区间。官方工程与科学案例包含完整长提示、工具和资源条件，是研究线索；本书不把精选展示、作者吞吐报告或未读证明外链改写成独立复现结果。原始条件见[官方附录](https://github.com/Tencent-Hunyuan/Hy4-preview/blob/509799be8cc7bfeb63353e7322b2daddf7f73a28/assets/benchmark-appendix.jpg)。
 
+继续到[混元文字视觉](/zh-cn/models/hunyuan-ocr)，把语言序列之外的像素、空间坐标和可见证据接进来；[Lab150](/zh-cn/labs/faithful-cells)保留独立真值和失败输出。
+
 ## 8. 自查：能够把对象分开，才算读懂
 
 <details><summary>1. 主骨干770B是否已经包含另列的10B MTP？</summary>官方规格明确主骨干不含额外MTP。计总量时分别列出，并进一步核共享项；不能把候选词元数当MTP层数。</details>

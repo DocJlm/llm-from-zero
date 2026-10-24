@@ -51,4 +51,6 @@ outline: false
 
 [Hy4原文带读](/zh-cn/papers/hunyuan-hy4)沿固定配置、主干实现、模板与评测脚注逐项核对，不用一张总表代替消融。
 
+[OCR1.0](/zh-cn/papers/hunyuan-ocr10)从不同任务奖励入手；[OCR1.5](/zh-cn/papers/hunyuan-ocr15)继续看异常拼写、训练分母和长输出草稿。
+
 <ContentDirectory kind="paper" />
