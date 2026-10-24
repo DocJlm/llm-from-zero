@@ -1,0 +1,11 @@
+from pathlib import Path
+import json,hashlib,collections,re
+R=Path(__file__).resolve().parents[2];D=Path(__file__).resolve().parent;C=R/'.references/hunyuan-hy4-code-v1'
+rows=[]
+for name in ['Hy4-preview','Hy4-preview-FP8']:
+ p=C/'hf'/name/'model.safetensors.index.json';obj=json.loads(p.read_bytes());keys=list(obj['weight_map']);main=sorted({int(re.search(r'^model.layers.(\d+).',k).group(1)) for k in keys if re.search(r'^model.layers.(\d+).',k)});mtp=[k for k in keys if 'mtp' in k];indexers=sorted({int(re.search(r'^model.layers.(\d+).',k).group(1)) for k in keys if re.search(r'^model.layers.(\d+).',k) and '.indexer.' in k});assert main==list(range(78));assert indexers==[0,1]+list(range(5,78,4))
+ rows.append({'variant':name,'source_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'mapped_keys':len(keys),'weight_shards':len(set(obj['weight_map'].values())),'metadata':obj['metadata'],'main_layers':len(main),'full_indexer_layers':indexers,'MTP_keys':len(mtp),'selected_names':[k for k in keys if k.startswith(('model.layers.0.','model.hc_head.','model.mtp_layers.0.'))][:85],'no_weight_shapes_or_values_read':True})
+tok=json.loads((C/'hf/Hy4-preview/tokenizer.json').read_bytes());selected={k:tok[k] for k in ['version','truncation','padding','normalizer','pre_tokenizer','post_processor','decoder']};added=tok['added_tokens'];selected.update(model_type=tok['model']['type'],base_vocabulary_entries=len(tok['model']['vocab']),merge_entries=len(tok['model']['merges']),added_entries=len(added),selected_added_tokens=[x for x in added if x['id'] in [120000,120002,120006,120007,120020,120025,120026,120029,120030,120033,120043,120044]])
+result={'passed':True,'scope':'Machine enumeration of weight-map and tokenizer metadata; not full vocabulary/merge reading, parameter shapes, weights or model execution','weight_indexes':rows,'tokenizer_selected_structure':selected}
+with (D/'checkpoint-index-v1.json').open('x',encoding='utf8',newline='\n') as f:json.dump(result,f,ensure_ascii=False,indent=2);f.write('\n')
+print({'passed':True,'indexes':[{k:r[k] for k in ['variant','mapped_keys','weight_shards','main_layers','MTP_keys']} for r in rows],'tokenizer_base':len(tok['model']['vocab']),'added':len(added)})

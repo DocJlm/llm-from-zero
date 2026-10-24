@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "scope": "Literal extraction of 12 mapping patterns and original sequential regex application to weight-map names; meta-only state names; not native checkpoint loading or quantizer conversion",
+  "source": {
+    "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/conversion_mapping.py",
+    "sha256": "93a992136d09ac875341cd645294f30d133af46efe073430c85fc20731240834",
+    "read_lines": [
+      154,
+      172
+    ]
+  },
+  "rules": [
+    [
+      "\\.hc_pre\\.hc_",
+      ".hc_"
+    ],
+    [
+      "\\.learnable_sink_param",
+      ".sinks"
+    ],
+    [
+      "\\.linear_gate",
+      ".gate_proj"
+    ],
+    [
+      "\\.hc_attn_layer\\.hc_fn",
+      ".attn_hc.fn"
+    ],
+    [
+      "\\.hc_attn_layer\\.hc_base",
+      ".attn_hc.base"
+    ],
+    [
+      "\\.hc_attn_layer\\.hc_scale",
+      ".attn_hc.scale"
+    ],
+    [
+      "\\.hc_mlp_layer\\.hc_fn",
+      ".ffn_hc.fn"
+    ],
+    [
+      "\\.hc_mlp_layer\\.hc_base",
+      ".ffn_hc.base"
+    ],
+    [
+      "\\.hc_mlp_layer\\.hc_scale",
+      ".ffn_hc.scale"
+    ],
+    [
+      "\\.hc_head_fn",
+      ".hc_fn"
+    ],
+    [
+      "\\.hc_head_base",
+      ".hc_base"
+    ],
+    [
+      "\\.hc_head_scale",
+      ".hc_scale"
+    ]
+  ],
+  "BF16_exact_main_state_name_match": true,
+  "results": [
+    {
+      "variant": "Hy4-preview",
+      "main_keys": 1979,
+      "mapped_unique": 1979,
+      "changed_keys": 627,
+      "expected_main_keys_present": 1979,
+      "extra_quantization_keys": 0,
+      "missing_expected_keys": [],
+      "FP8_kernel_or_conversion_not_executed": false
+    },
+    {
+      "variant": "Hy4-preview-FP8",
+      "main_keys": 2799,
+      "mapped_unique": 2799,
+      "changed_keys": 627,
+      "expected_main_keys_present": 1979,
+      "extra_quantization_keys": 820,
+      "missing_expected_keys": [],
+      "FP8_kernel_or_conversion_not_executed": true
+    }
+  ],
+  "neural_forward_calls": 0,
+  "meta_parameters": 769907389085,
+  "unread_other_model_mappings": true
+}

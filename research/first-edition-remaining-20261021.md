@@ -1,5 +1,8 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-24续更：Hy4采用源码/真实词表与CPU算子合同已成，Lab149设计v3改为iHC式读写/signed索引/sink；正式330+7不变。下一直接Lab149实现→完整流程→正式集成，其他家族/多模态/Datawhale/整书验收公开保持。见reading/hunyuan-hy4-code-v1.md；Goal active。
+
+
 > 2026-10-24续更：Hy4原文/模板检查、两候选与Lab149完整设计已成，正式330+7未变。下一采用源码/CPU合同→Lab149→正式集成，iHC文章与HY2缺口、其他混元多模态/家族/Datawhale/整书公开保持。见reading/hunyuan-hy4-primary-v1.md；Goal active，私有持续备份。
 
 

@@ -4269,3 +4269,13 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 >
 > **直接下一与保持**：按hunyuan-hy4-primary-v1/adoption-next.md读固定HF50e35cc0的hy_v4采用源、分词/服务边界与必要CPU合同→原创Lab149→正式页。iHC原文403保留，5.16.2tag422不冒称兼容；HY2及其他家族/多模态/Datawhale/整书公开继续。旧2272缓存/65历史/四Lab72,99,105,137/15候选锁/140正式源/32张量保持，新260缓存。0神经/GPU/API/权重/依赖/代理/费用，无browser/preview，旧B/审阅不扩，持续私有备份，未公开/complete。
 >
+
+
+## 2026-10-24 Hy4采用算子与词表
+
+> **最新续作定位（Hy4采用算子与词表本批完成）**：2026-10-24，Goal active，父eb1be859。固定HF50e35cc0主干/config/modular/专用tests全文，缓存/loss/重命名/迁移按范围读；两候选与Lab149设计v3修订。详reading/hunyuan-hy4-code-v1.md及hunyuan-hy4-code-acceptance-v1.json，正式330+7，无Lab149实现。
+>
+> **实际检查**：66核心/18机制/5迁移，6autograd/8差分目标/8三层driver，0优化。压缩缓存+F/S复用、signed评分、sink及iHC非归一sigmoid已核；手工bool mask与缺donor后写cache边界保留。真实词表24边界/16往返/32模板16成功16拒绝、12附加；meta769907389085主参数/1979状态名映射，非发布权重或全模型运行。
+>
+> **直接下一与保持**：按hunyuan-hy4-code-v1/adoption-next.md直接实现Lab149核心→完整CPU恢复/评分/包外→三正式页。v3采用iHC式门/sink，教学稳定top-k与KL明示差异；mechanisms-v1字段错读原件保留、v2通过。旧2532缓存/65历史/四Lab72,99,105,137/16候选锁/140正式源/32张量不变，新20缓存。0GPU/API/权重/依赖/代理/费用，无browser/preview；旧B/审阅不扩，其他混元/家族/多模态/Datawhale/整书公开继续，私有备份，未complete。
+>

@@ -1,0 +1,553 @@
+{
+  "passed": true,
+  "scope": "Unmodified arithmetic/function bodies from fixed generated HYV4 source and native dynamic layer bodies; original eager registry, config, initialization and stack/cache dispatch; not native HF package or weights/service",
+  "torch": "2.9.1+cpu",
+  "checks": [
+    {
+      "name": "RoPE cos independent",
+      "max_abs": 0.0
+    },
+    {
+      "name": "RoPE sin independent",
+      "max_abs": 0.0
+    },
+    {
+      "name": "iHC pre weighted sum independent",
+      "max_abs": 1.1920928955078125e-07
+    },
+    {
+      "name": "iHC post gates independent",
+      "max_abs": 0.0
+    },
+    {
+      "name": "iHC head independent",
+      "max_abs": 0.0
+    },
+    {
+      "name": "iHC input gradient independent",
+      "max_abs": 1.1920928955078125e-07
+    },
+    {
+      "name": "iHC zero-mix pre factor 1/N plus epsilon",
+      "max_abs": 1.1920928955078125e-07
+    },
+    {
+      "name": "iHC zero-mix post 1 plus epsilon",
+      "max_abs": 0.0
+    },
+    {
+      "name": "iHC gates not sum-normalized",
+      "max_abs": 4.76837158203125e-07
+    },
+    {
+      "name": "iHC pre sum can exceed one",
+      "passed": true
+    },
+    {
+      "name": "zero sublayer preserves identity residual",
+      "max_abs": 0.0
+    },
+    {
+      "name": "iHC coordinate finite difference (0, 0, 0, 0)",
+      "max_abs": 0.0002071782946586609
+    },
+    {
+      "name": "iHC coordinate finite difference (0, 0, 2, 7)",
+      "max_abs": 0.0001063123345375061
+    },
+    {
+      "name": "iHC coordinate finite difference (0, 1, 3, 15)",
+      "max_abs": 0.0006636083126068115
+    },
+    {
+      "name": "iHC coordinate finite difference (0, 1, 1, 3)",
+      "max_abs": 4.931539297103882e-05
+    },
+    {
+      "name": "MLA sparse output reference k2",
+      "max_abs": 4.470348358154297e-08
+    },
+    {
+      "name": "MLA sink weights reference k2",
+      "max_abs": 5.960464477539063e-08
+    },
+    {
+      "name": "selected indices int32 k2",
+      "passed": true
+    },
+    {
+      "name": "sink leaves mass below one k2",
+      "passed": true
+    },
+    {
+      "name": "float mask causal k2",
+      "passed": true
+    },
+    {
+      "name": "chunked compressed cache output k2",
+      "max_abs": 2.2351741790771484e-08
+    },
+    {
+      "name": "main cache stays latent k2",
+      "passed": true
+    },
+    {
+      "name": "indexer cache single head k2",
+      "passed": true
+    },
+    {
+      "name": "indexer projection no_grad k2",
+      "passed": true
+    },
+    {
+      "name": "main gradients present indexer absent k2",
+      "passed": true
+    },
+    {
+      "name": "manual bool mask eager path leaks future k2",
+      "passed": true
+    },
+    {
+      "name": "MLA sparse output reference k8",
+      "max_abs": 2.9802322387695312e-08
+    },
+    {
+      "name": "MLA sink weights reference k8",
+      "max_abs": 5.960464477539063e-08
+    },
+    {
+      "name": "selected indices int32 k8",
+      "passed": true
+    },
+    {
+      "name": "sink leaves mass below one k8",
+      "passed": true
+    },
+    {
+      "name": "float mask causal k8",
+      "passed": true
+    },
+    {
+      "name": "chunked compressed cache output k8",
+      "max_abs": 1.4901161193847656e-08
+    },
+    {
+      "name": "main cache stays latent k8",
+      "passed": true
+    },
+    {
+      "name": "indexer cache single head k8",
+      "passed": true
+    },
+    {
+      "name": "indexer projection no_grad k8",
+      "passed": true
+    },
+    {
+      "name": "main gradients present indexer absent k8",
+      "passed": true
+    },
+    {
+      "name": "topk can contain future placeholders",
+      "passed": true
+    },
+    {
+      "name": "future placeholders still zero attention",
+      "passed": true
+    },
+    {
+      "name": "manual bool mask eager path leaks future k8",
+      "passed": true
+    },
+    {
+      "name": "shared missing indices rejects",
+      "passed": true
+    },
+    {
+      "name": "shared rejection occurs after cache append",
+      "passed": true
+    },
+    {
+      "name": "cache reorder main",
+      "max_abs": 0.0
+    },
+    {
+      "name": "cache reorder indexer",
+      "max_abs": 0.0
+    },
+    {
+      "name": "negative crop main",
+      "max_abs": 0.0
+    },
+    {
+      "name": "negative crop indexer",
+      "max_abs": 0.0
+    },
+    {
+      "name": "negative crop positions",
+      "passed": true
+    },
+    {
+      "name": "positive crop rejected without changing length",
+      "passed": true
+    },
+    {
+      "name": "reset drops all dynamic tensors",
+      "passed": true
+    },
+    {
+      "name": "routed SwiGLU asymmetric clamp",
+      "max_abs": 0.0
+    },
+    {
+      "name": "zero limit zeros routed expert gate, not disabled",
+      "max_abs": 0.0
+    },
+    {
+      "name": "causal label shift and valid-token mean",
+      "max_abs": 0.0
+    },
+    {
+      "name": "explicit causal loss denominator",
+      "max_abs": 0.0
+    },
+    {
+      "name": "all ignored mean loss is NaN",
+      "passed": true
+    },
+    {
+      "name": "three-block F S F chunk output",
+      "max_abs": 3.5762786865234375e-07
+    },
+    {
+      "name": "three-block saved cache replay",
+      "max_abs": 2.384185791015625e-07
+    },
+    {
+      "name": "three-block compressed cache replay 0",
+      "max_abs": 2.384185791015625e-07
+    },
+    {
+      "name": "only F owns indexer cache 0",
+      "passed": true
+    },
+    {
+      "name": "three-block indexer cache replay 0",
+      "max_abs": 3.5762786865234375e-07
+    },
+    {
+      "name": "three-block compressed cache replay 1",
+      "max_abs": 2.384185791015625e-07
+    },
+    {
+      "name": "only F owns indexer cache 1",
+      "passed": true
+    },
+    {
+      "name": "three-block compressed cache replay 2",
+      "max_abs": 3.5762786865234375e-07
+    },
+    {
+      "name": "only F owns indexer cache 2",
+      "passed": true
+    },
+    {
+      "name": "three-block indexer cache replay 2",
+      "max_abs": 4.76837158203125e-07
+    },
+    {
+      "name": "batch isolation",
+      "max_abs": 2.384185791015625e-07
+    },
+    {
+      "name": "future perturbation preserves prefix",
+      "max_abs": 0.0
+    },
+    {
+      "name": "three-block selected gradients finite",
+      "passed": true
+    }
+  ],
+  "check_count": 66,
+  "source_symbols": [
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "HYV4RMSNorm",
+      "lines": [
+        46,
+        63
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "HYV4UnweightedRMSNorm",
+      "lines": [
+        66,
+        73
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "HYV4RotaryEmbedding",
+      "lines": [
+        76,
+        120
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "rotate_half",
+      "lines": [
+        123,
+        127
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "apply_rotary_pos_emb",
+      "lines": [
+        131,
+        153
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "HYV4Indexer",
+      "lines": [
+        156,
+        258
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "repeat_kv",
+      "lines": [
+        261,
+        270
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "eager_attention_forward",
+      "lines": [
+        273,
+        301
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "yarn_get_mscale",
+      "lines": [
+        304,
+        307
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "yarn_apply_mscale",
+      "lines": [
+        310,
+        316
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "HYV4Attention",
+      "lines": [
+        319,
+        480
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "HYV4MLP",
+      "lines": [
+        483,
+        496
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "HYV4TopkRouter",
+      "lines": [
+        499,
+        537
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "HYV4Experts",
+      "lines": [
+        541,
+        575
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "HYV4MoE",
+      "lines": [
+        578,
+        599
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "HYV4HyperConnection",
+      "lines": [
+        602,
+        639
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "HYV4HyperHead",
+      "lines": [
+        642,
+        663
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/models/hy_v4/modeling_hy_v4.py",
+      "sha256": "e27ec64d4f1ac6d1535a0582f145bfdf5ec07c297359dcc3be5eb4264d2176c9",
+      "symbol": "HYV4DecoderLayer",
+      "lines": [
+        666,
+        716
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/cache_utils.py",
+      "sha256": "36c4cd52d66f39fdb51fa2fc92cfc43e2e8b152e07f7c2a17186eac1e81237e7",
+      "symbol": "CacheLayerMixin",
+      "lines": [
+        22,
+        100
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/cache_utils.py",
+      "sha256": "36c4cd52d66f39fdb51fa2fc92cfc43e2e8b152e07f7c2a17186eac1e81237e7",
+      "symbol": "DynamicLayer",
+      "lines": [
+        103,
+        192
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/cache_utils.py",
+      "sha256": "36c4cd52d66f39fdb51fa2fc92cfc43e2e8b152e07f7c2a17186eac1e81237e7",
+      "symbol": "DynamicIndexedLayer",
+      "lines": [
+        315,
+        399
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/loss/loss_utils.py",
+      "sha256": "bbc1be115ce17493dcf2a94d0e9349ddc7fcc30760692c3b49f1c7dfb37cc0f0",
+      "symbol": "fixed_cross_entropy",
+      "lines": [
+        34,
+        48
+      ]
+    },
+    {
+      "path": ".references/hunyuan-hy4-code-v1/transformers/src/transformers/loss/loss_utils.py",
+      "sha256": "bbc1be115ce17493dcf2a94d0e9349ddc7fcc30760692c3b49f1c7dfb37cc0f0",
+      "symbol": "ForCausalLMLoss",
+      "lines": [
+        51,
+        73
+      ]
+    }
+  ],
+  "actual_module_calls": {
+    "HYV4RotaryEmbedding": {
+      "attempts": 16,
+      "completed": 16
+    },
+    "HYV4HyperConnection": {
+      "attempts": 60,
+      "completed": 60
+    },
+    "HYV4UnweightedRMSNorm": {
+      "attempts": 69,
+      "completed": 69
+    },
+    "HYV4HyperHead": {
+      "attempts": 9,
+      "completed": 9
+    },
+    "HYV4Attention": {
+      "attempts": 37,
+      "completed": 36
+    },
+    "HYV4RMSNorm": {
+      "attempts": 132,
+      "completed": 132
+    },
+    "HYV4Indexer": {
+      "attempts": 30,
+      "completed": 30
+    },
+    "HYV4Experts": {
+      "attempts": 16,
+      "completed": 16
+    },
+    "HYV4DecoderLayer": {
+      "attempts": 24,
+      "completed": 24
+    },
+    "HYV4MLP": {
+      "attempts": 24,
+      "completed": 24
+    },
+    "HYV4MoE": {
+      "attempts": 16,
+      "completed": 16
+    },
+    "HYV4TopkRouter": {
+      "attempts": 16,
+      "completed": 16
+    }
+  },
+  "original_three_block_driver_calls": 8,
+  "autograd_calls": 6,
+  "finite_difference_objective_calls": 8,
+  "optimizer_updates": 0,
+  "GPU_calls": 0,
+  "initialization": "Controlled random .15 for test matrices; HC base/scale pattern follows read source. Not loading checkpoint or all native PreTrainedModel initialization.",
+  "characterized_limitations": [
+    "manual bool attention mask passed to eager path does not block future positions; normal framework float mask path not claimed affected",
+    "shared layer missing indices errors after cache append; invalid caller must discard/rollback state",
+    "topk may contain masked placeholder positions; attention re-masks them",
+    "indexer no_grad and no KL objective in this implementation",
+    "nonpositive expert clamp does not match disable claim",
+    "all-ignore token loss NaN requires dataset validation"
+  ],
+  "not_executed": [
+    "native transformers5.x import or full model",
+    "static cache or offloading",
+    "GPU kernel or FP8 model",
+    "MTP",
+    "generation service",
+    "training optimizer steps"
+  ]
+}
