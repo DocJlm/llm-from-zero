@@ -1,0 +1,433 @@
+{
+  "passed": true,
+  "checks": 60,
+  "check_names": [
+    "actual_SSTA_equals_union",
+    "actual_SSTA_differs_from_paper_intersection",
+    "all_local_windows_retained",
+    "dynamic_two_per_query",
+    "edge_window_shifts_inward",
+    "window_self_always_available",
+    "flatten_tile_id_axes",
+    "text_tail_shape",
+    "valid_text_block_visible",
+    "invalid_text_only_self",
+    "text_padding_never_read_by_valid_query",
+    "head_sharing_mask_shape",
+    "topk_clamped_to_available_blocks",
+    "importance_positive_threshold_rejected",
+    "actual_importance_matches_scalar_K_block_oracle",
+    "actual_single_block_redundancy_nonfinite_observed",
+    "actual_zero_query_normalization_nonfinite_observed",
+    "video/hyvideo/diffusion/schedulers/scheduling_flow_match_discrete.py:Q_plus_one_boundaries",
+    "video/hyvideo/diffusion/schedulers/scheduling_flow_match_discrete.py:noise_start_data_end",
+    "video/hyvideo/diffusion/schedulers/scheduling_flow_match_discrete.py:strictly_descending",
+    "video/hyvideo/diffusion/schedulers/scheduling_flow_match_discrete.py:analytic_velocity_arrives_at_data",
+    "video/hyvideo/diffusion/schedulers/scheduling_flow_match_discrete.py:scheduler_returns_float32",
+    "video/hyvideo/diffusion/schedulers/scheduling_flow_match_discrete.py:selected_state_resume",
+    "video/hyvideo/diffusion/schedulers/scheduling_flow_match_discrete.py:begin_index_persists_on_reuse",
+    "video/hyvideo/diffusion/schedulers/scheduling_flow_match_discrete.py:integer_index_rejected",
+    "video/hyvideo/diffusion/schedulers/scheduling_flow_match_discrete.py:forward_coordinate_sign",
+    "video15/hyvideo/schedulers/scheduling_flow_match_discrete.py:Q_plus_one_boundaries",
+    "video15/hyvideo/schedulers/scheduling_flow_match_discrete.py:noise_start_data_end",
+    "video15/hyvideo/schedulers/scheduling_flow_match_discrete.py:strictly_descending",
+    "video15/hyvideo/schedulers/scheduling_flow_match_discrete.py:analytic_velocity_arrives_at_data",
+    "video15/hyvideo/schedulers/scheduling_flow_match_discrete.py:scheduler_returns_float32",
+    "video15/hyvideo/schedulers/scheduling_flow_match_discrete.py:selected_state_resume",
+    "video15/hyvideo/schedulers/scheduling_flow_match_discrete.py:begin_index_persists_on_reuse",
+    "video15/hyvideo/schedulers/scheduling_flow_match_discrete.py:integer_index_rejected",
+    "video15/hyvideo/schedulers/scheduling_flow_match_discrete.py:forward_coordinate_sign",
+    "actual_ICPlan_reverse_path",
+    "actual_ICPlan_reverse_velocity_noise_minus_data",
+    "actual_ICPlan_normal_velocity_sign",
+    "I2V_condition_33_channels",
+    "I2V_first_frame_values_preserved",
+    "I2V_future_condition_zero",
+    "I2V_mask_first_one",
+    "T2V_condition_all_zero",
+    "base_concatenated_channels_65",
+    "actual_latent_size_121",
+    "actual_latent_size_nonconforming_floors",
+    "sparse_version_adds_CFG_distilled",
+    "step_flag_has_precedence_in_name",
+    "LQ_33_channels_all_time_mask",
+    "SR_total_98_channels",
+    "LQ_noise_unaffected_by_private_generator_reset",
+    "LQ_noise_restored_with_global_CPU_RNG",
+    "real_PatchEmbed_input_channels_65",
+    "real_PatchEmbed_output_grid",
+    "real_PatchEmbed_zero_initialized_condition",
+    "real_PatchEmbed_condition_weight_gradient_nonzero",
+    "real_PatchEmbed_initial_condition_input_gradient_zero",
+    "controlled_condition_weight_perturbation_is_visible",
+    "real_SR_PatchEmbed_98_no_double_concat",
+    "real_PatchEmbed_missing_condition_rejected"
+  ],
+  "observations": {
+    "SSTA": {
+      "union_true_count": 229,
+      "intersection_true_count": 35,
+      "boundary_scores": [
+        {
+          "shape": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "nonfinite": 1,
+          "total": 1
+        },
+        {
+          "shape": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "nonfinite": 4,
+          "total": 4
+        }
+      ],
+      "kernel_executed": false,
+      "note": "NaN boundary observations retained, not repaired upstream or claimed to affect all released inputs."
+    },
+    "schedulers": [
+      {
+        "path": "video/hyvideo/diffusion/schedulers/scheduling_flow_match_discrete.py",
+        "sigmas": [
+          1.0,
+          0.9655172228813171,
+          0.9130434393882751,
+          0.8235293626785278,
+          0.6363636255264282,
+          0.0
+        ],
+        "model_timesteps": [
+          1000.0,
+          965.5172119140625,
+          913.04345703125,
+          823.5293579101562,
+          636.3636474609375
+        ],
+        "model_field": "explicit constant analytic velocity, no neural model"
+      },
+      {
+        "path": "video15/hyvideo/schedulers/scheduling_flow_match_discrete.py",
+        "sigmas": [
+          1.0,
+          0.9655172228813171,
+          0.9130434393882751,
+          0.8235293626785278,
+          0.6363636255264282,
+          0.0
+        ],
+        "model_timesteps": [
+          1000.0,
+          965.5172119140625,
+          913.04345703125,
+          823.5293579101562,
+          636.3636474609375
+        ],
+        "model_field": "explicit constant analytic velocity, no neural model"
+      }
+    ],
+    "conditions": {
+      "base_channels": 65,
+      "SR_channels": 98,
+      "SR_noise_generator": "global torch CPU RNG in this bounded call; full CUDA pipeline not executed",
+      "nonconforming_frame_size": "get_latent_size floors; callers/dataset must enforce chosen 4n+1 contract"
+    },
+    "neural": {
+      "base_parameters": 264,
+      "SR_parameters": 396,
+      "manual_fixture_perturbation": "one condition-channel weight filled .125 after initial zero and gradient checks; not a learned result",
+      "weights_saved": false,
+      "PatchEmbed_entries": 6,
+      "PatchEmbed_successes": 5,
+      "autograd_calls": 1,
+      "optimizer_updates": 0,
+      "full_models": 0,
+      "GPU_kernels": 0
+    }
+  },
+  "source_definitions": [
+    {
+      "path": ".references/hunyuan-video-code-v1/video15/hyvideo/models/transformers/modules/ssta_attention.py",
+      "sha256": "2d29dc7078de4b226ad909a44f6068ffefc6e002cc18865cef5dd756eeda3490",
+      "definitions": [
+        {
+          "name": "get_tile_t_h_w",
+          "lines": [
+            82,
+            89
+          ]
+        },
+        {
+          "name": "importance_sampling",
+          "lines": [
+            90,
+            124
+          ]
+        },
+        {
+          "name": "similarity_sampling",
+          "lines": [
+            126,
+            168
+          ]
+        },
+        {
+          "name": "create_moba_3d_mask",
+          "lines": [
+            170,
+            320
+          ]
+        },
+        {
+          "name": "create_sta_3d_mask_optimize",
+          "lines": [
+            323,
+            371
+          ]
+        },
+        {
+          "name": "create_sta_3d_mask",
+          "lines": [
+            374,
+            401
+          ]
+        },
+        {
+          "name": "create_ssta_3d_mask",
+          "lines": [
+            404,
+            463
+          ]
+        }
+      ],
+      "owner": null,
+      "function_bodies_unchanged": true,
+      "module_imports_not_executed": true
+    },
+    {
+      "path": ".references/hunyuan-video-code-v1/video/hyvideo/diffusion/schedulers/scheduling_flow_match_discrete.py",
+      "sha256": "4283f7c8653bab7a4448fabd4fd5f5650a14c43f895f8fea1a855b78d5103b7c",
+      "definitions": [
+        {
+          "name": "FlowMatchDiscreteSchedulerOutput",
+          "lines": [
+            35,
+            45
+          ]
+        },
+        {
+          "name": "FlowMatchDiscreteScheduler",
+          "lines": [
+            48,
+            257
+          ]
+        }
+      ],
+      "owner": null,
+      "function_bodies_unchanged": true,
+      "module_imports_not_executed": true
+    },
+    {
+      "path": ".references/hunyuan-video-code-v1/video15/hyvideo/schedulers/scheduling_flow_match_discrete.py",
+      "sha256": "9c1fd6a5324117e74d8ef2584602f2e00c6308d9043efcbdc8b96c8f7a6ccb68",
+      "definitions": [
+        {
+          "name": "FlowMatchDiscreteSchedulerOutput",
+          "lines": [
+            50,
+            60
+          ]
+        },
+        {
+          "name": "FlowMatchDiscreteScheduler",
+          "lines": [
+            63,
+            292
+          ]
+        }
+      ],
+      "owner": null,
+      "function_bodies_unchanged": true,
+      "module_imports_not_executed": true
+    },
+    {
+      "path": ".references/hunyuan-video-code-v1/i2v/hyvideo/diffusion/flow/path.py",
+      "sha256": "b1cc8215174cd31a462b6bbcad211af500918e0da62afa7117e45c79439140e8",
+      "definitions": [
+        {
+          "name": "expand_t_like_x",
+          "lines": [
+            5,
+            13
+          ]
+        },
+        {
+          "name": "ICPlan",
+          "lines": [
+            15,
+            147
+          ]
+        }
+      ],
+      "owner": null,
+      "function_bodies_unchanged": true,
+      "module_imports_not_executed": true
+    },
+    {
+      "path": ".references/hunyuan-video-code-v1/video15/hyvideo/utils/multitask_utils.py",
+      "sha256": "940fb5771dfc296e6f01919759603cb52e8920e8854d7ba9ff32891eb87528eb",
+      "definitions": [
+        {
+          "name": "merge_tensor_by_mask",
+          "lines": [
+            45,
+            56
+          ]
+        }
+      ],
+      "owner": null,
+      "function_bodies_unchanged": true,
+      "module_imports_not_executed": true
+    },
+    {
+      "path": ".references/hunyuan-video-code-v1/video15/hyvideo/pipelines/hunyuan_video_pipeline.py",
+      "sha256": "0af9e183b223fa5d5cde4d998ca5820a5a09d0cb8cd6b7d60603af28486b206f",
+      "definitions": [
+        {
+          "name": "_prepare_cond_latents",
+          "lines": [
+            734,
+            764
+          ]
+        },
+        {
+          "name": "get_task_mask",
+          "lines": [
+            766,
+            774
+          ]
+        },
+        {
+          "name": "get_latent_size",
+          "lines": [
+            874,
+            882
+          ]
+        },
+        {
+          "name": "get_transformer_version",
+          "lines": [
+            1452,
+            1464
+          ]
+        }
+      ],
+      "owner": "HunyuanVideo_1_5_Pipeline",
+      "function_bodies_unchanged": true,
+      "module_imports_not_executed": true
+    },
+    {
+      "path": ".references/hunyuan-video-code-v1/video15/hyvideo/pipelines/hunyuan_video_sr_pipeline.py",
+      "sha256": "4c420740a421a9b86641be8cec89cf42bae4788167e693e35d197f71c79f03af",
+      "definitions": [
+        {
+          "name": "expand_dims",
+          "lines": [
+            42,
+            44
+          ]
+        }
+      ],
+      "owner": null,
+      "function_bodies_unchanged": true,
+      "module_imports_not_executed": true
+    },
+    {
+      "path": ".references/hunyuan-video-code-v1/video15/hyvideo/pipelines/hunyuan_video_sr_pipeline.py",
+      "sha256": "4c420740a421a9b86641be8cec89cf42bae4788167e693e35d197f71c79f03af",
+      "definitions": [
+        {
+          "name": "add_noise_to_lq",
+          "lines": [
+            142,
+            146
+          ]
+        },
+        {
+          "name": "_prepare_lq_cond_latents",
+          "lines": [
+            148,
+            162
+          ]
+        }
+      ],
+      "owner": "HunyuanVideo_1_5_SR_Pipeline",
+      "function_bodies_unchanged": true,
+      "module_imports_not_executed": true
+    },
+    {
+      "path": ".references/hunyuan-video-code-v1/video15/hyvideo/commons/__init__.py",
+      "sha256": "ce04c95a044d8f7b2240aa735cd410cbfc044ce7e83d631d803430449370c98a",
+      "definitions": [
+        {
+          "name": "_ntuple",
+          "lines": [
+            24,
+            33
+          ]
+        }
+      ],
+      "owner": null,
+      "function_bodies_unchanged": true,
+      "module_imports_not_executed": true
+    },
+    {
+      "path": ".references/hunyuan-video-code-v1/video15/hyvideo/models/transformers/modules/embed_layers.py",
+      "sha256": "7e025d178c2e67d58cd3c58436ce795c35a5d2aed2a14fb8d7acac97c4d46fd9",
+      "definitions": [
+        {
+          "name": "PatchEmbed",
+          "lines": [
+            23,
+            87
+          ]
+        }
+      ],
+      "owner": null,
+      "function_bodies_unchanged": true,
+      "module_imports_not_executed": true
+    }
+  ],
+  "environment": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.9.1+cpu",
+    "numpy": "2.3.5",
+    "threads": 1
+  },
+  "missing_dependencies_not_installed": [
+    "diffusers",
+    "einops"
+  ],
+  "scheduler_adapters": [
+    "two empty base classes",
+    "signature-backed SimpleNamespace config decorator",
+    "empty output base for dataclass"
+  ],
+  "upstream_function_bodies_changed": false,
+  "full_framework_compatibility_verified": false,
+  "GPU_or_full_video_execution": false,
+  "new_neural_accounting": {
+    "PatchEmbed_entries": 6,
+    "PatchEmbed_successes": 5,
+    "autograd_calls": 1,
+    "optimizer_updates": 0,
+    "full_models": 0,
+    "GPU_kernels": 0
+  }
+}

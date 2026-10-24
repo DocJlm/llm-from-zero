@@ -1,5 +1,13 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（混元视频必要源码批次完成）**：2026-10-24，Goal active，父65d697be。50固定源，23直接全文/2去重全文/11部分，14未读；78CPU检查，真实小PatchEmbed6入口/5完成、1autograd、0更新，另2解析回调。三候选v2各8节6题。详reading/hunyuan-video-code-v1.md与hunyuan-video-code-acceptance-v1.json。
+>
+> **直接下一**：按hunyuan-video-code-v1/adoption-contract.md完成“纸船按序转弯”原创完整设计/实现/恢复/文件评分，再三正文、实验和交互。已闭合时间方向/Q+1、首潜帧替换、基础65/SR98、SSTA代码并集与论文交集、5秒topk32、SR条件撤除/随机源；正式341+7不变。没有完整生成器/GPU/媒体质量证据。
+>
+> **保持与边界**：3074旧缓存/65历史/29候选锁/旧Lab与5223当前Lab151/324正式源/303张量保持。新增50缓存仅本地，无新权重/安装/API/代理/费用/Datawhale信用；diffusers/einops未安装，以明示AST/环境适配限定检查。旧试听审阅不扩，无新browser/preview，旧Chrome空白页关闭未知。所有家族/17方向/阅读/公开验收继续，私有备份，未complete。
+>
+
+
 > **最新续作定位（混元视频原文批次完成）**：2026-10-24，Goal active，父7613ebc5。原版v6与1.5v2共49页文字/34页原页图，43文件（31直接全文/12去重全文），三候选各8节6题；9组58算术与43公式语法通过。详reading/hunyuan-video-primary-v1.md和hunyuan-video-primary-acceptance-v1.json。
 >
 > **直接下一与边界**：按hunyuan-video-primary-v1/adoption-next.md核时间方向/首帧条件/SSTA掩码与SR98通道等采用源码，再原创“纸船按序转弯”完整实验及正式页交互。正式341+7不变；Foley/AuK仅身份发现、README未读，新音视频均未播放/听核，0神经/GPU/API/权重/安装/代理/费用/Datawhale信用。旧试听审阅不扩。
