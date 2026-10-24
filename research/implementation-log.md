@@ -4279,3 +4279,13 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 >
 > **直接下一与保持**：按hunyuan-hy4-code-v1/adoption-next.md直接实现Lab149核心→完整CPU恢复/评分/包外→三正式页。v3采用iHC式门/sink，教学稳定top-k与KL明示差异；mechanisms-v1字段错读原件保留、v2通过。旧2532缓存/65历史/四Lab72,99,105,137/16候选锁/140正式源/32张量不变，新20缓存。0GPU/API/权重/依赖/代理/费用，无browser/preview；旧B/审阅不扩，其他混元/家族/多模态/Datawhale/整书公开继续，私有备份，未complete。
 >
+
+
+## 2026-10-24 Lab149原创核心
+
+> **最新续作定位（Lab149原创核心本批完成）**：2026-10-24，Goal active，父f0b39687。labs/149-index-reuse：1024世界/6144题/12288基础模式样本，扩展23040；默认六层FSS/FSS四流311365参数。详reading/index-reuse-core-v1.md与index-reuse-core-acceptance-v1.json；data-v1/model-v2/data-check-v3，完整训练/生成/评分尚未接，正式330+7。
+>
+> **实际检查**：162模型/10目标、139715协议前缀；旧辅助零损失连接head已修，原source/失败/probe保留。34成员1553178B核心包外8命令（7成功1覆盖拒绝）/13同字节。全批297根尝试201完成、36autograd/48差分目标、0更新，无质量/加速成绩。
+>
+> **直接下一与保持**：按index-reuse-core-v1/adoption-next.md接train/checkpoint的6与2+4、greedy/随机0/1/7提交词元恢复、独立评分/实际读隔离/完整包外→Hy4三正式页。旧2552缓存/65历史/四Lab72,99,105,137/17候选锁/140正式源/32张量不变，新Lab34文件；0GPU/API/权重/依赖/代理/费用/新阅读信用，无browser/preview，旧B/审阅不扩。其他混元/家族/多模态/Datawhale/整书公开继续，私有备份，未complete。
+>

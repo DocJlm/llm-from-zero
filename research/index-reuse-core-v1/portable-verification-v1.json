@@ -1,0 +1,231 @@
+{
+  "passed": true,
+  "outside_root": "D:\\llm-lab149-core-portable-v1",
+  "extracted_members_unchanged": 34,
+  "commands": [
+    {
+      "label": "portable-imports-v1",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-c",
+        "import json,model,codec,cache,oracle,common,dataset,reference,torch,sys;from pathlib import Path;p=Path.cwd().resolve();mods=[model,codec,cache,oracle,common,dataset,reference];assert all(Path(m.__file__).resolve().is_relative_to(p) for m in mods);print(json.dumps({'sources':[str(Path(m.__file__).resolve()) for m in mods],'torch':torch.__version__,'python':sys.version}))"
+      ],
+      "cwd": "D:\\llm-lab149-core-portable-v1\\149-index-reuse",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 3.2424675000365824
+    },
+    {
+      "label": "portable-data-v1",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-S",
+        "-B",
+        "-X",
+        "utf8",
+        "build-data.py",
+        "--out",
+        "data-rebuilt"
+      ],
+      "cwd": "D:\\llm-lab149-core-portable-v1\\149-index-reuse",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 6.192682699998841
+    },
+    {
+      "label": "portable-data-check-v1",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-S",
+        "-B",
+        "-X",
+        "utf8",
+        "check-data.py",
+        "--data",
+        "data-rebuilt",
+        "--out",
+        "checks-data"
+      ],
+      "cwd": "D:\\llm-lab149-core-portable-v1\\149-index-reuse",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 15.238081900053658
+    },
+    {
+      "label": "portable-protocol-v1",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-S",
+        "-B",
+        "-X",
+        "utf8",
+        "check-protocol.py",
+        "--data",
+        "data-rebuilt",
+        "--out",
+        "checks-protocol"
+      ],
+      "cwd": "D:\\llm-lab149-core-portable-v1\\149-index-reuse",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 2.1781243999721482
+    },
+    {
+      "label": "portable-model-v1",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "check-model.py",
+        "--out",
+        "checks-model"
+      ],
+      "cwd": "D:\\llm-lab149-core-portable-v1\\149-index-reuse",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 6.714469600003213
+    },
+    {
+      "label": "portable-targets-v1",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "check-targets.py",
+        "--data",
+        "data-rebuilt",
+        "--out",
+        "checks-targets"
+      ],
+      "cwd": "D:\\llm-lab149-core-portable-v1\\149-index-reuse",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 8.119819900020957
+    },
+    {
+      "label": "portable-estimates-v1",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "estimate.py",
+        "--out",
+        "checks-estimates"
+      ],
+      "cwd": "D:\\llm-lab149-core-portable-v1\\149-index-reuse",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "seconds": 3.0415058999788016
+    },
+    {
+      "label": "portable-overwrite-refusal-v1",
+      "command": [
+        "D:\\零基础入门大模型\\.venv-resolution\\Scripts\\python.exe",
+        "-S",
+        "-B",
+        "-X",
+        "utf8",
+        "build-data.py",
+        "--out",
+        "data-rebuilt"
+      ],
+      "cwd": "D:\\llm-lab149-core-portable-v1\\149-index-reuse",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "seconds": 0.19779529992956668
+    }
+  ],
+  "commands_success": 7,
+  "expected_output_collision_rejections": 1,
+  "byte_identical_outputs": [
+    {
+      "workspace": "data-v1/worlds.jsonl",
+      "portable": "data-rebuilt/worlds.jsonl",
+      "sha256": "080e510e3e56029e2c03873ad253722f493d5beb8250afbf6d0e9bbec11a5239",
+      "identical_bytes": true
+    },
+    {
+      "workspace": "data-v1/train.jsonl",
+      "portable": "data-rebuilt/train.jsonl",
+      "sha256": "8595bf91cda46a6aebea7409a2da7314e4698d6c593f84f466259758d65b95f7",
+      "identical_bytes": true
+    },
+    {
+      "workspace": "data-v1/validation.jsonl",
+      "portable": "data-rebuilt/validation.jsonl",
+      "sha256": "482113ca5119cbea1148e196d10622cde9cd0db057a8e8ad019af654fb54e61f",
+      "identical_bytes": true
+    },
+    {
+      "workspace": "data-v1/public.jsonl",
+      "portable": "data-rebuilt/public.jsonl",
+      "sha256": "47146ccc388127c3c8058596fac47a830d7efe9a088cc90ada5f07c2c6a5b05c",
+      "identical_bytes": true
+    },
+    {
+      "workspace": "data-v1/answers.jsonl",
+      "portable": "data-rebuilt/answers.jsonl",
+      "sha256": "fafeb52c565730470f4fe1cb735eb35b800ebe9bc5a55a211db615d88efffd73",
+      "identical_bytes": true
+    },
+    {
+      "workspace": "data-v1/manifest.json",
+      "portable": "data-rebuilt/manifest.json",
+      "sha256": "bf0cf297e1dcac94d5d6f96060d5135ebe84a4afecc3b36a4fe897d061274107",
+      "identical_bytes": true
+    },
+    {
+      "workspace": "data-check-v3/results.json",
+      "portable": "checks-data/results.json",
+      "sha256": "e1249e49b8d73b7c4a0b6b1e0e0e342aa045e99cb9383326d4d4ba8c7e1f54e8",
+      "identical_bytes": true
+    },
+    {
+      "workspace": "protocol-v1/results.json",
+      "portable": "checks-protocol/results.json",
+      "sha256": "37631a685e01cdf3b81e29413286380de0398d1af6cba716ea23405a657e6ee8",
+      "identical_bytes": true
+    },
+    {
+      "workspace": "model-v2/results.json",
+      "portable": "checks-model/results.json",
+      "sha256": "38dc84e7f126ea43a1037f8c8252856dd5dd32149bdb8d941a1509a132dc2fff",
+      "identical_bytes": true
+    },
+    {
+      "workspace": "model-v2/execution.json",
+      "portable": "checks-model/execution.json",
+      "sha256": "217a5ce3dd7165b554660e8ecbe8d4885ec4910b18a267543e84070cd7ab47bf",
+      "identical_bytes": true
+    },
+    {
+      "workspace": "targets-v1/results.json",
+      "portable": "checks-targets/results.json",
+      "sha256": "afb9e75ac71f304b8fc80703283f8c41008154fe1eb1192da2c887bafa4ff6f8",
+      "identical_bytes": true
+    },
+    {
+      "workspace": "targets-v1/execution.json",
+      "portable": "checks-targets/execution.json",
+      "sha256": "3bd3db2fbc8c61659e788781fb2067152715461164fa9e8da3a34a1c1d2de118",
+      "identical_bytes": true
+    },
+    {
+      "workspace": "estimates-v1/estimates.json",
+      "portable": "checks-estimates/estimates.json",
+      "sha256": "6851fe612023747e82696f48689377210e7ce0a8c7055e1db54688932765c653",
+      "identical_bytes": true
+    }
+  ],
+  "workspace_source_imports": false,
+  "existing_interpreter_and_dependencies_reused": true,
+  "full_Lab_complete": false,
+  "core_only": true,
+  "no_GPU_or_optimizer_updates": true
+}

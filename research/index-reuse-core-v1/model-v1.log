@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\149-index-reuse\check-model.py", line 109, in <module>
+    try:r=run();write_json(out/'results.json',r);print({k:r[k] for k in ['passed','check_count','autograd_calls','finite_difference_objectives','optimizer_updates']})
+          ~~~^^
+  File "D:\零基础入门大模型\labs\149-index-reuse\check-model.py", line 89, in run
+    gs=gradient(b['index_loss'],[m.blocks[0].attn.indexer.key.weight,m.blocks[-1].ff.down.weight,m.head.weight],allow_unused=True,retain_graph=True);check('KL trains indexer and detaches teacher-only/head paths',gs[0] is not None and gs[0].abs().sum()>0 and gs[1] is None and gs[2] is None)
+                                                                                                                                                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\149-index-reuse\check-model.py", line 14, in check
+    def check(name,ok):require(bool(ok),name);CHECKS.append({'name':name,'passed':True})
+                       ~~~~~~~^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\149-index-reuse\common.py", line 5, in require
+    if not ok:raise ValueError(message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: KL trains indexer and detaches teacher-only/head paths

@@ -1,5 +1,8 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-24续更：Lab149原创核心与包外验收已成，默认311365参数、162模型合同；完整训练/生成恢复/评分尚未接，正式330+7不变。下一按index-reuse-core-v1/adoption-next.md完整流程→Hy4正式集成；其他混元/家族/多模态/Datawhale/整书验收公开保持，Goal active。
+
+
 > 2026-10-24续更：Hy4采用源码/真实词表与CPU算子合同已成，Lab149设计v3改为iHC式读写/signed索引/sink；正式330+7不变。下一直接Lab149实现→完整流程→正式集成，其他家族/多模态/Datawhale/整书验收公开保持。见reading/hunyuan-hy4-code-v1.md；Goal active。
 
 
