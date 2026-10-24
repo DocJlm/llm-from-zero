@@ -4453,3 +4453,12 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 **直接下一**：按hunyuan-audio-primary-v1/adoption-next.md核同步注入/交错RoPE/时间符号、AuK两路条件/分流/少步覆盖，再原创“敲对拍点，保留背景”完整设计与实现、正式页交互。Foley是视频配声、AuK是语音生成编辑；正式仍345+7，尚未新增Lab编号或完成实验设计。
 
 **边界**：0模型前向/反向/更新、0新权重/安装/API/GPU/代理/费用/听核/Datawhale信用。首次LFS指针图片失败及错误PNG假定保留，实际3对象OID核准，pan_chart为WEBP。未改旧正文/Lab、未重跑旧实验；只对本批源核哈希。旧试听审阅不扩；无新browser/preview，旧Chrome空白页关闭未知。所有家族/17方向/阅读/整书公开验收继续，私有备份，未complete。
+
+
+## 2026-10-25：混元声音采用源码、三候选v2与原创完整设计
+
+**最新续作定位（混元声音采用源码与完整设计完成）**：2026-10-25，Goal active，父ee354be8。41固定源（37全文/4部分），63CPU检查、41设计预检；三候选v2各8节6题/共5公式。详reading/hunyuan-audio-code-v1.md与hunyuan-audio-code-acceptance-v1.json。
+
+**直接下一**：按hunyuan-audio-code-v1/adoption-next.md实施拟用Lab153“敲对拍点，保留背景”。768世界/6144请求、模板隔离、两组完整2000步三seed、训练采样恢复与文件联合评分已有设计；当前尚无Lab153实现目录。正式仍345+7，再接声音专题/两带读/Lab正式页及交互。
+
+**证据与边界**：两轮合计12真实小组件顶层前向/8autograd/0更新；CFM/视频读者/ODE替身另记，8规则PCM只内存回读，无新听核。Foley插值/同步/时间、AuK softmax/语义音频/CFG等价/分流默认已核；v1精确浮点比较失败保留，v2容差修正通过。旧正文/Lab与primary候选未改；无新GPU/API/权重/安装/代理/费用。旧试听审阅不扩，无新browser/preview，旧Chrome空白页关闭未知。全部家族/17方向/Datawhale/公开验收继续，私有备份，未complete。
