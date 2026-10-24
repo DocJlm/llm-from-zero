@@ -1,0 +1,837 @@
+{
+  "passed": true,
+  "scope": "Static shapes and conditional memory arithmetic, no tensor allocation or timing",
+  "four_configs_same_core_dimensions": true,
+  "dimensions": {
+    "hidden_size": 4096,
+    "num_attention_heads": 64,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "intermediate_size": 13312,
+    "moe_intermediate_size": 1536,
+    "num_hidden_layers": 80,
+    "num_nextn_predict_layers": 1,
+    "first_k_dense_replace": 1,
+    "num_experts": 192,
+    "num_shared_experts": 1,
+    "num_experts_per_tok": 8,
+    "vocab_size": 120832,
+    "max_position_embeddings": 262144
+  },
+  "Q_projection_width": 8192,
+  "KV_projection_width": 1024,
+  "wrong_hidden_div_heads": 64,
+  "FFN_widths_distinct": true,
+  "main_80_layer_large_weight_shapes": {
+    "attention_projection_weights": 6039797760,
+    "first_dense_FFN_weights": 163577856,
+    "all_expert_FFN_weights": 287777488896,
+    "embedding_and_untied_lm_head": 989855744,
+    "router_weights": 62128128
+  },
+  "main_large_weight_count": 295032848384,
+  "active_large_weight_shape_convention": {
+    "attention_projection_weights": 6039797760,
+    "first_dense_FFN_weights": 163577856,
+    "all_expert_FFN_weights": 13419675648,
+    "embedding_and_untied_lm_head": 989855744,
+    "router_weights": 62128128
+  },
+  "active_large_weight_count": 20675035136,
+  "not_exact_parameter_census": "Norms, router bias, MTP sharing/full implementation and actual checkpoint tensors not examined here; embedding/output counting convention explicit",
+  "MTP_additional_nominal_parameters": "3.8B",
+  "resources": [
+    {
+      "length": 256,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 41943040,
+      "ideal_KV_bytes_per_shard": 41943040
+    },
+    {
+      "length": 256,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 41943040,
+      "ideal_KV_bytes_per_shard": 20971520
+    },
+    {
+      "length": 256,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 41943040,
+      "ideal_KV_bytes_per_shard": 10485760
+    },
+    {
+      "length": 256,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 41943040,
+      "ideal_KV_bytes_per_shard": 5242880
+    },
+    {
+      "length": 256,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 83886080,
+      "ideal_KV_bytes_per_shard": 83886080
+    },
+    {
+      "length": 256,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 83886080,
+      "ideal_KV_bytes_per_shard": 41943040
+    },
+    {
+      "length": 256,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 83886080,
+      "ideal_KV_bytes_per_shard": 20971520
+    },
+    {
+      "length": 256,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 83886080,
+      "ideal_KV_bytes_per_shard": 10485760
+    },
+    {
+      "length": 256,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 167772160,
+      "ideal_KV_bytes_per_shard": 167772160
+    },
+    {
+      "length": 256,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 167772160,
+      "ideal_KV_bytes_per_shard": 83886080
+    },
+    {
+      "length": 256,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 167772160,
+      "ideal_KV_bytes_per_shard": 41943040
+    },
+    {
+      "length": 256,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 167772160,
+      "ideal_KV_bytes_per_shard": 20971520
+    },
+    {
+      "length": 256,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 83886080,
+      "ideal_KV_bytes_per_shard": 83886080
+    },
+    {
+      "length": 256,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 83886080,
+      "ideal_KV_bytes_per_shard": 41943040
+    },
+    {
+      "length": 256,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 83886080,
+      "ideal_KV_bytes_per_shard": 20971520
+    },
+    {
+      "length": 256,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 83886080,
+      "ideal_KV_bytes_per_shard": 10485760
+    },
+    {
+      "length": 256,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 167772160,
+      "ideal_KV_bytes_per_shard": 167772160
+    },
+    {
+      "length": 256,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 167772160,
+      "ideal_KV_bytes_per_shard": 83886080
+    },
+    {
+      "length": 256,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 167772160,
+      "ideal_KV_bytes_per_shard": 41943040
+    },
+    {
+      "length": 256,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 167772160,
+      "ideal_KV_bytes_per_shard": 20971520
+    },
+    {
+      "length": 256,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 335544320,
+      "ideal_KV_bytes_per_shard": 335544320
+    },
+    {
+      "length": 256,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 335544320,
+      "ideal_KV_bytes_per_shard": 167772160
+    },
+    {
+      "length": 256,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 335544320,
+      "ideal_KV_bytes_per_shard": 83886080
+    },
+    {
+      "length": 256,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 335544320,
+      "ideal_KV_bytes_per_shard": 41943040
+    },
+    {
+      "length": 8192,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 1342177280,
+      "ideal_KV_bytes_per_shard": 1342177280
+    },
+    {
+      "length": 8192,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 1342177280,
+      "ideal_KV_bytes_per_shard": 671088640
+    },
+    {
+      "length": 8192,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 1342177280,
+      "ideal_KV_bytes_per_shard": 335544320
+    },
+    {
+      "length": 8192,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 1342177280,
+      "ideal_KV_bytes_per_shard": 167772160
+    },
+    {
+      "length": 8192,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 2684354560,
+      "ideal_KV_bytes_per_shard": 2684354560
+    },
+    {
+      "length": 8192,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 2684354560,
+      "ideal_KV_bytes_per_shard": 1342177280
+    },
+    {
+      "length": 8192,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 2684354560,
+      "ideal_KV_bytes_per_shard": 671088640
+    },
+    {
+      "length": 8192,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 2684354560,
+      "ideal_KV_bytes_per_shard": 335544320
+    },
+    {
+      "length": 8192,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 5368709120,
+      "ideal_KV_bytes_per_shard": 5368709120
+    },
+    {
+      "length": 8192,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 5368709120,
+      "ideal_KV_bytes_per_shard": 2684354560
+    },
+    {
+      "length": 8192,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 5368709120,
+      "ideal_KV_bytes_per_shard": 1342177280
+    },
+    {
+      "length": 8192,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 5368709120,
+      "ideal_KV_bytes_per_shard": 671088640
+    },
+    {
+      "length": 8192,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 2684354560,
+      "ideal_KV_bytes_per_shard": 2684354560
+    },
+    {
+      "length": 8192,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 2684354560,
+      "ideal_KV_bytes_per_shard": 1342177280
+    },
+    {
+      "length": 8192,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 2684354560,
+      "ideal_KV_bytes_per_shard": 671088640
+    },
+    {
+      "length": 8192,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 2684354560,
+      "ideal_KV_bytes_per_shard": 335544320
+    },
+    {
+      "length": 8192,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 5368709120,
+      "ideal_KV_bytes_per_shard": 5368709120
+    },
+    {
+      "length": 8192,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 5368709120,
+      "ideal_KV_bytes_per_shard": 2684354560
+    },
+    {
+      "length": 8192,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 5368709120,
+      "ideal_KV_bytes_per_shard": 1342177280
+    },
+    {
+      "length": 8192,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 5368709120,
+      "ideal_KV_bytes_per_shard": 671088640
+    },
+    {
+      "length": 8192,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 10737418240,
+      "ideal_KV_bytes_per_shard": 10737418240
+    },
+    {
+      "length": 8192,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 10737418240,
+      "ideal_KV_bytes_per_shard": 5368709120
+    },
+    {
+      "length": 8192,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 10737418240,
+      "ideal_KV_bytes_per_shard": 2684354560
+    },
+    {
+      "length": 8192,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 10737418240,
+      "ideal_KV_bytes_per_shard": 1342177280
+    },
+    {
+      "length": 32768,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 5368709120,
+      "ideal_KV_bytes_per_shard": 5368709120
+    },
+    {
+      "length": 32768,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 5368709120,
+      "ideal_KV_bytes_per_shard": 2684354560
+    },
+    {
+      "length": 32768,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 5368709120,
+      "ideal_KV_bytes_per_shard": 1342177280
+    },
+    {
+      "length": 32768,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 5368709120,
+      "ideal_KV_bytes_per_shard": 671088640
+    },
+    {
+      "length": 32768,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 10737418240,
+      "ideal_KV_bytes_per_shard": 10737418240
+    },
+    {
+      "length": 32768,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 10737418240,
+      "ideal_KV_bytes_per_shard": 5368709120
+    },
+    {
+      "length": 32768,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 10737418240,
+      "ideal_KV_bytes_per_shard": 2684354560
+    },
+    {
+      "length": 32768,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 10737418240,
+      "ideal_KV_bytes_per_shard": 1342177280
+    },
+    {
+      "length": 32768,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 21474836480,
+      "ideal_KV_bytes_per_shard": 21474836480
+    },
+    {
+      "length": 32768,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 21474836480,
+      "ideal_KV_bytes_per_shard": 10737418240
+    },
+    {
+      "length": 32768,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 21474836480,
+      "ideal_KV_bytes_per_shard": 5368709120
+    },
+    {
+      "length": 32768,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 21474836480,
+      "ideal_KV_bytes_per_shard": 2684354560
+    },
+    {
+      "length": 32768,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 10737418240,
+      "ideal_KV_bytes_per_shard": 10737418240
+    },
+    {
+      "length": 32768,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 10737418240,
+      "ideal_KV_bytes_per_shard": 5368709120
+    },
+    {
+      "length": 32768,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 10737418240,
+      "ideal_KV_bytes_per_shard": 2684354560
+    },
+    {
+      "length": 32768,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 10737418240,
+      "ideal_KV_bytes_per_shard": 1342177280
+    },
+    {
+      "length": 32768,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 21474836480,
+      "ideal_KV_bytes_per_shard": 21474836480
+    },
+    {
+      "length": 32768,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 21474836480,
+      "ideal_KV_bytes_per_shard": 10737418240
+    },
+    {
+      "length": 32768,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 21474836480,
+      "ideal_KV_bytes_per_shard": 5368709120
+    },
+    {
+      "length": 32768,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 21474836480,
+      "ideal_KV_bytes_per_shard": 2684354560
+    },
+    {
+      "length": 32768,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 42949672960,
+      "ideal_KV_bytes_per_shard": 42949672960
+    },
+    {
+      "length": 32768,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 42949672960,
+      "ideal_KV_bytes_per_shard": 21474836480
+    },
+    {
+      "length": 32768,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 42949672960,
+      "ideal_KV_bytes_per_shard": 10737418240
+    },
+    {
+      "length": 32768,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 42949672960,
+      "ideal_KV_bytes_per_shard": 5368709120
+    },
+    {
+      "length": 262144,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 42949672960,
+      "ideal_KV_bytes_per_shard": 42949672960
+    },
+    {
+      "length": 262144,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 42949672960,
+      "ideal_KV_bytes_per_shard": 21474836480
+    },
+    {
+      "length": 262144,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 42949672960,
+      "ideal_KV_bytes_per_shard": 10737418240
+    },
+    {
+      "length": 262144,
+      "batch": 1,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 42949672960,
+      "ideal_KV_bytes_per_shard": 5368709120
+    },
+    {
+      "length": 262144,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 85899345920,
+      "ideal_KV_bytes_per_shard": 85899345920
+    },
+    {
+      "length": 262144,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 85899345920,
+      "ideal_KV_bytes_per_shard": 42949672960
+    },
+    {
+      "length": 262144,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 85899345920,
+      "ideal_KV_bytes_per_shard": 21474836480
+    },
+    {
+      "length": 262144,
+      "batch": 1,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 85899345920,
+      "ideal_KV_bytes_per_shard": 10737418240
+    },
+    {
+      "length": 262144,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 171798691840,
+      "ideal_KV_bytes_per_shard": 171798691840
+    },
+    {
+      "length": 262144,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 171798691840,
+      "ideal_KV_bytes_per_shard": 85899345920
+    },
+    {
+      "length": 262144,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 171798691840,
+      "ideal_KV_bytes_per_shard": 42949672960
+    },
+    {
+      "length": 262144,
+      "batch": 1,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 171798691840,
+      "ideal_KV_bytes_per_shard": 21474836480
+    },
+    {
+      "length": 262144,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 85899345920,
+      "ideal_KV_bytes_per_shard": 85899345920
+    },
+    {
+      "length": 262144,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 85899345920,
+      "ideal_KV_bytes_per_shard": 42949672960
+    },
+    {
+      "length": 262144,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 85899345920,
+      "ideal_KV_bytes_per_shard": 21474836480
+    },
+    {
+      "length": 262144,
+      "batch": 2,
+      "KV_bytes_per_element": 1,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 85899345920,
+      "ideal_KV_bytes_per_shard": 10737418240
+    },
+    {
+      "length": 262144,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 171798691840,
+      "ideal_KV_bytes_per_shard": 171798691840
+    },
+    {
+      "length": 262144,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 171798691840,
+      "ideal_KV_bytes_per_shard": 85899345920
+    },
+    {
+      "length": 262144,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 171798691840,
+      "ideal_KV_bytes_per_shard": 42949672960
+    },
+    {
+      "length": 262144,
+      "batch": 2,
+      "KV_bytes_per_element": 2,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 171798691840,
+      "ideal_KV_bytes_per_shard": 21474836480
+    },
+    {
+      "length": 262144,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 1,
+      "KV_bytes": 343597383680,
+      "ideal_KV_bytes_per_shard": 343597383680
+    },
+    {
+      "length": 262144,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 2,
+      "KV_bytes": 343597383680,
+      "ideal_KV_bytes_per_shard": 171798691840
+    },
+    {
+      "length": 262144,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 4,
+      "KV_bytes": 343597383680,
+      "ideal_KV_bytes_per_shard": 85899345920
+    },
+    {
+      "length": 262144,
+      "batch": 2,
+      "KV_bytes_per_element": 4,
+      "ideal_TP_shards": 8,
+      "KV_bytes": 343597383680,
+      "ideal_KV_bytes_per_shard": 42949672960
+    }
+  ],
+  "resource_cases": 96,
+  "full_length_BF16_KV_GiB": 80,
+  "ideal_TP8_KV_GiB": 10,
+  "includes_MTP_cache_workspace_activation": false,
+  "nominal_main_BF16_weight_decimal_GB": 590,
+  "FP8_all_weights_one_byte_assumption_invalid": true,
+  "sources": [
+    {
+      "path": ".references/hunyuan-hy3-primary-v1/hf/Hy3-preview/config.json",
+      "sha256": "0172ae631b01e8a9432d83f9aba7e2b84fa296e6855dc5d0be78e6acaa09f03d"
+    },
+    {
+      "path": ".references/hunyuan-hy3-primary-v1/hf/Hy3-preview-Base/config.json",
+      "sha256": "66b99ed5f2872d5fe0499be915d36db0bf45453f720267a521f691d291e06432"
+    },
+    {
+      "path": ".references/hunyuan-hy3-primary-v1/hf/Hy3/config.json",
+      "sha256": "0c9daab42bff9cce1b6f058b10d7b730f76d583e583e28ad56e92b36373246f0"
+    },
+    {
+      "path": ".references/hunyuan-hy3-primary-v1/hf/Hy3-FP8/config.json",
+      "sha256": "e5985b845821d03b1d5199303b32d8682f60fdee9b612037c71e8e6119a96fa8"
+    }
+  ]
+}

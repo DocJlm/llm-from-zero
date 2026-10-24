@@ -1,0 +1,7 @@
+async page=>{
+ const rows=[];await page.setViewportSize({width:1365,height:1000});await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
+ for(const slug of ['models/hunyuan-hy3','papers/hunyuan-hy3','labs/rule-drafts']){
+  await page.goto('http://127.0.0.1:4209/llm-from-zero/zh-cn/'+slug);await page.locator('[data-rule-revision]').waitFor();await page.waitForFunction(()=>document.fonts.status==='loaded');await page.evaluate(()=>scrollTo(0,4500));await page.waitForFunction(()=>{const b=JSON.parse(localStorage.getItem('llm0-reading-bookmark:'+location.pathname)||'null');return b&&Math.abs(b.scrollY-4500)<30&&b.progress>0&&b.section.length>0});const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('llm0-reading-bookmark:'+location.pathname)));await page.reload();await page.waitForFunction(()=>Math.abs(scrollY-4500)<50);await page.waitForFunction(p=>{const b=JSON.parse(localStorage.getItem('llm0-reading-bookmark:'+location.pathname)||'null');return b&&b.progress>0&&Math.abs(b.progress-p)<=2},before.progress);const after=await page.evaluate(()=>({bookmark:JSON.parse(localStorage.getItem('llm0-reading-bookmark:'+location.pathname)),scrollY}));rows.push({slug,before,after})
+ }
+ return {passed:true,rows,scope:'Additional settled nonzero progress/section and scroll restoration; earlier reading snapshot could capture transient progress0 before layout settled'}
+}

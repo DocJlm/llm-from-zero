@@ -33,6 +33,8 @@ import HeadGeometryLab from './components/HeadGeometryLab.vue'
 import ModeBoundaryLab from './components/ModeBoundaryLab.vue'
 import StateCarryLab from './components/StateCarryLab.vue'
 import AdaptiveBudgetLab from './components/AdaptiveBudgetLab.vue'
+import RuleRevisionLab from './components/RuleRevisionLab.vue'
+import DraftVerificationLab from './components/DraftVerificationLab.vue'
 import Layout from './Layout.vue'
 import RejectionSamplingLab from './components/RejectionSamplingLab.vue'
 import IndexReuseLab from './components/IndexReuseLab.vue'
@@ -108,6 +110,8 @@ export default {
     app.component('ModeBoundaryLab', ModeBoundaryLab)
     app.component('StateCarryLab', StateCarryLab)
     app.component('AdaptiveBudgetLab', AdaptiveBudgetLab)
+    app.component('RuleRevisionLab', RuleRevisionLab)
+    app.component('DraftVerificationLab', DraftVerificationLab)
     app.component('ChapterIntroduction', ChapterIntroduction)
     app.component('MemoryEstimator', MemoryEstimator)
     app.component('OneParameterLab', OneParameterLab)

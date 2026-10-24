@@ -47,4 +47,6 @@ outline: false
 
 [TurboS带读](/zh-cn/papers/hunyuan-turbos)从层数约束、状态贡献、教师标签和表格分母读原文，不把未公开规则补成配置。
 
+[Hy3发布材料带读](/zh-cn/papers/hunyuan-hy3)把30/40项表、模板版本和训练分母放回各自条件，不用一张曲线替代因果证据。
+
 <ContentDirectory kind="paper" />

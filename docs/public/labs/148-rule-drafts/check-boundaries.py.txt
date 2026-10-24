@@ -1,0 +1,35 @@
+"""Rehashed malformed payload rejection, with actual cache replay on resume."""
+import argparse,io,copy
+from pathlib import Path
+import torch
+import checkpoint,generation,cache,model
+from dataset import public_rows,requests
+from common import require,new_dir,write_json,read_jsonl
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--data',required=True);p.add_argument('--full',required=True);p.add_argument('--paused',required=True);p.add_argument('--resumed',required=True);p.add_argument('--pending',required=True);p.add_argument('--out',required=True);a=p.parse_args();out=new_dir(a.out);torch.set_num_threads(2)
+ full=checkpoint.load(Path(a.full)/'checkpoint.pt','training148-v1');paused=checkpoint.load(Path(a.paused)/'checkpoint.pt','training148-v1');resumed=checkpoint.load(Path(a.resumed)/'checkpoint.pt','training148-v1');m=checkpoint.validate_training(full).eval();checkpoint.validate_training(paused);checkpoint.validate_training(resumed);require(full['step']==resumed['step']==6 and paused['step']==2 and full['payload_sha256']==resumed['payload_sha256'],'Full training state mismatch');require(read_jsonl(Path(a.full)/'metrics.jsonl')==read_jsonl(Path(a.paused)/'metrics.jsonl')+read_jsonl(Path(a.resumed)/'metrics.jsonl'),'Training metric mismatch')
+ pending=checkpoint.load(Path(a.pending)/'generation.pt','generation148-v1');pub,di=public_rows(a.data,pending['settings']['split']);req=requests(pub,pending['settings']['limit'],pending['settings']['modes']);gsettings=pending['settings'];idx=pending['index'];require(pending['states'][idx]['phase']=='verify','No pending candidates');tr_reject=[];ge_reject=[]
+ def train_validate(x):require(x['settings']==full['settings'] and x['dataset_sha256']==full['dataset_sha256'],'Requested training identity');checkpoint.validate_training(x)
+ def gen_validate(x):generation.validate_state(x,req,m,gsettings,full['payload_sha256'],di)
+ def reject(name,original,change,kind,validate,collection,rehash=True):
+  x=checkpoint.cpu_tree(original);change(x)
+  if rehash:x['payload_sha256']=checkpoint.payload_digest({k:v for k,v in x.items() if k!='payload_sha256'})
+  stream=io.BytesIO();torch.save(x,stream);stream.seek(0)
+  try:y=checkpoint.load(stream,kind);validate(y)
+  except (ValueError,RuntimeError,TypeError,KeyError,AssertionError) as e:collection.append({'case':name,'error':type(e).__name__+': '+str(e),'rehash':rehash});return
+  raise AssertionError('Corrupted payload accepted: '+name)
+ first=next(iter(full['model']));oi=next(iter(full['optimizer']['state']))
+ cases=[('checksum',lambda x:x.update(step=5),False),('source',lambda x:x.update(source_sha256='0'*64),True),('codec',lambda x:x.update(codec_sha256='0'*64),True),('runtime',lambda x:x['runtime'].update(torch='other'),True),('dataset',lambda x:x.update(dataset_sha256='0'*64),True),('extra',lambda x:x.update(extra=1),True),('step_bool',lambda x:x.update(step=True),True),('cursor',lambda x:x.update(sample_cursor=0),True),('question_cursor',lambda x:x.update(question_cursor=0),True),('world_size',lambda x:x.update(world_size=2),True),('plan',lambda x:x['settings'].update(updates=1000),True),('schedule',lambda x:x['schedule'].update(step=0),True),('rng_dtype',lambda x:x['rng'].update(torch=x['rng']['torch'].float()),True),('numpy_size',lambda x:x['rng']['numpy'][1].pop(),True),('model_nan',lambda x:x['model'][first].fill_(float('nan')),True),('model_digest',lambda x:x.update(model_sha256='0'*64),True),('optimizer_missing',lambda x:x['optimizer']['state'].pop(oi),True),('optimizer_ledger_missing',lambda x:x['optimizer_steps'].pop(oi),True),('optimizer_negative_variance',lambda x:x['optimizer']['state'][oi]['exp_avg_sq'].fill_(-1),True),('optimizer_nan',lambda x:x['optimizer']['state'][oi]['exp_avg'].fill_(float('nan')),True),('optimizer_shape',lambda x:x['optimizer']['state'][oi].update(exp_avg=torch.zeros(1)),True),('optimizer_step',lambda x:x['optimizer']['state'][oi]['step'].fill_(999),True),('optimizer_lr',lambda x:x['optimizer']['param_groups'][0].update(lr=.9),True),('optimizer_order',lambda x:x['optimizer']['param_groups'][0]['params'].reverse(),True),('validation_missing',lambda x:x['validation_history'].clear(),True),('validation_count',lambda x:x['validation_history'][0].update(samples=1),True)]
+ for name,change,rehash in cases:reject(name,full,change,'training148-v1',train_validate,tr_reject,rehash)
+ def current(x):return x['states'][idx]
+ def poison_cache(x,key):
+  c=current(x)[key];c['kv'][0][0].add_(1);c['sha256']=cache.payload_sha(c)
+ def poison_pending_cache(x):
+  c=current(x)['pending']['proposal_cache'];c['kv'][0][0].add_(1);c['sha256']=cache.payload_sha(c)
+ cases=[('source',lambda x:x.update(source_sha256='0'*64)),('model',lambda x:x.update(model_sha256='0'*64)),('dataset',lambda x:x.update(dataset_sha256='0'*64)),('training_payload',lambda x:x.update(training_payload_sha256='0'*64)),('settings',lambda x:x['settings'].update(max_new=9)),('request_order',lambda x:x['requests'].reverse()),('extra',lambda x:x.update(extra=1)),('index',lambda x:x.update(index=-1)),('operations',lambda x:x.update(operations=x['operations']+1)),('generated_count',lambda x:x.update(generated_tokens=1)),('phase',lambda x:current(x).update(phase='done')),('stop_reason',lambda x:current(x).update(stop_reason='eos')),('prefix',lambda x:current(x)['prefix'].append(49)),('token_bool',lambda x:current(x)['output'].append(True)),('rng_dtype',lambda x:current(x).update(rng=current(x)['rng'].float())),('last_logits',lambda x:current(x)['last_logits'].add_(1)),('last_hidden',lambda x:current(x)['last_hidden'].add_(1)),('main_cache_value',lambda x:poison_cache(x,'main_cache')),('mtp_cache_value',lambda x:poison_cache(x,'mtp_cache')),('proposal_cache_value',poison_pending_cache),('pending_anchor',lambda x:current(x)['pending'].update(anchor=codec.EOS)),('pending_missing',lambda x:current(x).update(pending=None)),('pending_q',lambda x:current(x)['pending']['q'].zero_()),('pending_hidden',lambda x:current(x)['pending']['proposal_hidden'].add_(1)),('pending_rng',lambda x:current(x)['pending'].update(rng_before=torch.zeros(1,dtype=torch.uint8))),('statistics',lambda x:current(x)['stats'].update(target_decode_calls=99)),('future_started',lambda x:x['states'][-1].update(phase='verify'))]
+ import codec
+ with torch.no_grad():
+  gen_validate(pending)
+  for name,change in cases:reject(name,pending,change,'generation148-v1',gen_validate,ge_reject)
+ report={'passed':True,'training_payload_exact':full['payload_sha256'],'training_6_vs_2_plus_4':True,'metric_logs_exact':True,'training_rejections':tr_reject,'generation_rejections':ge_reject,'pending_candidates':len(pending['states'][idx]['pending']['drafts']),'model_counters':model.COUNTERS,'optimizer_updates':0,'scope':'Structural/semantic invariant validation including cache/tail/proposal replay; checksum is not authentication'};write_json(out/'results.json',report);print({'passed':True,'training_rejections':len(tr_reject),'generation_rejections':len(ge_reject),'model_counters':model.COUNTERS})
+if __name__=='__main__':main()

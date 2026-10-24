@@ -377,6 +377,8 @@ python -X utf8 labs/49-moe-mtp/verify_saved.py
 
 如果遇到错误，先逐格打印目标表：`t+r` 有没有写成 `t+r-1`；最后一格有没有绕回开头；EOS 后是否意外接了新文档；loss 的 mask 是否也被误用成所有层通用的 attention mask。然后再看共享参数是否中途清零、微批量分母是否仍是完整目标的分母。只有这些检查清楚，训练 loss 的变化才有可解释的含义。
 
+[Hy3专题](/zh-cn/models/hunyuan-hy3)区分单层辅助预测与多个推测步；[Lab148](/zh-cn/labs/rule-drafts#model-contract)给出完整小模型、消费位置与共享梯度检查。
+
 ## 练习
 
 ### 1. 共有多少个未来目标

@@ -1,0 +1,24 @@
+### Result
+{"passed":true,"kind":"paper","url":"http://127.0.0.1:4209/llm-from-zero/zh-cn/papers/hunyuan-hy3","headings":8,"answers":[1,2,3,4,5,6],"formulas":1,"layouts":[{"width":320,"dark":false,"client":320,"scroll":320,"over":[]},{"width":390,"dark":false,"client":390,"scroll":390,"over":[]},{"width":768,"dark":false,"client":768,"scroll":768,"over":[]},{"width":1365,"dark":false,"client":1365,"scroll":1365,"over":[]},{"width":320,"dark":true,"client":320,"scroll":320,"over":[]},{"width":390,"dark":true,"client":390,"scroll":390,"over":[]},{"width":768,"dark":true,"client":768,"scroll":768,"over":[]},{"width":1365,"dark":true,"client":1365,"scroll":1365,"over":[]}],"screenshots":["output/playwright/hunyuan-hy3-formal/paper-rules-wide-v1.png","output/playwright/hunyuan-hy3-formal/paper-draft-wide-v1.png","output/playwright/hunyuan-hy3-formal/paper-rules-top-390-v1.png","output/playwright/hunyuan-hy3-formal/paper-rules-results-390-v1.png","output/playwright/hunyuan-hy3-formal/paper-draft-top-390-v1.png","output/playwright/hunyuan-hy3-formal/paper-draft-results-390-v1.png"],"errors":[]}
+### Ran Playwright code
+```js
+await (async page => {
+ const kind=page.url().includes('/models/')?'model':page.url().includes('/papers/')?'paper':'lab',screenshots=[],layouts=[],answers=[]
+ await page.locator('[data-rule-revision]').waitFor();await page.locator('[data-draft-verification]').waitFor()
+ const details=page.locator('.vp-doc details:not(.branch-lab details)');if(await page.locator('.vp-doc h2').count()!==8||await details.count()!==6||await page.locator('.katex-error').count())throw Error('Article structure')
+ const formulas=await page.locator('.vp-doc .katex-display').count();if(formulas!==({model:4,paper:1,lab:3}[kind]))throw Error('Formulas')
+ for(let i=0;i<6;i++){const el=details.nth(i);await el.locator('summary').click();if(await el.getAttribute('open')===null||(await el.innerText()).length<30)throw Error('Answer');answers.push(i+1);await el.locator('summary').click()}
+ const draft=page.locator('[data-draft-verification]');await draft.getByRole('button',{name:'重看第一份拒绝',exact:true}).click();await draft.locator('[data-action="advance"]').click();await draft.locator('[data-action="advance"]').click()
+ for(const dark of [false,true])for(const width of [320,390,768,1365]){
+  await page.setViewportSize({width,height:1000});await page.emulateMedia({colorScheme:dark?'dark':'light',reducedMotion:'reduce'});await page.waitForFunction(d=>document.documentElement.classList.contains('dark')===d,dark)
+  const row=await page.evaluate(()=>{const over=[];for(const root of document.querySelectorAll('[data-rule-revision],[data-draft-verification]')){const r=root.getBoundingClientRect();for(const e of root.querySelectorAll('p,li,label,button,strong,small')){const b=e.getBoundingClientRect();if(b.width&&(b.left<r.left-1||b.right>r.right+1))over.push({text:e.textContent.slice(0,50),left:b.left,right:b.right,rootLeft:r.left,rootRight:r.right})}}return {width:innerWidth,dark:document.documentElement.classList.contains('dark'),client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,over}})
+  if(row.scroll>row.client+1||row.over.length)throw Error('Overflow '+JSON.stringify(row));layouts.push(row)
+ }
+ await page.setViewportSize({width:1365,height:1600});await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});await page.waitForFunction(()=>!document.documentElement.classList.contains('dark'))
+ for(const [name,selector]of [['rules','[data-rule-revision]'],['draft','[data-draft-verification]']]){await page.locator(selector).evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-100));await page.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));const file='output/playwright/hunyuan-hy3-formal/'+kind+'-'+name+'-wide-v1.png';await page.screenshot({path:file,animations:'disabled',timeout:15000});screenshots.push(file)}
+ const width=kind==='paper'?390:320;await page.setViewportSize({width,height:844});await page.emulateMedia({colorScheme:kind==='model'?'light':'dark',reducedMotion:'reduce'})
+ for(const [name,selector]of [['rules-top','[data-rule-revision]'],['rules-results','[data-rule-revision] .rule-result'],['draft-top','[data-draft-verification]'],['draft-results','[data-draft-verification] .draft-verdict']]){await page.locator(selector).evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-135));await page.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));const file='output/playwright/hunyuan-hy3-formal/'+kind+'-'+name+'-'+width+'-v1.png';await page.screenshot({path:file,animations:'disabled',timeout:15000});screenshots.push(file)}
+ await page.setViewportSize({width:1365,height:1000});await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});return {passed:true,kind,url:page.url(),headings:8,answers,formulas,layouts,screenshots,errors:page.__hunyuanAudit.errors}
+}
+)(page);
+```

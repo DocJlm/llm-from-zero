@@ -83,4 +83,6 @@ outline: false
 
 [Lab147](/zh-cn/labs/state-budget)用两账本、三模式和原创混合模型，检查完整缓存、训练生成恢复与独立失败评分。
 
+[Lab148](/zh-cn/labs/rule-drafts)用规则撤销与三模式证书，检查主/单/双候选、完整训练状态与待核草稿恢复。
+
 <ContentDirectory kind="lab" />

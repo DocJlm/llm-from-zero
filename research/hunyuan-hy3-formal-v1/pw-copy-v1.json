@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "copies": [
+    {
+      "index": 0,
+      "length": 148,
+      "text": "python build-data.py --out my-data\r\npython check-data.py --data my-data --out my-data-check\r\npython check-protocol.py --data my-data --out my-protocol"
+    },
+    {
+      "index": 1,
+      "length": 141,
+      "text": "python check-model.py --data my-data --out my-model-check\r\npython check-targets.py --out my-target-check\r\npython estimate.py --out my-estimates"
+    },
+    {
+      "index": 2,
+      "length": 415,
+      "text": "python train.py --data my-data --out my-full --updates 6 --batch-questions 2 --validate-every 3 --validation-questions 2\r\npython train.py --data my-data --out my-paused --updates 6 --batch-questions 2 --validate-every 3 --validation-questions 2 --stop-after 2\r\npython train.py --data my-data --out my-resumed --updates 6 --batch-questions 2 --validate-every 3 --validation-questions 2 --resume my-paused/checkpoint.pt"
+    },
+    {
+      "index": 3,
+      "length": 469,
+      "text": "python generate.py --data my-data --checkpoint my-full/checkpoint.pt --out my-random --limit 1 --max-new 8 --depth 2 --temperature 0.9\r\npython generate.py --data my-data --checkpoint my-full/checkpoint.pt --out my-pending --limit 1 --max-new 8 --depth 2 --temperature 0.9 --pause-on-pending-after 8\r\npython generate.py --data my-data --checkpoint my-full/checkpoint.pt --out my-continued --limit 1 --max-new 8 --depth 2 --temperature 0.9 --resume my-pending/generation.pt"
+    },
+    {
+      "index": 4,
+      "length": 446,
+      "text": "python generate.py --data my-data --checkpoint my-full/checkpoint.pt --out my-base --limit 6 --max-new 256 --depth 0\r\npython generate.py --data my-data --checkpoint my-full/checkpoint.pt --out my-single --limit 6 --max-new 256 --depth 1\r\npython generate.py --data my-data --checkpoint my-full/checkpoint.pt --out my-double --limit 6 --max-new 256 --depth 2\r\npython evaluate.py --data my-data --samples my-double/samples.json --out my-score --limit 6"
+    }
+  ]
+}

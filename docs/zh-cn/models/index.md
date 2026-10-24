@@ -67,4 +67,6 @@ outline: false
 
 [TurboS](/zh-cn/models/hunyuan-turbos)把混合状态与自主预算分开检查；[T1](/zh-cn/models/hunyuan-t1)继续核底座变化、后训练分母与历史服务条件。
 
+[Hy3规则与草稿](/zh-cn/models/hunyuan-hy3)继续核固定尺寸、两版协议和单层MTP，区分公开进步、实现合同与未知训练细节。
+
 <ContentDirectory kind="model" />

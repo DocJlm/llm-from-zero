@@ -6622,6 +6622,78 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/131-glm5-async-credit/README.md"
   },
   {
+    "id": "model-hunyuan-hy3",
+    "title": "Hy3：尺寸没有变，回答怎样变得更可靠",
+    "description": "从295B形状、版本协议和单层MTP，理解公开能力变化与实现边界。",
+    "kind": "model",
+    "part": "稀疏专家与长上下文",
+    "order": 145,
+    "sourceChecked": "2026-10-24",
+    "prerequisites": [
+      {
+        "id": "course-multi-token-prediction",
+        "title": "不只学下一个词：多 token 预测的标签与共享梯度",
+        "link": "/zh-cn/course/09-modern-architectures/multi-token-prediction"
+      },
+      {
+        "id": "course-inference-speculative-decoding",
+        "title": "先让便宜模型猜几步，大模型怎样确认",
+        "link": "/zh-cn/course/13-inference-deployment/speculative-decoding"
+      }
+    ],
+    "related": [
+      "paper-hunyuan-hy3",
+      "lab-rule-drafts",
+      "model-hunyuan-turbos",
+      "lab-state-budget"
+    ],
+    "sources": [
+      {
+        "title": "Hy3 preview固定模型说明",
+        "url": "https://github.com/Tencent-Hunyuan/Hy3-preview/tree/38ac237dc0bf4329f054d09054aaf22fdaf6f553",
+        "version": "预览指令与Base分开；复用已有正文和实际分词/模板检查"
+      },
+      {
+        "title": "Hy3正式固定说明与训练指南",
+        "url": "https://github.com/Tencent-Hunyuan/Hy3/tree/b20268970234437e73665fdce202e574eda598f5",
+        "version": "模型卡、附录和采用微调/RL指南；不声称完整生产训练公开"
+      },
+      {
+        "title": "Hy3配置与词表模板",
+        "url": "https://huggingface.co/tencent/Hy3/tree/a960ebc3da325ba167f069f76c41eb62c9280d22",
+        "version": "固定BF16发布物；不混同预览、Base和FP8变体"
+      },
+      {
+        "title": "Hy3 preview发布原文",
+        "url": "https://hy.tencent.com/research/hy3-preview",
+        "version": "2026-04-23展示日期；正文与采用图已读，演示视频不计验证"
+      },
+      {
+        "title": "Hy3正式发布原文",
+        "url": "https://hy.tencent.com/research/hy3",
+        "version": "2026-07-06展示日期；正文、评测图与中英口径差异"
+      },
+      {
+        "title": "Transformers固定Hy3实现",
+        "url": "https://github.com/huggingface/transformers/blob/3e80155a968c1080f11b2710e8b31741ac5ab0ed/src/transformers/models/hy_v3/modeling_hy_v3.py",
+        "version": "5.6.0只执行主模型，明确不执行MTP"
+      },
+      {
+        "title": "vLLM固定单层MTP实现",
+        "url": "https://github.com/vllm-project/vllm/blob/1a1540480dd202a14067cac3eb5c2449f6fd38ef/vllm/model_executor/models/hy_v3_mtp.py",
+        "version": "采用源码与有界合同，不是GPU服务验收"
+      }
+    ],
+    "family": "Hunyuan",
+    "versions": [
+      "Hy3-preview 2026-04",
+      "Hy3 2026-07"
+    ],
+    "navTitle": "混元Hy3规则与草稿",
+    "slug": "models/hunyuan-hy3",
+    "link": "/zh-cn/models/hunyuan-hy3"
+  },
+  {
     "id": "paper-maxproof",
     "title": "MaxProof：候选池里有更好的证明，为什么还是选错了",
     "description": "把生成、验证、修补与选择拆开，检查分数背后的证据和额外计算。",
@@ -6961,6 +7033,74 @@
     "slug": "labs/sao-credit",
     "link": "/zh-cn/labs/sao-credit",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/134-sao-credit/README.md"
+  },
+  {
+    "id": "paper-hunyuan-hy3",
+    "title": "带读Hy3发布材料：同一行分数，先问它怎样得到",
+    "description": "对齐发布文章、配置、模板、评测分母与训练入口，保留公开证据的未知。",
+    "kind": "paper",
+    "part": "架构与系统",
+    "order": 149,
+    "sourceChecked": "2026-10-24",
+    "prerequisites": [
+      {
+        "id": "course-multi-token-prediction",
+        "title": "不只学下一个词：多 token 预测的标签与共享梯度",
+        "link": "/zh-cn/course/09-modern-architectures/multi-token-prediction"
+      },
+      {
+        "id": "course-inference-speculative-decoding",
+        "title": "先让便宜模型猜几步，大模型怎样确认",
+        "link": "/zh-cn/course/13-inference-deployment/speculative-decoding"
+      }
+    ],
+    "related": [
+      "model-hunyuan-hy3",
+      "lab-rule-drafts",
+      "model-hunyuan-turbos",
+      "lab-state-budget"
+    ],
+    "sources": [
+      {
+        "title": "Hy3 preview固定模型说明",
+        "url": "https://github.com/Tencent-Hunyuan/Hy3-preview/tree/38ac237dc0bf4329f054d09054aaf22fdaf6f553",
+        "version": "预览指令与Base分开；复用已有正文和实际分词/模板检查"
+      },
+      {
+        "title": "Hy3正式固定说明与训练指南",
+        "url": "https://github.com/Tencent-Hunyuan/Hy3/tree/b20268970234437e73665fdce202e574eda598f5",
+        "version": "模型卡、附录和采用微调/RL指南；不声称完整生产训练公开"
+      },
+      {
+        "title": "Hy3配置与词表模板",
+        "url": "https://huggingface.co/tencent/Hy3/tree/a960ebc3da325ba167f069f76c41eb62c9280d22",
+        "version": "固定BF16发布物；不混同预览、Base和FP8变体"
+      },
+      {
+        "title": "Hy3 preview发布原文",
+        "url": "https://hy.tencent.com/research/hy3-preview",
+        "version": "2026-04-23展示日期；正文与采用图已读，演示视频不计验证"
+      },
+      {
+        "title": "Hy3正式发布原文",
+        "url": "https://hy.tencent.com/research/hy3",
+        "version": "2026-07-06展示日期；正文、评测图与中英口径差异"
+      },
+      {
+        "title": "Transformers固定Hy3实现",
+        "url": "https://github.com/huggingface/transformers/blob/3e80155a968c1080f11b2710e8b31741ac5ab0ed/src/transformers/models/hy_v3/modeling_hy_v3.py",
+        "version": "5.6.0只执行主模型，明确不执行MTP"
+      },
+      {
+        "title": "vLLM固定单层MTP实现",
+        "url": "https://github.com/vllm-project/vllm/blob/1a1540480dd202a14067cac3eb5c2449f6fd38ef/vllm/model_executor/models/hy_v3_mtp.py",
+        "version": "采用源码与有界合同，不是GPU服务验收"
+      }
+    ],
+    "originalTitle": "Hy3 preview and Hy3 release materials",
+    "originalUrl": "https://hy.tencent.com/research/hy3",
+    "slug": "papers/hunyuan-hy3",
+    "link": "/zh-cn/papers/hunyuan-hy3"
   },
   {
     "id": "lab-mhc-mixing",
@@ -7688,6 +7828,80 @@
     "slug": "labs/state-budget",
     "link": "/zh-cn/labs/state-budget",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/147-state-budget/README.md"
+  },
+  {
+    "id": "lab-rule-drafts",
+    "title": "Lab148：规则改了，草稿怎样验证",
+    "description": "用原创规则撤销与证书任务，验证MTP、目标核验、待核恢复和独立失败评分。",
+    "kind": "lab",
+    "part": "开放模型与研究实验",
+    "order": 162,
+    "sourceChecked": "2026-10-24",
+    "prerequisites": [
+      {
+        "id": "course-multi-token-prediction",
+        "title": "不只学下一个词：多 token 预测的标签与共享梯度",
+        "link": "/zh-cn/course/09-modern-architectures/multi-token-prediction"
+      },
+      {
+        "id": "course-inference-speculative-decoding",
+        "title": "先让便宜模型猜几步，大模型怎样确认",
+        "link": "/zh-cn/course/13-inference-deployment/speculative-decoding"
+      }
+    ],
+    "related": [
+      "model-hunyuan-hy3",
+      "paper-hunyuan-hy3",
+      "model-hunyuan-turbos",
+      "lab-state-budget"
+    ],
+    "sources": [
+      {
+        "title": "Hy3 preview固定模型说明",
+        "url": "https://github.com/Tencent-Hunyuan/Hy3-preview/tree/38ac237dc0bf4329f054d09054aaf22fdaf6f553",
+        "version": "预览指令与Base分开；复用已有正文和实际分词/模板检查"
+      },
+      {
+        "title": "Hy3正式固定说明与训练指南",
+        "url": "https://github.com/Tencent-Hunyuan/Hy3/tree/b20268970234437e73665fdce202e574eda598f5",
+        "version": "模型卡、附录和采用微调/RL指南；不声称完整生产训练公开"
+      },
+      {
+        "title": "Hy3配置与词表模板",
+        "url": "https://huggingface.co/tencent/Hy3/tree/a960ebc3da325ba167f069f76c41eb62c9280d22",
+        "version": "固定BF16发布物；不混同预览、Base和FP8变体"
+      },
+      {
+        "title": "Hy3 preview发布原文",
+        "url": "https://hy.tencent.com/research/hy3-preview",
+        "version": "2026-04-23展示日期；正文与采用图已读，演示视频不计验证"
+      },
+      {
+        "title": "Hy3正式发布原文",
+        "url": "https://hy.tencent.com/research/hy3",
+        "version": "2026-07-06展示日期；正文、评测图与中英口径差异"
+      },
+      {
+        "title": "Transformers固定Hy3实现",
+        "url": "https://github.com/huggingface/transformers/blob/3e80155a968c1080f11b2710e8b31741ac5ab0ed/src/transformers/models/hy_v3/modeling_hy_v3.py",
+        "version": "5.6.0只执行主模型，明确不执行MTP"
+      },
+      {
+        "title": "vLLM固定单层MTP实现",
+        "url": "https://github.com/vllm-project/vllm/blob/1a1540480dd202a14067cac3eb5c2449f6fd38ef/vllm/model_executor/models/hy_v3_mtp.py",
+        "version": "采用源码与有界合同，不是GPU服务验收"
+      }
+    ],
+    "code": "labs/148-rule-drafts/README.md",
+    "hardware": "标准库CPU；PyTorch CPU单进程参考；单至8GPU完整扩展设计",
+    "goals": [
+      "按语义世界划分并独立核规则撤销与证书",
+      "区分单层MTP与候选数，核完整目标验证和回退",
+      "保存待核候选与随机状态，保留评分失败分母"
+    ],
+    "slug": "labs/rule-drafts",
+    "link": "/zh-cn/labs/rule-drafts",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/148-rule-drafts/README.md"
   },
   {
     "id": "course-files-paths-terminal",
