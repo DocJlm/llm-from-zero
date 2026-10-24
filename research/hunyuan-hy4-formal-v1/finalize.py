@@ -11,9 +11,10 @@ if parent!=original_parent:
  assert subprocess.check_output(['git','log','-1','--format=%s'],cwd=R,text=True).strip()=='Back up Hy4 pages and interactions before final browser acceptance'
 for name in ['reference-v1','interaction-unit-v1','full-tests-v1','build-v1','build-v2','content-v2','content-v3','catalog-v1','integrate-v1','preservation-v1','http-v1','archive-v1']:assert read(D/(name+'.status.json'))['exit_code']==0,name
 assert read(D/'content-v1.status.json')['exit_code']==1
-names=['content-check-v3','preservation-check','http-check-v1','pw-interactions-v1','pw-model-visual-v2','pw-paper-visual-v2','pw-lab-visual-v2','pw-accessibility-v1','pw-links-v1','pw-copy-v1','pw-reading-v1','pw-search-v1','pw-download-v1','pw-final-v1','pw-progress-v1','archive-check','preview-shutdown']
+names=['content-check-v3','preservation-check','http-check-v1','pw-interactions-v1','pw-model-visual-v2','pw-paper-visual-v2','pw-lab-visual-v2','pw-accessibility-v1','pw-links-v1','pw-copy-v1','pw-reading-v1','pw-search-v1','pw-download-v1','pw-final-v1','pw-progress-v1','pw-mobile-navigation-v2','pw-math-v1','archive-check','preview-shutdown']
 checks={n:read(D/(n+'.json')) for n in names}
 for n,x in checks.items():assert x['passed'],n
+assert len(checks['pw-math-v1']['rows'])==13 and sum(row['clipped'] and row['moved'] for row in checks['pw-math-v1']['rows'])==11
 assert "Browser 'hunyuanhy4formal' closed" in (D/'pw-close.log').read_text(encoding='utf8');assert 'exit_code' in read(D/'preview-status-v2.json');assert '# tests 360' in (D/'full-tests-v1.log').read_text(encoding='utf8') and '# fail 0' in (D/'full-tests-v1.log').read_text(encoding='utf8')
 audit=checks['pw-final-v1']['audit'];assert not audit['errors'] and not audit['console'],audit;assert all(x['failure']['errorText']=='net::ERR_ABORTED' and x['url'].endswith('/index-reuse-v1.zip') for x in audit['failedRequests']),audit
 c=checks['content-check-v3'];assert c['content']==333 and c['strict_display_formulas']==13;interaction=checks['pw-interactions-v1'];assert interaction['paths']==96 and interaction['layer_results']==576 and interaction['streams']==54 and interaction['stream_rows']==216 and interaction['reset']
@@ -25,7 +26,7 @@ put(R/'research/manifests/hunyuan-hy4-formal-v1.json',{'date':'2026-10-24','pare
 a=checks['archive-check'];http=checks['http-check-v1'];ranks=[q['rank'] for q in search['queries']]
 report=f'''# Hy4模型、发布带读与Lab149三正式页
 
-2026-10-24，父{parent}，Goal active。上一轮Lab149完整CPU流程及私有推送属于实质进展；本轮把三正式页、两交互和完整下载接入原VitePress/Vue站点，并完成本地验收。正式333内容+7导航（180课程、42模型、50带读、60实验、1资源）；混元全家族、其余既定范围和整书公开尚未完成。
+2026-10-24，父{parent}，Goal active。此前Lab149完整CPU流程已验收，上一轮已把Hy4三页、两交互与完整下载作为待验收草稿私有备份，属于实质进展。本轮接续同一构建进程完成最终页面验收。正式333内容+7导航（180课程、42模型、50带读、60实验、1资源）；混元全家族、其余既定范围和整书公开尚未完成。
 
 ## 正文与来源范围
 
@@ -52,6 +53,8 @@ Hy4FourStreamsLab保留四路标量，54组原值/pre偏置/post偏置/scale配�
 读者审阅再去掉实验页的制作计划段和“本批”措辞，说明改为读者的归档和复现操作；模型页不再提废弃的旧softmax方案。before-reader-review保留原文；实验源码、完整包和交互计算不变，最终构建与content-v3核修订正文。
 
 24种明暗/320、390、768、1365布局及6种22px大字号布局通过；18题展开、13公式、四搜索排名{ranks}并实际进入已提交词元恢复章节、6次三页互链和4代码块剪贴板一致。三篇收藏在我的阅读中出现，刷新回到原位置，进度与章节非零且刷新保持，键盘回顶通过。
+
+补核4500像素处的48%/56%/27%进度和章节刷新保持。检查助手在首次执行前允许已有“回顶后0进度”，并等待原组件80ms恢复与180ms保存定时器共300ms，再开始非零位置检查；没有修改阅读组件。移动顶部菜单→实验目录→Lab149和当前侧栏项目实际可达。首次移动助手因“实验手册”同时存在于顶栏/侧栏而strict locator失败，保留v1日志；v2只将定位收窄到实际观察到的VPNavScreen，成功后继续侧栏检查。13公式在320px逐一检查，11条较长公式能在各自区域内实际横向滚动，另外2条直接装入；未以页面不溢出代替公式可读性。
 
 129个本地资源全部HTTP及SHA一致；{http['new_page_link_checks']}条页面链接、{http['unique_HTTP_paths']}个唯一路径和片段核对。实际浏览器下载1886770字节/119成员ZIP，与原包和公开资源目录副本同字节及逐成员SHA一致。保存{a['PNG_retained']}PNG，实际查看{a['PNG_actually_viewed']}张，清单与观察见visual-review.json，不把生成数写成实看数。页面错误/console警告错误均0；ZIP下载产生的导航中止单列。
 

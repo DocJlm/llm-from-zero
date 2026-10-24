@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "copies": [
+    {
+      "index": 0,
+      "length": 68,
+      "text": "E02: U.P1 -> U.T3\r\nE11: U.T3 -> U.C0\r\nE19: U.C0 -> BLUE\r\nASK color U.P1"
+    },
+    {
+      "index": 1,
+      "length": 313,
+      "text": "python build-data.py --out data-rebuilt\r\npython check-data.py --data data-rebuilt --out checks-data\r\npython check-protocol.py --data data-rebuilt --out checks-protocol\r\npython check-model.py --out checks-model\r\npython check-targets.py --data data-rebuilt --out checks-targets\r\npython estimate.py --out checks-estimates"
+    },
+    {
+      "index": 2,
+      "length": 61,
+      "text": "python verify-workflow.py --data data-v1 --out workflow-check"
+    },
+    {
+      "index": 3,
+      "length": 340,
+      "text": "python train.py --data data-v1 --out train-six-rebuilt --updates 6 --warmup 2 --batch-questions 2 --validate-every 3 --validation-questions 2\r\npython generate.py --data data-v1 --checkpoint train-six-rebuilt/checkpoint.pt --out generated-rebuilt --max-tokens 128\r\npython evaluate.py --data data-v1 --run generated-rebuilt --out scored-rebuilt"
+    }
+  ]
+}

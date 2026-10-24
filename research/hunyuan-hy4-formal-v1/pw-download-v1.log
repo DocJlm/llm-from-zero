@@ -1,0 +1,12 @@
+### Result
+{"passed":true,"filename":"index-reuse-v1.zip","path":"output/playwright/hunyuan-hy4-formal/index-reuse-download-v1.zip","url":"http://127.0.0.1:4210/llm-from-zero/labs/149-index-reuse/index-reuse-v1.zip"}
+### Ran Playwright code
+```js
+await (async page => {
+ const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'下载完整Lab149实验包',exact:true}).click()]);const saved='output/playwright/hunyuan-hy4-formal/index-reuse-download-v1.zip';await download.saveAs(saved);const error=await download.failure();if(error)throw Error(error);return {passed:true,filename:download.suggestedFilename(),path:saved,url:download.url()}
+}
+)(page);
+```
+### Events
+- Downloading file index-reuse-v1.zip ...
+- Downloaded file index-reuse-v1.zip to ".playwright-cli\index-reuse-v1.zip"

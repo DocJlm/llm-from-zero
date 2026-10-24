@@ -1,0 +1,12 @@
+### Result
+{"passed":true,"menu_to_directory":true,"directory_to_lab":true,"current_lab_in_sidebar":true,"url":"http://127.0.0.1:4210/llm-from-zero/zh-cn/labs/index-reuse","screenshots":["output/playwright/hunyuan-hy4-formal/mobile-directory-v2.png","output/playwright/hunyuan-hy4-formal/mobile-sidebar-v2.png"]}
+### Ran Playwright code
+```js
+await (async page=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('http://127.0.0.1:4210/llm-from-zero/zh-cn/models/hunyuan-hy4');await page.locator('[data-hy4-index]').waitFor();await page.getByRole('button',{name:'mobile navigation',exact:true}).click();await page.locator('#VPNavScreen').getByRole('link',{name:'实验手册',exact:true}).click();await page.waitForFunction(()=>location.pathname.endsWith('/zh-cn/labs/'));const link=page.locator('.vp-doc a[href="/llm-from-zero/zh-cn/labs/index-reuse"]').first();await link.scrollIntoViewIfNeeded();const screenshots=['output/playwright/hunyuan-hy4-formal/mobile-directory-v2.png'];await page.screenshot({path:screenshots[0],animations:'disabled'});await link.click();await page.waitForFunction(()=>location.pathname.endsWith('/zh-cn/labs/index-reuse'));await page.locator('[data-hy4-index]').waitFor();await page.getByRole('button',{name:'目录',exact:true}).click();const sidebar=page.getByRole('navigation',{name:'Sidebar Navigation'}),active=sidebar.locator('a[href="/llm-from-zero/zh-cn/labs/index-reuse"]');await active.scrollIntoViewIfNeeded();if(!await active.isVisible())throw Error('Active lab absent from mobile sidebar');screenshots.push('output/playwright/hunyuan-hy4-formal/mobile-sidebar-v2.png');await page.screenshot({path:screenshots[1],animations:'disabled'});await page.keyboard.press('Escape');return {passed:true,menu_to_directory:true,directory_to_lab:true,current_lab_in_sidebar:true,url:page.url(),screenshots}
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4210/llm-from-zero/zh-cn/labs/index-reuse
+- Page Title: Lab149：跨册档案里，选过的位置还能接着用吗 | 零基础入门大模型

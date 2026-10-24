@@ -1,0 +1,16 @@
+### Result
+{"passed":true,"checks":[{"from":"models/hunyuan-hy4","to":"papers/hunyuan-hy4"},{"from":"models/hunyuan-hy4","to":"labs/index-reuse"},{"from":"papers/hunyuan-hy4","to":"models/hunyuan-hy4"},{"from":"papers/hunyuan-hy4","to":"labs/index-reuse"},{"from":"labs/index-reuse","to":"models/hunyuan-hy4"},{"from":"labs/index-reuse","to":"papers/hunyuan-hy4"}]}
+### Ran Playwright code
+```js
+await (async page => {
+ const base='http://127.0.0.1:4210/llm-from-zero/zh-cn/',checks=[]
+ for(const from of ['models/hunyuan-hy4','papers/hunyuan-hy4','labs/index-reuse']){
+  await page.goto(base+from);await page.locator('[data-hy4-index]').waitFor()
+  for(const to of ['models/hunyuan-hy4','papers/hunyuan-hy4','labs/index-reuse'].filter(x=>x!==from)){
+   const link=page.locator('.vp-doc a[href="/llm-from-zero/zh-cn/'+to+'"]').first();await link.click();await page.waitForFunction(p=>location.pathname.endsWith(p),'/'+to);await page.locator('[data-hy4-streams]').waitFor();checks.push({from,to});await page.goto(base+from);await page.locator('[data-hy4-index]').waitFor()
+  }
+ }
+ return {passed:true,checks}
+}
+)(page);
+```
