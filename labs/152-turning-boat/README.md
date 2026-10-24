@@ -4,9 +4,13 @@
 
 本实验比较文字组、每步替换首帧的replace组、额外通道输入首图的concat组。三组共用74256参数的原创小模型；text有意缺少图像信息，不能把组间差异全部归因于网络结构。[完整设计](training-design.md)给出数据、训练、恢复、评分与CPU至8GPU方案，[来源](SOURCES.md)说明与混元视频机制的联系。
 
-## 当前可运行到哪里
+## 当前已经跑通的范围
 
-当前为data-v1/model-v1设计与核心阶段。已经生成并检查数据，验证网络的信息路径、梯度和评分规则。**优化器更新为0；没有学习模型生成的视频或质量成绩。** 训练、选点、生成恢复和最终文件评分入口由下一runtime批次接入。plan-v1.json中的9个完整作业与短程诊断均为not_started，成绩为null。
+采用data-v1/model-v1和当前runtime源码。三组都完成真实6步训练，连续6与2+4恢复的完整状态逐项一致，每组比较179个张量叶子。三组各用correct/mirror条件生成8条请求，共48条主要模型输出，再从实际PNG和原始浮点文件评分。
+
+**48条的协议和复制首帧均通过；外观、背景、转弯顺序、路径和严格成功数均为0。** 这说明当前短程程序流程可核对，不能说明已经学会转弯。完整2000步×三种子与GPU矩阵仍是设计。plan-v1.json保留最初设计状态；实际采用版本和检查范围见runtime-adopted-v1.json。
+
+生成恢复覆盖三组×两条件的30个暂停点：0、1、7步，首请求提交后，以及下一请求刚开始。每个暂停先恢复到两个完整请求，另有6次从自动请求边界检查点恢复到全部8条。恢复要核全部数值状态、随机源、游标和文件绑定；`.pt`的封装根目录名可能因路径含非ASCII字符而改变，因此各文件分别验证自身摘要，再比较加载后的张量。所有实际文件摘要保留，不把归一化比较摘要冒充文件摘要。
 
 | 项目 | 已保存的实际结果 |
 | --- | --- |
@@ -18,7 +22,11 @@
 | 评分校准 | 46检查；2048规则视频全部通过，2048静止复制全部在严格成功上失败 |
 | 完整设计核对 | 25检查；独立逐层参数公式与预算核对 |
 
+新增运行验收还有23项读取边界检查、20项训练检查及40个坏训练状态、42个坏生成状态及7个实际文件变更、26个文件评分反例。生成器实际读取日志没有测试答案路径。恢复重放是同一批请求的检查，不增加质量样本数。
+
 模型检查中的大部分调用使用缩小的测试形状，另有一次完整13×32×32形状；它们都使用新初始化权重。包外导入验证如有额外调用，另计于研究验收记录，不冒充新的训练样本。
+
+上表的“模型39检查/0更新”是此前核心检查的历史范围。新增训练全部使用完整13×32×32模型；本地连续与恢复对照合计36次优化更新、144次反向，最长连续训练仍只有6步。各CLI报告的physical_counters记录本次进程执行量，logical_counters记录已恢复的累计状态，不能混加。
 
 ## 数据和答案分开存放
 
@@ -59,3 +67,41 @@ build-data最后才写manifest.json；进程未结束、manifest未出现时不�
 RGB MAE只统计未来12帧。location_mae_valid_only是有效未来帧的平均二维L1距离，即平均(|Δx|+|Δy|)，没有除以2；无法定位时保持null，同时报告有效帧数。严格成功必须所有项成立，坏输出保留在请求分母内。首帧由导出协议复制，不能算模型成功重建。
 
 完整计划为3组×3种子各2000更新、有效batch8；验证step0及每250步，用完整val256选点，再对test256做correct/mirror配对评分，共4608段。短程6步与2+4恢复仅检查流程，不替代完整学习。estimate.py给参数和张量的理论字节数，未给出实测峰值显存、速度或费用。
+
+## 运行训练、生成和恢复
+
+先在新目录重建完整的诊断流程：
+
+```powershell
+python -B -X utf8 verify-workflow.py --data data-v1 --out workflow-new
+```
+
+它会运行三组连续与中断训练、48条主要生成、独立评分、恢复边界与坏文件检查。默认发布/备份包不带`.pt`文件；这条命令会重新产生自己的模型、优化器和原始浮点张量。包中旧PNG和JSON是历史运行证据，不能在缺少其原始张量时假装已重新完成文件评分。
+
+单独观察concat组的2+4恢复：
+
+```powershell
+python -B -X utf8 train.py --data data-v1 --arm concat --mode diagnostic --stop-after 2 --out paused-new
+python -B -X utf8 train.py --data data-v1 --arm concat --mode diagnostic --resume paused-new/checkpoint.pt --out resumed-new
+python -B -X utf8 generate.py --data data-v1 --checkpoint resumed-new/checkpoint.pt --selection diagnostic --condition correct --stop-after 7 --out partial-video-new
+python -B -X utf8 generate.py --data data-v1 --checkpoint resumed-new/checkpoint.pt --selection diagnostic --condition correct --resume partial-video-new/state.pt --out video-new
+python -B -X utf8 evaluate.py --data data-v1 --predictions video-new --arm concat --selection diagnostic --condition correct --out score-new
+```
+
+stop-after是累计更新数或累计去噪步数，恢复时不能倒退。生成在每条请求提交后自动保存checkpoints/step-*.pt；显式停止还能保存请求内部状态。`--pause-boundary before_next`可停在提交后、下一请求初始化前。自动检查点位于checkpoints子目录时，CLI会定位它上一级的输出文件；若自行搬移检查点，可用`--resume-root`明确提供已提交文件所在目录。
+
+恢复必须使用相同arm、种子、模式、线程数、数据和源码身份。读取日志约束本实验采用的Python路径，不是操作系统级沙箱。原始数值和PNG的转换、文件缺失、错误摘要与被更换的源图/条件图都会核对。
+
+![六组真实短程输出与单独标记的规则参照](runtime-results/gallery-v1/contact.png)
+
+这张图只展示同一条请求的0、1、4、8、12帧。首帧由程序复制；后续噪声是当前真实模型输出。最后一行是单独标出的规则参照。文字组两条件的输出逐字节一致；replace和concat的浮点输出会随条件改变，但六组的严格成功数仍都是0/8。
+
+需要按完整设计做学习实验时，把训练模式改为full，并使用默认全量生成/评分选择。例如：
+
+```powershell
+python -B -X utf8 train.py --data data-v1 --arm concat --mode full --seed 152 --out full-learning-new
+python -B -X utf8 generate.py --data data-v1 --checkpoint full-learning-new/checkpoint.pt --condition correct --out full-video-new
+python -B -X utf8 evaluate.py --data data-v1 --predictions full-video-new --arm concat --condition correct --seed 152 --out full-score-new
+```
+
+这只是九个完整作业中的一个条件入口。完整比较还需三组、三种子及配对mirror输出；当前没有这些完整学习成绩。4608条视频仅未封装的FP32原始张量就有4608×159744=736100352字节，另有59904个PNG和请求边界检查点；这属于数据量计算，不是磁盘总量或运行速度实测。

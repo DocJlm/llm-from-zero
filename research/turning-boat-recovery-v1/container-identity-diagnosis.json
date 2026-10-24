@@ -1,0 +1,89 @@
+{
+  "production_change_required": false,
+  "checker_change_required": true,
+  "first_failed_runs_retained": 3,
+  "cases": [
+    {
+      "arm": "text",
+      "expected_runtime_result": "valid numerical recovery and identical PNGs",
+      "failed_checker_assumption": "all raw .pt container digests must be identical across relative ASCII and absolute Unicode output paths",
+      "raw_records": [
+        {
+          "id": "b152-18d0b0d83b6e60316cd1",
+          "first_container_sha256": "910c7294afbfa768b07bf903e5c1aa4470620fb5bfeb214d848aac6300b4fe73",
+          "second_container_sha256": "c2e25d5c16d90b12d5a3c40d36501fb85cf299b7f905056a55f0eb0d7ca88701",
+          "first_archive_root": "archive",
+          "second_archive_root": ".b152-18d0b0d83b6e60316cd1.pt",
+          "all_members_identical_after_root_prefix": true,
+          "entire_loaded_raw_payload_identical": true,
+          "raw_sha256": "341a600ad3959b4cb498fdffe20cc1c3ba26825f59e1b91daff5eba5ab51c7d9"
+        },
+        {
+          "id": "b152-0956fc8c865dcb00d650",
+          "first_container_sha256": "4e4821dcf70c1c1da9bdfc0d0dd4aa3a8dd1402a8a612a265df2573ccbc23048",
+          "second_container_sha256": "809c3a28787f89fef6f7d6c1d751a21a8e43fe7bc02756152e03cb64f83ba5f3",
+          "first_archive_root": "archive",
+          "second_archive_root": ".b152-0956fc8c865dcb00d650.pt",
+          "all_members_identical_after_root_prefix": true,
+          "entire_loaded_raw_payload_identical": true,
+          "raw_sha256": "7d3cf655d24de0bc2d7d2bc83d47e6d3a0dcd785cfd19fcc788f58cf8e1e5368"
+        }
+      ]
+    },
+    {
+      "arm": "replace",
+      "expected_runtime_result": "valid numerical recovery and identical PNGs",
+      "failed_checker_assumption": "all raw .pt container digests must be identical across relative ASCII and absolute Unicode output paths",
+      "raw_records": [
+        {
+          "id": "b152-18d0b0d83b6e60316cd1",
+          "first_container_sha256": "3601f5990c95aafc295c5beb8c394aab18b7665e8f219dd889b9d8602e92076b",
+          "second_container_sha256": "0afbe3d4a852009a5291a1acca8588af295b742dee44e2f2b6ea1ad88ff47ba8",
+          "first_archive_root": "archive",
+          "second_archive_root": ".b152-18d0b0d83b6e60316cd1.pt",
+          "all_members_identical_after_root_prefix": true,
+          "entire_loaded_raw_payload_identical": true,
+          "raw_sha256": "c70875865162ad2ec7247bcb3867cd185f93c9a95213d87fb33525da62a07ff8"
+        },
+        {
+          "id": "b152-0956fc8c865dcb00d650",
+          "first_container_sha256": "aef5791529c23365ab870652be2e4e4a294cb982448a5fbe192bc4b1b2f7fa7e",
+          "second_container_sha256": "202ba44c38578d2e2787a891eb75f6014c961b44c645d196947c805860e11d0c",
+          "first_archive_root": "archive",
+          "second_archive_root": ".b152-0956fc8c865dcb00d650.pt",
+          "all_members_identical_after_root_prefix": true,
+          "entire_loaded_raw_payload_identical": true,
+          "raw_sha256": "9492f2082405d2b97243fcb067b34c7ce0857650a6dd9623e37d8a6f68db34ec"
+        }
+      ]
+    },
+    {
+      "arm": "concat",
+      "expected_runtime_result": "valid numerical recovery and identical PNGs",
+      "failed_checker_assumption": "all raw .pt container digests must be identical across relative ASCII and absolute Unicode output paths",
+      "raw_records": [
+        {
+          "id": "b152-18d0b0d83b6e60316cd1",
+          "first_container_sha256": "15556af98b0fa8f2b333bae65a73f396d2bd16e1f13d56bec63722b418ea82ce",
+          "second_container_sha256": "0e2e177ef747b25db1d12f5840a5d132ce7a032560058171896218b05c67b3d8",
+          "first_archive_root": "archive",
+          "second_archive_root": ".b152-18d0b0d83b6e60316cd1.pt",
+          "all_members_identical_after_root_prefix": true,
+          "entire_loaded_raw_payload_identical": true,
+          "raw_sha256": "4f000fc3bfa5b42abd4a381bf3a2ccfd7847b68422279e1c6559f3b305555740"
+        },
+        {
+          "id": "b152-0956fc8c865dcb00d650",
+          "first_container_sha256": "359983899c9d7a056216189e25a59a9e75ba483d4d4d804bf0be57be61eeba17",
+          "second_container_sha256": "462f957c9133e6a41c4bfc2e8a125e4779d463f7eb1d67f110627cadef90f657",
+          "first_archive_root": "archive",
+          "second_archive_root": ".b152-0956fc8c865dcb00d650.pt",
+          "all_members_identical_after_root_prefix": true,
+          "entire_loaded_raw_payload_identical": true,
+          "raw_sha256": "55b35f274668c1f44398132ea3410e264ceb5937df526f39083f728c0bc04491"
+        }
+      ]
+    }
+  ],
+  "planned_fix": "Validate each container against its own recorded hash, compare all loaded tensor payloads and PNG hashes, then normalize only verified raw-container hash fields and their dependent top-level seal for semantic state comparison. Do not rewrite recorded file hashes."
+}
