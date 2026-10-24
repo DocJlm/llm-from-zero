@@ -1,5 +1,13 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（混元声音原文批次完成）**：2026-10-25，Goal active，父fcf60ac4。Foley v1/AuK v1共43页文字、27原页图，另7静态图/裁图；24说明配置许可（17直接/7映射）已读。三候选各8节6题，49算术通过；见reading/hunyuan-audio-primary-v1.md与hunyuan-audio-primary-acceptance-v1.json。
+>
+> **直接下一**：按hunyuan-audio-primary-v1/adoption-next.md核同步注入/交错RoPE/时间符号、AuK两路条件/分流/少步覆盖，再原创“敲对拍点，保留背景”完整设计与实现、正式页交互。Foley是视频配声、AuK是语音生成编辑；正式仍345+7，尚未新增Lab编号或完成实验设计。
+>
+> **边界**：0模型前向/反向/更新、0新权重/安装/API/GPU/代理/费用/听核/Datawhale信用。首次LFS指针图片失败及错误PNG假定保留，实际3对象OID核准，pan_chart为WEBP。未改旧正文/Lab、未重跑旧实验；只对本批源核哈希。旧试听审阅不扩；无新browser/preview，旧Chrome空白页关闭未知。所有家族/17方向/阅读/整书公开验收继续，私有备份，未complete。
+>
+
+
 > **最新续作定位（混元视频/Lab152四正式页完成）**：2026-10-25，Goal active，父5af88202。models/hunyuan-video、papers/hunyuan-video/video15、labs/turning-boat，两交互与64资源完成本地验收；正式345内容+7导航（180课程/45模型/56带读/63实验/1资源）。见reading/hunyuan-video-formal-v1.md与hunyuan-video-formal-acceptance-v1.json。
 >
 > **验证与边界**：379测试/两构建，192交互状态，32种22px明暗/宽度布局，24答案/9设计节/46公式，搜索/收藏/阅读进度/复制/互链/导航及实际19382成员下载通过。首轮长行内公式在320px溢出已修复复验；首次STA装饰器适配失败也保留。Lab代码与48条质量全0不变；完整2000步/三种子/GPU仍设计。本批3次真实STA函数调用/27行，不是GPU核或神经运行。

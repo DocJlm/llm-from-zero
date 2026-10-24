@@ -4444,3 +4444,12 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 >
 > **直接下一与保持**：按hunyuan-video-formal-v1/adoption-next.md进入Foley/AuK声音关键一手资料，再混元其余多模态/专用、全部家族/17方向/Datawhale/整书公开验收。65旧源锁、8可逆互链、所有Lab Git内容保持；本批仅重哈希采用STA源，不新增全文/媒体信用或宣称重读全部缓存。自有Playwright与4212预览已关闭且终态，旧Chrome空白页关闭状态仍未知。旧试听/审阅授权不扩，0新权重/依赖/API/GPU/代理/费用；私有备份，未公开/complete。
 >
+
+
+## 2026-10-25：混元声音原文与三候选私有备份
+
+**最新续作定位（混元声音原文批次完成）**：2026-10-25，Goal active，父fcf60ac4。Foley v1/AuK v1共43页文字、27原页图，另7静态图/裁图；24说明配置许可（17直接/7映射）已读。三候选各8节6题，49算术通过；见reading/hunyuan-audio-primary-v1.md与hunyuan-audio-primary-acceptance-v1.json。
+
+**直接下一**：按hunyuan-audio-primary-v1/adoption-next.md核同步注入/交错RoPE/时间符号、AuK两路条件/分流/少步覆盖，再原创“敲对拍点，保留背景”完整设计与实现、正式页交互。Foley是视频配声、AuK是语音生成编辑；正式仍345+7，尚未新增Lab编号或完成实验设计。
+
+**边界**：0模型前向/反向/更新、0新权重/安装/API/GPU/代理/费用/听核/Datawhale信用。首次LFS指针图片失败及错误PNG假定保留，实际3对象OID核准，pan_chart为WEBP。未改旧正文/Lab、未重跑旧实验；只对本批源核哈希。旧试听审阅不扩；无新browser/preview，旧Chrome空白页关闭未知。所有家族/17方向/阅读/整书公开验收继续，私有备份，未complete。
