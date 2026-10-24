@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Lab150原创数据与模型核心完成）**：2026-10-24，Goal active，父9a85279c。labs/150-faithful-cells采用data-v1/source-core-v1；512世界/3856图/7712任务、独立像素/答案核验、36字形/27样例目视。目标200768+草稿82432参数，41模型/8目标/7712协议往返通过。详reading/faithful-cells-core-v1.md与faithful-cells-core-acceptance-v1.json；正式333+7不变。
+>
+> **运行与直接下一**：3891成员4132696B核心包外6成功+1覆盖拒绝/另8模块导入核，3872产物同字节。含包外目标38/草稿10完成、10求导/4差分目标、0更新。按faithful-cells-core-v1/adoption-next.md接完整训练6与2+4、目标/草稿生成0/1/7与跨请求恢复、独立评分/读隔离/完整包外，再四正式页/两交互。核心不等于训练、质量或加速成绩。
+>
+> **保持与失败**：首次data-check在生成未终态时误启动，缺manifest失败保留；等原session11659 exit0后v2通过，未重启。2760缓存/65历史/五旧Lab/22候选锁/145正式源/51旧张量保持，新3891非张量Lab文件/11研究锁。0GPU/API/权重/安装/代理/费用/新阅读信用，无browser/preview；旧听核/审阅不扩。所有既定范围继续，私有备份，未complete。
+>
+
+
 > **最新续作定位（OCR采用核查、三候选与Lab150完整设计完成）**：2026-10-24，Goal active，父0e5e919f。10完整/3部分源码、32规则/12损失/19设计预检通过；模型与两带读各8节6题，Lab150完整设计v2已成。详reading/hunyuan-ocr-integration-v1.md与hunyuan-ocr-integration-acceptance-v1.json。正式333+7保持，Lab150尚未实现/训练。
 >
 > **直接下一**：按hunyuan-ocr-integration-v1/adoption-next.md实现Lab150原创字形/卡片/独立oracle、小模型与完整CPU训练生成恢复，再四正式页/两交互/下载验收。设计修正合并消融1024预算、独立mask、pending与规范随机状态；729协议模板/64离散路径/192标量恢复不是神经KV实跑。
