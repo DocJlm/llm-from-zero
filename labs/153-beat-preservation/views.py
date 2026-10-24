@@ -49,8 +49,8 @@ class View:
             if set(case)!=required:raise ProtocolError('unexpected request keys / target leakage')
             rid=integer(case['request_id'],0,6143,'request ID')
             if rid in self.cases or case['family']!=self.family or case['split']!=m['split'] or case['seconds']!=4 or type(case['seconds']) is not int:raise ProtocolError('request identity/shape')
-            if case['tokens'][0]!=self.family:raise ProtocolError('tokens/family mismatch')
             validate_tokens(case['tokens'])
+            if case['tokens'][0]!=self.family:raise ProtocolError('tokens/family mismatch')
             if case['tokens']!=catalog_tokens(rid):raise ProtocolError('fixed request ID/instruction mismatch')
             if set(case['inputs'])!=({'video'} if self.family=='G' else {'audio'}):raise ProtocolError('input modality leakage')
             self.cases[rid]=case

@@ -56,7 +56,7 @@ E的声音条件由输入WAV在每160采样块上投影到四个固定正弦基�
 
 训练比较两个相同形状/参数量的模型：`timed`使用原时间条件；`pooled`先把可用视觉或声音条件在有效时间维求均值，再广播回原长度，其他完全相同。错配时间只作为同一已训练模型的测试扰动：换成另一测试模板且保持类别/强度/背景，不能把固定平移当独立训练组，否则模型可能学会平移回来。
 
-每组seed153/154/155；每个seed训练2000次更新，batch8，每批恰好4个G、4个E，E在7种编辑间均匀抽取，世界只从576训练世界抽取。保存实际采样序列或发生器完整状态。AdamW，学习率3e−4、betas(0.9,0.95)、weight_decay0.01；100步线性warmup，之后cosine降至1e−5；梯度范数上限1，CPU float32。六次完整运行合计12000次优化器更新，不能把短诊断次数加成“完成一个完整训练”。
+每组seed153/154/155；每个seed训练2000次更新，batch8，每批恰好4个G、4个E，E在7种编辑间均匀抽取，世界只从576训练世界抽取。保存实际采样序列或发生器完整状态。AdamW，学习率3e−4、betas(0.9,0.95)、weight_decay0.01；第1至100次更新按u/100线性warmup，第101至2000次的余弦进度为(u−100)/1900，最后一次实际更新使用1e−5；梯度范数上限1，CPU float32。六次完整运行合计12000次优化器更新，不能把短诊断次数加成“完成一个完整训练”。
 
 流时间每例独立U[0,1]，x0独立标准正态，xt=(1−t)x0+t*x1，目标速度x1−x0。损失对有效目标标量求均值；所有任务200帧、4维，不把条件padding计入分母。B不使用CFG、REPA、偏好/RL或DMD，机制分别在A或真实系统C中分析，避免把多个训练变化混成一个难解释的对照。
 
@@ -104,7 +104,7 @@ C-AuK使用370b4d92与Base/Flash固定模型卡，新增有合法使用权的原
 
 ## 9. 交付物与实施顺序
 
-待实现接口：`build-data.py`、`check-data.py`、`reference.py`、`model.py`、`train.py`、`sample.py`、`score.py`、`check-model.py`、`check-recovery.py`、`resource-budget.py`。先完成A和独立数据/评分核，再小模型、完整训练与恢复路径、包外重建、正式实验页。所有命令在新输出目录执行；README在脚本存在前明确标注设计状态。
+接口已落盘：`build-data.py`、`check-data.py`、`reference.py`、`model.py`、`train.py`、`sample.py`、`score.py`、`evaluate.py`、`check-model.py`、`check-training.py`、`check-recovery.py`、`check-generation-state.py`、`verify-read-audits.py`、`check-evaluation.py`、`resource-budget.py`和`verify-workflow.py`。数据、短训练与恢复、实际生成及文件评分按README列出的范围检查，完整学习仍未执行；正式实验页待集成。所有命令在新输出目录执行。
 
 验收证据应包含：完整数据清单与split；规则和评分反例；实际读边界；模型参数与形状/梯度检查；短训练6与2+4的完整状态；采样暂停/恢复；全预定输出失败分母；可重建练习包与逐成员SHA；源码许可/修改说明；完整训练与GPU设计。媒体可解码/数值可分析与人听是独立状态。
 
