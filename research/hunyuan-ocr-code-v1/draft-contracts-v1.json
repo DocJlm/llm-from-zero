@@ -1,0 +1,136 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "independent_block_labels_weights_positions",
+      "blocks": 6,
+      "slots": 24,
+      "valid_weighted_slots": 6
+    },
+    {
+      "name": "dense_and_flex_predicate_reference",
+      "query_key_pairs": 816
+    },
+    {
+      "name": "future_label_is_not_exposed_in_earlier_block_query"
+    },
+    {
+      "name": "anchor_subsampling_is_per_sample",
+      "blocks": 4
+    },
+    {
+      "name": "all_masked_source_returns_special_empty_shape",
+      "mtp": [
+        1,
+        0
+      ],
+      "context": [
+        1,
+        4,
+        0
+      ]
+    },
+    {
+      "name": "native_4D_collator_mask_not_cu_seqlens",
+      "observed_mtp_tokens": 0,
+      "scope": "Selected builder receives 4D input unchanged; not a complete launcher execution"
+    },
+    {
+      "name": "actual_forward_weighted_CE_and_gradient_vs_explicit_slots",
+      "loss": 3.312370538711548,
+      "denominator_before_epsilon": 5.485233128070831,
+      "valid_accuracy_count": 6,
+      "gradient_max_error": 5.587935447692871e-09
+    },
+    {
+      "name": "fallback_dense_mask_not_passed_to_draft",
+      "captured_draft_attention_mask": null,
+      "scope": "Actual driver control flow with fixture draft; full engine outcome not claimed"
+    }
+  ],
+  "selected_source_nodes": [
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/train/dflash_draft.py",
+      "sha256": "d5fed98548a77ea15ad66a3f8c2c087afce26e06e8bd030fa306dada08e3a007",
+      "node": "MYDraft._build_mtp_inputs",
+      "lines": [
+        541,
+        778
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/train/dflash_draft.py",
+      "sha256": "d5fed98548a77ea15ad66a3f8c2c087afce26e06e8bd030fa306dada08e3a007",
+      "node": "MYDraft._create_flex_attention_mask",
+      "lines": [
+        780,
+        822
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/train/dflash_draft.py",
+      "sha256": "d5fed98548a77ea15ad66a3f8c2c087afce26e06e8bd030fa306dada08e3a007",
+      "node": "MYDraft.forward",
+      "lines": [
+        828,
+        986
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/train/dflash_utils.py",
+      "sha256": "24a52f4437d97fbb44d4ede5f475f5ce79d12ee9187b1bc7ea215d99e686be56",
+      "node": "build_target_layer_ids",
+      "lines": [
+        5,
+        12
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/train/dflash_utils.py",
+      "sha256": "24a52f4437d97fbb44d4ede5f475f5ce79d12ee9187b1bc7ea215d99e686be56",
+      "node": "extract_context_feature",
+      "lines": [
+        15,
+        24
+      ]
+    }
+  ],
+  "mask_predicate_calls": [
+    {
+      "q_len": 24,
+      "kv_len": 34,
+      "true_count": 164
+    },
+    {
+      "q_len": 24,
+      "kv_len": 34,
+      "true_count": 164
+    },
+    {
+      "q_len": 16,
+      "kv_len": 26,
+      "true_count": 112
+    },
+    {
+      "q_len": 24,
+      "kv_len": 34,
+      "true_count": 164
+    }
+  ],
+  "adaptations": [
+    "Full target and draft replaced by deterministic transparent fixtures only in driver/loss check",
+    "create_block_mask captures and exhaustively enumerates the source predicate; no FlexAttention kernel executed",
+    "AST selected reviewed methods, annotation/decorator stripping only"
+  ],
+  "accounting": {
+    "source_driver_calls": 2,
+    "fixture_target_calls": 2,
+    "fixture_draft_calls": 2,
+    "neural_target_or_draft_calls": 0,
+    "autograd_calls": 2,
+    "optimizer_updates": 0,
+    "GPU_runs": 0,
+    "model_weights_downloaded": 0
+  },
+  "unresolved": "Real training launcher native class names/position data/cu_seqlens integration; sliced-logit decay offsets and full inference acceptance/caching remain to be checked before adoption."
+}

@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（OCR图像/位置/草稿源码与CPU合同完成）**：2026-10-24，Goal active，父580efe5d。19完整文件/1部分、30几何打包/3RoPE对照/8草稿合同；详reading/hunyuan-ocr-code-v1.md与hunyuan-ocr-code-acceptance-v1.json。正式333+7保持，Lab150尚无完整设计/代码。
+>
+> **采用与下一**：max_pixels覆盖/4096²占位16514、行主序与学习压缩已核；原生/旧RoPE空间轴不等价，batch图序号及packed路径差异保留。真实小组件4次/求导6次/0更新，2driver用透明替身，不称神经草稿运行。按hunyuan-ocr-code-v1/adoption-next.md补必要评分/后处理→候选正文/Lab150完整设计与实现；不以修完上游全工具链为前提。
+>
+> **保持**：2714旧缓存/65历史/五Lab/20候选锁/145正式源/51张量未改，新39缓存与11文件锁。0GPU/推理API/权重/安装/新代理/费用；旧听核审阅不扩，无browser/preview。其他多模态/家族/Datawhale/整书验收公开继续，私有备份，未complete。
+>
+
+
 > **最新续作定位（混元视觉/OCR首批原文核读完成）**：2026-10-24，Goal active，父7812f87f。两版OCR报告77页文字/31页图表，15完整文件+1部分、5演示图+1裁剪已按范围核读；详reading/hunyuan-vision-ocr-primary-v1.md与hunyuan-vision-ocr-primary-acceptance-v1.json。正式333+7不变，Lab150仅采用方向草案，尚无完整设计/实现。
 >
 > **发现与直接下一**：Vision示例13误读10导致14pp算成17；OCR版本/草稿初始化与K、速度wall/latency口径、reward与处理器边界分别保留。HY2仍验证页，已完成有界调查，不重复阻塞。按hunyuan-vision-ocr-primary-v1/adoption-next.md核必要源码/小CPU合同→候选正文与Lab150完整设计/实现，再其他多模态/家族/Datawhale/整书验收公开。

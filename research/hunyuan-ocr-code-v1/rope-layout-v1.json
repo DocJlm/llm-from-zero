@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "source_methods": [
+    {
+      "path": ".references/hunyuan-ocr-code-v1/transformers/src/transformers/models/hunyuan_vl/modeling_hunyuan_vl.py",
+      "sha256": "9eb03d3524fc2672689a244c9a1bb990f254de0f724b106bdac103a51febd23d",
+      "node": "HunYuanVLRotaryEmbedding.recomposition_frequencies",
+      "lines": [
+        161,
+        170
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/transformers/src/transformers/models/hunyuan_vl/modeling_hunyuan_vl.py",
+      "sha256": "9eb03d3524fc2672689a244c9a1bb990f254de0f724b106bdac103a51febd23d",
+      "node": "rotate_half",
+      "lines": [
+        454,
+        458
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/transformers/src/transformers/models/hunyuan_vl/modeling_hunyuan_vl.py",
+      "sha256": "9eb03d3524fc2672689a244c9a1bb990f254de0f724b106bdac103a51febd23d",
+      "node": "apply_rotary_pos_emb",
+      "lines": [
+        462,
+        486
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/train/modeling_hunyuan_vl.py",
+      "sha256": "f9acd3e7dbec9180821a8509c91ef1a18bb64d14492325b720dbc37eb827d4e6",
+      "node": "HunYuanVLRotaryEmbedding.forward",
+      "lines": [
+        500,
+        530
+      ]
+    },
+    {
+      "path": ".references/hunyuan-ocr-code-v1/ocr/train/modeling_hunyuan_vl.py",
+      "sha256": "f9acd3e7dbec9180821a8509c91ef1a18bb64d14492325b720dbc37eb827d4e6",
+      "node": "apply_rotary_pos_emb_xdrope",
+      "lines": [
+        540,
+        581
+      ]
+    }
+  ],
+  "head_dim": 128,
+  "sections": [
+    16,
+    16,
+    16,
+    16
+  ],
+  "rows": [
+    {
+      "case": "text_equal",
+      "axes": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "native_legacy_max_abs": 0.0,
+      "legacy_explicit_pair_max_abs": 0.0,
+      "input_norm2": 43.338584899902344,
+      "native_norm2": 43.338584899902344,
+      "legacy_norm2": 43.338584899902344,
+      "native_cos_half_match": true
+    },
+    {
+      "case": "spatial_different",
+      "axes": [
+        11,
+        2,
+        1,
+        0
+      ],
+      "native_legacy_max_abs": 1.8372416496276855,
+      "legacy_explicit_pair_max_abs": 0.0,
+      "input_norm2": 43.338584899902344,
+      "native_norm2": 39.006282806396484,
+      "legacy_norm2": 43.338584899902344,
+      "native_cos_half_match": false
+    },
+    {
+      "case": "second_image",
+      "axes": [
+        11,
+        2,
+        1,
+        1
+      ],
+      "native_legacy_max_abs": 1.8372416496276855,
+      "legacy_explicit_pair_max_abs": 0.0,
+      "input_norm2": 43.338584899902344,
+      "native_norm2": 38.97172164916992,
+      "legacy_norm2": 43.338584899902344,
+      "native_cos_half_match": false
+    }
+  ],
+  "finding": "At these exact revisions the pure-Python native recomposition doubles each section length, whereas repository legacy code repeats the section list. Equal-axis text agrees; different spatial axes disagree. Native selected fallback need not preserve pre-QK-RMS Euclidean norm; legacy agrees with explicit paired rotations.",
+  "scope": "Executed selected reviewed methods on synthetic tensors only; not full HF loading, optional kernel path, released model quality, or a fix to upstream",
+  "adoption": "Do not claim the two implementations are interchangeable. Teaching implementation should state its paired-axis convention explicitly and record any deviation.",
+  "full_model_runs": 0,
+  "autograd_calls": 0,
+  "optimizer_updates": 0
+}
