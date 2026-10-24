@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Lab149完整CPU流程本批完成）**：2026-10-24，Goal active，父7ad4ceec。训练/完整状态、普通生成/恢复、独立评分/实际读隔离已接，采用data-v1/runtime-source-v1、设计v5。详reading/index-reuse-recovery-v1.md与index-reuse-recovery-acceptance-v1.json；完整学习/GPU仍设计，Hy4正式页未接，正式330+7。
+>
+> **实际检查**：6与2+4完整545张量/其余payload及日志精确；随机0/1/7/跨请求9及贪心7恢复同状态/输出。29训练/31生成坏状态拒绝，11合成评分控制。真实greedy128、12请求1536词元，正确0/协议0。119成员1886770B完整包外9流程命令（8成功1覆盖拒绝），六数据同字节/实际隔离；原父脚本-S末核失败保留，v2仅核已有状态通过。
+>
+> **直接下一与保持**：按index-reuse-recovery-v1/adoption-next.md接Hy4三正式页/两交互/下载/本地验收，再既定其他家族与Datawhale。全批4100根前向/18分散更新，最长6；旧31核心不变/3说明有before，2552缓存/65历史/四旧Lab72,99,105,137/18旧候选锁/140正式源/32旧张量保持。新Lab119非张量/19本地张量，包外8张量。0GPU/API/权重/依赖/代理/费用/阅读信用，无browser/preview；旧B/审阅不扩，私有备份，未complete。
+>
+
+
 > **最新续作定位（Lab149原创核心本批完成）**：2026-10-24，Goal active，父f0b39687。labs/149-index-reuse：1024世界/6144题/12288基础模式样本，扩展23040；默认六层FSS/FSS四流311365参数。详reading/index-reuse-core-v1.md与index-reuse-core-acceptance-v1.json；data-v1/model-v2/data-check-v3，完整训练/生成/评分尚未接，正式330+7。
 >
 > **实际检查**：162模型/10目标、139715协议前缀；旧辅助零损失连接head已修，原source/失败/probe保留。34成员1553178B核心包外8命令（7成功1覆盖拒绝）/13同字节。全批297根尝试201完成、36autograd/48差分目标、0更新，无质量/加速成绩。
