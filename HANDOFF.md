@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（混元视频原文批次完成）**：2026-10-24，Goal active，父7613ebc5。原版v6与1.5v2共49页文字/34页原页图，43文件（31直接全文/12去重全文），三候选各8节6题；9组58算术与43公式语法通过。详reading/hunyuan-video-primary-v1.md和hunyuan-video-primary-acceptance-v1.json。
+>
+> **直接下一与边界**：按hunyuan-video-primary-v1/adoption-next.md核时间方向/首帧条件/SSTA掩码与SR98通道等采用源码，再原创“纸船按序转弯”完整实验及正式页交互。正式341+7不变；Foley/AuK仅身份发现、README未读，新音视频均未播放/听核，0神经/GPU/API/权重/安装/代理/费用/Datawhale信用。旧试听审阅不扩。
+>
+> **保持**：2923旧缓存/65历史/28候选锁/旧Lab与5223当前Lab151/324当前正式源/303张量通过；新151缓存仅本地。时间记法、SSTA N/B与AND、计时口径、根JSON尾逗号、许可文本差异保留。无新browser/preview，旧Chrome空白页关闭未知。全部家族/17方向/多模态/阅读/公开验收继续，私有备份，未complete。
+>
+
+
 > **最新续作定位（混元图像/Lab151四正式页完成）**：2026-10-24，Goal active，父399c4ff7。models/hunyuan-image、papers/hunyuan-dit/image30、labs/preserve-edits，两原创交互与67资源完成本地验收；正式341内容+7导航（180课程/44模型/54带读/62实验/1资源）。见reading/hunyuan-image-formal-v1.md和hunyuan-image-formal-acceptance-v1.json。
 >
 > **验证与边界**：374测试/两构建、395实际交互状态、32明暗22px布局、24答案/9设计节/6公式、搜索/四收藏进度/3复制/4互链/移动导航/实际下载5223成员通过。768px旧顶部导航溢出经6px间距修复并新构建验收。Lab151仅README澄清18条组成，运行源与其余5222包成员不变；当前18输出质量全0，完整学习与GPU仍设计，本批0神经。
