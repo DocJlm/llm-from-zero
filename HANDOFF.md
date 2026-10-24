@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（混元视觉/OCR首批原文核读完成）**：2026-10-24，Goal active，父7812f87f。两版OCR报告77页文字/31页图表，15完整文件+1部分、5演示图+1裁剪已按范围核读；详reading/hunyuan-vision-ocr-primary-v1.md与hunyuan-vision-ocr-primary-acceptance-v1.json。正式333+7不变，Lab150仅采用方向草案，尚无完整设计/实现。
+>
+> **发现与直接下一**：Vision示例13误读10导致14pp算成17；OCR版本/草稿初始化与K、速度wall/latency口径、reward与处理器边界分别保留。HY2仍验证页，已完成有界调查，不重复阻塞。按hunyuan-vision-ocr-primary-v1/adoption-next.md核必要源码/小CPU合同→候选正文与Lab150完整设计/实现，再其他多模态/家族/Datawhale/整书验收公开。
+>
+> **保持**：2552旧缓存/65历史/五旧Lab/十九候选锁/145正式源/51张量均未改；新来源索引与失败记录保留。0神经/更新/GPU/推理API/权重/安装/新代理/费用，旧听核/审阅不扩。无browser/preview；持续私有备份，未公开或complete。
+>
+
+
 > **最新续作定位（Hy4/Lab149三正式页本批完成）**：2026-10-24，Goal active，父35c0f59e。models/hunyuan-hy4、papers/hunyuan-hy4、labs/index-reuse，两交互/129资源本地验收；正式333内容+7导航（180课程/42模型/50带读/60实验/1资源）。详reading/hunyuan-hy4-formal-v1.md与hunyuan-hy4-formal-acceptance-v1.json。
 >
 > **验证**：360测试/两构建，96选址/576层、54四流/216流DOM，24明暗布局/6大字号、18题/13公式，四搜索[1, 1, 1, 1]/6互链/4复制/三篇收藏进度与刷新恢复；1036链接/469路径，119成员1886770B下载同原包。38PNG实看17；旧6步12请求正确0/协议0如实保留，本批0神经运行。

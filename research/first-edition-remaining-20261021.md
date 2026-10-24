@@ -1,5 +1,8 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-24续更：混元视觉/OCR两版原文77页与31页图表、15完整文件/1部分已读；必要采用源码与Lab150完整设计/实现待续，正式333+7保持。HY2有界重查仍验证页。下一hunyuan-vision-ocr-primary-v1/adoption-next.md，全部既定多模态/家族/Datawhale/验收公开范围保留；Goal active，持续私有备份。
+
+
 > 2026-10-24续更：Hy4模型/带读/Lab149三正式页、两交互/129资源本地验收；正式333+7，360测试/两构建。下一按hunyuan-hy4-formal-v1/adoption-next.md补HY2来源与混元关键多模态，再其他家族/Datawhale/整书验收公开；Goal active，私有备份。
 
 
