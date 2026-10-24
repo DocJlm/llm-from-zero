@@ -1,0 +1,29 @@
+from pathlib import Path
+import hashlib,json,subprocess
+R=Path(__file__).resolve().parents[2];D=Path(__file__).resolve().parent
+def run(*a):return subprocess.check_output(['git',*a],cwd=R)
+prefix='research/hunyuan-hy4-primary-v1/'
+allowed={'HANDOFF.md','research/implementation-log.md','research/model-source-inbox.json','research/first-edition-remaining-20261021.md','research/hunyuan-hy4-primary-acceptance-v1.json','research/manifests/hunyuan-hy4-primary-v1.json','research/reading/hunyuan-hy4-primary-v1.md','research/reading/hunyuan-hy4-files-v1.jsonl'}
+excluded={prefix+x for x in ['staged-proof.json','staged-v1.log','staged-v1.status.json']}
+paths={p.decode() for p in run('diff','--cached','--name-only','-z').split(b'\0') if p};assert paths and all(p in allowed or p.startswith(prefix) for p in paths)
+assert not run('diff','--name-only','-z'),'Unstaged tracked changes'
+untracked={p.decode() for p in run('ls-files','--others','--exclude-standard','-z').split(b'\0') if p};assert untracked<=excluded,untracked
+index={}
+for row in run('ls-files','-s','-z').split(b'\0'):
+ if row:
+  meta,path=row.split(b'\t',1);index[path.decode()]=meta.decode().split()
+records=[]
+for name in sorted(paths-excluded):
+ p=R/name;data=p.read_bytes();mode,blob,stage=index[name];assert mode=='100644' and stage=='0';assert hashlib.sha1(('blob '+str(len(data))+'\0').encode()+data).hexdigest()==blob,name
+ assert p.suffix not in {'.pt','.bin','.safetensors','.pdf','.jpg','.png'} and not any(x in name for x in ['.references/','node_modules/','.venv/'])
+ if '/before/' not in name and '/before-final-review/' not in name:assert not any(x in data for x in [b'-----BEGIN '+b'PRIVATE KEY-----',b'q-signature'+b'=',b'ghp'+b'_',b'github'+b'_pat_']),name
+ records.append({'path':name,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'git_blob':blob})
+lock=json.loads((D/'final-draft-source-lock.json').read_bytes());assert len(lock)==11
+for row in lock:assert hashlib.sha256((R/row['path']).read_bytes()).hexdigest()==row['sha256']
+assert not run('diff','HEAD','--name-only','--','docs','labs')
+check=subprocess.run(['git','-c','core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol','diff','--cached','--check','--','.',':!'+prefix+'before/**',':!'+prefix+'before-final-review/**',':!'+prefix+'*.log'],cwd=R,capture_output=True,text=True,encoding='utf8');assert check.returncode==0,check.stdout+check.stderr
+accept=json.loads((R/'research/hunyuan-hy4-primary-acceptance-v1.json').read_bytes())
+for row in accept['evidence'].values():assert hashlib.sha256((R/row['path']).read_bytes()).hexdigest()==row['sha256']
+result={'passed':True,'parent_commit':run('rev-parse','HEAD').decode().strip(),'files':records,'files_verified':len(records),'all_staged_blobs_equal_disk':True,'source_lock_count':11,'design_revision':2,'live_exclusions':sorted(excluded),'upstream_snapshots_dependencies_credentials_or_tensors_staged':False,'formal_docs_and_labs_unchanged':True}
+with (D/'staged-proof.json').open('x',encoding='utf8',newline='\n') as f:json.dump(result,f,ensure_ascii=False,indent=2);f.write('\n')
+print({'passed':True,'files_verified':len(records),'source_lock':11,'design_revision':2,'docs_labs_unchanged':True})

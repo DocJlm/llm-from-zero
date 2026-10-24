@@ -1,5 +1,8 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> 2026-10-24续更：Hy4原文/模板检查、两候选与Lab149完整设计已成，正式330+7未变。下一采用源码/CPU合同→Lab149→正式集成，iHC文章与HY2缺口、其他混元多模态/家族/Datawhale/整书公开保持。见reading/hunyuan-hy4-primary-v1.md；Goal active，私有持续备份。
+
+
 > 2026-10-24续更：Hy3模型/带读/Lab148三正式页、两交互/124资源本地验收；正式330+7，355测试/两构建。下一HY2完整原文缺口、Hy4/相关多模态，再其他家族/Datawhale/整书验收公开；详reading/hunyuan-hy3-formal-v1.md，Goal active。
 
 
