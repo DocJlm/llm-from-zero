@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（混元翻译三代原文与首批候选）**：2026-10-25，Goal active，父5c26de35。Hunyuan-MT/1.5/2与WMT提交论文4篇全文，WMT官方总结16/59页部分；共69文字/36原图。三仓库固定，26缓存文件含6元数据。详reading/hunyuan-mt-primary-v1.md与对应acceptance。
+
+> **写作与核查**：4候选32节24答案/7公式14本地链接通过；15组原创纯算术，含32稀疏块全回读。预约通知实验协议明确语义/约束双评分、划分/教师学生/候选成本/恢复与包外、CPU至多GPU设计；尚无新Lab/模型运行。自动榜30/31、人评/受限组、双KL与量化表口径分别保留。
+
+> **直接下一与边界**：按hunyuan-mt-primary-v1/adoption-next.md先核IFMTBench实际代码/数据及训练入口/HF配置，再原创实验与正式整合。正式361+7、Lab4263文件、旧5候选/176源锁/依赖保持。1.5/2的WMT13/12方向与主表/量化表差异未知不补。0新权重/安装/神经/API/GPU/代理/费用/Datawhale/听核，无浏览器或预览；私有备份，全部家族/17方向/逐篇与公开验收继续，未公开/complete。
+
+
 > **最新续作定位（混元世界/Lab155六正式页完成）**：2026-10-25，Goal active，父9ca118c9。models/hunyuan-world、papers/hunyuan-world1/worldmirror/worldplay/hunyuan-world2、labs/doorway-world与两交互/186资源本地验收完成；正式361正文+7导航（180课程/48模型/66带读/66实验/1资源）。详reading/hunyuan-world-formal-v1.md与hunyuan-world-formal-acceptance-v1.json。
 
 > **实际检查**：397测试、1生产构建，14观测视角/126资产视角/5算例/16固定取点、48种22px明暗布局、36答案/17公式/83本地链接、7搜索、6收藏进度/6互链/3复制/2下载通过。185资源HTTP摘要+SHA清单、96成员评估包与原80成员资产包下载一致；项目外4encoder/84query/48三角渲染/六世界评分同原结果，0训练/反传/更新。M双图仍0/2，完整训练/GPU/三seed未跑，DDP/BF16运行时未实现。
