@@ -4766,3 +4766,10 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 - **最新续作定位（Lab157神经核心与恢复）**：2026-10-26，Goal active，父b3c03373。actor261003/critic260353参数、SFT/完整奖励PPO/漏检奖励PPO、CPU断点恢复与项目外推理已实现。见Lab157 NEURAL_GUIDE/AMENDMENTS_02、reading/warehouse-route-core-v1.md及warehouse-route-core-acceptance-v1.json。
 - **实际检查**：12机制、4原子写故障注入、12坏checkpoint拒绝通过；三组连续12与5+7全状态同（353/633/633张量叶），PPO步5保留第三批第一遍；3组完成复开0新推理/更新。12成员包三模型各16题原ID/改ID输出同，包外评分同。三组验证0/8、测试/OOD0/16；漏检组32实际采样含warmup有2错误正例，不声称学会利用漏洞或能力收益。
 - **直接下一与边界**：按warehouse-route-core-v1/adoption-next.md补完整计划/报告、事件模拟、实际版本续生成队列与组过滤成本，再Seed两候选和实验正式整合。完整CPU三seed21配置/GPU/DDP仍设计。旧数据/源锁/正式366+7保持。两次WinError32/5失败与完整临时状态保留，有限重试后core-v3通过；训练累计含重试302优化器更新/1208反向，另机制7反向（含1纯张量）/1critic更新。0新全文/Datawhale/上游权重/安装/API/GPU/代理/听核/云费；全书范围继续，私有备份，未公开/complete。
+
+
+## 2026-10-26：Lab157计划、报告与版本队列
+
+- **最新续作定位（Lab157计划/报告与版本队列）**：2026-10-26，Goal active，父cb3012bb。21配置147命令计划、固定分母报告、3虚拟调度案例、真实0/2/4版本前缀队列与有限分组采样完成。详Lab157 QUEUE_GUIDE/AMENDMENTS_03、reading/warehouse-route-queue-v1.md及warehouse-route-queue-acceptance-v1.json。
+- **实际检查**：11控制、10状态/来源拒绝；连续/7事件续跑/实际worker259→86终止后恢复全状态同，完成复开0加载/推理。56生成token含8旧前缀重采，保留48，评分0/8；逐token概率重算误差0、3条最终建议混用2/4。15成员包外移动部分队列/改ID/独立评分/跨进程锁通过。64真实分组输出296token，严格0/64/0保留组，漏检9正例/7保留组，0该条件优化更新。
+- **直接下一与边界**：按warehouse-route-queue-v1/adoption-next.md直接制作Seed家族/Thinking带读/Lab157三正式页与交互、下载和站点验收，再Seed其余分支及全书。完整CPU0seed完成、均值null，GPU/DDP为设计；新快照额外4actor/6critic更新、40反向，队列全部尝试含包外/未提交累计400token，概率审计另56次。首轮控制文件读失败保留、不冒称强制终止，修复后通过。158旧Lab文件仅两说明更新有快照；正式366+7与源锁保持，0新全文/Datawhale/上游权重/安装/API/GPU/代理/听核/云费；私有备份，未公开/complete。

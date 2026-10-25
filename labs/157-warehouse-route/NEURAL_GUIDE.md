@@ -2,7 +2,7 @@
 
 这部分在原有限图数据上加入一个小Transformer。输入仍只有地图和约束，输出是地点序列。模型不会调用最短路搜索，也不会由评分器替它选择下一步。它只有261003个actor参数；独立critic有260353个参数，估计生成前缀之后还可能拿到多少奖励。
 
-当前完成CPU诊断、三组断点恢复和独立目录推理。完整CPU三seed、事件队列、真正续生成队列与GPU/DDP仍按原设计继续，不把12步诊断写成充分训练。
+当前完成CPU诊断、三组断点恢复和独立目录推理；新增完整计划/报告、虚拟调度、真实版本队列及分组采样，见[运行与队列说明](QUEUE_GUIDE.md)。完整CPU三seed与GPU/DDP仍为设计，不把12步诊断写成充分训练。
 
 ## 输入、动作与两个不同的“结束”
 
@@ -61,4 +61,4 @@ Windows写入先保存完整临时文件，再原子替换。对系统错误5/32
 
 项目外12成员包包含三个原创actor、输入专用推理入口与独立评分器。三个模型各16题在原ID/改ID两次外部进程中，与项目内输出逐条一致。包没有训练器、环境、生成器或隐藏真值。完整三seed均值仍为null；缺seed29/43，不能用seed17的重复恢复运行补成三seed。
 
-详[诊断状态对比](../../research/warehouse-route-core-v1/diagnostic-comparison-v3.json)、[项目外验证](../../research/warehouse-route-core-v1/portable-inference-check.json)。后续继续事件与实际队列、完整运行报告、CPU至多GPU设计和正式网页整合。
+详[诊断状态对比](../../research/warehouse-route-core-v1/diagnostic-comparison-v3.json)、[项目外验证](../../research/warehouse-route-core-v1/portable-inference-check.json)。运行层与队列见QUEUE_GUIDE；下一步为正式网页整合。
