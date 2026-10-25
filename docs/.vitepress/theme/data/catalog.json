@@ -8353,7 +8353,8 @@
       "course-controlling-policy-changes",
       "course-small-reward-training",
       "course-rl-resource-costs",
-      "course-mixture-of-experts"
+      "course-mixture-of-experts",
+      "model-seed-oss"
     ],
     "sources": [
       {
@@ -8495,6 +8496,54 @@
     "slug": "labs/av-layout",
     "link": "/zh-cn/labs/av-layout",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/141-av-layout/README.md"
+  },
+  {
+    "id": "model-seed-oss",
+    "title": "Seed-OSS：隐藏宽度、思考预算与输出上限",
+    "description": "用固定配置、模板和真实小模型证据，区分查询形状、思考声明与执行上限。",
+    "kind": "model",
+    "part": "Seed与推理训练",
+    "order": 155,
+    "sourceChecked": "2026-10-26",
+    "prerequisites": [
+      {
+        "id": "course-causal-attention",
+        "title": "因果注意力",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "paper-seed-oss",
+      "lab-two-counter",
+      "model-seed-thinking",
+      "course-inference-kv-cache",
+      "course-inference-prefill-decode"
+    ],
+    "sources": [
+      {
+        "title": "Seed-OSS官方README与模型卡",
+        "url": "https://github.com/ByteDance-Seed/seed-oss/tree/98e12be7c784c46ea98a4f816babb09965899ae0",
+        "version": "固定2025-09-15提交；README/模型卡/许可与采用推理示例已读"
+      },
+      {
+        "title": "Seed-OSS-36B-Instruct配置与模板",
+        "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/tree/497f1dca95ebdec98e41d517b9f060ee753c902f",
+        "version": "固定HF版本；配置、模板、词表标记与索引核查，未下载上游权重"
+      },
+      {
+        "title": "Transformers v4.57.3 SeedOss实现",
+        "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/seed_oss/modeling_seed_oss.py",
+        "version": "采用因果语言模型路径；分类尾部与modular实现不计通读"
+      }
+    ],
+    "family": "Seed",
+    "versions": [
+      "Seed-OSS-36B-Base",
+      "Seed-OSS-36B-Base-woSyn",
+      "Seed-OSS-36B-Instruct"
+    ],
+    "slug": "models/seed-oss",
+    "link": "/zh-cn/models/seed-oss"
   },
   {
     "id": "paper-hunyuan-video15",
@@ -10335,6 +10384,93 @@
     "slug": "labs/warehouse-route",
     "link": "/zh-cn/labs/warehouse-route",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/157-warehouse-route/README.md"
+  },
+  {
+    "id": "paper-seed-oss",
+    "title": "Seed-OSS原始资料带读：从模型卡走到生成入口",
+    "description": "逐层核对README、配置、权重索引、聊天模板和生成代码；本篇不是技术论文带读。",
+    "kind": "paper",
+    "part": "Seed与推理训练",
+    "order": 171,
+    "sourceChecked": "2026-10-26",
+    "prerequisites": [
+      {
+        "id": "model-seed-oss",
+        "title": "Seed-OSS模型专题",
+        "link": "/zh-cn/models/seed-oss"
+      }
+    ],
+    "related": [
+      "model-seed-oss",
+      "lab-two-counter",
+      "model-seed-thinking",
+      "course-inference-kv-cache",
+      "course-inference-prefill-decode"
+    ],
+    "sources": [
+      {
+        "title": "Seed-OSS官方README与模型卡",
+        "url": "https://github.com/ByteDance-Seed/seed-oss/tree/98e12be7c784c46ea98a4f816babb09965899ae0",
+        "version": "固定2025-09-15提交；README/模型卡/许可与采用推理示例已读"
+      },
+      {
+        "title": "Seed-OSS-36B-Instruct配置与模板",
+        "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/tree/497f1dca95ebdec98e41d517b9f060ee753c902f",
+        "version": "固定HF版本；配置、模板、词表标记与索引核查，未下载上游权重"
+      },
+      {
+        "title": "Transformers v4.57.3 SeedOss实现",
+        "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/seed_oss/modeling_seed_oss.py",
+        "version": "采用因果语言模型路径；分类尾部与modular实现不计通读"
+      }
+    ],
+    "slug": "papers/seed-oss",
+    "link": "/zh-cn/papers/seed-oss"
+  },
+  {
+    "id": "lab-two-counter",
+    "title": "双计数器实验：预算到了，答案还没写完",
+    "description": "原创有限状态任务，独立评分、真实短训练、预算控制、恢复成本与CPU至多GPU设计。",
+    "kind": "lab",
+    "part": "Seed与推理训练",
+    "order": 172,
+    "sourceChecked": "2026-10-26",
+    "prerequisites": [
+      {
+        "id": "model-seed-oss",
+        "title": "Seed-OSS模型专题",
+        "link": "/zh-cn/models/seed-oss"
+      }
+    ],
+    "related": [
+      "model-seed-oss",
+      "paper-seed-oss",
+      "model-seed-thinking",
+      "course-inference-kv-cache",
+      "course-inference-prefill-decode"
+    ],
+    "sources": [
+      {
+        "title": "Seed-OSS官方README与模型卡",
+        "url": "https://github.com/ByteDance-Seed/seed-oss/tree/98e12be7c784c46ea98a4f816babb09965899ae0",
+        "version": "固定2025-09-15提交；README/模型卡/许可与采用推理示例已读"
+      },
+      {
+        "title": "Seed-OSS-36B-Instruct配置与模板",
+        "url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct/tree/497f1dca95ebdec98e41d517b9f060ee753c902f",
+        "version": "固定HF版本；配置、模板、词表标记与索引核查，未下载上游权重"
+      },
+      {
+        "title": "Transformers v4.57.3 SeedOss实现",
+        "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/seed_oss/modeling_seed_oss.py",
+        "version": "采用因果语言模型路径；分类尾部与modular实现不计通读"
+      }
+    ],
+    "code": "labs/158-two-counter/README.md",
+    "hardware": "CPU小规模数据/训练/恢复/推理已检查；完整CPU三seed、单GPU与DDP为设计",
+    "slug": "labs/two-counter",
+    "link": "/zh-cn/labs/two-counter",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/158-two-counter/README.md"
   },
   {
     "id": "course-files-paths-terminal",
@@ -12447,7 +12583,8 @@
       "lab-glm-blank-infilling",
       "course-autoregressive-sampling",
       "course-language-model-evaluation",
-      "course-token-embeddings"
+      "course-token-embeddings",
+      "model-seed-oss"
     ],
     "goals": [
       "从输入和投影矩阵算出Q、K、V及其形状",
@@ -13411,7 +13548,8 @@
       "course-causal-attention",
       "course-architecture-budgets",
       "model-qwen3",
-      "model-gemma-history"
+      "model-gemma-history",
+      "model-seed-oss"
     ],
     "goals": [
       "用二维旋转和矩阵乘法证明固定内容下的相对角度关系",
@@ -16283,7 +16421,9 @@
       "course-inference-kv-cache",
       "course-training-profiling",
       "course-causal-attention",
-      "course-flash-attention"
+      "course-flash-attention",
+      "paper-seed-oss",
+      "lab-two-counter"
     ],
     "goals": [
       "对照完整逻辑前缀、实际forward输入宽度和已有KV的位置数",
@@ -16348,7 +16488,9 @@
       "lab-chatglm-context-budget",
       "course-inference-cache-allocation",
       "course-training-memory-lifecycle",
-      "course-hybrid-attention"
+      "course-hybrid-attention",
+      "model-seed-oss",
+      "lab-two-counter"
     ],
     "goals": [
       "说明每层缓存保存的内容，以及复用旧值的因果条件",

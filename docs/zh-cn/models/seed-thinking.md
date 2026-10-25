@@ -30,7 +30,8 @@
     "course-controlling-policy-changes",
     "course-small-reward-training",
     "course-rl-resource-costs",
-    "course-mixture-of-experts"
+    "course-mixture-of-experts",
+    "model-seed-oss"
   ],
   "sources": [
     {

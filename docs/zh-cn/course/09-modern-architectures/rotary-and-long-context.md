@@ -29,6 +29,7 @@ related:
   - course-architecture-budgets
   - model-qwen3
   - model-gemma-history
+  - model-seed-oss
 goals:
   - 用二维旋转和矩阵乘法证明固定内容下的相对角度关系
   - 解释相邻配对与前后半区配对需要匹配投影通道

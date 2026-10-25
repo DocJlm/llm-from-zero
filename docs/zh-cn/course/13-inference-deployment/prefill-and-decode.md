@@ -23,6 +23,8 @@ related:
   - course-training-profiling
   - course-causal-attention
   - course-flash-attention
+  - paper-seed-oss
+  - lab-two-counter
 goals:
   - 对照完整逻辑前缀、实际forward输入宽度和已有KV的位置数
   - 从矩阵形状推导prefill与decode的主要前向FLOPs

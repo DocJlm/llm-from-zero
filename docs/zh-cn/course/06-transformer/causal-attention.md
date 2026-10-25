@@ -24,6 +24,7 @@ related:
   - course-autoregressive-sampling
   - course-language-model-evaluation
   - course-token-embeddings
+  - model-seed-oss
 goals:
   - 从输入和投影矩阵算出Q、K、V及其形状
   - 按行完成缩放、因果mask、softmax和加权求和
