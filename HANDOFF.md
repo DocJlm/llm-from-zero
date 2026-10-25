@@ -1,5 +1,12 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Lab156完整运行层与队列）**：2026-10-25，Goal active，父e6c4ba3e。分块验证、CPU完整预算计划、可恢复输入队列、方向/合同/OOD/成对与三seed报告已实现。见RUN_GUIDE/AMENDMENTS_03、reading/reservation-translation-run-v1.md和reservation-translation-run-acceptance-v1.json。
+
+> **实际检查**：15验证计划/17报告/18队列检查通过；新SFT/Don6步与2+4全状态同，各343张量叶，24重复更新/48反向。队列真实强制终止恢复、游标/篡改/重入/编码失败分母通过；11成员包外一批→复制目录→续跑→完成复开，16行同字节，复开0加载/推理。测试8+条件OOD8为0/16，干预0/16对；缺seed29/43，均值null。首轮过早复开被锁拒绝留证，未提交中断计算未知不补编。
+
+> **直接下一与边界**：按reservation-translation-run-v1/adoption-next.md实现F源文+4候选融合、教学PTQ/实际packed开销，再四候选/实验正式页与交互验收。CPU计划teacher2000、SFT/Doff/Don1000、三seed、global32/micro2/eval8/rollout127，仅计划未执行；F/GPU/DDP未实现。旧Lab156有155文件保持、4文件有快照；260旧源+2新部分锁文档/4263个Lab155文件/4候选/设计保持。正式361+7不变。0论文全文/新Datawhale信用/上游权重/安装/模型API/GPU/代理/云费/听核/浏览器。全家族17方向/逐篇/最终公开验收继续，私有备份，未公开/complete。
+
+
 > **最新续作定位（Lab156神经核心与恢复）**：2026-10-25，Goal active，父331c5e76。teacher7540736/student1009664参数，SFT/教师前缀Doff/学生前缀Don与CPU训练恢复、输入专用包已完成。详reading/reservation-translation-core-v1.md、NEURAL_GUIDE/AMENDMENTS_02及reservation-translation-core-acceptance-v1.json。
 
 > **实际检查**：29机制/11坏checkpoint与弱教师门槛拒绝通过；四组12与新进程5+7全部状态同，teacher643/三student各343张量叶，三学生初始化同。96重复诊断更新/192神经反向，最长仍12；四组验证均0/8，教师90%前提未满足。13成员包外四模型16输入及改ID内容一致，共192实际输入行；四组测试8+条件OOD8均0/16，不冒称能力或完整测试。

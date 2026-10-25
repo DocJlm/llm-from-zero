@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\156-reservation-translation\reservation_queue.py", line 36, in __enter__
+    msvcrt.locking(self.file.fileno(),msvcrt.LK_NBLCK,1)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\research\reservation-translation-run-v1\check-queue.py", line 51, in <module>
+    after=run_queue(model,inputs,root/'crashed',batch_size=4);committed_calls.update(after['summary']['calls_committed'])
+  File "D:\零基础入门大模型\labs\156-reservation-translation\reservation_queue.py", line 74, in run_queue
+    with Lease(out/'queue.lock'):
+         ~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\156-reservation-translation\reservation_queue.py", line 41, in __enter__
+    self.file.close();self.file=None;raise QueueBusy('queue has a live OS lease holder') from error
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+reservation_queue.QueueBusy: queue has a live OS lease holder

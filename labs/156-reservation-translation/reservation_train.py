@@ -49,15 +49,21 @@ class Sampler:
         self.order=s['order'];self.cursor=s['cursor'];self.epoch=s['epoch'];self.rng.set_state(s['rng'])
 
 @torch.no_grad()
-def evaluate(model,vocab,inputs,truth):
+def evaluate(model,vocab,inputs,truth,batch_size=8):
+    if type(batch_size) is not int or batch_size<1 or not inputs:raise ValueError('invalid validation batch size or empty inputs')
+    by={(t['id'],t['instruction_lang']):t for t in truth};keys=[(r['id'],r['instruction_lang']) for r in inputs]
+    if len(set(keys))!=len(keys) or len(by)!=len(truth) or set(keys)!=set(by):raise ValueError('validation identity mismatch')
+    truth=[by[k] for k in keys]
     previous=model.training;model.eval()
     try:
-        source=inputs_tensor(inputs,vocab)
-        target=pad([vocab.encode(t['reference'],128,bos=True) for t in truth])
-        total,count=token_loss(model(source,target[:,:-1]),target[:,1:])
-        responses=translate(model,vocab,inputs,127)
+        totals=[];count=0;responses=[]
+        for start in range(0,len(inputs),batch_size):
+            batch=inputs[start:start+batch_size];target_rows=truth[start:start+batch_size]
+            source=inputs_tensor(batch,vocab);target=pad([vocab.encode(t['reference'],128,bos=True) for t in target_rows])
+            total,n=token_loss(model(source,target[:,:-1]),target[:,1:]);totals.append(float(total));count+=n
+            responses.extend(translate(model,vocab,batch,127))
         graded=score_dataset(inputs,truth,responses)
-        return {'loss':float(total)/count,'tokens':count,'summary':summarize(graded),'responses':responses,
+        return {'loss':math.fsum(totals)/count,'tokens':count,'batch_size':batch_size,'batches':len(totals),'summary':summarize(graded),'responses':responses,
                 'budget_exhausted':sum(r['generation_status']=='budget_exhausted' for r in responses)}
     finally:model.train(previous)
 
@@ -89,7 +95,7 @@ def validate_checkpoint(c,config,model):
 
 def run_training(args):
     started=time.perf_counter();data=Path(args.data).resolve();vocab_path=Path(args.vocabulary).resolve();out=Path(args.out).resolve()
-    if args.mode not in {'teacher','sft','doff','don'} or args.steps<1 or args.batch_size<1 or args.microbatch<1 or args.threads<1 or not 0<args.until<=args.steps:raise ValueError('invalid run budget')
+    if args.mode not in {'teacher','sft','doff','don'} or args.steps<1 or args.batch_size<1 or args.microbatch<1 or args.threads<1 or args.warmup<1 or args.eval_batch_size<1 or not 0<args.until<=args.steps:raise ValueError('invalid run budget')
     if not 1<=args.rollout_tokens<=127:raise ValueError('invalid rollout budget')
     torch.set_num_threads(args.threads);torch.use_deterministic_algorithms(True);torch.manual_seed(args.seed);random.seed(args.seed)
     vocab_file=json.loads(vocab_path.read_text('utf8'));vocab=Vocabulary(vocab_file['tokens'])
@@ -112,7 +118,7 @@ def run_training(args):
     elif args.teacher or args.diagnostic_teacher:raise ValueError('teacher options only for distillation')
     config={'mode':args.mode,'architecture':model.config,'seed':args.seed,'total_steps':args.steps,'batch_size':args.batch_size,'microbatch':args.microbatch,
             'threads':args.threads,'torch_version':str(torch.__version__),'device':'cpu','dtype':'float32','deterministic':True,
-            'learning_rate':3e-4,'warmup':min(2,args.steps),'clip_norm':1.,'weight_decay':.01,'validation_every':args.eval_every,
+            'learning_rate':3e-4,'warmup':min(args.warmup,args.steps),'clip_norm':1.,'weight_decay':.01,'validation_every':args.eval_every,'validation_batch_size':args.eval_batch_size,
             'rollout_tokens':args.rollout_tokens,'validation_tokens':127,'diagnostic_teacher':args.diagnostic_teacher,'teacher_gate':.9,
             'teacher_sha256':file_hash(args.teacher) if teacher else None,'initial_digest':initial_digest,
             'files':{p:file_hash(data/p) for p in ['train/inputs.jsonl','train/targets.jsonl','validation/inputs.jsonl','validation/truth.jsonl']},
@@ -137,7 +143,7 @@ def run_training(args):
         out.mkdir(parents=True,exist_ok=False);json_atomic(out/'config.json',config)
     def validation():
         nonlocal best_state,best_key,best_step
-        result=evaluate(model,vocab,validation_inputs,validation_truth);result['step']=step;validations.append(result)
+        result=evaluate(model,vocab,validation_inputs,validation_truth,args.eval_batch_size);result['step']=step;validations.append(result)
         key=[result['summary']['joint_rate'],-result['loss']]
         if best_key is None or key>best_key:
             best_key=key;best_step=step;best_state=copy.deepcopy(model.state_dict())
