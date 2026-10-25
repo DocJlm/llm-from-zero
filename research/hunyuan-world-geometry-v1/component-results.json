@@ -1,0 +1,605 @@
+{
+  "passed": true,
+  "groups": 21,
+  "examples": [
+    {
+      "name": "Z_depth_not_ray_length",
+      "corner": [
+        -1.0,
+        -0.5,
+        2.0
+      ],
+      "distance": 2.291287899017334,
+      "Z": 2
+    },
+    {
+      "name": "camera_world_inverse_roundtrip",
+      "world_corner": [
+        5.0,
+        1.5,
+        2.0
+      ],
+      "c2w": [
+        [
+          [
+            0.0,
+            0.0,
+            1.0,
+            3.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            2.0
+          ],
+          [
+            -1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ],
+      "w2c": [
+        [
+          [
+            0.0,
+            0.0,
+            -1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            -2.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -3.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "worldgen_and_worldrecon_backprojection_agree",
+      "points": 6
+    },
+    {
+      "name": "positive_depth_predicate_does_not_check_finite",
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            true
+          ]
+        ]
+      ],
+      "contract_requires_finite": true
+    },
+    {
+      "name": "SE3_inverse_requires_orthonormal_R",
+      "nonrigid_input_rejected_by_our_contract": true,
+      "helper_does_not_validate_rotation": true
+    },
+    {
+      "name": "pytorch3d_row_transform_algebra",
+      "xyz_signs": [
+        -1,
+        -1,
+        1
+      ],
+      "points": 6,
+      "rasterizer_executed": false
+    },
+    {
+      "name": "point_renderer_mask_means_hole",
+      "depth_samples": [
+        [
+          [
+            [
+              -1.0,
+              -1.0
+            ],
+            [
+              2.0,
+              3.0
+            ]
+          ]
+        ]
+      ],
+      "hole_mask": [
+        [
+          [
+            [
+              1.0
+            ],
+            [
+              0.0
+            ]
+          ]
+        ]
+      ],
+      "not_valid_mask": true
+    },
+    {
+      "name": "pose_conditioning_normalization_loses_global_similarity",
+      "normalized_positions": [
+        [
+          0.09999999403953552,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.8999999761581421,
+          0.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "name": "depth_prior_normalized_per_view",
+      "input": [
+        [
+          [
+            [
+              1.0,
+              2.0
+            ],
+            [
+              3.0,
+              4.0
+            ]
+          ],
+          [
+            [
+              10.0,
+              20.0
+            ],
+            [
+              30.0,
+              40.0
+            ]
+          ]
+        ]
+      ],
+      "normalized": [
+        [
+          [
+            [
+              0.0,
+              0.33333298563957214
+            ],
+            [
+              0.6666659712791443,
+              0.9999989867210388
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.33333298563957214
+            ],
+            [
+              0.6666659712791443,
+              0.9999989867210388
+            ]
+          ]
+        ]
+      ],
+      "not_raw_metric_output": true
+    },
+    {
+      "name": "constant_and_zero_depth_prior_both_map_zero",
+      "distinct_validity_not_in_this_normalizer": true
+    },
+    {
+      "name": "UV_grid_actual_shape_and_aspect",
+      "shape": [
+        2,
+        4,
+        2
+      ],
+      "not_same_as_separate_RoPE": true
+    },
+    {
+      "name": "sinusoidal_grid_embedding",
+      "shape": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "name": "current_preprocessing_possible_low_resolution",
+      "nominal_long_edge": 259,
+      "effective": 252,
+      "width_height": [
+        252,
+        182
+      ],
+      "not_proof_of_paper_benchmark_config": true
+    },
+    {
+      "name": "first_image_transform_is_not_per_image_transform",
+      "second_fx_with_first_transform": 97.29730224609375,
+      "correct_second_fx": 48.64864864864865,
+      "scope": "static pipeline currently shares first-image transform; equal original sizes avoid this case"
+    },
+    {
+      "name": "K_resize_and_crop_projection",
+      "pixel_in": [
+        300.0,
+        210.0,
+        1.0
+      ],
+      "pixel_out": [
+        147.0,
+        50.5,
+        1.0
+      ],
+      "half_pixel_convention_separate": true
+    },
+    {
+      "name": "matched_count_not_unique_camera_coverage",
+      "missing_row_accepted_by_helper": true,
+      "our_protocol_requires_unique_complete_ids": true
+    },
+    {
+      "name": "missing_one_depth_disables_depth_prior",
+      "npy_readback": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0
+        ]
+      ],
+      "cv2_not_called": true
+    },
+    {
+      "name": "depth_display_not_metric_roundtrip",
+      "display_pixels": [
+        [
+          0,
+          85
+        ],
+        [
+          170,
+          255
+        ]
+      ],
+      "raw_npy": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          3.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "name": "RoPE_caller_offset_2x3",
+      "inferred_HW": [
+        3,
+        4
+      ],
+      "patch_first_coords": [
+        0.0,
+        -0.25
+      ],
+      "max_rotation_delta": 2.366025447845459,
+      "special_tokens": 7
+    },
+    {
+      "name": "RoPE_caller_offset_4x6",
+      "inferred_HW": [
+        5,
+        7
+      ],
+      "patch_first_coords": [
+        -0.4,
+        -0.5714285714285714
+      ],
+      "max_rotation_delta": 2.3968021869659424,
+      "special_tokens": 7
+    },
+    {
+      "name": "Attention_passes_same_offset_positions_to_Q_K",
+      "top_level_forwards": 1,
+      "trainable_parameters": 288,
+      "weights_random": true,
+      "output_shape": [
+        1,
+        13,
+        8
+      ],
+      "CPU_FP32_SDPA": true
+    }
+  ],
+  "function_calls": {
+    "depth_to_camera_coords": 3,
+    "depth_to_world_coords_points": 1,
+    "closed_form_inverse_se3": 2,
+    "depth2pcd": 1,
+    "points_padding": 1,
+    "normalize_poses": 2,
+    "normalize_depth": 3,
+    "create_uv_grid": 1,
+    "position_grid_to_embed": 1,
+    "compute_adaptive_target_size": 1,
+    "_calculate_resize_dims": 3,
+    "compute_preprocessing_transform": 2,
+    "load_prior_camera": 3,
+    "_read_depth_file": 2,
+    "load_prior_depth": 1,
+    "save_depth_png": 1,
+    "save_depth_npy": 1,
+    "_rotate_half": 6
+  },
+  "source_extractions": [
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/models/utils/geometry.py",
+      "sha256": "6fc0e9dc348c6c31d0d4151920da2ba4ccf61f7355a821a8a95731f9e21637b6",
+      "name": "depth_to_camera_coords",
+      "lines": [
+        5,
+        55
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/models/utils/geometry.py",
+      "sha256": "6fc0e9dc348c6c31d0d4151920da2ba4ccf61f7355a821a8a95731f9e21637b6",
+      "name": "depth_to_world_coords_points",
+      "lines": [
+        57,
+        89
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/models/utils/geometry.py",
+      "sha256": "6fc0e9dc348c6c31d0d4151920da2ba4ccf61f7355a821a8a95731f9e21637b6",
+      "name": "closed_form_inverse_se3",
+      "lines": [
+        92,
+        111
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldgen/src/pointcloud.py",
+      "sha256": "40f3a8263ce2e8c58b544d95b48f0df18a6a8300c678e56519463b135807d4e8",
+      "name": "points_padding",
+      "lines": [
+        22,
+        25
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldgen/src/pointcloud.py",
+      "sha256": "40f3a8263ce2e8c58b544d95b48f0df18a6a8300c678e56519463b135807d4e8",
+      "name": "depth2pcd",
+      "lines": [
+        205,
+        211
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/models/utils/priors.py",
+      "sha256": "1eae61e8e9c434f8036eed555c9c5ae4ef0fd2a6a0760d7cd3e18d25580c46d5",
+      "name": "normalize_poses",
+      "lines": [
+        4,
+        105
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/models/utils/priors.py",
+      "sha256": "1eae61e8e9c434f8036eed555c9c5ae4ef0fd2a6a0760d7cd3e18d25580c46d5",
+      "name": "normalize_depth",
+      "lines": [
+        108,
+        168
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/models/utils/grid.py",
+      "sha256": "5f693867e618e0b5f24cf1303bb6fdca5db4acc6b7586102512b4412c989b6d7",
+      "name": "position_grid_to_embed",
+      "lines": [
+        4,
+        43
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/models/utils/grid.py",
+      "sha256": "5f693867e618e0b5f24cf1303bb6fdca5db4acc6b7586102512b4412c989b6d7",
+      "name": "create_uv_grid",
+      "lines": [
+        47,
+        90
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/utils/inference_utils.py",
+      "sha256": "5a6ae4bd79960f2d9c8d35315c6f47073eb58ddd2b7d036b73a8305851050420",
+      "name": "_calculate_resize_dims",
+      "lines": [
+        45,
+        53
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/utils/inference_utils.py",
+      "sha256": "5a6ae4bd79960f2d9c8d35315c6f47073eb58ddd2b7d036b73a8305851050420",
+      "name": "compute_adaptive_target_size",
+      "lines": [
+        164,
+        174
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/utils/inference_utils.py",
+      "sha256": "5a6ae4bd79960f2d9c8d35315c6f47073eb58ddd2b7d036b73a8305851050420",
+      "name": "compute_preprocessing_transform",
+      "lines": [
+        181,
+        199
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/utils/inference_utils.py",
+      "sha256": "5a6ae4bd79960f2d9c8d35315c6f47073eb58ddd2b7d036b73a8305851050420",
+      "name": "load_prior_camera",
+      "lines": [
+        202,
+        257
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/utils/inference_utils.py",
+      "sha256": "5a6ae4bd79960f2d9c8d35315c6f47073eb58ddd2b7d036b73a8305851050420",
+      "name": "_read_depth_file",
+      "lines": [
+        260,
+        282
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/utils/inference_utils.py",
+      "sha256": "5a6ae4bd79960f2d9c8d35315c6f47073eb58ddd2b7d036b73a8305851050420",
+      "name": "load_prior_depth",
+      "lines": [
+        285,
+        327
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/utils/save_utils.py",
+      "sha256": "f326a54f5c069a007f4e07c55e49b94ff2825b5c0bd0bb9f00fcf49fd45acecf",
+      "name": "save_depth_png",
+      "lines": [
+        57,
+        63
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/utils/save_utils.py",
+      "sha256": "f326a54f5c069a007f4e07c55e49b94ff2825b5c0bd0bb9f00fcf49fd45acecf",
+      "name": "save_depth_npy",
+      "lines": [
+        66,
+        70
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-primary-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/models/layers/norm_rope.py",
+      "sha256": "13559a14227432a6f3e538864f9857329af24b2d708d87964b58dc48fd314e2a",
+      "name": "PositionGetter",
+      "lines": [
+        10,
+        23
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-primary-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/models/layers/norm_rope.py",
+      "sha256": "13559a14227432a6f3e538864f9857329af24b2d708d87964b58dc48fd314e2a",
+      "name": "_rotate_half",
+      "lines": [
+        26,
+        28
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-primary-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/models/layers/norm_rope.py",
+      "sha256": "13559a14227432a6f3e538864f9857329af24b2d708d87964b58dc48fd314e2a",
+      "name": "NormalizedRotaryPositionEmbedding2D",
+      "lines": [
+        31,
+        139
+      ]
+    },
+    {
+      "path": ".references/hunyuan-world-geometry-v1/HY-World-2.0/hyworld2/worldrecon/hyworldmirror/models/layers/attention.py",
+      "sha256": "65fe32ff3eb002046e792c6663963cbc286181aa452b38c0892fcb66aaa3f5f0",
+      "name": "Attention",
+      "lines": [
+        21,
+        97
+      ]
+    }
+  ],
+  "actual_random_attention_forwards": 1,
+  "actual_RoPE_forwards": 6,
+  "new_autograd_calls": 0,
+  "new_optimizer_updates": 0,
+  "pretrained_model_runs": 0,
+  "not_executed": [
+    "PyTorch3D rasterizer",
+    "OpenCV depth resize/PNG loader",
+    "full image pipeline",
+    "multiGPU collectives",
+    "pretrained WorldMirror/WorldStereo"
+  ],
+  "fixtures": [
+    {
+      "path": "research/hunyuan-world-geometry-v1/fixtures/cameras.json",
+      "bytes": 410,
+      "sha256": "6797449858812b1ca1979366cabd9b06a59d0df0f4d3d5f95e2fa49f6783ca2a"
+    },
+    {
+      "path": "research/hunyuan-world-geometry-v1/fixtures/depth-display.png",
+      "bytes": 71,
+      "sha256": "b53abbf5e401786f068dbf900d64f9af2e4621cefe95b9a212008a4741e5b195"
+    },
+    {
+      "path": "research/hunyuan-world-geometry-v1/fixtures/depth-raw.npy",
+      "bytes": 144,
+      "sha256": "e8072b61f5d81a3cc4dc59b9d5e14187b20b5d8a3ddd8e6d0bc5128bda5f27aa"
+    },
+    {
+      "path": "research/hunyuan-world-geometry-v1/fixtures/depths/image_a.npy",
+      "bytes": 144,
+      "sha256": "e8072b61f5d81a3cc4dc59b9d5e14187b20b5d8a3ddd8e6d0bc5128bda5f27aa"
+    },
+    {
+      "path": "research/hunyuan-world-geometry-v1/fixtures/duplicate-cameras.json",
+      "bytes": 158,
+      "sha256": "68558669272a09538ee1acc1bc0427e0705d588e695a27580b131c74d6800cab"
+    },
+    {
+      "path": "research/hunyuan-world-geometry-v1/fixtures/image_a.png",
+      "bytes": 1277,
+      "sha256": "02aa4c00b56a673446407ec64b13a7a74f65ad8b4f5e7f740fcf77910713929f"
+    },
+    {
+      "path": "research/hunyuan-world-geometry-v1/fixtures/image_b.png",
+      "bytes": 3782,
+      "sha256": "d4d8c296a8cab0e96f35facaed27b5a4b669c336006e2afcd32f53cd34751736"
+    }
+  ]
+}
