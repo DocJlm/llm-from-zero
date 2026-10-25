@@ -69,4 +69,4 @@ python -B -X utf8 report_cli.py score --inputs data-v2/diagnostic/test/inputs.js
 
 `queue-package-v1.zip`包含一个原创12步SFT模型、16条无真值输入和推理队列代码。项目外先处理一批，将部分队列复制到另一目录再续跑，最后复开已完成队列；核查结果见研究`package-checks.json`。包内没有生成器、训练器、语义评分器或报告器，不宣称操作系统沙箱。
 
-后续从四候选融合与教学PTQ继续，之后再整合正式实验页和交互；具体顺序见[当前续作定位](../../research/reservation-translation-run-v1/adoption-next.md)。
+后续已增加四候选融合核心，见[融合说明](FUSION_GUIDE.md)。接下来完成教学PTQ及F/PTQ的队列接入，再整合正式实验页和交互；具体顺序见[当前续作定位](../../research/reservation-translation-fusion-v1/adoption-next.md)。

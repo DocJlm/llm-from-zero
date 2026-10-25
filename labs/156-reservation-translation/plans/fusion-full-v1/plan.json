@@ -1,0 +1,600 @@
+{
+  "format": "reservation-fusion-plan-1",
+  "executed": false,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "fusion_steps_per_seed": 1000,
+  "planned_fusion_updates": 3000,
+  "requires": "completed four provider models from plans/cpu-full-v1, including the existing teacher quality gate for Doff/Don",
+  "candidate_origin": "neural",
+  "candidate_count": 4,
+  "max_new_tokens_per_candidate": 127,
+  "fusion_input_limit": 2048,
+  "silent_truncation": false,
+  "audit_required_before_training": true,
+  "GPU_runtime_implemented": false,
+  "commands": [
+    {
+      "name": "candidates-train-seed17",
+      "argv": [
+        "candidate_cli.py",
+        "generate",
+        "--inputs",
+        "data-v2/full/train/inputs.jsonl",
+        "--models",
+        "runs/cpu-full-v1/teacher-seed17/model.pt",
+        "runs/cpu-full-v1/sft-seed17/model.pt",
+        "runs/cpu-full-v1/doff-seed17/model.pt",
+        "runs/cpu-full-v1/don-seed17/model.pt",
+        "--out",
+        "fusion-data-full-seed17/train"
+      ]
+    },
+    {
+      "name": "audit-train-seed17",
+      "argv": [
+        "fusion_audit_cli.py",
+        "--inputs",
+        "data-v2/full/train/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed17/train/candidates.jsonl",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--out",
+        "fusion-data-full-seed17/train/input-audit.json",
+        "--input-limit",
+        "2048"
+      ]
+    },
+    {
+      "name": "candidates-validation-seed17",
+      "argv": [
+        "candidate_cli.py",
+        "generate",
+        "--inputs",
+        "data-v2/full/validation/inputs.jsonl",
+        "--models",
+        "runs/cpu-full-v1/teacher-seed17/model.pt",
+        "runs/cpu-full-v1/sft-seed17/model.pt",
+        "runs/cpu-full-v1/doff-seed17/model.pt",
+        "runs/cpu-full-v1/don-seed17/model.pt",
+        "--out",
+        "fusion-data-full-seed17/validation"
+      ]
+    },
+    {
+      "name": "audit-validation-seed17",
+      "argv": [
+        "fusion_audit_cli.py",
+        "--inputs",
+        "data-v2/full/validation/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed17/validation/candidates.jsonl",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--out",
+        "fusion-data-full-seed17/validation/input-audit.json",
+        "--input-limit",
+        "2048"
+      ]
+    },
+    {
+      "name": "candidates-test-seed17",
+      "argv": [
+        "candidate_cli.py",
+        "generate",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--models",
+        "runs/cpu-full-v1/teacher-seed17/model.pt",
+        "runs/cpu-full-v1/sft-seed17/model.pt",
+        "runs/cpu-full-v1/doff-seed17/model.pt",
+        "runs/cpu-full-v1/don-seed17/model.pt",
+        "--out",
+        "fusion-data-full-seed17/test"
+      ]
+    },
+    {
+      "name": "audit-test-seed17",
+      "argv": [
+        "fusion_audit_cli.py",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed17/test/candidates.jsonl",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--out",
+        "fusion-data-full-seed17/test/input-audit.json",
+        "--input-limit",
+        "2048"
+      ]
+    },
+    {
+      "name": "candidates-ood-seed17",
+      "argv": [
+        "candidate_cli.py",
+        "generate",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--models",
+        "runs/cpu-full-v1/teacher-seed17/model.pt",
+        "runs/cpu-full-v1/sft-seed17/model.pt",
+        "runs/cpu-full-v1/doff-seed17/model.pt",
+        "runs/cpu-full-v1/don-seed17/model.pt",
+        "--out",
+        "fusion-data-full-seed17/ood"
+      ]
+    },
+    {
+      "name": "audit-ood-seed17",
+      "argv": [
+        "fusion_audit_cli.py",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed17/ood/candidates.jsonl",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--out",
+        "fusion-data-full-seed17/ood/input-audit.json",
+        "--input-limit",
+        "2048"
+      ]
+    },
+    {
+      "name": "train-seed17",
+      "argv": [
+        "fusion_train_cli.py",
+        "--data",
+        "data-v2/full",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--train-candidates",
+        "fusion-data-full-seed17/train/candidates.jsonl",
+        "--validation-candidates",
+        "fusion-data-full-seed17/validation/candidates.jsonl",
+        "--out",
+        "runs/fusion-full-seed17",
+        "--steps",
+        "1000",
+        "--seed",
+        "17",
+        "--batch-size",
+        "32",
+        "--microbatch",
+        "2",
+        "--eval-batch-size",
+        "4",
+        "--eval-every",
+        "50",
+        "--warmup",
+        "50"
+      ]
+    },
+    {
+      "name": "infer-test-seed17",
+      "argv": [
+        "fusion_infer_cli.py",
+        "--model",
+        "runs/fusion-full-seed17/model.pt",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed17/test/candidates.jsonl",
+        "--out",
+        "runs/fusion-full-seed17/test"
+      ]
+    },
+    {
+      "name": "infer-ood-seed17",
+      "argv": [
+        "fusion_infer_cli.py",
+        "--model",
+        "runs/fusion-full-seed17/model.pt",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed17/ood/candidates.jsonl",
+        "--out",
+        "runs/fusion-full-seed17/ood"
+      ]
+    },
+    {
+      "name": "candidates-train-seed29",
+      "argv": [
+        "candidate_cli.py",
+        "generate",
+        "--inputs",
+        "data-v2/full/train/inputs.jsonl",
+        "--models",
+        "runs/cpu-full-v1/teacher-seed29/model.pt",
+        "runs/cpu-full-v1/sft-seed29/model.pt",
+        "runs/cpu-full-v1/doff-seed29/model.pt",
+        "runs/cpu-full-v1/don-seed29/model.pt",
+        "--out",
+        "fusion-data-full-seed29/train"
+      ]
+    },
+    {
+      "name": "audit-train-seed29",
+      "argv": [
+        "fusion_audit_cli.py",
+        "--inputs",
+        "data-v2/full/train/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed29/train/candidates.jsonl",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--out",
+        "fusion-data-full-seed29/train/input-audit.json",
+        "--input-limit",
+        "2048"
+      ]
+    },
+    {
+      "name": "candidates-validation-seed29",
+      "argv": [
+        "candidate_cli.py",
+        "generate",
+        "--inputs",
+        "data-v2/full/validation/inputs.jsonl",
+        "--models",
+        "runs/cpu-full-v1/teacher-seed29/model.pt",
+        "runs/cpu-full-v1/sft-seed29/model.pt",
+        "runs/cpu-full-v1/doff-seed29/model.pt",
+        "runs/cpu-full-v1/don-seed29/model.pt",
+        "--out",
+        "fusion-data-full-seed29/validation"
+      ]
+    },
+    {
+      "name": "audit-validation-seed29",
+      "argv": [
+        "fusion_audit_cli.py",
+        "--inputs",
+        "data-v2/full/validation/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed29/validation/candidates.jsonl",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--out",
+        "fusion-data-full-seed29/validation/input-audit.json",
+        "--input-limit",
+        "2048"
+      ]
+    },
+    {
+      "name": "candidates-test-seed29",
+      "argv": [
+        "candidate_cli.py",
+        "generate",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--models",
+        "runs/cpu-full-v1/teacher-seed29/model.pt",
+        "runs/cpu-full-v1/sft-seed29/model.pt",
+        "runs/cpu-full-v1/doff-seed29/model.pt",
+        "runs/cpu-full-v1/don-seed29/model.pt",
+        "--out",
+        "fusion-data-full-seed29/test"
+      ]
+    },
+    {
+      "name": "audit-test-seed29",
+      "argv": [
+        "fusion_audit_cli.py",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed29/test/candidates.jsonl",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--out",
+        "fusion-data-full-seed29/test/input-audit.json",
+        "--input-limit",
+        "2048"
+      ]
+    },
+    {
+      "name": "candidates-ood-seed29",
+      "argv": [
+        "candidate_cli.py",
+        "generate",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--models",
+        "runs/cpu-full-v1/teacher-seed29/model.pt",
+        "runs/cpu-full-v1/sft-seed29/model.pt",
+        "runs/cpu-full-v1/doff-seed29/model.pt",
+        "runs/cpu-full-v1/don-seed29/model.pt",
+        "--out",
+        "fusion-data-full-seed29/ood"
+      ]
+    },
+    {
+      "name": "audit-ood-seed29",
+      "argv": [
+        "fusion_audit_cli.py",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed29/ood/candidates.jsonl",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--out",
+        "fusion-data-full-seed29/ood/input-audit.json",
+        "--input-limit",
+        "2048"
+      ]
+    },
+    {
+      "name": "train-seed29",
+      "argv": [
+        "fusion_train_cli.py",
+        "--data",
+        "data-v2/full",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--train-candidates",
+        "fusion-data-full-seed29/train/candidates.jsonl",
+        "--validation-candidates",
+        "fusion-data-full-seed29/validation/candidates.jsonl",
+        "--out",
+        "runs/fusion-full-seed29",
+        "--steps",
+        "1000",
+        "--seed",
+        "29",
+        "--batch-size",
+        "32",
+        "--microbatch",
+        "2",
+        "--eval-batch-size",
+        "4",
+        "--eval-every",
+        "50",
+        "--warmup",
+        "50"
+      ]
+    },
+    {
+      "name": "infer-test-seed29",
+      "argv": [
+        "fusion_infer_cli.py",
+        "--model",
+        "runs/fusion-full-seed29/model.pt",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed29/test/candidates.jsonl",
+        "--out",
+        "runs/fusion-full-seed29/test"
+      ]
+    },
+    {
+      "name": "infer-ood-seed29",
+      "argv": [
+        "fusion_infer_cli.py",
+        "--model",
+        "runs/fusion-full-seed29/model.pt",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed29/ood/candidates.jsonl",
+        "--out",
+        "runs/fusion-full-seed29/ood"
+      ]
+    },
+    {
+      "name": "candidates-train-seed43",
+      "argv": [
+        "candidate_cli.py",
+        "generate",
+        "--inputs",
+        "data-v2/full/train/inputs.jsonl",
+        "--models",
+        "runs/cpu-full-v1/teacher-seed43/model.pt",
+        "runs/cpu-full-v1/sft-seed43/model.pt",
+        "runs/cpu-full-v1/doff-seed43/model.pt",
+        "runs/cpu-full-v1/don-seed43/model.pt",
+        "--out",
+        "fusion-data-full-seed43/train"
+      ]
+    },
+    {
+      "name": "audit-train-seed43",
+      "argv": [
+        "fusion_audit_cli.py",
+        "--inputs",
+        "data-v2/full/train/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed43/train/candidates.jsonl",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--out",
+        "fusion-data-full-seed43/train/input-audit.json",
+        "--input-limit",
+        "2048"
+      ]
+    },
+    {
+      "name": "candidates-validation-seed43",
+      "argv": [
+        "candidate_cli.py",
+        "generate",
+        "--inputs",
+        "data-v2/full/validation/inputs.jsonl",
+        "--models",
+        "runs/cpu-full-v1/teacher-seed43/model.pt",
+        "runs/cpu-full-v1/sft-seed43/model.pt",
+        "runs/cpu-full-v1/doff-seed43/model.pt",
+        "runs/cpu-full-v1/don-seed43/model.pt",
+        "--out",
+        "fusion-data-full-seed43/validation"
+      ]
+    },
+    {
+      "name": "audit-validation-seed43",
+      "argv": [
+        "fusion_audit_cli.py",
+        "--inputs",
+        "data-v2/full/validation/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed43/validation/candidates.jsonl",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--out",
+        "fusion-data-full-seed43/validation/input-audit.json",
+        "--input-limit",
+        "2048"
+      ]
+    },
+    {
+      "name": "candidates-test-seed43",
+      "argv": [
+        "candidate_cli.py",
+        "generate",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--models",
+        "runs/cpu-full-v1/teacher-seed43/model.pt",
+        "runs/cpu-full-v1/sft-seed43/model.pt",
+        "runs/cpu-full-v1/doff-seed43/model.pt",
+        "runs/cpu-full-v1/don-seed43/model.pt",
+        "--out",
+        "fusion-data-full-seed43/test"
+      ]
+    },
+    {
+      "name": "audit-test-seed43",
+      "argv": [
+        "fusion_audit_cli.py",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed43/test/candidates.jsonl",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--out",
+        "fusion-data-full-seed43/test/input-audit.json",
+        "--input-limit",
+        "2048"
+      ]
+    },
+    {
+      "name": "candidates-ood-seed43",
+      "argv": [
+        "candidate_cli.py",
+        "generate",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--models",
+        "runs/cpu-full-v1/teacher-seed43/model.pt",
+        "runs/cpu-full-v1/sft-seed43/model.pt",
+        "runs/cpu-full-v1/doff-seed43/model.pt",
+        "runs/cpu-full-v1/don-seed43/model.pt",
+        "--out",
+        "fusion-data-full-seed43/ood"
+      ]
+    },
+    {
+      "name": "audit-ood-seed43",
+      "argv": [
+        "fusion_audit_cli.py",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed43/ood/candidates.jsonl",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--out",
+        "fusion-data-full-seed43/ood/input-audit.json",
+        "--input-limit",
+        "2048"
+      ]
+    },
+    {
+      "name": "train-seed43",
+      "argv": [
+        "fusion_train_cli.py",
+        "--data",
+        "data-v2/full",
+        "--vocabulary",
+        "prepared-v2/full/vocabulary.json",
+        "--train-candidates",
+        "fusion-data-full-seed43/train/candidates.jsonl",
+        "--validation-candidates",
+        "fusion-data-full-seed43/validation/candidates.jsonl",
+        "--out",
+        "runs/fusion-full-seed43",
+        "--steps",
+        "1000",
+        "--seed",
+        "43",
+        "--batch-size",
+        "32",
+        "--microbatch",
+        "2",
+        "--eval-batch-size",
+        "4",
+        "--eval-every",
+        "50",
+        "--warmup",
+        "50"
+      ]
+    },
+    {
+      "name": "infer-test-seed43",
+      "argv": [
+        "fusion_infer_cli.py",
+        "--model",
+        "runs/fusion-full-seed43/model.pt",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed43/test/candidates.jsonl",
+        "--out",
+        "runs/fusion-full-seed43/test"
+      ]
+    },
+    {
+      "name": "infer-ood-seed43",
+      "argv": [
+        "fusion_infer_cli.py",
+        "--model",
+        "runs/fusion-full-seed43/model.pt",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--candidates",
+        "fusion-data-full-seed43/ood/candidates.jsonl",
+        "--out",
+        "runs/fusion-full-seed43/ood"
+      ]
+    }
+  ],
+  "sources": {
+    "fusion_plan_cli.py": "17c1aa894b4e06a14fbb3237470906217802d9b6104d85d750ed5bd0dffded29",
+    "fusion_audit_cli.py": "2950f49671402eb4c7ed6d8db47ecaf315bf9d80baae29d4dc68c2b98575ec6d",
+    "candidate_cli.py": "d419d56f818f0696e647d7b992e837a6c35f35d0c1640d844660fded9b39f292",
+    "reservation_candidates.py": "c8f67eaf3a0e0e83ca9d92664945ca23196fa95c750173d098b92a3d9d5b2d9e",
+    "reservation_fusion_io.py": "62e25392dfaf634cf13171c4f42e9413bd2edf84f0245c5f5faa3d46b15ec479",
+    "reservation_fusion.py": "9e05ca4a91de16bbe5d1d3e68a93af40de421d0d9737398f6579dc14a78fa49f",
+    "reservation_fusion_train.py": "8fe2d3698621624478be02e267a2cf6c627d265504d261986d1fe476b0647755",
+    "fusion_train_cli.py": "f014d542570b16e704b5622f041f1cc102072bdb04cb100068d8faf7b36cdd6a",
+    "fusion_infer_cli.py": "44a52f58ff8291e3be8494aa56608bfefa4ec6a6f9e858321283cc274938a6b9",
+    "reservation_queue.py": "a94b6509561a8b0432bbf329cd200a7e9d5011b1886dd9e2b70894b717287a36",
+    "queue_cli.py": "6b5f3e8fc0d7aba545ea135b9dce3d804c5f908a145d3ad5cc0da52b8e9b46bc",
+    "reservation_model.py": "7f1fd14ab5e12822df8e8ef935eae5bb369bba24e961da9e4e985f56c4fce241",
+    "reservation_io.py": "8f0f75626240f463e13e1762d97a3e29712e15a9a959441860f1abe42175b2c5",
+    "reservation_infer.py": "1490bf540e87a672c01f04fefcdb588659cb67a3ee56044729cc71b6a7c29940",
+    "reservation_train.py": "2a1805735b781317c8b554707fb1c7fd9af58d778a614969b8e69105f09d8888",
+    "reservation_score.py": "b8e05ab250506dad03de934f763411b8df994302ebe25655e9d738a5100cbb0c",
+    "protocol_contract.py": "a24fa4659f6b6ddf35ef7c3294293e82088cbd7d59ddd12036364a117a4ee187"
+  },
+  "vocabulary_sha256": "51195c5e3dc43df91b8427c0d9719142730bef6098246a42fa650d68f3af2ddb",
+  "scope": "three-seed full-data design; building/listing does not execute provider generation or training"
+}
