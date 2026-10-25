@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（混元三维形状源码与三候选）**：2026-10-25，Goal active，父1c893ba3。56新源锁中36直接全文/2映射全文、10直接部分/2映射部分、4未读/2仅身份；另3旧许可完成范围映射。见reading/hunyuan-3d-code-v1.md与hunyuan-3d-code-acceptance-v1.json。
+
+> **检查与写作**：54CPU检查通过，5真实小组件顶层前向、3autograd、0优化更新；参考/MC记录器单列，没有完整模型/网格生成。家族与2.0候选v2、新1.0带读各8节6题，5公式/5本地链接通过；正式349+7不变。Lite/Std、三种归一化、4096/DINOLarge、MoE与Flow正向/终点零步长、MC端点差异已记录。
+
+> **直接下一与保持**：按hunyuan-3d-code-v1/adoption-next.md补1.0三平面查询、2.0 Paint及2.1 PBR/RoPE/UV必要链，再2.1/2.5独立带读与完整原创实验。当前无完整实验设计/新Lab；World正文未读、2.5未知不补写。docs/labs和旧候选保持；0权重/安装/API/GPU/代理/费用/新Datawhale信用，无browser/preview。旧审阅试听不扩；其余家族/17方向/逐篇阅读/公开验收继续，私有备份未公开/complete。
+
+
 > **最新续作定位（混元三维四报告首批已读）**：2026-10-25，Goal active，父42599c1e。1.0v5/2.0v5/2.1v1/2.5v1共67文字页、34原页图表及3英文README全文完成；4旧Datawhale记录映射不增信用。详reading/hunyuan-3d-primary-v1.md与hunyuan-3d-primary-acceptance-v1.json。
 
 > **产物与下一**：家族专题/2.0带读两候选各8节6答案，3公式/3本地链接与14组原创算术通过；正式349+7不变。按hunyuan-3d-primary-v1/adoption-contract.md核必要源码与采样/归一化/SDF/Flow/PBR/RoPE疑点，补1.0/2.1/2.5独立带读、完整原创实验，再世界表示。当前无新Lab编号或完整实验设计，不把笔记/算术当模型运行。

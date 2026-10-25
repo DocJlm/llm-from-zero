@@ -1,0 +1,1851 @@
+{
+  "date": "2026-10-25",
+  "parent_commit": "1c893ba322128e13a0232488181b9e7764cd6cf8",
+  "files": [
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/infer/image_to_views.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/infer/image_to_views.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/infer/image_to_views.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 5540,
+      "sha256": "755917d8188a13b3c6eaae342ce0412260a587105019e1bde8ba9051b6f12d6d",
+      "reading": "full_text_read",
+      "line_count": 131,
+      "read_ranges": [
+        [
+          1,
+          131
+        ]
+      ],
+      "observations": [
+        "Lite顺序0..5，Std解格后重排0,2,4,5,3,1。输出pils为原图在前，但后续重建移到最后。",
+        "调用传generat而正式pipeline参数是generator，错误拼写被kwargs吞入；全局seed仍可能影响结果，不能直接断言不确定。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/infer/image_to_views.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "infer/image_to_views.py",
+        "git_blob": "ce8318e36e63409a922ba6ecea212a8dec9f649e",
+        "bytes": 5540
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/infer/views_to_mesh.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/infer/views_to_mesh.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/infer/views_to_mesh.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 6294,
+      "sha256": "38787fcaee211992f83f8f9946a5f19081633d7dc025a5ce44e06d37b789e41a",
+      "reading": "full_text_read",
+      "line_count": 157,
+      "read_ranges": [
+        [
+          1,
+          157
+        ]
+      ],
+      "observations": [
+        "同一Std重排后原图由第一张移到末尾，predictor的最后一个全零相机标识据此才对应正确。",
+        "GIF支路没有自动校验每帧意义；采用不引入该外部媒体路径。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/infer/views_to_mesh.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "infer/views_to_mesh.py",
+        "git_blob": "c7a771020aac599e75a44617313f18ce9e2ae88f",
+        "bytes": 6294
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/mvd/hunyuan3d_mvd_lite_pipeline.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/mvd/hunyuan3d_mvd_lite_pipeline.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/mvd/hunyuan3d_mvd_lite_pipeline.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 17829,
+      "sha256": "656f746aebfe99632c6a57f859e1d411e57e3457159ebcc54e7e17ad42703b9e",
+      "reading": "full_text_read",
+      "line_count": 392,
+      "read_ranges": [
+        [
+          1,
+          392
+        ]
+      ],
+      "observations": [
+        "Lite默认640x960，潜图40像素小格固定布局权重3,2.5,2,1.5,2,2.5，乘(2+16(t/1000)^5)/3；对应tau=1,5/6,2/3,1/2,2/3,5/6。",
+        "wrapper传guidance_scale被kwargs忽略，Lite函数默认75步而wrapper实际50步。固定40切片不应声称支持任意分辨率相同视角布局。",
+        "参考分支同样加噪，原图裁剪返回值覆盖与Std一致；prepare_latents签名latents实参被忽略。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/mvd/hunyuan3d_mvd_lite_pipeline.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "mvd/hunyuan3d_mvd_lite_pipeline.py",
+        "git_blob": "b43b1cbaeb0128f70832e3ec523f73fef799ab61",
+        "bytes": 17829
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/mvd/hunyuan3d_mvd_std_pipeline.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/mvd/hunyuan3d_mvd_std_pipeline.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/mvd/hunyuan3d_mvd_std_pipeline.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 20262,
+      "sha256": "cb2754a6985771ac4b5a47dfe61a2c858d3f64cca8d20aeefb82f41a8259ec64",
+      "reading": "full_text_read",
+      "line_count": 473,
+      "read_ranges": [
+        [
+          1,
+          473
+        ]
+      ],
+      "observations": [
+        "参考分支每次加同噪声级别，self-attn processor写字典后读取pop并拼参考特征。不同于2.0 Paint论文的固定t=0参考分支。",
+        "Std默认guidance_scale=2，guidance_curve缺省为常数；视角增强行只是注释，不能说默认Std跑论文自适应空间权重。",
+        "recenter_img返回的裁剪图被下一行to_rgb_image(image)覆盖，不过前者对白前景/背景有原地修改；不能称完全无作用。",
+        "prepare_latents支持外给latent和generator，但encode_image.sample及参考randn_like使用全局RNG，单保存generator不足以恢复整个流程。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/mvd/hunyuan3d_mvd_std_pipeline.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "mvd/hunyuan3d_mvd_std_pipeline.py",
+        "git_blob": "0b9753face566ae0798860267f18000a73e60ae0",
+        "bytes": 20262
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/mvd/utils.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/mvd/utils.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/mvd/utils.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 3782,
+      "sha256": "148ddb5a6b9a4b25940665b60ce423eb6d7179d55e4d6a941939bc7aa82a37f5",
+      "reading": "full_text_read",
+      "line_count": 87,
+      "read_ranges": [
+        [
+          1,
+          87
+        ]
+      ],
+      "observations": [
+        "RGBA白底alpha合成，randint255,256只生成255但消耗RNG；white_out_background原地改图并把亮前景压到235。recenter按非零alpha裁剪，空mask/单行ROI不能直接处理。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/mvd/utils.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "mvd/utils.py",
+        "git_blob": "7c7c5516735e0911fc169aa6f5b53ec88e49895d",
+        "bytes": 3782
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/configs/svrm.yaml",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/configs/svrm.yaml",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/configs/svrm.yaml",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 792,
+      "sha256": "8167f087b9bd2b298c2a84cd4e44b9ac36ff133dab8665384fc4902b3712122d",
+      "reading": "full_text_read",
+      "line_count": 32,
+      "read_ranges": [
+        [
+          1,
+          32
+        ]
+      ],
+      "observations": [
+        "DINO-v2 B/14，64平方x1024的三平面查询，16层/16头，120输出通道。upsample_time=2仍须查实现，不能据字面断定执行两层卷积。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/configs/svrm.yaml",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "svrm/configs/svrm.yaml",
+        "git_blob": "79d12e6dfc49a60e789b6b1586523045bb39a741",
+        "bytes": 792
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/models/svrm.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/models/svrm.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/models/svrm.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 11941,
+      "sha256": "9fc6ceff610f1ebdd0505c92a2fde04a27d3fbb8745d1bd49e0556910174b5f3",
+      "reading": "full_text_read",
+      "line_count": 295,
+      "read_ranges": [
+        [
+          1,
+          295
+        ]
+      ],
+      "observations": [
+        "图像特征按(b m) l d -> b (l m) d交错合并；默认384三维网格，范围[-.6,.6]。marching_cubes查询的是负SDF，坐标除mesh_size-1，OBJ再置换轴[1,2,0]。",
+        "点云聚类/平滑/简化及xatlas、CUDA纹理烘焙未执行；UV的v翻转与颜色power .8属于实际导出链，不能把输出RGB当原始场数值。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/models/svrm.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "svrm/ldm/models/svrm.py",
+        "git_blob": "ba54edba746049bdcac92b19ec172340b984c1aa",
+        "bytes": 11941
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/translator/img_to_triplane.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/translator/img_to_triplane.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/translator/img_to_triplane.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 5503,
+      "sha256": "8d5d253f6c5adc59d3daae67b7b237474b9ea9f84288de44debf4cd56a459aef",
+      "reading": "full_text_read",
+      "line_count": 127,
+      "read_ranges": [
+        [
+          1,
+          127
+        ]
+      ],
+      "observations": [
+        "实际is_conv_upsampler=False，线性输出120x16再view/permute成4倍高宽；upsample_time不控制这个分支。三平面pos_emb为可学参数。",
+        "cam_cond参数未在translator直接使用，相机信息由上游编码特征承载，需继续核camera-modulated DINO。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/translator/img_to_triplane.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "svrm/ldm/modules/translator/img_to_triplane.py",
+        "git_blob": "e1125bdfad1432ee9398604c4a27d4514cdaf5de",
+        "bytes": 5503
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/x_transformer.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/x_transformer.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/x_transformer.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 20168,
+      "sha256": "e1471ac666f662ba537df9a2df9554e91768e5016f36a32e55ba6058b89aecc9",
+      "reading": "downloaded_not_read",
+      "line_count": 641,
+      "read_ranges": [],
+      "observations": [],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/x_transformer.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "svrm/ldm/modules/x_transformer.py",
+        "git_blob": "5fc15bf9cfe0111a910e7de33d04ffdec3877576",
+        "bytes": 20168
+      }
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/encoders/dinov2_mod.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/encoders/dinov2_mod.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/encoders/dinov2_mod.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 2389,
+      "sha256": "be14302c11bb6c96eb40d43dd02d6e45744f00b397d7aecc2ca609c7240166fa",
+      "reading": "full_text_read",
+      "line_count": 67,
+      "read_ranges": [
+        [
+          1,
+          67
+        ]
+      ],
+      "observations": [
+        "类名Frozen并非冻结证明；实际硬编码dinov2_vitb14，调用forward_features_with_camera后拼cls+patch。已读外层推理入口另行set_parameter_grad_false。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/encoders/dinov2_mod.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "svrm/ldm/modules/encoders/dinov2_mod.py",
+        "git_blob": "7e5be2574ac4fe68a3355fb10c2610dc6cf4001d",
+        "bytes": 2389
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/utils/camera_utils.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/utils/camera_utils.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/utils/camera_utils.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 2478,
+      "sha256": "6aa6ecf0233bd88d92447bcab1f94454a9a32510e820db3fb9a425d698788a12",
+      "reading": "full_text_read",
+      "line_count": 90,
+      "read_ranges": [
+        [
+          1,
+          90
+        ]
+      ],
+      "observations": [
+        "此辅助文件不是已读predictor使用的相机函数，不能拿它的外参约定替代实际入口。Rotation未导入的四元数辅助及转置变换未采用，不扩大为全部辅助函数修复。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/utils/camera_utils.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "svrm/utils/camera_utils.py",
+        "git_blob": "e67d652beab74593137a0e1cbaeb5edaf2a37648",
+        "bytes": 2478
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/predictor.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/predictor.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/predictor.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 6388,
+      "sha256": "498e0e22e4ff50ecc9f114a22f06b99cf9e47e71026bc48709e0f46f73abb0a0",
+      "reading": "full_text_read",
+      "line_count": 150,
+      "read_ranges": [
+        [
+          1,
+          150
+        ]
+      ],
+      "observations": [
+        "实际cam2world函数以弧度输入，六零仰角和60度间隔方位；20维相机为4x4矩阵展开+四内参，原图最后一项全零。输入实际Resize504，不是注释512。",
+        "init_model忽略传入ckpt_path而读固定相对路径；不下载/加载权重。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/predictor.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "svrm/predictor.py",
+        "git_blob": "c8b782913e3c2948776de04a84884ea5d820030c",
+        "bytes": 6388
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/rendering_neus/synthesizer.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/rendering_neus/synthesizer.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/rendering_neus/synthesizer.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 10341,
+      "sha256": "9d9fc971085a7e5badb71e002153c0ef2de03c1cb84f6b130a92a62bd53d5167",
+      "reading": "full_text_read",
+      "line_count": 277,
+      "read_ranges": [
+        [
+          1,
+          277
+        ]
+      ],
+      "observations": [
+        "NVIDIA proprietary源头许可头单独保留，不称全仓Apache。三平面特征实际拼接送MLP输出SDF和RGB；球体偏置调用已注释。",
+        "有限差分eps .01且坐标夹边；默认box_warp1.2，对应[-.6,.6]，importance depth为0。网格按ij查询和reshape；尚未读ImportanceRenderer内部三平面采样，不能声称完整渲染路径验证。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/rendering_neus/synthesizer.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "svrm/ldm/modules/rendering_neus/synthesizer.py",
+        "git_blob": "3833306cad0bdc8a8bac8b23ffd99b69c9a980f3",
+        "bytes": 10341
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/autoencoders/model.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/autoencoders/model.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/autoencoders/model.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 10461,
+      "sha256": "22ea23cb832017e628f139b06743de5ef54c4fcb298f532f94c99a4a25996893",
+      "reading": "full_text_read",
+      "line_count": 298,
+      "read_ranges": [
+        [
+          1,
+          298
+        ]
+      ],
+      "observations": [
+        "Gaussian按最后通道分均值/方差，默认采样，VAE.encode不自己乘scale；pipeline另处理scale。默认binary标志不校准距离。",
+        "初次读取请求1–310超实际298而失败，之后完整1–298直接读；失败不算已读。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/autoencoders/model.py",
+        "repo": "Hunyuan3D-2",
+        "commit": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "source_path": "hy3dgen/shapegen/models/autoencoders/model.py",
+        "git_blob": "7401d534d374c53ac308170db6271207a7db9168",
+        "bytes": 10461
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/autoencoders/attention_blocks.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/autoencoders/attention_blocks.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/autoencoders/attention_blocks.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 26121,
+      "sha256": "86590fe6b7dae1e3250d08df8291bc2825f754663a2335f31887c5f8065b6ed0",
+      "reading": "full_text_via_mapping",
+      "line_count": 699,
+      "read_ranges": [
+        [
+          1,
+          699
+        ]
+      ],
+      "observations": [
+        "以已读2.1全文为基线，全部差异已看：许可头删10行、0锐边时日志文字不同、删除注释调试行。逻辑相同；日志称using pc_size不代表实际补出锐边。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/autoencoders/attention_blocks.py",
+        "repo": "Hunyuan3D-2",
+        "commit": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "source_path": "hy3dgen/shapegen/models/autoencoders/attention_blocks.py",
+        "git_blob": "a8e568a160fa968711af2c71c3a2efc743a47860",
+        "bytes": 26121
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ],
+      "mapping": "geometry-range-differences.json"
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/autoencoders/attention_processors.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/autoencoders/attention_processors.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/autoencoders/attention_processors.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 3913,
+      "sha256": "9a461ddde9a2bf5ca0cd3961c3c1b86f9c81772066fe5b815bc497e0b5a8f053",
+      "reading": "downloaded_not_read",
+      "line_count": 96,
+      "read_ranges": [],
+      "observations": [],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/autoencoders/attention_processors.py",
+        "repo": "Hunyuan3D-2",
+        "commit": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "source_path": "hy3dgen/shapegen/models/autoencoders/attention_processors.py",
+        "git_blob": "f7b232eb0d16d67b9598a7e49f57d6616f2e5bed",
+        "bytes": 3913
+      }
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/autoencoders/volume_decoders.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/autoencoders/volume_decoders.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/autoencoders/volume_decoders.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 18300,
+      "sha256": "95ffab6bd0a11034bc2b7415fef1379e27c4d2238638f831a0456019d90484eb",
+      "reading": "partial_text_read",
+      "line_count": 435,
+      "read_ranges": [
+        [
+          1,
+          190
+        ]
+      ],
+      "observations": [
+        "Vanilla完整路径含resolution+1网格端点，ij排列、分块query并拼接。前面的邻域符号掩码已读，后面的层次与FlashVDM主体未读。不把文件名当完成FlashVDM核查。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/autoencoders/volume_decoders.py",
+        "repo": "Hunyuan3D-2",
+        "commit": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "source_path": "hy3dgen/shapegen/models/autoencoders/volume_decoders.py",
+        "git_blob": "d7bfd84647786b43d7815c788931326a305c7dca",
+        "bytes": 18300
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/autoencoders/surface_extractors.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/autoencoders/surface_extractors.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/autoencoders/surface_extractors.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 3895,
+      "sha256": "4b53ab319955b22957963e7d9872de46e2c47b2aa5d5d897d62ede64aecc13cd",
+      "reading": "full_text_read",
+      "line_count": 100,
+      "read_ranges": [
+        [
+          1,
+          100
+        ]
+      ],
+      "observations": [
+        "MC直接查grid_logit零面；坐标除resolution+1，而dense_grid端点含双端且resolution个间隔，存在一格比例差。DMC则负logit/分辨率、居中和翻面，不能和MC混写。异常变None需评分拒绝。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/autoencoders/surface_extractors.py",
+        "repo": "Hunyuan3D-2",
+        "commit": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "source_path": "hy3dgen/shapegen/models/autoencoders/surface_extractors.py",
+        "git_blob": "f4d8f63ab2cc56ddd2171f299519b226d77f2eba",
+        "bytes": 3895
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/denoisers/hunyuan3ddit.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/denoisers/hunyuan3ddit.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/denoisers/hunyuan3ddit.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 14984,
+      "sha256": "0288db52767927a03bbbd687eba253f4567493d3d6c24c97b289ea7a1acd13c3",
+      "reading": "full_text_read",
+      "line_count": 410,
+      "read_ranges": [
+        [
+          1,
+          410
+        ]
+      ],
+      "observations": [
+        "16双流+32单流。变量txt实际为DINO图像条件；双流各自投影QKV后合并注意力，单流连接条件与潜词元，最后只留潜词元。",
+        "pe=None且attention忽略kwargs中的pe，无序潜集合不因axes_dim参数就启用RoPE。timestep_embedding第三位置参数实际是max_period，self.time_factor传到该位置；默认1000时不能误解成更改time_factor关键字。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/denoisers/hunyuan3ddit.py",
+        "repo": "Hunyuan3D-2",
+        "commit": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "source_path": "hy3dgen/shapegen/models/denoisers/hunyuan3ddit.py",
+        "git_blob": "f6e22a0633b82b71cfdcaae256ff9d25c58db6b9",
+        "bytes": 14984
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/conditioner.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/conditioner.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/models/conditioner.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 9192,
+      "sha256": "c735ef7abbdd0fad089e684a237ef30a6cb7616c2faa49a30571d3640c2865c9",
+      "reading": "full_text_via_mapping",
+      "line_count": 257,
+      "read_ranges": [
+        [
+          1,
+          257
+        ]
+      ],
+      "observations": [
+        "全文通过2.1已读基线与所有差异阅读：无AutoModel选择及drop路径，其余编码/全零无条件/MV位置编码一致。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/models/conditioner.py",
+        "repo": "Hunyuan3D-2",
+        "commit": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "source_path": "hy3dgen/shapegen/models/conditioner.py",
+        "git_blob": "d0d848c3b0d82eba4e4453d2c266f8fa7a1aeaaa",
+        "bytes": 9192
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ],
+      "mapping": "geometry-range-differences.json"
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/pipelines.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/pipelines.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/pipelines.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 31934,
+      "sha256": "3eb438997fca59f682866f529f1984d4852d717577c24743e5d9bfd5566fa467",
+      "reading": "partial_text_read",
+      "line_count": 770,
+      "read_ranges": [
+        [
+          35,
+          109
+        ],
+        [
+          424,
+          510
+        ],
+        [
+          648,
+          770
+        ]
+      ],
+      "observations": [
+        "Flow分支np.linspace(0,1,N)，模型收到t/1000，CFG拼接cond在前uncond在后。指导参数>=0启用两路；guidance_scale0是无条件输出，负数关闭CFG而只走条件输出。",
+        "最终解码先除VAE scale。latent输出为缩放后的扩散空间；signature timesteps在该分支未传retrieve，外给latents也未传prepare_latents。默认callback_steps=None须由调用者指定。",
+        "trimesh导出逆序faces；当前没有模型/mesh运行，装载与其他pipeline分支未读。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/pipelines.py",
+        "repo": "Hunyuan3D-2",
+        "commit": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "source_path": "hy3dgen/shapegen/pipelines.py",
+        "git_blob": "fc8acc6a793264d50f62b5b69573c67dfe216d4b",
+        "bytes": 31934
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/schedulers.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/schedulers.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/schedulers.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 18997,
+      "sha256": "d3b25b84dac26f0e862cfc866da08df2d6592f01a0aaeda965782ab0fc1d8bba",
+      "reading": "partial_text_read",
+      "line_count": 480,
+      "read_ranges": [
+        [
+          1,
+          321
+        ]
+      ],
+      "observations": [
+        "Euler按正sigma_next-sigma加velocity，与常见反向时间命名不同。pipeline含1终点，scheduler又append1，最后一步位移0仍调用模型。",
+        "scale_noise采用sigma*noise+(1-sigma)*sample，与上述时间含义不同；当前已读Flow调用未使用它，不能用它解释训练路径。Consistency分支322–480未读。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/schedulers.py",
+        "repo": "Hunyuan3D-2",
+        "commit": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "source_path": "hy3dgen/shapegen/schedulers.py",
+        "git_blob": "13f0da86b278679d427498128392a7a1ad69b2e6",
+        "bytes": 18997
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/surface_loaders.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/surface_loaders.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/surface_loaders.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 6182,
+      "sha256": "59498b96540d3915c1afbdb52fa125b6e4564c6261a54de2d402a729b0ffc624",
+      "reading": "full_text_read",
+      "line_count": 164,
+      "read_ranges": [
+        [
+          1,
+          164
+        ]
+      ],
+      "observations": [
+        "推理normalize_mesh居中最长边至2*scale，普通.98、sharp .9999；与2.1预处理非负盒和Blender盒不同。",
+        "SharpEdge实际每类先249856再随机无放回子采样；默认新default_rng无固定seed。普通loader返回6列，含锐边标志的loader返回7列，必须匹配point_feats4。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/surface_loaders.py",
+        "repo": "Hunyuan3D-2",
+        "commit": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "source_path": "hy3dgen/shapegen/surface_loaders.py",
+        "git_blob": "793958dc61c158cef880ccfe6c5de312d92473cd",
+        "bytes": 6182
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/preprocessors.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/preprocessors.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/f8db63096c8282cb27354314d896feba5ba6ff8a/hy3dgen/shapegen/preprocessors.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 5992,
+      "sha256": "284dc24fabbf974bd6793ebd58e95b7700550d90371cacb96ad0889ec558de1e",
+      "reading": "full_text_read",
+      "line_count": 167,
+      "read_ranges": [
+        [
+          1,
+          167
+        ]
+      ],
+      "observations": [
+        "按alpha裁图/白底合成后image和mask都映射[-1,1]；exclusive bbox末行列未纳入，空mask在min处失败。MV按front,left,back,right索引排序，而非输入字典顺序。未执行cv2整条路径。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2/hy3dgen/shapegen/preprocessors.py",
+        "repo": "Hunyuan3D-2",
+        "commit": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "source_path": "hy3dgen/shapegen/preprocessors.py",
+        "git_blob": "8a9cb9ea1591363fb77f4e02351a0f945e3bc1ab",
+        "bytes": 5992
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/tools/watertight/watertight_and_sample.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/tools/watertight/watertight_and_sample.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/tools/watertight/watertight_and_sample.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 8808,
+      "sha256": "e9743c038c59c8dd6ceb9e077b0983d4985ed7d8d0533b5d7bd5220ad9053e21",
+      "reading": "full_text_read",
+      "line_count": 223,
+      "read_ranges": [
+        [
+          1,
+          223
+        ]
+      ],
+      "observations": [
+        "normalize减Vmin并除最长边x1.01，范围偏移到非负盒，不是中心化单位球。Watertight取epsilon-abs(sdf)的零面，实际是距离带边界，不是简单原SDF零面；采用PSEUDONORMAL。",
+        "每种表面124928点；volume249856、random_near249856、sharp_near124928，共624640个SDF查询，和伪代码两组数不能直接合并。三个label都取负igl距离并float16保存。",
+        "sharp采样为顶点法线/面法线阈值0.985的边长度加权；空锐边/零尺寸未守卫。新default_rng未种子化，纯np.random.seed不足以控制全部采样。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/tools/watertight/watertight_and_sample.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/tools/watertight/watertight_and_sample.py",
+        "git_blob": "9a1e684774db475931af9078a3cb153d935834c7",
+        "bytes": 8808
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/tools/render/render.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/tools/render/render.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/tools/render/render.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 35065,
+      "sha256": "f0ffb840f3ac281afc6e38200d003acbd415e31896c5b3d62b3853b3bd0c8da3",
+      "reading": "partial_text_read",
+      "line_count": 925,
+      "read_ranges": [
+        [
+          1,
+          110
+        ],
+        [
+          698,
+          925
+        ]
+      ],
+      "observations": [
+        "实际归一中心AABB且最长边1，metadata盒[-.5,.5]；与watertight脚本非负盒不同，采用完整预处理需显式统一坐标。",
+        "Hammersley有非均匀分段u变换和偏移，半径按逆平方采样后反算FOV，不是报告FOV均匀；默认24视图，与报告150相机区分。",
+        "非geo模式只六正交视图；Blender主体材质/节点/深度变换111–697未读，未运行Blender。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/tools/render/render.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/tools/render/render.py",
+        "git_blob": "17011e6e825b3f7977f910812bc59eda9f0c98b2",
+        "bytes": 35065
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/data/utils.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/data/utils.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/data/utils.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 5340,
+      "sha256": "a2c24c5243f0cacfd323ab969bd9ab26928e54393ce439eaf6ab4de73eb951fb",
+      "reading": "full_text_read",
+      "line_count": 186,
+      "read_ranges": [
+        [
+          1,
+          186
+        ]
+      ],
+      "observations": [
+        "读取worker/rank信息，seed使用hash组合；worker_init只种旧NumPy随机状态，不控制无参default_rng。collation按首样本keys合并张量；未采用safe_eval或其他无关工具。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/data/utils.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/data/utils.py",
+        "git_blob": "52adca1106abf1ce6375970eac7ac1fbe2824ff0",
+        "bytes": 5340
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/data/dit_asl.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/data/dit_asl.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/data/dit_asl.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 15137,
+      "sha256": "ff5c8c9b57fec20998783100fb5fb4f5e4c57943afcafb0d9f6a985803e0eb87",
+      "reading": "full_text_read",
+      "line_count": 384,
+      "read_ranges": [
+        [
+          1,
+          384
+        ]
+      ],
+      "observations": [
+        "数据集只读取surface.npz和24张候选渲染；SDF读取被注释，geo_points返回0，不能把DiT微调入口称VAE SDF联合训练。",
+        "表面前3坐标+3法线+可选锐边标志，法线重新归一；不再中心化表面坐标。JSON路径支路使用未定义data_list_json，目录支路不同。",
+        "ResampledShards缺省非确定且有放回，transform另建无参default_rng；验证也用同一随机IterableDataset，完整固定评测需另定义。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/data/dit_asl.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/data/dit_asl.py",
+        "git_blob": "21b045d06ebca12b544c974939a7ab4a56a6d349",
+        "bytes": 15137
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/autoencoders/model.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/autoencoders/model.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/autoencoders/model.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 12434,
+      "sha256": "b81a4586cc1148def7fe157c18071fb7dc50753cfbf1930932bbcbecbcb35829",
+      "reading": "full_text_read",
+      "line_count": 339,
+      "read_ranges": [
+        [
+          1,
+          339
+        ]
+      ],
+      "observations": [
+        "Gaussian logvar夹到[-30,20]，encode默认采后验、可选mode；latent_shape由配置决定。KL默认维度(1,2,3)对三维潜张量须显式dims，不能盲调。",
+        "encoder和post_kl/Transformer/geo_decoder分离；默认label_type=binary，不能仅凭SDF论文词就宣称输出已校准欧氏距离。FlashVDM解码为可选，未运行。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/autoencoders/model.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/models/autoencoders/model.py",
+        "git_blob": "3d782f5804e6caf09ba72a47c8b3d2ddbedc1570",
+        "bytes": 12434
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/autoencoders/attention_blocks.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/autoencoders/attention_blocks.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/autoencoders/attention_blocks.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 27004,
+      "sha256": "1cbd34f21102a33eed2106e445ec6a96b896b80e187564f40e2029779bb2cba8",
+      "reading": "full_text_read",
+      "line_count": 716,
+      "read_ranges": [
+        [
+          1,
+          716
+        ]
+      ],
+      "observations": [
+        "随机/锐边按配置分开randperm，再torch_cluster FPS；81920到4096是ratio1/20。pc_sharpedge_size0时没有锐边查询，几何元信息返回占位零点不等于注意力输入含真实锐边。",
+        "输入法线/标签与查询索引对应，normal_pe缺省False；前三维坐标Fourier和原特征拼接。其余attention/Fourier实现待核，不记全文。",
+        "补齐1–506，全文件已读。Fourier实际频率2^k*pi，原坐标在输出最前；注释的频率描述和顺序不能取代实现。",
+        "CrossAttentionDecoder返回线性occ，无sigmoid/tanh或欧氏距离校准；label_type只储存。KV cache需随物体重置，默认未启。平移/缩放坐标会改变查询特征，不能声称编码天然不变。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/autoencoders/attention_blocks.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/models/autoencoders/attention_blocks.py",
+        "git_blob": "71ce880a0fa12416763e4e753b77e191d2e935ff",
+        "bytes": 27004
+      },
+      "note_files": [
+        "reading-notes-01.json",
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/denoisers/hunyuandit.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/denoisers/hunyuandit.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/denoisers/hunyuandit.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 23996,
+      "sha256": "cb4d9f3504dea0ed3eba94963a8efd7bf92221b26613a7c8bba58e4ef7b6cd25",
+      "reading": "full_text_read",
+      "line_count": 667,
+      "read_ranges": [
+        [
+          1,
+          667
+        ]
+      ],
+      "observations": [
+        "21层时索引15–20为6个MoE层；0–9压入skip，11–20弹出，时间嵌入作为首词元，末层去掉首词元。不是每块AdaLN时间调制；默认timested_modulate=False。",
+        "发布配置不加序号PE/不pool图像；heads16时head_dim128，图像1024维。Q/K/V实际打包顺序按代码view/split，不凭常见伪代码重写等价性。",
+        "from_pretrained默认子目录v2-1；仅静态读装载方法，未调用下载/权重加载。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/denoisers/hunyuandit.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/models/denoisers/hunyuandit.py",
+        "git_blob": "05514c01012dd96c1eaec2966810e78575d1bcec",
+        "bytes": 23996
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/denoisers/moe_layers.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/denoisers/moe_layers.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/denoisers/moe_layers.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 7833,
+      "sha256": "a8d756a5fbe6941ad0dd68e4d1b0ea4fc6a84418f4c2e2b0a28cb4f2144ec240",
+      "reading": "full_text_read",
+      "line_count": 177,
+      "read_ranges": [
+        [
+          1,
+          177
+        ]
+      ],
+      "observations": [
+        "softmax top-k sorted=False，norm_topk_prob默认False，选中权重和不必为1。8路由专家之外另有共享FeedForward。",
+        "训练计算aux负载损失，AddAuxiliaryLoss前向返回原x但反向给aux梯度1；推理按专家重排并scatter_reduce累加，eval分支no_grad。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/denoisers/moe_layers.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/models/denoisers/moe_layers.py",
+        "git_blob": "dbcf210b0e43d6bf5ab957dd73c59e39561bab99",
+        "bytes": 7833
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/diffusion/flow_matching_sit.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/diffusion/flow_matching_sit.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/diffusion/flow_matching_sit.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 14990,
+      "sha256": "32925fd014a147825a002edcd07e84b1e616b1da3ab0081ab76401f5c5bc8e3a",
+      "reading": "full_text_read",
+      "line_count": 349,
+      "read_ranges": [
+        [
+          1,
+          349
+        ]
+      ],
+      "observations": [
+        "VAE nontrainable且encode在no_grad内采后验，再乘z_scale_factor；训练的是形状去噪器，不是SDF重建联合训练。",
+        "优化器仅可选训练图像编码器；实际条件编码器先冻结参数，必须看requires_grad和配置，不能凭参数名声称联合训练。每epoch以rank种子重设RNG。",
+        "sample暂关drop，结束设False；SingleImageEncoder初值却是True。因此开始阶段条件丢弃不能仅据drop_ratio .1断言启用。未执行PL/CUDA训练。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/diffusion/flow_matching_sit.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/models/diffusion/flow_matching_sit.py",
+        "git_blob": "7f94bb8056ef033e131e8a531808a0f343ade004",
+        "bytes": 14990
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/diffusion/transport/path.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/diffusion/transport/path.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/diffusion/transport/path.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 8325,
+      "sha256": "16321f9f76ab0385ec7433e8500453a5bebc46029a87966926f961d641a64187",
+      "reading": "partial_text_read",
+      "line_count": 220,
+      "read_ranges": [
+        [
+          1,
+          180
+        ]
+      ],
+      "observations": [
+        "完整ICPlan已读：x_t=t*x1+(1-t)*x0，u=x1-x0，0噪声/1数据。sigma构造参数在这一路并未改变线性插值。仅额外读到VP开头，其他计划不计完整。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/diffusion/transport/path.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/models/diffusion/transport/path.py",
+        "git_blob": "9c867929e9c570a5465c6bfd337cce27b0447041",
+        "bytes": 8325
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/diffusion/transport/transport.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/diffusion/transport/transport.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/diffusion/transport/transport.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 18017,
+      "sha256": "749ab441b9a301d50c323ebed7b2465a6dded439fe41fa8a1c0d30847b9ac90f",
+      "reading": "partial_text_read",
+      "line_count": 534,
+      "read_ranges": [
+        [
+          1,
+          243
+        ]
+      ],
+      "observations": [
+        "x0=randn_like，时间uniform或logit_normal再shift，velocity loss是非batch轴平方误差均值；模型返回必须和潜张量同shape。",
+        "读完velocity drift，score末段及Sampler未读，不称SDE/ODE工具完整检查。实际发布pipeline采用Euler而非这里的适配ODE积分器。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/diffusion/transport/transport.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/models/diffusion/transport/transport.py",
+        "git_blob": "6b51d028da744d1241345086be4a06af90eb3f10",
+        "bytes": 18017
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/configs/hunyuandit-finetuning-flowmatching-dinol518-bf16-lr1e5-4096.yaml",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/configs/hunyuandit-finetuning-flowmatching-dinol518-bf16-lr1e5-4096.yaml",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/configs/hunyuandit-finetuning-flowmatching-dinol518-bf16-lr1e5-4096.yaml",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 3571,
+      "sha256": "b6c69a712e68ace5bc94fd03266c6db92abc08d05d16e281607b24dc0d3f7266",
+      "reading": "full_text_read",
+      "line_count": 130,
+      "read_ranges": [
+        [
+          1,
+          130
+        ]
+      ],
+      "observations": [
+        "示例为4096潜词元、DINO Large，81920随机表面点/0锐边点但仍带锐边标志。train/val路径相同，定位小样本微调示例，不得当独立泛化评测。",
+        "10_0000_0000是配置步数上限而不是完成训练，8xH20/98G注释不是本项目实测。VAE从预训练取用，Flow Linear/velocity。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/configs/hunyuandit-finetuning-flowmatching-dinol518-bf16-lr1e5-4096.yaml",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/configs/hunyuandit-finetuning-flowmatching-dinol518-bf16-lr1e5-4096.yaml",
+        "git_blob": "857ff1e5ea6167d9259a79589029d3e98c3b0fb7",
+        "bytes": 3571
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/configs/hunyuandit-mini-overfitting-flowmatching-dinol518-bf16-lr1e4-4096.yaml",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/configs/hunyuandit-mini-overfitting-flowmatching-dinol518-bf16-lr1e4-4096.yaml",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/configs/hunyuandit-mini-overfitting-flowmatching-dinol518-bf16-lr1e4-4096.yaml",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 4159,
+      "sha256": "dafa537ecfb0faef476bdee5b2f02b3248310f89f884cd2f2c03d1743a6d3080",
+      "reading": "downloaded_not_read",
+      "line_count": 152,
+      "read_ranges": [],
+      "observations": [],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/configs/hunyuandit-mini-overfitting-flowmatching-dinol518-bf16-lr1e4-4096.yaml",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/configs/hunyuandit-mini-overfitting-flowmatching-dinol518-bf16-lr1e4-4096.yaml",
+        "git_blob": "b32a87eadc8bf1e8ef1043a273bc2e8380016517",
+        "bytes": 4159
+      }
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/pipelines.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/pipelines.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/pipelines.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 32244,
+      "sha256": "80d3d66be03e2ebe2f988cefcf488f2e5fa52656e8547c72dd44aaae4ad45714",
+      "reading": "partial_text_read",
+      "line_count": 783,
+      "read_ranges": [
+        [
+          490,
+          520
+        ],
+        [
+          658,
+          783
+        ]
+      ],
+      "observations": [
+        "2.1Flow与2.0同0->1和CFG拼接，增加Tensor image+mask旁路；_export先除scale。prepare_image签名前段和装载未读。未运行整个pipeline。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/pipelines.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/pipelines.py",
+        "git_blob": "71de472de2aa0e98461da4887d48d9cff8d88bb6",
+        "bytes": 32244
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/surface_loaders.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/surface_loaders.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/surface_loaders.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 9266,
+      "sha256": "c4a821fffd9ea9f121ac07a034faaa9e52350859cc667db955ae91c17ee1c001",
+      "reading": "full_text_read",
+      "line_count": 234,
+      "read_ranges": [
+        [
+          1,
+          234
+        ]
+      ],
+      "observations": [
+        "2.1同居中/scale归一化和sharp算法；文档称uniform不等于全流程确定性，底层mesh.sample和新default_rng分别耗随机源。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/surface_loaders.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/surface_loaders.py",
+        "git_blob": "cb638f367d4ca7a69078878aca5a36d5f60972dc",
+        "bytes": 9266
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/conditioner.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/conditioner.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/conditioner.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 9737,
+      "sha256": "137434197ff42e337cfb83fb67c317cce42c5b73c256bec5744af1497dc98cde",
+      "reading": "full_text_read",
+      "line_count": 274,
+      "read_ranges": [
+        [
+          1,
+          274
+        ]
+      ],
+      "observations": [
+        "图像编码器eval且requires_gradFalse；DINO输入从[-1,1]变[0,1]再ImageNet归一化，mask参数本身未用于forward。无条件嵌入全零；MV有固定视图位置编码，区别于形状潜集合。",
+        "SingleImageEncoder初值disable_drop=True，训练forward不会因.training自动开drop；实际开关需追调用。未重复调用尾部死代码，不采纳为双编码。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/conditioner.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/models/conditioner.py",
+        "git_blob": "5c03464be79dfe6bf3de416a7f667a7e8996ecc7",
+        "bytes": 9737
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/autoencoders/surface_extractors.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/autoencoders/surface_extractors.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/autoencoders/surface_extractors.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 7074,
+      "sha256": "203d1551ccef37e86f9809b9ac0fac68e8e4a2f633ca72a85408535595ae68e5",
+      "reading": "full_text_read",
+      "line_count": 164,
+      "read_ranges": [
+        [
+          1,
+          164
+        ]
+      ],
+      "observations": [
+        "2.1同MC端点除resolution+1及DMC负号；大部分新增说明不改变此实现。没有运行skimage/diso，后续坐标检查须明示MC返回点记录器。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/autoencoders/surface_extractors.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/models/autoencoders/surface_extractors.py",
+        "git_blob": "8282aa2dc4e7b2b18b5605edf5dea7f32880e696",
+        "bytes": 7074
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/hf/2-api.json",
+      "url": "https://huggingface.co/api/models/tencent/Hunyuan3D-2",
+      "final_url": "https://huggingface.co/api/models/tencent/Hunyuan3D-2",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 8564,
+      "sha256": "ff153b7ce763177c40382a4ced1d6e8415d1ba87d494c237f4647aecd2964916",
+      "reading": "identity_metadata_only",
+      "line_count": 1,
+      "read_ranges": [],
+      "observations": []
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/hf/21-api.json",
+      "url": "https://huggingface.co/api/models/tencent/Hunyuan3D-2.1",
+      "final_url": "https://huggingface.co/api/models/tencent/Hunyuan3D-2.1",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 5202,
+      "sha256": "9af494174bf8c8181c2fca29e1083ed6b551b880f64f91dacb389c37260e8416",
+      "reading": "identity_metadata_only",
+      "line_count": 1,
+      "read_ranges": [],
+      "observations": []
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/infer/utils.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/infer/utils.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/infer/utils.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 3387,
+      "sha256": "a6f4a4d2cf4d17da1674bf05d4e795867186a815197287761189cb9982823052",
+      "reading": "full_text_read",
+      "line_count": 96,
+      "read_ranges": [
+        [
+          1,
+          96
+        ]
+      ],
+      "observations": [
+        "seed_everything同时种random/旧NumPy/Torch，不能覆盖各处新default_rng。计时装饰器没有CUDA synchronize，不据其计时作本地GPU速度。冻结通过requires_grad显式实现。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/infer/utils.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "infer/utils.py",
+        "git_blob": "2e1504d8f12fedfff032045b0d942d448ea0fe5b",
+        "bytes": 3387
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/attention.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/attention.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/attention.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 16778,
+      "sha256": "b6861f48faae1f8275baf40374218fccdc44bcbe7743306533f282c8e532c466",
+      "reading": "partial_text_read",
+      "line_count": 466,
+      "read_ranges": [
+        [
+          367,
+          466
+        ]
+      ],
+      "observations": [
+        "AdaNorm先Fp32 LN，再由相机嵌入产生shift/scale；未知相机全零输入经过有bias的MLP，不等于零调制。",
+        "LRM先跨图像注意力后自注意力和FFN，translator的cam_emb未另行使用。前面的注意力核与checkpoint实现未读，不给全文件信用。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/attention.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "svrm/ldm/modules/attention.py",
+        "git_blob": "3a5fe7cdc6bed836e222c2e34af6ffd92289f814",
+        "bytes": 16778
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/encoders/dinov2/models/vision_transformer.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/encoders/dinov2/models/vision_transformer.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/encoders/dinov2/models/vision_transformer.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 15848,
+      "sha256": "dcc72d60c40ae0fffec338d5e0cbb4cd0f6f60e1eaaeb57140b539301b2c3caa",
+      "reading": "partial_text_read",
+      "line_count": 415,
+      "read_ranges": [
+        [
+          1,
+          177
+        ],
+        [
+          257,
+          312
+        ]
+      ],
+      "observations": [
+        "cam_embed为20->768->768两层MLP，经SiLU；每块及末norm接收cam_emb。没有因相机全零而跳过调制的条件。",
+        "列表支路指向非camera列表函数，chunked默认路径也须结合实际factory，当前只采用普通张量eval路径机制，不宣称全部入口可运行。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/encoders/dinov2/models/vision_transformer.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "svrm/ldm/modules/encoders/dinov2/models/vision_transformer.py",
+        "git_blob": "3d8e86a772704ede034146787157f7f325aac138",
+        "bytes": 15848
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/requirements.txt",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/requirements.txt",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/requirements.txt",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 1066,
+      "sha256": "ce8954023db68966a6fb2b80253b24c9da81ae48ee9d96f8f4a8d98b4cead289",
+      "reading": "full_text_read",
+      "line_count": 68,
+      "read_ranges": [
+        [
+          1,
+          68
+        ]
+      ],
+      "observations": [
+        "固定diffusers0.30.0、transformers4.46.0、numpy1.24.4、scipy1.14.1、einops0.8.0；timm/torchdiffeq等未固定。当前CPU环境不冒充这些完整依赖组合，0安装。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/requirements.txt",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "requirements.txt",
+        "git_blob": "d9f1e4dd360c331340699efef53c98468b3eac6d",
+        "bytes": 1066
+      },
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/diffusion/transport/__init__.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/diffusion/transport/__init__.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/diffusion/transport/__init__.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 3462,
+      "sha256": "3a84f703c88bc0ad9b4be89cd2cb880e59763ef59548fc2d32ac35eab0a8ed42",
+      "reading": "full_text_read",
+      "line_count": 97,
+      "read_ranges": [
+        [
+          1,
+          97
+        ]
+      ],
+      "observations": [
+        "SiT派生MIT头完整保留；Linear/velocity设置train/sample eps=0，其他路径的默认eps判断疑点不用于本章。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/diffusion/transport/__init__.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/models/diffusion/transport/__init__.py",
+        "git_blob": "71164eaf5c447f9fc7bf3bc6ab4e8d6e0c67a05c",
+        "bytes": 3462
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/diffusion/transport/integrators.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/diffusion/transport/integrators.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/diffusion/transport/integrators.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 4810,
+      "sha256": "7edc1ed10518ccb0527ccf59deccbdfc4ddc14221c8299cac859a1e242094e2a",
+      "reading": "downloaded_not_read",
+      "line_count": 142,
+      "read_ranges": [],
+      "observations": [],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/diffusion/transport/integrators.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/models/diffusion/transport/integrators.py",
+        "git_blob": "e2e011492ce8d7acc296df9bfe57d45ae01893e7",
+        "bytes": 4810
+      }
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/hf/2/hunyuan3d-dit-v2-0/config.yaml",
+      "url": "https://huggingface.co/tencent/Hunyuan3D-2/resolve/9cd649ba6913f7a852e3286bad86bfa9a2d83dcf/hunyuan3d-dit-v2-0/config.yaml",
+      "final_url": "https://huggingface.co/api/resolve-cache/models/tencent/Hunyuan3D-2/9cd649ba6913f7a852e3286bad86bfa9a2d83dcf/hunyuan3d-dit-v2-0%2Fconfig.yaml",
+      "redirect_query_omitted": true,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 1604,
+      "sha256": "70bbfcdd18b9686ee56fe011c3a059b222eae1f5450f904577c50f0e107a8a53",
+      "reading": "full_text_read",
+      "line_count": 68,
+      "read_ranges": [
+        [
+          1,
+          68
+        ]
+      ],
+      "observations": [
+        "2.0发布16双流+32单流、1024宽、64潜通道；DINO Giant1536宽40层。VAE3072词元，scale .9990943042622529。"
+      ],
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/hf/2/hunyuan3d-vae-v2-0-withencoder/config.yaml",
+      "url": "https://huggingface.co/tencent/Hunyuan3D-2/resolve/9cd649ba6913f7a852e3286bad86bfa9a2d83dcf/hunyuan3d-vae-v2-0-withencoder/config.yaml",
+      "final_url": "https://huggingface.co/api/resolve-cache/models/tencent/Hunyuan3D-2/9cd649ba6913f7a852e3286bad86bfa9a2d83dcf/hunyuan3d-vae-v2-0-withencoder%2Fconfig.yaml",
+      "redirect_query_omitted": true,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 353,
+      "sha256": "0c238d4eb120b1ad7e6c6fc299464090e7a02a4c2b6c3e17a35d81d78f61bd0f",
+      "reading": "full_text_read",
+      "line_count": 16,
+      "read_ranges": [
+        [
+          1,
+          16
+        ]
+      ],
+      "observations": [
+        "含encoder版point_feats4，不能只传XYZ+法线6列而丢掉所需第四特征；3072/64/width1024。"
+      ],
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/hf/21/hunyuan3d-dit-v2-1/config.yaml",
+      "url": "https://huggingface.co/tencent/Hunyuan3D-2.1/resolve/0b94677654c57bb9a6b6845cd7b704ccf551d327/hunyuan3d-dit-v2-1/config.yaml",
+      "final_url": "https://huggingface.co/api/resolve-cache/models/tencent/Hunyuan3D-2.1/0b94677654c57bb9a6b6845cd7b704ccf551d327/hunyuan3d-dit-v2-1%2Fconfig.yaml",
+      "redirect_query_omitted": true,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 2078,
+      "sha256": "a9e9b66f0163a9b827d730633ac88f47fcc8e3071dcbb9ee12d88ef7537c5c6e",
+      "reading": "full_text_read",
+      "line_count": 82,
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "observations": [
+        "2.1实际4096潜词元、2048宽21层、最后6层MoE8专家top2；DINO Large1024宽24层，与论文Giant不同。VAE81920随机点、0锐边点，point_feats4。"
+      ],
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/hf/21/hunyuan3d-vae-v2-1/config.yaml",
+      "url": "https://huggingface.co/tencent/Hunyuan3D-2.1/resolve/0b94677654c57bb9a6b6845cd7b704ccf551d327/hunyuan3d-vae-v2-1/config.yaml",
+      "final_url": "https://huggingface.co/api/resolve-cache/models/tencent/Hunyuan3D-2.1/0b94677654c57bb9a6b6845cd7b704ccf551d327/hunyuan3d-vae-v2-1%2Fconfig.yaml",
+      "redirect_query_omitted": true,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 409,
+      "sha256": "2f778706feb2a7c25b41f88733b3986cef3dff85f95e747fef902173e548ad8e",
+      "reading": "full_text_read",
+      "line_count": 19,
+      "read_ranges": [
+        [
+          1,
+          19
+        ]
+      ],
+      "observations": [
+        "独立VAE与shape pipeline同4096/64、8编码16解码，scale1.0039506158752403；不能沿用2.0的scale或论文3072上限。"
+      ],
+      "note_files": [
+        "reading-notes-01.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/encoders/dinov2/layers/block.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/encoders/dinov2/layers/block.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-1/454284503670312d4e06f6251c9be2f9f6d0fae7/svrm/ldm/modules/encoders/dinov2/layers/block.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 10208,
+      "sha256": "ad55aa0ecb5535b03b84c66c5ac80957acefaeca705471a1002f99655c541115",
+      "reading": "partial_text_read",
+      "line_count": 269,
+      "read_ranges": [
+        [
+          1,
+          125
+        ],
+        [
+          220,
+          269
+        ]
+      ],
+      "observations": [
+        "普通张量eval路径两个norm均接cam_emb，分别在attention/MLP之前；NestedTensorBlockMod转发该路径。",
+        "高drop训练/列表辅助126–219未读且未采用；列表代码存在cam_emb未传递的疑点，不扩为全面修复。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-1/svrm/ldm/modules/encoders/dinov2/layers/block.py",
+        "repo": "Hunyuan3D-1",
+        "commit": "454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "source_path": "svrm/ldm/modules/encoders/dinov2/layers/block.py",
+        "git_blob": "e36f8dadb0f44b1b53382dcce40826c97f80ad4c",
+        "bytes": 10208
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ]
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/schedulers.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/schedulers.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/schedulers.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 18997,
+      "sha256": "d3b25b84dac26f0e862cfc866da08df2d6592f01a0aaeda965782ab0fc1d8bba",
+      "reading": "partial_text_via_mapping",
+      "line_count": 480,
+      "read_ranges": [
+        [
+          1,
+          321
+        ]
+      ],
+      "observations": [
+        "全文件字节与2.0相同，但只承接已读1–321范围；未读Consistency不因hash相同变成已读。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/schedulers.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/schedulers.py",
+        "git_blob": "13f0da86b278679d427498128392a7a1ad69b2e6",
+        "bytes": 18997
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ],
+      "mapping": "geometry-range-differences.json"
+    },
+    {
+      "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/autoencoders/volume_decoders.py",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/autoencoders/volume_decoders.py",
+      "final_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/82920d643c0dc2f7bfd7255f45f62d386edfe60c/hy3dshape/hy3dshape/models/autoencoders/volume_decoders.py",
+      "redirect_query_omitted": false,
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 18300,
+      "sha256": "95ffab6bd0a11034bc2b7415fef1379e27c4d2238638f831a0456019d90484eb",
+      "reading": "partial_text_via_mapping",
+      "line_count": 435,
+      "read_ranges": [
+        [
+          1,
+          182
+        ]
+      ],
+      "observations": [
+        "全文件字节与2.0相同，仅映射已读Vanilla1–182，不把其余加速分支算已读。"
+      ],
+      "git_identity": {
+        "path": ".references/hunyuan-3d-code-v1/Hunyuan3D-2.1/hy3dshape/hy3dshape/models/autoencoders/volume_decoders.py",
+        "repo": "Hunyuan3D-2.1",
+        "commit": "82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "source_path": "hy3dshape/hy3dshape/models/autoencoders/volume_decoders.py",
+        "git_blob": "d7bfd84647786b43d7815c788931326a305c7dca",
+        "bytes": 18300
+      },
+      "note_files": [
+        "reading-notes-02.json"
+      ],
+      "mapping": "geometry-range-differences.json"
+    }
+  ],
+  "prior_cache_licenses_now_read": [
+    {
+      "path": ".references/hunyuan-3d-primary-v1/Hunyuan3D-1/LICENSE.txt",
+      "bytes": 16938,
+      "sha256": "ed9eb1e2c97f6d3f7dfcac411acc4f33ddf74ba22194062de66c0c5f66386344",
+      "reading": "full_text_read",
+      "read_ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "notes_in": "reading-notes-01.json/licenses"
+    },
+    {
+      "path": ".references/hunyuan-3d-primary-v1/Hunyuan3D-2/LICENSE",
+      "bytes": 17829,
+      "sha256": "94259df223918a5733677965c1bfe1774a2dba25042d9c3b47a3418ea6c1f324",
+      "reading": "full_text_read",
+      "read_ranges": [
+        [
+          1,
+          82
+        ]
+      ],
+      "notes_in": "reading-notes-01.json/licenses"
+    },
+    {
+      "path": ".references/hunyuan-3d-primary-v1/Hunyuan3D-2.1/LICENSE",
+      "bytes": 17914,
+      "sha256": "b79ac5e11ce063b6c6570dbe9686a45a03ba08bd248aa6aa82fb342a23a81c0c",
+      "reading": "full_text_via_mapping",
+      "read_ranges": [
+        [
+          1,
+          83
+        ]
+      ],
+      "notes_in": "reading-notes-01.json/licenses",
+      "mapping": "license-21-differences.json"
+    }
+  ],
+  "new_cache_files": 56,
+  "git_blob_verified_files": 50,
+  "reading_counts_new_cache": {
+    "full_text_read": 36,
+    "downloaded_not_read": 4,
+    "full_text_via_mapping": 2,
+    "partial_text_read": 10,
+    "identity_metadata_only": 2,
+    "partial_text_via_mapping": 2
+  },
+  "license_counts": {
+    "full_text_read": 2,
+    "full_text_via_mapping": 1
+  },
+  "external_partial_document": {
+    "url": "https://libigl.github.io/tutorial/#signed-distance",
+    "read_scope": "Signed Distance section and adjacent Marching Cubes/Facet Orientation explanation, web lines2222–2265",
+    "notes": "外向伪法线对封闭无自交流形网格定义内-1外+1；非watertight输入可能失败。用以解释上游对返回距离取负的约定，不宣称本地已运行IGL。"
+  },
+  "candidate_files": [
+    {
+      "path": "research/hunyuan-3d-code-v1/candidates/model-hunyuan-3d.md",
+      "bytes": 12669,
+      "sha256": "72786ee693d6677f10afbee0b5efc772ad7f0adee0a2ff5cc1207db3166a2270"
+    },
+    {
+      "path": "research/hunyuan-3d-code-v1/candidates/paper-hunyuan3d1.md",
+      "bytes": 10755,
+      "sha256": "5e10048810723b64b7b09c65c71cc8c02daa6eec5c9f71cd93380a925b2e9288"
+    },
+    {
+      "path": "research/hunyuan-3d-code-v1/candidates/paper-hunyuan3d2.md",
+      "bytes": 10385,
+      "sha256": "758da068cc1149cf4b51920d954e6ce0f1e77c687c2e000310f279ebc1d5dd92"
+    }
+  ],
+  "new_Datawhale_credit": 0,
+  "full_repository_read": false,
+  "texture_code_read": false,
+  "model_execution_evidence": "research/hunyuan-3d-code-v1/geometry-checks-v1.json",
+  "reading_notes": [
+    {
+      "path": "research/hunyuan-3d-code-v1/reading-notes-01.json",
+      "bytes": 11231,
+      "sha256": "1d6424d44e0ce99abfda7f32b22d007973f39cd848812330c898d733b0f2dc82"
+    },
+    {
+      "path": "research/hunyuan-3d-code-v1/reading-notes-02.json",
+      "bytes": 11655,
+      "sha256": "134b05e2310089ca39e8428741221b260e9dea2b2ebd1e6f85be75939f7f71ff"
+    }
+  ]
+}
