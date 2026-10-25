@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（World2原文与首批采用完成）**：2026-10-25，Goal active，父57dfa23a。World2 v1实际读44文字页/33原图页，4英文文档全文；3源码全文/3部分。12源锁与旧133源锁核验通过。详reading/hunyuan-world-primary-v1.md和hunyuan-world-primary-acceptance-v1.json。
+
+> **写作与核查**：世界专题/World2带读两候选各8节6答案，共7公式5本地链接；26组原创算术通过。倒数深度、异常检测绝对值/变动锚点、1−SSIM与门控均值平方已核源码；表5两行F1、低分辨率差异仍留疑。0模型前向/反传/更新，非完整模型复现。
+
+> **直接下一与边界**：按hunyuan-world-primary-v1/adoption-next.md补采用坐标/先验链与必要历史原文，具体化原创遮挡场景实验，再正式集成；然后翻译/专用、其余家族/17方向/Datawhale逐篇/整书公开验收。正式355+7、旧docs/labs/依赖不变；无新Lab或完整世界实验设计。0权重/安装/GPU/模型API/代理/云费/新Datawhale信用，无browser/preview。旧审阅试听不扩；私有备份，未公开/complete。
+
+
 > **最新续作定位（混元三维/Lab154六正式页完成）**：2026-10-25，Goal active，父650d2ba0。models/hunyuan-3d、papers/hunyuan3d1/2/21/25、labs/star-surface，两交互与441资源本地验收完成；正式355正文+7导航（180课程/47模型/62带读/65实验/1资源）。详reading/hunyuan-3d-formal-v1.md与hunyuan-3d-formal-acceptance-v1.json。
 
 > **实际检查**：391测试、2次生产构建，200渲染+200材质层状态、15手算状态、48种22px布局、36答案/13公式/72本地链接、7搜索、6页收藏进度/6互链/3代码复制通过。440资源HTTP摘要、浏览器下载2014成员包一致；项目外6encoder/64query复验，0训练/反传/更新。原Lab2118文件保持，短训练0/4与无零面结论不变，完整学习/GPU仍设计。
