@@ -1,0 +1,139 @@
+{
+  "scope": "Adopted mechanisms only; all three papers partially read. No source code or models executed.",
+  "papers": [
+    {
+      "name": "romantex-v1",
+      "version": "2503.19011v1",
+      "total_pages": 11,
+      "text_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11
+      ],
+      "visual_pages": [
+        4,
+        5,
+        6,
+        7,
+        11
+      ],
+      "notes": {
+        "3": "Method starts from image-conditioned multiview diffusion; frozen reference network supplies K/V; normal/CCM geometry and separate reference/multiview attention. Related-work coverage on this page is read, not the cited papers.",
+        "4": "Figure2 original viewed: t0 reference, t generation, parallel reference/self/multiview attention, RoPE on geometry-linked multiview branch. Eq3 rotation distinct from generic additive positional-bias Eq2.",
+        "5": "CCM is downsampled and quantized at UNet resolutions without VAE for correspondence path. Parallel SA frozen/MVA+RefA trained; dropout MVA via lambda_mv=0. Original Eq4 and8c additive notation conflicts with rotation prose; Eq6 has no relation sign and does not establish monotonic spatial decay. RoPE depends on content and oscillatory relative angles; do not repeat guaranteed identical-region maximum.",
+        "6": "Original Eq9 has unit coefficients, algebraically telescopes to fully conditioned estimate; Eq10 projection expression lacks a complete normalized projection specification. Do not silently repair and attribute to authors. Geometry/reference/MVA independently dropped with probability.1;6train/6-12inference views,SD2ZeroSNR,AdamW5e-5,2000warmup,author228GPUdays; no local cost claim.",
+        "7": "Original tables: CLIP-T .308 belowText2tex .318;CLIP-I .891 belowPaint3D-IPA .998. Text claims of best image fidelity need column-specific reading. User study50handcrafted+100generated geometries; four preference dimensions, not task accuracy. Rendered comparison shows multipleviews but not full mesh validation.",
+        "8": "3technicalartists25nonexperts each30randomsets. Fig5 component ablations described in text only, not separately visually inspected this page. Conclusion explicitly retains baked-in-lighting problem and future PBR work; do not call RomanTex a complete PBR solver.",
+        "11": "Original table4 duplicates w/o3D-awareRoPE labels for.123/.119, so cannot assign lastrow towithRoPE without correction source. Eq11 maskedUV error uses totalviewcount normalization; missing observations require explicit per-pixel valid count in original lab. Eq12 inspected: axis-wise sin/cos rotation construction; no proof of monotonic similarity decay. Supplemental references/metrics on page read, other reference pages not read."
+      }
+    },
+    {
+      "name": "materialmvp-v2",
+      "version": "2503.10289v2",
+      "total_pages": 12,
+      "version_boundary": "v2 revised 2025-07-30, later than Hunyuan3D2.5 June report; v1 not read; no retroactive attribution of v2 recipe to 2.5.",
+      "text_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "visual_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "notes": {
+        "3": "Figure2original: geometrynormal/position encoded thenconcatnoise; reference t0; MCAA albedo reference result routes toboth channels, other self/cross modules separate. Dualprompt consistency training compares two outputs against commonmaterial. Only selectedrelatedwork text read.",
+        "4": "312 reference candidates stated, but enumerated 3 fixed elevations*24 azimuths*3 HDR +24 random-elevation poses*1 pointlight yields240. No extra lights invented; unresolved count recorded. Reference1 pointlight probability.4;reference2 sameor±15degazimuth,otherpose/light variations allowed. Loss oneprediction PBR pluspairL2,lambda.1,not2.1code.15/twoaverages.",
+        "5": "Eq3albedoquery/refK/refV givesreferenceattention;Eq4adds SAME resultingtensor toMR residual, not2.5separateV+MLP. Twoindependent16x1024materialembeddings. Originaltable1 correctlymapped,176evalobjects/70kassets stated;SD2.1ZeroSNR5e-5,180GPUdays author-only. Comparisons use mixedtext/imageconditions.",
+        "6": "OriginalFig4textconditions hamburger/nightingale/walllamp;Fig5image armoredfigure/cup/Ganesha withfrontback pairs. Selectedvisuals showpatternalignment but do not establishmaterialgroundtruth or all-view success.",
+        "7": "OriginalFig6samebunny/teapot withdifferentmaterials;Fig7helmetandspaceshipfiveenvironmentlights. Distinguish fixedassetundernewlights from retrainedorregeneratedmaterial. Qualitativephysicalaccuracy language not opticalmeasurement. Ablationsection starts here, continuesp8.",
+        "8": "OriginalFig8one-stagevsSuperMat,consistencylossλ0, MCAA vsstandardsharing. Text admitsblankMRcanalsoavoidartifacts; hence absenceofblur alonecannotvalidatePBR. One-stagecomparison qualitative doesnot proveuniversalsuperiority. Conclusion read; bibliography not read."
+      }
+    },
+    {
+      "name": "flashvdm-v2",
+      "version": "2503.16302v2",
+      "total_pages": 22,
+      "text_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "visual_pages": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11,
+        12
+      ],
+      "notes": {
+        "3": "Fourstages imageencoding/diffusionsampling/VAEvolumedecoding/surfaceextraction. OriginalFig3separatesrepeatedDiT fromgridquerycrossattention. Authorbaseline75.8%decode23.9%sampling, notportableprofile; FP8/compileengineeringalsoaffectspeed. ApplyingtoHunyuan3D2Turbo not2.5recipe.",
+        "4": "OriginalFig4thinfeatures canliebetween same-signcoarsepoints; addnear-surface tSDF anddilation. Three decoder levers:querycount/KVcount/perquerynetwork. Fig5H20singlecase has .968total and .377decode, distinctfromtableaverages1.041/.491. Eq1notation f overloadsvalue/sign/intersectionindicator; treatalgorithmconceptually, notcopyasrunnableproof.",
+        "5": "Originalhistograms70800regions250cases:localqueriesoftenattendsmalltokensets, differentregionsdifferentsets. AdaptiveKVselectfromsamplequeries meanorunionTopN;localspatialgroups thenpacktorecoverGPUutilization. EfficientdecoderchangeswidthMLP/norm, requiresfinetuning;KVselectionitselftrainingfree.",
+        "6": "OriginalFig8guidancedistillthenstepdistillthenadversarialfinetune;targetEMA,Huber,multiphase,latentdiscriminator. Table1original1024V-IoU93.60->91.90 (1.70percentagepoints) and3072 96.11->95.55(.56pp); blanketless1%prose notallrows. 1024/3072 arelatenttokenlengths, notcubegridresolution. Eq3critic signconvention canassignlowerreal/higherfake; generatorobjective notseparatelyspecifiedhere, do notinventcompleteGANtrainingimplementation.",
+        "7": "Reconstructiontimemeasuredvolumegrid380;paragraphcalls1024/3072resolutions butpipelinecontextidentifiestokenlengths. GenerationULIP/Uni3Dassessimageshapealignment, notreconstructionIoU. Fig10renderednotviewed; noimagecredit.",
+        "8": "Originaltable2Hunyuan3D2 34.85s->1.041s,ULIP .1303->.1260/Uni .3151->.3095;45x appliesdecoding22.33/.491,notalltasks. Table3hierarchy22.33->2.322,efficient.731,KV.491;smallIoUchanges. Fig12original5stepbasefailsvsdistilled, noGD/noEMA/noADVcontrols. Fig13winvsSPAR3D andcomparablevsH2 aredifferentquestions, cannotmergeranking.",
+        "9": "Conclusion restatesbothdecoderanddiffusionacceleration,45xreconstruction32xgeneration. No newexperimentcredit; pageonlytextread/renderednotviewed.",
+        "10": "AppendixAencoderfrozen,8SA+1CAdecoderfinetunedSAandCA;300k/800ksteps. Distillbatch256:guidance20k wU[2,8]learningrate1e-6;5phase20k then1phase8k;EMA.999;ADV5k. AppendixBnearabs-tSDFthreshold.95,iso0,3kernel dilation,omitlastFindNear/Expandtwice. Algorithm1i=1to len(R) indexingboundary requiresimplementationdecision. OriginalFig14shows missingfanstruts withoutnear+dilate.",
+        "11": "OriginalFig15same-regiondifferentcases activatedtokensdiffer;Fig16acrossallregions almostall3072used, so localitynotgloballydiscardabletokens. Fig17smaller16^3subvolumes allow512tokens withbetterIoU than4^3. Algorithm2containsKhatbeforedefinitionandMean shape mismatch; noverbatimimplementation. Packingmultiplelocalgroups mustpreserveseparateKVsets, notturnglobalattention.",
+        "12": "AppendixDdiscussionfivephasesvsonephaseinferencegap;2/3stepsonlyrough/simpleobjects. Limitationsindexing/memoryoverhead,casccadeerrors,multistagecomplexity,shiftedbottleneck. Figs18-26 merelyreferenced andnotread/viewed; no credit for them."
+      }
+    }
+  ],
+  "reused": [
+    {
+      "path": "research/hunyuan-3d-primary-v1/notes-3d25.json",
+      "scope": "previous14text8visualpages; currentp4-5 reread forformula exactness",
+      "new_credit": 0
+    }
+  ],
+  "new_full_paper_credit": 0,
+  "new_text_pages_read": 23,
+  "new_original_visual_pages_viewed": 19,
+  "rendered_not_viewed": [
+    {
+      "paper": "flashvdm-v2",
+      "pages": [
+        7,
+        9
+      ]
+    }
+  ],
+  "model_execution": 0,
+  "standard_reading": {
+    "path": ".references/hunyuan-3d-pbr-v1/external/gltf-2.0.html",
+    "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+    "version": "2.0.1, commit8e798b02d254cea97659a333cfcb20875b62bdd4",
+    "new_scope": [
+      "3.4 coordinate/unit paragraph (web785-797)",
+      "Appendix B.3 sample implementation and discussion (web6206-6320; cachedHTML13463-13690)"
+    ],
+    "status": "selected_sections_read_not_full_standard",
+    "notes": [
+      "Separate Smith GGX withalpha=roughness^2 andSchlick/Lambert are informative approximation. Preserve limits onenergyconservation andmaterials. Useadoptedformulaexplicitly;do notclaimfullphysicalrenderer.",
+      "glTFunitsmeters. Originalexperiment scales .1 at export andinvertsforgrading; no reflection.",
+      "PBRTsearchsnippet located butnotfullread oradopted; noadditionalreadingcredit."
+    ]
+  }
+}

@@ -4538,3 +4538,13 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 **检查与写作**：30CPU检查，2Ref/3Pose/1ImageProj真实数值前向、2autograd、0更新；原创小投影载体/reshape适配/选角记录器单列。两头V布局与逐材质计算不等价，half位置图跨层污染已给小例；未推断预训练质量。新增2.1带读、四候选32节24题/7公式/9本地链接通过，正式349+7不变。
 
 **直接下一与保持**：按hunyuan-3d-pbr-v1/adoption-next.md核2.5必要RomanTex/MaterialMVP/FlashVDM一手范围、写2.5带读，再完整原创实验。暂无完整设计/新Lab；主GLB/完整PBR训练未运行，4夹具不当模型媒体。World正文未读、2.5未知不补写。docs/labs与旧候选保持；0权重/安装/API/GPU/代理/费用/新Datawhale信用，无browser/preview。旧审阅试听不扩；全部家族/17方向/逐篇/公开验收继续，私有备份未公开/complete。
+
+
+## 2026-10-25：混元2.5带读与原创三维实验协议
+
+
+**最新续作定位（混元2.5带读与原创三维实验协议）**：2026-10-25，Goal active，父ec6be4ec。RomanTex v1/MaterialMVP v2/FlashVDM v2采用范围实际读23文本页、19图页，三篇均部分阅读；glTF新读坐标/单位段与B.3，0全文/新Datawhale信用。见reading/hunyuan-3d25-adoption-v1.md与hunyuan-3d25-adoption-acceptance-v1.json。
+
+**写作与检查**：补2.5独立带读，五候选40节30题/10显示公式/14本地链接通过；15原创NumPy算术/反例检查，0神经/梯度/更新。实验完整协议v1已写定两视图条件、厚牌环把与星标签、材质/照明、划分、两模型及对照、CPU到多GPU预算、恢复、隔离、回读评分与包外重建；尚无实验代码/数据/新Lab，设计不等于实验验收。
+
+**直接下一**：按hunyuan-3d25-adoption-v1/adoption-next.md与experiment-design.md实现原创实验，先解析/评分正负对照，再12步诊断/恢复/文件与包外验证，五篇与实验共同正式集成。正式349+7不变，World正文仍未读。MaterialMVP后修订不倒填2.5；LATTICE与第三embedding未公开处不补写。无权重/安装/代理/API/GPU/费用/浏览器；旧审阅试听不扩用。全部家族/17方向/逐篇/公开验收继续，保持私有备份，未公开/complete。
