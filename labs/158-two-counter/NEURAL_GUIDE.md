@@ -28,7 +28,7 @@ python -B labs/158-two-counter/neural_train_cli.py --config labs/158-two-counter
 
 已有结果在`neural-runs/core-v1`。连续12与新进程5+7的完整状态逐项相同，含137个张量叶、961个普通值叶、优化器动量、RNG、采样顺序/游标、调度、累计工作与验证最优状态；四个验证文件逐字相同。第5步仍使用总预算12，游标为20。两次已完成任务复开均0新前向/反向/更新，checkpoint与导出字节不变。
 
-检查点使用完整状态摘要和原子替换，Windows临时重命名冲突采用有界重试；进程文件锁防止同时写同一运行目录。16种坏状态检查被拒绝，包括来源/数据/config、采样位置、优化器学习率/权重衰减/动量、调度和最优权重变化。这不是任意中断队列的完成证明，输出队列与更广的故障恢复留待运行层。
+检查点使用完整状态摘要和原子替换，Windows临时重命名冲突采用有界重试；进程文件锁防止同时写同一运行目录。16种坏状态检查被拒绝，包括来源/数据/config、采样位置、优化器学习率/权重衰减/动量、调度和最优权重变化。输出队列的实际进程终止与恢复另见[运行层](RUN_GUIDE.md)，不把训练更新边界的检查扩称任意中断证明。
 
 ## 真实生成与控制事件
 
@@ -55,6 +55,6 @@ python -B score_cli.py --inputs inputs.jsonl --responses inference-new/responses
 
 ## 完整设计与未执行范围
 
-三份`configs/full-sft-seed17/29/43.json`已锁2000更新、global32/micro2、warmup100、每100步验证，完整数据的每个seed有8192训练配对。**完整CPU三seed未运行。** GPU/DDP、完整报告和可恢复输出队列尚待实现或保留设计，不能从这次短诊断推断吞吐与硬件成本。
+三份配置`configs/full-sft-seed17.json`、`configs/full-sft-seed29.json`、`configs/full-sft-seed43.json`已锁2000更新、global32/micro2、warmup100、每100步验证，完整数据的每个seed有8192训练配对。**完整CPU三seed未运行。** 完整运行计划、报告与可恢复输出队列已另行实现，GPU/DDP保留设计；不能从这次短诊断推断吞吐与硬件成本。
 
-下一步补运行计划、按条件/长度/配对汇总、可恢复输出队列，再将实验与Seed-OSS模型/原始资料带读正式整合。源码为项目原创；状态保存辅助函数沿用本项目Lab157并作适配，PyTorch API采用范围见研究台账。
+运行计划、按条件/长度/配对汇总与可恢复输出队列见[RUN_GUIDE](RUN_GUIDE.md)，下一步将实验与Seed-OSS模型/原始资料带读正式整合。源码为项目原创；状态保存辅助函数沿用本项目Lab157并作适配，PyTorch API采用范围见研究台账。

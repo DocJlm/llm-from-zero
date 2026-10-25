@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\158-two-counter\prefix_queue.py", line 37, in __enter__
+    import msvcrt;msvcrt.locking(self.f.fileno(),msvcrt.LK_NBLCK,1)
+                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\158-two-counter\prefix_queue_cli.py", line 9, in <module>
+    if a.command=='run':result=run_queue(a.model,a.requests,a.out,a.max_transactions,a.fault_after_response)
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\158-two-counter\prefix_queue.py", line 122, in run_queue
+    with Lease(out/'queue.lock'):
+         ~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\158-two-counter\prefix_queue.py", line 41, in __enter__
+    self.f.close();raise RuntimeError('queue busy: OS lease held')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: queue busy: OS lease held
