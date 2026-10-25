@@ -4759,3 +4759,10 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 - **最新续作定位（Seed方法采用与Lab157数据层）**：2026-10-26，Goal active，父8ba0552d。VAPO v3全部13页文字、6页原图（2图/1表）已核；复用DAPO旧103源/21产物并扩读一个历史verl文件选段。Lab157原创2816题、诊断40题子集、环境/独立评分、精确规划/均匀策略DP已落盘。详reading/seed-rl-adoption-v1.md/jsonl与seed-rl-adoption-acceptance-v1.json。
 - **实际检查**：11测试方法（含19608序列与16807定长枚举）、25方法算术；2816条参考/最短长度独立核对通过，同构族无跨划分重复。全部目标直报攻击在漏检奖励得1/严格评分得0；解析规划2816/2816不是模型成绩。6成员评分包项目外8题原ID/改ID完整结果一致，21数据文件重新生成逐字一致。0神经前向/反向/更新。
 - **直接下一与边界**：按seed-rl-adoption-v1/adoption-next.md锁输入与神经配置、SFT/PPO小规模真实采样及12与5+7恢复、队列/包外，再Seed两候选和Lab157正式整合。原43源锁/两候选/设计/旧Lab与正式366+7保持；完整CPU三seed/多GPU仍设计。portable-v1误找LICENSE失败已保留并修正为LICENSE.md，v2通过。0新Datawhale信用/权重/安装/API/GPU/代理/听核/云费；其余Seed分支、全部家族/17方向/逐篇与最终公开验收继续，私有备份，未公开/complete。
+
+
+## 2026-10-26：Lab157神经核心与恢复
+
+- **最新续作定位（Lab157神经核心与恢复）**：2026-10-26，Goal active，父b3c03373。actor261003/critic260353参数、SFT/完整奖励PPO/漏检奖励PPO、CPU断点恢复与项目外推理已实现。见Lab157 NEURAL_GUIDE/AMENDMENTS_02、reading/warehouse-route-core-v1.md及warehouse-route-core-acceptance-v1.json。
+- **实际检查**：12机制、4原子写故障注入、12坏checkpoint拒绝通过；三组连续12与5+7全状态同（353/633/633张量叶），PPO步5保留第三批第一遍；3组完成复开0新推理/更新。12成员包三模型各16题原ID/改ID输出同，包外评分同。三组验证0/8、测试/OOD0/16；漏检组32实际采样含warmup有2错误正例，不声称学会利用漏洞或能力收益。
+- **直接下一与边界**：按warehouse-route-core-v1/adoption-next.md补完整计划/报告、事件模拟、实际版本续生成队列与组过滤成本，再Seed两候选和实验正式整合。完整CPU三seed21配置/GPU/DDP仍设计。旧数据/源锁/正式366+7保持。两次WinError32/5失败与完整临时状态保留，有限重试后core-v3通过；训练累计含重试302优化器更新/1208反向，另机制7反向（含1纯张量）/1critic更新。0新全文/Datawhale/上游权重/安装/API/GPU/代理/听核/云费；全书范围继续，私有备份，未公开/complete。

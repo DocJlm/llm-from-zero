@@ -2,7 +2,7 @@
 
 在仓库里，先到C取第一件货，再到D取第二件货，最后到B。假设通道允许`A→C→D→B`，答案`C D B STOP`需要四个动作，STOP也占一步。如果评分程序只看最后一个地点，`B STOP`也能拿满分，却没有完成取货。这个实验把训练奖励与独立验收分开，避免把“学会利用漏检”误读成“学会规划”。
 
-本阶段实现的是标准库有限任务、数据、评分和解析基线。小Transformer、SFT/PPO、真实采样恢复与队列尚未实现；完整实验路线见[原设计](../../research/seed-intake-v1/experiment-design.md)和[本阶段澄清](AMENDMENTS_01.md)。此目录没有可运行的`train`命令。
+数据层已实现标准库有限任务、独立评分与解析基线。新增小Transformer、SFT/PPO诊断、完整断点恢复与项目外推理，实际命令和结果见[神经实验说明](NEURAL_GUIDE.md)及[阶段澄清](AMENDMENTS_02.md)。完整CPU三seed、事件/实际队列、GPU/DDP和正式网站验收继续按[原设计](../../research/seed-intake-v1/experiment-design.md)推进。
 
 ## 路线怎样才合法
 
