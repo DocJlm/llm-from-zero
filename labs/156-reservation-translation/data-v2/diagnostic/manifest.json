@@ -1,0 +1,182 @@
+{
+  "version": "reservation-2",
+  "profile": "diagnostic",
+  "seed": 17,
+  "splits": {
+    "train": {
+      "count": 16,
+      "semantic_groups": 2,
+      "directions": {
+        "en-zh": 8,
+        "zh-en": 8
+      },
+      "modes": {
+        "basic": 4,
+        "terms": 4,
+        "placeholders": 4,
+        "structured": 4
+      },
+      "ood_slices": {
+        "in_distribution": 16
+      },
+      "groups": [
+        "58b7258067e9317ae1087c6951dd3162badcea9ef9a0e39c1b7a6ce44ddb4fcd",
+        "6404859b0f128ab9509c0cd55ff17bd769cd13aba79dab8f98d2c20047c587ec"
+      ]
+    },
+    "validation": {
+      "count": 8,
+      "semantic_groups": 1,
+      "directions": {
+        "en-zh": 4,
+        "zh-en": 4
+      },
+      "modes": {
+        "basic": 2,
+        "terms": 2,
+        "placeholders": 2,
+        "structured": 2
+      },
+      "ood_slices": {
+        "in_distribution": 8
+      },
+      "groups": [
+        "1fc9e3d46b3693151c7fab7ae91b62acf651348860d847b60197a09139e23dbc"
+      ]
+    },
+    "test": {
+      "count": 8,
+      "semantic_groups": 1,
+      "directions": {
+        "en-zh": 4,
+        "zh-en": 4
+      },
+      "modes": {
+        "basic": 2,
+        "terms": 2,
+        "placeholders": 2,
+        "structured": 2
+      },
+      "ood_slices": {
+        "in_distribution": 8
+      },
+      "groups": [
+        "d8bd776a3beaba768db7cb5c5ceccb0f91a965317af8b7a97d7370240376b2b7"
+      ]
+    },
+    "ood": {
+      "count": 8,
+      "semantic_groups": 1,
+      "directions": {
+        "en-zh": 4,
+        "zh-en": 4
+      },
+      "modes": {
+        "basic": 2,
+        "terms": 2,
+        "placeholders": 2,
+        "structured": 2
+      },
+      "ood_slices": {
+        "condition": 8
+      },
+      "groups": [
+        "45753fb00e6ef0e798f89b39cfed6be8b1b3b6f331541c216cdfb98c62b41b27"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "train/inputs.jsonl",
+      "sha256": "8263926cb05cede0060614f6a58836d3690d314cc201b725675f40ca179d897b",
+      "bytes": 5514
+    },
+    {
+      "path": "train/targets.jsonl",
+      "sha256": "c65b71225ed8693dc71a5f8627f404a0314e34614814e07f49dbb5b18c65b561",
+      "bytes": 2559
+    },
+    {
+      "path": "train/truth.jsonl",
+      "sha256": "80dc676a65644f4e9b61124652169747e6965839b2c4582ca12b98b90f3d0f1c",
+      "bytes": 7619
+    },
+    {
+      "path": "validation/inputs.jsonl",
+      "sha256": "56e2055d71da013629cee663f95a49669262623a16d7eef43b36a7a59ffe5a4e",
+      "bytes": 3160
+    },
+    {
+      "path": "validation/truth.jsonl",
+      "sha256": "f251bc4281805959071d88f68d4e66eb11c5cf9e1f816248305c4fcf34c5ad72",
+      "bytes": 4237
+    },
+    {
+      "path": "test/inputs.jsonl",
+      "sha256": "a64c7de4d6d5d983cbb969354517b7fd80e7472331b80e7652403467f9e33345",
+      "bytes": 2763
+    },
+    {
+      "path": "test/truth.jsonl",
+      "sha256": "415bbda8c48bbef9d02223b9018f5e15f9b3299062edaf02410a5d19bce0bb7f",
+      "bytes": 3846
+    },
+    {
+      "path": "ood/inputs.jsonl",
+      "sha256": "3430e4598b0ac8deb25a4a1916e33bf327ff21c06f700f9cae180137f219647b",
+      "bytes": 3261
+    },
+    {
+      "path": "ood/truth.jsonl",
+      "sha256": "f693a2414b1023b52eb1099a704d47cb46acaa3d51c053e9156a5ab7c07ef10f",
+      "bytes": 4245
+    }
+  ],
+  "definition": "finite original bilingual grammar; references are renderer outputs, not model measurements",
+  "holdouts": {
+    "validation_combinations": [
+      [
+        "guest",
+        "renew",
+        true
+      ],
+      [
+        "member",
+        "cancel",
+        false
+      ],
+      [
+        "staff",
+        "reserve",
+        false
+      ]
+    ],
+    "test_combinations": [
+      [
+        "guest",
+        "cancel",
+        true
+      ],
+      [
+        "member",
+        "confirm",
+        false
+      ],
+      [
+        "staff",
+        "renew",
+        false
+      ]
+    ],
+    "ood": "separate condition-only, object-only, and joint slices; diagnostic8 covers condition only"
+  },
+  "ID_policy": "separate deterministic pseudorandom generator, not hash of target",
+  "semantic_group_excludes": [
+    "quantity",
+    "unit",
+    "object_id",
+    "surface_variant",
+    "direction",
+    "mode"
+  ]
+}

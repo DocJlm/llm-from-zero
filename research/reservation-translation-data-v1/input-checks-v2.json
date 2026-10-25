@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "checks": 12,
+  "cases": [
+    "full_training_unknown_zero",
+    "full_ID_not_model_feature",
+    "full_truth_in_input_rejected",
+    "full_overlength_rejected",
+    "diagnostic_training_unknown_zero",
+    "diagnostic_ID_not_model_feature",
+    "diagnostic_truth_in_input_rejected",
+    "diagnostic_overlength_rejected",
+    "singular_hour",
+    "singular_day",
+    "wrong_plural_one_rejected",
+    "wrong_singular_many_rejected"
+  ],
+  "profiles": {
+    "full": {
+      "vocabulary_size": 208,
+      "lengths": {
+        "train": {
+          "rows": 4096,
+          "max_input_with_EOS": 141,
+          "max_target_with_BOS_EOS": 65,
+          "unknown_input_tokens": 0,
+          "unknown_target_tokens": 0
+        },
+        "validation": {
+          "rows": 512,
+          "max_input_with_EOS": 141,
+          "max_target_with_BOS_EOS": 65,
+          "unknown_input_tokens": 0,
+          "unknown_target_tokens": 0
+        },
+        "test": {
+          "rows": 512,
+          "max_input_with_EOS": 141,
+          "max_target_with_BOS_EOS": 65,
+          "unknown_input_tokens": 0,
+          "unknown_target_tokens": 0
+        },
+        "ood": {
+          "rows": 512,
+          "max_input_with_EOS": 148,
+          "max_target_with_BOS_EOS": 71,
+          "unknown_input_tokens": 2004,
+          "unknown_target_tokens": 928
+        }
+      }
+    },
+    "diagnostic": {
+      "vocabulary_size": 166,
+      "lengths": {
+        "train": {
+          "rows": 16,
+          "max_input_with_EOS": 124,
+          "max_target_with_BOS_EOS": 47,
+          "unknown_input_tokens": 0,
+          "unknown_target_tokens": 0
+        },
+        "validation": {
+          "rows": 8,
+          "max_input_with_EOS": 140,
+          "max_target_with_BOS_EOS": 64,
+          "unknown_input_tokens": 89,
+          "unknown_target_tokens": 90
+        },
+        "test": {
+          "rows": 8,
+          "max_input_with_EOS": 124,
+          "max_target_with_BOS_EOS": 48,
+          "unknown_input_tokens": 12,
+          "unknown_target_tokens": 15
+        },
+        "ood": {
+          "rows": 8,
+          "max_input_with_EOS": 143,
+          "max_target_with_BOS_EOS": 71,
+          "unknown_input_tokens": 100,
+          "unknown_target_tokens": 101
+        }
+      }
+    }
+  },
+  "input_limit": 192,
+  "target_limit": 128,
+  "revision_from_initial_design": "input limit raised from128 to192 after measuring serialized multilingual contracts; no silent truncation",
+  "all_known_token_sequences_roundtrip_exact": true,
+  "model_forward": 0,
+  "autograd": 0,
+  "updates": 0
+}
