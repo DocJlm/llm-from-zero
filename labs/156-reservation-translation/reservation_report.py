@@ -80,6 +80,7 @@ def aggregate_seeds(reports,expected=(17,29,43)):
     for report in reports:
         meta=report.get('metadata')
         if not meta or not meta['model']:raise ValueError('seed comparison requires model-linked queue metadata')
+        if meta['queue_signature'].get('version')!='reservation-queue-1':raise ValueError('use backend report aggregation for backend queues')
         training=meta['model']['training_signature'];seed=training['seed'];signature=meta['queue_signature']
         if seed not in expected or seed in records:raise ValueError('unexpected or duplicate seed')
         candidate={'mode':training['mode'],'steps':training['total_steps'],'training_files':training['files'],

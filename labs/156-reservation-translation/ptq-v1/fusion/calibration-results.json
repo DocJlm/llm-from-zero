@@ -1,0 +1,421 @@
+{
+  "kind": "fusion",
+  "contract": {
+    "policy": "first registered training rows, fixed before evaluation",
+    "rows": 8,
+    "identities": [
+      {
+        "id": "84e4b47da44386c46fd5db25df3c3047",
+        "instruction_lang": "en"
+      },
+      {
+        "id": "04bee8d391972eae6d2036b8c9cb3e16",
+        "instruction_lang": "zh"
+      },
+      {
+        "id": "9c89ac354a6383030b286ce96530cfa6",
+        "instruction_lang": "en"
+      },
+      {
+        "id": "d97fbf0b6d009a44cfcc1ad6b9c684b7",
+        "instruction_lang": "zh"
+      },
+      {
+        "id": "e9f75a8330ef1cba21706f9f66e9cb48",
+        "instruction_lang": "en"
+      },
+      {
+        "id": "a6353c9ac55c94c88849c943d8aa9024",
+        "instruction_lang": "zh"
+      },
+      {
+        "id": "19ac3af7d970da0f306ac7394084acf5",
+        "instruction_lang": "en"
+      },
+      {
+        "id": "831020468c56943cb72047c4e3e2c8e8",
+        "instruction_lang": "zh"
+      }
+    ],
+    "training_input_sha256": "8263926cb05cede0060614f6a58836d3690d314cc201b725675f40ca179d897b",
+    "training_targets_sha256": "c65b71225ed8693dc71a5f8627f404a0314e34614814e07f49dbb5b18c65b561",
+    "training_candidates_sha256": "af1d8787343cc1c509bbfe414e366a07426fdb65e557d5fd0a36a783c3dfee5a",
+    "clip_candidates": [
+      1.0,
+      0.99,
+      0.95
+    ],
+    "criterion": "minimum FP32-logit MSE over valid teacher-forced training target positions and full vocabulary; ties favor larger clip",
+    "batch_size": 2,
+    "threads": 2,
+    "test_or_validation_used": false,
+    "model_sha256": "1a04342c7db171f41ca20cb0e108b00e6127a79602366705978b3df0f53aab1a"
+  },
+  "baseline_model_calls": {
+    "forward_calls": 4,
+    "encoder_calls": 4,
+    "encoder_rows": 8,
+    "encoder_tokens": 2704,
+    "decoder_calls": 4,
+    "decoder_rows": 8,
+    "decoder_prefix_tokens": 209
+  },
+  "valid_reference_positions": 205,
+  "vocabulary_size": 166,
+  "trials": [
+    {
+      "bits": 4,
+      "clip_factor": 1.0,
+      "calibration_logit_mse": 0.014250922737505905,
+      "pack": {
+        "path": "D:\\零基础入门大模型\\labs\\156-reservation-translation\\ptq-v1\\fusion\\int4\\clip-100.qpack",
+        "sha256": "628af088b5d245f7680b7c0ef069666bdf4f79f5d574dd4ebc59848b6961df45",
+        "bits": 4,
+        "clip_factor": 1.0,
+        "payload_sizes": {
+          "packed_weights": 619264,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25416,
+        "zip_overhead_bytes": 10388,
+        "container_bytes": 767292,
+        "weight_error": {
+          "mse": 1.7071422310310297e-05,
+          "max_abs": 0.011044532060623169,
+          "clipped_values": 0
+        },
+        "dequantized_state_digest": "cba1d779eac01c8c25a743d0378cb060a4c2f76015887a53d94b0120f3ca44db",
+        "source_model_bytes": 5018007
+      },
+      "readback_storage": {
+        "payload_sizes": {
+          "packed_weights": 619264,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25416,
+        "container_bytes": 767292,
+        "zip_overhead_bytes": 10388,
+        "decoded_FP32_state_bytes": 4988928,
+        "native_low_bit_execution": false
+      },
+      "model_calls": {
+        "forward_calls": 4,
+        "encoder_calls": 4,
+        "encoder_rows": 8,
+        "encoder_tokens": 2704,
+        "decoder_calls": 4,
+        "decoder_rows": 8,
+        "decoder_prefix_tokens": 209
+      },
+      "seconds": 0.17945359999430366
+    },
+    {
+      "bits": 4,
+      "clip_factor": 0.99,
+      "calibration_logit_mse": 0.013163233603190818,
+      "pack": {
+        "path": "D:\\零基础入门大模型\\labs\\156-reservation-translation\\ptq-v1\\fusion\\int4\\clip-099.qpack",
+        "sha256": "da5d08f4d2812def6a78c49399aa547a4f856d78ea891c4b36b4869ef3604236",
+        "bits": 4,
+        "clip_factor": 0.99,
+        "payload_sizes": {
+          "packed_weights": 619264,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25420,
+        "zip_overhead_bytes": 10388,
+        "container_bytes": 767296,
+        "weight_error": {
+          "mse": 1.658231145879726e-05,
+          "max_abs": 0.010936207138001919,
+          "clipped_values": 29811
+        },
+        "dequantized_state_digest": "018cbade7677de4bcf9860630180d2513479c30b97de05c952cf144d8c14394e",
+        "source_model_bytes": 5018007
+      },
+      "readback_storage": {
+        "payload_sizes": {
+          "packed_weights": 619264,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25420,
+        "container_bytes": 767296,
+        "zip_overhead_bytes": 10388,
+        "decoded_FP32_state_bytes": 4988928,
+        "native_low_bit_execution": false
+      },
+      "model_calls": {
+        "forward_calls": 4,
+        "encoder_calls": 4,
+        "encoder_rows": 8,
+        "encoder_tokens": 2704,
+        "decoder_calls": 4,
+        "decoder_rows": 8,
+        "decoder_prefix_tokens": 209
+      },
+      "seconds": 0.15855330000340473
+    },
+    {
+      "bits": 4,
+      "clip_factor": 0.95,
+      "calibration_logit_mse": 0.013923952093543782,
+      "pack": {
+        "path": "D:\\零基础入门大模型\\labs\\156-reservation-translation\\ptq-v1\\fusion\\int4\\clip-095.qpack",
+        "sha256": "05e76e1c984b6e5cd1c7f1548c8c7ad67df04e72df258ee5a3511becf9ac24c3",
+        "bits": 4,
+        "clip_factor": 0.95,
+        "payload_sizes": {
+          "packed_weights": 619264,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25421,
+        "zip_overhead_bytes": 10388,
+        "container_bytes": 767297,
+        "weight_error": {
+          "mse": 1.5416384295388774e-05,
+          "max_abs": 0.010492827743291855,
+          "clipped_values": 78153
+        },
+        "dequantized_state_digest": "c1703807b2910405ea580b24ee4dbb339e22bb1754ede838b28b82efbf0c952a",
+        "source_model_bytes": 5018007
+      },
+      "readback_storage": {
+        "payload_sizes": {
+          "packed_weights": 619264,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25421,
+        "container_bytes": 767297,
+        "zip_overhead_bytes": 10388,
+        "decoded_FP32_state_bytes": 4988928,
+        "native_low_bit_execution": false
+      },
+      "model_calls": {
+        "forward_calls": 4,
+        "encoder_calls": 4,
+        "encoder_rows": 8,
+        "encoder_tokens": 2704,
+        "decoder_calls": 4,
+        "decoder_rows": 8,
+        "decoder_prefix_tokens": 209
+      },
+      "seconds": 0.16611369999009185
+    },
+    {
+      "bits": 8,
+      "clip_factor": 1.0,
+      "calibration_logit_mse": 3.991953361567597e-05,
+      "pack": {
+        "path": "D:\\零基础入门大模型\\labs\\156-reservation-translation\\ptq-v1\\fusion\\int8\\clip-100.qpack",
+        "sha256": "6e7f1ee1c4426bf7a0d8fe429c941e18776f796dafd032593feeb29ad9baa768",
+        "bits": 8,
+        "clip_factor": 1.0,
+        "payload_sizes": {
+          "packed_weights": 1238528,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25424,
+        "zip_overhead_bytes": 10388,
+        "container_bytes": 1386564,
+        "weight_error": {
+          "mse": 5.178464889463486e-08,
+          "max_abs": 0.0006073645781725645,
+          "clipped_values": 0
+        },
+        "dequantized_state_digest": "aaff3f3ac33bc2e86ca59eb07488fdf50dfa93057c03854514a74a94f8f4f8c9",
+        "source_model_bytes": 5018007
+      },
+      "readback_storage": {
+        "payload_sizes": {
+          "packed_weights": 1238528,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25424,
+        "container_bytes": 1386564,
+        "zip_overhead_bytes": 10388,
+        "decoded_FP32_state_bytes": 4988928,
+        "native_low_bit_execution": false
+      },
+      "model_calls": {
+        "forward_calls": 4,
+        "encoder_calls": 4,
+        "encoder_rows": 8,
+        "encoder_tokens": 2704,
+        "decoder_calls": 4,
+        "decoder_rows": 8,
+        "decoder_prefix_tokens": 209
+      },
+      "seconds": 0.18131080000603106
+    },
+    {
+      "bits": 8,
+      "clip_factor": 0.99,
+      "calibration_logit_mse": 7.61910631180409e-05,
+      "pack": {
+        "path": "D:\\零基础入门大模型\\labs\\156-reservation-translation\\ptq-v1\\fusion\\int8\\clip-099.qpack",
+        "sha256": "23525a33fa92bc7a851d9468f02b5decaba3febefc6dfe34cb391ec90f25d290",
+        "bits": 8,
+        "clip_factor": 0.99,
+        "payload_sizes": {
+          "packed_weights": 1238528,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25429,
+        "zip_overhead_bytes": 10388,
+        "container_bytes": 1386569,
+        "weight_error": {
+          "mse": 6.882395859557282e-08,
+          "max_abs": 0.0015489161014556885,
+          "clipped_values": 29811
+        },
+        "dequantized_state_digest": "d61994841489f36b2c039b39046c615a0a78e8205fb001b79e74729331c9b189",
+        "source_model_bytes": 5018007
+      },
+      "readback_storage": {
+        "payload_sizes": {
+          "packed_weights": 1238528,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25429,
+        "container_bytes": 1386569,
+        "zip_overhead_bytes": 10388,
+        "decoded_FP32_state_bytes": 4988928,
+        "native_low_bit_execution": false
+      },
+      "model_calls": {
+        "forward_calls": 4,
+        "encoder_calls": 4,
+        "encoder_rows": 8,
+        "encoder_tokens": 2704,
+        "decoder_calls": 4,
+        "decoder_rows": 8,
+        "decoder_prefix_tokens": 209
+      },
+      "seconds": 0.20679609999933746
+    },
+    {
+      "bits": 8,
+      "clip_factor": 0.95,
+      "calibration_logit_mse": 0.0012680478871089466,
+      "pack": {
+        "path": "D:\\零基础入门大模型\\labs\\156-reservation-translation\\ptq-v1\\fusion\\int8\\clip-095.qpack",
+        "sha256": "5e699967b66657c231af28ac21c8e438b8d8840077792d1099ae49383ef1f833",
+        "bits": 8,
+        "clip_factor": 0.95,
+        "payload_sizes": {
+          "packed_weights": 1238528,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25429,
+        "zip_overhead_bytes": 10388,
+        "container_bytes": 1386569,
+        "weight_error": {
+          "mse": 8.205904172812564e-07,
+          "max_abs": 0.0077445656061172485,
+          "clipped_values": 78153
+        },
+        "dequantized_state_digest": "31d7b4a8635c6cf7b8b26d7686f081a7bb288395ac05be2b93112c0729f10991",
+        "source_model_bytes": 5018007
+      },
+      "readback_storage": {
+        "payload_sizes": {
+          "packed_weights": 1238528,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25429,
+        "container_bytes": 1386569,
+        "zip_overhead_bytes": 10388,
+        "decoded_FP32_state_bytes": 4988928,
+        "native_low_bit_execution": false
+      },
+      "model_calls": {
+        "forward_calls": 4,
+        "encoder_calls": 4,
+        "encoder_rows": 8,
+        "encoder_tokens": 2704,
+        "decoder_calls": 4,
+        "decoder_rows": 8,
+        "decoder_prefix_tokens": 209
+      },
+      "seconds": 0.23305040001287125
+    }
+  ],
+  "selected": {
+    "4": {
+      "clip_factor": 0.99,
+      "calibration_logit_mse": 0.013163233603190818,
+      "path": "D:\\零基础入门大模型\\labs\\156-reservation-translation\\ptq-v1\\fusion\\int4\\selected.qpack",
+      "sha256": "da5d08f4d2812def6a78c49399aa547a4f856d78ea891c4b36b4869ef3604236",
+      "storage": {
+        "payload_sizes": {
+          "packed_weights": 619264,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25420,
+        "container_bytes": 767296,
+        "zip_overhead_bytes": 10388,
+        "decoded_FP32_state_bytes": 4988928,
+        "native_low_bit_execution": false
+      },
+      "weight_error": {
+        "mse": 1.658231145879726e-05,
+        "max_abs": 0.010936207138001919,
+        "clipped_values": 29811
+      }
+    },
+    "8": {
+      "clip_factor": 1.0,
+      "calibration_logit_mse": 3.991953361567597e-05,
+      "path": "D:\\零基础入门大模型\\labs\\156-reservation-translation\\ptq-v1\\fusion\\int8\\selected.qpack",
+      "sha256": "6e7f1ee1c4426bf7a0d8fe429c941e18776f796dafd032593feeb29ad9baa768",
+      "storage": {
+        "payload_sizes": {
+          "packed_weights": 1238528,
+          "scales": 77408,
+          "unquantized_fp32": 34816,
+          "original_fp32_state": 4988928
+        },
+        "metadata_bytes": 25424,
+        "container_bytes": 1386564,
+        "zip_overhead_bytes": 10388,
+        "decoded_FP32_state_bytes": 4988928,
+        "native_low_bit_execution": false
+      },
+      "weight_error": {
+        "mse": 5.178464889463486e-08,
+        "max_abs": 0.0006073645781725645,
+        "clipped_values": 0
+      }
+    }
+  },
+  "seconds": 1.994345400002203,
+  "neural_backward_calls": 0,
+  "updates": 0,
+  "native_low_bit_execution": false
+}

@@ -52,7 +52,7 @@ python -B -X utf8 fusion_train_cli.py --data data-v2/diagnostic --vocabulary pre
 
 先用`fusion_audit_cli.py`可单独检查某份输入及候选是否超过预算，不读取真值，也不运行模型。改变候选文件、源码或计划后，恢复会拒绝旧签名。
 
-`candidate_cli.py select`做规则选择，`candidate_cli.py perturb`制作明确标注的扰动副本；`fusion_infer_cli.py`读取已选F模型、输入和候选，输出供原独立评分器使用。候选生产已有可恢复队列，F训练可恢复；F批量推理当前仍是一次性入口，尚未接入逐批恢复。
+`candidate_cli.py select`做规则选择，`candidate_cli.py perturb`制作明确标注的扰动副本；`fusion_infer_cli.py`保留一次性入口。后续新增`backend_queue_cli.py --backend fusion`支持F逐批恢复，FP32与量化后端均已检查，见[量化与后端队列](PTQ_GUIDE.md)。
 
 ## 比较时怎样算成本
 
@@ -71,4 +71,4 @@ python -B -X utf8 fusion_train_cli.py --data data-v2/diagnostic --vocabulary pre
 
 输入专用包`fusion-package-v1.zip`在项目外重新生成四份候选后运行F，16行候选及F输出与项目内一致；复开候选任务新增生成0，改ID后F内容一致。包内没有生成器、训练器、语义评分器或真值；这是导入与文件边界检查，不是OS沙箱。
 
-下一步是教学PTQ的实际打包、回读、误差和开销记录，并把F/PTQ推理接到可恢复队列。完整训练/三seed、GPU/DDP及正式实验页/交互仍未完成。见[当前续作定位](../../research/reservation-translation-fusion-v1/adoption-next.md)。
+后续已完成教学PTQ实际打包/回读及F/PTQ队列，见[量化与后端队列](PTQ_GUIDE.md)。完整训练/三seed、GPU/DDP及正式实验页/交互仍未完成；下一步见[当前续作定位](../../research/reservation-translation-ptq-v1/adoption-next.md)。

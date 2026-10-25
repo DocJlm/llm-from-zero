@@ -2,7 +2,7 @@
 
 翻译到一半程序退出，不能从最后一个日志数字猜哪些输入已经完成。这个运行层把固定批次的结果逐个保存，恢复时核对文件内容，再补没有结果的批次。统计始终以最初输入清单为分母。
 
-当前已实现分块验证、完整CPU预算计划、可恢复推理队列、分项统计和成对干预报告。完整CPU训练、三seed、候选融合、量化和GPU执行仍未完成。已有短训练模型在本批16条诊断测试/条件OOD输入和16对干预上均未取得联合通过；运行检查不能替代能力验收。
+本页记录分块验证、完整CPU预算计划、基础推理队列和分项报告。后续融合、教学量化与新后端队列见[量化说明](PTQ_GUIDE.md)；完整CPU三seed和GPU仍未执行。已有短训练模型在本页16条诊断测试/条件OOD输入和16对干预上均未取得联合通过；运行检查不能替代能力验收。
 
 ## 先写预算，再决定是否执行
 
@@ -69,4 +69,4 @@ python -B -X utf8 report_cli.py score --inputs data-v2/diagnostic/test/inputs.js
 
 `queue-package-v1.zip`包含一个原创12步SFT模型、16条无真值输入和推理队列代码。项目外先处理一批，将部分队列复制到另一目录再续跑，最后复开已完成队列；核查结果见研究`package-checks.json`。包内没有生成器、训练器、语义评分器或报告器，不宣称操作系统沙箱。
 
-后续已增加四候选融合核心，见[融合说明](FUSION_GUIDE.md)。接下来完成教学PTQ及F/PTQ的队列接入，再整合正式实验页和交互；具体顺序见[当前续作定位](../../research/reservation-translation-fusion-v1/adoption-next.md)。
+后续已增加[融合核心](FUSION_GUIDE.md)和[教学PTQ及F/PTQ队列](PTQ_GUIDE.md)。下一步整合正式实验页和交互，见[当前续作定位](../../research/reservation-translation-ptq-v1/adoption-next.md)。

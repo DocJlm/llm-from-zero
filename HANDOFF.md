@@ -1,5 +1,12 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Lab156 PTQ与F/PTQ恢复队列）**：2026-10-26，Goal active，父fabce9d0。SFT/F真实int4/int8打包、独立回读、训练子集校准、六后端队列/报告及项目外恢复已完成；见PTQ_GUIDE/AMENDMENTS_05、reading/reservation-translation-ptq-v1.md和reservation-translation-ptq-acceptance-v1.json。
+
+> **实际检查**：31格式、42队列/评价、8报告路由检查通过；25成员包外六后端各16条逐字一致，完成复开0推理。训练前8条校准，两模型int4选0.99、int8选1.0；SFT/F int4包632913/767296字节，回读仍FP32。六条件全0/16，原始输出变化12/4/11/3条，不作无损或加速结论。实际校准112+生成288=400模型输入行，0反向/更新；计时为单次整个驱动/进程观测。
+
+> **直接下一与边界**：按reservation-translation-ptq-v1/adoption-next.md进入翻译专题、三篇带读、Lab156共5正式页及合同/KL/packed开销交互与站点验收，不继续无边界扩张实验审计。完整CPU三seed/GPU为设计，PTQ计划90命令/训练前64条未执行；用户只要求完整实验设计，不强制采购GPU或跑完整训练。504个旧Lab156文件保持，5修改有原样快照；266源锁/4263个Lab155文件/4候选/设计保持。正式361+7未变，新增4份一手API片段，0全文/Datawhale信用/上游权重/安装/模型API/GPU/代理/云费/听核/浏览器。全家族17方向/逐篇/最终公开验收继续；私有备份，未公开/complete。
+
+
 > **最新续作定位（Lab156四候选融合核心）**：2026-10-25，Goal active，父929e6add。四个冻结提供者、合同规则选择、独立F模型、CPU诊断恢复/项目外全链路及F三seed计划已实现。见FUSION_GUIDE/AMENDMENTS_04、reading/reservation-translation-fusion-v1.md和reservation-translation-fusion-acceptance-v1.json。
 
 > **实际检查**：19机制/11审计计划通过；F12与5+7全状态同，342张量叶，24重复更新/48反向。共同初始化同SFT，额外237568位置参数，总1247232；输入最长531/536、上限2048，词表不扩。四比较均0/16、验证0/8，不声称收益；删否定扰动0/40、改数字1/40实际改变。20成员包外新生成64提供者行、16候选/F响应一致，复开0新生成、改ID另16F内容同。

@@ -1,0 +1,814 @@
+{
+  "passed": true,
+  "checks": 42,
+  "cases": [
+    "base-fp32_partial_keeps_pending_rows",
+    "base-fp32_resumed_bytes_match_fresh_probe",
+    "base-fp32_complete_reopen_no_load_or_inference",
+    "base-fp32_missing_seeds_leave_mean_null",
+    "base-int4_partial_keeps_pending_rows",
+    "base-int4_resumed_bytes_match_fresh_probe",
+    "base-int4_complete_reopen_no_load_or_inference",
+    "base-int4_missing_seeds_leave_mean_null",
+    "base-int8_partial_keeps_pending_rows",
+    "base-int8_resumed_bytes_match_fresh_probe",
+    "base-int8_complete_reopen_no_load_or_inference",
+    "base-int8_missing_seeds_leave_mean_null",
+    "fusion-fp32_partial_keeps_pending_rows",
+    "fusion-fp32_resumed_bytes_match_fresh_probe",
+    "fusion-fp32_complete_reopen_no_load_or_inference",
+    "fusion-fp32_missing_seeds_leave_mean_null",
+    "fusion-int4_partial_keeps_pending_rows",
+    "fusion-int4_resumed_bytes_match_fresh_probe",
+    "fusion-int4_complete_reopen_no_load_or_inference",
+    "fusion-int4_missing_seeds_leave_mean_null",
+    "fusion-int8_partial_keeps_pending_rows",
+    "fusion-int8_resumed_bytes_match_fresh_probe",
+    "fusion-int8_complete_reopen_no_load_or_inference",
+    "fusion-int8_missing_seeds_leave_mean_null",
+    "base_adapter_matches_legacy_queue_bytes",
+    "fusion_adapter_matches_original_inference_bytes",
+    "candidate_bytes_change_refuses_reuse",
+    "decode_budget_change_refuses_reuse",
+    "fusion_requires_candidates",
+    "base_rejects_candidate_path",
+    "corrupt_pack_refused",
+    "wrong_packed_model_kind_refused",
+    "modified_shard_refused",
+    "actual_overlapping_process_refused",
+    "duplicate_seed_not_pooled",
+    "mixed_bit_width_metadata_not_pooled",
+    "base_calibration_ids_are_training_first8",
+    "base4_selected_only_by_registered_calibration_MSE",
+    "base8_selected_only_by_registered_calibration_MSE",
+    "fusion_calibration_ids_are_training_first8",
+    "fusion4_selected_only_by_registered_calibration_MSE",
+    "fusion8_selected_only_by_registered_calibration_MSE"
+  ],
+  "results": {
+    "base-fp32": {
+      "summary": {
+        "total": 16,
+        "missing": 3,
+        "unknown_grammar": 13,
+        "recognized": 0,
+        "semantic_strict_rate": 0.0,
+        "constraint_rate": 0.1875,
+        "joint_rate": 0.0,
+        "scope": "fixed denominator restricted-grammar joint success; unknown paraphrases tracked separately, not declared factual mistakes",
+        "slots": {
+          "actor": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "action": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "allowed": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "object": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "condition": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "quantity": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "unit": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "object_id": {
+            "correct": 0,
+            "denominator": 16
+          }
+        }
+      },
+      "execution_counts": {
+        "eos": 13,
+        "budget_exhausted": 3
+      },
+      "changed_raw_output_rows_vs_FP32": 0,
+      "process_peak_working_set_bytes": 270340096,
+      "driver_seconds_after_imports": 4.034992899993085,
+      "queue_model_calls": {
+        "encoder_calls": 4,
+        "encoder_rows": 16,
+        "encoder_tokens": 1201,
+        "decoder_calls": 410,
+        "decoder_rows": 1640,
+        "decoder_prefix_tokens": 42433,
+        "generated_tokens": 605
+      },
+      "quantization": null,
+      "missing_seeds": [
+        29,
+        43
+      ]
+    },
+    "base-int4": {
+      "summary": {
+        "total": 16,
+        "missing": 6,
+        "unknown_grammar": 10,
+        "recognized": 0,
+        "semantic_strict_rate": 0.0,
+        "constraint_rate": 0.1875,
+        "joint_rate": 0.0,
+        "scope": "fixed denominator restricted-grammar joint success; unknown paraphrases tracked separately, not declared factual mistakes",
+        "slots": {
+          "actor": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "action": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "allowed": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "object": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "condition": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "quantity": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "unit": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "object_id": {
+            "correct": 0,
+            "denominator": 16
+          }
+        }
+      },
+      "execution_counts": {
+        "eos": 10,
+        "budget_exhausted": 6
+      },
+      "changed_raw_output_rows_vs_FP32": 12,
+      "process_peak_working_set_bytes": 269881344,
+      "driver_seconds_after_imports": 3.624914100000751,
+      "queue_model_calls": {
+        "encoder_calls": 4,
+        "encoder_rows": 16,
+        "encoder_tokens": 1201,
+        "decoder_calls": 505,
+        "decoder_rows": 2020,
+        "decoder_prefix_tokens": 62079,
+        "generated_tokens": 922
+      },
+      "quantization": {
+        "bits": 4,
+        "calibration": {
+          "batch_size": 2,
+          "clip_candidates": [
+            1.0,
+            0.99,
+            0.95
+          ],
+          "criterion": "minimum FP32-logit MSE over valid teacher-forced training target positions and full vocabulary; ties favor larger clip",
+          "identities": [
+            {
+              "id": "84e4b47da44386c46fd5db25df3c3047",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "04bee8d391972eae6d2036b8c9cb3e16",
+              "instruction_lang": "zh"
+            },
+            {
+              "id": "9c89ac354a6383030b286ce96530cfa6",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "d97fbf0b6d009a44cfcc1ad6b9c684b7",
+              "instruction_lang": "zh"
+            },
+            {
+              "id": "e9f75a8330ef1cba21706f9f66e9cb48",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "a6353c9ac55c94c88849c943d8aa9024",
+              "instruction_lang": "zh"
+            },
+            {
+              "id": "19ac3af7d970da0f306ac7394084acf5",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "831020468c56943cb72047c4e3e2c8e8",
+              "instruction_lang": "zh"
+            }
+          ],
+          "model_sha256": "8cd34f0b12070e7cf5bf11635a29754e6cd5957696f3c7e0537434af8c9e7886",
+          "policy": "first registered training rows, fixed before evaluation",
+          "rows": 8,
+          "test_or_validation_used": false,
+          "threads": 2,
+          "training_candidates_sha256": null,
+          "training_input_sha256": "8263926cb05cede0060614f6a58836d3690d314cc201b725675f40ca179d897b",
+          "training_targets_sha256": "c65b71225ed8693dc71a5f8627f404a0314e34614814e07f49dbb5b18c65b561"
+        },
+        "clip_factor": 0.99,
+        "execution": "decode all weights to FP32; no native integer kernel or acceleration claim",
+        "format": "reservation-ptq-1",
+        "group_size": 64,
+        "source_model_sha256": "8cd34f0b12070e7cf5bf11635a29754e6cd5957696f3c7e0537434af8c9e7886",
+        "source_state_digest": "8df219968a296896a6417e81fd3e8eeef96f0df0d6981544134eed21fa64cf0c"
+      },
+      "missing_seeds": [
+        29,
+        43
+      ]
+    },
+    "base-int8": {
+      "summary": {
+        "total": 16,
+        "missing": 6,
+        "unknown_grammar": 10,
+        "recognized": 0,
+        "semantic_strict_rate": 0.0,
+        "constraint_rate": 0.1875,
+        "joint_rate": 0.0,
+        "scope": "fixed denominator restricted-grammar joint success; unknown paraphrases tracked separately, not declared factual mistakes",
+        "slots": {
+          "actor": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "action": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "allowed": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "object": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "condition": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "quantity": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "unit": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "object_id": {
+            "correct": 0,
+            "denominator": 16
+          }
+        }
+      },
+      "execution_counts": {
+        "eos": 10,
+        "budget_exhausted": 6
+      },
+      "changed_raw_output_rows_vs_FP32": 4,
+      "process_peak_working_set_bytes": 270172160,
+      "driver_seconds_after_imports": 3.849610900011612,
+      "queue_model_calls": {
+        "encoder_calls": 4,
+        "encoder_rows": 16,
+        "encoder_tokens": 1201,
+        "decoder_calls": 508,
+        "decoder_rows": 2032,
+        "decoder_prefix_tokens": 62140,
+        "generated_tokens": 866
+      },
+      "quantization": {
+        "bits": 8,
+        "calibration": {
+          "batch_size": 2,
+          "clip_candidates": [
+            1.0,
+            0.99,
+            0.95
+          ],
+          "criterion": "minimum FP32-logit MSE over valid teacher-forced training target positions and full vocabulary; ties favor larger clip",
+          "identities": [
+            {
+              "id": "84e4b47da44386c46fd5db25df3c3047",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "04bee8d391972eae6d2036b8c9cb3e16",
+              "instruction_lang": "zh"
+            },
+            {
+              "id": "9c89ac354a6383030b286ce96530cfa6",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "d97fbf0b6d009a44cfcc1ad6b9c684b7",
+              "instruction_lang": "zh"
+            },
+            {
+              "id": "e9f75a8330ef1cba21706f9f66e9cb48",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "a6353c9ac55c94c88849c943d8aa9024",
+              "instruction_lang": "zh"
+            },
+            {
+              "id": "19ac3af7d970da0f306ac7394084acf5",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "831020468c56943cb72047c4e3e2c8e8",
+              "instruction_lang": "zh"
+            }
+          ],
+          "model_sha256": "8cd34f0b12070e7cf5bf11635a29754e6cd5957696f3c7e0537434af8c9e7886",
+          "policy": "first registered training rows, fixed before evaluation",
+          "rows": 8,
+          "test_or_validation_used": false,
+          "threads": 2,
+          "training_candidates_sha256": null,
+          "training_input_sha256": "8263926cb05cede0060614f6a58836d3690d314cc201b725675f40ca179d897b",
+          "training_targets_sha256": "c65b71225ed8693dc71a5f8627f404a0314e34614814e07f49dbb5b18c65b561"
+        },
+        "clip_factor": 1.0,
+        "execution": "decode all weights to FP32; no native integer kernel or acceleration claim",
+        "format": "reservation-ptq-1",
+        "group_size": 64,
+        "source_model_sha256": "8cd34f0b12070e7cf5bf11635a29754e6cd5957696f3c7e0537434af8c9e7886",
+        "source_state_digest": "8df219968a296896a6417e81fd3e8eeef96f0df0d6981544134eed21fa64cf0c"
+      },
+      "missing_seeds": [
+        29,
+        43
+      ]
+    },
+    "fusion-fp32": {
+      "summary": {
+        "total": 16,
+        "missing": 8,
+        "unknown_grammar": 8,
+        "recognized": 0,
+        "semantic_strict_rate": 0.0,
+        "constraint_rate": 0.125,
+        "joint_rate": 0.0,
+        "scope": "fixed denominator restricted-grammar joint success; unknown paraphrases tracked separately, not declared factual mistakes",
+        "slots": {
+          "actor": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "action": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "allowed": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "object": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "condition": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "quantity": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "unit": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "object_id": {
+            "correct": 0,
+            "denominator": 16
+          }
+        }
+      },
+      "execution_counts": {
+        "budget_exhausted": 8,
+        "eos": 8
+      },
+      "changed_raw_output_rows_vs_FP32": 0,
+      "process_peak_working_set_bytes": 316317696,
+      "driver_seconds_after_imports": 5.459183400002075,
+      "queue_model_calls": {
+        "encoder_calls": 4,
+        "encoder_rows": 16,
+        "encoder_tokens": 6297,
+        "decoder_calls": 508,
+        "decoder_rows": 2032,
+        "decoder_prefix_tokens": 69040,
+        "generated_tokens": 1040
+      },
+      "quantization": null,
+      "missing_seeds": [
+        29,
+        43
+      ]
+    },
+    "fusion-int4": {
+      "summary": {
+        "total": 16,
+        "missing": 11,
+        "unknown_grammar": 5,
+        "recognized": 0,
+        "semantic_strict_rate": 0.0,
+        "constraint_rate": 0.0625,
+        "joint_rate": 0.0,
+        "scope": "fixed denominator restricted-grammar joint success; unknown paraphrases tracked separately, not declared factual mistakes",
+        "slots": {
+          "actor": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "action": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "allowed": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "object": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "condition": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "quantity": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "unit": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "object_id": {
+            "correct": 0,
+            "denominator": 16
+          }
+        }
+      },
+      "execution_counts": {
+        "budget_exhausted": 11,
+        "eos": 5
+      },
+      "changed_raw_output_rows_vs_FP32": 11,
+      "process_peak_working_set_bytes": 312643584,
+      "driver_seconds_after_imports": 7.240014099996188,
+      "queue_model_calls": {
+        "encoder_calls": 4,
+        "encoder_rows": 16,
+        "encoder_tokens": 6297,
+        "decoder_calls": 508,
+        "decoder_rows": 2032,
+        "decoder_prefix_tokens": 91918,
+        "generated_tokens": 1412
+      },
+      "quantization": {
+        "bits": 4,
+        "calibration": {
+          "batch_size": 2,
+          "clip_candidates": [
+            1.0,
+            0.99,
+            0.95
+          ],
+          "criterion": "minimum FP32-logit MSE over valid teacher-forced training target positions and full vocabulary; ties favor larger clip",
+          "identities": [
+            {
+              "id": "84e4b47da44386c46fd5db25df3c3047",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "04bee8d391972eae6d2036b8c9cb3e16",
+              "instruction_lang": "zh"
+            },
+            {
+              "id": "9c89ac354a6383030b286ce96530cfa6",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "d97fbf0b6d009a44cfcc1ad6b9c684b7",
+              "instruction_lang": "zh"
+            },
+            {
+              "id": "e9f75a8330ef1cba21706f9f66e9cb48",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "a6353c9ac55c94c88849c943d8aa9024",
+              "instruction_lang": "zh"
+            },
+            {
+              "id": "19ac3af7d970da0f306ac7394084acf5",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "831020468c56943cb72047c4e3e2c8e8",
+              "instruction_lang": "zh"
+            }
+          ],
+          "model_sha256": "1a04342c7db171f41ca20cb0e108b00e6127a79602366705978b3df0f53aab1a",
+          "policy": "first registered training rows, fixed before evaluation",
+          "rows": 8,
+          "test_or_validation_used": false,
+          "threads": 2,
+          "training_candidates_sha256": "af1d8787343cc1c509bbfe414e366a07426fdb65e557d5fd0a36a783c3dfee5a",
+          "training_input_sha256": "8263926cb05cede0060614f6a58836d3690d314cc201b725675f40ca179d897b",
+          "training_targets_sha256": "c65b71225ed8693dc71a5f8627f404a0314e34614814e07f49dbb5b18c65b561"
+        },
+        "clip_factor": 0.99,
+        "execution": "decode all weights to FP32; no native integer kernel or acceleration claim",
+        "format": "reservation-ptq-1",
+        "group_size": 64,
+        "source_model_sha256": "1a04342c7db171f41ca20cb0e108b00e6127a79602366705978b3df0f53aab1a",
+        "source_state_digest": "b4c400bab88d1d6aee7c54aae4186993ceab37378040a250e56a44549c08b312"
+      },
+      "missing_seeds": [
+        29,
+        43
+      ]
+    },
+    "fusion-int8": {
+      "summary": {
+        "total": 16,
+        "missing": 9,
+        "unknown_grammar": 7,
+        "recognized": 0,
+        "semantic_strict_rate": 0.0,
+        "constraint_rate": 0.125,
+        "joint_rate": 0.0,
+        "scope": "fixed denominator restricted-grammar joint success; unknown paraphrases tracked separately, not declared factual mistakes",
+        "slots": {
+          "actor": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "action": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "allowed": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "object": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "condition": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "quantity": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "unit": {
+            "correct": 0,
+            "denominator": 16
+          },
+          "object_id": {
+            "correct": 0,
+            "denominator": 16
+          }
+        }
+      },
+      "execution_counts": {
+        "budget_exhausted": 9,
+        "eos": 7
+      },
+      "changed_raw_output_rows_vs_FP32": 3,
+      "process_peak_working_set_bytes": 324530176,
+      "driver_seconds_after_imports": 5.999240899996948,
+      "queue_model_calls": {
+        "encoder_calls": 4,
+        "encoder_rows": 16,
+        "encoder_tokens": 6297,
+        "decoder_calls": 508,
+        "decoder_rows": 2032,
+        "decoder_prefix_tokens": 76666,
+        "generated_tokens": 1164
+      },
+      "quantization": {
+        "bits": 8,
+        "calibration": {
+          "batch_size": 2,
+          "clip_candidates": [
+            1.0,
+            0.99,
+            0.95
+          ],
+          "criterion": "minimum FP32-logit MSE over valid teacher-forced training target positions and full vocabulary; ties favor larger clip",
+          "identities": [
+            {
+              "id": "84e4b47da44386c46fd5db25df3c3047",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "04bee8d391972eae6d2036b8c9cb3e16",
+              "instruction_lang": "zh"
+            },
+            {
+              "id": "9c89ac354a6383030b286ce96530cfa6",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "d97fbf0b6d009a44cfcc1ad6b9c684b7",
+              "instruction_lang": "zh"
+            },
+            {
+              "id": "e9f75a8330ef1cba21706f9f66e9cb48",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "a6353c9ac55c94c88849c943d8aa9024",
+              "instruction_lang": "zh"
+            },
+            {
+              "id": "19ac3af7d970da0f306ac7394084acf5",
+              "instruction_lang": "en"
+            },
+            {
+              "id": "831020468c56943cb72047c4e3e2c8e8",
+              "instruction_lang": "zh"
+            }
+          ],
+          "model_sha256": "1a04342c7db171f41ca20cb0e108b00e6127a79602366705978b3df0f53aab1a",
+          "policy": "first registered training rows, fixed before evaluation",
+          "rows": 8,
+          "test_or_validation_used": false,
+          "threads": 2,
+          "training_candidates_sha256": "af1d8787343cc1c509bbfe414e366a07426fdb65e557d5fd0a36a783c3dfee5a",
+          "training_input_sha256": "8263926cb05cede0060614f6a58836d3690d314cc201b725675f40ca179d897b",
+          "training_targets_sha256": "c65b71225ed8693dc71a5f8627f404a0314e34614814e07f49dbb5b18c65b561"
+        },
+        "clip_factor": 1.0,
+        "execution": "decode all weights to FP32; no native integer kernel or acceleration claim",
+        "format": "reservation-ptq-1",
+        "group_size": 64,
+        "source_model_sha256": "1a04342c7db171f41ca20cb0e108b00e6127a79602366705978b3df0f53aab1a",
+        "source_state_digest": "b4c400bab88d1d6aee7c54aae4186993ceab37378040a250e56a44549c08b312"
+      },
+      "missing_seeds": [
+        29,
+        43
+      ]
+    }
+  },
+  "selected_storage": {
+    "base": {
+      "4": {
+        "clip_factor": 0.99,
+        "calibration_logit_mse": 0.011897292894868223,
+        "path": "D:\\零基础入门大模型\\labs\\156-reservation-translation\\ptq-v1\\base\\int4\\selected.qpack",
+        "sha256": "67e1da391946e918d34732b24ad7c24d8bec2c3ed6b375b90fb7a64c6e11f772",
+        "storage": {
+          "payload_sizes": {
+            "packed_weights": 500480,
+            "scales": 62560,
+            "unquantized_fp32": 34816,
+            "original_fp32_state": 4038656
+          },
+          "metadata_bytes": 24669,
+          "container_bytes": 632913,
+          "zip_overhead_bytes": 10388,
+          "decoded_FP32_state_bytes": 4038656,
+          "native_low_bit_execution": false
+        },
+        "weight_error": {
+          "mse": 1.9461081940599422e-05,
+          "max_abs": 0.010930076241493225,
+          "clipped_values": 23916
+        }
+      },
+      "8": {
+        "clip_factor": 1.0,
+        "calibration_logit_mse": 3.9933480676894296e-05,
+        "path": "D:\\零基础入门大模型\\labs\\156-reservation-translation\\ptq-v1\\base\\int8\\selected.qpack",
+        "sha256": "314f1fef0005f3e3d3f21f86da55793a83d3a08ac21730da9262bcc6ae211cc8",
+        "storage": {
+          "payload_sizes": {
+            "packed_weights": 1000960,
+            "scales": 62560,
+            "unquantized_fp32": 34816,
+            "original_fp32_state": 4038656
+          },
+          "metadata_bytes": 24672,
+          "container_bytes": 1133396,
+          "zip_overhead_bytes": 10388,
+          "decoded_FP32_state_bytes": 4038656,
+          "native_low_bit_execution": false
+        },
+        "weight_error": {
+          "mse": 6.070945866730357e-08,
+          "max_abs": 0.0006086342036724091,
+          "clipped_values": 0
+        }
+      }
+    },
+    "fusion": {
+      "4": {
+        "clip_factor": 0.99,
+        "calibration_logit_mse": 0.013163233603190818,
+        "path": "D:\\零基础入门大模型\\labs\\156-reservation-translation\\ptq-v1\\fusion\\int4\\selected.qpack",
+        "sha256": "da5d08f4d2812def6a78c49399aa547a4f856d78ea891c4b36b4869ef3604236",
+        "storage": {
+          "payload_sizes": {
+            "packed_weights": 619264,
+            "scales": 77408,
+            "unquantized_fp32": 34816,
+            "original_fp32_state": 4988928
+          },
+          "metadata_bytes": 25420,
+          "container_bytes": 767296,
+          "zip_overhead_bytes": 10388,
+          "decoded_FP32_state_bytes": 4988928,
+          "native_low_bit_execution": false
+        },
+        "weight_error": {
+          "mse": 1.658231145879726e-05,
+          "max_abs": 0.010936207138001919,
+          "clipped_values": 29811
+        }
+      },
+      "8": {
+        "clip_factor": 1.0,
+        "calibration_logit_mse": 3.991953361567597e-05,
+        "path": "D:\\零基础入门大模型\\labs\\156-reservation-translation\\ptq-v1\\fusion\\int8\\selected.qpack",
+        "sha256": "6e7f1ee1c4426bf7a0d8fe429c941e18776f796dafd032593feeb29ad9baa768",
+        "storage": {
+          "payload_sizes": {
+            "packed_weights": 1238528,
+            "scales": 77408,
+            "unquantized_fp32": 34816,
+            "original_fp32_state": 4988928
+          },
+          "metadata_bytes": 25424,
+          "container_bytes": 1386564,
+          "zip_overhead_bytes": 10388,
+          "decoded_FP32_state_bytes": 4988928,
+          "native_low_bit_execution": false
+        },
+        "weight_error": {
+          "mse": 5.178464889463486e-08,
+          "max_abs": 0.0006073645781725645,
+          "clipped_values": 0
+        }
+      }
+    }
+  },
+  "fresh_probe_calls": {
+    "encoder_calls": 24,
+    "encoder_rows": 96,
+    "encoder_tokens": 22494,
+    "decoder_calls": 2947,
+    "decoder_rows": 11788,
+    "decoder_prefix_tokens": 404276,
+    "generated_tokens": 6009
+  },
+  "new_recovery_queue_calls": {
+    "encoder_calls": 24,
+    "encoder_rows": 96,
+    "encoder_tokens": 22494,
+    "decoder_calls": 2947,
+    "decoder_rows": 11788,
+    "decoder_prefix_tokens": 404276,
+    "generated_tokens": 6009
+  },
+  "fresh_probe_input_rows": 96,
+  "recovery_input_rows": 96,
+  "neural_backward_calls": 0,
+  "updates": 0,
+  "scope": "six fresh processes and six partial-resume comparisons, test8 plus condition-only OOD8; no native low-bit execution, no multi-seed or general quality claim",
+  "mock_metadata_seed_test_only": true
+}

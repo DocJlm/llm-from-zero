@@ -1,0 +1,1573 @@
+{
+  "format": "reservation-ptq-full-plan-1",
+  "executed": false,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "calibration_rows": 64,
+  "calibration_split": "training only",
+  "bits": [
+    4,
+    8
+  ],
+  "group_size": 64,
+  "clip_candidates": [
+    1.0,
+    0.99,
+    0.95
+  ],
+  "commands": [
+    {
+      "name": "calibrate-base-seed17",
+      "argv": [
+        "ptq_cli.py",
+        "calibrate",
+        "--kind",
+        "base",
+        "--model",
+        "runs/cpu-full-v1/sft-seed17/model.pt",
+        "--data",
+        "data-v2/full",
+        "--rows",
+        "64",
+        "--group-size",
+        "64",
+        "--out",
+        "ptq-full-seed17/base"
+      ]
+    },
+    {
+      "name": "queue-base-fp32-test-seed17",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "base",
+        "--model",
+        "runs/cpu-full-v1/sft-seed17/model.pt",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed17/base-fp32-test",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-fp32-test-seed17",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed17/base-fp32-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed17/base-fp32-test",
+        "--out",
+        "runs/ptq-full-seed17/base-fp32-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-fp32-ood-seed17",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "base",
+        "--model",
+        "runs/cpu-full-v1/sft-seed17/model.pt",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed17/base-fp32-ood",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-fp32-ood-seed17",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed17/base-fp32-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed17/base-fp32-ood",
+        "--out",
+        "runs/ptq-full-seed17/base-fp32-ood/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-int4-test-seed17",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-base",
+        "--model",
+        "ptq-full-seed17/base/int4/selected.qpack",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed17/base-int4-test",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-int4-test-seed17",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed17/base-int4-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed17/base-int4-test",
+        "--out",
+        "runs/ptq-full-seed17/base-int4-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-int4-ood-seed17",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-base",
+        "--model",
+        "ptq-full-seed17/base/int4/selected.qpack",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed17/base-int4-ood",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-int4-ood-seed17",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed17/base-int4-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed17/base-int4-ood",
+        "--out",
+        "runs/ptq-full-seed17/base-int4-ood/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-int8-test-seed17",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-base",
+        "--model",
+        "ptq-full-seed17/base/int8/selected.qpack",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed17/base-int8-test",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-int8-test-seed17",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed17/base-int8-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed17/base-int8-test",
+        "--out",
+        "runs/ptq-full-seed17/base-int8-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-int8-ood-seed17",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-base",
+        "--model",
+        "ptq-full-seed17/base/int8/selected.qpack",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed17/base-int8-ood",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-int8-ood-seed17",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed17/base-int8-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed17/base-int8-ood",
+        "--out",
+        "runs/ptq-full-seed17/base-int8-ood/report.json"
+      ]
+    },
+    {
+      "name": "calibrate-fusion-seed17",
+      "argv": [
+        "ptq_cli.py",
+        "calibrate",
+        "--kind",
+        "fusion",
+        "--model",
+        "runs/fusion-full-seed17/model.pt",
+        "--data",
+        "data-v2/full",
+        "--rows",
+        "64",
+        "--group-size",
+        "64",
+        "--out",
+        "ptq-full-seed17/fusion",
+        "--candidates",
+        "fusion-data-full-seed17/train/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "queue-fusion-fp32-test-seed17",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "fusion",
+        "--model",
+        "runs/fusion-full-seed17/model.pt",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed17/fusion-fp32-test",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed17/test/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-fp32-test-seed17",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed17/fusion-fp32-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed17/fusion-fp32-test",
+        "--out",
+        "runs/ptq-full-seed17/fusion-fp32-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-fp32-ood-seed17",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "fusion",
+        "--model",
+        "runs/fusion-full-seed17/model.pt",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed17/fusion-fp32-ood",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed17/ood/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-fp32-ood-seed17",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed17/fusion-fp32-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed17/fusion-fp32-ood",
+        "--out",
+        "runs/ptq-full-seed17/fusion-fp32-ood/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-int4-test-seed17",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-fusion",
+        "--model",
+        "ptq-full-seed17/fusion/int4/selected.qpack",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed17/fusion-int4-test",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed17/test/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-int4-test-seed17",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed17/fusion-int4-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed17/fusion-int4-test",
+        "--out",
+        "runs/ptq-full-seed17/fusion-int4-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-int4-ood-seed17",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-fusion",
+        "--model",
+        "ptq-full-seed17/fusion/int4/selected.qpack",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed17/fusion-int4-ood",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed17/ood/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-int4-ood-seed17",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed17/fusion-int4-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed17/fusion-int4-ood",
+        "--out",
+        "runs/ptq-full-seed17/fusion-int4-ood/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-int8-test-seed17",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-fusion",
+        "--model",
+        "ptq-full-seed17/fusion/int8/selected.qpack",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed17/fusion-int8-test",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed17/test/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-int8-test-seed17",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed17/fusion-int8-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed17/fusion-int8-test",
+        "--out",
+        "runs/ptq-full-seed17/fusion-int8-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-int8-ood-seed17",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-fusion",
+        "--model",
+        "ptq-full-seed17/fusion/int8/selected.qpack",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed17/fusion-int8-ood",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed17/ood/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-int8-ood-seed17",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed17/fusion-int8-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed17/fusion-int8-ood",
+        "--out",
+        "runs/ptq-full-seed17/fusion-int8-ood/report.json"
+      ]
+    },
+    {
+      "name": "calibrate-base-seed29",
+      "argv": [
+        "ptq_cli.py",
+        "calibrate",
+        "--kind",
+        "base",
+        "--model",
+        "runs/cpu-full-v1/sft-seed29/model.pt",
+        "--data",
+        "data-v2/full",
+        "--rows",
+        "64",
+        "--group-size",
+        "64",
+        "--out",
+        "ptq-full-seed29/base"
+      ]
+    },
+    {
+      "name": "queue-base-fp32-test-seed29",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "base",
+        "--model",
+        "runs/cpu-full-v1/sft-seed29/model.pt",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed29/base-fp32-test",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-fp32-test-seed29",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed29/base-fp32-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed29/base-fp32-test",
+        "--out",
+        "runs/ptq-full-seed29/base-fp32-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-fp32-ood-seed29",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "base",
+        "--model",
+        "runs/cpu-full-v1/sft-seed29/model.pt",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed29/base-fp32-ood",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-fp32-ood-seed29",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed29/base-fp32-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed29/base-fp32-ood",
+        "--out",
+        "runs/ptq-full-seed29/base-fp32-ood/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-int4-test-seed29",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-base",
+        "--model",
+        "ptq-full-seed29/base/int4/selected.qpack",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed29/base-int4-test",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-int4-test-seed29",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed29/base-int4-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed29/base-int4-test",
+        "--out",
+        "runs/ptq-full-seed29/base-int4-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-int4-ood-seed29",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-base",
+        "--model",
+        "ptq-full-seed29/base/int4/selected.qpack",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed29/base-int4-ood",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-int4-ood-seed29",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed29/base-int4-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed29/base-int4-ood",
+        "--out",
+        "runs/ptq-full-seed29/base-int4-ood/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-int8-test-seed29",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-base",
+        "--model",
+        "ptq-full-seed29/base/int8/selected.qpack",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed29/base-int8-test",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-int8-test-seed29",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed29/base-int8-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed29/base-int8-test",
+        "--out",
+        "runs/ptq-full-seed29/base-int8-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-int8-ood-seed29",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-base",
+        "--model",
+        "ptq-full-seed29/base/int8/selected.qpack",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed29/base-int8-ood",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-int8-ood-seed29",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed29/base-int8-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed29/base-int8-ood",
+        "--out",
+        "runs/ptq-full-seed29/base-int8-ood/report.json"
+      ]
+    },
+    {
+      "name": "calibrate-fusion-seed29",
+      "argv": [
+        "ptq_cli.py",
+        "calibrate",
+        "--kind",
+        "fusion",
+        "--model",
+        "runs/fusion-full-seed29/model.pt",
+        "--data",
+        "data-v2/full",
+        "--rows",
+        "64",
+        "--group-size",
+        "64",
+        "--out",
+        "ptq-full-seed29/fusion",
+        "--candidates",
+        "fusion-data-full-seed29/train/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "queue-fusion-fp32-test-seed29",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "fusion",
+        "--model",
+        "runs/fusion-full-seed29/model.pt",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed29/fusion-fp32-test",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed29/test/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-fp32-test-seed29",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed29/fusion-fp32-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed29/fusion-fp32-test",
+        "--out",
+        "runs/ptq-full-seed29/fusion-fp32-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-fp32-ood-seed29",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "fusion",
+        "--model",
+        "runs/fusion-full-seed29/model.pt",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed29/fusion-fp32-ood",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed29/ood/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-fp32-ood-seed29",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed29/fusion-fp32-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed29/fusion-fp32-ood",
+        "--out",
+        "runs/ptq-full-seed29/fusion-fp32-ood/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-int4-test-seed29",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-fusion",
+        "--model",
+        "ptq-full-seed29/fusion/int4/selected.qpack",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed29/fusion-int4-test",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed29/test/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-int4-test-seed29",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed29/fusion-int4-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed29/fusion-int4-test",
+        "--out",
+        "runs/ptq-full-seed29/fusion-int4-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-int4-ood-seed29",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-fusion",
+        "--model",
+        "ptq-full-seed29/fusion/int4/selected.qpack",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed29/fusion-int4-ood",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed29/ood/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-int4-ood-seed29",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed29/fusion-int4-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed29/fusion-int4-ood",
+        "--out",
+        "runs/ptq-full-seed29/fusion-int4-ood/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-int8-test-seed29",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-fusion",
+        "--model",
+        "ptq-full-seed29/fusion/int8/selected.qpack",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed29/fusion-int8-test",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed29/test/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-int8-test-seed29",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed29/fusion-int8-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed29/fusion-int8-test",
+        "--out",
+        "runs/ptq-full-seed29/fusion-int8-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-int8-ood-seed29",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-fusion",
+        "--model",
+        "ptq-full-seed29/fusion/int8/selected.qpack",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed29/fusion-int8-ood",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed29/ood/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-int8-ood-seed29",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed29/fusion-int8-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed29/fusion-int8-ood",
+        "--out",
+        "runs/ptq-full-seed29/fusion-int8-ood/report.json"
+      ]
+    },
+    {
+      "name": "calibrate-base-seed43",
+      "argv": [
+        "ptq_cli.py",
+        "calibrate",
+        "--kind",
+        "base",
+        "--model",
+        "runs/cpu-full-v1/sft-seed43/model.pt",
+        "--data",
+        "data-v2/full",
+        "--rows",
+        "64",
+        "--group-size",
+        "64",
+        "--out",
+        "ptq-full-seed43/base"
+      ]
+    },
+    {
+      "name": "queue-base-fp32-test-seed43",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "base",
+        "--model",
+        "runs/cpu-full-v1/sft-seed43/model.pt",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed43/base-fp32-test",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-fp32-test-seed43",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed43/base-fp32-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed43/base-fp32-test",
+        "--out",
+        "runs/ptq-full-seed43/base-fp32-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-fp32-ood-seed43",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "base",
+        "--model",
+        "runs/cpu-full-v1/sft-seed43/model.pt",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed43/base-fp32-ood",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-fp32-ood-seed43",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed43/base-fp32-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed43/base-fp32-ood",
+        "--out",
+        "runs/ptq-full-seed43/base-fp32-ood/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-int4-test-seed43",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-base",
+        "--model",
+        "ptq-full-seed43/base/int4/selected.qpack",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed43/base-int4-test",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-int4-test-seed43",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed43/base-int4-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed43/base-int4-test",
+        "--out",
+        "runs/ptq-full-seed43/base-int4-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-int4-ood-seed43",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-base",
+        "--model",
+        "ptq-full-seed43/base/int4/selected.qpack",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed43/base-int4-ood",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-int4-ood-seed43",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed43/base-int4-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed43/base-int4-ood",
+        "--out",
+        "runs/ptq-full-seed43/base-int4-ood/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-int8-test-seed43",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-base",
+        "--model",
+        "ptq-full-seed43/base/int8/selected.qpack",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed43/base-int8-test",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-int8-test-seed43",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed43/base-int8-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed43/base-int8-test",
+        "--out",
+        "runs/ptq-full-seed43/base-int8-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-base-int8-ood-seed43",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-base",
+        "--model",
+        "ptq-full-seed43/base/int8/selected.qpack",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed43/base-int8-ood",
+        "--batch-size",
+        "4"
+      ]
+    },
+    {
+      "name": "report-base-int8-ood-seed43",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed43/base-int8-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed43/base-int8-ood",
+        "--out",
+        "runs/ptq-full-seed43/base-int8-ood/report.json"
+      ]
+    },
+    {
+      "name": "calibrate-fusion-seed43",
+      "argv": [
+        "ptq_cli.py",
+        "calibrate",
+        "--kind",
+        "fusion",
+        "--model",
+        "runs/fusion-full-seed43/model.pt",
+        "--data",
+        "data-v2/full",
+        "--rows",
+        "64",
+        "--group-size",
+        "64",
+        "--out",
+        "ptq-full-seed43/fusion",
+        "--candidates",
+        "fusion-data-full-seed43/train/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "queue-fusion-fp32-test-seed43",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "fusion",
+        "--model",
+        "runs/fusion-full-seed43/model.pt",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed43/fusion-fp32-test",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed43/test/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-fp32-test-seed43",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed43/fusion-fp32-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed43/fusion-fp32-test",
+        "--out",
+        "runs/ptq-full-seed43/fusion-fp32-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-fp32-ood-seed43",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "fusion",
+        "--model",
+        "runs/fusion-full-seed43/model.pt",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed43/fusion-fp32-ood",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed43/ood/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-fp32-ood-seed43",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed43/fusion-fp32-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed43/fusion-fp32-ood",
+        "--out",
+        "runs/ptq-full-seed43/fusion-fp32-ood/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-int4-test-seed43",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-fusion",
+        "--model",
+        "ptq-full-seed43/fusion/int4/selected.qpack",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed43/fusion-int4-test",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed43/test/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-int4-test-seed43",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed43/fusion-int4-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed43/fusion-int4-test",
+        "--out",
+        "runs/ptq-full-seed43/fusion-int4-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-int4-ood-seed43",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-fusion",
+        "--model",
+        "ptq-full-seed43/fusion/int4/selected.qpack",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed43/fusion-int4-ood",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed43/ood/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-int4-ood-seed43",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed43/fusion-int4-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed43/fusion-int4-ood",
+        "--out",
+        "runs/ptq-full-seed43/fusion-int4-ood/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-int8-test-seed43",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-fusion",
+        "--model",
+        "ptq-full-seed43/fusion/int8/selected.qpack",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed43/fusion-int8-test",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed43/test/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-int8-test-seed43",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/test/inputs.jsonl",
+        "--truth",
+        "data-v2/full/test/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed43/fusion-int8-test/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed43/fusion-int8-test",
+        "--out",
+        "runs/ptq-full-seed43/fusion-int8-test/report.json"
+      ]
+    },
+    {
+      "name": "queue-fusion-int8-ood-seed43",
+      "argv": [
+        "backend_queue_cli.py",
+        "--backend",
+        "ptq-fusion",
+        "--model",
+        "ptq-full-seed43/fusion/int8/selected.qpack",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--out",
+        "runs/ptq-full-seed43/fusion-int8-ood",
+        "--batch-size",
+        "4",
+        "--candidates",
+        "fusion-data-full-seed43/ood/candidates.jsonl"
+      ]
+    },
+    {
+      "name": "report-fusion-int8-ood-seed43",
+      "argv": [
+        "backend_report_cli.py",
+        "score",
+        "--inputs",
+        "data-v2/full/ood/inputs.jsonl",
+        "--truth",
+        "data-v2/full/ood/truth.jsonl",
+        "--responses",
+        "runs/ptq-full-seed43/fusion-int8-ood/responses.jsonl",
+        "--queue",
+        "runs/ptq-full-seed43/fusion-int8-ood",
+        "--out",
+        "runs/ptq-full-seed43/fusion-int8-ood/report.json"
+      ]
+    },
+    {
+      "name": "aggregate-base-fp32-test",
+      "argv": [
+        "backend_report_cli.py",
+        "aggregate",
+        "--reports",
+        "runs/ptq-full-seed17/base-fp32-test/report.json",
+        "runs/ptq-full-seed29/base-fp32-test/report.json",
+        "runs/ptq-full-seed43/base-fp32-test/report.json",
+        "--out",
+        "runs/ptq-full-seed17/base-fp32-test/three-seed-aggregate.json"
+      ]
+    },
+    {
+      "name": "aggregate-base-fp32-ood",
+      "argv": [
+        "backend_report_cli.py",
+        "aggregate",
+        "--reports",
+        "runs/ptq-full-seed17/base-fp32-ood/report.json",
+        "runs/ptq-full-seed29/base-fp32-ood/report.json",
+        "runs/ptq-full-seed43/base-fp32-ood/report.json",
+        "--out",
+        "runs/ptq-full-seed17/base-fp32-ood/three-seed-aggregate.json"
+      ]
+    },
+    {
+      "name": "aggregate-base-int4-test",
+      "argv": [
+        "backend_report_cli.py",
+        "aggregate",
+        "--reports",
+        "runs/ptq-full-seed17/base-int4-test/report.json",
+        "runs/ptq-full-seed29/base-int4-test/report.json",
+        "runs/ptq-full-seed43/base-int4-test/report.json",
+        "--out",
+        "runs/ptq-full-seed17/base-int4-test/three-seed-aggregate.json"
+      ]
+    },
+    {
+      "name": "aggregate-base-int4-ood",
+      "argv": [
+        "backend_report_cli.py",
+        "aggregate",
+        "--reports",
+        "runs/ptq-full-seed17/base-int4-ood/report.json",
+        "runs/ptq-full-seed29/base-int4-ood/report.json",
+        "runs/ptq-full-seed43/base-int4-ood/report.json",
+        "--out",
+        "runs/ptq-full-seed17/base-int4-ood/three-seed-aggregate.json"
+      ]
+    },
+    {
+      "name": "aggregate-base-int8-test",
+      "argv": [
+        "backend_report_cli.py",
+        "aggregate",
+        "--reports",
+        "runs/ptq-full-seed17/base-int8-test/report.json",
+        "runs/ptq-full-seed29/base-int8-test/report.json",
+        "runs/ptq-full-seed43/base-int8-test/report.json",
+        "--out",
+        "runs/ptq-full-seed17/base-int8-test/three-seed-aggregate.json"
+      ]
+    },
+    {
+      "name": "aggregate-base-int8-ood",
+      "argv": [
+        "backend_report_cli.py",
+        "aggregate",
+        "--reports",
+        "runs/ptq-full-seed17/base-int8-ood/report.json",
+        "runs/ptq-full-seed29/base-int8-ood/report.json",
+        "runs/ptq-full-seed43/base-int8-ood/report.json",
+        "--out",
+        "runs/ptq-full-seed17/base-int8-ood/three-seed-aggregate.json"
+      ]
+    },
+    {
+      "name": "aggregate-fusion-fp32-test",
+      "argv": [
+        "backend_report_cli.py",
+        "aggregate",
+        "--reports",
+        "runs/ptq-full-seed17/fusion-fp32-test/report.json",
+        "runs/ptq-full-seed29/fusion-fp32-test/report.json",
+        "runs/ptq-full-seed43/fusion-fp32-test/report.json",
+        "--out",
+        "runs/ptq-full-seed17/fusion-fp32-test/three-seed-aggregate.json"
+      ]
+    },
+    {
+      "name": "aggregate-fusion-fp32-ood",
+      "argv": [
+        "backend_report_cli.py",
+        "aggregate",
+        "--reports",
+        "runs/ptq-full-seed17/fusion-fp32-ood/report.json",
+        "runs/ptq-full-seed29/fusion-fp32-ood/report.json",
+        "runs/ptq-full-seed43/fusion-fp32-ood/report.json",
+        "--out",
+        "runs/ptq-full-seed17/fusion-fp32-ood/three-seed-aggregate.json"
+      ]
+    },
+    {
+      "name": "aggregate-fusion-int4-test",
+      "argv": [
+        "backend_report_cli.py",
+        "aggregate",
+        "--reports",
+        "runs/ptq-full-seed17/fusion-int4-test/report.json",
+        "runs/ptq-full-seed29/fusion-int4-test/report.json",
+        "runs/ptq-full-seed43/fusion-int4-test/report.json",
+        "--out",
+        "runs/ptq-full-seed17/fusion-int4-test/three-seed-aggregate.json"
+      ]
+    },
+    {
+      "name": "aggregate-fusion-int4-ood",
+      "argv": [
+        "backend_report_cli.py",
+        "aggregate",
+        "--reports",
+        "runs/ptq-full-seed17/fusion-int4-ood/report.json",
+        "runs/ptq-full-seed29/fusion-int4-ood/report.json",
+        "runs/ptq-full-seed43/fusion-int4-ood/report.json",
+        "--out",
+        "runs/ptq-full-seed17/fusion-int4-ood/three-seed-aggregate.json"
+      ]
+    },
+    {
+      "name": "aggregate-fusion-int8-test",
+      "argv": [
+        "backend_report_cli.py",
+        "aggregate",
+        "--reports",
+        "runs/ptq-full-seed17/fusion-int8-test/report.json",
+        "runs/ptq-full-seed29/fusion-int8-test/report.json",
+        "runs/ptq-full-seed43/fusion-int8-test/report.json",
+        "--out",
+        "runs/ptq-full-seed17/fusion-int8-test/three-seed-aggregate.json"
+      ]
+    },
+    {
+      "name": "aggregate-fusion-int8-ood",
+      "argv": [
+        "backend_report_cli.py",
+        "aggregate",
+        "--reports",
+        "runs/ptq-full-seed17/fusion-int8-ood/report.json",
+        "runs/ptq-full-seed29/fusion-int8-ood/report.json",
+        "runs/ptq-full-seed43/fusion-int8-ood/report.json",
+        "--out",
+        "runs/ptq-full-seed17/fusion-int8-ood/three-seed-aggregate.json"
+      ]
+    }
+  ],
+  "sources": {
+    "ptq_plan_cli.py": "d1844835c6d0655ab9dae64de77c322fe623b930c667cf8cc1118cfd1aec32f2",
+    "ptq_cli.py": "f1893a79fd67cebd5255c68c18304f844afac47cb0775c7e65f8b0e1c989af8c",
+    "reservation_quant_pack.py": "ac9b7291dee2d779bda7136b9850845012de6f4c72c61434921cab588f426bca",
+    "reservation_quant_read.py": "00b1ccbd1a6863a9396898030924291b44233b383c06104ff070bbcdebb0480b",
+    "reservation_ptq_calibrate.py": "7927bf9f6e64cfcd21285356e5a26b6ed6f7a61ff6f5509bfc013d13d0c36565",
+    "reservation_backend.py": "8320718f7789a15b3a7cbb36f82955f697b558f03323d04cedf30b07b30ddc6a",
+    "reservation_backend_queue.py": "b5f9870ebee1d5a2c2e8fa6168fb66e4db5804151b40d053ba0be8cf6b8f22eb",
+    "backend_queue_cli.py": "23cc22947bdb01c9331c4ac0d7d1d7f59966881ad34f375d677d91ff5513804b",
+    "reservation_backend_report.py": "826476df8c3a35856f4cb9dc2972a40cbb95eb9a2641029d4ec7061e9ed35c08",
+    "backend_report_cli.py": "838a6ecb57c2e0ca64939c478312a1f318d9049bedd6c02dd62ba8893e0fd415",
+    "reservation_report.py": "f022205d3e78943f95b3d5329cffba5715d2f3180a9d16c485b7e9cd76a94bcd",
+    "report_cli.py": "f7acbf6980cbbcf97b2da22f6f191353e471edda23a12bf89068a6c1eddc9dd6",
+    "reservation_queue.py": "a94b6509561a8b0432bbf329cd200a7e9d5011b1886dd9e2b70894b717287a36",
+    "reservation_model.py": "7f1fd14ab5e12822df8e8ef935eae5bb369bba24e961da9e4e985f56c4fce241",
+    "reservation_io.py": "8f0f75626240f463e13e1762d97a3e29712e15a9a959441860f1abe42175b2c5",
+    "reservation_infer.py": "1490bf540e87a672c01f04fefcdb588659cb67a3ee56044729cc71b6a7c29940",
+    "reservation_fusion.py": "9e05ca4a91de16bbe5d1d3e68a93af40de421d0d9737398f6579dc14a78fa49f",
+    "reservation_fusion_io.py": "62e25392dfaf634cf13171c4f42e9413bd2edf84f0245c5f5faa3d46b15ec479",
+    "reservation_candidates.py": "c8f67eaf3a0e0e83ca9d92664945ca23196fa95c750173d098b92a3d9d5b2d9e",
+    "protocol_contract.py": "a24fa4659f6b6ddf35ef7c3294293e82088cbd7d59ddd12036364a117a4ee187"
+  },
+  "files": {
+    "data-v2/full/manifest.json": "6fdd4315a951973f1df1fc9a8dc50c16c4f0a1bb9572a9d764ea66975285d5f4",
+    "data-v2/full/train/targets.jsonl": "66a4aed939e096c47623550e7f1f23355d7a530b49660a43e6e2540f870d4f0b",
+    "prepared-v2/full/vocabulary.json": "51195c5e3dc43df91b8427c0d9719142730bef6098246a42fa650d68f3af2ddb",
+    "data-v2/full/train/inputs.jsonl": "39a3d33e3565dd8731a03f49f47abf49fecf9805bfdf0982fce3d806fb269bab",
+    "data-v2/full/test/inputs.jsonl": "1b37e31df89211cb2a0dd7ff2bd4cfde9d070710487339508d95192c386d660c",
+    "data-v2/full/test/truth.jsonl": "a3978553eaea44f1dd60605c5af33aa110b6b06c634c375b405b28634715dc3f",
+    "data-v2/full/ood/inputs.jsonl": "a5fd72a866b64af758e62902e167cd251c42c4352bab7be52d35e9352f726e51",
+    "data-v2/full/ood/truth.jsonl": "f812bead8dd571088db685d5f7961f2a11f233e03779a3de53aed349b149526c"
+  },
+  "prerequisites": [
+    "completed CPU/F full-budget models and corresponding candidates",
+    "inspect completed_steps and validation records before interpreting full-budget comparisons"
+  ],
+  "GPU_design": {
+    "runtime_implemented": false,
+    "current_decode_dtype": "FP32",
+    "native_low_bit_kernel_implemented": false,
+    "steps": [
+      "FP32 decoded-weight GPU baseline before changing kernels",
+      "fix input/output token counts and warmup for timing comparisons",
+      "record packed bytes, scales, unquantized tensors, container and measured process/device memory separately",
+      "for DDP calibrate on registered train rows, reduce summed error/count and broadcast one selected pack hash",
+      "disjoint evaluation rows and identical selected pack on all ranks; preserve full denominator"
+    ],
+    "default_cloud_purchase": false
+  },
+  "scope": "executable CPU design; no full-data calibration/inference or GPU run is launched by building/listing the plan"
+}

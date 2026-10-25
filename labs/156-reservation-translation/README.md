@@ -2,7 +2,7 @@
 
 一条通知说：“会员不得在8小时内续期通行证。”译文如果把“不得”变成“可以”，句子仍然流畅；如果把8小时变成8天，格式也可能完全正确。这个实验先分别检查意思和输出合同，再比较模型。
 
-当前完成数据、独立评分、教师/三种学生和四候选融合的CPU短训练及恢复。原四组各12步、验证均0/8，融合比较也均0/16；这没有证明翻译能力或收益。基础运行见[神经实验说明](NEURAL_GUIDE.md)、[运行层说明](RUN_GUIDE.md)，新增F见[融合说明](FUSION_GUIDE.md)。量化、F逐批推理恢复、完整训练与正式页面仍待完成。下面的数据检查通过率均来自规则参考和人工对照。
+当前完成数据、独立评分、教师/三种学生与F的CPU短训练恢复，以及教学int4/int8真实打包、回读和F/PTQ逐批队列。短模型的比较仍均0/16，没有证明翻译能力、融合收益或量化无损。基础流程见[神经实验说明](NEURAL_GUIDE.md)、[运行层说明](RUN_GUIDE.md)、[融合说明](FUSION_GUIDE.md)，最新见[量化与后端队列](PTQ_GUIDE.md)。完整CPU三seed、GPU与正式页面仍未完成。下面的数据检查通过率均来自规则参考和人工对照。
 
 ## 一个样本怎样走到分数
 
@@ -64,4 +64,4 @@ python -B -X utf8 score_cli.py --inputs scorer-package-v2/inputs.jsonl --truth s
 
 65项数据与评分检查、3072种槽位/表述往返、5632条参考正对照、16类负对照通过。另有12项输入检查及已知片段逐字往返，16对干预的32个正对照与16个旧译文负对照通过。评分包在项目外解压运行，未导入生成器、渲染器或Torch；完整逐条结果与项目内一致。准备入口在项目外调用，两个配置共4个词表/长度文件逐字一致。
 
-上述数据与评分检查本身没有神经前向、反向或优化更新。后续模型、运行层与融合有独立的真实记录，见[融合说明](FUSION_GUIDE.md)及[当前续作定位](../../research/reservation-translation-fusion-v1/adoption-next.md)。[完整实验协议](../../research/hunyuan-mt-code-v1/experiment-design.md)的全部范围仍保留。
+上述数据与评分检查本身没有神经前向、反向或优化更新。后续模型、融合及量化有独立的真实记录，见[量化与后端队列](PTQ_GUIDE.md)及[当前续作定位](../../research/reservation-translation-ptq-v1/adoption-next.md)。[完整实验协议](../../research/hunyuan-mt-code-v1/experiment-design.md)的全部范围仍保留。
