@@ -1,5 +1,12 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Lab158神经核心与恢复）**：2026-10-26，Goal active，父afa07760。原创25312参数decoder、四条件SFT配对、CPU诊断/恢复、13条件真实生成与输入专用包完成；详Lab158 NEURAL_GUIDE/AMENDMENTS_02、reading/two-counter-core-v1.md及two-counter-core-acceptance-v1.json。正式369正文+7导航不变。
+
+> **实际检查**：17机制、16坏checkpoint拒绝；连续12与新进程5+7的137张量/961普通叶及四验证文件同，完成复开0新计算。验证0/8、13条件均0/16；19559生成logprob全重算最大误差2.384e-7。12成员112352B包项目外416输入原/改ID及CLI16条同、16篡改条件拒绝。两对照24更新/96反向，机制另7反向含1纯张量；单模型最长12步。
+
+> **直接下一与边界**：按two-counter-core-v1/adoption-next.md补完整运行计划/分项与配对报告、真实可恢复输出队列/终止恢复/包外，再Seed-OSS三正式页。训练预算U/0/64，16/32未见；三seed2000步/GPU/DDP未跑。101旧Lab158文件保持、README有快照；旧Lab157/候选/设计/源锁保持。0新论文/Datawhale信用/上游权重/安装/API/GPU/代理/听核/云费，全部家族/17方向/逐篇与最终公开验收继续；私有备份，未公开/complete。
+
+
 > **最新续作定位（Lab158双计数器数据与预算事件）**：2026-10-26，Goal active，父12277238。原创2816题/40诊断子集、16对干预、38-token协议、独立100状态评分与预算控制已实现。当前data-v1、references/controls/fixtures-v2、评分包v2，正式369正文+7导航不变。详reading/two-counter-data-v1.md与two-counter-data-acceptance-v1.json。
 
 > **实际检查**：29测试（600单步/21600三操作）、2816直接/轨迹正对照、四类各2816负对照和24文件重建通过。输入/目标最长40/103；13条件208脚本响应6587token、82强制/32预填，0神经调用。6成员7666B评分包项目外26正对照同、另16篡改policy拒绝。首版policy未绑定缺口与8旧源码/全部v1保留，已修为调用方expected_policy。
