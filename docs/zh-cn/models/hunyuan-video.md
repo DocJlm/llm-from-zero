@@ -22,7 +22,8 @@
     "course-flow-matching",
     "model-hunyuan-image",
     "model-hunyuan-audio",
-    "paper-hunyuan-foley"
+    "paper-hunyuan-foley",
+    "model-hunyuan-3d"
   ],
   "sources": [
     {

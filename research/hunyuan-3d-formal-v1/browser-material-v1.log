@@ -1,0 +1,26 @@
+### Result
+{"passed":true,"states":15,"keyboard_and_reset":true,"snapshot":"- region \"看同样的地方，不必读出同样的数\":\n  - text: 02 / 共用位置，各读内容 两位置手算 · 非模型推理\n  - heading \"看同样的地方，不必读出同样的数\" [level=3]\n  - paragraph: 把参考简化成两个位置。底色路的数值是0.8、0.2，粗糙度路是0.1、0.9。拖动权重，看看同一份位置分配如何产生不同结果。\n  - text: 位置一的权重：75%\n  - slider \"位置一的权重：75%\": \"75\"\n  - text: 怎样使用读到的内容\n  - combobox \"怎样使用读到的内容\":\n    - option \"各路读取自己的值\" [selected]\n    - option \"把底色结果复制给另一路\"\n    - option \"两路都固定输出0.5\"\n  - img \"位置一权重75%，位置二权重25%\"\n  - text: 位置一 75% 位置二 25% 底色的一项分量\n  - paragraph:\n    - text: 按各自的值加权\n    - strong: \"0.650\"\n  - paragraph:\n    - text: 当前做法输出\n    - strong: \"0.650\"\n  - img \"底色的一项分量：目标0.650，当前0.650\"\n  - text: 粗糙度示意量\n  - paragraph:\n    - text: 按各自的值加权\n    - strong: \"0.300\"\n  - paragraph:\n    - text: 当前做法输出\n    - strong: \"0.300\"\n  - img \"粗糙度示意量：目标0.300，当前0.300\"\n  - paragraph: 两路读取不同的值，位置权重相同，输出仍然不同。\n  - paragraph: 这是一维加权算例，权重由你指定。真实网络还包含QK计算、softmax、多头排列和后续变换；潜特征也不直接等于粗糙度。这里不能证明两段实际注意力代码等价，更没有测量预训练模型画质。\n  - button \"回到75%与25%\"","rows":[{"mode":"separate","w":0,"values":["0.200","0.900"]},{"mode":"separate","w":25,"values":["0.350","0.700"]},{"mode":"separate","w":50,"values":["0.500","0.500"]},{"mode":"separate","w":75,"values":["0.650","0.300"]},{"mode":"separate","w":100,"values":["0.800","0.100"]},{"mode":"copied","w":0,"values":["0.200","0.200"]},{"mode":"copied","w":25,"values":["0.350","0.350"]},{"mode":"copied","w":50,"values":["0.500","0.500"]},{"mode":"copied","w":75,"values":["0.650","0.650"]},{"mode":"copied","w":100,"values":["0.800","0.800"]},{"mode":"constant","w":0,"values":["0.500","0.500"]},{"mode":"constant","w":25,"values":["0.500","0.500"]},{"mode":"constant","w":50,"values":["0.500","0.500"]},{"mode":"constant","w":75,"values":["0.500","0.500"]},{"mode":"constant","w":100,"values":["0.500","0.500"]}],"errors":{"errors":[],"console":[],"failed":[],"badResponses":[]}}
+### Ran Playwright code
+```js
+await (async page => {
+ const assert=(v,m)=>{if(!v)throw Error(m)},rows=[];
+ await page.goto('http://127.0.0.1:4214/llm-from-zero/zh-cn/papers/hunyuan3d25');
+ const root=page.locator('[data-shared-material]');await root.waitFor();const snapshot=await root.ariaSnapshot();
+ const range=root.locator('[data-control="material-weight"]');
+ for(const mode of ['separate','copied','constant']){
+  await root.locator('[data-control="material-mode"]').selectOption(mode);
+  for(const w of [0,25,50,75,100]){
+   await range.press(w>50?'End':'Home');for(let i=0;i<(w>50?100-w:w);i++)await range.press(w>50?'ArrowLeft':'ArrowRight');
+   assert(Number(await range.inputValue())===w,'keyboard range');const a=.8*w/100+.2*(1-w/100),b=.1*w/100+.9*(1-w/100),expected=mode==='constant'?[.5,.5]:[a,mode==='copied'?a:b];
+   const values=await root.locator('[data-observed]').allTextContents();assert(values.every((x,i)=>x===expected[i].toFixed(3)),JSON.stringify({w,mode,values,expected}));rows.push({mode,w,values});
+  }
+ }
+ await root.getByRole('button',{name:'回到75%与25%',exact:true}).click();assert(await range.inputValue()==='75','reset');await range.press('ArrowRight');assert(await range.inputValue()==='76','keyboard next step');
+ await root.scrollIntoViewIfNeeded();await page.screenshot({path:'output/playwright/hunyuan-3d-formal/shared-material.png',animations:'disabled'});
+ return {passed:true,states:15,keyboard_and_reset:true,snapshot,rows,errors:page.__starAudit||null};
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4214/llm-from-zero/zh-cn/papers/hunyuan3d25
+- Page Title: 读Hunyuan3D 2.5：细节多了，为什么还要分别检查形状和材质 | 零基础入门大模型

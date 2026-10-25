@@ -21,7 +21,9 @@
     "course-image-diffusion",
     "course-latent-image-generation",
     "course-diffusion-transformer",
-    "course-flow-matching"
+    "course-flow-matching",
+    "model-hunyuan-3d",
+    "paper-hunyuan3d25"
   ],
   "sources": [
     {

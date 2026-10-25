@@ -1,0 +1,1 @@
+async page => {const root=page.locator('[data-surface-evidence]');await page.waitForFunction(()=>[...document.querySelectorAll('[data-surface-evidence] img')].every(x=>x.complete&&x.naturalWidth===64));await root.screenshot({path:'output/playwright/hunyuan-3d-formal/first-widget.png'});return {passed:true,snapshot:await root.ariaSnapshot()}}

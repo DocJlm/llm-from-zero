@@ -18,6 +18,8 @@ related:
   - course-visual-sequences
   - course-logarithms-entropy-cross-entropy
   - course-training-memory-lifecycle
+  - model-hunyuan-3d
+  - lab-star-surface
 goals:
   - 区分空间缩小、元素减少、文件压缩与计算成本
   - 区分重建映射、近似后验、先验和生成分布

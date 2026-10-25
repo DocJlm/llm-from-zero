@@ -86,7 +86,8 @@
       "course-assistant-research-project",
       "course-training-memory-lifecycle",
       "course-data-parallel-training",
-      "lab-beat-preservation"
+      "lab-beat-preservation",
+      "lab-star-surface"
     ],
     "sourceChecked": "2026-09-19T00:00:00.000Z",
     "sources": [
@@ -7192,7 +7193,9 @@
       "course-image-diffusion",
       "course-latent-image-generation",
       "course-diffusion-transformer",
-      "course-flow-matching"
+      "course-flow-matching",
+      "model-hunyuan-3d",
+      "paper-hunyuan3d25"
     ],
     "sources": [
       {
@@ -7365,7 +7368,8 @@
       "course-flow-matching",
       "model-hunyuan-image",
       "model-hunyuan-audio",
-      "paper-hunyuan-foley"
+      "paper-hunyuan-foley",
+      "model-hunyuan-3d"
     ],
     "sources": [
       {
@@ -7648,6 +7652,105 @@
     "originalUrl": "https://arxiv.org/abs/2511.19575v2",
     "slug": "papers/hunyuan-ocr10",
     "link": "/zh-cn/papers/hunyuan-ocr10"
+  },
+  {
+    "id": "model-hunyuan-3d",
+    "title": "混元三维：绕到背面，还是同一个物体吗",
+    "description": "从多视图重建到形状Flow与PBR，区分四代实现、真实资产与不同层次的评分。",
+    "kind": "model",
+    "part": "三维形状与材质",
+    "order": 151,
+    "sourceChecked": "2026-10-25",
+    "prerequisites": [
+      {
+        "id": "course-latent-image-generation",
+        "title": "潜空间图像生成",
+        "link": "/zh-cn/course/16-multimodal/latent-image-generation"
+      },
+      {
+        "id": "course-flow-matching",
+        "title": "Flow Matching",
+        "link": "/zh-cn/course/16-multimodal/flow-matching"
+      }
+    ],
+    "related": [
+      "paper-hunyuan3d1",
+      "paper-hunyuan3d2",
+      "paper-hunyuan3d21",
+      "paper-hunyuan3d25",
+      "lab-star-surface",
+      "model-hunyuan-image",
+      "model-hunyuan-video",
+      "course-video-time-evidence",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "Hunyuan3D 1.0报告v5",
+        "url": "https://arxiv.org/abs/2411.02293v5",
+        "version": "11页；多视图生成与重建"
+      },
+      {
+        "title": "Hunyuan3D 2.0报告v5",
+        "url": "https://arxiv.org/abs/2501.12202v5",
+        "version": "28页；2026年5月修订，形状与Paint"
+      },
+      {
+        "title": "Hunyuan3D 2.1报告v1",
+        "url": "https://arxiv.org/abs/2506.15442v1",
+        "version": "14页；形状配置、PBR与训练"
+      },
+      {
+        "title": "Hunyuan3D 2.5报告v1",
+        "url": "https://arxiv.org/abs/2506.16504v1",
+        "version": "14页；LATTICE已公开范围与材质细节"
+      },
+      {
+        "title": "glTF 2.0.1规范",
+        "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+        "version": "固定8e798b02；所采用坐标、材质、buffer与BRDF段落"
+      },
+      {
+        "title": "1.0固定源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-1/tree/454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "version": "Lite/Std、相机调制、三平面与导出采用链"
+      },
+      {
+        "title": "2.0固定源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/tree/f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "version": "形状与Paint、视角及UV采用链"
+      },
+      {
+        "title": "2.1固定源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/tree/82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "version": "采用82920d64记录；形状与PBR分别核查"
+      },
+      {
+        "title": "RomanTex v1",
+        "url": "https://arxiv.org/abs/2503.19011v1",
+        "version": "部分采用范围：文本3至8及11页"
+      },
+      {
+        "title": "MaterialMVP v2",
+        "url": "https://arxiv.org/abs/2503.10289v2",
+        "version": "部分采用范围：文本3至8页；修订晚于2.5"
+      },
+      {
+        "title": "FlashVDM v2",
+        "url": "https://arxiv.org/abs/2503.16302v2",
+        "version": "部分采用范围：文本3至12页"
+      }
+    ],
+    "family": "Hunyuan",
+    "versions": [
+      "Hunyuan3D 1.0",
+      "Hunyuan3D 2.0",
+      "Hunyuan3D 2.1",
+      "Hunyuan3D 2.5"
+    ],
+    "navTitle": "混元三维",
+    "slug": "models/hunyuan-3d",
+    "link": "/zh-cn/models/hunyuan-3d"
   },
   {
     "id": "lab-cispo-weights",
@@ -8499,6 +8602,59 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/144-proof-population/README.md"
   },
   {
+    "id": "paper-hunyuan3d1",
+    "title": "读Hunyuan3D 1.0：六张图怎样交给同一个重建器",
+    "description": "追踪六视图顺序、相机调制、参考缓存、三平面和重建评价。",
+    "kind": "paper",
+    "part": "三维形状与材质",
+    "order": 159,
+    "sourceChecked": "2026-10-25",
+    "prerequisites": [
+      {
+        "id": "course-latent-image-generation",
+        "title": "潜空间图像生成",
+        "link": "/zh-cn/course/16-multimodal/latent-image-generation"
+      },
+      {
+        "id": "course-flow-matching",
+        "title": "Flow Matching",
+        "link": "/zh-cn/course/16-multimodal/flow-matching"
+      }
+    ],
+    "related": [
+      "model-hunyuan-3d",
+      "paper-hunyuan3d2",
+      "paper-hunyuan3d21",
+      "paper-hunyuan3d25",
+      "lab-star-surface",
+      "model-hunyuan-image",
+      "model-hunyuan-video",
+      "course-video-time-evidence",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "Hunyuan3D 1.0报告v5",
+        "url": "https://arxiv.org/abs/2411.02293v5",
+        "version": "11页；多视图生成与重建"
+      },
+      {
+        "title": "glTF 2.0.1规范",
+        "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+        "version": "固定8e798b02；所采用坐标、材质、buffer与BRDF段落"
+      },
+      {
+        "title": "1.0固定源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-1/tree/454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "version": "Lite/Std、相机调制、三平面与导出采用链"
+      }
+    ],
+    "originalTitle": "Hunyuan3D 1.0",
+    "originalUrl": "https://arxiv.org/abs/2411.02293v5",
+    "slug": "papers/hunyuan3d1",
+    "link": "/zh-cn/papers/hunyuan3d1"
+  },
+  {
     "id": "lab-expert-cache",
     "title": "Lab145：专家排满之后，历史只存一份",
     "description": "从原创档案世界检查因果路由、共享缓存、辅助损失、训练恢复与独立评分。",
@@ -8551,6 +8707,59 @@
     "slug": "labs/expert-cache",
     "link": "/zh-cn/labs/expert-cache",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/145-expert-cache/README.md"
+  },
+  {
+    "id": "paper-hunyuan3d2",
+    "title": "读Hunyuan3D 2.0：先捏形状，再给同一表面上色",
+    "description": "理解ShapeVAE、Flow、Paint、视角选择与UV烘焙，核对报告与发布实现差异。",
+    "kind": "paper",
+    "part": "三维形状与材质",
+    "order": 160,
+    "sourceChecked": "2026-10-25",
+    "prerequisites": [
+      {
+        "id": "course-latent-image-generation",
+        "title": "潜空间图像生成",
+        "link": "/zh-cn/course/16-multimodal/latent-image-generation"
+      },
+      {
+        "id": "course-flow-matching",
+        "title": "Flow Matching",
+        "link": "/zh-cn/course/16-multimodal/flow-matching"
+      }
+    ],
+    "related": [
+      "model-hunyuan-3d",
+      "paper-hunyuan3d1",
+      "paper-hunyuan3d21",
+      "paper-hunyuan3d25",
+      "lab-star-surface",
+      "model-hunyuan-image",
+      "model-hunyuan-video",
+      "course-video-time-evidence",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "Hunyuan3D 2.0报告v5",
+        "url": "https://arxiv.org/abs/2501.12202v5",
+        "version": "28页；2026年5月修订，形状与Paint"
+      },
+      {
+        "title": "glTF 2.0.1规范",
+        "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+        "version": "固定8e798b02；所采用坐标、材质、buffer与BRDF段落"
+      },
+      {
+        "title": "2.0固定源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/tree/f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "version": "形状与Paint、视角及UV采用链"
+      }
+    ],
+    "originalTitle": "Hunyuan3D 2.0",
+    "originalUrl": "https://arxiv.org/abs/2501.12202v5",
+    "slug": "papers/hunyuan3d2",
+    "link": "/zh-cn/papers/hunyuan3d2"
   },
   {
     "id": "lab-mode-boundaries",
@@ -8617,6 +8826,59 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/146-mode-boundaries/README.md"
   },
   {
+    "id": "paper-hunyuan3d21",
+    "title": "读Hunyuan3D 2.1：换一盏灯，杯子还是什么材质",
+    "description": "沿位置对应、共享参考、3D RoPE、照明一致性与文件通道理解PBR。",
+    "kind": "paper",
+    "part": "三维形状与材质",
+    "order": 161,
+    "sourceChecked": "2026-10-25",
+    "prerequisites": [
+      {
+        "id": "course-latent-image-generation",
+        "title": "潜空间图像生成",
+        "link": "/zh-cn/course/16-multimodal/latent-image-generation"
+      },
+      {
+        "id": "course-flow-matching",
+        "title": "Flow Matching",
+        "link": "/zh-cn/course/16-multimodal/flow-matching"
+      }
+    ],
+    "related": [
+      "model-hunyuan-3d",
+      "paper-hunyuan3d1",
+      "paper-hunyuan3d2",
+      "paper-hunyuan3d25",
+      "lab-star-surface",
+      "model-hunyuan-image",
+      "model-hunyuan-video",
+      "course-video-time-evidence",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "Hunyuan3D 2.1报告v1",
+        "url": "https://arxiv.org/abs/2506.15442v1",
+        "version": "14页；形状配置、PBR与训练"
+      },
+      {
+        "title": "glTF 2.0.1规范",
+        "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+        "version": "固定8e798b02；所采用坐标、材质、buffer与BRDF段落"
+      },
+      {
+        "title": "2.1固定源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/tree/82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "version": "采用82920d64记录；形状与PBR分别核查"
+      }
+    ],
+    "originalTitle": "Hunyuan3D 2.1",
+    "originalUrl": "https://arxiv.org/abs/2506.15442v1",
+    "slug": "papers/hunyuan3d21",
+    "link": "/zh-cn/papers/hunyuan3d21"
+  },
+  {
     "id": "lab-state-budget",
     "title": "Lab147：状态怎样续接，回答预算怎样选择",
     "description": "用原创两账本世界与三模式协议，检验混合模型、训练生成恢复与独立评分。",
@@ -8680,6 +8942,69 @@
     "slug": "labs/state-budget",
     "link": "/zh-cn/labs/state-budget",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/147-state-budget/README.md"
+  },
+  {
+    "id": "paper-hunyuan3d25",
+    "title": "读Hunyuan3D 2.5：细节多了，为什么还要分别检查形状和材质",
+    "description": "区分LATTICE公开边界、共享材质权重、局部放大、蒸馏和实际评测口径。",
+    "kind": "paper",
+    "part": "三维形状与材质",
+    "order": 162,
+    "sourceChecked": "2026-10-25",
+    "prerequisites": [
+      {
+        "id": "course-latent-image-generation",
+        "title": "潜空间图像生成",
+        "link": "/zh-cn/course/16-multimodal/latent-image-generation"
+      },
+      {
+        "id": "course-flow-matching",
+        "title": "Flow Matching",
+        "link": "/zh-cn/course/16-multimodal/flow-matching"
+      }
+    ],
+    "related": [
+      "model-hunyuan-3d",
+      "paper-hunyuan3d1",
+      "paper-hunyuan3d2",
+      "paper-hunyuan3d21",
+      "lab-star-surface",
+      "model-hunyuan-image",
+      "model-hunyuan-video",
+      "course-video-time-evidence",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "Hunyuan3D 2.5报告v1",
+        "url": "https://arxiv.org/abs/2506.16504v1",
+        "version": "14页；LATTICE已公开范围与材质细节"
+      },
+      {
+        "title": "glTF 2.0.1规范",
+        "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+        "version": "固定8e798b02；所采用坐标、材质、buffer与BRDF段落"
+      },
+      {
+        "title": "RomanTex v1",
+        "url": "https://arxiv.org/abs/2503.19011v1",
+        "version": "部分采用范围：文本3至8及11页"
+      },
+      {
+        "title": "MaterialMVP v2",
+        "url": "https://arxiv.org/abs/2503.10289v2",
+        "version": "部分采用范围：文本3至8页；修订晚于2.5"
+      },
+      {
+        "title": "FlashVDM v2",
+        "url": "https://arxiv.org/abs/2503.16302v2",
+        "version": "部分采用范围：文本3至12页"
+      }
+    ],
+    "originalTitle": "Hunyuan3D 2.5",
+    "originalUrl": "https://arxiv.org/abs/2506.16504v1",
+    "slug": "papers/hunyuan3d25",
+    "link": "/zh-cn/papers/hunyuan3d25"
   },
   {
     "id": "lab-rule-drafts",
@@ -9078,6 +9403,105 @@
     "slug": "labs/beat-preservation",
     "link": "/zh-cn/labs/beat-preservation",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/153-beat-preservation/README.md"
+  },
+  {
+    "id": "lab-star-surface",
+    "title": "正面有星，背面不复制星",
+    "description": "原创厚牌星形实验：数据、场网络、glTF回读、共同像素评分、恢复与CPU至多GPU设计。",
+    "kind": "lab",
+    "part": "三维形状与材质",
+    "order": 168,
+    "sourceChecked": "2026-10-25",
+    "prerequisites": [
+      {
+        "id": "course-latent-image-generation",
+        "title": "潜空间图像生成",
+        "link": "/zh-cn/course/16-multimodal/latent-image-generation"
+      },
+      {
+        "id": "course-flow-matching",
+        "title": "Flow Matching",
+        "link": "/zh-cn/course/16-multimodal/flow-matching"
+      }
+    ],
+    "related": [
+      "model-hunyuan-3d",
+      "paper-hunyuan3d1",
+      "paper-hunyuan3d2",
+      "paper-hunyuan3d21",
+      "paper-hunyuan3d25",
+      "model-hunyuan-image",
+      "model-hunyuan-video",
+      "course-video-time-evidence",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "Hunyuan3D 1.0报告v5",
+        "url": "https://arxiv.org/abs/2411.02293v5",
+        "version": "11页；多视图生成与重建"
+      },
+      {
+        "title": "Hunyuan3D 2.0报告v5",
+        "url": "https://arxiv.org/abs/2501.12202v5",
+        "version": "28页；2026年5月修订，形状与Paint"
+      },
+      {
+        "title": "Hunyuan3D 2.1报告v1",
+        "url": "https://arxiv.org/abs/2506.15442v1",
+        "version": "14页；形状配置、PBR与训练"
+      },
+      {
+        "title": "Hunyuan3D 2.5报告v1",
+        "url": "https://arxiv.org/abs/2506.16504v1",
+        "version": "14页；LATTICE已公开范围与材质细节"
+      },
+      {
+        "title": "glTF 2.0.1规范",
+        "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+        "version": "固定8e798b02；所采用坐标、材质、buffer与BRDF段落"
+      },
+      {
+        "title": "1.0固定源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-1/tree/454284503670312d4e06f6251c9be2f9f6d0fae7",
+        "version": "Lite/Std、相机调制、三平面与导出采用链"
+      },
+      {
+        "title": "2.0固定源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/tree/f8db63096c8282cb27354314d896feba5ba6ff8a",
+        "version": "形状与Paint、视角及UV采用链"
+      },
+      {
+        "title": "2.1固定源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/tree/82920d643c0dc2f7bfd7255f45f62d386edfe60c",
+        "version": "采用82920d64记录；形状与PBR分别核查"
+      },
+      {
+        "title": "RomanTex v1",
+        "url": "https://arxiv.org/abs/2503.19011v1",
+        "version": "部分采用范围：文本3至8及11页"
+      },
+      {
+        "title": "MaterialMVP v2",
+        "url": "https://arxiv.org/abs/2503.10289v2",
+        "version": "部分采用范围：文本3至8页；修订晚于2.5"
+      },
+      {
+        "title": "FlashVDM v2",
+        "url": "https://arxiv.org/abs/2503.16302v2",
+        "version": "部分采用范围：文本3至12页"
+      }
+    ],
+    "code": "labs/154-star-surface/README.md",
+    "hardware": "CPU短诊断与恢复已核；完整学习、三seed及GPU为执行设计",
+    "goals": [
+      "区分空间场与真实资产",
+      "把几何、材质和换灯分开检查",
+      "保留失败分母与完整恢复状态"
+    ],
+    "slug": "labs/star-surface",
+    "link": "/zh-cn/labs/star-surface",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/154-star-surface/README.md"
   },
   {
     "id": "course-files-paths-terminal",
@@ -18024,7 +18448,8 @@
       "course-data-parallel-training",
       "course-checkpoints-resume",
       "paper-hunyuan-foley",
-      "lab-beat-preservation"
+      "lab-beat-preservation",
+      "model-hunyuan-3d"
     ],
     "goals": [
       "区分压缩包、呈现帧、时间坐标与模型序列位置",
@@ -18460,7 +18885,9 @@
       "course-image-inputs",
       "course-visual-sequences",
       "course-logarithms-entropy-cross-entropy",
-      "course-training-memory-lifecycle"
+      "course-training-memory-lifecycle",
+      "model-hunyuan-3d",
+      "lab-star-surface"
     ],
     "goals": [
       "区分空间缩小、元素减少、文件压缩与计算成本",
@@ -18839,7 +19266,9 @@
       "course-image-diffusion",
       "course-latent-image-generation",
       "paper-hunyuan-auk",
-      "lab-beat-preservation"
+      "lab-beat-preservation",
+      "paper-hunyuan3d2",
+      "lab-star-surface"
     ],
     "goals": [
       "用具体数组区分位置、速度、步长和下一步状态",

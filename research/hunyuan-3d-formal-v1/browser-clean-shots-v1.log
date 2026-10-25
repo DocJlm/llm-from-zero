@@ -1,0 +1,24 @@
+### Result
+{"passed":true,"screenshots":[{"file":"output/playwright/hunyuan-3d-formal/clean-labs-star-surface-1280.png","slug":"labs/star-surface","width":1280,"dark":false,"mode":"render","fixed_navigation_hidden_for_element_capture_only":true},{"file":"output/playwright/hunyuan-3d-formal/clean-labs-star-surface-390.png","slug":"labs/star-surface","width":390,"dark":true,"mode":"star","fixed_navigation_hidden_for_element_capture_only":true},{"file":"output/playwright/hunyuan-3d-formal/clean-papers-hunyuan3d25-1280.png","slug":"papers/hunyuan3d25","width":1280,"dark":false,"mode":"material","fixed_navigation_hidden_for_element_capture_only":true},{"file":"output/playwright/hunyuan-3d-formal/clean-papers-hunyuan3d21-390.png","slug":"papers/hunyuan3d21","width":390,"dark":true,"mode":"material","fixed_navigation_hidden_for_element_capture_only":true}]}
+### Ran Playwright code
+```js
+await (async page => {
+ const base='http://127.0.0.1:4214/llm-from-zero/zh-cn/',shots=[];
+ for(const [slug,width,dark,mode] of [['labs/star-surface',1280,false,'render'],['labs/star-surface',390,true,'star'],['papers/hunyuan3d25',1280,false,'material'],['papers/hunyuan3d21',390,true,'material']]){
+  await page.goto(base+slug);await page.locator('.reading-toolbar').waitFor();await page.setViewportSize({width,height:1000});
+  await page.getByRole('button',{name:'阅读设置',exact:true}).click();await page.getByRole('button',{name:'恢复默认',exact:true}).click();await page.keyboard.press('Escape');await page.evaluate(v=>document.documentElement.classList.toggle('dark',v),dark);
+  const root=page.locator(mode==='material'?'[data-shared-material]':'[data-surface-evidence]');await root.waitFor();
+  if(mode!=='material'){
+   await root.locator('[data-control="asset-mode"]').selectOption(mode);await page.waitForFunction(()=>{const a=[...document.querySelectorAll('[data-surface-evidence] .asset-pictures img')];return a.length===2&&a.every(x=>x.complete&&x.naturalWidth===64&&!x.classList.contains('pending'))});
+  }
+  // Only for long element captures: suppress fixed navigation overlays, not content.
+  const style=await page.addStyleTag({content:'.VPNav,.VPLocalNav,.reading-progress{visibility:hidden!important}'});
+  const file=`output/playwright/hunyuan-3d-formal/clean-${slug.replace('/','-')}-${width}.png`;await root.screenshot({path:file,animations:'disabled'});shots.push({file,slug,width,dark,mode,fixed_navigation_hidden_for_element_capture_only:true});await style.evaluate(e=>e.remove());
+ }
+ return {passed:true,screenshots:shots};
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4214/llm-from-zero/zh-cn/papers/hunyuan3d21
+- Page Title: 读Hunyuan3D 2.1：换一盏灯，杯子还是什么材质 | 零基础入门大模型

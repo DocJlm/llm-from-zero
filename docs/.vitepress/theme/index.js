@@ -1,3 +1,5 @@
+import SharedMaterialLab from './components/SharedMaterialLab.vue'
+import SurfaceEvidenceLab from './components/SurfaceEvidenceLab.vue'
 import AudioEditEvidenceLab from './components/AudioEditEvidenceLab.vue'
 import AudioClockLab from './components/AudioClockLab.vue'
 import VideoSparseBlocksLab from './components/VideoSparseBlocksLab.vue'
@@ -134,6 +136,8 @@ export default {
     app.component('VideoSparseBlocksLab', VideoSparseBlocksLab)
     app.component('AudioClockLab', AudioClockLab)
     app.component('AudioEditEvidenceLab', AudioEditEvidenceLab)
+    app.component('SurfaceEvidenceLab', SurfaceEvidenceLab)
+    app.component('SharedMaterialLab', SharedMaterialLab)
     app.component('OneParameterLab', OneParameterLab)
     app.component('SamplingLab', SamplingLab)
     app.component('AttentionLab', AttentionLab)
