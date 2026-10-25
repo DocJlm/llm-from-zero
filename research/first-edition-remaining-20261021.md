@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（Lab155持久资产与独立评分）**：2026-10-25，Goal active，父93f420f8。新增doorway_assets/asset_cli：预测参数导出PLY/碰撞盒，独立三角形渲染、目标物几何、两路连续碰撞与固定真值分母评分。详reading/doorway-world-assets-v1.md、ASSET_GUIDE/AMENDMENTS_02及对应acceptance。
+
+> **实际验证**：23机制+12评分边界通过，2解析正对照/6负对照符合预期；16PLY经临时外部读取器核对。真实诊断M双图0/2联合成功，单图与V缺项分开。最终80成员包外116文件同字节，入口infer/export另4文件一致；本批1次已选M前向、0更新，56解析/362三角形渲染。共面外表面双删错误已修且保留失败；旧2877 Lab文件保持，仅README路由改。3新缓存来源+旧173锁通过。
+
+> **直接下一与边界**：按doorway-world-assets-v1/adoption-next.md接全对象测试/OOD可恢复队列、选点hash去重、完整失败分母、布局bootstrap/三seed汇总及多卡执行约定，再世界五候选与Lab155正式集成。当前仅1诊断布局对；完整训练/GPU/多卡未跑，正式355+7不变。完整家族/17方向/Datawhale/公开验收继续。0依赖安装/上游权重/GPU/API/代理/云费/新听核；私有备份，未公开/complete。
+
+
 > **最新续作定位（Lab155原创门后书架核心）**：2026-10-25，Goal active，父b0c75f9d。labs/155-doorway-world已实现数据/M/S/V/CPU训练恢复/参数与像素推理。CPU264对528世界、诊断4对8世界，入口完全一致；诊断43文件重建同字节。详reading/doorway-world-core-v1.md及对应acceptance。
 
 > **实际验证**：38核心+10坏checkpoint拒绝通过。三配置12步与5+7恢复全状态同，M/S85张量叶、V91；共72重复诊断更新、最长12。M/S选step0，V选12，未冒充完整学习。25成员包外34输出逐字节同，改名输入一致；13encoder/336像素decoder。2878提交候选Lab文件/172016147B，12原创小权重，完整checkpoint本地忽略；旧173源锁保持。

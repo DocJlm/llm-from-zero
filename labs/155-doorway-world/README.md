@@ -2,7 +2,7 @@
 
 你站在入口，看见一块隔板。它后面可能有书架，也可能是空墙。本实验把两个房间做成一对：入口图片完全相同，走到侧面才出现区别。单图模型应该表达不确定性，双图模型才有足够的观测区分这对答案。
 
-当前版本已实现解析数据、M/S/V三个学习模型、训练选点、严格恢复与独立推理包。**持久网格导出、独立网格/碰撞评分及正式网页仍待接入。** 当前参数预测不等于已经产出了合格三维资产。
+当前版本已实现解析数据、M/S/V三个学习模型、训练选点、严格恢复与独立推理包，并接上持久网格导出和独立资产评分，见[资产链说明](ASSET_GUIDE.md)。**全对象评估队列、多卡执行约定和正式网页仍待续作。** 已导出资产不等于质量合格；短诊断的两项双图结果均未达到联合标准。
 
 ## 文件怎样分工
 
@@ -73,10 +73,10 @@ python cli.py infer --weights results/train-M-v1/best-model.pt --observations IN
 python cli.py infer --weights results/train-M-v1/best-model.pt --observations INPUT/input.json --branch-mode sample --draw-index 3 --out sampled
 ```
 
-默认以`p>0.5`选择书架，正好0.5时选择无书架。分布模式用16个固定公共均匀数，固定输入/权重/抽样编号得到同一分支，回访时不要重新抽样。M/S当前产出参数与概率JSON，尚未生成PLY。V需要`--targets targets.json`，输出每目标相机的RGB、Z和命中概率数组；Z是米制相机深度，PNG显示值不代替它。
+默认以`p>0.5`选择书架，正好0.5时选择无书架。分布模式用16个固定公共均匀数，固定输入/权重/抽样编号得到同一分支，回访时不要重新抽样。M/S推理入口产出参数与概率JSON，再由`asset_cli.py export`生成PLY和碰撞盒。V需要`--targets targets.json`，输出每目标相机的RGB、Z和命中概率数组；Z是米制相机深度，PNG显示值不代替它。
 
 `results/inference-package-v1/doorway-inference-v1.zip`是25成员的原创诊断包，含选中权重、观测、目标相机和必要推理源码，不含truth、生成器或训练引擎。项目外解压后运行同一入口，34个输出文件与本地逐字节相同；入口目录改名后参数预测也相同。执行复用了已有依赖环境，网络防护仅为Python socket方法拦截，不是操作系统沙箱。
 
-## 接下来的资产与读者链
+## 接下来的完整评估与读者链
 
-按`../../research/hunyuan-world-geometry-v1/experiment-design.md`继续接持久三维解码器、独立PLY/BVH回读、球与盒/三角网格碰撞、固定真值分母评分、正负对照、全对象队列、多seed汇总和CPU至多GPU执行约定，再进入正式读者页与交互验收。已生成数据、像素输出和重复恢复不能代替这些步骤。
+持久解码、独立PLY/BVH、球与盒/三角网格碰撞、固定真值分母和机制正负对照已完成本批有界检查，详细结果见资产链说明。继续按`../../research/hunyuan-world-geometry-v1/experiment-design.md`实现全对象队列、多seed汇总和CPU至多GPU执行约定，再进入正式读者页与交互验收。一个诊断布局对的检查不能代替完整测试/OOD结果。
