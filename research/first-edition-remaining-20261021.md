@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（混元三平面查询与2.0 Paint）**：2026-10-25，Goal active，父ceba7e15。13新源锁中11全文/1部分/1未读，旧OSG源复用不增信用。见reading/hunyuan-3d-paint-v1.md与hunyuan-3d-paint-acceptance-v1.json。
+
+> **检查与写作**：36CPU检查通过，59参数场解码器2顶层前向/6内部SDF/8内部MLP、1autograd、0更新；注意力/UNet记录器单列。三候选各8节6题、5公式/5本地链接通过，正式349+7不变。实际六相机、12潜通道、参考t0、Turbo10点、未启神经超分、UV顺序与平方倒数补洞已写清。
+
+> **直接下一与保持**：按hunyuan-3d-paint-v1/adoption-next.md进2.1 PBR共享参考/3D RoPE/通道与导出，补2.5必要来源和两独立带读，再完整原创实验。暂无完整设计/新Lab；World正文未读、2.5未知不补写。docs/labs与旧三候选保持；0权重/安装/API/GPU/代理/费用/新Datawhale信用，无browser/preview。旧审阅试听不扩；全部家族/17方向/逐篇/公开验收继续，私有备份未公开/complete。
+
+
 > **最新续作定位（混元三维形状源码与三候选）**：2026-10-25，Goal active，父1c893ba3。56新源锁中36直接全文/2映射全文、10直接部分/2映射部分、4未读/2仅身份；另3旧许可完成范围映射。见reading/hunyuan-3d-code-v1.md与hunyuan-3d-code-acceptance-v1.json。
 
 > **检查与写作**：54CPU检查通过，5真实小组件顶层前向、3autograd、0优化更新；参考/MC记录器单列，没有完整模型/网格生成。家族与2.0候选v2、新1.0带读各8节6题，5公式/5本地链接通过；正式349+7不变。Lite/Std、三种归一化、4096/DINOLarge、MoE与Flow正向/终点零步长、MC端点差异已记录。
