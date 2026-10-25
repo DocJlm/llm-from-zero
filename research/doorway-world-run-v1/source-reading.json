@@ -1,0 +1,20 @@
+{
+  "runtime": "existing PyTorch 2.9.1+cpu",
+  "status": "partial web reading; direct cache attempt received HTTP403 and was not retried",
+  "new_full_reading_credit": 0,
+  "new_Datawhale_credit": 0,
+  "cached_files": [],
+  "sources": [
+    {
+      "url": "https://docs.pytorch.org/docs/2.9/generated/torch.nn.parallel.DistributedDataParallel.html",
+      "read_scope": "web lines68-74,114-124,298-315",
+      "observation": "DDP does not shard inputs; default rank-average gradients require world_size/global-world-count scaling for local loss sums. no_sync must cover forward and backward. These facts support an execution contract and scalar gradient check, not a claim of actual DDP execution."
+    },
+    {
+      "url": "https://docs.pytorch.org/docs/2.9/notes/amp_examples.html",
+      "read_scope": "web lines68-75,134-172",
+      "observation": "Autocast and GradScaler are modular. Where scaling is used, keep its scale fixed through the effective batch, unscale once before clipping, then step/update at the full-batch boundary. BF16 state and precision are explicit contract fields; no BF16 kernel or distributed run occurred."
+    }
+  ],
+  "version_note": "stable documentation redirected to2.14; switched the citation to2.9 to match the existing runtime, without claiming an upgrade."
+}

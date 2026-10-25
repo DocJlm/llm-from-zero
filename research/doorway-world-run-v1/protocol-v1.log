@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\155-doorway-world\doorway_run\common.py", line 65, in writer_lock
+    try:msvcrt.locking(handle.fileno(),msvcrt.LK_NBLCK,1)
+        ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\155-doorway-world\check_run_protocol.py", line 119, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--out',required=True);a=p.parse_args();main(a.out)
+                                                                                       ~~~~^^^^^^^
+  File "D:\零基础入门大模型\labs\155-doorway-world\check_run_protocol.py", line 106, in main
+    with writer_lock(lockdir):checks.append('OS lock released after termination')
+         ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\___\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "D:\零基础入门大模型\labs\155-doorway-world\doorway_run\common.py", line 66, in writer_lock
+    except OSError as e:raise RuntimeError('Another workflow writer holds the OS lock') from e
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Another workflow writer holds the OS lock
