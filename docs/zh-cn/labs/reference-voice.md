@@ -15,7 +15,9 @@
     }
   ],
   "related": [
-    "model-minimax-speech"
+    "model-minimax-speech",
+    "lab-beat-preservation",
+    "paper-hunyuan-auk"
   ],
   "sources": [
     {

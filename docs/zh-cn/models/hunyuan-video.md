@@ -20,7 +20,9 @@
     "lab-turning-boat",
     "course-video-time-evidence",
     "course-flow-matching",
-    "model-hunyuan-image"
+    "model-hunyuan-image",
+    "model-hunyuan-audio",
+    "paper-hunyuan-foley"
   ],
   "sources": [
     {

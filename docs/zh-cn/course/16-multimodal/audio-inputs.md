@@ -17,6 +17,8 @@ related:
   - course-speech-recognition
   - course-visual-sequences
   - course-visual-evidence-evaluation
+  - model-hunyuan-audio
+  - lab-beat-preservation
 goals:
   - 区分采样点、声道、窗口帧和模型位置的计数单位
   - 用数值对照解释重采样、混叠和声道相消

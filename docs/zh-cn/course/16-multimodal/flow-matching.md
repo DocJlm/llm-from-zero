@@ -13,6 +13,8 @@ related:
   - course-video-generation
   - course-image-diffusion
   - course-latent-image-generation
+  - paper-hunyuan-auk
+  - lab-beat-preservation
 goals:
   - 用具体数组区分位置、速度、步长和下一步状态
   - 解释单个样本的条件速度怎样提供整体速度场的训练信号

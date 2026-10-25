@@ -17,6 +17,7 @@ related:
   - course-latent-image-generation
   - lab-video-generation
   - course-unified-multimodal
+  - model-hunyuan-audio
 goals:
   - 用一个反例解释逐帧正确为何不能保证运动正确
   - 区分媒体时间、噪声时间和网络里的序列位置

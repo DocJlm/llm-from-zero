@@ -12,6 +12,7 @@ related:
   - course-assistant-research-project
   - course-training-memory-lifecycle
   - course-data-parallel-training
+  - lab-beat-preservation
 sourceChecked: 2026-09-19
 sources:
   - title: Hugging Face — GPU memory usage

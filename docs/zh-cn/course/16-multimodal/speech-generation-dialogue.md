@@ -18,6 +18,7 @@ related:
   - course-application-client
   - course-task-state-and-memory
   - course-comparing-uncertain-scores
+  - paper-hunyuan-auk
 goals:
   - 区分读出文字、回答问题和持续听说的不同任务
   - 从条件分布解释同一文字为什么没有唯一波形

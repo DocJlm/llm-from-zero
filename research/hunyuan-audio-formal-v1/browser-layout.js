@@ -1,0 +1,24 @@
+async page => {
+ const assert=(ok,msg)=>{if(!ok)throw Error(msg)},base='http://127.0.0.1:4213/llm-from-zero/zh-cn/';
+ const paths=['models/hunyuan-audio','papers/hunyuan-foley','papers/hunyuan-auk','labs/beat-preservation'],rows=[],screenshots=[];
+ if(!page.__audioAudit){page.__audioAudit={errors:[],console:[],failed:[],badResponses:[]};page.on('pageerror',e=>page.__audioAudit.errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')page.__audioAudit.console.push(m.text())});page.on('requestfailed',r=>page.__audioAudit.failed.push({url:r.url(),failure:r.failure()}));page.on('response',r=>{if(r.status()>=400)page.__audioAudit.badResponses.push({url:r.url(),status:r.status()})})}
+ for(const slug of paths){
+  await page.goto(base+slug);await page.locator('.reading-toolbar').waitFor();if(await page.locator('[data-audio-evidence]').count())await page.locator('[data-curve-id]').waitFor();
+  if(await page.getByRole('button',{name:'收藏本篇',exact:true}).count())await page.getByRole('button',{name:'收藏本篇',exact:true}).click();await page.reload();await page.getByRole('button',{name:'已收藏',exact:true}).waitFor();if(await page.locator('[data-audio-evidence]').count())await page.locator('[data-curve-id]').waitFor();
+  const answers=page.locator('.check-question');assert(await answers.count()===6,'six answers');for(const detail of await answers.all()){if(await detail.getAttribute('open')===null)await detail.locator('summary').click();assert(await detail.getAttribute('open')!==null,'open answer')}
+  if(slug.startsWith('labs')){const details=page.locator('#full-design');if(await details.getAttribute('open')===null)await details.locator('summary').first().click();assert(await details.locator('h3').count()===9,'nine design sections')}
+  await page.getByRole('button',{name:'阅读设置',exact:true}).click();await page.locator('#reading-preferences input[min="16"]').fill('22');await page.keyboard.press('Escape');
+  for(const width of [320,390,768,1365])for(const dark of [false,true]){
+   await page.setViewportSize({width,height:900});await page.evaluate(value=>document.documentElement.classList.toggle('dark',value),dark);await page.locator('[data-audio-clock],[data-audio-evidence]').first().scrollIntoViewIfNeeded();
+   const metrics=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth,font:getComputedStyle(document.documentElement).getPropertyValue('--ev-doc-font-size'),widgets:[...document.querySelectorAll('[data-audio-clock],[data-audio-evidence]')].map(e=>({width:e.getBoundingClientRect().width,scroll:e.scrollWidth})),formulas:[...document.querySelectorAll('.katex-display')].map(e=>({width:e.getBoundingClientRect().width,scroll:e.scrollWidth,height:e.getBoundingClientRect().height,error:!!e.querySelector('.katex-error')}))}));
+   assert(metrics.document<=width+1&&metrics.body<=width+1,JSON.stringify({slug,width,dark,metrics}));assert(metrics.widgets.every(x=>x.scroll<=x.width+1),'widget overflow '+slug);assert(metrics.font.trim()==='22px','large text setting');assert(metrics.formulas.every(x=>x.height>0&&!x.error),'formula render');
+   const file=`output/playwright/hunyuan-audio-formal/${slug.replace('/','-')}-${width}-${dark?'dark':'light'}.png`;await page.screenshot({path:file,animations:'disabled'});screenshots.push(file);rows.push({slug,width,dark,metrics});
+  }
+  // Compare with the saved value from before reload, not a post-reload overwrite.
+  for(const detail of await answers.all())if(await detail.getAttribute('open')!==null)await detail.locator('summary').click();if(slug.startsWith('labs')&&await page.locator('#full-design').getAttribute('open')!==null)await page.locator('#full-design>summary').click();
+  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>{const heading=[...document.querySelectorAll('.vp-doc h2')].at(-1);window.scrollTo(0,heading.getBoundingClientRect().top+scrollY+20)});await page.waitForTimeout(800);
+  const before=await page.evaluate(()=>({scrollY,bookmark:JSON.parse(localStorage.getItem('llm0-reading-bookmark:'+location.pathname)||'null')}));assert(before.bookmark?.scrollY>0,'bookmark stored');await page.reload();await page.locator('.reading-toolbar').waitFor();if(await page.locator('[data-audio-evidence]').count())await page.locator('[data-curve-id]').waitFor();await page.waitForTimeout(800);
+  const after=await page.evaluate(()=>({scrollY,bookmark:JSON.parse(localStorage.getItem('llm0-reading-bookmark:'+location.pathname)||'null')}));assert(Math.abs(after.scrollY-before.bookmark.scrollY)<5,JSON.stringify({slug,before,after}));rows.push({slug,progressBefore:before,progressAfter:after,restored_original_saved_position:true});
+ }
+ return {passed:true,layout_combinations:32,large_font:22,answers_opened:24,design_sections:9,original_bookmark_restorations:4,rows,screenshots,errors:page.__audioAudit};
+}

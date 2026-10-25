@@ -1,3 +1,5 @@
+import AudioEditEvidenceLab from './components/AudioEditEvidenceLab.vue'
+import AudioClockLab from './components/AudioClockLab.vue'
 import VideoSparseBlocksLab from './components/VideoSparseBlocksLab.vue'
 import VideoConditionLab from './components/VideoConditionLab.vue'
 import ImageConditionMaskLab from './components/ImageConditionMaskLab.vue'
@@ -130,6 +132,8 @@ export default {
     app.component('ImageConditionMaskLab', ImageConditionMaskLab)
     app.component('VideoConditionLab', VideoConditionLab)
     app.component('VideoSparseBlocksLab', VideoSparseBlocksLab)
+    app.component('AudioClockLab', AudioClockLab)
+    app.component('AudioEditEvidenceLab', AudioEditEvidenceLab)
     app.component('OneParameterLab', OneParameterLab)
     app.component('SamplingLab', SamplingLab)
     app.component('AttentionLab', AttentionLab)
