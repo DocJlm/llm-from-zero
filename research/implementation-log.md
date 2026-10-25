@@ -4498,3 +4498,13 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 **直接下一与保持**：按hunyuan-audio-formal-v1/adoption-next.md进入已登记“三维与世界表示”关键原文，继而翻译/专用、其余家族/17方向/Datawhale/整书公开验收。53源锁/3候选/8旧正文/9593 Lab包成员保持；0新神经/优化/GPU/API/权重/依赖/代理/费用/通读信用。自有浏览器与4213预览已关且终态，旧Chrome空白页状态仍未知。旧B试听/旧审阅不扩；私有备份，未公开/complete。
 
 完整证据见research/reading/hunyuan-audio-formal-v1.md。初次YAML集成错误及整理脚本编码别名错误保留，修正后通过；没有据失败输出登记成功。
+
+
+## 2026-10-25：混元三维报告逐页核读与候选
+
+
+**最新续作定位（混元三维四报告首批已读）**：2026-10-25，Goal active，父42599c1e。1.0v5/2.0v5/2.1v1/2.5v1共67文字页、34原页图表及3英文README全文完成；4旧Datawhale记录映射不增信用。详reading/hunyuan-3d-primary-v1.md与hunyuan-3d-primary-acceptance-v1.json。
+
+**产物与下一**：家族专题/2.0带读两候选各8节6答案，3公式/3本地链接与14组原创算术通过；正式349+7不变。按hunyuan-3d-primary-v1/adoption-contract.md核必要源码与采样/归一化/SDF/Flow/PBR/RoPE疑点，补1.0/2.1/2.5独立带读、完整原创实验，再世界表示。当前无新Lab编号或完整实验设计，不把笔记/算术当模型运行。
+
+**边界与保持**：World2固定仓库/摘要身份，正文未读；2.5架构未知不从2.1补写；下载的许可/翻译/世界文档未读。docs/labs不变，0神经/训练/GPU/API/权重/依赖/代理/费用，无browser/preview。旧试听/审阅不扩。其余家族/17方向/Datawhale/整书公开验收继续，私有备份，未公开/complete。

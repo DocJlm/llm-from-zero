@@ -1,0 +1,31 @@
+{
+  "paper": "3d21-v1",
+  "version": "2506.15442v1",
+  "text_pages_read": [1,2,3,4,5,6,7,8,9,10,11,12,13,14],
+  "visual_pages_read": [3,4,5,6,7,8,9,10],
+  "page_notes": [
+    "摘要定位为完整数据/训练/评测教程，不等于其中所有伪代码可直接运行；画廊未逐一视觉验收。",
+    "形状100K+、纹理人工筛选70K+是作者数据规模；纹理改输出albedo/metallic/roughness。形状和材质可分开采用。",
+    "原页核到AABB单位立方体与质心/最大欧氏距离单位球两种归一化混述；sign(winding)未显式阈值化不能提供内负外正。50%均匀/50%高曲率点与空间SDF查询是两套采样。",
+    "伪代码Psurface赋值未使用、Puniform未定义、Nnear/Nuniform和变量命名错位；半径ri从theta范围采样也与上文1.51–9.94不一致。150相机与纹理4仰角x24方位=96视图各为不同任务。",
+    "图2为21个DiT块，图3含skip拼接、self/cross attention和MOE；不能把2.0的16双流+32单流直接套来。ShapeVAE仍点查询/SDF MSE+KL、最大3072潜词元。",
+    "DINOv2 Giant518平方与21层/MOE在正文明确，但专家数、路由细节未给；Paint双支路albedo/MR共享参考注意力计算输出，和2.5共享权重矩阵分开。图4可见法线/CCM条件和可学习token。",
+    "3D-aware RoPE段落却写编码加到hidden state，名称与常规旋转QK说法不一致，须查采用源码/RomanTex。不同光照同材质的一致性损失，180 GPU-days只是作者纹理设置。ULIP-I/T解释在句中倒置，表头和其他报告对照后不传播倒置。",
+    "图5实际查看达摩、计算器、耙子、飞机、独轮车；几何数目是可用的教学观察。图像相似度高不保证这些计数或拓扑全部正确。",
+    "图6固定竞争模型的几何换用本模型PBR，和图7完整几何+材质不同。表2为24.78/2.191/.9207/.1211；旧2.0同表LPIPS .1261，不可与2.0报告表3的.0059直接作版本倍率。",
+    "图7四类资产的端到端对比已看，仅静态视图，未运行新视角或光照渲染。",
+    "贡献页区分形状、纹理、基础设施与数据，未据此推定全部训练源及环境可复现。",
+    "参考1–13含TripoSG和Dora/CLAY，原文Dora同时引11与33而11为CLAY；书中注明出处身份而非跟随错号。",
+    "参考14–31覆盖重建、Zero123++、Step1X、Direct3D-S2和数据集，当前只书目阅读。",
+    "参考32–47定位MaterialMVP、RomanTex、Disney BRDF和ULIP/Uni3D；采用PBR与位置编码细节需这些一手源及源码补核。"
+  ],
+  "support_full_text_read": ["Hunyuan3D-2.1/README.md"],
+  "support_observations": [
+    "README模型表形状3.3B、纹理2B，与2.0仓库表不一致；不要拼成确定总参数。",
+    "示例生成mesh_untextured后调用未定义mesh_path；需先导出或核pipeline可接受对象，不能称开箱即跑。",
+    "说明兼容三平台但安装示例含CUDA和bash编译；声明不能代替环境验证。10/21/29GB显存是作者口径，不能简单相加为31GB峰值。",
+    "README称次表面散射，但报告当前主要输出albedo/MR；不凭宣传句新增一个已验证SSS输出头。"
+  ],
+  "full_text_complete": true,
+  "new_model_execution": 0
+}

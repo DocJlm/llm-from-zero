@@ -1,5 +1,12 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（混元三维四报告首批已读）**：2026-10-25，Goal active，父42599c1e。1.0v5/2.0v5/2.1v1/2.5v1共67文字页、34原页图表及3英文README全文完成；4旧Datawhale记录映射不增信用。详reading/hunyuan-3d-primary-v1.md与hunyuan-3d-primary-acceptance-v1.json。
+
+> **产物与下一**：家族专题/2.0带读两候选各8节6答案，3公式/3本地链接与14组原创算术通过；正式349+7不变。按hunyuan-3d-primary-v1/adoption-contract.md核必要源码与采样/归一化/SDF/Flow/PBR/RoPE疑点，补1.0/2.1/2.5独立带读、完整原创实验，再世界表示。当前无新Lab编号或完整实验设计，不把笔记/算术当模型运行。
+
+> **边界与保持**：World2固定仓库/摘要身份，正文未读；2.5架构未知不从2.1补写；下载的许可/翻译/世界文档未读。docs/labs不变，0神经/训练/GPU/API/权重/依赖/代理/费用，无browser/preview。旧试听/审阅不扩。其余家族/17方向/Datawhale/整书公开验收继续，私有备份，未公开/complete。
+
+
 > **最新续作定位（混元声音/Lab153四正式页完成）**：2026-10-25，Goal active，父d789a3c3。models/hunyuan-audio、papers/hunyuan-foley/hunyuan-auk、labs/beat-preservation，两交互与198资源本地验收完成；正式349内容+7导航（180课程/46模型/58带读/64实验/1资源）。详reading/hunyuan-audio-formal-v1.md与hunyuan-audio-formal-acceptance-v1.json。
 
 > **实际检查**：385测试、1次成功构建，288时间状态/72声音状态/504指标、32种22px布局、24答案/9公式、5搜索/4进度收藏/4复制/4互链通过；197资源HTTP摘要和浏览器下载9593成员包一致。56新规则例+16既有神经WAV，不新增推理；原64主输出协议64/64、严格成功0/64保持，完整学习/GPU仍设计。72WAV元数据与一次静音播放时钟核验，不冒充人工听核。
