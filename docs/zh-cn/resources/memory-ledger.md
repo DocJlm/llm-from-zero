@@ -15,6 +15,7 @@ related:
   - lab-beat-preservation
   - lab-star-surface
   - lab-doorway-world
+  - lab-reservation-translation
 sourceChecked: 2026-09-19
 sources:
   - title: Hugging Face — GPU memory usage

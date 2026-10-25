@@ -23,7 +23,9 @@
     "model-hunyuan-a13b",
     "paper-hunyuan-a13b",
     "lab-mode-boundaries",
-    "model-hunyuan-large"
+    "model-hunyuan-large",
+    "model-hunyuan-mt",
+    "paper-hy-mt15"
   ],
   "sources": [
     {

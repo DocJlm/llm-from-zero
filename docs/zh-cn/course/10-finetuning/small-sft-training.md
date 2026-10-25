@@ -16,6 +16,8 @@ related:
   - course-decoder-block
   - course-first-lm-training
   - course-lora-low-rank-updates
+  - lab-reservation-translation
+  - paper-hy-mt15
 goals:
   - 用旧权重开始新SFT阶段，检查词表扩展和参数保留
   - 在相同输入和更新次数下比较full与assistant标签，解释监督预算差异

@@ -16,6 +16,8 @@ related:
   - course-interpreting-perplexity
   - course-checking-retained-abilities
   - course-inference-model-service
+  - model-hunyuan-mt
+  - lab-reservation-translation
 goals:
   - 将学习助手的使用要求拆成可以观察和判断的任务
   - 用考卷蓝图区分任务覆盖、交叉标签和相关题组

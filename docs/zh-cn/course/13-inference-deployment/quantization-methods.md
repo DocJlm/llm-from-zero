@@ -14,6 +14,8 @@ related:
   - course-inference-prefill-decode
   - course-qlora-quantized-base
   - course-training-precision
+  - paper-hy-mt2
+  - lab-reservation-translation
 goals:
   - 沿输入特征轴说明离群值为什么影响量化及怎样分开处理
   - 证明配对缩放的量化前等价，并写出量化后的误差项

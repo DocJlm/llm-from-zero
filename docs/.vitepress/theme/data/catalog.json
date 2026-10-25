@@ -88,7 +88,8 @@
       "course-data-parallel-training",
       "lab-beat-preservation",
       "lab-star-surface",
-      "lab-doorway-world"
+      "lab-doorway-world",
+      "lab-reservation-translation"
     ],
     "sourceChecked": "2026-09-19T00:00:00.000Z",
     "sources": [
@@ -6003,7 +6004,9 @@
       "model-hunyuan-a13b",
       "paper-hunyuan-a13b",
       "lab-mode-boundaries",
-      "model-hunyuan-large"
+      "model-hunyuan-large",
+      "model-hunyuan-mt",
+      "paper-hy-mt15"
     ],
     "sources": [
       {
@@ -8072,6 +8075,79 @@
     "link": "/zh-cn/papers/hunyuan-dit"
   },
   {
+    "id": "model-hunyuan-mt",
+    "title": "混元翻译模型：译得顺，还要译得对",
+    "description": "从多候选融合、学生前缀蒸馏到语言组教师，分开检查忠实性、约束和存储成本。",
+    "kind": "model",
+    "part": "翻译与专用模型",
+    "order": 153,
+    "sourceChecked": "2026-10-26",
+    "prerequisites": [
+      {
+        "id": "model-hunyuan-dense",
+        "title": "混元稠密基座",
+        "link": "/zh-cn/models/hunyuan-dense"
+      },
+      {
+        "id": "course-small-sft-training",
+        "title": "完成一次可恢复SFT",
+        "link": "/zh-cn/course/10-finetuning/small-sft-training"
+      }
+    ],
+    "related": [
+      "paper-hunyuan-mt1",
+      "paper-hy-mt15",
+      "paper-hy-mt2",
+      "lab-reservation-translation",
+      "model-hunyuan-dense",
+      "course-small-sft-training",
+      "course-inference-quantization-methods",
+      "course-designing-task-evaluation",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "Hunyuan-MT v2",
+        "url": "https://arxiv.org/abs/2509.05209v2",
+        "version": "固定报告版本，三阶段奖励及候选融合范围分列"
+      },
+      {
+        "title": "HY-MT1.5 v1",
+        "url": "https://arxiv.org/abs/2512.24092v1",
+        "version": "固定报告版本，训练路径、反向KL与原表范围"
+      },
+      {
+        "title": "Hy-MT2 v2",
+        "url": "https://arxiv.org/abs/2605.22064v2",
+        "version": "固定报告版本，语言组教师、两方向KL与量化"
+      },
+      {
+        "title": "WMT25官方总结",
+        "url": "https://aclanthology.org/2025.wmt-1.22/",
+        "version": "采用官方自动榜、人评、方向和领先簇口径"
+      },
+      {
+        "title": "Shy-hunyuan-MT比赛系统",
+        "url": "https://aclanthology.org/2025.wmt-1.36/",
+        "version": "比赛设置与公开技术报告分开"
+      },
+      {
+        "title": "Hy-MT2固定源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hy-MT2/tree/ff1903ecaa724e10951a23c16817a2413c752b35",
+        "version": "实际采用范围：评分、SFT目标mask、模板及配置；不称完整FCPT实现"
+      }
+    ],
+    "family": "Hunyuan",
+    "versions": [
+      "Hunyuan-MT",
+      "HY-MT1.5",
+      "Hy-MT2"
+    ],
+    "navTitle": "混元翻译",
+    "slug": "models/hunyuan-mt",
+    "link": "/zh-cn/models/hunyuan-mt"
+  },
+  {
     "id": "lab-workflow-selection",
     "title": "Lab139：改工作流程，还是改模型",
     "description": "用档案更正、开发集选优和两步CPU诊断，核对分母、证据与恢复。",
@@ -9687,6 +9763,59 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/153-beat-preservation/README.md"
   },
   {
+    "id": "paper-hunyuan-mt1",
+    "title": "Hunyuan-MT带读：多份译文怎样合成一份",
+    "description": "沿数据、翻译强化学习和Chimera融合理解一代模型，并核对WMT25自动与人评范围。",
+    "kind": "paper",
+    "part": "翻译与专用模型",
+    "order": 167,
+    "sourceChecked": "2026-10-26",
+    "prerequisites": [
+      {
+        "id": "model-hunyuan-dense",
+        "title": "混元稠密基座",
+        "link": "/zh-cn/models/hunyuan-dense"
+      },
+      {
+        "id": "course-small-sft-training",
+        "title": "完成一次可恢复SFT",
+        "link": "/zh-cn/course/10-finetuning/small-sft-training"
+      }
+    ],
+    "related": [
+      "model-hunyuan-mt",
+      "paper-hy-mt15",
+      "paper-hy-mt2",
+      "lab-reservation-translation",
+      "model-hunyuan-dense",
+      "course-small-sft-training",
+      "course-inference-quantization-methods",
+      "course-designing-task-evaluation",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "Hunyuan-MT v2",
+        "url": "https://arxiv.org/abs/2509.05209v2",
+        "version": "固定报告版本，三阶段奖励及候选融合范围分列"
+      },
+      {
+        "title": "WMT25官方总结",
+        "url": "https://aclanthology.org/2025.wmt-1.22/",
+        "version": "采用官方自动榜、人评、方向和领先簇口径"
+      },
+      {
+        "title": "Shy-hunyuan-MT比赛系统",
+        "url": "https://aclanthology.org/2025.wmt-1.36/",
+        "version": "比赛设置与公开技术报告分开"
+      }
+    ],
+    "originalTitle": "Hunyuan-MT",
+    "originalUrl": "https://arxiv.org/abs/2509.05209v2",
+    "slug": "papers/hunyuan-mt1",
+    "link": "/zh-cn/papers/hunyuan-mt1"
+  },
+  {
     "id": "lab-star-surface",
     "title": "正面有星，背面不复制星",
     "description": "原创厚牌星形实验：数据、场网络、glTF回读、共同像素评分、恢复与CPU至多GPU设计。",
@@ -9788,6 +9917,54 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/154-star-surface/README.md"
   },
   {
+    "id": "paper-hy-mt15",
+    "title": "HY-MT1.5带读：老师为什么要看学生自己的答案",
+    "description": "用前缀分布和反向KL理解1.8B学生，并检查量化、速度和翻译约束。",
+    "kind": "paper",
+    "part": "翻译与专用模型",
+    "order": 168,
+    "sourceChecked": "2026-10-26",
+    "prerequisites": [
+      {
+        "id": "model-hunyuan-dense",
+        "title": "混元稠密基座",
+        "link": "/zh-cn/models/hunyuan-dense"
+      },
+      {
+        "id": "course-small-sft-training",
+        "title": "完成一次可恢复SFT",
+        "link": "/zh-cn/course/10-finetuning/small-sft-training"
+      }
+    ],
+    "related": [
+      "model-hunyuan-mt",
+      "paper-hunyuan-mt1",
+      "paper-hy-mt2",
+      "lab-reservation-translation",
+      "model-hunyuan-dense",
+      "course-small-sft-training",
+      "course-inference-quantization-methods",
+      "course-designing-task-evaluation",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "HY-MT1.5 v1",
+        "url": "https://arxiv.org/abs/2512.24092v1",
+        "version": "固定报告版本，训练路径、反向KL与原表范围"
+      },
+      {
+        "title": "Hy-MT2固定源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hy-MT2/tree/ff1903ecaa724e10951a23c16817a2413c752b35",
+        "version": "实际采用范围：评分、SFT目标mask、模板及配置；不称完整FCPT实现"
+      }
+    ],
+    "originalTitle": "HY-MT1.5",
+    "originalUrl": "https://arxiv.org/abs/2512.24092v1",
+    "slug": "papers/hy-mt15",
+    "link": "/zh-cn/papers/hy-mt15"
+  },
+  {
     "id": "lab-doorway-world",
     "title": "门后还有什么：观察、不确定性与持久世界",
     "description": "原创门后书架实验：成对观测、概率、M/S/V、持久PLY、独立评分、恢复队列与CPU至多GPU设计。",
@@ -9870,6 +10047,128 @@
     "slug": "labs/doorway-world",
     "link": "/zh-cn/labs/doorway-world",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/155-doorway-world/README.md"
+  },
+  {
+    "id": "paper-hy-mt2",
+    "title": "Hy-MT2带读：先分组教，再汇成一个学生",
+    "description": "区分两次蒸馏的KL方向、翻译质量与约束评分，拆解1.25bit受限编码。",
+    "kind": "paper",
+    "part": "翻译与专用模型",
+    "order": 169,
+    "sourceChecked": "2026-10-26",
+    "prerequisites": [
+      {
+        "id": "model-hunyuan-dense",
+        "title": "混元稠密基座",
+        "link": "/zh-cn/models/hunyuan-dense"
+      },
+      {
+        "id": "course-small-sft-training",
+        "title": "完成一次可恢复SFT",
+        "link": "/zh-cn/course/10-finetuning/small-sft-training"
+      }
+    ],
+    "related": [
+      "model-hunyuan-mt",
+      "paper-hunyuan-mt1",
+      "paper-hy-mt15",
+      "lab-reservation-translation",
+      "model-hunyuan-dense",
+      "course-small-sft-training",
+      "course-inference-quantization-methods",
+      "course-designing-task-evaluation",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "Hy-MT2 v2",
+        "url": "https://arxiv.org/abs/2605.22064v2",
+        "version": "固定报告版本，语言组教师、两方向KL与量化"
+      },
+      {
+        "title": "Hy-MT2固定源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hy-MT2/tree/ff1903ecaa724e10951a23c16817a2413c752b35",
+        "version": "实际采用范围：评分、SFT目标mask、模板及配置；不称完整FCPT实现"
+      }
+    ],
+    "originalTitle": "Hy-MT2",
+    "originalUrl": "https://arxiv.org/abs/2605.22064v2",
+    "slug": "papers/hy-mt2",
+    "link": "/zh-cn/papers/hy-mt2"
+  },
+  {
+    "id": "lab-reservation-translation",
+    "title": "预约通知翻译：一个“不得”怎样穿过训练、融合与量化",
+    "description": "原创双语通知实验：独立评分、SFT与蒸馏、四候选融合、真实量化打包、恢复队列和CPU至多GPU设计。",
+    "kind": "lab",
+    "part": "翻译与专用模型",
+    "order": 170,
+    "sourceChecked": "2026-10-26",
+    "prerequisites": [
+      {
+        "id": "model-hunyuan-dense",
+        "title": "混元稠密基座",
+        "link": "/zh-cn/models/hunyuan-dense"
+      },
+      {
+        "id": "course-small-sft-training",
+        "title": "完成一次可恢复SFT",
+        "link": "/zh-cn/course/10-finetuning/small-sft-training"
+      }
+    ],
+    "related": [
+      "model-hunyuan-mt",
+      "paper-hunyuan-mt1",
+      "paper-hy-mt15",
+      "paper-hy-mt2",
+      "model-hunyuan-dense",
+      "course-small-sft-training",
+      "course-inference-quantization-methods",
+      "course-designing-task-evaluation",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "Hunyuan-MT v2",
+        "url": "https://arxiv.org/abs/2509.05209v2",
+        "version": "固定报告版本，三阶段奖励及候选融合范围分列"
+      },
+      {
+        "title": "HY-MT1.5 v1",
+        "url": "https://arxiv.org/abs/2512.24092v1",
+        "version": "固定报告版本，训练路径、反向KL与原表范围"
+      },
+      {
+        "title": "Hy-MT2 v2",
+        "url": "https://arxiv.org/abs/2605.22064v2",
+        "version": "固定报告版本，语言组教师、两方向KL与量化"
+      },
+      {
+        "title": "WMT25官方总结",
+        "url": "https://aclanthology.org/2025.wmt-1.22/",
+        "version": "采用官方自动榜、人评、方向和领先簇口径"
+      },
+      {
+        "title": "Shy-hunyuan-MT比赛系统",
+        "url": "https://aclanthology.org/2025.wmt-1.36/",
+        "version": "比赛设置与公开技术报告分开"
+      },
+      {
+        "title": "Hy-MT2固定源码",
+        "url": "https://github.com/Tencent-Hunyuan/Hy-MT2/tree/ff1903ecaa724e10951a23c16817a2413c752b35",
+        "version": "实际采用范围：评分、SFT目标mask、模板及配置；不称完整FCPT实现"
+      }
+    ],
+    "code": "labs/156-reservation-translation/README.md",
+    "hardware": "CPU短训练、独立评分、PTQ回读与恢复已核；完整CPU三seed与单/多GPU为实验设计",
+    "goals": [
+      "分别检查源意与输出合同",
+      "区分前缀来源和KL方向",
+      "真实打包低位权重并保留完整分母"
+    ],
+    "slug": "labs/reservation-translation",
+    "link": "/zh-cn/labs/reservation-translation",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/156-reservation-translation/README.md"
   },
   {
     "id": "course-files-paths-terminal",
@@ -13537,7 +13836,9 @@
     "related": [
       "course-decoder-block",
       "course-first-lm-training",
-      "course-lora-low-rank-updates"
+      "course-lora-low-rank-updates",
+      "lab-reservation-translation",
+      "paper-hy-mt15"
     ],
     "goals": [
       "用旧权重开始新SFT阶段，检查词表扩展和参数保留",
@@ -16092,7 +16393,9 @@
       "course-inference-speculative-decoding",
       "course-inference-prefill-decode",
       "course-qlora-quantized-base",
-      "course-training-precision"
+      "course-training-precision",
+      "paper-hy-mt2",
+      "lab-reservation-translation"
     ],
     "goals": [
       "沿输入特征轴说明离群值为什么影响量化及怎样分开处理",
@@ -16423,7 +16726,9 @@
     "related": [
       "course-interpreting-perplexity",
       "course-checking-retained-abilities",
-      "course-inference-model-service"
+      "course-inference-model-service",
+      "model-hunyuan-mt",
+      "lab-reservation-translation"
     ],
     "goals": [
       "将学习助手的使用要求拆成可以观察和判断的任务",
