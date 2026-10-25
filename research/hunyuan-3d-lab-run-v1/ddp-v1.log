@@ -1,0 +1,49 @@
+W1025 12:53:16.501000 10380 torch\multiprocessing\spawn.py:174] Terminating process 16104 via signal SIGTERM
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\154-star-surface\run_cli.py", line 52, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "D:\零基础入门大模型\labs\154-star-surface\run_cli.py", line 24, in main
+    result=launch(args.data,args.config,args.output,args.resume,args.stop_after)
+  File "D:\零基础入门大模型\labs\154-star-surface\star3d_run\engine.py", line 171, in launch
+    mp.spawn(_worker,args=(world,rendezvous.as_uri(),data,config,output,resume,stop_after),nprocs=world,join=True)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\multiprocessing\spawn.py", line 364, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\multiprocessing\spawn.py", line 320, in start_processes
+    while not context.join():
+              ~~~~~~~~~~~~^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\multiprocessing\spawn.py", line 220, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 0 terminated with the following error:
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\multiprocessing\spawn.py", line 95, in _wrap
+    fn(i, *args)
+    ~~^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\154-star-surface\star3d_run\engine.py", line 52, in _worker
+    dist.init_process_group(backend,init_method=init_uri,rank=rank,world_size=world,
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         timeout=datetime.timedelta(seconds=180 if cfg['profile']=='diagnostic' else 21600))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\distributed\c10d_logger.py", line 81, in wrapper
+    return func(*args, **kwargs)
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\distributed\c10d_logger.py", line 95, in wrapper
+    func_return = func(*args, **kwargs)
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\distributed\distributed_c10d.py", line 1769, in init_process_group
+    default_pg, _ = _new_process_group_helper(
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        world_size,
+        ^^^^^^^^^^^
+    ...<8 lines>...
+        group_desc="default_pg",
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\distributed\distributed_c10d.py", line 1996, in _new_process_group_helper
+    backend_class = ProcessGroupGloo(
+        backend_prefix_store, group_rank, group_size, timeout=timeout
+    )
+RuntimeError: makeDeviceForHostname(): unsupported gloo device
+

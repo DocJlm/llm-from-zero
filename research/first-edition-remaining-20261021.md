@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（Lab154运行、C与队列完成）**：2026-10-25，Goal active，父a6ee43c0。新增run_cli/star3d_run：完整CPU/GPU预算入口、全局有效点梯度累积、验证集选点/状态恢复、C逐视图与共同像素评分、对象队列/失败分母/Wilson/三seed汇总。见hunyuan-3d-lab-run-v1/adoption-next.md及Lab RUN_GUIDE/AMENDMENTS_03。
+
+> **实际检查**：四配置6步和共享修订重跑、三组3→6恢复；各111张量叶与全状态/后续日志一致。当前20协议、32推理/队列检查通过。共39次重复诊断更新、78训练前向/反传，另120encoder/532query及9纯张量autograd；0完整训练。双CPU进程Gloo初始化失败，0更新；GPU未运行。初版及当前源码快照并存，旧检查点恢复须匹配签名。
+
+> **结果与直接下一**：共享/A/B验证均无零面，C验证和测试共同像素率0/4、三维联合率null；缺seed29/43，均值为空。下一正式集成五篇混元3D候选及Lab154读者页/交互，验资源包/导航/公式/搜索/移动阅读。正式349+7仍不变。World正文仍未读，其余家族/17方向/Datawhale逐篇与公开验收继续；本批0新全文信用/依赖/权重/API/GPU/费用/代理/浏览器。私有备份，未公开/complete。
+
+
 > **最新续作定位（Lab154资产链与分项评分）**：2026-10-25，Goal active，父e10740c3。新增star3d_assets、asset_cli/view_asset：真实网格/UV/glTF、回读BVH几何与材质/新灯评分。原训练源码及500项旧文件保持；本批0神经/反传/更新。见hunyuan-3d-lab-assets-v1/adoption-next.md及Lab的AMENDMENTS_02。
 
 > **实际检查**：当前30项mechanics（历史28另存）、10项场文件合同通过；五对解析资产中正对照通过、复制背星/薄片/灰材质/烘焙明暗均被相应门拒绝。官方glTF Validator 2.0.0-dev.3.10对12资产报0错0警告，教学star贴图UNUSED_OBJECT信息保留；坏偏移负例报4错。最新asset-package-v2在包外无truth/生成器/Torch，40组重渲染数组逐位一致，Python socket限制非OS沙箱。
