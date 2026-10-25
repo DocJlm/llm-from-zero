@@ -21,6 +21,8 @@ related:
   - course-test-time-compute
   - course-lora-low-rank-updates
   - course-qlora-quantized-base
+  - model-seed-thinking
+  - lab-warehouse-route
 sources:
   - title: verl Engine Workers及采用源码
     url: https://github.com/verl-project/verl/blob/f3d9b56e789c39a06c4b87cc367bae02bac9102b/docs/workers/engine_workers.rst

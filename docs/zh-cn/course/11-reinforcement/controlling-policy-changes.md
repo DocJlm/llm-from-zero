@@ -15,6 +15,7 @@ prerequisites:
 related:
   - course-policy-gradients-from-expectations
   - course-learning-from-a-teacher
+  - paper-seed-thinking
 goals:
   - 说明old、current和reference各自承担的角色
   - 区分熵、两个方向的KL、完整词表求和与采样估计

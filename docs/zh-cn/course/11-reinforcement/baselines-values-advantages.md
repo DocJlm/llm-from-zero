@@ -18,6 +18,8 @@ prerequisites:
 related:
   - course-learning-from-scores
   - course-preferences-reward-models
+  - paper-seed-thinking
+  - lab-warehouse-route
 goals:
   - 区分状态价值、行动价值、优势、回报和价值回归目标
   - 解释固定基线为什么不改变梯度期望，以及哪些数据依赖会破坏条件

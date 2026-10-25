@@ -1,0 +1,77 @@
+{
+  "external_root": "C:\\Users\\___\\AppData\\Local\\Temp\\seed-formal-source-v1-ds8fg6yy",
+  "source_files_verified": 121,
+  "source_members": 122,
+  "data_regenerated_equal_files": 21,
+  "commands": [
+    {
+      "command": [
+        "test_routes.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "run_plan.py",
+        "--verify",
+        "plans/full-cpu-v1.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "route_cli.py",
+        "data",
+        "--seed",
+        "17",
+        "--out",
+        "data-rebuilt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "route_cli.py",
+        "baseline",
+        "--inputs",
+        "data-v1/diagnostic/test/inputs.jsonl",
+        "--out",
+        "baseline-new"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "score_cli.py",
+        "--inputs",
+        "data-v1/diagnostic/test/inputs.jsonl",
+        "--responses",
+        "baseline-new/planner-responses.jsonl",
+        "--out",
+        "score-new.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "analytical_planner_score": [
+    8,
+    8
+  ],
+  "original_specialized_packages": {
+    "warehouse-score-v1.zip": {
+      "members": 6,
+      "sha256": "c05294b189ec8ed2838319793a45559346fcde8069bc16febc88ef9e991f81f1"
+    },
+    "warehouse-neural-v1.zip": {
+      "members": 12,
+      "sha256": "ccc4626001adcad7a2e868d3d21732531e267ac518714fb906691d102c9276db"
+    },
+    "warehouse-prefix-queue-v1.zip": {
+      "members": 15,
+      "sha256": "5d9bd01bd6c9f85dcb7badb5c1aa7ea2f4dcf9b8c67edd699071f6d6882f1c66"
+    }
+  },
+  "new_model_forward_calls": 0,
+  "new_backward_calls": 0,
+  "new_optimizer_updates": 0
+}

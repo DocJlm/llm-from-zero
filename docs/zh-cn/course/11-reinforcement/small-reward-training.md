@@ -24,6 +24,7 @@ related:
   - course-controlling-policy-changes
   - course-baselines-values-advantages
   - course-checking-retained-abilities
+  - lab-warehouse-route
 goals:
   - 把实际采样、回答评分与语言模型参数更新接起来
   - 找准回答标签、有效mask、旧概率、固定优势和参考模型各自的位置
