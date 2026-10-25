@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（世界后修订与系统报告采用）**：2026-10-25，Goal active，父9db347d6。Mirror v2读15页/12原图、Play v2读12页/10原图均部分；World1.5技术报告20页全文/13原图。共47文字35原图；三PDF复用、WorldCompass摘要身份新增1HTML，旧172源锁通过。详reading/hunyuan-world-revisions-v1.md及对应acceptance。
+
+> **写作与核查**：世界/Mirror/Play三候选修订，World1/2保持；五候选40节30答案/13公式19链接通过。12纯算术组，0神经/反传/更新；补错误先验、任务容量与计时、动作尺度归一、MEt3R/WorldScore/FPS和WorldCompass有界概要；纠正双向老师称呼。Unicode成对代理、手填小数、笔记字符门槛三次失败均留证后修复。
+
+> **直接下一与边界**：按hunyuan-world-revisions-v1/adoption-next.md直接实施既定原创门后书架的数据/模型/独立资产评分/CPU诊断恢复，再世界正式集成；完整家族/17方向/Datawhale/公开验收继续。两修订余19页及WorldCompass独立正文未读；不为未采用内容扩大审计。正式355+7和旧docs/labs/依赖保持，无新Lab/权重/安装/GPU/API/代理/费用/试听。私有备份，未公开/complete。
+
+
 > **最新续作定位（世界历史三原文与五候选）**：2026-10-25，Goal active，父0ecdbd94。World1 v2、WorldMirror v1、WorldPlay v1实际全文61文字页/40原图页；三README部分，五摘要只核身份；Mirror/Play后修订与另列World1.5技术报告共三PDF正文未读。14源+6元数据锁、旧158源锁通过。详reading/hunyuan-world-history-v1.md及对应acceptance。
 
 > **写作与核查**：新增三历史带读，更新世界专题，World2候选保持；五候选40节30答案/13公式19本地链接通过。18原创算术/反例组，0神经前向/反传/更新；区分分层资产、重建、动作视频与World2组合流程，保留长程自生成回访和短程真值、法线正反不分、表格百分比/来源差异。

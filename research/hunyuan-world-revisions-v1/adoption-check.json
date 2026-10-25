@@ -1,0 +1,194 @@
+{
+  "passed": true,
+  "groups": 12,
+  "checks": [
+    {
+      "name": "normalised_depth_loses_absolute_scale",
+      "passed": true,
+      "values": {
+        "first": [
+          2,
+          4,
+          6
+        ],
+        "second": [
+          20,
+          40,
+          60
+        ],
+        "both": [
+          0,
+          0.5,
+          1
+        ]
+      },
+      "boundary": "Original min-max example, not a claim about the exact upstream preprocessing solver."
+    },
+    {
+      "name": "bad_intrinsics_can_be_worse_than_none",
+      "passed": true,
+      "values": {
+        "noisy_DTU_acc": 2.691,
+        "no_prior_DTU_acc": 0.982,
+        "ratio": 2.740325865580448
+      },
+      "boundary": "Mirror v2 table12, 0.6x intrinsics versus same-table baseline; not table1 or a universal noise threshold."
+    },
+    {
+      "name": "prior_dropout_tradeoff",
+      "passed": true,
+      "values": {
+        "always_on": [
+          0.068,
+          1.356,
+          0.015,
+          0.698
+        ],
+        "drop_half": [
+          0.044,
+          0.982,
+          0.018,
+          0.735
+        ]
+      },
+      "boundary": "Mirror v2 table14, lower is better in all four columns."
+    },
+    {
+      "name": "concat_vs_add_measured_FLOPs",
+      "passed": true,
+      "values": {
+        "TFLOPs": [
+          1.14,
+          1.74
+        ],
+        "increase_percent": 52.63157894736843
+      },
+      "boundary": "Mirror v2 single-image table15. Not total-memory growth, exact quadratic scaling, or local measurement."
+    },
+    {
+      "name": "task_latency_overhead_depends_on_views",
+      "passed": true,
+      "values": {
+        "views": [
+          4,
+          16,
+          64
+        ],
+        "percent": [
+          27.75996335318367,
+          24.164417687357286,
+          13.107255081894277
+        ]
+      },
+      "boundary": "Mirror v2 table19 uniform single H20 protocol; table8 <2s is not substituted as denominator."
+    },
+    {
+      "name": "wall_clock_and_GPU_hours",
+      "passed": true,
+      "values": {
+        "wall_clock_hours": 70,
+        "nominal_GPU_hours": 2240
+      },
+      "boundary": "Arithmetic on author-reported 32 H20 configuration, not measured utilisation, price, or a training run."
+    },
+    {
+      "name": "engineering_FPS_ratio_separate_from_NFE",
+      "passed": true,
+      "values": {
+        "FPS": [
+          2.8,
+          3.8,
+          16.0,
+          24.0
+        ],
+        "vs_baseline": [
+          1.0,
+          1.3571428571428572,
+          5.714285714285714,
+          8.571428571428571
+        ],
+        "NFE_ratio": 25
+      },
+      "boundary": "Play v2 table4. Cannot multiply these ratios without a compatible shared benchmark denominator."
+    },
+    {
+      "name": "normalised_pose_error_hides_step_scale",
+      "passed": true,
+      "values": {
+        "target": [
+          0,
+          1,
+          2
+        ],
+        "predicted": [
+          10,
+          12,
+          14
+        ],
+        "normalised_squared_error": 0
+      },
+      "boundary": "Original 1D counterexample to metric-scale inference from aligned translation. Not a VIPE execution."
+    },
+    {
+      "name": "stationary_scale_is_undefined",
+      "passed": true,
+      "values": {
+        "zero_motion_rejected": true
+      },
+      "boundary": "Toy contract explicitly refuses 0/0; the paper does not fully specify this degenerate case."
+    },
+    {
+      "name": "WorldScore_average_not_all_column_wins",
+      "passed": true,
+      "values": {
+        "seven_columns": [
+          88.76,
+          69.05,
+          66.51,
+          86.43,
+          89.07,
+          85.17,
+          73.16
+        ],
+        "mean": 79.73571428571428
+      },
+      "boundary": "Play v2 table9 visual rows verified; printed rounded arithmetic, not a benchmark rerun."
+    },
+    {
+      "name": "motion_peak_to_median_threshold",
+      "passed": true,
+      "values": {
+        "motions": [
+          1,
+          1,
+          1,
+          6
+        ],
+        "PMR": 6.0,
+        "threshold": 5
+      },
+      "boundary": "Original filtering example; no evidence that every rejected clip is erroneous. Zero median needs explicit handling."
+    },
+    {
+      "name": "causal_first_frame_shape_compatibility",
+      "passed": true,
+      "values": {
+        "latents": [
+          16,
+          160
+        ],
+        "frames": [
+          61,
+          637
+        ]
+      },
+      "boundary": "The two reported shapes fit this relation. Arithmetic compatibility alone does not verify a VAE implementation."
+    }
+  ],
+  "neural_forwards": 0,
+  "autograd_calls": 0,
+  "optimizer_updates": 0,
+  "benchmark_runs": 0,
+  "GPU_runs": 0,
+  "upstream_code_execution": 0
+}
