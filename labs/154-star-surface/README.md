@@ -2,7 +2,7 @@
 
 这里先做一个尺寸可控的三维学习任务：观察厚牌的正面和斜侧面，预测统一的三维场、底色、金属度、粗糙度和星形标签。背面空白是数据生成规则，不能把它说成模型猜中了任意真实物体看不见的一面。
 
-完整设计见[CONTRACT_V1.md](CONTRACT_V1.md)，实际实现补充见[AMENDMENTS_01.md](AMENDMENTS_01.md)。当前完成数据、两类网络、四种配置的短训练、训练恢复及场查询恢复；网格、glTF导出、文件回读评分、正式实验页和交互尚未完成。
+完整设计见[CONTRACT_V1.md](CONTRACT_V1.md)，实际实现补充见[AMENDMENTS_01.md](AMENDMENTS_01.md)。当前完成数据、两类网络、四种配置的短训练、训练恢复、场查询恢复，以及网格/glTF导出、文件回读分项评分和解析资产包外重渲染；完整训练入口、逐视图推理评分、正式实验页和交互尚未完成。
 
 从项目根目录运行，Python环境需有NumPy、Pillow、PyTorch；不下载上游权重，不调用模型API。
 
@@ -29,4 +29,26 @@ python -B labs/154-star-surface/cli.py infer-field --input PATH_TO_ONE_PUBLIC_L0
 
 `--max-chunks 1`可在完成一块后停止，再以相同输入、模型和输出目录继续。输出携带输入/模型/源码hash和每块校验值。逐视图模型没有统一三维场，不能使用这个入口冒充网格预测。
 
-本实验为原创实现；BRDF采用glTF 2.0.1附录B.3的教学近似，来源与阅读范围记录于research。它不覆盖阴影、透射、全局照明或真实物体的光学测量。当前结果未进入正式站点；后续先完成正负对照、资产导出与回读，再把实验与混元三维五篇候选共同集成。
+本实验为原创实现；BRDF采用glTF 2.0.1附录B.3的教学近似，来源与阅读范围记录于research。它不覆盖阴影、透射、全局照明或真实物体的光学测量。当前结果未进入正式站点；后续补齐完整运行合同和逐视图对照，再把实验与混元三维五篇候选共同集成。
+
+
+## 从场到真正的文件
+
+新增`asset_cli.py`负责marching tetrahedra、三角UV图集、glTF外置包和评分。`star3d_assets`与已有训练模块分开，不改变已保存检查点绑定的源码。`export-field`从实际场文件读取；没有零面时只保存`failure.json`，不会造一个成功网格。
+
+```powershell
+python -B labs/154-star-surface/asset_cli.py control --variant oracle --light 0 --output labs/154-star-surface/my-oracle-L0
+python -B labs/154-star-surface/asset_cli.py control --variant oracle --light 1 --output labs/154-star-surface/my-oracle-L1
+python -B labs/154-star-surface/asset_cli.py score --asset labs/154-star-surface/my-oracle-L0/asset.gltf --paired-asset labs/154-star-surface/my-oracle-L1/asset.gltf --truth labs/154-star-surface/results/asset-controls-v1/truth.json --output labs/154-star-surface/my-score.json
+python -B labs/154-star-surface/view_asset.py --asset labs/154-star-surface/my-oracle-L0/asset.gltf --output labs/154-star-surface/my-view
+```
+
+这些`control`文件来自解析几何，专门检验导出器与评分器，不是模型生成。另有`copy_back、thin_slab、gray、baked_lighting`四个故意失败的对照。
+
+读取器从glTF、二进制缓冲和PNG重新取顶点、法线、UV与材质，在10台相机、4盏新灯下评分，并做32768点体积查询与10000表面点材质比较。它支持本实验明确写出的格式子集，不冒充通用glTF加载库。底色先解码sRGB再过滤，MR保持线性；星概率在独立贴图中供教学评分，不混入材质颜色。
+
+12个有效格式样例通过了[Khronos官方glTF Validator](https://github.com/KhronosGroup/glTF-Validator) 2.0.0-dev.3.10的检查，0错误、0警告。校验器把教学星标签贴图提示为可能未使用，因为标准材质没有引用它；信息未隐藏。故意制造的未对齐accessor被官方工具检出。
+
+格式正确仍可能内容错误：复制背面星的文件也能通过格式校验，但背面星误报率约4.26%，未通过标签门。解析正对照回读后体积IoU约.9939，通过所有分项；薄片、灰色常量和烘焙明暗分别被相应检查拒绝。它们验证评分有区分力，不能当作12步模型的分数。
+
+`results/asset-package-v2/asset-package.zip`包含解析正对照资产和最小查看程序。在项目外目录、无truth/生成器/神经模块的条件下，40组相机灯光渲染数组与项目内逐位相同。现有Python/NumPy/Pillow仍是运行依赖；未声称所有第三方渲染器都逐像素相同。

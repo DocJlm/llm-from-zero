@@ -1,5 +1,12 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Lab154资产链与分项评分）**：2026-10-25，Goal active，父e10740c3。新增star3d_assets、asset_cli/view_asset：真实网格/UV/glTF、回读BVH几何与材质/新灯评分。原训练源码及500项旧文件保持；本批0神经/反传/更新。见hunyuan-3d-lab-assets-v1/adoption-next.md及Lab的AMENDMENTS_02。
+
+> **实际检查**：当前30项mechanics（历史28另存）、10项场文件合同通过；五对解析资产中正对照通过、复制背星/薄片/灰材质/烘焙明暗均被相应门拒绝。官方glTF Validator 2.0.0-dev.3.10对12资产报0错0警告，教学star贴图UNUSED_OBJECT信息保留；坏偏移负例报4错。最新asset-package-v2在包外无truth/生成器/Torch，40组重渲染数组逐位一致，Python socket限制非OS沙箱。
+
+> **仍须继续**：12步小模型场仍无零面，只记failure.json，不造资产。下一步逐视图C推理/共同指标、全对象分母/Wilson/多seed汇总、完整CPU验证选点与恢复/GPU合同、推理生产器队列，再五篇/实验页交互正式集成。正式349+7不变，World正文未读。新读glTF有限段与官方工具README/API包装，不计标准/论文全文或新Datawhale信用。临时取得校验器仅缓存，项目依赖未改；无代理/权重下载/API/GPU/费用/浏览器。全书/家族/公开验收继续，私有备份未公开/complete。
+
+
 > **最新续作定位（Lab154原创三维实验核心）**：2026-10-25，Goal active，父0e7543ae。labs/154-star-surface已建立解析数据、两网络四配置、CPU诊断/恢复及包外场推理。见hunyuan-3d-lab-core-v1/adoption-next.md、Lab的README/AMENDMENTS_01；五候选仍在hunyuan-3d25-adoption-v1/candidates。
 
 > **实际证据**：20对象/40输入包/140真值视图检查通过；当前core23检查（历史22另保留）。四配置各12步并从5步新进程续7步，四组89张量叶及后续采样/loss/lr逐位一致，checkpoint容器hash不同。实际168顶层前向、另5encoder/16query、84反传、76更新，0完整训练。推理改名/包外/分块恢复一致，坏块拒绝；仅Python socket阻止/输入hash检查，不称OS沙箱。
