@@ -28,7 +28,9 @@
     "model-hunyuan-image",
     "model-hunyuan-video",
     "course-video-time-evidence",
-    "resource-memory-ledger"
+    "resource-memory-ledger",
+    "model-hunyuan-world",
+    "lab-doorway-world"
   ],
   "sources": [
     {

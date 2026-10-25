@@ -1,5 +1,12 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（混元世界/Lab155六正式页完成）**：2026-10-25，Goal active，父9ca118c9。models/hunyuan-world、papers/hunyuan-world1/worldmirror/worldplay/hunyuan-world2、labs/doorway-world与两交互/186资源本地验收完成；正式361正文+7导航（180课程/48模型/66带读/66实验/1资源）。详reading/hunyuan-world-formal-v1.md与hunyuan-world-formal-acceptance-v1.json。
+
+> **实际检查**：397测试、1生产构建，14观测视角/126资产视角/5算例/16固定取点、48种22px明暗布局、36答案/17公式/83本地链接、7搜索、6收藏进度/6互链/3复制/2下载通过。185资源HTTP摘要+SHA清单、96成员评估包与原80成员资产包下载一致；项目外4encoder/84query/48三角渲染/六世界评分同原结果，0训练/反传/更新。M双图仍0/2，完整训练/GPU/三seed未跑，DDP/BF16运行时未实现。
+
+> **直接下一与边界**：按hunyuan-world-formal-v1/adoption-next.md进入尚registered_not_read的混元翻译与专用模型一手调查/实际阅读，再其余家族/17方向/Datawhale逐篇与整书公开验收。原Lab4263文件、5候选、6旧正文及176源锁保持；0新全文信用/依赖/上游权重/API/GPU/代理/云费/听核。维护收尾编码名笔误已修并留失败记录；故障重试与下载中断单列。浏览器与4215预览已关闭且终态，包外目录/下载保留。私有备份，未公开/complete。
+
+
 > **最新续作定位（Lab155全对象工作流与成对汇总）**：2026-10-25，Goal active，父555ae85c。新增doorway_run/run_cli：固定验证选点、按权重/输入hash复用推理、稳定分支/资产/回读评分、失败分母、布局bootstrap/三seed汇总和多卡执行合同。详reading/doorway-world-run-v1.md、RUN_GUIDE/AMENDMENTS_03与对应acceptance。
 
 > **实际验证**：58协议/算术/进程检查通过；五配置共10诊断世界+sample0两世界，7encoder/252query/80三角渲染，M双图仍0/2。五完成队列复开0新推理，游标回退复用阶段；真实exit9夹具保留两失败行，篡改拒绝。另16公共样本只导出、不冒称已评分。本批0更新、64标量autograd（含失败首轮），0神经反传。原3663 Lab文件与176源锁保持，README路由改。

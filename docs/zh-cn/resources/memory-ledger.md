@@ -14,6 +14,7 @@ related:
   - course-data-parallel-training
   - lab-beat-preservation
   - lab-star-surface
+  - lab-doorway-world
 sourceChecked: 2026-09-19
 sources:
   - title: Hugging Face — GPU memory usage

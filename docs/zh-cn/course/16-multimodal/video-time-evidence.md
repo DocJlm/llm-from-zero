@@ -25,6 +25,8 @@ related:
   - paper-hunyuan-foley
   - lab-beat-preservation
   - model-hunyuan-3d
+  - paper-worldplay
+  - lab-doorway-world
 goals:
   - 区分压缩包、呈现帧、时间坐标与模型序列位置
   - 用整数时间戳和有理时间单位处理非零起点与不等间隔

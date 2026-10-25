@@ -23,7 +23,8 @@
     "course-diffusion-transformer",
     "course-flow-matching",
     "model-hunyuan-3d",
-    "paper-hunyuan3d25"
+    "paper-hunyuan3d25",
+    "model-hunyuan-world"
   ],
   "sources": [
     {

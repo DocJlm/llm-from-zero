@@ -138,6 +138,8 @@ export default {
     app.component('AudioEditEvidenceLab', AudioEditEvidenceLab)
     app.component('SurfaceEvidenceLab', SurfaceEvidenceLab)
     app.component('SharedMaterialLab', SharedMaterialLab)
+    app.component('HiddenBranchLab', defineAsyncComponent(() => import('./components/HiddenBranchLab.vue')))
+    app.component('PersistentWorldLab', defineAsyncComponent(() => import('./components/PersistentWorldLab.vue')))
     app.component('OneParameterLab', OneParameterLab)
     app.component('SamplingLab', SamplingLab)
     app.component('AttentionLab', AttentionLab)
