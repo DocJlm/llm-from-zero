@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（Lab156神经核心与恢复）**：2026-10-25，Goal active，父331c5e76。teacher7540736/student1009664参数，SFT/教师前缀Doff/学生前缀Don与CPU训练恢复、输入专用包已完成。详reading/reservation-translation-core-v1.md、NEURAL_GUIDE/AMENDMENTS_02及reservation-translation-core-acceptance-v1.json。
+
+> **实际检查**：29机制/11坏checkpoint与弱教师门槛拒绝通过；四组12与新进程5+7全部状态同，teacher643/三student各343张量叶，三学生初始化同。96重复诊断更新/192神经反向，最长仍12；四组验证均0/8，教师90%前提未满足。13成员包外四模型16输入及改ID内容一致，共192实际输入行；四组测试8+条件OOD8均0/16，不冒称能力或完整测试。
+
+> **直接下一与边界**：按reservation-translation-core-v1/adoption-next.md做分块验证/完整预算、可恢复全输入队列/分项与配对汇总、F四候选融合、教学PTQ和成本，再四候选及实验页正式整合。旧Lab156有82文件保持、README有快照，257旧源+3新选段源/4263个Lab155文件/4候选/设计保持。首轮step0接口失败0更新、详细前向未落盘，不补编。完整训练/三seed/GPU/DDP/融合/量化未完成；正式361+7不变。0论文全文/新Datawhale信用/上游权重/安装/API/GPU/代理/费用/听核/浏览器。全家族17方向/逐篇/最终公开验收继续，私有备份，未公开/complete。
+
+
 > **最新续作定位（Lab156预约通知数据与独立评分）**：2026-10-25，Goal active，父05914484。原创data-v2完整5632条、诊断40条，prepared-v2词表/输入处理、独立语义与结构评分、16对数字/编号干预和项目外评分包已完成。详reading/reservation-translation-data-v1.md及reservation-translation-data-acceptance-v1.json。
 
 > **实际检查**：65项数据评分检查、3072解析往返、5632参考正对照/16类负对照，12项输入检查和已知片段逐字往返；干预32正/16旧译文负例通过。9成员包外8行完整结果一致，准备入口4文件一致。均为生成/评分对照，0模型前向/反向/更新。完整OOD未知输入/目标片段2004/928，诊断词表亦有UNK，未声称模型质量。

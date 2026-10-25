@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "D:\零基础入门大模型\labs\156-reservation-translation\train_cli.py", line 11, in <module>
+    a=p.parse_args();a.until=a.steps if a.until is None else a.until;run_training(a)
+                                                                     ~~~~~~~~~~~~^^^
+  File "D:\零基础入门大模型\labs\156-reservation-translation\reservation_train.py", line 144, in run_training
+    if not validations:validation()
+                       ~~~~~~~~~~^^
+  File "D:\零基础入门大模型\labs\156-reservation-translation\reservation_train.py", line 140, in validation
+    result=evaluate(model,vocab,validation_inputs,validation_truth);result['step']=step;validations.append(result)
+  File "D:\零基础入门大模型\.venv-dense\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "D:\零基础入门大模型\labs\156-reservation-translation\reservation_train.py", line 59, in evaluate
+    graded=score_dataset(inputs,truth,responses)
+  File "D:\零基础入门大模型\labs\156-reservation-translation\reservation_score.py", line 87, in score_dataset
+    return [score_one(i,by_truth[(i['id'],i['instruction_lang'])],r['response'] if r else None) for i,r in align(inputs,responses)]
+                                                                                                           ~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\零基础入门大模型\labs\156-reservation-translation\protocol_contract.py", line 24, in align
+    if not isinstance(row.get('response'),str):raise ContractError('response must be string')
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+protocol_contract.ContractError: response must be string
