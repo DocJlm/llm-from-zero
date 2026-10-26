@@ -43,7 +43,7 @@ python -X utf8 labs/113-unified-multimodal/data_eval_v1.py evaluate --data labs/
 
 评价器不会替输出裁剪数值、修正大小或选择最好的一次采样。缺失结果计入分母；重复ID、陌生ID或混入另一split的记录会拒绝。结果保存逐项状态、按任务分母、G逐条件亮度分布及输入身份。全部请求失败时条件质量为null，不能伪装成0误差。
 
-解释与推导位于[1617候选正文第7—9节](../../research/reading/multimodal-unified-course-candidate.md)，尚未接入正式站点。六题覆盖信息损失、联合词表、混合监督与可见范围、遮罩/CFG、损失归约、配对评价和资源恢复；完整解答与有限算术核查已保存，六个解析交互已放入候选相应小节。此前Janus/Chameleon/Show-o/Transfusion实际阅读与有限机制仍在research台账，不重复计信用。下一步是全章作者审校与正式章节及网站验收。
+解释、推导、六道完整题解和六个机制交互已接入[1617正式课程](../../docs/zh-cn/course/16-multimodal/unified-multimodal.md)，并完成本地生产构建和浏览器验收；[早期候选正文](../../research/reading/multimodal-unified-course-candidate.md)保留作制作记录。题解覆盖信息损失、联合词表、混合监督与可见范围、遮罩/CFG、损失归约、配对评价和资源恢复。Janus/Chameleon/Show-o/Transfusion的实际阅读与有限检查仍以research台账为准，不重复计信用；完整B训练、C真实模型请求和多GPU运行仍是设计范围，全书尚未公开发布。
 
 ## B模型的训练、采样与恢复
 

@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（Seed视觉来源部分阅读）**：2026-10-26，Goal active，父31e5de1b。Seed1.5-VL v1已读1–32及67–77共43页，实际看20原页；33–66未读。BAGEL v3固定37页与Git/HF身份，正文0页。57观察、0全文论文/0Datawhale新增信用。正式386正文+7导航不变。详reading/seed-vision-primary-v1.md与seed-vision-primary-acceptance-v1.json。
+
+> **实际检查**：12组原创有限复算通过，历史60行按两模式择优含并列得38、严格领先37；五项内部加权总分吻合舍入。273源/派生摘要固定，旧349源/14正式文件/105Lab文件保持。Lab113 README仅修一段旧集成状态，其他字节不动；正文/表格差异已留记录，未冒充模型实测。
+
+> **直接下一与边界**：先接SeedVL33–66含定性失败图，再BAGEL全文/固定文档与采用代码；两报告未全文完成，114页渲染不是通读。按seed-vision-primary-v1/adoption-next.md继续，复用1617/Lab113既有范围。0模型/训练/权重/安装/GPU/云费/新代理/试听/预览；其余Seed/家族17方向/Datawhale和全书性能/公开终验保持，继续私有备份，未complete。
+
+
 > **最新续作定位（Seed形式数学三正式页）**：2026-10-26，Goal active，父5aa95f35。models/seed-formal-math与papers/seed-prover、seed-prover-15、两原创交互及Lab63独立包下载完成本地局部验收。正式386正文+7导航（180课程/56模型/79原文/70实验/1资源），不新增阅读信用。详reading/seed-prover-formal-v1.md与seed-prover-formal-acceptance-v1.json。
 
 > **实际检查**：448测试、5严格公式/13本地链接；7证据26状态、48预算412前缀与Python参照及浏览器一致。24明暗/屏宽22px布局、18答案、3搜索/收藏/进度、复制下载与4真实锚点跳转通过；97截图实际看26。假值标签、字号与异步组件锚点已修，3次构建/失败证据保留；37成员包533350B与HTTP/浏览器同SHA，105旧Lab文件/349源摘要保持。
