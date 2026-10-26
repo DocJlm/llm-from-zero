@@ -1,0 +1,467 @@
+{
+  "models": [
+    {
+      "variant": "Base",
+      "revision": "049f843238b40ea67671836204f3d8585a679327",
+      "config": {
+        "architectures": [
+          "LlamaForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.1,
+        "bos_token_id": 0,
+        "eos_token_id": 2,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.009882118,
+        "intermediate_size": 14336,
+        "layer_norm_eps": null,
+        "max_position_embeddings": 32768,
+        "mlp_bias": false,
+        "model_type": "llama",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 32,
+        "num_key_value_heads": 8,
+        "resid_pdrop": 0.1,
+        "rms_norm_eps": 1e-06,
+        "rope_theta": 500000.0,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.46.2",
+        "use_cache": true,
+        "vocab_size": 155136
+      },
+      "tokenizer_selected": {
+        "bos_token": "<[begin▁of▁sentence]>",
+        "clean_up_tokenization_spaces": false,
+        "eos_token": "<[end▁of▁sentence]>",
+        "model_max_length": 32768,
+        "pad_token": "<[PAD▁TOKEN]>",
+        "sep_token": "<[SEP▁TOKEN]>",
+        "tokenizer_class": "PreTrainedTokenizerFast"
+      },
+      "selected_added_tokens": {
+        "0": {
+          "content": "<[begin▁of▁sentence]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "1": {
+          "content": "<[PAD▁TOKEN]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "2": {
+          "content": "<[end▁of▁sentence]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "6": {
+          "content": "<[SEP▁TOKEN]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "124": {
+          "content": "<[fim-prefix]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "125": {
+          "content": "<[fim-suffix]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "126": {
+          "content": "<[fim-middle]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        }
+      },
+      "added_tokens_count": 128
+    },
+    {
+      "variant": "Instruct",
+      "revision": "1c5af72afa21c22c9272a0b60a3a404195e88fcd",
+      "config": {
+        "architectures": [
+          "LlamaForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.1,
+        "bos_token_id": 0,
+        "eos_token_id": 2,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.009882118,
+        "intermediate_size": 14336,
+        "layer_norm_eps": null,
+        "max_position_embeddings": 32768,
+        "mlp_bias": false,
+        "model_type": "llama",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 32,
+        "num_key_value_heads": 8,
+        "resid_pdrop": 0.1,
+        "rms_norm_eps": 1e-06,
+        "rope_theta": 500000.0,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.46.2",
+        "use_cache": true,
+        "vocab_size": 155136
+      },
+      "tokenizer_selected": {
+        "bos_token": "<[begin▁of▁sentence]>",
+        "chat_template": "{% set has_system = messages[0]['role'] == 'system' %}{% if not has_system %}{{ bos_token + 'system\nYou are an AI programming assistant, utilizing the Seed-Coder model, developed by ByteDance Seed, and you only answer questions related to computer science. For politically sensitive questions, security and privacy issues, and other non-computer science questions, you will refuse to answer.\n\n' + eos_token }}{% endif %}{% for message in messages %}{{ bos_token + message['role'] + '\n' + message['content'] | trim + eos_token }}{% endfor %}{% if add_generation_prompt %}{{ bos_token + 'assistant\n'}}{% endif %}",
+        "clean_up_tokenization_spaces": false,
+        "eos_token": "<[end▁of▁sentence]>",
+        "model_max_length": 32768,
+        "pad_token": "<[PAD▁TOKEN]>",
+        "sep_token": "<[SEP▁TOKEN]>",
+        "tokenizer_class": "PreTrainedTokenizerFast"
+      },
+      "selected_added_tokens": {
+        "0": {
+          "content": "<[begin▁of▁sentence]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "1": {
+          "content": "<[PAD▁TOKEN]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "2": {
+          "content": "<[end▁of▁sentence]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "6": {
+          "content": "<[SEP▁TOKEN]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "124": {
+          "content": "<[fim-prefix]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "125": {
+          "content": "<[fim-suffix]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "126": {
+          "content": "<[fim-middle]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        }
+      },
+      "added_tokens_count": 128
+    },
+    {
+      "variant": "Reasoning",
+      "revision": "9927b7724deb1f8189da1cc6a50328dfb885d60d",
+      "config": {
+        "_name_or_path": "/opt/tiger/simplerl-code-verl/P6Dense",
+        "architectures": [
+          "LlamaForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0,
+        "bos_token_id": 0,
+        "eos_token_id": 2,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.009882118,
+        "intermediate_size": 14336,
+        "layer_norm_eps": null,
+        "max_position_embeddings": 65536,
+        "mlp_bias": false,
+        "model_type": "llama",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 32,
+        "num_key_value_heads": 8,
+        "pad_token_id": 1,
+        "pretraining_tp": 1,
+        "resid_pdrop": 0,
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 500000.0,
+        "tie_word_embeddings": false,
+        "torch_dtype": "float32",
+        "transformers_version": "4.47.1",
+        "use_cache": true,
+        "vocab_size": 155136
+      },
+      "tokenizer_selected": {
+        "bos_token": "<[begin▁of▁sentence]>",
+        "chat_template": "{% if messages[0]['role'] == 'system' %}{{ raise_exception('System role not supported') }}{% endif %}{% for message in messages %}{% if (message['role'] == 'user') != (loop.index0 % 2 == 0) %}{{ raise_exception('Conversation roles must alternate user/assistant/user/assistant/...') }}{% endif %}{% set role = message['role'] %}{{ bos_token + role + '\n' + message['content'] | trim + eos_token }}{% endfor %}{% if add_generation_prompt %}{{ bos_token + 'assistant\n'}}{% endif %}",
+        "clean_up_tokenization_spaces": false,
+        "eos_token": "<[end▁of▁sentence]>",
+        "extra_special_tokens": {},
+        "model_max_length": 65536,
+        "pad_token": "<[PAD▁TOKEN]>",
+        "sep_token": "<[SEP▁TOKEN]>",
+        "tokenizer_class": "PreTrainedTokenizerFast"
+      },
+      "selected_added_tokens": {
+        "0": {
+          "content": "<[begin▁of▁sentence]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "1": {
+          "content": "<[PAD▁TOKEN]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "2": {
+          "content": "<[end▁of▁sentence]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "6": {
+          "content": "<[SEP▁TOKEN]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "124": {
+          "content": "<[fim-prefix]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "125": {
+          "content": "<[fim-suffix]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "126": {
+          "content": "<[fim-middle]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        }
+      },
+      "added_tokens_count": 128
+    },
+    {
+      "variant": "Reasoning-bf16",
+      "revision": "aa14634327ec15c9b9130243104cb2df400f1a60",
+      "config": {
+        "architectures": [
+          "LlamaForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0,
+        "bos_token_id": 0,
+        "eos_token_id": 2,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "hidden_size": 4096,
+        "initializer_range": 0.009882118,
+        "intermediate_size": 14336,
+        "layer_norm_eps": null,
+        "max_position_embeddings": 65536,
+        "mlp_bias": false,
+        "model_type": "llama",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 32,
+        "num_key_value_heads": 8,
+        "pad_token_id": 1,
+        "pretraining_tp": 1,
+        "resid_pdrop": 0,
+        "rms_norm_eps": 1e-06,
+        "rope_scaling": null,
+        "rope_theta": 500000.0,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.51.3",
+        "use_cache": true,
+        "vocab_size": 155136
+      },
+      "tokenizer_selected": {
+        "bos_token": "<[begin▁of▁sentence]>",
+        "chat_template": "{% if messages[0]['role'] == 'system' %}{{ raise_exception('System role not supported') }}{% endif %}{% for message in messages %}{% if (message['role'] == 'user') != (loop.index0 % 2 == 0) %}{{ raise_exception('Conversation roles must alternate user/assistant/user/assistant/...') }}{% endif %}{% set role = message['role'] %}{{ bos_token + role + '\n' + message['content'] | trim + eos_token }}{% endfor %}{% if add_generation_prompt %}{{ bos_token + 'assistant\n'}}{% endif %}",
+        "clean_up_tokenization_spaces": false,
+        "eos_token": "<[end▁of▁sentence]>",
+        "extra_special_tokens": {},
+        "model_max_length": 65536,
+        "pad_token": "<[PAD▁TOKEN]>",
+        "sep_token": "<[SEP▁TOKEN]>",
+        "tokenizer_class": "PreTrainedTokenizerFast"
+      },
+      "selected_added_tokens": {
+        "0": {
+          "content": "<[begin▁of▁sentence]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "1": {
+          "content": "<[PAD▁TOKEN]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "2": {
+          "content": "<[end▁of▁sentence]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "6": {
+          "content": "<[SEP▁TOKEN]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "124": {
+          "content": "<[fim-prefix]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "125": {
+          "content": "<[fim-suffix]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        },
+        "126": {
+          "content": "<[fim-middle]>",
+          "lstrip": false,
+          "normalized": false,
+          "rstrip": false,
+          "single_word": false,
+          "special": true
+        }
+      },
+      "added_tokens_count": 128
+    }
+  ],
+  "index": {
+    "file": {
+      "path": ".references/seed-code-primary-v1/supplements/Base/model.safetensors.index.json",
+      "url": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Base/resolve/049f843238b40ea67671836204f3d8585a679327/model.safetensors.index.json",
+      "bytes": 23950,
+      "sha256": "8b4937aa0edd26233125db5f227ddfb58b4279f93a72129380d96175dba28cb5",
+      "kind": "weight_name_index_only"
+    },
+    "metadata": {
+      "total_size": 16500924416
+    },
+    "tensor_names": 291,
+    "layer_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "weights_downloaded": 0,
+  "claim": "configuration and index names only; not tensor bytes or model inference"
+}

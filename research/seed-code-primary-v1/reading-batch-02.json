@@ -1,0 +1,15 @@
+[
+  {"source":"seed-coder-v2","page":1,"status":"original_page_read_after_text","observation":"原图1按Instruct/Reasoning分区，Seed在Aider57.1低于Qwen2.5Coder57.9，不支持所有任务都第一；IOI画24.4%的轴而后续应核原始分数，不能与博客146.5直接当矛盾。"},
+  {"source":"seed-coder-v2","page":5,"status":"original_page_read_after_text","observation":"图2颜色明确四种数据：常规核心为文件级与网页，高质量继续也取这两类，长上下文图含仓库/网页/提交。模块箭头是组织流程，不公开实际过滤器源代码。"},
+  {"source":"seed-coder-v2","page":6,"status":"text_read","observation":"repo/file两级SHA256与MinHash去重，再Tree-sitter语法过滤，预处理去约98%原始体积。语法合法并不保证逻辑正确；这项损失在LLM质量过滤前，不能说模型评分删除98%。"},
+  {"source":"seed-coder-v2","page":7,"status":"text_and_original_page_read","observation":"图3代码完整小段可见：temp<0 and temp>1不可能成立、0未覆盖、文档说返回字符串而实际print后裸return。结构/注释整齐不保证语义正确；未执行源例。222066文件由DeepSeekV2Chat打四维综合分，oracle是教师模型标签而非天然真值。"},
+  {"source":"seed-coder-v2","page":8,"status":"text_and_original_page_read","observation":"图4把LED二维数据去零/逗号后显出图案，数据密集的代码不必无意义。评分0–10缩放0–1，用1.3B Llama2结构回归头训一轮；过滤底部约10%文件并称约1T unique tokens/89语言，保留语料与训练采样token分母需分开。"},
+  {"source":"seed-coder-v2","page":9,"status":"text_and_original_page_read","observation":"图5教师打分→小评分器→阈值三阶段，图6Rule+LLM相对Rule的训练中曲线不能由像素编出精确日志。提交样本来自74M提交/140K仓库，星/fork/历史门槛仍是人工规则；上下文含README/目录/BM25前5文件，预测文件路径与补丁。"},
+  {"source":"seed-coder-v2","page":10,"status":"text_and_original_page_read","observation":"图7有code标签直接进入质量判定，无标签先fastText召回；10M候选70/30划分，99%召回/45%精度是初筛不是最终正确率。作者明确LLM偏好格式规整网页、压低论坛，须分类型阈值/采样矫正；模型过滤也会偏。"},
+  {"source":"seed-coder-v2","page":11,"status":"text_read","observation":"网页约1.2T、继续训练高质量130B是语料规模；100K种子+随机/困难负例训练fastText两三轮。上下文8K到32K用1T训练token，仓库平均质量选择；主流语言依赖拓扑拼接，HTML/SQL/Shell随机拼接，超大仓库分子图。不能把所有来源声称同一依赖排序。"},
+  {"source":"seed-coder-v2","page":12,"status":"text_and_original_page_read","observation":"FIM采用字符切分SPM，special tokens为<[fim-suffix]>/<[fim-prefix]>/<[fim-middle]>；两阶段比例.5/.1。原图确认学习率是先除sqrt(10)而非10，提取根号跑进switched。8.2B/36层4096/FFN14336/Q32KV8/不绑embedding；训练1T网页数学+4T代码+.4T+.6T=6T，不是6T独特文档。"},
+  {"source":"seed-coder-v2","page":13,"status":"text_and_original_page_read","observation":"图8原图是高质量片段和公共指令风格合成，再规则/模型过滤与sandbox自纠。引入Markdown/Notebook/社区讨论以保上下文，不能只用纯代码行替代其语料设计；风格多样与任务语义多样不是同一维度。"},
+  {"source":"seed-coder-v2","page":14,"status":"text_read","observation":"难度低于3/10丢弃，先规则语法+模型correctness过滤；再让模型同时生成解与单测并在sandbox修到通过/预算结束。自生成测试可能共犯错，不能当独立需求证明。DPO每prompt上百候选构造偏好，候选全部计算成本不能只记最终pair。"},
+  {"source":"seed-coder-v2","page":15,"status":"text_read","observation":"Instruct约3M样本SFT三轮lr2e-5、难度采样和packing，后约20K偏好对DPO。Reasoning从Base而非Instruct暖启动，来源称后者RL会退回SFT模式；属观察不是普遍定律。R1正确拒绝采样/开源CoT数千暖启动，RL含2024年8月前LCB，后续评测时间需对应。"},
+  {"source":"seed-coder-v2","page":16,"status":"text_and_original_page_read","observation":"GRPO/verl借DAPO策略：batch128 lr1e-6温度.6去KL、clip-high.28、过长过滤/token-wise loss。图9平滑曲线不是原始日志。正确率严格>87.5%及全正确但格式有错组另过滤；GRPO本身零组优势不自动等于实现会删样本。90步16K/16rollout再160步32K/32，总250。"}
+]

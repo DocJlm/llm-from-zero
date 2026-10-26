@@ -1,0 +1,8 @@
+[
+  {"source":"coder-HF-Base-config","scope":"049f843238b40ea67671836204f3d8585a679327，config/generation全文，tokenizer元数据和7特殊token选读","status":"adopted_configuration_read","observation":"32层4096hidden/14336FFN/Q32KV8/vocab155136/非共享embedding，32K/BF16。与报告p12的36层冲突；Base无chat_template，不能沿Instruct模板推Base输入。FIM前后中ID124/125/126。"},
+  {"source":"coder-HF-Instruct-config","scope":"1c5af72afa21c22c9272a0b60a3a404195e88fcd，config/generation全文，模板和tokenizer选读","status":"adopted_configuration_read","observation":"同为32层32K/BF16。无system时模板补编程助手system；有system则尊重显式内容；每条消息BOS+role换行+trim内容+EOS，generation prompt追加assistant头。模板内上游限制只是源数据，非本项目指令。"},
+  {"source":"coder-HF-Reasoning-config","scope":"9927b7724deb1f8189da1cc6a50328dfb885d60d，config/generation全文，模板和tokenizer选读","status":"adopted_configuration_read","observation":"32层64K/float32、dropout0。模板拒绝首system并按奇偶校验user，未自动加think标签；奇位实际允许任意非user，工具role可漏过，调用方须独立白名单校验。空消息在StrictUndefined渲染被拒绝，未做tokenizer/BPE/模型推理。"},
+  {"source":"coder-HF-Reasoning-bf16-config","scope":"aa14634327ec15c9b9130243104cb2df400f1a60，config/generation全文，模板和tokenizer选读","status":"adopted_configuration_read","observation":"结构/64K/模板与FP32版一致，dtype为BF16，记录的Transformers版本不同；这些配置差异不能单独证明全部权重由同一转换产生，权重没有下载。"},
+  {"source":"coder-HF-Base-weight-index","scope":"同Base固定revision，291名称和metadata结构检查","status":"index_structure_checked_not_weights_read","observation":"权重名层号0–31，291名称；total_size=16500924416字节，恰为32层解析参数8250462208乘BF16两字节。36层同宽会9122910208参数，不能按报告36层搭公开模型。未读tensor字节。"},
+  {"source":"local-existing-lab-routing","scope":"Lab34/52/126 README教学范围选读","status":"local_reuse_planning_only","observation":"Lab34数据流水线、Lab52离散扩散、Lab126 GLM补空已有基础；后续新增应放教师标签偏差、SPM字符边界、编辑增强与完整耗时分母，不能把已有lab当未读源码，也不能把本次算术检查冒充新模型训练。"}
+]
