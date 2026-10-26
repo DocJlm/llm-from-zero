@@ -1,0 +1,9 @@
+[
+ {"source":"Cola-code","path":"scripts/acc_calc.py","status":"read_complete","scope":"全文含预处理/8任务评分/汇总","observation":"MMLU/OBQA/RACE/SIQA接受字母、关键词、选项包含及>=.9近似匹配；HellaSwag/Story/SQuAD用标准化文本相似度阈值1，非统一MCQ同规则。预处理会原地覆盖、丢非法JSON，取第一段有word的换行前文本；空预测与空GT可得1。只在原创临时fixture上执行，不碰来源快照。缺任务仍平均剩余任务，汇总值需同时报覆盖。"},
+ {"source":"Cola-code","path":"scripts/run_benchmark.sh","status":"read_complete","scope":"全文","observation":"当前默认batch20而model_card70，默认8GPU但本批不运行；配置per-sample seed66，分片后按rank顺序拼接而非原始id排序，缺数据直接skip仍输出complete。准确率脚本不在此sh末尾自动执行，须区别生成完与完整评测验收。"},
+ {"source":"Cola-code","path":"eval_output/accuracy_summary.csv","status":"read_complete","scope":"10行源汇总","observation":"8项与README相同，宏平均26.65；此CSV没有每项分母/源生成版本/失败数。Story30.77不可能来自整1000个二元计分的整数正确数，需原JSONL查分母而不是自行四舍五入成30.8。"},
+ {"source":"Cola-code","path":"cola_dlm/engine.py","status":"read_complete","scope":"全文流式engine","observation":"是聊天推理而非训练engine：单样本、stop/pad裁切和finally清cache与batch评测函数不同。预算仍按生成整块计，跨块stop文字检出后未必撤回已yield尾部。这里只记录边界供区分入口，不扩成HTTP/聊天产品审计；不把其清理保证套给inference.py。"},
+ {"source":"Cola-code","path":"cola_dlm/dataloader.py","status":"read_complete","scope":"全文parquet/best-fit/恢复状态","observation":"末文件作val、其余train，rowgroup按rank步进；best-fit填T+1后给输入/移位目标，截短余文不保留。恢复只存pq/rg/epoch，没doc_buffer与row内offset，不是精确续训。仅一文件时train为空可能空转；未装pyarrow或读实际ClimbMix。"},
+ {"source":"Cola-code","path":"scripts/cola_pretrain.py","status":"read_complete","scope":"全文配置/数据/2L loss/训练循环","observation":"当前实际可见训练入口冻结已有VAE，从零训DiT，默认AdamW；不是论文联合VAE的完整stage2。AdamW beta2=.999而论文.95，warmup起点也不同；默认LogitNormal scale1不能反证内部patch2段scale0。含5%逐block随机split的clean/noisy混合条件，说明当前公开训练有对应设计。完整2L重排位置/时间与masked MSE；保存发生在训练step更新之前且无optim/RNG/loader状态，不称完整复现/可精确恢复。"},
+ {"source":"Cola-code","path":"scripts/cola_vae_finetune.py","status":"read_complete","scope":"全文","observation":"是特殊chat token重建微调，仅解冻decoder.final_layer，虽文件开头还称embedding也解冻。16Q/16A独立随机搭配用于重建，不作为问答监督正确性；没有stage1 BERT/KL完整配方。确认文档仅推理声明已滞后，但这些新增脚本不等于内部原实验全部公开。"}
+]

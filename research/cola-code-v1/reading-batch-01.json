@@ -1,0 +1,11 @@
+[
+ {"source":"Cola-code","path":"docs/architecture.md","status":"read_complete","scope":"全文9节","observation":"NA是不做batch最大长度padding，仍有每样本patch×block对齐；文档称训练代码未发布但固定tree有训练入口，须读实现判断过时范围。KV说明把缓存写入称Q投影，待核实际K/V。文内2.1.x编号与v1 PDF主文3.x不一致，应按公式内容映射。"},
+ {"source":"Cola-code","path":"docs/model_card.md","status":"read_complete","scope":"全文","observation":"给公开checkpoint global_step300000、batch70、每任务1000、steps16/CFG7/maxnew32，称zero-shot但论文多数2shot，待模板代码核；数据mix声称论文有具体比例，本轮全文未找到可复算总账。模型卡为源声明，不代替已执行成绩。"},
+ {"source":"Cola-code","path":"docs/inference.md","status":"read_complete","scope":"全文CLI/Python/CFG/分片说明","observation":"说明短于一块首生成块CFG置1，其余块恢复7；条件与无条件各一前向，不等于关闭CFG就一定省调用。给出的API自动清理缓存、EOS停止与budget需实际代码验证，尚未执行示例。"},
+ {"source":"Cola-code","path":"docs/architecture_zh.md","status":"read_complete_translation_mapped","scope":"全文，与英文architecture映射去重","observation":"中英同样包含仅推理发布、Q投影缓存及逐block符号说明；中文将规模说成量级对齐比严格相等更妥。输入拼接与每样本对齐不能简化为完全无padding。"},
+ {"source":"Cola-code","path":"docs/model_card_zh.md","status":"read_complete_translation_mapped","scope":"全文，与英文model_card映射去重","observation":"同样称零样本与block默认16，并非配置类实际默认4；checkpoint值尚待HF config。中文隐私/去重措辞仅为来源声明，不对未公开语料作独立审计结论。"},
+ {"source":"Cola-code","path":"docs/inference_zh.md","status":"read_complete_translation_mapped","scope":"全文，与英文inference映射去重","observation":"多GPU明确stride切数据、每GPU独立进程，属于评测吞吐并行而非单请求模型并行加速。短prompt补QA建议不算已保证质量，不直接搬上游例子作原创实验。"},
+ {"source":"Cola-code","path":"cola_dlm/configuration_cola_dit.py","status":"read_complete","scope":"完整类与参数赋值","observation":"默认latent16、width/emb2048、24层、16×128heads、rope96、patch1、block4；docstring称默认匹配参考模型，不能用它覆盖论文block16或实际checkpoint。构造器无形状/正值校验，后续需要边界测试。"},
+ {"source":"Cola-code","path":"cola_dlm/configuration_cola_vae.py","status":"read_complete","scope":"完整类与参数赋值","observation":"默认1536、6144、latent16、4+4层、12head、sharedKV1、patch1；causal=False/block_causal=True/block4，与论文strictly causal要区分checkpoint覆盖。缩放1/平移0、variationTrue，不由类默认推定模型实值。"},
+ {"source":"Cola-code","path":"cola_dlm/__init__.py","status":"read_complete","scope":"完整模块含lazy导出","observation":"推理三个helper通过__getattr__延迟导出避免python-m重复导入，但模型/attention/config仍立即import。不能以lazy推理为由断言import包不加载模型依赖；原样导入或AST选定函数需明确验证范围。"}
+]
