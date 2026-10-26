@@ -163,6 +163,8 @@ export default {
     app.component('ColaBlockLab', defineAsyncComponent(() => import('./components/ColaBlockLab.vue')))
     app.component('ProofDependencyLab', defineAsyncComponent(() => import('./components/ProofDependencyLab.vue')))
     app.component('ProofBudgetLab', defineAsyncComponent(() => import('./components/ProofBudgetLab.vue')))
+    app.component('VisionBudgetLab', defineAsyncComponent(() => import('./components/VisionBudgetLab.vue')))
+    app.component('BagelMechanismLab', defineAsyncComponent(() => import('./components/BagelMechanismLab.vue')))
     app.component('OneParameterLab', OneParameterLab)
     app.component('SamplingLab', SamplingLab)
     app.component('AttentionLab', AttentionLab)

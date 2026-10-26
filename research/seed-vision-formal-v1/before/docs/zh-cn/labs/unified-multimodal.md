@@ -1,0 +1,215 @@
+---
+id: lab-unified-multimodal
+title: 让同一张小图接受四种任务
+description: 从可重建的方块数据开始，比较共享与独立小模型，再设计固定Janus的理解生成实验、评价与多GPU恢复。
+kind: lab
+part: 多模态生成实验
+order: 127
+prerequisites:
+  - id: course-unified-multimodal
+    title: 理解和生成，究竟共享了什么
+    link: /zh-cn/course/16-multimodal/unified-multimodal
+  - id: course-python-install-environments
+    title: 安装 Python、运行文件与隔离依赖
+    link: /zh-cn/course/02-computer-python/python-install-environments
+related:
+  - course-latent-image-generation
+  - lab-video-generation
+  - resource-memory-ledger
+hardware: 数据生成只需Python标准库；B可用CPU；C和多GPU部分提供固定版本与完整实验设计
+code: labs/113-unified-multimodal/README.md
+sourceChecked: 2026-10-19
+sources:
+  - title: PyTorch历史版本安装说明
+    url: https://pytorch.org/get-started/previous-versions/
+    version: 2026-10-19复核2.9.1的Windows/Linux CPU wheel源，固定历史版本而非最新版
+  - title: 原版Janus源码
+    url: https://github.com/deepseek-ai/Janus/tree/78aa8ad49dfb6f97470b230e0c4258a3454f65f7
+    version: 采用19文件固定身份；完整模型环境与权重运行未验证
+  - title: Janus-1.3B固定模型资产
+    url: https://huggingface.co/deepseek-ai/Janus-1.3B/tree/2cf2f4092e27d56c18860bb21ff910fb54cd77cb
+    version: pad修复后的7个非权重文件；权重只有服务端长度与SHA声明，未下载
+---
+
+# 让同一张小图接受四种任务
+
+把一张红方块图交给模型，问颜色、要求重建、要求按描述画新图、要求只改变亮度。这四个任务可以共用一套参数，但它们需要的信息和正确性标准不同。本实验用可逐像素重建的小图，把这些差异与真实代码连起来。
+
+| 层次 | 先要解决的问题 | 可以留下的结果 |
+| --- | --- | --- |
+| A：数据与机制 | 输入有没有泄漏答案，评价有没有漏掉失败 | 场景、请求、像素身份与规则控制 |
+| B：原创小模型 | 共享骨干与输入信息缺失分别有什么影响 | 12个训练作业计划、检查点、采样与逐任务指标 |
+| C：固定公开模型 | 同一权重的理解与生成入口怎样接入任务 | 原版Janus的1446条请求、原生图、文字与评分记录 |
+| D：资源与恢复 | 增加设备时怎样保持同一比较问题 | 分工、分母、随机状态、失败与测量边界 |
+
+已有数据/评价七组、B九组、C七组及运行器补充检查。B有限检查实际只有4次optimizer调用，用于比较两步连续运行与磁盘恢复；C没有加载预训练权重。完整B训练、C真实请求与多GPU运行没有结果。规则绘制的正确答案和替代评分器只检查程序，不能放进模型成绩表。
+
+本页从仓库根目录执行命令，即当前目录能看到docs、labs与research。所有输出使用新目录，避免覆盖已有结果。完整规格、源码与原失败保存在[Lab113目录](https://github.com/DocJlm/llm-from-zero/tree/main/labs/113-unified-multimodal)；下面先解释各步的输入、输出和判断方法。
+
+## 1 先建立一份能重新生成的数据
+
+这一条只使用Python标准库，不安装模型库、不下载权重：
+
+~~~powershell
+python -X utf8 labs/113-unified-multimodal/data_eval_v1.py build --output labs/113-unified-multimodal/results/my-data
+~~~
+
+打开输出目录的manifest.json，应看到576个场景和4032条任务请求。训练、验证、测试分别是384、96、96张图，对应2688、672、672条请求。scenes.jsonl记录场景属性，requests.jsonl记录任务；它们是逐行JSON记录，不是可以直接双击观看的PNG相册。
+
+每张图是16×16 RGB，前景为4×4方块。12种背景各作为一个场景族，每族完整组合3种颜色、2种亮度、4个位置与2种花纹。前8族训练、后2族验证、最后2族测试；同一图的问答、重建与编辑关系跟随整个族划分。
+
+input是模型允许读取的信息，target只供监督和评价。scene_id可用来加载图片，但不能把它的字符串拼进模型提示。否则，像red、bright这样的名字可能直接告诉模型答案。不同背景族不共享完全相同像素，不意味着这个人工任务已经考查了自然图像泛化。
+
+仓库已有固定的results/data-v1。my-data用于你核对重建结果；B的配置仍明确读取results/data-v1，并核验其清单SHA。只生成一个新目录，不会自动把训练器切到那份数据。要研究另一份数据，应另立协议和配置，保留原版本。
+
+## 2 为小模型准备独立CPU环境
+
+B运行器使用PyTorch；C计划器读写PNG还需要NumPy与Pillow。下面以已安装Python 3.12的Windows为例，创建一个新环境：
+
+~~~powershell
+py -3.12 -m venv .venv-unified
+.venv-unified/Scripts/python.exe -m pip install numpy==1.26.4 pillow==12.0.0
+.venv-unified/Scripts/python.exe -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+.venv-unified/Scripts/python.exe -c "import torch, numpy, PIL; print(torch.__version__, numpy.__version__, PIL.__version__)"
+~~~
+
+每条命令直接使用环境里的解释器，不依赖是否激活了环境。PyTorch的CPU源来自[官方历史安装说明](https://pytorch.org/get-started/previous-versions/)；这里不需要torchvision或torchaudio。先修课说明了如何安装解释器和选择其他平台的环境。
+
+把实际打印的Python和库版本写进自己的记录。不同环境不能凭版本看起来相近，就声称恢复轨迹逐位一致。后面的C完整模型另用历史候选环境，不能把它的旧依赖直接安装到这个B环境里。
+
+想独立检查数据/评价器，可用新目录运行：
+
+~~~powershell
+.venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/probe_data_eval_v1.py --data labs/113-unified-multimodal/results/data-v1 --output labs/113-unified-multimodal/results/my-data-check
+~~~
+
+它核像素重建、划分关系、四任务评分、缺失/拒绝和归约，不训练模型。已有报告可直接阅读，不必每次打开教程都重复执行。看到oracle全部正确时，先确认它使用了已知标签和绘图规则；这证明评分控制能够通过，不证明网络学到了任务。
+
+## 3 先固定比较，再启动B训练
+
+B是两层、64维、4头的小Transformer。shared只有一份84759参数的核心；separate有四份、总339036参数，每次请求使用其中一份。比较的是每任务结构相同，不是总参数相同。
+
+full保留图像输入；brightness_blind从前景像素计算统一缩放，去掉明暗区别。问答、重建和编辑目标仍要求区分原来的亮度。G没有源图，因此生成条件没有被这个输入变换删除。两种共享方式、两种表示、三个seed，共12个作业。
+
+~~~powershell
+.venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/b_job_plan_v1.py --output labs/113-unified-multimodal/results/my-b-plan
+~~~
+
+这条只写计划。完整作业各2000次更新，任务按Q/R/G/E轮流，每次global batch8、默认microbatch2。每任务得到500次更新、4000次样本呈现；有放回抽样不等完整epoch。下面以shared/full/seed11为例，执行后才会开始实际训练：
+
+~~~powershell
+.venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py train --sharing shared --representation full --seed 11 --updates 2000 --micro-batch 2 --output labs/113-unified-multimodal/results/my-b-shared-full11
+~~~
+
+先估计一小段实际更新和图像采样的耗时，再决定完整作业的运行安排。训练loss变小不能替代分任务评价。Q用11类答案交叉熵，R/G/E用图像噪声预测；这几项数值单位不同。
+
+检查点同时记录参数、AdamW、下一更新号、随机状态、数据/源码/配置身份。恢复只允许同环境、设备和microbatch等profile。改变微批或表示应建立新实验分支；缺少SHA、SHA不符或身份不同的文件不能当成功恢复点。
+
+## 4 用全部验证点选择，再打开测试集
+
+每个完整作业每200步保存一次，200到2000共有十个验证点。对每个点运行默认32步、完整672条validation请求，保留Q/R/G/E各自分母：
+
+~~~powershell
+foreach ($unifiedStep in (1..10 | ForEach-Object { $_ * 200 })) {
+  $unifiedCheckpoint = 'labs/113-unified-multimodal/results/my-b-shared-full11/step-{0:D6}.pt' -f $unifiedStep
+  $unifiedValidation = 'labs/113-unified-multimodal/results/my-b-val{0}' -f $unifiedStep
+  .venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py sample --checkpoint $unifiedCheckpoint --split validation --output $unifiedValidation
+  if ($LASTEXITCODE -ne 0) { throw '验证调用失败，先保留并检查该目录' }
+}
+$unifiedValidationDirs = (1..10 | ForEach-Object { 'labs/113-unified-multimodal/results/my-b-val{0}' -f ($_ * 200) })
+.venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/b_select_complete_v1.py --runs $unifiedValidationDirs --output labs/113-unified-multimodal/results/my-b-selection
+~~~
+
+正式入口是b_select_complete_v1.py。它先要求96个R全部有格式有效、可评分输出，再依次比较最弱Q/G/E成功率、三者均值、R误差和较早步数。只交少量重建得到较低条件MSE，不应获得优势。调用者必须按计划给齐十个验证目录，不能临时只挑好点。
+
+选择冻结后，才使用测试集：
+
+~~~powershell
+$unifiedSelected = (Get-Content -LiteralPath 'labs/113-unified-multimodal/results/my-b-selection/selection.json' -Encoding UTF8 | ConvertFrom-Json).chosen.checkpoint
+.venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py sample --checkpoint $unifiedSelected --split test --output labs/113-unified-multimodal/results/my-b-test
+.venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py sample --checkpoint $unifiedSelected --split test --condition-mode no_image --output labs/113-unified-multimodal/results/my-b-no-image
+~~~
+
+no_image与no_text是选点后使用同一个检查点的条件对照，不再次用于挑检查点。失败与缺失都保留；少请求、两步采样的有限检查不能覆盖完整32步结果。12作业合计120个验证点，训练时间之外还要计算这些采样和评分的预算。
+
+## 5 评价实际图片与它后面的回答
+
+Q检查枚举答案；R同时看覆盖与像素误差；G检查合法条件集合，不要求恰好等于唯一参考图；E既要把亮度改对，也要让原前景之外的RGB最大变化不超过2。改变评价阈值，应产生新的协议版本。
+
+以下mixed命令先生成两张图，再对实际生成像素问颜色、亮度、位置和花纹：
+
+~~~powershell
+.venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py mixed --checkpoint $unifiedSelected --output labs/113-unified-multimodal/results/my-b-mixed
+~~~
+
+读mixed.json时先看图像slot和文字ref是否对应，再看像素身份与解析真值。提示要求红色、实际画成蓝色时，视觉问答真值应来自蓝色图片；若图根本不能被方块检测器解析，就保留真值不可用，不能按提示补答案。
+
+shared模式的G和Q使用同一核心，separate使用各自核心。两者目前都是程序明确安排的G→Q流程，不是模型自主选择图文顺序或沿同一KV交错解码。已保存的两步有限结果没有可解析的方块，不能拿它展示生成质量。
+
+若接入别的模型适配器，单任务输出可交给data_eval_v1.py evaluate评分；必须使用唯一的原请求ID。重复、陌生、跨split的ID会被拒绝，缺失仍进入原计划分母。图片大小、整数范围和非有限值错误不会被自动修正成成功。
+
+## 6 为C生成输入与1446条固定请求
+
+C采用原版Janus-1.3B。Q经过理解视觉路径与语言头，G经过图码生成头与VQ解码器。codec_R只检查VQ编码解码，不经过语言骨干，因此不能叫统一模型的重建或编辑能力。
+
+先用B环境生成计划与输入：
+
+~~~powershell
+.venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/c_plan_eval_v1.py plan --output labs/113-unified-multimodal/results/my-c-plan
+~~~
+
+inputs目录含98张384×384 PNG，由16×16图按24倍最近邻放大；inputs.json绑定放大前后像素与文件SHA。主矩阵包括1152条Q、192条G和96条codec_R，共1440条，另外6条预检来自验证族。
+
+Q有full、no_image、swap_color三条件；换色后真值随实际图片更新，其他属性保持。G对24条件使用4个seed及CFG1/5，种子不依赖worker。计划状态not_started表示还没调用模型，不是“正在后台自动运行”。
+
+G同时保留原生384图与缩到16的模板探针。一个原生瑕疵可能被缩图抹掉，因此几何、原生误差与缩图解析必须分栏。图片也要人工查看，不能把小方块探针叫通用画质裁判。
+
+## 7 固定资产后，才进入C预检
+
+源码固定78aa8ad49dfb6f97470b230e0c4258a3454f65f7，非权重资产固定2cf2f4092e27d56c18860bb21ff910fb54cd77cb。c-release-v1.json给出19个采用源文件、7个非权重文件和权重的身份。约4.18GB权重尚未由本实验取得；代码许可与模型许可分别保留。
+
+决定实际运行C时，再准备独立的Python 3.10环境，并取得固定源码：
+
+~~~powershell
+py -3.10 -m venv .references/c-janus-venv
+.references/c-janus-venv/Scripts/python.exe -m pip install -r labs/113-unified-multimodal/c-environment-candidate-v1.txt
+git clone --no-checkout https://github.com/deepseek-ai/Janus.git .references/c-janus-source
+git -C .references/c-janus-source checkout 78aa8ad49dfb6f97470b230e0c4258a3454f65f7
+~~~
+
+从上方“固定模型资产”来源进入指定修订，按原文件名取得README.md、config.json、preprocessor_config.json、processor_config.json、special_tokens_map.json、tokenizer_config.json、tokenizer.json和model.safetensors，放入.references/c-janus-model。前7个是非权重文件，最后一个才是约4.18GB权重；不要把后续main分支中的模板或预处理文件混进来。模型使用条件见源目录的LICENSE-MODEL，代码许可另看LICENSE-CODE。
+
+依赖清单锁定直接依赖，不是全部传递依赖的环境锁。这是历史候选环境，尚无整模型验证；安装后还要记录完整依赖及实际wheel版本。更完整的输出和归档约定见[实验说明的C环境部分](https://github.com/DocJlm/llm-from-zero/blob/main/labs/113-unified-multimodal/README.md)。
+
+下面假定准备好的目录分别是.references/c-janus-source、.references/c-janus-model和.references/c-janus-venv。正式运行器使用v2，旧v1缺失导入的失败与原报告保留：
+
+~~~powershell
+.references/c-janus-venv/Scripts/python.exe labs/113-unified-multimodal/c_runtime_v2.py audit --source-dir .references/c-janus-source --model-dir .references/c-janus-model --output labs/113-unified-multimodal/results/my-c-audit
+.references/c-janus-venv/Scripts/python.exe labs/113-unified-multimodal/c_runtime_v2.py run --plan labs/113-unified-multimodal/results/my-c-plan --stage preflight --source-dir .references/c-janus-source --model-dir .references/c-janus-model --device cpu --dtype float32 --output labs/113-unified-multimodal/results/my-c-preflight
+.venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/c_plan_eval_v1.py evaluate --plan labs/113-unified-multimodal/results/my-c-plan --stage preflight --runs labs/113-unified-multimodal/results/my-c-preflight --output labs/113-unified-multimodal/results/my-c-preflight-metrics
+~~~
+
+按顺序逐条执行并检查返回状态；audit失败时先处理资产或环境，不继续主实验。运行器只读本地资产，不自动下载另一个模型。它检查缺失/多余加载键，明确使用eager注意力与device/dtype，保持原do_normalize=false配置。完整加载之后仍需检查文字、图像、原始浮点和请求记录，才按固定main清单运行。
+
+每条请求单独记录失败；OOM会停止该worker，剩余请求保持未执行。重试使用新目录与明确job-id，汇总时每个ID只能有一条选定记录，旧尝试仍保存。当前只实现按请求重跑，没有图码中途KV恢复。替代模型对象的运行器检查不等真实Janus已经跑通。
+
+
+继续阅读：[混元图像家族](/zh-cn/models/hunyuan-image)、[HunyuanDiT带读](/zh-cn/papers/hunyuan-dit)、[Image 3.0带读](/zh-cn/papers/hunyuan-image30)与[改一格，留住其他格](/zh-cn/labs/preserve-edits)。先备概念见[潜空间生成](/zh-cn/course/16-multimodal/latent-image-generation)、[Diffusion Transformer](/zh-cn/course/16-multimodal/diffusion-transformer)、[flow matching](/zh-cn/course/16-multimodal/flow-matching)与[统一多模态](/zh-cn/course/16-multimodal/unified-multimodal)。
+
+## 8 选择设备时，保持同一份实验合同
+
+| 运行方式 | 可以怎样分工 | 不能据此宣称什么 |
+| --- | --- | --- |
+| CPU | 数据、评分、机制与小模型；明确选择是否执行完整训练 | 有限检查通过不等完整训练质量 |
+| 单GPU | 显式选设备/精度，先做预检与实际测量 | 不能从权重文件大小推出峰值显存 |
+| 多GPU独立作业 | B不同训练job或C固定请求分片，各卡完整模型 | 复制不会减少单卡驻留权重 |
+| 同一B作业数据并行 | 保持global batch8、任务循环、分母与随机流 | 当前B CLI没有现成DDP执行入口 |
+| 模型切分或offload | 选定模型支持后另作实现与验证 | 几张卡的容量不能未经适配直接相加 |
+
+C的rank/world-size按固定请求序号分给独立worker，各worker写新目录，种子不含rank。B的sample仍是整split入口，不能把C已有分片参数套过去。两类任务的状态和恢复单位也不同。
+
+float32参数、完整梯度、Adam两份矩同时驻留时可按16P估算，但分任务更新可能让部分梯度为None，所以它不是每一步固定下界，也不是峰值。激活、缓存、临时量和分配器还需另计。资源文件的原措辞已用D_MEMORY_CLARIFICATION_V1.md明确修正，读者应一起阅读。
+
+当前C记录逐请求时间和CUDA峰值字段，CPU RSS为空；设计中的加载、编码、骨干和解码分阶段测量，还需在实际运行时加测。没有测量的字段留空，不拿理论账本制造吞吐曲线。
+
+保存完整计划、输入/源码/资产SHA、配置、检查点或图码状态、随机状态和失败位置，才能解释下一次差异。继续回到[课程中的四条路线与六道题](/zh-cn/course/16-multimodal/unified-multimodal)，把程序发生的具体问题对应到表示、监督、采样或评价这一层。

@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（Seed视觉三正式页与原创附件）**：2026-10-27，Goal active，父98b4ce5d。models/seed-vision、papers/seed-vl与bagel已集成，32节18答案、两交互、Lab113独立包。正式389正文+7导航（180课程/57模型/81原文/70实验/1资源）。新增论文/Datawhale信用0，继承已读两报告114页及13采用文件。详reading/seed-vision-formal-v1.md与seed-vision-formal-acceptance-v1.json。
+
+> **实际检查**：453测试、5严格公式/10本地链接；Python648预算、4掩码784格、48时间表1908点，浏览器48预算/全部掩码与时间表一致。24明暗/屏宽22px布局、18答案、3搜索/收藏/进度、复制下载与4锚点通过；85截图实际看17。最终12成员包42818B，bac05aa7…eeee5，四份文件与HTTP同SHA且独立解压运行通过；设计澄清同种子内配对，结果同字节。636源记录/105旧数学Lab/252旧Lab113文件保持，README仅追加。
+
+> **未关闭与下一步**：一次hydration不一致警告原因未知；7路由、完整reader、9次追加加载及新浏览器3页未复现，不能写已修复；与既有大chunk一起留全书发布门。三次构建通过，最终ZIP仅静态刷新再下载核验。按seed-vision-formal-v1/adoption-next.md接Seedream/SeedEdit，其余Seed/家族17方向/Datawhale继续；两次seedvision与4225预览已关。0模型训练/GPU/权重/安装/云费/新代理/试听，持续私有备份，未公开/complete。
+
+
 > **最新续作定位（Seed视觉采用源码已核）**：2026-10-27，Goal active，父30e9713f。BAGEL固定2026-05-04提交13文件已全读：12普通文件5228行、Notebook35cell/268行，无保存输出；26观察，论文/Datawhale新增0信用（继承两报告114页）。采用机制来源已够，直接接正式家族专题/两篇带读与原创附件，详reading/seed-vision-code-v1.md、seed-vision-code-acceptance-v1.json。正式386正文+7导航保持。
 
 > **实际检查**：9组CPU核查、18个原AST定义执行；324掩码配置与builder/packer、49次积分、shift1/3的30/41次CFG、7引导组合及文本预算通过。首轮round半偶舍入的本项目错误预期已改并保留日志。神经模型forward/训练/optimizer/GPU/分布式/上游checkpoint均0；不能写0上游代码执行。273旧视觉源、349数学源、14正式文件、105个Lab63/64文件及Lab113 README摘要保持。

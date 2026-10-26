@@ -10888,6 +10888,60 @@
     "link": "/zh-cn/papers/seed-2x-evidence"
   },
   {
+    "id": "model-seed-vision",
+    "title": "Seed视觉路线：先看清证据，再理解与生成",
+    "description": "从小字、短事件和图像编辑出发，理解Seed1.5-VL的视觉预算与BAGEL的双路表征、交错训练和计算口径。",
+    "kind": "model",
+    "part": "Seed与多模态",
+    "order": 173,
+    "family": "Seed",
+    "versions": [
+      "Seed1.5-VL",
+      "BAGEL"
+    ],
+    "sourceChecked": "2026-10-27T00:00:00.000Z",
+    "code": "labs/113-unified-multimodal/seed-vision-v1",
+    "prerequisites": [
+      {
+        "id": "course-image-resolution-and-documents",
+        "title": "小字、表格与多图为什么更难",
+        "link": "/zh-cn/course/16-multimodal/image-resolution-and-documents"
+      }
+    ],
+    "related": [
+      "paper-seed-vl",
+      "paper-bagel",
+      "course-unified-multimodal",
+      "course-video-time-evidence",
+      "lab-unified-multimodal"
+    ],
+    "sources": [
+      {
+        "title": "Seed1.5-VL Technical Report",
+        "url": "https://arxiv.org/abs/2505.07062v1",
+        "version": "固定v1，77页全文；图中微小收据等字段的逐字核验范围另记研究台账"
+      },
+      {
+        "title": "Emerging Properties in Unified Multimodal Pretraining",
+        "url": "https://arxiv.org/abs/2505.14683v3",
+        "version": "BAGEL v3，2025-07-27，37页全文"
+      },
+      {
+        "title": "BAGEL固定公开源码",
+        "url": "https://github.com/ByteDance-Seed/Bagel/tree/a2fa77dd8caeefc41e6607ae0ec17408d3f4ee9f",
+        "version": "2026-05-04提交，13个采用文件全读；轻量函数核查与完整模型执行分开"
+      },
+      {
+        "title": "BAGEL固定模型卡与配置",
+        "url": "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/tree/5019f57d168e5816e8f3f701b17cc816bb7cf24b",
+        "version": "固定模型卡和非权重配置；结构配置与运行时覆盖分别核对"
+      }
+    ],
+    "slug": "models/seed-vision",
+    "link": "/zh-cn/models/seed-vision",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/113-unified-multimodal/seed-vision-v1"
+  },
+  {
     "id": "course-files-paths-terminal",
     "title": "文件、路径与终端：让电脑找到你的东西",
     "description": "从建立一个学习文件夹开始，区分文件名、路径与当前目录，学会在 Windows、macOS 或 Linux 终端中查看和进入文件夹。",
@@ -11654,6 +11708,113 @@
     "slug": "papers/seed-prover-15",
     "link": "/zh-cn/papers/seed-prover-15",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/63-answer-verifiers/proof-search-v1"
+  },
+  {
+    "id": "paper-seed-vl",
+    "title": "Seed1.5-VL带读：小字、短事件与视觉证据的预算",
+    "description": "沿原生分辨率、池化、视频预算、长尾数据与混合强化学习读报告，再核历史基准和正确答案背后的错误过程。",
+    "kind": "paper",
+    "part": "Seed与多模态",
+    "order": 216,
+    "originalTitle": "Seed1.5-VL Technical Report",
+    "originalUrl": "https://arxiv.org/abs/2505.07062v1",
+    "sourceChecked": "2026-10-27T00:00:00.000Z",
+    "code": "labs/113-unified-multimodal/seed-vision-v1",
+    "prerequisites": [
+      {
+        "id": "course-image-resolution-and-documents",
+        "title": "小字、表格与多图为什么更难",
+        "link": "/zh-cn/course/16-multimodal/image-resolution-and-documents"
+      }
+    ],
+    "related": [
+      "model-seed-vision",
+      "paper-bagel",
+      "course-video-time-evidence",
+      "course-visual-evidence-evaluation",
+      "course-checking-model-judges",
+      "lab-unified-multimodal"
+    ],
+    "sources": [
+      {
+        "title": "Seed1.5-VL固定报告",
+        "url": "https://arxiv.org/abs/2505.07062v1",
+        "version": "v1全文77页；arXiv提交2025-05-11，PDF印June13分别记录"
+      },
+      {
+        "title": "官方技术报告发布文",
+        "url": "https://seed.bytedance.com/en/blog/first-release-of-seed-vlm-tech-report-comprehensive-solutions-for-image-video-gui-and-game",
+        "version": "文章标2025-05-13；文字阅读不等于观看全部嵌入媒体"
+      },
+      {
+        "title": "Seed1.5-VL公开仓库",
+        "url": "https://github.com/ByteDance-Seed/Seed1.5-VL/tree/f952f84bcd8f720f7e75559b4262578217c48489",
+        "version": "README与许可已读；主要为API cookbook，不能据此声称完整训练权重与代码开放"
+      }
+    ],
+    "slug": "papers/seed-vl",
+    "link": "/zh-cn/papers/seed-vl",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/113-unified-multimodal/seed-vision-v1"
+  },
+  {
+    "id": "paper-bagel",
+    "title": "BAGEL带读：两条视觉路径怎样一起理解、生成与编辑",
+    "description": "从改一件衣服的颜色出发，推导双路表示、MoT、连续流目标与两种注意力协议，再核数据阶段、CFG预算和历史比较。",
+    "kind": "paper",
+    "part": "Seed与多模态",
+    "order": 217,
+    "originalTitle": "Emerging Properties in Unified Multimodal Pretraining",
+    "originalUrl": "https://arxiv.org/abs/2505.14683v3",
+    "sourceChecked": "2026-10-27T00:00:00.000Z",
+    "code": "labs/113-unified-multimodal/seed-vision-v1",
+    "prerequisites": [
+      {
+        "id": "course-unified-multimodal",
+        "title": "理解和生成，究竟共享了什么",
+        "link": "/zh-cn/course/16-multimodal/unified-multimodal"
+      },
+      {
+        "id": "course-flow-matching",
+        "title": "从噪声走向数据，速度该怎样学习",
+        "link": "/zh-cn/course/16-multimodal/flow-matching"
+      }
+    ],
+    "related": [
+      "model-seed-vision",
+      "paper-seed-vl",
+      "course-checking-model-judges",
+      "lab-unified-multimodal"
+    ],
+    "sources": [
+      {
+        "title": "BAGEL报告",
+        "url": "https://arxiv.org/abs/2505.14683v3",
+        "version": "v3，2025-07-27，37页全部文字、17图和14表纳入阅读；静态分镜不当实际视频播放"
+      },
+      {
+        "title": "固定双路模型与生成循环",
+        "url": "https://github.com/ByteDance-Seed/Bagel/blob/a2fa77dd8caeefc41e6607ae0ec17408d3f4ee9f/modeling/bagel/bagel.py",
+        "version": "1075行全文；代码提交2026-05-04，与2025论文版本分开"
+      },
+      {
+        "title": "固定MoT投影与Transformer层",
+        "url": "https://github.com/ByteDance-Seed/Bagel/blob/a2fa77dd8caeefc41e6607ae0ec17408d3f4ee9f/modeling/bagel/qwen2_navit.py",
+        "version": "1188行全文；权重分路、共享注意力操作与KV更新范围"
+      },
+      {
+        "title": "固定Notebook与推理构造",
+        "url": "https://github.com/ByteDance-Seed/Bagel/blob/a2fa77dd8caeefc41e6607ae0ec17408d3f4ee9f/inference.ipynb",
+        "version": "35cell教学文字与代码全文，保存输出0；未执行整模型"
+      },
+      {
+        "title": "固定模型卡与配置",
+        "url": "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT/tree/5019f57d168e5816e8f3f701b17cc816bb7cf24b",
+        "version": "模型卡与四配置全文；没有把未下载权重当实际运行"
+      }
+    ],
+    "slug": "papers/bagel",
+    "link": "/zh-cn/papers/bagel",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/113-unified-multimodal/seed-vision-v1"
   },
   {
     "id": "course-tables-vectors-matrices-tensors",

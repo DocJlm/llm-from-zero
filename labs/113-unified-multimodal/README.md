@@ -160,3 +160,8 @@ Get-ChildItem -LiteralPath 'labs/113-unified-multimodal/results/my-c-preflight' 
 ~~~
 
 当前计时与CUDA峰值字段覆盖每条请求，CPU RSS为null。C设计中的加载、视觉编码、语言解码、VQ各阶段测量是实际运行时进一步加测的项目，当前CLI没有提供分阶段实测。未运行的硬件数据保持空缺。
+
+
+## Seed视觉的独立增量附件
+
+[seed-vision-v1](seed-vision-v1/README.md)新增标准库预算、事件时刻、两种mask与时间表实验，配完整CPU→小模型→公开BAGEL→多GPU设计。它不改变上文Q/R/G/E、B4次有限optimizer更新与C1446请求未运行的记录。正式说明见[Seed视觉路线](../../docs/zh-cn/models/seed-vision.md)、[SeedVL带读](../../docs/zh-cn/papers/seed-vl.md)与[BAGEL带读](../../docs/zh-cn/papers/bagel.md)。

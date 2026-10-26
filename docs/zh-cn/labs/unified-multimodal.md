@@ -213,3 +213,23 @@ float32参数、完整梯度、Adam两份矩同时驻留时可按16P估算，但
 当前C记录逐请求时间和CUDA峰值字段，CPU RSS为空；设计中的加载、编码、骨干和解码分阶段测量，还需在实际运行时加测。没有测量的字段留空，不拿理论账本制造吞吐曲线。
 
 保存完整计划、输入/源码/资产SHA、配置、检查点或图码状态、随机状态和失败位置，才能解释下一次差异。继续回到[课程中的四条路线与六道题](/zh-cn/course/16-multimodal/unified-multimodal)，把程序发生的具体问题对应到表示、监督、采样或评价这一层。
+
+
+<div id="seed-vision-companion"></div>
+
+## Seed视觉增量：帧预算、掩码与生成时间表
+
+这份独立附件接[Seed视觉路线](/zh-cn/models/seed-vision)、[Seed1.5-VL带读](/zh-cn/papers/seed-vl)与[BAGEL带读](/zh-cn/papers/bagel)。先在网页操作帧预算/短事件和14位置可见关系，再下载[Seed视觉原创伴随包](/labs/seed-vision/seed-vision-v1.zip)，解压并在包目录运行：
+
+```powershell
+python -B run.py --out outputs/my-run
+python -B verify_saved.py outputs/my-run
+```
+
+只需标准库。程序保存648组预算配置、4张掩码/784格、48组时间表/1908个时间点，并用独立枚举、图示矩阵和精确分数复核。输出目录必须新建；随包记录可用`python -B verify_saved.py reference-run`复核。修改结果后仅重算SHA也不应被接受。
+
+其中81920预算和六档帧表示来自SeedVL报告；4-token开销、80毫秒事件、采样相位与从头截取是明确的教学假设。BAGEL时间表用有理数判断CFG边界，50点例与所读固定源码有限检查一致，其他浮点临界点不作逐位复现承诺。程序没有调用模型，这些计数不能写成模型正确率。
+
+包内DESIGN.md给出三种后续研究：18个可控短视频训练作业（两种空间表示×三个采样率×三个seed）；264请求的可选BAGEL Q/G/E适配；同一全局分母下的2/4 GPU归约及完整状态恢复。它们目前是设计，没有新的训练曲线、公开模型质量或GPU成本。已有Lab113四任务与1446请求计划保持原状态。
+
+固定BAGEL代码提交来自2026-05-04，论文是2025年版本；配置覆盖、预处理入口、CFG分支与检查点缺失状态要分别记录。附件是原创程序，不捆绑上游源码、PDF、权重或数据；来源和逐文件许可边界在SOURCES.md说明。

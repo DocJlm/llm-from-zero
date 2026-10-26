@@ -1,0 +1,22 @@
+### Result
+{"passed":true,"matrices":4,"cells":784,"selected_edges":24,"rows":[{"id":"image/True","cells":196,"selected_edges":6},{"id":"image/False","cells":196,"selected_edges":6},{"id":"video/True","cells":196,"selected_edges":6},{"id":"video/False","cells":196,"selected_edges":6}],"reset":true}
+### Ran Playwright code
+```js
+await (async page => {
+ const cases=[{"id":"image/True","mode":"image","same_document":true,"result":[[1,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,0,0,0,0,0,0,0,0,0],[1,1,1,0,0,1,1,0,0,0,0,0,0,0],[1,1,1,0,0,1,1,0,0,0,0,0,0,0],[1,1,1,0,0,1,1,1,1,0,0,0,0,0],[1,1,1,0,0,1,1,1,1,0,0,0,0,0],[1,1,1,0,0,1,1,1,1,1,0,0,0,0],[1,1,1,0,0,1,1,1,1,1,1,0,0,0],[1,1,1,0,0,1,1,1,1,1,1,1,0,0],[1,1,1,0,0,1,1,1,1,1,1,1,1,1],[1,1,1,0,0,1,1,1,1,1,1,1,1,1]]},{"id":"image/False","mode":"image","same_document":false,"result":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0]]},{"id":"video/True","mode":"video","same_document":true,"result":[[1,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,1]]},{"id":"video/False","mode":"video","same_document":false,"result":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0]]}],assert=(v,m)=>{if(!v)throw Error(m)},rows=[];
+ await page.goto('http://127.0.0.1:4225/llm-from-zero/zh-cn/papers/bagel');await page.locator('[data-bagel-mechanism]').waitFor();
+ for(const row of cases){await page.locator('[data-bagel-mode]').selectOption(row.mode);await page.locator('[data-bagel-document]').setChecked(row.same_document);
+  const cells=await page.locator('[data-mask-q]').evaluateAll(xs=>xs.map(x=>({q:Number(x.dataset.maskQ),k:Number(x.dataset.maskK),allowed:Number(x.dataset.maskAllowed)})));assert(cells.length===196,'cell count');
+  for(const c of cells)assert(c.allowed===row.result[c.q][c.k],row.id+' matrix');
+  for(const [q,k] of [[12,4],[3,5],[3,4],[9,3],[5,6],[0,13]]){await page.locator('[data-bagel-query]').selectOption(String(q));await page.locator('[data-bagel-key]').selectOption(String(k));
+   const text=await page.locator('[data-bagel-edge]').innerText();assert(text===`${q} → ${k}：${row.result[q][k]?'允许':'禁止'}`,row.id+' selected edge');assert((await page.locator('[data-bagel-reason]').innerText()).length>12,'reason');
+   const selected=page.locator(`rect.selected[data-mask-q="${q}"][data-mask-k="${k}"]`);assert(await selected.count()===1,'selected highlight')}
+  rows.push({id:row.id,cells:cells.length,selected_edges:6});
+ }
+ await page.locator('[data-bagel-reset]').click();assert(await page.locator('[data-bagel-document]').isChecked(),'reset sample');assert(await page.locator('[data-bagel-mode]').inputValue()==='image','reset mode');
+ return {passed:true,matrices:4,cells:784,selected_edges:24,rows,reset:true};
+})(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4225/llm-from-zero/zh-cn/papers/bagel
+- Page Title: BAGEL带读：两条视觉路径怎样一起理解、生成与编辑 | 零基础入门大模型
