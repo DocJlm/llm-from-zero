@@ -518,3 +518,6 @@ status = "correct" if error <= threshold else "incorrect"
 最后，规则、阈值和候选数应在评测前确定。保留未用来调规则的题组，检查划分重叠和污染，记录错选案例，才有条件讨论泛化。Lab63的36个公开手写诊断例用来检验程序合同，没有承担这一套真实模型比较。
 
 </details>
+
+
+若要进一步检查每一步推导如何支持原目标，可接着读[Seed形式数学路线](/zh-cn/models/seed-formal-math)，并操作[证明依赖与缓存检查](/zh-cn/papers/seed-prover-15#proof-dependencies)。Lab63的新独立伴随包保留数值检查器，在另一组有限规则中区分证明、反模型和unknown。

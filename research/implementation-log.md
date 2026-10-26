@@ -4941,3 +4941,10 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 - **最新续作定位（Seed形式数学三候选与独立实验）**：2026-10-26，Goal active，父10d52aad。模型路线与1.0/1.5两带读候选共34节18答案、5公式9本地互链；Lab63/proof-search-v1已实现有限证明/反模型/缓存/根预算与保存续作。正式383正文+7导航保持，无新增论文或Datawhale信用。详reading/seed-prover-companion-v1.md与seed-prover-companion-acceptance-v1.json。
 - **实际检查**：1024不同构世界640/128/256，2048目标×256赋值参照；默认512测试目标×4策略全核通过，4收紧预算8192结果；12测试含5376小域对照。项目外全跑及3项后故障续作各6文件同字节。正式包package-v2/proof-search-v1.zip为37成员533350字节，首包缺独立许可已被替代；459旧文件/349源摘要保持，0Lean/神经/训练。
 - **直接下一与边界**：按seed-prover-companion-v1/adoption-next.md做证明依赖与根预算两交互、三页正式集成/下载/站点局部验收；候选目前不计正式，异步并发/Lean/GPU训练仍为完整设计。继续其余Seed/全家族17方向/Datawhale与终验，0安装/权重/GPU/云费/新代理/试听/预览，持续私有备份，未complete。
+
+
+## 2026-10-26：Seed形式数学正式页面与证据/预算交互
+
+- **最新续作定位（Seed形式数学三正式页）**：2026-10-26，Goal active，父5aa95f35。models/seed-formal-math与papers/seed-prover、seed-prover-15、两原创交互及Lab63独立包下载完成本地局部验收。正式386正文+7导航（180课程/56模型/79原文/70实验/1资源），不新增阅读信用。详reading/seed-prover-formal-v1.md与seed-prover-formal-acceptance-v1.json。
+- **实际检查**：448测试、5严格公式/13本地链接；7证据26状态、48预算412前缀与Python参照及浏览器一致。24明暗/屏宽22px布局、18答案、3搜索/收藏/进度、复制下载与4真实锚点跳转通过；97截图实际看26。假值标签、字号与异步组件锚点已修，3次构建/失败证据保留；37成员包533350B与HTTP/浏览器同SHA，105旧Lab文件/349源摘要保持。
+- **直接下一与边界**：按seed-prover-formal-v1/adoption-next.md进入Seed1.5-VL/BAGEL；1617有界对账已做，BAGEL仍摘要/入口范围，不重做整章。其余Seed/家族17方向/Datawhale与全书终验继续。大chunk留性能门，proofformal浏览器与4224预览已关；0Lean/模型/训练/权重/安装/GPU/云费/新代理/试听。持续私有备份，未公开/complete。
