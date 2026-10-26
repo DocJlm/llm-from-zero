@@ -1,0 +1,4 @@
+[
+ {"id":"fsdp-helper-full","source":"train/fsdp_utils.py","lines":[1,269],"status":"full_source_read","observation":"全文已读。HYBRID_SHARD mesh明确replicate/shard两轴，不是训练参数help所称tensor parallelism。保存EMA/model全state、按shard优化器、scheduler与data_status；恢复步数从目录数+1推得。所读保存/恢复路径没有Python/NumPy/Torch RNG、worker预取/packing buffer或未更新梯度，因此不宣称逐位续训等价。固定sin-cos表加载前pop重建且strict=false，需要看missing/unexpected日志。最终checkpoint目录若标total_steps，恢复会再+1；累积中保存还需更新边界门。只读代码，未运行FSDP/分布式或checkpoint。"},
+ {"id":"interleaved-source-builder-full","source":"data/interleave_datasets/interleave_t2i_dataset.py","lines":[1,212],"status":"full_source_read","observation":"全文已读。_add_image按noised目标、cleanVAE、ViT顺序建立三视图计划；loss目标enable_cfg0，条件可drop，与你不能读自己的目标相对应。_add_video一组首尾split标志、除最后帧都含frame_delta，共享split内时间；单帧组没有frame_delta，交给packer会标noise，不能笼统说所有视频图都full。该基类未调用split_integer_exp_decay来证明论文随机组采样完整公开。Parquet迭代保存行组/行游标、坏行异常跳过并重复数据；这不是完整RNG/预取buffer恢复保证。"}
+]

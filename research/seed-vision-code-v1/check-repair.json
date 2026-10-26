@@ -1,0 +1,8 @@
+{
+  "first_attempt": "source-checks-v1.status.json",
+  "exit_code": 1,
+  "cause": "The new checker incorrectly expected round(1000/16) to round the half upward. Python round(62.5) uses ties-to-even and gives62, so the original resize output is992 rather than1008.",
+  "repair": "Retained the1000-cap case with correct992 expectation and added a separate1001-cap constructed case that rounds to1008. Original pinned source files and failure log were not changed.",
+  "successful_attempt": "source-checks-v2.status.json",
+  "limit": "These arbitrary caps illustrate stride rounding; actual public presets1024/16 and980/14 are aligned. No image pixels or pretrained model were evaluated."
+}

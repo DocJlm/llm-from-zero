@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（Seed视觉采用源码已核）**：2026-10-27，Goal active，父30e9713f。BAGEL固定2026-05-04提交13文件已全读：12普通文件5228行、Notebook35cell/268行，无保存输出；26观察，论文/Datawhale新增0信用（继承两报告114页）。采用机制来源已够，直接接正式家族专题/两篇带读与原创附件，详reading/seed-vision-code-v1.md、seed-vision-code-acceptance-v1.json。正式386正文+7导航保持。
+
+> **实际检查**：9组CPU核查、18个原AST定义执行；324掩码配置与builder/packer、49次积分、shift1/3的30/41次CFG、7引导组合及文本预算通过。首轮round半偶舍入的本项目错误预期已改并保留日志。神经模型forward/训练/optimizer/GPU/分布式/上游checkpoint均0；不能写0上游代码执行。273旧视觉源、349数学源、14正式文件、105个Lab63/64文件及Lab113 README摘要保持。
+
+> **直接下一与边界**：按seed-vision-code-v1/adoption-next.md正式写作，复用1617/Lab113而不重做旧实验。报告2025与代码2026版本分开；config覆盖、图像双resize、CFG/恢复限制已核，SigLIP初始化来源仍未知。根Apache与modeling_utils文件CC BY-NC声明分别记录，上游源码不入发布包。0权重/安装/云费/新代理/试听/预览；其余Seed/家族17方向/Datawhale和全书性能/公开终验继续，私有备份，未complete。
+
+
 > **最新续作定位（Seed视觉两报告读齐）**：2026-10-26，Goal active，父ae74154e。本批补SeedVL33–66及BAGEL37页共71页；两报告累计114页全文、63原页（本批43）。90观察、2篇报告全文完成、9份文字/JSON全文与1重复许可映射；0Datawhale新增。正式386正文+7导航、docs/labs保持。详reading/seed-vision-reports-v1.md与seed-vision-reports-acceptance-v1.json。
 
 > **实际检查**：13组原创CPU有限核查与2原创图查看通过；质数题唯一775×33=25575。数方块按手工转录两算法均17，分项6/6/3/2不同于模型10/4/2/1，保留与失败图注的差异；首次错误断言及修复日志保留。BAGEL两14槽mask按图392格一致，未冒充生产实现。273视觉源/派生、349旧数学源、14正式文件、105个Lab63/64文件及Lab113 README摘要保持。

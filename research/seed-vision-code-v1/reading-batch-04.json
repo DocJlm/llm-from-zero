@@ -1,0 +1,6 @@
+[
+ {"id":"fixed-revision-not-paper-date","source":"prior:code/bagel/head.json","status":"identity_reconfirmed","observation":"既有固定commit a2fa77dd8caeefc41e6607ae0ec17408d3f4ee9f的commit.committer.date为2026-05-04T17:01:02Z。报告v3为2025年7月，文件头修改日期2025-05-20不代表最后代码提交日期；本批函数行为不能倒推成2025论文实验时同样的实现或缺陷。未新增该metadata全文阅读信用。"},
+ {"id":"mask-and-plan-executed","source":"data/data_utils.py","status":"finite_execution_follow_up","observation":"CPU运行原AST定义：论文两14槽图、258单样本合法模式组合、64双样本+pad组合均与独立参照一致；分别392图格、4893与11973组合格。真实builder/packer在小型变换/分词替身下确认noised/clean/ViT顺序、CE移位、MSE位置、clean -inf和视频1/2/3帧分组。没有运行FlexAttention编译GPU内核、数据加载器或模型。"},
+ {"id":"inference-arithmetic-executed","source":"modeling/bagel/bagel.py","status":"finite_execution_follow_up","observation":"实际generate_image定义在恒定解析速度替身下执行：50时间点49更新，shift1/3、区间(.4,1]分别30/41次引导；终点最大误差9.54e-7。实际_forward_flow以人工给定三路速度确认text=1/img=2计算图分支但最终不用；7组引导/重归一组合吻合独立公式。原generate_text以人工logits确认BOS计入max_length与EOS不追加。18个原定义被执行，神经模型forward0；不能继续笼统写0上游代码执行。"},
+ {"id":"resize-check-assumption-repaired","source":"data/transforms.py","status":"finite_execution_follow_up","observation":"原resize类以像素resize spy验证尺寸逻辑，1024平方/262144像素预算实际给256平方，宽1000×100例给1024×96。首次本项目断言错把round(62.5)当向上，原代码实为ties-to-even得到992；保留失败日志，修为992并另加1001上限→1008构造例。未改源文件、未进行真实像素重采样，公开1024/16、980/14 preset本身整除。"}
+]

@@ -1,0 +1,597 @@
+{
+  "status": "passed",
+  "groups": 9,
+  "results": [
+    {
+      "name": "paper_diagrams_against_actual_mask_functions",
+      "status": "passed",
+      "evidence": {
+        "diagrams": 2,
+        "cells_each_implementation": 392
+      },
+      "scope": "Pinned dense function and sparse predicate evaluated on CPU; no FlexAttention GPU kernel or full Transformer run."
+    },
+    {
+      "name": "legal_mask_space_and_packed_document_isolation",
+      "status": "passed",
+      "evidence": {
+        "single_document_cases": 258,
+        "single_document_cells": 4893,
+        "two_document_plus_pad_cases": 64,
+        "packed_cells": 11973
+      },
+      "scope": "Finite legal positive split lengths and matching mode lists. Tests predicate semantics and separate padding document, not compiled kernels, malformed input rejection, or all possible lengths."
+    },
+    {
+      "name": "real_plan_builder_and_packer",
+      "status": "passed",
+      "evidence": {
+        "image_split_lens": [
+          3,
+          4,
+          4,
+          4,
+          3
+        ],
+        "image_modes": [
+          "causal",
+          "noise",
+          "full",
+          "full",
+          "causal"
+        ],
+        "CE_labels": [
+          11,
+          101
+        ],
+        "CE_indexes": [
+          15,
+          16
+        ],
+        "MSE_indexes": [
+          4,
+          5
+        ],
+        "video_groups": [
+          {
+            "frames": 1,
+            "mode": "noise",
+            "split_length": 4,
+            "shared_raw_time": true
+          },
+          {
+            "frames": 2,
+            "mode": "full",
+            "split_length": 8,
+            "shared_raw_time": true
+          },
+          {
+            "frames": 3,
+            "mode": "full",
+            "split_length": 12,
+            "shared_raw_time": true
+          }
+        ],
+        "real_and_pad_lengths": [
+          18,
+          46
+        ]
+      },
+      "scope": "Original builder/packing methods, synthetic transformed tensors and one-token tokenizer. No dataset files, VAE, image preprocessing pixels, worker iteration or training. Single-frame group has no frame_delta and gets noise mode in this version."
+    },
+    {
+      "name": "patch_order_and_position_table_capacity",
+      "status": "passed",
+      "evidence": {
+        "patch_shape": [
+          6,
+          12
+        ],
+        "extrapolate": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "interpolate_bucket_ids": [
+          0,
+          1,
+          2,
+          8,
+          9,
+          10
+        ],
+        "grid64_tokens": 4096,
+        "max_index_with_wrong_side32": 2079
+      },
+      "scope": "Actual small tensor functions; explains need for max_latent_size64 at1024/16. Interpolate is bucket selection here, not continuous interpolation of pixels or embeddings."
+    },
+    {
+      "name": "resize_dimension_policy",
+      "status": "passed",
+      "evidence": {
+        "budget262144_square1024_output": [
+          256,
+          256
+        ],
+        "wide1000x100_output": [
+          1024,
+          96
+        ],
+        "non_stride_aligned_max1000_output": [
+          992,
+          496
+        ],
+        "non_stride_aligned_max1001_output": [
+          1008,
+          496
+        ]
+      },
+      "scope": "Original resize arithmetic with F.resize spy: no resampled pixels. Area ratio shrinks both dimensions, short-side goal may lose to long-side cap, and arbitrary non-stride-aligned cap can round upward. Public preset1024/16 and980/14 are aligned; the last counterexample is constructed."
+    },
+    {
+      "name": "actual_image_integrator_with_analytic_velocity",
+      "status": "passed",
+      "evidence": [
+        {
+          "shift": 1.0,
+          "interval": [
+            0.4,
+            1.0
+          ],
+          "time_points": 50,
+          "Euler_updates": 49,
+          "guided_updates": 30,
+          "max_endpoint_error": 9.5367431640625e-07
+        },
+        {
+          "shift": 3.0,
+          "interval": [
+            0.4,
+            1.0
+          ],
+          "time_points": 50,
+          "Euler_updates": 49,
+          "guided_updates": 41,
+          "max_endpoint_error": 9.5367431640625e-07
+        },
+        {
+          "shift": 1.0,
+          "interval": [
+            0.5,
+            1.0
+          ],
+          "time_points": 5,
+          "Euler_updates": 4,
+          "guided_updates": 2,
+          "max_endpoint_error": 0.0
+        }
+      ],
+      "scope": "Pinned integrator method executed with constant analytic velocity replacing all model inference; no generated image/quality claim, model weights or TaylorSeer. Confirms grid-point count, sign, shifted-time CFG and open lower endpoint."
+    },
+    {
+      "name": "actual_CFG_combination_with_explicit_forward_spies",
+      "status": "passed",
+      "evidence": [
+        {
+          "text_scale": 1,
+          "image_scale": 1,
+          "renorm": "global",
+          "minimum": 0,
+          "forward_spy_calls": [
+            "full"
+          ],
+          "velocity": [
+            [
+              3.0,
+              4.0
+            ],
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        },
+        {
+          "text_scale": 1,
+          "image_scale": 2,
+          "renorm": "global",
+          "minimum": 0,
+          "forward_spy_calls": [
+            "full",
+            "img"
+          ],
+          "velocity": [
+            [
+              3.0,
+              4.0
+            ],
+            [
+              0.0,
+              2.0
+            ]
+          ]
+        },
+        {
+          "text_scale": 4,
+          "image_scale": 1,
+          "renorm": "global",
+          "minimum": 1,
+          "forward_spy_calls": [
+            "full",
+            "text"
+          ],
+          "velocity": [
+            [
+              9.0,
+              13.0
+            ],
+            [
+              0.0,
+              5.0
+            ]
+          ]
+        },
+        {
+          "text_scale": 4,
+          "image_scale": 2,
+          "renorm": "global",
+          "minimum": 1,
+          "forward_spy_calls": [
+            "full",
+            "text",
+            "img"
+          ],
+          "velocity": [
+            [
+              16.0,
+              26.0
+            ],
+            [
+              -1.0,
+              10.0
+            ]
+          ]
+        },
+        {
+          "text_scale": 4,
+          "image_scale": 2,
+          "renorm": "global",
+          "minimum": 0,
+          "forward_spy_calls": [
+            "full",
+            "text",
+            "img"
+          ],
+          "velocity": [
+            [
+              2.6808273792266846,
+              4.356344699859619
+            ],
+            [
+              -0.16755171120166779,
+              1.6755170822143555
+            ]
+          ]
+        },
+        {
+          "text_scale": 4,
+          "image_scale": 2,
+          "renorm": "channel",
+          "minimum": 0,
+          "forward_spy_calls": [
+            "full",
+            "text",
+            "img"
+          ],
+          "velocity": [
+            [
+              2.6204872131347656,
+              4.258291721343994
+            ],
+            [
+              -0.19900745153427124,
+              1.9900745153427124
+            ]
+          ]
+        },
+        {
+          "text_scale": 4,
+          "image_scale": 2,
+          "renorm": "text_channel",
+          "minimum": 0,
+          "forward_spy_calls": [
+            "full",
+            "text",
+            "img"
+          ],
+          "velocity": [
+            [
+              3.6920995712280273,
+              8.221921920776367
+            ],
+            [
+              -1.0,
+              4.0
+            ]
+          ]
+        }
+      ],
+      "scope": "Original _forward_flow arithmetic with supplied artificial velocities, zero embeddings and no neural model. Image-only guidance is computed then unused when text_scale<=1 in this fixed version; global/channel/text_channel have different normalization locations."
+    },
+    {
+      "name": "custom_text_loop_budget_and_stop",
+      "status": "passed",
+      "evidence": [
+        {
+          "max_length": 3,
+          "predictions": [
+            1,
+            1,
+            1
+          ],
+          "returned_tokens_including_BOS": [
+            0,
+            1,
+            1
+          ],
+          "forward_spy_calls": 3
+        },
+        {
+          "max_length": 3,
+          "predictions": [
+            3
+          ],
+          "returned_tokens_including_BOS": [
+            0
+          ],
+          "forward_spy_calls": 1
+        },
+        {
+          "max_length": 1,
+          "predictions": [
+            1
+          ],
+          "returned_tokens_including_BOS": [
+            0
+          ],
+          "forward_spy_calls": 1
+        }
+      ],
+      "scope": "Original loop with artificial logits, no tokenizer or language model; demonstrates BOS-inclusive returned budget and EOS stopping. Not HF generate() or generation_config sampling."
+    },
+    {
+      "name": "training_reduction_and_checkpoint_boundary_counterexamples",
+      "status": "passed",
+      "evidence": {
+        "micro_mean_gradient": -2.0,
+        "whole_window_token_gradient": -3.0,
+        "within_micro_global_rank_mean": 6,
+        "constructed_accum2_saveEvery1_trace": [
+          {
+            "micro": 0,
+            "curr_step": 0,
+            "optimizer_boundary": false,
+            "save_condition": false
+          },
+          {
+            "micro": 1,
+            "curr_step": 0,
+            "optimizer_boundary": true,
+            "save_condition": false
+          },
+          {
+            "micro": 2,
+            "curr_step": 1,
+            "optimizer_boundary": false,
+            "save_condition": true
+          },
+          {
+            "micro": 3,
+            "curr_step": 1,
+            "optimizer_boundary": true,
+            "save_condition": true
+          },
+          {
+            "micro": 4,
+            "curr_step": 2,
+            "optimizer_boundary": false,
+            "save_condition": true
+          },
+          {
+            "micro": 5,
+            "curr_step": 2,
+            "optimizer_boundary": true,
+            "save_condition": true
+          }
+        ]
+      },
+      "scope": "Original analytic fixture and autograd only, derived from read loop; no upstream training, optimizer step, FSDP or checkpoint execution. Rank normalization within a microbatch can be correct while unequal microbatch aggregation changes the objective."
+    }
+  ],
+  "source_functions_executed": [
+    {
+      "source": "data/data_utils.py",
+      "symbol": "prepare_attention_mask_per_sample",
+      "lines": [
+        72,
+        103
+      ],
+      "source_segment_sha256": "7e037b430b0c51c73caa423cd58b11ef8451f652e53d611a557b0bb9c9dddc73"
+    },
+    {
+      "source": "data/data_utils.py",
+      "symbol": "create_sparse_mask",
+      "lines": [
+        13,
+        40
+      ],
+      "source_segment_sha256": "9db7727ad43e1a3ae81d0e74f517028b825657aaeb670078b2e9549f0f74841e"
+    },
+    {
+      "source": "data/data_utils.py",
+      "symbol": "patchify",
+      "lines": [
+        43,
+        50
+      ],
+      "source_segment_sha256": "26ec559fc8253a88d13a3f6d10bc910e47685ec1e5bf52632ed890cc2717b1d8"
+    },
+    {
+      "source": "data/data_utils.py",
+      "symbol": "get_flattened_position_ids_extrapolate",
+      "lines": [
+        53,
+        58
+      ],
+      "source_segment_sha256": "0d84a9f8d6a2412e2a12450b771814970b9a08b180d22712812bc138e241f2b6"
+    },
+    {
+      "source": "data/data_utils.py",
+      "symbol": "get_flattened_position_ids_interpolate",
+      "lines": [
+        61,
+        69
+      ],
+      "source_segment_sha256": "70050be87ce5dde7fca674ece94fc2c00914920e5a8d0755c1dddc1f0339ff72"
+    },
+    {
+      "source": "data/data_utils.py",
+      "symbol": "len2weight",
+      "lines": [
+        168,
+        177
+      ],
+      "source_segment_sha256": "f95d3190607179a39a5f656cd259dfc115674688ce931facef77a0d98ece3e3d"
+    },
+    {
+      "source": "data/dataset_base.py",
+      "symbol": "DataConfig",
+      "lines": [
+        23,
+        42
+      ],
+      "source_segment_sha256": "ed0f739eb7f4f88c7e96c905b3936d67a2167b11679c1bfd64fd09efa317ab75"
+    },
+    {
+      "source": "data/dataset_base.py",
+      "symbol": "PackedDataset.set_sequence_status",
+      "lines": [
+        161,
+        185
+      ],
+      "source_segment_sha256": "423461bd3c58b92b70b45192bbbc3c4c6aa3dea4d8195a7e314e2b5df5238698"
+    },
+    {
+      "source": "data/dataset_base.py",
+      "symbol": "PackedDataset.pack_sequence",
+      "lines": [
+        306,
+        475
+      ],
+      "source_segment_sha256": "b13c6508698bdeb63debda030c9f6874dff02819d5bc44e1963192d94aca8a29"
+    },
+    {
+      "source": "data/dataset_base.py",
+      "symbol": "PackedDataset.to_tensor",
+      "lines": [
+        187,
+        236
+      ],
+      "source_segment_sha256": "83b0b065a45fa82802974307eee4006fbfb37f106680018e2927c67f1a78f381"
+    },
+    {
+      "source": "data/interleave_datasets/interleave_t2i_dataset.py",
+      "symbol": "InterleavedBaseIterableDataset._init_data",
+      "lines": [
+        12,
+        19
+      ],
+      "source_segment_sha256": "3925c057772567f04d3895bcdfc1f52a36b022397e2d89b4a0a6d558a469280f"
+    },
+    {
+      "source": "data/interleave_datasets/interleave_t2i_dataset.py",
+      "symbol": "InterleavedBaseIterableDataset._add_text",
+      "lines": [
+        21,
+        34
+      ],
+      "source_segment_sha256": "4f3d9f3b1d66665b2e92407be04358fe62fb8922527246bb5c481dd3049ad39f"
+    },
+    {
+      "source": "data/interleave_datasets/interleave_t2i_dataset.py",
+      "symbol": "InterleavedBaseIterableDataset._add_image",
+      "lines": [
+        36,
+        86
+      ],
+      "source_segment_sha256": "039e8412091fe83710d918aa3f0724d848d159dc4b4db1aab1619b3b0e01e628"
+    },
+    {
+      "source": "data/interleave_datasets/interleave_t2i_dataset.py",
+      "symbol": "InterleavedBaseIterableDataset._add_video",
+      "lines": [
+        88,
+        129
+      ],
+      "source_segment_sha256": "c3ea24eac3d6eb8d19e06f08ab3a2dd79a1e8011035871da846946f2f9f0ffaa"
+    },
+    {
+      "source": "data/transforms.py",
+      "symbol": "MaxLongEdgeMinShortEdgeResize",
+      "lines": [
+        15,
+        87
+      ],
+      "source_segment_sha256": "1d33276e38c6b35cad0de7a2ee383c926a9e02f3ff2058cc3285642a040b0aa2"
+    },
+    {
+      "source": "modeling/bagel/bagel.py",
+      "symbol": "Bagel.generate_image",
+      "lines": [
+        644,
+        754
+      ],
+      "source_segment_sha256": "ce40f7fd6924758ec7f44496b7d99a7ab28dab12021d5dba5c4ba9c120c4139e"
+    },
+    {
+      "source": "modeling/bagel/bagel.py",
+      "symbol": "Bagel._forward_flow",
+      "lines": [
+        757,
+        907
+      ],
+      "source_segment_sha256": "25da365f39db8dcbd659fcd0111cdfde5b634d87bf208a6bfd8f91494feb3c24"
+    },
+    {
+      "source": "modeling/bagel/bagel.py",
+      "symbol": "Bagel.generate_text",
+      "lines": [
+        930,
+        1000
+      ],
+      "source_segment_sha256": "2df5d03f2c0da42e7ec2bfa220fb8076183d245e217df3c5d3b862b06d4d15af"
+    }
+  ],
+  "runtime": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.9.1+cpu",
+    "numpy": "2.3.5",
+    "device": "cpu"
+  },
+  "source_checks_kind": "exact_AST_definitions_with_documented_controlled_spies",
+  "whole_upstream_modules_imported": 0,
+  "neural_model_forwards": 0,
+  "model_or_API_calls": 0,
+  "pretrained_weight_downloads": 0,
+  "training_runs": 0,
+  "optimizer_steps": 0,
+  "GPU_runs": 0,
+  "distributed_runs": 0,
+  "upstream_checkpoint_runs": 0,
+  "dependency_installs": 0,
+  "paid_cloud_usage": 0,
+  "source_snapshots_committed": false
+}
