@@ -22,6 +22,7 @@ related:
   - course-designing-controlled-comparisons
   - course-learning-from-failed-experiments
   - paper-seed-adaptive
+  - paper-seed-2x-evidence
 goals:
   - 把一个研究句子拆成对象、条件、指标、结果与解释
   - 用带分区和分母的结果写出有限而完整的摘要

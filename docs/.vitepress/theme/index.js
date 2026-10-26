@@ -152,6 +152,8 @@ export default {
     app.component('SeedAdaptiveChoiceLab', defineAsyncComponent(() => import('./components/SeedAdaptiveChoiceLab.vue')))
     app.component('SeedBeliefEvidenceLab', defineAsyncComponent(() => import('./components/SeedBeliefEvidenceLab.vue')))
     app.component('SeedBeliefBudgetLab', defineAsyncComponent(() => import('./components/SeedBeliefBudgetLab.vue')))
+    app.component('SeedDeliveryLab', defineAsyncComponent(() => import('./components/SeedDeliveryLab.vue')))
+    app.component('SeedMetricLedgerLab', defineAsyncComponent(() => import('./components/SeedMetricLedgerLab.vue')))
     app.component('OneParameterLab', OneParameterLab)
     app.component('SamplingLab', SamplingLab)
     app.component('AttentionLab', AttentionLab)

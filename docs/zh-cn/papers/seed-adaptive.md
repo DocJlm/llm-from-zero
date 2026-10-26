@@ -19,7 +19,8 @@
     "lab-belief-query",
     "model-seed-oss",
     "course-limited-tools",
-    "course-writing-research-reports"
+    "course-writing-research-reports",
+    "paper-seed-2x-evidence"
   ],
   "sources": [
     {
