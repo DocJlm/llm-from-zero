@@ -233,3 +233,8 @@ python -B verify_saved.py outputs/my-run
 包内DESIGN.md给出三种后续研究：18个可控短视频训练作业（两种空间表示×三个采样率×三个seed）；264请求的可选BAGEL Q/G/E适配；同一全局分母下的2/4 GPU归约及完整状态恢复。它们目前是设计，没有新的训练曲线、公开模型质量或GPU成本。已有Lab113四任务与1446请求计划保持原状态。
 
 固定BAGEL代码提交来自2026-05-04，论文是2025年版本；配置覆盖、预处理入口、CFG分支与检查点缺失状态要分别记录。附件是原创程序，不捆绑上游源码、PDF、权重或数据；来源和逐文件许可边界在SOURCES.md说明。
+
+
+## Seed图像加速与奖励的补充
+
+[Hyper-BAGEL带读](/zh-cn/papers/hyper-bagel)进一步区分逐token层聚合、少步ODE轨迹和干净图prefill；[RewardDance带读](/zh-cn/papers/rewarddance)解释参考图与判断概率。它们的[独立CPU附件](/labs/seed-image/seed-image-v1.zip)放在Lab151的seed-image-v1目录，包含原创有限反例与完整增量设计。原Lab113任务、训练与评分状态保持，不用这批算术结果替代模型质量。

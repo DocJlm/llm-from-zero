@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（Seed图像正式接入）**：2026-10-27，Goal active，父1a8489b3。五正式页（Seed图像总览、Seedream、SeedEdit、RewardDance、Hyper-BAGEL）、两原创交互、独立CPU附件及Lab151/113的B/C/D完整增量设计已局部验收。394正文+7导航，新增51节30答案；复用既有7报告130页及5Pro披露7页，新增论文/Datawhale/媒体阅读信用为0。详reading/seed-image-formal-v1.md和seed-image-formal-acceptance-v1.json。
+
+> **实际核验与边界**：460测试通过、生产构建通过；20有限组199公开数值、13篡改拒绝、ZIP隔离重跑与网站/浏览器/HTTP下载一致。40布局、34对比度、5搜索/收藏/书签、3锚点、代码复制通过；52截图实际看10。1004来源摘要、5710旧Lab原样/2README仅追加、20旧正式文件保全。新模型/训练/GPU/云费/代理/试听均0；B/C/D新入口尚未实现或执行。专属预览及浏览器已关闭。
+
+> **直接下一步**：按seed-image-formal-v1/adoption-next.md进入Seedance关键报告固定与逐页阅读，动态媒体另记真实观看/听核；不重复本批或旧阅读。全书既有hydration/性能门、其余Seed/全部家族17方向/Datawhale及公开终验仍继续。仓库保持私有，尚未complete。
+
+
 > **最新续作定位（Seed图像支撑报告）**：2026-10-27，Goal active，父2d4b7e50。Seedream2 v1/RewardDance v1/Hyper-BAGEL v1三报告67页全文、43图14表已读，实际看44原页；另项目页44行仅文字。新增44条具体观察、0 Datawhale信用。与上批合计7报告130页，5Pro披露另7页。详reading/seed-image-support-v1.md与seed-image-support-acceptance-v1.json。
 
 > **实际核查与保全**：10组原创标准库检查最终finite-checks-v2通过，94公开数值转录与范围/差值、概率归一、冻结裁判梯度、GSB、方差、KL+CE、元查询、ODE及缓存边界反例；0模型/训练/上游代码/GPU/云费/新代理/试听/预览。新153来源/派生摘要，旧851源/26正式/105旧数学Lab/252旧Lab113/5旧核查证据保持；README由当前正式锁保护。PDF非法UTF8原始字节保留，受影响原页已核。

@@ -165,3 +165,8 @@ Get-ChildItem -LiteralPath 'labs/113-unified-multimodal/results/my-c-preflight' 
 ## Seed视觉的独立增量附件
 
 [seed-vision-v1](seed-vision-v1/README.md)新增标准库预算、事件时刻、两种mask与时间表实验，配完整CPU→小模型→公开BAGEL→多GPU设计。它不改变上文Q/R/G/E、B4次有限optimizer更新与C1446请求未运行的记录。正式说明见[Seed视觉路线](../../docs/zh-cn/models/seed-vision.md)、[SeedVL带读](../../docs/zh-cn/papers/seed-vl.md)与[BAGEL带读](../../docs/zh-cn/papers/bagel.md)。
+
+
+## 图像奖励与加速的补充
+
+Lab151的[Seed图像伴随包](../151-preserve-edits/seed-image-v1/README.md)进一步核奖励概率、逐token元查询、ODE梯度和原权重prefill的条件边界。该独立目录没有改写本Lab的原任务、训练与请求状态；正式带读分别为RewardDance和Hyper-BAGEL。

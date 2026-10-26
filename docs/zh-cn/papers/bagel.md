@@ -196,3 +196,8 @@ CPU程序给出完整输入、掩码、精确时间点和预期调用数，独�
 <details class="check-question"><summary>6. 公开模型有导航展示，是否默认权重就拥有全部导航能力？</summary>
 不能这样推断。报告的导航部分使用额外微调配置，静态展示也不代表完整视频质量验证；应核具体权重、输入协议、运行配置与实际输出。
 </details>
+
+
+## 从BAGEL继续看加速
+
+[Hyper-BAGEL带读](/zh-cn/papers/hyper-bagel)沿两条路径展开：小draft先提出文字、原模型核验；少步扩散通过多阶段蒸馏生成图像。带读分别核元查询、KL加硬标签、ODE梯度与干净图prefill，不把NFE比当整次请求的实测加速。配套[原创CPU附件](/labs/seed-image/seed-image-v1.zip)提供可复核的有限例子。

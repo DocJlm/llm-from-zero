@@ -165,6 +165,8 @@ export default {
     app.component('ProofBudgetLab', defineAsyncComponent(() => import('./components/ProofBudgetLab.vue')))
     app.component('VisionBudgetLab', defineAsyncComponent(() => import('./components/VisionBudgetLab.vue')))
     app.component('BagelMechanismLab', defineAsyncComponent(() => import('./components/BagelMechanismLab.vue')))
+    app.component('RewardContractLab', defineAsyncComponent(() => import('./components/RewardContractLab.vue')))
+    app.component('ImageAccelerationLab', defineAsyncComponent(() => import('./components/ImageAccelerationLab.vue')))
     app.component('OneParameterLab', OneParameterLab)
     app.component('SamplingLab', SamplingLab)
     app.component('AttentionLab', AttentionLab)

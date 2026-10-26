@@ -341,3 +341,23 @@ oracle_chain和rollout_chain从同一冻结链清单取前N链，第二步请求
 </details>
 
 回到[混元图像专题](/zh-cn/models/hunyuan-image)、[HunyuanDiT带读](/zh-cn/papers/hunyuan-dit)和[Image3.0带读](/zh-cn/papers/hunyuan-image30)，可以对照哪些机制借鉴了研究问题，哪些布局是本书原创。连续路径的推导见[flow matching](/zh-cn/course/16-multimodal/flow-matching)。
+
+
+## Seed图像增量：分数、任务条件与调用预算
+
+<div id="seed-image-companion"></div>
+
+[Seed图像专题](/zh-cn/models/seed-image)、[Seedream](/zh-cn/papers/seedream)、[SeedEdit](/zh-cn/papers/seededit)、[RewardDance](/zh-cn/papers/rewarddance)与[Hyper-BAGEL](/zh-cn/papers/hyper-bagel)把本实验接到生成、编辑、奖励和加速原文。网页上的两套交互分别比较奖励分母与完整请求成本。
+
+下载[Seed图像原创伴随包](/labs/seed-image/seed-image-v1.zip)，解压后在包目录执行：
+
+```powershell
+python -B run.py --out outputs/my-run
+python -B verify_saved.py outputs/my-run
+```
+
+标准库程序运行20组固定数学核查，包含199个公开数值转录及原创反例。随包实际记录可以用`python -B verify_saved.py reference-run`检查。复核器不调用生成计算模块，而按固定已知答案逐字段核对；浮点容差与范围在README中明示。它不产生神经模型或GPU成绩。
+
+包内DESIGN.md冻结三组任务信息消融：无标签、任务标签、标签加准确指令，共9个作业；512个既有世界各派生局部改色、整体配色、指定格移动，保持原划分。三组共享主干与新增640参数，按同预算训练和独立修改/保持/联合成功评分。A组刻意缺任务信息，因此解释为信息消融，不声称同等输入下架构更优。
+
+设计另给342个中英请求、每题4候选的可选服务评价合同，以及CPU、1/2/4/8GPU的全局分母和状态恢复。新增训练、服务导入和多卡入口仍为设计，尚未实现或执行；当前原Lab151诊断与完整学习矩阵状态不变。没有默认云GPU费用。

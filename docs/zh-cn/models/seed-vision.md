@@ -141,3 +141,8 @@ python -B verify_saved.py outputs/my-run
 <details class="check-question"><summary>6. 一个CPU附件通过，能证明公开模型可精确续训吗？</summary>
 不能。附件只验证其有限数学输入。精确续训还需要真实模型、优化器、随机数、数据与缓冲状态，以及连续/恢复的实际对照。
 </details>
+
+
+## 继续看生成与编辑的具体路线
+
+如果要从理解图像继续走到海报文字、局部编辑和多图生成，接着读[Seed图像专题](/zh-cn/models/seed-image)。[Seedream带读](/zh-cn/papers/seedream)追踪双语字形、Refiner与原生分辨率，[SeedEdit带读](/zh-cn/papers/seededit)区分改变与保留，[RewardDance](/zh-cn/papers/rewarddance)和[Hyper-BAGEL](/zh-cn/papers/hyper-bagel)进一步解释奖励与加速。

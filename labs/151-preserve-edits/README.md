@@ -77,3 +77,8 @@ python -B evaluate.py --data data-v1 --views views-new --predictions generated-n
 资源估算按实际参数清点：FP32权重622976字节，若所有参数都分配梯度和两份Adam矩，合计2491904字节；各条件分支的未用参数实际没有Adam状态。每请求前缀KV110592字节，单层显式attention分数300304字节。这些不含全部激活和临时内存，不是训练峰值。1/2/4/8GPU计划固定global16，分别安排micro/累计4/4、4/2、4/1、2/1，并明确处理未使用参数；无GPU实测、费用或加速承诺。
 
 来源、固定版本与原创区别见[SOURCES.md](SOURCES.md)。配套正式阅读页为docs/zh-cn/labs/preserve-edits.md；完整学习矩阵与多GPU仍是设计状态。
+
+
+## Seed图像原创伴随包
+
+[seed-image-v1](seed-image-v1/README.md)提供两批已核机制的独立标准库入口：20组固定检查、199个公开数值与原创反例，涵盖修改/保持分母、奖励概率、KL、ODE与调用成本。`DESIGN.md`冻结新任务信息消融、服务输出评价和CPU至八GPU恢复合同；B/C/D新增入口尚未实现，原训练状态不因此改变。
