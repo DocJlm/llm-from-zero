@@ -1,0 +1,12 @@
+[
+  {"source":"stable-arxiv-v2","scope":"p1 text and original Figure1","status":"read","observation":"封面Jan26与arXiv v2 Jan23分开保存。图1只比Instruct：MHPP42.4、CanItEdit60.0等；MBXP75.3与Seed相同，LCBv5 23.5低于Seed24.7，不能讲成全面领先。"},
+  {"source":"stable-arxiv-v2","scope":"p2 text and original Eq1-2","status":"read","observation":"2.5B控制研究与最终8B分开；最终从SeedCoder退火前checkpoint继续1.3T、block4，并非从零仅花1.3T。原页maximizing cross-entropy方向写错，Eq2负对数似然应最小化。"},
+  {"source":"stable-arxiv-v2","scope":"p3 text and original Eq3-4","status":"read","observation":"Eq3右边含潜在扩散路径乘积，若左边是干净序列边缘概率需对路径求和；吸收MASK终点通常为全MASK点质量，不能沿用uniform prior泛称。Eq4是带权masked CE，不由随机mask推断预测器条件独立。"},
+  {"source":"stable-arxiv-v2","scope":"p4 text and original Def3.1 Eq5-9","status":"read","observation":"候选集按p0(v|c)>=epsilon定义。遮住第二段赋值却保留答案7不等于错误标签：被遮赋值未知时答案条件不确定，应设计有限反例，不能默认复制第一段得3。作者reasoning regime是候选数/概率定义，不证明逻辑推理。"},
+  {"source":"stable-arxiv-v2","scope":"p5 text and original","status":"read","observation":"更丰富条件使熵不增只对条件变量取平均成立，不能逐个观测事件保证；阈值候选集也不必单调缩小。几乎均匀分布仍可学习不确定性，不只有记忆。多种mask带来的学习效率是待实验支持的解释，非普适AR优越定理。"},
+  {"source":"stable-arxiv-v2","scope":"p6 text and original Figures2-3","status":"read","observation":"图2三行推理block32/2/1，实线到100k、虚点为转BiDLLM之后；总分未列逐benchmark组成/误差条，不能复原原始日志。图3最终黑实线路径由退火前AR转小块扩散再退火；虚线大块是可选路径，不是最终已执行路线。"},
+  {"source":"stable-arxiv-v2","scope":"p7 text and original warmup equation","status":"read","observation":"低mask上限从约1e-3升至1；改变腐化过程而非渐变attention。prose qmax/qinit与公式umax/uinit混用。最小演示保留logit shift，但最终block方案去掉shift。学习率/精度/实现也影响稳定性，不能把曲线因果全归单因素。"},
+  {"source":"stable-arxiv-v2","scope":"p8 text and original Figure4 Eq10-11","status":"read","observation":"图4无warmup Bi、warmup Bi、warmup block no-shift三组，部分轴对数、步数范围不同；warmup还去掉w(t)，损失水平不是统一目标下的质量比较。Eq11上文u=1-t则零mask应t^B，印成(1-t)^B；均匀积分恰同1/(B+1)，逐时刻解释仍须改正。"},
+  {"source":"stable-arxiv-v2","scope":"p9 text only; original pending","status":"text_read","observation":"mask率clip至至少1/B只保证期望>=1，不保证实际非空；零mask时均匀强制一位才保证监督，也改变采样分布。权重1/u上界B不等于兜底后精确逆包含概率。最终8192 packing、样本间互相可见为复用flex算子；SFT每样本随机补1-4EOS。无完整trainer不能填补边界/归一化实现。"},
+  {"source":"stable-arxiv-v2","scope":"p10 prose; Table1 extracted ordering unreliable","status":"text_read_table_pending_original","observation":"CRUX-I由输出预测输入/O由输入预测输出此处正确。MultiPL-E选8语言、MBXP13语言、LCBv5遵循Seed窗口；这些口径不能用含混总分替代。Table1提取列序错乱，待原页核对才采用数字。"}
+]

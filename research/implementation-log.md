@@ -4878,3 +4878,10 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 - **最新续作定位（Seed代码三正式页）**：2026-10-26，Goal active，父4f047011。models/seed-code、papers/seed-coder与seed-diffusion及三原创交互/独立包下载完成局部验收。正式380正文+7导航（180课程/54模型/75原文/70实验/1资源），不增加阅读信用。详reading/seed-code-formal-v1.md与seed-code-formal-acceptance-v1.json。
 - **实际检查**：432测试、6严格公式/16正文链接、24种22px明暗布局、18答案、6搜索、3收藏/进度/互链、2复制/1下载通过。四策略16分区结果、门槛/FIM/编辑/成本边界与三重载已核；13成员ZIP字节复用，浏览器/HTTP下载一致。旧伴随26文件、三Lab643文件、207源记录保持。
 - **直接下一与边界**：按seed-code-formal-v1/adoption-next.md接已锁Stable-DiffCoder/Cola-DLM原文与采用增量，再其余Seed/全家族17方向/Datawhale逐篇及最终公开验收。不强制完整训练，未知扩散实现/来源差异保持；大chunk留全书性能门。浏览器seedcode与4221预览已关，0新全文/Datawhale/模型/安装/GPU/代理/听核/云费；私有备份，未公开/complete。
+
+
+## 2026-10-26：Stable-DiffCoder非空监督与公开分块推理
+
+- **最新续作定位（Stable-DiffCoder原文与公开推理）**：2026-10-26，Goal active，父ef1c3987。报告v2全22页文本、15页原图/4图9表已读，仓库PDF去重；两代HF实现/配置与必要库路径已核。39条观察、1篇去重全文，正式380正文+7导航不变。详reading/stable-diffcoder-primary-v1.md与stable-diffcoder-primary-acceptance-v1.json。
+- **实际检查**：209源/派生摘要；10有限分布/5积分/121可见格、27普通+3阈值+1EOS流程与9边界，均为固定logits/缓存替身的CPU检查，0神经模型。四格clip后仍有81/640空块、兜底后才为0；评测退步项、旧代码缺陷、新代码边界与p13最高语言数更正保留。旧三Lab643/伴随26文件及320/163/207源记录保持。
+- **直接下一与边界**：按stable-diffcoder-primary-v1/adoption-next.md的八节/六答案/CPU至多GPU完整设计做教学增量与伴随包，再读已缓存但未读的Cola99页；其后继续Seed其余分支/全家族17方向/Datawhale逐篇及最终公开验收。完整训练不强制；0权重/安装/GPU/代理/新听核/云费。无预览，私有备份，未公开/complete。
