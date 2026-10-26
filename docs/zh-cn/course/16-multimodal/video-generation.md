@@ -2351,3 +2351,17 @@ $$
 96个计划请求中，任务成功率为 $60/96=62.5\%$；在80个生成成功子集中，满足任务的比例为 $60/80=75\%$。16个生成失败保留请求身份与原因，另外20个生成成功但任务失败也要保留。后一个比例可以帮助诊断生成之后的条件问题，但不能代替完整计划分母下的结果。实际C尚未执行，这些数字只是本题给定的假设，不写入C的运行记录。
 
 </details>
+
+
+## 继续阅读Seed视频机制与评价
+
+[Seed视频专题](/zh-cn/models/seed-video)把首帧条件、连续动作、联合音画与参考编辑连接起来。[Seedance 1.0带读](/zh-cn/papers/seedance#causal-video-budget)可操作首帧形状与分阶段耗时，[音画带读](/zh-cn/papers/seedance-audio-video#av-timeline)区分时间和人物错配，[评价带读](/zh-cn/papers/seedance-evaluation#video-evidence)比较均分、门槛与联合通过。
+
+下载[Seed视频原创伴随包](/labs/seed-video/seed-video-v1.zip)，解压进入目录后执行：
+
+```powershell
+python -B run.py --out outputs/my-run
+python -B verify_saved.py outputs/my-run
+```
+
+标准库入口提供11组固定核查，包含2,008个历史数值结构与范围、163个校验子集、80个支持标记及原创反例。DESIGN.md另给双角色路径修改、声音时钟/身份消融、240请求服务评价和CPU至八GPU方案；新增B/C/D入口仍是设计，尚未实现或执行。既有实验结果不因此改变，也没有默认云GPU费用。

@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（Seed视频正式接入）**：2026-10-27，Goal active，父c54e44af。四正式页（Seed视频、Seedance1.0、联合音画、评价）、三交互、独立CPU伴随包及Lab152/153完整B/C/D增量设计完成局部验收。398正文+7导航，45节24答案5公式；复用三报告63页及两摘要12页，新增论文/Datawhale/动态视频/试听信用均0。
+
+> **实际检查**：467测试、32明暗/四宽度/22px布局、24答案、4搜索/收藏/进度恢复、3锚点、53对比度；11组有限核查、13篡改拒绝、隔离解压重跑和实际下载一致。192源/派生摘要、35旧正式文件及旧Lab28,975索引记录保全；72根文件精确、两README只追加。新B/C/D入口未实现，0模型/训练/GPU/云费/代理。原表0.56、20/22口径等保持来源问题。
+
+> **下一步**：按seed-video-formal-v1/adoption-next.md接Seed实时语音/LiveInterpret/Seed Audio/SeedRealtime及Seed3D必要分支；本批前端无运行错误，但旧hydration和大chunk性能门仍未闭合。其余家族/17方向/Datawhale与最终公开验收继续；私有push不是全书完成。详reading/seed-video-formal-v1.md和seed-video-formal-acceptance-v1.json。
+
+
 > **最新续作定位（Seedance原文与评价核查）**：2026-10-27，Goal active，父e7c09e5a。1.0 v2/1.5Pro v3/2.0 v1三报告63页、26图28表及附录全部已读；另2.0/2.5数据摘要各6页、六官方网页文字363行。实际看54原页，46条范围与观察，Datawhale新增0。详reading/seed-video-primary-v1.md与seed-video-primary-acceptance-v1.json。
 
 > **实际核查与边界**：11组有限核查通过：2008原表数值、163独立手工校验值、80支持标记与10数据区间边界；VAE首帧、时空/条件mask、时间身份错配、门槛联合界与分阶段耗时反例。最终表格tables-extracted-v3；原文0.56量表异常、20可见行/22项口径等保持未解，不擅自修正。192来源/派生摘要；旧1004源与38正式文件保全。0模型/训练/GPU/云费/代理/试听/动态观看/新依赖/预览。

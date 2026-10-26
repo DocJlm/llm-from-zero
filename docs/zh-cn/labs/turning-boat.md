@@ -348,3 +348,17 @@ DDP按全局排列切片，各rank不自行随机换坏样本；所有rank相同
 </details>
 
 继续阅读：[混元视频模型](/zh-cn/models/hunyuan-video)、[HunyuanVideo带读](/zh-cn/papers/hunyuan-video)、[Video 1.5带读](/zh-cn/papers/hunyuan-video15)与[纸船转弯实验](/zh-cn/labs/turning-boat)。先备概念见[视频生成](/zh-cn/course/16-multimodal/video-generation)、[视频时间证据](/zh-cn/course/16-multimodal/video-time-evidence)与[Flow Matching](/zh-cn/course/16-multimodal/flow-matching)。
+
+
+## 继续阅读Seed视频机制与评价
+
+[Seed视频专题](/zh-cn/models/seed-video)把首帧条件、连续动作、联合音画与参考编辑连接起来。[Seedance 1.0带读](/zh-cn/papers/seedance#causal-video-budget)可操作首帧形状与分阶段耗时，[音画带读](/zh-cn/papers/seedance-audio-video#av-timeline)区分时间和人物错配，[评价带读](/zh-cn/papers/seedance-evaluation#video-evidence)比较均分、门槛与联合通过。
+
+下载[Seed视频原创伴随包](/labs/seed-video/seed-video-v1.zip)，解压进入目录后执行：
+
+```powershell
+python -B run.py --out outputs/my-run
+python -B verify_saved.py outputs/my-run
+```
+
+标准库入口提供11组固定核查，包含2,008个历史数值结构与范围、163个校验子集、80个支持标记及原创反例。DESIGN.md另给双角色路径修改、声音时钟/身份消融、240请求服务评价和CPU至八GPU方案；新增B/C/D入口仍是设计，尚未实现或执行。既有实验结果不因此改变，也没有默认云GPU费用。

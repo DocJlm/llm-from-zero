@@ -100,3 +100,8 @@ python -B evaluate.py --data my-workflow/data --G my-workflow/runs/timed-G-v2 --
 评分请求来自冻结的外部请求表，输出文件不能缩小分母。13个实际文件反例覆盖缺WAV、坏WAV、重复/越界ID、缺索引、缩小自报请求、错误元数据与模型不匹配。每种都保留全部32个请求。按世界重采样的区间仅描述这4个世界，不能把全0样本得到的退化区间当作总体成功率证明。
 
 完整2000更新×两组×三seed、每模型768测试请求和多GPU路线见`training-design.md`。来源、原创与许可说明见`SOURCES.md`和`BOOK-LICENSE.md`；实际媒体听核状态在维护记录中单独保存。
+
+
+## Seed视频原创伴随包
+
+[seed-video-v1](../152-turning-boat/seed-video-v1/README.md)提供11组可运行有限核查与独立保存记录复核。DESIGN.md完整冻结双角色路径修改、时间/身份对照、服务评价与CPU至八GPU预算和恢复；B/C/D新增入口未实现或执行。原实验、数据和质量记录保持，算术通过不替代模型学习。

@@ -358,3 +358,17 @@ C-AuK使用370b4d92与Base/Flash固定模型卡，新增有合法使用权的原
 </details>
 
 继续阅读：[混元声音专题](/zh-cn/models/hunyuan-audio)、[Foley带读](/zh-cn/papers/hunyuan-foley)、[AuK带读](/zh-cn/papers/hunyuan-auk)与[敲对拍点实验](/zh-cn/labs/beat-preservation)。先备概念可接[声音输入](/zh-cn/course/16-multimodal/audio-inputs)、[语音生成与对话](/zh-cn/course/16-multimodal/speech-generation-dialogue)和[Flow Matching](/zh-cn/course/16-multimodal/flow-matching)。
+
+
+## 继续阅读Seed视频机制与评价
+
+[Seed视频专题](/zh-cn/models/seed-video)把首帧条件、连续动作、联合音画与参考编辑连接起来。[Seedance 1.0带读](/zh-cn/papers/seedance#causal-video-budget)可操作首帧形状与分阶段耗时，[音画带读](/zh-cn/papers/seedance-audio-video#av-timeline)区分时间和人物错配，[评价带读](/zh-cn/papers/seedance-evaluation#video-evidence)比较均分、门槛与联合通过。
+
+下载[Seed视频原创伴随包](/labs/seed-video/seed-video-v1.zip)，解压进入目录后执行：
+
+```powershell
+python -B run.py --out outputs/my-run
+python -B verify_saved.py outputs/my-run
+```
+
+标准库入口提供11组固定核查，包含2,008个历史数值结构与范围、163个校验子集、80个支持标记及原创反例。DESIGN.md另给双角色路径修改、声音时钟/身份消融、240请求服务评价和CPU至八GPU方案；新增B/C/D入口仍是设计，尚未实现或执行。既有实验结果不因此改变，也没有默认云GPU费用。
