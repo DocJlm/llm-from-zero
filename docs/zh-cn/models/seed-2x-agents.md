@@ -19,7 +19,8 @@
     "model-seed-adaptive",
     "paper-seed-adaptive",
     "lab-belief-query",
-    "course-writing-research-reports"
+    "course-writing-research-reports",
+    "model-seed-code"
   ],
   "sources": [
     {

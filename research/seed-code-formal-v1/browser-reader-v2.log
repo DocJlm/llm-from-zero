@@ -1,0 +1,26 @@
+### Result
+{"passed":true,"code_copies":2,"downloads":1,"download_name":"seed-code-companion-v1.zip","crosslinks":3,"favorites":3,"mobile_navigation":true,"tablet_nav":[{"text":"系统课程","right":379,"left":311},{"text":"模型专题","right":447,"left":379},{"text":"论文带读","right":515,"left":447},{"text":"实验手册","right":583,"left":515},{"text":"资源对照","right":651,"left":583},{"text":"我的阅读","right":719,"left":651}],"rows":[{"from":"models/seed-code","to":"papers/seed-coder"},{"from":"papers/seed-coder","to":"papers/seed-diffusion"},{"from":"papers/seed-diffusion","to":"models/seed-code"}],"audit":{"errors":[],"console":[],"failed":[{"url":"http://127.0.0.1:4221/llm-from-zero/labs/seed-code/seed-code-companion-v1.zip","failure":{"errorText":"net::ERR_ABORTED"}}],"badResponses":[]}}
+### Ran Playwright code
+```js
+await (async page => {
+ const origin='http://127.0.0.1:4221',base=origin+'/llm-from-zero/zh-cn/',assert=(v,m)=>{if(!v)throw Error(m)},rows=[];
+ await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin});await page.goto(base+'papers/seed-coder');await page.locator('[data-seed-code-fim]').waitFor();
+ const expected=await page.locator('[data-fim-prompt]').textContent();await page.getByRole('button',{name:'复制补空提示',exact:true}).click();await page.waitForFunction(()=>[...document.querySelectorAll('[role="status"]')].some(e=>e.textContent.includes('已复制补空提示')));const fimCopied=await page.evaluate(()=>navigator.clipboard.readText());assert(fimCopied.replace(/\r\n/g,'\n')===expected,'FIM clipboard after Windows newline normalization');
+ await page.goto(base+'models/seed-code');await page.locator('[data-seed-code-filter]').waitFor();const block=page.locator('div[class*="language-"]').first(),command=await block.locator('pre code').innerText();await block.hover();await block.getByTitle('复制代码',{exact:true}).click();const copied=(await page.evaluate(()=>navigator.clipboard.readText())).replace(/\r\n/g,'\n');assert(copied===command||copied===command+'\n','command clipboard');
+ const pending=page.waitForEvent('download');await page.getByRole('link',{name:'原创代码伴随包',exact:true}).click();const download=await pending;await download.saveAs('output/playwright/seed-code-formal-v1/downloaded-source.zip');assert(await download.failure()===null,'download');
+ for(const [from,to]of [['models/seed-code','papers/seed-coder'],['papers/seed-coder','papers/seed-diffusion'],['papers/seed-diffusion','models/seed-code']]){await page.goto(base+from);await page.locator('.reading-toolbar').waitFor();await page.locator('.vp-doc a[href="/llm-from-zero/zh-cn/'+to+'"]').first().click();await page.waitForURL(base+to);rows.push({from,to})}
+ await page.setViewportSize({width:390,height:844});await page.evaluate(()=>window.scrollTo(0,0));await page.getByRole('button',{name:'mobile navigation',exact:true}).click();await page.locator('#VPNavScreen').waitFor();await page.locator('#VPNavScreen').getByRole('link',{name:'我的阅读',exact:true}).click();await page.waitForURL(base+'reading');
+ const library=await page.locator('.reading-library').innerText();for(const title of ['怎样挑教材','教师标签','从遮词到纠错'])assert(library.includes(title),'favorite '+title);
+ await page.goto(base+'papers/seed-diffusion');await page.getByRole('button',{name:'目录',exact:true}).click();await page.locator('#VPSidebarNav').waitFor();assert((await page.locator('#VPSidebarNav').innerText()).includes('Seed与推理训练'),'sidebar');await page.keyboard.press('Escape');
+ await page.setViewportSize({width:768,height:900});await page.evaluate(()=>window.scrollTo(0,0));const nav=await page.locator('.VPNavBarMenu a').evaluateAll(xs=>xs.map(e=>({text:e.textContent,right:e.getBoundingClientRect().right,left:e.getBoundingClientRect().left})));assert(nav.length===6&&nav.every(x=>x.right<=768&&x.left>=0),'tablet nav');
+ await page.getByRole('button',{name:'阅读设置',exact:true}).click();await page.getByRole('button',{name:'恢复默认',exact:true}).click();await page.keyboard.press('Escape');
+ return {passed:true,code_copies:2,downloads:1,download_name:download.suggestedFilename(),crosslinks:3,favorites:3,mobile_navigation:true,tablet_nav:nav,rows,audit:page.__codeAuditV2};
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4221/llm-from-zero/zh-cn/papers/seed-diffusion
+- Page Title: Seed Diffusion带读：从遮词到纠错，再把每一轮算进成本 | 零基础入门大模型
+### Events
+- Downloading file seed-code-companion-v1.zip ...
+- Downloaded file seed-code-companion-v1.zip to ".playwright-cli\seed-code-companion-v1.zip"

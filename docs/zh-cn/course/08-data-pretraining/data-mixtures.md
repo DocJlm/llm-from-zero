@@ -13,6 +13,8 @@ related:
   - course-sequence-packing
   - course-next-token-objective
   - course-training-controlled-experiments
+  - model-seed-code
+  - paper-seed-coder
 goals:
   - 根据具体分词与标签约定清点每个领域的有效目标
   - 区分抽到一篇文档的概率与长期贡献的目标token份额

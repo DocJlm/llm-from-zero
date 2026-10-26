@@ -8846,7 +8846,8 @@
       "model-seed-adaptive",
       "paper-seed-adaptive",
       "lab-belief-query",
-      "course-writing-research-reports"
+      "course-writing-research-reports",
+      "model-seed-code"
     ],
     "sources": [
       {
@@ -10433,6 +10434,54 @@
     "link": "/zh-cn/papers/seed-thinking"
   },
   {
+    "id": "model-seed-code",
+    "title": "Seed代码路线：怎样挑教材，怎样补程序，怎样算速度",
+    "description": "从评分器挑错材料到扩散反复修整，区分公开模型、输入协议与可核查的计算代价。",
+    "kind": "model",
+    "part": "Seed与推理训练",
+    "order": 170,
+    "sourceChecked": "2026-10-26",
+    "family": "Seed",
+    "versions": [
+      "Seed-Coder-8B-Base",
+      "Seed-Coder-8B-Instruct",
+      "Seed-Coder-8B-Reasoning",
+      "Seed Diffusion Preview"
+    ],
+    "prerequisites": [
+      {
+        "id": "course-tokenizers-bpe",
+        "title": "文字怎样变成编号",
+        "link": "/zh-cn/course/05-text-language/tokenizers-and-bpe"
+      }
+    ],
+    "related": [
+      "paper-seed-coder",
+      "paper-seed-diffusion",
+      "course-data-mixtures",
+      "course-diffusion-language-models"
+    ],
+    "sources": [
+      {
+        "title": "Seed-Coder report",
+        "url": "https://arxiv.org/abs/2506.03524v2",
+        "version": "v2，全文及附录；与固定仓库PDF去重"
+      },
+      {
+        "title": "Seed Diffusion report",
+        "url": "https://arxiv.org/abs/2508.02193v1",
+        "version": "v1，全文；未公开参数与系统细节保持未知"
+      },
+      {
+        "title": "Seed-Coder Base配置",
+        "url": "https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Base/blob/049f843238b40ea67671836204f3d8585a679327/config.json",
+        "version": "固定配置与权重名称索引，未下载权重"
+      }
+    ],
+    "slug": "models/seed-code",
+    "link": "/zh-cn/models/seed-code"
+  },
+  {
     "id": "lab-warehouse-route",
     "title": "仓库路线实验：奖励给了1分，货却没有拿齐",
     "description": "原创有限规划任务：独立评分、SFT/PPO、真实采样与恢复、版本队列、过滤成本和CPU至多GPU设计。",
@@ -11218,6 +11267,87 @@
     ],
     "slug": "course/02-computer-python/notebooks-and-scripts",
     "link": "/zh-cn/course/02-computer-python/notebooks-and-scripts"
+  },
+  {
+    "id": "paper-seed-coder",
+    "title": "Seed-Coder带读：教师标签、筛选门槛与代码补空",
+    "description": "沿报告的数据、训练与评测链路，推导回归误差和门槛决策为何不同。",
+    "kind": "paper",
+    "part": "Seed与推理训练",
+    "order": 210,
+    "sourceChecked": "2026-10-26",
+    "originalTitle": "Seed-Coder: Let the Code Model Curate Data for Itself",
+    "originalUrl": "https://arxiv.org/abs/2506.03524v2",
+    "prerequisites": [
+      {
+        "id": "model-seed-code",
+        "title": "Seed代码路线",
+        "link": "/zh-cn/models/seed-code"
+      }
+    ],
+    "related": [
+      "model-seed-code",
+      "paper-seed-diffusion",
+      "course-data-mixtures",
+      "course-loss-input-contracts"
+    ],
+    "sources": [
+      {
+        "title": "Seed-Coder report",
+        "url": "https://arxiv.org/abs/2506.03524v2",
+        "version": "v2全46页、必要图表与附录"
+      },
+      {
+        "title": "Seed-Coder repository",
+        "url": "https://github.com/ByteDance-Seed/Seed-Coder/tree/0a7e8026d77d9d9aebac6fdb55e6eb3a160446c0",
+        "version": "固定README/示例/许可；无完整训练流水线"
+      },
+      {
+        "title": "CRUXEval指标定义",
+        "url": "https://github.com/facebookresearch/cruxeval/blob/190faf16d175b5847b0af05d937872b1fb395942/README.md",
+        "version": "只选读I/O定义与相关提示，不算该论文全文"
+      }
+    ],
+    "slug": "papers/seed-coder",
+    "link": "/zh-cn/papers/seed-coder"
+  },
+  {
+    "id": "paper-seed-diffusion",
+    "title": "Seed Diffusion带读：从遮词到纠错，再把每一轮算进成本",
+    "description": "解释离散噪声、编辑增强、轨迹筛选和块并行，并核清速度与质量的比较条件。",
+    "kind": "paper",
+    "part": "Seed与推理训练",
+    "order": 211,
+    "sourceChecked": "2026-10-26",
+    "originalTitle": "Seed Diffusion: A Large-Scale Diffusion Language Model with High-Speed Inference",
+    "originalUrl": "https://arxiv.org/abs/2508.02193v1",
+    "prerequisites": [
+      {
+        "id": "course-diffusion-language-models",
+        "title": "掩码与扩散语言模型",
+        "link": "/zh-cn/course/09-modern-architectures/diffusion-language-models"
+      }
+    ],
+    "related": [
+      "model-seed-code",
+      "paper-seed-coder",
+      "course-inference-prefill-decode",
+      "course-inference-kv-cache"
+    ],
+    "sources": [
+      {
+        "title": "Seed Diffusion technical report",
+        "url": "https://arxiv.org/abs/2508.02193v1",
+        "version": "v1全11页，公式与图表原页核读"
+      },
+      {
+        "title": "Seed Diffusion发布文",
+        "url": "https://seed.bytedance.com/en/blog/seed-research-seed-diffusion-preview-released-a-diffusion-language-model-delivering-breakthrough-2-146-tokens-s-inference-speed",
+        "version": "2025-07-31正文；与报告口径分别核对"
+      }
+    ],
+    "slug": "papers/seed-diffusion",
+    "link": "/zh-cn/papers/seed-diffusion"
   },
   {
     "id": "course-tables-vectors-matrices-tensors",
@@ -13407,7 +13537,9 @@
     "related": [
       "course-sequence-packing",
       "course-next-token-objective",
-      "course-training-controlled-experiments"
+      "course-training-controlled-experiments",
+      "model-seed-code",
+      "paper-seed-coder"
     ],
     "goals": [
       "根据具体分词与标签约定清点每个领域的有效目标",
@@ -14217,7 +14349,8 @@
     "related": [
       "course-next-token-objective",
       "course-decoder-block",
-      "course-architecture-budgets"
+      "course-architecture-budgets",
+      "paper-seed-diffusion"
     ],
     "goals": [
       "分清实际可见词、MASK、提示、回答和真正 PAD",
