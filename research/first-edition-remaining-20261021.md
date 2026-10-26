@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（Seed图像四核心报告）**：2026-10-27，Goal active，父7d8ad623。SeedEdit2024v1/Seedream3v3/SeedEdit3v2/Seedream4v3（含4.5节）4篇63页全文已读；5.0 Pro数据披露另7页，实际看48原页。8官方正文页仅文字、2索引与1旧tech壳范围另记；61观察、0新增Datawhale信用。正式389正文+7导航不变。详reading/seed-image-primary-v1.md与seed-image-primary-acceptance-v1.json。
+
+> **实际检查**：10组原创标准库有限核查，105公开数值单元与分母/挑优、文字距离、mask梯度、flow/奖励符号、方程等反例通过。新215源/派生摘要；旧636源、26正式文件、105旧数学Lab及252旧Lab113文件保持，README/新附件由当前锁保护。原始资料不提交，0模型/训练/上游代码/GPU/权重/安装/云费/新代理/试听/预览。
+
+> **直接下一与边界**：按seed-image-primary-v1/adoption-next.md补Seedream2历史、RewardDance及Hyper-BAGEL采用机制，再接专题/带读与Lab151/113增量合同。四报告和数据披露不可重复计信用；5.0架构/配方未知，网页展示媒体未看。1.8/1.4秒等原文差异保留，B/C/D候选尚未闭合完整执行方案；上批hydration与大chunk门仍在。其余Seed/家族17方向/Datawhale及公开终验继续，私有备份，未complete。
+
+
 > **最新续作定位（Seed视觉三正式页与原创附件）**：2026-10-27，Goal active，父98b4ce5d。models/seed-vision、papers/seed-vl与bagel已集成，32节18答案、两交互、Lab113独立包。正式389正文+7导航（180课程/57模型/81原文/70实验/1资源）。新增论文/Datawhale信用0，继承已读两报告114页及13采用文件。详reading/seed-vision-formal-v1.md与seed-vision-formal-acceptance-v1.json。
 
 > **实际检查**：453测试、5严格公式/10本地链接；Python648预算、4掩码784格、48时间表1908点，浏览器48预算/全部掩码与时间表一致。24明暗/屏宽22px布局、18答案、3搜索/收藏/进度、复制下载与4锚点通过；85截图实际看17。最终12成员包42818B，bac05aa7…eeee5，四份文件与HTTP同SHA且独立解压运行通过；设计澄清同种子内配对，结果同字节。636源记录/105旧数学Lab/252旧Lab113文件保持，README仅追加。

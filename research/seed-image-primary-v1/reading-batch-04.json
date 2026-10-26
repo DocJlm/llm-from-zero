@@ -1,0 +1,12 @@
+[
+  {"id":"SI025","source":"seededit3-v2","status":"full_report_read","pages":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"original_pages_viewed":[2,3,5,6,7,8,9,10],"observation":"全15页含方法、评价、参考和附录已读，实际核8原页、7图及公式1。新版面向真实输入的编辑，和2024版主要修生成图的任务域分开；论文介绍与实际本地模型执行完全分开。"},
+  {"id":"SI026","source":"seededit3-v2","status":"report_range_read","pages":[1,3,4,5],"original_pages_viewed":[3,5],"observation":"四种来源各补不同缺口：重生成合成、专门编辑器、传统算子、视频帧/多拍。后者先CLIP/光流粗筛再VLM差异标注，视频本来有关系不保证是合格指令编辑对；直接混合会受编辑风格与真实/合成域差异影响。"},
+  {"id":"SI027","source":"seededit3-v2","status":"report_range_read","pages":[5,6,7],"original_pages_viewed":[5,6,7],"observation":"meta-info分任务标签、重写指令与保留标签三层。先找两图差异/相同点，再写指令，避免原提示漏掉副作用。默认编辑标签用于所有测试输入；双向编辑需重新描述、过滤和对齐，不是把正向提示原样套回去。图文中的pixel-level tagging没有给具体稠密掩码shape，不能补成已公开像素监督实现。"},
+  {"id":"SI028","source":"seededit3-v2","status":"report_range_read","pages":[6,7,8],"original_pages_viewed":[6,7,8],"observation":"ViT→SeedVLM负责高层意图，VAE→因果扩散保留细节，独立meta embedding与time embedding结合；替换3.0底座及移除refiner并非只增加数据。多比例pack与按分辨率逐级训练调token上限来保持batch规模，未给足以重建模型的层数/权重。"},
+  {"id":"SI029","source":"seededit3-v2","status":"report_range_read","pages":[7,8],"original_pages_viewed":[8],"observation":"公式1的速度目标为ε−x1，另加各专家Ri项；只有估计输出可信的时间及合适指令才启用，例如要求换脸时不奖励脸部身份保持。原式正号并未解释Ri/λi符号约定，不能直接把越高越好的奖励加进最小化loss；需要明确损失化或权重约定后再做原创示例。"},
+  {"id":"SI030","source":"seededit3-v2","status":"report_range_read","pages":[8,9],"original_pages_viewed":[8,9],"observation":"CFG蒸馏将guidance scale嵌入与时间结合以一轮前向替代两分支；还用轨迹/噪声参考/时间采样及量化。64秒到8秒的8倍明确不含VLM；整条请求另报10—15秒，不能把8秒当完整编辑延迟，更不能按速度反推参数量。"},
+  {"id":"SI031","source":"seededit3-v2","status":"report_range_read","pages":[3,9,11],"original_pages_viewed":[3,9],"observation":"图2点大小对GPT/Gemini按速度假设，不是公开参数量；雷达可用/满意率轴最大值60%/30%，与其他0—5评分不同尺度。图6通过image/text CFG变动得到多点，正文称3.0黄色而图中是蓝色，按图例/标签识别并留文字差异。"},
+  {"id":"SI032","source":"seededit3-v2","status":"report_range_read","pages":[9,10,11],"original_pages_viewed":[9,10],"observation":"内部测试仅给数百真实/生成图概述，无完整请求分母。商业产品经网页四次生成挑视觉最佳，未响应请求从分数中略去；Step1X用1024。故56.1%可用率与37.1/30.3的比较不是单次请求、失败全保留的成功率；需把重试预算、挑选和响应覆盖显式列出。"},
+  {"id":"SI033","source":"seededit3-v2","status":"report_range_read","pages":[1,11],"observation":"作者定义可用为不满意点<3、满意为0，三方面0—5评分之外另统计百分率。1.6到3.0的38.4→56.1为17.7个百分点；不能把满意率和可用率当同一阈值，不能由均值推回逐请求通过数。"},
+  {"id":"SI034","source":"seededit3-v2","status":"report_range_read","pages":[2,10,11,15],"original_pages_viewed":[2,10],"observation":"图1计时器示例05:00→03:55符合向前1分5秒的示例；图7含手势、换背景衣着、还原食材、去椅背、改文字与夜景，保留和执行必须同时看。版本历史同时改数据、合并、奖励与底座，不能当每个因素完全隔离的消融。附录来源声明不是本项目复制上游图像的许可确认，本批只留私有参考快照。"}
+]
