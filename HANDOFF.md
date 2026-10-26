@@ -1,5 +1,12 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Seedance原文与评价核查）**：2026-10-27，Goal active，父e7c09e5a。1.0 v2/1.5Pro v3/2.0 v1三报告63页、26图28表及附录全部已读；另2.0/2.5数据摘要各6页、六官方网页文字363行。实际看54原页，46条范围与观察，Datawhale新增0。详reading/seed-video-primary-v1.md与seed-video-primary-acceptance-v1.json。
+
+> **实际核查与边界**：11组有限核查通过：2008原表数值、163独立手工校验值、80支持标记与10数据区间边界；VAE首帧、时空/条件mask、时间身份错配、门槛联合界与分阶段耗时反例。最终表格tables-extracted-v3；原文0.56量表异常、20可见行/22项口径等保持未解，不擅自修正。192来源/派生摘要；旧1004源与38正式文件保全。0模型/训练/GPU/云费/代理/试听/动态观看/新依赖/预览。
+
+> **直接下一步**：按seed-video-primary-v1/adoption-next.md制作Seed视频4正式页、3聚焦交互及独立CPU附件，闭合Lab152/153完整增量设计；已读不重计。394正文+7导航不变，本批未改docs/labs。其余Seed/家族17方向/Datawhale、旧hydration/性能门与公开终验继续；持续私有备份，未complete。
+
+
 > **最新续作定位（Seed图像正式接入）**：2026-10-27，Goal active，父1a8489b3。五正式页（Seed图像总览、Seedream、SeedEdit、RewardDance、Hyper-BAGEL）、两原创交互、独立CPU附件及Lab151/113的B/C/D完整增量设计已局部验收。394正文+7导航，新增51节30答案；复用既有7报告130页及5Pro披露7页，新增论文/Datawhale/媒体阅读信用为0。详reading/seed-image-formal-v1.md和seed-image-formal-acceptance-v1.json。
 
 > **实际核验与边界**：460测试通过、生产构建通过；20有限组199公开数值、13篡改拒绝、ZIP隔离重跑与网站/浏览器/HTTP下载一致。40布局、34对比度、5搜索/收藏/书签、3锚点、代码复制通过；52截图实际看10。1004来源摘要、5710旧Lab原样/2README仅追加、20旧正式文件保全。新模型/训练/GPU/云费/代理/试听均0；B/C/D新入口尚未实现或执行。专属预览及浏览器已关闭。
