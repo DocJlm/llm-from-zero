@@ -23,6 +23,7 @@ related:
   - model-qwen3
   - course-multi-token-prediction
   - model-seed-thinking
+  - model-seed-adaptive
 goals:
   - 按原位置派发并收回专家输出，区分原门权与重新归一化
   - 解释离散选择和连续门权的不同梯度路径

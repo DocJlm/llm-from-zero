@@ -14,6 +14,8 @@ related:
   - course-application-client
   - course-organizing-prompts
   - course-checking-answer-evidence
+  - paper-seed-adaptive
+  - lab-belief-query
 goals:
   - 沿同一次调用分清模型提议、应用准入、实际执行和结果观察
   - 写出两件有限工具的完整参数合同并解释应用还要检查什么

@@ -19,7 +19,9 @@
     "lab-two-counter",
     "model-seed-thinking",
     "course-inference-kv-cache",
-    "course-inference-prefill-decode"
+    "course-inference-prefill-decode",
+    "model-seed-adaptive",
+    "lab-belief-query"
   ],
   "sources": [
     {

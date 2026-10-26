@@ -21,6 +21,7 @@ related:
   - model-deepseek-v3
   - model-mimo-7b
   - model-olmo-3
+  - model-seed-adaptive
 sources:
   - title: DeepSeek-R1
     url: https://arxiv.org/abs/2501.12948v2
