@@ -146,3 +146,8 @@ python -B check-material.py --material my-material --output my-material-check
 
 不能。这里是程序振荡器和原创控制特征，没有人类语言发音。数值正确只支持所检查的物理与数据合同，不能替代自然语音识别或听评。
 </details>
+
+
+## Seed声音原创伴随包
+
+[seed-audio-v1](../106-speech-generation/seed-audio-v1/README.md)增加14组可运行有限核查和独立保存记录复核，覆盖上下文概率、语义提交、奖励平顶与历史表格。DESIGN.md冻结B1/B2材料、划分/对照、C真实媒体/盲听/计时和D CPU至多GPU资源与恢复；新增B/C/D入口尚未实现或执行。原代码、材料和结果不重写，不把算术通过当新的语音模型成绩。

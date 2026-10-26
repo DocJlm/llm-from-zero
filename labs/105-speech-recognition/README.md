@@ -103,3 +103,8 @@ python labs/105-speech-recognition/transcript_metrics_probe.py --output labs/105
 ## 来源与后续
 
 ICML2006作者托管论文、PyTorch2.9接口与当前2.9.1+cpu Python包装层已读，来源与SHA在`research/manifests/multimodal-asr-ctc-v1.json`；未读原生C++/CUDA内核。Whisper采用文件的11份/3398行完整阅读与限定数据解析见`research/reading/multimodal-asr-whisper-code-v1.md`及同名manifest/JSONL，原27页论文和旧三源码阅读复用。本文实验脚本与CTC教学实现为原创，原Whisper代码未修改。后续范围见`DESIGN.md`与`research/reading/multimodal-asr-intake-design-v1.md`。
+
+
+## Seed声音原创伴随包
+
+[seed-audio-v1](../106-speech-generation/seed-audio-v1/README.md)增加14组可运行有限核查和独立保存记录复核，覆盖上下文概率、语义提交、奖励平顶与历史表格。DESIGN.md冻结B1/B2材料、划分/对照、C真实媒体/盲听/计时和D CPU至多GPU资源与恢复；新增B/C/D入口尚未实现或执行。原代码、材料和结果不重写，不把算术通过当新的语音模型成绩。

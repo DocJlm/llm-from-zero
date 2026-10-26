@@ -105,3 +105,8 @@ python -B evaluate.py --data my-workflow/data --G my-workflow/runs/timed-G-v2 --
 ## Seed视频原创伴随包
 
 [seed-video-v1](../152-turning-boat/seed-video-v1/README.md)提供11组可运行有限核查与独立保存记录复核。DESIGN.md完整冻结双角色路径修改、时间/身份对照、服务评价与CPU至八GPU预算和恢复；B/C/D新增入口未实现或执行。原实验、数据和质量记录保持，算术通过不替代模型学习。
+
+
+## Seed声音原创伴随包
+
+[seed-audio-v1](../106-speech-generation/seed-audio-v1/README.md)增加14组可运行有限核查和独立保存记录复核，覆盖上下文概率、语义提交、奖励平顶与历史表格。DESIGN.md冻结B1/B2材料、划分/对照、C真实媒体/盲听/计时和D CPU至多GPU资源与恢复；新增B/C/D入口尚未实现或执行。原代码、材料和结果不重写，不把算术通过当新的语音模型成绩。

@@ -202,3 +202,8 @@ W3C Web Audio 2021-06-17推荐标准仅选读currentTime、baseLatency、outputL
 第1—3节的23小节已逐段复核固定原文与A1旧报告，五处概念/变量/评价措辞澄清见research/reading/multimodal-speech-generation-semantic-review-1-3-v1.md。静态v11核475公式/106显示，六解答及第4—9节内容未改。下一段从第4节开始；本记录不表示已经完成全章、独立子代理或浏览器验收。
 
 第4—9节65小节已接续审完，十三处修订记录在research/reading/multimodal-speech-generation-semantic-review-4-9-v1.md。关键纠正：残差标签左移漏首目标而末输出ignore；同词多错误不能重复增加有错词分子。原A/B/C与训练结果均正确保留。新增八项有限算术/只读对照通过，静态v12为476公式/106显示、64正文外链；下一步是交互、正式1610和站点检查。
+
+
+## Seed声音原创伴随包
+
+[seed-audio-v1](seed-audio-v1/README.md)增加14组可运行有限核查和独立保存记录复核，覆盖上下文概率、语义提交、奖励平顶与历史表格。DESIGN.md冻结B1/B2材料、划分/对照、C真实媒体/盲听/计时和D CPU至多GPU资源与恢复；新增B/C/D入口尚未实现或执行。原代码、材料和结果不重写，不把算术通过当新的语音模型成绩。

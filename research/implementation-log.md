@@ -5018,3 +5018,10 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 - **最新续作定位（Seed语音原文）**：2026-10-27，Goal active，父5100f28a。Seed-TTS v1、Seed-ASR v2、CLASI v2、LiveInterpret2 v3四报告83页（27图40表）全文及附录已读；4官方博客413行、8静态图，实际看52原页。55条阅读观察，Datawhale新增0。详reading/seed-audio-primary-v1.md与seed-audio-primary-acceptance-v1.json。
 - **实际核查与保全**：14组有限核查最终v4通过，171个PDF选定数值、71个图表数值及公式/分母/奖励反例；7处页码与基线名修复、舍入边界失败日志保留。230来源/派生摘要；旧192视频来源与38正式文件保全。原文图表/百分比/SVIP边界疑点保持未知；产品JS壳不计通读。0模型/训练/GPU/云费/代理/试听/动态视频/新依赖/构建/预览。
 - **直接下一步**：按seed-audio-primary-v1/adoption-next.md制作语音家族/四报告/全双工/场景音频7正式页、3聚焦交互及独立CPU附件，闭合既有音频实验增量设计；之后Seed3D等必要分支。 398正文+7导航不变，本批未改docs/labs。其余家族/17方向/Datawhale、旧hydration/性能门与公开终验继续；私有push不是首版验收，未complete。
+
+
+## 2026-10-27：Seed声音七页、三交互与完整增量实验设计
+
+- **最新续作定位（Seed声音正式接入）**：2026-10-27，Goal active，父29df40cd。语音家族、TTS、ASR、CLASI、LiveInterpret2、全双工、场景声音7正式页，3交互、独立CPU包及四音频Lab完整增量设计局部验收。405正文+7导航，68节42答案5公式；复用4报告83页、4博客413行和8静态图，新增论文/Datawhale/动态媒体/试听信用0。
+- **实际检查与保全**：475测试、最终build-v3、56最终明暗/四宽度/22px布局（累计80）、新交互表格单元格19.8px、42答案、7搜索/收藏/进度恢复、3锚点、52对比度、复制与实际下载。14有限组242个所选数值，13篡改拒绝、16成员ZIP隔离重跑；230来源/46原核查、33旧正式与9764旧Lab索引记录保全，120根文件精确、4README只追加。新B/C/D入口未实现，0模型/训练/GPU/云费/代理。容器及表格字号两次修正、B2设计原件均保留。
+- **直接下一步**：按seed-audio-formal-v1/adoption-next.md先审全站表格字号继承（VitePress默认单元格14px已定位），再接Seed3D/DepthAnything3必要原文；继续其余家族/17方向/Datawhale及整书终验。 当前批无页面运行错误，旧hydration与大chunk性能门继续；私有push不是完整首版验收。详reading/seed-audio-formal-v1.md与seed-audio-formal-acceptance-v1.json。

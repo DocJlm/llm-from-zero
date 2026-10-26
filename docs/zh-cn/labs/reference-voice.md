@@ -291,3 +291,12 @@ python -B check-material.py --material my-material --output my-material-check
 
 不能。这里是程序振荡器和原创控制特征，没有人类语言发音。数值正确只支持所检查的物理与数据合同，不能替代自然语音识别或听评。
 </details>
+
+
+## 继续阅读Seed声音机制与同传
+
+[Seed声音专题](/zh-cn/models/seed-audio)区分听写、合成、同传、全双工与场景生成。[Seed-TTS](/zh-cn/papers/seed-tts)解释音色解耦，[Seed-ASR交互](/zh-cn/papers/seed-asr#context-speech)展示上下文与声学冲突，[CLASI交互](/zh-cn/papers/clasi#interpretation-commit)比较首词、全程等待和遗漏，[LiveInterpret奖励交互](/zh-cn/papers/seed-liveinterpret#speech-reward)检查只追时长的漏洞。
+
+[全双工带读](/zh-cn/papers/seed-full-duplex)继续到播放期间的收听与打断，[场景音频带读](/zh-cn/papers/seed-scene-audio)连接人物、台词和环境声。下载[声音原创伴随包](/labs/seed-audio/seed-audio-v1.zip)，解压运行`python -B run.py --out outputs/my-run`，再用`python -B verify_saved.py outputs/my-run`核保存记录。
+
+包内14组有限核查使用242个所选公开数值及原创反例；DESIGN.md另给上下文学习、读写策略、真实媒体评价与CPU至多GPU完整增量设计。B/C/D新增入口尚未实现或执行，既有实验结果保持各自范围。

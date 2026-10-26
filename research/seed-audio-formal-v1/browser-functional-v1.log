@@ -1,0 +1,38 @@
+### Result
+{"passed":true,"table_states":15,"additional_checks":11,"keyboard_ranges":true,"all_resets":true,"rows":[{"widget":"context","alpha":0,"threshold":0,"text":"只按混合：星河；声学筛选后：星河"},{"widget":"context","alpha":9,"threshold":0,"text":"只按混合：星核；声学筛选后：星核"},{"widget":"context","alpha":9,"threshold":0.05,"text":"只按混合：星核；声学筛选后：星禾"},{"widget":"context","alpha":9,"threshold":0.9,"text":"只按混合：星核；声学筛选后：没有候选"},{"widget":"context","alpha":20,"threshold":0.2,"text":"只按混合：星核；声学筛选后：星河"},{"widget":"commit","policy":"stable","now":0,"coverage":"0 / 3","average":"尚不能计算","first":"尚不能计算"},{"widget":"commit","policy":"stable","now":3,"coverage":"1 / 3","average":"尚不能计算","first":"3.00秒"},{"widget":"commit","policy":"stable","now":18,"coverage":"3 / 3","average":"1.00秒","first":"3.00秒"},{"widget":"commit","policy":"late-tail","now":18,"coverage":"3 / 3","average":"3.67秒","first":"3.00秒"},{"widget":"commit","policy":"omit","now":18,"coverage":"2 / 3","average":"尚不能计算","first":"3.00秒"},{"widget":"reward","ratio":0,"expected":"1.00"},{"widget":"reward","ratio":1,"expected":"1.00"},{"widget":"reward","ratio":1.25,"expected":"0.50"},{"widget":"reward","ratio":2,"expected":"-1.00"},{"widget":"reward","ratio":3,"expected":"-1.00"}],"audit":{"errors":[],"consoleErrors":[],"consoleWarnings":[],"failedRequests":[]}}
+### Ran Playwright code
+```js
+await (async page => {
+ const assert=(v,m)=>{if(!v)throw Error(m)},base='http://127.0.0.1:4228/llm-from-zero/zh-cn/',rows=[];
+ const set=async(s,v)=>{await page.locator(s).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))},String(v));await page.waitForTimeout(50)};
+ const text=s=>page.locator(s).innerText();
+ await page.goto(base+'papers/seed-asr');await page.locator('[data-context-speech]').waitFor();await page.locator('[data-context-reset]').click();
+ assert((await text('[data-context-winner]')).includes('声学筛选后：星禾'),'initial context');
+ for(const [alpha,threshold,winner] of [[0,0,'星河'],[9,0,'星核'],[9,.05,'星禾'],[9,.9,'没有候选'],[20,.2,'星河']]){
+  await set('[data-context-alpha]',alpha);await set('[data-context-threshold]',threshold);const s=await text('[data-context-winner]');assert(s.endsWith(winner),s);rows.push({widget:'context',alpha,threshold,text:s});
+ }
+ await page.locator('[data-context-reset]').click();await page.locator('[data-context-alpha]').focus();await page.keyboard.press('Home');assert(await page.locator('[data-context-alpha]').inputValue()==='0','keyboard Home');await page.keyboard.press('End');assert(await page.locator('[data-context-alpha]').inputValue()==='20','keyboard End');
+ await page.goto(base+'papers/clasi');await page.locator('[data-interpretation-commit]').waitFor();
+ for(const [policy,now,coverage,average] of [['stable',0,'0 / 3','尚不能计算'],['stable',3,'1 / 3','尚不能计算'],['stable',18,'3 / 3','1.00秒'],['late-tail',18,'3 / 3','3.67秒'],['omit',18,'2 / 3','尚不能计算']]){
+  await page.locator('[data-commit-policy]').selectOption(policy);await set('[data-commit-time]',now);
+  assert(await text('[data-commit-coverage]')===coverage,'coverage');assert(await text('[data-commit-mean]')===average,'full mean');
+  rows.push({widget:'commit',policy,now,coverage,average,first:await text('[data-commit-first]')});
+ }
+ await page.locator('[data-commit-reset]').click();assert(await page.locator('[data-commit-time]').inputValue()==='10','commit reset');
+ await page.goto(base+'papers/seed-liveinterpret');await page.locator('[data-speech-reward]').waitFor();
+ for(const [ratio,expected] of [[0,'1.00'],[1,'1.00'],[1.25,'0.50'],[2,'-1.00'],[3,'-1.00']]){
+  await set('[data-reward-ratio]',ratio);assert((await text('[data-reward-time]')).endsWith(expected),'time reward');rows.push({widget:'reward',ratio,expected});
+ }
+ await set('[data-reward-quality]',0);assert(await text('[data-reward-total="0"]')===await text('[data-reward-total="1"]'),'duration tie');
+ await set('[data-reward-quality]',1);assert(await text('[data-reward-total="0"]')==='2.00','full quality');assert(await text('[data-reward-total="1"]')==='1.40','omission quality');
+ await set('[data-reward-lag]',0);assert(await text('[data-reward-lag-value]')==='-2.00','lag plateau');
+ await set('[data-reward-kl]',0);await set('[data-reward-gain]',5);assert((await text('[data-reward-factor]')).includes('0.00；失去'),'zero multiplier');
+ await set('[data-reward-gain]',6);assert((await text('[data-reward-factor]')).includes('-0.20；失去'),'negative multiplier');
+ await page.locator('[data-reward-reset]').click();assert(await page.locator('[data-reward-gain]').inputValue()==='1','reward reset');
+ return {passed:true,table_states:15,additional_checks:11,keyboard_ranges:true,all_resets:true,rows,audit:page.__seedAudioAudit};
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4228/llm-from-zero/zh-cn/papers/seed-liveinterpret
+- Page Title: LiveInterpret 2.0带读：译得对、说得快，还要不漏话 | 零基础入门大模型

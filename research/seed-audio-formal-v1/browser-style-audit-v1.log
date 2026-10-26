@@ -1,0 +1,6 @@
+### Result
+{"font":"22px","cells":[{"tag":"TABLE","font":"19.8px","parentFont":"22px"},{"tag":"CAPTION","font":"19.8px","parentFont":"19.8px"},{"tag":"TH","font":"14px","parentFont":"19.8px"},{"tag":"TH","font":"14px","parentFont":"19.8px"},{"tag":"TH","font":"14px","parentFont":"19.8px"},{"tag":"TH","font":"14px","parentFont":"19.8px"},{"tag":"TH","font":"14px","parentFont":"19.8px"},{"tag":"TH","font":"14px","parentFont":"19.8px"},{"tag":"TD","font":"14px","parentFont":"19.8px"},{"tag":"TD","font":"14px","parentFont":"19.8px"}]}
+### Ran Playwright code
+```js
+await (async page => ({font: await page.locator(".seed-audio-lab").evaluate(e=>getComputedStyle(e).fontSize), cells: await page.locator(".sa-scroll table,.sa-scroll th,.sa-scroll td,.sa-scroll caption").evaluateAll(xs=>xs.slice(0,10).map(e=>({tag:e.tagName,font:getComputedStyle(e).fontSize,parentFont:getComputedStyle(e.parentElement).fontSize})))}))(page);
+```

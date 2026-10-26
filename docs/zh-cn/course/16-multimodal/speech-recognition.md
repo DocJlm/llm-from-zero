@@ -1899,3 +1899,12 @@ $$
 最后，这份清单是作者构造材料，表中失败标记和时长不是实测录音或硬件事件。可以用它验证报告算法，不能把修正后的27.27%、18.18%或46.67%当成某个真实语音模型的成绩。
 
 </details>
+
+
+## 继续阅读Seed声音机制与同传
+
+[Seed声音专题](/zh-cn/models/seed-audio)区分听写、合成、同传、全双工与场景生成。[Seed-TTS](/zh-cn/papers/seed-tts)解释音色解耦，[Seed-ASR交互](/zh-cn/papers/seed-asr#context-speech)展示上下文与声学冲突，[CLASI交互](/zh-cn/papers/clasi#interpretation-commit)比较首词、全程等待和遗漏，[LiveInterpret奖励交互](/zh-cn/papers/seed-liveinterpret#speech-reward)检查只追时长的漏洞。
+
+[全双工带读](/zh-cn/papers/seed-full-duplex)继续到播放期间的收听与打断，[场景音频带读](/zh-cn/papers/seed-scene-audio)连接人物、台词和环境声。下载[声音原创伴随包](/labs/seed-audio/seed-audio-v1.zip)，解压运行`python -B run.py --out outputs/my-run`，再用`python -B verify_saved.py outputs/my-run`核保存记录。
+
+包内14组有限核查使用242个所选公开数值及原创反例；DESIGN.md另给上下文学习、读写策略、真实媒体评价与CPU至多GPU完整增量设计。B/C/D新增入口尚未实现或执行，既有实验结果保持各自范围。
