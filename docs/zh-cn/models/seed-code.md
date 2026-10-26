@@ -5,12 +5,13 @@
   "description": "从评分器挑错材料到扩散反复修整，区分公开模型、输入协议与可核查的计算代价。",
   "kind": "model", "part": "Seed与推理训练", "order": 170,
   "sourceChecked": "2026-10-26", "family": "Seed",
-  "versions": ["Seed-Coder-8B-Base", "Seed-Coder-8B-Instruct", "Seed-Coder-8B-Reasoning", "Seed Diffusion Preview"],
+  "versions": ["Seed-Coder-8B-Base", "Seed-Coder-8B-Instruct", "Seed-Coder-8B-Reasoning", "Seed Diffusion Preview", "Stable-DiffCoder-8B-Base", "Stable-DiffCoder-8B-Instruct"],
   "prerequisites": [{"id":"course-tokenizers-bpe","title":"文字怎样变成编号","link":"/zh-cn/course/05-text-language/tokenizers-and-bpe"}],
-  "related": ["paper-seed-coder", "paper-seed-diffusion", "course-data-mixtures", "course-diffusion-language-models"],
+  "related": ["paper-seed-coder", "paper-seed-diffusion", "paper-stable-diffcoder", "course-data-mixtures", "course-diffusion-language-models"],
   "sources": [
     {"title":"Seed-Coder report","url":"https://arxiv.org/abs/2506.03524v2","version":"v2，全文及附录；与固定仓库PDF去重"},
     {"title":"Seed Diffusion report","url":"https://arxiv.org/abs/2508.02193v1","version":"v1，全文；未公开参数与系统细节保持未知"},
+    {"title":"Stable-DiffCoder report","url":"https://arxiv.org/abs/2601.15892v2","version":"v2全文与公开推理采用路径；固定8B配置"},
     {"title":"Seed-Coder Base配置","url":"https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Base/blob/049f843238b40ea67671836204f3d8585a679327/config.json","version":"固定配置与权重名称索引，未下载权重"}
   ]
 }
@@ -83,7 +84,23 @@ Seed Diffusion在前80%的扩散训练步骤使用mask噪声，在后20%额外�
 
 推理采用块内并行、块间有顺序的方式：先完成前一块，缓存其信息，再处理后一块。因此它并不是“整段代码只计算一次就完成”。每轮处理多个位置也有开销，改错、反复修改和最终验证都需要计入成本。进一步推导见[Seed Diffusion带读](/zh-cn/papers/seed-diffusion)与[扩散语言模型主线](/zh-cn/course/09-modern-architectures/diffusion-language-models)。
 
-## 7. 一项编辑分数提高，不代表所有编辑任务都提高
+## 7. Stable-DiffCoder怎样把旧知识接到新练习上
+
+2026年的Stable-DiffCoder沿用Seed-Coder架构、数据与训练流程，把研究重点放在“已会写代码的AR模型怎样稳定转为小块扩散”。最终8B从退火前检查点继续训练1.3T token，采用块长4、8192上下文和无logit shift，再使用原SFT数据。这1.3T是新增阶段的消费，不能抹去此前的AR训练成本。
+
+它用逐渐增加腐化难度的warmup缓和切换，还处理小块训练里的空监督：四个位置各以1/4概率遮住，平均空一格，却有81/256的概率一格都没空。把概率下限设为1/4只保证期望；抽到零空位后均匀补遮一位，才保证这一块产生监督。两种操作改变的分布不同。
+
+| 路线 | 本页关注的问题 | 不应混同的部分 |
+| --- | --- | --- |
+| Seed-Coder | 怎样筛选教材、补全与后训练 | 教师评分不等于程序正确性 |
+| Seed Diffusion Preview | 怎样允许编辑扰动、挑轨迹并减少生成成本 | 未公开完整规模，不能自动写成8B |
+| Stable-DiffCoder-8B | 怎样从AR继续训练成稳定的小块扩散模型 | 1.3T不是从零总成本，8192不是32K |
+
+公开Stable Base和Instruct都是32层配置，但tokenizer仍有32768的长度字段。分析训练范围应以对应模型与报告的8192为准，不能把分词器提示当作扩窗验证。公开推理先完成一块，再缓存干净内容；去噪的临时KV会被裁掉。例子中steps=8可以对应完整12次调用，因为还包含提示预填和干净块回填。
+
+继续阅读[Stable-DiffCoder带读](/zh-cn/papers/stable-diffcoder)，可操作精确概率与缓存面板，并下载标准库伴随包。它还并列报告提升和退步：CanItEdit从Seed-Coder的50.5到60.0，Aider whole两次尝试却由57.1降到54.9。不同编辑协议不能用一个数字互相替代。
+
+## 8. 一项编辑分数提高，不代表所有编辑任务都提高
 
 报告里，Diffusion的CanItEdit为54.3，Coder Instruct为50.5，相差3.8个百分点；但Aider whole格式、两次尝试条件下，前者44.4，后者57.1。不同题集、修改格式和重试机制，会测试不同能力。不能只选一个更好的数字称作普遍胜出。
 
@@ -100,7 +117,7 @@ python -B -X utf8 verify_saved.py results/my-run
 
 包内含704份程序的生成与独立评分、固定条件、完整资源设计和来源。已有输出目录会拒绝覆盖；得到的模型调用次数应为0。筛选、补空与编辑小例子是解析机制实验，未运行的小模型与多GPU条件在设计文档中单列。
 
-## 8. 阅读检查
+## 9. 阅读检查
 
 <details class="check-question"><summary>1. 教师打9分，就能把文件记作正确程序吗？</summary>不能。教师可能评价注释、结构与训练效用。程序是否符合需求还需要独立检查；评分高与正确性不能互相替代。</details>
 

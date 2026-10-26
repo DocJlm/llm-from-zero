@@ -6,7 +6,7 @@
   "originalTitle":"Seed Diffusion: A Large-Scale Diffusion Language Model with High-Speed Inference",
   "originalUrl":"https://arxiv.org/abs/2508.02193v1",
   "prerequisites":[{"id":"course-diffusion-language-models","title":"掩码与扩散语言模型","link":"/zh-cn/course/09-modern-architectures/diffusion-language-models"}],
-  "related":["model-seed-code","paper-seed-coder","course-inference-prefill-decode","course-inference-kv-cache"],
+  "related":["model-seed-code","paper-seed-coder","paper-stable-diffcoder","course-inference-prefill-decode","course-inference-kv-cache"],
   "sources":[
     {"title":"Seed Diffusion technical report","url":"https://arxiv.org/abs/2508.02193v1","version":"v1全11页，公式与图表原页核读"},
     {"title":"Seed Diffusion发布文","url":"https://seed.bytedance.com/en/blog/seed-research-seed-diffusion-preview-released-a-diffusion-language-model-delivering-breakthrough-2-146-tokens-s-inference-speed","version":"2025-07-31正文；与报告口径分别核对"}

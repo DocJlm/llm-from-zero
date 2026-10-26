@@ -23,6 +23,7 @@ related:
   - course-decoder-block
   - course-architecture-budgets
   - paper-seed-diffusion
+  - paper-stable-diffcoder
 goals:
   - 分清实际可见词、MASK、提示、回答和真正 PAD
   - 推导固定 token 分母的 1/t 目标，并解释固定遮盖数估计的条件

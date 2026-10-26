@@ -157,6 +157,8 @@ export default {
     app.component('SeedCodeFilterLab', defineAsyncComponent(() => import('./components/SeedCodeFilterLab.vue')))
     app.component('SeedCodeFillingLab', defineAsyncComponent(() => import('./components/SeedCodeFillingLab.vue')))
     app.component('SeedCodeDiffusionLab', defineAsyncComponent(() => import('./components/SeedCodeDiffusionLab.vue')))
+    app.component('StableMaskLab', defineAsyncComponent(() => import('./components/StableMaskLab.vue')))
+    app.component('StableCacheLab', defineAsyncComponent(() => import('./components/StableCacheLab.vue')))
     app.component('OneParameterLab', OneParameterLab)
     app.component('SamplingLab', SamplingLab)
     app.component('AttentionLab', AttentionLab)

@@ -1,0 +1,16 @@
+### Result
+{"passed":true,"worst_fraction_layouts":3,"full_cache_layouts":2,"metrics":[{"root":320,"width":272,"scroll":270,"value":"312473281/75497472"},{"root":320,"width":272,"scroll":270,"value":"312473281/75497472"},{"root":1365,"width":613,"scroll":611,"value":"312473281/75497472"}],"screenshots":["output/playwright/stable-diffcoder-formal-v1/mask-full-eight-320-light.png","output/playwright/stable-diffcoder-formal-v1/mask-full-eight-320-dark.png","output/playwright/stable-diffcoder-formal-v1/mask-full-eight-1365-light.png","output/playwright/stable-diffcoder-formal-v1/cache-full-320-dark.png","output/playwright/stable-diffcoder-formal-v1/cache-full-1365-light.png"]}
+### Ran Playwright code
+```js
+await (async page => {
+ const assert=(v,m)=>{if(!v)throw Error(m)},shots=[],metrics=[];await page.goto('http://127.0.0.1:4222/llm-from-zero/zh-cn/papers/stable-diffcoder');await page.waitForFunction(()=>!!document.querySelector('#app')?.__vue_app__);const mask=page.locator('[data-stable-mask]'),cache=page.locator('[data-stable-cache]');await mask.waitFor();await cache.waitFor();
+ await mask.locator('select').nth(0).selectOption('8');await mask.locator('select').nth(1).selectOption('uniform');await mask.locator('select').nth(2).selectOption('nonempty');
+ for(const [width,dark] of [[320,false],[320,true],[1365,false]]){await page.setViewportSize({width,height:900});await page.evaluate(d=>document.documentElement.classList.toggle('dark',d),dark);await page.waitForTimeout(350);const m=await mask.evaluate(e=>({root:document.documentElement.scrollWidth,width:e.getBoundingClientRect().width,scroll:e.scrollWidth,value:e.querySelector('[data-mask-expected]').textContent}));assert(m.root<=width+1&&m.scroll<=m.width+1&&m.value==='312473281/75497472','large fraction');metrics.push(m);const path=`output/playwright/stable-diffcoder-formal-v1/mask-full-eight-${width}-${dark?'dark':'light'}.png`;await mask.screenshot({path,animations:'disabled'});shots.push(path)}
+ for(const [width,dark] of [[320,true],[1365,false]]){await page.setViewportSize({width,height:900});await page.evaluate(d=>document.documentElement.classList.toggle('dark',d),dark);await cache.getByRole('button',{name:'重置为5个提示、8步',exact:true}).click();for(let i=0;i<5;i++)await cache.getByRole('button',{name:'下一步',exact:true}).click();await page.waitForTimeout(350);const path=`output/playwright/stable-diffcoder-formal-v1/cache-full-${width}-${dark?'dark':'light'}.png`;await cache.screenshot({path,animations:'disabled'});shots.push(path)}
+ return {passed:true,worst_fraction_layouts:3,full_cache_layouts:2,metrics,screenshots:shots};
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4222/llm-from-zero/zh-cn/papers/stable-diffcoder
+- Page Title: Stable-DiffCoder带读：四格补空、训练热身与缓存记账 | 零基础入门大模型
