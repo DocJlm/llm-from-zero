@@ -1,5 +1,12 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Seed形式数学三候选与独立实验）**：2026-10-26，Goal active，父10d52aad。模型路线与1.0/1.5两带读候选共34节18答案、5公式9本地互链；Lab63/proof-search-v1已实现有限证明/反模型/缓存/根预算与保存续作。正式383正文+7导航保持，无新增论文或Datawhale信用。详reading/seed-prover-companion-v1.md与seed-prover-companion-acceptance-v1.json。
+
+> **实际检查**：1024不同构世界640/128/256，2048目标×256赋值参照；默认512测试目标×4策略全核通过，4收紧预算8192结果；12测试含5376小域对照。项目外全跑及3项后故障续作各6文件同字节。正式包package-v2/proof-search-v1.zip为37成员533350字节，首包缺独立许可已被替代；459旧文件/349源摘要保持，0Lean/神经/训练。
+
+> **直接下一与边界**：按seed-prover-companion-v1/adoption-next.md做证明依赖与根预算两交互、三页正式集成/下载/站点局部验收；候选目前不计正式，异步并发/Lean/GPU训练仍为完整设计。继续其余Seed/全家族17方向/Datawhale与终验，0安装/权重/GPU/云费/新代理/试听/预览，持续私有备份，未complete。
+
+
 > **最新续作定位（Seed逐步证明历史与源码）**：2026-10-26，Goal active，父61681316。BFS v3/Delta v1/BFS-V2 v2全74页已读，46原页/21图3表3算法，104观察、3篇去重全文；两核心报告沿用上批。正式383正文+7导航保持。详reading/seed-prover-search-v1.md与seed-prover-search-acceptance-v1.json。
 
 > **实际检查**：206源/派生摘要，BFS-V2选定21文件全文+2同字节init去重、README与许可范围核对；11组原创检查通过，唯一上游执行为隔离parse_have七例，0Lean/模型/完整管线。demo7题60条计划的split/缺have/占位版本已记。旧核心143源摘要与docs/labs保持；原创三角式录错的v1失败及v2修正保留。
