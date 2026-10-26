@@ -7,7 +7,7 @@
   "sourceChecked": "2026-10-26", "family": "Seed",
   "versions": ["Seed-Coder-8B-Base", "Seed-Coder-8B-Instruct", "Seed-Coder-8B-Reasoning", "Seed Diffusion Preview", "Stable-DiffCoder-8B-Base", "Stable-DiffCoder-8B-Instruct"],
   "prerequisites": [{"id":"course-tokenizers-bpe","title":"文字怎样变成编号","link":"/zh-cn/course/05-text-language/tokenizers-and-bpe"}],
-  "related": ["paper-seed-coder", "paper-seed-diffusion", "paper-stable-diffcoder", "course-data-mixtures", "course-diffusion-language-models"],
+  "related": ["paper-seed-coder", "paper-seed-diffusion", "paper-stable-diffcoder", "course-data-mixtures", "course-diffusion-language-models", "model-seed-continuous", "paper-cola"],
   "sources": [
     {"title":"Seed-Coder report","url":"https://arxiv.org/abs/2506.03524v2","version":"v2，全文及附录；与固定仓库PDF去重"},
     {"title":"Seed Diffusion report","url":"https://arxiv.org/abs/2508.02193v1","version":"v1，全文；未公开参数与系统细节保持未知"},

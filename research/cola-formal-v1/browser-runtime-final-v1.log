@@ -1,0 +1,20 @@
+### Result
+{"passed":true,"audit":{"errors":[],"consoleErrors":[],"failedRequests":[{"url":"http://127.0.0.1:4223/llm-from-zero/labs/cola/cola-companion-v1.zip","reason":"net::ERR_ABORTED"}]},"unexpected_failed_requests":[]}
+### Ran Playwright code
+```js
+await (async page => {
+ const base='http://127.0.0.1:4223/llm-from-zero/zh-cn/';
+ for(const slug of ['models/seed-continuous','papers/cola']){
+  await page.goto(base+slug);await page.locator('.reading-toolbar').waitFor();if(slug==='papers/cola'){await page.locator('[data-cola-block]').waitFor();await page.locator('[data-cola-probability]').waitFor()}
+ }
+ const audit=page.__colaAudit??null;if(!audit)throw Error('missing audit');
+ const download='http://127.0.0.1:4223/llm-from-zero/labs/cola/cola-companion-v1.zip';
+ const unexpected=audit.failedRequests.filter(x=>!(x.url===download&&x.reason==='net::ERR_ABORTED'));
+ if(audit.errors.length||audit.consoleErrors.length||unexpected.length)throw Error(JSON.stringify(audit));
+ return {passed:true,audit,unexpected_failed_requests:unexpected};
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4223/llm-from-zero/zh-cn/papers/cola
+- Page Title: Cola带读：先生成潜变量，怎样把文字概率算回来 | 零基础入门大模型

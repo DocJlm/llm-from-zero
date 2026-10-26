@@ -10462,7 +10462,9 @@
       "paper-seed-diffusion",
       "paper-stable-diffcoder",
       "course-data-mixtures",
-      "course-diffusion-language-models"
+      "course-diffusion-language-models",
+      "model-seed-continuous",
+      "paper-cola"
     ],
     "sources": [
       {
@@ -10587,6 +10589,52 @@
     ],
     "slug": "papers/seed-oss",
     "link": "/zh-cn/papers/seed-oss"
+  },
+  {
+    "id": "model-seed-continuous",
+    "title": "Seed连续latent路线：先形成表示，再把表示写成文字",
+    "description": "理解Cola的编码器、连续先验和解码器如何分工，并区分论文内部实验、公开配置与可复算的证据。",
+    "kind": "model",
+    "part": "Seed与推理训练",
+    "order": 171,
+    "sourceChecked": "2026-10-26",
+    "family": "Seed",
+    "versions": [
+      "Cola DLM 2.3B text checkpoint",
+      "Cola unified multimodal research prototype"
+    ],
+    "prerequisites": [
+      {
+        "id": "course-diffusion-language-models",
+        "title": "掩码与扩散语言模型",
+        "link": "/zh-cn/course/09-modern-architectures/diffusion-language-models"
+      }
+    ],
+    "related": [
+      "paper-cola",
+      "model-seed-code",
+      "paper-stable-diffcoder",
+      "course-inference-kv-cache"
+    ],
+    "sources": [
+      {
+        "title": "Cola研究报告",
+        "url": "https://arxiv.org/abs/2605.06548v1",
+        "version": "v1，全文与附录；内部文字与图文实验"
+      },
+      {
+        "title": "Cola官方仓库",
+        "url": "https://github.com/ByteDance-Seed/Cola-DLM/tree/7d1daeea1455a6cb9e23ddd4f06b8a2e59e63a8c",
+        "version": "采用公开架构、生成、模板、评分和训练入口"
+      },
+      {
+        "title": "Cola发布配置",
+        "url": "https://huggingface.co/ByteDance-Seed/Cola-DLM/tree/c1eafdd9cfd8064aeb917d569ef70a075b353eed",
+        "version": "两份实际模型config；类默认值不代替权重配置"
+      }
+    ],
+    "slug": "models/seed-continuous",
+    "link": "/zh-cn/models/seed-continuous"
   },
   {
     "id": "lab-two-counter",
@@ -11380,7 +11428,9 @@
       "paper-seed-coder",
       "paper-seed-diffusion",
       "course-inference-kv-cache",
-      "course-inference-prefill-decode"
+      "course-inference-prefill-decode",
+      "model-seed-continuous",
+      "paper-cola"
     ],
     "sources": [
       {
@@ -11401,6 +11451,50 @@
     ],
     "slug": "papers/stable-diffcoder",
     "link": "/zh-cn/papers/stable-diffcoder"
+  },
+  {
+    "id": "paper-cola",
+    "title": "Cola带读：先生成潜变量，怎样把文字概率算回来",
+    "description": "从两个潜在路径出发，推导边缘概率、变分下界与条件估计，再核对分块生成和评测证据。",
+    "kind": "paper",
+    "code": "labs/52-diffusion-language/cola-companion-v1",
+    "part": "Seed与推理训练",
+    "order": 213,
+    "sourceChecked": "2026-10-26",
+    "originalTitle": "Cola: Continuous Latent Diffusion Language Model",
+    "originalUrl": "https://arxiv.org/abs/2605.06548v1",
+    "prerequisites": [
+      {
+        "id": "course-diffusion-language-models",
+        "title": "掩码与扩散语言模型",
+        "link": "/zh-cn/course/09-modern-architectures/diffusion-language-models"
+      }
+    ],
+    "related": [
+      "model-seed-continuous",
+      "paper-stable-diffcoder",
+      "course-inference-kv-cache"
+    ],
+    "sources": [
+      {
+        "title": "Cola论文",
+        "url": "https://arxiv.org/abs/2605.06548v1",
+        "version": "v1，正文与附录99页；概率与理论采用限制见本页"
+      },
+      {
+        "title": "官方公开实现",
+        "url": "https://github.com/ByteDance-Seed/Cola-DLM/tree/7d1daeea1455a6cb9e23ddd4f06b8a2e59e63a8c",
+        "version": "固定提交；采用架构、生成、训练入口和评分路径"
+      },
+      {
+        "title": "发布模型配置",
+        "url": "https://huggingface.co/ByteDance-Seed/Cola-DLM/tree/c1eafdd9cfd8064aeb917d569ef70a075b353eed",
+        "version": "固定DiT与VAE配置；公开文字模型与内部图文原型分开"
+      }
+    ],
+    "slug": "papers/cola",
+    "link": "/zh-cn/papers/cola",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/52-diffusion-language/cola-companion-v1"
   },
   {
     "id": "course-tables-vectors-matrices-tensors",
@@ -14404,7 +14498,9 @@
       "course-decoder-block",
       "course-architecture-budgets",
       "paper-seed-diffusion",
-      "paper-stable-diffcoder"
+      "paper-stable-diffcoder",
+      "model-seed-continuous",
+      "paper-cola"
     ],
     "goals": [
       "分清实际可见词、MASK、提示、回答和真正 PAD",
@@ -16928,7 +17024,8 @@
       "course-training-memory-lifecycle",
       "course-hybrid-attention",
       "model-seed-oss",
-      "lab-two-counter"
+      "lab-two-counter",
+      "paper-cola"
     ],
     "goals": [
       "说明每层缓存保存的内容，以及复用旧值的因果条件",

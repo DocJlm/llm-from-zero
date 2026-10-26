@@ -6,7 +6,7 @@
   "originalTitle":"Stable-DiffCoder: Pushing the Frontier of Code Diffusion Large Language Model",
   "originalUrl":"https://arxiv.org/abs/2601.15892v2",
   "prerequisites":[{"id":"course-diffusion-language-models","title":"掩码与扩散语言模型","link":"/zh-cn/course/09-modern-architectures/diffusion-language-models"}],
-  "related":["model-seed-code","paper-seed-coder","paper-seed-diffusion","course-inference-kv-cache","course-inference-prefill-decode"],
+  "related":["model-seed-code","paper-seed-coder","paper-seed-diffusion","course-inference-kv-cache","course-inference-prefill-decode", "model-seed-continuous", "paper-cola"],
   "sources":[
     {"title":"Stable-DiffCoder报告","url":"https://arxiv.org/abs/2601.15892v2","version":"v2全22页文本，4图9表原页核对；与仓库PDF去重"},
     {"title":"官方仓库","url":"https://github.com/ByteDance-Seed/Stable-DiffCoder/tree/ece1ffb526ee44fb6c9f212a8ef118d204cb9145","version":"固定README、许可和代码发布范围"},

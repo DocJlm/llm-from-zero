@@ -24,6 +24,7 @@ related:
   - course-hybrid-attention
   - model-seed-oss
   - lab-two-counter
+  - paper-cola
 goals:
   - 说明每层缓存保存的内容，以及复用旧值的因果条件
   - 根据层数、KV头数、位置数与精度逐项计算有效载荷

@@ -1,0 +1,24 @@
+### Result
+{"rows":[{"slug":"models/seed-continuous","index":0,"before":{"root":320,"viewport":320,"table":{"tag":"TABLE","class":"","width":272,"scroll":401,"client":272,"left":0,"overflow":"auto","behavior":"auto"},"scroller":{"tag":"TABLE","class":"","width":272,"scroll":401,"client":272,"left":0,"overflow":"auto","behavior":"auto"}},"after":{"root":320,"left":129,"max":129},"screenshot":"output/playwright/cola-formal-v1/table-models-seed-continuous-0-right.png"},{"slug":"models/seed-continuous","index":1,"before":{"root":320,"viewport":320,"table":{"tag":"TABLE","class":"","width":272,"scroll":301,"client":272,"left":0,"overflow":"auto","behavior":"auto"},"scroller":{"tag":"TABLE","class":"","width":272,"scroll":301,"client":272,"left":0,"overflow":"auto","behavior":"auto"}},"after":{"root":320,"left":29,"max":29},"screenshot":"output/playwright/cola-formal-v1/table-models-seed-continuous-1-right.png"}]}
+### Ran Playwright code
+```js
+await (async page => {
+ const rows=[],base='http://127.0.0.1:4223/llm-from-zero/zh-cn/';await page.setViewportSize({width:320,height:900});
+ for(const slug of ['papers/cola','models/seed-continuous']){
+  await page.goto(base+slug);await page.locator('.reading-toolbar').waitFor();await page.waitForTimeout(350);
+  await page.getByRole('button',{name:'阅读设置',exact:true}).click();const size=page.locator('#reading-preferences input[min="16"]');await size.focus();await size.press('End');await page.keyboard.press('Escape');await page.waitForTimeout(350);
+  for(let i=0;i<await page.locator('.vp-doc table').count();i++){
+   const table=page.locator('.vp-doc table').nth(i);await table.scrollIntoViewIfNeeded();
+   const before=await table.evaluate(e=>{let s=e;while(s&&!(s.scrollWidth>s.clientWidth+1&&['auto','scroll'].includes(getComputedStyle(s).overflowX)))s=s.parentElement;const info=x=>x?{tag:x.tagName,class:x.className,width:x.getBoundingClientRect().width,scroll:x.scrollWidth,client:x.clientWidth,left:x.scrollLeft,overflow:getComputedStyle(x).overflowX,behavior:getComputedStyle(x).scrollBehavior}:null;return {root:document.documentElement.scrollWidth,viewport:innerWidth,table:info(e),scroller:info(s)}});
+   await table.evaluate(e=>{let s=e;while(s&&!(s.scrollWidth>s.clientWidth+1&&['auto','scroll'].includes(getComputedStyle(s).overflowX)))s=s.parentElement;if(s)s.scrollTo({left:s.scrollWidth,behavior:'instant'})});await page.waitForTimeout(100);
+   const after=await table.evaluate(e=>{let s=e;while(s&&!(s.scrollWidth>s.clientWidth+1&&['auto','scroll'].includes(getComputedStyle(s).overflowX)))s=s.parentElement;return {root:document.documentElement.scrollWidth,left:s?.scrollLeft??0,max:s?s.scrollWidth-s.clientWidth:0}});
+   const file=`output/playwright/cola-formal-v1/table-${slug.replace('/','-')}-${i}-right.png`;await page.screenshot({path:file,animations:'disabled'});rows.push({slug,index:i,before,after,screenshot:file})
+  }
+ }
+ return {rows};
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:4223/llm-from-zero/zh-cn/models/seed-continuous
+- Page Title: Seed连续latent路线：先形成表示，再把表示写成文字 | 零基础入门大模型
