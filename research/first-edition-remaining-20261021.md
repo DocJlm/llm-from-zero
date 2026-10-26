@@ -1,5 +1,12 @@
 # 首版剩余范围：按批准规格核当前入口
 
+> **最新续作定位（Seed逐步证明历史与源码）**：2026-10-26，Goal active，父61681316。BFS v3/Delta v1/BFS-V2 v2全74页已读，46原页/21图3表3算法，104观察、3篇去重全文；两核心报告沿用上批。正式383正文+7导航保持。详reading/seed-prover-search-v1.md与seed-prover-search-acceptance-v1.json。
+
+> **实际检查**：206源/派生摘要，BFS-V2选定21文件全文+2同字节init去重、README与许可范围核对；11组原创检查通过，唯一上游执行为隔离parse_have七例，0Lean/模型/完整管线。demo7题60条计划的split/缺have/占位版本已记。旧核心143源摘要与docs/labs保持；原创三角式录错的v1失败及v2修正保留。
+
+> **直接下一与边界**：按seed-prover-search-v1/adoption-next.md做形式数学模型专题、两核心带读候选与Lab63/64独立伴随包；根预算/完整重放/缓存身份设计已补。三历史报告不再待读；其他证明/完整题库/依赖未全读，0训练/GPU/安装/云费/新代理/试听/预览。继续其余Seed/全家族17方向/Datawhale与终验公开，私有备份，未complete。
+
+
 > **最新续作定位（Seed-Prover两核心报告）**：2026-10-26，Goal active，父253561ff。1.0/1.5全12+21页已读，24原页/11图7表，另核仓库变体p9；公开验证入口与A2全490行静态核读，61条观察、2篇去重全文。正式383正文+7导航保持。详reading/seed-prover-primary-v1.md与seed-prover-primary-acceptance-v1.json。
 
 > **实际检查**：143源/派生摘要，11组原创解析/静态核查通过，84表格行交叉核对；45合并/50子题界与29共同题各19、预算/分母/奖励/依赖边界记录。固定4.22核默认值与native信任；仓库PDF删Erdos330及误形式化措辞变化保留。旧docs/labs未改、Cola293源摘要保持；0Lean编译/模型调用。

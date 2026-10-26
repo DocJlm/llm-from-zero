@@ -1,0 +1,16 @@
+[
+ {"id":"version-discovery","source":"arXiv2502.03438,2507.15225,2509.06493 landing pages","scope":"title,abstract,submission history","status":"metadata_read_not_full_reports","observation":"BFS现v3（2025-10-09），Delta仅v1（2025-07-21），后续step-prover为BFS-Prover-V2现v2（2025-10-09）。V2直接发展相同逐步证明路线，纳入采用范围。初次网页工具访问HF模型卡返回429，不算卡已读，不下载权重。"},
+ {"id":"bfs-v3-p01","source":"bfs-v3.pdf","page":1,"status":"text_read","observation":"BFS为best-first，不是breadth-first；研究将优先队列/策略训练与MCTS或critic比较，不能从跨系统成绩断言所有任务都不需要后两者。形式助手保证范围沿上一批目标/公理约定。"},
+ {"id":"bfs-v3-p02","source":"bfs-v3.pdf","page":2,"status":"text_read","observation":"三项是易题过滤、同state正确/编译失败tactic的DPO、路径长度归一化；负例是操作在当前环境失败，不能直接译为待证命题为假。LeanDojo执行模型tactic并返回状态。"},
+ {"id":"bfs-v3-p03","source":"bfs-v3.pdf","page":3,"status":"text_and_original_page_read","observation":"Figure1逐步成功路径用于SFT，同状态成功边与错误边成偏好对。式1为sum log p(a_t|s_t)/L^alpha，L是边/步骤而非token数；负log被归一化会改变深浅节点排名，根L=0须由实现另行处理。"},
+ {"id":"bfs-v3-p04","source":"bfs-v3.pdf","page":4,"status":"text_and_original_page_read","observation":"beam可解题从池移除且新证据不进累计训练；温度搜索成功路径才积累，SFT从base用累计数据重训，DPO可替代该轮更新当前策略。DPO公式为reference log比之差，实验Lean4.7.0与上一批4.22不同。"},
+ {"id":"bfs-v3-p05","source":"bfs-v3.pdf","page":5,"status":"text_read","observation":"Qwen2.5-Math7B，900k陈述含专有自动形式化；SFT3epoch批128，DPO1epoch批16 beta10。训练搜索alpha0/beam32/采样宽2,4,8，不能套用评测alpha0.5。8A100+128核/96prover/Ray异步是作者实现叙述，近线性扩展没有本项目实测。"},
+ {"id":"bfs-v3-p06","source":"bfs-v3.pdf","page":6,"status":"text_and_original_page_read","observation":"Figure2成功证明步骤均值10.2到16.7，题池被持续筛选，不能仅由更长断定同题思维更深。最终评测模型用10轮累计SFT再DPO；预算K×W×N应进一步区分生成候选、批请求、token和实耗。"},
+ {"id":"bfs-v3-p07","source":"bfs-v3.pdf","page":7,"status":"text_and_original_page_read","observation":"Figure3纵轴log百分比、短tactic约降2.33个百分点；长度多样不等完整证明策略多样。评测温度1.1/宽2/alpha0.5；累积扫alpha0/.5/1。Figure4区间从多次pass64组合取min-max，不是有置信水平的统计区间；critic双倍调用属其计数模型非GPU耗时恒等式。"},
+ {"id":"bfs-v3-p08","source":"bfs-v3.pdf","page":8,"status":"text_and_original_page_read","observation":"Table1固定2048×2×600对应70.83±.89，累积72.95无同一个固定预算。对比系统whole/step/critic配置不同。所称log scaling是有限预算下经验形状，不是外推无限算力成功率的定律；SFT+DPO比SFT增益约.4到.7百分点。"},
+ {"id":"bfs-v3-p09","source":"bfs-v3.pdf","page":9,"status":"text_and_original_page_read","observation":"Figure4横轴64/128/256/512/1024/2048为log；原图6点可读，正文列举中漏512但不能删图点。阴影有截轴，保留min-max口径。较大模型内存/延迟限制为讨论，未报告32/70B实测；此页书目只记引用身份。"},
+ {"id":"bfs-v3-p10","source":"bfs-v3.pdf","page":10,"status":"text_read","observation":"参考文献读完并进入附录说明，列LeanDojo/LeanGithub/Workbook及其他模型，引用不授予新全文信用。正文9页不是整份12页；附录5个证明图仍需读。"},
+ {"id":"bfs-v3-p11","source":"bfs-v3.pdf","page":11,"status":"text_and_original_page_read","observation":"Figures5–7为gcd的Bezout构造、三角形不等式与根式界；原图确实采用N/R/and等展示写法并省略import/notation上下文。本批读示例结构，不称这些图能直接编译或已逐条核过证明。"},
+ {"id":"bfs-v3-p12","source":"bfs-v3.pdf","page":12,"status":"text_and_original_page_read","observation":"Figures8–9根式转换/三角形循环不等式，完整代码图已读；展示nlinarith等强tactic使一步包含大量底层推理，所以tactic数不同于核推理步数或token成本。无本地Lean执行。"},
+ {"id":"bfs-blog-mapping","source":"pages/bfs-blog.txt","scope":"full article text; images excluded","status":"article_text_reread_duplicate_to_seed_prover_primary_v1_discovery","observation":"2月25发布文与10月v3不同时间版本；其HF旧链接bytedance-research/BFS-Prover与v3新模型名不同，不臆测两个权重完全相同。深思/避免崩塌是长度分布的解释性主张，保留限制；不重复给文章或论文阅读信用。"}
+]

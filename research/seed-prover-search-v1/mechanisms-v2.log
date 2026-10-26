@@ -1,0 +1,368 @@
+{
+  "status": "passed",
+  "groups": 11,
+  "results": {
+    "search_priority": {
+      "depth_examples": {
+        "0": {
+          "scores": {
+            "short": -1.0,
+            "long": -1.2
+          },
+          "best": "short"
+        },
+        "0.5": {
+          "scores": {
+            "short": -1.0,
+            "long": -0.8485281374238569
+          },
+          "best": "long"
+        },
+        "1": {
+          "scores": {
+            "short": -1.0,
+            "long": -0.6
+          },
+          "best": "long"
+        },
+        "2": {
+          "scores": {
+            "short": -1.0,
+            "long": -0.3
+          },
+          "best": "long"
+        }
+      },
+      "root_priority": 0,
+      "raw_joint_scores": {
+        "A": -2.0,
+        "B": -0.3
+      },
+      "sum_tactic_token_mean_scores": {
+        "A": -0.2,
+        "B": -0.3
+      },
+      "note": "BFS2 implementation uses tactic token means before depth normalization; these are synthetic paths."
+    },
+    "nll_ppl_and_filter_ties": {
+      "mean_nll": 1.0397207708399179,
+      "ppl": 2.82842712474619,
+      "rank_trim_count": 8,
+      "strict_value_cut_count": 6,
+      "note": "Tie policies differ on this fixture. This does not infer unpublished training filters."
+    },
+    "dpo_reference_margin": {
+      "margin": 0.6,
+      "loss": 0.26328246733803123,
+      "derivative_preferred_logp": -0.46295043300196476,
+      "finite_difference": -0.46295043300836886,
+      "note": "An erroring tactic is a contextual negative, not a false theorem label."
+    },
+    "delta_literal_pseudocode": {
+      "all_failure_traces": [
+        {
+          "m": 1,
+          "n": 1,
+          "generations": 2,
+          "verifications": 1,
+          "unverified_candidates": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "m": 3,
+          "n": 2,
+          "generations": 9,
+          "verifications": 6,
+          "unverified_candidates": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "m": 4,
+          "n": 4,
+          "generations": 20,
+          "verifications": 16,
+          "unverified_candidates": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ],
+      "optional_informal_generation": "additional, excluded above",
+      "note": "A paper-pseudocode count discrepancy; NOT a run or diagnosis of the unpublished Delta agent."
+    },
+    "budget_estimands": {
+      "synthetic_tasks": [
+        {
+          "solved": true,
+          "calls": 12
+        },
+        {
+          "solved": true,
+          "calls": 20
+        },
+        {
+          "solved": false,
+          "calls": 100
+        }
+      ],
+      "max_success_calls": 20,
+      "max_all_calls": 100,
+      "total_calls": 132,
+      "bfs1_candidate_bound": 2457600,
+      "note": "Calls, candidates, tokens, device-hours, and summed task wall-time require separate ledgers."
+    },
+    "validation_and_cache_contracts": {
+      "status_proved": 2,
+      "final_replay_passed": 1,
+      "same_name_different_full_identity": [
+        [
+          "repoA",
+          "revA",
+          "A.lean",
+          "demo",
+          "planA"
+        ],
+        [
+          "repoB",
+          "revB",
+          "B.lean",
+          "demo",
+          "planB"
+        ]
+      ],
+      "changed_proven_prefix_detected": true,
+      "note": "These are contract counterexamples, not exploit results. BFS2 counts final replay passes; its Python layer does not implement the prior-stage full axiom audit."
+    },
+    "isolated_upstream_parser": {
+      "source_sha256": "d07c4d8cfddc143553088f72120cd7ef9806d9fec2a558a8442d6d0e4afda540",
+      "cases": {
+        "plain": {
+          "input": "have h₁ : P\nhave h₂ : Q",
+          "output": [
+            "have h₁ : P",
+            "have h₂ : Q"
+          ]
+        },
+        "proof_body": {
+          "input": "have h : P := by exact hp",
+          "output": [
+            "have h : P"
+          ]
+        },
+        "wrapped": {
+          "input": "have h :\n  P",
+          "output": [
+            "have h : P"
+          ]
+        },
+        "code_fence": {
+          "input": "```lean\nhave h : P\n```",
+          "output": [
+            "have h : P ```"
+          ]
+        },
+        "inner_assignment": {
+          "input": "have h : (let n := 1; n = 1)",
+          "output": [
+            "have h : (let n"
+          ]
+        },
+        "comment": {
+          "input": "-- have ghost : False\nhave real : True",
+          "output": [
+            "have ghost : False",
+            "have real : True"
+          ]
+        },
+        "empty": {
+          "input": "no declarations",
+          "output": []
+        }
+      },
+      "functions_executed": [
+        "parse_have"
+      ],
+      "module_imported": false,
+      "note": "Regex boundary failures are reproduced; downstream Lean plan validation was not run and may reject them."
+    },
+    "demo_input_reconciliation": {
+      "tasks": 7,
+      "plan_entries": 60,
+      "per_task": {
+        "mathd_algebra_17": 6,
+        "aime_1988_p8": 12,
+        "mathd_numbertheory_552": 9,
+        "induction_pord1p1on2powklt5on2": 7,
+        "amc12a_2008_p25": 13,
+        "algebra_sum1onsqrt2to1onsqrt10000lt198": 6,
+        "numbertheory_fxeq4powxp6powxp9powx_f2powmdvdf2pown": 7
+      },
+      "split_mismatch": [
+        "amc12a_2008_p25"
+      ],
+      "missing_have": [
+        {
+          "id": "mathd_algebra_17",
+          "index": 5,
+          "value": "h_final_eq : 1 + a = 9"
+        }
+      ],
+      "placeholder_revisions": 7,
+      "note": "Input audit only; no plan or theorem was Lean-checked."
+    },
+    "exact_math_examples": {
+      "bezout_integer_sample_count": 201,
+      "telescoping_product_5_to_124": "41/21",
+      "geometric_tail_k_1_to_64": [
+        "0",
+        "1/2",
+        "3/4",
+        "7/8",
+        "15/16",
+        "31/32",
+        "63/64",
+        "127/128",
+        "255/256",
+        "511/512",
+        "1023/1024",
+        "2047/2048",
+        "4095/4096",
+        "8191/8192",
+        "16383/16384",
+        "32767/32768",
+        "65535/65536",
+        "131071/131072",
+        "262143/262144",
+        "524287/524288",
+        "1048575/1048576",
+        "2097151/2097152",
+        "4194303/4194304",
+        "8388607/8388608",
+        "16777215/16777216",
+        "33554431/33554432",
+        "67108863/67108864",
+        "134217727/134217728",
+        "268435455/268435456",
+        "536870911/536870912",
+        "1073741823/1073741824",
+        "2147483647/2147483648",
+        "4294967295/4294967296",
+        "8589934591/8589934592",
+        "17179869183/17179869184",
+        "34359738367/34359738368",
+        "68719476735/68719476736",
+        "137438953471/137438953472",
+        "274877906943/274877906944",
+        "549755813887/549755813888",
+        "1099511627775/1099511627776",
+        "2199023255551/2199023255552",
+        "4398046511103/4398046511104",
+        "8796093022207/8796093022208",
+        "17592186044415/17592186044416",
+        "35184372088831/35184372088832",
+        "70368744177663/70368744177664",
+        "140737488355327/140737488355328",
+        "281474976710655/281474976710656",
+        "562949953421311/562949953421312",
+        "1125899906842623/1125899906842624",
+        "2251799813685247/2251799813685248",
+        "4503599627370495/4503599627370496",
+        "9007199254740991/9007199254740992",
+        "18014398509481983/18014398509481984",
+        "36028797018963967/36028797018963968",
+        "72057594037927935/72057594037927936",
+        "144115188075855871/144115188075855872",
+        "288230376151711743/288230376151711744",
+        "576460752303423487/576460752303423488",
+        "1152921504606846975/1152921504606846976",
+        "2305843009213693951/2305843009213693952",
+        "4611686018427387903/4611686018427387904",
+        "9223372036854775807/9223372036854775808"
+      ],
+      "square_sum": 369,
+      "tan5_ratio": "83",
+      "note": "Finite integer samples and exact rational examples are not Lean verification or empirical model results."
+    },
+    "cardinality_and_rounded_scores": {
+      "four_region_witness_counts": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "total_roots_in_counterexample": 5,
+      "rounded_count_arithmetic_only": {
+        "178": 72.95081967213115,
+        "232": 95.08196721311475,
+        "234": 95.90163934426229
+      },
+      "note": "Rounded percentages suggest counts but do not establish equal benchmark revisions; a repeat-run mean is not one integer success count."
+    },
+    "source_identity_and_deduplication": {
+      "duplicates": [
+        {
+          "path": ".references/seed-prover-search-v1/code/delta/README.md",
+          "same_as": ".references/seed-prover-primary-v1/repo/README.md",
+          "sha256": "3d0dc9c25fc5a2df5e5b99ad4b95c00488b30986f1080d6b15753451b1109c41"
+        },
+        {
+          "path": ".references/seed-prover-search-v1/code/delta/LICENSE",
+          "same_as": ".references/seed-prover-primary-v1/repo/LICENSE",
+          "sha256": "a5116e422dec811a002aa71284d8dde971489c84261559f105763cfec0ac1cd1"
+        },
+        {
+          "path": ".references/seed-prover-search-v1/code/bfs2/src/plan/__init__.py",
+          "same_as": ".references/seed-prover-search-v1/code/bfs2/src/__init__.py",
+          "sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921"
+        },
+        {
+          "path": ".references/seed-prover-search-v1/code/bfs2/src/search/__init__.py",
+          "same_as": ".references/seed-prover-search-v1/code/bfs2/src/__init__.py",
+          "sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921"
+        }
+      ],
+      "Apache_terms_equal_ignoring_whitespace": true,
+      "BFS2_MIT_notice_present": true,
+      "hf_model_id": "ByteDance-Seed/BFS-Prover-V1-7B",
+      "hf_revision": "750e39030cf25f4af4fcdc81d358123659656cbe",
+      "BFS2_commit": "ada0f976e95b09e0b9efa8f171fdf4b09e161ba0",
+      "Delta_alias_commit": "38c59cebaf969ac259196eb091757518d5b54c67"
+    }
+  },
+  "Lean_compilations": 0,
+  "model_calls": 0,
+  "training_runs": 0,
+  "upstream_pipeline_runs": 0,
+  "isolated_upstream_functions_executed": 1,
+  "scope": "original analytic/finite checks and one isolated pure parser; no benchmark reproduction"
+}
