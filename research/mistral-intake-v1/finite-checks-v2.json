@@ -1,0 +1,335 @@
+{
+  "passed": true,
+  "groups": 17,
+  "selected_numeric_cells": 217,
+  "checks": [
+    {
+      "name": "download_identity",
+      "passed": true,
+      "records": 10
+    },
+    {
+      "name": "selected_cells_presence",
+      "passed": true,
+      "cells": 217,
+      "not_a_machine_proof_of_row_column_provenance": true,
+      "row_column_provenance": "Manual transcription from actually viewed originals; textual presence is only a second sanity check."
+    },
+    {
+      "name": "GQA_and_window_cache",
+      "passed": true,
+      "window_GQA_GiB": 0.5,
+      "full32K_GQA_GiB": 4,
+      "full32K_MHA_GiB": 16,
+      "conditions": "batch1,32layers,head_dim128,BF16/FP16KV; weights, activations, temporary copies and allocator excluded"
+    },
+    {
+      "name": "window_receptive_field",
+      "passed": true,
+      "cases": 714,
+      "window_definition": "W includes self",
+      "max_backwards_distance_32layers_W4096": 131040,
+      "span_positions": 131041,
+      "paper_approximate_32_times_W": 131072,
+      "not_a_long_context_accuracy_result": true
+    },
+    {
+      "name": "published_chunk_mask",
+      "passed": true,
+      "mask": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "literal_inclusive_lower_bound_counterexample": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "source": "Mistral7B Figure3 p3; prose boundary left unresolved pending adopted code"
+    },
+    {
+      "name": "rolling_buffer_identity",
+      "passed": true,
+      "prefix_checks": 155,
+      "absolute_positions_preserved": true
+    },
+    {
+      "name": "chunked_vs_global_mask_arithmetic",
+      "passed": true,
+      "cases": 100,
+      "max_abs_error": 0.0,
+      "scope": "Fixed scalar attention scores and values, no learned model"
+    },
+    {
+      "name": "Top2_normalization",
+      "passed": true,
+      "selected": [
+        0,
+        5
+      ],
+      "weights": [
+        0.7310585786300049,
+        0.2689414213699951
+      ],
+      "zero_without_renormalization_mass": 0.8649548767993755,
+      "weighted_toy_expert_outputs": 2.3447071068499756
+    },
+    {
+      "name": "conditional_parameter_accounting",
+      "passed": true,
+      "total": 46702792704,
+      "active": 12879925248,
+      "single_FFN_expert": 176160768,
+      "assumptions": "Untied input/output embeddings, bias-free matrices, two RMSNorms per block plus final RMSNorm, full router counted; not a loaded checkpoint inventory.",
+      "eight_complete_7B_models_is_incorrect": true,
+      "not_measured_latency": true
+    },
+    {
+      "name": "routing_probability_denominators",
+      "passed": true,
+      "ordered_pair_pairs": 3136,
+      "same_first": "1/8",
+      "at_least_one_shared": "13/28",
+      "same_unordered_pair": "1/28",
+      "token_inclusion_probability": "1/4",
+      "assignment_share": "1/8"
+    },
+    {
+      "name": "expert_load_counterexample",
+      "passed": true,
+      "assignments_each": 64,
+      "balanced_max": 8,
+      "concentrated_max": 32,
+      "meaning": "Equal active arithmetic does not imply equal EP bottleneck; no real latency measured"
+    },
+    {
+      "name": "qualified_benchmark_claims",
+      "passed": true,
+      "comparisons": [
+        {
+          "table": "mistral_table2",
+          "wins": 11,
+          "worse": [
+            {
+              "metric": "NQ",
+              "target": 28.8,
+              "baseline": 29.0
+            }
+          ]
+        },
+        {
+          "table": "mixtral_table2",
+          "wins": 9,
+          "worse": [
+            {
+              "metric": "HellaSwag",
+              "target": 84.4,
+              "baseline": 85.4
+            },
+            {
+              "metric": "WinoGrande",
+              "target": 77.2,
+              "baseline": 80.4
+            },
+            {
+              "metric": "TriviaQA",
+              "target": 71.5,
+              "baseline": 73.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "protocols_and_version_boundaries",
+      "passed": true,
+      "same_named_Mistral_row_changed_columns": [
+        "MMLU",
+        "HellaSwag",
+        "WinoGrande",
+        "PIQA",
+        "ARC-e",
+        "ARC-c",
+        "NQ",
+        "TriviaQA",
+        "HumanEval",
+        "MBPP",
+        "MATH",
+        "GSM8K"
+      ],
+      "Mixtral_GSM8K_different_protocol_values": [
+        74.4,
+        58.4
+      ],
+      "four_language_selected_comparisons": 12,
+      "cross_report_difference_cause": "Unknown from these reports; do not invent checkpoint or dataset explanations"
+    },
+    {
+      "name": "BOLD_not_uniform_improvement",
+      "passed": true,
+      "std_lower_groups": 2,
+      "std_higher_groups": 3,
+      "mean_higher_groups": 3,
+      "mean_lower_groups": 1,
+      "mean_equal_groups": 1,
+      "not_a_general_fairness_claim": true
+    },
+    {
+      "name": "routing_locality_scope",
+      "passed": true,
+      "first_above_uniform": 24,
+      "either_below_uniform": [
+        {
+          "domain": "DM Mathematics",
+          "layer": 0,
+          "percent": 44.9
+        },
+        {
+          "domain": "DM Mathematics",
+          "layer": 31,
+          "percent": 44.5
+        }
+      ],
+      "either_above_uniform": 22,
+      "no_raw_trace_or_significance_test": true
+    },
+    {
+      "name": "historical_preference_and_prompt_scores",
+      "passed": true,
+      "two_reported_vote_total": 9163,
+      "reported_two_way_fraction": 0.5478555058386991,
+      "Mistral_prompt_mean_difference": "-0.26",
+      "limits": "No ties or voter-independence assumed. Published MT-Bench +/- is standard deviation across ten iterations, not CI."
+    },
+    {
+      "name": "positive_class_safety_counterexample",
+      "passed": true,
+      "hypothetical_confusion": {
+        "TP": 994,
+        "FP": 6,
+        "FN": 46,
+        "TN": 1034
+      },
+      "positive": "acceptable",
+      "precision": 0.994,
+      "recall": 0.9557692307692308,
+      "unsafe_detection_recall": 0.9942307692307693,
+      "not_reconstructed_source_counts": true,
+      "not_same_as_the_separate_175_prompt_safety_set": true
+    }
+  ],
+  "model_forwards": 0,
+  "upstream_code_executed": 0,
+  "training_steps": 0,
+  "GPU_calls": 0,
+  "paper_benchmarks_reproduced": false,
+  "new_dependency_installs": 0,
+  "paid_cloud_usage": 0
+}
