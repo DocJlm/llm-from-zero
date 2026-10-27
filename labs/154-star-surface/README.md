@@ -2,7 +2,7 @@
 
 这里先做一个尺寸可控的三维学习任务：观察厚牌的正面和斜侧面，预测统一的三维场、底色、金属度、粗糙度和星形标签。背面空白是数据生成规则，不能把它说成模型猜中了任意真实物体看不见的一面。
 
-完整设计见[CONTRACT_V1.md](CONTRACT_V1.md)，实际实现补充见[AMENDMENTS_01.md](AMENDMENTS_01.md)。当前完成数据、两类网络、四种配置短训练、恢复、网格/glTF导出与回读、逐视图推理和共同评分、对象队列、验证选点及完整CPU/GPU执行入口。新增运行说明见[RUN_GUIDE.md](RUN_GUIDE.md)与[AMENDMENTS_03.md](AMENDMENTS_03.md)；正式实验页和交互尚未集成，完整大训练未执行。
+完整设计见[CONTRACT_V1.md](CONTRACT_V1.md)，实际实现补充见[AMENDMENTS_01.md](AMENDMENTS_01.md)。当前完成数据、两类网络、四种配置短训练、恢复、网格/glTF导出与回读、逐视图推理和共同评分、对象队列、验证选点及完整CPU/GPU执行入口。新增运行说明见[RUN_GUIDE.md](RUN_GUIDE.md)与[AMENDMENTS_03.md](AMENDMENTS_03.md)；[正式实验页](../../docs/zh-cn/labs/star-surface.md)和交互已于2026-10-25通过本地验收，完整大训练未执行。
 
 从项目根目录运行，Python环境需有NumPy、Pillow、PyTorch；不下载上游权重，不调用模型API。
 
@@ -29,7 +29,7 @@ python -B labs/154-star-surface/cli.py infer-field --input PATH_TO_ONE_PUBLIC_L0
 
 `--max-chunks 1`可在完成一块后停止，再以相同输入、模型和输出目录继续。输出携带输入/模型/源码hash和每块校验值。逐视图模型没有统一三维场，不能使用这个入口冒充网格预测。
 
-本实验为原创实现；BRDF采用glTF 2.0.1附录B.3的教学近似，来源与阅读范围记录于research。它不覆盖阴影、透射、全局照明或真实物体的光学测量。当前结果未进入正式站点；完整运行合同与逐视图对照已补齐，下一步把实验与混元三维五篇候选共同集成。
+本实验为原创实现；BRDF采用glTF 2.0.1附录B.3的教学近似，来源与阅读范围记录于research。它不覆盖阴影、透射、全局照明或真实物体的光学测量。当前结果、完整运行合同及逐视图对照已与混元三维专题共同接入本地正式站点，见[2026-10-25验收记录](../../research/hunyuan-3d-formal-acceptance-v1.json)。页面集成不改变短训练的失败诊断，也不代表完整训练或整书公开验收。
 
 
 ## 从场到真正的文件
