@@ -1,5 +1,12 @@
 # 《零基础入门大模型》换机交接
 
+> **最新续作定位（Seed空间正式接入）**：2026-10-27，Goal active，父b360a956。空间家族、Seed3D1.0、Seed3D2.0、Depth Anything 3四正式页、两个交互、独立CPU包及Lab154/155完整增量设计局部验收。409正文+7导航，46节24答案10公式；复用三报告74页与9255行去重源码，新增论文/Datawhale信用0。
+
+> **实际检查与保全**：483测试、最终build-v2、32最终明暗/四宽度/22px布局、82对比度、4搜索/收藏/进度、9跨链和2锚点、复制与实际下载通过。18组有限核查、498所选数值、147跨语言算术、13篡改拒绝、17成员ZIP隔离重跑；199+39来源及6381旧Lab索引保全，43根文件精确、2README只追加。跨页锚点以页面内直接导入修复，重叠浏览器失败轮排除。新训练入口仍设计，0模型/训练/GPU/云费/代理。
+
+> **直接下一步**：按seed-spatial-formal-v1/adoption-next.md先核Seed系统分支既有阅读与采用需要，再接Mistral/Ministral等尚缺家族；继续17方向、Datawhale逐篇阅读及整书终验。 当前批无页面运行错误，旧hydration原因与大chunk性能门继续；私有push不是完整首版验收。详reading/seed-spatial-formal-v1.md与seed-spatial-formal-acceptance-v1.json。
+
+
 > **最新续作定位（Seed空间采用源码）**：2026-10-27，Goal active，父cdd6763f。固定DA3的3d835ec1提交，29全文文件+5部分文件实际读9283行；metric/mono配置别名去重后33份内容/9255行，34观察。复用三报告74页，新增论文/Datawhale信用0。详reading/seed-spatial-code-v1.md与seed-spatial-code-acceptance-v1.json。
 
 > **实际检查与保全**：11组CPU检查通过，13源文件56定义在限定AST环境核查，含2次随机微型DualDPT头前向。记录偏心主点QL差异、AUC整度分箱、NaN掩码反例和输出shape；未加载权重/主干/训练/GPU/真实数据集。39源/连接器记录校验，旧199源与60原核查、41字体/40声音正式文件及412MD/6381Lab索引保全，0安装/云费/代理/试听/预览。

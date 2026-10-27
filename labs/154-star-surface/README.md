@@ -61,3 +61,8 @@ python -B labs/154-star-surface/view_asset.py --asset labs/154-star-surface/my-o
 短训练验证均0/4：共享场/A/B没有零面，C的共同像素门未过。C实际测试也为0/4，三维联合率始终null。这些是工程诊断结果，不是完整训练效果。完整CPU5000/GPU20000步、各四variant三seed的计划保存在planned-runs.json，全部待执行。
 
 双CPU进程在Gloo初始化失败，0训练更新；GPU/NCCL未运行，明确保留目标环境验证范围。当前源码与初版运行源码各有快照，恢复时须匹配签名；详AMENDMENTS_03。
+
+
+## Seed空间增量设计与CPU伴随包
+
+[seed-spatial-v1](../155-doorway-world/seed-spatial-v1/README.md)提供18组标准库核查与独立保存复核，含498个选定公开数值以及相机/点集/AUC例子。DESIGN.md冻结B1透视depth/ray学习、B2同预算粗到细查询、B3部件/关节及独立评分、数据隔离、CPU至多GPU预算和恢复；新增学习入口尚未实现或执行。旧数据、训练、资产与失败诊断不覆盖，不把算式通过当新的模型成绩。

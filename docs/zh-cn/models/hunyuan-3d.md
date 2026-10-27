@@ -227,3 +227,8 @@ $$
 </details>
 
 继续阅读：[混元三维专题](/zh-cn/models/hunyuan-3d)、[1.0带读](/zh-cn/papers/hunyuan3d1)、[2.0带读](/zh-cn/papers/hunyuan3d2)、[2.1带读](/zh-cn/papers/hunyuan3d21)、[2.5带读](/zh-cn/papers/hunyuan3d25)与[正面有星实验](/zh-cn/labs/star-surface)。主线可接[潜空间图像生成](/zh-cn/course/16-multimodal/latent-image-generation)和[Flow Matching](/zh-cn/course/16-multimodal/flow-matching)。
+
+
+## 继续阅读Seed空间机制
+
+[Seed空间路线](/zh-cn/models/seed-spatial)提供另一组可比较的设计：[Seed3D1.0](/zh-cn/papers/seed3d-1)的几何与材质级联、[2.0](/zh-cn/papers/seed3d-2)的粗到细、部件和关节。比较时固定输入条件、换灯协议和资产门，不能把不同模型的漂亮示例直接排成质量榜。

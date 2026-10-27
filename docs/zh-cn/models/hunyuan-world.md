@@ -247,3 +247,8 @@ $$
 依据：[HY-World 2.0 v1 报告](https://arxiv.org/abs/2604.14268v1)、[固定提交的项目说明](https://github.com/Tencent-Hunyuan/HY-World-2.0/blob/df9988efb87bfc0f4947eb3889411cf957478b06/README)、[API 与坐标说明](https://github.com/Tencent-Hunyuan/HY-World-2.0/blob/df9988efb87bfc0f4947eb3889411cf957478b06/DOCUMENTATION)。文中算例是用于解释不变性与资源口径的原创计算，不是完整模型的性能测量。
 
 继续阅读：[混元世界专题](/zh-cn/models/hunyuan-world)、[World1带读](/zh-cn/papers/hunyuan-world1)、[WorldMirror带读](/zh-cn/papers/worldmirror)、[WorldPlay带读](/zh-cn/papers/worldplay)、[World2带读](/zh-cn/papers/hunyuan-world2)与[门后世界实验](/zh-cn/labs/doorway-world)。还可对照[混元三维](/zh-cn/models/hunyuan-3d)、[视频中的时间证据](/zh-cn/course/16-multimodal/video-time-evidence)和[资源记录](/zh-cn/resources/memory-ledger)。
+
+
+## 继续阅读Seed空间机制
+
+[DA3带读](/zh-cn/papers/depth-anything-3)继续解释深度、ray与相机如何形成共同空间；[评价交互](/zh-cn/papers/depth-anything-3#spatial-evaluation)显示统一坐标后仍可能漏点。[Seed空间总览](/zh-cn/models/seed-spatial)另将这种重建与不可见部分生成分开。

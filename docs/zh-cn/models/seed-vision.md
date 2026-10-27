@@ -146,3 +146,8 @@ python -B verify_saved.py outputs/my-run
 ## 继续看生成与编辑的具体路线
 
 如果要从理解图像继续走到海报文字、局部编辑和多图生成，接着读[Seed图像专题](/zh-cn/models/seed-image)。[Seedream带读](/zh-cn/papers/seedream)追踪双语字形、Refiner与原生分辨率，[SeedEdit带读](/zh-cn/papers/seededit)区分改变与保留，[RewardDance](/zh-cn/papers/rewarddance)和[Hyper-BAGEL](/zh-cn/papers/hyper-bagel)进一步解释奖励与加速。
+
+
+## 继续阅读Seed空间机制
+
+视觉理解还可继续到空间。[Seed空间路线](/zh-cn/models/seed-spatial)区分生成资产与重建已观察区域；[DA3带读](/zh-cn/papers/depth-anything-3)用像素、Z深度和相机变换把空间点算出来，避免把漂亮深度图直接当成完整世界。

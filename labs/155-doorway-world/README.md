@@ -80,3 +80,8 @@ python cli.py infer --weights results/train-M-v1/best-model.pt --observations IN
 ## 接下来的完整评估与读者链
 
 持久解码、独立PLY/BVH、球与盒/三角网格碰撞、固定真值分母和机制正负对照已完成检查，详细结果见资产链说明。完整对象队列、多seed汇总和CPU至多GPU执行设计已接入运行说明；正式读者页与交互已于2026-10-25通过[本地验收](../../research/hunyuan-world-formal-acceptance-v1.json)。一个诊断布局对的检查不能代替完整测试/OOD结果，多卡执行合同也不等于DDP/BF16运行时已经实现。
+
+
+## Seed空间增量设计与CPU伴随包
+
+[seed-spatial-v1](seed-spatial-v1/README.md)提供18组标准库核查与独立保存复核，含498个选定公开数值以及相机/点集/AUC例子。DESIGN.md冻结B1透视depth/ray学习、B2同预算粗到细查询、B3部件/关节及独立评分、数据隔离、CPU至多GPU预算和恢复；新增学习入口尚未实现或执行。旧数据、训练、资产与失败诊断不覆盖，不把算式通过当新的模型成绩。

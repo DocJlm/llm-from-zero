@@ -293,3 +293,8 @@ microbatch之间累积，no_sync覆盖前向与反向，最后才同步、裁剪
 </details>
 
 继续阅读：[混元世界专题](/zh-cn/models/hunyuan-world)、[World1带读](/zh-cn/papers/hunyuan-world1)、[WorldMirror带读](/zh-cn/papers/worldmirror)、[WorldPlay带读](/zh-cn/papers/worldplay)、[World2带读](/zh-cn/papers/hunyuan-world2)与[门后世界实验](/zh-cn/labs/doorway-world)。还可对照[混元三维](/zh-cn/models/hunyuan-3d)、[视频中的时间证据](/zh-cn/course/16-multimodal/video-time-evidence)和[资源记录](/zh-cn/resources/memory-ledger)。
+
+
+## 继续阅读Seed空间机制
+
+[Seed空间路线](/zh-cn/models/seed-spatial)区分资产补全与已观察空间重建。[DA3相机交互](/zh-cn/papers/depth-anything-3#spatial-camera)检查Z深度与坐标方向，[评价交互](/zh-cn/papers/depth-anything-3#spatial-evaluation)检查共同尺度和固定分母。下载[空间CPU伴随包](/labs/seed-spatial/seed-spatial-v1.zip)，解压运行`python -B run.py --out outputs/my-run`，再用`python -B verify_saved.py outputs/my-run`复核保存结果。增量训练设计不改变本实验既有失败结果。

@@ -156,3 +156,8 @@ python -B verify_saved.py outputs/my-run
 ```
 
 标准库入口提供11组固定核查，包含2,008个历史数值结构与范围、163个校验子集、80个支持标记及原创反例。DESIGN.md另给双角色路径修改、声音时钟/身份消融、240请求服务评价和CPU至八GPU方案；新增B/C/D入口仍是设计，尚未实现或执行。既有实验结果不因此改变，也没有默认云GPU费用。
+
+
+## 继续阅读Seed空间机制
+
+从一张图走到可换灯资产，还需分清形状、底色与光照。[Seed3D1.0](/zh-cn/papers/seed3d-1)解释多视图RGB到PBR的级联，[Seed3D2.0](/zh-cn/papers/seed3d-2)进一步合并材质生成并分解部件；总览见[Seed空间路线](/zh-cn/models/seed-spatial)。

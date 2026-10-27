@@ -1,0 +1,32 @@
+<script setup>
+import { computed, reactive, useId } from 'vue'
+import { reconstructionScenario, binnedPoseAuc } from '../utils/seed-spatial.mjs'
+const uid=useId(),defaults={scale:1.5,yaw:30,tx:2,observation:'missing',noise:0,aligned:true,threshold:.25},values=reactive({...defaults})
+const r=computed(()=>reconstructionScenario(values)),errors=reactive({rotation:.2,translation:.3,threshold:3})
+const auc=computed(()=>binnedPoseAuc([errors.rotation,.4,2.6],[errors.translation,2.1,.2],errors.threshold))
+const fmt=x=>x===null?'无有效分数':Math.abs(x)<.00005?'0':x.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')
+const percent=x=>x===null?'无有效分数':(100*x).toFixed(1)+'%'
+const controls=[['scale','共同尺度',.5,2,.25],['yaw','共同旋转（度）',0,90,15],['tx','共同平移 x（米）',0,3,.5],['noise','局部偏差 x（米）',0,.5,.05],['threshold','判定距离（米）',.05,1,.05]]
+const plotted=computed(()=>r.value.predicted.map((p,id)=>({p,id})).filter(x=>Array.isArray(x.p)))
+const project=computed(()=>{const pts=[...r.value.truth,...plotted.value.map(x=>x.p)],xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const loX=Math.min(-1.5,...xs),hiX=Math.max(1.5,...xs),loY=Math.min(-1.5,...ys),hiY=Math.max(1.5,...ys),s=Math.min(440/(hiX-loX),210/(hiY-loY));return p=>[30+(p[0]-loX)*s,240-(p[1]-loY)*s]})
+function reset(){Object.assign(values,defaults);Object.assign(errors,{rotation:.2,translation:.3,threshold:3})}
+</script>
+<template>
+  <section class="seed-spatial-lab" data-spatial-evaluation :aria-labelledby="uid+'-title'">
+    <header>02 / 坐标对齐以后，仍要数漏掉的点<span>原创点集；已知共同变换用于演示，不是从真实图像估计相机</span></header>
+    <h3 :id="uid+'-title'">六个点都很准，就算重建完整了吗</h3>
+    <div class="ss-controls"><label :for="uid+'-observation'">预测点集<select :id="uid+'-observation'" v-model="values.observation" data-eval-observation><option value="complete">完整九点</option><option value="missing">漏掉一行，只留六点</option><option value="extra">九点之外多出三个点</option><option value="invalid">九点中有一个坐标无效</option><option value="empty">没有输出点</option></select></label><label v-for="[key,label,min,max,step] in controls" :key="key" :for="uid+'-'+key">{{label}}：<output>{{values[key]}}</output><input :id="uid+'-'+key" v-model.number="values[key]" :data-eval-input="key" type="range" :min="min" :max="max" :step="step" /></label></div>
+    <label class="ss-check"><input v-model="values.aligned" data-eval-aligned type="checkbox" />使用一个共同逆变换，把整场点集放回参考坐标</label>
+    <figure><svg viewBox="0 0 510 270" role="img" aria-label="真值九个圆点与预测方点的XY投影，实际评分按三维距离计算"><line v-for="(row,i) in r.metrics.predDistances" :key="'line'+i" :x1="project(r.predicted[i])[0]" :y1="project(r.predicted[i])[1]" :x2="project(r.truth[row.index])[0]" :y2="project(r.truth[row.index])[1]" stroke="var(--ss-edge)" stroke-width="1.5" stroke-dasharray="4 3" /><circle v-for="(p,i) in r.truth" :key="'true'+i" :cx="project(p)[0]" :cy="project(p)[1]" r="8" fill="none" stroke="var(--ss-ink)" stroke-width="3" /><rect v-for="row in plotted" :key="'pred'+row.id" :x="project(row.p)[0]-4" :y="project(row.p)[1]-4" width="8" height="8" fill="var(--ss-orange)" /></svg><figcaption><span class="ss-dot">○ 真值</span>、<span class="ss-pred">■ 预测</span>；横x、竖y。这是XY投影，z方向误差仍计入评分。虚线指向每个预测点最近的真值点。</figcaption></figure>
+    <p v-if="r.metrics.status==='failed'" class="ss-warning" data-eval-failure>{{r.metrics.reason}}，此项失败。有限坐标{{r.metrics.validCount}}/{{r.metrics.predictionCount}}，不丢掉坏点后发布一个更好看的平均分。</p>
+    <div class="ss-cards" role="status" aria-live="polite"><div class="ss-card"><span>预测点贴近真值的比例 P</span><b data-eval-precision>{{percent(r.metrics.precision)}}</b><small>分母：{{r.metrics.predictionCount}}个预测点</small></div><div class="ss-card"><span>真值被覆盖的比例 R</span><b data-eval-recall>{{percent(r.metrics.recall)}}</b><small>分母始终为9个真值点</small></div><div class="ss-card"><span>F-score</span><b data-eval-f1>{{percent(r.metrics.f1)}}</b><small>2PR/(P+R)，两者都零时记零</small></div><div class="ss-card"><span>双向平均距离</span><b data-eval-distance>{{fmt(r.metrics.distance)}}{{r.metrics.distance===null?'':' 米'}}</b><small>两方向的均值再平均</small></div></div>
+    <p class="ss-note">严格使用距离＜阈值。对齐只能消除这一组已知的共同尺度、旋转和平移，不能补回漏点，也不能移除局部偏差。真实评估要先固定如何从相机轨迹估计共同变换，不能逐点或逐帧调到最好。</p>
+    <details><summary>查看每个预测点的距离</summary><div class="ss-scroll" role="region" aria-label="逐点距离表，窄屏可横向滚动" tabindex="0"><table><caption>三维坐标与最近邻；无效输入保留失败状态</caption><thead><tr><th>点</th><th>预测 (x, y, z)</th><th>最近真值</th><th>距离</th></tr></thead><tbody><tr v-for="(p,i) in r.predicted" :key="i"><th scope="row">{{i+1}}</th><td>{{p?p.map(fmt).join('，'):'坐标无效'}}</td><td>{{r.metrics.predDistances[i]?r.metrics.predDistances[i].index+1:'—'}}</td><td>{{r.metrics.predDistances[i]?fmt(r.metrics.predDistances[i].distance):'—'}}</td></tr></tbody></table></div></details>
+    <div class="ss-divider"><h4>同一角度误差，“整度分箱”和连续面积会一样吗</h4><div class="ss-controls"><label :for="uid+'-rotation'">第一对旋转误差：{{errors.rotation}}°<input :id="uid+'-rotation'" v-model.number="errors.rotation" data-auc-rotation type="range" min="0" max="6" step=".1" /></label><label :for="uid+'-translation'">第一对平移方向误差：{{errors.translation}}°<input :id="uid+'-translation'" v-model.number="errors.translation" data-auc-translation type="range" min="0" max="6" step=".1" /></label><label :for="uid+'-auc-threshold'">角度上限<select :id="uid+'-auc-threshold'" v-model.number="errors.threshold" data-auc-threshold><option :value="3">3°</option><option :value="5">5°</option><option :value="30">30°</option></select></label></div>
+    <div class="ss-scroll" role="region" aria-label="相机对角度表，窄屏可横向滚动" tabindex="0"><table><caption>固定三对相机，仅第一对可调；误差取两项较大者</caption><thead><tr><th>相机对</th><th>旋转角</th><th>平移方向角</th><th>较大误差</th><th>整度箱</th></tr></thead><tbody><tr v-for="(row,i) in auc.rows" :key="i"><th scope="row">{{i+1}}</th><td>{{fmt(row.rotation)}}°</td><td>{{fmt(row.translation)}}°</td><td>{{fmt(row.error)}}°</td><td>{{row.bin===null?'超过上限':row.bin+'至'+(row.bin+1)+'°'}}</td></tr></tbody></table></div>
+    <div class="ss-cards"><div class="ss-card"><span>当前代码的整度分箱 AUC</span><b data-auc-binned>{{percent(auc.binned)}}</b><small>累计直方图各箱值的平均</small></div><div class="ss-card"><span>连续面积比较值</span><b data-auc-continuous>{{percent(auc.continuous)}}</b><small>每对贡献 max(0, 1−误差/上限)</small></div></div>
+    <p class="ss-note">所读DA3代码的末箱包含恰好等于上限的值；超限的相机对仍留在总分母3中。连续值仅用于比较口径，不拿它替换论文或当前代码分数。平移方向角也不是平移距离。</p></div>
+    <button type="button" data-eval-reset @click="reset">恢复漏一行的例子</button>
+  </section>
+</template>
+<style scoped src="./seed-spatial-lab.css"></style>
