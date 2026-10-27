@@ -12722,6 +12722,180 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/155-doorway-world/seed-spatial-v1"
   },
   {
+    "id": "model-mistral-early",
+    "title": "Mistral早期路线：少留一些便签，还是多备几组专家",
+    "description": "用抽屉标签理解Mistral7B与Mixtral的两条效率路线，区分GQA、滑窗、稀疏FFN、参数账与历史评价。",
+    "kind": "model",
+    "part": "Mistral与稀疏专家",
+    "order": 270,
+    "sourceChecked": "2026-10-27T00:00:00.000Z",
+    "code": "labs/160-label-window",
+    "prerequisites": [
+      {
+        "id": "course-causal-attention",
+        "title": "亲手算一次因果 Attention：Q、K、V 与不能偷看的位置",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "paper-mistral-7b",
+      "paper-mixtral",
+      "lab-label-window",
+      "course-mixture-of-experts",
+      "course-inference-kv-cache"
+    ],
+    "sources": [
+      {
+        "title": "Mistral 7B",
+        "url": "https://arxiv.org/abs/2310.06825v1",
+        "version": "v1，9页；早期v0.1路线"
+      },
+      {
+        "title": "Mixtral of Experts",
+        "url": "https://arxiv.org/abs/2401.04088v1",
+        "version": "v1，13页含附录；8x7B路线"
+      },
+      {
+        "title": "早期Mixtral参考实现",
+        "url": "https://github.com/mistralai/mistral-inference/tree/eb3d6c271eedd52a30e9d2125c959b97a36d9f72",
+        "version": "2023-12-12初始支持提交；推理实现"
+      }
+    ],
+    "slug": "models/mistral-early",
+    "link": "/zh-cn/models/mistral-early",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/160-label-window"
+  },
+  {
+    "id": "paper-mistral-7b",
+    "title": "Mistral7B带读：每层只留一小段，信息怎样继续向前",
+    "description": "从局部依赖推导层间可达范围，计算GQA与滑窗KV账，追踪循环cache、分块prefill和历史窗口边界。",
+    "kind": "paper",
+    "part": "Mistral与稀疏专家",
+    "order": 271,
+    "originalTitle": "Mistral 7B",
+    "originalUrl": "https://arxiv.org/abs/2310.06825v1",
+    "sourceChecked": "2026-10-27T00:00:00.000Z",
+    "code": "labs/160-label-window",
+    "prerequisites": [
+      {
+        "id": "model-mistral-early",
+        "title": "Mistral早期路线：少留一些便签，还是多备几组专家",
+        "link": "/zh-cn/models/mistral-early"
+      }
+    ],
+    "related": [
+      "paper-mixtral",
+      "lab-label-window",
+      "course-causal-attention",
+      "course-inference-kv-cache"
+    ],
+    "sources": [
+      {
+        "title": "Mistral 7B technical report",
+        "url": "https://arxiv.org/abs/2310.06825v1",
+        "version": "v1，9页；表1至表2、窗口与guardrails讨论"
+      },
+      {
+        "title": "7B发布日参考实现",
+        "url": "https://github.com/mistralai/mistral-inference/tree/85448190c8cecaa746e6153020fc7f80bc65b160",
+        "version": "固定2023-09-27提交；模块化与单文件路径分别核对"
+      },
+      {
+        "title": "Mistral7B-v0.1配置",
+        "url": "https://huggingface.co/mistralai/Mistral-7B-v0.1/tree/27d67f1b5f57dc0953326b2601d68371d40ea8da",
+        "version": "固定仓库文本revision；配置不等于历史训练预算"
+      }
+    ],
+    "slug": "papers/mistral-7b",
+    "link": "/zh-cn/papers/mistral-7b",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/160-label-window"
+  },
+  {
+    "id": "paper-mixtral",
+    "title": "Mixtral带读：八组FFN，只让两组处理这个token",
+    "description": "推导Top2输出门与46.7B和12.9B参数账，区分路由重复的三个分母，带条件阅读历史能力与偏见评价。",
+    "kind": "paper",
+    "part": "Mistral与稀疏专家",
+    "order": 272,
+    "originalTitle": "Mixtral of Experts",
+    "originalUrl": "https://arxiv.org/abs/2401.04088v1",
+    "sourceChecked": "2026-10-27T00:00:00.000Z",
+    "code": "labs/160-label-window",
+    "prerequisites": [
+      {
+        "id": "model-mistral-early",
+        "title": "Mistral早期路线：少留一些便签，还是多备几组专家",
+        "link": "/zh-cn/models/mistral-early"
+      }
+    ],
+    "related": [
+      "paper-mistral-7b",
+      "lab-label-window",
+      "course-mixture-of-experts",
+      "course-inference-kv-cache"
+    ],
+    "sources": [
+      {
+        "title": "Mixtral of Experts technical report",
+        "url": "https://arxiv.org/abs/2401.04088v1",
+        "version": "v1，13页含附录；8x7B架构、评价与路由分析"
+      },
+      {
+        "title": "Mixtral初始支持源码",
+        "url": "https://github.com/mistralai/mistral-inference/tree/eb3d6c271eedd52a30e9d2125c959b97a36d9f72",
+        "version": "固定2023-12-12提交；路由/缓存采用路径与meta参数账"
+      },
+      {
+        "title": "Mixtral8x7B-v0.1模型文本",
+        "url": "https://huggingface.co/mistralai/Mixtral-8x7B-v0.1/tree/fc7ac94680e38d7348cfa806e51218e6273104b0",
+        "version": "固定模型卡与配置revision；未将配置字段当原始训练配方"
+      }
+    ],
+    "slug": "papers/mixtral",
+    "link": "/zh-cn/papers/mixtral",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/160-label-window"
+  },
+  {
+    "id": "lab-label-window",
+    "title": "抽屉标签实验：答案离开窗口以后，还能找回来吗",
+    "description": "用2112个反事实世界检查窗口可达性、规则分母与Top2门权，再设计固定容量训练和CPU至多GPU对照。",
+    "kind": "lab",
+    "part": "Mistral与稀疏专家",
+    "order": 273,
+    "sourceChecked": "2026-10-27T00:00:00.000Z",
+    "code": "labs/160-label-window",
+    "hardware": "标准库CPU数据与规则运行已检查；神经训练及单卡、多卡为完整设计",
+    "prerequisites": [
+      {
+        "id": "model-mistral-early",
+        "title": "Mistral早期路线：少留一些便签，还是多备几组专家",
+        "link": "/zh-cn/models/mistral-early"
+      }
+    ],
+    "related": [
+      "paper-mistral-7b",
+      "paper-mixtral",
+      "course-causal-attention",
+      "course-mixture-of-experts",
+      "course-inference-kv-cache"
+    ],
+    "sources": [
+      {
+        "title": "Mistral 7B",
+        "url": "https://arxiv.org/abs/2310.06825v1",
+        "version": "v1；窗口与层间依赖作为原创实验机制依据"
+      },
+      {
+        "title": "Mixtral of Experts",
+        "url": "https://arxiv.org/abs/2401.04088v1",
+        "version": "v1；输出门与参数/路由分母依据，不复制模型训练配方"
+      }
+    ],
+    "slug": "labs/label-window",
+    "link": "/zh-cn/labs/label-window",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/160-label-window"
+  },
+  {
     "id": "course-tables-vectors-matrices-tensors",
     "title": "从练习记录到向量、矩阵与张量",
     "description": "从三条练习记录出发，给每个数字、位置和轴说明含义，区分标量、向量、矩阵、多维数组与形状。",

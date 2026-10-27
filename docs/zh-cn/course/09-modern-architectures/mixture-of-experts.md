@@ -427,3 +427,8 @@ $p_a$ 随全部 router 分数变化，导数为 $p_a(\mathbf1[j=a]-p_j)$，专�
 即使实际派发少算了一半专家行，也不能立即写“墙钟快两倍”：小矩阵效率、索引开销、padding、通信和设备利用率都会影响时间。必须另有规定硬件、批量与实现条件的测量，才能报告速度。
 
 </details>
+
+
+## 延伸：对照早期Mixtral的输出门
+
+[Mixtral带读](/zh-cn/papers/mixtral)把八选二权重、共享模块、驻留参数与激活参数逐项算开。[Top2交互](/zh-cn/papers/mixtral#mistral-router)可以直接比较漏掉归一的输出，再用[抽屉标签实验](/zh-cn/labs/label-window)设计dense容量与稀疏专家对照。
