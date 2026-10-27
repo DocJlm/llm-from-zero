@@ -1,0 +1,964 @@
+{
+  "passed": true,
+  "groups": 11,
+  "checks": [
+    {
+      "name": "z_depth_and_rigid_direction",
+      "passed": true,
+      "off_axis_Z": 2,
+      "off_axis_range": 3,
+      "point": [
+        3.514784336090088,
+        3.0,
+        4.294549942016602
+      ]
+    },
+    {
+      "name": "ray_decoder_paper_defined_ray_diagnostic",
+      "passed": true,
+      "cases": [
+        {
+          "input_principal": [
+            1.0,
+            1.0
+          ],
+          "output_principal": [
+            0.9999999403953552,
+            0.9999998807907104
+          ],
+          "output_focal": [
+            1.5999996662139893,
+            1.2000007629394531
+          ],
+          "rotation_max_abs": 1.8363652998232283e-07,
+          "focal_max_abs": 7.152557373046875e-07,
+          "principal_max_abs": 1.1920928955078125e-07
+        },
+        {
+          "input_principal": [
+            1.25,
+            0.8
+          ],
+          "output_principal": [
+            0.907187819480896,
+            1.1319994926452637
+          ],
+          "output_focal": [
+            1.6611357927322388,
+            1.2474943399429321
+          ],
+          "rotation_max_abs": 0.16248059272766113,
+          "focal_max_abs": 0.06113576889038086,
+          "principal_max_abs": 0.342812180519104
+        }
+      ],
+      "interpretation": "Centered ideal camera round-trip passes; literal paper noncentral rays do not. Actual trained ray targets/checkpoints are unexamined, so this is not a model-accuracy claim."
+    },
+    {
+      "name": "ql_vs_qr_convention",
+      "passed": true,
+      "ql_reconstructs_H": true,
+      "ql_is_lower": true,
+      "qr_recovers_paper_R": true,
+      "note": "This oracle follows column-vector d=R K^-1 p; do not silently substitute it for unpublished training target conventions."
+    },
+    {
+      "name": "binned_auc_endpoint_and_joint_error",
+      "passed": true,
+      "errors": [
+        0.0,
+        0.9999,
+        1.0,
+        2.9999,
+        3.0,
+        3.0001,
+        10.0
+      ],
+      "histogram": [
+        0.2857142857142857,
+        0.14285714285714285,
+        0.2857142857142857
+      ],
+      "upstream_auc": 0.4761904761904761,
+      "continuous_comparison": 0.33334285714285716,
+      "at_threshold_in_final_bin": true
+    },
+    {
+      "name": "translation_sign_and_zero_vector",
+      "passed": true,
+      "angle_degrees": [
+        0.0,
+        90.0
+      ],
+      "metric_is_not_translation_magnitude": true
+    },
+    {
+      "name": "nested_scale_focal_and_selection",
+      "passed": true,
+      "shared_scale": 2.0,
+      "canonical_focal": 300,
+      "metric_multiplier": 1.5,
+      "alignment_mask": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "scale_has_no_intercept": true
+    },
+    {
+      "name": "camera_encoding_principal_point_loss",
+      "passed": true,
+      "original_principal": [
+        310,
+        230
+      ],
+      "decoded_principal": [
+        320,
+        240
+      ],
+      "encoded_dimensions": 9,
+      "rigid_roundtrip": true
+    },
+    {
+      "name": "resize_then_crop_intrinsics",
+      "passed": true,
+      "output": [
+        [
+          400.0,
+          0.0,
+          153.5
+        ],
+        [
+          0.0,
+          300.0,
+          111.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_not_mutated": true,
+      "full_image_processor_executed": false
+    },
+    {
+      "name": "nonfinite_depth_mask_counterexamples",
+      "passed": true,
+      "cases": [
+        {
+          "file": "eth3d",
+          "with_mask_nonfinite_count": 2,
+          "with_mask_negative_preserved": true,
+          "without_mask_values": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              2.0
+            ]
+          ]
+        },
+        {
+          "file": "hiroom",
+          "with_mask_nonfinite_count": 2,
+          "with_mask_negative_preserved": true,
+          "without_mask_values": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              2.0
+            ]
+          ]
+        },
+        {
+          "file": "sevenscenes",
+          "with_mask_nonfinite_count": 2,
+          "with_mask_negative_preserved": true,
+          "without_mask_values": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              2.0
+            ]
+          ]
+        },
+        {
+          "file": "scannetpp",
+          "with_mask_nonfinite_count": 2,
+          "with_mask_negative_preserved": true,
+          "without_mask_values": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              2.0
+            ]
+          ]
+        }
+      ],
+      "adoption": "Our companion must use explicit finite/positive selection and fail invalid predictions; no upstream snapshot edited."
+    },
+    {
+      "name": "tiny_dualdpt_shapes_and_frame_chunking",
+      "passed": true,
+      "shapes": {
+        "depth": [
+          1,
+          3,
+          28,
+          42
+        ],
+        "depth_conf": [
+          1,
+          3,
+          28,
+          42
+        ],
+        "ray": [
+          1,
+          3,
+          16,
+          24,
+          6
+        ],
+        "ray_conf": [
+          1,
+          3,
+          16,
+          24
+        ]
+      },
+      "parameters": 29850,
+      "random_initialization": true,
+      "pretrained": false,
+      "output_container_adapter": "dict in place of addict.Dict; same tensor bodies",
+      "chunk_max_error": 4.76837158203125e-07
+    },
+    {
+      "name": "current_attention_schedule_static_arithmetic",
+      "passed": true,
+      "cases": [
+        {
+          "model": "small",
+          "layers": 12,
+          "alt_start": 4,
+          "global_layers_zero_based": [
+            5,
+            7,
+            9,
+            11
+          ],
+          "local_layers": 8,
+          "global_count": 4
+        },
+        {
+          "model": "base",
+          "layers": 12,
+          "alt_start": 4,
+          "global_layers_zero_based": [
+            5,
+            7,
+            9,
+            11
+          ],
+          "local_layers": 8,
+          "global_count": 4
+        },
+        {
+          "model": "large",
+          "layers": 24,
+          "alt_start": 8,
+          "global_layers_zero_based": [
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21,
+            23
+          ],
+          "local_layers": 16,
+          "global_count": 8
+        },
+        {
+          "model": "giant",
+          "layers": 40,
+          "alt_start": 13,
+          "global_layers_zero_based": [
+            13,
+            15,
+            17,
+            19,
+            21,
+            23,
+            25,
+            27,
+            29,
+            31,
+            33,
+            35,
+            37,
+            39
+          ],
+          "local_layers": 26,
+          "global_count": 14
+        }
+      ],
+      "backbone_executed": false,
+      "report_p7_first_two_thirds_local_differs": true
+    }
+  ],
+  "execution_scope": {
+    "full_DA3_forward_calls": 0,
+    "pretrained_weights_loaded": 0,
+    "training_steps": 0,
+    "GPU_calls": 0,
+    "dataset_downloads": 0,
+    "dependency_installs": 0,
+    "random_tiny_head_forward_calls": 2,
+    "backbone_forward_calls": 0
+  },
+  "environment": {
+    "python": "3.13.7",
+    "torch": "2.9.1+cpu",
+    "numpy": "2.3.5",
+    "device": "cpu",
+    "threads": 2
+  },
+  "loaded_definitions": [
+    {
+      "source": "utils/geometry.py",
+      "name": "as_homogeneous",
+      "owner": null,
+      "lines": [
+        23,
+        51
+      ],
+      "file_sha256": "3d67391f2eeed57ee5d07387947dea7a5d99fc0ce0a63c6890485183c851c29b",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/geometry.py",
+      "name": "affine_inverse",
+      "owner": null,
+      "lines": [
+        55,
+        59
+      ],
+      "file_sha256": "3d67391f2eeed57ee5d07387947dea7a5d99fc0ce0a63c6890485183c851c29b",
+      "removed_decorators": [
+        "torch.jit.script"
+      ]
+    },
+    {
+      "source": "utils/geometry.py",
+      "name": "transpose_last_two_axes",
+      "owner": null,
+      "lines": [
+        62,
+        71
+      ],
+      "file_sha256": "3d67391f2eeed57ee5d07387947dea7a5d99fc0ce0a63c6890485183c851c29b",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/geometry.py",
+      "name": "affine_inverse_np",
+      "owner": null,
+      "lines": [
+        74,
+        84
+      ],
+      "file_sha256": "3d67391f2eeed57ee5d07387947dea7a5d99fc0ce0a63c6890485183c851c29b",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/geometry.py",
+      "name": "quat_to_mat",
+      "owner": null,
+      "lines": [
+        87,
+        117
+      ],
+      "file_sha256": "3d67391f2eeed57ee5d07387947dea7a5d99fc0ce0a63c6890485183c851c29b",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/geometry.py",
+      "name": "mat_to_quat",
+      "owner": null,
+      "lines": [
+        120,
+        186
+      ],
+      "file_sha256": "3d67391f2eeed57ee5d07387947dea7a5d99fc0ce0a63c6890485183c851c29b",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/geometry.py",
+      "name": "_sqrt_positive_part",
+      "owner": null,
+      "lines": [
+        189,
+        200
+      ],
+      "file_sha256": "3d67391f2eeed57ee5d07387947dea7a5d99fc0ce0a63c6890485183c851c29b",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/geometry.py",
+      "name": "standardize_quaternion",
+      "owner": null,
+      "lines": [
+        203,
+        215
+      ],
+      "file_sha256": "3d67391f2eeed57ee5d07387947dea7a5d99fc0ce0a63c6890485183c851c29b",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/geometry.py",
+      "name": "homogenize_points",
+      "owner": null,
+      "lines": [
+        241,
+        243
+      ],
+      "file_sha256": "3d67391f2eeed57ee5d07387947dea7a5d99fc0ce0a63c6890485183c851c29b",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/geometry.py",
+      "name": "inverse_intrinsic_matrix",
+      "owner": null,
+      "lines": [
+        355,
+        357
+      ],
+      "file_sha256": "3d67391f2eeed57ee5d07387947dea7a5d99fc0ce0a63c6890485183c851c29b",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/geometry.py",
+      "name": "pixel_space_to_camera_space",
+      "owner": null,
+      "lines": [
+        359,
+        379
+      ],
+      "file_sha256": "3d67391f2eeed57ee5d07387947dea7a5d99fc0ce0a63c6890485183c851c29b",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/geometry.py",
+      "name": "camera_space_to_world_space",
+      "owner": null,
+      "lines": [
+        382,
+        395
+      ],
+      "file_sha256": "3d67391f2eeed57ee5d07387947dea7a5d99fc0ce0a63c6890485183c851c29b",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/geometry.py",
+      "name": "unproject_depth",
+      "owner": null,
+      "lines": [
+        434,
+        498
+      ],
+      "file_sha256": "3d67391f2eeed57ee5d07387947dea7a5d99fc0ce0a63c6890485183c851c29b",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/ray_utils.py",
+      "name": "compute_optimal_rotation_intrinsics_batch",
+      "owner": null,
+      "lines": [
+        20,
+        93
+      ],
+      "file_sha256": "d27adc973a03dec912d39f7b7bfa0328c3fd8eabe9f07a43b1bf04ed326f8563",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/ray_utils.py",
+      "name": "ql_decomposition",
+      "owner": null,
+      "lines": [
+        97,
+        110
+      ],
+      "file_sha256": "d27adc973a03dec912d39f7b7bfa0328c3fd8eabe9f07a43b1bf04ed326f8563",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/ray_utils.py",
+      "name": "find_homography_least_squares_weighted_torch",
+      "owner": null,
+      "lines": [
+        112,
+        144
+      ],
+      "file_sha256": "d27adc973a03dec912d39f7b7bfa0328c3fd8eabe9f07a43b1bf04ed326f8563",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/ray_utils.py",
+      "name": "find_homography_least_squares_weighted_torch_batch",
+      "owner": null,
+      "lines": [
+        208,
+        232
+      ],
+      "file_sha256": "d27adc973a03dec912d39f7b7bfa0328c3fd8eabe9f07a43b1bf04ed326f8563",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/ray_utils.py",
+      "name": "ransac_find_homography_weighted_fast_batch",
+      "owner": null,
+      "lines": [
+        313,
+        421
+      ],
+      "file_sha256": "d27adc973a03dec912d39f7b7bfa0328c3fd8eabe9f07a43b1bf04ed326f8563",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/ray_utils.py",
+      "name": "get_params_for_ransac",
+      "owner": null,
+      "lines": [
+        423,
+        432
+      ],
+      "file_sha256": "d27adc973a03dec912d39f7b7bfa0328c3fd8eabe9f07a43b1bf04ed326f8563",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/ray_utils.py",
+      "name": "camray_to_caminfo",
+      "owner": null,
+      "lines": [
+        435,
+        504
+      ],
+      "file_sha256": "d27adc973a03dec912d39f7b7bfa0328c3fd8eabe9f07a43b1bf04ed326f8563",
+      "removed_decorators": []
+    },
+    {
+      "source": "bench/utils.py",
+      "name": "build_pair_index",
+      "owner": null,
+      "lines": [
+        291,
+        304
+      ],
+      "file_sha256": "8e2f5b23f96bf680f7db88b92663a6c4bf05afb319590d7f1a2ac82f793c596e",
+      "removed_decorators": []
+    },
+    {
+      "source": "bench/utils.py",
+      "name": "compute_pose",
+      "owner": null,
+      "lines": [
+        307,
+        330
+      ],
+      "file_sha256": "8e2f5b23f96bf680f7db88b92663a6c4bf05afb319590d7f1a2ac82f793c596e",
+      "removed_decorators": []
+    },
+    {
+      "source": "bench/utils.py",
+      "name": "align_to_first_camera",
+      "owner": null,
+      "lines": [
+        333,
+        345
+      ],
+      "file_sha256": "8e2f5b23f96bf680f7db88b92663a6c4bf05afb319590d7f1a2ac82f793c596e",
+      "removed_decorators": []
+    },
+    {
+      "source": "bench/utils.py",
+      "name": "rotation_angle",
+      "owner": null,
+      "lines": [
+        348,
+        374
+      ],
+      "file_sha256": "8e2f5b23f96bf680f7db88b92663a6c4bf05afb319590d7f1a2ac82f793c596e",
+      "removed_decorators": []
+    },
+    {
+      "source": "bench/utils.py",
+      "name": "translation_angle",
+      "owner": null,
+      "lines": [
+        377,
+        404
+      ],
+      "file_sha256": "8e2f5b23f96bf680f7db88b92663a6c4bf05afb319590d7f1a2ac82f793c596e",
+      "removed_decorators": []
+    },
+    {
+      "source": "bench/utils.py",
+      "name": "compare_translation_by_angle",
+      "owner": null,
+      "lines": [
+        407,
+        432
+      ],
+      "file_sha256": "8e2f5b23f96bf680f7db88b92663a6c4bf05afb319590d7f1a2ac82f793c596e",
+      "removed_decorators": []
+    },
+    {
+      "source": "bench/utils.py",
+      "name": "calculate_auc_np",
+      "owner": null,
+      "lines": [
+        435,
+        455
+      ],
+      "file_sha256": "8e2f5b23f96bf680f7db88b92663a6c4bf05afb319590d7f1a2ac82f793c596e",
+      "removed_decorators": []
+    },
+    {
+      "source": "bench/utils.py",
+      "name": "se3_to_relative_pose_error",
+      "owner": null,
+      "lines": [
+        458,
+        482
+      ],
+      "file_sha256": "8e2f5b23f96bf680f7db88b92663a6c4bf05afb319590d7f1a2ac82f793c596e",
+      "removed_decorators": []
+    },
+    {
+      "source": "bench/utils.py",
+      "name": "closed_form_inverse_se3",
+      "owner": null,
+      "lines": [
+        485,
+        524
+      ],
+      "file_sha256": "8e2f5b23f96bf680f7db88b92663a6c4bf05afb319590d7f1a2ac82f793c596e",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/alignment.py",
+      "name": "least_squares_scale_scalar",
+      "owner": null,
+      "lines": [
+        23,
+        51
+      ],
+      "file_sha256": "7a18fe1c050e42970c7e243adb073ca695e24d197f671d74d16655760a827a88",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/alignment.py",
+      "name": "compute_sky_mask",
+      "owner": null,
+      "lines": [
+        54,
+        65
+      ],
+      "file_sha256": "7a18fe1c050e42970c7e243adb073ca695e24d197f671d74d16655760a827a88",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/alignment.py",
+      "name": "compute_alignment_mask",
+      "owner": null,
+      "lines": [
+        68,
+        97
+      ],
+      "file_sha256": "7a18fe1c050e42970c7e243adb073ca695e24d197f671d74d16655760a827a88",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/alignment.py",
+      "name": "apply_metric_scaling",
+      "owner": null,
+      "lines": [
+        118,
+        133
+      ],
+      "file_sha256": "7a18fe1c050e42970c7e243adb073ca695e24d197f671d74d16655760a827a88",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/alignment.py",
+      "name": "set_sky_regions_to_max_depth",
+      "owner": null,
+      "lines": [
+        136,
+        163
+      ],
+      "file_sha256": "7a18fe1c050e42970c7e243adb073ca695e24d197f671d74d16655760a827a88",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/utils/transform.py",
+      "name": "extri_intri_to_pose_encoding",
+      "owner": null,
+      "lines": [
+        19,
+        38
+      ],
+      "file_sha256": "98d5c499f40e6e3e63cdaf0e269b8eeeb998ed125bcd63da41e2dec9ad32b8b9",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/utils/transform.py",
+      "name": "pose_encoding_to_extri_intri",
+      "owner": null,
+      "lines": [
+        41,
+        65
+      ],
+      "file_sha256": "98d5c499f40e6e3e63cdaf0e269b8eeeb998ed125bcd63da41e2dec9ad32b8b9",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/utils/transform.py",
+      "name": "quat_to_mat",
+      "owner": null,
+      "lines": [
+        68,
+        97
+      ],
+      "file_sha256": "98d5c499f40e6e3e63cdaf0e269b8eeeb998ed125bcd63da41e2dec9ad32b8b9",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/utils/transform.py",
+      "name": "mat_to_quat",
+      "owner": null,
+      "lines": [
+        100,
+        152
+      ],
+      "file_sha256": "98d5c499f40e6e3e63cdaf0e269b8eeeb998ed125bcd63da41e2dec9ad32b8b9",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/utils/transform.py",
+      "name": "_sqrt_positive_part",
+      "owner": null,
+      "lines": [
+        155,
+        166
+      ],
+      "file_sha256": "98d5c499f40e6e3e63cdaf0e269b8eeeb998ed125bcd63da41e2dec9ad32b8b9",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/utils/transform.py",
+      "name": "standardize_quaternion",
+      "owner": null,
+      "lines": [
+        169,
+        181
+      ],
+      "file_sha256": "98d5c499f40e6e3e63cdaf0e269b8eeeb998ed125bcd63da41e2dec9ad32b8b9",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/io/input_processor.py",
+      "name": "_resize_ixt",
+      "owner": "InputProcessor",
+      "lines": [
+        262,
+        276
+      ],
+      "file_sha256": "cdebb6021f5f1001d3aa56261c224a80b9d8431efedfb040537c58a5509410c1",
+      "removed_decorators": []
+    },
+    {
+      "source": "utils/io/input_processor.py",
+      "name": "_crop_ixt",
+      "owner": "InputProcessor",
+      "lines": [
+        278,
+        293
+      ],
+      "file_sha256": "cdebb6021f5f1001d3aa56261c224a80b9d8431efedfb040537c58a5509410c1",
+      "removed_decorators": []
+    },
+    {
+      "source": "bench/datasets/eth3d.py",
+      "name": "_mask_invalid_depth",
+      "owner": "ETH3D",
+      "lines": [
+        563,
+        593
+      ],
+      "file_sha256": "b680344c05795698a640608bbceecea89cd428bcd134dd2c6893fd7cb6454b1a",
+      "removed_decorators": []
+    },
+    {
+      "source": "bench/datasets/hiroom.py",
+      "name": "_mask_invalid_depth",
+      "owner": "HiRoomDataset",
+      "lines": [
+        425,
+        439
+      ],
+      "file_sha256": "3498497a2f682768cec8babb615d9f85f14bacf6f4fa5008a6bc8e72ce0c4451",
+      "removed_decorators": []
+    },
+    {
+      "source": "bench/datasets/sevenscenes.py",
+      "name": "_mask_invalid_depth",
+      "owner": "SevenScenes",
+      "lines": [
+        422,
+        447
+      ],
+      "file_sha256": "fb6337d896140bc06d2ab7ae22b6af9dfdae4f3b43ec3e71bace16830b3325c5",
+      "removed_decorators": []
+    },
+    {
+      "source": "bench/datasets/scannetpp.py",
+      "name": "_mask_invalid_depth",
+      "owner": "ScanNetPP",
+      "lines": [
+        576,
+        590
+      ],
+      "file_sha256": "6a1d4ef44a7618c1023c9b8a3984e91b72395bc89ac3a3a033a07d8c996488f5",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/utils/head_utils.py",
+      "name": "Permute",
+      "owner": null,
+      "lines": [
+        83,
+        93
+      ],
+      "file_sha256": "efed71ecd3b742d5969d1a938bbf34c9923d202dfd5232f204641c4674f0bd6b",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/utils/head_utils.py",
+      "name": "position_grid_to_embed",
+      "owner": null,
+      "lines": [
+        96,
+        120
+      ],
+      "file_sha256": "efed71ecd3b742d5969d1a938bbf34c9923d202dfd5232f204641c4674f0bd6b",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/utils/head_utils.py",
+      "name": "make_sincos_pos_embed",
+      "owner": null,
+      "lines": [
+        123,
+        146
+      ],
+      "file_sha256": "efed71ecd3b742d5969d1a938bbf34c9923d202dfd5232f204641c4674f0bd6b",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/utils/head_utils.py",
+      "name": "create_uv_grid",
+      "owner": null,
+      "lines": [
+        152,
+        199
+      ],
+      "file_sha256": "efed71ecd3b742d5969d1a938bbf34c9923d202dfd5232f204641c4674f0bd6b",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/utils/head_utils.py",
+      "name": "custom_interpolate",
+      "owner": null,
+      "lines": [
+        205,
+        230
+      ],
+      "file_sha256": "efed71ecd3b742d5969d1a938bbf34c9923d202dfd5232f204641c4674f0bd6b",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/dpt.py",
+      "name": "_make_fusion_block",
+      "owner": null,
+      "lines": [
+        342,
+        359
+      ],
+      "file_sha256": "d4f70e867cb31fd26e807746b63fe21517e5385464acee0096a3021ec928576c",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/dpt.py",
+      "name": "_make_scratch",
+      "owner": null,
+      "lines": [
+        362,
+        376
+      ],
+      "file_sha256": "d4f70e867cb31fd26e807746b63fe21517e5385464acee0096a3021ec928576c",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/dpt.py",
+      "name": "ResidualConvUnit",
+      "owner": null,
+      "lines": [
+        379,
+        404
+      ],
+      "file_sha256": "d4f70e867cb31fd26e807746b63fe21517e5385464acee0096a3021ec928576c",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/dpt.py",
+      "name": "FeatureFusionBlock",
+      "owner": null,
+      "lines": [
+        407,
+        458
+      ],
+      "file_sha256": "d4f70e867cb31fd26e807746b63fe21517e5385464acee0096a3021ec928576c",
+      "removed_decorators": []
+    },
+    {
+      "source": "model/dualdpt.py",
+      "name": "DualDPT",
+      "owner": null,
+      "lines": [
+        30,
+        364
+      ],
+      "file_sha256": "6ef19b3cb46847830b615e4f8e30621708a3a63500a9fc4cbdee28962bd4bd06",
+      "removed_decorators": []
+    }
+  ],
+  "source_files_count": 13,
+  "not_executed": [
+    "full DA3 backbone",
+    "trained checkpoint",
+    "evo trajectory alignment",
+    "cv2 full preprocessing",
+    "Open3D fusion/mesh sampling",
+    "benchmark datasets",
+    "training or backward"
+  ],
+  "scope_limit": "AST body harness and analytic fixtures are not installation/integration acceptance or reproduction of paper metrics."
+}
