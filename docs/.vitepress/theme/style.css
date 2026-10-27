@@ -1,5 +1,7 @@
 :root {
   --ev-doc-font-size: 17px;
+  /* Keep authored compact table proportions while following the reader font setting. */
+  --ev-table-unit: calc(var(--ev-doc-font-size) / 17);
   --ev-doc-line-height: 1.85;
   --vp-font-family-base: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   --vp-c-brand-1: #0071e3;
@@ -12,14 +14,15 @@
 .dark { --vp-c-brand-1: #70baff; --vp-c-brand-2: #399cff; --vp-c-brand-3: #0071e3; --vp-c-brand: #70baff; }
 /* easy-vibe replaces its home navigation; this adaptation keeps the shared VitePress navigation. */
 body:has(.VPHome) .VPNav { display: block !important; }
-.vp-doc { overflow-wrap: anywhere; }
+.vp-doc { overflow-wrap: anywhere; --vp-custom-block-font-size: calc(var(--ev-table-unit) * 14); --vp-custom-block-code-font-size: calc(var(--ev-table-unit) * 13); }
 .vp-doc p { margin: 18px 0; }
 .vp-doc h1 { font-size: clamp(1.8rem, 3.8vw, 2.4rem); line-height: 1.35; letter-spacing: -.02em; text-wrap: balance; }
 .vp-doc h2 { margin-top: 40px !important; margin-bottom: 16px !important; }
 .vp-doc h3 { margin-top: 28px; }
 .vp-doc li { margin: 8px 0; }
 .vp-doc table { display: block; overflow-x: auto; font-size: .94em; }
-.vp-doc th, .vp-doc td { padding: 12px 16px; min-width: 100px; }
+.vp-doc th, .vp-doc td { padding: 12px 16px; min-width: 100px; font-size: inherit; }
+.vp-doc table :is(button, input, select, textarea) { font: inherit; }
 .vp-doc .compact-numbers table { display: table; table-layout: fixed; width: 100%; font-variant-numeric: tabular-nums; }
 .vp-doc .compact-numbers th, .vp-doc .compact-numbers td { min-width: 0; padding: 10px 8px; }
 .vp-doc img { border-radius: 12px; cursor: zoom-in; }

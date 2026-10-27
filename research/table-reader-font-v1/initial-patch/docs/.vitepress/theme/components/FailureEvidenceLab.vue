@@ -1,0 +1,88 @@
+<script setup>
+import {computed,ref,useId} from 'vue'
+import examples from '../data/failure-evidence-examples.json'
+import {archivedRecord,intervalRecord,intervalPosition as x,decisionText} from '../utils/failure-evidence.mjs'
+const props=defineProps({mode:{type:String,default:'archive'}}),uid=useId()
+const mode=computed(()=>props.mode==='intervals'?'intervals':'archive')
+const archiveId=ref('saved_check_path'),scenarioId=ref('wide_near_zero')
+const archive=computed(()=>archivedRecord(examples,archiveId.value))
+const scenario=computed(()=>intervalRecord(examples,scenarioId.value))
+const archiveText={
+  saved_check_path:{title:'PPO：保存验证入口报错',observation:'数值检查已经完成，随后Python在保存路径身份检查中抛出ValueError；外层终端却报告退出码0。',limits:'没有据此证明PPO数学失败、原报告无效或训练成绩改善。'},
+  fixture_identity_blind:{title:'DPO：改了标签，身份却没变',observation:'历史静态回归记录显示：只改内存fixture的一个标签，修复前的身份仍然相同。这不是一次修改标签后的训练。',limits:'没有运行坏标签训练，也没有证明DPO无效；增加摘要也不能证明数据科学上适当。'},
+  zero_increment_control:{title:'LoRA：错误参考也能通过',observation:'非零B输入下，漏增量和双倍增量的作者错误参考都失败；零B输入下，两者都通过。',limits:'没有修改上游实现，也没有验证所有LoRA输入或证明训练质量提高。'}
+}
+const interpretation={
+  wide_near_zero:'两种区间都还容许较大的差异。现在没有足够精度判断“接近零”是否也意味着“足够小”。',
+  precise_near_zero:'90%区间完全在预定边界内，而95%区间包含零。在这些假设下支持小范围等效，仍不能宣布真实差异恰好为零。',
+  small_positive_precise:'95%区间完全在零右侧，90%区间仍在预定边界内。可以同时支持非零正差与实际等效，两种问题并不冲突。',
+  large_positive_precise:'两个区间都位于正侧，90%区间超出等效范围。这是给定条件下的正方向证据，采用决定还需任务与资源判断。',
+  negative_precise:'两个区间都位于负侧。它与上一情形有相同的两项检验标签，方向却相反，不能只读“拒绝”两字。'
+}
+const record=computed(()=>JSON.stringify({mode:mode.value,result:mode.value==='archive'?archive.value:scenario.value,
+  assumption:mode.value==='intervals'?examples.report.assumption:undefined,
+  provenance:mode.value==='intervals'?examples.report.input_provenance:undefined,
+  sources:examples.sources},null,2))
+const fmt=v=>Number(v).toFixed(4)
+function reset(){archiveId.value='saved_check_path';scenarioId.value='wide_near_zero'}
+</script>
+
+<template>
+  <section class="fe-lab" :data-failure-mode="mode" :aria-labelledby="uid+'-title'">
+    <header><span class="fe-kicker">{{mode==='archive'?'01 / 先定位证据':'02 / 两个不同的问题'}}</span><span class="fe-origin">{{mode==='archive'?'历史存档 · 分开的作者解释':'作者假设 · 已保存的条件算术'}}</span></header>
+    <h3 :id="uid+'-title'">{{mode==='archive'?'同样叫“失败”，证据停在哪一步？':'没有拒绝零差异，就能说足够小吗？'}}</h3>
+    <template v-if="mode==='archive'">
+      <p>三个案例来自本书已有记录。这里查看当时的观察与解释，不重跑旧实验，也不自动替你的研究判定原因。</p>
+      <label :for="uid+'-archive'">选择历史案例<select :id="uid+'-archive'" v-model="archiveId"><option v-for="(item,id) in archiveText" :key="id" :value="id">{{item.title}}</option></select></label>
+      <div class="fe-evidence" aria-live="polite">
+        <article><h4>存档实际观察</h4><p>{{archiveText[archiveId].observation}}</p></article>
+        <article><h4>作者怎样解释</h4><p>{{archive.author_interpretation}}</p></article>
+        <article><h4>能区分解释的检查</h4><p>{{archive.next_discriminating_check}}</p></article>
+        <article class="fe-limit"><h4>这份证据还没有证明</h4><p>{{archiveText[archiveId].limits}}</p></article>
+      </div>
+      <div v-if="archiveId==='zero_increment_control'" class="fe-scroll" tabindex="0" role="region" aria-label="四条历史对照记录，窄屏可横向滚动">
+        <table><caption>原CPU线性检查的保存值；错误参考由作者故意构造</caption><thead><tr><th scope="col">输入</th><th scope="col">错误参考</th><th scope="col">检查结果</th><th scope="col">最大绝对误差</th></tr></thead><tbody><tr v-for="row in archive.observed" :key="row.pointer"><th scope="row">{{row.zero_b?'零B':'非零B'}}</th><td>{{row.reference_variant==='missing'?'漏掉增量':'增量加两遍'}}</td><td>{{row.passed?'通过':'失败'}}</td><td>{{row.max_abs_error}}</td></tr></tbody></table>
+      </div>
+      <details class="fe-identities"><summary>展开原件路径、范围与校验值（{{archive.evidence.length}}项）</summary><ul><li v-for="e in archive.evidence" :key="e.path"><code>{{e.path}}</code><span>{{e.bytes}}字节 · {{e.location}}</span><code>SHA256 {{e.sha256}}</code></li></ul></details>
+      <p class="fe-note">建议检查是在解释旧证据的辨别路径；已经做过的历史检查不因切换案例而成为新的待跑任务。</p>
+    </template>
+    <template v-else>
+      <p>假定一个事先指定的差值估计服从正态位置模型，标准误s已知。五组数由作者给定，单位是抽象分数差“新减旧”，不是模型测量。</p>
+      <label :for="uid+'-scenario'">选择假设情形<select :id="uid+'-scenario'" v-model="scenarioId"><option v-for="c in examples.report.cases" :key="c.id" :value="c.id">{{c.title}}</option></select></label>
+      <dl class="fe-inputs"><div><dt>估计差值</dt><dd>{{scenario.estimate}}</dd></div><div><dt>给定已知s</dt><dd>{{scenario.known_se}}</dd></div><div><dt>等效边界</dt><dd>(−0.2, 0.2)</dd></div></dl>
+      <div class="fe-scroll fe-chart-scroll" tabindex="0" role="region" aria-label="区间对照图，窄屏可横向滚动；下方另列数值与文字判定">
+        <svg viewBox="0 0 620 208" role="img" :aria-labelledby="uid+'-chart-title '+uid+'-chart-desc'">
+          <title :id="uid+'-chart-title'">{{scenario.title}}：95%与90%区间</title>
+          <desc :id="uid+'-chart-desc'">横轴为新减旧的抽象分数差。阴影为预定等效范围，竖虚线为零，圆点为估计。两行分别显示双侧零差异检验和双单侧等效检验采用的区间。</desc>
+          <rect :x="x(-.2)" y="20" :width="x(.2)-x(-.2)" height="140" class="fe-band"/>
+          <line :x1="x(0)" y1="20" :x2="x(0)" y2="160" class="fe-zero"/>
+          <text :x="x(0)" y="16" text-anchor="middle" class="fe-axis-text">预定等效范围</text>
+          <g v-for="(test,i) in [scenario.zero_test,scenario.equivalence_test]" :key="i" :class="i?'fe-tost':'fe-null'">
+            <text x="12" :y="66+i*64" class="fe-row-label">{{i?'90%':'95%'}}</text>
+            <line :x1="x(test.interval[0])" :x2="x(test.interval[1])" :y1="62+i*64" :y2="62+i*64" class="fe-interval"/>
+            <line v-for="(v,j) in test.interval" :key="j" :x1="x(v)" :x2="x(v)" :y1="54+i*64" :y2="70+i*64" class="fe-cap"/>
+            <circle :cx="x(scenario.estimate)" :cy="62+i*64" r="5"/>
+          </g>
+          <line x1="70" x2="550" y1="166" y2="166" class="fe-axis"/>
+          <g v-for="v in [-.6,-.4,-.2,0,.2,.4,.6]" :key="v"><line :x1="x(v)" :x2="x(v)" y1="166" y2="172" class="fe-axis"/><text :x="x(v)" y="190" text-anchor="middle" class="fe-axis-text">{{v}}</text></g>
+        </svg>
+      </div>
+      <div class="fe-decisions" aria-live="polite">
+        <article><h4>问题一：零差异</h4><strong>{{decisionText(scenario.zero_test.reject,'zero')}}</strong><p>95%区间 [{{fmt(scenario.zero_test.interval[0])}}, {{fmt(scenario.zero_test.interval[1])}}]</p></article>
+        <article class="fe-equivalence"><h4>问题二：所设范围内等效</h4><strong>{{decisionText(scenario.equivalence_test.reject_union_null,'equivalence')}}</strong><p>90%区间 [{{fmt(scenario.equivalence_test.interval[0])}}, {{fmt(scenario.equivalence_test.interval[1])}}]</p></article>
+      </div>
+      <p class="fe-explanation">{{interpretation[scenarioId]}}</p>
+      <p class="fe-note">两种检验均取α=0.05。显示值保留四位小数；判定读取原始记录，不按显示舍入重算。完整数值、单侧p值及临界精度保护标记可在下方展开。</p>
+      <p class="fe-note">已知s由作者给定，不是从这五个情形估计；页面不检验真实数据的分布、分组、选择或停止规则。</p>
+    </template>
+    <footer><span>查看已有记录，不执行模型</span><button type="button" @click="reset">复位本例</button></footer>
+    <details class="fe-record"><summary>查看完整记录与来源身份</summary><pre tabindex="0">{{record}}</pre></details>
+  </section>
+</template>
+
+<style scoped>
+.fe-lab{--fe-ink:#225e94;--fe-warm:#8b4f21;margin:32px 0;padding:26px;min-width:0;border:1px solid var(--vp-c-divider);border-top:3px solid var(--fe-ink);border-radius:4px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-1)}
+.fe-lab header,.fe-lab footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.fe-kicker{font:600 12px/1.6 var(--vp-font-family-mono);color:var(--fe-ink)}.fe-origin,.fe-lab footer>span{font-size:12px;color:var(--vp-c-text-2)}.fe-lab h3{font-size:23px;line-height:1.5;margin:12px 0 20px}.fe-lab p{font-size:14px;line-height:1.9;margin:12px 0}.fe-lab label{display:block;font-size:13px;font-weight:600;min-width:0}.fe-lab select{display:block;width:100%;min-height:44px;padding:10px;margin-top:8px;border:1px solid var(--vp-c-divider);border-radius:3px;background:var(--vp-c-bg);color:inherit;font:inherit}.fe-lab button{min-height:44px;padding:9px 14px;font:600 13px/1.4 var(--vp-font-family-base);border:1px solid var(--vp-c-divider);border-radius:3px;background:var(--vp-c-bg);color:var(--fe-ink);cursor:pointer}.fe-lab :is(select,button,summary,pre,.fe-scroll):focus-visible{outline:3px solid var(--fe-ink);outline-offset:3px}.fe-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}.fe-evidence article,.fe-decisions article{padding:16px;background:var(--vp-c-bg);border-left:2px solid var(--fe-ink);min-width:0}.fe-lab h4{font-size:13px;line-height:1.8;margin:0 0 10px;color:var(--fe-ink)}.fe-evidence p{margin:0}.fe-evidence .fe-limit{border-left-color:var(--fe-warm)}.fe-limit h4{color:var(--fe-warm)}.fe-scroll{max-width:100%;overflow-x:auto;margin:22px 0}.fe-scroll table{display:table;min-width:540px;width:100%;margin:0;font-size:calc(var(--ev-table-unit) * 12);border-collapse:collapse;white-space:nowrap}.fe-scroll caption{font-size:calc(var(--ev-table-unit) * 12);text-align:left;white-space:normal;color:var(--vp-c-text-2);padding-bottom:10px}.fe-scroll :is(th,td){padding:9px 8px;border:1px solid var(--vp-c-divider);background:var(--vp-c-bg);color:var(--vp-c-text-1)}.fe-scroll td:last-child{font-family:var(--vp-font-family-mono)}.fe-lab summary{min-height:44px;font-size:13px;line-height:1.8;padding:10px 0;cursor:pointer}.fe-identities ul{padding-left:18px}.fe-identities li{margin:14px 0}.fe-identities code{display:block;overflow-wrap:anywhere;white-space:normal;font-size:12px;color:var(--vp-c-text-1)}.fe-identities span{display:block;font-size:12px;overflow-wrap:anywhere;margin:6px 0;color:var(--vp-c-text-2)}.fe-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}.fe-inputs>div{min-width:0;padding:10px 0;border-bottom:1px solid var(--vp-c-divider)}.fe-inputs dt{font-size:12px;color:var(--vp-c-text-2)}.fe-inputs dd{font:600 20px/1.6 var(--vp-font-family-mono);margin:6px 0 0;color:var(--fe-ink)}.fe-chart-scroll svg{display:block;width:100%;min-width:480px;height:auto}.fe-band{fill:var(--fe-ink);opacity:.08}.fe-zero{stroke:var(--vp-c-text-2);stroke-dasharray:4 4}.fe-axis{stroke:var(--vp-c-text-2)}.fe-axis-text{fill:var(--vp-c-text-2);font:12px var(--vp-font-family-base)}.fe-null{color:var(--fe-ink)}.fe-tost{color:var(--fe-warm)}.fe-row-label{fill:currentColor;font:600 14px var(--vp-font-family-mono)}.fe-interval{stroke:currentColor;stroke-width:3}.fe-cap{stroke:currentColor;stroke-width:2}.fe-lab circle{fill:currentColor}.fe-decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fe-decisions strong{font-size:18px;line-height:1.6;color:var(--fe-ink)}.fe-decisions p{font:12px/1.8 var(--vp-font-family-mono);overflow-wrap:anywhere;margin-bottom:0}.fe-decisions .fe-equivalence{border-left-color:var(--fe-warm)}.fe-equivalence h4,.fe-equivalence strong{color:var(--fe-warm)}.fe-explanation{border-left:2px solid var(--fe-warm);padding-left:14px}.fe-lab .fe-note{font-size:12px;color:var(--vp-c-text-2)}.fe-lab footer{margin-top:24px;border-top:1px solid var(--vp-c-divider);padding-top:18px}.fe-record{margin-top:14px}.fe-record pre{padding:16px;max-height:320px;overflow:auto;white-space:pre;background:var(--vp-c-bg);font-size:12px}
+.dark .fe-lab{--fe-ink:#9cc9ed;--fe-warm:#f1bf88}
+@media(max-width:620px){.fe-lab{padding:18px 14px}.fe-lab h3{font-size:21px}.fe-origin{width:100%}.fe-evidence,.fe-decisions{grid-template-columns:1fr}.fe-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.fe-inputs>div:last-child{grid-column:1/-1}.fe-evidence article,.fe-decisions article{padding:14px}}
+</style>

@@ -77,8 +77,8 @@ input { margin-top: 5px; flex-shrink: 0; }
 :is(input, select, summary):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 4px; }
 .readout { padding: 4px 14px; border-left: 3px solid var(--vp-c-brand-1); background: var(--vp-c-bg); }
 .readout code { white-space: normal; overflow-wrap: anywhere; }
-table { display: table; width: 100%; font-size: 13px; table-layout: fixed; }
-caption { text-align: left; color: var(--vp-c-text-2); margin: 12px 0 8px; font-size: 12px; }
+table { display: table; width: 100%; font-size: calc(var(--ev-table-unit) * 13); table-layout: fixed; }
+caption { text-align: left; color: var(--vp-c-text-2); margin: 12px 0 8px; font-size: calc(var(--ev-table-unit) * 12); }
 th, td { padding: 8px 5px; text-align: left; }
 .weight { position: relative; }
 .weight span { position: absolute; top: 0; bottom: 0; left: 0; background: var(--vp-c-brand-soft); }

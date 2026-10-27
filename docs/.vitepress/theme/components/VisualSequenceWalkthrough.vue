@@ -207,8 +207,8 @@ button:focus-visible, select:focus-visible, .scroll-area:focus-visible { outline
 .old-cell, .target-cell { display: flex; flex-direction: column; text-align: center; padding: 6px 2px; font: 14px/1.8 var(--vp-font-family-mono); border: 1px solid var(--vp-c-divider); border-radius: 3px; background: var(--vp-c-bg); }
 .old-cell small, .target-cell small { font-size: 10px; color: var(--vp-c-text-2); }
 .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
-.attention-table { display: table; width: max-content; margin: 0; border-collapse: separate; border-spacing: 2px; font: 11px/1.5 var(--vp-font-family-mono); }
-.attention-table caption { text-align: left; font: 12px/1.7 var(--vp-font-family-base); color: var(--vp-c-text-2); margin-bottom: 8px; }
+.attention-table { display: table; width: max-content; margin: 0; border-collapse: separate; border-spacing: 2px; font: calc(var(--ev-table-unit) * 11)/1.5 var(--vp-font-family-mono); }
+.attention-table caption { text-align: left; font: calc(var(--ev-table-unit) * 12)/1.7 var(--vp-font-family-base); color: var(--vp-c-text-2); margin-bottom: 8px; }
 .attention-table th, .attention-table td { min-width: 43px; padding: 6px 3px; text-align: center; border: 1px solid transparent; }
 .attention-table th { background: var(--vp-c-bg); font-weight: 500; }
 .attention-table tr { background: transparent; }

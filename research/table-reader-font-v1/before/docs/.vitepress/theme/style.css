@@ -1,0 +1,53 @@
+:root {
+  --ev-doc-font-size: 17px;
+  --ev-doc-line-height: 1.85;
+  --vp-font-family-base: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --vp-c-brand-1: #0071e3;
+  --vp-c-brand-2: #087bea;
+  --vp-c-brand-3: #0066cc;
+  --vp-c-brand: #0071e3;
+  --vp-c-brand-rgb: 0, 113, 227;
+  --vp-sidebar-width: 288px;
+}
+.dark { --vp-c-brand-1: #70baff; --vp-c-brand-2: #399cff; --vp-c-brand-3: #0071e3; --vp-c-brand: #70baff; }
+/* easy-vibe replaces its home navigation; this adaptation keeps the shared VitePress navigation. */
+body:has(.VPHome) .VPNav { display: block !important; }
+.vp-doc { overflow-wrap: anywhere; }
+.vp-doc p { margin: 18px 0; }
+.vp-doc h1 { font-size: clamp(1.8rem, 3.8vw, 2.4rem); line-height: 1.35; letter-spacing: -.02em; text-wrap: balance; }
+.vp-doc h2 { margin-top: 40px !important; margin-bottom: 16px !important; }
+.vp-doc h3 { margin-top: 28px; }
+.vp-doc li { margin: 8px 0; }
+.vp-doc table { display: block; overflow-x: auto; font-size: .94em; }
+.vp-doc th, .vp-doc td { padding: 12px 16px; min-width: 100px; }
+.vp-doc .compact-numbers table { display: table; table-layout: fixed; width: 100%; font-variant-numeric: tabular-nums; }
+.vp-doc .compact-numbers th, .vp-doc .compact-numbers td { min-width: 0; padding: 10px 8px; }
+.vp-doc img { border-radius: 12px; cursor: zoom-in; }
+.vp-doc figure { margin: 28px 0; }
+.vp-doc figcaption { font-size: .88em; color: var(--vp-c-text-2); margin-top: 10px; text-align: center; }
+.vp-doc .katex-display { overflow-x: auto; overflow-y: hidden; padding: 10px 0; }
+.vp-doc details { border: 1px solid var(--vp-c-divider); border-radius: 12px; padding: 14px 18px; }
+.vp-doc summary { cursor: pointer; font-weight: 600; }
+.vp-doc div[class*='language-'] code { font-size: 14px; }
+.reading-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; min-height: 40px; margin-bottom: 20px; font-size: 14px; }
+.part-label { color: var(--vp-c-brand-1); font-weight: 600; }
+.reading-toolbar > button { flex-shrink: 0; color: var(--vp-c-text-2); border: 1px solid var(--vp-c-divider); border-radius: 6px; padding: 4px 10px; }
+.reading-toolbar .part-label { margin-right: auto; }
+.reading-toolbar > button[aria-pressed="true"] { color: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); }
+.favorite-message { color: var(--vp-c-text-2); font-size: 14px; }
+.reading-preferences { position: absolute; right: 0; top: calc(100% + 8px); display: grid; gap: 12px; padding: 18px; background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); border-radius: 12px; box-shadow: 0 12px 36px #00000012; z-index: 20; }
+.reading-preferences label { display: flex; gap: 10px; align-items: center; white-space: nowrap; }
+.reading-preferences input { accent-color: var(--vp-c-brand-1); width: 120px; }
+.prerequisite-line { font-size: 14px; color: var(--vp-c-text-2); margin-bottom: 18px; }
+.prerequisite-line a { color: var(--vp-c-brand-1); }
+.progress-text, .bookmark-label { font-size: 13px !important; }
+button:focus-visible, a:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media (max-width: 640px) { .vp-doc th, .vp-doc td { padding: 10px; } .reading-toolbar { margin-bottom: 12px; flex-wrap: wrap; gap: 10px; } .reading-toolbar .part-label { flex-basis: 100%; } }
+/* VitePress's 320px body minimum must not exceed a narrow viewport minus a classic scrollbar. */
+@media (max-width: 360px) { body { min-width: 0; } }
+
+/* Six navigation links must fit alongside search at the tablet breakpoint. */
+@media (min-width: 768px) and (max-width: 959px) {
+  .VPNavBarMenu .VPNavBarMenuLink.link { padding-left: 6px; padding-right: 6px; }
+}

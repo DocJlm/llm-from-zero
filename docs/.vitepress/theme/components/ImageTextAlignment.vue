@@ -158,10 +158,10 @@ select { width: 100%; min-width: 0; min-height: 44px; padding: 10px 8px; border:
 button { color: var(--vp-c-text-1); cursor: pointer; }
 button:focus-visible, select:focus-visible, summary:focus-visible, .scroll-area:focus-visible { outline: 3px solid var(--vp-c-brand-1); outline-offset: 3px; }
 .scroll-area { max-width: 100%; min-width: 0; overflow-x: auto; padding: 5px; }
-.pair-matrix { display: table; border-collapse: separate; border-spacing: 5px; width: max-content; margin: 0; font: 13px/1.5 var(--vp-font-family-mono); }
-.pair-matrix caption { text-align: left; font: 12px/1.7 var(--vp-font-family-base); color: var(--vp-c-text-2); margin-bottom: 8px; }
+.pair-matrix { display: table; border-collapse: separate; border-spacing: 5px; width: max-content; margin: 0; font: calc(var(--ev-table-unit) * 13)/1.5 var(--vp-font-family-mono); }
+.pair-matrix caption { text-align: left; font: calc(var(--ev-table-unit) * 12)/1.7 var(--vp-font-family-base); color: var(--vp-c-text-2); margin-bottom: 8px; }
 .pair-matrix tr { background: transparent; border: none; }
-.pair-matrix th { font-size: 12px; font-weight: 500; background: var(--vp-c-bg); padding: 8px; min-width: 59px; border: 1px solid transparent; }
+.pair-matrix th { font-size: calc(var(--ev-table-unit) * 12); font-weight: 500; background: var(--vp-c-bg); padding: 8px; min-width: 59px; border: 1px solid transparent; }
 .pair-matrix td { padding: 0; border: 1px solid transparent; background: rgba(var(--tone),var(--heat)); min-width: 76px; }
 .pair-matrix td.ignored { background: var(--vp-c-default-soft); }
 .pair-matrix td.active-block { border: 2px dashed var(--vp-c-brand-1); }
@@ -169,7 +169,7 @@ button:focus-visible, select:focus-visible, summary:focus-visible, .scroll-area:
 .pair-matrix th.chosen { color: var(--vp-c-brand-1); font-weight: 700; }
 .pair-matrix button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; min-height: 58px; padding: 7px 10px; background: transparent; }
 .cell-value { font-variant-numeric: tabular-nums; }
-.pair-tag { font: 10px/1.5 var(--vp-font-family-base); color: var(--vp-c-text-2); }
+.pair-tag { font: calc(var(--ev-table-unit) * 10)/1.5 var(--vp-font-family-base); color: var(--vp-c-text-2); }
 .legend, .small, .record-note, .notice { font-size: 12px; line-height: 1.8; color: var(--vp-c-text-2); }
 .detail-panel { margin-top: 15px; padding: 15px 16px; border-left: 3px solid var(--vp-c-brand-1); border-radius: 0 6px 6px 0; background: var(--vp-c-bg); }
 .detail-title { font-size: 16px; font-weight: 600; }

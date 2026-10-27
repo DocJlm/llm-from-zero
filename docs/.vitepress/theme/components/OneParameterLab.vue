@@ -136,8 +136,8 @@ function advance(count = 1) {
 .table-help { color: var(--vp-c-text-2); }
 .parameter-lab .panel-title { margin: 0 0 9px; font-size: 14px; font-weight: 600; }
 .table-wrap { overflow-x: auto; }
-.parameter-lab table { display: table; width: 100%; margin: 0; font-size: 12px; white-space: nowrap; }
-.parameter-lab :is(th, td) { padding: 5px 7px; min-width: 0; font-size: 13px; }
+.parameter-lab table { display: table; width: 100%; margin: 0; font-size: calc(var(--ev-table-unit) * 12); white-space: nowrap; }
+.parameter-lab :is(th, td) { padding: 5px 7px; min-width: 0; font-size: calc(var(--ev-table-unit) * 13); }
 .inference-panel { display: grid; grid-template-columns: 1fr 115px; gap: 12px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--vp-c-divider); }
 .inference-panel p { font-size: 14px; margin: 5px 0; }
 .inference-panel output { grid-column: 1 / -1; font-size: 18px; overflow-wrap: anywhere; }
