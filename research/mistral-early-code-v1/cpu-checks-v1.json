@@ -1,0 +1,869 @@
+{
+  "passed": true,
+  "groups": 18,
+  "checks": [
+    {
+      "name": "source_identity",
+      "passed": true,
+      "records": 38,
+      "distinct_repository_files": 18
+    },
+    {
+      "name": "pinned_config_contracts",
+      "passed": true,
+      "window": [
+        4096,
+        null
+      ],
+      "theta": [
+        10000,
+        1000000
+      ],
+      "position_configuration": 32768,
+      "original_training_context_7B_from_prior_report": 8192,
+      "training_recipe_not_inferred_from_config": true
+    },
+    {
+      "name": "RoPE_absolute_positions",
+      "passed": true,
+      "cases": 4,
+      "three_and_four_dimensional_agree": true,
+      "cache_modulo_is_not_position": true
+    },
+    {
+      "name": "GQA_mapping",
+      "passed": true,
+      "query_heads": 4,
+      "kv_heads": 2,
+      "groups": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "single_file_window_boundary",
+      "passed": true,
+      "windows": [
+        1,
+        3,
+        5
+      ],
+      "prefill_visible_counts": [
+        2,
+        4,
+        6
+      ],
+      "cache_capacities": [
+        1,
+        3,
+        5
+      ],
+      "source": "one_file_ref.py diagonal=-W; no original full Transformer construction or backend call"
+    },
+    {
+      "name": "cache_metadata_and_storage",
+      "passed": true,
+      "phases": [
+        {
+          "window": 1,
+          "phase": 0,
+          "positions": [
+            0,
+            1,
+            2,
+            0,
+            1
+          ],
+          "cache_positions": [
+            0,
+            1
+          ],
+          "cached_elements": [
+            1,
+            1
+          ],
+          "mask_kind": "first",
+          "mask_window": 1
+        },
+        {
+          "window": 1,
+          "phase": 1,
+          "positions": [
+            3,
+            4,
+            2
+          ],
+          "cache_positions": [
+            0,
+            1
+          ],
+          "cached_elements": [
+            1,
+            1
+          ],
+          "mask_kind": "subsequent",
+          "mask_window": 1
+        },
+        {
+          "window": 1,
+          "phase": 2,
+          "positions": [
+            5,
+            3
+          ],
+          "cache_positions": [
+            0,
+            1
+          ],
+          "cached_elements": [
+            1,
+            1
+          ],
+          "mask_kind": "decode",
+          "mask_window": null
+        },
+        {
+          "window": 3,
+          "phase": 0,
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            0,
+            1
+          ],
+          "cache_positions": [
+            2,
+            0,
+            1,
+            3,
+            4
+          ],
+          "cached_elements": [
+            3,
+            2
+          ],
+          "mask_kind": "first",
+          "mask_window": 3
+        },
+        {
+          "window": 3,
+          "phase": 1,
+          "positions": [
+            5,
+            6,
+            2
+          ],
+          "cache_positions": [
+            2,
+            0,
+            5
+          ],
+          "cached_elements": [
+            2,
+            1
+          ],
+          "mask_kind": "subsequent",
+          "mask_window": 3
+        },
+        {
+          "window": 3,
+          "phase": 2,
+          "positions": [
+            7,
+            3
+          ],
+          "cache_positions": [
+            1,
+            3
+          ],
+          "cached_elements": [
+            1,
+            1
+          ],
+          "mask_kind": "decode",
+          "mask_window": null
+        },
+        {
+          "window": 5,
+          "phase": 0,
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            0,
+            1
+          ],
+          "cache_positions": [
+            2,
+            3,
+            4,
+            0,
+            1,
+            5,
+            6
+          ],
+          "cached_elements": [
+            5,
+            2
+          ],
+          "mask_kind": "first",
+          "mask_window": 5
+        },
+        {
+          "window": 5,
+          "phase": 1,
+          "positions": [
+            7,
+            8,
+            2
+          ],
+          "cache_positions": [
+            2,
+            3,
+            7
+          ],
+          "cached_elements": [
+            2,
+            1
+          ],
+          "mask_kind": "subsequent",
+          "mask_window": 5
+        },
+        {
+          "window": 5,
+          "phase": 2,
+          "positions": [
+            9,
+            3
+          ],
+          "cache_positions": [
+            4,
+            8
+          ],
+          "cached_elements": [
+            1,
+            1
+          ],
+          "mask_kind": "decode",
+          "mask_window": null
+        }
+      ],
+      "phase_count": 9,
+      "actual_xformers_mask_materialization": false,
+      "scope": "Original metadata/index-copy/unrotation; mask classes are call-recording doubles only"
+    },
+    {
+      "name": "cache_batch_contracts",
+      "passed": true,
+      "rejected": [
+        "batch_change_without_reset",
+        "mixed_zero_nonzero_start"
+      ],
+      "reset_restarts_absolute_position": true
+    },
+    {
+      "name": "Top2_original_dispatch",
+      "passed": true,
+      "cases": [
+        {
+          "tokens": 0,
+          "max_abs_error": 0.0
+        },
+        {
+          "tokens": 1,
+          "max_abs_error": 9.313225746154785e-10
+        },
+        {
+          "tokens": 7,
+          "max_abs_error": 1.862645149230957e-08
+        },
+        {
+          "tokens": 9,
+          "max_abs_error": 2.2351741790771484e-08
+        }
+      ],
+      "includes_empty_token_and_empty_expert_inputs": true
+    },
+    {
+      "name": "MoE_batch_layout",
+      "passed": true,
+      "shape": [
+        2,
+        3,
+        4
+      ],
+      "flattened_reference_agrees": true
+    },
+    {
+      "name": "SwiGLU_and_RMSNorm",
+      "passed": true,
+      "random_small_blocks": true,
+      "backward_or_optimizer_steps": 0
+    },
+    {
+      "name": "original_meta_parameter_inventory",
+      "passed": true,
+      "total": 46702792704,
+      "active_convention": 12879925248,
+      "expert": 176160768,
+      "shared_embedding_tables_included_in_active_convention": true,
+      "materialized_weights": false,
+      "forward_calls": 0
+    },
+    {
+      "name": "pipeline_partition_metadata",
+      "passed": true,
+      "partitions": [
+        {
+          "ranks": 1,
+          "layer_keys": [
+            [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          ]
+        },
+        {
+          "ranks": 2,
+          "layer_keys": [
+            [
+              "0",
+              "1",
+              "2"
+            ],
+            [
+              "3",
+              "4"
+            ]
+          ]
+        },
+        {
+          "ranks": 3,
+          "layer_keys": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "2",
+              "3"
+            ],
+            [
+              "4"
+            ]
+          ]
+        }
+      ],
+      "communications_executed": false,
+      "microbatching_tested": false
+    },
+    {
+      "name": "uncached_attention_callsite",
+      "passed": true,
+      "observed": {
+        "q_shape": [
+          1,
+          5,
+          2,
+          2
+        ],
+        "k_shape": [
+          1,
+          5,
+          2,
+          2
+        ],
+        "bias_is_none": true
+      },
+      "positions": [
+        0,
+        1,
+        0,
+        1,
+        2
+      ],
+      "scope": "No-op backend spy, not xformers or a causal model forward; generation normally supplies cache"
+    },
+    {
+      "name": "generation_budget_and_logprobs",
+      "passed": true,
+      "cases": [
+        {
+          "source": "7B",
+          "outputs": [
+            "1 3 4 2 2",
+            "1 5 6 7 2 2"
+          ],
+          "logprob_lengths": [
+            4,
+            5
+          ],
+          "cache_window": 3,
+          "EOS_like_id_2_does_not_stop": true
+        },
+        {
+          "source": "Mixtral",
+          "outputs": [
+            "1 3 4 2 2",
+            "1 5 6 7 2 2"
+          ],
+          "logprob_lengths": [
+            4,
+            5
+          ],
+          "cache_window": 6,
+          "EOS_like_id_2_does_not_stop": true
+        }
+      ],
+      "all_logits_from_double": true,
+      "pretrained_tokenizer_used": false
+    },
+    {
+      "name": "unequal_chunk_limit",
+      "passed": true,
+      "rejected": [
+        {
+          "source": "7B",
+          "successful_chunks_before_rejection": 2
+        },
+        {
+          "source": "Mixtral",
+          "successful_chunks_before_rejection": 2
+        }
+      ],
+      "not_a_model_failure": true
+    },
+    {
+      "name": "same_commit_test_signature",
+      "passed": true,
+      "error": "generate() missing 1 required keyword-only argument: 'temperature'",
+      "source_test_calls_missing_argument": 4,
+      "full_upstream_tests_executed": false
+    },
+    {
+      "name": "sampling_contracts",
+      "passed": true,
+      "sources": 2,
+      "zero_temperature_greedy": true,
+      "invalid_p_rejected": true,
+      "not_a_distribution_quality_estimate": true
+    },
+    {
+      "name": "one_file_generation_budget_distinction",
+      "passed": true,
+      "source_loop": "range(min_prompt_len, max_tokens)",
+      "min_prompt_len": 5,
+      "budget_argument": 8,
+      "one_file_iterations": 3,
+      "modular_new_token_iterations": 8,
+      "CUDA_generator_not_executed": true
+    }
+  ],
+  "loaded_definitions": [
+    {
+      "source": "mistral7b-release/mistral/rope.py",
+      "definition": "precompute_freqs_cis",
+      "lines": [
+        5,
+        9
+      ],
+      "file_sha256": "a788aed2b3c56d21720298b20db7a9aca2b45f55237262b0ff42ed2661fb1783",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/mistral/rope.py",
+      "definition": "apply_rotary_emb",
+      "lines": [
+        12,
+        22
+      ],
+      "file_sha256": "a788aed2b3c56d21720298b20db7a9aca2b45f55237262b0ff42ed2661fb1783",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/mistral/rope.py",
+      "definition": "precompute_freqs_cis",
+      "lines": [
+        5,
+        9
+      ],
+      "file_sha256": "249c6b7acbfbedbb73b749e14e8cd4a1d84fbd4c7bed5b2f0a4559a84326fddd",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/mistral/rope.py",
+      "definition": "apply_rotary_emb",
+      "lines": [
+        12,
+        22
+      ],
+      "file_sha256": "249c6b7acbfbedbb73b749e14e8cd4a1d84fbd4c7bed5b2f0a4559a84326fddd",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/one_file_ref.py",
+      "definition": "repeat_kv",
+      "lines": [
+        26,
+        29
+      ],
+      "file_sha256": "9aa56d7ce49ac63d70bf9ac9da19dd58fa3e20756dd0ee3b94150863af83ad5c",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/one_file_ref.py",
+      "definition": "_reshape_for_broadcast",
+      "lines": [
+        32,
+        44
+      ],
+      "file_sha256": "9aa56d7ce49ac63d70bf9ac9da19dd58fa3e20756dd0ee3b94150863af83ad5c",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/one_file_ref.py",
+      "definition": "apply_rotary_emb",
+      "lines": [
+        47,
+        57
+      ],
+      "file_sha256": "9aa56d7ce49ac63d70bf9ac9da19dd58fa3e20756dd0ee3b94150863af83ad5c",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/one_file_ref.py",
+      "definition": "precompute_freqs_cis",
+      "lines": [
+        210,
+        214
+      ],
+      "file_sha256": "9aa56d7ce49ac63d70bf9ac9da19dd58fa3e20756dd0ee3b94150863af83ad5c",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/mistral/model.py",
+      "definition": "ModelArgs",
+      "lines": [
+        17,
+        28
+      ],
+      "file_sha256": "88e98610c96e25349860118a3a4599cf452fb7e8d623566361439bc63ad9410b",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/mistral/model.py",
+      "definition": "repeat_kv",
+      "lines": [
+        31,
+        34
+      ],
+      "file_sha256": "88e98610c96e25349860118a3a4599cf452fb7e8d623566361439bc63ad9410b",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/mistral/model.py",
+      "definition": "FeedForward",
+      "lines": [
+        104,
+        125
+      ],
+      "file_sha256": "88e98610c96e25349860118a3a4599cf452fb7e8d623566361439bc63ad9410b",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/mistral/model.py",
+      "definition": "RMSNorm",
+      "lines": [
+        128,
+        139
+      ],
+      "file_sha256": "88e98610c96e25349860118a3a4599cf452fb7e8d623566361439bc63ad9410b",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/mistral/model.py",
+      "definition": "Attention",
+      "lines": [
+        37,
+        101
+      ],
+      "file_sha256": "88e98610c96e25349860118a3a4599cf452fb7e8d623566361439bc63ad9410b",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/one_file_ref.py",
+      "definition": "Transformer.forward",
+      "lines": [
+        242,
+        267
+      ],
+      "file_sha256": "9aa56d7ce49ac63d70bf9ac9da19dd58fa3e20756dd0ee3b94150863af83ad5c",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/mistral/cache.py",
+      "definition": "RotatingCacheInputMetadata",
+      "lines": [
+        14,
+        28
+      ],
+      "file_sha256": "f36d3f0b5c57b0538d9854c0bedff9bfa20c85dd2113b78af4f2037264f45b24",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/mistral/cache.py",
+      "definition": "interleave_list",
+      "lines": [
+        31,
+        33
+      ],
+      "file_sha256": "f36d3f0b5c57b0538d9854c0bedff9bfa20c85dd2113b78af4f2037264f45b24",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/mistral/cache.py",
+      "definition": "unrotate",
+      "lines": [
+        36,
+        44
+      ],
+      "file_sha256": "f36d3f0b5c57b0538d9854c0bedff9bfa20c85dd2113b78af4f2037264f45b24",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/mistral/cache.py",
+      "definition": "CacheView",
+      "lines": [
+        47,
+        108
+      ],
+      "file_sha256": "f36d3f0b5c57b0538d9854c0bedff9bfa20c85dd2113b78af4f2037264f45b24",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/mistral/cache.py",
+      "definition": "RotatingBufferCache",
+      "lines": [
+        111,
+        213
+      ],
+      "file_sha256": "f36d3f0b5c57b0538d9854c0bedff9bfa20c85dd2113b78af4f2037264f45b24",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/mistral/moe.py",
+      "definition": "MoeArgs",
+      "lines": [
+        11,
+        13
+      ],
+      "file_sha256": "1a5abf7a077947d368d193bc5219d3bab6b9ffe2041eec9679f446e03f344ed5",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/mistral/moe.py",
+      "definition": "MoeLayer",
+      "lines": [
+        16,
+        34
+      ],
+      "file_sha256": "1a5abf7a077947d368d193bc5219d3bab6b9ffe2041eec9679f446e03f344ed5",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/mistral/model.py",
+      "definition": "ModelArgs",
+      "lines": [
+        20,
+        37
+      ],
+      "file_sha256": "aad2eb767a8b713ff027fce3f350ee6da4e9e4743570480cd7cbba6d7a43c8f4",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/mistral/model.py",
+      "definition": "SimpleInputMetadata",
+      "lines": [
+        41,
+        51
+      ],
+      "file_sha256": "aad2eb767a8b713ff027fce3f350ee6da4e9e4743570480cd7cbba6d7a43c8f4",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/mistral/model.py",
+      "definition": "repeat_kv",
+      "lines": [
+        54,
+        57
+      ],
+      "file_sha256": "aad2eb767a8b713ff027fce3f350ee6da4e9e4743570480cd7cbba6d7a43c8f4",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/mistral/model.py",
+      "definition": "Attention",
+      "lines": [
+        60,
+        116
+      ],
+      "file_sha256": "aad2eb767a8b713ff027fce3f350ee6da4e9e4743570480cd7cbba6d7a43c8f4",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/mistral/model.py",
+      "definition": "FeedForward",
+      "lines": [
+        119,
+        128
+      ],
+      "file_sha256": "aad2eb767a8b713ff027fce3f350ee6da4e9e4743570480cd7cbba6d7a43c8f4",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/mistral/model.py",
+      "definition": "RMSNorm",
+      "lines": [
+        131,
+        142
+      ],
+      "file_sha256": "aad2eb767a8b713ff027fce3f350ee6da4e9e4743570480cd7cbba6d7a43c8f4",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/mistral/model.py",
+      "definition": "TransformerBlock",
+      "lines": [
+        145,
+        172
+      ],
+      "file_sha256": "aad2eb767a8b713ff027fce3f350ee6da4e9e4743570480cd7cbba6d7a43c8f4",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/mistral/model.py",
+      "definition": "Transformer",
+      "lines": [
+        175,
+        369
+      ],
+      "file_sha256": "aad2eb767a8b713ff027fce3f350ee6da4e9e4743570480cd7cbba6d7a43c8f4",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/moe_one_file_ref.py",
+      "definition": "MoeLayer",
+      "lines": [
+        194,
+        219
+      ],
+      "file_sha256": "5f49de99ef846645db018ff1df6ebbcbb7bd0910046a4e433d18edb5a388d4df",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/main.py",
+      "definition": "sample_top_p",
+      "lines": [
+        11,
+        20
+      ],
+      "file_sha256": "00a796ef9b19e9711f0326959ca326881de5a2244cb7d12e301afca4eab54c77",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/main.py",
+      "definition": "sample",
+      "lines": [
+        23,
+        30
+      ],
+      "file_sha256": "00a796ef9b19e9711f0326959ca326881de5a2244cb7d12e301afca4eab54c77",
+      "method_body_modified": false
+    },
+    {
+      "source": "mistral7b-release/main.py",
+      "definition": "generate",
+      "lines": [
+        34,
+        101
+      ],
+      "file_sha256": "00a796ef9b19e9711f0326959ca326881de5a2244cb7d12e301afca4eab54c77",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/main.py",
+      "definition": "sample_top_p",
+      "lines": [
+        12,
+        21
+      ],
+      "file_sha256": "2b0b30f3dc2befd459ffd52fa77934009a00959c0654465a331d5b7d8d9a915f",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/main.py",
+      "definition": "sample",
+      "lines": [
+        24,
+        31
+      ],
+      "file_sha256": "2b0b30f3dc2befd459ffd52fa77934009a00959c0654465a331d5b7d8d9a915f",
+      "method_body_modified": false
+    },
+    {
+      "source": "mixtral-initial-support/main.py",
+      "definition": "generate",
+      "lines": [
+        35,
+        111
+      ],
+      "file_sha256": "2b0b30f3dc2befd459ffd52fa77934009a00959c0654465a331d5b7d8d9a915f",
+      "method_body_modified": false
+    }
+  ],
+  "loaded_source_files": 10,
+  "root_call_counts": {
+    "Transformer.forward_capture_layer": 3,
+    "MoeLayer.modular": 5,
+    "MoeLayer.one_file": 1,
+    "FeedForward": 1,
+    "RMSNorm": 1,
+    "Attention.with_noop_backend": 1,
+    "generate.controlled_logit_double": 2
+  },
+  "environment": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "threads": 2
+  },
+  "substitutions": [
+    "Unimplemented Serializable base only for dataclass construction, never deserialization",
+    "xformers masks replaced by argument-recording factories, never materialized",
+    "One Attention call uses no-op backend spy",
+    "Three historical Transformer.forward calls use capture-only layers",
+    "Generation control uses integer tokenizer and fixed-logit doubles"
+  ],
+  "full_neural_model_forwards": 0,
+  "pretrained_weights_loaded": 0,
+  "checkpoint_tensors_downloaded": 0,
+  "GPU_calls": 0,
+  "training_steps": 0,
+  "backward_calls": 0,
+  "distributed_communications": 0,
+  "whole_package_integration_tested": false,
+  "upstream_test_suite_executed": false,
+  "paper_scores_reproduced": false
+}

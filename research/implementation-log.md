@@ -5060,3 +5060,10 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 - **最新续作定位（Mistral早期原文与家族入口）**：2026-10-27，Goal active，父d77704ae。Seed系统既有采用已对账，未读线索如实保留；转Mistral/Ministral，7B v1与Mixtral v1两报告22页全文/附录已读，实际看15原页，覆盖16图10表。两历史博客147行、三目录948行只按文字/发现记账，README仅1–32行；28观察、10分支队列，Datawhale新增0。
 - **实际检查与保全**：17组有限核查及217选定数值通过，含714窗口档、155cache前缀、100分块对照和3136路由对。保留窗口下界、NQ反例、BOLD与统计分母差异；早期仓库入口现为归档mistral-inference，历史实现未固定。78源/派生记录、旧238源、36空间正式/41字体文件及416MD/67154Lab索引保全。0模型/训练/GPU/云费/代理/新构建，409正文+7导航不变。
 - **直接下一步**：按mistral-intake-v1/adoption-next.md固定早期参考实现与模型配置，核滑窗/cache/路由后制作历史专题和实验设计；继续Ministral3及其余关键分支。 其余家族、17方向、Datawhale、旧hydration/性能与公开终验继续；本批未正式整合，私有push不等于首版验收。详reading/mistral-intake-v1.md与mistral-intake-acceptance-v1.json。
+
+
+## 2026-10-27：Mistral早期实现核读与抽屉标签实验设计
+
+- **最新续作定位（Mistral早期实现）**：2026-10-27，Goal active，父1c20bac5。固定7B发布日85448190与Mixtral初始支持eb3d6c27；22文件映射去重为18份/2800行，加HF六文本230行，共24份3030行全读，8原图实际看、38记录。四内容别名不重复计读，两报告22页沿用，新增论文/Datawhale信用0。
+- **实际检查与保全**：18组CPU核查通过，10源文件36 AST定义，8小块根前向；3捕获层/1零后端spy/受控生成另外记账，无完整模型/xformers/GPU/训练。meta参数46702792704及激活约定12879925248；抽屉标签A/B/C/D完整设计及384构造对/资源与分母核查完成，完整数据与训练入口未实现。44来源、旧78源/42研究文件、36空间/41字体文件及416MD/67154Lab索引保全；409正文+7导航不变。
+- **直接下一步**：按mistral-early-code-v1/adoption-next.md制作早期家族与两报告三正式页、聚焦交互及自足CPU伴随包，接抽屉标签完整实验设计；再继续Ministral3等现代分支。 保留历史mask、无cache、签名、长度预算与依赖边界，不把替身或设计当完整验证。其余家族、17方向、Datawhale、hydration/性能与最终公开验收继续；私有push不等于首版验收。详reading/mistral-early-code-v1.md与mistral-early-code-acceptance-v1.json。
