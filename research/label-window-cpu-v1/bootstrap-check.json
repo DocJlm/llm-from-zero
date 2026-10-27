@@ -1,0 +1,245 @@
+{
+  "semantic_check": {
+    "passed": true,
+    "worlds": 2112,
+    "independent_answers": 4224,
+    "independent_rule_predictions": 16896,
+    "score_rows": 52,
+    "source_files": 14,
+    "frozen_checked": false,
+    "invisible_counterfactual_pairs": {
+      "8": 1408,
+      "16": 704,
+      "32": 64
+    },
+    "totals": [
+      {
+        "baseline": "full",
+        "examples": 4224,
+        "correct": 4224,
+        "abstained": 0,
+        "pairs_correct": 2112
+      },
+      {
+        "baseline": "window8",
+        "examples": 4224,
+        "correct": 1408,
+        "abstained": 2816,
+        "pairs_correct": 704
+      },
+      {
+        "baseline": "window16",
+        "examples": 4224,
+        "correct": 2816,
+        "abstained": 1408,
+        "pairs_correct": 1408
+      },
+      {
+        "baseline": "window32",
+        "examples": 4224,
+        "correct": 4096,
+        "abstained": 128,
+        "pairs_correct": 2048
+      }
+    ]
+  },
+  "independent_mechanism_known_answers": true,
+  "fixture": {
+    "schema": "label-window-expected-v1",
+    "data_files": {
+      "problems.jsonl": {
+        "bytes": 1458982,
+        "sha256": "68e7e86b0eabf75f8ec0c1e9c3c2c15d917dd0832b7e9fa3ada4d46bc6d4f590"
+      },
+      "answers.jsonl": {
+        "bytes": 324096,
+        "sha256": "83a7bb2ae127cbd4e993fcdb73f3a96f3aae75317597cdf8d00b1d11b5545b68"
+      },
+      "worlds.jsonl": {
+        "bytes": 425856,
+        "sha256": "cc712f7e972281b1372767bfc67de8b06eb3a67d85bb36723603572cc17d724d"
+      }
+    },
+    "mechanisms": {
+      "kind": "finite_arithmetic_not_model_execution",
+      "groups": [
+        {
+          "name": "causal_window",
+          "rows_checked": 2400,
+          "q5_W3_correct": [
+            3,
+            4,
+            5
+          ],
+          "historical_extra_lower_cell": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "layer_reach",
+          "cases": 9600,
+          "q15_W4_L2": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "W16_L2_span": 31
+        },
+        {
+          "name": "ring_cache",
+          "prefixes": 256,
+          "resets": 8,
+          "batch_streams": 2,
+          "KV_permutations": 6,
+          "q6_W3_slots": [
+            [
+              6,
+              106
+            ],
+            [
+              4,
+              104
+            ],
+            [
+              5,
+              105
+            ]
+          ],
+          "permuted_query_value": [
+            21,
+            10
+          ]
+        },
+        {
+          "name": "chunked_prefix",
+          "exact_rational_cases": 2592,
+          "chunk_sizes_include_single_full_and_every_two_part_split": true
+        },
+        {
+          "name": "top2",
+          "chosen": [
+            0,
+            5
+          ],
+          "weights": [
+            0.73105857863,
+            0.26894142137
+          ],
+          "sum_weights": 1.0,
+          "output": [
+            1.53788284274,
+            0.26894142137
+          ],
+          "wrong_mass": 0.864954876799,
+          "wrong_output": [
+            1.330199264774,
+            0.232622193987
+          ],
+          "tie_chosen": [
+            0,
+            1
+          ],
+          "empty_experts": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "gate_placement",
+          "x": 2,
+          "weight": 0.25,
+          "square_of_weighted_input": 0.25,
+          "weighted_square_output": 1.0
+        },
+        {
+          "name": "routing_denominators",
+          "ordered_pairs": 3136,
+          "first_same_count": 392,
+          "unordered_pairs": 784,
+          "intersect_count": 364,
+          "same_set_count": 28,
+          "first_same": [
+            1,
+            8
+          ],
+          "intersect": [
+            13,
+            28
+          ],
+          "same_set": [
+            1,
+            28
+          ],
+          "token_inclusion": [
+            2,
+            8
+          ],
+          "assignment_share": [
+            1,
+            8
+          ]
+        },
+        {
+          "name": "generation_budget",
+          "sequence": [
+            14,
+            2,
+            18,
+            19
+          ],
+          "budget0": [],
+          "budget1": [
+            14
+          ],
+          "budget4": [
+            14,
+            2
+          ],
+          "includes_EOS": true
+        },
+        {
+          "name": "parameter_inventory",
+          "models": {
+            "dense128": {
+              "resident": 72768,
+              "active_convention": 72768
+            },
+            "dense256": {
+              "resident": 121920,
+              "active_convention": 121920
+            },
+            "dense1024": {
+              "resident": 416832,
+              "active_convention": 416832
+            },
+            "moe8top2": {
+              "resident": 417856,
+              "active_convention": 122944
+            }
+          }
+        },
+        {
+          "name": "resource_arithmetic",
+          "FP32_one_attention_copy_bytes": 8388608,
+          "FP32_KV_per_sequence_T256_bytes": 65536,
+          "FP32_KV_per_sequence_W16_bytes": 4096,
+          "model_BF16_parameters_only_bytes": 93405585408,
+          "not_peak_memory": true
+        }
+      ]
+    }
+  },
+  "bootstrap_source_identity_superseded": true,
+  "final_reference_run_required": true
+}

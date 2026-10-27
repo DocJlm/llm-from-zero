@@ -1,0 +1,655 @@
+{
+  "passed": true,
+  "negative_cases": 25,
+  "semantic_output_mutations": 22,
+  "records": [
+    {
+      "case": "missing-answer",
+      "exit_code": 1,
+      "expected_message": "record counts",
+      "observed": "REJECTED: record counts mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "answers.jsonl": {
+          "before": {
+            "bytes": 324096,
+            "sha256": "83a7bb2ae127cbd4e993fcdb73f3a96f3aae75317597cdf8d00b1d11b5545b68"
+          },
+          "after": {
+            "bytes": 324020,
+            "sha256": "61311ba9a59636ea736a40592d29fbda78acc15f42244cdb1a53fed56a40cee9"
+          }
+        },
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "60b60ea5d218f8acf0de2714631ba469e58fc5d8b4711ecf09d20433dce6a242"
+          }
+        }
+      }
+    },
+    {
+      "case": "extra-prediction",
+      "exit_code": 1,
+      "expected_message": "record counts",
+      "observed": "REJECTED: record counts mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "c3943b95a53408f0890bc4232fd359c2d1b39719afd415600cb4e3d9b2981852"
+          }
+        },
+        "predictions.jsonl": {
+          "before": {
+            "bytes": 916864,
+            "sha256": "463a7218a98b8a4f3155470064a363b6efd777ae61c5d5a61ec05c4f62a6e302"
+          },
+          "after": {
+            "bytes": 916915,
+            "sha256": "f59864db9dd31b3e2c33bdd37cfd66863c44af6d6d6f7b7f5d291bee3b591e78"
+          }
+        }
+      }
+    },
+    {
+      "case": "wrong-answer",
+      "exit_code": 1,
+      "expected_message": "independent answer",
+      "observed": "REJECTED: independent answer mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "answers.jsonl": {
+          "before": {
+            "bytes": 324096,
+            "sha256": "83a7bb2ae127cbd4e993fcdb73f3a96f3aae75317597cdf8d00b1d11b5545b68"
+          },
+          "after": {
+            "bytes": 324096,
+            "sha256": "4669b02f03fe87562a6ac2a8a068847d9677939acd8d8dccfcf8a773c5f53633"
+          }
+        },
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "30fb16de1d16579cc182778564943a7388cc0c8bc792440f76fc92e9ed03f62b"
+          }
+        }
+      }
+    },
+    {
+      "case": "wrong-prediction",
+      "exit_code": 1,
+      "expected_message": "independent rule prediction",
+      "observed": "REJECTED: independent rule prediction mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "93bd8a3da7b0c114cd51bb6dba03137ddd2be6060cfad2de5254f1e4ef462827"
+          }
+        },
+        "predictions.jsonl": {
+          "before": {
+            "bytes": 916864,
+            "sha256": "463a7218a98b8a4f3155470064a363b6efd777ae61c5d5a61ec05c4f62a6e302"
+          },
+          "after": {
+            "bytes": 916866,
+            "sha256": "7f21f65b2e4017037d1956ca6be61022f99f9e9ab3da48c4d7c3ca01e6b1987a"
+          }
+        }
+      }
+    },
+    {
+      "case": "fake-answer-for-abstention",
+      "exit_code": 1,
+      "expected_message": "independent rule prediction",
+      "observed": "REJECTED: independent rule prediction mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "e208dd2efe1431fc0d76edcca29d1e61a5ed25b3a51dd9c80ff1e3b09e8d2b8e"
+          }
+        },
+        "predictions.jsonl": {
+          "before": {
+            "bytes": 916864,
+            "sha256": "463a7218a98b8a4f3155470064a363b6efd777ae61c5d5a61ec05c4f62a6e302"
+          },
+          "after": {
+            "bytes": 916862,
+            "sha256": "cb7f1aacd6c47a36cae2de7e656c8702a707dd33e1788120bfb78f4b8387de05"
+          }
+        }
+      }
+    },
+    {
+      "case": "shrunk-denominator",
+      "exit_code": 1,
+      "expected_message": "full denominators",
+      "observed": "REJECTED: full denominators and scores mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "ab2d8d4d57cc3c917f11cb9449e456901a888d87dc19aa86a136634c6b716320"
+          }
+        },
+        "scores.json": {
+          "before": {
+            "bytes": 9417,
+            "sha256": "6337ed9fb9e2b78b39f392d94f21b43e61a422e2cf9724b6b1d62cb85eac3f74"
+          },
+          "after": {
+            "bytes": 9432,
+            "sha256": "a3a53064c52f674967925cca3a4817852f826b77f69799ab9477783b11b4f9cd"
+          }
+        }
+      }
+    },
+    {
+      "case": "boolean-score",
+      "exit_code": 1,
+      "expected_message": "full denominators",
+      "observed": "REJECTED: full denominators and scores mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "a5176a8fddc8841c6c70875736dc0cdfe000e2049b61ed134602b6d2b60a29eb"
+          }
+        },
+        "scores.json": {
+          "before": {
+            "bytes": 9417,
+            "sha256": "6337ed9fb9e2b78b39f392d94f21b43e61a422e2cf9724b6b1d62cb85eac3f74"
+          },
+          "after": {
+            "bytes": 9418,
+            "sha256": "7a82a56194a24ef3d2bed021a0eb007274af5033263f301029a8208fe6aeaaf3"
+          }
+        }
+      }
+    },
+    {
+      "case": "boolean-token",
+      "exit_code": 1,
+      "expected_message": "token integer",
+      "observed": "REJECTED: token integer/range",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "ee5335a9f93de5f0ae687fc73e553409d156ef6704dbf300dc579f40e700d98d"
+          }
+        },
+        "problems.jsonl": {
+          "before": {
+            "bytes": 1458982,
+            "sha256": "68e7e86b0eabf75f8ec0c1e9c3c2c15d917dd0832b7e9fa3ada4d46bc6d4f590"
+          },
+          "after": {
+            "bytes": 1458985,
+            "sha256": "df21d1952b9c2ea39079338b6ff02de28b9f59a1217c8324a0feafcea9c036d3"
+          }
+        }
+      }
+    },
+    {
+      "case": "boolean-prediction",
+      "exit_code": 1,
+      "expected_message": "predicted color integer",
+      "observed": "REJECTED: predicted color integer/range",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "f73226cf44a3f1eaa24668cad4f7bd00340f6f3581c651a5ec43a9fba7f8cefd"
+          }
+        },
+        "predictions.jsonl": {
+          "before": {
+            "bytes": 916864,
+            "sha256": "463a7218a98b8a4f3155470064a363b6efd777ae61c5d5a61ec05c4f62a6e302"
+          },
+          "after": {
+            "bytes": 916866,
+            "sha256": "8a3e40db284eaecfa75ef4077b80d0ef78394fc19743c6a051334309f34c3c33"
+          }
+        }
+      }
+    },
+    {
+      "case": "split-leak",
+      "exit_code": 1,
+      "expected_message": "problem membership",
+      "observed": "REJECTED: problem membership mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "ac404fcc885440e52582c4504cd48aa2e5ea3eb348bca4c77aa14e7534237460"
+          }
+        },
+        "problems.jsonl": {
+          "before": {
+            "bytes": 1458982,
+            "sha256": "68e7e86b0eabf75f8ec0c1e9c3c2c15d917dd0832b7e9fa3ada4d46bc6d4f590"
+          },
+          "after": {
+            "bytes": 1458987,
+            "sha256": "1aec3390111674d1da834c795548af11c2b73a30a8297dd1aac23790e64ba14b"
+          }
+        }
+      }
+    },
+    {
+      "case": "pair-reassignment",
+      "exit_code": 1,
+      "expected_message": "world schedule",
+      "observed": "REJECTED: world schedule mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "021fc2442d91e2bdd48f33405ca217e252fddb34d13e1b3d4ee88256ce3e2b61"
+          }
+        },
+        "worlds.jsonl": {
+          "before": {
+            "bytes": 425856,
+            "sha256": "cc712f7e972281b1372767bfc67de8b06eb3a67d85bb36723603572cc17d724d"
+          },
+          "after": {
+            "bytes": 425856,
+            "sha256": "98ccc15abf9e46f8b609a0315e232f9357f9a478a22ddbffa25049f4070dbe8b"
+          }
+        }
+      }
+    },
+    {
+      "case": "wrong-evidence",
+      "exit_code": 1,
+      "expected_message": "independent answer",
+      "observed": "REJECTED: independent answer mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "answers.jsonl": {
+          "before": {
+            "bytes": 324096,
+            "sha256": "83a7bb2ae127cbd4e993fcdb73f3a96f3aae75317597cdf8d00b1d11b5545b68"
+          },
+          "after": {
+            "bytes": 324096,
+            "sha256": "766a35f106b07f6ae5487aa78db035f7cf645fefbcfcd2ba5219679a08ef21b9"
+          }
+        },
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "2fc52befa6ea064784104549bd64e6dafad96cde1ad153b1cc969eacc627c0a3"
+          }
+        }
+      }
+    },
+    {
+      "case": "mechanism-rehashed",
+      "exit_code": 1,
+      "expected_message": "frozen mechanism answers",
+      "observed": "REJECTED: frozen mechanism answers mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "ee9a79ac40383730ad45267d09aa81b9c59211bc5130b617d7f25fba33bd269f"
+          }
+        },
+        "mechanisms.json": {
+          "before": {
+            "bytes": 1746,
+            "sha256": "fc857852d6c742f33824f649329991749dddb782e5be261e03b5e7aa8b563645"
+          },
+          "after": {
+            "bytes": 1746,
+            "sha256": "7e07be8ffad3103561fd4bb4379e71d14d78ff38a21b0d8a60eb9ea77ad70afd"
+          }
+        }
+      }
+    },
+    {
+      "case": "inflated-scope",
+      "exit_code": 1,
+      "expected_message": "full denominators",
+      "observed": "REJECTED: full denominators and scores mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "a644ae1e9c785a04e187d80c6e657a811addc1988d9e93583594ec9357c463d1"
+          }
+        },
+        "scores.json": {
+          "before": {
+            "bytes": 9417,
+            "sha256": "6337ed9fb9e2b78b39f392d94f21b43e61a422e2cf9724b6b1d62cb85eac3f74"
+          },
+          "after": {
+            "bytes": 9395,
+            "sha256": "e7c8fee8465e3c5919a07ea448bd37122b0d313e19ce7db58b4945655662a627"
+          }
+        }
+      }
+    },
+    {
+      "case": "duplicate-JSON-key",
+      "exit_code": 1,
+      "expected_message": "duplicate JSON key",
+      "observed": "REJECTED: duplicate JSON key: kind",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "990c246254af40c78432f5ab8f5e093142e89890821190367ebca6d0af06b1f2"
+          }
+        },
+        "scores.json": {
+          "before": {
+            "bytes": 9417,
+            "sha256": "6337ed9fb9e2b78b39f392d94f21b43e61a422e2cf9724b6b1d62cb85eac3f74"
+          },
+          "after": {
+            "bytes": 9437,
+            "sha256": "20158ded3d4308f3f04f94bb67f326f7c501e9b7aee5195d4bdddb79997cb859"
+          }
+        }
+      }
+    },
+    {
+      "case": "NaN",
+      "exit_code": 1,
+      "expected_message": "non-finite JSON constant",
+      "observed": "REJECTED: non-finite JSON constant: NaN",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "9aaeae56b75fb5d8510ae9706a01bedd7a2b4e1e8c7c2c0fa5cd4c8901be9166"
+          }
+        },
+        "scores.json": {
+          "before": {
+            "bytes": 9417,
+            "sha256": "6337ed9fb9e2b78b39f392d94f21b43e61a422e2cf9724b6b1d62cb85eac3f74"
+          },
+          "after": {
+            "bytes": 9418,
+            "sha256": "31c5a8455c0e58e244621e577f536d2f91abd7d0a25008fe1a29621d1b4f1eae"
+          }
+        }
+      }
+    },
+    {
+      "case": "numeric-overflow",
+      "exit_code": 1,
+      "expected_message": "non-finite JSON number",
+      "observed": "REJECTED: non-finite JSON number",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "208b190066bd6a9f84d973979cbc34553cc1f02ba40b1bc8e9c684c36ed56566"
+          }
+        },
+        "scores.json": {
+          "before": {
+            "bytes": 9417,
+            "sha256": "6337ed9fb9e2b78b39f392d94f21b43e61a422e2cf9724b6b1d62cb85eac3f74"
+          },
+          "after": {
+            "bytes": 9420,
+            "sha256": "3074d3714fa09345c99bc7de39b44e2ae4d07d53298b7b2a5bd8dbf4fa7e4de0"
+          }
+        }
+      }
+    },
+    {
+      "case": "blank-row",
+      "exit_code": 1,
+      "expected_message": "empty JSONL row",
+      "observed": "REJECTED: empty JSONL row/file",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "answers.jsonl": {
+          "before": {
+            "bytes": 324096,
+            "sha256": "83a7bb2ae127cbd4e993fcdb73f3a96f3aae75317597cdf8d00b1d11b5545b68"
+          },
+          "after": {
+            "bytes": 324097,
+            "sha256": "d25a9c168ebeaec35c493764cff95b228d4aa9631a2f55326c01a69935a287ee"
+          }
+        },
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "566458f0864e577b92e0b2d19211b5594a5de63d39443b25e86905e3d7cd92f5"
+          }
+        }
+      }
+    },
+    {
+      "case": "missing-file",
+      "exit_code": 1,
+      "expected_message": "exact output files",
+      "observed": "REJECTED: exact output files mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "answers.jsonl": {
+          "before": {
+            "bytes": 324096,
+            "sha256": "83a7bb2ae127cbd4e993fcdb73f3a96f3aae75317597cdf8d00b1d11b5545b68"
+          },
+          "after": null
+        }
+      }
+    },
+    {
+      "case": "extra-file",
+      "exit_code": 1,
+      "expected_message": "exact output files",
+      "observed": "REJECTED: exact output files mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "unused.json": {
+          "before": null,
+          "after": {
+            "bytes": 2,
+            "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+          }
+        }
+      }
+    },
+    {
+      "case": "changed-source-identity",
+      "exit_code": 1,
+      "expected_message": "source identity",
+      "observed": "REJECTED: source identity mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "f037c028ddc993134c9d11941c8e6a23fb63039b71d354339cd025282b304d3f"
+          }
+        }
+      }
+    },
+    {
+      "case": "consistent-new-corpus",
+      "exit_code": 1,
+      "expected_message": "frozen corpus identity",
+      "observed": "REJECTED: frozen corpus identity mismatch",
+      "output_manifest_rehashed": true,
+      "changed_members": {
+        "answers.jsonl": {
+          "before": {
+            "bytes": 324096,
+            "sha256": "83a7bb2ae127cbd4e993fcdb73f3a96f3aae75317597cdf8d00b1d11b5545b68"
+          },
+          "after": {
+            "bytes": 324096,
+            "sha256": "e435cc5a751b8eb6b793ee64594b15cda60a9e6a1c0bed6275d1cabd8ed0c1f8"
+          }
+        },
+        "manifest.json": {
+          "before": {
+            "bytes": 2442,
+            "sha256": "5278f62eaaee4acdca9f63f1a6caf0c302530d7caf40bb13e172e39f520335fd"
+          },
+          "after": {
+            "bytes": 2442,
+            "sha256": "774c0c8e2e46b0be68945485c5fdb7081a542fc123377ecb50ce88e022787105"
+          }
+        },
+        "predictions.jsonl": {
+          "before": {
+            "bytes": 916864,
+            "sha256": "463a7218a98b8a4f3155470064a363b6efd777ae61c5d5a61ec05c4f62a6e302"
+          },
+          "after": {
+            "bytes": 916864,
+            "sha256": "128728fcc0cad1fe15440180adbb81e6b0d824ab982b1d95187a751619b59aaf"
+          }
+        },
+        "problems.jsonl": {
+          "before": {
+            "bytes": 1458982,
+            "sha256": "68e7e86b0eabf75f8ec0c1e9c3c2c15d917dd0832b7e9fa3ada4d46bc6d4f590"
+          },
+          "after": {
+            "bytes": 1458982,
+            "sha256": "8da668486d2e9b190df702e889d23b2d56a347d09c13436db6f3c9f7a79d75c2"
+          }
+        },
+        "worlds.jsonl": {
+          "before": {
+            "bytes": 425856,
+            "sha256": "cc712f7e972281b1372767bfc67de8b06eb3a67d85bb36723603572cc17d724d"
+          },
+          "after": {
+            "bytes": 425856,
+            "sha256": "e1b7d77d66b565247ad4b2e58cf7bd3fcacfc1bc87aa3284669c3300ea5e196a"
+          }
+        }
+      }
+    },
+    {
+      "case": "refuse-existing",
+      "exit_code": 1,
+      "observed": "REJECTED: [WinError 183] 当文件已存在时，无法创建该文件。: 'D:\\\\零基础入门大模型\\\\labs\\\\160-label-window\\\\reference-run'"
+    },
+    {
+      "case": "refuse-optimized-run",
+      "exit_code": 1,
+      "observed": "REJECTED: optimized Python (-O) is not a supported invocation"
+    },
+    {
+      "case": "refuse-optimized-verify",
+      "exit_code": 1,
+      "observed": "REJECTED: optimized Python (-O) is not a supported invocation"
+    }
+  ],
+  "reference_unchanged": true
+}
