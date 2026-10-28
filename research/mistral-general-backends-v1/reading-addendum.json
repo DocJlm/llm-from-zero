@@ -1,0 +1,12 @@
+{
+  "new_full_files": {
+    "vllm/vllm/transformers_utils/configs/eagle.py": "完整读。eagle前缀只加一次，Mistral两分支由原arch命名映射；从model配置复制字段但保留显式kwargs。from_pretrained去掉trust_remote_code，当前未调用远程加载。"
+  },
+  "new_partial_files": {
+    "mistral-common/src/mistral_common/tokens/tokenizers/instruct.py": {"ranges_to_EOF": [[1,90],[718,918],[1376,null]], "observation":"Base mm_encoder是image_encoder恒等别名；V3图像chunk原样扩展encoder.tokens；V11/V13/V15工具与settings段实际读。V13+应用消息必须有tool_call_id但ID不写进模型tokens，需保留应用层关联。V15 settings JSON只排顶层key，不打乱schema属性顺序；未读其余V1/V2/V7全文，未做完整tokenizer编码。"},
+    "vllm/vllm/config/speculative.py": {"ranges":[[921,1020],[1368,1454],[1631,1712],[1739,1786]],"observation":"只读MistralLarge3 draft重写邻近段、EAGLE包装位置、draft运行上限/位置缓存上限两个方法和并行配置开头。max_model_len取显式合法值或min(target,draft)，max_position可能为位置缓存升到target；不能混为质量能力。dense draft不继承EP，draft PP设1；未审计其他模型分支/完整配置文件。"},
+    "vllm/vllm/v1/spec_decode/llm_base_proposer.py": {"ranges":[[1261,1642]],"observation":"新增读_get_model和draft配置创建；attention backend独立选择不继承target，kv_cache_dtype可独立覆盖。load_model、共享IO方法和dummy开头完整范围如记录；不是采样接受算法全读。"}
+  },
+  "license_mapping": {"path":"mistral-common/LICENSE","canonical":".references/mistral-general-adopted-v1/licenses/Apache-2.0.txt","target_lines":201,"changed_lines_actually_read":[189],"observation":"Apache2.0已读正文映射；删除开头空行，唯一改行Copyright 2024 Mistral AI已实际读。共享200行不重复记新通读。"},
+  "execution_attempts": ["cpu-attempt1在record函数的name参数与mapped name字段冲突而失败，已实际跑过1次小patch merge；改字段名后attempt2通过，累计2次小模块根前向，成功版本记1。", "不是GPU/推理服务/完整tokenizer/已训练模型的验收。"]
+}

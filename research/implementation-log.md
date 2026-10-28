@@ -5123,3 +5123,10 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 - **最新续作定位（Mistral通用采用第一阶段）**：2026-10-29，Goal active，父6223ef00。18模型卡固定；56文本4871行全读（含7源码2111行），18映射7499行另读2559变化，3内嵌模板完整读、23token配置局部读；12卡片原图实看。4旧processor/15当前别名去重，新论文/Datawhale信用0。
 - **实际检查与保全**：10组CPU/9小模块根前向/11成功模板渲染通过；修订单完整A/B/C/D设计与256世界1024微案例核查完成，完整Lab162及训练入口待做。旧445源+新163源累计608校验，423MD/67198Lab索引与正式锁保全，416正文+7导航不变；0完整模型/训练/GPU/依赖安装/代理/云费/新试听/构建。
 - **未完成与直接下一步**：6份vLLM已下载未读完，Medium图像原生-1分隔符与EAGLE融合待核；Large2407配置401后尊重门禁，Large4集合空，不作权重已发布证明。按mistral-general-adopted-v1/adoption-next.md核vLLM必要实现、Medium原生图像序列化与EAGLE，再落地Lab162修订单CPU包并接正式家族/带读/实验；继续Magistral及全书剩余范围。 私有备份不等于首版验收；旧hydration/大chunk性能门继续。详reading/mistral-general-adopted-v1-phase1.md与mistral-general-adopted-phase1-acceptance-v1.json。
+
+
+## 2026-10-29：Mistral原生图像与后台路径核查
+
+- **最新续作定位（Mistral通用后台路径）**：2026-10-29，Goal active，父041516f5。16源码3794行全读、9源码3625行局部读，含上批6待读快照；common v1.13.0固定df71fdd0，vLLM v0.32.0沿用5df63a72。原生词表只核配置/三个标记，130072普通词条未读；新论文/Datawhale信用0。
+- **实际检查与保全**：8机制+4协议组通过；成功版1次小patch merge根前向，计首轮日志字段冲突失败累计2次。Medium图像10/12/13来源、EAGLE架构/共享IO/长度路径已核；Small4固定HF/native score比2.205828保留为范围限制，不称预训练输出不等价。旧608源+新24累计632校验，旧423MD/67198Lab索引及正式锁保全，416正文+7导航不变。
+- **直接下一步**：按mistral-general-backends-v1/adoption-next.md实现Lab162修订单完整CPU自足包与独立核验，再接通用Mistral家族/原文带读/实验正式页；续Magistral及整书剩余范围。 本批0完整框架服务/模型/完整tokenizer/训练/GPU/安装/代理/云费/新试听/构建；私有push不等于首版验收，旧hydration/大chunk性能门继续。详reading/mistral-general-backends-v1.md与mistral-general-backends-acceptance-v1.json。

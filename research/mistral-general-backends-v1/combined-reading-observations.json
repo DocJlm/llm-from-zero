@@ -1,0 +1,176 @@
+{
+  "full_reused_files": {
+    "vllm/vllm/model_executor/models/mistral.py": "345行全读。继承LlamaAttention但另加query位置温度；MLP融合gate/up，显式head_dim。native wq/wk权重与多元素量化scale做偶奇→两半置换，标量scale不置换。音频ada_rms分支读到但不采用。",
+    "vllm/vllm/model_executor/models/mistral_eagle.py": "192行全读。Medium系draft取draft config，输入embed与target hidden拼2H→H；新层ID从target层数起，无独立lm_head创建。注释声明embed由load_eagle_model共享，实际loader尚待追；不能仅据注释算实际共享成功。",
+    "vllm/vllm/model_executor/models/mistral_large_3_eagle.py": "192行全读。Large3/Small4 MLA draft使用target层偏移，first_k_dense_replace同步加偏移防止dense draft误变MoE；PP world_size=1约束，draft量化配置可不同。声明IO稍后共享，不能用本模型load_weights返回集合冒充加载实测。",
+    "vllm/vllm/model_executor/models/deepseek_eagle.py": "257行全读，作为排除比较。额外enorm/hnorm与Mistral draft直接concat不同；不支持inputs_embeds，不能把这条Deepseek EAGLE误用于有图的Mistral。源码有config.model.hidden_size分支，不采纳为Mistral结构。",
+    "vllm/vllm/model_executor/models/mistral3.py": "621行全读。HF Pixtral processor路径仍按行插入break并用end替换末尾；不是native tokenizer分支。图像裁去batch padding以维持cache独立，merge是4h→h再h→H→H；文档24×24占位例是通用示意，不是所有checkpoint固定576。image_embeds输入处理存在需另核范围，当前不使用预计算embedding路径。"
+  },
+  "partial_reused_files": {
+    "vllm/vllm/model_executor/models/deepseek_v2.py": {
+      "ranges": [
+        [
+          1,
+          147
+        ],
+        [
+          244,
+          637
+        ],
+        [
+          1000,
+          1630
+        ],
+        [
+          1831,
+          2010
+        ]
+      ],
+      "observation": "实际范围含imports/router dtype、MLP/MoE、expanded attention、MLA wrapper/decoder/model forward、load_weights开头和LM wrappers。scoring_func来自config、只有noaux_tc才加纠偏bias；native attention_factor1会选deepseek_llama_scaling，其他非default选deepseek_yarn并可能平方mscale；须和HF逐项比较。MLA后端是否启用由model_config.use_mla选择。未读MHA主体148–243、indexer638–999及load_weights主体1631–1830；不声称整个文件通读。"
+    }
+  },
+  "new_full_files": {
+    "mistral-common/src/mistral_common/tokens/tokenizers/image.py": "完整读。透明图补白、OpenCV cubic、CLIP均值标准差；原生缩小时round并保短边至少1，再ceil到patch×merge。图像每行末break、最后end，IDs由注入special_ids取，未从模型params取-1。",
+    "mistral-common/src/mistral_common/tokens/tokenizers/multimodal.py": "完整三行读；deprecated兼容重导出image.py，不是独立图像算法。",
+    "vllm/vllm/model_executor/layers/mla.py": "完整读。qA/kvA融合后拆分，kv norm与共享k_pe传入MLAAttention，query位置温度在wrapper内施加；decode/pre-fill后端分工只沿入口确认，不给GPUkernel通读/执行信用。稀疏indexer分支读到但不采用。",
+    "vllm/vllm/model_executor/layers/rotary_embedding/__init__.py": "完整读。yarn与deepseek_yarn/llama_scaling传参不同，后者不将attention_factor传给构造器；原长度和factor决定缓存，不按max_position再乘两遍。其余模型dispatcher虽读到但不扩展成那些实现已读。",
+    "vllm/vllm/model_executor/layers/rotary_embedding/common.py": "完整读。GPTJ输出仍偶奇交错、NeoX两半；YaRN修正区间与ramp独立。静态native可用小tensor比对，不代表flashinfer/ROCm/XPU已测。",
+    "vllm/vllm/model_executor/layers/rotary_embedding/deepseek_scaling_rope.py": "完整读。mscale分子/分母各有默认1/0，native静态GPTJ旋转布局与HF interleave输出不同但同置换可保持QK积。V4尾维旋转分支也读到但未采用；不反推Mistral使用V4。",
+    "vllm/vllm/model_executor/layers/rotary_embedding/yarn_scaling_rope.py": "完整读。attention_factor显式优先，其次两mscale均truthy才取比值，否则默认1+.1ln factor；Medium原生缺mscale与HF mscale_all_dim0均走该默认，不能只比较同名字段。",
+    "vllm/vllm/model_executor/layers/rotary_embedding/base.py": "完整读。原生static可保留未旋转尾维，缓存dtype/device匹配；CPU入口仍调用custom op，不把我们的AST静态执行称vLLM CPU完整运行。",
+    "vllm/vllm/v1/spec_decode/eagle.py": "完整读；只是SpecDecodeBaseProposer包装并开启pass_hidden_states，加载和共享须追基类。",
+    "vllm/vllm/transformers_utils/processors/pixtral.py": "完整读。图像数与grid通过common encoder，processor从encoder.special_ids获取3标记，不使用vision_config的break/end=-1。fetch_images方法涉及外部加载但我们只传原创内存图，不执行网络下载。",
+    "vllm/vllm/transformers_utils/configs/eagle.py": "完整读。eagle前缀只加一次，Mistral两分支由原arch命名映射；从model配置复制字段但保留显式kwargs。from_pretrained去掉trust_remote_code，当前未调用远程加载。"
+  },
+  "new_partial_files": {
+    "mistral-common/src/mistral_common/tokens/tokenizers/mistral.py": {
+      "ranges": [
+        [
+          1,
+          82
+        ],
+        [
+          324,
+          424
+        ]
+      ],
+      "observation": "imports、load_image_encoder和from_file选择；从Tekkenizer.image与get_special_token取实际图像配置/IDs，选择v15 instruct。未读其余tokenizer/API包装，未运行完整chat编码。"
+    },
+    "mistral-common/src/mistral_common/tokens/tokenizers/tekken.py": {
+      "ranges": [
+        [
+          143,
+          253
+        ],
+        [
+          268,
+          381
+        ],
+        [
+          529,
+          593
+        ]
+      ],
+      "observation": "构造器建立token_str→rank字典，native JSON图像参数与版本载入、get_special_token已读；没有把13万词条或整文件记全读。tiktoken.Encoding未构造。"
+    },
+    "vllm/vllm/model_executor/models/pixtral.py": {
+      "ranges": [
+        [
+          1,
+          351
+        ]
+      ],
+      "observation": "native tokenizer/MM processor入口与prompt占位核查。5.17起HF vision axial RoPE兼容；图像token已由chat template插入，processor只验证，不重复插入。其余视觉层/加载器未因入口阅读获得信用。"
+    },
+    "vllm/vllm/model_executor/models/llama.py": {
+      "ranges": [
+        [
+          125,
+          346
+        ]
+      ],
+      "observation": "Mistral继承的attention/decoder完整段；TP超过KV头数会复制，缓存不能简单总量除TP；head_dim可显式不等于H/Q。RoPE调用get_rope，原生q/k权重permute后使用NeoX。"
+    },
+    "vllm/vllm/model_executor/models/registry.py": {
+      "ranges": [
+        [
+          161,
+          177
+        ],
+        [
+          517,
+          534
+        ],
+        [
+          663,
+          676
+        ]
+      ],
+      "observation": "仅核Mistral/Ministral3、HF Mistral3与两Mistral EAGLE注册映射；DeepSeekEAGLE不是这两注册类。未通读整张其他模型注册表。"
+    },
+    "vllm/vllm/v1/spec_decode/llm_base_proposer.py": {
+      "ranges": [
+        [
+          1261,
+          1642
+        ]
+      ],
+      "observation": "新增读_get_model和draft配置创建；attention backend独立选择不继承target，kv_cache_dtype可独立覆盖。load_model、共享IO方法和dummy开头完整范围如记录；不是采样接受算法全读。"
+    },
+    "mistral-common/src/mistral_common/tokens/tokenizers/instruct.py": {
+      "observation": "Base mm_encoder是image_encoder恒等别名；V3图像chunk原样扩展encoder.tokens；V11/V13/V15工具与settings段实际读。V13+应用消息必须有tool_call_id但ID不写进模型tokens，需保留应用层关联。V15 settings JSON只排顶层key，不打乱schema属性顺序；未读其余V1/V2/V7全文，未做完整tokenizer编码。",
+      "ranges": [
+        [
+          1,
+          90
+        ],
+        [
+          718,
+          918
+        ],
+        [
+          1376,
+          1563
+        ]
+      ]
+    },
+    "vllm/vllm/config/speculative.py": {
+      "ranges": [
+        [
+          921,
+          1020
+        ],
+        [
+          1368,
+          1454
+        ],
+        [
+          1631,
+          1712
+        ],
+        [
+          1739,
+          1786
+        ]
+      ],
+      "observation": "只读MistralLarge3 draft重写邻近段、EAGLE包装位置、draft运行上限/位置缓存上限两个方法和并行配置开头。max_model_len取显式合法值或min(target,draft)，max_position可能为位置缓存升到target；不能混为质量能力。dense draft不继承EP，draft PP设1；未审计其他模型分支/完整配置文件。"
+    }
+  },
+  "discovery": [
+    "Context7 resolve mistral-common未返回该库，只有平台API/推理/cookbook；未把无关库当原生image实现，改用官方GitHub固定提交。",
+    "mistral-common latest release v1.13.0发布2026-10-28，tag对象0d3964025c915628f877e3b49b1f90cb536b55e8指向commit df71fdd07de23091c9fd1c57f91d6d8ae54479be。",
+    "layers/mla目录查询失败，父目录表明实际是mla.py文件；按公开正确路径获取，不是权限门禁或绕过。"
+  ],
+  "selected_native_tokenizer": {
+    "path": "hf/Mistral-Medium-3.5-128B/tekken.json",
+    "scope": "config、image、顶层键与rank10/12/13三条special_tokens",
+    "observation": "实际version v15、词表131072含1000special，image14/1540/merge2；三标记rank10/12/13。130072普通词条未读；下载完整asset仅为核指定字段，没有模型权重或tokenizer执行。"
+  },
+  "known_limits": [
+    "No complete pretrained model or serving kernel run",
+    "No complete vocabulary reading",
+    "No GPU/custom-op validation",
+    "HF/native Small4 magnitude discrepancy must retain version and configuration scope; no claim of pretrained-output mismatch without weights",
+    "Native image ID data path resolved; full chat/vision model not run"
+  ]
+}
