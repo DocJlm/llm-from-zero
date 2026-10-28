@@ -1,0 +1,695 @@
+{
+  "passed": true,
+  "groups": 13,
+  "checks": [
+    {
+      "name": "nine_variants_explicit_fields",
+      "passed": true,
+      "variants": 9,
+      "all_configured_context": 262144,
+      "reasoning_paper_128K_conflict_open": true
+    },
+    {
+      "name": "native_parameter_inventory_verified_with_meta_blocks",
+      "passed": true,
+      "models": {
+        "3B": {
+          "language": 3429006336,
+          "vision": 403305472,
+          "projector": 16778240,
+          "total": 3849090048,
+          "attention_inner_width": 4096,
+          "residual_width": 3072,
+          "BF16_weight_bytes": 7698180096,
+          "KV_B1_BF16_256K_GiB": 26.0
+        },
+        "8B": {
+          "language": 8489553920,
+          "vision": 403305472,
+          "projector": 25166848,
+          "total": 8918026240,
+          "attention_inner_width": 4096,
+          "residual_width": 4096,
+          "BF16_weight_bytes": 17836052480,
+          "KV_B1_BF16_256K_GiB": 34.0
+        },
+        "14B": {
+          "language": 13506073600,
+          "vision": 403305472,
+          "projector": 35652608,
+          "total": 13945031680,
+          "attention_inner_width": 4096,
+          "residual_width": 5120,
+          "BF16_weight_bytes": 27890063360,
+          "KV_B1_BF16_256K_GiB": 40.0
+        }
+      },
+      "full_model_constructed": false,
+      "vision_report_410M_is_approximation": true
+    },
+    {
+      "name": "YaRN_frequency_reference",
+      "passed": true,
+      "models": {
+        "3B": {
+          "lower": 20,
+          "upper": 37,
+          "attention_amplitude": 1.0,
+          "frequency_count": 64
+        },
+        "8B": {
+          "lower": 20,
+          "upper": 37,
+          "attention_amplitude": 1.0,
+          "frequency_count": 64
+        },
+        "14B": {
+          "lower": 13,
+          "upper": 25,
+          "attention_amplitude": 1.0,
+          "frequency_count": 64
+        }
+      },
+      "coordinates": 192,
+      "sequence_length_unused": true
+    },
+    {
+      "name": "position_temperature_step_boundaries",
+      "passed": true,
+      "positions": [
+        0,
+        16383,
+        16384,
+        32767,
+        32768,
+        131071,
+        131072,
+        262143
+      ],
+      "query_multiplier": [
+        1.0,
+        1.0,
+        1.06931471824646,
+        1.06931471824646,
+        1.1098612546920776,
+        1.2079441547393799,
+        1.2197225093841553,
+        1.2772588729858398
+      ],
+      "applies_to": "Q only after RoPE"
+    },
+    {
+      "name": "small_GQA_full_vs_chunked",
+      "passed": true,
+      "residual_widths": [
+        12,
+        20
+      ],
+      "root_forwards": 8,
+      "max_errors": [
+        2.9802322387695312e-08,
+        4.470348358154297e-08
+      ],
+      "cache_substitute": "AppendCache, not DynamicCache",
+      "mask_supplied_explicitly": true
+    },
+    {
+      "name": "vision_axial_RoPE_and_legacy_normalization",
+      "passed": true,
+      "positions": 6,
+      "legacy_default_becomes": "axial"
+    },
+    {
+      "name": "packed_images_do_not_cross_attend",
+      "passed": true,
+      "image_patch_counts": [
+        4,
+        2
+      ],
+      "root_forwards": 2,
+      "within_image_bidirectional": true
+    },
+    {
+      "name": "patch_merge_channel_order_and_projector",
+      "passed": true,
+      "merged_patches": 6,
+      "projector_images": [
+        6,
+        2
+      ],
+      "root_forwards": 4
+    },
+    {
+      "name": "image_geometry_and_row_separators",
+      "passed": true,
+      "cases": [
+        {
+          "input": [
+            1,
+            1
+          ],
+          "resized": [
+            28,
+            28
+          ],
+          "image_vectors": 1,
+          "language_tokens": 2
+        },
+        {
+          "input": [
+            27,
+            29
+          ],
+          "resized": [
+            28,
+            56
+          ],
+          "image_vectors": 2,
+          "language_tokens": 3
+        },
+        {
+          "input": [
+            28,
+            28
+          ],
+          "resized": [
+            28,
+            28
+          ],
+          "image_vectors": 1,
+          "language_tokens": 2
+        },
+        {
+          "input": [
+            224,
+            448
+          ],
+          "resized": [
+            224,
+            448
+          ],
+          "image_vectors": 128,
+          "language_tokens": 136
+        },
+        {
+          "input": [
+            1540,
+            1540
+          ],
+          "resized": [
+            1540,
+            1540
+          ],
+          "image_vectors": 3025,
+          "language_tokens": 3080
+        },
+        {
+          "input": [
+            2000,
+            1000
+          ],
+          "resized": [
+            1540,
+            784
+          ],
+          "image_vectors": 1540,
+          "language_tokens": 1595
+        },
+        {
+          "input": [
+            1,
+            2000
+          ],
+          "resized": [
+            0,
+            1540
+          ],
+          "status": "zero_dimension_edge_requires_input_guard"
+        },
+        {
+          "input": [
+            2000,
+            1
+          ],
+          "resized": [
+            1540,
+            0
+          ],
+          "status": "zero_dimension_edge_requires_input_guard"
+        }
+      ],
+      "resize_kernel_executed": false
+    },
+    {
+      "name": "padding_and_placeholder_count",
+      "passed": true,
+      "wrong_feature_count_rejected": true,
+      "separator_embedding_preserved": true
+    },
+    {
+      "name": "outer_tie_flag_resolution_boundary",
+      "passed": true,
+      "variants": {
+        "Ministral-3-14B-Base-2512": {
+          "read_outer_default_or_field": true,
+          "native_tied_embeddings": false
+        },
+        "Ministral-3-14B-Instruct-2512": {
+          "read_outer_default_or_field": false,
+          "native_tied_embeddings": false
+        },
+        "Ministral-3-14B-Reasoning-2512": {
+          "read_outer_default_or_field": true,
+          "native_tied_embeddings": false
+        },
+        "Ministral-3-3B-Base-2512": {
+          "read_outer_default_or_field": true,
+          "native_tied_embeddings": true
+        },
+        "Ministral-3-3B-Instruct-2512": {
+          "read_outer_default_or_field": true,
+          "native_tied_embeddings": true
+        },
+        "Ministral-3-3B-Reasoning-2512": {
+          "read_outer_default_or_field": true,
+          "native_tied_embeddings": true
+        },
+        "Ministral-3-8B-Base-2512": {
+          "read_outer_default_or_field": true,
+          "native_tied_embeddings": false
+        },
+        "Ministral-3-8B-Instruct-2512": {
+          "read_outer_default_or_field": false,
+          "native_tied_embeddings": false
+        },
+        "Ministral-3-8B-Reasoning-2512": {
+          "read_outer_default_or_field": true,
+          "native_tied_embeddings": false
+        }
+      },
+      "full_config_and_checkpoint_loader_executed": false,
+      "note": "8B/14B Base/Reasoning missing outer field; loading code may decline tying if both checkpoint values differ. No tensor-value claim."
+    },
+    {
+      "name": "pinned_chat_templates",
+      "passed": true,
+      "templates": 6,
+      "positive_cases": 7,
+      "negative_cases": 5,
+      "negative_results": [
+        "UndefinedError",
+        "ValueError",
+        "ValueError",
+        "ValueError",
+        "ValueError"
+      ],
+      "tokenizer_or_model_run": false
+    },
+    {
+      "name": "card_example_counterexamples",
+      "passed": true,
+      "wrong_result_pair": [
+        [
+          "rewrite",
+          "42"
+        ]
+      ],
+      "input_tokens": 100,
+      "requested_output": 262144,
+      "fits_configured_context": false,
+      "eval_executed": false,
+      "network_example_executed": false
+    }
+  ],
+  "root_calls": {
+    "text_attention": 8,
+    "vision_axial_rope": 1,
+    "vision_attention": 2,
+    "patch_merger": 1,
+    "multimodal_projector": 3,
+    "template_render": 12
+  },
+  "loaded_definitions": [
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/ministral3/modeling_ministral3.py",
+        "bytes": 20819,
+        "sha256": "5df80b4f3bd7f9ba01ccb3fc132a40e2e712ba0facbe7df5160c1ea14ef0642c"
+      },
+      "definition": "rotate_half",
+      "lines": [
+        34,
+        38
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/ministral3/modeling_ministral3.py",
+        "bytes": 20819,
+        "sha256": "5df80b4f3bd7f9ba01ccb3fc132a40e2e712ba0facbe7df5160c1ea14ef0642c"
+      },
+      "definition": "apply_rotary_pos_emb",
+      "lines": [
+        42,
+        64
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/ministral3/modeling_ministral3.py",
+        "bytes": 20819,
+        "sha256": "5df80b4f3bd7f9ba01ccb3fc132a40e2e712ba0facbe7df5160c1ea14ef0642c"
+      },
+      "definition": "repeat_kv",
+      "lines": [
+        67,
+        76
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/ministral3/modeling_ministral3.py",
+        "bytes": 20819,
+        "sha256": "5df80b4f3bd7f9ba01ccb3fc132a40e2e712ba0facbe7df5160c1ea14ef0642c"
+      },
+      "definition": "eager_attention_forward",
+      "lines": [
+        79,
+        101
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/ministral3/modeling_ministral3.py",
+        "bytes": 20819,
+        "sha256": "5df80b4f3bd7f9ba01ccb3fc132a40e2e712ba0facbe7df5160c1ea14ef0642c"
+      },
+      "definition": "get_llama_4_attn_scale",
+      "lines": [
+        104,
+        106
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/ministral3/modeling_ministral3.py",
+        "bytes": 20819,
+        "sha256": "5df80b4f3bd7f9ba01ccb3fc132a40e2e712ba0facbe7df5160c1ea14ef0642c"
+      },
+      "definition": "Ministral3Attention",
+      "lines": [
+        110,
+        172
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/ministral3/modeling_ministral3.py",
+        "bytes": 20819,
+        "sha256": "5df80b4f3bd7f9ba01ccb3fc132a40e2e712ba0facbe7df5160c1ea14ef0642c"
+      },
+      "definition": "Ministral3MLP",
+      "lines": [
+        175,
+        188
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/ministral3/modeling_ministral3.py",
+        "bytes": 20819,
+        "sha256": "5df80b4f3bd7f9ba01ccb3fc132a40e2e712ba0facbe7df5160c1ea14ef0642c"
+      },
+      "definition": "Ministral3RMSNorm",
+      "lines": [
+        192,
+        209
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/modeling_rope_utils.py",
+        "bytes": 64783,
+        "sha256": "ddec71d6c9343af437f656812177fe5c98f6057fd5240c5cbf208520c2872745"
+      },
+      "definition": "RotaryEmbeddingConfigMixin.nested_rope_parameter_keys",
+      "lines": [
+        763,
+        772
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/modeling_rope_utils.py",
+        "bytes": 64783,
+        "sha256": "ddec71d6c9343af437f656812177fe5c98f6057fd5240c5cbf208520c2872745"
+      },
+      "definition": "RotaryEmbeddingConfigMixin.standardize_rope_params",
+      "lines": [
+        805,
+        865
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/modeling_rope_utils.py",
+        "bytes": 64783,
+        "sha256": "ddec71d6c9343af437f656812177fe5c98f6057fd5240c5cbf208520c2872745"
+      },
+      "definition": "RotaryEmbeddingConfigMixin.convert_rope_params_to_dict",
+      "lines": [
+        774,
+        803
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/modeling_rope_utils.py",
+        "bytes": 64783,
+        "sha256": "ddec71d6c9343af437f656812177fe5c98f6057fd5240c5cbf208520c2872745"
+      },
+      "definition": "_compute_yarn_parameters",
+      "lines": [
+        345,
+        483
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/mistral3/modeling_mistral3.py",
+        "bytes": 19495,
+        "sha256": "f07257f6674b47c46694d7b59b402373251af72bd8521bb218069b28e80f0160"
+      },
+      "definition": "Mistral3RMSNorm",
+      "lines": [
+        41,
+        58
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/mistral3/modeling_mistral3.py",
+        "bytes": 19495,
+        "sha256": "f07257f6674b47c46694d7b59b402373251af72bd8521bb218069b28e80f0160"
+      },
+      "definition": "Mistral3PatchMerger",
+      "lines": [
+        61,
+        96
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/mistral3/modeling_mistral3.py",
+        "bytes": 19495,
+        "sha256": "f07257f6674b47c46694d7b59b402373251af72bd8521bb218069b28e80f0160"
+      },
+      "definition": "Mistral3MultiModalProjector",
+      "lines": [
+        99,
+        124
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/mistral3/modeling_mistral3.py",
+        "bytes": 19495,
+        "sha256": "f07257f6674b47c46694d7b59b402373251af72bd8521bb218069b28e80f0160"
+      },
+      "definition": "Mistral3Model.get_placeholder_mask",
+      "lines": [
+        245,
+        267
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/pixtral/modeling_pixtral.py",
+        "bytes": 18705,
+        "sha256": "503e23525215ae1e59e32e1132159502b431003218874d185da9ee6842775099"
+      },
+      "definition": "PixtralVisionRotaryEmbedding",
+      "lines": [
+        37,
+        95
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/pixtral/modeling_pixtral.py",
+        "bytes": 18705,
+        "sha256": "503e23525215ae1e59e32e1132159502b431003218874d185da9ee6842775099"
+      },
+      "definition": "PixtralMLP",
+      "lines": [
+        225,
+        238
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/pixtral/modeling_pixtral.py",
+        "bytes": 18705,
+        "sha256": "503e23525215ae1e59e32e1132159502b431003218874d185da9ee6842775099"
+      },
+      "definition": "PixtralRMSNorm",
+      "lines": [
+        242,
+        259
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/pixtral/modeling_pixtral.py",
+        "bytes": 18705,
+        "sha256": "503e23525215ae1e59e32e1132159502b431003218874d185da9ee6842775099"
+      },
+      "definition": "PixtralAttentionLayer",
+      "lines": [
+        262,
+        300
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/pixtral/modeling_pixtral.py",
+        "bytes": 18705,
+        "sha256": "503e23525215ae1e59e32e1132159502b431003218874d185da9ee6842775099"
+      },
+      "definition": "generate_block_attention_mask",
+      "lines": [
+        361,
+        375
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/pixtral/modeling_pixtral.py",
+        "bytes": 18705,
+        "sha256": "503e23525215ae1e59e32e1132159502b431003218874d185da9ee6842775099"
+      },
+      "definition": "eager_attention_forward",
+      "lines": [
+        134,
+        154
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/pixtral/modeling_pixtral.py",
+        "bytes": 18705,
+        "sha256": "503e23525215ae1e59e32e1132159502b431003218874d185da9ee6842775099"
+      },
+      "definition": "PixtralAttention",
+      "lines": [
+        158,
+        221
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/pixtral/image_processing_pixtral.py",
+        "bytes": 9908,
+        "sha256": "9e7804a295421d91e61c81d501e4d2b0cfead88cbee6a092afc1f1fff23888f8"
+      },
+      "definition": "_num_image_tokens",
+      "lines": [
+        29,
+        46
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/pixtral/image_processing_pixtral.py",
+        "bytes": 9908,
+        "sha256": "9e7804a295421d91e61c81d501e4d2b0cfead88cbee6a092afc1f1fff23888f8"
+      },
+      "definition": "get_resize_output_image_size",
+      "lines": [
+        49,
+        86
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/pixtral/image_processing_pixtral.py",
+        "bytes": 9908,
+        "sha256": "9e7804a295421d91e61c81d501e4d2b0cfead88cbee6a092afc1f1fff23888f8"
+      },
+      "definition": "PixtralImageProcessor._pad_for_batching",
+      "lines": [
+        161,
+        183
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/models/pixtral/processing_pixtral.py",
+        "bytes": 6052,
+        "sha256": "298b140eb8b8459a96cb2bff929971088d72d83aa5d4ec15010fc25fda06b911"
+      },
+      "definition": "PixtralProcessor.replace_image_token",
+      "lines": [
+        97,
+        105
+      ]
+    },
+    {
+      "file": {
+        "path": ".references/ministral3-adopted-v1/transformers/src/transformers/modeling_utils.py",
+        "bytes": 274983,
+        "sha256": "251aaae7733affbb7cdb5aa05a84157c46cac02518d868898cd6d6282cc14571"
+      },
+      "definition": "PreTrainedModel.get_expanded_tied_weights_keys",
+      "lines": [
+        2415,
+        2527
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.9.1+cpu",
+    "jinja2": "3.1.6",
+    "device": "CPU"
+  },
+  "substitutions": [
+    "Framework and hub decorators removed; nn.Module replaces GradientCheckpointingLayer when defining vision layer",
+    "SimpleNamespace supplies explicit config fields; full Transformers config/model loading not executed",
+    "AppendCache replaces DynamicCache; actual eager attention with an explicit causal mask is used",
+    "get_image_size receives a dimension tuple; no image resize kernel executed",
+    "torch_compilable_check uses immediate ValueError; no graph compiler or tokenizer runtime",
+    "Jinja sandbox uses explicit tojson/raise_exception helpers; model protocol output only"
+  ],
+  "full_model_forwards": 0,
+  "pretrained_weights": 0,
+  "training_steps": 0,
+  "GPU_calls": 0,
+  "new_dependencies": 0,
+  "source_file": {
+    "path": "research/ministral3-adopted-v1/cpu-checks.py",
+    "bytes": 20172,
+    "sha256": "6c49de4537a7b7f139f74e7bce9bc6c87eaf5c42354a2e99ed1dda35b4da8ff0"
+  },
+  "scope": "Bounded extracted definitions, small random blocks, metadata arithmetic and template diagnostics; no benchmark reproduction."
+}
