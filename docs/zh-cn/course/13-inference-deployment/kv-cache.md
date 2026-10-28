@@ -523,3 +523,8 @@ K有 $2\times2\times7\times4=112$ 个数，V有84个，共196个。float64按8�
 ## 延伸：循环槽位不能代替绝对位置
 
 [Mistral7B带读](/zh-cn/papers/mistral-7b)用容量3的cache追踪绝对位置6/4/5，并解释分块prefill为什么要先使用旧KV再写当前块尾部。[抽屉标签实验](/zh-cn/labs/label-window)提供自足CPU算例，对照完整、逐token与分块计算。
+
+
+## 延伸：小权重与长上下文是两份账
+
+[现代Mistral小模型专题](/zh-cn/models/mistral-small-models)对照Ministral2410的9全局/27局部层，以及Ministral3全注意力的26/34/40层。后者在batch1、BF16、256K时仅KV就分别是26/34/40GiB，尚未计权重与临时量。[两区门店实验](/zh-cn/labs/shop-count)把同样的元素账缩到可手算的小模型，并解释图片行结束标记与输入长度怎样占用回答预算。

@@ -12896,6 +12896,138 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/160-label-window"
   },
   {
+    "id": "model-mistral-small-models",
+    "title": "Mistral小模型路线：改词表、换窗口，再从教师剪出学生",
+    "description": "从NeMo、Ministral2410到Ministral3，核对版本、投影宽度、混合窗口、视觉占位和级联蒸馏，把权重、KV与训练投入分别计算。",
+    "kind": "model",
+    "part": "Mistral与小模型",
+    "order": 274,
+    "sourceChecked": "2026-10-28T00:00:00.000Z",
+    "code": "labs/161-shop-count",
+    "prerequisites": [
+      {
+        "id": "model-mistral-early",
+        "title": "Mistral早期路线：少留一些便签，还是多备几组专家",
+        "link": "/zh-cn/models/mistral-early"
+      }
+    ],
+    "related": [
+      "paper-ministral3",
+      "lab-shop-count",
+      "course-learning-from-a-teacher",
+      "course-inference-kv-cache"
+    ],
+    "sources": [
+      {
+        "title": "Mistral NeMo 发布与基座配置",
+        "url": "https://huggingface.co/mistralai/Mistral-Nemo-Base-2407/tree/a4477a2f977929a969745b69bbd62e03043551a5",
+        "version": "固定README、config和params；与2024-07-18官方博客核对"
+      },
+      {
+        "title": "Ministral8B Instruct2410",
+        "url": "https://huggingface.co/mistralai/Ministral-8B-Instruct-2410/tree/2f494a194c5b980dfb9772cb92d26cbb671fce5a",
+        "version": "固定卡片、两格式配置与嵌入许可"
+      },
+      {
+        "title": "Ministral 3",
+        "url": "https://arxiv.org/abs/2601.08584v1",
+        "version": "v1，14页含参考文献；图表及算法核读"
+      },
+      {
+        "title": "Ministral3官方九变体集合",
+        "url": "https://huggingface.co/collections/mistralai/ministral-3",
+        "version": "2026-10-28分别固定3B、8B、14B的Base/Instruct/Reasoning文本revision"
+      }
+    ],
+    "slug": "models/mistral-small-models",
+    "link": "/zh-cn/models/mistral-small-models",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/161-shop-count"
+  },
+  {
+    "id": "paper-ministral3",
+    "title": "Ministral3带读：剪掉一部分以后，怎样把能力学回来",
+    "description": "沿级联初始化、层与宽度剪枝、forward KL、长上下文和后训练读14页报告，并用固定配置与代码解释公开细节及仍然未知的部分。",
+    "kind": "paper",
+    "part": "Mistral与小模型",
+    "order": 275,
+    "originalTitle": "Ministral 3",
+    "originalUrl": "https://arxiv.org/abs/2601.08584v1",
+    "sourceChecked": "2026-10-28T00:00:00.000Z",
+    "code": "labs/161-shop-count",
+    "prerequisites": [
+      {
+        "id": "model-mistral-small-models",
+        "title": "Mistral小模型路线：改词表、换窗口，再从教师剪出学生",
+        "link": "/zh-cn/models/mistral-small-models"
+      }
+    ],
+    "related": [
+      "lab-shop-count",
+      "course-learning-from-a-teacher",
+      "course-inference-kv-cache",
+      "model-mistral-early"
+    ],
+    "sources": [
+      {
+        "title": "Ministral 3 technical report",
+        "url": "https://arxiv.org/abs/2601.08584v1",
+        "version": "v1，14页全文；6图、5表、2算法"
+      },
+      {
+        "title": "Ministral3参考实现",
+        "url": "https://github.com/huggingface/transformers/tree/dded62b5e641816d552098b1b8de578d17121740/src/transformers/models/ministral3",
+        "version": "Transformers v5.21；采用文本注意力、投影与位置缩放路径"
+      },
+      {
+        "title": "3B基座固定卡片与配置",
+        "url": "https://huggingface.co/mistralai/Ministral-3-3B-Base-2512/tree/6f9c4b12a95b139af68670a6713616b757923735",
+        "version": "另核8B、14B及Instruct/Reasoning；3B共享embedding"
+      }
+    ],
+    "slug": "papers/ministral3",
+    "link": "/zh-cn/papers/ministral3",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/161-shop-count"
+  },
+  {
+    "id": "lab-shop-count",
+    "title": "两区门店实验：剪出学生前，先确认它读的是同一道题",
+    "description": "用2816个成对世界检查有关变化与无关变化，再设计随机或剪枝初始化、硬标签或教师分布、直接或级联恢复的受控比较。",
+    "kind": "lab",
+    "part": "Mistral与小模型",
+    "order": 276,
+    "sourceChecked": "2026-10-28T00:00:00.000Z",
+    "code": "labs/161-shop-count",
+    "hardware": "标准库CPU数据与机制包已验证；教师学生训练及单卡、多卡为完整设计",
+    "prerequisites": [
+      {
+        "id": "model-mistral-small-models",
+        "title": "Mistral小模型路线：改词表、换窗口，再从教师剪出学生",
+        "link": "/zh-cn/models/mistral-small-models"
+      }
+    ],
+    "related": [
+      "paper-ministral3",
+      "course-learning-from-a-teacher",
+      "lab-label-window",
+      "course-inference-kv-cache"
+    ],
+    "sources": [
+      {
+        "title": "Ministral 3",
+        "url": "https://arxiv.org/abs/2601.08584v1",
+        "version": "v1；级联初始化、固定教师与恢复训练的机制依据"
+      },
+      {
+        "title": "Transformers Ministral3实现",
+        "url": "https://github.com/huggingface/transformers/tree/dded62b5e641816d552098b1b8de578d17121740/src/transformers/models/ministral3",
+        "version": "v5.21；本包用原创标准库算例，不依赖上游框架"
+      }
+    ],
+    "slug": "labs/shop-count",
+    "link": "/zh-cn/labs/shop-count",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/161-shop-count"
+  },
+  {
     "id": "course-tables-vectors-matrices-tensors",
     "title": "从练习记录到向量、矩阵与张量",
     "description": "从三条练习记录出发，给每个数字、位置和轴说明含义，区分标量、向量、矩阵、多维数组与形状。",

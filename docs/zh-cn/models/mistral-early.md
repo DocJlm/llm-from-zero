@@ -109,3 +109,20 @@ python -B verify_saved.py outputs/my-run
 <details class="check-question"><summary>4. 只选两个专家，为什么仍需考虑八个专家的存储？</summary><p>不同token和层可能选择不同专家。激活路径只涉及其中一部分，服务仍需要使其他专家参数可用；具体存储与通信取决于部署方法。</p></details>
 <details class="check-question"><summary>5. 两张报告都写Mistral7B，分数可以直接相减吗？</summary><p>要先核版本和评测条件。两报告的同名行已经不同，未解释的协议差异不能被当作模型能力变化。</p></details>
 <details class="check-question"><summary>6. 抽屉规则答对全部题，证明了什么？</summary><p>证明这套数据按最后一次更新可以被规则解决，并提供评价参照；没有证明任何神经网络学会了它。</p></details>
+
+
+## 后续版本：相似名字不保证相同输入与窗口
+
+以下补充核对至2026-10-28。早期7B/Mixtral的机制不能无条件套到后续checkpoint：
+
+| 固定版本 | 需要重新核对的区别 |
+| --- | --- |
+| 7B Instruct v0.2 | 32K、theta一百万、无滑窗；不沿用v0.1窗口图 |
+| 7B v0.3与Instruct v0.3 | 词表32768；v3 tokenizer与相应Instruct工具协议，base不等于聊天模型 |
+| Mixtral8x22B v0.1 | 56层、残差6144、48Q/8KV头、每专家FFN16384、完整64K；不是8x7B只换一个名称 |
+
+8x22B固定base词表32000，Instruct为32768，因此两个输入/输出表也不能直接互换。按全部共享参数都计入的激活约定，其规模约141B驻留、39B激活；8×22并不是总参数公式。发布博客的数学基座表还用了maj@8/maj@4，与正文Instruct数值应分开，不能拼成同一评测设置。
+
+这些差异分别来自[7B v0.2固定卡片](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2/tree/63a8b081895390a26e140280378bc85ec8bce07a)、[7B Instruct v0.3配置](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/tree/c170c708c41dac9275d15a8fff4eca08d52bab71)和[8x22B发布](https://mistral.ai/news/mixtral-8x22b/)。历史API退役不等于公开权重消失；卡片中的安装命令也不能直接当成当前运行保证。
+
+接着读[现代小模型路线](/zh-cn/models/mistral-small-models)，看NeMo如何改变投影与分词、Ministral2410如何混合窗口、Ministral3如何从已有教师剪出学生。对应[论文带读](/zh-cn/papers/ministral3)和[两区门店实验](/zh-cn/labs/shop-count)继续区分结构、恢复训练与实际结果。
