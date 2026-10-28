@@ -1,0 +1,850 @@
+[
+  {
+    "path": "hf/Mistral-Large-3-675B-Base-2512/params.json",
+    "sha256": "52b1c21cfa9cde9034da633b58e7e556acff9ae4957bc3b9b6f3aa83eb870a8e",
+    "lines": 61,
+    "bytes": 1449,
+    "state": "read",
+    "note": "61行全读；61层同Instruct几何，另外max_seq_len262144，与max_position294912分开。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Base-2512/processor_config.json",
+    "sha256": "ece2373c2ae391bce18785a1810543bc6173a1f28b6767cffab2c35dbea5f002",
+    "lines": 42,
+    "bytes": 976,
+    "state": "prior_exact_alias",
+    "canonical": ".references/ministral3-adopted-v1/hf/Ministral-3-8B-Instruct-2512/processor_config.json"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Base-2512/README.md",
+    "sha256": "770ec15b98c81cd2276d3dfa88f26342fb9482db83d052db1f1f2f9316a63eb8",
+    "lines": 400,
+    "bytes": 12795,
+    "state": "read",
+    "note": "映射到已读Instruct；400行中389共享、11变化实际读。Base未指令/推理微调；后文明确Instruct Usage，不能把示例和精度部署条件当Base能力。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Base-2512/special_tokens_map.json",
+    "sha256": "486a0ad6c426d698f63d5332a78923f0529789f6f0a32fbc86433cd7dcc14693",
+    "lines": 7014,
+    "bytes": 147085,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Base-2512/tokenizer_config.json",
+    "sha256": "f3a437d1214f6b61c8eae19d1256b0ebbf567793f6dcc1f63f4a30b829f85235",
+    "lines": 9020,
+    "bytes": 198076,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512/chat_template.jinja",
+    "sha256": "50e83596b32980e73aef954469b30e635fc497cfa1d367eb3377ba7878a5c0dd",
+    "lines": 243,
+    "bytes": 14013,
+    "state": "read",
+    "note": "243行，从Small4映射233/另读10；没有MODEL_SETTINGS，传high不能证明开启推理；tool内容转字符串，system可含thinking。删除段也需由映射理解，非仅改名。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512/params.json",
+    "sha256": "c142d4eb0664efe71df035bfa8cc1342438adef2352096c847790ec5cafd644c",
+    "lines": 116,
+    "bytes": 2876,
+    "state": "read",
+    "note": "116行全读。61层、dim7168、128头、q1536/kv512低秩、192QK/128V；前3层dense，后58层128专家选4加1共享。原生长度294912/YaRN36×8192与卡256K分开；FP8排除q_a/kv_a、router、视觉、embedding/lm_head，不能按全网每参数1字节。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512/processor_config.json",
+    "sha256": "ece2373c2ae391bce18785a1810543bc6173a1f28b6767cffab2c35dbea5f002",
+    "lines": 42,
+    "bytes": 976,
+    "state": "prior_exact_alias",
+    "canonical": ".references/ministral3-adopted-v1/hf/Ministral-3-8B-Instruct-2512/processor_config.json"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512/README.md",
+    "sha256": "8f8882191b7bc0e2a348b2f85b35180bc213f4c15da17e8028c8b5cb7a25cb5a",
+    "lines": 438,
+    "bytes": 14427,
+    "state": "read",
+    "note": "438行全读。FP8 instruct与base/NVFP4/BF16/Eagle分开；673B语言/39B活跃加2.5B视觉的口径待核。卡片尚称未加入Transformers，vLLM>=1.12.0与NVFP4/BF16的0.12.0不同。示例MAX_TOK等于完整上下文、工具eval和按不同长度zip回传都有边界，不照抄；官方三图未因读Markdown而计观看。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512/special_tokens_map.json",
+    "sha256": "486a0ad6c426d698f63d5332a78923f0529789f6f0a32fbc86433cd7dcc14693",
+    "lines": 7014,
+    "bytes": 147085,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512/SYSTEM_PROMPT.txt",
+    "sha256": "0386834b26e922eb7718f0dfecefaaee1cdabdf67e8897df2f30e51e3927106e",
+    "lines": 28,
+    "bytes": 2367,
+    "state": "read",
+    "note": "工具优先与无浏览器措辞并存；日期占位符未填，不能当实际训练截止证明。首次截断后单独完整显示。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512/tokenizer_config.json",
+    "sha256": "f3a437d1214f6b61c8eae19d1256b0ebbf567793f6dcc1f63f4a30b829f85235",
+    "lines": 9020,
+    "bytes": 198076,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-BF16/params.json",
+    "sha256": "3650014886e85407ead65d238e82dabb057b67536dd35b6bb5d5a76d849cbf97",
+    "lines": 60,
+    "bytes": 1424,
+    "state": "read",
+    "note": "60行全读；同主体几何，无quant、无max_seq_len字段。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-BF16/README.md",
+    "sha256": "b0ae50b1ffe20fb20fd0570cb4c965237e349098efdf3afbd127aaf7dc1ddc36",
+    "lines": 402,
+    "bytes": 12915,
+    "state": "read",
+    "note": "402行中390共享、12变化实际读。基于官方Instruct链接追加固定仓库；卡片部署示例仍建议FP8/NVFP4，不是BF16硬件验证。FP8链接后缀与主集合ID有别，不能凭命名重建权重身份。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-Eagle/chat_template.jinja",
+    "sha256": "50e83596b32980e73aef954469b30e635fc497cfa1d367eb3377ba7878a5c0dd",
+    "lines": 243,
+    "bytes": 14013,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Large-3-675B-Instruct-2512/chat_template.jinja"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-Eagle/params.json",
+    "sha256": "f57b92b2677153f593559b05a8417161305d622ed13fa0f45d71443f658ac811",
+    "lines": 47,
+    "bytes": 1041,
+    "state": "read",
+    "note": "47行全读；1层、dense前置0、同MLA/MoE几何，无视觉；辅助draft max_seq_len16384与294912位置配置不同。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-Eagle/processor_config.json",
+    "sha256": "ece2373c2ae391bce18785a1810543bc6173a1f28b6767cffab2c35dbea5f002",
+    "lines": 42,
+    "bytes": 976,
+    "state": "prior_exact_alias",
+    "canonical": ".references/ministral3-adopted-v1/hf/Ministral-3-8B-Instruct-2512/processor_config.json"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-Eagle/README.md",
+    "sha256": "5edcde87de27c8c52948eb3f4b0ab7d314021ee14c439f60f11b53c4725bd114",
+    "lines": 183,
+    "bytes": 6946,
+    "state": "read",
+    "note": "183行全读。是辅助speculator，不是独立675B模型；3个猜测token、draft max_model_len16K与target256K须区分。FP8/视觉/语言规模段描述target；示例模型ID由首个server.models条目选择，不保证对上指定模型。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-Eagle/special_tokens_map.json",
+    "sha256": "486a0ad6c426d698f63d5332a78923f0529789f6f0a32fbc86433cd7dcc14693",
+    "lines": 7014,
+    "bytes": 147085,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-Eagle/SYSTEM_PROMPT.txt",
+    "sha256": "ccfb0c21f3757d4fe7e0788dd83aa67baf0459fa53fc8f39143dedddb94586c3",
+    "lines": 29,
+    "bytes": 2412,
+    "state": "read",
+    "note": "全文读，target身份而不是draft身份；多模态音频否定重复一句。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-Eagle/tokenizer_config.json",
+    "sha256": "f3a437d1214f6b61c8eae19d1256b0ebbf567793f6dcc1f63f4a30b829f85235",
+    "lines": 9020,
+    "bytes": 198076,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-NVFP4/chat_template.jinja",
+    "sha256": "50e83596b32980e73aef954469b30e635fc497cfa1d367eb3377ba7878a5c0dd",
+    "lines": 243,
+    "bytes": 14013,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Large-3-675B-Instruct-2512/chat_template.jinja"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-NVFP4/params.json",
+    "sha256": "c8e3817171b33091d9e557bf1989f3ebf90953204b11e5ae4d0ad4581be568d6",
+    "lines": 112,
+    "bytes": 3049,
+    "state": "read",
+    "note": "112行全读；W4/A4局部动态group16，排除全部attention、router、视觉、IO，cache_scheme null，不能按全参数半字节。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-NVFP4/processor_config.json",
+    "sha256": "ece2373c2ae391bce18785a1810543bc6173a1f28b6767cffab2c35dbea5f002",
+    "lines": 42,
+    "bytes": 976,
+    "state": "prior_exact_alias",
+    "canonical": ".references/ministral3-adopted-v1/hf/Ministral-3-8B-Instruct-2512/processor_config.json"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-NVFP4/README.md",
+    "sha256": "ccd6db811989b249f4a6d6beec8ed26ea76c96a1fedb70fcb3f5aaf78fb62fe2",
+    "lines": 417,
+    "bytes": 14688,
+    "state": "read",
+    "note": "417行中397共享、20变化实际读。2026-09-09重校准宣称长上下文更接近原版，但后文仍保留>64K退化/视觉回退警示，不能静默删一边；Blackwell速度与老GPU Marlin内存收益不同。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-NVFP4/special_tokens_map.json",
+    "sha256": "486a0ad6c426d698f63d5332a78923f0529789f6f0a32fbc86433cd7dcc14693",
+    "lines": 7014,
+    "bytes": 147085,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-NVFP4/SYSTEM_PROMPT.txt",
+    "sha256": "b0206005512b11b404a64b951fe798d4dc432dc4c8d171060b9d998729d47f40",
+    "lines": 28,
+    "bytes": 2373,
+    "state": "read",
+    "note": "全文读，名称带NVFP4，能力提示不证明量化精度。"
+  },
+  {
+    "path": "hf/Mistral-Large-3-675B-Instruct-2512-NVFP4/tokenizer_config.json",
+    "sha256": "f3a437d1214f6b61c8eae19d1256b0ebbf567793f6dcc1f63f4a30b829f85235",
+    "lines": 9020,
+    "bytes": 198076,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Large-Instruct-2407/README.md",
+    "sha256": "6ab88cc33173b53e24edca554449316f968faa58f63ed70dbbfa574f8eccc72e",
+    "lines": 506,
+    "bytes": 23502,
+    "state": "read",
+    "note": "506行，309共享/197变化实读；公开卡片可读不表示受限配置获权。基本/多语/指令/代码数学成绩分开；HF示例decode全序列且skip_special_tokens，不能当工具调用解析示范。9字符工具ID属该代协议。"
+  },
+  {
+    "path": "hf/Mistral-Large-Instruct-2411/config.json",
+    "sha256": "2c379704c86ffd8273b1aa9beae0ce20c4c36f47a0c86708efb5aa46c0ac7b74",
+    "lines": 25,
+    "bytes": 588,
+    "state": "read",
+    "note": "25行全读；88层12288宽，96Q/8KV、head128，FFN28672，词表32768，不绑定，131072位置。"
+  },
+  {
+    "path": "hf/Mistral-Large-Instruct-2411/generation_config.json",
+    "sha256": "575ef267f5f8e3d3df1334d6a78b2ccddf8c4aadebe84f6eaf0caf1b02473a90",
+    "lines": 6,
+    "bytes": 111,
+    "state": "read",
+    "note": "全读；6行，BOS1/EOS2，4.46.2。"
+  },
+  {
+    "path": "hf/Mistral-Large-Instruct-2411/params.json",
+    "sha256": "eb448f78f7264ae4c8076fea4aebcab4435ad2963ab7381c7cc26a13c6cf15e5",
+    "lines": 12,
+    "bytes": 243,
+    "state": "read",
+    "note": "12行全读；原生显式131072，不能误用adapter缺省128000。"
+  },
+  {
+    "path": "hf/Mistral-Large-Instruct-2411/README.md",
+    "sha256": "a8057b9ee06fb3aa4056c6249fb7d82184785cd541563b39777147fb35efe5e7",
+    "lines": 590,
+    "bytes": 27090,
+    "state": "read",
+    "note": "590行，140共享/450变化实读，首次长输出截断后补读315–590变化。MRL全文在frontmatter；改进工具段server误写Pixtral-Large、client为Mistral-Large。日期示例将月份当具体成立日，不能作为事实证据；300GB为卡片建议非本地实测。"
+  },
+  {
+    "path": "hf/Mistral-Large-Instruct-2411/special_tokens_map.json",
+    "sha256": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+    "lines": 23,
+    "bytes": 414,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Large-Instruct-2411/SYSTEM_PROMPT.txt",
+    "sha256": "865f6c2e5aba740f3ccbd0b930dd2e9698ee2413eb5e1caecaba687ffbeada93",
+    "lines": 18,
+    "bytes": 1502,
+    "state": "read",
+    "note": "全文读，明确文本模型无视觉；name/today/yesterday需format。"
+  },
+  {
+    "path": "hf/Mistral-Large-Instruct-2411/tokenizer_config.json",
+    "sha256": "bed8dafc9846da65c3850afb01ac5cc547529f62251d50c863d88be0d95b6020",
+    "lines": 6187,
+    "bytes": 137227,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Medium-3.5-128B/chat_template.jinja",
+    "sha256": "68827dcf5d4e50e91db5e7b8b8bc4f0d477a5a2cf5cbcb6eca8b22b0751a8686",
+    "lines": 263,
+    "bytes": 14255,
+    "state": "read",
+    "note": "263行，从Small4映射251/另读12；结构相同，默认system不同且仍留字面日期占位符。"
+  },
+  {
+    "path": "hf/Mistral-Medium-3.5-128B/config.json",
+    "sha256": "6ebadc48e3bdfff1a6a0b863530c68c9725a49eecd21c0527bdcb21b822f4d71",
+    "lines": 76,
+    "bytes": 1923,
+    "state": "read",
+    "note": "76行全读。外层Mistral3、内层Ministral3；88层12288宽，96Q/8KV、head128，dense FFN28672，131072词表不绑定。YaRN64×4096，beta_fast4，mscale_all_dim0与Small4不同；视觉48层1664宽16头、patch14，FP8排除视觉/投影/lm_head。"
+  },
+  {
+    "path": "hf/Mistral-Medium-3.5-128B/generation_config.json",
+    "sha256": "a107bf29bb85bd142694b293f41f5984176c598c8c3a3bc47f1f5ac8008bf89e",
+    "lines": 7,
+    "bytes": 131,
+    "state": "read",
+    "note": "全读；7行，max_length262144，pad11。"
+  },
+  {
+    "path": "hf/Mistral-Medium-3.5-128B/LICENSE",
+    "sha256": "648194727930df730890e9f9affdbcc5c930d406d6829559b25ca3d5a973fc8c",
+    "lines": 10,
+    "bytes": 1695,
+    "state": "read",
+    "note": "10行完整读。Modified MIT保留归属通知，另附上月全球合并月营收超过2000万美元时不能行使该许可权利的条件，覆盖衍生/修改/组合，另可申请商业许可；不能称无条件标准MIT。只据该固定文本记录，不作个案法律判断。"
+  },
+  {
+    "path": "hf/Mistral-Medium-3.5-128B/params.json",
+    "sha256": "a645d362851c5f60fe3d91309e8c0dcba79c781b29bdd812efe2ad864ec84e81",
+    "lines": 49,
+    "bytes": 1134,
+    "state": "read",
+    "note": "49行全读。moe与MLA字段均null，GQA dense；原生image_break/end=-1，与Large3/Small4的12/13不同，需核processor序列化，不能套旧图像分隔符公式。YaRN apply_scale=true，llama4 scaling=null。"
+  },
+  {
+    "path": "hf/Mistral-Medium-3.5-128B/processor_config.json",
+    "sha256": "bb6bbc47d9aec510c0ee42c2eeecde5cb54fa96cd85035c7248b35f91157deab",
+    "lines": 31,
+    "bytes": 660,
+    "state": "read",
+    "note": "31行全读；HF PixtralProcessor使用IMG_BREAK/IMG_END字符串，原生params却-1，需沿序列化核实；patch14/merge2/最长1540。"
+  },
+  {
+    "path": "hf/Mistral-Medium-3.5-128B/README.md",
+    "sha256": "6d14ac4dba5a4c8b3d652ea67742ee1b41e424772194b8088cd62603d5032465",
+    "lines": 660,
+    "bytes": 21872,
+    "state": "read",
+    "note": "660行，从Small4映射412行，248变化实际读。明确旧HF配置有长上下文退化并给修复commit c4be198050fb5789774a55b92ed697becfbf20ae，须核具体差异；Modified MIT。Vibe配置只是产品示例，无执行授权；vLLM/SGLang例未执行，SDK reasoning字段不泛化。"
+  },
+  {
+    "path": "hf/Mistral-Medium-3.5-128B/SYSTEM_PROMPT.txt",
+    "sha256": "850b4d55d3acaf4023fd79840d4ca78882b01f2660db295bc441586ff45c3089",
+    "lines": 30,
+    "bytes": 1461,
+    "state": "read",
+    "note": "全文读，知识日期2024-11-01为提示文字，浏览需工具；不能反推真实训练数据覆盖。"
+  },
+  {
+    "path": "hf/Mistral-Medium-3.5-128B/tokenizer_config.json",
+    "sha256": "4fe76608a2ebdfcaac2eb26efa487616d3335c9b1855a3fabaf35d476028b611",
+    "lines": 1014,
+    "bytes": 21191,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Medium-3.5-128B-EAGLE/LICENSE",
+    "sha256": "648194727930df730890e9f9affdbcc5c930d406d6829559b25ca3d5a973fc8c",
+    "lines": 10,
+    "bytes": 1695,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Medium-3.5-128B/LICENSE"
+  },
+  {
+    "path": "hf/Mistral-Medium-3.5-128B-EAGLE/params.json",
+    "sha256": "e09c95174ad4994a08506143ea0afd8c1b76ac0583c654866e5aca6e38f377bb",
+    "lines": 32,
+    "bytes": 666,
+    "state": "read",
+    "note": "32行全读；2层dense GQA辅助模型，无视觉；YaRN64/apply_scale true。"
+  },
+  {
+    "path": "hf/Mistral-Medium-3.5-128B-EAGLE/README.md",
+    "sha256": "fa49b3f0cabc14b54fb3f18f741ea926ed842f988129bda3c0fe7e01210188a5",
+    "lines": 425,
+    "bytes": 13021,
+    "state": "read",
+    "note": "425行，370共享/55变化实读；vLLM/SGLang两种draft命令含不同计数参数，不擅自视同一开销；许可链接有括号及重复组织名错误，以实际LICENSE为准。"
+  },
+  {
+    "path": "hf/Mistral-Small-24B-Base-2501/config.json",
+    "sha256": "ff5f8d1747db4e16def20db719d867e74d0b764330249357351b2b44520b8001",
+    "lines": 26,
+    "bytes": 623,
+    "state": "read",
+    "note": "26行全读；40层5120宽，32Q/8KV、head128，因此注意力内部4096不等于残差5120；FFN32768，V131072，不绑定。"
+  },
+  {
+    "path": "hf/Mistral-Small-24B-Base-2501/generation_config.json",
+    "sha256": "9a9dd6051d3f284fda34eb6213bb076c54a397d9aa8e71a8e83ad8189b5c7678",
+    "lines": 6,
+    "bytes": 116,
+    "state": "read",
+    "note": "全读；6行，4.49dev，没有sample开关。"
+  },
+  {
+    "path": "hf/Mistral-Small-24B-Base-2501/params.json",
+    "sha256": "2bc824a0e7adb9b27bb0932bdda1666e05b533b6a6446ca76ee711eefb06dbdc",
+    "lines": 13,
+    "bytes": 270,
+    "state": "read",
+    "note": "13行全读；rope1e8，max_seq_len/max_position均32768。"
+  },
+  {
+    "path": "hf/Mistral-Small-24B-Base-2501/README.md",
+    "sha256": "ec27666501cceb85beef49929edf6093f79e819505b8bbc26c82e02e52bf30d8",
+    "lines": 95,
+    "bytes": 4316,
+    "state": "read",
+    "note": "95行，41共享/54变化实读；同名TriviaQA 5shot重复两行80.32/76.6，不能任选或平均；链接论文未随卡片通读。"
+  },
+  {
+    "path": "hf/Mistral-Small-24B-Base-2501/special_tokens_map.json",
+    "sha256": "bde74f0f7948ef00aa485decf1b4fe87cdfeac7de42bf6a3258355a59eeebd01",
+    "lines": 7007,
+    "bytes": 146969,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Small-24B-Base-2501/tokenizer_config.json",
+    "sha256": "3fb793934b725aba4abe0bcb878dacda62101bc1018f919158e19d8eaabd44dd",
+    "lines": 9018,
+    "bytes": 198051,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Small-24B-Instruct-2501/config.json",
+    "sha256": "ff5f8d1747db4e16def20db719d867e74d0b764330249357351b2b44520b8001",
+    "lines": 26,
+    "bytes": 623,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Small-24B-Base-2501/config.json"
+  },
+  {
+    "path": "hf/Mistral-Small-24B-Instruct-2501/generation_config.json",
+    "sha256": "ba3438ca12420844b39264cc665c93f8ce16232dff902837791eaf80799ca457",
+    "lines": 8,
+    "bytes": 160,
+    "state": "read",
+    "note": "全读；8行，temperature0.15/do_sample true。"
+  },
+  {
+    "path": "hf/Mistral-Small-24B-Instruct-2501/params.json",
+    "sha256": "2bc824a0e7adb9b27bb0932bdda1666e05b533b6a6446ca76ee711eefb06dbdc",
+    "lines": 13,
+    "bytes": 270,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Small-24B-Base-2501/params.json"
+  },
+  {
+    "path": "hf/Mistral-Small-24B-Instruct-2501/README.md",
+    "sha256": "c3889bddcf96969899f867f657f1929f0f66ee9e91cf15870a7b0452a6b5a6ca",
+    "lines": 412,
+    "bytes": 14757,
+    "state": "read",
+    "note": "412行，135共享/277变化实读；60数值格与评测口径分开，主观偏好5档。示例保留ipdb断点；55GB/60GB及量化4090建议条件不齐，不能替代显存预算。"
+  },
+  {
+    "path": "hf/Mistral-Small-24B-Instruct-2501/special_tokens_map.json",
+    "sha256": "5bc5d1c106bf86895473568ef5211f3fde8415e6fdee039223d6db8ca52cbe01",
+    "lines": 1025,
+    "bytes": 21311,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Small-24B-Instruct-2501/SYSTEM_PROMPT.txt",
+    "sha256": "21f4ab18613657b4ed528ff3a97f9961b1c3a2e051370c0d773db9c2e466d1b8",
+    "lines": 9,
+    "bytes": 997,
+    "state": "read",
+    "note": "全文读，9行短提示，缺少工具/视觉段。"
+  },
+  {
+    "path": "hf/Mistral-Small-24B-Instruct-2501/tokenizer_config.json",
+    "sha256": "85090a231c4b1432c95cf62d5857777df08c0939fc698bf89b91ccc96f92400e",
+    "lines": 9019,
+    "bytes": 199695,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Base-2503/config.json",
+    "sha256": "ce3ec410cac74da358f786c574b73b6624c50c8bb876bcb628f06500fe07adcc",
+    "lines": 46,
+    "bytes": 1177,
+    "state": "read",
+    "note": "46行全读；131072，rope1e9；视觉24层1024宽patch14、merge2。内外tie字段均缺失，不能据默认推断实际权重共享。"
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Base-2503/generation_config.json",
+    "sha256": "8e8cb26b98a0738d5ce154290725a4d7d65a577d3cfe586eb3cea4ebecf83105",
+    "lines": 6,
+    "bytes": 116,
+    "state": "read",
+    "note": "全读；6行，4.50dev。"
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Base-2503/params.json",
+    "sha256": "23febf6d98a78f896149ab08733356d5b99e71b2e7e4c3caddfa4f48cda87885",
+    "lines": 30,
+    "bytes": 807,
+    "state": "read",
+    "note": "30行全读；原生未给tie字段，vLLM默认false；视觉FFN4096、16头。"
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Base-2503/preprocessor_config.json",
+    "sha256": "0f1a312ed75c86bccdf65333b5b43507f597028d895dbb9cf9f16be9f87b52f1",
+    "lines": 31,
+    "bytes": 634,
+    "state": "read",
+    "note": "31行全读；Fast、CLIP归一化、patch14/merge2、最长1540。"
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Base-2503/processor_config.json",
+    "sha256": "4ceef0d0cbf062ffd522d85fcbf5248c2db8659c589afcc47b2f26810e7d9a58",
+    "lines": 8,
+    "bytes": 189,
+    "state": "read",
+    "note": "8行全读；PixtralProcessor及图像分隔符。"
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Base-2503/README.md",
+    "sha256": "fccc53d93fbbdb0f6f07722db5b63b3fb549340e65ac1affba95866ef91cd962",
+    "lines": 135,
+    "bytes": 5346,
+    "state": "read",
+    "note": "135行，99共享/36变化实读；预训练续写非对话权重；--ugrade为命令拼写错误，例子图片相机参数不是我们验证的事实。"
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Base-2503/special_tokens_map.json",
+    "sha256": "b3c48cf1c161c6d34ea2e14f92bb6b240c3b75c777b67a28463e1f810a2a4c28",
+    "lines": 7014,
+    "bytes": 147107,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Base-2503/tokenizer_config.json",
+    "sha256": "85d2cc5ea2cddee01ddd36fe98a2eed62d85e78c8b049ea93ee0b2ae4c2c8e5e",
+    "lines": 9020,
+    "bytes": 198120,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Instruct-2503/config.json",
+    "sha256": "ce3ec410cac74da358f786c574b73b6624c50c8bb876bcb628f06500fe07adcc",
+    "lines": 46,
+    "bytes": 1177,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Small-3.1-24B-Base-2503/config.json"
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Instruct-2503/generation_config.json",
+    "sha256": "8e8cb26b98a0738d5ce154290725a4d7d65a577d3cfe586eb3cea4ebecf83105",
+    "lines": 6,
+    "bytes": 116,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Small-3.1-24B-Base-2503/generation_config.json"
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Instruct-2503/params.json",
+    "sha256": "23febf6d98a78f896149ab08733356d5b99e71b2e7e4c3caddfa4f48cda87885",
+    "lines": 30,
+    "bytes": 807,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Small-3.1-24B-Base-2503/params.json"
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Instruct-2503/preprocessor_config.json",
+    "sha256": "0f1a312ed75c86bccdf65333b5b43507f597028d895dbb9cf9f16be9f87b52f1",
+    "lines": 31,
+    "bytes": 634,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Small-3.1-24B-Base-2503/preprocessor_config.json"
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Instruct-2503/processor_config.json",
+    "sha256": "4ceef0d0cbf062ffd522d85fcbf5248c2db8659c589afcc47b2f26810e7d9a58",
+    "lines": 8,
+    "bytes": 189,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Small-3.1-24B-Base-2503/processor_config.json"
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Instruct-2503/README.md",
+    "sha256": "68effd5695d7053fa8153feedaaae529ce10bd6481f86dad76374a59de3592e6",
+    "lines": 434,
+    "bytes": 19022,
+    "state": "read",
+    "note": "434行，182共享/252变化实读；首次输出截断后完整重显变化。卡片五组表补充博客空表但来源不同；RULER128K低于Haiku，不据32K胜出外推。明确HF权重仅vibe-check历史范围，未据此否定后来框架。"
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Instruct-2503/special_tokens_map.json",
+    "sha256": "c98562eff7be177aafa0bf23cacb9c86549aef1c4c60e91931bded3d70fe6f8f",
+    "lines": 1032,
+    "bytes": 21449,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Instruct-2503/SYSTEM_PROMPT.txt",
+    "sha256": "33a5139b633aed86401ddcb3d3a1435b54cb2804bcf90785fac04e6d07e3d881",
+    "lines": 18,
+    "bytes": 1494,
+    "state": "read",
+    "note": "全文读，加入图像阅读能力，不支持音频/视频。"
+  },
+  {
+    "path": "hf/Mistral-Small-3.1-24B-Instruct-2503/tokenizer_config.json",
+    "sha256": "85d2cc5ea2cddee01ddd36fe98a2eed62d85e78c8b049ea93ee0b2ae4c2c8e5e",
+    "lines": 9020,
+    "bytes": 198120,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Small-3.2-24B-Instruct-2506/config.json",
+    "sha256": "01ab910a5dda7995709cc355d094eabb8094b78d49240cd167188606c3ff5edb",
+    "lines": 46,
+    "bytes": 1172,
+    "state": "read",
+    "note": "46行全读；与2503几何同，transformers_version4.52.4。"
+  },
+  {
+    "path": "hf/Mistral-Small-3.2-24B-Instruct-2506/generation_config.json",
+    "sha256": "c50a5d04193268ef15515bc359dee0d2fccface4b70b1f11b1431d6587ee1386",
+    "lines": 8,
+    "bytes": 155,
+    "state": "read",
+    "note": "全读；8行，temperature0.15/do_sample true，4.52.4。"
+  },
+  {
+    "path": "hf/Mistral-Small-3.2-24B-Instruct-2506/params.json",
+    "sha256": "23febf6d98a78f896149ab08733356d5b99e71b2e7e4c3caddfa4f48cda87885",
+    "lines": 30,
+    "bytes": 807,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Small-3.1-24B-Base-2503/params.json"
+  },
+  {
+    "path": "hf/Mistral-Small-3.2-24B-Instruct-2506/README.md",
+    "sha256": "48d492d5ded3dfb80ab53033391c7ada71f42037e442758d9eb29fdb08929edb",
+    "lines": 698,
+    "bytes": 25365,
+    "state": "read",
+    "note": "698行，237共享/461变化实读；截断后补读200–545变化。2.11%→1.29%不是严格减半；多项视觉/知识分数降低，不能称全面提高。字母示例不代替统计；eval与错位zip不采用。"
+  },
+  {
+    "path": "hf/Mistral-Small-3.2-24B-Instruct-2506/SYSTEM_PROMPT.txt",
+    "sha256": "46abb4f68fd0fc834b5723c5044c13b2e4b9d70e1589fcd002f57475e6f296a0",
+    "lines": 28,
+    "bytes": 2334,
+    "state": "read",
+    "note": "全文读，新增工具优先段；与README多个不format读取例不同。"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603/chat_template.jinja",
+    "sha256": "de56319deee1deb2b88cf576cf20bdc57a8789723f7ff75f9c54acd740d15ecb",
+    "lines": 261,
+    "bytes": 15168,
+    "state": "read",
+    "note": "261行全读；默认none仅接受none/high；同角色聚合、thinking与顶层reasoning排他；两块图文会图优先，工具输出允许图像。没有工具ID关联校验、无自动日期format、无add_generation_prompt分支，须由调用方处理。"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603/config.json",
+    "sha256": "113ea221dcf0dc7adc2af52ad84933a5830b663b679a4753a78a98f757de8737",
+    "lines": 95,
+    "bytes": 2436,
+    "state": "read",
+    "note": "95行全读。36层4096宽，128选4加1共享，expert2048；q低秩1024/kv256，32头QK128(64nope+64rope)/V128。HF与原生配置均1M/YaRN128×8192，但卡片256K，配置不能替代能力验证。外层Mistral3、内层Mistral4；FP8并非所有模块量化。"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603/generation_config.json",
+    "sha256": "28133232e34985995465918c59046b361186c9a707cfc4de90571fac028cb2f5",
+    "lines": 7,
+    "bytes": 132,
+    "state": "read",
+    "note": "全读；7行，max_length1048576，pad11。"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603/params.json",
+    "sha256": "d18e00ba8bd5722364cb629ea541c56b3b49ff0780f35a203b04c87291fbd535",
+    "lines": 64,
+    "bytes": 1510,
+    "state": "read",
+    "note": "64行全读。无前置dense层、每层路由，routed_scale1；vision24层1024宽、FFN4096、16头，merge2，break/end12/13。参数口径须计shared、router、低秩投影、IO和视觉，4/128不是整网比例。"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603/processor_config.json",
+    "sha256": "75fd59fef06dfa512cda2a8db466816f65dce0577d767088e1cac60335051da6",
+    "lines": 32,
+    "bytes": 701,
+    "state": "read",
+    "note": "32行全读；Fast图像处理器、data_format；分隔符与Small4原生12/13一致。"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603/README.md",
+    "sha256": "243f9d4f6cdb5644ca93d34d2e002822cb946803a6a7e3aed39b56d6ceeb1996",
+    "lines": 502,
+    "bytes": 16483,
+    "state": "read",
+    "note": "502行，从Large3 Instruct映射289行，213变化实际读。标题A6B/正文6.5B；none/high；卡片images/lcr/livecode/aime可补博客缺图，但尚未看像素。vLLM配置256K、tp2，不能由checkpoint1M推验证长度；继承eval与zip风险。"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603/SYSTEM_PROMPT.txt",
+    "sha256": "016a7dca45534be079c6bcf872530947aa511d10b80c5e7888a1cee5df124249",
+    "lines": 28,
+    "bytes": 2372,
+    "state": "read",
+    "note": "全文读，身份及知识日期新，其他能力须对实际协议；NVFP4同字节只计别名。"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603/tokenizer_config.json",
+    "sha256": "3652d4cf7e8bd9f8d4cd9fd8df4ae7f47647a9846dadc6e45b1c09d8a88fc7ec",
+    "lines": 1012,
+    "bytes": 21140,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603-eagle/chat_template.jinja",
+    "sha256": "de56319deee1deb2b88cf576cf20bdc57a8789723f7ff75f9c54acd740d15ecb",
+    "lines": 261,
+    "bytes": 15168,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Small-4-119B-2603/chat_template.jinja"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603-eagle/params.json",
+    "sha256": "0d209156458dcede321bf14eda60107059d21cacbb9e66fc95453eaef7036d74",
+    "lines": 35,
+    "bytes": 725,
+    "state": "read",
+    "note": "35行全读；2层dense MLA，moe=null，无视觉；1M/YaRN128。"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603-eagle/README.md",
+    "sha256": "320248f2d312481711c37c87ee8b90d0a7546e8a753b93e78d6b20624a15b5ba",
+    "lines": 401,
+    "bytes": 11767,
+    "state": "read",
+    "note": "401行，370共享/31变化实读；speculative_tokens3，辅助上限65536，与主模型长度区分。"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603-NVFP4/chat_template.jinja",
+    "sha256": "de56319deee1deb2b88cf576cf20bdc57a8789723f7ff75f9c54acd740d15ecb",
+    "lines": 261,
+    "bytes": 15168,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Small-4-119B-2603/chat_template.jinja"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603-NVFP4/params.json",
+    "sha256": "45eabcec1cfb3c2dc1e90f93a2395008ec82f7dd458d12b0b8c9e0aadb6c503d",
+    "lines": 117,
+    "bytes": 2969,
+    "state": "read",
+    "note": "117行全读；组名NVFP4A16但input_activations字段num_bits4，不能按名字推成16位；排除attention/router/视觉/IO，cache null。"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603-NVFP4/processor_config.json",
+    "sha256": "75fd59fef06dfa512cda2a8db466816f65dce0577d767088e1cac60335051da6",
+    "lines": 32,
+    "bytes": 701,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Small-4-119B-2603/processor_config.json"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603-NVFP4/README.md",
+    "sha256": "4ac7da1b14ee8461ab1d9f25610744bcf15d89fb1fc637d42694ccd10bc70182",
+    "lines": 409,
+    "bytes": 12454,
+    "state": "read",
+    "note": "409行，396共享/13变化实读；后训练激活量化、推荐TRITON_MLA；不把主版精度结论迁移到量化版。"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603-NVFP4/SYSTEM_PROMPT.txt",
+    "sha256": "016a7dca45534be079c6bcf872530947aa511d10b80c5e7888a1cee5df124249",
+    "lines": 28,
+    "bytes": 2372,
+    "state": "exact_alias",
+    "canonical": "hf/Mistral-Small-4-119B-2603/SYSTEM_PROMPT.txt"
+  },
+  {
+    "path": "hf/Mistral-Small-4-119B-2603-NVFP4/tokenizer_config.json",
+    "sha256": "3652d4cf7e8bd9f8d4cd9fd8df4ae7f47647a9846dadc6e45b1c09d8a88fc7ec",
+    "lines": 1012,
+    "bytes": 21140,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Small-Instruct-2409/config.json",
+    "sha256": "70c15d4425ce6ff538982782c5f59720dc7755b361051ee81bf9a7d5e3f341bd",
+    "lines": 26,
+    "bytes": 620,
+    "state": "read",
+    "note": "26行全读；56层6144宽，48Q/8KV、head128，FFN16384，词表32768，32768位置。"
+  },
+  {
+    "path": "hf/Mistral-Small-Instruct-2409/generation_config.json",
+    "sha256": "b10e074267ec10c1cfed2f0cdbb9edff3f03aa739b9cc493af6b94e20b4149dc",
+    "lines": 6,
+    "bytes": 116,
+    "state": "read",
+    "note": "全读；6行，4.45dev。"
+  },
+  {
+    "path": "hf/Mistral-Small-Instruct-2409/params.json",
+    "sha256": "f5a84bb9ee3cca6aecc5ffd6e80f04af3b0a8057f97d1b1193c5e1a3ba36651a",
+    "lines": 12,
+    "bytes": 241,
+    "state": "read",
+    "note": "12行全读；与HF核心几何相符，rope1e6。"
+  },
+  {
+    "path": "hf/Mistral-Small-Instruct-2409/README.md",
+    "sha256": "6649557fb03377a1b448129fe991da734838655b11632a0a3002476d8d174709",
+    "lines": 507,
+    "bytes": 22040,
+    "state": "read",
+    "note": "507行，300共享/207变化实读；22B、32768词表/长度，MRL。命令tensor_parallel拼法须对版本核实，不直接采用；字母计数是作者例，未运行。"
+  },
+  {
+    "path": "hf/Mistral-Small-Instruct-2409/special_tokens_map.json",
+    "sha256": "4452b845ab9ca2afa863f59f1411a959e8a32bb4334e264b0e71d5d17dd4dcb9",
+    "lines": 24,
+    "bytes": 437,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  },
+  {
+    "path": "hf/Mistral-Small-Instruct-2409/tokenizer_config.json",
+    "sha256": "1fb8a1bb8b483df27951efa6e6536c8ccf726e8895df28f952dbeb032df190d7",
+    "lines": 6185,
+    "bytes": 140922,
+    "state": "selected_fields_read",
+    "scope": "See protocol-scopes.json; full token catalog not read."
+  }
+]

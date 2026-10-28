@@ -5116,3 +5116,10 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 - **最新续作定位（Mistral通用分支原文）**：2026-10-29封存，快照2026-10-28，Goal active，父acecbe9f。26份可见文本2301行全读、更新日志185行局部读，旧联合博客123行字节映射；58原图实看/62位置/4同URL别名，90逐项记录、16版本矩阵。不是90篇报告；四动态演示未看，未展开面板与链接源码不算已读。
 - **实际检查与保全**：12有限组/127打印数值核算通过，保留Small4激活参数、日期/接口状态、空缺图表和宣传概括边界；142新快照与旧303源校验，累计445。423MD、67198Lab索引、现代35正式文件及旧研究/专题锁保全；416正文+7导航不变。本批0模型/训练/GPU/安装/新代理/云费/试听/构建，新报告/Datawhale/采用源码信用0。
 - **直接下一步**：按mistral-general-primary-v1/adoption-next.md固定Small/Medium/Large采用卡片、配置、协议、许可和必要实现，核参数/路由/视觉与推理档位，再制正式内容并续Magistral及其他分支和整书。 上游快照不提交，私有备份不等于首版验收；旧hydration原因、大chunk性能门与完整公开验收继续。详reading/mistral-general-primary-v1.md与mistral-general-primary-acceptance-v1.json。
+
+
+## 2026-10-29：Mistral通用模型卡与HF机制第一阶段
+
+- **最新续作定位（Mistral通用采用第一阶段）**：2026-10-29，Goal active，父6223ef00。18模型卡固定；56文本4871行全读（含7源码2111行），18映射7499行另读2559变化，3内嵌模板完整读、23token配置局部读；12卡片原图实看。4旧processor/15当前别名去重，新论文/Datawhale信用0。
+- **实际检查与保全**：10组CPU/9小模块根前向/11成功模板渲染通过；修订单完整A/B/C/D设计与256世界1024微案例核查完成，完整Lab162及训练入口待做。旧445源+新163源累计608校验，423MD/67198Lab索引与正式锁保全，416正文+7导航不变；0完整模型/训练/GPU/依赖安装/代理/云费/新试听/构建。
+- **未完成与直接下一步**：6份vLLM已下载未读完，Medium图像原生-1分隔符与EAGLE融合待核；Large2407配置401后尊重门禁，Large4集合空，不作权重已发布证明。按mistral-general-adopted-v1/adoption-next.md核vLLM必要实现、Medium原生图像序列化与EAGLE，再落地Lab162修订单CPU包并接正式家族/带读/实验；继续Magistral及全书剩余范围。 私有备份不等于首版验收；旧hydration/大chunk性能门继续。详reading/mistral-general-adopted-v1-phase1.md与mistral-general-adopted-phase1-acceptance-v1.json。
