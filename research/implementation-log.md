@@ -5081,3 +5081,10 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 - **最新续作定位（Mistral早期正式接入）**：2026-10-27，Goal active，父33cc53f7。早期家族、7B带读、Mixtral带读、抽屉标签实验四正式页与两交互局部验收。413正文+7导航，41节24答案6公式；复用已读两报告22页、3030行采用文本和Lab160包，新增论文/Datawhale信用0。
 - **实际检查与保全**：491测试、生产构建、512窗口/76路由跨语言、32页面及16交互布局、120文字对比度、4搜索/收藏/进度、7互链2锚点、复制和真实下载通过。23成员CPU包五份SHA一致，旧122来源与67176 Lab索引保全，三课程仅追加。完整神经训练/GPU仍设计；0模型/训练/GPU/安装/代理/云费/新试听。
 - **直接下一步**：按mistral-early-formal-v1/adoption-next.md继续7B后续/8x22B及NeMo、Ministral3必要原文与采用配置，再续现代分支；全书17方向、Datawhale与公开终验继续。 当前批浏览器无运行错误，旧hydration原因及大chunk性能门继续；早期专题不等于整个家族完成，私有push不等于首版验收。详reading/mistral-early-formal-v1.md与mistral-early-formal-acceptance-v1.json。
+
+
+## 2026-10-28：Mistral后续原文与有限算术核读
+
+- **最新续作定位（Mistral后续原文）**：2026-10-28，Goal active，父8951e45f。Ministral3 v1十四页全文、7原页覆盖6图5表2算法；四博客/三目录460行、17网页原图；八HF仓库29映射文本2120行，去重23份2034行，六别名不重计。共76条记录，新论文信用1、Datawhale0。
+- **实际检查与保全**：13组有限检查通过，452数字格、14表内比较、366080布尔注意力单元与参数/KV账；3次手写SwiGLU公式，不是模型训练。保留NeMo头宽/FFN、Ministral2410两配置长度、博客/卡片四格与报告概括反例。101新来源、旧122源、早期35正式文件含Lab160的22份、空间35/字体41及现catalog、420MD/67176Lab索引保全；413正文+7导航不变。0完整模型/训练/GPU/安装/代理/云费/新试听/构建。
+- **直接下一步**：按mistral-successors-primary-v1/adoption-next.md固定并核读Ministral3九变体采用配置及必要实现，解决头宽/变体长度/视觉与缩放字段，再接后续家族、论文和原创实验；其余分支与整书继续。 当前仅原文与有限算术验收，现代采用代码/正式接入待办；旧hydration/大chunk性能及最终公开门继续。详reading/mistral-successors-primary-v1.md与mistral-successors-primary-acceptance-v1.json。
