@@ -1,0 +1,871 @@
+# 首版剩余范围：按批准规格核当前入口
+
+> **最新续作定位（Mistral通用后台路径）**：2026-10-29，Goal active，父041516f5。16源码3794行全读、9源码3625行局部读，含上批6待读快照；common v1.13.0固定df71fdd0，vLLM v0.32.0沿用5df63a72。原生词表只核配置/三个标记，130072普通词条未读；新论文/Datawhale信用0。
+
+> **实际检查与保全**：8机制+4协议组通过；成功版1次小patch merge根前向，计首轮日志字段冲突失败累计2次。Medium图像10/12/13来源、EAGLE架构/共享IO/长度路径已核；Small4固定HF/native score比2.205828保留为范围限制，不称预训练输出不等价。旧608源+新24累计632校验，旧423MD/67198Lab索引及正式锁保全，416正文+7导航不变。
+
+> **直接下一步**：按mistral-general-backends-v1/adoption-next.md实现Lab162修订单完整CPU自足包与独立核验，再接通用Mistral家族/原文带读/实验正式页；续Magistral及整书剩余范围。 本批0完整框架服务/模型/完整tokenizer/训练/GPU/安装/代理/云费/新试听/构建；私有push不等于首版验收，旧hydration/大chunk性能门继续。详reading/mistral-general-backends-v1.md与mistral-general-backends-acceptance-v1.json。
+
+
+> **最新续作定位（Mistral通用采用第一阶段）**：2026-10-29，Goal active，父6223ef00。18模型卡固定；56文本4871行全读（含7源码2111行），18映射7499行另读2559变化，3内嵌模板完整读、23token配置局部读；12卡片原图实看。4旧processor/15当前别名去重，新论文/Datawhale信用0。
+
+> **实际检查与保全**：10组CPU/9小模块根前向/11成功模板渲染通过；修订单完整A/B/C/D设计与256世界1024微案例核查完成，完整Lab162及训练入口待做。旧445源+新163源累计608校验，423MD/67198Lab索引与正式锁保全，416正文+7导航不变；0完整模型/训练/GPU/依赖安装/代理/云费/新试听/构建。
+
+> **未完成与直接下一步**：6份vLLM已下载未读完，Medium图像原生-1分隔符与EAGLE融合待核；Large2407配置401后尊重门禁，Large4集合空，不作权重已发布证明。按mistral-general-adopted-v1/adoption-next.md核vLLM必要实现、Medium原生图像序列化与EAGLE，再落地Lab162修订单CPU包并接正式家族/带读/实验；继续Magistral及全书剩余范围。 私有备份不等于首版验收；旧hydration/大chunk性能门继续。详reading/mistral-general-adopted-v1-phase1.md与mistral-general-adopted-phase1-acceptance-v1.json。
+
+
+> **最新续作定位（Mistral通用分支原文）**：2026-10-29封存，快照2026-10-28，Goal active，父acecbe9f。26份可见文本2301行全读、更新日志185行局部读，旧联合博客123行字节映射；58原图实看/62位置/4同URL别名，90逐项记录、16版本矩阵。不是90篇报告；四动态演示未看，未展开面板与链接源码不算已读。
+
+> **实际检查与保全**：12有限组/127打印数值核算通过，保留Small4激活参数、日期/接口状态、空缺图表和宣传概括边界；142新快照与旧303源校验，累计445。423MD、67198Lab索引、现代35正式文件及旧研究/专题锁保全；416正文+7导航不变。本批0模型/训练/GPU/安装/新代理/云费/试听/构建，新报告/Datawhale/采用源码信用0。
+
+> **直接下一步**：按mistral-general-primary-v1/adoption-next.md固定Small/Medium/Large采用卡片、配置、协议、许可和必要实现，核参数/路由/视觉与推理档位，再制正式内容并续Magistral及其他分支和整书。 上游快照不提交，私有备份不等于首版验收；旧hydration原因、大chunk性能门与完整公开验收继续。详reading/mistral-general-primary-v1.md与mistral-general-primary-acceptance-v1.json。
+
+
+> **最新续作定位（Ministral3正式接入）**：2026-10-28，Goal active，父7ddfaa3f。现代小模型家族、Ministral3带读、两区门店实验三正式页与两交互、两张局部滚动数值表验收。416正文+7导航，37节18答案6公式；三旧页仅追加，原420目录对象保全。沿用已读资料与Lab161，新通读信用0。
+
+> **实际检查与保全**：最终495测试与build-v3通过（917.63秒），32页面/16交互/16数值表布局、104对比度、5搜索、6互链2锚点、四页收藏/进度及复制/真实下载通过。最终78截图实际看12，初版60看10，修正与中间构建状态均留证。23成员ZIP五份字节一致；303来源与67198 Lab索引保全。完整神经训练仍设计，0完整模型/训练/GPU/安装/新代理/云费/新试听。
+
+> **直接下一步**：按ministral3-formal-v1/adoption-next.md继续Small/Medium/Large与Magistral的一手原文和采用实现，再续其他分支、17方向、Datawhale和全书终验。 本批浏览器与预览已关闭；旧hydration原因及大chunk性能门未关闭，私有push不等于首版验收。详reading/ministral3-formal-v1.md与ministral3-formal-acceptance-v1.json。
+
+
+> **最新续作定位（两区门店CPU包）**：2026-10-28，Goal active，父dc30e9a7。Lab161自足A包落地：2816世界/5632问题，2822尝试拒6重复，22528条规则输出和260统计行独立核对。14源/说明+8参考产物；原报告/采用源码沿用已有阅读，新论文/Datawhale信用0。
+
+> **实际检查与保全**：11有限机制、9行为测试、28错误拒绝通过；23成员ZIP隔离解压/新运行/核验，8产物含manifest逐字节一致。B/C/D完整设计原文保留，训练入口未实现。旧303源/47研究锁、早期35含Lab160的22份、空间35/字体41及catalog、420MD/67176旧Lab索引保全；新增22Lab文件，413正文+7导航不变。0完整模型/训练/GPU/安装/代理/云费/新试听/构建。
+
+> **直接下一步**：按shop-count-cpu-v1/adoption-next.md接现代小模型家族、Ministral3带读、两区门店实验三正式页与聚焦交互，补早期后续版本及真实ZIP下载验收，再续其他分支与整书。 本批尚未接正式网页或网站下载，旧hydration/性能与最终公开门继续。详reading/shop-count-cpu-v1.md与shop-count-cpu-acceptance-v1.json。
+
+
+> **最新续作定位（Ministral3采用实现）**：2026-10-28，Goal active，父574bb586。九变体固定卡片/配置/模板完整覆盖；20不同文本2644行直接读，7映射文件2912行中另读337行，29别名继承原范围。Transformers v5.21固定dded62b5，10源码/许可2392行全读、3通用文件915行局部读；80条记录，新论文/Datawhale信用0。
+
+> **实际检查与保全**：13组CPU通过，28采用定义，14小神经块根前向、1轴向RoPE、12模板渲染；未加载完整框架/模型/权重。参数/YaRN/图像分隔符及位置温度核对，保留Reasoning128K/256K、外层tied默认与原生字段边界。两区门店计数完整A/B/C/D设计、60构造对/资源账核验；计划2816世界/5632样本，完整数据与训练入口待实现。80新源、旧223源/38研究锁、早期35含Lab160的22份、空间35/字体41及catalog、420MD/67176Lab索引保全；413正文+7导航不变。
+
+> **直接下一步**：按ministral3-adopted-v1/teaching-design.md先实现两区门店计数自足CPU包、独立验证与隔离重跑，再接现代小模型家族、Ministral3带读和实验页；其余分支与整书继续。 本批0训练/GPU/安装/新代理/云费/新试听/构建；旧hydration/性能及完整公开验收继续。详reading/ministral3-adopted-v1.md与ministral3-adopted-acceptance-v1.json。
+
+
+> **最新续作定位（Mistral后续原文）**：2026-10-28，Goal active，父8951e45f。Ministral3 v1十四页全文、7原页覆盖6图5表2算法；四博客/三目录460行、17网页原图；八HF仓库29映射文本2120行，去重23份2034行，六别名不重计。共76条记录，新论文信用1、Datawhale0。
+
+> **实际检查与保全**：13组有限检查通过，452数字格、14表内比较、366080布尔注意力单元与参数/KV账；3次手写SwiGLU公式，不是模型训练。保留NeMo头宽/FFN、Ministral2410两配置长度、博客/卡片四格与报告概括反例。101新来源、旧122源、早期35正式文件含Lab160的22份、空间35/字体41及现catalog、420MD/67176Lab索引保全；413正文+7导航不变。0完整模型/训练/GPU/安装/代理/云费/新试听/构建。
+
+> **直接下一步**：按mistral-successors-primary-v1/adoption-next.md固定并核读Ministral3九变体采用配置及必要实现，解决头宽/变体长度/视觉与缩放字段，再接后续家族、论文和原创实验；其余分支与整书继续。 当前仅原文与有限算术验收，现代采用代码/正式接入待办；旧hydration/大chunk性能及最终公开门继续。详reading/mistral-successors-primary-v1.md与mistral-successors-primary-acceptance-v1.json。
+
+
+> **最新续作定位（Mistral早期正式接入）**：2026-10-27，Goal active，父33cc53f7。早期家族、7B带读、Mixtral带读、抽屉标签实验四正式页与两交互局部验收。413正文+7导航，41节24答案6公式；复用已读两报告22页、3030行采用文本和Lab160包，新增论文/Datawhale信用0。
+
+> **实际检查与保全**：491测试、生产构建、512窗口/76路由跨语言、32页面及16交互布局、120文字对比度、4搜索/收藏/进度、7互链2锚点、复制和真实下载通过。23成员CPU包五份SHA一致，旧122来源与67176 Lab索引保全，三课程仅追加。完整神经训练/GPU仍设计；0模型/训练/GPU/安装/代理/云费/新试听。
+
+> **直接下一步**：按mistral-early-formal-v1/adoption-next.md继续7B后续/8x22B及NeMo、Ministral3必要原文与采用配置，再续现代分支；全书17方向、Datawhale与公开终验继续。 当前批浏览器无运行错误，旧hydration原因及大chunk性能门继续；早期专题不等于整个家族完成，私有push不等于首版验收。详reading/mistral-early-formal-v1.md与mistral-early-formal-acceptance-v1.json。
+
+
+> **最新续作定位（抽屉标签CPU包）**：2026-10-27，Goal active，父3a59e4d7。Lab160数据与独立标准库A包已落地：2112世界/4224样本，16896条规则输出、52组统计独立核对。14源/文档+8参考产物；两报告和早期源码沿用已有阅读，新增论文/Datawhale信用0。
+
+> **实际检查与保全**：10组有限机制、7行为测试、25错误拒绝通过；23成员ZIP隔离解压/新生成/核验，8产物含manifest逐字节一致。原B/C/D完整设计全文保留并加实施状态，新增神经训练入口仍未实现。旧78+44来源、两批研究锁、36空间/41字体文件、416MD/67154旧Lab索引保全；409正文+7导航不变。0模型/训练/GPU/安装/代理/云费/新试听/新构建。
+
+> **直接下一步**：按label-window-cpu-v1/adoption-next.md接早期Mistral家族、7B/Mixtral带读、抽屉标签实验页及两交互，完成网站与真实下载验收，再续Ministral3等现代分支。 本批尚未接正式网页或网站下载，不把隔离重跑当浏览器验收；旧hydration/性能、其余家族/17方向/Datawhale及公开首版验收继续。详reading/label-window-cpu-v1.md与label-window-cpu-acceptance-v1.json。
+
+
+> **最新续作定位（Mistral早期实现）**：2026-10-27，Goal active，父1c20bac5。固定7B发布日85448190与Mixtral初始支持eb3d6c27；22文件映射去重为18份/2800行，加HF六文本230行，共24份3030行全读，8原图实际看、38记录。四内容别名不重复计读，两报告22页沿用，新增论文/Datawhale信用0。
+
+> **实际检查与保全**：18组CPU核查通过，10源文件36 AST定义，8小块根前向；3捕获层/1零后端spy/受控生成另外记账，无完整模型/xformers/GPU/训练。meta参数46702792704及激活约定12879925248；抽屉标签A/B/C/D完整设计及384构造对/资源与分母核查完成，完整数据与训练入口未实现。44来源、旧78源/42研究文件、36空间/41字体文件及416MD/67154Lab索引保全；409正文+7导航不变。
+
+> **直接下一步**：按mistral-early-code-v1/adoption-next.md制作早期家族与两报告三正式页、聚焦交互及自足CPU伴随包，接抽屉标签完整实验设计；再继续Ministral3等现代分支。 保留历史mask、无cache、签名、长度预算与依赖边界，不把替身或设计当完整验证。其余家族、17方向、Datawhale、hydration/性能与最终公开验收继续；私有push不等于首版验收。详reading/mistral-early-code-v1.md与mistral-early-code-acceptance-v1.json。
+
+
+> **最新续作定位（Mistral早期原文与家族入口）**：2026-10-27，Goal active，父d77704ae。Seed系统既有采用已对账，未读线索如实保留；转Mistral/Ministral，7B v1与Mixtral v1两报告22页全文/附录已读，实际看15原页，覆盖16图10表。两历史博客147行、三目录948行只按文字/发现记账，README仅1–32行；28观察、10分支队列，Datawhale新增0。
+
+> **实际检查与保全**：17组有限核查及217选定数值通过，含714窗口档、155cache前缀、100分块对照和3136路由对。保留窗口下界、NQ反例、BOLD与统计分母差异；早期仓库入口现为归档mistral-inference，历史实现未固定。78源/派生记录、旧238源、36空间正式/41字体文件及416MD/67154Lab索引保全。0模型/训练/GPU/云费/代理/新构建，409正文+7导航不变。
+
+> **直接下一步**：按mistral-intake-v1/adoption-next.md固定早期参考实现与模型配置，核滑窗/cache/路由后制作历史专题和实验设计；继续Ministral3及其余关键分支。 其余家族、17方向、Datawhale、旧hydration/性能与公开终验继续；本批未正式整合，私有push不等于首版验收。详reading/mistral-intake-v1.md与mistral-intake-acceptance-v1.json。
+
+
+> **最新续作定位（Seed空间正式接入）**：2026-10-27，Goal active，父b360a956。空间家族、Seed3D1.0、Seed3D2.0、Depth Anything 3四正式页、两个交互、独立CPU包及Lab154/155完整增量设计局部验收。409正文+7导航，46节24答案10公式；复用三报告74页与9255行去重源码，新增论文/Datawhale信用0。
+
+> **实际检查与保全**：483测试、最终build-v2、32最终明暗/四宽度/22px布局、82对比度、4搜索/收藏/进度、9跨链和2锚点、复制与实际下载通过。18组有限核查、498所选数值、147跨语言算术、13篡改拒绝、17成员ZIP隔离重跑；199+39来源及6381旧Lab索引保全，43根文件精确、2README只追加。跨页锚点以页面内直接导入修复，重叠浏览器失败轮排除。新训练入口仍设计，0模型/训练/GPU/云费/代理。
+
+> **直接下一步**：按seed-spatial-formal-v1/adoption-next.md先核Seed系统分支既有阅读与采用需要，再接Mistral/Ministral等尚缺家族；继续17方向、Datawhale逐篇阅读及整书终验。 当前批无页面运行错误，旧hydration原因与大chunk性能门继续；私有push不是完整首版验收。详reading/seed-spatial-formal-v1.md与seed-spatial-formal-acceptance-v1.json。
+
+
+> **最新续作定位（Seed空间采用源码）**：2026-10-27，Goal active，父cdd6763f。固定DA3的3d835ec1提交，29全文文件+5部分文件实际读9283行；metric/mono配置别名去重后33份内容/9255行，34观察。复用三报告74页，新增论文/Datawhale信用0。详reading/seed-spatial-code-v1.md与seed-spatial-code-acceptance-v1.json。
+
+> **实际检查与保全**：11组CPU检查通过，13源文件56定义在限定AST环境核查，含2次随机微型DualDPT头前向。记录偏心主点QL差异、AUC整度分箱、NaN掩码反例和输出shape；未加载权重/主干/训练/GPU/真实数据集。39源/连接器记录校验，旧199源与60原核查、41字体/40声音正式文件及412MD/6381Lab索引保全，0安装/云费/代理/试听/预览。
+
+> **直接下一步**：按seed-spatial-code-v1/adoption-next.md制作Seed空间家族、两代Seed3D与DA3四正式页、两个聚焦交互及独立CPU包，闭合Lab154/155增量设计；已读原文与采用源码不重复计信用。 405正文+7导航不变。本批仅采用核查，不代表当前检查点或全包验收；其余家族/17方向/Datawhale、旧hydration/性能与公开终验继续，私有备份，未complete。
+
+
+> **最新续作定位（Seed空间原文）**：2026-10-27，Goal active，父2b2fede6。Seed3D1.0 v1、2.0 v1及DA3 v1三报告74页全文/附录已读，实际看44原页，覆盖36编号图14编号表所在页。3博客280行，DA3项目页及固定仓库README/LICENSE另记；49条观察，Datawhale新增0。详reading/seed-spatial-primary-v1.md与seed-spatial-primary-acceptance-v1.json。
+
+> **实际核查与保全**：14组标准库有限核查、498所选数值通过；DA3逐项相对改善复算44.3/25.1，家族18/20与Giant17/20分开，摘要/坐标/表格差异保留未知。199源及派生文件有校验值，镜像不重复计信用；两Lab README四处旧集成状态纠正，6379其他Lab索引记录、412MD、41字体正式文件及40声音正式文件保全。0模型/训练/GPU/云费/上游代码执行/代理/试听/动态观看/安装/构建/预览。
+
+> **直接下一步**：按seed-spatial-primary-v1/adoption-next.md核读固定DA3坐标/尺度/评估及输入输出源码，再制作空间家族、两代Seed3D和DA3四正式页、聚焦交互及Lab154/155增量设计；三报告不重复记阅读信用。 405正文+7导航不变，正式整合未完成。其余家族/17方向/Datawhale、旧hydration原因/大chunk性能与公开终验继续；私有push不是首版验收。
+
+
+> **最新续作定位（全站表格字号）**：2026-10-27，Goal active，父49ffe5cd。39个字体样式文件、70条既有固定字号改为随正文缩放；共享单元格、说明块、表内控件和small继承补齐。模板/脚本及非字号CSS语义不变，405正文+7导航保持。详reading/table-reader-font-v1.md与table-reader-font-acceptance-v1.json。
+
+> **实际检查与保全**：412生产路由×两屏宽×三字号共2472档，当前DOM的1637表/29300格缩放与边界通过；16代表页384组合，7横滚容器鼠标/键盘通过。69PNG实际看21；475测试与构建通过，控制台无错误/告警，专属预览均关闭。412MD/67138Lab索引及40旧声音正式文件保持；新增阅读/模型/GPU/试听/代理0。失败脚本、误定位及修正均保留。
+
+> **直接下一步**：按table-reader-font-v1/adoption-next.md接Seed3D/DepthAnything3必要原文和Lab154/155既有工作，再续其余家族/17方向/Datawhale与整书终验。本批只关闭当前DOM表格字号门；未穷尽交互分支，旧hydration原因及大chunk性能门仍开放，私有push不是完整首版验收。
+
+
+> **最新续作定位（Seed声音正式接入）**：2026-10-27，Goal active，父29df40cd。语音家族、TTS、ASR、CLASI、LiveInterpret2、全双工、场景声音7正式页，3交互、独立CPU包及四音频Lab完整增量设计局部验收。405正文+7导航，68节42答案5公式；复用4报告83页、4博客413行和8静态图，新增论文/Datawhale/动态媒体/试听信用0。
+
+> **实际检查与保全**：475测试、最终build-v3、56最终明暗/四宽度/22px布局（累计80）、新交互表格单元格19.8px、42答案、7搜索/收藏/进度恢复、3锚点、52对比度、复制与实际下载。14有限组242个所选数值，13篡改拒绝、16成员ZIP隔离重跑；230来源/46原核查、33旧正式与9764旧Lab索引记录保全，120根文件精确、4README只追加。新B/C/D入口未实现，0模型/训练/GPU/云费/代理。容器及表格字号两次修正、B2设计原件均保留。
+
+> **直接下一步**：按seed-audio-formal-v1/adoption-next.md先审全站表格字号继承（VitePress默认单元格14px已定位），再接Seed3D/DepthAnything3必要原文；继续其余家族/17方向/Datawhale及整书终验。 当前批无页面运行错误，旧hydration与大chunk性能门继续；私有push不是完整首版验收。详reading/seed-audio-formal-v1.md与seed-audio-formal-acceptance-v1.json。
+
+
+> **最新续作定位（Seed语音原文）**：2026-10-27，Goal active，父5100f28a。Seed-TTS v1、Seed-ASR v2、CLASI v2、LiveInterpret2 v3四报告83页（27图40表）全文及附录已读；4官方博客413行、8静态图，实际看52原页。55条阅读观察，Datawhale新增0。详reading/seed-audio-primary-v1.md与seed-audio-primary-acceptance-v1.json。
+
+> **实际核查与保全**：14组有限核查最终v4通过，171个PDF选定数值、71个图表数值及公式/分母/奖励反例；7处页码与基线名修复、舍入边界失败日志保留。230来源/派生摘要；旧192视频来源与38正式文件保全。原文图表/百分比/SVIP边界疑点保持未知；产品JS壳不计通读。0模型/训练/GPU/云费/代理/试听/动态视频/新依赖/构建/预览。
+
+> **直接下一步**：按seed-audio-primary-v1/adoption-next.md制作语音家族/四报告/全双工/场景音频7正式页、3聚焦交互及独立CPU附件，闭合既有音频实验增量设计；之后Seed3D等必要分支。 398正文+7导航不变，本批未改docs/labs。其余家族/17方向/Datawhale、旧hydration/性能门与公开终验继续；私有push不是首版验收，未complete。
+
+
+> **最新续作定位（Seed视频正式接入）**：2026-10-27，Goal active，父c54e44af。四正式页（Seed视频、Seedance1.0、联合音画、评价）、三交互、独立CPU伴随包及Lab152/153完整B/C/D增量设计完成局部验收。398正文+7导航，45节24答案5公式；复用三报告63页及两摘要12页，新增论文/Datawhale/动态视频/试听信用均0。
+
+> **实际检查**：467测试、32明暗/四宽度/22px布局、24答案、4搜索/收藏/进度恢复、3锚点、53对比度；11组有限核查、13篡改拒绝、隔离解压重跑和实际下载一致。192源/派生摘要、35旧正式文件及旧Lab28,975索引记录保全；72根文件精确、两README只追加。新B/C/D入口未实现，0模型/训练/GPU/云费/代理。原表0.56、20/22口径等保持来源问题。
+
+> **下一步**：按seed-video-formal-v1/adoption-next.md接Seed实时语音/LiveInterpret/Seed Audio/SeedRealtime及Seed3D必要分支；本批前端无运行错误，但旧hydration和大chunk性能门仍未闭合。其余家族/17方向/Datawhale与最终公开验收继续；私有push不是全书完成。详reading/seed-video-formal-v1.md和seed-video-formal-acceptance-v1.json。
+
+
+> **最新续作定位（Seedance原文与评价核查）**：2026-10-27，Goal active，父e7c09e5a。1.0 v2/1.5Pro v3/2.0 v1三报告63页、26图28表及附录全部已读；另2.0/2.5数据摘要各6页、六官方网页文字363行。实际看54原页，46条范围与观察，Datawhale新增0。详reading/seed-video-primary-v1.md与seed-video-primary-acceptance-v1.json。
+
+> **实际核查与边界**：11组有限核查通过：2008原表数值、163独立手工校验值、80支持标记与10数据区间边界；VAE首帧、时空/条件mask、时间身份错配、门槛联合界与分阶段耗时反例。最终表格tables-extracted-v3；原文0.56量表异常、20可见行/22项口径等保持未解，不擅自修正。192来源/派生摘要；旧1004源与38正式文件保全。0模型/训练/GPU/云费/代理/试听/动态观看/新依赖/预览。
+
+> **直接下一步**：按seed-video-primary-v1/adoption-next.md制作Seed视频4正式页、3聚焦交互及独立CPU附件，闭合Lab152/153完整增量设计；已读不重计。394正文+7导航不变，本批未改docs/labs。其余Seed/家族17方向/Datawhale、旧hydration/性能门与公开终验继续；持续私有备份，未complete。
+
+
+> **最新续作定位（Seed图像正式接入）**：2026-10-27，Goal active，父1a8489b3。五正式页（Seed图像总览、Seedream、SeedEdit、RewardDance、Hyper-BAGEL）、两原创交互、独立CPU附件及Lab151/113的B/C/D完整增量设计已局部验收。394正文+7导航，新增51节30答案；复用既有7报告130页及5Pro披露7页，新增论文/Datawhale/媒体阅读信用为0。详reading/seed-image-formal-v1.md和seed-image-formal-acceptance-v1.json。
+
+> **实际核验与边界**：460测试通过、生产构建通过；20有限组199公开数值、13篡改拒绝、ZIP隔离重跑与网站/浏览器/HTTP下载一致。40布局、34对比度、5搜索/收藏/书签、3锚点、代码复制通过；52截图实际看10。1004来源摘要、5710旧Lab原样/2README仅追加、20旧正式文件保全。新模型/训练/GPU/云费/代理/试听均0；B/C/D新入口尚未实现或执行。专属预览及浏览器已关闭。
+
+> **直接下一步**：按seed-image-formal-v1/adoption-next.md进入Seedance关键报告固定与逐页阅读，动态媒体另记真实观看/听核；不重复本批或旧阅读。全书既有hydration/性能门、其余Seed/全部家族17方向/Datawhale及公开终验仍继续。仓库保持私有，尚未complete。
+
+
+> **最新续作定位（Seed图像支撑报告）**：2026-10-27，Goal active，父2d4b7e50。Seedream2 v1/RewardDance v1/Hyper-BAGEL v1三报告67页全文、43图14表已读，实际看44原页；另项目页44行仅文字。新增44条具体观察、0 Datawhale信用。与上批合计7报告130页，5Pro披露另7页。详reading/seed-image-support-v1.md与seed-image-support-acceptance-v1.json。
+
+> **实际核查与保全**：10组原创标准库检查最终finite-checks-v2通过，94公开数值转录与范围/差值、概率归一、冻结裁判梯度、GSB、方差、KL+CE、元查询、ODE及缓存边界反例；0模型/训练/上游代码/GPU/云费/新代理/试听/预览。新153来源/派生摘要，旧851源/26正式/105旧数学Lab/252旧Lab113/5旧核查证据保持；README由当前正式锁保护。PDF非法UTF8原始字节保留，受影响原页已核。
+
+> **直接下一步**：按seed-image-support-v1/adoption-next.md进入5正式页、2原创交互与独立CPU附件；本批已有采用证据，不再把全部参考文献扩成前置阅读。Lab151/113增量合同仍须闭合，模型未公开loss/shape保留未知。389正文+7导航不变；旧hydration/性能门、其余Seed分支/全部家族17方向/Datawhale及公开终验继续，私有备份，未complete。
+
+
+> **最新续作定位（Seed图像四核心报告）**：2026-10-27，Goal active，父7d8ad623。SeedEdit2024v1/Seedream3v3/SeedEdit3v2/Seedream4v3（含4.5节）4篇63页全文已读；5.0 Pro数据披露另7页，实际看48原页。8官方正文页仅文字、2索引与1旧tech壳范围另记；61观察、0新增Datawhale信用。正式389正文+7导航不变。详reading/seed-image-primary-v1.md与seed-image-primary-acceptance-v1.json。
+
+> **实际检查**：10组原创标准库有限核查，105公开数值单元与分母/挑优、文字距离、mask梯度、flow/奖励符号、方程等反例通过。新215源/派生摘要；旧636源、26正式文件、105旧数学Lab及252旧Lab113文件保持，README/新附件由当前锁保护。原始资料不提交，0模型/训练/上游代码/GPU/权重/安装/云费/新代理/试听/预览。
+
+> **直接下一与边界**：按seed-image-primary-v1/adoption-next.md补Seedream2历史、RewardDance及Hyper-BAGEL采用机制，再接专题/带读与Lab151/113增量合同。四报告和数据披露不可重复计信用；5.0架构/配方未知，网页展示媒体未看。1.8/1.4秒等原文差异保留，B/C/D候选尚未闭合完整执行方案；上批hydration与大chunk门仍在。其余Seed/家族17方向/Datawhale及公开终验继续，私有备份，未complete。
+
+
+> **最新续作定位（Seed视觉三正式页与原创附件）**：2026-10-27，Goal active，父98b4ce5d。models/seed-vision、papers/seed-vl与bagel已集成，32节18答案、两交互、Lab113独立包。正式389正文+7导航（180课程/57模型/81原文/70实验/1资源）。新增论文/Datawhale信用0，继承已读两报告114页及13采用文件。详reading/seed-vision-formal-v1.md与seed-vision-formal-acceptance-v1.json。
+
+> **实际检查**：453测试、5严格公式/10本地链接；Python648预算、4掩码784格、48时间表1908点，浏览器48预算/全部掩码与时间表一致。24明暗/屏宽22px布局、18答案、3搜索/收藏/进度、复制下载与4锚点通过；85截图实际看17。最终12成员包42818B，bac05aa7…eeee5，四份文件与HTTP同SHA且独立解压运行通过；设计澄清同种子内配对，结果同字节。636源记录/105旧数学Lab/252旧Lab113文件保持，README仅追加。
+
+> **未关闭与下一步**：一次hydration不一致警告原因未知；7路由、完整reader、9次追加加载及新浏览器3页未复现，不能写已修复；与既有大chunk一起留全书发布门。三次构建通过，最终ZIP仅静态刷新再下载核验。按seed-vision-formal-v1/adoption-next.md接Seedream/SeedEdit，其余Seed/家族17方向/Datawhale继续；两次seedvision与4225预览已关。0模型训练/GPU/权重/安装/云费/新代理/试听，持续私有备份，未公开/complete。
+
+
+> **最新续作定位（Seed视觉采用源码已核）**：2026-10-27，Goal active，父30e9713f。BAGEL固定2026-05-04提交13文件已全读：12普通文件5228行、Notebook35cell/268行，无保存输出；26观察，论文/Datawhale新增0信用（继承两报告114页）。采用机制来源已够，直接接正式家族专题/两篇带读与原创附件，详reading/seed-vision-code-v1.md、seed-vision-code-acceptance-v1.json。正式386正文+7导航保持。
+
+> **实际检查**：9组CPU核查、18个原AST定义执行；324掩码配置与builder/packer、49次积分、shift1/3的30/41次CFG、7引导组合及文本预算通过。首轮round半偶舍入的本项目错误预期已改并保留日志。神经模型forward/训练/optimizer/GPU/分布式/上游checkpoint均0；不能写0上游代码执行。273旧视觉源、349数学源、14正式文件、105个Lab63/64文件及Lab113 README摘要保持。
+
+> **直接下一与边界**：按seed-vision-code-v1/adoption-next.md正式写作，复用1617/Lab113而不重做旧实验。报告2025与代码2026版本分开；config覆盖、图像双resize、CFG/恢复限制已核，SigLIP初始化来源仍未知。根Apache与modeling_utils文件CC BY-NC声明分别记录，上游源码不入发布包。0权重/安装/云费/新代理/试听/预览；其余Seed/家族17方向/Datawhale和全书性能/公开终验继续，私有备份，未complete。
+
+
+> **最新续作定位（Seed视觉两报告读齐）**：2026-10-26，Goal active，父ae74154e。本批补SeedVL33–66及BAGEL37页共71页；两报告累计114页全文、63原页（本批43）。90观察、2篇报告全文完成、9份文字/JSON全文与1重复许可映射；0Datawhale新增。正式386正文+7导航、docs/labs保持。详reading/seed-vision-reports-v1.md与seed-vision-reports-acceptance-v1.json。
+
+> **实际检查**：13组原创CPU有限核查与2原创图查看通过；质数题唯一775×33=25575。数方块按手工转录两算法均17，分项6/6/3/2不同于模型10/4/2/1，保留与失败图注的差异；首次错误断言及修复日志保留。BAGEL两14槽mask按图392格一致，未冒充生产实现。273视觉源/派生、349旧数学源、14正式文件、105个Lab63/64文件及Lab113 README摘要保持。
+
+> **直接下一与边界**：按seed-vision-reports-v1/adoption-next.md接固定BAGEL采用源码/Notebook、配置覆盖与评分范围，再做专题/带读并复用1617/Lab113；不能再按旧缺页重复计信用。微小收据字段/静态分镜等阅读边界保留，0上游代码运行/模型/训练/权重/安装/GPU/云费/新代理/试听/预览。其余Seed/家族17方向/Datawhale和全书性能/公开终验继续，私有备份，未complete。
+
+
+> **最新续作定位（Seed视觉来源部分阅读）**：2026-10-26，Goal active，父31e5de1b。Seed1.5-VL v1已读1–32及67–77共43页，实际看20原页；33–66未读。BAGEL v3固定37页与Git/HF身份，正文0页。57观察、0全文论文/0Datawhale新增信用。正式386正文+7导航不变。详reading/seed-vision-primary-v1.md与seed-vision-primary-acceptance-v1.json。
+
+> **实际检查**：12组原创有限复算通过，历史60行按两模式择优含并列得38、严格领先37；五项内部加权总分吻合舍入。273源/派生摘要固定，旧349源/14正式文件/105Lab文件保持。Lab113 README仅修一段旧集成状态，其他字节不动；正文/表格差异已留记录，未冒充模型实测。
+
+> **直接下一与边界**：先接SeedVL33–66含定性失败图，再BAGEL全文/固定文档与采用代码；两报告未全文完成，114页渲染不是通读。按seed-vision-primary-v1/adoption-next.md继续，复用1617/Lab113既有范围。0模型/训练/权重/安装/GPU/云费/新代理/试听/预览；其余Seed/家族17方向/Datawhale和全书性能/公开终验保持，继续私有备份，未complete。
+
+
+> **最新续作定位（Seed形式数学三正式页）**：2026-10-26，Goal active，父5aa95f35。models/seed-formal-math与papers/seed-prover、seed-prover-15、两原创交互及Lab63独立包下载完成本地局部验收。正式386正文+7导航（180课程/56模型/79原文/70实验/1资源），不新增阅读信用。详reading/seed-prover-formal-v1.md与seed-prover-formal-acceptance-v1.json。
+
+> **实际检查**：448测试、5严格公式/13本地链接；7证据26状态、48预算412前缀与Python参照及浏览器一致。24明暗/屏宽22px布局、18答案、3搜索/收藏/进度、复制下载与4真实锚点跳转通过；97截图实际看26。假值标签、字号与异步组件锚点已修，3次构建/失败证据保留；37成员包533350B与HTTP/浏览器同SHA，105旧Lab文件/349源摘要保持。
+
+> **直接下一与边界**：按seed-prover-formal-v1/adoption-next.md进入Seed1.5-VL/BAGEL；1617有界对账已做，BAGEL仍摘要/入口范围，不重做整章。其余Seed/家族17方向/Datawhale与全书终验继续。大chunk留性能门，proofformal浏览器与4224预览已关；0Lean/模型/训练/权重/安装/GPU/云费/新代理/试听。持续私有备份，未公开/complete。
+
+
+> **最新续作定位（Seed形式数学三候选与独立实验）**：2026-10-26，Goal active，父10d52aad。模型路线与1.0/1.5两带读候选共34节18答案、5公式9本地互链；Lab63/proof-search-v1已实现有限证明/反模型/缓存/根预算与保存续作。正式383正文+7导航保持，无新增论文或Datawhale信用。详reading/seed-prover-companion-v1.md与seed-prover-companion-acceptance-v1.json。
+
+> **实际检查**：1024不同构世界640/128/256，2048目标×256赋值参照；默认512测试目标×4策略全核通过，4收紧预算8192结果；12测试含5376小域对照。项目外全跑及3项后故障续作各6文件同字节。正式包package-v2/proof-search-v1.zip为37成员533350字节，首包缺独立许可已被替代；459旧文件/349源摘要保持，0Lean/神经/训练。
+
+> **直接下一与边界**：按seed-prover-companion-v1/adoption-next.md做证明依赖与根预算两交互、三页正式集成/下载/站点局部验收；候选目前不计正式，异步并发/Lean/GPU训练仍为完整设计。继续其余Seed/全家族17方向/Datawhale与终验，0安装/权重/GPU/云费/新代理/试听/预览，持续私有备份，未complete。
+
+
+> **最新续作定位（Seed逐步证明历史与源码）**：2026-10-26，Goal active，父61681316。BFS v3/Delta v1/BFS-V2 v2全74页已读，46原页/21图3表3算法，104观察、3篇去重全文；两核心报告沿用上批。正式383正文+7导航保持。详reading/seed-prover-search-v1.md与seed-prover-search-acceptance-v1.json。
+
+> **实际检查**：206源/派生摘要，BFS-V2选定21文件全文+2同字节init去重、README与许可范围核对；11组原创检查通过，唯一上游执行为隔离parse_have七例，0Lean/模型/完整管线。demo7题60条计划的split/缺have/占位版本已记。旧核心143源摘要与docs/labs保持；原创三角式录错的v1失败及v2修正保留。
+
+> **直接下一与边界**：按seed-prover-search-v1/adoption-next.md做形式数学模型专题、两核心带读候选与Lab63/64独立伴随包；根预算/完整重放/缓存身份设计已补。三历史报告不再待读；其他证明/完整题库/依赖未全读，0训练/GPU/安装/云费/新代理/试听/预览。继续其余Seed/全家族17方向/Datawhale与终验公开，私有备份，未complete。
+
+
+> **最新续作定位（Seed-Prover两核心报告）**：2026-10-26，Goal active，父253561ff。1.0/1.5全12+21页已读，24原页/11图7表，另核仓库变体p9；公开验证入口与A2全490行静态核读，61条观察、2篇去重全文。正式383正文+7导航保持。详reading/seed-prover-primary-v1.md与seed-prover-primary-acceptance-v1.json。
+
+> **实际检查**：143源/派生摘要，11组原创解析/静态核查通过，84表格行交叉核对；45合并/50子题界与29共同题各19、预算/分母/奖励/依赖边界记录。固定4.22核默认值与native信任；仓库PDF删Erdos330及误形式化措辞变化保留。旧docs/labs未改、Cola293源摘要保持；0Lean编译/模型调用。
+
+> **直接下一与边界**：按seed-prover-primary-v1/adoption-next.md补BFS/Delta关键原文，再模型/两报告教学候选、Lab63/64独立伴随包和正式整合。CPU至多GPU完整设计已写，尚未实现/训练；其他10证明仅库存。PDF首次编码失败与v2修复保留。继续其余Seed/全家族17方向/Datawhale与终验公开；0安装/权重/GPU/云费/新代理/试听/预览，私有备份，未complete。
+
+
+> **最新续作定位（Cola两正式页）**：2026-10-26，Goal active，父d42fc06f。models/seed-continuous与papers/cola、两原创交互及Lab52独立包下载完成本地局部验收。正式383正文+7导航（180课程/55模型/77原文/70实验/1资源），不新增阅读信用。详reading/cola-formal-v1.md与cola-formal-acceptance-v1.json。
+
+> **实际检查**：441测试、18严格公式/6本地链接；48概率与12流程Python参照、1248闭式条件通过。16明暗22px正文布局、12答案、11浏览器流程/17逐步状态、3搜索、2收藏/进度/互链、复制与下载通过；12成员包27454字节与源包/HTTP/浏览器同SHA。旧61实验文件、另三Lab643文件及293源摘要保持。
+
+> **直接下一与边界**：按cola-formal-v1/adoption-next.md先对账Seed-Prover/形式数学既有材料，再固定关键报告与证明/预算协议真实阅读；其余Seed/全家族17方向/Datawhale及全书终验继续。大chunk留性能门；colaformal浏览器与4223预览已关，0新模型/权重/安装/GPU/代理/试听/云费。私有备份，未公开/complete。
+
+
+> **最新续作定位（Cola两候选与独立包）**：2026-10-26，Goal active，父ac6a4525。一模型/一原文完整候选16节12答案与Lab52标准库伴随包局部检查完成。正式381正文+7导航不变，不新增阅读信用。详reading/cola-companion-v1.md与cola-companion-acceptance-v1.json。
+
+> **实际检查**：7测试方法、625概率组合、1800预算/EOS/patch轨迹、125mask/20000格、19坏参数/8评分条件通过；复用11组49解析核对。18严格公式/4正文互链；12成员包项目外6产物同字节，5变体及中文CRLF输入通过，10种重算摘要后的语义篡改拒绝。旧718实验文件、388正式页及293来源保持，0神经调用。
+
+> **直接下一与边界**：按cola-companion-v1/adoption-next.md接两个交互、两正式页、独立包下载与站点局部验收；不重复原文/源码阅读、不混同解析与模型成绩。其余Seed/全家族17方向/Datawhale及最终公开验收继续。0权重/安装/GPU/新代理/听核/云费，无新预览；私有备份，未公开/complete。
+
+
+> **最新续作定位（Cola公开实现与评测）**：2026-10-26，Goal active，父5a8f19f4。固定源码24文件与HF3配置已读，39条观察；论文全文沿用上一批不重计。正式381正文+7导航不变。详reading/cola-code-v1.md与cola-code-acceptance-v1.json。
+
+> **实际检查**：293源/派生摘要；48NA/1596格、24双副本/5040格、2520flex闭包格，27固定输出流程、8模板/7采样、64+8评分fixture通过。9800参数随机VAE的6编码/4解码共20block前向核因果/缓存；0预训Cola调用。6968条公开既有输出复算26.64615%=26.65，OBQA500/Story468，其余各1000；原始快照不改。
+
+> **直接下一与边界**：按cola-code-v1/adoption-next.md制作完整候选、Lab52独立伴随包及正式整合；预算/EOS/评分/文档差异、内部配方未知保留。未跑DiT神经或FlexGPU/完整训练；einops只缓存官方小wheel，未改venv，0权重/GPU/云费/新代理/听核。旧718实验文件与五批来源保持。继续其余Seed/全家族17方向/Datawhale及最终公开验收；私有备份，未公开/complete。
+
+
+> **最新续作定位（Cola全文与理论核读）**：2026-10-26，Goal active，父aef01f14。99页文本、52原页/31图10表、6局部图及仓库中英README/许可/包配置已读，113条观察，新增1篇去重全文。正式381正文+7导航不变。详reading/cola-primary-v1.md与cola-primary-acceptance-v1.json。
+
+> **实际检查**：215源/派生摘要，11组原创解析检查/49数值核对通过；覆盖CNF符号、ELBO/条件估计、联合最小值、logloss率失真、异质shift与时间换元。原文理论条件、评测模板/评分、图表与多模态描述错配已记录；旧三Lab643文件、Lab34伴随26、Lab52旧38与Stable11及四批源记录保持。0神经运行。
+
+> **直接下一与边界**：按cola-primary-v1/adoption-next.md核固定提交的架构/配置/评分/推理及必要训练入口，再教学候选、Lab52独立包和正式整合。公开实现尚未读，不能从目录记代码审查；CPU至多GPU设计齐，默认无云费用。继续其余Seed/全家族17方向/Datawhale及最终公开验收。无新代理/听核/预览；私有备份，未公开/complete。
+
+
+> **最新续作定位（Stable-DiffCoder正式组）**：2026-10-26，Goal active，父6c9ed902。一原文正式页/模型专题增量、两交互与Lab52独立包完成局部验收。正式381正文+7导航（180课程/54模型/76原文/70实验/1资源），不增加全文信用。详reading/stable-diffcoder-formal-v1.md与stable-diffcoder-formal-acceptance-v1.json。
+
+> **实际检查**：436测试、9严格公式/11正文链接、16明暗22px布局、12答案、3搜索、2收藏/进度/互链、1复制/1下载通过。45概率条件/4140布局，27缓存轨迹/275事件、12交互逐步状态；8成员包项目外4输出同字节。旧38实验文件及209来源摘要保持。所有新实验为解析/符号流程，0神经模型。
+
+> **直接下一与边界**：Cola v1已读p1–4提取文本，原页未核，见reading/cola-initial-v1.md；先看p4原式再从p5继续，不重复计算全文信用。再其余Seed/全家族17方向/Datawhale逐篇与最终公开验收。大chunk留最终性能门；stableblock浏览器与4222预览已关；0权重/安装/GPU/代理/新听核/云费。私有备份，未公开/complete。
+
+
+> **最新续作定位（Stable-DiffCoder原文与公开推理）**：2026-10-26，Goal active，父ef1c3987。报告v2全22页文本、15页原图/4图9表已读，仓库PDF去重；两代HF实现/配置与必要库路径已核。39条观察、1篇去重全文，正式380正文+7导航不变。详reading/stable-diffcoder-primary-v1.md与stable-diffcoder-primary-acceptance-v1.json。
+
+> **实际检查**：209源/派生摘要；10有限分布/5积分/121可见格、27普通+3阈值+1EOS流程与9边界，均为固定logits/缓存替身的CPU检查，0神经模型。四格clip后仍有81/640空块、兜底后才为0；评测退步项、旧代码缺陷、新代码边界与p13最高语言数更正保留。旧三Lab643/伴随26文件及320/163/207源记录保持。
+
+> **直接下一与边界**：按stable-diffcoder-primary-v1/adoption-next.md的八节/六答案/CPU至多GPU完整设计做教学增量与伴随包，再读已缓存但未读的Cola99页；其后继续Seed其余分支/全家族17方向/Datawhale逐篇及最终公开验收。完整训练不强制；0权重/安装/GPU/代理/新听核/云费。无预览，私有备份，未公开/complete。
+
+
+> **最新续作定位（Seed代码三正式页）**：2026-10-26，Goal active，父4f047011。models/seed-code、papers/seed-coder与seed-diffusion及三原创交互/独立包下载完成局部验收。正式380正文+7导航（180课程/54模型/75原文/70实验/1资源），不增加阅读信用。详reading/seed-code-formal-v1.md与seed-code-formal-acceptance-v1.json。
+
+> **实际检查**：432测试、6严格公式/16正文链接、24种22px明暗布局、18答案、6搜索、3收藏/进度/互链、2复制/1下载通过。四策略16分区结果、门槛/FIM/编辑/成本边界与三重载已核；13成员ZIP字节复用，浏览器/HTTP下载一致。旧伴随26文件、三Lab643文件、207源记录保持。
+
+> **直接下一与边界**：按seed-code-formal-v1/adoption-next.md接已锁Stable-DiffCoder/Cola-DLM原文与采用增量，再其余Seed/全家族17方向/Datawhale逐篇及最终公开验收。不强制完整训练，未知扩散实现/来源差异保持；大chunk留全书性能门。浏览器seedcode与4221预览已关，0新全文/Datawhale/模型/安装/GPU/代理/听核/云费；私有备份，未公开/complete。
+
+
+> **最新续作定位（Seed代码候选与独立包）**：2026-10-26，Goal active，父b377ad5b。一模型/两原文完整候选24节18答案、Lab34独立704程序/88语义组/四策略伴随包已完成局部核验，正式377正文+7导航保持。详reading/seed-code-companion-v1.md与seed-code-companion-acceptance-v1.json。
+
+> **实际检查**：5测试方法、704逐条独立评分、6严格公式/13候选链接/5包内链接；13成员包外12摘要与7输出同字节，8篡改重算摘要后仍拒绝，拒绝覆盖。风格筛选88/176正确覆盖88组，抽样93/176覆盖62组，均解析对照；当前reference-v2。旧207源与三Lab643文件保持。
+
+> **直接下一与边界**：按seed-code-companion-v1/adoption-next.md接三正式页、共享交互和下载/站点验收，再代码余支及Seed其余分支/全家族17方向/Datawhale逐篇与最终公开验收。训练/多GPU仍完整设计，不强制大训练；0新全文/Datawhale/模型/权重/安装/API/GPU/代理/听核/云费。无预览；私有备份，未公开/complete。
+
+
+> **最新续作定位（Seed代码原文与采用边界）**：2026-10-26，Goal active，父4ae33647。Coder v2全46页/26原图、Diffusion v1全11页/6原图已读，仓库PDF去重；两发布文正文、四HF配置与必要CRUX定义已核。77条观察、2篇去重全文，正式377正文+7导航不变。详reading/seed-code-primary-v1.md与seed-code-primary-acceptance-v1.json。
+
+> **实际检查**：207源/派生摘要；十组机制含506字符切分、961距离对、80精确mask转移与当前6模板成功/8预期拒绝。公开32层/8250462208参数与索引一致，报告36层差异保留；CRUX定义/汇总/3.8百分点及未公开扩散实现不补编。旧三Lab643文件及320/163源记录保持。
+
+> **直接下一与边界**：按seed-code-primary-v1/adoption-next.md做一模型/两原文候选、复用Lab34/52的原创伴随包及正式整合，再代码余支与其余Seed/全家族17方向/Datawhale逐篇和最终公开验收。实验设计含CPU至多GPU，不强制大训练；0模型/权重/安装/API/GPU/代理/新听核/云费。私有备份，未公开/complete。
+
+
+> **最新续作定位（Seed2.x两正式专题）**：2026-10-26，Goal active，父cae2de5b。models/seed-2x-agents与papers/seed-2x-evidence、两原创交互和Lab124独立计分伴随包完成局部验收。正式377正文+7导航（180课程/53模型/73原文/70实验/1资源），不增加论文阅读信用。详reading/seed-2x-formal-v1.md与seed-2x-formal-acceptance-v1.json。
+
+> **实际检查**：426测试、21严格公式/12本地链接、16种明暗22px正文布局、12答案、4搜索、2收藏/进度/互链、1复制/1下载通过。标准库伴随包512安排/12坏输入/7阈值、7成员6摘要项目外运行一致且拒绝覆盖；0模型训练。旧Lab124的27文件及Lab159/158/157的643文件保持。
+
+> **直接下一与边界**：按seed-2x-formal-v1/adoption-next.md接Seed-Coder/Seed Diffusion原文与采用路径，再其余Seed分支/全家族17方向/Datawhale逐篇和最终公开验收。未知训练配方/微型附件/完整外部代码与专业结论不因正式化而变成已验证。大chunk留全书性能门；专用浏览器与4220预览已关。0新全文/Datawhale/安装/GPU/代理/听核/云费；私有备份，未公开/complete。
+
+
+> **最新续作定位（Seed2.1阅读与指标核查）**：2026-10-26，Goal active，父c889cafb。2.1模型卡73页正文/附录、52页原图（38图11表）及1局部裁切已读；Workspace/ProgramBench/ClawEval仅指标选读。78条观察见reading/seed-21-primary-v1.md与seed-21-primary-acceptance-v1.json；正式375正文+7导航不变。
+
+> **实际检查**：155复用+8新缓存共163摘要核验；6原创反例/512三题三次二元安排与源算术通过。ProgramBench前两项是百分比，Workspace的@是评分项门槛，ClawEval三次皆过与至少一次分开。源图表/GUI比例/验证精度/Err:502差异保留；旧三Lab643文件、45源97派生与上批320摘要保持。
+
+> **直接下一与边界**：按seed-21-primary-v1/adoption-next.md写2.x模型/原始资料两篇完整候选与复用实验伴随材料，再正式页、其余Seed分支/全家族17方向/Datawhale逐篇和最终公开验收。不再从2.1第一页重读；微型附件/全代码/专业结论/视频未全核，0新论文全文/Datawhale/模型/训练/安装/GPU/代理/听核/云费。私有备份，未公开/complete。
+
+
+
+> **最新续作定位（Seed2.0阅读检查点）**：2026-10-26，Goal active，父b6f20e8f。2.0模型卡78页正文/附录、54页原图（19图20表）已读；两代发布文正文/落地页文字已读。2.1卡73页仍未读。详reading/seed-2x-primary-v1.md与seed-2x-primary-acceptance-v1.json；正式375正文+7导航不变。
+
+> **实际检查**：95条逐项观察，6主源/314派生共320摘要核验；两PDF与旧缓存同版。3原创确定性反例和源算术完成，图文/进制/计分差异照实保留。旧Lab159/158/157共128/287/228文件及45旧源/97派生保持；0新模型或上游案例执行。
+
+> **直接下一与边界**：按seed-2x-primary-v1/adoption-next.md从2.1第一页继续，再2.x教学候选/必要原创设计、其余Seed分支与全家族17方向/Datawhale逐篇和最终公开验收。图11细代码未逐行核、视频未播、专业案例未认证、Lean未核；0新论文全文/Datawhale/安装/GPU/代理/听核/云费。私有备份，未公开/complete。
+
+> **最新续作定位（Seed1.6／1.8三正式页）**：2026-10-26，Goal active，父72009513。models/seed-adaptive、papers/seed-adaptive、labs/belief-query及三原创交互/7资源完成本地核验。正式375正文+7导航（180课程/52模型/72原文带读/70实验/1资源）；不新增论文阅读信用。详reading/seed-adaptive-formal-v1.md与seed-adaptive-formal-acceptance-v1.json。
+
+> **实际检查**：422测试、25严格公式/15本地链接、24种明暗22px布局、18答案、6搜索、3收藏/进度/互链、1复制/1下载；112截图实际看20。24解析条件逐项核对，三盒子84672状态核验。127成员原包字节复用并核126摘要，复用上批35重建及80原/80改ID包外证据；0新神经。
+
+> **直接下一与边界**：按seed-adaptive-formal-v1/adoption-next.md实际读Seed2.0/2.1（78/73页仍仅缓存），再余下Seed分支/全家族17方向/Datawhale逐篇与最终公开验收。Lab159/158/157及旧源/候选/设计/依赖保持，五旧页仅加7related。神经/持久恢复/多GPU仍设计；大chunk留全书性能门。浏览器seedadaptive与4219预览已关，0新全文/Datawhale/权重/安装/模型API/GPU/代理/听核/云费；私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab159信息查询参照）**：2026-10-26，Goal active，父e47ffcbd。原创5632题/80诊断子集/24对干预、64编号动作/两预算/环境与独立评分及四解析策略已实现。详Lab159 README/CONTRACT/TRAINING_DESIGN、reading/belief-query-data-v1.md与belief-query-data-acceptance-v1.json；正式372正文+7导航不变。
+
+> **实际检查**：19测试（3600状态/81预算组合）、5632全量参照及四类各5632负对照、24条件1920诊断响应通过。猜测真值40/80但有依据10/80；minimax查询0/1/2/3/6为20/38/56/72/80。127成员2241147B包外126摘要/35数据重建、80原ID和80改ID响应/评分一致；均解析脚本，0神经调用。
+
+> **直接下一与边界**：按belief-query-data-v1/adoption-next.md直接做Seed1.6/1.8模型/原文/实验三正式页与交互下载/本地验收，再2.0/2.1（仍未读）、其余家族/分支/17方向/Datawhale逐篇与最终公开验收。完整神经/持久恢复/CPU至多GPU仅设计，遵从PROJECT不加全量训练门槛；静态改ID不冒称中断恢复。旧Lab158/157、源/候选/设计/正式页保持，0新增全文/Datawhale/权重/安装/API/GPU/代理/听核/云费。私有备份，未公开/complete。
+
+
+> **最新续作定位（Seed1.6／1.8资料与候选）**：2026-10-26，Goal active，父22fb6b6a。1.6技术文中英/13张不同图、1.8模型卡48页文字/23页原图及发布文正文已核；LCB Pro仅指标选段。两篇八节六答案候选、信息查询八节实验设计与数学参照落盘，正式372正文+7导航不变。详reading/seed-modern-primary-v1.md及seed-modern-primary-acceptance-v1.json。
+
+> **实际检查**：当前checks-v2的20组检查通过，84672状态/392000世界判定及独立查询树一致、4455条五预算参照轨迹、十类坏输入；10严格公式/7本地链接/1原文锚点通过。45源文件记录+97派生锁、63阅读观察。PDF提取两次失败、汇总状态遗漏及首版Claude列名误抄均保留修订，不把脚本轨迹当模型成绩。
+
+> **直接下一与边界**：按seed-modern-primary-v1/adoption-next.md做有界标准库Lab159数据/动作合同/独立评分/包外，再三正式页；神经/CPU至多GPU完整设计保留，按PROJECT不强制每个家族跑全量训练。2.0/2.1仍未读，再其余分支/全家族17方向/Datawhale逐篇与最终公开验收。旧Lab158/157、125源锁和正式页保持；本批0神经/权重/安装/API/GPU/代理/听核/云费。私有备份，未公开/complete。
+
+
+> **最新续作定位（Seed-OSS三正式页）**：2026-10-26，Goal active，父07cc8210。models/seed-oss、papers/seed-oss、labs/two-counter及三交互/8下载资源完成本地核验；正式372正文+7导航（180课程/51模型/71原文带读/69实验/1资源）。第二篇是原始资料带读，不新增论文信用。详reading/seed-oss-formal-v1.md与seed-oss-formal-acceptance-v1.json。
+
+> **实际检查**：417测试、19严格公式/20本地链接、24种明暗22px布局、18答案、6搜索、3收藏/进度/互链、1复制/4下载；64截图实际看19。74成员源码包项目外73摘要、24数据重建、41计划锁/解析8/8通过，三个专用包字节同。首构建因JSONL链接被当页面而失败，改为源码包内路径后build-v2通过，保留失败日志。
+
+> **直接下一与边界**：按seed-oss-formal-v1/adoption-next.md接Seed1.6/1.8/2.0/2.1现代卡与其余分支，再全书完整范围。1.8/2.0/2.1仍只是缓存，需实际正文/图表阅读。Lab158全部287文件、Lab157全部228文件、125源记录与候选/设计/依赖保持；五旧页仅加7related。真实模型13条件仍0/16，三seed/GPU仍设计；本轮0新神经/训练/全文论文/Datawhale/上游权重/安装/API/GPU/代理/听核/云费。大chunk留整书性能门；浏览器seedossformal与4218预览已关。仅私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab158计划/报告与真实队列）**：2026-10-26，Goal active，父cbceeca3。三seed11命令完整计划、240注册请求分项/配对报告、真实贪心前缀队列/终止恢复与包外迁移完成。详Lab158 RUN_GUIDE/AMENDMENTS_03、reading/two-counter-run-v1.md及two-counter-run-acceptance-v1.json；正式369正文+7导航不变。
+
+> **实际检查**：13测试、18状态/来源/迁移/锁拒绝；六请求528生成/3强制/2预填，连续/7事务续跑/worker259→86终止恢复事件同，概率最大差2.384e-7。保留孤立响应，分段/终止重算26/146位置，另1未提交生成实证。14成员117972B包外272事务部分队列原/改ID恢复及复开0计算通过。32新干预均失败，成对完整0/16，语义变化null。
+
+> **直接下一与边界**：按two-counter-run-v1/adoption-next.md正式制作Seed-OSS模型/原始资料带读/Lab158三页及交互/下载/站点验收，再现代卡与其余分支和全书。完整7072请求/seed仅计划，三seed未跑/均值null；诊断报告208旧+32新，额外384干预条件未跑。本轮6431前向/生成（含1未提交）、7934输入位置、248重算，0反向/更新。178旧Lab158文件/旧Lab157/候选/设计/源锁保持，2说明有快照。无新论文/Datawhale信用/上游权重/安装/API/GPU/代理/听核/云费；私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab158神经核心与恢复）**：2026-10-26，Goal active，父afa07760。原创25312参数decoder、四条件SFT配对、CPU诊断/恢复、13条件真实生成与输入专用包完成；详Lab158 NEURAL_GUIDE/AMENDMENTS_02、reading/two-counter-core-v1.md及two-counter-core-acceptance-v1.json。正式369正文+7导航不变。
+
+> **实际检查**：17机制、16坏checkpoint拒绝；连续12与新进程5+7的137张量/961普通叶及四验证文件同，完成复开0新计算。验证0/8、13条件均0/16；19559生成logprob全重算最大误差2.384e-7。12成员112352B包项目外416输入原/改ID及CLI16条同、16篡改条件拒绝。两对照24更新/96反向，机制另7反向含1纯张量；单模型最长12步。
+
+> **直接下一与边界**：按two-counter-core-v1/adoption-next.md补完整运行计划/分项与配对报告、真实可恢复输出队列/终止恢复/包外，再Seed-OSS三正式页。训练预算U/0/64，16/32未见；三seed2000步/GPU/DDP未跑。101旧Lab158文件保持、README有快照；旧Lab157/候选/设计/源锁保持。0新论文/Datawhale信用/上游权重/安装/API/GPU/代理/听核/云费，全部家族/17方向/逐篇与最终公开验收继续；私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab158双计数器数据与预算事件）**：2026-10-26，Goal active，父12277238。原创2816题/40诊断子集、16对干预、38-token协议、独立100状态评分与预算控制已实现。当前data-v1、references/controls/fixtures-v2、评分包v2，正式369正文+7导航不变。详reading/two-counter-data-v1.md与two-counter-data-acceptance-v1.json。
+
+> **实际检查**：29测试（600单步/21600三操作）、2816直接/轨迹正对照、四类各2816负对照和24文件重建通过。输入/目标最长40/103；13条件208脚本响应6587token、82强制/32预填，0神经调用。6成员7666B评分包项目外26正对照同、另16篡改policy拒绝。首版policy未绑定缺口与8旧源码/全部v1保留，已修为调用方expected_policy。
+
+> **直接下一与边界**：按two-counter-data-v1/adoption-next.md锁训练预算分布与足够联合上下文，实现小decoder/SFT诊断12与5+7恢复、真实输出/报告/队列/神经包，再Seed-OSS三正式页。F脚本知道真值，不冒充能力收益；H0/16/32/64仅脚本0/0/2/12（分母16）。旧Lab157/候选/设计/源锁保持，0新论文/Datawhale信用/权重/安装/API/GPU/代理/听核/云费；全部家族/17方向/逐篇与最终公开验收继续，私有备份，未公开/complete。
+
+
+> **最新续作定位（Seed-OSS原始资料与候选）**：2026-10-26，Goal active，父ac880faf。固定README余段、模型卡/许可/推理例程、三HF配置模板及Transformers采用路径已读；45源锁含43新缓存。两篇八节六答案候选与双计数器八节实验设计完成，正式369正文+7导航不变。详reading/seed-oss-primary-v1.md/jsonl与seed-oss-primary-acceptance-v1.json。
+
+> **实际检查**：43机制检查、11严格公式/9本地链接通过。36B仅meta形状：36151104512参数/771名称与索引一致、0大模型计算。26976参数随机小结构实际13CPU前向/63输入位置/8生成token/1反向/0更新；缓存误差3.725e-8。19预算输入含异常、0预填/标签/贪心与工具首项边界已核；生成配置警告保留。
+
+> **直接下一与边界**：按seed-oss-primary-v1/adoption-next.md实现Lab158独立数据/评分/逐token计数、小神经恢复与包外，再Seed-OSS三正式页/交互/本地验收；随后现代卡与其余11分支、全部家族/17方向/Datawhale逐篇及最终公开验收。当前Lab158未创建；旧Lab157/正式页/依赖与旧源锁保持，0新论文/Datawhale信用/上游权重/安装/API/GPU/代理/听核/云费。会话终态，无预览；仅私有备份，未公开/complete。
+
+
+> **最新续作定位（Seed早期推理三正式页完成）**：2026-10-26，Goal active，父8db965ba。models/seed-thinking、papers/seed-thinking、labs/warehouse-route及三交互/14下载资源完成本地验收。正式369正文+7导航（180课程/50模型/70带读/68实验/1资源）。详reading/seed-formal-v1.md与seed-formal-acceptance-v1.json。
+
+> **实际检查**：409测试、1构建、38严格公式/28本地链接、24种明暗22px布局、18答案、6搜索、3收藏/进度恢复/互链、1复制/4下载通过。48截图实际看15；宽表与长公式可有界横向滚动，键盘核通过。122成员源码包项目外121摘要/21数据重建/计划锁/解析8/8通过，原3专用包字节同。0新神经调用/反向/更新。
+
+> **直接下一与边界**：按seed-formal-v1/adoption-next.md接Seed-OSS README余段/固定配置模板和预算代码，再1.6/1.8/2.x及其余11分支、全部家族/17方向/Datawhale逐篇与最终公开验收。旧Lab228文件/2候选/设计/源锁保持，5旧主线仅加7related；三神经0/16、队列0/8、分组0/64和漏检9正例照实。大chunk留整书性能门；Chrome会话与4217预览已关。0新全文/Datawhale/权重/安装/API/GPU/代理/听核/云费；私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab157计划/报告与版本队列）**：2026-10-26，Goal active，父cb3012bb。21配置147命令计划、固定分母报告、3虚拟调度案例、真实0/2/4版本前缀队列与有限分组采样完成。详Lab157 QUEUE_GUIDE/AMENDMENTS_03、reading/warehouse-route-queue-v1.md及warehouse-route-queue-acceptance-v1.json。
+
+> **实际检查**：11控制、10状态/来源拒绝；连续/7事件续跑/实际worker259→86终止后恢复全状态同，完成复开0加载/推理。56生成token含8旧前缀重采，保留48，评分0/8；逐token概率重算误差0、3条最终建议混用2/4。15成员包外移动部分队列/改ID/独立评分/跨进程锁通过。64真实分组输出296token，严格0/64/0保留组，漏检9正例/7保留组，0该条件优化更新。
+
+> **直接下一与边界**：按warehouse-route-queue-v1/adoption-next.md直接制作Seed家族/Thinking带读/Lab157三正式页与交互、下载和站点验收，再Seed其余分支及全书。完整CPU0seed完成、均值null，GPU/DDP为设计；新快照额外4actor/6critic更新、40反向，队列全部尝试含包外/未提交累计400token，概率审计另56次。首轮控制文件读失败保留、不冒称强制终止，修复后通过。158旧Lab文件仅两说明更新有快照；正式366+7与源锁保持，0新全文/Datawhale/上游权重/安装/API/GPU/代理/听核/云费；私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab157神经核心与恢复）**：2026-10-26，Goal active，父b3c03373。actor261003/critic260353参数、SFT/完整奖励PPO/漏检奖励PPO、CPU断点恢复与项目外推理已实现。见Lab157 NEURAL_GUIDE/AMENDMENTS_02、reading/warehouse-route-core-v1.md及warehouse-route-core-acceptance-v1.json。
+
+> **实际检查**：12机制、4原子写故障注入、12坏checkpoint拒绝通过；三组连续12与5+7全状态同（353/633/633张量叶），PPO步5保留第三批第一遍；3组完成复开0新推理/更新。12成员包三模型各16题原ID/改ID输出同，包外评分同。三组验证0/8、测试/OOD0/16；漏检组32实际采样含warmup有2错误正例，不声称学会利用漏洞或能力收益。
+
+> **直接下一与边界**：按warehouse-route-core-v1/adoption-next.md补完整计划/报告、事件模拟、实际版本续生成队列与组过滤成本，再Seed两候选和实验正式整合。完整CPU三seed21配置/GPU/DDP仍设计。旧数据/源锁/正式366+7保持。两次WinError32/5失败与完整临时状态保留，有限重试后core-v3通过；训练累计含重试302优化器更新/1208反向，另机制7反向（含1纯张量）/1critic更新。0新全文/Datawhale/上游权重/安装/API/GPU/代理/听核/云费；全书范围继续，私有备份，未公开/complete。
+
+
+> **最新续作定位（Seed方法采用与Lab157数据层）**：2026-10-26，Goal active，父8ba0552d。VAPO v3全部13页文字、6页原图（2图/1表）已核；复用DAPO旧103源/21产物并扩读一个历史verl文件选段。Lab157原创2816题、诊断40题子集、环境/独立评分、精确规划/均匀策略DP已落盘。详reading/seed-rl-adoption-v1.md/jsonl与seed-rl-adoption-acceptance-v1.json。
+
+> **实际检查**：11测试方法（含19608序列与16807定长枚举）、25方法算术；2816条参考/最短长度独立核对通过，同构族无跨划分重复。全部目标直报攻击在漏检奖励得1/严格评分得0；解析规划2816/2816不是模型成绩。6成员评分包项目外8题原ID/改ID完整结果一致，21数据文件重新生成逐字一致。0神经前向/反向/更新。
+
+> **直接下一与边界**：按seed-rl-adoption-v1/adoption-next.md锁输入与神经配置、SFT/PPO小规模真实采样及12与5+7恢复、队列/包外，再Seed两候选和Lab157正式整合。原43源锁/两候选/设计/旧Lab与正式366+7保持；完整CPU三seed/多GPU仍设计。portable-v1误找LICENSE失败已保留并修正为LICENSE.md，v2通过。0新Datawhale信用/权重/安装/API/GPU/代理/听核/云费；其余Seed分支、全部家族/17方向/逐篇与最终公开验收继续，私有备份，未公开/complete。
+
+
+> **最新续作定位（Seed入口与早期推理研究）**：2026-10-26，Goal active，父bfecee0a。Seed1.5-Thinking v3全部19页文字、9页原图（2图/8表）已核；仓库PDF另看第16页并做版本映射，不重复全文信用。两篇八节六答案候选及原创仓库取件路线八节实验设计已落盘，尚未正式整合。详reading/seed-intake-v1.md/jsonl与seed-intake-acceptance-v1.json。
+
+> **实际检查**：42项裁剪/GAE/token分母/二元采样/整数递推与评测算术通过，30严格公式、9本地链接通过；0神经前向/反向/更新。43快照/派生文件核SHA，固定两个仓库；现代三模型卡仅缓存未读，1.6/1.8落地页仅导航壳。既有6记录/正文对账：BAGEL只曾发现、Seedream为他家对照图，0新增Datawhale信用；全文新增仅1篇。人评8%与图2标签各合97%、456特选难例/多响应预算、150B限步消融与SRS未知保留。
+
+> **直接下一与边界**：按seed-intake-v1/adoption-next.md先对账并核实际采用的VAPO/DAPO/优势和系统定义/代码，再Lab157独立评分/精确基线/神经诊断恢复/包与正式整合；不用全框架审计替代教学。随后按11分支family-queue接Seed-OSS、1.6/1.8/2.x、代码/证明及多模态。正式366+7不变，旧正文/Lab/依赖未改。GitHub连接器凭据错误用现有CLI，web超时/体积限制用同一官方URL下载解决；无权重/安装/API/GPU/代理/试听/云费。其余家族/17方向/Datawhale逐篇/最终公开验收继续，私有备份，未公开/complete。
+
+
+> **最新续作定位（混元翻译/Lab156五正式页完成）**：2026-10-26，Goal active，父c222d26b。翻译家族专题、Hunyuan-MT/HY-MT1.5/Hy-MT2带读、预约通知实验页与三交互/18下载资源完成本地验收。正式366正文+7导航（180课程/49模型/69带读/67实验/1资源）。详reading/hunyuan-mt-formal-v1.md与hunyuan-mt-formal-acceptance-v1.json。
+
+> **实际检查**：402测试、1构建、40种22px明暗布局、30答案/7公式/60本地链接、6搜索、5收藏/进度恢复/互链、2复制/3下载通过。355成员源码数据包项目外354文件摘要、三计划源码/数据一致，标准库对照评分6/8；原25成员PTQ包与评分包字节不变。合同/KL/packed均为明确教学算例，0新神经调用/反向/更新。下载HTTP18资源摘要一致；完整CPU三seed/GPU仍设计，六条件0/16不作无损或能力收益结论。
+
+> **直接下一与边界**：按hunyuan-mt-formal-v1/adoption-next.md转Seed既有阅读对账与官方历史/现代关键分支，再其余必需家族、专用模型、17方向、Datawhale逐篇/Notebook/练习/去重与最终公开验收。原Lab757文件、266源锁、4候选/原协议、5旧正文保持；只增加9条related连接。首轮包校验脚本误读summary层级，原评分成功，失败已保留修正；大chunk提示留整书性能门。浏览器与4216预览已关闭，包外目录与下载保留。0新全文/Datawhale信用/上游权重/安装/模型API/GPU/代理/云费/听核。私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab156 PTQ与F/PTQ恢复队列）**：2026-10-26，Goal active，父fabce9d0。SFT/F真实int4/int8打包、独立回读、训练子集校准、六后端队列/报告及项目外恢复已完成；见PTQ_GUIDE/AMENDMENTS_05、reading/reservation-translation-ptq-v1.md和reservation-translation-ptq-acceptance-v1.json。
+
+> **实际检查**：31格式、42队列/评价、8报告路由检查通过；25成员包外六后端各16条逐字一致，完成复开0推理。训练前8条校准，两模型int4选0.99、int8选1.0；SFT/F int4包632913/767296字节，回读仍FP32。六条件全0/16，原始输出变化12/4/11/3条，不作无损或加速结论。实际校准112+生成288=400模型输入行，0反向/更新；计时为单次整个驱动/进程观测。
+
+> **直接下一与边界**：按reservation-translation-ptq-v1/adoption-next.md进入翻译专题、三篇带读、Lab156共5正式页及合同/KL/packed开销交互与站点验收，不继续无边界扩张实验审计。完整CPU三seed/GPU为设计，PTQ计划90命令/训练前64条未执行；用户只要求完整实验设计，不强制采购GPU或跑完整训练。504个旧Lab156文件保持，5修改有原样快照；266源锁/4263个Lab155文件/4候选/设计保持。正式361+7未变，新增4份一手API片段，0全文/Datawhale信用/上游权重/安装/模型API/GPU/代理/云费/听核/浏览器。全家族17方向/逐篇/最终公开验收继续；私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab156四候选融合核心）**：2026-10-25，Goal active，父929e6add。四个冻结提供者、合同规则选择、独立F模型、CPU诊断恢复/项目外全链路及F三seed计划已实现。见FUSION_GUIDE/AMENDMENTS_04、reading/reservation-translation-fusion-v1.md和reservation-translation-fusion-acceptance-v1.json。
+
+> **实际检查**：19机制/11审计计划通过；F12与5+7全状态同，342张量叶，24重复更新/48反向。共同初始化同SFT，额外237568位置参数，总1247232；输入最长531/536、上限2048，词表不扩。四比较均0/16、验证0/8，不声称收益；删否定扰动0/40、改数字1/40实际改变。20成员包外新生成64提供者行、16候选/F响应一致，复开0新生成、改ID另16F内容同。
+
+> **直接下一与边界**：按reservation-translation-fusion-v1/adoption-next.md做教学PTQ真实打包/回读/开销与误差，并将F/PTQ推理接可恢复队列，再四候选/实验正式页和交互。F完整计划v2锁源码/数据，3seed各1000步、33命令未执行；F批量推理仍一次性，PTQ未实现。旧Lab315文件保持/2说明有快照，262源锁/4263个Lab155文件/4候选/设计保持；候选生产原源码映射留证。正式361+7不变，0新外部源/全文/Datawhale信用/上游权重/安装/模型API/GPU/代理/云费/听核/浏览器。全家族17方向/逐篇/最终公开验收继续，私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab156完整运行层与队列）**：2026-10-25，Goal active，父e6c4ba3e。分块验证、CPU完整预算计划、可恢复输入队列、方向/合同/OOD/成对与三seed报告已实现。见RUN_GUIDE/AMENDMENTS_03、reading/reservation-translation-run-v1.md和reservation-translation-run-acceptance-v1.json。
+
+> **实际检查**：15验证计划/17报告/18队列检查通过；新SFT/Don6步与2+4全状态同，各343张量叶，24重复更新/48反向。队列真实强制终止恢复、游标/篡改/重入/编码失败分母通过；11成员包外一批→复制目录→续跑→完成复开，16行同字节，复开0加载/推理。测试8+条件OOD8为0/16，干预0/16对；缺seed29/43，均值null。首轮过早复开被锁拒绝留证，未提交中断计算未知不补编。
+
+> **直接下一与边界**：按reservation-translation-run-v1/adoption-next.md实现F源文+4候选融合、教学PTQ/实际packed开销，再四候选/实验正式页与交互验收。CPU计划teacher2000、SFT/Doff/Don1000、三seed、global32/micro2/eval8/rollout127，仅计划未执行；F/GPU/DDP未实现。旧Lab156有155文件保持、4文件有快照；260旧源+2新部分锁文档/4263个Lab155文件/4候选/设计保持。正式361+7不变。0论文全文/新Datawhale信用/上游权重/安装/模型API/GPU/代理/云费/听核/浏览器。全家族17方向/逐篇/最终公开验收继续，私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab156神经核心与恢复）**：2026-10-25，Goal active，父331c5e76。teacher7540736/student1009664参数，SFT/教师前缀Doff/学生前缀Don与CPU训练恢复、输入专用包已完成。详reading/reservation-translation-core-v1.md、NEURAL_GUIDE/AMENDMENTS_02及reservation-translation-core-acceptance-v1.json。
+
+> **实际检查**：29机制/11坏checkpoint与弱教师门槛拒绝通过；四组12与新进程5+7全部状态同，teacher643/三student各343张量叶，三学生初始化同。96重复诊断更新/192神经反向，最长仍12；四组验证均0/8，教师90%前提未满足。13成员包外四模型16输入及改ID内容一致，共192实际输入行；四组测试8+条件OOD8均0/16，不冒称能力或完整测试。
+
+> **直接下一与边界**：按reservation-translation-core-v1/adoption-next.md做分块验证/完整预算、可恢复全输入队列/分项与配对汇总、F四候选融合、教学PTQ和成本，再四候选及实验页正式整合。旧Lab156有82文件保持、README有快照，257旧源+3新选段源/4263个Lab155文件/4候选/设计保持。首轮step0接口失败0更新、详细前向未落盘，不补编。完整训练/三seed/GPU/DDP/融合/量化未完成；正式361+7不变。0论文全文/新Datawhale信用/上游权重/安装/API/GPU/代理/费用/听核/浏览器。全家族17方向/逐篇/最终公开验收继续，私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab156预约通知数据与独立评分）**：2026-10-25，Goal active，父05914484。原创data-v2完整5632条、诊断40条，prepared-v2词表/输入处理、独立语义与结构评分、16对数字/编号干预和项目外评分包已完成。详reading/reservation-translation-data-v1.md及reservation-translation-data-acceptance-v1.json。
+
+> **实际检查**：65项数据评分检查、3072解析往返、5632参考正对照/16类负对照，12项输入检查和已知片段逐字往返；干预32正/16旧译文负例通过。9成员包外8行完整结果一致，准备入口4文件一致。均为生成/评分对照，0模型前向/反向/更新。完整OOD未知输入/目标片段2004/928，诊断词表亦有UNK，未声称模型质量。
+
+> **直接下一与边界**：按reservation-translation-data-v1/adoption-next.md继续teacher/student、SFT/蒸馏/融合、12步与5+7恢复及包外推理，再四翻译候选正式整合。基本输入上限修为192/目标128，融合须另测。正式361+7、旧257源锁/4263个Lab155文件/4候选/设计/依赖保持。v1语法/空白与tuple-list比对失败留证，当前v2通过。0新阅读信用/权重/安装/API/GPU/代理/费用/听核/浏览器；全家族17方向/Datawhale/最终公开验收继续，私有备份，未公开/complete。
+
+
+> **最新续作定位（混元翻译代码采用与评分合同）**：2026-10-25，Goal active，父d1ac704e。55新缓存/40全文文件11部分1仅数据结构扫描3身份；无新论文/Datawhale信用。三HF配置/模板与固定评测/SFT入口已采用，详reading/hunyuan-mt-code-v1.md及对应acceptance。
+
+> **实际检查**：30评分路径+26模板mask/loss+25原创合同，共81组；9模拟裁判、0真实API，2纯logits loss/1tensor backward、0神经模型/更新。7344行结构扫描对应1081个md5，未冒称逐条语义通读。skip、缺失分母、None合成与模板版本边界已复现；合同保留评分未知上下界。三篇修订/一代保持的四候选v2共24答案7公式15链接通过。
+
+> **直接下一与边界**：按hunyuan-mt-code-v1/adoption-next.md直接实施原创预约通知数据/独立语义评分/教师学生和恢复；协议v2已有身份/JSON/得分界限原型，尚无语义AST/新Lab/训练。正式361+7、旧202源锁/Lab4263文件/4候选/旧设计/依赖保持。完整BPE、LF/DeepSpeed/GPU未跑，无权重/安装/费用/代理/试听/浏览器。全家族17方向/Datawhale逐篇与整书公开验收继续，私有备份，未公开/complete。
+
+
+> **最新续作定位（混元翻译三代原文与首批候选）**：2026-10-25，Goal active，父5c26de35。Hunyuan-MT/1.5/2与WMT提交论文4篇全文，WMT官方总结16/59页部分；共69文字/36原图。三仓库固定，26缓存文件含6元数据。详reading/hunyuan-mt-primary-v1.md与对应acceptance。
+
+> **写作与核查**：4候选32节24答案/7公式14本地链接通过；15组原创纯算术，含32稀疏块全回读。预约通知实验协议明确语义/约束双评分、划分/教师学生/候选成本/恢复与包外、CPU至多GPU设计；尚无新Lab/模型运行。自动榜30/31、人评/受限组、双KL与量化表口径分别保留。
+
+> **直接下一与边界**：按hunyuan-mt-primary-v1/adoption-next.md先核IFMTBench实际代码/数据及训练入口/HF配置，再原创实验与正式整合。正式361+7、Lab4263文件、旧5候选/176源锁/依赖保持。1.5/2的WMT13/12方向与主表/量化表差异未知不补。0新权重/安装/神经/API/GPU/代理/费用/Datawhale/听核，无浏览器或预览；私有备份，全部家族/17方向/逐篇与公开验收继续，未公开/complete。
+
+
+> **最新续作定位（混元世界/Lab155六正式页完成）**：2026-10-25，Goal active，父9ca118c9。models/hunyuan-world、papers/hunyuan-world1/worldmirror/worldplay/hunyuan-world2、labs/doorway-world与两交互/186资源本地验收完成；正式361正文+7导航（180课程/48模型/66带读/66实验/1资源）。详reading/hunyuan-world-formal-v1.md与hunyuan-world-formal-acceptance-v1.json。
+
+> **实际检查**：397测试、1生产构建，14观测视角/126资产视角/5算例/16固定取点、48种22px明暗布局、36答案/17公式/83本地链接、7搜索、6收藏进度/6互链/3复制/2下载通过。185资源HTTP摘要+SHA清单、96成员评估包与原80成员资产包下载一致；项目外4encoder/84query/48三角渲染/六世界评分同原结果，0训练/反传/更新。M双图仍0/2，完整训练/GPU/三seed未跑，DDP/BF16运行时未实现。
+
+> **直接下一与边界**：按hunyuan-world-formal-v1/adoption-next.md进入尚registered_not_read的混元翻译与专用模型一手调查/实际阅读，再其余家族/17方向/Datawhale逐篇与整书公开验收。原Lab4263文件、5候选、6旧正文及176源锁保持；0新全文信用/依赖/上游权重/API/GPU/代理/云费/听核。维护收尾编码名笔误已修并留失败记录；故障重试与下载中断单列。浏览器与4215预览已关闭且终态，包外目录/下载保留。私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab155全对象工作流与成对汇总）**：2026-10-25，Goal active，父555ae85c。新增doorway_run/run_cli：固定验证选点、按权重/输入hash复用推理、稳定分支/资产/回读评分、失败分母、布局bootstrap/三seed汇总和多卡执行合同。详reading/doorway-world-run-v1.md、RUN_GUIDE/AMENDMENTS_03与对应acceptance。
+
+> **实际验证**：58协议/算术/进程检查通过；五配置共10诊断世界+sample0两世界，7encoder/252query/80三角渲染，M双图仍0/2。五完成队列复开0新推理，游标回退复用阶段；真实exit9夹具保留两失败行，篡改拒绝。另16公共样本只导出、不冒称已评分。本批0更新、64标量autograd（含失败首轮），0神经反传。原3663 Lab文件与176源锁保持，README路由改。
+
+> **直接下一与边界**：按doorway-world-run-v1/adoption-next.md将世界五候选与Lab155正式整合，补观测/不确定性/回访交互、资源、搜索导航/公式/进度/书签/移动验收。当前1诊断布局对，CPU test/OOD仅全清单规划，完整训练/GPU未跑，DDP/BF16运行时未实现。正式355+7保持，全家族/17方向/Datawhale/公开验收继续。首轮Windows启动器与工作进程锁检查失败已修；官方缓存403未重试。0新权重/安装/API/代理/费用/听核；私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab155持久资产与独立评分）**：2026-10-25，Goal active，父93f420f8。新增doorway_assets/asset_cli：预测参数导出PLY/碰撞盒，独立三角形渲染、目标物几何、两路连续碰撞与固定真值分母评分。详reading/doorway-world-assets-v1.md、ASSET_GUIDE/AMENDMENTS_02及对应acceptance。
+
+> **实际验证**：23机制+12评分边界通过，2解析正对照/6负对照符合预期；16PLY经临时外部读取器核对。真实诊断M双图0/2联合成功，单图与V缺项分开。最终80成员包外116文件同字节，入口infer/export另4文件一致；本批1次已选M前向、0更新，56解析/362三角形渲染。共面外表面双删错误已修且保留失败；旧2877 Lab文件保持，仅README路由改。3新缓存来源+旧173锁通过。
+
+> **直接下一与边界**：按doorway-world-assets-v1/adoption-next.md接全对象测试/OOD可恢复队列、选点hash去重、完整失败分母、布局bootstrap/三seed汇总及多卡执行约定，再世界五候选与Lab155正式集成。当前仅1诊断布局对；完整训练/GPU/多卡未跑，正式355+7不变。完整家族/17方向/Datawhale/公开验收继续。0依赖安装/上游权重/GPU/API/代理/云费/新听核；私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab155原创门后书架核心）**：2026-10-25，Goal active，父b0c75f9d。labs/155-doorway-world已实现数据/M/S/V/CPU训练恢复/参数与像素推理。CPU264对528世界、诊断4对8世界，入口完全一致；诊断43文件重建同字节。详reading/doorway-world-core-v1.md及对应acceptance。
+
+> **实际验证**：38核心+10坏checkpoint拒绝通过。三配置12步与5+7恢复全状态同，M/S85张量叶、V91；共72重复诊断更新、最长12。M/S选step0，V选12，未冒充完整学习。25成员包外34输出逐字节同，改名输入一致；13encoder/336像素decoder。2878提交候选Lab文件/172016147B，12原创小权重，完整checkpoint本地忽略；旧173源锁保持。
+
+> **直接下一与边界**：按doorway-world-core-v1/adoption-next.md接参数解码PLY/碰撞盒、独立BVH与全分母评分正负对照、测试/OOD队列/多seed/多卡约定，再世界五候选正式集成。当前无mesh/资产评分，完整CPU/GPU未跑、DDP/BF16仍设计；正式355+7不变。全部家族/17方向/Datawhale/公开验收继续。无上游权重/安装/GPU/API/代理/云费/新听核；私有备份，未公开/complete。
+
+
+> **最新续作定位（世界后修订与系统报告采用）**：2026-10-25，Goal active，父9db347d6。Mirror v2读15页/12原图、Play v2读12页/10原图均部分；World1.5技术报告20页全文/13原图。共47文字35原图；三PDF复用、WorldCompass摘要身份新增1HTML，旧172源锁通过。详reading/hunyuan-world-revisions-v1.md及对应acceptance。
+
+> **写作与核查**：世界/Mirror/Play三候选修订，World1/2保持；五候选40节30答案/13公式19链接通过。12纯算术组，0神经/反传/更新；补错误先验、任务容量与计时、动作尺度归一、MEt3R/WorldScore/FPS和WorldCompass有界概要；纠正双向老师称呼。Unicode成对代理、手填小数、笔记字符门槛三次失败均留证后修复。
+
+> **直接下一与边界**：按hunyuan-world-revisions-v1/adoption-next.md直接实施既定原创门后书架的数据/模型/独立资产评分/CPU诊断恢复，再世界正式集成；完整家族/17方向/Datawhale/公开验收继续。两修订余19页及WorldCompass独立正文未读；不为未采用内容扩大审计。正式355+7和旧docs/labs/依赖保持，无新Lab/权重/安装/GPU/API/代理/费用/试听。私有备份，未公开/complete。
+
+
+> **最新续作定位（世界历史三原文与五候选）**：2026-10-25，Goal active，父0ecdbd94。World1 v2、WorldMirror v1、WorldPlay v1实际全文61文字页/40原图页；三README部分，五摘要只核身份；Mirror/Play后修订与另列World1.5技术报告共三PDF正文未读。14源+6元数据锁、旧158源锁通过。详reading/hunyuan-world-history-v1.md及对应acceptance。
+
+> **写作与核查**：新增三历史带读，更新世界专题，World2候选保持；五候选40节30答案/13公式19本地链接通过。18原创算术/反例组，0神经前向/反传/更新；区分分层资产、重建、动作视频与World2组合流程，保留长程自生成回访和短程真值、法线正反不分、表格百分比/来源差异。
+
+> **直接下一与边界**：按hunyuan-world-history-v1/adoption-next.md核两后修订与并列技术报告的采用范围，再落实既定原创门后书架数据/模型/独立资产评分/CPU诊断恢复并正式集成；完整家族/17方向/Datawhale/公开验收继续。正式355+7和旧docs/labs/依赖保持；无新Lab、权重/安装/GPU/API/代理/云费/新试听。私有备份，未公开/complete。
+
+
+> **最新续作定位（世界几何采用与原创实验设计）**：2026-10-25，Goal active，父9e271deb。13源码锁中6全文/7部分，另1官方相机文档选段；旧145源锁保持。21CPU组件组通过：1次288参数随机Attention前向、6次RoPE，0反传/更新/预训练运行。详reading/hunyuan-world-geometry-v1.md与对应acceptance。
+
+> **写作与实验**：两候选v2各8节6答案/共8公式5本地链接；修正RoPE调用偏移、先验编码、孔洞mask与PNG/NPY。原创门后书架11节完整协议/合同完成，尚无学习实现或新Lab。40对/80世界/160解析视图与5120碰撞查询通过，入口两真值相同，侧视最小可见24.21875%；4碰撞哨兵、8图8数值夹具保留。
+
+> **直接下一与边界**：按hunyuan-world-geometry-v1/adoption-next.md补World1/1.5/WorldMirror必要历史原文，并落实原创数据/独立资产评分/CPU诊断恢复，再世界正式集成；翻译/专用、其余家族/17方向/Datawhale/全书公开验收继续。正式355+7与旧docs/labs/依赖保持；未读/未运行不补写。0上游权重下载/安装/GPU/模型API/新代理/云费，无browser/preview。官网直接缓存403已记录未绕过；私有备份，未公开/complete。
+
+
+> **最新续作定位（World2原文与首批采用完成）**：2026-10-25，Goal active，父57dfa23a。World2 v1实际读44文字页/33原图页，4英文文档全文；3源码全文/3部分。12源锁与旧133源锁核验通过。详reading/hunyuan-world-primary-v1.md和hunyuan-world-primary-acceptance-v1.json。
+
+> **写作与核查**：世界专题/World2带读两候选各8节6答案，共7公式5本地链接；26组原创算术通过。倒数深度、异常检测绝对值/变动锚点、1−SSIM与门控均值平方已核源码；表5两行F1、低分辨率差异仍留疑。0模型前向/反传/更新，非完整模型复现。
+
+> **直接下一与边界**：按hunyuan-world-primary-v1/adoption-next.md补采用坐标/先验链与必要历史原文，具体化原创遮挡场景实验，再正式集成；然后翻译/专用、其余家族/17方向/Datawhale逐篇/整书公开验收。正式355+7、旧docs/labs/依赖不变；无新Lab或完整世界实验设计。0权重/安装/GPU/模型API/代理/云费/新Datawhale信用，无browser/preview。旧审阅试听不扩；私有备份，未公开/complete。
+
+
+> **最新续作定位（混元三维/Lab154六正式页完成）**：2026-10-25，Goal active，父650d2ba0。models/hunyuan-3d、papers/hunyuan3d1/2/21/25、labs/star-surface，两交互与441资源本地验收完成；正式355正文+7导航（180课程/47模型/62带读/65实验/1资源）。详reading/hunyuan-3d-formal-v1.md与hunyuan-3d-formal-acceptance-v1.json。
+
+> **实际检查**：391测试、2次生产构建，200渲染+200材质层状态、15手算状态、48种22px布局、36答案/13公式/72本地链接、7搜索、6页收藏进度/6互链/3代码复制通过。440资源HTTP摘要、浏览器下载2014成员包一致；项目外6encoder/64query复验，0训练/反传/更新。原Lab2118文件保持，短训练0/4与无零面结论不变，完整学习/GPU仍设计。
+
+> **直接下一与边界**：进入World2正文身份/版本与实际阅读，再世界表示、混元翻译/专用、其余家族/17方向/Datawhale逐篇/整书公开验收。133旧源锁复核不新增全文信用；5候选、6旧正文与依赖保持。搜索v1与reader-v1重叠作废，v2串行复验通过；截图偏移保留并只修捕获方式。自有浏览器与4214预览已关闭且终态，包外目录保留。0新权重/依赖/API/GPU/代理/云费；私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab154运行、C与队列完成）**：2026-10-25，Goal active，父a6ee43c0。新增run_cli/star3d_run：完整CPU/GPU预算入口、全局有效点梯度累积、验证集选点/状态恢复、C逐视图与共同像素评分、对象队列/失败分母/Wilson/三seed汇总。见hunyuan-3d-lab-run-v1/adoption-next.md及Lab RUN_GUIDE/AMENDMENTS_03。
+
+> **实际检查**：四配置6步和共享修订重跑、三组3→6恢复；各111张量叶与全状态/后续日志一致。当前20协议、32推理/队列检查通过。共39次重复诊断更新、78训练前向/反传，另120encoder/532query及9纯张量autograd；0完整训练。双CPU进程Gloo初始化失败，0更新；GPU未运行。初版及当前源码快照并存，旧检查点恢复须匹配签名。
+
+> **结果与直接下一**：共享/A/B验证均无零面，C验证和测试共同像素率0/4、三维联合率null；缺seed29/43，均值为空。下一正式集成五篇混元3D候选及Lab154读者页/交互，验资源包/导航/公式/搜索/移动阅读。正式349+7仍不变。World正文仍未读，其余家族/17方向/Datawhale逐篇与公开验收继续；本批0新全文信用/依赖/权重/API/GPU/费用/代理/浏览器。私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab154资产链与分项评分）**：2026-10-25，Goal active，父e10740c3。新增star3d_assets、asset_cli/view_asset：真实网格/UV/glTF、回读BVH几何与材质/新灯评分。原训练源码及500项旧文件保持；本批0神经/反传/更新。见hunyuan-3d-lab-assets-v1/adoption-next.md及Lab的AMENDMENTS_02。
+
+> **实际检查**：当前30项mechanics（历史28另存）、10项场文件合同通过；五对解析资产中正对照通过、复制背星/薄片/灰材质/烘焙明暗均被相应门拒绝。官方glTF Validator 2.0.0-dev.3.10对12资产报0错0警告，教学star贴图UNUSED_OBJECT信息保留；坏偏移负例报4错。最新asset-package-v2在包外无truth/生成器/Torch，40组重渲染数组逐位一致，Python socket限制非OS沙箱。
+
+> **仍须继续**：12步小模型场仍无零面，只记failure.json，不造资产。下一步逐视图C推理/共同指标、全对象分母/Wilson/多seed汇总、完整CPU验证选点与恢复/GPU合同、推理生产器队列，再五篇/实验页交互正式集成。正式349+7不变，World正文未读。新读glTF有限段与官方工具README/API包装，不计标准/论文全文或新Datawhale信用。临时取得校验器仅缓存，项目依赖未改；无代理/权重下载/API/GPU/费用/浏览器。全书/家族/公开验收继续，私有备份未公开/complete。
+
+
+> **最新续作定位（Lab154原创三维实验核心）**：2026-10-25，Goal active，父0e7543ae。labs/154-star-surface已建立解析数据、两网络四配置、CPU诊断/恢复及包外场推理。见hunyuan-3d-lab-core-v1/adoption-next.md、Lab的README/AMENDMENTS_01；五候选仍在hunyuan-3d25-adoption-v1/candidates。
+
+> **实际证据**：20对象/40输入包/140真值视图检查通过；当前core23检查（历史22另保留）。四配置各12步并从5步新进程续7步，四组89张量叶及后续采样/loss/lr逐位一致，checkpoint容器hash不同。实际168顶层前向、另5encoder/16query、84反传、76更新，0完整训练。推理改名/包外/分块恢复一致，坏块拒绝；仅Python socket阻止/输入hash检查，不称OS沙箱。
+
+> **未完成与下一**：16³诊断场全为内部、没有零面，未生成合格资产。先实现marching tetrahedra、UV/glTF和真正文件回读分项评分/正负对照，再完整训练入口/验证选点与多GPU配置执行约定、包外资产重建、五篇/实验页交互正式集成。正式349+7不变。glTF本批只新增3.8文字阅读，buffer未读；0论文全文/新Datawhale信用。无代理/安装/权重下载/API/GPU/费用/浏览器，旧审阅试听不扩。全部家族/17方向/逐篇与公开验收继续，保持私有备份，未公开/complete。
+
+
+> **最新续作定位（混元2.5带读与原创三维实验协议）**：2026-10-25，Goal active，父ec6be4ec。RomanTex v1/MaterialMVP v2/FlashVDM v2采用范围实际读23文本页、19图页，三篇均部分阅读；glTF新读坐标/单位段与B.3，0全文/新Datawhale信用。见reading/hunyuan-3d25-adoption-v1.md与hunyuan-3d25-adoption-acceptance-v1.json。
+
+> **写作与检查**：补2.5独立带读，五候选40节30题/10显示公式/14本地链接通过；15原创NumPy算术/反例检查，0神经/梯度/更新。实验完整协议v1已写定两视图条件、厚牌环把与星标签、材质/照明、划分、两模型及对照、CPU到多GPU预算、恢复、隔离、回读评分与包外重建；尚无实验代码/数据/新Lab，设计不等于实验验收。
+
+> **直接下一**：按hunyuan-3d25-adoption-v1/adoption-next.md与experiment-design.md实现原创实验，先解析/评分正负对照，再12步诊断/恢复/文件与包外验证，五篇与实验共同正式集成。正式349+7不变，World正文仍未读。MaterialMVP后修订不倒填2.5；LATTICE与第三embedding未公开处不补写。无权重/安装/代理/API/GPU/费用/浏览器；旧审阅试听不扩用。全部家族/17方向/逐篇/公开验收继续，保持私有备份，未公开/complete。
+
+
+> **最新续作定位（混元2.1 PBR与独立带读）**：2026-10-25，Goal active，父ad16bf61。25源锁：19全文/4部分/1未读/规范1部分段落。见reading/hunyuan-3d-pbr-v1.md与hunyuan-3d-pbr-acceptance-v1.json。
+
+> **检查与写作**：30CPU检查，2Ref/3Pose/1ImageProj真实数值前向、2autograd、0更新；原创小投影载体/reshape适配/选角记录器单列。两头V布局与逐材质计算不等价，half位置图跨层污染已给小例；未推断预训练质量。新增2.1带读、四候选32节24题/7公式/9本地链接通过，正式349+7不变。
+
+> **直接下一与保持**：按hunyuan-3d-pbr-v1/adoption-next.md核2.5必要RomanTex/MaterialMVP/FlashVDM一手范围、写2.5带读，再完整原创实验。暂无完整设计/新Lab；主GLB/完整PBR训练未运行，4夹具不当模型媒体。World正文未读、2.5未知不补写。docs/labs与旧候选保持；0权重/安装/API/GPU/代理/费用/新Datawhale信用，无browser/preview。旧审阅试听不扩；全部家族/17方向/逐篇/公开验收继续，私有备份未公开/complete。
+
+
+> **最新续作定位（混元三平面查询与2.0 Paint）**：2026-10-25，Goal active，父ceba7e15。13新源锁中11全文/1部分/1未读，旧OSG源复用不增信用。见reading/hunyuan-3d-paint-v1.md与hunyuan-3d-paint-acceptance-v1.json。
+
+> **检查与写作**：36CPU检查通过，59参数场解码器2顶层前向/6内部SDF/8内部MLP、1autograd、0更新；注意力/UNet记录器单列。三候选各8节6题、5公式/5本地链接通过，正式349+7不变。实际六相机、12潜通道、参考t0、Turbo10点、未启神经超分、UV顺序与平方倒数补洞已写清。
+
+> **直接下一与保持**：按hunyuan-3d-paint-v1/adoption-next.md进2.1 PBR共享参考/3D RoPE/通道与导出，补2.5必要来源和两独立带读，再完整原创实验。暂无完整设计/新Lab；World正文未读、2.5未知不补写。docs/labs与旧三候选保持；0权重/安装/API/GPU/代理/费用/新Datawhale信用，无browser/preview。旧审阅试听不扩；全部家族/17方向/逐篇/公开验收继续，私有备份未公开/complete。
+
+
+> **最新续作定位（混元三维形状源码与三候选）**：2026-10-25，Goal active，父1c893ba3。56新源锁中36直接全文/2映射全文、10直接部分/2映射部分、4未读/2仅身份；另3旧许可完成范围映射。见reading/hunyuan-3d-code-v1.md与hunyuan-3d-code-acceptance-v1.json。
+
+> **检查与写作**：54CPU检查通过，5真实小组件顶层前向、3autograd、0优化更新；参考/MC记录器单列，没有完整模型/网格生成。家族与2.0候选v2、新1.0带读各8节6题，5公式/5本地链接通过；正式349+7不变。Lite/Std、三种归一化、4096/DINOLarge、MoE与Flow正向/终点零步长、MC端点差异已记录。
+
+> **直接下一与保持**：按hunyuan-3d-code-v1/adoption-next.md补1.0三平面查询、2.0 Paint及2.1 PBR/RoPE/UV必要链，再2.1/2.5独立带读与完整原创实验。当前无完整实验设计/新Lab；World正文未读、2.5未知不补写。docs/labs和旧候选保持；0权重/安装/API/GPU/代理/费用/新Datawhale信用，无browser/preview。旧审阅试听不扩；其余家族/17方向/逐篇阅读/公开验收继续，私有备份未公开/complete。
+
+
+> **最新续作定位（混元三维四报告首批已读）**：2026-10-25，Goal active，父42599c1e。1.0v5/2.0v5/2.1v1/2.5v1共67文字页、34原页图表及3英文README全文完成；4旧Datawhale记录映射不增信用。详reading/hunyuan-3d-primary-v1.md与hunyuan-3d-primary-acceptance-v1.json。
+
+> **产物与下一**：家族专题/2.0带读两候选各8节6答案，3公式/3本地链接与14组原创算术通过；正式349+7不变。按hunyuan-3d-primary-v1/adoption-contract.md核必要源码与采样/归一化/SDF/Flow/PBR/RoPE疑点，补1.0/2.1/2.5独立带读、完整原创实验，再世界表示。当前无新Lab编号或完整实验设计，不把笔记/算术当模型运行。
+
+> **边界与保持**：World2固定仓库/摘要身份，正文未读；2.5架构未知不从2.1补写；下载的许可/翻译/世界文档未读。docs/labs不变，0神经/训练/GPU/API/权重/依赖/代理/费用，无browser/preview。旧试听/审阅不扩。其余家族/17方向/Datawhale/整书公开验收继续，私有备份，未公开/complete。
+
+
+> **最新续作定位（混元声音/Lab153四正式页完成）**：2026-10-25，Goal active，父d789a3c3。models/hunyuan-audio、papers/hunyuan-foley/hunyuan-auk、labs/beat-preservation，两交互与198资源本地验收完成；正式349内容+7导航（180课程/46模型/58带读/64实验/1资源）。详reading/hunyuan-audio-formal-v1.md与hunyuan-audio-formal-acceptance-v1.json。
+
+> **实际检查**：385测试、1次成功构建，288时间状态/72声音状态/504指标、32种22px布局、24答案/9公式、5搜索/4进度收藏/4复制/4互链通过；197资源HTTP摘要和浏览器下载9593成员包一致。56新规则例+16既有神经WAV，不新增推理；原64主输出协议64/64、严格成功0/64保持，完整学习/GPU仍设计。72WAV元数据与一次静音播放时钟核验，不冒充人工听核。
+
+> **直接下一与保持**：按hunyuan-audio-formal-v1/adoption-next.md进入已登记“三维与世界表示”关键原文，继而翻译/专用、其余家族/17方向/Datawhale/整书公开验收。53源锁/3候选/8旧正文/9593 Lab包成员保持；0新神经/优化/GPU/API/权重/依赖/代理/费用/通读信用。自有浏览器与4213预览已关且终态，旧Chrome空白页状态仍未知。旧B试听/旧审阅不扩；私有备份，未公开/complete。
+
+
+> **最新续作定位（Lab153完整CPU流程完成）**：2026-10-25，Goal active，父3560a127。两组连续6与2+4的187张量及全部状态一致；20采样续跑、37训练坏状态、46生成坏状态/文件改变、13评分反例与8读取/结构检查通过。详reading/beat-preservation-recovery-v1.md与beat-preservation-recovery-acceptance-v1.json。
+>
+> **结果与包外**：64主要输出协议全过，事件/时刻/顺序/峰值/背景/波形/严格成功全0，E保留0/56。9593成员34921519B包外20命令（19成功+1预期覆盖拒绝），6953数据/八视图重建、150实际产物逐字节同。最长仍6步，2000步三seed/GPU仍设计；本地38与包外24次更新均为重复诊断，不能相加当完整学习。
+>
+> **直接下一**：按beat-preservation-recovery-v1/adoption-next.md接混元声音专题、Foley/AuK两带读、Lab153正式页与两交互。正式345+7未增；完整首版其他家族/17方向/Datawhale逐篇/公开验收继续。
+>
+> **边界与保持**：余弦末次应用值和评分自报分母已修正，旧源/运行保留；135本地/130包外pt仅本地，6212运行视图可重建。旧7204核心文件及旧正式页/其他Lab的Git内容保持，四核心说明/读取校验有before。无新上游通读、Datawhale信用、权重下载/安装/推理API/GPU/代理/费用/听核。旧试听审阅不扩，无新browser/preview，旧Chrome空白页关闭未知。私有备份，未公开/complete。
+>
+
+
+> **最新续作定位（Lab153设计v2与核心完成）**：2026-10-25，Goal active，父2b926662。768世界/6144请求独立核验；79524参数两组模型、26模型/51协议/29评分夹具通过，96事件时间对齐表完成。详reading/beat-preservation-core-v1.md与beat-preservation-core-acceptance-v1.json。
+>
+> **包外与范围**：7208成员核心包逐项核验，6953数据文件包外重建同字节；本地11forward入口/5完成/1autograd，包外另1次batch8前向，0更新。8规则正确与21负例不代表神经质量；1展开图192帧静态目检，无新听核。首次列表/元组比较错误保留，原数据未改。
+>
+> **直接下一**：按beat-preservation-core-v1/adoption-next.md接连续6与2+4训练状态、32步Euler采样恢复、64有限请求文件评分与实际读取审计，再声音专题/两带读/Lab正式页交互。完整2000步三seed与GPU仍设计，正式345+7不变；G/E物理根分开、G说明已补幅度。
+>
+> **保持**：旧正式页/Lab/候选Git内容不改；无新上游通读/Datawhale信用、权重/安装/API/GPU/代理/费用。旧试听审阅不扩，无新browser/preview，旧Chrome空白页关闭未知。全部家族/17方向/逐篇阅读/整书公开验收继续，私有备份，未complete。
+>
+
+
+> **最新续作定位（混元声音采用源码与完整设计完成）**：2026-10-25，Goal active，父ee354be8。41固定源（37全文/4部分），63CPU检查、41设计预检；三候选v2各8节6题/共5公式。详reading/hunyuan-audio-code-v1.md与hunyuan-audio-code-acceptance-v1.json。
+>
+> **直接下一**：按hunyuan-audio-code-v1/adoption-next.md实施拟用Lab153“敲对拍点，保留背景”。768世界/6144请求、模板隔离、两组完整2000步三seed、训练采样恢复与文件联合评分已有设计；当前尚无Lab153实现目录。正式仍345+7，再接声音专题/两带读/Lab正式页及交互。
+>
+> **证据与边界**：两轮合计12真实小组件顶层前向/8autograd/0更新；CFM/视频读者/ODE替身另记，8规则PCM只内存回读，无新听核。Foley插值/同步/时间、AuK softmax/语义音频/CFG等价/分流默认已核；v1精确浮点比较失败保留，v2容差修正通过。旧正文/Lab与primary候选未改；无新GPU/API/权重/安装/代理/费用。旧试听审阅不扩，无新browser/preview，旧Chrome空白页关闭未知。全部家族/17方向/Datawhale/公开验收继续，私有备份，未complete。
+>
+
+
+> **最新续作定位（混元声音原文批次完成）**：2026-10-25，Goal active，父fcf60ac4。Foley v1/AuK v1共43页文字、27原页图，另7静态图/裁图；24说明配置许可（17直接/7映射）已读。三候选各8节6题，49算术通过；见reading/hunyuan-audio-primary-v1.md与hunyuan-audio-primary-acceptance-v1.json。
+>
+> **直接下一**：按hunyuan-audio-primary-v1/adoption-next.md核同步注入/交错RoPE/时间符号、AuK两路条件/分流/少步覆盖，再原创“敲对拍点，保留背景”完整设计与实现、正式页交互。Foley是视频配声、AuK是语音生成编辑；正式仍345+7，尚未新增Lab编号或完成实验设计。
+>
+> **边界**：0模型前向/反向/更新、0新权重/安装/API/GPU/代理/费用/听核/Datawhale信用。首次LFS指针图片失败及错误PNG假定保留，实际3对象OID核准，pan_chart为WEBP。未改旧正文/Lab、未重跑旧实验；只对本批源核哈希。旧试听审阅不扩；无新browser/preview，旧Chrome空白页关闭未知。所有家族/17方向/阅读/整书公开验收继续，私有备份，未complete。
+>
+
+
+> **最新续作定位（混元视频/Lab152四正式页完成）**：2026-10-25，Goal active，父5af88202。models/hunyuan-video、papers/hunyuan-video/video15、labs/turning-boat，两交互与64资源完成本地验收；正式345内容+7导航（180课程/45模型/56带读/63实验/1资源）。见reading/hunyuan-video-formal-v1.md与hunyuan-video-formal-acceptance-v1.json。
+>
+> **验证与边界**：379测试/两构建，192交互状态，32种22px明暗/宽度布局，24答案/9设计节/46公式，搜索/收藏/阅读进度/复制/互链/导航及实际19382成员下载通过。首轮长行内公式在320px溢出已修复复验；首次STA装饰器适配失败也保留。Lab代码与48条质量全0不变；完整2000步/三种子/GPU仍设计。本批3次真实STA函数调用/27行，不是GPU核或神经运行。
+>
+> **直接下一与保持**：按hunyuan-video-formal-v1/adoption-next.md进入Foley/AuK声音关键一手资料，再混元其余多模态/专用、全部家族/17方向/Datawhale/整书公开验收。65旧源锁、8可逆互链、所有Lab Git内容保持；本批仅重哈希采用STA源，不新增全文/媒体信用或宣称重读全部缓存。自有Playwright与4212预览已关闭且终态，旧Chrome空白页关闭状态仍未知。旧试听/审阅授权不扩，0新权重/依赖/API/GPU/代理/费用；私有备份，未公开/complete。
+>
+
+> **最新续作定位（Lab152完整CPU流程完成）**：2026-10-25，Goal active，父67acb293。三组6与2+4完整训练状态各179张量一致；30暂停点/6完整续跑、40训练坏状态、42生成坏状态/7文件变更、26评分文件反例及实际读取审计完成。详reading/turning-boat-recovery-v1.md与turning-boat-recovery-acceptance-v1.json。
+>
+> **实际结果与包外证据**：48主要输出协议/复制首帧通过，外观/背景/顺序/路径/严格成功全0；text两条件同，其他两组有数值响应。包外35步骤（34成功+1预期覆盖拒绝），624PNG/58文件同，当前19382成员34997874B包已逐成员核验。原核心重建16394数据本批重哈希复用；本地2064前向/144反向/36更新，包外同量，最长6步，完整2000步/三种子/GPU仍设计。
+>
+> **直接下一与保持**：按turning-boat-recovery-v1/adoption-next.md接视频模型/两带读/Lab四正式页和交互。正式341+7不变；3124旧缓存/65历史/31锁/旧Lab含5223 Lab151与16484核心Lab152/324正式源/303旧张量保持，3说明有before，新增.pt精确排除。新2本地框架快照仅部分读；508本地/508包外pt只本地。首次容器根名比较失败保留，原数值/PNG无分歧，未改生产代码。无新GPU/推理API/下载权重/安装/代理/费用/Datawhale信用，无新browser/preview，旧Chrome空白页关闭未知；旧试听/审阅不扩。所有既定范围继续，私有备份，未complete。
+>
+
+
+> **最新续作定位（Lab152完整设计与核心完成）**：2026-10-25，Goal active，父e64ff307。原创“让纸船按序转弯”：256世界/2048任务、26624帧引用独立像素审计、74256参数，39模型/23协议/46评分/25设计检查通过；详reading/turning-boat-core-v1.md与turning-boat-core-acceptance-v1.json。
+>
+> **实际范围与直接下一**：0优化器更新、0神经视频评分。本地27模型入口/22完成/5拒绝/7autograd，包外另1默认形状前向；16484成员核心包已解压核验，16394数据文件包外重建同字节。按turning-boat-core-v1/adoption-next.md接真实6与2+4训练恢复、48请求生成恢复/文件评分/实际读取审计，再混元视频三正文和Lab正式页交互。完整2000步三种子/GPU仍设计，正式341+7不变。
+>
+> **保持与边界**：3124旧缓存/65历史/30候选锁/旧Lab与5223当前Lab151/324正式源/303张量保持。0新权重/依赖/API/GPU/代理/费用/Datawhale信用，无新browser/preview，旧Chrome空白页关闭未知。8规则GIF仅解码104帧、1展开图目视，不称播放或模型生成。旧试听审阅不扩；全部家族/17方向/阅读/公开验收继续，私有备份，未complete。
+>
+
+
+> **最新续作定位（混元视频必要源码批次完成）**：2026-10-24，Goal active，父65d697be。50固定源，23直接全文/2去重全文/11部分，14未读；78CPU检查，真实小PatchEmbed6入口/5完成、1autograd、0更新，另2解析回调。三候选v2各8节6题。详reading/hunyuan-video-code-v1.md与hunyuan-video-code-acceptance-v1.json。
+>
+> **直接下一**：按hunyuan-video-code-v1/adoption-contract.md完成“纸船按序转弯”原创完整设计/实现/恢复/文件评分，再三正文、实验和交互。已闭合时间方向/Q+1、首潜帧替换、基础65/SR98、SSTA代码并集与论文交集、5秒topk32、SR条件撤除/随机源；正式341+7不变。没有完整生成器/GPU/媒体质量证据。
+>
+> **保持与边界**：3074旧缓存/65历史/29候选锁/旧Lab与5223当前Lab151/324正式源/303张量保持。新增50缓存仅本地，无新权重/安装/API/代理/费用/Datawhale信用；diffusers/einops未安装，以明示AST/环境适配限定检查。旧试听审阅不扩，无新browser/preview，旧Chrome空白页关闭未知。所有家族/17方向/阅读/公开验收继续，私有备份，未complete。
+>
+
+
+> **最新续作定位（混元视频原文批次完成）**：2026-10-24，Goal active，父7613ebc5。原版v6与1.5v2共49页文字/34页原页图，43文件（31直接全文/12去重全文），三候选各8节6题；9组58算术与43公式语法通过。详reading/hunyuan-video-primary-v1.md和hunyuan-video-primary-acceptance-v1.json。
+>
+> **直接下一与边界**：按hunyuan-video-primary-v1/adoption-next.md核时间方向/首帧条件/SSTA掩码与SR98通道等采用源码，再原创“纸船按序转弯”完整实验及正式页交互。正式341+7不变；Foley/AuK仅身份发现、README未读，新音视频均未播放/听核，0神经/GPU/API/权重/安装/代理/费用/Datawhale信用。旧试听审阅不扩。
+>
+> **保持**：2923旧缓存/65历史/28候选锁/旧Lab与5223当前Lab151/324当前正式源/303张量通过；新151缓存仅本地。时间记法、SSTA N/B与AND、计时口径、根JSON尾逗号、许可文本差异保留。无新browser/preview，旧Chrome空白页关闭未知。全部家族/17方向/多模态/阅读/公开验收继续，私有备份，未complete。
+>
+
+
+> **最新续作定位（混元图像/Lab151四正式页完成）**：2026-10-24，Goal active，父399c4ff7。models/hunyuan-image、papers/hunyuan-dit/image30、labs/preserve-edits，两原创交互与67资源完成本地验收；正式341内容+7导航（180课程/44模型/54带读/62实验/1资源）。见reading/hunyuan-image-formal-v1.md和hunyuan-image-formal-acceptance-v1.json。
+>
+> **验证与边界**：374测试/两构建、395实际交互状态、32明暗22px布局、24答案/9设计节/6公式、搜索/四收藏进度/3复制/4互链/移动导航/实际下载5223成员通过。768px旧顶部导航溢出经6px间距修复并新构建验收。Lab151仅README澄清18条组成，运行源与其余5222包成员不变；当前18输出质量全0，完整学习与GPU仍设计，本批0神经。
+>
+> **直接下一**：按hunyuan-image-formal-v1/adoption-next.md进入混元视频与声音关键一手资料，继续其余多模态/专用/全部家族/Datawhale/17方向/整书验收公开。2923缓存/65历史/28候选锁/旧Lab与5223当前Lab151文件/303张量保持，11可逆互链；首次错误记录保留。旧试听与审阅授权不扩。自有Playwright与预览已关且终态，旧Chrome隔离空白页仍未知。私有备份，未公开/complete。
+>
+
+
+> 2026-10-24续更：Lab151三组真实6步/完整恢复、神经生成与链式条件、15文件评分/读隔离/完整包外通过；18请求质量全0，正式337+7。下一preserve-edits-recovery-v1/adoption-next.md接图像四正式页两交互与本地验收，再所有既定家族/多模态/Datawhale/17方向/整书验收公开。完整学习/GPU仍设计，Goal active、私有备份。
+
+
+> 2026-10-24续更：原创Lab151完整设计/512世界4096图3584请求/155744参数核心、51模型22协议11评分与包外通过；0更新，正式337+7。下一preserve-edits-core-v1/adoption-next.md接训练/生成完整恢复、文件评分/实际读审计，再图像四正式页两交互；全部其他家族、多模态、Datawhale、17方向与验收公开保留。Goal active、私有备份。
+
+
+> 2026-10-24续更：混元图像必要源码33全文/1部分，另1可选容器未读；131检查、15真实组件前向、9autograd，三候选v2各8节6题完成。正式337+7不变。直接按hunyuan-image-code-v1/adoption-contract.md完成原创条件编辑实验完整设计/实现/恢复及正式集成；其他家族、多模态、Datawhale与整书验收公开全部继续。Goal active、私有备份。
+
+
+> 2026-10-24续更：混元图像生成原文42页文字/22页图表、20直接+5去重全文/2部分、6图，三候选各8节6题与54算术检查完成；正式337+7不变。按hunyuan-image-primary-v1/adoption-next.md继续必要采用源码、原创实验完整设计/实现与正式集成，再所有既定多模态/家族/Datawhale/整书公开。Goal active，持续私有备份。
+
+
+> 2026-10-24续更：混元OCR四正式页、两交互/82资源本地验收；正式337+7，369测试/三构建。下一按hunyuan-ocr-formal-v1/adoption-next.md进入关键图像生成，再其余多模态/家族/Datawhale/整书验收公开。Goal active，私有备份。
+
+
+> 2026-10-24续更：Lab150完整CPU训练/生成恢复/独立评分/读隔离/包外通过，实际最长6步，24请求质量全0；正式333+7未变。下一按faithful-cells-recovery-v1/adoption-next.md接模型/两带读/Lab四正式页、两交互与下载阅读验收，再其余已批准多模态/家族/Datawhale/整书公开。Goal active、私有备份，不把CPU流程等同完整学习或全书完成。
+
+
+> 2026-10-24续更：Lab150原创核心/3856图7712任务、41模型/8目标/全部协议与3891成员核心包外完成；0更新/质量成绩，完整训练生成恢复与四正式页待续。正式333+7；按faithful-cells-core-v1/adoption-next.md直接接完整CPU流程，再所有既定多模态/家族/Datawhale/整书验收公开。Goal active、私有备份。
+
+
+> 2026-10-24续更：OCR评分/后处理采用核查和三候选、Lab150完整设计v2完成；10完整/3部分、32规则/12损失/19设计预检，1求导/0神经更新。正式333+7不变，直接按hunyuan-ocr-integration-v1/adoption-next.md实现原创Lab150核心与完整CPU流程，再四正式页。所有既定家族/阅读/验收公开范围不缩，Goal active、私有备份。
+
+
+> 2026-10-24续更：OCR19完整源码/配置与1部分、30几何/3RoPE/8草稿CPU合同完成，4顶层小组件/6求导/0更新；评分/后处理、候选正文与Lab150完整设计/实现待续。正式333+7保持，按hunyuan-ocr-code-v1/adoption-next.md；全部既定家族/阅读/验收公开范围不缩，Goal active、私有备份。
+
+
+> 2026-10-24续更：混元视觉/OCR两版原文77页与31页图表、15完整文件/1部分已读；必要采用源码与Lab150完整设计/实现待续，正式333+7保持。HY2有界重查仍验证页。下一hunyuan-vision-ocr-primary-v1/adoption-next.md，全部既定多模态/家族/Datawhale/验收公开范围保留；Goal active，持续私有备份。
+
+
+> 2026-10-24续更：Hy4模型/带读/Lab149三正式页、两交互/129资源本地验收；正式333+7，360测试/两构建。下一按hunyuan-hy4-formal-v1/adoption-next.md补HY2来源与混元关键多模态，再其他家族/Datawhale/整书验收公开；Goal active，私有备份。
+
+
+> 2026-10-24续更：Lab149完整CPU流程与包外验收已成，6与2+4完整状态、生成恢复和评分/实际隔离通过；短训练12请求正确0/合法协议0，完整学习/GPU仍设计。正式330+7不变。下一index-reuse-recovery-v1/adoption-next.md接Hy4三正式页/两交互/本地验收，再其余既定范围。Goal active，私有备份。
+
+
+> 2026-10-24续更：Lab149原创核心与包外验收已成，默认311365参数、162模型合同；完整训练/生成恢复/评分尚未接，正式330+7不变。下一按index-reuse-core-v1/adoption-next.md完整流程→Hy4正式集成；其他混元/家族/多模态/Datawhale/整书验收公开保持，Goal active。
+
+
+> 2026-10-24续更：Hy4采用源码/真实词表与CPU算子合同已成，Lab149设计v3改为iHC式读写/signed索引/sink；正式330+7不变。下一直接Lab149实现→完整流程→正式集成，其他家族/多模态/Datawhale/整书验收公开保持。见reading/hunyuan-hy4-code-v1.md；Goal active。
+
+
+> 2026-10-24续更：Hy4原文/模板检查、两候选与Lab149完整设计已成，正式330+7未变。下一采用源码/CPU合同→Lab149→正式集成，iHC文章与HY2缺口、其他混元多模态/家族/Datawhale/整书公开保持。见reading/hunyuan-hy4-primary-v1.md；Goal active，私有持续备份。
+
+
+> 2026-10-24续更：Hy3模型/带读/Lab148三正式页、两交互/124资源本地验收；正式330+7，355测试/两构建。下一HY2完整原文缺口、Hy4/相关多模态，再其他家族/Datawhale/整书验收公开；详reading/hunyuan-hy3-formal-v1.md，Goal active。
+
+
+> 2026-10-24续更：Lab148完整CPU流程与包外已成，6与2+4/待核恢复精确，三路径18请求均0正确。下一Hy3模型/带读/Lab148三正式页、交互下载/本地验收；完整学习/多GPU仍设计，正式327+7，其他家族/阅读/整书验收公开保持。见rule-drafts-recovery-v1/adoption-next.md，Goal active。
+
+
+> 2026-10-24续更：Lab148原创核心data-v2/model-v4已成，395632参数、284模型/18目标检查；MTP位置缺口与缺失任务名泄漏已修。下一训练/推测恢复/读隔离/评分/完整包外和Hy3正式集成；正式327+7，全部家族/阅读/整书验收公开保持。见rule-drafts-core-v1/adoption-next.md，Goal active。
+
+
+> 2026-10-24续更：Hy3当前采用训练/服务边界已核，62合同/24求导、四新完整指南；直接实现Lab148，再正式集成，未采用框架不扩大前置审计。正式327+7及全部家族/阅读/整书验收公开范围保持。见hunyuan-hy3-integration-v1/adoption-next.md，Goal active。
+
+
+> 2026-10-24续更：Hy3采用骨干/分词合同与训练数据反例完成，88CPU检查/19数据案例，完整模型/服务和Lab148仍未实现；下一按hunyuan-hy3-code-v1/adoption-next.md。正式327+7，全部家族/阅读/整书验收公开范围保持，Goal active。
+
+
+> 2026-10-24续更：Hy3预览/正式原文、模板有限检查及两候选/Lab148完整设计已成，正式327+7未变。下一采用源码/CPU合同与Lab148实现，HY2缺口、Hy4和其他既定家族/多模态/Datawhale/整书继续；见reading/hunyuan-hy3-primary-v1.md。Goal active，持续私有备份。
+
+
+> 2026-10-24续更：TurboS/T1/带读/Lab147四正式页与两交互/119资源本地验收，正式327+7，349测试/一构建。下一混元后续语言与多模态及原家族/Datawhale/整书范围不缩，HY2原文仍缺；详reading/hunyuan-turbos-formal-v1.md。Goal active、持续私有备份、未公开。
+
+
+> 2026-10-24续更：Lab147训练/生成恢复/独立评分/读隔离及完整CPU包外验收完成，采用runtime-source-v2；见reading/state-budget-recovery-v1.md。下一TurboS/T1/带读/Lab147四正式页、交互和下载验收；完整学习/RL/多GPU仍设计，其他整书范围保持。正式323+7，Goal active，未公开。
+
+
+> 2026-10-24续更：Lab147核心数据/协议/混合模型及有限CPU/包外验收完成；采用data-v2/bytes147-v2，见reading/state-budget-core-v1.md。下一训练/生成落盘恢复、读隔离/独立评分与完整Lab包，后正式集成。其余整书范围保持，正式323+7，Goal active，未公开。
+
+
+> 2026-10-24续更：TurboS采用Mamba2构造源码/CPU合同完成，48核心/6整块及缓存边界已核，最终cpu-contracts-v3；详reading/hunyuan-turbos-code-v1.md。直接Lab147实现与正式集成；HY2原文及其余整书范围保留。正式323+7，Goal active，持续私有备份，未公开。
+
+
+> 2026-10-24续更：TurboS/T1原文首批、版本映射与三候选/Lab147完整设计完成，详reading/hunyuan-turbos-primary-v1.md。下一Mamba2采用算法/源码/CPU合同和Lab147；HY2原文缺口仍在，其他家族/多模态/Datawhale/整书公开范围保留。正式323+7、Goal active、未公开。
+
+
+> 2026-10-24续更：Dense/A13B/带读/Lab146四正式页与两交互/74资源本地验收；正式323+7、343测试/一构建。下一混元其余语言/多模态及原家族/Datawhale/整书范围不缩，详reading/hunyuan-dense-a13b-formal-v1.md；Goal active、持续私有备份、未公开。
+
+
+> **2026-10-24 Lab146续作**：v2数据去重、原创模型/模式协议、短训练与生成恢复、评分/读隔离、便携包完成；旧v1初值重叠已保留并替代，详reading/mode-boundaries-lab-v1.md。下一Dense/A13B/带读/Lab146四正式页与本地验收。正式319+7，完整训练与多GPU仍完整设计；其他混元/家族/多模态/Datawhale/整书公开范围不缩，Goal active。
+
+
+> **2026-10-24代码合同续作**：Dense/A13B采用语言源码、词表及CPU合同完成本批；见reading/hunyuan-dense-a13b-code-v1.md。直接Lab146实现及正式集成，其他混元/家族/多模态/Datawhale与整书公开范围保持；正式319+7，Goal active。
+
+
+> **2026-10-24续作**：Dense/A13B原文、模板与三候选/Lab146完整设计完成研究批，见reading/hunyuan-dense-a13b-intake-v1.md。正式仍319+7；完整采用源码/小配置合同、Lab146实现及正式集成待续。其他混元语言/多模态、其他家族、Datawhale与整书公开验收范围不缩，Goal active。
+
+
+> 2026-10-23续更：Large模型/带读/Lab145三正式页、两交互与69资源本地验收完成；正式319+7，337测试/一构建、576交互状态与搜索/书签/下载通过。下一继续早期7B/A13B及既定混元语言/多模态分支、其余家族/Datawhale和整书公开。详reading/hunyuan-large-formal-v1.md；完整训练/GPU仍按批准设计，不新增云费。
+
+> 2026-10-23续更：Lab145原创便携实现/有限CPU验收完成；512世界/3072题、训练6与2+4及44token生成恢复、26坏checkpoint、62成员包外验证通过，6实际测试题0正确。正式仍316+7；直接下一Large三正式页/交互下载与本地验收。三seed完整训练/多GPU仍设计，其余整书范围不缩减。详reading/expert-cache-lab-v1.md。
+
+> 2026-10-23续更：Large采用源码累计完整与有限CPU合同完成，最终8模型/1键归一化/5分词组通过；新版两候选与Lab145完整设计已保存，直接下一Lab145便携实现与正式集成。全批31前向尝试/29完成、1反向、0更新，不代表原模型能力；0GPU/费用，正式316+7不变。详reading/hunyuan-large-code-v1.md，其余家族/多模态/Datawhale与整书公开范围保留。
+
+> 2026-10-23续更：MiniMax22页/623最新源锁对账，转混元Large：18文本/10原页、候选与Lab145完整设计和有限算术完成，正式316+7未变。下一固定源码/缓存/词表/损失合同、Lab145实现及正式集成；后续家族/多模态/Datawhale与整书公开不缩小。详reading/hunyuan-large-primary-v1.md。
+
+> 2026-10-23续更：MaxProof/Lab144两正式页、两交互与128资产本地验收完成；正式316+7，331测试/一构建、675DOM状态、搜索/书签/下载通过。下一核MiniMax既定范围与缺口，再其他家族/多模态/Datawhale和整书验收公开。在线/P/R GPU保持扩展设计，完整训练/GPU可选；详reading/maxproof-formal-v1.md。
+
+
+> 2026-10-23续更：Lab144在线CPU搜索/PATCH/排序/token预算/恢复/回放完成本批；两题16候选均无有效证明，16token仅接口诊断。121成员包外10命令0、五模型SHA一致、9JSON同字节。下一MaxProof/Lab144正式集成，再整书其余范围；正式314+7不变，GPU/完整训练仍可选设计。详reading/proof-population-online-v1.md。
+
+
+
+> 2026-10-23续更：Lab144神经训练入口及G/V/F各3更新、G1+2恢复、八组有限检查完成本批；RL全零奖励正确0更新。81成员训练包外8命令0/8产物同，v2仅2文档修订。下一在线神经搜索/PATCH/排名/实际token预算与全Lab正式集成；正式314+7不变，整书其余范围继续。详reading/proof-population-neural-v1.md。
+
+
+
+> 2026-10-23续更：Lab144标准库核心已完成本批；640题/6400配方、11组检查、51成员包外9命令0/21输出同字节。神经G/V/F/RL、真实分词器与训练恢复、全Lab包/正式集成仍下一。正式314+7不变，其余整书范围继续；完整训练/GPU可选，详reading/proof-population-core-v1.md。
+
+
+> 2026-10-23续更：MaxProof补34–71页，累计71文本/37原页；12解答读完但未比赛重评，10题有限精确核验与两个独立失败见证。v2补单点直线类别，原证据保留。新版候选/完整设计在maxproof-outputs-v1，下一直接Lab144内核/数据/搜索/恢复/必要模型与正式集成。正式314+7不变，其他家族/多模态/Datawhale/整书验收公开继续。
+
+> 2026-10-23续更：MaxProof已读报告1–33/71文字、15原页与博客155行/6图；八节候选/设计、231原创算术完成本批。34–71完整解答未读，Lab144与正式页未制作；正式仍314+7。来源算术、图表和协议差异保留，详reading/maxproof-methods-v1.md；下一续读D，再实验/正式集成与其余整书范围。
+
+> 2026-10-23续更：Speech/Lab143两正式页、两交互、64下载资产完成最终v2本地验收，正式314+7；326测试/两构建、完整浏览器/搜索/书签/下载通过。修复混合换行插入与320矩阵表头越界，保留失败/旧图。下一MaxProof实读及其他家族/多模态/Datawhale和整书验收公开；程序信号未听，完整训练/GPU不新增强制实跑。详reading/minimax-speech-formal-v1.md。
+
+> 2026-10-23续更：Lab143原创1024+64数据、八模型变体有限检查、完整训练入口/设计与57成员便携包完成；外部8命令0、14输出同字节，正式仍312+7。下一Speech/Lab143正式集成，再MaxProof/其他家族/多模态/Datawhale与整书验收公开；程序声音未听，完整训练/GPU不新增强制实跑。详reading/reference-voice-lab-v1.md。
+
+> 2026-10-23续更：Speech报告20文本页/9原页与指定发布/演示文字阅读、135密度积分/32离线合同、8节候选及完整实验设计完成；正式仍312+7。公开集粤语62/38、葡语70/71重复已记录，未听音频。下一Lab143便携实现与Speech正式集成，再MaxProof/其他家族/多模态/Datawhale和整书公开。详reading/minimax-speech-primary-v1.md，完整训练/GPU不新增强制实跑。
+
+> 2026-10-23续更：Music3/Lab142两正式页、两个交互和59下载资产完成本批本地验收，正式312+7；321测试/构建/浏览器/搜索/书签/移动/下载通过。首次音频请求取消汇总失败保留，阶段复现证明元数据重载取消，完整字节/播放/跳转通过；未实际听辨。下一Speech/MaxProof、其他家族/多模态/Datawhale与整书验收公开，完整训练/GPU不新增强制实跑。详reading/minimax-music3-formal-v1.md。
+
+> 2026-10-23续更：Lab142原创192世界/RVQ/层次AR+Flow有限诊断/完整设计/52成员便携包完成本批，包外9命令0/17输出一致；正式310+7。下一Music3/Lab142正式页交互下载验收，再Speech/MaxProof、其他家族/多模态/Datawhale和整书公开。新WAV未听，完整神经训练/GPU不新增强制实跑。详reading/music-hierarchy-lab-v1.md。
+
+> 2026-10-23续更：Music3固定一手/采用源码、574隔离检查、8节6答案候选及完整8节实验设计完成本批；正式310+7。下一Lab142原创RVQ/音乐素材与便携实现，再Music3正式集成；Speech/MaxProof、其他家族/多模态/Datawhale和整书公开继续。新音频未试听，完整训练/GPU仍设计不新增强制实跑。详reading/minimax-music3-primary-v1.md。
+
+> 2026-10-23续更：H3/Lab141两正式页、两个交互、171下载和本批本地验收完成，正式310+7；317测试/构建、浏览器/搜索/书签/移动与下载通过，工具参数失败和1张无效截图保留。下一Music3原文/配置/源码/音频，再Speech/MaxProof、其他家族/多模态/Datawhale和整书验收公开；完整训练/GPU不新增强制实跑。详reading/minimax-h3-formal-v1.md。
+
+> 2026-10-23续更：H3采用Ref2VA阅读、Lab141原创192世界/768请求/74820参数有限诊断、完整8节设计及165成员便携包完成本批，包外7命令0/140输出同字节；正式仍308+7。下一H3/Lab141正式页与交互/下载/本地验收，再Music3/Speech/MaxProof、其他家族/Datawhale和整书公开。完整训练/GPU仍设计不新增强制实跑。详reading/av-layout-lab-v1.md。
+
+> 2026-10-23续更：H3固定一手与历史正文/5图、采用实现行段、最终621项隔离CPU检查、8节6答案候选及8节完整实验设计完成本批；正式仍308+7。H3下一Ref2VA/预处理和Lab141/正式集成；Music3局部/Speech演示/MaxProof未读及其他家族/Datawhale全范围继续，完整训练/GPU不新增强制实跑。详reading/minimax-h3-primary-v1.md。
+
+> 2026-10-23续更：M3/M3.1、MSA、Lab140三正式页/两交互/37下载完成本批本地验收，正式308+7。313测试及一次构建、移动/深色/搜索/书签/下载通过；首集成锚点和截图/搜索验收脚本问题均留记录。下一其余MiniMax多模态/相关研究的原文与既有阅读对账，再其他家族/Datawhale、整书验收与公开。完整训练保留设计，不新增强制实跑。详reading/minimax-m3-formal-v1.md。
+
+> 2026-10-23续更：Lab140原创512世界/严格CSR/97280参数CPU梯度与三步恢复、31成员包已完成本批；包外六命令0、15输出同字节。MSA接口文档差异已定点澄清，正式305+7。下一M3/MSA/Lab140三正式页、交互/下载/浏览器验收，再全家族/多模态/Datawhale与整书验收公开。完整训练/GPU为设计。详reading/sparse-block-lab-v1.md。
+
+> 2026-10-23续更：M3/M3.1/MSAv2一手研究80源、30文本页/21原页、12静态图/两动画各5帧，253CPU检查及两候选/8节设计完成本批；正式305+7。M31公开权重索引已核。下一定点接口合同、Lab140便携实现与M3/MSA正式集成，再其余MiniMax/多模态/家族/Datawhale和全书验收公开。训练/GPU仍设计不新增强制实跑。详reading/minimax-m3-primary-v1.md。
+
+> 2026-10-23续更：M2.1/2.5/2.7对照与Lab139两正式页、两交互、59下载完成本批本地验收，正式305+7；308测试、浏览器/移动端/搜索/书签/下载通过，范围与失败保留。下一M3/M3.1原文/采用源码媒体，再其余MiniMax/多模态/其他家族/Datawhale及整书验收公开。大训练仍设计不新增强制实跑。详reading/minimax-followups-formal-v1.md。
+
+> 2026-10-23续更：Lab139原创256世界/程序选择/有界CPU诊断及56成员便携包完成，包外7命令通过；正式仍303+7。下一M2.1/2.5/2.7与Lab139正式内容/交互/下载/浏览器验收，再M3/M3.1/多模态/其他家族/Datawhale与完整首版公开。100步三seed/多GPU为完整设计，不新增强制实跑门槛。详reading/selection-lab-v1.md。
+
+> 2026-10-23续更：M2.1/2.5/2.7独立来源/35张静态图（2部分）/版本合同/精确选择算例及8节候选设计完成本批，正式仍303+7。下一可运行原创世界与选择实验、后续版本正式集成，再M3/M3.1/多模态/其他家族/Datawhale与整书完整验收公开。未采用演示及中译正文不计通读。详reading/minimax-m2-followups-v1.md。
+
+> 2026-10-23续更：M2/Forge/Lab138三正式页、两交互、29资产与本批浏览器/下载验收完成，正式303+7；完整设计在实验正文。下一M2.1/2.5/2.7及之后独立发布物/源码/媒体，系列报告不替代独立审阅。所有其他家族/多模态/Datawhale/整书最终验收公开不变。详reading/minimax-m2-formal-v1.md。
+
+> 2026-10-23续更：Lab138已实现512请求合同、祖先前缀三路径、全梯度/五步诊断恢复、虚拟队列恢复与27成员便携包；外部五命令通过，失败保留。新版候选在prefix-lab-v1，直接下一正式M2/Forge/实验三页和交互/下载/浏览器验收。正式300+7，其余版本/家族/多模态/Datawhale/整书公开范围不变。完整计时、在线训练与DDP仍设计。
+
+> 2026-10-23续更：M2固定源码/模板/5英文指南及23媒体已读；原版本失败保留，一处兼容小配置8前向1反向0更新、16模板/14解析核查完成。新版候选与完整实验设计在minimax-m2-code-v1；下一便携Lab138与正式M2/Forge集成，共享前缀张量仍待做。正式300+7；其他版本/多模态/家族/Datawhale/整书公开全范围不变。详reading/minimax-m2-code-v1.md。
+
+> 2026-10-23续更：M2系列v2原报告35文本页/18PNG（10图4表10式）与发布正文/配置研究完成此范围；1215调度/45lag/16前缀算术通过，两候选和完整后续实验设计落盘。正式仍300+7。下一固定M2源码/模板/采用指南、23博客媒体、便携实验与正式集成；其余版本/多模态/家族/Datawhale/整书公开不变。详reading/minimax-m2-primary-v1.md。
+
+> 2026-10-23续更：MiniMax‑M1/CISPO/Lab137三正式页、两交互/25下载完成本批本地验收；300内容+7导航。300测试/一次构建、浏览器与44实看PNG、最终v2真实下载外部五命令同参考，新增20前向197反向3诊断调用不作完整训练。下一MiniMax‑M2固定一手/采用源码与原创实验，全部后续家族、多模态、Datawhale和整书公开保留。详reading/minimax-m1-formal-v1.md；以下旧定位为历史。
+
+> 2026-10-23续更：Lab137数据/奖励/398976参数模型损失/固定batch恢复、完整训练设计与25成员便携包完成本批；真实解包五命令同参考，模型三诊断合59前向590反向9更新调用，不是完整RL。正式仍297+7，下一M1/CISPO/Lab137正式交互下载与网页验收，全部后续家族/多模态/Datawhale/整书范围保留。详reading/cispo-lab-v1.md。
+
+> 2026-10-23续更：M1/CISPO v1的22文本页/8PNG、采用发布物与90场景270有限差分、两候选和完整CPU至8GPU训练设计完成研究批；正式仍297+7。下一Lab137便携练习及适当有界实现，再M1模型/CISPO带读/网页验收，后续所有家族/多模态/Datawhale与整书范围保留。详reading/minimax-m1-primary-v1.md。
+
+> 2026-10-23续更：MiniMax01模型/带读/Lab136三正式页、两交互/13下载完成本批有界验收，现297内容+7导航。296测试、v1/v2/v3构建、真实浏览器与最终v2下载解包新算术/预算各1次；v3补长命令代码框/复制/三宽滚动，训练仍为设计。下一MiniMax‑M1/CISPO固定报告及采用源码实验，再其余家族/多模态/Datawhale与整书公开范围。详reading/minimax01-formal-v1.md；以下旧计数/下一步为历史。
+
+> 2026-10-23续更：Lab136算术/ID响应适配/请求导出、完整CPU至多GPU训练与资源设计及12成员便携v2包完成本批；实际3算术run、180合成计分对照，不包含模型训练。新版模型/论文候选已衔接，正式仍294+7。下一MiniMax01正式导航/交互/下载/浏览器验收，再全家族、多模态、Datawhale与整书范围。详reading/lightning-lab-v1.md。
+
+> 2026-10-23续更：MiniMax‑VL三核心文件/CLIP采用850行、41尺寸坐标/3合并参考、真实处理器与分词器完成有界检查；CPU视觉明确替代Flash且语言端仅捕获，已记录静默漏图等失败。新版模型与视觉伴读各8节6答案，正式仍294+7。下一MR-NIAH适配与完整Lab136设计/包/正式集成，再全家族、Datawhale与整书范围。详reading/minimax01-vision-v1.md。
+
+> 2026-10-23续更：MiniMax旧Text源码累计1701行/原生模型889行、14范围账和两个8节6答案候选完成本批；真实小模型35入口33完成/1反向，缓存失败与显式诊断分开保留。正式仍294+7。下一VL处理链、MR-NIAH适配、完整Lab136/正式验收；所有家族、多模态、Datawhale与整书范围保留。详reading/minimax01-code-v1.md。
+
+> 2026-10-23续更：MiniMax01 v1的68文本页/48页PNG/1细节、10固定文件范围/4许可重复映射、原创243组分块算术和MR-NIAH有界计分核查完成研究批；带读候选未正式集成，仍294内容+7导航。下一Text剩余缓存/解码与VL处理链、真实响应适配、模型专题和完整Lab136/正式验收，再全家族及其余整书范围。旧47记录对账不重复记新通读；详reading/minimax01-primary-v1.md。
+
+> 2026-10-23续更：GLM53模型、SAO/mHC带读、Lab133/134/135六正式页/三交互/26下载完成本批有界验收，现294内容+7导航；293测试、30浏览器状态/220数值、41接受截图，v4读者命令与自测前提修正核实。下一MiniMax既有阅读对账与官方历史至现代来源；GLM媒体/其他家族/多模态/Datawhale/整书与最终公开范围继续。详reading/glm53-formal-v1.md，以下旧计数和下一步属历史。
+
+> 2026-10-23续更：原创Lab133选择器432场景及三种子各1024步真实门训练完成，负结果/图表/便携包如实保留。下一GLM53/SAO/mHC与Lab133/134/135正式导航、交互、下载及浏览器验收；正式仍288内容+7导航，其余全书范围不变。详reading/indexpool-lab-v1.md。
+
+> 2026-10-23续更：Flash固定配置4次实际加载及随机小模型缓存/图片/预解码视频链路已核，视频多束已知失败如实保留；正式仍288内容+7导航。下一原创IndexPool133及GLM53/SAO134/mHC135正式集成，其他全书范围不变。详reading/glm53-pipeline-v1.md。
+
+> 2026-10-22续更：mHC v2共19页文字/14页PNG实际阅读，带读候选/Lab135及Flash两类12组前向梯度对照完成研究批；正式仍288内容+7导航。继续Flash配置迁移/缓存/视觉、IndexPool133和SAO134/mHC135/GLM53正式集成；其余全书范围保留，详reading/mhc-primary-v1.md。
+
+> 2026-10-22续更：SAO14页文字/14图像全文核读、带读候选/Lab134原计算与设计完成研究批；正式仍288内容+7导航。下一mHC/Flash配置缓存视觉、IndexPool133及SAO134和GLM53正式集成；全书其余范围保留，详reading/sao-primary-v1.md。
+
+> 2026-10-22续更：GLM5.3/Flash两博客/11图、四固定发布物与选定源码完成本批41条阅读核；8节候选与实验设计，正式仍288内容+7导航。下一SAO/mHC原文、Flash配置/缓存/视觉路径、原创池化实验与正式集成；全书其余范围保留，详reading/glm53-primary-v1.md。
+
+> 2026-10-22续更：GLM5.1/5.2与Bebop三正式页、IndexCache18页全文、Lab132包完成本批有界验收；现288内容+7导航、287测试、39有效最终图。下一5.3/Flash及全家族/多模态/Datawhale正文Notebook练习媒体与整书验收，以下早期计数/下一步为历史，以reading/glm-next-formal-v1.md和本条为准。
+
+> 2026-10-22续更：GLM5.1/5.2官方博客、Bebop30页、32文件范围与Lab132完成研究批；两个候选稿尚未正式集成。正式仍285内容+7导航。下一IndexCache全文（目前仅摘要），再两稿/Lab132三页/交互/包/网页验收，5.3等其余范围继续。当前证据以reading/glm-next-primary-v1.md及glm-next-primary-acceptance-v1.json为准，不把旧下步/计数当现状。
+
+
+> 2026-10-22续更：GLM-5三正式页、两交互、Lab131包完成局部验收；现285内容+7导航，277测试与最终30图/56状态核。下一GLM5后续现代原文与全部其余范围；以下先前计数/下一步为历史，当前以本条及reading/glm5-formal-v1.md为准。
+
+> 2026-10-22继续：GLM-5 v2原报告40页/26PNG及选定发布物、Lab131和两候选稿完成本批研究；正式仍282内容+7导航。下一三页/交互/便携包验收；5.1/5.2/5.3及全书其他范围继续。详reading/glm5-primary-v1.md。以下较早“下一GLM-5报告”是上一批定位，已由本条推进。
+
+> 本表2026-10-22续更：GLM-V三正式页、两处课程采样交互与Lab130包完成有界验收；现282内容+7导航。271测试通过，取消无条件Inter Latin字体预加载并核六页字体/控制台，CSS与字体保留；大chunk及整书其余性能/许可门槛仍待。下一GLM-5原报告与其他现代分支。
+
+2026-10-21，核对起点提交`356fa3c6354c2a28cafc90655c76d9b031c3dc04`。依据`PROJECT.md`与`EDITORIAL.md`，本表保持完整首版目标，不以已经存在的章节反推或缩小需求。它是当前制作顺序与证据缺口，不是发布批准。
+
+## 当前入口及证据强度
+
+现有目录元数据为180课程、24模型专题、36原文带读、41实验页、1资源页、7导航页，合282内容+7导航。17个课程编都有正式页面；这证明存在入口，不证明每项原计划都已经覆盖或审完。
+
+第17编十课已完成两批全文复读，原文采用范围、数值、实验和网页检查仍分别以实际记录为准。本批进一步核对了资源页、三个综合项目的资源指南和指定跨编段落，补两处说明错误并完成资源页双向连接。不能把这些检查扩大成前16编重新全文审校、所有代码通用正确或所有设备实跑。
+
+## 继续制作与收口顺序
+
+| 批准要求 | 当前能证明的内容 | 还需要完成的工作 |
+| --- | --- | --- |
+| 零基础至深入的17方向主线 | 当前每编有正文；逐章有已保存的研究/实验/局部验收。第17编已完成本次两批全文复读。 | 逐编对原课程计划核知识覆盖与先修跳步，清掉真正的占位/断链/过期状态；不能只数180页。 |
+| 模型家族关键演进与现代覆盖 | 当前24个model入口覆盖Pythia、TinyStories、SmolLM、DeepSeek-V3、MiMo、早期Claude、Qwen3、GPT/gpt-oss、Kimi、Gemma/Gemini、Llama、OLMo等指定版本。 | 现有入口不代表家族完整。已有GLM历史、4.5与GLM-V入口，其他现代演进待续；当前没有MiniMax、混元、Seed、Mistral/Ministral、Phi、Granite、Nemotron的专门model页；SmolVLM、Tülu/Molmo等分支及Meta Muse线索也须独立接续。先找既有阅读，避免把历史成果重列成全未读。 |
+| 原文/博客精读及互链 | 36个paper入口，课程还有按章采用的原文来源；下载、局部读取、全文读取各有不同记录。 | 核已批准Playbook、模型报告、数据/系统/端侧/可解释性等范围。采用过数据卡或实验数据不等于写完原报告带读；TinyStories现有27页/24图原文记录与三正式入口，采用范围和本书算术仍与论文模型结果区分。 |
+| 相关Datawhale教程逐篇读，含Notebook/练习及版本去重 | 先前盘点的962个JSONL台账文件可检查；旧Git文件记录格式下，当次汇总4495个唯一repository/commit/path键，均具有该格式要求的范围和笔记字段。 | 该数不是教程数或全语料覆盖率。另284条full_text_read记录不符合这个Git文件统计器格式，例如论文分页记录使用source/version/url；不能因此宣告未读或无效。需分别按格式、固定清单、相关性与重复映射对账，并核Notebook文字/代码/练习及视觉范围。 |
+| CPU至多GPU完整实验设计与可检查产物 | 三综合项目的设计、有限CPU/状态证据及资源边界已存在；本批补齐适配器权重与NCCL平台条件。 | 继续逐实验核数据/环境/命令/恢复/评分/低资源替代的一致性。用户没有要求默认付费云GPU或全量大训练，未实跑部分保持设计与未知。 |
+| 来源、许可与修改说明 | 当前Lab115—124十个包共2984成员均含与根目录一致的LICENSE和THIRD_PARTY_NOTICES；现有来源身份和排除上游资产边界可核。 | 这只是本批十包的文件/来源检查，不是整仓许可结论。全书其余包、复制配置/片段、字体、音频再分发和改编文件仍需按实际资产闭合。B音频完整听核已有用户确认，不重新询问。 |
+| VitePress/Vue完整读者功能 | 已有搜索、导航、公式、交互、字号、收藏/书签、进度和移动端分批证据；本批目录关系及静态渲染有效，Inter强制预加载已移除且字体/样式保留。 | 最终整书构建、统一版本的桌面/手机/键盘/资源检查；大chunk及搜索体积/初始化性能、其他异步交互的跨页锚点总审；不能拿局部检查代替整站。 |
+| 完整后公开仓库和GitHub Pages | 当前仍为私有持续备份，不创建公开半成品。 | 其余门槛闭合后再公开、部署并检查最终线上域名、资源路径、下载与读者功能。尚无本首版公开验收证据，Goal不能complete。 |
+
+早期模型资料队列只覆盖过11组，容易漏掉批准范围。上一批已将缺少登记的八个家族、Meta Muse和专用模型方向加入`model-source-inbox.json`，不填造URL或已读状态，不改旧条目的实际阅读历史。空入口表示尚待接读，不表示没有官方资料。
+
+下一项GLM-5报告2602.15763与后续现代来源；GLM-V三正式页/两互动/17成员Lab130包有界验收见reading/glmv-formal-v1.md。原42页/20图3表/47文件与3旧Datawhale对账范围沿用，不重复计全文；本批包仓库外CLI增加1390二元穷举，0模型运行。104UI状态/648数值、阅读/搜索/下载和字体按需加载已核，视觉训练仍仅设计；之后全部家族/多模态/通读与整书总验收。GLM-4.5三正式页/两交互/25成员v1包完成本批有界验收（reading/glm45-formal-v1.md）；原26页13图12表与19文件范围沿用，7旧Datawhale仅对账，不新增全文信用。纠正两种目标值混淆，科学程序原件无改；新增84标量反向/更新非语言模型训练。3SFT/6RL和49152四类主采样仍仅设计，博客JS壳/README不代替报告。ChatGLM/2024家族/Lab128三正式页与两互动、v1包已完成本批有界验收（reading/chatglm-formal-v1.md）；阅读范围沿primary台账，不重复计1篇全文或45旧记录。Lab128系统90格/90预热/270计量均仅设计。GLM-130B两正式页、梯度/更新互动与v3包已经完成本批有界验收（reading/glm130b-formal-v1.md），不重复计原论文全文；Lab127主9与可选9模型训练仍仅设计。原始GLM两正式页与Lab126已完成本批有界验收（reading/glm-formal-v1.md），不重复将旧全文记录计为新阅读。TinyStories本批有界验收见reading/tinystories-formal-v1.md，不重复当作待接读空白。随后按模型资料队列补具备独立教学价值的家族演进与多模态分支。各批仍保留完整目标与逐批私有提交。
+
+本次元数据快照和统计在`part17-crosslinks-resources-v1/static-v1/report.json`与`reading-metadata-inventory.json`。它们没有将任何上游材料新标成已读，也没有更改旧实验结果。
