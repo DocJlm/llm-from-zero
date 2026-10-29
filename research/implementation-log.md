@@ -5178,3 +5178,10 @@ H3候选8节6答案、完整8节CPU至8GPU设计和两严格公式完成，正�
 - **最新版本与采用核查（Magistral）**：2026-10-29，父d39ff14f，Goal active。六HF仓库固定，54条记录；28去重新文本3384行含4源码572行，另新源码局部487行。六卡文字/折叠示例全读，三远程示例原图未看，旧报告与底层实现复用；新论文/Datawhale信用0。
 - **实际检查与保全**：11组有限核查、24基准格和6合成流循环案例通过。2506/2507纯文本40960、2509视觉131072，官方2509 GGUF不附视觉；专用THINK34/35、133反例与日期/接口字段差异已存。旧685+新64快照累计749；正式33文件、426MD/67218Lab索引保全，419正文+7导航不变。0完整模型/训练/GPU/安装/新代理/云费。
 - **直接下一步**：按magistral-adopted-v1/adoption-next.md，制作原创Lab163完整A/B/C/D设计与独立可核CPU部分，再接Magistral家族/原文带读/实验正式页；复用已核版本和实现，保留论文与后续版本、原生与GGUF、专用token与普通文字及生命周期差异。 完整tokenizer/parser服务未运行；旧hydration与大chunk性能、其余家族/17方向/Datawhale和最终公开验收继续。详reading/magistral-adopted-v1.md与magistral-adopted-acceptance-v1.json。
+
+
+## 2026-10-29：工序卡CPU包与完整训练设计
+
+- **最新续作（工序卡Lab163）**：2026-10-29，父ff32149f，Goal active。完整CPU A包23文件与B/C/D完整设计落地；256配置×4目标、1024世界/2048输入、24576构造候选/8192组，非模型采样。实际复用已有Magistral阅读，新论文/源码/Datawhale信用0。
+- **实际检查与修正**：最终10测试含37632排列/18非法输出，七机制28裁剪格、48/16统计行及四CLI负控通过。已改整配置分组，所有目标和语言不跨分割；早期草稿保留但被替代。最终package-v2为24成员，隔离重跑八产物逐字节相同；伪造指标并同步改manifest/anchor仍被语义重算拒绝。旧749源/33正式文件/426MD及67218旧Lab索引保全，新增23后67241。
+- **直接下一步**：按operation-order-cpu-v1/adoption-next.md制作Magistral家族、原文带读、工序卡实验三正式页与聚焦交互/真实ZIP下载验收；复用已读报告/版本及Lab163最终package-v2，继续其余家族、17方向、Datawhale和全书终验。 本批0完整模型/训练/GPU/安装/新代理/云费/构建；419正文+7导航不变，B/C/D训练入口未实现。旧hydration/大chunk性能及全书公开门继续，私有push不等于首版验收。详reading/operation-order-cpu-v1.md与operation-order-cpu-acceptance-v1.json。
