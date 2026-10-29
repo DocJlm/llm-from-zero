@@ -170,3 +170,8 @@ Ministral3报告的Instruct包含SFT与在线偏好优化；Reasoning包含推�
 </details>
 
 下一步读[Ministral3论文带读](/zh-cn/papers/ministral3)，再下载[两区门店计数实验](/zh-cn/labs/shop-count)，把初始化、教师身份、数据配对与评价分母分别检查。
+
+
+## 延伸：通用模型的几份资源账
+
+[Mistral通用路线](/zh-cn/models/mistral-general-models)接着区分Small2409到Small4、Medium3/3.1到3.5、Large早期到Large4披露。Small4的名字不保证总参数小，稀疏专家与低秩缓存分别改变计算分支和历史状态。[原文带读](/zh-cn/papers/mistral-general)追踪路由、图像标记和EAGLE；[修订单实验](/zh-cn/labs/revision-ledger)将门店计数扩展为版本、撤销和引用的判断。

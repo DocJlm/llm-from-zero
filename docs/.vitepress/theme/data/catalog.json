@@ -13028,6 +13028,143 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/161-shop-count"
   },
   {
+    "id": "model-mistral-general-models",
+    "title": "Mistral通用路线：名字里的Small，究竟小在哪一笔账",
+    "description": "沿Small、Medium、Large的具体版本，区分公开权重、推理档位、稀疏专家、低秩缓存和辅助草稿，并把版本声明与可核对的配置分开。",
+    "kind": "model",
+    "part": "Mistral与小模型",
+    "order": 277,
+    "sourceChecked": "2026-10-29T00:00:00.000Z",
+    "code": "labs/162-revision-ledger",
+    "prerequisites": [
+      {
+        "id": "model-mistral-small-models",
+        "title": "Mistral小模型路线：改词表、换窗口，再从教师剪出学生",
+        "link": "/zh-cn/models/mistral-small-models"
+      }
+    ],
+    "related": [
+      "paper-mistral-general",
+      "lab-revision-ledger",
+      "course-inference-kv-cache",
+      "course-mixture-of-experts"
+    ],
+    "sources": [
+      {
+        "title": "Small4固定模型卡与配置",
+        "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/tree/a11f36bebf709121056b1dbcc943d1c6afbe494d",
+        "version": "2603；卡片、原生/HF配置、模板与许可分别核对"
+      },
+      {
+        "title": "Medium3.5固定模型卡与配置",
+        "url": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/tree/22b2b868a15677cfa6061277ed2f653d1349a9ab",
+        "version": "包含YaRN修复后的配置；Modified MIT许可另读"
+      },
+      {
+        "title": "Large3固定Instruct",
+        "url": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512/tree/383ffea2c7d60dfd44ca960e8e691709d4fdb9cd",
+        "version": "另核Base、BF16、NVFP4和EAGLE，不能互换身份"
+      },
+      {
+        "title": "Mistral Large4发布",
+        "url": "https://mistral.ai/news/mistral-large-4/",
+        "version": "2026-10-28可见正文与静态图快照；动态演示不作本章证据"
+      }
+    ],
+    "slug": "models/mistral-general-models",
+    "link": "/zh-cn/models/mistral-general-models",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/162-revision-ledger"
+  },
+  {
+    "id": "paper-mistral-general",
+    "title": "Mistral通用原文带读：从一个宣传数字追到张量和分母",
+    "description": "结合发布文、固定模型卡与采用实现，手算专家路由、低秩KV、位置缩放、图像标记及EAGLE融合，并保留各类证据的范围。",
+    "kind": "paper",
+    "part": "Mistral与小模型",
+    "order": 278,
+    "originalTitle": "Mistral Small 4、Medium 3.5、Large 3及后续发布与采用实现",
+    "originalUrl": "https://mistral.ai/news/mistral-small-4/",
+    "sourceChecked": "2026-10-29T00:00:00.000Z",
+    "code": "labs/162-revision-ledger",
+    "prerequisites": [
+      {
+        "id": "model-mistral-general-models",
+        "title": "Mistral通用路线：名字里的Small，究竟小在哪一笔账",
+        "link": "/zh-cn/models/mistral-general-models"
+      }
+    ],
+    "related": [
+      "lab-revision-ledger",
+      "course-mixture-of-experts",
+      "course-inference-kv-cache",
+      "course-checking-answer-evidence"
+    ],
+    "sources": [
+      {
+        "title": "Mistral Small4发布",
+        "url": "https://mistral.ai/news/mistral-small-4/",
+        "version": "2026-10-28可见文本快照，长度图另从固定模型卡核对"
+      },
+      {
+        "title": "Transformers Mistral4采用实现",
+        "url": "https://github.com/huggingface/transformers/blob/dded62b5e641816d552098b1b8de578d17121740/src/transformers/models/mistral4/modeling_mistral4.py",
+        "version": "v5.21；固定attention、router与共享分支路径"
+      },
+      {
+        "title": "vLLM Mistral原生配置适配",
+        "url": "https://github.com/vllm-project/vllm/tree/5df63a7203cdb9328d824a27b682e77c7b9928be",
+        "version": "v0.32.0；原生配置、RoPE、视觉与EAGLE必要路径"
+      },
+      {
+        "title": "mistral-common图像编码",
+        "url": "https://github.com/mistralai/mistral-common/blob/df71fdd07de23091c9fd1c57f91d6d8ae54479be/src/mistral_common/tokens/tokenizers/image.py",
+        "version": "v1.13.0；图像布局与特殊标记，普通词表未作为通读范围"
+      }
+    ],
+    "slug": "papers/mistral-general",
+    "link": "/zh-cn/papers/mistral-general",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/162-revision-ledger"
+  },
+  {
+    "id": "lab-revision-ledger",
+    "title": "修订单实验：最后看到的记录，还能作为答案依据吗",
+    "description": "运行1024世界与32768案例的完整CPU包，逐项核值、引用、撤销和四视图，再设计GQA与MLA、稀疏专家和双卡通信的受控比较。",
+    "kind": "lab",
+    "part": "Mistral与小模型",
+    "order": 279,
+    "sourceChecked": "2026-10-29T00:00:00.000Z",
+    "code": "labs/162-revision-ledger",
+    "hardware": "标准库CPU规则包已验证；B/C/D小网络、单卡与双卡训练为完整设计",
+    "prerequisites": [
+      {
+        "id": "model-mistral-general-models",
+        "title": "Mistral通用路线：名字里的Small，究竟小在哪一笔账",
+        "link": "/zh-cn/models/mistral-general-models"
+      }
+    ],
+    "related": [
+      "paper-mistral-general",
+      "course-inference-kv-cache",
+      "course-mixture-of-experts",
+      "course-checking-answer-evidence"
+    ],
+    "sources": [
+      {
+        "title": "Mistral4采用实现",
+        "url": "https://github.com/huggingface/transformers/blob/dded62b5e641816d552098b1b8de578d17121740/src/transformers/models/mistral4/modeling_mistral4.py",
+        "version": "低秩KV、softmax路由与共享分支的机制依据；本包不依赖框架"
+      },
+      {
+        "title": "Mistral Small4固定卡片",
+        "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/tree/a11f36bebf709121056b1dbcc943d1c6afbe494d",
+        "version": "原创实验研究问题的背景，不复现官方模型训练或成绩"
+      }
+    ],
+    "slug": "labs/revision-ledger",
+    "link": "/zh-cn/labs/revision-ledger",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/162-revision-ledger"
+  },
+  {
     "id": "course-tables-vectors-matrices-tensors",
     "title": "从练习记录到向量、矩阵与张量",
     "description": "从三条练习记录出发，给每个数字、位置和轴说明含义，区分标量、向量、矩阵、多维数组与形状。",

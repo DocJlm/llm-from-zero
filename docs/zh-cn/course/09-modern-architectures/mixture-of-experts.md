@@ -432,3 +432,8 @@ $p_a$ 随全部 router 分数变化，导数为 $p_a(\mathbf1[j=a]-p_j)$，专�
 ## 延伸：对照早期Mixtral的输出门
 
 [Mixtral带读](/zh-cn/papers/mixtral)把八选二权重、共享模块、驻留参数与激活参数逐项算开。[Top2交互](/zh-cn/papers/mixtral#mistral-router)可以直接比较漏掉归一的输出，再用[抽屉标签实验](/zh-cn/labs/label-window)设计dense容量与稀疏专家对照。
+
+
+## 延伸：组内最高单项不一定决定入选组
+
+[Mistral通用原文带读](/zh-cn/papers/mistral-general)用(0.40,0.01)与(0.30,0.29)说明按组内top2之和选组为何得到第二组，并单独加回共享分支。[修订单实验](/zh-cn/labs/revision-ledger)给出8路专家、top2、1共享的单卡设计，把全库443392参数和单token所涉148480参数分开；尚未训练，不预先把某个分支叫作“撤销专家”。
