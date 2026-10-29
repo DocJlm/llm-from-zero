@@ -1,0 +1,15 @@
+### Result
+{"rows":[{"label":"已读事件：4 / 4","value":"4","max":"4","answer":"V6 · 引用 R3"},{"label":"已读事件：5 / 5","value":"4","max":"5","answer":"V6 · 引用 R3"},{"label":"已读事件：6 / 6","value":"5","max":"6","answer":"UNKNOWN · 引用 NONE"},{"label":"已读事件：6 / 6","value":"6","max":"6","answer":"UNKNOWN · 引用 NONE"},{"label":"已读事件：5 / 5","value":"5","max":"5","answer":"V6 · 引用 R1"},{"label":"已读事件：4 / 4","value":"4","max":"4","answer":"V6 · 引用 R3"}],"audit":{"errors":[],"consoleErrors":[],"consoleWarnings":[],"failedRequests":[]}}
+### Ran Playwright code
+```js
+await (async page => {
+ await page.goto('http://127.0.0.1:4234/llm-from-zero/zh-cn/labs/revision-ledger');await page.locator('[data-revision-ledger]').waitFor();
+ const rows=[];
+ const sample=async label=>rows.push({label,...await page.locator('[data-ledger-step]').evaluate(e=>({value:e.value,max:e.max,label:e.closest('label').textContent,answer:document.querySelector('[data-ledger-answer]').textContent}))});
+ await sample('default');await page.locator('[data-ledger-cancel="1"]').check();await sample('cancel1');await page.locator('[data-ledger-cancel="3"]').check();await sample('cancel1and3');
+ await page.locator('[data-ledger-step]').focus();await page.keyboard.press('End');await sample('afterEnd');
+ await page.locator('[data-ledger-cancel="1"]').uncheck();await sample('uncheck1');await page.locator('[data-ledger-reset]').click();await sample('reset');
+ return {rows,audit:page.__mistralGeneralAudit};
+}
+)(page);
+```
