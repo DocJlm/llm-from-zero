@@ -1,0 +1,316 @@
+{
+  "passed": true,
+  "groups": 11,
+  "checks": [
+    {
+      "name": "geometry_and_checkpoint_metadata",
+      "models": [
+        {
+          "version": "2506",
+          "language": 23572403200,
+          "vision": 0,
+          "projector": 0,
+          "total": 23572403200,
+          "checkpoint_metadata_bytes": 47144806400,
+          "KV_elements_per_token": 81920,
+          "BF16_KV_GiB_at_configured_length": 6.25,
+          "nominal_4bit_weight_GiB": 10.976755619049072,
+          "note": "Two stored IO banks match metadata. No weight load/tie equality or actual quantized overhead measured."
+        },
+        {
+          "version": "2507",
+          "language": 23572403200,
+          "vision": 0,
+          "projector": 0,
+          "total": 23572403200,
+          "checkpoint_metadata_bytes": 47144806400,
+          "KV_elements_per_token": 81920,
+          "BF16_KV_GiB_at_configured_length": 6.25,
+          "nominal_4bit_weight_GiB": 10.976755619049072,
+          "note": "Two stored IO banks match metadata. No weight load/tie equality or actual quantized overhead measured."
+        },
+        {
+          "version": "2509",
+          "language": 23572403200,
+          "vision": 403305472,
+          "projector": 35652608,
+          "total": 24011361280,
+          "checkpoint_metadata_bytes": 48022722560,
+          "KV_elements_per_token": 81920,
+          "BF16_KV_GiB_at_configured_length": 20.0,
+          "nominal_4bit_weight_GiB": 11.181161403656006,
+          "note": "Two stored IO banks match metadata. No weight load/tie equality or actual quantized overhead measured."
+        }
+      ]
+    },
+    {
+      "name": "prior_architecture_reuse",
+      "v2506_v2507_only_config_change": "transformers_version",
+      "v2509_text_and_vision_config_match_small32": true,
+      "outer_tying_default_is_not_weight_equality": true
+    },
+    {
+      "name": "tokenizer_capability_is_not_model_capability",
+      "asset_regular_entries": 150000,
+      "configured_regular_entries": 130072,
+      "reserved_special_slots": 1000,
+      "legacy_2506_image_metadata_without_model_vision": true,
+      "vocabulary_read": false
+    },
+    {
+      "name": "adopted_encode_methods_with_utf8_fixture",
+      "think_calls": 7,
+      "successful_think_calls": 6,
+      "rejected_missing_markers": 1,
+      "actual_BPE": false,
+      "actual_full_tokenizer": false
+    },
+    {
+      "name": "adopted_parser_configuration",
+      "modes": 3,
+      "actual_parser_engine_executed": false,
+      "containers": "Explicit Enum and SimpleNamespace fixtures; upstream config function only."
+    },
+    {
+      "name": "actual_card_loop_with_synthetic_deltas",
+      "cases": [
+        {
+          "version": "2507",
+          "case": "null_reasoning_field",
+          "printed": "Start reasoning:\nR",
+          "answer": ""
+        },
+        {
+          "version": "2507",
+          "case": "both_fields_nonnull",
+          "printed": "Start reasoning:\nR",
+          "answer": ""
+        },
+        {
+          "version": "2507",
+          "case": "content_without_reasoning",
+          "printed": "A",
+          "answer": ""
+        },
+        {
+          "version": "2509",
+          "case": "null_reasoning_field",
+          "printed": "Start reasoning:\nRA",
+          "answer": "A"
+        },
+        {
+          "version": "2509",
+          "case": "both_fields_nonnull",
+          "printed": "Start reasoning:\nR",
+          "answer": ""
+        },
+        {
+          "version": "2509",
+          "case": "content_without_reasoning",
+          "printed": "A",
+          "answer": ""
+        }
+      ],
+      "real_SDK_or_HTTP_stream": false,
+      "finding": "Guard change fixes null-field case; elif still skips simultaneous content; answer list misses content-only output."
+    },
+    {
+      "name": "published_example_arithmetic",
+      "impossible_claim_counterexample": "7 * (10 + 3 * (5 - 2))",
+      "verified_result": 133,
+      "other_exact_equations": 4,
+      "image_recognition_not_verified": true
+    },
+    {
+      "name": "benchmark_cells_and_percentage_points",
+      "cells": 24,
+      "source_rows": [
+        {
+          "model": "Magistral Medium 1.2",
+          "values": [
+            "91.82",
+            "83.48",
+            "76.26",
+            "75.00"
+          ]
+        },
+        {
+          "model": "Magistral Medium 1.1",
+          "values": [
+            "72.03",
+            "60.99",
+            "71.46",
+            "59.35"
+          ]
+        },
+        {
+          "model": "Magistral Medium 1.0",
+          "values": [
+            "73.59",
+            "64.95",
+            "70.83",
+            "59.36"
+          ]
+        },
+        {
+          "model": "Magistral Small 1.2",
+          "values": [
+            "86.14",
+            "77.34",
+            "70.07",
+            "70.88"
+          ]
+        },
+        {
+          "model": "Magistral Small 1.1",
+          "values": [
+            "70.52",
+            "62.03",
+            "65.78",
+            "59.17"
+          ]
+        },
+        {
+          "model": "Magistral Small 1.0",
+          "values": [
+            "70.68",
+            "62.76",
+            "68.18",
+            "55.84"
+          ]
+        }
+      ],
+      "percentage_point_changes": {
+        "Small_1.0_to_1.1": [
+          "-0.16",
+          "-0.73",
+          "-2.40",
+          "3.33"
+        ],
+        "Small_1.1_to_1.2": [
+          "15.62",
+          "15.31",
+          "4.29",
+          "11.71"
+        ],
+        "Medium_1.0_to_1.1": [
+          "-1.56",
+          "-3.96",
+          "0.63",
+          "-0.01"
+        ],
+        "Medium_1.1_to_1.2": [
+          "19.79",
+          "22.49",
+          "4.80",
+          "15.65"
+        ]
+      },
+      "report_eval_protocol_not_assumed_for_later_cards": true,
+      "measured_by_this_project": false
+    },
+    {
+      "name": "shared_context_budget",
+      "examples": 9,
+      "policy": "Output allowance must subtract actual encoded input including image tokens.",
+      "actual_runtime_rejection_test": false
+    },
+    {
+      "name": "license_and_distribution_scope",
+      "repositories": 6,
+      "weight_downloads": 0,
+      "apache_marker_is_model_card_declaration": true,
+      "Medium_not_assigned_Small_license": true,
+      "v2509_official_GGUF_has_no_vision_encoder": true
+    },
+    {
+      "name": "release_date_and_lifecycle_discrepancies",
+      "rows": [
+        {
+          "model": "Magistral Small 1.0",
+          "overview_retirement": "11/30/2025",
+          "detail_page_state": "Retired",
+          "current_API_availability": "not tested",
+          "archived_weights_separate": true
+        },
+        {
+          "model": "Magistral Small 1.1",
+          "overview_retirement": "11/30/2025",
+          "detail_page_state": "Retired",
+          "current_API_availability": "not tested",
+          "archived_weights_separate": true
+        },
+        {
+          "model": "Magistral Small 1.2",
+          "overview_retirement": "7/31/2026",
+          "detail_page_state": "Deprecated",
+          "current_API_availability": "not tested",
+          "archived_weights_separate": true
+        },
+        {
+          "model": "Magistral Medium 1.0",
+          "overview_retirement": "11/30/2025",
+          "detail_page_state": "Retired",
+          "current_API_availability": "not tested",
+          "archived_weights_separate": true
+        },
+        {
+          "model": "Magistral Medium 1.1",
+          "overview_retirement": "11/30/2025",
+          "detail_page_state": "Retired",
+          "current_API_availability": "not tested",
+          "archived_weights_separate": true
+        },
+        {
+          "model": "Magistral Medium 1.2",
+          "overview_retirement": "7/31/2026",
+          "detail_page_state": "Deprecated",
+          "current_API_availability": "not tested",
+          "archived_weights_separate": true
+        }
+      ],
+      "v1_2_release_date_sources": [
+        "changelog September 17 2025",
+        "individual docs September 18 2025"
+      ],
+      "later_page_status_not_silently_reconciled": true
+    }
+  ],
+  "source_sha256": {
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2506/config.json": "92fee9e7d530377df3510b8ec683cccbb8c93d59ecdb1cd7fb6012d924214126",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2506/params.json": "644f1c0c7d2fe953e684c8a9bc59150f654df069c429430188090c0cc246ab00",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2506/tekken.json": "85a515798166e759a4cded03b01373dd6bf3c4e801c4e03a989169ddc09cac08",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2506/model.safetensors.index.json": "549a19b2c46434730f1702db9c51710a9b29cdec823017f1a2e1523552e39092",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2507/config.json": "ab25eb9aa14094c059cb744848bec87cf8682bed7eb6d82e91ad2ae9309b93cc",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2507/params.json": "644f1c0c7d2fe953e684c8a9bc59150f654df069c429430188090c0cc246ab00",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2507/tekken.json": "93a2d5af491c61f0b8f5233a1c0b91e5edb7332bf6000038f06a9b3ab92bfe8d",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2507/model.safetensors.index.json": "2d570fc53098c04ddc802460b783fbecf0a5b0cf4c4d36e0491a870ad81779fd",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2509/config.json": "c1684445dc6f3d92415403e6790d909970da46059c6a90909466ad783d069182",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2509/params.json": "8deffe1c5d60e505873d9b7bdadde11cd7f91e5d2f771d8c65ae0047ef2a4ab7",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2509/tekken.json": "05e051a32ae9d6333459da0083d36507116334fc85378321cfb32dfff7187531",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2509/model.safetensors.index.json": "ddee03ee0188767bbd5b39bc64744b3441f1a8f8c503727980fe92e590917a51",
+    ".references/mistral-general-adopted-v1/hf/Mistral-Small-3.2-24B-Instruct-2506/config.json": "01ab910a5dda7995709cc355d094eabb8094b78d49240cd167188606c3ff5edb",
+    ".references/mistral-general-backends-v1/mistral-common/src/mistral_common/tokens/tokenizers/tekken.py": "533dce2af58b6be0487ef1deb9261452ff5b17ca29ea5baaad36383f799cfd3a",
+    ".references/mistral-general-backends-v1/mistral-common/src/mistral_common/tokens/tokenizers/instruct.py": "3279fa55353073c201400cf4981871d85190f2983a61ec02993d59dcf9c8d7fe",
+    ".references/magistral-adopted-v1/vllm/vllm/parser/mistral.py": "303e546638dd04e7efd65dcad90af70c3ead0edbf9f6f8d6d78d584c613e940b",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2507/README.md": "27bcf47dce01a4f1b1601a3675b80b6d9de065a5977125f667462f135cafc5c3",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2509/README.md": "5b8e286d7f1402844bdcb76650a2e96f60c6df1b1708d4ae2f6cd0789c437ade",
+    "research/magistral-adopted-v1/hf-inventory.json": "25f2ee8ccc81d7804f3671392d2a9a41cbfe914eefa6de081cdd7a5f9ce32e84",
+    ".references/magistral-adopted-v1/hf/Magistral-Small-2509-GGUF/README.md": "eb07eaf00cad3f8abf3d3317f97eddc8eb3bff442d700548029a870a37a06c36",
+    ".references/magistral-adopted-v1/overview-visible.txt": "d176f3c2f7f1ec0c4aa5d7ed2e4d840dd926617295d5d86915f9a46fde976c72",
+    ".references/magistral-adopted-v1/magistral-small-1-0-25-06-visible.txt": "a15660f4869951eead12727f3bfd5318b1053e66c6b36ae55a8d4a0cda84524e",
+    ".references/magistral-adopted-v1/magistral-small-1-1-25-07-visible.txt": "a872c1da97111a6ef593a64364f607d3120bb7868d9ef422b7fd58ec3d2c298b",
+    ".references/magistral-adopted-v1/magistral-small-1-2-25-09-visible.txt": "ecaa6306e4fa3988de61e04c815e5f6e8e78331283aa1aceb7866db61a24fd77",
+    ".references/magistral-adopted-v1/magistral-medium-1-0-25-06-visible.txt": "9a1a3929920bce9ba77dfc8da6504757057df1cc99f84e07f26b42fbfe3ce9e1",
+    ".references/magistral-adopted-v1/magistral-medium-1-1-25-07-visible.txt": "c9dd2de253b742c819adb1866dba6b99e2acb7a57fcd20941ad1fee8e1dde796",
+    ".references/magistral-adopted-v1/magistral-medium-1-2-25-09-visible.txt": "14c856dc9197cf5bc05e8f49770ebf117e9c346dee5bb2696b08d08927c0f8e0",
+    ".references/magistral-adopted-v1/changelog-visible.txt": "8d234dce15de852a01b861a31696679929ef64b71289e030ac060ff2d61d37cd"
+  },
+  "scope": "Finite configuration, selected upstream methods, arithmetic and synthetic-delta checks.",
+  "full_tokenizers": 0,
+  "full_parser_engines": 0,
+  "full_models": 0,
+  "training_steps": 0,
+  "GPU_calls": 0,
+  "dependency_installs": 0
+}
