@@ -5,8 +5,8 @@ import experiment from '../data/stock-infilling.json'
 const event = ref('入库')
 const format = ref('psm')
 const model = ref('mixed')
-const formats = { psm: '先前缀，再后缀（PSM）', spm: '先后缀，再前缀（SPM）', ar: '只给前缀（AR）' }
-const models = { mixed: '普通与两种填空混合', ordinary: '只学普通顺序', 'prefix-first': '只学 PSM', 'suffix-first': '只学 SPM' }
+const formats = { psm: 'PSM 前缀先', spm: 'SPM 后缀先', ar: 'AR 只给前缀' }
+const models = { mixed: '三种顺序混合', ordinary: '只学普通顺序', 'prefix-first': '只学 PSM', 'suffix-first': '只学 SPM' }
 const card = computed(() => experiment.cards[event.value])
 const visible = computed(() => card.value.histories[format.value].slice(-2))
 const row = computed(() => experiment.sample.find(x => x.model === model.value && x.format === format.value && x.event === event.value))
