@@ -13,6 +13,7 @@ export default defineConfig({
   description: '从第一行 Python 到现代大模型的原理、训练与应用。系统课程、模型专题、论文带读和分档实验。',
   base: '/llm-from-zero/',
   cleanUrls: true,
+  buildConcurrency: 8,
   lastUpdated: true,
   ignoreDeadLinks: false,
   transformHtml: deferInterFontPreload,
