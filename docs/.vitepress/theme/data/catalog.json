@@ -13491,6 +13491,141 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/64-test-time-selection/run.py"
   },
   {
+    "id": "model-codestral",
+    "title": "Codestral 怎样读懂光标右边的代码",
+    "description": "从库存函数的加减号出发，跟着实际分词编号辨认 22B 与 Mamba 两条路线，再核对后续版本的补全成绩和接受率。",
+    "kind": "model",
+    "part": "Mistral与小模型",
+    "family": "Codestral",
+    "versions": [
+      "Codestral-22B-v0.1",
+      "Mamba-Codestral-7B-v0.1",
+      "Codestral 25.01",
+      "Codestral 25.08"
+    ],
+    "order": 286,
+    "sourceChecked": "2026-11-08T00:00:00.000Z",
+    "code": "labs/164-stock-infilling",
+    "prerequisites": [
+      {
+        "id": "course-next-token-objective",
+        "title": "下一个 token 的训练目标",
+        "link": "/zh-cn/course/05-text-language/next-token-objective"
+      }
+    ],
+    "related": [
+      "model-mistral-early",
+      "course-tokenizers-bpe",
+      "paper-fill-in-middle",
+      "lab-stock-infilling"
+    ],
+    "sources": [
+      {
+        "title": "Codestral 发布文",
+        "url": "https://mistral.ai/news/codestral/",
+        "version": "2024-05-29T00:00:00.000Z"
+      },
+      {
+        "title": "Codestral 22B 模型卡与配置",
+        "url": "https://huggingface.co/mistralai/Codestral-22B-v0.1/tree/28b1c1a51dabe9d86ca8c41420ada1984632498f",
+        "version": "固定 22B v0.1"
+      },
+      {
+        "title": "Mamba-Codestral 7B 发布物",
+        "url": "https://huggingface.co/mistralai/Mamba-Codestral-7B-v0.1/tree/4f086c08c1e0f07bdc50ca25125dbbf7475d21da",
+        "version": "固定 Mamba v0.1"
+      },
+      {
+        "title": "Codestral 25.01",
+        "url": "https://mistral.ai/news/codestral-2501/",
+        "version": "2025-01-13T00:00:00.000Z"
+      },
+      {
+        "title": "Codestral 25.08",
+        "url": "https://mistral.ai/news/codestral-25-08/",
+        "version": "2025-07-30T00:00:00.000Z"
+      }
+    ],
+    "slug": "models/codestral",
+    "link": "/zh-cn/models/codestral",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/164-stock-infilling"
+  },
+  {
+    "id": "paper-fill-in-middle",
+    "title": "带读 FIM，怎样让只向左看的模型补中间",
+    "description": "用一行库存代码推导两种训练顺序，沿图 10、图 11 和表 2 分清可见位置、损失分母与功能通过率。",
+    "kind": "paper",
+    "part": "代码生成与训练数据",
+    "originalTitle": "Efficient Training of Language Models to Fill in the Middle",
+    "originalUrl": "https://arxiv.org/abs/2207.14255v1",
+    "order": 287,
+    "sourceChecked": "2026-11-08T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-next-token-objective",
+        "title": "输入与标签为何错开一个位置",
+        "link": "/zh-cn/course/05-text-language/next-token-objective"
+      }
+    ],
+    "related": [
+      "model-codestral",
+      "course-sequence-packing",
+      "lab-stock-infilling",
+      "course-tokenizers-bpe"
+    ],
+    "sources": [
+      {
+        "title": "Efficient Training of Language Models to Fill in the Middle",
+        "url": "https://arxiv.org/pdf/2207.14255v1",
+        "version": "2022-07-28，v1，正文及附录 A–H"
+      },
+      {
+        "title": "HumanEval Infilling Benchmarks",
+        "url": "https://github.com/openai/human-eval-infilling/tree/88062ff9859c875d04db115b698ed4b0f0395170",
+        "version": "固定任务文件和评测实现"
+      }
+    ],
+    "slug": "papers/fill-in-middle",
+    "link": "/zh-cn/papers/fill-in-middle"
+  },
+  {
+    "id": "lab-stock-infilling",
+    "title": "给库存函数补一个符号，看模型用上了哪条线索",
+    "description": "切换入库与出库、训练格式和提问顺序，检查首符号、停止位置和拼回函数后的运算；下载标准库 CPU 实验。",
+    "kind": "lab",
+    "part": "代码生成与评测实验",
+    "order": 288,
+    "hardware": "CPU，Python 3.10 及以上，标准库；单卡和多卡另有扩展设计",
+    "code": "labs/164-stock-infilling",
+    "prerequisites": [
+      {
+        "id": "course-next-token-objective",
+        "title": "下一个 token 的训练目标",
+        "link": "/zh-cn/course/05-text-language/next-token-objective"
+      }
+    ],
+    "related": [
+      "model-codestral",
+      "paper-fill-in-middle",
+      "course-sequence-packing"
+    ],
+    "sources": [
+      {
+        "title": "原创 Lab164 固定实验",
+        "url": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/164-stock-infilling",
+        "version": "72 个父函数、四个已拟合计数模型与 reference-run"
+      },
+      {
+        "title": "Efficient Training of Language Models to Fill in the Middle",
+        "url": "https://arxiv.org/pdf/2207.14255v1",
+        "version": "PSM 与附录 D 的 SPM 顺序"
+      }
+    ],
+    "slug": "labs/stock-infilling",
+    "link": "/zh-cn/labs/stock-infilling",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/164-stock-infilling"
+  },
+  {
     "id": "course-tables-vectors-matrices-tensors",
     "title": "从练习记录到向量、矩阵与张量",
     "description": "从三条练习记录出发，给每个数字、位置和轴说明含义，区分标量、向量、矩阵、多维数组与形状。",

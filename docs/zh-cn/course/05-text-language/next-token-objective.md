@@ -389,3 +389,5 @@ python -X utf8 labs/21-language-objectives/language_objectives.py --output labs/
 </details>
 
 到这里，每个编号对应哪行参数、每个位置对应哪个标签、哪些位置计分，都可以逐项核对。接下来的模型结构可以变化，但这些数据与损失约定仍要一致。
+
+还能把要猜的代码片段挪到序列末尾，保持同样的标签右移，让模型在预测前看到光标右侧的文字。[FIM 论文带读](/zh-cn/papers/fill-in-middle) · [库存函数补全实验](/zh-cn/labs/stock-infilling)

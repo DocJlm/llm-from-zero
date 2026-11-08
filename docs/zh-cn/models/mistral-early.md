@@ -130,3 +130,5 @@ python -B verify_saved.py outputs/my-run
 接着读[现代小模型路线](/zh-cn/models/mistral-small-models)，看NeMo如何改变投影与分词、Ministral2410如何混合窗口、Ministral3如何从已有教师剪出学生。对应[论文带读](/zh-cn/papers/ministral3)和[两区门店实验](/zh-cn/labs/shop-count)继续区分结构、恢复训练与实际结果。
 
 在数学分支，7B 骨干还可以接到解题候选与评分器。用同一个权重名称解释成绩之前，要先核对每题交付哪份解答。[Mathstral 数学专题](/zh-cn/models/mathstral)
+
+另一条路线让编辑器把光标两侧一并发给模型，并比较 Transformer 与状态空间模型怎样保存历史。[Codestral 代码补全专题](/zh-cn/models/codestral)
