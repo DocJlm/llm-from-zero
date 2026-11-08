@@ -83,3 +83,6 @@ print(weights)
 </details>
 
 另一个数学模型的公开提交给出了完整的提取、过滤与计票代码。沿着其中的一张票，可以查清平票、空票和程序报错会发生什么。[NuminaMath 竞赛博客带读](/zh-cn/papers/numina-aimo)
+
+
+如果同一道题允许交形式证明，候选还可以交给程序核验。沿[Leanstral 专题](/zh-cn/models/leanstral)看一次能够检查声明与公理依赖的交付。

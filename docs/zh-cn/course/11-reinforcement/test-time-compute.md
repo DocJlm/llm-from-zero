@@ -554,3 +554,6 @@ $Q=20$时，两者为300与400；$Q=80$时为840与760。一次性节省没有�
 
 
 把候选选择进一步接到形式证明，可读[Seed-Prover的引理搜索](/zh-cn/papers/seed-prover)，并逐步操作[跨子目标的根预算账本](/zh-cn/papers/seed-prover#proof-budget)。新的有限实验把候选、验证、字符和规则检查分别计数，不把中间引理完成等同于原题完成。
+
+
+当候选是一份形式证明时，现场可能有能够核验目标的程序。[Leanstral 专题](/zh-cn/models/leanstral)区分窗口长度和一次尝试的总预算；[票夹证明实验](/zh-cn/labs/proof-contract)可以直接对照交卷规则。

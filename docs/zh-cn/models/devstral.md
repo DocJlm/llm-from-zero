@@ -82,3 +82,6 @@ print(40 * per_layer // 2**30, 88 * per_layer // 2**30)
 </details>
 
 在[补丁交付实验](/zh-cn/labs/repair-submissions)里，可以把已经通过测试的补丁留在历史记录中，看另一份补丁怎样被交出去。
+
+
+把代码仓库换成 Lean 证明项目后，源文件能编译只是第一步。[Leanstral 怎样交出一份可以核验的证明](/zh-cn/models/leanstral)继续追踪题目的声明和提交时允许的公理。
