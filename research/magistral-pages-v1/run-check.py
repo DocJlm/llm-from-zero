@@ -24,7 +24,7 @@ with log_path.open('wb') as stream:
     result = subprocess.run(command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT)
 log = log_path.read_bytes()
 record = {
-    'command': ' '.join(command[:4]) if check == 'build' else 'node --test tests/*.test.mjs',
+    'command': ' '.join(command) if check == 'build' else 'node --test tests/*.test.mjs',
     'started_utc': started.isoformat(),
     'elapsed_seconds': round(time.monotonic() - clock, 3),
     'exit_code': result.returncode,
