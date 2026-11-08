@@ -6,6 +6,7 @@ import { checkMathOutput } from './math-output.mjs'
 import { mermaidFences } from './mermaid-fence.mjs'
 import { tokenizeSearch } from './search-tokenizer.mjs'
 import { deferInterFontPreload } from './font-preload.mjs'
+import { bookBuildMemory } from './book-build-memory.mjs'
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -14,6 +15,7 @@ export default defineConfig({
   base: '/llm-from-zero/',
   cleanUrls: true,
   buildConcurrency: 8,
+  vite: { plugins: [bookBuildMemory] },
   lastUpdated: true,
   ignoreDeadLinks: false,
   transformHtml: deferInterFontPreload,
