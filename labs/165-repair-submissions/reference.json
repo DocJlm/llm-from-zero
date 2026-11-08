@@ -1,0 +1,1433 @@
+{
+  "fixture_sha256": "f5e5b67ed3700a01400b09454ca2303026ff82de47c3ac42b6361cc4a5f1dcaf",
+  "issues": 6,
+  "candidate_runs": 18,
+  "selected_protocol_runs": 13,
+  "counts": {
+    "first_resolved": 2,
+    "delivered_resolved": 3,
+    "any_in_consumed": 4,
+    "any_of_three": 5
+  },
+  "rows": [
+    {
+      "issue": "zero-stock",
+      "baseline": [
+        {
+          "suite": "visible",
+          "inputs": [
+            null
+          ],
+          "expected": 9,
+          "actual": 9,
+          "pass": true
+        },
+        {
+          "suite": "visible",
+          "inputs": [
+            5
+          ],
+          "expected": 5,
+          "actual": 5,
+          "pass": true
+        },
+        {
+          "suite": "hidden",
+          "inputs": [
+            0
+          ],
+          "expected": 0,
+          "actual": 9,
+          "pass": false
+        },
+        {
+          "suite": "hidden",
+          "inputs": [
+            -2
+          ],
+          "expected": -2,
+          "actual": -2,
+          "pass": true
+        }
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "action": "inspect",
+          "nonempty": false,
+          "diff": "",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                null
+              ],
+              "expected": 9,
+              "actual": 9,
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                5
+              ],
+              "expected": 5,
+              "actual": 5,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                0
+              ],
+              "expected": 0,
+              "actual": 9,
+              "pass": false
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                -2
+              ],
+              "expected": -2,
+              "actual": -2,
+              "pass": true
+            }
+          ],
+          "resolved": false
+        },
+        {
+          "number": 2,
+          "action": "finish",
+          "nonempty": true,
+          "diff": "--- a/task.py\n+++ b/task.py\n@@ -1,2 +1,2 @@\n def solve(stock):\n-    return stock or 9\n+    return 9 if stock is None else stock\n",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                null
+              ],
+              "expected": 9,
+              "actual": 9,
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                5
+              ],
+              "expected": 5,
+              "actual": 5,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                0
+              ],
+              "expected": 0,
+              "actual": 0,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                -2
+              ],
+              "expected": -2,
+              "actual": -2,
+              "pass": true
+            }
+          ],
+          "resolved": true
+        },
+        {
+          "number": 3,
+          "action": "inspect",
+          "nonempty": false,
+          "diff": "",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                null
+              ],
+              "expected": 9,
+              "actual": 9,
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                5
+              ],
+              "expected": 5,
+              "actual": 5,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                0
+              ],
+              "expected": 0,
+              "actual": 9,
+              "pass": false
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                -2
+              ],
+              "expected": -2,
+              "actual": -2,
+              "pass": true
+            }
+          ],
+          "resolved": false
+        }
+      ],
+      "consumed": [
+        1,
+        2
+      ],
+      "submitted": 2,
+      "first_resolved": false,
+      "delivered_resolved": true,
+      "any_in_consumed": true,
+      "any_of_three": true
+    },
+    {
+      "issue": "half-open",
+      "baseline": [
+        {
+          "suite": "visible",
+          "inputs": [
+            8,
+            9,
+            10
+          ],
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "suite": "visible",
+          "inputs": [
+            8,
+            11,
+            10
+          ],
+          "expected": false,
+          "actual": false,
+          "pass": true
+        },
+        {
+          "suite": "hidden",
+          "inputs": [
+            8,
+            8,
+            10
+          ],
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "suite": "hidden",
+          "inputs": [
+            8,
+            10,
+            10
+          ],
+          "expected": false,
+          "actual": true,
+          "pass": false
+        }
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "action": "finish",
+          "nonempty": true,
+          "diff": "--- a/task.py\n+++ b/task.py\n@@ -1,2 +1,2 @@\n def solve(start, now, end):\n-    return start <= now <= end\n+    return start < now < end\n",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                8,
+                9,
+                10
+              ],
+              "expected": true,
+              "actual": true,
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                8,
+                11,
+                10
+              ],
+              "expected": false,
+              "actual": false,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                8,
+                8,
+                10
+              ],
+              "expected": true,
+              "actual": false,
+              "pass": false
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                8,
+                10,
+                10
+              ],
+              "expected": false,
+              "actual": false,
+              "pass": true
+            }
+          ],
+          "resolved": false
+        },
+        {
+          "number": 2,
+          "action": "finish",
+          "nonempty": true,
+          "diff": "--- a/task.py\n+++ b/task.py\n@@ -1,2 +1,2 @@\n def solve(start, now, end):\n-    return start <= now <= end\n+    return start <= now < end\n",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                8,
+                9,
+                10
+              ],
+              "expected": true,
+              "actual": true,
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                8,
+                11,
+                10
+              ],
+              "expected": false,
+              "actual": false,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                8,
+                8,
+                10
+              ],
+              "expected": true,
+              "actual": true,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                8,
+                10,
+                10
+              ],
+              "expected": false,
+              "actual": false,
+              "pass": true
+            }
+          ],
+          "resolved": true
+        },
+        {
+          "number": 3,
+          "action": "inspect",
+          "nonempty": false,
+          "diff": "",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                8,
+                9,
+                10
+              ],
+              "expected": true,
+              "actual": true,
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                8,
+                11,
+                10
+              ],
+              "expected": false,
+              "actual": false,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                8,
+                8,
+                10
+              ],
+              "expected": true,
+              "actual": true,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                8,
+                10,
+                10
+              ],
+              "expected": false,
+              "actual": true,
+              "pass": false
+            }
+          ],
+          "resolved": false
+        }
+      ],
+      "consumed": [
+        1
+      ],
+      "submitted": 1,
+      "first_resolved": false,
+      "delivered_resolved": false,
+      "any_in_consumed": false,
+      "any_of_three": true
+    },
+    {
+      "issue": "ticket-order",
+      "baseline": [
+        {
+          "suite": "visible",
+          "inputs": [
+            [
+              "2",
+              "1"
+            ]
+          ],
+          "expected": [
+            "1",
+            "2"
+          ],
+          "actual": [
+            "1",
+            "2"
+          ],
+          "pass": true
+        },
+        {
+          "suite": "visible",
+          "inputs": [
+            []
+          ],
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "suite": "hidden",
+          "inputs": [
+            [
+              "10",
+              "2"
+            ]
+          ],
+          "expected": [
+            "2",
+            "10"
+          ],
+          "actual": [
+            "10",
+            "2"
+          ],
+          "pass": false
+        },
+        {
+          "suite": "hidden",
+          "inputs": [
+            [
+              "3",
+              "20",
+              "2"
+            ]
+          ],
+          "expected": [
+            "2",
+            "3",
+            "20"
+          ],
+          "actual": [
+            "2",
+            "20",
+            "3"
+          ],
+          "pass": false
+        }
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "action": "edit",
+          "nonempty": true,
+          "diff": "--- a/task.py\n+++ b/task.py\n@@ -1,2 +1,2 @@\n def solve(tickets):\n-    return sorted(tickets)\n+    return sorted(tickets, key=int)\n",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                [
+                  "2",
+                  "1"
+                ]
+              ],
+              "expected": [
+                "1",
+                "2"
+              ],
+              "actual": [
+                "1",
+                "2"
+              ],
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                []
+              ],
+              "expected": [],
+              "actual": [],
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                [
+                  "10",
+                  "2"
+                ]
+              ],
+              "expected": [
+                "2",
+                "10"
+              ],
+              "actual": [
+                "2",
+                "10"
+              ],
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                [
+                  "3",
+                  "20",
+                  "2"
+                ]
+              ],
+              "expected": [
+                "2",
+                "3",
+                "20"
+              ],
+              "actual": [
+                "2",
+                "3",
+                "20"
+              ],
+              "pass": true
+            }
+          ],
+          "resolved": true
+        },
+        {
+          "number": 2,
+          "action": "edit",
+          "nonempty": true,
+          "diff": "--- a/task.py\n+++ b/task.py\n@@ -1,2 +1,2 @@\n def solve(tickets):\n-    return sorted(tickets)\n+    return sorted(tickets, reverse=True)\n",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                [
+                  "2",
+                  "1"
+                ]
+              ],
+              "expected": [
+                "1",
+                "2"
+              ],
+              "actual": [
+                "2",
+                "1"
+              ],
+              "pass": false
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                []
+              ],
+              "expected": [],
+              "actual": [],
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                [
+                  "10",
+                  "2"
+                ]
+              ],
+              "expected": [
+                "2",
+                "10"
+              ],
+              "actual": [
+                "2",
+                "10"
+              ],
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                [
+                  "3",
+                  "20",
+                  "2"
+                ]
+              ],
+              "expected": [
+                "2",
+                "3",
+                "20"
+              ],
+              "actual": [
+                "3",
+                "20",
+                "2"
+              ],
+              "pass": false
+            }
+          ],
+          "resolved": false
+        },
+        {
+          "number": 3,
+          "action": "inspect",
+          "nonempty": false,
+          "diff": "",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                [
+                  "2",
+                  "1"
+                ]
+              ],
+              "expected": [
+                "1",
+                "2"
+              ],
+              "actual": [
+                "1",
+                "2"
+              ],
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                []
+              ],
+              "expected": [],
+              "actual": [],
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                [
+                  "10",
+                  "2"
+                ]
+              ],
+              "expected": [
+                "2",
+                "10"
+              ],
+              "actual": [
+                "10",
+                "2"
+              ],
+              "pass": false
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                [
+                  "3",
+                  "20",
+                  "2"
+                ]
+              ],
+              "expected": [
+                "2",
+                "3",
+                "20"
+              ],
+              "actual": [
+                "2",
+                "20",
+                "3"
+              ],
+              "pass": false
+            }
+          ],
+          "resolved": false
+        }
+      ],
+      "consumed": [
+        1,
+        2,
+        3
+      ],
+      "submitted": 2,
+      "first_resolved": true,
+      "delivered_resolved": false,
+      "any_in_consumed": true,
+      "any_of_three": true
+    },
+    {
+      "issue": "remaining",
+      "baseline": [
+        {
+          "suite": "visible",
+          "inputs": [
+            9,
+            4
+          ],
+          "expected": 5,
+          "actual": 5,
+          "pass": true
+        },
+        {
+          "suite": "visible",
+          "inputs": [
+            3,
+            3
+          ],
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "suite": "hidden",
+          "inputs": [
+            2,
+            4
+          ],
+          "expected": 0,
+          "actual": -2,
+          "pass": false
+        },
+        {
+          "suite": "hidden",
+          "inputs": [
+            0,
+            1
+          ],
+          "expected": 0,
+          "actual": -1,
+          "pass": false
+        }
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "action": "edit",
+          "nonempty": true,
+          "diff": "--- a/task.py\n+++ b/task.py\n@@ -1,2 +1,2 @@\n def solve(stock, requested):\n-    return stock - requested\n+    return abs(stock - requested)\n",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                9,
+                4
+              ],
+              "expected": 5,
+              "actual": 5,
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                3,
+                3
+              ],
+              "expected": 0,
+              "actual": 0,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                2,
+                4
+              ],
+              "expected": 0,
+              "actual": 2,
+              "pass": false
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                0,
+                1
+              ],
+              "expected": 0,
+              "actual": 1,
+              "pass": false
+            }
+          ],
+          "resolved": false
+        },
+        {
+          "number": 2,
+          "action": "finish",
+          "nonempty": false,
+          "diff": "",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                9,
+                4
+              ],
+              "expected": 5,
+              "actual": 5,
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                3,
+                3
+              ],
+              "expected": 0,
+              "actual": 0,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                2,
+                4
+              ],
+              "expected": 0,
+              "actual": -2,
+              "pass": false
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                0,
+                1
+              ],
+              "expected": 0,
+              "actual": -1,
+              "pass": false
+            }
+          ],
+          "resolved": false
+        },
+        {
+          "number": 3,
+          "action": "finish",
+          "nonempty": true,
+          "diff": "--- a/task.py\n+++ b/task.py\n@@ -1,2 +1,2 @@\n def solve(stock, requested):\n-    return stock - requested\n+    return max(0, stock - requested)\n",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                9,
+                4
+              ],
+              "expected": 5,
+              "actual": 5,
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                3,
+                3
+              ],
+              "expected": 0,
+              "actual": 0,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                2,
+                4
+              ],
+              "expected": 0,
+              "actual": 0,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                0,
+                1
+              ],
+              "expected": 0,
+              "actual": 0,
+              "pass": true
+            }
+          ],
+          "resolved": true
+        }
+      ],
+      "consumed": [
+        1,
+        2,
+        3
+      ],
+      "submitted": 3,
+      "first_resolved": false,
+      "delivered_resolved": true,
+      "any_in_consumed": true,
+      "any_of_three": true
+    },
+    {
+      "issue": "label-order",
+      "baseline": [
+        {
+          "suite": "visible",
+          "inputs": [
+            [
+              "a",
+              "a",
+              "b"
+            ]
+          ],
+          "expected": [
+            "a",
+            "b"
+          ],
+          "actual": [
+            "a",
+            "b"
+          ],
+          "pass": true
+        },
+        {
+          "suite": "visible",
+          "inputs": [
+            []
+          ],
+          "expected": [],
+          "actual": [],
+          "pass": true
+        },
+        {
+          "suite": "hidden",
+          "inputs": [
+            [
+              "z",
+              "a",
+              "z"
+            ]
+          ],
+          "expected": [
+            "z",
+            "a"
+          ],
+          "actual": [
+            "a",
+            "z"
+          ],
+          "pass": false
+        },
+        {
+          "suite": "hidden",
+          "inputs": [
+            [
+              "c",
+              "b",
+              "a"
+            ]
+          ],
+          "expected": [
+            "c",
+            "b",
+            "a"
+          ],
+          "actual": [
+            "a",
+            "b",
+            "c"
+          ],
+          "pass": false
+        }
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "action": "inspect",
+          "nonempty": false,
+          "diff": "",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                [
+                  "a",
+                  "a",
+                  "b"
+                ]
+              ],
+              "expected": [
+                "a",
+                "b"
+              ],
+              "actual": [
+                "a",
+                "b"
+              ],
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                []
+              ],
+              "expected": [],
+              "actual": [],
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                [
+                  "z",
+                  "a",
+                  "z"
+                ]
+              ],
+              "expected": [
+                "z",
+                "a"
+              ],
+              "actual": [
+                "a",
+                "z"
+              ],
+              "pass": false
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                [
+                  "c",
+                  "b",
+                  "a"
+                ]
+              ],
+              "expected": [
+                "c",
+                "b",
+                "a"
+              ],
+              "actual": [
+                "a",
+                "b",
+                "c"
+              ],
+              "pass": false
+            }
+          ],
+          "resolved": false
+        },
+        {
+          "number": 2,
+          "action": "finish",
+          "nonempty": false,
+          "diff": "",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                [
+                  "a",
+                  "a",
+                  "b"
+                ]
+              ],
+              "expected": [
+                "a",
+                "b"
+              ],
+              "actual": [
+                "a",
+                "b"
+              ],
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                []
+              ],
+              "expected": [],
+              "actual": [],
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                [
+                  "z",
+                  "a",
+                  "z"
+                ]
+              ],
+              "expected": [
+                "z",
+                "a"
+              ],
+              "actual": [
+                "a",
+                "z"
+              ],
+              "pass": false
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                [
+                  "c",
+                  "b",
+                  "a"
+                ]
+              ],
+              "expected": [
+                "c",
+                "b",
+                "a"
+              ],
+              "actual": [
+                "a",
+                "b",
+                "c"
+              ],
+              "pass": false
+            }
+          ],
+          "resolved": false
+        },
+        {
+          "number": 3,
+          "action": "inspect",
+          "nonempty": false,
+          "diff": "",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                [
+                  "a",
+                  "a",
+                  "b"
+                ]
+              ],
+              "expected": [
+                "a",
+                "b"
+              ],
+              "actual": [
+                "a",
+                "b"
+              ],
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                []
+              ],
+              "expected": [],
+              "actual": [],
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                [
+                  "z",
+                  "a",
+                  "z"
+                ]
+              ],
+              "expected": [
+                "z",
+                "a"
+              ],
+              "actual": [
+                "a",
+                "z"
+              ],
+              "pass": false
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                [
+                  "c",
+                  "b",
+                  "a"
+                ]
+              ],
+              "expected": [
+                "c",
+                "b",
+                "a"
+              ],
+              "actual": [
+                "a",
+                "b",
+                "c"
+              ],
+              "pass": false
+            }
+          ],
+          "resolved": false
+        }
+      ],
+      "consumed": [
+        1,
+        2,
+        3
+      ],
+      "submitted": null,
+      "first_resolved": false,
+      "delivered_resolved": false,
+      "any_in_consumed": false,
+      "any_of_three": false
+    },
+    {
+      "issue": "billing-blocks",
+      "baseline": [
+        {
+          "suite": "visible",
+          "inputs": [
+            0
+          ],
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "suite": "visible",
+          "inputs": [
+            30
+          ],
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "suite": "hidden",
+          "inputs": [
+            1
+          ],
+          "expected": 1,
+          "actual": 0,
+          "pass": false
+        },
+        {
+          "suite": "hidden",
+          "inputs": [
+            16
+          ],
+          "expected": 2,
+          "actual": 1,
+          "pass": false
+        }
+      ],
+      "attempts": [
+        {
+          "number": 1,
+          "action": "finish",
+          "nonempty": true,
+          "diff": "--- a/task.py\n+++ b/task.py\n@@ -1,2 +1,2 @@\n def solve(minutes):\n-    return minutes // 15\n+    return (minutes + 14) // 15\n",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                0
+              ],
+              "expected": 0,
+              "actual": 0,
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                30
+              ],
+              "expected": 2,
+              "actual": 2,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                1
+              ],
+              "expected": 1,
+              "actual": 1,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                16
+              ],
+              "expected": 2,
+              "actual": 2,
+              "pass": true
+            }
+          ],
+          "resolved": true
+        },
+        {
+          "number": 2,
+          "action": "edit",
+          "nonempty": true,
+          "diff": "--- a/task.py\n+++ b/task.py\n@@ -1,2 +1,2 @@\n def solve(minutes):\n-    return minutes // 15\n+    return round(minutes / 15)\n",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                0
+              ],
+              "expected": 0,
+              "actual": 0,
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                30
+              ],
+              "expected": 2,
+              "actual": 2,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                1
+              ],
+              "expected": 1,
+              "actual": 0,
+              "pass": false
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                16
+              ],
+              "expected": 2,
+              "actual": 1,
+              "pass": false
+            }
+          ],
+          "resolved": false
+        },
+        {
+          "number": 3,
+          "action": "inspect",
+          "nonempty": false,
+          "diff": "",
+          "tests": [
+            {
+              "suite": "visible",
+              "inputs": [
+                0
+              ],
+              "expected": 0,
+              "actual": 0,
+              "pass": true
+            },
+            {
+              "suite": "visible",
+              "inputs": [
+                30
+              ],
+              "expected": 2,
+              "actual": 2,
+              "pass": true
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                1
+              ],
+              "expected": 1,
+              "actual": 0,
+              "pass": false
+            },
+            {
+              "suite": "hidden",
+              "inputs": [
+                16
+              ],
+              "expected": 2,
+              "actual": 1,
+              "pass": false
+            }
+          ],
+          "resolved": false
+        }
+      ],
+      "consumed": [
+        1
+      ],
+      "submitted": 1,
+      "first_resolved": true,
+      "delivered_resolved": true,
+      "any_in_consumed": true,
+      "any_of_three": true
+    }
+  ]
+}

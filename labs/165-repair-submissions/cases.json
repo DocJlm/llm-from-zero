@@ -1,0 +1,116 @@
+[
+  {
+    "key": "zero-stock",
+    "issue": "缺少库存记录时显示 9，实际库存为零时保留 0。",
+    "args": "stock",
+    "baseline": "stock or 9",
+    "visible": [
+      [[null], 9],
+      [[5], 5]
+    ],
+    "hidden": [
+      [[0], 0],
+      [[-2], -2]
+    ],
+    "attempts": [
+      [null, "inspect"],
+      ["9 if stock is None else stock", "finish"],
+      [null, "inspect"]
+    ]
+  },
+  {
+    "key": "half-open",
+    "issue": "预约时段含开始时刻，不含结束时刻。",
+    "args": "start, now, end",
+    "baseline": "start <= now <= end",
+    "visible": [
+      [[8, 9, 10], true],
+      [[8, 11, 10], false]
+    ],
+    "hidden": [
+      [[8, 8, 10], true],
+      [[8, 10, 10], false]
+    ],
+    "attempts": [
+      ["start < now < end", "finish"],
+      ["start <= now < end", "finish"],
+      [null, "inspect"]
+    ]
+  },
+  {
+    "key": "ticket-order",
+    "issue": "票号保留为字符串，按数字大小排序。",
+    "args": "tickets",
+    "baseline": "sorted(tickets)",
+    "visible": [
+      [[["2", "1"]], ["1", "2"]],
+      [[[]], []]
+    ],
+    "hidden": [
+      [[["10", "2"]], ["2", "10"]],
+      [[["3", "20", "2"]], ["2", "3", "20"]]
+    ],
+    "attempts": [
+      ["sorted(tickets, key=int)", "edit"],
+      ["sorted(tickets, reverse=True)", "edit"],
+      [null, "inspect"]
+    ]
+  },
+  {
+    "key": "remaining",
+    "issue": "交货后显示剩余数量，交货请求超过库存时最低显示 0。",
+    "args": "stock, requested",
+    "baseline": "stock - requested",
+    "visible": [
+      [[9, 4], 5],
+      [[3, 3], 0]
+    ],
+    "hidden": [
+      [[2, 4], 0],
+      [[0, 1], 0]
+    ],
+    "attempts": [
+      ["abs(stock - requested)", "edit"],
+      [null, "finish"],
+      ["max(0, stock - requested)", "finish"]
+    ]
+  },
+  {
+    "key": "label-order",
+    "issue": "去掉重复标签，保留每个标签第一次出现的顺序。",
+    "args": "labels",
+    "baseline": "sorted(set(labels))",
+    "visible": [
+      [[["a", "a", "b"]], ["a", "b"]],
+      [[[]], []]
+    ],
+    "hidden": [
+      [[["z", "a", "z"]], ["z", "a"]],
+      [[["c", "b", "a"]], ["c", "b", "a"]]
+    ],
+    "attempts": [
+      [null, "inspect"],
+      [null, "finish"],
+      [null, "inspect"]
+    ]
+  },
+  {
+    "key": "billing-blocks",
+    "issue": "每满或开始一个 15 分钟计费段就计 1 段，零分钟计 0 段。",
+    "args": "minutes",
+    "baseline": "minutes // 15",
+    "visible": [
+      [[0], 0],
+      [[30], 2]
+    ],
+    "hidden": [
+      [[1], 1],
+      [[16], 2]
+    ],
+    "attempts": [
+      ["(minutes + 14) // 15", "finish"],
+      ["round(minutes / 15)", "edit"],
+      [null, "inspect"]
+    ]
+  }
+]
