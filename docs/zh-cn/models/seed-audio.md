@@ -4,6 +4,8 @@ title: Seed声音模型：听写、合成、同传和实时对话
 description: 用同一段对话区分识别、生成、翻译、全双工和声音场景，沿关键原文追踪机制与评价边界。
 kind: model
 part: Seed与声音模型
+family: "Seed 音频模型"
+versions: ["Seed-TTS", "Seed-ASR", "CLASI（LiveInterpret 1.0）、LiveInterpret 2.0", "Seeduplex", "Seed Audio 1.0", "SeedRealtime"]
 order: 176
 originalTitle: "Seed-TTS: A Family of High-Quality Versatile Speech Generation Models"
 originalUrl: https://arxiv.org/abs/2406.02430v1

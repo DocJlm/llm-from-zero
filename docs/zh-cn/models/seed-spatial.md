@@ -4,6 +4,8 @@ title: Seed空间路线：照片里的椅子，怎样变成能绕着看的物体
 description: 区分资产生成、材质分解、部件与关节、深度重建，用同一把椅子串起Seed3D与Depth Anything 3。
 kind: model
 part: Seed与空间模型
+family: "Seed3D / Depth Anything"
+versions: ["Seed3D 1.0", "Seed3D 2.0", "Depth Anything 3"]
 order: 260
 sourceChecked: 2026-10-27
 code: labs/155-doorway-world/seed-spatial-v1

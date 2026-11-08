@@ -6,10 +6,23 @@ const pages = collectPages()
 const ids = new Set()
 const byId = new Map(pages.map(page => [page.id, page]))
 const labsRoot = resolve('labs')
+const requiredText = {
+  model: ['family'],
+  paper: ['originalTitle', 'originalUrl'],
+  lab: ['hardware', 'code']
+}
 for (const page of pages) {
   if (!page.id) throw new Error(`Missing stable id: ${page.slug}`)
   if (ids.has(page.id)) throw new Error(`Duplicate id: ${page.id}`)
   ids.add(page.id)
+  for (const field of requiredText[page.kind] || []) {
+    if (typeof page[field] !== 'string' || !page[field].trim()) {
+      throw new Error(`Missing ${field} in ${page.id}`)
+    }
+  }
+  if (page.kind === 'model' && (!Array.isArray(page.versions) || !page.versions.length)) {
+    throw new Error(`Missing versions in ${page.id}`)
+  }
   if (page.code !== undefined) {
     if (typeof page.code !== 'string' || !page.code.startsWith('labs/')) throw new Error(`Invalid code path in ${page.id}`)
     const target = resolve(page.code)

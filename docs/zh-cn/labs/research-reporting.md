@@ -4,6 +4,7 @@ title: 用真实记录修改一份研究报告
 description: 核对13句主张的数值、分母和解释，沿文件位置复查结果，并完成数据、模型与系统说明。
 kind: lab
 part: 独立研究实验
+hardware: "CPU，基于已有实验材料核对报告"
 order: 138
 prerequisites:
   - id: course-writing-research-reports

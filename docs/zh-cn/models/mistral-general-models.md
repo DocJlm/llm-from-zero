@@ -4,6 +4,8 @@ title: Mistral通用路线：名字里的Small，究竟小在哪一笔账
 description: 沿Small、Medium、Large的具体版本，区分公开权重、推理档位、稀疏专家、低秩缓存和辅助草稿，并把版本声明与可核对的配置分开。
 kind: model
 part: Mistral与小模型
+family: "Mistral"
+versions: ["Small 2409、3、3.1、3.2、4", "Medium 3、3.5", "Large 2402、2、3、4"]
 order: 277
 sourceChecked: 2026-10-29
 code: labs/162-revision-ledger

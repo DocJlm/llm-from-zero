@@ -5,6 +5,8 @@
   "description": "对照技术文章、模型卡图表与案例附录，保留版本、单位和完成范围。",
   "kind": "paper",
   "part": "Seed与推理训练",
+  "originalTitle": "Seed1.6 系列模型技术介绍",
+  "originalUrl": "https://seed.bytedance.com/zh/blog/seed1-6-%E7%B3%BB%E5%88%97%E6%A8%A1%E5%9E%8B%E6%8A%80%E6%9C%AF%E4%BB%8B%E7%BB%8D",
   "order": 172,
   "sourceChecked": "2026-10-26",
   "prerequisites": [

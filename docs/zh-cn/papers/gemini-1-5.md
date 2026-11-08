@@ -4,6 +4,8 @@ title: Gemini 1.5带读：放得下整本书，为什么还会答错
 description: 用版本相近的学习记录拆开单条检索、多条整合和上下文内学习，解释百万上下文的证据、成本与评测局限。
 kind: paper
 part: 长上下文与多模态
+originalTitle: "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context"
+originalUrl: "https://arxiv.org/pdf/2403.05530v5"
 order: 121
 sourceChecked: 2026-09-20
 prerequisites:

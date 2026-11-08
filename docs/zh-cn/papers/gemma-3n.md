@@ -4,6 +4,8 @@ title: Gemma 3n 官方资料与机制带读：一项省资源设计，需要哪�
 description: 连读官方资料、MatFormer、AltUp和LAuReL原论文，推导共享前缀与低秩残差，核对对照实验、预算、代码改法和公开范围。
 kind: paper
 part: 小模型的架构与工程证据
+originalTitle: "Introducing Gemma 3n: The developer guide"
+originalUrl: "https://developers.googleblog.com/en/introducing-gemma-3n-developer-guide/"
 order: 118
 sourceChecked: 2026-09-20
 prerequisites:

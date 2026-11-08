@@ -4,6 +4,7 @@ title: 多采一些答案，就能凑齐训练组吗
 description: 用精确分数穷举检查组内差异、二项概率、EMA顺序与领域覆盖，再设计单卡至多卡的视觉RL实验。
 kind: lab
 part: 开放模型与研究实验
+hardware: "CPU，采样分布与配额核查"
 order: 144
 code: labs/130-glmv-curriculum-sampling/README.md
 goals:

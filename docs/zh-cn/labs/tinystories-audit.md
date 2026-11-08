@@ -4,6 +4,7 @@ title: 用CPU把TinyStories的模型身份与测量口径算清楚
 description: 复算14项发布配置，用重复词、归一化端点、概率树与缺失评分反例，解释数字究竟在比较什么。
 kind: lab
 part: 开放模型与研究实验
+hardware: "CPU，参数核算、概率树与评分反例"
 order: 139
 prerequisites:
   - id: lab-count-model-parameters

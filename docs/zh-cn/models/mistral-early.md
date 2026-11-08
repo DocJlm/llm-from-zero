@@ -4,6 +4,8 @@ title: Mistral早期路线：少留一些便签，还是多备几组专家
 description: 用抽屉标签理解Mistral7B与Mixtral的两条效率路线，区分GQA、滑窗、稀疏FFN、参数账与历史评价。
 kind: model
 part: Mistral与稀疏专家
+family: "Mistral / Mixtral"
+versions: ["Mistral 7B v0.1", "Mixtral 8x7B"]
 order: 270
 sourceChecked: 2026-10-27
 code: labs/160-label-window

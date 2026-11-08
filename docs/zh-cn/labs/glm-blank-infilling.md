@@ -4,6 +4,7 @@ title: 用CPU检查GLM的补空位置与间接偷看
 description: 从六个教学符号构造输入、标签和两维位置，用两层均值反例检查信息路径，再写出单卡与四卡研究协议。
 kind: lab
 part: 开放模型与研究实验
+hardware: "CPU，补空位置和信息路径检查；单卡、四卡为扩展设计"
 order: 140
 prerequisites:
   - id: course-causal-attention

@@ -5,6 +5,8 @@
   "description": "逐层核对README、配置、权重索引、聊天模板和生成代码；本篇不是技术论文带读。",
   "kind": "paper",
   "part": "Seed与推理训练",
+  "originalTitle": "Seed-OSS Open-Source Models",
+  "originalUrl": "https://github.com/ByteDance-Seed/seed-oss/tree/98e12be7c784c46ea98a4f816babb09965899ae0",
   "order": 171,
   "sourceChecked": "2026-10-26",
   "prerequisites": [

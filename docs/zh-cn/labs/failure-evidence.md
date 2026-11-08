@@ -4,6 +4,7 @@ title: 给没有达到预期的实验写证据笔记
 description: 区分三份历史记录与五组作者假设，亲手比较零差异检验和等效检验，再为自己的研究安排一项能区分解释的检查。
 kind: lab
 part: 独立研究实验
+hardware: "CPU，检验、等效区间与历史证据练习"
 order: 133
 prerequisites:
   - id: course-learning-from-failed-experiments

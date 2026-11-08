@@ -4,6 +4,7 @@ title: 用CPU区分缩梯度与缩小参数更新
 description: 真实运行标量自动求导、SGD与Adam，检查共享路径、历史矩、裁剪、衰减和半精度溢出，再设计完整模型比较。
 kind: lab
 part: 开放模型与研究实验
+hardware: "CPU，标量自动求导与优化器对照"
 order: 141
 prerequisites:
   - id: course-torch-autograd

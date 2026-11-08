@@ -4,6 +4,7 @@ title: 奖励的平均是零，参数为什么还会动
 description: 用CPU自动求导和网页解析式检查奖励中心化、长度归约与环境位置，再设计单卡至四卡的小模型训练。
 kind: lab
 part: 开放模型与研究实验
+hardware: "CPU，自动求导与解析式；单卡至四卡为训练设计"
 order: 143
 prerequisites:
   - id: course-policy-gradients-from-expectations

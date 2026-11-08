@@ -4,6 +4,8 @@ title: Mistral小模型路线：改词表、换窗口，再从教师剪出学生
 description: 从NeMo、Ministral2410到Ministral3，核对版本、投影宽度、混合窗口、视觉占位和级联蒸馏，把权重、KV与训练投入分别计算。
 kind: model
 part: Mistral与小模型
+family: "Mistral NeMo / Ministral"
+versions: ["Mistral NeMo 2407", "Ministral 2410", "Ministral 3（3B、8B、14B）"]
 order: 274
 sourceChecked: 2026-10-28
 code: labs/161-shop-count

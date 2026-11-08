@@ -4,6 +4,8 @@ title: Gemini 2.5带读：训练模型思考，还要算清每次思考的代价
 description: 解释稀疏分布蒸馏、可验证与偏好奖励、推理预算、训练有效进度，以及长任务中模型与工具各自承担的工作。
 kind: paper
 part: 推理训练与模型系统
+originalTitle: "Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities"
+originalUrl: "https://arxiv.org/pdf/2507.06261v6"
 order: 122
 sourceChecked: 2026-09-20
 prerequisites:

@@ -4,6 +4,8 @@ title: Gemini 1.0带读：多模态怎样训练，90分又是怎样算出来的
 description: 从图文条件预测读到小模型蒸馏、训练有效进度与共识路由，逐步分清预训练、后训练、推理策略和产品系统。
 kind: paper
 part: 多模态模型的形成
+originalTitle: "Gemini: A Family of Highly Capable Multimodal Models"
+originalUrl: "https://arxiv.org/pdf/2312.11805v5"
 order: 120
 sourceChecked: 2026-09-20
 prerequisites:

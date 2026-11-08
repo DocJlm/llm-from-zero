@@ -4,6 +4,7 @@ title: 比较一次能力适配，并保留旧题与原始失败
 description: 从原创记录题、同一CPU基座和六个适配分支，走到恢复、严格评分、旧题四格和固定公开模型的单多GPU研究设计。
 kind: lab
 part: 独立研究实验
+hardware: "CPU 基座与受限适配实验；单 GPU、多 GPU 为扩展设计"
 order: 136
 prerequisites:
   - id: course-capability-improvement-project

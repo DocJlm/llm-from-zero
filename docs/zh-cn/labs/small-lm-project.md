@@ -4,6 +4,7 @@ title: 从原始短文走到可复查的小语言模型项目
 description: 准备两种训练流，运行受限CPU训练和磁盘恢复，保存全部生成与计分，再核公开子集的停止条件和单卡多卡设计。
 kind: lab
 part: 独立研究实验
+hardware: "CPU 小模型训练与恢复；单 GPU、多 GPU 为扩展设计"
 order: 135
 prerequisites:
   - id: course-small-language-model-project

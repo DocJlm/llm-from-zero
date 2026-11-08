@@ -4,6 +4,8 @@ title: 用小数组检查 OLMo：归一化、z-loss和参数平均
 description: 在CPU上跑通归一化轴、解析梯度、公共logit偏移更新和参数平均反例，再用发布配置计算参数、缓存和阶段成本。
 kind: lab
 part: 从训练机制到资源核算
+hardware: "CPU，PyTorch 小数组计算与发布配置核算"
+code: "labs/47-olmo-training"
 order: 124
 environment: Python 3.12；PyTorch 2.8.0 CPU
 expectedObservation: softmax对公共平移不变，z-loss会变；等价网络的参数平均可以失效；不同规模的缓存不必按参数量同比增长。

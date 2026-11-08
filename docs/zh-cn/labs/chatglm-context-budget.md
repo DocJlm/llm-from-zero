@@ -4,6 +4,7 @@ title: 先认清发布版本，再数KV缓存
 description: 用标准库CPU小数组验证KV分组与存储字节，区分长度声明、输出预留和实际模型资源，再设计单卡及四卡测量。
 kind: lab
 part: 开放模型与研究实验
+hardware: "CPU，KV 数组和存储核算；单卡、四卡为测量设计"
 order: 142
 prerequisites:
   - id: course-inference-kv-cache

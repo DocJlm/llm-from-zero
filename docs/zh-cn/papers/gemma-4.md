@@ -4,6 +4,8 @@ title: Gemma 4 报告带读：参数、输入与缓存，怎样找到可复算�
 description: 带读17页技术报告，对照固定配置与实现，拆解参数统计、输入路线、KV节省率、MTP和多模态评测的条件。
 kind: paper
 part: 多模态模型的证据与实现
+originalTitle: "Gemma 4 Technical Report"
+originalUrl: "https://arxiv.org/pdf/2607.02770v2"
 order: 119
 sourceChecked: 2026-09-20
 prerequisites:

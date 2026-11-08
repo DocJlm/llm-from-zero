@@ -4,6 +4,7 @@ title: 交出一份能核对来源与资源的记录包
 description: 绑定旧输入、程序与结果，比较清单内外两种身份检查，再在作者资源表上核对失败、并行、未知结束和计划边界。
 kind: lab
 part: 独立研究实验
+hardware: "CPU，记录清单与资源账核查"
 order: 134
 prerequisites:
   - id: course-linking-results-runs-and-resources

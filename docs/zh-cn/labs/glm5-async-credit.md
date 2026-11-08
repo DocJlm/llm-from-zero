@@ -4,6 +4,7 @@ title: 同样的权重数值，为什么会反向更新？
 description: 用标量自动求导、解析式与有限差分比较五种目标，再检查token编号、轨迹版本和补组。
 kind: lab
 part: 开放模型与研究实验
+hardware: "CPU，标量自动求导与有限差分；多 GPU 为异步训练设计"
 order: 145
 code: labs/131-glm5-async-credit/README.md
 goals:

@@ -4,6 +4,8 @@ title: Seed视频：从首帧运动到联合音画与参考编辑
 description: 以连续动作解释Seedance的版本演进，区分公开架构、产品能力、评价合同和训练数据摘要。
 kind: model
 part: Seed与多模态
+family: "Seedance"
+versions: ["Seedance 1.0", "Seedance 1.5 Pro", "Seedance 2.0", "Seedance 2.5 数据披露"]
 order: 175
 originalTitle: Seedance Technical Reports
 originalUrl: https://arxiv.org/abs/2604.14148v1

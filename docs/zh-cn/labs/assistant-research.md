@@ -4,6 +4,7 @@ title: 在新材料上比较取证策略，并保留完整任务账
 description: 从六组原创记录、48个真实材料包与60份模型输入，检查证据、状态、有限恢复及CPU至多GPU研究设计。
 kind: lab
 part: 独立研究实验
+hardware: "CPU 取证与恢复；单 GPU、多 GPU 为扩展设计"
 order: 137
 prerequisites:
   - id: course-assistant-research-project

@@ -4,6 +4,8 @@ title: Gemini 3系列带读：把模型卡、评测方法和系统报告拼起�
 description: 追踪3 Pro至3.8 Flash的公开信息，解释推理训练、平均与最优聚合、工具条件、分布变化，以及安全证据的正确边界。
 kind: paper
 part: 现代模型报告阅读
+originalTitle: "Gemini 3 Pro Model Card"
+originalUrl: "https://deepmind.google/models/model-cards/gemini-3-pro/"
 order: 123
 sourceChecked: 2026-09-20
 prerequisites:

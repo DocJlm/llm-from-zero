@@ -4,6 +4,7 @@ title: 用四种条件检查一个比较设计
 description: 从同一批题的四格记录开始，手算条件作用和组合差异，切换父材料权重，再运行随机状态演示，给真实研究留下清楚的比较约定。
 kind: lab
 part: 独立研究实验
+hardware: "CPU，四格统计与随机状态练习"
 order: 132
 prerequisites:
   - id: course-designing-controlled-comparisons

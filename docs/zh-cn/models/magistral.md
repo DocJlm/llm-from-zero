@@ -4,6 +4,8 @@ title: Magistral 怎样从答案反馈中学会做题
 description: 跟随 Medium 与 Small 的训练过程，读懂三个 Small 版本的思考标记、视觉输入和上下文预算。
 kind: model
 part: Mistral与小模型
+family: "Magistral"
+versions: ["Medium", "Small 1.0（2506）", "Small 1.1（2507）", "Small 1.2（2509）"]
 order: 280
 sourceChecked: 2026-10-29
 code: labs/163-operation-order
