@@ -98,3 +98,6 @@ print(bytes_per_position * 32768 // (1024**3))   # 7 GiB
 </details>
 
 进一步可以沿[原始 FIM 论文](/zh-cn/papers/fill-in-middle)查看作者怎样改变训练顺序，再用[库存函数实验](/zh-cn/labs/stock-infilling)让同一个后缀在模型的短历史中出现或消失。
+
+
+如果用户只描述一个程序错误，编辑器还没有给出待补的位置。接下来要由谁找到文件、运行命令并交付修改？可以沿着[Devstral 的代码库修复过程](/zh-cn/models/devstral)看一次完整任务。

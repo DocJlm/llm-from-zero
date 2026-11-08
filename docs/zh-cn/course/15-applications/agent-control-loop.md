@@ -892,3 +892,6 @@ $$
 
 
 继续到[GLM-5带读](/zh-cn/papers/glm5)区分异步任务里的概率、权重和梯度，再用[Lab131](/zh-cn/labs/glm5-async-credit)复算与检查轨迹记录。
+
+
+软件工程代理还会遇到“宣布结束却没有修好”的情况。对照 [Devstral 修复真实问题的记录](/zh-cn/models/devstral)，再在[补丁交付实验](/zh-cn/labs/repair-submissions)里只改一个结束动作，观察最终交付的补丁编号。
