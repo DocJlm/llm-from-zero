@@ -808,3 +808,6 @@ $$
 
 
 沿[MiniMax‑M1专题](/zh-cn/models/minimax-m1)与[CISPO带读](/zh-cn/papers/minimax-m1-cispo)继续检查概率比、停止梯度与题组分母，再用[Lab137](/zh-cn/labs/cispo-weights)核对实际梯度和恢复。
+
+
+四份正确解答若因长度与语言得到 1.1、1.0、1.0、0.9，组内便有正负优势。带着这四个数读归一与裁剪公式，再调节候选条件观察筛组结果。[Magistral 论文带读](/zh-cn/papers/magistral) · [奖励计算器](/zh-cn/labs/operation-order#magistral-rewards)

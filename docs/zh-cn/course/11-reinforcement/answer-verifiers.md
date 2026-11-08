@@ -521,3 +521,6 @@ status = "correct" if error <= threshold else "incorrect"
 
 
 若要进一步检查每一步推导如何支持原目标，可接着读[Seed形式数学路线](/zh-cn/models/seed-formal-math)，并操作[证明依赖与缓存检查](/zh-cn/papers/seed-prover-15#proof-dependencies)。Lab63的新独立伴随包保留数值检查器，在另一组有限规则中区分证明、反模型和unknown。
+
+
+四张工序卡给出一份能逐步执行的凭据。把最后一个数字改对、重复用卡或漏掉结束符，会在核验的不同步骤留下记录。下载包里保留了每一步的判定。[四张工序卡实验](/zh-cn/labs/operation-order)
