@@ -49,3 +49,13 @@ math-for-ai 的 batch_create_file.ipynb 原先缺少精确 Git 键的处置记�
 ## 九个语种的首页入口
 
 九页正文均只嵌入 HomeFeatures。逐页核对两处按钮与实际目标，英文页的第二个按钮通往上游 GitHub，其余八页的两个按钮都通往各语种的学习地图。按非教程入口登记后，4206 个文本路径中保留 1283 个全文处置、387 个重复映射和 905 个非教程处置，尚有 1631 个路径待核。没有因首页使用组件而给组件代码或教学内容计阅读数。[逐页按钮与文件身份](../reading/easy-vibe-homepage-locales-20261108.jsonl)
+
+## 占位页、节译与繁简对读
+
+这次核对了固定快照中的 54 个路径。九种语言的高级 RAG 页各自只有题头和施工提示，两个德语文件为零字节。它们对应的简体教程都有正文。[11 项文件核查](../reading/easy-vibe-locale-placeholders-20261108.jsonl)
+
+AI 创作者一课有九种节译。英文保留冰箱食材和会议待办两个例子；繁体保留从草稿到只读再到写入的顺序，删去了逐项例子。各版本都省去了简体的互动环节。逐篇检查的章节、链接和共用插图路径见[九种译本对读](../reading/easy-vibe-creator-locales-20261108.jsonl)。
+
+另有 34 篇繁体页与既有简体全文记录建立了对应。共 18397 对对齐行。程序只允许字面相同，或按原顺序将汉字段作 OpenCC 正向转换；其余字符必须相同。逐项检查了不能如此对应的 111 对行。八个练习的需求文档链接指向固定提交中缺失的繁体文件，简体目标均有 Git blob。能力字典第 337 行误把分类题头改成内容描述，其下仍在比较单标签 Softmax 与多标签 Sigmoid。逐页例外、行数范围、链接目标与简体阅读记录见[繁简对读](../reading/easy-vibe-traditional-comparisons-20261108.jsonl)。
+
+可用 [OpenCC 1.4.2](https://pypi.org/project/OpenCC/1.4.2/) 复核候选。此次 Windows CPython 3.13 wheel 的 SHA-256 为 `4338dc5c7c6c7b42a847f3a8ecbbdfb2543e39d63bebcbe25f10e3c81b1c76fb`。运行 `python traditional-comparison.py --package-dir <解包目录> --output <候选文件>`；两次候选文件的 SHA-256 同为 `d74fb2221a3619aa4f284adb9a9b353664cfc8d1f61f0a46b2f663ffba471e9d`。运行需要已还原的 easy-vibe 固定快照。程序仅生成候选，人工处置记录另存。当前 4206 个文本路径中有 1283 个具笔记的全文处置、430 个重复映射、916 个非教程处置，1577 个待核。本批新增独立教程通读数为零。
