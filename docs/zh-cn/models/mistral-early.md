@@ -128,3 +128,5 @@ python -B verify_saved.py outputs/my-run
 这些差异分别来自[7B v0.2固定卡片](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2/tree/63a8b081895390a26e140280378bc85ec8bce07a)、[7B Instruct v0.3配置](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/tree/c170c708c41dac9275d15a8fff4eca08d52bab71)和[8x22B发布](https://mistral.ai/news/mixtral-8x22b/)。历史API退役不等于公开权重消失；卡片中的安装命令也不能直接当成当前运行保证。
 
 接着读[现代小模型路线](/zh-cn/models/mistral-small-models)，看NeMo如何改变投影与分词、Ministral2410如何混合窗口、Ministral3如何从已有教师剪出学生。对应[论文带读](/zh-cn/papers/ministral3)和[两区门店实验](/zh-cn/labs/shop-count)继续区分结构、恢复训练与实际结果。
+
+在数学分支，7B 骨干还可以接到解题候选与评分器。用同一个权重名称解释成绩之前，要先核对每题交付哪份解答。[Mathstral 数学专题](/zh-cn/models/mathstral)

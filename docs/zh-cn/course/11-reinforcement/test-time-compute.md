@@ -13,6 +13,9 @@ prerequisites:
     title: 这次比平常好多少：基线、价值与优势估计
     link: /zh-cn/course/11-reinforcement/baselines-values-advantages
 related:
+  - model-mathstral
+  - paper-numina-aimo
+  - lab-candidate-selection
   - course-learning-from-scores
   - course-group-relative-policy-optimization
   - course-reasoning-model-pipeline
@@ -53,7 +56,7 @@ sources:
 
 本章讨论固定权重时怎样使用额外计算。模型没有做梯度更新，但生成方式和选择规则变了，用户收到的答案也可能变。“多想一会儿”是题目的说法，实际操作是生成更多文字、评分、搜索或修改；不能仅凭文字变长，就断言内部推理更可靠。
 
-先看得懂候选与选答，再读组合数和成本推导。后面的 Lab64 只运行几个手写候选池，不下载模型；它让我们看清这些机制各自做了什么。
+先用自习题看清候选与选答，再读组合数和成本推导。想自己换一批候选或展开错误算式，可以打开[Lab64 候选选择实验](/zh-cn/labs/candidate-selection)。同一问题在真实发布物里也能追踪：Mathstral 报告了多种选答方式下的成绩，NuminaMath 公开了怎样从程序反馈得到一张整数票。[Mathstral 数学专题](/zh-cn/models/mathstral) · [NuminaMath 博客带读](/zh-cn/papers/numina-aimo)
 
 ## 1. 六份回答，三件不同的事
 
