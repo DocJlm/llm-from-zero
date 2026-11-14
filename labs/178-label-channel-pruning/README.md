@@ -23,7 +23,7 @@ python -B check.py
 
 保留 0、1 时，恢复损失从约 0.019955 降到 0.019932；验证损失从约 0.032288 降到 0.032266。校准的输入分布、训练目标和验证分母都可以分别追踪。若事后用这五张验证标签挑出六种里最低的一种，还需要新的测试标签估计所选模型的表现。
 
-check.py 在 19 个不同输入上比较每个候选的置零与实际切片结果，并用中心差分复核六种候选各六个输出权重的一步更新。[CPU 结果](../../research/nemotron-minitron-v1/lab-results.json) · [两份 Minitron 发布权重的真实维度](../../research/nemotron-minitron-v1/matrix-shapes.json)
+check.py 在 19 个不同输入上比较每个候选的置零与实际切片结果，并用中心差分复核六种候选各六个输出权重的一步更新。研究记录还用 CPU PyTorch 自动求导重新计算了六个候选的 24 个损失。[独立重放](../../research/nemotron-minitron-v1/torch-replay.json) · [CPU 结果](../../research/nemotron-minitron-v1/lab-results.json) · [两份 Minitron 发布权重的真实维度](../../research/nemotron-minitron-v1/matrix-shapes.json)
 
 ## 扩展设计
 
