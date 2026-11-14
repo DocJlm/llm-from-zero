@@ -33,7 +33,7 @@ sources:
 ---
 
 <script setup>
-import ByteMergeLab from '../../.vitepress/theme/components/ByteMergeLab.vue'
+import ByteMergeLab from '../../../.vitepress/theme/components/ByteMergeLab.vue'
 </script>
 
 # 怎样把文字变成编号：自己做一个 BPE 分词器
