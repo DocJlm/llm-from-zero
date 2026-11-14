@@ -125,7 +125,7 @@ PPO最小化负的裁剪目标，默认概率比范围为0.8–1.2；value损失
 
 ## 7. 运行入口与资源账
 
-先下载[源码、配置与数据包](/labs/157-warehouse-route/warehouse-source-v1.zip)，解压后进入`labs/157-warehouse-route`。数据/评分/精确基线只用Python标准库；神经部分需要PyTorch和NumPy，包内说明列出已验证运行时和所有实际入口。
+先下载[源码、配置与数据包](/labs/157-warehouse-route/warehouse-source-v2.zip)，解压后进入`labs/157-warehouse-route`。数据/评分/精确基线只用Python标准库；神经部分需要PyTorch和NumPy，包内说明列出已验证运行时和所有实际入口。
 
 ```powershell
 python -B test_routes.py
@@ -148,7 +148,7 @@ python -B score_cli.py --inputs data-v1/diagnostic/test/inputs.jsonl --responses
 
 若DDP平均梯度，每rank把本rank损失和乘world size，再除以所有rank和累积微批的有效token总数。不能先按本地token数平均后再平均。FP32参数、梯度、Adam两矩按16B/参数粗算，actor＋critic约8341696字节；激活、轨迹、通信和冻结生成副本另计。它不是已测峰值，也不是硬件费用估计。
 
-还可下载[独立评分包](/labs/157-warehouse-route/warehouse-score-v1.zip)、[三个诊断actor推理包](/labs/157-warehouse-route/warehouse-neural-v1.zip)、[真实版本队列包](/labs/157-warehouse-route/warehouse-prefix-queue-v1.zip)。检查结果分别见[数据清单](/labs/157-warehouse-route/dataset-manifest.json)、[恢复对比](/labs/157-warehouse-route/diagnostic-comparison.json)、[分项报告](/labs/157-warehouse-route/run-report.json)、[完整命令计划](/labs/157-warehouse-route/full-cpu-plan.json)、[虚拟调度](/labs/157-warehouse-route/virtual-schedule.json)、[队列账本](/labs/157-warehouse-route/queue-summary.json)、[分组采样](/labs/157-warehouse-route/group-summary.json)和[行为概率复核](/labs/157-warehouse-route/probability-replay.json)。[下载摘要](/labs/157-warehouse-route/download-manifest.json)用于核文件，不能代替阅读正文与检查结果。
+还可下载[独立评分包](/labs/157-warehouse-route/warehouse-score-v1.zip)、[三个诊断actor推理包](/labs/157-warehouse-route/warehouse-neural-v1.zip)、[真实版本队列包](/labs/157-warehouse-route/warehouse-prefix-queue-v1.zip)。检查结果分别见[数据清单](/labs/157-warehouse-route/dataset-manifest.json)、[恢复对比](/labs/157-warehouse-route/diagnostic-comparison.json)、[分项报告](/labs/157-warehouse-route/run-report.json)、[完整命令计划](/labs/157-warehouse-route/full-cpu-plan.json)、[虚拟调度](/labs/157-warehouse-route/virtual-schedule.json)、[队列账本](/labs/157-warehouse-route/queue-summary.json)、[分组采样](/labs/157-warehouse-route/group-summary.json)和[行为概率复核](/labs/157-warehouse-route/probability-replay.json)。[下载摘要](/labs/157-warehouse-route/download-manifest-v2.json)用于核文件，不能代替阅读正文与检查结果。
 
 ## 8. 自己核一次边界
 
