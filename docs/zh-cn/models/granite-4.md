@@ -30,6 +30,8 @@ sources:
 
 两位读者同时问书里的例题。为了接着生成下一个词，模型得记住每条对话到现在为止的计算结果。想像两种记账办法：一种每来一个位置，就给它单独留一行；另一种一直用同样大小的工作表，每来一个位置就更新表里的数字。Granite 4.0 的两种 Micro 正好能用来比较这两种做法。
 
+若想追溯 4.0 以前数据配比和模型版本的变化，可先读[从 13B 到 3.3 的检查点沿革](/zh-cn/models/granite-early)。
+
 ## 四十层里谁在逐行记账
 
 2025 年 10 月的首发包含四种指令模型。Micro 的 40 层都是注意力层。H-Micro、H-Tiny 和 H-Small 的第 6、16、26、36 层使用注意力，其余 36 层使用 Mamba2。若在配置数组里从零开始数，会看到 5、15、25、35。注意力层为过去的每个位置保留键和值，供后来的查询比较；Mamba2 层保留卷积所需的短历史，以及随输入更新的循环状态。[IBM 发布文](https://www.ibm.com/new/announcements/ibm-granite-4-0-hyper-efficient-high-performance-hybrid-models) · [H-Micro 的层序](https://huggingface.co/ibm-granite/granite-4.0-h-micro/blob/d5f01a3ea75f088947be3aae039f4ad52837dfde/config.json)

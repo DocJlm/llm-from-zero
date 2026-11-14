@@ -38,6 +38,8 @@ sources:
 
 这一章先把这笔账算清楚。实验只抽样和记账，不训练模型；比例接近计划，不能证明助手回答得更好。
 
+训练配方和评估时分给各来源的权重可以分别选择。读[早期 Granite 的配比目标](/zh-cn/papers/granite-early)，再用[印章实验](/zh-cn/labs/label-mixture)对同一候选改一项评分规则。
+
 ## 先给每篇材料数清楚
 
 这里另写九篇教学材料，保存在 `labs/37-data-mixture-packing/corpus.json`。它们没有沿用上一章故意植入污染的候选数据。
