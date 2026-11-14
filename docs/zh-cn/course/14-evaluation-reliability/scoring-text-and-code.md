@@ -13,6 +13,8 @@ prerequisites:
     title: 两个loss，先问是不是同一道题
     link: /zh-cn/course/14-evaluation-reliability/interpreting-perplexity
 related:
+  - lab-whole-boxes
+  - paper-qwen-math
   - paper-starcoder2
   - lab-code-hole
   - model-bigcode
@@ -107,6 +109,8 @@ $y$是得到的回答，$r$是参考字符串；下标raw提醒我们比较原�
 本章的[Lab83](https://github.com/DocJlm/llm-from-zero/blob/main/labs/83-text-code-scoring/README.md)没有自动提取聊天答案。它只处理八条明确写出的文本记录和四个原创函数。这样每个分数都能从输入、比较步骤和报告逐项看回来。
 
 ## 2．哪些差别可以忽略，必须由任务决定
+
+用四份装箱与平均数回答试一次。参考是分数 37/8，模型在最终方框中写 4.625，数值恰好相等；若它只在中间写出了算式，尚未完成最终方框，提取结果应另记。可以逐个切换评分规则，再核对统计时用了全部输入，还是只用了成功提取的回答。[装箱与平均数实验](/zh-cn/labs/whole-boxes) · [数学报告的表 3 与表 4](/zh-cn/papers/qwen-math)
 
 ### 2.1 外围空白，与中间内容不同
 

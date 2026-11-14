@@ -14,6 +14,7 @@ prerequisites:
     title: 下一个 token 到底是哪一个：输入、标签与损失掩码
     link: /zh-cn/course/05-text-language/next-token-objective
 related:
+  - model-qwen-math
   - course-capability-improvement-project
   - course-inference-local-deployment
   - paper-qwen3
@@ -160,6 +161,8 @@ flowchart TD
 报告说这一阶段最小化KL散度，但没有给出方向、温度与完整目标。KL是一种比较两个概率分布差异的量，交换方向通常得到不同数值和梯度。因此不能把别家论文的reverse-KL公式填过来当作Qwen3的公开实现。[报告第9–12页](https://arxiv.org/pdf/2505.09388v1)
 
 ## 思考开关改变输入格式，预算控制改变生成流程
+
+早一代 Qwen2.5-Math 为数学问题专门训练了基座、指令模型与奖励模型。若想检查“预算不足”在一条回答上究竟是什么样，可以对照同一装箱题的 128 与 256 词元输出。[Qwen 数学家族与生成预算](/zh-cn/models/qwen-math)
 
 想让学习助手直接给一个定义，可以在模板中设置`enable_thinking=False`。固定模板实际会把下面这段放到待生成答案的前缀中：
 

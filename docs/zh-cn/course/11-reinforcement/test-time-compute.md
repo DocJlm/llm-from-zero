@@ -13,6 +13,9 @@ prerequisites:
     title: 这次比平常好多少：基线、价值与优势估计
     link: /zh-cn/course/11-reinforcement/baselines-values-advantages
 related:
+  - model-qwen-math
+  - paper-qwen-math
+  - lab-whole-boxes
   - model-mathstral
   - paper-numina-aimo
   - lab-candidate-selection
@@ -310,6 +313,8 @@ flowchart TD
 Snell等确实研究了修改，但生成器经过专门微调：用同题错误解作上下文、正确解作目标，并在推理时读最近几份答案。作者报告朴素修改会把约38%的正确解改错，因此另训适配修改分布的结果评分器，并比较串行修改和并行采样的组合。这个结论不能改写成“给任意模型加一句检查一下，就能稳定变好”。[固定v1，第11—13页](https://arxiv.org/pdf/2408.03314v1#page=11)、[附录H—J，第26—27页](https://arxiv.org/pdf/2408.03314v1#page=26)
 
 ## 7. 先判断难不难，再决定花多少，会更省吗
+
+给一份回答多留一些词元，和给一道题多采样几份回答，会改变不同的量。装箱实验把同一道题的生成上限从 128 提到 256，保留了两次独立生成的编号，因此能检查新预算内有没有出现完整答案。Qwen 数学报告中的 Maj@8 和 RM@8 则用八个候选选一份。比较预算时，把每份最多写多长、实际写了多少、共生成几份和怎样选答分别记下来。[双预算装箱实验](/zh-cn/labs/whole-boxes) · [同一表格里的解码与选优](/zh-cn/papers/qwen-math) · [数学模型家族](/zh-cn/models/qwen-math)
 
 一道“四盒各8张卡片”的题，模型可能大多会做；“17本讲义、每桌最多5本，至少几桌”则可能卡在取整。给它们相同预算未必划算。但“先看难度”本身要付钱，也可能判断错。
 
