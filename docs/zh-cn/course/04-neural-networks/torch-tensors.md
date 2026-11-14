@@ -45,11 +45,30 @@ PyTorch 中存放这些数的主要对象叫 **Tensor（张量）**。概念上�
 
 本实验固定 PyTorch 2.8.0、NumPy 2.5.3，使用 Python 3.12。固定版本是为了让本书的行为检查可重复，不是把 2.8.0 宣称为当前最新版。
 
-在已经创建并激活的课程虚拟环境中，先确认解释器：
+先看你正在用哪个 Python。终端若还在第三编的学习目录，运行：
 
 ```bash
 python -c "import sys; print(sys.executable); print(sys.version)"
 ```
+
+如果第一行指向项目的虚拟环境、第二行显示 Python 3.12，并且准备在里面安装本编的依赖，可以接着看安装命令。如果沿用第二编的 Python 3.14，要为这一编另建环境。虚拟环境会沿用创建它的解释器版本；在 3.14 环境中重试安装，仍找不到本章指定的 PyTorch 2.8.0 Windows CPU 安装包。
+
+在 `llm-study` 目录新开终端。Windows 使用第二编的 Python 安装管理器时，先安装 3.12，再用它创建名为 `.venv-torch` 的环境：
+
+```powershell
+pymanager install 3.12
+py -V:3.12 -m venv .venv-torch
+.\.venv-torch\Scripts\Activate.ps1
+```
+
+macOS 或 Linux 先确认已安装的 `python3.12 --version` 输出以 `Python 3.12.` 开头，再运行：
+
+```bash
+python3.12 -m venv .venv-torch
+source .venv-torch/bin/activate
+```
+
+再次运行前面的解释器检查，第一行应指向 `.venv-torch`，第二行应是 3.12。若 PowerShell 拦下激活脚本，把后续命令开头的 `python` 换成 `.\.venv-torch\Scripts\python.exe` 即可。之前的 NumPy 练习仍可从原来的 `.venv` 运行。[创建虚拟环境](https://docs.python.org/3.12/library/venv.html) · [回看第二编的安装步骤](../02-computer-python/python-install-environments)
 
 Windows、Linux 安装 CPU 版：
 
