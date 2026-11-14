@@ -16466,7 +16466,9 @@
       "lab-catalog-neighbors",
       "course-evaluation-contamination",
       "paper-phi-vision-budget",
-      "lab-patch-budget"
+      "lab-patch-budget",
+      "paper-phi-speech-inputs",
+      "lab-audio-frame-ledger"
     ],
     "sources": [
       {
@@ -16627,6 +16629,73 @@
     "slug": "labs/patch-budget",
     "link": "/zh-cn/labs/patch-budget",
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/183-patch-budget"
+  },
+  {
+    "id": "paper-phi-speech-inputs",
+    "title": "带读 Phi 多模态报告，一段声音怎样占用文字位置",
+    "description": "沿着输入占位、音频适配和评测表，区分声学帧、语言位置、转写错率与听懂问题。",
+    "kind": "paper",
+    "part": "多模态",
+    "originalTitle": "Phi-4-Mini Technical Report: Compact yet Powerful Multimodal Language Models via Mixture-of-LoRAs",
+    "originalUrl": "https://arxiv.org/abs/2503.01743v2",
+    "order": 344,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "code": "labs/184-audio-frame-ledger",
+    "prerequisites": [
+      {
+        "id": "course-audio-inputs",
+        "title": "声音怎样变成模型输入",
+        "link": "/zh-cn/course/16-multimodal/audio-inputs"
+      }
+    ],
+    "related": [
+      "lab-audio-frame-ledger",
+      "course-speech-recognition",
+      "model-microsoft-phi"
+    ],
+    "sources": [
+      {
+        "title": "Phi-4-Mini Technical Report",
+        "url": "https://arxiv.org/pdf/2503.01743v2",
+        "version": "v2，图 1、表 3–4 与第 2.2 节"
+      }
+    ],
+    "slug": "papers/phi-speech-inputs",
+    "link": "/zh-cn/papers/phi-speech-inputs",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/184-audio-frame-ledger"
+  },
+  {
+    "id": "lab-audio-frame-ledger",
+    "title": "声学帧实验，从一段录音数到输入位置",
+    "description": "播放两段讲解，按采样点追踪 25 毫秒窗口、10 毫秒步长及八倍压缩的边界。",
+    "kind": "lab",
+    "part": "多模态",
+    "hardware": "浏览器或 Python 3.10+ 标准库，CPU",
+    "order": 345,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "code": "labs/184-audio-frame-ledger",
+    "prerequisites": [
+      {
+        "id": "course-audio-inputs",
+        "title": "声音怎样变成模型输入",
+        "link": "/zh-cn/course/16-multimodal/audio-inputs"
+      }
+    ],
+    "related": [
+      "paper-phi-speech-inputs",
+      "model-microsoft-phi",
+      "course-speech-recognition"
+    ],
+    "sources": [
+      {
+        "title": "Phi-4-multimodal-instruct 处理器",
+        "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/processing_phi4mm.py",
+        "version": "语音窗口、滤组、批掩码与占位展开"
+      }
+    ],
+    "slug": "labs/audio-frame-ledger",
+    "link": "/zh-cn/labs/audio-frame-ledger",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/184-audio-frame-ledger"
   },
   {
     "id": "course-two-layer-representations",
@@ -24176,6 +24245,8 @@
       }
     ],
     "related": [
+      "lab-audio-frame-ledger",
+      "paper-phi-speech-inputs",
       "model-voxtral-realtime",
       "lab-stream-tail",
       "model-voxtral",
@@ -24263,6 +24334,8 @@
       }
     ],
     "related": [
+      "lab-audio-frame-ledger",
+      "paper-phi-speech-inputs",
       "lab-speaker-assignment",
       "paper-voxtral-3",
       "paper-voxtral-realtime",
