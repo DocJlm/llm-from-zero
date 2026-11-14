@@ -58,6 +58,8 @@ sources:
 
 [MoE 一章](/zh-cn/course/09-modern-architectures/mixture-of-experts)已经解释为什么选择少量专家。这里从选择完成之后开始，追踪数据怎样去、怎样回。专家分散到不同位置的安排叫**专家并行**，Expert Parallelism，简称 EP。本章先把位置称作 owner，表示谁负责这些参数和数据；实验里的 owner 是逻辑分区，不是已经启动的进程。
 
+下载[第十二编训练系统实验包](/labs/training-systems/training-systems.zip)，从解压后包含 `labs` 的目录运行。Lab76 保存了 token 派出、专家计算和返回合并时的行号，可以逐项对照输入梯度。
+
 ## 1. 四个 token，八张派工单
 
 先固定一个很小的分工：

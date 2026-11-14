@@ -63,6 +63,8 @@ $$
 
 可以。但不能把两部分分别做完softmax，再随手把两个输出平均。接下来先把这件事算清楚，再看FlashAttention怎样让GPU按块完成它。
 
+下载[第十二编训练系统实验包](/labs/training-systems/training-systems.zip)，从解压后包含 `labs` 的目录运行。Lab70 的逐块结果可以与完整分数矩阵对照，包括末块和没有可见元素的行。
+
 ## 1. 先确定要保持不变的计算
 
 在[因果Attention](/zh-cn/course/06-transformer/causal-attention)中，我们用查询Q与键K的匹配程度，决定怎样混合值V。这里只看一个头，省掉batch和head两个维度：

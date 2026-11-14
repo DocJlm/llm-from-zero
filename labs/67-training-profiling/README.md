@@ -19,10 +19,10 @@ T4输入/标签为`[2,4]`，每次8个有效目标；T8为`[2,8]`，每次16个�
 
 ## 固定运行入口
 
-要求Python **3.12**、PyTorch **2.8.0+cpu**，使用现有固定环境，不升级依赖。首次使用了下列目录；它现在已存在，不应重新执行该命令覆盖记录。新复现实验须另取全新输出目录：
+要求Python **3.12**、PyTorch **2.8.0+cpu**，使用现有固定环境，不升级依赖。原始结果保存在 `results/reference-v1`。下面写入新的 `results/my-first-run` 目录：
 
 ```bash
-python -B -X utf8 labs/67-training-profiling/run_lab.py --output labs/67-training-profiling/results/reference-v1
+python -B -X utf8 labs/67-training-profiling/run_lab.py --output labs/67-training-profiling/results/my-first-run
 ```
 
 输出目录必须不存在；程序拒绝覆盖已有结果。源码可从其他工作目录调用，但上面相对命令以仓库根为起点。没有`--device cuda`、可调seed、重复次数或超参搜索入口。

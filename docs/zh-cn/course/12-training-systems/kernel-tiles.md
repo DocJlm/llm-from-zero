@@ -53,6 +53,8 @@ sources:
 
 先不用安装GPU环境。下面的13个数、3行分数和一个小矩阵，CPU就能检查索引与数学。等这些关系清楚了，再看真正的Triton代码如何表达它们。
 
+下载[第十二编训练系统实验包](/labs/training-systems/training-systems.zip)，从解压后包含 `labs` 的目录运行。Lab69 用普通 Python 枚举程序块和尾部掩码；本节的 Triton 代码另需对应运行环境。
+
 ## 1. 13个数，怎样交给两段程序
 
 先算最简单的向量加法：

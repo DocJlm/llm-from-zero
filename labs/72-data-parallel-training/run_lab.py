@@ -9,7 +9,7 @@ import json
 import math
 import multiprocessing as mp
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 import platform
 import sys
 import tempfile
@@ -466,6 +466,21 @@ def expected_files(cfg):
     return names
 
 
+def verify_generation_sources(saved):
+    expected = source_manifest()
+    # The published Linux result predates the portable read-only verifier.
+    # Rebind only that exact driver to its archived bytes; all other inputs
+    # and the complete contract manifest must still match.
+    name = "labs/72-data-parallel-training/run_lab.py"
+    legacy_sha = "26e852cdec28a8ed4124e79f58cbfac1c4a1697783eecf22e3982aab564ee582"
+    drivers = [row for row in saved["sources"] if row["path"] == name]
+    if len(drivers) == 1 and drivers[0]["sha256"] == legacy_sha:
+        archived = identity(HERE / "archived-source/reference-v1/run_lab.py", name)
+        require(archived["sha256"] == legacy_sha, "original driver identity")
+        expected["sources"] = [archived if row["path"] == name else row for row in expected["sources"]]
+    require(saved == expected, "source/contract identity")
+
+
 def verify_saved(directory):
     directory = directory.resolve()
     cfg = config()
@@ -475,7 +490,7 @@ def verify_saved(directory):
     for name, saved in manifest["files"].items():
         require(saved == identity(directory / name, name), f"artifact identity {name}")
     require((directory / "config.json").read_bytes() == (HERE / "config.json").read_bytes(), "saved config")
-    require(read_json(directory / "sources.json") == source_manifest(), "source/contract identity")
+    verify_generation_sources(read_json(directory / "sources.json"))
     run = read_json(directory / "run.json")
     require(run["schema"] == "ddp72-run-v1" and run["status"] == "complete", "run incomplete")
     require(run["config_sha256"] == CONFIG_SHA and run["sources_sha256"] == sha(directory / "sources.json"),
@@ -488,9 +503,12 @@ def verify_saved(directory):
             and all(p["exitcode"] == 0 and p["alive"] is False for p in run["workers"]), "worker exits")
     require(run["temporary_cleanup"]["status"] == "complete", "temporary cleanup")
     rendezvous = run["rendezvous"]
+    platform_name = read_json(directory / "reference-progress.json")["environment"]["os"]
+    flavor = PureWindowsPath if platform_name.startswith("Windows") else PurePosixPath
+    recorded_store = flavor(rendezvous["store"])
     require(rendezvous["method"] == "file" and rendezvous["tcpstore_used"] is False
             and rendezvous["store_absent_before_init"] is True
-            and rendezvous["uri"] == Path(rendezvous["store"]).as_uri(), "FileStore identity")
+            and recorded_store.is_absolute() and rendezvous["uri"] == recorded_store.as_uri(), "FileStore identity")
     require(run["temporary_cleanup"]["directory"] == rendezvous["directory"]
             and run["temporary_cleanup"]["store"] == rendezvous["store"], "cleanup identity")
     require(run["worker_deadline_policy"] == {"seconds": 120, "shared_by_workers": True,

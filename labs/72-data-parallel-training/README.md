@@ -32,6 +32,14 @@
 
 例 A 的两个 rank 分别有 5、1 个有效目标，全局 N=6；例 B 是 5、0，全局 N=5。每例都从原初值开始，使用新 SGD，学习率 0.1、无动量、无权重衰减。它们是两个独立例子，不组成连续两步训练曲线。
 
+要先看两个 rank 的记录，可以从解压后的根目录执行：
+
+```bash
+python labs/72-data-parallel-training/run_lab.py --verify labs/72-data-parallel-training/results/reference-linux-v1
+```
+
+这条只读命令也能在 Windows 上运行。程序按生成记录中的平台核对 FileStore 地址，再检查保存的梯度和更新值。包内 `archived-source/reference-v1/run_lab.py` 保存了原 Linux 结果对应的生成源码。
+
 ## 从构造同步，到窗口结束的更新
 
 rank 0 使用固定初值；rank 1 在 DDP 构造前将每个初值加 1/8。报告先保存这个差异，再由 `init_sync=True` 的 DDP 构造同步参数。同步后两边应该精确等于 rank 0 初值。关闭 buffer 广播不会关闭参数的构造同步；本模型本来也没有 buffer。

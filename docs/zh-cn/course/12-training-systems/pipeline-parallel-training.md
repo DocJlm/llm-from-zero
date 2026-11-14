@@ -59,6 +59,8 @@ import { withBase } from 'vitepress'
 
 这就是这一章要处理的问题。前一章把同一层的张量拆开算；这里把模型按层分成几段，再安排不同数据经过这些段的时间。参数什么时候更新，要另说清楚，不能只看图里是不是在交替 F 和 B。
 
+下载[第十二编训练系统实验包](/labs/training-systems/training-systems.zip)，从解压后包含 `labs` 的目录运行。Lab75 的 `results/reference-v1/timeline.html` 可以离线打开，看同一阶段上的前向和反向怎样错开。
+
 ## 1. 分开模型，再分开一批数据
 
 先把两个动作分开。

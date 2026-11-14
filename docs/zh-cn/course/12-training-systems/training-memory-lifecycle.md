@@ -39,6 +39,10 @@ sources:
     version: v2.8.0；统计、峰值重置、history和snapshot相关函数
 ---
 
+<script setup>
+import TrainingStorageLab from '../../../.vitepress/theme/components/TrainingStorageLab.vue'
+</script>
+
 # 为什么能加载，却不能完成一次更新
 
 学习助手的模型加载好了，第一批材料也算出了 loss。你以为最难的一关已经过去，结果程序走到 `optimizer.step()` 才报内存不足。
@@ -48,6 +52,8 @@ sources:
 还有一种情况更让人困惑：第一步完成，第二步前向却失败了。两次输入明明一样长，为什么第二次要更多空间？
 
 我们沿 Lab66 的两次更新查看。这里的小解码器顺利完成了两步，记录中没有内存不足；用它看清各阶段多了什么，才能判断更大模型的失败发生在哪里。
+
+下载[第十二编训练系统实验包](/labs/training-systems/training-systems.zip)，从解压后包含 `labs` 的目录运行。Lab66 的 `observed.json` 里有每个检查点的对象、字节数和底层存储记录。
 
 ## 1. 更新参数，还要带着哪些数据
 
@@ -262,6 +268,8 @@ $$
 多出的正是两张矩表和step标量。它让“第二次前向带着优化器历史”成为可以在报告里核对的事实。
 
 不过，这两个并集仍只覆盖观察器列出的对象。它们没有扫描每一个临时量，没有记录CPU进程占用，也没有CUDA分配器读数。不能把66884写成训练峰值。JSON里的数值列表和观察器自身也有开销，它们不在这张工作张量账里。
+
+<TrainingStorageLab />
 
 ## 7. 峰值要沿时间找，不能把所有最大值相加
 
