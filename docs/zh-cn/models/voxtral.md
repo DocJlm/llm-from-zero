@@ -13,7 +13,7 @@ prerequisites:
   - id: course-audio-inputs
     title: 声音怎样变成模型输入
     link: /zh-cn/course/16-multimodal/audio-inputs
-related: [paper-voxtral, lab-chime-blocks, course-audio-inputs, course-speech-recognition]
+related: [model-voxtral-realtime, paper-voxtral, lab-chime-blocks, course-audio-inputs, course-speech-recognition]
 sources:
   - title: 初代 Voxtral 技术报告
     url: https://arxiv.org/abs/2507.13264v1
@@ -49,6 +49,8 @@ Mini 发布卡将转写和理解分别写为最长约 30 分钟和 40 分钟。4
 两份原生配置中的声音编码器都为 32 层、宽 1280，使用 20 个注意力头。Mini 语言端为 30 层、宽 3072，Small 为 40 层、宽 5120。相同的 375 个位置因此可以有不同的特征宽度。报告表 1 把音频编码器、适配器、文字嵌入和语言解码器分别列账，合计约 4.7B 和 24.3B。按模型名只写一个“3B”会漏掉声音部分等参数。[报告表 1](https://arxiv.org/html/2507.13264v1#S2.T1)
 
 同一段话还可以配两种目标。一种要求把它说过的内容照写下来，另一种要求依着上下文续写后面的内容。预训练时用不同标记告诉模型要做哪一个。后续训练的纯转写模式也有专用标记。要判断模型究竟能否按问题作答，可以固定输入音频，分别运行问答与转写，再依各自的标准核答案。[带读任务和评分表](/zh-cn/papers/voxtral)
+
+需要边说边出字幕时，可以沿实时分支追踪每个 80 毫秒步的输入和输出。[Voxtral Realtime](/zh-cn/models/voxtral-realtime)
 
 <details class="check-question"><summary>两份独立的一秒录音与一份两秒录音，各有多少音频位置？</summary>
 

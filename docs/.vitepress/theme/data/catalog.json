@@ -14202,6 +14202,7 @@
       }
     ],
     "related": [
+      "model-voxtral-realtime",
       "paper-voxtral",
       "lab-chime-blocks",
       "course-audio-inputs",
@@ -14467,6 +14468,86 @@
     "link": "/zh-cn/course/03-math-ml/probability-from-counts"
   },
   {
+    "id": "model-voxtral-realtime",
+    "title": "Voxtral Realtime 怎样等一个词说完",
+    "description": "从直播字幕追踪 80 毫秒的声音步、词界、等待标记和两份缓存，算清目标延迟与首窗。",
+    "kind": "model",
+    "part": "Mistral 与多模态模型",
+    "family": "Mistral / Voxtral",
+    "versions": [
+      "Voxtral-Mini-4B-Realtime-2602"
+    ],
+    "order": 304,
+    "code": "labs/170-stream-tail",
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-audio-inputs",
+        "title": "声音怎样变成模型输入",
+        "link": "/zh-cn/course/16-multimodal/audio-inputs"
+      }
+    ],
+    "related": [
+      "paper-voxtral-realtime",
+      "lab-stream-tail",
+      "model-voxtral",
+      "course-speech-recognition"
+    ],
+    "sources": [
+      {
+        "title": "Voxtral Realtime 报告",
+        "url": "https://arxiv.org/html/2602.11298v1",
+        "version": "v1"
+      },
+      {
+        "title": "2602 模型发布文件",
+        "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602/tree/2769294da9567371363522aac9bbcfdd19447add",
+        "version": "固定 2769294"
+      }
+    ],
+    "slug": "models/voxtral-realtime",
+    "link": "/zh-cn/models/voxtral-realtime",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/170-stream-tail"
+  },
+  {
+    "id": "paper-voxtral-realtime",
+    "title": "带读 Voxtral Realtime，480 毫秒量的是哪段时间",
+    "description": "沿图 1 和表 3–8 复算四种延迟的任务宏平均，辨认日中字符错率、阿语排除项和离线参考线。",
+    "kind": "paper",
+    "part": "语音识别与流式评测",
+    "originalTitle": "Voxtral Realtime",
+    "originalUrl": "https://arxiv.org/abs/2602.11298v1",
+    "order": 305,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-speech-recognition",
+        "title": "从声音帧到一段转写",
+        "link": "/zh-cn/course/16-multimodal/speech-recognition"
+      }
+    ],
+    "related": [
+      "model-voxtral-realtime",
+      "lab-stream-tail",
+      "paper-voxtral",
+      "course-speech-recognition"
+    ],
+    "sources": [
+      {
+        "title": "论文原图与逐语言表",
+        "url": "https://arxiv.org/html/2602.11298v1",
+        "version": "v1"
+      },
+      {
+        "title": "vLLM 团队的异步服务说明",
+        "url": "https://blog.vllm.ai/2026/01/31/streaming-realtime.html",
+        "version": "2026 年 1 月"
+      }
+    ],
+    "slug": "papers/voxtral-realtime",
+    "link": "/zh-cn/papers/voxtral-realtime"
+  },
+  {
     "id": "course-random-variables-distributions",
     "title": "随机变量与分布：平均多少，又会波动多少",
     "description": "从四次短练习理解随机变量、期望和方差，区分总体与样本方差，认识伯努利、类别和连续分布。",
@@ -14566,6 +14647,44 @@
     ],
     "slug": "course/03-math-ml/logarithms-entropy-cross-entropy",
     "link": "/zh-cn/course/03-math-ml/logarithms-entropy-cross-entropy"
+  },
+  {
+    "id": "lab-stream-tail",
+    "title": "字幕末包实验，最后一个声音进窗了吗",
+    "description": "改变录音长度、目标延迟、发包和收尾方式，追踪 64 点尾部标记有多少进入了可读窗口。",
+    "kind": "lab",
+    "part": "实时语音处理与延迟",
+    "order": 306,
+    "hardware": "CPU；读者实验使用 Python 标准库。真实缓冲代码的复核和多卡实验设计见说明。",
+    "code": "labs/170-stream-tail",
+    "prerequisites": [
+      {
+        "id": "course-audio-inputs",
+        "title": "声音怎样变成模型输入",
+        "link": "/zh-cn/course/16-multimodal/audio-inputs"
+      }
+    ],
+    "related": [
+      "model-voxtral-realtime",
+      "paper-voxtral-realtime",
+      "lab-chime-blocks",
+      "course-speech-recognition"
+    ],
+    "sources": [
+      {
+        "title": "固定版本的真实音频缓冲实现",
+        "url": "https://github.com/vllm-project/vllm/blob/89a77b10846fd96273cce78d86d2556ea582d26e/vllm/model_executor/models/voxtral_realtime.py",
+        "version": "v0.16.0"
+      },
+      {
+        "title": "原创脉冲与参考计数",
+        "url": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/170-stream-tail",
+        "version": "Lab170"
+      }
+    ],
+    "slug": "labs/stream-tail",
+    "link": "/zh-cn/labs/stream-tail",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/170-stream-tail"
   },
   {
     "id": "course-derivatives-gradients",
@@ -22462,6 +22581,8 @@
       }
     ],
     "related": [
+      "model-voxtral-realtime",
+      "lab-stream-tail",
       "model-voxtral",
       "lab-chime-blocks",
       "course-speech-generation-dialogue",
@@ -22547,6 +22668,7 @@
       }
     ],
     "related": [
+      "paper-voxtral-realtime",
       "paper-voxtral",
       "course-speech-generation-dialogue",
       "course-audio-inputs"

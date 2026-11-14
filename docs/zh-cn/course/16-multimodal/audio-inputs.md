@@ -13,6 +13,8 @@ prerequisites:
     title: 一张图片进来，程序实际读到了什么
     link: /zh-cn/course/16-multimodal/image-inputs
 related:
+  - model-voxtral-realtime
+  - lab-stream-tail
   - model-voxtral
   - lab-chime-blocks
   - course-speech-generation-dialogue
@@ -78,6 +80,8 @@ Lab104保存了这样一对文件：`tone_1k_16k.wav`和`relabel_8k.wav`。它�
 <AudioInputLab mode="timing" />
 
 同一秒提示音单独上传时，初代 Voxtral 会为它留出整块位置。先改变附件边界，再比较补零前后的长度。[Voxtral 怎样接入声音](/zh-cn/models/voxtral) · [提示音实验](/zh-cn/labs/chime-blocks)
+
+当声音分包送到字幕机时，最后一个采样点未必能凑成完整窗口。把原声坐标与实际就绪的包边界对齐，就能定位这一步。[实时字幕的两种时钟](/zh-cn/models/voxtral-realtime) · [字幕末包实验](/zh-cn/labs/stream-tail)
 
 ## 1. 数列里的时间在哪里
 

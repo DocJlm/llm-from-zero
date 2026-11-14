@@ -10,6 +10,7 @@ prerequisites:
     title: 声音怎样变成模型输入
     link: /zh-cn/course/16-multimodal/audio-inputs
 related:
+  - paper-voxtral-realtime
   - paper-voxtral
   - course-speech-generation-dialogue
   - course-audio-inputs
@@ -62,6 +63,8 @@ sources:
 这一章先解决这个具体问题：**没有逐帧边界，怎样用整句转写训练模型？** 我们会把对齐过程拆成可枚举的小表，再用动态规划和真实损失算子核算。这里的100个位置只是说明输入输出长度关系；后面的三行概率表也是作者给定的数学材料，不是一段录音的识别结果。
 
 比较不同系统的词错率时，还要查平均数里包括哪些语言。Voxtral 报告的图与逐语言表允许你自己重算一次。[带读 Voxtral 逐语言结果](/zh-cn/papers/voxtral)
+
+实时转写的错误率还取决于允许模型等多久，以及比较时按词还是按字符计错。[带读 Voxtral Realtime 的图 1 与逐语言表](/zh-cn/papers/voxtral-realtime)
 
 ## 1. 先确定模型要交出哪一种答案
 
