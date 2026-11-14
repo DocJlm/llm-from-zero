@@ -210,7 +210,7 @@ python -X utf8 labs/16-validation-checkpoints/validation_checkpoints.py
 python -X utf8 labs/16-validation-checkpoints/check_examples.py
 ```
 
-这里的 `python` 指已安装本实验依赖的解释器；Windows 课程环境可明确写 `.venv\Scripts\python.exe`。固定依赖是 Python 3.12.10、torch 2.8.0+cpu、NumPy 2.5.3。默认打印摘要，不保存文件。
+这里的 `python` 指已安装本实验依赖的解释器。若在[张量一章](./torch-tensors)单建了 `.venv-torch`，可以先在学习目录里激活它，再切到教材仓库根目录运行上面的命令。原实验记录使用 Python 3.12.10、torch 2.8.0+cpu、NumPy 2.5.3。默认打印摘要，不保存文件。
 
 下面是从完整实现调用关键步骤的可运行小例子，仍从仓库根目录运行。数据、模型及恢复方法都来自已交付的实验文件；没有下载权重：
 
