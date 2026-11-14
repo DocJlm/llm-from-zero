@@ -1,6 +1,7 @@
 """Find Markdown paths in the fixed manifests which still need a reading disposition."""
 from collections import Counter, defaultdict
 from pathlib import Path
+from datetime import date
 import json
 
 HERE = Path(__file__).resolve().parent
@@ -46,7 +47,7 @@ for key,entry in sorted(paths.items()):
     counts[label] += 1
     per_repo[key[0]][label] += 1
 
-report = {'date':'2026-11-08','scope':'Fixed manifest Markdown, MDX and reStructuredText paths. Missing exact keys still need relevance, alternate schemas and duplicate mappings checked.',
+report = {'date':date.today().isoformat(),'scope':'Fixed manifest Markdown, MDX and reStructuredText paths. Missing exact keys still need relevance, alternate schemas and duplicate mappings checked.',
           'paths':len(paths),'classes':dict(counts),'by_repository':dict(per_repo),'pending':pending,'new_reading_credit':0}
 (HERE/'text-queue.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 print(json.dumps({'total':len(paths),'classes':dict(counts),'pending':len(pending),'sample':[(r['repo'],r['path']) for r in pending[:12]]},ensure_ascii=False))
