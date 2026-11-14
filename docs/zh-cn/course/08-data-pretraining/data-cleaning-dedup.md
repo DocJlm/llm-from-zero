@@ -147,6 +147,8 @@ print(intersection, union, intersection / union if union else 0.0)
 
 ## 相似阈值会犯两种相反的错
 
+在书架实验里，阈值是“应从练习库移走哪些卡”的规则。哪怕一道考核题自己没有达到阈值的近邻，它依赖的参考卡也可能因另一道题而被移除。[书架近邻实验](/zh-cn/labs/catalog-neighbors) · [Phi 家族的训练材料](/zh-cn/models/microsoft-phi)
+
 本次在正式运行前固定阈值0.85。为避免小数边界含糊，代码实际比较：
 
 $$
