@@ -48,6 +48,8 @@ import { withBase } from 'vitepress'
 
 ## 实验文件与环境
 
+[下载前四个入门实验](/labs/first-four-labs/first-four-labs.zip)。解压后，打开含有 `labs` 文件夹的那一层目录。可以先离线查看 `labs/03-checkpoint-observer/results/reference-cpu.json` 中已有的参考结果；亲自运行模型时再按下文准备依赖和三个检查点。
+
 在本书仓库根目录，可以找到：
 
 ```text

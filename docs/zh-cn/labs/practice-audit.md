@@ -30,6 +30,8 @@ sources:
 
 ## 先看完整输入
 
+[下载前四个入门实验](/labs/first-four-labs/first-four-labs.zip)并解压。在能看到 `labs` 文件夹的目录打开终端，就可以使用下面的路径。压缩包包含配置、四条练习记录和两份用来观察报错的输入。
+
 在仓库中打开 `labs/04-practice-audit/data/practice.jsonl`。这是为本实验新编写的四条虚构记录，包含两位学习者；它与前面章节四条都属于小林的样例不同。
 
 ```jsonl

@@ -33,6 +33,8 @@ sources:
 
 ## 先运行，再看这本账
 
+从[前四个入门实验包](/labs/first-four-labs/first-four-labs.zip)解压出 `labs` 文件夹，下面的命令在它的上一级目录执行。参数计算只用 Python 标准库。
+
 环境要求是 Python 3.10 或更新的 Python 3，只用标准库。取得本书仓库后，在含有 `labs` 文件夹的根目录打开终端：
 
 ```bash

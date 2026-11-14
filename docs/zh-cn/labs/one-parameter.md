@@ -26,7 +26,7 @@ sources: []
 
 ## 在项目目录中运行
 
-取得本书仓库后，在含有 `labs` 文件夹的仓库根目录打开终端，运行：
+点这里[下载前四个入门实验](/labs/first-four-labs/first-four-labs.zip)。解压后，打开含有 `labs` 文件夹的那一层目录，在这里打开终端。如果已经取得本书仓库，也可以直接在仓库根目录运行：
 
 ```bash
 python --version
