@@ -96,7 +96,10 @@ def cases(suite,whisper,zh_root):
             for gate in (False,True):
                 yield entry["id"],("silence-gated" if gate else "silence"),np.zeros(count,dtype=np.float32),"","en",gate,False
     else:
-        checked=read(zh_root/"material-review-v2.json")
+        review_path=zh_root/"material-review-v2.json"
+        assert sha(review_path.read_bytes())=="a144d11432ffe3515faf2f02c5a1187159beb21c0e39601e56806b8e105a48a6"
+        checked=read(review_path)
+        assert sha((zh_root/"speech-scripts.json").read_bytes())==checked["scripts"]["sha256"]
         parts=[]
         for item in checked["files"]:
             p=zh_root/Path(item["path"]).name
