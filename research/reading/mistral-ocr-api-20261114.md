@@ -11,3 +11,5 @@
 本分支清单还列了 Phoenix-VL 1.5 Medium。报告第 3.2 节明确指出其视觉编码器沿用 Pixtral 设计，可用于讲视觉适配。不能凭同一条资料推断 Mistral OCR 服务采用该编码器。此次仅定位该论文的身份和模型架构段。[Phoenix-VL 报告](https://arxiv.org/html/2605.10391v1)
 
 全部快照按原始字节核对。在根目录执行 `python -B research/mistral-ocr-api-v1/check.py` 可检查 SDK 字段声明、默认值以及五个印刷数的算术。图片只按来源校验，脚本不生成 OCR 预测。[来源清单](../manifests/mistral-ocr-api-20261114.json) · [实际复算](../mistral-ocr-api-v1/schema-check.json)
+
+另核第二代模型卡的版本与结构标注条目，核 4.1 模型卡的标识与能力段，以及更新日志中 6 月 23 日、7 月 16 日、8 月 31 日、9 月 29 日四条相关日期。6 月加入段落框与类型，7 月发布 4.1 并增加块级置信度，8 月正式可用；4.0 于 9 月 30 日退役。页、块、词三个请求值返回的层级组合分别为页，页与块，页与词。以上范围按三份 HTML 快照校验，其他产品更新没有计入阅读。[版本日志](https://docs.mistral.ai/resources/changelogs) · [第二代模型卡](https://docs.mistral.ai/models/ocr-2-25-05) · [4.1 模型卡](https://docs.mistral.ai/models/ocr-4-1)

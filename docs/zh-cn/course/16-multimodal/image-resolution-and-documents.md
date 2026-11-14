@@ -13,6 +13,8 @@ prerequisites:
     title: 一张图片进来，程序实际读到了什么
     link: /zh-cn/course/16-multimodal/image-inputs
 related:
+  - lab-document-blocks
+  - model-mistral-ocr
   - lab-seat-map-packing
   - course-assistant-research-project
   - course-visual-sequences
@@ -542,3 +544,5 @@ T01的生成prompt有87个token，加入`A1`、结束标记和最后换行后，
 </details>
 
 把固定面积的横图换成竖图，行尾也会占位置。[座位图实验](/zh-cn/labs/seat-map-packing)可以逐个数出图块位置、行末标记与预留回答。
+
+在预约牌上，表内和表外各印了一次闭馆时间。按框中心把词分回各块，就能查出究竟漏读了哪处。[预约牌实验](/zh-cn/labs/document-blocks) · [Mistral OCR 的区域记录](/zh-cn/models/mistral-ocr)

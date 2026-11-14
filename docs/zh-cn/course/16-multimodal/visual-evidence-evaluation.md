@@ -13,6 +13,7 @@ prerequisites:
     title: 小字、表格与多图为什么更难
     link: /zh-cn/course/16-multimodal/image-resolution-and-documents
 related:
+  - paper-mistral-ocr
   - paper-pixtral
   - model-glmv
   - paper-glmv
@@ -759,3 +760,5 @@ $$
 继续到[GLM-V带读](/zh-cn/papers/glmv)区分奖励验证、筛样与跨域证据，再用[Lab130](/zh-cn/labs/glmv-curriculum-sampling)检查有效组预算和领域占比。
 
 再看[Pixtral 12B 的图 11 和多轮评测](/zh-cn/papers/pixtral)，用四舍五入、读反图例和参考历史三种情况定位回答差异。
+
+人工盲评可以比较哪份输出更便于读者使用；要追踪抄错的格子，还需保留原图和位置。[带读 Mistral OCR 的评测图](/zh-cn/papers/mistral-ocr)
