@@ -47,7 +47,7 @@ const report = computed(() => generationTests.find(r => r.case === task.value &&
 .hole-lab { border-block: 2px solid var(--vp-c-brand-1); padding: 1em 0; }
 .hole-lab label { display: grid; gap: .2em; min-width: 0; font-weight: 600; }
 .hole-lab select { appearance: auto; width: 100%; min-width: 0; padding: .3em; background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); border-radius: .25em; font: inherit; }
-.hole-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap: .6em; margin-block: .6em 1em; }
+.hole-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .6em; margin-block: .6em 1em; }
 .hole-lab pre { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--vp-c-text-1); background: var(--vp-c-bg-soft); padding: .7em; line-height: 1.55; font: .87em/1.55 var(--vp-font-family-mono); }
 .hole-lab mark { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); font-weight: 650; }
 .hole-count { border-inline-start: 3px solid var(--vp-c-brand-1); padding-inline-start: .65em; }
