@@ -13,6 +13,9 @@ prerequisites:
     title: 一段对话怎样变成训练样本
     link: /zh-cn/course/10-finetuning/chat-templates-and-labels
 related:
+  - model-pairrm
+  - paper-llm-blender
+  - lab-answer-order
   - course-torch-autograd
   - course-loss-input-contracts
   - course-training-controlled-experiments
@@ -265,6 +268,12 @@ $$
 前面讲过的 attention mask 仍要让网络正确区分有效 token 与补齐位置；这里的比较标签则放在两段完整回答之间，无须照搬 SFT 的逐 token 标签数组。计算奖励头只需 d 个乘法权重和一个偏置，总代价却还包含产生 h 的整个网络。若连网络一起训练，还需保留反向传播所需的中间量、参数梯度和优化器状态；不能用“最后只输出一个数”来估计训练显存。
 
 InstructGPT 明确写了把原模型的词表输出层换成标量投影，最终使用一个 6B RM；附录 C.2 还交代最终初始化来自已经过公开 NLP 任务微调的模型，不能把主文简图当作唯一检查点顺序。但固定论文及其公开项目没有补齐末位置、结束标记、padding 等完整实现；上面的 pooling 是本章的教学约定。[附录 C、C.2](https://arxiv.org/pdf/2203.02155v1#page=40)
+
+## 只换左右，分差一定会变号吗
+
+如果先给 B 和 D 各算一个固定分数，再拿两数相减，那么交换位置必定得到原值的相反数。这是上面的标量奖励头在相同输入和确定性推理下的一条可检查性质。成对标注只说明训练数据怎样组织，模型可以选择另一种读法。
+
+例如 PairRM 把题目、B、D 拼在一起读。三盘各四只杯子打碎一只，B 答 12 并写了乘法，D 只答 11。B 放左边时模型给出约 5.393，D 放左边时约 −3.802。要比较同一方向，可以把反序差变号后再取平均。要评价事实则应先算 12 − 1，并单独标注两人有没有按题目要求解释。把两侧都设成相同回答，再观察原始分差，就能亲自区分这两种模型的行为。[检查 PairRM 的联合输入](/zh-cn/models/pairrm) · [交换回答的位置](/zh-cn/labs/answer-order) · [从两两比较到整张榜单](/zh-cn/papers/llm-blender)
 
 ## 两道题，应该怎么平均四对损失
 
