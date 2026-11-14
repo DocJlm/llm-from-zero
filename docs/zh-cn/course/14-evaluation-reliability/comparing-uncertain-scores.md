@@ -68,6 +68,8 @@ sources:
 
 这两句话需要的证据不同。再把同一张表算一百遍，不会多出一道题，也不会多出一条训练运行。
 
+下载[第十四编评测实验包](/labs/evaluation-reliability/evaluation-reliability.zip)可取得本节的 retention-review 原始计数与复算表，以及 Lab82、Lab83 的逐题记录。
+
 ## 1．先说清楚，准备相信哪一种“领先”
 
 ### 1.1 眼前的差值，与未来的差值

@@ -66,6 +66,8 @@ sources:
 
 第二段没有照抄第一段，题目和答案的联系仍然很明显。要知道一次评测究竟测到了什么，除了[把回答正确地变成分数](/zh-cn/course/14-evaluation-reliability/scoring-text-and-code)，还得知道题目此前经历过什么。
 
+本节用到的原文、评测参照与保留决定可在[数据与预训练实验包](/labs/data-pretraining/data-pretraining.zip)的 Lab34 中逐条查看。
+
 ## 1．看到高分，先问这道题经历过什么
 
 ### 1.1 学会一个知识，与提前接触考题

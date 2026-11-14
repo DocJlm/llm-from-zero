@@ -56,6 +56,8 @@ sources:
 
 在[文字评分一章](/zh-cn/course/14-evaluation-reliability/scoring-text-and-code)，我们已经见过“出现了正确数字，仍可能没有答对”。这里再向前走一步：即使整段话没有明显语病，几个数字也算对了，仍要逐项问——这句话依据什么？
 
+翻到[第十四编评测实验包](/labs/evaluation-reliability/evaluation-reliability.zip)里的 `part14-cpu-sheet/E12.json`。把有关“3个有效答案”和“没有设备采样”的两句话分别对回卡片 C02，再读评分理由，看看哪一句有证据。
+
 ## 1．一句话里，可能有几件需要分别核对的事
 
 ### 1.1 先保留回答，再拆出要检查的内容

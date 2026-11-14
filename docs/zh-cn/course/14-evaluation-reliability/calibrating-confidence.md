@@ -40,6 +40,10 @@ sources:
     version: 2022-11-21固定v4；采用术语表、P(True)/P(IK)方法与域外实验，以及附录A.3、A.5、A.6的指标标签、提示示例和训练范围
 ---
 
+<script setup>
+import CalibrationThresholdLab from '../../../.vitepress/theme/components/CalibrationThresholdLab.vue'
+</script>
+
 # 说“有九成把握”真的有九成吗
 
 学习助手交出一份答案，又补了一句：
@@ -797,6 +801,10 @@ $$
 | 1 | 0 | 0 | 未定义 |
 
 CAL05与CAL06的概率同为0.6，虽然标签不同，也必须按同一个阈值规则一起处理。若看完答案后只接受正确的CAL06，就不再是“按概率阈值筛选”，而是在用已知标签挑结果。
+
+把滑块从 0.6 移到 0.7。两份 0.6 的答卷会一起退出，尽管它们一份答对、一份答错。再移到 1，观察风险分母。
+
+<CalibrationThresholdLab />
 
 ### 6.3 提高阈值，经验风险也可能上升
 

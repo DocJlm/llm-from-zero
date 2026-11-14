@@ -57,6 +57,8 @@ sources:
 
 本章就从这张已有的报告出发，练习把比较说清楚。PPL的推导、滑窗如何构造、移位后怎样数目标，已经在[第506章](/zh-cn/course/05-text-language/perplexity)讲过。这里更关心读者打开一份报告以后，能否找出数字的来历，知道哪一步结论还需要补证据。
 
+打开[第十四编评测实验包](/labs/evaluation-reliability/evaluation-reliability.zip)中的 Lab23 和 Lab54 报告，对照下文的损失、目标数和选择记录。
+
 ## 1．给参考答案打分，与让模型自己回答
 
 ### 1.1 同一个问题，有两种交卷方式
