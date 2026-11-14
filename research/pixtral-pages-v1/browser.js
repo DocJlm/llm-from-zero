@@ -1,6 +1,11 @@
-async page => {
+async (page, {
+  pages = ['models/pixtral','papers/pixtral','labs/seat-map-packing'],
+  clipping = '.seat-inputs,.seat-maps,.seat-lab', widget = '.seat-lab',
+  scratch = '.references/pixtral-pages-v1', downloadLabel = '下载座位图 CPU 实验包',
+  firstCourse = 'course/16-multimodal/visual-sequences',
+  terms = ['Pixtral 怎样把两张图','读图分数算了什么','座位图实验']
+} = {}) => {
   const base = 'http://127.0.0.1:4267/llm-from-zero/zh-cn/'
-  const pages = ['models/pixtral','papers/pixtral','labs/seat-map-packing']
   const errors = [], layouts = [], bookmarks = [], links = [], searches = [], screenshots = []
   const check = (ok,why) => { if (!ok) throw Error(why) }
   page.on('pageerror', e=>errors.push(e.message))
@@ -26,22 +31,22 @@ async page => {
       for (const dark of [false,true]) {
         await page.evaluate(v=>document.documentElement.classList.toggle('dark',v),dark)
         await page.waitForTimeout(150)
-        const layout=await page.evaluate(()=>{
+        const layout=await page.evaluate(selector=>{
           const article=document.querySelector('.vp-doc')
           return {viewport:innerWidth, width:document.documentElement.scrollWidth,
             font:getComputedStyle(document.documentElement).getPropertyValue('--ev-doc-font-size').trim(),
             math:article.querySelectorAll('.katex-mathml math').length,
             visibleMath:article.querySelectorAll('.katex-html').length,
             errors:article.querySelectorAll('.katex-error').length,
-            clipped:Array.from(article.querySelectorAll('.seat-inputs,.seat-maps,.seat-lab')).some(e=>e.scrollWidth>e.clientWidth+1)}
-        })
+            clipped:Array.from(article.querySelectorAll(selector)).some(e=>e.scrollWidth>e.clientWidth+1)}
+        },clipping)
         check(layout.width===width && layout.font==='22px' && layout.math>0 && layout.math===layout.visibleMath && !layout.clipped && !layout.errors, JSON.stringify({slug,width,layout}))
         layouts.push({slug,width,dark,...layout})
         if ((width===390 && dark)||(width===1365 && !dark)) {
-          const target=page.locator(slug.startsWith('labs/')?'.seat-lab':'.vp-doc h2').first()
+          const target=page.locator(slug.startsWith('labs/')?widget:'.vp-doc h2').first()
           await target.evaluate(n=>scrollTo({top:n.getBoundingClientRect().top+scrollY-90,behavior:'instant'}))
           await page.waitForTimeout(450)
-          const path='.references/pixtral-pages-v1/'+slug.replace('/','-')+'-'+width+'.png'
+          const path=scratch+'/'+slug.replace('/','-')+'-'+width+'.png'
           await page.screenshot({path,animations:'disabled'})
           screenshots.push(path)
         }
@@ -58,12 +63,12 @@ async page => {
     bookmarks.push({slug,y})
   }
   const d=page.waitForEvent('download')
-  await page.getByRole('link',{name:'下载座位图 CPU 实验包'}).click()
+  await page.getByRole('link',{name:downloadLabel}).click()
   const download=await d
-  await download.saveAs('.references/pixtral-pages-v1/browser.zip')
+  await download.saveAs(scratch+'/browser.zip')
   check(await download.failure()===null, 'download')
   for(const [from,to] of [
-    ['course/16-multimodal/visual-sequences',pages[0]],['course/16-multimodal/visual-evidence-evaluation',pages[1]],
+    [firstCourse,pages[0]],['course/16-multimodal/visual-evidence-evaluation',pages[1]],
     ['course/16-multimodal/image-resolution-and-documents',pages[2]],[pages[0],pages[2]],[pages[1],pages[0]],[pages[2],pages[1]]]){
     await page.goto(base+from)
     await ready()
@@ -72,7 +77,8 @@ async page => {
     links.push({from,to})
   }
   await page.getByRole('button',{name:'搜索教程',exact:true}).click()
-  for(const [term,slug] of [['Pixtral 怎样把两张图',pages[0]],['读图分数算了什么',pages[1]],['座位图实验',pages[2]]]){
+  for(const [index,term] of terms.entries()){
+    const slug=pages[index]
     await page.getByRole('searchbox').fill(term)
     await page.waitForFunction(s=>[...document.querySelectorAll('[role="option"] a')].some(a=>a.getAttribute('href')?.includes('/'+s)),slug)
     searches.push(term)
