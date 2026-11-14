@@ -45,7 +45,7 @@ python check_tiny_model.py --prepared results/my-model-inputs --output results/m
 
 [48份模型输入与24组batch](./results/model-inputs-v1/report.json)的173项检查通过；[随机小模型10项检查](./results/tiny-model-v1/report.json)核了因果loss、merger梯度、左右padding、全局目标分母和一次SGD更新。tiny只有18,088参数，真实ID作一一映射以缩小词表；两个CPU副本的梯度对照不是DDP通信。
 
-新增的两张小字不同图卡裁左半后像素完全相同，为“无法确定”提供了明确见证。原始15份CPU输入保持不变，新模型输入单独冻结。本Lab没有预训练模型回答、OCR分数或GPU成本；真实2B与分布式实验已有完整执行设计，尚未运行。已配套[1605正文与七组交互](../../docs/zh-cn/course/16-multimodal/image-resolution-and-documents.md)，包含六组练习及完整解答。
+新增的两张小字不同图卡裁左半后像素完全相同，为“无法确定”提供了明确见证。原始15份CPU输入保持不变，新模型输入单独冻结。该批输入准备没有生成回答。后续用固定 2B 权重在 CPU BF16 下完成低预算 T01、T02 的贪心生成，两题都多抄了字段标签。48 份输入均可复核；完整三档生成、GPU 训练与分布式实验保留执行设计。已配套[1605正文与七组交互](https://github.com/DocJlm/llm-from-zero/blob/main/docs/zh-cn/course/16-multimodal/image-resolution-and-documents.md)，包含六组练习及完整解答。
 
 [文档区域扩展](./document-inputs-v1/spec.json)新增两页原创表格，把转录和字段归属分开，并保存局部图/缩略图/千分坐标回到原图的映射。12例已通过，坐标是作者给定的算例，没有调用OCR模型：
 

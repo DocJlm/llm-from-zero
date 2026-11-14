@@ -39,6 +39,10 @@ def run(args):
     spec=read(LAB/'model-inputs-v1/spec.json')
     requests=read(LAB/'model-inputs-v1/requests.json')
     assert spec['revision']==REVISION and len(requests)==16
+    ids = set(args.ids or [r['id'] for r in requests])
+    budgets = set(args.budgets or spec['max_pixels'])
+    if ids.difference(r['id'] for r in requests) or budgets.difference(spec['max_pixels']):
+        raise ValueError('Choose an existing frozen request ID and pixel budget.')
     registry=read(LAB.parents[1]/'research/manifests/multimodal-resolution-qwen2-vl-code-v1.json')
     model_files={r['name']:r['identity']['sha256'] for r in registry['model_files']}
     for name,h in (model_files | SHARDS).items():
@@ -52,6 +56,7 @@ def run(args):
             rel=f"p{budget}/{req['id']}/prompt.npz"
             if digest(base/rel)!=inputs[rel]:raise ValueError('Changed prompt: '+rel)
             cases.append(dict(id=req['id'],budget=budget,path=rel,sha256=inputs[rel]))
+    selected = [case for case in cases if case['id'] in ids and case['budget'] in budgets]
     args.out.mkdir(parents=True,exist_ok=False)
     gen=GenerationConfig(**spec['generation'])
     torch.set_num_threads(args.threads)
@@ -60,7 +65,8 @@ def run(args):
         model_id=spec['model'],device='cpu',dtype=args.dtype,attention='eager',threads=args.threads,
         python=platform.python_version(),torch=torch.__version__,transformers=md.version('transformers'),
         weights=model_files | SHARDS, generation=spec['generation'],cases=cases,
-        scope='one greedy answer per budget and public question, no retries, targets withheld during generation'))
+        selected_inputs=[case['path'] for case in selected],
+        scope='one greedy answer per selected frozen input, no retries, targets withheld during generation'))
     model,loading=Qwen2VLForConditionalGeneration.from_pretrained(args.weights,local_files_only=True,
         use_safetensors=True,weights_only=True,attn_implementation='eager',dtype=getattr(torch,args.dtype),
         output_loading_info=True)
@@ -68,7 +74,7 @@ def run(args):
     model.eval()
     tok=Qwen2TokenizerFast.from_pretrained(args.weights,local_files_only=True)
     eos=spec['generation']['eos_token_id']
-    for case in cases:
+    for case in selected:
         start=time.monotonic()
         with np.load(base/case['path'],allow_pickle=False) as data:
             keys=['input_ids','attention_mask']
@@ -95,5 +101,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     for n in ['weights','prompts','out']:parser.add_argument('--'+n,required=True,type=Path)
     parser.add_argument('--threads',type=int,default=4)
+    parser.add_argument('--id',dest='ids',action='append',help='Run only this request ID. Can repeat.')
+    parser.add_argument('--budget',dest='budgets',action='append',type=int,help='Run only this frozen pixel budget. Can repeat.')
     parser.add_argument('--dtype',choices=['bfloat16','float32'],default='bfloat16')
     run(parser.parse_args())

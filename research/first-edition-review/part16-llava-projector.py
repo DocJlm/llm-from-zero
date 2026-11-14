@@ -3,10 +3,10 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import struct
 import sys
 
 import numpy as np
-from safetensors import safe_open
 import torch
 from transformers import CLIPVisionModel, LlavaConfig
 from transformers.models.llava.modeling_llava import LlavaMultiModalProjector
@@ -27,6 +27,7 @@ def run(args):
     shard='model-00001-of-00003.safetensors'
     identity=next(r for r in spec['files'] if r['name']==shard)
     assert file_hash(args.weights/shard)==identity['sha256']
+    print('Verified pretrained shard',flush=True)
     mapping=json.loads((args.weights/'model.safetensors.index.json').read_bytes())['weight_map']
     cfg=LlavaConfig.from_pretrained(args.weights,local_files_only=True)
     cfg.vision_config._attn_implementation='eager'
@@ -34,14 +35,29 @@ def run(args):
     vision=CLIPVisionModel(cfg.vision_config).eval()
     projector=LlavaMultiModalProjector(cfg).eval()
     counts={}
-    with safe_open(args.weights/shard,framework='pt',device='cpu') as sf:
+    with (args.weights/shard).open('rb') as stream:
+        header_bytes=struct.unpack('<Q',stream.read(8))[0]
+        header=json.loads(stream.read(header_bytes))
+        data_start=8+header_bytes
         for prefix,module in [('vision_tower',vision),('multi_modal_projector',projector)]:
             names=[k for k in mapping if k.startswith(prefix+'.')]
             assert names and all(mapping[n]==shard for n in names)
-            tensors={n[len(prefix)+1:]:sf.get_tensor(n) for n in names}
-            module.load_state_dict(tensors,strict=True)
+            state=module.state_dict()
+            assert set(state)=={n[len(prefix)+1:] for n in names}
+            # These F16 ranges start beyond 4 GiB. Read one owned buffer at a time.
+            for name in names:
+                dst=state[name[len(prefix)+1:]]
+                entry=header[name]
+                start,stop=entry['data_offsets']
+                assert entry['dtype']=='F16' and list(dst.shape)==entry['shape']
+                assert stop-start==2*dst.numel() and 0<=start<stop<=identity['bytes']-data_start
+                stream.seek(data_start+start)
+                payload=stream.read(stop-start)
+                assert len(payload)==stop-start
+                values=np.frombuffer(payload,dtype='<f2').astype(np.float32).reshape(entry['shape'])
+                dst.copy_(torch.from_numpy(values))
             counts[prefix]=dict(tensors=len(names),parameters=sum(p.numel() for p in module.parameters()))
-            del tensors
+            print(prefix,counts[prefix],flush=True)
     assert cfg.vision_feature_layer==-2 and cfg.vision_feature_select_strategy=='default'
     data=json.loads((LAB/'real-model-inputs/dataset.json').read_bytes())
     by_id={im['image_id']:im for im in data['images']}
