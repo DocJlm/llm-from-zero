@@ -11,6 +11,9 @@ prerequisites:
     title: 怎样把问题和段落变成可比较的向量
     link: /zh-cn/course/15-applications/retrieval-vectors
 related:
+  - model-bge
+  - paper-bge-m3
+  - lab-reading-room-retrieval
   - course-retrieval-grounded-answers
   - course-lexical-retrieval
   - course-traceable-index
@@ -50,6 +53,8 @@ sources:
 如果只取前两条，实际记录T01会被挡在后面。再增加一路关键词检索，是否能把它找得更靠前？两张榜单的分数能不能直接相加？拿到候选以后，能否让另一个模型把“甲组”“实际完成”和“下次计划”放在一起比较？
 
 这些是不同步骤。把它们逐层保存，才知道一次错误发生在哪里。
+
+一张补办说明如果在第一轮被漏掉，第二轮还有机会找到它吗？可以固定模型输出，只改变候选深度，再核对论文里两种混合方法实际使用的候选池。[阅览室检索实验](/zh-cn/labs/reading-room-retrieval) · [M3 论文里的候选名单](/zh-cn/papers/bge-m3)
 
 ## 1．先问资料有没有进入候选，再问它排第几
 

@@ -10,6 +10,9 @@ prerequisites:
     title: 先做一个不用神经网络的检索器
     link: /zh-cn/course/15-applications/lexical-retrieval
 related:
+  - model-bge
+  - paper-bge-m3
+  - lab-reading-room-retrieval
   - course-fusion-and-reranking
   - course-token-embeddings
   - course-traceable-index
@@ -57,6 +60,8 @@ sources:
 但把数字8换成80，或者把句子改成“没有记录更新次数”，仍可能得到看起来很接近的表示。检索向量把许多信息压进固定长度的数组，不能保证每个数字、否定词和条件都被完整保存。我们需要弄清它怎样得到、比较的是什么，以及哪些事仍要回到原文检查。
 
 代码库里的同一文件常被切成许多片段。要把最相似的片段整理成可以打开的几份文件，见[Codestral Embed 怎样找到该改的文件](/zh-cn/models/codestral-embed)，或在[小票文件检索实验](/zh-cn/labs/code-file-retrieval)里试一次归并。
+
+若要看看同一段文字还能保留哪些信息，可比较 BGE 的整段、词面和逐词三种表示，再用同一批告示核分。[BGE 家族](/zh-cn/models/bge) · [三路检索论文带读](/zh-cn/papers/bge-m3)
 
 ## 1．同样叫向量，这次要表示什么
 
