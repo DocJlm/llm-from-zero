@@ -15543,6 +15543,142 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/174-gallery-labels"
   },
   {
+    "id": "model-granite-4",
+    "title": "Granite 4.0 怎样保存一段对话",
+    "description": "对照首发四种配置，分清哪些层保留逐位置的键和值，哪些维持固定大小的状态，推导两种 Micro 的缓存交点。",
+    "kind": "model",
+    "part": "混合序列模型与推理",
+    "family": "IBM Granite",
+    "versions": [
+      "Granite-4.0-Micro",
+      "Granite-4.0-H-Micro",
+      "Granite-4.0-H-Tiny",
+      "Granite-4.0-H-Small"
+    ],
+    "order": 319,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "code": "labs/175-hybrid-history",
+    "prerequisites": [
+      {
+        "id": "course-selective-state-spaces",
+        "title": "从两个数的记忆讲起：选择性状态空间与 Mamba",
+        "link": "/zh-cn/course/09-modern-architectures/selective-state-spaces"
+      }
+    ],
+    "related": [
+      "paper-granite-4",
+      "lab-hybrid-history",
+      "course-inference-kv-cache"
+    ],
+    "sources": [
+      {
+        "title": "IBM Granite 4.0 发布文",
+        "url": "https://www.ibm.com/new/announcements/ibm-granite-4-0-hyper-efficient-high-performance-hybrid-models",
+        "version": "2025-10-02T00:00:00.000Z"
+      },
+      {
+        "title": "H-Micro 原始配置",
+        "url": "https://huggingface.co/ibm-granite/granite-4.0-h-micro/blob/d5f01a3ea75f088947be3aae039f4ad52837dfde/config.json",
+        "version": "固定 d5f01a3"
+      },
+      {
+        "title": "混合模型与动态缓存实现",
+        "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py",
+        "version": "Transformers 4.57.3"
+      }
+    ],
+    "slug": "models/granite-4",
+    "link": "/zh-cn/models/granite-4",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/175-hybrid-history"
+  },
+  {
+    "id": "paper-granite-4",
+    "title": "带读 Granite 4.0，图里的内存算了什么",
+    "description": "对照八幅官方图的坐标、图例和脚注，把理论内存、单卡总吞吐与任务正确率放回各自的测量条件。",
+    "kind": "paper",
+    "part": "模型架构与系统测量",
+    "originalTitle": "IBM Granite 4.0: Hyper-efficient, High Performance Hybrid Models for Enterprise",
+    "originalUrl": "https://www.ibm.com/new/announcements/ibm-granite-4-0-hyper-efficient-high-performance-hybrid-models",
+    "order": 320,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "code": "labs/175-hybrid-history",
+    "prerequisites": [
+      {
+        "id": "course-inference-kv-cache",
+        "title": "留下K/V以后，哪些计算可以省下来",
+        "link": "/zh-cn/course/13-inference-deployment/kv-cache"
+      }
+    ],
+    "related": [
+      "model-granite-4",
+      "lab-hybrid-history",
+      "course-selective-state-spaces"
+    ],
+    "sources": [
+      {
+        "title": "IBM Granite 4.0 发布文",
+        "url": "https://www.ibm.com/new/announcements/ibm-granite-4-0-hyper-efficient-high-performance-hybrid-models",
+        "version": "2025-10-02T00:00:00.000Z"
+      },
+      {
+        "title": "H-Micro 原始配置",
+        "url": "https://huggingface.co/ibm-granite/granite-4.0-h-micro/blob/d5f01a3ea75f088947be3aae039f4ad52837dfde/config.json",
+        "version": "固定 d5f01a3"
+      },
+      {
+        "title": "混合模型与动态缓存实现",
+        "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py",
+        "version": "Transformers 4.57.3"
+      }
+    ],
+    "slug": "papers/granite-4",
+    "link": "/zh-cn/papers/granite-4",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/175-hybrid-history"
+  },
+  {
+    "id": "lab-hybrid-history",
+    "title": "混合缓存实验，两条字节曲线在哪里相交",
+    "description": "给四种 Granite 4.0 配置改变长度、并行对话数和元素宽度，逐项核算键值、卷积、循环状态及合计。",
+    "kind": "lab",
+    "part": "推理缓存与资源估算",
+    "hardware": "CPU，Python 标准库。单卡与多卡的对照设计见实验包。",
+    "order": 321,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "code": "labs/175-hybrid-history",
+    "prerequisites": [
+      {
+        "id": "course-inference-kv-cache",
+        "title": "留下K/V以后，哪些计算可以省下来",
+        "link": "/zh-cn/course/13-inference-deployment/kv-cache"
+      }
+    ],
+    "related": [
+      "model-granite-4",
+      "paper-granite-4",
+      "course-selective-state-spaces"
+    ],
+    "sources": [
+      {
+        "title": "IBM Granite 4.0 发布文",
+        "url": "https://www.ibm.com/new/announcements/ibm-granite-4-0-hyper-efficient-high-performance-hybrid-models",
+        "version": "2025-10-02T00:00:00.000Z"
+      },
+      {
+        "title": "H-Micro 原始配置",
+        "url": "https://huggingface.co/ibm-granite/granite-4.0-h-micro/blob/d5f01a3ea75f088947be3aae039f4ad52837dfde/config.json",
+        "version": "固定 d5f01a3"
+      },
+      {
+        "title": "混合模型与动态缓存实现",
+        "url": "https://github.com/huggingface/transformers/blob/47b0e478f324b54f177ea7998a0791870fdd0324/src/transformers/models/granitemoehybrid/modeling_granitemoehybrid.py",
+        "version": "Transformers 4.57.3"
+      }
+    ],
+    "slug": "labs/hybrid-history",
+    "link": "/zh-cn/labs/hybrid-history",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/175-hybrid-history"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",

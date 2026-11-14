@@ -66,6 +66,8 @@ sources:
 
 **KV cache，就是把以后还要用到的键K和值V留下来。** 它让计算沿着已经处理过的前缀继续走。理解这件事需要同时回答三个问题：留下的究竟是哪一层、哪一个位置的值；它们为什么仍然有效；装它们的空间够不够。
 
+把 K/V 写成字节以后，还能同定长状态比较。试着找到[两种 Micro 历史载荷的交点](/zh-cn/labs/hybrid-history)，再对照[IBM 发布图的整机内存条件](/zh-cn/papers/granite-4)。
+
 ## 1．一层留下两份数组，整模型每层都要有
 
 在[查询头与键值头](/zh-cn/course/09-modern-architectures/shared-key-values)一章中，我们已经把隐藏向量投影成Q、K、V。对第 $\ell$ 层、位置 $t$，可以简写成
