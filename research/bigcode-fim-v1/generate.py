@@ -68,6 +68,10 @@ def measure(port):
                                  return_tokens=True)
                     raw=read(base+'/completion',payload)
                     assert raw['tokens_evaluated']==len(ids),(raw['tokens_evaluated'],ids)
+                    assert tokenizer.encode(text,add_special_tokens=False).ids==ids
+                    decoded=tokenizer.decode(raw['tokens'],skip_special_tokens=False)
+                    if raw['stop_type']=='word':
+                        assert decoded.partition(raw['stopping_word'])[0]==raw['content']
                     results.append(dict(case=case['id'],mode=mode,input_ids=ids,input_text=text,
                                         output=raw['content'],stop_type=raw['stop_type'],stopping_word=raw['stopping_word'],
                                         predicted=raw['tokens_predicted'],evaluated=raw['tokens_evaluated'],
