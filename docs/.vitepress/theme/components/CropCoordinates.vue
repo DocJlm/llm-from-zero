@@ -85,7 +85,7 @@ const panels = computed(() => [
 
 <style scoped>
 .crop-lab { --board:#e9f1ed; --grid:#bdd2c9; --ink:#184f50; --accent:#993711; padding:clamp(.65rem,2vw,1.35rem); border:1px solid var(--vp-c-divider); border-radius:.55rem; }
-:global(.dark) .crop-lab { --board:#1b2e30; --grid:#335353; --ink:#a1dad0; --accent:#ffb287; }
+.dark .crop-lab { --board:#1b2e30; --grid:#335353; --ink:#a1dad0; --accent:#ffb287; }
 .crop-options,.crop-panels { display:grid; gap:.7rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); }
 .crop-options label { display:grid; gap:.2em; font-weight:600; }
 .crop-options select { min-width:0; font:inherit; font-weight:400; padding:.25em; color:inherit; background:var(--vp-c-bg); border:1px solid var(--vp-c-divider); border-radius:.25rem; }
@@ -96,6 +96,7 @@ const panels = computed(() => [
 .crop-panels { align-items:start; }
 .crop-panels figure { min-width:0; margin:0; }
 .crop-panels figcaption { font-weight:650; }
+.crop-panels figcaption small { display:block; white-space:nowrap; }
 .crop-panels small { font-size:.83em; color:var(--vp-c-text-2); }
 .crop-board { position:relative; overflow:hidden; margin:.25em 0; width:100%; background-color:var(--board); background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:10% 10%; box-shadow:inset 0 0 0 1px var(--grid); }
 .crop-board i { position:absolute; pointer-events:none; box-sizing:border-box; }
