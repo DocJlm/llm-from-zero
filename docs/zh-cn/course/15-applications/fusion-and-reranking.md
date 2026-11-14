@@ -11,6 +11,7 @@ prerequisites:
     title: 怎样把问题和段落变成可比较的向量
     link: /zh-cn/course/15-applications/retrieval-vectors
 related:
+  - lab-notice-reranking
   - model-bge
   - paper-bge-m3
   - lab-reading-room-retrieval
@@ -357,6 +358,8 @@ $$
 名次融合与分数组合各有丢失的信息。前者保留先后、舍弃原始分差；后者能利用分差，却必须处理分数之间的可比性。无论采用哪一种，下一步仍然需要围绕问题检查候选的具体内容。
 
 ## 4．把问题和一条资料放进同一个编码器
+
+失物公告里明明写了“东门值班室”，重排器却可能只读到前面相同的登记说明。先对照短预算与长预算的实际输入编号，再看下面分类头如何打分。[失物公告截断实验](/zh-cn/labs/notice-reranking)
 
 ### 4.1 先看它这次实际收到什么
 

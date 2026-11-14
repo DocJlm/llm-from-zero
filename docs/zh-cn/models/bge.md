@@ -13,7 +13,7 @@ prerequisites:
   - id: course-retrieval-vectors
     title: 怎样把问题和段落变成可比较的向量
     link: /zh-cn/course/15-applications/retrieval-vectors
-related: [paper-bge-m3, lab-reading-room-retrieval, course-fusion-and-reranking]
+related: [paper-bge-m3, lab-reading-room-retrieval, lab-notice-reranking, course-fusion-and-reranking]
 sources:
   - title: BGE-small-zh-v1.5
     url: https://huggingface.co/BAAI/bge-small-zh-v1.5/tree/7999e1d3359715c523056ef9478215996d62a620
@@ -45,6 +45,8 @@ BGE-M3 用 24 层、宽度 1024 的多语言编码器。它先得到每个输入
 BGE-reranker-base 把问题与一张候选告示拼成一对，送入同一个编码器，最后用分类头给这一对打分。其配置为 12 层、隐藏宽度 768。v2-m3 重排器的编码器增到 24 层、宽度 1024，分类头最后一层的权重形状是 $1\times1024$，输出一个相关性分数。模型卡提供将分数送入 sigmoid 的选项，便于显示在 0 到 1 之间。分数转换保留排序；若要用 0.8 表示有八成把握，还需用本任务的标注查询检查校准。[base 配置](https://huggingface.co/BAAI/bge-reranker-base/blob/2cfc18c9415c912f9d8155881c133215df768a70/config.json) · [v2-m3 模型卡](https://huggingface.co/BAAI/bge-reranker-v2-m3/blob/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e/README.md)
 
 面对几十万条资料，可以先预算候选深度。若初检选出 20 张告示，就有 20 对输入需要联合打分，可以把它们组成批次。在此之前若只把 D4 交进来，重排器便没有机会读到说明补办材料的 D5。[候选融合与重排](/zh-cn/course/15-applications/fusion-and-reranking)
+
+以四份手套和雨伞公告为例，问题和公告分别分词，再构成同一条输入。两款重排器都对这条输入的首位置打分。若截断后仅留下共享的登记前言，实际编号相同，就会得到相同的单条分数。可以核对哪些字还在输入里，再比较预算增加后的排名。[逐对输入与截断](/zh-cn/labs/notice-reranking)
 
 <details class="check-question"><summary>六张告示预先编码好，换三个问题以后要重新算几份文档向量？</summary>
 
