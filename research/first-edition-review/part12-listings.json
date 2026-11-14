@@ -1,0 +1,312 @@
+[
+  {
+    "number": 1201,
+    "sha256": "5a47a63a3ac02e9c061cd19b104edec946658fe032969c72892a848b0efe5c65",
+    "runs": [
+      {
+        "block": 0,
+        "sha256": "739465f2f14222e519bb02f535b6828afb6fe1ffc014e3604a06ffababa0d381",
+        "status": "executed",
+        "setup": "from pathlib import Path\nimport json\nimport weakref\nimport sys\nimport torch\nlab=Path('labs/66-training-execution')\nsys.path.insert(0,str(lab.resolve()))\nimport observe\ndecoder=observe.load_decoder()\ncfg=json.loads((lab/'config.json').read_bytes())\ndecoder.configure_cpu(cfg['seed'])\nmodel=decoder.TinyDecoder(decoder.Config(**cfg['model']))\nseq=torch.tensor(cfg['sequences'])\ninputs,targets=seq[:,:-1].clone(),seq[:,1:].clone()\nids=inputs\nlanguage_loss=decoder.language_loss\noptimizer=torch.optim.AdamW(model.parameters(),**cfg['optimizer'])\npacked_refs=[]\n",
+        "assertions": "assert abs(loss.item()-1.9008813935712774)<1e-12\nprint(loss.item())",
+        "stdout": "1.9008813935712774",
+        "stderr": ""
+      },
+      {
+        "block": 1,
+        "sha256": "1f712d64c22a7653c2d866bd1df0af56c845fcd09cb707d09965cd74e0a2610b",
+        "status": "executed",
+        "setup": "from pathlib import Path\nimport json\nimport weakref\nimport sys\nimport torch\nlab=Path('labs/66-training-execution')\nsys.path.insert(0,str(lab.resolve()))\nimport observe\ndecoder=observe.load_decoder()\ncfg=json.loads((lab/'config.json').read_bytes())\ndecoder.configure_cpu(cfg['seed'])\nmodel=decoder.TinyDecoder(decoder.Config(**cfg['model']))\nseq=torch.tensor(cfg['sequences'])\ninputs,targets=seq[:,:-1].clone(),seq[:,1:].clone()\nids=inputs\nlanguage_loss=decoder.language_loss\noptimizer=torch.optim.AdamW(model.parameters(),**cfg['optimizer'])\npacked_refs=[]\n",
+        "assertions": "assert abs(loss.item()-1.9008813935712774)<1e-12\nprint(loss.item())",
+        "stdout": "1.9008813935712774",
+        "stderr": ""
+      },
+      {
+        "block": 2,
+        "sha256": "aa9b313abbf5d736e6d172118df9d5963ca98d109ae29914d894728ac55e947b",
+        "status": "executed",
+        "setup": "",
+        "assertions": "",
+        "stdout": "token_embedding [2, 4, 8]\r\nposition_embedding [4, 8]\r\nblocks.0.norm1 [2, 4, 8]\r\nblocks.0.attention.qkv [2, 4, 24]\r\nblocks.0.attention.out [2, 4, 8]\r\nblocks.0.attention [2, 4, 8]\r\nblocks.0.norm2 [2, 4, 8]\r\nblocks.0.ffn.up [2, 4, 32]\r\nblocks.0.ffn.down [2, 4, 8]\r\nblocks.0.ffn [2, 4, 8]\r\nblocks.0 [2, 4, 8]\r\nblocks.1.norm1 [2, 4, 8]\r\nblocks.1.attention.qkv [2, 4, 24]\r\nblocks.1.attention.out [2, 4, 8]\r\nblocks.1.attention [2, 4, 8]\r\nblocks.1.norm2 [2, 4, 8]\r\nblocks.1.ffn.up [2, 4, 32]\r\nblocks.1.ffn.down [2, 4, 8]\r\nblocks.1.ffn [2, 4, 8]\r\nblocks.1 [2, 4, 8]\r\nfinal_norm [2, 4, 8]\r\nhead [2, 4, 7]\r\n<model> [2, 4, 7]\r\n0 initialized 0\r\n1 forward_and_loss 0\r\n1 backward 0\r\n1 optimizer_step 29\r\n1 zero_grad 29\r\n1 drop_outputs 29\r\n2 forward_and_loss 29\r\n2 backward 29\r\n2 optimizer_step 29\r\n2 zero_grad 29\r\n2 drop_outputs 29",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "number": 1202,
+    "sha256": "018ab3c73dacf906552555fe21e04989905f61e536e64d8227c55a85db778386",
+    "runs": [
+      {
+        "block": 0,
+        "sha256": "61cc95d83ecd988623d49e7919a4fc717f4e8d5ab81b520e74db1e090edb5713",
+        "status": "both alternatives on preexisting gradients",
+        "setup": "from pathlib import Path\nimport json\nimport weakref\nimport sys\nimport torch\nlab=Path('labs/66-training-execution')\nsys.path.insert(0,str(lab.resolve()))\nimport observe\ndecoder=observe.load_decoder()\ncfg=json.loads((lab/'config.json').read_bytes())\ndecoder.configure_cpu(cfg['seed'])\nmodel=decoder.TinyDecoder(decoder.Config(**cfg['model']))\nseq=torch.tensor(cfg['sequences'])\ninputs,targets=seq[:,:-1].clone(),seq[:,1:].clone()\nids=inputs\nlanguage_loss=decoder.language_loss\noptimizer=torch.optim.AdamW(model.parameters(),**cfg['optimizer'])\npacked_refs=[]\n",
+        "assertions": "assert all(x.grad is not None and x.grad.count_nonzero()==0 for x in model.parameters())",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "block": 1,
+        "sha256": "f65a24c1eda47d22a26cf9a358c834bce4adc4e2a88f643418ea07e184d441f4",
+        "status": "executed",
+        "setup": "",
+        "assertions": "",
+        "stdout": "0 initialized {'parameters': 15488, 'buffers': 128, 'inputs': 64, 'targets': 64}\r\n1 forward_and_loss {'parameters': 15488, 'buffers': 128, 'inputs': 64, 'targets': 64, 'retained_outputs': 456}\r\n1 backward {'parameters': 15488, 'gradients': 15488, 'buffers': 128, 'inputs': 64, 'targets': 64, 'retained_outputs': 456}\r\n1 optimizer_step {'parameters': 15488, 'gradients': 15488, 'optimizer_step': 116, 'optimizer_moments': 30976, 'buffers': 128, 'inputs': 64, 'targets': 64, 'retained_outputs': 456}\r\n1 zero_grad {'parameters': 15488, 'optimizer_step': 116, 'optimizer_moments': 30976, 'buffers': 128, 'inputs': 64, 'targets': 64, 'retained_outputs': 456}\r\n1 drop_outputs {'parameters': 15488, 'optimizer_step': 116, 'optimizer_moments': 30976, 'buffers': 128, 'inputs': 64, 'targets': 64}\r\n2 forward_and_loss {'parameters': 15488, 'optimizer_step': 116, 'optimizer_moments': 30976, 'buffers': 128, 'inputs': 64, 'targets': 64, 'retained_outputs': 456}\r\n2 backward {'parameters': 15488, 'gradients': 15488, 'optimizer_step': 116, 'optimizer_moments': 30976, 'buffers': 128, 'inputs': 64, 'targets': 64, 'retained_outputs': 456}\r\n2 optimizer_step {'parameters': 15488, 'gradients': 15488, 'optimizer_step': 116, 'optimizer_moments': 30976, 'buffers': 128, 'inputs': 64, 'targets': 64, 'retained_outputs': 456}\r\n2 zero_grad {'parameters': 15488, 'optimizer_step': 116, 'optimizer_moments': 30976, 'buffers': 128, 'inputs': 64, 'targets': 64, 'retained_outputs': 456}\r\n2 drop_outputs {'parameters': 15488, 'optimizer_step': 116, 'optimizer_moments': 30976, 'buffers': 128, 'inputs': 64, 'targets': 64}",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "number": 1203,
+    "sha256": "c49c245dc7d7d18f2aba97af9124453aaa3ef58c5c53fdae7f1cf9878c5b62b1",
+    "runs": [
+      {
+        "block": 0,
+        "sha256": "a7b0736dd7770c9479e5f7c16996f7ad87ab6557075951f540a4f993f895adc9",
+        "status": "executed",
+        "setup": "",
+        "assertions": "",
+        "stdout": "强度：2.0 FLOP/byte\r\n时间下界：1.000 ms\r\n速率屋顶：0.200 TFLOP/s",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "number": 1204,
+    "sha256": "5266ed0f19a7a0698e9a22d342b01b8fcbe2d6bfe22a6e2ec688921e06ab74e4",
+    "runs": []
+  },
+  {
+    "number": 1205,
+    "sha256": "54f478438ea8c79707cec1487b16d1d8ea4de946c0dfb29f747da40c0c0ba23a",
+    "runs": [
+      {
+        "block": 0,
+        "sha256": "70ff70b1c4045750874fb809a62a04dea0021d5fda2a17663e471c54e356184e",
+        "status": "syntax_checked_only",
+        "scope": "CUDA mixed precision"
+      },
+      {
+        "block": 1,
+        "sha256": "c1d8c4304f732dbaaa9d0bfededbe7f95dc37c27d82ed9058bacebf4b5e577c9",
+        "status": "syntax_checked_only",
+        "scope": "CUDA mixed precision"
+      }
+    ]
+  },
+  {
+    "number": 1206,
+    "sha256": "45f51ffb0cb4d142007478e423bcbe63bae51a460809fac66f9bcb1c2135ea89",
+    "runs": [
+      {
+        "block": 0,
+        "sha256": "0b06e5c1c075d6335845d0deedd13910bad78232dd4a1f20fffac9c955cb7040",
+        "status": "executed",
+        "setup": "from pathlib import Path\nimport json\nimport weakref\nimport sys\nimport torch\nlab=Path('labs/66-training-execution')\nsys.path.insert(0,str(lab.resolve()))\nimport observe\ndecoder=observe.load_decoder()\ncfg=json.loads((lab/'config.json').read_bytes())\ndecoder.configure_cpu(cfg['seed'])\nmodel=decoder.TinyDecoder(decoder.Config(**cfg['model']))\nseq=torch.tensor(cfg['sequences'])\ninputs,targets=seq[:,:-1].clone(),seq[:,1:].clone()\nids=inputs\nlanguage_loss=decoder.language_loss\noptimizer=torch.optim.AdamW(model.parameters(),**cfg['optimizer'])\npacked_refs=[]\n",
+        "assertions": "assert torch.equal(logits,model(ids))\nlanguage_loss(logits,targets).backward()\nassert all(p.grad is not None for p in model.parameters())",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "block": 1,
+        "sha256": "b4fa06fa7f77c778c1826e8281321d01c9749072784bcb16a5b63e4686c4ceb3",
+        "status": "executed",
+        "setup": "",
+        "assertions": "",
+        "stdout": "complete True {'original_forward': {'attempted': 2, 'completed': 2}, 'loss': {'attempted': 2, 'completed': 2}, 'backward': {'attempted': 2, 'completed': 2}, 'optimizer': {'attempted': 2, 'completed': 2}, 'original_forward_completed_targets': 16, 'region_entries': 3, 'block_entries': 6}\r\nordinary {'original_forward': {'attempted': 1, 'completed': 1}, 'loss': {'attempted': 1, 'completed': 1}, 'backward': {'attempted': 1, 'completed': 1}, 'optimizer': {'attempted': 1, 'completed': 1}}\r\nregion events: [{'event': 'region_enter', 'phase': 'original_forward'}, {'event': 'block_enter', 'block': 0, 'phase': 'original_forward'}, {'event': 'block_return', 'block': 0, 'phase': 'original_forward'}, {'event': 'block_enter', 'block': 1, 'phase': 'original_forward'}, {'event': 'block_return', 'block': 1, 'phase': 'original_forward'}, {'event': 'region_return', 'phase': 'original_forward'}]\r\nF slots: 63\r\nF storage bytes: 33096\r\ncheckpoint {'original_forward': {'attempted': 1, 'completed': 1}, 'loss': {'attempted': 1, 'completed': 1}, 'backward': {'attempted': 1, 'completed': 1}, 'optimizer': {'attempted': 1, 'completed': 1}}\r\nregion events: [{'event': 'region_enter', 'phase': 'original_forward'}, {'event': 'block_enter', 'block': 0, 'phase': 'original_forward'}, {'event': 'block_return', 'block': 0, 'phase': 'original_forward'}, {'event': 'block_enter', 'block': 1, 'phase': 'original_forward'}, {'event': 'block_return', 'block': 1, 'phase': 'original_forward'}, {'event': 'region_return', 'phase': 'original_forward'}, {'event': 'region_enter', 'phase': 'backward'}, {'event': 'block_enter', 'block': 0, 'phase': 'backward'}, {'event': 'block_return', 'block': 0, 'phase': 'backward'}, {'event': 'block_enter', 'block': 1, 'phase': 'backward'}]\r\nF slots: 15\r\nF storage bytes: 2856\r\nidentity_initial_state_and_targets True\r\nfinite_budget_and_recompute_entries True\r\nforward_and_loss True\r\nall_parameter_gradients True\r\none_update_parameters_and_optimizer True\r\ncpu_rng_and_buffers True\r\nouter_slots_same_point_aliases True\r\nnew_output_and_readable_evidence True",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "number": 1207,
+    "sha256": "2e9d0853e1e5a5e2acc5119545450a1130d89a1396b8a280e04c0f4ff8e2c78b",
+    "runs": [
+      {
+        "block": 0,
+        "sha256": "505fa75bb8ea71d12f893a83339172bc7986937d645019bbe1924180242bded6",
+        "status": "syntax_checked_only",
+        "scope": "Triton kernels and launches"
+      },
+      {
+        "block": 1,
+        "sha256": "9d90da7c9a1d39a7d7c169347c75a7ee14f2b6e847024368cb47646162162b22",
+        "status": "syntax_checked_only",
+        "scope": "Triton kernels and launches"
+      },
+      {
+        "block": 2,
+        "sha256": "99870dd34cc7543fb3792f6715ba0ad3e88b8026f52d01798d55c8fadb8da49e",
+        "status": "syntax_checked_only",
+        "scope": "Triton kernels and launches"
+      },
+      {
+        "block": 3,
+        "sha256": "407ea4d62a3f7abe9d8f537ddac28652eaa9939be8f16d96946f829619f3593d",
+        "status": "syntax_checked_only",
+        "scope": "Triton kernels and launches"
+      }
+    ]
+  },
+  {
+    "number": 1208,
+    "sha256": "2ac22d23edbd165d445a5d20f25adaa872fa3bdf4e15d9886750ac46535fdd5b",
+    "runs": [
+      {
+        "block": 0,
+        "sha256": "f3669dce78361b2f85e51d6ca7d30c19955a9f62ef695e0b24b86ba894fb59ab",
+        "status": "executed",
+        "setup": "",
+        "assertions": "assert merge_stats(None,(1,2,(5,)))==(1,2,(5,))\nm,l,u=merge_stats((0,1,(3,)),(1,1,(7,)))\nassert abs(u[0]/l-(3+7*math.e)/(1+math.e))<1e-14",
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "number": 1209,
+    "sha256": "a14d350ec70a8d2cc6b8ea4d850c6be0cbd8badf359938872f4278b86355a09d",
+    "runs": []
+  },
+  {
+    "number": 1210,
+    "sha256": "43cd35722baefa5498a5a8bc191ac28f9295079e288bdb20ff3bccc4b12bab5a",
+    "runs": [
+      {
+        "block": 0,
+        "sha256": "fdbad037b081dd36b3f21b7fa6665edf5b3a22e79b00d14d2bcb1c8af20926e3",
+        "status": "executed",
+        "setup": "import torch, math",
+        "assertions": "x=torch.zeros(1,3,6,dtype=torch.float64,requires_grad=True)\ny=torch.tensor([[2,3,5]])\nloss,ce=masked_token_sum(x,y,torch.tensor([[1,1,0]]))\nassert abs(loss.item()-2*math.log(6))<1e-12\nloss.backward()\nassert x.grad[0,2].count_nonzero()==0",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "block": 1,
+        "sha256": "4be8f317b211a5d9365addef22f2625e99d9c2a877aea046f9e9ecf07611a738",
+        "status": "syntax_checked_only",
+        "scope": "two-rank DDP example; Gloo transport unavailable in current runtime"
+      }
+    ]
+  },
+  {
+    "number": 1211,
+    "sha256": "3d913538e7ee206a5cfd84b52d6ccafdb7e117a8e473671a660db9c100f4de27",
+    "runs": [
+      {
+        "block": 0,
+        "sha256": "766ae5665ce6b0098ae2330abd92e96f064c3822edb52406ff7f0e84a985796e",
+        "status": "syntax_checked_only",
+        "scope": "distributed sharding and collective export examples"
+      },
+      {
+        "block": 1,
+        "sha256": "365adb0f018d7c1a2319c6e7e4b362891c2390bf3829d04178cffd74424eec35",
+        "status": "syntax_checked_only",
+        "scope": "distributed sharding and collective export examples"
+      },
+      {
+        "block": 2,
+        "sha256": "a41cf6634cd7a5aac2a30b69544861ed10be33fa92fe6bb0d792d11e312381bc",
+        "status": "syntax_checked_only",
+        "scope": "distributed sharding and collective export examples"
+      },
+      {
+        "block": 3,
+        "sha256": "56b4609fefce6ba8277f39b4bdfb6dec8d80eb28f007fc9c00f027f03049f149",
+        "status": "syntax_checked_only",
+        "scope": "distributed sharding and collective export examples"
+      },
+      {
+        "block": 4,
+        "sha256": "6b69be9eec95aaa88065b4c40b5f6f14e9ddcb70ae8770dcd7f26533d2e21a7b",
+        "status": "syntax_checked_only",
+        "scope": "distributed sharding and collective export examples"
+      }
+    ]
+  },
+  {
+    "number": 1212,
+    "sha256": "53912541878432e98facb370a11a72bb41aea51184e635015d361bcba9f943c5",
+    "runs": [
+      {
+        "block": 0,
+        "sha256": "898119190786a7c3977c1b107fe3e118f4fa642000b069e66faa0b56c3906737",
+        "status": "executed",
+        "setup": "from pathlib import Path\nimport json\nfolder=Path('labs/74-tensor-context-parallel/results/reference-v1/')\ninputs=json.loads((folder/'input.json').read_bytes())",
+        "assertions": "expected=inputs['mlp']\nassert all(value==expected[k] for k,value in mlp_input.items())",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "block": 1,
+        "sha256": "c3bf37788ae2d8ef9155599140dca8865cdfc779030a7d0d81888878bb1ea116",
+        "status": "executed",
+        "setup": "from pathlib import Path\nimport json\nfolder=Path('labs/74-tensor-context-parallel/results/reference-v1/')\ninputs=json.loads((folder/'input.json').read_bytes())",
+        "assertions": "expected=inputs['context_attention']\nassert all(value==expected[k] for k,value in context_input.items())",
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "number": 1213,
+    "sha256": "361cb7cd48bb590e44af1252d39bd3878c6bfd9e9db03a4f308b66e6f50f1967",
+    "runs": [
+      {
+        "block": 0,
+        "sha256": "5bc0f0e92401a853427080c8db457efbd354c6bc8aa5c7702cf933af7d590c74",
+        "status": "syntax_checked_only",
+        "scope": "PyTorch pipeline stage schedule; Lab75 is a separate event simulation"
+      },
+      {
+        "block": 1,
+        "sha256": "3c8d8a9b68aa6e3c2fc2c929279f98f8dece5684052c0095c288ff11778e58d7",
+        "status": "executed",
+        "setup": "from pathlib import Path\nimport json\nfolder=Path('labs/75-pipeline-schedules/results/reference-v1/')\ninputs=json.loads((folder/'input.json').read_bytes())",
+        "assertions": "expected=inputs\nassert all(value==expected[k] for k,value in pipeline_input.items())",
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "number": 1214,
+    "sha256": "b13d32033eb7cb483b96064a452570df5cc9c3b0f8d28600bd3c3e7563052d3b",
+    "runs": [
+      {
+        "block": 0,
+        "sha256": "88fdd93de229ef6d0b50963e3ea54b7c3a7989a5648629d4b124c8dd00adf329",
+        "status": "executed",
+        "setup": "from pathlib import Path\nimport json\nfolder=Path('labs/76-expert-dispatch/results/reference-v1/')\ninputs=json.loads((folder/'input.json').read_bytes())",
+        "assertions": "fr=json.loads((folder/'report.json').read_bytes())['candidate']['forward']\nrows=[dict(token=r['token'],weighted_output=r['weighted_z']) for owner in fr['source_restored'] for r in owner]\nassert combine_weighted_routes(rows,4,2)==fr['Y']",
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "block": 1,
+        "sha256": "bfa50546e29c48ab2dbd2945f6c7dd35b8dc4fd3c3bf391e9583de1fa1a8a749",
+        "status": "executed",
+        "setup": "from pathlib import Path\nimport json\nfolder=Path('labs/76-expert-dispatch/results/reference-v1/')\ninputs=json.loads((folder/'input.json').read_bytes())",
+        "assertions": "expected=inputs['fixed_routes_linear_experts']\nassert all(value==expected[k] for k,value in expert_input.items())",
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  {
+    "number": 1215,
+    "sha256": "cb6f3a6557d61ffc21469e68d5f5c4b573e7192198a1868e95a30737f6bec13a",
+    "runs": [
+      {
+        "block": 0,
+        "sha256": "a50a5f8d33d09734e3cf3befcf676c916a3c60f92326779cf45c6e096f5852cc",
+        "status": "single-process CPU DCP save/load with counter fixture",
+        "setup": "from pathlib import Path\nimport tempfile, torch\ntemp=tempfile.TemporaryDirectory()\ncheckpoint_ids=[Path(temp.name)/str(i) for i in [1,2]]\napp={'counter':torch.tensor(0)}\ndef train_one_update():app['counter'].add_(1)\n",
+        "assertions": "for i,path in enumerate(checkpoint_ids,1):\n    restored={'app':{'counter':torch.tensor(-1)}}\n    dcp.load(restored,checkpoint_id=path)\n    assert restored['app']['counter'].item()==i\nprint('two separate single-process CPU checkpoints restored')\n",
+        "stdout": "two separate single-process CPU checkpoints restored",
+        "stderr": "W1115 03:42:56.390000 31084 torch\\distributed\\elastic\\multiprocessing\\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.\r\n<TEMP>\\llm0-torch-review-20261115\\Lib\\site-packages\\torch\\distributed\\checkpoint\\state_dict_saver.py:167: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to save in a single process.\r\n  warnings.warn(\r\n<TEMP>\\llm0-torch-review-20261115\\Lib\\site-packages\\torch\\distributed\\checkpoint\\filesystem.py:131: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\r\n  if tensor.storage().size() != tensor.numel():\r\n<TEMP>\\llm0-torch-review-20261115\\Lib\\site-packages\\torch\\distributed\\checkpoint\\state_dict_loader.py:153: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.\r\n  warnings.warn("
+      }
+    ]
+  }
+]
