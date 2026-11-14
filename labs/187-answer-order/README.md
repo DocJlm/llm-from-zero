@@ -12,7 +12,7 @@ python check.py
 
 ## 先核一对的方向
 
-原始分差取左侧头输出减右侧头输出，正数表示模型偏左。杯子题中，把 B 放左、D 放右，差约为 5.393；换成 D 左、B 右，差约为 −3.802。把第二次结果改成从 B 看 D 的方向，再平均，得到 (5.393 − (−3.802)) / 2 ≈ 4.598。原始分以完整精度存放，使用显示值会有尾差。B 的数字算错，D 的数字正确但漏了题目要求的计算。这里得到的是模型对这对文本的偏好，事实核对仍要重算三乘四减一。
+原始分差取左侧头输出减右侧头输出，正数表示模型偏左。杯子题中，把 B 放左、D 放右，差约为 5.393；换成 D 左、B 右，差约为 −3.802。把第二次结果改成从 B 看 D 的方向，再平均，用原始分差得到约 4.597。若用已舍入的显示值计算，(5.393 − (−3.802)) / 2 = 4.5975。B 的数字算错，D 的数字正确但漏了题目要求的计算。这里得到的是模型对这对文本的偏好，事实核对仍要重算三乘四减一。
 
 run.py 也给出两次原始值的半和 order_offset。它记录这对输入中交换位置后没有抵消的部分。不能用某一对的半和校正所有其他比较。再看 self_pairs：杯子题让 A 与完全相同的 A 比较，原始差仍约 −0.342。左右位置使用不同的标记、候选处于不同的上下文位置，这个对照能够显示顺序效应。
 
@@ -25,6 +25,12 @@ run.py 也给出两次原始值的半和 order_offset。它记录这对输入中
 ## 记录与重放
 
 comparisons.json 保存 32 次原模型前向的左右候选、三个标记的位置、完整输入编号的 SHA256、两侧头输出和原模型分差。check.py 对两道题分别检查所有有序配对，独立用矩阵行和、列和及胜场核算两种汇总，检查两个方向的分差能从半和与半差还原。编码使用作者的 DeBERTa 类及发布权重。没有生成候选、训练奖励模型或调用外部评判服务。[PairRM 模型卡](https://huggingface.co/llm-blender/PairRM/blob/5b880cc73776ac75a835b3e0bd5169bcb5be013b/README.md) · [原始推理类](https://github.com/yuchenlin/LLM-Blender/blob/33204d2712944b6b17996f7c079e74cd963ccc7c/llm_blender/pair_ranker/pairrm.py)
+
+## 同样的文本，换成每条回答单独打分
+
+scalar.json 来自固定的 OpenAssistant/reward-model-deberta-v3-base。每次把题目和一份回答组成一对，取一个原始标量。两道题共有八个标量，可直接作差得到十二个非自比配对的结果。run.py 中 scalar_scores 是原始分，scalar_difference 与 balanced 的正号都表示偏向当前第一个回答。不同模型之间只比较偏向谁。
+
+维修台的 A 完全符合要求，C 虽说对了两个时间却增加地点。OpenAssistant 给 A、C 约 −0.572 和 −0.468，PairRM 两个方向的平均分差则支持 A。八条输入已逐条、按题填充成批运行，另从末层首位置用池化层与分类层复算。check.py 会核验每条输入编号、批量误差及头部结果。固定权重的重新测量脚本在仓库的 research/scalar-reward-v1/measure.py。[OpenAssistant 模型卡](https://huggingface.co/OpenAssistant/reward-model-deberta-v3-base/blob/7dab4156e63944834c3aae169c3fe83955672cff/README.md)
 
 ## 从 CPU 到多卡的设计
 

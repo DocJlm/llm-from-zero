@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import prompts from '../../../../labs/187-answer-order/prompts.json'
 import comparisons from '../../../../labs/187-answer-order/comparisons.json'
+import scalar from '../../../../labs/187-answer-order/scalar.json'
 
 const promptId = ref('cups')
 const left = ref('B')
@@ -13,6 +14,9 @@ function findPair(a, b) {
 }
 const forward = computed(() => findPair(left.value, right.value))
 const reverse = computed(() => findPair(right.value, left.value))
+const single = computed(() => Object.fromEntries(scalar.rows
+  .filter(row => row.prompt === promptId.value)
+  .map(row => [row.answer, row.score])))
 const format = value => value.toFixed(3)
 const same = computed(() => left.value === right.value)
 const total = computed(() => Object.keys(question.value.answers).map(id => {
@@ -57,6 +61,7 @@ function swap() {
     <details><summary>核对两端分数和反向结果</summary>
       <p class="pair-heads">左 {{ format(forward.left_head) }}，右 {{ format(forward.right_head) }}。提示、左、右三个标记的位置依次为 {{ forward.markers.join('、') }}（从 0 数）。</p>
       <p class="pair-reverse">反过来放的原始分差为 {{ format(reverse.margin) }}。统一从当前左侧回答看，两次的平均优势为 {{ format((forward.margin - reverse.margin) / 2) }}。</p>
+      <p class="scalar-scores">OpenAssistant 单独给 {{ left }} 打 {{ format(single[left]) }} 分，给 {{ right }} 打 {{ format(single[right]) }} 分。左减右为 {{ format(single[left] - single[right]) }}。</p>
       <p lang="en" class="reference"><strong lang="zh-CN">人工参考要求</strong> {{ question.reference }}</p>
     </details>
     <label class="ranking-label">四个回答怎样排名<select v-model="rule"><option value="net">按净分</option><option value="wins">按胜场</option></select></label>

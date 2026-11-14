@@ -12,7 +12,7 @@ ROOT = HERE.parents[1]
 NAME = 'answer-order'
 LAB = ROOT / 'labs/187-answer-order'
 PUBLIC = ROOT / 'docs/public/labs' / NAME / (NAME + '.zip')
-FILES = {name: LAB / name for name in ('README.md', 'prompts.json', 'comparisons.json', 'run.py', 'check.py')}
+FILES = {name: LAB / name for name in ('README.md', 'prompts.json', 'comparisons.json', 'scalar.json', 'run.py', 'check.py')}
 FILES.update({name: ROOT / name for name in ('LICENSE.md', 'THIRD_PARTY_NOTICES.md')})
 
 
