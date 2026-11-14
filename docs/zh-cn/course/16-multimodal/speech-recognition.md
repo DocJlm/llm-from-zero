@@ -10,6 +10,8 @@ prerequisites:
     title: 声音怎样变成模型输入
     link: /zh-cn/course/16-multimodal/audio-inputs
 related:
+  - lab-speaker-assignment
+  - paper-voxtral-3
   - paper-voxtral-realtime
   - paper-voxtral
   - course-speech-generation-dialogue
@@ -65,6 +67,8 @@ sources:
 比较不同系统的词错率时，还要查平均数里包括哪些语言。Voxtral 报告的图与逐语言表允许你自己重算一次。[带读 Voxtral 逐语言结果](/zh-cn/papers/voxtral)
 
 实时转写的错误率还取决于允许模型等多久，以及比较时按词还是按字符计错。[带读 Voxtral Realtime 的图 1 与逐语言表](/zh-cn/papers/voxtral-realtime)
+
+把四句话都抄对，却把第三句记到同事名下，普通词错率仍可为零。试着把同一人的词先接起来，再为每个候选人寻找最佳配对。[包裹交接实验](/zh-cn/labs/speaker-assignment) · [Voxtral 3 分人转写评测](/zh-cn/papers/voxtral-3)
 
 ## 1. 先确定模型要交出哪一种答案
 

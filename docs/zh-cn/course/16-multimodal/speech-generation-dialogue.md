@@ -13,6 +13,7 @@ prerequisites:
     title: 从声音帧到一段转写
     link: /zh-cn/course/16-multimodal/speech-recognition
 related:
+  - model-voxtral-3
   - model-voxtral-tts
   - lab-codec-packing
   - course-audio-inputs
@@ -95,6 +96,8 @@ sources:
 先从一个比“怎样生成”更早的问题开始：即使文字完全确定，正确的声音是否也只有一份？
 
 同一段 80 毫秒声音可以有一枚语义编号和 36 枚声学编号。将一帧的编号保存成字节，就能亲手区分量化与打包。[Voxtral TTS 的生成顺序](/zh-cn/models/voxtral-tts) · [声音码本实验](/zh-cn/labs/codec-packing)
+
+当用户插话时，同一个字幕编号可能收到更短的更正，声卡也可能还有待播的采样点。[Voxtral 3 如何保存会话片段](/zh-cn/models/voxtral-3)
 
 ## 1. 一句话为什么没有唯一的声音
 
