@@ -1,0 +1,7 @@
+# Muse Spark 首发评测的三个分母
+
+Meta 2026-04-08 的模型研究文把 Muse Spark 称为 Muse 家族的首个模型。产品发布文同一页面另有 05-12 更新，首发私有预览与后来的产品更新需按日期区分。固定首发研究文、产品发布文、首发六页评测方法、七张研究文原图，以及 1.1 发布文与研究索引网页。已查 1.1 文的 07-09 时间、公共 API 预览与上下文描述，研究索引只用来定位分支。其他版本的技术细节和各版评测报告仍待续核。[固定清单](../manifests/meta-muse-20261114.json) · [首发研究文](https://ai.meta.com/blog/introducing-muse-spark-msl/) · [产品发布文](https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/)
+
+检查首发研究文能力、预训练、强化学习与测试时扩展段落和原图。预训练图横轴是对数计算量，以留出代码库上的 bits per byte 对齐曲线，纵轴标小者为优；该图支持一个具体目标水平下的比较，无法反推总训练耗资。RL 图左右分别画训练与留出集随步数的变化，实线与虚线给出一次成功与多次中至少成功一次的不同口径。HLE 工具模式图是准确率对对数延迟，图例给出 1、2、4、16 条并行路线；没有提供足以还原每个点具体硬件秒数的横轴刻度。封面图、模式成绩表、缩放图及安全柱图均已区分，未执行产品或测延迟。[首发图与方法](https://ai.meta.com/blog/introducing-muse-spark-msl/)
+
+首发方法 PDF 页图全部 6 页已查看。第 1–4 页核默认尝试次数及例外、题量、工具和评分方法。GPQA 把四次运行取平均，ARC-AGI 2 用 pass@2，ZeroBench 用 pass@5，LiveCodeBench Pro 用多次尝试估计单次表现。这些词不同，分母也不同。第 5 页 Thinking 表与第 6 页 Contemplating 表分别给出有工具的 HLE 成绩 50.4、58.4。第 6 页写明确认最终聚合的答案；这个成绩不能换算成任一内部候选答对就得分。FrontierScience 的比较还存在评估采样次数不同的限定。Lab180 以六张展牌、三十个手写槽和所有大小 1–5 的无放回组合，对照单次正确、至少命中与实际交卷三种分数。未使用真实模型作答或评委。[方法原文](https://ai.meta.com/static-resource/muse-spark-eval-methodology) · [原创实验](../../labs/180-card-ballots/README.md)
