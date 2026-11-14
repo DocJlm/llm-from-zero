@@ -57,6 +57,8 @@ sources:
 
 一张补办说明如果在第一轮被漏掉，第二轮还有机会找到它吗？可以固定模型输出，只改变候选深度，再核对论文里两种混合方法实际使用的候选池。[阅览室检索实验](/zh-cn/labs/reading-room-retrieval) · [M3 论文里的候选名单](/zh-cn/papers/bge-m3)
 
+下载[应用与检索实验包](/labs/application-retrieval/application-retrieval.zip)，先读 Lab90 保存的候选并集和逐对分数。若要重新给查询与段落配对打分，再按 README 准备重排模型。
+
 ## 1．先问资料有没有进入候选，再问它排第几
 
 ### 1.1 一份资料要经过哪些集合

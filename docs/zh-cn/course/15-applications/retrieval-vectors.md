@@ -63,6 +63,8 @@ sources:
 
 若要看看同一段文字还能保留哪些信息，可比较 BGE 的整段、词面和逐词三种表示，再用同一批告示核分。[BGE 家族](/zh-cn/models/bge) · [三路检索论文带读](/zh-cn/papers/bge-m3)
 
+下载[应用与检索实验包](/labs/application-retrieval/application-retrieval.zip)，Lab89 的参考结果可直接查看词元、池化和排序。自己重算时，按 README 另取固定版本的 CPU 编码器。
+
 ## 1．同样叫向量，这次要表示什么
 
 ### 1.1 一个token的向量不是整段资料的向量

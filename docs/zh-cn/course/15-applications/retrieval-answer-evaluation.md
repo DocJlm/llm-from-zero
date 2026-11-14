@@ -51,6 +51,8 @@ sources:
 
 当候选项是文件时，把相关文件从第二位移到第一位，前两名的召回可以完全相同。用[小票实验](/zh-cn/labs/code-file-retrieval)比较两种排名，再读[发布图中的名次与分母](/zh-cn/papers/codestral-embed)。
 
+下载[应用与检索实验包](/labs/application-retrieval/application-retrieval.zip)，从解压目录运行 Lab92。它沿用锁定的检索与回答记录，只用标准库即可重算分项统计。
+
 ## 1．先把一次回答摊开，再决定算哪个分数
 
 ### 1.1 同一份输入，可以配上两份不同质量的回答

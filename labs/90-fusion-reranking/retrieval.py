@@ -305,10 +305,14 @@ class Pipeline:
         freeze = read(ROOT/"research/application-rerank-fixtures-freeze-v1.json")
         verify_bindings(freeze["files"])
         self.bindings = read(HERE/"upstream-bindings.json")["bindings"]
-        verify_bindings(self.bindings)
+        lexical_path = "labs/88-lexical-retrieval/retrieval.py"
+        lexical_snapshot = "labs/88-lexical-retrieval/results/reference-v1/inputs/retrieval.py"
+        # Lab90 replays the lexical scorer pinned before Lab88's JSONL reader changed.
+        verify_bindings([{**row, "path": lexical_snapshot} if row["path"] == lexical_path else row
+                         for row in self.bindings])
         self.bound = {r["path"]:r for r in self.bindings}
         self.dense = module_at("_lab89_for_rerank", ROOT/"labs/89-retrieval-vectors/retrieval.py")
-        self.lexical = module_at("_lab88_for_rerank", ROOT/"labs/88-lexical-retrieval/retrieval.py")
+        self.lexical = module_at("_lab88_for_rerank", ROOT/lexical_snapshot)
         self.sources = {r["key"]:r for r in read(HERE/"saved-sources.json")}
         self.pipeline_id = identity(self.config)
         require(self.pipeline_id == freeze["pipeline_id"],"binding_mismatch")
