@@ -89,7 +89,7 @@ const removedIds = computed(()=>training.filter(t=>state.value.removed.has(t.id)
 .neighbors-lab small { color:var(--vp-c-text-2); }
 .neighbors-lab .neighbor-scores { display:table; width:100%; font-size:.91em; }
 .neighbor-scores caption,.neighbor-scores th { text-align:start; }
-.neighbor-scores :is(th,td) { padding:.3em; }
+.neighbors-lab .neighbor-scores :is(th,td) { min-width:0; padding:.3em; }
 .neighbor-scores td { font-variant-numeric:tabular-nums; white-space:nowrap; }
 .neighbor-list { padding-inline-start:1.4em; }
 .neighbor-list :is(span,small) { display:block; }
