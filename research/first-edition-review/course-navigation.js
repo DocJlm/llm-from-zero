@@ -2,8 +2,8 @@ async page => {
   const base = 'http://127.0.0.1:4267/llm-from-zero/zh-cn/course/'
   const entry = page.url()
   const startPart = Number(entry.slice(base.length,base.length+2))
-  const parts = {2:[[2,10],[3,14]],4:[[4,13]],5:[[5,6],[6,6]],7:[[7,4]]}[startPart]
-  if (!entry.startsWith(base) || !parts) throw Error('Open the first course page of part 2, 4, 5 or 7')
+  const parts = {2:[[2,10],[3,14]],4:[[4,13]],5:[[5,6],[6,6]],7:[[7,4]],8:[[8,6]],9:[[9,11]]}[startPart]
+  if (!entry.startsWith(base) || !parts) throw Error('Open the first course page of a supported part')
   const sequence = parts.flatMap(([part,n])=>Array.from({length:n},(_,i)=>part*100+i+1))
   const errors = []
   page.on('pageerror',error=>errors.push(error.message))
@@ -17,6 +17,7 @@ async page => {
       const body = page.locator('.vp-doc')
       if (number===308) await body.locator('details.diagram-source').waitFor({state:'attached'})
       if (number===602) await body.locator('.attention-lab details').waitFor({state:'attached'})
+      if (number===802) await body.locator('.dedup-pair details').waitFor({state:'attached'})
       const details = await body.locator('details').all()
       for (const item of details) {
         const summary = item.locator('summary').first()
