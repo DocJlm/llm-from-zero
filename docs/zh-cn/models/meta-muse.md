@@ -50,6 +50,8 @@ Thinking 和 Contemplating 的差别能从交卷处看出来。后者安排多�
 
 ### 本地模型起草时，怎样借用已读文字 {#glimmer-drafter}
 
+Glimmer 的多模态评测同时包括静态截图定位和实际桌面操作。前者的最后一次落点、后者的任务结束状态，各有评分方法。[一次点击怎样变成一分](/zh-cn/papers/glimmer-grounding)
+
 假设主模型已经读完一句话。草稿助手要猜后面的文字，可以取主模型读这句话时留下的中间结果。Glimmer 的助手配置列出五个层号，分别是 1、13、25、37、49。对同一个文字位置，每层提供 6656 个数，按特征方向首尾相接，一共有 33280 个数。助手用一个线性变换把它们合成 6656 个数，接着做归一化。五层的线索仍对应同一个文字位置。权重文件头给这张变换表记下了 6656 行、33280 列。[助手配置](https://huggingface.co/meta-models/Muse-Glimmer-30B-assistant/blob/c676cce91658f9568aaf264a416211e2782735b7/config.json) · [固定实现中的合并步骤](https://github.com/huggingface/transformers/blob/6a9193deabe4ffcf495726897e3f2e651b8bbead/src/transformers/models/muse_glimmer_assistant/modeling_muse_glimmer_assistant.py#L295-L311)
 
 这份助手配置的草稿块大小为 16。读速度报告时还需要问，这 16 个位置里，目标模型平均连续接受了多少个，提出和验证一块各花了多久。只知道块的大小，还算不出每秒最终交付多少个词元。[助手模型卡](https://huggingface.co/meta-models/Muse-Glimmer-30B-assistant/blob/c676cce91658f9568aaf264a416211e2782735b7/README.md) · [推测解码中的接受与验证](/zh-cn/course/13-inference-deployment/speculative-decoding)

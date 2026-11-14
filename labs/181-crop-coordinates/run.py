@@ -21,14 +21,17 @@ def submit(size, attempt):
     return project(box, *attempt['point'])
 
 
-def evaluate(plans):
+def evaluate(plans, include_far_edges=False):
     rows = []
     for plan in plans:
         left, top, right, bottom = plan['target']
         points = []
         for attempt in plan['attempts']:
             x, y = submit(plan['size'], attempt)
-            points.append(dict(x=str(x), y=str(y), inside=left <= x < right and top <= y < bottom))
+            inside = left <= x < right and top <= y < bottom
+            if include_far_edges:
+                inside = left <= x <= right and top <= y <= bottom
+            points.append(dict(x=str(x), y=str(y), inside=inside))
         hit = sum(p['inside'] for p in points)
         rows.append(dict(name=plan['name'], points=points, hits=hit, mean=str(Fraction(hit, len(points)))))
     mean = sum(Fraction(r['mean']) for r in rows)/len(rows)
@@ -37,4 +40,9 @@ def evaluate(plans):
 
 
 if __name__ == '__main__':
-    print(json.dumps(evaluate(json.loads((HERE/'plans.json').read_bytes())), ensure_ascii=False, indent=2))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--include-far-edges', action='store_true', help='count right and bottom edges as inside')
+    options = parser.parse_args()
+    result = evaluate(json.loads((HERE/'plans.json').read_bytes()), options.include_far_edges)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
