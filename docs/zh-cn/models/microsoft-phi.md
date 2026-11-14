@@ -13,7 +13,7 @@ prerequisites:
   - id: course-data-cleaning-dedup
     title: 清洗与去重
     link: /zh-cn/course/08-data-pretraining/data-cleaning-dedup
-related: [paper-phi-textbooks, lab-catalog-neighbors, course-evaluation-contamination]
+related: [paper-phi-textbooks, lab-catalog-neighbors, course-evaluation-contamination, paper-phi-vision-budget, lab-patch-budget]
 sources:
   - title: Textbooks Are All You Need
     url: https://arxiv.org/abs/2306.11644v2
@@ -47,6 +47,8 @@ Phi-3 还有视觉指令分支，可以把图像与文字一起作为输入。Ph
 Phi-4 让 40 个查询头共用 10 组键和值，每头宽 128。合并投影需要 $(40+10+10)\times128=7680$ 行。Phi-4-mini 换成 24 个查询头、8 个键值头，仍取 128 维，得到 5120 行。前者每四个查询头共用一组键值，后者每三个共用一组；部署时，留给历史词元的键值缓存也要按实际键值头数记账。[Phi-4 配置](https://huggingface.co/microsoft/phi-4/blob/2db69c1c3e91a05d2c64a3185acfbaf36f744e25/config.json) · [Phi-4-mini 配置](https://huggingface.co/microsoft/Phi-4-mini-instruct/blob/cfbefacb99257ffa30c83adab238a50856ac3083/config.json)
 
 遇到带后缀的版本，先问它收什么输入。Phi-4-multimodal-instruct 支持文字、图像和语音；Phi-4-reasoning 用于需要多步推理的文字任务；Phi-4-reasoning-vision-15B 将 SigLIP 2 视觉编码器接到语言骨干上，把图像特征投影到语言模型的嵌入空间。其训练混合包含直接作答和展开推理的样本。读一份评测时，把模型全名、是否给图、给了什么提示和推理预算写在同一行，才能知道具体是在比较谁。[多模态卡](https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/README.md) · [推理卡](https://huggingface.co/microsoft/Phi-4-reasoning/blob/1de18ec97600877ce63dbf60c73b998da99f0195/README.md) · [视觉推理卡](https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B/blob/c3e4fac79ddace21976ced56fbf1564b8bd8c89f/README.md)
+
+视觉推理版给不同大小的图留出不同数量的图块。报告用一个 5B 变体比较图块上限，读分数时要把模型尺寸和每幅图占用的位置都记下来。[分辨率与数据配比消融](/zh-cn/papers/phi-vision-budget) · [逐行核对图块与掩码](/zh-cn/labs/patch-budget)
 
 <details class="check-question"><summary>Phi-1.5 的 24 层能证明它接着 Phi-1 的权重训练吗？</summary>
 

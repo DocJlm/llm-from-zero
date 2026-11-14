@@ -14,6 +14,8 @@ prerequisites:
     link: /zh-cn/course/16-multimodal/image-inputs
 related:
   - lab-document-blocks
+  - paper-phi-vision-budget
+  - lab-patch-budget
   - model-mistral-ocr
   - lab-seat-map-packing
   - course-assistant-research-project
@@ -55,6 +57,8 @@ sources:
 [上一章](./visual-language-connectors)追踪了视觉向量怎样接进语言模型。本章再往前走一步：同一幅图可以缩成一个小整体，也可以分成几个局部视图，还可以根据宽高产生不同长度的视觉序列。这些选择改变了模型能收到的细节和计算成本。
 
 再把图卡换成两页表格：即使所有数字都抄对，把第二行的数放到第一行，或把第二页当成第一页，答案仍然会错。因此我们会同时追踪像素、位置和来源，最后再检查这些输入怎样与问题、历史和训练目标对应。
+
+要直接数出一张图占了多少个视觉位置，可以在十种尺寸中切换原图、查最后一个有效位置，再回到论文的定位成绩表。[图块预算实验](/zh-cn/labs/patch-budget) · [Phi 视觉推理报告带读](/zh-cn/papers/phi-vision-budget)
 
 ## 1．先看清缩放改变了哪些信息
 
