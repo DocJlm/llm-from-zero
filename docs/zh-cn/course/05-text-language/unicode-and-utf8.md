@@ -107,6 +107,20 @@ print("两种重音写法直接相等：", precomposed == combining)
 
 Python 3.12 的 `len(str)` 不执行这一整套分割。本章实验只列出这些已按标准核对的例子，没有提供一个冒充完整标准实现的“万能字符计数器”。如果产品需要按用户可见字符截断，应选明确支持相应 Unicode 版本的分割库，并用该版本测试集验证。
 
+<details>
+<summary>为什么记录字素簇数量时，还要写 Unicode 版本？</summary>
+
+把两个剪刀符号（U+2701）用零宽连接符（U+200D）连起来。无论用下面哪一版规则，这串文字都是三个码点、九个 UTF-8 字节。变化发生在第二把剪刀前面：
+
+| 默认分界规则 | 切出的簇（括号内是码点） | 数量 |
+|---|---|---:|
+| Unicode 15.0 | [2701 200D 2701] | 1 |
+| Unicode 17.0 | [2701 200D] [2701] | 2 |
+
+15.0 的属性表把 U+2701 列入 `Extended_Pictographic`，这让这组三个码点符合 GB11 的连接条件。到了 17.0，U+2701 已移出这个集合，第二把剪刀前出现了边界。两版官方测试都收录了这串文字。在测试文件里找 `2701 × 200D`，`×` 表示此处相连，`÷` 表示此处可切开。[15.0 测试](https://www.unicode.org/Public/15.0.0/ucd/auxiliary/GraphemeBreakTest.txt) · [17.0 测试](https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt) · [17.0 分界规则](https://www.unicode.org/reports/tr29/tr29-47.html#Grapheme_Cluster_Boundary_Rules)
+
+</details>
+
 对语言模型，这个区分还会再多一层：
 
 | 在数什么 | 由谁规定 | 本例的含义 |
