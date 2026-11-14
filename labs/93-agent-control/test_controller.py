@@ -160,6 +160,7 @@ class ControllerTests(unittest.TestCase):
                 self.assertEqual(self.raw[scenario["scenario_id"]][event["decision_index"]],
                                  self.bundle.raw[event["raw_file"]["path"]])
         parent = (ROOT / ".references").resolve()
+        parent.mkdir(exist_ok=True)
         temporary = Path(tempfile.mkdtemp(prefix="lab93-input-guard-", dir=parent)).resolve()
         self.assertTrue(temporary.is_relative_to(parent))
         for name, raw in self.bundle.input_bytes.items():
