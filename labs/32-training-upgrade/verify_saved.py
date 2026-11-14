@@ -118,7 +118,17 @@ def verify(directory):
         path=tmp/'prefix/last.pt'
         saved=lab.load(path)
         resumed=lab.Trainer.restore(saved);resumed.warmup();resumed.train_until(200)
-        assert lab.equal(resumed.checkpoint(),states[32])
+        restored=resumed.checkpoint()
+        original=states[32]
+        assert restored.keys()==original.keys()
+        differences=[key for key in original if key!='runtime' and not lab.equal(original[key],restored[key])]
+        assert not differences, f"Resumed training state differs in {differences}"
+        archived_runtime,current_runtime=original['runtime'],restored['runtime']
+        assert archived_runtime.keys()==current_runtime.keys()
+        for key in archived_runtime:
+            if key!='python':
+                assert archived_runtime[key]==current_runtime[key], f"Different runtime field: {key}"
+        assert archived_runtime['python'].split('.')[:2]==current_runtime['python'].split('.')[:2]
         repeated=lab.Trainer.restore(saved);repeated.train_until(78)
         assert repeated.history[-1]==b['history'][77]
         command=[sys.executable,'-X','utf8',str(lab.HERE/'training_upgrade.py'),'--resume',str(path),
@@ -129,8 +139,9 @@ def verify(directory):
         rejected=subprocess.run(command,cwd=tmp,capture_output=True,text=True,encoding='utf-8')
         assert rejected.returncode==2 and 'already exists' in rejected.stderr
     return {'status':'passed','device_executed':'cpu','cuda_available':torch.cuda.is_available(),'cuda_executed':False,
+            'python_versions':{'archive':archived_runtime['python'],'replay':current_runtime['python']},
             'comparison_sha256':lab.sha(directory/'comparison.json'),'independent_float64_recomputation':results,
-            'resume':'actual disk 77+123 equals formal32 entire checkpoint; repeated restore and foreign-cwd78 agree',
+            'resume':'disk 77+123 matches every formal32 training-state field; runtime versions recorded separately; repeated restore and foreign-cwd78 agree',
             'checks':['SHA/data/config/source','same parameter init/target order/update counts','independent single-target windows and positions',
                       'independent float64 functional decoder/NLL versus fp32 saved result','best selection','GPU memory fields null',
                       'actual disk restore/full optimizer and RNG equality','foreign cwd CLI/new output refusal'],

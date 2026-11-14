@@ -1,20 +1,22 @@
 async page => {
   const base = 'http://127.0.0.1:4267/llm-from-zero/zh-cn/course/'
   const entry = page.url()
-  const startPart = new URL(entry).pathname.includes('/04-neural-networks/') ? 4 : 2
-  if (!entry.startsWith(base)) throw Error('Open the first course page of part 2 or part 4')
+  const startPart = Number(entry.slice(base.length,base.length+2))
+  const parts = {2:[[2,10],[3,14]],4:[[4,13]],5:[[5,6],[6,6]],7:[[7,4]]}[startPart]
+  if (!entry.startsWith(base) || !parts) throw Error('Open the first course page of part 2, 4, 5 or 7')
+  const sequence = parts.flatMap(([part,n])=>Array.from({length:n},(_,i)=>part*100+i+1))
   const errors = []
   page.on('pageerror',error=>errors.push(error.message))
   const pages = []
   for (const width of [390,1280]) {
     await page.setViewportSize({width,height:850})
     await page.goto(entry)
-    for (let index=0; index<(startPart===4 ? 13 : 24); index++) {
+    for (const number of sequence) {
       const slug = new URL(page.url()).pathname
-      const number = startPart===4 ? 401+index : index<10 ? 201+index : 301+index-10
       await page.waitForFunction(n=>document.querySelector('#app')?.__vue_app__?.config.globalProperties.$frontmatter.order===n,number)
       const body = page.locator('.vp-doc')
       if (number===308) await body.locator('details.diagram-source').waitFor({state:'attached'})
+      if (number===602) await body.locator('.attention-lab details').waitFor({state:'attached'})
       const details = await body.locator('details').all()
       for (const item of details) {
         const summary = item.locator('summary').first()
@@ -41,7 +43,7 @@ async page => {
       await next.click()
       await page.waitForURL(url=>url.pathname===destination)
     }
-    await page.waitForFunction(n=>document.querySelector('#app')?.__vue_app__?.config.globalProperties.$frontmatter.order===n,startPart===4 ? 501 : 401)
+    await page.waitForFunction(n=>document.querySelector('#app')?.__vue_app__?.config.globalProperties.$frontmatter.order===n,(parts.at(-1)[0]+1)*100+1)
   }
   if (errors.length) throw Error(JSON.stringify(errors))
   return {pages,errors}
