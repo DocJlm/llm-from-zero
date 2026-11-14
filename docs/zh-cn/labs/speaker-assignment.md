@@ -21,6 +21,10 @@ sources:
     version: Lab172
 ---
 
+<script setup>
+import SpeakerAssignmentLab from '../../.vitepress/theme/components/SpeakerAssignmentLab.vue'
+</script>
+
 # 包裹交接实验，字都对了是谁说的
 
 甲说“拿来 jade”，乙说“先留着 amber”。随后甲要求扫描 jade，乙要求打包 amber。四句话各用两个英文词写下来，每个词都能与参考逐一对上。若字幕把第三句记成乙的指示，用这份记录追查是谁要求扫描货物，还能找到正确的人吗？
