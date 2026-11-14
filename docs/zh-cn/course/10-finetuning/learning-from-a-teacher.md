@@ -50,6 +50,8 @@ sources:
 
 上一章用“两个回答哪个更好”的标签训练模型。这章换一类信息：教师能直接写示范，也可能告诉我们，它还考虑过哪些token，以及各自有多大概率。
 
+要复算教师和学生在不同前缀下给出的概率，可打开[第十编 CPU 实验包](/labs/finetuning-experiments/finetuning-experiments.zip)里的 `labs/56-distillation`。
+
 ## 教师能给什么，学生又在哪里学
 
 假设教师写到“先”这个位置。两种接口给出的信息可能不同：

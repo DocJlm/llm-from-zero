@@ -35,6 +35,10 @@ sources:
     version: 第3节；新EOT的设计，未公开完整逐token监督协议
 ---
 
+<script setup>
+import ChatLabelsLab from '../../../.vitepress/theme/components/ChatLabelsLab.vue'
+</script>
+
 # 一段对话怎样变成训练样本：角色、模板与回答标签
 
 我们想让学习助手回答：“列表和字典有什么区别？”于是准备一条训练数据：
@@ -51,6 +55,8 @@ sources:
 这里的两个决定要分开：**输入里有什么，训练时给哪些位置打分。** 用户的问题可以完整留在输入里，同时不要求模型练习“猜出用户会问什么”。
 
 换一个模板版本，完全相同的消息可以得到不同的助手前缀。对照[Granite 4.1 与 4.2](/zh-cn/models/granite-41-42)，再到[阅览室实验](/zh-cn/labs/reading-room-turns)逐个比末尾编号。
+
+下一节会把这张标签表换成真实对话，在[第十编 CPU 实验包](/labs/finetuning-experiments/finetuning-experiments.zip)的 Lab54 里分别训练两个分支。
 
 ## 先把两轮聊天摊在桌上
 
@@ -236,6 +242,8 @@ labels = [token if attended and scored else -100
 |7|2|第二轮整段|
 |12|3|丁后面的结束符|
 |13|4|本例完整|
+
+<ChatLabelsLab />
 
 “batch能算loss”只说明目标数不为零，不能证明对话仍完整。构建真实数据时，可以预先统计问题长度、回答长度、被截断比例和空目标比例。对超长样本选择丢弃、按完整轮次裁剪、保留最后几轮，或在专门协议下切片。不同策略留下的信息不同，要保存采用的规则。
 

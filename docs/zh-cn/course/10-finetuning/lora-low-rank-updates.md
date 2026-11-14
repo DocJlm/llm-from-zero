@@ -48,6 +48,8 @@ sources:
 
 下面先用一个很小的分类网络把计算看清。输入是人工给定的四个数，输出是三种反馈的分数。它没有读原始中文，也不代表训练出了会教学的语言模型。我们关心的是：哪些数参与更新，梯度怎样穿过冻结的层，保存后怎样恢复同一个函数。换回语言模型做 SFT 时，仍要按[对话模板与回答标签](./chat-templates-and-labels)检查回答位置、一次 shift 和 padding；LoRA 改变的是允许更新哪些参数。
 
+打开[第十编 CPU 实验包](/labs/finetuning-experiments/finetuning-experiments.zip)中的 `labs/53-low-rank-adaptation`，可以把这一层的手算梯度和保存的一步更新逐项比较。
+
 ## 保留原矩阵，旁边放一条可以学习的路径
 
 先看一层。输入列向量 $x\in\mathbb R^d$，原权重 $W_0\in\mathbb R^{k\times d}$，偏置 $b\in\mathbb R^k$。输出是：

@@ -192,7 +192,9 @@ def verify(comparison, audit_root):
     cwd.mkdir(exist_ok=True)
     resume_results = {}
     for branch in ("full_sequence", "assistant_only"):
-        reference_path = Path(selection["training_runs"][branch]["path"])
+        # The first archive was written on Windows. Its relative directories
+        # refer to members of the same reader package on every platform.
+        reference_path = Path(selection["training_runs"][branch]["path"].replace("\\", "/"))
         if not reference_path.is_absolute():
             reference_path = p.ROOT / reference_path
         reports.verify_files(reference_path)

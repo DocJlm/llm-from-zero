@@ -47,6 +47,8 @@ sources:
 
 这章先用自己能复算的记录找变化，再看怎样设计下一次训练。没有一个总分能替你决定哪些旧能力值得保留。
 
+要对照每道题的原回答和微调后输出，打开[第十编 CPU 实验包](/labs/finetuning-experiments/finetuning-experiments.zip)里的 `labs/54-small-sft/outputs/comparison-v2/report.json`。其中的 `old_domain_probe` 单独保存了旧语料上各模型的损失。
+
 ## 先写下学习助手还应该会做什么
 
 如果新任务是阅读一门课程的笔记，旧能力可以具体到下面这些检查：
