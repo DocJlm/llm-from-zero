@@ -3,6 +3,8 @@ async (page, {
   clipping = '.seat-inputs,.seat-maps,.seat-lab', widget = '.seat-lab',
   scratch = '.references/pixtral-pages-v1', downloadLabel = '下载座位图 CPU 实验包',
   firstCourse = 'course/16-multimodal/visual-sequences',
+  secondCourse = 'course/16-multimodal/visual-evidence-evaluation',
+  labCourse = 'course/16-multimodal/image-resolution-and-documents',
   terms = ['Pixtral 怎样把两张图','读图分数算了什么','座位图实验']
 } = {}) => {
   const base = 'http://127.0.0.1:4267/llm-from-zero/zh-cn/'
@@ -68,8 +70,8 @@ async (page, {
   await download.saveAs(scratch+'/browser.zip')
   check(await download.failure()===null, 'download')
   for(const [from,to] of [
-    [firstCourse,pages[0]],['course/16-multimodal/visual-evidence-evaluation',pages[1]],
-    ['course/16-multimodal/image-resolution-and-documents',pages[2]],[pages[0],pages[2]],[pages[1],pages[0]],[pages[2],pages[1]]]){
+    [firstCourse,pages[0]],[secondCourse,pages[1]],
+    [labCourse,pages[2]],[pages[0],pages[2]],[pages[1],pages[0]],[pages[2],pages[1]]]){
     await page.goto(base+from)
     await ready()
     await page.locator('.vp-doc a[href="/llm-from-zero/zh-cn/'+to+'"]').first().click()
