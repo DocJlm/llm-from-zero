@@ -44,6 +44,14 @@ export default defineConfig({
     sidebar: buildSidebar(),
     outline: { level: [2, 3], label: '这一页' },
     search: { provider: 'local', options: {
+      async _render(source, env, md) {
+        const html = await md.renderAsync(source, env)
+        if (env.frontmatter?.search === false) return ''
+        if (env.frontmatter?.id !== 'navigation-home') return html
+        // LearningHome renders the visible heading in Vue. Its anchor is home-title.
+        const { title, description } = env.frontmatter
+        return md.renderAsync(`# ${title} {#home-title}\n\n${description}`, env)
+      },
       miniSearch: { options: { tokenize: tokenizeSearch }, searchOptions: { combineWith: 'AND', fuzzy: false, prefix: true } },
       locales: { root: { translations: {
       button: { buttonText: '搜索', buttonAriaLabel: '搜索教程' },
