@@ -557,3 +557,5 @@ $Q=20$时，两者为300与400；$Q=80$时为840与760。一次性节省没有�
 
 
 当候选是一份形式证明时，现场可能有能够核验目标的程序。[Leanstral 专题](/zh-cn/models/leanstral)区分窗口长度和一次尝试的总预算；[票夹证明实验](/zh-cn/labs/proof-contract)可以直接对照交卷规则。
+
+在首发 Muse Spark 报告里，多条候选还要修订和聚合，最后提交给评分器的是一个答案。[Muse 的两种交卷方式](/zh-cn/models/meta-muse)
