@@ -40,7 +40,7 @@ tiny的四对偏好使用真正冻结随机参考模型的前向logp，和编码
 
 ## 3．准备预训练权重与可训练参数
 
-主动选择预训练层时，按[Lab101下载与校验步骤](../101-image-resolution/REAL_MODEL_PROTOCOL.md)获取同一revision；沿用[分片LFS身份清单](../../research/manifests/multimodal-resolution-model-helper-v1.json)，逐文件核字节数和SHA，再以local_files_only、trust_remote_code=False加载。权重与Apache2.0许可保留在独立本地缓存，不提交本书仓库。
+主动选择预训练层时，按[Lab101下载与校验步骤](https://github.com/DocJlm/llm-from-zero/blob/main/labs/101-image-resolution/REAL_MODEL_PROTOCOL.md)获取同一revision；沿用[分片LFS身份清单](../../research/manifests/multimodal-resolution-model-helper-v1.json)，逐文件核字节数和SHA，再以local_files_only、trust_remote_code=False加载。权重与Apache2.0许可保留在独立本地缓存，不提交本书仓库。
 
 加载后核总参数2,208,985,600，embedding与lm_head仍共享。SFT-M冻结全部参数，再只开启`model.model.visual.merger`的LayerNorm及两层MLP，共34,087,936参数。模型eval控制随机层，merger可设train；eval不关闭自动微分。不要把冻结语言模型整个包入no_grad，它仍要把输入梯度传回merger。每步保存可训练名称/shape/dtype，冻结权重无grad、字节不变。
 
@@ -177,4 +177,4 @@ DDP每卡仍放完整模型；FSDP峰值受最大all-gather单元、激活和通
 
 ## 10．交付范围
 
-已运行的是数据36项、真实编码矩阵、本章随机tiny22项以及生成输入/输出截取/评分55项；本协议规定了SFT/LoRA/偏好、采样/分母、恢复、多GPU与资源的执行要求。预训练质量、PEFT注入兼容性和真实分布式通信尚未运行。[正式1606](../../docs/zh-cn/course/16-multimodal/multimodal-instruction-data.md)的九节正文、六组完整练习和七组交互已通过限定作者核对及本地网页验收；[接入记录](../../research/reading/multimodal-instruction-course-browser-review-v1.md)独立说明检查范围，不能用训练协议替代网页证据。
+已运行的是数据36项、真实编码矩阵、本章随机tiny22项以及生成输入/输出截取/评分55项；本协议规定了SFT/LoRA/偏好、采样/分母、恢复、多GPU与资源的执行要求。预训练质量、PEFT注入兼容性和真实分布式通信尚未运行。[正式1606](https://github.com/DocJlm/llm-from-zero/blob/main/docs/zh-cn/course/16-multimodal/multimodal-instruction-data.md)的九节正文、六组完整练习和七组交互已通过限定作者核对及本地网页验收；[接入记录](../../research/reading/multimodal-instruction-course-browser-review-v1.md)独立说明检查范围，不能用训练协议替代网页证据。

@@ -1,6 +1,8 @@
 # Lab102：一条图文记录怎样进入训练batch
 
-本Lab已完成原创输入、作者审核、数据审计、真实编码/batch对照、偏好修订映射、CPU随机小模型、生成输入和严格评分检查；完整模型训练协议已写好。[1606正式章节](../../docs/zh-cn/course/16-multimodal/multimodal-instruction-data.md)已接入九节正文、六组练习和七组交互，通过限定作者源核对与本地浏览器验收。目前没有预训练模型训练或效果评测，详见[接入记录](../../research/reading/multimodal-instruction-course-browser-review-v1.md)。
+本Lab已完成原创输入、作者审核、数据审计、真实编码/batch对照、偏好修订映射、CPU随机小模型、生成输入和严格评分检查；完整模型训练协议已写好。[1606正式章节](https://github.com/DocJlm/llm-from-zero/blob/main/docs/zh-cn/course/16-multimodal/multimodal-instruction-data.md)已接入九节正文、六组练习和七组交互，通过限定作者源核对与本地浏览器验收。目前没有预训练模型训练或效果评测，详见[接入记录](../../research/reading/multimodal-instruction-course-browser-review-v1.md)。
+
+第 1606 节补充了随机小模型的两组 20 步实验：只监督末轮与监督全部助手轮各用相同的 160 次有序抽取，第 10 步恢复后核到最终参数。逐记录损失和与检查点随读者包提供。
 
 从同一张记录页的两列开始：问VALUE与问DETAIL会得到不同答案；文件副本不应被当成独立来源，两个问题也不能因为用了同图就删掉其中一个。六个记录本进一步覆盖历史多图、同轮图序、缺失证据和区域归属。三条纯文本任务用于混合batch检查。
 
@@ -22,7 +24,7 @@ python run.py --out results/my-audit --cases all
 
 三个输出/参数保护检查和一次A36子集运行也已通过，详见[数据层审查](../../research/reading/multimodal-instruction-data-audit-v1.md)。数据层的“accepted”仅表示本批已审核原创数据满足合同，既不是自动OCR事实验证，也不是训练完成。
 
-真实编码使用Qwen2-VL-2B-Instruct固定修订的模板、快速分词器、慢速图像处理器与M-RoPE位置函数。准备[Lab101固定文件](../101-image-resolution/README.md)和对应源码快照；环境版本为CPU Torch2.9.1、Torchvision0.24.1、Transformers4.57.3、tokenizers0.22.1、NumPy2.3.5、Pillow12.3.0和Jinja2 3.1.6。程序验证本地来源身份并强制离线，不加载模型权重：
+真实编码使用Qwen2-VL-2B-Instruct固定修订的模板、快速分词器、慢速图像处理器与M-RoPE位置函数。准备[Lab101固定文件](https://github.com/DocJlm/llm-from-zero/blob/main/labs/101-image-resolution/README.md)和对应源码快照；环境版本为CPU Torch2.9.1、Torchvision0.24.1、Transformers4.57.3、tokenizers0.22.1、NumPy2.3.5、Pillow12.3.0和Jinja2 3.1.6。程序验证本地来源身份并强制离线，不加载模型权重：
 
 ```shell
 python audit_model_inputs.py --out results/my-model-inputs

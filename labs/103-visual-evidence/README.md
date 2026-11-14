@@ -2,7 +2,7 @@
 
 这是1607的原创小实验。先看红圆、文字卡和柱状图，在改颜色、改位置、挡住一部分、交换图序后重新回答同一道题。材料既有应该变化的答案，也有应该保持和应当未知的答案。
 
-当前已完成**材料、请求投影、真实processor与有限答案评分**：31张原创PNG、90条注册任务、18个条件组、72条对照边。69个CPU合同检查、90请求保存读回、三分片评分CLI，以及23个真实processor/作者截取检查通过，没有模型分数。问题、作者答案与手算基线先于对应实现保存。详情见[作者复核](author-review-v1.md)、[合同](CONTRACT.md)、[运行方法](EVALUATION.md)和[模型实验协议](REAL_MODEL_PROTOCOL.md)。
+当前已完成**材料、请求投影、真实processor与有限答案评分**：31张原创PNG、90条注册任务、18个条件组、72条对照边。69个CPU合同检查、90请求保存读回、三分片评分CLI，以及23个真实processor/作者截取检查通过。这一批合同检查使用作者反例。另有 SmolVLM-256M 的完整 90 请求实测，16 和 64 两个生成上限分别保存原始 token 和评分，读者包可从第 1607 节下载。问题、作者答案与手算基线先于对应实现保存。详情见[作者复核](author-review-v1.md)、[合同](CONTRACT.md)、[运行方法](EVALUATION.md)和[模型实验协议](REAL_MODEL_PROTOCOL.md)。
 
 ## 先看材料
 
@@ -28,7 +28,7 @@ python -X utf8 labs/103-visual-evidence/check_materials.py --output labs/103-vis
 
 ## 模型运行与章节接入
 
-CPU→单卡→多卡的完整执行设计见模型实验协议；预训练生成、GPU性能和真实多卡属于可选待运行项，不因默认入口完成而宣称模型效果。[正式1607](../../docs/zh-cn/course/16-multimodal/visual-evidence-evaluation.md)已含九节、六份完整练习和七组交互，通过作者审校及限定桌面/手机网页检查。现有分片合并是在CPU上检查作者文件，不是多GPU通信实测。这六个公开图形族只适合学习和受控诊断，不是自然照片/OCR的代表性测试集，不用于声称通用模型排名。
+CPU→单卡→多卡的完整执行设计见模型实验协议；预训练生成、GPU性能和真实多卡属于可选待运行项，不因默认入口完成而宣称模型效果。[正式1607](https://github.com/DocJlm/llm-from-zero/blob/main/docs/zh-cn/course/16-multimodal/visual-evidence-evaluation.md)已含九节、六份完整练习和七组交互，通过作者审校及限定桌面/手机网页检查。现有分片合并是在CPU上检查作者文件，不是多GPU通信实测。这六个公开图形族只适合学习和受控诊断，不是自然照片/OCR的代表性测试集，不用于声称通用模型排名。
 
 ## 来源与许可
 

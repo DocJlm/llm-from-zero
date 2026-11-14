@@ -156,4 +156,4 @@ KV按2×28层×2个KV头×128维×每元素字节×实际序列位置计算；29
 
 目前已完成CPU输入、有限评分与完整执行设计，预训练/硬件性能项保持未运行。本书不以实际消费GPU费用作为完成实验设计的条件。
 
-[正式章节与七组交互](../../docs/zh-cn/course/16-multimodal/visual-evidence-evaluation.md)已接入本地站点；[网页验收](../../research/reading/multimodal-evidence-course-browser-v1.md)与模型运行证据分别记录。
+[正式章节与七组交互](https://github.com/DocJlm/llm-from-zero/blob/main/docs/zh-cn/course/16-multimodal/visual-evidence-evaluation.md)已接入本地站点；[网页验收](../../research/reading/multimodal-evidence-course-browser-v1.md)与模型运行证据分别记录。
