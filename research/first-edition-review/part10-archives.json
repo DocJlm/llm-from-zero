@@ -1,0 +1,247 @@
+{
+  "archive_sha256": "705cb4f54ac0b33c220aa1302239c26d7f308717505505b0c0b889efae7365a8",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.8.0+cpu",
+    "device": "cpu",
+    "dtype": "float64",
+    "threads": 1,
+    "deterministic_algorithms": true
+  },
+  "isolated_extraction": true,
+  "commands": {
+    "53": [
+      {
+        "command": "labs/53-low-rank-adaptation/check_examples.py",
+        "exit_code": 0,
+        "stdout_sha256": "dafce931fd9ebe1d8f6d634f96831f536b196c1e2a0a87e38dea9be204ee49c8"
+      },
+      {
+        "command": "labs/53-low-rank-adaptation/verify_saved.py",
+        "exit_code": 0,
+        "stdout_sha256": "a828f65a028343e09bff57aba2a053760c4cc980317819de1f20c5d5d02479cf"
+      },
+      {
+        "command": "labs/53-low-rank-adaptation/adaptation.py --output-dir my/53",
+        "exit_code": 0,
+        "stdout_sha256": "c1ad0d1c0315306b82e4f16e4adf9cea726904a6de08b980ba99f3c95e01c8a1"
+      },
+      {
+        "command": "labs/53-low-rank-adaptation/verify_saved.py --report my/53/report.json",
+        "exit_code": 0,
+        "stdout_sha256": "a828f65a028343e09bff57aba2a053760c4cc980317819de1f20c5d5d02479cf"
+      }
+    ],
+    "54": [
+      {
+        "command": "labs/54-small-sft/checks.py --output my/54-checks.json",
+        "exit_code": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": "labs/54-small-sft/train.py --branch full_sequence --until-step 240 --output my/full",
+        "exit_code": 0,
+        "stdout_sha256": "4df86e923901029967580f5c38bf9ec32c28be57d1769d6dbf7b98c64b27eafc"
+      },
+      {
+        "command": "labs/54-small-sft/train.py --branch assistant_only --until-step 240 --output my/assistant",
+        "exit_code": 0,
+        "stdout_sha256": "c621c7934e49d4c7ab364c47cef1b19f16a3b7567d76200b791dfae106b8f4bf"
+      },
+      {
+        "command": "labs/54-small-sft/train.py --finalize --full-run my/full --assistant-run my/assistant --output my/comparison",
+        "exit_code": 0,
+        "stdout_sha256": "26ba6201078f8a2fe1a2a167dc652e0e121541a98d058b86d5fd644df674845c"
+      },
+      {
+        "command": "labs/54-small-sft/verify_saved.py --comparison my/comparison --audit-root my/audit --output my/verification.json",
+        "exit_code": 0,
+        "stdout_sha256": "e1f9ebced560bf042a7c0e54f68594185362276c139200c1912be8b3fa7d1398"
+      },
+      {
+        "command": "labs/54-small-sft/verify_saved.py --audit-root my/saved-audit --output my/saved-verification.json",
+        "exit_code": 0,
+        "stdout_sha256": "e1f9ebced560bf042a7c0e54f68594185362276c139200c1912be8b3fa7d1398"
+      }
+    ],
+    "55": [
+      {
+        "command": "labs/55-dpo/check_examples.py",
+        "exit_code": 0,
+        "stdout_sha256": "e127a51cd3d64dc356c5400a3bab33ed43cf024ee086eef07865ee528015fe08"
+      },
+      {
+        "command": "labs/55-dpo/verify_saved.py",
+        "exit_code": 0,
+        "stdout_sha256": "5e47655868f7b239217de3d34476d0b12ccf841c1d15d9c937142e231517dfe2"
+      },
+      {
+        "command": "labs/55-dpo/dpo.py --output my/55",
+        "exit_code": 0,
+        "stdout_sha256": "dd437ff934d73a647775b82fa420a085f5c2100d0c21dffc0f136048c352e5a8"
+      },
+      {
+        "command": "labs/55-dpo/verify_saved.py my/55/report.json",
+        "exit_code": 0,
+        "stdout_sha256": "499287820febe1f1797777139a616f3629eb428ae0f2f5ef3c901de8004f09ce"
+      }
+    ],
+    "56": [
+      {
+        "command": "labs/56-distillation/checks.py",
+        "exit_code": 0,
+        "stdout_sha256": "7a2a14bcf723e69527136ae2f200529d8ef52558eacb80cd1451a7df9d1d31d3"
+      },
+      {
+        "command": "labs/56-distillation/verify_saved.py",
+        "exit_code": 0,
+        "stdout_sha256": "879c909d6e5e667988ea0ee30650dfbccfe42a882601df90199e85d4f859284e"
+      },
+      {
+        "command": "labs/56-distillation/run_lab.py --output my/56",
+        "exit_code": 0,
+        "stdout_sha256": "4b8abd9ef054607325f03d020e559f53e62427d288b1a5d1933384e66136a316"
+      },
+      {
+        "command": "labs/56-distillation/verify_saved.py my/56/report.json",
+        "exit_code": 0,
+        "stdout_sha256": "879c909d6e5e667988ea0ee30650dfbccfe42a882601df90199e85d4f859284e"
+      }
+    ],
+    "57": [
+      {
+        "command": "labs/57-model-merging/checks.py",
+        "exit_code": 0,
+        "stdout_sha256": "f0b0a01f31708c214495093f4b6be8c8f3f44a11788950919eae09bfbc92e7a3"
+      },
+      {
+        "command": "labs/57-model-merging/verify_saved.py",
+        "exit_code": 0,
+        "stdout_sha256": "8f83e193400054d1c17b40a67809de047d8914e335ae1c142421bb77a751b6b7"
+      },
+      {
+        "command": "labs/57-model-merging/run_lab.py select --out my/57/validation",
+        "exit_code": 0,
+        "stdout_sha256": "7e464d25a53a6d6b48a3b8ffb2a7004f98a0431fb480f1ae61e118e34017f5f9"
+      },
+      {
+        "command": "labs/57-model-merging/run_lab.py finalize --selection my/57/validation/selection.json --out my/57/holdout",
+        "exit_code": 0,
+        "stdout_sha256": "d9b92a90164f6050bbc8cdf4f70ba7f2891377ba160fa939282ab469efb83728"
+      },
+      {
+        "command": "labs/57-model-merging/verify_saved.py my/57/holdout",
+        "exit_code": 0,
+        "stdout_sha256": "a2ddf23d43620324df934395bff7d44242ecce5a987ac8889c82437cc2692817"
+      },
+      {
+        "command": "labs/57-model-merging/oracle.py my/57/holdout",
+        "exit_code": 0,
+        "stdout_sha256": "0839046e4a774714419335f03f80e1c06393c5573913c2d79f2264635e584657"
+      }
+    ]
+  },
+  "reports": {
+    "53": {
+      "fresh_sha256": "34d5d0e39d1b059c9cd1b920de3aa6a1a7458d799596263e5c32742ef66cf00f",
+      "reference_sha256": "34d5d0e39d1b059c9cd1b920de3aa6a1a7458d799596263e5c32742ef66cf00f",
+      "differing_fields": []
+    },
+    "54": {
+      "fresh_sha256": "b3574c9d150ceb5dc74f5c63c71e2d847657f6053a3b4912eb51793772732f50",
+      "reference_sha256": "d9bfe78f319382fae9ec5265bd2467e0db96051c0130825bb71992adc392bd9c",
+      "differing_fields": [
+        "evaluation_history",
+        "selection_file_sha256"
+      ]
+    },
+    "55": {
+      "fresh_sha256": "2c2ba19a461c74a5866b947b09f0a00169d7a6ad0bc33f9e8c17c92eef6056db",
+      "reference_sha256": "cc5281bda7c31f56a4987cad1214ac1fded0c7dce92a76c2f880433d1af83b3c",
+      "differing_fields": [
+        "oracle/parameter_differences/per_tensor/blocks.0.attention.out.bias/seconds",
+        "oracle/parameter_differences/per_tensor/blocks.0.attention.out.weight/seconds",
+        "oracle/parameter_differences/per_tensor/blocks.0.attention.qkv.bias/seconds",
+        "oracle/parameter_differences/per_tensor/blocks.0.attention.qkv.weight/seconds",
+        "oracle/parameter_differences/per_tensor/blocks.0.ffn.down.bias/seconds",
+        "oracle/parameter_differences/per_tensor/blocks.0.ffn.down.weight/seconds",
+        "oracle/parameter_differences/per_tensor/blocks.0.ffn.up.bias/seconds",
+        "oracle/parameter_differences/per_tensor/blocks.0.ffn.up.weight/seconds",
+        "oracle/parameter_differences/per_tensor/blocks.0.norm1.bias/seconds",
+        "oracle/parameter_differences/per_tensor/blocks.0.norm1.weight/seconds",
+        "oracle/parameter_differences/per_tensor/blocks.0.norm2.bias/seconds",
+        "oracle/parameter_differences/per_tensor/blocks.0.norm2.weight/seconds",
+        "oracle/parameter_differences/per_tensor/final_norm.bias/seconds",
+        "oracle/parameter_differences/per_tensor/final_norm.weight/seconds",
+        "oracle/parameter_differences/per_tensor/head.weight/seconds",
+        "oracle/parameter_differences/per_tensor/position_embedding.weight/seconds",
+        "oracle/parameter_differences/per_tensor/token_embedding.weight/seconds"
+      ]
+    },
+    "56": {
+      "fresh_sha256": "c924b1f3bc8d6a4bcf52d84a14319c78744f5d40b6f10300f621559f8dfc6cf9",
+      "reference_sha256": "c924b1f3bc8d6a4bcf52d84a14319c78744f5d40b6f10300f621559f8dfc6cf9",
+      "differing_fields": []
+    },
+    "57": {
+      "fresh_sha256": "f50b33841b4b5e35d0d2f63dffd33868d70cb824d3c9051bd642a0216908ba48",
+      "reference_sha256": "86b5ab291cab69b99f356b8cb35ac9d62aa2c90f5a7fed51fb5751f939d73de4",
+      "differing_fields": [
+        "gate_sha256"
+      ]
+    }
+  },
+  "lab54_selected_weights_identical": {
+    "shared_expanded_step0": {
+      "step": 0,
+      "model_tensor_sha256": "f4dbf7d02e778f7a3560fe408677099e1b42c6fe690775ffd2caf57ed02405d7",
+      "file": "shared_expanded_step0.pt",
+      "file_sha256": "f9d75e3ba40120aa71a331b67426b1a27f5683f235d178ebfc842125aef8373c"
+    },
+    "selected_full_sequence": {
+      "step": 100,
+      "model_tensor_sha256": "bf232d564b7d8aab3292df2c1694b07236790b03dcc7df37ae70f35c38e6883f",
+      "file": "selected_full_sequence.pt",
+      "file_sha256": "824c9400eee4a3f10e76661853524e7c439771ceadefbf75beab0edbb1a604a1"
+    },
+    "selected_assistant_only": {
+      "step": 40,
+      "model_tensor_sha256": "92b240989227398fcc928c2b3c03e1a99ba117e504bcf141e7367324acbdffd4",
+      "file": "selected_assistant_only.pt",
+      "file_sha256": "801e09d19948a54e34cadedd0dc73f281124172bc1633e78a3c8bfad0c8fb7fc"
+    }
+  },
+  "lab54_verification": {
+    "new_protocol_target_recomputations": 816,
+    "old_probe_target_recomputations": 4696,
+    "greedy_trajectories_recomputed": 180,
+    "maximum_metric_absolute_difference": 4.547473508864641e-13
+  },
+  "restore_steps": {
+    "full_sequence": [
+      "83",
+      "84",
+      "85",
+      "240"
+    ],
+    "assistant_only": [
+      "83",
+      "84",
+      "85",
+      "240"
+    ]
+  },
+  "checks": [
+    19,
+    13,
+    13,
+    23,
+    25
+  ],
+  "lab57_oracle": {
+    "status": "independent_saved_row_and_metric_audit_passed",
+    "validation_rows": 800,
+    "holdout_rows": 384,
+    "scope": "Named-matrix Fraction forward and 70-digit Decimal sigmoid/CE plus group reductions. Not an independent implementation of all merge algorithms or temporal gate security."
+  }
+}
