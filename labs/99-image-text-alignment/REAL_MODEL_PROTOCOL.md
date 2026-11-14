@@ -1,5 +1,7 @@
 # 把图片和句子送入真实编码器：CPU到多GPU实验协议
 
+CLIP 与 SigLIP 的固定权重已下载校验并在 CPU 上实际完成十二图、六句的编码和两向检索，另保留重复候选、文本长度、模板、几何与池化对照。读者包内的实测数组与检查记录位于 `research/first-edition-review/part16-vision-record/clip` 和同级 `siglip` 目录。下文的早期运行记录按当时的范围保留。
+
 先打开`real-model-inputs/contact-sheet.png`。每行是一种颜色与形状，左列是方形画布里的居中图案，右列把同一图案放到横画布左侧。给模型六句话，例如`a red circle`和`a blue square`，让它为每张图排列候选句。这一步用到已经学好的图像塔、文本塔；Lab99里指定的二维向量只负责解释损失算术，两者的输出不能混用。
 
 本协议先把输入、编码与分数的关系检查清楚，再设计资源与训练实验。代码块按顺序放进同一个脚本，从**项目根目录**运行；下载段单独执行，之后的测量使用本地文件。各组输出写入新目录，不覆盖旧结果。实际作者执行范围另存于`research/reading/multimodal-alignment-transformers-v1.md`。
