@@ -5,7 +5,8 @@ async (page, {
   firstCourse = 'course/16-multimodal/visual-sequences',
   secondCourse = 'course/16-multimodal/visual-evidence-evaluation',
   labCourse = 'course/16-multimodal/image-resolution-and-documents',
-  terms = ['Pixtral 怎样把两张图','读图分数算了什么','座位图实验']
+  terms = ['Pixtral 怎样把两张图','读图分数算了什么','座位图实验'],
+  linkPairs
 } = {}) => {
   const base = 'http://127.0.0.1:4267/llm-from-zero/zh-cn/'
   const errors = [], layouts = [], bookmarks = [], links = [], searches = [], screenshots = []
@@ -69,7 +70,7 @@ async (page, {
   const download=await d
   await download.saveAs(scratch+'/browser.zip')
   check(await download.failure()===null, 'download')
-  for(const [from,to] of [
+  for(const [from,to] of linkPairs ?? [
     [firstCourse,pages[0]],[secondCourse,pages[1]],
     [labCourse,pages[2]],[pages[0],pages[2]],[pages[1],pages[0]],[pages[2],pages[1]]]){
     await page.goto(base+from)
