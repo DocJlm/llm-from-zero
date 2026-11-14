@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
-import catalog from '../data/catalog.json'
+import { data as catalog } from '../data/reader-catalog.data.js'
 const props = defineProps({ kind: { type: String, required: true } })
 const query = ref('')
 const entries = computed(() => catalog.filter(page => page.kind === props.kind))

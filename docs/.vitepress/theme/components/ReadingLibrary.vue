@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
-import catalog from '../data/catalog.json'
+import { data as catalog } from '../data/reader-catalog.data.js'
 import { readReadingBookmark } from '../utils/readingBookmark.js'
 import { getReadingStorage, readFavorites, writeFavorites } from '../utils/readingLibrary.js'
 

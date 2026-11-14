@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import catalog from '../data/catalog.json'
+import { data as catalog } from '../data/reader-catalog.data.js'
 const { frontmatter } = useData()
 const byId = new Map(catalog.map(page => [page.id, page]))
 const pages = computed(() => (frontmatter.value.related || []).map(id => byId.get(id)).filter(Boolean))
