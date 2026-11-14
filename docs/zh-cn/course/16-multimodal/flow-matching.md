@@ -10,6 +10,7 @@ prerequisites:
     title: 把去噪网络换成Transformer
     link: /zh-cn/course/16-multimodal/diffusion-transformer
 related:
+  - paper-voxtral-tts
   - course-video-generation
   - course-image-diffusion
   - course-latent-image-generation
@@ -73,6 +74,8 @@ sources:
 ---
 
 # 从噪声走向数据，速度该怎样学习
+
+在语音合成里，流匹配可以只生成一帧的声学细节。将函数评估次数从 8 加到 16，人声相似度与转写错误率可能朝不同方向变化。[Voxtral TTS 的指标与听评](/zh-cn/papers/voxtral-tts)
 
 ## 1. 给当前数组配上此刻该走的方向
 

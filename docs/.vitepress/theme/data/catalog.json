@@ -14731,6 +14731,81 @@
     "link": "/zh-cn/course/03-math-ml/derivatives-and-gradients"
   },
   {
+    "id": "model-voxtral-tts",
+    "title": "Voxtral TTS 怎样把一句文字读成声音",
+    "description": "沿一帧 80 毫秒的声音追踪语义编号、36 个声学等级和生成顺序，再拆开训练与播放。",
+    "kind": "model",
+    "part": "Mistral 与多模态模型",
+    "family": "Mistral / Voxtral",
+    "versions": [
+      "Voxtral-4B-TTS-2603"
+    ],
+    "order": 307,
+    "code": "labs/171-codec-packing",
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-speech-generation-dialogue",
+        "title": "模型怎样发出声音并参与对话",
+        "link": "/zh-cn/course/16-multimodal/speech-generation-dialogue"
+      }
+    ],
+    "related": [
+      "paper-voxtral-tts",
+      "lab-codec-packing",
+      "model-voxtral",
+      "course-flow-matching"
+    ],
+    "sources": [
+      {
+        "title": "Voxtral TTS 技术报告",
+        "url": "https://arxiv.org/html/2603.25551v1",
+        "version": "v1"
+      },
+      {
+        "title": "2603 发布配置与模型卡",
+        "url": "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603/tree/b81be46c3777f88621676791b512bb01dc1cb970",
+        "version": "固定 b81be46"
+      }
+    ],
+    "slug": "models/voxtral-tts",
+    "link": "/zh-cn/models/voxtral-tts",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/171-codec-packing"
+  },
+  {
+    "id": "paper-voxtral-tts",
+    "title": "带读 Voxtral TTS，68.4% 是谁的选择",
+    "description": "读懂盲听的两种设置、不同语言的分母、偏好训练前后差异，以及首音频延迟的测量条件。",
+    "kind": "paper",
+    "part": "语音合成与评测",
+    "originalTitle": "Voxtral TTS",
+    "originalUrl": "https://arxiv.org/abs/2603.25551v1",
+    "order": 308,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-speech-generation-dialogue",
+        "title": "模型怎样发出声音并参与对话",
+        "link": "/zh-cn/course/16-multimodal/speech-generation-dialogue"
+      }
+    ],
+    "related": [
+      "model-voxtral-tts",
+      "lab-codec-packing",
+      "course-flow-matching",
+      "course-speech-generation-dialogue"
+    ],
+    "sources": [
+      {
+        "title": "Voxtral TTS 研究报告与原表",
+        "url": "https://arxiv.org/html/2603.25551v1",
+        "version": "arXiv v1"
+      }
+    ],
+    "slug": "papers/voxtral-tts",
+    "link": "/zh-cn/papers/voxtral-tts"
+  },
+  {
     "id": "course-chain-rule-computation-graphs",
     "title": "链式法则与计算图：把变化率一步步传回来",
     "description": "从复合函数的手算进入计算图，解释链式相乘、分支相加、手动反向传递与数值梯度校验，不依赖自动求导框架。",
@@ -14767,6 +14842,44 @@
     ],
     "slug": "course/03-math-ml/chain-rule-computation-graphs",
     "link": "/zh-cn/course/03-math-ml/chain-rule-computation-graphs"
+  },
+  {
+    "id": "lab-codec-packing",
+    "title": "声音码本实验，两秒钟能装进多少字节",
+    "description": "改变帧数、编号写法和一个连续声学值，比较浏览器生成的真实字节，并在 CPU 上逐个还原编号。",
+    "kind": "lab",
+    "part": "语音合成与离散表示",
+    "order": 309,
+    "hardware": "CPU，Python 标准库。实际码本核查与单卡至多卡实验设计见说明。",
+    "code": "labs/171-codec-packing",
+    "prerequisites": [
+      {
+        "id": "course-speech-generation-dialogue",
+        "title": "模型怎样发出声音并参与对话",
+        "link": "/zh-cn/course/16-multimodal/speech-generation-dialogue"
+      }
+    ],
+    "related": [
+      "model-voxtral-tts",
+      "paper-voxtral-tts",
+      "course-speech-generation-dialogue",
+      "course-audio-inputs"
+    ],
+    "sources": [
+      {
+        "title": "Voxtral Codec 量化与码率",
+        "url": "https://arxiv.org/html/2603.25551v1#S2.SS1",
+        "version": "表 1 与公式"
+      },
+      {
+        "title": "固定声学量化实现",
+        "url": "https://github.com/vllm-project/vllm-omni/blob/e25c9682a7315d9ecccb9c17266f21f2a0b31f81/vllm_omni/model_executor/models/voxtral_tts/voxtral_tts_audio_tokenizer.py",
+        "version": "固定 e25c968"
+      }
+    ],
+    "slug": "labs/codec-packing",
+    "link": "/zh-cn/labs/codec-packing",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/171-codec-packing"
   },
   {
     "id": "course-linear-regression-gradient-descent",
@@ -22744,6 +22857,8 @@
       }
     ],
     "related": [
+      "model-voxtral-tts",
+      "lab-codec-packing",
       "course-audio-inputs",
       "course-speech-recognition",
       "course-application-client",
@@ -23693,6 +23808,7 @@
       }
     ],
     "related": [
+      "paper-voxtral-tts",
       "course-video-generation",
       "course-image-diffusion",
       "course-latent-image-generation",
