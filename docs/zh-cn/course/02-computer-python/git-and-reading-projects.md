@@ -362,10 +362,10 @@ git switch main
 
 ```shell
 git switch percent-display
-git log --oneline --all --graph
+git log --oneline --all --graph --decorate
 ```
 
-会回到百分比分支，日志中能看到两条分支的位置。`--all` 显示各个引用可达的历史，`--graph` 用文本线条呈现分支关系；本例只是从同一点分出一项改动，不需要先学习复杂合并。
+会回到百分比分支。`--all` 显示各个引用可达的历史，`--graph` 画出提交间的连线，`--decorate` 在提交旁标出分支名。找到标有 `HEAD -> percent-display` 的提交，再往前看一行，标有 `main` 的提交仍保留原来的比例显示。
 
 切换分支会更新工作区中的已跟踪文件。若本地未提交改动会被覆盖，Git 通常会拒绝切换并提示文件名；有些不冲突的修改也可能随切换保留，不能把分支理解成自动隔离所有未提交编辑。初学时先用 `git status` 核对并提交当前要保留的工作，再切换最清楚。[git switch 文档](https://git-scm.com/docs/git-switch)说明了这些条件。
 
