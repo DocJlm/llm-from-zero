@@ -43,6 +43,10 @@ sources:
     version: 固定提交038665d；buffer、actor/critic loss和update顺序
 ---
 
+<script setup>
+import PpoClipLab from '../../../.vitepress/theme/components/PpoClipLab.vue'
+</script>
+
 # PPO究竟截断了什么：旧回答、概率比与裁剪
 
 学习助手刚完成一批题。生成回答要花时间，评分也要花时间。我们已经根据回报和价值估计，算出了每一步的优势：哪些选择比当时的通常水平好，哪些差。
@@ -52,6 +56,8 @@ sources:
 可以尝试，但第二次更新时有一个变化：回答还是旧模型生成的，正在修改的却已经是另一个模型。旧模型经常说的话，新模型未必还经常说。直接把两者当成同一个采样分布，[前面推导的策略梯度](./policy-gradients-from-expectations)解释就接不上了。
 
 PPO 从这件具体的事出发：**保留旧回答的身份，在一批旧数据上做几轮有限的更新，然后重新生成数据。** 本章重点讲其中最常见的 PPO-Clip 目标。名字里的 clip 是“裁剪”，我们要看清它裁剪的是哪一段计算，以及它没有保证什么。
+
+下载[第十一编 CPU 实验包](/labs/reinforcement-experiments/reinforcement-experiments.zip)，解压后从包含 `labs` 的目录运行。Lab61 保存着六个有效样本的概率比、两条补齐记录和逐项裁剪结果。
 
 ## 1. 同一个回答，旧模型给0.2，新模型给0.3
 
@@ -234,6 +240,8 @@ $$
 | 1.5 | 2.4 | −3 |
 
 PPO 的 min 很重要。若只写“裁剪 ratio，再乘优势”，正优势且 ratio=0.5、负优势且 ratio=1.5时都会算错。我们要限制过度改善带来的额外收益，同时保留朝坏方向走的惩罚；只裁剪 ratio 做不到这件事。[原论文 §3、式7与 Figure1](https://arxiv.org/abs/1707.06347v2)
+
+<PpoClipLab />
 
 ## 5. 从一项到一批：先取min，再平均
 

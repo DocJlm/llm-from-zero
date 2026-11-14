@@ -63,6 +63,8 @@ goals:
 
 同一家族的不同尺寸也可能走不同训练路线。读[Granite 的分尺寸训练图](/zh-cn/papers/granite-41-42)，并用[阅览室实验](/zh-cn/labs/reading-room-turns)区分模板里的模式提示与实际生成效果。
 
+下载[第十一编 CPU 实验包](/labs/reinforcement-experiments/reinforcement-experiments.zip)，解压后从包含 `labs` 的目录运行。要先看一轮奖励训练如何留下记录，可从包中 Lab65 的 `results/reference-v1/main` 开始。
+
 ## 1. Base不是一张白纸，Zero也不是从零预训练
 
 先回到后训练的起点。语言模型已经读过大量文本，参数里形成了词语、语法、知识和解决问题方式的统计规律。数学推导、程序、讲解和别人写的反思文字，都可能出现在预训练或中期训练材料中。

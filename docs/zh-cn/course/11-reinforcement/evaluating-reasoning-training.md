@@ -50,6 +50,8 @@ sources:
 
 本章开头以及标为“假设”的小表都是为讲清问题构造的数字，不是训练日志。真实实验另在后面的Lab65记录中讨论。
 
+下载[第十一编 CPU 实验包](/labs/reinforcement-experiments/reinforcement-experiments.zip)，解压后从包含 `labs` 的目录运行。Lab65 的 `results/reference-v1/checks/final-report.json` 同时保留了选模记录和留出题的逐题输出。
+
 ## 1. 先说明希望学习助手改进哪件事
 
 “推理更好了”很难直接检查。可以先缩成一句具体的话：

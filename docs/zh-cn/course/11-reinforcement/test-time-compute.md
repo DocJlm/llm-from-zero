@@ -61,6 +61,8 @@ sources:
 
 先用自习题看清候选与选答，再读组合数和成本推导。想自己换一批候选或展开错误算式，可以打开[Lab64 候选选择实验](/zh-cn/labs/candidate-selection)。同一问题在真实发布物里也能追踪：Mathstral 报告了多种选答方式下的成绩，NuminaMath 公开了怎样从程序反馈得到一张整数票。[Mathstral 数学专题](/zh-cn/models/mathstral) · [NuminaMath 博客带读](/zh-cn/papers/numina-aimo)
 
+下载[第十一编 CPU 实验包](/labs/reinforcement-experiments/reinforcement-experiments.zip)，解压后从包含 `labs` 的目录运行。Lab64 保存了同一批候选按多数票或验证器分数选择的结果，可直接比较。
+
 ## 1. 六份回答，三件不同的事
 
 下面是自习题的六份完整教学输入。编号只表示保存顺序，文字和后面的分数均为人工编写。

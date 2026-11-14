@@ -51,6 +51,8 @@ goals:
 
 本章先跟完这32份回答，再算两组条件明确的资源账。所有小形状、长度和假设时长都是教学输入。它们用于检查乘除法和设计取舍，不能当成某款模型的实测日志。你会知道怎样排除明显放不下的配置，也会知道哪些问题必须等完整运行后才能回答。
 
+下载[第十一编 CPU 实验包](/labs/reinforcement-experiments/reinforcement-experiments.zip)，解压后从包含 `labs` 的目录运行。本节使用假设长度算预算。要对照一次训练实际生成了多少回答，查看 Lab65 的 `results/reference-v1/main/execution.json`。
+
 ## 1. 一轮RL里，模型其实要来回工作
 
 假设这一轮采用可执行答案检查、固定参考模型和组内相对奖励。它可以按下面的顺序进行：
@@ -177,6 +179,19 @@ $$
 mask使补位不参与目标，并不保证算子完全跳过这些格。某些实现仍在矩形上进行计算；去除padding、长度分桶或packing才可能减少相应工作。将多份文本打包到一起，还须维持正确的注意力边界和位置处理，不能为了填满一行，让后一道题看到前一道题的答案。
 
 短一些的padding矩形能省工作，但不能用它修改训练目标的分母。固定上限分母、按真实token平均、先按序列平均，算法含义不同。物理上少算了补位，并不授权把其中一种目标换成另一种。[长度与归一化](/zh-cn/course/11-reinforcement/group-relative-objectives)
+
+可以把表中的题按行录入，用标准库复算两种补齐方式。把第四题最长回答从 20 改成 18，再比较两种矩形缩小了多少格。
+
+```python
+prompts = [12, 16, 8, 20, 10, 14, 18, 6]
+lengths = [[4, 8, 12, 16], [6, 6, 10, 18], [2, 4, 6, 8], [8, 12, 16, 20],
+           [3, 5, 7, 9], [10, 10, 10, 10], [12, 14, 16, 18], [1, 3, 5, 7]]
+responses = [r for group in lengths for r in group]
+inputs = [p + r - 1 for p, group in zip(prompts, lengths, strict=True) for r in group]
+for label, sizes in [("回答动作", responses), ("移位后的完整输入", inputs)]:
+    slots = len(sizes) * max(sizes)
+    print(label, "实际", sum(sizes), "补位", slots - sum(sizes), "总格数", slots)
+```
 
 ### 组大小、并发与筛选是三次决定
 

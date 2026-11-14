@@ -77,6 +77,8 @@ sources:
 
 这一章先写一个很小的数值检查器。它能处理的格式、单位和容差都明明白白。然后再看需要学习的奖励模型：只判断最终结果的ORM，以及判断中间步骤的PRM。
 
+下载[第十一编 CPU 实验包](/labs/reinforcement-experiments/reinforcement-experiments.zip)，解压后从包含 `labs` 的目录运行。Lab63 的 `fixtures.json` 把每道题的单位、容差和预期状态并排保存。
+
 ## 1. “通过检查”先要有一个检查范围
 
 假设题目是：“50厘米是多少米？”
@@ -396,13 +398,18 @@ python labs/63-answer-verifiers/verify_saved.py labs/63-answer-verifiers/outputs
 2. 同一文件的`outcome`：依据状态生成正确性奖励和格式奖励，分别保存，避免总分掩盖原因。
 3. `run_lab.py`：读取固定例子及手写预期，记录实际判定，再用已有结果核对等价表示、单位和容差边界。失败时保存已完成例子与当前例ID。
 
-前面讲过的容差比较，在源码里就是下面几行。运行到这里之前，语法、数字长度、单位、配置都已检查：
+前面讲过的容差比较，可以用 1002 厘米的例子直接复算。下例使用核验器解析后的量；完整核验器还会先检查语法、数字长度、单位与配置：
 
 ```python
+from fractions import Fraction as F
+
+value, factor = F(1002), F(1, 100)  # 厘米折合为米
+gold, atol, rtol = F(10), F(1, 100), F(1, 1000)
 converted = value * factor
 error = abs(converted - gold)
 threshold = atol + rtol * abs(gold)
 status = "correct" if error <= threshold else "incorrect"
+print(converted, error, threshold, status)  # 501/50 1/50 1/50 correct
 ```
 
 `value`、`factor`、`gold`、`atol`和`rtol`都是`Fraction`；分别对应解析值、换算系数、参考值、绝对容差和相对容差。这段代码不负责读取任意表达式，也不应被单独贴到一个没有输入检查的服务里。

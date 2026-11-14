@@ -60,6 +60,8 @@ sources:
 
 这个结果没有妨碍我们完成实验。它正好让我们练习区分：程序有没有更新、分数有没有可信地推动更新、新题有没有变好，分别需要什么证据。
 
+下载[第十一编 CPU 实验包](/labs/reinforcement-experiments/reinforcement-experiments.zip)，解压后从包含 `labs` 的目录运行。Lab65 附有 27,392 参数模型的检查点和当时已经采出的回答，后面可以从第 9 次奖励更新接着算。
+
 ## 1. 先把题目、答案和知识组写清楚
 
 短算式任务有两种示范：
@@ -287,9 +289,38 @@ $$
 
 完整词表只消除了这个前缀下求和的采样误差。前缀本身仍来自已经保存的旧回答，更新时也固定着；我们没有枚举当前模型的所有回答。因此它不是当前策略完整序列分布KL的精确计算或完整分布梯度。这和[参考KL的范围](/zh-cn/course/11-reinforcement/controlling-policy-changes)一致。
 
-`train.py` 的 `update` 做的主要操作可以缩成下面几行。这里是已有训练步骤的结构摘录，变量由 `sample_batch` 和 `pack_responses` 提供，不是另开一次实验：
+第 9 次奖励更新后，模型已经对这一批回答学过一遍。下面从包的根目录运行，取出当时的权重、原回答以及采样时记下的概率，算出同一批回答第二遍的损失。脚本只做前向和算术，已有的第 10 次更新记录可供核对。
 
 ```python
+import json
+import math
+import sys
+from pathlib import Path
+import torch
+
+folder = Path("labs/65-small-reward-training").resolve()
+sys.path.insert(0, str(folder))
+import task
+import train
+
+saved = folder / "results/reference-v1/main"
+state = train.load_pt(saved / "step-9.pt")
+train.decoder.configure_cpu(state["config"]["seeds"]["initialization"])
+actor = train.decoder.TinyDecoder(train.decoder.Config(**state["model_config"]))
+reference = train.decoder.TinyDecoder(train.decoder.Config(**state["model_config"]))
+actor.load_state_dict(state["model"])
+reference.load_state_dict(state["reference"])
+_, rows = task.load_inputs()
+training = [row for row in rows if row["split"] == "train" and row["task"] == "equation"]
+batch = state["pending"]
+repeated = [training[i] for i in batch["indices"] for _ in range(4)]
+packed = task.pack_responses(repeated, batch["tokens"])
+with torch.no_grad():
+    current, chosen = task.response_distributions(actor(packed["inputs"]), packed)
+    ref, _ = task.response_distributions(reference(packed["inputs"]), packed)
+old, mask = batch["old_logprobs"], packed["mask"]
+adv = batch["advantages"].unsqueeze(1)
+
 # current/ref: [16, 3, 22]，各位置完整词表的 log probability
 # chosen/old/mask: [16, 3]；adv: [16, 1]
 ratio = (chosen - old).exp()
@@ -300,6 +331,11 @@ kl = (current.exp() * (current - ref)).sum(-1)
 policy_loss = -(surrogate * mask).sum() / 48
 kl_loss = 0.02 * (kl * mask).sum() / 48
 loss = policy_loss + kl_loss
+record = json.loads((saved / "report.json").read_text(encoding="utf-8"))["history"][9]
+assert record["update"] == 10 and int(mask.sum()) == record["valid_actions"]
+for value, key in [(policy_loss, "policy_loss"), (kl_loss, "weighted_reference_kl"), (loss, "loss")]:
+    assert math.isclose(value.item(), record[key], abs_tol=1e-12, rel_tol=1e-12)
+    print(key, value.item())
 ```
 
 `ref` 在 `torch.no_grad()` 中前向得到；old和adv来自保存数组，没有梯度。mask只排除槽位补齐，不排除真实采到的非法符号。
