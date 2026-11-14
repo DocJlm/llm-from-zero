@@ -19,11 +19,15 @@ sources:
     version: 成对输入、相关分及 sigmoid 选项
 ---
 
+<script setup>
+import NoticeInspector from '../../.vitepress/theme/components/NoticeReranking.vue'
+</script>
+
 # 失物公告重排实验，领取地点被截掉了吗
 
 有人问“红色手套在哪里领取？”失物公告 B 写了领取地点，D 提到的是编织课的样品。两条都被检索到了。先用默认的 48 词元上限，检查公告 B，找找“东门值班室”这几个字。原公告有这句话，送进模型的那一栏还有吗？
 
-<NoticeReranking />
+<NoticeInspector />
 
 ## 四份原件怎么会得到同一个分数
 
