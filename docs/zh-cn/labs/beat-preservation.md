@@ -152,7 +152,7 @@ $$
 
 ## 6. 从完整包开始运行
 
-先[下载完整CPU练习包](/labs/153-beat-preservation/beat-preservation-workflow-v1.zip)，解压后进入153-beat-preservation目录。包有9593个源码、原创数据和证据文件，不附带依赖、检查点权重或可重复重建的运行视图。也可单独查看[README](/labs/153-beat-preservation/README.md.txt)、[训练设计](/labs/153-beat-preservation/training-design.md.txt)、[依赖版本](/labs/153-beat-preservation/requirements.txt)和[SHA256清单](/labs/153-beat-preservation/SHA256SUMS.txt)。
+先[下载完整CPU练习包](/labs/153-beat-preservation/beat-preservation-workflow-v2.zip)，解压后进入153-beat-preservation目录。包内共有 9594 个文件，包含源码、原创数据、运行证据与来源说明，不附带依赖、检查点权重或可重复重建的运行视图。也可单独查看[README](/labs/153-beat-preservation/README.md.txt)、[训练设计](/labs/153-beat-preservation/training-design.md.txt)、[依赖版本](/labs/153-beat-preservation/requirements.txt)和[SHA256清单](/labs/153-beat-preservation/SHA256SUMS-v2.txt)。
 
 准备Python、PyTorch、NumPy和Pillow。当前精确复验使用Python 3.13.7、PyTorch 2.9.1+cpu、NumPy 2.3.5和Pillow 12.3.0；这些是软件版本，不是完整GPU实验的资源需求。先检查命令所指向的环境：
 

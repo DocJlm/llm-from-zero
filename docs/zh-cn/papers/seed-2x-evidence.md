@@ -141,7 +141,7 @@ ClawEval采用另一层结构：同一任务执行三次，按复合分数是否
 
 ## 7. 亲手留下可复查的计分记录
 
-下载[交付分数伴随包](/labs/seed-delivery/seed-delivery-companion-v1.zip)，解压后运行：
+下载[交付分数伴随包](/labs/seed-delivery/seed-delivery-companion-v2.zip)，解压后运行：
 
 ```sh
 python -B run.py --out my-result/report.json

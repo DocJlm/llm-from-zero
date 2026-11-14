@@ -108,7 +108,7 @@ python -B labs/158-two-counter/test_counter.py
 python -B labs/158-two-counter/neural_train_cli.py --config labs/158-two-counter/configs/diagnostic-sft.json --data labs/158-two-counter/data-v1 --out labs/158-two-counter/neural-runs/new-diagnostic --until 12
 ```
 
-只想独立核答案，可取[评分包](/labs/158-two-counter/two-counter-score-v2.zip)；要读输入并运行小模型，可取[神经推理包](/labs/158-two-counter/two-counter-neural-v1.zip)；要保留进度与搬移，可取[恢复队列包](/labs/158-two-counter/two-counter-queue-v1.zip)。后三包分别有6、12、14个成员；神经/队列包不含训练数据、真值、训练器或脚本oracle。
+只想独立核答案，可取[评分包](/labs/158-two-counter/two-counter-score-v3.zip)；要读输入并运行小模型，可取[神经推理包](/labs/158-two-counter/two-counter-neural-v2.zip)；要保留进度与搬移，可取[恢复队列包](/labs/158-two-counter/two-counter-queue-v2.zip)。后三包分别有7、13、15 个成员；神经/队列包不含训练数据、真值、训练器或脚本oracle。
 
 源码包中的`research/two-counter-run-v1/queue-requests.jsonl`是六请求示例，按包内`RUN_GUIDE.md`复制后可检查7事务分段恢复。续跑要求身份一致；新实验使用新输出目录，不能靠覆盖旧产物“重试”。逐条件与分层结果可读[诊断报告](/labs/158-two-counter/diagnostic-report.json)，小型页面数据可读[观察记录](/labs/158-two-counter/observations.json)。
 

@@ -114,7 +114,7 @@ guess有40题真值碰巧正确，却只有10题初始信息足以支持PASS。�
 
 ## 6. 下载后怎样独立复查
 
-下载[实验源码和数据包](/labs/159-belief-query/belief-query-reference-v1.zip)，解压后在其根目录执行。全部参照只需Python标准库，输出目录要用尚不存在的新名字：
+下载[实验源码和数据包](/labs/159-belief-query/belief-query-reference-v2.zip)，解压后在其根目录执行。全部参照只需Python标准库，输出目录要用尚不存在的新名字：
 
 ```powershell
 python -B verify_package.py

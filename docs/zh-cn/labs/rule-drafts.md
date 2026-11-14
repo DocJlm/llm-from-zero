@@ -83,7 +83,7 @@
 
 <RuleRevisionLab />
 
-[下载完整Lab148实验包](/labs/148-rule-drafts/rule-drafts-v1.zip)，解压到新建目录并进入该目录。包内有原创源码、数据、实际输出、来源说明与逐文件SHA；不含依赖或二进制模型检查点。也可先看[说明](/labs/148-rule-drafts/README.md.txt)、[文件清单](/labs/148-rule-drafts/PACKAGE-MANIFEST.json)和[SHA256](/labs/148-rule-drafts/SHA256SUMS.txt)。
+[下载完整Lab148实验包](/labs/148-rule-drafts/rule-drafts-v2.zip)，解压到新建目录并进入该目录。包内有原创源码、数据、实际输出、来源说明与逐文件SHA；不含依赖或二进制模型检查点。也可先看[说明](/labs/148-rule-drafts/README.md.txt)、[文件清单](/labs/148-rule-drafts/PACKAGE-MANIFEST-v2.json)和[SHA256](/labs/148-rule-drafts/SHA256SUMS-v2.txt)。
 
 ```bash
 python build-data.py --out my-data
