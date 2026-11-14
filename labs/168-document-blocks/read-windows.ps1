@@ -43,7 +43,11 @@ $pages = foreach ($index in 0,1) {
                 })
                 [ordered]@{text=$line.Text; words=$words}
             })
-            [ordered]@{index=$index; image_sha256=(Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash.ToLowerInvariant(); lines=$lines}
+            $hash = [Security.Cryptography.SHA256]::Create()
+            try {
+                $digest = [BitConverter]::ToString($hash.ComputeHash([IO.File]::ReadAllBytes($source))).Replace('-', '').ToLowerInvariant()
+            } finally { $hash.Dispose() }
+            [ordered]@{index=$index; image_sha256=$digest; lines=$lines}
         } finally { $bitmap.Dispose() }
     } finally { $stream.Dispose() }
 }

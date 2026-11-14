@@ -23,12 +23,16 @@ def main():
     subprocess.run(['node',str(HERE/'check-search-index.mjs')],cwd=ROOT,check=True)
     build,tests,web,ui,reader = [read(n) for n in ('build','tests','browser','controls','reader')]
     build_log = (SCRATCH/'build.log').read_bytes()
-    assert build['exit']==tests['exit']==0 and b'434 articles, 7 navigation pages' in build_log
+    catalog = json.loads((ROOT/'docs/.vitepress/theme/data/catalog.json').read_bytes())
+    articles = sum(r['kind'] != 'navigation' for r in catalog)
+    navigation = len(catalog) - articles
+    assert build['exit']==tests['exit']==0 and f'{articles} articles, {navigation} navigation pages'.encode() in build_log
     assert b'--max-old-space-size=11264' in build_log
     config = (ROOT/'docs/.vitepress/config.mjs').read_bytes()
     assert b'buildConcurrency: 8' in config
-    assert sha256(build_log).hexdigest()==build['sha256'] and '# pass 506' in tests['tail']
-    assert read('production-search')['indexedArticles']==434
+    passed = int(next(line.removeprefix('# pass ') for line in tests['tail'] if line.startswith('# pass ')))
+    assert sha256(build_log).hexdigest()==build['sha256'] and passed >= 507 and '# fail 0' in tests['tail']
+    assert read('production-search')['indexedArticles']==articles
     assert not web['errors'] and len(web['layouts'])==28 and len(web['searches'])==len(web['bookmarks'])==3
     assert len(web['links'])==8 and len(ui['cases'])==10
     widths=[a for layout in web['layouts'] for a in layout['optionWidths']]
@@ -62,12 +66,12 @@ def main():
         shutil.copyfile(SCRATCH/name,visual/name)
     out={'scope':'Three pages in a local production build. No online release or model inference.',
          'frontend_commit':FRONT,'build_config_sha256':sha256(config).hexdigest(),'node_old_space_MiB':11264,'build_concurrency':8,
-         'articles':434,'navigation_pages':7,'tests_passed':506,'layouts':28,'select_width_checks':len(widths),
+         'articles':articles,'navigation_pages':navigation,'tests_passed':passed,'layouts':28,'select_width_checks':len(widths),
          'proof_mode_pairs':len(ui['cases']),'source_and_log_comparisons':30,
          'bookmarks':len(web['bookmarks']),'searches':len(web['searches']),'links_clicked':len(web['links']),'exercises_opened':9,
          'download_bytes':len(raw),'download_sha256':reader['zip_sha256'],'package_members':reader['members'],
          'browser_errors':web['errors'],'browser_warnings':web['warnings'],'large_chunk_warning':b'larger than 500 kB' in build_log,
-         'searchable_articles':434,'memory_plugin_sha256':sha256((ROOT/'docs/.vitepress/book-build-memory.mjs').read_bytes()).hexdigest(),
+         'searchable_articles':articles,'memory_plugin_sha256':sha256((ROOT/'docs/.vitepress/book-build-memory.mjs').read_bytes()).hexdigest(),
          'source_hashes':source_hashes,'html_hashes':{s:sha256((DIST/('zh-cn/'+s+'.html')).read_bytes()).hexdigest() for s in SLUGS},
          'screenshots':{n:sha256((visual/n).read_bytes()).hexdigest() for n in names}}
     (HERE/'acceptance.json').write_bytes((json.dumps(out,indent=2)+'\n').encode())
