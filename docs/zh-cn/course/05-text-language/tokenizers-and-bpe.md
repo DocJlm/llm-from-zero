@@ -10,6 +10,8 @@ prerequisites:
     title: 一段文字到底有多长：码点、UTF-8 与字素簇
     link: ./unicode-and-utf8
 related:
+  - lab-code-hole
+  - model-bigcode
   - course-data-splits-generalization
   - course-python-functions-dictionaries
 goals:
@@ -269,6 +271,8 @@ python -X utf8 labs/20-text-tokenization/text_tokenization.py --output labs/runs
 这是面向小语料、便于看清过程的实现：每轮重新扫描，保存完整历史。大规模分词器训练需要更高效的统计与数据结构，不能直接把几行教学循环套到万亿 token 语料上。CPU 完全足以完成本实验。
 
 ## 练习
+
+在代码编辑器的填空任务中，可以把同一个边界写成带连字符或带下划线的文本。两款分词器都能还原可见字符，只有各自词表里的原生拼写才会占用一个特殊编号。实验保留每个词元的字符跨度，能看到空白和标点怎样被合并。[查看 BigCode 两代模板](/zh-cn/models/bigcode) · [动手切换拼写](/zh-cn/labs/code-hole)
 
 ### 1. 复算两轮变化
 

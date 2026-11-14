@@ -16955,6 +16955,127 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/187-answer-order"
   },
   {
+    "id": "model-bigcode",
+    "title": "BigCode 家族，光标右边的代码怎样参与补全",
+    "description": "从 SantaCoder、StarCoderBase 到 StarCoder2，跟着同一处代码空缺比较三代输入格式、注意力和训练语料。",
+    "kind": "model",
+    "part": "代码与评测",
+    "family": "BigCode",
+    "versions": [
+      "SantaCoder",
+      "StarCoderBase",
+      "StarCoder2-3B",
+      "StarCoder2-7B",
+      "StarCoder2-15B"
+    ],
+    "order": 353,
+    "sourceChecked": "2026-11-15T00:00:00.000Z",
+    "code": "labs/188-code-hole",
+    "prerequisites": [
+      {
+        "id": "course-tokenizers-bpe",
+        "title": "怎样把文字变成编号：自己做一个 BPE 分词器",
+        "link": "/zh-cn/course/05-text-language/tokenizers-and-bpe"
+      }
+    ],
+    "related": [
+      "paper-starcoder2",
+      "lab-code-hole",
+      "course-scoring-text-and-code"
+    ],
+    "sources": [
+      {
+        "title": "SantaCoder",
+        "url": "https://huggingface.co/bigcode/santacoder/blob/bb3be599767d93ce716293e9193c027e855a9524/README.md",
+        "version": "1.1B 模型卡与填空标记"
+      },
+      {
+        "title": "StarCoderBase",
+        "url": "https://huggingface.co/bigcode/starcoderbase/blob/88ec5781ad071a9d9e925cd28f327dea22eb5188/README.md",
+        "version": "15.5B 模型卡"
+      },
+      {
+        "title": "StarCoder2-3B",
+        "url": "https://huggingface.co/bigcode/starcoder2-3b/blob/733247c55e3f73af49ce8e9c7949bf14af205928/config.json",
+        "version": "3B 配置与词表"
+      }
+    ],
+    "slug": "models/bigcode",
+    "link": "/zh-cn/models/bigcode",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/188-code-hole"
+  },
+  {
+    "id": "paper-starcoder2",
+    "title": "带读 StarCoder2，补对一行代码怎样计分",
+    "description": "从代码仓库的两次抽样，到表 16 的单行完全匹配，复算三个语言列的差值，再区别仓库级补全的评测条件。",
+    "kind": "paper",
+    "part": "代码与评测",
+    "originalTitle": "StarCoder 2 and The Stack v2: The Next Generation",
+    "originalUrl": "https://arxiv.org/abs/2402.19173v1",
+    "order": 354,
+    "sourceChecked": "2026-11-15T00:00:00.000Z",
+    "code": "labs/188-code-hole",
+    "prerequisites": [
+      {
+        "id": "course-scoring-text-and-code",
+        "title": "答案怎样从文本变成分数",
+        "link": "/zh-cn/course/14-evaluation-reliability/scoring-text-and-code"
+      }
+    ],
+    "related": [
+      "model-bigcode",
+      "lab-code-hole"
+    ],
+    "sources": [
+      {
+        "title": "StarCoder 2 and The Stack v2",
+        "url": "https://arxiv.org/pdf/2402.19173v1",
+        "version": "v1，第 16 页 §5.1、第 30 页 §7.5、第 31 页表 16 与 §7.6.1"
+      }
+    ],
+    "slug": "papers/starcoder2",
+    "link": "/zh-cn/papers/starcoder2",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/188-code-hole"
+  },
+  {
+    "id": "lab-code-hole",
+    "title": "代码填空实验，光标后面的变量叫什么",
+    "description": "交换两种返回要求、两款分词器与两套填空标记，再比较手写补全和 StarCoder2 量化模型实际生成的一行。",
+    "kind": "lab",
+    "part": "代码与评测",
+    "hardware": "浏览器或 Python 3.10+ 标准库重放，量化模型生成记录来自 CPU",
+    "order": 355,
+    "sourceChecked": "2026-11-15T00:00:00.000Z",
+    "code": "labs/188-code-hole",
+    "prerequisites": [
+      {
+        "id": "course-tokenizers-bpe",
+        "title": "怎样把文字变成编号：自己做一个 BPE 分词器",
+        "link": "/zh-cn/course/05-text-language/tokenizers-and-bpe"
+      }
+    ],
+    "related": [
+      "model-bigcode",
+      "paper-starcoder2",
+      "course-scoring-text-and-code"
+    ],
+    "sources": [
+      {
+        "title": "StarCoder2-3B 固定分词器",
+        "url": "https://huggingface.co/bigcode/starcoder2-3b/blob/733247c55e3f73af49ce8e9c7949bf14af205928/tokenizer.json",
+        "version": "原始输入编号"
+      },
+      {
+        "title": "Second State 的 StarCoder2-3B 量化包",
+        "url": "https://huggingface.co/second-state/StarCoder2-3B-GGUF/blob/7fca3e2da2ce31df411461e2cb9cae2d2b492f35/README.md",
+        "version": "Q4_K_M 生成权重"
+      }
+    ],
+    "slug": "labs/code-hole",
+    "link": "/zh-cn/labs/code-hole",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/188-code-hole"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",
@@ -17607,6 +17728,8 @@
       }
     ],
     "related": [
+      "lab-code-hole",
+      "model-bigcode",
       "course-data-splits-generalization",
       "course-python-functions-dictionaries"
     ],
@@ -22500,6 +22623,9 @@
       }
     ],
     "related": [
+      "paper-starcoder2",
+      "lab-code-hole",
+      "model-bigcode",
       "course-evaluation-contamination",
       "course-unicode-utf8",
       "course-answer-verifiers",

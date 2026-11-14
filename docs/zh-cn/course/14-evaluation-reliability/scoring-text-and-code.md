@@ -13,6 +13,9 @@ prerequisites:
     title: 两个loss，先问是不是同一道题
     link: /zh-cn/course/14-evaluation-reliability/interpreting-perplexity
 related:
+  - paper-starcoder2
+  - lab-code-hole
+  - model-bigcode
   - course-evaluation-contamination
   - course-unicode-utf8
   - course-answer-verifiers
@@ -615,6 +618,8 @@ C04的保存结果把问题分开了：
 Lab83也没有模拟语法错误、超时或基础设施故障。固定函数若意外抛出异常，程序会中止，而不是编造一份`failed_contract`报告。比较模型之前，先知道自己的工具到底会保存哪些状态，哪些失败还需要另记证据。
 
 ## 7．代码pass@k里的“正确候选”从哪里来
+
+代码填空还有一种容易混淆的计数办法。StarCoder2 报告让模型根据左右两段补回一行，每题采样 20 次，比较生成文本与参考行。另一份原创库存题里，量化模型填入 `count = 0`，三个用例只通过一个。一次文字完全匹配、一个用例通过、一个候选通过全部用例，都可以计数，但分母各不相同。[核算论文表 16](/zh-cn/papers/starcoder2) · [逐例看生成结果](/zh-cn/labs/code-hole) · [BigCode 家族与填空格式](/zh-cn/models/bigcode)
 
 ### 7.1 先有逐候选标签，再有候选覆盖
 
