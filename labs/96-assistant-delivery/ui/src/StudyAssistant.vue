@@ -241,17 +241,17 @@ onBeforeUnmount(() => { disposed = true; clearTimeout(pollTimer); capability.val
 
     <div v-if="connected" class="workspace-layout">
       <aside class="sidebar" aria-label="任务与笔记">
-        <div class="sidebar-tabs"><button :aria-pressed="sidebarTab === 'tasks'" @click="sidebarTab = 'tasks'">学习任务</button><button :aria-pressed="sidebarTab === 'notes'" @click="sidebarTab = 'notes'; action(() => loadNotes())">笔记</button></div>
+        <div class="sidebar-tabs"><button :disabled="busy" :aria-pressed="sidebarTab === 'tasks'" @click="sidebarTab = 'tasks'">学习任务</button><button :disabled="busy" :aria-pressed="sidebarTab === 'notes'" @click="sidebarTab = 'notes'; action(() => loadNotes())">笔记</button></div>
         <template v-if="sidebarTab === 'tasks'">
           <form class="new-task" @submit.prevent="createTask"><label for="task-title">新任务名称</label><div class="inline-form"><input id="task-title" v-model="taskTitle" maxlength="160" placeholder="例如：读懂模型输入" required/><button :disabled="busy || !taskTitle.trim()" aria-label="创建任务">＋</button></div></form>
           <p v-if="!tasks.length" class="muted">先建一个任务，问题和笔记会留在这里。</p>
-          <ul class="nav-list"><li v-for="task in tasks" :key="task.task_id"><button :class="{ selected: task.task_id === taskId }" @click="action(() => chooseTask(task))"><span class="nav-symbol">⌑</span><span>{{ task.title }}</span></button></li></ul>
-          <button v-if="taskCursor" class="text-button" @click="action(() => loadTasks(true))">更多任务</button>
+          <ul class="nav-list"><li v-for="task in tasks" :key="task.task_id"><button :disabled="busy" :class="{ selected: task.task_id === taskId }" @click="action(() => chooseTask(task))"><span class="nav-symbol">⌑</span><span>{{ task.title }}</span></button></li></ul>
+          <button :disabled="busy" v-if="taskCursor" class="text-button" @click="action(() => loadTasks(true))">更多任务</button>
         </template>
         <template v-else>
           <p v-if="!notes.length" class="muted">保存后的笔记会出现在这里。</p>
-          <ul class="nav-list"><li v-for="note in notes" :key="note.note_id"><button @click="readNote(note.note_id)"><span class="nav-symbol">▤</span><span>{{ note.title || '当前内容已隐藏' }}<small>版本 {{ note.revision }} · {{ displayOrigin(note.origin) }}</small></span></button></li></ul>
-          <button v-if="noteCursor" class="text-button" @click="action(() => loadNotes(true))">更多笔记</button>
+          <ul class="nav-list"><li v-for="note in notes" :key="note.note_id"><button :disabled="busy" @click="readNote(note.note_id)"><span class="nav-symbol">▤</span><span>{{ note.title || '当前内容已隐藏' }}<small>版本 {{ note.revision }} · {{ displayOrigin(note.origin) }}</small></span></button></li></ul>
+          <button :disabled="busy" v-if="noteCursor" class="text-button" @click="action(() => loadNotes(true))">更多笔记</button>
         </template>
         <div class="sidebar-bottom"><span>{{ status?.queued_count || 0 }} 个问题排队</span><button class="text-button" @click="disconnect()">断开页面连接</button></div>
       </aside>
@@ -280,7 +280,7 @@ onBeforeUnmount(() => { disposed = true; clearTimeout(pollTimer); capability.val
             <p v-if="!status?.capabilities.generate_configured" class="muted">当前可直接摘录原文；在终端配置本地模型后可启用生成。</p>
           </form>
           <div v-if="pendingAsk" class="notice">这次请求的接收结果尚未确认。<button class="text-button" @click="ask(true)">用原请求 ID 重取结果</button><code>{{ pendingAsk.request_id }}</code></div>
-          <details class="history"><summary>本任务的历史 <span>{{ history.length }} 条已加载</span></summary><ul><li v-for="item in history" :key="item.attempt_id"><button :class="{ selected: selectedAttempt === item.attempt_id }" @click="action(() => chooseAttempt(item.attempt_id))"><span>{{ statusLabels[item.status] }} · {{ displayOrigin(item.mode) }}</span><small>{{ new Date(item.accepted_at_us / 1000).toLocaleString('zh-CN') }}</small></button></li></ul><button v-if="historyCursor" class="text-button" @click="action(() => loadHistory(true))">更多历史</button></details>
+          <details class="history"><summary>本任务的历史 <span>{{ history.length }} 条已加载</span></summary><ul><li v-for="item in history" :key="item.attempt_id"><button :disabled="busy" :class="{ selected: selectedAttempt === item.attempt_id }" @click="action(() => chooseAttempt(item.attempt_id))"><span>{{ statusLabels[item.status] }} · {{ displayOrigin(item.mode) }}</span><small>{{ new Date(item.accepted_at_us / 1000).toLocaleString('zh-CN') }}</small></button></li></ul><button :disabled="busy" v-if="historyCursor" class="text-button" @click="action(() => loadHistory(true))">更多历史</button></details>
           <AttemptPanel v-if="view" :view="view" @cancel="cancel" @recompute="recompute" @raw="showRaw" />
           <section v-if="saveable" class="save-section">
             <form @submit.prevent="saveNote"><div class="section-label"><h2>{{ targetNote ? '更新笔记' : '把这份结果存成笔记' }}</h2><span>单独写入，凭回执确认</span></div>
@@ -289,7 +289,7 @@ onBeforeUnmount(() => { disposed = true; clearTimeout(pollTimer); capability.val
               <button class="primary" :disabled="busy || !noteTitle.trim() || !!savedReceipt">{{ savedReceipt ? '已有保存回执' : saveIntent ? '用原操作再次确认保存' : '保存笔记' }}</button>
               <button v-if="saveIntent && !savedReceipt" type="button" class="secondary" @click="queryReceipt">查询原操作回执</button>
               <div v-if="saveIntent" class="operation-note">操作 ID：<code>{{ saveIntent.operation_id }}</code><p v-if="!savedReceipt">若连接中断，先查询这个 ID，不要换新 ID 自动重写。</p></div>
-              <div v-if="savedReceipt" class="receipt" role="status"><strong>已提交 · 修订 {{ savedReceipt.result_revision }}</strong><code>{{ savedReceipt.target_id }}</code><button type="button" class="text-button" @click="readNote(savedReceipt.target_id)">打开已保存笔记 →</button></div>
+              <div v-if="savedReceipt" class="receipt" role="status"><strong>已提交 · 修订 {{ savedReceipt.result_revision }}</strong><code>{{ savedReceipt.target_id }}</code><button :disabled="busy" type="button" class="text-button" @click="readNote(savedReceipt.target_id)">打开已保存笔记 →</button></div>
             </form>
           </section>
           <details v-if="needsReview" class="review-section"><summary>人工审核语义支持 <span>{{ reviewLabels[view.review?.overall || 'unreviewed'] }}</span></summary>

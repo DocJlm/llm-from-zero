@@ -48,7 +48,7 @@ def files():
     for name in ['agent-control-loop','task-state-and-memory']:
         paths.append(ROOT/'docs/zh-cn/course/15-applications'/(name+'.md'))
     result={p.relative_to(ROOT).as_posix():p.read_bytes() for p in paths}
-    release=ROOT/'labs/96-assistant-delivery/results/release-build-v7'
+    release=ROOT/'labs/96-assistant-delivery/results/release-build-v8'
     for ext in ['*.whl','*.tar.gz']:
         p,=release.glob(ext)
         result['dist/'+p.name]=p.read_bytes()
