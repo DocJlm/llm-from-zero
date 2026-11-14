@@ -48,6 +48,8 @@ sources:
 
 已经认清[一条请求的KV内容和位置](./kv-cache)，现在继续检查这些状态怎样进入物理块。多条请求何时接纳与退出，接着见[请求调度](./serving-schedule)。
 
+下载[第十三编推理实验包](/labs/inference-experiments/inference-experiments.zip)，从解压后包含 `labs` 的目录运行。要把物理块里的数字与模型实际留下的 K/V 对上，打开包中的 Lab43 缓存报告。
+
 ## 1．先数已经处理的位置，别数屏幕上出现了几个token
 
 把提示记为三个token：

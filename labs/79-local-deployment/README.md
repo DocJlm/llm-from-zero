@@ -40,4 +40,4 @@ python labs/79-local-deployment/verify_artifact.py "path/to/Qwen3-0.6B-Q8_0.gguf
 python -m unittest discover -s labs/79-local-deployment -p "test_verify_artifact.py" -v
 ```
 
-实际完成一轮标准库测试，5 个测试全部通过，包括 `main` 入口对缺失文件和短文件返回非零。所有待验字节都来自上述临时文本，没有读真实 GGUF，也没有测试模型加载或推理。函数的正确值分支已由短文本检验；固定清单的真实大文件校验仍由取得文件的读者执行。
+实际完成一轮标准库测试，5 个测试全部通过，包括 `main` 入口对缺失文件和短文件返回非零。所有待验字节都来自上述临时文本，没有读真实 GGUF，也没有测试模型加载或推理。函数的正确值分支已由短文本检验；此后第十三编审校另用固定清单核对了完整的 639,446,688 字节，并以 llama.cpp v0.4.1 在 CPU 上完成单轮请求。逐项记录见[第 1309 节的真实运行](https://github.com/DocJlm/llm-from-zero/blob/main/research/first-edition-review/part13-model-run.json)。

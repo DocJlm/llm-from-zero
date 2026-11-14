@@ -68,6 +68,8 @@ sources:
 
 把 K/V 写成字节以后，还能同定长状态比较。试着找到[两种 Micro 历史载荷的交点](/zh-cn/labs/hybrid-history)，再对照[IBM 发布图的整机内存条件](/zh-cn/papers/granite-4)。
 
+下载[第十三编推理实验包](/labs/inference-experiments/inference-experiments.zip)，从解压后包含 `labs` 的目录运行。包中保留了 Lab43 的原报告，可直接执行下文的 Python，检查 K/V 形状、位置编号和字节数。
+
 ## 1．一层留下两份数组，整模型每层都要有
 
 在[查询头与键值头](/zh-cn/course/09-modern-architectures/shared-key-values)一章中，我们已经把隐藏向量投影成Q、K、V。对第 $\ell$ 层、位置 $t$，可以简写成
