@@ -365,6 +365,8 @@ $$
 
 ## 复查本章的实际计算
 
+解压[第九编 CPU 实验包](/labs/architecture-experiments/architecture-experiments.zip)，在包含 `labs` 的目录运行。
+
 ```bash
 python -X utf8 labs/49-moe-mtp/check_examples.py
 python -X utf8 labs/49-moe-mtp/run.py

@@ -481,7 +481,7 @@ $$
 
 ELU在零点的一阶导数连续，但两侧二阶导数不同。本例原始输入恰有零，固定差分步长 $10^{-6}$ 下误差较大；这组使用单独记录的容差，不把全部检查都放宽。原始输入、输出和检查结果在Lab50中保留。
 
-从项目根目录运行：
+从[第九编 CPU 实验包](/labs/architecture-experiments/architecture-experiments.zip)解压后包含 `labs` 的目录运行：
 
 ```bash
 python -X utf8 labs/50-linear-state/linear_state.py

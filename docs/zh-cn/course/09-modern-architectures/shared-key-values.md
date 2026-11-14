@@ -263,7 +263,7 @@ MQA 原论文的质量对照则通过加宽 FFN 补偿减少的注意力参数�
 
 Lab43 用固定种子生成输入和投影；七个位置的标签是 `<bos>、我、学习、注意力、记录、完成、<eos>`。这些标签帮助观察位置，随机向量没有经过语言模型训练。实验同时包含下一章的旋转位置；头共享的两条路径使用完全相同的位置设置。
 
-在仓库根目录运行：
+在[第九编 CPU 实验包](/labs/architecture-experiments/architecture-experiments.zip)解压后包含 `labs` 的目录运行：
 
 ```bash
 python -X utf8 labs/43-attention-positions/attention_positions.py

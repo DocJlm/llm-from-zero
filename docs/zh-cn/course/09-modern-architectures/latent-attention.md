@@ -276,7 +276,7 @@ Python 采用 `out_features, in_features` 的权重布局。所有独立参数�
 
 本例不包含真实 DeepSeek-V3 的查询低秩投影、YaRN 缩放、低精度核和完整 Transformer 层。真实模型的查询压缩与 K/V 压缩有各自的维度和用途；不要把这里的 129 个参数当成真实层的缩小比例。[具体模型与实现条件](/zh-cn/models/deepseek-v3)
 
-从仓库根目录运行：
+从[第九编 CPU 实验包](/labs/architecture-experiments/architecture-experiments.zip)解压后包含 `labs` 的目录运行：
 
 ```bash
 python -X utf8 labs/44-latent-hybrid/check_examples.py

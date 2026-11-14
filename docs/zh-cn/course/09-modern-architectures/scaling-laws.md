@@ -372,7 +372,7 @@ $$
 
 ## 运行与检查
 
-在仓库根目录运行：
+在[第九编 CPU 实验包](/labs/architecture-experiments/architecture-experiments.zip)解压后包含 `labs` 的目录运行：
 
 ```bash
 python -X utf8 labs/41-architecture-scaling/budgets.py --out labs/41-architecture-scaling/runs/my-scaling

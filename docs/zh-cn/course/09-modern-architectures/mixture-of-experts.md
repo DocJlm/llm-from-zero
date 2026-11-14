@@ -336,7 +336,7 @@ $$
 
 ## 怎样运行和解读这个实验
 
-从项目根目录运行：
+从[第九编 CPU 实验包](/labs/architecture-experiments/architecture-experiments.zip)解压后包含 `labs` 的目录运行：
 
 ```bash
 python -X utf8 labs/49-moe-mtp/check_examples.py

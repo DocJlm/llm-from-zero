@@ -531,7 +531,7 @@ CPU 可以完成本章的完整机制检查。要尝试真实 7B/8B 权重，应
 
 ## 12. 跑一次实验，并知道它证明了什么
 
-在仓库根目录，准备好 Lab52 的固定 CPU 依赖后运行：
+在[第九编 CPU 实验包](/labs/architecture-experiments/architecture-experiments.zip)解压后包含 `labs` 的目录，准备好 Lab52 的固定 CPU 依赖后运行：
 
 ```bash
 python labs/52-diffusion-language/run.py

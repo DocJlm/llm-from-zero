@@ -388,6 +388,8 @@ Lab 的约定是：
 
 ## 跑一次小实验，看哪里真的相同
 
+解压[第九编 CPU 实验包](/labs/architecture-experiments/architecture-experiments.zip)，在包含 `labs` 的目录运行。
+
 ```bash
 python labs/51-selective-state/run.py
 python labs/51-selective-state/run.py --output-dir labs/51-selective-state/runs/my-check

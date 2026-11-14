@@ -316,7 +316,7 @@ $$
 
 ## 复查实验，而不是猜实现名字
 
-从仓库根目录执行以下命令。目录名自行选择新的名字，防止覆盖之前的结果。
+从[第九编 CPU 实验包](/labs/architecture-experiments/architecture-experiments.zip)解压后包含 `labs` 的目录执行以下命令。目录名自行选择新的名字，防止覆盖之前的结果。
 
 ```bash
 python -X utf8 labs/44-latent-hybrid/check_examples.py

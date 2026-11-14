@@ -271,6 +271,8 @@ assert allowed.tolist() == [[True, True, True, True, False], [True] * 5]
 
 Lab43 固定一个 CPU float64 的 GQA 注意力层，用相同输入、投影和位置设置比较：一次处理 7 个位置；按 `3+2+1+1` 处理；按七个单 token 处理。没有 dropout，也没有在中途更新权重。
 
+解压[第九编 CPU 实验包](/labs/architecture-experiments/architecture-experiments.zip)，在包含 `labs` 的目录运行。
+
 ```bash
 python -X utf8 labs/43-attention-positions/attention_positions.py
 python -X utf8 labs/43-attention-positions/check_examples.py

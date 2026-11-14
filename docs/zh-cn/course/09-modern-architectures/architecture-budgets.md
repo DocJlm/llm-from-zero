@@ -305,7 +305,7 @@ $$
 
 容量与成本之间也不是只有“层数”一个旋钮。宽度改变多个矩阵的两条边；深度增加计算经过的层数；上下文长度改变注意力范围；词表改变输入表与输出分类大小。每次先明确改动，再检查其他条件有没有跟着变。
 
-在仓库根目录运行本章实验：
+在[第九编 CPU 实验包](/labs/architecture-experiments/architecture-experiments.zip)解压后包含 `labs` 的目录运行本章实验：
 
 ```bash
 python -X utf8 labs/41-architecture-scaling/budgets.py
