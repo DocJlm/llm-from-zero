@@ -44,6 +44,8 @@ def stock_62(count):
 
 填加号，函数调用后会得到 19。现在只把最后一行改成“出库”，同一个位置就该填减号，结果变成 1。若编辑器只把光标左侧发给模型，这两个问题的输入完全相同。要让模型有机会区分它们，编辑器需要把右侧的数字和注释也发过去，拿到补全后把它插回原来的位置。这种任务叫**中间填空**（fill in the middle，FIM）。
 
+如果同事只描述想改的行为，连文件都还没找到，可以先用[Codestral Embed 检索相关文件](/zh-cn/models/codestral-embed)，打开文件后再补全代码。
+
 ## 一次补全请求交给模型的是什么
 
 2024 年 5 月发布的 Codestral 22B 支持对话和填空。模型卡给这两种任务写了不同的入口。对话由用户消息组成；填空请求分别给出 <code>prompt</code> 和 <code>suffix</code>。它们存放光标前后的原文，所以换行、缩进和空格都有意义。假如在插回代码前对生成文字直接调用 <code>strip()</code>，位于缺口开头的缩进也可能被删掉。[22B 模型卡](https://huggingface.co/mistralai/Codestral-22B-v0.1/blob/28b1c1a51dabe9d86ca8c41420ada1984632498f/README.md)
