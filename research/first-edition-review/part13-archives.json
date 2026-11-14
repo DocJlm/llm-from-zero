@@ -1,0 +1,100 @@
+{
+  "zip_sha256": "22f3fcbd5bb6385c123c66981e5bd785f928b7947f98a3805c11dcdb50670d01",
+  "commands": [
+    {
+      "command": [
+        "labs/77-affine-quantization/affine_quantization.py",
+        "--output",
+        "my-runs/77.json"
+      ],
+      "exit": 0,
+      "log_sha256": "d93afb1c1cdcb34142de835eae4e9ea318cdb9fbd79eb2eb9eb2ef75430a3082"
+    },
+    {
+      "command": [
+        "labs/78-speculative-probability/speculative_probability.py",
+        "--output",
+        "my-runs/78.json"
+      ],
+      "exit": 0,
+      "log_sha256": "77be47c8191dbbb5d148ccde02bac01474e7fc26a8d9190b620b511cd78ede7a"
+    },
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "labs/79-local-deployment",
+        "-p",
+        "test_verify_artifact.py",
+        "-v"
+      ],
+      "exit": 0,
+      "log_sha256": "e52d8251567e1fd7d65f95d4ade9feec559490a96d380daabee4828bedb0f025"
+    },
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "labs/80-model-service",
+        "-p",
+        "test_client.py",
+        "-v"
+      ],
+      "exit": 0,
+      "log_sha256": "11ee686f1f4b87eb4bd4e11386cf5534c071a801be61de97c9c1a283efe89bbb"
+    },
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "labs/81-inference-benchmark",
+        "-p",
+        "test_benchmark.py",
+        "-v"
+      ],
+      "exit": 0,
+      "log_sha256": "4c789727e728a31e93c76bbd995ab5677ffdba05e977365a85e44c03c5cb4187"
+    },
+    {
+      "command": [
+        "labs/79-local-deployment/verify_artifact.py",
+        "<runtime>\\models\\Qwen3-0.6B-Q8_0.gguf"
+      ],
+      "exit": 0,
+      "log_sha256": "781ad7a43b8a4bce04003cb3069f726132643b4e896b2a63aa44c5715fc4454a"
+    }
+  ],
+  "comparisons": {
+    "77": {
+      "checks": "All explicit hand-derived matrix/scalar expectations, half-step bounds, tie examples and nibble roundtrip passed",
+      "different_fields": [
+        "created_utc"
+      ]
+    },
+    "78": {
+      "checks": "Explicit exact identities, twenty-path total, fixed hand oracle and wrong-redraw counterexample all passed",
+      "different_fields": [
+        "created_utc"
+      ]
+    }
+  },
+  "protocol_summary_from_released_inputs": {
+    "changed_fields": [
+      "created_utc",
+      "attempt"
+    ],
+    "protocol": 24,
+    "effective": [
+      1,
+      2,
+      1,
+      2
+    ]
+  }
+}
