@@ -1,0 +1,195 @@
+{
+  "lessons": [
+    {
+      "slug": "model-parameters-training",
+      "title": "模型、参数、训练：先从两行数据说起\n​",
+      "sections": 10,
+      "disclosures": 4
+    },
+    {
+      "slug": "text-and-next-token",
+      "title": "文字怎样变成预测任务\n​",
+      "sections": 6,
+      "disclosures": 1
+    },
+    {
+      "slug": "from-base-to-assistant",
+      "title": "从基础模型到助手：训练材料和目标怎样变化\n​",
+      "sections": 9,
+      "disclosures": 5
+    },
+    {
+      "slug": "prompt-retrieval-finetuning",
+      "title": "提示词、检索与微调：一本新手册应该放在哪里\n​",
+      "sections": 8,
+      "disclosures": 5
+    },
+    {
+      "slug": "model-and-product",
+      "title": "模型与聊天产品：是谁在联网、读文件和执行代码\n​",
+      "sections": 8,
+      "disclosures": 5
+    },
+    {
+      "slug": "model-size-and-openness",
+      "title": "7B、A3B 和开放权重：怎样读一份模型规格\n​",
+      "sections": 8,
+      "disclosures": 5
+    },
+    {
+      "slug": "evidence-and-evaluation",
+      "title": "怎样判断模型学会了：从两道旧题到一组新题\n​",
+      "sections": 9,
+      "disclosures": 5
+    },
+    {
+      "slug": "choose-learning-route",
+      "title": "从哪里动手：按任务安排学习和设备\n​",
+      "sections": 7,
+      "disclosures": 1
+    }
+  ],
+  "diagrams": [
+    {
+      "slug": "model-parameters-training",
+      "path": "/llm-from-zero/images/foundations/training-and-inference-v1.png",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "runs": [
+    {
+      "rate": 0.05,
+      "steps": 4,
+      "weight": "1.3671875",
+      "loss": "1.00112915",
+      "prediction": 6.8359375
+    },
+    {
+      "rate": 0.1,
+      "steps": 4,
+      "weight": "1.875",
+      "loss": "0.0390625",
+      "prediction": 9.375
+    },
+    {
+      "rate": 0.2,
+      "steps": 4,
+      "weight": "2",
+      "loss": "0",
+      "prediction": 10
+    },
+    {
+      "rate": 0.39,
+      "steps": 4,
+      "weight": "0.3709875",
+      "loss": "6.63420431",
+      "prediction": 1.8549375
+    },
+    {
+      "rate": 0.4,
+      "steps": 4,
+      "weight": "0",
+      "loss": "10",
+      "prediction": 0
+    },
+    {
+      "rate": 0.5,
+      "steps": 4,
+      "weight": "-8.125",
+      "loss": "256.2890625",
+      "prediction": -40.625
+    }
+  ],
+  "tokens": [
+    [
+      24553,
+      34439,
+      6238,
+      42848,
+      45261,
+      4340
+    ],
+    [
+      12092,
+      13,
+      1533,
+      2
+    ],
+    [
+      37248,
+      40120,
+      28586,
+      11871,
+      243,
+      13814,
+      4340
+    ],
+    [
+      25521
+    ],
+    [
+      23120
+    ],
+    [
+      14931,
+      228,
+      104,
+      325,
+      224,
+      14931,
+      229,
+      121
+    ],
+    [
+      860
+    ],
+    [
+      860
+    ]
+  ],
+  "requests": [
+    {
+      "scenario": "current",
+      "trace": [
+        "请查课程手册，本期讲评什么时候开始？",
+        "调用编号：lookup-01\n工具：查课程手册\n查询词：本期 讲评 时间",
+        "当前用户可以读取课程手册；查询程序执行检索。",
+        "成功｜handbook-v2｜本期手册 v2\n本期练习讲评安排在周五19:30。",
+        "根据本期手册 v2，练习讲评在周五 19:30。"
+      ]
+    },
+    {
+      "scenario": "old",
+      "trace": [
+        "请查课程手册，本期讲评什么时候开始？",
+        "调用编号：lookup-01\n工具：查课程手册\n查询词：本期 讲评 时间",
+        "当前用户可以读取课程手册；查询程序只找到旧版。",
+        "成功｜handbook-v1｜上期手册 v1\n上期练习讲评安排在周四19:00。",
+        "我只查到上期手册中的周四 19:00，不能据此确认本期时间。"
+      ]
+    },
+    {
+      "scenario": "denied",
+      "trace": [
+        "请查课程手册，本期讲评什么时候开始？",
+        "调用编号：lookup-01\n工具：查课程手册\n查询词：本期 讲评 时间",
+        "应用检查身份后拒绝读取；没有执行手册内容查询。",
+        "失败｜没有读取权限\n未返回任何手册正文。",
+        "当前无法读取课程手册，请提供可访问的本期安排。"
+      ]
+    },
+    {
+      "scenario": "missing",
+      "trace": [
+        "请查课程手册，本期讲评什么时候开始？",
+        "调用编号：lookup-01\n工具：查课程手册\n查询词：本期 讲评 时间",
+        "当前用户可以读取课程手册；查询程序执行检索。",
+        "成功｜0 条匹配\n这次查询没有找到相关段落。",
+        "这次查询没有找到讲评安排，现有结果不足以确定时间。"
+      ]
+    }
+  ],
+  "next": "http://127.0.0.1:4267/llm-from-zero/zh-cn/course/02-computer-python/files-paths-terminal",
+  "errors": []
+}
