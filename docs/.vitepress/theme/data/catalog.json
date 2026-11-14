@@ -16848,6 +16848,113 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/186-notice-reranking"
   },
   {
+    "id": "model-pairrm",
+    "title": "PairRM 怎样比较两份回答",
+    "description": "从杯子题的两个回答，追踪一段联合输入、三个特殊位置、两个打分和一次换位。",
+    "kind": "model",
+    "part": "偏好与后训练",
+    "family": "LLM-Blender",
+    "versions": [
+      "pair-ranker",
+      "PairRM",
+      "PairRM-hf"
+    ],
+    "order": 350,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "code": "labs/187-answer-order",
+    "prerequisites": [
+      {
+        "id": "course-preferences-reward-models",
+        "title": "两个回答哪个好：偏好数据与奖励模型",
+        "link": "/zh-cn/course/10-finetuning/preferences-and-reward-models"
+      }
+    ],
+    "related": [
+      "paper-llm-blender",
+      "lab-answer-order"
+    ],
+    "sources": [
+      {
+        "title": "PairRM 原始发布模型卡",
+        "url": "https://huggingface.co/llm-blender/PairRM/blob/5b880cc73776ac75a835b3e0bd5169bcb5be013b/README.md",
+        "version": "发布权重、候选预算、训练集及较早的 pair-ranker"
+      },
+      {
+        "title": "DebertaV2PairRM",
+        "url": "https://github.com/yuchenlin/LLM-Blender/blob/33204d2712944b6b17996f7c079e74cd963ccc7c/llm_blender/pair_ranker/pairrm.py",
+        "version": "固定实现的三个前缀与共享评分头"
+      }
+    ],
+    "slug": "models/pairrm",
+    "link": "/zh-cn/models/pairrm",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/187-answer-order"
+  },
+  {
+    "id": "paper-llm-blender",
+    "title": "带读 LLM-Blender，五份回答怎样选出第一名",
+    "description": "沿图 3 的联合输入、图 4 的五人比较和表 3 的名次相关，复算两个不同的榜首，再追踪选优之后的生成。",
+    "kind": "paper",
+    "part": "偏好与后训练",
+    "originalTitle": "LLM-Blender: Ensembling Large Language Models with Pairwise Ranking and Generative Fusion",
+    "originalUrl": "https://aclanthology.org/2023.acl-long.792/",
+    "order": 351,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "code": "labs/187-answer-order",
+    "prerequisites": [
+      {
+        "id": "course-preferences-reward-models",
+        "title": "两个回答哪个好：偏好数据与奖励模型",
+        "link": "/zh-cn/course/10-finetuning/preferences-and-reward-models"
+      }
+    ],
+    "related": [
+      "model-pairrm",
+      "lab-answer-order"
+    ],
+    "sources": [
+      {
+        "title": "LLM-Blender（ACL 2023）",
+        "url": "https://aclanthology.org/2023.acl-long.792.pdf",
+        "version": "PDF 第 5、6、8 页，图 3、图 4、表 3"
+      }
+    ],
+    "slug": "papers/llm-blender",
+    "link": "/zh-cn/papers/llm-blender",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/187-answer-order"
+  },
+  {
+    "id": "lab-answer-order",
+    "title": "交换回答的位置，奖励模型还选它吗",
+    "description": "用 PairRM 的两道英文题、八份候选和 32 次真实比较，核对交换位置、自比、胜场及净分。",
+    "kind": "lab",
+    "part": "偏好与后训练",
+    "hardware": "浏览器或 Python 3.10+ 标准库重放，模型前向记录来自 CPU",
+    "order": 352,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "code": "labs/187-answer-order",
+    "prerequisites": [
+      {
+        "id": "course-preferences-reward-models",
+        "title": "两个回答哪个好：偏好数据与奖励模型",
+        "link": "/zh-cn/course/10-finetuning/preferences-and-reward-models"
+      }
+    ],
+    "related": [
+      "model-pairrm",
+      "paper-llm-blender"
+    ],
+    "sources": [
+      {
+        "title": "PairRM 作者模型卡",
+        "url": "https://huggingface.co/llm-blender/PairRM/blob/5b880cc73776ac75a835b3e0bd5169bcb5be013b/README.md",
+        "version": "联合编码与比较约定"
+      }
+    ],
+    "slug": "labs/answer-order",
+    "link": "/zh-cn/labs/answer-order",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/187-answer-order"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",
@@ -19540,6 +19647,9 @@
       }
     ],
     "related": [
+      "model-pairrm",
+      "paper-llm-blender",
+      "lab-answer-order",
       "course-torch-autograd",
       "course-loss-input-contracts",
       "course-training-controlled-experiments"
