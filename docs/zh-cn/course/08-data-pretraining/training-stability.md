@@ -229,7 +229,7 @@ Lab39 没有把自然训练伪装成发生了这些故障。检查代码明确�
 
 ## 运行与排错
 
-按 `labs/39-pretraining-stability/README.md` 建立固定 CPU 环境后，在仓库根目录执行：
+解压[第八编 CPU 实验包](/labs/data-pretraining/data-pretraining.zip)。包里保留了两份模型实现、原始输入和检查点。在包含 `labs` 的目录执行以下命令。要从书中保存的第 23 步继续并做精确核验，请使用原运行的 Python 3.12.10、PyTorch 2.8.0+cpu。
 
 ```bash
 python -X utf8 labs/39-pretraining-stability/check_examples.py

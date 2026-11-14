@@ -136,14 +136,27 @@ def verify():
         output=Path(tmp)/'new-output'
         cmd=[sys.executable,'-X','utf8',str(HERE/'pipeline.py'),'--output',str(output)]
         result=subprocess.run(cmd,cwd=tmp,capture_output=True,text=True,encoding='utf-8',check=True)
-        for filename in load(SAVED/'sha256.json'):assert sha(output/filename)==sha(SAVED/filename)
+        archived=load(SAVED/'sha256.json')
+        reproduced=load(output/'sha256.json')
+        assert reproduced.keys()==archived.keys()
+        for filename,value in reproduced.items():
+            assert sha(output/filename)==value,filename
+        replay_report=load(output/'report.json')
+        assert replay_report['python']==sys.version.split()[0]
+        for filename in archived:
+            if filename=='report.json' and report['python']!=replay_report['python']:
+                # Keep Unicode version, all identities, decisions and counts in the comparison.
+                assert replay_report==dict(report,python=sys.version.split()[0]),filename
+            else:
+                assert reproduced[filename]==archived[filename],filename
         repeated=subprocess.run(cmd,cwd=tmp,capture_output=True,text=True,encoding='utf-8')
         assert repeated.returncode==2 and 'already exists' in repeated.stderr
-    return {'status':'passed','date':'2026-09-20','report_sha256':sha(SAVED/'report.json'),
+    return {'status':'passed','report_sha256':sha(SAVED/'report.json'),
+            'python_versions':{'archive':report['python'],'replay':replay_report['python']},
             'independent_checks':['raw/config hashes','strict decoding and normalized paragraphs','all pairwise set arithmetic',
                                   'independent graph traversal','known-reference spans','per-record decisions',
                                   'source components and split hash','saved split files','hand-labelled errors',
-                                  'foreign cwd full-byte rerun','reject existing output'],
+                                  'foreign cwd rerun; decision and split files byte identical','reject existing output'],
             'duplicate_tp_fp_fn':[len(tp),len(fp),len(fn)],
             'lost_required':manual['lost_required_ids'],'retained_reject':manual['retained_reject_ids'],
             'model_training_executed':False,'scope':'fixed constructed corpus; no web-scale quality or contamination guarantee'}

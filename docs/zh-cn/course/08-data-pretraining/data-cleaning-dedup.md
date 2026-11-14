@@ -31,6 +31,10 @@ sources:
     version: Python3.12；NFC/NFKC接口语义，实验记录实际Unicode数据库版本
 ---
 
+<script setup>
+import DedupPairLab from '../../../.vitepress/theme/components/DedupPairLab.vue'
+</script>
+
 # 清洗与去重：别把重复和泄漏一起喂进去
 
 现在有22条候选学习笔记。里面有重复转存、网页导航、一小段程序，还有两份只差一个数字的实验记录：
@@ -159,6 +163,10 @@ $$
 
 同一段路径说明加了一句提醒，`r01/r09` 的分数为31/39，约0.795，没有达到阈值。我们给 `r05/r06` 写的同义改写只有1/75，规则同样漏掉它们。降低阈值可能找回一些漏检，也可能制造更多误删；不能只数“删了多少条”决定阈值好坏。
 
+先看两条学习率记录，把阈值从 85% 调到 90%，再换成末尾多一句提醒的路径说明。原文和片段数保持不变，改变的是规则是否给这一对记录连边。实验保留的正式结果使用 85%。
+
+<DedupPairLab />
+
 22条原始记录先经过前面的筛选与精确合并，剩下15个代表；近重复阶段比较它们的105对，所有相似度都写入结果。若有 $m$ 篇待比较文章，一共有 $m(m-1)/2$ 对；大语料不能这样全量两两比较。实际系统会用分桶、索引或近似方法先找候选，再按需要核验。
 
 FineWeb 的公开配方使用按词形成的5-gram与 MinHash。MinHash 用有限的散列摘要近似寻找集合相似的候选；它的分桶命中具有概率性，不等同于本例直接计算精确 Jaccard 后应用硬阈值。这里不把一个字符集合小程序称为复现了 FineWeb。[官方去重方法说明](https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1/blob/1b55b511817f80d5ceaa822a58070ed3685831c5/src/index.html)
@@ -236,7 +244,7 @@ Lab34 单独保存一条原创参照题：
 
 ## 运行和追查一个决定
 
-在仓库根运行：
+解压[第八编 CPU 实验包](/labs/data-pretraining/data-pretraining.zip)，在包含 `labs` 文件夹的目录运行：
 
 ```bash
 python -X utf8 labs/34-data-pipeline/check_examples.py

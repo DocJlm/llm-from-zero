@@ -309,7 +309,7 @@ Lab37 的正式打包器拒绝超长文档；另有 `explicit_prefix` 函数专�
 
 ## 自己运行并查出接错的位置
 
-Lab37 的环境、命令和保存方式见同目录 `README.md`。在仓库根目录运行：
+在[第八编 CPU 实验包](/labs/data-pretraining/data-pretraining.zip)解压后包含 `labs` 的目录运行。Lab37 的 `README.md` 说明了依赖和保存方式。
 
 ```bash
 python -X utf8 labs/37-data-mixture-packing/mixture_packing.py

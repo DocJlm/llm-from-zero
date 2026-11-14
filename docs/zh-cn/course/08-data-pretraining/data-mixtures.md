@@ -245,7 +245,7 @@ Python 的 `random.Random(seed)` 可以创建独立生成器，`getstate()` 与 
 
 ## 运行与排错
 
-按 Lab37 的 `README.md` 建立 Python 3.12、PyTorch 2.8 CPU 环境后，在仓库根目录运行：
+解压[第八编 CPU 实验包](/labs/data-pretraining/data-pretraining.zip)，使用第四编的 Python 3.12、PyTorch 2.8 CPU 环境，在包含 `labs` 的目录执行：
 
 ```bash
 python -X utf8 labs/37-data-mixture-packing/mixture_packing.py

@@ -187,7 +187,7 @@ print(hashlib.sha256(changed).hexdigest() == recorded)
 
 ## 动手检查 Lab34 的来源链
 
-在仓库根、已经选定的 Python 环境中运行：
+下载[第八编 CPU 实验包](/labs/data-pretraining/data-pretraining.zip)并解压。在能看到 `labs` 的目录打开终端，使用 Python 标准库就能核对来源记录。
 
 ```bash
 python -X utf8 labs/34-data-pipeline/pipeline.py

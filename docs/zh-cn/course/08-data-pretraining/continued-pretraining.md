@@ -212,7 +212,7 @@ Lab39 没有修改位置表或训练128长度；这里给出的是下一项实�
 
 ## 运行与检查
 
-Lab39 的 `README.md` 给出固定依赖与两个原模型接口。附带的 `report.json`、`training.csv` 和各阶段 `.pt` 文件可直接复查：
+在[第八编 CPU 实验包](/labs/data-pretraining/data-pretraining.zip)内可以找到 Lab39 的 `report.json`、`training.csv` 和各阶段检查点。在包含 `labs` 的目录执行下面的命令。验证附带检查点时使用 Python 3.12.10、PyTorch 2.8.0+cpu；若用另一补丁版本生成了自己的训练结果，把 `--run my-lab39-run` 传给核验器，让恢复从那次运行保存的状态开始。
 
 ```bash
 python -X utf8 labs/39-pretraining-stability/check_examples.py
