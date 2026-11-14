@@ -13,6 +13,7 @@ prerequisites:
     title: 一张图片进来，程序实际读到了什么
     link: /zh-cn/course/16-multimodal/image-inputs
 related:
+  - lab-seat-map-packing
   - course-assistant-research-project
   - course-visual-sequences
   - course-image-text-alignment
@@ -539,3 +540,5 @@ T01的生成prompt有87个token，加入`A1`、结束标记和最后换行后，
 若两个样本交叉熵和分别为$S_1,S_2$，第二个样本有10个目标，则全局均值为$(S_1+S_2)/(3+10)$，不能直接平均$S_1/3$和$S_2/10$。这与图像数、输入padding数都无关。将这样的监督与来源记录扩展成一份完整图文指令数据，是下一章继续处理的问题。
 
 </details>
+
+把固定面积的横图换成竖图，行尾也会占位置。[座位图实验](/zh-cn/labs/seat-map-packing)可以逐个数出图块位置、行末标记与预留回答。

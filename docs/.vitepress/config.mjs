@@ -2,7 +2,7 @@
 import { defineConfig } from 'vitepress'
 import { katex } from '@mdit/plugin-katex'
 import { buildSidebar, sections } from './content.mjs'
-import { checkMathOutput } from './math-output.mjs'
+import { checkMathOutput, useStaticMath } from './math-output.mjs'
 import { mermaidFences } from './mermaid-fence.mjs'
 import { tokenizeSearch } from './search-tokenizer.mjs'
 import { deferInterFontPreload } from './font-preload.mjs'
@@ -26,6 +26,7 @@ export default defineConfig({
   ],
   markdown: { codeCopyButtonTitle: '复制代码', config: md => {
     md.use(katex, { throwOnError: true, trust: false, transformer: checkMathOutput })
+    md.use(useStaticMath)
     md.use(mermaidFences)
     const renderLink = md.renderer.rules.link_open
     md.renderer.rules.link_open = (tokens, index, options, env, renderer) => {

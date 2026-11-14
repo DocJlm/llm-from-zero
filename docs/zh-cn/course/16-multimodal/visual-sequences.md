@@ -16,6 +16,7 @@ prerequisites:
     title: 读完上下文以后：残差、归一化与前馈网络
     link: /zh-cn/course/06-transformer/residual-normalization-ffn
 related:
+  - model-pixtral
   - course-image-text-alignment
   - course-positional-information
   - course-causal-attention
@@ -592,3 +593,5 @@ patch数从196变784，总长从197变785。仅前向插值没有新增可训练
 另开机制诊断运行保存数组与注意力，检查shape、有限值、重复与批处理数值差。要说识别质量提高，还需同一独立标注测试集、相同类别映射、明确的缩放策略与top-1/top-5统计；原创小图、较长序列或一张漂亮热图均不能替代这些证据。没有运行的GPU项目记null和原因，不根据纸面字节数虚构实测速度。
 
 </details>
+
+若输入中有多张图，哪些图块可以一起平均？到[Pixtral 模型专题](/zh-cn/models/pixtral)画出两幅图的分块对角掩码，再比较行尾标记进入解码器的位置。

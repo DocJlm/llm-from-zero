@@ -13882,6 +13882,135 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/166-proof-contract"
   },
   {
+    "id": "model-pixtral",
+    "title": "Pixtral 怎样把两张图放进同一段对话",
+    "description": "用两张座位图追踪图块、行末标记与跨图比较，读出 12B 和 Large 配置里的差异。",
+    "kind": "model",
+    "part": "Mistral 与多模态模型",
+    "family": "Mistral / Pixtral",
+    "versions": [
+      "Pixtral-12B-2409",
+      "Pixtral-Large-Instruct-2411"
+    ],
+    "order": 295,
+    "code": "labs/167-seat-map-packing",
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-visual-sequences",
+        "title": "把像素排成序列：从局部计算到ViT",
+        "link": "/zh-cn/course/16-multimodal/visual-sequences"
+      }
+    ],
+    "related": [
+      "paper-pixtral",
+      "lab-seat-map-packing",
+      "course-image-resolution-and-documents",
+      "course-visual-language-connectors"
+    ],
+    "sources": [
+      {
+        "title": "Pixtral 12B 报告",
+        "url": "https://arxiv.org/abs/2410.07073v2",
+        "version": "arXiv v2"
+      },
+      {
+        "title": "12B 发布配置",
+        "url": "https://huggingface.co/mistralai/Pixtral-12B-2409/blob/a5ca2b7a9421a35ea24411c46e970758b8d3c6a7/params.json",
+        "version": 2409
+      },
+      {
+        "title": "Large 发布配置",
+        "url": "https://huggingface.co/mistralai/Pixtral-Large-Instruct-2411/blob/c1e51f6f11974a1199685d35c62f5a425c2d001e/params.json",
+        "version": 2411
+      }
+    ],
+    "slug": "models/pixtral",
+    "link": "/zh-cn/models/pixtral",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/167-seat-map-packing"
+  },
+  {
+    "id": "paper-pixtral",
+    "title": "带读 Pixtral 12B，读图分数算了什么",
+    "description": "沿四张关键图表复核图块位置、评测的 92 段对话与 121 轮问题，并比较同一回答如何被不同规则计分。",
+    "kind": "paper",
+    "part": "多模态模型与视觉评测",
+    "originalTitle": "Pixtral 12B",
+    "originalUrl": "https://arxiv.org/abs/2410.07073v2",
+    "order": 296,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-visual-evidence-evaluation",
+        "title": "这句视觉回答到底依据哪里",
+        "link": "/zh-cn/course/16-multimodal/visual-evidence-evaluation"
+      }
+    ],
+    "related": [
+      "model-pixtral",
+      "lab-seat-map-packing",
+      "course-visual-sequences",
+      "course-visual-evidence-evaluation"
+    ],
+    "sources": [
+      {
+        "title": "Pixtral 12B 原文",
+        "url": "https://arxiv.org/abs/2410.07073v2",
+        "version": "2024 年 10 月 10 日 v2"
+      },
+      {
+        "title": "MM-MT-Bench 公开数据",
+        "url": "https://huggingface.co/datasets/mistralai/MM-MT-Bench/tree/0d94c4edef2c971a37c1407a9b99dcdf9003410b",
+        "version": "固定 0d94c4e"
+      },
+      {
+        "title": "多轮评测器",
+        "url": "https://github.com/mistralai/mistral-evals/blob/d61811fcd34b7802109538bacc28e70d8633f261/eval/tasks/mm_mt_bench.py",
+        "version": "固定 d61811f"
+      }
+    ],
+    "slug": "papers/pixtral",
+    "link": "/zh-cn/papers/pixtral"
+  },
+  {
+    "id": "lab-seat-map-packing",
+    "title": "座位图实验，两张图要占多少位置",
+    "description": "调换座位图的顺序、缩短窗口或改动一轮回答，检查图块、跨图掩码和对话历史的影响。",
+    "kind": "lab",
+    "part": "多图理解与视觉评测",
+    "order": 297,
+    "hardware": "CPU，Python 与 Pillow。真实模型的单卡推理和多卡扩展见实验设计。",
+    "code": "labs/167-seat-map-packing",
+    "prerequisites": [
+      {
+        "id": "course-visual-sequences",
+        "title": "把像素排成序列：从局部计算到ViT",
+        "link": "/zh-cn/course/16-multimodal/visual-sequences"
+      }
+    ],
+    "related": [
+      "model-pixtral",
+      "paper-pixtral",
+      "course-image-resolution-and-documents",
+      "course-visual-evidence-evaluation"
+    ],
+    "sources": [
+      {
+        "title": "原创双图输入、计数器与逐例结果",
+        "url": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/167-seat-map-packing",
+        "version": "Lab167"
+      },
+      {
+        "title": "Pixtral 图像预处理",
+        "url": "https://github.com/mistralai/mistral-common/blob/14c02b2fbea5db64a58dce9aa5cd36dc955e144e/src/mistral_common/tokens/tokenizers/image.py",
+        "version": "固定 14c02b2"
+      }
+    ],
+    "slug": "labs/seat-map-packing",
+    "link": "/zh-cn/labs/seat-map-packing",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/167-seat-map-packing"
+  },
+  {
     "id": "course-tables-vectors-matrices-tensors",
     "title": "从练习记录到向量、矩阵与张量",
     "description": "从三条练习记录出发，给每个数字、位置和轴说明含义，区分标量、向量、矩阵、多维数组与形状。",
@@ -21657,6 +21786,7 @@
       }
     ],
     "related": [
+      "model-pixtral",
       "course-image-text-alignment",
       "course-positional-information",
       "course-causal-attention",
@@ -21871,6 +22001,7 @@
       }
     ],
     "related": [
+      "lab-seat-map-packing",
       "course-assistant-research-project",
       "course-visual-sequences",
       "course-image-text-alignment",
@@ -22002,6 +22133,7 @@
       }
     ],
     "related": [
+      "paper-pixtral",
       "model-glmv",
       "paper-glmv",
       "lab-glmv-curriculum-sampling",
