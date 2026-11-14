@@ -51,9 +51,9 @@ const current = computed(() => choices.find(r => r.key === selected.value))
     </div>
     <p class="mixture-rank" aria-live="polite">当前配比得分 {{ current[metric].toFixed(6) }}，排第 {{ ranked.indexOf(current) + 1 }} / 15。最低分配比为 {{ ranked[0].key }}。</p>
     <table class="mixture-loss"><caption>每个来源的平均损失（自然对数）</caption>
-      <thead><tr><th>来源</th><th>候选</th><th>参照</th><th>相减</th></tr></thead>
+      <thead><tr><th scope="col">来源</th><th scope="col">候选</th><th scope="col">参照</th><th scope="col">相减</th></tr></thead>
       <tbody><tr v-for="(d, i) in domains" :key="d.name"><th scope="row">{{ d.name }}</th>
-        <td>{{ current.losses[i].toFixed(6) }}</td><td>{{ references[i].toFixed(6) }}</td><td>{{ current.gaps[i].toFixed(6) }}</td></tr></tbody>
+        <td data-label="候选">{{ current.losses[i].toFixed(6) }}</td><td data-label="参照">{{ references[i].toFixed(6) }}</td><td data-label="相减">{{ current.gaps[i].toFixed(6) }}</td></tr></tbody>
     </table>
     <details class="mixture-probs"><summary>查看预测圆、方、三角的概率</summary>
       <p v-for="(side, i) in sides" :key="side">{{ side }}：{{ current.probabilities[i].map(v => v.toFixed(6)).join('，') }}</p>
@@ -76,5 +76,11 @@ const current = computed(() => choices.find(r => r.key === selected.value))
 .mixture-loss caption { text-align: left; }
 .mixture-lab :is(td, th) { padding: .2em; overflow-wrap: anywhere; }
 .mixture-lab details { overflow-wrap: anywhere; }
-@media(max-width: 540px) { .mixture-loss { font-size: .8em; } }
+@media (max-width: 540px) {
+  .mixture-loss, .mixture-loss tbody, .mixture-loss tbody tr, .mixture-loss caption { display: block; }
+  .mixture-loss thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mixture-loss tbody th { display: block; text-align: start; }
+  .mixture-loss td { display: flex; justify-content: space-between; gap: .35em; white-space: nowrap; }
+  .mixture-loss td::before { content: attr(data-label); }
+}
 </style>
