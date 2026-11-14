@@ -348,3 +348,5 @@ A 支持本实现满足指定共享权重条件下的计算等价，不证明任
 </details>
 
 下一章把位置放回 Q/K，检查同一段笔记一次读完与分几块读完为什么应当一致：[旋转位置与长上下文](/zh-cn/course/09-modern-architectures/rotary-and-long-context)。
+
+Minitron 8B 的 48 个查询头和 8 个键值头怎样接到一条 4096 维残差上？可以沿查询投影和输出投影分别算一次。[从真实投影读出头数](/zh-cn/models/minitron)

@@ -15952,6 +15952,141 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/177-label-mixture"
   },
   {
+    "id": "model-minitron",
+    "title": "Minitron 缩小了模型的哪些尺寸",
+    "description": "从 Nemotron-4 15B 的层数、投影形状和训练账，核对两份 Minitron 的剪枝与蒸馏来历。",
+    "kind": "model",
+    "part": "结构剪枝与蒸馏",
+    "family": "NVIDIA Nemotron",
+    "versions": [
+      "Nemotron-4 15B",
+      "Minitron 8B",
+      "Minitron 4B"
+    ],
+    "order": 328,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "code": "labs/178-label-channel-pruning",
+    "prerequisites": [
+      {
+        "id": "course-shared-key-values",
+        "title": "查询头不必各存一份历史：MHA、MQA与GQA",
+        "link": "/zh-cn/course/09-modern-architectures/shared-key-values"
+      }
+    ],
+    "related": [
+      "paper-minitron",
+      "lab-label-channel-pruning",
+      "course-learning-from-a-teacher"
+    ],
+    "sources": [
+      {
+        "title": "Compact Language Models via Pruning and Knowledge Distillation",
+        "version": "arXiv v2",
+        "url": "https://arxiv.org/pdf/2407.14679v2"
+      },
+      {
+        "title": "NVIDIA Minitron 4B 模型卡与配置",
+        "version": "3478fb8",
+        "url": "https://huggingface.co/nvidia/Minitron-4B-Base/blob/3478fb8d5e0a4347e4ab08727f9f95f33f97df3b/README.md"
+      },
+      {
+        "title": "NVIDIA Minitron 8B 配置",
+        "version": "e2c30f2",
+        "url": "https://huggingface.co/nvidia/Minitron-8B-Base/blob/e2c30f2d4c8751f21b33be2b403d10d5f373ffc1/config.json"
+      }
+    ],
+    "slug": "models/minitron",
+    "link": "/zh-cn/models/minitron",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/178-label-channel-pruning"
+  },
+  {
+    "id": "paper-minitron",
+    "title": "带读 Minitron，剪完以后还要比什么",
+    "description": "从恢复前后的排名、校准数据和教师到学生层的映射，练习在等预算下读剪枝消融。",
+    "kind": "paper",
+    "part": "结构剪枝与蒸馏",
+    "originalTitle": "Compact Language Models via Pruning and Knowledge Distillation",
+    "originalUrl": "https://arxiv.org/abs/2407.14679v2",
+    "order": 329,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "code": "labs/178-label-channel-pruning",
+    "prerequisites": [
+      {
+        "id": "course-learning-from-a-teacher",
+        "title": "跟着教师学：示范、概率分布与学生自己的前缀",
+        "link": "/zh-cn/course/10-finetuning/learning-from-a-teacher"
+      }
+    ],
+    "related": [
+      "model-minitron",
+      "lab-label-channel-pruning",
+      "course-shared-key-values"
+    ],
+    "sources": [
+      {
+        "title": "Compact Language Models via Pruning and Knowledge Distillation",
+        "version": "arXiv v2",
+        "url": "https://arxiv.org/pdf/2407.14679v2"
+      },
+      {
+        "title": "NVIDIA Minitron 4B 模型卡与配置",
+        "version": "3478fb8",
+        "url": "https://huggingface.co/nvidia/Minitron-4B-Base/blob/3478fb8d5e0a4347e4ab08727f9f95f33f97df3b/README.md"
+      },
+      {
+        "title": "NVIDIA Minitron 8B 配置",
+        "version": "e2c30f2",
+        "url": "https://huggingface.co/nvidia/Minitron-8B-Base/blob/e2c30f2d4c8751f21b33be2b403d10d5f373ffc1/config.json"
+      }
+    ],
+    "slug": "papers/minitron",
+    "link": "/zh-cn/papers/minitron",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/178-label-channel-pruning"
+  },
+  {
+    "id": "lab-label-channel-pruning",
+    "title": "标签通道实验，剪掉两列会改变哪张标签",
+    "description": "更换两批原创校准标签，追踪六种通道配对、真实矩阵切片和学生的一步恢复。",
+    "kind": "lab",
+    "part": "结构剪枝与蒸馏",
+    "hardware": "Python 标准库与 CPU，下载包内附单卡和多卡扩展设计。",
+    "order": 330,
+    "sourceChecked": "2026-11-14T00:00:00.000Z",
+    "code": "labs/178-label-channel-pruning",
+    "prerequisites": [
+      {
+        "id": "course-learning-from-a-teacher",
+        "title": "跟着教师学：示范、概率分布与学生自己的前缀",
+        "link": "/zh-cn/course/10-finetuning/learning-from-a-teacher"
+      }
+    ],
+    "related": [
+      "model-minitron",
+      "paper-minitron",
+      "course-shared-key-values"
+    ],
+    "sources": [
+      {
+        "title": "Compact Language Models via Pruning and Knowledge Distillation",
+        "version": "arXiv v2",
+        "url": "https://arxiv.org/pdf/2407.14679v2"
+      },
+      {
+        "title": "NVIDIA Minitron 4B 模型卡与配置",
+        "version": "3478fb8",
+        "url": "https://huggingface.co/nvidia/Minitron-4B-Base/blob/3478fb8d5e0a4347e4ab08727f9f95f33f97df3b/README.md"
+      },
+      {
+        "title": "NVIDIA Minitron 8B 配置",
+        "version": "e2c30f2",
+        "url": "https://huggingface.co/nvidia/Minitron-8B-Base/blob/e2c30f2d4c8751f21b33be2b403d10d5f373ffc1/config.json"
+      }
+    ],
+    "slug": "labs/label-channel-pruning",
+    "link": "/zh-cn/labs/label-channel-pruning",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/178-label-channel-pruning"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",
