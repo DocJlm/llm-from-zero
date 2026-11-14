@@ -256,7 +256,7 @@ print(count)  # 3+2=5
 
 PPL衡量对参考文本的预测，它不是事实正确率、数学解题率或对话帮助性。某个模型更擅长模仿测试文本的写法，可能降低PPL，却未必更会给学习者讲清一道题。完整评测还要结合实际任务、错误类型与人工检查。
 
-运行本章所有算术与窗口记录：
+使用[第五编实验包](/labs/text-language/text-language.zip)。解压后在包含 `labs` 的目录执行下面的命令，可以逐项查看窗口、有效目标数和 NLL：
 
 ```text
 python -X utf8 labs/23-language-generation/language_generation.py --out labs/runs/evaluation-first

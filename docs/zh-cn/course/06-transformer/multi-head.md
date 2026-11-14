@@ -255,7 +255,7 @@ $$
 
 ## 运行Lab27，检查拆分有没有改变计算
 
-在仓库根目录执行：
+在[第六编实验包](/labs/transformer-basics/transformer-basics.zip)解压后包含 `labs` 的目录运行：
 
 ```bash
 python -X utf8 labs/27-multihead-position/multihead_position.py --out labs/27-multihead-position/runs/first

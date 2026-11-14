@@ -229,7 +229,7 @@ RNN 的稠密状态变换主要包含 $O(Td_h^2)$。这些只是指定运算的�
 
 ## 运行一次，把三种依赖放在同一份记录里
 
-在仓库根目录运行，无需安装第三方库：
+下载[第六编实验包](/labs/transformer-basics/transformer-basics.zip)并解压。在能看到 `labs` 文件夹的目录运行，Lab25 只用 Python 标准库。
 
 ```bash
 python -X utf8 labs/25-attention/attention.py --out labs/25-attention/runs/first

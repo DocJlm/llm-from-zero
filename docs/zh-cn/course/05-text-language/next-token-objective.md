@@ -265,7 +265,7 @@ print("该位置输入向量的梯度：", e.grad[0].tolist())
 
 有些训练方案故意把文档接成连续流，这是另一种明示的数据建模选择，不应一律叫作bug。但如果声称“每份文档独立”，就要同时检查这两条条件。
 
-在仓库根目录运行以下独立代码，可以核对Lab21的标签和可见性矩阵：
+在[第五编实验包](/labs/text-language/text-language.zip)解压后能看到 `labs` 的目录运行下面的代码。保留 Lab20 和 Lab21 两个文件夹，后者会从前者导入字节分词器。使用[第四编建好的 PyTorch 环境](../04-neural-networks/torch-tensors)，可以打印这两份文档的标签和可见性矩阵。
 
 ```python
 import sys
@@ -306,7 +306,7 @@ Lab21把三条文档 `AI`、`AI A`、`我学AI` 放在同一批中，形状为$(
 
 它只有当前token的信息，没有把前缀汇总进隐藏状态。所以它是一个受限的下一token模型：相同当前token总会给出相同分布，不能理解两段不同前文。这个限制与一般自回归目标并不矛盾，而是模型表达能力较弱。
 
-在仓库根目录执行：
+在前面运行打包示例的同一个目录执行：
 
 ```text
 python -X utf8 labs/21-language-objectives/language_objectives.py

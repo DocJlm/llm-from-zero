@@ -199,7 +199,7 @@ print("第1行更新后：", a[1].tolist())
 
 Lab20 使用0–255基础字节、EOS256、片段257和258。输入嵌入表至少要有259行。若还要加入填充和起始标记，需要另外安排编号，而不是随手借用一个已有字节。
 
-Lab21 固定采用：
+在[第五编实验包](/labs/text-language/text-language.zip)中打开 `labs/21-language-objectives/tokenizer.json`，可以对照两条合并规则。Lab21 给填充与开始标记另外分配了编号。
 
 | 编号 | 本实验的用途 |
 |---|---|

@@ -274,7 +274,7 @@ print(output)
 
 ## 检查因果性，直接改动未来输入
 
-在仓库根目录运行：
+解压[第六编实验包](/labs/transformer-basics/transformer-basics.zip)，在包含 `labs` 的目录执行：
 
 ```bash
 python -X utf8 labs/25-attention/attention.py --out labs/25-attention/runs/first

@@ -308,7 +308,7 @@ $$
 
 ## 自己复算和排查
 
-Lab 28 的 `decoder.py` 包含上述归一化算术以及下一章的完整模型。在仓库根目录运行：
+Lab 28 的 `decoder.py` 包含上述归一化算术以及下一章的完整模型。使用[第六编实验包](/labs/transformer-basics/transformer-basics.zip)和第四编的 PyTorch 环境，在解压后包含 `labs` 的目录运行：
 
 ```bash
 python labs/28-transformer-block/decoder.py --out labs/28-transformer-block/runs/first

@@ -269,7 +269,7 @@ $$
 
 ## 跑完前向和反向，不等于已经训练
 
-在仓库根目录准备 Python 环境并安装依赖：
+解压[第六编实验包](/labs/transformer-basics/transformer-basics.zip)。进入包含 `labs` 的目录，使用[第四编的 Python 3.12 环境](../04-neural-networks/torch-tensors)运行：
 
 ```bash
 python -m pip install -r labs/28-transformer-block/requirements.txt

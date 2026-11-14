@@ -263,7 +263,7 @@ $$
 
 ## 运行并解释每一组对照
 
-运行命令与上一章相同：
+沿用上一章生成的 Lab27 报告，打开其中的 `positions` 部分。也可以下载[第六编实验包](/labs/transformer-basics/transformer-basics.zip)，从解压后包含 `labs` 的目录重新运行：
 
 ```bash
 python -X utf8 labs/27-multihead-position/multihead_position.py --out labs/27-multihead-position/runs/first
