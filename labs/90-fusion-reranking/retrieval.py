@@ -306,13 +306,13 @@ class Pipeline:
         verify_bindings(freeze["files"])
         self.bindings = read(HERE/"upstream-bindings.json")["bindings"]
         lexical_path = "labs/88-lexical-retrieval/retrieval.py"
-        lexical_snapshot = "labs/88-lexical-retrieval/results/reference-v1/inputs/retrieval.py"
+        self.source_paths = {row["path"]:row["path"] for row in self.bindings}
         # Lab90 replays the lexical scorer pinned before Lab88's JSONL reader changed.
-        verify_bindings([{**row, "path": lexical_snapshot} if row["path"] == lexical_path else row
-                         for row in self.bindings])
+        self.source_paths[lexical_path] = "labs/88-lexical-retrieval/results/reference-v1/inputs/retrieval.py"
+        verify_bindings([{**row, "path": self.source_paths[row["path"]]} for row in self.bindings])
         self.bound = {r["path"]:r for r in self.bindings}
         self.dense = module_at("_lab89_for_rerank", ROOT/"labs/89-retrieval-vectors/retrieval.py")
-        self.lexical = module_at("_lab88_for_rerank", ROOT/lexical_snapshot)
+        self.lexical = module_at("_lab88_for_rerank", ROOT/self.source_paths[lexical_path])
         self.sources = {r["key"]:r for r in read(HERE/"saved-sources.json")}
         self.pipeline_id = identity(self.config)
         require(self.pipeline_id == freeze["pipeline_id"],"binding_mismatch")
@@ -476,7 +476,8 @@ def run(out):
     for row in pipeline.bindings:
         destination = out/"inputs/upstream"/row["path"]
         destination.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(ROOT/row["path"],destination)
+        shutil.copyfile(ROOT/pipeline.source_paths[row["path"]],destination)
+    verify_bindings(pipeline.bindings, out/"inputs/upstream")
     requests = []
     for request in read(HERE/"requests.json"):
         before = pipeline.state_signature()
