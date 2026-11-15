@@ -111,3 +111,9 @@ exercise-inputs-v1.json另登记六题材料；标准库首次六题核对通过
 ## 八节合并与作者审校
 
 当前统一书稿为research/reading/multimodal-video-course-candidate.md，独立第6/7/8草稿继续保留历史身份。合并与六处语义澄清见[全章作者审校记录](../../research/reading/multimodal-video-whole-chapter-review-v1.md)。时间/媒体、模型有限合同、D计划及六题原件/结果均未重跑；正式1611与七交互已完成构建、宽/窄屏、搜索、收藏及阅读位置恢复检查；本目录旧实验结果未改。
+
+## B01 的三种实际模型输入
+
+2026-11-15。从原 B01.mkv 重新解码 13 帧，与冻结的 RGB 字节完全相同。只在索引 3 看见亮灯。原 D02 的 8 槽选中 1、2、4、6、7、9、11、12，4 槽选中 2、5、8、11，两者都漏过这次闪灯。把三组实际像素送入固定 Qwen3-VL-2B 处理器，分别得到 42、24、12 个视频占位和 158、116、88 个总输入 token。对三份送给视觉塔的张量逐像素反排核对，奇数的 13 帧组确实补了一次末帧，返回的 metadata 也多出末尾的 12。
+
+脚本为 research/first-edition-review/part16-video-input.py，输出到新的 --out 目录，需 C2 所列固定配置、分词器、源码和 CPU 环境。research/first-edition-review/part16-video-record 内保存原时间、可见状态、完整提示和模型输入数组。这次到处理器输出为止，三项 D02 的模型回答仍待生成。
