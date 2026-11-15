@@ -92,6 +92,10 @@ async page => {
     await page.locator('.pager-link.next').click()
     await page.waitForFunction(()=>document.querySelector('#app')?.__vue_app__?.config.globalProperties.$frontmatter.order===1611)
   }
+  await page.goto(base.replace('speech-generation-dialogue','audio-inputs'))
+  const companion=page.locator('.vp-doc').getByRole('link',{name:'声音输入与转写实验包',exact:true})
+  const [download]=await Promise.all([page.waitForEvent('download'),companion.click()])
+  await download.saveAs(ARTIFACT_DIR+'/speech-clock.zip')
   if(errors.length)throw Error(JSON.stringify(errors))
   return {states,pages,events,errors}
 }
