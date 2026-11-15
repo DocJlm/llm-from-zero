@@ -8,6 +8,20 @@ B01 的六次完整训练共 21,000 次优化器更新。B02 保存两种权重�
 
 1612 第 8 节提供八峰点、条纹两份能分别运行的下载包，以及查看原始样本和固定测试误差的交互。每个包的 START.txt 给出构造、训练、恢复、采样及复核命令。每个新作业写入新目录，模型检查点从完整更新边界恢复。下文按制作顺序保留早期结果与设计范围。
 
+本次 B 训练和两份包的复跑使用 CPython 3.13.7、PyTorch 2.9.1+cpu、NumPy 2.3.5，读取既有原创输入并复核摘要。包内说明给出这套组合的依赖版本。早期材料的生成环境与 C 的新环境规格分别保留在原记录中。
+
+## C 部分的权重和数据读者入口
+
+从第 1612 节第 8.9 节的下载包取得核验器与参考清单，另从固定模型快照和数据作者处取得原始材料。在解压目录可用 Python 标准库执行以下命令。
+
+```powershell
+python -B -X utf8 labs/108-image-diffusion/c_assets.py --weights diffusion_pytorch_model.safetensors --cifar cifar-10-binary.tar.gz --out my-assets
+```
+
+核验器读过 328 个 float32 张量的实际数据，逐一比对结构并保存摘要，其中 48 个注意力参数需要从旧名映射到固定实现的名字。CIFAR-10 的 60,000 条原始记录有 60,000 个不同的像素摘要。按冻结规则得到 45,128 条训练、4,872 条开发和原有 10,000 条测试记录。逐行去向和三个排序后的 ID 表可下载复查。原权重、图集、特征器、训练环境在 C01 中分别记账；尚待加载预训练网络走完整条采样链。[实际材料清单](../../research/first-edition-review/part16-c-assets/dataset.json) · [读者核验包](../../docs/public/labs/cifar-diffusion-assets/cifar-diffusion-assets.zip)
+
+## 早期设计与分阶段运行记录
+
 目前完成A1有限CPU算术、独立U-Net形状/参数算表、DDIM标量算术和评价反例算术的首次运行；B完整设计/原创材料、C固定开放实现设计/有限接口检查、D CPU至多GPU完整设计均已完成。本目录不代表模型已经学会画图，也没有真实图像FID评测。新建环境先读[环境补充说明](ENVIRONMENT_ADDENDUM_V1.md)，不要把旧报告中的观测版本直接当作安装配方。
 
 配套正文：[从噪声到图片，扩散在学什么](../../docs/zh-cn/course/16-multimodal/image-diffusion.md)。来源范围：[DDPM原文及采用代码阅读](../../research/reading/multimodal-image-diffusion-ddpm-primary-v1.md)、[历史来源和旧笔记本配图](../../research/reading/multimodal-image-diffusion-history-v1.md)。八节正文、六份完整解答及七交互已完成作者整章复读，正式1612已接入源码；整页构建和浏览器检查见研究验收记录，不以源码接入代替网页验收。
