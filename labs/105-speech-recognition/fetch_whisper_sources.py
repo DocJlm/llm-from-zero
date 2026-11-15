@@ -8,10 +8,26 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "research/manifests/multimodal-asr-whisper-code-v1.json"
 
 
-def fetch():
+def runtime_manifest():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    # The original rules-only manifest omits the Mel filter needed by audio.py.
+    # Its fixed identity was independently recorded in Lab104 and MODEL_PROTOCOL_V1.md.
+    name = "whisper/assets/mel_filters.npz"
+    manifest["files"].append({
+        "name": name,
+        "local_path": ".references/multimodal-audio/whisper/code/" + name,
+        "url": "https://raw.githubusercontent.com/openai/whisper/" + manifest["commit"] + "/" + name,
+        "bytes": 4271,
+        "sha256": "7450ae70723a5ef9d341e3cee628c7cb0177f36ce42c44b7ed2bf3325f0f6d4c",
+    })
+    return manifest
+
+
+def fetch():
+    manifest = runtime_manifest()
     cache_root = (ROOT / ".references").resolve()
     count = 0
+    downloaded = []
     for record in manifest["files"]:
         target = (ROOT / record["local_path"]).resolve()
         if not target.is_relative_to(cache_root):
@@ -29,8 +45,9 @@ def fetch():
         if not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
+            downloaded.append(record["name"])
         count += 1
-    print(json.dumps({"verified": count, "weights_downloaded": False}))
+    print(json.dumps({"verified": count, "downloaded": downloaded, "weights_downloaded": False}))
 
 
 if __name__ == "__main__":

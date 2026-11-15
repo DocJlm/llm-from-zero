@@ -16,6 +16,7 @@ SOURCE=ROOT/".references/multimodal-audio/whisper/code"
 SAMPLES=ROOT/"docs/public/labs/clock-asr-samples"
 sys.path.insert(0,str(LAB))
 from asr_metrics import align_units
+from fetch_whisper_sources import runtime_manifest
 
 
 def read(path):
@@ -31,7 +32,7 @@ def sha(data):
 
 
 def load(weights):
-    for r in read(ROOT/"research/manifests/multimodal-asr-whisper-code-v1.json")["files"]:
+    for r in runtime_manifest()["files"]:
         assert sha((ROOT/r["local_path"]).read_bytes())==r["sha256"],r["name"]
     spec=read(LAB/"model-plan-v1.json")["model"]
     with weights.open("rb") as f:

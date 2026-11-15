@@ -76,7 +76,7 @@ python labs/105-speech-recognition/ctc_decoding.py --output labs/105-speech-reco
 
 ## 自己运行B1
 
-在专用环境中使用同版本CPU Torch/NumPy，再补足以下依赖；本次证据来自Windows/Python3.13.7。源码采集工具只从固定官方提交取manifest列出的17个源/数据文件，逐份核字节与SHA，不下载检查点。已有文件如果身份不符会拒绝，不覆盖它。
+在专用环境中使用同版本CPU Torch/NumPy，再补足以下依赖；本次证据来自Windows/Python3.13.7。源码采集工具从固定官方提交取得规则实验清单内的 17 个文件，以及完整听写需要的 4,271 字节 Mel 滤波器，逐份核验字节数与 SHA。模型权重单独准备。已有文件如果身份不符会拒绝，不覆盖它。
 
 ```powershell
 python -m pip install tiktoken==0.12.0 numba==0.62.1 llvmlite==0.45.1 more-itertools==10.8.0 regex==2026.9.29 tqdm==4.70.1 requests==2.34.2

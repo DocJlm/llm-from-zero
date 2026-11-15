@@ -46,6 +46,7 @@ def replay(args):
             raise RuntimeError(f"{program} failed in {scratch}: " + (proc.stdout + proc.stderr)[-1500:].decode("utf8", "replace"))
         commands.append(dict(program=str(program).replace("\\", "/"), exit=proc.returncode,
                              seconds=round(time.monotonic()-start, 3)))
+        return proc.stdout
     run(args.voice, review / "part16-voice-check.py")
     run(args.voice, lab / "seed-audio-v1/run.py", "--out", "my-seed-run")
     run(args.voice, lab / "seed-audio-v1/verify_saved.py", "my-seed-run")
@@ -60,7 +61,8 @@ def replay(args):
         shutil.copyfile(ROOT / name, target)
         assert sha(target.read_bytes()) == checksum
     run(args.voice, review / "part16-voice-probe-sources.py")
-    run(args.asr, "labs/105-speech-recognition/fetch_whisper_sources.py")
+    fetch = json.loads(run(args.asr, "labs/105-speech-recognition/fetch_whisper_sources.py"))
+    assert fetch["verified"] == len(whisper_files) + 1 and fetch["downloaded"] == ["whisper/assets/mel_filters.npz"]
     cases = {}
     probes = ("condition_duration", "codec_schedule", "playback_events", "playback_boundaries",
               "quality_coverage", "quality_boundaries", "frontend_plan", "duplex_cache")
@@ -90,7 +92,7 @@ def replay(args):
     run(args.asr, review / "part16-voice-transcribe.py", "--weights", args.weights, "--out", "reader-roundtrip.json")
     assert read(checkout / "reader-roundtrip.json") == read(record / "roundtrip.json")
     report = dict(archive_sha256=package["sha256"], files=len(expected), commands=commands, arithmetic_probes=cases,
-                  cached_upstream_files=len(sources)+len(whisper_files), independently_regenerated_demo=replicated,
+                  cached_upstream_files=len(sources)+len(whisper_files), whisper_fetch=fetch, independently_regenerated_demo=replicated,
                   identical_asr_cases=len(read(record / "roundtrip.json")["rows"]),
                   scope="Fresh extraction of the browser download using the supplied CPU environments and hash-verified sources/weights. The original full D02/D03 run, physical audio, distributed training and human scores were not rerun here.")
     (HERE / "part16-voice-reader-check.json").write_bytes((json.dumps(report, ensure_ascii=False, indent=2)+"\n").encode())
