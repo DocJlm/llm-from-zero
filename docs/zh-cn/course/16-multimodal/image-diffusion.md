@@ -116,7 +116,7 @@ sources:
     version: 同提交122行全文静态读；模式、模型、数据划分与统计文件名
   - title: Clean-FID的Inception输入尺度
     url: https://github.com/GaParmar/clean-fid/blob/e88c4d6269a4bbf04c04deeb578475b57719acee/cleanfid/inception_torchscript.py
-    version: 同提交55行全文静态读；299尺寸与归一化；底层模型权重未取得或运行
+    version: 同提交55行全文；已用固定 NVIDIA 权重、299 尺寸和原包装器前向计算一张测试图的 2048 维特征
   - title: Clean-FID的图片加载与dtype路径
     url: https://github.com/GaParmar/clean-fid/blob/e88c4d6269a4bbf04c04deeb578475b57719acee/cleanfid/utils.py
     version: 同提交62行全文静态读；RGB、uint8与float32输入的具体处理
@@ -128,7 +128,7 @@ sources:
     version: 同提交521行全文；时间列表与step目标、裁剪及末端行为另作有限库检查
   - title: 本章固定的无条件图像模型快照
     url: https://huggingface.co/google/ddpm-cifar10-32/tree/267b167dc01f0e4e61923ea244e8b988f84deb80
-    version: 已读五个配置与文字文件，核对 safetensors 整文件及 328 个参数数据段，尚待在采样链加载
+    version: 已读五个配置与文字文件；原生 U-Net 加载后逐张量核对 328 个参数数据段，并实际运行反向采样
   - title: CIFAR作者的数据格式说明
     url: https://cave.cs.toronto.edu/kriz/cifar.html
     version: 读取并核对 binary 版六批全部 60000 条记录，采用作者网页的类别和通道说明；技术报告未全文阅读
@@ -148,6 +148,7 @@ sources:
 
 <script setup>
 import LearnedDenoisingLab from '../../../.vitepress/theme/components/LearnedDenoisingLab.vue'
+import CifarChainsLab from '../../../.vitepress/theme/components/CifarChainsLab.vue'
 </script>
 
 # 从噪声到图片，扩散在学什么
@@ -2144,7 +2145,7 @@ B每个最终EMA运行DDPM256、DDIM64和DDIM16，各配采样种子11、22。�
 
 一个模型名称不足以复现实验。C固定Diffusers0.35.2的源码提交、公开模型`google/ddpm-cifar10-32`的revision、CIFAR二进制资料，以及Clean-FID采用版本和特征权重。它们是四类不同身份，库的许可证也不会自动适用于模型和图集。
 
-公开模型是无条件32×32 RGB U-Net，输入输出均为3×32×32，没有文本编码器或交叉注意力。网络网页上的通用prompt示例不能改变这个接口。它有35,746,307参数、328个参数张量；已有一次随机初始化CPU前向核对形状和结构，这还没有加载预训练权重。
+公开模型接收一张带噪的 32×32 RGB 小图和一个时间编号，输出同形状的噪声预测。它没有文本编码器或交叉注意力。早先用随机初始化检查过输入输出形状，这次把发布权重装入同一结构，逐一读回 328 个参数张量。全部 35,746,307 个标量与权重文件对应数据段相符。
 
 从公开权重采样和从零训练要分开目录与结论。前者检查给定权重在所选实现和采样器下的行为；后者重新初始化，同一结构并不意味着重现了原论文的数据、初始化和训练设置。
 
@@ -2163,6 +2164,18 @@ C采用完整1000次DDPM、100次DDIM和50次DDIM。DDIM使用trailing列表与e
 另一条已核反例是DDPM50 trailing配fixed_large：末次代码19仍触发加噪声分支。它不进入本实验采用矩阵。完整1000步DDPM到代码0，末步不再抽噪声。这些证据只支持所查版本和配置，不能扩张为所有调度器都存在同样问题。
 
 C的DDIM默认裁剪干净预测后仍保留原噪声估计，与B2的重推约定不同。另做一次只改变该选项的配对实验，才能解释差异来自哪里；同时换时间表、裁剪和种子，会把三个原因缠在一起。
+
+#### 同一张起始噪声，最后会得到同一张图吗？
+
+先选“样本 0”，把反向位置调到“起点 999”。三列的彩色噪点逐个相同，第一次调用的时间和网络权重也相同。切到“预测的干净图”，会看到模型只看过这份噪声时给出的第一份估计。再沿时间向后，观察轮廓在哪一步开始分开。
+
+<CifarChainsLab />
+
+回到“最终图像”。样本 0 的两张 DDIM 图都有草地上白色车身般的轮廓，在 0 到 1 的显示尺度上，两图每个颜色分量的平均绝对差约为 0.0107。DDPM 的同一槽出现斜向的黄褐色轮廓，它与 DDIM 100 步图的差为 0.2337。DDIM 两条路线沿不同的时间表前进，每一步都用模型估计；这里的 DDPM 还在前 999 次更新各抽一份新噪声。读者看到的是四个指定起点的实算结果，样本 0 的距离不能当作整种采样器的质量分数。
+
+在“末次网络调用”处，三列的时间编号分别是 0、9、19。此时显示的“网络输入”还要更新一次才得到“最终图像”。若跟着写循环，应在构造管线后调用 `pipe.scheduler.set_timesteps(步数)`。本章采用的 DDIM 管线会按传入的配置新建调度器；只给传进去的旧对象设步数，管线内的对象仍读不到推理步数。[原生采样与断点复跑包](/labs/cifar-native-sampling/cifar-native-sampling.zip)
+
+打开最近邻表。对样本 0，两种 DDIM 图逐像素比较时都最接近第一批训练图的第 07416 行。把每块 8×8 像素平均后，DDIM 100 步图改为最接近第五批的第 03512 行，50 步图则选中第二批的第 08003 行。十二张图中有七张在换尺度后换了最近邻；用一个距离很小的例子来判断模型是否记住训练图，会把对“相似”的定义也带进结论。
 
 ### 8.11 从二进制图片到从零训练，不跳过数据身份
 

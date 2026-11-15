@@ -47,6 +47,8 @@ def make_pipe(unet, config, route, n):
     else:
         scheduler=DDIMScheduler.from_config(config,timestep_spacing="trailing",set_alpha_to_one=True)
         pipe=DDIMPipeline(unet,scheduler)
+    # DDIMPipeline creates its own scheduler from the supplied configuration.
+    scheduler=pipe.scheduler
     scheduler.set_timesteps(n)
     times=scheduler.timesteps.tolist()
     assert times==list(range(999,-1,-1000//n))

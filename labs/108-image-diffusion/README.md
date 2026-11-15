@@ -12,13 +12,17 @@ B01 的六次完整训练共 21,000 次优化器更新。B02 保存两种权重�
 
 ## C 部分的权重和数据读者入口
 
+2026-11-15。C01 已在全新的 CPython 3.12.16 CPU 环境中通过。31 份 wheel 与发布方摘要一致，Diffusers 0.35.2 从本地 safetensors 读回 328 个张量，全部 35,746,307 个参数值与原数据段吻合。固定版本的 Clean-FID 对 CIFAR-10 测试集第 0 行做逐通道浮点双三次缩放，从 NVIDIA 特征器计算出可重复的 2,048 维向量。Windows 中文路径通过二进制文件流加载 TorchScript，再运行上游包装器的前向计算。
+
+C02 的 DDPM1000、DDIM100、DDIM50 各生成四张图，每槽独立起点种子为 119000000 加槽号。三种方法合计 4,600 次网络调用。DDIM100 的第 0 槽在第 7 步退出后继续。每种采样器的第 0 槽另外通过库原生管线核对全部网络输入、最终显示数组和随机流。对十二张最终图在五万张原训练图中检索，两种距离定义有七次选中不同的近邻。[逐槽结果](../../research/first-edition-review/part16-c-native/samples) · [最近邻](../../research/first-edition-review/part16-c-native/nearest.json) · [复跑包](../../docs/public/labs/cifar-native-sampling/cifar-native-sampling.zip)
+
 从第 1612 节第 8.9 节的下载包取得核验器与参考清单，另从固定模型快照和数据作者处取得原始材料。在解压目录可用 Python 标准库执行以下命令。
 
 ```powershell
 python -B -X utf8 labs/108-image-diffusion/c_assets.py --weights diffusion_pytorch_model.safetensors --cifar cifar-10-binary.tar.gz --out my-assets
 ```
 
-核验器读过 328 个 float32 张量的实际数据，逐一比对结构并保存摘要，其中 48 个注意力参数需要从旧名映射到固定实现的名字。CIFAR-10 的 60,000 条原始记录有 60,000 个不同的像素摘要。按冻结规则得到 45,128 条训练、4,872 条开发和原有 10,000 条测试记录。逐行去向和三个排序后的 ID 表可下载复查。原权重、图集、特征器、训练环境在 C01 中分别记账；尚待加载预训练网络走完整条采样链。[实际材料清单](../../research/first-edition-review/part16-c-assets/dataset.json) · [读者核验包](../../docs/public/labs/cifar-diffusion-assets/cifar-diffusion-assets.zip)
+核验器读过 328 个 float32 张量的实际数据，逐一比对结构并保存摘要，其中 48 个注意力参数需要从旧名映射到固定实现的名字。CIFAR-10 的 60,000 条原始记录有 60,000 个不同的像素摘要。按冻结规则得到 45,128 条训练、4,872 条开发和原有 10,000 条测试记录。逐行去向和三个排序后的 ID 表可下载复查。C03 的大样本评价及后续从零训练仍保留完整设计。[实际材料清单](../../research/first-edition-review/part16-c-assets/dataset.json) · [读者核验包](../../docs/public/labs/cifar-diffusion-assets/cifar-diffusion-assets.zip)
 
 ## 早期设计与分阶段运行记录
 
