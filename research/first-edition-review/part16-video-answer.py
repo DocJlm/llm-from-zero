@@ -3,6 +3,7 @@ import argparse
 import gc
 import hashlib
 from importlib import metadata
+from contextlib import nullcontext
 import json
 import math
 import os
@@ -39,12 +40,18 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def map_checkpoint(weights, spec, backing, config):
+def map_checkpoint(weights, spec, backing, config, reuse=False):
     """Widen the verified BF16 payload exactly, then let the OS page read-only FP32 weights."""
-    assert weights.stat().st_size == spec["declared_bytes"] and digest(weights) == spec["upstream_lfs_sha256"]
-    with weights.open("rb") as source, backing.open("xb") as expanded:
-        size = struct.unpack("<Q", source.read(8))[0]
-        header = json.loads(source.read(size))
+    assert weights.stat().st_size == spec["declared_bytes"]
+    original_hash = hashlib.sha256()
+    with weights.open("rb") as source, backing.open("rb" if reuse else "xb") as expanded:
+        prefix = source.read(8)
+        size = struct.unpack("<Q", prefix)[0]
+        if size > 32*1024*1024:
+            raise ValueError("Invalid tensor header length")
+        header_bytes = source.read(size)
+        original_hash.update(prefix + header_bytes)
+        header = json.loads(header_bytes)
         header.pop("__metadata__", None)
         tensors = sorted(header.items(), key=lambda item:item[1]["data_offsets"][0])
         cursor = 0
@@ -54,9 +61,16 @@ def map_checkpoint(weights, spec, backing, config):
             cursor = b
         assert source.tell() + cursor == weights.stat().st_size
         while chunk := source.read(4*1024*1024):
+            original_hash.update(chunk)
             bits = np.frombuffer(chunk, dtype="<u2").astype("<u4")
             bits <<= 16
-            expanded.write(bits.tobytes())
+            payload = bits.tobytes()
+            if reuse:
+                if expanded.read(len(payload)) != payload:
+                    raise ValueError("Existing FP32 backing differs from the original checkpoint")
+            else:
+                expanded.write(payload)
+    assert original_hash.hexdigest() == spec["upstream_lfs_sha256"]
     assert backing.stat().st_size == 2*cursor
     with no_init_weights(), init_empty_weights(include_buffers=False):
         model = Qwen3VLForConditionalGeneration(config)
@@ -78,7 +92,7 @@ def map_checkpoint(weights, spec, backing, config):
                        checkpoint_sha256=spec["upstream_lfs_sha256"], mapped_fp32_bytes=backing.stat().st_size)
 
 
-def main(weights, inputs, out, scratch):
+def main(weights, inputs, out, scratch, fp32_cache):
     spec = read(LAB/"d-plan-v1.json")
     model_spec = spec["models"]["qwen3vl_2b"]
     source = read(inputs/"inputs.json")
@@ -102,9 +116,11 @@ def main(weights, inputs, out, scratch):
     gen.repetition_penalty = 1.0
     assert gen.eos_token_id == [151645,151643] and gen.pad_token_id == 151643
     out.mkdir(parents=True, exist_ok=False)
-    with tempfile.TemporaryDirectory(prefix="video-fp32-",dir=scratch,ignore_cleanup_errors=True) as temporary:
+    storage = nullcontext(None) if fp32_cache else tempfile.TemporaryDirectory(prefix="video-fp32-",dir=scratch,ignore_cleanup_errors=True)
+    with storage as temporary:
         start = time.perf_counter()
-        model, loading = map_checkpoint(weights, model_spec["weight"], Path(temporary)/"weights.fp32", config)
+        backing = fp32_cache if fp32_cache else Path(temporary)/"weights.fp32"
+        model, loading = map_checkpoint(weights, model_spec["weight"], backing, config, reuse=bool(fp32_cache))
         assert config.vision_config._attn_implementation == config.text_config._attn_implementation == "eager"
         write(out/"run.json", dict(model=source["model"], revision=source["revision"], loading=loading,
               load_and_expand_seconds=time.perf_counter()-start, attention="eager", device="CPU", dtype="float32", threads=1,
@@ -149,5 +165,6 @@ if __name__=="__main__":
     parser.add_argument("--inputs",type=Path,default=Path(__file__).resolve().parent/"part16-video-record")
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--scratch",type=Path,help="Existing scratch directory with space for the 8.51 GB temporary mapping.")
+    parser.add_argument("--fp32-cache",type=Path,help="Existing expanded raw FP32 file. Every byte is checked against the source before use.")
     args=parser.parse_args()
-    main(args.weights,args.inputs,args.out,args.scratch)
+    main(args.weights,args.inputs,args.out,args.scratch,args.fp32_cache)

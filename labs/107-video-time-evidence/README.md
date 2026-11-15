@@ -1,5 +1,11 @@
 # Lab107：从视频时间轴到可回看的证据
 
+## 三种抽帧条件的完整模型作答
+
+2026-11-15。用固定 Qwen3-VL-2B-Instruct 对 D02 的 13、8、4 帧输入逐项生成，均为单线程 CPU FP32、eager 注意力、贪心解码。三个原始回答都是 B，并均生成结束标记。按各自可见的画面，参考依次是 B、C、C。输入数组、提示、生成 token 与停止原因保存在 research/first-edition-review/part16-video-record。第一次在工作盘上载入模型后，首个请求因分页开销中断。保留该次记录，随后在 SSD 上逐块核验同一份 FP32 权重并完成三项。
+
+1611 第 3 节提供实际帧、模型时间文字与回答的切换，以及视频时间证据下载包。从包内 START.txt 进入，可单独复核时间轴、媒体、三个结构实验、处理器或整个 D02。公开权重和上游来源由程序根据固定身份另行获取。下文按日期保留各阶段的范围。
+
 2026-10-17：A/B/C1/C2/C3已有各自有限运行，D完整实验设计114作业保持未执行。视频章八节98主小节与六完整解答已合并，并完成分段作者语义审校；最新严格静态v18通过291公式/73显示、32来源、八正文内链。七个交互与[正式1611](../../docs/zh-cn/course/16-multimodal/video-time-evidence.md)已接入并通过作者本地网站验收；最新记录为[video-integration-acceptance-v1.json](../../research/video-integration-acceptance-v1.json)。旧实验和失败记录不重跑、不改写；完整路线见[1611设计](../../research/reading/multimodal-video-intake-design-v1.md)。
 
 | 层 | 要回答的问题 | 当前状态 |
