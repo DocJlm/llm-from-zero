@@ -1,5 +1,7 @@
 # Lab109：潜表示与条件图像生成
 
+2026-11-15。G-AE、G-KL、G-VQ、G-PIX-denoiser、G-LAT-denoiser 五项构建实验已按原名称完成。在单线程 FP32 CPU、CPython 3.12.16、Torch 2.9.1+cpu、NumPy 1.26.4 下，用两张训练侧原图及固定探针核对逐变量初始化、前向、反向和状态重载。潜去噪器用给定 8×8 潜输入检验接口，未使用训练过的编码缓存。VQ 两张图的 128 个位置命中 18 个码；码本无来自重建项的直接梯度。五个模型的优化器更新数均为零。下文保留早期设计与核验范围。[实际结果](../../research/first-edition-review/part16-latent-gates) · [计算入口](b_gate.py) · [读者下载包](../../docs/public/labs/latent-construction/latent-construction.zip)
+
 > 2026-10-18类别映射补充：核Lab110八类时发现旧LDM index_synset的360（水獭）/417（气球）WNID冲突，见[两项勘误](../../research/reading/multimodal-imagenet-classmap-errata-v1.md)。本Lab原选25/187/448/992四类另核一致；完整1000类目录映射仍须逐项核验，不能由四类正确推断全表正确。旧源/规格/结果保持，所有模型作业仍未启动。
 
 目前已固定原创图形输入、划分、评分合同、A层既有算例索引，以及B/C/D的分层实验设计。D已补齐C跨表资源门槛的定义，实际运行门槛仍未通过；完整模型训练和采样均未执行，也没有完整实验执行器。新建环境先读[版本补充说明](ENVIRONMENT_ADDENDUM_V1.md)，旧运行报告的观测版本不直接充当安装配方。
