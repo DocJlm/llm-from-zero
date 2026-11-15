@@ -7,6 +7,7 @@ import hashlib
 import json
 import platform
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -215,10 +216,14 @@ def main():
     freeze=json.loads(freeze_path.read_text(encoding='utf-8'))
     for item in freeze['frozen_files']:check(identity(ROOT/item['path'])==item,'Frozen identity '+item['path'])
     plan_path=LAB/'media-plan-v1.json';plan=json.loads(plan_path.read_text(encoding='utf-8'))
-    tools={t['name']:t['executable'] for t in plan['tools']}
+    tools={}
     for tool in plan['tools']:
-        b=Path(tool['executable']).read_bytes()
+        original = Path(tool['executable'])
+        executable = str(original) if original.is_file() else shutil.which(tool['name'])
+        check(executable is not None, 'Install the pinned binary on PATH: '+tool['name'])
+        b=Path(executable).read_bytes()
         check(len(b)==tool['bytes'] and hashlib.sha256(b).hexdigest()==tool['sha256'],'Pinned tool binary '+tool['name'])
+        tools[tool['name']]=executable
     out.mkdir(parents=True,exist_ok=False);(out/'commands').mkdir();(out/'previews').mkdir()
     for src,name in [(plan_path,'declared-plan.json'),(LAB/'MEDIA_SPEC_V1.md','execution-spec.md'),
                      (Path(__file__).resolve(),'probe-source.py')]:

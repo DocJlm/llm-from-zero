@@ -55,7 +55,7 @@ def verify(path, sha, size=None):
     return actual
 
 
-def load_runtime(report):
+def load_runtime(report, runtime_only=False):
     for name, sha in FROZEN.items():
         report['frozen_files'].append(verify(LAB/name,sha))
     manifests = []
@@ -63,7 +63,9 @@ def load_runtime(report):
         report['manifests'].append(verify(ROOT/name,sha))
         manifests.append(json.loads((ROOT/name).read_text(encoding='utf-8')))
     source, dependency = manifests
-    for item in source['files'] + source['metadata'] + dependency['files'] + [dependency['wheel'],dependency['metadata']]:
+    provenance = source['metadata'] + [dependency['metadata']]
+    report['acquisition_metadata_not_checked'] = [item['path'] for item in provenance] if runtime_only else []
+    for item in source['files'] + dependency['files'] + [dependency['wheel']] + ([] if runtime_only else provenance):
         report['verified_cached_files'].append(verify(ROOT/item['path'],item['sha256'],item['bytes']))
     package_root = (ROOT/dependency['isolated_package_root']).resolve()
     sys.path.insert(0,str(package_root))
@@ -156,6 +158,8 @@ def compare(actual, expected, atol, rtol):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',required=True)
+    parser.add_argument('--runtime-only', action='store_true',
+                        help='Verify every frozen source, wheel and extracted file. Omit historical acquisition API responses.')
     args=parser.parse_args()
     if not __debug__: parser.error('Do not execute with Python optimization')
     out=Path(args.out).resolve()
@@ -167,7 +171,7 @@ def main():
                 extracted_nodes=[],authored_code=[identity(Path(__file__)),identity(LAB/'timesformer_c3.py')],cases=[],passed=False)
     status=1
     try:
-        runtime=load_runtime(report)
+        runtime=load_runtime(report, args.runtime_only)
         from timesformer_c3 import run_case
         inputs=json.loads((LAB/'timesformer-c3-inputs-v1.json').read_text(encoding='utf-8'))
         expected=json.loads((LAB/'timesformer-c3-expected-v1.json').read_text(encoding='utf-8'))
