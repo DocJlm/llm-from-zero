@@ -128,10 +128,10 @@ sources:
     version: 同提交521行全文；时间列表与step目标、裁剪及末端行为另作有限库检查
   - title: 本章固定的无条件图像模型快照
     url: https://huggingface.co/google/ddpm-cifar10-32/tree/267b167dc01f0e4e61923ea244e8b988f84deb80
-    version: 五个配置与文字小文件已读；权重大小及LFS身份来自元数据，未加载预训练权重
+    version: 已读五个配置与文字文件，核对 safetensors 整文件及 328 个参数数据段，尚待在采样链加载
   - title: CIFAR作者的数据格式说明
     url: https://cave.cs.toronto.edu/kriz/cifar.html
-    version: 采用binary文件结构及原始训练测试划分；技术报告未全文阅读，图集未下载
+    version: 读取并核对 binary 版六批全部 60000 条记录，采用作者网页的类别和通道说明；技术报告未全文阅读
   - title: PyTorch的分布式梯度平均与no_sync
     url: https://docs.pytorch.org/docs/2.9/generated/torch.nn.parallel.DistributedDataParallel.html
     version: 2.9文档采用段；构造同步、输入分工、梯度归约、累积和桶视图，非整页通读或多卡实跑
@@ -2149,6 +2149,10 @@ B每个最终EMA运行DDPM256、DDIM64和DDIM16，各配采样种子11、22。�
 从公开权重采样和从零训练要分开目录与结论。前者检查给定权重在所选实现和采样器下的行为；后者重新初始化，同一结构并不意味着重现了原论文的数据、初始化和训练设置。
 
 新环境按补充说明采用CPython3.12系列，并锁实际补丁号、CPU/CUDA构建与依赖文件身份。记录中出现一个版本号，不等于安装配方已经验证。读者取得实际权重和图集后，还须核本地完整文件、张量与数据结构；当前元数据里的哈希不能替代这个动作。
+
+打开权重清单，找 `down_blocks.1.attentions.0.query.weight`。文件中保存的是这串旧名，固定代码用 `down_blocks.1.attentions.0.to_q.weight` 找它。六处注意力各有四组投影，每组有权重与偏置，因此有 48 个名字要对应。核验器依次读取 328 个张量的数据段，检查形状、长度和摘要。读完参数后，还要把它们装进模型、实际走完反向链，才能看到它生成的图。
+
+再打开图集的第一条记录。开头一个字节是类别，接下来先放整张图的 1,024 个红色值，再放绿色与蓝色。核验器用这 3,072 个像素字节给每张图算摘要。六个批文件的 60,000 条记录在这项检查中各有不同的摘要。保留官方测试集 10,000 条，把其余 50,000 条按本书固定规则分开，实际分到训练集 45,128 条、开发集 4,872 条。换角度拍摄的同一物体可能有两个不同摘要，这项检查只能回答像素是否完全相同。[权重和图集核验包](/labs/cifar-diffusion-assets/cifar-diffusion-assets.zip) · [数据作者的说明与技术报告入口](https://cave.cs.toronto.edu/kriz/cifar.html)
 
 ### 8.10 先核实际时间列表，再让库完成反向链
 
