@@ -150,9 +150,10 @@ def check(record, route, seed):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--record",type=Path,default=HERE/"part16-first-stage")
+    p.add_argument("--seed",type=int,choices=(101,202,303),default=101)
     p.add_argument("--out",type=Path,required=True)
     a=p.parse_args()
-    setup(101)
-    result=[check(a.record,route,101) for route in ("AE","KL","VQ")]
+    setup(a.seed)
+    result=[check(a.record,route,a.seed) for route in ("AE","KL","VQ")]
     a.out.write_bytes((json.dumps(result,indent=2)+"\n").encode())
     print(sum(r["checked_reconstructions"] for r in result))
