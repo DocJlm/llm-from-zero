@@ -1,5 +1,7 @@
 # Lab109：潜表示与条件图像生成
 
+2026-12-09。像素、普通 AE、KL、VQ 各用种子 101 完成 6,000 步条件去噪训练，共 24,000 次参数更新、576,000 次样本呈现。对训练、开发、组合留出分别取八个固定时间，逐图比较零预测与四种模型预测。开发集有条件 EMA 的八点均值依次为 0.04351、0.21657、0.52626、0.29104，对应的零预测为 1.00238、0.99705、1.00131、0.99420。另核 KL 开发集照抄含噪输入的误差，从第 1 个时间的 1.95160 降至第 256 个时间的 0.00000174。种子 202、303 和生成分布评价仍待执行。[训练与评估原件](../../research/first-edition-review/part16-conditional-diffusion) · [八点诊断程序](b_denoising_measure.py) · [读者复算包](../../docs/public/labs/denoising-diagnostics/denoising-diagnostics.zip)
+
 2026-12-09。四个条件去噪训练恢复实验已经完成。每条路线把连续 20 步与两个进程分别完成的 7 步、13 步逐项比较，总共执行 160 次诊断更新。像素路线用原图，三条潜路线读取种子 101 的冻结缓存。打开报告中的 `ema_exercise`，可查看用原始权重顶替第 7 步 EMA 对两张固定输入的影响。终点探针包含原始模型和平均模型各自的噪声预测。[训练程序](b_diffusion_train.py) · [连续与断点对照](b_diffusion_resume.py) · [四路结果](../../research/first-edition-review/part16-conditional-diffusion/recovery) · [读者实验包](../../docs/public/labs/conditional-denoiser-recovery/conditional-denoiser-recovery.zip)
 
 2026-12-09。普通 AE、KL 与 VQ 已分别完成 20 步连续训练和第 7 步恢复对照，并各用种子 101 完成 3,000 步 CPU 训练。三条路线在 216 张训练、72 张开发与 96 张组合留出图上重建。普通 AE 在三个划分的模板通过数依次为 216、42、11，VQ 为 195、1、0，KL 后验均值为 0、0、0；KL 另存四次独立抽样的逐图结果。216 条训练记录各用自己的最终权重导出潜缓存。本次训练覆盖第一阶段的一个种子，条件去噪与生成另计。[运行记录与缓存](../../research/first-edition-review/part16-first-stage) · [训练入口](b_first_train.py) · [重建与导出](b_first_measure.py) · [读者实验包](../../docs/public/labs/first-stage-reconstruction/first-stage-reconstruction.zip)
