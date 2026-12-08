@@ -1,5 +1,7 @@
 # Lab109：潜表示与条件图像生成
 
+2026-12-09。训练种子 101 的四条路线完成 20 个训练后 DDIM 采样作业和 4 个初始网络对照。每个作业按 24 种条件各生成 128 张，保存了全部 73,728 张浮点输出及逐槽原始评分。16 步实验比较引导强度 1/3 和采样种子 11/22，64 步实验固定强度 1、采样种子 11 比较有无去噪训练。按单一设置报告质量：VQ 在种子 11、16 步、强度 1 的 3,072 张中有 3 张进入接受半径，3 张的条件都不符。换种子 22，此设置有 4 张被接受，其中 1 张符合请求。其余采样设置及训练种子使用各自的计划和记录。[采样程序](b_conditional_sample.py) · [配对评分与全部分母](../../research/first-edition-review/part16-conditional-diffusion/sample-summary.json) · [读者实验包](../../docs/public/labs/conditional-ddim/conditional-ddim.zip)
+
 2026-12-09。像素、普通 AE、KL、VQ 各用种子 101 完成 6,000 步条件去噪训练，共 24,000 次参数更新、576,000 次样本呈现。对训练、开发、组合留出分别取八个固定时间，逐图比较零预测与四种模型预测。开发集有条件 EMA 的八点均值依次为 0.04351、0.21657、0.52626、0.29104，对应的零预测为 1.00238、0.99705、1.00131、0.99420。另核 KL 开发集照抄含噪输入的误差，从第 1 个时间的 1.95160 降至第 256 个时间的 0.00000174。种子 202、303 和生成分布评价仍待执行。[训练与评估原件](../../research/first-edition-review/part16-conditional-diffusion) · [八点诊断程序](b_denoising_measure.py) · [读者复算包](../../docs/public/labs/denoising-diagnostics/denoising-diagnostics.zip)
 
 2026-12-09。四个条件去噪训练恢复实验已经完成。每条路线把连续 20 步与两个进程分别完成的 7 步、13 步逐项比较，总共执行 160 次诊断更新。像素路线用原图，三条潜路线读取种子 101 的冻结缓存。打开报告中的 `ema_exercise`，可查看用原始权重顶替第 7 步 EMA 对两张固定输入的影响。终点探针包含原始模型和平均模型各自的噪声预测。[训练程序](b_diffusion_train.py) · [连续与断点对照](b_diffusion_resume.py) · [四路结果](../../research/first-edition-review/part16-conditional-diffusion/recovery) · [读者实验包](../../docs/public/labs/conditional-denoiser-recovery/conditional-denoiser-recovery.zip)
