@@ -1,0 +1,71 @@
+{
+  "browser": "158.0.8127.108",
+  "dpr": 1,
+  "records": [
+    {
+      "css": [
+        64,
+        16
+      ],
+      "bitmap": [
+        128,
+        32
+      ],
+      "localClick": [
+        48,
+        8
+      ],
+      "bitmapPoint": [
+        96,
+        16
+      ],
+      "rgba": [
+        32,
+        64,
+        96,
+        255
+      ]
+    },
+    {
+      "css": [
+        256,
+        64
+      ],
+      "bitmap": [
+        128,
+        32
+      ],
+      "localClick": [
+        192,
+        32
+      ],
+      "bitmapPoint": [
+        96,
+        16
+      ],
+      "rgba": [
+        32,
+        64,
+        96,
+        255
+      ]
+    }
+  ],
+  "overlap": {
+    "original": [
+      255,
+      0,
+      0,
+      255
+    ],
+    "grouped": [
+      0,
+      0,
+      255,
+      255
+    ]
+  },
+  "method": "async page => {\n  const browser=page.context().browser();\n  const records=[];\n  for (const cssWidth of [64,256]) {\n    await page.setContent('<canvas width=\"128\" height=\"32\" style=\"display:block;width:'+cssWidth+'px;height:'+cssWidth/4+'px\"></canvas>');\n    await page.evaluate(() => {\n      const c=document.querySelector('canvas'),ctx=c.getContext('2d');\n      ctx.fillStyle='#204060';ctx.fillRect(96,16,1,1);\n      c.addEventListener('click',ev=>{\n        const rect=c.getBoundingClientRect(),dx=ev.clientX-rect.left,dy=ev.clientY-rect.top;\n        const x=Math.floor(dx*c.width/rect.width),y=Math.floor(dy*c.height/rect.height);\n        window.result={css:[rect.width,rect.height],bitmap:[c.width,c.height],localClick:[dx,dy],bitmapPoint:[x,y],rgba:[...ctx.getImageData(x,y,1,1).data]};\n      });\n    });\n    const canvas=page.locator('canvas');\n    await canvas.click({position:{x:cssWidth*.75,y:cssWidth/8}});\n    records.push(await page.evaluate(()=>window.result));\n  }\n  const overlap=await page.evaluate(()=>{\n    const c=document.createElement('canvas'); c.width=2;c.height=2;\n    const ctx=c.getContext('2d');\n    function paint(colors){ctx.clearRect(0,0,2,2);for(const [style,x,y] of colors){ctx.fillStyle=style;ctx.fillRect(x,y,2,2);}return [...ctx.getImageData(1,1,1,1).data];}\n    const red=['red',0,0],top=['red',1,1],blue=['blue',0,0];\n    return {original:paint([red,blue,top]),grouped:paint([red,top,blue])};\n  });\n  return {browser:browser.version(),dpr:await page.evaluate(()=>devicePixelRatio),records,overlap};\n}",
+  "scope": "Two CSS sizes on a borderless untransformed canvas; actual browser clicks, not upstream components or FPS benchmarks.",
+  "standard": "https://html.spec.whatwg.org/multipage/canvas.html#the-canvas-element"
+}
