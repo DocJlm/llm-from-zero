@@ -1,4 +1,6 @@
 """Build a reader archive for the three seed-101 Lab109 first stages."""
+import hashlib
+import json
 from pathlib import Path
 from part16_reader_archive import pack
 
@@ -10,8 +12,16 @@ NAME="first-stage-reconstruction"
 
 
 if __name__=="__main__":
+    historical = REC / "training-source/b_first_train.py"
+    original = historical.read_bytes()
+    current = (LAB / "b_first_train.py").read_bytes()
+    cli = b'if __name__=="__main__":'
+    assert cli in current and current.partition(cli)[0] == original.partition(cli)[0]
+    for route in ("AE", "KL", "VQ"):
+        receipt = json.loads((REC / "train" / f"AT-{route}-101/report.json").read_bytes())
+        assert receipt["binding"]["sources"]["b_first_train.py"] == hashlib.sha256(original).hexdigest()
     files=[ROOT/"LICENSE.md",ROOT/"THIRD_PARTY_NOTICES.md",HERE/"part16-first-check.py",
-           HERE/"part16-first-figure.py",REC/"environment-restored.json",
+           HERE/"part16-first-figure.py",REC/"environment-restored.json",REC/"training-source/b_first_train.py",
            ROOT/"docs/public/labs/first-reconstruction/checkpoints.png"]
     files += [LAB/n for n in ("b_gate.py","b_models.py","b_materials.py","b_first_train.py","b_first_resume.py",
                               "b_first_measure.py","b-design-v1.json","b-inputs-v1.json","b-layout-v1.json",
@@ -30,6 +40,8 @@ if __name__=="__main__":
     instructions="""Lab109 · 训练后的重建与潜缓存
 
 三个模型都用种子 101 训练了 3,000 步。打开 research/first-edition-review/part16-first-stage/evaluation，在 AR 目录对照三个划分的逐图 JSON 与原始浮点数组，从 X 目录读取训练集 216 条的冻结潜表示。AR 的 MSE 在 0 到 1 的显示尺度上计算，前景包含五个细线像素。KL 的 mode 使用后验均值，draw0 至 draw3 分别保存独立的后验样本及其噪声，每张图四次误差的均值另存。全部模型的最终检查点随包提供。中间检查点可自行重建。
+
+种子 101 实际训练时使用的程序原件在 research/first-edition-review/part16-first-stage/training-source。labs 下的训练入口收紧了可选作业名，避免把条件去噪的恢复实验传给第一阶段训练器。两份程序的训练与保存逻辑逐字相同。新做恢复与训练请配套使用自己新产生的构建和恢复记录。要接着旧的中间检查点训练，应在单独的解压副本中将原件放回 labs/109-latent-image-generation/b_first_train.py，并使用该检查点绑定的原构建记录。
 
 复算使用 CPython 3.12 及固定 CPU wheel。下列命令在解压后含有 labs 和 research 的目录运行。Windows x64 读者可用已附的发行文件清单下载到 wheels，再安装到独立环境。
 python -m pip download --no-deps --require-hashes -r labs/109-latent-image-generation/requirements-cpu-win-py312.txt --dest wheels

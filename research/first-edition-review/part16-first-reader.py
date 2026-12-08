@@ -36,6 +36,9 @@ def replay(archive,wheels):
         lab=Path("labs/109-latent-image-generation")
         def run(script,*args):
             subprocess.run([sys.executable,"-B","-X","utf8",str(script),*map(str,args)],cwd=root,check=True)
+        rejected = subprocess.run([sys.executable, "-B", str(lab/"b_first_train.py"), "--job", "R-AE-diff",
+                                   "--gates", "unused", "--out", "unexpected-run"], cwd=root, capture_output=True)
+        assert rejected.returncode == 2 and b"invalid choice" in rejected.stderr and not (root/"unexpected-run").exists()
         run(rec.parent/"part16-first-check.py","--out","independent.json")
         proof=read(root/"independent.json")
         assert sum(j["checked_reconstructions"] for j in proof)==2688
@@ -67,7 +70,8 @@ def replay(archive,wheels):
             assert a[k]==b[k],k
     return dict(archive_sha256=manifest["sha256"],members=len(manifest["members"]),first_stage_seed=101,
                 reproduced_reconstructions=2688,matched_output_arrays=arrays,reproduced_train_cache_rows=648,
-                matched_recovery_steps=20,reader_diagnostic_updates=40,full_train_reruns=0)
+                matched_recovery_steps=20,reader_diagnostic_updates=40,full_train_reruns=0,
+                first_stage_rejects_denoiser_job=True)
 
 
 if __name__=="__main__":

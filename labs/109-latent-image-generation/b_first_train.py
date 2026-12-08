@@ -242,7 +242,9 @@ def train(args,job):
 if __name__=="__main__":
     jobs=job_table()
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--job",required=True,choices=[j for j,s in jobs.items() if s["group"] in {"R","AT"} and s["route"] in ROUTES])
+    permitted = [name for name, spec in jobs.items()
+                 if spec["group"] == "AT" or (spec["group"] == "R" and name == "R-" + spec["route"])]
+    parser.add_argument("--job",required=True,choices=permitted)
     for flag in ("gates","out"):parser.add_argument("--"+flag,type=Path,required=True)
     parser.add_argument("--recovery",type=Path)
     parser.add_argument("--resume",type=Path)
