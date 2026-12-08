@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-09，1613 / Lab109。像素和三种潜表示在种子 101 各完成 6,000 步条件去噪训练。在全部 384 张图、8 个指定时间上逐图核对 raw/EMA 和有条件/空条件的 49,152 份预测。网站提供四路线误差曲线、逐格数据和可复算的最终权重。开发集八点有条件 EMA 误差依次是 0.04351、0.21657、0.52626、0.29104。另用同一份 KL 噪声验证了在末端直接抄输入的误差为 0.00000174。生产页面下载的 62 文件实验包在独立环境重现 96 格、61,440 个逐图分数（含零预测）。[网页检查](research/first-edition-review/part16-lab109-noise-browser.json) · [下载包复算](research/first-edition-review/part16-lab109-noise-reader.json) · [实际训练和诊断](research/first-edition-review/part16-conditional-diffusion)
+>
+> 主线下一步用训练好的种子 101 权重核对 Lab109 的固定起点、DDIM 时间表、条件与空条件预测、预注册生成槽和未训练去噪器对照。第一阶段及去噪的种子 202、303 仍待执行；已完成的去噪预测不计为图像生成。接口入门与后端接口开发两个单元本批新读 12 个译本，固定清单还有 1,177 个文本路径待核。
+
 > 2026-12-09，1613 / Lab109。像素、普通 AE、KL、VQ 的四个去噪恢复实验各完成连续 20 步和跨进程 7+13 步。每步训练随机输入、损失、raw/EMA 与 Adam 均对齐；另由网页下载包重跑全部四条路线，并从包内原始第 7 步检查点分别恢复到第 8 步，读者复跑共执行 164 次更新。生产构建 26a0c4a3f、507 项测试通过，手机及桌面核对四路表格和实际下载。三条潜路线种子 101 各完成 6,000 次正式训练及八点去噪检查，像素路线单列记录。[恢复证据](research/first-edition-review/part16-conditional-diffusion/recovery) · [下载包复跑](research/first-edition-review/part16-denoiser-reader.json)。
 
 > 2026-12-09，1613 / Lab109。种子 101 的普通 AE、KL、VQ 各完成 3,000 步 CPU 训练，每步 24 张。三条路线先分别通过连续 20 步与 7+13 步恢复。训练集 216、开发集 72、组合留出 96 张，共保存 2,688 次重建及逐图评分。留出集的模板通过数为普通 AE 11/96、KL 均值 0/96、VQ 0/96；KL 四次独立抽样分别为 11、7、8、15。每路线从 216 张训练图导出冻结缓存并通过 0.01 nats/image 的终点检查。CPU 训练与读者页面提交为 8129c24ac。[章节](docs/zh-cn/course/16-multimodal/latent-image-generation.md) · [实验入口](labs/109-latent-image-generation/README.md) · [逐项复核](research/first-edition-review/part16-first-stage/independent.json)
