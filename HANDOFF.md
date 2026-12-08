@@ -1,5 +1,7 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-09，1613 / Lab109。像素、普通 AE、KL、VQ 的四个去噪恢复实验各完成连续 20 步和跨进程 7+13 步。每步训练随机输入、损失、raw/EMA 与 Adam 均对齐；另由网页下载包重跑全部四条路线，并从包内原始第 7 步检查点分别恢复到第 8 步，读者复跑共执行 164 次更新。生产构建 26a0c4a3f、507 项测试通过，手机及桌面核对四路表格和实际下载。三条潜路线种子 101 各完成 6,000 次正式训练及八点去噪检查，像素路线单列记录。[恢复证据](research/first-edition-review/part16-conditional-diffusion/recovery) · [下载包复跑](research/first-edition-review/part16-denoiser-reader.json)。
+
 > 2026-12-09，1613 / Lab109。种子 101 的普通 AE、KL、VQ 各完成 3,000 步 CPU 训练，每步 24 张。三条路线先分别通过连续 20 步与 7+13 步恢复。训练集 216、开发集 72、组合留出 96 张，共保存 2,688 次重建及逐图评分。留出集的模板通过数为普通 AE 11/96、KL 均值 0/96、VQ 0/96；KL 四次独立抽样分别为 11、7、8、15。每路线从 216 张训练图导出冻结缓存并通过 0.01 nats/image 的终点检查。CPU 训练与读者页面提交为 8129c24ac。[章节](docs/zh-cn/course/16-multimodal/latent-image-generation.md) · [实验入口](labs/109-latent-image-generation/README.md) · [逐项复核](research/first-edition-review/part16-first-stage/independent.json)
 >
 > 读者从网页下载含 125 个成员的实验包，独立环境复算全部重建和缓存，并重现 KL 的第 7 步恢复。390/1280 像素浏览器共核对 360 幅画布，507 项测试通过。[读者复跑](research/first-edition-review/part16-first-reader.json) · [网页检查](research/first-edition-review/part16-first-browser.json)
