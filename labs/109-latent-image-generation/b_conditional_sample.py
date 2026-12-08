@@ -1,13 +1,16 @@
 """Run one frozen Lab109 DDIM generation job on the original full list of conditional slots."""
 import argparse
 import json
+import platform
 import shutil
+import sys
 import time
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
+import PIL
 import torch
 
 from b_first_train import LAB, MATERIAL, digest, job_table, peak_memory, read, save_json, setup, tensor_sha
@@ -153,6 +156,9 @@ class Experiment:
         self.binding = dict(job=job, sources={p:digest(LAB/p) for p in ("b_conditional_sample.py","b_materials.py","b_models.py")},
                             models=identity, initial_sha256=tensor_sha(self.start), initial_shape=list(self.start.shape),
                             start_family=family, times=self.times, radius=self.radius, material_sha256=digest(MATERIAL/"report.json"))
+        self.binding["sampling_environment"] = dict(python=platform.python_version(), os=platform.platform(),
+            base_executable_sha256=digest(Path(sys._base_executable)), torch=str(torch.__version__), numpy=np.__version__,
+            pillow=PIL.__version__, threads=torch.get_num_threads(), deterministic=torch.are_deterministic_algorithms_enabled())
 
     def generate(self, condition, path):
         job = self.job
@@ -234,6 +240,18 @@ def run(a):
         if read(a.resume_from/"plan.json") != exp.binding or previous["plan_sha256"] != digest(a.resume_from/"plan.json"):
             raise ValueError("Previous samples used a different initial tensor, model or protocol")
     out = a.out
+    if out.is_dir() and a.resume_from is None and a.stop_after_conditions == 24:
+        plan_file = out / "plan.json"
+        existing = read(out/"report.json")
+        if (existing["status"] != "complete" or existing["plan_sha256"] != digest(plan_file)
+                or read(plan_file) != exp.binding or len(existing["shards"]) != len(exp.conditions)):
+            raise ValueError("Choose a new directory for a different or unfinished sampling job")
+        for i, name in enumerate(exp.conditions):
+            rows = saved_rows(out/name,i,exp,existing["shards"][name])
+            if exp.condition_metrics(i,rows) != existing["condition_results"][i]:
+                raise ValueError("Saved condition scores differ from their full slot records")
+        print(a.job,"verified existing complete job",flush=True)
+        return
     out.mkdir(parents=True,exist_ok=False)
     save_json(out/"plan.json", exp.binding)
     shards = {}
