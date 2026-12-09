@@ -19,10 +19,23 @@ prerequisites:
     title: 不下载模型，也能把参数数清楚
     link: /zh-cn/labs/count-model-parameters
 related:
+  - lab-count-model-parameters
   - paper-smollm-training
   - model-pythia
   - resource-memory-ledger
 sources:
+  - title: SmolLM2-135M · 配置和权重文件
+    url: https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2
+    version: 93efa2f097d58c2a74874c7e644dbc9b0cee75a2，2026-12-09 复核 1 份文件头。
+  - title: SmolLM2-360M · 配置和权重文件
+    url: https://huggingface.co/HuggingFaceTB/SmolLM2-360M/tree/f8027fd0eaeea54caa13c31d31b9fdc459c38b49
+    version: f8027fd0eaeea54caa13c31d31b9fdc459c38b49，2026-12-09 复核 1 份文件头。
+  - title: SmolLM2-1.7B · 配置和权重文件
+    url: https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B/tree/effd688a12921b4cc83e3312b6feb579f70f9c71
+    version: effd688a12921b4cc83e3312b6feb579f70f9c71，2026-12-09 复核 1 份文件头。
+  - title: SmolLM3-3B · 配置和权重文件
+    url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B/tree/a07cc9a04f16550a088caea529712d1d335b0ac1
+    version: a07cc9a04f16550a088caea529712d1d335b0ac1，2026-12-09 复核 2 份文件头。
   - title: SmolLM官方发布说明
     url: https://huggingface.co/blog/smollm
     version: blog仓库e59fe9267cd24ecf0fe431eb7a38ec933789cc38
@@ -230,12 +243,16 @@ $$
 
 **第三本：训练过程。** 全量 AdamW 训练还要存梯度、主权重和两个优化器统计量。一种实现采用 BF16 权重2字节、BF16梯度2字节、FP32主权重4字节、FP32一阶与二阶统计量各4字节，合计16字节/参数；若梯度存FP32，则是18字节/参数。不同框架不一定采用同一组合。
 
+<div class="measurements" tabindex="0" role="region" aria-label="四种规模的资源估算，宽表可横向滚动">
+
 | 模型 | 精确参数数 | BF16权重 | batch=1、8k的BF16 KV | 全量训练状态，16—18字节/参数 |
 |---|---:|---:|---:|---:|
 | 135M | 134,515,008 | 0.251 GiB | 0.1758 GiB | 2.00—2.25 GiB |
 | 360M | 361,821,120 | 0.674 GiB | 0.3125 GiB | 5.39—6.07 GiB |
 | 1.7B | 1,711,376,384 | 3.188 GiB | 1.5000 GiB | 25.50—28.69 GiB |
 | 3B | 3,075,098,624 | 5.728 GiB | 0.5625 GiB | 45.82—51.55 GiB |
+
+</div>
 
 表中推理假定启用普通未量化KV缓存；实际运行也要核对 `use_cache` 等设置。训练状态列**不含激活、临时计算、分布式通信缓冲**，也不把推理 KV 列加进训练。训练通常保留用于反向传播的激活，和自回归推理缓存是不同用途。1.7B 的 KV 反而比 3B 大，是因为前者使用 32 个 KV 头，后者只有 4 个，不能只按总参数比较。
 
@@ -249,6 +266,14 @@ $$
 | 多卡 | 更长序列、全量训练、较高吞吐 | 权重/梯度怎样分片、通信和有效token batch，而非把单卡显存简单相加 |
 
 LoRA 只训练附加的低秩矩阵，减少可训练参数及其梯度、优化器状态；它仍然要加载基础模型，并保留反向计算所需内容。QLoRA 再压缩基础权重，也不是把整次训练所有张量都变成4位。有关各项内存的拆分见[显存账本](../resources/memory-ledger)。
+
+### 先拿一个文件检查算式 {#weight-files}
+
+135M 这一行到底是怎么核对的？先用下面的程序从层数、矩阵形状推得 134,515,008 个参数。再看这个版本的权重文件，里面有 272 个张量，类型都是 BF16。逐个把各维长度相乘再相加，也得到 134,515,008。这个配置共享输入、输出两张表的权重，文件中只存一份。
+
+每个数占两个字节，数据区共 269,030,016 字节。加上 30,536 字节的文件头，才是文件长度 269,060,552 字节。对照 [Pythia 的文件](../labs/count-model-parameters#stored-elements)，就知道为什么不能给所有模型都套用“文件长度除以 2”。
+
+3B 则分成两个文件。第一份存 2,483,142,656 个数，第二份存 591,955,968 个。两边没有重名张量，相加后才对得上表格。两份文件合计 6,150,235,008 字节，含文件头。在磁盘上分成两份便于保存和传输，推理时放到几张卡上仍由加载方式决定。
 
 ### 一个不下载权重的核算程序
 

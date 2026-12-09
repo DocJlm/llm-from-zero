@@ -209,10 +209,14 @@ python labs/02-model-budget/count_model.py --width 1024 --feedforward 4096
 python labs/02-model-budget/storage.py
 ```
 
+<div class="measurements" tabindex="0" role="region" aria-label="两个文件的元素数和字节数，宽表可横向滚动">
+
 | 固定提交 | 存储元素 | 张量数据（字节） | 含长度字段的文件头（字节） | 全文件（字节） |
 |---|---:|---:|---:|---:|
 | [a39f36b1](https://huggingface.co/EleutherAI/pythia-70m/tree/a39f36b100fe8a5377810d56c3f4789b9c53ac42) | 95,592,502 | 166,019,180 | 10,672 | 166,029,852 |
 | [de3e4e2d](https://huggingface.co/EleutherAI/pythia-70m/tree/de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852) | 70,426,624 | 281,706,496 | 8,680 | 281,715,176 |
+
+</div>
 
 第一行的参数和频率、标量各占两个字节，掩码每个元素占一个字节。所以第一行的张量数据占 $(70{,}426{,}624+48+6)\times 2+25{,}165{,}824$ 字节。第二行只存参数，每个占四个字节。多存的掩码和其他缓冲区比省下的参数字节少，第一份文件反而更小。
 

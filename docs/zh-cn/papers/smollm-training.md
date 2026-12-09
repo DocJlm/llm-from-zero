@@ -7,6 +7,7 @@ part: 数据、训练配方与工程复盘
 order: 102
 originalTitle: "SmolLM2: When Smol Goes Big — Data-Centric Training of a Small Language Model；The Smol Training Playbook"
 originalUrl: https://arxiv.org/abs/2502.02737v1
+sourceChecked: 2026-09-19
 prerequisites:
   - id: model-smollm
     title: SmolLM：小模型怎样把有限容量用好
@@ -15,6 +16,7 @@ prerequisites:
     title: 函数与字典
     link: /zh-cn/course/02-computer-python/functions-and-dictionaries
 related:
+  - lab-capability-project
   - model-smollm
   - paper-pythia
   - resource-memory-ledger
@@ -227,6 +229,7 @@ SmolLM3训练曾出现一种更隐蔽的问题：张量并行中的分片初始�
 def pack_lengths(lengths, capacity):
     if type(capacity) is not int or capacity < 1:
         raise ValueError("capacity必须是正整数")
+    lengths = list(lengths)
     if any(type(n) is not int or n < 1 or n > capacity for n in lengths):
         raise ValueError("每个长度都必须是1到capacity之间的整数")
     bins = []
@@ -251,6 +254,10 @@ assert sum(bins) == sum(lengths)
 代码中紧跟在 `for` 后的 `else`，表示这一轮没有找到可容纳的包、没有执行 `break`，因此新增一个包。空列表会返回空列表；不要对空结果继续除以包数计算利用率。
 
 输出利用率约从42.5%到85.0%。但如果每次更新都处理2条序列，未打包时一轮需要2次更新，打包后只需1次；每次更新看到的有效token约翻倍。保持batch和epoch不变，已经改变了优化过程。
+
+再问一层。870 个真实 token 会产生多少个预测目标？假设四条样本各自独立，不加额外标记，也不区分用户和助手。每条的第一个 token 缺少本条样本内的前文，只能从第二个开始计分。目标一共是 870 − 4 = 866 个。
+
+如果只在每个包的开头跳过一个位置，就会数成 870 − 2 = 868 个。多出来的两个位置，正好是两个包里第二条样本的开头。若实验要求每条独立，既要排除这两个跨样本的预测目标，还要隔开注意力，防止后文读取上一条样本。可以到[能力适配实验](../labs/capability-project)追踪分布式更新时怎样按有效目标数合并损失。
 
 Playbook的真实后训练对照也观察到：打包节省时间，但原样沿用batch设置时有的任务变差，调整batch后表现能恢复。因此“打包会伤能力”或“打包不影响训练，只会加速”都太简单。
 
