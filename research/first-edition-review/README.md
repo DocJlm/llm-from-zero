@@ -532,3 +532,18 @@ python -B -X utf8 research/first-edition-review/part17-lab122-audit.py .referenc
 ~~~
 
 [实测](part17-lab122-ddp.json)用了两个 CPU 进程、真实 Gloo、每进程 8 个微批，分别对照拼成一批的参照。有效目标 19/19 时，两种算法的最大绝对误差都是 5.21540641784668e-8。改为 20/16 后，全局分母路径仍为这个误差，分别取局部均值的路径为 0.028226889669895172，24 组参数均未通过容差。两个进程相应梯度摘要相同。共 68 次反传，含两个进程各自的整批参照，零次优化器更新。这里没有运行公开权重、CUDA 或 NCCL，需与原单进程模拟分开记录。
+
+### 1709 · 用原包重新检索和保存（2026-12-09）
+
+按[执行前记录](part17-lab123-plan.md)用[原包脚本](part17-lab123-run.py)和[对照程序](part17-lab123-audit.py)复核。V1 压缩包 2,091 项都在，2,090 项有清单。三份说明为打包生成，其余来源中仅随包课程和手册 Markdown 与本轮开始前的工作区版本不同。保留归档原文。可用已有 Python、Pillow、jsonschema 环境在仓库根目录指定全新路径重做，参考环境为 Python 3.13.7、Pillow 12.3.0、jsonschema 4.26.0。
+
+~~~powershell
+python -B -X utf8 research/first-edition-review/part17-lab123-run.py .references/part17-assistant/new-run
+python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .references/part17-assistant/new-run .references/part17-assistant/new-run/result.json
+~~~
+
+[结果记录](part17-lab123-audit.json)含 6 项装包测试、5 个子进程、2 条作者提交的候选和笔记，分别独立重开，核对正文、回执、原始输入、未审状态及候选来源。拒绝重复写入，27 份已有输出保持原字节。没有 ASR、分词、模型前向或新语义评审。原检索 24 次，去掉不可见控制资料的对照另 24 次。
+
+原先只预期计时等记录会变，逐文件比较还发现 48 份 packet.json 都换了摘要。追到 [packet_v4.py](../../labs/114-multimodal-evidence/packet_v4.py) 第 142 行，每个实例都用 UUID4。先分别按各自完整内容验摘要，再逐字段确认只差 packet_id 与相应摘要。只在内存代回旧编号，48 份均还原旧摘要。两次检索目录各有 270 份清单所列文件，其中 221 份原字节相同，另 49 份是 48 个包和 run.json。全部 48 个模型输入同字节。评估逐行只差包摘要，汇总只差检索清单摘要，所有引用已核对到相应原件。
+
+[离线练习](../../labs/123-assistant-research/PARAGRAPH_COVERAGE.md)用[摘取程序](part17-lab123-extract.py)限定当前、可见文本和固定顺序，[独立重算](../../labs/123-assistant-research/track_paragraphs.py)先选段后评分。288 个决定中 209 个保留、2 个全重复、24 个超限、53 个位于停止点之后。新增按段号去重的事后描述，两种方式都是 24/24。逐题核对却都只有 32/36 次需求满足，指定段齐全的题数分别为 14/18 和 16/18。未改变预算。
