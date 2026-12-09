@@ -10,6 +10,7 @@ prerequisites:
     title: 多分类与稳定 softmax：让一行分数形成一个分布
     link: ./multiclass-softmax-cross-entropy
 related:
+  - lab-document-splits
   - course-linear-regression-gradient-descent
   - course-binary-logistic-regression
 goals:
@@ -271,7 +272,7 @@ print("混入验证后的均值：", leaky_mean)
 
 ## 运行配套实验，检查的不只是最终数字
 
-仓库中的 `labs/10-evaluation` 只需要 Python 标准库。打开项目根目录，运行：
+[下载第三编六个实验](/labs/math-ml/math-ml-v1.zip)，解压后在能看到 `labs` 的目录打开终端。已有完整仓库时，直接在项目根目录操作。Lab10 只需要 Python 3.10 或更新版本的标准库。
 
 ```bash
 python -X utf8 labs/10-evaluation/evaluation.py
@@ -349,6 +350,10 @@ python -X utf8 labs/10-evaluation/check_examples.py
 可能是验证来自不同领域，也可能是两边标签编码不同、预处理不同，或者损失平均口径不同。先检查样本与标签对应、类别编号、特征变换和计算口径，再查看按来源分组的误差。只有确认比较条件合理，才继续研究模型是否过度适应训练细节。基线结果也应一起查看。
 
 </details>
+
+## 换掉一个训练段落
+
+在 [Lab10 的 70 种分法](../../labs/document-splits#try-splits)中，先选第 2 种，再选第 4 种。两次都有两份文档同时出现在训练和验证里。看清从训练集换出的是哪一段，哪两个验证段落只能猜默认标签，然后再解释分数差异。
 
 ## 从划分走向错误分析
 

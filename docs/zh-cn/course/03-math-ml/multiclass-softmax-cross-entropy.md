@@ -364,6 +364,8 @@ softmax 在本章沿类别轴 `axis=1` 归一化。一行必须形成一个分�
 
 批量平均的分母是样本数 $n$。如果把独热交叉熵写成 `-(Q*log_p).mean()`，会同时平均样本和类别，额外除以 $C$；正确写法是先沿类别求和，再沿样本求平均。改变 reduction，也必须同步改变梯度尺度。
 
+[下载含 Lab09 的第三编实验包](/labs/math-ml/math-ml-v1.zip)。在 `labs/09-classification` 里按说明分别用 `--mode binary` 和 `--mode multiclass` 运行，比较同一批提问的输出列数和验证概率。
+
 ## 练习：逐行核对概率与梯度
 
 **1.** 三个 logits 全是零，真实类别为代码。概率、损失与单条 logit 梯度是多少？

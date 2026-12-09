@@ -412,7 +412,7 @@ print("最终测试 MSE：", round(test_mse, 6))
 
 ## 使用实验日志继续核对
 
-项目的 `labs/11-regularization` 保存了同一计算的完整实现。先安装固定依赖，再运行：
+[下载第三编实验包](/labs/math-ml/math-ml-v1.zip)。解压后，在能看到 `labs` 的目录打开终端。已有仓库时使用项目根目录。进入已配置的学习环境后，先安装固定依赖，再运行 Lab11。
 
 ```bash
 python -X utf8 -m pip install -r labs/11-regularization/requirements.txt

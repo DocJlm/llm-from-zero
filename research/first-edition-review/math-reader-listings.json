@@ -1,0 +1,947 @@
+{
+  "source": "docs/zh-cn/course/03-math-ml/classification-metrics-and-thresholds.md",
+  "previous_commit": "a5d10d2c85f32f123459dc074647f3b32241dcc9",
+  "python": "3.13.7",
+  "previous": {
+    "sha256": "147383d34189579162fcbe64d2be0d86f50267fe6e4b3be7b1077751f910178f",
+    "examples": [
+      {
+        "lines": [
+          "混淆矩阵： [[4, 1], [2, 3]]",
+          "accuracy： 0.7",
+          "precision： 0.75",
+          "recall： 0.6",
+          "F1： 0.6666666666666666"
+        ]
+      },
+      {
+        "lines": [
+          "矩阵： [[4, 1, 0], [1, 1, 0], [0, 1, 1]]",
+          "{'label': 0, 'support': 5, 'tp': 4, 'fp': 1, 'fn': 1, 'precision': 0.8, 'recall': 0.8, 'f1': 0.8}",
+          "{'label': 1, 'support': 2, 'tp': 1, 'fp': 2, 'fn': 1, 'precision': 0.3333333333333333, 'recall': 0.5, 'f1': 0.4}",
+          "{'label': 2, 'support': 2, 'tp': 1, 'fp': 0, 'fn': 1, 'precision': 1.0, 'recall': 0.5, 'f1': 0.6666666666666666}",
+          "macro F1： 0.622222",
+          "micro F1： 0.666667",
+          "weighted F1： 0.681481"
+        ]
+      },
+      {
+        "lines": [
+          "固定阈值： 0.3",
+          "最终测试： {'tp': 2, 'fp': 2, 'fn': 1, 'tn': 1, 'f1': 0.5714285714285714}"
+        ]
+      },
+      {
+        "lines": [
+          "0.0 0.5 0 None None",
+          "0.5 1.0 10 0.8 0.8"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "block": 1,
+        "replaced": "truth = [1,",
+        "by": "truth = [True,",
+        "outcome": {
+          "lines": [
+            "混淆矩阵： [[4, 1], [2, 3]]",
+            "accuracy： 0.7",
+            "precision： 0.75",
+            "recall： 0.6",
+            "F1： 0.6666666666666666"
+          ]
+        }
+      },
+      {
+        "block": 1,
+        "replaced": "truth = [1,",
+        "by": "truth = [1.0,",
+        "outcome": {
+          "error": "TypeError",
+          "message": "list indices must be integers or slices, not float"
+        }
+      },
+      {
+        "block": 1,
+        "replaced": "truth = [1,",
+        "by": "truth = ['1',",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是 0 或 1"
+        }
+      },
+      {
+        "block": 1,
+        "replaced": "truth = [1,",
+        "by": "truth = [[1],",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是 0 或 1"
+        }
+      },
+      {
+        "block": 2,
+        "replaced": "truth = [0,",
+        "by": "truth = [True,",
+        "outcome": {
+          "lines": [
+            "矩阵： [[3, 1, 0], [2, 1, 0], [0, 1, 1]]",
+            "{'label': 0, 'support': 4, 'tp': 3, 'fp': 2, 'fn': 1, 'precision': 0.6, 'recall': 0.75, 'f1': 0.6666666666666666}",
+            "{'label': 1, 'support': 3, 'tp': 1, 'fp': 2, 'fn': 2, 'precision': 0.3333333333333333, 'recall': 0.3333333333333333, 'f1': 0.3333333333333333}",
+            "{'label': 2, 'support': 2, 'tp': 1, 'fp': 0, 'fn': 1, 'precision': 1.0, 'recall': 0.5, 'f1': 0.6666666666666666}",
+            "macro F1： 0.555556",
+            "micro F1： 0.555556",
+            "weighted F1： 0.555556"
+          ]
+        }
+      },
+      {
+        "block": 2,
+        "replaced": "truth = [0,",
+        "by": "truth = [1.0,",
+        "outcome": {
+          "lines": [
+            "矩阵： [[3, 1, 0], [2, 1, 0], [0, 1, 1]]",
+            "{'label': 0, 'support': 4, 'tp': 3, 'fp': 2, 'fn': 1, 'precision': 0.6, 'recall': 0.75, 'f1': 0.6666666666666666}",
+            "{'label': 1, 'support': 3, 'tp': 1, 'fp': 2, 'fn': 2, 'precision': 0.3333333333333333, 'recall': 0.3333333333333333, 'f1': 0.3333333333333333}",
+            "{'label': 2, 'support': 2, 'tp': 1, 'fp': 0, 'fn': 1, 'precision': 1.0, 'recall': 0.5, 'f1': 0.6666666666666666}",
+            "macro F1： 0.555556",
+            "micro F1： 0.555556",
+            "weighted F1： 0.555556"
+          ]
+        }
+      },
+      {
+        "block": 2,
+        "replaced": "truth = [0,",
+        "by": "truth = ['1',",
+        "outcome": {
+          "error": "ValueError",
+          "message": "发现未声明的类别"
+        }
+      },
+      {
+        "block": 2,
+        "replaced": "truth = [0,",
+        "by": "truth = [[1],",
+        "outcome": {
+          "error": "TypeError",
+          "message": "unhashable type: 'list'"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_y = [1,",
+        "by": "validation_y = [True,",
+        "outcome": {
+          "lines": [
+            "固定阈值： 0.3",
+            "最终测试： {'tp': 2, 'fp': 2, 'fn': 1, 'tn': 1, 'f1': 0.5714285714285714}"
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_y = [1,",
+        "by": "validation_y = [1.0,",
+        "outcome": {
+          "lines": [
+            "固定阈值： 0.3",
+            "最终测试： {'tp': 2, 'fp': 2, 'fn': 1, 'tn': 1, 'f1': 0.5714285714285714}"
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_y = [1,",
+        "by": "validation_y = ['1',",
+        "outcome": {
+          "error": "ValueError",
+          "message": "只接受二分类标签"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_y = [1,",
+        "by": "validation_y = [[1],",
+        "outcome": {
+          "error": "ValueError",
+          "message": "只接受二分类标签"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "labels = [1] * 8",
+        "by": "labels = [True] * 8",
+        "outcome": {
+          "lines": [
+            "0.0 0.5 0 None None",
+            "0.5 1.0 10 0.8 0.8"
+          ]
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "labels = [1] * 8",
+        "by": "labels = [1.0] * 8",
+        "outcome": {
+          "lines": [
+            "0.0 0.5 0 None None",
+            "0.5 1.0 10 0.8 0.8"
+          ]
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "labels = [1] * 8",
+        "by": "labels = ['1'] * 8",
+        "outcome": {
+          "error": "TypeError",
+          "message": "unsupported operand type(s) for +: 'int' and 'str'"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "labels = [1] * 8",
+        "by": "labels = [[1]] * 8",
+        "outcome": {
+          "error": "TypeError",
+          "message": "unsupported operand type(s) for +: 'int' and 'list'"
+        }
+      },
+      {
+        "block": 2,
+        "replaced": "classes = [0, 1, 2]",
+        "by": "classes = [0, 1, 2, 2]",
+        "outcome": {
+          "lines": [
+            "矩阵： [[4, 1, 0, 0], [1, 1, 0, 0], [0, 0, 0, 0], [0, 1, 0, 1]]",
+            "{'label': 0, 'support': 5, 'tp': 4, 'fp': 1, 'fn': 1, 'precision': 0.8, 'recall': 0.8, 'f1': 0.8}",
+            "{'label': 1, 'support': 2, 'tp': 1, 'fp': 2, 'fn': 1, 'precision': 0.3333333333333333, 'recall': 0.5, 'f1': 0.4}",
+            "{'label': 2, 'support': 0, 'tp': 0, 'fp': 0, 'fn': 0, 'precision': None, 'recall': None, 'f1': None}",
+            "{'label': 2, 'support': 2, 'tp': 1, 'fp': 0, 'fn': 1, 'precision': 1.0, 'recall': 0.5, 'f1': 0.6666666666666666}",
+            "macro F1： 0.466667",
+            "micro F1： 0.666667",
+            "weighted F1： 0.681481"
+          ]
+        }
+      },
+      {
+        "block": 2,
+        "replaced": "classes = [0, 1, 2]",
+        "by": "classes = [False, 1, 2]",
+        "outcome": {
+          "lines": [
+            "矩阵： [[4, 1, 0], [1, 1, 0], [0, 1, 1]]",
+            "{'label': False, 'support': 5, 'tp': 4, 'fp': 1, 'fn': 1, 'precision': 0.8, 'recall': 0.8, 'f1': 0.8}",
+            "{'label': 1, 'support': 2, 'tp': 1, 'fp': 2, 'fn': 1, 'precision': 0.3333333333333333, 'recall': 0.5, 'f1': 0.4}",
+            "{'label': 2, 'support': 2, 'tp': 1, 'fp': 0, 'fn': 1, 'precision': 1.0, 'recall': 0.5, 'f1': 0.6666666666666666}",
+            "macro F1： 0.622222",
+            "micro F1： 0.666667",
+            "weighted F1： 0.681481"
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "[True]",
+        "outcome": {
+          "lines": [
+            "固定阈值： True",
+            "最终测试： {'tp': 0, 'fp': 0, 'fn': 3, 'tn': 3, 'f1': 0.0}"
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_p = [.9,",
+        "by": "validation_p = [True,",
+        "outcome": {
+          "lines": [
+            "固定阈值： 0.3",
+            "最终测试： {'tp': 2, 'fp': 2, 'fn': 1, 'tn': 1, 'f1': 0.5714285714285714}"
+          ]
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = [.8] * 9 + [True]",
+        "outcome": {
+          "lines": [
+            "0.0 0.5 0 None None",
+            "0.5 1.0 10 0.8200000000000001 0.8"
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "[1.1]",
+        "outcome": {
+          "lines": [
+            "固定阈值： 1.1",
+            "最终测试： {'tp': 0, 'fp': 0, 'fn': 3, 'tn': 3, 'f1': 0.0}"
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_p = [.9,",
+        "by": "validation_p = [1.1,",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = [.8] * 9 + [1.1]",
+        "outcome": {
+          "lines": [
+            "0.0 0.5 0 None None",
+            "0.5 1.0 9 0.8 0.8888888888888888"
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "[-0.1]",
+        "outcome": {
+          "lines": [
+            "固定阈值： -0.1",
+            "最终测试： {'tp': 3, 'fp': 3, 'fn': 0, 'tn': 0, 'f1': 0.6666666666666666}"
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_p = [.9,",
+        "by": "validation_p = [-0.1,",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = [.8] * 9 + [-0.1]",
+        "outcome": {
+          "lines": [
+            "0.0 0.5 0 None None",
+            "0.5 1.0 9 0.8 0.8888888888888888"
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "[float('nan')]",
+        "outcome": {
+          "lines": [
+            "固定阈值： nan",
+            "最终测试： {'tp': 0, 'fp': 0, 'fn': 3, 'tn': 3, 'f1': 0.0}"
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_p = [.9,",
+        "by": "validation_p = [float('nan'),",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = [.8] * 9 + [float('nan')]",
+        "outcome": {
+          "lines": [
+            "0.0 0.5 0 None None",
+            "0.5 1.0 9 0.8 0.8888888888888888"
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "[float('inf')]",
+        "outcome": {
+          "lines": [
+            "固定阈值： inf",
+            "最终测试： {'tp': 0, 'fp': 0, 'fn': 3, 'tn': 3, 'f1': 0.0}"
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_p = [.9,",
+        "by": "validation_p = [float('inf'),",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = [.8] * 9 + [float('inf')]",
+        "outcome": {
+          "lines": [
+            "0.0 0.5 0 None None",
+            "0.5 1.0 9 0.8 0.8888888888888888"
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "['0.8']",
+        "outcome": {
+          "error": "TypeError",
+          "message": "'>=' not supported between instances of 'float' and 'str'"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_p = [.9,",
+        "by": "validation_p = ['0.8',",
+        "outcome": {
+          "error": "TypeError",
+          "message": "'<=' not supported between instances of 'int' and 'str'"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = [.8] * 9 + ['0.8']",
+        "outcome": {
+          "error": "TypeError",
+          "message": "'<=' not supported between instances of 'float' and 'str'"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "[]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "max() iterable argument is empty"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "edges = [0.0, 0.5, 1.0]",
+        "by": "edges = [0., .5, .5, 1.]",
+        "outcome": {
+          "lines": [
+            "0.0 0.5 0 None None",
+            "0.5 0.5 0 None None",
+            "0.5 1.0 10 0.8 0.8"
+          ]
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "edges = [0.0, 0.5, 1.0]",
+        "by": "edges = [0., 1.1]",
+        "outcome": {
+          "lines": [
+            "0.0 1.1 10 0.8 0.8"
+          ]
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "edges = [0.0, 0.5, 1.0]",
+        "by": "edges = [False, 1.]",
+        "outcome": {
+          "lines": [
+            "False 1.0 10 0.8 0.8"
+          ]
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "edges = [0.0, 0.5, 1.0]",
+        "by": "edges = [0., float('nan'), 1.]",
+        "outcome": {
+          "lines": [
+            "0.0 nan 0 None None",
+            "nan 1.0 0 None None"
+          ]
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "edges = [0.0, 0.5, 1.0]",
+        "by": "edges = []",
+        "outcome": {
+          "lines": []
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "labels = [1] * 8",
+        "by": "labels = [1] * 7",
+        "outcome": {
+          "error": "IndexError",
+          "message": "list index out of range"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = []",
+        "outcome": {
+          "lines": [
+            "0.0 0.5 0 None None",
+            "0.5 1.0 0 None None"
+          ]
+        }
+      }
+    ]
+  },
+  "current": {
+    "sha256": "41e04b8c478d5f5a212577051aeb6fef74182be3d8b17abf20bb0a38cf1fe1b3",
+    "examples": [
+      {
+        "lines": [
+          "混淆矩阵： [[4, 1], [2, 3]]",
+          "accuracy： 0.7",
+          "precision： 0.75",
+          "recall： 0.6",
+          "F1： 0.6666666666666666"
+        ]
+      },
+      {
+        "lines": [
+          "矩阵： [[4, 1, 0], [1, 1, 0], [0, 1, 1]]",
+          "{'label': 0, 'support': 5, 'tp': 4, 'fp': 1, 'fn': 1, 'precision': 0.8, 'recall': 0.8, 'f1': 0.8}",
+          "{'label': 1, 'support': 2, 'tp': 1, 'fp': 2, 'fn': 1, 'precision': 0.3333333333333333, 'recall': 0.5, 'f1': 0.4}",
+          "{'label': 2, 'support': 2, 'tp': 1, 'fp': 0, 'fn': 1, 'precision': 1.0, 'recall': 0.5, 'f1': 0.6666666666666666}",
+          "macro F1： 0.622222",
+          "micro F1： 0.666667",
+          "weighted F1： 0.681481"
+        ]
+      },
+      {
+        "lines": [
+          "固定阈值： 0.3",
+          "最终测试： {'tp': 2, 'fp': 2, 'fn': 1, 'tn': 1, 'f1': 0.5714285714285714}"
+        ]
+      },
+      {
+        "lines": [
+          "0.0 0.5 0 None None",
+          "0.5 1.0 10 0.8 0.8"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "block": 1,
+        "replaced": "truth = [1,",
+        "by": "truth = [True,",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是整数 0 或 1"
+        }
+      },
+      {
+        "block": 1,
+        "replaced": "truth = [1,",
+        "by": "truth = [1.0,",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是整数 0 或 1"
+        }
+      },
+      {
+        "block": 1,
+        "replaced": "truth = [1,",
+        "by": "truth = ['1',",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是整数 0 或 1"
+        }
+      },
+      {
+        "block": 1,
+        "replaced": "truth = [1,",
+        "by": "truth = [[1],",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是整数 0 或 1"
+        }
+      },
+      {
+        "block": 2,
+        "replaced": "truth = [0,",
+        "by": "truth = [True,",
+        "outcome": {
+          "error": "ValueError",
+          "message": "发现未声明的类别"
+        }
+      },
+      {
+        "block": 2,
+        "replaced": "truth = [0,",
+        "by": "truth = [1.0,",
+        "outcome": {
+          "error": "ValueError",
+          "message": "发现未声明的类别"
+        }
+      },
+      {
+        "block": 2,
+        "replaced": "truth = [0,",
+        "by": "truth = ['1',",
+        "outcome": {
+          "error": "ValueError",
+          "message": "发现未声明的类别"
+        }
+      },
+      {
+        "block": 2,
+        "replaced": "truth = [0,",
+        "by": "truth = [[1],",
+        "outcome": {
+          "error": "ValueError",
+          "message": "发现未声明的类别"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_y = [1,",
+        "by": "validation_y = [True,",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是整数 0 或 1"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_y = [1,",
+        "by": "validation_y = [1.0,",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是整数 0 或 1"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_y = [1,",
+        "by": "validation_y = ['1',",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是整数 0 或 1"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_y = [1,",
+        "by": "validation_y = [[1],",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是整数 0 或 1"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "labels = [1] * 8",
+        "by": "labels = [True] * 8",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是整数 0 或 1"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "labels = [1] * 8",
+        "by": "labels = [1.0] * 8",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是整数 0 或 1"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "labels = [1] * 8",
+        "by": "labels = ['1'] * 8",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是整数 0 或 1"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "labels = [1] * 8",
+        "by": "labels = [[1]] * 8",
+        "outcome": {
+          "error": "ValueError",
+          "message": "标签只能是整数 0 或 1"
+        }
+      },
+      {
+        "block": 2,
+        "replaced": "classes = [0, 1, 2]",
+        "by": "classes = [0, 1, 2, 2]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "每个类别只能声明一次"
+        }
+      },
+      {
+        "block": 2,
+        "replaced": "classes = [0, 1, 2]",
+        "by": "classes = [False, 1, 2]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "请声明非空的整数类别表"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "[True]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "阈值必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_p = [.9,",
+        "by": "validation_p = [True,",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = [.8] * 9 + [True]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率与分箱边界必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "[1.1]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "阈值必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_p = [.9,",
+        "by": "validation_p = [1.1,",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = [.8] * 9 + [1.1]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率与分箱边界必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "[-0.1]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "阈值必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_p = [.9,",
+        "by": "validation_p = [-0.1,",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = [.8] * 9 + [-0.1]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率与分箱边界必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "[float('nan')]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "阈值必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_p = [.9,",
+        "by": "validation_p = [float('nan'),",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = [.8] * 9 + [float('nan')]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率与分箱边界必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "[float('inf')]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "阈值必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_p = [.9,",
+        "by": "validation_p = [float('inf'),",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = [.8] * 9 + [float('inf')]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率与分箱边界必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "['0.8']",
+        "outcome": {
+          "error": "ValueError",
+          "message": "阈值必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "validation_p = [.9,",
+        "by": "validation_p = ['0.8',",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = [.8] * 9 + ['0.8']",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率与分箱边界必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 3,
+        "replaced": "[.3, .5, .7]",
+        "by": "[]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "至少需要一个候选阈值"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "edges = [0.0, 0.5, 1.0]",
+        "by": "edges = [0., .5, .5, 1.]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "分箱边界必须从 0 严格递增到 1"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "edges = [0.0, 0.5, 1.0]",
+        "by": "edges = [0., 1.1]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率与分箱边界必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "edges = [0.0, 0.5, 1.0]",
+        "by": "edges = [False, 1.]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率与分箱边界必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "edges = [0.0, 0.5, 1.0]",
+        "by": "edges = [0., float('nan'), 1.]",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率与分箱边界必须在 [0, 1] 内"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "edges = [0.0, 0.5, 1.0]",
+        "by": "edges = []",
+        "outcome": {
+          "error": "ValueError",
+          "message": "分箱边界必须从 0 严格递增到 1"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "labels = [1] * 8",
+        "by": "labels = [1] * 7",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率与标签必须等长且非空"
+        }
+      },
+      {
+        "block": 4,
+        "replaced": "probabilities = [.8] * 10",
+        "by": "probabilities = []",
+        "outcome": {
+          "error": "ValueError",
+          "message": "概率与标签必须等长且非空"
+        }
+      }
+    ]
+  }
+}

@@ -370,6 +370,8 @@ $$
 
 </details>
 
+[下载第三编实验包](/labs/math-ml/math-ml-v1.zip)，在 `labs/07-probability` 里运行 `probability_examples.py`。先找哪一项对应真实发生的结果，再核对换成另一组预测时，损失改变了多少。安装和检查命令见同目录的 `README.md`。
+
 ## 练习：先确认分布、方向与单位
 
 **1.** 一个目标结果的预测概率是 $1/8$，负对数代价是多少 bit？换成 nat 呢？

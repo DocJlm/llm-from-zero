@@ -3299,6 +3299,44 @@
     "link": "/zh-cn/papers/gemma-4"
   },
   {
+    "id": "lab-document-splits",
+    "title": "Lab10 只认文档编号，70 种分法能拿几次满分",
+    "navTitle": "Lab10 八段文字的 70 种分法",
+    "description": "每次用四段训练、四段验证。逐段查出哪些靠文档编号答对，哪些靠默认标签猜中，再把全部分法分组复算。",
+    "kind": "lab",
+    "part": "CPU 编程综合实验",
+    "order": 119,
+    "prerequisites": [
+      {
+        "id": "course-data-splits-generalization",
+        "title": "数据划分与泛化",
+        "link": "/zh-cn/course/03-math-ml/data-splits-and-generalization"
+      }
+    ],
+    "related": [
+      "course-classification-metrics-thresholds",
+      "course-evidence-evaluation",
+      "lab-practice-audit"
+    ],
+    "hardware": "Python 3.10 或更新版本，CPU 与标准库，无需下载模型",
+    "code": "labs/10-evaluation/split_grid.py",
+    "sources": [
+      {
+        "title": "Python itertools.combinations",
+        "url": "https://docs.python.org/3/library/itertools.html#itertools.combinations",
+        "version": "2026-12-10，核对按输入位置取组合的顺序及组合数量。"
+      },
+      {
+        "title": "scikit-learn GroupKFold",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html",
+        "version": "2026-12-10，核对分组互斥的含义。实验自行列出组合，无需安装此库。"
+      }
+    ],
+    "slug": "labs/document-splits",
+    "link": "/zh-cn/labs/document-splits",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/10-evaluation/split_grid.py"
+  },
+  {
     "id": "model-olmo-history",
     "title": "OLMo 1 到 2：模型学过什么，能不能顺着记录查清楚",
     "description": "从开放训练记录进入OLMo的架构、数据、稳定性、中间训练和后训练，推导归一化与z-loss，算清不同尺寸的参数和资源条件。",
@@ -15395,6 +15433,7 @@
       }
     ],
     "related": [
+      "lab-document-splits",
       "course-linear-regression-gradient-descent",
       "course-binary-logistic-regression"
     ],
@@ -15437,7 +15476,8 @@
     "related": [
       "course-binary-logistic-regression",
       "course-multiclass-softmax-cross-entropy",
-      "course-probability-from-counts"
+      "course-probability-from-counts",
+      "lab-document-splits"
     ],
     "goals": [
       "从逐条标签构造混淆矩阵并算出准确率、精确率、召回率和 F1",

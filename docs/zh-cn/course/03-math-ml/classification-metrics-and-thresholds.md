@@ -13,6 +13,7 @@ related:
   - course-binary-logistic-regression
   - course-multiclass-softmax-cross-entropy
   - course-probability-from-counts
+  - lab-document-splits
 goals:
   - 从逐条标签构造混淆矩阵并算出准确率、精确率、召回率和 F1
   - 解释正类约定、类别顺序以及零分母时的指标含义
@@ -130,7 +131,7 @@ $$
 
 为什么不直接做算术平均？以 $P=1$、$R=0.1$ 为例，算术平均为 0.55，而 F1 约为 0.1818，更明显地保留了其中一项很低的问题。它仍然不是万能的效用函数：F1 没有计入 TN，也没有自动知道“漏掉一次”和“误报一次”各值多少损失。
 
-下面代码逐条数记录，不需要装额外的库：
+下面用 Python 列表逐条计数。输入约定是整数标签。试试把第一个 `1` 换成 `True` 或 `1.0`，两者和 `1` 比较都相等。只写 `value in (0, 1)` 会让它们通过。这里先用 `type(value) is int` 检查类型，再看取值。
 
 ```python
 truth = [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]
@@ -138,8 +139,8 @@ predicted = [1, 1, 1, 0, 0, 1, 0, 0, 0, 0]
 
 if not truth or len(truth) != len(predicted):
     raise ValueError("两列必须等长且非空")
-if any(value not in (0, 1) for value in truth + predicted):
-    raise ValueError("标签只能是 0 或 1")
+if any(type(value) is not int or value not in (0, 1) for value in truth + predicted):
+    raise ValueError("标签只能是整数 0 或 1")
 
 matrix = [[0, 0], [0, 0]]
 for actual, guess in zip(truth, predicted):
@@ -255,11 +256,15 @@ $$
 truth = [0, 0, 0, 0, 0, 1, 1, 2, 2]
 predicted = [0, 0, 0, 0, 1, 0, 1, 1, 2]
 classes = [0, 1, 2]
+if not classes or any(type(c) is not int for c in classes):
+    raise ValueError("请声明非空的整数类别表")
+if len(set(classes)) != len(classes):
+    raise ValueError("每个类别只能声明一次")
 index = {label: position for position, label in enumerate(classes)}
 
 if not truth or len(truth) != len(predicted):
     raise ValueError("标签长度必须相同且非空")
-if any(label not in index for label in truth + predicted):
+if any(type(label) is not int or label not in index for label in truth + predicted):
     raise ValueError("发现未声明的类别")
 
 matrix = [[0] * len(classes) for _ in classes]
@@ -364,10 +369,13 @@ $$
 def evaluate(probabilities, labels, threshold):
     if not labels or len(probabilities) != len(labels):
         raise ValueError("概率与标签必须等长且非空")
-    if any(not 0 <= p <= 1 for p in probabilities):
+    # 区间比较也会排除无穷大和 NaN。布尔值不能充当概率。
+    if any(type(p) not in (int, float) or not 0 <= p <= 1 for p in probabilities):
         raise ValueError("概率必须在 [0, 1] 内")
-    if any(y not in (0, 1) for y in labels):
-        raise ValueError("只接受二分类标签")
+    if type(threshold) not in (int, float) or not 0 <= threshold <= 1:
+        raise ValueError("阈值必须在 [0, 1] 内")
+    if any(type(y) is not int or y not in (0, 1) for y in labels):
+        raise ValueError("标签只能是整数 0 或 1")
     predicted = [int(p >= threshold) for p in probabilities]
     tp = sum(y == 1 and g == 1 for y, g in zip(labels, predicted))
     fp = sum(y == 0 and g == 1 for y, g in zip(labels, predicted))
@@ -384,6 +392,8 @@ def choose_threshold(validation_p, validation_y, candidates):
         # 只有选择过程采用“未定义 F1 按 0 排序”的约定。
         score = 0.0 if result["f1"] is None else result["f1"]
         results.append((score, threshold))
+    if not results:
+        raise ValueError("至少需要一个候选阈值")
     return max(results)[1]  # 先比 F1，相同则比阈值。
 
 validation_p = [.9, .8, .7, .6, .55, .45, .4, .3, .2, .1]
@@ -420,6 +430,17 @@ probabilities = [.8] * 10
 labels = [1] * 8 + [0] * 2
 edges = [0.0, 0.5, 1.0]
 
+# 如果把 0.8 误写成 8，直接分箱会让这条记录悄悄消失。
+if not labels or len(probabilities) != len(labels):
+    raise ValueError("概率与标签必须等长且非空")
+if any(type(y) is not int or y not in (0, 1) for y in labels):
+    raise ValueError("标签只能是整数 0 或 1")
+if any(type(p) not in (int, float) or not 0 <= p <= 1 for p in probabilities + edges):
+    raise ValueError("概率与分箱边界必须在 [0, 1] 内")
+if (len(edges) < 2 or edges[0] != 0 or edges[-1] != 1
+        or any(a >= b for a, b in zip(edges, edges[1:]))):
+    raise ValueError("分箱边界必须从 0 严格递增到 1")
+
 for i, (left, right) in enumerate(zip(edges, edges[1:])):
     indices = [
         j for j, p in enumerate(probabilities)
@@ -445,7 +466,7 @@ for i, (left, right) in enumerate(zip(edges, edges[1:])):
 
 ## 运行和排错
 
-在项目根目录运行：
+[下载第三编实验包](/labs/math-ml/math-ml-v1.zip)，解压后在能看到 `labs` 的目录运行下列命令。已有仓库时可在根目录运行。Lab10 使用 Python 3.10 或更新版本的标准库。想先核清哪些记录可以算在同一份验证集里，回到[八段文字的分组实验](../../labs/document-splits)。
 
 ```bash
 python -X utf8 labs/10-evaluation/evaluation.py

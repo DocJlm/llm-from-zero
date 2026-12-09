@@ -1,0 +1,138 @@
+---
+id: lab-document-splits
+title: Lab10 只认文档编号，70 种分法能拿几次满分
+navTitle: Lab10 八段文字的 70 种分法
+description: 每次用四段训练、四段验证。逐段查出哪些靠文档编号答对，哪些靠默认标签猜中，再把全部分法分组复算。
+kind: lab
+part: CPU 编程综合实验
+order: 119
+prerequisites:
+  - id: course-data-splits-generalization
+    title: 数据划分与泛化
+    link: /zh-cn/course/03-math-ml/data-splits-and-generalization
+related:
+  - course-classification-metrics-thresholds
+  - course-evidence-evaluation
+  - lab-practice-audit
+hardware: Python 3.10 或更新版本，CPU 与标准库，无需下载模型
+code: labs/10-evaluation/split_grid.py
+sources:
+  - title: Python itertools.combinations
+    url: https://docs.python.org/3/library/itertools.html#itertools.combinations
+    version: 2026-12-10，核对按输入位置取组合的顺序及组合数量。
+  - title: scikit-learn GroupKFold
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html
+    version: 2026-12-10，核对分组互斥的含义。实验自行列出组合，无需安装此库。
+---
+
+<script setup>
+import DocumentSplits from '../../.vitepress/theme/components/DocumentSplits.vue'
+</script>
+
+# Lab10 只认文档编号，70 种分法能拿几次满分
+
+一份教材有两段。老师把第一段归到“代码操作”，请你判断第二段。如果已知这份教材的两段一定属于同一类，只看封面就能交出答案。换成一本没见过的教材，这个办法还管用吗？
+
+[第 312 节](../course/03-math-ml/data-splits-and-generalization)里有四份文档。每份两段，标签相同。这里把正文盖住，只留下编号和答案。A、D 属于概念解释，标签为 0。B、C 属于代码操作，标签为 1。程序只能看见训练段落的标签。
+
+| 文档 | 两段的编号 | 答案 |
+| --- | --- | --- |
+| A | A1、A2 | 0 |
+| B | B1、B2 | 1 |
+| C | C1、C2 | 1 |
+| D | D1、D2 | 0 |
+
+每次拿走四段给程序建表，剩下四段用来验证。给一个验证编号，先看首字母。训练里见过这份文档就查表。没有见过就猜四条训练记录中票数多的标签，平票猜 0。这个备用办法叫作**回退**。程序先给出预测，核对时才揭开验证标签。
+
+## 先猜第 2 种，再换一段 {#try-splits}
+
+第 2 种拿到 A1、A2、B1、C1。训练标签是 0、0、1、1。B2、C2 都有同伴，D1、D2 却没有。两次回退都猜 0，正好全对。
+
+接下来点“第 4 种”。训练集只把 C1 换成 D1。先猜哪份文档现在要靠回退，再看四张结果。拖动滑块可以看其余分法，键盘聚焦滑块后用方向键逐个切换。
+
+<DocumentSplits />
+
+共有文档指两侧都有段落的文档。第 2 种与第 4 种各有两份。分数从 4/4 降到 2/4，因为现在要给 C1、C2 猜标签，训练里有三个 0，两个回退都猜错了。
+
+换到第 49 种。四个预测都能查到。这四条训练记录与第 312 节种子 1 抽到的相同，页面把编号排好了序。第 15 种则把 A、D 的两段都拿去训练，所有验证段落都来自 B、C，回退四次都错。
+
+## 到底有多少种分法
+
+按顺序挑四段，有 $8\times7\times6\times5$ 种选法。同一组四段可以排出 $4\times3\times2\times1$ 种顺序。这些顺序都会建出同一张表，所以只保留一种。训练集确定以后，余下四段也确定了。
+
+$$
+\frac{8\times7\times6\times5}{4\times3\times2\times1}=70.
+$$
+
+先数每份文档给了几段训练材料。要凑成四段，只有下面三种情况。
+
+| 每份贡献的段数，按大小排 | 共有文档数 | 分法数 | 答对 0 段 | 答对 2 段 | 答对 4 段 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2、2、0、0 | 0 | 6 | 2 | 4 | 0 |
+| 2、1、1、0 | 2 | 48 | 0 | 40 | 8 |
+| 1、1、1、1 | 4 | 16 | 0 | 0 | 16 |
+
+第一行要从四份文档里挑两份整本放进训练，一共有 6 种。若训练两份同类，验证全是另一类，四次回退都错。若各一份，回退猜 0，刚好答对两段。最后一行每份都能任选第一段或第二段，合计 $2^4=16$ 种，验证时全都能查表。
+
+中间一行先选哪份全部进训练，有 4 种。再选哪份完全没进训练，有 3 种。剩下两份各有 2 种选法，所以有 $4\times3\times2\times2=48$ 种。
+
+### 中间那 8 次满分从哪里来
+
+把全部进训练的文档叫作甲，完全没进训练的叫作乙。其余两份每份留一段验证，必定查对。能否满分只看乙的两段。
+
+| 甲的标签 | 乙的标签 | 训练中的 1 有几票 | 回退 | 乙的两段 |
+| ---: | ---: | ---: | ---: | --- |
+| 0 | 0 | 2 | 0 | 都对 |
+| 0 | 1 | 1 | 0 | 都错 |
+| 1 | 0 | 3 | 1 | 都错 |
+| 1 | 1 | 2 | 0 | 都错 |
+
+甲、乙都是 0 时，A 和 D 可以交换角色。B、C 各能选一段去训练，于是有 $2\times2\times2=8$ 次满分。加上四份文档都能查到的 16 次，一共 **24 次满分**。
+
+若 70 种分法等可能，四段验证的平均准确率为
+
+$$
+\frac{2\times0+44\times2+24\times4}{70\times4}
+=\frac{184}{280}=\frac{23}{35}.
+$$
+
+如果任务明确要求遇到新教材，就只看第一行。六种划分里一共猜对八段，平均准确率为 $8/24=1/3$。在这八条记录中，把一类多放几条进训练，留给验证的这一类就相应变少。这个特意构造的小集合会让多数票吃亏。两个平均数各自对应一种取样方式。280 次判定反复使用了同样八段材料，不能当作收集到 280 条独立反馈。
+
+## 在自己的目录里复算 {#run-grid}
+
+[下载第三编六个 CPU 实验](/labs/math-ml/math-ml-v1.zip)，解压，打开 `math-ml-v1`。确认能看到 `labs` 文件夹。Lab10 只用 Python 3.10 或更新版本的标准库。若系统用 `python3` 启动，就把命令开头的 `python` 换成 `python3`。
+
+```bash
+python -X utf8 labs/10-evaluation/split_grid.py --case 2
+python -X utf8 labs/10-evaluation/split_grid.py
+python -X utf8 labs/10-evaluation/test_split_grid.py
+```
+
+第一条会逐段打印 B2、C2、D1、D2 的预测。第二条只列实际出现的五种“共有文档数、答对段数”组合，末行应为 `总分法 70 总答对 184`。最后一条运行三个检查。把编号改成 0 会报错，编号从 1 开始。想继续找某个例子，给第二条命令加上 `--json`，就能看到每段的真实标签、预测和是否查表。
+
+打开同目录的 `split_grid.py`，沿着 `cases()` 往下读。第一个循环用 `combinations(rows, 4)` 依输入顺序选择四行。接着用编号集合排除已选行，剩下的正好是验证行。真正做预测的是 `evaluation.py` 里的 `lookup_evaluate`。可以搜索 `mapping.get`，看它在查不到文档时用了哪个值。
+
+## 三个追问
+
+<details class="check-question">
+<summary>同样是满分，第 2 种和第 49 种能说明同一件事吗？</summary>
+
+第 49 种每段都有同一文档的同伴。第 2 种有两段来自未见文档，平票时猜 0 帮它答对了两次。只给分数会漏掉预测依据。
+
+</details>
+
+<details class="check-question">
+<summary>只改训练行顺序，会多出一种分法吗？</summary>
+
+不会。这里只数标签出现几次，票数相同时明确选小标签。若改成平票时选首先遇到的标签，结果就可能依赖顺序，70 个集合不再覆盖这种新规则的所有行为。
+
+</details>
+
+<details class="check-question">
+<summary>把平票规则改成猜 1，中间一行的满分次数怎么变？</summary>
+
+还是 8 次，但获益的变成 B、C 同时担任甲、乙的情形。第 2 种从满分变成只答对两段。总体次数相同也可能换了一批受益的文档。
+
+</details>
+
+最后，用[分类指标](../course/03-math-ml/classification-metrics-and-thresholds)检查第 15 种。真实正类有四条，预测正类一条也没有。召回率为零，精确率的分母为零，按本书逐类报告的约定记作未定义。

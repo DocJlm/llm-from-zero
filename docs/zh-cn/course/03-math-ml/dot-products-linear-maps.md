@@ -448,6 +448,8 @@ print(outputs[:, :, 0])  # 每轮每人的错题数
 
 ## 在完整脚本中保留形状检查
 
+[下载含 Lab05 的第三编实验包](/labs/math-ml/math-ml-v1.zip)，解压后找到 `labs` 目录。
+
 本书仓库的 `labs/05-array-shapes/` 把这三章的记录转换、广播反例和手算乘法放进同一个实验。阅读该目录的 `README.md` 创建环境后，运行 `array_shapes.py` 看计算结果，运行 `check_examples.py` 检查约定。
 
 其中 `paired_difference` 在相减前拒绝不相同的形状；`linear_map` 检查输入特征数、权重行数和偏置长度；检查脚本也包含只剩一条记录与没有记录的情况。完整代码允许空表保留 `(0, 2)`，但不把“空表的平均成绩”定义为零。

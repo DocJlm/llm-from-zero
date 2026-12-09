@@ -352,6 +352,8 @@ print("独立列数：", rank)
 
 </details>
 
+在[第三编实验包](/labs/math-ml/math-ml-v1.zip)里打开 `labs/08-gradient-regression`。先跑 `check_examples.py`，再用 `gradient_regression.py` 复算训练过程。把第 1 步的两个参数与手算值对齐后再看后面的损失。
+
 ## 练习：让每一步都能手算
 
 **1.** 两条记录 $x=[1,2],y=[3,5]$，参数 $w=1,b=0$。预测、残差与 MSE 是多少？

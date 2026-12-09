@@ -48,6 +48,8 @@ sources:
 
 ## 在项目环境中安装
 
+本编的数组、概率、回归、分类、评测与早停脚本都在[第三编实验包](/labs/math-ml/math-ml-v1.zip)里。想先看数组形状，可以把它解压到独立目录，找到 `labs/05-array-shapes`。已有兼容环境的读者可以直接用同一解释器运行。
+
 沿用[安装 Python](../02-computer-python/python-install-environments)中创建的 `llm-study/.venv`。本组实验固定使用 `numpy==2.5.2`；这个版本要求 Python 3.12 或更新版本，版本要求可在 [NumPy 发布页](https://pypi.org/project/numpy/2.5.2/)核对。
 
 Windows PowerShell，在 `llm-study` 目录运行：
