@@ -77,11 +77,28 @@ python -B -X utf8 labs/110-diffusion-transformer/d_resume_lesson.py --out my-rep
 
 [跨进程入口](d_cpu_resume.py) · [检查点实现](d_checkpoint.py) · [逐配置审校](../../research/first-edition-review/part16-lab110-d03-audit.json) · [完整作业清单](../../research/first-edition-review/part16-lab110-inventory.json)
 
+### 同样一次更新，为什么速度会不同？
+
+[下载 CPU 计时记录和复算脚本](../../docs/public/labs/dit-resume/dit-profile.zip)，在解压后的目录中运行下面两条命令。只需要 Python 标准库，第二条会把全部窗口另存到新文件。已有同名文件时请换一个文件名。
+
+```powershell
+python -B -S -X utf8 labs/110-diffusion-transformer/d_read_windows.py
+python -B -S -X utf8 labs/110-diffusion-transformer/d_read_windows.py --model AE --csv my-windows.csv
+```
+
+以基础 DiT 的整批结果为例。打开[第一次计时](../../research/first-edition-review/part16-lab110/d05-v2/D05-D64-L4-P2--B-cpu-full--fp32/repeat-1/timings.json)，找 `measured` 下的 `wall_ns`。把 1,653,875,300 纳秒换算成 1.6538753 秒。第 11 到 60 步的 1,200 个样本位置除以这段时间，约为每秒 725.57 个。三次速度的中位数是每秒 728.09 个。改为每次处理 2 个，累积 12 次，三次速度的中位数为每秒 281.85 个。参见[第 8.17 节](../../docs/zh-cn/course/16-multimodal/diffusion-transformer.md#dit-profile)。
+
+用[原始内存读数](../../research/first-edition-review/part16-lab110/d05-v2/D05-D64-L4-P2--B-cpu-full--fp32/repeat-1/resources.json)区分三个问题。想知道计时段内每次更新结束时训练进程最多驻留多少内存，看 `steady_sample_peak_bytes`。若要纳入启动和保存等阶段，另有系统报告的进程历史峰值 `process_peak_bytes`。把同时采到的训练、启动和协调进程工作集相加再取最大值得到 `sampled_combined_peak_bytes`，其中共享页面可能重复计数。三种口径均不提供 GPU 显存估计。
+
+这里保留每个进程的 10 步热身，吞吐量只用接下来的 50 步。CPU 输入已经在内存中，未发生设备传输。窗口里包含准备输入、训练及写日志、资源采样和检查限额。启动与初始化、诊断前向、发布检查点各自单列。脚本复算已有记录，不在读者设备上重新测速。
+
+[原计时程序](d_cpu_profile.py) · [复算脚本](d_read_windows.py) · [逐窗口明细](../../research/first-edition-review/part16-lab110/d05-summary/windows.csv) · [训练状态独立复核](../../research/first-edition-review/part16-lab110/d05-summary/audit.json)
+
 [D完整设计](D_SPEC_V1.md)与[数值/门槛/产物细则](D_NUMERIC_DETAILS_V1.md)共同规定CPU、梯度累积、单卡/多卡、BF16/FP16、成功更新时钟和恢复。先固定全局输入再分片；显式区分零梯度与未使用参数、失败尝试与成功更新、训练状态恢复与激活重算。
 
 [126训练配置](d-profiles-v1.json)、[660作业计划](d-plan-v1.json)、[资源预算](d-resources-v1.json)和[B/C门槛绑定](d-bindings-v1.json)包含62项新完整训练、66个只复用B的别名、B/C生成计量、CPU指标资源与PR分块等价。B/C/D合并1133作业无依赖环；加载门槛先于资源计量，完整运行再依赖相应计量。C两个跨表资源门槛的定义已补齐，实际runtime仍false；冻结的B/C文件保持原样。
 
-[首轮13组有限检查](results/d-design-first-v1/report.json)已通过，包括分母反例、规范批分片、H尾批、状态/磁盘字节、缓存方差合并及联合依赖图。检查只用标准库，没有构造模型、启动通信或调用GPU。126配置和660作业不代表已跑；真实峰值、速度、费用和模型指标仍未知。细则在复读后另行补充，未倒填为13项已经验证的运行行为。
+[首轮13组有限检查](results/d-design-first-v1/report.json)已通过，包括分母反例、规范批分片、H尾批、状态/磁盘字节、缓存方差合并及联合依赖图。首轮只用标准库，没有构造模型、启动通信或调用GPU。后续单进程 CPU 诊断另见上文。其他设备的峰值、速度、费用和模型质量不能从这些记录推定。细则在复读后另行补充，未倒填为13项已经验证的运行行为。
 
 D新增完整训练计划243000更新，另30096诊断更新；B原338301更新仅复用，不因设备矩阵重复计数。计量的重复图和热身也不算独立质量样本。空间预算保留初始/最终潜、PNG/NPZ以及特征，PR整行缓存不能只靠减小列块消除。A入口与A/B/C/D路线现已写入1614第8节，六份解答也已形成；六类交互、全章作者复读和正式整页验收均已完成。
 

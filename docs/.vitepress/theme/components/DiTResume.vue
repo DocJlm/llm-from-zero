@@ -111,6 +111,7 @@ select { min-width:0; flex:1; padding-inline:.75rem 1.5rem; font:inherit; color:
 .dit-resume .note { margin-bottom:0; }
 @media(max-width:580px){
   .dit-resume { padding:.75rem; }
+  .dit-resume .note { margin-inline-end:3rem; }
   .matrix [role="row"] { grid-template-columns:4rem repeat(13,minmax(0,1fr)); gap:1px; }
   .matrix span { font-size:.72rem; }
   .matrix b { font-size:.68rem; }

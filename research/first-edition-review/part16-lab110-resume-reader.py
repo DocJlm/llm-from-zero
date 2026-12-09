@@ -23,7 +23,7 @@ def download(cli,dest):
     captures.mkdir(exist_ok=True,parents=True)
     command=["node",cli,"-s=dit-resume"]
     js="""async page=>{
-      const states=[],matrices=[],errors=[];
+      const states=[],matrices=[],errors=[],clearances=[];
       page.on('pageerror',e=>errors.push(e.message));
       for(const width of [360,1280]){
         await page.setViewportSize({width,height:960});await page.goto(ENTRY+'#dit-checkpoint-replay');
@@ -49,7 +49,18 @@ def download(cli,dest):
               return [[...el.querySelectorAll('.numbers strong')].map(x=>x.innerText),el.querySelector('.verdict').innerText];
             },step);
             states.push([width,id,step,...view]);
-            if(id==='fresh_adam'&&step===8)await box.screenshot({path:SHOTS+'/resume-'+width+'.png',animations:'disabled'});
+            if(id==='fresh_adam'&&step===8){
+              await box.screenshot({path:SHOTS+'/resume-'+width+'.png',animations:'disabled'});
+              if(width===360){
+                const gap=await box.evaluate(el=>{
+                  const note=el.querySelector('.note'),bubble=document.querySelector('.reading-progress');
+                  if(!bubble||bubble.getBoundingClientRect().width<1||note.scrollWidth>note.clientWidth+1)throw Error('note geometry');
+                  return bubble.getBoundingClientRect().left-note.getBoundingClientRect().right;
+                });
+                if(gap<0)throw Error('progress overlaps note '+gap);
+                clearances.push(gap);
+              }
+            }
           }
           await prev.click();if(await range.inputValue()!=='19')throw Error('previous');
         }
@@ -60,7 +71,7 @@ def download(cli,dest):
         const [d]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'下载第 7 步检查点与四种恢复对照',exact:true}).click()]);
         await d.saveAs(DEST+'/'+width+'/dit-resume.zip');
       }
-      return {states,matrices,errors};
+      return {states,matrices,errors,clearances};
     }""".replace("ENTRY",json.dumps(browser.ENTRY)).replace("SHOTS",json.dumps(captures.resolve().as_posix())).replace("DEST",json.dumps(dest.resolve().as_posix()))
     try:
         subprocess.run(command+["open",browser.ENTRY],capture_output=True,check=True,timeout=100)
@@ -72,7 +83,7 @@ def download(cli,dest):
     finally:
         subprocess.run(command+["close"],capture_output=True,timeout=70)
     data=common.read(HERE.parents[1]/STORY)["records"]
-    assert not result["errors"]
+    assert not result["errors"] and len(result["clearances"])==1 and result["clearances"][0]>=0
     assert [tuple(v[:3]) for v in result["states"]]==list(itertools.product((360,1280),MODES,range(8,21)))
     assert [tuple(v[:2]) for v in result["matrices"]]==list(itertools.product((360,1280),MODES))
     for width,mode,labels in result["matrices"]:
@@ -95,6 +106,7 @@ def download(cli,dest):
         screenshots[width]=sha256((captures/f"resume-{width}.png").read_bytes()).hexdigest()
     return dict(viewports=[360,1280],states=len(result["states"]),loss_values=208,cell_labels_and_glyphs=624,
                 keyboard_limits_buttons_reset=True,chapter_link_and_return=True,downloads=2,
+                mobile_note_horizontal_gap_px=result["clearances"][0],
                 archive_sha256=manifest["sha256"],screenshot_sha256=screenshots,page_errors=result["errors"])
 
 

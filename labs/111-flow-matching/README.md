@@ -4,6 +4,18 @@
 
 网页交互新增10项数值检查与30项实际控件/记录检查，手机与深色图已查看；旧实验报告不重跑。具体范围、保留的剪贴板换行比对失败与修订链见[交互及作者审校记录](../../research/reading/multimodal-flow-interactions-v1.md)。[正式课程页](../../docs/zh-cn/course/16-multimodal/flow-matching.md)已接入并通过整页本地验收，见[正式验收记录](../../research/reading/multimodal-flow-formal-v1.md)。
 
+## 先试两个起点，看看误差的方向
+
+[下载标准库算例](../../docs/public/labs/flow-errors/flow-errors.zip)后解压，进入同时含有 `labs` 和 `docs` 的目录。先试起点 1，然后只改成 −1。每次把步数从 5 增为 64。
+
+```powershell
+python -B -X utf8 labs/111-flow-matching/a_playground.py gaussian --start 1 --mean 2 --bias 0.2 --nfe 5
+python -B -X utf8 labs/111-flow-matching/a_playground.py gaussian --start 1 --mean 2 --bias 0.2 --nfe 64
+python -B -X utf8 labs/111-flow-matching/a_cancellation.py
+```
+
+第一条命令的求解误差约为 −0.255747，给定速度偏差带来的终点偏移约为 +0.249290。求解误差缩小时，两者抵消的部分也变小。换成 −1 后两项同号。对照[第 8.4 节](../../docs/zh-cn/course/16-multimodal/flow-matching.md#flow-error-sign)，先看 `solver_error_vector` 和 `endpoint_error_vector` 的符号，再看长度。[复算脚本](a_cancellation.py)用分数递推核对直接调用速度函数得到的 45 个 Euler 终点。所有速度都按解析式给出。小包不含下文历史报告及其读取程序。
+
 ## 从这里开始：四个数、一个准确场、一份原报告
 
 先读[A操作指南](A_GUIDE_V1.md)，在仓库根目录依次试下面的标准库命令：
