@@ -8,7 +8,7 @@ export function intervalRecord(data,id='wide_near_zero'){
   const found=data.report.cases.find(c=>c.id===id)
   need(found,'unknown_scenario')
   const c=structuredClone(found)
-  // These five retained scenarios share a fixed viewport. Do not silently clip new inputs.
+  // All retained scenarios share this viewport. Do not silently clip new inputs.
   const values=[c.estimate,...c.bounds,...c.zero_test.interval,...c.equivalence_test.interval]
   need(values.every(v=>Number.isFinite(v)&&v>=-.6&&v<=.6),'outside_fixed_view')
   return c

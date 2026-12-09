@@ -1,7 +1,7 @@
 ---
 id: lab-failure-evidence
 title: 给没有达到预期的实验写证据笔记
-description: 区分三份历史记录与五组作者假设，亲手比较零差异检验和等效检验，再为自己的研究安排一项能区分解释的检查。
+description: 复查三份历史记录，用五个基础算例和六个临界算例区分零差异检验与等效检验，检查区间水平和端点精度。
 kind: lab
 part: 独立研究实验
 hardware: "CPU，检验、等效区间与历史证据练习"
@@ -40,13 +40,15 @@ sources:
 
 ## 1 下载后，先辨认三类文件
 
-下载[Lab119完整练习包](/labs/119-failure-evidence/failure-evidence-v1.zip)，解压后保留目录结构，从解压根目录打开终端。已有项目仓库时可直接使用相同路径。Python3.12或更新版本即可，只用标准库。
+下载[Lab119 区间练习包第二版](/labs/failure-intervals/failure-intervals.zip)。解压到新目录，进入能看到 `labs` 的那一层再打开终端。仓库读者可用相同路径。Python 3.12 或更高版本即可，只用标准库。
+
+需要追溯初版报告时，可另看[初版存档](/labs/119-failure-evidence/failure-evidence-v1.zip)。初版终端把两个字段固定写为 `interval_95` 和 `interval_90`，只适用于 α = 0.05。报告中的区间水平随输入正确变化。第二版沿用已核对的计算函数，改用检验名称区分两个区间。下文命令均用新入口。
 
 打开`labs/119-failure-evidence/archived-cases-v1.json`，它列出PPO保存入口、DPO输入身份、LoRA零增量弱检查三个案例。每项有原件路径、字节数、SHA、观察、作者解释、建议检查与未证明的事。旧原件保存在完整仓库，练习包不包含旧checkpoint或上游源码。
 
-`normal-scenarios-v1.json`给定五组差值估计与已知标准误。`failure-notebook-template.md`则是一份等待你填写的研究笔记，不能把算例的标签直接复制成自己研究的结论。
+`normal-scenarios-v1.json` 给定五组差值估计与已知标准误。`boundary-scenarios-v2.json` 另给六组靠近临界位置的输入。`failure-notebook-template.md` 是供你填写的研究笔记，不能把算例的标签直接复制成自己研究的结论。
 
-可单独下载[历史案例索引](/labs/119-failure-evidence/archived-cases-v1.json)、[五组假设输入](/labs/119-failure-evidence/normal-scenarios-v1.json)、[笔记模板文本](/labs/119-failure-evidence/failure-notebook-template.txt)和[文件校验值](/labs/119-failure-evidence/SHA256SUMS.txt)。摘要只确认文件身份，不证明里面的研究解释正确。
+还可单独下载[历史案例索引](/labs/119-failure-evidence/archived-cases-v1.json)、[五组假设输入](/labs/119-failure-evidence/normal-scenarios-v1.json)、[笔记模板文本](/labs/119-failure-evidence/failure-notebook-template.txt)、[初版校验值](/labs/119-failure-evidence/SHA256SUMS.txt)和[第二版校验值](/labs/failure-intervals/SHA256SUMS.txt)。摘要只确认文件身份。
 
 ## 2 给历史案例补一句“还不能证明什么”
 
@@ -71,10 +73,10 @@ DPO案例只改变内存fixture中的标签，旧身份却没变。这是身份�
 从解压根目录运行，输出目录必须尚不存在：
 
 ~~~powershell
-python -X utf8 labs/119-failure-evidence/interpret_v1.py --input labs/119-failure-evidence/normal-scenarios-v1.json --output labs/119-failure-evidence/results/my-interpretation
+python -X utf8 labs/119-failure-evidence/interpret_v2.py --input labs/119-failure-evidence/normal-scenarios-v1.json --output labs/119-failure-evidence/results/my-interpretation-v2
 ~~~
 
-新目录保存`input.json`、`interpret_v1.py`和`report.json`。报告的cases包含完整区间、两个单侧p值与两种判断；sources绑定输入和脚本的SHA，runtime记录实际Python环境。
+输出里的 `input.json` 是原始输入，`interpret_v1.py` 和 `interpret_v2.py` 分别是计算程序和显示入口的副本。`report.json` 保存两个单侧 p 值、区间、判断、环境和来源摘要。`summary.json` 另存终端摘要和完整报告的 SHA256。里面的 `zero_difference` 与 `equivalence` 各自列出区间水平 `interval_level`、端点 `interval` 和是否拒绝相应原假设的 `reject`。
 
 本次程序只执行给定假设下的计算。`observations_collected`、`model_executed`与`archived_experiments_rerun`均为false，不能把命令耗时写成模型吞吐，或把输出文件当成新收集的数据。
 
@@ -94,6 +96,26 @@ python -X utf8 labs/119-failure-evidence/interpret_v1.py --input labs/119-failur
 
 想观察变化时，另存一份输入，只改变某个作者给定的数，先预言结果再运行到新的目录。新的值仍然是你的假设算例。真实数据中未知方差、配对/分组、非正态、重复选择或可选停止，需要相应的方法；当前程序不会判断这些条件是否满足。
 
+### 不要只抄显示出来的四位小数 {#rounding-reader}
+
+先下载[第二版练习包](/labs/failure-intervals/failure-intervals.zip)，按第 1 节解压。打开[课堂里的区间图](/zh-cn/course/17-independent-research/learning-from-failed-experiments#rounded-endpoints)，记下正向甲、乙两行在 α = 0.05 时的判断。再执行下面的命令。
+
+~~~powershell
+python -B -X utf8 labs/119-failure-evidence/interpret_v2.py --input labs/119-failure-evidence/boundary-scenarios-v2.json --output edge
+~~~
+
+在 `edge/summary.json` 中找 `inside` 和 `outside`，对照 `equivalence.interval` 的第二个数。前者略低于 0.2，后者略高于 0.2。再去 `edge/report.json` 查看两行的 `equivalence_test.p_max`，约为 0.04999728 和 0.05000141。只有第一行的较大 p 值也小于 0.05，和读区间得到的判断一致。
+
+最后两行考的是数值精度。先找 `equivalence_guard`，只有等效判断是 `null`。再找 `zero_guard`，这次只有零差异判断是 `null`。留空表示该项需复核，不能把它当作 `false`。
+
+想核对区间标题时，另存 `normal-scenarios-v1.json` 为当前目录下的 `my-input.json`，只把 `"alpha": 0.05` 改成 `"alpha": 0.1`。
+
+~~~powershell
+python -B -X utf8 labs/119-failure-evidence/interpret_v2.py --input my-input.json --output changed-level
+~~~
+
+零差异区间的水平应是 0.9，等效区间的水平应是 0.8。两项检验的 α 都是 0.1。回到网页选相同的假设和 α，逐一核对端点。这里更改的是教学输入，真实研究沿用事前选定的检验和门槛。
+
 ## 6 填写一项能区分解释的检查
 
 在笔记模板里，先写下现在最窄的观察，例如“保存入口失败，但之前的数值比较完成”，而不是“整项方法无效”。给观察绑定文件身份，再列候选解释。
@@ -106,6 +128,6 @@ python -X utf8 labs/119-failure-evidence/interpret_v1.py --input labs/119-failur
 
 提交填写的笔记、输入副本、结果与程序身份，说明哪些是存档观察、哪些是条件算术、哪些是作者解释。结论应写明尚未排除的解释和下一项检查的结果分支。
 
-本练习已有八项标准库检查、一次条件算术CLI与一次已有目录拒绝记录，实际环境为Python3.13.7。网站只查看这些保存结果；它没有重新训练PPO、DPO或LoRA，也没有得到新的模型成绩。
+初版的八项标准库检查与保存报告仍可追溯。第二版展示 11 个教学情形在三个 α 水平下的 33 组计算。没有从历史案例估计标准误，也没有重新训练 PPO、DPO 或 LoRA。
 
 CPU足够完成这份练习。将来的真实研究是否需要单GPU或多GPU，要由具体问题、数据与模型决定。本Lab不下载权重、不安装训练环境、不发起收费任务；完整研究与资源安排继续进入后续综合项目。
