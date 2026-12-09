@@ -24,7 +24,14 @@ goals:
   - 从嵌套区间推导self与total，读懂按shape聚合后的调用次数和平均值
   - 分开保存正常速度样本和带Profiler的诊断记录
   - 根据真实证据提出下一项检查，而不是凭算子排名承诺加速
+code: labs/67-training-profiling/run_lab.py
 sources:
+  - title: Lab67 首次运行报告
+    url: https://github.com/DocJlm/llm-from-zero/blob/7e83c77f3e840686424455d7910a3670134ab08d/labs/67-training-profiling/results/reference-v1/report.json
+    version: 7e83c77f3，普通计时取自两组 samples_ns，首次 trace 导出失败。
+  - title: 第十二编读者包独立复跑记录
+    url: https://github.com/DocJlm/llm-from-zero/blob/7e83c77f3e840686424455d7910a3670134ab08d/research/first-edition-review/part12-archives.json
+    version: 7e83c77f3，核对 Lab67 的两组计时、实验包摘要与完整性检查结果。
   - title: PyTorch Profiler
     url: https://docs.pytorch.org/docs/2.8/profiler.html
     version: 2.8；采用profile、schedule、record_function、events、key_averages和Chrome trace接口
@@ -36,7 +43,9 @@ sources:
     version: v2.8.0；采用范围见研究台账，不代表通读整个框架
 ---
 
-
+<script setup>
+import TrainingRates from '../../../.vitepress/theme/components/TrainingRates.vue'
+</script>
 
 # 一次更新慢在哪里，怎样把时间量清楚
 
@@ -49,6 +58,8 @@ sources:
 这一章要让这张表读得通。我们先确定“从哪里开始等，到哪里算结束”，再看更新里的区间怎样嵌套，最后把普通计时和一次带仪器的诊断对起来。上一章的[计算与搬运下界](/zh-cn/course/12-training-systems/compute-and-bandwidth)给出了理想限制；这里开始检查实际程序还在哪些地方花了时间。
 
 下载[第十二编训练系统实验包](/labs/training-systems/training-systems.zip)，从解压后包含 `labs` 的目录运行。Lab67 同时保留了首次导出失败的记录和修复后补采的两份 trace。自己复算时请给新计时和事件另建目录。
+
+只想读计时结果，可以先看[两次运行的对照图](#updates-and-targets)。图下的复算程序只用 Python 标准库。要亲自跑训练，再按第 8.1 节准备环境。
 
 ## 1. 先画两条线：从哪里开始，到哪里结束
 
@@ -109,7 +120,7 @@ $$
 
 上面六个数中，第一四分位下标为1.25，落在10和10之间，结果仍是10。第三四分位下标为3.75，在11与12之间，结果11.75。于是IQR为1.75毫秒。这是这六个数的描述，不是“快了多少已经达到统计显著”的证明。
 
-### token/s的分母，也需要写清楚
+### token/s 的分子和分母分别是什么 {#token-s的分母-也需要写清楚}
 
 设第 $i$ 次更新耗时为 $t_i$ 秒，处理 $q_i$ 个有效训练目标，则这次更新的有效目标吞吐是：
 
@@ -408,7 +419,7 @@ with torch.profiler.profile(
 
 正常完成一次新运行时，每种shape都有一份trace.json，以及S3、普通S5、诊断S5。顶层report.json保留原始纳秒、摘要、所有原始事件和所有按shape聚合的行。run-start.json记录这次使用的来源和运行环境。
 
-随书的reference-v1保留了首次导出失败，普通计时和标量事件在它的report中；实际原生trace放在trace-recovery-v1。下一小节解释这次补采及其额外工作。
+随书的 `reference-v1` 保留了首次导出失败时的报告，里面有普通计时和标量事件。原生 trace 在 `trace-recovery-v1` 中。第 8.6 节会说明补采额外做了多少次更新。
 
 可以只读JSON查看数据，下面这段标准库代码不会导入模型或重新更新参数：
 
@@ -443,9 +454,72 @@ T8: 1.5082, 1.3621, 1.7710, 1.5139, 1.4596,
 | T4 | 1.47815 | 0.29950 | 5138.65 | 5413.48 |
 | T8 | 1.42630 | 0.159525 | 10794.62 | 11223.95 |
 
-T8的中位数在这次运行里还略小一点。不能据此说“上下文越长，更新越快”。这里只测了一个非常小的CPU工作负载、每种输入十次连续更新，样本还有可见波动。把同一小操作做大一些，理论工作增加，也不保证墙钟立即按比例增加；固定开销、实现路径和环境都可能参与。没有进一步的证据，这里保留现象，不给它强行安排一个已经证实的原因。
+这次 T8 的中位用时略低。每种长度只有十个连续样本，输入也不同。把两组时间放在一起看，还不能断定加长上下文就会让一次更新更快。
 
-T4的合并吞吐来自80个目标除以15.5683毫秒；T8来自160个目标除以14.8222毫秒。它们不是从Profiler表里的微秒数换算出来的，也不是大模型或GPU的通用速度。
+### 8.5 每秒更新更少，为什么还能多处理目标？ {#updates-and-targets}
+
+先看“首次计时”。第一张图里，条形越长，每秒完成的更新越多。第二张图里，条形越长，每秒参与算 loss 的目标越多。两张图各用一把从零开始的尺，切换记录时刻度不变。
+
+切换到“读者包复跑”。先遮住第二张图，看看第一张图中 T8 的条形比 T4 长还是短。再猜第二张图会不会同样换位。
+
+<TrainingRates />
+
+两份数据来自不同的运行。首次计时取自实验包里的 `reference-v1`。另一份来自[解压读者包后重新运行的记录](https://github.com/DocJlm/llm-from-zero/blob/7e83c77f3e840686424455d7910a3670134ab08d/research/first-edition-review/part12-archives.json)，在 `checks` 下找到 `67`，再读 `shapes` 里的两组 `samples_ns`。这次复跑单独完成了 30 次更新。图中两次都只取每种长度的 10 次普通计时，预热、诊断和保存用时都没加进来。
+
+复跑时，T4 做完十次更新花了 28.8226 毫秒，T8 用了 34.0416 毫秒，多花约 18.1%。但每次 T4 有 $2\times4=8$ 个目标，T8 有 $2\times8=16$ 个。把问题拆成两步就能解释两图的差别。
+
+1. **每秒能更新几次？** 用 10 除以各自的总秒数。T4 每秒约 346.95 次，T8 每秒约 293.76 次。
+2. **每秒处理几个目标？** 把上一步未经舍入的结果乘以每次更新的目标数。T4 每秒约 2,775.60 个，T8 每秒约 4,700.13 个。
+
+在这份复跑记录里，T8 每秒完成的更新次数约为 T4 的 $0.847$ 倍。每次处理的目标数却是两倍，两个因素合起来，目标吞吐比就是
+
+$$
+\frac{160 / 34.0416}{80 / 28.8226}
+=2\times\frac{28.8226}{34.0416}\approx1.693.
+$$
+
+分子和分母都用毫秒，比值中的单位抵消了。换回首次计时，两个因素变成 $2$ 和 $15.5683/14.8222$，相乘约为 $2.101$。**每秒更新次数的排名变了，每秒有效目标数的排名没变。** 两次运行不能告诉我们排名为什么变，也没有测哪种长度更早达到同一验证成绩。若要比较两种实现，先像[第 1215 节](/zh-cn/course/12-training-systems/training-plan-and-recovery)那样固定任务和工作量。
+
+<details class="check-question">
+<summary>为什么用 8 除以 T4 的中位用时，算不出表里的 5,413.48？</summary>
+
+首次计时里，T4 排在中间的两个时间是 1.4552 和 1.5011 毫秒。先把时间平均再求速度，得到 $8000/1.47815\approx5412.17$。表中最后一列先求每一步的速度，再取中间两项的平均，得到 $(8000/1.4552+8000/1.5011)/2\approx5413.48$。两步运算的先后次序不同。
+
+若问十次更新合在一起每秒处理几个目标，用的是全部 80 个目标和全部 15.5683 毫秒。图里画的就是这个值，约 5,138.65 个目标每秒。
+
+</details>
+
+#### 不装训练框架也能复算
+
+在解压后能看见 `labs` 的目录新建 `check_rates.py`。第一份记录直接从包里读。第二份记录的 20 个整数从上面的复跑记录按原顺序抄出，单位都是纳秒。
+
+~~~python
+import json
+from pathlib import Path
+
+folder = Path("labs/67-training-profiling/results/reference-v1")
+report = json.loads((folder / "report.json").read_text(encoding="utf-8"))
+first = {key: report["shapes"][key]["samples_ns"] for key in ("T4", "T8")}
+again = {
+    "T4": [3261200, 3224900, 3057000, 2938200, 3112300,
+           2617600, 2717700, 2528000, 2717000, 2648700],
+    "T8": [3915100, 3080600, 4507100, 3018700, 2947800,
+           3876300, 3380600, 3147400, 3034200, 3133800],
+}
+
+for name, times in [("首次计时", first), ("读者包复跑", again)]:
+    print(name)
+    for key in ("T4", "T8"):
+        seconds = sum(times[key]) / 1_000_000_000
+        steps = len(times[key])
+        targets = steps * report["shapes"][key]["targets_per_update"]
+        print(key, f"{steps / seconds:.2f} 次更新/秒",
+              f"{targets / seconds:.2f} 个有效目标/秒")
+~~~
+
+在同一目录执行 `python -X utf8 check_rates.py`。把最后两行与“读者包复跑”的两张图逐项对照。想检查自己新跑的一份，把 `folder` 末尾的 `reference-v1` 改成新目录名，再把第一组的标题改成“我的计时”。只有完整保存两组普通计时的报告才能这样读。
+
+### 8.6 沿补采记录找到一次更新里的五个阶段 {#profile-recovery}
 
 这份参考包还有一个真实的保存故障：首次导出原生时间线文件失败，但原始事件、状态和普通计时已经保存。修复导出后，我们从已有S3各补了两次诊断更新，原20条普通计时没有重跑。补采记录放在[trace-recovery-v1](https://github.com/DocJlm/llm-from-zero/tree/main/labs/67-training-profiling/results/trace-recovery-v1)，因此制作这份参考包实际共做34次更新、408个目标呈现，另有一次零模型导出探针。原失败报告保持原状；新诊断不会冒充第一次运行的时间线。
 

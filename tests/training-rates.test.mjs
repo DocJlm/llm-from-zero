@@ -1,0 +1,55 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { summarizeRates } from '../docs/.vitepress/theme/utils/training-rates.mjs'
+
+const bytes = path => readFileSync(new URL('../' + path, import.meta.url))
+const reference = bytes('labs/67-training-profiling/results/reference-v1/report.json')
+const review = JSON.parse(bytes('research/first-edition-review/part12-archives.json'))
+const series = JSON.parse(bytes('docs/.vitepress/theme/data/training-rates.json'))
+const main = JSON.parse(reference)
+const replay = review.checks['67']
+
+test('the forty CPU observations retain run, shape and original order', () => {
+  assert.equal(main.status, 'failed')
+  assert.equal(replay.reference_report_sha256, createHash('sha256').update(reference).digest('hex'))
+  assert.equal(review.archive_sha256, JSON.parse(bytes('research/first-edition-review/part12-bundle.json')).sha256)
+  assert.equal(review.commands['67'][0].exit, 0)
+  assert.equal(replay.checks, 8)
+  for (const [id, report] of [['reference', main], ['replay', replay]]) {
+    const { rows } = summarizeRates(series[id])
+    for (const row of rows) {
+      assert.deepEqual(row.ns, report.shapes[row.label].samples_ns)
+      const shape = main.shapes[row.label]
+      assert.equal(row.targets, shape.targets.flat().length * row.ns.length)
+      assert.equal(row.targets, shape.summary.valid_targets)
+      if (id === 'reference') assert.equal(row.targetsRate, shape.summary.combined_targets_per_second)
+      assert.ok(row.updatesRate <= 800 && row.targetsRate <= 12000)
+    }
+  }
+})
+
+test('the two rankings disagree on replay, with the same twofold difference in targets per step', () => {
+  const a = summarizeRates(series.reference)
+  const b = summarizeRates(series.replay)
+  assert.deepEqual(a.rows.map(s=>s.totalMs), [15.5683,14.8222])
+  assert.deepEqual(b.rows.map(s=>s.totalMs), [28.8226,34.0416])
+  assert.ok(a.updatesRatio > 1 && b.updatesRatio < 1)
+  for (const r of [a,b]) {
+    assert.ok(r.targetsRatio > 1)
+    assert.ok(Math.abs(r.targetsRatio - 2*r.updatesRatio) < 1e-12)
+  }
+})
+
+test('aggregate the elapsed time before dividing, reject missing or invalid samples', () => {
+  const T4 = [10000000, 30000000, ...Array(8).fill(20000000)]
+  const run = { T4, T8: T4 }
+  const { rows } = summarizeRates(run)
+  assert.equal(rows[0].updatesRate, 50)
+  assert.equal(rows[0].targetsRate, 400)
+  const invalid = [0, -2, 1.5, '1', true, Infinity, NaN, Number.MAX_SAFE_INTEGER]
+  for (const T8 of [null, [], Array(10), T4.slice(1), ...invalid.map(n => [...T4.slice(1), n])]) {
+    assert.throws(() => summarizeRates({ T4,T8 }),RangeError)
+  }
+})
