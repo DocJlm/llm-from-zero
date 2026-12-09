@@ -1,5 +1,45 @@
 # Lab109：潜表示与条件图像生成
 
+## 从一次生成读懂整组结果
+
+给模型一个请求，画一个右下角的绿色方形。它有可能画出了绿色方形，却把它放在左下角。也有可能三个属性都对，图形边缘却离最近模板太远。这两类图都留在原始结果里。
+
+四条路线各用三个训练种子。对每套训练完成的权重，再交叉使用两种步数、两档引导和两个采样种子。每个作业包含 24 种请求，每种请求 128 次。一个作业就是 3,072 张图。
+
+| 路线 | 正式采样作业 | 生成张数 | 通过模板判定 | 通过且符合请求 |
+| --- | ---: | ---: | ---: | ---: |
+| 原图像素 | 24 | 73,728 | 0 | 0 |
+| 普通 AE | 24 | 73,728 | 0 | 0 |
+| KL | 24 | 73,728 | 0 | 0 |
+| VQ | 24 | 73,728 | 45 | 11 |
+| 合计 | 96 | 294,912 | 45 | 11 |
+
+另外四个初始去噪器对照各生成 3,072 张，共 12,288 张，均未通过模板判定。全部输出都保留。对训练后的 2,304 组请求，按原先指定的条件成功率、变体覆盖和总变差距离逐组判断，没有一组同时达到三项要求。12 套去噪器的开发集有条件噪声预测误差却都低于零预测。知道怎样从含噪数据中估计噪声，还不能保证从随机起点出发就能画出足够精确的图。
+
+先看[每个设置的分母和评分](../../research/first-edition-review/part16-conditional-diffusion/all-repeats/summary.json)，再用[逐条件表](../../research/first-edition-review/part16-conditional-diffusion/all-repeats/by-condition.csv)查同一个条件的三个训练结果。若想固定路线、模型和初始噪声，只切换步数和引导，可查[四格联合计数](../../research/first-edition-review/part16-conditional-diffusion/all-repeats/factorial.json)。
+
+在完整仓库根目录可从原评分重新生成这两份表。下方下载包聚焦潜空间的 72 个作业，包内命令按 `START.txt` 执行。
+
+```powershell
+python -B -X utf8 research/first-edition-review/part16-generation-statistics.py --out all-runs
+python -B -X utf8 research/first-edition-review/part16-generation-factorial.py --summary all-runs/summary.json --out all-runs/factorial.json
+```
+
+## 同样生成 3,072 张，计算量为什么不同？
+
+取像素路线、训练种子 202、采样种子 11，每批 32 张，一共 96 批。16 步时，模型每批调用 16 次，合计 1,536 次。引导强度为 3 时，同一次调用里拼入有条件与空条件两份输入，所以每次调用要算 64 份。右边两列分别记录程序里计时段的实测秒数和整个进程的峰值工作集。
+
+| 步数 | 引导 | 模型调用数 | 按单分支计的样本评估次数 | 计时段（秒） | 进程峰值（MiB） |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | 1 | 1,536 | 49,152 | 425.2 | 329.5 |
+| 16 | 3 | 1,536 | 98,304 | 798.4 | 380.0 |
+| 64 | 1 | 6,144 | 196,608 | 1,469.9 | 331.3 |
+| 64 | 3 | 6,144 | 393,216 | 2,917.8 | 378.4 |
+
+采样计时从准备好模型、起点和计划文件后开始，包括评分和分片写盘。潜路线还包含解码，原报告没有单独测量解码耗时。作业之间有并行，时间受其他进程负载影响。上述数值适合对照这里的调用方式，不能直接外推成其他设备的耗时或费用。
+
+训练侧，第一阶段有 27,000 次更新，去噪阶段有 72,000 次更新，每次各取 24 个样本。样本可以重复出现。去噪器在 1,728,000 次样本呈现中有 173,249 次使用空条件。另有 280 次更新专门核对恢复过程。[逐作业原件](../../research/first-edition-review/part16-lab109-job-inventory.json) · [资源核算](../../research/first-edition-review/part16-b-resources.json) · [计数与检查程序](../../research/first-edition-review/part16-b-resources.py)
+
 ## 同一批图，独立训练三次会差多少？
 
 把普通 AE 用三个种子各训练 3,000 次更新，分别重建相同的 216 张训练图，模板接受数为 216、0、216。先看图上的竖线。每条曲线在这里的高度就是相应种子的接受数，因为这一批的最近距离都没有并列。种子 101 和 303 的最大误差分别为 0.00881 和 0.00860，都在接受半径内。种子 202 最接近模板的一张也有 0.01183，超过了 0.00967 的门槛。
@@ -51,13 +91,7 @@ python -B -X utf8 research/first-edition-review/part16-kl-diagnostic-grid.py --o
 
 先只看 VQ、16 步、引导强度 1。把采样种子从 11 换成 22，三套模型的成功张数分别从 0 到 1、从 0 到 0、从 1 到 0。差值的平均数为零，样本标准差为一张。两次命中分别在第 1377 槽和第 1512 槽。后者属于右下绿方形的第 104 个组内序号，从零起算。该组 128 张图只覆盖 12 个训练变体中的 1 个，总变差距离为 0.9921875。
 
-| 路线 | 训练后的采样作业 | 完成张数 | 通过模板判定 | 通过且符合请求 |
-| --- | ---: | ---: | ---: | ---: |
-| 普通 AE | 24 | 73,728 | 0 | 0 |
-| KL | 24 | 73,728 | 0 | 0 |
-| VQ | 24 | 73,728 | 45 | 11 |
-
-合计 1,728 组请求，每组保留 128 张，均未达到预设的条件成功率、变体覆盖和总变差联合门槛。这个结果限于本题的材料、网络和判定规则。汇总表只列三条潜空间路线，初始网络与像素路线另计。[全部 72 个作业](../../research/first-edition-review/part16-conditional-diffusion/latent-repeats/summary.json) · [按条件查原值、配对差、均值和样本标准差](../../research/first-edition-review/part16-conditional-diffusion/latent-repeats/by-condition.csv)
+下载包的采样部分只列三条潜空间路线，合计 1,728 组请求，每组保留 128 张。初始网络与像素路线另计。[全部 72 个作业](../../research/first-edition-review/part16-conditional-diffusion/latent-repeats/summary.json) · [按条件查原值、配对差、均值和样本标准差](../../research/first-edition-review/part16-conditional-diffusion/latent-repeats/by-condition.csv)
 
 在仓库根目录复算。第一条只需要标准库。第二条在配套 CPU 环境运行，按原始浮点数组制作[固定联系表](../../research/first-edition-review/part16-conditional-diffusion/sample-contacts/index.json)，包括已复核的像素和初始网络对照。每张图从左到右分红、绿、蓝三组，每组四列对应各条件的前四个输出。前四行是方形，后四行是圆形，各按左上、右上、左下、右下排列。未命中的有效图仍然显示，无效输出留透明格。
 
@@ -65,6 +99,20 @@ python -B -X utf8 research/first-edition-review/part16-kl-diagnostic-grid.py --o
 python -B -X utf8 research/first-edition-review/part16-generation-statistics.py --routes AE KL VQ --out my-generation
 python -B -X utf8 research/first-edition-review/part16-generation-contacts.py --checked-only --out my-contacts
 ```
+
+## 换一套训练权重，步数与引导的关系还一样吗？
+
+固定 VQ 和采样种子 22，追踪每一个起点。下表每格是 3,072 张图中，唯一最近模板的颜色、形状和位置都符合请求的张数。多走 48 步时，第一行在弱引导下增加 18 张，在强引导下增加 53 张。最后一列写这两个增量的差。
+
+| 训练种子 | 16 步，引导 1 | 64 步，引导 1 | 16 步，引导 3 | 64 步，引导 3 | 强引导增量减弱引导增量 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 101 | 301 | 319 | 534 | 587 | 35 |
+| 202 | 260 | 300 | 320 | 454 | 94 |
+| 303 | 229 | 255 | 432 | 475 | 17 |
+
+现在多加一道要求，输出必须同时进入接受半径。第一行的四个数就变成 1、2、1、1，两个增量的差变成 −1。沿用这个更严格的标准，第二、第三行的差分别是 0 和 2。一个指标下三次都是正值，换一个指标符号却会变。
+
+还可以追问第二行的 0 是怎样来的。四格命中数为 0、0、1、1。按起点逐个比较，有一个起点只在强引导 16 步时成功，另一个只在强引导 64 步时成功。二者在总差值里正好抵消。只看四个总数，也可能误以为两次成功的是同一张。
 
 ## 逐图对照与分批运行记录
 
@@ -112,7 +160,7 @@ python -X utf8 labs/109-latent-image-generation/b_materials.py --out labs/109-la
 
 [163 个作业的执行前登记](b-plan-v1.json)包含 9 个第一阶段训练、12 个扩散训练及构建、缓存、重建、去噪、采样和恢复作业。登记时每项状态均为 `not_started`，总预算为 99,000 次主训练更新、280 次恢复诊断更新和 307,200 个生成槽。实际执行进度可从[第一阶段记录](../../research/first-edition-review/part16-first-stage)和[条件去噪与采样记录](../../research/first-edition-review/part16-conditional-diffusion)逐个作业查阅。
 
-[首次设计检查](results/b-design-first-v1/report.json)18项通过，核依赖无环、参数形状算表、预算/分母、调度和有限算术。[逐变量形状](b-layout-v1.json)中的五模型参数为449095、449355、449351、267523、268100；这些是算术，未构造完整模型。原像素输入的终点KL约0.00194337，潜路线仍须取得实际训练缓存后分别过门槛。
+[首次设计检查](results/b-design-first-v1/report.json)的 18 项涵盖依赖无环、参数形状、预算分母、调度和有限算术。[逐变量形状](b-layout-v1.json)中五个模型的参数量依次为 449095、449355、449351、267523、268100。该轮只做设计核算。后续模型构建、九份冻结缓存和终点 KL 的实际检查记录见本页前部。
 
 若要检查自己的设计副本，使用一个新目录：
 
@@ -146,4 +194,4 @@ python -X utf8 labs/109-latent-image-generation/c_verify_design_v2.py --out labs
 python -X utf8 labs/109-latent-image-generation/d_verify_design.py --out labs/109-latent-image-generation/results/my-d-design
 ```
 
-此命令只核设计并写入新目录，不启动250作业。实际完整实验由读者按已定义问题与资源显式选择，当前全部保留not_started。接收和阅读范围见[D研究记录](../../research/reading/multimodal-latent-image-d-resources-v1.md)。A读者入口、八节与六答案已写成，六类解析交互通过独立本地检查。配套正式章节已完成作者全章复读并通过本地整页验收；组件图表仅显示解析算例，不是模型结果。
+此命令只核设计并写入新目录。D 计划保留执行前的状态。D06 的 21 项单进程 CPU 训练已经逐一对应到 B 的训练和评分报告，合计 99,000 次更新，只在 B 计一次。D 的环境、恢复、计时、等价性等独立要求仍要分别验证。这次映射没有启动 D 的额外训练、多进程或 GPU 作业。[21 项映射与尚待检查的依赖](../../research/first-edition-review/part16-d-alias-check.json) · [D 研究记录](../../research/reading/multimodal-latent-image-d-resources-v1.md)

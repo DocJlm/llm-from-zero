@@ -1,5 +1,9 @@
 # 执行规格与进度
 
+> 2026-12-09，Lab109 B 冻结计划已完成 163/163 项，所有采样进程已结束。四条路线、三个训练种子的 96 个正式采样作业有 294,912 张，45 张通过模板判定，11 张还满足请求。另有 4 个初始网络对照共 12,288 张。2,304 组正式请求均未达到预设联合质量门槛。保留负结果、全部条件记录、100 张固定联系表及恢复现场。[实验与复算命令](../labs/109-latent-image-generation/README.md) · [作业清单](first-edition-review/part16-lab109-job-inventory.json) · [资源记录](first-edition-review/part16-b-resources.json)
+>
+> D06 的 21 项 CPU 训练别名已和 B 的 99,000 次更新对应，不重复执行或计数。C 的原始权重与数据、D 的独立前置条件和额外作业仍按各自证据区分设计与实测。接续第十六编 1614 与 Lab110 的首版审校、其他主线与专题、原文带读及逐篇阅读。固定清单余 1,148 个文本路径待核，整书性能及上线终验未完成，仓库继续私有。下方为分批记录。[D06 映射](first-edition-review/part16-d-alias-check.json) · [审校记录](first-edition-review/README.md)
+
 > 2026-12-09，1613 与 Lab109。9 个第一阶段模型和 12 个条件去噪器均完成，累计 99,000 次主更新。三条潜路线的 72 个正式采样作业共生成 221,184 张，45 张通过模板判定，11 张同时符合请求，1,728 组请求均未达到预设联合门槛。生产构建 4c0ac71ae 和 507 项测试通过。手机和桌面逐格核对 8,640 项数值。从页面下载后复算三张统计表并重放 KL 九格，331,776 个预测坐标一致。[读者实验](../labs/109-latent-image-generation/README.md) · [浏览器记录](first-edition-review/part16-repeats-browser.json) · [下载重放](first-edition-review/part16-repeats-reader.json)
 >
 > 该批清单有 147/163 项完成记录。最后 16 个作业为训练种子 202、303 的像素采样，已启动并分批排队，接续时先查进程及 sample-checks，逐条件保留已完成分片。S-AE-202-n16-s1-r22 已从 16 个条件恢复成功，故障目录不重复计数。固定文本待核 1,150 个路径。后续课程、专题、原文带读、逐篇阅读、首版性能和完整验收继续进行，仍用原私有仓库。[逐作业清单](first-edition-review/part16-lab109-job-inventory.json) · [复核范围](first-edition-review/README.md)
