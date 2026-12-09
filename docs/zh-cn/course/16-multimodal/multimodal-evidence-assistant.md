@@ -1047,11 +1047,12 @@ CUDA测量边界需要同步，否则计到的可能只是提交任务所花的�
 
 ### 8.2 安装程序，创建自己的工作库
 
-解压[Lab114本地安装包](/labs/114-evidence/llm-evidence-assistant-0.1.0.dev1-local.zip)，在解压目录打开PowerShell。安装包带两个课程轮子；其他小型Python依赖由pip取得，不包含模型权重。下面的`.venv-evidence`是为这次应用单独建立的Python环境：
+解压[Lab114本地安装包](/labs/114-evidence/llm-evidence-assistant-0.1.0.dev2-local.zip)，在解压目录打开PowerShell。安装包带两个课程轮子；其他小型Python依赖由pip取得，不包含模型权重。下面的`.venv-evidence`是为这次应用单独建立的Python环境：
 
 ~~~powershell
 python -m venv .venv-evidence
-.\.venv-evidence\Scripts\python.exe -m pip install --index-url https://pypi.org/simple -c .\constraints.txt .\llm_study_assistant-0.1.0.dev1-py3-none-any.whl .\llm_evidence_assistant-0.1.0.dev1-py3-none-any.whl
+.\.venv-evidence\Scripts\python.exe -m pip install --index-url https://pypi.org/simple -c .\constraints.txt .\llm_study_assistant-0.1.0.dev1-py3-none-any.whl .\llm_evidence_assistant-0.1.0.dev2-py3-none-any.whl
+.\.venv-evidence\Scripts\python.exe -m pip check
 .\.venv-evidence\Scripts\llm-evidence.exe doctor
 .\.venv-evidence\Scripts\llm-evidence.exe serve --workspace .\my-study --initialize --connection-file .\session-001.json
 ~~~
@@ -1113,6 +1114,8 @@ python -m venv .venv-evidence
 继续修改有两种入口：保存成功页的“编辑下一修订”，或者笔记册最新修订的“打开依据与编辑入口”。补一段自己的理解，再保存。第二版带入本次保存时的审核。切换修订下拉框，应能看到两个不同的注释和审核快照。
 
 如果从较旧修订打开编辑入口，而别人或另一个窗口已经保存了更新版本，预期修订可能落后。版本冲突是在提醒你先读取最新笔记，不是在邀请你改数据库或删掉新记录。需要继续修改时，从最新修订重新开始。
+
+在新版里，回执到达后就能看见修订号。工作库还在刷新时，“重新打开这份笔记”和“编辑下一修订”会短暂变灰，等它们恢复后再点。回到笔记册查看第一版，即使它引用的仍是当前资料，保存时也可能处于“语义待审”。“当前资料”说的是原件版本，“语义待审”说的是这份回答。
 
 ### 8.9 保存提示没回来，先找这次操作
 

@@ -38,11 +38,12 @@ sources:
 
 ## 1 安装后先检查自己的工作库
 
-下载[本地安装包](/labs/114-evidence/llm-evidence-assistant-0.1.0.dev1-local.zip)，解压到一个新目录，在其中打开PowerShell。需要可用的Python；基础包要求Python 3.12或更新版本，依赖版本由包内约束文件固定。
+下载[本地安装包](/labs/114-evidence/llm-evidence-assistant-0.1.0.dev2-local.zip)，解压到一个新目录，在其中打开PowerShell。需要可用的Python；基础包要求Python 3.12或更新版本，依赖版本由包内约束文件固定。
 
 ~~~powershell
 python -m venv .venv-evidence
-.\.venv-evidence\Scripts\python.exe -m pip install --index-url https://pypi.org/simple -c .\constraints.txt .\llm_study_assistant-0.1.0.dev1-py3-none-any.whl .\llm_evidence_assistant-0.1.0.dev1-py3-none-any.whl
+.\.venv-evidence\Scripts\python.exe -m pip install --index-url https://pypi.org/simple -c .\constraints.txt .\llm_study_assistant-0.1.0.dev1-py3-none-any.whl .\llm_evidence_assistant-0.1.0.dev2-py3-none-any.whl
+.\.venv-evidence\Scripts\python.exe -m pip check
 .\.venv-evidence\Scripts\llm-evidence.exe doctor
 .\.venv-evidence\Scripts\llm-evidence.exe serve --workspace .\my-study --initialize --connection-file .\session-001.json
 ~~~
@@ -50,6 +51,8 @@ python -m venv .venv-evidence
 安装包包含两个课程wheel，pip还会取得基础依赖。`doctor`核包内文件与依赖；`serve`创建工作库，终端输出这一次的浏览器地址。打开该地址，把连接文件中的`capability`填入页面。连接文件是本次本地服务的凭据，不是模型密钥；不要放到网址或笔记里。
 
 工作库保存原件、任务、候选、审核、修订和回执。停止服务后，重开同一工作库时去掉`--initialize`，使用新的连接文件名。完整安装说明见[INSTALL.txt](/labs/114-evidence/INSTALL.txt)，下载文件身份见[SHA256SUMS.txt](/labs/114-evidence/SHA256SUMS.txt)。基础流程不加载模型权重。
+
+两份文件名的版号不同是正常的。证据笔记已更新到 `0.1.0.dev2`，底层学习助手仍用 `0.1.0.dev1`。两份都从同一个压缩包里取。安装动作只在第一次使用这个环境时做，以后重开只需启动服务。
 
 ## 2 从原页到第一次保存
 

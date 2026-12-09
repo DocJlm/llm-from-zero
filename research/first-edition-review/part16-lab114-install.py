@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 WORK = ROOT/'.references/part16-evidence'
 SITE = ROOT/'docs/public/labs/114-evidence'
-DIST = ROOT/'docs/.vitepress/dist/labs/114-evidence'
+DIST = SITE if '--staged' in sys.argv else ROOT/'docs/.vitepress/dist/labs/114-evidence'
 LAB = Path('labs/114-multimodal-evidence')
 
 
@@ -52,13 +52,15 @@ def main():
     env = {k:v for k,v in os.environ.items() if k.upper() not in ('PYTHONPATH','PYTHONHOME')}
     env.update(PYTHONUTF8='1',PIP_DISABLE_PIP_VERSION_CHECK='1')
     meta = dict(utc=datetime.now(timezone.utc).isoformat(), python=platform.python_version(),
-                outside_checkout=True, web_files={}, wheels={}, checks={})
+                outside_checkout=True, source=DIST.relative_to(ROOT).as_posix(), web_files={}, wheels={}, checks={})
+    release = read(HERE/'part16-lab114-release.json')
     require((DIST/'SHA256SUMS.txt').read_bytes() == (SITE/'SHA256SUMS.txt').read_bytes(), 'manifest')
     for line in (SITE/'SHA256SUMS.txt').read_text().splitlines():
         h,n = line.split()
         require(Path(n).name == n and digest(DIST/n) == digest(SITE/n) == h, n)
         meta['web_files'][n] = h
     package, = DIST.glob('llm-evidence-*.zip')
+    require(digest(package)==release['download'], 'versioned archive')
     setup, exercise = home/'install', home/'exercise'
     unpack(package, setup)
     unpack(DIST/'version-walkthrough-v2.zip', exercise)
@@ -98,6 +100,8 @@ def main():
             require(observed[package_name] == expected, package_name)
     run('pip-check',[py,'-m','pip','check'])
     doctor = json.loads(run('doctor',[scripts/'llm-evidence.exe','doctor']))
+    require(doctor['release']['manifest_sha256']==release['package_manifest_sha256'] and
+            doctor['release']['version']==release['version'], 'new package identity')
     require(doctor['web_assets']==4 and not doctor['model_loaded'], 'doctor')
     meta['doctor'] = {k:doctor[k] for k in ('legacy_manifest_sha256','web_assets','dependencies','model_loaded')}
     run('isolation',[py,'-I','-c',
