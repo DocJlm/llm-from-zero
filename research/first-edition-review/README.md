@@ -684,3 +684,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 初次访问的静态公式
 
 2026-12-10。[完整比较和复跑顺序](./math-lean.md)记录同一批公式如何用于初次访问和站内导航。[两版的页面脚本测量](./math-lean-render.json)只比较指定模块。[428 页浏览器验证](./math-lean-routes.json)按实际 DOM 逐式对照。另核[网页性能九份译文](../reading/easy-vibe-performance-20261210.md)，[固定文本清单](../reading-audit-20261108/text-queue.json)还剩 896 条缺精确记录。
+
+## 第 1306 节的有符号累加
+
+2026-12-10。[五对四位码的逐步对照](./integer-accumulator.md)从正序和倒序的差别引出位宽。[整数检查](./integer-accumulator-data.json)比较 120 种顺序和五步可达值。[浏览器复核](./integer-accumulator.json)覆盖 72 种状态和三次下载复跑。[普通构建](./integer-accumulator-render.json)核对 444 条查询及静态公式。另核[晶体管到 CPU 与 API 设计的十三份译文](../reading/easy-vibe-cpu-api-20261210.md)，[固定文本清单](../reading-audit-20261108/text-queue.json)还剩 883 条缺精确记录。
