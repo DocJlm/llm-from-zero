@@ -664,3 +664,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 两份清单的重叠和激活重算
 
 2026-12-10。[第 1202 与 1206 节的存储复算和验证说明](./part12-recompute.md)拆开外层保存和模型持有两类记录，另核[三个原始张量文件](./part12-recompute-tensors.json)与[三种视口的下载和复算](./part12-recompute.json)。本批[项目架构](../reading/easy-vibe-project-architecture-b-20261210.jsonl)新增七份译本映射，[图形动画](../reading/easy-vibe-graphics-animation-20261210.jsonl)新增六份，另列[三份复读](../reading/easy-vibe-graphics-animation-20261210-reread.json)。[固定文本清单](../reading-audit-20261108/text-queue.json)中 950 条缺精确记录。
+
+## 第 1615 节固定起点与整组最大偏差
+
+2026-12-10。[Lab111 的复算与验证说明](./flow-tracking.md)对照换预算前后的 63 号和 2427 号。[原始数组](./flow-tracking-data.json)核 120 组，[三种模拟视口](./flow-tracking-after.json)核 741 个状态，另测[错误重试和慢请求取消](./flow-tracking-faults.json)、[窄屏换行](./flow-tracking-new-widths.json)和[普通构建](./flow-tracking-render.json)。本批[JavaScript 导论](../reading/easy-vibe-js-deep-20261210.jsonl)与[运行环境](../reading/easy-vibe-js-runtime-20261210.jsonl)各新增九份译文映射。[固定文本清单](../reading-audit-20261108/text-queue.json)剩 932 条缺精确记录。
