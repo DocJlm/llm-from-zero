@@ -418,3 +418,15 @@ python -B -S -X utf8 labs/110-diffusion-transformer/d_read_windows.py --model AE
 ### 1618 · 素材与听核范围，2026-12-09
 
 核对 Lab114 四图两音和八个视图的文件身份，验证两段原始 PCM 与整段视图一致，原用户确认所绑定的两段文本与脚本相同。B5 首秒来自原讲解的前 16,000 个采样帧，不能用作 B6 更正原件。Q08 由证据不足移至有依据，题目数和已回答数仍是 12 和 9，有依据数由 6 改为 7。沿用 v2 听核范围。未做新的人工听核、词级对齐、模型推理或公开再分发判定。[程序](part16-lab114-material.py) · [复核记录](part16-lab114-material.json)
+
+### 1618 · 安装后的回查和原声转写，2026-12-09
+
+从安装包在仓库外重建环境。dev1 保存回执已到而列表仍在刷新时，打开按钮可点击却没有发出读请求。dev2 已修正并复测。让服务器提交后丢弃浏览器端响应，按原操作查回结果。审核、保存下一版、更换令牌重启后，浏览器可看到两版不同的审核和注释，引用框、PNG 原始字节及解码 RGB 一致。用最初请求重放仍取回第一版回执，最新修订保持二。另运行换版练习 26 条命令，九项检查通过。[复做说明](part16-lab114-protocol.md) · [安装记录](part16-lab114-install.json) · [浏览器与保存](part16-lab114-installed.json) · [版本修正](part16-lab114-release.json)
+
+Whisper tiny 对整段原讲解和更正说明在 CPU 各转写一次。用两次模型原答核对逐字摘录和父窗口，另用作者控制检查两种主张、审核快照、六次记录篡改拒绝、改写引文拒绝与隐藏后恢复。没有逐字听核时间、视觉问答生成或 GPU 结论。保留原始听核和再分发边界。[真实转写](part16-lab114-speech/asr.json) · [引用与保存](part16-lab114-speech/citations.json) · [读者包](part16-lab114-bundle.json)
+
+源码 89ac83f15 的[构建](part16-lab114-build.json)和 [507 项测试](part16-lab114-test.json)通过，仍有 500 kB 以上分块。360、1280 像素各核 18 个引文输入、六个原交互与原始记录展开、键盘选择、复位和回链。每个视口实际下载三个包，对照两个安装阶段使用的版本练习与安装文件，另解压转写包，用无第三方依赖的 Python 重算原文和改写、两处重复匹配和短摘录。改动临时副本原答后被拒绝。[检查脚本](part16-lab114-reader.py) · [记录](part16-lab114-reader.json) · [原讲解窄屏](../../output/playwright/part16-evidence/transcript-B5-360.png) · [更正窄屏](../../output/playwright/part16-evidence/transcript-B6-360.png) · [原讲解宽屏](../../output/playwright/part16-evidence/transcript-B5-1280.png) · [更正宽屏](../../output/playwright/part16-evidence/transcript-B6-1280.png)
+
+[公式](../proof-pages-v1/production-math.json)核对 505 页中 19,912 处渲染结构。[搜索](../proof-pages-v1/production-search.json)覆盖 498 篇正文和 7 个导航页。[下载](../reader-archive-audit-v1/production-downloads.json)检查 229 页链接的 137 个站内 ZIP，647 处文档相对引用无缺失。仅本地生产预览，已关停，无真机或公网验收。
+
+另核读 DNS 与 HTTPS 的日语、韩语、越南语、阿拉伯语四份译文。保留韩文版删表等差异，四条均映射到已有的简体阅读记录。固定清单余 1,125 个文本路径。[读记](../reading/easy-vibe-dns-https-other-locales-20261209.jsonl) · [分节结构](../reading/easy-vibe-dns-https-structure-20261209.json)
