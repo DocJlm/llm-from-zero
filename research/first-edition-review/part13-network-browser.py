@@ -15,7 +15,7 @@ URL="http://127.0.0.1:4267/llm-from-zero/zh-cn"
 def check(width,theme):
     work=ROOT/".references/service-20261210"/"browser"/str(width)
     work.mkdir(parents=True,exist_ok=True)
-    out=ROOT/"output/playwright"/"part13-network"
+    out=ROOT/"output/playwright"/("part13-network" if "--dock" in sys.argv[2:] else "part13-network-initial")
     out.mkdir(parents=True,exist_ok=True)
     data=dict(root=URL,width=width,theme=theme,out=out.as_posix(),work=work.as_posix())
     flow=work/"links.js"

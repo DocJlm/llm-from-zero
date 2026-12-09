@@ -69,3 +69,5 @@ npm.cmd run build
 ```
 
 成品复核只针对实际留存对应提交号和退出码的构建。按[本地预演说明](./pages-rehearsal.md)在 127.0.0.1 的 4267 端口运行普通构建预览。执行 `research/proof-pages-v1/` 内的 `check-search-index.mjs` 和 `check-production-math.py`，再给 `research/reader-archive-audit-v1/check-production.py` 传入 `docs/.vitepress/dist`。在本目录的 `part13-network-render.py` 复核。浏览器脚本第一个参数为本机 Playwright CLI 的 JS 文件路径，`part13-network-browser.py` 另加 `--dock`，`part13-copy.py` 后接 Git Bash 可执行文件路径与 `after`，`part13-progress.py` 无其他参数。历史输入或测试条件改变时应保留新证据及对应版本号。
+
+[320 像素遮挡对照，修订前](../../output/playwright/part13-network/dock-before.png)与[修订后](../../output/playwright/part13-network/dock-after.png)均在同一段 PowerShell 代码处截取。另存的六张 locate 与 loopback 截图对应 `5f21f5457`，按 `part13-dock-browser.json` 验摘要。早期 `11ea18f85` 同名截图已在复测中被替换，早期结果以 `part13-network-browser.json` 的运行记录为准。脚本现将旧版复跑写到单独目录。
