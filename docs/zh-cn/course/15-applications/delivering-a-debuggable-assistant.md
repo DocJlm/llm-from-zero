@@ -338,13 +338,73 @@ $$
 
 ### 4.4 保存是一项新的、有回执的操作
 
-保存请求指向当前任务、草稿、目标笔记、预期笔记修订和稳定操作ID，并包含读者自己的标题与注释。注释明确标为读者输入，不自动继承候选主张的审核状态。
+保存请求指向当前任务、草稿、目标笔记、预期笔记修订和稳定操作ID，并包含读者自己的标题与注释。注释明确标为读者输入，不自动继承候选主张的审核状态。可以先看[两个窗口的记录](#two-editors)，再[用安装包重放](#save-replay)。
 
 `Runtime.save_note`在同一写事务内检查当前权限、草稿所属、材料修订、目标笔记和预期修订，然后写笔记与回执。新笔记的`expected_revision`为0；更新必须等于读到的当前修订，否则返回`revision_conflict`。
 
 例如，甲、乙两个界面都读到修订1。甲提交后成为修订2，乙仍以1为前提提交，就应先看到冲突，重新阅读修订2再决定怎样改。不能把最后到达的请求无声覆盖上去。
 
 同一操作ID且完整请求相同，可以返回原回执；同ID但内容不同是`operation_conflict`。如果第一次提示丢失，查询原ID能够恢复确认，就不用制造第二项保存操作。这样的去重针对这份应用合同，不意味着所有外部模型请求都具备同样的效果保证。
+
+#### 两个窗口都看到了修订 1 {#two-editors}
+
+你在窗口甲把注释改成“先查原回执”，在窗口乙写了“补记修订号”。两边打开的都是同一篇笔记，都读到修订 1。甲先按保存，屏幕还没来得及显示结果，网络就断了。乙手里的“修订 1”还能用吗？
+
+先把服务器一侧的事情排出来。假设甲已经提交成功。下表的四行按顺序到达，目标笔记、草稿和标题都不变，所有请求都带着 `expected_revision=1`。
+
+| 到达的请求 | 操作 ID | 注释 | 应当看到什么 |
+|---|---|---|---|
+| 甲第一次保存 | `save-a` | 先查原回执 | 写入修订 2 |
+| 甲原样重试 | `save-a` | 先查原回执 | 取回第一次的回执，仍是修订 2 |
+| 甲想顺手改字，沿用了旧编号 | `save-a` | 补记修订号 | `operation_conflict` |
+| 乙独立保存 | `save-b` | 补记修订号 | `revision_conflict` |
+
+第三、四行的注释一模一样，为什么报错不同？沿着 `Runtime.save_note` 往下走。程序先查有没有这个操作 ID 的提交记录。有记录就核对完整请求，内容被改过会在这里停下。原样重试还要通过当前可见范围检查，才拿得到旧回执。没有记录才走新保存的检查，轮到乙时，库里当前修订已经是 2。
+
+如果把“读到 1”当成写入许可，两个窗口就都可能写成功，后写的人甚至不知道自己覆盖了一句注释。本程序让同一个写入进程里的请求依次进入写事务，在事务里重新核对修订，再一起提交笔记和回执。先拿到提交机会的一方可能是甲，也可能是乙。
+
+#### 用安装包重放四次保存 {#save-replay}
+
+按 2.2 节安装[实验包](/labs/assistant-workbook/assistant-workbook.zip)中的 wheel。把下面代码存成 UTF-8 的 `two_edits.py`，放在包含 `.reader-env` 文件夹的目录里。脚本只在临时目录里建库，退出时会清理，原来的 `my-study` 会保留。这里直接调用包内的业务函数，按顺序重放四个请求，便于看清每个返回值。
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from llm_study_assistant.jsonio import AppError, obj
+from llm_study_assistant.runtime import Runtime
+
+with TemporaryDirectory() as folder:
+    with Runtime(Path(folder) / "study", initialize=True) as app:
+        app.create_task(obj("task_create", operation_id="create",
+                            task_id="lesson", title="两次保存"))
+        answer = app.ask_wait(obj(
+            "ask", request_id="ask-one", task_id="lesson",
+            query="保存回执丢失后怎么办？", collections=["course"],
+            top_k=3, mode="extract"))
+        first = obj("save_note", task_id="lesson", note_id="n1",
+                    draft_id=answer["draft"]["draft_id"], title="回执",
+                    operation_id="start", annotation="初稿", expected_revision=0)
+        app.save_note(first)
+
+        a = dict(first, operation_id="save-a", expected_revision=1,
+                 annotation="先查原回执")
+        b = dict(a, operation_id="save-b", annotation="补记修订号")
+        for req in (a, a, dict(a, annotation="补记修订号"), b):
+            try:
+                receipt = app.save_note(req)
+                print(req["operation_id"], receipt["result_revision"])
+            except AppError as err:
+                print(req["operation_id"], err.code)
+
+        current = app.read_note("n1")["note"]
+        print(current["revision"], current["annotation"])
+```
+
+在这个目录打开 PowerShell，执行 `.\.reader-env\Scripts\python.exe -X utf8 .\two_edits.py`。前两行都应是 `save-a 2`，接着依次出现表中两种冲突。最后一行从笔记里重新读出 `2 先查原回执`。
+
+现在只把循环里的四个请求改成 `(b, a, b, a)`。先预测最后一行，再运行。乙先写成修订 2，甲两次都遇到修订冲突。甲第一次失败没有留下成功回执。乙原样重试会读到原回执。最后留下的是 `2 补记修订号`。
+
+要保留两个人的想法，先重新打开修订 2，读完再合并成“先查原回执，再补记修订号”，以修订 2 为前提发起一项新操作。只把请求里的 1 改成 2，程序无法替你发现被删掉的那句话。第 6.3 节再看资料撤权后还能显示什么。
 
 ### 4.5 历史快照和最新审核不能混写
 
