@@ -1,6 +1,17 @@
 # Lab114：让图像和声音证据回到原件
 
-正式课程1618与Lab114实验页已接入本地VitePress站点，入口分别为docs/zh-cn/course/16-multimodal/multimodal-evidence-assistant.md与docs/zh-cn/labs/multimodal-evidence-assistant.md。八节正文、六题题解和六个机制交互已逐段审校；站点生产与浏览器结果以research/evidence-formal-build-v1及output/playwright/evidence1618-formal为准。完整实验设计采用MODEL_EXPERIMENT_DESIGN_V2.md，旧版本和首次运行证据保留。B两段音频已获用户完整听核确认，绑定记录见material-b-v1/material-review-v2.json；短窗/词时间与公开再分发审计仍待，完整权重推理未执行，整书尚未验收或公开。
+2026-12-09 更新。[1618 课程](../../docs/zh-cn/course/16-multimodal/multimodal-evidence-assistant.md#transcript-context)与[实验手册](../../docs/zh-cn/labs/multimodal-evidence-assistant.md#transcript-reader)加入两段真实转写的核对练习。原有六个交互之外，可以在整段识别结果里查找原话、缩短引文、回看上下文。未配置模型也能先做这一步。
+
+[证据笔记 0.1.0.dev2](../../docs/public/labs/114-evidence/llm-evidence-assistant-0.1.0.dev2-local.zip)仍搭配未改的 Lab96 底层包 0.1.0.dev1。按[安装说明](../../docs/public/labs/114-evidence/INSTALL.txt)在新目录安装。保存成功后要等笔记列表刷新完成才能重新打开或编辑。该版本修正了先前刷新时按钮看似可用，点击却没反应的问题。独立安装、保存响应丢失、换版、重启、两版快照、原操作重放均已实测。
+
+[转写练习包](../../docs/public/labs/evidence-transcripts/evidence-transcripts.zip)只需 Python 标准库。解压到新目录，打开含有 labs、docs 和 research 的那一层运行下列命令。
+
+~~~powershell
+python -B -X utf8 labs/114-multimodal-evidence/check_transcript.py --clip B5 --quote "6除以9"
+python -B -X utf8 labs/114-multimodal-evidence/check_transcript.py --clip B6 --quote "6改為期"
+~~~
+
+B 两份原创中文讲解已经人工完整对照脚本试听。安装版另用原生 Whisper tiny 在 CPU 执行两次转写，原答、派生文字和错误均保留。没有逐词时间，未新增首秒语义听核。系统语音再分发仍待发布审计，下载包不含音频、工作库、连接凭据或模型权重。未执行完整 Qwen 生成、综合模型比较或多 GPU 测量。整书尚未验收或公开。[复核方法与运行证据](../../research/first-edition-review/part16-lab114-protocol.md)
 
 以下按实现阶段保留历史入口：独立packet_v2只接受早期文字来源；当前同库packet_v4/workspace_asr_v1增加已核来源的ASR派生，model_cli_v3是当前源码模型入口，独立安装包提供llm-evidence命令。历史段落的“当前”指该阶段，不覆盖后面的已完成实现。
 
@@ -153,7 +164,7 @@ preflight输出实际prompt、messages、inputs.npz和report.json。报告中给
 
 运行期间换版/撤权仍可归档原答，但不创建可用派生。已创建派生随原件变成历史/撤权；历史原答可回看，重新准备当前包须核当前源，撤权后原答、派生及相关回执内容隐藏。
 
-[首轮37项](results/asr-first-v1/report.json)核真实原生前端、PCM整数对照、NPZ产物、同库原答→派生→材料包→引用→未审核笔记、来源篡改/错窗口/未知run拒绝、旧schema兼容、坏JSON/UTF8/空结果/错语言、换版/撤权、实际CLI和Qwen读取新派生文字。所有转写结果均标为asr_control作者输入；真实CLI缺权重按失败归档，没有执行ASR识别或VLM生成。B原创语音现已另行生成，核听和独立安装版仍待。
+[首轮37项](results/asr-first-v1/report.json)核真实原生前端、PCM整数对照、NPZ产物、同库原答→派生→材料包→引用→未审核笔记、来源篡改/错窗口/未知run拒绝、旧schema兼容、坏JSON/UTF8/空结果/错语言、换版/撤权、实际CLI和Qwen读取新派生文字。所有转写结果均标为asr_control作者输入；真实CLI缺权重按失败归档，没有执行ASR识别或VLM生成。该次首轮检查早于 B 原创语音听核和独立发行。实际转写另见[安装版原答与同库核对](../../research/first-edition-review/part16-lab114-speech/)。
 
 ## 原创B素材与自己的资料
 
