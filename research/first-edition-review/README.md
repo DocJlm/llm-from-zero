@@ -518,3 +518,17 @@ python -B -X utf8 research/first-edition-review/part17-lab122-audit.py .referenc
 ~~~
 
 [三种计数单位](../../labs/122-capability-project/PAIR_ANSWERS.md)另配[只读程序](../../labs/122-capability-project/pair_answers.py)。[36 组对照](part17-lab122-pairs.json)的每一格题号与重放审计相同。核过逆序不变、六种异常输入拒绝和三种命令行调用。训练复制题有 12 个整数、每个问两遍。基座按问法固定写 100 或 111，LoRA-17081 每题都写 111。两者各对 2 道，但答对过的整数有 2 个和 1 个。新增按组统计是事后描述，未参加选模。此处完成离线练习，课程与网页补充包待接入。
+
+### 1708 · 读者配对表和实进程梯度（2026-12-09）
+
+补上上一条的网页工作。[打包程序](part17-lab122-bundle.py)从 V2 压缩包按 ID 核对 80 道旧题与 560 份作答。保留[主包](../../docs/public/labs/122-capability-project/capability-project-v2.zip)，另有[补充包](../../docs/public/labs/answer-pairs/answer-pairs.zip)。[来源复核](part17-lab122-reread.md)只记实际段落与配置算术。
+
+站点 84e4019f8 通过 534 项测试和生产构建，有大分块警告。505 页扫描 19,966 个公式标记，搜索覆盖 498 篇正文和 7 个导航页，144 个 ZIP 及 661 个相对引用无缺项。[浏览器实测](part17-lab122-reader.json)覆盖 360 和 1280 浅色、320 深色，每种宽度核对 108 组规则和对应题号、零分母、旧原文与分数查看器、复位、跨页链接及两份下载。核验六张截图摘要，目检三个宽度。再对实际下载物跑 36 组命令、三条入门命令和截断副本拒绝。目检发现展开控制紧靠整数，正负号可能误读为数值符号，后续改为三角并复核。
+
+按[事前约定](part17-lab122-ddp-plan.md)运行[双进程核对](part17-lab122-ddp.py)。第一次直接继承系统依赖尝试导入时，torchvision 注册 nms 失败，没有运行试验。改用项目已有 .venv-dense 的依赖，只在子进程中优先使用上次隔离的 Torch 2.7.1+cpu 路径。未增删共享依赖。两进程均为 Python 3.13.7、NumPy 2.3.5、Transformers 4.57.3，离线构建原 tiny 随机模型。若已有配套版本，可省略指定环境覆盖路径的选项。
+
+~~~powershell
+& .venv-dense/Scripts/python.exe -E -B -X utf8 research/first-edition-review/part17-lab122-ddp.py --torch-site .references/part17-small-lm/win271/Lib/site-packages --out .references/part17-capability/new-ddp
+~~~
+
+[实测](part17-lab122-ddp.json)用了两个 CPU 进程、真实 Gloo、每进程 8 个微批，分别对照拼成一批的参照。有效目标 19/19 时，两种算法的最大绝对误差都是 5.21540641784668e-8。改为 20/16 后，全局分母路径仍为这个误差，分别取局部均值的路径为 0.028226889669895172，24 组参数均未通过容差。两个进程相应梯度摘要相同。共 68 次反传，含两个进程各自的整批参照，零次优化器更新。这里没有运行公开权重、CUDA 或 NCCL，需与原单进程模拟分开记录。
