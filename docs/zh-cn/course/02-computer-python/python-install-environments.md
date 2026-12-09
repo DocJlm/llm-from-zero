@@ -40,6 +40,18 @@ sources:
   - title: cowsay project documentation
     url: https://pypi.org/project/cowsay/6.1/
     version: cowsay 6.1
+  - title: Python 模块搜索路径的起点
+    url: https://docs.python.org/3.13/library/sys_path_init.html
+    version: Python 3.13，默认脚本和命令行启动方式
+  - title: importlib.util.find_spec
+    url: https://docs.python.org/3.13/library/importlib.html#checking-if-a-module-can-be-imported
+    version: Python 3.13，顶层模块定位
+  - title: pip show 的安装信息
+    url: https://pip.pypa.io/en/stable/cli/pip_show/
+    version: 2026-12-10 核对 Location 字段
+  - title: pip check 的检查范围
+    url: https://pip.pypa.io/en/stable/cli/pip_check/
+    version: 2026-12-10 核对依赖兼容性检查
 ---
 
 # 安装 Python、运行文件与隔离依赖
@@ -317,7 +329,7 @@ cowsay.cow("Hello, Python!")
 
 `import cowsay` 让程序使用这个模块；`cowsay.cow(...)` 调用其中画牛的功能。Windows 执行 `.\.venv\Scripts\python.exe cow_demo.py`，macOS/Linux 执行 `./.venv/bin/python cow_demo.py`，预期看到字符画和 `Hello, Python!`。
 
-文件不要叫 `cowsay.py`。Python 查找模块时可能先找到你这个同名文件，反而无法使用刚装好的包。同样，后面也不要把练习文件命名为 `torch.py`、`json.py` 或 `random.py`。
+文件不要叫 `cowsay.py`。Python 查找模块时可能先找到你这个同名文件，反而无法使用刚装好的包。同样，后面也不要把练习文件命名为 `torch.py`、`json.py` 或 `random.py`。如果已经碰到这个问题，可以先跳到[同名文件排查](#装好了包却找不到画牛的功能)。
 
 ## 留一份依赖清单，换目录后能重新建环境
 
@@ -456,5 +468,47 @@ cd ..
 
 仍应输出原来的两行笔记。如果程序使用的是 `Path("notes.txt")`，此时会在上一层找文件，结果就可能不同。练习后重新进入 `llm-study`。
 :::
+
+## 装好了包却找不到画牛的功能
+
+小林运行 `cow_demo.py`，屏幕说 `cowsay` 没有 `cow` 这个属性。他用同一个解释器再装一次，pip 却说要求已经满足。两句话能同时是真的吗？
+
+先回到 `llm-study`，把下面几行另存为 `locate_package.py`，与 `cow_demo.py` 放在**同一层**。这段程序问 Python，下一次按名字找 `cowsay`，会找到哪里？
+
+```python
+import sys
+from importlib.util import find_spec
+
+print("解释器", sys.executable)
+spec = find_spec("cowsay")
+if spec is None:
+    print("没有找到 cowsay")
+elif spec.origin is None:
+    print("找到了模块，但没有单一来源文件")
+else:
+    print("候选文件", spec.origin)
+```
+
+用下面四行分别查安装位置、检查依赖、找候选文件、运行原程序。Windows PowerShell 中逐行执行。macOS 和 Linux 将每行开头的 `.\.venv\Scripts\python.exe` 换成 `./.venv/bin/python`。
+
+```powershell
+.\.venv\Scripts\python.exe -m pip show cowsay
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe locate_package.py
+.\.venv\Scripts\python.exe cow_demo.py
+```
+
+先比第一步输出里的 `Location` 和第三步的候选文件。对于本节安装的 6.1 版，可以按下表接着查。
+
+| pip 查到安装记录吗 | Python 准备读哪个文件 | 接下来做什么 |
+|---|---|---|
+| 有 | `Location` 下的 `cowsay/__init__.py` | 运行原程序。若仍出错，保留完整报错，核对版本和调用的名字 |
+| 有 | 自己项目里的 `cowsay.py` | 确认是自己的练习文件后给它改名，重新运行第三、四行 |
+| 没有 | 没找到 | 看第三步打印的解释器路径是否属于预期的环境。确认后用它安装依赖清单 |
+| 没有 | 自己项目里的 `cowsay.py` | 改名后再查一次。此时还可能需要安装依赖 |
+
+小林遇到的是第二种。即使 `pip check` 也报告依赖关系正常，Python 仍可能先读到本地同名文件。pip 检查的是已安装软件包声明的依赖。这里的 `find_spec` 只查顶层名字的候选位置，能找到文件也不能保证里面有 `cow`。最终还要看第四行能否画出牛。
+
+为什么强调放在同一层？试想你站在上一级目录，用 `python llm-study/cow_demo.py` 启动脚本。按本节默认启动方式，Python 会优先从脚本所在的 `llm-study` 找。若改成在上一级执行 `python -c "..."` 做诊断，起点就换成了当前目录。即便两次用的是同一个解释器，你也可能恰好绕过了那个同名文件。
 
 现在你已经能把一段 Python 保存成文件，指定解释器运行，并给项目安装自己的依赖。继续到[变量、条件与循环](./variables-branches-loops)，用几条练习记录写出一个能统计成绩的小程序。也可以回看[一个参数的 Python 实验](../../labs/one-parameter)，辨认其中的文件入口、输入和打印结果。
