@@ -44,7 +44,7 @@ const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
 const review = process.argv[2] ?? 'split-ties'
-assert.ok(['split-ties','part12-profiling','part12-recompute','flow-tracking','reading-address','resume-cursor'].includes(review))
+assert.ok(['split-ties','part12-profiling','part12-recompute','flow-tracking','reading-address','resume-cursor','field-evidence'].includes(review))
 const expected = new Map([
   ['只换平票规则',anchor],
   ['谁的满分会消失',anchor],
@@ -56,28 +56,33 @@ if (review!=='split-ties') {
   expected.set('不装训练框架',section+'不装训练框架也能复算')
   expected.set('沿补采记录',section+'profile-recovery')
 }
-if (['part12-recompute','flow-tracking','reading-address','resume-cursor'].includes(review)) {
+if (['part12-recompute','flow-tracking','reading-address','resume-cursor','field-evidence'].includes(review)) {
   const section = '/llm-from-zero/zh-cn/course/12-training-systems/activation-recompute#'
   expected.set('哪部分还在模型里',section+'storage-overlap')
   expected.set('复算两份并集',section+'storage-union-code')
   expected.set('check_union.py',section+'storage-union-code')
 }
-if (['flow-tracking','reading-address','resume-cursor'].includes(review)) {
+if (['flow-tracking','reading-address','resume-cursor','field-evidence'].includes(review)) {
   const section = '/llm-from-zero/zh-cn/course/16-multimodal/flow-matching#flow-point-errors'
   expected.set('固定编号再换预算',section)
   expected.set('最大偏差点编号',section)
   expected.set('复算脚本',section)
 }
-if (['reading-address','resume-cursor'].includes(review)) {
+if (['reading-address','resume-cursor','field-evidence'].includes(review)) {
   const library = '/llm-from-zero/zh-cn/reading#我的阅读与收藏'
   expected.set('从分享链接读到一半',library)
   expected.set('我的阅读与收藏',library)
 }
-if (review==='resume-cursor') {
+if (['resume-cursor','field-evidence'].includes(review)) {
   const course = '/llm-from-zero/zh-cn/course/12-training-systems/training-plan-and-recovery#'
   expected.set('两处错误碰巧抵消',course+'resume-cursor')
   expected.set('关掉进程再接着算',course+'resume-process')
   expected.set('两次调用等于连续两步吗',course+'resume-records')
+}
+if (review==='field-evidence') {
+  const course = '/llm-from-zero/zh-cn/course/15-applications/structured-output#'
+  expected.set('小数末位去哪了',course+'decimal-example')
+  expected.set('从同一份原文读两次',course+'decimal-replay')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

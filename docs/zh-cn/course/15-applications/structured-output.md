@@ -41,6 +41,7 @@ sources:
 
 <script setup>
 import StructuredResponseLab from '../../../.vitepress/theme/components/StructuredResponseLab.vue'
+import FieldEvidence from '../../../.vitepress/theme/components/FieldEvidence.vue'
 </script>
 
 # 让回答成为程序能检查的数据
@@ -53,7 +54,7 @@ import StructuredResponseLab from '../../../.vitepress/theme/components/Structur
 
 这一章仍用上一章的卡片。先把取字段的问题解决，再逐层查看：什么只是格式对了，什么还需要材料、算式和实际结束状态才能判断。
 
-第 8 节可切换四份真实响应。下载[应用与检索实验包](/labs/application-retrieval/application-retrieval.zip)，用 Lab85 的同一份检查器复算各层的结果。
+第 8 节可切换四份真实响应。下载[应用与检索实验包](/labs/application-retrieval/application-retrieval.zip)，用 Lab85 的同一份检查器复算各层的结果。 也可以先做[小数末位的对照](#decimal-example)，再[从同一份原文读两次](#decimal-replay)。
 
 ## 1．把一句答复交给程序以前
 
@@ -750,6 +751,53 @@ task和schema还有固定身份检查，防止只改卡片或合同，却沿用�
 遇到报错，先辨认它来自哪里：输入或输出合同不符时CLI返回2；I/O异常返回1并保留已写的部分文件；内容不合格本来就是本实验的研究对象，完成处理这些样例仍可返回0。**进程完成处理，与回答可以交付，始终是不同层面的结果。**
 
 本实验只接收最多4096字节的原文，采用普通浮点数，并限制解析后遍历深度。它不是完整生产防护，也没有任意精度承诺。先能用这样的小实验说清每一条拒绝的根据，再把相应策略接到真实服务上，排错会容易得多。
+
+### 8.6 小数末位去哪了 {#decimal-example}
+
+把 F01 的梯度从 `4` 改成 `4.0000000000000001`，其他字一概不动。卡片上的梯度恰好是 4。你猜，业务检查能发现多出来的那个 1 吗？
+
+先选“末位加一”，再选“往前一位”。这里重放同一个检查器对固定写法的结果。旁边多做一次十进制核算，方便你看出两条路径在哪一步分开。原来的 29 条记录保持不变。
+
+<FieldEvidence />
+
+普通解析先把带小数点或指数的数读成浮点数。在 4 的右边，下一个能用这里的浮点格式表示的数，大约离 4 有 `8.88 × 10⁻¹⁶`。只加 `10⁻¹⁶` 还没走到两点的中间，舍入后又落回 4。加到 `10⁻¹⁵` 就落到下一个点了。你看到的 `4.000000000000001` 是打印时的简短写法。
+
+这能解释一个看似矛盾的结果。第一次改动后，算式和数字原文已经不符。检查器拿到的值却是 `4.0`，再和标准答案比多少次也找不回那个 1。反过来，`4e0` 表示 4 乘以 10 的零次方，写法变了，数值确实没变。直接比字符也会误判。
+
+### 8.7 从同一份原文读两次 {#decimal-replay}
+
+解压[应用与检索实验包](/labs/application-retrieval/application-retrieval.zip)，在能看到 `labs` 的目录新建 `read_gradient.py`，保存下面的代码。只用 Python 标准库，运行 `python -B -X utf8 read_gradient.py`。每行依次打印原写法、普通解析值、普通值是否等于 4、按十进制读入的值是否等于 4。
+
+```python
+import json
+from decimal import Decimal
+from pathlib import Path
+
+folder = Path("labs/85-structured-output/results/reference-v1/raw")
+source = (folder / "F01.txt").read_text(encoding="utf-8")
+field = '"gradient":4,'
+assert source.count(field) == 1
+
+for token in ("4", "4.0", "4e0", "4.0000000000000001",
+              "4.000000000000001", "3.9999999999999999"):
+    raw = source.replace(field, '"gradient":' + token + ',')
+    usual = json.loads(raw)["gradient"]
+    exact = json.loads(raw, parse_float=Decimal)["gradient"]
+    print(token, repr(usual), usual == 4, exact == 4)
+```
+
+找出末尾两列为 `True False` 的两行。一个数略大于 4，另一个略小于 4。两次都从 `raw` 开始读，这一步很关键。若改成 `exact = Decimal(usual)`，转过去的是已经舍入的值，两列就都变成了真。上面的整数仍读成整数，`parse_float` 让小数和指数写法直接从原文转成十进制数。
+
+只对这份已知原文做单字段替换。小程序只比较梯度，完整实验还会查重复键、有限数、字段合同和协议事件。若练习要求答出精确整数，就要在丢失精度前核对数值。若允许近似解，需要先说清容差和单位。若要求只填一位小数，还要另查原写法。
+
+<details class="check-question">
+<summary>保留所有小数位，就能自动放行 F12、F25、F27 吗？</summary>
+
+逐一打开同目录的三份原文，先遮住两个数字字段。F12 的解释写着 `5−0.25×4=6`，乘积是 1，减完应为 4。F25 的算式只有一个空格。F27 建议查明天的天气，查完仍不知道这次用了多大的批。三份回答的两个数字字段都是 4。要判断这些文字，还得分别核算式和缺失记录的来源。保留小数位只解决了读数这一步。
+
+</details>
+
+可以对照 Python 文档中[读取 JSON 小数的入口](https://docs.python.org/3.13/library/json.html#json.load)、[十进制数的构造](https://docs.python.org/3.13/library/decimal.html#decimal.Decimal)和[浮点表示的限制](https://docs.python.org/3.13/tutorial/floatingpoint.html)。
 
 ### 同一张卡，四份真实响应
 
