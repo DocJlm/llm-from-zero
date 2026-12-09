@@ -97,6 +97,8 @@ VAE后验方差改变同一句话周围latent的散布；LogitNormal的均值和
 
 想直接改变q或逐步查看每块调用，可打开[Cola带读的交互与配套实验](/zh-cn/papers/cola#_2-重建很好-为什么估计的困惑度仍可能很差)。先完成能手算的CPU例子，再按包内设计开展小模型或多GPU研究。
 
+准备复算时可直接[下载 Cola 标准库实验包](/labs/cola/cola-companion-v1.zip)，按[带读第 7 节](/zh-cn/papers/cola)的命令生成自己的记录。先查前缀、块长和返回上限，再数实际调用次数。
+
 ## 8. 六个判断题，把对象和单位对齐
 
 <details class="check-question">
