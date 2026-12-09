@@ -668,3 +668,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 第 1615 节固定起点与整组最大偏差
 
 2026-12-10。[Lab111 的复算与验证说明](./flow-tracking.md)对照换预算前后的 63 号和 2427 号。[原始数组](./flow-tracking-data.json)核 120 组，[三种模拟视口](./flow-tracking-after.json)核 741 个状态，另测[错误重试和慢请求取消](./flow-tracking-faults.json)、[窄屏换行](./flow-tracking-new-widths.json)和[普通构建](./flow-tracking-render.json)。本批[JavaScript 导论](../reading/easy-vibe-js-deep-20261210.jsonl)与[运行环境](../reading/easy-vibe-js-runtime-20261210.jsonl)各新增九份译文映射。[固定文本清单](../reading-audit-20261108/text-queue.json)剩 932 条缺精确记录。
+
+## 同一篇文章的不同地址
+
+2026-12-10。[阅读进度的地址处理和复现过程](./reading-address.md)覆盖 14 组入口、[交互示例延后加载](./reading-address-late.json)、[两种返回方式共 28 次整段复核](./reading-address-passages.json)、[15 组宽度对照](./reading-address-reflow.json)和[全站普通构建](./reading-address-render.json)。[路由与导航九份译文](../reading/easy-vibe-routing-20261210.jsonl)已记录，附[独立片段和补充上下文的语法核验](../reading/easy-vibe-routing-20261210.json)。[固定文本清单](../reading-audit-20261108/text-queue.json)还剩 923 条缺精确记录。
