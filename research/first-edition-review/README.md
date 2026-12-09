@@ -660,3 +660,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 每秒更新更少，为什么还能处理更多目标
 
 2026-12-10。[Lab67 的计时、事件和复算步骤](./part12-profiling.md)区分首次计时、故障补采和此前的独立复跑。[本地复核](./part12-profiling-render.json)覆盖三个模拟视口、五页缩进文本、428 条查询和 148 个 ZIP。本批读完[框架导论其余七份译本](../reading/easy-vibe-frameworks-b-20261210.jsonl)及[项目架构英文和繁中](../reading/easy-vibe-project-architecture-a-20261210.jsonl)。[固定文本清单](../reading-audit-20261108/text-queue.json)剩 963 条缺精确记录。
+
+## 两份清单的重叠和激活重算
+
+2026-12-10。[第 1202 与 1206 节的存储复算和验证说明](./part12-recompute.md)拆开外层保存和模型持有两类记录，另核[三个原始张量文件](./part12-recompute-tensors.json)与[三种视口的下载和复算](./part12-recompute.json)。本批[项目架构](../reading/easy-vibe-project-architecture-b-20261210.jsonl)新增七份译本映射，[图形动画](../reading/easy-vibe-graphics-animation-20261210.jsonl)新增六份，另列[三份复读](../reading/easy-vibe-graphics-animation-20261210-reread.json)。[固定文本清单](../reading-audit-20261108/text-queue.json)中 950 条缺精确记录。
