@@ -53,7 +53,7 @@ def stream(key):
     return torch.Generator(device="cpu").manual_seed(int(h,16)&((1<<63)-1))
 
 
-def expected_inputs(domain):
+def expected_inputs(domain,count=20):
     rows=[json.loads(s) for s in (INPUT/"train.jsonl").read_bytes().splitlines()]
     pixels=torch.from_numpy(np.load(INPUT/"train.npy",allow_pickle=False).transpose(0,3,1,2).copy()).float()/127.5-1
     states,history={},[]
@@ -61,7 +61,7 @@ def expected_inputs(domain):
     alphas=np.r_[1.,np.cumprod(1-np.linspace(.0001,.1,256))]
     clean_coef=torch.from_numpy(np.sqrt(alphas).astype("float32"))
     noise_coef=torch.from_numpy(np.sqrt(1-alphas).astype("float32"))
-    for step in range(1,21):
+    for step in range(1,count+1):
         u=step-1
         i=24*(u%12)
         part=rows[i:i+24]
@@ -84,7 +84,7 @@ def expected_inputs(domain):
             info.update(dropped=mask.tolist(),clean_sha256=arr_sha(clean))
         info.update(argument_hashes=[arr_sha(a) for a in args],target_sha256=arr_sha(target))
         history.append(info)
-        if step in (7,20):
+        if step in (7,20,count):
             states[step]={n:s.get_state() for n,s in streams.items()}
     return history,states
 
