@@ -604,3 +604,11 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 - [成品重放](./family-routes-replay.json)在临时目录比对十份包内 Python 文件与本书代码，跑 25 条命令。票夹证明仅检查已有记录。证明搜索重算 2,048 条，补空实验复核 1,152 条预测，Cola 核算 17 次流程事件。命令的输出摘录和摘要只对应本轮运行。
 - [浏览器](./family-routes-reader.json)用 320 深色与 1280 浅色各走 15 条正文路径，逐种核对十种投票、两种补丁计分与末窗控制。检查页宽和目标地址，另外操作反驳开关、库存事件和填空顺序。没有按这些检查推断全站交互、真机或外链已验收。
 - [测试](./family-routes-test.json)547 项通过。[生产构建](./family-routes-build.json)成功，仍有分块超过 500 kB 的警告。505 页，1,987 个[来源条目](./family-routes-panels.json)，11,983 个站内正文链接，9,263 个带片段地址。搜索覆盖全部目录页，19,980 处公式标记成对。235 个页面引向 147 份本地 ZIP，682 处相对引用未见缺项。本次预览已关闭。
+
+## 2026-12-09 · MiniMax Speech 多语言评测与深色显示
+
+[带读与核查范围](./speech-language-weights-reread.md)交叉检查 24 种语言和 7 个跨语言方向的 WER、SIM 列差。可在模型页、带读和 Lab143 之间往返。九张新版截图已查看。[初版深色](../../output/playwright/speech-language-weights/before-large-320.png)和[大字修正后](../../output/playwright/speech-language-weights/large-320.png)展示了同一个平局。原图、数字和阅读范围各自独立，手工听核没有扩展到新资料。
+
+[深色回归](./dark-labs-after.json)在 c6c890302 上比较语音生成页 8 个和视频时间页 7 个组件，分别核深色、浅色。此前把局部选择器放在全局伪类之后，编译结果仅剩祖先选择器。三个组件都增加了[编译测试](../../tests/scoped-dark-labs.test.mjs)，首次定向执行一项通过、两项失败，两处修正后全部通过。[新构建](./dark-labs-build.json)仍有分块警告。全站 552 项测试通过，已核 506 个目录页面和 1,989 条来源展示。此轮复核以本地构建和浏览器视口为限。
+
+[H3 时间分块笔记](../reading/h3-duration-grid-20261209.md)单列模型卡规格、固定入口按对齐长度判断的门槛、14 个可达长度和实际执行的方法。当前为研究准备，不能增加带读页面计数。另核读[数据结构六份译文](../reading/easy-vibe-structures-20261209.jsonl)，[反例](../reading/easy-vibe-structures-20261209.json)分别计算树高、链表定位、散列探测与图上跳数。队列余 1,084。

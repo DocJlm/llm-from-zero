@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+> 2026-12-09，Goal 保持 active，完整首版还没有公开。新增 [MiniMax Speech 原文带读核查](first-edition-review/speech-language-weights-reread.md)，已有模型、带读和 Lab143 之间的双向入口。表 2 的逐语言计数、均值、中位差和按词汇总须分开。全书 499 篇内容，含 180 篇主线、88 篇模型、129 篇带读、101 个实验页面与一页资源，另有 7 个导航页。
+>
+> 下一组优先把 [H3 帧数检查](first-edition-review/h3-duration-grid.json)与[时间切块检查](first-edition-review/h3-duration-grid-chunks.json)转成读者能从原始发布稿、模型卡、固定源码一路核对的带读。实际阅读范围见[时间分块笔记](first-edition-review/../reading/h3-duration-grid-20261209.md)。现有专题与 Lab141 已有基础讲解，避免重复。此次只有固定源码的部分阅读、帧数算术和用零张量代替网络的装配检查。H3 和 Music3 两个独立带读缺口仍未关闭。
+>
+> [站点复核](first-edition-review/dark-labs-audit.json)对应 c6c890302。三处深色样式已修正。552 项测试和生产构建通过，仍有大分块提示。506 页搜索、19,980 处公式标记和 147 份 ZIP 的相对引用已查。固定 Datawhale 队列余 1,084 项，从 power-on-to-web.md 八份接续。继续全书审校、逐篇阅读、许可与时效核实、交互与真机验证、最终上线和线上验收。仓库继续私有同步。
+
 > 2026-12-09，Goal 持续进行，原仓库保持私有。[早期 GPT 与 gpt-oss](first-edition-review/gpt-protocols-reread.md)已接入可下载的双实验包。Lab29 五个种子各训练 2,000 步，四例时未见任务命中 60/210，低于排除法均匀猜测的期望。Lab26 用八份自拟回答分开检查答案抽取与汇总。十二篇带读已按原始记录补核查日，不代表所有来源都已更新到发布日。
 >
 > [新版路径](first-edition-review/family-routes-links.json)补了十五页的练习与实验联系。原先缺实验 related 的 21 页中，19 页正文能到实验文章，另两页直接给 Cola 包。跨栏待查 27 项已有 24 项在先修或正文直达，MiniMax H3、Music3、Speech 尚缺对应独立带读。下一组先查 MiniMax Speech 的原始技术报告、数据和后续发布物边界，结合已有专题及 Lab143 决定需要补充的内容。另两项保持独立，不能因为存在间接链接就销项。
