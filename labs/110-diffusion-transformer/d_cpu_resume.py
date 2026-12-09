@@ -41,22 +41,25 @@ def host_sample(parent):
     result=memory()
     api=ctypes.windll.kernel32
     api.OpenProcess.restype=ctypes.c_void_p
-    handle=ctypes.c_void_p(api.OpenProcess(0x0410,False,parent))
-    if not handle:
-        raise ctypes.WinError()
-    try:
-        class Usage(ctypes.Structure):
-            _fields_=[("size",ctypes.c_uint32),("faults",ctypes.c_uint32),
-                      ("peak",ctypes.c_size_t),("rss",ctypes.c_size_t),("other",ctypes.c_size_t*6)]
-        data=Usage()
-        data.size=ctypes.sizeof(data)
-        if not ctypes.windll.psapi.GetProcessMemoryInfo(handle,ctypes.byref(data),data.size):
+    class Usage(ctypes.Structure):
+        _fields_=[("size",ctypes.c_uint32),("faults",ctypes.c_uint32),
+                  ("peak",ctypes.c_size_t),("rss",ctypes.c_size_t),("other",ctypes.c_size_t*6)]
+    def rss(pid):
+        handle=ctypes.c_void_p(api.OpenProcess(0x0410,False,pid))
+        if not handle:
             raise ctypes.WinError()
-        result["coordinator_working_set_bytes"]=data.rss
-        result["sampled_sum_bytes"]=data.rss+result["rank0_working_set_bytes"]
-        return result
-    finally:
-        api.CloseHandle(handle)
+        try:
+            data=Usage()
+            data.size=ctypes.sizeof(data)
+            if not ctypes.windll.psapi.GetProcessMemoryInfo(handle,ctypes.byref(data),data.size):
+                raise ctypes.WinError()
+            return data.rss
+        finally:
+            api.CloseHandle(handle)
+    result["coordinator_working_set_bytes"]=rss(parent)
+    result["launcher_working_set_bytes"]=rss(os.getppid()) if parent!=os.getppid() else 0
+    result["sampled_sum_bytes"]=sum(v for k,v in result.items() if k.endswith("_working_set_bytes"))
+    return result
 
 
 JOBS={r["id"]:r for r in read(LAB/"d-plan-v1.json")["jobs"] if r["group"]=="D03"
@@ -99,7 +102,10 @@ def worker(opts,folder):
     a,b=PHASES[phase]
     sub=folder/phase
     sub.mkdir()
-    if opts.parent!=os.getppid():
+    # CPython's Windows virtual environment can insert a launcher between these two processes.
+    spawned=int(sys.stdin.buffer.readline())
+    direct=spawned==os.getpid() and opts.parent==os.getppid()
+    if not direct and spawned!=os.getppid():
         raise RuntimeError("Coordinator identity mismatch")
     identity,prior=dependency(opts,job)
     from d_checkpoint import Training, publish, committed, fault_checks, fingerprint, random_state
@@ -115,6 +121,7 @@ def worker(opts,folder):
     micro=profile["microbatch"]
     assert micro*profile["accumulation"]==24
     process=dict(phase=phase,started_at=now(),pid=os.getpid(),parent=opts.parent,start=a,target=b,
+                 direct_parent=os.getppid(),spawned_pid=spawned,
                  initialization_seconds=time.monotonic()-start,identity_sha256=binding)
     save(sub/"process.json",process)
     samples=[]
@@ -219,8 +226,14 @@ def coordinate(opts,folder):
             raise OSError("Insufficient space")
         for phase in PHASES:
             before=time.monotonic()
-            subprocess.run([sys.executable,"-B","-X","utf8",str(Path(__file__).resolve()),*sys.argv[1:],
-                            "--phase",phase,"--parent",str(os.getpid()),"--deadline",str(start+3600)],check=True)
+            cmd=[sys.executable,"-B","-X","utf8",str(Path(__file__).resolve()),*sys.argv[1:],
+                 "--phase",phase,"--parent",str(os.getpid()),"--deadline",str(start+3600)]
+            with subprocess.Popen(cmd,stdin=subprocess.PIPE,stderr=subprocess.PIPE) as child:
+                _,err=child.communicate(input=f"{child.pid}\n".encode("ascii"))
+                if err:
+                    (folder/(phase+"-stderr.txt")).write_bytes(err)
+                if child.returncode:
+                    raise RuntimeError(f"{phase} failed: {err.decode('utf8','replace')}")
             boundary[phase]=time.monotonic()-before
         result.update(check_attempt(folder))
         result["status"]="completed"
@@ -233,7 +246,7 @@ def coordinate(opts,folder):
         result["logged_updates"]={p:len(rows(folder/p)) for p in PHASES if (folder/p/"rank0.jsonl").is_file()}
         save(folder/"result.json",result)
         save(folder/"resources.json",dict(seconds=time.monotonic()-start,child_wall_seconds=boundary,
-             scope="Sequential child phases. Rank working set and coordinator sampled together. Shared pages may be counted twice.",
+             scope="Sequential phases. Sample rank, coordinator and child launcher together. Shared pages may be counted twice.",
              bytes_before_resource_summary=sum(p.stat().st_size for p in folder.rglob("*") if p.is_file()),
              gpu_allocated=None,gpu_reserved=None))
         save(folder/"manifest.json",{p.relative_to(folder).as_posix():dict(bytes=p.stat().st_size,sha256=sha(p))
