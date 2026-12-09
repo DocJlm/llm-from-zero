@@ -12,6 +12,7 @@ START="""第十三编 · 推理与部署实验
 解压后从包含 labs 的目录运行。读取第 1301、1303 节保存的采样轨迹和缓存不必下载模型。
 Lab77 精确量化算术；Lab78 推测采样的概率分解；Lab79 校验官方 GGUF；Lab80 单请求客户端；Lab81 有限请求计划与结果汇总。
 先运行 python -X utf8 labs/78-speculative-probability/speculative_probability.py --output my-runs/speculative.json 取得自己的概率表。
+无需显卡也可用 Python 3.12 运行 python -X utf8 -m unittest discover -s labs/80-model-service -p test_loopback.py -v，在本机临时端口检验人工响应。连接第 1310 节的服务时再用 probe.py。
 Lab77–79 的教学与校验脚本用 Python 3.10+ 标准库，Lab80、81 的复算用 Python 3.12。各目录 README.md 说明了运行前提；包内的 Lab53 是量化章节引用的补充实验，需要 CPU PyTorch。
 要运行第 1309 节的本地模型，按正文另取指定版本的 llama.cpp 和 Qwen3 权重，并核对 labs/79-local-deployment/artifact.json。服务端与客户端各自启动；第 1310、1311 节的 vLLM 环境要求见正文。
 """

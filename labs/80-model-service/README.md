@@ -66,4 +66,20 @@ python -X utf8 labs/80-model-service/client.py --request labs/80-model-service/r
 python -X utf8 -m unittest discover -s labs/80-model-service -p test_client.py -v
 ```
 
-源码经独立静态审查后完成一轮上述七项测试，全部通过。实际执行只有人工字节解析和两个内存HTTP替身，没有建立网络连接或运行模型。真实服务往返另按课程步骤进行；维护记录见`research/reading/inference-service-client-author-note.md`。整个实验目录中的`labs/runs/`受Git忽略规则排除；若要保留自己的记录，请另选备份位置。
+另开一组测试，实际通过本机回环端口传送人工数据。
+
+```bash
+python -X utf8 -m unittest discover -s labs/80-model-service -p test_loopback.py -v
+```
+
+测试会临时申请端口并关闭服务。重点对比 `test_done_but_one_byte_short` 和 `test_done_but_missing_zero_chunk`。两者都能读到完整的 Chat 结束标记，前者少了声明的字节，后者少了 HTTP 分块终点。客户端应保存已经读到的文字并报告 `client_error`。正常接收时会读到 HTTP 正文结束，主动停读则按指定条件提前退出。
+
+## 连接自己的服务
+
+启动正文指定的 vLLM 服务后，先核对版本、健康状态和模型名，再运行前面的提问命令。
+
+```bash
+python -X utf8 labs/80-model-service/probe.py --out labs/runs/model-service/readiness-01
+```
+
+`records.json` 中三项都要通过。若有错误，先查对应的 `body-序号.bin` 和服务日志。加 `--metrics` 并换用新目录只会采集一次指标。探针与客户端都接受 `--port`，默认 8000。每次都用新目录。`labs/runs/` 在仓库里被忽略，请另存需要保留的记录。

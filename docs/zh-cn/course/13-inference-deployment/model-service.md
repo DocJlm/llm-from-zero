@@ -42,6 +42,9 @@ sources:
   - title: CPython HTTP客户端
     url: https://github.com/python/cpython/blob/v3.12.10/Lib/http/client.py
     version: v3.12.10选定方法与同版本socket说明
+  - title: HTTP/1.1 消息不完整时如何处理
+    url: https://www.rfc-editor.org/rfc/rfc9112.html#section-8
+    version: RFC 9112 第 8 节，2026-12-10 核对
 ---
 
 # 让学习助手接住别的程序发来的问题
@@ -87,6 +90,26 @@ sources:
 | 请求ID | 用来关联一次请求的记录；不是模型名称或对话记忆 |
 
 地址写对了，不代表端口已有程序监听；端口能连通，也不代表那是我们想找的模型。后面会分开检查。
+
+### 先用一台电脑试出三种结果
+
+假设你昨天启动了另一个模型，今天的服务因为端口被占用而启动失败。浏览器还能访问原来的端口，健康检查也返回 200。你会把今天的问题交给谁？
+
+先做一次没有模型的练习。用 Python 3.12 从解压目录运行下面的命令。若平时用 `python3.12` 或 `py -3.12` 启动它，替换开头的 `python` 即可。
+
+```bash
+python -X utf8 -m unittest discover -s labs/80-model-service -p test_loopback.py -v
+```
+
+测试自己在 `127.0.0.1` 上申请临时端口，发送人工编写的响应，测完释放端口。它用不到 8000，也不下载权重。先在输出中找这三行。每行的 `ok` 表示客户端**作出了预期判断**，包括正确识别失败。
+
+| 在测试名里找 | 让服务回什么 | 客户端应怎样判断 |
+|---|---|---|
+| `empty_health_and_matching_identity` | 版本和模型名都对，健康检查返回 200 和空正文 | 可以继续发试探性问题 |
+| `three_200s_but_wrong_model` | 三次都是 200，模型列表里只有 `other` | 先停下，检查端口、启动日志和服务别名 |
+| `done_but_one_byte_short` | 回答写到了结束标记，但比声明的长度少一个字节 | 留下文字，记录接收失败 |
+
+第二行就能帮你识别昨天的服务。若两个服务恰好使用同一别名，还要查启动记录和模型文件校验值。第三行留到第 6 节拆开看。只做 CPU 练习的读者可以跳过第 2、3 节安装和启动，接着读第 4 节的判断方法。
 
 服务长期运行，也不会自动记住你上次问过什么。普通Chat请求要把这次需要的`messages`一起发来。是否复用相同前缀的KV，是引擎的优化；它不替代你提供正确的对话历史。这个区别可以回看[请求执行链](/zh-cn/course/13-inference-deployment/request-lifecycle)与[KV缓存](/zh-cn/course/13-inference-deployment/kv-cache)。
 
@@ -198,47 +221,23 @@ $$
 
 ## 4．用四层检查确认它真的准备好了
 
-先看启动日志有没有模型加载错误。然后在终端B检查版本、健康状态和服务模型列表。可以把下面代码存成`labs/runs/model-service/probe.py`再运行：
-
-```python
-import http.client
-import json
-from pathlib import Path
-
-output = Path("labs/runs/model-service/readiness-01")
-output.mkdir(parents=True, exist_ok=False)
-records = []
-for index, route in enumerate(("/version", "/health", "/v1/models")):
-    record = {"path": route}
-    records.append(record)
-    conn = http.client.HTTPConnection("127.0.0.1", 8000, timeout=10)
-    response = None
-    try:
-        conn.request("GET", route)
-        response = conn.getresponse()
-        record["status"] = response.status
-        body = response.read(1024 * 1024 + 1)
-        (output / f"body-{index}.bin").write_bytes(body[:1024 * 1024])
-        if len(body) > 1024 * 1024:
-            raise RuntimeError("探测返回体超过本练习上限")
-        record["body"] = body.decode("utf-8")
-    except (OSError, http.client.HTTPException, UnicodeError, RuntimeError) as error:
-        record["error"] = {"type": type(error).__name__, "message": str(error)}
-    finally:
-        if response is not None:
-            response.close()
-        conn.close()
-        (output / "records.json").write_text(
-            json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
-
-print(json.dumps(records, ensure_ascii=False, indent=2))
-```
+确认终端 A 的启动日志没有报错，再在终端 B 运行实验包里的 `probe.py`。它依次向本机发三次 GET，不会重试或生成回答。
 
 ```bash
-python3.12 -X utf8 labs/runs/model-service/probe.py
+python3.12 -X utf8 labs/80-model-service/probe.py --out labs/runs/model-service/readiness-01
 ```
 
-输出目录在发请求前排他创建；要重新探测，换成`readiness-02`。每个路由都保存状态或错误，即使第二个连接失败，第一个结果也还在。检查`records.json`：三个HTTP状态应为200；`/version`中的版本应与0.29.0一致；`/v1/models`返回的`data`里应有ID `llm0-qwen3-06b`。`/health`可以没有JSON正文，不要对它强行调用`json.loads`。这个探测只发三次GET，不会自己重试或生成回答。
+先读屏幕上的三行，再到输出目录打开 `records.json`。每一行按同样的顺序回答三个问题。查了哪条路径？收到了什么 HTTP 状态？返回的内容符合本章要求吗？
+
+| 路径 | 通过条件 | 保存的响应体 |
+|---|---|---|
+| `/version` | 200，JSON 中的 `version` 等于 `0.29.0` | `body-0.bin` |
+| `/health` | 200，允许空正文 | `body-1.bin` |
+| `/v1/models` | 200，JSON 的 `data` 列表里有一项的 `id` 等于 `llm0-qwen3-06b` | `body-2.bin` |
+
+如果最后一行显示 `/v1/models 200 missing model llm0-qwen3-06b`，打开第三条记录看 `ids`，再与终端 A 的 `--served-model-name` 比较。若端口已被别的程序使用，先弄清它是谁。可以给自己的服务另选一个空闲端口，同时修改启动命令、探针和提问客户端的 `--port`，避免误停别人的任务。
+
+三条记录都为 `ok: true` 时脚本返回 0。任一路径连接失败、响应被截断、超过 1 MiB 或内容检查失败，都会记录错误并继续检查剩下的路径，最后返回 1。先处理失败项，再用新的目录名（如 `readiness-02`）复查。原有目录会被拒绝。
 
 这几层各自提供一部分证据：
 
@@ -352,13 +351,15 @@ for event_name, data in sse_events(received_byte_chunks):
     new_text = state.accept(event_name, data)
     if new_text:
         print(new_text, end="", flush=True)
-    if state.done:
-        break
 ```
 
 `sse_events`负责字节与事件边界，`state.accept`负责本章的文本Chat格式。把这两部分分开，排错时就能知道是没有收到完整事件，还是收到了一个错误JSON。
 
-还要注意EOF：连接断了，不能擅自给半个事件补一个空行。即使最后几行看起来像`[DONE]`，没有按事件格式收到完整结束，它也可能只是半截响应。我们的客户端把这类结果留为不完整。
+先看一份只有末尾缺空行的响应。假设 HTTP 正文按声明的长度收齐了，最后只写了 `data: [DONE]` 和一个换行。SSE 解析器还在等空行，读到正文末尾也不会自行补上。前面的文字仍然保留，结果为 `incomplete`。
+
+再看开头那个少一个字节的测试。现在调换条件，SSE 的空行完整，已经读到了 `stop` 和 `[DONE]`。假设 HTTP 头写着 `Content-Length: 501`，实际只送来 500 字节就断开。此时 `done` 可以为真，整次请求却要记为 `client_error`。只看屏幕上的回答，很难发现少了什么。
+
+所以循环读到 `[DONE]` 会记下标记，继续把 HTTP 正文读到结束。如果采用分块传输，还要让 HTTP 库读到表示结束的零长度块。如果后面又出现一个完整的数据事件，本章客户端也会报错。HTTP 没有给出长度、也没用分块时，正常关闭连接本身就能划定正文末尾，没有另一个长度可供比对。可对照 [HTTP/1.1 对不完整消息的规定](https://www.rfc-editor.org/rfc/rfc9112.html#section-8)。
 
 ## 7．把“结束了”拆成三件事
 
@@ -374,7 +375,7 @@ for event_name, data in sse_events(received_byte_chunks):
 
 这些条件不是同义词。固定实现里，已经开始的流也可能先发送`error`对象，再发送`[DONE]`。因此客户端不能仅仅“看到了DONE就返回成功”。
 
-本章把正常协议完成定义为：非流式取得合法文本响应与stop/length；流式还要求收到完整DONE，且没有观察到服务端或解析错误。`completed_length`保留独立状态，提醒你检查答案是否写完。usage缺少时记`missing_usage=true`，不拿字符数或收到的事件数补一个token计数。
+本章的正常完成要求 HTTP 正文读完、文本响应格式符合约定、停止原因是 `stop` 或 `length`，且没有观察到错误。流式还要收到完整的 `[DONE]` 事件。`completed_length` 提醒你检查答案是否写完。usage 缺少时记 `missing_usage=true`，不拿字符数或收到的事件数补一个 token 计数。
 
 这也是为什么要保留`request.json`、`response-headers.json`、`response.body`、`answer.txt`和`result.json`。只保存屏幕上的答案，会丢掉很多解释失败所需的信息。
 
@@ -434,13 +435,14 @@ python3.12 -X utf8 labs/80-model-service/client.py \
 
 客户端每次生成一个新的`X-Request-Id`，服务启用响应头选项后会把相关标识返回；Chat正文ID还带自己的前缀。都保存下来，别要求所有位置的字符串无条件完全相同。若不主动提供ID，不同层各自生成的ID更不能直接当成同一个。
 
-要保存实际指标，可以复用第4节探针的完整代码：把输出目录改成`labs/runs/model-service/metrics-before-01`，把循环中的路由元组改成只含`("/metrics",)`，保存为`labs/runs/model-service/metrics-probe.py`。然后在同一个服务进程的一组观察开始前运行一次：
+探针加上 `--metrics` 后只请求一次 `/metrics`。在同一个服务进程上，先运行第一条命令，完成你想观察的请求后再运行第二条。
 
 ```bash
-python3.12 -X utf8 labs/runs/model-service/metrics-probe.py
+python3.12 -X utf8 labs/80-model-service/probe.py --metrics --out labs/runs/model-service/metrics-before-01
+python3.12 -X utf8 labs/80-model-service/probe.py --metrics --out labs/runs/model-service/metrics-after-01
 ```
 
-`records.json`保留HTTP状态，`body-0.bin`保留指标文本。它是Prometheus文本格式，不是JSON，不要对其内容直接调用`json.loads`。这组观察结束后，把输出目录改成`labs/runs/model-service/metrics-after-01`再采一次；同时另记两次采集时刻和其间执行的请求。先确认HTTP状态为200、记录中没有error；超限、解码或网络错误留下的是失败记录或响应前缀，不能当作完整快照。两个完整快照来自同一服务生命周期，才适合比较累计量的变化。每次脚本只发一次GET；它不自动发生成请求或制造负载。
+两次的 `records.json` 都会记录发起时刻。另记中间执行了哪些请求。先确认两份记录的 `ok` 都为真，再打开各自的 `body-0.bin` 对照指标名称、标签与数值。这里保存的是 Prometheus 文本。探针只检查 HTTP 状态、接收是否正常、能否解成非空 UTF-8 文本，指标格式和含义要自己核对。若中途重启了服务，累计值可能从头开始，不能直接相减。
 
 服务日志和`/metrics`回答的问题也不同。日志有助于定位具体一次错误，指标更适合看一段时间的状态或累计量。先认识少数与本章有关的量：
 
@@ -509,7 +511,7 @@ $$
 
 ### 练习3：末尾少了一个空行
 
-网络断开前留下`data: [DONE]`和一个换行，但没有结束事件的空行。能否替服务器补齐空行再判完成？
+HTTP 正文按声明的长度收齐了，最后是 `data: [DONE]` 和一个换行，缺少结束事件的空行。能否替服务器补齐空行再判完成？
 
 <details><summary>查看解答</summary>
 

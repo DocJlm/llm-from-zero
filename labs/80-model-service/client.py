@@ -115,7 +115,7 @@ class ChatStream:
         if len(choices) != 1 or not isinstance(choices[0], dict):
             raise ProtocolError("this lab requires one text choice")
         choice = choices[0]
-        if choice.get("index") != 0 or self.finish_reason is not None:
+        if type(choice.get("index")) is not int or choice["index"] != 0 or self.finish_reason is not None:
             raise ProtocolError("unexpected choice index or data after finish")
         delta = choice.get("delta")
         if not isinstance(delta, dict):
@@ -164,7 +164,7 @@ def nonstream_result(body):
     if not isinstance(choices, list) or len(choices) != 1:
         raise ProtocolError("this lab requires one text choice")
     choice = choices[0]
-    if not isinstance(choice, dict) or choice.get("index") != 0:
+    if not isinstance(choice, dict) or type(choice.get("index")) is not int or choice["index"] != 0:
         raise ProtocolError("unexpected choice index")
     message = choice.get("message")
     if not isinstance(message, dict) or message.get("tool_calls") or message.get("reasoning"):
@@ -183,9 +183,25 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def body_chunks(response, raw):
+    """Save a bounded prefix. Check the declared length when reading to EOF."""
+    total = 0
+    while True:
+        chunk = response.read1(min(4096, MAX_BYTES - total + 1))
+        if not chunk:
+            if response.length not in (None, 0):
+                raise ProtocolError("HTTP body ended before Content-Length")
+            return
+        raw.write(chunk[:MAX_BYTES - total])
+        total += len(chunk)
+        if total > MAX_BYTES:
+            raise ProtocolError("response body exceeds byte limit; saved prefix only")
+        yield chunk
+
+
 def run(request, out, *, port=8000, timeout=30.0, stop_after_content_events=0):
     """Send exactly one request to loopback. Existing output directories fail."""
-    if not isinstance(request, dict) or request.get("n", 1) != 1:
+    if not isinstance(request, dict) or type(request.get("n", 1)) is not int or request.get("n", 1) != 1:
         raise ValueError("request must be a JSON object with n=1")
     if type(request.get("stream", False)) is not bool:
         raise ValueError("stream must be true or false")
@@ -220,37 +236,23 @@ def run(request, out, *, port=8000, timeout=30.0, stop_after_content_events=0):
             record["http_status"] = response.status
             write_json(out / "response-headers.json", response.getheaders())
 
-            def chunks():
-                total = 0
-                while True:
-                    chunk = response.read1(min(4096, MAX_BYTES - total + 1))
-                    if not chunk:
-                        if response.length not in (None, 0):
-                            raise ProtocolError("HTTP body ended before Content-Length")
-                        return
-                    raw.write(chunk[:MAX_BYTES - total])
-                    total += len(chunk)
-                    if total > MAX_BYTES:
-                        raise ProtocolError("response body exceeds byte limit; saved prefix only")
-                    yield chunk
-
+            chunks = body_chunks(response, raw)
             if response.status != 200:
-                for _ in chunks():
+                for _ in chunks:
                     pass
                 record["status"] = "http_error"
             elif streaming:
                 content_type = response.getheader("Content-Type", "").split(";", 1)[0].strip().lower()
                 if content_type != "text/event-stream":
-                    for _ in chunks():
+                    for _ in chunks:
                         pass
                     raise ProtocolError("expected text/event-stream")
-                for event, data in sse_events(chunks()):
+                # DONE ends Chat data. Keep reading for the HTTP end and reject extra events.
+                for event, data in sse_events(chunks):
                     text = stream.accept(event, data)
                     if text:
                         record.setdefault("client_first_content_seconds", time.perf_counter() - started)
                         print(text, end="", flush=True)
-                    if stream.done:
-                        break
                     if stop_after_content_events and stream.content_events >= stop_after_content_events:
                         record["status"] = "client_stopped"
                         break
@@ -259,7 +261,7 @@ def run(request, out, *, port=8000, timeout=30.0, stop_after_content_events=0):
                 if previous_status == "client_stopped":
                     record["status"] = previous_status
             else:
-                received = b"".join(chunks())
+                received = b"".join(chunks)
                 record.update(nonstream_result(received))
                 print(record["text"], end="", flush=True)
     except KeyboardInterrupt:

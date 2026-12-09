@@ -124,6 +124,17 @@ class ClientTests(unittest.TestCase):
         with self.assertRaises(ProtocolError):
             nonstream_result('{"error":null}')
 
+    def test_choice_and_count_are_integers(self):
+        for value in (False, 0.0):
+            with self.assertRaises(ProtocolError):
+                parsed([event("x").replace(b'"index": 0', b'"index": ' + json.dumps(value).encode())])
+            with self.assertRaises(ProtocolError):
+                nonstream_result(json.dumps({"id": "x", "model": "fixture-only", "choices": [
+                    {"index": value, "message": {"content": "x"}, "finish_reason": "stop"}]}))
+        for n in (True, 1.0):
+            with self.assertRaises(ValueError):
+                run({"n": n}, None)
+
     def test_local_stop_preserves_prefix_and_closes_no_retry(self):
         response = FakeResponse(STREAM)
         connection = FakeConnection(response)
