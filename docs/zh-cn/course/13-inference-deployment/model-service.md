@@ -187,7 +187,7 @@ labs/runs/model-service/service-01/.venv/bin/vllm serve ./labs/runs/local-deploy
   --gpu-memory-utilization 0.5 \
   --generation-config vllm \
   --enable-request-id-headers \
-  > labs/runs/model-service/service-01/server-01.log 2>&1
+  1> labs/runs/model-service/service-01/server-01.log 2>&1
 )
 ```
 

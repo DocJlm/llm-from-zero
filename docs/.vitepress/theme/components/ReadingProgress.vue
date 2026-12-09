@@ -1,17 +1,22 @@
+<!-- Adapted from Datawhale easy-vibe (CC BY-NC-SA 4.0). Dock in the local nav on small screens. -->
 <template>
+  <Teleport :to="navHost || 'body'" :disabled="!navHost">
   <Transition name="progress-fade">
     <div 
       v-if="showProgress" 
       class="reading-progress"
-      :class="{ 'is-dragging': isDragging }"
+      :class="{ 'is-dragging': isDragging, 'in-nav': !!navHost }"
       :title="progressTitle"
       role="button"
       tabindex="0"
       :aria-label="`${progressTitle}，按回车回到顶部`"
       @keydown.enter.prevent="handleClick"
       @keydown.space.prevent="handleClick"
-      @mousedown="startDrag"
-      @touchstart="startDrag"
+      @pointerdown="startDrag"
+      @pointermove="onDrag"
+      @pointerup="endDrag"
+      @pointercancel="endDrag"
+      @lostpointercapture="endDrag"
       @click="handleClick"
     >
       <svg class="progress-ring" viewBox="0 0 56 56">
@@ -30,7 +35,7 @@
         />
       </svg>
       <Transition name="content-switch">
-        <div v-if="showArrow && !isDragging" key="arrow" class="progress-arrow">↑</div>
+        <div v-if="showArrow && !isDragging && !navHost" key="arrow" class="progress-arrow">↑</div>
         <div v-else key="percent" class="progress-text">{{ progress }}%</div>
       </Transition>
 
@@ -39,13 +44,14 @@
       </div>
       
       <!-- 拖拽时的提示 -->
-      <div v-if="isDragging" class="drag-hint">拖动调整</div>
+      <div v-if="isDragging && !navHost" class="drag-hint">拖动调整</div>
     </div>
   </Transition>
+  </Teleport>
 </template>
 
 <script setup>
-import { computed, nextTick, ref, onMounted, onUnmounted, watch } from 'vue'
+import { computed, nextTick, ref, shallowRef, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vitepress'
 import {
   createReadingBookmarkSnapshot,
@@ -69,10 +75,14 @@ let clickSaveTimer = null
 
 // 拖拽相关状态
 const isDragging = ref(false)
-const startY = ref(0)
-const startProgress = ref(0)
-const movedDuringDrag = ref(false)
-let dragRafId = null
+const navHost = shallowRef(null)
+let compact
+function placeControl() {
+  // VitePress 2.0.0-alpha.16 keeps this bar sticky and hides the sidebar button at 960px.
+  navHost.value = compact?.matches ? document.querySelector('.VPLocalNav .container') : null
+}
+
+let drag = null
 let skipNextClick = false
 
 const currentPath = () =>
@@ -127,7 +137,7 @@ const bookmarkTitle = computed(() => {
 const progressTitle = computed(() =>
   isDragging.value
     ? '拖动调整位置'
-    : `${bookmarkTitle.value} · 阅读进度 ${progress.value}%`
+    : `${bookmarkTitle.value} · 阅读进度 ${progress.value}%${navHost.value ? '，左右拖动调整，点按回到顶部' : ''}`
 )
 
 const clearBookmarkSaveTimer = () => {
@@ -258,99 +268,37 @@ const resetRouteState = () => {
   activeSection.value = ''
 }
 
-// 开始拖拽
+// The upper toolbar has no room for an upward gesture. Drag right to read further.
 const startDrag = (e) => {
-  // An explicit reading action takes priority over a pending route restoration.
+  if (drag || !e.isPrimary || e.button !== 0) return
   clearBookmarkRestoreTimer()
-  e.preventDefault()
-  
-  isDragging.value = true
-  startY.value = 'touches' in e ? e.touches[0].clientY : e.clientY
-  startProgress.value = progress.value
-  movedDuringDrag.value = false
-  
-  // 添加全局事件监听
-  document.addEventListener('mousemove', onDrag, { passive: false })
-  document.addEventListener('mouseup', endDrag)
-  document.addEventListener('touchmove', onDrag, { passive: false })
-  document.addEventListener('touchend', endDrag)
+  skipNextClick = false
+  e.currentTarget.setPointerCapture(e.pointerId)
+  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, progress: progress.value, horizontal: !!navHost.value }
 }
 
-// 拖拽中
 const onDrag = (e) => {
-  if (!isDragging.value) return
-  e.preventDefault()
-  
-  const currentY = 'touches' in e ? e.touches[0].clientY : e.clientY
-  const deltaY = startY.value - currentY // 向上拖动为正值
-  if (Math.abs(deltaY) > 4) {
-    movedDuringDrag.value = true
-  }
-  
-  // 每拖动 3 像素调整 1% 进度
-  const sensitivity = 3
-  const progressDelta = deltaY / sensitivity
-  
-  // 计算新的进度值
-  let newProgress = startProgress.value + progressDelta
-  newProgress = Math.max(0, Math.min(100, newProgress))
-  
-  // 使用 requestAnimationFrame 优化性能
-  if (dragRafId) {
-    cancelAnimationFrame(dragRafId)
-  }
-  
-  dragRafId = requestAnimationFrame(() => {
-    progress.value = Math.round(newProgress)
-    
-    // 实时滚动页面
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight
-    if (docHeight > 0) {
-      window.scrollTo({
-        top: (progress.value / 100) * docHeight,
-        behavior: 'auto' // 拖拽时使用 auto 避免延迟
-      })
-    }
-  })
+  if (drag?.id !== e.pointerId) return
+  const distance = drag.horizontal ? e.clientX - drag.x : drag.y - e.clientY
+  if (!isDragging.value && Math.abs(distance) <= 4) return
+  isDragging.value = true
+  const step = drag.horizontal ? Math.min(3, (window.innerWidth / 2 - 24) / 100) : 3
+  progress.value = Math.round(Math.max(0, Math.min(100, drag.progress + distance / Math.max(step, 1))))
+  window.scrollTo({ top: progress.value / 100 * getMaxScrollY(), behavior: 'instant' })
 }
 
-// 结束拖拽
-const endDrag = () => {
-  const shouldSkipClick = movedDuringDrag.value
+const endDrag = (e) => {
+  if (drag?.id !== e.pointerId) return
+  drag = null
+  skipNextClick = isDragging.value || e.type !== 'pointerup'
   isDragging.value = false
-  
-  // 清除事件监听
-  document.removeEventListener('mousemove', onDrag)
-  document.removeEventListener('mouseup', endDrag)
-  document.removeEventListener('touchmove', onDrag)
-  document.removeEventListener('touchend', endDrag)
-  
-  if (dragRafId) {
-    cancelAnimationFrame(dragRafId)
-    dragRafId = null
-  }
-  
-  // 恢复箭头显示
-  if (window.scrollY > 0) {
-    showArrow.value = true
-  }
-
-  articleTitle.value = getArticleTitle()
-  updateActiveSection()
-  saveBookmark()
-
-  if (shouldSkipClick) {
-    skipNextClick = true
-    window.setTimeout(() => {
-      skipNextClick = false
-    }, 0)
-  }
+  if (skipNextClick) updateProgress()
 }
 
 // 点击回到顶部
-const handleClick = () => {
+const handleClick = (event) => {
   // 如果是拖拽结束后的点击，不触发回到顶部
-  if (isDragging.value || skipNextClick) {
+  if (isDragging.value || (skipNextClick && event?.type === 'click' && event.detail > 0)) {
     skipNextClick = false
     return
   }
@@ -372,6 +320,9 @@ const handleClick = () => {
 }
 
 onMounted(() => {
+  compact = window.matchMedia('(max-width: 959px)')
+  placeControl()
+  compact.addEventListener('change', placeControl)
   window.addEventListener('scroll', updateProgress, { passive: true })
   restoreBookmark()
 })
@@ -384,14 +335,7 @@ onUnmounted(() => {
   clearBookmarkSaveTimer()
   clearBookmarkRestoreTimer()
   clearClickSaveTimer()
-  // 清理拖拽事件
-  document.removeEventListener('mousemove', onDrag)
-  document.removeEventListener('mouseup', endDrag)
-  document.removeEventListener('touchmove', onDrag)
-  document.removeEventListener('touchend', endDrag)
-  if (dragRafId) {
-    cancelAnimationFrame(dragRafId)
-  }
+  compact?.removeEventListener('change', placeControl)
 })
 
 watch(
@@ -400,6 +344,7 @@ watch(
     clearBookmarkSaveTimer()
     clearClickSaveTimer()
     resetRouteState()
+    nextTick(placeControl)
     restoreBookmark()
   }
 )
@@ -612,5 +557,35 @@ watch(
   .progress-arrow {
     font-size: 22px;
   }
+}
+
+/* The native menu and outline remain at the two edges of the 47px bar. */
+.reading-progress.in-nav {
+  position: absolute;
+  inset: 1px auto auto 50%;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  z-index: 1;
+  filter: none;
+  transform: none;
+  cursor: ew-resize;
+}
+
+.in-nav .progress-ring-bg {
+  fill: var(--vp-local-nav-bg-color);
+}
+
+.in-nav .progress-text {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px !important;
+}
+
+.in-nav .bookmark-label {
+  display: none;
+}
+
+.in-nav:focus-visible {
+  outline-offset: -2px;
 }
 </style>

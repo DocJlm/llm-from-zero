@@ -669,7 +669,7 @@ mkdir -p labs/runs/model-benchmark
 mkdir labs/runs/model-benchmark/monitor-01 && (
   set -C
   nvidia-smi -q -d MEMORY,UTILIZATION -l 1 \
-    > labs/runs/model-benchmark/monitor-01/gpu-samples.txt \
+    1> labs/runs/model-benchmark/monitor-01/gpu-samples.txt \
     2> labs/runs/model-benchmark/monitor-01/gpu-samples.stderr
 )
 ```
