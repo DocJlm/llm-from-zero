@@ -44,7 +44,15 @@ $anchor = ($receipt | ConvertFrom-Json).manifest_sha256
 python -B -X utf8 labs/120-research-records/check_packet.py --packet $folder --expected-manifest-sha256 $anchor
 ~~~
 
-在副本里比较下列情形。后两行都同时调整了清单内容。每行从同一份原包重新复制。
+## 让程序做好五份副本，再逐个查
+
+在含有 `labs` 的目录执行下面一行。新目录名可自选。程序会建一份原包，从它复制四种变化，分别核查。它不读取上一步的 `$folder`，也不会改动已经存在的目录。
+
+~~~powershell
+python -B -X utf8 labs/120-research-records/exercise_packets.py --output five-packets
+~~~
+
+找到 `results` 下的五行记录。每份副本都从原包单独制作。最后三行同时调整了清单。
 
 | 副本的变化 | 文件符合现清单 | 现清单摘要与原值相同 | 指定八个文件名和清单齐全，无多余文件 |
 | --- | --- | --- | --- |
@@ -56,4 +64,13 @@ python -B -X utf8 labs/120-research-records/check_packet.py --packet $folder --e
 
 分别查看 `internal_consistency`、`manifest_matches_saved` 和 `exact_file_set`。最后一行仍有八个文件加一份清单。只数文件个数发现不了哪里不对，`missing` 和 `extra` 才会给出两个名字。
 
-这个检查器只适合本练习的稳定本地副本。退出码 0 表示三项均通过，1 表示至少一项没有通过，2 表示输入或检查过程出错。它不能证明交给你的旧摘要一定可信，也不能从文件齐全推断实验设计正确或设备已经释放。
+想单独检查最后一份副本，可以运行下面两行。先前的值保存在五份副本之外，便于演示。若整个父目录都被替换，这种放法也可能一起失效。实际交接要另外保存可信的预期值。
+
+~~~powershell
+$first = (Get-Content -LiteralPath 'five-packets/first-sha256.txt' -Raw).Trim()
+python -B -X utf8 labs/120-research-records/check_packet.py --packet five-packets/substitute_name --expected-manifest-sha256 $first
+~~~
+
+这次预计退出码为 1。正在要求的 `resource-summary.json` 没有找到，另有一份 `another-summary.json`。把目录改为 `five-packets/unaltered` 再试，应返回 0。
+
+只读程序 `check_packet.py` 用于本练习的稳定本地副本。退出码 0 表示三项均通过，1 表示至少一项没有通过，2 表示参数、清单读取或检查环境有误。批量示范程序 `exercise_packets.py` 成功完成时返回 0，各包是否通过写在各自的 `accepted` 里。检查器不能证明交给你的旧摘要一定可信，也不能从文件齐全推断实验设计正确或设备已经释放。
