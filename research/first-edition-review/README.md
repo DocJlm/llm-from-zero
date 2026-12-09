@@ -612,3 +612,13 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 [深色回归](./dark-labs-after.json)在 c6c890302 上比较语音生成页 8 个和视频时间页 7 个组件，分别核深色、浅色。此前把局部选择器放在全局伪类之后，编译结果仅剩祖先选择器。三个组件都增加了[编译测试](../../tests/scoped-dark-labs.test.mjs)，首次定向执行一项通过、两项失败，两处修正后全部通过。[新构建](./dark-labs-build.json)仍有分块警告。全站 552 项测试通过，已核 506 个目录页面和 1,989 条来源展示。此轮复核以本地构建和浏览器视口为限。
 
 [H3 时间分块笔记](../reading/h3-duration-grid-20261209.md)单列模型卡规格、固定入口按对齐长度判断的门槛、14 个可达长度和实际执行的方法。当前为研究准备，不能增加带读页面计数。另核读[数据结构六份译文](../reading/easy-vibe-structures-20261209.jsonl)，[反例](../reading/easy-vibe-structures-20261209.json)分别计算树高、链表定位、散列探测与图上跳数。队列余 1,084。
+
+## MiniMax 两篇带读与前置知识的版本对照
+
+2026-12-09。[带读复核](./minimax-readers-reread.md)把 H3 的 400 档输入和 14 个合法长度接到帧数尺，把 Music3 五组文件头的字节数接到目录选择。与上批 Speech 合起来，原先三处缺独立带读的模型页已有对应章节。此处只核文件结构、帧数规则和读者操作。当前 501 篇内容，另有 7 个导航页。模型、实验质量与全书选题完整性仍需各自审校。
+
+[开机到网页八份](../reading/easy-vibe-boot-20261209.jsonl)按五阶段和十五步分开对照。[类型系统五份](../reading/easy-vibe-type-checks-20261209.jsonl)附[实际编译和运行](../reading/easy-vibe-type-checks-20261209.json)，演示首次取值和空数组的差异。[全栈开发英、日、繁中](../reading/easy-vibe-fullstack-a-20261209.jsonl)逐篇标记删节，用 [Lab114 已有文字复算](../reading/easy-vibe-fullstack-a-20261209.json)区分按已答和按全部计的指标。仅复用用户提供的听核结论。固定文本清单还有 1,068 项未对上精确记录，包含全栈开发其他六种语言。
+
+## 搜索框重开与下载版本
+
+2026-12-10。[前后对照](./local-search-reuse-20261209-reread.md)在相同两个视口下固定首条目标。生产版短时保留单个索引实例，四次重开均未再观测到原有的长任务。首次加载仍约 4 秒。另有[等待 31 秒的检查](./local-search-reuse-20261209-expiry.json)和[恢复阅读回归](./local-search-reuse-20261209-library.json)。[当前下载](../reader-archive-audit-v1/production-downloads.json)覆盖 147 份正文直接链接的 ZIP，另有[20 份低版号档案](../reader-archive-audit-v1/alternate-versions-20261210.json)共 68,324,333 字节，分布在 12 个子目录。已逐份比较发布源和构建文件，未解包这些旧档。发布前仍须核定历史档案的分发范围。

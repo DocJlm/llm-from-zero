@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 保持 active，原仓库继续私有同步。首版尚未公开。当前 17 编、180 篇主线、88 篇模型专题、131 篇带读、101 个实验页面和 1 篇资源指南，共 501 篇内容，另有 7 个导航页。[H3 与 Music3 两篇带读](research/first-edition-review/minimax-readers-reread.md)已接入对应专题和实验。帧数规则与文件头核算各有检查范围，未据此推断模型效果。
+>
+> [新版搜索回归](research/first-edition-review/local-search-reuse-20261209-reread.md)对应 6e1115699。561 项测试与生产构建通过，仍有大分块警告。短时间重开搜索的四次本地观测中位数由 1,950 降至 249 毫秒，首次打开仍约 4 秒。已复查 508 个目录页面、19,999 个公式标记、2,004 条来源和收藏续读。147 份正文链接的 ZIP 已按本地下载字节及包内相对引用复核，另有[20 份低版号文件](research/first-edition-review/../reader-archive-audit-v1/alternate-versions-20261210.json)仅对照路径与字节，保留历史证据，发布时另核分发范围。
+>
+> 固定文本队列尚有 1,068 个路径未对上精确记录。[全栈开发附录](research/first-edition-review/../reading/easy-vibe-fullstack-a-20261209.jsonl)英、日、繁中已分别读完并注明删节，下一组接同一文件 vibe-coding-fullstack.md 的 ar-sa、de-de、es-es、fr-fr、ko-kr、vi-vn，再接命令行与调试。继续逐篇阅读、全书技术审校、来源时效与许可核查、弱网和真机体验、完整首版验收及最终公开上线验证。
+
 > 2026-12-09，Goal 保持 active，完整首版还没有公开。新增 [MiniMax Speech 原文带读核查](research/first-edition-review/speech-language-weights-reread.md)，已有模型、带读和 Lab143 之间的双向入口。表 2 的逐语言计数、均值、中位差和按词汇总须分开。全书 499 篇内容，含 180 篇主线、88 篇模型、129 篇带读、101 个实验页面与一页资源，另有 7 个导航页。
 >
 > 下一组优先把 [H3 帧数检查](research/first-edition-review/h3-duration-grid.json)与[时间切块检查](research/first-edition-review/h3-duration-grid-chunks.json)转成读者能从原始发布稿、模型卡、固定源码一路核对的带读。实际阅读范围见[时间分块笔记](research/first-edition-review/../reading/h3-duration-grid-20261209.md)。现有专题与 Lab141 已有基础讲解，避免重复。此次只有固定源码的部分阅读、帧数算术和用零张量代替网络的装配检查。H3 和 Music3 两个独立带读缺口仍未关闭。
