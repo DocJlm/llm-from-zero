@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 // The generated files stay on disk. VitePress only needs chunk names, module IDs
 // and imports from the client build while it renders the pages.
 export const bookBuildMemory = {
@@ -7,7 +9,13 @@ export const bookBuildMemory = {
   config(_config, { isSsrBuild }) {
     if (isSsrBuild) return { build: { copyPublicDir: false } }
   },
-  resolveId(source, _importer, options) {
+  resolveId(source, importer, options) {
+    // Only the production search dialog reads this static index. Keep the
+    // upstream package for SSR, index generation and all other consumers.
+    if (!options.ssr && source === 'minisearch' &&
+        importer?.replaceAll('\\', '/').split('?')[0].endsWith('/vitepress/dist/client/theme-default/components/VPLocalSearchBox.vue')) {
+      return fileURLToPath(new URL('./search-reuse.mjs', import.meta.url)).replaceAll('\\', '/')
+    }
     if (options.ssr && source === '@localSearchIndex') return '\0book-search-ssr'
   },
   load(id) {
