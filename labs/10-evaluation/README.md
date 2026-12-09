@@ -121,3 +121,18 @@ python -X utf8 labs/10-evaluation/evaluation.py --output-dir runs/evaluation-exa
 
 **想接入上一章训练出来的模型。** 用真实模型的逐条概率替换构造概率之前，先保存对应样本 ID、标签、文档/用户/时间划分和训练配置。选择阈值仍然只看验证；同时保留原模型的损失、准确率和基线，不能用本实验的人工概率冒充模型输出。
 
+## 换一批训练段落
+
+从八段中任选四段训练，其余四段验证。脚本沿用 evaluation.py 的数据、查表和回退规则。按 A1、A2、B1、B2、C1、C2、D1、D2 的顺序列举组合，调换训练行的先后只算一次。编号从 1 开始。
+
+```bash
+python -X utf8 labs/10-evaluation/split_grid.py
+python -X utf8 labs/10-evaluation/split_grid.py --case 2
+python -X utf8 labs/10-evaluation/split_grid.py --json
+python -X utf8 labs/10-evaluation/test_split_grid.py
+```
+
+第 2 种里，B2 和 C2 凭编号查到答案，D1 和 D2 采用回退标签 0。四段都猜对了。再看第 4 种，训练段落里只换了一项，回退猜错了哪两段？最后看第 15 种，验证集里还剩哪类问题？
+
+默认命令按共有文档数、验证答对数汇总。加 `--json` 可查每段的来源和对错。三个额外测试检查全部 70 种分法，共 280 次验证判定。相同段落会重复出现，不能把这些判定当作独立样本。
+
