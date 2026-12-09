@@ -352,7 +352,8 @@ for record in bad_records:
     try:
         book.add(record)
     except ValueError as error:
-        assert book.snapshot() == before
+        if book.snapshot() != before:
+            raise AssertionError("拒绝记录时改动了原内容")
         print("已拒绝：", error)
     else:
         raise AssertionError("这条记录应该被拒绝")
@@ -384,16 +385,27 @@ print("剩余条数：", book.record_count())
 from practice_book import PracticeBook
 
 book = PracticeBook("小林")
-book.add({"id": "r001", "learner": "小林", "question_count": 10, "correct": 8})
+book.add({
+    "id": "r001", "learner": "小林", "question_count": 10,
+    "correct": 8, "notes": ["复习循环"],
+})
 found = book.find("r001")
-assert found is not None
+if found is None:
+    raise AssertionError("没有查到已添加的记录")
 found["correct"] = 0
-assert book.summary()["total_correct"] == 8
-assert book.find("missing") is None
+found["notes"].append("只写在查询结果里")
+if book.summary()["total_correct"] != 8:
+    raise AssertionError("改查询结果影响了成绩")
+if book.snapshot()[0]["notes"] != ["复习循环"]:
+    raise AssertionError("改查询结果影响了原备注")
+if book.find("missing") is not None:
+    raise AssertionError("不存在的编号应返回 None")
 print("查询检查通过")
 ```
 
-先检查 `is not None`，再操作字典；找不到时没有字典可供索引。返回深复制沿用已有的接口约定。这里把空字符串也视为查不到的编号；如果业务要求拒绝它，可以额外加范围校验并明确该规则。
+先排除没找到的情况，再操作字典。现在试着把方法里的 `return deepcopy(record)` 暂时换成 `return record.copy()`。把成绩改成 0 只替换了外层字典里的一个值，这一关能过。接着给备注追加一句话，原记录也跟着变了。第二关报告“改查询结果影响了原备注”。把方法改回深复制，确认两关都能通过。
+
+两段练习都用 `if` 和 `raise` 明确报告失败，启用优化模式时也会检查，原因见[上一节的断言实验](./exceptions-and-debugging#没有报错的程序-也要有可核对的答案)。这里把空字符串也视为查不到的编号。如果业务要求拒绝空字符串，可以另加校验并写明规则。
 :::
 
 **4. 为什么 `deepcopy`、JSON 保存和字段校验不能互相替代？**

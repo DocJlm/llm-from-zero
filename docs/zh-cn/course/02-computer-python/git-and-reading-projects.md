@@ -39,10 +39,20 @@ sources:
   - title: Git ignore 文档
     url: https://git-scm.com/docs/gitignore
     version: 2026-09-19 核查
+  - title: Git status 的短格式
+    url: https://git-scm.com/docs/git-status
+    version: 2026-12-10，核对普通已跟踪文件的两列状态。
+  - title: Git revisions 的冒号路径
+    url: https://git-scm.com/docs/gitrevisions
+    version: 2026-12-10，核对 HEAD 与暂存区的文件读取写法。
   - title: Python __main__ 文档
     url: https://docs.python.org/3/library/__main__.html
     version: Python 3.14 文档，2026-09-19 核查
 ---
+
+<script setup>
+import GitVersions from '../../../.vitepress/theme/components/GitVersions.vue'
+</script>
 
 # Git 与项目阅读：保存一次能解释清楚的改动
 
@@ -191,6 +201,9 @@ if __name__ == "__main__":
 ```python
 from practice_tools import summarize
 
+if not __debug__:
+    raise RuntimeError("断言已关闭，请用普通模式运行 check_report.py")
+
 records = [
     {"id": "r001", "learner": "小林", "question_count": 10, "correct": 8},
     {"id": "r002", "learner": "小林", "question_count": 5, "correct": 1},
@@ -219,7 +232,9 @@ macOS/Linux 运行：
 ./.venv/bin/python check_report.py
 ```
 
-第一条应输出 4 条记录、总体答对比例 0.6；第二条输出“检查通过”。如果导入失败，核对两个被复制的源文件是否与脚本同目录。先让这个小项目可运行，再保存第一版。
+第一条应输出 4 条记录、总体答对比例 0.6。第二条应输出“检查通过”。如果导入失败，核对两个被复制的源文件是否与脚本同目录。若提示断言已关闭，按[断言实验](./exceptions-and-debugging#没有报错的程序-也要有可核对的答案)改用普通模式。
+
+两个程序都能算出 0.6，输入却不同。报告读文件，算的是 24/40。检查程序在自己的代码里写了两条记录，算的是 9/15。它能检查统计公式，无法替你判断磁盘上那四条记录是否正确。先让这两个程序都能运行，再保存第一版。
 
 ## 文件保存了，为什么还要 `add` 和 `commit`
 
@@ -324,6 +339,28 @@ git status
 请把 `git restore --staged README.md` 与 `git restore README.md` 分开记。**不带 `--staged` 的后者默认用暂存区内容覆盖工作区文件，会丢弃相应的未暂存修改。** 在没有其他副本时，这部分内容未必能靠 Git 找回。只有已经查看差异、明确准备舍弃的文件才使用它；本章主线不需要执行这一操作。[restore 文档](https://git-scm.com/docs/git-restore)给出了源与目标的具体规则。
 
 同样，`git diff` 没有输出不表示目录里什么都没改：新建但未跟踪的文件不会自动进入普通差异视图，要结合 `git status` 一起看。
+
+## 明明改回了原样，为什么还能提交
+
+给第一条练习补上两道漏记的题，答对数仍是 8。把 `question_count` 从 10 改为 12，保存并暂存。随后发现这两道题属于下次练习，于是把 12 改回 10，保存后没有再暂存。现在直接提交，会记下几道题？
+
+下面已经停在最后一步。先看三处数字，点“提交暂存内容”，再看哪一处变了。点“从头试”可以从三个 10 开始，依次改成 12、暂存、改回 10。这里模拟一个已跟踪文件，不会改动电脑上的仓库。
+
+<GitVersions />
+
+最容易漏掉的是两个方向相反的修改。以下三条命令只查看差异。要在本地重做，请在完成前三次提交、工作区干净的练习目录里，按上面顺序编辑第一条题数，中间只执行一次 `git add data/practice.json`。保持文件其余内容和换行不变，先别提交。
+
+```shell
+git diff HEAD -- data/practice.json
+git diff --staged -- data/practice.json
+git diff -- data/practice.json
+```
+
+第一条比较最近提交和磁盘文件，两端都是 10，所以没有输出。第二条看见 10 变成 12，第三条看见 12 变回 10。此时 [短格式状态](https://git-scm.com/docs/git-status) 显示 `MM`。想直接看中间那一版，运行 `git show :data/practice.json`。按 [Git 的路径写法](https://git-scm.com/docs/gitrevisions)，开头只写冒号，读的是暂存区里的内容。
+
+现在运行报告，读到磁盘上的 24/40。即使检查程序也通过，下一次普通提交仍会把总题数 42 保存下来。别人只拿到这个提交，报告就会算出 24/42。把要提交的版本和实际运行的版本对齐，才能用这次运行解释这次提交。
+
+如果在本地做了这个小练习，先确认工作区的第一条已改回 10，并且仅暂存了本次题数变化。运行 `git restore --staged -- data/practice.json` 撤回暂存，用 `git status --short` 确认没有待提交或未暂存的变动，再做下面的分支练习。只点过网页按钮就可以直接往下读。
 
 ## 用一个分支比较百分比显示
 

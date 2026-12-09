@@ -190,24 +190,42 @@ def version_control(tmp,study):
     _,_,flags,diff = commands(19)
     assert flags.rstrip() == ' M README.md' and '+'+b[16].strip() in diff
     commands(20)
-    commands(21)
-    save(project,'report.py',b[8].replace(b[22].rstrip(),b[23].rstrip()))
-    percent = powershell('pwsh',project,b[10]).splitlines()
-    assert percent == ['记录数： 4','总体答对百分比： 60.0%','检查通过']
-    commands(24)
-    assert '总体答对比例： 0.6' in powershell('pwsh',project,b[10])
-    graph = commands(25)[-1]
-    assert 'HEAD -> percent-display' in graph and '(main)' in graph and len(graph.splitlines()) == 4
-    assert powershell('pwsh',project,b[27]).strip() == 'report'
     data = project/'data/practice.json'
     original = data.read_bytes()
+    assert not git('status','--short')
+    revised = original.replace(b'"question_count": 10',b'"question_count": 12',1)
+    assert revised != original
+    data.write_bytes(revised)
+    git('add','data/practice.json')
+    data.write_bytes(original)
+    endpoints,staged,working = commands(21)
+    assert not endpoints and git('status','--short').rstrip() == 'MM data/practice.json'
+    for diff,before,after in [(staged,10,12),(working,12,10)]:
+        lines = diff.splitlines()
+        assert any(s.startswith('- ') and f'"question_count": {before}' in s for s in lines)
+        assert any(s.startswith('+ ') and f'"question_count": {after}' in s for s in lines)
+    assert json.loads(git('show',':data/practice.json'))[0]['question_count']==12
+    assert powershell('pwsh',project,b[10]).splitlines() == ['记录数： 4','总体答对比例： 0.6','检查通过']
+    git('restore','--staged','--','data/practice.json')
+    assert not git('status','--short') and data.read_bytes()==original
+    commands(22)
+    save(project,'report.py',b[8].replace(b[23].rstrip(),b[24].rstrip()))
+    percent = powershell('pwsh',project,b[10]).splitlines()
+    assert percent == ['记录数： 4','总体答对百分比： 60.0%','检查通过']
+    commands(25)
+    assert '总体答对比例： 0.6' in powershell('pwsh',project,b[10])
+    graph = commands(26)[-1]
+    assert 'HEAD -> percent-display' in graph and '(main)' in graph and len(graph.splitlines()) == 4
+    assert powershell('pwsh',project,b[28]).strip() == 'report'
     data.write_text('[]',encoding='utf8')
     assert '没有题目可计算比例' in powershell('pwsh',project,b[10])
     data.write_bytes(original)
     assert git('status','--short') == ''
     return dict(version=git('--version').strip(), tracked=len(git('ls-files').splitlines()),
                 staged_and_unstaged='MM README.md', after_restore=flags.rstrip(), percent=percent,
-                graph=[line.split(' ',2)[-1] for line in graph.splitlines()], empty_input=True, final_clean=True)
+                graph=[line.split(' ',2)[-1] for line in graph.splitlines()], empty_input=True, final_clean=True,
+                staged_reversal=dict(status='MM data/practice.json',diff_head=endpoints,
+                                     staged=staged,working=working,clean_after_unstage=True))
 
 
 if __name__ == '__main__':
