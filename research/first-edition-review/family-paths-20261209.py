@@ -68,7 +68,11 @@ def check():
 if __name__=="__main__":
     assert __debug__
     out=check()
-    write(Path(__file__).with_suffix(".json"),out)
+    baseline=Path(__file__).with_suffix(".json")
+    if baseline.exists():
+        assert read(baseline)==out,"Different production pages. Keep this baseline and use family-routes-links.py."
+    else:
+        write(baseline,out)
     print(out["summary"])
     for r in out["rows"]:
         print(r["page"],r["need"],r["group"],list(r["direct"]),list(r["via"])[:3],r["code"])
