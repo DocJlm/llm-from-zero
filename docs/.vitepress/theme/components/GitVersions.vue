@@ -97,7 +97,7 @@ function apply(action) {
   background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
   border-block: 2px solid var(--ink);
-  font-size: 1rem;
+  font-size: var(--ev-doc-font-size, 17px);
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
   container-type: inline-size;

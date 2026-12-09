@@ -39,6 +39,9 @@ sources:
   - title: Git ignore 文档
     url: https://git-scm.com/docs/gitignore
     version: 2026-09-19 核查
+  - title: Git merge 文档
+    url: https://git-scm.com/docs/git-merge
+    version: 2026-12-10，核对非重叠修改与合并提交前暂停。
   - title: Git status 的短格式
     url: https://git-scm.com/docs/git-status
     version: 2026-12-10，核对普通已跟踪文件的两列状态。
@@ -477,6 +480,82 @@ git status --short
 前者显示当前提交的完整标识，后者说明本地是否还有未提交差异。只写“我用的是最新版”无法让别人复现同一份代码；只记录提交号而忽略自己修改过的文件，同样不够。
 
 许可证也要读。能下载源码不自动等于可以随意再发布；模型权重、数据集、代码可能各有不同条款。这个小项目中的虚构记录方便练习，但不能代表真实学习者数据的授权情况。
+
+## 选做：两边都能数参数，合并后为什么报错
+
+模型实验里，一个人改宽度，另一个人改注意力头数。两处修改分别测过，Git 也能把它们合到一起。这样就能开始训练了吗？
+
+这里借用 [Lab02 参数计数](../../labs/count-model-parameters)的一个条件。想象要把一排数字平均分成若干组，这一排的长度叫宽度，每组对应一个头。这个模型要求每组分到整数个位置。先不用懂注意力的计算，做除法就能预判结果。
+
+### 给两种改动同一个起点
+
+在个人目录下另建一个空文件夹 `llm-merge-practice`，与上面的练习仓库并列。先按本章开头的方法进入并确认是空目录。从 Lab02 的入门实验包取出 `labs/02-model-budget/count_model.py`，只把这个文件复制到新目录。旁边新建 `shape.py`，保存为 UTF-8。
+
+```python
+from count_model import Architecture, describe
+
+config = Architecture(
+    width=512,
+    layers=6,
+    heads=8,
+)
+print("每头维度", config.width // config.heads)
+print("参数个数", describe(config)["total_parameters"])
+```
+
+后面的 `python` 都指向你已核对的 Python 3.10 或更新版本。先运行 `python shape.py`，应显示每头维度 64，参数个数 70426624。核对无误后，在这个新目录执行下面的命令。
+
+```shell
+git init -b main
+git config --local user.name "学习者"
+git config --local user.email "learner@example.com"
+git add count_model.py shape.py
+git commit -m "记录宽度 512 和 8 个头的起点"
+git switch -c wider
+```
+
+### 分别试两种改法
+
+在 `wider` 分支只把 `width=512` 改为 `width=528`。保存，运行 `python shape.py`。看到每头维度 66 后，提交并回到起点。
+
+```shell
+git add shape.py
+git commit -m "把宽度改到 528"
+git switch main
+```
+
+重新打开文件，确认宽度恢复到 512。在 `main` 分支只把 `heads=8` 改为 `heads=32`。保存后再运行 `python shape.py`。这次每头维度是 16，参数个数仍是 70426624。在这个计数器里，固定总宽度、只改变分组，投影矩阵的总大小没有变。后面可以在[多头注意力](../06-transformer/multi-head)里看拆分过程。
+
+```shell
+git add shape.py
+git commit -m "把头数改到 32"
+git status --short
+```
+
+`count_model.py` 被导入时可能产生未跟踪的 `__pycache__/`，留在目录里即可。此处只提交指定文件。确认没有尚未保存的编辑，也没有其他暂存内容。
+
+### 合到一起，先别提交
+
+```shell
+git merge --no-ff --no-commit wider
+git diff --name-only --diff-filter=U
+git diff --staged -- shape.py
+```
+
+[合并命令](https://git-scm.com/docs/git-merge)把另一条分支的改动带到当前分支。`--no-ff` 要求合并时保留合并提交，`--no-commit` 让 Git 在创建它之前停下来。在本例中，第二条命令不会列出待解决冲突的文件。第三条只显示宽度从 512 改为 528，因为 32 个头已经在当前分支里。
+
+打开 `shape.py`，先找出这两个数。运行 `python shape.py`，这一次**预期失败**。528 除以 32，商是 16，余下 16。两个分支分别满足的整除条件，在合并后失效了。Git 可以合并两处文字，它不会替我们调用模型配置的检查程序。
+
+为保留 32 个头，这次另选宽度 576。把 `width=528` 改为 `width=576`，保存并确认 `python shape.py` 显示每头维度 18。核对后再完成合并。
+
+```shell
+git add shape.py
+git diff --staged -- shape.py
+git commit -m "合并宽度与头数改动，选用可均分为 32 组的宽度 576"
+git log --oneline --graph -4
+```
+
+最后一张提交图有两个分支汇合的位置。576 是为了演示满足约束而选的数。是否值得采用，还要比较参数量、计算开销和模型表现。这里全程只运行了参数计数器。
 
 ## 常见卡点
 
