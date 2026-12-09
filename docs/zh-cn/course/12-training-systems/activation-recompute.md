@@ -52,7 +52,7 @@ sources:
 
 上一章让部分数用更少的位表示。这一章保持本次实验的精度不变，改变中间结果的保存方式。两种方法可以配合，但需要分别核对：哪些数变短了，哪些数少存了，哪些计算又做了一次。
 
-下载[第十二编训练系统实验包](/labs/training-systems/training-systems.zip)，从解压后包含 `labs` 的目录运行。打开 Lab68 的普通分支和重算分支，可以在同一次更新的位置比较梯度与存储。
+下载[第十二编训练系统实验包](/labs/training-systems/training-systems.zip)，从解压后包含 `labs` 的目录运行。打开 Lab68 的普通分支和重算分支，可以在同一次更新的位置比较梯度与存储。只想用 Python 标准库看懂这份记录，可以直接[复算两份并集](#storage-union-code)。
 
 ## 1. 少存一个数，反向就得知道从哪里找回来
 
@@ -403,7 +403,7 @@ for check in report["checks"]:
 
 ### 这次实际保留下来的证据
 
-随书[参考报告](https://github.com/DocJlm/llm-from-zero/blob/main/labs/68-activation-recompute/results/reference-v1/report.json)完整结束，8类检查全部通过。实际两次原前向、两次loss、两次backward、两次更新，共16次有效目标呈现，没有额外的更新后验证前向。
+随书[参考报告](https://github.com/DocJlm/llm-from-zero/blob/51bbc925240b0de7bc78da83962c459085e0bac1/labs/68-activation-recompute/results/reference-v1/report.json)完整结束，8类检查全部通过。实际两次原前向、两次loss、两次backward、两次更新，共16次有效目标呈现，没有额外的更新后验证前向。
 
 两条路径的logits和loss、全部29个参数梯度，以及一步后的参数、optimizer与buffer比较组，最大绝对差都为0。报告中的逐Tensor精确相等检查也通过；两路都确实改变了参数，每个参与更新对象的Adam计数都到了1。CPU随机状态和buffer在本次规定边界保持一致。
 
@@ -418,8 +418,6 @@ F时点记录如下，字节按对应字段的定义计算：
 
 本次两路所有历史packed槽在F都仍可达，所以各自历史载荷与可达载荷相等；这不是对其他运行的保证。checkpoint的槽号2是一个容量为0的管理张量，槽号从0开始。它仍算一个槽，不给存储贡献字节。
 
-去重集合的差是30240字节，但这不是“释放了30240字节显存”。比如普通路径外层记录到Block权重的别名，checkpoint内部保存方式则被内层hooks遮盖；这些权重仍由模型持有。checkpoint路径里也还记录着边界输入、最终归一化参数、head权重、目标等对象。外层集合变化说明接口观察到的保存方式不同，没有覆盖完整程序的同时活跃数据和反向工作空间。
-
 实际重建日志更能说明early_stop的含义。两路原前向都完整进入、返回两个Block；普通路径反向没有再次进入region，checkpoint反向留下了：
 
 ```text
@@ -430,6 +428,78 @@ region进入
 ```
 
 没有追加Block 1与region的正常返回标记，但整个backward与更新完成，数值比较也通过。也就是说，进入第二个Block以后，所需保存信息已足以让这次重建提前结束；不能把日志补写成“两层完整又算一遍”。实际两路合计3次region进入、6次Block进入，它们是调用入口计数，不是运算量或时间。
+
+### 少了 30,240 字节，哪部分还在模型里？ {#storage-overlap}
+
+如果把普通路径的 33,096 减去重算路径的 2,856，能不能在显存预算里直接减掉 30,240 字节？
+
+先挑一组容易查的数。打开普通路径的 `observation.at_F.storage_groups`，找到包含槽 8 的那一组。它有 1,536 字节，`also_named_by` 一栏写着 `parameter.blocks.0.attention.qkv.weight`。这行告诉你，前向为反向保留了一份权重引用，模型也一直拿着这份权重。切换到重算路径，外层保存槽里找不到这个名字了。再查同一时点的 `named_objects`，权重仍在。
+
+还有另一种重复。普通路径的槽 12 和槽 14 形状分别为 `[2,2,4,4]` 和 `[4,4,4]`。两个槽各有 64 个双精度数，逐槽相加是 1,024 字节，查存储组却只有一份 512 字节。**先把槽按底层存储合并，再看每组还被谁持有。**
+
+| F 时点外层可达的非空存储组 | 普通路径（字节） | 重算路径（字节） |
+| --- | ---: | ---: |
+| 还由两个 Block 的参数持有 | 12,800 | 0 |
+| 还由其他命名对象持有 | 1,728 | 1,728 |
+| 没在命名清单里找到 | 18,568 | 1,128 |
+| 合计 | 33,096 | 2,856 |
+
+表里第一行的 0 表示**外层记录与这些参数重叠的字节数**为零。两路模型都保留了权重。第二行包括输入编号和目标各 64 字节、区域入口和出口各 512 字节、末尾归一化的两个参数各 64 字节，以及输出头权重 448 字节。
+
+现在把明确持有的对象也算进来。两路的命名清单各自覆盖 17,224 字节。表的前两行已经包含在清单中，只需补上第三行。
+
+- 普通路径得到 17,224 + 18,568 = **35,792** 字节。
+- 重算路径得到 17,224 + 1,128 = **18,352** 字节。
+
+两份并集相差 **17,440 字节**。原来的 30,240 里有 12,800 来自与 Block 参数重叠的部分。剩下的 17,440 也只能说明这两个清单合起来相差多少。清单没列出所有持有者，外层还看不到区域内的全部记录，反向重建时的临时空间更不在这个时点里。要谈显存峰值，仍须沿完整更新过程测量。
+
+<details class="check-question">
+<summary>第 1202 节只列出 16,200 字节，为什么合并后也是 35,792？</summary>
+
+回到[第 1202 节的重叠账](/zh-cn/course/12-training-systems/training-memory-lifecycle#一个实际的重叠账)，把观察时点选为“第 1 步 · 前向与损失结束”。先读出共用的 13,504 字节。
+
+Lab68 把区域入口 `boundary_input` 和出口 `block_output` 也单独列了名字。它们各有 512 字节，已经能通过普通路径的槽 3 和槽 53 找到。多列两个名字，明确持有的容量增加 1,024，共用部分也增加 1,024，合并时恰好抵消。
+
+试着把两份记录分别算一遍。Lab66 是 16,200 + 33,096 − 13,504。Lab68 普通路径是 17,224 + 33,096 − 14,528。比较的是各自报告里的形状、槽号、共享关系和容量。两个实验分别运行，不能跨报告用地址认定是同一块内存。
+
+</details>
+
+#### 在实验包里复算两份并集 {#storage-union-code}
+
+在解压后能看见 `labs` 的目录新建 `check_union.py`。先用 `named_objects` 建一张表，再把外层仍可达的每个槽补进来。同一路径的同一时点，设备、存储起始地址、容量都相同就只记一次。这里的地址来自底层存储，容量为零的槽不参与合并。
+
+```python
+import json
+from pathlib import Path
+
+folder = Path("labs/68-activation-recompute/results/reference-v1")
+report = json.loads((folder / "report.json").read_text(encoding="utf-8"))
+
+def storages(rows):
+    return {
+        (r["device"], r["storage_data_ptr"], r["storage_nbytes"])
+        for r in rows if r["storage_nbytes"] > 0
+    }
+
+def size(groups):
+    return sum(capacity for device, address, capacity in groups)
+
+for name in ("ordinary", "checkpoint"):
+    sample = report["arms"][name]["observation"]["at_F"]
+    named = storages(sample["named_objects"])
+    packed = storages(sample["reachable_slots"])
+    print(name, size(named), size(packed), size(named & packed),
+          size(packed - named), size(named | packed))
+```
+
+执行 `python -X utf8 check_union.py`。每行的五个数依次是命名清单、外层保存、两边共用、仅在外层找到、合并去重。集合运算符 `&` 取两边都有的组，`-` 去掉右边也有的组，`|` 合并两边。
+
+```text
+ordinary 17224 33096 14528 18568 35792
+checkpoint 17224 2856 1728 1128 18352
+```
+
+把 `size(packed - named)` 换成 `size(named - packed)` 再跑一次。普通路径会得到 2,696，重算路径会得到 15,496。相差的 12,800 字节又出现了，这次是在模型还持有、外层却没有登记的那一边。
 
 ## 9. 选择哪一段，先看你想减少的那一项
 

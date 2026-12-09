@@ -11,7 +11,7 @@ from part17_reader_zip import HERE, ROOT, write
 
 
 def run(kind, stem="search-status"):
-    if stem not in ("search-status","search-parts","split-ties","part12-profiling"):
+    if stem not in ("search-status","search-parts","split-ties","part12-profiling","part12-recompute"):
         raise ValueError("unknown build review")
     if kind not in ("test", "build"):
         raise ValueError("expected test or build")

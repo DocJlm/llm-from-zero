@@ -240,7 +240,7 @@ python -B -X utf8 labs/66-training-execution/observe.py --output labs/66-trainin
 
 **保存槽**可以理解为反向节点留下的一条“之后从这里取数据”的记录。两个槽可能引用同一份底层数据；不能把槽数当新分配的数组数。
 
-Lab66 的hook覆盖模型和交叉熵的前向构图。pack把 `tensor.detach()` 交给 autograd 保存，报告收集器只保存普通元信息和这个packed包装对象的弱引用。弱引用允许稍后询问“这个对象还在吗”，不会仅仅因为记录它，就让它一直活着。这种pack返回方式符合2.8官方接口。[saved_tensors_hooks合同](https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/autograd/graph.py#L238-L319)
+[Lab66 的观察记录](https://github.com/DocJlm/llm-from-zero/blob/51bbc925240b0de7bc78da83962c459085e0bac1/labs/66-training-execution/results/reference-v1/observed.json)中，保存槽由覆盖模型和交叉熵前向构图的 hook 记录。pack 把 `tensor.detach()` 交给 autograd 保存，报告收集器只保存普通元信息和这个packed包装对象的弱引用。弱引用允许稍后询问“这个对象还在吗”，不会仅仅因为记录它，就让它一直活着。这种pack返回方式符合2.8官方接口。[saved_tensors_hooks合同](https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/autograd/graph.py#L238-L319)
 
 观察臂两步各登记63个保存槽。第一次前向结束时63个packed包装仍可访问；第一次反向后这63个包装的弱引用均已失效。这只说明**观察器不能再通过这些包装访问数据**。权重、输入或别的Tensor可能还持有同一storage，不能把63次失效翻译成“释放了63份激活”，更不能翻译成释放了多少GPU显存。
 
@@ -268,6 +268,8 @@ $$
 多出的正是两张矩表和step标量。它让“第二次前向带着优化器历史”成为可以在报告里核对的事实。
 
 不过，这两个并集仍只覆盖观察器列出的对象。它们没有扫描每一个临时量，没有记录CPU进程占用，也没有CUDA分配器读数。不能把66884写成训练峰值。JSON里的数值列表和观察器自身也有开销，它们不在这张工作张量账里。
+
+把下面的观察时点选在“第 1 步 · 前向与损失结束”。假如把两份互不共享、也没和第一行重叠的 512 字节中间结果列入第一行，第一行会增加 1,024 字节。最后一行会跟着增加吗？先想想这两个结果是否已经在第二行里，再到[第 1206 节展开对照题，查槽 3 和槽 53](/zh-cn/course/12-training-systems/activation-recompute#storage-overlap)。
 
 <TrainingStorageLab />
 
