@@ -1,0 +1,1755 @@
+{
+  "plan_sha256": "d823d2c87f3d16af9f9a083ebc3562c4a96f1399ef9ec6731aa915e60bb589da",
+  "planned": 163,
+  "recorded_complete": 74,
+  "groups": {
+    "AR": {
+      "recorded_complete": 6,
+      "no_report": 3
+    },
+    "AT": {
+      "recorded_complete": 6,
+      "no_report": 3
+    },
+    "DE": {
+      "recorded_complete": 4,
+      "no_report": 8
+    },
+    "DT": {
+      "recorded_complete": 4,
+      "no_report": 8
+    },
+    "G": {
+      "recorded_complete": 5
+    },
+    "R": {
+      "recorded_complete": 7
+    },
+    "S": {
+      "recorded_complete": 32,
+      "no_report": 64
+    },
+    "X": {
+      "recorded_complete": 6,
+      "no_report": 3
+    },
+    "Z": {
+      "recorded_complete": 4
+    }
+  },
+  "jobs": [
+    {
+      "job": "G-AE",
+      "group": "G",
+      "depends_on": [],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-latent-gates/G-AE/report.json",
+      "report_sha256": "810bbf7f7d74715bf0c768f9b8b3631714c33cceded840a11bbc3ff3b9018bc5"
+    },
+    {
+      "job": "G-KL",
+      "group": "G",
+      "depends_on": [],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-latent-gates/G-KL/report.json",
+      "report_sha256": "f01881cc3f79d4cacf11ebe72fcf237c19054ce85616f665687807dd4ed6303f"
+    },
+    {
+      "job": "G-VQ",
+      "group": "G",
+      "depends_on": [],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-latent-gates/G-VQ/report.json",
+      "report_sha256": "c3340e926aba7058d5ae52ebc0fe9df3d96d6fd8499f9ebf65de52dc7fea0e40"
+    },
+    {
+      "job": "G-PIX-denoiser",
+      "group": "G",
+      "depends_on": [],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-latent-gates/G-PIX-denoiser/report.json",
+      "report_sha256": "d86c0f1d64aae4fe717eda2617604440149b2240b4abafd8d8bf123554d1d37a"
+    },
+    {
+      "job": "G-LAT-denoiser",
+      "group": "G",
+      "depends_on": [],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-latent-gates/G-LAT-denoiser/report.json",
+      "report_sha256": "b6bd72b55adc8c809e9974a73b51e4108a0e05c0d2255fc25992fa62f6fc4e17"
+    },
+    {
+      "job": "R-AE",
+      "group": "R",
+      "depends_on": [
+        "G-AE"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/recovery/R-AE/report.json",
+      "report_sha256": "3658066d2a454988c7295f4d25690af66d0d366b5958a35c2942282d5903ed80",
+      "diagnostic_updates": 40
+    },
+    {
+      "job": "AT-AE-101",
+      "group": "AT",
+      "depends_on": [
+        "G-AE",
+        "R-AE"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/train/AT-AE-101/report.json",
+      "report_sha256": "4692e200438a5bff01424460e22cc7c443794c82f9ac7513b8dd5c0b9336edda",
+      "training_updates": 3000
+    },
+    {
+      "job": "X-AE-101",
+      "group": "X",
+      "depends_on": [
+        "AT-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/evaluation/X-AE-101/report.json",
+      "report_sha256": "f13b591ddf48a4a556df4bace32201a0f027e8bdde5d8ed8c4cc45a839b8dfde",
+      "cache_rows": 216,
+      "terminal_passed": true
+    },
+    {
+      "job": "AR-AE-101",
+      "group": "AR",
+      "depends_on": [
+        "AT-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/evaluation/AR-AE-101/report.json",
+      "report_sha256": "01019d4bc109b8d8a2039b9dc4186735ded4d10a0542cb318c8ddf0d140f17b5",
+      "scored_reconstructions": 384,
+      "quality_by_split_and_view": {
+        "train": {
+          "mode": true
+        },
+        "dev": {
+          "mode": false
+        },
+        "combination_holdout": {
+          "mode": false
+        }
+      }
+    },
+    {
+      "job": "AT-AE-202",
+      "group": "AT",
+      "depends_on": [
+        "G-AE",
+        "R-AE"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/train/AT-AE-202/report.json",
+      "report_sha256": "1f0dfe592c9169ca372e6cdf539bccab5f0c3ff96cbd828c1b115b7f75cc8646",
+      "training_updates": 3000
+    },
+    {
+      "job": "X-AE-202",
+      "group": "X",
+      "depends_on": [
+        "AT-AE-202"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/evaluation/X-AE-202/report.json",
+      "report_sha256": "b2586a32de4ca94d7d785a3b3428ce1d09e0c115e8c832913eff72f0691766e5",
+      "cache_rows": 216,
+      "terminal_passed": true
+    },
+    {
+      "job": "AR-AE-202",
+      "group": "AR",
+      "depends_on": [
+        "AT-AE-202"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/evaluation/AR-AE-202/report.json",
+      "report_sha256": "a525a634ba6a62e055261336c192c8fdb2b092580e9bb9b5e285f90ae99d68d5",
+      "scored_reconstructions": 384,
+      "quality_by_split_and_view": {
+        "train": {
+          "mode": false
+        },
+        "dev": {
+          "mode": false
+        },
+        "combination_holdout": {
+          "mode": false
+        }
+      }
+    },
+    {
+      "job": "AT-AE-303",
+      "group": "AT",
+      "depends_on": [
+        "G-AE",
+        "R-AE"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "X-AE-303",
+      "group": "X",
+      "depends_on": [
+        "AT-AE-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "AR-AE-303",
+      "group": "AR",
+      "depends_on": [
+        "AT-AE-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "R-KL",
+      "group": "R",
+      "depends_on": [
+        "G-KL"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/recovery/R-KL/report.json",
+      "report_sha256": "f82455492a3f2c9e654981b0426d93cc2703b015ea76c060feada3eeb11f7d36",
+      "diagnostic_updates": 40
+    },
+    {
+      "job": "AT-KL-101",
+      "group": "AT",
+      "depends_on": [
+        "G-KL",
+        "R-KL"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/train/AT-KL-101/report.json",
+      "report_sha256": "ced5f61a6a3056af817b12d5f3f1208db48fda6487f4a56382ac591c79668cb9",
+      "training_updates": 3000
+    },
+    {
+      "job": "X-KL-101",
+      "group": "X",
+      "depends_on": [
+        "AT-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/evaluation/X-KL-101/report.json",
+      "report_sha256": "e63b3471a37af96da4d91c4f6c56eb4532facdbb6912952553110dddf5c57ba0",
+      "cache_rows": 216,
+      "terminal_passed": true
+    },
+    {
+      "job": "AR-KL-101",
+      "group": "AR",
+      "depends_on": [
+        "AT-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/evaluation/AR-KL-101/report.json",
+      "report_sha256": "ead984108934b68ee80788dd6ddd47418f3af7c535d15ea0c8c4b46bcb9d538a",
+      "scored_reconstructions": 1920,
+      "quality_by_split_and_view": {
+        "train": {
+          "mode": false,
+          "draw0": false,
+          "draw1": false,
+          "draw2": false,
+          "draw3": false
+        },
+        "dev": {
+          "mode": false,
+          "draw0": false,
+          "draw1": false,
+          "draw2": false,
+          "draw3": false
+        },
+        "combination_holdout": {
+          "mode": false,
+          "draw0": false,
+          "draw1": false,
+          "draw2": false,
+          "draw3": false
+        }
+      }
+    },
+    {
+      "job": "AT-KL-202",
+      "group": "AT",
+      "depends_on": [
+        "G-KL",
+        "R-KL"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/train/AT-KL-202/report.json",
+      "report_sha256": "3bd85acf755d6f070181a7e496d11ba517702c94b01bc52aeb68f93c09928736",
+      "training_updates": 3000
+    },
+    {
+      "job": "X-KL-202",
+      "group": "X",
+      "depends_on": [
+        "AT-KL-202"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/evaluation/X-KL-202/report.json",
+      "report_sha256": "2c5b77776af99e08b98d8e06a3a57540b826c1079ad9c752cf6167dd4f87a66c",
+      "cache_rows": 216,
+      "terminal_passed": true
+    },
+    {
+      "job": "AR-KL-202",
+      "group": "AR",
+      "depends_on": [
+        "AT-KL-202"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/evaluation/AR-KL-202/report.json",
+      "report_sha256": "43b21e4fa040febefe0784e9cdb5c2ddc1b51fb5647b7675a1e3ffeeee1d4499",
+      "scored_reconstructions": 1920,
+      "quality_by_split_and_view": {
+        "train": {
+          "mode": false,
+          "draw0": false,
+          "draw1": false,
+          "draw2": false,
+          "draw3": false
+        },
+        "dev": {
+          "mode": false,
+          "draw0": false,
+          "draw1": false,
+          "draw2": false,
+          "draw3": false
+        },
+        "combination_holdout": {
+          "mode": false,
+          "draw0": false,
+          "draw1": false,
+          "draw2": false,
+          "draw3": false
+        }
+      }
+    },
+    {
+      "job": "AT-KL-303",
+      "group": "AT",
+      "depends_on": [
+        "G-KL",
+        "R-KL"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "X-KL-303",
+      "group": "X",
+      "depends_on": [
+        "AT-KL-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "AR-KL-303",
+      "group": "AR",
+      "depends_on": [
+        "AT-KL-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "R-VQ",
+      "group": "R",
+      "depends_on": [
+        "G-VQ"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/recovery/R-VQ/report.json",
+      "report_sha256": "558aa5319bd3bda58862be6519edecc4bc3695ea5e4b9711c7f12bc437356427",
+      "diagnostic_updates": 40
+    },
+    {
+      "job": "AT-VQ-101",
+      "group": "AT",
+      "depends_on": [
+        "G-VQ",
+        "R-VQ"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/train/AT-VQ-101/report.json",
+      "report_sha256": "83312b3f733dbddec9602f2eebf0dbf7c39bdb83a4d90aa2ade14aea98fc598a",
+      "training_updates": 3000
+    },
+    {
+      "job": "X-VQ-101",
+      "group": "X",
+      "depends_on": [
+        "AT-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/evaluation/X-VQ-101/report.json",
+      "report_sha256": "d6c317b1322b38818c4540bcb403389f400dde3c75ff308162d956a7c8978ba2",
+      "cache_rows": 216,
+      "terminal_passed": true
+    },
+    {
+      "job": "AR-VQ-101",
+      "group": "AR",
+      "depends_on": [
+        "AT-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/evaluation/AR-VQ-101/report.json",
+      "report_sha256": "5ba562e8b25a5f9f21a1da659602025eb631ca813244cb050e7c72c20c32d6b4",
+      "scored_reconstructions": 384,
+      "quality_by_split_and_view": {
+        "train": {
+          "mode": true
+        },
+        "dev": {
+          "mode": false
+        },
+        "combination_holdout": {
+          "mode": false
+        }
+      }
+    },
+    {
+      "job": "AT-VQ-202",
+      "group": "AT",
+      "depends_on": [
+        "G-VQ",
+        "R-VQ"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/train/AT-VQ-202/report.json",
+      "report_sha256": "0adc61083e7a2573a08aedd0945d2b589229afed30c8110169e902496a9dbc0d",
+      "training_updates": 3000
+    },
+    {
+      "job": "X-VQ-202",
+      "group": "X",
+      "depends_on": [
+        "AT-VQ-202"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/evaluation/X-VQ-202/report.json",
+      "report_sha256": "4a77d1378e854ee07ed6bc3d6daa809f59cf8642c34b47beb5a9f5fede083baf",
+      "cache_rows": 216,
+      "terminal_passed": true
+    },
+    {
+      "job": "AR-VQ-202",
+      "group": "AR",
+      "depends_on": [
+        "AT-VQ-202"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-first-stage/evaluation/AR-VQ-202/report.json",
+      "report_sha256": "8f1b029c8c8486d5456038d2927403b26b00dacea427fcd1795dbe7be507f518",
+      "scored_reconstructions": 384,
+      "quality_by_split_and_view": {
+        "train": {
+          "mode": false
+        },
+        "dev": {
+          "mode": false
+        },
+        "combination_holdout": {
+          "mode": false
+        }
+      }
+    },
+    {
+      "job": "AT-VQ-303",
+      "group": "AT",
+      "depends_on": [
+        "G-VQ",
+        "R-VQ"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "X-VQ-303",
+      "group": "X",
+      "depends_on": [
+        "AT-VQ-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "AR-VQ-303",
+      "group": "AR",
+      "depends_on": [
+        "AT-VQ-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "R-PIX-diff",
+      "group": "R",
+      "depends_on": [
+        "G-PIX-denoiser"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/recovery/R-PIX-diff/report.json",
+      "report_sha256": "01ccc0d2440cb44375ab9adc981dfcd56d184ba5ebfc1d94228d57af4e74c2b5",
+      "diagnostic_updates": 40
+    },
+    {
+      "job": "DT-PIX-101",
+      "group": "DT",
+      "depends_on": [
+        "G-PIX-denoiser",
+        "R-PIX-diff"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/train/DT-PIX-101/report.json",
+      "report_sha256": "4fc8cc4f26514ebc49e7772f33a97e9bfad3fff52ade6531c1593cdf4a18f752",
+      "training_updates": 6000
+    },
+    {
+      "job": "DE-PIX-101",
+      "group": "DE",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/evaluation/DE-PIX-101/report.json",
+      "report_sha256": "da10d6e8fad9a9eba4d6d4fa404c519829578d23ec0f41f0a155da68c4f836d4",
+      "dev_ema_given_below_zero": true
+    },
+    {
+      "job": "S-PIX-101-n16-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-PIX-101-n16-s1-r11/report.json",
+      "report_sha256": "d6b7597f96d6e39424e0d0f233a1e1094cb2d34a85b4fe67f91e7442b9eccb71",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-PIX-101-n16-s1-r11.json"
+    },
+    {
+      "job": "S-PIX-101-n16-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-PIX-101-n16-s1-r22/report.json",
+      "report_sha256": "d43a7f7c0bcce50fdb68b6a361645e5dc8f02e587421ccef916ec68239920814",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-PIX-101-n16-s1-r22.json"
+    },
+    {
+      "job": "S-PIX-101-n16-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-PIX-101-n16-s3-r11/report.json",
+      "report_sha256": "eea56fb9319fb14a5b710e82ec9e77074feb26afeb74a31a9fb4c8d9399c0f87",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-PIX-101-n16-s3-r11.json"
+    },
+    {
+      "job": "S-PIX-101-n16-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-PIX-101-n16-s3-r22/report.json",
+      "report_sha256": "ee2936e6c313f90a8367aef36828bc411d88a9046deac64f339055ac91dc17ae",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-PIX-101-n16-s3-r22.json"
+    },
+    {
+      "job": "S-PIX-101-n64-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-PIX-101-n64-s1-r11/report.json",
+      "report_sha256": "9c183771a4c47ab1e57e09716bde1780cd495a33a096e2ffcfad66ad3317913e",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-PIX-101-n64-s1-r11.json"
+    },
+    {
+      "job": "S-PIX-101-n64-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-PIX-101-n64-s1-r22/report.json",
+      "report_sha256": "ee859b5a1df775d83bc60908263c327f63b4dcea3d4663ed89356af2be2ea71e",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-PIX-101-n64-s1-r22.json"
+    },
+    {
+      "job": "S-PIX-101-n64-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-PIX-101-n64-s3-r11/report.json",
+      "report_sha256": "9bcae9d2adc8292d28f1e2ce0e692e1eb34e5d06bd4c7dcf42fbfbb33074e8e4",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-PIX-101-n64-s3-r11.json"
+    },
+    {
+      "job": "S-PIX-101-n64-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-PIX-101-n64-s3-r22/report.json",
+      "report_sha256": "da9fb9d1c093302135499fd6abed6390a7e4b2422dcc1a9bbdc879441ec1d060",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-PIX-101-n64-s3-r22.json"
+    },
+    {
+      "job": "DT-PIX-202",
+      "group": "DT",
+      "depends_on": [
+        "G-PIX-denoiser",
+        "R-PIX-diff"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "DE-PIX-202",
+      "group": "DE",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-202-n16-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-202-n16-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-202-n16-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-202-n16-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-202-n64-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-202-n64-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-202-n64-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-202-n64-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "DT-PIX-303",
+      "group": "DT",
+      "depends_on": [
+        "G-PIX-denoiser",
+        "R-PIX-diff"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "DE-PIX-303",
+      "group": "DE",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-303-n16-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-303-n16-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-303-n16-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-303-n16-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-303-n64-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-303-n64-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-303-n64-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-PIX-303-n64-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-PIX-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "Z-PIX",
+      "group": "Z",
+      "depends_on": [
+        "DT-PIX-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/Z-PIX/report.json",
+      "report_sha256": "82249622989ed4de310d1a7594bcd737cc5fa36caf7a8716f423127d04dcf02e",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/Z-PIX.json"
+    },
+    {
+      "job": "R-AE-diff",
+      "group": "R",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "X-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/recovery/R-AE-diff/report.json",
+      "report_sha256": "5b758bba9be66487d1f7b8bec5d5d0e7e63904b13ec042348ec2b32c6eba9a14",
+      "diagnostic_updates": 40
+    },
+    {
+      "job": "DT-AE-101",
+      "group": "DT",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-AE-diff",
+        "X-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/train/DT-AE-101/report.json",
+      "report_sha256": "4ad971499fa98bc605d55d5679e33a69fc8c5d097ecd2904a9ffcea5ae0a9977",
+      "training_updates": 6000
+    },
+    {
+      "job": "DE-AE-101",
+      "group": "DE",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/evaluation/DE-AE-101/report.json",
+      "report_sha256": "7efc374abdc671988e76408033098021ba13682a148c082399935755da954b8a",
+      "dev_ema_given_below_zero": true
+    },
+    {
+      "job": "S-AE-101-n16-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-AE-101-n16-s1-r11/report.json",
+      "report_sha256": "8ccab48bd382b1ac6a81652d6f2df180c972b4b9575646f510f4416efedac6c5",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-AE-101-n16-s1-r11.json"
+    },
+    {
+      "job": "S-AE-101-n16-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-AE-101-n16-s1-r22/report.json",
+      "report_sha256": "3a64e1a6b4a119add46f1242192c9ea9e16139aedd90a11b3d6774d2946a6752",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-AE-101-n16-s1-r22.json"
+    },
+    {
+      "job": "S-AE-101-n16-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-AE-101-n16-s3-r11/report.json",
+      "report_sha256": "68b859cff1d5aa3dc3bff923d3f0b494f96997dace1499b91dc750e5fea21d7b",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-AE-101-n16-s3-r11.json"
+    },
+    {
+      "job": "S-AE-101-n16-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-AE-101-n16-s3-r22/report.json",
+      "report_sha256": "e3e7e7094895479dc322520e9706e6c52436912a5b11e7b92e05cfe2d17b87a2",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-AE-101-n16-s3-r22.json"
+    },
+    {
+      "job": "S-AE-101-n64-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-AE-101-n64-s1-r11/report.json",
+      "report_sha256": "f761a5fec5c7581e61645f4f3439d1d87271b49cd0badf21609921e643818036",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-AE-101-n64-s1-r11.json"
+    },
+    {
+      "job": "S-AE-101-n64-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-AE-101-n64-s1-r22/report.json",
+      "report_sha256": "4e8be0d5da4cfd90f04da0ea7a2e2866089d48a76106ab44430b6e8c08de8149",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-AE-101-n64-s1-r22.json"
+    },
+    {
+      "job": "S-AE-101-n64-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-AE-101-n64-s3-r11/report.json",
+      "report_sha256": "9d3c296b536bda47fb3e9bd7b74a36fafd9a4980491f028f94d5a5b01c4b390d",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-AE-101-n64-s3-r11.json"
+    },
+    {
+      "job": "S-AE-101-n64-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-AE-101-n64-s3-r22/report.json",
+      "report_sha256": "3a61c57eb4fce281e0cb16ab626456e7003daf1fcc05bf1d9c67919fc3aee2b0",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-AE-101-n64-s3-r22.json"
+    },
+    {
+      "job": "DT-AE-202",
+      "group": "DT",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-AE-diff",
+        "X-AE-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "DE-AE-202",
+      "group": "DE",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-202-n16-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-202-n16-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-202-n16-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-202-n16-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-202-n64-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-202-n64-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-202-n64-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-202-n64-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "DT-AE-303",
+      "group": "DT",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-AE-diff",
+        "X-AE-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "DE-AE-303",
+      "group": "DE",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-303-n16-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-303-n16-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-303-n16-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-303-n16-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-303-n64-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-303-n64-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-303-n64-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-AE-303-n64-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-AE-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "Z-AE",
+      "group": "Z",
+      "depends_on": [
+        "DT-AE-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/Z-AE/report.json",
+      "report_sha256": "5508adf73a4b50673f4007ac12fbc23c09af3347e2ec825457bb4a6f16874b6e",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/Z-AE.json"
+    },
+    {
+      "job": "R-KL-diff",
+      "group": "R",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "X-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/recovery/R-KL-diff/report.json",
+      "report_sha256": "68375ca020e89f8598cce13257d7d73451a867867142465a7708021aa70c1514",
+      "diagnostic_updates": 40
+    },
+    {
+      "job": "DT-KL-101",
+      "group": "DT",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-KL-diff",
+        "X-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/train/DT-KL-101/report.json",
+      "report_sha256": "064f1b09625a426ddbf5ed6f00cd11589b4862ed80a8152ca2c673a09bfa0d2e",
+      "training_updates": 6000
+    },
+    {
+      "job": "DE-KL-101",
+      "group": "DE",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/evaluation/DE-KL-101/report.json",
+      "report_sha256": "b6b0e820fdefb03ecd654c6b86ec37127be86c2e624e8522b3552041f13f7f5a",
+      "dev_ema_given_below_zero": true
+    },
+    {
+      "job": "S-KL-101-n16-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-KL-101-n16-s1-r11/report.json",
+      "report_sha256": "0e7fcf5da19728e98e2d13d6a91c53a9593269720a4dd6b89912aa075a074643",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-KL-101-n16-s1-r11.json"
+    },
+    {
+      "job": "S-KL-101-n16-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-KL-101-n16-s1-r22/report.json",
+      "report_sha256": "9932a9ab428807176920a032a390c84a04e81fc18150bfe8c6a22f2bb7a67cca",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-KL-101-n16-s1-r22.json"
+    },
+    {
+      "job": "S-KL-101-n16-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-KL-101-n16-s3-r11/report.json",
+      "report_sha256": "9a60d7d8daa0fd232e8c433a976ae2ccf8e4f23f0038c35329afb5ab06eb6920",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-KL-101-n16-s3-r11.json"
+    },
+    {
+      "job": "S-KL-101-n16-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-KL-101-n16-s3-r22/report.json",
+      "report_sha256": "e38afbedf7e664667a4c764d150dd091d3f778b79e5c2b7b0295fd13d135a4c8",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-KL-101-n16-s3-r22.json"
+    },
+    {
+      "job": "S-KL-101-n64-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-KL-101-n64-s1-r11/report.json",
+      "report_sha256": "1050d0b2cddc3b646c4eb4bf74b779bc7d074f0511c977e842397e0c0850d202",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-KL-101-n64-s1-r11.json"
+    },
+    {
+      "job": "S-KL-101-n64-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-KL-101-n64-s1-r22/report.json",
+      "report_sha256": "c2b972d2abeb76159da6eea15d601b2611333f22ee873ab5f7dbdc498e0da2d7",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-KL-101-n64-s1-r22.json"
+    },
+    {
+      "job": "S-KL-101-n64-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-KL-101-n64-s3-r11/report.json",
+      "report_sha256": "4335108a2c19642d62afecb0c0bf97b4d7896f7197dbeb5c6eb9aeb3a8d7f260",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-KL-101-n64-s3-r11.json"
+    },
+    {
+      "job": "S-KL-101-n64-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-KL-101-n64-s3-r22/report.json",
+      "report_sha256": "1fe6e4f39468c02fc5d595035d16af1ad01cf78552b44758eafd097a251ff06d",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-KL-101-n64-s3-r22.json"
+    },
+    {
+      "job": "DT-KL-202",
+      "group": "DT",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-KL-diff",
+        "X-KL-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "DE-KL-202",
+      "group": "DE",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-202-n16-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-202-n16-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-202-n16-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-202-n16-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-202-n64-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-202-n64-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-202-n64-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-202-n64-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "DT-KL-303",
+      "group": "DT",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-KL-diff",
+        "X-KL-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "DE-KL-303",
+      "group": "DE",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-303-n16-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-303-n16-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-303-n16-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-303-n16-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-303-n64-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-303-n64-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-303-n64-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-KL-303-n64-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-KL-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "Z-KL",
+      "group": "Z",
+      "depends_on": [
+        "DT-KL-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/Z-KL/report.json",
+      "report_sha256": "53ffc8c9025d9b662d6a18d8c41f9e914b38259673278e78baf424cadf02d479",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/Z-KL.json"
+    },
+    {
+      "job": "R-VQ-diff",
+      "group": "R",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "X-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/recovery/R-VQ-diff/report.json",
+      "report_sha256": "ca491fcdde749b712d53466f4500ed7df05d4273f0936839179c82eb9a1b0ee6",
+      "diagnostic_updates": 40
+    },
+    {
+      "job": "DT-VQ-101",
+      "group": "DT",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-VQ-diff",
+        "X-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/train/DT-VQ-101/report.json",
+      "report_sha256": "d36da67f98d866ea010cf0386cd62ff52c4f986cdefd9f16430b0bef40be9b34",
+      "training_updates": 6000
+    },
+    {
+      "job": "DE-VQ-101",
+      "group": "DE",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/evaluation/DE-VQ-101/report.json",
+      "report_sha256": "f900d496b2fbeadbcd7a227cfa0c5d5a645760b8283cab1044d37016b0492b61",
+      "dev_ema_given_below_zero": true
+    },
+    {
+      "job": "S-VQ-101-n16-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-VQ-101-n16-s1-r11/report.json",
+      "report_sha256": "114866822c88bac2539ac68bab478185c7b2133609f6ae634b7f069fd42916a6",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-VQ-101-n16-s1-r11.json"
+    },
+    {
+      "job": "S-VQ-101-n16-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-VQ-101-n16-s1-r22/report.json",
+      "report_sha256": "02ace3d67f1b6faef55416edf2931bf710bfc39192f5833b52dddb9119c6cd7d",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-VQ-101-n16-s1-r22.json"
+    },
+    {
+      "job": "S-VQ-101-n16-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-VQ-101-n16-s3-r11/report.json",
+      "report_sha256": "28c480b97b554530be86299bd08cdaec08584549740da8dce6cf69d34c830355",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-VQ-101-n16-s3-r11.json"
+    },
+    {
+      "job": "S-VQ-101-n16-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-VQ-101-n16-s3-r22/report.json",
+      "report_sha256": "de73f9c099d96c3d34eaa8f6b443eee3af647e5b3af47d023479913bd9f413a8",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-VQ-101-n16-s3-r22.json"
+    },
+    {
+      "job": "S-VQ-101-n64-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-VQ-101-n64-s1-r11/report.json",
+      "report_sha256": "12a519715d849bac212733d640ec471a98d50f164d1baba758e6ca71069c8049",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-VQ-101-n64-s1-r11.json"
+    },
+    {
+      "job": "S-VQ-101-n64-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-VQ-101-n64-s1-r22/report.json",
+      "report_sha256": "451d678835a84185ea4af26b93bbed8fe90561ffbf7ff6b0505feb126a5ebec3",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-VQ-101-n64-s1-r22.json"
+    },
+    {
+      "job": "S-VQ-101-n64-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-VQ-101-n64-s3-r11/report.json",
+      "report_sha256": "b07f37b471d742db134da60f1854c577e9e669d9c6a5e24e42aa29e6cdfec902",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-VQ-101-n64-s3-r11.json"
+    },
+    {
+      "job": "S-VQ-101-n64-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/S-VQ-101-n64-s3-r22/report.json",
+      "report_sha256": "4b4725d02a06f5255e5ec4b651ab631e51884a7c3a593ee4527dd2cb2911b462",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/S-VQ-101-n64-s3-r22.json"
+    },
+    {
+      "job": "DT-VQ-202",
+      "group": "DT",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-VQ-diff",
+        "X-VQ-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "DE-VQ-202",
+      "group": "DE",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-202-n16-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-202-n16-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-202-n16-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-202-n16-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-202-n64-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-202-n64-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-202-n64-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-202-n64-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-202"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "DT-VQ-303",
+      "group": "DT",
+      "depends_on": [
+        "G-LAT-denoiser",
+        "R-VQ-diff",
+        "X-VQ-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "DE-VQ-303",
+      "group": "DE",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-303-n16-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-303-n16-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-303-n16-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-303-n16-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-303-n64-s1-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-303-n64-s1-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-303-n64-s3-r11",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "S-VQ-303-n64-s3-r22",
+      "group": "S",
+      "depends_on": [
+        "DT-VQ-303"
+      ],
+      "status": "no_report"
+    },
+    {
+      "job": "Z-VQ",
+      "group": "Z",
+      "depends_on": [
+        "DT-VQ-101"
+      ],
+      "status": "recorded_complete",
+      "report": "research/first-edition-review/part16-conditional-diffusion/samples/Z-VQ/report.json",
+      "report_sha256": "74fb2ac20950784b0b9185d86178f8a31ede44673c03924e3158d3c55da8e1fe",
+      "scored_slots": 3072,
+      "passed_conditions": 0,
+      "check": "research/first-edition-review/part16-conditional-diffusion/sample-checks/Z-VQ.json"
+    }
+  ],
+  "scope": "Report inventory for registered Lab109 B jobs. Output quality and diagnostic gates have their own fields."
+}

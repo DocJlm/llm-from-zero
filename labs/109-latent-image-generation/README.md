@@ -1,5 +1,11 @@
 # Lab109：潜表示与条件图像生成
 
+对照两次独立训练时，先看同一张原图。训练种子 101、202 的普通 AE 在同一批 216 张训练图上分别有 216 张、0 张通过模板判定。种子 202 的普通 AE 全图平均均方误差为 0.000294，画纯背景的误差为 0.021628。表中 `rmse` 衡量输出到最近模板的距离，`source_image_mse` 衡量输出相对原图的均方误差。选择 `route`、`split` 和 `source_id` 可定位同一幅图的两份结果，KL 使用后验均值。[1,152 对逐图评分](../../docs/public/labs/first-reconstruction/seed-101-202.csv) · [种子 202 的重建与缓存复核](../../research/first-edition-review/part16-first-stage/independent-202.json)
+
+[B 计划的逐项进度](../../research/first-edition-review/part16-lab109-job-inventory.json)列出原始报告的路径、摘要和质量判定。种子 202 沿用种子 101 对应的[训练源码原件](../../research/first-edition-review/part16-first-stage/training-source/b_first_train.py)和恢复记录。下载包中的现行入口可用新生成的构建和恢复记录从头训练。
+
+训练种子 101 的 32 个训练后采样作业已经齐全。四条路线各有 16/64 步、引导 1/3、采样种子 11/22 的八种设置。合计 98,304 张；另有 4 个初始网络对照、12,288 张，单独计数。VQ 在引导 1、采样种子 22 时，16 步有 4 张被模板接受，64 步有 5 张；同槽配对后两次均接受 2 张，仅 16 步接受 2 张，仅 64 步接受 3 张。第 2210 槽的同一最近模板误差从 0.01726 降至 0.00892。[16 对逐条件计数](../../research/first-edition-review/part16-conditional-diffusion/sample-steps.json) · [步数配对实验包](../../docs/public/labs/conditional-ddim/ddim-step-pairs.zip) · [第 2210 槽计算原件](../../research/first-edition-review/part16-conditional-diffusion/step-example.npz)
+
 2026-12-09。训练种子 101 的四条路线完成 20 个训练后 DDIM 采样作业和 4 个初始网络对照。每个作业按 24 种条件各生成 128 张，保存了全部 73,728 张浮点输出及逐槽原始评分。16 步实验比较引导强度 1/3 和采样种子 11/22，64 步实验固定强度 1、采样种子 11 比较有无去噪训练。按单一设置报告质量：VQ 在种子 11、16 步、强度 1 的 3,072 张中有 3 张进入接受半径，3 张的条件都不符。换种子 22，此设置有 4 张被接受，其中 1 张符合请求。其余采样设置及训练种子使用各自的计划和记录。[采样程序](b_conditional_sample.py) · [配对评分与全部分母](../../research/first-edition-review/part16-conditional-diffusion/sample-summary.json) · [读者实验包](../../docs/public/labs/conditional-ddim/conditional-ddim.zip)
 
 2026-12-09。像素、普通 AE、KL、VQ 各用种子 101 完成 6,000 步条件去噪训练，共 24,000 次参数更新、576,000 次样本呈现。对训练、开发、组合留出分别取八个固定时间，逐图比较零预测与四种模型预测。开发集有条件 EMA 的八点均值依次为 0.04351、0.21657、0.52626、0.29104，对应的零预测为 1.00238、0.99705、1.00131、0.99420。另核 KL 开发集照抄含噪输入的误差，从第 1 个时间的 1.95160 降至第 256 个时间的 0.00000174。种子 202、303 和生成分布评价仍待执行。[训练与评估原件](../../research/first-edition-review/part16-conditional-diffusion) · [八点诊断程序](b_denoising_measure.py) · [读者复算包](../../docs/public/labs/denoising-diagnostics/denoising-diagnostics.zip)
@@ -36,7 +42,7 @@ python -X utf8 labs/109-latent-image-generation/b_materials.py --out labs/109-la
 
 [B_SPEC_V1.md](B_SPEC_V1.md)固定像素扩散、普通AE潜扩散、KL潜扩散和VQ潜扩散，给出网络、损失、缓存/尺度、条件丢弃、初始化与随机流、训练预算、采样、评价、恢复和资源记录。输入规格中“B未冻结”是其写成时状态，原文件保持；现在以这份B规格和[机器设计](b-design-v1.json)为准。
 
-[163个作业](b-plan-v1.json)包含9个第一阶段训练、12个扩散训练及构建/缓存/重建/去噪/采样/恢复作业，全部not_started。计划主训练99000更新，另有280个恢复诊断更新；计划生成307200槽，不是已经产生这些模型图片。
+[163 个作业的执行前登记](b-plan-v1.json)包含 9 个第一阶段训练、12 个扩散训练及构建、缓存、重建、去噪、采样和恢复作业。登记时每项状态均为 `not_started`，总预算为 99,000 次主训练更新、280 次恢复诊断更新和 307,200 个生成槽。实际执行进度可从[第一阶段记录](../../research/first-edition-review/part16-first-stage)和[条件去噪与采样记录](../../research/first-edition-review/part16-conditional-diffusion)逐个作业查阅。
 
 [首次设计检查](results/b-design-first-v1/report.json)18项通过，核依赖无环、参数形状算表、预算/分母、调度和有限算术。[逐变量形状](b-layout-v1.json)中的五模型参数为449095、449355、449351、267523、268100；这些是算术，未构造完整模型。原像素输入的终点KL约0.00194337，潜路线仍须取得实际训练缓存后分别过门槛。
 
