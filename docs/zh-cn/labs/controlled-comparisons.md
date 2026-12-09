@@ -97,6 +97,30 @@ python -X utf8 labs/118-controlled-comparisons/compare_v1.py --input labs/118-co
 
 真实研究若出现超时、未执行或解析失败，需要独立保存原因和预先声明的分析口径。这个练习程序的拒绝规则只是防止不完整教材输入伪装成完整四格，不是所有缺失数据的通用处理方法。
 
+### 一整组没留下来，还能把交互量限制到什么范围？ {#missing-reader}
+
+下载[缺格复算补充包](/labs/missing-condition/missing-condition.zip)，单独解压到新目录。进入能看到 `labs` 的那一层。已有仓库的读者也可直接在仓库根目录运行。使用 Python 3.12 或更新版本的标准库即可。原包用于检查真实缺格会不会被拒绝，补充包另建假想的完整副本，保留输入文件原样。
+
+打开[课堂上的八个按钮](/zh-cn/course/17-independent-research/designing-controlled-comparisons#missing-condition)，选 11，对比“六题甲”和“六题乙”。再在终端用下面这条命令复算。
+
+~~~powershell
+python -B -X utf8 labs/118-controlled-comparisons/missing_cell.py --hide 11 --example 11001111 --example 11111100
+~~~
+
+按 Q1 到 Q8 的顺序把页面上的一串数字抄在 `--example` 后面，保留开头的零。可以重复这个选项比较多种填法。程序每次都把遮住的整列换掉，其余三列固定。
+
+1. 在 `examples` 里找到对应数字串。读 `question` 和 `parent` 各自的 `mean` 与 `interaction`，前者是这组的均值，后者要用到四组。两份答卷按题等权都得到零交互，按材料等权分别为 −1/6 和 0。
+2. 再看最外层的 `question` 与 `parent`。这里把八位答案的 256 种可能全部列入计数。每种算法的 `counts` 中各项之和都应为 256。键是交互量，值是得到该交互量的填法数。
+3. 把遮住的组换成 01，试试两个极端。
+
+~~~powershell
+python -B -X utf8 labs/118-controlled-comparisons/missing_cell.py --hide 01 --example 00000000 --example 11111111
+~~~
+
+这次 01 的均值前面是减号。按题等权，从全失败改为全成功时，交互量从 3/4 降到 −1/4。按材料等权则从 2/3 降到 −1/3。两个值都恰好减少 1。可对照 `maximum` 和 `minimum`，再打开包内 `labs/118-controlled-comparisons/MISSING_CELL.md` 检查推导。
+
+把这些假想结果写进独立的练习记录。真实研究仍须留下哪一组缺失、缺失原因和原来的分析约定。即便某种填法对应的柱子最高，也不能替它补一条实测记录。
+
 ## 6 把真实研究设计补到能够执行
 
 打开study-design-v1.json，在取得真实模型结果之前，补齐这些决定：
