@@ -1,0 +1,42 @@
+{
+  "runtime": "v22.23.2",
+  "run1": "[INFO] [T] release",
+  "run2": "[T] [INFO] release",
+  "shared": true,
+  "constructed": false,
+  "listeners": [
+    "first",
+    "intentional stop"
+  ],
+  "validation": [
+    {
+      "input": "x",
+      "units": 1,
+      "pass": false
+    },
+    {
+      "input": "文档",
+      "units": 2,
+      "pass": true
+    },
+    {
+      "input": "😀",
+      "units": 2,
+      "pass": true
+    },
+    {
+      "input": "  ",
+      "units": 2,
+      "pass": true
+    },
+    {
+      "input": {
+        "length": 2
+      },
+      "units": 2,
+      "pass": true
+    }
+  ],
+  "probe": "const envelope = tag => next => text => next('[' + tag + '] ' + text)\nconst sink = text => text\nconst at = envelope('T')\nconst level = envelope('INFO')\nconst run1 = at(level(sink))('release')\nconst run2 = level(at(sink))('release')\nclass Shared {\n  static get() { return this.shared ??= new Shared() }\n}\nconst listeners = []\ntry {\n  const callbacks = [()=>{listeners.push('first');throw Error('intentional stop')},()=>listeners.push('second')]\n  callbacks.forEach(f=>f())\n} catch(error) {\n  listeners.push(error.message)\n}\nconst examples = ['x', '文档', '😀', '  ', {length:2}]\nconst validation = examples.map(input => ({input, units:input.length, pass:input.length>=2 && input.length<=50}))\nconsole.log(JSON.stringify({runtime:process.version,run1,run2,shared:Shared.get()===Shared.get(),\n  constructed:Shared.get()===new Shared(),listeners,validation}))",
+  "scope": "Original Node examples for wrapper order, object construction, synchronous iteration and input length. No remote calls, application audit, or upstream demo execution."
+}

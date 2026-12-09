@@ -143,4 +143,4 @@ def run(cli, dest):
 
 
 if __name__ == "__main__":
-    run(sys.a
+    run(sys.argv[1], Path(sys.argv[2]))

@@ -1,0 +1,71 @@
+{
+  "runtime": "v22.23.2",
+  "totals": {
+    "empty": {
+      "iteration": 0,
+      "reduce": 0
+    },
+    "dense": {
+      "iteration": 22,
+      "reduce": 22
+    },
+    "sparse": {
+      "iteration": "TypeError",
+      "reduce": 22
+    },
+    "set": {
+      "iteration": 22,
+      "reduce": "TypeError"
+    }
+  },
+  "accounts": [
+    {
+      "id": "old",
+      "a": true
+    },
+    {
+      "id": "new",
+      "isActive": true
+    },
+    {
+      "id": "conflicting",
+      "a": true,
+      "isActive": false
+    }
+  ],
+  "old": [
+    "old",
+    "conflicting"
+  ],
+  "renamed": [
+    "new"
+  ],
+  "precedence": [
+    {
+      "left": true,
+      "retired": true,
+      "nested": 0,
+      "earlyReturn": 0
+    },
+    {
+      "left": true,
+      "retired": false,
+      "nested": 0,
+      "earlyReturn": 0
+    },
+    {
+      "left": false,
+      "retired": true,
+      "nested": 7,
+      "earlyReturn": 7
+    },
+    {
+      "left": false,
+      "retired": false,
+      "nested": 11,
+      "earlyReturn": 11
+    }
+  ],
+  "probe": "function bill(method, items) {\n  try {\n    if (method === 'iteration') {\n      let total = 0\n      for (const x of items) total += x.price * x.qty\n      return total\n    }\n    return items.reduce((sum, x) => sum + x.price * x.qty, 0)\n  } catch (e) { return e.name }\n}\nconst a = {price:5,qty:3}, b = {price:7,qty:1}\nconst data = {empty:[],dense:[a,b],sparse:[a,,b],set:new Set([a,b])}\nconst totals = Object.fromEntries(Object.entries(data).map(([label,items])=>[label,\n  {iteration:bill('iteration',items),reduce:bill('reduce',items)}]))\nconst accounts = [{id:'old',a:true},{id:'new',isActive:true},{id:'conflicting',a:true,isActive:false}]\nconst active = field => accounts.filter(x=>x[field]).map(x=>x.id)\nfunction earlyReturn(left,retired) {\n  if (left) return 0\n  if (retired) return 7\n  return 11\n}\nconst precedence = [true,false].flatMap(left=>[true,false].map(retired=>({\n  left,retired,nested:left?0:(retired?7:11),earlyReturn:earlyReturn(left,retired)})))\nconsole.log(JSON.stringify({runtime:process.version,totals,accounts,old:active('a'),renamed:active('isActive'),precedence}))",
+  "scope": "Independently isolated arithmetic, key selection and branch precedence. No upstream components or model evaluations."
+}
