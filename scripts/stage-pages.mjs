@@ -1,5 +1,7 @@
 // Local packaging only. Never uploads assets, creates a tag or changes repository visibility.
 import { createHash } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import { setTimeout as delay } from 'node:timers/promises'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, copyFileSync, statSync,
   writeFileSync, constants } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
@@ -61,6 +63,21 @@ function* tree(folder, prefix = '') {
   }
 }
 
+// VitePress 2.0.0-alpha.16 ends the input stream without waiting for
+// sitemap.xml's file stream to finish. Yield before doing any synchronous IO.
+export async function waitForSitemap(file, attempts = 600) {
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const text = await readFile(file, 'utf8')
+      if (text.trimEnd().endsWith('</urlset>')) return
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error
+    }
+    await delay(50)
+  }
+  throw new Error('sitemap.xml missing or incomplete')
+}
+
 async function stage(tag) {
   const manifest = JSON.parse(readFileSync(join(root, 'scripts/pages-downloads.json'), 'utf8'))
   const { moves, excluded } = planDownloads(tag, manifest)
@@ -88,6 +105,7 @@ async function stage(tag) {
       }
     }
   })
+  await waitForSitemap(join(outDir, 'sitemap.xml'))
   for (const name of tree(source)) {
     if (excluded.has(name)) continue
     const to = join(outDir, name)

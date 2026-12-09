@@ -2,10 +2,28 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import MarkdownIt from 'markdown-it'
-import { planDownloads, verifyFile, redirectDownloads } from '../scripts/stage-pages.mjs'
+import { planDownloads, verifyFile, redirectDownloads, waitForSitemap } from '../scripts/stage-pages.mjs'
+import { mkdtemp, writeFile, unlink, rmdir } from 'node:fs/promises'
+import { join } from 'node:path'
+import { tmpdir } from 'node:os'
 
 const files = JSON.parse(readFileSync(new URL('../scripts/pages-downloads.json', import.meta.url)))
 const tag = 'reader-v1'
+
+test('a partial sitemap must finish before counting even when the build already returned', async () => {
+  const folder = await mkdtemp(join(tmpdir(), 'pages-sitemap-'))
+  const file = join(folder, 'sitemap.xml')
+  try {
+    await writeFile(file, '<urlset>')
+    await assert.rejects(waitForSitemap(file, 1), /incomplete/)
+    const ready = waitForSitemap(file, 50)
+    await writeFile(file, '<urlset><url></url></urlset>\n')
+    await ready
+  } finally {
+    await unlink(file)
+    await rmdir(folder)
+  }
+})
 
 test('the release plan rewrites only matching Markdown links', () => {
   const md = new MarkdownIt()
