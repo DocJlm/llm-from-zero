@@ -1,4 +1,24 @@
 import MiniSearch from 'minisearch'
+import { openPostings } from './search-postings.mjs'
+
+function readIndex(json, options) {
+  const data = JSON.parse(json)
+  if (!Object.hasOwn(data, 'bookPostings')) return MiniSearch.loadJS(data, options)
+  const unpack = openPostings(data)
+  const search = options.searchOptions
+  // The production dialog uses the book's pure tokenizer, default lowercase
+  // processing, and no fuzziness. Other query modes need the complete index.
+  if (!options.tokenize || options.processTerm || search?.tokenize ||
+      search?.processTerm || search?.fuzzy !== false) return MiniSearch.loadJS(unpack(), options)
+  return {
+    search(query, overrides) {
+      const terms = typeof query === 'string' && overrides === undefined
+        ? options.tokenize(query).map(t => t.toLowerCase()).filter(Boolean)
+        : undefined
+      return MiniSearch.loadJS(unpack(terms), options).search(query, overrides)
+    }
+  }
+}
 
 // VitePress 2.0.0-alpha.16 recreates its search dialog and options on each
 // opening. Options here are plain records, arrays and the tokenizer function.
@@ -24,7 +44,7 @@ export function makeLoader(clock = globalThis) {
     if (!cached || clock.performance.now() >= cached.until ||
         cached.json !== json || !sameOptions(cached.options, options)) {
       clear()
-      cached = { json, options, index: MiniSearch.loadJSON(json, options) }
+      cached = { json, options, index: readIndex(json, options) }
     }
     clock.clearTimeout(timer)
     cached.until = clock.performance.now() + 30000
