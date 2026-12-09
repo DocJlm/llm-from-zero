@@ -43,7 +43,20 @@ const loader = makeLoader(globalThis,p=>files.get(p.fileName))
 const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
-const extra=['只换平票规则','谁的满分会消失','compare_ties']
+const review = process.argv[2] ?? 'split-ties'
+assert.ok(['split-ties','part12-profiling'].includes(review))
+const expected = new Map([
+  ['只换平票规则',anchor],
+  ['谁的满分会消失',anchor],
+  ['compare_ties',anchor.replace('#tie-rule','#run-grid')]
+])
+if (review==='part12-profiling') {
+  const section = '/llm-from-zero/zh-cn/course/12-training-systems/training-profiling#'
+  expected.set('每秒更新更少',section+'updates-and-targets')
+  expected.set('不装训练框架',section+'不装训练框架也能复算')
+  expected.set('沿补采记录',section+'profile-recovery')
+}
+const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
 try {
   for(const q of [...checks,...extra]){
@@ -51,7 +64,7 @@ try {
     assert.deepEqual(results,ref.search(q),q)
     hash.update(JSON.stringify([q,results])+'\n')
     if(extra.includes(q)){
-      const id=q==='compare_ties'?anchor.replace('#tie-rule','#run-grid'):anchor
+      const id=expected.get(q)
       const rank=results.findIndex(r=>r.id===id)+1
       assert.ok(rank>=1&&rank<=16,q+' '+JSON.stringify(results.slice(0,3).map(s=>s.id)))
       hits.push({q,id,rank})
@@ -60,6 +73,6 @@ try {
 } finally {loader.clear()}
 const result={asset,checker:sha(readFileSync(new URL(import.meta.url))),parts:parts.length,terms:full.index.length,
   source:header.sourceSHA256,priorChecks:checks.length,hits,result_sha256:hash.digest('hex'),
-  scope:'入口清单与分组取自普通构建。核每组 HTTP 字节、摘要及还原后的全索引。旧查询仅复用输入，在同一构建内对照全量和按需结果，新增三条核目标排名。'}
-writeFileSync(new URL('split-ties-index.json',import.meta.url),JSON.stringify(result,null,2)+'\n')
+  scope:'入口清单与分组取自普通构建。核每组 HTTP 字节、摘要及还原后的全索引。旧查询仅复用输入，在同一构建内对照全量和按需结果，另按 hits 记录所选章节的目标排名。'}
+writeFileSync(new URL(review+'-index.json',import.meta.url),JSON.stringify(result,null,2)+'\n')
 console.log(result.parts,result.terms,result.priorChecks,result.hits)
