@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+> 2026-12-10，Goal 保持 active，原仓库继续私有同步。17 编现有 180 篇主线、88 篇模型专题、131 篇带读、102 个实验页面和 1 篇资源指南，共 502 篇内容，另有 7 个导航页。新增 [Lab10 文档划分与第三编实验包](first-edition-review/math-reader-reread.md)，六个 CPU 实验在解压目录共通过 108 项检查，修正第 313 节四段示例的非法输入处理与深色选中样式。第 209 节补上有无引号的参数对照。
+>
+> [常规构建和 Pages 本地预演](first-edition-review/pages-rehearsal.md)同取 55fb64235，569 项测试通过。核对 12,039 处站内链接、2,008 条来源记录、20,007 个公式标记和 9,123 个搜索定位点。148 个当前 ZIP 在两套目录中均验摘要。预演站点 767,500,753 字节，含 119 个包。另有 29 个包准备为同仓库附件，20 个低版号包只留原目录、普通构建和备份。本地占位标签不得部署，未上传 Release、未公开。首次搜索和大分块、弱网与真机、分发许可、最新来源、跨编技术审校与最终线上检查仍在待办中。
+>
+> 固定文本队列还有 1,053 个路径未匹配精确记录。本轮逐篇对照[全栈开发余下六份](first-edition-review/../reading/easy-vibe-fullstack-b-20261210.jsonl)和[命令行两份](first-edition-review/../reading/easy-vibe-shell-a-20261210.jsonl)加[其余七份](first-edition-review/../reading/easy-vibe-shell-b-20261210.jsonl)，保留为译本映射。下一组接 easy-vibe 附录 2-development-tools/debugging-art.md 的九种译本，简中原文在 easy-vibe-root-06.jsonl 第 1 行已有记录，之后接 git-version-control.md。继续逐篇核读相关 Datawhale 教程及配套练习，整体验收后才公开仓库和站点。
+
 > 2026-12-10，Goal 保持 active，原仓库继续私有同步。首版尚未公开。当前 17 编、180 篇主线、88 篇模型专题、131 篇带读、101 个实验页面和 1 篇资源指南，共 501 篇内容，另有 7 个导航页。[H3 与 Music3 两篇带读](first-edition-review/minimax-readers-reread.md)已接入对应专题和实验。帧数规则与文件头核算各有检查范围，未据此推断模型效果。
 >
 > [新版搜索回归](first-edition-review/local-search-reuse-20261209-reread.md)对应 6e1115699。561 项测试与生产构建通过，仍有大分块警告。短时间重开搜索的四次本地观测中位数由 1,950 降至 249 毫秒，首次打开仍约 4 秒。已复查 508 个目录页面、19,999 个公式标记、2,004 条来源和收藏续读。147 份正文链接的 ZIP 已按本地下载字节及包内相对引用复核，另有[20 份低版号文件](first-edition-review/../reader-archive-audit-v1/alternate-versions-20261210.json)仅对照路径与字节，保留历史证据，发布时另核分发范围。
