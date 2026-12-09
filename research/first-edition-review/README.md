@@ -563,3 +563,17 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 [13 个对照](part17-lab124-audit.json)使用[新增脚本](../../labs/124-research-reporting/compare_claims.py)。C06 和 C12 只有一个共同的数值探针，前者另有三项。只改中文数字、扩大结论、改用另一个分区自洽的一对字段和值，都可以得到 matched。C10 仅把数值期望改成 null 不会改好错误句子。新脚本首次本地试跑误用 Python 集合对象的相等比较，布尔值 true 和整数 1 的差异没有落盘。已改为比较序列化值，并对输出逐项回读。两轮间只有 boolean_as_integer 变了，旧检查器能正确给出 mismatch。再次指定已有目录，53 份输出摘要未变。
 
 原程序会拒绝重复键、NaN、Infinity、数值探针中的 1e9999、缺少 probes 字段或源文件改坏。另在题目顶层无关字段加入 1e9999 时退出 0。它没有对整个输入做有限值检查。保留原包和失败边界，后续另设严格入口及网页说明。
+
+### 1710 · 数值检查与中文改写的读者复核（2026-12-09）
+
+[课程](../../docs/zh-cn/course/17-independent-research/writing-research-reports.md)已改正 C06 与 C12 的范围。[手册](../../docs/zh-cn/labs/research-reporting.md)和[配套说明](../../labs/124-research-reporting/CLAIM_EDITS.md)给出逐份执行和复核改动的方法。原入口和主包仍保留。[新入口](../../labs/124-research-reporting/check_claims.py)先检查整个题目文件，再把同一份字节交给固定旧程序。新增检查不是任意 JSON 或自然语言有效性证明。[27 项补充包](part17-lab124-bundle.json)单独解压可运行。新旧入口对全部 13 种对照的报告相同，11 组异常输入均被新入口拒绝，已有输出受保护。详见[测试记录](part17-lab124-preflight.json)与[来源复核](part17-lab124-reread.md)。
+
+[浏览器记录](part17-lab124-reader.json)基于站点提交 b7e0b6ee5。360 与 1280 浅色、320 深色分别核对原 13 题及讲评展开、九种分区与指标、13 份副本的 39 次预测反馈、复位与两份下载。另从 360 下载的补充包重做对照和拒绝测试。九张截图摘要已核验，目检三个宽度各一张。第十七编本轮走到 1710，保留后续来源、许可、完整教学与发布复核。
+
+### 全站复核位置（2026-12-09）
+
+[测试](part17-lab124-test.json)541 项通过，[本地生产构建](part17-lab124-build.json)通过，仍有大分块警告。扫描 505 页、19,973 处公式标记。498 篇正文与 7 个导航页都进入本地搜索。146 个 ZIP 的 677 条相对文件引用未发现缺项。以上三份全站报告会随构建更新。
+
+[静态链接复核](production-links-20261209.json)覆盖 180 篇主线、88 篇模型专题、128 篇带读、101 篇实验页、1 篇资源和 7 个导航页。核对 812 条先修、2,231 条相关入口及 282 个源码入口与目录相符，源码对应本地路径存在。正文区域 11,939 次站内中文页面链接中 9,236 次带片段，未发现缺页或缺锚点。282 条先修显示标题与目标完整标题有文字差异，含简写，不能直接认作错链。没有逐条打开外部 URL，也未验证所有交互与教学结论。
+
+页面共列 1,949 条来源记录，另有三页来源数组为空，见[单参数课程](../../docs/zh-cn/course/01-understanding-models/model-parameters-training.md)、[单参数实验](../../docs/zh-cn/labs/one-parameter.md)和[学习路线](../../docs/zh-cn/course/01-understanding-models/choose-learning-route.md)。下一批查明原创内容与外部技术依据各自范围，继续模型家族、原文带读的版本与相互引用、站点功能和待核阅读。
