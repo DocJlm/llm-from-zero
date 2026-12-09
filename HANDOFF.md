@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-09，1616 与 Lab112。family-v2 两架构三种子都已在 CPU 完成 2,000 次更新，共 12,000 次。60 个检查点及两条新进程恢复轨迹已核。验证 9,600 段全无有效定位，六次选点均按平手规则选第 200 步。测试、速度外推与三类消融另有 5,760 段。共 15,360 段 NPY 与逐帧指标已归档，122,880 个待预测帧均未通过预设定位，位置误差无定义。已查输出层投影约束，未改网络或评分规则。[课程及读者包](labs/112-video-generation/README.md) · [复做范围](research/first-edition-review/part16-lab112-protocol.md) · [完整总表](research/first-edition-review/part16-lab112-summary.json)
+>
+> 生产源码 fcccd7db4 构建和 507 项测试通过。两种视口核对 RGB、播放、轨迹重复和下载后重放。大分块、真实移动设备和公网性能仍待后续，未运行 C 的 96 条请求或 GPU。另核两份译文，固定清单余 1,134 个文本路径。接续 1617 与 Lab113，先核数据和评价合同澄清、控制样本亮度交替、G 任务域及已执行范围，再完成后续课程、专题、原文带读和逐篇阅读。继续私有备份，整书未通过公开验收。[浏览器记录](research/first-edition-review/part16-lab112-reader.json) · [逐编记录](research/first-edition-review/README.md)
+
 > 2026-12-09，1615 与 Lab111。规范 CPU 环境和整批输入两项检查通过，B 完成 6 项解析参照和 60 项求解评价，全部 307,200 个输出位置已独立复算。单高斯另有闭式真值，八峰只核了粗细网格收敛。D 记录 2/1,390，B 记录 66/1,249，未启动 87 项正式网络训练、C 作者模型复现或多卡计量。固定规格和原计划未改。[实验](labs/111-flow-matching/README.md) · [复核说明](research/first-edition-review/part16-lab111-reproduction.md) · [执行清单](research/first-edition-review/part16-lab111-oracle-audit.json)
 >
 > 生产源码 65d57cfb1 构建和 507 项测试通过，桌面与手机模拟宽度共核 240 个状态，实际下载后离线复算 120 组。全站 134 个包的 644 处相对引用无缺失。大分块、真实移动设备和公网性能仍待后续处理。新增两条译文映射，固定清单剩 1,136 个文本路径。接续第十六编 1616 与 Lab112，先查 family-v2 划分、已有小模型训练与采样证据以及读者入口，再继续其他课程、模型专题、原文带读和逐篇阅读。若扩充 Lab111，需独立核 M64、M128 与图像骨干及各自训练前置条件。私有备份不等于首版验收。[审校总录](research/first-edition-review/README.md) · [浏览器复核](research/first-edition-review/part16-lab111-points-reader.json)

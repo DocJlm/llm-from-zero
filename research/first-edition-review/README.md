@@ -388,3 +388,19 @@ python -B -S -X utf8 labs/110-diffusion-transformer/d_read_windows.py --model AE
 全站检查 505 个目录页的 19,891 处公式渲染结构。本地搜索覆盖 498 篇正文和 7 个导航页。228 页引用 134 个站内 ZIP，核过包内文档相对引用 644 处，无缺失。已关闭本轮预览。[公式](../proof-pages-v1/production-math.json) · [搜索](../proof-pages-v1/production-search.json) · [下载](../reader-archive-audit-v1/production-downloads.json)
 
 本轮逐篇核读基础设施即代码的英文和繁体中文译文，保留环境差异、配置漂移和清理时机的观察。两条记录均映射到已读简体原文。未运行上游脚本或访问云资源。固定清单中重复映射 832 条，余 1,136 个文本路径待核。[译文读记](../reading/easy-vibe-infrastructure-state-20261209.jsonl) · [清单](../reading-audit-20261108/text-queue.json)
+
+## 第十六编 1616，完整小模型实验与失败诊断
+
+2026-12-09。两种网络、三个训练种子全部跑满 2,000 次更新。独立重建 60 个检查点的随机状态和全部样本顺序。两个架构的种子 11 从第 200 步换进程恢复到第 400 步，逐步记录及最终状态与连续训练一致，14 组故障被拒绝。[执行与复做说明](part16-lab112-protocol.md) · [训练复核](part16-lab112-training.json) · [B 总表](part16-lab112-summary.json)
+
+按预定验证规则，9,600 段生成结果的 76,800 个预测帧均没有可用位置，六次选择均由平手规则确定为第 200 步。[选择原件](part16-lab112/selection-v1/selection.json)在留出推理之前锁定。联合条件在常规测试 960 次与速度外推 480 次均未成功。只给首帧、只给运动、轮换运动的 4,320 次额外请求亦无成功。所有 15,360 个 NPY 都能读回，首帧相同。逐帧独立核对 122,880 个预测帧，没有把未检出写成位置零误差，也不据此推断两种网络等效。未执行 C 的 96 条请求或 GPU 作业。
+
+输出层补充实验在看到部分验证失败后登记，额外使用第一条验证条件和固定初始噪声。所有 60 个输出矩阵秩均为 32。每个 48 维图块中有 16 个方向的速度不随隐藏特征变化。核对裁剪前投影，实际终点与初始噪声加偏置的投影最大坐标差约 1.15×10⁻⁶。这个约束不直接决定检出率，尚未对照重训新的输出层。[推导与预先检查范围](part16-lab112-head-protocol.md) · [测量代码](part16-lab112-head.py) · [检查点读数](part16-lab112/head-v1)
+
+[两版像素核对](part16-lab112-splits.json)覆盖 4,680 帧。原版按首帧组划分，训练和常规测试有 173 种重复画面，新版为 0。测试与外推按设计共用 10 个首帧组。按颜色与纵坐标留出只能解决这个人工数据集中的特定泄漏问题。轮换条件实查常规测试 40 条全部改方向、其中 20 条改速度，外推 20 条只改方向。
+
+源码 fcccd7db4 的[生产构建](part16-lab112-build.json)和 [507 项测试](part16-lab112-test.json)通过，仍有超过 500 kB 的分块提示。Playwright 在 360 与 1280 像素各检查 81 组轨迹帧组合、72 组预测输入的全部 9 帧，逐一核对颜色计数与画布读回的 RGB。合计 432 份画布序列摘要和 2,304 个逐帧候选面积均吻合。验证播放、前后帧按钮、键盘、复位、课程和手册跳转。两个视口均实际下载，独立环境核对 182 个成员、重做七组 A 计算、重建两版像素、重算全部 144 段读者包预测的检测结果，另从检查点重放常规和外推各一对，逐字节相同。故意改动副本一字节后被拒绝。[浏览器与下载证据](part16-lab112-reader.json) · [复核脚本](part16-lab112-reader.py) · [手机轨迹](../../output/playwright/part16-video-motion/split-360.png) · [手机预测](../../output/playwright/part16-video-motion/motion-360.png) · [桌面轨迹](../../output/playwright/part16-video-motion/split-1280.png) · [桌面预测](../../output/playwright/part16-video-motion/motion-1280.png)
+
+全站核对 505 页中 19,909 处公式渲染结构，搜索覆盖 498 篇正文和 7 个导航页。229 页链接到 135 个站内 ZIP，645 处包内文档相对引用无缺失。本轮预览已关。未做实机或公网站点验收。[公式](../proof-pages-v1/production-math.json) · [搜索](../proof-pages-v1/production-search.json) · [下载](../reader-archive-audit-v1/production-downloads.json)
+
+另读端口与本地服务的英文和繁体中文译文，映射到同一篇已读简体原文。用本地 URL 解析和三行虚构连接记录检查根相对路径、不同端口与筛选歧义，没有运行上游排障命令。文本清单余 1,134 个路径待核。[读记](../reading/easy-vibe-localhost-resolution-20261209.jsonl) · [检查记录](../reading/easy-vibe-localhost-probe-20261209.json)
