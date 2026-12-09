@@ -640,3 +640,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## Python 导入、服务响应与移动阅读
 
 2026-12-10。[第 202、1310、1311 节及 Lab80、81 的复核说明](./part13-network-reread.md)包含四种安装与导入排错结果、27 份历史响应和 26 个截断对照，以及网页命令复制和窄屏位置恢复的前后对比。普通构建 `5f21f5457` 通过 581 项测试。包管理、端口与布局共补 18 份译本映射，固定文本仍有 1,008 个路径缺少精确匹配。
+
+## 长文换宽与排版变化后续读
+
+2026-12-10。[续读试验和复跑步骤](./reading-position.md)记录同一浏览器从最近阅读打开五篇文章的 15 次对照、七个示例加载时的偏移和字号调整。普通构建 `a49ae0fd9` 通过 586 项测试，[成品核验](./reading-position-render.json)还将 9,130 个搜索目标逐一对照页面元素。补记[布局七份译文](../reading/easy-vibe-layout-b-20261210.jsonl)和[渲染两份译文](../reading/easy-vibe-rendering-a-20261210.jsonl)，固定文本队列仍有 999 条缺少精确记录。
