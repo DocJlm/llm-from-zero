@@ -1,5 +1,32 @@
 # Lab109：潜表示与条件图像生成
 
+## 同一批图，独立训练三次会差多少？
+
+把普通 AE 用三个种子各训练 3,000 次更新，分别重建相同的 216 张训练图，模板接受数为 216、0、216。先看图上的竖线。每条曲线在这里的高度就是相应种子的接受数，因为这一批的最近距离都没有并列。种子 101 和 303 的最大误差分别为 0.00881 和 0.00860，都在接受半径内。种子 202 最接近模板的一张也有 0.01183，超过了 0.00967 的门槛。
+
+![三次普通 AE 训练在相同 216 张训练图上的最近模板误差累计计数](results/b-training-repeats-v1/ae-training-errors.png)
+
+下表每格斜杠左边的三个数依次对应训练种子 101、202、303，右边是各自的分母。KL 后验抽样每张原图解码四次，先逐张评分再汇总。
+
+| 模型与解码方式 | 训练集 | 开发集 | 组合留出集 |
+| --- | --- | --- | --- |
+| 普通 AE | 216、0、216 / 216 | 42、0、53 / 72 | 11、0、12 / 96 |
+| KL 后验均值 | 0、0、23 / 216 | 0、0、1 / 72 | 0、0、0 / 96 |
+| KL 后验抽样 | 280、41、74 / 864 | 34、2、3 / 288 | 41、0、1 / 384 |
+| VQ | 195、150、137 / 216 | 1、1、0 / 72 | 0、0、1 / 96 |
+
+若问训练之间的波动，先给每个种子算一个通过率。普通 AE 在训练集上的三次平均通过率为 66.67%，样本标准差为 57.74 个百分点。这里把三个通过率分别减去均值，平方后相加，除以 2，再开平方。KL 同一组权重的四次抽样共用一次训练，计算训练之间的样本标准差时仍有三个值。
+
+[逐项结果](results/b-training-repeats-v1/summary.json)保留各划分、各次训练的全部计数、通过率和整图、前景、背景、细线误差。可在仓库根目录用 Python 3.11 或更新版本从 8,064 份重建评分复算。
+
+```powershell
+python -B -X utf8 research/first-edition-review/part16-first-statistics.py --out my-reconstruction-stats.json
+```
+
+进入去噪训练前，还要核对每份缓存属于哪组权重。九份缓存的 216 行原图顺序完全相同。只把缓存数组换成同路线另一种子的数组，18 种错配在载入时全部被拒绝。这个对照在临时目录完成。[载入记录](../../research/first-edition-review/part16-conditional-diffusion/cache-control.json) · [复核代码](../../research/first-edition-review/part16-denoiser-cache-control.py)
+
+## 逐图对照与分批运行记录
+
 对照两次独立训练时，先看同一张原图。训练种子 101、202 的普通 AE 在同一批 216 张训练图上分别有 216 张、0 张通过模板判定。种子 202 的普通 AE 全图平均均方误差为 0.000294，画纯背景的误差为 0.021628。表中 `rmse` 衡量输出到最近模板的距离，`source_image_mse` 衡量输出相对原图的均方误差。选择 `route`、`split` 和 `source_id` 可定位同一幅图的两份结果，KL 使用后验均值。[1,152 对逐图评分](../../docs/public/labs/first-reconstruction/seed-101-202.csv) · [种子 202 的重建与缓存复核](../../research/first-edition-review/part16-first-stage/independent-202.json)
 
 [B 计划的逐项进度](../../research/first-edition-review/part16-lab109-job-inventory.json)列出原始报告的路径、摘要和质量判定。种子 202 沿用种子 101 对应的[训练源码原件](../../research/first-edition-review/part16-first-stage/training-source/b_first_train.py)和恢复记录。下载包中的现行入口可用新生成的构建和恢复记录从头训练。
