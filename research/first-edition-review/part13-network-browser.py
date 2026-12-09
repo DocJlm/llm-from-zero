@@ -48,7 +48,8 @@ if __name__=="__main__":
     book=runpy.run_path(str(HERE/"part02-workflow.py"))
     listings={s.strip() for name in ("python-install-environments","../13-inference-deployment/model-service")
               for s in book["fences"](name)}
-    stem="part13-network"
+    assert sys.argv[2:] in ([],["--dock"])
+    stem="part13-dock" if sys.argv[2:] else "part13-network"
     report=dict(commit=read(HERE/(stem+"-build.json"))["commit"],script=digest(SCRIPT),
                 scope="本地生产构建，桌面 Chromium 三组视口。截获写入剪贴板的文本，与正文代码块比对，忽略两端空白。未测试系统剪贴板权限或手机真机。",
                 runs=[check(w,t) for w,t in [(320,"dark"),(360,"light"),(1280,"light")]])
