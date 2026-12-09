@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { packSearch } from './search-postings.mjs'
+import { searchStatus } from './search-status.mjs'
 
 // The generated files stay on disk. VitePress only needs chunk names, module IDs
 // and imports from the client build while it renders the pages.
@@ -24,6 +25,9 @@ export const bookBuildMemory = {
     if (id === '\0book-search-ssr') return 'export default {}'
   },
   transform(source, id) {
+    if (id.replaceAll('\\', '/').endsWith('/vitepress/dist/client/theme-default/components/VPLocalSearchBox.vue')) {
+      return { code: searchStatus(source), map: null }
+    }
     // VitePress 2.0.0-alpha.16 emits a JSON string literal for the root locale.
     // Keep the default lazy import, locale map and the SSR path untouched.
     if (id !== '/@localSearchIndexroot') return
