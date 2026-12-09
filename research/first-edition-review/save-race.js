@@ -17,10 +17,10 @@ async page=>{
   need(await page.evaluate(()=>document.documentElement.classList.contains('dark'))===(theme==='dark'),'theme')
   const cells=await table.locator('tbody tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(c=>c.textContent.trim())))
   need(JSON.stringify(cells)===JSON.stringify([
-    ['甲第一次保存','save-a','先查原回执','写入修订 2'],
-    ['甲原样重试','save-a','先查原回执','取回第一次的回执，仍是修订 2'],
-    ['甲想顺手改字，沿用了旧编号','save-a','补记修订号','operation_conflict'],
-    ['乙独立保存','save-b','补记修订号','revision_conflict']
+    ['甲首次保存 save-a先查原回执','写入修订 2'],
+    ['甲原样重试 save-a先查原回执','取回原回执，仍是修订 2'],
+    ['甲改了注释 save-a补记修订号','操作冲突，旧编号对应另一份请求'],
+    ['乙独立保存 save-b补记修订号','修订冲突，乙读到的版本已过时']
   ]),'cells '+JSON.stringify(cells))
   for(const anchor of ['two-editors','save-replay']){
     await main.locator('a[href="#'+anchor+'"]:not(.header-anchor)').first().click()
@@ -54,17 +54,14 @@ async page=>{
     },size)
     need(metric.doc===width&&metric.font===size+'px'&&metric.boxes.every(m=>m.visible>0&&
       m.visible+m.offset>=m.total-1&&(m.total<=m.visible||['auto','scroll'].includes(m.overflow))),'layout '+JSON.stringify(metric))
+    need(metric.boxes[0].visible===metric.boxes[0].total,'table overflow '+JSON.stringify(metric))
     layouts.push(metric)
   }
   await page.evaluate(()=>document.documentElement.style.removeProperty('--ev-doc-font-size'))
   await table.evaluate(t=>t.scrollIntoView({block:'center',behavior:'instant'}))
-  for(const edge of ['start','end']){
-    const file=edge+'-'+width+'.png'
-    await table.evaluate((t,k)=>t.scrollLeft=k==='start'?0:t.scrollWidth,edge)
-    await table.screenshot({path:out+'/'+file,animations:'disabled'})
-    shots.push(file)
-    if(width>=1000&&await table.evaluate(t=>t.scrollWidth===t.clientWidth))break
-  }
+  const file='pair-'+width+'.png'
+  await table.screenshot({path:out+'/'+file,animations:'disabled'})
+  shots.push(file)
   const links=main.locator('a[href$="/assistant-workbook.zip"]')
   need(await links.count()===2,'archive links')
   const [download]=await Promise.all([page.waitForEvent('download'),links.last().click()])

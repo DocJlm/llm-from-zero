@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 保持 active，原私有仓库持续备份。第 1514 节[两个窗口的四次保存](research/first-edition-review/save-race.md)已用读者 ZIP 中的 Lab96 v8 发行件复跑，含正文原序及变体、[业务方法](research/first-edition-review/save-race-data.json)和[本地 HTTP](research/first-edition-review/save-race-http.json)各三组竞争。两线程都先读到修订 1，保存后每组只新增修订 2，另核回执、撤权和重开。没有多账户、网页并发、断网或崩溃注入，未调模型。此前 1503–1514 独立审阅不覆盖本次新增练习。
+>
+> [普通构建](research/first-edition-review/save-race-render.json)输入 `92b982d32`，618 项测试通过。320 和 360 宽的视口下，初版 401 px 的表格改为 272 和 312 px，三种模拟视口的七档字号均无需横滑表格。核 509 个目录页、12,089 处中文正文区内链、2,018 条来源记录、20,030 个静态公式、9,146 个搜索目标、446 条查询及 148 个 ZIP。未重跑 428 页浏览器巡检。仍有大分块提示。预览已关闭，未测真机或公网，未部署、未公开。分包预演 `3819ec292` 待发布前更新。
+>
+> [认证与并发共十六版](research/first-edition-review/../reading/easy-vibe-auth-concurrency-20261210.md)及[后端繁体三版](research/first-edition-review/../reading/easy-vibe-backend-tw-20261210.jsonl)已按实际范围登记为重复版本。固定清单 4,206 条中 864 条缺精确记录。接下来读 `appendix/4-server-and-backend/backend-languages.md` 英、德、西、法、日、韩、阿、越八版（繁体已映射），简中记录见 `research/reading/easy-vibe-root-49.jsonl` 第 1 行。再接 `backend-layered-architecture.md` 八版，简中见 `research/reading/easy-vibe-root-41.jsonl` 第 1 行。继续相关教程、Notebook 与练习、跨编审校、来源时效与许可、发布构建及线上验收。
+
 > 2026-12-10，Goal 保持 active，仍在原私有仓库。第 1306 节新增[五对量化码的有符号累加练习](research/first-edition-review/integer-accumulator.md)。同一组乘积的 120 种顺序中，8 位逐步饱和有 20 种得到 50，其余得到 66。三种模拟视口共检查 72 种状态、360 行结果。三次下载复跑 Lab77，报告仅生成时间与 Python 版本不同。未测真机、量化内核或 GPU。
 >
 > [普通构建](research/first-edition-review/integer-accumulator-render.json)输入 `acb0637ed`，618 项测试通过。核对 509 个目录页、12,085 处中文正文区内链、2,018 条来源记录、20,030 个静态公式、9,144 个搜索目标、444 条查询和 148 个 ZIP。保留大分块提示。未重跑上批 428 页浏览器巡检。预览已关闭，未部署、未公开。发布前需更新分包预演 `3819ec292`。
