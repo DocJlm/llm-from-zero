@@ -1,6 +1,28 @@
 # Lab111：路径、速度与生成误差
 
-配套1615《从噪声走向数据，速度该怎样学习》。八节正文、六份完整解答和六类交互已完成作者全章复读与正式网页验收；A读者入口和B/C/D完整设计保持，真实模型与设备作业仍未运行。A旧41项有限核对（11+14+15+1）与一次FP64似然失败保持；B有27项、C有20项、D有21项有限检查。新读者入口另有13项检查通过，旧报告没有重跑；模型训练、完整生成与真实设备计量尚未执行。
+配套[第 1615 节](../../docs/zh-cn/course/16-multimodal/flow-matching.md)。A 保留早期 41 项有限核对、一次 FP64 似然失败及 13 项读者入口检查。原 B、C、D 设计分别有 27、20 和 21 项有限检查。后续用 CPU 完成 B 的 6 个解析场参照与 60 个采样评价作业，D 完成规范 CPU 环境与整批输入检查。没有执行学习模型训练、作者权重生成或多卡计量。
+
+## 同样 16 次调用，先看 63 号点
+
+[下载原始终点](../../docs/public/labs/flow-points/flow-points.zip)后在包含 `labs` 与 `research` 的目录运行以下命令。只用 Python 3.10 或更新版本的标准库。[对照图](../../docs/zh-cn/course/16-multimodal/flow-matching.md#flow-point-errors)显示前 256 个编号和偏差最大的点，计算覆盖整个集合。
+
+```powershell
+python -B -S -X utf8 labs/111-flow-matching/b_read_points.py --slot 63
+python -B -S -X utf8 labs/111-flow-matching/b_read_points.py --slot 63 --method rk4_3_8
+python -B -S -X utf8 labs/111-flow-matching/b_read_points.py --split dev --route G/linear/full --method euler --nfe 1
+```
+
+前两条使用八峰分布、线性全程和 4,096 个测试起点。每次询问的是给定公式的速度，右侧参照对同一速度场用 256 步 RK4 的 3/8 规则。
+
+| 方法 | 步数 | 速度计算次数/点 | 平均距离 | 最大距离 | 切片 W₂² |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Euler | 16 | 16 | 0.071107 | 2.500637 | 0.007848 |
+| 中点法 | 8 | 16 | 0.007258 | 0.854900 | 0.006941 |
+| RK4 | 4 | 16 | 0.008867 | 0.768298 | 0.006811 |
+
+前两项距离比较同一个起点，第三项用另一批独立参考样本。中点法和 RK4 的最大偏差都出现在 63 号点，不能据这个点推断整批的平均表现。输入 `--nfe 64` 检查预算变化。切到 `--route M8/linear/bridge` 后，起点和目标都换到内部时刻。开发集有 1,024 个起点，和测试集分开计算。
+
+[终点读取器](b_read_points.py) · [积分程序](b_integrate.py) · [分布指标](b_metrics.py) · [运行记录](../../research/first-edition-review/part16-lab111/oracle-v1) · [独立复算](../../research/first-edition-review/part16-lab111-oracle-audit.json)
 
 网页交互新增10项数值检查与30项实际控件/记录检查，手机与深色图已查看；旧实验报告不重跑。具体范围、保留的剪贴板换行比对失败与修订链见[交互及作者审校记录](../../research/reading/multimodal-flow-interactions-v1.md)。[正式课程页](../../docs/zh-cn/course/16-multimodal/flow-matching.md)已接入并通过整页本地验收，见[正式验收记录](../../research/reading/multimodal-flow-formal-v1.md)。
 
@@ -81,7 +103,7 @@ python -X utf8 labs/111-flow-matching/a_likelihood_fp32.py
 
 29个配置分成全程生成F、内部区间运输P、教师重配对R、一步蒸馏D及三种图像路径。87个训练作业计划318450次成功更新；其余作业分别保存诊断、教师配对、同一模型数值参照、解析参照、采样和汇总。1249是设计作业数，不是完成数。P从p_.02走到p_.98，不能与纯噪声到数据的F混排名；独立配对的解析场也不能替批内指派或学习教师作真值。
 
-实际证据是[材料报告](results/materials-first-v1/report.json)、[16项设计检查](results/b-design-check-v1.json)与[1项时间边界检查](results/b-time-boundary-v1.json)。新检查未实例化网络、执行优化器或全量采样计划。第一版图片/报告和原数值细则保持；修订图避免色阶不一致和一个点落在旧坐标范围外的问题。所有训练与质量结果仍为null，实际前向/梯度/恢复门槛尚待，D定义见下文，阅读现有报告不必重跑脚本。
+早期[材料报告](results/materials-first-v1/report.json)、[16 项设计检查](results/b-design-check-v1.json)和[时间边界检查](results/b-time-boundary-v1.json)保持原样。[后续执行入口](b_run_oracle.py)按 D 依赖表只选解析场。每个参照使用全部 5,120 个起点，各做 128 和 256 步 RK4，单高斯另存闭式解。对应的十种求解设置分别保存输出、有限掩码、误差和独立样本。无偏 MMD² 可以出现负值，保留原值。学习网络的前向、梯度、恢复和模型质量仍待各自的验证。
 
 ## C：作者权重、实际输入与评测分开锁定
 
@@ -97,7 +119,7 @@ python -X utf8 labs/111-flow-matching/a_likelihood_fp32.py
 
 全局64点指派在分rank前完成；加权损失按全局样本数归约；自适应RF求解器保留一份完整误差控制；SD3恢复保留原s_in的dtype。CPU实例单独核环境和模型，不要求先取得GPU成功标志。87个B训练和2个C恢复作业明确复用；D新增109完整训练的398450更新仅是计划，与B去重后的716900也不是已完成量。
 
-实际证据是[4项机制例子](results/d-mechanisms-v1/report.json)和[17项设计校验](results/d-design-check-v1.json)。前者有真实CPU仿射autograd和无参数ODE替身checkpoint，后者是完整联合图与有限算术/状态检查；无DDP、optimizer更新、真实模型或GPU计量。22544384/23068672B只是两种SD3保存策略的每图数组载荷，不是实际显存。全部1390个D逻辑作业保持not_started/null。
+早期[4 项机制例子](results/d-mechanisms-v1/report.json)与 [17 项设计校验](results/d-design-check-v1.json)独立保留。此后[环境与输入检查](d_cpu_contract.py)复核整批 CPU、42 个材料数组、全局指派、教师池编号、时间边界及分母反例。只核教师池的索引约定，没有生成学习教师的端点。[环境结果](../../research/first-edition-review/part16-lab111/cpu-v1/environment/result.json) · [输入结果](../../research/first-edition-review/part16-lab111/cpu-v1/inputs/result.json)
 
 A操作指南、1615八节、六份解答和六类交互已完成作者复读、正式构建及整页本地验收；内容完成不表示全部模型实验已经执行。来源与作者复读范围见[D研究记录](../../research/reading/multimodal-flow-d-resources-v1.md)。阅读既有报告不必重跑已完成检查。
 
@@ -106,9 +128,9 @@ A操作指南、1615八节、六份解答和六类交互已完成作者复读、
 | 路线 | 要回答的问题 | 当前范围 |
 | --- | --- | --- |
 | A | 时间/路径/条件平均/数值求解怎样分别改变结果 | 41完成项与1份FP64失败保留；新标准库操作指南与只读入口完成，13项新入口检查通过 |
-| B | 同一原创分布上怎样比较路径、配对、模型误差与求解误差 | 两种连续总体与512张旧原创图输入；29配置/1249作业完整设计冻结，全部not_started/null，运行门槛未通过 |
+| B | 同一原创分布上怎样比较路径、配对、模型误差与求解误差 | 1,249 项中完成 66 项解析场作业。87 项正式训练未启动 |
 | C | 原论文、后续Guide、RF与SD3实现各实际规定了什么 | 六个RF发布权重与SD3 Medium的175作业完整设计冻结；20项有限核对通过；真实权重、生成、评分、人工审查均未运行 |
-| D | CPU、单卡、多卡怎样保持训练目标与计量一致 | 228训练配置/1390逻辑作业，联合2814节点定义闭合；21项有限检查通过，真实设备/模型门槛均未执行 |
+| D | CPU、单卡、多卡怎样保持训练目标与计量一致 | 1,390 项中完成 2 项规范 CPU 检查，仍未做分布式训练与 GPU 计量 |
 
 不默认执行完整训练、下载权重或真实图像数据，也不产生云GPU费用。完整设计已区分有限检查与未运行模型；没有用未训练模型编造质量曲线。
 
