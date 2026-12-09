@@ -57,7 +57,7 @@ python -B -X utf8 labs/124-research-reporting/reporting_v1.py --out labs/runs/my
 
 `--out`指定尚不存在的新目录。程序先核9份源记录，再比较题目中的声明数值，输出`report.json`、当次程序和题目副本。原版13题应得到10个`matched`、2个`mismatch`、1个`not_checked`，所有语义状态都是`not_evaluated`。
 
-退出0表示这次检查完成，不是所有结论正确。原题C07用了错误分区的差值，C10把null写成0，出现两个数值不符是预期结果。文件损坏、重复JSON键、非有限数值或已有输出目录会拒绝执行；不要删旧输出来隐藏一次失败。
+退出 0 表示检查运行完了。原题 C07 用了错误分区的差值，C10 把 `null` 写成 0，两个数值不符都在预期内。原程序会拒绝来源摘要不符、重复 JSON 键和已有的输出目录。对数字也要看检查范围。若溢出的浮点数只在未使用的附加字段里，旧入口可能仍会成功退出。下面的补充程序覆盖这种情况。
 
 ## 3 从11.11个百分点走回18道题
 
@@ -77,9 +77,25 @@ python -B -X utf8 labs/124-research-reporting/reporting_v1.py --out labs/runs/my
 python -B -X utf8 labs/124-research-reporting/reporting_v1.py --cases my-claims.json --out labs/runs/my-edited-report
 ```
 
-程序仍会匹配原数值，因为它没有解析新增的中文推论。原C12就是这样一个练习：材料范围扩大了，材料覆盖换成了回答质量，执行状态却没有新增证据。打开`AUTHOR-REVIEW-V1.md`对照作者解释；它不是程序自动产生的语义分数，也没有外部独立审阅身份。
+程序仍会匹配原数值，因为它没有解析新增的中文推论。这个副本保留 C06 的四项检查。原 C12 也把材料覆盖推广成回答质量，但它只保留了百分点差这一项。请用 `AUTHOR-REVIEW-V1.md` 查作者的讲评。
 
-再把C10的条件保留率预期从0改为null。它修正的是基线正确分母为0时的记录方式，没有让模型答对新的题。把缺测模型结果改成0，会制造不存在的质量测量。
+### 4.1 同时核对文字和程序收到的值 {#edits-reader}
+
+下载[改句子练习包](/labs/claim-edits/claim-edits.zip)和[校验值](/labs/claim-edits/SHA256SUMS.txt)。单独解压到新目录，进入能看见 `labs` 的那一层。包里已经带上原题、九份来源和原检查器。用 Python 3.10 或以上版本的标准库运行。
+
+~~~powershell
+python -B -X utf8 labs/124-research-reporting/compare_claims.py --out my-edits
+~~~
+
+打开 `my-edits/comparison.json`。每种改法都会重查原 13 题，汇总只列出这次关注的一句。先找 `wrong_text_number` 和 `wrong_probe`，再到[课上的预测练习](/zh-cn/course/17-independent-research/writing-research-reports#claim-edits)对照数字是写在中文里，还是写在 `expected` 里。
+
+对 C10，先看 `fix_probe_only`。把保持率的期望从 0 改成 `null`，程序已经能对上记录，句子却仍说保持率是 0。再看 `fix_both`，文字也说明了分母是零，保持率没有定义。下面这条命令检查后一个副本，报告仍保留另外 12 句的结果。
+
+~~~powershell
+python -B -X utf8 labs/124-research-reporting/check_claims.py --cases my-edits/fix_both/input.json --out my-check
+~~~
+
+新增入口会先检查整个题目文件的数字、题号和检查项结构，再把同一份输入交给原有的数值检查程序。比如把 `1e9999` 放在附加字段里，读成普通浮点数时会溢出，新入口会停止。数值通过后仍要自己查句子写的是哪批题、哪种结果、能推广到哪里。
 
 ## 5 写出自己的完整报告
 
