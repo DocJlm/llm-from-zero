@@ -7,6 +7,7 @@ part: 训练过程与实验方法
 order: 137
 originalTitle: "GLM-5: from Vibe Coding to Agentic Engineering"
 originalUrl: https://arxiv.org/abs/2602.15763v2
+sourceChecked: 2026-10-22
 code: labs/131-glm5-async-credit/README.md
 prerequisites:
   - id: course-ppo-clipping

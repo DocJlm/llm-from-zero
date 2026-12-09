@@ -7,6 +7,7 @@ part: 小模型与合成数据
 order: 131
 originalTitle: "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?"
 originalUrl: https://arxiv.org/abs/2305.07759v2
+sourceChecked: 2026-10-21
 code: labs/125-tinystories-audit/README.md
 prerequisites:
   - id: course-small-language-model-project

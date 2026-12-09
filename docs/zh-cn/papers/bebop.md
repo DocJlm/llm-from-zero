@@ -7,6 +7,7 @@ part: "训练过程与实验方法"
 order: 138
 originalTitle: "Breaking Entropy Bounds: Accelerating RL Training via MTP with Rejection Sampling"
 originalUrl: "https://arxiv.org/abs/2606.12370v1"
+sourceChecked: 2026-10-22
 code: "labs/132-bebop-rejection/README.md"
 prerequisites:
   - id: course-inference-speculative-decoding

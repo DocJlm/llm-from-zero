@@ -7,6 +7,7 @@ part: 训练过程与实验方法
 order: 136
 originalTitle: "GLM-4.5V and GLM-4.1V-Thinking: Towards Versatile Multimodal Reasoning with Scalable Reinforcement Learning"
 originalUrl: https://arxiv.org/abs/2507.01006v6
+sourceChecked: 2026-10-22
 code: labs/130-glmv-curriculum-sampling/README.md
 prerequisites:
   - id: course-group-relative-policy-optimization

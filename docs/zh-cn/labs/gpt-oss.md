@@ -19,6 +19,12 @@ related:
   - paper-gpt-oss
   - resource-memory-ledger
 sources:
+  - title: AIME25 题目重复与答案抽取
+    url: https://github.com/openai/gpt-oss/blob/7b583341fe16729127f6d5b94a7b09ccae97e1a1/gpt_oss/evals/aime_eval.py
+    version: 7b583341，2026-12-09 只对原创答句运行 extract_boxed_text，未加载原题。
+  - title: 报告的分数聚合
+    url: https://github.com/openai/gpt-oss/blob/7b583341fe16729127f6d5b94a7b09ccae97e1a1/gpt_oss/evals/report.py
+    version: 7b583341，2026-12-09 选读第 27 至 79 行，单独运行两个统计函数。
   - title: gpt-oss原始模型卡
     url: https://arxiv.org/pdf/2508.10925v1
     version: v1，结构与量化见PDF第5页
@@ -37,6 +43,8 @@ sources:
 本实验有三个可复查的输出：原创小数组的编码与误差、sink的真实数值计算、从固定模型结构推导的参数和缓存账。它们不是模型的答题成绩，也不包含大模型训练。
 
 ## 运行与保存
+
+[下载 GPT 两组实验和复核记录](/labs/gpt-protocols/gpt-protocols.zip)。解压后先进入能看到 `labs` 的目录。在这个目录打开终端，下面的相对路径才指向正确位置。只做本页实验无需安装额外依赖。
 
 代码位于`labs/26-gpt-oss/`。使用Python 3.12，无需安装PyTorch、NumPy或模型库。`model-facts.json`保存两款模型的结构事实、来源提交、URL和原始配置SHA256；这些事实已转成实验自己的字段，并非可以直接交给模型库加载的配置。
 
@@ -58,10 +66,10 @@ python -X utf8 labs/26-gpt-oss/gpt_oss_evidence.py --output labs/runs/gpt-oss-fi
 本实验默认单序列、缓存容量131072位置、KV每元素2字节。可改参数观察缩放：
 
 ```text
-python -X utf8 labs/26-gpt-oss/gpt_oss_evidence.py --tokens 4096 --batch 2 --kv-bytes 2
+python -X utf8 labs/26-gpt-oss/gpt_oss_evidence.py --tokens 4096 --batch 2 --kv-bytes 2 --output labs/runs/gpt-oss-short
 ```
 
-这里只改变内存算式，不会真的分配这些大型缓存。
+默认的终端摘要省略了缓存明细，单看摘要很难看出修改是否生效。打开 `labs/runs/gpt-oss-short/report.json`，在 `models` 里分别查两个型号的 `cache`。整长分配的 `reference_full_allocation_gib` 应为 0.5625 和 0.375。假设局部层改用循环缓存，`hypothetical_rolling_gib` 分别为 0.2900390625 和 0.193359375。这些数字是容量计算，不是运行时峰值。
 
 ## 一个字节怎样装两个FP4值
 
@@ -237,6 +245,26 @@ print(full / 2**30, rolling / 2**30)
 第一项对应本篇锁定Triton参考代码为所有层分配完整context的做法。第二项是假设局部层真的只保留最近128位置的理论账，**不是本实验测到了另一个部署程序**。若容量小于128，两种账应当相等；检查脚本也验证了这一边界。
 
 这些数都不包含激活、工作区、通信和框架额外空间。实验只算整数，不申请几GiB内存；低资源电脑可以跑相同代码，无需换缩小版模型。
+
+## 八条回答没变，为什么得分变了？ {#score-audit}
+
+先打开 `labs/26-gpt-oss/extracted-examples.json`，只看每条的 `text` 和 `target`。R 题正确答案是 12，S 题是 5。先猜下面三种写法会得几分，再去对照 `extracted` 和 `parsed`。
+
+| 题 | 回答片段 | 抽到的文字 | 转成整数后 |
+|---|---|---|---|
+| R | `\boxed{1,012}` | `012` | 12，判对 |
+| R | 我先试了 12，最后没有解出。 | `12` | 12，判对 |
+| S | `\boxed{5.0}` | `5.0` | 转换失败，判错 |
+
+第一行的逗号前面还有一个 1，抽取函数只保留逗号之后的部分。第二行没有宣布答案，却被最后出现的数字救了场。第三行即使数值相等也过不了格式转换。试着运行下面这条命令。
+
+```text
+python -B -X utf8 labs/26-gpt-oss/review_scoring.py
+```
+
+文件中的抽取文字来自[指定版本的函数](../papers/gpt-oss#score-path)对本书原创回答的运行。读者脚本直接读取这些文字，重做整数转换和比对。它还试了一条更严格的课堂规则，要求整条回答只有一个 `\boxed{整数}`，只接受非负的十进制数字。前一种规则得 4/8，后一种得 1/8。前者可能把碰巧出现的数字判对，后者会拒绝带推导或更正的回答。哪一种适合你的应用，取决于是否允许解释、怎样标明最终答案。
+
+再看 `second_trace`。两题各试四次，每题恰好成功一次。按作答次数平均是 2/8，每题只要成功过一次便算通过就是 2/2。最后的 `unequal_attempts` 又换了条件，第一题只答一次且答对，第二题三次都错。按作答平均是 1/4，先按题平均再等权合并是 1/2。这些是构造记录，用来检验评分流程，不能当成实际模型的能力分数。
 
 ## 看不懂输出或结果不一致时
 

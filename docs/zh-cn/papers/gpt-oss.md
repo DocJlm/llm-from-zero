@@ -7,6 +7,7 @@ part: 模型报告与工程证据
 order: 108
 originalTitle: gpt-oss-120b & gpt-oss-20b Model Card
 originalUrl: https://arxiv.org/abs/2508.10925v1
+sourceChecked: 2026-09-19
 prerequisites:
   - id: model-gpt-oss
     title: gpt-oss：一千多亿参数，为什么能用低比特权重运行
@@ -16,6 +17,15 @@ related:
   - lab-gpt-oss
   - course-data-splits-generalization
 sources:
+  - title: AIME25 题目重复与答案抽取
+    url: https://github.com/openai/gpt-oss/blob/7b583341fe16729127f6d5b94a7b09ccae97e1a1/gpt_oss/evals/aime_eval.py
+    version: 7b583341，2026-12-09 只对原创答句运行 extract_boxed_text，未加载原题。
+  - title: 报告的分数聚合
+    url: https://github.com/openai/gpt-oss/blob/7b583341fe16729127f6d5b94a7b09ccae97e1a1/gpt_oss/evals/report.py
+    version: 7b583341，2026-12-09 选读第 27 至 79 行，单独运行两个统计函数。
+  - title: Responses 采样参数
+    url: https://github.com/openai/gpt-oss/blob/7b583341fe16729127f6d5b94a7b09ccae97e1a1/gpt_oss/evals/responses_sampler.py
+    version: 7b583341，复核请求中的温度、输出上限与推理档位，没有发出请求。
   - title: 原始模型卡
     url: https://arxiv.org/pdf/2508.10925v1
     version: v1，35页；本篇页码指PDF物理页
@@ -155,6 +165,17 @@ print(float(any(outcomes)))         # 1.0：这四次至少成功一次
 ```
 
 平均通过率和“至少成功一次”回答不同问题。读到多次重复时，要继续找最后怎样汇总，不能自动把次数塞进pass@k的k。
+
+### 公开代码把一次回答怎样变成分数？ {#score-path}
+
+翻到[评测入口](https://github.com/openai/gpt-oss/blob/7b583341fe16729127f6d5b94a7b09ccae97e1a1/gpt_oss/evals/__main__.py)，沿着 AIME25 这条路径走。读到[评测类](https://github.com/openai/gpt-oss/blob/7b583341fe16729127f6d5b94a7b09ccae97e1a1/gpt_oss/evals/aime_eval.py)的构造函数时，你会看到默认重复 4 次。回到入口，普通模式显式传入 8，调试模式传入 1。实际调用传进来的值优先。这里核的是这份固定代码，不能用它反推论文中每一列的采样次数。
+
+接着找两个容易被跳过的动作。
+
+1. **从回答里取数。** 先从后往前找非空的框内内容，有逗号时取最后一段。找不到框时，退回到文本里的最后一串数字。随后尝试转成整数，失败就判错。若答案是 12，“我先试了 12，最后没有解出。”仍可能得到 1 分。反过来，若答案是 5，写在框里的 `5.0` 不能直接按整数读取。
+2. **把各次得分合起来。** [统计代码](https://github.com/openai/gpt-oss/blob/7b583341fe16729127f6d5b94a7b09ccae97e1a1/gpt_oss/evals/report.py)收集有评分的记录，默认把它们的算术平均当作分数。若每题都被评了 8 次，这等于先求每题的平均再对题目等权平均。若缺掉几次评分，两种平均可能不同。只有逐题保留尝试数，读者才能判断差别来自哪里。
+
+想试试怎样仅靠改规则就改了分数，打开[八条原创答句的离线核对](../labs/gpt-oss#score-audit)。直接运行上游整个评测入口还牵涉题库下载、模型服务和某些任务的外部评分调用。这里的实验只需本地文件。
 
 同一段还说明SWE-bench只使用内部基础设施验证的477条子集。PaperBench则只用原20篇中的10篇，每篇外部数据小于10GB、高推理、无浏览。把这个结果叫“复现所有20篇论文的成功率”，会扩大证据范围。
 

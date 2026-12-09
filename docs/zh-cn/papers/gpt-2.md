@@ -7,6 +7,7 @@ part: 预训练与上下文中的任务
 order: 110
 originalTitle: Language Models are Unsupervised Multitask Learners
 originalUrl: https://cdn.openai.com/better-language-models/language-models.pdf
+sourceChecked: 2026-09-19
 prerequisites:
   - id: paper-gpt-2018
     title: 预训练怎样用于任务微调

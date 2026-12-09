@@ -7,6 +7,7 @@ part: 训练过程与实验方法
 order: 132
 originalTitle: "GLM: General Language Model Pretraining with Autoregressive Blank Infilling"
 originalUrl: https://arxiv.org/abs/2103.10360v2
+sourceChecked: 2026-10-21
 code: labs/126-glm-blank-infilling/README.md
 prerequisites:
   - id: course-causal-attention

@@ -7,6 +7,7 @@ part: 训练过程与实验方法
 order: 134
 originalTitle: "ChatGLM: A Family of Large Language Models from GLM-130B to GLM-4 All Tools"
 originalUrl: https://arxiv.org/abs/2406.12793v2
+sourceChecked: 2026-10-21
 code: labs/128-chatglm-context-budget/README.md
 prerequisites:
   - id: course-inference-kv-cache

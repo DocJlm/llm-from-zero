@@ -7,6 +7,7 @@ part: 训练过程与实验方法
 order: 135
 originalTitle: "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models"
 originalUrl: https://arxiv.org/abs/2508.06471v1
+sourceChecked: 2026-10-22
 code: labs/129-glm45-reward-gradients/README.md
 prerequisites:
   - id: course-policy-gradients-from-expectations

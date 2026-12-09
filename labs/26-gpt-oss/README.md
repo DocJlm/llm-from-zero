@@ -41,8 +41,10 @@ python -X utf8 labs/26-gpt-oss/gpt_oss_evidence.py --output labs/runs/gpt-oss-fi
 调整缓存算式：
 
 ```text
-python -X utf8 labs/26-gpt-oss/gpt_oss_evidence.py --tokens 4096 --batch 2 --kv-bytes 2
+python -X utf8 labs/26-gpt-oss/gpt_oss_evidence.py --tokens 4096 --batch 2 --kv-bytes 2 --output labs/runs/gpt-oss-short
 ```
+
+默认的终端摘要省略了缓存明细，单看摘要很难看出修改是否生效。打开 `labs/runs/gpt-oss-short/report.json`，在 `models` 里分别查两个型号的 `cache`。整长分配的 `reference_full_allocation_gib` 应为 0.5625 和 0.375。假设局部层改用循环缓存，`hypothetical_rolling_gib` 分别为 0.2900390625 和 0.193359375。这些数字是容量计算，不是运行时峰值。
 
 `tokens`在本实验表示要核算的缓存容量/位置数，不是实际已生成回答长度。所有数须为正整数。`kv-bytes`只影响KV，不会同时量化权重。
 
@@ -106,3 +108,7 @@ active按论文表1约定：算输出头、不算输入Embedding；只把专家�
 18组检查覆盖全部16个FP4码与符号、共享尺度、精确值往返、等距规则、全零/极小/尺度边界、逐行补齐、输入不被修改、相同前31项误差、非法输入、sink手算/平移/极值、窗口边界、小模型逐项参数手算、真实两模型与先前meta核查一致、缓存缩放与短长度、配置约束、CLI默认无写入和新目录拒覆盖。
 
 仓库维护验证器另外以不同代码路径复算正式报告并执行正文块；它不将18个练习解答容器的存在当作解答正确证明。这里没有GPU执行、模型生成或官方任务评测。
+
+## 选做：给八条原创回答换一把尺
+
+运行 `python -B -X utf8 labs/26-gpt-oss/review_scoring.py`。先读 extracted-examples.json 的原答句、目标和固定版本的抽取文字，再看 review_scoring.py 怎样做整数转换和分组。默认抽取输出与本书单框约定的作答均分分别为 0.5 和 0.125。第二组二值记录每题试四次，作答均分 0.25，至少命中一次的题目比例为 1。上游版本和实际执行的函数范围见 [SOURCE-NOTES.md](SOURCE-NOTES.md)。

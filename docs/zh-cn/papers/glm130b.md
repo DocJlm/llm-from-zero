@@ -7,6 +7,7 @@ part: 训练过程与实验方法
 order: 133
 originalTitle: "GLM-130B: An Open Bilingual Pre-trained Model"
 originalUrl: https://arxiv.org/abs/2210.02414v2
+sourceChecked: 2026-10-21
 code: labs/127-glm130b-gradient-shrink/README.md
 prerequisites:
   - id: course-torch-autograd
