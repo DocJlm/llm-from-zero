@@ -3,6 +3,7 @@ import { defineConfig } from 'vitepress'
 import { katex } from '@mdit/plugin-katex'
 import { buildSidebar, sections } from './content.mjs'
 import { checkMathOutput, useStaticMath } from './math-output.mjs'
+import { cacheMathSpans } from './math-lean.mjs'
 import { mermaidFences } from './mermaid-fence.mjs'
 import { tokenizeSearch } from './search-tokenizer.mjs'
 import { deferInterFontPreload } from './font-preload.mjs'
@@ -16,6 +17,7 @@ export default defineConfig({
   cleanUrls: true,
   buildConcurrency: 8,
   vite: { plugins: [bookBuildMemory] },
+  vue: { template: { compilerOptions: { nodeTransforms: [cacheMathSpans] } } },
   lastUpdated: true,
   ignoreDeadLinks: false,
   transformHtml: deferInterFontPreload,
