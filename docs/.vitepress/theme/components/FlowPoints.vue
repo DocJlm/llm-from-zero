@@ -180,6 +180,8 @@ svg { display:block; width:100%; margin:.35rem auto; background:var(--vp-c-bg); 
   .focus { gap:.25rem .6rem; }
 }
 @media(max-width:420px) {
+  .budget { display:grid; grid-template-columns:repeat(4,1fr); }
+  .budget span { grid-column:1/-1; }
   .focus { display:grid; grid-template-columns:1fr 1fr; }
   .focus select { grid-column:1/-1; width:100%; }
   .scores { grid-template-columns:1fr; }
