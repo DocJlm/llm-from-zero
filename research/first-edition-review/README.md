@@ -587,3 +587,9 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 [本轮站内检查](./smollm-headers-links.json)与[来源清单](./smollm-headers-panels.json)对应构建 78feb11cf。505 页含 498 篇内容，一共 1,980 条来源，另查 812 个先修、2,236 个相关阅读、282 个代码入口和 11,955 个正文站内链接。已检查 19,975 处公式、全部页面的搜索覆盖和 146 个 ZIP，外站时效和最终上线仍须另验。[三张宽表](./smollm-headers-reader.json)已通过两档字号和三种视口的数值整行与键盘滚动检查。手工查看旧版和新版截图，保留最初的折行问题作对照。
 
 [专题与带读清单](./family-sources-20261209.json)按目录关联字段列出待核点。[12 份原文日期对照](./paper-date-evidence-20261209.json)仅证明相应主论文已有的阅读记录。Datawhale 网络专题七份新增译文有逐篇笔记，见[阿语与西语](../reading/easy-vibe-network-followup-20261209.jsonl)和[其余五份](../reading/easy-vibe-network-dates-20261209.jsonl)，另有先前越南语与繁中两份，队列余 1,098 项。
+
+## 2026-12-09 · GPT 的实验与评分
+
+[详细记录](./gpt-protocols-reread.md)沿两条读者路线回到可复算的证据。Lab29 复算四份历史配置，实跑九组分词，另用五组初始权重训练模 7 小模型。四例时在未见任务上的 60/210 低于排除四个答案后均匀猜测的期望。Lab26 在八个自拟回答上分开核对原抽取、单框判定和逐题汇总。十二篇带读的原始核查日期及 27 个次级条目已对照历史记录。
+
+[浏览器检查](./gpt-protocols-reader.json)和[站内检查](./gpt-protocols-links.json)对应提交 1122355dc。来源面板 1,987 条，147 个实验包，生产构建有大分块提示。另核读[计算机组成的八份译文](../reading/easy-vibe-organization-20261209.jsonl)，[推算记录](../reading/easy-vibe-organization-20261209.json)列明五条五段指令在阶段各一拍时的 25 拍串行和 9 拍理想流水。固定队列余 1,090 项。
