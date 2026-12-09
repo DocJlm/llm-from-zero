@@ -676,3 +676,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 第 1215 节两处遗漏与续训轨迹
 
 2026-12-10。[权重和动量相同的两条恢复路径](./resume-cursor.md)含逐步推演、[独立复算与读者包记录](./resume-cursor-data.json)、[三个视口下的选择和下载](./resume-cursor.json)及[普通构建核验](./resume-cursor-render.json)。本批另核[状态管理九份译本](../reading/easy-vibe-state-20261210.jsonl)，[语法检查](../reading/easy-vibe-state-20261210.json)覆盖 261 处代码与脚本，未执行上游代码。[固定文本清单](../reading-audit-20261108/text-queue.json)还剩 914 条缺精确记录。
+
+## 第 1503 节小数原文和业务判题
+
+2026-12-10。[只改梯度末位](./field-evidence.md)含[原检查器与十进制核算](./field-evidence-data.json)、[浏览器切换和下载](./field-evidence.json)、[搜索对照](./field-evidence-index.json)及[普通构建核验](./field-evidence-render.json)。Lab85 的固定案例和已存模型回答均保持原样。另核[九份 TypeScript 译文](../reading/easy-vibe-ts-20261210.md)，189 个模块仅做静态检查。[固定文本清单](../reading-audit-20261108/text-queue.json)还剩 905 条缺精确记录。
