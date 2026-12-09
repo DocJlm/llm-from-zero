@@ -100,6 +100,30 @@ macOS官方2.9.1包的标签与这里的CPU wheel不同。采用它或其他版�
 
 还要检查接口行为。该固定子类的eval/train返回None，运行器采用分两行调用并保留原对象；不写`layer = layer.eval()`。bias仍可训练也被记录，但本次没有优化器，所以不能借此声称完整训练的参数选择已经验证。
 
+### 换一个输入，逐行找出哪儿能看见差异 {#direction-reader}
+
+先看[课程里的三行输入](/zh-cn/course/17-independent-research/reproducing-a-specific-claim#null-direction)。猜一猜，换成第二次 eval 后，漏乘缩放的错误会从第三行跑到第二行吗？
+
+[下载非零输入练习包](/labs/linear-directions/linear-directions.zip)。这是独立的补充包，原练习包仍用最初的输入。把补充包解压到新位置，进入能同时看到 `labs` 和 `research` 的目录。用 Python 3.12 或更高版本执行下面一条，读已有的报告只需要标准库。
+
+~~~powershell
+python -B -X utf8 labs/117-replication-target/inspect_rows.py --report research/first-edition-review/part17-lab117/challenge.json
+~~~
+
+先看最前面三行手算值，再找同一条件下的五个观察状态。每串数字从左到右对应三个输入。某行两个输出只要有一个超出容差，对应位置就写 1。比如 `001` 指第三行出现差异。
+
+- 固定非零 B 时，按声明计算得到 `declared=000`。另两份参考得到 `missing=001 double=001`。查看两种精度、两种存储方向和两种合并设置组成的八组，每组五个状态都保留这个位置。
+- 最后一组把 B 置零。三串都是 `000`，连第三行也无法区别对错了。这里的零只表示差值未超限。
+
+想重新执行前向时，先按第 2 节配好环境，激活后在补充包根目录执行下面两行。包里没有上游源码。第一行要联网取得固定版本并核对文件和许可，第二行才加载代码。请给结果选一个尚未使用的目录。
+
+~~~powershell
+python -B -X utf8 labs/117-replication-target/fetch_source_v1.py --output-dir .references/linear-reader
+python -B -X utf8 labs/117-replication-target/replicate_v1.py --layers .references/linear-reader/layers.py --fixture labs/117-replication-target/probe-null-direction.json --output my-directions
+~~~
+
+把读报告命令中 `--report` 后面的路径换成 `my-directions/report.json` 即可复算自己的输出。记录两份报告首次不同的位置。若结果相同，也要注明只换了输入，检查范围仍是这个小线性层。
+
 ## 6 有差异时，保留原标准和原结果
 
 | 遇到的问题 | 先查什么 | 保留什么 |

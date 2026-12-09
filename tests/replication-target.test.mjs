@@ -19,6 +19,24 @@ for(const reference of ['declared','missing','double'])test('replication sensiti
     assert.equal(result.passed_coordinates,result.rows.filter(r=>r.error<=r.allowed).length)
   }
 })
+test('a nonzero null vector hides both wrong references until the third coordinate changes',()=>{
+  const bytes=fs.readFileSync('research/first-edition-review/part17-lab117/challenge.json')
+  const fresh=JSON.parse(bytes)
+  const probe=JSON.parse(fs.readFileSync('docs/.vitepress/theme/data/replication-null-direction.json'))
+  assert.equal(probe.report_sha256,crypto.createHash('sha256').update(bytes).digest('hex'))
+  assert.deepEqual(probe.sources,fresh.sources)
+  assert.deepEqual(probe.runtime,fresh.runtime)
+  assert.deepEqual(probe.fixture,JSON.parse(fs.readFileSync('labs/117-replication-target/probe-null-direction.json')))
+  const actual=fresh.cases.filter(c=>c.dtype==='float64'&&!c.fan_in_fan_out&&c.merge_weights)
+  assert.deepEqual(probe.cases,actual.map(c=>({...c,states:c.states.slice(0,1)})))
+  for(const zero of [false,true])for(const reference of ['declared','missing','double']){
+    const view=sensitivityRecord(probe,{zero,reference})
+    const detects=!zero&&reference!=='declared'
+    assert.equal(view.passed_coordinates,detects?4:6)
+    assert.deepEqual(view.rows.map(r=>r.passed),[true,true,true,true,!detects,!detects])
+    assert.deepEqual(view.actual,actual.find(c=>c.zero_b_control===zero).states[0].output)
+  }
+})
 for(const dtype of ['float64','float32'])test('replication '+dtype+' traces retain each stored orientation, merge flag and transition',()=>{
   for(const fan of [false,true])for(const merge of [false,true]){
     const run=report.cases.find(c=>c.dtype===dtype&&c.fan_in_fan_out===fan&&c.merge_weights===merge&&!c.zero_b_control)
