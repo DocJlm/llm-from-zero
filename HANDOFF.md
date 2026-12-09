@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 保持 active，原仓库仍私有。当前 17 编共 502 篇内容，含 180 篇主线、88 篇模型专题、131 篇原文带读、102 个实验页和 1 篇资源指南，另有 7 个导航页。第 207、208 节及 Lab02 已互相衔接。[新复核](research/first-edition-review/part02-git-reread.md)记录三份脚本的检查修正、八种 Git 暂存状态，以及两条分支合并后宽度 528 不能均分为 32 组的实跑。只验证计数与配置。
+>
+> [普通构建](research/first-edition-review/part02-git-merge-render.json)对应 865d8e1a5，[最新本地分包](research/first-edition-review/part02-git-pages.json)对应 9175f21f5。两版之间只改了站点组件字号布局及维护资料。核对 12,049 处中文站内链接、2,011 条来源记录、9,128 个搜索定位点和 148 个当前 ZIP。大字号练习[复测 224 组](research/first-edition-review/part02-git-fit-after.json)通过，站点 579 项测试通过，仍有大分块提示。预演目录 767,594,151 字节，含 119 个当前 ZIP，另备 29 个本地附件，未上传或公开。真机与弱网体验、首次搜索耗时、来源时效与许可、全书审校和最终线上验收仍待完成。
+>
+> [Git 九种译本](research/first-edition-review/../reading/easy-vibe-git-20261210.jsonl)与[编辑器九种译本](research/first-edition-review/../reading/easy-vibe-ide-20261210.jsonl)已逐篇核读并按译本映射。另用两个无 pip 环境复跑第 202 节同名脚本。固定文本清单还剩 1,026 个路径未匹配精确记录。下一组接 easy-vibe 的 appendix/2-development-tools/package-managers.md 九种译本，再接 ports-localhost.md 余下七份。继续逐篇处理相关 Datawhale 教程及配套练习，按完整方案推进，首版整体验收后才公开仓库和站点。
+
 > 2026-12-10，Goal 保持 active，原仓库继续私有同步。17 编现有 180 篇主线、88 篇模型专题、131 篇带读、102 个实验页面和 1 篇资源指南，共 502 篇内容，另有 7 个导航页。新增 [Lab10 文档划分与第三编实验包](research/first-edition-review/math-reader-reread.md)，六个 CPU 实验在解压目录共通过 108 项检查，修正第 313 节四段示例的非法输入处理与深色选中样式。第 209 节补上有无引号的参数对照。
 >
 > [常规构建和 Pages 本地预演](research/first-edition-review/pages-rehearsal.md)同取 55fb64235，569 项测试通过。核对 12,039 处站内链接、2,008 条来源记录、20,007 个公式标记和 9,123 个搜索定位点。148 个当前 ZIP 在两套目录中均验摘要。预演站点 767,500,753 字节，含 119 个包。另有 29 个包准备为同仓库附件，20 个低版号包只留原目录、普通构建和备份。本地占位标签不得部署，未上传 Release、未公开。首次搜索和大分块、弱网与真机、分发许可、最新来源、跨编技术审校与最终线上检查仍在待办中。

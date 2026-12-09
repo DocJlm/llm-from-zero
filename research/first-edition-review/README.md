@@ -632,3 +632,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 [调试英与繁中两份译本](../reading/easy-vibe-debug-a-20261210.jsonl)分别读至末尾。对照[第 206 节](../../docs/zh-cn/course/02-computer-python/exceptions-and-debugging.md)的[14 次运行](../reading/easy-vibe-debug-a-20261210.json)发现，旧示例即使在优化模式下跳过断言也会打印通过。临时副本改错公式后得到 0.5，同一组检查在普通模式下能发现，显式抛出异常的布尔值练习则在两种模式下都能发现故意放宽的输入校验。固定文本待核 1,051 项。
 
 [第 206 节误报修复和成品复核](./part02-assert-reread.md)对应 433533c89。普通、`-O`、`-OO` 三种模式共核 15 次，重新构建，网页 17 个代码块与源码一致，三个视口六次搜索进入正确位置。另核读[调试附录余下七份](../reading/easy-vibe-debug-b-20261210.jsonl)，重复行保留[逐行映射](../reading/easy-vibe-debug-b-20261210.json)。固定文本仍有 1,044 个路径待核。
+
+## 第二编的记录本、暂存与合并
+
+2026-12-10。[完整复核记录](./part02-git-reread.md)覆盖第 207、208 节和 Lab02。八个临时仓库用同一路径的三份题数对照工作区报告与提交版本，另用读者包中的计数器重做无文本冲突的配置合并。大字号布局在[修订前](./part02-git-fit-before.json)有 32 组折行，[修订后](./part02-git-fit-after.json)相同的 224 组均通过。[分包预演](./part02-git-pages.json)与普通构建的搜索定位点、代码和下载路径已对照。Git 与编辑器附录共九种语言各两篇，按原文译本归档，固定文本待核 1,026 项。

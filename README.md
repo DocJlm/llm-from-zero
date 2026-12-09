@@ -4,7 +4,7 @@
 
 **当前处于制作阶段。这个私有仓库用于持续备份进度，尚未完成首版验收。** 仓库公开和 GitHub Pages 上线将在整套内容与网站验收完成后进行。
 
-2026 年 12 月 10 日的[本地构建和分包预演](research/first-edition-review/pages-rehearsal.md)覆盖 502 篇内容和 7 个导航页。内容包括 17 编的 180 篇主线课程、88 篇模型专题、131 篇论文与博客带读、102 个实验页面和 1 篇资源指南。全书审校、资料通读和发布检查仍在进行。当前进度见[交接记录](HANDOFF.md)，各批实际检查范围见[首版逐编审校](research/first-edition-review/README.md)。研究和实验目录也包含在写草稿。
+2026 年 12 月 10 日的[本地构建和分包预演](research/first-edition-review/part02-git-reread.md)覆盖 502 篇内容和 7 个导航页。内容包括 17 编的 180 篇主线课程、88 篇模型专题、131 篇论文与博客带读、102 个实验页面和 1 篇资源指南。全书审校、资料通读和发布检查仍在进行。当前进度见[交接记录](HANDOFF.md)，各批实际检查范围见[首版逐编审校](research/first-edition-review/README.md)。研究和实验目录也包含在写草稿。
 
 easy-vibe 是中文讲解方式和网站展现形式的参考。本书的课程内容、选题和实验按大模型知识体系独立组织。来源、改动和许可见 [来源说明](THIRD_PARTY_NOTICES.md) 与 [许可证](LICENSE.md)。
 

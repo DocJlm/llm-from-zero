@@ -24,14 +24,19 @@ def downloads(html,page):
 
 
 def verify(folder):
+    previous=read(HERE/"math-reader-final-build.json")
+    stage=read(HERE/"pages-rehearsal-v2-build.json")
+    assert previous["commit"]==stage["commit"]
+    return compare_downloads(folder,previous,stage)
+
+
+def compare_downloads(folder,previous,stage):
+    assert previous["exit"]==stage["exit"]==0
     pages=folder/"pages"
     assets=folder/"release"
     data=read(folder/"manifest.json")
     plan=read(ROOT/"scripts/pages-downloads.json")
     source=read(ROOT/"research/reader-archive-audit-v1/production-downloads.json")
-    previous=read(HERE/"math-reader-final-build.json")
-    stage=read(HERE/"pages-rehearsal-v2-build.json")
-    assert previous["commit"]==stage["commit"] and previous["exit"]==stage["exit"]==0
     assert digest(folder/"manifest.json")==stage["manifest_sha256"]
     assert data["uploaded"] is False and data["tag"]=="first-edition-rehearsal"
     assert data["historicalOnly"]==plan["history"]
