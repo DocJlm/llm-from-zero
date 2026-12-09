@@ -59,7 +59,7 @@ const presets = [2, 4, 15, 49]
   font-variant-numeric: tabular-nums;
   container-type: inline-size;
 }
-:global(.dark) .split-desk {
+.dark .split-desk {
   --ink: #b0e7d9;
   --pale: #173735;
   --strong: #91e3cd;

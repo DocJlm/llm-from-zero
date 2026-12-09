@@ -8,7 +8,8 @@ import { parse, compileStyle } from '@vue/compiler-sfc'
 for (const [component, local, variable, value] of [
   ['SpeechGenerationLab', 'generation-lab', '--warm', '#d6a660'],
   ['VideoTimeLab', 'video-lab', '--amber', '#dcb273'],
-  ['SpeechWeights', 'speech-weights', '--a', '#8ec3ff']
+  ['SpeechWeights', 'speech-weights', '--a', '#8ec3ff'],
+  ['DocumentSplits', 'split-desk', '--ink', '#b0e7d9']
 ]) {
   test(component + ' applies its dark palette to the scoped root', () => {
     const filename = component + '.vue'
