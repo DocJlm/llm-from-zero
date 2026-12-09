@@ -15,10 +15,10 @@ dist = review.deploy.NORMAL
 prefix = "reading-position-"
 
 
-def verify_index(asset, math):
+def verify_index(asset, math, expected_documents=9130):
     idx = dist / "assets/chunks" / asset["name"]
     docs = review.sections(idx)
-    assert len(docs) == len(set(docs)) == asset["documents"] == 9130
+    assert len(docs) == len(set(docs)) == asset["documents"] == expected_documents
     paths = {review.prod.BASE + r["link"]: "zh-cn/" + r["slug"] for r in read(review.prod.CATALOG)}
     for path in (dist / "public/labs").rglob("*.html"):
         slug = path.relative_to(dist).with_suffix("").as_posix()

@@ -1,0 +1,65 @@
+// Reuse the previous query sample across content changes, without freezing the term count.
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
+import { resolve, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import MiniSearch from 'minisearch'
+import { makeLoader } from '../../docs/.vitepress/search-reuse.mjs'
+import { openPostings } from '../../docs/.vitepress/search-postings.mjs'
+import { tokenizeSearch } from '../../docs/.vitepress/search-tokenizer.mjs'
+
+const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
+const sha = b=>createHash('sha256').update(b).digest('hex')
+const dist = resolve('docs/.vitepress/dist')
+const {asset} = read('../proof-pages-v1/production-search.json')
+const path = join(dist,'assets/chunks',asset.name)
+assert.equal(sha(readFileSync(path)),asset.sha256)
+const json = (await import(pathToFileURL(path))).default
+const {parts,...header} = JSON.parse(json)
+const names = parts.map(p=>p.fileName)
+assert.deepEqual([...names].sort(),readdirSync(join(dist,'assets/search')).map(k=>'assets/search/'+k).sort())
+const files = new Map()
+async function get({fileName,integrity,count,initials}) {
+  assert.match(fileName,/^assets\/search\/[0-9a-f]{32}\.json$/)
+  const raw = readFileSync(join(dist,fileName))
+  assert.equal(fileName,'assets/search/'+sha(raw).slice(0,32)+'.json')
+  assert.equal(integrity,'sha256-'+createHash('sha256').update(raw).digest('base64'))
+  const r = await fetch('http://127.0.0.1:4267/llm-from-zero/'+fileName,{integrity,redirect:'error'})
+  assert.equal(r.status,200)
+  assert.ok(raw.equals(Buffer.from(await r.arrayBuffer())))
+  const rows = JSON.parse(raw)
+  assert.equal(count,rows.length)
+  assert.equal(initials,[...new Set(rows.map(([word])=>word[0]))].join(''))
+  files.set(fileName,rows)
+}
+for(let i=0;i<parts.length;i+=6) await Promise.all(parts.slice(i,i+6).map(get))
+const full = openPostings({...header,rows:names.flatMap(k=>files.get(k))})()
+assert.equal(sha(JSON.stringify(full)),header.sourceSHA256)
+const options = {fields:['title','titles','text'],storeFields:['title','titles'],tokenize:tokenizeSearch,
+  searchOptions:{fuzzy:false,prefix:true,combineWith:'AND',boost:{title:4,text:2,titles:1}}}
+const ref = MiniSearch.loadJS(full,options)
+const loader = makeLoader(globalThis,p=>files.get(p.fileName))
+const current = loader.loadJSON(json,options)
+const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
+const checks=read('./search-parts-index.json').checks.map(r=>r.query)
+const extra=['只换平票规则','谁的满分会消失','compare_ties']
+const hits=[], hash=createHash('sha256')
+try {
+  for(const q of [...checks,...extra]){
+    const results=await current.search(q)
+    assert.deepEqual(results,ref.search(q),q)
+    hash.update(JSON.stringify([q,results])+'\n')
+    if(extra.includes(q)){
+      const id=q==='compare_ties'?anchor.replace('#tie-rule','#run-grid'):anchor
+      const rank=results.findIndex(r=>r.id===id)+1
+      assert.ok(rank>=1&&rank<=16,q+' '+JSON.stringify(results.slice(0,3).map(s=>s.id)))
+      hits.push({q,id,rank})
+    }
+  }
+} finally {loader.clear()}
+const result={asset,checker:sha(readFileSync(new URL(import.meta.url))),parts:parts.length,terms:full.index.length,
+  source:header.sourceSHA256,priorChecks:checks.length,hits,result_sha256:hash.digest('hex'),
+  scope:'入口清单与分组取自普通构建。核每组 HTTP 字节、摘要及还原后的全索引。旧查询仅复用输入，在同一构建内对照全量和按需结果，新增三条核目标排名。'}
+writeFileSync(new URL('split-ties-index.json',import.meta.url),JSON.stringify(result,null,2)+'\n')
+console.log(result.parts,result.terms,result.priorChecks,result.hits)
