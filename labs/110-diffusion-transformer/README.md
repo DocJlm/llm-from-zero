@@ -1,6 +1,6 @@
 # Lab110：用Transformer预测扩散噪声
 
-本实验配套[第 1614 节](../../docs/zh-cn/course/16-multimodal/diffusion-transformer.md)。[下载实验包](../../docs/public/labs/dit-gradients/dit-gradients.zip)后先读 `START.txt`。A 可直接查旧报告，B 可在 CPU 重做网络与梯度检查。B 的 419 项正式作业、C 的 54 项作者模型复现作业和 D 的 660 项资源与恢复作业仍保留执行前状态。
+本实验配套[第 1614 节](../../docs/zh-cn/course/16-multimodal/diffusion-transformer.md)。[下载实验包](../../docs/public/labs/dit-gradients/dit-gradients.zip)后先读 `START.txt`。A 可直接查旧报告，B 可在 CPU 重做网络与梯度检查。B 的 419 项正式作业和 C 的 54 项作者模型复现作业尚未运行。D 的计划保留执行前状态，实际核验按下文分项列出。
 
 ## 先数输出头、门和分支的梯度
 
@@ -38,6 +38,8 @@ python -X utf8 labs/110-diffusion-transformer/a_read_evidence.py --group compone
 [六题与入口检查](../../research/dit-answers-check-v1.json)的9组已通过，五份旧报告35完成案例与一次FP64失败原样保留；没有重跑模型。正式页的搜索、目录、收藏、阅读恢复、手机和交互验证见[正式验收记录](../../research/reading/multimodal-dit-formal-v1.md)。作者CFG批量入口要求s≥1；s<1拒绝采样，s=1单路，s>1双路。此前交互遗漏断言的部分已按[勘误](../../research/reading/multimodal-dit-cfg-entry-errata-v1.md)修复，旧历史报告不再作为该边界的证明。
 
 ## D：一次更新的24个样本怎样分到多张卡
+
+单进程 CPU 先有两种分法。第一种把 24 个样本一起交给网络。第二种每次只送 2 个，做 12 次反向传播，把梯度累积起来。D01 的[整批](../../research/first-edition-review/part16-lab110/environment-v1/D01-B-cpu-full/result.json)和[累积](../../research/first-edition-review/part16-lab110/environment-v1/D01-B-cpu-accum/result.json)各完成两次相同输入的算子检查。每种配置内部两次的结果一致。这一步检查了 FP32、确定性和梯度裁剪，没有载入训练权重或执行优化器更新。
 
 [D完整设计](D_SPEC_V1.md)与[数值/门槛/产物细则](D_NUMERIC_DETAILS_V1.md)共同规定CPU、梯度累积、单卡/多卡、BF16/FP16、成功更新时钟和恢复。先固定全局输入再分片；显式区分零梯度与未使用参数、失败尝试与成功更新、训练状态恢复与激活重算。
 
