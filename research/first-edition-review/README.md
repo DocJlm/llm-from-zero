@@ -630,3 +630,5 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 [Pages 本地预演](./pages-rehearsal.md)核对 509 个目录页、148 个当前 ZIP 以及两份构建中的 9,123 个搜索定位点。首次清单漏计站点地图，修复后重新构建、独立遍历和浏览器复核。站内保留 119 个当前 ZIP，另外 29 个文件仅在本地准备。尚未公开或验收线上下载。
 
 [调试英与繁中两份译本](../reading/easy-vibe-debug-a-20261210.jsonl)分别读至末尾。对照[第 206 节](../../docs/zh-cn/course/02-computer-python/exceptions-and-debugging.md)的[14 次运行](../reading/easy-vibe-debug-a-20261210.json)发现，旧示例即使在优化模式下跳过断言也会打印通过。临时副本改错公式后得到 0.5，同一组检查在普通模式下能发现，显式抛出异常的布尔值练习则在两种模式下都能发现故意放宽的输入校验。固定文本待核 1,051 项。
+
+[第 206 节误报修复和成品复核](./part02-assert-reread.md)对应 433533c89。普通、`-O`、`-OO` 三种模式共核 15 次，重新构建，网页 17 个代码块与源码一致，三个视口六次搜索进入正确位置。另核读[调试附录余下七份](../reading/easy-vibe-debug-b-20261210.jsonl)，重复行保留[逐行映射](../reading/easy-vibe-debug-b-20261210.json)。固定文本仍有 1,044 个路径待核。
