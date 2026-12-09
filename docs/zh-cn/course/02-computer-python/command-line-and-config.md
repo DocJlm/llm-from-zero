@@ -20,6 +20,12 @@ goals:
   - 解释命令行、配置文件和程序默认值的优先顺序
   - 正确定位配置和数据路径，并读懂程序退出码
 sources:
+  - title: Python sys.argv
+    url: https://docs.python.org/3/library/sys.html#sys.argv
+    version: 2026-12-10，核对脚本收到的参数列表及第 0 项的含义。
+  - title: PowerShell about_Quoting_Rules
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_quoting_rules
+    version: 2026-12-10，核对带空格参数的引号规则。
   - title: Python — Argparse Tutorial
     url: https://docs.python.org/3/howto/argparse.html
     version: 2026-09-19 核查位置参数、命名选项、类型与开关；代码使用 Python 3.10+ 接口
@@ -97,13 +103,36 @@ python -X utf8 options_demo.py --help
 python -X utf8 options_demo.py --learner "小林 同学"
 ```
 
-这是为了让终端把带空格的内容作为一个整体传入。不要把整条命令包在同一对引号中；那会把程序名与所有选项混成一个整体。
+这一对引号圈定的是姓名。回想[终端与命令解释器](./files-paths-terminal)的分工。终端窗口显示你键入的文字，PowerShell 或 Bash 这样的命令解释器（shell）按自己的规则读这行命令。这里给姓名加上英文直引号，Python 就会收到一个含空格的值。只给这个值加引号，保留程序名与各个选项之间的分隔。
+
+想亲眼确认，可以在同一目录新建 `show_args.py`。下面两行把脚本名后面的参数列出来。
+
+```python
+import sys
+print(sys.argv[1:])
+```
+
+`sys.argv` 是 Python 脚本收到的参数列表。第 0 项是脚本名，`[1:]` 从第 1 项取到末尾。用同一个姓名试两遍。
+
+```shell
+python -X utf8 show_args.py --learner "小林 同学"
+python -X utf8 show_args.py --learner 小林 同学
+```
+
+```text
+['--learner', '小林 同学']
+['--learner', '小林', '同学']
+```
+
+第一行有两个元素。第二行有三个，`同学` 单独占了一项。现在把脚本名换回 `options_demo.py`。第一条会显示完整姓名。第二条里，`--learner` 用掉了紧跟着的 `小林`，剩余的 `同学` 没有对应的位置。解析器会在标准错误中指出多出的参数，程序以退出码 2 结束。后面会练习如何查看退出码。
+
+可以对照 [Python 的参数列表](https://docs.python.org/3/library/sys.html#sys.argv)和 [PowerShell 的引号规则](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_quoting_rules)查这两步。
 
 还有一种叫**位置参数**。例如复制命令的来源路径和目标路径按位置区分，而不是靠 `--source` 等名字。我们这个小工具使用命名选项，便于读者在运行记录中直接看出含义。
 
 ## 类型转换和取值范围是两道检查
 
-终端传来的值最初是文字。`type=float` 让解析器把 `"0.9"` 转成小数 `0.9`，而不是留作字符串。
+脚本从参数列表中读到的是字符串。`type=float` 让解析器把 `"0.9"` 转成小数 `0.9`。
 
 尝试以下两条命令：
 
