@@ -1,5 +1,9 @@
 # 执行规格与进度
 
+> 2026-12-09，1615 与 Lab111。规范 CPU 环境和整批输入两项检查通过，B 完成 6 项解析参照和 60 项求解评价，全部 307,200 个输出位置已独立复算。单高斯另有闭式真值，八峰只核了粗细网格收敛。D 记录 2/1,390，B 记录 66/1,249，未启动 87 项正式网络训练、C 作者模型复现或多卡计量。固定规格和原计划未改。[实验](../labs/111-flow-matching/README.md) · [复核说明](first-edition-review/part16-lab111-reproduction.md) · [执行清单](first-edition-review/part16-lab111-oracle-audit.json)
+>
+> 生产源码 65d57cfb1 构建和 507 项测试通过，桌面与手机模拟宽度共核 240 个状态，实际下载后离线复算 120 组。全站 134 个包的 644 处相对引用无缺失。大分块、真实移动设备和公网性能仍待后续处理。新增两条译文映射，固定清单剩 1,136 个文本路径。接续第十六编 1616 与 Lab112，先查 family-v2 划分、已有小模型训练与采样证据以及读者入口，再继续其他课程、模型专题、原文带读和逐篇阅读。若扩充 Lab111，需独立核 M64、M128 与图像骨干及各自训练前置条件。私有备份不等于首版验收。[审校总录](first-edition-review/README.md) · [浏览器复核](first-edition-review/part16-lab111-points-reader.json)
+
 > 2026-12-09，1614 与 1615。Lab110 的 D03 已核 32 个 CPU 配置的 416 对断点后记录，224 次故障输入均被拒绝。D05 的 96 个独立窗口已核 960 次热身、4,800 次计时更新及三次重复的状态。D 合计记录 98/660 项，7,296 次诊断更新。D03 启动和 D05 读取源码路径时的失败原件均保留。B 的 419 项正式作业、C 的 54 项复现及多卡过程未跑。[Lab110](../labs/110-diffusion-transformer/README.md) · [D 实际作业](first-edition-review/part16-lab110-inventory.json) · [计时复核](first-edition-review/part16-lab110/d05-summary/audit.json)
 >
 > Lab111 A 增加九个起点和五种步数的有符号误差对照。保留旧 FP64 失败。生产源码 fb8ad8fb5 构建和 507 项测试通过，360 与 1280 像素宽度核对两课 194 种控件状态及三个包的下载复算。修复断点说明被阅读进度遮挡。仍有大分块提示，性能、真实移动设备和线上终验未完成。[Lab111 复核](first-edition-review/part16-lab111-reader.json) · [逐编审校](first-edition-review/README.md)

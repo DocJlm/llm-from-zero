@@ -376,3 +376,15 @@ python -B -S -X utf8 labs/110-diffusion-transformer/d_read_windows.py --model AE
 用 Playwright 在本地生产页分别模拟 360 与 1280 像素宽。断点对照 104 个状态、208 个读数和 624 个单元格的标签与符号均与轨迹一致。窄屏说明右边与默认浮钮左边实测间距 17 像素，目检不再遮字。按四种方式从下载包重放 13 步，结果与存档一致。计时表两种宽度各核四行。首次本地对照脚本为中文网络名多加空格，已按原文修正预期。计时包 424 个成员逐个核摘要，独立环境只用标准库重建 96 行表，另核拒绝覆盖、未知模型、计时文件被改。未在读者环境重新测速度。[恢复重放](part16-lab110-resume-reader.json) · [计时复算](part16-lab110-profile-reader.json) · [窄屏截图](../../output/playwright/part16-dit-resume/resume-360.png)
 
 流匹配核 90 个状态、540 个有符号误差和终点读数、270 根横条的位置及长度、方向说明与复位。下载后重算 45 例和四个单独命令。另核直线路径、余弦两档步长、一步 Euler、三种求解器共 48 次调用的等预算对照和带偏差的 64 次调用 RK4。两页三份包均实际下载两次，检查中没有捕获页面异常。目检两种宽度的两组控件截图，预览已关。尚未在真实手机或公网执行这轮检查。[流匹配复核](part16-lab111-reader.json) · [窄屏截图](../../output/playwright/part16-flow-errors/errors-360.png) · [桌面截图](../../output/playwright/part16-flow-errors/errors-1280.png)
+
+## 第十六编 1615，从同一批起点比较两个终点
+
+2026-12-09。按采用版本 B 数值细则 v2 与 D 依赖表，在独立 CPU 环境完成 2 项前置检查、6 项解析速度场参照和 60 项求解与评价。每个设置都有 1,024 个开发点和 4,096 个测试点。正式求解累计 307,200 个输出位置，连同两档参照共 858,720 次解析速度批调用。独立复算换用原始混合密度表达式，采用不同的分块与归约次序，复核全部坐标、分母和指标。B 的 87 项模型训练、C 的作者复现、多卡及学习教师实际端点均未执行。[环境及复算命令](part16-lab111-reproduction.md) · [独立审计程序](part16-lab111-oracle-audit.py) · [逐项结果](part16-lab111-oracle-audit.json) · [反例](part16-lab111-negative-checks.json)
+
+八峰线性全程测试集每点 16 次调用时，中点法和 RK4 的平均距离分别为 0.007258 和 0.008867，最大距离分别为 0.854900 和 0.768298。最大距离都出现在 63 号。新的[课程对照图](../../docs/zh-cn/course/16-multimodal/flow-matching.md#flow-point-errors)固定展示前 256 个点与最大偏差点，数值按全体计算。单高斯一步 Euler 的首个离线断言错误地要求浮点结果等于理论均值。对照样本首行第二坐标为 −0.7499999999999999。随后从原始噪声独立计算每个坐标的加减法，两集合 5,120 个结果均与离散运算完全相同，离理论均值最大坐标差约 4.44×10⁻¹⁶。原数据与正式门槛未变。
+
+提交 65d57cfb1 [生产构建](part16-lab111-points-build.json)和 [507 项测试](part16-lab111-points-test.json)通过。保留压缩后超过 500 kB 的大分块提示。Playwright 实查 360 和 1280 像素各 120 个状态，核对 720 个数字、480 个 SVG 散点路径指纹和 480 个圈的位置，检查一次调用时的禁用选项、复位、锚点跳转和返回。两个视口均从本地生产页面下载实验包，逐个核对 454 个成员。以窄屏下载件重新计算 120 组逐点距离和 64 方向切片指标，另查文件篡改、越界编号和无效预算。两个宽度均目检，实机与公网待验。[浏览器和读者复算](part16-lab111-points-reader.json) · [窄屏](../../output/playwright/part16-flow-points/points-360.png) · [桌面](../../output/playwright/part16-flow-points/points-1280.png)
+
+全站检查 505 个目录页的 19,891 处公式渲染结构。本地搜索覆盖 498 篇正文和 7 个导航页。228 页引用 134 个站内 ZIP，核过包内文档相对引用 644 处，无缺失。已关闭本轮预览。[公式](../proof-pages-v1/production-math.json) · [搜索](../proof-pages-v1/production-search.json) · [下载](../reader-archive-audit-v1/production-downloads.json)
+
+本轮逐篇核读基础设施即代码的英文和繁体中文译文，保留环境差异、配置漂移和清理时机的观察。两条记录均映射到已读简体原文。未运行上游脚本或访问云资源。固定清单中重复映射 832 条，余 1,136 个文本路径待核。[译文读记](../reading/easy-vibe-infrastructure-state-20261209.jsonl) · [清单](../reading-audit-20261108/text-queue.json)
