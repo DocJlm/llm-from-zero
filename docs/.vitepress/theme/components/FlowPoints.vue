@@ -1,6 +1,7 @@
 <script setup>
-import { computed, onMounted, ref, shallowRef, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import { withBase } from 'vitepress'
+import { formatDistance, previewCount, selectedPoint, validatePoints } from '../utils/flow-points.mjs'
 
 const routes = {
   'M8/linear/full': '八峰 · 线性全程', 'M8/cosine/full': '八峰 · 余弦全程', 'M8/linear/bridge': '八峰 · 线性内部',
@@ -10,33 +11,52 @@ const names = { euler:'Euler', midpoint:'中点法', rk4_3_8:'RK4' }
 const route = ref('M8/linear/full'), split = ref('test'), budget = ref(16), method = ref('midpoint')
 const record = shallowRef(null), error = ref(false)
 const current = computed(() => record.value?.rows.find(x => x.nfe === budget.value && x.method === method.value))
+const pinned = ref(false), slot = ref(63)
+const focus = computed(() => current.value
+  ? selectedPoint(record.value, current.value, pinned.value ? slot.value : null)
+  : null)
 const panels = computed(() => current.value ? [
-  { title:names[method.value]+' · '+current.value.steps+' 步', dots:current.value.dots, pin:current.value.actual },
-  { title:'RK4 · 256 步参照', dots:record.value.baseline, pin:current.value.fine }
+  { title:names[method.value]+' · '+current.value.steps+' 步', dots:current.value.dots, pin:focus.value.actual },
+  { title:'RK4 · 256 步参照', dots:record.value.baseline, pin:focus.value.fine }
 ] : [])
 const cache = new Map()
-let serial = 0
+let pending
 
 async function fetchPoints () {
-  const id = ++serial, selected = route.value, part = split.value
+  pending?.abort()
+  const request = new AbortController()
+  pending = request
+  const selected = route.value, part = split.value
   const key = selected.replaceAll('/', '--')+'--'+part
   error.value = false
   record.value = null
   try {
     if (!cache.has(key)) {
-      const response = await fetch(withBase('/labs/flow-points/'+key+'.json'))
+      const response = await fetch(withBase('/labs/flow-points/'+key+'.json'), { signal: request.signal })
       if (!response.ok) throw Error('Missing data')
-      const data = await response.json()
-      if (data.route !== selected || data.split !== part || data.rows.length !== 10 ||
-          data.baseline.length !== 256 || data.rows.some(r => r.dots.length !== 256)) throw Error('Wrong input')
-      cache.set(key,data)
+      const data = validatePoints(await response.json(), selected, part)
+      if (request.signal.aborted) return
+      cache.set(key, data)
     }
-    if (serial === id) record.value = cache.get(key)
-  } catch { if (serial === id) error.value = true }
+    record.value = cache.get(key)
+  } catch {
+    if (!request.signal.aborted) error.value = true
+  } finally {
+    if (pending === request) pending = undefined
+  }
 }
-watch([route,split],fetchPoints)
+function resetFocus () {
+  pinned.value = false
+  slot.value = 63
+}
+watch([route,split], () => {
+  resetFocus()
+  fetchPoints()
+})
+onUnmounted(() => pending?.abort())
 onMounted(fetchPoints)
 function reset () {
+  resetFocus()
   route.value = 'M8/linear/full'
   split.value = 'test'
   method.value = 'midpoint'
@@ -69,12 +89,19 @@ const path = pts => pts.map(p => 'M'+x(p[0]).toFixed(3)+' '+y(p[1]).toFixed(3)+'
       <button v-for="(label,id) in names" :key="id" type="button" :aria-pressed="method===id"
         :disabled="budget===1 && id!=='euler'" @click="method=id">{{ label }}</button>
     </div>
-    <div v-if="error" role="alert">记录读取失败。<button type="button" @click="fetchPoints">重试</button></div>
+    <div v-if="error" role="alert">坐标记录缺失或不完整。<button type="button" @click="fetchPoints">重试</button></div>
     <template v-else-if="current">
+      <div class="focus" role="group" aria-label="橙圈标记">
+        <label><input v-model="pinned" type="radio" name="flow-focus" :value="false">最大偏差</label>
+        <label><input v-model="pinned" type="radio" name="flow-focus" :value="true">固定编号</label>
+        <select v-if="pinned" v-model.number="slot" aria-label="点编号">
+          <option v-for="n in previewCount" :key="n" :value="n - 1">{{ n - 1 }} 号</option>
+        </select>
+      </div>
       <div class="plots" :data-key="[route,split,budget,method].join('|')">
         <div v-for="(panel,i) in panels" :key="i">
           <div class="name">{{ panel.title }}</div>
-          <svg role="img" :aria-label="panel.title+'，最大偏差点坐标 '+pair(panel.pin)" viewBox="0 0 200 200">
+          <svg role="img" :aria-label="panel.title+'，'+focus.id+' 号点坐标 '+pair(panel.pin)" viewBox="0 0 200 200">
             <path d="M13 100H187 M100 13V187" class="axis"/>
             <path d="M56.5 13V187 M143.5 13V187 M13 56.5H187 M13 143.5H187" class="grid"/>
             <path class="dots" :d="path(panel.dots)"/>
@@ -84,14 +111,15 @@ const path = pts => pts.map(p => 'M'+x(p[0]).toFixed(3)+' '+y(p[1]).toFixed(3)+'
         </div>
       </div>
       <div aria-live="polite" aria-atomic="true">
-        <div class="worst">橙圈标出偏差最大的 <b>{{ current.worst }}</b> 号点</div>
+        <div class="focus-readout">橙圈标出 {{ focus.id }} 号点，距离 <strong>{{ formatDistance(focus.distance) }}</strong></div>
+        <div class="worst">全部 {{ record.count }} 个点中，偏差最大的是 <b>{{ current.worst }}</b> 号点</div>
         <div class="scores">
-          <span>平均距离<b>{{ current.mean.toFixed(6) }}</b></span>
-          <span>最大距离<b>{{ current.maximum.toFixed(6) }}</b></span>
-          <span>切片 W₂²<b>{{ current.sliced.toFixed(6) }}</b></span>
+          <span>平均距离<b>{{ formatDistance(current.mean) }}</b></span>
+          <span>最大距离<b>{{ formatDistance(current.maximum) }}</b></span>
+          <span>切片 W₂²<b>{{ formatDistance(current.sliced) }}</b></span>
         </div>
       </div>
-      <p class="note">两图画前 256 个编号，另标最大偏差点。中心为零，横纵轴均从 −{{ record.extent }} 到 {{ record.extent }}。数字按全部 {{ record.count }} 个点计算。前两项对照同编号，最后一项对照独立样本。</p>
+      <p class="note">两图画 0 至 255 号点，可固定其中一个。最大偏差模式也能标出编号大于 255 的点。切换分布与路径或集合会恢复最大偏差模式。横纵轴均从 −{{ record.extent }} 到 {{ record.extent }}。上方三项统计覆盖整批点，前两项对照同编号，最后一项对照独立样本。</p>
     </template>
     <p v-else role="status">正在读取坐标…</p>
   </section>
@@ -129,8 +157,16 @@ svg { display:block; width:100%; margin:.35rem auto; background:var(--vp-c-bg); 
 .ring { stroke:var(--mark); fill:none; stroke-width:2.4; }
 .coords,b { font-family:var(--vp-font-family-mono); font-variant-numeric:tabular-nums; }
 .coords { font-size:.82rem; }
-.worst { text-align:center; color:var(--mark); margin:.6rem 0 1rem; }
-.scores { grid-template-columns:repeat(3,1fr); border-top:1px solid var(--vp-c-divider); padding-top:.75rem; }
+.focus { display:flex; flex-wrap:wrap; align-items:center; gap:.2rem 1rem; margin:.5rem 0 .9rem; border-block:1px solid var(--vp-c-divider); padding:.3rem 0; }
+.focus label { display:flex; gap:.3rem; align-items:center; cursor:pointer; min-height:44px; }
+.focus input { appearance:auto; accent-color:var(--mark); width:1rem; height:1rem; cursor:pointer; }
+.focus label:focus-within { outline:2px solid var(--ink); outline-offset:2px; }
+.focus select { width:6.3rem; margin:0; background:var(--vp-c-bg); border:1px solid var(--vp-c-divider); }
+.focus-readout,.worst { text-align:center; }
+.focus-readout { color:var(--mark); margin-top:.8rem; }
+.focus-readout strong { font-family:var(--vp-font-family-mono); }
+.worst { font-size:.87em; color:var(--vp-c-text-2); margin:.2rem 0 .8rem; }
+.scores { grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--vp-c-divider); padding-top:.75rem; }
 .scores b { display:block; font-size:1.02rem; }
 .flow-points .note { font-size:.82rem; margin:.75rem 0 0; color:var(--vp-c-text-2); }
 @media(max-width:580px) {
@@ -141,5 +177,12 @@ svg { display:block; width:100%; margin:.35rem auto; background:var(--vp-c-bg); 
   .scores b { font-size:.8rem; }
   .coords { font-size:.69rem; }
   .flow-points .note { margin-inline-end:3rem; }
+  .focus { gap:.25rem .6rem; }
+}
+@media(max-width:420px) {
+  .focus { display:grid; grid-template-columns:1fr 1fr; }
+  .focus select { grid-column:1/-1; width:100%; }
+  .scores { grid-template-columns:1fr; }
+  .scores span { display:flex; justify-content:space-between; }
 }
 </style>
