@@ -1,12 +1,14 @@
 <script setup>
 import {computed,ref,useId,watch} from 'vue'
 import data from '../data/assistant-research-examples.json'
+import {admission} from '../utils/paragraph-coverage.mjs'
 import {selectionView,stateView,policyNames,statusNames,taskNames} from '../utils/assistant-research.mjs'
 const props=defineProps({mode:{type:String,default:'selection'}}),uid=useId()
 const isState=computed(()=>props.mode==='states')
 const question=ref('P01-comparison'),policy=ref('adjacent'),step=ref(6)
 const profile=ref('all'),status=ref('accepted'),job=ref(null)
 const evidence=computed(()=>selectionView(data,question.value,policy.value,step.value))
+const cost=computed(()=>admission(data,question.value,policy.value,step.value))
 const ledger=computed(()=>stateView(data,profile.value,status.value,job.value))
 const profiles=[...new Set(data.states.map(r=>r.profile))]
 const roles={development:'开发',confirmation:'确认'}
@@ -32,6 +34,14 @@ function reset(){question.value='P01-comparison';policy.value='adjacent';step.va
       <label class="ar-step" :for="uid+'-step'">查看到第 {{step}} 个命中 <span>0表示尚未装入；6表示查看完榜单</span><input :id="uid+'-step'" v-model.number="step" type="range" min="0" max="6" step="1" /></label>
       <dl class="ar-metrics" aria-live="polite"><div><dt>已保留段数</dt><dd data-value="items">{{evidence.retained.length}} <small>/ 8</small></dd></div><div><dt>正文UTF-8字节</dt><dd data-value="bytes">{{evidence.bytes}} <small>/ 1200</small></dd></div><div><dt>指定证据段覆盖</dt><dd data-value="coverage">{{evidence.required.length?evidence.covered.length+' / '+evidence.required.length:'不适用'}}</dd></div></dl>
       <p class="ar-note">{{evidence.required.length?'指定段全保留：'+(evidence.allRequired?'是':'否')+'。这不是回答正确率。':'这道题的原因未由材料给出；不把空参考集合计作满分。'}} {{evidence.final?'最终完整提示 '+evidence.saved.input_tokens+' token。':'中间状态不是实际模型输入，没有对应token测量。'}}</p>
+      <div v-if="cost" class="ar-cost" aria-live="polite">
+        <strong>第 {{ step }} 组如果整组放入</strong>
+        <div>段数 <b>{{ cost.priorCount }} + {{ cost.fresh }} = {{ cost.count }}</b>，{{ cost.overCount?'超过上限 '+cost.overCount+' 段':'段数够用' }}</div>
+        <div>字节 <b>{{ cost.priorBytes }} + {{ cost.bytes }} = {{ cost.size }}</b>，{{ cost.overBytes?'超过上限 '+cost.overBytes+' 字节':'字节够用' }}</div>
+        <div v-if="cost.overCount||cost.overBytes">这一组没有放入。上方仍是已保留的数量。</div>
+        <div v-else-if="!cost.fresh">这些段都已经在包里，不再次占用额度。</div>
+      </div>
+      <div v-else class="ar-cost" aria-live="polite">{{ step?'前面已有一组超限，后续不再尝试装入。':'移动滑块，查看第一组要占多少段和字节。' }}</div>
       <div class="ar-columns">
         <article><h4>榜单到这里发生了什么</h4><ol class="ar-decisions"><li v-for="d in evidence.decisions" :key="d.rank" :class="{'ar-cut':d.status==='budget_exceeded'}"><b>第{{d.rank}}位 · {{statusNames[d.status]??d.status}}</b><span>去重后{{d.fresh.length}}段 · {{d.fresh_text_utf8}}字节</span><small v-if="d.limits.length">超过{{d.limits.map(l=>l==='max_items'?'段数':'文本字节').join('、')}}上限</small></li></ol><p v-if="!step" class="ar-empty">还没有考虑任何命中。</p></article>
         <article><h4>评估端指定证据</h4><ul class="ar-required"><li v-for="id in evidence.required" :key="id"><b :class="{'ar-missing':!evidence.retained.includes(id)}">{{evidence.retained.includes(id)?'已在包中':'未在包中'}}</b><p>{{data.paragraphs[id]}}</p></li></ul><p v-if="!evidence.required.length">材料不支持确定原因。最终包是否含限制说明：{{evidence.final?(evidence.saved.metric.limitation_present?'包含':'不包含'):'请查看最终状态'}}。</p></article>
@@ -62,6 +72,8 @@ function reset(){question.value='P01-comparison';policy.value='adjacent';step.va
 </template>
 
 <style scoped>
+.ar-cost{margin:12px 0 18px;padding:14px;border-left:3px solid var(--ar-accent);line-height:1.8;background:var(--vp-c-bg);color:var(--vp-c-text-1);font-size:14px;font-variant-numeric:tabular-nums}
+.ar-cost b{color:var(--ar-accent)}
 .assistant-research{--ar-accent:#17645b;--ar-warn:#984315;min-width:0;margin:32px 0;padding:26px;border:1px solid var(--vp-c-divider);border-top:4px solid var(--ar-accent);border-radius:4px;background:var(--vp-c-bg-soft);color:var(--vp-c-text-1)}
 .assistant-research header,.assistant-research footer{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}.ar-kicker{font:600 12px/1.8 var(--vp-font-family-mono);color:var(--ar-accent)}.ar-origin,footer>span,.ar-note{font-size:12px;color:var(--vp-c-text-2)}.assistant-research h3{font-size:23px;line-height:1.55;margin:14px 0 20px}.assistant-research h4{font-size:15px;line-height:1.7;margin:18px 0 12px}.assistant-research p{font-size:14px;line-height:1.9;overflow-wrap:anywhere}.ar-controls,.ar-columns,.ar-review{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.ar-controls{margin:22px 0}.assistant-research label{display:block;min-width:0;font-size:13px;font-weight:600}.assistant-research select{display:block;width:100%;min-height:44px;margin-top:8px;padding:10px;border:1px solid var(--vp-c-divider);background:var(--vp-c-bg);color:inherit;border-radius:3px;font:inherit}.assistant-research button{min-height:44px;padding:10px 14px;border:1px solid var(--ar-accent);background:var(--vp-c-bg);color:var(--ar-accent);border-radius:3px;font:600 13px var(--vp-font-family-base);cursor:pointer}.assistant-research :is(button,select,input,summary,pre):focus-visible{outline:3px solid var(--ar-accent);outline-offset:3px}.assistant-research select:disabled{opacity:.65}
 .ar-question{padding:16px;margin:22px 0;border-left:3px solid var(--ar-accent);background:var(--vp-c-bg);font-size:15px;line-height:1.9;color:var(--vp-c-text-1)}.ar-step span{display:block;font-size:12px;font-weight:400;color:var(--vp-c-text-2);margin-top:5px}.ar-step input{display:block;width:100%;min-height:44px;accent-color:var(--ar-accent)}.ar-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}.ar-metrics>div,.ar-columns>article,.ar-review>div{min-width:0}.ar-metrics dt,.ar-review dt{font-size:12px;color:var(--vp-c-text-2)}.ar-metrics dd{font:600 27px/1.8 var(--vp-font-family-mono);margin:5px 0;color:var(--ar-accent)}.ar-metrics small{font-size:12px;color:var(--vp-c-text-2)}.ar-review dd{margin:8px 0;font-size:18px;font-weight:600;color:var(--ar-warn)}

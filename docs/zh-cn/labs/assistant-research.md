@@ -68,6 +68,37 @@ python -B -X utf8 labs/123-assistant-research/reader_check_v1.py --output labs/r
 
 `results/evidence-measurement-v1/per-question.jsonl`记录逐题指定段与缺段；`summary.json`记录分母和配对。18题全保留14对16、段落总覆盖32/36相同，不是模型质量分数。严格指定段集合也不等于所有可能的语义等价证据。
 
+### 3.1 一段话需要送到几道题？ {#paragraph-reader}
+
+下载[逐题查段练习包](/labs/paragraph-coverage/paragraph-coverage.zip)和[校验值](/labs/paragraph-coverage/SHA256SUMS.txt)。在新目录解压，进入能看见 `labs` 的那一层。本练习只用 Python 标准库，已有固定的 60 段可见文字与 24 道题的榜单，无需先下载完整主包。
+
+~~~powershell
+python -B -X utf8 labs/123-assistant-research/track_paragraphs.py --paragraph p01a:r2:c2
+python -B -X utf8 labs/123-assistant-research/track_paragraphs.py --question P01-comparison
+~~~
+
+第一条从段号出发，在 `uses` 里找两道都需要这个数值段的题。第二条从题号出发，在 `adjacent` 的第三条决定中找 `before` 和 `would_need`。前者是已有的 6 段、949 字节，后者是整组放入需要的 9 段、1205 字节。第四条决定已经不再试放，`would_need` 留空。
+
+再对照[课上的逐题覆盖表](/zh-cn/course/17-independent-research/assistant-research-project#paragraph-coverage)切换范围。
+
+~~~powershell
+python -B -X utf8 labs/123-assistant-research/track_paragraphs.py --split development
+python -B -X utf8 labs/123-assistant-research/track_paragraphs.py --split confirmation
+~~~
+
+| 范围 | 只取命中段，逐题逐段 | 带相邻段，逐题逐段 | 只取命中段，集齐 | 带相邻段，集齐 |
+| --- | ---: | ---: | ---: | ---: |
+| 开发 | 11/12 | 10/12 | 5/6 | 5/6 |
+| 确认 | 21/24 | 22/24 | 9/12 | 11/12 |
+
+读 `once_anywhere` 时，同一段在这批题里只计一次。读 `hits` 时，同一段出现在两道题的需求里就计两次。把开发和确认两行的分子相加、分母相加，核对不带参数时的 `hits` 和 `complete`。另六道原因未知题只核对限制说明。详细步骤在包内的 `PARAGRAPH_COVERAGE.md`。
+
+### 3.2 两次生成材料包，哪些摘要应该相同？
+
+这次我们用原主包在新目录重做检索。24 份榜单和 48 份 `model-input.json` 与旧记录逐字节一致。48 份 `packet.json` 的摘要却都变了。构建程序每次会分配新的 `packet_id`，它也参加摘要计算。
+
+复查时，先用每份包自己的清单和摘要核对它。再比较记录中的输入、来源绑定、预算等字段。本次逐个对照发现只有编号和相应摘要不同。保留两份原始记录，分别追踪各自的保存回执。若你另做实验遇到摘要变化，要逐字段找原因，不能预先认定只是编号变了。
+
 ## 4 保存结果与模型结果分开读
 
 `results/state-main-v1/`是48组作者复录保存/重开，`state-diagnostics-v1/`核换版、撤权与真实提交边界中断。它们使用实际SQLite和原字节，但候选不是模型生成。
