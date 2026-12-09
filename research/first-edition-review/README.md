@@ -628,3 +628,5 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 2026-12-10。[第三编实验与审校](./math-reader-reread.md)包含 Lab10 全部 70 种分法、解压后实跑六个实验、修复第 313 节的示例边界和深色按钮。另在 Windows PowerShell、PowerShell 和 Git Bash 中[实查第 209 节的姓名引号](../reading/easy-vibe-shell-a-20261210.json)。带引号时解析成功，去掉引号后多个参数导致退出码为 2。逐篇核读[全栈开发六份](../reading/easy-vibe-fullstack-b-20261210.jsonl)、[命令行英与繁中](../reading/easy-vibe-shell-a-20261210.jsonl)和[其他七份](../reading/easy-vibe-shell-b-20261210.jsonl)，[核对筛选边界与字符表示](../reading/easy-vibe-shell-b-20261210.json)。按译本映射，固定文本待核 1,053 项。
 
 [Pages 本地预演](./pages-rehearsal.md)核对 509 个目录页、148 个当前 ZIP 以及两份构建中的 9,123 个搜索定位点。首次清单漏计站点地图，修复后重新构建、独立遍历和浏览器复核。站内保留 119 个当前 ZIP，另外 29 个文件仅在本地准备。尚未公开或验收线上下载。
+
+[调试英与繁中两份译本](../reading/easy-vibe-debug-a-20261210.jsonl)分别读至末尾。对照[第 206 节](../../docs/zh-cn/course/02-computer-python/exceptions-and-debugging.md)的[14 次运行](../reading/easy-vibe-debug-a-20261210.json)发现，旧示例即使在优化模式下跳过断言也会打印通过。临时副本改错公式后得到 0.5，同一组检查在普通模式下能发现，显式抛出异常的布尔值练习则在两种模式下都能发现故意放宽的输入校验。固定文本待核 1,051 项。
