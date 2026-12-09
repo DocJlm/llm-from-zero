@@ -44,7 +44,7 @@ const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
 const review = process.argv[2] ?? 'split-ties'
-assert.ok(['split-ties','part12-profiling','part12-recompute','flow-tracking'].includes(review))
+assert.ok(['split-ties','part12-profiling','part12-recompute','flow-tracking','reading-address'].includes(review))
 const expected = new Map([
   ['只换平票规则',anchor],
   ['谁的满分会消失',anchor],
@@ -56,17 +56,22 @@ if (review!=='split-ties') {
   expected.set('不装训练框架',section+'不装训练框架也能复算')
   expected.set('沿补采记录',section+'profile-recovery')
 }
-if (review==='part12-recompute'||review==='flow-tracking') {
+if (['part12-recompute','flow-tracking','reading-address'].includes(review)) {
   const section = '/llm-from-zero/zh-cn/course/12-training-systems/activation-recompute#'
   expected.set('哪部分还在模型里',section+'storage-overlap')
   expected.set('复算两份并集',section+'storage-union-code')
   expected.set('check_union.py',section+'storage-union-code')
 }
-if (review==='flow-tracking') {
+if (['flow-tracking','reading-address'].includes(review)) {
   const section = '/llm-from-zero/zh-cn/course/16-multimodal/flow-matching#flow-point-errors'
   expected.set('固定编号再换预算',section)
   expected.set('最大偏差点编号',section)
   expected.set('复算脚本',section)
+}
+if (review==='reading-address') {
+  const library = '/llm-from-zero/zh-cn/reading#我的阅读与收藏'
+  expected.set('从分享链接读到一半',library)
+  expected.set('我的阅读与收藏',library)
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
