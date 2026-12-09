@@ -25,6 +25,25 @@ python -B -X utf8 research/first-edition-review/part16-first-statistics.py --out
 
 进入去噪训练前，还要核对每份缓存属于哪组权重。九份缓存的 216 行原图顺序完全相同。只把缓存数组换成同路线另一种子的数组，18 种错配在载入时全部被拒绝。这个对照在临时目录完成。[载入记录](../../research/first-edition-review/part16-conditional-diffusion/cache-control.json) · [复核代码](../../research/first-edition-review/part16-denoiser-cache-control.py)
 
+## 三次训练，换两批起点
+
+先只看 VQ、16 步、引导强度 1。把采样种子从 11 换成 22，三套模型的成功张数分别从 0 到 1、从 0 到 0、从 1 到 0。差值的平均数为零，样本标准差为一张。两次命中分别在第 1377 槽和第 1512 槽。后者属于右下绿方形的第 104 个组内序号，从零起算。该组 128 张图只覆盖 12 个训练变体中的 1 个，总变差距离为 0.9921875。
+
+| 路线 | 训练后的采样作业 | 完成张数 | 通过模板判定 | 通过且符合请求 |
+| --- | ---: | ---: | ---: | ---: |
+| 普通 AE | 24 | 73,728 | 0 | 0 |
+| KL | 24 | 73,728 | 0 | 0 |
+| VQ | 24 | 73,728 | 45 | 11 |
+
+合计 1,728 组请求，每组保留 128 张，均未达到预设的条件成功率、变体覆盖和总变差联合门槛。这个结果限于本题的材料、网络和判定规则。汇总表只列三条潜空间路线，初始网络与像素路线另计。[全部 72 个作业](../../research/first-edition-review/part16-conditional-diffusion/latent-repeats/summary.json) · [按条件查原值、配对差、均值和样本标准差](../../research/first-edition-review/part16-conditional-diffusion/latent-repeats/by-condition.csv)
+
+在仓库根目录复算。第一条只需要标准库。第二条在配套 CPU 环境运行，按原始浮点数组制作[固定联系表](../../research/first-edition-review/part16-conditional-diffusion/sample-contacts/index.json)，包括已复核的像素和初始网络对照。每张图从左到右分红、绿、蓝三组，每组四列对应各条件的前四个输出。前四行是方形，后四行是圆形，各按左上、右上、左下、右下排列。未命中的有效图仍然显示，无效输出留透明格。
+
+```powershell
+python -B -X utf8 research/first-edition-review/part16-generation-statistics.py --routes AE KL VQ --out my-generation
+python -B -X utf8 research/first-edition-review/part16-generation-contacts.py --checked-only --out my-contacts
+```
+
 ## 逐图对照与分批运行记录
 
 对照两次独立训练时，先看同一张原图。训练种子 101、202 的普通 AE 在同一批 216 张训练图上分别有 216 张、0 张通过模板判定。种子 202 的普通 AE 全图平均均方误差为 0.000294，画纯背景的误差为 0.021628。表中 `rmse` 衡量输出到最近模板的距离，`source_image_mse` 衡量输出相对原图的均方误差。选择 `route`、`split` 和 `source_id` 可定位同一幅图的两份结果，KL 使用后验均值。[1,152 对逐图评分](../../docs/public/labs/first-reconstruction/seed-101-202.csv) · [种子 202 的重建与缓存复核](../../research/first-edition-review/part16-first-stage/independent-202.json)
