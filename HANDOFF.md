@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 保持 active，原私有仓库继续备份。[首次加载复用公式](research/first-edition-review/math-lean.md)在普通构建 `5f5beba51` 验证。513 个首次加载页面脚本的磁盘合计从 26,755,447 降到 3,436,822 字节。三篇长文在本地直接打开时，相应脚本的编码响应正文减少 62.69% 至 65.80%。未测整页加速或公网。完整导航仍有 13 个模块超过 500,000 字节，搜索入口也较大。保留构建提示，升级 Vue 或 VitePress 需复核静态节点处理。
+>
+> [新版检查](research/first-edition-review/math-lean-render.json)含 615 项通过的测试、509 个目录页、12,079 处正文区中文内链、2,018 条来源记录、9,141 个搜索目标、441 条查询和 148 个 ZIP。新旧静态页逐页公式摘要一致。428 个有公式的页面均直接打开并由程序触发站内导航，各核 20,030 个公式。真机、外链时效和公式语义未在本批验收。预览已关闭，未公开、未部署。分包预演 `3819ec292` 早于本次改动，发布前需更新。
+>
+> [网页性能九份译文](research/first-edition-review/../reading/easy-vibe-performance-20261210.md)核读完毕，未采信上游案例的提速比例。固定清单 4,206 条中 896 条缺精确记录。先接 `appendix/1-computer-fundamentals/transistor-to-cpu.md` 的英、德、法、日、韩五版，简中见 `research/reading/easy-vibe-root-10.jsonl` 第 2 行。再接 `appendix/4-server-and-backend/api-design.md` 八版，简中见 `research/reading/easy-vibe-root-12.jsonl` 第 1 行。继续相关教程、Notebook 与练习、跨编审校、来源许可、发布构建及线上验收。
+
 > 2026-12-10，Goal 保持 active，仍在原私有仓库。第 1503 节增加[小数末位对判题的影响](research/first-edition-review/field-evidence.md)。从 F01 只改梯度写法，六项中有两项原文与 4 不等，普通解析却都得到 4.0。Lab85 原 29 条样例的 63 份产物逐字节一致，另复查四份历史响应。未改实验合同或下载包，无新增推理或人工签核。旧 1503–1514 审阅及 Lab114 两段完整试听已记录，本次新增练习只做作者复核。
 >
 > [普通构建](research/first-edition-review/field-evidence-render.json)为 `0832e5f4f`，613 项测试通过。三个模拟视口、七档字号、21 个交互时点和三次下载复跑已核。检查 509 个目录页、12,079 处正文区中文内链、2,018 条来源记录、20,030 个公式标记、9,141 个搜索目标、441 条查询和 148 个 ZIP。保留大分块提示，预览已关闭。未测真机或公网，未公开或部署。分包预演 `3819ec292` 早于本批，发布前要重做。

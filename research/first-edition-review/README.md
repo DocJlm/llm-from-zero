@@ -680,3 +680,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 第 1503 节小数原文和业务判题
 
 2026-12-10。[只改梯度末位](./field-evidence.md)含[原检查器与十进制核算](./field-evidence-data.json)、[浏览器切换和下载](./field-evidence.json)、[搜索对照](./field-evidence-index.json)及[普通构建核验](./field-evidence-render.json)。Lab85 的固定案例和已存模型回答均保持原样。另核[九份 TypeScript 译文](../reading/easy-vibe-ts-20261210.md)，189 个模块仅做静态检查。[固定文本清单](../reading-audit-20261108/text-queue.json)还剩 905 条缺精确记录。
+
+## 初次访问的静态公式
+
+2026-12-10。[完整比较和复跑顺序](./math-lean.md)记录同一批公式如何用于初次访问和站内导航。[两版的页面脚本测量](./math-lean-render.json)只比较指定模块。[428 页浏览器验证](./math-lean-routes.json)按实际 DOM 逐式对照。另核[网页性能九份译文](../reading/easy-vibe-performance-20261210.md)，[固定文本清单](../reading-audit-20261108/text-queue.json)还剩 896 条缺精确记录。
