@@ -1,0 +1,38 @@
+{
+  "job": {
+    "id": "D05-U32-PIX--B-cpu-accum--fp32",
+    "group": "D05",
+    "kind": "training_profile",
+    "depends_on": [
+      "D03-U32-PIX--B-cpu-accum--fp32"
+    ],
+    "status": "not_started",
+    "actual_results": null,
+    "config": "U32-PIX--B-cpu-accum--fp32",
+    "model": "U32-PIX",
+    "environment": "B-cpu-accum",
+    "repetitions": 3,
+    "warmup_updates": 10,
+    "measured_updates": 50,
+    "optimizer_updates": 180
+  },
+  "lower_bounds": {
+    "model": "U32-PIX",
+    "trainable_parameters": 286371,
+    "fixed_values": 0,
+    "training_state_tensor_lower_bytes": 5727420,
+    "checkpoint_tensor_payload_lower_bytes": 4581936,
+    "gradient_payload_bytes": 1145484,
+    "ring_sent_bytes_per_rank": {
+      "1": 0,
+      "2": 1145484,
+      "4": 1718226
+    },
+    "actual_peak_bytes": null
+  },
+  "payload_estimate": 80854672,
+  "disk_required": 2248551988,
+  "disk_before": 151383781376,
+  "limit_seconds": 3600,
+  "protocol": "3 serial fresh processes. 10 warmup then 50 measured updates. Measured wall includes inputs, training, clock, logging and boundary checks. CPU data already resident, no device transfer. Fixed diagnostic forward and checkpoint write/readback after the window."
+}
