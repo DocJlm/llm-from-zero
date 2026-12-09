@@ -644,3 +644,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 长文换宽与排版变化后续读
 
 2026-12-10。[续读试验和复跑步骤](./reading-position.md)记录同一浏览器从最近阅读打开五篇文章的 15 次对照、七个示例加载时的偏移和字号调整。普通构建 `a49ae0fd9` 通过 586 项测试，[成品核验](./reading-position-render.json)还将 9,130 个搜索目标逐一对照页面元素。补记[布局七份译文](../reading/easy-vibe-layout-b-20261210.jsonl)和[渲染两份译文](../reading/easy-vibe-rendering-a-20261210.jsonl)，固定文本队列仍有 999 条缺少精确记录。
+
+## 本地全文搜索的索引和网络状态
+
+2026-12-10。[三次构建复核](./search-postings.md)记录压缩前后的词频与评分核对、四次独立会话的首搜和重开耗时、限速途中换词、失败刷新和无匹配提示。普通构建 `2e146eb94` 通过 592 项测试，[250 条查询](./search-status-index.json)在同一构建内逐项一致。本批补记[渲染七份译文](../reading/easy-vibe-rendering-b-20261210.jsonl)及[前端工程两份译文](../reading/easy-vibe-engineering-a-20261210.jsonl)。固定文本清单尚余 990 条缺精确记录。
