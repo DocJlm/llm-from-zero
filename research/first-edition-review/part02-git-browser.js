@@ -1,5 +1,6 @@
 async page=>{
-  const {root,out,width,theme,cases}=__CONFIG__
+  const {root,out,width,theme,cases,merge}=__CONFIG__
+  const sizes=[]
   const errors=[],shots=[],seen=[],hits=[]
   const need=(good,why)=>{if(!good)throw Error(why)}
   page.on('pageerror',e=>errors.push(e.message))
@@ -52,7 +53,33 @@ async page=>{
     need(data.disabled.join()===[false,row.values[1]===row.values[2],!!row.commit_exit,!!row.commit_exit].join(),why)
     seen.push(n)
   }
+  const font=async px=>{
+    const size=await desk.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))
+    need(size===px,'expected font size '+px+' got '+size)
+    sizes.push(size)
+  }
   await inspect(2)
+  if(merge)await font(17)
+  const palette=await desk.evaluate(el=>{
+    const rgb=text=>text.match(/[\d.]+/g).map(Number)
+    const luminance=arr=>{
+      const [r,g,b]=arr.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4)
+      return .2126*r+.7152*g+.0722*b
+    }
+    return ['.head b','.staged b','.save','.feedback','.compare strong','footer'].map(selector=>{
+      const node=el.querySelector(selector)
+      const fg=rgb(getComputedStyle(node).color)
+      let bg
+      for(let p=node;p;p=p.parentElement){
+        const c=rgb(getComputedStyle(p).backgroundColor)
+        if(c.length===3||c[3]===1){bg=c;break}
+        if(c[3]!==0)throw Error('non-solid '+selector)
+      }
+      if(!bg||fg.length!==3)throw Error('unexpected color '+selector)
+      const [a,b]=[luminance(fg),luminance(bg)].sort((a,b)=>b-a)
+      return {selector,fg,bg,contrast:(a+.05)/(b+.05)}
+    })
+  })
   await snapshot('puzzle')
   for(const [label,n] of [['提交暂存内容',6],['暂存',4],['撤回暂存',6],['改成 12 题',7],
     ['改成 10 题',6],['暂存',4],['改成 12 题',5],['提交暂存内容',1],['从头试',0],
@@ -68,6 +95,7 @@ async page=>{
   await settings.click()
   await desk.getByRole('button',{name:'提交暂存内容',exact:true}).press('Space')
   await inspect(6)
+  if(merge)await font(22)
   await snapshot('committed')
   await search('改查询结果影响了原备注','classes-and-objects')
   const qa=page.locator('main details').filter({hasText:'check_book_find.py'})
@@ -77,5 +105,31 @@ async page=>{
   await page.goto(start+'git-and-reading-projects')
   await desk.waitFor()
   await inspect(2)
-  return {width,theme,hits,shots,seen,errors}
+  let entry
+  if(merge){
+    await font(22)
+    await settings.click()
+    await page.locator('#reading-preferences input').first().press('Home')
+    await settings.click()
+    await font(16)
+    await inspect(2)
+    await settings.click()
+    await page.locator('#reading-preferences').getByRole('button',{name:'恢复默认'}).click()
+    await settings.click()
+    await font(17)
+    await inspect(2)
+    const lab=page.getByRole('link',{name:'Lab02 参数计数',exact:true})
+    await lab.click()
+    await page.waitForURL(root+'/labs/count-model-parameters')
+    const back=page.getByRole('link',{name:'Git 合并练习',exact:true})
+    await back.click()
+    await page.waitForURL(url=>url.pathname.endsWith('/git-and-reading-projects')&&url.hash!=='')
+    entry=decodeURIComponent(new URL(page.url()).hash.slice(1))
+    const target=page.locator('[id="'+entry+'"]')
+    await target.waitFor()
+    need((await target.innerText()).includes('两边都能数参数'),'bad return target')
+    need((await page.locator('main').innerText()).includes('git merge --no-ff --no-commit wider'),'merge command missing')
+    need(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),'merge overflow')
+  }
+  return {width,theme,hits,shots,seen,errors,entry,sizes,palette}
 }

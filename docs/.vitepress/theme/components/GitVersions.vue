@@ -126,7 +126,7 @@ button:focus-visible { outline: 3px solid var(--vp-c-brand-1); outline-offset: 2
 .feedback { padding: .25em 0 .75em; color: var(--ink); font-weight: 550; }
 .results { align-items: stretch; gap: 1em; padding-block: .85em; border-block: 1px solid var(--line); }
 .reading { display: grid; flex: 1 1 9em; grid-template-columns: repeat(auto-fit,minmax(min(100%,8em),1fr)); gap: .65em; }
-.reading strong { display: block; color: var(--ink); font-size: 1.28em; }
+.reading strong { display: block; color: var(--ink); font-size: 1.28em; white-space: nowrap; }
 .reading div:last-child strong { color: var(--ochre); }
 .compare { flex: 1.6 1 17em; font-size: .88em; }
 .compare > div { display: flex; justify-content: space-between; align-items: center; gap: .4em; flex-wrap: wrap; padding: .25em 0; overflow-wrap: anywhere; }
@@ -137,9 +137,15 @@ button:focus-visible { outline: 3px solid var(--vp-c-brand-1); outline-offset: 2
 footer { padding: .65em 0; color: var(--vp-c-text-2); }
 @container (width < 28em) {
   .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .actions button { padding-inline: .18em; }
+  .actions button { padding-inline: .1em; }
   .copies b { font-size: 1.65em; }
   .copies { font-size: .93em; }
-  .reading { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .reading { flex-basis: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (width < 13em) {
+  .reading { grid-template-columns: 1fr; }
+  .reading > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25em; }
+  .actions { gap: .35em; }
+  .actions button { font-size: .89em; }
 }
 </style>

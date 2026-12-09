@@ -1,6 +1,6 @@
 """Re-check lesson listings, anchors and the built search index without replacing earlier receipts."""
 import re
-import json
+import sys
 import runpy
 from html import unescape
 from importlib import import_module
@@ -14,7 +14,8 @@ DIST=review.deploy.NORMAL
 
 
 def listings(chapter):
-    path=DIST/"zh-cn/course/02-computer-python"/(chapter+".html")
+    path=(DIST/"zh-cn/course/02-computer-python"/(chapter+".html")).resolve()
+    assert DIST in path.parents
     source=BOOK["fences"](chapter)
     html=path.read_text("utf8").split("<main",1)[1].split("</main>",1)[0]
     blocks=re.findall(r'<pre\b[^>]*>.*?<code\b[^>]*>(.*?)</code>.*?</pre>',html,re.S)
@@ -27,9 +28,10 @@ def listings(chapter):
     return dict(source=BOOK["sources"][chapter],html=digest(path),blocks=len(blocks))
 
 
-def main():
-    build=read(HERE/"part02-git-build.json")
-    tests=read(HERE/"part02-git-test.json")
+def main(merge):
+    stem="part02-git-merge" if merge else "part02-git"
+    build=read(HERE/(stem+"-build.json"))
+    tests=read(HERE/(stem+"-test.json"))
     guard=read(HERE/"part02-book-checks.json")
     actual=read(HERE/"part02-git.json")
     assert tests["commit"]==build["commit"] and tests["exit"]==build["exit"]==tests["skipped"]==tests["fail"]==0
@@ -41,8 +43,14 @@ def main():
     pages={name:listings(name) for name in ["classes-and-objects","git-and-reading-projects"]}
     assert all(guard["after"]["hashes"][k]==v["source"] for k,v in pages.items())
     assert actual["chapters"]["git-and-reading-projects"]==pages["git-and-reading-projects"]["source"]
+    if merge:
+        exercise=read(HERE/"part02-git-merge.json")
+        assert exercise["chapters"]=={"git-and-reading-projects":pages["git-and-reading-projects"]["source"]}
+        assert not exercise["unmerged"] and exercise["commits"]==4
+        assert [check["exit"] for check in exercise["checks"]]==[0,0,0,1,0,0]
+        pages["count-model-parameters"]=listings("../../labs/count-model-parameters")
     site=review.verify_site(DIST)
-    assert site["checks"]["checked"]["source_entries"]==2010
+    assert site["checks"]["checked"]["source_entries"]==(2011 if merge else 2010)
     ids=review.sections(DIST/"assets/chunks"/site["search"]["name"])
     assert any("git-and-reading-projects#明明改回了原样" in k for k in ids)
     for key in pages:
@@ -54,6 +62,8 @@ def main():
 if __name__=="__main__":
     if not __debug__:
         raise RuntimeError("requires assertions")
-    data=main()
-    write(Path(__file__).with_suffix(".json"),data)
+    assert sys.argv[1:] in ([],["--merge"])
+    merge=sys.argv[1:]==["--merge"]
+    data=main(merge)
+    write(HERE/("part02-git-merge-render.json" if merge else "part02-git-render.json"),data)
     print(data["checks"]["checks"]["body_local_links"],data["search_sections"],data["pages"])
