@@ -14,9 +14,21 @@ const read = name => JSON.parse(readFileSync(new URL(name,import.meta.url)))
 const parent = realpathSync(process.argv[2])
 assert.equal(dirname(parent),realpathSync('tmp'))
 assert.match(basename(parent),/^pages-[a-zA-Z0-9]+$/)
-const receipt = read('./search-parts-stage.json')
+// A subsequent review can supply a different pair of receipts and frozen queries.
+const review = process.argv[3] ?? 'search-parts'
+assert.ok(['search-parts','split-ties-fit'].includes(review))
+const receipt = read('./'+review+'-stage.json')
 assert.equal(sha(readFileSync(join(parent,'manifest.json'))),receipt.manifest_sha256)
-const normal = read('./search-parts-index.json')
+const original = read('./search-parts-index.json')
+const normal = review === 'search-parts' ? original : read('./split-ties-index.json')
+const queries = normal.checks ?? [
+  ...original.checks.map(({query})=>({query})),
+  ...normal.hits.map(({q})=>({query:q}))
+]
+if (!normal.checks) {
+  assert.equal(normal.priorChecks,original.checks.length)
+  assert.equal(normal.hits.length,3)
+}
 const address = 'http://127.0.0.1:4268/llm-from-zero/'
 
 async function check(root, serve) {
@@ -60,7 +72,7 @@ async function check(root, serve) {
 }
 
 const [a,b] = await Promise.all([check(resolve('docs/.vitepress/dist'),false),check(join(parent,'pages'),true)])
-assert.equal(a.source,normal.sourceSHA256)
+assert.equal(a.source,normal.sourceSHA256 ?? normal.source)
 const old = a.all, fresh = b.all
 const ids = new Map(Object.entries(fresh.documentIds).map(([id,url])=>[url,Number(id)]))
 assert.equal(ids.size,fresh.documentCount)
@@ -96,11 +108,12 @@ const options={fields:['title','titles','text'],storeFields:['title','titles'],t
 const left=MiniSearch.loadJS(old,options), right=MiniSearch.loadJS(fresh,options)
 const loader=makeLoader(globalThis,p=>b.responses.get(p.fileName))
 const parts=loader.loadJSON(b.json,options)
-const checks=[]
+const checks=[], aggregate=createHash('sha256')
 try {
-  for(const {query,sha256} of normal.checks) {
+  for(const {query,sha256} of queries) {
     const before=left.search(query), full=right.search(query), actual=await parts.search(query)
-    assert.equal(sha(JSON.stringify(before)),sha256)
+    if (normal.checks) assert.equal(sha(JSON.stringify(before)),sha256)
+    aggregate.update(JSON.stringify([query,before])+'\n')
     assert.deepEqual(actual,full,query)
     assert.equal(before.length,full.length)
     assert.deepEqual(new Set(before.map(r=>r.id)),new Set(full.map(r=>r.id)))
@@ -108,10 +121,11 @@ try {
     checks.push({query,hits:actual.length,top16,sha256:sha(JSON.stringify(actual))})
   }
 } finally {loader.clear()}
+if (!normal.checks) assert.equal(aggregate.digest('hex'),normal.result_sha256)
 const result={commit:receipt.commit,asset:b.asset,sourceSHA256:b.source,terms:old.index.length,postings,
   documents:ids.size,remapped:convert.filter((j,i)=>i!==j).length,probes:checks.length,
   changedTop16:checks.filter(r=>!r.top16).map(r=>r.query),parts:b.resources.length,
   checker:sha(readFileSync(new URL(import.meta.url))),resources:b.resources,checks,
   scope:'普通构建与预演版按锚点逐项比对词频、字段长度、标题和命中集合。预演版清单和各分组逐个核 HTTP 字节，完整检索与按需检索对照使用同一预演输出。'}
-writeFileSync(new URL('search-parts-pages.json',import.meta.url),JSON.stringify(result,null,2)+'\n')
+writeFileSync(new URL(review+'-pages.json',import.meta.url),JSON.stringify(result,null,2)+'\n')
 console.log(result.parts,result.probes,result.changedTop16,result.postings,result.remapped)
