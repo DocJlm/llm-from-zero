@@ -1,5 +1,7 @@
 """Small exact checks for the public parameter-accounting exercise."""
 import json
+from tempfile import TemporaryDirectory
+from storage import inspect_header, worked_examples
 import subprocess
 import sys
 import unittest
@@ -29,12 +31,27 @@ class ParameterBudgetTests(unittest.TestCase):
         self.assertEqual(result["total_parameters"], 70_426_624)
         self.assertEqual(result["non_embedding_parameters"], 18_915_328)
         self.assertEqual(result["parameter_bytes"]["fp16_or_bf16"], 140_853_248)
-        # Metadata from the pinned historical safetensors header, not a load.
-        stored_elements = 95_592_496
-        historical_masks = 6 * 2048 * 2048
-        historical_rotary_frequencies = 6 * 8
-        self.assertEqual(stored_elements - historical_masks - historical_rotary_frequencies,
-                         result["total_parameters"])
+        a, b = worked_examples().values()
+        self.assertEqual(a, dict(elements=95_592_502, payload=166_019_180, header=10_672, scalars=6))
+        self.assertEqual(b, dict(elements=70_426_624, payload=281_706_496, header=8_680, scalars=0))
+        self.assertEqual(a["elements"] - 6 * (2048**2 + 8 + 1), result["total_parameters"])
+        self.assertEqual(a["payload"] + a["header"], 166_029_852)
+        self.assertEqual(b["payload"] + b["header"], 281_715_176)
+
+    def test_scalar_is_one_value_but_a_zero_length_axis_is_empty(self):
+        fields = {"scalar": {"dtype":"F16", "shape":[], "data_offsets":[0, 2]},
+                  "empty": {"dtype":"F32", "shape":[0], "data_offsets":[2, 2]},
+                  "mask": {"dtype":"U8", "shape":[2, 2], "data_offsets":[2, 6]}}
+        with TemporaryDirectory() as d:
+            path = Path(d) / "example.safetensors"
+            header = json.dumps(fields).encode()
+            prefix = len(header).to_bytes(8, "little") + header
+            path.write_bytes(prefix + bytes(6))
+            self.assertEqual(inspect_header(path),
+                             dict(elements=5, payload=6, header=len(prefix), scalars=1))
+            path.write_bytes(prefix + bytes(5))
+            with self.assertRaises(ValueError):
+                inspect_header(path)
 
     def test_sharing_removes_one_matrix_and_only_one_matrix(self):
         untied = describe(Architecture())

@@ -10,11 +10,19 @@ prerequisites:
     title: 模型、参数、训练
     link: /zh-cn/course/01-understanding-models/model-parameters-training
 related:
+  - model-pythia
+  - lab-checkpoint-observer
   - resource-memory-ledger
 hardware: CPU；Python 3.10+ 标准库；无需下载权重或安装 PyTorch
 code: labs/02-model-budget/count_model.py
 sourceChecked: 2026-09-19
 sources:
+  - title: Pythia-70M · step143000
+    url: https://huggingface.co/EleutherAI/pythia-70m/tree/de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852
+    version: de3e4e2d，与模型卡所在提交逐个比较共有张量。
+  - title: Safetensors · 文件格式
+    url: https://github.com/safetensors/safetensors#format
+    version: 2026-12-09 核对头部长度、字节区间和零维标量。
   - title: Pythia-70M 模型配置与模型卡
     url: https://huggingface.co/EleutherAI/pythia-70m/tree/a39f36b100fe8a5377810d56c3f4789b9c53ac42
     version: a39f36b100fe8a5377810d56c3f4789b9c53ac42
@@ -179,7 +187,7 @@ python labs/02-model-budget/count_model.py --width 1024 --feedforward 4096
 
 为了把结果交给后续程序处理，可以添加 `--json`。得到的是配置、各项计数、字节估算和未计算项目，没有训练日志或生成文本。
 
-## 存在文件里的数字不一定都是参数
+## 存在文件里的数字不一定都是参数 {#stored-elements}
 
 有些模型文件还保存不参与训练的固定表，称为**缓冲区**（buffer）。例如，“当前位置不能看后面的位置”可以保存成一个由 0 和 1 组成的因果掩码。它占空间，但不是优化器要学会的数字。
 
@@ -187,10 +195,28 @@ python labs/02-model-budget/count_model.py --width 1024 --feedforward 4096
 
 - 六张 $2048\times2048$ 的掩码，共 $25\,165\,824$ 个 U8 元素，每个占一字节。
 - 六组旋转位置编码频率，每组 8 个数，共 48 个 FP16 元素。
+- 六个名叫 `masked_bias` 的标量，每层一个，共 6 个 FP16 元素。标量就是单独一个数。它的形状写成 `[]`，表示没有坐标轴，一个值就够了。形状 `[0]` 才表示有一条长度为零的轴，里面一个值也没有。
 
-合计是 $95\,592\,496$ 个存储元素。因此某个界面把文件中所有元素一起计数时，可能显示约 95.6M。它与模型卡的 70.4M 可以同时出现，关键在于**统计的是参数，还是文件中的全部张量元素**。这组缓冲区是该历史文件的情况，不代表每个版本都会这样保存。
+把这三项加回去，文件一共存了 **95,592,502** 个元素。核对资料时还会遇到 95,592,496 这个数。它恰好少了六个标量。可以直接检查每个标量的起止偏移量，二者相差两个字节，正好容得下一个 FP16 数。仅凭这个差值，不能断定平台内部使用了哪段计数代码。
 
-对应源码把这两类表登记为 `register_buffer`；真正的线性层权重则是参数。没有加载权重，也可以从 safetensors 头部记录的名称、形状和数据类型核对这件事。[模型文件](https://huggingface.co/EleutherAI/pythia-70m/tree/a39f36b100fe8a5377810d56c3f4789b9c53ac42)、[对应实现](https://github.com/huggingface/transformers/blob/v4.24.0/src/transformers/models/gpt_neox/modeling_gpt_neox.py)
+[对应的历史源码](https://github.com/huggingface/transformers/blob/v4.24.0/src/transformers/models/gpt_neox/modeling_gpt_neox.py)用 `register_buffer` 登记了这三类数据。线性层的权重属于模型参数。要判断一个数字算不算参数，需要结合代码看它怎样登记和使用。
+
+### 存得更多，文件反而更小？
+
+在刚才的解压目录里运行下面这条命令。它根据两份固定文件的布局和已知头部长度复算大小，只用 Python 标准库，不联网。
+
+```bash
+python labs/02-model-budget/storage.py
+```
+
+| 固定提交 | 存储元素 | 张量数据（字节） | 含长度字段的文件头（字节） | 全文件（字节） |
+|---|---:|---:|---:|---:|
+| [a39f36b1](https://huggingface.co/EleutherAI/pythia-70m/tree/a39f36b100fe8a5377810d56c3f4789b9c53ac42) | 95,592,502 | 166,019,180 | 10,672 | 166,029,852 |
+| [de3e4e2d](https://huggingface.co/EleutherAI/pythia-70m/tree/de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852) | 70,426,624 | 281,706,496 | 8,680 | 281,715,176 |
+
+第一行的参数和频率、标量各占两个字节，掩码每个元素占一个字节。所以第一行的张量数据占 $(70{,}426{,}624+48+6)\times 2+25{,}165{,}824$ 字节。第二行只存参数，每个占四个字节。多存的掩码和其他缓冲区比省下的参数字节少，第一份文件反而更小。
+
+如果手头已有其中一份 `model.safetensors`，可在命令末尾加一个空格，再加带引号的文件路径。此时脚本读取本地文件头，按形状和类型复算，并检查张量区间与文件长度。它只能检查本例用到的三种类型，不能证明两个文件里的数值相同。要回答最后这个问题，继续看[同一步的两份权重怎样比较](../models/pythia#same-step)。
 
 ## 出错时检查什么
 

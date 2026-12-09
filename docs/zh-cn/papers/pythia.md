@@ -17,6 +17,9 @@ related:
   - lab-checkpoint-observer
   - lab-count-model-parameters
 sources:
+  - title: Pythia · 表 12 对照的原始评测记录
+    url: https://github.com/EleutherAI/pythia/blob/a19eecb807ec2c79a39ebf18108816e6ffffc1d5/evals/pythia-v1/pythia-1.4b-deduped/five-shot/1.4b-deduped-5shot_step143000.json
+    version: a19eecb8，1.4B 去重版，5-shot，step143000，results.arc_easy。
   - title: Pythia 论文正文与附录
     url: https://arxiv.org/abs/2304.01373v2
     version: v2，34页
@@ -162,7 +165,9 @@ B：0, 0, 0, 1, 1, 1, 2, 3
 
 一次具体核对可以说明为什么要看原始记录：v2 PDF 表 12 的 1.4B 去重版、5-shot、ARC-Easy 行印成约 $0.633\pm0.001$；固定提交的[对应 JSON](https://github.com/EleutherAI/pythia/blob/a19eecb807ec2c79a39ebf18108816e6ffffc1d5/evals/pythia-v1/pythia-1.4b-deduped/five-shot/1.4b-deduped-5shot_step143000.json)中，`acc` 为约 0.632997，`acc_stderr` 为约 0.009890。两者的误差数字并不一致。
 
-因此引用结果时，应标明自己使用的记录版本与字段，不静默把论文数字改成另一个数字，也不把排版值当成不可质疑的事实。这样的核对比多写一段“论文非常严谨”更有帮助。
+现在自己排除一个可能。沿着 `results → arc_easy` 再看归一化选项分数那一对字段。`acc_norm` 约为 0.638047，`acc_norm_stderr` 约为 0.009861。两个标准误差都保留三位小数，都会写成 0.010。仅仅换用另一对字段，仍解释不了表中的 0.001。至于是排版还是用了其他评测记录，还缺少从评测到制表的完整证据。
+
+读[三句话的汇总对照](../labs/checkpoint-observer#per-item)也可以练习同一个动作。拿到一个平均数，先找原始字段和分母，再判断它和另一个平均数能不能直接比较。
 
 ## 后续：PolyPythias 怎么检查“这次只是运气好”
 

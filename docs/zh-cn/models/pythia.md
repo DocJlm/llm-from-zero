@@ -22,6 +22,12 @@ related:
   - lab-checkpoint-observer
   - resource-memory-ledger
 sources:
+  - title: Pythia-70M · 模型卡所在提交
+    url: https://huggingface.co/EleutherAI/pythia-70m/tree/a39f36b100fe8a5377810d56c3f4789b9c53ac42
+    version: a39f36b1，核对 76 个共有张量和额外 18 个缓冲张量。
+  - title: Pythia-70M · step143000
+    url: https://huggingface.co/EleutherAI/pythia-70m/tree/de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852
+    version: de3e4e2d，与模型卡所在提交逐个比较共有张量。
   - title: Pythia 原始论文
     url: https://arxiv.org/abs/2304.01373v2
     version: v2，2023-05-31
@@ -188,6 +194,16 @@ $$
 同样叫 `step3000`，也必须看模型版本。Pythia 的早期 v0 和后来的 v1 调整过部分规模的 batch、检查点安排和训练实现。旧版的一步可能处理不同数量的 token，不能把所有名字里的步数直接乘上 v1 的 batch。
 
 本书[检查点观察实验](../labs/checkpoint-observer)使用标准 Pythia-70M 的三个固定提交，并让三个模型用同一个分词器、同一批短句和同一评分代码。它不需要自己完成 300B token 的预训练，就能观察训练留下的结果。
+
+### 同一步，为什么下载到了两个不同的文件？ {#same-step}
+
+模型卡把 `main` 和 `step143000` 对应到同一个训练终点。2026 年 12 月 9 日核对标准版 70M 仓库时，154 个训练步分支之外还有一个 `main`。它当时指向 [a39f36b1](https://huggingface.co/EleutherAI/pythia-70m/tree/a39f36b100fe8a5377810d56c3f4789b9c53ac42)，而 `step143000` 指向 [de3e4e2d](https://huggingface.co/EleutherAI/pythia-70m/tree/de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852)。因此不能把第 155 个分支当作又训练了一次。
+
+先核文件。两份 `model.safetensors` 的 SHA-256 不同，文件大小相差 115,685,324 字节。再看[文件头的逐项算式](../labs/count-model-parameters#stored-elements)，前者用 FP16 保存参数，多带了 18 个缓冲张量，后者用 FP32 保存参数。两边的模型配置文件、分词器 JSON 分别对应相同的 Git 文件对象。
+
+最后核数值。先按张量的名字配对，核对形状，再把较窄的 FP16 数转为 FP32 比较。76 对同名张量里，70,426,624 个数逐个相等，最大绝对差为 0。反过来先把 FP32 舍入到 FP16，可能抹掉原有的细小差别，所以不能只做反方向的检查。
+
+这里确定了这两份文件中共有的参数值一致。换一套推理代码、精度或分词设置，输出仍可能变化。复现实验时记下完整的提交号和文件名，别让下一次运行跟着分支移动。
 
 ## PolyPythias：一次顺利训练能代表多少次
 
