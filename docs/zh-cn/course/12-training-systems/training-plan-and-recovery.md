@@ -48,6 +48,10 @@ sources:
     version: 2.8固定实现，写入完成、metadata与覆盖条件
 ---
 
+<script setup>
+import ResumeCursor from '../../../.vitepress/theme/components/ResumeCursor.vue'
+</script>
+
 # 选一套能训练、也能接着训练的方案
 
 学习助手已经能分片、分层、分配数据。现在有人给你两份方案：一份用了两张卡，单步更快；另一份省下很多状态，能处理更长的输入。你该选哪份？
@@ -56,7 +60,7 @@ sources:
 
 本章用一份小小的资源题把这些问题放到一起。数值是题目给定的假设，便于手算；它们不是某张 GPU 的成绩。随后再看真实保存接口怎样处理分片，以及应用必须自己保存什么。
 
-下载[第十二编训练系统实验包](/labs/training-systems/training-systems.zip)，从解压后包含 `labs` 的目录运行。Lab72 保留了失败与成功的两套记录。可对照各进程完成的工作，再决定一次恢复应从何处开始。
+下载[第十二编训练系统实验包](/labs/training-systems/training-systems.zip)。第 6 节可以先[用一个权重试着恢复](#resume-cursor)，第 10 节再[核对实际记录](#resume-records)。Lab72 记录了两个进程各做了哪些工作，Lab73 记录了分片里的参数和动量。
 
 ## 1. 先约定大家完成的是同一份工作
 
@@ -239,6 +243,99 @@ B最早结束，但占用的设备秒多于A。C容量更低，在这组假设�
 
 数据加载器可能提前取出下一批，但取出不等于这批已经用于更新。恢复游标若按prefetch最远位置保存，就可能跳过从未训练的样本。先定义“提交到哪条数据”，再选择加载器的状态接口。
 
+### 两处错误碰巧抵消了 {#resume-cursor}
+
+接着训练后，权重和动量都跟连续训练一样，能放心去睡觉了吗？先只看一步，再多看一步。
+
+暂时放下上面的 Adam 和大模型。这里的模型只有一个数，叫权重 `w`，无论给它哪条记录，它都预测 `w`。从 0 号开始，每次依次取两条。八条记录的目标值是 `2, 6, 1, 3, 3, 5, -1, 1`。**游标指向下一条还没用于更新的记录**。游标等于 8 时已经读完。
+
+每条记录的损失是预测误差的平方除以 2，两条损失取平均。因此梯度就是当前权重减去两条目标的平均值。每次更新只做三笔计算。
+
+1. 梯度 `g = w - 目标均值`。
+2. 把上一次动量留一半，加上本次梯度，得到新动量 `v = 旧动量 / 2 + g`。
+3. 用新动量调整权重，`w = 旧权重 - v / 2`。
+
+开始时权重、动量都是 0。第 1 步用 0、1 号，目标均值为 4，梯度为 −4，动量变成 −4，权重变成 2。假设加载器已把 2、3 号也取到手里，但还没用它们训练。保存时应该写入游标 2。若按预取进度写入 4，重启后这两条就没机会参与更新了。
+
+先分别勾选两种错误，观察第 2 步的权重偏向哪边。再同时勾选，看哪一步才露出差异。
+
+<ResumeCursor />
+
+<details class="check-question">
+<summary>为什么两种错误一起出现，第 2 步反而对上了？</summary>
+
+正常接着读时，2、3 号的目标是 1 和 3，均值正好等于权重 2，梯度为 0。旧动量留下的 −2 让权重从 2 走到 3。
+
+同时犯两个错时，4、5 号的均值是 4，梯度变成 −2。旧动量被清空，这次的新动量仍是 −2，权重仍是 3。**相同的 −2，一次来自历史，一次来自读错的那批数据。** 此时两边的游标已经分别到了 4 和 6。
+
+第 3 步，正常路径读 4、5 号，梯度为 −1，动量为 −2，权重升到 4。错误路径读 6、7 号，梯度为 3，动量为 2，权重降到 2。只核第 2 步的权重和动量会漏掉这个错误，逐步核样本编号和梯度就能更早发现。
+
+</details>
+
+### 关掉进程再接着算 {#resume-process}
+
+在一个新目录里把这段代码保存成 `resume_pair.py`。只用 Python 标准库。每行数字依次是**更新号、两条样本的编号、梯度、新动量、新权重**。这道题的数据顺序和更新规则已经写死在程序里，没有其他随机状态。
+
+```python
+import json
+import sys
+from pathlib import Path
+
+targets = [2, 6, 1, 3, 3, 5, -1, 1]
+file = Path("step1.json")
+
+
+def advance(state):
+    i = state["cursor"]
+    a, b = targets[i:i + 2]
+    g = state["w"] - (a + b) / 2
+    v = state["v"] / 2 + g
+    w = state["w"] - v / 2
+    step = state["step"] + 1
+    print(step, (i, i + 1), g, v, w)
+    return dict(step=step, cursor=i + 2, v=v, w=w)
+
+
+if sys.argv[1:] == ["save"]:
+    start = dict(step=0, cursor=0, v=0, w=0)
+    first = advance(start)
+    with file.open("x", encoding="utf8") as out:
+        json.dump(first, out)
+    second = advance(first)
+    advance(second)
+elif sys.argv[1:] == ["compare"]:
+    saved = json.loads(file.read_text("utf8"))
+    for name, changes in [
+        ("完整", {}),
+        ("清空动量", {"v": 0}),
+        ("跳过一批", {"cursor": 4}),
+        ("两处都改", {"v": 0, "cursor": 4}),
+    ]:
+        print(name)
+        second = advance({**saved, **changes})
+        advance(second)
+else:
+    raise SystemExit("请指定 save 或 compare")
+```
+
+在该目录分两次执行。第一条把第 1 步的四个数写进 `step1.json`，随后在内存里连续算完第 2、3 步作为参照。文件已存在时程序会拒绝覆盖。第二条命令启动新进程，只从这个文件取回保存状态，再从同一份状态分别出发。
+
+```powershell
+python -B -S -X utf8 resume_pair.py save
+python -B -S -X utf8 resume_pair.py compare
+```
+
+把各条路径最后一列抄出来，按行对照。只露出第 2 步权重这一列，猜猜哪两行会认错。
+
+| 恢复方式 | 第 2 步样本编号 | 第 2 步权重 | 第 3 步权重 |
+| --- | --- | ---: | ---: |
+| 完整 | 2、3 | 3 | 4 |
+| 清空动量 | 2、3 | 2 | 3 |
+| 跳过一批 | 4、5 | 4 | 3 |
+| 两处都改 | 4、5 | 3 | 2 |
+
+只按第 3 步权重分组，又会把中间两行归到一起。去[检查点与训练恢复](/zh-cn/course/04-neural-networks/checkpoints-and-resume#漏一项状态-具体从哪一步分开)对照一个真正带学习率调度器的六步实验，看看那里哪项遗漏会晚一步才显现。
+
 ## 7. 分片文件由谁写，什么时候算完成
 
 Distributed Checkpoint，简称DCP，处理的是按目标布局保存和加载状态。这里采用PyTorch 2.8的固定接口。
@@ -358,6 +455,48 @@ rank专有的RNG或游标也需要独立的命名和归属。不能让各rank用
 模型、dtype、shape和计时边界不一致的几个实验，不能按各自一个数字排“最佳系统”。复用它们的机制结论就够了，不需要为了综合章节把旧训练全部重跑。
 
 失败成本也不能消失。前面性能观察实验首跑已经完成30次更新、360个有效目标，之后trace导出检查失败。保留原结果后，只补采缺少的4次更新、48个目标；累计工作为34次更新、408个目标，而不是只算最后一次成功。正常计时与带诊断的补采也分别保存，不能混成同一组速度样本。
+
+### 两次调用等于连续两步吗？ {#resume-records}
+
+用本章开头的实验包做一次核对。在解压后含有 `labs` 的目录里新建 `read_boundary.py`，粘贴下列代码，运行 `python -B -S -X utf8 read_boundary.py`。先找是谁完成了更新，再看这份记录能支持怎样的结论。
+
+```python
+import json
+from pathlib import Path
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+base = Path("labs/72-data-parallel-training/results")
+for version in ("reference-v1", "reference-linux-v1"):
+    folder = base / version
+    print(version, read(folder / "run.json")["status"])
+    for role in ("reference", "rank-0", "rank-1"):
+        log = read(folder / (role + "-progress.json"))
+        steps = log["actual"]["optimizer_step"]
+        print(role, log["current"], steps["completed"])
+
+folder = Path("labs/73-sharded-training-state/results/reference-v1")
+ckpt = read(folder / "checkpoint.json")
+print("保存时的步号", ckpt["step"])
+for rank in ckpt["ranks"]:
+    items = list(rank["parameters"].values())
+    print(rank["rank"], [sum(len(x[k]) for x in items)
+                         for k in ("p", "m", "v")])
+```
+
+前两组输出的最后一列是各自完成的优化器调用数。
+
+| Lab72 目录 | 整次运行 | 全批参照 | 进程 0 | 进程 1 |
+| --- | --- | ---: | ---: | ---: |
+| `reference-v1` | failed | 2 | 0 | 0 |
+| `reference-linux-v1` | complete | 2 | 2 | 2 |
+
+第一组两个进程都停在 `init_process_group`，全批参照已经算完。第二组两个进程都完成了 A、B 两例，每例的两边合作完成同一次更新。**A 和 B 各从初值出发**，不能把两个进程的次数加成四步，也不能拿 B 当作接在 A 后面的第二步。[两份数据怎样合成一次更新](/zh-cn/course/12-training-systems/data-parallel-training)列出了这两例的有效目标和梯度比较。
+
+再读最后三行。Lab73 的步号是 3，两个分片中，参数、一阶矩、二阶矩的有效数目分别是 `[8, 8, 8]` 和 `[5, 5, 5]`。每种各有 13 个数。起始步号 2 是实验给定的条件，只做了一次逻辑更新。这个脚本只清点字段和长度。要核对数值、分片归属和共享关系，继续看[分片状态实验](/zh-cn/course/12-training-systems/sharded-training-state)。
 
 ### 自己做一次完整设计
 
