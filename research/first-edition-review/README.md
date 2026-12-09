@@ -648,3 +648,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 本地全文搜索的索引和网络状态
 
 2026-12-10。[三次构建复核](./search-postings.md)记录压缩前后的词频与评分核对、四次独立会话的首搜和重开耗时、限速途中换词、失败刷新和无匹配提示。普通构建 `2e146eb94` 通过 592 项测试，[250 条查询](./search-status-index.json)在同一构建内逐项一致。本批补记[渲染七份译文](../reading/easy-vibe-rendering-b-20261210.jsonl)及[前端工程两份译文](../reading/easy-vibe-engineering-a-20261210.jsonl)。固定文本清单尚余 990 条缺精确记录。
+
+## 按需下载搜索词条与本地分包预演
+
+2026-12-10。[分组与复跑说明](./search-parts.md)把首搜、第一次换词和重复换词分别计时。普通版首搜中位数从 895 降至 389 毫秒，第一次换词从 236 增至 328.5 毫秒。[两套成品复核](./search-parts-summary.json)对照 422 条查询、148 个实验包和三个视口的跳转及下载。补记[前端工程七份译本](../reading/easy-vibe-engineering-b-20261210.jsonl)和[共享行映射](../reading/easy-vibe-engineering-b-20261210.json)，[固定文本队列](../reading-audit-20261108/text-queue.json)还剩 983 条缺精确记录。
