@@ -23,6 +23,20 @@ for(const row of oracle.cases)test(`evidence bases p=${row.p} ${row.relation} ma
   const crossSquared=r.bases.U.reduce((sum,u)=>sum+r.bases.V.reduce((vsum,v)=>vsum+dot(u,v)**2,0),0)
   assert.equal(String(crossSquared),r.sum_sigma_squared);assert.equal(r.model_execution,false)
 })
+test('unit, tilted and perpendicular directions agree with independent rational arithmetic',()=>{
+  const audit=JSON.parse(fs.readFileSync('research/first-edition-review/part17-lab116-audit.json'))
+  assert.equal(audit.orthonormal_cases.length,6)
+  for(const {p,relation,result} of audit.orthonormal_cases){
+    const r=formulaEvidence(p,relation)
+    for(const [key,expected] of Object.entries(result))assert.deepEqual(r[key],expected)
+    const dot=(x,y)=>x.reduce((s,v,i)=>s+v*y[i],0)
+    for(let i=0;i<p;i++)for(let j=0;j<p;j++){
+      for(const m of [r.bases.U,r.bases.V])assert.equal(dot(m[i],m[j]),Number(i===j))
+      assert.equal(dot(r.bases.U[i],r.bases.V[j]),i===j?r.singular_values[i]:0)
+    }
+    assert.equal(r.difference,p===1?'0':'1/2')
+  }
+})
 test('evidence calculations do not change the shared source or other instances',()=>{
   const before=JSON.stringify(examples);rateEvidence(examples.input,'time');const r=formulaEvidence(2,'same');r.bases.U[0][0]=99
   assert.equal(JSON.stringify(examples),before);assert.equal(formulaEvidence(2,'same').bases.U[0][0],1)

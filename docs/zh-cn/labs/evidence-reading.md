@@ -83,6 +83,18 @@ python -X utf8 labs/116-evidence-reading/check_arithmetic_v1.py --input labs/116
 
 再次使用同一个输出目录会被拒绝，原报告保留。下一次运行请换目录名。包内保存的`results/reference-v1/arithmetic/report.json`是作者的有限算术参考，你自己的运行应生成另一份报告。
 
+### 给原练习加一个不同的反例
+
+在解压根目录打开终端，运行下面一条命令。它直接调用练习包里的计算函数，不会改动原表。
+
+~~~powershell
+python -B -X utf8 -c "import sys, json; sys.path.insert(0, 'labs/116-evidence-reading'); from check_arithmetic_v1 import formula_comparison; print(json.dumps(formula_comparison(2, '18/25')))"
+~~~
+
+这里的 `18/25` 是 **两个奇异值的平方和**。在[斜交方向的手算](/zh-cn/course/17-independent-research/reading-research-evidence#tilted-bases)中，两个奇异值各是 0.6。请核对 `from_definition` 与 `derived_expression` 都为 `9/25`，而 `printed_expression` 为 `-7/50`。再把维数与平方和一起改为 `1` 和 `'9/25'`，这回三项都是 `9/25`。
+
+把两次结果写进 C6 的“我的计算或推断”，同时保留 v2 第 23、24 页原式的位置。写“我用两组构造方向代入了公式”就很具体。要进一步判断作者图表用了哪条式子，还得查那次分析的程序和输入。
+
 ## 5 对照参考判断时检查理由
 
 完成自己的七条记录后，再打开`reference-judgments-v1.json`。参考判断由作者阅读指定来源后撰写，不能当作程序重新查证了原件。对照时看你的理由有没有覆盖同样的条件、版本与未知项，不必照抄表述。

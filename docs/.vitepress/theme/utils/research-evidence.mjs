@@ -19,12 +19,16 @@ export function rateEvidence(input,basis='throughput'){
 
 export function formulaEvidence(p=2,relation='same'){
   need([1,2].includes(p),'unsupported_dimension')
-  need(['same','orthogonal'].includes(relation),'unsupported_relation')
-  const total=relation==='same'?p:0,distance2=p-total
-  const definition=fraction(total,p),derived=fraction(p-distance2,p),printed=fraction(1-distance2,p)
+  need(['same','orthogonal','tilted'].includes(relation),'unsupported_relation')
+  // Each V direction is (a e_i + b e_{i+2}) / 5. Keep all squared quantities in units of 1/25.
+  const [a,b]=relation==='same'?[5,0]:relation==='orthogonal'?[0,5]:[3,4]
+  const total=p*a*a,distance2=25*p-total
+  const definition=fraction(total,25*p),derived=fraction(25*p-distance2,25*p),printed=fraction(25-distance2,25*p)
   const unit=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]
-  return {p,relation,sum_sigma_squared:String(total),distance_squared:String(distance2),from_definition:definition,derived_expression:derived,printed_expression:printed,
+  const U=unit.slice(0,p)
+  const V=U.map((u,i)=>u.map((x,j)=>(a*x+b*unit[i+2][j])/5))
+  return {p,relation,sum_sigma_squared:fraction(total,25),distance_squared:fraction(distance2,25),from_definition:definition,derived_expression:derived,printed_expression:printed,
     printed_matches_definition_for_this_case:definition===printed,
-    bases:{U:unit.slice(0,p),V:unit.slice(relation==='same'?0:2,(relation==='same'?0:2)+p)},
-    singular_values:Array(p).fill(relation==='same'?1:0),origin:'author_constructed_orthonormal_bases_in_R4',model_execution:false}
+    bases:{U,V},difference:fraction(p-1,p),
+    singular_values:Array(p).fill(a/5),origin:'author_constructed_orthonormal_bases_in_R4',model_execution:false}
 }

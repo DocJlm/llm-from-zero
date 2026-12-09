@@ -26,10 +26,10 @@ function reset(){basis.value='throughput';dimension.value='2';relation.value='sa
       <p class="re-limit">脚注还限定相同的模型并行权重分片数。24.59%接近正文25%的措辞，不能仅凭接近就推断作者当时的计算意图。</p>
     </template>
     <template v-else>
-      <p>选两组单位方向。它们可以完全相同，也可以彼此正交。下面的向量由本书构造，只检查附录等式，不运行论文的分析程序。</p>
+      <p>把第二组方向从完全相同改为斜交，再改为彼此正交。看看三种情形下，定义值与印刷末式相差多少。向量均为本书构造。</p>
       <div class="re-controls">
         <label :for="uid+'-dimension'">每组方向数 p<select :id="uid+'-dimension'" v-model="dimension"><option value="1">1：一个方向</option><option value="2">2：两个方向</option></select></label>
-        <label :for="uid+'-relation'">两组方向的关系<select :id="uid+'-relation'" v-model="relation"><option value="same">完全相同</option><option value="orthogonal">彼此正交</option></select></label>
+        <label :for="uid+'-relation'">两组方向的关系<select :id="uid+'-relation'" v-model="relation"><option value="same">完全相同</option><option value="tilted">斜交，对应内积为 0.6</option><option value="orthogonal">彼此正交</option></select></label>
       </div>
       <div class="re-bases"><div v-for="name in ['U','V']" :key="name"><strong>基 {{name}}</strong><code v-for="(vector,i) in comparison.bases[name]" :key="i">({{vector.join(', ')}})</code></div></div>
       <p class="re-steps">奇异值：{{comparison.singular_values.join('、')}}。平方和 S = {{comparison.sum_sigma_squared}}；距离平方 D² = p − S = {{comparison.distance_squared}}。</p>
@@ -38,7 +38,7 @@ function reset(){basis.value='throughput';dimension.value='2';relation.value='sa
         <div><span>按定义推导</span><code>1 − D² / p</code><strong>{{comparison.derived_expression}}</strong></div>
         <div class="re-printed"><span>该版本印刷末式</span><code>(1 − D²) / p</code><strong>{{comparison.printed_expression}}</strong></div>
       </div>
-      <p class="re-condition">{{dimension==='1'?'p=1时两式总是相同；只检查这个特殊维数，发现不了问题。':'p=2时印刷末式与定义不同。这个例子足以指出该等式不一致。'}}</p>
+      <p class="re-condition">定义值减去印刷末式，差为 <b>{{ comparison.difference }}</b>。{{dimension==='1'?'p=1 时两式总是相同，只检查这个特殊维数，发现不了问题。':'p=2 时换一组方向试试。两个值都会变，差值却保持不变。'}}</p>
       <p class="re-limit">这没有证明作者实际分析代码采用了印刷式，也没有证明整篇实证结果无效。原件与本书推导分别保留。</p>
     </template>
     <p class="re-source"><a :href="examples.primary_source" target="_blank" rel="noreferrer">原文入口：LoRA v2</a> · {{mode==='rates'?'第5页脚注5':'第23—24页附录G'}}</p>
