@@ -577,3 +577,13 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 [静态链接复核](production-links-20261209.json)覆盖 180 篇主线、88 篇模型专题、128 篇带读、101 篇实验页、1 篇资源和 7 个导航页。核对 812 条先修、2,231 条相关入口及 282 个源码入口与目录相符，源码对应本地路径存在。正文区域 11,939 次站内中文页面链接中 9,236 次带片段，未发现缺页或缺锚点。282 条先修显示标题与目标完整标题有文字差异，含简写，不能直接认作错链。没有逐条打开外部 URL，也未验证所有交互与教学结论。
 
 页面共列 1,949 条来源记录，另有三页来源数组为空，见[单参数课程](../../docs/zh-cn/course/01-understanding-models/model-parameters-training.md)、[单参数实验](../../docs/zh-cn/labs/one-parameter.md)和[学习路线](../../docs/zh-cn/course/01-understanding-models/choose-learning-route.md)。下一批查明原创内容与外部技术依据各自范围，继续模型家族、原文带读的版本与相互引用、站点功能和待核阅读。
+
+## 2026-12-09 · 从入门实验到两组研究模型
+
+三篇空来源入口已补齐，101 与 108 通过同一份训练函数核对三个学习率，读者可以从终端的六位小数追到保存的原值。[首轮证据](./intro-sources-reread.md)和[初次页面对照](./intro-sources-after.json)保留 1,970 条来源时的状态。
+
+[Pythia 复核](./pythia-steps-reread.md)覆盖四份权重的文件身份、两份终点文件共有张量逐值比较、两次三检查点 CPU 重放、单句和整体损失、原论文附录评测字段。修正六个标量漏计，不把平台摘要当成权重文件的完整元素数。[SmolLM 复核](./smollm-headers-reread.md)仅取五份文件的头部，按固定配置重建四种规格的张量名和形状，再核文中可运行示例。
+
+[本轮站内检查](./smollm-headers-links.json)与[来源清单](./smollm-headers-panels.json)对应构建 78feb11cf。505 页含 498 篇内容，一共 1,980 条来源，另查 812 个先修、2,236 个相关阅读、282 个代码入口和 11,955 个正文站内链接。已检查 19,975 处公式、全部页面的搜索覆盖和 146 个 ZIP，外站时效和最终上线仍须另验。[三张宽表](./smollm-headers-reader.json)已通过两档字号和三种视口的数值整行与键盘滚动检查。手工查看旧版和新版截图，保留最初的折行问题作对照。
+
+[专题与带读清单](./family-sources-20261209.json)按目录关联字段列出待核点。[12 份原文日期对照](./paper-date-evidence-20261209.json)仅证明相应主论文已有的阅读记录。Datawhale 网络专题七份新增译文有逐篇笔记，见[阿语与西语](../reading/easy-vibe-network-followup-20261209.jsonl)和[其余五份](../reading/easy-vibe-network-dates-20261209.jsonl)，另有先前越南语与繁中两份，队列余 1,098 项。

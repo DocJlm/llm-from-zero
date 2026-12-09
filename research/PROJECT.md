@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+> 2026-12-09，Goal 继续，保持原仓库私有。三篇缺出处的入门页已补齐，全站来源清单接入，三组学习率可逐步比较。[入门三页与下载核查](first-edition-review/intro-sources-reread.md)记录了原始对照与教学边界。复核了 [Pythia](first-edition-review/pythia-steps-reread.md) 与 [SmolLM](first-edition-review/smollm-headers-reread.md) 各自的模型、带读与实验联系。[最新构建](first-edition-review/smollm-headers-links.json)共 505 页，498 篇内容的 1,980 条来源已核对页面展示，未全面检查外链可达性。当前入门包 SHA-256 前八位为 84a481ba，早期 6334bd8c 是历史包。
+>
+> 按[专题与带读清单](first-edition-review/family-sources-20261209.json)继续。先核对 [12 篇历史日期](first-edition-review/paper-date-evidence-20261209.json)所对应的各页次级资料范围，再决定如何补齐页级时间。原论文的阅读日期与作者发布日期、资料最新状态分开。下一组可从 GPT 早期至 gpt-oss 入手，查实验与评分代码版本、正文入口和涉及家族的直接互链。21 篇缺 related 直连实验，27 篇缺另一栏直连，仍需结合正文和先修检查，避免机械补链。
+>
+> Datawhale 固定队列余 1,098 项。easy-vibe 网络专题九份译文都按固定 blob 与简中原文对应，下一组 computer-organization.md 尚有八份。后续继续全书技术审校、逐篇阅读、来源和许可复核、站点功能与真机、公开前资料更新和上线后实查。本地构建仍有大文件警告，不能据自动检查或私有备份宣布首版验收。
+
 > 2026-12-09，逐编复核这一轮已走到 1710。下一步从[全站来源与入口清单](first-edition-review/production-links-20261209.json)列出的三篇空来源页开始，核 101、单参数实验、学习路线中原创和引证的界线。接续模型家族、带读与实验的来源时效、版本和互链，继续固定 Datawhale 队列。编译器译文已对账，计算机网络专题已补越南语和繁中两份，余下 7 份同题译文待核。当前固定文本队列 1,105 项未匹配，不能登记为已读。全书审校、全站功能与实机、公开前最新资料和许可、最终线上核验仍未完成。保持私有。
 >
 > [1708](first-edition-review/part17-lab122-recheck.json) 已接入逐题与按组对照，并用两个 CPU 进程实际验证 19/19 和 20/16 有效目标的梯度分母。[1709](first-edition-review/part17-lab123-audit.json) 重做主检索、权限对照各 24 次，48 份输入原字节一致。新包实例编号和摘要不同。五进程保存、重开和[逐段覆盖页](first-edition-review/part17-lab123-reader.json)已核。[1710](first-edition-review/part17-lab124-reader.json) 已更正 C06 与 C12 共用一项的范围，补入[改写对照和完整题目预检](../labs/124-research-reporting/CLAIM_EDITS.md)。保留原包和旧入口，未把机械检查当语义评判。
