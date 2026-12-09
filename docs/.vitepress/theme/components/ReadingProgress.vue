@@ -56,7 +56,8 @@ import { useRoute } from 'vitepress'
 import { currentPosition, destination } from '../utils/readingPosition.js'
 import {
   createReadingBookmarkSnapshot,
-  readReadingBookmark,
+  articleBookmarks,
+  articlePath,
   writeReadingBookmark
 } from '../utils/readingBookmark.js'
 
@@ -85,8 +86,7 @@ function placeControl() {
 let drag = null
 let skipNextClick = false
 
-const currentPath = () =>
-  `${window.location.pathname}${window.location.search || ''}`
+const currentPath = () => articlePath(window.location.pathname)
 
 const getClientStorage = () => {
   try {
@@ -247,7 +247,7 @@ const restoreBookmark = async () => {
       updateProgress()
       return
     }
-    const saved = readReadingBookmark(getClientStorage(), path)
+    const saved = articleBookmarks(getClientStorage(), [path]).get(path)
     if (!saved || saved.scrollY <= 0) {
       stopRestoring()
       updateProgress()

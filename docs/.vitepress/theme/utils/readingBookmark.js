@@ -8,6 +8,39 @@ export const READING_BOOKMARK_KEY_PREFIX = 'llm0-reading-bookmark:'
 export const getReadingBookmarkKey = (path) =>
   `${READING_BOOKMARK_KEY_PREFIX}${path || '/'}`
 
+// The catalog uses clean paths. A search string or fragment changes the
+// entry point, but both the article and the recent list need the same key.
+export const articlePath = path => path.split(/[?#]/, 1)[0].replace(/\.html$/, '')
+
+// Older progress keys included location.search. Read only records belonging
+// to this catalog, once per refresh, without copying query strings to new keys.
+export function articleBookmarks(storage, paths) {
+  const wanted = new Set(paths)
+  const latest = new Map()
+  if (!storage) return latest
+  for (const path of wanted) {
+    const saved = readReadingBookmark(storage, path)
+    if (saved) latest.set(path, saved)
+  }
+  try {
+    const count = storage.length
+    for (let i = 0; i < count; i++) {
+      const key = storage.key(i)
+      if (!key?.startsWith(READING_BOOKMARK_KEY_PREFIX)) continue
+      const oldPath = key.slice(READING_BOOKMARK_KEY_PREFIX.length)
+      const path = articlePath(oldPath)
+      if (path === oldPath || !wanted.has(path)) continue
+      const saved = readReadingBookmark(storage, oldPath)
+      if (!saved || !Number.isSafeInteger(saved.updatedAt) || saved.updatedAt < 0) continue
+      const current = latest.get(path)
+      if (!current || saved.updatedAt > current.updatedAt) latest.set(path, { ...saved, path })
+    }
+  } catch {
+    // Some storage implementations support getItem but not enumeration.
+  }
+  return latest
+}
+
 const clampNumber = (value, min, max, fallback = min) => {
   const numeric = Number(value)
   if (!Number.isFinite(numeric)) return fallback

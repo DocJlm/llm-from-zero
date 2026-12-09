@@ -2,7 +2,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
 import { data as catalog } from '../data/reader-catalog.data.js'
-import { readReadingBookmark } from '../utils/readingBookmark.js'
+import { articleBookmarks } from '../utils/readingBookmark.js'
 import { getReadingStorage, readFavorites, writeFavorites } from '../utils/readingLibrary.js'
 
 const pages = catalog.filter(page => ['course', 'model', 'paper', 'lab', 'resource', 'glossary'].includes(page.kind))
@@ -14,7 +14,8 @@ function refresh() {
   const storage = getReadingStorage()
   const ids = readFavorites(storage)
   saved.value = pages.filter(page => ids.has(page.id))
-  recent.value = pages.map(page => ({ ...page, bookmark: readReadingBookmark(storage, withBase(page.link)) }))
+  const bookmarks = articleBookmarks(storage, pages.map(page => withBase(page.link)))
+  recent.value = pages.map(page => ({ ...page, bookmark: bookmarks.get(withBase(page.link)) }))
     .filter(page => page.bookmark?.scrollY > 0)
     .sort((a, b) => b.bookmark.updatedAt - a.bookmark.updatedAt).slice(0, 10)
 }
