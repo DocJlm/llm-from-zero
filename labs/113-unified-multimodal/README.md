@@ -2,7 +2,9 @@
 
 [合同说明](DATA_AND_EVALUATION_CLARIFICATIONS_V1.md)纠正了控制样本按seed列表序号交替亮度的措辞，并明确G的背景任务域；原合同、代码和已运行结果身份保持。
 
-本实验已有完整B/C/D设计及有限实现：数据/评价七组、B九组、C七组及运行器补充检查通过。B实际只有4次optimizer调用；C已固定资产与1446请求计划，未下载或运行预训练权重。完整训练和真实模型质量没有被这些检查替代。第1—8节、六道完整题解与六个机制交互已完成作者整合审校，并接入正式站点源码；生产构建和本地浏览器验收通过。按步骤操作可读[实验阅读页](../../docs/zh-cn/labs/unified-multimodal.md)，机制与推导见[1617课程](../../docs/zh-cn/course/16-multimodal/unified-multimodal.md)。整书仍在制作，尚未公开发布。
+2026-12-09 更新。B 的 12 组小模型已在 CPU 各完成 2,000 步。全部 120 个验证点重算后，12 组选点与冻结记录一致。测试时完整条件、去源图和去文字各 8,064 条。消去亮度的六组都答对了 48/96 道亮度题。完整条件的 3,456 张图均未达到方块要求。C 的 1,446 条预训练请求和多 GPU 仍为设计。整书仍在制作，尚未公开发布。
+
+[1617 课程](../../docs/zh-cn/course/16-multimodal/unified-multimodal.md#unified-observed) · [实验阅读页](../../docs/zh-cn/labs/unified-multimodal.md#unified-reader) · [下载实测包](../../docs/public/labs/unified-results/unified-results.zip) · [复做步骤与证据](../../research/first-edition-review/part16-lab113-protocol.md)
 
 先读[数据与评价合同](DATA_AND_EVALUATION_V1.md)，再看[数据/评价实现](data_eval_v1.py)。数据文件的`input`是模型允许读取的内容，`target`只用于监督和评价。场景ID只作加载键，不能把它携带的属性拼进模型提示。
 
@@ -51,7 +53,7 @@ python -X utf8 labs/113-unified-multimodal/data_eval_v1.py evaluate --data labs/
 
 [九组首轮报告](results/b-first-v1/report.json)验证了输入隔离/288亮度对、69/133序列和attention、共同初始化/梯度归属、DDIM解析oracle、微批梯度、磁盘恢复、采样与选点拒绝、图文引用。三次短程train CLI共4次更新：1步、恢复到2步、连续2步。参数、AdamW、next_step和RNG逐位一致；第2步checkpoint只是有限检查产物，不能作为训练好的模型。
 
-完整实验的12个训练作业在[计划](results/b-plan-v1/jobs.jsonl)中，全部not_started；[计划汇总](results/b-plan-v1/plan.json)是预算计数，不是执行进度。下面用shared/full/seed11演示，其他组合按清单分别指定新目录。命令只有显式执行才开始作业：
+[计划](results/b-plan-v1/jobs.jsonl)和[计划汇总](results/b-plan-v1/plan.json)保留冻结时的 not_started 标记，实际进度见[训练核验](../../research/first-edition-review/part16-lab113/training-audit.json)。下面用 shared/full/seed11 演示，其他组合按清单分别指定新目录。
 
 ~~~powershell
 python -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py train --sharing shared --representation full --seed 11 --updates 2000 --micro-batch 2 --output labs/113-unified-multimodal/results/my-b-shared-full11
@@ -85,9 +87,10 @@ python -X utf8 labs/113-unified-multimodal/b_select_complete_v1.py --runs $valid
 $selectedBCheckpoint = (Get-Content -LiteralPath 'labs/113-unified-multimodal/results/my-b-selection/selection.json' -Encoding UTF8 | ConvertFrom-Json).chosen.checkpoint
 python -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py sample --checkpoint $selectedBCheckpoint --split test --output labs/113-unified-multimodal/results/my-b-test
 python -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py sample --checkpoint $selectedBCheckpoint --split test --condition-mode no_image --output labs/113-unified-multimodal/results/my-b-no-image
+python -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py sample --checkpoint $selectedBCheckpoint --split test --condition-mode no_text --output labs/113-unified-multimodal/results/my-b-no-text
 ~~~
 
-当前实际只做过每任务1条、两步采样的有限[四条输出](results/b-first-v1/sample/predictions.jsonl)，[指标](results/b-first-v1/sample/metrics.json)仍按672请求记录缺失。没有执行32步完整验证、120点选点或最终测试；人工排序夹具不算模型成绩。
+早期[四条输出](results/b-first-v1/sample/predictions.jsonl)和[指标](results/b-first-v1/sample/metrics.json)只覆盖每任务一条、两步采样。正式实验另存[全量选点记录](../../research/first-edition-review/part16-lab113/selection.json)及[三种测试条件](../../research/first-edition-review/part16-lab113/test-audit.json)。图像统一用 32 步。生成后再问答另有 24 张图和 96 条引用，图片均不可解析。
 
 ## 图文编排与资源分档
 
