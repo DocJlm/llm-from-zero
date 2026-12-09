@@ -1,3 +1,6 @@
+import { normalizePosition } from './readingPosition.js'
+
+// Version 1 bookmarks with only scrollY remain readable. The landmark is optional.
 export const READING_BOOKMARK_VERSION = 1
 // Adapted from Datawhale easy-vibe (CC BY-NC-SA 4.0). Keep this course's state isolated.
 export const READING_BOOKMARK_KEY_PREFIX = 'llm0-reading-bookmark:'
@@ -17,6 +20,7 @@ export const createReadingBookmark = ({
   section = '',
   scrollY = 0,
   progress = 0,
+  position = null,
   now = () => Date.now()
 }) => ({
   version: READING_BOOKMARK_VERSION,
@@ -25,6 +29,7 @@ export const createReadingBookmark = ({
   section: String(section || '').trim(),
   scrollY: Math.max(0, Math.round(Number(scrollY) || 0)),
   progress: Math.round(clampNumber(progress, 0, 100, 0)),
+  position: normalizePosition(position),
   updatedAt: now()
 })
 
@@ -34,6 +39,7 @@ export const createReadingBookmarkSnapshot = ({
   getSection = () => '',
   getScrollY = () => 0,
   getProgress = () => 0,
+  getPosition = () => null,
   now = () => Date.now()
 }) =>
   createReadingBookmark({
@@ -42,6 +48,7 @@ export const createReadingBookmarkSnapshot = ({
     section: getSection(),
     scrollY: getScrollY(),
     progress: getProgress(),
+    position: getPosition(),
     now
   })
 
@@ -63,6 +70,7 @@ const normalizeBookmark = (
       clampNumber(value.scrollY, 0, Math.max(0, maxScrollY), 0)
     ),
     progress: Math.round(clampNumber(value.progress, 0, 100, 0)),
+    position: normalizePosition(value.position),
     updatedAt: Number(value.updatedAt) || 0
   }
 }

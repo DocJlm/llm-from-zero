@@ -53,6 +53,7 @@
 <script setup>
 import { computed, nextTick, ref, shallowRef, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vitepress'
+import { currentPosition, destination } from '../utils/readingPosition.js'
 import {
   createReadingBookmarkSnapshot,
   readReadingBookmark,
@@ -65,7 +66,6 @@ const showProgress = ref(false)
 const showArrow = ref(false)
 const articleTitle = ref('')
 const activeSection = ref('')
-const restoredBookmark = ref(null)
 // Circle circumference = 2 * PI * r, where r=24
 const circumference = 2 * Math.PI * 24
 let scrollTimer = null
@@ -122,15 +122,14 @@ const updateActiveSection = () => {
 }
 
 const bookmarkLabel = computed(() => {
-  const title = articleTitle.value || restoredBookmark.value?.title || ''
-  const section = activeSection.value || restoredBookmark.value?.section || ''
+  const title = articleTitle.value
+  const section = activeSection.value
   return section || title
 })
 
 const bookmarkTitle = computed(() => {
-  const title =
-    articleTitle.value || restoredBookmark.value?.title || '当前文章'
-  const section = activeSection.value || restoredBookmark.value?.section || ''
+  const title = articleTitle.value || '当前文章'
+  const section = activeSection.value
   return section ? `${title} - ${section}` : title
 })
 
@@ -169,7 +168,8 @@ const saveBookmark = (path = currentPath()) => {
       getTitle: () => articleTitle.value,
       getSection: () => activeSection.value,
       getScrollY: () => window.scrollY,
-      getProgress: () => progress.value
+      getProgress: () => progress.value,
+      getPosition: () => currentPosition(articleRoot())
     })
   )
 }
@@ -196,8 +196,6 @@ const updateProgress = () => {
   
   progress.value = Math.min(Math.round(scrollPercent), 100)
   showProgress.value = scrollTop > 0 // 开始滚动就显示
-  restoredBookmark.value = null
-  
   // 滚动时显示百分比
   showArrow.value = false
   
@@ -216,46 +214,63 @@ const updateProgress = () => {
   scheduleBookmarkSave()
 }
 
-const restoreBookmark = async () => {
-  await nextTick()
+const articleRoot = () => document.querySelector('.vp-doc h1')?.parentElement
 
+// Late-loading examples may change the height above the passage after the first
+// scroll. Keep the original landmark only for this visit and only until user input.
+let resizeObserver = null
+let expiry = null
+let restoreEpoch = 0
+const intentEvents = ['wheel', 'pointerdown', 'touchstart', 'keydown', 'hashchange']
+
+function stopRestoring() {
+  restoreEpoch++
   clearBookmarkRestoreTimer()
+  resizeObserver?.disconnect()
+  resizeObserver = null
+  window.clearTimeout(expiry)
+  expiry = null
+  for (const event of intentEvents) window.removeEventListener(event, stopRestoring, true)
+}
 
+const restoreBookmark = async () => {
+  stopRestoring()
+  const epoch = restoreEpoch
+  const path = currentPath()
+  for (const event of intentEvents) window.addEventListener(event, stopRestoring, { capture: true, passive: true })
+  await nextTick()
+  if (epoch !== restoreEpoch) return
   restoreTimer = window.setTimeout(() => {
     restoreTimer = null
-    articleTitle.value = getArticleTitle()
-    updateActiveSection()
-
-    // A search result or explicit section link takes priority over the old reading position.
-    if (window.location.hash) {
+    if (path !== currentPath() || window.location.hash) {
+      stopRestoring()
       updateProgress()
       return
     }
-
-    const saved = readReadingBookmark(
-      getClientStorage(),
-      currentPath(),
-      getMaxScrollY()
-    )
-
+    const saved = readReadingBookmark(getClientStorage(), path)
     if (!saved || saved.scrollY <= 0) {
+      stopRestoring()
       updateProgress()
       return
     }
-
-    restoredBookmark.value = saved
-    articleTitle.value = saved.title || articleTitle.value
-    activeSection.value = saved.section || activeSection.value
-    progress.value = saved.progress
-    showProgress.value = true
-    showArrow.value = true
-
-    window.scrollTo({
-      top: saved.scrollY,
-      behavior: 'auto'
-    })
-
-    window.setTimeout(updateProgress, 0)
+    const article = articleRoot()
+    const align = () => {
+      if (epoch !== restoreEpoch) return
+      if (currentPath() !== path || window.location.hash || (article && !article.isConnected)) {
+        stopRestoring()
+        return
+      }
+      const top = destination(article, saved, window.innerHeight, window.scrollY, getMaxScrollY())
+      if (Math.abs(window.scrollY - top) > 0.5) window.scrollTo({ top, behavior: 'instant' })
+      updateProgress()
+    }
+    if (article && saved.position && typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(align)
+      resizeObserver.observe(article)
+      expiry = window.setTimeout(stopRestoring, 3000)
+    }
+    align()
+    if (!resizeObserver) stopRestoring()
   }, 80)
 }
 
@@ -263,7 +278,6 @@ const resetRouteState = () => {
   progress.value = 0
   showProgress.value = false
   showArrow.value = false
-  restoredBookmark.value = null
   articleTitle.value = ''
   activeSection.value = ''
 }
@@ -271,7 +285,7 @@ const resetRouteState = () => {
 // The upper toolbar has no room for an upward gesture. Drag right to read further.
 const startDrag = (e) => {
   if (drag || !e.isPrimary || e.button !== 0) return
-  clearBookmarkRestoreTimer()
+  stopRestoring()
   skipNextClick = false
   e.currentTarget.setPointerCapture(e.pointerId)
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY, progress: progress.value, horizontal: !!navHost.value }
@@ -303,8 +317,8 @@ const handleClick = (event) => {
     return
   }
 
-  clearBookmarkRestoreTimer()
-  
+  stopRestoring()
+
   window.scrollTo({
     top: 0,
     behavior: 'smooth'
@@ -333,7 +347,7 @@ onUnmounted(() => {
     clearTimeout(scrollTimer)
   }
   clearBookmarkSaveTimer()
-  clearBookmarkRestoreTimer()
+  stopRestoring()
   clearClickSaveTimer()
   compact?.removeEventListener('change', placeControl)
 })
