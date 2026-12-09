@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-09，已推进至 1706 与 Lab120。下一步把[资源时间轴与文件检查练习](labs/120-research-records/RELEASE_AND_FILES.md)接入 1706 正文、手册、交互和独立下载，再核本节来源与浏览器读者路径。[第一轮证据](research/first-edition-review/part17-lab120-audit.json)覆盖十项原包测试、五种记录包状态、62 份假想时间记录和 5,040 种行序。三个 Lab119 旧原件未改。时间与设备秒均为作者构造算术，未测 GPU、计费或模型训练。
+>
+> [1704](research/first-edition-review/part17-lab118-reader.json) 已接入四格假想答卷和补充下载，另核读原文并按槽号复算 Lab109 的 12,288 条已有评分。[1705](research/first-edition-review/part17-lab119-reread.md) 修正了 α 改变后终端仍写固定区间水平的问题，使用第二版入口，保留初版数值报告。纠正 LoRA 错参考标签，窄屏区间图已改为完整显示。[三视口检查](research/first-edition-review/part17-lab119-reader.json)核对 33 组算例的两种显示精度和实际下载。本轮站点源码 d0c977f48 通过 523 项测试与生产构建，505 页共 19,962 处公式标记，搜索覆盖 498 篇文章及 7 个导航页，141 个 ZIP 内的 653 处相对文件引用无缺失。
+>
+> 编译器教程英、繁中、德、越四份译文已逐篇记录并映射，固定队列仍有 1,112 条待核。生产构建仍有大分块提示，实机、全书审校、公开前许可复核及公网验收未完成，保持私有。
+
 > 2026-12-09，1704 与 Lab118 已从原包重做八项检查、命令行、随机流恢复核对与覆盖拒绝。新增[缺格练习](labs/118-controlled-comparisons/MISSING_CELL.md)和[独立算术核验](research/first-edition-review/part17-lab118-audit.json)，共核 1,024 张假想表的 18,432 项对比。没有运行真实研究设计。续作从把缺格练习接入 1704 课堂、手册与补充下载开始，再核 1704 的来源和浏览器路径。上一批站点验收范围见下。
 
 > 2026-12-09，第十七编 1701 至 1703。修复 Q6 原标签被覆盖的问题，增加可编辑的八题反转表与斜交方向反例。按预先记录的输入重跑固定来源的小线性层，两份报告各 45 个状态。第二个非零输入恰好抵消，末项加一后才检出两种错参考。没有训练或性能测量。[章节核验](research/first-edition-review/README.md) · [原文复核](research/first-edition-review/part17-lab116-reread.md) · [运行记录](research/first-edition-review/part17-lab117/audit.json)

@@ -41,7 +41,7 @@ async page=>{
   const pick=lab.locator('select')
   const dec=(decision,zero)=>decision===null?'临界位置，需精度复核':
      zero?(decision?'拒绝零差异':'未拒绝零差异'):(decision?'支持所设范围内等效':'尚不支持等效')
-  let observed=0,unresolved=0
+  let observed=0,unresolved=0,minFont=100,minTickGap=100
   const saved={}
   for(const group of records){
     await pick.nth(1).selectOption(String(group.alpha))
@@ -62,6 +62,23 @@ async page=>{
             segments:[...el.querySelectorAll('.fe-interval')].map(line=>['x1','x2'].map(x=>Number(line.getAttribute(x)))),
             centers:[...el.querySelectorAll('circle')].map(c=>Number(c.getAttribute('cx'))),
             long:[...el.querySelectorAll('dd, .fe-decisions article, select')].filter(n=>n.scrollWidth>n.clientWidth+2).length,
+            geometry:(()=>{
+              const svg=el.querySelector('.fe-chart svg')
+              const frame=svg.getBoundingClientRect()
+              const marks=[...svg.querySelectorAll('text,line,circle,rect')].map(node=>node.getBoundingClientRect())
+              const labels=[...svg.querySelectorAll('text')]
+              const ticks=labels.filter(t=>t.classList.contains('fe-axis-text')).slice(1).map(t=>t.getBoundingClientRect())
+              const font=Math.min(...labels.map(t=>Number.parseFloat(getComputedStyle(t).fontSize)*frame.width/620))
+              const gap=Math.min(...ticks.slice(1).map((r,i)=>r.left-ticks[i].right))
+              const clipped=marks.filter(r=>r.left<frame.left-0.5||r.right>frame.right+0.5||
+                r.top<frame.top-0.5||r.bottom>frame.bottom+0.5).length
+              const overlaps=['.fe-null','.fe-tost'].some(group=>{
+                const label=svg.querySelector(group+' text').getBoundingClientRect()
+                const segment=svg.querySelector(group+' .fe-interval').getBoundingClientRect()
+                return label.right>=segment.left
+              })
+              return {width:frame.width,available:svg.parentElement.clientWidth,font,gap,clipped,overlaps}
+            })(),
             scroll:document.documentElement.scrollWidth
           }
         })
@@ -73,6 +90,11 @@ async page=>{
         eq(view.decisions,labels,'decisions')
         eq(view.intervals,pair.map((x,i)=>percents[i]+' 区间 ['+x.interval.map(v=>v.toFixed(digits)).join(', ')+']'),'endpoints')
         eq(view.long,0,'overflow in inputs/decisions')
+        const g=view.geometry
+        if(g.clipped||g.overlaps||g.width>g.available+1||g.gap<2||g.font<10.5)
+          throw Error('graph layout '+row.id+' '+JSON.stringify(g))
+        minFont=Math.min(minFont,g.font)
+        minTickGap=Math.min(minTickGap,g.gap)
         if(view.scroll>width)throw Error('overflow '+row.id)
         const check=(got,value)=>{
           if(!Number.isFinite(got)||Math.abs(got-(310+400*value))>1e-9)throw Error('chart coordinate '+row.id)
@@ -97,11 +119,19 @@ async page=>{
   await lab.locator('footer button').focus()
   await page.keyboard.press('Enter')
   eq(await pick.evaluateAll(items=>items.map(item=>item.value)),['wide_near_zero','0.05','4'],'reset')
-  const chart=lab.locator('.fe-chart-scroll')
+  const table=history.locator('.fe-scroll')
   if(width<500){
-    await chart.focus()
+    await table.focus()
     await page.keyboard.press('ArrowRight')
-    await page.waitForFunction(()=>document.querySelector('.fe-chart-scroll').scrollLeft>0)
+    await page.waitForFunction(()=>document.querySelector('.fe-evidence + .fe-scroll').scrollLeft>0)
+    eq(await table.evaluate(el=>{
+      el.scrollLeft=el.scrollWidth
+      const edge=el.getBoundingClientRect()
+      return [...el.querySelectorAll('tbody td:last-child')].every(td=>{
+        const r=td.getBoundingClientRect()
+        return r.left>=edge.left-1&&r.right<=edge.right+1
+      })
+    }),true,'last column of archive table')
   }
   await page.locator('a[href$="failure-evidence#rounding-reader"]').first().click()
   await page.waitForURL(guide)
@@ -123,5 +153,6 @@ async page=>{
   await edit.getByRole('button',{name:'六题乙',exact:true}).click()
   eq(await edit.locator('.result .line b').allTextContents(),['I = 0','I = 0'],'1704 post-build regression')
   await fit()
-  return {width,theme,errors,captures,files,observed,unresolved,saved}
+  return {width,theme,errors,captures,files,observed,unresolved,saved,
+          chart:{all_marks_inside:true,minFont,minTickGap},archive_table_checked:width<500}
 }
