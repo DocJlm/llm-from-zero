@@ -39,7 +39,19 @@ python -X utf8 labs/110-diffusion-transformer/a_read_evidence.py --group compone
 
 ## D：一次更新的24个样本怎样分到多张卡
 
-单进程 CPU 先有两种分法。第一种把 24 个样本一起交给网络。第二种每次只送 2 个，做 12 次反向传播，把梯度累积起来。D01 的[整批](../../research/first-edition-review/part16-lab110/environment-v1/D01-B-cpu-full/result.json)和[累积](../../research/first-edition-review/part16-lab110/environment-v1/D01-B-cpu-accum/result.json)各完成两次相同输入的算子检查。每种配置内部两次的结果一致。这一步检查了 FP32、确定性和梯度裁剪，没有载入训练权重或执行优化器更新。
+单进程 CPU 先有两种分法。第一种把 24 个样本一起交给网络。第二种每次只送 2 个，做 12 次反向传播，把梯度累积起来。D01 的[整批](../../research/first-edition-review/part16-lab110/environment-v2/D01-B-cpu-full/result.json)和[累积](../../research/first-edition-review/part16-lab110/environment-v2/D01-B-cpu-accum/result.json)各完成两次相同输入的算子检查。每种配置内部两次的结果一致。这一步检查了 FP32、确定性和梯度裁剪，没有载入模型权重或执行优化器更新。
+
+接着做 D02。每套网络的两种分法都与一次只取一个样本的结果比较。双方各自从相同初值进行 4 次更新，随后另用固定的参照权重计算一次只有 17 个有效位置的梯度。16 套网络共 32 个配置，做了 256 次诊断更新和 160 次梯度比较。61,111,700 个坐标里有 38,344,964 个与参照数值不完全相同，但全部落在各自的误差限内。整体相对误差最大约为 2.565×10⁻⁶。这里检验的是裁剪前的梯度。断点续训的逐位相同要求另行验证。
+
+若仍按 24 个位置取平均，基础 DiT 的两种分法各有 4,677 个梯度坐标超出容差。保持分母 17，只替换最后 7 个位置的输入与目标，则 32 个配置各自的梯度都与替换前相同。[下载基础模型的填充对照](../../docs/public/labs/dit-gradients/dit-padding.zip) · [全部配置的独立复算](../../research/first-edition-review/part16-lab110-d02-audit.json) · [错误分母对照](../../research/first-edition-review/part16-lab110-padding.json)
+
+在完整仓库中，使用前述 CPU 环境运行以下命令。小型下载包只包含第一条命令需要的基础模型数组。
+
+```powershell
+python -B -X utf8 labs/110-diffusion-transformer/d_padding.py --out my-padding.json
+python -B -X utf8 labs/110-diffusion-transformer/d_padding.py --all --out my-all-padding.json
+python -B -X utf8 research/first-edition-review/part16-lab110-d02-audit.py --out my-gradient-comparison.json
+```
 
 [D完整设计](D_SPEC_V1.md)与[数值/门槛/产物细则](D_NUMERIC_DETAILS_V1.md)共同规定CPU、梯度累积、单卡/多卡、BF16/FP16、成功更新时钟和恢复。先固定全局输入再分片；显式区分零梯度与未使用参数、失败尝试与成功更新、训练状态恢复与激活重算。
 
