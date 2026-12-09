@@ -656,3 +656,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 同一份验证集上，改一次平票规则
 
 2026-12-10。[Lab10 实验推导、断行样例和复跑步骤](./split-ties.md)记录两套规则在 70 种划分上的逐段对照。普通构建与本地预演分别跑过三个视口和 147 组字号宽度组合，[汇总](./split-ties-fit-summary.json)另核 425 条查询和 148 个 ZIP。补记[前端框架原理的九种译本](../reading/easy-vibe-framework-nature-20261210.jsonl)和[导论的英译与繁中](../reading/easy-vibe-frameworks-a-20261210.jsonl)，[固定文本清单](../reading-audit-20261108/text-queue.json)仍有 972 条缺精确记录。
+
+## 每秒更新更少，为什么还能处理更多目标
+
+2026-12-10。[Lab67 的计时、事件和复算步骤](./part12-profiling.md)区分首次计时、故障补采和此前的独立复跑。[本地复核](./part12-profiling-render.json)覆盖三个模拟视口、五页缩进文本、428 条查询和 148 个 ZIP。本批读完[框架导论其余七份译本](../reading/easy-vibe-frameworks-b-20261210.jsonl)及[项目架构英文和繁中](../reading/easy-vibe-project-architecture-a-20261210.jsonl)。[固定文本清单](../reading-audit-20261108/text-queue.json)剩 963 条缺精确记录。
