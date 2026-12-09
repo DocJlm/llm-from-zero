@@ -226,6 +226,9 @@ except ValueError as error:
 ```python
 from practice_tools import summarize
 
+if not __debug__:
+    raise RuntimeError("断言已关闭，请用普通模式运行 check_summary.py")
+
 records = [
     {"id": "r001", "learner": "小林", "question_count": 10, "correct": 8},
     {"id": "r002", "learner": "小林", "question_count": 5, "correct": 1},
@@ -243,7 +246,9 @@ print("四项检查通过")
 
 这些检查把问题变成了可以重复的证据。若有人以后把“总答对数除以总题数”改成“每次比例的平均值”，第三项就会失败。不要只测试四次练习恰好都做十道题的情况，那样两种公式会得到同样的结果，错误仍藏着。
 
-断言适合开发检查，不应代替对外部数据的正式校验。以 `python -O` 运行时，普通 `assert` 语句会被移除；所以 `validate_record` 用的是 `if` 和 `raise`，而不是依赖断言拒绝坏数据。这个差别见 [assert 语句文档](https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement)。
+为什么开头先看 `__debug__`？试着在练习副本里把第三项预期的 `0.6` 改成 `0.5`。照常运行，应该看到 `AssertionError: 总体比例不对`。在运行命令的 `check_summary.py` 前面加上 `-O` 再试，程序会在开头提示“断言已关闭”。最后把预期改回 `0.6`，去掉 `-O`，确认重新看到“四项检查通过”。
+
+Python 在普通模式下将 `__debug__` 设为真。启用优化模式后，这个值为假，解释器还会移除普通的 `assert` 语句。倘若省掉开头的保护，四项检查都被跳过，最后那句 `print` 却仍会执行。对外部数据的校验需要在两种模式下都生效，所以 `validate_record` 用 `if` 和 `raise` 明确拒绝坏数据。详见 [assert 语句文档](https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement)。
 
 ## 让程序停住，看下一行会做什么
 
