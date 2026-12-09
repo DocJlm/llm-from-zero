@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+> 2026-12-09，逐编复核这一轮已走到 1710。下一步从[全站来源与入口清单](first-edition-review/production-links-20261209.json)列出的三篇空来源页开始，核 101、单参数实验、学习路线中原创和引证的界线。接续模型家族、带读与实验的来源时效、版本和互链，继续固定 Datawhale 队列。编译器译文已对账，计算机网络专题已补越南语和繁中两份，余下 7 份同题译文待核。当前固定文本队列 1,105 项未匹配，不能登记为已读。全书审校、全站功能与实机、公开前最新资料和许可、最终线上核验仍未完成。保持私有。
+>
+> [1708](first-edition-review/part17-lab122-recheck.json) 已接入逐题与按组对照，并用两个 CPU 进程实际验证 19/19 和 20/16 有效目标的梯度分母。[1709](first-edition-review/part17-lab123-audit.json) 重做主检索、权限对照各 24 次，48 份输入原字节一致。新包实例编号和摘要不同。五进程保存、重开和[逐段覆盖页](first-edition-review/part17-lab123-reader.json)已核。[1710](first-edition-review/part17-lab124-reader.json) 已更正 C06 与 C12 共用一项的范围，补入[改写对照和完整题目预检](../labs/124-research-reporting/CLAIM_EDITS.md)。保留原包和旧入口，未把机械检查当语义评判。
+>
+> 站点提交 b7e0b6ee5 通过 541 项测试和生产构建。505 页共 19,973 处公式标记，搜索覆盖 498 篇和 7 个导航页，146 个 ZIP 的 677 处相对文件引用没有发现缺项。812 条先修、2,231 条相关入口及 282 条源码入口与目录相符。仍有大分块警告，预览已关闭，详见[本批记录](first-edition-review/README.md)。
+
 > 2026-12-09，接续点在 1708 与 Lab122。下一步把[两种问法的配对练习](../labs/122-capability-project/PAIR_ANSWERS.md)与[按题号核对程序](../labs/122-capability-project/pair_answers.py)接入 1708 课程、手册、交互和读者下载，核对本节来源与浏览器路径，再续 1709、1710 和其余首版审校。V2 主包和旧实验不改。本轮已实跑[七份 CPU 状态](first-edition-review/part17-lab122-audit.json)，1,120 份生成共 50,565 步，35 个逐题文件与原存档相同，另有 16 条重叠抽查。未更新模型。旧训练复制题上基座和 LoRA-17081 各对 2/24，后者每题都写 111。按父组的两种新统计是事后描述。[36 组配对与异常检查](first-edition-review/part17-lab122-pairs.json)已保存。
 >
 > [1706 时间轴和文件检查](first-edition-review/part17-lab120-reader.json)已完成三视口与下载复算。[1707 双进程工程复核](first-edition-review/part17-lab121-ddp.md)保留原失败，独立环境用 PyTorch 2.7.1+cpu 实跑 4、2、恢复新增 2 步，两个边界状态逐项一致，另从[浏览器下载副本](first-edition-review/part17-lab121-reader.json)整组重跑。两次共 16 次全局更新，1,024 次目标呈现，不涉及 CUDA、NCCL 或公开研究训练。系统安装未改。
