@@ -7,12 +7,19 @@ const mul=(a,b)=>rat(a[0]*b[0],a[1]*b[1])
 const str=x=>x===null?null:x[1]===1?String(x[0]):x.join('/')
 export const asNumber=x=>{need(typeof x==='string'&&/^-?\d+(\/\d+)?$/.test(x),'invalid_fraction_text');const [n,d=1]=x.split('/').map(Number);need(d>0,'zero_denominator');return n/d}
 export const q6States={timeout:{state:'timeout',success:null},not_run:{state:'not_run',success:null},success:{state:'complete',success:true},failure:{state:'complete',success:false}}
-export function researchExample(input,{weighting='question',q6='timeout'}={}){
+export function researchExample(input,{weighting='question',q6}={}){
   need(input?.origin==='author_defined_counting_example_not_model_results','invalid_origin')
-  need(['question','parent'].includes(weighting),'invalid_weighting');need(Object.hasOwn(q6States,q6),'invalid_q6_state')
+  need(['question','parent'].includes(weighting),'invalid_weighting')
   const rows=structuredClone(input.cases);need(Array.isArray(rows)&&rows.length===8,'expected_eight_cases')
   need(new Set(rows.map(x=>x.question_id)).size===rows.length,'duplicate_question')
-  const target=rows.find(x=>x.question_id==='Q6');need(target,'missing_Q6');target.B=structuredClone(q6States[q6])
+  const target=rows.find(x=>x.question_id==='Q6');need(target,'missing_Q6')
+  if(q6!==undefined){
+    need(typeof q6==='string'&&Object.hasOwn(q6States,q6),'invalid_q6_state')
+    target.B={...q6States[q6]}
+  } else {
+    q6=Object.keys(q6States).find(k=>q6States[k].state===target.B?.state&&q6States[k].success===target.B?.success)
+    need(q6!==undefined,'invalid_q6_input')
+  }
   const parentIds=[...new Set(rows.map(x=>x.parent_id))];need(parentIds.length===3,'expected_three_parents')
   const sizes=Object.fromEntries(parentIds.map(p=>[p,rows.filter(x=>x.parent_id===p).length]))
   const counts=Object.fromEntries(['A','B'].map(c=>[c,{complete:0,timeout:0,not_run:0,success:0,planned:rows.length}]))
@@ -28,4 +35,19 @@ export function researchExample(input,{weighting='question',q6='timeout'}={}){
   const known=cells.every(r=>r.difference!==null),selectedBounds=weighting==='question'?questionBounds:parentBounds
   const parents=parentIds.map(id=>{const group=cells.filter(r=>r.parent_id===id),bounds=aggregate(group,()=>rat(1,group.length));return {id,questions:group.length,total_weight:str(weighting==='question'?rat(group.length,rows.length):rat(1,parentIds.length)),difference:group.every(r=>r.difference!==null)?str(bounds[0]):null,bounds:bounds.map(str)}})
   return {origin:input.origin,model_execution:false,weighting,q6,rows:cells,parents,conditions,question_weighted_difference:known?str(questionBounds[0]):null,equal_parent_difference:known?str(parentBounds[0]):null,difference:known?str(selectedBounds[0]):null,bounds:selectedBounds.map(str),difference_bounds:questionBounds.map(str),parent_bounds:parentBounds.map(str)}
+}
+
+// The editable table is a different fixture: all 16 cells are completed outcomes.
+export function compareBinary(input, A, B){
+  for(const bits of [A,B]) need(typeof bits==='string' && /^[01]{8}$/.test(bits),'expected_eight_bits')
+  const cases=input.cases.map(({question_id,parent_id},i)=>{
+    need(question_id==='Q'+(i+1) && parent_id===['P1','P1','P2','P2','P3','P3','P3','P3'][i],'unexpected_layout')
+    return {question_id,parent_id,A:{state:'complete',success:A[i]==='1'},B:{state:'complete',success:B[i]==='1'}}
+  })
+  const result=researchExample({...input,cases})
+  const u=result.rows.slice(0,4).reduce((n,r)=>n+r.difference,0)
+  const v=result.rows.slice(4).reduce((n,r)=>n+r.difference,0)
+  return {A,B,u,v,rows:result.rows,parents:result.parents,
+    question:result.question_weighted_difference,parent:result.equal_parent_difference,
+    reversed:(u+v)*(2*u+v)<0}
 }

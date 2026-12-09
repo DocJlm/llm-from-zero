@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import crypto from 'node:crypto'
-import {researchExample,asNumber} from '../docs/.vitepress/theme/utils/research-question.mjs'
+import {researchExample,asNumber,compareBinary} from '../docs/.vitepress/theme/utils/research-question.mjs'
 const examples=JSON.parse(fs.readFileSync('docs/.vitepress/theme/data/research-question-examples.json'))
 const oracle=JSON.parse(fs.readFileSync('research/research-question-ui-oracles-v1/oracles.json'))
 test('research widget uses unchanged authored input and Python oracle sources',()=>{
@@ -36,4 +36,34 @@ test('unsupported selections fail rather than silently choosing another research
   assert.throws(()=>researchExample(examples.input,{weighting:'best'}),/invalid_weighting/)
   assert.throws(()=>researchExample(examples.input,{q6:'unknown'}),/invalid_q6_state/)
   assert.throws(()=>asNumber('1/0'),/zero_denominator/)
+})
+test('an explicit input for Q6 survives both weighting paths without changing the fixture',()=>{
+  const input=structuredClone(examples.input)
+  input.cases[5].B={state:'complete',success:true}
+  for (const weighting of ['question','parent']) {
+    const r=researchExample(input,{weighting})
+    assert.equal(r.q6,'success')
+    assert.equal(r.rows[5].difference,1)
+    assert.equal(r.question_weighted_difference,'1/2')
+    assert.equal(r.equal_parent_difference,'5/12')
+    assert.equal(researchExample(input,{weighting,q6:'timeout'}).rows[5].difference,0)
+    assert.equal(input.cases[5].B.success,true)
+  }
+  input.cases[5].B.success=null
+  assert.throws(()=>researchExample(input),/invalid_q6_input/)
+})
+test('only complete, correctly grouped binary rows can enter the reversal exercise',()=>{
+  const fn=(a,b)=>compareBinary(examples.input,a,b)
+  const r=fn('11000000','00001110')
+  assert.deepEqual([r.question,r.parent,r.reversed],['1/8','-1/12',true])
+  assert.deepEqual(r.parents.map(x=>x.difference),['-1','0','3/4'])
+  assert.equal(fn(r.A,'00001111').parent,'0')
+  assert.equal(fn(r.A,'00001100').question,'0')
+  for (const bad of [1,null,'0101010','1100000?','110000001','11000000\n']) {
+    assert.throws(()=>fn(bad,r.B),/expected_eight_bits/)
+    assert.throws(()=>fn(r.A,bad),/expected_eight_bits/)
+  }
+  const changed=structuredClone(examples.input)
+  changed.cases[2].parent_id='P1'
+  assert.throws(()=>compareBinary(changed,r.A,r.B),/unexpected_layout/)
 })
