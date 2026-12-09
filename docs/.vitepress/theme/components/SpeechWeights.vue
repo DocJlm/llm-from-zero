@@ -16,7 +16,7 @@ function reset() {
   <section class="speech-weights" aria-label="三种语言的词错率">
     <div class="head"><b>三组手算数据</b><button type="button" class="reset" @click="reset">复位</button></div>
     <div class="counts">
-      <span>语言</span><span>参考词数</span><span>A 错误数</span><span>B 错误数</span>
+      <span>语言</span><span>词数</span><span>A 错误</span><span>B 错误</span>
       <template v-for="row in result.groups" :key="row.name">
         <b>{{ row.name }}</b><span>{{ row.words }}</span><span>{{ row.a }}</span><span>{{ row.b }}</span>
       </template>
@@ -39,13 +39,13 @@ function reset() {
         <option v-for="n in 5" :key="n" :value="n">{{ n }} 份</option>
       </select>
     </label>
-    <div class="note">每份丙组有 10 个参考词。重复使用相同记录，只改变权重。</div>
+    <div class="note">词数按参考文字计算，错误按编辑次数计算。每份丙组有 10 个参考词，重复使用相同记录只改变权重。</div>
   </section>
 </template>
 
 <style scoped>
 .speech-weights { --a: #1757a4; --b: #9a470c; font-variant-numeric: tabular-nums; margin: 1.5rem 0; padding: 0.6em clamp(10px, 3vw, 22px) 1.1em; border: 1px solid var(--vp-c-divider); border-top: 3px solid var(--a); overflow-wrap: anywhere; }
-:global(.dark) .speech-weights { --a: #8ec3ff; --b: #ffb575; }
+.dark .speech-weights { --a: #8ec3ff; --b: #ffb575; }
 .head,.weights { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
 button,select { padding: 0.25em 0.55em; min-height:44px; font:inherit; color: var(--vp-c-text-1); background:var(--vp-c-bg); border-radius:6px; border:1px solid var(--vp-c-divider); }
 button:hover,select:hover { border-color: var(--a); }
