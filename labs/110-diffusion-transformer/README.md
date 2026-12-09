@@ -53,6 +53,30 @@ python -B -X utf8 labs/110-diffusion-transformer/d_padding.py --all --out my-all
 python -B -X utf8 research/first-edition-review/part16-lab110-d02-audit.py --out my-gradient-comparison.json
 ```
 
+### 第 8 步损失相同，为什么第 9 步会不同？
+
+[下载断点恢复实验](../../docs/public/labs/dit-resume/dit-resume.zip)，解压后在含 `labs` 和 `research` 的目录运行前两条命令，查看已有证据。最后一条需要前面配置的 CPU 环境和新的输出文件名。
+
+```powershell
+python -B -X utf8 labs/110-diffusion-transformer/d_read_traces.py --step 8
+python -B -X utf8 labs/110-diffusion-transformer/d_read_traces.py --step 9
+python -B -X utf8 labs/110-diffusion-transformer/d_resume_lesson.py --out my-replay.json
+```
+
+四条轨迹使用相同的第 7 步检查点，各继续 13 次更新。下面列出相对完整恢复，第一次发生变化的步号。损失和梯度在本步更新前算，权重和 EMA 在本步更新后比。
+
+| 只改变一件事 | 损失 | 梯度 | 原始权重 | EMA |
+| --- | ---: | ---: | ---: | ---: |
+| 清空 Adam 两矩与步号 | 9 | 9 | 8 | 8 |
+| 加噪随机流退回起点 | 8 | 8 | 8 | 8 |
+| 用原始权重覆盖 EMA | 未变 | 未变 | 未变 | 8 |
+
+这里的「未变」只覆盖第 8 到 20 步。四条轨迹合计 52 次补充更新，在同一进程中逐条从检查点载入。[原始记录](../../research/first-edition-review/part16-lab110-resume-lesson.json)
+
+正式 D03 用不同进程分别完成连续训练、保存前 7 步、从已提交检查点继续 13 步。单进程 CPU 的 32 个配置共完成 1,280 次诊断更新，逐项复核 416 对恢复后记录。每个配置还在临时副本上分别去掉进程分片、改变分片字节、伪造未完成的累积窗、更改运行身份、改版本、错置数据游标及移除提交清单。224 次异常输入都被拒绝。没有运行多进程梯度同步、混合精度或 GPU 恢复。
+
+[跨进程入口](d_cpu_resume.py) · [检查点实现](d_checkpoint.py) · [逐配置审校](../../research/first-edition-review/part16-lab110-d03-audit.json) · [完整作业清单](../../research/first-edition-review/part16-lab110-inventory.json)
+
 [D完整设计](D_SPEC_V1.md)与[数值/门槛/产物细则](D_NUMERIC_DETAILS_V1.md)共同规定CPU、梯度累积、单卡/多卡、BF16/FP16、成功更新时钟和恢复。先固定全局输入再分片；显式区分零梯度与未使用参数、失败尝试与成功更新、训练状态恢复与激活重算。
 
 [126训练配置](d-profiles-v1.json)、[660作业计划](d-plan-v1.json)、[资源预算](d-resources-v1.json)和[B/C门槛绑定](d-bindings-v1.json)包含62项新完整训练、66个只复用B的别名、B/C生成计量、CPU指标资源与PR分块等价。B/C/D合并1133作业无依赖环；加载门槛先于资源计量，完整运行再依赖相应计量。C两个跨表资源门槛的定义已补齐，实际runtime仍false；冻结的B/C文件保持原样。
