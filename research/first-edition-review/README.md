@@ -652,3 +652,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 按需下载搜索词条与本地分包预演
 
 2026-12-10。[分组与复跑说明](./search-parts.md)把首搜、第一次换词和重复换词分别计时。普通版首搜中位数从 895 降至 389 毫秒，第一次换词从 236 增至 328.5 毫秒。[两套成品复核](./search-parts-summary.json)对照 422 条查询、148 个实验包和三个视口的跳转及下载。补记[前端工程七份译本](../reading/easy-vibe-engineering-b-20261210.jsonl)和[共享行映射](../reading/easy-vibe-engineering-b-20261210.json)，[固定文本队列](../reading-audit-20261108/text-queue.json)还剩 983 条缺精确记录。
+
+## 同一份验证集上，改一次平票规则
+
+2026-12-10。[Lab10 实验推导、断行样例和复跑步骤](./split-ties.md)记录两套规则在 70 种划分上的逐段对照。普通构建与本地预演分别跑过三个视口和 147 组字号宽度组合，[汇总](./split-ties-fit-summary.json)另核 425 条查询和 148 个 ZIP。补记[前端框架原理的九种译本](../reading/easy-vibe-framework-nature-20261210.jsonl)和[导论的英译与繁中](../reading/easy-vibe-frameworks-a-20261210.jsonl)，[固定文本清单](../reading-audit-20261108/text-queue.json)仍有 972 条缺精确记录。

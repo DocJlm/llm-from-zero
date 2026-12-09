@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 保持 active，原仓库私有。第 312 节和 Lab10 新增[平票切换与复算练习](research/first-edition-review/split-ties.md)。同样 70 种分法，两套规则各答对 184/280 次，48 次预测改变，16 种分法改变总分。普通版 `d66c1ac12` 与样式修订预演版 `3819ec292` 均通过 600 项测试。三个模拟视口各核两套规则共 140 种状态，实下载第三编 ZIP，对照正文代码解压复算。最大字号按钮断行已修，21 种宽度与 7 档字号组合中，断行由 27/147 降至 0/147。
+>
+> [普通版复核](research/first-edition-review/split-ties-render.json)有 509 个目录页、12,056 处正文区中文内链、2,016 条来源记录、20,008 个公式标记、9,131 个搜索目标。[本地预演](research/first-edition-review/split-ties-fit-summary.json)对照 425 条查询，命中集合与前 16 名一致。站点目录 739,837,747 字节，119 个站内 ZIP、29 个本地附件。两版都有大分块警告。常规 dist 是字号修订前版本，最新样式在本地预演版。两个预览均已关闭，未上传附件、未公开。未验真机或公网。
+>
+> 本批读完框架原理九份译本及框架导论英译、繁中。固定文本清单 4,206 条，972 条缺精确记录。接续 `appendix/3-browser-and-frontend/frontend-frameworks.md` 其余七种语言，简中记录在 `research/reading/easy-vibe-root-31.jsonl` 第 2 行，再核 `frontend-project-architecture.md`。相关教程、Notebook 和练习、跨编技术审校、时效与许可、最终构建和线上验收仍需继续。
+
 > 2026-12-10，Goal 保持 active，仓库私有。[搜索分组与分包复核](research/first-edition-review/search-parts.md)记录普通版 `c180134ef` 和本地预演版 `f058afc0f`。在四次独立 Chromium 会话中，第一次搜索的索引响应正文从 5,544,362 降至 695,134 字节，中位耗时从 895 降至 389 毫秒。第一次换词从 236 增至 328.5 毫秒。限速关闭重开并换词的单次观察从 12.16 秒降至 2.55 秒。另验清单断网、分组损坏和旧查询迟到。未测真机和公网。
 >
 > [普通版](research/first-edition-review/search-parts-render.json)通过 597 项测试，核对 509 个目录内页面、12,052 处中文站内链接、2,016 条来源、20,007 处公式标记及 9,130 个搜索目标。[本地分包预演](research/first-edition-review/search-parts-summary.json)已更新，站点目录 739,804,061 字节，119 个站内 ZIP、29 个本地附件。普通版 172 组、预演版 175 组，分别核 HTTP 响应。两版 422 条查询的命中集合和前 16 名一致。三个视口实查搜索跳转、Lab10 的 70 种分法及第三编包下载。仍有大分块警告，正式版须按最终内容重做。预览已关闭，未公开、未上传附件。
