@@ -127,7 +127,8 @@ input[type=range]:focus-visible, button:focus-visible { outline: 3px solid var(-
 .identity span { font-size: .9em; }
 .check strong { display: block; margin-top: .6em; }
 [role=status] { padding-top: .85em; font-size: .9em; }
-@container (max-width: 550px) {
+/* The reader can enlarge the text without changing the viewport width. */
+@container (max-width: 34em) {
   .checks { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .switches { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .tie { width: 100%; }
@@ -135,12 +136,17 @@ input[type=range]:focus-visible, button:focus-visible { outline: 3px solid var(-
   .controls, .board { padding: .72em; }
   .check { padding: .5em; }
 }
-@container (max-width: 300px) {
+@container (max-width: 19em) {
   .selection { flex-direction: column; gap: .1em; }
   .switches { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .tie label { padding-inline: .15em; }
   .controls, .board { padding: .53em; }
   button { padding: .25em; }
   .train { gap: .25em; font-size: .85em; }
+}
+@container (max-width: 11em) {
+  .checks, .switches { grid-template-columns: 1fr; }
+  .tie, .votes { flex-wrap: wrap; }
+  .tie label { flex-basis: 100%; }
 }
 </style>
