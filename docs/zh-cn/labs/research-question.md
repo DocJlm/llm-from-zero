@@ -76,6 +76,21 @@ python -X utf8 labs/115-research-question/summarize_v1.py --input my-cases.json 
 
 在[课程互动](/zh-cn/course/17-independent-research/formulating-research-questions)中，还可以把这个位置暂设为完成且成功、完成但未成功，核对两种结局正好落在上述范围两端。所有切换都只是作者例子。
 
+### 换一张没有超时的表，试着让领先方互换 {#weight-reader}
+
+[下载反转与输入预算练习包](/labs/weight-reversal/weight-reversal.zip)。在新的目录解压，进入能看见 `labs` 的那一层。原练习包继续用于前面的超时与未运行检查。这个补充包让你把[课堂上的八题答卷](/zh-cn/course/17-independent-research/formulating-research-questions#weight-reversal)带到终端。
+
+按 Q1 到 Q8 排列，A 写作 `11000000`，B 写作 `00001110`。每格都已完成，成功记 1，未成功记 0。B 的第六位为 1。保留开头的零，否则八道题就对不上了。
+
+~~~powershell
+python -B -X utf8 labs/115-research-question/compare_weights.py --census
+python -B -X utf8 labs/115-research-question/compare_weights.py --a 11000000 --b 00001111 --reserved 81 --output my-count.json
+~~~
+
+找到 `labels` 里的 `question` 和 `parent`。第一条应得到 `1/8` 和 `-1/12`。第二条把 B 的 Q8 也改成成功，得到 `1/4` 和 `0`。试着换成网页上自己改出的两行数字，用新的文件名保存。程序会拒绝覆盖原文件。
+
+第一条命令附带的 `census` 通过组合计数核对所有填法。方向相反有 464 种，只有一种权重算出平手的有 11,162 种。把这两类混在一起会夸大反转次数。
+
 ## 5 错误怎样帮助你检查记录
 
 | 记录问题 | 程序为什么拒绝 | 应该修什么 |
@@ -98,6 +113,20 @@ python -X utf8 labs/115-research-question/summarize_v1.py --input my-cases.json 
 例如，四段都放不下时，是按顺序放入完整段、截断末段，还是每段分配相同预算？三种选择会产生不同输入，不能只在配置里写“4”就认为条件已经完整。共同预算也不保证实际token数或耗时相同，这些量仍需记录。
 
 把每项决定写成别人能照做的内容，再检查哪些决定已经受开发结果影响。研究卡是帮助暴露缺口的工具，不是只要字段齐全就自动合格的申请表。
+
+### “前四段”究竟送进去几段？
+
+同一个补充包会算出 `budget_example`。这项演算和上面的成功标签互相独立。假定四段按固定排序分别长 150、160、122、90 个 token。指令、问题、分隔符等合计占用的长度用 `--reserved` 指定，已经计入 512 的上限。按顺序装入各段，放不下时保留能放下的前缀，后续段不再填入。
+
+| 预留长度 | A 保留的两段长度 | B 保留的四段长度 | 第三段最后一个 token |
+| ---: | --- | --- | --- |
+| 79 | 150、160 | 150、160、122、1 | B 看得到 |
+| 80 | 150、160 | 150、160、122、0 | B 看得到 |
+| 81 | 150、160 | 150、160、121、0 | B 看不到 |
+
+试跑 `python -B -X utf8 labs/115-research-question/compare_weights.py --reserved 79`。只看 `kept`，你会发现第四段只留下一个位置。再把 79 改成 202，剩下的 310 个位置刚好装下前两段，A 和 B 提供的段落内容就相同了。
+
+如果必要条件恰在第三段最后一个 token，预留从 80 增到 81 就会改变 B 能读到的证据。请把这个边界写进自己的研究卡，再列出你会怎样留存每道题实际送入的内容。这里的长度是人为指定的，程序没有调用分词器。真正运行前，仍需用选定的模板和分词器核对完整输入。
 
 ## 7 完成这次练习后交什么
 
