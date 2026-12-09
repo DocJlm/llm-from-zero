@@ -10,7 +10,9 @@ import time
 from part17_reader_zip import HERE, ROOT, write
 
 
-def run(kind):
+def run(kind, stem="search-status"):
+    if stem not in ("search-status","search-parts"):
+        raise ValueError("unknown search review")
     if kind not in ("test", "build"):
         raise ValueError("expected test or build")
     revision = subprocess.check_output(["git","rev-parse","HEAD"], cwd=ROOT, text=True).strip()
@@ -18,7 +20,7 @@ def run(kind):
                                        "package.json","package-lock.json","preview.config.mjs"], cwd=ROOT)
     if changes:
         raise RuntimeError("Uncommitted build inputs cannot be identified by HEAD")
-    log = ROOT / ".references/search-status" / ("resume-" + kind + ".log")
+    log = ROOT / ".references" / stem / ("resume-" + kind + ".log")
     log.parent.mkdir(parents=True, exist_ok=True)
     npm = "npm.cmd" if os.name=="nt" else "npm"
     command = [npm,"test"] if kind=="test" else [npm,"run","build"]
@@ -37,10 +39,10 @@ def run(kind):
             data[k] = int(match[1]) if match else None
     else:
         data["large_chunks_warning"] = "larger than 500" in text
-    write(HERE / ("search-status-"+kind+".json"),data)
+    write(HERE / (stem+"-"+kind+".json"),data)
     print(data)
     result.check_returncode()
 
 
 if __name__=="__main__":
-    run(sys.argv[1])
+    run(*sys.argv[1:])

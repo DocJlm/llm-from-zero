@@ -15,14 +15,18 @@ test('local search status is outside the selectable list in the production compo
   assert.equal(code.match(/role="status"/g).length,1)
   assert.ok(code.indexOf('</form>')<code.indexOf('role="status"'))
   assert.ok(code.indexOf('role="status"')<code.indexOf('ref="resultsEl"'))
-  assert.ok(code.includes('v-if="!searchIndex"') && code.includes('bookSearchError.value = true'))
+  assert.ok(code.includes('v-if="!searchIndex || bookWaiting || bookPartError"') && code.includes('bookSearchError.value = true'))
+  assert.ok(code.includes('await index.search(filterTextValue)') && code.includes('if (!current()) return'))
+  assert.ok(code.includes('bookPartError.value = true') && code.includes('bookQuery++'))
   assert.equal(code.match(/MiniSearch\.loadJSON/g).length,1)
-  assert.equal(code.slice(code.indexOf('ref="resultsEl"'),code.indexOf('</template>')),
-    original.slice(original.indexOf('ref="resultsEl"'),original.indexOf('</template>')))
+  const listAndFooter = s => s.slice(s.indexOf('ref="resultsEl"'),s.lastIndexOf('</template>'))
+  assert.ok(listAndFooter(code).includes('class="result"'))
+  assert.equal(listAndFooter(code),listAndFooter(original))
 })
 
 test('the build fails explicitly if upstream loader or dialog structure changes',()=>{
-  for(const key of ['ref="resultsEl"','<style scoped>','const searchIndex =','MiniSearch.loadJSON']) {
+  for(const key of ['ref="resultsEl"','<style scoped>','const searchIndex =','MiniSearch.loadJSON',
+    'watch(filterText, () => {','.search(filterTextValue)']) {
     assert.throws(()=>searchStatus(original.replace(key,'')),/Review/)
   }
 })

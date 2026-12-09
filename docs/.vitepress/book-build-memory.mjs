@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { packSearch } from './search-postings.mjs'
+import { splitPostings } from './search-split.mjs'
 import { searchStatus } from './search-status.mjs'
 
 // The generated files stay on disk. VitePress only needs chunk names, module IDs
@@ -38,7 +39,9 @@ export const bookBuildMemory = {
     // The audit can reconstruct and compare the entire input, independent
     // of concurrent Markdown indexing changing numeric IDs between builds.
     packed.sourceSHA256 = createHash('sha256').update(raw).digest('hex')
-    return { code: prefix + JSON.stringify(JSON.stringify(packed)), map: null }
+    // Small sites keep the inline path. Only emit static JSON on the client build.
+    const manifest = raw.length > 500_000 ? splitPostings(packed, asset => this.emitFile(asset)) : packed
+    return { code: prefix + JSON.stringify(JSON.stringify(manifest)), map: null }
   },
   writeBundle: {
     order: 'post',

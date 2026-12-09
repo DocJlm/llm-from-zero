@@ -14,7 +14,32 @@ export function searchStatus(source) {
   if (!body.startsWith('markRaw(') || !body.includes('MiniSearch.loadJSON') || !body.endsWith(')')) {
     throw Error('Review VitePress index loading')
   }
-  const script = `const bookSearchError = ref(false)
+  // Recheck the source contract before adapting VitePress's synchronous query.
+  const query = /results\.value = index\s+\.search\(filterTextValue\)\s+\.slice\(0, 16\) as \(SearchResult & Result\)\[\]/
+  const clear = 'watch(filterText, () => {'
+  if (!source.includes(clear) || !query.test(source)) throw Error('Review VitePress query handling')
+  const runQuery = `const version = ++bookQuery
+    bookPartError.value = false
+    bookWaiting.value = true
+    const current = () => !canceled && version === bookQuery && filterText.value === filterTextValue
+    try {
+      const matches = await index.search(filterTextValue)
+      if (!current()) return
+      results.value = matches.slice(0, 16) as (SearchResult & Result)[]
+    } catch (error) {
+      if (!current()) return
+      results.value = []
+      enableNoResults.value = false
+      bookPartError.value = true
+      console.error('全文搜索分组加载失败', error)
+      return
+    } finally {
+      if (current()) bookWaiting.value = false
+    }`
+  const script = `let bookQuery = 0
+const bookWaiting = ref(false)
+const bookPartError = ref(false)
+const bookSearchError = ref(false)
 const searchIndex = computedAsync(async () => {
   bookSearchError.value = false
   try {
@@ -27,9 +52,15 @@ const searchIndex = computedAsync(async () => {
 })
 
 `
-  const notice = `<div v-if="!searchIndex" class="book-index-state" role="status" aria-live="polite">
-          <b>{{ bookSearchError ? '未能加载全文索引' : '正在加载全文索引…' }}</b>
-          <span>{{ bookSearchError ? '请检查网络连接，刷新页面后再试。' : '可以先输入关键词，加载后会自动搜索。' }}</span>
+  const notice = `<div v-if="!searchIndex || bookWaiting || bookPartError" class="book-index-state" role="status" aria-live="polite">
+          <template v-if="bookPartError">
+            <b>部分索引未能加载</b>
+            <span>请检查网络连接，重新输入关键词再试。</span>
+          </template>
+          <template v-else>
+            <b>{{ bookSearchError ? '未能加载全文索引' : '正在加载全文索引…' }}</b>
+            <span>{{ bookSearchError ? '请检查网络连接，刷新页面后再试。' : '可以先输入关键词，加载后会自动搜索。' }}</span>
+          </template>
         </div>
 
         `
@@ -51,6 +82,13 @@ const searchIndex = computedAsync(async () => {
 }
 `
   return (source.slice(0,start) + script + source.slice(end))
+    .replace(clear, clear + `
+  // Invalidate earlier requests immediately, including the debounce interval.
+  bookQuery++
+  results.value = []
+  bookPartError.value = false
+  bookWaiting.value = false`)
+    .replace(query, runQuery)
     .replace(template, match => notice + match)
     .replace('<style scoped>', match => match + style)
 }
