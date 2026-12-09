@@ -39,6 +39,8 @@ outline: false
 
 [MSA带读](./minimax-msa)从选块预算讲到KL教师和LSE合并，并区分质量与效率证据。
 
+[MiniMax Speech 带读](./minimax-speech)把 24 种语言的词错率逐行相减，再看按语言和按词汇总的差别。
+
 [MaxProof带读](./maxproof)从共同盲点和局部修补，追到候选池、比较括号与最终选择。
 
 [Hunyuan-Large带读](/zh-cn/papers/hunyuan-large)沿来源、归一化、存储和损失的调用链，检查报告与发布实现各自支持什么结论。
