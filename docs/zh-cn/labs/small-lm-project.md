@@ -27,6 +27,15 @@ goals:
   - 说明单卡与多卡的目标预算、恢复边界和未执行部分
 code: labs/121-small-lm-project/README.md
 sources:
+  - title: PyTorch 2.7 分布式通信
+    url: https://docs.pytorch.org/docs/2.7/distributed.html
+    version: 文件初始化节选，要求新路径并清理临时文件
+  - title: PyTorch 2.7 DistributedDataParallel
+    url: https://docs.pytorch.org/docs/2.7/generated/torch.nn.parallel.DistributedDataParallel.html
+    version: no_sync 的前向与反向范围，另用工程材料实测两进程
+  - title: PyTorch 2.7 存档格式
+    url: https://docs.pytorch.org/docs/2.7/notes/serialization.html
+    version: 采用对象描述和独立存储分开的段落，文件差异取自本实验
   - title: TinyStories固定原版来源
     url: https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64
     version: 数据卡和原版文件身份；上游全文不在练习包中
@@ -133,11 +142,39 @@ python -X utf8 labs/121-small-lm-project/audit_generation_v1.py --results labs/1
 
 `DISTRIBUTED-README-v1.md`给出单设备和torchrun入口。四卡路径要求支持NCCL的Linux/CUDA环境；Windows有CUDA不等于具备该通信后端。工程用途只使用原创fixture，GPU要求显式停在1—4次更新；研究用途另需冻结、非退化的公开材料。前几个微批的前向和反向都置于no_sync，最后一次同步；不同有效标签数时必须重新推导分母。
 
-参考双CPU Gloo运行在设备初始化失败，零更新、没有完成分布式恢复。六个单进程算术/计分/摘要/条件检查通过，不能补写成通信通过。CUDA/NCCL、容量、性能与恢复要在相应后端上执行短程验证；这些是完整实验设计的一部分，不默认租卡或购买算力。
+V3 里保留了首次双进程 CPU 尝试的失败记录。它停在 Gloo 初始化，更新数为零。后来在独立环境里用 V3 训练代码完成了下面的复跑。GPU 的容量、通信、性能与恢复仍需在相应设备上短程验证。
+
+### 6.1 先对记录，再决定是否复跑 {#cpu-pair-reader}
+
+下载[双进程 CPU 补充包](/labs/cpu-pair/cpu-pair.zip)和[校验值](/labs/cpu-pair/SHA256SUMS.txt)。把它解压到新目录，进入能看见 `labs` 的那一层。这个包自带本题用到的作者数据和代码，不用先解压主包。旧实验报告和本次补充报告分开保存。
+
+先打开 `labs/121-small-lm-project/trace.json`，在 `history` 中找第 3 步。进程 1 第二微批从哪两个位置开始？用[课上的抽样对照](/zh-cn/course/17-independent-research/small-language-model-project#cpu-pair)选择第 2 步后、rank 1、读回状态，应该能找到 321 和 2195。切换到重设种子，再查第 1 步。两次试抽没有增加训练步数。
+
+再看同目录下 `results/ddp-cpu-v2` 中三个子目录的 `run.json`。
+
+| 目录 | 已完成到第几步 | 这段新增步数 | 新增目标呈现次数 |
+| --- | ---: | ---: | ---: |
+| continuous | 4 | 4 | 256 |
+| prefix | 2 | 2 | 128 |
+| resumed | 4 | 2 | 128 |
+
+把第二列相加得到 10，哪里多算了？恢复段带回了前两步的历史。按 `new_updates` 相加才得到实际执行的 8 步。每步 64 个目标，合计 512 次呈现。任一完整轨迹仍是 4 步，且同一位置可能反复抽到。
+
+### 6.2 让两个进程从新目录开始
+
+使用已有的独立 CPU 环境，需 Python、NumPy 和能够创建 Gloo 进程组的 PyTorch。补充记录使用 Python 3.13.7 和 PyTorch 2.7.1+cpu。先前单进程实验用的是另一版本。可只读报告，无需替换日常环境。
+
+~~~powershell
+python -E -B -X utf8 labs/121-small-lm-project/run_cpu_pair.py --output my-pair
+~~~
+
+这行只执行一次，程序会逐段启动两个进程。输出目录必须尚不存在。若提示 Gloo 建组失败，先看 `continuous-0.stderr` 和 `continuous-1.stderr`。这次环境对照中两个版本的 `is_gloo_available()` 都返回真，其中一个却在建组时报错。不要把导入成功写成通信成功。
+
+跑通后打开自己的 `my-pair/audit.json` 和 `my-pair/boundaries.json`，分别检查首步梯度、两个进程的下一批起点和两处状态比较。核文件先看本次同目录下的摘要。其他环境重新训练的文件无需与课堂文件有相同的摘要。参考轨迹只覆盖固定的两个 CPU 进程和同一套配置。
 
 ## 7 看清交付内容与下一项研究
 
-ZIP包含当前原创源码、原创原件、数据准备参考、CPU检查点与报告、八份完整生成、原Gloo失败记录、公开来源锁与选定回执、许可和来源说明。它不包含上游全文、派生公开文本/训练流、依赖、虚拟环境；22,000条选择身份、完整制作台账和更多历史版本仍保留在完整仓库。
+V3 主包包含原创源码、原创原件、数据准备参考、单进程 CPU 检查点与报告、八份完整生成、原 Gloo 失败记录、公开来源锁与选定回执、许可和来源说明。双进程补充包另带启动器、记录和复跑所需材料，不含旧权重。两包都排除上游全文、派生公开文本和训练流、软件依赖与虚拟环境。22,000 条选择身份、完整制作台账和更多历史版本仍保留在完整仓库。
 
 `PROJECT-REPORT-v1.md`把主张和证据逐项对应。复查时从一个具体问题出发：标签有没有重复计数、恢复有没有重复计算工作量、生成是否隐藏了错误字节、效果比较是否真的形成差别。不要为了一张全绿表而重新解释失败。
 
