@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-09，1614 与 Lab110。A 的 35 个历次案例和一处 FP64 失败保持原样。按 B 规格构造 16 套网络，核对 930 个梯度张量，三个种子的四组初始化对照各观察三次反向传播。D 已记录 34/660 项，包含 2 项单进程 CPU 环境和 32 项 D02 梯度对照。160 组梯度比较均在预设容差内，另用 17 个有效位置除以 24 的错误对照复现约 29.17% 的偏差。B 的 419 项和 C 的 54 项正式作业没有启动。[课程与实验](labs/110-diffusion-transformer/README.md) · [D 作业清单](research/first-edition-review/part16-lab110-inventory.json) · [逐项复核](research/first-edition-review/README.md)
+>
+> 生产构建 a93e63f2a 及 507 项测试通过，已核两个下载包的浏览器取回与独立环境重放。后续从 D03 的 32 个单进程 CPU 配置着手，比较连续 20 步和第 7 步提交后在新进程续跑 13 步，另核缺 rank、坏哈希、半个累积窗及身份不符。使用 environment-v2，早期 CPU 描述不一致的失败及首版记录保留。D02 的 NPZ 仅用于诊断，不能拿来恢复训练。继续第十六编后续课程、全书专题、原文带读、逐篇阅读和整体验收。固定文本清单余 1,144 个路径待核，私有备份继续。
+
 > 2026-12-09，Lab109 B 冻结计划已完成 163/163 项，所有采样进程已结束。四条路线、三个训练种子的 96 个正式采样作业有 294,912 张，45 张通过模板判定，11 张还满足请求。另有 4 个初始网络对照共 12,288 张。2,304 组正式请求均未达到预设联合质量门槛。保留负结果、全部条件记录、100 张固定联系表及恢复现场。[实验与复算命令](labs/109-latent-image-generation/README.md) · [作业清单](research/first-edition-review/part16-lab109-job-inventory.json) · [资源记录](research/first-edition-review/part16-b-resources.json)
 >
 > D06 的 21 项 CPU 训练别名已和 B 的 99,000 次更新对应，不重复执行或计数。C 的原始权重与数据、D 的独立前置条件和额外作业仍按各自证据区分设计与实测。接续第十六编 1614 与 Lab110 的首版审校、其他主线与专题、原文带读及逐篇阅读。固定清单余 1,148 个文本路径待核，整书性能及上线终验未完成，仓库继续私有。下方为分批记录。[D06 映射](research/first-edition-review/part16-d-alias-check.json) · [审校记录](research/first-edition-review/README.md)
