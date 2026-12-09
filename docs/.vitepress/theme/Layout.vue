@@ -7,6 +7,7 @@ import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { useSidebarControl } from 'vitepress/dist/client/theme-default/composables/sidebar.js'
 import ReadingProgress from './components/ReadingProgress.vue'
 import RelatedReading from './components/RelatedReading.vue'
+import SourceList from './components/SourceList.vue'
 import { getReadingStorage, readFavorites, writeFavorites } from './utils/readingLibrary.js'
 
 const { frontmatter } = useData()
@@ -98,6 +99,9 @@ watch([fontSize, lineHeight], () => { if (ready.value) apply() })
       </div>
     </template>
     <template #layout-bottom><ReadingProgress v-if="canSave" /></template>
-    <template #doc-footer-before><RelatedReading /></template>
+    <template #doc-footer-before>
+      <SourceList v-if="frontmatter.sources?.length" :key="frontmatter.id" :page-id="frontmatter.id" :sources="frontmatter.sources" />
+      <RelatedReading />
+    </template>
   </DefaultTheme.Layout>
 </template>

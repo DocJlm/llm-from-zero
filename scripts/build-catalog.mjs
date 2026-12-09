@@ -1,6 +1,7 @@
 import { writeFileSync, mkdirSync, statSync } from 'node:fs'
 import { resolve, relative } from 'node:path'
 import { collectPages } from '../docs/.vitepress/content.mjs'
+import { readerSources } from '../docs/.vitepress/theme/utils/reader-sources.mjs'
 
 const pages = collectPages()
 const ids = new Set()
@@ -15,6 +16,7 @@ for (const page of pages) {
   if (!page.id) throw new Error(`Missing stable id: ${page.slug}`)
   if (ids.has(page.id)) throw new Error(`Duplicate id: ${page.id}`)
   ids.add(page.id)
+  if (page.kind !== 'navigation') readerSources(page.sources, page.id)
   for (const field of requiredText[page.kind] || []) {
     if (typeof page[field] !== 'string' || !page[field].trim()) {
       throw new Error(`Missing ${field} in ${page.id}`)

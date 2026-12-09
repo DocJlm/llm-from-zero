@@ -13,7 +13,28 @@ related:
   - course-model-parameters-training
 hardware: CPU；不需要 GPU、外部模型、数据下载或 API 密钥
 code: labs/01-one-parameter/train.py
-sources: []
+sources:
+  - title: Python · 命令行和环境
+    url: https://docs.python.org/3.13/using/cmdline.html
+    version: Python 3.13，脚本路径和脚本参数的传入方式。
+  - title: Python · 在 Windows 上使用 Python
+    url: https://docs.python.org/3.13/using/windows.html
+    version: Python 3.13，Windows 启动器和解释器版本选择。
+  - title: Python · argparse
+    url: https://docs.python.org/3.13/library/argparse.html
+    version: Python 3.13，命令行选项、类型转换和参数解析。
+  - title: Python · 浮点数格式
+    url: https://docs.python.org/3.13/library/string.html
+    version: Python 3.13，定点格式 f、小数位数和浮点舍入方式。
+  - title: Python · round 的舍入规则
+    url: https://docs.python.org/3.13/library/functions.html#round
+    version: Python 3.13，到两个候选值距离相同时取偶数。
+  - title: Python · JSON 编码和解码
+    url: https://docs.python.org/3.13/library/json.html
+    version: Python 3.13，dumps 与 allow_nan=False。教学数据及更新结果来自本书程序。
+  - title: Python · 浮点运算
+    url: https://docs.python.org/3.13/tutorial/floatingpoint.html
+    version: Python 3.13，二进制分数与十进制显示。
 ---
 
 # 用 Python 复算一个参数的训练
@@ -60,6 +81,12 @@ inference: 1.875000 * 3 = 5.625000
 这里是一个确定性的小计算，没有随机初始化或随机抽样。第 0 行是更新前的状态。第 4 行表示已经更新四次，此时的梯度是**在第四次更新之后重新计算的梯度**，可用于下一次更新；不要把它误认为刚完成的那次更新所用的梯度。
 
 最后一行只是推理，不会追加第 5 次训练。
+
+### 为什么表格末位是 2，网页上却还跟着一个 5？
+
+第四步时，两行误差分别是 −0.125 和 −0.25。平方后取平均，得到 $5/128=0.0390625$。程序的表格只留六位小数。精确值恰好落在 0.039062 和 0.039063 正中间，Python 在这种距离相同的情形下选末位为偶数的那个，所以显示 0.039062。
+
+这个例子可以算得很准，因为分母 128 是 2 的整数次幂，这个分数能用有限位二进制精确表示。其他小数转成浮点数后，可能已经偏离正中间。要检查程序究竟保留了什么，按下面的 [JSON 记录方法](#first-log)读取第 4 步的 `loss`。程序下一步使用的是内存中的参数，不会把显示出来的六位小数抄回去。
 
 ## 核心循环只有几件事
 
@@ -110,7 +137,7 @@ python labs/01-one-parameter/train.py --steps 4 --rate 0.5
 | 0.4 | 参数在 0 与 4 之间往返，损失都是 10 |
 | 0.5 | 参数依次为 0、5、−2.5、8.75、−8.125，误差越走越大 |
 
-它们并没有换成更聪明或更笨的模型。数据与结构相同，只是训练步幅不同。
+在[逐步对照](../course/01-understanding-models/choose-learning-route#rate-comparison)里核对 0.1、0.2 和 0.5 的轨迹。表里还多了一种 0.4。它每次都跨过最低点，离最低点的距离却始终是 2。
 
 再固定学习率，比较训练次数：
 
@@ -122,7 +149,7 @@ python labs/01-one-parameter/train.py --steps 12 --input 3
 
 零步就是未经更新的初始模型；十二步时，参数会更接近 2。这个例子没有随机性，也没有复杂的数据分布，不能据此推出所有模型都应该一直增加训练步数。
 
-## 留下能重新检查的记录
+## 留下能重新检查的记录 {#first-log}
 
 加上 `--json`，程序会输出结构化记录：
 
@@ -130,7 +157,16 @@ python labs/01-one-parameter/train.py --steps 12 --input 3
 python labs/01-one-parameter/train.py --steps 4 --rate 0.1 --input 3 --json
 ```
 
-JSON 是一种保存结构化数据的文本格式。记录中包含数据、参数起点、学习率、训练次数、每一步的权重/损失/梯度和最终推理结果。`data_kind` 明确写出这是一组教学构造数据。
+JSON 是一种保存结构化数据的文本格式。在输出中找到 `history`，再找 `"step": 4`，旁边的 `loss` 应该是 0.0390625。第 0 条记录是起点，因此第 4 步在列表里的第五个位置。最后的 `inference` 另列输入、参数和预测，`data_kind` 说明这是教学构造数据。
+
+只加 `--json` 会把记录打印到终端。想保存成文件，可以在一个**还没有同名文件**的目录里用下面的命令。它会把这次输出写到 `four-steps.json`，再读出第四步的损失和最后的预测。
+
+~~~bash
+python labs/01-one-parameter/train.py --steps 4 --rate 0.1 --input 3 --json > four-steps.json
+python -c "import json, pathlib; r = json.loads(pathlib.Path('four-steps.json').read_bytes()); print(r['history'][4]['loss'], r['inference']['prediction'])"
+~~~
+
+应看到 `0.0390625 5.625`。第二条命令只读文件，没再训练。若想保留两次实验，请给文件换名字，两条命令里的名字要一起换。
 
 这是实验日志，**不是可恢复训练的检查点**。后面的神经网络实验会保存模型、优化器和必要的随机状态，并检查接着训练是否符合预期。本实验每次执行都会从命令指定的初始参数重新开始。
 
