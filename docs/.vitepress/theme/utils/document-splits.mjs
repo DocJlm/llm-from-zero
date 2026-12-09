@@ -12,11 +12,15 @@ function choose(prefix, start) {
 }
 const splits = choose([], 0)
 
-export function splitAt(number) {
+export const oneVotes = train => train.filter(label).length
+
+export function splitAt(number, tie = 0) {
+  if (tie !== 0 && tie !== 1) throw RangeError('invalid tie label')
   if (!Number.isInteger(number) || number < 1 || number > splits.length) throw RangeError('invalid split')
   const train = [...splits[number - 1]]
   const lookup = new Map(train.map(id => [id[0], label(id)]))
-  const fallback = Number(train.filter(label).length > train.length / 2)
+  const ones = oneVotes(train)
+  const fallback = ones === train.length / 2 ? tie : Number(ones > train.length / 2)
   const checks = ids.filter(id => !train.includes(id)).map(id => {
     const truth = label(id)
     const guess = lookup.get(id[0]) ?? fallback
