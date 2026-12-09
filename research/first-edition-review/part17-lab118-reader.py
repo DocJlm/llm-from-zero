@@ -1,0 +1,75 @@
+"""Exercise local production HTML through Playwright CLI and run the archive it downloaded."""
+from importlib import import_module
+import json
+from pathlib import Path
+import subprocess
+import sys
+from zipfile import ZipFile
+
+from part17_reader_zip import HERE,ROOT,digest,read,write
+
+BUNDLE=import_module('part17-lab118-bundle')
+BASE='http://127.0.0.1:4267/llm-from-zero/zh-cn'
+ENTRY=BASE+'/course/17-independent-research/designing-controlled-comparisons#missing-condition'
+GUIDE=BASE+'/labs/controlled-comparisons#missing-reader'
+SHOTS=ROOT/'output/playwright/part17-contrasts'
+JS=Path(__file__).with_suffix('.js')
+AUDIT=HERE/'part17-lab118-audit.json'
+ARCHIVES=['118-controlled-comparisons/controlled-comparisons-v1.zip','missing-condition/missing-condition.zip']
+
+
+def browser(cli,temp,width,theme):
+    work=(temp/str(width)).resolve()
+    work.mkdir(exist_ok=True,parents=True)
+    SHOTS.mkdir(exist_ok=True,parents=True)
+    audit=read(AUDIT)
+    report=audit['execution']['report']
+    config=dict(entry=ENTRY,guide=GUIDE,width=width,theme=theme,shots=SHOTS.as_posix(),work=work.as_posix(),
+                rng=report['rng'],summary={k:report[k] for k in ('parent','question')},
+                distributions=audit['enumeration']['by_hidden_cell'])
+    path=work/'run.js'
+    path.write_text(JS.read_text(encoding='utf8').replace('__CONFIG__',json.dumps(config)),encoding='utf8')
+    cmd=['node',cli,'-s=missing118-'+str(width)]
+    try:
+        subprocess.run(cmd+['open',ENTRY],check=True,capture_output=True,timeout=120)
+        snap=subprocess.run(cmd+['--raw','snapshot'],capture_output=True,check=True,timeout=60)
+        (work/'initial.txt').write_bytes(snap.stdout)
+        proc=subprocess.run(cmd+['--raw','run-code','--filename',str(path)],capture_output=True,timeout=300)
+        (work/'result.log').write_bytes(proc.stdout+b'\n'+proc.stderr)
+        if proc.returncode or not proc.stdout.strip().startswith(b'{'):
+            raise RuntimeError((proc.stdout+proc.stderr).decode('utf8','replace')[:1600])
+        data=json.loads(proc.stdout)
+    finally:
+        subprocess.run(cmd+['close'],capture_output=True,timeout=60)
+    assert data['errors']==[],data['errors']
+    assert data['observations']==[dict(hidden=key,vectors=256) for key in ('00','10','01','11')]
+    assert data['files']==[Path(p).name for p in ARCHIVES]
+    hashes={}
+    for name in ARCHIVES:
+        file=work/Path(name).name
+        public=ROOT/'docs/public/labs'/name
+        dist=ROOT/'docs/.vitepress/dist/labs'/name
+        assert digest(file)==digest(public)==digest(dist)
+        with ZipFile(file) as z:
+            assert z.testzip() is None
+        hashes[name]=digest(file)
+    assert hashes[ARCHIVES[0]]==audit['archive']['sha256']
+    data.update(height=900,capture_height=1700,download_sha256=hashes,keyboard_and_reset=True,
+                fit=True,contrast_and_bar_sweep='Gray code via DOM button activation after pointer/keyboard checks',
+                weights_by_factor=4,rng_organizations_by_draw_count=4,
+                screenshots={name:digest(SHOTS/name) for name in data.pop('captures')})
+    print(width,theme,'OK',flush=True)
+    return data
+
+
+if __name__=='__main__':
+    assert __debug__
+    work=Path(sys.argv[2])
+    views=[browser(sys.argv[1],work,w,theme) for w,theme in [(360,'light'),(1280,'light'),(320,'dark')]]
+    offline=BUNDLE.run_archive(work/'360/missing-condition.zip')
+    assert offline==read(HERE/'part17-lab118-offline.json')
+    result=dict(build=read(HERE/'part17-lab118-build.json')['commit'],url=ENTRY,guide=GUIDE,
+                runner=digest(Path(__file__)),actions=digest(JS),baseline=digest(AUDIT),
+                views=views,downloaded_supplement_replayed=offline)
+    write(Path(__file__).with_suffix('.json'),result)
+    print('all three views, both ZIPs, and downloaded exercise verified')

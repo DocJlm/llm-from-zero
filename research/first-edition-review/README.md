@@ -465,3 +465,11 @@ Whisper tiny 对整段原讲解和更正说明在 CPU 各转写一次。用两�
 | 11 | −3/4 至 1/4 | 28 | −5/6 至 1/6 | 10 |
 
 上述值只在离散的八题构造表中取得，未估计真实缺失结果的概率。已运行[补充练习](../../labs/118-controlled-comparisons/MISSING_CELL.md)中的两条命令和原前端的七项定向测试。未把补充练习纳入先前的 511 项测试、站点交互或下载检查。模型研究与训练扩展仍为设计。
+
+### 1704 的读者路径与来源复核（2026-12-09）
+
+[课堂](../../docs/zh-cn/course/17-independent-research/designing-controlled-comparisons.md#missing-condition)现在可以选择遮住任一格，用八个按钮改假想答卷。分布用整数票逐题累计，隐藏的原答案不参与计算。[测试](../../tests/missing-condition.test.mjs)遍历全部四格的 1,024 种补全，另把被遮住的分数设成读取即抛错的属性，再打乱顺序、删除整格，均与预期一致。[手册](../../docs/zh-cn/labs/controlled-comparisons.md#missing-reader)把初版的缺失拒绝与补充包里的假想答卷分开。[七项补充包](part17-lab118-bundle.json)在临时目录逐一核对了 2,048 种答案与权重组合。[来源复核](part17-lab118-reread.md)另含四份 Lab109 作业的逐槽复算。
+
+源码 c9bf59cd5 通过 [521 项测试](part17-lab118-test.json)和[生产构建](part17-lab118-build.json)，仍提示大分块。[浏览器记录](part17-lab118-reader.json)对应 [Playwright 操作](part17-lab118-reader.js)与[运行程序](part17-lab118-reader.py)。360 和 1280 像素浅色、320 像素深色三种视口，各用键盘和指针检查切换，再用 DOM 按钮按格雷码逐项走完 1,024 种填法，核对票数、分数、柱高、选中状态、零点和频数表。各核四种原题比较与四条随机路径，沿课程与手册往返，实取两个包并比较摘要。用 360 像素视口下载的补充包重跑全部组合。[六张图](../../output/playwright/part17-contrasts/)已逐张查看，未作真机或真实读屏器测试。
+
+当次全站公式标记共 19,962 处，独立公式 4,161 处。搜索首次先于服务监听，重跑覆盖 498 篇文章与 7 个导航页。全站包检查曾因提前关闭本地预览而中断，重启后从头完成。共 140 个 ZIP、888 份 Markdown 与许可文本、652 处相对文件引用，无缺失。未检查外链、内层压缩包或公开站点。
