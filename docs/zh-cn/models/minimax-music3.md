@@ -20,7 +20,8 @@
     }
   ],
   "related": [
-    "lab-music-hierarchy"
+    "lab-music-hierarchy",
+    "paper-minimax-music3"
   ],
   "sources": [
     {
@@ -154,6 +155,8 @@ $$
 所选guider会分别返回两份输入，因此每窗30步对应60次Flow主干调用；74窗则为4440次。改变CFG设置或实现批处理方式后应重新计数。不要把它与前面全局模型一次调用中处理两行CFG输入混为一谈。[去噪执行路径](https://github.com/huggingface/diffusers/blob/d035dcd7cc7c88e0a154609b62887d50bba9fdc2/src/diffusers/modular_pipelines/minimax_music3/denoise.py)
 
 ## 7. 小整数很省空间，整条系统未必小
+
+要查磁盘里分别存了多少数，可以在[原文带读的组件选择器](../papers/minimax-music3#component-ledger)里切换全局语言模型和连续表示主干。先看清各自的存储类型，再比较下面这些运行时还要保留的量。
 
 八层码本的索引理论上需要14+7×10=84位/帧，25Hz下为2100位/秒；这只是固定码本索引的信息量，不是实际WAV码率，也未计文件头、码本或模型。若直接把八个编号各存成uint16，则是400字节/秒。
 

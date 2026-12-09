@@ -43,6 +43,8 @@ outline: false
 
 [MiniMax H3 带读](./minimax-h3)用帧数尺追踪十秒倒计时，分开请求、时长检查和编码器内部的补位。
 
+[MiniMax Music3 带读](./minimax-music3)从模型清单和九份文件头复算五个组件的存储量，检查模型卡上的 8B 指什么。
+
 [MaxProof带读](./maxproof)从共同盲点和局部修补，追到候选池、比较括号与最终选择。
 
 [Hunyuan-Large带读](/zh-cn/papers/hunyuan-large)沿来源、归一化、存储和损失的调用链，检查报告与发布实现各自支持什么结论。

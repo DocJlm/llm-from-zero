@@ -5448,7 +5448,8 @@
       }
     ],
     "related": [
-      "lab-music-hierarchy"
+      "lab-music-hierarchy",
+      "paper-minimax-music3"
     ],
     "sources": [
       {
@@ -8882,7 +8883,8 @@
       }
     ],
     "related": [
-      "model-minimax-music3"
+      "model-minimax-music3",
+      "paper-minimax-music3"
     ],
     "sources": [
       {
@@ -17517,6 +17519,79 @@
     ],
     "slug": "papers/minimax-h3",
     "link": "/zh-cn/papers/minimax-h3"
+  },
+  {
+    "id": "paper-minimax-music3",
+    "title": "带读 MiniMax Music3，模型卡上的 8B 到底数了什么",
+    "description": "从模型卡、组件清单、分片索引和文件头四处取证，手算一个语言模型的矩阵数量，再区分元素数、落盘字节与显存。",
+    "kind": "paper",
+    "part": "模型架构与系统测量",
+    "order": 361,
+    "originalTitle": "MiniMax Music 3.0: Next-Generation Open-Weights, Production-Ready & Versatile Music Model",
+    "originalUrl": "https://www.minimax.io/blog/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model",
+    "sourceChecked": "2026-12-09T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "lab-count-model-parameters",
+        "title": "不下载模型，也能把参数数清楚",
+        "link": "/zh-cn/labs/count-model-parameters"
+      }
+    ],
+    "related": [
+      "model-minimax-music3",
+      "lab-music-hierarchy",
+      "lab-count-model-parameters",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "MiniMax Music 3.0 发布稿",
+        "url": "https://www.minimax.io/blog/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model",
+        "version": "限架构和初始化描述。本文只分析公开技术资料和文件元数据。"
+      },
+      {
+        "title": "模型卡",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/fbdf52fbaaca799592917417eb05f1899f1255ec/README.md",
+        "version": "fbdf52fb，核对全局、局部模型量级和初始化描述。"
+      },
+      {
+        "title": "模块化实现的组件清单",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/fbdf52fbaaca799592917417eb05f1899f1255ec/modular_model_index.json",
+        "version": "fbdf52fb，按 subfolder 选择目录。"
+      },
+      {
+        "title": "全局模型配置",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/fbdf52fbaaca799592917417eb05f1899f1255ec/language_model/config.json",
+        "version": "fbdf52fb，36 层、词表、投影、归一化和输出头。"
+      },
+      {
+        "title": "全局语言模型索引",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/fbdf52fbaaca799592917417eb05f1899f1255ec/language_model/model.safetensors.index.json",
+        "version": "fbdf52fb，399 个名称与 4 份文件头逐项比较。"
+      },
+      {
+        "title": "连续表示主干索引",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/fbdf52fbaaca799592917417eb05f1899f1255ec/transformer/diffusion_pytorch_model.safetensors.index.json",
+        "version": "fbdf52fb，441 个名称与 2 份文件头逐项比较。"
+      },
+      {
+        "title": "另一目录的分片索引",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/fbdf52fbaaca799592917417eb05f1899f1255ec/qwen_7B/qwen_7B/model.safetensors.index.json",
+        "version": "fbdf52fb，只核名称和文件集合。"
+      },
+      {
+        "title": "固定版本的仓库元数据",
+        "url": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-Music3/revision/fbdf52fbaaca799592917417eb05f1899f1255ec?blobs=true",
+        "version": "版本、文件长度及 safetensors 摘要。聚合口径可能随平台变化。"
+      },
+      {
+        "title": "Safetensors 文件格式",
+        "url": "https://github.com/safetensors/safetensors#format",
+        "version": "只用长度字段、形状、数据类型和偏移定义。"
+      }
+    ],
+    "slug": "papers/minimax-music3",
+    "link": "/zh-cn/papers/minimax-music3"
   },
   {
     "id": "course-two-layer-representations",

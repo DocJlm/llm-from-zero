@@ -15,7 +15,8 @@
     }
   ],
   "related": [
-    "model-minimax-music3"
+    "model-minimax-music3",
+    "paper-minimax-music3"
   ],
   "sources": [
     {
@@ -161,6 +162,8 @@ python -B check-material.py --material my-material --output my-material-check
 `synthesis.py`是确定性谐波/包络渲染器，不是学习式声码器。它可以用`render-material.py --sample my-sample/sample.json`把模型特征转换为程序声音；超出物理范围的控制值会裁切，并记录裁切次数。评分始终使用未裁切特征，不能用裁切隐藏失败。
 
 ## 7. 完整训练入口与实际小结果分开 {#full-design}
+
+要比较本实验的小模型与公开配置，先用[模型卡带读中的矩阵计数](../papers/minimax-music3#matrix-count)核清输入表、输出头和每层的投影。同样叫“参数数目”，也要注明统计的是一个部件还是整个系统。
 
 完整方案见[独立八节设计](/labs/142-music-hierarchy/training-design-v1.txt)。下面是可选的完整CPU路线，可分别换seed142/143/144：
 
