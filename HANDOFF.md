@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-09，Goal 持续进行，原仓库保持私有。[早期 GPT 与 gpt-oss](research/first-edition-review/gpt-protocols-reread.md)已接入可下载的双实验包。Lab29 五个种子各训练 2,000 步，四例时未见任务命中 60/210，低于排除法均匀猜测的期望。Lab26 用八份自拟回答分开检查答案抽取与汇总。十二篇带读已按原始记录补核查日，不代表所有来源都已更新到发布日。
+>
+> [新版路径](research/first-edition-review/family-routes-links.json)补了十五页的练习与实验联系。原先缺实验 related 的 21 页中，19 页正文能到实验文章，另两页直接给 Cola 包。跨栏待查 27 项已有 24 项在先修或正文直达，MiniMax H3、Music3、Speech 尚缺对应独立带读。下一组先查 MiniMax Speech 的原始技术报告、数据和后续发布物边界，结合已有专题及 Lab143 决定需要补充的内容。另两项保持独立，不能因为存在间接链接就销项。
+>
+> 站点提交 85896fcbc 通过 547 项测试与生产构建。[本轮复核](research/first-edition-review/README.md)包括 505 页、1,987 条来源、19,980 处公式标记、147 份 ZIP 和两档视口各 15 条路径。仍有大分块提示，本地预览已关闭。Datawhale 计算机组成八份、数据结构六份译文已按实际范围登记，阿语数据结构为节写版。固定队列余 1,084 项，下一组 power-on-to-web.md 八份。继续整书技术与许可审校、逐篇阅读、全站功能和真机检查、发布前资料更新与最终线上验证。
+
 > 2026-12-09，Goal 继续，保持原仓库私有。三篇缺出处的入门页已补齐，全站来源清单接入，三组学习率可逐步比较。[入门三页与下载核查](research/first-edition-review/intro-sources-reread.md)记录了原始对照与教学边界。复核了 [Pythia](research/first-edition-review/pythia-steps-reread.md) 与 [SmolLM](research/first-edition-review/smollm-headers-reread.md) 各自的模型、带读与实验联系。[最新构建](research/first-edition-review/smollm-headers-links.json)共 505 页，498 篇内容的 1,980 条来源已核对页面展示，未全面检查外链可达性。当前入门包 SHA-256 前八位为 84a481ba，早期 6334bd8c 是历史包。
 >
 > 按[专题与带读清单](research/first-edition-review/family-sources-20261209.json)继续。先核对 [12 篇历史日期](research/first-edition-review/paper-date-evidence-20261209.json)所对应的各页次级资料范围，再决定如何补齐页级时间。原论文的阅读日期与作者发布日期、资料最新状态分开。下一组可从 GPT 早期至 gpt-oss 入手，查实验与评分代码版本、正文入口和涉及家族的直接互链。21 篇缺 related 直连实验，27 篇缺另一栏直连，仍需结合正文和先修检查，避免机械补链。
