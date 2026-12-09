@@ -84,7 +84,38 @@ python -X utf8 labs/122-capability-project/reader_check_v1.py --output labs/122-
 
 它实际做16次推理，零次优化，不是新的能力评测，也没有在确认集上挑选条件。推理成本仍有记录。检查失败时先看环境和错误字段；不能用删掉原始错误字节来取得通过。
 
-报告中“原正确题保持率”为null的角色，意味着基座正确数为0。另一处旧训练复制题的lora-17081总正确数仍为2，却只保住原来的1题。可到[课程的同题结果查看器](/zh-cn/course/17-independent-research/capability-improvement-project)按类别回看原回答。
+报告里有些保持率写成 `null`。先查基座答对几道，再查有几道能保持。基座一道都没答对时，第二个数即使是零，也不能拿零去除以零。
+
+### 3.1 只读保存的答卷，换三种规则核对 {#pair-reader}
+
+下载[配对练习补充包](/labs/answer-pairs/answer-pairs.zip)和[补充包校验值](/labs/answer-pairs/SHA256SUMS.txt)。把补充包解压到新目录，进入能看见 `START.txt`、`labs` 和 `research` 的那一层。先读 `labs/122-capability-project/PAIR_ANSWERS.md`，只查结果不需要装训练环境。
+
+要从原记录重算，请把[第二版主包](/labs/122-capability-project/capability-project-v2.zip)的 **ZIP 文件本身** 放在这份 `START.txt` 旁边。这里不需要解压主包。已经做过前面几节的读者可直接使用下载时留下的原压缩包。用 Python 标准库执行下面一行。
+
+~~~powershell
+python -B -X utf8 labs/122-capability-project/pair_answers.py capability-project-v2.zip
+~~~
+
+默认比较基座与 LoRA-17081 在旧训练复制题上的作答。先在[课堂配对表](/zh-cn/course/17-independent-research/capability-improvement-project#answer-pairs)选一种规则，再对照同名结果中的 `before`、`after` 和 `retention`。
+
+| 记录里的名字 | 一次算什么 | 基座答对 | 适配后答对 | 保持率 |
+| --- | --- | ---: | ---: | ---: |
+| `question` | 一种问法 | 2/24 | 2/24 | 1/2 |
+| `at_least_one` | 一组里至少有一种答对 | 2/12 | 1/12 | 1/2 |
+| `both` | 一组里两种都答对 | 0/12 | 1/12 | `null` |
+
+在 `question` 的 `lost` 里找 `g000-copy-complete-a`，再在 `gained` 里找 `g011-copy-complete-a`。两个题号都以 a 结尾。看 `by_template` 里 a 和 b 各自的 `after`，两边同一份输出各出现了 12 次。这解释了为什么答对的总数相同，答对的题却变了。
+
+### 3.2 哪个错误只看分数很难发现？
+
+~~~powershell
+python -B -X utf8 labs/122-capability-project/pair_answers.py capability-project-v2.zip --model lora-17082
+python -B -X utf8 labs/122-capability-project/pair_answers.py capability-project-v2.zip --split validation
+~~~
+
+第一条只改模型。核对问法 b，输出的整数是 1110，格式完整但数值错了。第二条回到默认模型，换成旧开发题。在这里逐题和按组的保持率都无法计算。切换规则不会重新生成答案。
+
+命令先检查主包摘要。若不匹配，请按[主包校验值](/labs/122-capability-project/SHA256SUMS.txt)检查文件名、版本和下载是否完整。自己解压后重新压缩，即便文件看起来一样，也可能得到不同的摘要。补充包用来核算已有作答，不能代替前面的模型推理检查。
 
 ## 4 自己训练时，从同一起点分叉
 
