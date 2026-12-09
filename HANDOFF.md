@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-09，第十七编 1701 至 1703。修复 Q6 原标签被覆盖的问题，增加可编辑的八题反转表与斜交方向反例。按预先记录的输入重跑固定来源的小线性层，两份报告各 45 个状态。第二个非零输入恰好抵消，末项加一后才检出两种错参考。没有训练或性能测量。[章节核验](research/first-edition-review/README.md) · [原文复核](research/first-edition-review/part17-lab116-reread.md) · [运行记录](research/first-edition-review/part17-lab117/audit.json)
+>
+> 源码 1327c0c25 通过 511 项测试和生产构建。[两种视口](research/first-edition-review/part17-intro-reader.json)各核六页与五个下载。全站 139 个 ZIP 内 649 处相对文件引用无缺失。算法思维九份译文已映射去重，固定队列余 1,116 个路径。大分块、实机与公网仍待验收，保持私有。下一步从 1704 与 Lab118 的四条件对照、缺格和随机数消耗继续。
+
 > 2026-12-09，1618 与 Lab114。本地安装版证据笔记已升级至 0.1.0.dev2，修复回执到达而列表还在刷新时点击打开无反应的问题。独立安装并完成换版 26 条命令，实测保存响应丢失、回执找回、重启后查看两版和重放旧请求。另用原生 Whisper tiny 在 CPU 实际转写两段既有整段听核讲解，把原答、改写拒绝、审核与来源可见性检查接入文字练习。没有做首秒语义与逐词时间核听、完整 Qwen 运行或 GPU 测量。读者包不含声音，系统 TTS 公开再分发仍待审。[实验与下载](labs/114-multimodal-evidence/README.md) · [复核说明](research/first-edition-review/part16-lab114-protocol.md)
 >
 > 站点源码 89ac83f15 生产构建与 507 项测试通过，两种视口各核 18 个引文输入、六个原有交互和三个实际下载。全站 137 个 ZIP 的 647 处相对引用无缺失，大分块、真实设备和公网仍待验收。核读另四份译文，固定清单余 1,125 个文本路径。[浏览器证据](research/first-edition-review/part16-lab114-reader.json)
