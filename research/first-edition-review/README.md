@@ -672,3 +672,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 同一篇文章的不同地址
 
 2026-12-10。[阅读进度的地址处理和复现过程](./reading-address.md)覆盖 14 组入口、[交互示例延后加载](./reading-address-late.json)、[两种返回方式共 28 次整段复核](./reading-address-passages.json)、[15 组宽度对照](./reading-address-reflow.json)和[全站普通构建](./reading-address-render.json)。[路由与导航九份译文](../reading/easy-vibe-routing-20261210.jsonl)已记录，附[独立片段和补充上下文的语法核验](../reading/easy-vibe-routing-20261210.json)。[固定文本清单](../reading-audit-20261108/text-queue.json)还剩 923 条缺精确记录。
+
+## 第 1215 节两处遗漏与续训轨迹
+
+2026-12-10。[权重和动量相同的两条恢复路径](./resume-cursor.md)含逐步推演、[独立复算与读者包记录](./resume-cursor-data.json)、[三个视口下的选择和下载](./resume-cursor.json)及[普通构建核验](./resume-cursor-render.json)。本批另核[状态管理九份译本](../reading/easy-vibe-state-20261210.jsonl)，[语法检查](../reading/easy-vibe-state-20261210.json)覆盖 261 处代码与脚本，未执行上游代码。[固定文本清单](../reading-audit-20261108/text-queue.json)还剩 914 条缺精确记录。
