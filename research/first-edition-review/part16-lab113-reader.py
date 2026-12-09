@@ -29,8 +29,25 @@ def visit(cli, base, w):
       await page.goto(ENTRY+'#unified-observed');
       const box=page.locator('.uni-results');
       await box.locator('.record').waitFor();
-      await box.scrollIntoViewIfNeeded();
+      await page.setViewportSize({width:WIDTH,height:1480});
+      await box.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
       await box.screenshot({path:SHOT,animations:'disabled'});
+      await page.setViewportSize({width:WIDTH,height:970});
+      const pickRep=box.getByRole('combobox',{name:'输入表示',exact:true});
+      await pickRep.press('Home');
+      await box.locator('.record[data-key="shared|full|11|full"]').waitFor();
+      await pickRep.press('End');
+      await box.locator('.record[data-key="shared|brightness_blind|11|full"]').waitFor();
+      for(const sel of ['.top','.choices','.pair','.triplet','.note']){
+        const visible=await box.locator(sel).evaluate(async el=>{
+          el.scrollIntoView({block:'center',behavior:'instant'});
+          await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+          const rect=el.getBoundingClientRect();
+          return [0.1,0.5,0.9].every(y=>[0.1,0.5,0.9].every(x=>
+            el.contains(document.elementFromPoint(rect.left+x*rect.width,rect.top+y*rect.height))));
+        });
+        if(!visible)throw Error('covered when centered: '+sel);
+      }
       const pick=(label,v)=>box.getByRole('combobox',{name:label,exact:true}).selectOption(v);
       const actual=await page.evaluate(async url=>(await fetch(url)).json(),'/llm-from-zero/labs/unified-results/index.json');
       const names={red:'红',green:'绿',blue:'蓝',dim:'暗',bright:'亮',solid:'纯色',checker:'格纹',
@@ -85,7 +102,8 @@ def visit(cli, base, w):
     assert not data['errors'] and len(data['checked']) == 36
     assert set(data['checked']) == set(common.read(EXPECTED)['runs'])
     assert sha256(target.read_bytes()).hexdigest() == common.read(MANIFEST)['sha256']
-    return dict(width=w, configurations=36, canvases=180, answers=72, scores=144, areas=108,
+    return dict(width=w, test_height=970, capture_height=1480, keyboard=True, centered_sections=5,
+                configurations=36, canvases=180, answers=72, scores=144, areas=108,
                 reset=True, links=True, errors=data['errors'], screenshot=sha256((SHOTS/f'unified-{w}.png').read_bytes()).hexdigest())
 
 

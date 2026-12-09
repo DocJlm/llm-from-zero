@@ -404,3 +404,17 @@ python -B -S -X utf8 labs/110-diffusion-transformer/d_read_windows.py --model AE
 全站核对 505 页中 19,909 处公式渲染结构，搜索覆盖 498 篇正文和 7 个导航页。229 页链接到 135 个站内 ZIP，645 处包内文档相对引用无缺失。本轮预览已关。未做实机或公网站点验收。[公式](../proof-pages-v1/production-math.json) · [搜索](../proof-pages-v1/production-search.json) · [下载](../reader-archive-audit-v1/production-downloads.json)
 
 另读端口与本地服务的英文和繁体中文译文，映射到同一篇已读简体原文。用本地 URL 解析和三行虚构连接记录检查根相对路径、不同端口与筛选歧义，没有运行上游排障命令。文本清单余 1,134 个路径待核。[读记](../reading/easy-vibe-localhost-resolution-20261209.jsonl) · [检查记录](../reading/easy-vibe-localhost-probe-20261209.json)
+
+### 1617 · 亮暗配对与四任务实测，2026-12-09
+
+12 个训练作业、120 个验证点和 36 组测试与消融均已完成。核对 192,000 次抽样、两条恢复轨迹、44,928 张单任务原始浮点图与 24 张混合图。验证选点逐项重算。去亮度的 48 对输入分别相同，亮度答对数每组均为 48/96。完整条件下 3,456 张图的前景数量全都超过 16，生成后追问没有可核实的图像真值。补充六条轨迹，终点与原始浮点逐字节一致。未跑 C 或 GPU。[复做与证据](part16-lab113-protocol.md) · [读者实验](../../docs/zh-cn/labs/unified-multimodal.md#unified-reader) · [压缩包清单](part16-lab113-bundle.json)
+
+站点源码 c14ecf2b5 的[生产构建](part16-lab113-build.json)及 [507 项测试](part16-lab113-test.json)通过。仍有大于 500 kB 的分块提示。两种宽度在 970 像素高的视口逐一选择全部 36 组，核对 360 张画布的 RGB、144 个回答、288 个题分与 216 个前景数，检查键盘选择、复位、五处滚动居中后的可见性、跳转和实际下载。初次截取比视口更高的组件时固定导航与进度浮标遮住了边缘，留证时单独把视口拉高至 1,480 像素并居中，未隐藏站点元素。包内 176 个成员均核对摘要，标准库重算的测试报告与归档逐字节一致，另用检查点重放 12 个答案和 18 张图。篡改测试副本一字节后被拒绝。[检查](part16-lab113-reader.py) · [回执](part16-lab113-reader.json) · [窄屏](../../output/playwright/part16-unified/unified-360.png) · [宽屏](../../output/playwright/part16-unified/unified-1280.png)
+
+本地产物共 505 页，核对 19,910 处公式渲染结构、498 篇正文和 7 个导航页的搜索覆盖。229 个页面链接至 136 个站内 ZIP，646 处相对引用均有对应文件。已关闭本地预览。未做真机和公网验收。[公式](../proof-pages-v1/production-math.json) · [搜索](../proof-pages-v1/production-search.json) · [下载](../reader-archive-audit-v1/production-downloads.json)
+
+核读 easy-vibe 域名与 HTTPS 共五份译文，按同一篇简体原文去重，核对握手消息、密钥交换模式和通配符匹配范围。固定文本清单余 1,129 个路径。[英文和繁体](../reading/easy-vibe-dns-https-20261209.jsonl) · [德法西](../reading/easy-vibe-dns-https-western-20261209.jsonl)
+
+### 1618 · 素材与听核范围，2026-12-09
+
+核对 Lab114 四图两音和八个视图的文件身份，验证两段原始 PCM 与整段视图一致，原用户确认所绑定的两段文本与脚本相同。B5 首秒来自原讲解的前 16,000 个采样帧，不能用作 B6 更正原件。Q08 由证据不足移至有依据，题目数和已回答数仍是 12 和 9，有依据数由 6 改为 7。沿用 v2 听核范围。未做新的人工听核、词级对齐、模型推理或公开再分发判定。[程序](part16-lab114-material.py) · [复核记录](part16-lab114-material.json)
