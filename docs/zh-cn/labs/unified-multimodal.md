@@ -42,9 +42,43 @@ sources:
 | C：固定公开模型 | 同一权重的理解与生成入口怎样接入任务 | 原版Janus的1446条请求、原生图、文字与评分记录 |
 | D：资源与恢复 | 增加设备时怎样保持同一比较问题 | 分工、分母、随机状态、失败与测量边界 |
 
-已有数据/评价七组、B九组、C七组及运行器补充检查。B有限检查实际只有4次optimizer调用，用于比较两步连续运行与磁盘恢复；C没有加载预训练权重。完整B训练、C真实请求与多GPU运行没有结果。规则绘制的正确答案和替代评分器只检查程序，不能放进模型成绩表。
+最初的 B 检查只调用了 4 次优化器。后来在 CPU 上分别训练了 12 组原创小模型，共 24,000 步。两次新进程恢复另算 400 步。C 尚未加载预训练权重，多 GPU 部分仍为设计。规则绘制的标准图只用来检查评分器。
 
 本页从仓库根目录执行命令，即当前目录能看到docs、labs与research。所有输出使用新目录，避免覆盖已有结果。完整规格、源码与原失败保存在[Lab113目录](https://github.com/DocJlm/llm-from-zero/tree/main/labs/113-unified-multimodal)；下面先解释各步的输入、输出和判断方法。
+
+### 下载结果，先查一对亮暗图 {#unified-reader}
+
+[下载四任务实测包](/labs/unified-results/unified-results.zip)（约 42 MB）。解压后打开含有 `labs`、`docs` 和 `research` 的目录。在这里打开终端，运行下面这条命令。只用 Python 3.10 或更新版本的标准库。
+
+~~~powershell
+python -B -X utf8 labs/113-unified-multimodal/check_outputs.py
+~~~
+
+找到 `shared-full-seed11` 一行。1800 是验证选定的步数，340 是 384 道问答中的正确数，96 是其中答对的亮度题数。末尾的三个 0 依次表示 96 张重建里完全一致的数量、96 张生成里符合条件的数量、96 张编辑里既改对亮度又守住背景的数量。
+
+打开[亮暗图实测对照](/zh-cn/course/16-multimodal/unified-multimodal#unified-observed)，选“四任务共享”、原始亮度和种子 11。以下三次使用同一份权重。
+
+| 推理时给了什么 | 问答答对数 | 这对红方块的两个回答 |
+| --- | ---: | --- |
+| 图片和问题 | 340 / 384 | 暗、亮 |
+| 移除源图，保留问题 | 152 / 384 | 亮、亮 |
+| 保留图片，移除问题词 | 64 / 384 | 格纹、红 |
+
+最后一行看起来答非所问。模型还知道这是问答任务，可它已经不知道要回答哪种属性了。程序仍按原题评分。再试一下移除源图。问题留下了，每类问题下所有图片都提供相同的输入。颜色三选一、亮度二选一、位置四选一、花纹二选一，测试集里每类选项数量相同。固定回答一个该类选项就能答对 $32+48+24+48=152$ 道。这解释了为什么移除源图后，12 组的问答成绩恰好一样。
+
+**图片的两种对照也能逐字节检查。** 文生图原本就没有源图，所以移除源图后，1,152 张生成图的浮点数都保持不变。重建和编辑靠任务标记区分，没有另外编码问题词。移除文字后，这两项共 2,304 张图的浮点数也都保持不变。改变了输入的那些对照要另看。像素发生变化，只说明输出有响应。
+
+在完整条件下，12 组共输出 3,456 张图，重建、生成、编辑各 1,152 张。检出的前景最少分别有 28、32、23 个像素，没有一张满足 16 个的要求。另有 24 张图用于生成后追问，全部无法解析。96 条追问有模型回答，可核实的答案数为 0，所以“在可解析图片上答对的比例”没有定义。
+
+如果想自己算一遍，打开包内的 `research/first-edition-review/part16-lab113/test/shared-full-seed11/full`。在 `predictions.jsonl` 里找到 `test/g/red/top_left/solid/11`。按 `raw_offset_bytes` 跳到 `raw.f32le` 中的对应位置，连续取 3,072 字节，按小端顺序还原为 768 个单精度数。检查程序先核对每张图的摘要，再按就近舍入、正中取偶和限制到 0 至 255 的顺序重建整数图，最后重跑评分。
+
+**可选的模型重放**使用包内两份原创检查点。环境必须与保存记录的 Python 3.13.7、PyTorch 2.9.1+cpu 一致。只加载可信来源的检查点。
+
+~~~powershell
+python -B -X utf8 labs/113-unified-multimodal/replay_pair.py
+~~~
+
+这条命令重算共享主干、种子 11 的两种表示。每种表示跑三种推理条件，每次回答两道题并画三张图，总共重算 12 个答案和 18 张图。其余权重和 120 个验证点的完整输出保存在项目仓库。下文从数据构造讲起，使用完整仓库的目录。
 
 ## 1 先建立一份能重新生成的数据
 
@@ -64,7 +98,7 @@ input是模型允许读取的信息，target只供监督和评价。scene_id可�
 
 ## 2 为小模型准备独立CPU环境
 
-B运行器使用PyTorch；C计划器读写PNG还需要NumPy与Pillow。下面以已安装Python 3.12的Windows为例，创建一个新环境：
+B 运行器使用 PyTorch，C 计划器读写 PNG 还需要 NumPy 与 Pillow。下面以已安装 Python 3.12 的 Windows 为例，创建一个用来从头做自己实验的环境。若要读取上面下载包内的检查点，请使用包中记录的 Python 3.13.7 与 PyTorch 2.9.1+cpu。检查点读取器会严格比较版本，下面的 3.12 环境会被拒绝。
 
 ~~~powershell
 py -3.12 -m venv .venv-unified
@@ -128,6 +162,7 @@ $unifiedValidationDirs = (1..10 | ForEach-Object { 'labs/113-unified-multimodal/
 $unifiedSelected = (Get-Content -LiteralPath 'labs/113-unified-multimodal/results/my-b-selection/selection.json' -Encoding UTF8 | ConvertFrom-Json).chosen.checkpoint
 .venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py sample --checkpoint $unifiedSelected --split test --output labs/113-unified-multimodal/results/my-b-test
 .venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py sample --checkpoint $unifiedSelected --split test --condition-mode no_image --output labs/113-unified-multimodal/results/my-b-no-image
+.venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py sample --checkpoint $unifiedSelected --split test --condition-mode no_text --output labs/113-unified-multimodal/results/my-b-no-text
 ~~~
 
 no_image与no_text是选点后使用同一个检查点的条件对照，不再次用于挑检查点。失败与缺失都保留；少请求、两步采样的有限检查不能覆盖完整32步结果。12作业合计120个验证点，训练时间之外还要计算这些采样和评分的预算。
