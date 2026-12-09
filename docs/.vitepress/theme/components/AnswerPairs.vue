@@ -28,7 +28,7 @@ function reset(){
 
 <template>
   <section class="answer-pairs" :aria-labelledby="uid">
-    <header><strong :id="uid">同一批回答，怎么算对？</strong><button type="button" @click="reset">复位</button></header>
+    <header><strong :id="uid">同一批回答怎么算？</strong><button type="button" @click="reset">复位</button></header>
     <div class="pickers">
       <label>适配模型
         <select v-model="model">
@@ -67,7 +67,7 @@ function reset(){
     <div v-for="(g,i) in groups" :key="g.parent" class="group">
       <button type="button" class="line fact" :aria-expanded="selected===g.parent" :data-parent="g.parent"
         @click="selected=selected===g.parent?null:g.parent">
-        <span><span aria-hidden="true">{{ selected===g.parent?'−':'+' }}</span> {{ name(g) }}</span>
+        <span><span aria-hidden="true">{{ selected===g.parent?'▾':'▸' }}</span> {{ name(g) }}</span>
         <span v-for="(_,side) in sides" :key="side" class="marks">
           <span v-for="a in g.items" :key="a.key" :class="{hit:a[side].correct}">{{ a.key }}{{ a[side].correct?'对':'错' }}</span>
         </span>
