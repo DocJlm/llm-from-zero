@@ -1,6 +1,27 @@
 # Lab110：用Transformer预测扩散噪声
 
-本实验配套[1614正式正文](../../docs/zh-cn/course/16-multimodal/diffusion-transformer.md)。八节110主小节、六份完整解答和六类交互已完成作者全章复读与本地整页验收；A读者入口、B原创材料/完整设计、C作者模型复现设计与D CPU至多GPU资源/恢复设计已形成。B419项、C54项、D660项完整模型/评测作业均未启动，完整模型执行器尚未实现。除已记录的三次小型固定数组SGD演示外，没有完整任务训练、权重/图集正文下载或图像质量成绩。
+本实验配套[第 1614 节](../../docs/zh-cn/course/16-multimodal/diffusion-transformer.md)。[下载实验包](../../docs/public/labs/dit-gradients/dit-gradients.zip)后先读 `START.txt`。A 可直接查旧报告，B 可在 CPU 重做网络与梯度检查。B 的 419 项正式作业、C 的 54 项作者模型复现作业和 D 的 660 项资源与恢复作业仍保留执行前状态。
+
+## 先数输出头、门和分支的梯度
+
+对同一份含噪输入连续做三次反向传播，每次记录裁剪前的梯度，前两次之后各用 Adam 更新一次。下表每格是在 54 个可学习张量中，至少有一个元素的梯度非零的张量数。三个初始化种子 101、202、303 的计数一致。
+
+| 块调制权重 | 输出头权重 | 第一次 | 第二次 | 第三次 |
+| --- | --- | ---: | ---: | ---: |
+| 零 | 零 | 2 | 14 | 54 |
+| 随机 | 零 | 2 | 54 | 54 |
+| 零 | 随机 | 14 | 54 | 54 |
+| 随机 | 随机 | 54 | 54 | 54 |
+
+打开[原始记录](../../research/first-edition-review/part16-lab110/probe-v1/gradients.json)，查 `nonzero_names` 和 `gradients`。第一块门控的梯度取自调制矩阵里对应的行。默认设置第二次有 14 个张量出现非零梯度，同时 QKV 投影的梯度仍为零。用下面的标准库命令核对具体名称。
+
+```powershell
+python -B -X utf8 labs/110-diffusion-transformer/b_verify_probe.py
+```
+
+[网络实现](b_models.py)逐项匹配既有张量布局。[输入和采样函数](b_inputs.py)分开网络索引与数学时间，按全部噪声通道做引导。[实验程序](b_probe.py)构造一个自编码器和十五个去噪器，测量各层输出形状，据此重算主要矩阵乘加次数。共检查 930 个梯度张量，重载后输出逐元素相同。这里的 36 次反向记录来自额外的四组初始化对照，每组 3 个种子，各更新 2 次，合计 24 次诊断更新。潜数组是固定的坐标算例，没有使用已训练编码器。完整训练、缓存、续训和生成质量需要各自的运行证据。
+
+[逐层计数](../../research/first-edition-review/part16-lab110/probe-v1/layouts.json) · [反例和采样检查](../../research/first-edition-review/part16-lab110/probe-v1/controls.json) · [环境和依赖](../../research/first-edition-review/part16-lab110/probe-v1/environment.json)
 
 ## A：先读一个保存结果
 
@@ -44,7 +65,7 @@ D新增完整训练计划243000更新，另30096诊断更新；B原338301更新�
 
 这张图展示程序生成的输入，不是模型生成结果。同条件16种变体见[变体图](results/materials-first-v1/variants.png)，关系翻转/颜色互换/缺端点见[反例图](results/materials-first-v1/controls.png)。最初contact图的长标签裁切记录与原图保留；v2仅缩短显示标签，材料及11组校验没有重跑。
 
-[材料首轮报告](results/materials-first-v1/report.json)保存11组真实检查，包括全部模板自匹配、连接/颜色/缺端点反例和无效输入拒绝。[B设计检查](../../research/dit-b-design-check-v1.json)另有9组，采用独立公式核15种模型及第一阶段参数/MAC、作业DAG、预算与采样/诊断分母。没有构造或训练这些模型。像素输入末端KL实际为约0.0019388 nat/样本；潜表示KL仍需待AE缓存产生，当前为空。
+[材料首轮报告](results/materials-first-v1/report.json)保存 11 组检查，包括全部模板自匹配、连接、颜色、缺端点反例和无效输入拒绝。[B 设计检查](../../research/dit-b-design-check-v1.json)另有 9 组，用独立公式核对参数、乘加次数、作业依赖、预算与分母。网络构造和前后向是后续的独立检查，见本页开头。像素输入末端 KL 实际约为 0.0019388 nat/样本，潜表示要等训练缓存产生后再测。
 
 [参数布局](b-layout-v1.json)、[作业计划](b-plan-v1.json)和[产物合同](b-artifact-contract-v1.json)固定同更新、同主要矩阵预算、patch/深宽/条件/初始化与像素/潜域对照。419项含63个独立去噪训练，另有3个只复用训练的别名；所有status为not_started，actual_results为null。计划里的286720个图槽是未来采样总量，不是已有生成图。
 
