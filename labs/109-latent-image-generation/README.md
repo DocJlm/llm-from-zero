@@ -25,6 +25,28 @@ python -B -X utf8 research/first-edition-review/part16-first-statistics.py --out
 
 进入去噪训练前，还要核对每份缓存属于哪组权重。九份缓存的 216 行原图顺序完全相同。只把缓存数组换成同路线另一种子的数组，18 种错配在载入时全部被拒绝。这个对照在临时目录完成。[载入记录](../../research/first-edition-review/part16-conditional-diffusion/cache-control.json) · [复核代码](../../research/first-edition-review/part16-denoiser-cache-control.py)
 
+## 同一套权重，换两份随机数
+
+在开发集的 72 张图上，先把同一张图在八个加噪时间的噪声均方误差等权平均，再对图片求平均。给模型颜色、形状和位置，用最终 EMA 权重作预测，得到下表。每列使用该次训练登记的评估随机数。原图每张有 3,072 个坐标，潜表示每张有 256 个，不能直接用这一列数给生成图像的质量排序。
+
+| 路线 | 101 | 202 | 303 |
+| --- | ---: | ---: | ---: |
+| 像素 | 0.043513 | 0.041072 | 0.042659 |
+| 普通 AE | 0.216573 | 0.214248 | 0.202949 |
+| KL | 0.526263 | 0.523981 | 0.523435 |
+| VQ | 0.291037 | 0.276944 | 0.281754 |
+
+把时间固定到 64，KL 的三个种子分别有 60、66、54 张图在提供条件后误差下降。比较两种权重时还要注意另一件事。固定第一套 KL 模型，光把两份标准正态数组从 101 换成 202，给定条件的误差就从 0.40376 变成 0.39058。两份数组分别用于从后验抽样和向潜数组加噪。交叉对照保留三套编码器、各自的缩放系数和对应去噪器，三行三列中原先的三格逐坐标核对，另外六格是补充实验。
+
+[每次训练的全部去噪评分汇总](../../docs/public/labs/training-repeats/denoising.json) · [九格交叉对照](../../research/first-edition-review/part16-conditional-diffusion/kl-dev64-grid/grid.json) · [下载实验包](../../docs/public/labs/training-repeats/training-repeats.zip)
+
+解压后从含 `research` 与 `labs` 的目录执行。第一条只读取已有评分，第二条会载入随包提供的 KL 权重，使用 `START.txt` 中指定的 CPU 环境。输出目录需使用新名称。
+
+```powershell
+python -B -X utf8 research/first-edition-review/part16-denoising-statistics.py --out my-denoising.json
+python -B -X utf8 research/first-edition-review/part16-kl-diagnostic-grid.py --out my-grid
+```
+
 ## 三次训练，换两批起点
 
 先只看 VQ、16 步、引导强度 1。把采样种子从 11 换成 22，三套模型的成功张数分别从 0 到 1、从 0 到 0、从 1 到 0。差值的平均数为零，样本标准差为一张。两次命中分别在第 1377 槽和第 1512 槽。后者属于右下绿方形的第 104 个组内序号，从零起算。该组 128 张图只覆盖 12 个训练变体中的 1 个，总变差距离为 0.9921875。
@@ -54,7 +76,7 @@ python -B -X utf8 research/first-edition-review/part16-generation-contacts.py --
 
 2026-12-09。训练种子 101 的四条路线完成 20 个训练后 DDIM 采样作业和 4 个初始网络对照。每个作业按 24 种条件各生成 128 张，保存了全部 73,728 张浮点输出及逐槽原始评分。16 步实验比较引导强度 1/3 和采样种子 11/22，64 步实验固定强度 1、采样种子 11 比较有无去噪训练。按单一设置报告质量：VQ 在种子 11、16 步、强度 1 的 3,072 张中有 3 张进入接受半径，3 张的条件都不符。换种子 22，此设置有 4 张被接受，其中 1 张符合请求。其余采样设置及训练种子使用各自的计划和记录。[采样程序](b_conditional_sample.py) · [配对评分与全部分母](../../research/first-edition-review/part16-conditional-diffusion/sample-summary.json) · [读者实验包](../../docs/public/labs/conditional-ddim/conditional-ddim.zip)
 
-2026-12-09。像素、普通 AE、KL、VQ 各用种子 101 完成 6,000 步条件去噪训练，共 24,000 次参数更新、576,000 次样本呈现。对训练、开发、组合留出分别取八个固定时间，逐图比较零预测与四种模型预测。开发集有条件 EMA 的八点均值依次为 0.04351、0.21657、0.52626、0.29104，对应的零预测为 1.00238、0.99705、1.00131、0.99420。另核 KL 开发集照抄含噪输入的误差，从第 1 个时间的 1.95160 降至第 256 个时间的 0.00000174。种子 202、303 和生成分布评价仍待执行。[训练与评估原件](../../research/first-edition-review/part16-conditional-diffusion) · [八点诊断程序](b_denoising_measure.py) · [读者复算包](../../docs/public/labs/denoising-diagnostics/denoising-diagnostics.zip)
+2026-12-09。像素、普通 AE、KL、VQ 各用种子 101 完成 6,000 步条件去噪训练，共 24,000 次参数更新、576,000 次样本呈现。对训练、开发、组合留出分别取八个固定时间，逐图比较零预测与四种模型预测。开发集有条件 EMA 的八点均值依次为 0.04351、0.21657、0.52626、0.29104，对应的零预测为 1.00238、0.99705、1.00131、0.99420。另核 KL 开发集照抄含噪输入的误差，从第 1 个时间的 1.95160 降至第 256 个时间的 0.00000174。[训练与评估原件](../../research/first-edition-review/part16-conditional-diffusion) · [八点诊断程序](b_denoising_measure.py) · [种子 101 复算包](../../docs/public/labs/denoising-diagnostics/denoising-diagnostics.zip)
 
 2026-12-09。四个条件去噪训练恢复实验已经完成。每条路线把连续 20 步与两个进程分别完成的 7 步、13 步逐项比较，总共执行 160 次诊断更新。像素路线用原图，三条潜路线读取种子 101 的冻结缓存。打开报告中的 `ema_exercise`，可查看用原始权重顶替第 7 步 EMA 对两张固定输入的影响。终点探针包含原始模型和平均模型各自的噪声预测。[训练程序](b_diffusion_train.py) · [连续与断点对照](b_diffusion_resume.py) · [四路结果](../../research/first-edition-review/part16-conditional-diffusion/recovery) · [读者实验包](../../docs/public/labs/conditional-denoiser-recovery/conditional-denoiser-recovery.zip)
 
