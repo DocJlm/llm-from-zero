@@ -44,17 +44,23 @@ const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
 const review = process.argv[2] ?? 'split-ties'
-assert.ok(['split-ties','part12-profiling'].includes(review))
+assert.ok(['split-ties','part12-profiling','part12-recompute'].includes(review))
 const expected = new Map([
   ['只换平票规则',anchor],
   ['谁的满分会消失',anchor],
   ['compare_ties',anchor.replace('#tie-rule','#run-grid')]
 ])
-if (review==='part12-profiling') {
+if (review!=='split-ties') {
   const section = '/llm-from-zero/zh-cn/course/12-training-systems/training-profiling#'
   expected.set('每秒更新更少',section+'updates-and-targets')
   expected.set('不装训练框架',section+'不装训练框架也能复算')
   expected.set('沿补采记录',section+'profile-recovery')
+}
+if (review==='part12-recompute') {
+  const section = '/llm-from-zero/zh-cn/course/12-training-systems/activation-recompute#'
+  expected.set('哪部分还在模型里',section+'storage-overlap')
+  expected.set('复算两份并集',section+'storage-union-code')
+  expected.set('check_union.py',section+'storage-union-code')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
