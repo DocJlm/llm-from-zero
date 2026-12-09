@@ -33,7 +33,7 @@ class ReadingList(HTMLParser):
         if tag in ("a", "span"):
             self.field = None
 
-def check(baseline):
+def check(baseline, filename=None):
     from urllib.parse import urlsplit
     raw = Path("docs/.vitepress/theme/data/catalog.json").read_bytes()
     pages = json.loads(raw)
@@ -74,7 +74,7 @@ def check(baseline):
             report["panel_entries"] += 1
     print(report)
     suffix = "before" if baseline else "after"
-    Path(__file__).with_name(f"intro-sources-{suffix}.json").write_bytes(
+    Path(__file__).with_name(filename or f"intro-sources-{suffix}.json").write_bytes(
         (json.dumps(report, ensure_ascii=False, indent=2)+"\n").encode())
 
 if __name__ == "__main__":
