@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 保持 active，原仓库仍为私有。第 202 节新增四种包安装与导入路径的实跑，第 1310、1311 节补齐 CPU 回环练习和服务探针，修正复制命令丢失重定向符及 Lab80 过早判成功的问题。[复核记录](research/first-edition-review/part13-network-reread.md)含两版 ZIP 对照、27 份历史 CPU 正文重放和 26 个截断对照。没有重新推理或实测 vLLM。
+>
+> 普通构建 `5f21f5457` 的[成品核验](research/first-edition-review/part13-dock-render.json)和[窄屏进度复测](research/first-edition-review/part13-progress.json)已完成。17 编共 502 篇内容和 7 个导航页，581 项测试通过，核对 12,052 处中文站内链接、2,016 条来源记录、20,007 个公式标记、9,130 个搜索定位点和 148 个当前 ZIP。小屏进度改在目录栏左右拖动，桌面保留上下拖动。首次检索本地约 4 至 4.7 秒，仍有大分块警告。上次本地分包 `9175f21f5` 早于本轮正文与实验包，后续需重新预演。未发布、未上传附件。
+>
+> 已按译本去重补记包管理 9 份、端口 7 份和 HTML/CSS 布局 2 份，固定文本队列尚有 1,008 条缺精确记录。接续 easy-vibe 的 `appendix/3-browser-and-frontend/html-css-layout.md` 剩余七种语言，再核 `browser-as-os-rendering.md` 九种译本。相关 Datawhale 教程和配套练习继续逐篇核读。首版仍需跨编技术审校、来源时效与许可检查、首搜和弱网优化、真机及最终线上验证，整体验收前保持私有。
+
 > 2026-12-10，Goal 保持 active，原仓库仍私有。当前 17 编共 502 篇内容，含 180 篇主线、88 篇模型专题、131 篇原文带读、102 个实验页和 1 篇资源指南，另有 7 个导航页。第 207、208 节及 Lab02 已互相衔接。[新复核](research/first-edition-review/part02-git-reread.md)记录三份脚本的检查修正、八种 Git 暂存状态，以及两条分支合并后宽度 528 不能均分为 32 组的实跑。只验证计数与配置。
 >
 > [普通构建](research/first-edition-review/part02-git-merge-render.json)对应 865d8e1a5，[最新本地分包](research/first-edition-review/part02-git-pages.json)对应 9175f21f5。两版之间只改了站点组件字号布局及维护资料。核对 12,049 处中文站内链接、2,011 条来源记录、9,128 个搜索定位点和 148 个当前 ZIP。大字号练习[复测 224 组](research/first-edition-review/part02-git-fit-after.json)通过，站点 579 项测试通过，仍有大分块提示。预演目录 767,594,151 字节，含 119 个当前 ZIP，另备 29 个本地附件，未上传或公开。真机与弱网体验、首次搜索耗时、来源时效与许可、全书审校和最终线上验收仍待完成。
