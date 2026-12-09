@@ -1,0 +1,205 @@
+{
+  "installed": {
+    "archive": "b8fb07d4d46e91be0cbe2f761595a7553ad64a04dbbaed3513b3adb12eef92fd",
+    "members": 943,
+    "wheel": "3605b194834fe1e796a66d3fca930b5cb2014dce2d28ff8f5bda5a59085c7d4b",
+    "version": "release-build-v8",
+    "package_manifest": "178e435b4ec468bcbc97676df81932ff5949d6880fcb2f23a2e1ec142fcdae01",
+    "package_members": 46,
+    "matched_modules": 15,
+    "python": "3.13.7",
+    "sqlite": "3.50.4",
+    "jsonschema": "4.26.0"
+  },
+  "runner": "78ff99a0fdeb908defd5fb3a7a3b24d1cbc0325d75f8c6c96ca1822df67c88fb",
+  "helper": "b90634ff6f5303241ebb04c98656b3f67d7bc9ae0a06a953d0f491009b9c3df5",
+  "cases": [
+    {
+      "case": "repeat",
+      "read_revisions": [
+        1,
+        1
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "result": "committed"
+        },
+        {
+          "status": 200,
+          "result": "committed"
+        }
+      ],
+      "db": {
+        "current": "n1:r2",
+        "operations": [
+          "create",
+          "policy-1",
+          "policy-2",
+          "policy-3",
+          "save-a",
+          "start"
+        ],
+        "saves": [
+          "save-a",
+          "start"
+        ],
+        "versions": {
+          "n1:r1": [
+            "start",
+            "初稿"
+          ],
+          "n1:r2": [
+            "save-a",
+            "先查原回执"
+          ]
+        }
+      },
+      "identical_receipt": true,
+      "write_disabled": {
+        "lookup": 200,
+        "replay": 200,
+        "fresh": 403
+      },
+      "scope_removed": {
+        "lookup": 403,
+        "replay": 403,
+        "fresh": 403,
+        "source": 403,
+        "note": "redacted"
+      },
+      "restarted": {
+        "old_token": 401,
+        "new_token": 200,
+        "attempts": 1,
+        "unchanged_rows": true
+      },
+      "closed": true
+    },
+    {
+      "case": "reuse",
+      "read_revisions": [
+        1,
+        1
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "result": "committed"
+        },
+        {
+          "status": 409,
+          "result": "operation_conflict"
+        }
+      ],
+      "db": {
+        "current": "n1:r2",
+        "operations": [
+          "create",
+          "policy-1",
+          "policy-2",
+          "policy-3",
+          "save-a",
+          "start"
+        ],
+        "saves": [
+          "save-a",
+          "start"
+        ],
+        "versions": {
+          "n1:r1": [
+            "start",
+            "初稿"
+          ],
+          "n1:r2": [
+            "save-a",
+            "先查原回执"
+          ]
+        }
+      },
+      "identical_receipt": true,
+      "write_disabled": {
+        "lookup": 200,
+        "replay": 200,
+        "fresh": 403
+      },
+      "scope_removed": {
+        "lookup": 403,
+        "replay": 403,
+        "fresh": 403,
+        "source": 403,
+        "note": "redacted"
+      },
+      "restarted": {
+        "old_token": 401,
+        "new_token": 200,
+        "attempts": 1,
+        "unchanged_rows": true
+      },
+      "closed": true
+    },
+    {
+      "case": "distinct",
+      "read_revisions": [
+        1,
+        1
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "result": "committed"
+        },
+        {
+          "status": 409,
+          "result": "revision_conflict"
+        }
+      ],
+      "db": {
+        "current": "n1:r2",
+        "operations": [
+          "create",
+          "policy-1",
+          "policy-2",
+          "policy-3",
+          "save-a",
+          "start"
+        ],
+        "saves": [
+          "save-a",
+          "start"
+        ],
+        "versions": {
+          "n1:r1": [
+            "start",
+            "初稿"
+          ],
+          "n1:r2": [
+            "save-a",
+            "先查原回执"
+          ]
+        }
+      },
+      "identical_receipt": true,
+      "write_disabled": {
+        "lookup": 200,
+        "replay": 200,
+        "fresh": 403
+      },
+      "scope_removed": {
+        "lookup": 403,
+        "replay": 403,
+        "fresh": 403,
+        "source": 403,
+        "note": "redacted"
+      },
+      "restarted": {
+        "old_token": 401,
+        "new_token": 200,
+        "attempts": 1,
+        "unchanged_rows": true
+      },
+      "closed": true
+    }
+  ],
+  "scope": "两个线程各读到修订 1 后同步并各自用新连接发送。实测本地 HTTP，权限通过业务入口修改。重开服务与工作库在同一 Python 进程，未测网页、跨机并发、故障注入或模型。"
+}
