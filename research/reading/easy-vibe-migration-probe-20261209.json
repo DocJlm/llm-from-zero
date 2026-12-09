@@ -1,0 +1,212 @@
+{
+  "scope": "In-memory transitions only. Two unique monotone revision IDs, one source, no deletes. Stages 0,1,2 stop before both writes, after source+log, or after both. Replay assumes reliable eventual delivery of the whole source log. Cases are not probabilities.",
+  "interruption_cases": [
+    {
+      "stages": [
+        0,
+        0
+      ],
+      "source": [],
+      "index": [],
+      "blind_replay": [],
+      "by_id": []
+    },
+    {
+      "stages": [
+        0,
+        1
+      ],
+      "source": [
+        2
+      ],
+      "index": [],
+      "blind_replay": [
+        2
+      ],
+      "by_id": [
+        2
+      ]
+    },
+    {
+      "stages": [
+        0,
+        2
+      ],
+      "source": [
+        2
+      ],
+      "index": [
+        2
+      ],
+      "blind_replay": [
+        2,
+        2
+      ],
+      "by_id": [
+        2
+      ]
+    },
+    {
+      "stages": [
+        1,
+        0
+      ],
+      "source": [
+        1
+      ],
+      "index": [],
+      "blind_replay": [
+        1
+      ],
+      "by_id": [
+        1
+      ]
+    },
+    {
+      "stages": [
+        1,
+        1
+      ],
+      "source": [
+        1,
+        2
+      ],
+      "index": [],
+      "blind_replay": [
+        1,
+        2
+      ],
+      "by_id": [
+        1,
+        2
+      ]
+    },
+    {
+      "stages": [
+        1,
+        2
+      ],
+      "source": [
+        1,
+        2
+      ],
+      "index": [
+        2
+      ],
+      "blind_replay": [
+        2,
+        1,
+        2
+      ],
+      "by_id": [
+        1,
+        2
+      ]
+    },
+    {
+      "stages": [
+        2,
+        0
+      ],
+      "source": [
+        1
+      ],
+      "index": [
+        1
+      ],
+      "blind_replay": [
+        1,
+        1
+      ],
+      "by_id": [
+        1
+      ]
+    },
+    {
+      "stages": [
+        2,
+        1
+      ],
+      "source": [
+        1,
+        2
+      ],
+      "index": [
+        1
+      ],
+      "blind_replay": [
+        1,
+        1,
+        2
+      ],
+      "by_id": [
+        1,
+        2
+      ]
+    },
+    {
+      "stages": [
+        2,
+        2
+      ],
+      "source": [
+        1,
+        2
+      ],
+      "index": [
+        1,
+        2
+      ],
+      "blind_replay": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "by_id": [
+        1,
+        2
+      ]
+    }
+  ],
+  "delivery_cases": [
+    {
+      "delivery": [
+        1,
+        2
+      ],
+      "last": 2,
+      "deduplicated_last": 2,
+      "largest_revision": 2
+    },
+    {
+      "delivery": [
+        2,
+        1
+      ],
+      "last": 1,
+      "deduplicated_last": 1,
+      "largest_revision": 2
+    },
+    {
+      "delivery": [
+        1,
+        2,
+        1
+      ],
+      "last": 1,
+      "deduplicated_last": 2,
+      "largest_revision": 2
+    },
+    {
+      "delivery": [
+        2,
+        2,
+        1
+      ],
+      "last": 1,
+      "deduplicated_last": 1,
+      "largest_revision": 2
+    }
+  ]
+}
