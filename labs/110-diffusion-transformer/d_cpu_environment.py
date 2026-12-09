@@ -17,9 +17,24 @@ import torch
 from torch.nn import functional as F
 
 from b_inputs import LAB, ROOT, checked_path, digest, read
-from b_probe import environment, save, setup, tensor_sha
+from b_probe import environment as package_environment, save, setup, tensor_sha
 
 PROFILES = ("B-cpu-full","B-cpu-accum")
+
+
+def environment(wheels):
+    # platform.processor() can degrade to the architecture name on a busy Windows host.
+    # Bind the CPU via fixed fields, excluding volatile clock speed and per-boot details.
+    import winreg
+    fields = ("Identifier","VendorIdentifier","ProcessorNameString")
+    path = r"HARDWARE\DESCRIPTION\System\CentralProcessor\0"
+    with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,path) as key:
+        cpu = {name:winreg.QueryValueEx(key,name)[0].strip() for name in fields}
+    if not all(cpu.values()):
+        raise ValueError("Missing CPU identity")
+    info = package_environment(wheels)
+    info["cpu"] = dict(architecture=platform.machine(),**cpu)
+    return info
 
 
 def now():

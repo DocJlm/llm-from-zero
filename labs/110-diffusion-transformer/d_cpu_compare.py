@@ -30,7 +30,11 @@ def verify_environment(directory,name,wheels,precision):
         assert digest(root/filename)==identity["sha256"]
     identity = read(root/"identity.json")
     assert identity["precision"]==precision and identity["sources"]==sources()
-    assert identity["environment"]==environment(wheels)
+    runtime = environment(wheels)
+    if identity["environment"]!=runtime:
+        changed = [k for k in set(runtime)|set(identity["environment"])
+                   if runtime.get(k)!=identity["environment"].get(k)]
+        raise ValueError("Changed environment fields: "+", ".join(sorted(changed)))
     result = read(root/"result.json")
     assert result["job"]==root.name and result["status"]=="completed"
     assert result["capabilities"]["fp32"]==result["capabilities"]["strict_determinism_probed_ops"]=="pass"
