@@ -1,6 +1,26 @@
 # Lab112：从一串画面到连贯的视频生成
 
-当前已有A、C1—C4、R、E的有限检查，B family-v2材料、小模型训练/采样实现与六组有限检查，以及完整B/C/D实验设计。C的96条请求计划已经生成，真实模型运行与媒体/质量结果仍为not_started。原始失败、接口异常和B初版数据划分反例完整保留；有限检查不表示完整训练或真实视频生成质量已经验证。
+第 1616 节用 family-v2 合成方块做了两种网络、三个种子的完整 B 训练。验证和留出共 15,360 段，八帧预测全部计入，122,880 个待预测帧均未检出合格方块。首帧逐字节保留。C 的 96 条真实模型请求只有计划，未执行 GPU 或多卡作业。早期 A、C1—C4、R、E 和 B 的各项检查、失败与材料反例保留。
+
+[查看原始输出](../../docs/zh-cn/course/16-multimodal/video-generation.md#video-observed) · [下载读者包](../../docs/public/labs/video-motion/video-motion.zip) · [运行约定](../../research/first-edition-review/part16-lab112-protocol.md) · [全部结论和分母](../../research/first-edition-review/part16-lab112-summary.json)
+
+在读者包或仓库根目录，先用 Python 标准库运行下列两条命令。第一条从像素重查数据划分，第二条复算网页上的全部 144 段联合条件输出。
+
+```powershell
+python -B -S -X utf8 labs/112-video-generation/b_read_splits.py
+python -B -S -X utf8 labs/112-video-generation/b_read_motion.py
+```
+
+正式训练用[单进程 CPU 入口](b_cpu_train.py)逐个绑定实际微批和检查点身份，六个作业并行。每组第 200 至 2,000 步按 200 步间隔检查。每个候选在 160 个验证请求上成功数均为 0，水平定位误差全部无定义，最终由平手规则选取第 200 步。测试用[固定选择](../../research/first-edition-review/part16-lab112/selection-v1/selection.json)与[评价程序](b_cpu_matrix.py)。以下只列联合条件，共 1,440 条。误差按量化 RGB 的 0 到 255 数值在未来八帧上计算。越界率在裁剪前计算。
+
+| 架构与集合 | 请求 | 成功 | 未来像素 MSE | 越界率 |
+| --- | ---: | ---: | ---: | ---: |
+| 逐帧，常规测试 | 480 | 0 | 8676.35 | 42.87% |
+| 耦合，常规测试 | 480 | 0 | 8625.87 | 42.93% |
+| 逐帧，速度外推 | 240 | 0 | 8662.62 | 42.94% |
+| 耦合，速度外推 | 240 | 0 | 8613.01 | 43.01% |
+
+另有 4,320 次消融。原始颜色阈值没有放宽。每一组的逐条输出、逐帧指标和检查点可从[完整记录](../../research/first-edition-review/part16-lab112)复查。用 [b_replay_motion.py](b_replay_motion.py) 从已选权重重放，见下载包的 `START.txt`。[输出层误差诊断](../../research/first-edition-review/part16-lab112-head-protocol.md)是看到验证失败之后另做的结构分析。
 
 从项目根目录运行：
 
@@ -68,7 +88,7 @@ python -X utf8 labs/112-video-generation/e_evaluation_report_recheck_v1.py --out
 
 [有限检查脚本](b_design_probe_v1.py)的[首轮报告](results/b-design-first-v1/report.json)六组通过，含真实3次optimizer调用和磁盘恢复逐位对照。`after-step1.pt`仅为这次一步小模型恢复样本；`deliberately-invalid.pt`及`deliberately-wrong-protocol.pt`是拒绝测试材料；`untrained-two-step.npy`是未训练两步输出，均不能当作训练好的模型或质量展示。旧A/C/R/E不重跑。
 
-以下是完整作业命令示例，需自行选择新的输出目录。三训练seed为11/29/47，两架构为independent/coupled；2000是计划总更新数。当前只执行过上述有限检查，未运行六个完整训练作业：
+下面保留原始单作业接口示例，需自行选择新的输出目录。三训练 seed 为 11/29/47，两架构为 independent/coupled，2,000 为目标总步数。
 
 ```powershell
 python -X utf8 labs/112-video-generation/b_flow_experiment_v1.py train --architecture coupled --seed 11 --updates 2000 --micro-batch 2 --output labs/112-video-generation/results/my-b-coupled11
@@ -84,7 +104,7 @@ python -X utf8 labs/112-video-generation/b_flow_experiment_v1.py evaluate --samp
 python -X utf8 labs/112-video-generation/b_flow_experiment_v1.py train --architecture coupled --seed 11 --updates 400 --micro-batch 2 --resume labs/112-video-generation/results/my-b-coupled11/step-000200.pt --output labs/112-video-generation/results/my-b-resume400
 ```
 
-checkpoint自动校验代码/配置/数据及torch/device身份；当前没有把任意CLI微批改动写入checkpoint身份，逐位恢复必须由调用者保持相同微批2。完整train/sample/evaluate三个CLI串联及完整2000步运行未作为本批检查，不能从六项有限结果推定训练质量。代码可以读回已保存结果，不需重新训练。
+原单作业入口自动校验代码、配置、数据和 torch/device 身份。任意 CLI 微批改动未写入旧格式，恢复时需保持相同微批 2。正式矩阵在同一组更新和生成函数外另加元数据及样本核对。上面三个旧命令未作为一个完整流水线验收，实际证据绑定文首所列入口。
 
 无训练对照可直接运行`controls --split validation --output 新目录`。已有[验证集控制结果](results/b-controls-validation-v1/controls.json)覆盖40条件×真实目标/复制首帧/反向轨迹共120项：真实目标成功率1，复制与反向0；未来水平MAE分别0、6.75、13.5。后两项利用已知生成规则，是评价器对照，不是模型生成成绩。
 

@@ -44,11 +44,24 @@ sources:
 | C：真实模型方案 | 固定版本与输入后，三条路线各完成什么 | 96条请求、首图、运行与媒体读回记录 |
 | D：资源与恢复 | 如何增加设备而不改变比较问题 | 工作分配、全局分母、状态与计时边界 |
 
-制作时已完成A及源码机制检查、B的数据审计、六组有限检查与无训练对照。B有限检查实际调用了三次优化器，其中包含连续两步与恢复后第二步的比较；完整六个训练作业、C的96条模型请求和多GPU执行尚无结果。下面的完整作业命令是实验入口，不能从有限检查推断它们的训练质量。保存的报告、失败原件及实际环境集中在[Lab112源码与证据目录](https://github.com/DocJlm/llm-from-zero/tree/main/labs/112-video-generation)。
+六组 B 小模型训练已在 CPU 上完成。全部 15,360 段验证与留出输出都能读回，按预先设定的检测规则，没有一个预测帧可以报告方块位置。可以先看[真实预测和失败原因](/zh-cn/course/16-multimodal/video-generation#video-observed)，再重算。这是人工方块实验，C 的 96 条作者模型请求和多 GPU 执行仍未运行。[实验源码与证据目录](https://github.com/DocJlm/llm-from-zero/tree/main/labs/112-video-generation)
+
+### 先下载一组能逐帧核对的结果 {#video-reader}
+
+[下载方块运动实验包](/labs/video-motion/video-motion.zip)，解压后进入同时含有 `labs`、`docs` 和 `research` 的目录。先使用 Python 3.12 标准库运行下面两条命令，不需要训练模型。
+
+```powershell
+python -B -S -X utf8 labs/112-video-generation/b_read_splits.py
+python -B -S -X utf8 labs/112-video-generation/b_read_motion.py
+```
+
+第一条按原规则重建两个版本的 4,680 帧。查 `train__test`，初版首帧交集是 0，全部画面交集却有 173 种。新版两项均为 0。第二条检查固定首帧组的 144 段真实输出和六段目标，显示一次预测的八份定位记录。先看每帧的 `area` 和 `box`，再看 `valid`。没有有效位置时，`horizontal_mae` 是 `null`。这时请看覆盖率，不能把空值抄成零误差。
+
+如果想从保存的权重重新生成，按包内 `START.txt` 安装固定 CPU 依赖，再运行 `b_replay_motion.py`。包内只放六个已选检查点和一组联合条件输出。训练、其他场景和消融的完整记录在仓库中。两条路线都保留原始首帧，评分只看其余八帧。
 
 ## 1 先运行一个不需要模型的反例
 
-取得本书仓库后，打开仓库根目录的终端：这里应当同时能看到`docs`、`labs`和`research`。以下相对路径均从这个位置出发。尚未安装Python时，先完成上方的环境先修课。
+在刚才解压的目录或完整仓库根目录打开终端。尚未安装 Python 时，先完成上方的环境先修课。
 
 ```powershell
 python -X utf8 labs/112-video-generation/a_mechanisms.py --output labs/112-video-generation/results/my-a-run
@@ -130,7 +143,7 @@ B的每段数据有9张64×64的RGB图：给定首帧、方向和速度，预测
 .venv-video\Scripts\python.exe -X utf8 labs/112-video-generation/b_flow_experiment_v1.py train --architecture coupled --seed 11 --updates 400 --micro-batch 2 --resume labs/112-video-generation/results/my-b-coupled11/step-000200.pt --output labs/112-video-generation/results/my-b-resume400
 ```
 
-程序会校验代码、配置、数据和torch/device身份。目前任意命令行微批变更尚未写入检查点身份，因此恢复时必须继续保持`--micro-batch 2`。已有有限检查只验证规定CPU环境中的连续两步与磁盘恢复第二步逐位一致，不能据此承诺任意平台或微批大小的相同结果。
+上面的单次命令校验代码、配置、数据和 torch/device 身份，恢复时仍需手动保持 `--micro-batch 2`。本次六组正式训练另用 `b_cpu_train.py` 给每个检查点附上包含微批大小的运行记录，并在加载时核对。两个架构都用种子 11 在新进程中从第 200 步续跑至第 400 步，逐步记录与最终训练状态分别一致。改变硬件、软件环境或批次分法仍需另验。
 
 `results/b-design-first-v1/after-step1.pt`只是一步检查样本；同目录两个`deliberately-`文件是刻意制作的拒绝测试材料，不能作为训练好的模型使用。查看既有证据不需要重新运行全部历史检查。
 
