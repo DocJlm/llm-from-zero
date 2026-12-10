@@ -30,6 +30,9 @@ goals:
   - 解释重复数据与推理成本怎样改变选择条件
 code: labs/41-architecture-scaling/budgets.py
 sources:
+  - title: Datawhale diy-llm 缩放作业及保存的数值记录
+    url: https://github.com/datawhalechina/diy-llm/tree/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling
+    version: 固定提交 3afe8d3，核 3556 条记录、拟合调用和两张图
   - title: Scaling Laws for Neural Language Models
     url: https://arxiv.org/abs/2001.08361v1
     version: v1；正文、表6、附录；共30页
@@ -202,6 +205,23 @@ assert math.isclose(left, right)
 ```
 
 这份推导假设$N,D$可连续选择，函数在所研究区间有效。实际模型的层数、头数和中间维度是离散配置，还受内存、数据、调度和并行方式限制。解析最优通常是挑选实验候选的起点，不是可以直接部署的完整配置。
+
+## 3,556 个点，究竟有几个模型规模？ {#one-size-many-points}
+
+一份公开缩放作业把训练过程存成了 3,556 行记录。第一行是第 200 步，累计 409,600 个 token 位置；最后一行是第 711,200 步，累计 1,456,537,600 个位置。每隔 200 步取一个点，记录该步的训练损失。图上有一串向右延伸的散点。光看点数，能分辨“多给参数”和“多给数据”分别带来了多少改善吗？[固定作业与图表](https://github.com/datawhalechina/diy-llm/tree/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling)
+
+先检查量纲。记录里的计算量按 $C=6ND$ 估算；$D$ 是名义 token 位置数。逐行反算 $C/(6D)$，3,556 行全都给出 **61,830,912**。这与[上一节对第一档模型的逐项计数](./architecture-budgets#count-output-head)相符：该口径扣除了输入词嵌入和位置嵌入，仍计入独立输出头。可以沿横轴观察同一规模训练得更久时损失怎样变化。记录中相邻两点有 1,738 次上升，单步训练损失本来就会波动。
+
+再看拟合函数。它的两个输入约定为参数个数和训练 token 数，作业的调用却把累计 FLOPs 传到参数个数的位置。即使修正了单位，这批记录仍只给出一个 $N_0$。当 $N=N_0$ 时，损失函数中的 $E+A/N_0^\alpha$ 在所有行里都是同一个常数。要从数据中区分这些项，需要引入不同规模的观测或额外假设。[拟合调用原文](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling/fit_scaling.py)
+
+<details>
+<summary>两条公式在同一规模完全吻合，换个规模还能一样吗？</summary>
+
+用归一化的玩具单位，让两种规模项分别为 $1+4/N$ 和 $1.5+8/N^2$。在 $N=4$ 时它们都是 2。给两者加上同一个数据项 $1/D$，无论在这个规模观察多少种 $D$，预测损失都相同。但在 $N=8$，规模项分别是 $1.5$ 与 $1.625$。因此一条曲线能贴合同一个规模的观测，还无法决定跨规模的最优点。
+
+还可以用上一节的平衡式检查系数方向。令 $A=4,B=1,\alpha=\beta=1$，预算规定 $ND=16$。最小化的可变项为 $4/N+1/D$，平衡要求 $4/N=1/D$，得到 $(N,D)=(8,2)$，损失项为 1。若把比例倒过来，会得到 $(2,8)$，同一预算下损失项增为 $17/8$。核对原作图代码时，正确关系是 $D^\beta=(\beta B/(\alpha A))N^\alpha$。图里的最优线来自代入拟合参数，这里只用算术和保存的记录检查推理，没有新增训练成绩。[作图函数](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling/scaling.py)
+
+</details>
 
 ## 看见对数坐标，先找损失底
 

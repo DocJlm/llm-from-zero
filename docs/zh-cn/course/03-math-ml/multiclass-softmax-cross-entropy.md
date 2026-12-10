@@ -422,4 +422,44 @@ $W$ 为 `(2,3)`，$Z,G$ 为 `(4,3)`，$g_W=X^\top G$ 为 `(2,3)`。$g_b$ 对应�
 
 </details>
 
+## 综合练习：关掉训练脚本，还能复算第二条预测吗？ {#reopen-prediction}
+
+[下载六个 CPU 实验](/labs/math-ml/math-ml-v1.zip)，解压后在 `labs/09-classification` 目录打开终端。用已装好本实验 NumPy 的解释器运行 `python -X utf8 classification.py --mode multiclass --output-dir card-run`。目录名请选一个还没有使用的；程序会创建它，保存 `run.json` 和 `history.csv`。第一次训练结束后退出该进程。
+
+在 `labs/09-classification` 里新建 `reopen.py`。从保存文件读出关键词组、类别顺序和最后一步的参数，用第二条验证问题重新走一遍前向计算。这里不需要读取它的正确标签。
+
+```python
+import json
+from pathlib import Path
+
+import numpy as np
+
+saved = json.loads(Path("card-run/run.json").read_text(encoding="utf-8"))
+groups = saved["keywords"]
+names = saved["class_names"]
+valid = [row for row in saved["records"] if row["split"] == "valid"]
+row = valid[1]
+text = row["text"].lower()
+x = np.array([sum(word in text for word in group) for group in groups])
+
+theta = np.array(saved["final"]["parameters"])
+weights = theta[:-len(names)].reshape(len(groups), len(names))
+bias = theta[-len(names):]
+logits = x @ weights + bias
+exp_scores = np.exp(logits - logits.max())
+probs = exp_scores / exp_scores.sum()
+np.testing.assert_allclose(probs, saved["validation_probabilities"][1], rtol=1e-12)
+winner = int(probs.argmax())
+print(row["id"], names[winner], round(float(probs[winner]), 6))
+```
+
+运行 `python -X utf8 reopen.py`。默认 400 步得到 `v2 数学 0.98859`。输出这行字之前，程序已将三个类别的概率逐项核回。若只核最高概率类别，许多不同的参数都可能碰巧答对这一题。改变训练步数，先用另一个新目录保存结果，再把读取路径改到那里，就可以比较这条判断在什么时候形成。
+
+<details>
+<summary>一个能重放预测的参数快照，足够接着做下一步吗？</summary>
+
+这个固定例子每步都用同一份训练数据求全批量梯度，再减去学习率乘梯度。`history.csv` 第 37 步的参数配上原数据、特征规则与学习率，就可以计算第 38 步，并逐个对照保存值。换成带动量的优化器时，还需要保存积累的动量；若批次随机，还要恢复抽样位置或相应随机状态。能重算一次前向预测，只检查了其中一部分。
+
+</details>
+
 仓库 `labs/09-classification` 保存了两类与三类的完整实现、数值梯度校验、极端 logit 对照和可选真实日志。接下来评估一个分类器，需要更仔细地检查它在哪些记录上失败，以及训练之外的数据是否代表预定使用场景。
