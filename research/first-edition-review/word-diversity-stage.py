@@ -1,4 +1,4 @@
-"""Exercise the local release layout using the same sampling lesson as the ordinary build."""
+"""Exercise the selected lessons on the local release layout and compare their ordinary build."""
 from importlib import import_module
 from pathlib import Path
 import sys
@@ -7,6 +7,9 @@ from tempfile import TemporaryDirectory
 from part17_reader_zip import HERE, ROOT, digest, read, write
 
 STEM = "word-diversity"
+if __name__ == "__main__" and sys.argv[1:2] == ["--reader-inputs"]:
+    STEM = "reader-inputs"
+    del sys.argv[1]
 stage = import_module("joint-evidence-stage")
 stage.STEM = STEM
 stage.RECEIPT = HERE / (STEM + "-stage.json")
@@ -50,11 +53,14 @@ def main():
     assert saved["commit"] == receipt["commit"] and saved["manifest"] == receipt["manifest_sha256"]
     assert saved["script"] == digest(HERE / (STEM + ".js"))
     assert saved["browser"] == read(HERE / (STEM+"-render.json"))["browser"]
-    result["sampling_widths"] = [s["width"] for s in saved["browser"]["runs"]]
-    for path in (proof,Path(__file__),HERE/(STEM+".js"),HERE/(STEM+".py")):
+    widths = [s["width"] for s in saved["browser"]["runs"]]
+    key = "reader_input_widths" if STEM == "reader-inputs" else "sampling_widths"
+    result[key] = widths
+    runner = "ordered-records.py" if STEM == "reader-inputs" else STEM + ".py"
+    for path in (proof,Path(__file__),HERE/(STEM+".js"),HERE/runner):
         result["evidence"][path.relative_to(ROOT).as_posix()]=digest(path)
     write(HERE / (STEM+"-summary.json"),result)
-    print(result["queries"], result["sampling_widths"], result["trees"]["pages"]["bytes"])
+    print(result["queries"], widths, result["trees"]["pages"]["bytes"])
 
 
 if __name__ == "__main__":

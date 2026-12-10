@@ -748,3 +748,5 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 2026-12-10。[第二编十三项原设计问题](part02-foundation-tasks.md)逐项连到现有课程、Lab04 和 Lab06。五份取教材代码的审校脚本已随新例题调整，另重跑旧断言问题及两个独立 Notebook 内核。仍需核查纯函数、短文档字符串和基础日志等教学。
 
 2026-12-10。[第 204 节首次出现顺序](ordered-records.md)对应普通构建 `0009533af`。618 项测试、469 条检索、148 个现用下载包和九组字号与屏宽组合已核验。三个视口均从首页搜索进入，再从练习跳到第 207 节、返回原题。[成品记录](ordered-records-render.json)
+
+2026-12-10。[函数与日志](function-log.md)补齐第二编两项原教学设计，普通版核 473 条查询。[缺少金标的问答题与独立 Notebook 包](reader-inputs.md)使用真实上游数据计数和包内两次内核重跑。普通版与[本地 Pages 分包](reader-inputs-rehearsal.md)均对应 `96dc26e41`，核 476 条搜索、149 个下载包和[180 节课的连续翻页](course-pagers.json)。每个方向 179 条相邻连接均实际操作。第三编另一项[Lab07 后验预测补充材料](../../labs/07-probability/posterior-prediction.md)已用[93 组精确积分](beta-counts.json)复核，读者课文和实验分包的接入继续。

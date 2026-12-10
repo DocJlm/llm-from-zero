@@ -1,5 +1,13 @@
 # 执行规格与进度
 
+> 2026-12-10，Goal 继续运行。第二编在[第 204、206 节](first-edition-review/function-log.md)补入文档字符串、纯函数与日志；[第 205、210 节](first-edition-review/reader-inputs.md)补入两种缺失答案的写法和直接下载 Notebook 的入口。Lab04、Lab06 在包内同一目录结构运行。三个模拟视口实际下载的文件均为 19,933 字节，SHA-256 与解压后实跑的原件相同。
+>
+> [普通版与本地 Pages 分包](first-edition-review/reader-inputs-rehearsal.md)均来自 `96dc26e41`。618 项测试通过，476 条搜索的前 16 个结果一致，现用下载包 149 个。全书 17 编、180 节的相邻页面在本地分包实走，手机宽度向前 179 次，桌面宽度返回 179 次，含全部 16 处编间过渡。[全部操作](first-edition-review/course-pagers.json)
+>
+> [HW7 问答作业](first-edition-review/../reading/leedl-qa-labels-20261210.md)三份固定数据已程序核查，211 个配套候选中已有 100 个能精确回连阅读记录。31,690 个训练答案的字符切片均相符。4,957 道测试题有两种缺标记法，可用金标为零。相关资料仍按实际阅读与验证范围记录。
+>
+> 第三编已制作[Lab07 四次校对的后验预测](first-edition-review/../../labs/07-probability/posterior-prediction.md)，[93 组短序列](first-edition-review/beta-counts.json)按多项式积分核实。接下来将这项深入练习接到第三编正式课文和下载包，再对照原设计核 PCA、约束优化、混合模型与其他各编。其余家族、原文和完整首版按[剩余范围](first-edition-review/../first-edition-remaining-20261021.md)继续。原仓库保持私有；Lab114 原件听核已归档，公开分发依据仍待解决。
+
 > 2026-12-10，Goal 继续运行。[固定文本清单](first-edition-review/../reading-audit-20261108/README.md)的 4,206 个路径已有处置，含 1,298 条有范围的全文记录、1,956 条重复映射、952 条非教程。最后 113 个译本逐一核回原文与既有笔记。文件名提示词另找到 211 个配套候选，其中 97 个可精确回连现有阅读记录。该统计只涵盖相应格式和查找条件。
 >
 > [第一编八项结业任务](first-edition-review/part01-exit-tasks.md)已在本地发布分包实际走通。[第二编十三项原设计](first-edition-review/part02-foundation-tasks.md)对照十节课及两个实验，补齐[第 204 节的切片、去重与嵌套引用](first-edition-review/ordered-records.md)，实测 Lab04 的十项包内测试和 Lab06 的两次新内核全跑。[第 901 节](first-edition-review/output-head-count.md)用原始作业类数出第一档 81,178,752 个参数。最新普通构建 `0009533af` 通过 618 项测试、469 条全文查询、148 个现用包和第 204 节的九组屏宽与字号组合。[成品证据](first-edition-review/ordered-records-render.json)
