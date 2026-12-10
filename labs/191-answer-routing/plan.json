@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "inputs": {
+    "training_upgrade.py": "58e22a4a699bdf60017322d576499c679c8c408d8b7a82b003744e334d52d43e",
+    "verify_saved.py": "2035397966ae708b9c0613827019d6248c53d18c9640acfeae778e213cc040a0",
+    "data/notes-development.jsonl": "e21f8fdf6c0283234c88b91b994edecdcb29101e98ab09331711ba630aaeafdf",
+    "configs/context8.json": "c6ce8a70e4dceabac5114a86c82136bce031b5863e61ef2ac0c897eb16143dda",
+    "outputs/formal-20260920/context8/last.pt": "2a332b24d25a265db9fd6e393cb73afbd0231896d055e6a7dcfc9f463ddd40c8",
+    "outputs/formal-20260920/context8/report.json": "4625c917d3fc2189d5da57bf839f1fca7b95e60a3148be35adb4198863ee51bd",
+    "configs/context32.json": "02bf6ab56649d99aace18123395409f91fdb77a89c33320b1cad27ab6ab206c7",
+    "outputs/formal-20260920/context32/last.pt": "89ef4db9c1ca406ad73f4b55678f96e6ff861e32245e2dcf59f1d1a049d80a0e",
+    "outputs/formal-20260920/context32/report.json": "d264ddd74e38ef0bc7855ba909ce360139538da7c7190db2e0a9c19ce3ca5707"
+  },
+  "source_bundle": "labs/first-training/first-training.zip",
+  "source_bundle_sha256": "8b82916d1437d0034201874ab56ef9397d45d6072a61d7c2c32e1eb7dbd8f1ad",
+  "population": "Lab32 固定的所有 development 目标，每个字符及文末 EOS 一个目标，保留未知编号。",
+  "checkpoint": "两个分支都取第 200 步 last.pt。原开发结果已公开；本实验不使用新的留出集。",
+  "policy": "按 min(target_position,32) 分组，每组按 (document,target_position) 递增相邻两两配对。first 给每对第一个目标选 32，second 给第二个选 32，落单的一律选 8。全 8、全 32 作参照。分配只读文档 ID 和原位置。",
+  "measures": [
+    "有效目标数与未知数",
+    "逐目标 top-1 命中",
+    "逐目标 NLL 的算术平均",
+    "长分支次数",
+    "各目标实际可见输入长度之和",
+    "各目标可见长度平方之和（未填充的稠密分数表格数，每层每头）"
+  ],
+  "execution": "固定 CPU 权重、单线程、逐目标前向；用保存的报表核两条基线，保留不同浮点归约的容差。无训练、服务计时或云调用。"
+}
