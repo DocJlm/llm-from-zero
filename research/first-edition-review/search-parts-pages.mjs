@@ -19,7 +19,8 @@ const review = process.argv[3] ?? 'search-parts'
 const supplemental = {
   'split-ties-fit': ['split-ties',3],
   'joint-evidence': ['joint-evidence',32],
-  'bind-result': ['bind-result',35]
+  'bind-result': ['bind-result',35],
+  'feedback-agreement': ['feedback-agreement',37]
 }
 assert.ok(review === 'search-parts' || Object.hasOwn(supplemental,review))
 const receipt = read('./'+review+'-stage.json')
