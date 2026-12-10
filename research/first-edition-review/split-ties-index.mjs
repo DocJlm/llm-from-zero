@@ -44,7 +44,8 @@ const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
 const outputStem = process.argv[2] ?? 'split-ties'
-const review = outputStem === 'kimi-sparse' ? 'feedback-agreement' : outputStem
+const hasKimiExercise = ['kimi-sparse', 'gemini-four'].includes(outputStem)
+const review = hasKimiExercise ? 'feedback-agreement' : outputStem
 assert.ok(['split-ties','part12-profiling','part12-recompute','flow-tracking','reading-address','resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue','joint-evidence','bind-result','feedback-agreement'].includes(review))
 const expected = new Map([
   ['只换平票规则',anchor],
@@ -123,10 +124,15 @@ if (review==='feedback-agreement') {
   expected.set('怎样查出助手在附和',section)
   expected.set('核对分母和两次判断',section)
 }
-if (outputStem === 'kimi-sparse') {
+if (hasKimiExercise) {
   const section = '/llm-from-zero/zh-cn/models/kimi-k3#sparse-positions'
   expected.set('怎样从长材料里挑位置', section)
   expected.set('多选一个位置', section)
+}
+if (outputStem === 'gemini-four') {
+  const chapter = '/llm-from-zero/zh-cn/models/gemini#'
+  expected.set('沿两条引用找全下一层', chapter+'graphwalks-f1')
+  expected.set('讲义能离线打开', chapter+'nano-readiness')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

@@ -9,7 +9,8 @@ family: Gemini
 versions:
   - Gemini 1.0、1.5、2.0与2.5
   - Gemini 3 Pro、3 Flash、3.1 Pro、3.5至3.8 Flash
-sourceChecked: 2026-09-20
+  - Gemini 4 Argon、Carbon、Hydrogen、Neon 及音频与生成分支
+sourceChecked: 2026-12-10
 prerequisites:
   - id: course-decoder-block
     title: 完整的微型解码器
@@ -26,6 +27,21 @@ related:
   - model-gemma-history
   - resource-memory-ledger
 sources:
+  - title: Gemini 4 模型卡目录
+    url: https://deepmind.google/models/model-cards/
+    version: 2026-12-10 核对型号与卡片日期
+  - title: Gemini 4 Carbon 评测方法
+    url: https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_model_evaluation.pdf
+    version: 10 月成绩；PDF 第 4、5 页，GraphWalks 方法与汇总
+  - title: Gemini 4 Neon 评测方法
+    url: https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf
+    version: 11 月成绩；PDF 第 4、6 页，GraphWalks 方法与汇总
+  - title: Gemini 4 Audio 模型卡
+    url: https://deepmind.google/models/model-cards/gemini-4-audio/
+    version: 2026-12-02；模型依赖与输入输出
+  - title: Chrome 端侧摘要文档
+    url: https://developer.chrome.com/docs/ai/summarizer-api
+    version: 2026-12-10 核对模型就绪与运行上下文
   - title: Gemini 1.0技术报告
     url: https://arxiv.org/pdf/2312.11805v5
     version: v5，2025-05-09，叙述1.0历史模型
@@ -126,6 +142,32 @@ MoE的基本想法是每个位置只调用部分专家。假设有 $E$ 个专家
 几个变化值得回到原文：3.1的推理与代码评测；3.5到3.6的长上下文、研究工程任务；3.7到3.8的工具、视频与交互任务。同时，部分旧基准被更严格的数据集替换，部分成绩使用多次平均，有的则取三次中的最大部分分。不能沿着版本号把它们画成一条“能力不断上升”的无条件曲线。[3系列带读](/zh-cn/papers/gemini-3)
 
 例如3.8方法中的OSWorld2.0是三次运行取最大部分分，使用500步预算、1080p画面和批量工具。这个值既不是单次成功率，也不是每次都完整完成任务的比例。模型卡中对安全指标的平均概述，也不能抹去其中个别项目的退步。[3.8评测方法](https://deepmind.com/models/evals-methodology/gemini-3-8-flash)
+
+## Gemini 4 怎样处理同一份教材 {#gemini-four-tasks}
+
+你给学习助手一份有插图的讲义，想让它找出哪两节互相引用。如果输出是一份文字说明，可以先看 Argon、Carbon、Hydrogen 和 Neon。它们都接受文本、图像、音频和视频，模型卡把输入和输出合计的窗口写为最高 1M token。Argon 是新训练的多模态稀疏 MoE 基座，Carbon 基于 Argon，Hydrogen 和 Neon 都由 Carbon 适配而来。发布日期排成一列，训练依赖却在 Carbon 处分叉。模型卡披露的这层关系还推不出每层专家数或具体蒸馏配方。[Argon](https://deepmind.google/models/model-cards/gemini-4-argon/) · [Carbon](https://deepmind.google/models/model-cards/gemini-4-carbon/) · [Hydrogen](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) · [Neon](https://deepmind.google/models/model-cards/gemini-4-neon/)
+
+窗口也要看怎么用。Hydrogen 和 Neon 的卡片把默认同步输出上限写为 64K，后台长生成另列最高 1M，输入和输出仍共享窗口。把一整本书塞进请求时，已经占用的位置会挤掉能留给答复的位置。要估算可交付的最长答复，先核输入占用，再核所用调用方式的输出限制。
+
+换一个任务。老师边翻幻灯片边纠正一个数字，助手需要当场用语音回应。Gemini 4 Live 可以接收音频、图像、视频和文字，Live Translate 的输入栏只列音频。两者均列 128K 上下文和音频、文字输出，输出上限列为 64K。这组模型主要基于 3 Pro，并引入 4 Hydrogen 的扩展能力。若要交付带声音的演示视频，Omni 1.2 Flash 的输出才与这个要求直接对应。若要编辑一张配图，Nano Banana 3 的卡片列出图像和文字输出，它由 3.6 Flash 适配，并借用其他模型的部分能力。给模型选任务时，先把学生最后应该看到或听到的东西写出来。[Gemini 4 Audio](https://deepmind.google/models/model-cards/gemini-4-audio/) · [Omni 1.2 Flash](https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/) · [Nano Banana 3](https://deepmind.google/models/model-cards/nano-banana-3/)
+
+### 沿两条引用找全下一层 {#graphwalks-f1}
+
+把讲义当作一张有向图。A 引用 B、C，B 引用 D，C 引用 D、E，E 又引用 A。从 A 出发，按最少经过的引用次数分层。第一层是 B、C，第二层是 D、E。两条路都到 D，答案里只写一次。
+
+<details><summary>只找到了 D，这一题得多少分？</summary>
+
+如果要求集合完全相等，得 0 分。如果按节点算 F1，报出的一个节点是对的，精确率为 1。应找的两个节点只找到一个，召回率为 1/2。两者的调和平均数是 2/3。若又报上 B，正确节点仍只有 D，精确率降为 1/2，召回率仍为 1/2，F1 就是 1/2。同一个模型回答可以得到部分分，即使它漏了一个必需节点。
+
+</details>
+
+这个小图可以帮助读一项长上下文成绩。Google 的 Carbon 方法说明取 GraphWalks 中长度为 256K 至 1M token 的 200 道题，报广度优先搜索的 F1。10 月结果表中，Carbon 为 96.2%，Argon 为 84.2%。11 月的 Neon 表在同名一行列出 95.2%。把 96.2% 乘以 200 不能还原“完整答对几题”，因为表里记录的是集合部分分。比较模型时，还要保留测试时间、任务子集和计分规则。[Carbon 方法与结果](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_model_evaluation.pdf) · [Neon 方法与结果](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_model_evaluation.pdf) · [Lab42 的部分分练习](/zh-cn/labs/gemini)
+
+### 讲义能离线打开，摘要也能算吗 {#nano-readiness}
+
+假设断开来源服务器后，讲义仍能打开，词汇表也能查，但点击“生成摘要”没有返回文字。前两项说明缓存保留了相应资料。由浏览器提供的 Gemini Nano 还要在当前环境中可用。Chrome 的页面可以先查询 `Summarizer.availability()`。返回 `downloadable` 时，用户操作可以触发首次下载。`downloading` 表示还在准备。`available` 表示可创建相应会话。`unavailable` 则要为当前条件提供其他阅读途径。后台工作线程和显示页面能访问的接口也可能不同。[Chrome 摘要接口](https://developer.chrome.com/docs/ai/summarizer-api) · [四种就绪状态](https://developer.chrome.com/docs/ai/get-started)
+
+要比较摘要质量，先保留实际送入模型的同一段讲义，等收到生成结果，再逐句判断它是否保留了老师更正的数字。只显示了本地规则摘取的首段，就只给规则摘取记一次结果。实验表中可以分别记录“读到了材料”“生成了摘要”“摘要中的数字正确”，这样就能定位失败发生在哪一步。
 
 ## 读者可以在什么条件下实践
 
