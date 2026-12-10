@@ -1,0 +1,131 @@
+{
+  "torch": "2.7.1+cpu",
+  "backend": "gloo",
+  "world_size": 2,
+  "device": "cpu",
+  "ranks_agree": true,
+  "cases": {
+    "one_each": {
+      "partition": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "local_means_ddp": [
+        0.0,
+        0.0
+      ],
+      "weighted_ddp": [
+        0.0,
+        0.0
+      ],
+      "full_batch": [
+        0.0,
+        0.0
+      ],
+      "squared_global_gradient": [
+        0.0,
+        0.0
+      ],
+      "mean_per_example_squared_gradient": [
+        0.25,
+        0.25
+      ]
+    },
+    "one_and_three": {
+      "partition": [
+        [
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "local_means_ddp": [
+        0.0,
+        0.0
+      ],
+      "weighted_ddp": [
+        0.25,
+        -0.25
+      ],
+      "full_batch": [
+        0.25,
+        -0.25
+      ],
+      "squared_global_gradient": [
+        0.0625,
+        0.0625
+      ],
+      "mean_per_example_squared_gradient": [
+        0.25,
+        0.25
+      ]
+    },
+    "two_each": {
+      "partition": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "local_means_ddp": [
+        0.25,
+        -0.25
+      ],
+      "weighted_ddp": [
+        0.25,
+        -0.25
+      ],
+      "full_batch": [
+        0.25,
+        -0.25
+      ],
+      "squared_global_gradient": [
+        0.0625,
+        0.0625
+      ],
+      "mean_per_example_squared_gradient": [
+        0.25,
+        0.25
+      ]
+    },
+    "one_empty": {
+      "partition": [
+        [],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "local_means_ddp": null,
+      "weighted_ddp": [
+        0.16666666666666666,
+        -0.16666666666666666
+      ],
+      "full_batch": [
+        0.16666666666666666,
+        -0.16666666666666666
+      ],
+      "squared_global_gradient": [
+        0.027777777777777776,
+        0.027777777777777776
+      ],
+      "mean_per_example_squared_gradient": [
+        0.25,
+        0.25
+      ]
+    }
+  },
+  "scope": "Local gradients and reductions only. No GPU, bandwidth, speedup or task accuracy measurement."
+}

@@ -6,4 +6,10 @@
 
 **算子图里什么才算证据。** 融合图把中间结果从全局内存写出、再被下游读取的两次访问标出，同时要求检查寄存器、共享内存和占用率。调优图又把编译、缓存、kernel 时间与 workload 分开。因此讲义中的“减少写回”可作为待测假设；以上 CPU 导数实验只核数学正确性。算子图中的 benchmark 流程没有提供 GPU 加速倍数，本站也未从图中估算。[算子优化图册原页](https://github.com/datawhalechina/llm-algo-leetcode/blob/518cc451c51a1e86d6e17f304147135d2a8cb379/topic_discussion/operator_optimization/07_visual_assets.md)
 
+**同步图少写了哪个分母。** 为两个候选词从相同的分数开始，固定四个目标为甲、乙、乙、乙。一个进程拿一枚甲，另一个拿三枚乙。各自平均损失并用 DDP 同步，两个参数的梯度都变成 0。改用各进程的损失之和，乘进程数再除以全局目标数 4，两个进程却都得到 (+0.25, −0.25)，与四枚目标合批的梯度相同。保持四枚目标，把分法换为每进程两枚，两种算法这次才重合。四枚目标的逐样本梯度平方均值仍为 (0.25, 0.25)，与先求全局梯度再平方得到的 (0.0625, 0.0625) 可以区分。[两进程执行程序](algo-parallel-gradients-20261211.py) · [四种划分的逐项报告](algo-parallel-gradients-20261211.json)
+
+另试一个进程没有有效目标、另一个有三枚的情形。空进程对空张量取损失之和，照常参加反传和集合通信；此例的本地均值无定义，程序只运行全局分母路径，梯度为 (+1/6, −1/6)。以上数值来自同机两个独立 CPU 进程。Windows 上的 PyTorch 2.8.0+cpu 在建立 Gloo 设备时报 `makeDeviceForHostname(): unsupported gloo device`，2.9.1+cpu 的本地设备检查也返回同一错误。另建 2.7.1+cpu 环境才完成四个实际通信案例。Lab72 的固定 2.8 Linux 结果、原先 Windows 的失败记录与本次两参数实验分别保留。没有测 GPU 或互连带宽。[对应上游问题记录](https://github.com/pytorch/pytorch/issues/150381) · [Lab72 原有范围](../../labs/72-data-parallel-training/README.md)
+
 本批新增 23 个配图阅读记录，未新增教程全文路径。逐图记录包含具体观察、源地址、blob、字节数、渲染尺寸和散列；教程图与浏览器截图均留在忽略目录。程序可从固定 manifest 重新取回原 SVG，也可校验已下载的同一批输入。[取件和离线渲染程序](algo-figure-sources-20261211.py)
+
+同一可用环境另跑了 Lab72 的 54 参数模型，用其原始数学输入、全批与双进程计算函数逐参数比较已有 Linux 记录。[两种有效目标分配及一次真实 SGD 更新](../first-edition-review/lab72-cross-runtime.md)
