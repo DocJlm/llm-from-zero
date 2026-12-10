@@ -16,16 +16,27 @@ SPECS = {
     'serialization': (12, 3, LANGS[4:]),
     'web-frameworks': (40, 1, LANGS),
     'caching': (43, 1, LANGS),
+    # Pending keys for the data and system design appendices at c104e00ae.
+    '5-data/data-governance': (9, 2, LANGS[1:]),
+    '5-data/data-tracking': (21, 3, LANGS+['zh-tw']),
+    '5-data/data-visualization': (18, 5, LANGS+['zh-tw']),
+    '5-data/database-fundamentals': (44, 1, LANGS+['zh-tw']),
+    '6-architecture-and-system-design/distributed-systems': (13, 3, LANGS+['zh-tw']),
+    '6-architecture-and-system-design/high-availability': (13, 4, LANGS[1:]),
+    '6-architecture-and-system-design/monolith-to-microservices': (13, 5, LANGS[1:]),
+    '6-architecture-and-system-design/system-design-methodology': (13, 6, LANGS[1:]),
 }
 
 
 def ledger(topic):
+    if '/' in topic:
+        return HERE/f"easy-vibe-{topic.split('/')[-1]}-20261210.jsonl"
     return HERE/f'easy-vibe-server-{topic}-20261210.jsonl'
 
 
 def canonical(topic):
     batch, line, _ = SPECS[topic]
-    path = HERE/f'easy-vibe-root-{batch}.jsonl'
+    path = HERE/f'easy-vibe-root-{batch:02d}.jsonl'
     note = json.loads(path.read_text('utf-8-sig').splitlines()[line-1])
     record = source(topic,'zh-cn')[0]
     assert all(note[k]==MANIFEST[k] for k in ('repository','commit'))
@@ -94,6 +105,9 @@ def inspected(topic,lang,scope,observation):
         seen = {mapping[i] for i in scope['cn_sample']}
         if scope['headings']: seen.update(info['headings'])
         if scope['numeric_changes']: seen.update(info['numeric_changes'])
+        if scope.get('fence_bodies'):
+            for _,_,_,body in source(topic,lang)[2]:
+                seen.update(n for n,t in body)
         if scope['fence_changes']:
             for fence in info['fences']: seen.update(fence['changes_or_reflow'])
         seen.update(scope['additional'])

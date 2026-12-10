@@ -20,7 +20,8 @@ INDEX = {r['path']:r for r in MANIFEST['files']}
 
 
 def source(topic, lang):
-    path = f'docs/{lang}/appendix/4-server-and-backend/{topic}.md'
+    chapter = topic if '/' in topic else '4-server-and-backend/'+topic
+    path = f'docs/{lang}/appendix/{chapter}.md'
     rec = INDEX[path]
     raw = (ROOT/'.references/datawhalechina/easy-vibe'/path).read_bytes()
     assert len(raw)==rec['bytes'] and sha256(raw).hexdigest()==rec['sha256']
@@ -39,7 +40,7 @@ def source(topic, lang):
         else:
             current.append((n,s))
     assert current is None
-    widgets = {i:s for i,s in outside if re.fullmatch(r'<[A-Z]\w+\s*/>',s)}
+    widgets = {i:s for i,s in outside if re.fullmatch(r'<[A-Z]\w+(?:\s+[^<>]*)?/>',s)}
     urls = [u for i,s in outside for u in re.findall(r'\]\((.*?)\)',s)]
     external = [u for u in urls if u.startswith('http')]
     local = ['docs'+u+'.md' if u.startswith('/') else path.rsplit('/',1)[0]+'/'+u.removeprefix('./')
