@@ -19,6 +19,7 @@ prerequisites:
     link: /zh-cn/course/04-neural-networks/loss-input-contracts
 related:
   - paper-claude-constitutional
+  - model-claude-vision
   - lab-constitutional-feedback
   - course-data-splits-generalization
 sources:
@@ -191,6 +192,8 @@ SL 训练使用一轮数据、1,024 条序列的 batch，学习率为预训练�
 **解答：**批评先帮助生成更好的修订回答。SL 可以学习“原提示→修订回答”，把改进后的行为吸收到参数中。批评记录可保留用于审查数据，而不是必须成为每次推理输出。若另行训练输出批评链，需要明确不同的数据格式和目标。
 
 </details>
+
+2024 年的新材料开始提供另一类证据。[Claude 3 到 3.5 Sonnet 的视觉成绩表](./claude-vision)可以逐行核对图表读数、提示示例数和文档问答指标。
 
 ### 2. 人工无害性比较被 AI 替代后，人还在哪些地方参与？
 

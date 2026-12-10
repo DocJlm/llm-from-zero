@@ -9,3 +9,5 @@
 第二张是按地区堆叠的门店数。题目要求查 2020 年西欧，底部蓝段标 47。同一年的北美深蓝段也标 47。只看回答的数字，错读图例的人也可能拿到这一题的分数。适合用来设计区分“答案对了”和“指到正确区域”的原创读图练习。[门店图](https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/png/multi_col_803.png) · [对应 CSV](https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/tables/multi_col_803.csv)
 
 ChartQA 仓库提供 GPL v3 文件，食品图另署 Our World in Data 与 CC BY，门店图另署 Statista。原图、测试集与发布网页保存在忽略目录。教材仓库记录了链接、校验值、独立计数和教学观察。这次核查两张发布表和两个数据集实例，没有逐题通读全部题面、调用视觉模型或推定训练架构。[仓库许可文件](https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/LICENSE) · [复算程序](claude-chartqa-20261210.py)
+
+另从 ACL Anthology 获取 17 页论文出版 PDF。本次读第 1、4、7 个物理页的指定段落，并渲染查看图 1、表 2–4 和第 5.1 节。图 1 中用两条线的差异选出 2015，用橙线的最大纵坐标得 87。表 2 测试行的两个图数与题数分别对回固定清单；表 4 将 300 道抽样人工问题按题型分类。机器出题先从图表摘要提候选答案，再据摘要和候选生成问题，测试材料另有人工作清理。第 7 页说明数值 5% 容差及非数值精确匹配。本批只将这些位置计为实际选读。[指定页与算术检查](chartqa-paper-20261210.json) · [带读页](../../docs/zh-cn/papers/chartqa.md) · [书内归还册数实验](../../docs/zh-cn/labs/shelf-chart.md)

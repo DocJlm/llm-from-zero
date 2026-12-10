@@ -14,6 +14,7 @@ prerequisites:
     link: /zh-cn/course/16-multimodal/image-resolution-and-documents
 related:
   - paper-mistral-ocr
+  - lab-shelf-chart
   - paper-pixtral
   - model-glmv
   - paper-glmv
@@ -780,3 +781,5 @@ $$
 再看[Pixtral 12B 的图 11 和多轮评测](/zh-cn/papers/pixtral)，用四舍五入、读反图例和参考历史三种情况定位回答差异。
 
 人工盲评可以比较哪份输出更便于读者使用；要追踪抄错的格子，还需保留原图和位置。[带读 Mistral OCR 的评测图](/zh-cn/papers/mistral-ocr)
+
+[归还册数实验](../../labs/shelf-chart#change-one-bar)把数值与取证点分开记录。两班同为 20 册时先看错行，再只给早班多加四册，可以检查原先那次命中依赖哪一根条。

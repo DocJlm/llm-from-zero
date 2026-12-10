@@ -1264,6 +1264,7 @@
     ],
     "related": [
       "paper-claude-constitutional",
+      "model-claude-vision",
       "lab-constitutional-feedback",
       "course-data-splits-generalization"
     ],
@@ -18268,6 +18269,122 @@
     "link": "/zh-cn/papers/deepseek-r1"
   },
   {
+    "id": "model-claude-vision",
+    "title": "Claude 3 到 3.5 Sonnet，两张视觉成绩表怎样读",
+    "description": "从图表问答和文档问答的两种分数，区分模型版本、图像输入、提示条件和读数证据，再用换行配色的归还册数图检查同值错行。",
+    "kind": "model",
+    "part": "多模态理解与评测",
+    "order": 373,
+    "family": "Claude",
+    "versions": [
+      "Claude 3 Opus、Sonnet、Haiku，2024 年 3 月家族发布",
+      "Claude 3.5 Sonnet，2024 年 6 月首版"
+    ],
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-image-resolution-and-documents",
+        "title": "图片中的小字和表格",
+        "link": "/zh-cn/course/16-multimodal/image-resolution-and-documents"
+      }
+    ],
+    "related": [
+      "model-claude-constitutional",
+      "paper-chartqa",
+      "lab-shelf-chart",
+      "course-visual-evidence-evaluation"
+    ],
+    "sources": [
+      {
+        "title": "Introducing the next generation of Claude",
+        "url": "https://www.anthropic.com/news/claude-3-family",
+        "version": "2024-03-04，三种型号、视觉段落与五行成绩表"
+      },
+      {
+        "title": "Introducing Claude 3.5 Sonnet",
+        "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
+        "version": "2024-06-20，首版 Sonnet 的视觉段落与比较表"
+      },
+      {
+        "title": "ChartQA",
+        "url": "https://aclanthology.org/2022.findings-acl.177/",
+        "version": "Findings of ACL 2022，第 5.1 节的数值与非数值判分"
+      }
+    ],
+    "slug": "models/claude-vision",
+    "link": "/zh-cn/models/claude-vision"
+  },
+  {
+    "id": "paper-chartqa",
+    "title": "带读 ChartQA，答对 47 能说明读对了哪一格吗",
+    "description": "对照图 1、表 2 和评测段落，从折线差值、堆叠条形的同值格与 2500 条测试问题，追查图像、数据表和判分单位。",
+    "kind": "paper",
+    "part": "图表问答与视觉证据",
+    "order": 374,
+    "originalTitle": "ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning",
+    "originalUrl": "https://aclanthology.org/2022.findings-acl.177/",
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-visual-evidence-evaluation",
+        "title": "回答依据落在哪里",
+        "link": "/zh-cn/course/16-multimodal/visual-evidence-evaluation"
+      }
+    ],
+    "related": [
+      "model-claude-vision",
+      "lab-shelf-chart",
+      "course-data-splits-generalization"
+    ],
+    "sources": [
+      {
+        "title": "ChartQA 原论文",
+        "url": "https://aclanthology.org/2022.findings-acl.177/",
+        "version": "Findings of ACL 2022，图 1、表 2–4、第 5.1 节"
+      },
+      {
+        "title": "ChartQA 作者仓库",
+        "url": "https://github.com/vis-nlp/ChartQA/tree/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test",
+        "version": "044eabfc，两份测试 JSON、两幅原图及对应 CSV"
+      }
+    ],
+    "slug": "papers/chartqa",
+    "link": "/zh-cn/papers/chartqa"
+  },
+  {
+    "id": "lab-shelf-chart",
+    "title": "图表读数实验，答对数字还要指对条形",
+    "description": "从原创归还册数图的 RGB 像素中读取长度和取数点，比较读对晚班、只看上方和读错图例三种规则。",
+    "kind": "lab",
+    "part": "多模态证据与图表评测",
+    "order": 375,
+    "code": "labs/192-chart-evidence",
+    "hardware": "CPU 读图使用 Python 与 Pillow。将同一协议用于视觉模型时，单卡及多卡另有测量设计。",
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-visual-evidence-evaluation",
+        "title": "对照应变化与应保持的图像证据",
+        "link": "/zh-cn/course/16-multimodal/visual-evidence-evaluation"
+      }
+    ],
+    "related": [
+      "paper-chartqa",
+      "model-claude-vision",
+      "course-image-resolution-and-documents"
+    ],
+    "sources": [
+      {
+        "title": "ChartQA",
+        "url": "https://aclanthology.org/2022.findings-acl.177/",
+        "version": "第 5.1 节的数值容差；以下图像、任务和取证位置均为本书原创"
+      }
+    ],
+    "slug": "labs/shelf-chart",
+    "link": "/zh-cn/labs/shelf-chart",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/192-chart-evidence"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",
@@ -25825,6 +25942,7 @@
     ],
     "related": [
       "paper-mistral-ocr",
+      "lab-shelf-chart",
       "paper-pixtral",
       "model-glmv",
       "paper-glmv",
