@@ -728,3 +728,9 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 [Kimi 家族专题](../../docs/zh-cn/models/kimi-k3.md#sparse-positions)用八段教材解释稀疏注意力的直接选位，并用两题解释 原分均值和 95% 门槛下的任务过线率为何不同。原始模型卡、许可及配置的固定来源见[阅读与离线复算记录](../reading/kimi-k31-pro-20261210.md)。[普通构建检查](kimi-sparse-render.json)对应 `5c8822188`，对照了 9,156 个搜索目标、461 条查询，另在三个视口操作键盘展开、资料列表和刷新锚点。构建有大分块提示。本次只验证配置、教学算术和网页，没有生成模型成绩。
 
 之前的[第 1006 节分包预演](feedback-agreement-rehearsal.md)核对 459 条查询的命中集合与前 16 项排序，另逐一确认现用 ZIP 在站点与预留附件中的位置。它对应较早的教材输入。公开候选应使用最终输入重新核验。
+
+## Gemini 4 的模型关系与长上下文计分
+
+[专题正文](../../docs/zh-cn/models/gemini.md#graphwalks-f1)用一张有重复到达路径的小图讲解最短距离、集合全对和节点 F1。两份发布方方法 PDF 的选读范围、表头与成绩月份见[资料笔记](../reading/gemini-december-20261210.md)。[普通站点核查](gemini-four-render.json)核对 9,159 个搜索目标、463 条查询和 509 个目录页。三个模拟视口均从首页搜索进入练习，用键盘展开与收起，再搜索端侧摘要小节并核对来源、刷新锚点。两组搜索的目标均排第一。[索引对照](gemini-four-index.json)
+
+构建输入 `3dd890363`，618 项测试通过，仍有大分块提示。离线课程资料能否读回、模型能否创建、是否得到正确摘要三个观察项在[浏览器实测](../reading/easy-vibe-browser-editions-20261210.md)中分别说明。现有 Pages 分包预演早于本次 Gemini 与上次 Kimi 家族改动。

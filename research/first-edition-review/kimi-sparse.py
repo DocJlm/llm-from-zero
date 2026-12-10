@@ -14,11 +14,11 @@ anchors = import_module('reading-position-render')
 review = anchors.review
 
 
-def exercise(cli):
+def exercise(cli, script=SCRIPT):
     command = ['node', cli, '-s=kimi-' + secrets.token_hex(4)]
     try:
         subprocess.run(command + ['open', 'about:blank'], capture_output=True, check=True, timeout=90)
-        result = subprocess.run(command + ['--raw', 'run-code', '--filename', str(SCRIPT)],
+        result = subprocess.run(command + ['--raw', 'run-code', '--filename', str(script)],
                                 capture_output=True, timeout=240)
         if result.returncode or not result.stdout.lstrip().startswith(b'{'):
             raise RuntimeError((result.stdout + result.stderr).decode('utf8', 'replace')[:3500])

@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 继续运行。[Gemini 家族专题](research/first-edition-review/../../docs/zh-cn/models/gemini.md#gemini-four-tasks)补入 Argon 到 Carbon 再到 Hydrogen、Neon 的关系，以及 Live、Live Translate、视频、图像与端侧摘要的输入输出区别。[七张卡片的选读与两份方法 PDF](research/first-edition-review/../reading/gemini-december-20261210.md)定位到 GraphWalks 的 200 题和 BFS F1。五节点练习已复算部分分。[普通构建核对](research/first-edition-review/gemini-four-render.json)输入 `3dd890363`，618 项测试、463 条查询、三种模拟视口和 148 个现用下载包已核查。最新内容仍待并入最终分包及公网验收，已有分包对应[第 1006 节版本](research/first-edition-review/feedback-agreement-rehearsal.md)。
+>
+> 本批完整读完 [PWA 与浏览器扩展英文异版](research/first-edition-review/../reading/easy-vibe-browser-editions-20261210.md)及[桌面语音转写英文异版](research/first-edition-review/../reading/easy-vibe-electron-audio-20261210.md)，另核 24 个译本选段。实测停服后分别读取缓存与页码、扩展消息对象回复、单声道 WebM 原字节与实际 WAV 解码。均未运行生成模型。固定文本清单余 353 条，分属 40 个原文路径，其中第三阶段 70 条。后续可从跨平台选型与 Android 应用开始，另继续相关作业、家族资料、技术审校和正式发布验收。[阅读断点](research/first-edition-review/../reading-audit-20261108/README.md)
+>
+> 原仓库持续私有备份。Lab114 仍沿用[完整试听与原声分发清单](research/first-edition-review/huihui-distribution.md)，本批自制的方波没有使用这两段录音。
+
 > 2026-12-10，Goal 继续运行。Kimi 家族专题补入[八段教材的稀疏选择练习](research/first-edition-review/../../docs/zh-cn/models/kimi-k3.md#sparse-positions)。[两份固定配置与离线复算](research/first-edition-review/../reading/kimi-k31-pro-20261210.md)逐项对上 24 个层号。正文解释上下文上限、索引预算与专家数怎样分别影响一次计算。普通构建输入为 `5c8822188`，618 项测试、461 条搜索查询和三个模拟视口的答题交互已核对。[成品检查](research/first-edition-review/kimi-sparse-render.json)。分包已完成的是此前[第 1006 节的反馈练习](research/first-edition-review/feedback-agreement-rehearsal.md)，覆盖 459 条查询及 148 个读者 ZIP。Kimi 新内容仍需随最终候选分包和上线验收。
 >
 > [第三阶段 SDK、GitHub 交付与核心技能的阅读断点](research/first-edition-review/../reading-audit-20261108/README.md)新增 70 条译本或缩编映射。固定文本清单余 380 条，来自 43 个原文路径，其中第三阶段跨平台与个人网站 97 条。可从跨平台的 PWA 本地应用与浏览器扩展继续对照；Notebook、练习、家族资料、跨编审校与完整发行检查仍随主线推进。
