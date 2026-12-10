@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+> 2026-12-10，Goal 继续运行。Kimi 家族专题补入[八段教材的稀疏选择练习](first-edition-review/../../docs/zh-cn/models/kimi-k3.md#sparse-positions)。[两份固定配置与离线复算](first-edition-review/../reading/kimi-k31-pro-20261210.md)逐项对上 24 个层号。正文解释上下文上限、索引预算与专家数怎样分别影响一次计算。普通构建输入为 `5c8822188`，618 项测试、461 条搜索查询和三个模拟视口的答题交互已核对。[成品检查](first-edition-review/kimi-sparse-render.json)。分包已完成的是此前[第 1006 节的反馈练习](first-edition-review/feedback-agreement-rehearsal.md)，覆盖 459 条查询及 148 个读者 ZIP。Kimi 新内容仍需随最终候选分包和上线验收。
+>
+> [第三阶段 SDK、GitHub 交付与核心技能的阅读断点](first-edition-review/../reading-audit-20261108/README.md)新增 70 条译本或缩编映射。固定文本清单余 380 条，来自 43 个原文路径，其中第三阶段跨平台与个人网站 97 条。可从跨平台的 PWA 本地应用与浏览器扩展继续对照；Notebook、练习、家族资料、跨编审校与完整发行检查仍随主线推进。
+>
+> [Lab114 语音分发记录](first-edition-review/huihui-distribution.md)已核对 Windows 桌面语音的注册项及另一套同名电话语音的配套许可。用户对两段完整原声的听核已有记录，公开分发依据仍待确认。原仓库持续私有备份。
+
 > 2026-12-10，Goal 继续运行。第 1006 节新增[点赞与迎合的对照题](first-edition-review/feedback-agreement.md)。用同一份 12 题成绩单、两种学生猜测区分事实判断和赞同倾向，结合[OpenAI 两篇复盘](first-edition-review/../reading/openai-gpt4o-feedback-20261210.md)讲清奖励、评测、系统提示调整和回滚。[普通站点核验](first-edition-review/feedback-agreement-render.json)输入 `6430d15c6`，618 项测试通过，459 条搜索查询、509 个目录页、148 个下载包。三种模拟视口已实测键盘展开解答、资料入口和刷新锚点。预览已关闭。现有分包预演对应此前的 `0e106cb4c`，更新后的发布候选仍需分包与线上验收。
 >
 > [MCP 和长时间任务](first-edition-review/../reading/easy-vibe-stage3-controls-20261210.md)、[规格开发英文异版](first-edition-review/../reading/easy-vibe-spec-variants-20261210.md)以及[四项作业](first-edition-review/../reading/easy-vibe-stage2-assignments-20261210.md)共处理 57 条路径，实际通读规格开发英文 613 行及法语智能体作业 180 行，其他 55 条按所读段落映射。[固定清单](first-edition-review/../reading-audit-20261108/text-queue.json)余 450 条。后续对照第三阶段 Claude Agent SDK 的八份译本，以及 GitHub 迭代开发简中 781 行与英文 550 行的交付练习。沿用固定原文台账，遇到实质改编另行阅读。

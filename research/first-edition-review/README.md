@@ -722,3 +722,9 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 第 1006 节的用户反馈与事实判断
 
 [点赞与迎合的成对判断题](feedback-agreement.md)将 2025 年 4 月 GPT-4o 的发布复盘带入偏好模型课。普通站点已检查[全站成品、题面算术与三种视口](feedback-agreement-render.json)。两篇一手文章的实际阅读范围见[来源台账](../reading/openai-gpt4o-feedback-20261210.md)。数据准备的配套检查另见[机器翻译作业的课程原件与四次分词拟合](../reading/leedl-hw5-tokenizer-20261210.md)。固定文本清单余 450 条待核。
+
+## Kimi K3.1 Pro 与 1006 读者练习
+
+[Kimi 家族专题](../../docs/zh-cn/models/kimi-k3.md#sparse-positions)用八段教材解释稀疏注意力的直接选位，并用两题解释 原分均值和 95% 门槛下的任务过线率为何不同。原始模型卡、许可及配置的固定来源见[阅读与离线复算记录](../reading/kimi-k31-pro-20261210.md)。[普通构建检查](kimi-sparse-render.json)对应 `5c8822188`，对照了 9,156 个搜索目标、461 条查询，另在三个视口操作键盘展开、资料列表和刷新锚点。构建有大分块提示。本次只验证配置、教学算术和网页，没有生成模型成绩。
+
+之前的[第 1006 节分包预演](feedback-agreement-rehearsal.md)核对 459 条查询的命中集合与前 16 项排序，另逐一确认现用 ZIP 在站点与预留附件中的位置。它对应较早的教材输入。公开候选应使用最终输入重新核验。
