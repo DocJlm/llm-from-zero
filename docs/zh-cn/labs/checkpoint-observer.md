@@ -19,8 +19,11 @@ related:
   - resource-memory-ledger
 hardware: CPU；示范环境 Python 3.12、PyTorch 2.8.0 CPU、Transformers 4.57.6
 code: labs/03-checkpoint-observer/observe.py
-sourceChecked: 2026-09-19
+sourceChecked: 2026-12-11
 sources:
+  - title: PolyPythias 发布的终点评测文件
+    url: https://huggingface.co/datasets/EleutherAI/polypythias-evals/tree/0ed1e408923479f8bb89333a21f8638a3077a7ea
+    version: 410M 十个种子目录的 44 个终点 JSON，按模型名和步数复核 LAMBADA 报告。
   - title: Pythia-70M · 模型卡所在提交
     url: https://huggingface.co/EleutherAI/pythia-70m/tree/a39f36b100fe8a5377810d56c3f4789b9c53ac42
     version: a39f36b1，核对 76 个共有张量和额外 18 个缓冲张量。
@@ -267,6 +270,28 @@ python labs/03-checkpoint-observer/observe.py --steps 0 143000 --new-tokens 8 --
 | 生成重复、跑题 | 先确认加载完整，再检查模型用途与解码；基础 70M 模型本来就不等于聊天助手 |
 
 FP32 下，70,426,624 个参数本体约 282 MB。完整进程还需要运行库、临时张量、输出 logits 和生成缓存；三个检查点的下载及 Python 依赖也要占磁盘。不要把这 282 MB 误当成整个实验的峰值内存或所需磁盘空间。
+
+## 把十条训练轨迹放回同一道题单 {#seed-median}
+
+前三个检查点属于一条 70M 轨迹。现在固定终点和题单，换成十条 410M 轨迹。下面用标准库把作者报告的正确率折回题数后的结果排个序。先猜一猜，十个数排完，中间会是哪两个？
+
+~~~python
+from statistics import median
+
+correct = [2648, 2610, 2638, 2245, 1344, 2579, 2663, 2621, 2590, 2444]
+questions = 5153
+ordered = sorted(correct)
+print(ordered[4:6])
+print(f"{median(correct) / questions:.2%}")
+~~~
+
+第五和第六个数是 2,590 和 2,610，中位数是 2,600，输出为 50.46%。数值恰好落在两份答卷之间。若改成只公布最高的 2,663 题，相当于在看过结果后挑出最好的一次。
+
+<details><summary>两条轨迹都答对 2,610 题，它们一定答对了同样的题吗？</summary>
+
+即使题单完全相同，也要看逐题答案。两组各有 2,610 道答对，交集最多为 2,610 道，最少为 $2610+2610-5153=67$ 道。总题数和两份正确率只能限定这个范围。本节的十个计数取自已发布的汇总报告。[报告归属与选择步骤](../papers/pythia#ten-seed-reports)
+
+</details>
 
 ## 改实验时保留哪些记录
 

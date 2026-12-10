@@ -10,7 +10,7 @@ versions:
   - Pythia v1，70M—12B，标准与去重数据
   - 14M / 31M 扩展
   - PolyPythias，14M—410M 多种子训练
-sourceChecked: 2026-09-19
+sourceChecked: 2026-12-11
 prerequisites:
   - id: lab-count-model-parameters
     title: 不下载模型，也能把参数数清楚
@@ -22,6 +22,9 @@ related:
   - lab-checkpoint-observer
   - resource-memory-ledger
 sources:
+  - title: PolyPythias 发布的终点评测文件
+    url: https://huggingface.co/datasets/EleutherAI/polypythias-evals/tree/0ed1e408923479f8bb89333a21f8638a3077a7ea
+    version: 410M 十个种子目录的 44 个终点 JSON，按模型名和步数复核 LAMBADA 报告。
   - title: Pythia-70M · 模型卡所在提交
     url: https://huggingface.co/EleutherAI/pythia-70m/tree/a39f36b100fe8a5377810d56c3f4789b9c53ac42
     version: a39f36b1，核对 76 个共有张量和额外 18 个缓冲张量。
@@ -195,6 +198,8 @@ $$
 
 本书[检查点观察实验](../labs/checkpoint-observer)使用标准 Pythia-70M 的三个固定提交，并让三个模型用同一个分词器、同一批短句和同一评分代码。它不需要自己完成 300B token 的预训练，就能观察训练留下的结果。
 
+这里数的是约定的保存步数。同一套日程在原系列的 16 个仓库、后来增加的 14M 和 31M、45 个新种子以及 6 个单因素对照仓库中都能逐项找到。每个仓库还有一条名为 `main` 的分支。160M 的第 6 个新种子另有 `step115400`。多出一个可下载的中间状态，训练终点仍标作 `step143000`。[额外保存步的固定提交](https://huggingface.co/EleutherAI/pythia-160m-seed6/tree/75a0f73ab56598afc9c13246702f1ab462efcfab)
+
 ### 同一步，为什么下载到了两个不同的文件？ {#same-step}
 
 模型卡把 `main` 和 `step143000` 对应到同一个训练终点。2026 年 12 月 9 日核对标准版 70M 仓库时，154 个训练步分支之外还有一个 `main`。它当时指向 [a39f36b1](https://huggingface.co/EleutherAI/pythia-70m/tree/a39f36b100fe8a5377810d56c3f4789b9c53ac42)，而 `step143000` 指向 [de3e4e2d](https://huggingface.co/EleutherAI/pythia-70m/tree/de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852)。因此不能把第 155 个分支当作又训练了一次。
@@ -224,6 +229,20 @@ PolyPythias 对 14M、31M、70M、160M、410M 分别补了 9 个种子，加上�
 作者发现总体轨迹较稳定，同时识别了 410M 的两个异常种子。要注意，这个结论来自最高 410M 的这套配方，不能直接推广为“所有现代万亿参数模型都不受随机种子影响”。
 
 还有一个容易漏看的限制：用训练阶段统计拟合最终表现时，论文这组实验要看到至少 120k 步才有较好结果，而完整训练共 143k 步。这还没有证明对未见种子也能可靠预测，更不是一个刚开训就能可靠决定停不停的工具。具体证据读法见[论文带读](../papers/pythia)。
+
+### 两次实验真的从同一处出发吗？ {#seed-starting-weights}
+
+假设两份作业要从同一张草稿开始，一份先读甲组例子，一份先读乙组例子。比较最终答卷之前，可以先对照草稿上的几个数。论文附录为 160M 列出了只换数据种子和只换初始化种子的实验，各有三条。公开文件让我们能检查其中一部分条件。
+
+我们在初始化、第 1 步和第 1,000 步，各取三处实际保存的数值：输入词嵌入的前 16 行、第一层生成 Q/K/V 的矩阵首行、输出词表矩阵首行。每行都有 768 个半精度数。下表的“相同”指这三处的字节分别与**同一步的基准模型**相同。
+
+| 160M 发布组 | 初始化 | 第 1 步 | 第 1,000 步 |
+|---|---|---|---|
+| 只换数据种子，三条 | 三处均相同 | 三处均相同 | 三处均不同 |
+| 只换初始化种子，三条 | 三处均不同 | 三处均相同 | 三处均不同 |
+| 两种条件一起换，取种子 1、2、3 | 三处均不同 | 三处均不同 | 三处均不同 |
+
+第二行尤其值得追问。第 1 步的三处相同，再看整个文件。它为每个张量存储区记录长度和一个称作 CRC32 的短校验值，便于发现字节变化。184 个存储区里，三份文件分别有 31、28、28 处的长度或校验值与基准不同。抽到几个同值，无法据此还原整个模型和它的训练过程。若要解释这一现象，还需要保存或转换时的记录。[只换初始化种子 1 的起点](https://huggingface.co/EleutherAI/pythia-160m-weight-seed1/tree/c974e61353ea6b5a94877c8864aa30c4b891ec5f) · [它的第 1 步](https://huggingface.co/EleutherAI/pythia-160m-weight-seed1/tree/beb58a5bb73adce5ae184948383057de3b7f1946) · [用评测报告辨认另一种混淆](../papers/pythia#ten-seed-reports)
 
 ## 小模型容易装下，为什么从头训练仍然贵
 

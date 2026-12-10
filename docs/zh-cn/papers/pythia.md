@@ -7,7 +7,7 @@ part: 训练过程与实验方法
 order: 101
 originalTitle: "Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling"
 originalUrl: https://arxiv.org/abs/2304.01373v2
-sourceChecked: 2026-09-19
+sourceChecked: 2026-12-11
 prerequisites:
   - id: model-pythia
     title: Pythia：把模型的成长过程打开来看
@@ -17,6 +17,9 @@ related:
   - lab-checkpoint-observer
   - lab-count-model-parameters
 sources:
+  - title: PolyPythias 发布的终点评测文件
+    url: https://huggingface.co/datasets/EleutherAI/polypythias-evals/tree/0ed1e408923479f8bb89333a21f8638a3077a7ea
+    version: 410M 十个种子目录的 44 个终点 JSON，按模型名和步数复核 LAMBADA 报告。
   - title: Pythia · 表 12 对照的原始评测记录
     url: https://github.com/EleutherAI/pythia/blob/a19eecb807ec2c79a39ebf18108816e6ffffc1d5/evals/pythia-v1/pythia-1.4b-deduped/five-shot/1.4b-deduped-5shot_step143000.json
     version: a19eecb8，1.4B 去重版，5-shot，step143000，results.arc_easy。
@@ -180,6 +183,16 @@ B：0, 0, 0, 1, 1, 1, 2, 3
 图 3 的语言表示探针则画**均值与标准差**。它们与前面的阴影不是一种统计，更都不能直接叫“95% 置信区间”。
 
 看到阴影窄，还要看曲线在哪。如果所有模型都稳定地接近随机猜测，说明这个指标波动小，不能说明模型已经可靠地解决了任务。
+
+### 哪十份报告才是十次训练？ {#ten-seed-reports}
+
+打开 410M 最后一步的十个种子目录，里面一共有 44 份评测 JSON。我们只取 LAMBADA 的一项任务：给出一段文字的前文，考察模型能否补出原文最后一个词。共有 21 份报告含这一项。同一模型可以被重复评测，同一份目录也可以放入其他模型的结果，该怎样选？
+
+逐份打开报告的 `config.model_args`。在种子 1 到 9 的目录里，各有一份实际上使用基准模型 `EleutherAI/pythia-410m` 的记录。九份都给出基准的 2,648 题答对。把模型名和第 143,000 步同时对齐以后，还剩 12 份。种子 1、2 各有两份匹配报告，两份的正确率和困惑度相同。每个种子取时间最新的一份，才得到十条可比较的结果。[种子 3 的终点评测文件](https://huggingface.co/datasets/EleutherAI/polypythias-evals/tree/0ed1e408923479f8bb89333a21f8638a3077a7ea/pythia-410m-seed3/step143000) · [作者按任务、指标、种子、规模和训练步选择报告的代码](https://github.com/EleutherAI/pythia/blob/a19eecb807ec2c79a39ebf18108816e6ffffc1d5/polypythias/plots.ipynb)
+
+十份报告均写零样例提示、有效题数 5,153。按种子 0 到 9 排列，从所报正确率还原的答对题数依次为 **2,648、2,610、2,638、2,245、1,344、2,579、2,663、2,621、2,590、2,444**。中位数是 2,600 题，约 50.46%。这是作者评测报告的复算。种子 0–5 和 6–9 使用的 Transformers 版本分别是 4.40.2 和 4.44.0；这组记录无法单独量出软件版本的影响。
+
+还可以把终点得分与训练途中分开看。作者发布的状态表每个种子有 27 行。种子 3 在 73,000 步标为 4，到 83,000 步标为 1；种子 4 在 113,000 步标为 4，到 123,000 步标为 0。两个观测点之间哪一步发生变化，表里没有给出。若要知道两个模型是否在同一道题犯错，还需要对齐逐题预测。[作者预计算的状态表](https://github.com/EleutherAI/pythia/blob/a19eecb807ec2c79a39ebf18108816e6ffffc1d5/polypythias/data/training_maps.tsv) · [用 Python 重算中位数](../labs/checkpoint-observer#seed-median)
 
 ### 一致性与正确率分开算
 

@@ -30,3 +30,5 @@
 Notebook使用外部HF评测JSON及self_consistency/inter_seed TSV；同任务/种子/规模/step取最新timestamp，缺失检查统计只是总唯一数量而非逐组合完整性。绘图可见median/q25/q75，step0直接传log轴须注意不可显示。training map使用预先算好的TSV，seed3/4硬编码异常分组，不是绘图脚本自己发现异常；shape表只有9个符号对10个seed需要修正或移除无必要的shape映射。数据、TSV、原始评测运行配置尚未阅读全文，不把可视化代码误称完整研究复现。
 
 辅助环境已开始安装CPU PyTorch/Transformers供独立检查点实验，尚未在本条阅读记录中宣称得到任何实测模型结果。
+
+2026-12-11 补核作者状态表的 270 个观测点和 410M 终点 44 份报告，按内部模型身份整理 LAMBADA 的十条结果。160M 的十个仓库各在三个步数抽查输入嵌入、Q/K/V 矩阵和词表输出的实存片段。原来的 HMM、探针、逐题一致性计算范围继续保留。[新增原件、实读字节与复算范围](pythia-release-20261211.md)
