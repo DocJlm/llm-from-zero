@@ -25,6 +25,10 @@ PROFILE_FIGURES={
     "docs/public/00_Prerequisites/20_profiling_memory_ledger_map.svg",
     "docs/public/01_Hardware_Math_and_Systems/06_vram_zero_map.svg",
 }
+CACHE_FIGURES={
+    "docs/public/01_Hardware_Math_and_Systems/11_kv_cache_growth_map.svg",
+    "docs/public/02_PyTorch_Algorithms/41_fp8_kv_quant_flow_cn.svg",
+}
 
 
 def source(row,cache,manifest):
@@ -51,8 +55,9 @@ def source(row,cache,manifest):
 def render(cache, cli, reading):
     cache.mkdir(exist_ok=True,parents=True)
     manifest=json.loads(MANIFEST.read_bytes())
-    if reading in ("tensor","profile"):
-        paths=TENSOR_FIGURES if reading=="tensor" else PROFILE_FIGURES
+    sets={"tensor":TENSOR_FIGURES,"profile":PROFILE_FIGURES,"cache":CACHE_FIGURES}
+    if reading in sets:
+        paths=sets[reading]
         selected=[p for p in manifest["files"] if p["path"] in paths]
         assert {p["path"] for p in selected}==paths
     else:
@@ -95,6 +100,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("cache",type=Path)
     p.add_argument("playwright_cli")
-    p.add_argument("--reading",choices=("systems","tensor","profile"),default="systems")
+    p.add_argument("--reading",choices=("systems","tensor","profile","cache"),default="systems")
     args=p.parse_args()
     render(args.cache.resolve(),args.playwright_cli,args.reading)
