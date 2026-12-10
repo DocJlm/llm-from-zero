@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 继续运行。第四编的 402、410、411、413 已接入[五个 CPU 实验与结业项目](research/first-edition-review/topic-project.md)。9 条训练、3 条验证、6 条留出请求；48 步连续训练与第 17 步中断恢复后完整一致。按预定规则选第 11 步，独立评测 5/6，基线 2/6。[第四编十六项对照](research/first-edition-review/part04-foundation-tasks.md)。普通版 `17fe5bf02` 与[本地分包](research/first-edition-review/topic-project-rehearsal.md) `dfb4b0704` 的六项构建输入一致；618 项测试、494 条查询、152 个现用包与 20,206 处公式已核。
+>
+> [评测作业的 22 个配套文件](research/first-edition-review/../reading/evalscope-denominators-20261210.md)与[两份 BPE 文件、编号流和验证语料](research/first-edition-review/../reading/bpe-artifacts-20261210.md)已补核，211 个配套候选中 134 个有精确记录。下一批将[Lab21 的右移窗口实验](research/first-edition-review/../../labs/21-language-objectives/shifted-blocks.md)和[170 个组合的回执](research/first-edition-review/shifted-blocks.json)接入第 504 节与第五编下载包，用固定分词器的规范化及未知字节反例充实第 502 节，再继续按全书规格审校。原私有仓库备份；Lab114 原件听核已归档，公开分发依据仍待解决。[首版剩余范围](research/first-edition-review/../first-edition-remaining-20261021.md)
+
 > 2026-12-10，Goal 继续运行。[MiMo-V2.5 与 V2.6 家族、图 13 带读、Lab190](research/first-edition-review/mimo-evidence.md)已接入。普通版生产输入 `734988319`，618 项测试、505 篇正文与 7 页导航、490 条查询、9,186 个定位目标、20,198 处公式、151 个现用下载包通过对应检查。三个视口实际下载的 Lab190 包与独立解压运行的原件相同。上一轮本地 Pages 分包对应此前的输入，最终公开仍待完整首版验收。
 >
 > [等算力作业](research/first-edition-review/../reading/isoflops-20261210.md)的 72 行合成数据已按 9 个预算分组复算，配套候选 211 个，其中 108 个有精确记录。[第四编十六个批准问题](research/first-edition-review/part04-foundation-tasks.md)已与十三节课、五个已有实验和新做的 FP32/BF16 对照。下一步将 59 参数分类器的[张量字节实跑](research/first-edition-review/part04-precision.json)接到第 413 节与第四编可下载实验，补通第四编到归一化与残差的入口，再完成按验证选最佳检查点、按最近状态续训及独立评测的结业项目。Lab114 两段原件已由用户完整听核，公开分发依据仍待处理。[剩余范围](research/first-edition-review/../first-edition-remaining-20261021.md)
