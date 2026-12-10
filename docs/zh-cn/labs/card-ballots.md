@@ -12,7 +12,7 @@ prerequisites:
   - id: course-scoring-text-and-code
     title: 答案怎样从文本变成分数
     link: /zh-cn/course/14-evaluation-reliability/scoring-text-and-code
-related: [model-meta-muse, paper-muse-spark-evaluation, course-test-time-compute]
+related: [model-meta-muse, paper-muse-spark-evaluation, course-test-time-compute, paper-o1-learning-to-reason]
 sources:
   - title: Muse Spark 首发研究文
     version: 2026-04-08
@@ -46,6 +46,8 @@ import CardBallots from '../../.vitepress/theme/components/CardBallots.vue'
 每次抽三张，六张牌的单签平均为 4/15，覆盖平均为 37/60。改交最早的非空答案，实际交对比例为 1/3；按票选则是 2/5。把抽签数改成五，覆盖升到 5/6，按票选交对 1/2。增加尝试使“有人猜中”更常见，选答规则仍能丢掉正确结果。这里的数来自 30 个手写登记槽；比较真实模型时还得记录生成方式和预算。[Muse 的 Thinking 与 Contemplating](/zh-cn/models/meta-muse)
 
 再读[第一代 LLaMA 报告的两列数学成绩](/zh-cn/papers/llama-1#vote-budget)。先遮住投票列，按普通生成给两个模型排序。再只看投票列，检查每题用了多少次候选生成。两次排序为什么会不同？仅凭汇总分，还能还原每道题都抽到了哪些答案吗？
+
+如果把每张牌的考核改成“四次必须全部正确”，分母怎样数？[o1 带读中的四答实验](../papers/o1-learning-to-reason#four-ballots)展示两种同样对八次的安排，并用本页的原始答签再算一遍。
 
 ## 下载并独立核算
 

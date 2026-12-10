@@ -15,6 +15,7 @@ prerequisites:
     title: GPT 的前三步与上下文学习
     link: ./gpt-early
 related:
+  - model-openai-reasoning
   - paper-gpt4-scaling
   - course-speech-generation-dialogue
   - lab-multimodal-evidence-assistant
@@ -70,6 +71,8 @@ for times in samples:
 ~~~
 
 两行分别打印 `232 320 408` 和 `232 320 1112`。第二组九次很快，第十次很慢，均值仍与第一组完全相同。这里的两列原始等待时间都是本书构造的。若要给自己的语音助手定延迟目标，可以在同一计时边界保存每条请求的耗时，再到[第 1311 节](../course/13-inference-deployment/benchmark)比较分位数、失败请求和测量条件。
+
+到了 o1 的数学评测，回答一次能花多少计算，与同一道题可以交几份候选，又成了两项不同的约定。[从 o1 到 o3 的作答预算](./openai-reasoning)
 
 ## 读者练习
 

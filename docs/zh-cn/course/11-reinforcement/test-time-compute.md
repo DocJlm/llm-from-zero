@@ -13,6 +13,7 @@ prerequisites:
     title: 这次比平常好多少：基线、价值与优势估计
     link: /zh-cn/course/11-reinforcement/baselines-values-advantages
 related:
+  - paper-o1-learning-to-reason
   - model-qwen-math
   - paper-qwen-math
   - lab-whole-boxes
@@ -452,6 +453,8 @@ python labs/64-test-time-selection/verify_saved.py --run-dir labs/64-test-time-s
 - **只有失败记录或中间结果**：查看`failure.json`和已完成事件，不把它计作通过。环境导致的写入失败与机制断言失败要分别记录。保存只能保住已经写入的数据，不承诺磁盘不可写或进程强杀时恢复全部内存状态。
 
 这次检查覆盖23组机制与7组保存行为；独立覆盖核对使用位掩码与组合公式，字符账从保存字符串另行统计。它检查的是有限机制、分母与保存身份，没有模型训练、盲测集或推理质量声明。真正接入模型时，还需要预先固定题组、生成设置、验证器来源、选择和停止规则，并保留所有失败输出，才能把此处的机制比较变成可信的模型实验。
+
+把这些口径带回一次真实发布：o1 研究文章报告了每题一份解答、64 份取共识和 1,000 份重排三个数。可以在[四题四答计分表](../../papers/o1-learning-to-reason#four-ballots)改动同一道题的几次结果，再比较覆盖率和四次全对率。
 
 ## 练习
 
