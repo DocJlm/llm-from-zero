@@ -16,18 +16,18 @@ assert.equal(dirname(parent),realpathSync('tmp'))
 assert.match(basename(parent),/^pages-[a-zA-Z0-9]+$/)
 // A subsequent review can supply a different pair of receipts and frozen queries.
 const review = process.argv[3] ?? 'search-parts'
-assert.ok(['search-parts','split-ties-fit'].includes(review))
+assert.ok(['search-parts','split-ties-fit','joint-evidence'].includes(review))
 const receipt = read('./'+review+'-stage.json')
 assert.equal(sha(readFileSync(join(parent,'manifest.json'))),receipt.manifest_sha256)
 const original = read('./search-parts-index.json')
-const normal = review === 'search-parts' ? original : read('./split-ties-index.json')
+const normal = review === 'search-parts' ? original : read(review === 'joint-evidence' ? './joint-evidence-index.json' : './split-ties-index.json')
 const queries = normal.checks ?? [
   ...original.checks.map(({query})=>({query})),
   ...normal.hits.map(({q})=>({query:q}))
 ]
 if (!normal.checks) {
   assert.equal(normal.priorChecks,original.checks.length)
-  assert.equal(normal.hits.length,3)
+  assert.equal(normal.hits.length,review === 'joint-evidence' ? 32 : 3)
 }
 const address = 'http://127.0.0.1:4268/llm-from-zero/'
 
@@ -115,6 +115,8 @@ try {
     if (normal.checks) assert.equal(sha(JSON.stringify(before)),sha256)
     aggregate.update(JSON.stringify([query,before])+'\n')
     assert.deepEqual(actual,full,query)
+    const expected=normal.hits?.find(row=>row.q===query)
+    if (expected) assert.equal(actual.findIndex(row=>row.id===expected.id)+1,expected.rank,query)
     assert.equal(before.length,full.length)
     assert.deepEqual(new Set(before.map(r=>r.id)),new Set(full.map(r=>r.id)))
     const top16=before.slice(0,16).every((row,i)=>row.id===full[i].id)
