@@ -134,3 +134,5 @@ python -X utf8 research/reading/language-objectives-verify.py
 ## 技术依据
 
 查表与 padding 路径依据 [PyTorch 2.8 Embedding](https://docs.pytorch.org/docs/2.8/generated/torch.nn.Embedding.html)，权重布局依据 [Linear](https://docs.pytorch.org/docs/2.8/generated/torch.nn.Linear.html)，位置忽略和平均口径依据 [CrossEntropyLoss](https://docs.pytorch.org/docs/2.8/generated/torch.nn.CrossEntropyLoss.html)。权重绑定的分析参考 [Press 与 Wolf 2017](https://aclanthology.org/E17-2025/) 的相关章节；本实验数字和语料为原创，未复现其论文任务或性能表。
+
+长文本需要切块时，可用同一组短文[数满块、尾块以及补回的上下文](shifted-blocks.md)。每个目标都能回到原始位置，补作上下文的输入不重复计分。
