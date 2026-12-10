@@ -1,0 +1,41 @@
+// Called by text-limits-before.py with a transient Lab96 connection on stdin.
+const {chromium}=require(process.argv[2])
+const fs=require('node:fs')
+const input=JSON.parse(fs.readFileSync(0,'utf8'))
+const assert=require('node:assert/strict')
+;(async()=>{
+  const browser=await chromium.launch({channel:'chrome',headless:true})
+  try {
+    const page=await browser.newPage({viewport:{width:390,height:850}})
+    await page.goto(input.origin)
+    assert.match(await page.locator('body').ariaSnapshot(),/连接令牌/)
+    await page.getByLabel('连接令牌').fill(input.key)
+    await page.getByRole('button',{name:'连接学习区 →'}).click()
+    const task=page.getByLabel('新任务名称')
+    await task.waitFor()
+    assert.match(await page.locator('body').ariaSnapshot(),/新任务名称/)
+    const checks=[]
+    async function insert(field,kind,n,c){
+      await field.fill('')
+      await field.focus()
+      await page.keyboard.insertText(c.repeat(n))
+      const actual=await field.inputValue()
+      checks.push({kind,requested:n,received:[...actual].length,units:actual.length})
+    }
+    await insert(task,'task-basic',160,'字')
+    await insert(task,'task-supplementary',160,'🙂')
+    await task.fill('计数练习')
+    await page.getByRole('button',{name:'创建任务'}).click()
+    const query=page.getByLabel('这次想弄清什么？')
+    await query.waitFor()
+    await insert(query,'question',1024,'🙂')
+    await query.fill('保存回执丢失')
+    await page.getByRole('button',{name:/提交问题/}).click()
+    const title=page.getByLabel('笔记标题')
+    await title.waitFor()
+    assert.match(await page.locator('body').ariaSnapshot(),/我的注释/)
+    await insert(title,'note-title',160,'🙂')
+    await insert(page.getByLabel('我的注释'),'annotation',2000,'🙂')
+    console.log(JSON.stringify({version:browser.version(),checks}))
+  } finally {await browser.close()}
+})().catch(e=>{console.error(e.message.replaceAll(input.key,'[redacted]'));process.exitCode=1})
