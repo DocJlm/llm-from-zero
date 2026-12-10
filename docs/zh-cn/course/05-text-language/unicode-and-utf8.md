@@ -78,6 +78,31 @@ UTF-8 使用一到四个字节表示一个 Unicode 标量值。这里“标量�
 
 还有一个容易混淆的地方：`len(raw)` 是这段 UTF-8 数据的长度，不是 Python 字符串对象的全部内存。对象本身还有管理信息，Python 内部也不必把 `str` 保存成 UTF-8。这里研究的是明确编码后的数据。
 
+## 为什么标题写满一半就停了 {#utf16-units}
+
+假设笔记标题允许写 160 个码点。你先输入 159 个“学”，再输入一个 🙂。服务端说刚好 160，网页却可能挡住最后一个符号。两边都写着 160，差别藏在哪里？
+
+再看开头的 `我学AI🙂`。网页里还有一种计数单位，叫 **UTF-16 码元**。一个码元有 16 位，也就是两个字节。前四个码点各占一个码元，🙂 的编号 U+1F642 超过 U+FFFF，UTF-16 用相邻的两个码元 `D83D DE42` 表示它。这一对合起来才表示那一个码点。[Unicode 的 UTF 编码说明](https://www.unicode.org/faq/utf_bom.html)
+
+在 Python 里，先把文本编成 UTF-16 再数。这里指定小端顺序 `utf-16-le`，每个码元的低字节在前，编码时不会在开头另外插入字节序标记。两个字节合成一个码元，所以用 `// 2` 取整数商。
+
+```python
+for text in ["我学AI🙂", "🙂" * 80, "学" * 159 + "🙂", "🙂" * 160]:
+    units = len(text.encode("utf-16-le")) // 2
+    print(len(text), units, len(text.encode("utf-8")))
+```
+
+| 输入 | 码点 | UTF-16 码元 | UTF-8 字节 |
+|---|---:|---:|---:|
+| 我学AI🙂 | 5 | 6 | 12 |
+| 80 个 🙂 | 80 | 160 | 320 |
+| 159 个学加一个 🙂 | 160 | 161 | 481 |
+| 160 个 🙂 | 160 | 320 | 640 |
+
+网页输入框的 [`maxlength`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/maxlength) 按 UTF-16 码元计数。把它设成 160，第二行就已经占满，第三行甚至放不下最后那个 🙂。服务端收到的可能只是截短后的文字，无法从中猜出你原来想写什么。
+
+[课程学习助手的输入练习](../15-applications/delivering-a-debuggable-assistant#title-budget)让你在输入框里核对这件事。它先保留输入，再用 JavaScript 的 [字符串迭代器](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/Symbol.iterator)逐个数码点。超过上限时，读者能看到多了多少，自己决定删哪一段。下面再看，即便两边都数码点，屏幕上的一个字为什么还可能占两份。
+
 ## 看起来一个字，不一定只有一个码点
 
 给学习助手录入外语笔记时，`é` 可以有两种表示：

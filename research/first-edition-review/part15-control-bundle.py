@@ -23,6 +23,7 @@ python -m pip install -r labs/93-agent-control/requirements.txt
 1513：python -X utf8 -B research/first-edition-review/part15-permission-check.py
 这里提供五份既有运行的只读评审材料，覆盖正常保存、重复回执、观察丢失、事件日志缺失和权限修订。可只用文本编辑器阅读 evaluation-view 下的事件，再与 evaluation.json 比较。
 1514：python -m pip install dist/llm_study_assistant-0.1.0.dev1-py3-none-any.whl
+请在新环境中安装。此开发包为 v9 构建，任务名和笔记标题上限各为 160 个 Unicode 码点。若与同名旧包混用，检查安装环境和文件摘要。
 llm-study doctor --workspace my-study --json
 llm-study init --workspace my-study
 llm-study serve --workspace my-study
@@ -48,7 +49,7 @@ def files():
     for name in ['agent-control-loop','task-state-and-memory']:
         paths.append(ROOT/'docs/zh-cn/course/15-applications'/(name+'.md'))
     result={p.relative_to(ROOT).as_posix():p.read_bytes() for p in paths}
-    release=ROOT/'labs/96-assistant-delivery/results/release-build-v8'
+    release=ROOT/'labs/96-assistant-delivery/results/release-build-v9'
     for ext in ['*.whl','*.tar.gz']:
         p,=release.glob(ext)
         result['dist/'+p.name]=p.read_bytes()
