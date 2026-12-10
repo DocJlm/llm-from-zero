@@ -1,0 +1,234 @@
+{
+  "upstream_commit": "518cc451c51a1e86d6e17f304147135d2a8cb379",
+  "files": {
+    "objects": {
+      "path": "00_Prerequisites/18_Memory_Profiling_and_Optimization.ipynb",
+      "cells": [
+        2,
+        6,
+        8,
+        10
+      ],
+      "notebook_sha256": "77547f4561dc75aa30163b113a705bd1ba185bdfd2a2d04c6fae49232d647208",
+      "blob": "9228d3a81d39383d78966c84478f4cfc90b1a350",
+      "figure": {
+        "name": "18_memory_object_strategy_map",
+        "path": "docs/public/00_Prerequisites/18_memory_object_strategy_map.svg",
+        "url": "https://raw.githubusercontent.com/datawhalechina/llm-algo-leetcode/518cc451c51a1e86d6e17f304147135d2a8cb379/docs/public/00_Prerequisites/18_memory_object_strategy_map.svg",
+        "blob": "2601e58acacea535aec4f0aae2bcc28bb5184844",
+        "bytes": 4747,
+        "sha256": "f566cedf820e3c90447765227e98f42c10eaed409cc4acd922e2d878c373bccb",
+        "viewbox": "0 0 1400 680",
+        "rendered_size": [
+          1400,
+          680
+        ],
+        "render_sha256": "7627516855526f32e0150f98d0a89aa51382cc154f9ef00023e15feb7369291a"
+      }
+    },
+    "evidence": {
+      "path": "00_Prerequisites/20_Profiling_and_Memory_Ledger.ipynb",
+      "cells": [
+        4,
+        6,
+        8
+      ],
+      "notebook_sha256": "ce6e2c6ca1f01b3864e4983f34878860abd6f8640221e633eaae2817aacd6469",
+      "blob": "2f180638c12e49f081a2ef4a2b395d3205af526f",
+      "figure": {
+        "name": "20_profiling_memory_ledger_map",
+        "path": "docs/public/00_Prerequisites/20_profiling_memory_ledger_map.svg",
+        "url": "https://raw.githubusercontent.com/datawhalechina/llm-algo-leetcode/518cc451c51a1e86d6e17f304147135d2a8cb379/docs/public/00_Prerequisites/20_profiling_memory_ledger_map.svg",
+        "blob": "786691cf708186a184ea9da86cebbd04dbe2e5a3",
+        "bytes": 4378,
+        "sha256": "b26d83956c38ab24b71ce7ed1a946e2ca3e8edc30cf11b3637079fe3ef1c4e82",
+        "viewbox": "0 0 1480 760",
+        "rendered_size": [
+          1480,
+          760
+        ],
+        "render_sha256": "c1283e41b54bfebc6992b268fb02fcd655423735c0c54f1274e784df4b5f6246"
+      }
+    },
+    "sharding": {
+      "path": "01_Hardware_Math_and_Systems/06_VRAM_Calculation_and_ZeRO.ipynb",
+      "cells": [
+        3,
+        4,
+        7,
+        8,
+        10,
+        11,
+        13
+      ],
+      "notebook_sha256": "bfa914e2f5ae9cacd72c16dfe8a39ba34d5d234205794bfb962934075a9e2b76",
+      "blob": "2dc2333bbdd072824c5c963dafb8b0c4215626e1",
+      "figure": {
+        "name": "06_vram_zero_map",
+        "path": "docs/public/01_Hardware_Math_and_Systems/06_vram_zero_map.svg",
+        "url": "https://raw.githubusercontent.com/datawhalechina/llm-algo-leetcode/518cc451c51a1e86d6e17f304147135d2a8cb379/docs/public/01_Hardware_Math_and_Systems/06_vram_zero_map.svg",
+        "blob": "b6041731baf748c60d534da93cfc043c7fc640b4",
+        "bytes": 6450,
+        "sha256": "92b83c62fcfcc5608fce35f0001203d4b8c677c31cf27c06422cb6554cc8ee07",
+        "viewbox": "0 0 1280 700",
+        "rendered_size": [
+          1280,
+          700
+        ],
+        "render_sha256": "a41f7a1b967ee08efdbc26939b957ce17a43149755c0819298383441f77e609f"
+      }
+    }
+  },
+  "objects": {
+    "parameters": 1050112,
+    "microbatches": [
+      {
+        "name": "baseline",
+        "micro_batch": 16,
+        "accum_steps": 1,
+        "world_size": 1,
+        "effective_batch": 16,
+        "activation_peak_mb": 1.0,
+        "forward_backward_rounds": 1
+      },
+      {
+        "name": "accumulated",
+        "micro_batch": 4,
+        "accum_steps": 4,
+        "world_size": 1,
+        "effective_batch": 16,
+        "activation_peak_mb": 0.25,
+        "forward_backward_rounds": 4
+      }
+    ],
+    "checkpoint_model": [
+      [
+        "fp32 / no checkpoint",
+        [
+          6.0,
+          0
+        ]
+      ],
+      [
+        "bf16 / no checkpoint",
+        [
+          3.0,
+          0
+        ]
+      ],
+      [
+        "fp32 / checkpoint every 2 blocks",
+        [
+          3.0,
+          1
+        ]
+      ],
+      [
+        "bf16 / checkpoint every 2 blocks",
+        [
+          1.5,
+          1
+        ]
+      ]
+    ],
+    "held_loss_has_graph": true,
+    "saved_scalar_type": "float",
+    "no_grad_requires_grad": false,
+    "detached_requires_grad": false
+  },
+  "evidence": {
+    "hotspots": [
+      {
+        "name": "backward",
+        "total_ms": 74,
+        "calls": 2,
+        "share_pct": 40.7
+      },
+      {
+        "name": "dataloader",
+        "total_ms": 52,
+        "calls": 4,
+        "share_pct": 28.6
+      }
+    ],
+    "example": {
+      "parameters_mb": 1.91,
+      "grads_mb": 1.91,
+      "adam_state_mb": 7.63,
+      "activation_mb": 24.0,
+      "temporary_mb": 4.0,
+      "total_mb": 39.44,
+      "shares_pct": {
+        "parameters_mb": 4.8,
+        "grads_mb": 4.8,
+        "adam_state_mb": 19.3,
+        "activation_mb": 60.9,
+        "temporary_mb": 10.1
+      },
+      "dominant": "activation",
+      "dominant_share_pct": 60.9,
+      "recommended_check": "compare_batch_or_checkpoint"
+    },
+    "rounded_denominator": [
+      {
+        "bytes": 1728,
+        "outcome": "ZeroDivisionError"
+      },
+      {
+        "bytes": 5242,
+        "outcome": "ZeroDivisionError"
+      },
+      {
+        "bytes": 5243,
+        "outcome": "returned",
+        "display_mib": 0.01
+      }
+    ]
+  },
+  "sharding": {
+    "per_rank_decimal_gb": [
+      112,
+      38.5,
+      26.25,
+      14.0
+    ],
+    "sizing": [
+      {
+        "evidence_level": "theoretical_ledger",
+        "strategy": "DDP",
+        "per_gpu_state_gb_per_1b": 16,
+        "memory_saving_ratio": 0.0,
+        "max_trainable_params_b": 4.0,
+        "communication_cost": "低",
+        "engineering_cost": "低"
+      },
+      {
+        "evidence_level": "theoretical_ledger",
+        "strategy": "ZeRO-1",
+        "per_gpu_state_gb_per_1b": 5.5,
+        "memory_saving_ratio": 0.656,
+        "max_trainable_params_b": 11.636,
+        "communication_cost": "中",
+        "engineering_cost": "中"
+      },
+      {
+        "evidence_level": "theoretical_ledger",
+        "strategy": "ZeRO-2",
+        "per_gpu_state_gb_per_1b": 3.75,
+        "memory_saving_ratio": 0.766,
+        "max_trainable_params_b": 17.067,
+        "communication_cost": "中高",
+        "engineering_cost": "中高"
+      },
+      {
+        "evidence_level": "theoretical_ledger",
+        "strategy": "ZeRO-3",
+        "per_gpu_state_gb_per_1b": 2.0,
+        "memory_saving_ratio": 0.875,
+        "max_trainable_params_b": 32.0,
+        "communication_cost": "高",
+        "engineering_cost": "高"
+      }
+    ]
+  }
+}

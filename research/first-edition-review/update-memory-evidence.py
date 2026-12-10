@@ -74,7 +74,10 @@ def audit(folder):
                         r["vs_cpu_full"]=dict(max_gradient_difference=eg,max_update_difference=ep)
                     rows.append(dict(raw_sha256=digest(file),**data))
     smi=subprocess.check_output(["nvidia-smi","--query-gpu=name,driver_version,memory.total,compute_cap","--format=csv,noheader"],encoding="utf8").splitlines()
-    return dict(system=platform.system(),visible_devices=smi,inputs={n:digest(LAB/n) for n in
+    limits=read(folder/"limits.json")
+    assert limits["two_gpu_report_created"] is False and limits["existing_output_preserved"] is True
+    assert "needs 2 visible CUDA device(s); found 1" in limits["two_gpu_error"]
+    return dict(system=platform.system(),visible_devices=smi,availability_check=limits,inputs={n:digest(LAB/n) for n in
                 ("config.json","model.py","memory_probe.py","results/reference-linux-v1/reference-A_unequal_targets.json",
                  "results/reference-linux-v1/reference-B_empty_rank.json")},process_runs=len(rows),runs=rows,
                 scope="One update per fresh process launch. Single GPU measured. Two-GPU NCCL path supplied as a design; no two-GPU run.")

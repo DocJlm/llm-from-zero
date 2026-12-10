@@ -1,0 +1,9 @@
+# 为什么 1,728 字节的账单会报除零？
+
+固定 Datawhale 的三份 Notebook，逐一查看第零格所链 SVG 的实际画面，并在同一 CPU 环境执行 14 个指定代码格。每图均经 Git blob 校验，渲染图只留在忽略目录。下面给出图上的主张、对应代码与本轮检查的范围。[原图标识、执行格号和结果](algo-profile-ledgers-20261211.json) · [复算程序](algo-profile-ledgers-20261211.py)
+
+1. **显存峰值图右侧的“异常驻留”要沿时间观察。** 左栏按参数、梯度和优化器状态找常驻对象，中栏把激活和缓冲同 batch、序列、布局联系起来，右栏则追问列表是否一直引用原计算图。第 10 格在 CPU 上分别保存两次 loss 张量和两次标量。前者仍有 `grad_fn`，后者确实是 Python 的 float。这个实验观察到了引用类型；推断持续泄漏还需要跨多个训练步测量。第 6 格用相同的有效 batch 16 比较微批 16 和微批 4 累积四次，一份假定激活从 1 MiB 变为 0.25 MiB，前后向轮数从一次变为四次。四轮处理的是四批数据，与丢掉中间值后重跑同一层的检查点重算有不同含义。[显存对象原图与代码](https://github.com/datawhalechina/llm-algo-leetcode/blob/518cc451c51a1e86d6e17f304147135d2a8cb379/00_Prerequisites/18_Memory_Profiling_and_Optimization.ipynb)
+2. **剖析图把时间证据、显存账本及结果可信性分成三栏。** 第 4 格以输入的四个阶段时间之和 182 ms 为分母，反向 74 ms 占 40.7%。若事件彼此嵌套或设备与主机有重叠，仍要另取墙钟时间才能计算整步占比。第 6 格的 `memory_ledger` 先把总字节换成 MiB，保留两位，再用这个数作占比分母。传入 54 个坐标，每个各计权重 8 B、梯度 8 B 和两份矩共 16 B，总共 1,728 B，合法输入实际触发除零。将单项大小从 5,242 B 增到 5,243 B，前者仍除零，后者返回 0.01。先以整数字节求比例，最后再舍入显示，便能覆盖这类小模型。[剖析图与三个原函数](https://github.com/datawhalechina/llm-algo-leetcode/blob/518cc451c51a1e86d6e17f304147135d2a8cb379/00_Prerequisites/20_Profiling_and_Memory_Ledger.ipynb)
+3. **ZeRO 图的虚线从策略选择指向真实负载验证。** 实线先列出每参数字节，再依次分片优化器状态、梯度和参数。按该格的假设，70 亿参数、BF16 梯度与权重、每参数另计 12 B 的优化器相关状态，八个进程理想均分时，DDP、ZeRO-1、2、3 的每进程估计分别为 112、38.5、26.25、14 十进制 GB。反算一块 80 GB 设备预留 20% 时，DDP 和 ZeRO-3 的理想参数上限各为 40 亿和 320 亿。本轮用 CPU 执行原函数、原测试及策略表；通信、激活、临时聚合和分配器保留都在公式外。书中另用一次真实更新逐个读取 PyTorch 实际创建的张量，其 AdamW 状态在单卡上分布于 CPU 与 GPU。[ZeRO 原图与账本](https://github.com/datawhalechina/llm-algo-leetcode/blob/518cc451c51a1e86d6e17f304147135d2a8cb379/01_Hardware_Math_and_Systems/06_VRAM_Calculation_and_ZeRO.ipynb) · [本书的一次更新实测](../first-edition-review/update-memory-measured.md)
+
+三个原 Notebook 的全文记录沿用既有台账。本轮新增三幅配图及上述实际代码格的核读，没有新增三篇全文通读计数。
