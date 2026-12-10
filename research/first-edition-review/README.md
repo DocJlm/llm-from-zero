@@ -708,3 +708,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 第 1509 节更新后的本地 Pages 分包
 
 2026-12-10。[两套成品对照与复跑说明](./joint-evidence-rehearsal.md)核对输入版本、站点与附件目录摘要、实验下载、公式、搜索和三种视口。[结果](./joint-evidence-summary.json)包含 119 个站内包和 29 个预留附件，尚未上传或部署。另见[运维附录十二篇的 100 份译本](../reading/easy-vibe-operations-20261210.md)。固定文本清单余 613 条待核。
+
+## 第 1511 节的候选编号与版本
+
+2026-12-10。[把第二次决策的版本改成 v2](./bind-result.md)核对固定工作流实际传下去的参数。[解压复跑](./bind-result-data.json)含七组检查、70 条轨迹和五组独立查表。[普通站点核验](./bind-result-render.json)覆盖 457 条查询与新版实验包。分包预演仍须更新。另见[人工智能附录十篇的 79 个译本记录](../reading/easy-vibe-ai-appendix-20261210.md)与[按字节复核分词的结果](../reading/easy-vibe-ai-tokens-20261210.json)。固定文本清单余 534 条待核。

@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 保持 active，原私有仓库持续备份。第 1511 节新增[只改候选版本的对照练习](research/first-edition-review/bind-result.md)。[新版读者包](research/first-edition-review/part15-control-bundle.json)共 943 项，只有这一课正文改变。解压后重跑七组测试、70 条轨迹与 20 项输入诊断，[另核五组提议参数和独立查表](research/first-edition-review/bind-result-data.json)。区分 567 份逐字节相同文件、70 份去除实测耗时后相符的记录与两份有历史差异的说明和测试文件。未做模型推理，旧独立审阅不覆盖新增练习。
+>
+> [普通构建](research/first-edition-review/bind-result-render.json)输入 `56e52e793`，618 项测试通过。509 个目录页、12,100 处中文正文内链、2,018 条来源记录、20,030 处公式、9,154 个搜索目标、457 条查询、148 个下载包。三种模拟视口共 21 组字号与宽度，另核复制和下载。预览已关闭。大分块提示仍在。未重跑 428 页浏览器巡检、真机与公网验收。分包预演起点 `3ac0f0813` 早于本次更新，新包发布前需再预演。未上传附件、部署或公开。
+>
+> [人工智能附录十篇 79 份译本](research/first-edition-review/../reading/easy-vibe-ai-appendix-20261210.md)均按选段记录为翻译重复。另做[分词字节核验](research/first-edition-review/../reading/easy-vibe-ai-tokens-20261210.json)与[图块、梯度和窗口复算](research/first-edition-review/../reading/easy-vibe-ai-cpu-20261210.json)。[固定文本清单](research/first-edition-review/../reading-audit-20261108/text-queue.json)余 534 条待核。接着读 `appendix/9-engineering-excellence/` 三篇各六版，先对照[第 8 批](research/first-edition-review/../reading/easy-vibe-root-08.jsonl)第 1、2 行的代码质量与设计模式，再核[第 7 批](research/first-edition-review/../reading/easy-vibe-root-07.jsonl)第 3 行的安全思维。继续相关教程、Notebook 与练习、跨编审校、模型家族资料、来源许可、更新分包和最终线上验收。
+
 > 2026-12-10，Goal 保持 active，原私有仓库持续备份。[本地 Pages 分包预演](research/first-edition-review/joint-evidence-rehearsal.md)已更新到第 1509 节此次练习后的站点。普通构建 `f219a5bf4` 和预演起点 `3ac0f0813` 的六项 Git 输入一致，复用 618 项测试回执。[成品核验](research/first-edition-review/joint-evidence-summary.json)记录站点 6,008 个文件、716,900,188 字节，119 个站内包和 29 个独立附件，另排除 20 个历史包。未上传附件、建标签、部署或公开。
 >
 > 509 个目录页的 20,030 处公式片段逐页一致，454 条查询前 16 名无变化。三种模拟宽度各查两条搜索跳转和 Lab10 全 70 种分法，核第三编下载与预留地址。已关闭本地预览。仍有大分块提示。未重跑 428 页浏览器巡检、真机或公网验收。站点输入更新后重做分包。
