@@ -26,7 +26,8 @@ const supplemental = {
   'reader-inputs': ['reader-inputs',54],
   'batch-curvature': ['batch-curvature',64],
   'topic-project': ['topic-project',72],
-  'shifted-windows': ['shifted-windows',75]
+  'shifted-windows': ['shifted-windows',75],
+  'gpt4-omni': ['gpt4-omni',79]
 }
 assert.ok(review === 'search-parts' || Object.hasOwn(supplemental,review))
 const receipt = read('./'+review+'-stage.json')
