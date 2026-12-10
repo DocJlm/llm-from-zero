@@ -7,7 +7,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from part17_reader_zip import HERE, ROOT, digest, write
+from part17_reader_zip import ROOT, digest
 
 COURSE = ROOT / "docs/zh-cn/course/02-computer-python"
 FUNCTIONS = COURSE / "functions-and-dictionaries.md"
@@ -104,6 +104,4 @@ def check():
 
 if __name__ == "__main__":
     assert __debug__
-    result = check()
-    write(HERE/"function-log-source.json", result)
-    print(result["repeated_calls"], len(result["cases"]), result["redirected"]["shell"])
+    print(json.dumps(check(), ensure_ascii=False, indent=2))
