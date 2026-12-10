@@ -27,18 +27,18 @@ reading = ROOT / "research/reading"
 cpu = ROOT / ".venv-dense/Scripts/python.exe"
 
 
-def bind():
+def bind(stem=STEM, log_prefix="smol"):
     head = stage.git("rev-parse", "HEAD")
     stage.base.confirm(head, head)
     assert not stage.git("status", "--porcelain", "--", "labs")
-    tests = ROOT / "tmp/smol-production-test.log"
+    tests = ROOT / f"tmp/{log_prefix}-production-test.log"
     counts = {k:int(v) for k,v in re.findall(r"^# (tests|pass|fail|skipped|todo|cancelled) (\d+)\r?$",
               tests.read_text(encoding="utf-8-sig"), re.M)}
     assert counts == {"tests":618, "pass":618, "fail":0, "skipped":0, "todo":0, "cancelled":0}
-    log = ROOT / "tmp/smol-production-build.log"
+    log = ROOT / f"tmp/{log_prefix}-production-build.log"
     content = log.read_text(encoding="utf-8-sig")
-    write(HERE / (STEM+"-test.json"), dict(commit=head, exit=0, sha256=digest(tests), **counts))
-    write(HERE / (STEM+"-build.json"), dict(commit=head, exit=0, sha256=digest(log),
+    write(HERE / (stem+"-test.json"), dict(commit=head, exit=0, sha256=digest(tests), **counts))
+    write(HERE / (stem+"-build.json"), dict(commit=head, exit=0, sha256=digest(log),
           seconds=float(re.search(r"build complete in ([\d.]+)s",content)[1]), chunk_warning="larger than 500" in content,
           docs=stage.git("rev-parse",head+":docs"), labs=stage.git("rev-parse",head+":labs")))
 
