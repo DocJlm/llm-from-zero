@@ -748,6 +748,7 @@
     ],
     "related": [
       "paper-deepseek-v3",
+      "model-deepseek-r1",
       "lab-deepseek-mechanisms",
       "resource-memory-ledger",
       "model-smollm"
@@ -18173,6 +18174,100 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/191-answer-routing"
   },
   {
+    "id": "model-deepseek-r1",
+    "title": "DeepSeek-R1 家族，小模型从谁那里学到了什么",
+    "description": "沿着 R1-Zero、R1、六个蒸馏学生和 0528 更新追踪权重与训练数据，用两份 1.5B 权重的文件头解释独立输出矩阵和键值缓存。",
+    "kind": "model",
+    "part": "推理模型与知识蒸馏",
+    "order": 371,
+    "family": "DeepSeek",
+    "versions": [
+      "2025 年 1 月 R1-Zero、R1 与六个 Distill 学生",
+      "2025 年 5 月 R1-0528 与 R1-0528-Qwen3-8B"
+    ],
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-learning-from-a-teacher",
+        "title": "学生怎样利用教师给的示范",
+        "link": "/zh-cn/course/10-finetuning/learning-from-a-teacher"
+      }
+    ],
+    "related": [
+      "model-deepseek-v3",
+      "paper-deepseek-r1",
+      "course-reasoning-model-pipeline",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "DeepSeek-R1 发布仓库",
+        "url": "https://github.com/deepseek-ai/DeepSeek-R1/blob/0cf78561f1d51c84a21b2190626b21116d5c68bb/README.md",
+        "version": "0cf78561，模型基座、评测规则与许可来源"
+      },
+      {
+        "title": "DeepSeek-R1 研究报告",
+        "url": "https://arxiv.org/abs/2501.12948v2",
+        "version": "v2，第十一编采用的训练阶段、图 2 与附录 B"
+      },
+      {
+        "title": "DeepSeek-R1-Distill-Qwen-1.5B",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B/tree/ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+        "version": "ad9f0ae0，配置与 safetensors 张量目录"
+      },
+      {
+        "title": "Qwen2.5-Math-1.5B",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-Math-1.5B/tree/4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+        "version": "4a83ca6e，基座的词嵌入共享设置与张量目录"
+      },
+      {
+        "title": "DeepSeek-R1-0528-Qwen3-8B",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B/tree/6e8885a6ff5c1dc5201574c8fd700323f23c25fa",
+        "version": "6e8885a6，训练起点、分词器说明与分模型评测表"
+      }
+    ],
+    "slug": "models/deepseek-r1",
+    "link": "/zh-cn/models/deepseek-r1"
+  },
+  {
+    "id": "paper-deepseek-r1",
+    "title": "带读 DeepSeek-R1，六个学生和两个 32B 应该怎样比",
+    "description": "对读首版论文第 2.4、3.2、4.1 节与发布仓库，追踪示范来源、同规模的两条训练路线、单次命中率与共识交卷。",
+    "kind": "paper",
+    "part": "推理模型训练与蒸馏",
+    "order": 372,
+    "originalTitle": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "originalUrl": "https://arxiv.org/abs/2501.12948v1",
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "model-deepseek-r1",
+        "title": "R1 基座、教师与学生",
+        "link": "/zh-cn/models/deepseek-r1"
+      }
+    ],
+    "related": [
+      "course-reasoning-model-pipeline",
+      "course-learning-from-a-teacher",
+      "paper-o1-learning-to-reason",
+      "course-test-time-compute"
+    ],
+    "sources": [
+      {
+        "title": "DeepSeek-R1 首版研究报告",
+        "url": "https://arxiv.org/html/2501.12948v1",
+        "version": "v1，2025-01-22，第 2.4、3.2、4.1 节及表 5、表 6"
+      },
+      {
+        "title": "DeepSeek-R1 模型仓库的评测说明",
+        "url": "https://github.com/deepseek-ai/DeepSeek-R1/blob/0cf78561f1d51c84a21b2190626b21116d5c68bb/README.md",
+        "version": "0cf78561，采样设置及 Distilled Model Evaluation 表"
+      }
+    ],
+    "slug": "papers/deepseek-r1",
+    "link": "/zh-cn/papers/deepseek-r1"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",
@@ -21692,6 +21787,7 @@
       "course-test-time-compute",
       "course-checking-retained-abilities",
       "model-deepseek-v3",
+      "model-deepseek-r1",
       "model-mimo-7b",
       "model-olmo-3",
       "model-seed-adaptive"

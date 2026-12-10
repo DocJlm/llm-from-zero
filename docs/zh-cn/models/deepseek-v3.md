@@ -18,6 +18,7 @@ prerequisites:
     link: /zh-cn/course/03-math-ml/multiclass-softmax-cross-entropy
 related:
   - paper-deepseek-v3
+  - model-deepseek-r1
   - lab-deepseek-mechanisms
   - resource-memory-ledger
   - model-smollm
@@ -268,6 +269,8 @@ FP8 也有边界。它表示一些大矩阵乘法采用 8 位浮点数，配合�
 不一定。第一个 token 可以选 0、1，第二个选 2、3，两条稀疏路径的并集已有四个专家。真实 MoE 同样要考虑整批路由、参数驻留和通信。不能把单 token 激活数当成批次权重需求。
 
 </details>
+
+V3-Base 还作为 R1-Zero 与 R1 的训练起点。小型蒸馏版本另有自己的初始权重，可以顺着[从 V3 基座到六个学生](./deepseek-r1)查看。
 
 ### 2. 只保存潜变量，就能删除位置键吗？
 

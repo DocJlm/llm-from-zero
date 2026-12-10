@@ -19,6 +19,7 @@ related:
   - course-test-time-compute
   - course-checking-retained-abilities
   - model-deepseek-v3
+  - model-deepseek-r1
   - model-mimo-7b
   - model-olmo-3
   - model-seed-adaptive
@@ -276,7 +277,7 @@ OLMo的RL又组合了去掉组内标准差归一化、不同裁剪边界、有�
 
 训练出一个大模型后，还可以让不同底座学习筛好的回答文本。学生不必拥有教师相同的架构、参数量或词表：文字可以用学生自己的tokenizer重新编码，再按学生的回答标签合同做SFT。
 
-R1报告的六个发布学生使用以下起点：
+R1报告的六个发布学生使用以下起点。想从实际文件看哪些权重沿用同样的形状、哪一张输出表额外占空间，可以对照[两份 1.5B 的参数差额](../../models/deepseek-r1#one-extra-matrix)。
 
 | 学生 | 初始化底座 |
 |---|---|

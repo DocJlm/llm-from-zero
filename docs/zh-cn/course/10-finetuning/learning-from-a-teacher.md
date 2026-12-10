@@ -580,3 +580,5 @@ Lab56两个提示各固定一条两步参考序列，或各采三条两步轨迹
 [Ministral3带读](/zh-cn/papers/ministral3)把本章的概率匹配放进剪枝恢复流程：14B、8B、3B的初始化逐级传递，预训练教师仍是原Small3.1。[教师身份交互](/zh-cn/models/mistral-small-models#ministral-cascade)将初始化与软目标画成两条路径；[两区门店实验](/zh-cn/labs/shop-count)进一步设计随机/剪枝初始化与硬/软监督四分支，单独记录前级投入。已有Lab56的前缀与一次更新结果不替代这些新增训练设计。
 
 如果学生从教师的权重中剪出来，刚剪完的排名还可能在恢复训练后改变。[Minitron 的等预算对照](/zh-cn/papers/minitron)给出两行名次翻转的实数；[标签通道实验](/zh-cn/labs/label-channel-pruning)可以逐张查看学生和教师分布。
+
+同一段中文在教师和学生那里会占几个位置？[R1‑0528 的六个编号和学生的七个编号](../../models/deepseek-r1#tokenizer-identity)给出了可对照的实际编码。
