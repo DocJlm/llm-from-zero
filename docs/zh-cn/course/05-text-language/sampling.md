@@ -28,6 +28,12 @@ sources:
   - title: Temperature、TopK与TopP源码
     url: https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/src/transformers/generation/logits_process.py
     version: v4.57.6，三类的定义、参数边界和过滤实现
+  - title: A Diversity-Promoting Objective Function for Neural Conversation Models
+    url: https://aclanthology.org/N16-1014/
+    version: NAACL 2016，第 115 页表 2 与第 5.2 节的 distinct-1、distinct-2 计数定义
+  - title: Rethinking and Refining the Distinct Metric
+    url: https://aclanthology.org/2022.acl-short.86/
+    version: ACL 2022，图 1、第 2 节与第 3.1 节的长度影响及分母讨论
   - title: Python随机数与可复现性
     url: https://docs.python.org/3.12/library/random.html
     version: Python3.12文档，seed、random及Notes on Reproducibility；2026-09-19核查
@@ -213,6 +219,39 @@ Lab23 使用七个完整词符：“我、学、用、AI、。、你、EOS”。
 新增上限为2时，贪心只生成“学AI”，不会偷偷补上句号或 EOS。新增数不包含原提示，包含实际生成的 EOS。某些框架的 `max_length` 却包含提示长度；看接口时要核对计数对象。
 
 最后保留两个分布：模型原始概率 $p$ 与解码后的概率 $q$。训练和下一章常规似然评测关注原始 $p$；top-k、top-p 或温度改造后的 $q$ 决定如何生成。被 top-k 删掉的词，其原模型概率并没有因此变成0。
+
+## 同样三条回答，用词有多少变化？ {#count-distinct-words}
+
+想看改变温度后回答的措辞有没有变化，可以先拿三条写好的回答试试计数方法。假设问题是“在展馆里怎样找到出口？”，三条回答依次是“看地图”“看地图找出口”“找出口”。我们约定只数回答正文，按表里的空格切词，每条回答单独结束。
+
+| 回答 | 按约定切出的词 | 这条回答内的相邻词对 |
+| --- | --- | --- |
+| 第一条 | 看 地图 | 看→地图 |
+| 第二条 | 看 地图 找 出口 | 看→地图、地图→找、找→出口 |
+| 第三条 | 找 出口 | 找→出口 |
+
+总共读到 8 个词，见过的词只有“看、地图、找、出口”4 种。把三条回答汇在一起，**distinct-1** 是 4/8。要是先在每条内去重再各自打分，三条都会得 1，因为每条内部都没有重复。前一种算法能看见不同回答之间反复用到的词。
+
+相邻两个词组成一个**二元组**。表中一共有 5 个词对位置，其中出现过 3 种词对。Li 等人在 2016 年论文的表 2 里把不同二元组数除以生成的**总词数**，按这个定义，**distinct-2** 是 3/8。如果问题换成“所有词对位置中有多大比例贡献了不同词对”，相应比值是 3/5。写报告时标出分母，才能复算。第一条末尾的“地图”和第二条开头的“看”属于两次独立回答，不能拼成一个词对。[Li 等，表 2 和第 5.2 节](https://aclanthology.org/N16-1014.pdf#page=6)
+
+用下面几行 Python 可以核对表里的四个计数。这里用空格直接给出分词结果；换用模型自己的分词器时，同一个汉语词可能被拆成多个 token，需要同时记录分词规则。
+
+```python
+answers = ["看 地图", "看 地图 找 出口", "找 出口"]
+rows = [answer.split() for answer in answers]
+words = [word for row in rows for word in row]
+pairs = [pair for row in rows for pair in zip(row, row[1:])]
+print(len(words), len(set(words)), len(pairs), len(set(pairs)))
+```
+
+<details>
+<summary>把第三条再收录一次，哪两个分数会变？</summary>
+
+多出来的一条“找 出口”带来两个词和一个相邻位置，没有带来新词或新词对。总词数变成 10，词对位置变成 6。按论文表 2 的口径，distinct-1 从 4/8 降到 4/10，distinct-2 从 3/8 降到 3/10。按词对位置计的另一个比值则从 3/5 变成 3/6。
+
+</details>
+
+比较两套采样策略时，保留相同提示、每题计划生成的条数、实际返回条数和长度，再用相同分词与回答边界计算。只返回空文本时，总词数为零，这两个比值都没有定义。Liu 等人固定采样来源、按不同长度取样，观察到原始指标会受到长度影响。即使某套参数得到更多词种，还要回看回答是否真能帮读者找到出口。[Liu 等，图 1 和第 2 节](https://aclanthology.org/2022.acl-short.86.pdf#page=2)
 
 ## 练习
 
