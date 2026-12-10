@@ -71,7 +71,7 @@ def verify(archive_path):
                         difference=ImageChops.difference(img,old).getbbox()
                     shift="PM" if row["edit"].startswith("target") else "AM"
                     assert difference and boxes[shift][1]<=difference[1]<difference[3]<=boxes[shift][3]
-                    edits.append(dict(file=row["file"],changed_bbox=difference,shift=shift))
+                    edits.append(dict(file=row["file"],changed_bbox=list(difference),shift=shift))
             target=boxes["PM"]
             assert list(target)==row["box"] and target[2]-target[0]==10*row["target"]
             upper=min(boxes.values(),key=lambda box:box[1])

@@ -66,9 +66,9 @@ const alt = computed(() => {
 .shelf-exercise { margin: 1.2rem 0; padding: 1rem; border: 1px solid var(--vp-c-divider); border-radius: .5rem; }
 .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .65rem 1rem; }
 .choices label { display: grid; gap: .2rem; font-weight: 600; }
-.choices select { width: 100%; padding: .35rem; border: 1px solid var(--vp-c-divider); border-radius: .3rem; background: var(--vp-c-bg); color: var(--vp-c-text-1); font: inherit; }
+.choices select { appearance: auto; width: 100%; padding: .35rem; border: 1px solid var(--vp-c-divider); border-radius: .3rem; background: var(--vp-c-bg); color: var(--vp-c-text-1); font: inherit; }
 .figure { position: relative; width: 100%; max-width: 32rem; margin: 1rem auto; }
 .figure img { display: block; width: 100%; height: auto; border-radius: .2rem; }
-.marker { position: absolute; width: .8rem; height: .8rem; border: 2px solid #162430; border-radius: 50%; box-shadow: 0 0 0 2px white; transform: translate(-50%,-50%); pointer-events: none; }
+.marker { position: absolute; width: 2.6%; aspect-ratio: 1; border: 1.5px solid #162430; border-radius: 50%; box-shadow: 0 0 0 1px white; transform: translate(-50%,-50%); pointer-events: none; }
 .shelf-exercise p { margin: .75rem 0 0; }
 </style>

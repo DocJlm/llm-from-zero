@@ -48,3 +48,5 @@ sources:
 门店图还多一层难处。横轴先定到 2020 年，再按图例选到西欧的蓝色段；位于它上方的北美段也是 47。哪怕将容差收紧为零，错读北美仍能拿满分。要检验所用证据，可以让答题者给出指向那一段的点，再只改一个地区的数据重问一次。试一试[只改早班归还量](../labs/shelf-chart#change-one-bar)时，同样的现象会怎样暴露。[门店原始数据表](https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/ChartQA%20Dataset/test/tables/multi_col_803.csv)
 
 [Claude 3 与 3.5 Sonnet 的视觉表](../models/claude-vision#june-chart-score)引用了图表问答的宽松准确率。比较发布成绩可以从这些规则出发；要分析具体型号错读了多少图例，还需要它在相同问题上的实际作答和证据位置。
+
+复核代码时还会遇到第三种情况。作者仓库里 VL-T5 训练器的一条验证路径会把提交与参考都转成字符串、去掉首尾空白，再判断两者是否相同。因此，参考是 0.57、提交是 0.59 时，这条代码判错，按论文给出的 5% 数值规则则判对。代码还按实际收到的题号计分；要对完整题集报告结果，需先核对提交是否齐全。核读一份结果时，应追到它实际调用的入口。[固定的验证调用](https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/Models/VL-T5/src/vqa.py#L369-L379) · [字符串比较](https://github.com/vis-nlp/ChartQA/blob/044eabfc306abfe9340c5741f0093aefc5973d06/Models/VL-T5/src/vqa_data.py#L619-L632)
