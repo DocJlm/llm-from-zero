@@ -10,6 +10,7 @@ prerequisites:
     title: 读懂第一次训练结果
     link: ./reading-training-results
 related:
+  - lab-answer-routing
   - course-data-splits-generalization
   - course-language-model-evaluation
   - course-positional-information
@@ -182,6 +183,8 @@ UNK 比例很高，自然会想到把字符方案换成字节方案。这样可�
 - 改容量时，相同参数初始化已不可能逐项对应。应说明初始化分布、预算和多个随机种子的安排，而非声称只要种子相同就完全公平。
 
 等这些比较条件说清楚，再决定是否需要 GPU。硬件能让试验跑得更大、更快，不能替我们决定应比较什么。
+
+这两份正式检查点还可以放进同一个离线服务实验。保持每道题的输入和标签，再固定两种分配使用长窗口的次数，就能比较“把长窗口给谁”的影响。[392 个目标的双检查点实验](../../labs/answer-routing#matched-budget)
 
 ## 练习
 

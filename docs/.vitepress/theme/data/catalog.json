@@ -18024,6 +18024,7 @@
       }
     ],
     "related": [
+      "model-gpt5-routing",
       "paper-o1-learning-to-reason",
       "course-test-time-compute",
       "course-reasoning-model-pipeline",
@@ -18086,6 +18087,90 @@
     ],
     "slug": "papers/o1-learning-to-reason",
     "link": "/zh-cn/papers/o1-learning-to-reason"
+  },
+  {
+    "id": "model-gpt5-routing",
+    "title": "GPT-5 首发系统，谁来决定这道题走哪条路",
+    "description": "从首发系统卡的模型名称和路由器入手，区分一次对话的整体成绩、被选分支的成绩、推理预算和可见回答的篇幅。",
+    "kind": "model",
+    "part": "推理模型与系统评测",
+    "order": 369,
+    "family": "OpenAI GPT",
+    "versions": [
+      "GPT-5 首发系统，2025 年 8 月",
+      "GPT-5 System Card，arXiv v1"
+    ],
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "model-openai-reasoning",
+        "title": "o1 与 o3 的作答预算和工具条件",
+        "link": "./openai-reasoning"
+      }
+    ],
+    "related": [
+      "lab-answer-routing",
+      "course-training-controlled-experiments",
+      "course-test-time-compute",
+      "model-gpt4-to-omni"
+    ],
+    "sources": [
+      {
+        "title": "Introducing GPT-5",
+        "url": "https://openai.com/index/introducing-gpt-5/",
+        "version": "2025-08-07，统一系统、选择信号、使用限额后的处理"
+      },
+      {
+        "title": "GPT-5 System Card",
+        "url": "https://openai.com/index/gpt-5-system-card/",
+        "version": "2025-08-07 网页，系统角色、API 与产品范围、模型对应表"
+      },
+      {
+        "title": "OpenAI GPT-5 System Card",
+        "url": "https://arxiv.org/abs/2601.03267v1",
+        "version": "v1，封面与 PDF 物理第 5 页，正文页码 4，表 1"
+      },
+      {
+        "title": "Introducing GPT-5 for developers",
+        "url": "https://openai.com/index/introducing-gpt-5-for-developers/",
+        "version": "2025-08-07，推理预算、CharXiv 的工具条件与可见回答篇幅"
+      }
+    ],
+    "slug": "models/gpt5-routing",
+    "link": "/zh-cn/models/gpt5-routing"
+  },
+  {
+    "id": "lab-answer-routing",
+    "title": "把 392 个目标分给两个模型",
+    "description": "用两个已训练的 CPU 检查点逐目标前向，固定长分支次数和输入形状，比较两种分配的命中数与负对数概率。",
+    "kind": "lab",
+    "part": "推理系统与配对实验",
+    "order": 370,
+    "hardware": "默认只需 Python 标准库；重新取两路预测使用单线程 CPU 与 PyTorch 2.8.0，单卡和多卡测量另有设计。",
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "code": "labs/191-answer-routing",
+    "prerequisites": [
+      {
+        "id": "course-training-controlled-experiments",
+        "title": "先固定目标再比较上下文",
+        "link": "/zh-cn/course/07-first-training/designing-controlled-experiments"
+      }
+    ],
+    "related": [
+      "model-gpt5-routing",
+      "model-openai-reasoning",
+      "course-inference-benchmark"
+    ],
+    "sources": [
+      {
+        "title": "GPT-5 System Card",
+        "url": "https://openai.com/index/gpt-5-system-card/",
+        "version": "采用首发系统中路由器选择模型的设问；下文输入与检查点均来自本书 Lab32"
+      }
+    ],
+    "slug": "labs/answer-routing",
+    "link": "/zh-cn/labs/answer-routing",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/191-answer-routing"
   },
   {
     "id": "course-two-layer-representations",
@@ -19455,6 +19540,7 @@
       }
     ],
     "related": [
+      "lab-answer-routing",
       "course-data-splits-generalization",
       "course-language-model-evaluation",
       "course-positional-information",

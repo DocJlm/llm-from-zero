@@ -16,6 +16,7 @@ prerequisites:
     title: GPT-4 至 GPT-4o 的发布与测量条件
     link: ./gpt4-to-omni
 related:
+  - model-gpt5-routing
   - paper-o1-learning-to-reason
   - course-test-time-compute
   - course-reasoning-model-pipeline
@@ -64,6 +65,8 @@ sources:
 到了 2025 年 4 月，o3 和 o4-mini 的发布文展示了另一种花费预算的方式。对于 AIME 2025，页面既有**不调用工具**的图，也有**允许使用 Python 解释器**的结果。无工具图把估计的推理成本放在横轴，分数放在纵轴。o3 和 o1 各有低、中、高三个设置；另一图把 o4-mini 与 o3-mini 放在一起。图上“高”是各自的设置标签，不提供两者使用相同数量 token 的证明。[无工具图与测试说明](https://openai.com/index/introducing-o3-and-o4-mini/)
 
 允许 Python 时，作者给出的单次提交结果为 o3 的 98.4% 和 o4-mini 的 99.5%；八份候选取共识时，两者均为 100%。允许使用解释器，是在解题时多给一种可以执行的操作；共识投票，则是生成候选后决定交哪一个答案。两者改变的环节不同。这个 100% 针对指定题集与配置，更换题目或取消工具后，需要重新测量。[允许解释器的 AIME 2025 结果](https://openai.com/index/introducing-o3-and-o4-mini/)
+
+当系统可以在两条回答路线中自动选择，就还要记录这道题被送往哪一路。[GPT‑5 首发系统的路由问题](./gpt5-routing)
 
 ## 怎样自己比较两种做法
 
