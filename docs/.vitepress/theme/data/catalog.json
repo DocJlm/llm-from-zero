@@ -18583,6 +18583,99 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/194-card-points"
   },
   {
+    "id": "model-tulu-post-training",
+    "title": "Tülu 怎样从示范回答走到可核验的奖励",
+    "description": "辨认示范、成对偏好和可验证奖励各自需要的训练样本，用真实发布件的输出头形状区分会续写的策略和只给一项分数的模型。",
+    "kind": "model",
+    "part": "开放后训练与指令遵循",
+    "order": 381,
+    "family": "Ai2 Tülu",
+    "versions": [
+      "初代 Tülu 与 Tülu 2 的混合示范、DPO 分支",
+      "Llama 3.1 Tülu 3 的 8B、70B、405B 发布件",
+      "Tülu 3.1 8B 的最终强化学习更新"
+    ],
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-direct-preference-optimization",
+        "title": "怎样比较两份完整回答",
+        "link": "/zh-cn/course/10-finetuning/direct-preference-optimization"
+      }
+    ],
+    "related": [
+      "paper-tulu-3",
+      "model-olmo-history",
+      "lab-glm45-reward-gradients"
+    ],
+    "sources": [
+      {
+        "title": "How Far Can Camels Go?",
+        "url": "https://arxiv.org/abs/2306.04751v1",
+        "version": "初版，第 4 页的人工与混合示范数据"
+      },
+      {
+        "title": "Camels in a Changing Climate",
+        "url": "https://arxiv.org/abs/2311.10702v1",
+        "version": "初版，开篇的 Llama 2、SFT 和 DPO 发布分支"
+      },
+      {
+        "title": "Tülu 3: Pushing Frontiers in Open Language Model Post-Training",
+        "url": "https://arxiv.org/abs/2411.15124v5",
+        "version": "v5，表 6、15、23，偏好目标与基于可验证奖励的训练"
+      },
+      {
+        "title": "8B 最终策略与后续更新",
+        "url": "https://huggingface.co/allenai/Llama-3.1-Tulu-3.1-8B/blob/46239c2d07db76b412e1f1b0b4542f65b81fe01f/README.md",
+        "version": "3.1 模型卡与对比图；8B 各阶段和更大规模的发布件分别核对"
+      }
+    ],
+    "slug": "models/tulu-post-training",
+    "link": "/zh-cn/models/tulu-post-training"
+  },
+  {
+    "id": "paper-tulu-3",
+    "title": "带读 Tülu 3，一条回答究竟算过了几条要求",
+    "description": "从表 15 的偏好数据、式 6 的长度分母和两处 IFEval 标签读到真实计分代码，手算三份答卷的四种分数。",
+    "kind": "paper",
+    "part": "偏好训练与可核验评测",
+    "order": 382,
+    "originalTitle": "Tülu 3: Pushing Frontiers in Open Language Model Post-Training",
+    "originalUrl": "https://arxiv.org/abs/2411.15124v5",
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-direct-preference-optimization",
+        "title": "偏好对与回答的对数概率",
+        "link": "/zh-cn/course/10-finetuning/direct-preference-optimization"
+      }
+    ],
+    "related": [
+      "model-tulu-post-training",
+      "lab-glm45-reward-gradients",
+      "course-group-relative-policy-optimization"
+    ],
+    "sources": [
+      {
+        "title": "Tülu 3 原报告",
+        "url": "https://arxiv.org/abs/2411.15124v5",
+        "version": "v5，表 6、15、23，式 5、6 与图 18"
+      },
+      {
+        "title": "Open Instruct 的 DPO 函数",
+        "url": "https://github.com/allenai/open-instruct/blob/70859d52751b7d778cfa51c6f277802d1eceab6b/open_instruct/dpo_utils.py",
+        "version": "固定实现的错位、有效标签、两种回答内归约与 DPO 损失"
+      },
+      {
+        "title": "OLMES 的 IFEval 实现",
+        "url": "https://github.com/allenai/olmes/blob/a5d196f109ec2a1fa9e8247fddce3ae4bf5b1598/oe_eval/dependencies/ifeval/utils.py",
+        "version": "同期实现中的严格、宽松和按题或按约束汇总"
+      }
+    ],
+    "slug": "papers/tulu-3",
+    "link": "/zh-cn/papers/tulu-3"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",

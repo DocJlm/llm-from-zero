@@ -292,6 +292,8 @@ print("所有样本位置0的梯度总量:", logits.grad[:, 0].abs().sum().item(
 
 ## 回答内求和，比较之间平均
 
+另一种做法是先把每份回答的分数除以它自己的有效长度。[Tülu 3 的式 6 与这四对回答](../../papers/tulu-3#two-response-lengths)可以用同一个实验包复算；先看清本节选用的求和口径。
+
 实验使用四对作者固定的偏好：
 
 | pair | prompt | chosen | rejected |
