@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const microbatches = outputStem === 'microbatch'
+const byteScores = outputStem === 'byte-scores'
+const microbatches = outputStem === 'microbatch' || byteScores
 const shelfChart = outputStem === 'shelf-chart' || microbatches
 const r1Family = outputStem === 'r1-family' || shelfChart
 const routing = outputStem === 'reasoning-budgets' || r1Family
@@ -264,6 +265,11 @@ if (microbatches) {
   expected.set('同一行日志',book+'papers/ultrascale-pipeline#logged-and-backward')
   expected.set('改排程和分母',book+'labs/microbatch-reduction#pick-the-denominator')
   expected.set('零个有效位置为什么还要回消息',book+'labs/microbatch-reduction#empty-microbatch')
+}
+if (byteScores) {
+  const course = '/llm-from-zero/zh-cn/course/'
+  expected.set('为什么会被计成六个字节',course+'05-text-language/perplexity#pieces-before-text')
+  expected.set('实际用了几个',course+'07-first-training/reading-training-results#whole-eval-steps')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
