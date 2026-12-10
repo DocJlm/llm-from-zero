@@ -22,3 +22,9 @@
 - [Azure 产品条款的 TTS 段](https://www.microsoft.com/licensing/terms/en-US/productoffering/MicrosoftAzureServices/MCA)对使用指定付费服务生成的预置神经语音输出有明确条款。这两份文件没有经过该服务。[Microsoft Q&A 上的相关讨论](https://learn.microsoft.com/en-us/answers/questions/326449/using-microsoft-tts-for-commercial-use)也没有提供针对 Huihui Desktop 的正式许可文本。
 
 **公开分发依据仍待核实。** 本批维持私有备份和原件不变。若能取得覆盖网页播放、ZIP 下载和 Git 仓库公开的依据，将其和这两份原件一起归档。若改用可公开的新录音，需要重新听核，并更新时长、帧数、转写实验及证据引用，旧音频的听核结果不能移给新录音。公开原仓库时还要把旧提交里的副本纳入处理范围。本次未重写历史、联系第三方或产生语音服务费用。
+
+## 同名 Huihui 的软件包核对
+
+2026-12-10。按 Lab114 合成记录中的完整 token 路径回读 Windows 注册项。显示名为 `Microsoft Huihui Desktop - Chinese (Simplified)`，语音资源指向系统目录下的 `Speech_OneCore/Engines/TTS/zh-CN/M2052Huihui`。Windows 服务组件目录可见中文 TextToSpeech 清单。微软也把 Huihui 列在 Windows 简体中文语音表内。[生成记录](../../labs/114-multimodal-evidence/material-b-v1/speech-generation.json) · [Windows 语音目录](https://support.microsoft.com/en-gb/accessibility/windows/narrator/appendix-a-supported-languages-and-voices)
+
+微软另有 Speech Platform Runtime Languages 11 的下载项 `MSSpeech_TTS_zh-CN_HuiHui.msi`。已在下载页定位配套 RTF，取回原件，SHA-256 为 `7ba59a973cf36e4ffebbcd502faeb964c2a67d4603b2715e46eb1ef5994d527d`。实际读了英语与简中段落。两者把这个补充程序的使用条件接回相应 Speech Platform Runtime 或 SDK 的许可；简中段落还写明 v10.1。仅凭 Huihui 名称和版本数字，无法把这份电话语音补充程序条款适用到本次由 Windows 桌面语音生成的两个 WAV。本次只取许可原文，没有安装语音包。两份原件的公开分发依据仍待确认。[Runtime 11 语言包目录](https://www.microsoft.com/en-us/download/details.aspx?id=27224) · [原始许可 RTF](https://download.microsoft.com/download/4/0/d/40d6347a-afa5-417d-a9bb-173d937beed4/TTS%20Supplement%20License.rtf)
