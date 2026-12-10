@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 继续运行，原仓库维持私有。第 1511 节新版已完成[本地分包预演](research/first-edition-review/bind-result-rehearsal.md)。普通版 `56e52e793` 与预演起点 `0e106cb4c` 的六项 Git 输入一致，沿用 618 项测试结果。[成品核对](research/first-edition-review/bind-result-summary.json)覆盖 509 个目录页、20,030 处数学片段、148 个现用 ZIP 和 457 条查询。站点 716,933,814 字节，另留 29 个附件。三个模拟视口从搜索打开新练习，实际下载后逐项比对 [943 个包内文件](research/first-edition-review/bind-result-workbook.json)。预览已关闭，未上传、部署、公开或做真机验收。
+>
+> [工程实践附录](research/first-edition-review/../reading/easy-vibe-engineering-20261210.md)的 18 份译本和[检索增强教程](research/first-edition-review/../reading/easy-vibe-stage3-rag-20261210.md)的 9 份译本已按选段归档，没有增加全文通读数。[507 条待核路径与原文笔记](research/first-edition-review/../reading-audit-20261108/stage-canonical-rows.json)分属 58 篇原文。下一批可从第三阶段 `core-skills/mcp` 与 `core-skills/long-running-tasks` 开始，另继续相关 Notebook、练习、家族资料、全书审校与首版验收。
+>
+> Lab114 已有用户整段听核，[两段原声的分发清单](research/first-edition-review/huihui-distribution.md)另核到 10 个散文件及 Lab184 的页面下载包，旧提交亦含原件。Windows Huihui Desktop 输出的公开分发依据仍待落实。保留原件及其听核，未将该确认用于词级对齐或公开许可。
+
 > 2026-12-10，Goal 保持 active，原私有仓库持续备份。第 1511 节新增[只改候选版本的对照练习](research/first-edition-review/bind-result.md)。[新版读者包](research/first-edition-review/part15-control-bundle.json)共 943 项，只有这一课正文改变。解压后重跑七组测试、70 条轨迹与 20 项输入诊断，[另核五组提议参数和独立查表](research/first-edition-review/bind-result-data.json)。区分 567 份逐字节相同文件、70 份去除实测耗时后相符的记录与两份有历史差异的说明和测试文件。未做模型推理，旧独立审阅不覆盖新增练习。
 >
 > [普通构建](research/first-edition-review/bind-result-render.json)输入 `56e52e793`，618 项测试通过。509 个目录页、12,100 处中文正文内链、2,018 条来源记录、20,030 处公式、9,154 个搜索目标、457 条查询、148 个下载包。三种模拟视口共 21 组字号与宽度，另核复制和下载。预览已关闭。大分块提示仍在。未重跑 428 页浏览器巡检、真机与公网验收。分包预演起点 `3ac0f0813` 早于本次更新，新包发布前需再预演。未上传附件、部署或公开。

@@ -712,3 +712,9 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 第 1511 节的候选编号与版本
 
 2026-12-10。[把第二次决策的版本改成 v2](./bind-result.md)核对固定工作流实际传下去的参数。[解压复跑](./bind-result-data.json)含七组检查、70 条轨迹和五组独立查表。[普通站点核验](./bind-result-render.json)覆盖 457 条查询与新版实验包。分包预演仍须更新。另见[人工智能附录十篇的 79 个译本记录](../reading/easy-vibe-ai-appendix-20261210.md)与[按字节复核分词的结果](../reading/easy-vibe-ai-tokens-20261210.json)。固定文本清单余 534 条待核。
+
+## 第 1511 节的分包预演与语音材料分发范围
+
+2026-12-10。[分包预演](bind-result-rehearsal.md)已包含新版实验包。[逐项证据](bind-result-summary.json)核对普通版和分包版的数学片段、搜索及下载。三个视口由实际搜索结果进入第 1511 节，各自下载并核对 943 个包内文件。未公开或部署。[Lab114 原声分发清单](huihui-distribution.md)列明两段已听核语音出现在 Lab184 页面、ZIP 和既有 Git 历史。公开许可尚待核实。
+
+[阅读断点](../reading-audit-20261108/stage-canonical-rows.json)把剩余 507 条路径定位到 58 篇已读简中原文。此次只给[工程实践](../reading/easy-vibe-engineering-20261210.md)和[检索增强](../reading/easy-vibe-stage3-rag-20261210.md)实际对照的 27 份译本增加重复映射。
