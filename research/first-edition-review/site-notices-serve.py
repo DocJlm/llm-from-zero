@@ -53,8 +53,28 @@ def check(mode,cli,folder):
                 assert evidence==ordinary
                 files=import_module("pages-rehearsal").compare_downloads(folder,read(HERE/"site-notices-build.json"),receipt)
                 assert files["checked_zip_targets"]==158
+                routes=import_module("context-routes").check(folder/"pages")
+                assert not routes["missing"] and routes==read(HERE/"context-routes-complete.json")
+                prod=import_module("production-links-20261209")
+                prod.DIST=folder/"pages"
+                links=prod.check()
+                assert links["page_count"]==533 and not links["unresolved_body_targets"] and not links["mismatches"]
+                media=import_module("shelf-edition-assets")
+                catalog=read(prod.CATALOG)
+                assets=media.audit(folder/"pages",catalog)
+                assert assets==media.audit(media.NORMAL,catalog)
+                assets.pop("pages")
+                subprocess.run(["node","--max-old-space-size=6144",str(HERE/"search-parts-pages.mjs"),
+                                str(folder),"site-notices"],cwd=ROOT,check=True,timeout=600)
+                queries=read(HERE/"site-notices-pages.json")
+                assert queries["probes"]==538 and not queries["changedTop16"]
+                pagers=import_module("course-pagers").verify(cli,folder,"site-notices")
+                write(HERE/"site-notices-pagers.json",pagers)
                 write(HERE/"site-notices-staged.json",dict(commit=receipt["commit"],manifest=receipt["manifest_sha256"],
-                      ordinary_report=digest(HERE/"site-notices-ordinary.json"),downloads=files,uploaded=False))
+                      ordinary_report=digest(HERE/"site-notices-ordinary.json"),downloads=files,uploaded=False,
+                      body_links=links["body_local_links"],fragments=links["local_fragments"],assets=assets,
+                      queries=queries["probes"],forward=pagers["forward"],backward=pagers["backward"],
+                      boundaries=len(pagers["part_boundaries"])))
         finally:
             proc.terminate()
             proc.wait(timeout=30)

@@ -39,7 +39,7 @@ def check(dist):
                 queue.append(target)
     missing=sorted(set(edges)-paths.keys())
     return dict(catalog_sha256=digest(prod.CATALOG),articles=len(rows),edges=sum(map(len,edges.values())),
-                reached=sorted(Counter(r["kind"] for r in rows if r["slug"] in paths).items()),
+                reached=[list(pair) for pair in sorted(Counter(r["kind"] for r in rows if r["slug"] in paths).items())],
                 missing=missing,paths={k:paths[k] for k in sorted(paths) if not k.startswith("course/")},
                 scope="Shortest article-to-article paths from any course via rendered main, prerequisites and related links; resource articles included, directory and global menus excluded.")
 
