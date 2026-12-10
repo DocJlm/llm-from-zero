@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const nemotronWidth = outputStem === 'nemotron-width'
+const historyState = outputStem === 'history-state'
+const nemotronWidth = outputStem === 'nemotron-width' || historyState
 const probeStorage = outputStem === 'probe-storage' || nemotronWidth
 const teacherGuard = outputStem === 'teacher-guard' || probeStorage
 const m4Cache = outputStem === 'm4-cache' || teacherGuard
@@ -339,6 +340,16 @@ if (nemotronWidth) {
   expected.set('五个发布版本',page+'five-releases')
   expected.set('一百万个位置要留多少键和值',page+'attention-bytes')
   expected.set('各跟谁学',page+'two-successors')
+}
+if (historyState) {
+  const ds='/llm-from-zero/zh-cn/models/deepseek-shared-history#'
+  const qwen='/llm-from-zero/zh-cn/models/qwen-hybrid-state#'
+  expected.set('里面哪几个位置能读',ds+'which-positions')
+  expected.set('向谁借键值',ds+'two-owners')
+  expected.set('890 字节从哪几项加出来',ds+'bytes-per-token')
+  expected.set('半句以后从哪一个数续算',qwen+'carry-one-number')
+  expected.set('第四层各做什么',qwen+'fourth-slot')
+  expected.set('只取四份门参数',qwen+'four-gate-tensors')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
