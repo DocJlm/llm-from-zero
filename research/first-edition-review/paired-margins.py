@@ -43,8 +43,12 @@ def section_check():
     assert actual == "84 4 170"
     targets = expected_bounds(1000, 913, 917)
     assert (len(targets), min(targets), max(targets)) == tuple(map(int, actual.split()))
-    tables = [[int(v.strip()) for v in row.strip("|").split("|")[1:]]
-              for row in section.splitlines() if row.startswith(("| 甲答对", "| 每道题"))]
+    categories = ("两方都对", "仅甲答对", "仅乙答对", "两方都错", "对错不同")
+    columns = []
+    for label in categories:
+        row, = [line for line in section.splitlines() if line.startswith("| " + label + " |")]
+        columns.append([int(v.strip()) for v in row.strip("|").split("|")[1:]])
+    tables = [list(column) for column in zip(*columns, strict=True)]
     for both, a, b, neither, diff in tables:
         assert (both+a, both+b, sum((both,a,b,neither)), a+b) == (913,917,1000,diff)
     assert [row[-1] for row in tables] == [min(targets), max(targets)]
