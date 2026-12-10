@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 保持 active，原私有仓库继续备份。第 1311 节新增[六个等待区间的复算](research/first-edition-review/client-queue.md)。按旧 CPU 档案的 24 条任务偏移量独立分段计算，核对读者汇总命令与正文脚本。第一轮历时 12.054 秒，六题累计 30.127 任务秒，窗口内平均 2.499 题等待。Python 3.12.4 和 3.13.7 结果一致。未重新推理或评分，客户端等待不能说明服务端排队。
+>
+> [普通构建与站点检查](research/first-edition-review/client-queue-render.json)输入 `eaeaf36af`，618 项测试通过，509 个目录页、12,095 处中文正文区内链、2,018 条来源记录、20,030 个静态公式、9,150 个搜索目标、451 条查询、148 个 ZIP。第 1311 节[三种模拟宽度](research/first-edition-review/client-queue.json)核标题、复制、输出和两个包的下载，21 组字号与宽度。预览已关闭。仍有大分块提示。未重跑 428 页浏览器巡检、真机或公网验收。分包预演 `3819ec292` 早于本批，发布前需更新。未部署、未公开。
+>
+> [后端附录九篇 63 份译本](research/first-edition-review/../reading/easy-vibe-server-20261210.md)均对位到已有简中通读记录，四篇英文逐行读，59 份按实际选段登记。另做[报文字节与序列化反例](research/first-edition-review/../reading/easy-vibe-server-wire-20261210.md)和[计费、TTL 与队列算术](research/first-edition-review/../reading/easy-vibe-server-arithmetic-20261210.json)。[固定文本清单](research/first-edition-review/../reading-audit-20261108/text-queue.json)尚余 777 条待核。接下来读 `appendix/5-data/data-governance.md` 七版，简中见[第 9 批](research/first-edition-review/../reading/easy-vibe-root-09.jsonl)第 2 行。再读 `data-tracking.md` 九版，简中见[第 21 批](research/first-edition-review/../reading/easy-vibe-root-21.jsonl)第 3 行。继续相关教程、Notebook 与练习、跨编技术审校、家族资料更新、许可、发布构建与线上验收。
+
 > 2026-12-10，Goal 保持 active，原私有仓库持续备份。第 501 和 1514 节联动[标题长度练习](research/first-edition-review/text-limits.md)。Lab96 v8 输入 160 个 🙂 时标题只留下 80 个。v9 按码点判限，超限保留原文。[六类输入共 108 次](research/first-edition-review/text-limits.json)，另核[三次修订与六组双线程检查](research/first-edition-review/text-limits-replay.json)。[读者 ZIP](research/first-edition-review/part15-control-bundle.json)已换为 v9，wheel 文件名沿用旧版，请在新虚拟环境安装。旧版证据按提交保留。未调用真实模型，未重跑所有产品案例。此前独立审阅未覆盖新增练习。
 >
 > [两列版普通构建](research/first-edition-review/text-limits-render.json)输入 `68ed69684`，618 项测试通过。第 501 节四列版初测见 `9b9167852`。改版后 320、390 和 1280 宽模拟视口的 21 组表格尺寸无需横滑。核 509 个目录页、12,093 处中文正文区内链、2,018 条来源记录、20,030 个静态公式、9,148 个搜索目标、448 条查询及 148 个 ZIP。预览已关闭。仍有大分块提示，未重跑 428 页浏览器巡检、真机或公网验收。分包预演 `3819ec292` 早于本批，发布前需更新。未公开、未部署。

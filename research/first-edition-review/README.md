@@ -696,3 +696,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 第 501 和 1514 节的标题长度
 
 2026-12-10。[标题计数与复跑](./text-limits.md)记录 v8 截短、v9 六种输入和[按原文保存与重开](./text-limits-replay.json)。[两列表格与全站核对](./text-limits-render.json)覆盖三种模拟视口、标题计数示例、两节互链与下载、448 条搜索。新增[三篇后端教程的译本对读](../reading/easy-vibe-backend-comparison-20261210.md)，[固定清单](../reading-audit-20261108/text-queue.json)还剩 840 条缺精确记录。
+
+## 第 1311 节的本地排队
+
+2026-12-10。[用两个分母读六条等待](./client-queue.md)从实验包与 CPU 档案复算四轮时间，再用任务提交和工作线程开始处理的时刻独立核对。[页面与构建证据](./client-queue-render.json)含 451 条查询及两份下载。另见[后端附录九篇的 63 份译本记录](../reading/easy-vibe-server-20261210.md)与[报文长度、压缩和序列化检查](../reading/easy-vibe-server-wire-20261210.md)。固定文本清单余 777 条待核。
