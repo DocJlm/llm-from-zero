@@ -55,14 +55,14 @@ def check(mode,cli,folder,review="site-notices"):
                 ordinary=read(HERE/"site-notices-ordinary.json")
                 assert evidence==ordinary
                 files=import_module("pages-rehearsal").compare_downloads(folder,read(HERE/(review+"-build.json")),receipt)
-                assert files["checked_zip_targets"]==158
+                assert files["checked_zip_targets"]==read(ROOT/"research/reader-archive-audit-v1/production-downloads.json")["archives"]
                 routes=import_module("context-routes").check(folder/"pages")
                 route_source="context-routes-complete" if review=="site-notices" else review+"-routes"
                 assert not routes["missing"] and routes==read(HERE/(route_source+".json"))
                 prod=import_module("production-links-20261209")
                 prod.DIST=folder/"pages"
                 links=prod.check()
-                assert links["page_count"]==533 and not links["unresolved_body_targets"] and not links["mismatches"]
+                assert links["page_count"]==len(read(prod.CATALOG)) and not links["unresolved_body_targets"] and not links["mismatches"]
                 media=import_module("shelf-edition-assets")
                 catalog=read(prod.CATALOG)
                 assets=media.audit(folder/"pages",catalog)
@@ -76,6 +76,12 @@ def check(mode,cli,folder,review="site-notices"):
                 pagers=import_module("course-pagers").verify(cli,folder,review)
                 write(HERE/(review+"-pagers.json"),pagers)
                 source_links=import_module("model-source-links").verify_rendered(folder/"pages") if review=="pythia-release" else None
+                if review=="m4-cache":
+                    source_links=import_module("model-source-links").verify_rendered(folder/"pages","m4-cache-source-links.json")
+                    paper=import_module("paper-original-links").rendered(folder/"pages", read(HERE/"paper-original-links-20261211.json"))
+                    assert paper==read(HERE/"paper-original-ordinary.json")
+                    build.paper_directory(cli,port,mode)
+                    assert read(HERE/"paper-original-staged-browser.json")==read(HERE/"paper-original-ordinary-browser.json")
                 write(HERE/(review+"-staged.json"),dict(commit=receipt["commit"],manifest=receipt["manifest_sha256"],
                       ordinary_report=digest(HERE/"site-notices-ordinary.json"),downloads=files,uploaded=False,
                       body_links=links["body_local_links"],fragments=links["local_fragments"],assets=assets,
@@ -91,8 +97,8 @@ if __name__=="__main__":
     parser.add_argument("mode",choices=["development","staged"])
     parser.add_argument("cli")
     parser.add_argument("--folder",type=Path)
-    parser.add_argument("--review",choices=("site-notices","pythia-release"),default="site-notices")
+    parser.add_argument("--review",choices=("site-notices","pythia-release","m4-cache"),default="site-notices")
     args=parser.parse_args()
     if args.mode=="development" and args.review!="site-notices":
-        parser.error("The Pythia rehearsal uses the staged production output.")
+        parser.error("This rehearsal uses the staged production output.")
     check(args.mode,args.cli,args.folder,args.review)

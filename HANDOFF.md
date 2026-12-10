@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-11 MiniMax M4、MFlashKV 与 Lab196 已进入普通站和本地分包
+
+[三页读者路径与实验](research/first-edition-review/m4-cache.md)已从选块原理接到作者的延迟门槛和可下载的 CPU 文件练习。三种缓存容量分别读 9、6、4 次，均对到逐坐标参考。两套页面各实走三档宽度的 189 组状态。当前 536 个目录页、547 条查询、159 个 ZIP 和阅读位置恢复均有范围明确的验收记录。
+
+[全部 141 张带读卡片](research/first-edition-review/paper-original-links-20261211.md)已对回 139 个不同的原文入口，98 篇模型专题的 394 个来源地址均取得响应。Datawhale 的 [LLaVA 图 20-5 与附录](research/first-edition-review/../reading/base-llm-llava-table-20261211.md)及 [GRPO 两版标签](research/first-edition-review/../reading/diy-grpo-length-labels-20261211.md)已有原图、原文与实际复算。继续按原方案审校家族技术深度、实验复现及首版剩余范围。仓库维持私有，Pages 分包未上传。
+
 ## 2026-12-11 Pythia 多种子、模型专题来源与 M4 更新底稿
 
 [Pythia 三页与 CPU 练习](research/first-edition-review/pythia-release.md)已在普通站与本地分包走通。69 个发布仓库的保存日程已核，160M 十组模型各取三个训练步的实存片段；410M 从 44 份终点 JSON 中辨认出十条对应轨迹。全新缓存重新取得 254 份固定输入，复算结果逐字节相同。

@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const pythiaRelease = outputStem === 'pythia-release'
+const m4Cache = outputStem === 'm4-cache'
+const pythiaRelease = outputStem === 'pythia-release' || m4Cache
 const notices = outputStem === 'site-notices' || pythiaRelease
 const smolViews = outputStem === 'smol-views' || notices
 const tulu = outputStem === 'tulu-reader' || smolViews
@@ -306,6 +307,15 @@ if (pythiaRelease) {
   expected.set('两次实验真的从同一处出发吗',book+'models/pythia#seed-starting-weights')
   expected.set('哪十份报告才是十次训练',book+'papers/pythia#ten-seed-reports')
   expected.set('把十条训练轨迹放回同一道题单',book+'labs/checkpoint-observer#seed-median')
+}
+if (m4Cache) {
+  const book='/llm-from-zero/zh-cn/'
+  expected.set('为什么提前两层就知道要读什么',book+'models/minimax-m4#two-layer-selection')
+  expected.set('一块历史为什么正好是 4 KiB',book+'models/minimax-m4#one-kv-page')
+  expected.set('毫秒各是哪一组',book+'papers/mflashkv#same-load')
+  expected.set('延迟门槛一改',book+'papers/mflashkv#latency-gate')
+  expected.set('哪一块需要真的读回来',book+'labs/lookahead-kv#cache-walk')
+  expected.set('读了多少和等了多久',book+'labs/lookahead-kv#two-clocks')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
