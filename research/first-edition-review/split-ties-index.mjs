@@ -43,7 +43,8 @@ const loader = makeLoader(globalThis,p=>files.get(p.fileName))
 const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
-const review = process.argv[2] ?? 'split-ties'
+const outputStem = process.argv[2] ?? 'split-ties'
+const review = outputStem === 'kimi-sparse' ? 'feedback-agreement' : outputStem
 assert.ok(['split-ties','part12-profiling','part12-recompute','flow-tracking','reading-address','resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue','joint-evidence','bind-result','feedback-agreement'].includes(review))
 const expected = new Map([
   ['只换平票规则',anchor],
@@ -122,6 +123,11 @@ if (review==='feedback-agreement') {
   expected.set('怎样查出助手在附和',section)
   expected.set('核对分母和两次判断',section)
 }
+if (outputStem === 'kimi-sparse') {
+  const section = '/llm-from-zero/zh-cn/models/kimi-k3#sparse-positions'
+  expected.set('怎样从长材料里挑位置', section)
+  expected.set('多选一个位置', section)
+}
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
 try {
@@ -140,5 +146,5 @@ try {
 const result={asset,checker:sha(readFileSync(new URL(import.meta.url))),parts:parts.length,terms:full.index.length,
   source:header.sourceSHA256,priorChecks:checks.length,hits,result_sha256:hash.digest('hex'),
   scope:'入口清单与分组取自普通构建。核每组 HTTP 字节、摘要及还原后的全索引。旧查询仅复用输入，在同一构建内对照全量和按需结果，另按 hits 记录所选章节的目标排名。'}
-writeFileSync(new URL(review+'-index.json',import.meta.url),JSON.stringify(result,null,2)+'\n')
+writeFileSync(new URL(outputStem+'-index.json',import.meta.url),JSON.stringify(result,null,2)+'\n')
 console.log(result.parts,result.terms,result.priorChecks,result.hits)

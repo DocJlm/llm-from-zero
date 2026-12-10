@@ -8,7 +8,8 @@ order: 112
 family: Kimi
 versions:
   - Kimi K3固定技术报告与HF参考实现
-sourceChecked: 2026-09-20
+  - Kimi K3.1 Pro模型卡与稀疏注意力配置
+sourceChecked: 2026-12-10
 prerequisites:
   - id: model-kimi-linear
     title: Kimi Linear：关联记忆与混合注意力
@@ -31,6 +32,12 @@ sources:
   - title: Kimi K3固定配置及参考代码
     url: https://huggingface.co/moonshotai/Kimi-K3/tree/f831ab66814297da540d832a5235f8e904f29d06
     version: f831ab6；选定11份小文件，无权重
+  - title: Kimi K3.1 Pro 模型卡
+    url: https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md
+    version: 80aff65；架构表、脚注和评测设置
+  - title: Kimi K3.1 Pro 配置
+    url: https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/config.json
+    version: 80aff65；稀疏层位置与索引预算
   - title: Attention Residuals
     url: https://github.com/MoonshotAI/Attention-Residuals/blob/85e22310fe5ee860b4a023de312d791de8a5a5e6/Attention_Residuals.pdf
     version: 85e2231；21页，作为深度连接方法来源
@@ -42,7 +49,7 @@ sources:
 
 K3分别在这三个方向上做了改变：KDA与MLA沿序列处理信息，AttnRes选择不同深度的来源，LatentMoE扩展专家容量。它们作用的轴不同。再加上视觉输入、训练数据和后训练，才形成一个能用于长任务的模型。
 
-本篇讲固定报告中的K3与对应公开实现，不把它等同于所有Kimi产品或之后的每个更新。[固定技术报告](https://github.com/MoonshotAI/Kimi-K3/blob/3cb39dfd32e51c3328e2e4b4af21341247d06c43/k3_tech_report.pdf)
+下文先按固定报告还原 K3，再对照 K3.1 Pro 的公开配置，看看同样长的一段输入可以怎样读取。[固定技术报告](https://github.com/MoonshotAI/Kimi-K3/blob/3cb39dfd32e51c3328e2e4b4af21341247d06c43/k3_tech_report.pdf)
 
 ## 从K2和Linear过来，变了什么
 
@@ -215,6 +222,22 @@ K3在SFT到RL阶段持续做量化感知训练。路由专家权重使用MXFP4�
 公开源码能帮助理解前向结构，开放程度仍要逐项看：参考MoE训练分支明确未实现，主体语言实现要求Flash Attention，生产分页缓存和大规模训练系统也不在这些小文件里。Lab35是独立CPU算术，不靠切换一个配置项声称跑起了完整K3。
 
 最后看评测条件：报告的2.5倍是架构、数据和配方共同形成的拟合同等loss算量比，不是某个模块的墙钟加速。Agent比较也受脚手架、effort、输出预算和回退规则影响；例如同一模型在不同代码脚手架下就有不同分数。用这些结果做项目选择时，应固定自己的任务与成本口径，再评估整个系统。
+
+## K3.1 Pro 怎样从长材料里挑位置 {#sparse-positions}
+
+假设教材有八段，学生问“作者在哪一段改正了答案？”先让一个索引器给八段打分，只挑两段供下一步细读。若第 3、7 段入选，而改正出现在第 6 段，那么这一步再仔细地比较第 3、7 段，也读不到第 6 段的原文。模型实际挑的是 token 位置。例子把每段缩成一个位置，方便手算。
+
+K3.1 Pro 在 K3 上继续做多领域联合强化学习，也调整了注意力。在两份配置中，第 4、8、12 层一直到第 92 层，再加第 93 层，共 24 层。K3 在这些层使用全量 MLA，K3.1 Pro 换成带门控的稀疏注意力 DSA。其余 69 层仍走 KDA。新版配置保留了 `full_attn_layers` 这个字段名，同一组层号也逐个出现在 `dsa_layers` 中。结合模型卡的架构表，才能读准这个字段的含义。[K3.1 Pro 架构与表下注释](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md) · [固定配置](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/config.json)
+
+这里有三个容易认错的数字。1,048,576 是上下文位置上限。2,048 是稀疏索引的 top-k，表示一次挑选的位置预算。16 是一个 token 从 896 个路由专家中选用的专家数。前两个数字关乎模型能读多远、当前一步挑哪些位置，最后一个关乎读完后走哪些前馈计算。假定候选池刚好有 1,048,576 个位置，选出 2,048 个，占 1/512。推理仍需给候选打分，还要运行 KDA、专家和其他模块，整次请求的耗时无法用这个比值换算。[配置中的注意力与专家字段](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/config.json)
+
+<details><summary>多选一个位置，会读到哪段更正？</summary>
+
+把八段的索引分数依次写成 1、2、8、3、4、7、9、0。预算为 2 时，第 7、3 段入选。把预算改为 3，第 6 段才进入细读范围。实际模型还有先前各层传来的表示和 KDA 状态，因此这道题只判断这一次直接选中了哪些位置。要判断最终答案是否正确，仍要用带参考答案的输入跑模型。
+
+</details>
+
+报告成绩时也要写清怎样给分。以模型卡中的 ProgramBench 为例，单项达到 95% 才记 1 分。若两个任务的原始得分分别为 94% 和 96%，按这个门槛汇总是 1/2，直接平均原始得分则是 95%。前一个数字回答“有多少任务过线”，后一个数字回答“各项平均得多少”。本例的两项分数供读者手算。模型卡还列出了各模型所用脚手架及成绩来源。[评测表及方法脚注](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md)
 
 ## 练习
 
