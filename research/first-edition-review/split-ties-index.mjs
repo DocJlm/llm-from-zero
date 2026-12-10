@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const r1Family = outputStem === 'r1-family'
+const shelfChart = outputStem === 'shelf-chart'
+const r1Family = outputStem === 'r1-family' || shelfChart
 const routing = outputStem === 'reasoning-budgets' || r1Family
 const history = outputStem === 'gpt4-omni' || routing
 const base = 'http://127.0.0.1:' + (history ? '4270' : '4267') + '/llm-from-zero/'
@@ -246,6 +247,14 @@ if (r1Family) {
   expected.set('能直接交换 token 编号吗',book+'models/deepseek-r1#tokenizer-identity')
   expected.set('两个 32B 到底改了什么',book+'papers/deepseek-r1#two-32b-rows')
   expected.set('分别在哪张表',book+'papers/deepseek-r1#which-baseline')
+}
+if (shelfChart) {
+  const book = '/llm-from-zero/zh-cn/'
+  expected.set('哪一款更会读图',book+'models/claude-vision#march-vision')
+  expected.set('十个百分点是哪一行',book+'models/claude-vision#june-chart-score')
+  expected.set('对应多少图文件',book+'papers/chartqa#questions-and-images')
+  expected.set('应该乘哪个数',book+'papers/chartqa#five-percent-of-what')
+  expected.set('只改一根条',book+'labs/shelf-chart#change-one-bar')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

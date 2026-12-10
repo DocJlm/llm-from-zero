@@ -41,7 +41,7 @@ class Page(HTMLParser):
 
 
 def verify(cli, folder, stage_name="reader-inputs"):
-    assert stage_name in ("reader-inputs","batch-curvature")
+    assert stage_name in ("reader-inputs","batch-curvature","shelf-chart")
     stage = import_module("joint-evidence-stage")
     stage.STEM = stage_name
     stage.RECEIPT = HERE / (stage_name + "-stage.json")

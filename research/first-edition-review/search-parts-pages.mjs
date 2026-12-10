@@ -27,7 +27,8 @@ const supplemental = {
   'batch-curvature': ['batch-curvature',64],
   'topic-project': ['topic-project',72],
   'shifted-windows': ['shifted-windows',75],
-  'gpt4-omni': ['gpt4-omni',79]
+  'gpt4-omni': ['gpt4-omni',79],
+  'shelf-chart': ['shelf-chart',93]
 }
 assert.ok(review === 'search-parts' || Object.hasOwn(supplemental,review))
 const receipt = read('./'+review+'-stage.json')

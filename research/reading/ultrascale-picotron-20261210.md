@@ -15,3 +15,5 @@
 ## 日志的平均数和反传的缩放
 
 四个微批等长，两种流水线函数最后一阶段报告的平均损失均为 0.6809648041，与单张计算图的全批平均相合。两段参数的梯度却分别等于全批平均梯度的四倍，逐元素最大误差约 $5.6\times10^{-17}$。固定源码在线路末端产生每个微批的平均交叉熵，对日志中的数除以累积步数，再逐个对原损失反传。单阶段 `train_step` 在调用 backward 前就除以微批数。用同样的输入和权重执行这个单阶段原函数，结果与解析的比例关系相合。一微批时比例为一。本次只验证这些函数；真实模型、优化器、并行梯度同步与最终训练轨迹仍有各自的条件。[单阶段原训练步](https://github.com/huggingface/picotron/blob/59714b1bf25541dbeb6f5a721ed15f6d0768e786/train.py#L28-L55) · [流水线损失与反传](https://github.com/huggingface/picotron/blob/59714b1bf25541dbeb6f5a721ed15f6d0768e786/picotron/pipeline_parallel/pipeline_parallel.py#L94-L127) · [本书第十二编流水线课](../../docs/zh-cn/course/12-training-systems/pipeline-parallel-training.md)
+
+重算时按[固定文件清单](../manifests/ultrascale-pipeline-20261210.json)把原件放回所列忽略目录。在已有 PyTorch 2.8.0 CPU 环境运行同目录的复算程序即可。两个工作进程只交换每个边界张量的六个实数，不下载模型或改变系统网络配置。
