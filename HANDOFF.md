@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-10 Molmo 家族、PixMo 计数与三张卡的指点实验
+
+[三篇读者页与实下载复跑](research/first-edition-review/molmo-points.md)已进入第十六编和 OLMo 的阅读路径。三档宽度各切换八份答卷，点的位置与独立计分均已核。普通生产构建共 528 页、527 条搜索查询、157 个 ZIP。第五、第七编的 [nanochat 与 CS336 字节计分](research/first-edition-review/byte-scores.json)已从网页实际运行。
+
+Tülu 3 原报告的两处 IFEval 列名不同，已核七份模型卡和同期开源计分入口。三份自拟答卷实得四种分数。[页码、版本与复算](research/first-edition-review/../reading/tulu3-ifeval-20261210.md)。首版继续按原目标推进。
+
 ## 2026-12-10 第十二编流水线并行与三个结业项目的资源核算
 
 [手册带读、Lab193 与正式网页](research/first-edition-review/microbatch.md)已接入第 1213 节。两个 CPU 进程实传 96 条消息，微批没有有效标签时仍回传零梯度。三档屏宽各核 108 个交互状态，两个实验包均已从网页下载复跑。普通构建共 525 页，520 条检索、156 个下载包、20,243 处公式已核。上一版 523 页另有完整的本地分包预演。

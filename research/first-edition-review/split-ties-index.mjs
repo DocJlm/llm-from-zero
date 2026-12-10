@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const byteScores = outputStem === 'byte-scores'
+const molmoPoints = outputStem === 'molmo-points'
+const byteScores = outputStem === 'byte-scores' || molmoPoints
 const microbatches = outputStem === 'microbatch' || byteScores
 const shelfChart = outputStem === 'shelf-chart' || microbatches
 const r1Family = outputStem === 'r1-family' || shelfChart
@@ -270,6 +271,14 @@ if (byteScores) {
   const course = '/llm-from-zero/zh-cn/course/'
   expected.set('为什么会被计成六个字节',course+'05-text-language/perplexity#pieces-before-text')
   expected.set('实际用了几个',course+'07-first-training/reading-training-results#whole-eval-steps')
+}
+if (molmoPoints) {
+  const book = '/llm-from-zero/zh-cn/'
+  expected.set('还是刚才那张卡吗',book+'models/molmo-grounding#same-card-next-frame')
+  expected.set('一个计数档的 120 张',book+'papers/molmo-pixmo#count-split')
+  expected.set('为什么要把“先数后指”',book+'papers/molmo-pixmo#why-point-first')
+  expected.set('重复点到了哪一张',book+'labs/card-points#inspect-three-points')
+  expected.set('空桌面上该怎样给分',book+'labs/card-points#empty-table')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
