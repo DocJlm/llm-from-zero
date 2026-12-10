@@ -34,13 +34,13 @@ def streams(cell):
     return ''.join(o.text for o in cell.outputs)
 
 
-def run():
+def run(starter=STARTER):
     checks = []
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
-        with ZipFile(STARTER) as bundle:
+        with ZipFile(starter) as bundle:
             bundle.extractall(work)
-        project = work / 'first-four-labs'
+        project = work / starter.stem
         audit = project / 'labs/04-practice-audit'
         entry = audit / 'audit.py'
         for flags, expected in [
@@ -66,7 +66,9 @@ def run():
         assert 'OK' in tests.stderr and 'Ran 0 tests' not in tests.stderr
 
         lab = project / 'labs/06-notebook-state'
-        shutil.copytree(NOTEBOOK.parent, lab)
+        if starter == STARTER:
+            shutil.copytree(NOTEBOOK.parent, lab)
+        assert (lab / NOTEBOOK.name).read_bytes() == NOTEBOOK.read_bytes()
         script_report = json.loads(command([lab / 'report_from_script.py'], work).stdout)
         assert script_report == EXPECTED
 
@@ -102,7 +104,7 @@ def run():
     return dict(
         python=sys.version.split()[0],
         versions={p: version(p) for p in ['nbformat','nbclient','ipykernel']},
-        input_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (STARTER, NOTEBOOK)},
+        input_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (starter, NOTEBOOK)},
         cli=checks, overwrite_attempt_exit=repeat.returncode, preserved_first_report=True,
         packaged_tests=tests.stderr.strip().splitlines()[-3:], script=script_report,
         kernels=notebook_checks,

@@ -18,8 +18,12 @@ goals:
   - 区分字符串、UTF-8 字节与文件内容
   - 用 open 和 with 读写文本，说明不同打开模式
   - 区分 JSON 语法正确与练习记录符合约定
+  - 分辨缺失值与占位字符串，说明一道问答题能否评分
   - 加载、校验并保存 JSON 和 JSONL，定位坏记录而不默默丢弃
 sources:
+  - title: Datawhale 李宏毅机器学习 HW7 问答作业
+    url: https://github.com/datawhalechina/leedl-tutorial/tree/42006a081f7bd9b977bd830cc6baa9c83b1dfa07/Homework/HW7_Bert
+    version: 固定提交 42006a0，核测试答案三字段、训练字符边界及提交题号
   - title: Python pathlib 文档
     url: https://docs.python.org/3/library/pathlib.html
     version: Python 3.14 文档，2026-09-19 核查
@@ -163,6 +167,24 @@ print(restored == record)
 `ensure_ascii=False` 让中文直接保留在输出字符串中。默认情况下，中文可能写成 `\u5c0f` 这样的转义，仍可以正确读回来；这个选项改变可读形式，不负责文件的 UTF-8 编码。编码仍由 `open(..., encoding="utf-8")` 等读写步骤决定。
 
 JSON 不使用 Python 的单引号，不支持注释，也不允许最后一项后面留一个多余逗号。不要用 `eval` 读取“看起来像字典”的外部文字；`eval` 是执行表达式的工具，JSON 解析应使用专门的 `json` 模块。[官方 json 文档](https://docs.python.org/3/library/json.html)列出了类型转换和解析行为。
+
+### 同样写着 null，这道题有参考答案吗？ {#missing-answer}
+
+用 Python 交互窗口做个小试验。先输入 `import json`，再输入下面两行，各按一次回车。
+
+1. `json.loads('null') is None` 得到 `True`。外层单引号包住要解析的文字，里面的 JSON 值是 `null`。
+2. `json.loads('"null"') is None` 得到 `False`。这次交给 JSON 解析器的文字还带着一对双引号，解析出来的是四个字母组成的字符串。用 `len(json.loads('"null"'))` 可以数到 4。
+
+这点差异会改变评测结果。一份中文阅读理解作业给出问题和一段原文，答案用**答案文字、起始位置、结束位置**三个字段表示。先用“今天下雨”试一下：如果起点和终点都是 2，从 0 数起，要取的是第三个字“下”。训练数据的终点也算在答案里，用 `段落[起点:终点 + 1]` 可以取回全部 31,690 条训练答案。[作业与固定版本数据](https://github.com/datawhalechina/leedl-tutorial/tree/42006a081f7bd9b977bd830cc6baa9c83b1dfa07/Homework/HW7_Bert)
+
+<details>
+<summary>测试文件有 4,957 道题，单查 None 会多算多少条参考答案？</summary>
+
+其中 3,493 题的三个答案字段都是 JSON 的 `null`。另外 1,464 题的三个字段都是字符串 `"null"`。只检查“答案文字不是 `None`”，就会把后面 1,464 题误算成有参考答案。它们的起点和终点也都是文字，无法在原段里定位答案。
+
+拿到 4,957 行预测，可以逐个核对题号，也可以查预测文字是否出现在原段里。要计算“预测与参考答案完全相同”的比例，还得有可用的参考答案。这份测试文件里可评分的题数为零，准确率应记为“无法计算”。其他数据集可能真的在问单词 `null` 的拼写，判断时要看它自己的字段约定。
+
+</details>
 
 ## 并不是所有 Python 对象都能保存成 JSON
 

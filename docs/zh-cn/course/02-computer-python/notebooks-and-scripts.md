@@ -64,7 +64,9 @@ Notebook 文件里的 `source` 和 `outputs` 是分开的字段，代码单元�
 
 ## 打开本书的配套文件
 
-先完成[练习记录检查器](../../labs/practice-audit)，确认同一个环境可以运行普通 Python 脚本。然后在本书仓库根目录安装本章依赖：
+[下载本节的 Notebook 实验包](/labs/notebook-state/notebook-state.zip)，解压后打开 `notebook-state` 文件夹。能同时看到 `README.md` 和 `labs` 时，就在这一层打开终端。包里有[练习记录检查器](../../labs/practice-audit)、四条虚构记录、Notebook 和配套脚本。已取得全书仓库时，也可以在仓库根目录运行同样的命令。
+
+先运行 `python -X utf8 labs/04-practice-audit/audit.py`，看到四条记录、答对 28 题、共 40 题，再用同一个 Python 环境安装本章依赖。
 
 ```shell
 python -X utf8 -m pip install -r labs/06-notebook-state/requirements.txt

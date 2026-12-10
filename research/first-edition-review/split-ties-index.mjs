@@ -44,7 +44,8 @@ const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
 const outputStem = process.argv[2] ?? 'split-ties'
-const baseStem = outputStem === 'function-log' ? 'ordered-records' : outputStem
+const hasFunctionLesson = ['function-log','reader-inputs'].includes(outputStem)
+const baseStem = hasFunctionLesson ? 'ordered-records' : outputStem
 const hasKimiExercise = ['kimi-sparse', 'gemini-four', 'paper-titles', 'word-diversity', 'output-head-count', 'ordered-records'].includes(baseStem)
 const review = hasKimiExercise ? 'feedback-agreement' : outputStem
 assert.ok(['split-ties','part12-profiling','part12-recompute','flow-tracking','reading-address','resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue','joint-evidence','bind-result','feedback-agreement'].includes(review))
@@ -150,12 +151,18 @@ if (baseStem === 'ordered-records') {
   expected.set('保留第一次出现的位置',target)
   expected.set('为什么周二也多了一道',target)
 }
-if (outputStem === 'function-log') {
+if (hasFunctionLesson) {
   const course = '/llm-from-zero/zh-cn/course/02-computer-python/'
   expected.set('同一组题数再算一次', course + 'functions-and-dictionaries#repeat-calculation')
   expected.set('还算纯函数吗', course + 'functions-and-dictionaries#repeat-calculation')
   expected.set('空报告出在哪一步', course + 'exceptions-and-debugging#empty-report-log')
   expected.set('只想看值得留意的事件', course + 'exceptions-and-debugging#empty-report-log')
+}
+if (outputStem === 'reader-inputs') {
+  const course = '/llm-from-zero/zh-cn/course/02-computer-python/'
+  expected.set('这道题有参考答案吗', course + 'text-files-and-json#missing-answer')
+  expected.set('多算多少条参考答案', course + 'text-files-and-json#missing-answer')
+  expected.set('下载本节的 Notebook 实验包', course + 'notebooks-and-scripts#打开本书的配套文件')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
