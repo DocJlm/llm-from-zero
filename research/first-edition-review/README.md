@@ -704,3 +704,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 第 1509 节的引文配对与时差
 
 2026-12-10。[三条记录能支持哪个时长](./joint-evidence.md)用两版 Python 核正文脚本，另用 Lab91 定位三段文字并做真实分词。未生成回答。[本地页面与构建](./joint-evidence-render.json)核 454 条查询、三种模拟宽度和实验包。另见[数据与系统设计附录的 64 份译文记录](../reading/easy-vibe-data-systems-20261210.md)、[分页检查](../reading/easy-vibe-cursor-20261210.json)和[可用性与容量重算](../reading/easy-vibe-capacity-20261210.json)。固定文本清单余 713 条待核。
+
+## 第 1509 节更新后的本地 Pages 分包
+
+2026-12-10。[两套成品对照与复跑说明](./joint-evidence-rehearsal.md)核对输入版本、站点与附件目录摘要、实验下载、公式、搜索和三种视口。[结果](./joint-evidence-summary.json)包含 119 个站内包和 29 个预留附件，尚未上传或部署。另见[运维附录十二篇的 100 份译本](../reading/easy-vibe-operations-20261210.md)。固定文本清单余 613 条待核。

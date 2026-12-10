@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+> 2026-12-10，Goal 保持 active，原私有仓库持续备份。[本地 Pages 分包预演](first-edition-review/joint-evidence-rehearsal.md)已更新到第 1509 节此次练习后的站点。普通构建 `f219a5bf4` 和预演起点 `3ac0f0813` 的六项 Git 输入一致，复用 618 项测试回执。[成品核验](first-edition-review/joint-evidence-summary.json)记录站点 6,008 个文件、716,900,188 字节，119 个站内包和 29 个独立附件，另排除 20 个历史包。未上传附件、建标签、部署或公开。
+>
+> 509 个目录页的 20,030 处公式片段逐页一致，454 条查询前 16 名无变化。三种模拟宽度各查两条搜索跳转和 Lab10 全 70 种分法，核第三编下载与预留地址。已关闭本地预览。仍有大分块提示。未重跑 428 页浏览器巡检、真机或公网验收。站点输入更新后重做分包。
+>
+> [基础设施与运维附录十二篇 100 份译本](first-edition-review/../reading/easy-vibe-operations-20261210.md)均选段对照到简中通读记录，未新增独立通读篇数。另做[两个读者包的字节命中率对照](first-edition-review/../reading/easy-vibe-ops-checks-20261210.json)和[在途上界与延迟直方图算术](first-edition-review/../reading/easy-vibe-ops-window-20261210.json)。未运行上游服务。[固定文本清单](first-edition-review/../reading-audit-20261108/text-queue.json)待核 613 条，其中人工智能附录 79 条。接着对读 `appendix/8-artificial-intelligence/ai-agents.md` 九版，简中见[第 3 批](first-edition-review/../reading/easy-vibe-root-03.jsonl)第 2 行，再核 `ai-capability-dictionary.md` 八版，见[能力词典](first-edition-review/../reading/easy-vibe-root-dictionary.jsonl)第 1 行。继续相关教程、Notebook 与练习、跨编审校、家族资料更新、来源与许可、发布构建及线上验收。
+
 > 2026-12-10，Goal 保持 active，原私有仓库持续备份。第 1509 节新增[三条记录的联合引证练习](first-edition-review/joint-evidence.md)。配错尝试会算出 13 分钟，忽略偏移会算出 68 分钟，按题设算得首次用时 8 分钟，重试缺少开始记录。两版 Python 核脚本和 11 组调用。Lab91 原七组测试通过，另核[三段原文定位与 569 个输入 token](first-edition-review/joint-evidence-locate.json)。未改冻结语料，未生成或评判模型回答。此前独立审阅未覆盖新增练习。
 >
 > [普通构建及核验](first-edition-review/joint-evidence-render.json)输入 `f219a5bf4`，618 项测试通过。核 509 个目录页、12,097 处中文正文区内链、2,018 条来源记录、20,030 个静态公式、9,152 个搜索目标、454 条查询及 148 个 ZIP。第 1509 节[三种模拟宽度与七档字号](first-edition-review/joint-evidence.json)另核复制、输出和实验包下载，已关闭预览。仍有大分块提示。未重跑 428 页浏览器巡检、真机或公网验收。分包预演 `3819ec292` 早于本批，发布前需更新。未部署、未公开。
