@@ -114,6 +114,28 @@ $$
 
 “固定这个前缀”是条件。后面让学生决定前缀出现的频率时，要再检查这个教师熵能否当常数删掉。
 
+### 师生答得一样，为什么学生还会动？ {#same-answer-gradient}
+
+只保留两个候选词。教师给它们的概率是 0.75、0.25。把学生也设成这个分布，单独计算蒸馏项。按上面的 $Q-P$，学生两个 logit 的梯度都该是零。这个例子适合在训练之前检查自己写的损失函数。
+
+下面让学生先照着教师回答，再把第一个词的概率提高到 0.90。每一行是一种独立情形，温度取 1，没有加入硬标签的损失。
+
+```python
+import torch
+from torch.nn import functional as F
+
+teacher = torch.tensor([[0.75, 0.25]], dtype=torch.float64)
+for first in (0.75, 0.90):
+    logits = torch.tensor([[first, 1 - first]], dtype=torch.float64).log().requires_grad_()
+    loss = F.kl_div(logits.log_softmax(-1), teacher, reduction="batchmean")
+    gradient, = torch.autograd.grad(loss, logits)
+    print(f"{first:.2f}", f"{loss.item():.5f}", [round(v, 4) for v in gradient[0].tolist()])
+```
+
+第一行损失在浮点舍入误差内为零，两个梯度也是零；第二行损失约 0.09233，梯度为 `[0.15, -0.15]`。梯度下降会压低学生给第一个词的分数。如果师生相同时损失看起来是零，梯度却还在拉动学生，值得逐个检查传入的张量。
+
+PyTorch 的第一个实参接收学生的**对数概率**。第二个实参默认接收教师的**概率**；写了 `log_target=True` 就要给教师的对数概率。如果把两份普通概率传进去再打开这个开关，相等的输入仍可能算出零损失，却给出非零梯度。这里的张量是“样本 × 候选词”，`batchmean` 对词求和后按样本数除。扩展到有补齐的句子，要先明确哪些预测位置算一个样本及其分母。[PyTorch 2.8 的 KL 输入和归约约定](https://docs.pytorch.org/docs/2.8/generated/torch.nn.KLDivLoss.html)
+
 ## 温度让哪些信息变得明显
 
 教师给每个事件一个logit $v_i$，学生给 $z_i$。使用温度 $T>0$：
