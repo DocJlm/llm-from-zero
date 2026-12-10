@@ -1,4 +1,4 @@
-"""Check operations and AI reading notes against the pinned appendix files, without executing them."""
+"""Check appendix reading notes against the pinned files, without executing them."""
 from difflib import SequenceMatcher
 from hashlib import sha1, sha256
 import json
@@ -41,8 +41,19 @@ AI = {
 assert SPECS.keys().isdisjoint(AI)
 SPECS.update(AI)
 
+SIX = [lang for lang in LANGS if lang not in ('en','fr-fr')]
+ENGINEERING = {
+    'code-quality-refactoring': ('-08', 1, SIX),
+    'design-patterns': ('-08', 2, SIX),
+    'security-thinking': ('-07', 3, SIX),
+}
+assert SPECS.keys().isdisjoint(ENGINEERING)
+SPECS.update(ENGINEERING)
+
 
 def ledger(topic):
+    if topic in ENGINEERING:
+        return HERE/f'easy-vibe-engineering-{topic}-20261210.jsonl'
     if topic in AI:
         return HERE/f'easy-vibe-ai-{topic}-20261210.jsonl'
     return HERE/f'easy-vibe-ops-{topic}-20261210.jsonl'
@@ -64,6 +75,8 @@ def href(path, target):
 
 def source(topic,lang):
     section = 'appendix/8-artificial-intelligence/' if topic in AI else FOLDER
+    if topic in ENGINEERING:
+        section = 'appendix/9-engineering-excellence/'
     path = f'docs/{lang}/{section}{topic}.md'
     file = INDEX[path]
     raw = (ROOT/'.references/datawhalechina/easy-vibe'/path).read_bytes()
@@ -99,7 +112,7 @@ def source(topic,lang):
 
 def canonical(topic):
     batch,line,_ = SPECS[topic]
-    suffix = batch if topic in AI else f'-{batch:02d}'
+    suffix = batch if isinstance(batch,str) else f'-{batch:02d}'
     file = HERE/f'easy-vibe-root{suffix}.jsonl'
     record = json.loads(file.read_text('utf-8-sig').splitlines()[line-1])
     assert record['status']=='full_text_read' and record['knowledge_points'] and record['read_scope']
