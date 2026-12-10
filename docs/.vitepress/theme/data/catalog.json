@@ -19043,6 +19043,111 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/179-strip-block-search/latent_routes.py"
   },
   {
+    "id": "model-deepseek-shared-history",
+    "title": "DeepSeek V4 到 V4.1，哪一层留下了这段历史",
+    "description": "从七个位置的选块实验读懂局部窗口、全局缓存和候选索引，逐项核算 V4.1 Flash 每词元 890 字节的适用范围。",
+    "kind": "model",
+    "part": "长上下文与推理资源",
+    "family": "DeepSeek",
+    "versions": [
+      "DeepSeek-V4-Flash 与 Flash-Base",
+      "DeepSeek-V4-Pro 与 Pro-Base",
+      "DeepSeek-V4.1-Flash"
+    ],
+    "order": 391,
+    "sourceChecked": "2026-12-11T00:00:00.000Z",
+    "code": "labs/14-deepseek-mechanisms/shared_history.py",
+    "prerequisites": [
+      {
+        "id": "course-inference-kv-cache",
+        "title": "留下 K/V 以后，哪些计算可以省下来",
+        "link": "/zh-cn/course/13-inference-deployment/kv-cache"
+      }
+    ],
+    "related": [
+      "model-deepseek-v3",
+      "paper-deepseek-v3",
+      "course-hybrid-attention",
+      "lab-deepseek-mechanisms",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "DeepSeek-V4 技术报告",
+        "version": "arXiv v1，图 3、4 与第 24–25 页",
+        "url": "https://arxiv.org/pdf/2606.19348v1"
+      },
+      {
+        "title": "DeepSeek-V4.1-Flash 技术报告",
+        "version": "314113f8，图 4、5 与第 21–23 页",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/DeepSeek_V41_Tech_Report.pdf"
+      },
+      {
+        "title": "DeepSeek-V4.1-Flash 推理实现",
+        "version": "314113f8，候选块、窗口与跨层索引",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/inference/model.py"
+      }
+    ],
+    "slug": "models/deepseek-shared-history",
+    "link": "/zh-cn/models/deepseek-shared-history",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/14-deepseek-mechanisms/shared_history.py"
+  },
+  {
+    "id": "model-qwen-hybrid-state",
+    "title": "Qwen3.5 到 3.8，停在半句时要带走什么",
+    "description": "手算一次门控状态更新，用四个真实门张量续算同一段输入，再比较七份发布配置中的稠密、稀疏和视觉分支。",
+    "kind": "model",
+    "part": "混合架构与推理状态",
+    "family": "Qwen",
+    "versions": [
+      "Qwen3.5-0.8B、35B-A3B、397B-A17B",
+      "Qwen3.6-35B-A3B",
+      "Qwen3.8-27B、Flash-Next、2.4T-A95B"
+    ],
+    "order": 392,
+    "sourceChecked": "2026-12-11T00:00:00.000Z",
+    "code": "labs/24-qwen3/carry_state.py",
+    "prerequisites": [
+      {
+        "id": "course-linear-attention-state",
+        "title": "怎样把历史积进一份状态",
+        "link": "/zh-cn/course/09-modern-architectures/linear-attention-and-state"
+      }
+    ],
+    "related": [
+      "model-qwen3",
+      "paper-qwen3",
+      "lab-qwen3",
+      "course-inference-kv-cache",
+      "model-deepseek-shared-history"
+    ],
+    "sources": [
+      {
+        "title": "Qwen3.5-0.8B 模型卡",
+        "version": "2fc06364，24 层排列与原生上下文",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/2fc06364715b967f1860aea9cf38778875588b17/README.md"
+      },
+      {
+        "title": "Qwen3.5 固定递推实现",
+        "version": "Transformers v5.9.0，逐词更新与两个门",
+        "url": "https://github.com/huggingface/transformers/blob/0a2757da521a7a49b8143d9e0c938f08747d682e/src/transformers/models/qwen3_5/modeling_qwen3_5.py"
+      },
+      {
+        "title": "Qwen3.8-Flash-Next 模型卡",
+        "version": "812d96e1，QSA、训练与发布配置",
+        "url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/README.md"
+      },
+      {
+        "title": "Qwen3.8-2.4T-A95B 模型卡",
+        "version": "4f885e51，开放检查点与托管型号",
+        "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/4f885e51d6bbfee5866446d56d3f96f336c39723/README.md"
+      }
+    ],
+    "slug": "models/qwen-hybrid-state",
+    "link": "/zh-cn/models/qwen-hybrid-state",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/24-qwen3/carry_state.py"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",
