@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+> 2026-12-10，Goal 继续运行。[论文目录](first-edition-review/../../docs/zh-cn/papers/index.md)现可按原文题名、arXiv 版本号或 ACL 编号检索。逐项核对 131 个主资料入口，修订 48 张卡的原题。普通版 `9b12e1229` 通过 618 项测试；本地 Pages 分包版 `d506f32e5` 对齐 463 条全文查询、148 个现用下载包与 131 组原题链接，并在三个模拟屏宽完成键盘操作。[原题依据](first-edition-review/paper-titles.md) · [分包与读者操作](first-edition-review/paper-titles-rehearsal.md)
+>
+> [阅读清单](first-edition-review/../reading-audit-20261108/README.md)从 353 条待核降至 238 条，本批新增 6 条独立全文记录、109 条译本或缩编映射。第三阶段文本已逐条归档。另核[访谈作业](first-edition-review/../reading/easy-vibe-interview-exercises-20261210.md)、[暂存与推送](first-edition-review/../reading/easy-vibe-git-worktree-20261210.md)和[检索作业的证据范围](first-edition-review/../reading/easy-vibe-retrieval-homework-20261210.md)。第一阶段余 125 条，第二阶段余 113 条；可从第一阶段“通过游戏认识 AI 能力”与相关练习继续。其余课文、Notebook 与配套练习按原验收范围推进。
+>
+> Lab114 两段原声与脚本的字节摘要、反馈编号均与[用户完整试听记录](first-edition-review/../../labs/114-multimodal-evidence/material-b-v1/material-review-v2.json)一致。该次听核已归档。[原声公开分发的依据](first-edition-review/huihui-distribution.md)与全书最终上线验收仍待完成。当前仅私有备份。
+
 > 2026-12-10，Goal 继续运行。[Gemini 家族专题](first-edition-review/../../docs/zh-cn/models/gemini.md#gemini-four-tasks)补入 Argon 到 Carbon 再到 Hydrogen、Neon 的关系，以及 Live、Live Translate、视频、图像与端侧摘要的输入输出区别。[七张卡片的选读与两份方法 PDF](first-edition-review/../reading/gemini-december-20261210.md)定位到 GraphWalks 的 200 题和 BFS F1。五节点练习已复算部分分。[普通构建核对](first-edition-review/gemini-four-render.json)输入 `3dd890363`，618 项测试、463 条查询、三种模拟视口和 148 个现用下载包已核查。最新内容仍待并入最终分包及公网验收，已有分包对应[第 1006 节版本](first-edition-review/feedback-agreement-rehearsal.md)。
 >
 > 本批完整读完 [PWA 与浏览器扩展英文异版](first-edition-review/../reading/easy-vibe-browser-editions-20261210.md)及[桌面语音转写英文异版](first-edition-review/../reading/easy-vibe-electron-audio-20261210.md)，另核 24 个译本选段。实测停服后分别读取缓存与页码、扩展消息对象回复、单声道 WebM 原字节与实际 WAV 解码。均未运行生成模型。固定文本清单余 353 条，分属 40 个原文路径，其中第三阶段 70 条。后续可从跨平台选型与 Android 应用开始，另继续相关作业、家族资料、技术审校和正式发布验收。[阅读断点](first-edition-review/../reading-audit-20261108/README.md)

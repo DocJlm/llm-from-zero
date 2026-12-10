@@ -42,25 +42,26 @@ def main():
     cli, folder, mode = sys.argv[1:]
     work = Path(folder).resolve(strict=True)
     receipt = stage.verify(work)
-    if mode == "files":
-        result = review.files(work, receipt)
-    elif mode == "ui":
-        result = review.probes.browser(receipt)
-    elif mode == "exercise":
-        result = exercise(cli, receipt)
-    else:
-        assert mode == "summary"
-        result = review.summary(work, receipt)
-        proof = HERE / "paper-titles-exercise.json"
-        data = read(proof)
-        assert data["commit"] == receipt["commit"] and data["manifest"] == receipt["manifest_sha256"]
-        assert data["source_sha256"] == digest(HERE / "paper-titles.js")
-        assert data["browser"] == read(HERE / "paper-titles-render.json")["browser"]
-        result["directory_links"] = data["full_directory_links"]
-        result["directory_widths"] = [run["width"] for run in data["browser"]["runs"]]
-        assert result["directory_links"] == 131 and result["directory_widths"] == [320, 390, 1280]
-        for path in (proof, Path(__file__), HERE / "paper-titles.js", HERE / "paper-titles.py"):
-            result["evidence"][path.relative_to(ROOT).as_posix()] = digest(path)
+    if mode in ("files", "ui", "exercise", "checks"):
+        checks = {"files": lambda: review.files(work, receipt),
+                  "ui": lambda: review.probes.browser(receipt),
+                  "exercise": lambda: exercise(cli, receipt)}
+        for name in (checks if mode == "checks" else (mode,)):
+            write(HERE / ("paper-titles-" + name + ".json"), checks[name]())
+            print(name, flush=True)
+        return
+    assert mode == "summary"
+    result = review.summary(work, receipt)
+    proof = HERE / "paper-titles-exercise.json"
+    data = read(proof)
+    assert data["commit"] == receipt["commit"] and data["manifest"] == receipt["manifest_sha256"]
+    assert data["source_sha256"] == digest(HERE / "paper-titles.js")
+    assert data["browser"] == read(HERE / "paper-titles-render.json")["browser"]
+    result["directory_links"] = data["full_directory_links"]
+    result["directory_widths"] = [run["width"] for run in data["browser"]["runs"]]
+    assert result["directory_links"] == 131 and result["directory_widths"] == [320, 390, 1280]
+    for path in (proof, Path(__file__), HERE / "paper-titles.js", HERE / "paper-titles.py"):
+        result["evidence"][path.relative_to(ROOT).as_posix()] = digest(path)
     write(HERE / ("paper-titles-" + mode + ".json"), result)
     print(mode, result.get("documents"), result.get("queries"), result.get("directory_links"))
 

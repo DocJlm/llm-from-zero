@@ -736,3 +736,5 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 构建输入 `3dd890363`，618 项测试通过，仍有大分块提示。离线课程资料能否读回、模型能否创建、是否得到正确摘要三个观察项在[浏览器实测](../reading/easy-vibe-browser-editions-20261210.md)中分别说明。现有 Pages 分包预演早于本次 Gemini 与上次 Kimi 家族改动。
 
 2026-12-10。[按原题或编号找到论文带读](paper-titles.md)逐项核对 131 个主资料入口，修订 48 张卡的原题。普通构建 `9b12e1229` 在静态页面与浏览器各核对 131 组链接，六种目录筛选在三种视口通过。已有 463 条全文查询、148 个现用下载包和 618 项测试分别有据可查。[原题依据](paper-titles-sources.json) · [成品核对](paper-titles-render.json)
+
+2026-12-10。[论文目录的本地分包复核](paper-titles-rehearsal.md)对应 `d506f32e5`，与普通版 `9b12e1229` 的六项构建输入一致。131 组原题链接、三个视口的键盘操作、463 条查询、177 个 HTTP 搜索分组和 148 个现用下载包均有本地回执。[分包汇总](paper-titles-summary.json)
