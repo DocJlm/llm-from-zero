@@ -34,7 +34,8 @@ const supplemental = {
   'site-notices': ['site-notices',116],
   'pythia-release': ['pythia-release',119],
   'm4-cache': ['m4-cache',125],
-  'teacher-guard': ['teacher-guard',127]
+  'teacher-guard': ['teacher-guard',127],
+  'probe-storage': ['probe-storage',132]
 }
 assert.ok(review === 'search-parts' || Object.hasOwn(supplemental,review))
 const receipt = read('./'+review+'-stage.json')

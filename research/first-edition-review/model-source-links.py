@@ -116,10 +116,13 @@ def check(cache):
                 records=records,scope="HTTP status, public redirect destination and up to 16 KiB per URL; a second request reads until title or 384 KiB if needed. This does not establish factual support, edition, rights or complete reading.")
 
 
-def verify_rendered(folder, report_file="model-source-links-20261211.json"):
+def verify_rendered(folder, report_file="model-source-links-20261211.json",source_catalog=None):
     catalog=json.loads(CATALOG.read_bytes())
     report=json.loads((Path(__file__).parent/report_file).read_bytes())
-    assert report["catalog_sha256"]==sha256(CATALOG.read_bytes()).hexdigest()
+    snapshot=source_catalog if source_catalog is not None else CATALOG.read_bytes()
+    assert report["catalog_sha256"]==sha256(snapshot).hexdigest()
+    if source_catalog is not None:
+        assert [p for p in json.loads(snapshot) if p["kind"]=="model"]==[p for p in catalog if p["kind"]=="model"]
     reachable={r["url"] for r in report["records"] if r.get("status") in (200,206)}
     assert len(reachable)==report["urls"]
     def anchors(slug):

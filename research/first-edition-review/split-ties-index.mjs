@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const teacherGuard = outputStem === 'teacher-guard'
+const probeStorage = outputStem === 'probe-storage'
+const teacherGuard = outputStem === 'teacher-guard' || probeStorage
 const m4Cache = outputStem === 'm4-cache' || teacherGuard
 const pythiaRelease = outputStem === 'pythia-release' || m4Cache
 const notices = outputStem === 'site-notices' || pythiaRelease
@@ -322,6 +323,14 @@ if (teacherGuard) {
   const course='/llm-from-zero/zh-cn/course/10-finetuning/'
   expected.set('师生答得一样',course+'learning-from-a-teacher#same-answer-gradient')
   expected.set('两条旧回答的梯度抵消',course+'checking-retained-abilities#square-before-averaging')
+}
+if (probeStorage) {
+  const book='/llm-from-zero/zh-cn/'
+  expected.set('432 字节的权重',book+'resources/memory-ledger#one-update-storage')
+  expected.set('第二份考卷为什么要固定',book+'papers/probe-controls#fixed-type-label')
+  expected.set('为什么多答对',book+'papers/probe-controls#two-probes')
+  expected.set('哪份考卷变难了',book+'papers/probe-controls#two-layers')
+  expected.set('查词表能答对多少',book+'papers/probe-controls#seen-word-denominator')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
