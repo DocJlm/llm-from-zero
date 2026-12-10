@@ -6,7 +6,7 @@
   "kind": "paper",
   "part": "注意力与推理系统",
   "order": 144,
-  "sourceChecked": "2026-10-23",
+  "sourceChecked": "2026-12-11",
   "prerequisites": [
     {
       "id": "course-causal-attention",
@@ -36,8 +36,8 @@
     },
     {
       "title": "M3.1固定模型卡与配置",
-      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/tree/9e7ebacac350497ad4a1272a2e817639bf11561c",
-      "version": "2026-10-23公开非gated文件索引；混合量化/DSpark与effort合同"
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/tree/ce7f4df87d2e05262f5775f373dac4772f134041",
+      "version": "2026-12-11 对回混合量化、DSpark、effort 模板和许可；多芯片指南更名，正文相同"
     },
     {
       "title": "MSA固定代码",

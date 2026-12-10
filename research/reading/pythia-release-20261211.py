@@ -227,7 +227,8 @@ def states(cache):
 
 
 if __name__=="__main__":
-    assert __debug__
+    if not __debug__:
+        raise RuntimeError("Run this verifier with Python assertions enabled.")
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache",type=Path,default=CACHE)
     parser.add_argument("--fetch",action="store_true",help="Fetch missing fixed inputs, including HTTP byte ranges only for weights.")

@@ -7,7 +7,7 @@ part: 代码表征与检索
 family: Codestral
 versions: ["codestral-embed-2505"]
 order: 313
-sourceChecked: 2026-11-14
+sourceChecked: 2026-12-11
 code: labs/173-code-file-retrieval
 prerequisites:
   - id: course-retrieval-vectors
@@ -19,8 +19,8 @@ sources:
     version: 2025-05-28
     url: https://mistral.ai/news/codestral-embed/
   - title: Code Embeddings 接口文档
-    version: 2026-11-14 快照
-    url: https://docs.mistral.ai/inference/embeddings/code_embeddings
+    version: 2026-12-11 重核输出类型、默认维数 1536、示例 1553 与上限 3072
+    url: https://docs.mistral.ai/inference/embeddings/code-embeddings
   - title: 官方代码检索 Notebook
     version: 固定 b37f7eb
     url: https://github.com/mistralai/cookbook/blob/b37f7ebfd08bcc326ad86622585c39648490e9b9/mistral/embeddings/code_embedding.ipynb
@@ -40,7 +40,7 @@ sources:
 
 假设要存一百万个 256 维片段。用 float32，每个片段要 $256\times4=1024$ 字节；用 int8 要 256 字节；若每个坐标只留一个符号位，八个坐标共用一字节，每个片段只要 32 字节。乘以一百万，就是这三种选择各自的原始向量载荷。另需给片段原文、文件路径和搜索索引留空间。
 
-接口给出五种输出格式。float、int8、uint8 按坐标返回数值；binary 和 ubinary 把位装进有符号或无符号字节。输出维数和返回列表的项数因此有不同含义。文档把默认维数写作 1536，上限为 3072，同页示例却把未指定维数的结果写成 1553。接入程序时显式写明维数、记下请求格式，再验证每一行的实际长度。批量处理还要按响应中的 index 把每行接回它对应的输入。[输出格式与示例](https://docs.mistral.ai/inference/embeddings/code_embeddings)
+接口给出五种输出格式。float、int8、uint8 按坐标返回数值；binary 和 ubinary 把位装进有符号或无符号字节。输出维数和返回列表的项数因此有不同含义。文档把默认维数写作 1536，上限为 3072，同页示例却把未指定维数的结果写成 1553。接入程序时显式写明维数、记下请求格式，再验证每一行的实际长度。批量处理还要按响应中的 index 把每行接回它对应的输入。[输出格式与示例](https://docs.mistral.ai/inference/embeddings/code-embeddings)
 
 ## 怎样知道省下的空间值不值
 

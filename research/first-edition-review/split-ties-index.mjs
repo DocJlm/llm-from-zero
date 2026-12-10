@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const notices = outputStem === 'site-notices'
+const pythiaRelease = outputStem === 'pythia-release'
+const notices = outputStem === 'site-notices' || pythiaRelease
 const smolViews = outputStem === 'smol-views' || notices
 const tulu = outputStem === 'tulu-reader' || smolViews
 const molmoPoints = outputStem === 'molmo-points' || tulu
@@ -300,6 +301,12 @@ if (smolViews) {
   expected.set('输入为什么多了 133 个位置',book+'labs/smolvlm-views#extra-input-positions')
 }
 if (notices) expected.set('网站来源与许可','/llm-from-zero/zh-cn/resources/#site-credits')
+if (pythiaRelease) {
+  const book='/llm-from-zero/zh-cn/'
+  expected.set('两次实验真的从同一处出发吗',book+'models/pythia#seed-starting-weights')
+  expected.set('哪十份报告才是十次训练',book+'papers/pythia#ten-seed-reports')
+  expected.set('把十条训练轨迹放回同一道题单',book+'labs/checkpoint-observer#seed-median')
+}
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
 try {

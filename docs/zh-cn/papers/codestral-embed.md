@@ -7,7 +7,7 @@ part: 代码检索与评测
 originalTitle: Codestral Embed
 originalUrl: https://mistral.ai/news/codestral-embed/
 order: 314
-sourceChecked: 2026-11-14
+sourceChecked: 2026-12-11
 code: labs/173-code-file-retrieval
 prerequisites:
   - id: course-retrieval-answer-evaluation
@@ -19,8 +19,8 @@ sources:
     version: 2025-05-28
     url: https://mistral.ai/news/codestral-embed/
   - title: Code Embeddings 接口文档
-    version: 2026-11-14 快照
-    url: https://docs.mistral.ai/inference/embeddings/code_embeddings
+    version: 2026-12-11 重核输出类型、默认维数 1536、示例 1553 与上限 3072
+    url: https://docs.mistral.ai/inference/embeddings/code-embeddings
   - title: 官方代码检索 Notebook
     version: 固定 b37f7eb
     url: https://github.com/mistralai/cookbook/blob/b37f7ebfd08bcc326ad86622585c39648490e9b9/mistral/embeddings/code_embedding.ipynb
