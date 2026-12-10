@@ -1,0 +1,915 @@
+{
+  "python": "3.13.7",
+  "torch": "2.9.1+cpu",
+  "device": "cpu",
+  "archive": "e3f490f7801b0f43d6a4058453b7e3c6bedfeb4f8310c3efbb776809d5b872b9",
+  "members": 16,
+  "chapters": [
+    {
+      "order": 601,
+      "file": "docs/zh-cn/course/06-transformer/sequence-models.md",
+      "sha256": "a56ab8223d6ed94c7da3889f0e619d924effe9de16e986a62432ca21dd9c6c5e",
+      "prerequisites": [
+        "course-language-model-evaluation",
+        "course-token-embeddings",
+        "course-derivatives-gradients"
+      ],
+      "goals": 4,
+      "exercises": 6
+    },
+    {
+      "order": 602,
+      "file": "docs/zh-cn/course/06-transformer/causal-attention.md",
+      "sha256": "ab1c0f6e19ad028d3fd618f1540c9f47f41f0e72ffd75d0a14f731bc99b0ae80",
+      "prerequisites": [
+        "course-sequence-models",
+        "course-tables-vectors-matrices-tensors",
+        "course-multiclass-softmax-cross-entropy",
+        "course-next-token-objective"
+      ],
+      "goals": 4,
+      "exercises": 6
+    },
+    {
+      "order": 603,
+      "file": "docs/zh-cn/course/06-transformer/multi-head.md",
+      "sha256": "3f7d9f06833e5c506c97cd297fa5902d211a7bb244be58f8a019afffba7f2780",
+      "prerequisites": [
+        "course-causal-attention",
+        "course-tables-vectors-matrices-tensors"
+      ],
+      "goals": 4,
+      "exercises": 6
+    },
+    {
+      "order": 604,
+      "file": "docs/zh-cn/course/06-transformer/positional-information.md",
+      "sha256": "93cd38cae4fa42eb30f06ad36a5eb4fd092550b55462036479436424f8a97f5e",
+      "prerequisites": [
+        "course-multi-head-attention",
+        "course-token-embeddings",
+        "course-causal-attention"
+      ],
+      "goals": 4,
+      "exercises": 6
+    },
+    {
+      "order": 605,
+      "file": "docs/zh-cn/course/06-transformer/residual-normalization-ffn.md",
+      "sha256": "9b75cdc7376202e3fea9e3079c4915b19df65592670dbb1b247c8804ef46767e",
+      "prerequisites": [
+        "course-positional-information",
+        "course-activations-initialization",
+        "course-torch-autograd"
+      ],
+      "goals": 4,
+      "exercises": 6
+    },
+    {
+      "order": 606,
+      "file": "docs/zh-cn/course/06-transformer/decoder-block.md",
+      "sha256": "ee951a3db09a5742b72d0cefcc79651fbb798644dee194e01aae6576e81f0c76",
+      "prerequisites": [
+        "course-residual-normalization-ffn",
+        "course-next-token-objective",
+        "course-torch-modules-parameters"
+      ],
+      "goals": 4,
+      "exercises": 6
+    }
+  ],
+  "lab_replays": [
+    {
+      "number": 25,
+      "script": "attention.py",
+      "checks": 22,
+      "outputs": [
+        "report.json"
+      ]
+    },
+    {
+      "number": 27,
+      "script": "multihead_position.py",
+      "checks": 26,
+      "outputs": [
+        "report.json"
+      ]
+    },
+    {
+      "number": 28,
+      "script": "decoder.py",
+      "checks": 24,
+      "outputs": [
+        "report.json"
+      ]
+    }
+  ],
+  "listings": [
+    {
+      "number": 601,
+      "sha256": "a56ab8223d6ed94c7da3889f0e619d924effe9de16e986a62432ca21dd9c6c5e",
+      "runs": [
+        {
+          "block": 0,
+          "stdout": "[0.7615941559557649, 0.36339948438905245]\n[-0.7615941559557649, -0.36339948438905245]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "number": 602,
+      "sha256": "ab1c0f6e19ad028d3fd618f1540c9f47f41f0e72ffd75d0a14f731bc99b0ae80",
+      "runs": [
+        {
+          "block": 0,
+          "stdout": "[0.3302384506733431, 0.6697615493266569]\n[0.6604769013466862, 2.6790461973066275]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "number": 603,
+      "sha256": "3f7d9f06833e5c506c97cd297fa5902d211a7bb244be58f8a019afffba7f2780",
+      "runs": [
+        {
+          "block": 0,
+          "stdout": "[[0, 1], [10, 11]]\n[[2, 3], [12, 13]]\nTrue",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "number": 604,
+      "sha256": "93cd38cae4fa42eb30f06ad36a5eb4fd092550b55462036479436424f8a97f5e",
+      "runs": [
+        {
+          "block": 0,
+          "stdout": "0 [0.0, 1.0, 0.0, 1.0]\n1 [0.841471, 0.540302, 0.01, 0.99995]\n2 [0.909297, -0.416147, 0.019999, 0.9998]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "number": 605,
+      "sha256": "9b75cdc7376202e3fea9e3079c4915b19df65592670dbb1b247c8804ef46767e",
+      "runs": [
+        {
+          "block": 1,
+          "stdout": "[-1.2247356859083902, 0.0, 1.2247356859083902]",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "number": 606,
+      "sha256": "ee951a3db09a5742b72d0cefcc79651fbb798644dee194e01aae6576e81f0c76",
+      "runs": []
+    }
+  ],
+  "original_checks": {
+    "attention": [
+      {
+        "mode": "causal",
+        "changed": false,
+        "values": {
+          "q": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "k": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "v": [
+            [
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              4.0
+            ],
+            [
+              2.0,
+              4.0
+            ]
+          ],
+          "scaled_scores": [
+            [
+              0.7071067811865475,
+              0.0,
+              0.7071067811865475
+            ],
+            [
+              0.0,
+              0.7071067811865475,
+              0.7071067811865475
+            ],
+            [
+              0.7071067811865475,
+              0.7071067811865475,
+              1.414213562373095
+            ]
+          ],
+          "allowed": [
+            [
+              true,
+              false,
+              false
+            ],
+            [
+              true,
+              true,
+              false
+            ],
+            [
+              true,
+              true,
+              true
+            ]
+          ],
+          "weights": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.3302384506733431,
+              0.6697615493266569,
+              0.0
+            ],
+            [
+              0.2482550782577231,
+              0.2482550782577231,
+              0.5034898434845538
+            ]
+          ],
+          "output": [
+            [
+              2.0,
+              0.0
+            ],
+            [
+              0.6604769013466862,
+              2.6790461973066275
+            ],
+            [
+              1.5034898434845538,
+              3.0069796869691077
+            ]
+          ]
+        }
+      },
+      {
+        "mode": "causal",
+        "changed": true,
+        "values": {
+          "q": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              10.0,
+              -5.0
+            ]
+          ],
+          "k": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              10.0,
+              -5.0
+            ]
+          ],
+          "v": [
+            [
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              4.0
+            ],
+            [
+              20.0,
+              -20.0
+            ]
+          ],
+          "scaled_scores": [
+            [
+              0.7071067811865475,
+              0.0,
+              7.071067811865475
+            ],
+            [
+              0.0,
+              0.7071067811865475,
+              -3.5355339059327373
+            ],
+            [
+              7.071067811865475,
+              -3.5355339059327373,
+              88.38834764831843
+            ]
+          ],
+          "allowed": [
+            [
+              true,
+              false,
+              false
+            ],
+            [
+              true,
+              true,
+              false
+            ],
+            [
+              true,
+              true,
+              true
+            ]
+          ],
+          "weights": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.3302384506733431,
+              0.6697615493266569,
+              0.0
+            ],
+            [
+              4.8345280420727065e-36,
+              1.1966454280305124e-40,
+              1.0
+            ]
+          ],
+          "output": [
+            [
+              2.0,
+              0.0
+            ],
+            [
+              0.6604769013466862,
+              2.6790461973066275
+            ],
+            [
+              20.0,
+              -20.0
+            ]
+          ]
+        }
+      },
+      {
+        "mode": "unmasked",
+        "changed": false,
+        "values": {
+          "q": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "k": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "v": [
+            [
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              4.0
+            ],
+            [
+              2.0,
+              4.0
+            ]
+          ],
+          "scaled_scores": [
+            [
+              0.7071067811865475,
+              0.0,
+              0.7071067811865475
+            ],
+            [
+              0.0,
+              0.7071067811865475,
+              0.7071067811865475
+            ],
+            [
+              0.7071067811865475,
+              0.7071067811865475,
+              1.414213562373095
+            ]
+          ],
+          "allowed": [
+            [
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true
+            ]
+          ],
+          "weights": [
+            [
+              0.4011120926797859,
+              0.1977758146404282,
+              0.4011120926797859
+            ],
+            [
+              0.1977758146404282,
+              0.4011120926797859,
+              0.4011120926797859
+            ],
+            [
+              0.2482550782577231,
+              0.2482550782577231,
+              0.5034898434845538
+            ]
+          ],
+          "output": [
+            [
+              1.6044483707191437,
+              2.3955516292808565
+            ],
+            [
+              1.1977758146404283,
+              3.2088967414382874
+            ],
+            [
+              1.5034898434845538,
+              3.0069796869691077
+            ]
+          ]
+        }
+      },
+      {
+        "mode": "unmasked",
+        "changed": true,
+        "values": {
+          "q": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              10.0,
+              -5.0
+            ]
+          ],
+          "k": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              10.0,
+              -5.0
+            ]
+          ],
+          "v": [
+            [
+              2.0,
+              0.0
+            ],
+            [
+              0.0,
+              4.0
+            ],
+            [
+              20.0,
+              -20.0
+            ]
+          ],
+          "scaled_scores": [
+            [
+              0.7071067811865475,
+              0.0,
+              7.071067811865475
+            ],
+            [
+              0.0,
+              0.7071067811865475,
+              -3.5355339059327373
+            ],
+            [
+              7.071067811865475,
+              -3.5355339059327373,
+              88.38834764831843
+            ]
+          ],
+          "allowed": [
+            [
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true
+            ]
+          ],
+          "weights": [
+            [
+              0.0017181114509830556,
+              0.0008471469648073923,
+              0.9974347415842096
+            ],
+            [
+              0.3270904656519308,
+              0.6633770737427288,
+              0.00953246060534044
+            ],
+            [
+              4.8345280420727065e-36,
+              1.1966454280305124e-40,
+              1.0
+            ]
+          ],
+          "output": [
+            [
+              19.95213105458616,
+              -19.945306243824962
+            ],
+            [
+              0.8448301434106704,
+              2.4628590828641066
+            ],
+            [
+              20.0,
+              -20.0
+            ]
+          ]
+        }
+      },
+      {
+        "mode": "leak",
+        "changed": false,
+        "values": {
+          "q": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              2.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "k": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              2.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "v": [
+            [
+              2.0,
+              4.0
+            ],
+            [
+              2.0,
+              8.0
+            ],
+            [
+              2.0,
+              4.0
+            ]
+          ],
+          "scaled_scores": [
+            [
+              1.414213562373095,
+              2.1213203435596424,
+              1.414213562373095
+            ],
+            [
+              2.1213203435596424,
+              3.5355339059327373,
+              2.1213203435596424
+            ],
+            [
+              1.414213562373095,
+              2.1213203435596424,
+              1.414213562373095
+            ]
+          ],
+          "allowed": [
+            [
+              true,
+              false,
+              false
+            ],
+            [
+              true,
+              true,
+              false
+            ],
+            [
+              true,
+              true,
+              true
+            ]
+          ],
+          "weights": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.19557031749304313,
+              0.8044296825069569,
+              0.0
+            ],
+            [
+              0.2482550782577231,
+              0.5034898434845538,
+              0.2482550782577231
+            ]
+          ],
+          "output": [
+            [
+              2.0,
+              4.0
+            ],
+            [
+              2.0,
+              7.217718730027828
+            ],
+            [
+              2.0,
+              6.013959373938215
+            ]
+          ]
+        }
+      },
+      {
+        "mode": "leak",
+        "changed": true,
+        "values": {
+          "q": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              10.0,
+              -4.0
+            ],
+            [
+              10.0,
+              -5.0
+            ]
+          ],
+          "k": [
+            [
+              1.0,
+              1.0
+            ],
+            [
+              10.0,
+              -4.0
+            ],
+            [
+              10.0,
+              -5.0
+            ]
+          ],
+          "v": [
+            [
+              2.0,
+              4.0
+            ],
+            [
+              20.0,
+              -16.0
+            ],
+            [
+              20.0,
+              -20.0
+            ]
+          ],
+          "scaled_scores": [
+            [
+              1.414213562373095,
+              4.242640687119285,
+              3.5355339059327373
+            ],
+            [
+              4.242640687119285,
+              82.02438661763951,
+              84.85281374238569
+            ],
+            [
+              3.5355339059327373,
+              84.85281374238569,
+              88.38834764831843
+            ]
+          ],
+          "allowed": [
+            [
+              true,
+              false,
+              false
+            ],
+            [
+              true,
+              true,
+              false
+            ],
+            [
+              true,
+              true,
+              true
+            ]
+          ],
+          "weights": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.6588875569052556e-34,
+              1.0,
+              0.0
+            ],
+            [
+              1.3690377128755128e-37,
+              0.028317918542645693,
+              0.9716820814573542
+            ]
+          ],
+          "output": [
+            [
+              2.0,
+              4.0
+            ],
+            [
+              20.0,
+              -16.0
+            ],
+            [
+              20.0,
+              -19.886728325829417
+            ]
+          ]
+        }
+      }
+    ],
+    "parameters": {
+      "token_embedding": 56,
+      "position_embedding": 64,
+      "attention_per_block": 288,
+      "ffn_per_block": 552,
+      "norms_per_block": 32,
+      "blocks": 1744,
+      "final_norm": 16,
+      "extra_output_head": 56
+    },
+    "total": 1936,
+    "tied": 1880,
+    "valid": 8,
+    "causal": {
+      "earlier_logits_max_difference": 0.0,
+      "changed_position_max_difference": 0.4200333758828423,
+      "shorter_prefix_max_difference": 1.1102230246251565e-16,
+      "future_hidden_gradient_max": 0.0,
+      "other_sample_hidden_gradient_max": 0.0,
+      "accessible_hidden_gradient_norm": 1.0914962603469185
+    }
+  },
+  "decoder_fragments": {
+    "blocks": 6,
+    "ids": [
+      2,
+      4
+    ],
+    "hidden": [
+      2,
+      4,
+      8
+    ],
+    "weights": [
+      2,
+      2,
+      4,
+      4
+    ],
+    "logits": [
+      2,
+      4,
+      7
+    ],
+    "nll": 2.1902775297375063,
+    "tied_parameters": 1880
+  },
+  "loss_mask": {
+    "valid_targets": [
+      2,
+      4
+    ],
+    "batched_nll": 2.1599623860512813,
+    "per_example": [
+      2.1419302266028515,
+      2.168978465775496
+    ],
+    "weighted_nll": 2.1599623860512813,
+    "equal_weight_nll": 2.155454346189174,
+    "changed_unscored_suffix_nll": 2.1599623860512813,
+    "interior_ignored_targets": 7,
+    "interior_before": 2.1655962571460603,
+    "interior_after": 2.165434458042205,
+    "max_later_logit_change": 0.045143505840516435
+  }
+}

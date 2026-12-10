@@ -760,3 +760,5 @@ MiMo 的下一批资料已核[两份 V2.5 配置、分片头与缓存算术](../
 2026-12-10。[第四编十六项](part04-foundation-tasks.md)已接入[五实验包与独立评测项目](topic-project.md)。48 步训练和中断后恢复的全部记录、最终模型、动量及最佳快照一致。三个视口走通，另在[本地分包](topic-project-rehearsal.md)复核 494 条查询和 152 个现用包。第五编下一项是[满块、尾块和上下文练习](../../labs/21-language-objectives/shifted-blocks.md)，源码已有[170 个组合和四次命令输出](shifted-blocks.json)，正式页面与读者包待接入。
 
 2026-12-10。第五编第 502、504 节已在[普通生产构建](shifted-windows.md)和[本地分包预演](shifted-windows-rehearsal.md)完成核验，三个视口实际下载 23 个成员的实验包。497 条查询均已对照，窗口练习的 60 次位置检查和三张页面截图均与普通版相符。另有 [211 个作业配套候选的逐文件记录](../reading-audit-20261108/README.md)。
+
+2026-12-10。[第六编的六节课](part06-dependencies.md)逐项核对 24 个目标、18 条先修，解开正式包复跑 72 项检查。另用两个不等长目标组检验平均损失，并实际更改被忽略位置的输入，记录较晚词表分数的最大变动。[CPU 回执](part06-dependencies.json)
