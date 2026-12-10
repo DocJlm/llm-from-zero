@@ -16,6 +16,7 @@ prerequisites:
     title: 数据划分与泛化
     link: /zh-cn/course/03-math-ml/data-splits-and-generalization
 related:
+  - paper-gpt4-scaling
   - model-gpt-early
   - lab-gpt-early
   - course-next-token-objective
@@ -199,6 +200,8 @@ $$
 [模 7 的逐题对照](../labs/gpt-early#mod7)把这个问题压缩到七个答案里。本书用五个种子分别训练了两层模型。不给演示时，未见任务平均答对 4.76%。给四条正确演示后提高到 28.57%。先别急着归因。这个任务保证不同输入有不同答案，直接排除四个出现过的答案再均匀猜，期望就有 33.33%。如果只列前两个分数，最容易忽略的恰好是这个不用学规则的办法。
 
 再想一个反例。把允许的斜率从 1 至 6 改成包含 0。乘 0 再加常数，所有输入的答案都相同。这时排除法会把正确答案排掉。改变数据的构造方式，基线就得跟着重查。
+
+怎样在下一次大训练完成前留下可检验的预测？[GPT-4 报告的两张外推图](./gpt4-scaling)把训练外代码损失与分组做题成绩分别拟合。
 
 ## 练习
 

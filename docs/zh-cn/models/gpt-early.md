@@ -19,6 +19,7 @@ prerequisites:
     title: 下一个token目标与标签
     link: /zh-cn/course/05-text-language/next-token-objective
 related:
+  - model-gpt4-to-omni
   - paper-gpt-2018
   - paper-gpt-2
   - paper-gpt-3
@@ -160,6 +161,8 @@ CPU足以完成本书的参数账、分词和评分实验。若进一步实际�
 2018公开了预训练检查点、形状和一个ROCStories微调实现；它不等于所有论文任务的完整训练发布。GPT-2公开了各档权重、推理和分词代码，但WebText及完整预训练流程没有在该仓库中齐备。GPT-3这篇报告提供方法与结果，没有一套可直接下载并从头复现175B训练的完整权重、语料和训练代码。
 
 本书[CPU实验](../labs/gpt-early)先复算可核对的量：参数来自哪些矩阵、相同候选为何会被两种评分规则选成不同答案、示例占去多少token。三篇带读再分别解释[监督迁移](../papers/gpt-2018)、[统一语言模型做任务](../papers/gpt-2)、[规模与上下文学习的证据](../papers/gpt-3)。
+
+把图像或声音加入任务时，还要追踪信息经过了哪些转换。可以从[GPT‑4 到 GPT‑4o 的语音交接例子](./gpt4-to-omni)继续。
 
 ## 六个检查理解的问题
 
