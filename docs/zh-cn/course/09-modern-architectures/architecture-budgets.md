@@ -28,6 +28,9 @@ goals:
   - 在扩大模型前说明对照固定的预算和评价条件
 code: labs/41-architecture-scaling/budgets.py
 sources:
+  - title: Datawhale diy-llm 缩放规律作业的模型定义
+    url: https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling/model.py
+    version: 固定提交，输入嵌入、独立输出头、逐模块形状与 get_num_params
   - title: Scaling Laws for Neural Language Models
     url: https://arxiv.org/abs/2001.08361v1
     version: v1；第2.1节、表1与附录B/C
@@ -145,6 +148,28 @@ Lab41还实际创建了这份PyTorch小模型，用`sum(p.numel() for p in model
 不要对`state_dict`里每个名字对应的张量简单求和，就断言是独立参数数。两个名字可能引用同一份权重；量化模型还可能把逻辑权重打包成整数和缩放因子，存储张量元素数也不再直接等于原逻辑参数数。
 
 本实验另外算了两个修改：把普通FFN换成同中间宽度的门控FFN，增加第三个$d\times m$矩阵，总数684→828；把KV头数1改为2，总数684→768。它们改动的部分不同，不能拿“都增加了参数”就当作相同的实验条件。
+
+### 配置名里的 70M 能直接填进预算表吗？ {#count-output-head}
+
+一份缩放规律作业把三个配置写成“约 70M、130M、300M”。拿第一档来算：它有 24 层，隐藏宽度为 384，每层有 6 个注意力头。词表有 50,257 项，输入词表矩阵就有 50,257 × 384 = 19,298,688 个参数。这个实现使用 128 个可学习的位置向量，另有 49,152 个参数。输出头与输入词表矩阵形状相同，两份权重独立保存。[固定配置](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling/%E9%85%8D%E7%BD%AE.text) · [模型构造与计数方法](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling/model.py#L36-L63)
+
+| 第一档的参数属于哪里 | 元素数 |
+| --- | ---: |
+| 输入词表矩阵 | 19,298,688 |
+| 位置向量 | 49,152 |
+| 24 个 Transformer 块（含其中的偏置和归一化参数） | 42,531,840 |
+| 最后一层归一化 | 384 |
+| 输出头 | 19,298,688 |
+| 合计 | **81,178,752** |
+
+<details>
+<summary>源码打印“非嵌入参数”时，为什么还能数到输出头？</summary>
+
+计数函数从总数里减去输入词表和位置向量。因此它返回 81,178,752 − 19,298,688 − 49,152 = **61,830,912**。输出头把隐藏状态投影成各个词的分数，函数没有减去它。也可以从另一头加回来：42,531,840 + 384 + 19,298,688，结果相同。
+
+</details>
+
+配置说明开头还把“12 × 层数 × 隐藏宽度的平方”标成了嵌入参数。代入这组数得 42,467,328；它近似计算各层投影和前馈矩阵的主项，连词表大小都没用到。用这份作业估算训练量时，先看训练程序实际传入哪种参数数目，再记处理过的 token 数。上表只需要按形状数元素，不需要训练模型。[训练程序取数的位置](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment3-scaling/train.py#L294-L307)
 
 ## 一次矩阵乘法，到底算多少次
 
