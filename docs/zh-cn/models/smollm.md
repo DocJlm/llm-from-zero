@@ -21,6 +21,7 @@ prerequisites:
 related:
   - lab-count-model-parameters
   - paper-smollm-training
+  - model-smolvlm
   - model-pythia
   - resource-memory-ledger
 sources:

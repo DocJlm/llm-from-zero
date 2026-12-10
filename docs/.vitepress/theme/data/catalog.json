@@ -518,6 +518,7 @@
     "related": [
       "lab-count-model-parameters",
       "paper-smollm-training",
+      "model-smolvlm",
       "model-pythia",
       "resource-memory-ledger"
     ],
@@ -18674,6 +18675,133 @@
     ],
     "slug": "papers/tulu-3",
     "link": "/zh-cn/papers/tulu-3"
+  },
+  {
+    "id": "model-smolvlm",
+    "title": "SmolVLM 怎样用小模型读一张图和一段视频",
+    "description": "沿初代与二代的六个发布件，追踪切图、连接器、行列标记和视频抽帧，并用实际文件头核算权重大小。",
+    "kind": "model",
+    "part": "小模型与多模态",
+    "order": 383,
+    "family": "SmolVLM / SmolVLM2",
+    "versions": [
+      "SmolVLM-Instruct，初代 2.2B",
+      "SmolVLM-256M-Instruct、500M-Instruct",
+      "SmolVLM2，256M、500M 视频指令版与 2.2B 指令版"
+    ],
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-image-resolution-and-documents",
+        "title": "图像分辨率和裁块",
+        "link": "/zh-cn/course/16-multimodal/image-resolution-and-documents"
+      }
+    ],
+    "related": [
+      "paper-smolvlm",
+      "lab-smolvlm-views",
+      "model-smollm",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "SmolVLM 首次发布与两档小模型更新",
+        "url": "https://github.com/huggingface/blog/blob/bfcde35eff55cf63a39c5ed6041c39dd9429dbb5/smolervlm.md",
+        "version": "固定作者博客，并对照同一提交的 smolvlm.md 和 smolvlm2.md"
+      },
+      {
+        "title": "SmolVLM 初代 256M",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/tree/d039ab0d4b9311b617e8ffec1d06c8464364aeb3",
+        "version": "初代固定权重、分词器与图像处理配置"
+      },
+      {
+        "title": "SmolVLM2 256M Video Instruct",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct/tree/9cda5c165b28c68a52e9bb542d2b89f0f6963709",
+        "version": "二代配置、卡片、权重头及视频采样字段"
+      },
+      {
+        "title": "SmolVLM: Redefining small and efficient multimodal models",
+        "url": "https://arxiv.org/abs/2504.05299v1",
+        "version": "v1，视觉重排、输入编码与评测条件"
+      }
+    ],
+    "slug": "models/smolvlm",
+    "link": "/zh-cn/models/smolvlm"
+  },
+  {
+    "id": "paper-smolvlm",
+    "title": "带读 SmolVLM，图上少了位置，数字去了哪里",
+    "description": "用编号网格重做论文图 4 的重排，读懂图 5 损失曲线、图 8 内外圈分母，以及表 1 两种批量下的资源读数。",
+    "kind": "paper",
+    "part": "小模型与多模态",
+    "order": 384,
+    "originalTitle": "SmolVLM: Redefining small and efficient multimodal models",
+    "originalUrl": "https://arxiv.org/abs/2504.05299v1",
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-image-resolution-and-documents",
+        "title": "图像怎样切成局部视图",
+        "link": "/zh-cn/course/16-multimodal/image-resolution-and-documents"
+      }
+    ],
+    "related": [
+      "model-smolvlm",
+      "lab-smolvlm-views",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "SmolVLM: Redefining small and efficient multimodal models",
+        "url": "https://arxiv.org/abs/2504.05299v1",
+        "version": "v1，第 2、4、5、8、9 页，图 2、4、5、8 与表 1"
+      },
+      {
+        "title": "初代连接器重排和投影",
+        "url": "https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/idefics3/modeling_idefics3.py",
+        "version": "v4.57.3，Idefics3Connector.pixel_shuffle"
+      },
+      {
+        "title": "位置标记的发布说明",
+        "url": "https://github.com/huggingface/blog/blob/bfcde35eff55cf63a39c5ed6041c39dd9429dbb5/smolervlm.md",
+        "version": "256M 和 500M 的行列标记与旧字符串拆分例子"
+      }
+    ],
+    "slug": "papers/smolvlm",
+    "link": "/zh-cn/papers/smolvlm"
+  },
+  {
+    "id": "lab-smolvlm-views",
+    "title": "把一张桌面切成两块，模型会改口吗",
+    "description": "在四张卡片图上比较全景和三视图的真实生成，逐张查看进入视觉编码器的像素、输入位置数和输出 token。",
+    "kind": "lab",
+    "part": "小模型视觉输入与计数",
+    "order": 385,
+    "hardware": "现有答案与 PNG 可用 CPU 和 Pillow 复核。重新生成需要固定本地权重与 CPU 版 PyTorch。单卡和多卡另列对照设计。",
+    "code": "labs/195-smolvlm-views",
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-visual-evidence-evaluation",
+        "title": "怎样比较两份视觉证据",
+        "link": "/zh-cn/course/16-multimodal/visual-evidence-evaluation"
+      }
+    ],
+    "related": [
+      "model-smolvlm",
+      "paper-smolvlm",
+      "lab-card-points"
+    ],
+    "sources": [
+      {
+        "title": "SmolVLM-256M-Instruct",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/tree/d039ab0d4b9311b617e8ffec1d06c8464364aeb3",
+        "version": "固定初代 256M，模型文件按清单逐项校验。原图、位置变换与问题组合为本书原创。"
+      }
+    ],
+    "slug": "labs/smolvlm-views",
+    "link": "/zh-cn/labs/smolvlm-views",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/195-smolvlm-views"
   },
   {
     "id": "course-two-layer-representations",
