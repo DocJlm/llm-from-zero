@@ -192,6 +192,33 @@ $$\frac{T_0-T_1}{T_0}=1-\frac{v_0}{v_1}=\frac{106}{431}\approx24.59\%.$$
 
 还要留意“验证”与“测试”。表中验证结果可能参与选超参数；它不自动获得独立测试的解释。读表头、图注和设置，常常比多抄几位小数更重要。
 
+### 4.5 多对四题，哪些题的结果变了？ {#paired-margins}
+
+表 5 左栏在 WikiSQL 旁写着 ±0.5%，在 MultiNLI 旁写着 ±0.1%。图注说明这些数概括了不同随机种子间的标准差。若要知道两种方法在同一道题上是否给出了同样的对错结果，还得拿到按题对应的预测。[LoRA v2，第 10 页表 5](https://arxiv.org/pdf/2106.09685v2#page=10)
+
+用一张**本书构造的千题答卷**试试看。把 91.3% 和 91.7% 当作这张卷子的精确准确率，方法甲答对 913 题，乙答对 917 题。这个设定借用了表里的两个数字，题数和逐题结果都是为练习设定的。
+
+| 千题卷上的一种配对 | 都对 | 仅甲对 | 仅乙对 | 都错 | 对错结果不同的题数 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 甲答对的题乙全都答对 | 913 | 0 | 4 | 83 | 4 |
+| 每道题至少有一方答对 | 830 | 83 | 87 | 0 | 170 |
+
+拿第一行来说，乙新增 4 道正确，没有失去甲答对的题。第二行里，乙新增 87 道正确，同时失去甲答对的 83 道，最后也是多对 4 道。两个端点之间还有哪些可能？下面的代码可以直接用 Python 运行。
+
+~~~python
+total, correct_a, correct_b = 1000, 913, 917
+least_both = max(0, correct_a + correct_b - total)
+most_both = min(correct_a, correct_b)
+disagreements = []
+for both in range(least_both, most_both + 1):
+    only_a = correct_a - both
+    only_b = correct_b - both
+    disagreements.append(only_a + only_b)
+print(len(disagreements), min(disagreements), max(disagreements))
+~~~
+
+输出是 `84 4 170`。每少一道双方都答对的题，就多一道仅甲对、多一道仅乙对，所以对错不一致的题数每次增加 2。要追查“哪些旧能力丢了，又在哪些题上补回来”，请保存题号、两份预测和同一份判分规则。第十四编的[配对比较](../14-evaluation-reliability/comparing-uncertain-scores)接着讲怎样利用这些记录。
+
 ## 5 从方法读到代码，核的是另一层证据
 
 ### 5.1 先找输入、参数和条件分支
@@ -330,9 +357,9 @@ $$
 
 ### 7.4 完成一次Lab116阅读
 
-先打开`reading-task-v1.json`，按七句待核目标自行完成记录，再与`reference-judgments-v1.json`比较。不要先抄参考判断，再把它算作自己看过原文。
+从[Lab116 实验页](/zh-cn/labs/evidence-reading)可以查看所需的三份来源。下载[七条判断的完整练习包](/labs/116-evidence-reading/evidence-reading-v1.zip)，解压后进入 `labs/116-evidence-reading/`。先打开 `reading-task-v1.json`，按七句待核目标自行完成记录，再与`reference-judgments-v1.json`比较。不要先抄参考判断，再把它算作自己看过原文。
 
-其中的比例与定义反例可以用标准库脚本核算：
+回到解压后含有 `labs` 的目录，运行标准库脚本核算其中的比例与定义反例。
 
 ~~~powershell
 python -X utf8 labs/116-evidence-reading/check_arithmetic_v1.py --input labs/116-evidence-reading/numeric-inputs-v1.json --output labs/116-evidence-reading/results/my-arithmetic
