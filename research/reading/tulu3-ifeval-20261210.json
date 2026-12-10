@@ -1,0 +1,162 @@
+{
+  "rows": [
+    {
+      "doc": {
+        "key": 1,
+        "instruction_id_list": [
+          "keywords:existence",
+          "startend:end_checker"
+        ],
+        "kwargs": [
+          {
+            "keywords": [
+              "receipt"
+            ]
+          },
+          {
+            "end_phrase": "FIN"
+          }
+        ],
+        "prompt": "Fixture with explicit constraints"
+      },
+      "answer": "FIN\nreceipt",
+      "scores": {
+        "prompt_level_strict_acc": false,
+        "inst_level_strict_acc": [
+          true,
+          false
+        ],
+        "prompt_level_loose_acc": true,
+        "inst_level_loose_acc": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "doc": {
+        "key": 2,
+        "instruction_id_list": [
+          "keywords:existence",
+          "startend:end_checker"
+        ],
+        "kwargs": [
+          {
+            "keywords": [
+              "receipt"
+            ]
+          },
+          {
+            "end_phrase": "FIN"
+          }
+        ],
+        "prompt": "Fixture with explicit constraints"
+      },
+      "answer": "receipt FIN",
+      "scores": {
+        "prompt_level_strict_acc": true,
+        "inst_level_strict_acc": [
+          true,
+          true
+        ],
+        "prompt_level_loose_acc": true,
+        "inst_level_loose_acc": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "doc": {
+        "key": 3,
+        "instruction_id_list": [
+          "punctuation:no_comma"
+        ],
+        "kwargs": [
+          {}
+        ],
+        "prompt": "Fixture with explicit constraints"
+      },
+      "answer": "left, right",
+      "scores": {
+        "prompt_level_strict_acc": false,
+        "inst_level_strict_acc": [
+          false
+        ],
+        "prompt_level_loose_acc": false,
+        "inst_level_loose_acc": [
+          false
+        ]
+      }
+    }
+  ],
+  "aggregate": {
+    "prompt_level_strict_acc": 0.3333333333333333,
+    "inst_level_strict_acc": 0.6,
+    "prompt_level_loose_acc": 0.6666666666666666,
+    "inst_level_loose_acc": 0.8
+  },
+  "preset": {
+    "task_name": "ifeval",
+    "primary_metric": "prompt_level_loose_acc",
+    "split": "train",
+    "use_chat_format": true,
+    "generation_kwargs": {
+      "max_gen_toks": 2048,
+      "do_sample": false,
+      "temperature": 0.0,
+      "stop_sequences": []
+    },
+    "metric_kwargs": {
+      "aggregation_levels": [
+        "prompt",
+        "inst"
+      ],
+      "strictness_levels": [
+        "strict",
+        "loose"
+      ],
+      "output_individual_metrics": true
+    },
+    "metadata": {
+      "regimes": [
+        "Tulu"
+      ]
+    }
+  },
+  "task_scores": {
+    "prompt_level_strict_acc": 0.3333333333333333,
+    "inst_level_strict_acc": 0.6,
+    "keywords:existence_strict_acc": 1.0,
+    "startend:end_checker_strict_acc": 0.5,
+    "prompt_level_loose_acc": 0.6666666666666666,
+    "inst_level_loose_acc": 0.8,
+    "keywords:existence_loose_acc": 1.0,
+    "startend:end_checker_loose_acc": 1.0,
+    "punctuation:no_comma_strict_acc": 0.0,
+    "punctuation:no_comma_loose_acc": 0.0,
+    "primary_score": 0.6666666666666666
+  },
+  "first_case": {
+    "unique_variants": [
+      "FIN\nreceipt",
+      "receipt",
+      "FIN",
+      ""
+    ],
+    "jointly_satisfying": [],
+    "individual_checks": {
+      "keywords:existence": {
+        "FIN\nreceipt": true,
+        "receipt": true,
+        "FIN": false
+      },
+      "startend:end_checker": {
+        "FIN\nreceipt": false,
+        "receipt": false,
+        "FIN": true
+      }
+    }
+  },
+  "scope": "Three authored answers, no model generations or historical benchmark replay."
+}
