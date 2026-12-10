@@ -1,0 +1,10 @@
+# 四张原图里，“字节”分别在数什么？
+
+早期逐篇记录中，PyTorch 张量基础以及参数量、GPU 内存、注意力内存三份 Notebook 的第零格配图只读到图注。本轮按同一提交取回四个 SVG，逐一核 Git blob，在离线浏览器按 viewBox 尺寸渲染查看，同时回读下列配套函数。记录中的路径、尺寸和散列可定位每一张图。本批新增四个配图阅读条目，独立教程全文路径数不变。[逐图版本与计算结果](algo-tensor-ledgers-20261211.json) · [渲染程序](algo-figure-sources-20261211.py)
+
+1. **张量基础图从 NumPy 来源走到 shape、dtype、device 与布局。** 在一个 $2\times3\times4$ 的 float32 数组上实际构造五个张量：`from_numpy`、`as_tensor`、显式复制、转置视图、将转置结果展平。按五个逻辑大小相加是 480 B，按底层存储去重是 288 B。再改 NumPy 的首元素，五者首值依次为 99、99、0、99、0。即使 shape 和 dtype 相同，两张张量描述也不足以证明是否各占一份存储。[第零格原图与练习](https://github.com/datawhalechina/llm-algo-leetcode/blob/518cc451c51a1e86d6e17f304147135d2a8cb379/00_Prerequisites/05_PyTorch_Tensor_Fundamentals.ipynb)
+2. **参数与 FLOPs 图把词表共享放在模型结构栏，算量放在下一栏。** 取词表 13、隐藏宽度 4、两层、中间宽度 9，小例的两矩阵 FFN 不绑定输出头时为 392 个参数，绑定后为 340，绑定且改为三矩阵 FFN 后为 412。与逐类矩阵元素数之和相符。图上 $2PT$、$6PT$ 是稠密模型教学近似；该节函数不含随序列长度增长的完整注意力项，不能把结果当实测耗时。[原图、参数函数与 FLOPs 函数](https://github.com/datawhalechina/llm-algo-leetcode/blob/518cc451c51a1e86d6e17f304147135d2a8cb379/01_Hardware_Math_and_Systems/02_LLM_Params_and_FLOPs.ipynb)
+3. **GPU 图把执行、层级、工作集、Roofline 和互连分栏。** 其中 CUDA Core 与 Tensor Core 是不同计算通路，左栏的排列不能解释为每个运算先后经过两者。用图对应的 Roofline 函数固定 20 亿 FLOPs，在假设的 300 TFLOP/s 和 1,500 GB/s 下，把数据搬运量设为 1 亿、1 千万、1 百万字节，上界分别为 30、300、300 TFLOP/s。交界为 200 FLOPs/Byte。分母是实际搬运量假设，不能用分配器的保留量代替。[原图与 Roofline 实现](https://github.com/datawhalechina/llm-algo-leetcode/blob/518cc451c51a1e86d6e17f304147135d2a8cb379/01_Hardware_Math_and_Systems/03_GPU_Architecture_and_Memory.ipynb)
+4. **KV 图用分支区分“保存什么”和“如何安排槽位”。** 同一层数、序列长度和位宽下，32、8、1 个 KV 头分别对应 2 GiB、512 MiB、64 MiB 的逻辑缓存。在原示例五种长度中有 1,120 个有效位置，给每个请求留满最大长度需 2,560 个槽，按 128 个一块需 1,280 个。改成两个长度都为 17 的请求，以 16 为块，按最长请求连续预留只需 34，分页则需 64。原示例的“小于等于”断言适用于那组长度；尾块取整、预留上限和共享策略决定换一批请求后的结果。[原图与分页算式](https://github.com/datawhalechina/llm-algo-leetcode/blob/518cc451c51a1e86d6e17f304147135d2a8cb379/01_Hardware_Math_and_Systems/04_Attention_Memory_Optimization.ipynb)
+
+这里实际运行的是 CPU 张量共享与固定计算函数；带宽、峰值算力、KV 形状均是输入条件。另有[单次更新实际取得的 CUDA 分配器快照](../first-edition-review/update-memory-measured.md)，两种字节口径分别留证。[复算程序](algo-tensor-ledgers-20261211.py)

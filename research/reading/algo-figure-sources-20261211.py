@@ -14,6 +14,12 @@ import requests
 ROOT=Path(__file__).resolve().parents[2]
 MANIFEST=ROOT/"research/manifests/datawhalechina--llm-algo-leetcode.json"
 TOPICS=("communication_parallel","operator_optimization","backpropagation_training_mechanism")
+TENSOR_FIGURES={
+    "docs/public/00_Prerequisites/05_tensor_fundamentals_map.svg",
+    "docs/public/01_Hardware_Math_and_Systems/02_params_flops_chain.svg",
+    "docs/public/01_Hardware_Math_and_Systems/03_gpu_architecture_memory_map.svg",
+    "docs/public/01_Hardware_Math_and_Systems/04_attention_kv_cache_map.svg",
+}
 
 
 def source(row,cache,manifest):
@@ -37,12 +43,17 @@ def source(row,cache,manifest):
                 sha256=sha256(raw).hexdigest(),viewbox=svg.attrib["viewBox"])
 
 
-def render(cache, cli):
+def render(cache, cli, reading):
     cache.mkdir(exist_ok=True,parents=True)
     manifest=json.loads(MANIFEST.read_bytes())
-    selected=[p for p in manifest["files"] if p["path"].startswith("docs/public/topic_discussion/") and
-              p["path"].endswith(".svg") and Path(p["path"]).parent.name in TOPICS]
-    assert len(selected)==len({p["blob_sha"] for p in selected})==23
+    if reading=="tensor":
+        selected=[p for p in manifest["files"] if p["path"] in TENSOR_FIGURES]
+        assert {p["path"] for p in selected}==TENSOR_FIGURES
+    else:
+        selected=[p for p in manifest["files"] if p["path"].startswith("docs/public/topic_discussion/") and
+                  p["path"].endswith(".svg") and Path(p["path"]).parent.name in TOPICS]
+        assert len(selected)==23
+    assert len(selected)==len({p["blob_sha"] for p in selected})
     with ThreadPoolExecutor(max_workers=4) as pool:
         rows=list(pool.map(lambda r:source(r,cache,manifest),selected))
     inputs=[dict(name=r["name"],size=list(map(int,r["viewbox"].split()[-2:])),
@@ -78,5 +89,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("cache",type=Path)
     p.add_argument("playwright_cli")
+    p.add_argument("--reading",choices=("systems","tensor"),default="systems")
     args=p.parse_args()
-    render(args.cache.resolve(),args.playwright_cli)
+    render(args.cache.resolve(),args.playwright_cli,args.reading)
