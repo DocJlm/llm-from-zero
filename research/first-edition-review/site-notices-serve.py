@@ -12,11 +12,11 @@ from urllib.request import urlopen
 from part17_reader_zip import HERE, ROOT, digest, read, write
 
 
-def check(mode,cli,folder):
+def check(mode,cli,folder,review="site-notices"):
     staged=mode=="staged"
     if staged:
         folder=folder.resolve(strict=True)
-        build=import_module("site-notices-stage")
+        build=import_module("site-notices-stage" if review=="site-notices" else review)
         receipt=build.stage.verify(folder)
         assert read(folder/"manifest.json")["uploaded"] is False
     port=4268 if staged else 4269
@@ -26,7 +26,7 @@ def check(mode,cli,folder):
     else:
         command=["node",str(ROOT/"node_modules/vitepress/bin/vitepress.js"),"dev","docs"]
     command+=["--host","127.0.0.1","--port",str(port),"--strictPort"]
-    work=ROOT/"tmp"/("site-credits-"+mode)
+    work=ROOT/"tmp"/((review if review!="site-notices" else "site-credits")+"-"+mode)
     work.mkdir(exist_ok=True)
     with (work/"server.log").open("wb") as log:
         proc=subprocess.Popen(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,
@@ -45,16 +45,20 @@ def check(mode,cli,folder):
                     time.sleep(.4)
             else:
                 raise TimeoutError(check_url)
-            subprocess.run([sys.executable,"-B","-X","utf8",str(HERE/"site-notices-browser.py"),cli,str(port),mode],
-                           cwd=ROOT,check=True)
+            if review=="site-notices":
+                subprocess.run([sys.executable,"-B","-X","utf8",str(HERE/"site-notices-browser.py"),cli,str(port),mode],
+                               cwd=ROOT,check=True)
+            else:
+                build.browser(cli,port,mode)
             if staged:
                 evidence=import_module("site-notices").verify(folder/"pages",port)
                 ordinary=read(HERE/"site-notices-ordinary.json")
                 assert evidence==ordinary
-                files=import_module("pages-rehearsal").compare_downloads(folder,read(HERE/"site-notices-build.json"),receipt)
+                files=import_module("pages-rehearsal").compare_downloads(folder,read(HERE/(review+"-build.json")),receipt)
                 assert files["checked_zip_targets"]==158
                 routes=import_module("context-routes").check(folder/"pages")
-                assert not routes["missing"] and routes==read(HERE/"context-routes-complete.json")
+                route_source="context-routes-complete" if review=="site-notices" else review+"-routes"
+                assert not routes["missing"] and routes==read(HERE/(route_source+".json"))
                 prod=import_module("production-links-20261209")
                 prod.DIST=folder/"pages"
                 links=prod.check()
@@ -65,15 +69,17 @@ def check(mode,cli,folder):
                 assert assets==media.audit(media.NORMAL,catalog)
                 assets.pop("pages")
                 subprocess.run(["node","--max-old-space-size=6144",str(HERE/"search-parts-pages.mjs"),
-                                str(folder),"site-notices"],cwd=ROOT,check=True,timeout=600)
-                queries=read(HERE/"site-notices-pages.json")
-                assert queries["probes"]==538 and not queries["changedTop16"]
-                pagers=import_module("course-pagers").verify(cli,folder,"site-notices")
-                write(HERE/"site-notices-pagers.json",pagers)
-                write(HERE/"site-notices-staged.json",dict(commit=receipt["commit"],manifest=receipt["manifest_sha256"],
+                                str(folder),review],cwd=ROOT,check=True,timeout=600)
+                queries=read(HERE/(review+"-pages.json"))
+                normal_index=read(HERE/(review+"-index.json"))
+                assert queries["probes"]==normal_index["priorChecks"]+len(normal_index["hits"]) and not queries["changedTop16"]
+                pagers=import_module("course-pagers").verify(cli,folder,review)
+                write(HERE/(review+"-pagers.json"),pagers)
+                source_links=import_module("model-source-links").verify_rendered(folder/"pages") if review=="pythia-release" else None
+                write(HERE/(review+"-staged.json"),dict(commit=receipt["commit"],manifest=receipt["manifest_sha256"],
                       ordinary_report=digest(HERE/"site-notices-ordinary.json"),downloads=files,uploaded=False,
                       body_links=links["body_local_links"],fragments=links["local_fragments"],assets=assets,
-                      queries=queries["probes"],forward=pagers["forward"],backward=pagers["backward"],
+                      queries=queries["probes"],source_links=source_links,forward=pagers["forward"],backward=pagers["backward"],
                       boundaries=len(pagers["part_boundaries"])))
         finally:
             proc.terminate()
@@ -85,5 +91,8 @@ if __name__=="__main__":
     parser.add_argument("mode",choices=["development","staged"])
     parser.add_argument("cli")
     parser.add_argument("--folder",type=Path)
+    parser.add_argument("--review",choices=("site-notices","pythia-release"),default="site-notices")
     args=parser.parse_args()
-    check(args.mode,args.cli,args.folder)
+    if args.mode=="development" and args.review!="site-notices":
+        parser.error("The Pythia rehearsal uses the staged production output.")
+    check(args.mode,args.cli,args.folder,args.review)

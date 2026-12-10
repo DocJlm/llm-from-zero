@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-11 Pythia 多种子、模型专题来源与 M4 更新底稿
+
+[Pythia 三页与 CPU 练习](research/first-edition-review/pythia-release.md)已在普通站与本地分包走通。69 个发布仓库的保存日程已核，160M 十组模型各取三个训练步的实存片段；410M 从 44 份终点 JSON 中辨认出十条对应轨迹。全新缓存重新取得 254 份固定输入，复算结果逐字节相同。
+
+97 篇模型专题的 [390 个不同来源地址](research/first-edition-review/model-source-links-20261211.md)已核公开响应，修复 Codestral 文档迁移及 MiniMax M3.1 Flash 旧提交失效涉及的五篇页面。两套构建均核 533 页、541 条查询、158 个 ZIP、20,274 处公式和 180 节课程双向相邻翻页；分包未上传。
+
+下一项可接 MiniMax 十二月发布的 [M4 架构与 MFlashKV 报告](research/first-edition-review/../reading/minimax-m4-pages-20261211.md)。已核 4 KiB 页、四种负载的中位延迟与吞吐门槛，普通临时文件的原创 CPU 换页练习已实跑；模型权重的公开状态、系统代码许可和作者硬件测量分别记录。该材料目前在研究区，仍待正式读者页。其他家族的事实时效、Datawhale 遗留阅读范围与首版最终验收继续依原方案。
+
 ## 2026-12-11 从课程接通四个模型分支，网页许可可直接查阅
 
 [正文到专题、带读与实验的阅读路径](research/first-edition-review/context-routes.md)已从测试污染、Gemma 3n 和 Kimi Linear 的相关段落接入 Gemini、Gemma 4、Kimi K2 与 Kimi K3。以 180 篇课程为起点集合，526 篇文章全部可达。两个宽度均实际点击新链接并核对落点。
