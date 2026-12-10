@@ -13,10 +13,14 @@ related:
   - course-python-text-files-json
 goals:
   - 用字典描述一条记录，用列表保存多条记录
+  - 用切片取出前两条，用集合判断重复，用列表保留首次出现顺序
   - 区分函数的参数、返回值和屏幕输出
   - 说明局部变量与修改传入对象的区别
   - 将校验、统计和显示分开，并检查空记录与无效字段
 sources:
+  - title: Python FAQ — 嵌套列表的共享引用
+    url: https://docs.python.org/3.12/faq/programming.html#how-do-i-create-a-multidimensional-list
+    version: Python 3.12 文档，与本节独立切片和共享容器例题对照
   - title: Python 教程 — 定义函数与默认参数
     url: https://docs.python.org/3/tutorial/controlflow.html#defining-functions
     version: Python 3.14 文档，2026-09-19 核查
@@ -143,6 +147,47 @@ print(records[0]["correct"])
 | `record.copy()` | 创建一个新的外层字典 | 新字典 |
 
 所以不要写 `records = records.append(record)`。右边的操作虽然成功添加了记录，返回值却是 `None`；赋值后，名字 `records` 就不再指向原来的列表了。
+
+### 记录编号重复时，怎样保留第一次出现的位置？ {#ordered-record-ids}
+
+假设读到的三个编号依次是 `r003`、`r001`、`r003`。你想回答两个问题：前两条是什么？按第一次出现的顺序，一共见过哪些编号？
+
+```python
+ids = ["r003", "r001", "r003"]
+first_two = ids[0:2]
+seen = set()
+ordered = []
+
+for record_id in ids:
+    if record_id not in seen:
+        seen.add(record_id)
+        ordered.append(record_id)
+
+print(first_two)
+print(ordered)
+print(len(ids), len(seen))
+```
+
+`ids[0:2]` 叫**切片**，取索引 0、1 的元素，在索引 2 之前停下。第一行输出是 `['r003', 'r001']`。第二行输出碰巧与第一行相同，但理由不同：循环检查了全部三条，第二次遇见 `r003` 时已经见过，便跳过了它。第三行输出 `3 2`，分别是记录条数和不同编号数。
+
+`set()` 创建空**集合**，`in` 检查是否已收录，`add` 收录一个元素。集合适合查是否见过同一编号；直接遍历集合时，Python 不保证按第一次出现的顺序输出。这里另用列表保存所需顺序。若编号相同的两条原记录内容有差异，还要保留两条原记录供核查，不能仅凭去重后的编号决定采用哪条。[Python 教程的集合一节](https://docs.python.org/3.12/tutorial/datastructures.html#sets)
+
+<details>
+<summary>给周一的清单加一道题，为什么周二也多了一道？</summary>
+
+```python
+two_days = [[]] * 2
+two_days[0].append("r003")
+print(two_days)
+
+separate = [[], []]
+separate[0].append("r003")
+print(separate)
+```
+
+第一行输出 `[['r003'], ['r003']]`。`[[]] * 2` 先创建一个内层空列表，再把指向它的引用放两次。第二行输出 `[['r003'], []]`，因为 `[[], []]` 创建了两个不同的内层列表。类似地，`ids[0:2]` 创建新的外层列表；如果切出的元素本身也是列表，只复制外层仍会共享内层对象。后面用[对象与副本](./classes-and-objects)处理包含多层数据的记录。[Python FAQ 的嵌套列表示例](https://docs.python.org/3.12/faq/programming.html#how-do-i-create-a-multidimensional-list)
+
+</details>
 
 ## 不想抄第二遍，就给这段计算取个名字
 

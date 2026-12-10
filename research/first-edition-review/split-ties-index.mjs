@@ -44,7 +44,7 @@ const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
 const outputStem = process.argv[2] ?? 'split-ties'
-const hasKimiExercise = ['kimi-sparse', 'gemini-four', 'paper-titles', 'word-diversity', 'output-head-count'].includes(outputStem)
+const hasKimiExercise = ['kimi-sparse', 'gemini-four', 'paper-titles', 'word-diversity', 'output-head-count', 'ordered-records'].includes(outputStem)
 const review = hasKimiExercise ? 'feedback-agreement' : outputStem
 assert.ok(['split-ties','part12-profiling','part12-recompute','flow-tracking','reading-address','resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue','joint-evidence','bind-result','feedback-agreement'].includes(review))
 const expected = new Map([
@@ -129,20 +129,25 @@ if (hasKimiExercise) {
   expected.set('怎样从长材料里挑位置', section)
   expected.set('多选一个位置', section)
 }
-if (['gemini-four', 'paper-titles', 'word-diversity', 'output-head-count'].includes(outputStem)) {
+if (['gemini-four', 'paper-titles', 'word-diversity', 'output-head-count', 'ordered-records'].includes(outputStem)) {
   const chapter = '/llm-from-zero/zh-cn/models/gemini#'
   expected.set('沿两条引用找全下一层', chapter+'graphwalks-f1')
   expected.set('讲义能离线打开', chapter+'nano-readiness')
 }
-if (['word-diversity','output-head-count'].includes(outputStem)) {
+if (['word-diversity','output-head-count','ordered-records'].includes(outputStem)) {
   const target = '/llm-from-zero/zh-cn/course/05-text-language/sampling#count-distinct-words'
   expected.set('用词有多少变化',target)
   expected.set('把第三条再收录一次',target)
 }
-if (outputStem === 'output-head-count') {
+if (['output-head-count','ordered-records'].includes(outputStem)) {
   const target = '/llm-from-zero/zh-cn/course/09-modern-architectures/architecture-budgets#count-output-head'
   expected.set('填进预算表',target)
   expected.set('为什么还能数到输出头',target)
+}
+if (outputStem === 'ordered-records') {
+  const target = '/llm-from-zero/zh-cn/course/02-computer-python/functions-and-dictionaries#ordered-record-ids'
+  expected.set('保留第一次出现的位置',target)
+  expected.set('为什么周二也多了一道',target)
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
