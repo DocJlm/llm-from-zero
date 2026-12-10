@@ -19,6 +19,9 @@ goals:
   - 区分损失mask、因果mask、文档隔离与输入padding
   - 用小计算检查被忽略位置的梯度和一次真实参数更新
 sources:
+  - title: Datawhale 消融作业的因果窗口数据集
+    url: https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment1-basics/Assignment1_Ablations/SiLU_train.py
+    version: 固定提交 3afe8d3，CausalMemmapDataset 及默认 context_length
   - title: PyTorch CrossEntropyLoss
     url: https://docs.pytorch.org/docs/2.8/generated/torch.nn.CrossEntropyLoss.html
     version: PyTorch 2.8，类别索引、ignore_index、reduction与shape
@@ -29,6 +32,10 @@ sources:
     url: https://aclanthology.org/E17-2025/
     version: EACL2017，§3中的条件概率、logits与负对数似然
 ---
+
+<script setup>
+import ShiftedBlocksLab from '../../../.vitepress/theme/components/ShiftedBlocksLab.vue'
+</script>
 
 # 下一个 token 到底是哪一个：输入、标签与损失掩码
 
@@ -293,6 +300,29 @@ Lab21仅构造并检查这张矩阵，没有把它传入尚未实现的Attention
 EOS也不能随便补在每个截断片段后。若只是因为长度预算把完整文档切断，末尾未必是真正结束；强行添加EOS是在教模型“这里应该停”。本实验不做截断：先保留完整短文档，再构造目标。处理长文档时，应明确切块、边界、重叠上下文和哪一段目标计分。
 
 同样，一个输入窗口有$T$个位置，要为每个位置提供下一个目标，原始连续数据通常需要$T+1$个token。只拿到$T$个却还给最后一位硬造标签，是常见的差一位错误。
+
+## 同样计 13 道题，每一道看到的前文都一样吗？ {#shifted-windows}
+
+把 Lab21 的三篇短文连起来，连同各自的 BOS 和 EOS，共有 16 个编号。从位置 0 猜位置 1，一直到位置 14 猜位置 15，一共能组成 15 对。位置 2 和位置 6 都是文档末尾的 EOS，它们右边是下一篇的 BOS。屏蔽这两道跨文档的题，剩下 13 道。
+
+现在每块只处理四个新输入。第一块的输入位置为 0–3，标签取 1–4；第二块从位置 4 接起。三个满块覆盖 12 对，减去那两道跨文档的题，实际计 10 道。位置 12–14 各有一个真实的右邻，因此可以另开一个短块，再计三道。原文已经给出了这些标签，无需往块末尾另添结束符。
+
+<ShiftedBlocksLab />
+
+从图里的位置 12 开始看。这时要猜位置 13 的编号。只把尾块单独送入模型，位置 12 能读到的同篇输入只有自己。把“向前多带的位置数”从 0 改为 2，位置 10、11 也能作为上下文进入。计分的仍是位置 13 那一个目标。整条流保留尾块时，两种设置都计 13 道题，但看不全同篇前文的题数从 9 道降为 3 道。这里的块宽指**新增位置数**；允许补回上下文时，一次送入的总输入可能更长。
+
+::: details 怎样检查最后一个满块有没有被漏掉？
+若编号流长度为 $n\ge1$，块宽为 $T$，从零起算的最后一个输入必须留得出右邻。可用的右移对数是 $n-1$，满块数就是 $\lfloor(n-1)/T\rfloor$。把图中块宽设为 5，15 对恰好分成三个满块；设为 16，一个满块也凑不出。此时关掉“保留尾块”，计分数为 0。
+
+这项边界检查在实际作业里也能用到。一份固定的消融数据有 3,441,740 个 int32 编号。块宽 128 时能组成 26,888 个满块，余 75 对。作业源码先从长度减去块宽、再减 1 然后整除，得到 26,887，少取了一个满块。直接从位置 3,441,536 切最后一个满输入，再从后一个位置切同长度标签，两段都能取满。[固定数据集的窗口实现](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment1-basics/Assignment1_Ablations/SiLU_train.py)
+:::
+
+从[第五编实验包](/labs/text-language/text-language.zip)解压后，在有 `labs` 文件夹的目录运行以下命令。两次输出中寻找 `input_position` 为 12 的那条记录，对照 `target_position`、`visible` 和 `missing_same_document`。等到[第 506 节](./perplexity)计算困惑度时，分母要数清这些实际计分的位置，计算概率时还要说明每个位置得到了哪些上下文。
+
+```text
+python -X utf8 labs/21-language-objectives/shifted_blocks.py --width 4 --keep-tail
+python -X utf8 labs/21-language-objectives/shifted_blocks.py --width 4 --keep-tail --lookback 2
+```
 
 ## 跑一次真的更新，但不把它当成能力测试
 

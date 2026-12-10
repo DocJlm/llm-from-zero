@@ -75,3 +75,5 @@ Unicode 字素簇例子是按 UAX29 revision41 人工核对的固定案例，报
 当前实现每轮重新扫描全部训练文本，保存完整历史；只适合透明的小实验。它没有实现生产级预切分、正则切分、大语料统计优化、Unigram 或 SentencePiece。对话模板、词向量、语言模型训练也不属于本实验。
 
 原始依据为 Sennrich 等 ACL2016 §3.2、Kudo ACL2018 §3.1–3.2、SentencePiece EMNLP2018 §2–3.5，以及 Python3.12 与 Unicode15.0.0 对应固定文档。本代码是按本课程规则独立实现，未复制论文中的训练语料和示例代码。实际阅读范围、正式输出和独立复算保存在 `research/reading/tokenization-foundations-*`。
+
+继续做[两种词表的逐码点还原对照](roundtrip.md)。十二个输入覆盖前导空格、组合重音、全角文字、未知符号、特殊编号和空串。

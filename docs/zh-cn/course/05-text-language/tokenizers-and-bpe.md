@@ -21,6 +21,9 @@ goals:
   - 用完整字节表表示未见文字，并核对特殊 token 和解码边界
   - 区分 BPE 算法、Unigram 分词方法和 SentencePiece 工具
 sources:
+  - title: Datawhale DIY-LLM 基础作业的两份 BPE 配置
+    url: https://github.com/datawhalechina/diy-llm/tree/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment1-basics
+    version: 固定提交 3afe8d3，对照完整配置及十二组原件编码、解码
   - title: Neural Machine Translation of Rare Words with Subword Units
     url: https://aclanthology.org/P16-1162/
     version: Sennrich 等，ACL 2016，§3.2、Algorithm 1、Figure 1
@@ -209,6 +212,31 @@ for text in ["AI AI", "学AI🙂", "AI\n新课"]:
 `学` 用三个基础字节，`AI` 用一个合并 token，emoji 用四个基础字节，共八个 token。这个数不是任何通用的“中文换算比例”。
 
 必须先把所有 token 的字节拼起来，再进行 UTF-8 解码。单独把 `229` 解码会失败，因为它只是 `学` 的第一个字节。整串由 `encode` 产生时可以还原；如果将来模型自行生成 `[255]`，那个单字节就不是合法 UTF-8。**任意文本可编码，不等于任意编号串都构成合法文本。**
+
+## 为什么同一个编号还原不出原来的重音？ {#roundtrip-bytes}
+
+一位同学输入 `é`，另一位先输入 `e` 再加一个组合重音。屏幕上看起来几乎相同，检查 UTF-8 字节，前者是 `c3 a9`，后者是 `65 cc 81`。本章分词器保留两种拼法。可是在 Datawhale 一份固定的训练作业中，两种输入都只产生编号 **49306**。到了这一步，还能判断原文用了哪一串码点吗？
+
+先看分词前做过什么。作业配置先按 NFKC 规范化文本，使这里的两种重音拼法变成同一个码点；接下来的 ByteLevel 预分词还会给缺少前导空格的词加一个空格。两种输入解码后都是“一个空格 + U+00E9”。后面无论怎样查合并表，也无法从 49306 分出已经合并的两条来路。[作业主目录的固定分词器](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment1-basics/bpe_tokenizer/tokenizer.json)
+
+| 输入 | Lab20 输出编号 | 固定作业输出编号 | 保留特殊符号时的作业解码 |
+| --- | --- | --- | --- |
+| U+00E9 | 195、169 | 49306 | 空格 + é |
+| U+0065、U+0301 | 101、204、129 | 49306 | 空格 + é |
+| 单个控制字符 U+0001 | 1 | 149、1 | 空格 + `<\|unk\|>` |
+
+第三行里，两侧竟然都有 1。Lab20 的基础表把 1 直接对应到字节 `01`；作业词表用 1 表示未知符号。保留特殊符号解码时能看见未知标记，跳过特殊符号时则只剩下前导空格。要判断一份词表能否精确还原输入，应检查规范化、基础单元、未知符号和解码选项。只看到配置里有 `ByteLevel`，还不能得出结论。
+
+[下载第五编实验包](/labs/text-language/text-language.zip)。在有 `labs` 文件夹的目录运行下面两条命令。`lab_ids` 每次用原三条训练文本重新计算；`upstream` 是两份固定作业配置的实跑记录。用编辑器打开结果，检查 `codepoints` 和 `utf8_hex`，空格也要计入比较。已取得任一原配置的读者，还可以按包内 `roundtrip.md` 的方法重跑对照栏。
+
+```text
+python -X utf8 labs/20-text-tokenization/roundtrip.py --case combining
+python -X utf8 labs/20-text-tokenization/roundtrip.py --case control
+```
+
+::: details 两个 tokenizer.json 的文件大小不同，怎样判断它们能否读同一份编号？
+这份作业的主目录配置是 3,822,009 字节，消融目录的配置是 3,571,373 字节。统一 CRLF 与 LF，并对齐末尾换行后，两份文件逐字节相同。解析后，50,257 个词项的编号、50,074 条有序合并规则和前后处理配置也完全一致。这里可以确认两份原件等价。一般情形下，仅看词表长度或两份文件恰好能解码某一句话，都不足以证明同一编号始终有相同含义。[消融目录的固定原件](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment1-basics/Assignment1_Ablations/tokenizer.json)
+:::
 
 ## 特殊 token 和普通文字要分开
 

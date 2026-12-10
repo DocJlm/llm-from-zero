@@ -16,6 +16,8 @@ START = {
 Lab20 和 Lab23 只用 Python 标准库。Lab21 使用第四编的 Python 3.12、PyTorch 2.8.0 CPU 和 NumPy 2.5.3 环境。
 python -X utf8 labs/20-text-tokenization/text_tokenization.py
 python -X utf8 labs/21-language-objectives/language_objectives.py
+python -X utf8 labs/20-text-tokenization/roundtrip.py --case control
+python -X utf8 labs/21-language-objectives/shifted_blocks.py --keep-tail --lookback 2
 python -X utf8 labs/23-language-generation/language_generation.py --out labs/runs/generation-first
 每个实验目录的 README.md 有输入、输出、重跑和检查方法。保留整个 labs 文件夹，Lab21 需要 Lab20 的代码。
 """,
