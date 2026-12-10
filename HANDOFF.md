@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 继续运行。第 505 节加入[三条回答的多样性练习](research/first-edition-review/../../docs/zh-cn/course/05-text-language/sampling.md#count-distinct-words)，用 8 个词、5 个词对位置解释为什么同一批回答能算出 3/8 或 3/5。[两份 ACL 原文选读和计数实算](research/first-edition-review/../reading/word-diversity-20261210.md)保留分母、回答边界和空样本的范围。另修复了采样概率在 320 像素屏幕上撑宽页面的问题。普通构建 `0463e7713` 已通过 618 项测试、465 条查询、148 个现用下载包和三个模拟视口的三档字号检查。[本地成品](research/first-edition-review/word-diversity.md) · [浏览器回执](research/first-edition-review/word-diversity-render.json)
+>
+> [固定文本清单](research/first-edition-review/../reading-audit-20261108/README.md)从 238 条待核降至 113 条。第一阶段余下 14 个正篇路径的 125 个译本已逐一映射和核对，没有新增独立全文通读计数。[四张游戏配图](research/first-edition-review/../reading/easy-vibe-game-rules-20261210.md)、[110 张学习地图卡](research/first-edition-review/../reading/easy-vibe-learning-map-20261210.md)、[场景选择器](research/first-edition-review/../reading/easy-vibe-scenario-selector-20261210.md)和[本地按钮及静态入口](research/first-edition-review/../reading/easy-vibe-page-delivery-20261210.md)均有具体查看或运行范围。余下 113 条来自第二阶段 13 个正篇路径，可从现代命令行与云服务器部署教程继续核对。配套 Notebook、全书内容审校及最终发布照原范围推进。
+>
+> 最近一次已验的本地 Pages 分包仍对应[论文目录版本](research/first-edition-review/paper-titles-rehearsal.md)。仓库保持私有，Lab114 原版与更正的[完整试听记录和公开分发问题](research/first-edition-review/huihui-distribution.md)分别留档。
+
 > 2026-12-10，Goal 继续运行。[论文目录](research/first-edition-review/../../docs/zh-cn/papers/index.md)现可按原文题名、arXiv 版本号或 ACL 编号检索。逐项核对 131 个主资料入口，修订 48 张卡的原题。普通版 `9b12e1229` 通过 618 项测试；本地 Pages 分包版 `d506f32e5` 对齐 463 条全文查询、148 个现用下载包与 131 组原题链接，并在三个模拟屏宽完成键盘操作。[原题依据](research/first-edition-review/paper-titles.md) · [分包与读者操作](research/first-edition-review/paper-titles-rehearsal.md)
 >
 > [阅读清单](research/first-edition-review/../reading-audit-20261108/README.md)从 353 条待核降至 238 条，本批新增 6 条独立全文记录、109 条译本或缩编映射。第三阶段文本已逐条归档。另核[访谈作业](research/first-edition-review/../reading/easy-vibe-interview-exercises-20261210.md)、[暂存与推送](research/first-edition-review/../reading/easy-vibe-git-worktree-20261210.md)和[检索作业的证据范围](research/first-edition-review/../reading/easy-vibe-retrieval-homework-20261210.md)。第一阶段余 125 条，第二阶段余 113 条；可从第一阶段“通过游戏认识 AI 能力”与相关练习继续。其余课文、Notebook 与配套练习按原验收范围推进。
