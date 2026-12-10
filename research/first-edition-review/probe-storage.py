@@ -82,7 +82,8 @@ def replay(work,commands):
     python={k:Path(os.environ.get(var,RUNTIME/default/"Scripts/python.exe")).resolve(strict=True) for k,var,default in [
         ("cpu","BOOK_REVIEW_CPU_PYTHON","cpu"),("gloo","BOOK_REVIEW_GLOO_PYTHON","gloo271"),("cuda","BOOK_REVIEW_GPU_PYTHON","cuda271")]}
     def run(kind,args,folder):
-        subprocess.run([python[kind],*args],cwd=folder,check=True,stdout=subprocess.DEVNULL,timeout=240)
+        print("Replaying",kind,folder.name,*args,flush=True)
+        subprocess.run([python[kind],*args],cwd=folder,check=True)
     with TemporaryDirectory() as tmp:
         dest=Path(tmp).resolve()
         probe,probe_zip=unpack(work,dest,"probe-controls","probe-controls")

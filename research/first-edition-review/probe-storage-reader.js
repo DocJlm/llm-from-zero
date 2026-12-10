@@ -8,6 +8,10 @@ async page=>{
     await page.waitForURL(base+path)
     await main.locator('#'+path.split('#')[1]).waitFor()
   }
+  async function visit(path){
+    await page.goto(base+path)
+    await page.waitForFunction(()=>Boolean(document.querySelector('#app')?.__vue_app__))
+  }
   async function layout(width){
     for(const size of [16,19,22]){
       const ok=await page.evaluate(({width,size})=>{
@@ -26,7 +30,7 @@ async page=>{
   for(const width of [320,390,1280]){
     await page.setViewportSize({width,height:900})
     await page.emulateMedia({reducedMotion:'reduce',colorScheme:width===320?'dark':'light'})
-    await page.goto(base+'course/14-evaluation-reliability/observing-and-intervening')
+    await visit('course/14-evaluation-reliability/observing-and-intervening')
     await main.getByRole('link',{name:'表 1 的两张考卷',exact:true}).click()
     await arrival('papers/probe-controls#two-probes')
     await layout(width)
@@ -43,7 +47,7 @@ async page=>{
       })
     }
     await table.screenshot({path:work+'/table-'+width+'.png'})
-    await page.goto(base)
+    await visit('')
     await page.getByRole('button',{name:'搜索教程'}).click()
     const box=page.locator('.VPLocalSearchBox')
     await box.locator('input[type=search]').fill('查词表能答对多少')
@@ -74,7 +78,7 @@ async page=>{
     const after=(await para.boundingBox()).y
     await page.getByRole('button',{name:'已收藏',exact:true}).click()
     await page.getByRole('button',{name:'收藏本篇',exact:true}).waitFor()
-    await page.goto(base+'course/12-training-systems/data-parallel-training')
+    await visit('course/12-training-systems/data-parallel-training')
     await main.getByRole('link',{name:'单次更新的张量与显存账单',exact:true}).click()
     await arrival('resources/memory-ledger#one-update-storage')
     await layout(width)
