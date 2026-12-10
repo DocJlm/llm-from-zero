@@ -15,6 +15,8 @@ outline: false
 
 读到第三编时，可以拿[同一批段落试遍 70 种分法](./document-splits)，也可以[下载第三编的六个 CPU 实验](/labs/math-ml/math-ml-v1.zip)，从数组练习一直做到早停。另有[第三编深入练习包](/labs/math-deeper/math-deeper-v1.zip)，配合第 303 节的投影与 PCA、第 305 节的后验预测，以及第 314 节的约束优化与混合模型。
 
+学第四编时，可以[下载五个神经网络 CPU 实验](/labs/neural-networks/neural-networks-v1.zip)，从四个点的隐藏表示走到[训练、选权重和独立评测](../course/04-neural-networks/checkpoints-and-resume#choose-and-resume)。
+
 运行较大实验前，先到[资源对照](../resources/)把需要保存的参数、梯度、优化器状态和缓存分开计算。
 
 用 [Lab190 的三组离线练习](./mimo-evidence-ledger)从投影形状推出 KV 头数、换一段固定历史重答闭馆时间、复算论文表格的比例。

@@ -146,3 +146,5 @@ python -X utf8 labs/17-training-diagnostics/training_diagnostics.py --device mps
 技术阅读范围与已知官方文档勘误保存在 `research/reading/torch-diagnostics-notes.md`。没有把接口浏览登记为原论文全文阅读，也没有运行云服务或付费训练。
 
 沿用同一个 59 参数分类器，可以继续[逐项核一次更新的张量字节](precision_bill.md)，观察 BF16 前向、FP32 参数和 AdamW 状态分别保存了什么。
+
+[结业项目](topic-project.md)沿用本目录的九条训练请求，增加固定验证、按步选择权重、跨进程恢复及独立留出评测。运行 `python norm_groups.py` 还可用前面相同的请求比较 BatchNorm 和 LayerNorm 的统计范围，以及变换后与原行相加所需的宽度。

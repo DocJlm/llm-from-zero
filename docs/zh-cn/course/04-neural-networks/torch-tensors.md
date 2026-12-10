@@ -96,6 +96,8 @@ python -X utf8 -c "import torch,numpy; print(torch.__version__); print(numpy.__v
 
 Windows/Linux CPU 包的版本可能显示 `2.8.0+cpu`，最后一行应为 `cpu`。这里不会申请 GPU。若运行时找不到 `torch`，先比较安装与运行使用的 `sys.executable`；不要刚把包安装到一个环境，就换另一个解释器运行。
 
+环境准备好后，[下载第四编五个 CPU 实验](/labs/neural-networks/neural-networks-v1.zip)，解压到学习目录。在能看到 `labs` 文件夹的这一层打开终端，用 `python -X utf8 labs/12-torch-basics/torch_basics.py` 开始。五个实验共用刚才的环境，后面的[训练恢复与独立评测](./checkpoints-and-resume#choose-and-resume)也在同一个包内。
+
 ## 同一张四点表，先核对三个属性
 
 ```python
