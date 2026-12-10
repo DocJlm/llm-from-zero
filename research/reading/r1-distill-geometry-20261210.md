@@ -20,3 +20,5 @@
 **同一比较对象有两种原文数字。** v1 表 5 和表 6 都把 QwQ-32B-Preview 的 AIME 2024 pass@1 写作 50.0，固定仓库 README 的蒸馏模型表却写作 44.0，三处对应的 cons@64 都是 60.0。来源没有在这两处解释差异。本书引用时保留版本和列，不合并数字或自行选定真值。表 6 的 Qwen-32B 直接 RL 对照为 47.0/60.0，蒸馏学生为 72.6/83.3，两列用不同的交卷规则。64 次采样可以用于估单次命中率，也可以投票选一次答案。[论文表 5](https://arxiv.org/html/2501.12948v1#S3.T5) · [论文表 6](https://arxiv.org/html/2501.12948v1#S4.T6) · [仓库结果表](https://github.com/deepseek-ai/DeepSeek-R1/blob/0cf78561f1d51c84a21b2190626b21116d5c68bb/README.md#4-evaluation-results)
 
 仓库另列发布件与各基座的许可来源，Qwen 派生项指向 Apache 2.0，两项 Llama 分别指向对应版本的许可。此次只保留原创阅读记录、配置与文件头的摘要、形状及计数，没有再分发仓库权重。报告阅读范围只覆盖前述章节与表格。[发布许可说明](https://github.com/deepseek-ai/DeepSeek-R1/blob/0cf78561f1d51c84a21b2190626b21116d5c68bb/README.md#7-license)
+
+进一步把最小学生同 Qwen2.5-Math-1.5B 基座的实际文件头对齐。基座用共享词嵌入，头内有 338 个 BF16 张量。学生多出独立的 `lm_head.weight`，其余 338 个名称、类型和形状一一对应。151,936 × 1,536 = 233,373,696 个元素，恰好补足 1,543,714,304 与 1,777,088,000 的差，BF16 相差 466,747,392 字节。形状对齐只检验保存结构，两份权重的数值没有在本项比对。[基座固定配置](https://huggingface.co/Qwen/Qwen2.5-Math-1.5B/blob/4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2/config.json) · [两个文件头的复算](r1-distill-geometry-20261210.json)

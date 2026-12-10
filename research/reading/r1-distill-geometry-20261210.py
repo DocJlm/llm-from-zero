@@ -69,6 +69,30 @@ def check_header(small):
     return dict(header_bytes=len(raw),sha256=digest(path),tensor_count=len(tensors),payload_bytes=offset,shapes=shapes)
 
 
+def compare_base(student):
+    folder = REF/"base-Math-1.5B"
+    config = json.loads((folder/"config.json").read_bytes())
+    meta = json.loads((folder/"model.json").read_bytes())
+    assert meta["sha"] == "4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2" and config["tie_word_embeddings"]
+    def inventory(directory):
+        raw = (directory/"weight-header.bin").read_bytes()
+        assert struct.unpack("<Q",raw[:8]) == (len(raw)-8,)
+        header = json.loads(raw[8:])
+        header.pop("__metadata__")
+        return {k:(v["dtype"],v["shape"]) for k,v in header.items()}
+    base = inventory(folder)
+    child = inventory(REF/"Qwen-1.5B")
+    output = child.pop("lm_head.weight")
+    assert base == child and base["model.embed_tokens.weight"] == output
+    elements = sum(prod(shape) for dtype,shape in base.values() if dtype == "BF16")
+    assert elements == meta["safetensors"]["total"]
+    delta = student["parameters"]-elements
+    assert delta == prod(output[1])
+    return dict(model=meta["id"],revision=meta["sha"],sha256={name:digest(folder/name) for name in
+                ("config.json","model.json","weight-header.bin")},parameters=elements,tensor_count=len(base),
+                extra_shape=output[1],extra_elements=delta,extra_bytes=2*delta)
+
+
 def verify():
     rows = {name:geometry(name,revision) for name,revision in REVISIONS.items()}
     paper = REF/"paper-v1.html"
@@ -91,7 +115,7 @@ def verify():
         assert model in paper_tables["S3.T5"]
         base, = re.findall(r"\|\s*"+re.escape(model)+r"\s*\|\s*\[([^\]]+)\]\(https://huggingface.co/",raw)
         rows[name]["base"] = base
-    return dict(models=rows,smallest_header=check_header(rows["Qwen-1.5B"]),
+    return dict(models=rows,smallest_header=check_header(rows["Qwen-1.5B"]),base_comparison=compare_base(rows["Qwen-1.5B"]),
                 arithmetic="BF16 non-quantized weight payload and unpadded, unshared batch-of-one full-length KV cache per token.",
                 paper_url="https://arxiv.org/html/2501.12948v1",paper_sha256=digest(paper),paper_tables=paper_tables,
                 readme_commit=manifest["commit"],readme_sha256=item["sha256"],readme_qwq=list(score))
