@@ -1,0 +1,187 @@
+{
+  "small_model": {
+    "parameters": 4870912,
+    "arrays": 76,
+    "step_scalar_bytes": 304
+  },
+  "torch": "2.8.0+cpu",
+  "project_1708_source": "fixed contract",
+  "project_1709": {
+    "unique_shapes": 729,
+    "aliases": [
+      {
+        "name": "lm_head.weight",
+        "same_as": "model.language_model.embed_tokens.weight"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "1707 CPU step",
+      "config": {
+        "mode": "full",
+        "weightBits": 32,
+        "gradientBits": 32,
+        "optimizerBytes": 8,
+        "parametersB": 0.004870912
+      },
+      "expected": {
+        "weights": 19483648,
+        "gradients": 19483648,
+        "optimizer": 38967296
+      },
+      "bytes": 77934592
+    },
+    {
+      "name": "1708 full / 1",
+      "config": {
+        "mode": "full",
+        "weightBits": 32,
+        "gradientBits": 32,
+        "optimizerBytes": 8,
+        "parametersB": 0.59604992,
+        "ranks": 1
+      },
+      "expected": {
+        "weights": 2384199680,
+        "gradients": 2384199680,
+        "optimizer": 4768399360
+      },
+      "bytes": 9536798720
+    },
+    {
+      "name": "1708 LoRA / 1",
+      "config": {
+        "mode": "adapter",
+        "weightBits": 32,
+        "gradientBits": 32,
+        "optimizerBytes": 8,
+        "parametersB": 0.59604992,
+        "ranks": 1,
+        "adapterMillions": 5.046272,
+        "adapterBits": 32
+      },
+      "expected": {
+        "weights": 2384199680,
+        "adapter": 20185088,
+        "gradients": 20185088,
+        "optimizer": 40370176
+      },
+      "bytes": 2464940032
+    },
+    {
+      "name": "1708 full / 4",
+      "config": {
+        "mode": "full",
+        "weightBits": 32,
+        "gradientBits": 32,
+        "optimizerBytes": 8,
+        "parametersB": 0.59604992,
+        "ranks": 4
+      },
+      "expected": {
+        "weights": 2384199680,
+        "gradients": 2384199680,
+        "optimizer": 4768399360
+      },
+      "bytes": 9536798720
+    },
+    {
+      "name": "1708 LoRA / 4",
+      "config": {
+        "mode": "adapter",
+        "weightBits": 32,
+        "gradientBits": 32,
+        "optimizerBytes": 8,
+        "parametersB": 0.59604992,
+        "ranks": 4,
+        "adapterMillions": 5.046272,
+        "adapterBits": 32
+      },
+      "expected": {
+        "weights": 2384199680,
+        "adapter": 20185088,
+        "gradients": 20185088,
+        "optimizer": 40370176
+      },
+      "bytes": 2464940032
+    },
+    {
+      "name": "1709 32 bits / 1390",
+      "config": {
+        "mode": "inference",
+        "parametersB": 2.2089856,
+        "weightBits": 32,
+        "kvBits": 32,
+        "layers": 28,
+        "kvHeads": 2,
+        "headDim": 128,
+        "context": 1390,
+        "sequences": 1
+      },
+      "expected": {
+        "weights": 8835942400,
+        "kv": 79708160
+      },
+      "bytes": 8915650560
+    },
+    {
+      "name": "1709 16 bits / 1390",
+      "config": {
+        "mode": "inference",
+        "parametersB": 2.2089856,
+        "weightBits": 16,
+        "kvBits": 16,
+        "layers": 28,
+        "kvHeads": 2,
+        "headDim": 128,
+        "context": 1390,
+        "sequences": 1
+      },
+      "expected": {
+        "weights": 4417971200,
+        "kv": 39854080
+      },
+      "bytes": 4457825280
+    },
+    {
+      "name": "1709 32 bits / 8192",
+      "config": {
+        "mode": "inference",
+        "parametersB": 2.2089856,
+        "weightBits": 32,
+        "kvBits": 32,
+        "layers": 28,
+        "kvHeads": 2,
+        "headDim": 128,
+        "context": 8192,
+        "sequences": 1
+      },
+      "expected": {
+        "weights": 8835942400,
+        "kv": 469762048
+      },
+      "bytes": 9305704448
+    },
+    {
+      "name": "1709 16 bits / 8192",
+      "config": {
+        "mode": "inference",
+        "parametersB": 2.2089856,
+        "weightBits": 16,
+        "kvBits": 16,
+        "layers": 28,
+        "kvHeads": 2,
+        "headDim": 128,
+        "context": 8192,
+        "sequences": 1
+      },
+      "expected": {
+        "weights": 4417971200,
+        "kv": 234881024
+      },
+      "bytes": 4652852224
+    }
+  ],
+  "scope": "1707 CPU two target positions, one FP32 AdamW update. Accounting excludes step counters, activations and workspace. 1708/1709 are arithmetic. No GPU performance measurement."
+}
