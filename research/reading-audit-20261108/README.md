@@ -107,3 +107,13 @@ AI 创作者一课有九种节译。英文保留冰箱食材和会议待办两�
 消费者场景的完整、缩编两版分别运行选择逻辑，400 次固定组合区分随机取题和固定三项；20 份需求作业卡按标签实际渲染定位。行业材料核了十份 67 项清单和两处产品方说明。复刻、本地 IDE、设计与发布四篇另核 36 份译本，本地浏览器点击十个按钮示例；同样返回 200 的目录清单和作品首页已用临时 HTTP 服务区分。[场景选择器](../reading/easy-vibe-scenario-selector-20261210.md) · [需求作业](../reading/easy-vibe-idea-exercises-20261210.md) · [行业案例](../reading/easy-vibe-industry-feedback-20261210.md) · [页面交付](../reading/easy-vibe-page-delivery-20261210.md)
 
 固定清单共 4,206 个路径，现有 1,298 条附笔记全文记录、1,843 条重复映射、952 条非教程记录和 113 条待核。113 条均在第二阶段，Notebook、其他练习和全书正式验收仍按相应台账推进。[固定版本文本清单](text-queue.json)
+
+## 2026-12-10 固定文本队列清零，独立作业文件另行核对
+
+最后 113 条均来自 easy-vibe 第二阶段 13 个正篇路径。逐一回连固定提交、源文件、所读行和原有简中阅读记录：[35 份后端译文](../reading/easy-vibe-backend-boundaries-20261210.md)、[9 份数据库译文与原 SQL](../reading/easy-vibe-orders-20261210.md)、[18 份画像与素材译文](../reading/easy-vibe-portrait-assets-20261210.md)、[51 份设计与组件译文](../reading/easy-vibe-design-checks-20261210.md)。最后一组另用锁定版 VitePress 对起点的 113 份文件统一核章节、围栏和图片引用。96 份标题层级序列相同，97 份 Markdown 图片文件名序列相同。结构比较本身不产生阅读信用。[可复跑的结构核对](../reading/easy-vibe-stage2-sections-20261210.mjs)
+
+4,206 个 Markdown、MDX、RST 路径现在均有精确处置。1,298 条为有范围与笔记的全文记录，1,956 条为重复映射，952 条为非教程；待处置数为 0。本轮这 113 条全部是借助旧正文记录的译本映射。此结论只适用于固定清单的三种文本格式。[最终文本清单](text-queue.json)
+
+另按文件名和目录名中的作业提示词，对正文、Notebook、PDF 以外的文件做一次查找。找到 211 个候选，97 个能按仓库、固定提交、路径回连 JSONL 记录。79 个 Python 路径均可回连。其余候选含图、预测结果、样例数据和锁文件；并非每个文件都是一项作业。该查找不能覆盖名字里不含作业提示词的文件。[清单与连接范围](exercise-companions.json) · [生成脚本](exercise-companions.py)
+
+本次另读了 `diy-llm` 的八个小配置/提交脚本及一份三档规模配置。两份提交脚本的测试命令即使得到非零状态也会继续，实际以八个受控返回值核实。元设备上检查三档模型形状，其中标作约 70M 的一档共有 81,178,752 个参数。Python 入门作业在隔离解释器中运行；同目录两份 UTF-16LE 依赖导出另行归档。两幅 base-llm 动图沿旧抽帧记录补核九帧，保留 PDF 黑块和隐藏矩阵系数的证据边界。[训练配置与提交条件](../reading/diy-llm-exercise-materials-20261210.md) · [三档规模复算](../reading/diy-llm-scaling-counts-20261210.md) · [第一道 Python 作业](../reading/python-first-homework-20261210.md) · [动图中的行和列](../reading/base-llm-figure-coordinates-20261210.md)

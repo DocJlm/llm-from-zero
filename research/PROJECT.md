@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+> 2026-12-10，Goal 继续运行。[固定文本清单](first-edition-review/../reading-audit-20261108/README.md)的 4,206 个路径已有处置，含 1,298 条有范围的全文记录、1,956 条重复映射、952 条非教程。最后 113 个译本逐一核回原文与既有笔记。文件名提示词另找到 211 个配套候选，其中 97 个可精确回连现有阅读记录。该统计只涵盖相应格式和查找条件。
+>
+> [第一编八项结业任务](first-edition-review/part01-exit-tasks.md)已在本地发布分包实际走通。[第二编十三项原设计](first-edition-review/part02-foundation-tasks.md)对照十节课及两个实验，补齐[第 204 节的切片、去重与嵌套引用](first-edition-review/ordered-records.md)，实测 Lab04 的十项包内测试和 Lab06 的两次新内核全跑。[第 901 节](first-edition-review/output-head-count.md)用原始作业类数出第一档 81,178,752 个参数。最新普通构建 `0009533af` 通过 618 项测试、469 条全文查询、148 个现用包和第 204 节的九组屏宽与字号组合。[成品证据](first-edition-review/ordered-records-render.json)
+>
+> 最近单独验证的[本地 Pages 分包](first-edition-review/word-diversity-rehearsal.md)输入为 `65e32331d`，含第 505 节练习。后续从第二编的函数说明、纯函数与日志教学继续，按[首版剩余范围](first-edition-review/../first-edition-remaining-20261021.md)推进其余各编、作业、家族与正式发布核验。仓库保持私有。Lab114 原版与更正已获用户完整试听确认；原声的[公开分发依据](first-edition-review/huihui-distribution.md)仍待解决。
+
 > 2026-12-10，Goal 继续运行。第 505 节加入[三条回答的多样性练习](first-edition-review/../../docs/zh-cn/course/05-text-language/sampling.md#count-distinct-words)，用 8 个词、5 个词对位置解释为什么同一批回答能算出 3/8 或 3/5。[两份 ACL 原文选读和计数实算](first-edition-review/../reading/word-diversity-20261210.md)保留分母、回答边界和空样本的范围。另修复了采样概率在 320 像素屏幕上撑宽页面的问题。普通构建 `0463e7713` 已通过 618 项测试、465 条查询、148 个现用下载包和三个模拟视口的三档字号检查。[本地成品](first-edition-review/word-diversity.md) · [浏览器回执](first-edition-review/word-diversity-render.json)
 >
 > [固定文本清单](first-edition-review/../reading-audit-20261108/README.md)从 238 条待核降至 113 条。第一阶段余下 14 个正篇路径的 125 个译本已逐一映射和核对，没有新增独立全文通读计数。[四张游戏配图](first-edition-review/../reading/easy-vibe-game-rules-20261210.md)、[110 张学习地图卡](first-edition-review/../reading/easy-vibe-learning-map-20261210.md)、[场景选择器](first-edition-review/../reading/easy-vibe-scenario-selector-20261210.md)和[本地按钮及静态入口](first-edition-review/../reading/easy-vibe-page-delivery-20261210.md)均有具体查看或运行范围。余下 113 条来自第二阶段 13 个正篇路径，可从现代命令行与云服务器部署教程继续核对。配套 Notebook、全书内容审校及最终发布照原范围推进。
