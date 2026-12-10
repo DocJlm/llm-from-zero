@@ -221,7 +221,13 @@ CPU正式报告中的这两项是 `null`，不是“实测GPU用了0字节”。
 
 保存只允许在**一次完整更新、梯度清零之后**。如果刚反向了三个microbatch中的第一个，保存内容还需包括未完成的梯度和当前累积位置；本程序没有实现这一种中途恢复，不能假装 `state_dict` 已包含它们。
 
-同设备、同精度、同环境的分段运行示例：
+在 CPU 上可以先验证自己手里的检查点。解压[第七编实验包](/labs/first-training/first-training.zip)，从含 `labs` 的目录运行以下命令。程序复算两种历史长度的开发集损失，把长历史分支训练到第 77 步，存盘，恢复到第 200 步，再将训练状态逐项对回包内的正式记录。
+
+```bash
+python -X utf8 labs/32-training-upgrade/verify_saved.py
+```
+
+有相应 CUDA 环境时，可以用同一设备、同一精度分两段执行：
 
 ```bash
 python -X utf8 labs/32-training-upgrade/training_upgrade.py --config labs/32-training-upgrade/configs/context32.json --device cuda:0 --precision bf16 --until-step 77 --output labs/32-training-upgrade/outputs/my-gpu-step77

@@ -204,7 +204,7 @@ print("更新前这批的平均损失:", round(entry["batch_mean_nll_before_upda
 
 环境使用 Python 3.12 与固定的 PyTorch 2.8 CPU 包。依赖文件在 `labs/30-first-lm-training/requirements.txt`；已完成第四编环境安装的读者可以直接使用该环境。完整独立环境命令、文件清单和错误解释见该实验目录的 README。
 
-在项目根目录运行：
+下载[第七编实验包](/labs/first-training/first-training.zip)，解压后在能看到 `labs` 的目录打开终端。包里有这次用到的 24 篇笔记和上一编的解码器。第一条命令检查数据和训练程序，第二条从头训练。
 
 ```bash
 python -X utf8 labs/30-first-lm-training/check_examples.py

@@ -123,7 +123,7 @@ $$
 
 个目标。输入历史项数并不相同，长分支自然需要处理更多输入。我们控制的是更新次数与目标预算，不是假装两边计算量也相等。
 
-在项目根目录运行：
+从[第七编实验包](/labs/first-training/first-training.zip)解压后含 `labs` 的目录运行。两份配置和同一批目标都已放在包内，可以先打开 `labs/32-training-upgrade/configs/predeclared.json` 看训练前约定了哪些条件。
 
 ```bash
 python -X utf8 labs/32-training-upgrade/check_examples.py

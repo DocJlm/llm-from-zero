@@ -13,13 +13,14 @@
 | `train.py` | 数据、训练、评估、生成与完整恢复 |
 | `check_examples.py` | 26 组有针对性的行为检查 |
 | `verify_saved_run.py` | 独立重建目标、基线、函数式前向与 NLL，并从磁盘恢复 |
+| `heldout_probe.py` | 保持训练和验证文本相同，只替换四篇测试正文，实际训练两次并逐项比较最后的检查点 |
 | `requirements.txt` | 固定 PyTorch CPU 版本 |
 | `outputs/formal-20260920/` | 正式 200 步与 77＋123 对照的原始输出 |
 | `outputs/pilot-20260920/` | 20 步工程试跑；保留历史，不作为正式结果 |
 
 正式环境：Python 3.12.10、PyTorch 2.8.0+cpu，计算使用 float64、单线程、确定性算法。实验代码没有 NumPy、Notebook 或模型下载依赖，不调用 API。不修改共享环境。
 
-需要完整课程目录，因为代码按自身文件位置导入 `../28-transformer-block/decoder.py`，并检查其固定 SHA256：
+在第七编实验包或课程仓库中保留 `labs` 目录结构。代码按自身文件位置导入 `../28-transformer-block/decoder.py`，并检查其固定 SHA256：
 
 ```text
 446c6f866c3ca20fd4d690a1d5c24c73248e7bb90e9beac49ddb19dc589510b1
