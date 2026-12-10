@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const routing = outputStem === 'reasoning-budgets'
+const r1Family = outputStem === 'r1-family'
+const routing = outputStem === 'reasoning-budgets' || r1Family
 const history = outputStem === 'gpt4-omni' || routing
 const base = 'http://127.0.0.1:' + (history ? '4270' : '4267') + '/llm-from-zero/'
 let {asset} = read('../proof-pages-v1/production-search.json')
@@ -238,6 +239,13 @@ if (routing) {
   expected.set('允许 Python 后',book+'models/openai-reasoning#python-on-aime')
   expected.set('同样多的长窗口',book+'labs/answer-routing#matched-budget')
   expected.set('为什么分支各自的平均分不能直接拼起来',book+'models/gpt5-routing#conditional-route')
+}
+if (r1Family) {
+  const book = '/llm-from-zero/zh-cn/'
+  expected.set('两份 1.5B 的差额',book+'models/deepseek-r1#one-extra-matrix')
+  expected.set('能直接交换 token 编号吗',book+'models/deepseek-r1#tokenizer-identity')
+  expected.set('两个 32B 到底改了什么',book+'papers/deepseek-r1#two-32b-rows')
+  expected.set('分别在哪张表',book+'papers/deepseek-r1#which-baseline')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
