@@ -485,6 +485,10 @@ $N$ 个中心化行向量相加为零，所以至少有这一个线性关系，�
 
 </details>
 
+把下面的轴从 45° 转到 135°。原来的四张卡会留在原位，方框会移动。先猜哪两张卡会恢复到中心，再核对保留方差与平均平方误差。
+
+<CardProjectionLab />
+
 [下载第三编深入练习包](/labs/math-deeper/math-deeper-v1.zip)，在解压目录运行 `python labs/05-array-shapes/pca_projection.py`，再加 `--case rescaled` 看第二列换单位后主方向怎样变化。用 `--case collinear` 检查三张共线卡片。[同一包中的概率练习](./random-variables-and-distributions#predict-next-card)
 
 ## 练习：算一个位置，也说明整个结果

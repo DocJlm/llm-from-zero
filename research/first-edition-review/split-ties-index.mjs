@@ -44,7 +44,8 @@ const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
 const outputStem = process.argv[2] ?? 'split-ties'
-const hasDeepMath = ['deeper-math','budget-replay'].includes(outputStem)
+const hasBudgetReplay = ['budget-replay','batch-curvature'].includes(outputStem)
+const hasDeepMath = outputStem === 'deeper-math' || hasBudgetReplay
 const hasReaderInputs = outputStem === 'reader-inputs' || hasDeepMath
 const hasFunctionLesson = outputStem === 'function-log' || hasReaderInputs
 const baseStem = hasFunctionLesson ? 'ordered-records' : outputStem
@@ -173,11 +174,17 @@ if (hasDeepMath) {
   expected.set('六次用时来自哪两组', math + 'regularization-and-early-stopping#six-times-em')
   expected.set('第一组最多占六成', math + 'regularization-and-early-stopping#six-times-em')
 }
-if (outputStem === 'budget-replay') {
+if (hasBudgetReplay) {
   const course = '/llm-from-zero/zh-cn/course/'
   expected.set('还能复算第二条预测吗', course + '03-math-ml/multiclass-softmax-cross-entropy#reopen-prediction')
   expected.set('究竟有几个模型规模', course + '09-modern-architectures/scaling-laws#one-size-many-points')
   expected.set('两条公式在同一规模完全吻合', course + '09-modern-architectures/scaling-laws#one-size-many-points')
+}
+if (outputStem === 'batch-curvature') {
+  const course = '/llm-from-zero/zh-cn/course/03-math-ml/'
+  expected.set('用两条记录走一步', course + 'linear-regression-gradient-descent#batch-curvature')
+  expected.set('另一个方向已经来回跳', course + 'linear-regression-gradient-descent#batch-curvature')
+  expected.set('哪两张卡会恢复到中心', course + 'dot-products-linear-maps#one-projection')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
