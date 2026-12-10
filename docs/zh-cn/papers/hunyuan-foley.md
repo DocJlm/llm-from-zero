@@ -50,7 +50,7 @@
       "version": "采用的条件融合、CFG、分流、PE与保存路径"
     }
   ],
-  "originalTitle": "HunyuanVideo-Foley",
+  "originalTitle": "HunyuanVideo-Foley: Multimodal Diffusion with Representation Alignment for High-Fidelity Foley Audio Generation",
   "originalUrl": "https://arxiv.org/abs/2508.16930v1"
 }
 ---

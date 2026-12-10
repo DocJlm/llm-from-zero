@@ -5,7 +5,7 @@ description: 从同一图片换参考图出发，区分生成式奖励、偏好�
 kind: paper
 part: Seed与多模态
 order: 220
-originalTitle: RewardDance：Reward Scaling in Visual Generation
+originalTitle: "RewardDance: Reward Scaling in Visual Generation"
 originalUrl: https://arxiv.org/abs/2509.08826v1
 sourceChecked: 2026-10-27
 code: labs/151-preserve-edits/seed-image-v1

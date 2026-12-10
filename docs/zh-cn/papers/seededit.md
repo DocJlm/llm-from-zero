@@ -5,7 +5,7 @@ description: 从重建和重生成的两端理解指令编辑，深入源图条�
 kind: paper
 part: Seed与多模态
 order: 219
-originalTitle: SeedEdit / SeedEdit 3.0
+originalTitle: "SeedEdit 3.0: Fast and High-Quality Generative Image Editing"
 originalUrl: https://arxiv.org/abs/2506.05083v2
 sourceChecked: 2026-10-27
 code: labs/151-preserve-edits/seed-image-v1

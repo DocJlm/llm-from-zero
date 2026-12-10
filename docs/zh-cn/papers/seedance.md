@@ -5,7 +5,7 @@ description: 手算因果VAE形状，解释时空层、条件mask、数据与训
 kind: paper
 part: Seed与多模态
 order: 222
-originalTitle: Seedance Technical Reports
+originalTitle: "Seedance 2.0: Advancing Video Generation for World Complexity"
 originalUrl: https://arxiv.org/abs/2604.14148v1
 sourceChecked: 2026-10-27
 code: labs/152-turning-boat/seed-video-v1

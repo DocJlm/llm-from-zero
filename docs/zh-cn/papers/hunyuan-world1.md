@@ -37,7 +37,7 @@
       "version": "22页；全景、分层资产与实验"
     }
   ],
-  "originalTitle": "HunyuanWorld1.0",
+  "originalTitle": "HunyuanWorld 1.0: Generating Immersive, Explorable, and Interactive 3D Worlds from Words or Pixels",
   "originalUrl": "https://arxiv.org/abs/2507.21809v2"
 }
 ---

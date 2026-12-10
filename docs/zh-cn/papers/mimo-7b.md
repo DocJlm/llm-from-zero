@@ -5,7 +5,7 @@ description: 从图表、训练阶段与实现检查小模型推理报告，区�
 kind: paper
 part: 小模型与后训练证据
 order: 104
-originalTitle: MiMo：Unlocking the Reasoning Potential of Language Model — From Pretraining to Posttraining
+originalTitle: "MiMo: Unlocking the Reasoning Potential of Language Model -- From Pretraining to Posttraining"
 originalUrl: https://arxiv.org/abs/2505.07608v2
 sourceChecked: 2026-09-19
 prerequisites:

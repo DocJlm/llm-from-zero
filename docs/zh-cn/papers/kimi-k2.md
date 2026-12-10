@@ -5,7 +5,7 @@ description: 沿MuonClip算法、改写数据对照、Agent轨迹、平方残差
 kind: paper
 part: 大规模预训练与Agent后训练
 order: 113
-originalTitle: Kimi K2：Open Agentic Intelligence
+originalTitle: "Kimi K2: Open Agentic Intelligence"
 originalUrl: https://arxiv.org/abs/2507.20534v2
 sourceChecked: 2026-09-20
 prerequisites:

@@ -53,7 +53,7 @@
       "version": "范围限定所列旧语言模型与原平台；不推断所有腾讯产品状态"
     }
   ],
-  "originalTitle": "Hunyuan-TurboS Technical Report",
+  "originalTitle": "Hunyuan-TurboS: Advancing Large Language Models through Mamba-Transformer Synergy and Adaptive Chain-of-Thought",
   "originalUrl": "https://arxiv.org/abs/2505.15431v3"
 }
 ---

@@ -47,7 +47,7 @@
       "version": "形状与Paint、视角及UV采用链"
     }
   ],
-  "originalTitle": "Hunyuan3D 2.0",
+  "originalTitle": "Hunyuan3D 2.0: Scaling Diffusion Models for High Resolution Textured 3D Assets Generation",
   "originalUrl": "https://arxiv.org/abs/2501.12202v5"
 }
 ---

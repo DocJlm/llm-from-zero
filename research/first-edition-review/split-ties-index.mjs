@@ -44,7 +44,7 @@ const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
 const outputStem = process.argv[2] ?? 'split-ties'
-const hasKimiExercise = ['kimi-sparse', 'gemini-four'].includes(outputStem)
+const hasKimiExercise = ['kimi-sparse', 'gemini-four', 'paper-titles'].includes(outputStem)
 const review = hasKimiExercise ? 'feedback-agreement' : outputStem
 assert.ok(['split-ties','part12-profiling','part12-recompute','flow-tracking','reading-address','resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue','joint-evidence','bind-result','feedback-agreement'].includes(review))
 const expected = new Map([
@@ -129,7 +129,7 @@ if (hasKimiExercise) {
   expected.set('怎样从长材料里挑位置', section)
   expected.set('多选一个位置', section)
 }
-if (outputStem === 'gemini-four') {
+if (['gemini-four', 'paper-titles'].includes(outputStem)) {
   const chapter = '/llm-from-zero/zh-cn/models/gemini#'
   expected.set('沿两条引用找全下一层', chapter+'graphwalks-f1')
   expected.set('讲义能离线打开', chapter+'nano-readiness')

@@ -5,7 +5,7 @@ description: 推导教师交叉熵和学生梯度，核对蒸馏消融预算，�
 kind: paper
 part: 预训练蒸馏与模型效率
 order: 116
-originalTitle: Gemma 2：Improving Open Language Models at a Practical Size
+originalTitle: "Gemma 2: Improving Open Language Models at a Practical Size"
 originalUrl: https://arxiv.org/pdf/2408.00118v3
 sourceChecked: 2026-09-20
 prerequisites:

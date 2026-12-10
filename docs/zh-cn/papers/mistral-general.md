@@ -5,7 +5,7 @@ description: 结合发布文、固定模型卡与采用实现，手算专家路�
 kind: paper
 part: Mistral与小模型
 order: 278
-originalTitle: Mistral Small 4、Medium 3.5、Large 3及后续发布与采用实现
+originalTitle: "Introducing Mistral Small 4"
 originalUrl: https://mistral.ai/news/mistral-small-4/
 sourceChecked: 2026-10-29
 code: labs/162-revision-ledger

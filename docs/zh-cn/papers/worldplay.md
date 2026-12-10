@@ -47,7 +47,7 @@
       "version": "20页；与WorldPlay研究论文分列，WorldCompass独立正文未纳入"
     }
   ],
-  "originalTitle": "WorldPlay",
+  "originalTitle": "WorldPlay: Towards Long-Term Geometric Consistency for Real-Time Interactive World Modeling",
   "originalUrl": "https://arxiv.org/abs/2512.14614v1"
 }
 ---

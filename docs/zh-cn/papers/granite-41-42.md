@@ -4,7 +4,7 @@ title: 带读 Granite 两次训练，三种尺寸各走哪条路
 description: 从预训练数据比例与不同阶段的词元总数，读到 4.2 分尺寸训练图、BFCL 版本和官方图表中的数值差异。
 kind: paper
 part: 后训练与推理评测
-originalTitle: "Granite 4.1 LLMs: How They’re Built / Granite 4.2 technical blog"
+originalTitle: "Granite 4.2 LLMs: How They're Built"
 originalUrl: https://huggingface.co/blog/ibm-granite/granite-4-2
 order: 323
 code: labs/176-reading-room-turns

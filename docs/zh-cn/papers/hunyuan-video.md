@@ -54,7 +54,7 @@
       "version": "只对应这一快照，不推断之后的发布状态"
     }
   ],
-  "originalTitle": "HunyuanVideo",
+  "originalTitle": "HunyuanVideo: A Systematic Framework For Large Video Generative Models",
   "originalUrl": "https://arxiv.org/abs/2412.03603v6"
 }
 ---

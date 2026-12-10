@@ -4,7 +4,7 @@ title: 带读早期 Granite，怎样给训练配比打分
 description: 从 13B 检查点的两列分数读到 3.0 两阶段混合目标，分开域内词元、域间权重与下游准确率。
 kind: paper
 part: 数据配比与预训练评测
-originalTitle: Granite Foundation Models / Granite 3.0 Language Models
+originalTitle: "Granite 3.0 Language Models"
 originalUrl: https://github.com/ibm-granite/granite-3.0-language-models/blob/5960b7fb3308588bf5f86348278ec9d6015ab647/paper.pdf
 order: 326
 sourceChecked: 2026-11-14

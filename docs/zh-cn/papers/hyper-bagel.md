@@ -5,7 +5,7 @@ description: 深入元查询、正向KL加硬标签、CFG蒸馏、DMDO轨迹和�
 kind: paper
 part: Seed与多模态
 order: 221
-originalTitle: Hyper-Bagel：A Unified Acceleration Framework for Multimodal Understanding and Generation
+originalTitle: "Hyper-Bagel: A Unified Acceleration Framework for Multimodal Understanding and Generation"
 originalUrl: https://arxiv.org/abs/2509.18824v1
 sourceChecked: 2026-10-27
 code: labs/151-preserve-edits/seed-image-v1

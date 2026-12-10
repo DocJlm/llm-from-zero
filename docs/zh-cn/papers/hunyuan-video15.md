@@ -54,7 +54,7 @@
       "version": "只对应这一快照，不推断之后的发布状态"
     }
   ],
-  "originalTitle": "HunyuanVideo 1.5",
+  "originalTitle": "HunyuanVideo 1.5 Technical Report",
   "originalUrl": "https://arxiv.org/abs/2511.18870v2"
 }
 ---

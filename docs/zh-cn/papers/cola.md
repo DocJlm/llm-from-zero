@@ -3,7 +3,7 @@
   "id":"paper-cola", "title":"Cola带读：先生成潜变量，怎样把文字概率算回来",
   "description":"从两个潜在路径出发，推导边缘概率、变分下界与条件估计，再核对分块生成和评测证据。",
   "kind":"paper", "code":"labs/52-diffusion-language/cola-companion-v1", "part":"Seed与推理训练", "order":213, "sourceChecked":"2026-10-26",
-  "originalTitle":"Cola: Continuous Latent Diffusion Language Model",
+  "originalTitle":"Continuous Latent Diffusion Language Model",
   "originalUrl":"https://arxiv.org/abs/2605.06548v1",
   "prerequisites":[{"id":"course-diffusion-language-models","title":"掩码与扩散语言模型","link":"/zh-cn/course/09-modern-architectures/diffusion-language-models"}],
   "related":["model-seed-continuous","paper-stable-diffcoder","course-inference-kv-cache"],

@@ -1,7 +1,7 @@
 import { writeFileSync, mkdirSync, statSync } from 'node:fs'
 import { resolve, relative } from 'node:path'
 import { collectPages } from '../docs/.vitepress/content.mjs'
-import { readerSources } from '../docs/.vitepress/theme/utils/reader-sources.mjs'
+import { readerSources, sourceURL } from '../docs/.vitepress/theme/utils/reader-sources.mjs'
 
 const pages = collectPages()
 const ids = new Set()
@@ -25,6 +25,7 @@ for (const page of pages) {
   if (page.kind === 'model' && (!Array.isArray(page.versions) || !page.versions.length)) {
     throw new Error(`Missing versions in ${page.id}`)
   }
+  if (page.kind === 'paper' && !sourceURL(page.originalUrl)) throw new Error('Invalid originalUrl in ' + page.id)
   if (page.code !== undefined) {
     if (typeof page.code !== 'string' || !page.code.startsWith('labs/')) throw new Error(`Invalid code path in ${page.id}`)
     const target = resolve(page.code)

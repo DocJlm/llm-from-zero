@@ -53,7 +53,7 @@
       "version": "只核采用的IS权重、默认聚合与配置；CPU代数不是完整RL复现"
     }
   ],
-  "originalTitle": "HunyuanOCR 1.5 Technical Report",
+  "originalTitle": "HunyuanOCR-1.5: Making Lightweight OCR VLMs Faster and Better",
   "originalUrl": "https://arxiv.org/abs/2607.04884v3"
 }
 ---

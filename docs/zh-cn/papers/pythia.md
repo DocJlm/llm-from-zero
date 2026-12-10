@@ -5,7 +5,7 @@ description: 从实验设计、指标、图表、附录和配套源码读 Pythia
 kind: paper
 part: 训练过程与实验方法
 order: 101
-originalTitle: Pythia — A Suite for Analyzing Large Language Models Across Training and Scaling
+originalTitle: "Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling"
 originalUrl: https://arxiv.org/abs/2304.01373v2
 sourceChecked: 2026-09-19
 prerequisites:

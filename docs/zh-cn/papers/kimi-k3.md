@@ -5,7 +5,7 @@ description: 逐项拆解有界衰减、MLA投影吸收、AttnRes在线合并、
 kind: paper
 part: 混合架构与长任务训练
 order: 114
-originalTitle: Kimi K3：Open Frontier Intelligence
+originalTitle: "Kimi K3: Open Frontier Intelligence"
 originalUrl: https://github.com/MoonshotAI/Kimi-K3/blob/3cb39dfd32e51c3328e2e4b4af21341247d06c43/k3_tech_report.pdf
 sourceChecked: 2026-09-20
 prerequisites:

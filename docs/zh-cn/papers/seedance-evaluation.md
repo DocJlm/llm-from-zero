@@ -5,7 +5,7 @@ description: 逐层读2.0的评价合同，区分门槛与均值、单维与联�
 kind: paper
 part: Seed与多模态
 order: 224
-originalTitle: Seedance Technical Reports
+originalTitle: "Seedance 2.0: Advancing Video Generation for World Complexity"
 originalUrl: https://arxiv.org/abs/2604.14148v1
 sourceChecked: 2026-10-27
 code: labs/152-turning-boat/seed-video-v1

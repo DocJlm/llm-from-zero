@@ -47,7 +47,7 @@
       "version": "Lite/Std、相机调制、三平面与导出采用链"
     }
   ],
-  "originalTitle": "Hunyuan3D 1.0",
+  "originalTitle": "Hunyuan3D 1.0: A Unified Framework for Text-to-3D and Image-to-3D Generation",
   "originalUrl": "https://arxiv.org/abs/2411.02293v5"
 }
 ---

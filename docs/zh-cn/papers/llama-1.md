@@ -5,7 +5,7 @@ description: 从训练与推理的不同预算出发，逐项读数据配比、S
 kind: paper
 part: Llama模型报告
 order: 124
-originalTitle: LLaMA — Open and Efficient Foundation Language Models
+originalTitle: "LLaMA: Open and Efficient Foundation Language Models"
 originalUrl: https://arxiv.org/abs/2302.13971v1
 sourceChecked: 2026-09-20
 prerequisites:

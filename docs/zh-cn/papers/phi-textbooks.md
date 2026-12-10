@@ -4,7 +4,7 @@ title: 带读 Phi 的两本课本，删题以后谁得了分
 description: 对照两篇技术报告的训练用量、材料混合与分组得分，从表中找回分母，判断实验能支持的结论。
 kind: paper
 part: 数据、训练与评测
-originalTitle: Textbooks Are All You Need / Textbooks Are All You Need II
+originalTitle: "Textbooks Are All You Need"
 originalUrl: https://arxiv.org/abs/2306.11644v2
 order: 340
 sourceChecked: 2026-11-14

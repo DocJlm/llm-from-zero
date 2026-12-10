@@ -5,7 +5,7 @@ description: 读懂第一代Gemma的形状、参数口径、预训练到RLHF的�
 kind: paper
 part: 开放权重语言模型报告
 order: 115
-originalTitle: Gemma：Open Models Based on Gemini Research and Technology
+originalTitle: "Gemma: Open Models Based on Gemini Research and Technology"
 originalUrl: https://arxiv.org/pdf/2403.08295v4
 sourceChecked: 2026-09-20
 prerequisites:

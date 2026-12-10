@@ -5,7 +5,7 @@ description: 从单步KDA推导块内三角系统，读懂遗忘区间、输出�
 kind: paper
 part: 线性注意力与训练系统
 order: 112
-originalTitle: Kimi Linear：An Expressive, Efficient Attention Architecture
+originalTitle: "Kimi Linear: An Expressive, Efficient Attention Architecture"
 originalUrl: https://github.com/MoonshotAI/Kimi-Linear/blob/8c1d85eb6b5f8fcefb15758691b0ce50b0827ce3/tech_report.pdf
 sourceChecked: 2026-09-20
 prerequisites:

@@ -5,7 +5,7 @@ description: 从门声、两人对话和雨声解释场景语义控制与声学�
 kind: paper
 part: Seed与声音模型
 order: 255
-originalTitle: "Seed Audio 1.0官方发布文"
+originalTitle: "From Speech to Audio Creation | Introducing the Seed Audio 1.0 Audio Creation Model"
 originalUrl: https://seed.bytedance.com/en/blog/from-speech-to-audio-creation-introducing-the-seed-audio-1-0-audio-creation-model
 sourceChecked: 2026-10-27
 code: labs/106-speech-generation/seed-audio-v1

@@ -5,7 +5,7 @@ description: 读完34页原报告，检查两阶段训练、软标签、规模�
 kind: paper
 part: 原则、AI反馈与后训练
 order: 106
-originalTitle: Constitutional AI：Harmlessness from AI Feedback
+originalTitle: "Constitutional AI: Harmlessness from AI Feedback"
 originalUrl: https://arxiv.org/abs/2212.08073v1
 sourceChecked: 2026-09-19
 prerequisites:

@@ -47,7 +47,7 @@
       "version": "比赛设置与公开技术报告分开"
     }
   ],
-  "originalTitle": "Hunyuan-MT",
+  "originalTitle": "Hunyuan-MT Technical Report",
   "originalUrl": "https://arxiv.org/abs/2509.05209v2"
 }
 ---

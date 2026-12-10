@@ -5,7 +5,7 @@ description: 沿1.5公开框架区分时间、事件、人物与表现力，用�
 kind: paper
 part: Seed与多模态
 order: 223
-originalTitle: Seedance Technical Reports
+originalTitle: "Seedance 2.0: Advancing Video Generation for World Complexity"
 originalUrl: https://arxiv.org/abs/2604.14148v1
 sourceChecked: 2026-10-27
 code: labs/152-turning-boat/seed-video-v1

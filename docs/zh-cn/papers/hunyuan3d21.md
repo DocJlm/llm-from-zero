@@ -47,7 +47,7 @@
       "version": "采用82920d64记录；形状与PBR分别核查"
     }
   ],
-  "originalTitle": "Hunyuan3D 2.1",
+  "originalTitle": "Hunyuan3D 2.1: From Images to High-Fidelity 3D Assets with Production-Ready PBR Material",
   "originalUrl": "https://arxiv.org/abs/2506.15442v1"
 }
 ---

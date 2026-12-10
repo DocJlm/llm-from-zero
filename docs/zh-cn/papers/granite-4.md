@@ -4,7 +4,7 @@ title: 带读 Granite 4.0，图里的内存算了什么
 description: 对照八幅官方图的坐标、图例和脚注，把理论内存、单卡总吞吐与任务正确率放回各自的测量条件。
 kind: paper
 part: 模型架构与系统测量
-originalTitle: "IBM Granite 4.0: Hyper-efficient, High Performance Hybrid Models for Enterprise"
+originalTitle: "IBM Granite 4.0: hyper-efficient, high performance hybrid models for enterprise"
 originalUrl: https://www.ibm.com/new/announcements/ibm-granite-4-0-hyper-efficient-high-performance-hybrid-models
 order: 320
 sourceChecked: 2026-11-14

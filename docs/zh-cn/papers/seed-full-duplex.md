@@ -5,7 +5,7 @@ description: 用环境声、用户犹豫、打断和指向物解释全双工，�
 kind: paper
 part: Seed与声音模型
 order: 254
-originalTitle: "Seeduplex官方发布文"
+originalTitle: "Introducing Seed Full-Duplex Speech LLM: Attentive Listening, Robust Interference Suppression, Enabling More Natural Interaction"
 originalUrl: https://seed.bytedance.com/en/blog/introducing-seed-full-duplex-speech-llm-attentive-listening-robust-interference-suppression-enabling-more-natural-interaction
 sourceChecked: 2026-10-27
 code: labs/106-speech-generation/seed-audio-v1

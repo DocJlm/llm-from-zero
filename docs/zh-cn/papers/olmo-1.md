@@ -5,7 +5,7 @@ description: 沿21页原文核对数据流、检查点、评测归一化、BPB�
 kind: paper
 part: 开放训练过程与模型报告
 order: 128
-originalTitle: OLMo：Accelerating the Science of Language Models
+originalTitle: "OLMo: Accelerating the Science of Language Models"
 originalUrl: https://arxiv.org/pdf/2402.00838v4
 sourceChecked: 2026-09-20
 prerequisites:

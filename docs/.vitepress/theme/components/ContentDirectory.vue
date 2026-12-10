@@ -6,10 +6,12 @@ const props = defineProps({ kind: { type: String, required: true } })
 const query = ref('')
 const entries = computed(() => catalog.filter(page => page.kind === props.kind))
 const groups = computed(() => {
-  const terms = query.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
+  const terms = query.value.trim().toLocaleLowerCase()
+    .replace(/\barxiv:\s*(?=\d{4}\.\d{4,5}(?:v\d+)?\b)/g, '').split(/\s+/).filter(Boolean)
   const result = new Map()
   for (const page of entries.value) {
-    const text = `${page.title} ${page.description || ''} ${page.family || ''} ${page.part || ''}`.toLocaleLowerCase()
+    const text = [page.title, page.description, page.family, page.part, page.originalTitle, page.originalUrl]
+      .filter(Boolean).join(' ').toLocaleLowerCase()
     if (!terms.every(term => text.includes(term))) continue
     const part = page.part || '文章'
     if (!result.has(part)) result.set(part, [])
@@ -24,15 +26,16 @@ const count = computed(() => groups.value.reduce((sum, group) => sum + group.pag
   <div class="content-directory">
     <div class="directory-filter">
       <label :for="`filter-${kind}`">筛选本目录</label>
-      <input :id="`filter-${kind}`" v-model="query" type="search" placeholder="输入主题或关键词" autocomplete="off" />
+      <input :id="`filter-${kind}`" v-model="query" type="search" :placeholder="kind === 'paper' ? '带读主题、原文题名或编号' : '输入主题或关键词'" autocomplete="off" />
       <span role="status">{{ count }} 篇</span>
     </div>
     <section v-for="group in groups" :key="group.title" class="directory-group">
       <h2>{{ group.title }}</h2>
       <ol>
         <li v-for="page in group.pages" :key="page.id">
-          <a :href="withBase(page.link)">{{ page.title }} <span aria-hidden="true">→</span></a>
+          <a class="directory-chapter" :href="withBase(page.link)">{{ page.title }} <span aria-hidden="true">→</span></a>
           <p>{{ page.description }}</p>
+          <small v-if="page.originalTitle && page.originalUrl">原始资料 · <a :href="page.originalUrl" target="_blank" rel="noopener noreferrer">{{ page.originalTitle }}</a></small>
           <small v-if="page.hardware">实验条件：{{ Array.isArray(page.hardware) ? page.hardware.join(' / ') : page.hardware }}</small>
         </li>
       </ol>
@@ -48,9 +51,9 @@ const count = computed(() => groups.value.reduce((sum, group) => sum + group.pag
 .directory-filter span { font-size: 13px; color: var(--vp-c-text-2); font-variant-numeric: tabular-nums; }
 .directory-group ol { list-style: none; padding: 0; }
 .directory-group li { padding: 22px 0; border-bottom: 1px solid var(--vp-c-divider); margin: 0; }
-.directory-group a { display: flex; align-items: start; justify-content: space-between; gap: 16px; font-size: 19px; font-weight: 600; text-decoration: none; }
+.directory-chapter { display: flex; align-items: start; justify-content: space-between; gap: 16px; font-size: 19px; font-weight: 600; text-decoration: none; }
 .directory-group a:hover { text-decoration: underline; }
 .directory-group p { color: var(--vp-c-text-2); font-size: 15px; line-height: 1.8; margin: 10px 0 0; }
-.directory-group small { display: block; color: var(--vp-c-text-2); margin-top: 8px; font-size: 13px; }
+.directory-group small { display: block; color: var(--vp-c-text-2); margin-top: 8px; font-size: 13px; overflow-wrap: anywhere; }
 .directory-empty { color: var(--vp-c-text-2); }
 </style>

@@ -50,7 +50,7 @@
       "version": "采用的条件融合、CFG、分流、PE与保存路径"
     }
   ],
-  "originalTitle": "AuK Technical Report",
+  "originalTitle": "AuK Technical Report: An Open-Source Foundational Model for Speech Generation and Editing",
   "originalUrl": "https://arxiv.org/abs/2609.08936v1"
 }
 ---

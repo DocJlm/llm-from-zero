@@ -42,7 +42,7 @@
       "version": "实际采用范围：评分、SFT目标mask、模板及配置；不称完整FCPT实现"
     }
   ],
-  "originalTitle": "HY-MT1.5",
+  "originalTitle": "HY-MT1.5 Technical Report",
   "originalUrl": "https://arxiv.org/abs/2512.24092v1"
 }
 ---

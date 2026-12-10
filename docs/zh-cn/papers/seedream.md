@@ -5,7 +5,7 @@ description: 沿2.0、3.0与4.0原文解释语义字形、位置编码、缺陷�
 kind: paper
 part: Seed与多模态
 order: 218
-originalTitle: Seedream 2.0 / 3.0 / 4.0 Technical Reports
+originalTitle: "Seedream 4.0: Toward Next-generation Multimodal Image Generation"
 originalUrl: https://arxiv.org/abs/2509.20427v3
 sourceChecked: 2026-10-27
 code: labs/151-preserve-edits/seed-image-v1

@@ -50,7 +50,7 @@
       "version": "主干、位置、打包、采样；可选Taylor缓存未采用"
     }
   ],
-  "originalTitle": "HunyuanImage 3.0",
+  "originalTitle": "HunyuanImage 3.0 Technical Report",
   "originalUrl": "https://arxiv.org/abs/2509.23951v3"
 }
 ---

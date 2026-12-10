@@ -57,7 +57,7 @@
       "version": "沿用既有完整阅读；区分训练无关与训练感知的索引复用"
     }
   ],
-  "originalTitle": "Hy4 preview release materials and adopted implementation",
+  "originalTitle": "Hy4 preview 发布",
   "originalUrl": "https://hy.tencent.com/research/hy4-preview"
 }
 ---

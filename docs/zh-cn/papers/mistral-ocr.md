@@ -4,7 +4,7 @@ title: 带读 Mistral OCR，胜率的分母是什么
 description: 逐图辨认模糊匹配、盲评胜率与公共基准，用分栏顺序和跨列表头解释评分分歧。
 kind: paper
 part: 文档识别与版面评测
-originalTitle: Mistral OCR 4
+originalTitle: "Introducing OCR 4"
 originalUrl: https://mistral.ai/news/ocr-4/
 order: 299
 sourceChecked: 2026-11-14

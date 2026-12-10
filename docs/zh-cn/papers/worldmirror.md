@@ -42,7 +42,7 @@
       "version": "后修订选段采用，15页文字/12页图，不宣称全文"
     }
   ],
-  "originalTitle": "WorldMirror",
+  "originalTitle": "WorldMirror: Universal 3D World Reconstruction with Any-Prior Prompting",
   "originalUrl": "https://arxiv.org/abs/2510.10726v1"
 }
 ---

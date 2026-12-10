@@ -57,7 +57,7 @@
       "version": "部分采用范围：文本3至12页"
     }
   ],
-  "originalTitle": "Hunyuan3D 2.5",
+  "originalTitle": "Hunyuan3D 2.5: Towards High-Fidelity 3D Assets Generation with Ultimate Details",
   "originalUrl": "https://arxiv.org/abs/2506.16504v1"
 }
 ---

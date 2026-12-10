@@ -62,7 +62,7 @@
       "version": "采用源码与有界合同，不是GPU服务验收"
     }
   ],
-  "originalTitle": "Hy3 preview and Hy3 release materials",
+  "originalTitle": "Hy3 正式发布",
   "originalUrl": "https://hy.tencent.com/research/hy3"
 }
 ---

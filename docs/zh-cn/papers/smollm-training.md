@@ -5,7 +5,7 @@ description: 带读SmolLM2论文与Smol Training Playbook，从数据消融、�
 kind: paper
 part: 数据、训练配方与工程复盘
 order: 102
-originalTitle: "SmolLM2: When Smol Goes Big — Data-Centric Training of a Small Language Model；The Smol Training Playbook"
+originalTitle: "SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model"
 originalUrl: https://arxiv.org/abs/2502.02737v1
 sourceChecked: 2026-09-19
 prerequisites:

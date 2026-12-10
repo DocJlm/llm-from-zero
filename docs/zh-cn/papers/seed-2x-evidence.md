@@ -5,7 +5,7 @@
   "description": "对照固定模型卡与指标原文，核评分单位、版本差异和交付证据。",
   "kind": "paper",
   "part": "Seed与推理训练",
-  "originalTitle": "Seed 2.0 Model Card",
+  "originalTitle": "Seed2.0 Model Card: Towards Intelligence Frontier for Real-World Complexity",
   "originalUrl": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/seed2/0214/Seed2.0%20Model%20Card.pdf",
   "order": 173,
   "sourceChecked": "2026-10-26",

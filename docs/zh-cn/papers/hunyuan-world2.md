@@ -42,7 +42,7 @@
       "version": "采用坐标、先验、RoPE、对齐与高斯优化范围"
     }
   ],
-  "originalTitle": "HY-World2.0",
+  "originalTitle": "HY-World 2.0: A Multi-Modal World Model for Reconstructing, Generating, and Simulating 3D Worlds",
   "originalUrl": "https://arxiv.org/abs/2604.14268v1"
 }
 ---

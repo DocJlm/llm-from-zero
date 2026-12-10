@@ -42,7 +42,7 @@
       "version": "实际采用范围：评分、SFT目标mask、模板及配置；不称完整FCPT实现"
     }
   ],
-  "originalTitle": "Hy-MT2",
+  "originalTitle": "Hy-MT2: A Family of Fast, Efficient and Powerful Multilingual Translation Models in the Wild",
   "originalUrl": "https://arxiv.org/abs/2605.22064v2"
 }
 ---
