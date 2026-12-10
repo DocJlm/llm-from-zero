@@ -14,7 +14,7 @@ GROUPS={
     "Google/DeepMind":["gemini","gemma-history"],
     "DeepSeek":["deepseek-v3","deepseek-r1"],"Qwen":["qwen3"],
     "Kimi":["kimi-k2","kimi-linear","kimi-k3"],"MiMo":["mimo-7b","mimo-v2-5-6"],
-    "Llama":["llama-history","llama-4"],"SmolLM/SmolVLM":["smollm"],
+    "Llama":["llama-history","llama-4"],"SmolLM/SmolVLM":["smollm","smolvlm"],
     "OLMo/Tulu/Molmo":["olmo-history","olmo-3","tulu-post-training","molmo-grounding"],
     "Pythia/TinyStories":["pythia","tinystories"],"GLM":["chatglm-glm4","glm53"],
     "MiniMax":["minimax01","minimax-h3"],"混元 Hunyuan":["hunyuan-large","hunyuan-hy4"],
@@ -67,5 +67,5 @@ def check():
 if __name__=="__main__":
     assert __debug__
     r=check()
-    write(HERE/"named-family-paths.json",r)
+    write(HERE/"named-family-paths-smol.json",r)
     print(len(r["groups"]),sum(map(len,r["groups"].values())),r["model_pages"])

@@ -29,7 +29,8 @@ const supplemental = {
   'shifted-windows': ['shifted-windows',75],
   'gpt4-omni': ['gpt4-omni',79],
   'shelf-chart': ['shelf-chart',93],
-  'tulu-reader': ['tulu-reader',109]
+  'tulu-reader': ['tulu-reader',109],
+  'smol-views': ['smol-views',115]
 }
 assert.ok(review === 'search-parts' || Object.hasOwn(supplemental,review))
 const receipt = read('./'+review+'-stage.json')

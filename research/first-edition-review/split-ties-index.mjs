@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const tulu = outputStem === 'tulu-reader'
+const smolViews = outputStem === 'smol-views'
+const tulu = outputStem === 'tulu-reader' || smolViews
 const molmoPoints = outputStem === 'molmo-points' || tulu
 const byteScores = outputStem === 'byte-scores' || molmoPoints
 const microbatches = outputStem === 'microbatch' || byteScores
@@ -287,6 +288,15 @@ if (tulu) {
   expected.set('两个回答要各除一次',book+'papers/tulu-3#two-response-lengths')
   expected.set('在两张表里用了什么列名',book+'papers/tulu-3#two-ifeval-labels')
   expected.set('三份答卷怎样得到四个分数',book+'papers/tulu-3#four-scores')
+}
+if (smolViews) {
+  const book = '/llm-from-zero/zh-cn/'
+  expected.set('一幅视图留下 64 还是 81',book+'models/smolvlm#positions-per-view')
+  expected.set('哪几帧真的进了模型',book+'models/smolvlm#frames-or-seconds')
+  expected.set('左上四格去了哪里',book+'papers/smolvlm#shuffle-by-hand')
+  expected.set('以哪一圈为分母',book+'papers/smolvlm#rings-and-denominators')
+  expected.set('模型实际收到哪几幅图',book+'labs/smolvlm-views#view-the-input')
+  expected.set('输入为什么多了 133 个位置',book+'labs/smolvlm-views#extra-input-positions')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
