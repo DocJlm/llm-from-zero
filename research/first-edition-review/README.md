@@ -734,3 +734,5 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 [专题正文](../../docs/zh-cn/models/gemini.md#graphwalks-f1)用一张有重复到达路径的小图讲解最短距离、集合全对和节点 F1。两份发布方方法 PDF 的选读范围、表头与成绩月份见[资料笔记](../reading/gemini-december-20261210.md)。[普通站点核查](gemini-four-render.json)核对 9,159 个搜索目标、463 条查询和 509 个目录页。三个模拟视口均从首页搜索进入练习，用键盘展开与收起，再搜索端侧摘要小节并核对来源、刷新锚点。两组搜索的目标均排第一。[索引对照](gemini-four-index.json)
 
 构建输入 `3dd890363`，618 项测试通过，仍有大分块提示。离线课程资料能否读回、模型能否创建、是否得到正确摘要三个观察项在[浏览器实测](../reading/easy-vibe-browser-editions-20261210.md)中分别说明。现有 Pages 分包预演早于本次 Gemini 与上次 Kimi 家族改动。
+
+2026-12-10。[按原题或编号找到论文带读](paper-titles.md)逐项核对 131 个主资料入口，修订 48 张卡的原题。普通构建 `9b12e1229` 在静态页面与浏览器各核对 131 组链接，六种目录筛选在三种视口通过。已有 463 条全文查询、148 个现用下载包和 618 项测试分别有据可查。[原题依据](paper-titles-sources.json) · [成品核对](paper-titles-render.json)
