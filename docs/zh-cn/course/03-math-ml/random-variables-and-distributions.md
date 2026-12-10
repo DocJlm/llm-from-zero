@@ -17,6 +17,12 @@ goals:
   - 根据统计目标选择除以 n 或 n-1
   - 区分类别概率与连续密度，不把密度高度当概率
 sources:
+  - title: MIT 18.05 — Beta 与伯努利共轭更新
+    url: https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class15-prep.pdf
+    version: 2022 年春季，第 5.1 与 5.2 节
+  - title: MIT 18.05 — 后验预测
+    url: https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class12-prep-a.pdf
+    version: 2022 年春季，第 3.2 节
   - title: Datawhale math-for-ai — 概率统计量与独立性
     url: https://github.com/datawhalechina/math-for-ai/blob/8a73d6b3c037981f575b877c77b7c7eda9ea32cc/docs/ch6/ch6_4.md
     version: 8a73d6b3c037981f575b877c77b7c7eda9ea32cc
@@ -341,6 +347,27 @@ print(np.mean((x - x.mean()) * (y - y.mean())))
 输出 `0.0`。它只排除了这种平均乘积所反映的线性关联，没有排除所有关系。
 
 </details>
+
+## 深入练习：四张卡通过三张，怎样预测下一张？ {#predict-next-card}
+
+把四张卡的检查结果依次记作 1、1、0、1，1 表示通过。这四张的通过比例可以直接数，等于 $3/4$。预测下一张时，我们多作一个假设：题源和检查器固定，给定一个未知的通过率 $p$ 后，各次结果独立。
+
+若 $p$ 已知，这个顺序出现的概率是 $p^3(1-p)$。固定观测结果，反过来问哪个 $p$ 最能解释它，就把这个式子当作**似然**。它在 $p=3/4$ 处最大，这个点叫最大似然估计（MLE）。若只记录“恰有三张通过”，四个可能顺序贡献相同，似然要乘 4，最大点仍在原处。
+
+也可以在看数据前，给 $p$ 的各种取值分配不同权重。本题选 $\operatorname{Beta}(2,3)$ 作为教学先验。一般 Beta 密度正比于 $p^{a-1}(1-p)^{b-1}$，$a,b>0$。把先验乘上这四次观测的似然，两个指数分别从 1、2 加到 4、3。归一化后得到 $\operatorname{Beta}(5,4)$。更新后仍是 Beta 分布，这就是 Beta 对伯努利似然的**共轭**。先验形状来自本题的建模选择。[MIT 18.05 的共轭更新表](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class15-prep.pdf#page=4)
+
+后验密度最高的位置叫最大后验估计（MAP）。本例使 $p^4(1-p)^3$ 最大的是 $4/7$。如果关心下一张是否通过，则要把每个 $p$ 的条件预测按后验密度取平均。$\operatorname{Beta}(A,B)$ 的均值是 $A/(A+B)$，所以**下一张通过的预测概率为 $5/9$**。3/4、4/7 和 5/9 对应三个具体问题。[后验加权预测的原理](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class12-prep-a.pdf#page=3)
+
+<details>
+<summary>为什么预测接下来两张都通过，不能直接把 5/9 平方？</summary>
+
+沿着“两张都通过”这条路径，第一张通过的概率是 $5/9$。已经观察到第一张通过时，后验变为 $\operatorname{Beta}(6,4)$，第二张通过的条件概率为 $6/10$。连乘得到 $1/3$。两次观测共用一个未知的 $p$，第一张的结果会更新对第二张的预测。
+
+再检查先验对拟合的影响。在负对数似然上加上负对数先验，便得到 MAP 的优化目标，相差一个与 $p$ 无关的常数。这里增加的项是 $-(a-1)\log p-(b-1)\log(1-p)$。换用均匀先验 $\operatorname{Beta}(1,1)$，这一项变为零，MAP 回到 $3/4$，预测均值则是 $4/6$。不同先验会带来不同的惩罚形式。
+
+</details>
+
+[下载第三编深入练习包](/labs/math-deeper/math-deeper-v1.zip)。在含有 `labs` 的目录运行 `python labs/07-probability/posterior_counts.py`，对照 `mle`、`map`、`predict_one` 和 `predict_both`。加上 `1011 --alpha 1 --beta 1` 可以复算均匀先验的情形。包里的 `posterior-prediction.md` 展开了求极值与积分的步骤。
 
 ## 练习：先决定是在描述还是在估计
 

@@ -44,7 +44,8 @@ const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
 const outputStem = process.argv[2] ?? 'split-ties'
-const hasFunctionLesson = ['function-log','reader-inputs'].includes(outputStem)
+const hasReaderInputs = ['reader-inputs','deeper-math'].includes(outputStem)
+const hasFunctionLesson = outputStem === 'function-log' || hasReaderInputs
 const baseStem = hasFunctionLesson ? 'ordered-records' : outputStem
 const hasKimiExercise = ['kimi-sparse', 'gemini-four', 'paper-titles', 'word-diversity', 'output-head-count', 'ordered-records'].includes(baseStem)
 const review = hasKimiExercise ? 'feedback-agreement' : outputStem
@@ -158,11 +159,18 @@ if (hasFunctionLesson) {
   expected.set('空报告出在哪一步', course + 'exceptions-and-debugging#empty-report-log')
   expected.set('只想看值得留意的事件', course + 'exceptions-and-debugging#empty-report-log')
 }
-if (outputStem === 'reader-inputs') {
+if (hasReaderInputs) {
   const course = '/llm-from-zero/zh-cn/course/02-computer-python/'
   expected.set('这道题有参考答案吗', course + 'text-files-and-json#missing-answer')
   expected.set('多算多少条参考答案', course + 'text-files-and-json#missing-answer')
   expected.set('下载本节的 Notebook 实验包', course + 'notebooks-and-scripts#打开本书的配套文件')
+}
+if (outputStem === 'deeper-math') {
+  const math = '/llm-from-zero/zh-cn/course/03-math-ml/'
+  expected.set('沿哪个方向量', math + 'dot-products-linear-maps#one-projection')
+  expected.set('四张卡通过三张', math + 'random-variables-and-distributions#predict-next-card')
+  expected.set('六次用时来自哪两组', math + 'regularization-and-early-stopping#six-times-em')
+  expected.set('第一组最多占六成', math + 'regularization-and-early-stopping#six-times-em')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

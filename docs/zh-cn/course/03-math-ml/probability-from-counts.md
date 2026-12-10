@@ -330,4 +330,4 @@ $\cup$ 表示“至少一个成立”。也可以只排除既未复习又答错�
 
 </details>
 
-下一章[随机变量与分布](./random-variables-and-distributions)不只记录“答对或答错”，还会给结果赋一个数，例如错题数、用时或一次损失。这样就能讨论这些数的平均水平和波动。
+下一章[随机变量与分布](./random-variables-and-distributions)不只记录“答对或答错”，还会给结果赋一个数，例如错题数、用时或一次损失。读到期望和密度后，可以用[四张卡的后验预测](./random-variables-and-distributions#predict-next-card)回到本章开头的问题：如何从已经观察到的通过比例，走到下一次的预测？
