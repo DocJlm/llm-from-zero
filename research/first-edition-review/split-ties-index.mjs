@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const history = outputStem === 'gpt4-omni'
+const routing = outputStem === 'reasoning-budgets'
+const history = outputStem === 'gpt4-omni' || routing
 const base = 'http://127.0.0.1:' + (history ? '4270' : '4267') + '/llm-from-zero/'
 let {asset} = read('../proof-pages-v1/production-search.json')
 if (history) {
@@ -229,6 +230,14 @@ if (history) {
   expected.set('哪些题的结果变了',book+'course/17-independent-research/reading-research-evidence#paired-margins')
   expected.set('绿点有没有参与拟合',book+'papers/gpt4-scaling#loss-fit')
   expected.set('平均 320 毫秒',book+'models/gpt4-to-omni#voice-wait')
+}
+if (routing) {
+  const book = '/llm-from-zero/zh-cn/'
+  expected.set('四次全对的有几题',book+'papers/o1-learning-to-reason#four-ballots')
+  expected.set('四次都对，究竟在数什么',book+'models/openai-reasoning#four-clean-runs')
+  expected.set('允许 Python 后',book+'models/openai-reasoning#python-on-aime')
+  expected.set('同样多的长窗口',book+'labs/answer-routing#matched-budget')
+  expected.set('为什么分支各自的平均分不能直接拼起来',book+'models/gpt5-routing#conditional-route')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
