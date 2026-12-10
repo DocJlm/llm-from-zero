@@ -12,7 +12,20 @@ import { tokenizeSearch } from '../../docs/.vitepress/search-tokenizer.mjs'
 const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
-const {asset} = read('../proof-pages-v1/production-search.json')
+const outputStem = process.argv[2] ?? 'split-ties'
+const history = outputStem === 'gpt4-omni'
+const base = 'http://127.0.0.1:' + (history ? '4270' : '4267') + '/llm-from-zero/'
+let {asset} = read('../proof-pages-v1/production-search.json')
+if (history) {
+  const indexes = readdirSync(join(dist,'assets/chunks')).filter(n => n.startsWith('@localSearchIndexroot.') && n.endsWith('.js'))
+  assert.equal(indexes.length,1)
+  const name = indexes[0]
+  const local = readFileSync(join(dist,'assets/chunks',name))
+  const response = await fetch(base+'assets/chunks/'+name)
+  assert.equal(response.status,200)
+  assert.ok(local.equals(Buffer.from(await response.arrayBuffer())))
+  asset = {name,bytes:local.length,sha256:sha(local)}
+}
 const path = join(dist,'assets/chunks',asset.name)
 assert.equal(sha(readFileSync(path)),asset.sha256)
 const json = (await import(pathToFileURL(path))).default
@@ -25,7 +38,7 @@ async function get({fileName,integrity,count,initials}) {
   const raw = readFileSync(join(dist,fileName))
   assert.equal(fileName,'assets/search/'+sha(raw).slice(0,32)+'.json')
   assert.equal(integrity,'sha256-'+createHash('sha256').update(raw).digest('base64'))
-  const r = await fetch('http://127.0.0.1:4267/llm-from-zero/'+fileName,{integrity,redirect:'error'})
+  const r = await fetch(base+fileName,{integrity,redirect:'error'})
   assert.equal(r.status,200)
   assert.ok(raw.equals(Buffer.from(await r.arrayBuffer())))
   const rows = JSON.parse(raw)
@@ -43,8 +56,8 @@ const loader = makeLoader(globalThis,p=>files.get(p.fileName))
 const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
-const outputStem = process.argv[2] ?? 'split-ties'
-const hasShiftedWindows = outputStem === 'shifted-windows'
+if (history) asset.documents = ref.documentCount
+const hasShiftedWindows = outputStem === 'shifted-windows' || history
 const hasTopicProject = outputStem === 'topic-project' || hasShiftedWindows
 const hasMiMo = outputStem === 'mimo-evidence' || hasTopicProject
 const hasCurvature = outputStem === 'batch-curvature' || hasMiMo
@@ -209,6 +222,13 @@ if (hasShiftedWindows) {
   expected.set('还原不出原来的重音',course+'tokenizers-and-bpe#roundtrip-bytes')
   expected.set('同样计 13 道题',course+'next-token-objective#shifted-windows')
   expected.set('每一道看到的前文',course+'next-token-objective#shifted-windows')
+}
+if (history) {
+  const book = '/llm-from-zero/zh-cn/'
+  expected.set('只换掉测试文本',book+'course/07-first-training/reading-training-results#changed-test-text')
+  expected.set('哪些题的结果变了',book+'course/17-independent-research/reading-research-evidence#paired-margins')
+  expected.set('绿点有没有参与拟合',book+'papers/gpt4-scaling#loss-fit')
+  expected.set('平均 320 毫秒',book+'models/gpt4-to-omni#voice-wait')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

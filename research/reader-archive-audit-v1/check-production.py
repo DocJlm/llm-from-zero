@@ -16,7 +16,8 @@ from markdown_it import MarkdownIt
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 DIST=Path(sys.argv[1])
-BASE='http://127.0.0.1:4267/llm-from-zero/'
+port = int(sys.argv[2]) if len(sys.argv) > 2 else 4267
+BASE = f'http://127.0.0.1:{port}/llm-from-zero/'
 parser=MarkdownIt('commonmark')
 
 
