@@ -16,7 +16,24 @@ let pollTimer = null, disposed = false, lastTerminal = '', selectionVersion = 0
 const pendingAsks = new Map()
 const api = createClient(() => capability.value)
 const currentTask = computed(() => tasks.value.find(t => t.task_id === taskId.value))
-const queryCharacters = computed(() => Array.from(query.value).length)
+// Measure the text actually sent. HTML maxlength counts UTF-16 units and can discard valid input.
+function codePoints(text) {
+  let n = 0
+  for (const _ of text) n++
+  return n
+}
+const titleLimit = 160, queryLimit = 1024, noteLimit = 2000
+const taskSize = computed(() => codePoints(taskTitle.value.trim()))
+const titleSize = computed(() => codePoints(noteTitle.value.trim()))
+const queryCharacters = computed(() => codePoints(query.value))
+const annotationSize = computed(() => codePoints(annotation.value))
+const reviewSizes = computed(() => reviews.value.map(item => codePoints(item.reason)))
+const emptyReviewSize = computed(() => codePoints(noClaimsReason.value))
+const reviewTooLong = computed(() => reviews.value.length
+  ? reviewSizes.value.some(size => size > noteLimit) : emptyReviewSize.value > noteLimit)
+const countLabel = (size, limit) => size > limit
+  ? `超出 ${size - limit} 个码点，请缩短后再提交`
+  : `${size} / ${limit} 码点`
 const saveable = computed(() => view.value?.attempt.attempt_id === selectedAttempt.value
   && view.value?.attempt.task_id === taskId.value
   && view.value?.attempt.status === 'completed' && view.value?.draft && view.value.visibility === 'current')
@@ -131,6 +148,7 @@ async function poll() {
 }
 async function createTask() {
   await action(async () => {
+    if (!taskSize.value || taskSize.value > titleLimit) return
     const task = await api('/api/tasks', requestObject('task_create', { operation_id: makeId('create'), task_id: makeId('task'), title: taskTitle.value.trim() }))
     taskTitle.value = ''; await loadTasks(); await chooseTask(task); notice.value = '任务已创建。'
   })
@@ -139,7 +157,7 @@ async function ask(retry = false) {
   await action(async () => {
     if (!retry) {
       if (pendingAsk.value) throw new Error('请先用原请求 ID 确认上次提问的接收结果。')
-      if (!query.value.trim() || queryCharacters.value > 1024 || new TextEncoder().encode(query.value).length > 4096) throw new Error('请输入不超过1024字符的问题。')
+      if (!query.value.trim() || queryCharacters.value > queryLimit || new TextEncoder().encode(query.value).length > 4096) throw new Error('请输入问题，最多 1024 个码点。')
       pendingAsk.value = requestObject('ask', { request_id: makeId('request'), task_id: taskId.value, query: query.value, collections: ['course'], top_k: Number(topK.value), mode: mode.value })
       pendingAsks.set(taskId.value, pendingAsk.value)
     }
@@ -167,6 +185,7 @@ async function recompute() {
 async function saveNote() {
   await action(async () => {
     if (!saveable.value) throw new Error('请先加载当前任务的完整草稿。')
+    if (!saveIntent.value && (!titleSize.value || titleSize.value > titleLimit || annotationSize.value > noteLimit)) return
     if (!saveIntent.value) saveIntent.value = requestObject('save_note', {
       operation_id: makeId('save'), task_id: view.value.attempt.task_id, draft_id: view.value.draft.draft_id,
       note_id: targetNote.value?.note_id || makeId('note'), expected_revision: targetNote.value?.revision || 0,
@@ -199,6 +218,7 @@ async function editNote() {
 }
 async function review() {
   await action(async () => {
+    if (reviewTooLong.value) return
     const draft = view.value.draft
     await api('/api/reviews', requestObject('review', { operation_id: makeId('review'), task_id: draft.task_id,
       draft_id: draft.draft_id, candidate_sha256: draft.candidate_sha256,
@@ -243,7 +263,15 @@ onBeforeUnmount(() => { disposed = true; clearTimeout(pollTimer); capability.val
       <aside class="sidebar" aria-label="任务与笔记">
         <div class="sidebar-tabs"><button :disabled="busy" :aria-pressed="sidebarTab === 'tasks'" @click="sidebarTab = 'tasks'">学习任务</button><button :disabled="busy" :aria-pressed="sidebarTab === 'notes'" @click="sidebarTab = 'notes'; action(() => loadNotes())">笔记</button></div>
         <template v-if="sidebarTab === 'tasks'">
-          <form class="new-task" @submit.prevent="createTask"><label for="task-title">新任务名称</label><div class="inline-form"><input id="task-title" v-model="taskTitle" maxlength="160" placeholder="例如：读懂模型输入" required/><button :disabled="busy || !taskTitle.trim()" aria-label="创建任务">＋</button></div></form>
+          <form class="new-task" @submit.prevent="createTask">
+            <label for="task-title">新任务名称</label>
+            <div class="inline-form">
+              <input id="task-title" v-model="taskTitle" placeholder="例如：读懂模型输入" required
+                aria-describedby="task-count" :aria-invalid="taskSize > titleLimit" />
+              <button :disabled="busy || !taskSize || taskSize > titleLimit" aria-label="创建任务">＋</button>
+            </div>
+            <small id="task-count" class="field-count" :class="{ excess: taskSize > titleLimit }">{{ countLabel(taskSize, titleLimit) }}</small>
+          </form>
           <p v-if="!tasks.length" class="muted">先建一个任务，问题和笔记会留在这里。</p>
           <ul class="nav-list"><li v-for="task in tasks" :key="task.task_id"><button :disabled="busy" :class="{ selected: task.task_id === taskId }" @click="action(() => chooseTask(task))"><span class="nav-symbol">⌑</span><span>{{ task.title }}</span></button></li></ul>
           <button :disabled="busy" v-if="taskCursor" class="text-button" @click="action(() => loadTasks(true))">更多任务</button>
@@ -275,8 +303,8 @@ onBeforeUnmount(() => { disposed = true; clearTimeout(pollTimer); capability.val
           <div class="page-title"><p class="eyebrow">学习任务</p><h1>{{ currentTask?.title || '当前任务' }}</h1><p>先看原文，再判断回答，最后决定写进笔记什么。</p></div>
           <form class="question-form" @submit.prevent="ask(false)">
             <label for="question">这次想弄清什么？</label>
-            <textarea id="question" v-model="query" rows="3" maxlength="2048" required placeholder="例如：页面没有保存提示时，为什么要先查询原回执？" :aria-invalid="queryCharacters > 1024"></textarea>
-            <div class="question-footer"><div class="mode-control"><label><input v-model="mode" type="radio" value="extract" />原文摘录</label><label :class="{ muted: !status?.capabilities.generate_configured }"><input v-model="mode" type="radio" value="generate" :disabled="!status?.capabilities.generate_configured" />本地模型生成</label></div><label class="top-k">最多选入<select v-model.number="topK" aria-label="最多选入段数"><option v-for="i in 6" :key="i" :value="i">{{ i }} 段</option></select></label><span class="counter">{{ queryCharacters }}/1024</span><button class="primary" :disabled="busy || !!pendingAsk || !query.trim() || queryCharacters > 1024">提交问题 ↗</button></div>
+            <textarea id="question" v-model="query" rows="3" aria-describedby="question-count" required placeholder="例如：页面没有保存提示时，为什么要先查询原回执？" :aria-invalid="queryCharacters > queryLimit"></textarea>
+            <div class="question-footer"><div class="mode-control"><label><input v-model="mode" type="radio" value="extract" />原文摘录</label><label :class="{ muted: !status?.capabilities.generate_configured }"><input v-model="mode" type="radio" value="generate" :disabled="!status?.capabilities.generate_configured" />本地模型生成</label></div><label class="top-k">最多选入<select v-model.number="topK" aria-label="最多选入段数"><option v-for="i in 6" :key="i" :value="i">{{ i }} 段</option></select></label><span id="question-count" class="field-count" :class="{ excess: queryCharacters > queryLimit }">{{ countLabel(queryCharacters, queryLimit) }}</span><button class="primary" :disabled="busy || !!pendingAsk || !query.trim() || queryCharacters > queryLimit">提交问题 ↗</button></div>
             <p v-if="!status?.capabilities.generate_configured" class="muted">当前可直接摘录原文；在终端配置本地模型后可启用生成。</p>
           </form>
           <div v-if="pendingAsk" class="notice">这次请求的接收结果尚未确认。<button class="text-button" @click="ask(true)">用原请求 ID 重取结果</button><code>{{ pendingAsk.request_id }}</code></div>
@@ -284,9 +312,15 @@ onBeforeUnmount(() => { disposed = true; clearTimeout(pollTimer); capability.val
           <AttemptPanel v-if="view" :view="view" @cancel="cancel" @recompute="recompute" @raw="showRaw" />
           <section v-if="saveable" class="save-section">
             <form @submit.prevent="saveNote"><div class="section-label"><h2>{{ targetNote ? '更新笔记' : '把这份结果存成笔记' }}</h2><span>单独写入，凭回执确认</span></div>
-              <label for="note-title">笔记标题</label><input id="note-title" v-model="noteTitle" maxlength="160" required :readonly="!!saveIntent" />
-              <label for="annotation">我的注释</label><textarea id="annotation" v-model="annotation" rows="3" maxlength="2000" :readonly="!!saveIntent" placeholder="记下自己的理解，或还有哪些问题要核对。"></textarea>
-              <button class="primary" :disabled="busy || !noteTitle.trim() || !!savedReceipt">{{ savedReceipt ? '已有保存回执' : saveIntent ? '用原操作再次确认保存' : '保存笔记' }}</button>
+              <label for="note-title">笔记标题</label>
+              <input id="note-title" v-model="noteTitle" required :readonly="!!saveIntent"
+                aria-describedby="title-count" :aria-invalid="titleSize > titleLimit" />
+              <small id="title-count" class="field-count" :class="{ excess: titleSize > titleLimit }">{{ countLabel(titleSize, titleLimit) }}</small>
+              <label for="annotation">我的注释</label>
+              <textarea id="annotation" v-model="annotation" rows="3" :readonly="!!saveIntent"
+                aria-describedby="annotation-count" :aria-invalid="annotationSize > noteLimit" placeholder="记下自己的理解，或还有哪些问题要核对。"></textarea>
+              <small id="annotation-count" class="field-count" :class="{ excess: annotationSize > noteLimit }">{{ countLabel(annotationSize, noteLimit) }}</small>
+              <button class="primary" :disabled="busy || !titleSize || titleSize > titleLimit || annotationSize > noteLimit || !!savedReceipt">{{ savedReceipt ? '已有保存回执' : saveIntent ? '用原操作再次确认保存' : '保存笔记' }}</button>
               <button v-if="saveIntent && !savedReceipt" type="button" class="secondary" @click="queryReceipt">查询原操作回执</button>
               <div v-if="saveIntent" class="operation-note">操作 ID：<code>{{ saveIntent.operation_id }}</code><p v-if="!savedReceipt">若连接中断，先查询这个 ID，不要换新 ID 自动重写。</p></div>
               <div v-if="savedReceipt" class="receipt" role="status"><strong>已提交 · 修订 {{ savedReceipt.result_revision }}</strong><code>{{ savedReceipt.target_id }}</code><button :disabled="busy" type="button" class="text-button" @click="readNote(savedReceipt.target_id)">打开已保存笔记 →</button></div>
@@ -294,7 +328,25 @@ onBeforeUnmount(() => { disposed = true; clearTimeout(pollTimer); capability.val
           </section>
           <details v-if="needsReview" class="review-section"><summary>人工审核语义支持 <span>{{ reviewLabels[view.review?.overall || 'unreviewed'] }}</span></summary>
             <p class="muted">逐条对照材料给出判断。机械检查不能替代这一步。</p>
-            <form @submit.prevent="review"><fieldset v-for="(item, i) in reviews" :key="i"><legend>主张 {{ i + 1 }}</legend><p>{{ view.draft.answer.claims[i].text }}</p><label :for="'verdict-' + i">判断</label><select :id="'verdict-' + i" v-model="item.verdict"><option value="unknown">无法判断</option><option value="supported">支持</option><option value="partial">部分支持</option><option value="unsupported">不支持</option></select><label :for="'reason-' + i">理由</label><textarea :id="'reason-' + i" v-model="item.reason" required maxlength="2000" rows="2"></textarea></fieldset><label v-if="!reviews.length" for="no-claims">没有主张时的审核说明<textarea id="no-claims" v-model="noClaimsReason" required maxlength="2000"></textarea></label><button class="secondary" :disabled="busy">记录人工审核</button></form>
+            <form @submit.prevent="review">
+              <fieldset v-for="(item, i) in reviews" :key="i">
+                <legend>主张 {{ i + 1 }}</legend>
+                <p>{{ view.draft.answer.claims[i].text }}</p>
+                <label :for="'verdict-' + i">判断</label>
+                <select :id="'verdict-' + i" v-model="item.verdict"><option value="unknown">无法判断</option><option value="supported">支持</option><option value="partial">部分支持</option><option value="unsupported">不支持</option></select>
+                <label :for="'reason-' + i">理由</label>
+                <textarea :id="'reason-' + i" v-model="item.reason" required rows="2"
+                  :aria-describedby="'reason-count-' + i" :aria-invalid="reviewSizes[i] > noteLimit"></textarea>
+                <small :id="'reason-count-' + i" class="field-count" :class="{ excess: reviewSizes[i] > noteLimit }">{{ countLabel(reviewSizes[i], noteLimit) }}</small>
+              </fieldset>
+              <template v-if="!reviews.length">
+                <label for="no-claims">没有主张时的审核说明</label>
+                <textarea id="no-claims" v-model="noClaimsReason" required rows="2"
+                  aria-describedby="empty-count" :aria-invalid="emptyReviewSize > noteLimit"></textarea>
+                <small id="empty-count" class="field-count" :class="{ excess: emptyReviewSize > noteLimit }">{{ countLabel(emptyReviewSize, noteLimit) }}</small>
+              </template>
+              <button class="secondary" :disabled="busy || reviewTooLong">记录人工审核</button>
+            </form>
           </details>
         </template>
         <div v-else class="welcome"><p class="eyebrow">本地学习区</p><h1>先给问题一个位置。</h1><p>在左侧新建或选择学习任务。每次提问的原文、检查和保存回执都会归在任务下。</p><div class="welcome-rule"><span>问题</span><span>原文</span><span>笔记</span></div></div>

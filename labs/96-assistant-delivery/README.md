@@ -4,15 +4,15 @@
 
 这是《零基础入门大模型》1514的配套开发目录。可以安装独立Python包，通过命令行或本地Vue页面提出课程问题，查看原文、实际阶段和候选，再单独保存笔记与回执。默认原文摘录不需要模型、密钥或GPU。
 
-目前8项产品输入已有作者侧执行证据；基础112案例保留各自源码身份。1514正文已接入书站并通过限定构建/网页检查，独立审阅仍待，不能把私有备份或作者检查当成完整首版验收。模型与真实分词器调用0；协议替身中的token IDs/usage/回答均为作者输入。
+8 项产品输入和早期 112 个案例各有对应的作者检查记录，见下方版本说明。开发期间持续用私有仓库备份。原有检查和独立审阅仅覆盖当时版本，本次网页输入修订另行验证。协议替身中的 token ID、用量和回答来自作者设定。
 
 ## 开始使用
 
-当前候选归档在`results/release-build-v6/`；其运行成员须与经过安装和网页检查的v5清单逐字节一致，身份以构建及接收报告为准。在本实验目录、Python 3.12或更新版本下，可用PowerShell创建读者环境：
+当前开发候选为 `results/release-build-v9/`，可安装文件与旧包同名，请按所在目录和 `archives.json` 核对版本。读者从教材下载的实验包中可在 `dist/` 找到 wheel。若在本实验源码仓库中操作，可用 Python 3.12 或更新版本，在 PowerShell 创建独立环境。
 
 ```powershell
 python -m venv .reader-env
-.\.reader-env\Scripts\python.exe -m pip install .\results\release-build-v6\llm_study_assistant-0.1.0.dev1-py3-none-any.whl
+.\.reader-env\Scripts\python.exe -m pip install .\results\release-build-v9\llm_study_assistant-0.1.0.dev1-py3-none-any.whl
 .\.reader-env\Scripts\llm-study.exe doctor --workspace .\my-study --json
 .\.reader-env\Scripts\llm-study.exe init --workspace .\my-study
 .\.reader-env\Scripts\llm-study.exe serve --workspace .\my-study
