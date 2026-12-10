@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+> 2026-12-10，Goal 保持 active，原私有仓库持续备份。第 1509 节新增[三条记录的联合引证练习](first-edition-review/joint-evidence.md)。配错尝试会算出 13 分钟，忽略偏移会算出 68 分钟，按题设算得首次用时 8 分钟，重试缺少开始记录。两版 Python 核脚本和 11 组调用。Lab91 原七组测试通过，另核[三段原文定位与 569 个输入 token](first-edition-review/joint-evidence-locate.json)。未改冻结语料，未生成或评判模型回答。此前独立审阅未覆盖新增练习。
+>
+> [普通构建及核验](first-edition-review/joint-evidence-render.json)输入 `f219a5bf4`，618 项测试通过。核 509 个目录页、12,097 处中文正文区内链、2,018 条来源记录、20,030 个静态公式、9,152 个搜索目标、454 条查询及 148 个 ZIP。第 1509 节[三种模拟宽度与七档字号](first-edition-review/joint-evidence.json)另核复制、输出和实验包下载，已关闭预览。仍有大分块提示。未重跑 428 页浏览器巡检、真机或公网验收。分包预演 `3819ec292` 早于本批，发布前需更新。未部署、未公开。
+>
+> [数据与系统设计八篇共 64 份译本](first-edition-review/../reading/easy-vibe-data-systems-20261210.md)均登记为已有简中篇目的翻译重复，四份英文逐行读，60 份按选段登记。另核时差、分页、停机预算和容量。[固定文本清单](first-edition-review/../reading-audit-20261108/text-queue.json)尚余 713 条，其中基础设施与运维附录占 100 条。接下来读 `appendix/7-infrastructure-and-operations/ci-cd.md` 九版，简中见[第 47 批](first-edition-review/../reading/easy-vibe-root-47.jsonl)第 1 行，再读 `cloud-iam.md` 九版，简中见[第 45 批](first-edition-review/../reading/easy-vibe-root-45.jsonl)第 1 行。继续相关教程、Notebook 与练习、跨编技术审校、家族资料更新、许可、发布构建与线上验收。
+
 > 2026-12-10，Goal 保持 active，原私有仓库继续备份。第 1311 节新增[六个等待区间的复算](first-edition-review/client-queue.md)。按旧 CPU 档案的 24 条任务偏移量独立分段计算，核对读者汇总命令与正文脚本。第一轮历时 12.054 秒，六题累计 30.127 任务秒，窗口内平均 2.499 题等待。Python 3.12.4 和 3.13.7 结果一致。未重新推理或评分，客户端等待不能说明服务端排队。
 >
 > [普通构建与站点检查](first-edition-review/client-queue-render.json)输入 `eaeaf36af`，618 项测试通过，509 个目录页、12,095 处中文正文区内链、2,018 条来源记录、20,030 个静态公式、9,150 个搜索目标、451 条查询、148 个 ZIP。第 1311 节[三种模拟宽度](first-edition-review/client-queue.json)核标题、复制、输出和两个包的下载，21 组字号与宽度。预览已关闭。仍有大分块提示。未重跑 428 页浏览器巡检、真机或公网验收。分包预演 `3819ec292` 早于本批，发布前需更新。未部署、未公开。

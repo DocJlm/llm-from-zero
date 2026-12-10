@@ -700,3 +700,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 第 1311 节的本地排队
 
 2026-12-10。[用两个分母读六条等待](./client-queue.md)从实验包与 CPU 档案复算四轮时间，再用任务提交和工作线程开始处理的时刻独立核对。[页面与构建证据](./client-queue-render.json)含 451 条查询及两份下载。另见[后端附录九篇的 63 份译本记录](../reading/easy-vibe-server-20261210.md)与[报文长度、压缩和序列化检查](../reading/easy-vibe-server-wire-20261210.md)。固定文本清单余 777 条待核。
+
+## 第 1509 节的引文配对与时差
+
+2026-12-10。[三条记录能支持哪个时长](./joint-evidence.md)用两版 Python 核正文脚本，另用 Lab91 定位三段文字并做真实分词。未生成回答。[本地页面与构建](./joint-evidence-render.json)核 454 条查询、三种模拟宽度和实验包。另见[数据与系统设计附录的 64 份译文记录](../reading/easy-vibe-data-systems-20261210.md)、[分页检查](../reading/easy-vibe-cursor-20261210.json)和[可用性与容量重算](../reading/easy-vibe-capacity-20261210.json)。固定文本清单余 713 条待核。
