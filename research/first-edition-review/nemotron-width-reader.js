@@ -14,9 +14,10 @@ async page=>{
     await visit('course/09-modern-architectures/mixture-of-experts')
     await main.getByRole('link',{name:'Nemotron 的四维例子',exact:true}).click()
     await page.waitForURL(base+slug+'#who-routes')
-    const toy=main.locator('table').first()
+    const toy=main.locator('table').filter({hasText:'选中的专家'})
+    await toy.waitFor()
     const examples=await toy.locator('tbody tr td:last-child').allTextContents()
-    if(examples.join('/')!=='(4, 1, 3, 0)/(1, 1, 0, 4)/(1, 1, 0, 5)')throw Error('toy table')
+    if(examples.join('/')!=='(4, 1, 3, 0)/(1, 1, 0, 4)/(1, 1, 0, 5)')throw Error('toy table '+JSON.stringify(examples))
     if(width===390){
       const [zip]=await Promise.all([page.waitForEvent('download'),main.getByRole('link',{name:'下载四维路由实验'}).click()])
       if(await zip.failure()||zip.suggestedFilename()!=='latent-width.zip')throw Error('reader download')
@@ -26,6 +27,7 @@ async page=>{
     await main.getByRole('link',{name:'五个发布版本的层序与专家宽度'}).click()
     await page.waitForURL(base+slug+'#five-releases')
     const table=main.locator('table').filter({hasText:'3.5 Super VL 的语言主干'})
+    await table.waitFor()
     const widths=await table.locator('tbody tr td:last-child').allTextContents()
     if(widths.join('/')!=='2,688 → 2,688/4,096 → 1,024/8,192 → 2,048/2,688 → 2,688/4,096 → 1,024')throw Error('release widths')
     for(const size of [16,19,22]){
