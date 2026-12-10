@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+## 2026-12-10 第五编可逆分词、窗口计分与作业配套核查
+
+第 502、504 节、23 个成员的独立实验包和本地分包已走通。两份固定分词器复验十二个输入，第 504 节用 16 个编号解释跨文档目标、短尾块与回看窗口。普通构建 618 项测试通过；预演与普通版的 497 条查询、三个视口的实下载和窗口互动一致。[正文与普通构建](first-edition-review/shifted-windows.md) · [本地预演](first-edition-review/shifted-windows-rehearsal.md)。
+
+Datawhale 固定清单里 211 个按名称查到的作业配套候选均能回连。42 张对齐图和最后 34 个候选分别有逐文件记录，包含实际查图、快照与张量复算。整书下一步继续核第六编批准范围和实验依赖。Lab114 两段讲解已有用户听核，原声公开分发依据仍待处理。[逐文件核查](first-edition-review/../reading/companion-files-20261210.md) · [首版剩余范围](first-edition-review/../first-edition-remaining-20261021.md)。
+
 > 2026-12-10，Goal 继续运行。第四编的 402、410、411、413 已接入[五个 CPU 实验与结业项目](first-edition-review/topic-project.md)。9 条训练、3 条验证、6 条留出请求；48 步连续训练与第 17 步中断恢复后完整一致。按预定规则选第 11 步，独立评测 5/6，基线 2/6。[第四编十六项对照](first-edition-review/part04-foundation-tasks.md)。普通版 `17fe5bf02` 与[本地分包](first-edition-review/topic-project-rehearsal.md) `dfb4b0704` 的六项构建输入一致；618 项测试、494 条查询、152 个现用包与 20,206 处公式已核。
 >
 > [评测作业的 22 个配套文件](first-edition-review/../reading/evalscope-denominators-20261210.md)与[两份 BPE 文件、编号流和验证语料](first-edition-review/../reading/bpe-artifacts-20261210.md)已补核，211 个配套候选中 134 个有精确记录。下一批将[Lab21 的右移窗口实验](first-edition-review/../../labs/21-language-objectives/shifted-blocks.md)和[170 个组合的回执](first-edition-review/shifted-blocks.json)接入第 504 节与第五编下载包，用固定分词器的规范化及未知字节反例充实第 502 节，再继续按全书规格审校。原私有仓库备份；Lab114 原件听核已归档，公开分发依据仍待解决。[首版剩余范围](first-edition-review/../first-edition-remaining-20261021.md)

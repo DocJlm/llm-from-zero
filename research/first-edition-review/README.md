@@ -758,3 +758,5 @@ MiMo 的下一批资料已核[两份 V2.5 配置、分片头与缓存算术](../
 2026-12-10。[MiMo 家族、报告与 Lab190](mimo-evidence.md)已从真实生产搜索走到原文和实验包。505 篇正文与 7 页导航、9,186 个目标、20,198 处公式、151 个下载包均已核回。490 条查询在全量与分组索引的结果一致。另有[第四编十六项对照与一次 AdamW 的 CPU 精度账](part04-foundation-tasks.md)，以及[等算力作业九组取点与两种外推](../reading/isoflops-20261210.md)。
 
 2026-12-10。[第四编十六项](part04-foundation-tasks.md)已接入[五实验包与独立评测项目](topic-project.md)。48 步训练和中断后恢复的全部记录、最终模型、动量及最佳快照一致。三个视口走通，另在[本地分包](topic-project-rehearsal.md)复核 494 条查询和 152 个现用包。第五编下一项是[满块、尾块和上下文练习](../../labs/21-language-objectives/shifted-blocks.md)，源码已有[170 个组合和四次命令输出](shifted-blocks.json)，正式页面与读者包待接入。
+
+2026-12-10。第五编第 502、504 节已在[普通生产构建](shifted-windows.md)和[本地分包预演](shifted-windows-rehearsal.md)完成核验，三个视口实际下载 23 个成员的实验包。497 条查询均已对照，窗口练习的 60 次位置检查和三张页面截图均与普通版相符。另有 [211 个作业配套候选的逐文件记录](../reading-audit-20261108/README.md)。
