@@ -1,6 +1,6 @@
 # 第四编十六个学习问题的现有入口与缺项
 
-按[已批准的十六个问题](../curriculum-foundations.md)核对。现有第四编有十三节。对 [54 段已有 CPU 运行](part04-cpu.json)逐页重算 SHA-256，十三篇课文与当时运行的输入字节相同。五个实验入口及各自检查程序的摘要也与[既有实验记录](part04-labs.json)相同。下表沿用那些实跑记录的范围。
+按[已批准的十六个问题](../curriculum-foundations.md)核对。现有第四编有十三节。对 [54 段已有 CPU 运行](part04-cpu.json)逐页重算 SHA-256，接续点 162ce477e 的十三篇课文与当时运行的输入字节相同。此次对 402、410、411、413 的新增内容另作包内及生产检查。五个实验入口及各自检查程序的摘要也与[既有实验记录](part04-labs.json)相同。下表沿用那些实跑记录的范围。
 
 | 问题 | 读者现在可做什么 | 验证证据或缺项 |
 | --- | --- | --- |
@@ -17,10 +17,10 @@
 | 11 恢复训练 | 411 检查模型、动量、调度器、数据位置与 RNG。 | Lab16 存下第三步，在新进程恢复到第六步。 |
 | 12 调试训练 | 412 对相同九条输入做零学习率、断梯度、错绑优化器和标签重排对照。 | Lab17 的 19 项检查包括设备与排错。 |
 | 13 迁移设备 | 413 说明设备核对、预热、同步和计时范围。 | 既有正文代码采用 CPU；GPU 路线保留实验设计，跨设备速度待具体设备测量。 |
-| 14 精度与占用 | 413 讲 dtype，[第 1205 节](../../docs/zh-cn/course/12-training-systems/training-precision.md)深化精度选择。此次为 Lab17 补入[59 参数分类器的逐项张量账](../../labs/17-training-diagnostics/precision_bill.md)。 | 分开记录参数、梯度、两组矩、步数、隐藏值与输出；正式课文和第四编离线入口仍需接入。 |
-| 15 到现代模块的过渡 | 第六编已有[残差、归一化与 FFN](../../docs/zh-cn/course/06-transformer/residual-normalization-ffn.md)，其中反链第四编 BatchNorm。 | 第四编还应提供向前入口，让读者用同一输入区分“换同批同伴”和“改自己这一行”，再看跳接所需的形状。 |
-| 16 独立训练项目 | 411 区分最近检查点与最佳权重；412 有固定分类器，其他编另有独立评测。 | Lab16 的六步示例不选最佳步、没有独立测试集。第四编还需把冻结数据划分、按验证选最佳、最近状态恢复和独立评测串成读者可运行的项目。 |
+| 14 精度与占用 | [413 的字节对照](../../docs/zh-cn/course/04-neural-networks/cpu-to-gpu.md#count-training-bytes)逐项解释 FP32/BF16 的参数、输出、标签、梯度与矩；连向 1205。 | 下载第四编包后，在独立目录实跑两种模式，与原 CPU 数值逐项相同。 |
+| 15 到现代模块的过渡 | [410 的同伴实验](../../docs/zh-cn/course/04-neural-networks/validation-modes-and-regularization.md#change-neighbor)换 t1 的同伴并观察归一化，手工投影恢复宽度后做残差相加，连向第六编 FFN。 | 两批均实跑，首行 BN 的第一列和按行 LN 的值另按解析式核算。 |
+| 16 独立训练项目 | [411 的结业项目](../../docs/zh-cn/course/04-neural-networks/checkpoints-and-resume.md#choose-and-resume)用 9/3/6 条独立编号的请求完成训练、选权重、续训和新进程评测，留有多数类基线与表示冲突反例。 | 48 步与 17 步后恢复到 48 步的完整历史、最终模型、动量及入选快照相同。留出题仅在独立评测出现，逐题用标量复算模型输出。[包内实跑](part04-project-replay.json) |
 
-现有 [Lab16 源码](../../labs/16-validation-checkpoints/validation_checkpoints.py) 与[恢复课程](../../docs/zh-cn/course/04-neural-networks/checkpoints-and-resume.md)明确保留其六步实验的范围。后续补入结业任务时，应能用命令分别说明哪份文件用于续训、哪份文件用于评测、用哪组样本选中的检查点。
+现有 [Lab16 源码](../../labs/16-validation-checkpoints/validation_checkpoints.py) 与[恢复课程](../../docs/zh-cn/course/04-neural-networks/checkpoints-and-resume.md)明确保留其六步实验的范围。新增分类项目使用 Lab17 的数据和网络；回归项目原有的六步验证仍保留。三个新增读者练习及 115 项原实验检查见[第四编普通站点记录](topic-project.md)。
 
 本次另在 Python 3.12.16、torch 2.8.0+cpu 上各用新进程运行一次 FP32 和 CPU BF16 前向。59 个 FP32 参数共 236 字节，首次 AdamW 更新后的梯度、一阶矩、二阶矩各 236 字节，四个步数共 16 字节。清除梯度后矩和步数仍在。两次隐藏值分别为 288 与 144 字节，logits 为 108 与 54 字节，损失均是 FP32。两种损失实值与各类张量的实际 dtype、shape 和字节可在[两次标准输出](part04-precision.json)复核。[运行及独立断言](part04-precision.py)。

@@ -44,7 +44,10 @@ const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
 const outputStem = process.argv[2] ?? 'split-ties'
-const hasBudgetReplay = ['budget-replay','batch-curvature','mimo-evidence'].includes(outputStem)
+const hasTopicProject = outputStem === 'topic-project'
+const hasMiMo = outputStem === 'mimo-evidence' || hasTopicProject
+const hasCurvature = outputStem === 'batch-curvature' || hasMiMo
+const hasBudgetReplay = outputStem === 'budget-replay' || hasCurvature
 const hasDeepMath = outputStem === 'deeper-math' || hasBudgetReplay
 const hasReaderInputs = outputStem === 'reader-inputs' || hasDeepMath
 const hasFunctionLesson = outputStem === 'function-log' || hasReaderInputs
@@ -180,18 +183,25 @@ if (hasBudgetReplay) {
   expected.set('究竟有几个模型规模', course + '09-modern-architectures/scaling-laws#one-size-many-points')
   expected.set('两条公式在同一规模完全吻合', course + '09-modern-architectures/scaling-laws#one-size-many-points')
 }
-if (['batch-curvature','mimo-evidence'].includes(outputStem)) {
+if (hasCurvature) {
   const course = '/llm-from-zero/zh-cn/course/03-math-ml/'
   expected.set('用两条记录走一步', course + 'linear-regression-gradient-descent#batch-curvature')
   expected.set('另一个方向已经来回跳', course + 'linear-regression-gradient-descent#batch-curvature')
   expected.set('哪两张卡会恢复到中心', course + 'dot-products-linear-maps#one-projection')
 }
-if (outputStem === 'mimo-evidence') {
+if (hasMiMo) {
   const book = '/llm-from-zero/zh-cn/'
   expected.set('用投影行数认出 KV 头', book + 'models/mimo-v2-5-6#read-qkv-shape')
   expected.set('图 13 的三部分怎样连起来', book + 'papers/mimo-v2-6#fixed-prefix')
   expected.set('表 6 的最后一列要逐行读', book + 'papers/mimo-v2-6#one-checkpoint-per-domain')
   expected.set('把学生送回固定历史重答一轮', book + 'labs/mimo-evidence-ledger#reroll-one-turn')
+}
+if (hasTopicProject) {
+  const course = '/llm-from-zero/zh-cn/course/04-neural-networks/'
+  expected.set('留哪一步评测',course+'checkpoints-and-resume#choose-and-resume')
+  expected.set('从哪一步续训',course+'checkpoints-and-resume#choose-and-resume')
+  expected.set('哪一笔字节真的减半',course+'cpu-to-gpu#count-training-bytes')
+  expected.set('换掉同批的邻居',course+'validation-modes-and-regularization#change-neighbor')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
