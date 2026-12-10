@@ -12,7 +12,8 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 OLDER="85fa2ccaa6566fcec5708011bb76adccb0ea9734"
 DOCS=Path("docs/zh-cn/course/02-computer-python")
-RUN=runpy.run_path(str(HERE/"part02-workflow.py"))["run"]
+REVIEW=runpy.run_path(str(HERE/"part02-workflow.py"))
+RUN=REVIEW["run"]
 
 
 def chapter(slug,old,hashes):
@@ -29,7 +30,7 @@ def changed(source,needle,new):
 
 def probe(folder,old):
     hashes={}
-    tools=chapter("functions-and-dictionaries",old,hashes)[15]
+    tools=REVIEW["practice_tools_source"](chapter("functions-and-dictionaries",old,hashes))
     book=chapter("classes-and-objects",old,hashes)
     report=chapter("git-and-reading-projects",old,hashes)[9]
     full=book[7]+"\n"+book[13]

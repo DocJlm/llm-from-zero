@@ -22,6 +22,15 @@ def fences(slug):
     return re.findall(r'^`{3}[^\n]*\n(.*?)^`{3}', path.read_text('utf8'), re.M | re.S)
 
 
+def practice_tools_source(blocks):
+    """Find the reader's complete practice_tools.py in either revision of lesson 204."""
+    matches = [code for code in blocks if code.startswith("def validate_record(record):")
+               and "\ndef summarize(" in code]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one practice_tools.py listing, found {len(matches)}")
+    return matches[0]
+
+
 def run(args, cwd, stdin=None, status=0):
     env = dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8',
                PIP_DISABLE_PIP_VERSION_CHECK='1', NO_COLOR='1', GIT_CONFIG_NOSYSTEM='1',
@@ -124,7 +133,7 @@ def programming(study):
         assert script('loop.py',b[idx]).stdout.strip() == expected
     assert script('loop.py',b[28].replace('[8, 10, 6, 0]','[]')).stdout.strip() == '0'
 
-    save(study,'practice_tools.py',fences('functions-and-dictionaries')[15])
+    save(study,'practice_tools.py',practice_tools_source(fences('functions-and-dictionaries')))
     text = fences('text-files-and-json')
     save(study,'practice_io.py',text[9])
     data = study/'data'

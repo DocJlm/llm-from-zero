@@ -112,8 +112,9 @@ def main():
     os.environ.pop("PYTHONOPTIMIZE",None)
     with TemporaryDirectory(prefix="只在本地 Git ") as scratch:
         root=Path(scratch)
-        for filename,slug,i in [("practice_tools.py","functions-and-dictionaries",15),("practice_io.py","text-files-and-json",9)]:
-            (root/filename).write_bytes(BOOK["fences"](slug)[i].encode())
+        helper=BOOK["practice_tools_source"](BOOK["fences"]("functions-and-dictionaries"))
+        (root/"practice_tools.py").write_bytes(helper.encode())
+        (root/"practice_io.py").write_bytes(BOOK["fences"]("text-files-and-json")[9].encode())
         workflow=BOOK["version_control"](root,root)
         blocks=BOOK["fences"]("git-and-reading-projects")
         cases=[exercise(root,blocks,i,values) for i,values in enumerate(product((10,12),repeat=3))]

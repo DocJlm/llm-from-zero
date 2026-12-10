@@ -3,6 +3,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -47,11 +48,15 @@ with TemporaryDirectory() as tmp:
     objects=blocks('classes-and-objects')
     cli=blocks('command-line-and-config')
     nb=blocks('notebooks-and-scripts')
-    write(folder,'practice_tools.py',functions[15])
+    reader=runpy.run_path(str(HERE/'part02-workflow.py'))
+    helper=reader['practice_tools_source']([code for language,code in functions if language=='python'])
+    write(folder,'practice_tools.py',('python',helper))
     write(folder,'practice_io.py',texts[9])
     write(folder,'practice_book.py',objects[7])
-    plot=write(folder,'use_practice_tools.py',functions[16])
-    run(plot,expected=functions[17][1])
+    [driver] = [block for block in functions if block[0]=='python' and 'print("总体答对比例：", result["accuracy"])' in block[1]]
+    [expected] = [code for language,code in functions if language=='text' and code.startswith('记录数：')]
+    plot=write(folder,'use_practice_tools.py',driver)
+    run(plot,expected=expected)
     run(write(folder,'text_demo.py',texts[0]),expected=texts[1][1])
     run(write(folder,'utf8_demo.py',texts[2]),expected='2\n6\n小林')
     run(write(folder,'read_notes.py',texts[3]),expected=texts[1][1])

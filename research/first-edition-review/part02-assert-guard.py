@@ -14,7 +14,7 @@ PREVIOUS=HERE.parent/"reading/easy-vibe-debug-a-20261210.json"
 def replay(folder):
     checks=[]
     chapter=REVIEW["fences"]("exceptions-and-debugging")
-    helpers=REVIEW["fences"]("functions-and-dictionaries")[15]
+    helpers=REVIEW["practice_tools_source"](REVIEW["fences"]("functions-and-dictionaries"))
     reference=chapter[11]
     assert reference.count("\nassert ")==4 and "if not __debug__:" in reference
     assert helpers.count("accuracy = total_correct / total_questions")==1

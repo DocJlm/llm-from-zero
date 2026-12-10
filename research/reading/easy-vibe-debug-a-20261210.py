@@ -6,6 +6,7 @@ import json
 import re
 import runpy
 import sys
+import subprocess
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -54,9 +55,17 @@ def locate(count):
     return dict(transitions=count,worst=max(probes),minimum=min(probes))
 
 
+def original_blocks(slug):
+    # This experiment describes the lesson before its optimized-mode checks were fixed.
+    path = "docs/zh-cn/course/02-computer-python/" + slug + ".md"
+    raw = subprocess.check_output(["git", "show", "d13b17561:" + path], cwd=ROOT)
+    BOOK["sources"][slug] = hashlib.sha256(raw).hexdigest()
+    return re.findall(r"^`{3}[^\n]*\n(.*?)^`{3}", raw.decode("utf8"), re.M | re.S)
+
+
 def replay(folder):
-    blocks=BOOK["fences"]("exceptions-and-debugging")
-    tools=BOOK["fences"]("functions-and-dictionaries")[15]
+    blocks=original_blocks("exceptions-and-debugging")
+    tools=BOOK["practice_tools_source"](original_blocks("functions-and-dictionaries"))
     save=BOOK["save"]
     run=BOOK["run"]
     tests=[]
