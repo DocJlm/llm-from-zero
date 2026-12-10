@@ -528,9 +528,60 @@ $$
 python inference-experiments/labs/81-inference-benchmark/summary.py --run inference-cpu-record/attempt --out my-cpu-summary.json
 ```
 
-这次用第 1309 节的固定 Qwen3-0.6B Q8_0 和 llama.cpp v0.4.1 CPU 服务，两个服务槽位。四轮按 1、2、2、1 并发，各问同样六题。打开 `summary.json`，四轮的协议完成数都是 6；把协议完成与逐题质量都算上，四轮分别剩下 **1、2、1、2** 个。评分由 Codex 逐条对照三项标准完成，理由在 `attempt/grades.json`。你可以复制一份记录，自己重评有争议的题。
+这次用第 1309 节的固定 Qwen3-0.6B Q8_0 和 llama.cpp v0.4.1 CPU 服务，两个服务槽位。四轮按 1、2、2、1 并发，各问同样六题。打开新生成的 `my-cpu-summary.json`，四轮的协议完成数都是 6；把协议完成与逐题质量都算上，四轮分别剩下 **1、2、1、2** 个。评分由 Codex 逐条对照三项标准完成，理由在 `attempt/grades.json`。你可以复制一份记录，自己重评有争议的题。
 
 例如第一轮第 4 题收到正常的停止信号，原回答也列出了 $10\times1/4+20\times3/4$，接下来却把第一项写成 5，最后报 20。正确值是 17.5。四轮共 24 次请求，题目只有六道；这些计数刻画的是这批回答，引擎和权重格式也与前面的 vLLM 设计不同。
+
+### 一轮只用十二秒，怎么能排队三十秒 {#queue-area}
+
+打开刚生成的 `my-cpu-summary.json`，找 `R01`。这一轮从开始到收尾约 12.054 秒。把六道题的 `queue_seconds` 加在一起，却有 30.127 秒。哪里多出了十八秒？
+
+想象你和同学在窗口外各等了两秒。墙上的钟只走了两秒，两个人却一共等了四人秒。同样，五个任务一起等一秒，贡献的就是五个任务秒。**一段时间里有几个任务在等，这段时间就要算几份。**
+
+先拿第二题对一下。打开 `inference-cpu-record/attempt/R01-A-C1/Q02/outer-result.json`，从本轮开始读两个时刻。
+
+- `submitted_offset_seconds` 约为 0.001170 秒。主程序准备把第二题交给本地执行器。
+- `worker_started_offset_seconds` 约为 2.183275 秒。工作线程开始处理第二题。
+
+两者相减，第二题等了约 2.182105 秒。此时负责发送问题的子进程还没启动。打开第一题的记录，会看到它的 `subprocess_return_offset_seconds` 约为 2.165195 秒。第二题等待期间，第一题占着这一轮唯一的工作线程，第三至第六题也在等。**这些等待发生在客户端。** 要知道模型服务接到某题后又等了多久，还得取得服务端的到达与调度记录。
+
+### 用六个区间复算平均排队数 {#queue-replay}
+
+在 `my-cpu-summary.json` 旁边新建 `count_waiting.py`。先算第一轮六个任务各等了几秒，再把总等待分别除以任务数和整轮秒数。
+
+```python
+import json
+from pathlib import Path
+
+path = Path("my-cpu-summary.json")
+report = json.loads(path.read_text(encoding="utf-8"))
+for group in report["rounds"]:
+    rid = group["id"]
+    seconds = group["duration_seconds"]
+    waits = [
+        row["timings"]["queue_seconds"]
+        for row in report["tasks"]
+        if row["round_id"] == rid
+    ]
+    if len(waits) != 6 or None in waits or not seconds:
+        raise ValueError(f"{rid} 缺记录，先检查原文件")
+    total = sum(waits)
+    print(rid, round(total, 3), round(total / 6, 3),
+          round(total / seconds, 3))
+```
+
+在同一个目录运行 `python count_waiting.py`。每行依次是轮次、累计等待的任务秒数、每题平均等几秒、这一轮平均有几题在等。
+
+```text
+R01 30.127 5.021 2.499
+R02 18.274 3.046 2.049
+R03 15.035 2.506 1.825
+R04 21.464 3.577 2.163
+```
+
+读第一行时，先把 30.127 除以 6，得到每题约 5.021 秒。再看最后一个数。每遇到一次提交或工作线程开始处理，就把时间轴切一刀。这样，每一小段时间里等待的任务数都不变，把任务数乘这段的秒数，再逐段相加，恰好把每个任务的等待都数了一遍。把这份总和除以整轮的 12.054 秒，得到平均约 2.499 个任务在等。程序用未舍入的数计算，所以最后一位以输出为准。
+
+试着把并发上限和最后一列对照。第一轮上限是 1，平均却有两个多任务在等。上限管的是同时有几个工作线程处理任务，其余已提交的题仍能排队。第二、三轮上限同为 2，最后一列也不同。这是四个有限时间窗口内的观测，不能用来预言持续来题时队列会有多长。
 
 ## 10．读vLLM benchmark时，别让同名字段替你作决定
 
