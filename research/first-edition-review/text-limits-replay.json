@@ -1,0 +1,641 @@
+{
+  "archive": "ab3aa9fb65e11d601656758dcb511c5f4e3be62368cde60732501e8c61696836",
+  "installed": {
+    "release": "v9",
+    "wheel": "02bd978db6b802dd066d828313a38af830e1fb2c9efd5939037fe3bde6879a5e",
+    "manifest": "1f249403585ee1a046a2c61ea38676cad6d1ba4c00f5057b46d1080fa47cbc28",
+    "files": 46
+  },
+  "script": [
+    {
+      "code": "7c778a6e1ad1a756476c7fee723e984675c65a1534e4f9f66a1df847f2acf8e7",
+      "stdout": [
+        "save-a 2",
+        "save-a 2",
+        "save-a operation_conflict",
+        "save-b revision_conflict",
+        "2 先查原回执"
+      ]
+    },
+    {
+      "code": "51197ca5565b0d730ace7ce0269116b12e4bceccddfa8c33cc39bf5018fa6a9b",
+      "stdout": [
+        "save-b 2",
+        "save-a revision_conflict",
+        "save-b 2",
+        "save-a revision_conflict",
+        "2 补记修订号"
+      ]
+    }
+  ],
+  "lengths": [
+    [
+      5,
+      6,
+      12
+    ],
+    [
+      80,
+      160,
+      320
+    ],
+    [
+      160,
+      161,
+      481
+    ],
+    [
+      160,
+      320,
+      640
+    ]
+  ],
+  "edit": {
+    "width": 320,
+    "version": "158.0.8127.108",
+    "saved": [
+      1,
+      2,
+      3
+    ],
+    "counts": [
+      [
+        5,
+        5,
+        false
+      ],
+      [
+        5,
+        6,
+        false
+      ],
+      [
+        160,
+        161,
+        false
+      ],
+      [
+        161,
+        162,
+        true
+      ],
+      [
+        160,
+        161,
+        false
+      ],
+      [
+        161,
+        161,
+        true
+      ],
+      [
+        160,
+        160,
+        false
+      ]
+    ],
+    "posts": [
+      [
+        "/api/tasks",
+        201
+      ],
+      [
+        "/api/asks",
+        202
+      ],
+      [
+        "/api/notes",
+        200
+      ],
+      [
+        "/api/notes",
+        200
+      ],
+      [
+        "/api/notes",
+        200
+      ]
+    ],
+    "errors": [],
+    "reopened": [
+      [
+        1,
+        5,
+        "存"
+      ],
+      [
+        2,
+        160,
+        "🙂"
+      ],
+      [
+        3,
+        160,
+        "é"
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "method": {
+        "case": "repeat",
+        "prior": [
+          1,
+          1
+        ],
+        "threads": 2,
+        "returned": [
+          "committed",
+          "committed"
+        ],
+        "replay_after_reopen": true,
+        "after": {
+          "current": "n1:r2",
+          "operations": [
+            "create",
+            "save-a",
+            "start"
+          ],
+          "saves": [
+            "save-a",
+            "start"
+          ],
+          "versions": {
+            "n1:r1": [
+              "start",
+              "初稿"
+            ],
+            "n1:r2": [
+              "save-a",
+              "先查原回执"
+            ]
+          }
+        },
+        "locked_new": "note_write_forbidden",
+        "locked_old_receipt_matches": true,
+        "hidden_query_replay_new": [
+          "source_forbidden",
+          "source_forbidden",
+          "source_forbidden"
+        ],
+        "hidden_note": null,
+        "restricted": {
+          "current": "n1:r2",
+          "operations": [
+            "create",
+            "no-sources",
+            "no-write",
+            "save-a",
+            "start"
+          ],
+          "saves": [
+            "save-a",
+            "start"
+          ],
+          "versions": {
+            "n1:r1": [
+              "start",
+              "初稿"
+            ],
+            "n1:r2": [
+              "save-a",
+              "先查原回执"
+            ]
+          }
+        },
+        "final": {
+          "current": "n1:r3",
+          "operations": [
+            "create",
+            "merge",
+            "no-sources",
+            "no-write",
+            "restore",
+            "save-a",
+            "start"
+          ],
+          "saves": [
+            "merge",
+            "save-a",
+            "start"
+          ],
+          "versions": {
+            "n1:r1": [
+              "start",
+              "初稿"
+            ],
+            "n1:r2": [
+              "save-a",
+              "先查原回执"
+            ],
+            "n1:r3": [
+              "merge",
+              "先查原回执，再补记修订号"
+            ]
+          }
+        }
+      },
+      "http": {
+        "case": "repeat",
+        "read_revisions": [
+          1,
+          1
+        ],
+        "responses": [
+          {
+            "status": 200,
+            "result": "committed"
+          },
+          {
+            "status": 200,
+            "result": "committed"
+          }
+        ],
+        "db": {
+          "current": "n1:r2",
+          "operations": [
+            "create",
+            "policy-1",
+            "policy-2",
+            "policy-3",
+            "save-a",
+            "start"
+          ],
+          "saves": [
+            "save-a",
+            "start"
+          ],
+          "versions": {
+            "n1:r1": [
+              "start",
+              "初稿"
+            ],
+            "n1:r2": [
+              "save-a",
+              "先查原回执"
+            ]
+          }
+        },
+        "identical_receipt": true,
+        "write_disabled": {
+          "lookup": 200,
+          "replay": 200,
+          "fresh": 403
+        },
+        "scope_removed": {
+          "lookup": 403,
+          "replay": 403,
+          "fresh": 403,
+          "source": 403,
+          "note": "redacted"
+        },
+        "restarted": {
+          "old_token": 401,
+          "new_token": 200,
+          "attempts": 1,
+          "unchanged_rows": true
+        },
+        "closed": true
+      }
+    },
+    {
+      "method": {
+        "case": "reuse",
+        "prior": [
+          1,
+          1
+        ],
+        "threads": 2,
+        "returned": [
+          "operation_conflict",
+          "committed"
+        ],
+        "replay_after_reopen": true,
+        "after": {
+          "current": "n1:r2",
+          "operations": [
+            "create",
+            "save-a",
+            "start"
+          ],
+          "saves": [
+            "save-a",
+            "start"
+          ],
+          "versions": {
+            "n1:r1": [
+              "start",
+              "初稿"
+            ],
+            "n1:r2": [
+              "save-a",
+              "补记修订号"
+            ]
+          }
+        },
+        "locked_new": "note_write_forbidden",
+        "locked_old_receipt_matches": true,
+        "hidden_query_replay_new": [
+          "source_forbidden",
+          "source_forbidden",
+          "source_forbidden"
+        ],
+        "hidden_note": null,
+        "restricted": {
+          "current": "n1:r2",
+          "operations": [
+            "create",
+            "no-sources",
+            "no-write",
+            "save-a",
+            "start"
+          ],
+          "saves": [
+            "save-a",
+            "start"
+          ],
+          "versions": {
+            "n1:r1": [
+              "start",
+              "初稿"
+            ],
+            "n1:r2": [
+              "save-a",
+              "补记修订号"
+            ]
+          }
+        },
+        "final": {
+          "current": "n1:r3",
+          "operations": [
+            "create",
+            "merge",
+            "no-sources",
+            "no-write",
+            "restore",
+            "save-a",
+            "start"
+          ],
+          "saves": [
+            "merge",
+            "save-a",
+            "start"
+          ],
+          "versions": {
+            "n1:r1": [
+              "start",
+              "初稿"
+            ],
+            "n1:r2": [
+              "save-a",
+              "补记修订号"
+            ],
+            "n1:r3": [
+              "merge",
+              "先查原回执，再补记修订号"
+            ]
+          }
+        }
+      },
+      "http": {
+        "case": "reuse",
+        "read_revisions": [
+          1,
+          1
+        ],
+        "responses": [
+          {
+            "status": 409,
+            "result": "operation_conflict"
+          },
+          {
+            "status": 200,
+            "result": "committed"
+          }
+        ],
+        "db": {
+          "current": "n1:r2",
+          "operations": [
+            "create",
+            "policy-1",
+            "policy-2",
+            "policy-3",
+            "save-a",
+            "start"
+          ],
+          "saves": [
+            "save-a",
+            "start"
+          ],
+          "versions": {
+            "n1:r1": [
+              "start",
+              "初稿"
+            ],
+            "n1:r2": [
+              "save-a",
+              "补记修订号"
+            ]
+          }
+        },
+        "identical_receipt": true,
+        "write_disabled": {
+          "lookup": 200,
+          "replay": 200,
+          "fresh": 403
+        },
+        "scope_removed": {
+          "lookup": 403,
+          "replay": 403,
+          "fresh": 403,
+          "source": 403,
+          "note": "redacted"
+        },
+        "restarted": {
+          "old_token": 401,
+          "new_token": 200,
+          "attempts": 1,
+          "unchanged_rows": true
+        },
+        "closed": true
+      }
+    },
+    {
+      "method": {
+        "case": "distinct",
+        "prior": [
+          1,
+          1
+        ],
+        "threads": 2,
+        "returned": [
+          "committed",
+          "revision_conflict"
+        ],
+        "replay_after_reopen": true,
+        "after": {
+          "current": "n1:r2",
+          "operations": [
+            "create",
+            "save-a",
+            "start"
+          ],
+          "saves": [
+            "save-a",
+            "start"
+          ],
+          "versions": {
+            "n1:r1": [
+              "start",
+              "初稿"
+            ],
+            "n1:r2": [
+              "save-a",
+              "先查原回执"
+            ]
+          }
+        },
+        "locked_new": "note_write_forbidden",
+        "locked_old_receipt_matches": true,
+        "hidden_query_replay_new": [
+          "source_forbidden",
+          "source_forbidden",
+          "source_forbidden"
+        ],
+        "hidden_note": null,
+        "restricted": {
+          "current": "n1:r2",
+          "operations": [
+            "create",
+            "no-sources",
+            "no-write",
+            "save-a",
+            "start"
+          ],
+          "saves": [
+            "save-a",
+            "start"
+          ],
+          "versions": {
+            "n1:r1": [
+              "start",
+              "初稿"
+            ],
+            "n1:r2": [
+              "save-a",
+              "先查原回执"
+            ]
+          }
+        },
+        "final": {
+          "current": "n1:r3",
+          "operations": [
+            "create",
+            "merge",
+            "no-sources",
+            "no-write",
+            "restore",
+            "save-a",
+            "start"
+          ],
+          "saves": [
+            "merge",
+            "save-a",
+            "start"
+          ],
+          "versions": {
+            "n1:r1": [
+              "start",
+              "初稿"
+            ],
+            "n1:r2": [
+              "save-a",
+              "先查原回执"
+            ],
+            "n1:r3": [
+              "merge",
+              "先查原回执，再补记修订号"
+            ]
+          }
+        }
+      },
+      "http": {
+        "case": "distinct",
+        "read_revisions": [
+          1,
+          1
+        ],
+        "responses": [
+          {
+            "status": 200,
+            "result": "committed"
+          },
+          {
+            "status": 409,
+            "result": "revision_conflict"
+          }
+        ],
+        "db": {
+          "current": "n1:r2",
+          "operations": [
+            "create",
+            "policy-1",
+            "policy-2",
+            "policy-3",
+            "save-a",
+            "start"
+          ],
+          "saves": [
+            "save-a",
+            "start"
+          ],
+          "versions": {
+            "n1:r1": [
+              "start",
+              "初稿"
+            ],
+            "n1:r2": [
+              "save-a",
+              "先查原回执"
+            ]
+          }
+        },
+        "identical_receipt": true,
+        "write_disabled": {
+          "lookup": 200,
+          "replay": 200,
+          "fresh": 403
+        },
+        "scope_removed": {
+          "lookup": 403,
+          "replay": 403,
+          "fresh": 403,
+          "source": 403,
+          "note": "redacted"
+        },
+        "restarted": {
+          "old_token": 401,
+          "new_token": 200,
+          "attempts": 1,
+          "unchanged_rows": true
+        },
+        "closed": true
+      }
+    }
+  ],
+  "sources": {
+    "research/first-edition-review/text-limits-replay.py": "97ff18eaecd827c9565c524ba46a03939ca2a7779644fed5ba6c0068e43c7226",
+    "research/first-edition-review/text-limits-replay.cjs": "f7e1e1afb796cf14168cb36befa927d2f8ebc2d657e77e91498ff85cd916d26b",
+    "research/first-edition-review/text-limits-pages.py": "66bb28c3bdba75aefd877b91cb4a5d9e5ee4ea0228fc78b53f0cb90b14010e01",
+    "research/first-edition-review/text-limits-before.py": "a95cb606dc5a3162467c68c8a2f2744a9346a2970588c87f41d6f66ed8dd6a18",
+    "research/first-edition-review/save-race-data.py": "b90634ff6f5303241ebb04c98656b3f67d7bc9ae0a06a953d0f491009b9c3df5",
+    "research/first-edition-review/save-race-http.py": "78ff99a0fdeb908defd5fb3a7a3b24d1cbc0325d75f8c6c96ca1822df67c88fb",
+    "docs/zh-cn/course/15-applications/delivering-a-debuggable-assistant.md": "8d07f22b8f4f1524d463590697d27f37fde9a227f7d12d8cde70ba2aeec2ff58",
+    "docs/zh-cn/course/05-text-language/unicode-and-utf8.md": "797f1611c6a72ef7c6249369a3394474160ef4d5d5c95ff8c545eee2d283fd9d",
+    "research/first-edition-review/part15-control-bundle.json": "501c93e8d7506f2c43b9c1b5ff74cc5f8534b7f26a944ed4b5f4ce16e5b16181",
+    "research/first-edition-review/save-race-data.json": "8d487ededfda0305bd0bf9aac8cf2086679312105a425a6ed0e9e9766e39ed98",
+    "research/first-edition-review/save-race-http.json": "3070e478b154d169c5006760c932b64186c2ec0c1fe5e680a9dae7462ab25bd1"
+  },
+  "scope": "核对 ZIP 全部成员后，离线安装与其同字节的 v9 wheel，依赖来自现有环境。执行 501 代码及 1514 两种保存顺序。单页练习按正文输入，未操作剪贴板。两线程分别做业务层和本地 HTTP 检查，对比状态集合，先后顺序不固定。未测网页竞争、真实网络故障或模型。"
+}
