@@ -24,6 +24,11 @@ def check(cli, stem=STEM):
         expected = ["reopen-prediction","one-size-many-points","one-size-many-points"]
         formula_pages = ["scaling-laws"]
         sources, headings = 1, 2
+    elif stem == "batch-curvature":
+        previous, frozen = "budget-replay", "5821b9924"
+        expected = ["batch-curvature","batch-curvature","one-projection"]
+        formula_pages = ["linear-regression-gradient-descent"]
+        sources, headings = 1, 1
     else:
         raise ValueError(stem)
     build, tests, index = [read(HERE/(stem+s+".json")) for s in ("-build","-test","-index")]
@@ -67,7 +72,7 @@ def check(cli, stem=STEM):
         links=new["from_pages"]
         assert len(links)==4 and new["bytes"]==pack["bytes"]
         extra_files += [ROOT/pack["file"], HERE/(stem+"-pack.json"), HERE/(stem+"-pack.py")]
-    else:
+    elif stem == "budget-replay":
         assert downloads == baseline(review.ARCHIVE)
         source=read(HERE/(stem+"-source.json"))
         course=ROOT/"docs/zh-cn/course"
@@ -75,6 +80,14 @@ def check(cli, stem=STEM):
                   ROOT/"research/reading/scaling-trace-20261210.py",ROOT/"research/reading/scaling-trace-20261210.json"]
         assert all(digest(p)==source["source"][p.name] for p in selected)
         extra_files += [*selected,HERE/(stem+"-source.json"),HERE/(stem+"-source.py"),HERE/"classifier-readback.json"]
+    else:
+        assert downloads == baseline(review.ARCHIVE)
+        source_file = HERE / (stem + "-source.py")
+        reference = read(source_file.with_suffix(".json"))
+        assert json.loads(subprocess.check_output([sys.executable,"-B","-X","utf8",str(source_file)])) == reference
+        course = ROOT / "docs/zh-cn/course/03-math-ml"
+        extra_files += [source_file,source_file.with_suffix(".json"),course/"linear-regression-gradient-descent.md",
+                        course/"dot-products-linear-maps.md",ROOT/"docs/.vitepress/theme/components/CardProjectionLab.vue"]
     ui=import_module("kimi-sparse").exercise(cli,HERE/(stem+".js"))
     assert not ui["errors"] and [r["width"] for r in ui["runs"]]==[320,390,1280]
     if stem == STEM:
