@@ -44,7 +44,7 @@ const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
 const review = process.argv[2] ?? 'split-ties'
-assert.ok(['split-ties','part12-profiling','part12-recompute','flow-tracking','reading-address','resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue'].includes(review))
+assert.ok(['split-ties','part12-profiling','part12-recompute','flow-tracking','reading-address','resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue','joint-evidence'].includes(review))
 const expected = new Map([
   ['只换平票规则',anchor],
   ['谁的满分会消失',anchor],
@@ -56,54 +56,60 @@ if (review!=='split-ties') {
   expected.set('不装训练框架',section+'不装训练框架也能复算')
   expected.set('沿补采记录',section+'profile-recovery')
 }
-if (['part12-recompute','flow-tracking','reading-address','resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue'].includes(review)) {
+if (['part12-recompute','flow-tracking','reading-address','resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue','joint-evidence'].includes(review)) {
   const section = '/llm-from-zero/zh-cn/course/12-training-systems/activation-recompute#'
   expected.set('哪部分还在模型里',section+'storage-overlap')
   expected.set('复算两份并集',section+'storage-union-code')
   expected.set('check_union.py',section+'storage-union-code')
 }
-if (['flow-tracking','reading-address','resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue'].includes(review)) {
+if (['flow-tracking','reading-address','resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue','joint-evidence'].includes(review)) {
   const section = '/llm-from-zero/zh-cn/course/16-multimodal/flow-matching#flow-point-errors'
   expected.set('固定编号再换预算',section)
   expected.set('最大偏差点编号',section)
   expected.set('复算脚本',section)
 }
-if (['reading-address','resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue'].includes(review)) {
+if (['reading-address','resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue','joint-evidence'].includes(review)) {
   const library = '/llm-from-zero/zh-cn/reading#我的阅读与收藏'
   expected.set('从分享链接读到一半',library)
   expected.set('我的阅读与收藏',library)
 }
-if (['resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue'].includes(review)) {
+if (['resume-cursor','field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue','joint-evidence'].includes(review)) {
   const course = '/llm-from-zero/zh-cn/course/12-training-systems/training-plan-and-recovery#'
   expected.set('两处错误碰巧抵消',course+'resume-cursor')
   expected.set('关掉进程再接着算',course+'resume-process')
   expected.set('两次调用等于连续两步吗',course+'resume-records')
 }
-if (['field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue'].includes(review)) {
+if (['field-evidence','math-lean','integer-accumulator','save-race','text-limits','client-queue','joint-evidence'].includes(review)) {
   const course = '/llm-from-zero/zh-cn/course/15-applications/structured-output#'
   expected.set('小数末位去哪了',course+'decimal-example')
   expected.set('从同一份原文读两次',course+'decimal-replay')
 }
-if (['integer-accumulator','save-race','text-limits','client-queue'].includes(review)) {
+if (['integer-accumulator','save-race','text-limits','client-queue','joint-evidence'].includes(review)) {
   const course = '/llm-from-zero/zh-cn/course/13-inference-deployment/affine-quantization#'
   expected.set('每个乘积都放得下',course+'partial-overflow')
   expected.set('五对四位码究竟要留几位',course+'integer-bound')
   expected.set('sum_codes.py',course+'integer-replay')
 }
-if (['save-race','text-limits','client-queue'].includes(review)) {
+if (['save-race','text-limits','client-queue','joint-evidence'].includes(review)) {
   const course = '/llm-from-zero/zh-cn/course/15-applications/delivering-a-debuggable-assistant#'
   expected.set('两个窗口都看到了修订',course+'two-editors')
   expected.set('two_edits.py',course+'save-replay')
 }
-if (['text-limits','client-queue'].includes(review)) {
+if (['text-limits','client-queue','joint-evidence'].includes(review)) {
   expected.set('标题写满一半', '/llm-from-zero/zh-cn/course/05-text-language/unicode-and-utf8#utf16-units')
   expected.set('刚好写满的标题', '/llm-from-zero/zh-cn/course/15-applications/delivering-a-debuggable-assistant#title-budget')
 }
-if (review==='client-queue') {
+if (['client-queue','joint-evidence'].includes(review)) {
   const course = '/llm-from-zero/zh-cn/course/13-inference-deployment/benchmark#'
   expected.set('怎么能排队三十秒',course+'queue-area')
   expected.set('复算平均排队数',course+'queue-replay')
   expected.set('count_waiting.py',course+'queue-replay')
+}
+if (review==='joint-evidence') {
+  const course = '/llm-from-zero/zh-cn/course/15-applications/retrieval-grounded-answers#'
+  expected.set('两条引文都找到了',course+'join-evidence')
+  expected.set('换一条结束记录',course+'join-replay')
+  expected.set('check_interval.py',course+'join-replay')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
