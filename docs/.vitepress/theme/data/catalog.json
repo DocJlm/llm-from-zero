@@ -18819,6 +18819,132 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/195-smolvlm-views"
   },
   {
+    "id": "model-minimax-m4",
+    "title": "MiniMax M4 怎样从长历史里提前选出下一批要读的块",
+    "description": "从一次长会话的解码入手，拆开 MSA2 的共享 KV、两层前瞻、视觉位置与专家训练，并核对模型和存储引擎的发布状态。",
+    "kind": "model",
+    "part": "MiniMax 与长上下文",
+    "order": 386,
+    "family": "MiniMax M4",
+    "versions": [
+      "MiniMax M4，2026 年 12 月 4 日发布文与技术报告",
+      "MSA2 与 MFlashKV，模型架构及 12 月 7 日公开的存储引擎"
+    ],
+    "sourceChecked": "2026-12-11T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-inference-cache-allocation",
+        "title": "请求长短不同，缓存怎样分格子",
+        "link": "/zh-cn/course/13-inference-deployment/cache-allocation"
+      },
+      {
+        "id": "model-minimax-m3",
+        "title": "MiniMax M3 到 M3.1",
+        "link": "/zh-cn/models/minimax-m3"
+      }
+    ],
+    "related": [
+      "paper-mflashkv",
+      "lab-lookahead-kv",
+      "paper-minimax-msa",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "MiniMax M4 官方发布文",
+        "url": "https://www.minimax.io/blog/m4",
+        "version": "2026-12-04，总参数、激活参数、上下文、强化学习与权重发布说明。"
+      },
+      {
+        "title": "MiniMax M4 技术报告",
+        "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf",
+        "version": "d9eb072e，第 4–9 页的架构、视觉通路和训练说明。"
+      },
+      {
+        "title": "MiniMax M4 发布仓库",
+        "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/d9eb072eccf724f68ad96c53d0a57cd887d4843c/README.md",
+        "version": "d9eb072e，Release Status 与实际文件树。"
+      },
+      {
+        "title": "MFlashKV 系统报告",
+        "url": "https://github.com/MiniMax-AI/MFlashKV/blob/bb41d635687cb3e2e5ae3ab09d13bcba4e5e1ae8/docs/MFlashKV-MiniMax.pdf",
+        "version": "bb41d635，第 12、15、21–23 页，提前取数、页布局与服务测试。"
+      }
+    ],
+    "slug": "models/minimax-m4",
+    "link": "/zh-cn/models/minimax-m4"
+  },
+  {
+    "id": "paper-mflashkv",
+    "title": "带读 MFlashKV：换成 SSD 以后，哪一行数字能比较",
+    "description": "从一次 4 KiB 缺块读到图 13 的并发实验，区分容量单价、每 token 等待时间和满足延迟门槛的最大吞吐。",
+    "kind": "paper",
+    "part": "长上下文推理与存储",
+    "order": 387,
+    "originalTitle": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
+    "originalUrl": "https://github.com/MiniMax-AI/MFlashKV/blob/bb41d635687cb3e2e5ae3ab09d13bcba4e5e1ae8/docs/MFlashKV-MiniMax.pdf",
+    "sourceChecked": "2026-12-11T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "model-minimax-m4",
+        "title": "M4 的索引分支与共享 KV",
+        "link": "/zh-cn/models/minimax-m4"
+      }
+    ],
+    "related": [
+      "lab-lookahead-kv",
+      "model-minimax-m4",
+      "course-inference-cache-allocation"
+    ],
+    "sources": [
+      {
+        "title": "MFlashKV 系统报告",
+        "url": "https://github.com/MiniMax-AI/MFlashKV/blob/bb41d635687cb3e2e5ae3ab09d13bcba4e5e1ae8/docs/MFlashKV-MiniMax.pdf",
+        "version": "bb41d635，图 1、7、9、13，表 2–3，第 21 页的负载设置。"
+      },
+      {
+        "title": "MFlashKV 发布说明",
+        "url": "https://www.minimax.io/blog/mflashkv-open",
+        "version": "2026-12-07，单位容量成本的价格月份与公开引擎范围。"
+      }
+    ],
+    "slug": "papers/mflashkv",
+    "link": "/zh-cn/papers/mflashkv"
+  },
+  {
+    "id": "lab-lookahead-kv",
+    "title": "四个历史块，多少次文件读取可以藏进计算窗口",
+    "description": "在 CPU 上记录七步请求的实际读取偏移和长度，用同一批输出检查缓存替换，再用可手算的时钟区分读量和等待。",
+    "kind": "lab",
+    "part": "长上下文推理与存储",
+    "order": 388,
+    "hardware": "普通 CPU，Python 3.9 或更新版本的标准库和临时文件。GPU 实验另列测量设计。",
+    "code": "labs/196-lookahead-kv",
+    "sourceChecked": "2026-12-11T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-inference-cache-allocation",
+        "title": "缓存怎样分格子",
+        "link": "/zh-cn/course/13-inference-deployment/cache-allocation"
+      }
+    ],
+    "related": [
+      "model-minimax-m4",
+      "paper-mflashkv",
+      "lab-sparse-blocks"
+    ],
+    "sources": [
+      {
+        "title": "MFlashKV 存储布局与负载实验",
+        "url": "https://github.com/MiniMax-AI/MFlashKV/blob/bb41d635687cb3e2e5ae3ab09d13bcba4e5e1ae8/docs/MFlashKV-MiniMax.pdf",
+        "version": "bb41d635，图 9、13 和表 3。四块文件、七步请求和示意时钟由本书设计。"
+      }
+    ],
+    "slug": "labs/lookahead-kv",
+    "link": "/zh-cn/labs/lookahead-kv",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/196-lookahead-kv"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",

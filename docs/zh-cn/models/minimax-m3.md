@@ -131,6 +131,8 @@ M3报告Terminal Bench 2.1，M3.1报告4.0；M3的OSWorld-Verified与M3.1的OSWo
 
 [MaxProof带读](/zh-cn/papers/maxproof)继续拆开M3证明能力训练与推理时搜索；[Lab144](/zh-cn/labs/proof-population)把作者分数、规则算例和短模型诊断分开核对。
 
+M4 延续了先选块、再做主注意力的思路，又改变了选块发生的时间。第 6 层可以利用第 4 层的中间状态，把读取缺块的机会提前。沿着[两层前瞻与共享 KV](./minimax-m4#two-layer-selection)可以对回输入来自哪一层、主路最终用了哪一组块。
+
 ## 8. 自己核对一次
 
 <details><summary>为什么428B总参数与23B激活参数不矛盾？</summary>MoE每token只调用部分专家，但所有专家仍须存储或在需要时加载。激活计算量与总权重容量不同。</details>
