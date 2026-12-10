@@ -5,7 +5,7 @@
 | 批准项 | 本次可定位的证据 | 仍需单独验收的范围 |
 | --- | --- | --- |
 | 相关教程、配套练习与来源 | 固定 4,206 个 Markdown、MDX、RST 路径待处置为零。Notebook 原索引覆盖 544 个路径，PDF 索引 55 个。独立作业另查了文件名和目录名提示词，211 个候选的用途与阅读记录分开登记。[分类及限定](reading-audit-20261108/README.md) | 以实际采用的 Notebook、外链作业与源码入口为单位核剩余差异。尤其要区分原文要求、示范运行与保存在仓库里的结果。 |
-| 零基础到深入的 17 编 | 180 个课程入口、369 条声明的先修。[第一编八项结业任务](first-edition-review/part01-exit-tasks.md)已在两个本地分包视口走通。[第二编十三个设计问题](first-edition-review/part02-foundation-tasks.md)已对照十节课和两个实验。第 204 节补入切片、集合与嵌套列表，Lab04 和 Lab06 在临时项目重新运行。 | 第二编仍需核函数说明、纯函数、日志教学与初学者首次使用实验文件的路径，再核后续各编。先修关系和局部运行各有明确范围。 |
+| 零基础到深入的 17 编 | 180 个课程入口、369 条声明的先修。[第一编八项结业任务](first-edition-review/part01-exit-tasks.md)已在两个本地分包视口走通。[第二编十三个设计问题](first-edition-review/part02-foundation-tasks.md)已对照十节课和两个实验。第 204、206 节有[函数说明、纯函数与日志实跑](first-edition-review/function-log.md)，第 205、210 节有[两种缺标和独立实验包](first-edition-review/reader-inputs.md)。 | 第三编原设计第 15 项已有[Beta 先验与后验预测的 Lab07 补充](../labs/07-probability/posterior-prediction.md)，尚需接入正式读者课文与下载包。继续对照原设计核正交投影、PCA、约束优化与混合模型的深入讲解及实际练习。 |
 | 模型家族、论文与博客 | 当前有 88 个模型专题、131 个原文带读入口。131 组主资料题名、来源地址和相关版本有已验清单。[书目核对](first-edition-review/paper-titles.md) | 各家族仍须按明确的历史演进、公开架构/数据/训练信息、资源、实验与未知项核技术深度；书目身份核对不能替代发布前的时效与事实审校。 |
 | CPU 至多 GPU 实验与资源指南 | 102 个实验读者页，另有独立资源指南和各实验的运行条件。第 901 节现有按参数形状核算的边界例子；单进程满批目标位置数与多设备实测有明确区分。[缩放配置原件与核算](reading/diy-llm-scaling-counts-20261210.md) | 按各编实验合同核输入、资源和可复现步骤。完整设计可以交付，多 GPU 只列设计的项目继续保留该范围。 |
 | 网站阅读、图表、许可与正式发布 | [第 505 节本地分包](first-edition-review/word-diversity-rehearsal.md)核 465 条搜索和 148 个现用包。[含第 901、204 节的最新普通构建](first-edition-review/ordered-records.md)核 469 条搜索、9,162 个目标、20,029 个公式，实走第 204 节三个模拟视口。 | 最终冻结输入仍需统一核分包、导航、进度、书签、图文、移动阅读、来源许可和实际访问。Lab114 两段的用户听核已归档，原声再分发依据仍待解决。[分发清单](first-edition-review/huihui-distribution.md) |

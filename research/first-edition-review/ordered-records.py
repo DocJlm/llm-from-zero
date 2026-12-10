@@ -31,6 +31,15 @@ def verify(cli, stem=STEM):
             ("空报告出在哪一步", "exceptions-and-debugging#empty-report-log"),
             ("只想看值得留意的事件", "exceptions-and-debugging#empty-report-log"),
         ]
+    elif stem == "reader-inputs":
+        previous = "function-log"
+        pages = [course / "text-files-and-json.md", course / "notebooks-and-scripts.md"]
+        added_sources = added_targets = 1
+        expected = [
+            ("这道题有参考答案吗", "text-files-and-json#missing-answer"),
+            ("多算多少条参考答案", "text-files-and-json#missing-answer"),
+            ("下载本节的 Notebook 实验包", "notebooks-and-scripts#打开本书的配套文件"),
+        ]
     else:
         raise ValueError(stem)
     files = [HERE / (stem + suffix + ".json") for suffix in ("-build", "-test", "-index")]
@@ -51,12 +60,32 @@ def verify(cli, stem=STEM):
     assert {k: v for k, v in math.items() if k != "files"} == before["math"]
     targets = anchors.verify_index(index["asset"], math, before["targets"]["documents"] + added_targets)
     assert not targets["missing"] and not targets["multiple"]
-    assert digest(review.ARCHIVE) == before["evidence"][review.ARCHIVE.relative_to(ROOT).as_posix()]
+    archive_path = review.ARCHIVE.relative_to(ROOT).as_posix()
+    if stem == "reader-inputs":
+        from hashlib import sha256
+        old_raw = subprocess.check_output(["git", "show", before["commit"] + ":" + archive_path], cwd=ROOT)
+        assert sha256(old_raw).hexdigest() == before["evidence"][archive_path]
+        catalog = read(review.ARCHIVE)
+        added = "labs/notebook-state/notebook-state.zip"
+        assert [r for r in catalog["files"] if r["path"] != added] == json.loads(old_raw)["files"]
+        [download] = [r for r in catalog["files"] if r["path"] == added]
+        assert catalog["archives"] == before["downloads"] + 1 and not catalog["missing"]
+        assert download["from_pages"] == ["zh-cn/course/02-computer-python/notebooks-and-scripts.html"]
+        assert download["sha256"] == digest(ROOT / "docs/public" / added)
+        files.extend([ROOT / "docs/public" / added, HERE / "notebook-state-pack.json",
+                      HERE / "notebook-state-pack.py", HERE / "part02-labs.py",
+                      ROOT / "research/reading/leedl-qa-labels-20261210.json",
+                      ROOT / "research/reading/leedl-qa-labels-20261210.py"])
+    else:
+        assert digest(review.ARCHIVE) == before["evidence"][archive_path]
     source = HERE / (stem + "-source.py")
     counted = json.loads(subprocess.check_output([sys.executable, "-B", "-X", "utf8", str(source)]))
     assert counted == read(source.with_suffix(".json"))
     ui = import_module("kimi-sparse").exercise(cli, HERE / (stem + ".js"))
     assert [r["width"] for r in ui["runs"]] == [320, 390, 1280] and not ui["errors"]
+    if stem == "reader-inputs":
+        assert all(r["download"]["sha256"] == counted["pack"] and r["download"]["bytes"] == counted["bytes"]
+                   for r in ui["runs"])
     files.extend([Path(__file__), HERE / (stem + ".js"), HERE / "kimi-sparse.py", HERE / "split-ties-index.mjs",
                   HERE / "search-status-build.py", review.prod.CATALOG, review.SEARCH, review.MATH, review.ARCHIVE,
                   source, source.with_suffix(".json"), *pages])

@@ -21,3 +21,9 @@
 第 204 节新增代码块后，本轮把五份审校脚本中提取完整 `practice_tools.py` 的位置改为按函数定义匹配，并重跑。另将[原断言问题的历史复现](../reading/easy-vibe-debug-a-20261210.py)固定到修复前的课文；原实验的 14 个用例可再现。最新课程的对照结果见[当前断言核查](part02-assert-guard.json)。
 
 Lab04 的入门 ZIP 与 Lab06 的仓库文件是两个入口。[Lab04 下载说明](../../docs/zh-cn/labs/practice-audit.md)给出压缩包，[第 210 节](../../docs/zh-cn/course/02-computer-python/notebooks-and-scripts.md)使用仓库根目录。这次检查在临时目录把两者放在约定的相对位置，清除已有输出，再从项目根目录、Notebook 所在目录分别启动固定版本的内核。两次均重新得到十个保存输出，脚本计算出同一份报告。JupyterLab 菜单的实际操作记录可查[较早的界面复核](../notebook-state-review.md)。
+
+## 第 204、205、206、210 节的后续复核
+
+原表第 6 与第 8 项列出的缺口已补到正文。[第 204、206 节](function-log.md)分别实际比较带打印和不带打印的函数、两档日志配置与两种筛选结果。第 7 项新增[两种缺标签的 JSON 表示](../../docs/zh-cn/course/02-computer-python/text-files-and-json.md#missing-answer)，用上游固定问答作业的三个字段说明能否评分。[课外数据核查](../reading/leedl-qa-labels-20261210.md)
+
+第 12 项的[第 210 节](../../docs/zh-cn/course/02-computer-python/notebooks-and-scripts.md)现在提供独立下载包，解压后的同一目录同时含 Lab04、Lab06、数据、依赖清单、许可和开始说明。包内 16 个成员已逐个比对，包内 CLI 跑通十项测试。用解压后的文件从项目根目录和 Notebook 目录各起一次新内核，均重新得到十个输出及脚本的五字段报告。[包内回放](notebook-state-pack.json)
