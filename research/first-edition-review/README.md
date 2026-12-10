@@ -754,3 +754,5 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 2026-12-10。[第三编原设计十七项](part03-foundation-tasks.md)已对应到现有课文与实验。基础六实验包在隔离目录重跑 20 条命令与 108 项检查。[投影、后验与混合模型](deeper-math.md)补齐深入问题，[分类器读回与定规模缩放记录](budget-replay.md)分别从真实的文件接口复算。另有[批量梯度与 181 个角度的 PCA 交互](batch-curvature.md)。[最新本地分包](batch-curvature-rehearsal.md)核到 486 条查询、150 个下载包、20,184 处公式和 358 次实际翻页。
 
 MiMo 的下一批资料已核[两份 V2.5 配置、分片头与缓存算术](../reading/mimo-25-geometry-20261210.md)和[V2.6 五个发布件及论文表 4、表 6 选读](../reading/mimo-26-stages-20261210.md)。两批均只取公开资料并保留具体选读范围，未运行模型。
+
+2026-12-10。[MiMo 家族、报告与 Lab190](mimo-evidence.md)已从真实生产搜索走到原文和实验包。505 篇正文与 7 页导航、9,186 个目标、20,198 处公式、151 个下载包均已核回。490 条查询在全量与分组索引的结果一致。另有[第四编十六项对照与一次 AdamW 的 CPU 精度账](part04-foundation-tasks.md)，以及[等算力作业九组取点与两种外推](../reading/isoflops-20261210.md)。

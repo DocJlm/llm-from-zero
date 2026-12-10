@@ -1,5 +1,9 @@
 # 执行规格与进度
 
+> 2026-12-10，Goal 继续运行。[MiMo-V2.5 与 V2.6 家族、图 13 带读、Lab190](first-edition-review/mimo-evidence.md)已接入。普通版生产输入 `734988319`，618 项测试、505 篇正文与 7 页导航、490 条查询、9,186 个定位目标、20,198 处公式、151 个现用下载包通过对应检查。三个视口实际下载的 Lab190 包与独立解压运行的原件相同。上一轮本地 Pages 分包对应此前的输入，最终公开仍待完整首版验收。
+>
+> [等算力作业](first-edition-review/../reading/isoflops-20261210.md)的 72 行合成数据已按 9 个预算分组复算，配套候选 211 个，其中 108 个有精确记录。[第四编十六个批准问题](first-edition-review/part04-foundation-tasks.md)已与十三节课、五个已有实验和新做的 FP32/BF16 对照。下一步将 59 参数分类器的[张量字节实跑](first-edition-review/part04-precision.json)接到第 413 节与第四编可下载实验，补通第四编到归一化与残差的入口，再完成按验证选最佳检查点、按最近状态续训及独立评测的结业项目。Lab114 两段原件已由用户完整听核，公开分发依据仍待处理。[剩余范围](first-edition-review/../first-edition-remaining-20261021.md)
+
 > 2026-12-10，Goal 继续运行。[第三编十七个批准学习问题](first-edition-review/part03-foundation-tasks.md)已对到正式课程及实验。第 303、305、314 节加入 PCA、似然与后验预测、约束优化与高斯混合，三项共用[可独立解压的深入练习包](first-edition-review/deeper-math.md)。第 309 节新增批量梯度与条件数，第 311 节可在新进程重算训练后预测，第 902 节用 3,556 条同规模保存记录解释缩放拟合的边界。[分类与缩放](first-edition-review/budget-replay.md) · [曲率与交互实跑](first-edition-review/batch-curvature.md)
 >
 > 最新普通构建 `f476bcf5b` 与[本地 Pages 分包](first-edition-review/batch-curvature-rehearsal.md)输入 `4e1dd506b` 的六项构建对象一致。618 项测试、486 条全文查询、150 个现用包与 20,184 处公式已核。181 个整度逐键检查投影数值，17 编 180 节的 179 对相邻连接在新分包中正反各走一遍。[全部翻页证据](first-edition-review/batch-curvature-pagers.json)。固定作业候选仍为 211 个，103 个能精确回连记录；[缩放作业的数组和图表](first-edition-review/../reading/scaling-trace-20261210.md)未计为新教程通读。

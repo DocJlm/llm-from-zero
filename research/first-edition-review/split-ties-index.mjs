@@ -44,7 +44,7 @@ const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
 const outputStem = process.argv[2] ?? 'split-ties'
-const hasBudgetReplay = ['budget-replay','batch-curvature'].includes(outputStem)
+const hasBudgetReplay = ['budget-replay','batch-curvature','mimo-evidence'].includes(outputStem)
 const hasDeepMath = outputStem === 'deeper-math' || hasBudgetReplay
 const hasReaderInputs = outputStem === 'reader-inputs' || hasDeepMath
 const hasFunctionLesson = outputStem === 'function-log' || hasReaderInputs
@@ -180,11 +180,18 @@ if (hasBudgetReplay) {
   expected.set('究竟有几个模型规模', course + '09-modern-architectures/scaling-laws#one-size-many-points')
   expected.set('两条公式在同一规模完全吻合', course + '09-modern-architectures/scaling-laws#one-size-many-points')
 }
-if (outputStem === 'batch-curvature') {
+if (['batch-curvature','mimo-evidence'].includes(outputStem)) {
   const course = '/llm-from-zero/zh-cn/course/03-math-ml/'
   expected.set('用两条记录走一步', course + 'linear-regression-gradient-descent#batch-curvature')
   expected.set('另一个方向已经来回跳', course + 'linear-regression-gradient-descent#batch-curvature')
   expected.set('哪两张卡会恢复到中心', course + 'dot-products-linear-maps#one-projection')
+}
+if (outputStem === 'mimo-evidence') {
+  const book = '/llm-from-zero/zh-cn/'
+  expected.set('用投影行数认出 KV 头', book + 'models/mimo-v2-5-6#read-qkv-shape')
+  expected.set('图 13 的三部分怎样连起来', book + 'papers/mimo-v2-6#fixed-prefix')
+  expected.set('表 6 的最后一列要逐行读', book + 'papers/mimo-v2-6#one-checkpoint-per-domain')
+  expected.set('把学生送回固定历史重答一轮', book + 'labs/mimo-evidence-ledger#reroll-one-turn')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

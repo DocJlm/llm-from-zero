@@ -1,4 +1,5 @@
 """Compare the two finished builds and the baseline without relying solely on package counts."""
+from collections import Counter
 import importlib
 import json
 import subprocess
@@ -32,11 +33,14 @@ def verify_site(dist):
     checks=prod.check()
     checks.pop("build")
     assert not any(checks[k] for k in ("mismatches","sources_empty","unresolved_body_targets"))
-    assert checks["page_count"]==509 and checks["kinds"]["lab"]==102
+    catalog = read(prod.CATALOG)
+    kinds = Counter(row["kind"] for row in catalog)
+    assert checks["page_count"] == len(catalog) and checks["kinds"] == kinds
     page_text=(dist/"zh-cn/course/02-computer-python/command-line-and-config.html").read_text("utf8")
     assert "show_args.py" in page_text and "sys.argv" in page_text
     search=read(SEARCH)
-    assert search["indexedArticles"]==502 and search["indexedNavigation"]==7 and not search["missing"]
+    assert search["indexedArticles"] == len(catalog) - kinds["navigation"]
+    assert search["indexedNavigation"] == kinds["navigation"] and not search["missing"]
     idx,=(dist/"assets/chunks").glob("*localSearchIndexroot*.js")
     # Check the site's auxiliary routes as well as the titles in the book catalog.
     ns="{http://www.sitemaps.org/schemas/sitemap/0.9}"

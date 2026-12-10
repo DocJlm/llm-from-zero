@@ -25,7 +25,7 @@ def verify_index(asset, math, expected_documents=9130):
         paths[review.deploy.BASE + slug] = slug
     ids = {}
     hashes = {"zh-cn/"+r["slug"]:r["html_sha256"] for r in math["files"]}
-    assert len(hashes) == 509
+    assert set(hashes) == {"zh-cn/" + r["slug"] for r in read(review.prod.CATALOG)}
     for route, slug in paths.items():
         path = dist / (slug + ".html")
         if slug in hashes:
