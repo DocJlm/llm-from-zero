@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 继续运行。第 1006 节新增[点赞与迎合的对照题](research/first-edition-review/feedback-agreement.md)。用同一份 12 题成绩单、两种学生猜测区分事实判断和赞同倾向，结合[OpenAI 两篇复盘](research/first-edition-review/../reading/openai-gpt4o-feedback-20261210.md)讲清奖励、评测、系统提示调整和回滚。[普通站点核验](research/first-edition-review/feedback-agreement-render.json)输入 `6430d15c6`，618 项测试通过，459 条搜索查询、509 个目录页、148 个下载包。三种模拟视口已实测键盘展开解答、资料入口和刷新锚点。预览已关闭。现有分包预演对应此前的 `0e106cb4c`，更新后的发布候选仍需分包与线上验收。
+>
+> [MCP 和长时间任务](research/first-edition-review/../reading/easy-vibe-stage3-controls-20261210.md)、[规格开发英文异版](research/first-edition-review/../reading/easy-vibe-spec-variants-20261210.md)以及[四项作业](research/first-edition-review/../reading/easy-vibe-stage2-assignments-20261210.md)共处理 57 条路径，实际通读规格开发英文 613 行及法语智能体作业 180 行，其他 55 条按所读段落映射。[固定清单](research/first-edition-review/../reading-audit-20261108/text-queue.json)余 450 条。后续对照第三阶段 Claude Agent SDK 的八份译本，以及 GitHub 迭代开发简中 781 行与英文 550 行的交付练习。沿用固定原文台账，遇到实质改编另行阅读。
+>
+> [台大与 Datawhale 第五次机器翻译作业](research/first-edition-review/../reading/leedl-hw5-tokenizer-20261210.md)分别有 111、96 个 Notebook 单元，两份讲义逐字节相同。四次小语料 CPU 拟合复现了把验证文本交给分词器对未知字符的影响。继续模型家族、关键论文与工程带读、跨编审校和完整发布验收。原仓库私有，[Huihui 原声分发依据](research/first-edition-review/huihui-distribution.md)仍待落实。
+
 > 2026-12-10，Goal 继续运行，原仓库维持私有。第 1511 节新版已完成[本地分包预演](research/first-edition-review/bind-result-rehearsal.md)。普通版 `56e52e793` 与预演起点 `0e106cb4c` 的六项 Git 输入一致，沿用 618 项测试结果。[成品核对](research/first-edition-review/bind-result-summary.json)覆盖 509 个目录页、20,030 处数学片段、148 个现用 ZIP 和 457 条查询。站点 716,933,814 字节，另留 29 个附件。三个模拟视口从搜索打开新练习，实际下载后逐项比对 [943 个包内文件](research/first-edition-review/bind-result-workbook.json)。预览已关闭，未上传、部署、公开或做真机验收。
 >
 > [工程实践附录](research/first-edition-review/../reading/easy-vibe-engineering-20261210.md)的 18 份译本和[检索增强教程](research/first-edition-review/../reading/easy-vibe-stage3-rag-20261210.md)的 9 份译本已按选段归档，没有增加全文通读数。[507 条待核路径与原文笔记](research/first-edition-review/../reading-audit-20261108/stage-canonical-rows.json)分属 58 篇原文。下一批可从第三阶段 `core-skills/mcp` 与 `core-skills/long-running-tasks` 开始，另继续相关 Notebook、练习、家族资料、全书审校与首版验收。

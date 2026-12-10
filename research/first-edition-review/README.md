@@ -718,3 +718,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 2026-12-10。[分包预演](bind-result-rehearsal.md)已包含新版实验包。[逐项证据](bind-result-summary.json)核对普通版和分包版的数学片段、搜索及下载。三个视口由实际搜索结果进入第 1511 节，各自下载并核对 943 个包内文件。未公开或部署。[Lab114 原声分发清单](huihui-distribution.md)列明两段已听核语音出现在 Lab184 页面、ZIP 和既有 Git 历史。公开许可尚待核实。
 
 [阅读断点](../reading-audit-20261108/stage-canonical-rows.json)把剩余 507 条路径定位到 58 篇已读简中原文。此次只给[工程实践](../reading/easy-vibe-engineering-20261210.md)和[检索增强](../reading/easy-vibe-stage3-rag-20261210.md)实际对照的 27 份译本增加重复映射。
+
+## 第 1006 节的用户反馈与事实判断
+
+[点赞与迎合的成对判断题](feedback-agreement.md)将 2025 年 4 月 GPT-4o 的发布复盘带入偏好模型课。普通站点已检查[全站成品、题面算术与三种视口](feedback-agreement-render.json)。两篇一手文章的实际阅读范围见[来源台账](../reading/openai-gpt4o-feedback-20261210.md)。数据准备的配套检查另见[机器翻译作业的课程原件与四次分词拟合](../reading/leedl-hw5-tokenizer-20261210.md)。固定文本清单余 450 条待核。
