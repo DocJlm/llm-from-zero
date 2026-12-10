@@ -16,7 +16,7 @@ export default defineConfig({
   base: '/llm-from-zero/',
   cleanUrls: true,
   buildConcurrency: 8,
-  vite: { plugins: [bookBuildMemory] },
+  vite: { plugins: [bookBuildMemory], build: { license: { fileName: 'notices/dependencies.txt' } } },
   vue: { template: { compilerOptions: { nodeTransforms: [cacheMathSpans] } } },
   lastUpdated: true,
   ignoreDeadLinks: false,
@@ -65,6 +65,6 @@ export default defineConfig({
     returnToTopLabel: '回到顶部', sidebarMenuLabel: '目录', darkModeSwitchLabel: '外观',
     skipToContentLabel: '跳到正文', darkModeSwitchTitle: '切换为深色', lightModeSwitchTitle: '切换为浅色',
     lastUpdated: { text: '更新于', formatOptions: { dateStyle: 'medium' } },
-    footer: { message: '基于 <a href="https://github.com/datawhalechina/easy-vibe">Datawhale easy-vibe</a> 改造 · CC BY-NC-SA 4.0', copyright: '零基础入门大模型' }
+    footer: { message: '基于 <a href="https://github.com/datawhalechina/easy-vibe">Datawhale easy-vibe</a> 改造 · <a href="/llm-from-zero/zh-cn/resources/#site-credits">CC BY-NC-SA 4.0 与第三方许可</a>', copyright: '零基础入门大模型' }
   }
 })
