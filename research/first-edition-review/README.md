@@ -750,3 +750,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 2026-12-10。[第 204 节首次出现顺序](ordered-records.md)对应普通构建 `0009533af`。618 项测试、469 条检索、148 个现用下载包和九组字号与屏宽组合已核验。三个视口均从首页搜索进入，再从练习跳到第 207 节、返回原题。[成品记录](ordered-records-render.json)
 
 2026-12-10。[函数与日志](function-log.md)补齐第二编两项原教学设计，普通版核 473 条查询。[缺少金标的问答题与独立 Notebook 包](reader-inputs.md)使用真实上游数据计数和包内两次内核重跑。普通版与[本地 Pages 分包](reader-inputs-rehearsal.md)均对应 `96dc26e41`，核 476 条搜索、149 个下载包和[180 节课的连续翻页](course-pagers.json)。每个方向 179 条相邻连接均实际操作。第三编另一项[Lab07 后验预测补充材料](../../labs/07-probability/posterior-prediction.md)已用[93 组精确积分](beta-counts.json)复核，读者课文和实验分包的接入继续。
+
+2026-12-10。[第三编原设计十七项](part03-foundation-tasks.md)已对应到现有课文与实验。基础六实验包在隔离目录重跑 20 条命令与 108 项检查。[投影、后验与混合模型](deeper-math.md)补齐深入问题，[分类器读回与定规模缩放记录](budget-replay.md)分别从真实的文件接口复算。另有[批量梯度与 181 个角度的 PCA 交互](batch-curvature.md)。[最新本地分包](batch-curvature-rehearsal.md)核到 486 条查询、150 个下载包、20,184 处公式和 358 次实际翻页。
+
+MiMo 的下一批资料已核[两份 V2.5 配置、分片头与缓存算术](../reading/mimo-25-geometry-20261210.md)和[V2.6 五个发布件及论文表 4、表 6 选读](../reading/mimo-26-stages-20261210.md)。两批均只取公开资料并保留具体选读范围，未运行模型。

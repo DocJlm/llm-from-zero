@@ -40,10 +40,11 @@ class Page(HTMLParser):
             self.main = False
 
 
-def verify(cli, folder):
+def verify(cli, folder, stage_name="reader-inputs"):
+    assert stage_name in ("reader-inputs","batch-curvature")
     stage = import_module("joint-evidence-stage")
-    stage.STEM = "reader-inputs"
-    stage.RECEIPT = HERE / "reader-inputs-stage.json"
+    stage.STEM = stage_name
+    stage.RECEIPT = HERE / (stage_name + "-stage.json")
     receipt = stage.verify(folder)
     frozen = subprocess.check_output(["git", "show", receipt["commit"] + ":" + CATALOG], cwd=ROOT)
     courses = sorted((r for r in json.loads(frozen) if r["kind"] == "course"), key=lambda r:r["order"])
@@ -70,7 +71,7 @@ def verify(cli, folder):
     template = script.read_text("utf8")
     assert template.count("__ROUTE_BATCH__") == 1
     runs = []
-    cache = ROOT / ".references/reader-inputs/pager-batches" / receipt["manifest_sha256"]
+    cache = ROOT / ".references" / stage_name / "pager-batches" / receipt["manifest_sha256"]
     cache.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory() as tmp:
         probe = Path(tmp) / script.name
@@ -102,6 +103,8 @@ def verify(cli, folder):
 
 if __name__ == "__main__":
     assert __debug__
-    result = verify(sys.argv[1], Path(sys.argv[2]).resolve(strict=True))
-    write(HERE/(STEM+".json"), result)
+    name=sys.argv[3] if len(sys.argv)>3 else "reader-inputs"
+    result = verify(sys.argv[1], Path(sys.argv[2]).resolve(strict=True), name)
+    destination=STEM if name=="reader-inputs" else name+"-pagers"
+    write(HERE/(destination+".json"), result)
     print(result["forward"], result["backward"], len(result["part_boundaries"]))

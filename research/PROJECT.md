@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+> 2026-12-10，Goal 继续运行。[第三编十七个批准学习问题](first-edition-review/part03-foundation-tasks.md)已对到正式课程及实验。第 303、305、314 节加入 PCA、似然与后验预测、约束优化与高斯混合，三项共用[可独立解压的深入练习包](first-edition-review/deeper-math.md)。第 309 节新增批量梯度与条件数，第 311 节可在新进程重算训练后预测，第 902 节用 3,556 条同规模保存记录解释缩放拟合的边界。[分类与缩放](first-edition-review/budget-replay.md) · [曲率与交互实跑](first-edition-review/batch-curvature.md)
+>
+> 最新普通构建 `f476bcf5b` 与[本地 Pages 分包](first-edition-review/batch-curvature-rehearsal.md)输入 `4e1dd506b` 的六项构建对象一致。618 项测试、486 条全文查询、150 个现用包与 20,184 处公式已核。181 个整度逐键检查投影数值，17 编 180 节的 179 对相邻连接在新分包中正反各走一遍。[全部翻页证据](first-edition-review/batch-curvature-pagers.json)。固定作业候选仍为 211 个，103 个能精确回连记录；[缩放作业的数组和图表](first-edition-review/../reading/scaling-trace-20261210.md)未计为新教程通读。
+>
+> 下批可直接从 [MiMo‑V2.5 的两个固定分片头](first-edition-review/../reading/mimo-25-geometry-20261210.md)和 [MiMo‑V2.6 的五份发布件](first-edition-review/../reading/mimo-26-stages-20261210.md)接入家族专题和原文带读。V2.5 模型卡对照表与配置的 KV 头标注相反；源码和两层已发布权重头均支持全局 4、滑窗 8。V2.6 的视觉 token 份额、域内损失位置占比与全体损失位置的视觉份额成立于不同分母。两批都没有运行模型。按[首版剩余范围](first-edition-review/../first-edition-remaining-20261021.md)继续后续各编、配套作业与正式验收。原仓库保持私有，Lab114 原件听核已归档，公开分发依据仍待解决。
+
 > 2026-12-10，Goal 继续运行。第二编在[第 204、206 节](first-edition-review/function-log.md)补入文档字符串、纯函数与日志；[第 205、210 节](first-edition-review/reader-inputs.md)补入两种缺失答案的写法和直接下载 Notebook 的入口。Lab04、Lab06 在包内同一目录结构运行。三个模拟视口实际下载的文件均为 19,933 字节，SHA-256 与解压后实跑的原件相同。
 >
 > [普通版与本地 Pages 分包](first-edition-review/reader-inputs-rehearsal.md)均来自 `96dc26e41`。618 项测试通过，476 条搜索的前 16 个结果一致，现用下载包 149 个。全书 17 编、180 节的相邻页面在本地分包实走，手机宽度向前 179 次，桌面宽度返回 179 次，含全部 16 处编间过渡。[全部操作](first-edition-review/course-pagers.json)
