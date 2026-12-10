@@ -17785,6 +17785,140 @@
     "link": "/zh-cn/papers/minimax-music3"
   },
   {
+    "id": "model-mimo-25-26",
+    "title": "MiMo-V2.5 与 V2.6，怎样认出一层权重和一次训练",
+    "description": "从两层投影的形状倒推 KV 头数，估算长文缓存，再沿五个后训练发布件找到各自的底座与训练信号。",
+    "kind": "model",
+    "part": "混合注意力与多教师后训练",
+    "order": 362,
+    "family": "MiMo",
+    "versions": [
+      "MiMo-V2.5",
+      "MiMo-V2.5-Pro",
+      "MiMo-V2.6-Flash-RL",
+      "MiMo-V2.6-Flash-MOPD",
+      "MiMo-V2.6-Pro-RL",
+      "MiMo-V2.6-Pro-MOPD",
+      "MiMo-V2.6-Distill-Qwen-9B"
+    ],
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "model-mimo-v2-flash",
+        "title": "MiMo-V2-Flash 的局部层与全局层",
+        "link": "/zh-cn/models/mimo-v2-flash"
+      }
+    ],
+    "related": [
+      "paper-mimo-v26",
+      "lab-mimo-25-26",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "Xiaomi MiMo-V2.5 模型卡及同修订文件",
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5/blob/e810e497e21470fcaa726f403ecbf2c369cddb13/README.md",
+        "version": "e810e497；家族对照表、配置、层类型分支和已发布分片头"
+      },
+      {
+        "title": "Xiaomi MiMo-V2.5-Pro 固定配置",
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro/blob/c3b82a1356f9b15a1b903d7840f5277ce5944e70/config.json",
+        "version": "c3b82a13；层表、投影宽度及窗口"
+      },
+      {
+        "title": "MiMo-V2.6 技术报告",
+        "url": "https://arxiv.org/abs/2610.11959v1",
+        "version": "v1，第 5.6、7.1 与 7.2 节"
+      }
+    ],
+    "slug": "models/mimo-v2-5-6",
+    "link": "/zh-cn/models/mimo-v2-5-6"
+  },
+  {
+    "id": "paper-mimo-v26",
+    "title": "带读 MiMo-V2.6，谁写历史，谁来回答",
+    "description": "沿图 13 追踪多教师蒸馏中的固定历史和学生续写，再用表 4 与表 6 核查 9B 学生的训练数据与评测身份。",
+    "kind": "paper",
+    "part": "后训练、蒸馏与评测",
+    "order": 363,
+    "originalTitle": "MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement",
+    "originalUrl": "https://arxiv.org/abs/2610.11959v1",
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "model-mimo-25-26",
+        "title": "MiMo 家族的架构与检查点身份",
+        "link": "/zh-cn/models/mimo-v2-5-6"
+      }
+    ],
+    "related": [
+      "lab-mimo-25-26",
+      "paper-mimo-v2-flash"
+    ],
+    "sources": [
+      {
+        "title": "MiMo-V2.6 技术报告 PDF",
+        "url": "https://arxiv.org/pdf/2610.11959v1",
+        "version": "arXiv v1，选读第 5.6、7.1、7.2 节，图 13、表 4、表 6"
+      },
+      {
+        "title": "Pro-MOPD 发布说明",
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD/blob/e94b6b4e3b4fb80f7093c87a4c4e26b093dfc66a/README.md",
+        "version": "e94b6b4e；多教师与前缀条件训练"
+      },
+      {
+        "title": "9B 学生发布说明",
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B/blob/4ebd5043501b335f24e4968767f3995ab43e60a4/README.md",
+        "version": "4ebd5043；底座和监督微调阶段"
+      }
+    ],
+    "slug": "papers/mimo-v2-6",
+    "link": "/zh-cn/papers/mimo-v2-6"
+  },
+  {
+    "id": "lab-mimo-25-26",
+    "title": "Lab190　给 MiMo 的缓存、对话历史和表格逐项对账",
+    "description": "在 CPU 上从融合投影倒推 KV 头，换三个切点重采样闭馆通知，并重算报告的三种视觉占比。",
+    "kind": "lab",
+    "part": "模型资源与后训练证据",
+    "order": 364,
+    "hardware": "CPU，Python 3.10 及以上，标准库",
+    "code": "labs/190-mimo-evidence/run.py",
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "model-mimo-25-26",
+        "title": "MiMo 的投影与训练检查点",
+        "link": "/zh-cn/models/mimo-v2-5-6"
+      }
+    ],
+    "related": [
+      "paper-mimo-v26",
+      "lab-mimo-v2-flash",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "MiMo-V2.5 固定配置",
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5/blob/e810e497e21470fcaa726f403ecbf2c369cddb13/config.json",
+        "version": "e810e497；尺寸另与发布分片头核对"
+      },
+      {
+        "title": "MiMo-V2.5-Pro 固定配置",
+        "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro/blob/c3b82a1356f9b15a1b903d7840f5277ce5944e70/config.json",
+        "version": "c3b82a13；同口径资源对照"
+      },
+      {
+        "title": "MiMo-V2.6 技术报告",
+        "url": "https://arxiv.org/abs/2610.11959v1",
+        "version": "v1，图 13、表 4 及表 6"
+      }
+    ],
+    "slug": "labs/mimo-evidence-ledger",
+    "link": "/zh-cn/labs/mimo-evidence-ledger",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/190-mimo-evidence/run.py"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",
