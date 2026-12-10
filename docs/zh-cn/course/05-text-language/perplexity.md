@@ -25,6 +25,12 @@ goals:
   - 区分模型原始概率、解码分布和真实任务表现
 code: labs/23-language-generation/language_generation.py
 sources:
+  - title: Stanford CS336 Assignment 1, Basics
+    url: https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/cs336_assignment1_basics.pdf
+    version: Spring 2026，26.0.3，第 11 页 2.6.2 节与同一版本的 GPT-2 测试词表
+  - title: nanochat 的逐 token 字节计数修订
+    url: https://github.com/karpathy/nanochat/commit/2ce972a3696b92b0ed1c74ed2af7b6c465b50b0d
+    version: 以 CS336 Spring 2026 作业一第 11 页和 GPT-2 测试词表对照修订前后的循环
   - title: Perplexity of fixed-length models
     url: https://github.com/huggingface/transformers/blob/753d61104116eefc8ffc977327b441ee0c8d599f/docs/source/en/perplexity.md
     version: Transformers v4.57.6固定正文与代码；本章独立核对错位后的有效标签数
@@ -180,6 +186,26 @@ Lab23 只在**全文覆盖、正文目标计分且不含EOS**的例子中报告 
 常见评测先用固定分词器得到一条规范 token 路径，再计算该路径的概率。若模型还允许其他 token 序列解码为相同文本，严格的文本概率需要对这些路径求和。通常的 token PPL 没做这一步。因此，跨分词的 BPB 是在说明编码、文本覆盖和边界条件后可用的比较量，不应把换单位解释成消除了全部表示差异。
 
 </details>
+
+### 一个“书”字为什么会被计成六个字节？ {#pieces-before-text}
+
+“书”的 UTF-8 编码是三个字节。在 CS336 作业一附带的 GPT-2 测试词表中，它占两个 token。编号 20046 装着前两个字节 `e4 b9`，编号 99 装着最后一个字节 `a6`。一个 token 可以在汉字中间结束。现在有两种数法，先猜哪一种能回到原来的三个字节，再运行这段 Python。
+
+```python
+pieces = [bytes.fromhex("e4 b9"), bytes.fromhex("a6")]
+joined = b"".join(pieces)
+print(joined.decode("utf-8"), len(joined))  # 书 3
+
+for piece in pieces:
+    shown = piece.decode("utf-8", errors="replace")
+    print(piece.hex(), shown, len(shown.encode("utf-8")))
+# e4b9 � 3
+# a6 � 3
+```
+
+两个片段单独解码时，一个缺结尾，另一个缺开头。Python 各显示一个替换字符 `�`，而这个字符自己的 UTF-8 编码占三个字节。把这两次显示的长度相加就得到了六。作业一第 2.6.2 节要求先拼字节，再把完整串解码。nanochat 的一次修订则在生成评测用的长度表时直接取普通 token 的原始字节，并把特殊 token 的计分长度设为零。[CS336 作业一，第 11 页](https://github.com/stanford-cs336/assignment1-basics/blob/a158843b20107949f1a8d7df1b05cd33b9166712/cs336_assignment1_basics.pdf#page=11) · [nanochat 字节表修订](https://github.com/karpathy/nanochat/commit/2ce972a3696b92b0ed1c74ed2af7b6c465b50b0d)
+
+**自己核一次分数。** 给一个有 50,257 项的词表，每项相同的预测概率。给“书A”计分两次，每次有三个普通目标，分别是“书”的两个片段和字母 A。六次预测的总代价为 $6\log_2(50257)$ 比特。旧数法每次计 $3+3+1=7$ 字节，两次共 14；按原始片段每次计 $2+1+1=4$ 字节，两次共 8。同一份预测的 BPB 因此从 6.693016 变成 11.712778。若遇到只报告一个 BPB 的训练日志，还需要知道评测实际覆盖了哪些目标。[到第 702 节核对评测预算](../07-first-training/reading-training-results#whole-eval-steps)
 
 ## 首 token、EOS和窗口开头，都可能改变分母
 

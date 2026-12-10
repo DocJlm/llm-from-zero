@@ -22,6 +22,9 @@ goals:
   - 区分固定生成样例、训练句子复述与未测量的任务能力
 code: labs/30-first-lm-training/verify_saved_run.py
 sources:
+  - title: nanochat 基座评测的全局步预算和逐字节计分
+    url: https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/scripts/base_eval.py#L200-L216
+    version: 固定入口的整步取整及同一提交的 evaluate_bpb 函数
   - title: PyTorch CrossEntropyLoss
     url: https://docs.pytorch.org/docs/2.8/generated/torch.nn.CrossEntropyLoss.html
     version: 2.8；沿用第504章已核类别索引、ignore_index与有效平均分母
@@ -82,6 +85,14 @@ print(correct, wrong)  # 2.5 3.0
 ```
 
 计算方法在[第 506 章](/zh-cn/course/05-text-language/perplexity)已经展开；这次要把它用到真正的文件上。不要平均各批 PPL，也不要只保存一个已经平均的数而丢掉分母。
+
+### 请求评测 23 个位置，实际用了几个？ {#whole-eval-steps}
+
+假设一次评测让每个进程读两条序列，每条三个位置，两个进程同时工作。一次完整评测步就会读 $2\times3\times2=12$ 个位置。nanochat 的固定评测入口按完整步向下取整。请求 23 个位置时只走一步，用 12 个；把请求改成 24，就走两步，用 24 个。请求 11 个连一步都凑不齐。这个“步”是遍历评测数据的一步，期间没有参数更新。[nanochat 评测入口](https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/scripts/base_eval.py#L200-L216)
+
+即使已经知道走了几步，也还不知道 BPB 的分母。换一份便于手查的两批输入：第一批有“书A”的三个普通目标和一个结束标记；第二批有结束标记、一个值为 −1 的忽略位置，再加同样的三个普通目标。共送进九个位置。固定计分函数只给这六个普通目标累计预测损失和原始字节数，两批一共八字节。若只剩结束标记和忽略位置，分母为零，该函数返回正无穷。此时应回查是否有可评分的正文；不能把这个结果当作模型突然变差。[计分函数](https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/nanochat/loss_eval.py) · [手算“书”的两片字节和六次预测](../05-text-language/perplexity#pieces-before-text)
+
+读评测报告时，试着用同一行写出请求的位置数、实际遍历的位置数、有效目标数和计分字节数。前三项回答“喂了多少、评了哪些”，最后一项决定每字节的平均代价。上面的十二位置整步例子和九位置计分例子各有自己的输入。
 
 ## 不会训练的基线，可能比随机网络好
 
