@@ -137,6 +137,24 @@ S01是作者给定动作、由控制器实际执行工具的一条轨迹：
 
 报告层另附作者对已知示例的判读，确认T01支持8次。若模型或作者把T03的计划写成事实，前两项仍可能通过，而语义判读失败。后面会沿S48查看这条边界。
 
+### 1.5 查到哪条就读哪条，怎样看出程序做到了 {#bind-result}
+
+假设你接手一个学习助手。它每次都先查、再读，屏幕上两步都显示成功。你想知道，**第二步读的编号究竟从哪里来？**
+
+先猜一个最容易漏掉的错误。程序员调试时方便起见，把第二步写成了“读 T01 的 v1 版”。第一次恰好查到 T01，结果完全正确。再给它一道关于丙组的题，就能看出差别。
+
+| Lab93 的查找结果 | 固定工作流实际给出的下一步 |
+|---|---|
+| W01 查“甲组”，找到 T01，版本 v1 | 读 T01，版本 v1 |
+| W02 查“丙组”，找到 T04，版本 v1 | 读 T04，版本 v1 |
+| W03 查“番茄”，没有匹配项 | 提交资料不足的说明 |
+
+第二行能排除“一直读 T01”。第三行检查没有候选时，程序会不会接着读一条旧记录。现在用手遮住编号，看看前两行的版本。**两次都是 v1。** 假如程序只复制了编号，却把版本固定成 v1，这张表能发现吗？
+
+不能。你需要一次只改变版本的对照。下面[用保存的请求做这个实验](#bind-replay)。
+
+再想一种写法。把“第一条候选”这几个字放进读取参数，工具就能知道该读 T01 还是 T04 吗？本实验的读取工具只收具体的记录编号 `doc_id` 和版本 `revision`。一段描述要变成实际参数，中间必须有人把已经收到的两个值取出来。这个过程在 Lab93 的 `FixedWorkflow` 里能找到。即使两个值都传对了，工具还要另查资料和权限。
+
 ## 2．把状态、提议和观察分别保存
 
 ### 2.1 程序需要记住什么
@@ -710,6 +728,66 @@ S67 1 1 1 0 execution_unknown not_checked
 S12的两次attempt只进入一次工具体；S48的机械终态不能反映计划被误当事实；S67确实执行了工具体，却没有接受观察。三行放在一起，正好说明为什么不能只保留一个“调用成功/失败”布尔值。
 
 还可以打开每个run的`requests/`查看真正登记的完整两消息，打开`raw/`查看原始响应，打开`tool-returns/`查看实际交付到控制器的返回。丢失或被拒绝结果的维护诊断在run记录里单列，不作为请求中的evidence。
+
+#### 只改候选版本，下一步会跟着变吗 {#bind-replay}
+
+在第 7.1 节的环境中，把下面的代码存成 `follow_record.py`，放到解压后包含 `labs` 的那一层，用同一环境的 Python 运行 `python follow_record.py`。只需安装 Lab93 的依赖，已有的参照记录就够用。
+
+先打开 `results/reference-v1/runs/W02/`，这个路径从 Lab93 目录算起。第二次决策有两个文件值得并排看。
+
+- `requests/d02.json` 保存当时交给策略的消息。第二条消息里已经有查找工具返回的 T04 和 v1。
+- `raw/d02.txt` 保存策略给出的提议。找到 `arguments`，可以看到读取时准备使用的两个值。
+
+要是直接把第二个文件改成 v2，只能证明我们会改答案。下面改的是第一个文件读进内存后的副本，再请实验包里的原策略重新选一次。
+
+`sys.path.insert` 让 Python 先到 Lab93 目录找 `controller.py`。这里新建的请求只装入消息和一个练习用编号 `exercise`。调用 `policy(request)` 得到提议后，再从 `raw` 中读出参数。
+
+```python
+import json
+import sys
+from pathlib import Path
+
+lab = Path("labs/93-agent-control")
+sys.path.insert(0, str(lab.resolve()))
+from controller import FixedWorkflow
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+policy = FixedWorkflow(load(lab / "workflow-policy.json"))
+runs = lab / "results/reference-v1/runs"
+path = runs / "W02/requests/d02.json"
+
+
+def next_args(messages):
+    request = {"messages": messages, "request_id": "exercise"}
+    reply = policy(request)
+    return json.loads(reply["raw"])["arguments"]
+
+
+messages = load(path)
+print("原样", next_args(messages))
+
+view = json.loads(messages[1]["content"])
+found = view["observations"][-1]["return"]["result"]
+found["revision"] = "v2"
+messages[1]["content"] = json.dumps(view)
+print("改版", next_args(messages))
+
+print("重读", next_args(load(path)))
+```
+
+```text
+原样 {'doc_id': 'T04', 'revision': 'v1'}
+改版 {'doc_id': 'T04', 'revision': 'v2'}
+重读 {'doc_id': 'T04', 'revision': 'v1'}
+```
+
+为什么要读两次 JSON？最外层是消息列表。`messages[1]` 取出第二条消息，其中的 `content` 仍是一段文字。再解开这段文字，才能找到已接受的观察。`[-1]` 取最后一条。改完版本后还要把内容写回消息里的字符串，否则策略拿到的仍是旧值。最后一行重新从硬盘读，确认原件仍是 v1。
+
+这次调用只走到**提议读取**。我们没有新增 T04 的 v2 版，也没有让控制器接受一份改过的工具返回。若真的拿这对参数去查当前资料，版本不符，读取工具会返回 `unavailable`。你可以再试一次，只把修改版本那一行换成 `found["doc_id"] = "T01"`，先在纸上写出第二行应该出现的两个值，再运行核对。
 
 ### 7.4 这批实际检查覆盖了什么
 
