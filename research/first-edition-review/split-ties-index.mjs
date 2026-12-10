@@ -44,7 +44,8 @@ const current = loader.loadJSON(json,options)
 const anchor='/llm-from-zero/zh-cn/labs/document-splits#tie-rule'
 const checks=read('./search-parts-index.json').checks.map(r=>r.query)
 const outputStem = process.argv[2] ?? 'split-ties'
-const hasTopicProject = outputStem === 'topic-project'
+const hasShiftedWindows = outputStem === 'shifted-windows'
+const hasTopicProject = outputStem === 'topic-project' || hasShiftedWindows
 const hasMiMo = outputStem === 'mimo-evidence' || hasTopicProject
 const hasCurvature = outputStem === 'batch-curvature' || hasMiMo
 const hasBudgetReplay = outputStem === 'budget-replay' || hasCurvature
@@ -202,6 +203,12 @@ if (hasTopicProject) {
   expected.set('从哪一步续训',course+'checkpoints-and-resume#choose-and-resume')
   expected.set('哪一笔字节真的减半',course+'cpu-to-gpu#count-training-bytes')
   expected.set('换掉同批的邻居',course+'validation-modes-and-regularization#change-neighbor')
+}
+if (hasShiftedWindows) {
+  const course = '/llm-from-zero/zh-cn/course/05-text-language/'
+  expected.set('还原不出原来的重音',course+'tokenizers-and-bpe#roundtrip-bytes')
+  expected.set('同样计 13 道题',course+'next-token-objective#shifted-windows')
+  expected.set('每一道看到的前文',course+'next-token-objective#shifted-windows')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

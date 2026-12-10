@@ -7,13 +7,14 @@ import sys
 from part17_reader_zip import ROOT,HERE,digest,write
 
 LAB=ROOT/"labs/21-language-objectives"
-sys.path.insert(0,str(LAB))
-from language_objectives import packed_batch, padded_batch
-from shifted_blocks import split_batch
-
-
-def check():
-    docs=json.loads((LAB/"corpus.json").read_bytes())
+def check(lab=LAB):
+    lab=Path(lab).resolve(strict=True)
+    sys.path.insert(0,str(lab))
+    import shifted_blocks
+    from language_objectives import packed_batch, padded_batch
+    assert Path(shifted_blocks.__file__).resolve().parent == lab
+    split_batch=shifted_blocks.split_batch
+    docs=json.loads((lab/"corpus.json").read_bytes())
     packed=packed_batch(docs)
     seq=packed["documents"]
     flat=[v for doc in seq for v in doc]
@@ -45,11 +46,11 @@ def check():
                 cases+=1
     examples=[]
     for flags in ([],["--keep-tail"],["--lookback","2","--keep-tail"],["--width","5"]):
-        raw=subprocess.check_output([sys.executable,"-B","-X","utf8","shifted_blocks.py",*flags],cwd=LAB)
+        raw=subprocess.check_output([sys.executable,"-B","-X","utf8","shifted_blocks.py",*flags],cwd=lab)
         r=json.loads(raw)
         examples.append(dict(flags=flags,result=r))
     print(cases,[(x["result"]["counted_targets"],x["result"]["incomplete_context_targets"]) for x in examples])
-    return dict(script=digest(LAB/"shifted_blocks.py"),corpus=digest(LAB/"corpus.json"),documents=seq,
+    return dict(script=digest(lab/"shifted_blocks.py"),corpus=digest(lab/"corpus.json"),documents=seq,
                 grid_cases=cases,examples=examples)
 
 
