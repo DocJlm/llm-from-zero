@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const m4Cache = outputStem === 'm4-cache'
+const teacherGuard = outputStem === 'teacher-guard'
+const m4Cache = outputStem === 'm4-cache' || teacherGuard
 const pythiaRelease = outputStem === 'pythia-release' || m4Cache
 const notices = outputStem === 'site-notices' || pythiaRelease
 const smolViews = outputStem === 'smol-views' || notices
@@ -316,6 +317,11 @@ if (m4Cache) {
   expected.set('延迟门槛一改',book+'papers/mflashkv#latency-gate')
   expected.set('哪一块需要真的读回来',book+'labs/lookahead-kv#cache-walk')
   expected.set('读了多少和等了多久',book+'labs/lookahead-kv#two-clocks')
+}
+if (teacherGuard) {
+  const course='/llm-from-zero/zh-cn/course/10-finetuning/'
+  expected.set('师生答得一样',course+'learning-from-a-teacher#same-answer-gradient')
+  expected.set('两条旧回答的梯度抵消',course+'checking-retained-abilities#square-before-averaging')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

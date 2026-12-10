@@ -41,7 +41,7 @@ class Page(HTMLParser):
 
 
 def verify(cli, folder, stage_name="reader-inputs"):
-    assert stage_name in ("reader-inputs","batch-curvature","shelf-chart","tulu-reader","smol-views","site-notices","pythia-release","m4-cache")
+    assert stage_name in ("reader-inputs","batch-curvature","shelf-chart","tulu-reader","smol-views","site-notices","pythia-release","m4-cache","teacher-guard")
     stage = import_module("joint-evidence-stage")
     stage.STEM = stage_name
     stage.RECEIPT = HERE / (stage_name + "-stage.json")

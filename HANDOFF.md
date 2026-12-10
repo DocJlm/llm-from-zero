@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-11 第十编两项梯度自检、三份外部作业与 Windows 双进程实跑
+
+[第 1008、1010 节的新例子](research/first-edition-review/teacher-guard.md)可在普通站和本地 Pages 分包通过搜索找到。网页代码已提取运行，读者从书架返回旧题段落也已检查。536 个目录页、549 条查询、159 个 ZIP 与 618 项测试有当前回执。分包未上传。
+
+LeeDL 讲义的[三份外部 Notebook](research/first-edition-review/../reading/leedl-hw13-14-public-20261211.md)已补读 81 格，核清蒸馏、剪枝和持续学习中原题与中文实现的差异。Datawhale 的[三个系统专题共 23 张配图](research/first-edition-review/../reading/algo-systems-figures-20261211.md)已逐张校验和查看，六个 Hydro 习题地址仍显示访问验证页。Windows 独立 CPU 环境中，[Lab72 两个进程的全部梯度与一次更新](research/first-edition-review/lab72-cross-runtime.md)已对回 Linux 历史原件。2.7.1 的新实跑与原 2.8 的执行范围分别记录。整书首版审校和原有公开分发余项继续保留。
+
 ## 2026-12-11 复跑 16 个直接提供源码的实验
 
 [109 个实验入口及 16 份源码实跑](research/first-edition-review/source-lab-replay.md)已核到对应提交。五个例子在没有任何第三方包的 Python 环境运行，其余使用 NumPy 或 CPU 版 PyTorch。两套独立目录每轮通过 326 个单元测试、18 个内置检查，另有一次保存结果复验；两轮写出的 18 份文件逐字节一致。12 份历史报告中，11 份只差 Python 补丁版本字段，一份整文件相同。覆盖到的机制与资源预算见记录；多 GPU 性能仍按各章所列实测或设计范围理解。

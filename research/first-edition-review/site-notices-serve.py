@@ -76,10 +76,11 @@ def check(mode,cli,folder,review="site-notices"):
                 pagers=import_module("course-pagers").verify(cli,folder,review)
                 write(HERE/(review+"-pagers.json"),pagers)
                 source_links=import_module("model-source-links").verify_rendered(folder/"pages") if review=="pythia-release" else None
-                if review=="m4-cache":
+                if review in ("m4-cache","teacher-guard"):
                     source_links=import_module("model-source-links").verify_rendered(folder/"pages","m4-cache-source-links.json")
                     paper=import_module("paper-original-links").rendered(folder/"pages", read(HERE/"paper-original-links-20261211.json"))
                     assert paper==read(HERE/"paper-original-ordinary.json")
+                if review=="m4-cache":
                     build.paper_directory(cli,port,mode)
                     assert read(HERE/"paper-original-staged-browser.json")==read(HERE/"paper-original-ordinary-browser.json")
                 write(HERE/(review+"-staged.json"),dict(commit=receipt["commit"],manifest=receipt["manifest_sha256"],
@@ -97,7 +98,7 @@ if __name__=="__main__":
     parser.add_argument("mode",choices=["development","staged"])
     parser.add_argument("cli")
     parser.add_argument("--folder",type=Path)
-    parser.add_argument("--review",choices=("site-notices","pythia-release","m4-cache"),default="site-notices")
+    parser.add_argument("--review",choices=("site-notices","pythia-release","m4-cache","teacher-guard"),default="site-notices")
     args=parser.parse_args()
     if args.mode=="development" and args.review!="site-notices":
         parser.error("This rehearsal uses the staged production output.")
