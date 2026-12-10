@@ -18461,6 +18461,128 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/193-microbatch-reduction"
   },
   {
+    "id": "model-molmo-grounding",
+    "title": "Molmo 三代怎样指出一个物体",
+    "description": "从单张桌面的计数到跨帧对象编号与分割掩码，对照三个发布检查点的视觉输入、位置输出和权重载荷。",
+    "kind": "model",
+    "part": "多模态理解与评测",
+    "order": 378,
+    "family": "Ai2 Molmo",
+    "versions": [
+      "Molmo-7B-D-0924，初代单图",
+      "Molmo2-8B，2025 年 12 月发布的视频与多图分支",
+      "Molmo3-8B，2026 年 12 月发布的几何与分割分支"
+    ],
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-visual-evidence-evaluation",
+        "title": "视觉证据怎样判定",
+        "link": "/zh-cn/course/16-multimodal/visual-evidence-evaluation"
+      }
+    ],
+    "related": [
+      "paper-molmo-pixmo",
+      "lab-card-points",
+      "model-olmo-3",
+      "course-image-resolution-and-documents"
+    ],
+    "sources": [
+      {
+        "title": "Molmo and PixMo",
+        "url": "https://arxiv.org/abs/2409.17146v2",
+        "version": "v2，第 3、4、8 页的架构、数据与计数消融"
+      },
+      {
+        "title": "Molmo-7B-D-0924",
+        "url": "https://huggingface.co/allenai/Molmo-7B-D-0924/tree/cab33fb7f1a40091911f81165f8481920621948f",
+        "version": "固定卡片、配置、权重索引与七份分片头"
+      },
+      {
+        "title": "Molmo2-8B",
+        "url": "https://huggingface.co/allenai/Molmo2-8B/tree/e28fa28597e5ec5e0cca2201dd8ab33d48bc4a1b",
+        "version": "固定卡片、视频点解析示例与八份分片头"
+      },
+      {
+        "title": "Molmo3-8B",
+        "url": "https://huggingface.co/allenai/Molmo3-8B/tree/b00d957bc9516a4483c7ee83d63718c25a53c108",
+        "version": "固定卡片的架构、训练、几何输出与八份分片头"
+      }
+    ],
+    "slug": "models/molmo-grounding",
+    "link": "/zh-cn/models/molmo-grounding"
+  },
+  {
+    "id": "paper-molmo-pixmo",
+    "title": "带读 Molmo 与 PixMo，先指出来再数有什么用",
+    "description": "从自行车裁块、PixMo-Count 数据划分和计数消融，读出点的位置、生成顺序和最终计数各自受到什么检验。",
+    "kind": "paper",
+    "part": "视觉定位与计数",
+    "order": 379,
+    "originalTitle": "Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models",
+    "originalUrl": "https://arxiv.org/abs/2409.17146v2",
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-visual-evidence-evaluation",
+        "title": "数值与视觉证据",
+        "link": "/zh-cn/course/16-multimodal/visual-evidence-evaluation"
+      }
+    ],
+    "related": [
+      "model-molmo-grounding",
+      "lab-card-points",
+      "paper-chartqa"
+    ],
+    "sources": [
+      {
+        "title": "Molmo and PixMo",
+        "url": "https://arxiv.org/abs/2409.17146v2",
+        "version": "2024-12-05 v2，第 3 页图 2、3，第 4 页数据与第 8 页表 3、4"
+      },
+      {
+        "title": "初代 Molmo 的点定位评分实现",
+        "url": "https://github.com/allenai/molmo/blob/793fa387edfd6fd0f5b21eb8e0a7620a1f3799e1/olmo/eval/evaluators.py#L418-L473",
+        "version": "固定提交，PointingEval 的距离分配、区域核验和空场景分支"
+      }
+    ],
+    "slug": "papers/molmo-pixmo",
+    "link": "/zh-cn/papers/molmo-pixmo"
+  },
+  {
+    "id": "lab-card-points",
+    "title": "三张卡都数到了，为什么还有一张没指到",
+    "description": "在两张原创 PNG 上切换八份答卷，从实际像素、距离配对与区域命中复算精确率、召回率和 F1。",
+    "kind": "lab",
+    "part": "视觉定位与计数",
+    "order": 380,
+    "hardware": "CPU 和 Pillow 可复算全部设定答卷，单卡生成与多卡对照另有实验设计。",
+    "code": "labs/194-card-points",
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-visual-evidence-evaluation",
+        "title": "给视觉回答找依据",
+        "link": "/zh-cn/course/16-multimodal/visual-evidence-evaluation"
+      }
+    ],
+    "related": [
+      "model-molmo-grounding",
+      "paper-molmo-pixmo",
+      "lab-shelf-chart"
+    ],
+    "sources": [
+      {
+        "title": "Molmo PointingEval",
+        "url": "https://github.com/allenai/molmo/blob/793fa387edfd6fd0f5b21eb8e0a7620a1f3799e1/olmo/eval/evaluators.py#L418-L473",
+        "version": "初代固定的点到中心距离、逐对象掩码与无目标情形。两张图及八份答卷为本书原创。"
+      }
+    ],
+    "slug": "labs/card-points",
+    "link": "/zh-cn/labs/card-points",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/194-card-points"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",
