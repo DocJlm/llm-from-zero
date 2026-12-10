@@ -1,4 +1,4 @@
-"""Check the two fixed appendix mappings. Reading itself is recorded in JSONL."""
+"""Check fixed appendix mappings. Reading itself is recorded in JSONL."""
 from hashlib import sha1, sha256
 import json
 import re
@@ -12,6 +12,8 @@ TOPICS = [
     ('backend-layered-architecture', 41, 'layers',
      {3,45,81,133,158,189,207,210,249,271,307,349,391,413,443,444,445,446,447,544,556,641,665,685,713,751,759,760,785},
      {19,28,472}),
+    ('backend-project-architecture', 42, 'project',
+     {4,17,18,19,33,35,36,309,672,729,735,745,751,906,907,908,909,910,933,934}, set()),
 ]
 MANIFEST = json.loads((HERE.parent/'manifests/datawhalechina--easy-vibe.json').read_bytes())
 INDEX = {r['path']:r for r in MANIFEST['files']}
@@ -105,7 +107,13 @@ def map_edition(k, lang, observation):
                 if s==t: continue
                 if not diagram: check_change(n,s,t,label,messages)
                 changed.append(j)
-        selected.update([i for i,t in v] if k==0 and diagram else changed)
+        if slug=='project' and diagram and a!=892:
+            # Directory tree annotations were aligned mechanically. The ledger
+            # counts only explicitly sampled tree rows, even if a label changed.
+            for (i,s),(j,t) in zip(u,v,strict=True):
+                assert s.partition('#')[:2]==t.partition('#')[:2]
+        else:
+            selected.update([i for i,t in v] if k==0 and diagram else changed)
         details.append(dict(cn=[a,b,len(u)],edition=[c,d,len(v)],label=name,
                             changed_or_reflowed=changed))
     if lang=='en': selected = set(dict(rows))
