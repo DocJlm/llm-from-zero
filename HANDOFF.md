@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+> 2026-12-10，Goal 保持 active，原私有仓库持续备份。第 501 和 1514 节联动[标题长度练习](research/first-edition-review/text-limits.md)。Lab96 v8 输入 160 个 🙂 时标题只留下 80 个。v9 按码点判限，超限保留原文。[六类输入共 108 次](research/first-edition-review/text-limits.json)，另核[三次修订与六组双线程检查](research/first-edition-review/text-limits-replay.json)。[读者 ZIP](research/first-edition-review/part15-control-bundle.json)已换为 v9，wheel 文件名沿用旧版，请在新虚拟环境安装。旧版证据按提交保留。未调用真实模型，未重跑所有产品案例。此前独立审阅未覆盖新增练习。
+>
+> [两列版普通构建](research/first-edition-review/text-limits-render.json)输入 `68ed69684`，618 项测试通过。第 501 节四列版初测见 `9b9167852`。改版后 320、390 和 1280 宽模拟视口的 21 组表格尺寸无需横滑。核 509 个目录页、12,093 处中文正文区内链、2,018 条来源记录、20,030 个静态公式、9,148 个搜索目标、448 条查询及 148 个 ZIP。预览已关闭。仍有大分块提示，未重跑 428 页浏览器巡检、真机或公网验收。分包预演 `3819ec292` 早于本批，发布前需更新。未公开、未部署。
+>
+> [后端语言、分层和项目结构三篇](research/first-edition-review/../reading/easy-vibe-backend-comparison-20261210.md)英文逐行读，另七语种按选段对读，24 份均按翻译重复登记。[固定清单](research/first-edition-review/../reading-audit-20261108/text-queue.json)共 4,206 条，其中 840 条仍缺精确记录。接下来读 `appendix/4-server-and-backend/client-languages.md` 八版，再读 `cross-platform.md` 八版，简中记录见 [第 18 批](research/first-edition-review/../reading/easy-vibe-root-18.jsonl)第 2、3 行。继续相关教程、Notebook 与练习、跨编技术审校、家族资料时效、来源许可、发布构建和线上验收。
+
 > 2026-12-10，Goal 保持 active，原私有仓库持续备份。第 1514 节[两个窗口的四次保存](research/first-edition-review/save-race.md)已用读者 ZIP 中的 Lab96 v8 发行件复跑，含正文原序及变体、[业务方法](research/first-edition-review/save-race-data.json)和[本地 HTTP](research/first-edition-review/save-race-http.json)各三组竞争。两线程都先读到修订 1，保存后每组只新增修订 2，另核回执、撤权和重开。没有多账户、网页并发、断网或崩溃注入，未调模型。此前 1503–1514 独立审阅不覆盖本次新增练习。
 >
 > [普通构建](research/first-edition-review/save-race-render.json)输入 `92b982d32`，618 项测试通过。320 和 360 宽的视口下，初版 401 px 的表格改为 272 和 312 px，三种模拟视口的七档字号均无需横滑表格。核 509 个目录页、12,089 处中文正文区内链、2,018 条来源记录、20,030 个静态公式、9,146 个搜索目标、446 条查询及 148 个 ZIP。未重跑 428 页浏览器巡检。仍有大分块提示。预览已关闭，未测真机或公网，未部署、未公开。分包预演 `3819ec292` 待发布前更新。

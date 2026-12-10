@@ -692,3 +692,7 @@ python -B -X utf8 research/first-edition-review/part17-lab123-audit.py .referenc
 ## 第 1514 节的两次编辑
 
 2026-12-10。[正文重放和实测说明](./save-race.md)区分原样重试、同编号改内容与修订冲突。从读者包安装 Lab96 的 v8 发行件后，分别通过[业务入口](./save-race-data.json)和[本地 HTTP](./save-race-http.json)检查双线程竞争、撤权和重开结果。[两列表格复查](./save-race-render.json)保留初版对照与 21 组尺寸结果。补记[认证授权与并发异步十六版](../reading/easy-vibe-auth-concurrency-20261210.md)和[后端繁体三版](../reading/easy-vibe-backend-tw-20261210.jsonl)，[固定清单](../reading-audit-20261108/text-queue.json)还剩 864 条缺精确记录。
+
+## 第 501 和 1514 节的标题长度
+
+2026-12-10。[标题计数与复跑](./text-limits.md)记录 v8 截短、v9 六种输入和[按原文保存与重开](./text-limits-replay.json)。[两列表格与全站核对](./text-limits-render.json)覆盖三种模拟视口、标题计数示例、两节互链与下载、448 条搜索。新增[三篇后端教程的译本对读](../reading/easy-vibe-backend-comparison-20261210.md)，[固定清单](../reading-audit-20261108/text-queue.json)还剩 840 条缺精确记录。
