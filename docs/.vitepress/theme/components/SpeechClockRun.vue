@@ -63,7 +63,7 @@ const rate=s=>s.N ? s.distance+' / '+s.N : s.I+' 次插入，参考为空'
 
 <style scoped>
 .selectors,.players { display:flex; align-items:start; flex-wrap:wrap; gap:.8rem 1.2rem; }
-label { display:grid; gap:.25rem; max-width:100%; font-weight:600; }
+label { display:grid; grid-template-columns:minmax(0,1fr); min-width:0; gap:.25rem; max-width:100%; font-weight:600; }
 select { max-width:100%; padding:.4rem; border:1px solid var(--vp-c-divider); border-radius:5px; color:var(--vp-c-text-1); background:var(--vp-c-bg-soft); }
 figure { margin:1rem 0 .6rem; max-width:100%; }
 audio { width:min(18rem,100%); display:block; }

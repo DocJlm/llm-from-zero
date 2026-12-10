@@ -158,7 +158,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .settings,.actions{display:flex;flex-wrap:wrap;align-items:end;gap:.7rem 1rem}
-label{display:grid;gap:.2rem;max-width:100%;font-weight:600}
+label{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:.2rem;max-width:100%;font-weight:600}
 select,button{max-width:100%;padding:.35rem .6rem;color:var(--vp-c-text-1);background:var(--vp-c-bg-soft);border:1px solid var(--vp-c-divider);border-radius:5px}
 button:disabled{opacity:.54} button:not(:disabled){cursor:pointer}
 progress{width:100%;height:.65rem;margin-top:1rem;accent-color:var(--vp-c-brand-1)}

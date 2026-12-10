@@ -51,7 +51,7 @@ const textOf = msg => typeof msg.content === 'string' ? msg.content :
 <style scoped>
 .budget-observations { margin-block: 1.5rem; }
 .budget-selectors, .budget-images { display: flex; flex-wrap: wrap; gap: .85rem 1.5rem; }
-.budget-selectors label { display: grid; gap: .25rem; min-width: 0; max-width: 100%; font-weight: 600; }
+.budget-selectors label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; min-width: 0; max-width: 100%; font-weight: 600; }
 select { color: var(--vp-c-text-1); background: var(--vp-c-bg-soft); border: 1px solid var(--vp-c-divider); border-radius: 6px; padding: .4rem; max-width: 100%; }
 figure { margin: 0; max-width: 100%; }
 figure img { height: auto; max-width: min(100%, 25rem); max-height: 21rem; object-fit: contain; object-position: left; }
