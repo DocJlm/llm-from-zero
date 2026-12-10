@@ -17,6 +17,8 @@ prerequisites:
     link: /zh-cn/course/12-training-systems/tensor-sequence-context-parallel
 related:
   - course-data-parallel-training
+  - paper-ultrascale-pipeline
+  - lab-microbatch-reduction
   - course-sharded-training-state
   - course-training-memory-lifecycle
   - course-training-profiling
@@ -431,6 +433,8 @@ PipeDream v1 在相关段落使用过与 BSP 语义相同的较强措辞，同�
 保存旧版本还有容量代价：有些批次尚未反向结束，它们要用的旧参数不能立即丢。同步窗口内所有 microbatch 共用固定参数，与这种多版本保存是不同的状态账。本文的四张同步模拟图不创建旧权重，也不测试异步训练收敛。
 
 </details>
+
+同一行平均损失，还能对应两种梯度。[Ultra-Scale Playbook 流水线带读](../../papers/ultrascale-pipeline#logged-and-backward)对照了手册排程和 Picotron 原函数；[两进程微批实验](../../labs/microbatch-reduction#pick-the-denominator)可以改有效目标数，追踪每一份传回的梯度。
 
 ## 9. 一段变慢，会让别的设备也等着
 

@@ -18385,6 +18385,82 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/192-chart-evidence"
   },
   {
+    "id": "paper-ultrascale-pipeline",
+    "title": "带读 Ultra-Scale Playbook，流水线图里那一格是什么",
+    "description": "对读三张排程图和双面板吞吐图，辨认层号、微批号、气泡分母与在途输出，再核 Picotron 两条训练路径中的梯度缩放。",
+    "kind": "paper",
+    "part": "大规模训练与系统测量",
+    "order": 376,
+    "originalTitle": "The Ultra-Scale Playbook: Training LLMs on GPU Clusters",
+    "originalUrl": "https://huggingface.co/spaces/nanotron/ultrascale-playbook",
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-pipeline-parallel-training",
+        "title": "模型层怎样分段，微批怎样穿过各段",
+        "link": "/zh-cn/course/12-training-systems/pipeline-parallel-training"
+      }
+    ],
+    "related": [
+      "lab-microbatch-reduction",
+      "course-training-profiling",
+      "course-data-parallel-training",
+      "resource-memory-ledger"
+    ],
+    "sources": [
+      {
+        "title": "The Ultra-Scale Playbook",
+        "url": "https://huggingface.co/spaces/nanotron/ultrascale-playbook",
+        "version": "Space 固定 c93890dd，朴素排程、AFAB、1F1B 与两幅吞吐面板"
+      },
+      {
+        "title": "Picotron 阶段排程与反传",
+        "url": "https://github.com/huggingface/picotron/blob/59714b1bf25541dbeb6f5a721ed15f6d0768e786/picotron/pipeline_parallel/pipeline_parallel.py",
+        "version": "59714b1b，两个完整排程函数及 PipelineParallel.backward"
+      },
+      {
+        "title": "Picotron 单阶段训练步",
+        "url": "https://github.com/huggingface/picotron/blob/59714b1bf25541dbeb6f5a721ed15f6d0768e786/train.py",
+        "version": "59714b1b，单阶段损失缩放与训练步分派"
+      }
+    ],
+    "slug": "papers/ultrascale-pipeline",
+    "link": "/zh-cn/papers/ultrascale-pipeline"
+  },
+  {
+    "id": "lab-microbatch-reduction",
+    "title": "两个进程怎样传回四个微批的梯度",
+    "description": "在同一组参数上切换流水线排程、有效位置和损失分母，逐步查看两个 CPU 进程的缓存、反传目标及实际梯度。",
+    "kind": "lab",
+    "part": "流水线并行与梯度归约",
+    "order": 377,
+    "hardware": "用 Python 标准库核对归档，复跑两进程需要 CPU 版 PyTorch；单卡和多卡对照另有设计。",
+    "code": "labs/193-microbatch-reduction",
+    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-pipeline-parallel-training",
+        "title": "阶段、微批和在途激活",
+        "link": "/zh-cn/course/12-training-systems/pipeline-parallel-training"
+      }
+    ],
+    "related": [
+      "paper-ultrascale-pipeline",
+      "course-data-parallel-training",
+      "course-training-profiling"
+    ],
+    "sources": [
+      {
+        "title": "Picotron 的流水线训练步",
+        "url": "https://github.com/huggingface/picotron/blob/59714b1bf25541dbeb6f5a721ed15f6d0768e786/picotron/pipeline_parallel/pipeline_parallel.py",
+        "version": "59714b1b，用于等长微批的排程、日志和梯度对照。下文输入及两进程程序均为本书原创。"
+      }
+    ],
+    "slug": "labs/microbatch-reduction",
+    "link": "/zh-cn/labs/microbatch-reduction",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/193-microbatch-reduction"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",
@@ -22968,6 +23044,8 @@
     ],
     "related": [
       "course-data-parallel-training",
+      "paper-ultrascale-pipeline",
+      "lab-microbatch-reduction",
       "course-sharded-training-state",
       "course-training-memory-lifecycle",
       "course-training-profiling"
