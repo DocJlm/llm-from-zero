@@ -11,3 +11,5 @@
 另核初代 v1 第 4 页的两份示范混合和二代 v1 开篇的发布分支。Tülu 3 v5 第 21 页式 6 分别按偏好回答、另一回答的有效长度归约；第 23 页表 15 的共有六行合计 251,519，8B 另加 19,890、70B 另加 82,783。已目视核表 15 的勾选和图 8、9 的对照；图 18 和式 7、8 另行区分核验奖励与策略的 KL 项。回到发布仓库的 8B 配置，选用 dpo_norm、beta 5、每设备批量 1 和累积 16。70B 配置的累积字段为 2，不能将同一行的八卡、128 批量注释直接用于这组数。[初代](https://arxiv.org/pdf/2306.04751v1#page=4) · [二代](https://arxiv.org/abs/2311.10702v1) · [8B 配置](https://github.com/allenai/open-instruct/blob/70859d52751b7d778cfa51c6f277802d1eceab6b/configs/train_configs/tulu3/tulu3_dpo_8b.yaml)
 
 对七份固定索引，另从实际含输出头的分片只取头部并与配置核对。8B 策略的 BF16 输出头与 RM 的形状差额，等于这两个索引的载荷差额。其余层本次未逐份读取分片头。以 Lab55 在同一参考和扰动策略下的真实前向输出调用发布源码中的 _get_batch_logps、dpo_loss。按 beta 0.5、5 和两种回答内归约的四种组合，全部 840 个参数梯度与本书实现的最大差均为零。使用 CPU 版 PyTorch 2.8，从原检查点加载张量做前向与梯度比较，没有继续训练或读取 Tülu 权重。[源码与教学模型的复算](../first-edition-review/tulu-pairs.json) · [各发布件输出头与原件版本](../manifests/tulu3-ifeval-20261210.json)
+
+对应的 70B DPO 复现说明进一步给出 8 台机器、共 64 个进程、每进程批量 1、累积 2。故这个命令的全局批量是 64×1×2=128 对。若只将 YAML 注释中的 8 理解为总进程数，会误算成 16。作者将复现命令限定为与原训练近似；这里没有运行大规模训练。[70B DPO 的原始启动说明](https://github.com/allenai/open-instruct/blob/70859d52751b7d778cfa51c6f277802d1eceab6b/docs/tulu3.md#llama-31-tulu-3-70b-dpo-reproduction)

@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const molmoPoints = outputStem === 'molmo-points'
+const tulu = outputStem === 'tulu-reader'
+const molmoPoints = outputStem === 'molmo-points' || tulu
 const byteScores = outputStem === 'byte-scores' || molmoPoints
 const microbatches = outputStem === 'microbatch' || byteScores
 const shelfChart = outputStem === 'shelf-chart' || microbatches
@@ -279,6 +280,13 @@ if (molmoPoints) {
   expected.set('为什么要把“先数后指”',book+'papers/molmo-pixmo#why-point-first')
   expected.set('重复点到了哪一张',book+'labs/card-points#inspect-three-points')
   expected.set('空桌面上该怎样给分',book+'labs/card-points#empty-table')
+}
+if (tulu) {
+  const book = '/llm-from-zero/zh-cn/'
+  expected.set('哪个文件能接着写回执',book+'models/tulu-post-training#which-head-writes')
+  expected.set('两个回答要各除一次',book+'papers/tulu-3#two-response-lengths')
+  expected.set('在两张表里用了什么列名',book+'papers/tulu-3#two-ifeval-labels')
+  expected.set('三份答卷怎样得到四个分数',book+'papers/tulu-3#four-scores')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

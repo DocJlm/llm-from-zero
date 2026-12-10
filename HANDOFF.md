@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-10 Tülu 家族与 530 页本地分包
+
+[Tülu 家族、原文和 Lab55 读者包复算](research/first-edition-review/tulu-reader.md)已接入第十编。七个输出头、原 DPO 函数和四种 IFEval 口径已分别核对。普通预览与本地 Pages 分包均核过 530 页、531 个搜索词、157 个 ZIP、20,267 处公式。分包上 180 节课程的相邻翻页已双向实走，上传数为零。
+
+下一批可接 [SmolVLM 图像与视频分支](research/first-edition-review/../reading/smolvlm-tiles-20261210.md)。六份词表与七个权重头已核，256M 在四张原创图上完成两套输入设置的八次 CPU 生成。家族专题与原文带读仍待接入。[批准模型调查组的当前读者入口](research/first-edition-review/named-family-paths.json)保留了该差异。首版其余完整审校和最终公开验证继续按原范围。
+
 ## 2026-12-10 Molmo 家族、PixMo 计数与三张卡的指点实验
 
 [三篇读者页与实下载复跑](research/first-edition-review/molmo-points.md)已进入第十六编和 OLMo 的阅读路径。三档宽度各切换八份答卷，点的位置与独立计分均已核。普通生产构建共 528 页、527 条搜索查询、157 个 ZIP。第五、第七编的 [nanochat 与 CS336 字节计分](research/first-edition-review/byte-scores.json)已从网页实际运行。

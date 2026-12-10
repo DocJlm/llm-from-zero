@@ -10,6 +10,7 @@ from importlib.metadata import version
 import ast
 import json
 from pathlib import Path
+from math import prod
 import torch
 from tokenizers import Tokenizer
 
@@ -64,6 +65,49 @@ def video_sampling():
                 scope="Actual installed sampler on synthetic constant-rate metadata. No video decoding, prompt construction or video model generation.")
 
 
+def weight_shapes(folder):
+    tensors={}
+    parts={}
+    index=folder/"model.safetensors.index.json"
+    mapping=json.loads(index.read_bytes())["weight_map"] if index.is_file() else None
+    totals=Counter()
+    for p in sorted(folder.glob("*.safetensors.header")):
+        blob=p.read_bytes()
+        assert int.from_bytes(blob[:8],"little")==len(blob)-8
+        hdr=json.loads(blob[8:])
+        hdr.pop("__metadata__",None)
+        shard=p.name.removesuffix(".header")
+        if mapping:
+            assert set(hdr)=={k for k,s in mapping.items() if s==shard}
+        end=0
+        for k,t in sorted(hdr.items(),key=lambda row:row[1]["data_offsets"]):
+            a,b=t["data_offsets"]
+            assert k not in tensors and a==end and b-a==prod(t["shape"])*{"BF16":2,"F32":4}[t["dtype"]]
+            tensors[k]=t
+            end=b
+            totals[t["dtype"]]+=prod(t["shape"])
+        parts[shard]=dict(header_bytes=len(blob),sha256=sha256(blob).hexdigest(),payload=end)
+    assert parts and (mapping is None or set(tensors)==set(mapping))
+    return dict(shards=parts,tensors=len(tensors),elements_by_dtype=totals,
+                connector=tensors["model.connector.modality_projection.proj.weight"]["shape"])
+
+
+def changes_2b():
+    def shapes(name):
+        result={}
+        for path in (REF/name).glob("*.safetensors.header"):
+            entries=json.loads(path.read_bytes()[8:])
+            entries.pop("__metadata__",None)
+            result.update({k:v["shape"] for k,v in entries.items()})
+        return result
+    old=shapes("SmolVLM-Instruct")
+    new=shapes("SmolVLM2-2.2B-Instruct")
+    assert set(old)==set(new)
+    diff={k:[old[k],new[k]] for k in sorted(old) if old[k]!=new[k]}
+    assert set(diff)=={"lm_head.weight","model.text_model.embed_tokens.weight"}
+    return dict(tensor_names=len(old),changed=diff,extra_elements=sum(prod(b)-prod(a) for a,b in diff.values()))
+
+
 def configs():
     releases={}
     for path in sorted(REF.glob("*/config.json")):
@@ -80,7 +124,11 @@ def configs():
         counts=Counter(len(v.ids) for v in codes)
         assert len(counts)==1 and all(tokenizer.decode(v.ids,skip_special_tokens=False)==l for l,v in zip(labels,codes))
         boundary=tokenizer.encode("<row_1_col_7>",add_special_tokens=False)
-        releases[base.name]=dict(size=vision["image_size"],patch=vision["patch_size"],ratio=ratio,
+        weights=weight_shapes(base)
+        assert weights["connector"][0]==cfg["text_config"]["hidden_size"]
+        visual_width=weights["connector"][1]//(ratio*ratio)
+        assert weights["connector"][1]==visual_width*ratio**2
+        releases[base.name]=dict(weights=weights,visual_width_from_projection=visual_width,size=vision["image_size"],patch=vision["patch_size"],ratio=ratio,
                                  grid=side,feature_tokens_per_view=proc["image_seq_len"],
                                  rows_by_token_count=counts,sample_ids=codes[0].ids,sample_tokens=codes[0].tokens,
                                  outside_six_by_six=boundary.ids)
@@ -90,7 +138,7 @@ def configs():
 
 if __name__=="__main__":
     assert __debug__
-    data=dict(configs=configs(),shuffle=grids(),video=video_sampling(),tokenizers=version("tokenizers"),torch=str(torch.__version__),
+    data=dict(configs=configs(),shape_changes_2b=changes_2b(),shuffle=grids(),video=video_sampling(),tokenizers=version("tokenizers"),torch=str(torch.__version__),
               scope="Six published configurations and actual isolated marker encodings. First-generation installed shuffle executed on synthetic integer grids. No comparison of generation quality here.")
     Path(__file__).with_suffix(".json").write_bytes((json.dumps(data,indent=2)+"\n").encode())
     print([(n,row["rows_by_token_count"]) for n,row in data["configs"].items()])
