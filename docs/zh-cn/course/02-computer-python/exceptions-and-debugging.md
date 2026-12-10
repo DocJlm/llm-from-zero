@@ -18,8 +18,15 @@ goals:
   - 把报错缩成能重复运行的小例子
   - 在合适的位置捕获异常，保留失败原因
   - 用打印、断言和调试器核对程序状态
+  - 从日志判断空报告出在哪一步，并把诊断信息和报告分别读回
   - 区分计算正确、输入合法与程序没有报错
 sources:
+  - title: Python 日志入门与严重级别
+    url: https://docs.python.org/3.13/howto/logging.html#basic-logging-tutorial
+    version: Python 3.13，基础教程与在消息中加入变量
+  - title: Python 日志的输出流
+    url: https://docs.python.org/3.13/library/logging.handlers.html#streamhandler
+    version: Python 3.13，StreamHandler 的默认输出
   - title: Python 教程 — 错误和异常
     url: https://docs.python.org/3/tutorial/errors.html
     version: Python 3.14 文档，2026-09-19 核查
@@ -364,6 +371,59 @@ else:
 不够。至少还要核对总题数、总答对数、空输入，以及不同题量下的口径。一个错误程序可能恰好在这组输入上给出 0.6。检查应针对我们担心的错误设计，而不是只重复一条熟悉的输入。
 :::
 
-保存能复现错误的小脚本和检查程序。以后遇到同样的问题，先跑它们，再扩大到完整数据；这样每次修复都会留下一个可核对的理由。
+## 空报告出在哪一步？ {#empty-report-log}
+
+同学收到一份准确率为 `null` 的报告。是原本就没有记录，还是读到了记录、筛选后才变空？只看最终比例分不清。让程序在这两个位置各记一个数量，就能缩小查找范围。
+
+在已有 `practice_tools.py` 的目录新建 `report_log.py`。以下两条记录都是虚构的。每次用新的 Python 进程运行脚本，让开头的日志设置生效。
+
+```python
+import json
+import logging
+
+from practice_tools import summarize, validate_records
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+logger = logging.getLogger(__name__)
+
+records = [
+    {"id": "r001", "learner": "小林", "question_count": 10, "correct": 8},
+    {"id": "r002", "learner": "小周", "question_count": 5, "correct": 1},
+]
+wanted = "小齐"
+
+validate_records(records)
+logger.info("输入通过校验，共 %d 条", len(records))
+selected = []
+for row in records:
+    if row["learner"] == wanted:
+        selected.append(row)
+
+if selected:
+    logger.info("筛选命中 %d 条", len(selected))
+else:
+    logger.warning("筛选命中 0 条")
+print(json.dumps(summarize(selected), ensure_ascii=False))
+```
+
+运行 `python -X utf8 report_log.py`。终端中会看到 `INFO 输入通过校验，共 2 条` 和 `WARNING 筛选命中 0 条`。报告里的 `record_count` 是 0，`accuracy` 是 `null`。第一条消息证明两条输入通过了校验，第二条把范围缩小到姓名筛选。零条命中是这里允许的结果，程序会继续生成报告。
+
+**日志**记录程序运行中的事件。`getLogger(__name__)` 取出以当前模块命名的记录器。`basicConfig` 设定最低级别和显示格式，这里每行先显示级别，再显示消息。`info` 记正常步骤，`warning` 标出值得留意的情况。`%d` 处会填入后面给出的整数。这里只有阶段和数量，已经够排查。把整行记录或搜索的姓名写进去，会让拿到日志的人也看到这些内容。[Python 日志入门](https://docs.python.org/3.13/howto/logging.html#basic-logging-tutorial)
+
+终端默认把两个输出通道都显示在屏幕上。这里 `print` 把 JSON 送到**标准输出**，这个日志设置把事件送到**标准错误**。标准错误也能承载正常运行的诊断信息。想亲眼分开它们，可从已配置好 Python 的终端运行下面相应的一行。请先挑两个尚未使用的文件名，重定向会覆盖同名文件。[Python 的日志输出流](https://docs.python.org/3.13/library/logging.handlers.html#streamhandler)
+
+- Windows 的 PowerShell 或命令提示符：`cmd /d /c "python -X utf8 report_log.py > report.json 2> events.txt"`。由命令提示符处理引号里的两次重定向。
+- macOS 或 Linux：`python -X utf8 report_log.py > report.json 2> events.txt`。若你的解释器命令是 `python3`，用它替换开头的 `python`。
+
+打开 `report.json` 能读到统计字段。打开 `events.txt` 能找回那两行事件。
+
+<details>
+<summary>只想看值得留意的事件，会改变准确率吗？</summary>
+
+仍然筛“小齐”，把开头的 `level=logging.INFO` 改为 `level=logging.WARNING`，保存后重新运行。日志只剩“筛选命中 0 条”，JSON 报告中的准确率仍然是 `null`。再将 `wanted` 改为“小林”，此时日志为空，报告却有 1 条记录、答对 8/10，准确率为 0.8。恢复 `INFO`，就能再次看见输入 2 条、筛选命中 1 条的过程。
+
+</details>
+
+[第 204 节的纯函数例子](./functions-and-dictionaries#repeat-calculation)把计算和显示分开。这里沿用同一做法，`summarize` 负责算报告，调用它的脚本决定记录哪些事件。
 
 接着在[类与对象](./classes-and-objects)中为两位学习者分别维护记录，也用这些检查办法确认他们的数据没有混在一起。

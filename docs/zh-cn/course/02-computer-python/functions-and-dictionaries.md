@@ -15,9 +15,16 @@ goals:
   - 用字典描述一条记录，用列表保存多条记录
   - 用切片取出前两条，用集合判断重复，用列表保留首次出现顺序
   - 区分函数的参数、返回值和屏幕输出
+  - 读出函数的简短说明，判断用同一组题数重算会改变什么
   - 说明局部变量与修改传入对象的区别
   - 将校验、统计和显示分开，并检查空记录与无效字段
 sources:
+  - title: Python 教程与文档字符串
+    url: https://docs.python.org/3.13/tutorial/controlflow.html#documentation-strings
+    version: Python 3.13，定义函数与文档字符串两节
+  - title: Python 函数式编程指南
+    url: https://docs.python.org/3.13/howto/functional.html#introduction
+    version: Python 3.13，引言中的输入、结果与副作用
   - title: Python FAQ — 嵌套列表的共享引用
     url: https://docs.python.org/3.12/faq/programming.html#how-do-i-create-a-multidimensional-list
     version: Python 3.12 文档，与本节独立切片和共享容器例题对照
@@ -210,17 +217,30 @@ print(first, second)
 
 `return` 把计算结果交还给调用方，并结束这一次函数调用。外面的 `first` 接住返回的 2，`second` 接住另一次返回的 1。两个结果可以继续参与计算，或者以后保存进文件。
 
-也可以按名字传入参数，避免顺序看错：
+### 同一组题数再算一次，会改变什么？ {#repeat-calculation}
+
+把刚才的函数交给另一位同学。他看到两个整数参数，怎样知道返回的 2 指什么？可以把一句说明放在函数体的第一行，再按名字传入参数。
 
 ```python
 def remaining_questions(correct, question_count):
+    """返回这次练习离全对还差的题数。"""
     return question_count - correct
 
 
+print(remaining_questions.__doc__)
 print(remaining_questions(question_count=10, correct=8))
 ```
 
-同样输出 2。没有默认值的参数需要提供；漏掉参数、把同一个参数同时按位置和按名字提供两遍，都可能产生 `TypeError`。
+第一行输出“返回这次练习离全对还差的题数。”，第二行输出 `2`。函数体开头的字符串叫**文档字符串**（docstring）。通常运行 Python 时，用函数名加 `.__doc__` 就能读取它，两边各有两个下划线。`correct=8` 这种写法按参数名传值。漏掉必填参数或给同一个参数传两遍，都会引起 `TypeError`。[Python 教程的文档字符串](https://docs.python.org/3.13/tutorial/controlflow.html#documentation-strings)
+
+试着连续调用两次 `remaining_questions(8, 10)`。两次都得到 2，调用本身也没有打印、改动原记录或写文件。这里能从函数体看出，结果完全取决于传入的两个整数。这种计算叫**纯函数**。调用外面的 `print` 负责把结果送到屏幕，函数里只需做减法。[Python 函数式编程指南的引言](https://docs.python.org/3.13/howto/functional.html#introduction)
+
+<details>
+<summary>如果在 return 前加一行打印，两次都返回 2，还算纯函数吗？</summary>
+
+在 `return` 前加上同样缩进的 `print("正在计算")`，再调用两次。每次的返回值仍然是 2，屏幕上却多出两行文字。调用对外界造成的这种变化叫**副作用**。想让同一份计算既能给终端用、又能给网页用，可以让调用方决定在哪里显示结果。
+
+</details>
 
 ### print 和 return 做的事不同
 
