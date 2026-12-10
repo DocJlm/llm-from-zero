@@ -16,18 +16,23 @@ assert.equal(dirname(parent),realpathSync('tmp'))
 assert.match(basename(parent),/^pages-[a-zA-Z0-9]+$/)
 // A subsequent review can supply a different pair of receipts and frozen queries.
 const review = process.argv[3] ?? 'search-parts'
-assert.ok(['search-parts','split-ties-fit','joint-evidence'].includes(review))
+const supplemental = {
+  'split-ties-fit': ['split-ties',3],
+  'joint-evidence': ['joint-evidence',32],
+  'bind-result': ['bind-result',35]
+}
+assert.ok(review === 'search-parts' || Object.hasOwn(supplemental,review))
 const receipt = read('./'+review+'-stage.json')
 assert.equal(sha(readFileSync(join(parent,'manifest.json'))),receipt.manifest_sha256)
 const original = read('./search-parts-index.json')
-const normal = review === 'search-parts' ? original : read(review === 'joint-evidence' ? './joint-evidence-index.json' : './split-ties-index.json')
+const normal = review === 'search-parts' ? original : read('./'+supplemental[review][0]+'-index.json')
 const queries = normal.checks ?? [
   ...original.checks.map(({query})=>({query})),
   ...normal.hits.map(({q})=>({query:q}))
 ]
 if (!normal.checks) {
   assert.equal(normal.priorChecks,original.checks.length)
-  assert.equal(normal.hits.length,review === 'joint-evidence' ? 32 : 3)
+  assert.equal(normal.hits.length,supplemental[review][1])
 }
 const address = 'http://127.0.0.1:4268/llm-from-zero/'
 
