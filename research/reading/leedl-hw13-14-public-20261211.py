@@ -1,5 +1,6 @@
 """Replay selected definitions from the hash-locked course handouts on small CPU tensors."""
 import ast
+import argparse
 import json
 import math
 from hashlib import sha256
@@ -143,9 +144,29 @@ def projections(books):
                 mean_squared_projection_gradient=diagonal.tolist())
 
 
+def fetch_public():
+    from urllib.request import urlopen
+    manifest=json.loads((ROOT/"research/manifests/leedl-hw13-14-public-20261211.json").read_bytes())
+    PUBLIC.mkdir(parents=True,exist_ok=True)
+    for row in manifest["public"]:
+        target=PUBLIC/(row["id"]+".ipynb")
+        if target.exists():
+            assert sha256(target.read_bytes()).hexdigest()==row["sha256"],target
+            continue
+        with urlopen(row["export_url"],timeout=35) as response:
+            raw=response.read(row["bytes"]+1)
+        assert len(raw)==row["bytes"] and sha256(raw).hexdigest()==row["sha256"],target
+        with target.open("xb") as out:
+            out.write(raw)
+
+
 if __name__=="__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions.")
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fetch-public",action="store_true",help="Fetch any missing public Notebook, requiring the recorded bytes.")
+    if parser.parse_args().fetch_public:
+        fetch_public()
     torch.set_num_threads(1)
     torch.manual_seed(42)
     books={}

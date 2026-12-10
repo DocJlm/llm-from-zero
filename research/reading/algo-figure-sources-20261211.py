@@ -1,0 +1,82 @@
+"""Verify and render the three fixed sets of course illustrations without embedding them in the book."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha1,sha256
+from importlib import import_module
+import json
+from pathlib import Path
+import sys
+from xml.etree import ElementTree
+
+from PIL import Image
+import requests
+
+ROOT=Path(__file__).resolve().parents[2]
+MANIFEST=ROOT/"research/manifests/datawhalechina--llm-algo-leetcode.json"
+TOPICS=("communication_parallel","operator_optimization","backpropagation_training_mechanism")
+
+
+def source(row,cache,manifest):
+    name=Path(row["path"]).name
+    file=cache/name
+    url=f"https://raw.githubusercontent.com/{manifest['repository']}/{manifest['commit']}/{row['path']}"
+    if not file.exists():
+        response=requests.get(url,timeout=30)
+        response.raise_for_status()
+        raw=response.content
+    else:
+        raw=file.read_bytes()
+    assert sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==row["blob_sha"]
+    svg=ElementTree.fromstring(raw)
+    for e in svg.iter():
+        assert e.tag.split("}")[-1] not in ("script","foreignObject","image","use","iframe","a")
+        assert not any(k.lower().startswith("on") or (k.endswith("href") and not v.startswith("#")) for k,v in e.attrib.items())
+    assert b"@import" not in raw and b"url(http" not in raw
+    file.write_bytes(raw)
+    return dict(name=file.stem,path=row["path"],url=url,blob=row["blob_sha"],bytes=len(raw),
+                sha256=sha256(raw).hexdigest(),viewbox=svg.attrib["viewBox"])
+
+
+def render(cache, cli):
+    cache.mkdir(exist_ok=True,parents=True)
+    manifest=json.loads(MANIFEST.read_bytes())
+    selected=[p for p in manifest["files"] if p["path"].startswith("docs/public/topic_discussion/") and
+              p["path"].endswith(".svg") and Path(p["path"]).parent.name in TOPICS]
+    assert len(selected)==len({p["blob_sha"] for p in selected})==23
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        rows=list(pool.map(lambda r:source(r,cache,manifest),selected))
+    inputs=[dict(name=r["name"],size=list(map(int,r["viewbox"].split()[-2:])),
+                 svg=(cache/(r["name"]+".svg")).read_text("utf8")) for r in rows]
+    js="""async page=>{
+      const samples=__INPUTS__, dest=__DEST__, result=[]
+      await page.route('**/*',route=>route.abort())
+      for(const {name,svg,size} of samples){
+        await page.setViewportSize({width:size[0],height:size[1]})
+        await page.setContent('<meta charset="utf-8"><body style="margin:0;background:white">'+svg+'</body>')
+        await page.locator('svg').screenshot({path:dest+'/'+name+'.png'})
+        result.push(name)
+      }
+      return {result}
+    }"""
+    script=cache/"render.js"
+    script.write_text(js.replace("__INPUTS__",json.dumps(inputs)).replace("__DEST__",json.dumps(cache.as_posix())),encoding="utf8")
+    sys.path.insert(0,str(ROOT/"research/first-edition-review"))
+    assert import_module("kimi-sparse").exercise(cli,script)["result"]==[r["name"] for r in rows]
+    for row in rows:
+        file=cache/(row["name"]+".png")
+        with Image.open(file) as image:
+            row["rendered_size"]=list(image.size)
+        assert row["rendered_size"]==[int(x) for x in row["viewbox"].split()[-2:]]
+        row["render_sha256"]=sha256(file.read_bytes()).hexdigest()
+    (cache/"rendered.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),"utf8")
+    print(len(rows),"original SVGs verified and rendered.")
+
+
+if __name__=="__main__":
+    if not __debug__:
+        raise RuntimeError("Enable assertions.")
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("cache",type=Path)
+    p.add_argument("playwright_cli")
+    args=p.parse_args()
+    render(args.cache.resolve(),args.playwright_cli)
