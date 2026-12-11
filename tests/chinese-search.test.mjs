@@ -22,6 +22,20 @@ test('Chinese substrings in longer titles and body text can be retrieved', () =>
     assert.equal(index.search(query)[0]?.id, 'lab', query)
   }
   assert.equal(index.search('激活参数')[0]?.id, 'size')
+  assert.equal(index.search('检查器从数据文件')[0]?.id, 'lab')
+  assert.equal(index.search('模型规模与开放')[0]?.id, 'size')
+  assert.equal(index.search('不同报告').length, 0)
+  for (const field of ['text', 'titles', undefined]) {
+    assert.equal(tokenizeSearch('甲，乙', field).includes('甲乙'), false)
+  }
+  for (const text of ['甲，乙','甲 、 乙','甲?!乙','甲，乙、甲，乙','甲，乙和甲乙']) {
+    assert.equal(tokenizeSearch(text,'title').filter(t=>t==='甲乙').length, 1)
+  }
+  for (const text of ['甲_乙','甲，GPU乙','甲 乙','甲，3乙','甲\n乙']) {
+    assert.equal(tokenizeSearch(text,'title').includes('甲乙'), false)
+  }
+  assert.ok(tokenizeSearch('甲、乙、丙','title').includes('乙丙'))
+  assert.ok(tokenizeSearch('𠀀：乙','title').includes('𠀀乙'))
   assert.equal(index.search('猫').length, 0)
   assert.ok(index.search('零').length > 0)
 })
@@ -30,7 +44,8 @@ test('mixed Latin names, identifiers, and serialized index use the same tokenize
   const { index, options } = createIndex()
   const restoredTokenizer = Function('return ' + tokenizeSearch.toString())()
   const restored = MiniSearch.loadJSON(JSON.stringify(index), { ...options, tokenize: restoredTokenizer })
-  for (const query of ['smollm3 分组查询', 'ARGPARSE', 'target_rate']) {
+  assert.deepEqual(restoredTokenizer('甲、乙、丙','title'), tokenizeSearch('甲、乙、丙','title'))
+  for (const query of ['smollm3 分组查询', 'ARGPARSE', 'target_rate', '检查器从数据文件']) {
     assert.deepEqual(restored.search(query), index.search(query))
     assert.equal(restored.search(query).length, 1)
   }
