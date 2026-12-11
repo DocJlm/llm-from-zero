@@ -36,6 +36,8 @@ sources:
 
 原论文启发是 [CAI §4.1、§4.3](https://arxiv.org/pdf/2212.08073v1#page=11) 对软偏好标签的处理。本实验的面积题、回答和 0.99 概率都是公开写出的构造输入，没有调用 Claude 或其他模型。这里实现奖励分数学习的一小步，完整 RLAIF 还包含原则提示、模型标注、神经奖励模型和策略训练。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/22-constitutional-feedback`。
+
 ## 1. 先跑一次，再拆开看
 
 准备 Python 3.12，在仓库根目录运行：

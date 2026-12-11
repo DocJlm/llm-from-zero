@@ -36,6 +36,8 @@ sources:
 
 想先用真实编号试试，可以打开 [Llama 的消息结束与整轮结束对照](../models/llama-history#same-id)，分别选第 9 和第 8 项。回到本实验时仍按这里的小词表查编号。把外部模型的大编号直接填进只有十二行的词向量表，会超出它的范围。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/45-llama-supervision`。
+
 ## 1. 先把目标向左对齐一格
 
 第一段原始序列如下。所有位置从0起；`ASSISTANT`等是本实验的角色标记。

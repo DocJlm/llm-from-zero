@@ -44,6 +44,8 @@ sources:
 
 输入是原创坐标张量、短数列和小矩阵。它们没有学习图像或语言能力；运行结果证明的是这些计算关系。对应的真实模型路线见 [Gemma 4专题](/zh-cn/models/gemma-4)，论文条件见 [报告带读](/zh-cn/papers/gemma-4)。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/40-gemma4`。
+
 ## 1. 准备和运行
 
 使用Python与CPU版PyTorch。验证记录使用Python3.12.10、PyTorch2.8.0+cpu，核心小张量为float64。已有可用PyTorch环境可以直接运行；新环境可按 [PyTorch安装入口](https://pytorch.org/get-started/locally/) 选择CPU版本。

@@ -34,6 +34,8 @@ sources:
 
 这次实验直接指定小矩阵，观察KDA怎样完成这种更新。所有键、值和门都由程序明确给出，没有训练语言模型，也不会用一段随机文本冒充模型回答。你会看到真实的状态求导和数值计算，并检查两种计算组织能否得到同样结果。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/31-kimi-linear`。
+
 ## 运行代码
 
 在仓库根目录使用已有Python环境。实验依赖PyTorch，参考版本为2.8.0；计算采用CPU、float64和单线程。

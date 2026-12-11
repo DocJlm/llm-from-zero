@@ -27,3 +27,5 @@ const builtSite = import.meta.env.PROD
 网页上的西文字体 Inter 和公式里的 KaTeX 字体各有自己的版权声明，采用 SIL Open Font License 1.1。[Inter 字体许可全文](/notices/Inter-OFL.txt) · [KaTeX 字体许可与保留名称](/notices/KaTeX-fonts-OFL.txt)
 
 <p v-if="builtSite">构建工具会收集网页客户端引用的依赖版本和许可。<a :href="withBase('/notices/dependencies.txt')">查看这次构建的依赖声明</a>。其中 fastdom 将 MIT 全文放在软件包的 README 中，本站另附<a :href="withBase('/notices/fastdom-MIT.txt')">fastdom 的原始许可声明</a>。</p>
+
+第 1207 节的向量加法与逐行 softmax 示例改编自 Triton 官方教程。[代码来源与修改说明](/zh-cn/course/12-training-systems/kernel-tiles#triton-sources) · [Triton 原始 MIT 许可全文](/notices/Triton-MIT.txt)

@@ -39,6 +39,8 @@ sources:
 
 这些数由实验明确构造，没有来自已训练模型的输出。程序验证公式和实现行为，不评测中文理解、图像能力、手机速度或完整训练效果。原论文方法与Gemma3n修改版分别实现，方便逐项比较。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/38-gemma3n`。
+
 ## 1. 运行并保留自己的结果
 
 代码在仓库 `labs/38-gemma3n/`：

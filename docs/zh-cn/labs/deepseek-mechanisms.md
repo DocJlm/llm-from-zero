@@ -33,6 +33,8 @@ sources:
 
 你会得到三种结果：由随机小矩阵真实算出的输出，由人工构造分数算出的路由，以及按固定条件计算的缓存字节数。它们各有用途，不是模型训练日志，也不能回答真实模型能答对多少题。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/14-deepseek-mechanisms`。
+
 ## 准备环境，先跑默认例子
 
 在本书仓库根目录打开终端。Windows PowerShell 中创建一个独立环境：

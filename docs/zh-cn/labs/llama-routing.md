@@ -34,6 +34,8 @@ sources:
 
 本实验用三个二维输入和三个小专家做路由，再用九个位置做注意力。它们分别验证Llama 4公开实现中的两种条件计算。共享分支、尺寸和数据是原创设置，没有加载真实模型；RoPE的基础旋转与GQA展开可先做 [Lab 43对应主线](/zh-cn/course/09-modern-architectures/rotary-and-long-context)。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/46-llama-routing`。
+
 ## 1. 先选专家，再把输入缩放
 
 设一个输入$x=[1,-0.4]$，路由矩阵为：

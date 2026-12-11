@@ -38,6 +38,8 @@ sources:
 
 所有候选答案都在代码里明确构造，没有假装由Gemini生成。实验真实运行的是检索规则和统计程序；它不测Gemini能力，也不训练模型。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/42-gemini-evaluation`。
+
 ## 运行并打开结果
 
 使用Python3.10或更新版本，无需安装额外包。在仓库根目录运行：

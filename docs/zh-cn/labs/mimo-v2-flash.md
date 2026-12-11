@@ -34,6 +34,8 @@ sources:
 
 本实验运行普通Python算术。分数、value和三个token的概率由我们构造；KV尺寸来自固定报告与配置。输出没有模型生成、训练曲线或硬件吞吐测量。它验证的是机制和计算关系，完整MOPD还需要真实模型、领域教师、轨迹、奖励与训练系统。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/19-mimo-v2-flash`。
+
 ## 1. 准备并保留结果
 
 确认已经安装Python 3.12。在仓库根目录打开终端，先检查版本，再运行：

@@ -38,6 +38,8 @@ sources:
 
 本实验不加载模型，而是把这些问题化成三组能手算的账：参数矩阵、K/V缓存、候选答案。最后单独提供本地模板检查，看看思考开关实际改变了什么文本。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/24-qwen3`。
+
 ## 准备好代码与固定资料
 
 默认部分只需要Python 3.12标准库。八份公开配置已经放在`labs/24-qwen3/configs/`，`sources.json`记录型号、来源URL、固定提交和SHA256。它们是2025首发命名型号在2025-07固定提交下的文件，不是当代所有Qwen模型配置。

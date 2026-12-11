@@ -37,6 +37,8 @@ sources:
 
 输入都是程序里明确写出的原创小数组。实验不下载模型权重，不执行上游模型代码，也没有语言生成成绩。结果用于验证公式和数据流。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/35-kimi-k3`。
+
 ## 运行
 
 在仓库根目录使用Python和PyTorch。参考运行使用Python3.12.10、PyTorch2.8.0+cpu、float64、单线程。已有兼容依赖时省略安装。

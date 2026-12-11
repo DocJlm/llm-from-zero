@@ -38,6 +38,8 @@ K2的规模很大，验证其中的矩阵操作却可以很小。我们先拿一
 
 所有输入、权重和奖励都明确写在程序里。这里没有训练语言模型、下载K2权重或执行工具任务，输出数字仅用于核验相应公式与条件。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/33-kimi-k2`。
+
 ## 运行与文件
 
 在仓库根目录使用Python和兼容的PyTorch环境。参考版本为Python3.12.10、PyTorch2.8.0+cpu。依赖已满足时，无需重复安装。

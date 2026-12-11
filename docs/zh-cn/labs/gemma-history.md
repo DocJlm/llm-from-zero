@@ -38,6 +38,8 @@ sources:
 
 数组是本实验原创构造，全部计算使用CPU float64。它们用来验证公式和数据流，不代表Gemma输出，也没有训练完整语言模型。除了四个学生logits的一次梯度更新，其余模块都使用固定输入与固定矩阵。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/36-gemma-history`。
+
 ## 1. 运行并保存一份新结果
 
 代码位于仓库的`labs/36-gemma-history/`：

@@ -34,6 +34,8 @@ sources:
 
 这个实验先用四道虚构题计算评测分数，再计算代码测试的奖励、MTP的目标位置和公开模型的内存分项。前两组数据由我们构造，位置表来自明确索引规则，内存来自公开形状的条件估算。它们都不是MiMo真实答题成绩或训练日志。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/18-mimo-evidence`。
+
 ## 准备与运行
 
 只需要Python 3.12标准库，不装PyTorch，不下载模型。若还不熟悉终端，先从[系统课程](../course/)中的“电脑与 Python”开始。在仓库根目录执行：

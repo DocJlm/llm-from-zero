@@ -39,6 +39,8 @@ sources:
 
 本实验不需要下载十亿级权重。我们用几个能手算的数组，把这两件容易想当然的事跑一遍。最后读取六份发布配置的标量维度，算参数和缓存；算大模型的形状，不分配大模型矩阵。
 
+下载[模型家族实验包](/labs/model-family-experiments/model-family-experiments.zip)并解压。在能看到 `START.txt` 和 `labs` 的文件夹打开终端，这就是下文运行命令的根目录。本节的程序在 `labs/47-olmo-training`。
+
 ## 1. 准备环境，保存第一份报告
 
 完整文件位于仓库的`labs/47-olmo-training/`。使用Python 3.12与PyTorch 2.8.0 CPU；如果还不熟悉虚拟环境，先完成电脑与Python主线的环境配置。可以在已经激活的独立环境里安装CPU版：
