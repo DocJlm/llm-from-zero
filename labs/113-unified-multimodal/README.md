@@ -72,6 +72,8 @@ python -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py train --sh
 
 ## 验证选点与条件对照
 
+固定共享骨干、完整亮度、种子 11 后重跑的 2,000 次 CPU 更新，保存了从 200 到 2,000 的十个检查点。用标准库重算 6,720 条验证预测，选中第 1,800 步。原来十二组的候选与胜出步数也已逐组复核。[实测包](../../docs/public/labs/checkpoint-selection/checkpoint-selection.zip) · [同一训练条件复做与十二组历史核对](../../research/first-edition-review/selection-steps-history.json)
+
 正式选点使用[完整计划入口](b_select_complete_v2.py)，先读[资格补充](B_SELECTION_ADDENDUM_V1.md)。它要求96个R都有格式有效、可评分输出，再按最弱Q/G/E、均值、R误差和较早步数排序。旧入口可能在Q/G/E相同时偏好只有很少R成功输出的低条件MSE，保留作历史；[补充检查](results/b-selection-coverage-v1.json)记录这个分母反例和修正。
 
 --runs须列出本作业全部十个预定validation目录；下面构造完整路径列表。程序先核每份候选的实际身份，再检查每个预定步数恰好出现一次。缺失、重复或多交均不产生选择结果。[十步实测与可下载的预测](../../docs/zh-cn/labs/unified-multimodal.md#ten-validation-steps)

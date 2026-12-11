@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from hashlib import sha256
 import json
+from math import fsum
 from pathlib import Path
 
 import data_eval_v1 as data
@@ -58,6 +59,11 @@ def curve(folder):
                 verify(path.is_relative_to((run/"raw").resolve()) and digest(path) == prediction["raw_sha256"],
                        f"raw output bytes differ at step {step}")
         actual = data.evaluate(scenes, requests, predictions, "validation")
+        # The published means were produced with compensated floating-point summation.
+        # Specify the reduction explicitly so an older interpreter can verify the same rows.
+        for task in ("R", "E"):
+            errors = [r["mse_RGB"] for r in actual["rows"] if r["task"] == task and "mse_RGB" in r]
+            actual["tasks"][task]["mse_mean_given_format"] = fsum(errors)/len(errors) if errors else None
         verify(actual == read(run/"metrics.json"), f"recomputed metrics differ at step {step}")
         tasks = actual["tasks"]
         valid = tasks["R"]
