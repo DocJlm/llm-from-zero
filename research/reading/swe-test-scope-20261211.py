@@ -36,10 +36,10 @@ def residue_tests(row):
     return dict(added=checks, statement=answers[0], solveset_mod8=answers[1], solveset_mod9=answers[2])
 
 
-def inspect():
+def inspect(benchmark=BENCHMARK, submissions=ROOT / ".references/claude-swe-20261211"):
     manifest = json.loads(MANIFEST.read_bytes())
-    assert sha256(BENCHMARK.read_bytes()).hexdigest() == manifest["benchmark"]["sha256"]
-    rows = pq.read_table(BENCHMARK, filters=[("instance_id", "in", [PYLINT, SYMPY])],
+    assert sha256(benchmark.read_bytes()).hexdigest() == manifest["benchmark"]["sha256"]
+    rows = pq.read_table(benchmark, filters=[("instance_id", "in", [PYLINT, SYMPY])],
                          columns=["instance_id", "test_patch", "problem_statement", "FAIL_TO_PASS", "PASS_TO_PASS"])
     by_id = {r["instance_id"]: r for r in rows.to_pylist()}
     assert len(rows) == len(by_id) == 2
@@ -56,7 +56,7 @@ def inspect():
     checked = 0
     for entry in manifest["artifacts"]:
         if entry["path"].endswith("/results/results.json"):
-            raw = (ROOT / ".references/claude-swe-20261211" / entry["path"]).read_bytes()
+            raw = (submissions / entry["path"]).read_bytes()
             assert sha256(raw).hexdigest() == entry["sha256"]
             assert set(by_id).isdisjoint(json.loads(raw)["resolved"])
             checked += 1

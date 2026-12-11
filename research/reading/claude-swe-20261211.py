@@ -74,8 +74,9 @@ def measure(cache=CACHE, fetch=False, check_text=True):
     if check_text:
         check_web_extracts(manifest)
     data = cache / "verified-test.parquet"
-    if cache == CACHE and not data.exists() and not fetch:
-        data = ROOT / ".references/devstral-20261108/verified-test.parquet"
+    previous = ROOT / ".references/devstral-20261108/verified-test.parquet"
+    if cache == CACHE and not data.exists() and not fetch and previous.is_file():
+        data = previous
     obtain(data, manifest["benchmark"], fetch)
     columns = pq.read_table(data, columns=["instance_id", "repo", "difficulty"]).to_pylist()
     by_id = {row["instance_id"]: row["repo"] for row in columns}
