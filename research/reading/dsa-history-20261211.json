@@ -1,0 +1,580 @@
+{
+  "source_stages": [
+    {
+      "repo": "deepseek-ai/DeepSeek-V3.1-Terminus",
+      "revision": "19510d6dc61f79dbd925bd51ee8a9081c509a4b6",
+      "config": {
+        "num_hidden_layers": 61,
+        "num_attention_heads": 128,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "index_topk": null,
+        "index_head_dim": null,
+        "index_n_heads": null
+      }
+    },
+    {
+      "repo": "deepseek-ai/DeepSeek-V3.2-Exp",
+      "revision": "194c67e12b1b0d6df0ef373ddcf215bc84027409",
+      "config": {
+        "num_hidden_layers": 61,
+        "num_attention_heads": 128,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "index_topk": 2048,
+        "index_head_dim": 128,
+        "index_n_heads": 64
+      }
+    },
+    {
+      "repo": "deepseek-ai/DeepSeek-V3.2",
+      "revision": "a7e62ac04ecb2c0a54d736dc46601c5606cf10a6",
+      "config": {
+        "num_hidden_layers": 61,
+        "num_attention_heads": 128,
+        "kv_lora_rank": 512,
+        "qk_rope_head_dim": 64,
+        "index_topk": 2048,
+        "index_head_dim": 128,
+        "index_n_heads": 64
+      }
+    }
+  ],
+  "torch": "2.9.1+cpu",
+  "device": "cpu",
+  "source_calls": {
+    "before": {
+      "Indexer": [
+        "apply_rotary_emb(q_pe, freqs_cis)",
+        "apply_rotary_emb(k_pe.unsqueeze(2), freqs_cis)"
+      ],
+      "MLA": [
+        "apply_rotary_emb(q_pe, freqs_cis)",
+        "apply_rotary_emb(k_pe.unsqueeze(2), freqs_cis)"
+      ]
+    },
+    "after": {
+      "Indexer": [
+        "apply_rotary_emb(q_pe, freqs_cis, False)",
+        "apply_rotary_emb(k_pe.unsqueeze(2), freqs_cis, False)"
+      ],
+      "MLA": [
+        "apply_rotary_emb(q_pe, freqs_cis)",
+        "apply_rotary_emb(k_pe.unsqueeze(2), freqs_cis)"
+      ]
+    }
+  },
+  "rotary": {
+    "before": {
+      "query": [
+        -0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "keys": [
+        [
+          1.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "scores": [
+        1.0,
+        0.0
+      ],
+      "chosen": 0,
+      "same_position": [
+        -1.0,
+        1.0
+      ]
+    },
+    "after": {
+      "query": [
+        -0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "keys": [
+        [
+          1.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "scores": [
+        0.0,
+        1.0
+      ],
+      "chosen": 1,
+      "same_position": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  "masking": {
+    "index_scores": [
+      [
+        1,
+        3,
+        2,
+        4
+      ],
+      [
+        2,
+        1,
+        4,
+        3
+      ],
+      [
+        1,
+        4,
+        2,
+        3
+      ],
+      [
+        4,
+        2,
+        3,
+        1
+      ]
+    ],
+    "main_logits": [
+      [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      [
+        2.0,
+        -1.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "cases": [
+      {
+        "budget": 1,
+        "position": 0,
+        "visible": [
+          0
+        ],
+        "masked_slots": 0,
+        "weights": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 1,
+        "position": 1,
+        "visible": [
+          0
+        ],
+        "masked_slots": 0,
+        "weights": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 1,
+        "position": 2,
+        "visible": [
+          1
+        ],
+        "masked_slots": 0,
+        "weights": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 1,
+        "position": 3,
+        "visible": [
+          0
+        ],
+        "masked_slots": 0,
+        "weights": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 2,
+        "position": 0,
+        "visible": [
+          0
+        ],
+        "masked_slots": 1,
+        "weights": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 2,
+        "position": 1,
+        "visible": [
+          0,
+          1
+        ],
+        "masked_slots": 0,
+        "weights": [
+          [
+            0.26894142136999516,
+            0.7310585786300049,
+            0.0,
+            0.0
+          ],
+          [
+            0.9525741268224334,
+            0.04742587317756679,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 2,
+        "position": 2,
+        "visible": [
+          1,
+          2
+        ],
+        "masked_slots": 0,
+        "weights": [
+          [
+            0.0,
+            0.26894142136999516,
+            0.7310585786300049,
+            0.0
+          ],
+          [
+            0.0,
+            0.26894142136999516,
+            0.7310585786300049,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 2,
+        "position": 3,
+        "visible": [
+          0,
+          2
+        ],
+        "masked_slots": 0,
+        "weights": [
+          [
+            0.11920292202211755,
+            0.0,
+            0.8807970779778823,
+            0.0
+          ],
+          [
+            0.8807970779778823,
+            0.0,
+            0.11920292202211755,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 3,
+        "position": 0,
+        "visible": [
+          0
+        ],
+        "masked_slots": 2,
+        "weights": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 3,
+        "position": 1,
+        "visible": [
+          0,
+          1
+        ],
+        "masked_slots": 1,
+        "weights": [
+          [
+            0.26894142136999516,
+            0.7310585786300049,
+            0.0,
+            0.0
+          ],
+          [
+            0.9525741268224334,
+            0.04742587317756679,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 3,
+        "position": 2,
+        "visible": [
+          1,
+          2,
+          0
+        ],
+        "masked_slots": 0,
+        "weights": [
+          [
+            0.09003057317038045,
+            0.2447284710547976,
+            0.6652409557748218,
+            0.0
+          ],
+          [
+            0.8437947344813396,
+            0.042010066134066056,
+            0.1141951993845945,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 3,
+        "position": 3,
+        "visible": [
+          0,
+          2,
+          1
+        ],
+        "masked_slots": 0,
+        "weights": [
+          [
+            0.09003057317038045,
+            0.2447284710547976,
+            0.6652409557748218,
+            0.0
+          ],
+          [
+            0.8437947344813396,
+            0.042010066134066056,
+            0.1141951993845945,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 4,
+        "position": 0,
+        "visible": [
+          0
+        ],
+        "masked_slots": 3,
+        "weights": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 4,
+        "position": 1,
+        "visible": [
+          0,
+          1
+        ],
+        "masked_slots": 2,
+        "weights": [
+          [
+            0.26894142136999516,
+            0.7310585786300049,
+            0.0,
+            0.0
+          ],
+          [
+            0.9525741268224334,
+            0.04742587317756679,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 4,
+        "position": 2,
+        "visible": [
+          1,
+          2,
+          0
+        ],
+        "masked_slots": 1,
+        "weights": [
+          [
+            0.09003057317038045,
+            0.2447284710547976,
+            0.6652409557748218,
+            0.0
+          ],
+          [
+            0.8437947344813396,
+            0.042010066134066056,
+            0.1141951993845945,
+            0.0
+          ]
+        ]
+      },
+      {
+        "budget": 4,
+        "position": 3,
+        "visible": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "masked_slots": 0,
+        "weights": [
+          [
+            0.03205860328008499,
+            0.08714431874203257,
+            0.23688281808991016,
+            0.6439142598879724
+          ],
+          [
+            0.6439142598879724,
+            0.03205860328008499,
+            0.08714431874203257,
+            0.23688281808991016
+          ]
+        ]
+      }
+    ]
+  },
+  "index_alignment": {
+    "dense": {
+      "ids": [
+        0,
+        1,
+        2
+      ],
+      "target": [
+        0.6000000000000001,
+        0.25,
+        0.15000000000000002
+      ],
+      "kl": 0.19134122909315268,
+      "gradient": [
+        -0.10000000000000009,
+        -0.14999999999999997,
+        0.25
+      ]
+    },
+    "sparse": {
+      "ids": [
+        0,
+        2
+      ],
+      "target": [
+        0.8,
+        0.2
+      ],
+      "kl": 0.13201295162677315,
+      "gradient": [
+        -0.24444444444444446,
+        0.0,
+        0.2444444444444444
+      ]
+    }
+  },
+  "warmup_tokens": 2097152000,
+  "sparse_tokens": 943718400000,
+  "scope": "Pinned RoPE helper and selection/masking statements on CPU with synthetic inputs. No FP8 operator, full model, benchmark or training run."
+}
