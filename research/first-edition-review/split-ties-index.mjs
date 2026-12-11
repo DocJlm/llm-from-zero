@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const studyControls = outputStem === 'study-controls'
+const answerUnits = outputStem === 'answer-units'
+const studyControls = outputStem === 'study-controls' || answerUnits
 const tokenFields = outputStem === 'token-fields' || studyControls
 const scoringEvidence = outputStem === 'scoring-evidence' || tokenFields
 const claudeRepairs = outputStem === 'claude-repairs' || scoringEvidence
@@ -404,6 +405,18 @@ if (studyControls) {
   expected.set('分到的那一半',zh+'labs/answer-routing#covered-outcomes')
   expected.set('能猜到第 128 步吗',zh+'papers/gpt4-scaling#predict-before-reveal')
   expected.set('亲手留下一次预测',zh+'papers/gpt4-scaling#forecast-download')
+}
+if (answerUnits) {
+  const zh = '/llm-from-zero/zh-cn/'
+  expected.set('八个对勾能摆出多少种成绩单',zh+'papers/o1-learning-to-reason#eight-ticks')
+  expected.set('哪两组会改判',zh+'papers/o1-learning-to-reason#tie-order')
+  expected.set('每次都答对八成',zh+'models/openai-reasoning#same-margins')
+  expected.set('抄下同一串编号',zh+'models/deepseek-r1#copy-the-ids')
+  expected.set('四十张错票集中到什么程度',zh+'papers/deepseek-r1#forty-wrong')
+  expected.set('为什么能差十八个百分点',zh+'papers/chartqa#one-chart-one-vote')
+  expected.set('就一定有五个不同问题吗',zh+'papers/chartqa#identical-rows')
+  expected.set('最多会改错几道旧题',zh+'models/claude-vision#changed-answers')
+  expected.set('返回了整数',zh+'course/02-computer-python/exceptions-and-debugging#type-or-count')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-11 四次作答与一幅图该占多少分
+
+[四份交互练习和 19 个解答](research/first-edition-review/answer-units.md)已接入 o1、R1、ChartQA、Claude 视觉、Lab192 和四节课。新增一份读者复算包。[答签、词表和题号](research/reading/answer-units-20261211.md)已对回原件和程序，另复查[第八章清理文本后的位置与三套分词器](research/reading/r1-offsets-20261211.md)。普通构建与本地分包已核 605 个检索词和 172 个 ZIP。图表选择器的连续变动另有修复，修订后普通构建通过 618 项测试，三个屏宽下共查 3,072 次切换。分包仍对应修订前版本。
+
+[四类正文清单](research/first-edition-review/answer-units-entries.json)中还有 35 个无折叠框页面要按实际题型单独核。下一批优先对照 Molmo、SmolVLM、两篇带读及 Lab194、195 的图像坐标和题解，区分原图、切块和模型回答。继续按[首版清单](research/first-edition-remaining-20261021.md)保留外部练习、原件复查、时效、分发许可与正式发布验收等未结项。
+
 ## 2026-12-11 先写下预测，再看训练的后半程
 
 [五组 CPU 续训、换题和声音练习](research/first-edition-review/study-controls.md)已接入 GPT‑4 带读、GPT‑4o 与 GPT‑5 专题、Lab191 及三节课。五份预测先提交，随后恢复训练到第 128 步，另从下载包复跑。三项交互、171 个 ZIP、596 条检索与 180 节课的双向导航有实查记录。看图发现纵轴数字折行，修订后在普通版再次通过 618 项测试，另核 18 组布局。分包仍是修订前的本地预演。
