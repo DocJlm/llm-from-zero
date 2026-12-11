@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+## 2026-12-11 分词编号、读写量、量化范围与练习复核
+
+[分词、融合与乘数的两版检查](first-edition-review/token-fields.md)覆盖第五、十、十二、十三编和 Llama 专题、带读与实验。网页和两个读者包逐项核对了 24 种分词、16 种读写、4 种量化状态。普通版与本地分包核到 170 个 ZIP、591 条查询和 180 节课的双向翻页。随后修正窄屏小数换行和 Magistral 题面，另在普通版跑过 618 项测试和 36 组数字布局。站点仍为本地预演。
+
+[四类正文的折叠入口](first-edition-review/exercise-entries.md)已分别检查原稿的 2,644 个标题与组件增加的 239 个框，另用 Lab114 复算第十六编末课的六题，包括提交前后退出再重试。下一批从[GPT‑4o、GPT‑5 路由和 GPT‑4 外推的页末解法](first-edition-review/exercise-openai.md)接回读者正文，继续审查无折叠框页面的练习与解答。保留[首版清单](first-edition-remaining-20261021.md)里的来源、时效、外部练习与语音分发等未结项。
+
 ## 2026-12-11 测试日志、微调两项检查和 Datawhale 专题图
 
 [两种本地构建的核验](first-edition-review/scoring-evidence.md)覆盖第十编三课、第十四编、Claude 专题、复查带读和 [Lab165](../docs/zh-cn/labs/repair-submissions.md#ten-names)。两种构建各自下载两个实验包，核对八项评分输入、79 个固定文件、15 组标签与恢复算例和训练集 24 条对话。618 项测试通过，586 条检索的前 16 名逐位一致，168 个读者包与 180 节课的双向翻页均已核对。预演留在本地。已核对 [llm-algo-leetcode 指定目录下 101 件 SVG](reading/algo-topic-gallery-20261211.md)，另有[量化的 12 格](reading/algo-quant-20261211.md)及[编译的 6 格](reading/algo-compiler-20261211.md)的实际执行范围。

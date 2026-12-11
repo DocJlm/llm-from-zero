@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const scoringEvidence = outputStem === 'scoring-evidence'
+const tokenFields = outputStem === 'token-fields'
+const scoringEvidence = outputStem === 'scoring-evidence' || tokenFields
 const claudeRepairs = outputStem === 'claude-repairs' || scoringEvidence
 const dsaReader = outputStem === 'dsa-reader' || claudeRepairs
 const historyState = outputStem === 'history-state' || dsaReader
@@ -386,6 +387,14 @@ if (scoringEvidence) {
   expected.set('为什么少了一次预测',unit+'chat-templates-and-labels#lost-target')
   expected.set('增量还会再加一次吗',unit+'lora-low-rank-updates#reload-once')
   expected.set('双轮对话为什么要从两个位置数起',unit+'small-sft-training#two-replies')
+}
+if (tokenFields) {
+  const zh = '/llm-from-zero/zh-cn/'
+  expected.set('一只独木舟分三次才出现',zh+'course/05-text-language/unicode-and-utf8#canoe-bytes')
+  expected.set('换个分词器会读成什么',zh+'models/llama-history#same-id')
+  expected.set('引用消息结束标记时会发生什么',zh+'course/10-finetuning/chat-templates-and-labels#message-or-text')
+  expected.set('怎样逐笔数读写',zh+'course/12-training-systems/kernel-tiles#write-cuts')
+  expected.set('乘数怎么反而溢出了',zh+'course/13-inference-deployment/affine-quantization#small-weights')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
