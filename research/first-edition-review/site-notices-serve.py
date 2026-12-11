@@ -48,7 +48,7 @@ def check(mode,cli,folder,review="site-notices"):
             if review=="site-notices":
                 subprocess.run([sys.executable,"-B","-X","utf8",str(HERE/"site-notices-browser.py"),cli,str(port),mode],
                                cwd=ROOT,check=True)
-            elif review=="project-walk":
+            elif review in ("project-walk","record-weights"):
                 build.browser(cli,port,mode,folder)
             else:
                 build.browser(cli,port,mode)
@@ -85,7 +85,7 @@ def check(mode,cli,folder,review="site-notices"):
                 if review=="m4-cache":
                     build.paper_directory(cli,port,mode)
                     assert read(HERE/"paper-original-staged-browser.json")==read(HERE/"paper-original-ordinary-browser.json")
-                if review in ("probe-storage","nemotron-width","history-state","dsa-reader","claude-repairs","scoring-evidence","token-fields","study-controls","answer-units","view-controls","gradient-steps","rank-shares","glm-windows","glm-outputs","room-study","project-walk","adapter-reload","factuality-units"):
+                if review in ("probe-storage","nemotron-width","history-state","dsa-reader","claude-repairs","scoring-evidence","token-fields","study-controls","answer-units","view-controls","gradient-steps","rank-shares","glm-windows","glm-outputs","room-study","project-walk","adapter-reload","factuality-units","record-weights"):
                     source_links=build.sources(folder/"pages",mode)
                 write(HERE/(review+"-staged.json"),dict(commit=receipt["commit"],manifest=receipt["manifest_sha256"],
                       ordinary_report=digest(HERE/"site-notices-ordinary.json"),downloads=files,uploaded=False,
@@ -102,7 +102,7 @@ if __name__=="__main__":
     parser.add_argument("mode",choices=["development","staged"])
     parser.add_argument("cli")
     parser.add_argument("--folder",type=Path)
-    parser.add_argument("--review",choices=("site-notices","pythia-release","m4-cache","teacher-guard","probe-storage","nemotron-width","history-state","dsa-reader","claude-repairs","scoring-evidence","token-fields","study-controls","answer-units","view-controls","gradient-steps","rank-shares","glm-windows","glm-outputs","room-study","project-walk","adapter-reload","factuality-units"),default="site-notices")
+    parser.add_argument("--review",choices=("site-notices","pythia-release","m4-cache","teacher-guard","probe-storage","nemotron-width","history-state","dsa-reader","claude-repairs","scoring-evidence","token-fields","study-controls","answer-units","view-controls","gradient-steps","rank-shares","glm-windows","glm-outputs","room-study","project-walk","adapter-reload","factuality-units","record-weights"),default="site-notices")
     args=parser.parse_args()
     if args.mode=="development" and args.review!="site-notices":
         parser.error("This rehearsal uses the staged production output.")

@@ -12,7 +12,8 @@ import { makeLoader } from '../../docs/.vitepress/search-reuse.mjs'
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const read = name => JSON.parse(readFileSync(new URL(name,import.meta.url)))
 const parent = realpathSync(process.argv[2])
-assert.equal(dirname(parent),realpathSync('tmp'))
+const alt = process.env.LLM_BOOK_REVIEW_DIR
+assert.equal(dirname(parent),realpathSync(alt || 'tmp'))
 assert.match(basename(parent),/^pages-[a-zA-Z0-9]+$/)
 // A subsequent review can supply a different pair of receipts and frozen queries.
 const review = process.argv[3] ?? 'search-parts'
@@ -52,7 +53,8 @@ const supplemental = {
   'room-study': ['room-study',215],
   'project-walk': ['project-walk',219],
   'adapter-reload': ['adapter-reload',222],
-  'factuality-units': ['factuality-units',228]
+  'factuality-units': ['factuality-units',228],
+  'record-weights': ['record-weights',232]
 }
 assert.ok(review === 'search-parts' || Object.hasOwn(supplemental,review))
 const receipt = read('./'+review+'-stage.json')
@@ -109,7 +111,8 @@ async function check(root, serve) {
   return {json,asset,resources,responses,all,source:header.sourceSHA256}
 }
 
-const [a,b] = await Promise.all([check(resolve('docs/.vitepress/dist'),false),check(join(parent,'pages'),true)])
+const dist = alt ? resolve(alt,'normal') : resolve('docs/.vitepress/dist')
+const [a,b] = await Promise.all([check(dist,false),check(join(parent,'pages'),true)])
 assert.equal(a.source,normal.sourceSHA256 ?? normal.source)
 const old = a.all, fresh = b.all
 const ids = new Map(Object.entries(fresh.documentIds).map(([id,url])=>[url,Number(id)]))

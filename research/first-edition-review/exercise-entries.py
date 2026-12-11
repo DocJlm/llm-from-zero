@@ -129,7 +129,8 @@ def audit(dist):
             print(slug,repr(exc)[:115],flush=True)
             issues.append(slug)
     assert not issues,len(issues)
-    assert plain["course"]==[INLINE] and len(set(inline))==6
+    assert len(set(inline))==6
+    assert plain=={}, plain
     return dict(categories=stats,without_panels=plain,inline_titles=inline,
                 media_only=media_only,literal_backticks=backticks,content_sha256=signature.hexdigest())
 

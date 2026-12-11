@@ -1,5 +1,13 @@
 # 执行规格与进度
 
+## 2026-12-12 分组、缺分与小屏公式
+
+[练习记录检查器](../docs/zh-cn/labs/practice-audit.md#split-one-record)与 [TinyStories 实验](../docs/zh-cn/labs/tinystories-audit.md#hide-a-prompt)已接入 [110 种拆分与 64 种缺分对照](first-edition-review/record-weights-cases.json)。[第十六编末课](../docs/zh-cn/course/16-multimodal/multimodal-evidence-assistant.md#review-bounds)原六道练习保留位置并可逐项展开，补入待审范围。[两份小模型存档](reading/tinystories-storage-20261211.md)逐层核 16 张掩码，[另四项](reading/tinystories-pairs-20261211.md)分别完整读取并逐块核摘要，结论已写入[模型专题](../docs/zh-cn/models/tinystories.md#mask-storage)。没有运行模型或提交权重。
+
+[两套本地构建复核](first-edition-review/record-weights.md)覆盖 618 项测试、654 个检索词、184 个 ZIP、180 节双向翻页与四页收藏续读。窄屏核 3044 个折叠区块、6818 个行内公式段落和原先超宽的 24 个位置。两版仍有压缩后超过 500 kB 的文件提示。本轮预览在 [4271](http://127.0.0.1:4271/llm-from-zero/zh-cn/)，原 4270 仍指向前版。D 盘约余 2.7 GB，未清理既有临时目录。普通和预演构建使用 C 盘临时根 `C:/Users/___/AppData/Local/Temp/llm-zero-reading-j2ik14nr.e0u` 下的 `normal` 和 `pages-blCGBA`。此目录是缓存，换机后用当前提交重新生成。下一次另建空目录并按核查记录设置 `LLM_BOOK_REVIEW_DIR`。
+
+继续按[首版清单](first-edition-remaining-20261021.md)做各编技术审校、实际采用材料的图文核对和交付前的版本复查。六组 Hydro 作业和调试课件原文仍未取得。本轮检索未发现可以核实题面或课件全文的替代原件。Lab114 已有用户完整听核，语音公开分发依据未决。私有备份已持续推进，尚未公开或上传分包。
+
 ## 2026-12-11 两种计数与三个多模态练习
 
 [GPT-6 家族专题](../docs/zh-cn/models/gpt6-factuality.md)、[两份系统卡带读](../docs/zh-cn/papers/gpt62-system-cards.md)和 [Lab197](../docs/zh-cn/labs/factuality-units.md)已接入第十四编，保留 GPT-5 首发专题。四份系统卡仅作[指定图页对读](reading/gpt6-comparison-20261211.md)。从 ZIP 解压后，已在两种解释器上核对 6561 种四份回答组合和 270 对可行长度。另从[第十六编的三个读者包](reading/multimodal-units-20261211.md)逐帧、逐题、逐字复核，并将三个练习接入 Lab112 至 114。读者页新增共十八道自检题。

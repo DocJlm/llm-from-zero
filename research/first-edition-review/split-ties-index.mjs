@@ -11,9 +11,11 @@ import { tokenizeSearch } from '../../docs/.vitepress/search-tokenizer.mjs'
 
 const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
-const dist = resolve('docs/.vitepress/dist')
+const alt = process.env.LLM_BOOK_REVIEW_DIR
+const dist = alt ? resolve(alt,'normal') : resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const factualityUnits = outputStem === 'factuality-units'
+const recordWeights = outputStem === 'record-weights'
+const factualityUnits = outputStem === 'factuality-units' || recordWeights
 const adapterReload = outputStem === 'adapter-reload' || factualityUnits
 const projectWalk = outputStem === 'project-walk' || adapterReload
 const roomStudy = outputStem === 'room-study' || projectWalk
@@ -44,7 +46,7 @@ const shelfChart = outputStem === 'shelf-chart' || microbatches
 const r1Family = outputStem === 'r1-family' || shelfChart
 const routing = outputStem === 'reasoning-budgets' || r1Family
 const history = outputStem === 'gpt4-omni' || routing
-const base = 'http://127.0.0.1:' + (history ? '4270' : '4267') + '/llm-from-zero/'
+const base = 'http://127.0.0.1:' + (alt ? '4271' : history ? '4270' : '4267') + '/llm-from-zero/'
 let {asset} = read('../proof-pages-v1/production-search.json')
 if (history) {
   const indexes = readdirSync(join(dist,'assets/chunks')).filter(n => n.startsWith('@localSearchIndexroot.') && n.endsWith('.js'))
@@ -498,6 +500,13 @@ if (factualityUnits) {
   expected.set('画出了外接框就算定位成功吗',zh+'labs/video-generation#frame-counts')
   expected.set('同答对一百五十二题的是同一批图吗',zh+'labs/unified-multimodal#same-tally')
   expected.set('少引两个字符就能把分母改对吗',zh+'labs/multimodal-evidence-assistant#quote-boundary')
+}
+if (recordWeights) {
+  const zh = '/llm-from-zero/zh-cn/'
+  expected.set('拆开一行会多出一次达标吗',zh+'labs/practice-audit#split-one-record')
+  expected.set('两个平均数相等就没漏掉提示吗',zh+'labs/tinystories-audit#hide-a-prompt')
+  expected.set('还有两题没审完能给出什么范围',zh+'course/16-multimodal/multimodal-evidence-assistant#review-bounds')
+  expected.set('多出的三千多万字节装了什么',zh+'models/tinystories#mask-storage')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
