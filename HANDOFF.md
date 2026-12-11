@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-12 读者下载与 ZIP 校验总表
+
+资源页现在提供 189 个现用实验 ZIP 的 SHA-256 总表。点开[下载后的核对方法](http://127.0.0.1:4294/llm-from-zero/zh-cn/resources/#check-lab-zip)，可按自己的系统计算手中那份文件的摘要。普通版逐包下载并核过 189 份文件。另从目录进入分包的 50 篇正文，核对 62 处附件链接，并逐件下载全部 29 个附件，文件字节与清单相符。[下载与命令实测](research/first-edition-review/zip-checksums.md)
+
+网页输入 `fe3abf754`。普通版和[本地分包](http://127.0.0.1:4295/llm-from-zero/zh-cn/resources/#check-lab-zip)各核 548 页、12,978 处正文链接。619 项测试通过，676 次搜索的前 16 名逐位一致。两版在 390 像素的 Chromium 触屏模拟中都点开了总表。私有备份继续保留此前的来源、许可与公开验收待办。
+
+本地稳定预览目录为 `C:/Users/___/AppData/Local/llm-from-zero/previews/zip-checksums-fe3abf754`，分包目录 `pages-nObda6`。
+
 ## 2026-12-12 中文问答的阅读窗口与端点
 
 读者可以从第六编的因果注意力、第十五编的证据索引或 BGE 专题进入 BERT 带读和 Lab198。台大 HW7 原版 23 格、讲义 34 页文字和十页渲染已核。原验证集 4,131 道题，步长 150 时有 74 处标注跨窗，改到 100 时全部同窗。给定正确端点后，课程解码有 4,087 条逐字匹配。六组原创取件卡模型在 CPU 上完成，两种布局的 6,000 次留出预测可从包内逐项复算。另有当年 BERT 附录和公开遮词程序的短序列核查。[课程来源与逐题统计](research/reading/leedl-hw7-windows-20261212.md) · [实验与资源范围](research/first-edition-review/answer-windows.md) · [遮词位置与标签](research/reading/bert-mask-counts-20261212.md)

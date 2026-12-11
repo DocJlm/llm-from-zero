@@ -1,6 +1,7 @@
 """Follow book download links in a local Pages rehearsal, including the separately staged assets."""
 import argparse
 from collections import Counter, defaultdict
+from filecmp import cmp as files_equal
 from functools import partial
 from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -56,14 +57,14 @@ def anchors(folder, path):
     return parser.rows
 
 
-def inventory(stage):
+def inventory(stage, prefix="answer-windows"):
     normal, pages = stage.parent / "normal", stage / "pages"
-    proof = read(HERE / "answer-windows-stage.json")
+    proof = read(HERE / f"{prefix}-stage.json")
     assert digest(stage / "manifest.json") == proof["manifest_sha256"]
     manifest = read(stage / "manifest.json")
     assert not manifest["uploaded"]
     urls = {BOOK + item["path"]: item for item in manifest["release"]}
-    normal_inventory = {row["path"]: row for row in read(HERE / "answer-windows-downloads.json")["files"]}
+    normal_inventory = {row["path"]: row for row in read(HERE / f"{prefix}-downloads.json")["files"]}
     assert len(urls) == len(manifest["release"])
     for href, item in urls.items():
         row = normal_inventory[item["path"]]
@@ -158,6 +159,8 @@ def browser(stage, port, cli, entries, assets):
             saved = dest / row["name"]
             item = allowed[row["name"]]
             assert saved.is_file() and saved.stat().st_size == item["bytes"]
+            assert files_equal(saved, stage / "release" / item["name"], shallow=False), item["name"]
+            row["matches_staged_file_bytes"] = True
             row["sha256"] = digest(saved)
             row["bytes"] = saved.stat().st_size
             assert row["sha256"] == item["sha256"], row["name"]
@@ -170,9 +173,11 @@ if __name__ == "__main__":
     parser.add_argument("stage", type=Path)
     parser.add_argument("cli", type=Path)
     parser.add_argument("--port", type=int, default=4293)
+    parser.add_argument("--evidence-prefix", default="answer-windows")
+    parser.add_argument("--out", type=Path, default=HERE / "release-downloads.json")
     args = parser.parse_args()
     stage = args.stage.resolve(strict=True)
-    report, assets = inventory(stage)
+    report, assets = inventory(stage, args.evidence_prefix)
     print(len(report["pages"]), report["release_anchors"], len(assets), flush=True)
     report["browser"] = browser(stage, args.port, args.cli.resolve(strict=True), report["pages"], assets)
     report["scope"] = ("Parsed rendered Chinese main content in both builds. Opened each attachment-bearing page "
@@ -180,5 +185,6 @@ if __name__ == "__main__":
                        "The local browser intercepted the exact GitHub URL and redirected to the staged file over "
                        "loopback; public hosting, redirects and permissions remain to be verified at publication.")
     report["reader_script_sha256"] = digest(SCRIPT)
-    write(HERE / "release-downloads.json", report)
+    report["checker_sha256"] = digest(Path(__file__))
+    write(args.out, report)
     print(len(report["browser"]["visits"]), sum(row["bytes"] for row in report["browser"]["saved"]))
