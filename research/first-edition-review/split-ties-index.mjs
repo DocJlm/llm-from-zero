@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const projectWalk = outputStem === 'project-walk'
+const adapterReload = outputStem === 'adapter-reload'
+const projectWalk = outputStem === 'project-walk' || adapterReload
 const roomStudy = outputStem === 'room-study' || projectWalk
 const glmOutputs = outputStem === 'glm-outputs' || roomStudy
 const glmWindows = outputStem === 'glm-windows' || glmOutputs
@@ -481,6 +482,12 @@ if (projectWalk) {
   expected.set('两道题的交集在哪里',zh+'labs/capability-project#copy-overlap')
   expected.set('四处缺口落在哪些题上',zh+'labs/assistant-research#missing-places')
   expected.set('无依据作答为零',zh+'labs/research-reporting#zero-unsupported')
+}
+if (adapterReload) {
+  const zh = '/llm-from-zero/zh-cn/'
+  expected.set('哪一个输入能揭开重复相加',zh+'labs/research-question#find-repeat')
+  expected.set('提前取出的字典为什么跟着变了',zh+'labs/evidence-reading#early-dictionary')
+  expected.set('输出怎么多了五',zh+'labs/replication-target#extra-five')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
