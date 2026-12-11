@@ -110,3 +110,26 @@ sources:
 python -B -I -S labs/193-microbatch-reduction/step_math.py --trace sgd
 python -B -I -S labs/193-microbatch-reduction/step_math.py --trace adamw
 ~~~
+
+## 日志平均了，梯度在哪一行除以二？ {#bucket-or-log}
+
+想象两个进程都记下了 0.68 的日志。把两条日志再平均，仍是 0.68。训练真正要用的十二个梯度分量放在哪里？沿着固定版本的两个函数分开找。
+
+1. [日志汇总函数](https://github.com/huggingface/picotron/blob/59714b1bf25541dbeb6f5a721ed15f6d0768e786/picotron/utils.py#L94-L99)拿到一个损失数，另建一份单精度张量。最后一段的进程在组内求和，再除以组的大小。
+2. [梯度桶](https://github.com/huggingface/picotron/blob/59714b1bf25541dbeb6f5a721ed15f6d0768e786/picotron/data_parallel/bucket.py#L16-L57)把多项参数梯度放进一段连续存储。所有成员都准备好后，先把这段数组除以组的大小，再发起异步求和。[反向结束时的回调](https://github.com/huggingface/picotron/blob/59714b1bf25541dbeb6f5a721ed15f6d0768e786/picotron/data_parallel/data_parallel.py#L129-L165)等通信完成，把结果交回参数。
+
+两个进程时，这两处都会除以二。它们处理的是两份不同的数据。我们在同一份小网络上分别试了一只装十二个数的桶、两只各装六个数的桶，还给通信缓冲区换过单精度和双精度。五种目标分布、三种平均规则，两种容量和两种精度，共 60 组。日志汇总前后，逐项读取的参数梯度没有改变。相同精度下，这次换桶大小也没有改变结果。
+
+<details class="check-question"><summary>十二个数分两桶发送，每个数要除两次吗？</summary>
+
+每个参数在这次划分中只属于一只桶。两个进程对同一参数分别贡献 6 和 2，这个数所在的桶先在两端分别得到 3 和 1，再求和得到 4。另一只桶装着其他参数，不会再碰这个 4。把每个数按桶数再除一次会得到 2，已经换了缩放规则。
+
+</details>
+
+<details class="check-question"><summary>把一个桶拆成两个，发出的数据量也变成两倍吗？</summary>
+
+若只数每端交给梯度同步的数组，十二个单精度数合计 48 字节，分成两只桶就是各 24 字节。实际链路流量还与通信算法和协议有关。桶更小可能更早凑齐第一批可发送的数据，也会多启动通信。这里没有测耗时，不能凭两次数组相等推断哪一种更快。
+
+</details>
+
+[第十二编的双副本练习](../course/12-training-systems/data-parallel-training#half-on-one-side)给出另一条用 PyTorch DDP 取数的路径。同一组输入、同一条平均规则，两个实现的结果可以按分量对照。这里单独调用 Picotron 的分桶、反向钩子和日志函数，未运行原项目的完整训练任务。

@@ -61,6 +61,24 @@ Tülu 3 在 DPO 之后继续让策略采样回答。第 31 页图 18 给的是�
 
 8B 原版这一阶段用 PPO。模型卡中的 3.1 更新沿用同一 8B DPO 起点，改变最终强化学习阶段，使用 GRPO，并重新选过超参数。GRPO 可以在同一题的多份回答中比较得分。若所有回答得到相同奖励，这一组的奖励差就为零。把“没有单独训练的奖励模型”读作“没有奖励”，就会漏掉实际给反馈的检查程序。另外，名字里开头的 Llama 3.1 指基座，后面的 Tülu 3.1 才是这次后训练版本。[3.1 更新说明](https://huggingface.co/allenai/Llama-3.1-Tulu-3.1-8B/blob/46239c2d07db76b412e1f1b0b4542f65b81fe01f/README.md) · [组内比较怎样影响梯度](../labs/glm45-reward-gradients)
 
+### 两份回执都过关，组内还能区分谁更好？ {#receipt-credit}
+
+把同一道题交给两个人。要求是写出 `receipt`，并且末尾为 `FIN`。甲写一行 `receipt FIN`，乙第一行写 `FIN`，第二行才写 `receipt`。先决定用什么规则检查，再为两份回答各记一分或零分。
+
+<details class="check-question"><summary>检查原文与允许分别删行，得到的奖励差一样吗？</summary>
+
+严格检查时，甲得 1，乙得 0。两份都减去组内均值 0.5，得到 +0.5 和 −0.5。按[这份带读中实际运行的宽松规则](../papers/tulu-3#four-scores)，乙的原文能通过关键词检查，删掉最后一行又能通过结尾检查。每条要求可以各找一份通过的版本。于是甲、乙都得 1，减去均值后都变成 0。
+
+这是把评测结果拿来做奖励的自拟练习。这里用 1 和 0 方便手算，论文式 8 用 10 和 0。没有用这两份回执训练 Tülu。要看中心化后的数如何进入梯度，可以[换一个参数起点](../labs/glm45-reward-gradients#same-reward-new-start)。
+
+</details>
+
+<details class="check-question"><summary>把奖励头的一个读数复制成 128,264 份，就能接着写回执吗？</summary>
+
+若每个词都拿到同一个数，归一化后每个候选的概率都等于 $1/128264$。改变这个共同的数也不会改变分布。需要能为不同候选分别打分的输出头。两份 8B 文件的总字节差能帮助定位头部结构的变化，却不能证明其他矩阵的内容逐项相同。
+
+</details>
+
 ## 想重做其中一步，要准备多少资源？ {#policy-payloads}
 
 8B、70B、405B 最终策略的发布索引列出的张量载荷分别约为 14.958、131.417、755.961 GiB。8B 的数字可由 16,060,653,568 字节除以 $2^{30}$ 得到。这只核算发布文件中的张量。训练还要说明参数用哪种精度、是否同时保存参考模型、梯度与优化器状态，以及怎样按设备切分。七份所核模型卡把权重许可列为 Llama 3.1 Community License。[70B 发布件](https://huggingface.co/allenai/Llama-3.1-Tulu-3-70B/tree/cfc1d855e534a0b9b82a9cea6bf9e8dda30b10d7) · [405B 发布件](https://huggingface.co/allenai/Llama-3.1-Tulu-3-405B/tree/eac9accdae0f6d693c79f55b4d6ad792966c47ae)
