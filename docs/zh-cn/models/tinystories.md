@@ -9,7 +9,7 @@ family: TinyStories / TinyStories-Instruct
 versions:
   - 原报告v2，2023-05-24
   - 作者名下14个发布项的固定配置，2026-10-21核查
-sourceChecked: 2026-10-21
+sourceChecked: 2026-12-11
 code: labs/125-tinystories-audit/README.md
 prerequisites:
   - id: lab-count-model-parameters
@@ -30,13 +30,31 @@ sources:
     version: 2026-10-21获取14项TinyStories模型；逐项固定revision、config及文件元数据
   - title: TinyStories-1M配置
     url: https://huggingface.co/roneneldan/TinyStories-1M/blob/77f1b168e219585646439073245fe87e56b3023e/config.json
-    version: 配置全文；未读取权重张量
+    version: 配置全文，另对回固定存档中的字段与形状
   - title: TinyStories-33M模型卡
     url: https://huggingface.co/roneneldan/TinyStories-33M/blob/2ad0a164221b7c4d21cac7c46aec74f6f98dbfc8/README.md
     version: 模型卡全文；其超参与许可文字只按该发布项采用
   - title: 对应GPT-Neo实现
     url: https://github.com/huggingface/transformers/blob/04ab5605fbb4ef207b10bf2772d88c53fc242e83/src/transformers/models/gpt_neo/modeling_gpt_neo.py
     version: 4.28.1构造范围及绑定权重相关实现；4.28.0同文件字节一致；非全源码通读
+  - title: TinyStories-1M 固定发布文件
+    url: https://huggingface.co/roneneldan/TinyStories-1M/tree/77f1b168e219585646439073245fe87e56b3023e
+    version: 77f1b168，核权重存档、张量形状与逐层掩码
+  - title: TinyStories-1Layer-21M 固定发布文件
+    url: https://huggingface.co/roneneldan/TinyStories-1Layer-21M/tree/0d983335d1447a805aa0f4c0c440e257a0a87f44
+    version: 0d983335，流式核完整文件与每 8 MiB 分块的 SHA-256
+  - title: TinyStories-2Layers-33M 固定发布文件
+    url: https://huggingface.co/roneneldan/TinyStories-2Layers-33M/tree/f9cb5b1e9f9664843c179b9f7115d610c6df1be0
+    version: f9cb5b1e，流式核完整文件与每 8 MiB 分块的 SHA-256
+  - title: TinyStories-Instruct-1M 固定发布文件
+    url: https://huggingface.co/roneneldan/TinyStories-Instruct-1M/tree/91a21569cfb24446d543b05b7f6f273c84d028b5
+    version: 91a21569，核权重存档、张量形状与逐层掩码
+  - title: TinyStories-Instuct-1Layer-21M 固定发布文件
+    url: https://huggingface.co/roneneldan/TinyStories-Instuct-1Layer-21M/tree/1132ffe264bcb45bd0cb86c370f41e7442fdcef1
+    version: 1132ffe2，流式核完整文件与每 8 MiB 分块的 SHA-256
+  - title: TinyStories-Instruct-2Layers-33M 固定发布文件
+    url: https://huggingface.co/roneneldan/TinyStories-Instruct-2Layers-33M/tree/aa1f924af0f074107f4332bad240a57fd17b02af
+    version: aa1f924a，流式核完整文件与每 8 MiB 分块的 SHA-256
 ---
 
 # TinyStories模型专题：先认清拿到的是哪一个小模型
@@ -105,7 +123,36 @@ $$
 
 这些是配置与源码核算值，不是对下载权重逐张量验过的数字。论文脚注另提最常用约一万个token与512训练上下文；配置里的词表容量和位置容量并不直接回答原训练怎样选择token、保存了哪些张量。不能只凭两组数字不同，就把其中一组偷偷改成另一组。
 
-文件大小也不是参数数。以1M为例，3745984个FP32参数元素占14983936字节；该历史实现还构造每层2048×2048的布尔注意力遮罩，8层合33554432字节。遮罩是buffer，不是要用梯度学习的参数。序列化是否包含这些对象、有没有共享存储与其他开销，仍应读取实际文件确认；上面没有把文件长度倒算成实测内存。
+### 多出的三千多万字节装了什么 {#mask-storage}
+
+你下载了 [TinyStories-1M](https://huggingface.co/roneneldan/TinyStories-1M/tree/77f1b168e219585646439073245fe87e56b3023e)。刚数完的 3,745,984 个参数若都用单精度浮点数，每个占四字节，应该只需 14,983,936 字节。为什么 `pytorch_model.bin` 实际有 48,578,813 字节？打开[同样标作 1M 的指令版本](https://huggingface.co/roneneldan/TinyStories-Instruct-1M/tree/91a21569cfb24446d543b05b7f6f273c84d028b5)，文件大小竟然分毫不差。两个问题可以分开查。
+
+先核第一个。本书分别读取这两个固定版本的文件。下面是每个文件按实际成员长度拆出的账单。两个文件恰好可以共用这一张表。
+
+| 文件里有什么 | 怎样算 | 字节数 |
+| --- | --- | ---: |
+| 108 组参数 | 3,745,984 个数，每个四字节 | 14,983,936 |
+| 八张注意力掩码 | 每张 2048 行、2048 列，每格一字节 | 33,554,432 |
+| 八个遮挡分数 | 每层一个四字节数 | 32 |
+| 字段说明和版本 | 名称、位置、形状等 15,857 字节，版本另占 2 字节 | 15,859 |
+| 存档本身的开销 | 文件总长减去 126 个成员的长度之和 | 24,554 |
+| 合计 | 五项相加 | 48,578,813 |
+
+掩码是一张“这一行能看哪些列”的表。先只画四个位置，编号从 0 开始。为了看清变化，暂把局部窗口缩到两个位置，含当前位置。用 1 表示可以看，0 表示不可以看。
+
+~~~text
+          整段可见的过去和现在     局部只看最近两格
+位置 0          1 0 0 0                1 0 0 0
+位置 1          1 1 0 0                1 1 0 0
+位置 2          1 1 1 0                0 1 1 0
+位置 3          1 1 1 1                0 0 1 1
+~~~
+
+左边有十个 1，右边只有七个。若连 0 也逐格存，两边都得写十六格。回到这两个文件，局部窗口宽 256。第 256 行在整段注意力中可以看第 0 至 256 列，在局部注意力中只能看第 1 至 256 列。逐行重建后与文件逐字节对照，每个文件都有四张整段掩码和四张局部掩码，按层交替。每张整段掩码有 2,098,176 个 1，局部掩码有 491,648 个 1。它们各自仍要存 4,194,304 格。
+
+[GPT-Neo 的这段实现](https://github.com/huggingface/transformers/blob/04ab5605fbb4ef207b10bf2772d88c53fc242e83/src/transformers/models/gpt_neo/modeling_gpt_neo.py#L136-L147)把这张表和另一个标量登记成缓冲区。每张表在同一层的十六个头之间共用，文件里没有再乘十六。另一个容易漏看的地方是[输出层的保存规则](https://github.com/huggingface/transformers/blob/04ab5605fbb4ef207b10bf2772d88c53fc242e83/src/transformers/models/gpt_neo/modeling_gpt_neo.py#L662-L676)。模型构造了输出层，存档里却没有单列 `lm_head.weight`。清点文件时不要自行补上第二份词嵌入。
+
+现在可以核第二个问题。两份文件的 16 个缓冲区逐项摘要相同，108 组同名参数的摘要却逐组不同。这说明每组参数都至少有字节不同，还不能说每个数字都变了，更不能从这里判断哪一份更会听指令。要估算运行时占用，还得另看加载方式、计算中的临时张量和[推理缓存](../course/13-inference-deployment/cache-allocation)。
 
 读[资源账本](/zh-cn/resources/memory-ledger)时也应区分：参数、梯度、优化器矩、激活、推理缓存和文件长度各有单位与生命周期。一个“文件几十MB”的描述不能直接成为训练显存承诺。
 
@@ -116,7 +163,14 @@ $$
 - TinyStories-1Layer-21M与TinyStories-Instuct-1Layer-21M声明相同的权重摘要。后者的`Instuct`拼写就是实际仓库名，不能自行补成另一个不存在的地址。
 - TinyStories-2Layers-33M与TinyStories-Instruct-2Layers-33M也声明相同的权重摘要。
 
-这里只验证了作者发布元数据，没有下载权重做字节验证。它已经足以提醒我们：不能把14个页面直接算成14个互相独立的权重对照。后续取得文件时，还要自己算摘要并检查构造与加载结果。即使权重相同，提示包装与解码设置不同也可能造成输出差异；这时研究的是使用条件变化。
+这两对可以再往前查一步。按四个仓库各自的固定版本，分别完整读取权重文件，每读满 8 MiB 算一次摘要，最后一块按剩余字节算。再对整份文件算一次 SHA-256。
+
+| 两个发布入口 | 每份字节数 | 实际比对 |
+| --- | ---: | --- |
+| [单层普通](https://huggingface.co/roneneldan/TinyStories-1Layer-21M/tree/0d983335d1447a805aa0f4c0c440e257a0a87f44)与[单层 Instuct](https://huggingface.co/roneneldan/TinyStories-Instuct-1Layer-21M/tree/1132ffe264bcb45bd0cb86c370f41e7442fdcef1) | 268,822,634 | 两个整文件摘要相同，33 个分块也逐一相同 |
+| [双层普通](https://huggingface.co/roneneldan/TinyStories-2Layers-33M/tree/f9cb5b1e9f9664843c179b9f7115d610c6df1be0)与[双层 Instruct](https://huggingface.co/roneneldan/TinyStories-Instruct-2Layers-33M/tree/aa1f924af0f074107f4332bad240a57fd17b02af) | 323,394,263 | 两个整文件摘要相同，39 个分块也逐一相同 |
+
+两对都能按同一对里的权重相同来安排对照。若词表、提示包装或解码设置改变，即使参数相同也可能给出不同的答案。这时研究的是使用条件。连同前面两份 1M 文件，十四个发布项中有六个做过权重文件核对，其余八个沿用发布者的元数据。十四项中有十二种**声明摘要**，不据此推断启动过十二次相互独立的训练。
 
 实际可以为每项保留六格记录：仓库ID、revision、配置SHA、权重SHA、分词器来源与revision、输入/解码协议。这个表使“我用的是同一个小模型”变成能够复查的话。
 
