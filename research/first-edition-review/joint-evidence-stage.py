@@ -18,6 +18,13 @@ STEM = "joint-evidence"
 RECEIPT = Path(__file__).with_suffix(".json")
 
 
+def rehearsal_root():
+    base_path = Path(os.environ.get("LLM_BOOK_REVIEW_DIR") or ROOT/"tmp")
+    if not base_path.is_absolute():
+        raise ValueError("LLM_BOOK_REVIEW_DIR must be absolute")
+    return base_path.resolve(strict=True)
+
+
 def tree(folder):
     assert folder.is_dir() and not folder.is_symlink()
     rows = []
@@ -56,7 +63,7 @@ def build():
     ids = inputs(normal["commit"])
     base.confirm(normal["commit"],head)
     assert inputs(head) == ids
-    work = ROOT/"tmp"
+    work = rehearsal_root()
     before = set(work.glob("pages-*"))
     cmd = ["npm.cmd" if os.name=="nt" else "npm","run","stage:pages","--",TAG]
     log = ROOT/".references"/STEM/"stage.log"
@@ -85,7 +92,7 @@ def build():
 
 def verify(folder):
     folder = folder.resolve(strict=True)
-    assert folder.parent == (ROOT/"tmp").resolve() and folder.name.startswith("pages-")
+    assert folder.parent == rehearsal_root() and folder.name.startswith("pages-")
     row = read(RECEIPT)
     assert digest(Path(__file__)) == row["runner"] and digest(Path(base.__file__)) == row["input_checker"]
     assert row["git_objects"] == inputs(row["commit"]) == inputs(row["regular"])

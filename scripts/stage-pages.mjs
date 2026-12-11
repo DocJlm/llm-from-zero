@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { setTimeout as delay } from 'node:timers/promises'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, copyFileSync, statSync,
   writeFileSync, constants } from 'node:fs'
-import { basename, dirname, join, resolve } from 'node:path'
+import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -81,7 +81,9 @@ export async function waitForSitemap(file, attempts = 600) {
 async function stage(tag) {
   const manifest = JSON.parse(readFileSync(join(root, 'scripts/pages-downloads.json'), 'utf8'))
   const { moves, excluded } = planDownloads(tag, manifest)
-  const work = join(root, 'tmp')
+  // The review can live on a different volume. Always create a new child.
+  const work = process.env.LLM_BOOK_REVIEW_DIR || join(root, 'tmp')
+  need(isAbsolute(work), 'LLM_BOOK_REVIEW_DIR must be absolute')
   mkdirSync(work, { recursive: true })
   const folder = mkdtempSync(join(work, 'pages-'))
   const outDir = join(folder, 'pages')

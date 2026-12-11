@@ -33,6 +33,10 @@ sources:
     version: 构造与初始化指定范围，另核默认权重绑定；非整个文件通读
 ---
 
+<script setup>
+import RecordWeights from '../../.vitepress/theme/components/RecordWeights.vue'
+</script>
+
 # 用CPU把TinyStories的模型身份与测量口径算清楚
 
 看到“1M”，先别把100万写进资源表。看到两个不同模型名，也先别把它们当成两次独立训练。这个实验让你从可复算的配置开始，再检查几种容易把结论带偏的数值口径。
@@ -77,11 +81,50 @@ python -B -X utf8 labs/125-tinystories-audit/audit.py --out labs/runs/my-tinysto
 
 ## 5 缺少一次评分，平均值会怎样偏移
 
-原创表中三个提示各有两次评分：9/9、3/3、6/6。平衡时按输出或按提示平均都得到6。第二个提示少一次3分后，按已取得的五条输出平均为33/5=6.6，先按提示平均仍为6。
+先看每个提示的两份答案各得了几分，再决定把每次评分还是每个提示算作一份。
 
 程序同时记录应有6条、取得5条、缺失1条。它不会把缺失补成0，也不会伪造第六次评分。按提示平均只是重新赋权，不自动消除“困难输出更容易评分失败”的偏差。
 
 可以把某个提示两次都设为`null`，观察哪些条件均值变得未定义、哪一种平均只覆盖剩下的提示。报告时保留这些分母，说明目标是同一提示的新采样还是新提示上的表现。这里没有模型输出或统计区间实验。
+
+### 两个平均数相等就没漏掉提示吗 {#hide-a-prompt}
+
+假设一次评测给三个提示各生成两份答案。第一组都得 9 分，第二组都得 3 分，第三组都得 6 分。这里的六个分数是本书设计的例子。先点“少一次 3 分”，再点“少一整组”。留意第二组在什么时候彻底退出计算。
+
+<RecordWeights mode="missing" />
+
+想用下载包复算，在 `labs/125-tinystories-audit` 里把 `examples-v1.json` 复制为 `missing-pair.json`。只改副本 `missingness_example` 中第二个提示的 `scores`，把 `[3, null]` 改成 `[null, null]`。`null` 表示没拿到分数。保留上面那组完整评分作对照。下载包里随附的旧版章节没有这段网页交互，这一步只需要它的输入和程序。
+
+~~~powershell
+python -B -X utf8 labs/125-tinystories-audit/audit.py --examples labs/125-tinystories-audit/missing-pair.json --out labs/runs/missing-pair
+~~~
+
+读取 `labs/runs/missing-pair/report.json` 里的 `missing_scores`。先看 `prompts` 各行的 `observed` 和 `observed_mean`，再读下面的两个平均数。重复试验时换一个新的输出目录。
+
+<details class="check-question"><summary>只少一次三分，哪个分母先变了？</summary>
+
+可见评分从六次降到五次，分数和从 36 降到 33。按输出平均是 $33/5=6.6$。三个提示仍然各有评分，先算每组均值仍是 9、3、6，再按提示平均为 6。少掉的那次三分没有被填成零。若填零，按输出平均会是 $33/6=5.5$，那是在回答另一个问题。
+
+</details>
+
+<details class="check-question"><summary>两个平均数都是 7.5，为什么还要查缺失？</summary>
+
+第二组的两个分数都不见了。原计划六份输出，取得四份，第二组的 `observed_mean` 为 `null`。按输出平均得到 $30/4$，按仍有分数的提示平均得到 $15/2$。两项相同，整个低分组却消失了。真实评测里看不到被遮住的值，不能由剩下两组推断第三组得几分。
+
+</details>
+
+<details class="check-question"><summary>三个提示都在，两种平均数就一定相同吗？</summary>
+
+只少一次三分已经给出了反例。设第 $i$ 组还有 $n_i$ 次评分，组内均值是 $m_i$。按输出平均时每组的分量是 $n_i$，按提示平均时每组的分量是 1。两次求和都只取还有分数的组，记这样的组数为 $K$。
+
+$$
+\bar m_{\mathrm{output}}=\frac{\sum_i n_i m_i}{\sum_i n_i},\qquad
+\bar m_{\mathrm{prompt}}=\frac{\sum_i m_i}{K}.
+$$
+
+如果每组都只留一个分数，两种平均又会相同。把六格全部遮住，两项都没有分母。对照[拆开一次练习](./practice-audit#split-one-record)，想想这次改变了记录的分组，还是改变了能看到的记录。
+
+</details>
 
 ## 6 把下一步写成一份完整研究协议
 

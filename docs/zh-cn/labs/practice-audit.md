@@ -22,6 +22,10 @@ sources:
     version: 2026-09-19 核查 parse_constant、object_pairs_hook 与默认行为
 ---
 
+<script setup>
+import RecordWeights from '../../.vitepress/theme/components/RecordWeights.vue'
+</script>
+
 # 做一个练习记录检查器：从数据文件到可信的报告
 
 学习助手收到一份练习记录。它先要知道：这份文件能否正确读取，有没有重复编号，题数是否合理，最后的“答对比例”究竟怎么算。
@@ -232,6 +236,49 @@ python -X utf8 -m unittest discover -s labs/04-practice-audit -p "test_*.py" -v
 | 失败时没有成功输出，已有报告内容不变 | 防止错误被包装成成功或破坏已有结果 |
 
 测试在临时目录中创建自己的文件，不需要修改你的个人记录。测试通过只覆盖这些明确行为，不代表程序自动适合任意规模或业务。
+
+## 拆开一行会多出一次达标吗 {#split-one-record}
+
+小林第一次答对了 8 道，恰好达到 80%。假如她中途休息，前五题和后五题各记一次，老师会在达标栏里打几个勾？
+
+先选 `r001`，让前一条分到 5 题、答对 4 题。再把答对数从 4 推到 5。看清楚后一条少了什么。下面模拟如何分配原来的计数，不会改动你的文件。
+
+<RecordWeights mode="split" />
+
+在下载包里也试一遍。复制 `labs/04-practice-audit/data/practice.jsonl`，把副本命名为 `split.jsonl`，放在原文件旁。只把副本的第一行替换成下面两行，后面三行原样保留。
+
+~~~jsonl
+{"id":"r001a","learner":"小林","question_count":5,"correct":4}
+{"id":"r001b","learner":"小林","question_count":5,"correct":4}
+~~~
+
+在能看到 `labs` 的目录里运行下面的命令。再把两行末尾的 `correct` 分别改成 5 和 3，重新运行。对照报告中的 `total_questions`、`total_correct`、`accuracy` 和 `met_count`。
+
+~~~shell
+python -B -X utf8 labs/04-practice-audit/audit.py --input labs/04-practice-audit/data/split.jsonl
+~~~
+
+<details class="check-question"><summary>为什么正确率没变，达标次数却变了？</summary>
+
+两张小卷都答对 4 题时，每张刚好 80%，都达标。改成前一张 5 题全对、后一张只对 3 题，只有前一张达标。再加上原本答对 10 题的 `r002`，全表达标次数从 3 次变成 2 次。两份报告仍然都是 40 题答对 28 题。
+
+</details>
+
+<details class="check-question"><summary>逐次平均和按题平均会一起变化吗？</summary>
+
+原来逐次平均是 $(80+100+20+60)/4=65$，单位是百分数。拆成两次各对四题后，逐次平均是 $(80+80+100+20+60)/5=68$。如果第一条全对、第二条对三题，前两项改为 100 和 60，平均仍是 68%。按题算，三份报告都是 70%。网页额外展示了逐次平均，命令行的 `accuracy` 按题计算。
+
+还可以选 `r004`，把 9 道对题全放到前 9 题，后 6 题全错。达标次数增至 3 次，逐次平均却降到 60%。每次练习长短不同，两种平均就给了每道题不同的分量。
+
+</details>
+
+<details class="check-question"><summary>只有原始四行，能知道小林先做对了哪几题吗？</summary>
+
+不能。原记录只写了题数和答对数，两种分法都说得通。若要追查休息前后的表现，先记题号、作答次序和分段位置。不能拿刚才构造的两行补写小林的真实经历。
+
+</details>
+
+到[一次回答里的多条断言](./factuality-units)再试一次。那里的问题换成了每张卡是否至少有一条错，依然要先说清楚一行代表什么。
 
 ## 做完后留下什么
 
