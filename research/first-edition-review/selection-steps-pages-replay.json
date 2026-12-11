@@ -1,0 +1,188 @@
+{
+  "base": "http://127.0.0.1:4289/llm-from-zero/",
+  "zip_sha256": "8195b2c711f62de7732af6b87781e4d3873397a95667c3715d2c8be3e191bc44",
+  "zip_members": 2950,
+  "stdlib_environment": [
+    "3.12.16",
+    []
+  ],
+  "table_sha256": "038704f79901f9b0acb4ea3dc658929a217a60cf9492b13ba1f731a2ff83342a",
+  "real_chosen": 1800,
+  "validation_steps": [
+    200,
+    400,
+    600,
+    800,
+    1000,
+    1200,
+    1400,
+    1600,
+    1800,
+    2000
+  ],
+  "real_requests": 6720,
+  "reconstruction_and_image_tensors": 2880,
+  "eligibility_fixture_cases": [
+    {
+      "case": "all_steps",
+      "steps": [
+        200,
+        400,
+        600,
+        800,
+        1000,
+        1200,
+        1400,
+        1600,
+        1800,
+        2000
+      ],
+      "accepted": true,
+      "chosen": 200
+    },
+    {
+      "case": "reverse_order",
+      "steps": [
+        2000,
+        1800,
+        1600,
+        1400,
+        1200,
+        1000,
+        800,
+        600,
+        400,
+        200
+      ],
+      "accepted": true,
+      "chosen": 200
+    },
+    {
+      "case": "only_one",
+      "steps": [
+        200
+      ],
+      "accepted": false,
+      "message": "validation schedule mismatch: missing=[400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000], repeated=[], unexpected=[]"
+    },
+    {
+      "case": "omitted_600",
+      "steps": [
+        200,
+        400,
+        800,
+        1000,
+        1200,
+        1400,
+        1600,
+        1800,
+        2000
+      ],
+      "accepted": false,
+      "message": "validation schedule mismatch: missing=[600], repeated=[], unexpected=[]"
+    },
+    {
+      "case": "twice_800_instead_of_600",
+      "steps": [
+        200,
+        400,
+        800,
+        800,
+        1000,
+        1200,
+        1400,
+        1600,
+        1800,
+        2000
+      ],
+      "accepted": false,
+      "message": "validation schedule mismatch: missing=[600], repeated=[800], unexpected=[]"
+    },
+    {
+      "case": "extra_copy",
+      "steps": [
+        200,
+        400,
+        600,
+        800,
+        1000,
+        1200,
+        1400,
+        1600,
+        1800,
+        2000,
+        800
+      ],
+      "accepted": false,
+      "message": "validation schedule mismatch: missing=[], repeated=[800], unexpected=[]"
+    },
+    {
+      "case": "outside_schedule",
+      "steps": [
+        200,
+        400,
+        600,
+        800,
+        1000,
+        1200,
+        1400,
+        1600,
+        1800,
+        2200
+      ],
+      "accepted": false,
+      "message": "validation schedule mismatch: missing=[2000], repeated=[], unexpected=[2200]"
+    },
+    {
+      "case": "different_seed",
+      "steps": [
+        200,
+        400,
+        600,
+        800,
+        1000,
+        1200,
+        1400,
+        1600,
+        1800,
+        2000
+      ],
+      "accepted": false,
+      "message": "cannot mix training profiles or inference devices"
+    },
+    {
+      "case": "different_device_label",
+      "steps": [
+        200,
+        400,
+        600,
+        800,
+        1000,
+        1200,
+        1400,
+        1600,
+        1800,
+        2000
+      ],
+      "accepted": false,
+      "message": "cannot mix training profiles or inference devices"
+    },
+    {
+      "case": "incomplete_reconstruction",
+      "steps": [
+        200,
+        400,
+        600,
+        800,
+        1000,
+        1200,
+        1400,
+        1600,
+        1800,
+        2000
+      ],
+      "accepted": false,
+      "message": "R must have 96 format-valid, scored outputs; missing failures are not low MSE"
+    }
+  ]
+}

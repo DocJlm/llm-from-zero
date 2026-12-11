@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-12 十个检查点的完整选择
+
+Lab113 的正式选择器 v2 按真实步数核对整个计划。独立复做共享骨干、保留亮度、种子 11 的 2,000 步 CPU 训练，十个检查点的 6,720 条验证预测可从网页下载并重算。完整清单选第 1,800 步；少交、重复或多交均拒绝。此前十二组的 120 个候选已经用新版逐一核对，十二组的选点均与原先冻结记录一致。三个未安装第三方包的 Python 环境输出了同一张表，其中一个使用 32 位解释器。[选点与实跑范围](research/first-edition-review/selection-steps.md)
+
+当前普通预览与本地分包绑定 `a25e34655`，稳定预览根 `C:/Users/___/AppData/Local/llm-from-zero/previews/selection-steps-464d276eb1`，分包目录 `pages-d58ekt`。两版各核 546 个目录页、12,951 处本地正文链接；普通预览实取 188 个 ZIP。618 项测试通过，672 个搜索查询的前 16 名一致。[打开选点练习](http://127.0.0.1:4288/llm-from-zero/zh-cn/labs/unified-multimodal#ten-validation-steps) · [网页核验](research/first-edition-review/selection-steps-verified.json)
+
 ## 2026-12-12 补齐三个多模态实验页的扩展程序
 
 Lab112、113、114 已补齐此前逐页比对发现的七个扩展程序，另给出生成定位材料的命令。两个构建的下载包均从新目录运行。Lab112 生成 96 个视频计划项，Lab113 生成 12 个训练计划项和 1,446 个模型评测计划项；这些均没有启动模型作业。Lab114 从两张图与两段纯音构建十个视图，49 项定位检查通过。[实验结果与范围](research/first-edition-review/multimodal-plans.md)
