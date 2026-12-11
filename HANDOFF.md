@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-11 同一张全景重复三次，空桌面从答 1 变成答 0
+
+[Lab194、195 及四个关联入口](research/first-edition-review/view-controls.md)新增 12 道带解答的题和一份补充包。SmolVLM 的四张原图做了五组对照，[20 次本地生成与 608 次指点评分](research/reading/smolvlm-cross-20261211.md)分开登记。20 次中有八次重跑原条件。从压缩包另行重跑，结果逐字节相同。普通版和本地分包已核 611 项检索、173 个 ZIP 及两张表的窄屏阅读，图表选择器也在两版各核 3,072 次连续切换。没有上传预演件。
+
+[Lab193 的掩码与方向](research/reading/microbatch-angle-20261211.md)新核 255 种非空选择和 9,180 个梯度分量。下一批先把同一掩码下两个分量换号、另一掩码下两种平均各自下降而对方上升的例子接入微批实验与流水线带读。再按[四类入口](research/first-edition-review/view-controls-entries.json)核另有行内作业或解法的页面，勿用折叠框数量判定习题质量。[首版清单](research/first-edition-remaining-20261021.md)保留外部练习、事实与版本、来源及分发许可、正式上线等未结项。
+
 ## 2026-12-11 四次作答与一幅图该占多少分
 
 [四份交互练习和 19 个解答](research/first-edition-review/answer-units.md)已接入 o1、R1、ChartQA、Claude 视觉、Lab192 和四节课。新增一份读者复算包。[答签、词表和题号](research/reading/answer-units-20261211.md)已对回原件和程序，另复查[第八章清理文本后的位置与三套分词器](research/reading/r1-offsets-20261211.md)。普通构建与本地分包已核 605 个检索词和 172 个 ZIP。图表选择器的连续变动另有修复，修订后普通构建通过 618 项测试，三个屏宽下共查 3,072 次切换。分包仍对应修订前版本。

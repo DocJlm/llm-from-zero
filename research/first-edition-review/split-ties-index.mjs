@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const answerUnits = outputStem === 'answer-units'
+const viewControls = outputStem === 'view-controls'
+const answerUnits = outputStem === 'answer-units' || viewControls
 const studyControls = outputStem === 'study-controls' || answerUnits
 const tokenFields = outputStem === 'token-fields' || studyControls
 const scoringEvidence = outputStem === 'scoring-evidence' || tokenFields
@@ -417,6 +418,15 @@ if (answerUnits) {
   expected.set('就一定有五个不同问题吗',zh+'papers/chartqa#identical-rows')
   expected.set('最多会改错几道旧题',zh+'models/claude-vision#changed-answers')
   expected.set('返回了整数',zh+'course/02-computer-python/exceptions-and-debugging#type-or-count')
+}
+if (viewControls) {
+  const zh = '/llm-from-zero/zh-cn/'
+  expected.set('第二帧的两个编号互换',zh+'models/molmo-grounding#same-card-next-frame')
+  expected.set('两份各 540 张',zh+'papers/molmo-pixmo#why-point-first')
+  expected.set('多报一个点',zh+'labs/card-points#one-more-point')
+  expected.set('把切块开关打开',zh+'models/smolvlm#positions-per-view')
+  expected.set('两个行列标记各从一项换成九项',zh+'papers/smolvlm#location-spellings')
+  expected.set('把同一幅全景送进去三次',zh+'labs/smolvlm-views#same-panorama')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
