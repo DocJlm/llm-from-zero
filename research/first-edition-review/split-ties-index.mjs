@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const dsaReader = outputStem === 'dsa-reader'
+const claudeRepairs = outputStem === 'claude-repairs'
+const dsaReader = outputStem === 'dsa-reader' || claudeRepairs
 const historyState = outputStem === 'history-state' || dsaReader
 const nemotronWidth = outputStem === 'nemotron-width' || historyState
 const probeStorage = outputStem === 'probe-storage' || nemotronWidth
@@ -359,6 +360,20 @@ if (dsaReader) {
   expected.set('比值要不要参与求导', page+'ratio-gradient')
   expected.set('工具返回算新一轮吗', page+'tool-turn')
   expected.set('二月赛该抄哪个数', page+'which-contest')
+}
+if (claudeRepairs) {
+  const model = '/llm-from-zero/zh-cn/models/claude-repairs#'
+  const paper = '/llm-from-zero/zh-cn/papers/swe-test-scope#'
+  expected.set('两份名单相减', model+'pair')
+  expected.set('模型手边的工具变过几次', model+'tools')
+  expected.set('减去哪个数才有意义', model+'denominator')
+  expected.set('系统卡里', model+'hard')
+  expected.set('先圈出', paper+'sample')
+  expected.set('测试把一种写法当成了要求', paper+'name')
+  expected.set('测试多考了几件事', paper+'zero')
+  expected.set('模型若恰好知道那个名字呢', paper+'exposure')
+  expected.set('程序当时跑完了吗', paper+'resources')
+  expected.set('真实题号复算两份提交', '/llm-from-zero/zh-cn/labs/repair-submissions#verified')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

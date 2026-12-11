@@ -20,7 +20,7 @@ stage.RECEIPT = HERE / (STEM + "-stage.json")
 
 
 def sources(folder, mode, *, prior=PRIOR, stem=STEM, added_ids=("model-nemotron-latent-width",),
-            inherited=(), added_papers=()):
+            inherited=(), added_papers=(), inherited_papers=()):
     model = import_module("model-source-links")
     current = read(model.CATALOG)
     old_bytes = subprocess.check_output(["git","show",prior+":docs/.vitepress/theme/data/catalog.json"],cwd=ROOT)
@@ -61,6 +61,16 @@ def sources(folder, mode, *, prior=PRIOR, stem=STEM, added_ids=("model-nemotron-
     assert parent["new_public_response"]==digest(HERE/"probe-storage-new-original.json") and acl["url"]==probe["originalUrl"]
     added = dict(acl,papers=[dict(slug=probe["slug"],link=probe["originalUrl"],title=probe["originalTitle"])])
     paper_records = paper["records"] + [added]
+    for previous_stem, paper_id in inherited_papers:
+        entry, = [r for r in previous if r["id"] == paper_id and r["kind"] == "paper"]
+        response = HERE / (previous_stem + "-" + paper_id + ".json")
+        receipt = read(HERE / (previous_stem + "-sources.json"))
+        assert receipt["paper_responses"][paper_id] == digest(response)
+        article = read(response)
+        assert article["status"] == 200 and entry["originalTitle"] in article["title"]
+        assert article["url"] == entry["originalUrl"] and all(r["url"] != article["url"] for r in paper_records)
+        link = dict(slug=entry["slug"], link=article["url"], title=entry["originalTitle"])
+        paper_records.append(dict(article, papers=[link]))
     extra_responses = {}
     for entry in extra_papers:
         url = entry["originalUrl"]
@@ -71,6 +81,8 @@ def sources(folder, mode, *, prior=PRIOR, stem=STEM, added_ids=("model-nemotron-
             cache.mkdir(exist_ok=True)
             with requests.Session() as client:
                 article = model.probe(client, url, cache)
+                if article.get("status") == 200 and not article.get("title"):
+                    article = model.probe(client, url, cache, limit=384*1024, tag="-title")
             assert article["status"] == 200 and entry["originalTitle"] in article["title"]
             write(response, article)
         article = read(response)
@@ -78,13 +90,14 @@ def sources(folder, mode, *, prior=PRIOR, stem=STEM, added_ids=("model-nemotron-
         link = dict(slug=entry["slug"], link=url, title=entry["originalTitle"])
         paper_records.append(dict(article, papers=[link]))
         extra_responses[entry["id"]] = digest(response)
+    count = len(extra_papers) + len(inherited_papers)
     paper = dict(paper, catalog_sha256=digest(model.CATALOG), records=paper_records,
-                 pages=parent["paper_cards"] + len(extra_papers), urls=len(paper_records))
+                 pages=parent["paper_cards"] + count, urls=len(paper_records))
     renders=import_module("paper-original-links").rendered(folder,paper)
     expected_links = parent["article_links"].copy()
-    expected_links["exact"] += len(extra_papers)
+    expected_links["exact"] += count
     assert renders["article_links"] == expected_links and renders["directory_cards"] == paper["pages"]
-    assert paper["urls"] == parent["paper_urls"] + len(extra_papers)
+    assert paper["urls"] == parent["paper_urls"] + count
     result=dict(models=models,papers=renders["directory_cards"],paper_urls=paper["urls"],prior=prior,
                 prior_evidence=digest(HERE/"probe-storage-sources.json"),new_model_responses=len(fresh))
     if fresh:
@@ -93,6 +106,8 @@ def sources(folder, mode, *, prior=PRIOR, stem=STEM, added_ids=("model-nemotron-
         result.update(paper_responses=extra_responses, article_links=expected_links)
     if inherited:
         result["inherited_model_receipts"]={name:digest(HERE/(name+"-sources.json")) for name in inherited}
+    if inherited_papers:
+        result["inherited_paper_receipts"] = {name:digest(HERE/(name+"-sources.json")) for name, _ in inherited_papers}
     report=HERE/(stem+"-sources.json")
     if mode=="ordinary":
         write(report,result)

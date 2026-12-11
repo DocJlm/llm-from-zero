@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-11 Claude 的修复名单、两道题的测试范围与微调练习
+
+[Claude 的四份公开提交](docs/zh-cn/models/claude-repairs.md)与[SWE-bench Verified 复查带读](docs/zh-cn/papers/swe-test-scope.md)已从第十四、十五编和 [Lab165](docs/zh-cn/labs/repair-submissions.md#verified)接入。普通版和本地分包均核 24 种配对计数，下载后从 12 份固定文件重算。[本批网页检查](research/first-edition-review/claude-repairs.md)覆盖 543 个目录页、618 项测试、579 条检索和 166 个下载包，未发布。微调专题另补核[四张图与六个代码格](research/reading/algo-sft-20261211.md)，含 Lab53 合并恢复和 Lab54 单轮对话的 52 个监督目标。
+
+下一批可把已核的[八份历史测试输出与报告](research/reading/swe-output-20261211.md)、[排除名单里的读图失败](research/reading/swe-omissions-20261211.md)和[评分器的缺失、跳过对照](research/reading/swe-grading-20261211.md)加入读者练习。网页及 ZIP 当前只复算题号和字段。保留两个日志格式的差别，不用后来的代码版本冒充当时的运行版本。各家族的时效、教程外链、全书技术审校、Lab114 语音公开分发依据与发布验收见[首版清单](research/first-edition-remaining-20261021.md)。
+
 ## 2026-12-11 DeepSeek-V3.2 原文带读与 Claude 的逐题评测
 
 [新版带读及实验包检查](research/first-edition-review/dsa-reader.md)已从第九、十一和十五编、两篇家族页和 Lab14 接入。四个位置的交互、三条梯度路径、两次工具返回均从普通版和本地分包下载复算。[第 1 页和两张表的赛次冲突](research/reading/dsa-evaluation-20261211.md)保留原件差异。541 个目录页，含 143 篇带读。618 项测试通过，569 条检索的前 16 名逐位相同，165 个实验包已从本地站逐个核对。另有[十一张对齐图与四份练习](research/reading/algo-alignment-20261211.md)的实际阅读和执行记录。
