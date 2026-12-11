@@ -34,11 +34,15 @@ sources:
     version: 模型配置；另核同revision tokenizer长度声明
 ---
 
+<script setup>
+import GlmWindows from '../../.vitepress/theme/components/GlmWindows.vue'
+</script>
+
 # 先认清发布版本，再数KV缓存
 
 两个模型都叫9B，一个写128K，一个写1M。能否只把前者资源乘8？先把版本里的整数读出来：两者的KV组数也不同，因此完整窗口的缓存元素差16倍。这个结果依然不能告诉你需要哪张显卡，因为缓存只是总资源的一部分。
 
-本实验使用Python标准库，在CPU上数整数和很小的uint16占位缓冲；不下载模型或词表，也不执行上游代码。先保存可复核结果，再用网页交互改变条件。
+第一份程序使用 Python 标准库，在 CPU 上数整数和很小的 uint16 占位缓冲。第 3 节的补充实验用 PyTorch 比较缓存续接和完整重算。两者都不下载模型或词表。先保存可复核结果，再用网页交互改变条件。
 
 ## 1 下载、运行并保留输入
 
@@ -82,6 +86,46 @@ L层、批量B、已经处理T个token、G组KV、每组宽D、每元素s字节�
 
 输出预留也不等于实际已处理数量。预填充已给出第1个新token；产生总共256个新token时，通常再执行255次续接，最终缓存包含T+255个已处理token，最后生成的那个尚未送回。T+256是保守预留，测量时仍要核实际缓存长度。
 
+### 生成三个符号，缓存为什么只多两个位置？ {#three-outputs}
+
+给模型八个编号，让它接着写三个。每一步都把已经写出来的编号列在纸上，再圈出真正送进过模型的那几个。最后一行纸上有 11 个编号，圈却只有 10 个。
+
+[下载缓存与补空共用的实验包](/labs/glm-windows/glm-windows.zip)。在解压根目录用第一条命令看已存结果。后两条命令可以用 CPU 版 PyTorch 和 NumPy 重新生成并检查缓存报告。
+
+```sh
+python -B -I -S labs/126-glm-blank-infilling/short_cpu/read_runs.py
+python -B -X utf8 labs/128-chatglm-context-budget/cache_steps.py --out my-cache.json
+python -B -I -S labs/126-glm-blank-infilling/short_cpu/read_runs.py --cache my-cache.json
+```
+
+这次用两层很小的注意力网络实际做续接。每层有 8 个查询头，每个头宽 4。模型用固定的随机权重，词表只有 32 个编号。程序每步都选分数最高的编号。一条路径保留 K 和 V，另一条丢掉缓存，从第一个位置重新算。两条路径逐层对照 K 和 V，还比较全部 32 个候选分数。
+
+<GlmWindows mode="cache" />
+
+<details class="check-question"><summary>提示长 8、用两组 K/V，选出 18 时缓存里有 18 吗？</summary>
+
+这里问刚选出的那个 18 是否已经回送。八个输入先给出 4，回送 4 后给出 18。此刻缓存有 9 个位置。要再得到 24，才把 18 送回去。此时已处理 10 个位置，24 仍在缓存外。
+
+</details>
+
+<details class="check-question"><summary>同样十个位置，为什么这里要 2,560 字节？</summary>
+
+K 和 V 各一份，2 层，10 个位置，2 组，每组 4 个数。为了仔细核对差异，小网络用 8 字节的双精度数。乘起来是 2×2×10×2×4×8＝2,560 字节。上面那份发布配置账按每个数 2 字节计算，两处用的精度不同。
+
+</details>
+
+<details class="check-question"><summary>新送入的符号只有一行，为什么不能只让它读第零列？</summary>
+
+本次输入的第 0 行，可能已经是整段的第 8 号位置。前面有 8 个旧位置，再加上自己，应能读第 0 至 8 列。故意忘记旧长度后，程序仍会给出 32 个分数。看八输入、两组时的第二个输出，最大分数差约为 0.63824。正确续接时最大差约为 1.67×10⁻¹⁶。只看形状会错过这个问题。
+
+</details>
+
+<details class="check-question"><summary>八个查询头分给四张卡，两组 K/V 会怎样分？</summary>
+
+按连续编号分，每张卡拿两个查询头。若 0 至 3 号查询头共用第 0 组，4 至 7 号共用第 1 组，而且每张卡都在本地保存自己要用的组，四张卡就分别保存 0、0、1、1。每组各有两份，每卡保存原来两组中的一组。改成四个组，每组供两个头用，才刚好一张卡一组且无重复。这是指定分法的算术。读回真实后端的布局后，才能填写[资源账](../resources/memory-ledger)。
+
+</details>
+
 ## 4 只改变一个条件，结果应该怎样变
 
 复制`labs/128-chatglm-context-budget/case-v1.json`到包根，改名`case-short.json`，只将`comparison_tokens`从2048改为1024：
@@ -112,4 +156,4 @@ python -B -X utf8 labs/128-chatglm-context-budget/inspect_cache.py --case case-s
 
 每rank保存布局与资源，计时前后同步；吞吐按一个全局请求和墙钟时间计算，不把四份相同请求日志重复累加。协议还规定数值预检、完整格原子保存和中断恢复；缺失或失败格不插值成漂亮曲线。
 
-当前CPU证据只支持固定整数与小型存储布局。未来系统测量最多支持指定模型、输入、软件和设备的资源/时延；长文理解需要另有答案、证据位置、干扰和缺失条件的质量实验。沿[历史家族专题](/zh-cn/models/chatglm-glm4)与[原报告带读](/zh-cn/papers/chatglm)继续检查不同发布物和评测对象。
+当前 CPU 证据涵盖固定整数、小型存储布局和两层自写网络的续接结果。未来系统测量最多支持指定模型、输入、软件和设备的资源/时延；长文理解需要另有答案、证据位置、干扰和缺失条件的质量实验。沿[历史家族专题](/zh-cn/models/chatglm-glm4)与[原报告带读](/zh-cn/papers/chatglm)继续检查不同发布物和评测对象。
