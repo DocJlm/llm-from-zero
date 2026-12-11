@@ -1,0 +1,68 @@
+{
+  "base_plan": "smolvlm-cards-plan-20261210.json",
+  "base_sha256": "d99ab9ba29b367e270e1d9200cfc66ee1166ffae6847d240db0499e90c24ba34",
+  "baseline": "smolvlm-cards-20261210.json",
+  "baseline_sha256": "33e8cc0a129da4a4172630a3155e9cfc9b1e1888837e073600ba51664f6bdd22",
+  "source_images": "labs/195-smolvlm-views/images",
+  "modes": [
+    {
+      "name": "global",
+      "longest_edge": 512,
+      "do_image_splitting": false,
+      "pixels": "processor output"
+    },
+    {
+      "name": "small_split",
+      "longest_edge": 512,
+      "do_image_splitting": true,
+      "pixels": "processor output"
+    },
+    {
+      "name": "large_global",
+      "longest_edge": 1024,
+      "do_image_splitting": false,
+      "pixels": "processor output"
+    },
+    {
+      "name": "tiles",
+      "longest_edge": 1024,
+      "do_image_splitting": true,
+      "pixels": "processor output"
+    },
+    {
+      "name": "repeat",
+      "longest_edge": 1024,
+      "do_image_splitting": true,
+      "pixels": "replace both local views with the last global view; keep all input tokens, masks and order"
+    }
+  ],
+  "held_fixed": "Use the four frozen RGB inputs, labels, prompt, greedy decoder, budget and checkpoint of base_plan. Retain all four cases in each mode even if input tensors coincide. One FP32 CPU generation per case and mode with SDPA and two threads, transformers 4.57.3 slow processor and torch 2.9.1+cpu. No training.",
+  "pairs": [
+    [
+      "global",
+      "small_split"
+    ],
+    [
+      "global",
+      "large_global"
+    ],
+    [
+      "small_split",
+      "tiles"
+    ],
+    [
+      "large_global",
+      "tiles"
+    ],
+    [
+      "tiles",
+      "repeat"
+    ],
+    [
+      "large_global",
+      "repeat"
+    ]
+  ],
+  "check": "Record raw and stripped outputs, generated IDs, input tensors and per-view hashes, number of differing RGB pixel locations in last views, and all changed/hit/lost/gained case numbers. Compare prior rows for the two original modes, and report any mismatches. A changed setting need not change actual input. The repeat control is an artificial intervention, outside the four standard preprocessing combinations.",
+  "scope": "This follow-up was chosen after inspecting the eight baseline answers. Four authored inputs only. No general accuracy estimate or exclusive attribution to a particular token, resize pass or feature."
+}
