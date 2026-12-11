@@ -20,6 +20,27 @@ const builtSite = import.meta.env.PROD
 
 <ContentDirectory kind="resource" />
 
+## 下载的实验包和书里的是同一份吗？ {#check-lab-zip}
+
+在[取件卡实验](/zh-cn/labs/answer-windows)点下载，电脑里会多一个 `answer-windows.zip`。有些较大的实验包从 GitHub 附件下载。无论下载窗口从哪里打开，都可以核对手里的文件。
+
+1. 打开[实验 ZIP 的 SHA-256 校验总表](/labs/archive-checksums.txt)，在浏览器里按 Ctrl+F（Mac 用 Command+F，手机可在浏览器菜单中选“在页面中查找”）找 `answer-windows.zip`。这一行左边的 64 个字符是书里那一份文件的摘要，右边是它的路径。
+2. 打开下载文件所在的文件夹，在这里打开终端。保留 ZIP 原样，按自己的系统执行下面的一条命令。换另一个实验时，把文件名换成你下载的那个。
+
+   ~~~powershell
+   # Windows PowerShell
+   Get-FileHash -Algorithm SHA256 -LiteralPath ./answer-windows.zip
+   ~~~
+
+   ~~~bash
+   # Linux
+   sha256sum ./answer-windows.zip
+   # macOS
+   shasum -a 256 ./answer-windows.zip
+   ~~~
+
+3. 把算出的 64 个字符与表中该行逐位比较，字母大小写都可以。改文件名不会改变摘要，重新打包却可能改变摘要。若有一位不同，先检查所选文件和版本，再从对应实验页重下原包。核对成功后再解压，按包内说明运行。
+
 ## 网站来源与许可 {#site-credits}
 
 本书原创讲解和图示采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。阅读界面的基础样式、进度与书签功能改编自 Datawhale easy-vibe。本书重新编写课程内容，调整了导航、字号和键盘操作。[easy-vibe 来源版本](https://github.com/datawhalechina/easy-vibe/tree/130e9b75b28b524e8cc74e615fd9733a4e2b330d)

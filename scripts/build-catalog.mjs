@@ -1,5 +1,6 @@
 import { writeFileSync, mkdirSync, statSync } from 'node:fs'
 import { resolve, relative } from 'node:path'
+import { writeZipChecksums } from './build-zip-checksums.mjs'
 import { collectPages } from '../docs/.vitepress/content.mjs'
 import { readerSources, sourceURL } from '../docs/.vitepress/theme/utils/reader-sources.mjs'
 
@@ -56,4 +57,5 @@ function visit(id, stack = []) {
 for (const id of ids) visit(id)
 mkdirSync('docs/.vitepress/theme/data', { recursive: true })
 writeFileSync('docs/.vitepress/theme/data/catalog.json', JSON.stringify(pages, null, 2) + '\n')
+await writeZipChecksums()
 console.log(`Catalog: ${pages.filter(page => page.kind !== 'navigation').length} articles, ${pages.filter(page => page.kind === 'navigation').length} navigation pages; ids, related pages and prerequisite graph checked.`)
