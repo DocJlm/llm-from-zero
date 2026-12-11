@@ -190,6 +190,18 @@ assert sum(x != -100 for x in row["assistant_only"]) == 4
 
 完整序列先生成标签，之后统一做一次 `inputs=full_ids[:-1]`、`targets=full_labels[1:]`。两轮时，两段助手正文与两枚助手EOT都保留；用户EOT和角色头继续忽略。
 
+### 双轮对话为什么要从两个位置数起 {#two-replies}
+
+把上面传给 `compile_example` 的 `data["examples"][0]` 换成 `data["examples"][1]`，先别运行末尾那条只适用于第一例的断言。现在是双轮对话。第一轮回答“没有小数部分的数。”，九个字符再加一个结束标记，共十项。第二轮回答“是。”，连结束标记共三项。把断言末尾的 4 换成 13 再运行。如果只从最后一个助手标记往后保留，得到的三个标签看起来都对，却丢了第一轮的十次训练机会。只有任务事先约定仅训练最后一轮时，才应这样选。
+
+[下载两份原实验的检查程序](/labs/shift-reload/shift-reload.zip)。在含 `labs` 的解压目录、已安装 PyTorch 的 CPU 环境中运行。依赖记录随包放在 `labs/54-small-sft/requirements.txt`。只想先看一条对话怎样错开一格，可以先做[只用标准库的纸条练习](./chat-templates-and-labels#lost-target)。
+
+~~~sh
+python labs/53-low-rank-adaptation/verify_boundaries.py --labs
+~~~
+
+程序读取训练集，用每次回答前已经出现的序列长度找到起点，重新放入回答内容和结束标记。再把整条标签向左错开一格，逐项对回 `assistant_only`。找输出里的 `targets` 和 `double_by_turn`。12 条单轮共 52 项，12 条双轮共 113 项，其中第一轮 57 项，第二轮 56 项。这是将训练集读一遍的计数，重复抽样后的实际训练次数还要按批次另算。
+
 ### 3.1 忽略一个位置，不等于删掉一个输出类别
 
 用 $m_i\in\{0,1\}$ 表示第 $i$ 个预测位置是否计分，$M=\sum_i m_i$ 是本批有效目标数。损失是：

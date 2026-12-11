@@ -23,6 +23,7 @@ sources:
 
 <script setup>
 import RepairSubmissionLab from '../../.vitepress/theme/components/RepairSubmissionLab.vue'
+import TestStatusLedger from '../../.vitepress/theme/components/TestStatusLedger.vue'
 </script>
 
 # 该交哪份补丁，怎样计算修复率
@@ -87,6 +88,52 @@ python labs/165-repair-submissions/compare_verified.py --recount
 ~~~
 
 程序先校验题集和提交文件，再从每道题的编号查它属于哪些解决名单。六种两两组合各用四种范围，24 个结果都和直接对题号集合求交、求差的结果对照。它还会读出[两道题的测试清单](/zh-cn/papers/swe-test-scope#zero)，独立计算求根例子，检查结果与包内记录是否相符。若校验失败，先查报错指向的文件，用 `--fetch --cache fresh-inputs` 另建目录取回固定版本。随后重算也要加 `--cache fresh-inputs`。这里没有下载模型、执行第三方补丁或重跑上游评测。
+
+## 一次导入错误为什么记成十项失败 {#ten-names}
+
+打开 [Pylint 4551 的测试输出](https://swe-bench-submissions.s3.amazonaws.com/verified/20250522_tools_claude-4-sonnet/logs/pylint-dev__pylint-4551/test_output.txt)，从第 534 行的收集错误读到第 542 行。程序没找到 `get_annotation`，还在收集测试时就停下了。打开[这一次的评分报告](https://swe-bench-submissions.s3.amazonaws.com/verified/20250522_tools_claude-4-sonnet/logs/pylint-dev__pylint-4551/report.json)，却能在 `FAIL_TO_PASS` 的 `failure` 里数到十个名字。为什么会多出九个？
+
+可以把它想成点名。老师手上有张十人名单，记录员还没开始点名，电脑就关机了。老师拿到空记录后，照着名单逐一查找，凡是查不到的都记在缺席栏。十个缺席记号来自同一次中断。要查明实际到场人数，还得找别的证据。
+
+四份 Tools 提交在这道题上都出现了这类导入错误。下图先还原共同的计分结果。再切到“首项缺失”和“首项跳过”。两次都有九项明确通过，观察第一项和分母怎样变化。除第一种外，选项都是为理解规则构造的输入。
+
+<TestStatusLedger />
+
+这里用的是[固定版本的评分函数](https://github.com/SWE-bench/SWE-bench/blob/1f99135f07a7b25122983fd8d3abf9667be2a25e/swebench/harness/grading.py#L23-L33)。它依次查每个名字，把找不到的记为失败。已经记录为跳过的名字则不进入两栏。设成功、失败各有 $s,f$ 项，通常返回 $s/(s+f)$。当两栏都为空时，[这个版本直接返回 1](https://github.com/SWE-bench/SWE-bench/blob/1f99135f07a7b25122983fd8d3abf9667be2a25e/swebench/harness/grading.py#L174-L209)。这道题还恰好没有要保留的回归项，另一组也返回 1。
+
+<details class="check-question"><summary>“全部跳过”和“全部通过”都显示已解决，怎样给读报告的人说清差别？</summary>
+
+分别写出 10 项要求中实际有几项明确通过、跳过和缺失。全部跳过时是 0、10、0，全部通过时是 10、0、0。前者的成功组和失败组都是空的。若自己设计验收规则，可以给这种情况单列“没有有效结果”，并保留原评分供核查。四份历史输出中没有出现这个全跳过例子。
+
+</details>
+
+## 对着原始输出查一行 {#trace-output}
+
+[下载评分记录实验包](/labs/scoring-evidence/scoring-evidence.zip)，解压后从含 `labs` 和 `research` 的目录打开终端。用 Python 3.10 或更新版本，不装其他包也能读本书核过的汇总。第一次先不加 `--case`，输出末尾的 `line_numbers` 可以帮你在四份提交中寻找出错行。
+
+~~~sh
+python -X utf8 labs/165-repair-submissions/score_logs.py
+python -X utf8 labs/165-repair-submissions/score_logs.py --case MISSING
+python -X utf8 labs/165-repair-submissions/score_logs.py --case SKIPPED
+~~~
+
+读 `logged` 时只数十个指定名字里有各自记录的项。读 `denominator` 时把计入成功的 `passed` 和计入失败的 `failed` 加起来。最后再看 `resolved` 给出的判定。在这两个例子里，日志多记了一项，计分分母反倒少了一项。
+
+要独立核实汇总，可在单独的 Python 环境中取回原件。下面先装读表工具，再取回约 3.16 MB 的 79 个固定文件。最后一条命令可以离线执行。它先检查文件内容，再从已核对的 SWE-bench 源码载入选定的解析和计分函数，逐名比较判定。历史输出只当文字读，里面的命令不会执行。
+
+~~~sh
+python -m pip install pyarrow==22.0.0
+python -B -X utf8 labs/165-repair-submissions/score_logs.py --fetch
+python -B -X utf8 labs/165-repair-submissions/score_logs.py --replay
+~~~
+
+| 找到哪个文件 | 建议先查什么 |
+| --- | --- |
+| `research/reading/swe-grading-20261211.json` | 两道题各七个构造对照。试着解释同一个名字先记失败后记通过，与顺序相反时结果为何不同 |
+| `research/reading/swe-output-20261211.json` | 四份提交各两题。沿 `lines` 找到[求根题真正计分的断言](/zh-cn/papers/swe-test-scope#scored-line) |
+| `research/reading/swe-omissions-20261211.json` | 从 44 个组合中找出[读图失败的四次运行](/zh-cn/models/claude-repairs#remote-image) |
+
+还有一个格式差别。新版解析入口先要求一对测试输出起止标记。3.5 更新版与 3.7 的四份旧日志里没有这对标记，所以本实验另把整段文字交给对应解析函数。Claude 4 的四份日志可以由带标记的入口直接处理。两种读法都能把两组测试的成功名、失败名逐个对回当时的评分表。原先用的评分代码版本仍然未知。
 
 ## 换成真正的代码代理
 
