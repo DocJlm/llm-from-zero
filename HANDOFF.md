@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-12 入门实验的达标判断与窄屏答案
+
+[第 204 节](docs/zh-cn/course/02-computer-python/functions-and-dictionaries.md#把功能保存为-practice-tools-py)与 [Lab04](docs/zh-cn/labs/practice-audit.md#one-short)已修正大整数先做除法造成的误判。两次实际下载的包都重跑过 12 项检查，差一道与正好达标的两条记录同样显示 0.8，达标次数分别为 0 和 1。[窄屏答案和交互复查](research/first-edition-review/rate-lines.md)覆盖 110 种拆分和两篇的收藏续读。普通构建和分包各跑 668 次检索，各次命中集合相同，前 16 位次序逐项相同的有 668 次，含三条无结果对照。新题两种写法都排首位。
+
+[六章学习笔记与结业题](research/reading/p2s-assignment-witnesses-20261212.md)另对回[课程的五幅图](research/reading/p2s-assignment-figures-20261212.md)。组队学习的 P31 至 P35 题名和顺序一致，保留年份和证据范围。仍缺首期六组原作业及调试文章，Lab114 原声公开分发依据未解决。没有增加教程通读数。
+
+[当前预览](http://127.0.0.1:4278/llm-from-zero/zh-cn/labs/practice-audit#one-short)和本地分包来自 `bf32589dc`。临时根 `C:/Users/___/AppData/Local/Temp/llm-zero-rate-lines-ov26rqwk`，普通目录 `normal`，分包目录 `pages-eeJj7c`。换机后用对应输入重新构建。两版仍有压缩后超过 500 kB 的文件提示。未上传、未公开。
+
 ## 2026-12-12 从两份学习笔记核对 Python 作业
 
 [逐题记录](research/reading/p2s-assignment-witnesses-20261212.md)和[CPU 复跑](research/reading/p2s-assignment-witnesses-20261212.json)覆盖 2025 年笔记的六章 30 题、另五道结业题以及两个调试例子。52 组样例对照不同解法共 91 次，89 次逐字一致，另两次只差空行或空格。三道计数题在构造的大整数输入上各少算 1。2023 年笔记列出的前两章十个题名可对齐，外链十四幅图未取到。原课的六组 Hydro 作业和调试文章仍缺正文，未增加教程通读篇数。本批只改研究记录，站点预览沿用下段所列版本。
