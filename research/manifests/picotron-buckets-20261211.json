@@ -1,0 +1,81 @@
+{
+  "repo": "huggingface/picotron",
+  "commit": "59714b1bf25541dbeb6f5a721ed15f6d0768e786",
+  "license": "Apache-2.0",
+  "source_root": ".references/ultrascale-pipeline",
+  "files": {
+    "train.py": {
+      "url": "https://raw.githubusercontent.com/huggingface/picotron/59714b1bf25541dbeb6f5a721ed15f6d0768e786/train.py",
+      "local": "train.py",
+      "blob": "cbe0fc73a3e61d5cbfdf74fede1edee56f7165da",
+      "sha256": "6c80c63be3b0ca994c23598628b0ce2f110ec073eeca109c26eb28cf5b593c82",
+      "bytes": 13575,
+      "scope": "read selection and training loop"
+    },
+    "pipeline_parallel.py": {
+      "url": "https://raw.githubusercontent.com/huggingface/picotron/59714b1bf25541dbeb6f5a721ed15f6d0768e786/picotron/pipeline_parallel/pipeline_parallel.py",
+      "local": "pipeline_parallel.py",
+      "blob": "f3f8203876e6432d29353283f9a8364706865d6d",
+      "sha256": "c3498ad2d8d7c0422df5bf1ddc903ba550c94862420b73399389ffce8f87a73b",
+      "bytes": 12793,
+      "scope": "read both logging and backward paths"
+    },
+    "data_parallel.py": {
+      "url": "https://raw.githubusercontent.com/huggingface/picotron/59714b1bf25541dbeb6f5a721ed15f6d0768e786/picotron/data_parallel/data_parallel.py",
+      "local": "data_parallel.py",
+      "blob": "eb72887c8cdaf8242123bbc09580dd9731c24bac",
+      "sha256": "14d28f1c0b9a81141086cc51375470d55238437f45f8acd37d1f081cbfefde2b",
+      "bytes": 8269,
+      "scope": "execute DataParallelBucket"
+    },
+    "bucket.py": {
+      "url": "https://raw.githubusercontent.com/huggingface/picotron/59714b1bf25541dbeb6f5a721ed15f6d0768e786/picotron/data_parallel/bucket.py",
+      "local": "steps-20261211/bucket.py",
+      "blob": "b42c2c031290245f7ab309ccd7a231ef7c5151e6",
+      "sha256": "d968a066c6226e7761a134799c9d5b4ab5d778cfea4c8d33c147ae37932d6c43",
+      "bytes": 7611,
+      "scope": "execute Bucket and BucketManager"
+    },
+    "process_group_manager.py": {
+      "url": "https://raw.githubusercontent.com/huggingface/picotron/59714b1bf25541dbeb6f5a721ed15f6d0768e786/picotron/process_group_manager.py",
+      "local": "steps-20261211/process_group_manager.py",
+      "blob": "17014e3f3a1b8c2521649a17ffe1596d38c0037b",
+      "sha256": "76f10699ad54fcbf5741e88bdc621b39cee6f68b1033b65c8baac51934bdde5b",
+      "bytes": 4351,
+      "scope": "read rank axes, group and last stage only"
+    },
+    "utils.py": {
+      "url": "https://raw.githubusercontent.com/huggingface/picotron/59714b1bf25541dbeb6f5a721ed15f6d0768e786/picotron/utils.py",
+      "local": "steps-20261211/utils.py",
+      "blob": "84da4cfb63372e68e2f93ef8b20c8d53d137e8e6",
+      "sha256": "81ade735cd567d1ffab7b8209a3a4532f7b45b236b9e2aea52cd9eb808ff73ed",
+      "bytes": 4891,
+      "scope": "execute average_loss_across_dp_cp_ranks only"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/huggingface/picotron/59714b1bf25541dbeb6f5a721ed15f6d0768e786/LICENSE",
+      "local": "steps-20261211/LICENSE",
+      "blob": "dc7ae4806ca532da8b39e505a6fed968c56f32e9",
+      "sha256": "81c99a09324ef92365c1062b218ec11a93501f13c0a5e6245e8f8cf8e72a51cb",
+      "bytes": 11415,
+      "scope": "license heading"
+    }
+  },
+  "masks": [
+    "11111111",
+    "11100011",
+    "01011101",
+    "11110000",
+    "11100001"
+  ],
+  "placement": "First two Lab193 microbatches on rank 0, last two on rank 1. Both have all twelve parameters. CPU Gloo, one group, two backpropagations, first under no_sync. Use selected upstream classes, actual collective, FP64 and a separate FP32 gradient bucket. No model download or parameter update.",
+  "rules": [
+    "positions",
+    "batches",
+    "rank_mean_zero_if_empty"
+  ],
+  "layout": [
+    "one",
+    "two"
+  ]
+}
