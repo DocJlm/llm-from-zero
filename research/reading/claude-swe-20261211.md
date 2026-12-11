@@ -32,6 +32,8 @@ python -X utf8 research/reading/claude-swe-20261211.py --output second.json
 
 把两份 Claude 4 存档放在同一张表里，339 题都解决，27 题只在 Opus 的解决列表里，23 题只在 Sonnet 的列表里，111 题两边都没有。总体差 4 题，解决集合不同的却有 50 题。用同一办法对 3.7 和 Sonnet 4，前者独有 18 题，后者独有 64 题。不同提交之间模型、工具和候选流程均可能变化。这些都是公开记录重计，没有重新调用模型或执行补丁。
 
+补查公开记录时，另取得上述 11 个题号的[42 份评分报告与四份图片测试输出](swe-omissions-20261211.md)。Matplotlib 一题四次均通过修复项，却未通过一项请求远程图片的回归检查。另两道题的[八份测试日志与八份判定](swe-output-20261211.md)也已核对。这些记录均属于公开提交。
+
 ## 系统卡里的 42 题和 45 题
 
 [3.7 卡第 30 页](https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf#page=30)的困难子集写 42 个有效任务，20 次尝试平均通过 9.65 道。文中的 10 轮是阈值说明中的轮数。[Claude 4 卡第 106–107 页](https://www-cdn.anthropic.com/07b2a3f9902ee19fe39a36ca638e5ae987bc64dd.pdf#page=106)列 Opus 4 平均 16.6/42，Sonnet 4 平均 15.4/42。[Opus 4.1 卡第 22 页](https://www-cdn.anthropic.com/9fa30625273bafdf5af82c93719d7ca606485a16.pdf#page=22)的汇总段给出 18.4 道并引用先前的 16.6/42。
