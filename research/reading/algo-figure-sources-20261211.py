@@ -35,6 +35,11 @@ INDEX_FIGURES={
     "docs/public/02_PyTorch_Algorithms/03_rope_rotation.svg",
     "docs/public/03_rope_overview_cn.svg",
 }
+QUANT_FIGURES={
+    "docs/public/topic_discussion/quantization/"+name+".svg"
+    for name in ("fp8_kv_cache","ptq_qat_timing","quantization_knowledge_map","quantization_objects",
+                 "quantization_strategy_map","weight_only_compression")
+}
 SFT_FIGURES={
     "docs/public/topic_discussion/fine_tuning_training/"+name+".svg"
     for name in ("sft_flow_overview","data_alignment","lora_training_control","project_decision")
@@ -85,7 +90,7 @@ def render(cache, cli, reading):
     cache.mkdir(exist_ok=True,parents=True)
     manifest=json.loads(MANIFEST.read_bytes())
     sets={"tensor":TENSOR_FIGURES,"profile":PROFILE_FIGURES,"cache":CACHE_FIGURES,
-          "index":INDEX_FIGURES,"alignment":ALIGNMENT_FIGURES,"sft":SFT_FIGURES}
+          "index":INDEX_FIGURES,"alignment":ALIGNMENT_FIGURES,"sft":SFT_FIGURES,"quant":QUANT_FIGURES}
     if reading in sets:
         paths=sets[reading]
         selected=[p for p in manifest["files"] if p["path"] in paths]
@@ -134,6 +139,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("cache",type=Path)
     p.add_argument("playwright_cli")
-    p.add_argument("--reading",choices=("systems","tensor","profile","cache","index","alignment","sft"),default="systems")
+    p.add_argument("--reading",choices=("systems","tensor","profile","cache","index","alignment","sft","quant"),default="systems")
     args=p.parse_args()
     render(args.cache.resolve(),args.playwright_cli,args.reading)
