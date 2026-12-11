@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-12 从两份学习笔记核对 Python 作业
+
+[逐题记录](research/reading/p2s-assignment-witnesses-20261212.md)和[CPU 复跑](research/reading/p2s-assignment-witnesses-20261212.json)覆盖 2025 年笔记的六章 30 题、另五道结业题以及两个调试例子。52 组样例对照不同解法共 91 次，89 次逐字一致，另两次只差空行或空格。三道计数题在构造的大整数输入上各少算 1。2023 年笔记列出的前两章十个题名可对齐，外链十四幅图未取到。原课的六组 Hydro 作业和调试文章仍缺正文，未增加教程通读篇数。本批只改研究记录，站点预览沿用下段所列版本。
+
 ## 2026-12-12 标注覆盖与中文标题搜索
 
 [第 1403 节](docs/zh-cn/course/14-evaluation-reliability/scoring-text-and-code.md#nested-names)用“蓝桥书店”比较八种写入顺序和两份参考下的 F1。[同版教程九页与七幅图](research/reading/base-image-evidence-20261212.md)补核了调试数据、接口可见字段和 OCR 例子。[配套数据的 CPU 检查](research/reading/base-ner-spans-20261212.md)覆盖 15000 条训练记录与 5000 条验证记录，后者原有 26081 处标注，按源顺序读回 22393 处。没有运行模型。已读篇数未增加，图外内容与原题条件仍保留限制。
