@@ -1,0 +1,40 @@
+{
+  "study": "Verify scheduled checkpoint selection against one predeclared CPU training job and all its validation runs",
+  "frozen_before_training": true,
+  "source_base": "d2d4c2c1919e6e71f93009a1470ddd1643f7c24d",
+  "lab": "labs/113-unified-multimodal",
+  "profile": {
+    "sharing": "shared",
+    "representation": "full",
+    "seed": 11,
+    "micro_batch": 2,
+    "device": "cpu"
+  },
+  "updates": 2000,
+  "steps": [
+    200,
+    400,
+    600,
+    800,
+    1000,
+    1200,
+    1400,
+    1600,
+    1800,
+    2000
+  ],
+  "validation": {
+    "split": "validation",
+    "sample_steps": 32,
+    "condition_mode": "full",
+    "requests_per_checkpoint": 672,
+    "request_limit": null
+  },
+  "checks": [
+    "All 10 validation directories in planned order, then reverse order. Require identical chosen checkpoint if eligible.",
+    "Omit 600, submit 800 twice instead of 600, and submit just 200; require rejection. Compare earlier selector on the same real candidate records.",
+    "If any candidate fails the 96/96 reconstruction eligibility, preserve the failure; never resample or remove it to manufacture a winner.",
+    "Use only this one job among twelve. No final test split, ablations, weight downloads or GPU runs. Store per-step metrics separately from fixture checks."
+  ],
+  "decision_rule": "Highest minimum of Q/G/E all-request success rates, then their mean, then lowest eligible R MSE, then earliest update. No changes after seeing validation."
+}
