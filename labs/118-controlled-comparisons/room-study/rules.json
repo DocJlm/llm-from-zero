@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "question": "给定同一张活动表中的同一道题，增加两个相似但用不上的资料段，是否改变要求再写依据段号时的答题表现？",
+  "design": "Fixed local checkpoint. No training, search, tools, history, batching or paid services. All six conditions have exactly one correct row in their first two passages. Source rank is a fixed supplied order, not retrieval quality.",
+  "factors": {"A0": "first two rows", "A1": "same two plus rows 3 and 4", "B0": "answer only", "B1": "also give evidence row", "X": "same as A1 but switch only school in rows 3 and 4 to Z, both B values; require exact token length match"},
+  "development": "One separate parent, two questions, six cells each. Before any confirmation generation, check transport, token budget and scorer. No tuning using development scores. Require two separately labelled copies of the first archived answer to yield identical grades, and the authored correct, one-digit change and wrong-evidence checks to pass.",
+  "confirmation": "Six other parent tables, 12 questions, one greedy generation each. For each question independently shuffle 00 10 01 11 X0 X1 using one Python Random stream in table order. All 72 attempts are scheduled before generation. First four cells only enter primary comparison. No retry. No output seen before freeze.",
+  "random_order_seed": 1182026,
+  "replicates": 1,
+  "primary": "Per question Y11-Y01-Y10+Y00, then arithmetic mean over 12, in proportion units. Watch for a fall of at least 1/6 (two net units), a predeclared teaching threshold, not significance. Report all signs. No confidence interval or generalization beyond these inputs.",
+  "other": "Report raw first-line answer accuracy, first-line compliance, joint format and citation accuracy, and all six cells. Also average within each parent then across parents. Contrast A1 with X at same B; no prediction of a zero effect. Keep raw answers. A different number in an explanation cannot rescue a wrong first line. Secondary audit by answer anywhere is descriptive only.",
+  "scoring": "Only a normal EOS, complete protocol and nonempty text count as delivered. Strip outer whitespace and individual line edges, retain empty internal lines. The first line must be exactly three ASCII digits equal to the key to earn Y=1. B1 citation must be a second line consisting solely of the one-based reference number; B0 only one line. Joint success requires Y and the specified full response. Never normalize other punctuation. A correct code in an invalid first line is separately tracked.",
+  "failure": "Protocol failure, timeout, token limit, empty text, invalid answer, or not run stays in the denominator and earns zero for end-to-end success. Mark incomplete collection; if any requests are not run or undelivered, also report sharp binary completion bounds for the primary contrast. Refuse inputs above budget, unmatched controls, changed identities or prior output paths. Preserve partial runs, no replacement run after seeing confirmation results.",
+  "limits": {"input_tokens": 512, "output_tokens": 48, "context": 1024, "timeout_seconds": 90, "server_ready_seconds": 150, "threads": 4},
+  "generation": {"n_predict":48,"temperature":0,"seed":42,"stream":false,"cache_prompt":false,"return_tokens":true},
+  "prompt": {"header":"只根据下面的活动安排表回答。每段按校区、日期、课程、教室号、材料柜号的顺序记录。","common":"第一行只写所问的三位数字，不写单位或说明。","0":"只写这一行。","1":"第二行只写依据所在的段号，用一位数字表示。"},
+  "resources": "Measure real elapsed time for each attempt and each collection run, report CPU-only server with 4 configured worker threads. Do not sum nested windows. No GPU allocation. Energy and monetary cost unknown."
+}
