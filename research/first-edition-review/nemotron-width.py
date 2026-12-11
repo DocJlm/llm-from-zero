@@ -19,14 +19,17 @@ stage.STEM = STEM
 stage.RECEIPT = HERE / (STEM + "-stage.json")
 
 
-def sources(folder, mode, *, prior=PRIOR, stem=STEM, added_ids=("model-nemotron-latent-width",), inherited=()):
+def sources(folder, mode, *, prior=PRIOR, stem=STEM, added_ids=("model-nemotron-latent-width",),
+            inherited=(), added_papers=()):
     model = import_module("model-source-links")
     current = read(model.CATALOG)
     old_bytes = subprocess.check_output(["git","show",prior+":docs/.vitepress/theme/data/catalog.json"],cwd=ROOT)
     previous = json.loads(old_bytes)
     new_pages = [r for r in current if r["id"] in added_ids]
     assert {r["id"] for r in new_pages} == set(added_ids)
-    assert [r for r in current if r["id"] not in added_ids] == previous
+    extra_papers = [r for r in current if r["kind"]=="paper" and r["id"] in added_papers]
+    assert {p["id"] for p in extra_papers} == set(added_papers)
+    assert [r for r in current if r["id"] not in added_ids + added_papers] == previous
     parent = read(HERE/"probe-storage-sources.json")
     original = read(HERE/"m4-cache-source-links.json")
     assert parent["inherited_model_report"] == digest(HERE/"m4-cache-source-links.json")
@@ -40,14 +43,14 @@ def sources(folder, mode, *, prior=PRIOR, stem=STEM, added_ids=("model-nemotron-
     assert len(old_urls) == len(records)
     urls = sorted({s["url"] for page in new_pages for s in page["sources"]} - old_urls)
     file = HERE/(stem+"-new-sources.json")
-    if mode=="ordinary":
+    if mode=="ordinary" and urls:
         cache=ROOT/".references"/(stem+"-source-responses")
         cache.mkdir(exist_ok=True)
         with requests.Session() as client:
             fresh=[model.probe(client,u,cache) for u in urls]
         assert all(r["status"] in (200,206) and r["outcome"] in ("pdf_prefix","html_title","html_prefix_without_title") for r in fresh), fresh
         write(file,fresh)
-    fresh = read(file)
+    fresh = read(file) if urls else []
     assert [r["url"] for r in fresh] == urls
     merged = dict(original,catalog_sha256=digest(model.CATALOG),urls=len(old_urls)+len(fresh),records=records+fresh)
     models=model.verify_rendered(folder,report=merged)
@@ -57,11 +60,37 @@ def sources(folder, mode, *, prior=PRIOR, stem=STEM, added_ids=("model-nemotron-
     acl=read(HERE/"probe-storage-new-original.json")
     assert parent["new_public_response"]==digest(HERE/"probe-storage-new-original.json") and acl["url"]==probe["originalUrl"]
     added = dict(acl,papers=[dict(slug=probe["slug"],link=probe["originalUrl"],title=probe["originalTitle"])])
-    paper = dict(paper,catalog_sha256=digest(model.CATALOG),records=paper["records"]+[added],pages=paper["pages"]+1)
+    paper_records = paper["records"] + [added]
+    extra_responses = {}
+    for entry in extra_papers:
+        url = entry["originalUrl"]
+        assert all(record["url"] != url for record in paper_records)
+        response = HERE / (stem + "-" + entry["id"] + ".json")
+        if mode == "ordinary":
+            cache = ROOT / ".references" / (stem + "-source-responses")
+            cache.mkdir(exist_ok=True)
+            with requests.Session() as client:
+                article = model.probe(client, url, cache)
+            assert article["status"] == 200 and entry["originalTitle"] in article["title"]
+            write(response, article)
+        article = read(response)
+        assert article["url"] == url and entry["originalTitle"] in article["title"]
+        link = dict(slug=entry["slug"], link=url, title=entry["originalTitle"])
+        paper_records.append(dict(article, papers=[link]))
+        extra_responses[entry["id"]] = digest(response)
+    paper = dict(paper, catalog_sha256=digest(model.CATALOG), records=paper_records,
+                 pages=parent["paper_cards"] + len(extra_papers), urls=len(paper_records))
     renders=import_module("paper-original-links").rendered(folder,paper)
-    assert renders["article_links"]==parent["article_links"] and renders["directory_cards"]==parent["paper_cards"]
-    result=dict(models=models,papers=renders["directory_cards"],paper_urls=parent["paper_urls"],prior=prior,
-                prior_evidence=digest(HERE/"probe-storage-sources.json"),new_model_responses=len(fresh),responses_sha256=digest(file))
+    expected_links = parent["article_links"].copy()
+    expected_links["exact"] += len(extra_papers)
+    assert renders["article_links"] == expected_links and renders["directory_cards"] == paper["pages"]
+    assert paper["urls"] == parent["paper_urls"] + len(extra_papers)
+    result=dict(models=models,papers=renders["directory_cards"],paper_urls=paper["urls"],prior=prior,
+                prior_evidence=digest(HERE/"probe-storage-sources.json"),new_model_responses=len(fresh))
+    if fresh:
+        result["responses_sha256"] = digest(file)
+    if extra_responses:
+        result.update(paper_responses=extra_responses, article_links=expected_links)
     if inherited:
         result["inherited_model_receipts"]={name:digest(HERE/(name+"-sources.json")) for name in inherited}
     report=HERE/(stem+"-sources.json")

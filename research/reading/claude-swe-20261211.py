@@ -1,10 +1,14 @@
 """Recount the frozen Verified submissions with a common denominator and exact issue IDs."""
+import argparse
 from collections import Counter
 from decimal import Decimal
 from hashlib import sha1, sha256
 import json
+import os
 from pathlib import Path
 import re
+from tempfile import NamedTemporaryFile
+from urllib.request import urlopen
 
 import pyarrow.parquet as pq
 
@@ -19,11 +23,30 @@ RUNS = {
 }
 
 
-def verify(path, obj):
-    raw = path.read_bytes()
-    assert len(raw) == obj["bytes"] and sha256(raw).hexdigest() == obj["sha256"]
+def verify(raw, obj):
+    if len(raw) != obj["bytes"] or sha256(raw).hexdigest() != obj["sha256"]:
+        raise ValueError(f"Unexpected bytes for {obj['url']}")
     if "blob" in obj:
         assert sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == obj["blob"]
+    return raw
+
+
+def obtain(path, obj, fetch):
+    if path.is_file():
+        return verify(path.read_bytes(), obj)
+    if not fetch:
+        raise FileNotFoundError(f"Missing {path}. Use --fetch to download the frozen inputs.")
+    url = obj["url"].replace("https://github.com/SWE-bench/experiments/blob/",
+                             "https://raw.githubusercontent.com/SWE-bench/experiments/")
+    with urlopen(url, timeout=45) as response:
+        raw = verify(response.read(obj["bytes"] + 1), obj)
+    path.parent.mkdir(exist_ok=True, parents=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+        temp.write(raw)
+    try:
+        os.replace(temp.name, path)
+    finally:
+        Path(temp.name).unlink(missing_ok=True)
     return raw
 
 
@@ -34,8 +57,7 @@ def possible_counts(shown, n):
     return [k for k in range(n + 1) if (center - half) * n <= k * 100 < (center + half) * n]
 
 
-def measure():
-    manifest = json.loads(SOURCES.read_bytes())
+def check_web_extracts(manifest):
     extracts = {}
     for item in manifest["readings"]:
         text = (CACHE / item["local"]).read_bytes()
@@ -45,8 +67,16 @@ def measure():
     assert re.findall(r"^L\d+:\s*\* ([\w-]+__[\w-]+-\d+)\s*$", notes, re.M) == manifest["excluded_by_sonnet37"]
     for single, high in manifest["release_table"].values():
         assert f"{single}% / {high}%" in extracts["scores.txt"]
-    data = ROOT / ".references/devstral-20261108/verified-test.parquet"
-    verify(data, manifest["benchmark"])
+
+
+def measure(cache=CACHE, fetch=False, check_text=True):
+    manifest = json.loads(SOURCES.read_bytes())
+    if check_text:
+        check_web_extracts(manifest)
+    data = cache / "verified-test.parquet"
+    if cache == CACHE and not data.exists() and not fetch:
+        data = ROOT / ".references/devstral-20261108/verified-test.parquet"
+    obtain(data, manifest["benchmark"], fetch)
     columns = pq.read_table(data, columns=["instance_id", "repo", "difficulty"]).to_pylist()
     by_id = {row["instance_id"]: row["repo"] for row in columns}
     assert len(columns) == len(by_id) == 500
@@ -57,7 +87,7 @@ def measure():
     assert len(long_tasks) == 45 and long_tasks.isdisjoint(excluded)
     paths = {item["path"]: item for item in manifest["artifacts"]}
     assert len(paths) == len(manifest["artifacts"]) == 11
-    content = {path: verify(CACHE / path, item) for path, item in paths.items()}
+    content = {path: obtain(cache / path, item, fetch) for path, item in paths.items()}
     resolved, runs = {}, {}
     for model, run in RUNS.items():
         base = "evaluation/verified/" + run + "/"
@@ -102,8 +132,14 @@ def measure():
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions.")
-    result = measure()
-    Path(__file__).with_suffix(".json").write_bytes((json.dumps(result, indent=2) + "\n").encode())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fetch", action="store_true", help="Download missing issue and submission files")
+    parser.add_argument("--cache", type=Path, default=CACHE)
+    parser.add_argument("--check-text", action="store_true", help="Also check the author's local web extracts")
+    parser.add_argument("--output", type=Path, default=Path(__file__).with_suffix(".json"))
+    args = parser.parse_args()
+    result = measure(args.cache, args.fetch, args.check_text)
+    args.output.write_bytes((json.dumps(result, indent=2) + "\n").encode())
     print(result["runs"], result["compatible_single_counts"])
     for name, groups in result["paired"].items():
         print(name, {k: v["count"] for k, v in groups.items()})

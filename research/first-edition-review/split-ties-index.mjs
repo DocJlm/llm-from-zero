@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const historyState = outputStem === 'history-state'
+const dsaReader = outputStem === 'dsa-reader'
+const historyState = outputStem === 'history-state' || dsaReader
 const nemotronWidth = outputStem === 'nemotron-width' || historyState
 const probeStorage = outputStem === 'probe-storage' || nemotronWidth
 const teacherGuard = outputStem === 'teacher-guard' || probeStorage
@@ -350,6 +351,14 @@ if (historyState) {
   expected.set('半句以后从哪一个数续算',qwen+'carry-one-number')
   expected.set('第四层各做什么',qwen+'fourth-slot')
   expected.set('只取四份门参数',qwen+'four-gate-tensors')
+}
+if (dsaReader) {
+  const page = '/llm-from-zero/zh-cn/papers/deepseek-v32#'
+  expected.set('第一行的第二个槽去了哪里', page+'first-slot')
+  expected.set('索引器怎样学会选位置', page+'train-index')
+  expected.set('比值要不要参与求导', page+'ratio-gradient')
+  expected.set('工具返回算新一轮吗', page+'tool-turn')
+  expected.set('二月赛该抄哪个数', page+'which-contest')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

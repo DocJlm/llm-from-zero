@@ -37,7 +37,8 @@ const supplemental = {
   'teacher-guard': ['teacher-guard',127],
   'probe-storage': ['probe-storage',132],
   'nemotron-width': ['nemotron-width',136],
-  'history-state': ['history-state',142]
+  'history-state': ['history-state',142],
+  'dsa-reader': ['dsa-reader',147]
 }
 assert.ok(review === 'search-parts' || Object.hasOwn(supplemental,review))
 const receipt = read('./'+review+'-stage.json')
