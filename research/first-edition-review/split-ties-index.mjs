@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const roomStudy = outputStem === 'room-study'
+const projectWalk = outputStem === 'project-walk'
+const roomStudy = outputStem === 'room-study' || projectWalk
 const glmOutputs = outputStem === 'glm-outputs' || roomStudy
 const glmWindows = outputStem === 'glm-windows' || glmOutputs
 const rankShares = outputStem === 'rank-shares' || glmWindows
@@ -473,6 +474,13 @@ if (roomStudy) {
   expected.set('两格都答对一题',zh+'labs/controlled-comparisons#room-switch')
   expected.set('把十一处触顶当作未知',zh+'labs/failure-evidence#room-limits')
   expected.set('七十秒里已经算过哪些时间',zh+'labs/research-records#room-time')
+}
+if (projectWalk) {
+  const zh = '/llm-from-zero/zh-cn/'
+  expected.set('第四步的两个文件为什么不同',zh+'labs/small-lm-project#two-saves')
+  expected.set('两道题的交集在哪里',zh+'labs/capability-project#copy-overlap')
+  expected.set('四处缺口落在哪些题上',zh+'labs/assistant-research#missing-places')
+  expected.set('无依据作答为零',zh+'labs/research-reporting#zero-unsupported')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
