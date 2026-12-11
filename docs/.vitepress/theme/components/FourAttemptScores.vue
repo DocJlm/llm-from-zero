@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
+import units from '../data/answer-units.json'
 
 const names = ['甲', '乙', '丙', '丁']
 const concentrated = ['1111', '1111', '0000', '0000']
@@ -14,6 +15,10 @@ const counts = computed(() => rows.value.map(row => row.filter(Boolean).length))
 const ballots = computed(() => counts.value.reduce((a, b) => a + b, 0))
 const any = computed(() => counts.value.filter(n => n > 0).length)
 const every = computed(() => counts.value.filter(n => n === 4).length)
+const options = computed(() => units.votes.masks[ballots.value])
+const matching = computed(() => options.value.joint.find(([a,b]) => a===any.value && b===every.value)[2])
+const total = computed(() => options.value.joint.reduce((sum,row) => sum+row[2],0))
+const interval = ([low,high]) => low===high ? String(low) : low+' 到 '+high
 </script>
 
 <template>
@@ -39,6 +44,11 @@ const every = computed(() => counts.value.filter(n => n === 4).length)
       <div><dt>至少一次答对的题</dt><dd>{{ any }} / 4</dd></div>
       <div><dt>四次全对的题</dt><dd>{{ every }} / 4</dd></div>
     </dl>
+    <div class="bounds" aria-live="polite" aria-atomic="true">
+      <b>只保留答对 {{ballots}} 次这个条件</b>
+      <div>至少对过一次的可以有 {{interval(options.covered)}} 题，四次全对的可以有 {{interval(options.perfect)}} 题。</div>
+      <div>共有 <strong>{{ total }}</strong> 种填法，其中 <strong>{{ matching }}</strong> 种与眼前这张表的两项题数都相同。</div>
+    </div>
   </section>
 </template>
 
@@ -55,4 +65,7 @@ const every = computed(() => counts.value.filter(n => n === 4).length)
 .attempt-sheet dl { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin: .9rem 0 0; }
 .attempt-sheet dt { color: var(--vp-c-text-2); font-size: .9em; }
 .attempt-sheet dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.bounds { margin-top:1em; border-top:1px solid var(--vp-c-divider); padding-top:.8em; font-variant-numeric:tabular-nums; }
+.bounds strong { color:var(--vp-c-brand-1); }
+.bounds div { margin-top:.3em; }
 </style>

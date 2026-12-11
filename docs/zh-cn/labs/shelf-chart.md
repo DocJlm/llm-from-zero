@@ -52,6 +52,18 @@ import ShelfChartEvidence from '../../.vitepress/theme/components/ShelfChartEvid
 
 判数值时，对本实验的正整数金标 $g$ 和读数 $p$，程序用 $20|p-g|\le g$ 处理边界。判位置时，先在原图坐标找到晚班条的左、上、右、下边界，左和上包含在内，右和下不含。四项分别保存，能追到每一张图的数字和点。
 
+## 有了二十行结果，能当作二十幅独立场景吗？ {#one-design}
+
+固定“按早班图例”这条读法。它有 12 行通过数值容差，却一行也没指对。假如有人把这 12 行各再复制一遍，只公布宽松准确率，会发生什么？
+
+<details class="check-question"><summary>先在纸上给原有的二十行加权</summary>
+
+原来是 $12/20=60\%$。只把通过的行再记一次，分子和分母各加 12，得到 $24/32=75\%$。证据点正确率仍为零。读数程序、原图和它指向的位置都没变。
+
+这二十幅图本身也由同一个基础场景变换而来。它们可以检验颜色、条形位置和数值变化带来的影响。若要声称适用于不同图表，下一批应独立设计场景，连同每个场景派生出哪些版本一起登记。[ChartQA 的三种分母](../papers/chartqa#one-chart-one-vote)能进一步比较行数和图数的作用。
+
+</details>
+
 ## 下载后读像素，再重画一遍
 
 下载[完整实验包](/labs/shelf-chart/shelf-chart.zip)，进入 `shelf-chart/labs/192-chart-evidence`。参考环境使用 Pillow 12.0.0 和 Python 3。首次准备依赖可用 `python -m pip install Pillow==12.0.0`。随后运行：

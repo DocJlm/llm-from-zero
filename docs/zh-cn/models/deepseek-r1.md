@@ -37,6 +37,10 @@ sources:
     version: 6e8885a6，训练起点、分词器说明与分模型评测表
 ---
 
+<script setup>
+import TransferIDs from '../../.vitepress/theme/components/TransferIDs.vue'
+</script>
+
 # DeepSeek-R1 家族，小模型从谁那里学到了什么
 
 你拿到两份叫“1.5B”的模型，一份叫 Qwen2.5-Math，另一份的名字前面多了 DeepSeek-R1-Distill。后者多存了 2.33 亿个数。怎样看出它还保留着 Qwen 的骨架？又有什么证据，能说它从 R1 学到了东西？
@@ -99,4 +103,54 @@ print(extra, 2 * extra)
 
 两行都能解码回原句，但一行六项、一行七项。核对固定文件，学生与 Qwen3-8B-Base 的基础 BPE 词表及合并规则相同。学生与 R1-0528 教师的对话模板文字和句首、句尾标记名称相同；两份分词器配置中的自动添加句首标记开关不同。即使是同样的句首标记文字，单独编码时，教师得到编号 0，学生得到 151643。若训练材料保存为文字，可以让学生重新编码；若要直接逐位置对齐教师的概率，就需要额外解决位置与词表的对应问题。[教师分词器](https://huggingface.co/deepseek-ai/DeepSeek-R1-0528/tree/4236a6af538feda4548eca9ab308586007567f52) · [学生分词器](https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B/tree/6e8885a6ff5c1dc5201574c8fd700323f23c25fa) · [Qwen 基座](https://huggingface.co/Qwen/Qwen3-8B-Base/tree/49e3418fbbbca6ecbdf9608b4d22e5a407081db4)
 
-另一个易混处在模型卡的两张评测表。大模型 R1-0528 的表和 8B 学生的表各有自己的行。想核实某项改进，先圈定模型名、题集年份和列标题，再去找候选数与交卷规则。可以在[原始论文两张表的带读](../papers/deepseek-r1#two-32b-rows)中练习一次。
+## 抄下同一串编号，另一边读到了什么？ {#copy-the-ids}
+
+先选“把书放回架上。”，让教师发送，让五月的学生接收。第一种交接把六个编号原样抄过去。第二种先用教师自己的分词器把编号还原成文字，再让学生自己分词。看看学生分别读到了什么。
+
+<TransferIDs />
+
+上面是固定分词器实际编码与解码的结果。引号标出文字两端，开头的空格也算内容。换行显示为 `\n`，其他不可见控制字符可能显示为 `\u` 加四位十六进制数。所有例子都关掉了自动添加特殊项，解码时保留输入里明写的特殊项。这里没有向语言模型提问。
+
+<details class="check-question"><summary>第一项就能看出哪里错了吗？</summary>
+
+教师用编号 1555 表示“把”，相同编号在学生那里解出来是前面带空格的 `" line"`。学生要表示“把”，自己会选 99360。到了“架上”，教师只用一项 74086，学生却用 99630 和 17447 两项。即便逐字把编号查对，序列也可能从这里起错开一格。
+
+再试“句首标记”。同样的标记在教师处是 0，学生却会把 0 读成感叹号。按“对调”，学生发出的 151643 在教师分词器里找不到。若把缺失项悄悄跳过，就会把“无法完整解码”显示成一句看似完整的话。
+
+</details>
+
+<details class="check-question"><summary>两个词表中都有同一个词，就一定能照抄它的编号吗？</summary>
+
+只比三份固定 `tokenizer.json` 中的 `model.vocab`。把每个词表当成一张“内部字符串 → 编号”的表，不把另列的 `added_tokens` 再加进来。教师有 128,000 项，学生有 151,643 项。两表有 84,030 个内部字符串相同，其中连编号也相同的只有 8 个。例如 `an` 都是 276。相同键的比例描述文件里的词表，不能直接解释成一本书里有多大比例的文字会被切成相同的编号。
+
+学生和 Qwen 基座的基础词表与合并规则相同，却还要查追加的标记。让学生把句首标记编号 151643 交给 Qwen 基座，读到的是 `<|endoftext|>`。因此复用已有编号前，连对话中的控制标记也要逐个核对。
+
+</details>
+
+<details class="check-question"><summary>两边看到的 Á 一样，原来的两个码点还在吗？</summary>
+
+选“分开的 A 与重音”。原输入为 U+0041 再接 U+0301。学生分词前采用 NFC 规范化，读回来是单个 U+00C1。现在让学生发文字给教师，教师拿到的已经是合成后的一个码点。若任务依赖原始字符区间，先保存原文，再记录规范化后的文字与位置对应。[第五编的字符与字节](../course/05-text-language/unicode-and-utf8)
+
+</details>
+
+解压[计分与编号复算包](/labs/answer-units/answer-units.zip)，进入 `answer-units` 目录。以下命令只用 Python 标准库读取包内的第一个样例。将 `1` 换成 `5` 可以检查句首标记。
+
+~~~bash
+python -B -S -X utf8 labs/180-card-ballots/answer_units.py tokens --example 1
+~~~
+
+要从固定版本重算，按包内 `START.txt` 准备 `tokenizers` 环境，去掉 `-S` 并加上 `--fetch`。程序下载三份分词器文件，先核摘要，再逐项核词表和样例。之后用 `--replay` 代替 `--fetch` 即可断网复算。
+
+## 同一张五月模型卡，87.5 是谁的成绩？ {#which-may-row}
+
+打开[五月模型卡第 2 节](https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B/blob/6e8885a6ff5c1dc5201574c8fd700323f23c25fa/README.md#2-evaluation-results)。大模型更新和 8B 学生分成两张表。先不看下面的解答，分别找出学生在 AIME 2024 与 2025 上的数字，再跟同表的 Qwen3-8B 比较。
+
+<details class="check-question"><summary>保留行名、年份和交卷方式</summary>
+
+87.5 是大模型 R1-0528 的 AIME 2025 单次成绩。学生表里，0528-Qwen3-8B 在两个年份分别是 86.0 和 76.3。同表 Qwen3-8B 分别是 76.0 和 67.3。按年相减，差距是 10.0 和 9.0 个百分点。第二张表的比较行名是 Qwen3-8B，前面交代训练起点时写的是 Qwen3 8B Base，不能悄悄用一个名字替换另一个。
+
+卡中对需要采样的评测说明，每题生成 16 份回答来估计 pass@1。保留 16 份观测，与投票后只提交一个答案，要分开理解。回到[一月的两列成绩](../papers/deepseek-r1#two-score-columns)，还会看到另一种采样数。
+
+</details>
+
+再到[原始论文两张表的带读](../papers/deepseek-r1#two-32b-rows)，比较同为 32B 的两条训练路线。这次先固定年份与交卷规则，再读两行的差值。

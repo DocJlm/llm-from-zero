@@ -257,6 +257,47 @@ print("四项检查通过")
 
 Python 在普通模式下将 `__debug__` 设为真。启用优化模式后，这个值为假，解释器还会移除普通的 `assert` 语句。倘若省掉开头的保护，四项检查都被跳过，最后那句 `print` 却仍会执行。对外部数据的校验需要在两种模式下都生效，所以 `validate_record` 用 `if` 和 `raise` 明确拒绝坏数据。详见 [assert 语句文档](https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement)。
 
+### 返回了整数，题数就算对了吗？ {#type-or-count}
+
+现在检查一个更小的函数。每页最多放 4 道练习题，0 题不用开页，最后一页放不满也要算一页。先看一个故意写错的版本。把整段放在一个新文件 `check_pages.py` 中，运行前先猜哪条检查会拦住它。
+
+~~~python
+def pages(count):
+    return 1
+
+
+if not __debug__:
+    raise RuntimeError("请用普通模式运行检查")
+
+assert type(pages(4)) is int, "返回值应是整数"
+assert pages(4) == 1, "刚好一页"
+assert pages(5) == 2, "多出一题需要新页"
+~~~
+
+第一条只问结果是不是整数。第二条确实比较了数值，可四道题恰好要一页。常量 1 能过这两关，第三条才会报错。除了第 5 题，还有哪个更小的输入能让这个函数露出问题？
+
+<details class="check-question"><summary>先检查空清单，再试整页的两侧</summary>
+
+0 题需要 0 页，原函数却总是返回 1。把上面的函数换成下面这版，再把原来的三条检查保留下来。这里约定输入是已经检查过的非负整数。
+
+~~~python
+def pages(count):
+    full = count // 4
+    if count % 4 == 0:
+        return full
+    return full + 1
+
+
+assert pages(0) == 0
+assert pages(3) == 1
+assert pages(8) == 2
+assert pages(9) == 3
+~~~
+
+`//` 算出能装满几页，`%` 看还有几道。把 8 和 9 连起来查，是为了发现“每次都额外加一页”这样的错误。再把正确函数故意改成只返回 `full`，看看哪条检查能指出最后那一页丢了。测试能不能抓到你担心的错误，比单数有几条测试更有用。
+
+</details>
+
 ## 让程序停住，看下一行会做什么
 
 如果变量经过几步修改后才出错，可以使用**调试器**。它能暂停程序，让我们查看当前变量，再决定执行下一行还是进入某个函数。Python 自带 `pdb`，不需要额外安装。
