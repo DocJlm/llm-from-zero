@@ -10,7 +10,7 @@ import { tokenizeSearch } from '../../docs/.vitepress/search-tokenizer.mjs'
 
 const sha = b => createHash('sha256').update(b).digest('hex')
 const review = process.argv[3] ?? 'heading-return'
-assert.ok(['heading-return','span-marks'].includes(review))
+assert.ok(['heading-return','span-marks','han-titles'].includes(review))
 const local = name => new URL('./'+review+'-'+name+'.json', import.meta.url)
 const read = name => JSON.parse(readFileSync(local(name)))
 const options = {fields:['title','titles','text'],storeFields:['title','titles'],tokenize:tokenizeSearch,

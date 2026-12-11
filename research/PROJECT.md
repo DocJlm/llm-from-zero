@@ -1,5 +1,15 @@
 # 执行规格与进度
 
+## 2026-12-12 标注覆盖与中文标题搜索
+
+[第 1403 节](../docs/zh-cn/course/14-evaluation-reliability/scoring-text-and-code.md#nested-names)用“蓝桥书店”比较八种写入顺序和两份参考下的 F1。[同版教程九页与七幅图](reading/base-image-evidence-20261212.md)补核了调试数据、接口可见字段和 OCR 例子。[配套数据的 CPU 检查](reading/base-ner-spans-20261212.md)覆盖 15000 条训练记录与 5000 条验证记录，后者原有 26081 处标注，按源顺序读回 22393 处。没有运行模型。已读篇数未增加，图外内容与原题条件仍保留限制。
+
+[交互题复测](first-edition-review/span-marks.md)之后发现标题省略逗号会漏查。[搜索改动及分包复查](first-edition-review/han-titles.md)覆盖 4437 个省标点的题名和 666 个常规查询。原有 663 个查询没有丢失命中，5 个双字查询首位改变。保留先前的检查与本轮两组构建的输入范围，仍有压缩后超过 500 kB 的文件提示。
+
+当前[本地预览](http://127.0.0.1:4275/llm-from-zero/zh-cn/)来自 `582ed4582` 的输入树，4274 保留改分词前的版本。临时根 `C:/Users/___/AppData/Local/Temp/llm-zero-han-dumrvt1u.mmk` 下有 `normal` 与 `pages-wr3xzl`。换机后从对应提交重新构建。原仓库仍私有，没有上传站点或附件。
+
+继续按[首版清单](first-edition-remaining-20261021.md)做各编技术审校和发布前来源确认。六组 Hydro 作业和调试课件的完整原文仍缺。Lab114 两段音频已有用户听核，公开再分发依据待用户核实。
+
 ## 2026-12-12 从主课直达配套小节
 
 [阅读路线](first-edition-review/study-routes.md)在 120 页增加 140 段追问、208 条链接。180 节主课现在可以直接进入 103 篇模型专题、145 篇原文带读和 110 个实验。四个 CPU 实验复核了目标权重、附加损失、候选组合和部分得分。没有重新训练模型。

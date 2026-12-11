@@ -14,7 +14,8 @@ const sha = b=>createHash('sha256').update(b).digest('hex')
 const alt = process.env.LLM_BOOK_REVIEW_DIR
 const dist = alt ? resolve(alt,'normal') : resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const spanMarks = outputStem === 'span-marks'
+const hanTitles = outputStem === 'han-titles'
+const spanMarks = outputStem === 'span-marks' || hanTitles
 const headingReturn = outputStem === 'heading-return' || spanMarks
 const studyRoutes = outputStem === 'study-routes' || headingReturn
 const recordWeights = outputStem === 'record-weights' || studyRoutes
@@ -49,7 +50,7 @@ const shelfChart = outputStem === 'shelf-chart' || microbatches
 const r1Family = outputStem === 'r1-family' || shelfChart
 const routing = outputStem === 'reasoning-budgets' || r1Family
 const history = outputStem === 'gpt4-omni' || routing
-const base = 'http://127.0.0.1:' + (spanMarks ? '4274' : headingReturn ? '4273' : studyRoutes ? '4272' : alt ? '4271' : history ? '4270' : '4267') + '/llm-from-zero/'
+const base = 'http://127.0.0.1:' + (hanTitles ? '4275' : spanMarks ? '4274' : headingReturn ? '4273' : studyRoutes ? '4272' : alt ? '4271' : history ? '4270' : '4267') + '/llm-from-zero/'
 let {asset} = read('../proof-pages-v1/production-search.json')
 if (history) {
   const indexes = readdirSync(join(dist,'assets/chunks')).filter(n => n.startsWith('@localSearchIndexroot.') && n.endsWith('.js'))
@@ -524,6 +525,12 @@ if (spanMarks) {
   expected.set('蓝桥书店','/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code#nested-names')
   expected.set('标准答案少了一处 为什么还能得满分','/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code#nested-names')
   expected.set('标准答案少了一处，为什么还能得满分？','/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code#nested-names')
+}
+if (hanTitles) {
+  const zh = '/llm-from-zero/zh-cn/course/'
+  expected.set('标准答案少了一处为什么还能得满分',zh+'14-evaluation-reliability/scoring-text-and-code#nested-names')
+  expected.set('三种学习率哪一种先到 2',zh+'01-understanding-models/choose-learning-route#rate-comparison')
+  expected.set('两条实验线回答不同的问题',zh+'01-understanding-models/choose-learning-route#两条实验线-回答不同的问题')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
