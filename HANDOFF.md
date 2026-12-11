@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-11 补空位置、词表更新与缓存长度
+
+[三篇实验和三篇带读](research/first-edition-review/glm-windows.md)增加十二道题与三种交互。[四层小模型](research/reading/glm-windows-20261211.md)的 15 条八步训练都在另一进程完成断点对照。另有 40 组双进程梯度和 12 次分组缓存读数，保留短输入与完整研究的区别。两版本地站核对 629 个搜索查询、177 个下载包与 180 节课的翻页，尚未上传。
+
+[Datawhale 公告和调试练习](research/reading/p2s-announcement-20261211.md)核对了六个 Hydro 入口的章节，仍缺题干与调试课件原文。[五份 GLM 后续实验](research/first-edition-review/glm-five-downloads.json)的默认结果都能重现。当前页面所链旧包中，Lab130 会覆盖同名文件，Lab130 至 132 在断言关闭时仍可输出。下一批先保留旧包与反例，核修订入口和读者保护，再按[首版清单](research/first-edition-remaining-20261021.md)推进配套作业、技术与时效、许可及最终发布。Lab114 的合成语音分发范围仍待核实。
+
 ## 2026-12-11 四个有效目标怎样分，两种词性分数怎样算
 
 [八页新增二十道题与两个交互](research/first-edition-review/rank-shares.md)已接入正文。[Lab193 双副本实验](research/reading/rank-shares-20261211.md)用 Gloo 核 255 种非空选择的 9,180 个同步梯度分量，另核全空跳过。[词性探针练习](research/reading/probe-types-20261211.md)用相同预测对照按位置和按词形计分。[Tülu、GLM 与 MiniMax M4 的复算](research/reading/three-exercises-20261211.md)保留来源、解析式与实跑范围。普通站与本地分包核过 626 个查询、176 个下载包及 180 节课的翻页。两次构建均提示部分文件压缩后超过 500 kB，预演未上传。

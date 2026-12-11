@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const rankShares = outputStem === 'rank-shares'
+const glmWindows = outputStem === 'glm-windows'
+const rankShares = outputStem === 'rank-shares' || glmWindows
 const gradientSteps = outputStem === 'gradient-steps' || rankShares
 const viewControls = outputStem === 'view-controls' || gradientSteps
 const answerUnits = outputStem === 'answer-units' || viewControls
@@ -450,6 +451,12 @@ if (rankShares) {
   expected.set('只换参数起点',zh+'labs/glm45-reward-gradients#same-reward-new-start')
   expected.set('两段各三帧',zh+'models/minimax-m4#separate-pairs')
   expected.set('给每个词形一票',zh+'papers/probe-controls#word-or-position')
+}
+if (glmWindows) {
+  const zh = '/llm-from-zero/zh-cn/'
+  expected.set('哪一层先察觉',zh+'labs/glm-blank-infilling#leak-by-layer')
+  expected.set('词表实际改了多少',zh+'labs/glm130b-gradient-shrink#word-update')
+  expected.set('缓存为什么只多两个位置',zh+'labs/chatglm-context-budget#three-outputs')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
