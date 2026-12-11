@@ -90,7 +90,37 @@ def check(name):
     for obj, runner in [(index,"split-ties-index.mjs"), (pages,"search-parts-pages.mjs")]:
         assert obj["checker"] == (INITIAL_SEARCH[runner] if original else digest(HERE / runner))
     assert index["priorChecks"] + len(index["hits"]) == served["queries"] == pages["probes"] == 660
-    assert [r["rank"] for r in index["hits"][-6:]] == [1]*6 and not pages["changedTop16"]
+    assert [r["rank"] for r in index["hits"][-6:]] == [1]*6
+    if original:
+        assert not pages["changedTop16"]
+    else:
+        ties = data("ties")
+        assert ties["checker"] == digest(HERE / "heading-return-ties.mjs")
+        assert ties["commit"] == head and ties["probes"] == pages["probes"]
+        assert ties["ordinary"] == digest(HERE / "heading-return-index.json")
+        assert ties["staged"] == digest(HERE / "heading-return-pages.json")
+        failure = data("initial-rank")
+        assert failure["pages_sha256"] == ties["staged"] and failure["outcome"] == "AssertionError"
+        assert failure["changed_top16"] == pages["changedTop16"] and failure["exact"] == ties["identicalTop16"]
+        assert served["ties_sha256"] == digest(HERE / "heading-return-ties.json")
+        assert served["changed_top16"] == pages["changedTop16"] == [v["query"] for v in ties["changes"]]
+        assert served["identical_top16"] == ties["identicalTop16"] == sum(r["top16"] for r in pages["checks"])
+        assert len(ties["changes"]) + ties["identicalTop16"] == ties["probes"]
+        assert ties["negativeCases"] == 5
+        for diff in ties["changes"]:
+            moved = diff["moved"]
+            switches = {r["from"]:r for r in moved}
+            assert switches and set(switches) == {r["to"] for r in moved}
+            for r in moved:
+                assert r["from"] != r["to"] and 1 <= r["to"] <= 16
+                assert all(r[k] == switches[r["to"]][k] for k in ("original","staged"))
+        widths = data("ordinary-width")
+        assert widths == data("staged-width") and widths["commit"] == head
+        assert widths["checker"] == digest(HERE / "heading-return-width.py")
+        assert widths["reference"] == digest(HERE / "record-weights-ordinary-width.json")
+        for key, n in [("layout",3044), ("inline",6818)]:
+            assert widths[key]["pages"] == 538 and widths[key]["matches_by_page"]
+            assert widths[key]["totals"] == [dict(count=n, bad=[], largest=0)]
     assert index["terms"] == pages["terms"] and index["asset"]["documents"] == pages["documents"]
     jumps = data("jumps")
     assert jumps["commit"] == head and jumps["script"] == digest(HERE / "study-routes-jumps.js")
@@ -113,7 +143,8 @@ def check(name):
                 pages=html["page_count"], articles=data("routes")["articles"], paragraphs=len(current["passages"]),
                 added=current["added"], links=served["body_links"], fragments=served["fragments"],
                 edges=current["edges"], direct=current["from_course"], formulas=served["assets"]["counts"]["formulas"],
-                queries=pages["probes"], terms=pages["terms"], jumps_per_build=len(live["cases"]),
+                queries=pages["probes"], changed_top16=pages["changedTop16"], terms=pages["terms"],
+                jumps_per_build=len(live["cases"]),
                 max_return_error=offsets, zip_local=served["downloads"]["site_zip_targets"],
                 external=served["downloads"]["assets"], site_bytes=stage["site_bytes"],
                 files={p.name:digest(p) for p in sorted(HERE.glob(name+"-*.json")) if not p.name.endswith("-verified.json")})

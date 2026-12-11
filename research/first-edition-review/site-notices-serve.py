@@ -74,7 +74,19 @@ def check(mode,cli,folder,review="site-notices"):
                                 str(folder),review],cwd=ROOT,check=True,timeout=600)
                 queries=read(HERE/(review+"-pages.json"))
                 normal_index=read(HERE/(review+"-index.json"))
-                assert queries["probes"]==normal_index["priorChecks"]+len(normal_index["hits"]) and not queries["changedTop16"]
+                assert queries["probes"]==normal_index["priorChecks"]+len(normal_index["hits"])
+                ranking={}
+                if review=="heading-return":
+                    # Record literal order differences. Reject changed membership or a move
+                    # between distinct scores in either build, including at the cutoff.
+                    subprocess.run(["node","--max-old-space-size=4096",str(HERE/"heading-return-ties.mjs"),
+                                    str(folder)],cwd=ROOT,check=True,timeout=600)
+                    ties=read(HERE/"heading-return-ties.json")
+                    assert ties["staged"]==digest(HERE/"heading-return-pages.json")
+                    ranking=dict(identical_top16=ties["identicalTop16"],changed_top16=queries["changedTop16"],
+                                 ties_sha256=digest(HERE/"heading-return-ties.json"))
+                else:
+                    assert not queries["changedTop16"]
                 pagers=import_module("course-pagers").verify(cli,folder,review)
                 write(HERE/(review+"-pagers.json"),pagers)
                 source_links=import_module("model-source-links").verify_rendered(folder/"pages") if review=="pythia-release" else None
@@ -91,7 +103,7 @@ def check(mode,cli,folder,review="site-notices"):
                       ordinary_report=digest(HERE/"site-notices-ordinary.json"),downloads=files,uploaded=False,
                       body_links=links["body_local_links"],fragments=links["local_fragments"],assets=assets,
                       queries=queries["probes"],source_links=source_links,forward=pagers["forward"],backward=pagers["backward"],
-                      boundaries=len(pagers["part_boundaries"])))
+                      boundaries=len(pagers["part_boundaries"]),**ranking))
         finally:
             proc.terminate()
             proc.wait(timeout=30)

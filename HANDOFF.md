@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-12 从主课直达配套小节
+
+[阅读路线](research/first-edition-review/study-routes.md)在 120 页增加 140 段追问、208 条链接。180 节主课现在可以直接进入 103 篇模型专题、145 篇原文带读和 110 个实验。四个 CPU 实验复核了目标权重、附加损失、候选组合和部分得分。没有重新训练模型。
+
+[定位修复与分包复核](research/first-edition-review/heading-return.md)保留初次 208 次键盘跳转中的三次错位，以及修复后的复测。全部 208 条在普通版逐条用键盘打开，目标均可见。660 个查询的前 16 名集合一致，其中 Kimi 两篇同分带读交换第四、第五名。两套构建仍提示有压缩后超过 500 kB 的文件。当前[本地预览](http://127.0.0.1:4273/llm-from-zero/zh-cn/)来自 `4fcdd6a35`，4272 是修复前的版本。临时根 `C:/Users/___/AppData/Local/Temp/llm-zero-anchor-terwmw14.gzh` 下有 `normal` 和 `pages-CgtW5a`，换机请按记录从冻结输入重新构建。未发布站点或附件。
+
+后续按[首版清单](research/first-edition-remaining-20261021.md)继续各编技术审校、已采用原件与配图核对和发布前版本复查。六组 Hydro 作业和调试课件全文仍缺。Lab114 两段录音已有用户完整听核，公开分发许可待用户自行核实。听核不改变许可状态，仍只在原私有仓库备份。
+
 ## 2026-12-12 分组、缺分与小屏公式
 
 [练习记录检查器](docs/zh-cn/labs/practice-audit.md#split-one-record)与 [TinyStories 实验](docs/zh-cn/labs/tinystories-audit.md#hide-a-prompt)已接入 [110 种拆分与 64 种缺分对照](research/first-edition-review/record-weights-cases.json)。[第十六编末课](docs/zh-cn/course/16-multimodal/multimodal-evidence-assistant.md#review-bounds)原六道练习保留位置并可逐项展开，补入待审范围。[两份小模型存档](research/reading/tinystories-storage-20261211.md)逐层核 16 张掩码，[另四项](research/reading/tinystories-pairs-20261211.md)分别完整读取并逐块核摘要，结论已写入[模型专题](docs/zh-cn/models/tinystories.md#mask-storage)。没有运行模型或提交权重。
