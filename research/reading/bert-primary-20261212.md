@@ -9,3 +9,5 @@
 - 固定中文模型卡、词表与配置用于核词元与 512 个位置的约定。没有用英文论文的词表尺寸代替中文配置，也未获取中文权重。作者软件仓库附 Apache 2.0；此项许可与论文、课程讲义和问答数据的权利归属分别记录。读者包中的卡片、分数、权重、程序及网页图示来自本书。[中文配置](https://huggingface.co/google-bert/bert-base-chinese/blob/8f23c25b06e129b6c986331a13d8d025a92cf0ea/config.json) · [作者仓库许可](https://github.com/google-research/bert/blob/eedf5716ce1268e56f0a50264a88cafad334ac61/LICENSE)
 
 [课程原验证集的逐题检查](leedl-hw7-windows-20261212.md)和[原创取件卡结果](../first-edition-review/answer-windows-models.json)作为两类独立证据。前者给出正确位置以后检查窗口与字符串。后者运行了从随机权重开始训练的小编码器。均没有复现 BERT 论文的 SQuAD 成绩。
+
+补读附录 A.1–A.3 后，对照图 3 并执行了作者的遮词位置选取函数。十格短序列、整词候选超出一格配额、随机替换与原字相同，均有独立记录。[预测位置与序列长度](bert-mask-counts-20261212.md)
