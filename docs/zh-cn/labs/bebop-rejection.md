@@ -59,15 +59,17 @@ TO使用q概率最大的符号作确定草稿；把它看成一个概率为1的�
 
 ## 2. 从任意目录运行
 
-下载[Lab132完整练习包](/labs/132-bebop-rejection/bebop-rejection-v1.zip)，解压后保留目录结构。在已有Python与PyTorch的CPU环境中，从包根目录运行；程序无网络请求和模型文件下载：
+下载[Lab132 第二版练习包](/labs/132-bebop-rejection/bebop-rejection-v2.zip)，解压后保留目录结构。在已有Python与PyTorch的CPU环境中，从包根目录运行；程序无网络请求和模型文件下载：
 
 ```powershell
 python -B -X utf8 labs/132-bebop-rejection/run.py --out labs/runs/my-run
 ```
 
-可单独查看[程序文本](/labs/132-bebop-rejection/run.py.txt)、[CPU结果](/labs/132-bebop-rejection/cpu-reference-v1.json)、[运行环境](/labs/132-bebop-rejection/cpu-provenance-v1.json)、[来源说明](/labs/132-bebop-rejection/source-notes-v1.txt)和[下载校验值](/labs/132-bebop-rejection/SHA256SUMS.txt)。
+可单独查看[第二版程序文本](/labs/132-bebop-rejection/run-v2.py.txt)、[CPU结果](/labs/132-bebop-rejection/cpu-reference-v1.json)、[首轮环境记录](/labs/132-bebop-rejection/cpu-provenance-v1.json)、[来源说明](/labs/132-bebop-rejection/source-notes-v1.txt)和[下载校验值](/labs/132-bebop-rejection/SHA256SUMS.txt)。
 
-输出目录必须不存在。`--lr`默认0.001，只允许有限数且在`(0,0.01]`内。程序将结果写入`results.json`，把环境、耗时、脚本SHA与结果SHA写入`provenance.json`。不要用`python -O`运行，否则Python会关闭用于核对的assert。
+包内的参考结果和运行环境记录保留了当时的程序身份，第二版重算得到相同的结果文件。新环境记录里的程序摘要会改变。如果使用 `-O`、`-OO` 或通过环境变量关闭了断言，第二版会在计算前停止。旧的[第一版存档](/labs/132-bebop-rejection/bebop-rejection-v1.zip)仅供核对历史，关闭断言后仍可能写出结果。
+
+输出目录必须不存在。`--lr`默认0.001，只允许有限数且在`(0,0.01]`内。程序将结果写入`results.json`，把环境、耗时、脚本SHA与结果SHA写入`provenance.json`。
 
 `cpu-run-v1/`保存实际首轮结果。随机种子132仅用于构造48组梯度检查输入；接受/拒绝概率树是完整枚举，没有随机rollout，更没有语言模型性能或训练吞吐数据。
 
@@ -113,6 +115,26 @@ python -B -X utf8 labs/132-bebop-rejection/run.py --out labs/runs/my-run
 - TV原值.24截到上限.1后，截断目标的梯度为0；没有截断时非零。不能把截断后的前向值与未截断的反向公式直接拼在一起。
 
 此外，对三步接受率`(.9,.1,.9)`，期望长度对三项的偏导为`(1.19,1.71,.09)`。早一步出现在更多乘积项，不保证它在每一个点的偏导都更大。这里对给定条件接受率做微分，不把它冒充对完整生成历史分布的训练梯度。
+
+### 草稿没被接受，缺的概率怎样补回？ {#missing-mass}
+
+<details class="check-question"><summary>草稿从来不提第三个符号，最终还能输出它吗？</summary>
+
+可以。设目标三项概率为 1/2、1/4、1/4，草稿为 3/4、1/4、0。直接通过的质量是 1/2、1/4、0。剩下的 1/4 全补给第三项，最终三项正好回到目标分布。第三项走的是拒绝后的更正分支。
+
+</details>
+
+<details class="check-question"><summary>为什么选最常见的草稿，有时比按概率抽草稿更常通过？</summary>
+
+看 `rs_not_always_better`。目标第一项占 0.90，另两项各 0.05。草稿三项是 0.34、0.33、0.33。随机提议时，三项重叠质量相加为 0.44。只提第一项时，直接通过的概率是 0.90。两种方法仍分别需要相应的更正规则。
+
+</details>
+
+<details class="check-question"><summary>平均接受 1.12 个草稿，为什么一轮却输出 2.12 个符号？</summary>
+
+这棵树中接受 0、1、2 个草稿的概率是 2/5、2/25、13/25，所以平均接受 28/25 个。若中途拒绝，会补一个更正符号。若全部通过，会再取一个目标符号。每条路径都多出一个，平均输出 53/25 个。
+
+</details>
 
 ## 6. 怎样解释结果，怎样扩展？
 

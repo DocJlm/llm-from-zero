@@ -48,13 +48,15 @@ q = 1 - p**K - (1-p)**K
 
 ## 2. 运行并找到输出
 
-需要 Python 3.10 或更新版本；无需安装依赖。下载[Lab130完整练习包](/labs/130-glmv-curriculum-sampling/glmv-curriculum-sampling-v1.zip)，解压并保留目录结构。在解压后的包根目录执行：
+需要 Python 3.10 或更新版本；无需安装依赖。下载[Lab130 第二版练习包](/labs/130-glmv-curriculum-sampling/glmv-curriculum-sampling-v2.zip)，解压并保留目录结构。在解压后的包根目录执行：
 
 ```powershell
 python -B -X utf8 labs/130-glmv-curriculum-sampling/run.py --out labs/runs/my-run.json
 ```
 
-也可单独查看[程序文本](/labs/130-glmv-curriculum-sampling/run.py.txt)、[构造输入](/labs/130-glmv-curriculum-sampling/case-v1.json)、[原始CPU结果](/labs/130-glmv-curriculum-sampling/cpu-reference-v1.json)与[下载校验值](/labs/130-glmv-curriculum-sampling/SHA256SUMS.txt)。
+也可单独查看[第二版程序文本](/labs/130-glmv-curriculum-sampling/run-v2.py.txt)、[构造输入](/labs/130-glmv-curriculum-sampling/case-v1.json)、[原始CPU结果](/labs/130-glmv-curriculum-sampling/cpu-reference-v1.json)与[下载校验值](/labs/130-glmv-curriculum-sampling/SHA256SUMS.txt)。
+
+请给每次运行起一个新的输出文件名。第二版会拒绝覆盖已有文件，也会拒绝超过 1 或小于 0 的有效比例。如果使用 `-O`、`-OO` 或通过环境变量关闭了断言，第二版会在计算前停止。旧的[第一版存档](/labs/130-glmv-curriculum-sampling/glmv-curriculum-sampling-v1.zip)仅供核对历史，会覆盖同名输出，且关闭断言后仍可能写出结果。
 
 `case-v1.json` 给出五个 p、四个 K，以及明确标为教学选择的 EMA 参数。`run.py` 会逐一枚举每组二元结果，核对解析概率、概率总和与零均值优势；另外核对二项分布、最小预算和领域比例。`results/reference-v1.json` 是本书实际 CPU 运行产生的参考值，不是模型日志。可将自己的 JSON 与它逐字段比较。
 
@@ -65,6 +67,26 @@ python -B -X utf8 labs/130-glmv-curriculum-sampling/run.py --out labs/runs/my-ru
 希望保留8个组，若每组独立以 `q=7/8` 通过筛选，扩采样期望公式给出 `ceil(8/q)=10` 个尝试组。平均保留8.75组，但凑够8组的概率仅为 **0.8804978468**。把尝试数增加到11，概率为 **0.9610311864**，是这个例子中达到95%所需的最小整数。
 
 这不是95%置信区间，而是给定 q 与独立假设后的事件概率。真实 q 未知且会漂移时，历史估计带来的误差还没有算进去。达到上限后不足8组，应明确跳过、用实际组数更新或延后；不能在日志里直接填目标批量。
+
+### 按平均数安排八组的预算，为什么还会落空？ {#group-budget}
+
+<details class="check-question"><summary>每组四个回答，十组里平均有 8.75 组有效，能保证至少八组吗？</summary>
+
+不能。若每组各以 7/8 的概率有效，十组的期望是 10×7/8，但十次里仍可能有三次以上无效。把恰好有 8、9、10 组有效的三项概率加起来，得到约 88.05%。要达到 95%，可以试 11 组，概率约为 96.10%。记录里的 `oversampling` 同时给出期望和两次达标概率。
+
+</details>
+
+<details class="check-question"><summary>想少生成一些回答，应该只挑有效率更高的 K 吗？</summary>
+
+先按一次有效组分摊花费。单次成功概率为 1/2 时，K＝4 的每个有效组平均需要 32/7 份回答，K＝8 需要 1024/127 份。后者更容易出现组内差异，也要为每组多出的四份回答付出计算。若每份回答长度不同，还要合计实际生成的 token。
+
+</details>
+
+<details class="check-question"><summary>把缺失的十份回答都判错，会改变哪一项？</summary>
+
+已返回的 190 份中有 171 份正确，条件正确率仍是 90%。若把缺失也算作失败，全体 200 份的得分是 85.5%。若只知道它们没返回，真实答案尚未判定，把这十份都算对得到上界 90.5%。先写明任务把什么算作失败。
+
+</details>
 
 ## 4. EMA 平滑的是哪个量？
 
@@ -94,7 +116,5 @@ next_attempts = ceil(target * next_ratio)
 [完整实验设计](/labs/130-glmv-curriculum-sampling/research-design-v1.txt)规定视觉数据、三个采样方案、固定尝试预算、评测与恢复状态。它目前是设计。CPU结果没有证明动态采样能提升 GLM-V，没有复现论文训练速度，也没有给出任何GPU实测费用。
 
 先读[模型专题](/zh-cn/models/glmv)了解图像和工具消息，再读[论文带读](/zh-cn/papers/glmv)。已有[Lab129](/zh-cn/labs/glm45-reward-gradients)解释奖励如何产生梯度；本实验解释产生梯度之前，哪些组进入训练。
-
-思考题：把 K 从4加到8，q会提高，是不是更省计算？查看输出 `expected_answers_per_useful_group=K/q`。p=1/2 时，4份对应32/7≈4.57份答案/有效组，8份对应1024/127≈8.06。有效组更多不等于每组更便宜，而且真实答案长度还不相同。
 
 来源：[GLM-V报告v6，第3.2节](https://arxiv.org/abs/2507.01006v6)。本实验代码、案例与说明为本书原创，按练习包内的 LICENSE.md；未复制模型权重、上游源码或论文图片。上游报告与仓库、模型卡分别保留各自许可记录，见[研究记录](/labs/130-glmv-curriculum-sampling/source-notes-v1.txt)。
