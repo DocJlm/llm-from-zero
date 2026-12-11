@@ -60,7 +60,7 @@ B已经实现同环境/profile的完整更新边界恢复，四次有限optimize
 
 多卡状态必须各rank对应同一global_step，保存各自RNG、采样游标/分片映射、world_size及训练配置，最终manifest提交后才算完整。当前B没有中途微批状态，也没有分布式checkpoint实现；C采样器历史和KV若需恢复要另定义，不凭一份权重文件宣布恢复完整。
 
-验证选点必须使用canonical full/32步/672请求、同训练profile和推理设备。选择器重新由预测计算评分并与保存指标核对，同时检查checkpoint身份和200步计划。正式采用[资格补充](B_SELECTION_ADDENDUM_V1.md)的b_select_complete_v1.py，要求96个R全部有可评分的格式有效输出，避免部分失败反而降低条件MSE。已测的是人工排序与五类拒绝；未执行完整训练后的120点选择。选点后冻结selection和test请求，不能按测试效果再改threshold、seed或条件政策。
+验证选点必须使用canonical full/32步/672请求、同训练profile和推理设备。选择器重新由预测计算评分并与保存指标核对，同时检查checkpoint身份和200步计划。按[资格补充](B_SELECTION_ADDENDUM_V1.md)核每个候选，现行 b_select_complete_v2.py 另核十个步数齐全且各出现一次，要求96个R全部有可评分的格式有效输出，避免部分失败反而降低条件MSE。已测的是人工排序与五类拒绝；未执行完整训练后的120点选择。选点后冻结selection和test请求，不能按测试效果再改threshold、seed或条件政策。
 
 ## 测量与停止
 

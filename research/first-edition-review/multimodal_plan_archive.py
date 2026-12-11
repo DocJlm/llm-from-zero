@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 NAME = "multimodal-plan-inputs"
 PUBLIC = ROOT / "docs/public/labs" / NAME
 ARCHIVE = PUBLIC / (NAME + ".zip")
+MANIFEST = HERE / "selection-steps-archive.json"
 GROUPS = {
     "labs/112-video-generation": [
         "c_job_plan_v1.py", "c_release_interfaces_v1.py", "C_EXPERIMENT_DESIGN_V1.md",
@@ -17,7 +18,7 @@ GROUPS = {
     "labs/113-unified-multimodal": [
         "data_eval_v1.py", "probe_data_eval_v1.py", "DATA_AND_EVALUATION_V1.md",
         "b_job_plan_v1.py", "b_unified_experiment_v1.py", "b-experiment-v1.json",
-        "b_select_complete_v1.py", "B_SELECTION_ADDENDUM_V1.md", "c_plan_eval_v1.py",
+        "b_select_complete_v1.py", "b_select_complete_v2.py", "check_selection_schedule.py", "B_SELECTION_ADDENDUM_V1.md", "c_plan_eval_v1.py",
         "c_runtime_v2.py", "c-release-v1.json", "c-environment-candidate-v1.txt",
         "results/data-v1/scenes.jsonl", "results/data-v1/requests.jsonl", "results/data-v1/manifest.json",
     ],
@@ -42,7 +43,9 @@ Lab113　先核对数据，再安排训练与评测
 python -X utf8 labs/113-unified-multimodal/probe_data_eval_v1.py --data labs/113-unified-multimodal/results/data-v1 --output labs/113-unified-multimodal/results/my-data-check
 python -X utf8 labs/113-unified-multimodal/b_job_plan_v1.py --output labs/113-unified-multimodal/results/my-b-plan
 python -X utf8 labs/113-unified-multimodal/c_plan_eval_v1.py plan --output labs/113-unified-multimodal/results/my-c-plan
-要选择训练检查点，先按实验页准备同一训练条件的十个验证结果目录，再交给 b_select_complete_v1.py。
+先用十份构造的候选记录试试少一步、重复一步和打乱次序时，选择器会写出什么。
+python -X utf8 labs/113-unified-multimodal/check_selection_schedule.py
+正式比较时，把同一作业的十份验证结果交给 b_select_complete_v2.py。程序读取每份结果核实的步数，与计划逐项核对。
 运行 c_runtime_v2.py 的模型检查和生成还需按 c-release-v1.json 准备固定的外部源码、权重及独立环境。下载本包即可运行上面的计划命令。
 
 Lab114　用已知图块和音频片段检查坐标
@@ -58,7 +61,7 @@ python -X utf8 labs/114-multimodal-evidence/probe_locators_v1.py --bundle labs/1
 def build():
     paths = [ROOT / folder / name for folder, names in GROUPS.items() for name in names]
     paths.extend([ROOT / "LICENSE.md", ROOT / "THIRD_PARTY_NOTICES.md"])
-    pack(NAME, ARCHIVE, paths, GUIDE, HERE / "multimodal-plan-archive.json")
+    pack(NAME, ARCHIVE, paths, GUIDE, MANIFEST)
     (PUBLIC / "SHA256SUMS.txt").write_bytes((sha256(ARCHIVE.read_bytes()).hexdigest() + "  " + ARCHIVE.name + "\n").encode())
 
 

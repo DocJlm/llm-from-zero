@@ -1761,7 +1761,7 @@ shared配置让G和Q调用同一核心；separate配置保留各自核心。无�
 
 图像任务的随机输入还包含由请求编号派生的噪声。即使两幅源图的表示相同，两条重建请求也可能从不同的噪声出发。前面针对确定性问答的逐对上限不能直接搬到这两张输出图上。
 
-打开[亮暗配对实验手册](/zh-cn/labs/unified-multimodal#unified-reader)，可以重算像素、查看完整分母，或用选定的两份权重重新问这对图。
+打开[亮暗配对实验手册](/zh-cn/labs/unified-multimodal#unified-reader)，可以重算像素、查看完整分母，或用选定的两份权重重新问这对图。要看一次训练怎样从十个检查点中选出一个，可以逐步重算验证题。[为什么选第 1,800 步](/zh-cn/labs/unified-multimodal#ten-validation-steps)
 
 ### 8.11 公开模型实验为什么还要固定源码之外的东西
 

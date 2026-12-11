@@ -153,10 +153,10 @@ foreach ($unifiedStep in (1..10 | ForEach-Object { $_ * 200 })) {
   if ($LASTEXITCODE -ne 0) { throw '验证调用失败，先保留并检查该目录' }
 }
 $unifiedValidationDirs = (1..10 | ForEach-Object { 'labs/113-unified-multimodal/results/my-b-val{0}' -f ($_ * 200) })
-.venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/b_select_complete_v1.py --runs $unifiedValidationDirs --output labs/113-unified-multimodal/results/my-b-selection
+.venv-unified/Scripts/python.exe -X utf8 labs/113-unified-multimodal/b_select_complete_v2.py --runs $unifiedValidationDirs --output labs/113-unified-multimodal/results/my-b-selection
 ~~~
 
-正式入口是b_select_complete_v1.py。它先要求96个R全部有格式有效、可评分输出，再依次比较最弱Q/G/E成功率、三者均值、R误差和较早步数。只交少量重建得到较低条件MSE，不应获得优势。调用者必须按计划给齐十个验证目录，不能临时只挑好点。
+正式入口 `b_select_complete_v2.py` 核对每个候选的检查点身份、672 条请求和评分，要求 96 张重建图都有可算的像素误差。它还会将实际步数与训练计划逐项比对。目录可以倒序传入；漏掉或重复任一步都会留下失败记录。
 
 选择冻结后，才使用测试集：
 
@@ -168,6 +168,32 @@ $unifiedSelected = (Get-Content -LiteralPath 'labs/113-unified-multimodal/result
 ~~~
 
 no_image与no_text是选点后使用同一个检查点的条件对照，不再次用于挑检查点。失败与缺失都保留；少请求、两步采样的有限检查不能覆盖完整32步结果。12作业合计120个验证点，训练时间之外还要计算这些采样和评分的预算。
+
+### 为什么选第 1,800 步 {#ten-validation-steps}
+
+如果第 2,000 步重建图片的平均误差更小，应该把它留下吗？先看训练前定下的顺序。第一项比较问答 Q、条件生成 G 和编辑 E 中最低的成功率，第二项比较三项成功率的平均值。轮到第三项才用重建 R 的像素均方误差，越小越好。如果这些都一样，取较早的步数。
+
+这里重新训练了共享骨干、保留亮度信息、种子 11 的模型，每 200 步保存一次。同一批验证题给十个检查点各做一次，每次有 384 道问答和各 96 道生成、编辑、重建题。下表取出其中三步。每步都有 96 张重建图可计算误差，生成和编辑则按是否完成指定任务计数。
+
+| 更新步数 | Q 答对 | G 成功 | E 成功 | 三项最低成功率 | 三项平均成功率 | R 像素均方误差 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1,600 | 330/384 | 0/96 | 0/96 | 0 | 0.2865 | 6,603.65 |
+| 1,800 | 346/384 | 0/96 | 0/96 | 0 | 0.3003 | 7,921.56 |
+| 2,000 | 332/384 | 0/96 | 0/96 | 0 | 0.2882 | 6,297.81 |
+
+十步中 G 和 E 的成功数一直为零。最低成功率分不出先后，第二项已经能区分第 1,800 和第 2,000 步。第 1,800 步的平均值是 $(346/384+0/96+0/96)/3$，它凭问答多答对的 14 题排在前面。选中的这个模型在验证集上仍没有完成任何一项图像生成或编辑任务。
+
+下载[十个检查点与验证预测](/labs/checkpoint-selection/checkpoint-selection.zip)，解压后在能看到 `observed` 和 `labs` 的目录运行下面的命令。只用 Python 标准库就能从实际保存的 6,720 条预测重算整张表。想用正式选择器读取张量状态，可以按包内 `START.txt` 准备对应版本的 PyTorch。
+
+~~~text
+python -X utf8 labs/113-unified-multimodal/read_selection_curve.py
+~~~
+
+现在想象把第 600 步拿走，放进第二份第 800 步，桌上仍有十份结果。旧入口会照常选点。换一个例子，从原来的十份中只拿走第 1,800 步，旧入口便从余下九份里选第 2,000 步。新版会报告缺少或重复的步数，只在十个预定步数各出现一次时写出选择结果。可以在同一目录试下面的命令，观察漏交、重复和倒序提交三个例子。练习用的是构造的候选记录，上表来自实际模型预测。
+
+~~~text
+python -X utf8 labs/113-unified-multimodal/check_selection_schedule.py
+~~~
 
 ## 5 评价实际图片与它后面的回答
 

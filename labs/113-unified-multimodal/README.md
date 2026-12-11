@@ -72,13 +72,13 @@ python -X utf8 labs/113-unified-multimodal/b_unified_experiment_v1.py train --sh
 
 ## 验证选点与条件对照
 
-正式选点使用[完整R覆盖入口](b_select_complete_v1.py)，先读[资格补充](B_SELECTION_ADDENDUM_V1.md)。它要求96个R都有格式有效、可评分输出，再按最弱Q/G/E、均值、R误差和较早步数排序。旧入口可能在Q/G/E相同时偏好只有很少R成功输出的低条件MSE，保留作历史；[补充检查](results/b-selection-coverage-v1.json)记录这个分母反例和修正。
+正式选点使用[完整计划入口](b_select_complete_v2.py)，先读[资格补充](B_SELECTION_ADDENDUM_V1.md)。它要求96个R都有格式有效、可评分输出，再按最弱Q/G/E、均值、R误差和较早步数排序。旧入口可能在Q/G/E相同时偏好只有很少R成功输出的低条件MSE，保留作历史；[补充检查](results/b-selection-coverage-v1.json)记录这个分母反例和修正。
 
---runs须列出本作业全部十个预定validation目录；下面构造完整路径列表。程序检查每个候选的步数合法性和身份，候选列表仍须与作业清单一致，不能临时挑选好点。
+--runs须列出本作业全部十个预定validation目录；下面构造完整路径列表。程序先核每份候选的实际身份，再检查每个预定步数恰好出现一次。缺失、重复或多交均不产生选择结果。[十步实测与可下载的预测](../../docs/zh-cn/labs/unified-multimodal.md#ten-validation-steps)
 
 ~~~powershell
 $validationBDirs = (1..10 | ForEach-Object { 'labs/113-unified-multimodal/results/my-b-val{0}' -f ($_ * 200) })
-python -X utf8 labs/113-unified-multimodal/b_select_complete_v1.py --runs $validationBDirs --output labs/113-unified-multimodal/results/my-b-selection
+python -X utf8 labs/113-unified-multimodal/b_select_complete_v2.py --runs $validationBDirs --output labs/113-unified-multimodal/results/my-b-selection
 ~~~
 
 冻结选择后，用selection.json的chosen.checkpoint运行test。额外的no_image和no_text沿同一已选checkpoint作推理条件敏感性对照，保持全部请求分母，不再用于重新选点：

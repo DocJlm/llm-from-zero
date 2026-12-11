@@ -13,7 +13,7 @@ from urllib.request import urlopen
 import wave
 from zipfile import ZipFile
 
-from multimodal_plan_archive import HERE, ROOT, NAME
+from multimodal_plan_archive import HERE, ROOT, NAME, MANIFEST
 from part17_reader_zip import digest, read, write
 
 
@@ -25,7 +25,7 @@ def fetch(url):
 def unpack(base, folder):
     prefix = base.rstrip("/") + "/labs/" + NAME + "/"
     raw = fetch(prefix + NAME + ".zip")
-    manifest = read(HERE / "multimodal-plan-archive.json")
+    manifest = read(MANIFEST)
     assert sha256(raw).hexdigest() == manifest["sha256"]
     assert fetch(prefix + "SHA256SUMS.txt").decode().split() == [manifest["sha256"], NAME+".zip"]
     with ZipFile(BytesIO(raw)) as z:
@@ -67,7 +67,7 @@ def replay(base, interpreter):
         folder = Path(tmp)
         checksum = unpack(base, folder)
         commands = [l.split()[1:] for l in (folder/"START.txt").read_text("utf8").splitlines() if l.startswith("python ")]
-        assert len(commands) == 6
+        assert len(commands) == 7
         records = []
 
         def run(args, expected=0):
@@ -78,7 +78,11 @@ def replay(base, interpreter):
             return result
 
         for command in commands:
-            run(command)
+            output = run(command)
+            if any(arg.endswith("/check_selection_schedule.py") for arg in command):
+                exercise = json.loads(output.stdout)
+                assert exercise["model_runs"] == 0 and len(exercise["cases"]) == 10
+                assert {c["case"] for c in exercise["cases"] if c["accepted"]} == {"all_steps", "reverse_order"}
         v = folder/"labs/112-video-generation/results/my-c-plan"
         video = read(v/"report.json")
         rows = [json.loads(line) for line in (v/"requests.jsonl").read_text("utf8").splitlines()]
@@ -108,7 +112,7 @@ def replay(base, interpreter):
         assert len(selection["wins"]) == 4 and len(selection["rejected_incomplete"]) == 3
         # Exercise both remaining CLIs with genuinely absent inputs. A success here would be a false report.
         (folder/"empty").mkdir()
-        run(["-X", "utf8", "labs/113-unified-multimodal/b_select_complete_v1.py",
+        run(["-X", "utf8", "labs/113-unified-multimodal/b_select_complete_v2.py",
              "--runs", "empty", "--output", "missing-validation"], expected=1)
         run(["-X", "utf8", "labs/113-unified-multimodal/c_runtime_v2.py", "audit", "--source-dir", "empty",
              "--model-dir", "empty", "--output", "missing-assets"], expected=1)

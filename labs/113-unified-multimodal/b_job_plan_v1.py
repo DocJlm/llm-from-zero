@@ -7,6 +7,10 @@ import b_unified_experiment_v1 as b
 import data_eval_v1 as material
 
 
+def validation_checkpoints(cfg):
+    return list(range(cfg['save_every'], cfg['total_updates'] + 1, cfg['save_every']))
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
@@ -17,7 +21,7 @@ def main():
         job_id=f'{sharing}-{representation}-seed{seed}'
         jobs.append({'job_id':job_id,'sharing':sharing,'representation':representation,'seed':seed,
                      'status':'not_started','planned_updates':cfg['total_updates'],'global_batch':8,'micro_batch':2,
-                     'validation_checkpoints':list(range(cfg['save_every'],cfg['total_updates']+1,cfg['save_every'])),
+                     'validation_checkpoints':validation_checkpoints(cfg),
                      'validation_requests_each':672,'test_requests_after_selection':672,
                      'condition_ablation_modes':['no_image','no_text'],'mixed_control_images':2,'mixed_control_text_refs':8,
                      'actual_optimizer_calls':None,'checkpoint':None,'metrics':None,'GPU':None,'elapsed_seconds':None})
