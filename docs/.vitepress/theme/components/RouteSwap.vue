@@ -61,7 +61,7 @@ function reset(){
 .card b { font-size:1.12em; }
 .long { border-top-color:var(--mark); color:var(--mark); background:var(--vp-c-brand-soft); }
 .tally { display:grid; grid-template-columns:3em 1fr 1.4fr; align-items:center; margin-top:.45em; padding-top:.45em;
-  border-top:1px solid var(--vp-c-divider); gap:.3em; }
+  border-top:1px solid var(--vp-c-divider); gap:.3em 1.1em; }
 .counts { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 .5em; justify-content:space-between; }
 .counts span { color:var(--vp-c-text-2); font-size:.92em; }
 .counts b { white-space:nowrap; }

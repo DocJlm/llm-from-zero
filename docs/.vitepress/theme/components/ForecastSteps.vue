@@ -61,7 +61,8 @@ const fixed=n=>n.toFixed(5)
 .legend span+span { color:var(--alt); }
 .plot { margin:1em .8em 2.4em 2.8em; height:10em; position:relative; }
 .plot>* { position:absolute; }
-.tick { right:calc(100% + .55em); transform:translateY(-50%); font-size:.85em; color:var(--vp-c-text-2); }
+.tick { right:calc(100% + .55em); transform:translateY(-50%); width:max-content; white-space:nowrap;
+  line-height:1.2; font-size:.85em; color:var(--vp-c-text-2); }
 .future { inset:0 0 0 42.857143%; background:var(--tint); border-left:1px dashed var(--vp-c-text-2); }
 .plot svg { inset:0; width:100%; height:100%; overflow:visible; }
 .dot,.diamond { width:.53em; height:.53em; background:var(--mark); transform:translate(-50%,-50%); border-radius:50%; }
