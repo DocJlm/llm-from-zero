@@ -7,6 +7,9 @@ from importlib.metadata import version
 import json
 from pathlib import Path
 from types import SimpleNamespace
+from tempfile import NamedTemporaryFile
+from urllib.parse import quote
+from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 import torch
@@ -20,15 +23,39 @@ RESULT = HERE/"leedl-hw7-windows-20261212.json"
 STRIDES = (150, 128, 100, 75)
 
 
-def sources(manifest):
+def verified_input(path, info, url, fetch):
+    if not path.exists() and fetch:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with urlopen(Request(url,headers={"User-Agent":"llm-from-zero-source-review"}),timeout=90) as response:
+            raw=response.read(info["bytes"]+1)
+        if len(raw)!=info["bytes"] or sha256(raw).hexdigest()!=info["sha256"]:
+            raise ValueError("download differs from the recorded input: "+str(path))
+        with NamedTemporaryFile(dir=path.parent,delete=False) as f:
+            temp=Path(f.name)
+            f.write(raw)
+        try:
+            temp.replace(path)
+        finally:
+            temp.unlink(missing_ok=True)
+    raw=path.read_bytes()
+    if len(raw)!=info["bytes"] or sha256(raw).hexdigest()!=info["sha256"]:
+        raise ValueError("local input differs: "+str(path))
+    return raw
+
+
+def sources(manifest, fetch):
     cache = ROOT/manifest["cache"]
+    needed={"HW07-ntu.ipynb","hw7_data.zip","tokenizer.json","tokenizer_config.json","vocab.txt","config.json"}
     for row in manifest["public_inputs"]:
-        data = (cache/row["file"]).read_bytes()
-        assert len(data) == row["bytes"] and sha256(data).hexdigest() == row["sha256"]
+        if row["file"] in needed:
+            verified_input(cache/row["file"],row,row["url"],fetch)
+    assert needed <= {row["file"] for row in manifest["public_inputs"]}
     original = json.loads((cache/"HW07-ntu.ipynb").read_bytes())
     original_dir = ROOT/".references/datawhalechina/leedl-tutorial"
-    for row in manifest["datawhale_files"].values():
-        assert sha256((original_dir/row["path"]).read_bytes()).hexdigest() == row["sha256"]
+    for name in ("HW07-Bert.ipynb","hw7_train.json","hw7_test.json"):
+        row=manifest["datawhale_files"][name]
+        url="https://raw.githubusercontent.com/datawhalechina/leedl-tutorial/"+manifest["datawhale_commit"]+"/"+quote(row["path"])
+        verified_input(original_dir/row["path"],row,url,fetch)
     chinese = json.loads((original_dir/manifest["datawhale_files"]["HW07-Bert.ipynb"]["path"]).read_bytes())
     with ZipFile(cache/"hw7_data.zip") as z:
         datasets = {}
@@ -156,9 +183,9 @@ def controls(codec, evaluate):
     return rows
 
 
-def main():
+def main(fetch):
     manifest=json.loads(MANIFEST.read_bytes())
-    cache,original,chinese,sets=sources(manifest)
+    cache,original,chinese,sets=sources(manifest,fetch)
     torch.set_num_threads(1)
     codec=BertTokenizerFast.from_pretrained(cache,local_files_only=True)
     ds,evaluate=definitions(original,chinese,codec)
@@ -176,8 +203,9 @@ if __name__=="__main__":
     if not __debug__: raise RuntimeError("Enable assertions")
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay",action="store_true")
+    parser.add_argument("--fetch",action="store_true",help="Fetch missing, hash-locked inputs; default is offline.")
     args=parser.parse_args()
-    result=main()
+    result=main(args.fetch)
     raw=(json.dumps(result,ensure_ascii=False,indent=2)+"\n").encode()
     if args.replay:
         assert RESULT.read_bytes()==raw

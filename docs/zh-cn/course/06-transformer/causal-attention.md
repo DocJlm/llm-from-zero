@@ -398,6 +398,10 @@ $W_Q,W_K$ 为 $4\times2$，$W_V$ 为 $4\times3$；Q、K 为 $5\times2$，V 为 $
 </details>
 
 
+## 延伸：问题和原文都已给全时
+
+抽取式问答给定整段材料，一次圈出答案的两端。BERT 让问题和正文位置在每层都能互相读取，再给每个位置分别打起点分和终点分。[读图 1 并手算四个位置](/zh-cn/papers/bert)
+
 ## 延伸：只让一段历史进入注意力
 
 [Mistral7B带读](/zh-cn/papers/mistral-7b)把本章的因果mask改成局部窗口，再逐层推导可达范围。用[窗口与槽位交互](/zh-cn/papers/mistral-7b#mistral-window)观察直接读取与间接传递的区别，接着在[抽屉标签实验](/zh-cn/labs/label-window)构造窗口之外的反事实。

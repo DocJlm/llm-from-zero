@@ -19494,6 +19494,94 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/197-factuality-units"
   },
   {
+    "id": "paper-bert",
+    "title": "带读 BERT，怎样从一段话里圈出答案",
+    "description": "从双向编码和遮词预训练读到问答的两组端点分数，再用消融表和源码辨认哪些候选可以评分。",
+    "kind": "paper",
+    "part": "预训练与理解",
+    "originalTitle": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "originalUrl": "https://aclanthology.org/N19-1423/",
+    "order": 399,
+    "sourceChecked": "2026-12-12T00:00:00.000Z",
+    "code": "labs/198-answer-windows/span_windows.py",
+    "prerequisites": [
+      {
+        "id": "course-causal-attention",
+        "title": "因果 Attention：Q、K、V 与不能偷看的位置",
+        "link": "/zh-cn/course/06-transformer/causal-attention"
+      }
+    ],
+    "related": [
+      "course-tokenizers-bpe",
+      "lab-answer-windows",
+      "course-traceable-index"
+    ],
+    "sources": [
+      {
+        "title": "Devlin、Chang、Lee 与 Toutanova 的 BERT 论文",
+        "url": "https://aclanthology.org/N19-1423.pdf",
+        "version": "NAACL 2019，图 1–2、4.2–4.3 节、表 2、3、5、8"
+      },
+      {
+        "title": "BERT 作者发布的问答实现",
+        "url": "https://github.com/google-research/bert/blob/eedf5716ce1268e56f0a50264a88cafad334ac61/run_squad.py",
+        "version": "固定源码中的窗口、端点打分与候选过滤"
+      },
+      {
+        "title": "台大 2022 春季机器学习 HW7",
+        "url": "https://speech.ee.ntu.edu.tw/~hylee/ml/ml2022-course-data/hw7_slides.pdf",
+        "version": "第 10–14、18–21、26 页；中文抽取作业与论文英文基准分别核对"
+      }
+    ],
+    "slug": "papers/bert",
+    "link": "/zh-cn/papers/bert",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/198-answer-windows/span_windows.py"
+  },
+  {
+    "id": "lab-answer-windows",
+    "title": "答案跨窗以后，模型还能圈出哪一段",
+    "description": "移动取件码的窗口，重算真实验证集的标注覆盖，再用五行取件卡检验编码器是否只记住了答案的位置。",
+    "kind": "lab",
+    "part": "预训练与理解",
+    "order": 400,
+    "hardware": "窗口与结果复核只需 Python 3.10+ 标准库；六组原创训练使用 CPU PyTorch",
+    "sourceChecked": "2026-12-12T00:00:00.000Z",
+    "code": "labs/198-answer-windows",
+    "prerequisites": [
+      {
+        "id": "course-tokenizers-bpe",
+        "title": "怎样把文字变成编号：自己做一个 BPE 分词器",
+        "link": "/zh-cn/course/05-text-language/tokenizers-and-bpe"
+      }
+    ],
+    "related": [
+      "paper-bert",
+      "course-causal-attention",
+      "course-traceable-index",
+      "course-checking-answer-evidence"
+    ],
+    "sources": [
+      {
+        "title": "BERT 会议论文",
+        "url": "https://aclanthology.org/N19-1423.pdf",
+        "version": "第 4.2 节，抽取式问答端点"
+      },
+      {
+        "title": "台大 2022 春季 HW7 讲义与公开 Notebook",
+        "url": "https://speech.ee.ntu.edu.tw/~hylee/ml/2022-spring.php",
+        "version": "HW7，核第 13、14、18、19、21 页及原作业第 16、18 格"
+      },
+      {
+        "title": "Datawhale 固定中文版作业",
+        "url": "https://github.com/datawhalechina/leedl-tutorial/blob/42006a081f7bd9b977bd830cc6baa9c83b1dfa07/Homework/HW7_Bert/HW07-Bert.ipynb",
+        "version": "42006a081f7bd9b977bd830cc6baa9c83b1dfa07"
+      }
+    ],
+    "slug": "labs/answer-windows",
+    "link": "/zh-cn/labs/answer-windows",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/198-answer-windows"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",
