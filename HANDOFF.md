@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-11 DeepSeek 的历史位置、Qwen 的递推状态与两份读者实验
+
+[两篇新家族专题与本地分包核验](research/first-edition-review/history-state.md)已接通第九、十三编。DeepSeek 的 42 种选块状态有作者函数及反事实对照，Qwen 的续算使用四个真实门参数张量和构造输入，实际从网页下载后复跑。全站 540 个目录页，含 101 个模型专题。618 项测试通过，564 条检索的前 16 名与普通构建逐位一致，180 节课已双向翻页，164 个现用包有下载与散列记录。分包只在本地预演。
+
+29 棵固定目录树另查到一个历史子模块，已[补读两份 Python Notebook 和字符画题](research/reading/python-textbook-submodule-20261211.md)。另查[缓存原图与头宽](research/reading/algo-cache-decisions-20261211.md)、[配对方式、局部窗口和两篇文档的边界](research/reading/algo-index-positions-20261211.md)。[六组 Hydro 题目与外链调试课件](research/reading/foundations-external-access.md)仍未取得正文。
+
+下一批从 [V3.2 的选词、掩码与旋转修正](research/reading/dsa-history-20261211.md)接回 V3 和 V4，结合[策略比值、梯度与工具返回](research/reading/dsa-posttraining-20261211.md)补原文带读，联系第九、十一和十五编。上述两份核读已有 CPU 实验，尚待制作读者页。其余教程、家族资料、全书技术审校、Lab114 原声分发依据和最终线上验收继续见[首版清单](research/first-edition-remaining-20261021.md)。
+
 ## 2026-12-11 Nemotron 五版的专家输入，以及 DeepSeek、Qwen 两项后续家族核读
 
 [第九编的新家族专题与离线实验](research/first-edition-review/nemotron-width.md)已区分选专家的门、潜空间投影和共享专家。五版共 388 个语言主干层已核；读者可用标准库复算四维例子。另以固定 Super 源码核对 2,056 个 CPU 输出坐标。普通站 538 个目录页，558 条搜索查询、162 个现用包与 618 项测试均有回执。
