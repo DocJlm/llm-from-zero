@@ -64,6 +64,8 @@ CONFIRMATION = "f6141ce8a4cfb46955abecd2bb4ed4d55de0875672f249b201fb023a5af122bf
 
 
 def replay():
+    assert c.sha(DATA/"freeze.json") == confirm.PLAN
+    assert c.sha(DATA/"development.json") == confirm.DEVELOPMENT
     assert c.sha(DATA/"confirmation.json") == CONFIRMATION
     assert c.sha(DATA/"preflight.json") == PREFLIGHT
     plan = p.read(DATA/"freeze.json")
