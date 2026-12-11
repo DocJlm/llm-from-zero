@@ -61,6 +61,8 @@ print(40 * per_layer // 2**30, 88 * per_layer // 2**30)
 
 七月 Small 的模型卡在 OpenHands 环境下报 53.6%。另一次公开 SWE-agent 提交给出 500 题中 190 题通过，即 38.0%。十二月发布方给大、小版报 72.2% 和 68.0%；固定的 mini-SWE-agent 1.17.2 提交则分别通过 269 和 282 题。每个数都应连同模型、工具环境、预算和题集一起读取。即使核到了同一批题，在没有固定其他条件的对照实验时，也无法从差值算出某种工具单独贡献了多少。[七月模型卡](https://huggingface.co/mistralai/Devstral-Small-2507/blob/bd165ab26cebbcc2eea2c4ecbfc07f3ac42b3c39/README.md) · [各份提交](https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified) · [十二月发布说明](https://mistral.ai/news/devstral-2-vibe-cli/)
 
+[Claude 的四份公开提交](./claude-repairs#denominator)也能做这种核对。试试把同一批 11 个题号分别按失败处理和从分母中删去，比一比哪种做法能重现公告数字。
+
 ## 动手核对
 
 <details class="check-question"><summary>原有 66 个测试都通过，为什么还要保留那条新测试？</summary>

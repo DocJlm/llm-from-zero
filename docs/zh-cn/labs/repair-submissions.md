@@ -67,6 +67,27 @@ python -B verify.py my-run.json
 
 复制实验目录，在 cases.json 的 ticket-order 中保留第一份排序表达式，把紧随它的 edit 改成 finish。给新输出取名 changed.json，再运行同样两条命令。第一份现在主动结束并有改动，系统可以直接提交。六题交付成功数从 3 变为 4，实际纳入尝试从 13 减为 11；三份都检查时的覆盖仍是 5。另做一次对照，从原始文件出发，只把第二份表达式改为 null，保留第一份的 edit。会用完三次机会，最后回退到第一份；全组仍纳入 13 次。两个对照都能把交付成功数变为 4，但发生的过程不同。
 
+## 用 500 个真实题号复算两份提交 {#verified}
+
+[下载题号复算包](/labs/claude-repairs/claude-repairs.zip)。它独立于上面的六题实验。解压后进入含 `labs` 和 `research` 的文件夹，用 Python 3.10 或更新版本先做两次离线对照。
+
+~~~sh
+python labs/165-repair-submissions/compare_verified.py
+python labs/165-repair-submissions/compare_verified.py --pair sonnet37 sonnet4 --scope omit
+~~~
+
+第一行比较 Opus 4 和 Sonnet 4。看输出里的 `both`、`left_only`、`right_only` 和 `neither`，把 339、27、23、111 加起来，应正好是 500。第二行换成 3.7 Sonnet 和 Sonnet 4，同时去掉公告里列出的 11 个题号。保持这个组合，只把 `omit` 换成 `fail`，看看增加的 11 个计数去了哪一格。用[配对表](/zh-cn/models/claude-repairs#pair)核答案。
+
+这一步用的是按四份提交是否解决汇总的计数。要从原始题号开始，在独立 Python 环境里安装读取 Parquet 表格所需的 PyArrow，再运行下面两行。第一条运行脚本的命令会联网，按清单取得约 2.14 MB 的公开数据。第二次会重新核对已下载的文件，全程可以断网。
+
+~~~sh
+python -m pip install pyarrow==22.0.0
+python labs/165-repair-submissions/compare_verified.py --fetch
+python labs/165-repair-submissions/compare_verified.py --recount
+~~~
+
+程序先校验题集和提交文件，再从每道题的编号查它属于哪些解决名单。六种两两组合各用四种范围，24 个结果都和直接对题号集合求交、求差的结果对照。它还会读出[两道题的测试清单](/zh-cn/papers/swe-test-scope#zero)，独立计算求根例子，检查结果与包内记录是否相符。若校验失败，先查报错指向的文件，用 `--fetch --cache fresh-inputs` 另建目录取回固定版本。随后重算也要加 `--cache fresh-inputs`。这里没有下载模型、执行第三方补丁或重跑上游评测。
+
 ## 换成真正的代码代理
 
 先给一份固定的小仓库、原始提交、任务文字、允许的编辑工具和可见测试。隐藏用例放在评测器中。每次尝试从相同提交恢复，记录有效模型版本、提示模板、停止动作、调用数、补丁摘要和最终判定。单卡先跑一条短轨迹，按权重和活跃上下文估计可容纳的并发数。多卡能放下多个副本时按题号分工；需要分片时先确定每个副本占用的卡，再按副本分题。聚合时从完整题号表接回输出，单列基础设施失败，禁止同一题因重试而在分母中出现两次。下载包中的 DESIGN.md 给出扩展设置。这里的六题结果只来自预设候选的 CPU 执行。[真实题目与模型环境](/zh-cn/models/devstral)

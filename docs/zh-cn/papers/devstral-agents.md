@@ -63,6 +63,8 @@ sources:
 
 十二月两份 mini-SWE-agent 提交都有同样 500 个题号。把两份结果按题号相连，可得共同通过 210、大版独过 59、小版独过 72、共同失败 159。于是大版通过 269，小版 282。再换一种分母，每个仓库先算通过比例，然后让 12 个仓库等权，大版约 54.595%，小版约 52.611%。原题集中 Django 有 231 题，Flask 仅 1 题。前一种加权回答“均匀抽一道已有题”，后一种回答“先均匀抽仓库，再在该仓库里抽题”。二者都可以算，读者需要知道问题变了。[固定题集](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified/tree/c104f840cc67f8b6eec6f759ebc8b2693d585d4a) · [十二月的两份提交](https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified)
 
+把同样的四格用到[两份 Claude 4 提交](../models/claude-repairs#pair)，再取两边解决名单的并集。若上线时只能选一份补丁，怎样判断这个并集能否达到？
+
 ## 读完用数字检查
 
 <details class="check-question"><summary>第二轮的 45.8% 能不能乘以 191 来求本轮修好的题？</summary>
