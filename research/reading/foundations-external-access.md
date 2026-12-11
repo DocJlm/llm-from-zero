@@ -46,3 +46,7 @@ HW13 主作业、剪枝例子与 HW14 主作业三个 Drive ID 均已下载到�
 同日直接打开上列六个 Hydro 习题地址，六个都返回 HTTP 200，页面标题均为 Cerberus Challenge。本次取得的是访问验证页，未取得题干。保留 9 月的旧响应与本次时间、响应前缀散列。[六个入口的复查](foundations-hydro-20261211.json)
 
 2026-12-11 又对回第二版课表的 Talk 2 调试课件。原 CSDN 地址在普通 HTTP 请求中返回 521，浏览器直接打开后显示 403 Forbidden 和 WAF。保留未读状态。课表另列视频，视频内容未核。补读第一版历史子模块时，启航章中的洛谷 P1000 已从公开题面核对 22 行输出，另有[原题入口及执行记录](python-textbook-submodule-20261211.md)。[原始课表](https://github.com/datawhalechina/learn-python-the-smart-way-v2/blob/9c683d7209e03a55fe6fba55a713c4cbfbd855f3/docs/Schedule/schedule.md)
+
+## 2026-12-11 迁移前的公开作业
+
+从同一固定版本的作业贡献指南找到旧站。已逐页阅读 [Vijos 的 13 个题库入口和两个作业题面](python-vijos-20261211.md)，对回一份测试附件、十一组函数题和仓库文件里的断言。旧站两份作业标注 2022 年 10 月。仍分开记录次年课表中的六组 Hydro 题。
