@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const gradientSteps = outputStem === 'gradient-steps'
+const rankShares = outputStem === 'rank-shares'
+const gradientSteps = outputStem === 'gradient-steps' || rankShares
 const viewControls = outputStem === 'view-controls' || gradientSteps
 const answerUnits = outputStem === 'answer-units' || viewControls
 const studyControls = outputStem === 'study-controls' || answerUnits
@@ -439,6 +440,16 @@ if (gradientSteps) {
   expected.set('回答文字还在',zh+'course/10-finetuning/chat-templates-and-labels#cut-before-labels')
   expected.set('日志相同，还能怎样核对',zh+'course/12-training-systems/pipeline-parallel-training#pipeline-direction')
   expected.set('三个目标加一个目标',zh+'course/12-training-systems/data-parallel-training#three-plus-one')
+}
+if (rankShares) {
+  const zh = '/llm-from-zero/zh-cn/'
+  expected.set('四个目标全在一端',zh+'course/12-training-systems/data-parallel-training#half-on-one-side')
+  expected.set('同样八个位置',zh+'labs/microbatch-reduction#same-eight-different-split')
+  expected.set('梯度在哪一行除以二',zh+'papers/ultrascale-pipeline#bucket-or-log')
+  expected.set('两份回执都过关',zh+'models/tulu-post-training#receipt-credit')
+  expected.set('只换参数起点',zh+'labs/glm45-reward-gradients#same-reward-new-start')
+  expected.set('两段各三帧',zh+'models/minimax-m4#separate-pairs')
+  expected.set('给每个词形一票',zh+'papers/probe-controls#word-or-position')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
