@@ -44,3 +44,5 @@ easy-grokking-deep-learning 的档案目录没有提供可读完整书稿，记�
 HW13 主作业、剪枝例子与 HW14 主作业三个 Drive ID 均已下载到有效 Notebook，分别逐格阅读 32、4、45 格。两份中文实现与原作业的差异已用 CPU 小例核对，四个外链配图单独记范围。[三份作业、原图与实跑](leedl-hw13-14-public-20261211.md)
 
 同日直接打开上列六个 Hydro 习题地址，六个都返回 HTTP 200，页面标题均为 Cerberus Challenge。本次取得的是访问验证页，未取得题干。保留 9 月的旧响应与本次时间、响应前缀散列。[六个入口的复查](foundations-hydro-20261211.json)
+
+2026-12-11 又对回第二版课表的 Talk 2 调试课件。原 CSDN 地址在普通 HTTP 请求中返回 521，浏览器直接打开后显示 403 Forbidden 和 WAF。保留未读状态。课表另列视频，视频内容未核。补读第一版历史子模块时，启航章中的洛谷 P1000 已从公开题面核对 22 行输出，另有[原题入口及执行记录](python-textbook-submodule-20261211.md)。[原始课表](https://github.com/datawhalechina/learn-python-the-smart-way-v2/blob/9c683d7209e03a55fe6fba55a713c4cbfbd855f3/docs/Schedule/schedule.md)

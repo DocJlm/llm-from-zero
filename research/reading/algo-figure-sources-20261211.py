@@ -1,4 +1,4 @@
-"""Verify and render the three fixed sets of course illustrations without embedding them in the book."""
+"""Verify and render fixed course illustrations without embedding them in the book."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha1,sha256
@@ -29,6 +29,12 @@ CACHE_FIGURES={
     "docs/public/01_Hardware_Math_and_Systems/11_kv_cache_growth_map.svg",
     "docs/public/02_PyTorch_Algorithms/41_fp8_kv_quant_flow_cn.svg",
 }
+INDEX_FIGURES={
+    "docs/public/01_Hardware_Math_and_Systems/25_sparse_execution_map.svg",
+    "docs/public/02_PyTorch_Algorithms/03_rope_frequency_cn.svg",
+    "docs/public/02_PyTorch_Algorithms/03_rope_rotation.svg",
+    "docs/public/03_rope_overview_cn.svg",
+}
 
 
 def source(row,cache,manifest):
@@ -55,7 +61,7 @@ def source(row,cache,manifest):
 def render(cache, cli, reading):
     cache.mkdir(exist_ok=True,parents=True)
     manifest=json.loads(MANIFEST.read_bytes())
-    sets={"tensor":TENSOR_FIGURES,"profile":PROFILE_FIGURES,"cache":CACHE_FIGURES}
+    sets={"tensor":TENSOR_FIGURES,"profile":PROFILE_FIGURES,"cache":CACHE_FIGURES,"index":INDEX_FIGURES}
     if reading in sets:
         paths=sets[reading]
         selected=[p for p in manifest["files"] if p["path"] in paths]
@@ -100,6 +106,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("cache",type=Path)
     p.add_argument("playwright_cli")
-    p.add_argument("--reading",choices=("systems","tensor","profile","cache"),default="systems")
+    p.add_argument("--reading",choices=("systems","tensor","profile","cache","index"),default="systems")
     args=p.parse_args()
     render(args.cache.resolve(),args.playwright_cli,args.reading)
