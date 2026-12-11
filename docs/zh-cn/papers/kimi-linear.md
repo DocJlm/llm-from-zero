@@ -194,6 +194,8 @@ $$
 
 这没有消除块与块之间的因果依赖。收益来自块内能使用较大的矩阵运算、减少逐token的小操作和部分中间计算。整块运算的结果仍必须与逐步递推一致。[Lab31](../labs/kimi-linear)用六个位置比较块长1、2、3、4、6和10，其中块长4会留下一个两位置的尾块。
 
+把块切在第二次写入之前，给下一块传一份状态。再按[从半句话接着算的步骤](/zh-cn/models/qwen-hybrid-state#carry-one-number)检查，下一次读取用的是更新前还是更新后的数。这个检查可以跨模型使用，具体更新式需要分别核对。
+
 ## 第27页和参考代码：把符号落到接口上
 
 报告附录C给出完整的PyTorch式分块伪码，核心参考另见[固定FLA `naive.py`](https://github.com/fla-org/flash-linear-attention/blob/f0de028bf3a4a6bb7c39f9c9585c4f03a7b72641/fla/ops/kda/naive.py)。对照时先查这些细节：

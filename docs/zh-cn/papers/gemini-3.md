@@ -113,6 +113,8 @@ $$
 
 3 Flash与3.1的部分代码评测使用多次独立运行平均；3.8方法中的OSWorld2.0则使用三次运行的最大部分分。把后者当成单次完整成功率，就会高估用户只尝试一次时的体验。[3 Flash方法](https://deepmind.google/models/evals-methodology/gemini-3-flash)、[3.1 Pro方法](https://deepmind.google/models/evals-methodology/gemini-3-1-pro)、[3.8 Flash方法](https://deepmind.com/models/evals-methodology/gemini-3-8-flash)
 
+如果五个候选里只有一个正确，先不要给系统打满分。用[候选与最终选择的区别](/zh-cn/course/11-reinforcement/test-time-compute#_3-候选里有答案-不代表能选出来)检查它交付了哪一个。若表格只说至少有一次成功，你知道的是这批候选里有没有答案，还缺选择器能否找到它的记录。
+
 ## 模型之外，至少要对齐这些条件
 
 | 条件 | 为什么会改变成绩 |

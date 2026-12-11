@@ -80,6 +80,8 @@ python -X utf8 labs/114-multimodal-evidence/probe_locators_v1.py --bundle labs/1
 
 检查输出里的损坏副本是故意构造的失败输入；保留它们和错误记录。正常原件不应随检查被改写。主线的坐标与时钟交互可手算核对；它们不连接你的私人工作库。
 
+把一张表格换成柱状图，框准了那根柱子，能说明数值也读准了吗？在[单独复核一根柱子的练习](/zh-cn/models/claude-vision#wrong-bar)里先记下它属于哪一组，再按[图表问答的容差算例](/zh-cn/papers/chartqa#five-percent-of-what)检查读数。一次交作业可以留下两个独立的判断，一项核引用位置，一项核数字。
+
 ## 4 换版、隐藏与重试分别试一次
 
 下载[版本带做练习包](/labs/114-evidence/version-walkthrough-v2.zip)。解压后保持其中的`labs`目录结构，在解压根目录运行，`--python`换成第一步安装环境的实际绝对路径：

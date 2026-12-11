@@ -83,6 +83,8 @@ import FourAttemptScores from '../../.vitepress/theme/components/FourAttemptScor
 
 </details>
 
+若只给一半题目第二次机会，先按[固定名额的实验](/zh-cn/labs/answer-routing#matched-budget)列出候选名单，再对照[交换两题的例子](/zh-cn/models/gpt5-routing#swap-two)。同样多的额外尝试，落在已经答对的题上和落在能纠正的错题上，新增的成功题数会不同。
+
 ## 从保存的原答再算一次
 
 打开[展牌答签实验](../labs/card-ballots)，或下载[原始答签包](/labs/card-ballots/card-ballots.zip)。山岬的五个位置依次是“方、方、圆、方、空”，标准答案为“圆”。从五张里取四张共有五种取法；四种会带上那张圆，但没有一种会把圆投成最多票。这解释了为什么仅凭“候选里出现过正确答案”，无法知道多数票实际交对多少题。
@@ -131,3 +133,5 @@ python -B -S -X utf8 labs/180-card-ballots/answer_units.py votes --correct 8
 ~~~
 
 程序会枚举所有 $2^{16}$ 张对错表。输出里 `joint` 的每行依次是至少对过一次的题数、四次全对的题数、对应的表数。去掉 `--correct 8` 后，`totals` 的前三行分别按原顺序不放回、连抽取顺序也区分的不放回、按次放回计算。每行有五列，含义写在 `columns` 里。想知道错票是否集中也会改变结果，可以去[分配四十张错票](./deepseek-r1#forty-wrong)。
+
+在[从百分点回到题数的练习](/zh-cn/labs/research-reporting#_3-从11-11个百分点走回18道题)里，试着给自己的结论补一句“平票改判后，哪几题从对变错，哪几题从错变对”。两边各有一道时，平均分没动，这两道题的读者拿到的答案却都变了。

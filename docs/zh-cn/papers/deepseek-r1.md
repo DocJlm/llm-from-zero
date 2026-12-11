@@ -81,6 +81,8 @@ import SixtyFourVotes from '../../.vitepress/theme/components/SixtyFourVotes.vue
 
 </details>
 
+把“哪一张答卷被交付”变成一次可以重复的操作。[同一批候选换一次规则](/zh-cn/labs/candidate-selection#用同一批解答换一次规则)让你固定答案再换选择方法。找出候选里已经有正确解、最后却交错的一题，记录是票数、平票规则还是检查结果改变了选择。
+
 ## 44.0 和 50.0 分别在哪张表？ {#which-baseline}
 
 v1 表 5 的 QwQ-32B-Preview 行，AIME 2024 的 pass@1 为 50.0；v1 表 6 同一行也是 50.0。打开固定提交的仓库 README，在蒸馏模型结果表的相应位置却是 44.0。三处的 cons@64 均为 60.0。这里能核实的是文件、行、列和显示值。单凭这些数还无法判断使用了哪些原始回答，也无法决定哪一处该改。[v1 表 5](https://arxiv.org/html/2501.12948v1#S3.T5) · [v1 表 6](https://arxiv.org/html/2501.12948v1#S4.T6) · [仓库中的蒸馏模型表](https://github.com/deepseek-ai/DeepSeek-R1/blob/0cf78561f1d51c84a21b2190626b21116d5c68bb/README.md#4-evaluation-results)

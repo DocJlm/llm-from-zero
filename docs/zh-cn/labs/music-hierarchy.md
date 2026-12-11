@@ -131,6 +131,8 @@ python -B check-model.py --data my-data --codebooks my-codebooks --output my-mod
 
 [模型诊断结果](/labs/142-music-hierarchy/model-check-v2--results.json)、[浮点差异复现](/labs/142-music-hierarchy/causality-diagnostic-v1.json)和[CLI恢复对照](/labs/142-music-hierarchy/cli-resume-check-v1.json)分别保留各自范围。
 
+给纸上的格子标两套编号。横向按时间排，纵向按同一时刻的编码层排。再对照[怎样填写一张声码表](/zh-cn/course/16-multimodal/speech-generation-dialogue#_4-把声音写成一张待填写的编号表)，问“上一格”指上一时刻，还是同一时刻已经写出的另一层。两者决定了不同的可见范围。
+
 ## 5. 一个交界处有四种不同操作 {#overlap-crops}
 
 `window-examples.json`计算Music3固定端口的200帧窗口、100帧步长。跨段传递取[L−344,L−172)，不是最后172个位置；去噪期间混合旧状态，结束后恢复旧潜在；波形又按左86、右258裁切。

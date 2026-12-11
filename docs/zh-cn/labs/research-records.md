@@ -140,6 +140,8 @@ python -B -X utf8 labs/120-research-records/vary_release.py --second 170
 
 把参数依次换成 150、160、180。哪一次让 `union_seconds` 不变，却增加了 `sum_seconds`？先在图上找那段时间还有谁在运行，再打开补充包里的 `labs/120-research-records/RELEASE_AND_FILES.md` 查对照表。所有变化都是纸面假设，不能据此给历史运行估算电费。
 
+把一条训练记录和一条推理记录摆在一起。在[语音响应的计时例子](/zh-cn/models/gpt4-to-omni#voice-wait)里找计时终点，在[两幅吞吐图](/zh-cn/papers/ultrascale-pipeline#two-throughput-panels)里找统计的工作量。前者关心用户等多久，后者关心单位时间处理多少。即使两项都写着秒，也要先核对时间从哪一刻算起。
+
 ## 6 看看记录包究竟交付了什么
 
 `inspection.json`记录本次文件检查范围、输入身份与Python环境。`resource-summary.json`记录作者表的按类型占用、区间并集、观察包络、未知结束与计划。模型执行、真实恢复为false，钱和能耗为空。

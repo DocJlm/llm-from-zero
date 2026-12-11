@@ -66,6 +66,8 @@ $$
 
 专家数量回答的是另一个问题。一个 token 通过专家层时只路由给一部分专家，同一批的其他 token 可能走别的专家。部署时要给整套已发布权重找存放位置。普通版的分片索引还列有视觉、音频编码和语音嵌入的条目；Pro 的这份索引只列 `model` 与 `lm_head` 两种顶层前缀。要判断某个具体输入能否处理，应查对应发布件的输入说明和实验条件。[V2.5 发布说明](https://mimo.xiaomi.com/mimo-v2-5) · [Pro 索引](https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro/blob/c3b82a1356f9b15a1b903d7840f5277ce5944e70/model.safetensors.index.json)
 
+把位置 129 写到纸上，再按[窗口边界的画法](/zh-cn/course/09-modern-architectures/hybrid-attention#窗口-3-的确切含义)标出当前位置算不算一格。若算一格，宽 128 的窗口最多再容纳 127 个较早的位置。随后单列任何始终保留的特殊位置，别把它们也扣一次。
+
 ## 同一副骨架上可以有不同的检查点 {#identify-checkpoints}
 
 V2-Flash 介绍了混合注意力和从多位教师学习的方法。到 V2.6，公开的权重进一步区分了训练阶段。复查成绩前，给实验记录填上三栏：拿哪个底座起步、经历哪段训练、最后给谁打分。

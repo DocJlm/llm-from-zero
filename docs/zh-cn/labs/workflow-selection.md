@@ -70,6 +70,8 @@
 
 固定512词表是教学词元，不是某个商业模型的计费词元。最长提示191词元，预留64输出位置，低于256位置上限；实际教师请求最长227。完整原始轨迹保留供审计，回答程序只能拿到策略留下的记录。`protocol.py`不读取答案表，也不导入生成答案表的模块。
 
+把重试的时刻标到[一次失败以后的行动记录](/zh-cn/course/15-applications/agent-control-loop#_5-错误以后-下一步可能是修正-也可能是停止)上。再看[环境记录和奖励](/zh-cn/papers/minimax-m2-forge#_2-记录正确-奖励就能自动传播吗)，问一句“第二次成功是在原状态上重试，还是从头再来”。如果第一次已经改过环境，两次看到的条件就不同。
+
 ## 3. 运行不需要模型的部分
 
 下载[Lab139完整练习包](/labs/139-workflow-selection/workflow-selection-v1.zip)，解压后进入目录，使用Python3.10或更新版本。可核对[SHA256清单](/labs/139-workflow-selection/SHA256SUMS.txt)，或先读[完整运行说明](/labs/139-workflow-selection/README-v1.txt)、[来源与许可](/labs/139-workflow-selection/SOURCES-v1.txt)。输出目录必须不存在；再次运行时换名称，避免覆盖证据。

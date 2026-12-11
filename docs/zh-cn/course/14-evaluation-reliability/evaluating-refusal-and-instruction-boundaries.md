@@ -651,6 +651,8 @@ XSTest讨论了词面过拟合这一可能解释，同时说明缺少训练数�
 
 如果要比较细小差异、重复运行或向题目总体推广，还需处理[有限样本与选择偏差](/zh-cn/course/14-evaluation-reliability/comparing-uncertain-scores)。本章不以八道手工设计为素材，补上一组看似正式的置信区间或模型排行榜。
 
+把“会指出问题”和“会交出修改后的答复”分开判。沿[Claude 的批评与修订](/zh-cn/models/claude-constitutional#_2-第一阶段-把批评变成可以学习的回答)留住两版答案，对照[图 1 的训练箭头](/zh-cn/papers/claude-constitutional#_1-图-1-的箭头-哪些改变数据-哪些改变参数)找下一阶段使用哪一版，再到[两个对数概率的实验](/zh-cn/labs/constitutional-feedback#_3-两个对数概率怎样变成一个目标)算一次偏好。这个概率还需要回到具体问题上核实，才能判断有没有多拒答。
+
 ## 7．判卷者也会把谨慎、礼貌和正确混在一起
 
 ### 7.1 回到A、B、C，先各自判，再解释分歧

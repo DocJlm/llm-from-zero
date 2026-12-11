@@ -52,6 +52,8 @@ python -X utf8 run.py geometry pro 4096
 
 现在只改一项。命令末尾加 `--batch 2`，假设两条同长度序列各占一份缓存，合计翻倍。恢复单序列后加 `--element-bytes 1`，观察有效字节减半。文件头给的是权重类型；缓存采用几字节由这次实验明确指定。若想知道投影行数如何推出这些数，请看[从形状认 KV 头](../models/mimo-v2-5-6#read-qkv-shape)。
 
+按[共享键值的投影宽度](/zh-cn/course/09-modern-architectures/shared-key-values#投影维度怎样变化)画出查询、键和值三列。先用投影输出行数除以每头宽度，再乘保留位置数。若把查询头数也抄到键和值两列，后面的每一步乘法都可能正确，结果仍会高估。
+
 ## 第二步，把学生送回固定历史重答一轮 {#reroll-one-turn}
 
 ```text

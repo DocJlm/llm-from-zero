@@ -70,6 +70,8 @@ $$
 
 <IndexPoolLab />
 
+把当前位置移到一个组的正中间，先遮住未来，再判断能用哪些统计量。对照[块内的可见位置](/zh-cn/models/deepseek-shared-history#which-positions)，检查两次边界。挑选候选时有没有借用组尾的信息？取回整块后又有没有把未来的值算进输出？
+
 ## 3. 从一个命令开始
 
 下载[Lab133完整练习包](/labs/133-index-pool/indexpool-v1.zip)，解压后进入lab133目录，再运行下面的命令。可单独查看[程序文本](/labs/133-index-pool/run.py.txt)、[CPU结果](/labs/133-index-pool/cpu-reference-v1.json)、[来源说明](/labs/133-index-pool/source-notes-v1.txt)与[校验值](/labs/133-index-pool/SHA256SUMS.txt)。

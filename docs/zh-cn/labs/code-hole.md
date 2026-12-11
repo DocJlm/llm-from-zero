@@ -38,6 +38,8 @@ import HoleInspector from '../../.vitepress/theme/components/CodeHoleInspector.v
 
 选第二个任务，再把手写候选切到给 `balance` 赋值。三组用例都能返回差额和布尔值，其中 `(-1, True)` 表示需要检查报损单。如果选给 `count` 赋值的那一行，程序可以解析，执行时却找不到名为 `balance` 的变量。高亮行是在屏幕上填回原位置的文本，下面三行来自 Python 实际运行。
 
+光标正好切在一个词中间时，把两边分别分词，再拼起来，编号还和整句一样吗？先对照[光标处的分词例子](/zh-cn/papers/code-llama#_4-光标切开一个词-为什么可能改变问题)，再把[补全输入的排列](/zh-cn/models/seed-code#_4-为什么补中间-要先读后面的代码)画在旁边。最后按[训练时的重排](/zh-cn/papers/seed-coder#_5-补空重排与训练消耗量要对齐)标出每个标签能读到的前文。分词边界和片段次序各会改一次输入。
+
 ## 量化模型写了什么
 
 在第一个任务里，使用原生标记的 StarCoder2-3B Q4_K_M 给出 `count = 0`。用 2、3 测它，正确答案确实是 0。再用 12、1，应该返回 11，它仍答 0。这个候选命中 $1/3$ 个用例。若要求三个用例全过，同一个候选就未达标。三个用例都能区分不同情况，分母也要跟着问题选。[代码评测主线](/zh-cn/course/14-evaluation-reliability/scoring-text-and-code)

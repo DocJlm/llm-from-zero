@@ -92,6 +92,8 @@ import FactualityUnits from '../../.vitepress/theme/components/FactualityUnits.v
 
 <FactualityUnits mode="widths" />
 
+把同一份回答沿句号切成两行，并保留原回答编号。按断言汇总时，改变行界不会改变总数。按回答汇总时，先合并同一编号再查有没有错。用[拆行练习](/zh-cn/labs/practice-audit#split-one-record)试一次，找出直接把行数当成回答数会多算的那一票。
+
 ## 哪个量还藏在百分数背后
 
 用 $N$ 表示纳入的回答份数，$H$ 表示有错的份数，$C$ 表示断言总数，$E$ 表示错误断言数。假定每份都含断言，且两项成绩取自同一套逐条判定。若有出错的回答，就可以写成

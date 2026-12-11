@@ -80,6 +80,8 @@
 
 `worlds.jsonl`保存参数、目标和五类原创素材；`requests.jsonl`保存有序引用、内容SHA和目标身份。reference的运动素材是灰色小车，外观图不带事件标记，声音明确作为参考提供。这是条件融合任务，不能把复制允许复用的声音解释成模型独立学会了声音合成。
 
+先按[文字、声音和画面对时](/zh-cn/course/16-multimodal/video-time-evidence#_4-文字、声音和画面怎样对齐)把小车经过标线的画面与声响放到同一条时间轴。将声轨整体后移，保留原视频和问题。画面内容没变，声响与过线的先后关系却可能改变。这个对照专门检查模型有没有用到两种材料的相对时间。
+
 ## 3. 先运行不需要第三方包的部分
 
 下载[Lab141完整练习包](/labs/141-av-layout/av-layout-v1.zip)，用[SHA256清单](/labs/141-av-layout/SHA256SUMS.txt)核对。可先看[独立说明](/labs/141-av-layout/README-v1.txt)和[来源与许可](/labs/141-av-layout/SOURCES-v1.txt)。在解压后的实验目录执行，每次使用新的输出目录：

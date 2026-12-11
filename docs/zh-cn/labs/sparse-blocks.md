@@ -113,6 +113,8 @@ JSON快照既检查SHA，也检查内部类型、索引范围、重复、因果�
 
 [严格CSR参考结果](/labs/140-sparse-blocks/reference-v2--results.json)、[JSON快照](/labs/140-sparse-blocks/reference-v2--csr-example.json)和[独立源码](/labs/140-sparse-blocks/reference.py.txt)保留全部边界。
 
+把入选块展开成位置以后，先按[文档边界的限制](/zh-cn/course/09-modern-architectures/hybrid-attention#文档边界必须约束每一层)再过滤一次。若一块中有当前文档的开头和上一篇的结尾，整块读入内存不等于允许查询使用上一篇的答案。
+
 ## 5. 为什么同样的k=2会有79与96
 
 下表来自固定测试集96个世界、块大小4。dynamic_program给已知匹配键及其值更高分，并按记录新旧排序；它是写明规则的程序，没有学习权重。

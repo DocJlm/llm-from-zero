@@ -70,6 +70,8 @@ sources:
 python -B -S -X utf8 labs/191-answer-routing/missing_scores.py --saved
 ~~~
 
+若把目标从“这次选对了多少题”换成“增加一次尝试能多做对多少题”，还得补哪一列？读[八个对勾能怎样分布](/zh-cn/papers/o1-learning-to-reason#eight-ticks)，把每个对勾重新放回题号下面。第二次成功若总落在第一次已答对的题上，新增覆盖就是零。
+
 ## 动手查一个出现分歧的位置
 
 下载[双检查点路由实验包](/labs/answer-routing/answer-routing.zip)。解压后，进入 `answer-routing/labs/191-answer-routing`，运行以下两条命令。第一条从逐目标记录重算四行总表，第二条只看一项。Python 标准库就够。

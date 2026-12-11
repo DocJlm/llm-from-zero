@@ -79,6 +79,8 @@ Tülu 3 在 DPO 之后继续让策略采样回答。第 31 页图 18 给的是�
 
 </details>
 
+拿两批固定答案，先用同一套规则打分，再对每批各换一次规则。沿着[对照实验的四格记录](/zh-cn/labs/controlled-comparisons#_2-在运行前-先写下你预期得到的数)，横着看评分的影响，竖着看换答案的影响。如果只留对角线的两个数，你能把差异分给哪一步？
+
 ## 想重做其中一步，要准备多少资源？ {#policy-payloads}
 
 8B、70B、405B 最终策略的发布索引列出的张量载荷分别约为 14.958、131.417、755.961 GiB。8B 的数字可由 16,060,653,568 字节除以 $2^{30}$ 得到。这只核算发布文件中的张量。训练还要说明参数用哪种精度、是否同时保存参考模型、梯度与优化器状态，以及怎样按设备切分。七份所核模型卡把权重许可列为 Llama 3.1 Community License。[70B 发布件](https://huggingface.co/allenai/Llama-3.1-Tulu-3-70B/tree/cfc1d855e534a0b9b82a9cea6bf9e8dda30b10d7) · [405B 发布件](https://huggingface.co/allenai/Llama-3.1-Tulu-3-405B/tree/eac9accdae0f6d693c79f55b4d6ad792966c47ae)

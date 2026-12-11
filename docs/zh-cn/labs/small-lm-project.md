@@ -130,6 +130,8 @@ python -X utf8 labs/121-small-lm-project/audit_generation_v1.py --results labs/1
 
 包内8份参考输出全部为32字节、严格解码均失败，且全部轨迹已重放。可以在[课程的生成查看器](/zh-cn/course/17-independent-research/small-language-model-project)逐步回看；这不是可用中文生成的质量证据。
 
+把后半段曲线暂时盖住，用前半段写下一个预测值和允许的误差，再揭开结果。对照[第 64 步的外推练习](/zh-cn/papers/gpt4-scaling#predict-before-reveal)，列出预测时已经知道哪些数。若看到终点后又改过公式，这次就应该记为拟合，并另留一段检验新公式。
+
 ## 5 公开语料：先确认处理差异存在
 
 `source-lock-v1.json`固定TinyStories原版来源。上游全文没有随ZIP再分发；若要复做，需要约1.94GB下载量以及额外的转换/准备存储。完整命令在`PUBLIC-DATA-README-v1.md`，依次执行acquire、convert、prepare和独立verify，不能把一小段范围响应称作整文件。

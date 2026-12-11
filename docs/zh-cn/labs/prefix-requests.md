@@ -85,6 +85,8 @@ $$
 
 <SharedPrefixLab />
 
+对照[两次提问能否共用前缀](/zh-cn/course/13-inference-deployment/kv-cache#_8-两次问题很像-可以共用到哪里)，先给每个位置记下真实输入编号和位置编号，再找第一处不同。哪怕后面又出现了一段相同文字，它前面能读到的内容也已经变了。这时可优先核对第一次分歧之前的部分。
+
 ## 3. 从标准库检查开始
 
 下载[Lab138完整练习包](/labs/138-prefix-requests/prefix-requests-v1.zip)，也可核[SHA256清单](/labs/138-prefix-requests/SHA256SUMS.txt)。包里包括源代码、数据、设计与参考结果。Python3.10以上可运行标准库部分。解压后打开此文件夹里的终端。下面的`python`指向你的Python解释器；如果命令名是`python3`，对应替换即可。所有输出目录必须尚不存在，程序拒绝覆盖旧结果。

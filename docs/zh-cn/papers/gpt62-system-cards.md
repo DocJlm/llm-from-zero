@@ -54,6 +54,8 @@ import FactualityUnits from '../../.vitepress/theme/components/FactualityUnits.v
 
 还要翻回[前一页的方法段](https://deploymentsafety.openai.com/gpt-6-2-chatgpt/gpt-6-2-chatgpt.pdf#page=16)。它说评判模型可以查网页。这个信息填在“谁判卷”那一栏，不能接着写成“答题时一定联网”。更多例子见[让另一个模型判卷，怎样检查它](../course/14-evaluation-reliability/checking-model-judges)。
 
+拿一张有两处错误的答卷和一张全对的答卷试试。把前一张拆成两行，各留一处错误。按答卷数是两张里一张出错，按行数成了三行里两行出错。到[拆分记录的对照](/zh-cn/labs/practice-audit#split-one-record)里，看看要保留哪一列才能还原原来的分母。
+
 ## 在另一份卡上，先用手遮住图
 
 翻到 [11 月 17 日第 3.3 节](https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf#page=72)。先想象你只拿到一份新回答，再想象有人把先前的具体投诉也交给你。第二次你知道要找“南门写成北门”这件事了。

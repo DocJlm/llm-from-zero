@@ -343,6 +343,8 @@ print(len(encoded["input_ids"]), sum(encoded["assistant_masks"]))
 
 直接用 `apply_chat_template(tokenize=True)` 通常更容易保持模板和特殊token处理一致。如果先渲染成字符串再分词，要按模板协议设置 `add_special_tokens=False`；否则某些分词器会再加一次BOS。本章的小字表例子能实际产生两个BOS，Qwen这个版本则没有同样的自动BOS设置，不能假称每个分词器都会重复。
 
+若换一版模板后多出几个编号，先别急着改截断长度。借[两版模板的对照](/zh-cn/papers/hunyuan-hy3#_4-从两版模板读出可核验的行为)找第一个不同的位置，核清哪些字来自用户、哪些由程序补上、哪些属于要预测的答案。
+
 ## 正要回答，和已经回答完，是两种输入
 
 训练样本已经有正确回答，因此一般不在它末尾再添加一个待生成的assistant头。推理只有用户问题时，我们往往需要把输入停在“助手现在开始说话”的位置：

@@ -323,6 +323,8 @@ assert budget(models["3B"], length=16384)[2] == 2 * budget(models["3B"])[2]
 
 如果只想让学习助手适应自己的练习记录格式，通常先比较现成模型提示、检索、SFT或LoRA。为了理解训练原理而从零训练很小的模型也很值得做，但不需要用11T预训练的目标衡量一次教学实验。[相关方法各自改变什么](../course/01-understanding-models/prompt-retrieval-finetuning)
 
+假设一个批次拆成两份，分别留下两个和六个有效目标。每份的平均损失各占一半时，前一份中每个目标的权重是后一份的三倍。用[小批次实验](/zh-cn/labs/microbatch-reduction#pick-the-denominator)换一次分母，再对照[日志和梯度的算例](/zh-cn/papers/ultrascale-pipeline#logged-and-backward)，找出哪一步决定更新时每个目标占多少。
+
 ## 开放到了哪一步
 
 SmolLM家族提供了权重、模型配置、主要训练配方、评测代码，以及多种数据和中间检查点。这让我们能追到很多选择的来由。它仍不意味着每个训练时刻、每个原始网页、所有过滤日志与每个软件依赖都被完整封存。

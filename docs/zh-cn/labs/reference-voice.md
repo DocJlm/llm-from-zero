@@ -73,6 +73,8 @@ import { withBase } from 'vitepress'
 
 下载[Lab143完整练习包](/labs/143-reference-voice/reference-voice-v1.zip)，按[SHA256清单](/labs/143-reference-voice/SHA256SUMS.txt)核对；也可查看[独立说明](/labs/143-reference-voice/README-v1.txt)和[来源与许可](/labs/143-reference-voice/SOURCES-v1.txt)。
 
+从[内容、音色与自然度的分开评价](/zh-cn/course/16-multimodal/speech-generation-dialogue#_8-说对、说像、说自然-怎样分别评)挑两项来记分。若生成结果听起来像参考人，却把参考句中的地名带进新句，音色一项可能很好，内容一项仍应扣分。两项合成一个印象分，会遮掉这类错误。
+
 ## 2. 先把世界和参考池分开
 
 16种程序音色、32条目标序列、两种节奏组成1024个目标；另有两条参考序列，每种音色各配两节奏，形成64段参考。目标划分如下：
