@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const claudeRepairs = outputStem === 'claude-repairs'
+const scoringEvidence = outputStem === 'scoring-evidence'
+const claudeRepairs = outputStem === 'claude-repairs' || scoringEvidence
 const dsaReader = outputStem === 'dsa-reader' || claudeRepairs
 const historyState = outputStem === 'history-state' || dsaReader
 const nemotronWidth = outputStem === 'nemotron-width' || historyState
@@ -374,6 +375,17 @@ if (claudeRepairs) {
   expected.set('模型若恰好知道那个名字呢', paper+'exposure')
   expected.set('程序当时跑完了吗', paper+'resources')
   expected.set('真实题号复算两份提交', '/llm-from-zero/zh-cn/labs/repair-submissions#verified')
+}
+if (scoringEvidence) {
+  const zh = '/llm-from-zero/zh-cn/'
+  const unit = zh+'course/10-finetuning/'
+  expected.set('导入错误为什么记成十项失败',zh+'labs/repair-submissions#ten-names')
+  expected.set('对着原始输出查一行',zh+'labs/repair-submissions#trace-output')
+  expected.set('真正计分的那一行',zh+'papers/swe-test-scope#scored-line')
+  expected.set('为什么还要读一张远程图片',zh+'models/claude-repairs#remote-image')
+  expected.set('为什么少了一次预测',unit+'chat-templates-and-labels#lost-target')
+  expected.set('增量还会再加一次吗',unit+'lora-low-rank-updates#reload-once')
+  expected.set('双轮对话为什么要从两个位置数起',unit+'small-sft-training#two-replies')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

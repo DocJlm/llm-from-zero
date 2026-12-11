@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-11 测试日志、微调两项检查和 Datawhale 专题图
+
+[两种本地构建的核验](research/first-edition-review/scoring-evidence.md)覆盖第十编三课、第十四编、Claude 专题、复查带读和 [Lab165](docs/zh-cn/labs/repair-submissions.md#ten-names)。两种构建各自下载两个实验包，核对八项评分输入、79 个固定文件、15 组标签与恢复算例和训练集 24 条对话。618 项测试通过，586 条检索的前 16 名逐位一致，168 个读者包与 180 节课的双向翻页均已核对。预演留在本地。已核对 [llm-algo-leetcode 指定目录下 101 件 SVG](research/reading/algo-topic-gallery-20261211.md)，另有[量化的 12 格](research/reading/algo-quant-20261211.md)及[编译的 6 格](research/reading/algo-compiler-20261211.md)的实际执行范围。
+
+下一批从[Llama 两个分词实现与同一份基础词表](research/reading/llama-token-fields-20261211.md)接回第五、十编和家族页。两份类各核 128,000 个普通编号和 256 个特殊编号，原始词表与实现只在忽略目录。另可把半精度乘数溢出与四步融合的读写量用于第十二、十三编练习。仍按[首版清单](research/first-edition-remaining-20261021.md)保留时效、事实、外部练习及语音分发等尚待核实的事项。
+
 ## 2026-12-11 Claude 的修复名单、两道题的测试范围与微调练习
 
 [Claude 的四份公开提交](docs/zh-cn/models/claude-repairs.md)与[SWE-bench Verified 复查带读](docs/zh-cn/papers/swe-test-scope.md)已从第十四、十五编和 [Lab165](docs/zh-cn/labs/repair-submissions.md#verified)接入。普通版和本地分包均核 24 种配对计数，下载后从 12 份固定文件重算。[本批网页检查](research/first-edition-review/claude-repairs.md)覆盖 543 个目录页、618 项测试、579 条检索和 166 个下载包，未发布。微调专题另补核[四张图与六个代码格](research/reading/algo-sft-20261211.md)，含 Lab53 合并恢复和 Lab54 单轮对话的 52 个监督目标。
