@@ -4,6 +4,10 @@ import results from '../data/answer-units.json'
 
 const {totals,by_size:groups}=results.charts
 const selected=ref([1])
+function choose(count,checked){
+  const rest=selected.value.filter(n=>n!==count)
+  selected.value=checked?[...rest,count]:rest
+}
 const names={questions:'原始行等权',images:'每幅图等权',distinct:'合并相同行'}
 const scores=computed(()=>Object.entries(names).map(([key,label])=>{
   const hits=groups.reduce((s,g)=>s+(selected.value.includes(g.count)?g[key]:0),0)
@@ -18,7 +22,8 @@ const number=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')
     <div class="quiet">分组按原始行数固定。没有勾选的组全部答错。</div>
     <div class="choices">
       <label v-for="g in groups" :key="g.count">
-        <input v-model="selected" type="checkbox" :value="g.count">
+        <input type="checkbox" :value="g.count" :checked="selected.includes(g.count)"
+               @change="choose(g.count,$event.target.checked)">
         <b>每图 {{g.count}} 行</b>
         <span>{{g.images}} 幅图</span>
       </label>
