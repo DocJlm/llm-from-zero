@@ -273,3 +273,54 @@ python -B verify_saved.py outputs/my-run
 ## Seed图像加速与奖励的补充
 
 [Hyper-BAGEL带读](/zh-cn/papers/hyper-bagel)进一步区分逐token层聚合、少步ODE轨迹和干净图prefill；[RewardDance带读](/zh-cn/papers/rewarddance)解释参考图与判断概率。它们的[独立CPU附件](/labs/seed-image/seed-image-v1.zip)放在Lab151的seed-image-v1目录，包含原创有限反例与完整增量设计。原Lab113任务、训练与评分状态保持，不用这批算术结果替代模型质量。
+
+## 同答对一百五十二题的是同一批图吗 {#same-tally}
+
+回到[四任务包](#unified-reader)。“移除源图”时，十二个作业各答对 152 道。现在给每个作业一叠 96 张的卡，每张代表一幅原图。四道题都答对才留下那张卡。猜猜两个种子留下的卡有几张相同。
+
+在解压后能看到 `research` 和 `labs` 的目录里新建 `compare_cards.py`，写入下面的代码。先用开头的 `check_outputs.py` 核过文件，再做这个比较。
+
+~~~python
+import json
+from pathlib import Path
+from collections import Counter
+
+root = Path("research/first-edition-review/part16-lab113/test")
+
+def keep(seed):
+    path = root / f"shared-full-seed{seed}" / "no_image" / "metrics.json"
+    rows = json.loads(path.read_bytes())["rows"]
+    correct = {r["request_id"] for r in rows if r["task"] == "Q" and r["success"]}
+    hits = Counter(q.split("/")[0] for q in correct)
+    cards = {name for name, count in hits.items() if count == 4}
+    print(seed, len(correct), sorted(cards))
+    return correct, cards
+
+a, first = keep(11)
+b, second = keep(29)
+print(len(a & b), len(a - b), len(b - a), len(first & second))
+~~~
+
+~~~powershell
+python -B -X utf8 compare_cards.py
+~~~
+
+`&` 取两边都有的编号，`-` 留下只在左边的编号。前两个集合按题号，最后两个集合按图号。一张图的四问确实是四次请求。这里只借用[行程卡的计数方法](./factuality-units)把它们放在同一行。
+
+<details class="check-question"><summary>两边各对 152 道，同时答对的有几道？</summary>
+
+同时对 96 道，只有种子 11 对的有 56 道，只有种子 29 对的也有 56 道。余下 176 道两边都错。核对总数，96 加两次 56 再加 176 恰好是 384。
+
+</details>
+
+<details class="check-question"><summary>每边都留下两张卡，为什么没有一张重合？</summary>
+
+在 `predictions.jsonl` 里看这两个作业。移除源图后，种子 11 总选红、亮、右下、纯色，种子 29 总选蓝、亮、左上、纯色。每个搭配在两个测试组中各出现一次。两套答案的搭配不同，四问全对的两对图就完全错开。
+
+</details>
+
+<details class="check-question"><summary>固定每种问题的回答后，恰好错一题的图有几张？</summary>
+
+要恰好错一题，另外三项必须与答案相同。只让颜色不同有两种选法，只改明暗有一种，只改位置有三种，只改花纹有一种。每个搭配有两张图，合计 14 张。可以在函数里加 `print(Counter(hits.values()))`，查答对三题的项。零题答对的图片根本没进入 `hits`，算那一项要从 96 中扣除已出现的图数。
+
+</details>

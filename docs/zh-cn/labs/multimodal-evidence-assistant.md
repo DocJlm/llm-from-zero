@@ -154,3 +154,30 @@ python -B -X utf8 labs/114-multimodal-evidence/check_transcript.py --clip B6 --q
 4. 若运行模型比较，失败、未知与未审项目是否仍在原分母里，原始响应是否能回查？
 
 提交自己的问题、可提供的原件、候选来源、逐句理由、保存回执和重开结果。个人工作库与连接文件不要直接提交到课程仓库；用允许分享的新素材制作作业副本，保持来源与许可。
+
+## 少引两个字符就能把分母改对吗 {#quote-boundary}
+
+继续用[转写核对练习包](#transcript-reader)，先保留两次输出。第一条故意在数字中间收尾。第二条把后面两个字符也选进来。两次都从同一份模型原答中查找，原答不随搜索改变。
+
+~~~powershell
+python -B -X utf8 labs/114-multimodal-evidence/check_transcript.py --clip B5 --quote "6除以9"
+python -B -X utf8 labs/114-multimodal-evidence/check_transcript.py --clip B5 --quote "6除以90億"
+~~~
+
+<details class="check-question"><summary>两次都有命中，短的那条能证明模型转写对了九吗？</summary>
+
+短串命中 `[23,27)`，右边紧接着 `0億`。长串命中 `[23,29)`。短串的末位正好切进了一个更长的数字。它能证明这几个字符连续出现，不能证明模型把分母转写成了九。核实原意还要回看经听核的讲解文字。
+
+</details>
+
+<details class="check-question"><summary>B6 要改的是哪一格，旧记录还要留吗？</summary>
+
+更正把有充分依据的回答数从六改成七。总题数十二、已回答九保持原值。因此在已回答中看，旧版是 6/9，新版是 7/9。在全部问题中看，旧版是 6/12，新版是 7/12。两版并列保留，注明依据来自讲解更正。B6 的原转写写着“6改為期”，把“期”改成“七”以后就不能再把改写句标成模型原话。
+
+</details>
+
+<details class="check-question"><summary>能把字符偏移 23 换算为语音中的第几秒吗？</summary>
+
+这里的 23 是转写字符串里从零开始的字符位置。`parent_sample_frames` 给整段声音的采样范围，`word_timestamps` 为空。把总时长平均分给字符会假设每个字等长、没有停顿、没有增删字。保存这次字符命中即可，精确的声音起点仍待对齐。
+
+</details>

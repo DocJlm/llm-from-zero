@@ -100,7 +100,7 @@ function flip(id) {
 .choices,.results { display:flex; gap:.5em; flex-wrap:wrap; margin:.75em 0; }
 .choices>* { flex:1 0 auto; }
 .choices label { flex:1 1 12em; min-width:0; }
-input { display:block; width:100%; height:44px; cursor:pointer; accent-color:var(--ink); }
+input { display:block; margin:0; width:100%; height:44px; cursor:pointer; accent-color:var(--ink); }
 .units button {
   min-height:44px; padding:.32em .55em;
   border-radius:5px; border:1px solid var(--vp-c-divider);

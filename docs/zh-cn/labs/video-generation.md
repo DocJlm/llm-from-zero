@@ -183,3 +183,56 @@ CogVideoX的49帧按8fps输出，覆盖时长为49/8秒，首末时间戳间隔�
 从A开始的读者可以交回输入、输出与一段解释：为什么边缘分布相同仍不能保证正确运动。完成B时，再加入训练条件、验证选点规则、全部测试种子、失败分母和恢复记录。采用C/D方案时，还要提交参数与源码身份、媒体读回结果、每次尝试及完整计时边界。
 
 每项结论都应能指出相应记录：解析反例用枚举，机制正确性用有限检查，模型表现用规定样本上的实际结果，资源结论用明确定义的测量。需要回到推导时，沿[视频生成课程](/zh-cn/course/16-multimodal/video-generation)中的联合关系、条件续接与评价部分逐一核对。
+
+## 画出了外接框就算定位成功吗 {#frame-counts}
+
+回到[开头下载的方块运动实验包](#video-reader)。在解压目录的 `labs/112-video-generation` 中，紧挨着 `b_read_motion.py` 新建 `frame_reasons.py`，把下面的代码复制进去。让程序对同一帧把没过的条件写在一起，避免加总时重复数帧。
+
+~~~python
+from collections import Counter
+from b_read_motion import check
+
+counts = Counter()
+for name, clip in check().items():
+    for frame in clip["frames"]:
+        box = frame["box"]
+        if box is None:
+            reason = "empty"
+        else:
+            x0, y0, x1, y1 = box
+            missed = []
+            if not 30 <= frame["area"] <= 90:
+                missed.append("area")
+            if not 6 <= x1 - x0 <= 10:
+                missed.append("width")
+            if not 6 <= y1 - y0 <= 10:
+                missed.append("height")
+            reason = "+".join(missed) or "valid"
+        counts[name.split("-")[0], reason] += 1
+for key in sorted(counts):
+    print(*key, counts[key])
+~~~
+
+回到能看见 `labs` 的目录执行。程序只读固定的首帧组，核对像素、外接框和标记，再统计其余八帧。没有重新生成视频。
+
+~~~powershell
+python -B -S -X utf8 labs/112-video-generation/frame_reasons.py
+~~~
+
+<details class="check-question"><summary>独立路线有 72 段，每段九帧，为什么只统计到 576 帧？</summary>
+
+首帧是给定条件。每段只有八帧是预测，72 乘以 8 得 576。两条路线合计 1152 帧。若把给定画面也算进去，就会让生成结果混进 144 帧原件。
+
+</details>
+
+<details class="check-question"><summary>把面积的要求完全拿掉，会救回几帧？</summary>
+
+零帧。独立路线有 16 帧面积和高度没过，1 帧面积和宽度没过，559 帧三项都没过。耦合路线有 8 帧面积和高度没过，568 帧三项都没过。没有单独一行 `area`。每帧即使免查面积，至少还有一边的长度不合格。
+
+</details>
+
+<details class="check-question"><summary>没有 empty，也没有 valid，横向平均误差能写零吗？</summary>
+
+每帧都找到过符合颜色范围的像素，因此都画得出框。没有一帧同时满足三个要求。有效帧占比能写 0/1152，以有效帧数为分母的误差却无从计算。若想另按全部框计算，应另起一列，把新规则和错误定位的例子一并留下。
+
+</details>
