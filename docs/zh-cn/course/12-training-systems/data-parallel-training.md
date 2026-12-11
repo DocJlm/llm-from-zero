@@ -279,6 +279,20 @@ $$
 
 已经按 $N$ 归一，就不要再“为了累积两个微批”额外除以 2。那会把整个梯度再缩小一半。
 
+### 三个目标加一个目标，应该各占多少？ {#three-plus-one}
+
+先在一个进程里看两个微批。第一批的三个有效位置各产生 1、3、5 的损失，第二批只有一个有效位置，损失为 7。假如先在每批里平均，再把两次结果各除以二后相加，会得到 $(3+7)/2=5$。若把四个位置放到一起平均，得到的是 $(1+3+5+7)/4=4$。
+
+<details class="check-question"><summary>同一个 7，为什么一次占一半，一次只占四分之一？</summary>
+
+第一种做法让两批各占一半。第一批还要把这份额平摊给三个位置，每项占 $1/6$。第二批只有一项，独占 $1/2$。第二种做法中，每个位置都占 $1/4$。
+
+若损失接口已经返回本批均值，想恢复后一个目标，应给两批均值分别乘 $3/4$ 和 $1/4$。得到 $3\times3/4+7\times1/4=4$。换到多进程还要一起算全局有效数，再考虑通信对梯度做了什么。
+
+</details>
+
+可以对照 [Happy-LLM 的微调训练步](https://github.com/datawhalechina/happy-llm/blob/1e0b3a1e6f8936b8ba4bbd0673e8e2227d196c96/docs/chapter5/code/ddp_sft_full.py#L63-L82)。那几行先把逐位置损失除以累积步数，再求本批有标签位置的平均。每个微批都有有效目标且累积窗口完整时，对应上面的第一种做法。遇到[截短后没有任何回答目标的微批](../10-finetuning/chat-templates-and-labels#cut-before-labels)，还要单独处理零分母。
+
 ### no_sync 包住的不只是 backward
 
 DDP 的 `no_sync()` 暂时不在这些 backward 中同步梯度，让它们留在本地积累。退出后第一个正常的 forward/backward 才同步已积累的梯度。官方合同明确要求 forward 也在上下文里。[固定 no_sync 实现及说明](https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/nn/parallel/distributed.py#L1423)

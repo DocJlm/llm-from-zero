@@ -381,6 +381,18 @@ def run_window(schedule, optimizer, stage_inputs, stage_target=None):
 
 因此可以在明确条件下讨论同一个数学目标，不能无条件承诺和未切分程序逐位一致。[GPipe v5 第 3、8–9 页](https://arxiv.org/pdf/1811.06965v5)
 
+### 日志相同，还能怎样核对两段的梯度？ {#pipeline-direction}
+
+让两个阶段各拿一块权重。四个微批里，有效位置从左到右写成 `01 01 11 01`。最后一段可以按五个有效位置分，也可以让四个非空微批各占四分之一。前一段看不到标签，却会收到从后一段传回来的梯度。
+
+<details class="check-question"><summary>只换前后向排程，第一段的第一项梯度会从正数变成负数吗？</summary>
+
+在这次两进程的小实验里，按位置平均时，两种排程分别算出的第一项梯度都约为 0.013116。按微批平均时，两种排程都约为 −0.009171。换号跟着权重分配走。前两批各只有一个有效位置，第三批有两个。按位置平均时第三批合计占 $2/5$，按微批平均时它只占 $1/4$。
+
+在[两种平均的练习](../../labs/microbatch-reduction#one-weight-two-ways)中选择“例甲”，再把下拉框换到第一段第一行第一列，就能对回这两个数。
+
+</details>
+
 ## 8. 原始 PipeDream 的 1F1B，为什么还要保存旧权重
 
 2018 年的 PipeDream v1 也使用 1F1B，但它追求连续推进的流水，不按本章每个同步窗口 flush 后才统一更新的规则工作。原文把数据单位叫 minibatch；不要把这个词直接替换成“我们窗口内的 microbatch”，然后默认更新次数相同。[PipeDream v1 第 7–9 页](https://arxiv.org/pdf/1806.03377v1)

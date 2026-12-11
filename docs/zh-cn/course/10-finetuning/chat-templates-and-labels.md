@@ -269,6 +269,26 @@ python labs/53-low-rank-adaptation/verify_boundaries.py --width 3
 
 先对照 `no_prompt` 和 `with_prompt` 的 `before`、`after`。再看 `sequence`，这条样本多一个提示，完整顺序为提示 1、2，回答 3，结束标记 4。把宽度依次设为 2、3、4，目标数依次是 0、1、2。`scored` 里每对数字的前一个是分数行的下标，后一个是它负责预测的目标编号。接着可以去看[双轮对话怎样保留两次回答](./small-sft-training#two-replies)。
 
+### 回答文字还在，为什么连一个目标都没有？ {#cut-before-labels}
+
+前面那张表先知道每个位置的身份，再截短序列。也有程序先把序列截短，再找完整的回答。做一次小实验，给它六个编号 `1 8 9 5 6 4`。约定 `8 9` 合起来才是助手开始的标记，`5 6` 是回答，`4` 是结束符。这些编号是为练习选的。
+
+按 [Happy-LLM 第五章的配套实现](https://github.com/datawhalechina/happy-llm/blob/1e0b3a1e6f8936b8ba4bbd0673e8e2227d196c96/docs/chapter5/code/dataset.py#L65-L119)，找到助手开始标记以后，还要向后找到结束符，才把这段回答到结束符之间的目标全部标上。完整的六个编号能得到三个目标，正好是 5、6、4。
+
+<details class="check-question"><summary>把最后的 4 切掉，先标后切和先切后标各剩几个目标？</summary>
+
+先标后切，5、6 仍保留原来的标签，共两个。先切后标，向后找不到结束符，这个实现便不标这段回答，得到零个。两种处理留下的输入编号相同。只查文本内容、长度和形状，找不到这处差异。
+
+若这条记录是整个微批里唯一的样本，就不能拿有效损失之和直接除以有效目标数。可以先在整理样本时决定保留哪几轮，计算时再按[整个累积窗口的有效目标数](../12-training-systems/data-parallel-training#three-plus-one)归一化。若整个窗口也没有目标，要约定一致的跳过或报错规则。
+
+</details>
+
+<details class="check-question"><summary>两轮都出现过回答，截短后怎么只剩第一轮？</summary>
+
+把输入换成 `1 8 9 5 4 8 9 6 4`。第一轮标 5 和 4，第二轮标 6 和 4。只剪掉最后一位再运行这份标注函数，第一轮仍能找到结束符，第二轮找不到。四个目标变成两个。全批目标数大于零，不保证每一轮都留下了训练信号。
+
+</details>
+
 ## 一份真实模板：Qwen3的几个细节
 
 下面固定使用 `Qwen/Qwen3-0.6B` 的revision `c1899de289a04d12100db370d81485cdf75e47ca` 和 Transformers4.57.6。只加载分词器，不加载0.6B模型权重：
