@@ -147,19 +147,19 @@ summary = summarize(selected, settings["target_rate"])
 python -X utf8 labs/04-practice-audit/audit.py --input edge.jsonl --target-rate 0.8
 ```
 
-先记下 `accuracy` 和 `met_count`。把 `correct` 改成 `80000000000000000`，保存后再运行同一条命令。猜猜哪个数会变。
+先记下 `accuracy` 和 `met_count`。下一次只多答对一道，猜猜哪个数会变。把 `correct` 改成 `80000000000000000`，保存后再运行同一条命令。
 
 <details>
 <summary>核对两次报告</summary>
 
-| 答对题数 | 总体比例 accuracy | 达标次数 met_count |
-| ---: | ---: | ---: |
-| 79999999999999999 | 0.8 | 0 |
-| 80000000000000000 | 0.8 | 1 |
+两次的 `accuracy` 都是 **0.8**。区别在 `met_count`。
+
+- 差一道，达标 **0 次**。
+- 刚够八成，达标 **1 次**。
 
 这里只统计了一次练习。两次除法的精确结果相差 $1/10^{17}$，转成浮点数时都落到同一个值。只看 `accuracy` 就分不出来了。
 
-跟着[统计函数](/zh-cn/course/02-computer-python/functions-and-dictionaries#把功能保存为-practice-tools-py)的分数比较手算一遍。把答对题数乘 5，总题数乘 4。第一行左边比右边小 5，第二行刚好相等。判断时直接用整数构成的分数，就能保住这一题的差别。
+跟着[统计函数](/zh-cn/course/02-computer-python/functions-and-dictionaries#把功能保存为-practice-tools-py)的分数比较手算一遍。把答对题数乘 5，总题数乘 4。第一次左边比右边小 5，第二次刚好相等。判断时直接用整数构成的分数，就能保住这一题的差别。
 
 这里按报告的 `target_rate` 所显示的十进制数设门槛。若命令行或配置中的小数在读入时已经发生舍入，这一步也无法恢复原来多写的几位。
 
