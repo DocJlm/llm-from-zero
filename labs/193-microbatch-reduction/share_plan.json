@@ -1,0 +1,34 @@
+{
+  "network": "plan.json",
+  "network_sha256": "2a90d5ce9d935f4452405d8316d99d696960c00f2fbfd429b060fd5b24d05afb",
+  "picotron_sha256": "035e4232bbbc559bee673bc2108331242484fa8234f42f039f8acbd065e25cad",
+  "rules": [
+    "positions",
+    "batches",
+    "rank_mean_zero_if_empty"
+  ],
+  "assignment": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "masks": "All 256 binary strings of length 8, ascending. Digits in microbatch order. Two positions per microbatch, 1 means counted. When both ranks have no active targets synchronize counts and jointly skip both backward and update.",
+  "experiment": "Two Gloo CPU ranks, one full FP64 replica each, no change of parameters across cases. First local forward and backward under no_sync, second synchronized. Inspect all twelve gradients after both local passes and before any optimizer step. Reduce a separate copy of the scaled loss to read the objective. No throughput or GPU claims.",
+  "checks": "Compare every nonempty mask to scalar gradients and weights, both ranks to each other, and the five common masks to the previous 60 Picotron cases. Compare all choices, not just the examples. Keep all examples including an empty rank and empty final microbatch.",
+  "compare_cases": [
+    "11111111",
+    "11100011",
+    "01011101",
+    "11110000",
+    "11100001"
+  ],
+  "tolerance": {
+    "fp64": 1e-12,
+    "fp32": 2e-7
+  }
+}
