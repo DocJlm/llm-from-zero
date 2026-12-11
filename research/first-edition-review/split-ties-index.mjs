@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const glmOutputs = outputStem === 'glm-outputs'
+const roomStudy = outputStem === 'room-study'
+const glmOutputs = outputStem === 'glm-outputs' || roomStudy
 const glmWindows = outputStem === 'glm-windows' || glmOutputs
 const rankShares = outputStem === 'rank-shares' || glmWindows
 const gradientSteps = outputStem === 'gradient-steps' || rankShares
@@ -466,6 +467,12 @@ if (glmOutputs) {
   expected.set('缺的概率怎样补回',zh+'labs/bebop-rejection#missing-mass')
   expected.set('前一个动作为什么还会变',zh+'labs/sao-credit#observation-row')
   expected.set('还能找回原来的两个人',zh+'labs/mhc-mixing#same-total')
+}
+if (roomStudy) {
+  const zh = '/llm-from-zero/zh-cn/'
+  expected.set('两格都答对一题',zh+'labs/controlled-comparisons#room-switch')
+  expected.set('把十一处触顶当作未知',zh+'labs/failure-evidence#room-limits')
+  expected.set('七十秒里已经算过哪些时间',zh+'labs/research-records#room-time')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
