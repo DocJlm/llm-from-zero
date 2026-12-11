@@ -1,0 +1,44 @@
+{
+  "source": "Lab32 context32.json, CPU fp32, one PyTorch thread",
+  "inputs": {
+    "training_upgrade.py": "58e22a4a699bdf60017322d576499c679c8c408d8b7a82b003744e334d52d43e",
+    "data/notes-development.jsonl": "e21f8fdf6c0283234c88b91b994edecdcb29101e98ab09331711ba630aaeafdf",
+    "configs/context32.json": "02bf6ab56649d99aace18123395409f91fdb77a89c33320b1cad27ab6ab206c7"
+  },
+  "seeds": [
+    [
+      6101,
+      9181
+    ],
+    [
+      6102,
+      9182
+    ],
+    [
+      6103,
+      9183
+    ],
+    [
+      6104,
+      9184
+    ],
+    [
+      6105,
+      9185
+    ]
+  ],
+  "fit": [
+    16,
+    32,
+    48,
+    64
+  ],
+  "target": 128,
+  "estimators": [
+    "inverse_sqrt",
+    "inverse",
+    "last"
+  ],
+  "metric": "Lab32 development mean NLL (natural log per target, EOS and unknown targets included). Each run uses one initialization and data order. Fit each run separately, equal weight per checkpoint. Primary: inverse_sqrt. Report observed minus forecast, absolute error and the mean absolute error over all five runs. No tuning on steps 80 to 128.",
+  "limit": "Same architecture and existing development documents, extrapolation along one training trajectory per seed pair. Not independent test data, not compute across model sizes."
+}
