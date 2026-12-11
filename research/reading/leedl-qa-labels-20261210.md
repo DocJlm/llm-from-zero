@@ -13,3 +13,5 @@ Datawhale 的《李宏毅机器学习》HW7 用 BERT 从段落中取出答案。
 Notebook 用 `char_to_token` 分别映射首尾字符，解码 token 时切到 `end_index + 1`。提交代码还会删除英文逗号。原训练答案中有 91 个含英文逗号，说明直接删标点可能改变答案。现有 CSV 中没有英文逗号，不能仅凭这个现象还原每一条预测的原始解码。52 个提交文本含 `[UNK]`，3 个含 `[SEP]`；这些是字符串检查，无法据此确定每次产生它们的原因。[固定 Notebook](https://github.com/datawhalechina/leedl-tutorial/blob/42006a081f7bd9b977bd830cc6baa9c83b1dfa07/Homework/HW7_Bert/HW07-Bert.ipynb)
 
 上游仓库 LICENSE 写明 CC BY-NC-SA 4.0。此处只记录固定来源、聚合计数和原创检查程序；数据正文、模型权重与上游 Notebook 均未打包。本次没有另行认定数据原始权利人的授权范围。[该版本的许可文件](https://github.com/datawhalechina/leedl-tutorial/blob/42006a081f7bd9b977bd830cc6baa9c83b1dfa07/LICENSE) · [三份文件的检查范围](leedl-qa-labels-20261210.jsonl)
+
+2026-12-12 从课程原件补回了有标注的验证集，包内训练与测试文件均对上上述固定版本。已逐题核验证据窗口及正确端点的解码结果。[原件、覆盖与解码](leedl-hw7-windows-20261212.md)

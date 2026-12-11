@@ -1,0 +1,40 @@
+{
+  "schema": "answer-window-cards/v1",
+  "frozen_before_training": true,
+  "task": "Each dispatch card has five keyed records. Return the two code tokens for the requested key.",
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "data_seed": 20261212,
+  "train_cards": 500,
+  "test_cards": 100,
+  "keys": 5,
+  "symbols_per_code_slot": 12,
+  "epochs": 20,
+  "batch_size": 25,
+  "layouts": [
+    "center",
+    "rotate"
+  ],
+  "center_zero_based_row": 2,
+  "rotate_rule": "(case_index // 5 + zero_based_epoch) % 5",
+  "sampling": "same deterministically shuffled card IDs per epoch in both conditions; unique key-to-code mapping per card across splits",
+  "width": 32,
+  "heads": 4,
+  "layers": 2,
+  "ffn": 64,
+  "dropout": 0,
+  "lr": 0.002,
+  "weight_decay": 0.01,
+  "max_grad_norm": 1,
+  "max_answer_tokens": 2,
+  "checkpoint_rule": "final update only, no early stopping, no tuning on the held-out tickets",
+  "evaluation": [
+    "500 held-out layouts: same requested key, rotate passage so target appears once per row",
+    "500 held-out queries: same passage, change requested key to each of five records",
+    "score exact source endpoints; report row denominators, all five per card, illegal independent maxima and fixed-center control separately"
+  ],
+  "scope": "Original CPU encoder trained directly for extraction; no pretrained weights, MLM, NSP, GPU, cloud, or HW7 model accuracy."
+}
