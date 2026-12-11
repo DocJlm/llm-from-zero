@@ -62,6 +62,9 @@ def check(site, plain, work, extended):
                     stdlib=version,interval_checks=computed["interval_checks"],cases=geometry,
                     heldout_requests=sum(v["requests"] for job in computed["runs"] for v in job["results"].values()))
         if extended:
+            partitions=json.loads(run(sys.executable,[LAB/"check_batch_weights.py"]))
+            assert partitions==read(root/"research/first-edition-review/answer-windows-partitions.json")
+            result["cpu_partition_sizes"]=[r["sizes"] for r in partitions["partitions"]]
             def train(pair):
                 layout,seed=pair
                 src=root/"observed"/f"{layout}-{seed}";dest=root/f"repeat-{layout}-{seed}"

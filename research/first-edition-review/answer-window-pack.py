@@ -59,6 +59,9 @@ python -X utf8 labs/198-answer-windows/train_cards.py --seed 11 --layout center 
 
 observed 是六次原创训练的逐步日志、最终状态及留出卡逐题分数。课程数据和第三方分词器未包含在本包。许可见 LICENSE.md。
 
+检查全局批量 25 的分片梯度时，用训练环境运行下面这条命令，仍只使用 CPU。输出与 research/first-edition-review/answer-windows-partitions.json 对照。设计见 labs/198-answer-windows/RESOURCE_AND_RECOVERY.md。
+python -X utf8 labs/198-answer-windows/check_batch_weights.py
+
 若要核对台大 HW7 的 4,131 道验证题，可另用含 PyTorch 2.9.1+cpu、transformers 4.57.3 与 tokenizers 0.22.1 的环境。下面这条可选命令会首次联网，把缺少的课程数据、Notebook 和分词器文件下载到 .references，并逐件校验摘要。没有权重下载。资料齐全后去掉 --fetch 可离线重算。
 python -X utf8 research/reading/leedl-hw7-windows-20261212.py --fetch --replay
 """
@@ -80,7 +83,8 @@ def build(work):
     checks=check_states(work)
     files={"START.txt":GUIDE.encode()}
     for file in [ROOT/"LICENSE.md",ROOT/"THIRD_PARTY_NOTICES.md",*[LAB/n for n in
-                 ("cards.py","span_windows.py","train_cards.py","check_cards.py","plan.json","README.md")],
+                 ("cards.py","span_windows.py","train_cards.py","check_cards.py","check_batch_weights.py","plan.json","README.md","RESOURCE_AND_RECOVERY.md")],
+                 HERE/"answer-windows-partitions.json",
                  ROOT/"research/reading/leedl-hw7-windows-20261212.py",
                  ROOT/"research/reading/leedl-hw7-windows-20261212.json",
                  ROOT/"research/manifests/leedl-hw7-original-20261212.json"]:

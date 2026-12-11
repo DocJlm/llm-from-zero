@@ -12,7 +12,7 @@ Lab198 的冻结比较每次更新用 25 张卡，每张输入含 20 个位置�
 | 7、6、6、6 | 0.01410324 | 0.0000000596 |
 | 5、5、5、5、5 | 0.0000000596 | 0.0000000596 |
 
-对 $P$ 个同步工作进程，设第 $r$ 个拿到 $n_r$ 张卡，该片平均损失是 $L_r$。在梯度由通信层对进程取平均的约定下，本地反传 $P n_r L_r/25$，平均后才是 $\sum_r n_r\nabla L_r/25$。裁剪在这一全局梯度形成后做一次。先在每片各裁一次会改变结果。本次只在 CPU 上顺次算了各片；没有建立进程组或计通信时间。[复核程序](../../research/first-edition-review/answer-window-partitions.py) · [原始数值](../../research/first-edition-review/answer-windows-partitions.json)
+对 $P$ 个同步工作进程，设第 $r$ 个拿到 $n_r$ 张卡，该片平均损失是 $L_r$。在梯度由通信层对进程取平均的约定下，本地反传 $P n_r L_r/25$，平均后才是 $\sum_r n_r\nabla L_r/25$。裁剪在这一全局梯度形成后做一次。先在每片各裁一次会改变结果。本次只在 CPU 上顺次算了各片；没有建立进程组或计通信时间。[复核程序](check_batch_weights.py) · [原始数值](../../research/first-edition-review/answer-windows-partitions.json)
 
 ## 算清哪些字节在账上
 

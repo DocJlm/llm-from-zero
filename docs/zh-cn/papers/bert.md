@@ -13,7 +13,7 @@ prerequisites:
   - id: course-causal-attention
     title: 因果 Attention：Q、K、V 与不能偷看的位置
     link: /zh-cn/course/06-transformer/causal-attention
-related: [course-tokenizers-bpe, lab-answer-windows, course-traceable-index]
+related: [model-bge, course-tokenizers-bpe, lab-answer-windows, course-traceable-index]
 sources:
   - title: Devlin、Chang、Lee 与 Toutanova 的 BERT 论文
     url: https://aclanthology.org/N19-1423.pdf
@@ -66,6 +66,8 @@ sources:
 表 5 换了比较方法。Base 的 SQuAD 开发集 F1 从 88.5 到去掉 NSP 后的 87.9，差 0.6 分。下一行还换成从左到右的模型，得到 77.8；将 88.5 与 77.8 的全部差距归到 NSP 会同时混入方向与训练目标的变化。读消融表时，先在相邻两行划出真正改了哪几项。[表 5 与实验说明](https://aclanthology.org/N19-1423.pdf#page=8)
 
 ## 把长段落切开以后再问一次
+
+如果问题变成“这张告示与问题有多相关”，一个问题与一张告示只需得到一个分数。要圈出原文里的取件码，问答头还得给各个位置分别打起点分和终点分。[BGE 的告示重排](/zh-cn/models/bge)
 
 现在把“蓝”和“舟”放到两扇窗的交界处。即使两次模型调用各自都选对眼前的一端，也交不出同一窗内的完整答案。在[滑窗与端点实验](/zh-cn/labs/answer-windows)里，可以移动窗口、查看 4,131 道验证题的覆盖表，也可按读者包说明取得原件复算，并对照六个原创小编码器读同一张取件卡时选了哪一行。先问“这扇窗能不能看到”，再问“能看到时有没有选对”。
 

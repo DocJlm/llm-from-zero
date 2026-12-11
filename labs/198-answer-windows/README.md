@@ -19,3 +19,5 @@ python -X utf8 labs/198-answer-windows/train_cards.py --seed 11 --layout center 
 ~~~
 
 将布局换成 `rotate` 可以运行配对条件，另外两个预定种子为 29、47。整数输入、卡片、程序、分数和小模型状态均为本书原创。另附的 HW7 复核工具只在明确指定 `--fetch` 时获取课程原件及分词器文件。教学数据和第三方权重未打包。
+
+25 张卡分成 13 张和 12 张后，还可以用 `python labs/198-answer-windows/check_batch_weights.py` 在 CPU 比较两种梯度合并方法。[分片、资源和恢复设计](RESOURCE_AND_RECOVERY.md)
