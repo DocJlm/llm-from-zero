@@ -35,6 +35,19 @@ INDEX_FIGURES={
     "docs/public/02_PyTorch_Algorithms/03_rope_rotation.svg",
     "docs/public/03_rope_overview_cn.svg",
 }
+ALIGNMENT_FIGURES={
+    "docs/public/02_PyTorch_Algorithms/14_ppo_memory_ledger_cn.svg",
+    "docs/public/02_PyTorch_Algorithms/14_rlhf_memory_flow.svg",
+    "docs/public/02_PyTorch_Algorithms/14_rlhf_ppo_overview_cn.svg",
+    "docs/public/02_PyTorch_Algorithms/15_dpo_loss_flow_cn.svg",
+    "docs/public/02_PyTorch_Algorithms/15_dpo_overview_cn.svg",
+    "docs/public/topic_discussion/post_training_alignment/alignment_lifecycle.svg",
+    "docs/public/topic_discussion/post_training_alignment/dpo_pairwise_objective.svg",
+    "docs/public/topic_discussion/post_training_alignment/grpo_groupwise_candidates.svg",
+    "docs/public/topic_discussion/post_training_alignment/preference_eval_matrix.svg",
+    "docs/public/topic_discussion/post_training_alignment/project_decision_board.svg",
+    "docs/public/topic_discussion/post_training_alignment/rlhf_ppo_system_loop.svg",
+}
 
 
 def source(row,cache,manifest):
@@ -61,7 +74,8 @@ def source(row,cache,manifest):
 def render(cache, cli, reading):
     cache.mkdir(exist_ok=True,parents=True)
     manifest=json.loads(MANIFEST.read_bytes())
-    sets={"tensor":TENSOR_FIGURES,"profile":PROFILE_FIGURES,"cache":CACHE_FIGURES,"index":INDEX_FIGURES}
+    sets={"tensor":TENSOR_FIGURES,"profile":PROFILE_FIGURES,"cache":CACHE_FIGURES,
+          "index":INDEX_FIGURES,"alignment":ALIGNMENT_FIGURES}
     if reading in sets:
         paths=sets[reading]
         selected=[p for p in manifest["files"] if p["path"] in paths]
@@ -106,6 +120,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("cache",type=Path)
     p.add_argument("playwright_cli")
-    p.add_argument("--reading",choices=("systems","tensor","profile","cache","index"),default="systems")
+    p.add_argument("--reading",choices=("systems","tensor","profile","cache","index","alignment"),default="systems")
     args=p.parse_args()
     render(args.cache.resolve(),args.playwright_cli,args.reading)
