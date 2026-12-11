@@ -36,7 +36,7 @@ async page => {
       const question=main.getByText('一个模型总选第三行，为什么还能答对 100 次？',{exact:true})
       await question.focus()
       await question.press('Enter')
-      const disclosure=main.locator('details').filter({has:question})
+      const disclosure=question.locator('xpath=ancestor::details[1]')
       check(await disclosure.evaluate(el=>el.open) && (await disclosure.innerText()).includes('500 次里答对 100 次'),'heldout question')
       await question.press('Enter')
       check(!await disclosure.evaluate(el=>el.open),'closed answer')
@@ -55,7 +55,7 @@ async page => {
       await main.getByRole('link',{name:'BGE 的告示重排',exact:true}).click()
       await main.getByRole('link',{name:'移动取件码的阅读窗口',exact:true}).click()
       await page.waitForURL('**/labs/answer-windows#move-window')
-      visits.push({width,port,steps:[7,5,1,7],trainingRows:rows.length,download:file.suggestedFilename()})
+      visits.push({width,port,steps:[7,5,1,7],trainingRows:rows.length,keyboardAnswer:true,family:'models/bge',download:file.suggestedFilename()})
     }
   }
   check(errors.length===0,errors)
