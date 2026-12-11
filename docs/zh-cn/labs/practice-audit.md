@@ -152,10 +152,10 @@ python -X utf8 labs/04-practice-audit/audit.py --input edge.jsonl --target-rate 
 <details>
 <summary>核对两次报告</summary>
 
-两次的 `accuracy` 都是 **0.8**。区别在 `met_count`。
+两次的 `accuracy` 都是 **0.8**。再看达标次数 `met_count`。
 
-- 差一道，达标 **0 次**。
-- 刚够八成，达标 **1 次**。
+- 差一道，记 **0 次**。
+- 刚够八成，记 **1 次**。
 
 这里只统计了一次练习。两次除法的精确结果相差 $1/10^{17}$，转成浮点数时都落到同一个值。只看 `accuracy` 就分不出来了。
 
