@@ -9,7 +9,9 @@ import { makeLoader } from '../../docs/.vitepress/search-reuse.mjs'
 import { tokenizeSearch } from '../../docs/.vitepress/search-tokenizer.mjs'
 
 const sha = b => createHash('sha256').update(b).digest('hex')
-const local = name => new URL('./heading-return-'+name+'.json', import.meta.url)
+const review = process.argv[3] ?? 'heading-return'
+assert.ok(['heading-return','span-marks'].includes(review))
+const local = name => new URL('./'+review+'-'+name+'.json', import.meta.url)
 const read = name => JSON.parse(readFileSync(local(name)))
 const options = {fields:['title','titles','text'],storeFields:['title','titles'],tokenize:tokenizeSearch,
   searchOptions:{fuzzy:false,prefix:true,combineWith:'AND',boost:{title:4,text:2,titles:1}}}

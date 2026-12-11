@@ -14,7 +14,8 @@ const sha = b=>createHash('sha256').update(b).digest('hex')
 const alt = process.env.LLM_BOOK_REVIEW_DIR
 const dist = alt ? resolve(alt,'normal') : resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const headingReturn = outputStem === 'heading-return'
+const spanMarks = outputStem === 'span-marks'
+const headingReturn = outputStem === 'heading-return' || spanMarks
 const studyRoutes = outputStem === 'study-routes' || headingReturn
 const recordWeights = outputStem === 'record-weights' || studyRoutes
 const factualityUnits = outputStem === 'factuality-units' || recordWeights
@@ -48,7 +49,7 @@ const shelfChart = outputStem === 'shelf-chart' || microbatches
 const r1Family = outputStem === 'r1-family' || shelfChart
 const routing = outputStem === 'reasoning-budgets' || r1Family
 const history = outputStem === 'gpt4-omni' || routing
-const base = 'http://127.0.0.1:' + (headingReturn ? '4273' : studyRoutes ? '4272' : alt ? '4271' : history ? '4270' : '4267') + '/llm-from-zero/'
+const base = 'http://127.0.0.1:' + (spanMarks ? '4274' : headingReturn ? '4273' : studyRoutes ? '4272' : alt ? '4271' : history ? '4270' : '4267') + '/llm-from-zero/'
 let {asset} = read('../proof-pages-v1/production-search.json')
 if (history) {
   const indexes = readdirSync(join(dist,'assets/chunks')).filter(n => n.startsWith('@localSearchIndexroot.') && n.endsWith('.js'))
@@ -518,6 +519,11 @@ if (studyRoutes) {
   expected.set('把两个候选回答换成两份相似通知',zh+'papers/llm-blender#图-3-放进编码器的是什么')
   expected.set('把同一份回答沿句号切成两行',zh+'models/gpt6-factuality#保持每份六条-能不能摆出那四个数')
   expected.set('状态仍留在旧行',zh+'labs/hybrid-history#仅换请求顺序-为什么输出会变')
+}
+if (spanMarks) {
+  expected.set('蓝桥书店','/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code#nested-names')
+  expected.set('标准答案少了一处 为什么还能得满分','/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code#nested-names')
+  expected.set('标准答案少了一处，为什么还能得满分？','/llm-from-zero/zh-cn/course/14-evaluation-reliability/scoring-text-and-code#nested-names')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

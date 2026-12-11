@@ -76,15 +76,15 @@ def check(mode,cli,folder,review="site-notices"):
                 normal_index=read(HERE/(review+"-index.json"))
                 assert queries["probes"]==normal_index["priorChecks"]+len(normal_index["hits"])
                 ranking={}
-                if review=="heading-return":
+                if review in ("heading-return","span-marks"):
                     # Record literal order differences. Reject changed membership or a move
                     # between distinct scores in either build, including at the cutoff.
                     subprocess.run(["node","--max-old-space-size=4096",str(HERE/"heading-return-ties.mjs"),
-                                    str(folder)],cwd=ROOT,check=True,timeout=600)
-                    ties=read(HERE/"heading-return-ties.json")
-                    assert ties["staged"]==digest(HERE/"heading-return-pages.json")
+                                    str(folder),review],cwd=ROOT,check=True,timeout=600)
+                    ties=read(HERE/(review+"-ties.json"))
+                    assert ties["staged"]==digest(HERE/(review+"-pages.json"))
                     ranking=dict(identical_top16=ties["identicalTop16"],changed_top16=queries["changedTop16"],
-                                 ties_sha256=digest(HERE/"heading-return-ties.json"))
+                                 ties_sha256=digest(HERE/(review+"-ties.json")))
                 else:
                     assert not queries["changedTop16"]
                 pagers=import_module("course-pagers").verify(cli,folder,review)
@@ -97,7 +97,7 @@ def check(mode,cli,folder,review="site-notices"):
                 if review=="m4-cache":
                     build.paper_directory(cli,port,mode)
                     assert read(HERE/"paper-original-staged-browser.json")==read(HERE/"paper-original-ordinary-browser.json")
-                if review in ("probe-storage","nemotron-width","history-state","dsa-reader","claude-repairs","scoring-evidence","token-fields","study-controls","answer-units","view-controls","gradient-steps","rank-shares","glm-windows","glm-outputs","room-study","project-walk","adapter-reload","factuality-units","record-weights","study-routes","heading-return"):
+                if review in ("probe-storage","nemotron-width","history-state","dsa-reader","claude-repairs","scoring-evidence","token-fields","study-controls","answer-units","view-controls","gradient-steps","rank-shares","glm-windows","glm-outputs","room-study","project-walk","adapter-reload","factuality-units","record-weights","study-routes","heading-return","span-marks"):
                     source_links=build.sources(folder/"pages",mode)
                 write(HERE/(review+"-staged.json"),dict(commit=receipt["commit"],manifest=receipt["manifest_sha256"],
                       ordinary_report=digest(HERE/"site-notices-ordinary.json"),downloads=files,uploaded=False,
@@ -114,7 +114,7 @@ if __name__=="__main__":
     parser.add_argument("mode",choices=["development","staged"])
     parser.add_argument("cli")
     parser.add_argument("--folder",type=Path)
-    parser.add_argument("--review",choices=("site-notices","pythia-release","m4-cache","teacher-guard","probe-storage","nemotron-width","history-state","dsa-reader","claude-repairs","scoring-evidence","token-fields","study-controls","answer-units","view-controls","gradient-steps","rank-shares","glm-windows","glm-outputs","room-study","project-walk","adapter-reload","factuality-units","record-weights","study-routes","heading-return"),default="site-notices")
+    parser.add_argument("--review",choices=("site-notices","pythia-release","m4-cache","teacher-guard","probe-storage","nemotron-width","history-state","dsa-reader","claude-repairs","scoring-evidence","token-fields","study-controls","answer-units","view-controls","gradient-steps","rank-shares","glm-windows","glm-outputs","room-study","project-walk","adapter-reload","factuality-units","record-weights","study-routes","heading-return","span-marks"),default="site-notices")
     args=parser.parse_args()
     if args.mode=="development" and args.review!="site-notices":
         parser.error("This rehearsal uses the staged production output.")
