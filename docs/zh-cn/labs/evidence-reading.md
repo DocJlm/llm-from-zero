@@ -23,11 +23,15 @@ sources:
     version: v2；采用p4—5、表5/15与附录G的指定位置
   - title: Microsoft loralib Linear
     url: https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib/layers.py
-    version: 固定commit的相关语句；不代表论文当年实现，不运行上游
+    version: 固定版本的相关语句。第 8 节另附有限 CPU 记录，与论文当年的实现分开
   - title: Improving Reproducibility in Machine Learning Research
     url: https://jmlr.org/papers/v22/20-303.html
     version: JMLR2021；采用p12—13图5、讨论与限制
 ---
+
+<script setup>
+import AdapterReload from '../../.vitepress/theme/components/AdapterReload.vue'
+</script>
 
 # 把一句话连回它实际采用的证据
 
@@ -121,3 +125,39 @@ python -B -X utf8 -c "import sys, json; sys.path.insert(0, 'labs/116-evidence-re
 用[课程中的两个互动](/zh-cn/course/17-independent-research/reading-research-evidence)再检查分母与反例；互动与本实验一样不会产生模型成绩。之后再选择一个具体待复现主张，决定需要核实现、数据、训练还是测量条件。
 
 本次算术用CPU即可。实际模型训练资源、速度或质量的复现需要另一份完整方案；这几项小计算的耗时不能被写成模型实验成本。
+
+## 8 提前取出的字典为什么跟着变了 {#early-dictionary}
+
+你在训练模式取出了一份字典，等程序进入评估模式才把它写到磁盘。文件里一定还是训练时的数字吗？先回到 [Lab115 的二元输入](/zh-cn/labs/research-question#find-repeat)。原权重是 (2, −1)，增量是 (1, 2)。如果把它们加在一起，权重就是 (3, 1)。
+
+分别读下面三处。试着先在纸上画两列，一列记“谁会改动数值”，另一列记“哪些信息会被交给新对象”。
+
+1. [固定实现的模式切换](https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib/layers.py#L127-L153)中，允许合并且还没合并时，进入评估会把增量直接写进权重，并把 `merged` 标为真。此时前向不会另加一份。
+2. [PyTorch 的状态字典说明](https://docs.pytorch.org/docs/2.9/generated/torch.nn.Module.html#torch.nn.Module.state_dict)讲到浅复制。字典是新取到的，里面的张量仍可与原参数共用同一块存储。对照组用 `clone()` 单独复制了数值。
+3. [实际负责筛选的函数](https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib/utils.py#L30-L49)默认只保留适配参数。把这份清单和整层保存的字段逐项对照。
+
+<AdapterReload mode="trace" />
+
+读一遍时间顺序。先取整层字典并克隆权重，再进入选中的模式，最后把当前整层字典写入文件。允许合并且进入评估时，提前取出的字典与此时保存的文件都看到 (3, 1)，克隆仍是 (2, −1)。已经写完的文件并不会跟随后面的切换继续变化。
+
+[微软的保存示例](https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/README.md#L101-L114)建议单独存适配参数，加载时另备预训练权重。本例没有训练偏置。若训练过偏置，还要核对[保存偏置的选项](https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/README.md#L134-L146)。
+
+打开[权重读回复算包](/labs/adapter-reload/adapter-reload.zip)中 `results.json` 的第四组，`live_changed` 记录先取的字典是否变了，`keys` 才是整层文件里的字段。实验员可以在记录中写明 `merged`，这个标记却不在文件的字段清单里。去[新对象上查它的后果](/zh-cn/labs/replication-target#extra-five)。
+
+<details class="check-question"><summary>先取字典再切评估，为什么两份记录一份变、一份没变？</summary>
+
+提前取出的字典仍指向层正在用的权重。原地写入时，两处读到的新值相同。克隆副本拥有独立存储，原权重的改动不会写到它那里。
+
+</details>
+
+<details class="check-question"><summary>同一组键名能证明权重还没合并吗？</summary>
+
+不能。对比允许合并时的训练与评估，两边都有同样四个字段。一个 weight 仍是基座，另一个已经加过增量。
+
+</details>
+
+<details class="check-question"><summary>保存 A 和 B 后，读者还要知道什么？</summary>
+
+至少要知道基座和偏置的版本、放入哪一层、权重存放方向以及秩和缩放。改动这些条件，即使 A、B 两份文件不变，也可能算出不同结果。
+
+</details>

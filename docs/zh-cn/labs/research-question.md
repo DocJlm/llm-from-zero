@@ -15,13 +15,17 @@ prerequisites:
 related:
   - course-comparing-uncertain-scores
   - lab-multimodal-evidence-assistant
-hardware: Python标准库和CPU即可；这是计数与研究设计练习，不运行模型
+hardware: Python标准库和CPU即可；读者端计数与选题，附小层实测记录
 code: labs/115-research-question/README.md
 sources:
   - title: Improving Reproducibility in Machine Learning Research
     url: https://jmlr.org/papers/v22/20-303.html
     version: JMLR2021正式20页；采用主张与证据范围，不采用其问卷数据作为本实验数据
 ---
+
+<script setup>
+import AdapterReload from '../../.vitepress/theme/components/AdapterReload.vue'
+</script>
 
 # 先数清楚，你究竟比较了什么
 
@@ -133,3 +137,37 @@ python -B -X utf8 labs/115-research-question/compare_weights.py --a 11000000 --b
 交出两份输入、两份真实计数报告和自己的说明：为什么3/8与1/3都算对；为什么6/7不能替换6/8；为什么未运行范围不是置信区间。再附一页自己的研究约定，区分主要结果、辅助结果与暂时不能得出的结论。
 
 计数只需CPU。把这八行数据搬到GPU不会增加研究证据；后续真实训练或助手综合项目才需要完整的CPU、单GPU与多GPU条件设计。此处先把研究问题和结果口径固定下来。
+
+## 8 哪一个输入能揭开重复相加 {#find-repeat}
+
+有人说“我把适配后的模型存起来，再读回来，答案没变”。他只试了一个输入。现在你接手，怎么挑第二个输入，能让这句话更经得住检查？
+
+先把模型缩到只收两个数、只交一个数的一层。沿用[低秩适配](/zh-cn/course/10-finetuning/lora-low-rank-updates)的记号，原权重叫基座，写作 (2, −1)。输入 (a, b)，基座给出 $2a-b$。适配时再加 $a+2b$。这个小例子中，矩阵 A 先算 $a+2b$，B 乘以 0.5，最后的缩放系数 2 又将它乘回来。偏置为零。
+
+我们要查的具体问题是，允许评估时合并，把评估状态的整层字典装入同配置的新 LoRA 层，能否保留恰好一份增量。先别看最后一列，算一算输入 (2, −1) 和 (3, 1) 时各会得到什么。
+
+<AdapterReload mode="probe" />
+
+第一行输入让增量正好为零。少加、加一次、加两次都得到 5。再试 (3, 1)，基座和增量各是 5，三种路径就分别给出 5、10、15。勾选把 B 置零，这时换任何输入都看不出重复相加。只有能让几种解释给出不同预测的测试，才有机会排除其中一种。
+
+写一张自己的研究卡。标明保存前的状态、读入对象、主要输入、用来检查判分的对照和允许的误差。可把“每行都对上才算这一组相符”作为判据。四行输入共享同一组参数，重复观察五次，也不会变成二十次独立训练。
+
+接下来去[找出哪些信息真正写进了文件](/zh-cn/labs/evidence-reading#early-dictionary)。想同时看原始约定，可以下载[权重读回复算包](/labs/adapter-reload/adapter-reload.zip)，打开 `labs/117-replication-target/adapter-reload/plan.json`。这份小层实验与前面的检索研究卡分开保存。
+
+<details class="check-question"><summary>只查输入 (2, −1)，见到 5 能排除哪一种错误？</summary>
+
+排除不了漏加和重复相加。若怀疑接收方把基座的第一个数从 2 改到 3，这一行却有用。它会把结果从 5 推到 7。能不能发现问题取决于你怀疑哪一种改动。
+
+</details>
+
+<details class="check-question"><summary>B 为零时四行都对，可以删掉非零组吗？</summary>
+
+保留零组能检查没有数值增量时基座是否还正常。要查分支被重复执行的影响，得让分支有机会改变结果。因此还要保留非零组。
+
+</details>
+
+<details class="check-question"><summary>只准再选一个输入，为什么 (1, 0) 也能用？</summary>
+
+它单独读出了第一个权重。基座给 2，一份增量是 1。少加、正常、多加的答案依次是 2、3、4。
+
+</details>

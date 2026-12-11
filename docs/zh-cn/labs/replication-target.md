@@ -30,6 +30,10 @@ sources:
     version: 采用有限精度和运算次序的边界，不承诺跨平台逐位一致
 ---
 
+<script setup>
+import AdapterReload from '../../.vitepress/theme/components/AdapterReload.vue'
+</script>
+
 # 用固定实现检查一条有限结论
 
 这一回，你会实际加载指定版本的上游`Linear`，给它一组能手算的小输入，观察合并前后和重复模式切换的结果。要回答的是“这些条件下，这份实现是否符合所声明的数值与状态规则”。
@@ -149,3 +153,50 @@ python -B -X utf8 labs/117-replication-target/replicate_v1.py --layers .referenc
 包内`results/reference-v1/execution/report.json`是本书此前保存的有限参考，不是你新运行的结果。可以用它对照条件和数值，也应保留你自己的路径、时间、环境及任何不一致。
 
 本次小层检查只需CPU。若转向论文任务分数、训练显存或服务延迟，就需要另外取得对应模型、数据和评测条件，设计完整的CPU诊断、单卡与多卡步骤。这里的45个状态不是45次训练，整个程序的耗时也不是模型性能基准。
+
+## 8 字段全部匹配，输出怎么多了五 {#extra-five}
+
+先预测结果。文件带了权重 (3, 1)，也带了 A 和 B。接收方是刚建好的 LoRA 层，它默认认为还没合并。给它 (3, 1) 这两个输入时，读回的权重先算出 $3\times 3+1\times 1=10$。单独的适配分支又算出 $3+2\times 1=5$。所以第一次就得到 15。回看[保存时点](/zh-cn/labs/evidence-reading#early-dictionary)，找一找接收方缺了哪条信息。
+
+先保持“整层交给新 LoRA 层”，只把时点从评估换到训练。再换回评估，依次试其他三种交付方式。相差一列用读回值减去只加一份增量的目标。
+
+<AdapterReload mode="load" />
+
+这份小表取自 CPU 双精度、权重按输出行存放的实测。下面的汇总还包括单精度、转置存储、B 为零和三维方向题。每种交付方式有 48 组条件，每组依次查初次读入、连续两次评估、连续两次回到训练。任一坐标任一次超差，这一组都记为不符。
+
+| 交付方式 | 全部相符的组数 | 查到的差别 |
+| --- | ---: | --- |
+| 整层交给新 LoRA 层 | 40/48 | 八个不符条件都在允许合并的评估模式保存，且增量非零 |
+| 增量配原基座 | 48/48 | 接收方另备正确的权重、偏置和配置 |
+| 增量配错误基座 | 0/48 | 特意把基座的第一个数加 1，至少有一行发现了它 |
+| 交给普通线性层 | 24/48 | 已合并的权重可以直接用，没合并就会漏掉非零分支 |
+
+[严格加载](https://docs.pytorch.org/docs/2.9/generated/torch.nn.Module.html#torch.nn.Module.load_state_dict)能检查字段是否对上。这里整层字典能严格加载，接收方也拿到了形状正确的张量，但它不知道文件里的权重是否已经包含一份增量。这个例子检验的是指定实现和交付路径，不能把 8/48 当作实际服务发生故障的概率。
+
+下载[权重读回复算包](/labs/adapter-reload/adapter-reload.zip)，解压到新目录，在有 `labs` 文件夹的那一层用 Python 3.12 或更新版本运行。默认只读存档，无需安装模型框架。
+
+~~~powershell
+python -B -X utf8 labs/117-replication-target/adapter-reload/replay.py
+python -B -X utf8 labs/117-replication-target/adapter-reload/replay.py --path adapter
+python -B -X utf8 labs/117-replication-target/adapter-reload/replay.py --fixture challenge --transposed --float32
+~~~
+
+第一条的 `matches` 为 `false`，说明确实找到了不符合“一份增量”的条件。第三条检查三维输入，五次观察都只有第三个输入露出差异。另行下载固定源和重做保存的步骤写在包内 `README.md`。这项扩展只测试线性层的前向与读回，不能据此声称可以从该文件接续优化器或恢复训练。
+
+<details class="check-question"><summary>第二次切到评估，15 会继续涨到 20 吗？</summary>
+
+这组记录里不会。第一次读入时就多算了一份。进入评估后，额外那份改由权重承担。再次进入评估时，层内标记已经为真，不会再加一次。
+
+</details>
+
+<details class="check-question"><summary>增量配错误基座，为什么还有一行能对上？</summary>
+
+改坏的权重只乘输入的第一个坐标。输入 (0, 1) 的第一个坐标是 0，所以这一行看不出错误。其余三行都受影响。
+
+</details>
+
+<details class="check-question"><summary>普通线性层为什么有一半条件符合？</summary>
+
+B 为零就占了 16 组。余下 32 组里，有 8 组在保存前已经合并。两部分合计 24 组。换一种条件安排，这个比例也会变。
+
+</details>
