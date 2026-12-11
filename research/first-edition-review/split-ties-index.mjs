@@ -14,7 +14,9 @@ const sha = b=>createHash('sha256').update(b).digest('hex')
 const alt = process.env.LLM_BOOK_REVIEW_DIR
 const dist = alt ? resolve(alt,'normal') : resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const recordWeights = outputStem === 'record-weights'
+const headingReturn = outputStem === 'heading-return'
+const studyRoutes = outputStem === 'study-routes' || headingReturn
+const recordWeights = outputStem === 'record-weights' || studyRoutes
 const factualityUnits = outputStem === 'factuality-units' || recordWeights
 const adapterReload = outputStem === 'adapter-reload' || factualityUnits
 const projectWalk = outputStem === 'project-walk' || adapterReload
@@ -46,7 +48,7 @@ const shelfChart = outputStem === 'shelf-chart' || microbatches
 const r1Family = outputStem === 'r1-family' || shelfChart
 const routing = outputStem === 'reasoning-budgets' || r1Family
 const history = outputStem === 'gpt4-omni' || routing
-const base = 'http://127.0.0.1:' + (alt ? '4271' : history ? '4270' : '4267') + '/llm-from-zero/'
+const base = 'http://127.0.0.1:' + (headingReturn ? '4273' : studyRoutes ? '4272' : alt ? '4271' : history ? '4270' : '4267') + '/llm-from-zero/'
 let {asset} = read('../proof-pages-v1/production-search.json')
 if (history) {
   const indexes = readdirSync(join(dist,'assets/chunks')).filter(n => n.startsWith('@localSearchIndexroot.') && n.endsWith('.js'))
@@ -507,6 +509,15 @@ if (recordWeights) {
   expected.set('两个平均数相等就没漏掉提示吗',zh+'labs/tinystories-audit#hide-a-prompt')
   expected.set('还有两题没审完能给出什么范围',zh+'course/16-multimodal/multimodal-evidence-assistant#review-bounds')
   expected.set('多出的三千多万字节装了什么',zh+'models/tinystories#mask-storage')
+}
+if (studyRoutes) {
+  const zh = '/llm-from-zero/zh-cn/'
+  expected.set('共享键值和缩短窗口分别改哪一个乘数',zh+'course/09-modern-architectures/shared-key-values#省了什么-没有省什么')
+  expected.set('右图里横坐标为 8 的字',zh+'models/smolvlm#positions-per-view')
+  expected.set('光标正好切在一个词中间时',zh+'labs/code-hole#从文件走到模型-再走回来')
+  expected.set('把两个候选回答换成两份相似通知',zh+'papers/llm-blender#图-3-放进编码器的是什么')
+  expected.set('把同一份回答沿句号切成两行',zh+'models/gpt6-factuality#保持每份六条-能不能摆出那四个数')
+  expected.set('状态仍留在旧行',zh+'labs/hybrid-history#仅换请求顺序-为什么输出会变')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
