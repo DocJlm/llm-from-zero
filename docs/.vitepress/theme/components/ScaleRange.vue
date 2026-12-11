@@ -15,7 +15,9 @@ const overflow = computed(() => row.value.binary16.multiplier === 'inf')
       </select>
     </label>
     <div aria-live="polite" aria-atomic="true">
-      <div class="inputs">输入的三个数 <b>{{ row.values.join('，') }}</b></div>
+      <div class="inputs">输入的三个数
+        <b><span v-for="(value, i) in row.values" :key="i">{{ value }}{{ i + 1 < row.values.length ? '，' : '' }}</span></b>
+      </div>
       <div class="paths">
         <div class="path" v-for="(key,i) in ['binary16','binary32']" :key="key" :data-format="key">
           <strong>{{ i===0 ? '半精度乘数' : '单精度乘数' }}</strong>
@@ -47,7 +49,8 @@ select {
 }
 select:focus-visible {outline:2px solid var(--vp-c-brand-1);outline-offset:.16em;}
 .inputs {padding:.55em 0;}
-.inputs b {display:block;overflow-wrap:anywhere;font-weight:500;}
+.inputs b {display:block;font-weight:500;}
+.inputs b span {display:inline-block;max-width:100%;overflow-wrap:anywhere;}
 .paths {display:grid;grid-template-columns:1fr 1fr;gap:.65em;}
 .path {display:grid;gap:.28em;padding:.7em;border:1px solid var(--vp-c-divider);border-radius:.32em;}
 .path span {color:var(--vp-c-text-2);font-size:.93em;}

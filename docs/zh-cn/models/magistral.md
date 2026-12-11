@@ -85,7 +85,7 @@ Small 的权重卡标注 Apache 2.0，Medium 的托管详情标注 Premier，Med
 
 ## 自己核对
 
-<details class="check-question"><summary>拿到纯文本输出里的 `[THINK]`，怎样确认模型收到了专用开始标记？</summary>
+<details class="check-question"><summary>拿到纯文本输出里的 <code>[THINK]</code>，怎样确认模型收到了专用开始标记？</summary>
 
 查看发送前的消息块和编码后的 ID。v13 中结构化 thinking 块的开始是 34。普通文本编码后同样可以显示为这串字符，只凭解码后的屏幕文字无法还原消息类型。
 </details>
