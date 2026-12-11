@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const viewControls = outputStem === 'view-controls'
+const gradientSteps = outputStem === 'gradient-steps'
+const viewControls = outputStem === 'view-controls' || gradientSteps
 const answerUnits = outputStem === 'answer-units' || viewControls
 const studyControls = outputStem === 'study-controls' || answerUnits
 const tokenFields = outputStem === 'token-fields' || studyControls
@@ -427,6 +428,17 @@ if (viewControls) {
   expected.set('把切块开关打开',zh+'models/smolvlm#positions-per-view')
   expected.set('两个行列标记各从一项换成九项',zh+'papers/smolvlm#location-spellings')
   expected.set('把同一幅全景送进去三次',zh+'labs/smolvlm-views#same-panorama')
+}
+if (gradientSteps) {
+  const zh = '/llm-from-zero/zh-cn/'
+  expected.set('一边往上走',zh+'labs/microbatch-reduction#one-weight-two-ways')
+  expected.set('两把尺各量一次',zh+'labs/microbatch-reduction#two-losses')
+  expected.set('梯度乘四',zh+'papers/ultrascale-pipeline#two-adam-steps')
+  expected.set('下一步只有三个非空微批',zh+'papers/ultrascale-pipeline#change-the-scale')
+  expected.set('第一项梯度变为四倍',zh+'course/04-neural-networks/optimizers-and-learning-rate#first-adam-step')
+  expected.set('回答文字还在',zh+'course/10-finetuning/chat-templates-and-labels#cut-before-labels')
+  expected.set('日志相同，还能怎样核对',zh+'course/12-training-systems/pipeline-parallel-training#pipeline-direction')
+  expected.set('三个目标加一个目标',zh+'course/12-training-systems/data-parallel-training#three-plus-one')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

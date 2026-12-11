@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-11 换个平均方法，权重往哪边走
+
+[Lab193、训练手册和四节课](research/first-edition-review/gradient-steps.md)新增 13 道题、一项可切换八个目标位置的练习和一份补充包。两种损失的四个新读数都从更新后的参数重算。另做[两进程流水线与 24 条优化轨迹](research/reading/microbatch-steps-20261211.md)，原例和例甲可直接按分量核对。[Happy-LLM 的掩码、截断与分母](research/reading/happy-window-20261211.md)接回第十、十二编。普通站与本地分包已核 619 项查询、174 份下载和 180 节课的翻页。预演未上传。
+
+[Picotron 的两进程梯度桶](research/reading/picotron-buckets-20261211.md)另有 60 组真实 Gloo 检查，未接入正文。下批可用一端四个有效目标、另一端没有有效目标的例子解释按位置、按微批和按进程的三种平均，并对照 Lab72 及主课的通信约定。另按[入口清单](research/first-edition-review/gradient-steps-entries.json)继续核研究作业、探针带读和模型例题的实际解法，按[首版清单](research/first-edition-remaining-20261021.md)推进外部作业、时效及技术审校、分发许可和发布验收。
+
 ## 2026-12-11 同一张全景重复三次，空桌面从答 1 变成答 0
 
 [Lab194、195 及四个关联入口](research/first-edition-review/view-controls.md)新增 12 道带解答的题和一份补充包。SmolVLM 的四张原图做了五组对照，[20 次本地生成与 608 次指点评分](research/reading/smolvlm-cross-20261211.md)分开登记。20 次中有八次重跑原条件。从压缩包另行重跑，结果逐字节相同。普通版和本地分包已核 611 项检索、173 个 ZIP 及两张表的窄屏阅读，图表选择器也在两版各核 3,072 次连续切换。没有上传预演件。
