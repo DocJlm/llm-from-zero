@@ -51,7 +51,8 @@ const supplemental = {
   'glm-outputs': ['glm-outputs',212],
   'room-study': ['room-study',215],
   'project-walk': ['project-walk',219],
-  'adapter-reload': ['adapter-reload',222]
+  'adapter-reload': ['adapter-reload',222],
+  'factuality-units': ['factuality-units',228]
 }
 assert.ok(review === 'search-parts' || Object.hasOwn(supplemental,review))
 const receipt = read('./'+review+'-stage.json')

@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+## 2026-12-11 两种计数与三个多模态练习
+
+[GPT-6 家族专题](../docs/zh-cn/models/gpt6-factuality.md)、[两份系统卡带读](../docs/zh-cn/papers/gpt62-system-cards.md)和 [Lab197](../docs/zh-cn/labs/factuality-units.md)已接入第十四编，保留 GPT-5 首发专题。四份系统卡仅作[指定图页对读](reading/gpt6-comparison-20261211.md)。从 ZIP 解压后，已在两种解释器上核对 6561 种四份回答组合和 270 对可行长度。另从[第十六编的三个读者包](reading/multimodal-units-20261211.md)逐帧、逐题、逐字复核，并将三个练习接入 Lab112 至 114。读者页新增共十八道自检题。
+
+[本地验收](first-edition-review/factuality-units.md)包括 618 项测试、546 个目录页、300 个源码入口、650 条查询和 184 个 ZIP。小屏滑块的默认边距已修复。两种构建都有超过 500 kB 的压缩文件提示，分包没有上传，仓库保持私有。已核[Lab04 的拆分与 Lab125 的缺分](reading/record-units-20261211.md)，下一轮可对照[首版清单](first-edition-remaining-20261021.md)，核尚无手写折叠题的两份实验和第十六编末课。另核 [Datawhale 第八章标注重叠及两份解码函数](reading/bmes-order-20261211.md)。各编技术审校、图像及外链作业仍待推进。六组 Hydro 题和调试课件原文仍未取得。Lab114 的两段合成语音已有用户听核，公开分发依据未决。D 盘约余 2.8 GB，下一轮普通加分包构建前先核余量，保留原件与运行证据。修订版分包在 `tmp/pages-XFqlmA`，先前一轮的临时副本 `tmp/pages-1pdm9j` 因自动审批阻止清理仍在，不能混作新版。
+
 ## 2026-12-11 从选择输入到读回权重
 
 [Lab115 至 117 的连续练习](first-edition-review/adapter-reload.md)已接入主课，含三个交互、九道自检题和新读者包。[固定 LoRA 代码的保存与读回](reading/adapter-reload-20261211.md)实际创建 192 份文件，检查 960 次前向。整层加载有八组字段严格匹配、却多算一份增量，从下载包重做得到同一份 JSON 报告。普通版与分包核 618 项测试、644 条搜索查询及 183 个 ZIP。两个构建仍有压缩后超过 500 kB 的文件提示，预演没有上传。

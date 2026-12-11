@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const adapterReload = outputStem === 'adapter-reload'
+const factualityUnits = outputStem === 'factuality-units'
+const adapterReload = outputStem === 'adapter-reload' || factualityUnits
 const projectWalk = outputStem === 'project-walk' || adapterReload
 const roomStudy = outputStem === 'room-study' || projectWalk
 const glmOutputs = outputStem === 'glm-outputs' || roomStudy
@@ -488,6 +489,15 @@ if (adapterReload) {
   expected.set('哪一个输入能揭开重复相加',zh+'labs/research-question#find-repeat')
   expected.set('提前取出的字典为什么跟着变了',zh+'labs/evidence-reading#early-dictionary')
   expected.set('输出怎么多了五',zh+'labs/replication-target#extra-five')
+}
+if (factualityUnits) {
+  const zh = '/llm-from-zero/zh-cn/'
+  expected.set('同名旧模型在哪一批题上重考',zh+'models/gpt6-factuality#which-retest')
+  expected.set('紫色柱子换了位置怎么办',zh+'papers/gpt62-system-cards#read-the-legend')
+  expected.set('把四条错消息挪到四张卡上',zh+'labs/factuality-units#move-the-errors')
+  expected.set('画出了外接框就算定位成功吗',zh+'labs/video-generation#frame-counts')
+  expected.set('同答对一百五十二题的是同一批图吗',zh+'labs/unified-multimodal#same-tally')
+  expected.set('少引两个字符就能把分母改对吗',zh+'labs/multimodal-evidence-assistant#quote-boundary')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')
