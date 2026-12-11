@@ -1,4 +1,5 @@
 """Locate tracked Python files named in lab pages in the ZIPs linked by those pages."""
+import argparse
 from collections import defaultdict
 from pathlib import Path
 import re
@@ -63,6 +64,10 @@ def inspect(inventory):
 
 
 if __name__ == "__main__":
-    result = inspect(read(HERE / "family-downloads-downloads.json"))
-    write(HERE / "family-downloads-programs.json", result)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inventory", type=Path, default=HERE / "family-downloads-downloads.json")
+    parser.add_argument("--output", type=Path, default=HERE / "family-downloads-programs.json")
+    args = parser.parse_args()
+    result = inspect(read(args.inventory))
+    write(args.output, result)
     print(result["pages"], result["tracked_programs"], result["pages_without_matched_path"], result["missing"])

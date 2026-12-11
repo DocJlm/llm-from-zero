@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+## 2026-12-12 补齐三个多模态实验页的扩展程序
+
+Lab112、113、114 已补齐此前逐页比对发现的七个扩展程序，另给出生成定位材料的命令。两个构建的下载包均从新目录运行。Lab112 生成 96 个视频计划项，Lab113 生成 12 个训练计划项和 1,446 个模型评测计划项；这些均没有启动模型作业。Lab114 从两张图与两段纯音构建十个视图，49 项定位检查通过。[实验结果与范围](first-edition-review/multimodal-plans.md)
+
+110 个实验页列出的 358 个匹配到的 Python 文件共出现 365 组页面与程序关系，对应页面的 ZIP 内均找到相同字节。普通预览实际取得 187 个 ZIP，两版各核 546 个目录页与 12,949 处本地正文链接。当前构建绑定 `7717d75d6`，临时根 `C:/Users/___/AppData/Local/Temp/llm-zero-multimodal-plans-mqdwt5gr`，分包目录 `pages-81ylvQ`。618 项项目测试通过，671 个查询的前 16 名一致。[打开定位练习](http://127.0.0.1:4284/llm-from-zero/zh-cn/labs/multimodal-evidence-assistant) · [程序与归档位置](first-edition-review/multimodal-plans-programs.json)
+
 ## 2026-12-12 模型家族实验包
 
 16 个原先只能从源码入口取得程序的页面已经提供 ZIP。普通站和本地分包各解压实跑 16 个例子、326 项单元测试及 Lab47 的 18 项检查；每轮生成的 18 份文件均与此前源码复跑结果相同。Qwen3 四种可选模板另从包中运行，八份配置、八份上游许可及网页 Triton 许可逐件对过固定来源。[运行与范围](first-edition-review/family-downloads.md)
