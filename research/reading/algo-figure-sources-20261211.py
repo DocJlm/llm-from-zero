@@ -35,6 +35,10 @@ INDEX_FIGURES={
     "docs/public/02_PyTorch_Algorithms/03_rope_rotation.svg",
     "docs/public/03_rope_overview_cn.svg",
 }
+SFT_FIGURES={
+    "docs/public/topic_discussion/fine_tuning_training/"+name+".svg"
+    for name in ("sft_flow_overview","data_alignment","lora_training_control","project_decision")
+}
 ALIGNMENT_FIGURES={
     "docs/public/02_PyTorch_Algorithms/14_ppo_memory_ledger_cn.svg",
     "docs/public/02_PyTorch_Algorithms/14_rlhf_memory_flow.svg",
@@ -61,7 +65,13 @@ def source(row,cache,manifest):
     else:
         raw=file.read_bytes()
     assert sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==row["blob_sha"]
-    svg=ElementTree.fromstring(raw)
+    checked=raw
+    if row["path"]=="docs/public/topic_discussion/fine_tuning_training/project_decision.svg":
+        # Inline HTML keeps the first occurrence. Only the XML validation copy is normalized.
+        duplicate=b'y1="0" y1="1"'
+        assert raw.count(duplicate)==1
+        checked=raw.replace(duplicate,b'y1="0"')
+    svg=ElementTree.fromstring(checked)
     for e in svg.iter():
         assert e.tag.split("}")[-1] not in ("script","foreignObject","image","use","iframe","a")
         assert not any(k.lower().startswith("on") or (k.endswith("href") and not v.startswith("#")) for k,v in e.attrib.items())
@@ -75,7 +85,7 @@ def render(cache, cli, reading):
     cache.mkdir(exist_ok=True,parents=True)
     manifest=json.loads(MANIFEST.read_bytes())
     sets={"tensor":TENSOR_FIGURES,"profile":PROFILE_FIGURES,"cache":CACHE_FIGURES,
-          "index":INDEX_FIGURES,"alignment":ALIGNMENT_FIGURES}
+          "index":INDEX_FIGURES,"alignment":ALIGNMENT_FIGURES,"sft":SFT_FIGURES}
     if reading in sets:
         paths=sets[reading]
         selected=[p for p in manifest["files"] if p["path"] in paths]
@@ -95,6 +105,10 @@ def render(cache, cli, reading):
       for(const {name,svg,size} of samples){
         await page.setViewportSize({width:size[0],height:size[1]})
         await page.setContent('<meta charset="utf-8"><body style="margin:0;background:white">'+svg+'</body>')
+        if(name==='project_decision'){
+          const bg=page.locator('linearGradient#bg')
+          if(await bg.getAttribute('y1')!=='0'||await bg.getAttribute('y2')!==null)throw Error('gradient attributes')
+        }
         await page.locator('svg').screenshot({path:dest+'/'+name+'.png'})
         result.push(name)
       }
@@ -120,6 +134,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("cache",type=Path)
     p.add_argument("playwright_cli")
-    p.add_argument("--reading",choices=("systems","tensor","profile","cache","index","alignment"),default="systems")
+    p.add_argument("--reading",choices=("systems","tensor","profile","cache","index","alignment","sft"),default="systems")
     args=p.parse_args()
     render(args.cache.resolve(),args.playwright_cli,args.reading)
