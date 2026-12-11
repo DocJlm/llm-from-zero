@@ -4,6 +4,10 @@ No model, tokenizer, sampler, upstream framework, or network is used.
 All objectives below are MAXIMIZED. A training loss would negate them.
 """
 from __future__ import annotations
+
+if not __debug__:
+    raise SystemExit("Checks require assertions. Run without -O, -OO or PYTHONOPTIMIZE.")
+
 import argparse, hashlib, json, math, platform
 from pathlib import Path
 import torch

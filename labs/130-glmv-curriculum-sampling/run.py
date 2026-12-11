@@ -1,6 +1,10 @@
 """Original CPU arithmetic for GLM-V curriculum reading; no model or upstream code."""
 from __future__ import annotations
 
+if not __debug__:
+    raise SystemExit("Checks require assertions. Run without -O, -OO or PYTHONOPTIMIZE.")
+
+
 import argparse
 from fractions import Fraction as F
 from itertools import product
@@ -14,7 +18,7 @@ def fraction(value):
 
 
 def useful_probability(p, k):
-    if not 0 <= p <= 1 or not isinstance(k, int) or k < 1:
+    if not 0 <= p <= 1 or type(k) is not int or k < 1:
         raise ValueError("p must be in [0,1]; k must be a positive integer")
     return 1 - p**k - (1-p)**k
 
@@ -60,6 +64,8 @@ def run(case):
                          "expected_answers_per_useful_group": fraction(F(k)/q) if q else None})
     target = case["target_valid_groups"]
     q = F(case["example_valid_probability"])
+    if type(target) is not int or target < 1 or not 0 < q < 1:
+        raise ValueError("expected positive target and 0 < example_valid_probability < 1")
     m = ceil(F(target)/q)
     chance = binomial_tail(m, target, q)
     distribution = [F(comb(m, n))*q**n*(1-q)**(m-n) for n in range(m+1)]
@@ -75,12 +81,14 @@ def run(case):
     alpha = F(case["ema_alpha"])
     cap = F(case["expansion_cap"])
     ratio = F(case["initial_expansion"])
+    if not (0 < alpha <= 1 and 1 <= ratio <= cap):
+        raise ValueError("check ema_alpha, initial_expansion and expansion_cap")
     q_ema = 1/ratio
-    assert 0 < alpha <= 1 and 1 <= ratio <= cap
     trace = []
     for step, q_text in enumerate(case["observed_valid_fractions"], 1):
         observed = F(q_text)
-        assert 0 <= observed <= 1
+        if not 0 <= observed <= 1:
+            raise ValueError(f"observed_valid_fractions[{step-1}] must be in [0,1]")
         before = ratio
         # Explicit teaching fallback: cap the raw expansion BEFORE smoothing.
         raw = 1/observed if observed else None
@@ -136,10 +144,17 @@ def main():
     parser.add_argument("--case", type=Path, default=Path(__file__).with_name("case-v1.json"))
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    case = json.loads(args.case.read_bytes())
-    result = run(case)
+    if args.out.exists():
+        parser.error("Output already exists. Choose a new file.")
+    try:
+        case = json.loads(args.case.read_bytes())
+        result = run(case)
+    except (ValueError, KeyError, TypeError, ZeroDivisionError) as exc:
+        parser.error(str(exc))
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    text = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)+"\n"
+    with args.out.open("x", encoding="utf-8") as stream:
+        stream.write(text)
     print(json.dumps({"out": str(args.out), "checks": result["checks"],
                       "oversampling": result["oversampling"]}, ensure_ascii=False))
 

@@ -1,6 +1,10 @@
 """Original, offline finite-distribution experiments; not a language-model benchmark."""
 from __future__ import annotations
 
+if not __debug__:
+    raise SystemExit("Checks require assertions. Run without -O, -OO or PYTHONOPTIMIZE.")
+
+
 import argparse
 from collections import defaultdict
 from fractions import Fraction as F
