@@ -151,6 +151,8 @@ np.testing.assert_allclose(p[1, 0], [.20, .20, .20, .20, .20])
 
 本实现的缓存用数组拼接，清楚但不高效；也省略了 query 低秩压缩、可学习的 norm gain、YaRN、FP8、残差和完整 Transformer。它保留普通 RoPE 与 KV 的 RMSNorm，是为了检查关键代数关系，而不是比较服务吞吐。
 
+想再加一步位置筛选，可以运行 [V3.2 的预填和解码对照](../papers/deepseek-v32#reader-run)。让第一行返回两个候选槽，再检查它究竟给未来位置分了多少权重。
+
 ## 第三件事：把专家名单与输出系数分开打印
 
 下面的输入已经是 sigmoid 后的亲和分数。不要再对整行做 softmax：那样改变了路由方法。

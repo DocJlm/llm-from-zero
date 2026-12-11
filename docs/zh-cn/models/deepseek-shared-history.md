@@ -36,6 +36,8 @@ import CandidateBlockTrace from '../../.vitepress/theme/components/CandidateBloc
 
 ## 一个块入选，里面哪几个位置能读？ {#which-positions}
 
+想先试试逐个位置选择，可以回到 [V3.2 的四字实验](../papers/deepseek-v32#first-slot)。那里索引器直接选词元。下面把选择单位换成块，块内的词元还得逐个核对时间边界。
+
 位置从 0 编号，每两个位置组成一块。第一层按块内已出现位置的最高分挑块，并给最新可见位置所在的块留一个名额。下一层在候选池内重新打分，按分数从高到低取前两项。它给位置 0 到 6 的分数依次是 **2、6、12、11、9、4、5**。试着先只看到位置 4，再把“保留最新位置所在块”取消，观察结果。
 
 <CandidateBlockTrace />
