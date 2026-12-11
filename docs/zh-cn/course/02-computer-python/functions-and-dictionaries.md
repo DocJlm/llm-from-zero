@@ -19,6 +19,9 @@ goals:
   - 说明局部变量与修改传入对象的区别
   - 将校验、统计和显示分开，并检查空记录与无效字段
 sources:
+  - title: Python 分数运算
+    url: https://docs.python.org/3.13/library/fractions.html
+    version: Python 3.13，整数对、十进制字符串和浮点数三种构造方式
   - title: Python 教程与文档字符串
     url: https://docs.python.org/3.13/tutorial/controlflow.html#documentation-strings
     version: Python 3.13，定义函数与文档字符串两节
@@ -373,6 +376,10 @@ print(collect(10))
 
 在 `llm-study` 中新建 `practice_tools.py`，把下面的完整代码放进去。它只定义功能，直接运行时没有报告输出，这是正常的。
 
+先手算一次达标线。假如要答对八成，做 10 题至少答对 8 题，做 11 题至少答对几题？八成就是五分之四。用 8 乘 5 得到 40，比 11 乘 4 得到的 44 小。答对 9 题才够。
+
+代码里用 Python 自带的 `Fraction` 做这件事。`Fraction(8, 11)` 表示十一分之八，`Fraction("0.8")` 表示五分之四。比较两个分数就能判断这次是否达标。最后给人看的总体比例仍然用除法算。
+
 ```python
 def validate_record(record):
     if type(record) != dict:
@@ -418,12 +425,15 @@ def validate_records(records):
 
 
 def summarize(records, target_rate=0.8):
+    from fractions import Fraction
+
     if type(target_rate) not in [int, float]:
         raise TypeError("target_rate 必须是数字，不能是布尔值")
     if not (target_rate >= 0 and target_rate <= 1):
         raise ValueError("target_rate 必须在 0 到 1 之间")
     validate_records(records)
 
+    threshold = Fraction(str(target_rate))
     total_correct = 0
     total_questions = 0
     met_count = 0
@@ -431,7 +441,8 @@ def summarize(records, target_rate=0.8):
     for record in records:
         total_correct = total_correct + record["correct"]
         total_questions = total_questions + record["question_count"]
-        if record["correct"] / record["question_count"] >= target_rate:
+        score = Fraction(record["correct"], record["question_count"])
+        if score >= threshold:
             met_count = met_count + 1
 
     accuracy = None
@@ -448,6 +459,15 @@ def summarize(records, target_rate=0.8):
 ```
 
 三个函数各做一件事：`validate_record` 检查单条字段，`validate_records` 检查列表和重复编号，`summarize` 在校验通过后计算结果。前两个成功时没有显式 `return`，会正常返回 `None`；失败时则抛出异常。**“没有返回具体值”和“失败”不能画等号。**
+
+<details>
+<summary>已经有数字 0.8，为什么还要用 str？</summary>
+
+我们约定用 `str(target_rate)` 显示的十进制数当门槛。`str(0.8)` 得到 `"0.8"`，把这段文字交给 `Fraction` 就得到 `4/5`。如果直接把浮点数 `0.8` 交给它，得到的分数会比五分之四大一点。这样，正好答对 8 道的十题练习反而会被判成未达标。
+
+这个约定有个边界。传进函数的小数如果已经丢了末尾几位，`str` 无法把它们找回来。想看看另一个方向的舍入会怎样影响判断，可以试试[差一道题的实验](/zh-cn/labs/practice-audit#one-short)。
+
+</details>
 
 集合校验里，`except (TypeError, ValueError) as error` 表示捕获这两种预期的数据错误，并把错误对象命名为 `error`。`str(error)` 取得可读文字，`str(index + 1)` 把记录序号转成文字，组成更容易定位的消息。它不是忽略错误，下一行会带着记录位置重新报告。
 

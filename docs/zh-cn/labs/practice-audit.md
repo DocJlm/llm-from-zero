@@ -17,6 +17,9 @@ related:
 hardware: Python 3.10+ 标准库；CPU，无外部依赖、网络或模型下载
 code: labs/04-practice-audit/audit.py
 sources:
+  - title: Python 浮点数运算的误差和表示
+    url: https://docs.python.org/3.13/tutorial/floatingpoint.html
+    version: Python 3.13，二进制近似和显示精度
   - title: Python json — 数字与重复字段的解析行为
     url: https://docs.python.org/3/library/json.html#standard-compliance-and-interoperability
     version: 2026-09-19 核查 parse_constant、object_pairs_hook 与默认行为
@@ -129,6 +132,38 @@ summary = summarize(selected, settings["target_rate"])
 先读取并校验全部记录，再筛选、统计。这个顺序很重要：如果先跳过不属于小林的行，小周那一行的坏数据可能永远被藏起来，报告却看起来像整份文件都没有问题。
 
 这里匹配姓名使用精确字符串比较。`小林` 与 ` 小林 ` 并不相同；程序不会擅自去掉记录里的空格或改变编号大小写。字段是否非空与是否需要进一步规范化，是不同的检查。
+
+## 差一道题，为什么报告仍显示 0.8？ {#one-short}
+
+小林答对 8 道，总共 10 道，刚好达标。少答对一道会怎样？这次把题数故意放得很大，让你看清计算机在哪一步抹去了差别。只需一行记录，程序不会真的生成这么多道题。
+
+在解压后能看到 `labs` 的目录新建 `edge.jsonl`，按 UTF-8 保存下面一行。总题数是 1 后面跟 17 个零。要答对八成，需要 8 后面跟 16 个零。这条记录恰好少答对一道。
+
+```jsonl
+{"id":"edge","learner":"小林","question_count":100000000000000000,"correct":79999999999999999}
+```
+
+```shell
+python -X utf8 labs/04-practice-audit/audit.py --input edge.jsonl --target-rate 0.8
+```
+
+先记下 `accuracy` 和 `met_count`。把 `correct` 改成 `80000000000000000`，保存后再运行同一条命令。猜猜哪个数会变。
+
+<details>
+<summary>核对两次报告</summary>
+
+| 答对题数 | 总体比例 accuracy | 达标次数 met_count |
+| ---: | ---: | ---: |
+| 79999999999999999 | 0.8 | 0 |
+| 80000000000000000 | 0.8 | 1 |
+
+这里只统计了一次练习。两次除法的精确结果相差 $1/10^{17}$，转成浮点数时都落到同一个值。只看 `accuracy` 就分不出来了。
+
+跟着[统计函数](/zh-cn/course/02-computer-python/functions-and-dictionaries#把功能保存为-practice-tools-py)的分数比较手算一遍。把答对题数乘 5，总题数乘 4。第一行左边比右边小 5，第二行刚好相等。判断时直接用整数构成的分数，就能保住这一题的差别。
+
+这里按报告的 `target_rate` 所显示的十进制数设门槛。若命令行或配置中的小数在读入时已经发生舍入，这一步也无法恢复原来多写的几位。
+
+</details>
 
 ## 故意给它两份坏数据
 

@@ -52,6 +52,30 @@ class AuditTests(unittest.TestCase):
         self.assertAlmostEqual(report["accuracy"], 9 / 15)
         self.assertNotEqual(report["accuracy"], (0.8 + 0.2) / 2)
 
+    def test_one_short_is_not_a_pass_even_if_accuracy_rounds_up(self):
+        total = 10**17
+        for target, needed in [(0.8, 8 * 10**16), (1, total), (0.5, total // 2)]:
+            for delta, passed in [(-1, 0), (0, 1)]:
+                with self.subTest(target=target, delta=delta):
+                    row = dict(id="r", learner="甲", question_count=total, correct=needed + delta)
+                    report = summarize([row], target)
+                    self.assertEqual(report["accuracy"], target)
+                    self.assertEqual(report["met_count"], passed)
+
+    def test_decimal_target_as_shown_in_the_report(self):
+        data = self.write_data(json.dumps(dict(
+            id="r", learner="甲", question_count=10**17, correct=8 * 10**16 - 1
+        )) + "\n")
+        for text, passed in [("0.8", 0), ("8e-1", 0), ("0.7999999999999999", 1)]:
+            with self.subTest(text=text):
+                result = self.run_cli("--input", data, "--target-rate", text)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                report = json.loads(result.stdout)
+                self.assertEqual(report["target_rate"], float(text))
+                self.assertEqual(report["summary"]["met_count"], passed)
+        equality = summarize([dict(id="r", learner="甲", question_count=10, correct=8)])
+        self.assertEqual(equality["met_count"], 1)
+
     def test_filter_empty_and_zero_target_override(self):
         selected = self.run_cli("--learner", "小林")
         self.assertEqual(selected.returncode, 0, selected.stderr)

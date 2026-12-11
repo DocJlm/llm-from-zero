@@ -1,5 +1,7 @@
 """与函数章节相同的练习记录约定；只处理普通 Python 数据。"""
 
+from fractions import Fraction
+
 
 def validate_record(record):
     if type(record) != dict:
@@ -43,13 +45,16 @@ def validate_target_rate(target_rate):
 def summarize(records, target_rate=0.8):
     validate_target_rate(target_rate)
     validate_records(records)
+    # 按报告中显示的十进制门槛判定，避免把差一道的记录舍入到达标线上。
+    threshold = Fraction(str(target_rate))
     total_correct = 0
     total_questions = 0
     met_count = 0
     for record in records:
         total_correct += record["correct"]
         total_questions += record["question_count"]
-        if record["correct"] / record["question_count"] >= target_rate:
+        score = Fraction(record["correct"], record["question_count"])
+        if score >= threshold:
             met_count += 1
     accuracy = None
     if total_questions > 0:
