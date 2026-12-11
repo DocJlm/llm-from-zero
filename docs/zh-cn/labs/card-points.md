@@ -42,6 +42,46 @@ import CardPoints from '../../.vitepress/theme/components/CardPoints.vue'
 
 选择“空桌面，回答没有”。这时没有参考对象，也没有预测点，平常的除法会出现零分母。固定的 Molmo 指点评分器为此单独约定，两边都空时三项都记 1；若还报出一个点，三项都记 0。有三张卡时只提交数字“三”，则没有可核的位置，三项都为 0。这些是逐图指点规则。若任务只问“有几张”，就应另记数量得分。[论文中两种任务的区别](../papers/molmo-pixmo#match-before-mask)
 
+## 多报一个点，为什么连原来的命中也丢了？ {#one-more-point}
+
+保留左下卡 C 的中心 (40, 76)。把 A 上的点移到 (62, 24)，它仍在青色范围里。两点分别配 A、C，命中两个。现在不挪动原来的点，只在左侧空白处加一个 (14, 24)。你预计还能命中几个？
+
+<details class="check-question"><summary>原来的点还在青色区域里，怎么只剩一个命中？</summary>
+
+先用手指盖住 C，它就在中心，下面两种分配中这段距离都是零。上排的 A、B 中心横坐标分别是 40、132。两个预测点与中心的纵坐标都是 24，减横坐标就能算距离。
+
+| 上排怎么配 | 两段距离 | 加起来 |
+| --- | --- | ---: |
+| 62 配 A，14 配 B | 22 和 118 | 140 |
+| 14 配 A，62 配 B | 26 和 70 | 96 |
+
+计分程序把三点的六种分配都试了一遍。第二行总距离最短。14 在 A 的左边界 16 之外，62 又没到 B 的左边界 108，两对都没命中。最后只剩 C，召回率从 2/3 降为 1/3。增加一个预测点时，原有的点也会重新配对。[从作者的两步规则读起](../papers/molmo-pixmo#match-before-mask)
+
+</details>
+
+<details class="check-question"><summary>把新增点从横向 7% 移到 8%，哪一张卡会重新命中？</summary>
+
+原图宽 200，横向 7% 是第 14 列，8% 是第 16 列。第 16 列正好属于 A。最短分配仍将新点配给 A，旧点配给 B。A 与 C 各命中一次，B 仍漏掉。三点配三张卡时，精确率、召回率和 F1 这次都是 2/3。
+
+</details>
+
+下载[移动一个点与重复全景的补充包](/labs/view-controls/view-controls.zip)。解压后，在能看见 `labs` 和 `research` 的目录里运行下面两行。第一行安装读图工具，第二行依次试过从 0% 到 100% 的 101 个整数位置。
+
+~~~bash
+python -m pip install Pillow
+python -B labs/194-card-points/move_point.py
+~~~
+
+输出最后的 `by_hit_count` 按命中数分组。1、2、3 张分别出现 8、69、24 次。试着从 B 占的第 108 到 155 列，解释为什么只有 24 个位置能全对。
+
+<details class="check-question"><summary>B 占 48 列，为什么只试中了 24 个位置？</summary>
+
+每加一个百分点，横坐标就加两个像素。实际试到 B 的是 108、110，依次到 154，共 `(154 − 108) ÷ 2 + 1 = 24` 个。对应 54% 到 77%。到 78% 已是第 156 列。这个比例来自指定的整数步长，不能用来估计真实模型的指点准确率。
+
+</details>
+
+同一个包还可以检查[把同一幅全景送进去三次](./smolvlm-views#same-panorama)。这一次换的是模型实际看见的输入。
+
 ## 从 PNG 重新算一次 {#read-the-card-pixels}
 
 下载[两张原图与计分程序](/labs/card-points/card-points.zip)。进入 `card-points/labs/194-card-points`，在装有 Pillow 的 Python 环境运行：

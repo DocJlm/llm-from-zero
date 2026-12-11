@@ -57,6 +57,14 @@ SmolLM2 是文字模型。SmolVLM 给它配上 SigLIP 视觉编码器，把每�
 
 最后一行取能放下的完整小块，$27\times14=378$，不能把 384/14 向上取成 28。全景加两个局部视图时，256M 会收到 $3\times64=192$ 个视觉位置；图像边界、行列标记以及题目本身还要另计。[初代 2.2B 配置](https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct/blob/bb436dc36521da6d8cf80a8fdeb12e6b2e323f81/config.json) · [初代 500M 配置](https://huggingface.co/HuggingFaceTB/SmolVLM-500M-Instruct/blob/753c1752602b5e739af7a7fa6947a635051897a3/config.json)
 
+<details class="check-question"><summary>把切块开关打开，视觉位置就会从 64 增到 192 吗？</summary>
+
+拿宽 200、高 100 的桌面图试。先缩放到长边 512，图为 512×256。这里的处理器会把两边调整到 512 的整数倍，得到 512×512。两边都没超过一个视图的边长，所以只有全景，仍占 64 个位置。
+
+若长边设为 1,024，同一张图先到 1,024×512，开切块后得到两张局部图和一张全景，才有 `3 × 64 = 192`。可以对回[四种组合的生成记录](../labs/smolvlm-views#same-panorama)和[固定版本的切块条件](https://github.com/huggingface/transformers/blob/v4.57.3/src/transformers/models/idefics3/image_processing_idefics3.py#L411-L459)。
+
+</details>
+
 ## 六秒钟里，哪几帧真的进了模型？ {#frames-or-seconds}
 
 假设视频按每秒 12 帧拍摄，共 6 秒、72 帧，编号从 0 到 71。二代 256M 的处理配置写着目标每秒 1 帧，最多 64 帧。在所核的 Transformers 4.57.3 采样函数中，给定这段等帧率视频的元数据，它先算出要六帧，再在首末帧之间均匀取整数位置。实得 **0、14、28、42、56、71**。若一张卡只在第 12 帧闪现，这组输入便没有那张画面。

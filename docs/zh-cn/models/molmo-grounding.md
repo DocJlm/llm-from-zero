@@ -51,6 +51,20 @@ Molmo-7B-D 用 Qwen2-7B 作为语言基座，用 OpenAI CLIP 编码图像。初�
 
 用模型卡的轨迹解析函数读一段人为填写的答卷。在第一个时刻，编号 1、2 的两张卡位于 (40, 24)、(132, 24)；半秒后分别移到 (50, 26)、(122, 25)。这次模型卡示例的坐标按千分数换算，开启 `extract_ids` 可以保留对象编号。若只数每帧有几个点，两帧的答案都是二；就算把第二帧的两个编号写反，这个数量也不变。要检查跟踪，就得逐个编号比较前后位置。[二代模型卡的视频示例](https://huggingface.co/allenai/Molmo2-8B/blob/e28fa28597e5ec5e0cca2201dd8ab33d48bc4a1b/README.md#pointing-video-qa)
 
+<details class="check-question"><summary>第二帧的两个编号互换，哪项检查还能通过？</summary>
+
+先把编号遮住。两张答卷在半秒时都有 (50, 26) 和 (122, 25)，逐帧数点和不看身份的位置核对都能通过。
+
+把编号露出来。编号 1 起点是 (40, 24)，原答卷里向右 10、向下 2。互换后就成了向右 82、向下 1。按编号逐条与原轨迹比，两个终点都错。只凭移动距离大不能断言跟踪错误，这里能判定是因为题目给了带编号的参考轨迹。
+
+</details>
+
+<details class="check-question"><summary>把二代示例里的横坐标 200 填进初代的百分数栏，会得到原图第 40 列吗？</summary>
+
+二代示例按千分数读，宽 200 的图上应算 `200 × 200 ÷ 1000 = 40`。换到初代百分数栏，应该填写 20。在这个版本的[坐标提取函数](https://github.com/allenai/molmo/blob/793fa387edfd6fd0f5b21eb8e0a7620a1f3799e1/olmo/util.py#L858-L873)中，超过 100 的数会使这一对坐标被跳过。恰好填 100 又怎样？到[实验的右边界](../labs/card-points#inspect-three-points)看看最右一列的下标。
+
+</details>
+
 ## 从一个点走到物体的边界 {#point-to-mask}
 
 2026 年 12 月发布的 Molmo 3 延续了视频理解，又加入几何定位与分割。以 8B 卡为例，语言侧沿用 Qwen3-8B。指点头先在图像中选一块，再选子块，最后在更细的四行四列网格中定位置。要描出整张卡片时，系统从物体内部的锚点开始，借助图像特征预测掩码，再细化边界。一个点落在卡片里，只能核实一次定位；想知道掩码有没有漏掉四角，就要逐像素比参考区域。三代还可以回答深度等几何问题，这又需要带相应真值的题目。[三代发布说明](https://allenai.org/blog/molmo3) · [模型卡的结构与训练说明](https://huggingface.co/allenai/Molmo3-8B/blob/b00d957bc9516a4483c7ee83d63718c25a53c108/README.md#technical-specifications)
