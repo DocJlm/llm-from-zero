@@ -66,11 +66,12 @@ python -m venv .venv-evidence
 
 ## 3 用定位反例检查“引用看起来正确”
 
-A层采用两张原创表格和两段合成纯音。它们用于核机制，不用于给模型排名。声音没有人声，不能拿作者备注当转写。代码与固定原件保存在仓库的`labs/114-multimodal-evidence`。
+A层采用两张原创表格和两段合成纯音。它们用于核机制，不用于给模型排名。声音没有人声，不能拿作者备注当转写。下载[多模态实验的计划与定位包](/labs/multimodal-plan-inputs/multimodal-plan-inputs.zip)可取得两张图、两段纯音及定位程序。
 
-在仓库根目录，用Python和Pillow运行一个新目录中的定位检查：
+解压后，在能看到 `START.txt` 和 `labs` 的目录打开终端。用装有 Pillow 12.0.0 的 Python 先构建材料，再检查图像坐标和音频区间。如果已经构建过同一份 bundle-v1，直接运行第二行，并给检查结果选一个新目录。
 
 ~~~powershell
+python -X utf8 labs/114-multimodal-evidence/build_bundle_v1.py --output labs/114-multimodal-evidence/results/bundle-v1
 python -X utf8 labs/114-multimodal-evidence/probe_locators_v1.py --bundle labs/114-multimodal-evidence/results/bundle-v1 --output labs/114-multimodal-evidence/results/my-locator-check
 ~~~
 

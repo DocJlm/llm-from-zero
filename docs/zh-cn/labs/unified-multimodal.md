@@ -82,6 +82,8 @@ python -B -X utf8 labs/113-unified-multimodal/replay_pair.py
 
 ## 1 先建立一份能重新生成的数据
 
+下载[多模态实验的计划与定位包](/labs/multimodal-plan-inputs/multimodal-plan-inputs.zip)并解压，在能看到 `START.txt` 和 `labs` 的目录运行本节命令。包内有固定场景、数据检查、训练与评测计划，以及检查点选择程序。选择检查点还需生成十份验证结果；C 的模型运行还需按固定版本准备外部源码和权重。
+
 这一条只使用Python标准库，不安装模型库、不下载权重：
 
 ~~~powershell

@@ -151,7 +151,7 @@ B的每段数据有9张64×64的RGB图：给定首帧、方向和速度，预测
 
 C设计采用SVD图生视频、CogVideoX原5B文生视频和原5B图生视频，各32条请求。原5B路线固定官方SAT `v1.0`提交`4aebdb4`，不能把后期1.5主分支的构造器与旧配置混搭。版本、预处理、潜变量缩放、CFG与采样状态在`C_RELEASE_CONTRACT_V2.md`及`C_EXPERIMENT_DESIGN_V1.md`中逐项约定。
 
-下面的计划器只绘制首图、预处理图像并生成请求清单：
+下载[多模态实验的计划与定位包](/labs/multimodal-plan-inputs/multimodal-plan-inputs.zip)并解压，在能看到 `START.txt` 和 `labs` 的目录打开终端。本步只需 Pillow 12.0.0。使用前面准备的环境时，请将命令开头换成该环境解释器的实际路径。运行后可检查首图、预处理图像和请求清单。
 
 ```powershell
 .venv-video\Scripts\python.exe -X utf8 labs/112-video-generation/c_job_plan_v1.py --output labs/112-video-generation/results/my-c-plan
