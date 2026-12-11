@@ -13,7 +13,8 @@ const read = p=>JSON.parse(readFileSync(new URL(p, import.meta.url)))
 const sha = b=>createHash('sha256').update(b).digest('hex')
 const dist = resolve('docs/.vitepress/dist')
 const outputStem = process.argv[2] ?? 'split-ties'
-const tokenFields = outputStem === 'token-fields'
+const studyControls = outputStem === 'study-controls'
+const tokenFields = outputStem === 'token-fields' || studyControls
 const scoringEvidence = outputStem === 'scoring-evidence' || tokenFields
 const claudeRepairs = outputStem === 'claude-repairs' || scoringEvidence
 const dsaReader = outputStem === 'dsa-reader' || claudeRepairs
@@ -395,6 +396,14 @@ if (tokenFields) {
   expected.set('引用消息结束标记时会发生什么',zh+'course/10-finetuning/chat-templates-and-labels#message-or-text')
   expected.set('怎样逐笔数读写',zh+'course/12-training-systems/kernel-tiles#write-cuts')
   expected.set('乘数怎么反而溢出了',zh+'course/13-inference-deployment/affine-quantization#small-weights')
+}
+if (studyControls) {
+  const zh = '/llm-from-zero/zh-cn/'
+  expected.set('两段声音一前一后',zh+'models/gpt4-to-omni#hear-time')
+  expected.set('只交换两题',zh+'models/gpt5-routing#swap-two')
+  expected.set('分到的那一半',zh+'labs/answer-routing#covered-outcomes')
+  expected.set('能猜到第 128 步吗',zh+'papers/gpt4-scaling#predict-before-reveal')
+  expected.set('亲手留下一次预测',zh+'papers/gpt4-scaling#forecast-download')
 }
 const extra=[...expected.keys()]
 const hits=[], hash=createHash('sha256')

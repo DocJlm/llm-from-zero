@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-11 先写下预测，再看训练的后半程
+
+[五组 CPU 续训、换题和声音练习](research/first-edition-review/study-controls.md)已接入 GPT‑4 带读、GPT‑4o 与 GPT‑5 专题、Lab191 及三节课。五份预测先提交，随后恢复训练到第 128 步，另从下载包复跑。三项交互、171 个 ZIP、596 条检索与 180 节课的双向导航有实查记录。看图发现纵轴数字折行，修订后在普通版再次通过 618 项测试，另核 18 组布局。分包仍是修订前的本地预演。
+
+[旧站十五个题面入口](research/reading/python-vijos-20261211.md)已逐一核读，另核 83 条配套断言。[七页 PDF 及同版原图](research/reading/base-figures-20261211.md)已对照，两份动画抽看 92 帧。旧站阅读不覆盖新版 Hydro 作业。下一批从[没有折叠框的页面清单](research/first-edition-review/study-controls-entries.json)继续，优先核 o1、DeepSeek‑R1 和 ChartQA 的题目与解法。另可把整数类型检查与数值正确性之间的差别接回第二编，沿[首版清单](research/first-edition-remaining-20261021.md)保留外部题目、图页、事实时效和语音分发依据等未结项。
+
 ## 2026-12-11 分词编号、读写量、量化范围与练习复核
 
 [分词、融合与乘数的两版检查](research/first-edition-review/token-fields.md)覆盖第五、十、十二、十三编和 Llama 专题、带读与实验。网页和两个读者包逐项核对了 24 种分词、16 种读写、4 种量化状态。普通版与本地分包核到 170 个 ZIP、591 条查询和 180 节课的双向翻页。随后修正窄屏小数换行和 Magistral 题面，另在普通版跑过 618 项测试和 36 组数字布局。站点仍为本地预演。

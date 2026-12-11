@@ -41,7 +41,8 @@ const supplemental = {
   'dsa-reader': ['dsa-reader',147],
   'claude-repairs': ['claude-repairs',157],
   'scoring-evidence': ['scoring-evidence',164],
-  'token-fields': ['token-fields',169]
+  'token-fields': ['token-fields',169],
+  'study-controls': ['study-controls',174]
 }
 assert.ok(review === 'search-parts' || Object.hasOwn(supplemental,review))
 const receipt = read('./'+review+'-stage.json')

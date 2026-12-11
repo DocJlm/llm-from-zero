@@ -41,6 +41,7 @@ def sources(folder,mode):
             write(dest,result)
         else:
             assert read(dest)==result
+        panels(folder,mode)
         return result
     finally:
         bind_stage()
@@ -105,6 +106,69 @@ def replay(folder,train):
                     regenerated_training=repeated)
 
 
+def browser(cli,port,mode):
+    from itertools import combinations
+    from runpy import run_path
+    from urllib.request import urlopen
+    work=ROOT/"tmp"/(S+"-"+mode+"-reader")
+    work.mkdir(exist_ok=True)
+    view=read(ROOT/"docs/.vitepress/theme/data/study-controls.json")
+    letters=["".join(g) for g in combinations("ABCDEFGHIJ",3)]
+    template=HERE/(S+".js")
+    config=dict(base=f"http://127.0.0.1:{port}/llm-from-zero/zh-cn/",work=work.as_posix(),view=view,letters=letters)
+    run=work/"run.js"
+    run.write_text(template.read_text("utf8").replace("__CONFIG__",json.dumps(config)),"utf8")
+    ui=import_module("kimi-sparse").exercise(cli,run)
+    assert len(ui["layouts"])==27 and len(ui["forecasts"])==7 and len(ui["clips"])==9
+    assert ui["questions"]==[["models/gpt5-routing",3],["labs/answer-routing",1],
+                             ["models/gpt4-to-omni",3],["papers/gpt4-scaling",4]]*3
+    assert len(ui["downloads"])==4 and len(ui["swaps"])==len(letters)==120
+    scores=run_path(str(ROOT/R))["ten"]
+    for label,row in zip(letters,ui["swaps"],strict=True):
+        got=scores(label)
+        assert row==[label,f"{got['short_hits']} / 7","%d 至 %d 题"%tuple(got['all_short']),
+                    f"{got['long_hits']} / 3","%d 至 %d 题"%tuple(got['all_long'])],row
+    archive=replay(work,False)
+    for name in ("answer-routing","gpt4-to-omni","gpt4-scaling"):
+        assert digest(work/(name+".zip"))==archive["archive"]["sha256"]
+    for clip in view["clips"]:
+        path="/llm-from-zero/labs/study-controls/"+clip["clip"]+".wav"
+        assert sum(1 for w,item in ui["clips"] if item["src"]==path)==3
+        with urlopen(f"http://127.0.0.1:{port}"+path,timeout=30) as resp:
+            assert resp.read()==(ROOT/"docs/public/labs/study-controls"/(clip["clip"]+".wav")).read_bytes()
+    ui.update(replay=archive,script=digest(template),
+              screenshots={f"{name}-{w}":digest(work/f"{name}-{w}.png") for name in ("audio","swap","forecast")
+                           for w in (320,390,1280)})
+    if mode=="staged":
+        first=read(HERE/(S+"-ordinary-browser.json"))
+        for k in ui:
+            if k not in ("screenshots","returns"):
+                assert ui[k]==first[k],k
+    write(HERE/(S+"-"+mode+"-browser.json"),ui)
+    print(mode,len(ui["swaps"]),len(ui["layouts"]),len(ui["clips"]),
+          [(v["width"],v["after"]-v["before"]) for v in ui["returns"]],flush=True)
+
+
+def panels(path,mode):
+    audit=import_module("exercise-entries").audit
+    result=audit(path)
+    prior=read(HERE/"exercise-entries.json")
+    assert result["literal_backticks"]==[] and result["media_only"]==prior["media_only"]
+    expected={"model":["models/gpt4-to-omni","models/gpt5-routing"],
+              "lab":["labs/answer-routing"],"paper":["papers/gpt4-scaling"]}
+    for kind,slugs in prior["without_panels"].items():
+        assert result["without_panels"][kind]==[s for s in slugs if s not in expected.get(kind,[])]
+    for kind,extra in {"paper":4,"model":6,"lab":1,"course":0}.items():
+        for key in ("authored","questions"):
+            assert result["categories"][kind][key]==prior["categories"][kind][key]+extra
+    receipt=HERE/(S+"-entries.json")
+    if mode=="ordinary":
+        write(receipt,result)
+    else:
+        assert result==read(receipt)
+    print(mode,result["categories"],flush=True)
+
+
 if __name__=="__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
@@ -116,6 +180,8 @@ if __name__=="__main__":
         base.base.bind(S,S)
     elif sys.argv[1]=="stage":
         stage.build()
+    elif sys.argv[1]=="browser":
+        browser(sys.argv[2],int(sys.argv[3]),sys.argv[4])
     elif sys.argv[1]=="sources":
         print(sources(Path(sys.argv[2]),sys.argv[3]))
     else:
