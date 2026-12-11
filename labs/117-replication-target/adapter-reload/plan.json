@@ -1,0 +1,138 @@
+{
+  "question": "训练配置与输入不变，按开关和模式保存的整层状态，装入新建的同配置 LoRA 层后，能否重现一次增量的输出？",
+  "current_task": "独立的保存再加载实验。原 Lab117 只查同一实例的切换。本计划先于此扩展的首次运行保存。没有更新参数或训练数据。",
+  "source": "c4593f060e6a368d7bb5af5273b8e42810cdef90",
+  "url": "https://raw.githubusercontent.com/microsoft/LoRA/c4593f060e6a368d7bb5af5273b8e42810cdef90/",
+  "pins": {
+    "LICENSE.md": [
+      1141,
+      "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+      "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    ],
+    "README.md": [
+      14379,
+      "7d5deb77a1d2c04f5f244fab55905bff22aef15a",
+      "ce0b726fedd1198ebd841093b53ff5490672ffb2264479d8be044b5826a791c6"
+    ],
+    "loralib/layers.py": [
+      12651,
+      "637865600fc9afbf76831e99e3d71eaca6871bda",
+      "ea9fa6bd0930dfbf5af08440f6c71aeab3408cf07d3cca7620c86c45ea730797"
+    ],
+    "loralib/utils.py": [
+      1819,
+      "0d121c9bbd6a424d8f4233fac17335aab5141d9b",
+      "9cd157527f79d48cf6f5feb7eb87509696e5f3cbb38862a633239e464eacaa71"
+    ]
+  },
+  "fixtures": {
+    "simple": {
+      "W": [
+        [
+          "2",
+          "-1"
+        ]
+      ],
+      "bias": [
+        "0"
+      ],
+      "A": [
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "B": [
+        [
+          "0.5"
+        ]
+      ],
+      "rank": 1,
+      "alpha": 2,
+      "dropout": 0,
+      "X": [
+        [
+          "2",
+          "-1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "3",
+          "1"
+        ]
+      ]
+    },
+    "zero": "same as simple, except B=0",
+    "challenge": "../probe-null-direction.json, unchanged numeric values"
+  },
+  "runtime": {
+    "torch": "2.9.1+cpu",
+    "seed": 11703,
+    "threads": 1,
+    "device": "cpu",
+    "deterministic": true
+  },
+  "grid": {
+    "fixture": [
+      "simple",
+      "zero",
+      "challenge"
+    ],
+    "dtype": [
+      "float64",
+      "float32"
+    ],
+    "fan_in_fan_out": [
+      false,
+      true
+    ],
+    "merge_weights": [
+      false,
+      true
+    ],
+    "save_mode": [
+      "train",
+      "eval"
+    ]
+  },
+  "operations": [
+    "initial",
+    "eval_once",
+    "eval_twice",
+    "train_once",
+    "train_twice"
+  ],
+  "paths": {
+    "full": "Save weight, bias, A and B together after entering save_mode. Load into a new unmerged LoRA Linear with identical hyperparameters, strict=True.",
+    "adapter": "Save A and B with lora_state_dict(bias='none'). Prepare exact original base and bias. Load strict=False. Check the two base keys and reject any other mismatch.",
+    "wrong": "Same A and B, but add 1 to logical W[0,0] of the receiving base. Negative control.",
+    "dense": "Use the saved weight alone (transpose to logical orientation where needed) and bias in an ordinary Linear. No extra branch. This only exports a combined weight when actually merged."
+  },
+  "expectations": "Full when merged should give base plus two increments, otherwise one. Adapter should give one, wrong should shift the first output by the first coordinate, dense should keep exactly what was in weight. Repeating eval on the same layer should not itself apply the increment twice. Hold a shallow state_dict and a detached clone across the source transition to check aliasing.",
+  "criterion": "Exact rational reference using decimal input text, cast to tested dtype. Per output coordinate abs(actual-reference) <= atol + rtol*abs(reference). Inherit Lab117 tolerances. One path matches only if all inputs at all five observations match. Primary result is the full path for the simple fixture under each merge and mode combination. Report all controls and every miss. Do not use proportion across the grid as a population estimate.",
+  "tolerance": {
+    "float64": {
+      "atol": 1e-12,
+      "rtol": 1e-12
+    },
+    "float32": {
+      "atol": 0.000001,
+      "rtol": 0.00001
+    }
+  },
+  "failure": "Keep original observations and any mismatches. No widening tolerances or substituting different fixtures. Use a fresh destination. An incomplete collection cannot be reported as complete.",
+  "exclusions": [
+    "training quality",
+    "other implementations",
+    "recovery of optimizer, scheduler or random state",
+    "GPU and throughput",
+    "bitwise round trip guarantee"
+  ]
+}
