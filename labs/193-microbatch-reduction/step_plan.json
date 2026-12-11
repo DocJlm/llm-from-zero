@@ -1,0 +1,46 @@
+{
+  "network_sha256": "2a90d5ce9d935f4452405d8316d99d696960c00f2fbfd429b060fd5b24d05afb",
+  "prior_runs_sha256": "6434801bf191e30020ef6bc1baba24706fabf7b419a0469a38550855d0fcb26b",
+  "masks": {
+    "all": "11111111",
+    "partial": "11100011",
+    "cross": "01011101"
+  },
+  "scope": "The cross mask was selected after the previous 255-mask inspection. Only nonempty masks have an objective. Compare the effect of the same two mean definitions and changing scale, not model quality or hardware speed.",
+  "sweep": "All 255 nonempty byte masks in ascending order. Evaluate both losses before and after one SGD step for each rule, starting from the same two matrices. Report each position weight, all 12 gradient components and all four post-step values.",
+  "sequences": [
+    [
+      "all",
+      "partial"
+    ],
+    [
+      "partial"
+    ],
+    [
+      "cross"
+    ]
+  ],
+  "objectives": {
+    "positions": "token_mean",
+    "batches": "micro_mean",
+    "four": "4 * micro_mean for both updates",
+    "sum": "sum_micro_means (active * micro_mean)"
+  },
+  "optimizers": {
+    "sgd": {
+      "lr": 0.01,
+      "momentum": 0,
+      "weight_decay": 0
+    },
+    "adamw": {
+      "lr": 0.01,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-8,
+      "weight_decay": 0.01
+    }
+  },
+  "run": "Fresh state per optimizer, sequence and objective. No clipping or scheduling. Recompute gradients from current weights on every step. Single CPU process, FP64. Keep all gradients, moments, losses and weights. Compare every entry with a scalar Python reference. In addition, use the original Lab193 two CPU stages on the cross mask with both schedules and three unscaled reduction rules. Record gradients before any update. No NCCL or GPU tests."
+}
