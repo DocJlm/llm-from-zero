@@ -1,5 +1,13 @@
 # 执行规格与进度
 
+## 2026-12-12 生成上限与实际交付
+
+Lab119 已按事前固定的 12 张新表、24 道题、两档上限，用本地 CPU 跑完 48 次生成。给每题 48 个词元时 17 题触顶，改给 128 个词元后这些题全部正常交付，编号、依据和格式同时合格的是 0/17。两档全体各有 1/24 首行正确，整份各为 0/24。原方案漏执行的一条整表复制评分检查已登记，另有生成后 384 项补测。[原始记录](reading/room-budget-20261212/README.md) · [验收记录](first-edition-review/room-budgets.md)
+
+从第 1705 节可进入新练习。两版各在三种屏宽和三档字号检查 24 对回答，实际下载后核过新包的 75 件内容。普通站实取 185 个 ZIP。618 项测试通过，670 个查询的前 16 位顺序一致。当前预览与本地分包绑定 `68b58f0b0`，临时根 `C:/Users/___/AppData/Local/Temp/llm-zero-room-budgets-tnja7t8f`，分包目录 `pages-D98YKz`。两版均提示部分文件压缩后超过 500 kB。[打开查号练习](http://127.0.0.1:4280/llm-from-zero/zh-cn/labs/failure-evidence#paired-output-budgets)
+
+首版仍需统一验收。六组 Hydro 原作业、调试课件和 Lab114 原声分发依据沿用原记录，原仓库继续私有备份。
+
 ## 2026-12-12 入门实验的达标判断与窄屏答案
 
 [第 204 节](../docs/zh-cn/course/02-computer-python/functions-and-dictionaries.md#把功能保存为-practice-tools-py)与 [Lab04](../docs/zh-cn/labs/practice-audit.md#one-short)已修正大整数先做除法造成的误判。两次实际下载的包都重跑过 12 项检查，差一道与正好达标的两条记录同样显示 0.8，达标次数分别为 0 和 1。[窄屏答案和交互复查](first-edition-review/rate-lines.md)覆盖 110 种拆分和两篇的收藏续读。普通构建和分包各跑 668 次检索，各次命中集合相同，前 16 位次序逐项相同的有 668 次，含三条无结果对照。新题两种写法都排首位。

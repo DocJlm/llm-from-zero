@@ -17,6 +17,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 DIST=Path(sys.argv[1])
 port = int(sys.argv[2]) if len(sys.argv) > 2 else 4267
+report_path = Path(sys.argv[3]) if len(sys.argv) > 3 else HERE/'production-downloads.json'
 BASE = f'http://127.0.0.1:{port}/llm-from-zero/'
 parser=MarkdownIt('commonmark')
 
@@ -72,6 +73,6 @@ for url,pages in sorted(links.items()):
 result=dict(scope='Local ZIPs linked by rendered Chinese HTML anchors; top-level ZIP member integrity and relative file references in Markdown documents and license text. External URLs, anchors and nested ZIP internals excluded.',
             archives=len(rows),source_pages=len(set().union(*links.values())),relative_references=sum(r['relative_references'] for r in rows),
             markdown_and_license_documents=sum(r['documents'] for r in rows),missing=missing,files=rows)
-(HERE/'production-downloads.json').write_bytes((json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode())
+report_path.write_bytes((json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode())
 print({k:v for k,v in result.items() if k not in ('files','scope')})
 assert rows and not missing
