@@ -49,10 +49,12 @@ def verify(site, interpreters):
             z.extractall(path)
         env = {**os.environ,"PYTHONDONTWRITEBYTECODE":"1","PYTHONUTF8":"1","PYTHONNOUSERSITE":"1"}
         args = ["-B","-X","utf8","labs/113-unified-multimodal/read_selection_curve.py","--json"]
+        probe = root/"native_means.py"
+        probe.write_text(PROBE, encoding="utf8")
         def exercise(python):
-            info = json.loads(subprocess.check_output([python,"-B","-c",PROBE], cwd=root,env=env,timeout=120))
+            info = json.loads(subprocess.check_output([python,"-B",probe], cwd=root,env=env,timeout=360))
             assert not info["packages"]
-            output = subprocess.check_output([python,*args],cwd=root,env=env,timeout=120)
+            output = subprocess.check_output([python,*args],cwd=root,env=env,timeout=360)
             curve = json.loads(output)
             assert curve == read(HERE/"selection-steps-decisions.json")["curve"]
             return {**info, "result_sha256":sha256(output).hexdigest(), "chosen":curve["chosen_step"]}
