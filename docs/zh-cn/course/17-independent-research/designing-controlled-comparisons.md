@@ -423,6 +423,8 @@ Lab118中的 `author-table-v1.json`是上面八题四格的教学输入，`study
 
 不要把作者表的八题分数复制进真实研究设计的结果栏。前者用于检查计算方法；后者需要自己的实际输入、运行与评分证据。两份文件使用相似因素，是为了让你能沿着同一个问题学习，而不是暗示模型实验已经发生。
 
+想看一次执行后留下什么，可以打开[教室查号实验](/zh-cn/labs/controlled-comparisons#room-switch)。先记下 Q01 和 Q03 要求依据时各自答对的条件，再看整列平均。这个独立实例另建了题表，保留了[触顶位置](/zh-cn/labs/failure-evidence#room-limits)和[开发轮后的修订](/zh-cn/labs/research-records#room-time)。
+
 ### 8.2 用一个小程序核对手算和随机状态
 
 从项目根目录运行，选择尚不存在的输出目录：

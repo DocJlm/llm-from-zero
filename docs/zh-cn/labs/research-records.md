@@ -29,6 +29,10 @@ sources:
     version: 非规范概览的对象、活动、责任与衍生概念；此练习不是PROV标准实现
 ---
 
+<script setup>
+import RoomStudy from '../../.vitepress/theme/components/RoomStudy.vue'
+</script>
+
 # 交出一份能核对来源与资源的记录包
 
 如果别人拿到你的平均分，却找不到原回答、配置和运行身份，他们还不能检查这个结果。这个练习从更小的对象开始：保留三份已有原件，明确谁使用谁，再把本次检查与另一个资源算例分开交付。
@@ -151,3 +155,42 @@ python -B -X utf8 labs/120-research-records/vary_release.py --second 170
 现有reference-v2保留十项检查、一次建包、一次隔离目录读回，以及已有输出和改坏副本两项拒绝；首次reference-v1与修正记录仍在完整仓库。另有三包六条校验与两作者资源情形的演示结果。旧Lab119没有重跑。
 
 CPU足够完成本练习。单GPU或多GPU的真实研究，应另行固定有效工作量、精度、状态布局、恢复与测量规则；未执行部分明确列出。本Lab不下载权重、不发起收费任务，后续综合项目继续补齐训练与评测设计。
+
+## 8 七十秒里已经算过哪些时间 {#room-time}
+
+收到[教室查号离线包](/labs/room-study/room-study.zip)，先打开 `research/reading/room-study-20261211`。`freeze.json` 保存生成前的提示、实际词元序列和预定次序。`development.json` 中 12 次请求有四次触顶，旧程序要求全交付才准进入确认轮，所以 `passed` 为 `false`。
+
+在第一条确认请求之前，作者把这件事写进 `amendment.md`。新入口逐条检查请求身份、预算、响应、评分和停止原因，允许开发轮带着如实记零的触顶进入下一步。`preflight.json` 保存当时的复核。没有加长预算、换题或重试。`confirmation.json` 又保存了 72 次新请求。能继续做研究，也要把这次改动交代给下一位读者。
+
+选确认轮。有人把 69.300 秒的请求时间加在 70.473 秒后面，登记了将近 140 秒。对照色条看一看，同一段等待算了几遍。
+
+<RoomStudy mode="time" />
+
+两个窗口分开计时，加起来约 83.026 秒。它们只覆盖两次采集，没计下载、前置核查与中间的研究工作。测的是客户端经过的时间，功耗和费用仍然未知。
+
+从解压根目录运行以下两行。第一行从输入与响应重算每题的判分，第二行用另一套算法核对，并在解压副本中重写 `crosscheck.json`。请用 Python 3.13，保留原始压缩包。
+
+~~~powershell
+python -B labs/118-controlled-comparisons/room-study/replay.py
+python -B research/first-edition-review/room-study-crosscheck.py
+~~~
+
+试着把 Q01-11 的 `position` 对回 `freeze.json` 的同一条记录，再查原响应 `body` 的 `content` 和 `stop_type`。这能支持[原答案的判分](/zh-cn/labs/controlled-comparisons#room-switch)和[二元补全的边界](/zh-cn/labs/failure-evidence#room-limits)。离线包不含权重，重算也没有重新生成或恢复模型。
+
+<details class="check-question"><summary>记录里有 72 条响应，为什么整轮仍标成未通过？</summary>
+
+收到响应说明能检查返回内容。只有 54 次在上限内正常结束，另 18 次触顶。总开关还要求全部交付。保留 false 才能从原件看出这个差别。
+
+</details>
+
+<details class="check-question"><summary>两份评分一样，能写成两位审阅人投了相同的票吗？</summary>
+
+两份副本交给同一个函数，检查的是同一输入能否得到相同判分。要查函数是否理解了评分要求，还得看错一位数字、引错段号等已知答案，以及独立复算。
+
+</details>
+
+<details class="check-question"><summary>四个线程跑了约七十秒，能登记 280 个 CPU 核秒吗？</summary>
+
+配置的线程数没有告诉你每个线程何时占用 CPU。先记录整窗墙钟时间和线程设置。若研究要比较处理器消耗，还得采集相应进程的 CPU 时间。
+
+</details>
