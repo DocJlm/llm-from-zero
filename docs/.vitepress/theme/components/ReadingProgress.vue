@@ -233,6 +233,35 @@ function stopRestoring() {
   for (const event of intentEvents) window.removeEventListener(event, stopRestoring, true)
 }
 
+// A route can focus its heading before an async example above it has mounted.
+// Preserve the router's inset, without overriding history restores or reader input.
+function keepHeadingVisible(path, epoch) {
+  const article = articleRoot()
+  const heading = document.activeElement
+  const hash = window.location.hash
+  if (!article || !article.contains(heading) || !heading.matches('h1[id], h2[id], h3[id], h4[id]') ||
+      '#' + heading.id !== route.hash || typeof ResizeObserver === 'undefined') {
+    stopRestoring()
+    return
+  }
+  const initial = heading.getBoundingClientRect().top
+  const inset = initial >= 96 && initial <= 160 ? initial : Math.min(128, window.innerHeight / 2)
+  const realign = () => {
+    if (epoch !== restoreEpoch) return
+    if (currentPath() !== path || window.location.hash !== hash ||
+        !heading.isConnected || document.activeElement !== heading) {
+      stopRestoring()
+      return
+    }
+    const delta = heading.getBoundingClientRect().top - inset
+    if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: 'instant' })
+  }
+  resizeObserver = new ResizeObserver(realign)
+  resizeObserver.observe(article)
+  expiry = window.setTimeout(stopRestoring, 3000)
+  realign()
+}
+
 const restoreBookmark = async () => {
   stopRestoring()
   const epoch = restoreEpoch
@@ -242,8 +271,13 @@ const restoreBookmark = async () => {
   if (epoch !== restoreEpoch) return
   restoreTimer = window.setTimeout(() => {
     restoreTimer = null
-    if (path !== currentPath() || window.location.hash) {
+    if (path !== currentPath()) {
       stopRestoring()
+      updateProgress()
+      return
+    }
+    if (window.location.hash) {
+      keepHeadingVisible(path, epoch)
       updateProgress()
       return
     }
