@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+## 2026-12-12 两个答案换了位置，模型会不会跟着改
+
+上一批归档的模 7 错位分析已经接入[原题和演示的两套判分](http://127.0.0.1:4307/llm-from-zero/zh-cn/labs/gpt-early#shifted-labels)。另加[45 组成对练习](http://127.0.0.1:4307/llm-from-zero/zh-cn/labs/gpt-early#mod7-paired)，可从第 1502 节、早期 GPT 专题和 GPT-3 带读进入。试第 13 组，再勾选整对倒序，看第 37、71 号种子的答案。五份原检查点在 CPU 上实测 900 次。应当改答的 360 次配对里有 78 次改选，6 次两边都中。另从分包实际下载的文件重训五次，每次 2,000 步，900 次补充预测的七维分数与原检查点相同。[选题、界面与实测范围](first-edition-review/mod7-pairing.md)
+
+网页输入 `1b039fd56`，627 项测试通过。两版各 552 页，核 13,049 处正文站内链接、695 次搜索。普通版实取 193 个实验包，分包中 29 件独立附件用本地文件预演。工作目录 `C:/Users/___/AppData/Local/llm-from-zero/previews/mod7-pairing-20261212`，含 `normal` 和 `pages-o90JX2`。[本地分包预览](http://127.0.0.1:4308/llm-from-zero/zh-cn/labs/gpt-early#mod7-paired) · [首版台账](first-edition-remaining-20261021.md)。原声分发依据、六组 Hydro 作业与调试原文、冻结复验和公开站点仍按台账处理。
+
 ## 2026-12-12 对话程序怎样换一种问法
 
 从[第 105 节](http://127.0.0.1:4305/llm-from-zero/zh-cn/course/01-understanding-models/model-and-product#same-input)进入 [ELIZA 带读](http://127.0.0.1:4305/llm-from-zero/zh-cn/papers/eliza#next-key)与 [Lab200](http://127.0.0.1:4305/llm-from-zero/zh-cn/labs/script-state#choose-word)。只改排序，26 种结构中仅两种会选到不同的词。另从[时间轴、论文与转录](reading/history-eliza-20261212.md)核到正文假设的 5 分与附录的 2 分。已把[模 7 演示错位后的另一条规则](reading/mod7-alternatives-20261212.md)记入研究记录，复算了 1,260 行分数，尚未写入读者练习。
