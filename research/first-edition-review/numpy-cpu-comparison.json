@@ -1,0 +1,178 @@
+{
+  "driver": "ddcecaec90e7cb4f2b252424742faf4d0f515e77d3ac78844a341894fd42a3a3",
+  "runner": "c77d4c8d75843d4dcbe308554cf9c14bd080b48e6ded2b59fade2cce914b88a7",
+  "archives": "e76be714cea0aa860d5831e02d303ff13816b68791cc8c604614ebb1b7a92eab",
+  "platform": "Windows x64",
+  "python": "3.13.7",
+  "without": {
+    "filelock": "4.2.4",
+    "fsspec": "2026.9.0",
+    "Jinja2": "3.1.6",
+    "MarkupSafe": "3.0.3",
+    "mpmath": "1.3.0",
+    "networkx": "3.7",
+    "pip": "25.2",
+    "setuptools": "78.1.0",
+    "sympy": "1.14.0",
+    "torch": "2.9.1+cpu",
+    "typing_extensions": "4.16.0"
+  },
+  "added": {
+    "numpy": "2.3.5"
+  },
+  "wheel_sha256": {
+    "torch": "404a7ab2fffaf2ca069e662f331eb46313692b2f1630df2720094284f390ccef",
+    "fsspec": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+    "networkx": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+    "sympy": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+    "mpmath": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+    "typing_extensions": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "filelock": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e",
+    "Jinja2": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+    "MarkupSafe": "9a1abfdc021a164803f4d485104931fb8f8c1efd55bc6b748d2f5774e78b62c5",
+    "setuptools": "3e386e96793c8702ae83d17b853fb93d3e09ef82ec62722e61da5cd22376dcd8",
+    "numpy": "00dc4e846108a382c5869e77c6ed514394bdeb3403461d25a829711041217d5b"
+  },
+  "cases": {
+    "122": {
+      "archive": "labs/122-capability-project/capability-project-v2.zip",
+      "sha256": "4eb6e72f5b5588b44a5985e7f7fafc698d3d2fd3ebc05441e7dc342923e7aacc",
+      "commands": [
+        "import torch,cpu_model_v1 as m;print(m.tensor_digest({'a':torch.arange(3)}))"
+      ],
+      "source": "labs/122-capability-project/cpu_model_v1.py",
+      "line": 69,
+      "function": "tensor_digest",
+      "exit_codes": [
+        1,
+        0
+      ],
+      "error": "RuntimeError: Numpy is not available",
+      "stdout": "8e6322f153dcb6951ac2d590d23c756051b573bb57ed0ae8b2f1a3347b698a84"
+    },
+    "139": {
+      "archive": "labs/139-workflow-selection/workflow-selection-v1.zip",
+      "sha256": "c20525d1cfa52fe511efde9866bb0e19a59c77f91acb19c8024e79f9d2006be7",
+      "commands": [
+        "build-data.py --output my-data",
+        "export-requests.py --data my-data --output my-requests",
+        "check-model.py --requests my-requests/requests.jsonl --output my-model-check"
+      ],
+      "source": "check-model.py",
+      "line": 10,
+      "function": "state_sha",
+      "exit_codes": [
+        1,
+        0
+      ],
+      "error": "RuntimeError: Numpy is not available",
+      "stdout": "5f18e8a8b491c36e583de17ae0cab00fbf47ec7e61592093738f98e261e42a72",
+      "model_check": {
+        "reference": "model-check-v2/results.json",
+        "sha256": "ad2f154d9cb74425aa3d063331a3ad8d0ed340b67d719c6945feeb7c59a3eff6"
+      }
+    },
+    "140": {
+      "archive": "labs/140-sparse-blocks/sparse-blocks-v2.zip",
+      "sha256": "6217f93fb9d09224d810173964360acfa84ba5a052999b21e8a13e98770a1e83",
+      "commands": [
+        "build-data.py --output my-data",
+        "check-model.py --data my-data --output my-model-check"
+      ],
+      "source": "140-sparse-blocks/check-model.py",
+      "line": 10,
+      "function": "parameters_sha",
+      "exit_codes": [
+        1,
+        0
+      ],
+      "error": "RuntimeError: Numpy is not available",
+      "stdout": "70fb18f6fda135acbb9cf02cd20f24edb6cfe7a2d1e6845e7b252ed49eb65485",
+      "model_check": {
+        "reference": "140-sparse-blocks/model-check-v3/results.json",
+        "sha256": "25b649a4822044619eadd288b68bc02f57799425a89c3a45e609a20571263a1c"
+      }
+    },
+    "141": {
+      "archive": "labs/141-av-layout/av-layout-v1.zip",
+      "sha256": "ba2fa5498043515f191bc05c4db43e02ee0e2f2d36f94d2824676fe8d3b93273",
+      "commands": [
+        "build-data.py --output my-data",
+        "check-model.py --data my-data --output my-model-check"
+      ],
+      "source": "141-av-layout/tiny_model.py",
+      "line": 74,
+      "function": "state_sha",
+      "exit_codes": [
+        1,
+        0
+      ],
+      "error": "RuntimeError: Numpy is not available",
+      "stdout": "37623295cff17365ba2aa8b363369007f975ba83b9154ed45d3cc0aeec62685f",
+      "model_check": {
+        "reference": "141-av-layout/model-check-v2/results.json",
+        "sha256": "6f5fa6a0d36885434bbe10c54501ec60de3dd6aa9b195e247c71dc6e347994b3"
+      }
+    },
+    "149": {
+      "archive": "labs/149-index-reuse/index-reuse-v1.zip",
+      "sha256": "a1e4c38fe0121ff64835c7e2d3e06c7238d4d2ea54c5468ae66dcb0c97c66b0d",
+      "commands": [
+        "import torch,cache;print(cache.tensor_sha(torch.arange(3)))"
+      ],
+      "source": "149-index-reuse/cache.py",
+      "line": 7,
+      "function": "tensor_sha",
+      "exit_codes": [
+        1,
+        0
+      ],
+      "error": "RuntimeError: Numpy is not available",
+      "stdout": "712d11aec7fdb51c310314ed944b442cf31fdac44762e085c118960b039c0ae4"
+    },
+    "150": {
+      "archive": "labs/150-faithful-cells/faithful-cells-complete-cpu-v1.zip",
+      "sha256": "5785f99a415af645c3cdddd91d2e255aaa490475a8c8dae1df6775bc397b6934",
+      "commands": [
+        "import torch,checkpoint;print(checkpoint.identity(torch.arange(3)))"
+      ],
+      "source": "checkpoint.py",
+      "line": 11,
+      "function": "tree",
+      "exit_codes": [
+        1,
+        0
+      ],
+      "error": "RuntimeError: Numpy is not available",
+      "stdout": "c1bc0e94d0c76440cc3190e4e4f2c7867b191e0d6fbcdc758651956da34d9a1b"
+    },
+    "198": {
+      "archive": "labs/answer-windows/answer-windows.zip",
+      "sha256": "2459bbd85b4763925ba7cb7939c0a39ae5d7127d4f38f8e9f1f2e935dd9679fa",
+      "commands": [
+        "labs/198-answer-windows/train_cards.py --seed 11 --layout center --out my-center-11"
+      ],
+      "source": "answer-windows/labs/198-answer-windows/train_cards.py",
+      "line": 97,
+      "function": "<genexpr>",
+      "exit_codes": [
+        1,
+        0
+      ],
+      "error": "RuntimeError: Numpy is not available",
+      "stdout": "e502a950fd4d602c745fb0e0eca02a22b45f1097ce2a36447cbd540b68fbac1e",
+      "refit": {
+        "reference": "answer-windows/observed/center-11/run.json",
+        "different_field": "train_seconds",
+        "initial": "4de54f6ce8eb70cb6463855718ed5bf55751f8e45711692e4433a06812654ccd",
+        "seed": 11,
+        "files": {
+          "change_query.jsonl": "e12c2667531a36cfa7b4ec067cfc852722964ffff4a21a08452020866fb7f744",
+          "final.pt": "14115b4c11e14fd66cb075596fa10f3c53cfe838e187bad415f87349f7337da4",
+          "move_record.jsonl": "bc9483a950088772d50df620f8861185a75f63894ee771f839f61542a98f1246",
+          "updates.json": "bdc8a1b9ffbcaae6822c6f33d4fedc6bfe9166252fcf58291dcf4222fcbb34fd"
+        }
+      }
+    }
+  }
+}
