@@ -133,14 +133,14 @@ class AssetHandler(BaseHTTPRequestHandler):
         self.served.append(name)
 
 
-def browser(stage, port, cli, entries, assets):
+def browser(stage, port, cli, entries, assets, scratch=None):
     allowed = {row["name"]:row for row in assets}
     served = []
     handler = partial(AssetHandler, folder=stage / "release", allowed=allowed, served=served)
     base = f"http://127.0.0.1:{port}" + BOOK
     with urlopen(base + entries[0]["path"], timeout=15) as response:
         assert response.read() == (stage / "pages" / entries[0]["path"]).read_bytes()
-    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, TemporaryDirectory(dir=stage.parent) as work:
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, TemporaryDirectory(dir=scratch or stage.parent) as work:
         worker = Thread(target=server.serve_forever, daemon=True)
         worker.start()
         try:
@@ -173,13 +173,15 @@ if __name__ == "__main__":
     parser.add_argument("stage", type=Path)
     parser.add_argument("cli", type=Path)
     parser.add_argument("--port", type=int, default=4293)
+    parser.add_argument("--scratch", type=Path, help="Existing directory for the temporary browser downloads")
     parser.add_argument("--evidence-prefix", default="answer-windows")
     parser.add_argument("--out", type=Path, default=HERE / "release-downloads.json")
     args = parser.parse_args()
     stage = args.stage.resolve(strict=True)
     report, assets = inventory(stage, args.evidence_prefix)
     print(len(report["pages"]), report["release_anchors"], len(assets), flush=True)
-    report["browser"] = browser(stage, args.port, args.cli.resolve(strict=True), report["pages"], assets)
+    scratch = args.scratch.resolve(strict=True) if args.scratch else stage.parent
+    report["browser"] = browser(stage, args.port, args.cli.resolve(strict=True), report["pages"], assets, scratch)
     report["scope"] = ("Parsed rendered Chinese main content in both builds. Opened each attachment-bearing page "
                        "from its catalog by client navigation. Each distinct release URL was activated in Chromium. "
                        "The local browser intercepted the exact GitHub URL and redirected to the staged file over "

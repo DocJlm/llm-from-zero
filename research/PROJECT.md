@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+## 2026-12-13 第 802 节双语配对与 Lab34 补充包
+
+从[本地普通版](http://127.0.0.1:4313/llm-from-zero/zh-cn/course/08-data-pretraining/data-cleaning-dedup#parallel-cards)或[本地分包版](http://127.0.0.1:4314/llm-from-zero/zh-cn/course/08-data-pretraining/data-cleaning-dedup#parallel-cards)进入，切到“按英文”第三种。六个译文都相同，却有两张卡的校对记录会错配。另核[台大课堂版 111 格与两份留存数据](reading/leedl-hw5-split-20261213.md)及[问号、感叹号使两种计数分开的原因](reading/leedl-hw5-overlap-20261213.md)。两列分开查命中 49 行，实际完整配对为 42 行。
+
+网页输入 `f91971923`。637 项测试通过。[双版复核](first-edition-review/parallel-pairs.md)含 9,509 个标题、723 组检索、两份下载的完整划分复算及短屏操作。普通版 195 个 ZIP，分包版站内 166 个、模拟附件 29 个。目录 `C:/Users/___/AppData/Local/llm-from-zero/previews/parallel-pairs-20261213`，子目录 `normal` 与 `pages-34gfkd`。仍为私有备份，未开 Pages。后续依[首版范围](first-edition-remaining-20261021.md)继续，保留 Hydro 题面、外部版本身份、Lab114 音频分发依据与最终冻结验收的缺口。
+
 ## 2026-12-13 公式标题、搜索范围与 Pages 文件检查
 
 从[普通版首页](http://127.0.0.1:4311/llm-from-zero/zh-cn/)或[分包版首页](http://127.0.0.1:4312/llm-from-zero/zh-cn/)搜“分母能直接写成128 的平方根”。已恢复 Gemma 练习，修正标题公式重复显示与搜索辅助标签，保留三份原始附件并移除多出的网页。网页输入 `b38d0b4fd`。634 项测试通过。两版各有 554 个目录页面、9,505 个索引小节，719 次检索命中及前 16 项顺序一致。两版共核 80 次键盘跳转。另从本地 gzip 包读回 6,240 个文件并核对摘要。[证据和范围](first-edition-review/search-headings.md)
