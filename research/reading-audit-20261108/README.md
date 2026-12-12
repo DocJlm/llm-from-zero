@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-13 另核[翻译作业的双向编码与补齐位置](../reading/leedl-hw5-padding-20261213.md)。两版各运行三个原类、12 组 CPU 对照，分别检查注意力读到的表示和解码初值。又按[原行号核对 41 行变 42 行的原因](../reading/leedl-hw5-overlap-20261213.md)，全半角转换使两种合并、另添一种，去重后的总数不变。两项均是同一作业的技术检查。
+
 2026-12-13 补读[翻译课 111 格原件与两套留存数据](../reading/leedl-hw5-split-20261213.md)，核对两次清洗、划分和 4,000 行测试输入的次序。两套输入的句子和频数相同，逐行匹配却为零。另用未登录的浏览器逐一打开[六组 Hydro 作业、题库、P1013 和课程域首页](../reading/foundations-hydro-20261213.json)。九处最终均显示登录标题，返回目标与所请求路径逐条一致。与[课表第 14–18 行](https://github.com/datawhalechina/learn-python-the-smart-way-v2/blob/9c683d7209e03a55fe6fba55a713c4cbfbd855f3/docs/Schedule/schedule.md#L14-L18)对照，未登录、加入或认领，没有取得题面。
 
 2026-12-13 另对回[第一版八张配图、两份曲线输出与六个 Notebook 版本](../reading/p2s-first-edition-20261213.md)。按不同位置的约定比较 605 组求和输入，另核 399 对列表和成绩记录的对应关系、文件游标与两种导入。讲者保留的六份材料没有出现六个作业 ID，未补记为原站题面。
