@@ -1,5 +1,13 @@
 # 执行规格与进度
 
+## 2026-12-12 对话程序怎样换一种问法
+
+从[第 105 节](http://127.0.0.1:4305/llm-from-zero/zh-cn/course/01-understanding-models/model-and-product#same-input)进入 [ELIZA 带读](http://127.0.0.1:4305/llm-from-zero/zh-cn/papers/eliza#next-key)与 [Lab200](http://127.0.0.1:4305/llm-from-zero/zh-cn/labs/script-state#choose-word)。只改排序，26 种结构中仅两种会选到不同的词。另从[时间轴、论文与转录](reading/history-eliza-20261212.md)核到正文假设的 5 分与附录的 2 分。已把[模 7 演示错位后的另一条规则](reading/mod7-alternatives-20261212.md)记入研究记录，复算了 1,260 行分数，尚未写入读者练习。
+
+两版网页输入 `e08fa5d17`，625 项测试通过。各核 552 页、13,037 处站内链接、306 个源码入口。两版合计复查 288 次回复，691 组搜索的命中集合与前 16 名顺序一致。普通版实取 192 个实验 ZIP，分包的 29 个独立附件仅作本地预演。修正了深色回复对比度，并把续读改动说明移到对应审校记录，恢复五个历史包固定的署名文件。[实测与来源范围](first-edition-review/script-state.md)
+
+本地目录 `C:/Users/___/AppData/Local/llm-from-zero/previews/script-state-theme-20261212`，包含 `normal` 与 `pages-DIQ92P`。[本地分包预览](http://127.0.0.1:4306/llm-from-zero/zh-cn/labs/script-state) · [首版台账](first-edition-remaining-20261021.md)。保留原始语音分发、六组 Hydro 作业与调试原文、冻结复验及正式发布的未完成状态。
+
 ## 2026-12-12 从展开的长答案接着读
 
 打开[第十六编的理解与生成课](http://127.0.0.1:4300/llm-from-zero/zh-cn/course/16-multimodal/unified-multimodal)，展开第五题，读到中间的公式后离开。从[我的阅读与收藏](http://127.0.0.1:4300/llm-from-zero/zh-cn/reading)返回时，会重新展开这一题并尽量回到原段。手动收起和指定小节分别处理。已修复滚动后立即离开的进度丢失。[实测与复查入口](first-edition-review/answer-return.md)
