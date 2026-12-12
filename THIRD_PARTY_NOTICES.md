@@ -9,7 +9,7 @@
 - 协议：https://creativecommons.org/licenses/by-nc-sa/4.0/
 - 导入清单及原始文件校验值：`research/easy-vibe-import.json`。
 
-复用章节导读、阅读进度/位置恢复、书签工具与基础阅读样式。修改包括：项目品牌、课程结构、导航、本地存储命名、字体与行距、键盘可操作性；增加课程/模型/原文/实验关联和本地搜索。首页的 LearningHome.vue 从 HomeFeatures.vue 与 home/HomeSection.css 改编容器宽度、分区、字号层级和移动端间距；内容、四个学习入口和导航为本课程重新组织。保留共享 VitePress 导航与键盘焦点提示，新增按文章信息生成的目录与本地收藏页。ReadingProgress.vue 增加了切换文章前保存位置、展开链接所指小节的处理。配套的 readingPosition.js 通过章节、折叠框与段落定位阅读位置，适应字号和屏幕宽度变化。
+复用章节导读、阅读进度/位置恢复、书签工具与基础阅读样式。修改包括：项目品牌、课程结构、导航、本地存储命名、字体与行距、键盘可操作性；增加课程/模型/原文/实验关联和本地搜索。首页的 LearningHome.vue 从 HomeFeatures.vue 与 home/HomeSection.css 改编容器宽度、分区、字号层级和移动端间距；内容、四个学习入口和导航为本课程重新组织。保留共享 VitePress 导航与键盘焦点提示，新增按文章信息生成的目录与本地收藏页。
 
 没有复制原站作者身份、用户故事、备案信息、赞助或组织背书。上游完整快照仅存于本地 `.references/`，不随本仓库发布。
 
