@@ -24,6 +24,7 @@ related:
   - paper-gpt-2
   - paper-gpt-3
   - lab-gpt-early
+  - paper-eliza
   - model-gpt-oss
   - course-decoder-block
 sources:
@@ -128,6 +129,8 @@ M表示百万。规模增加并不只靠层数，隐藏宽度、头数等也变�
 模型规模增大与利用示例能力增强有不少正向证据，也有边界。LAMBADA的zero/one/few准确率为76.2/72.5/86.4；一个示例没有保证改善。它的zero与one/few格式还有差别，不能解释成只改变了一个纯粹的K变量。SuperGLUE测试集few-shot总体71.8，WiC只有49.4。两位加法接近满分，也不意味着五位加法可靠，后者表3.9仅9.3%。[GPT-3 §3及表3.9](https://arxiv.org/abs/2005.14165v4)
 
 想知道“多给例子后答对得更多”和“会利用例子推断规则”相差多远，可以试试[模 7 实验的前两题](../labs/gpt-early#mod7)。网页让你只换演示顺序，或只打乱输入与答案的配对，比较同一组参数在同一道题上有没有改选。
+
+还可以做一个反向检查。先读[ELIZA 怎样轮换答法](/zh-cn/papers/eliza#which-memory)，再看[三句留言实验](/zh-cn/labs/script-state#change-number)。即使没有在输入里放新例子，只改程序记下的回复序号，下一次输出也会变化。研究 GPT 怎样利用上下文时，除了固定权重，也要核对应用究竟送进了哪些示例，是否在模型外改写了回复。
 
 ## 参数、存储和训练量不能混成一个数
 
