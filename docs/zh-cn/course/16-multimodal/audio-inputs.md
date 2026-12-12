@@ -1126,6 +1126,8 @@ python padding_check.py --width 11 --pad -20
 
 这里使用 [PyTorch MultiheadAttention](https://docs.pytorch.org/docs/2.8/generated/torch.nn.MultiheadAttention.html)。布尔 `key_padding_mask` 以 `True` 表示忽略，所以程序把“有效位置”数组逐项取反后再传入。若[验证时模型已切换到评估模式](/zh-cn/course/04-neural-networks/validation-modes-and-regularization#change-neighbor)，这个步骤仍然需要自己处理。
 
+最后，把“这一帧是补出来的吗”换成“这一句是谁读的”。即使有效帧全部算对，如果想知道模型能否处理陌生人的发音，还要检查说话人是否跨过了训练和验证的边界。[Lab10 的朗读练习](../../labs/document-splits#new-speaker)把这两种计数放在了一起。
+
 ### 7.6 给固定模型保留它原本的输入协议
 
 这些算例帮助我们理解mask，却不意味着可以给任何模型随手加一份mask。所核固定Whisper的 `AudioEncoder.forward()` 接收特征张量，没有任意长度的padding mask参数；它还检查卷积后的形状是否与位置嵌入一致。

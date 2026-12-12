@@ -17,6 +17,15 @@ related:
 hardware: Python 3.10 或更新版本，CPU 与标准库，无需下载模型
 code: labs/10-evaluation/split_grid.py
 sources:
+  - title: LeeDL 第二次作业及公开语音划分
+    url: https://github.com/datawhalechina/leedl-tutorial/blob/42006a081f7bd9b977bd830cc6baa9c83b1dfa07/Homework/HW2_Classification/HW2_Classification.ipynb
+    version: 2026-12-13，核对第 8、18、20 格的划分种子、比例及记录数量。
+  - title: libriphone v1.0 处理包
+    url: https://github.com/xraychen/shiny-robot/releases/tag/v1.0
+    version: 2026-12-13，核对划分表、标签表、特征条目及部分封装长度。
+  - title: torchaudio 的 LibriSpeech 文件编号解析
+    url: https://github.com/pytorch/audio/blob/v2.8.0/src/torchaudio/datasets/librispeech.py#L45-L51
+    version: v2.8.0，核对说话人、章节和语句三个字段。
   - title: Python itertools.combinations
     url: https://docs.python.org/3/library/itertools.html#itertools.combinations
     version: 2026-12-10，核对按输入位置取组合的顺序及组合数量。
@@ -27,6 +36,7 @@ sources:
 
 <script setup>
 import DocumentSplits from '../../.vitepress/theme/components/DocumentSplits.vue'
+import SpeakerSplits from '../../.vitepress/theme/components/SpeakerSplits.vue'
 </script>
 
 # Lab10 只认文档编号，70 种分法能拿几次满分
@@ -163,6 +173,53 @@ print("预测改变", flips, "两套规则各答对", *totals)
 仍在有 `labs` 的目录执行 `python -X utf8 labs/10-evaluation/compare_ties.py`。前两行应是 `16 8` 和 `8 38`，对应上表的两行。末行会看到 `48` 和两个 `184`。这里能用 B、C 的首字母数出标签 1 的票数，是因为开头那张表固定了每本教材的类别。程序只在训练平票且查不到编号时替换预测。
 
 想把这个检查用到更大的语料上，先看[OLMo 版本之间有哪些差别](/zh-cn/models/olmo-history#_1-从哪一个-olmo-开始看)，再对照[报告怎样检查评测材料是否出现过](/zh-cn/papers/olmo-2#_8-未见过的评测-要核到题目划分)。给一段重复文字换个文件名，按文件名算的交集会怎样变？内容完全相同的两段，换名后仍应作为一对重复报告。
+
+## 换了一句话，还是换了一个人 {#new-speaker}
+
+换成五位同学朗读的十句话。每个格子是一句话，每个短条是一帧。这里把长度缩成几个小数字，方便你手算。先把同一句话当成一条记录，不管它有几帧。
+
+**找第 5 人的三句话。** 按句分的时候，其中两句进了训练集，另一句进了验证集。切到“按人分”，再看这三句话去了哪里。
+
+<SpeakerSplits />
+
+两种分法都先取八成。按句分，十句取八句，剩下两句验证。按人分，五个人取四个人，剩下的人读了三句，验证集就有三句。点“换个顺序”，让种子变成 0。这次两种分法都剩两句。先猜验证集的总帧数会不会相同，再点两个按钮核对。
+
+::: details 同样两句话，为什么一边有 11 帧，另一边只有 4 帧？
+第一种分到两位同学的两句，分别有 3 和 8 帧。第二种把第 4 人的两句全部留下，分别有 1 和 3 帧。如果按帧计算准确率，一条较长的语句会贡献更多次判断。如果想让每位同学同等重要，还得把每个人的分数先算出来，再取平均。
+:::
+
+### 用公开数据核对一次 {#speaker-counts}
+
+[下载说话人划分练习](/labs/speaker-split/speaker-split.zip)，解压后进入 `speaker-split` 文件夹。先运行前两条命令，分别对照图中的两种顺序。第三条会做六项离线检查。只用 Python 标准库。
+
+~~~sh
+python speaker_split.py
+python speaker_split.py --seed 0
+python test_speaker_split.py
+~~~
+
+看编号 `2-21-0001`。它表示第 2 人、第 21 章、第 1 句。默认按句划分时，这位同学在训练集中读的是第 20 章。只检查整串编号是否重复，看不到这层联系。
+
+现在把同样的问题放进[一份逐帧音位分类作业](https://github.com/datawhalechina/leedl-tutorial/blob/42006a081f7bd9b977bd830cc6baa9c83b1dfa07/Homework/HW2_Classification/HW2_Classification.ipynb)。它要判断一小段声音对应什么音位。说话人的编号在这里用来检查数据划分。想看看把长短不同的语句凑成一批时，补出的帧会怎样影响结果，可以接着看[第 1608 节](../course/16-multimodal/audio-inputs#same-two-frames)。
+
+下面这条可选命令会联网。程序只读[公开压缩包](https://github.com/xraychen/shiny-robot/releases/tag/v1.0)的两段数据，合计约 1.2 MB。先核对摘要，再从训练划分表、标签表和文件名中数语句与帧。若网络不支持分段下载，可读包中说明，改用已有的同版 ZIP。
+
+~~~sh
+python speaker_split.py --fetch
+~~~
+
+按原作业的种子 1337 打乱语句，再把相同记录按人重分一次，得到下表。两次都只用有标签的 4,286 条记录，保留原测试集。
+
+| 一开始打乱什么 | 验证句数 | 验证人数 | 其中训练时见过的人数 | 验证帧数 |
+| --- | ---: | ---: | ---: | ---: |
+| 语句 | 858 | 227 | 227 | 527,790 |
+| 说话人 | 797 | 50 | 0 | 504,607 |
+
+第一行的 858 句都没有在训练集中出现过。它们的说话人却全都出现过，其中 846 句连说话人和章节的组合都见过。第二行可以用来考察新说话人。换分法同时改变了验证的人、句子和帧数。单看这张表，还无法判断模型在两种条件下各能答对多少。
+
+::: details 讲义里写了 4,268 条，为什么这里按 4,286 条算？
+[第 10 页](https://speech.ee.ntu.edu.tw/~hylee/ml/ml2022-course-data/hw2_slides%202022.pdf#page=10)确实写了 4,268。我们用实际文件核对了三份名单。训练划分里的编号、标签表里的编号、特征文件名去掉扩展名之后的编号完全吻合，都是 4,286 个。按语句划分得到的 3,428 条训练记录与 858 条验证记录也和作业保存的输出相符。
+:::
 
 ## 三个追问
 
