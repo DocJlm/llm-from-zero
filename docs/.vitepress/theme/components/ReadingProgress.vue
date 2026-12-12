@@ -53,7 +53,7 @@
 <script setup>
 import { computed, nextTick, ref, shallowRef, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vitepress'
-import { currentPosition, destination } from '../utils/readingPosition.js'
+import { currentPosition, destination, reopenAnswer } from '../utils/readingPosition.js'
 import {
   createReadingBookmarkSnapshot,
   articleBookmarks,
@@ -86,7 +86,8 @@ function placeControl() {
 let drag = null
 let skipNextClick = false
 
-const currentPath = () => articlePath(window.location.pathname)
+// VitePress can change the URL while the old article is still on screen.
+const currentPath = () => articlePath(route.path)
 
 const getClientStorage = () => {
   try {
@@ -111,7 +112,10 @@ const updateActiveSection = () => {
   let current = ''
 
   for (const heading of headings) {
-    if (heading.getBoundingClientRect().top <= 96) {
+    if (heading.closest('details:not([open])')) continue
+    const { top, height } = heading.getBoundingClientRect()
+    if (!height) continue
+    if (top <= 96) {
       current = heading.textContent?.trim() || ''
     } else {
       break
@@ -216,6 +220,32 @@ const updateProgress = () => {
 
 const articleRoot = () => document.querySelector('.vp-doc h1')?.parentElement
 
+function flushPending(path) {
+  if (!saveTimer && !clickSaveTimer) return
+  clearBookmarkSaveTimer()
+  clearClickSaveTimer()
+  saveBookmark(path)
+}
+const onPageHide = () => flushPending(currentPath())
+
+function onAnswerToggle(event) {
+  if (event.target.tagName === 'DETAILS' && event.target.parentElement === articleRoot()) {
+    updateProgress()
+  }
+}
+
+// A closed details element can report coordinates for an invisible heading.
+// Expose only the explicitly linked section, before the router measures it.
+function revealLinkedSection() {
+  if (!route.hash) return
+  const heading = document.getElementById(route.hash.slice(1))
+  const box = heading?.parentElement
+  if (box?.tagName !== 'DETAILS' || box.open || box.parentElement !== articleRoot() ||
+      !heading.matches('h2, h3, h4')) return
+  box.open = true
+  heading.focus({ preventScroll: true })
+}
+
 // Late-loading examples may change the height above the passage after the first
 // scroll. Keep the original landmark only for this visit and only until user input.
 let resizeObserver = null
@@ -269,6 +299,7 @@ const restoreBookmark = async () => {
   for (const event of intentEvents) window.addEventListener(event, stopRestoring, { capture: true, passive: true })
   await nextTick()
   if (epoch !== restoreEpoch) return
+  revealLinkedSection()
   restoreTimer = window.setTimeout(() => {
     restoreTimer = null
     if (path !== currentPath()) {
@@ -288,13 +319,14 @@ const restoreBookmark = async () => {
       return
     }
     const article = articleRoot()
+    const answer = reopenAnswer(article, saved)
     const align = () => {
       if (epoch !== restoreEpoch) return
       if (currentPath() !== path || window.location.hash || (article && !article.isConnected)) {
         stopRestoring()
         return
       }
-      const top = destination(article, saved, window.innerHeight, window.scrollY, getMaxScrollY())
+      const top = destination(article, saved, window.innerHeight, window.scrollY, getMaxScrollY(), answer)
       if (Math.abs(window.scrollY - top) > 0.5) window.scrollTo({ top, behavior: 'instant' })
       updateProgress()
     }
@@ -372,11 +404,17 @@ onMounted(() => {
   placeControl()
   compact.addEventListener('change', placeControl)
   window.addEventListener('scroll', updateProgress, { passive: true })
+  window.addEventListener('toggle', onAnswerToggle, true)
+  window.addEventListener('pagehide', onPageHide)
+  window.addEventListener('hashchange', revealLinkedSection)
   restoreBookmark()
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', updateProgress)
+  window.removeEventListener('toggle', onAnswerToggle, true)
+  window.removeEventListener('pagehide', onPageHide)
+  window.removeEventListener('hashchange', revealLinkedSection)
   if (scrollTimer) {
     clearTimeout(scrollTimer)
   }
@@ -385,6 +423,9 @@ onUnmounted(() => {
   clearClickSaveTimer()
   compact?.removeEventListener('change', placeControl)
 })
+
+// Snapshot the old DOM before Vue replaces it or removes this control on a navigation page.
+watch(() => route.path, (_, previous) => flushPending(articlePath(previous)), { flush: 'sync' })
 
 watch(
   () => route.path,

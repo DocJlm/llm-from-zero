@@ -2,6 +2,12 @@
 // The reference line clears the default theme's sticky navigation at all breakpoints.
 const referenceY = height => Math.min(128, height / 2)
 const section = el => /^H[1-3]$/.test(el.tagName) && !!el.id
+const validOffset = ({ fraction, gap }) =>
+  Number.isFinite(fraction) && fraction >= 0 && fraction <= 1 &&
+  Number.isFinite(gap) && gap >= 0 && gap <= 128
+const offset = (distance, height) => ({
+  fraction: Math.min(1, distance / height), gap: Math.max(0, distance - height)
+})
 
 export function normalizePosition(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null
@@ -9,13 +15,44 @@ export function normalizePosition(value) {
   if (typeof heading !== 'string' || !heading || heading.length > 512 ||
       typeof tag !== 'string' || !/^[A-Z][A-Z0-9-]{0,63}$/.test(tag) ||
       !Number.isSafeInteger(ordinal) || ordinal < 0 || ordinal > 10000 ||
-      !Number.isFinite(fraction) || fraction < 0 || fraction > 1 ||
-      !Number.isFinite(gap) || gap < 0 || gap > 128) return null
-  return { heading, tag, ordinal, fraction, gap }
+      !validOffset(value)) return null
+  const pos = { heading, tag, ordinal, fraction, gap }
+  const inner = value.inside
+  if (tag === 'DETAILS' && gap === 0 && inner && !Array.isArray(inner) &&
+      Number.isSafeInteger(inner.index) && inner.index > 0 && inner.index <= 10000 &&
+      Number.isInteger(inner.stamp) && inner.stamp >= 0 && inner.stamp <= 0xffffffff &&
+      validOffset(inner)) {
+    const { index, stamp, fraction, gap } = inner
+    pos.inside = { index, stamp, fraction, gap }
+  }
+  return pos
 }
 
-// Only direct children of the Markdown article participate. In particular, an h3
-// inside an interactive example must not change the identity of the next paragraph.
+// Identical summaries are common. Guard against reusing a position in an edited
+// answer without persisting the answer itself. This is a change hint, not a proof.
+function answerStamp(box) {
+  let hash = 2166136261
+  for (const child of box.children) {
+    const text = child.tagName + ':' + child.textContent.replace(/\s+/g, '') + '\n'
+    for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619)
+  }
+  return hash >>> 0
+}
+
+function answerPosition(box, y) {
+  if (box.children[0]?.tagName !== 'SUMMARY') return
+  let inside
+  for (let i = 1; i < box.children.length; i++) {
+    const { top, height } = box.children[i].getBoundingClientRect()
+    if (height <= 0) continue
+    if (top > y) break
+    inside = { index: i, ...offset(y - top, height) }
+  }
+  if (inside) return { ...inside, stamp: answerStamp(box) }
+}
+
+// The outer landmark uses direct article children only. A heading inside
+// a solution must never change the identity of a later paragraph.
 export function describePosition(block, y) {
   if (!block) return null
   const { top, height } = block.getBoundingClientRect()
@@ -29,7 +66,9 @@ export function describePosition(block, y) {
   if (!heading) return null
   return normalizePosition({
     heading: heading.id, tag: block.tagName, ordinal,
-    fraction: Math.min(1, (y - top) / height), gap: Math.max(0, y - top - height)
+    ...offset(y - top, height),
+    inside: block.tagName === 'DETAILS' && block.open && y < top + height
+      ? answerPosition(block, y) : undefined
   })
 }
 
@@ -53,20 +92,42 @@ export function currentPosition(article) {
   return describePosition(previous, y)
 }
 
-export function destination(article, saved, viewportHeight, scrollY, limit) {
-  const clamp = n => Math.max(0, Math.min(limit, Math.round(n)))
-  const pos = normalizePosition(saved.position)
-  if (!article || !pos || saved.scrollY <= 0) return clamp(saved.scrollY)
-  const heading = Array.from(article.children).find(el => section(el) && el.id === pos.heading)
-  if (!heading) return clamp(saved.scrollY)
-  const guide = referenceY(viewportHeight)
+function findBlock(heading, pos) {
   let ordinal = 0
   for (let el = heading; el; el = el.nextElementSibling) {
     if (el !== heading && section(el)) break
-    if (el.tagName !== pos.tag || ordinal++ !== pos.ordinal) continue
-    const { top, height } = el.getBoundingClientRect()
-    if (height > 0) return clamp(scrollY + top + pos.fraction * height + pos.gap - guide)
-    break
+    if (el.tagName === pos.tag && ordinal++ === pos.ordinal) return el
+  }
+}
+
+const findHeading = (article, pos) =>
+  Array.from(article.children).find(el => section(el) && el.id === pos.heading)
+
+// Open once, before measuring the new scroll limit. A resize must never reopen
+// a solution that the reader has just closed.
+export function reopenAnswer(article, saved) {
+  const pos = normalizePosition(saved.position)
+  if (!article || !pos?.inside || saved.scrollY <= 0) return
+  const box = findBlock(findHeading(article, pos), pos)
+  if (box?.children[0]?.tagName !== 'SUMMARY' || !box.children[pos.inside.index] ||
+      answerStamp(box) !== pos.inside.stamp) return
+  box.open = true
+  return box.children[pos.inside.index]
+}
+
+export function destination(article, saved, viewportHeight, scrollY, limit, answer) {
+  const clamp = n => Math.max(0, Math.min(limit, Math.round(n)))
+  const pos = normalizePosition(saved.position)
+  if (!article || !pos || saved.scrollY <= 0) return clamp(saved.scrollY)
+  const heading = findHeading(article, pos)
+  if (!heading) return clamp(saved.scrollY)
+  const guide = referenceY(viewportHeight)
+  const block = findBlock(heading, pos)
+  if (block) {
+    const inside = pos.inside && block.open && answer && block.children[pos.inside.index] === answer
+    const { top, height } = (inside ? answer : block).getBoundingClientRect()
+    const { fraction, gap } = inside ? pos.inside : pos
+    if (height > 0) return clamp(scrollY + top + fraction * height + gap - guide)
   }
   // A removed block must not turn into one from the following section.
   return clamp(scrollY + heading.getBoundingClientRect().top - guide)

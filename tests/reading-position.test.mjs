@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {
   getReadingBookmarkKey, createReadingBookmarkSnapshot, readReadingBookmark, writeReadingBookmark
 } from '../docs/.vitepress/theme/utils/readingBookmark.js'
-import { describePosition, destination, normalizePosition } from '../docs/.vitepress/theme/utils/readingPosition.js'
+import { describePosition, destination, normalizePosition, reopenAnswer } from '../docs/.vitepress/theme/utils/readingPosition.js'
 
 function article(rows) {
   const children = rows.map(([tagName, id, top, height]) => ({
@@ -78,4 +78,69 @@ test('a foreign path, invalid JSON and future records are ignored',()=>{
   for(const text of ['{',JSON.stringify({...saved,path:'/wrong'}),JSON.stringify({...saved,version:2})]){
     assert.equal(readReadingBookmark({getItem:()=>text},'/read'),null)
   }
+})
+
+function solutions(open, top, height) {
+  const page=article([['H2','tasks',-640,36],['DETAILS','',-520,72],['DETAILS','',-420,1700]])
+  page.children.slice(1).forEach((box,i)=>{
+    box.open=open
+    box.children=article([
+      ['SUMMARY','',-405,36],['H3','steps',-260,44],
+      ['P','',-155,85],['P','',top,height],['P','',top+height+16,40]
+    ]).children
+    const texts=['展开完整解答','计算步骤','先写出分母','只算有回答的题目 '+i,'再算一次']
+    box.children.forEach((child,j)=>{ child.textContent=texts[j] })
+  })
+  return page
+}
+
+test('a solution restores only the selected panel and follows its inner paragraph across reflow',()=>{
+  const pos=describePosition(solutions(true,103,100).children[2],128)
+  assert.equal(pos.ordinal,1)
+  assert.equal(pos.inside.index,3)
+  assert.equal(pos.inside.fraction,0.25)
+  assert.ok(!JSON.stringify(pos).includes('题目'))
+  const storage=new Map()
+  const adapter={setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.get(k)}
+  writeReadingBookmark(adapter,{...saved,position:pos})
+  const record=readReadingBookmark(adapter,'/read')
+  assert.deepEqual(record.position,pos)
+  const changed=solutions(false,1200,240)
+  const inner=reopenAnswer(changed,record)
+  assert.equal(inner,changed.children[2].children[3])
+  assert.equal(changed.children[1].open,false)
+  assert.equal(changed.children[2].open,true)
+  assert.equal(destination(changed,record,860,0,2500,inner),1132)
+  changed.children[2].open=false
+  assert.equal(destination(changed,record,860,0,2500,inner),destination(changed,record,860,0,2500))
+  assert.equal(changed.children[2].open,false)
+})
+
+test('a summary, a closed solution or the space after it cannot cause an automatic reveal',()=>{
+  const box=solutions(true,103,100).children[2]
+  for (const y of [-398,-341,1284]) assert.equal(describePosition(box,y).inside,undefined)
+  const gap=describePosition(box,212)
+  assert.equal(gap.inside.gap,9)
+  const changed=solutions(false,500,140)
+  const record={...saved,position:gap}
+  assert.equal(destination(changed,record,860,0,2000,reopenAnswer(changed,record)),521)
+  box.open=false
+  assert.equal(describePosition(box,128).inside,undefined)
+})
+
+test('old, edited, missing and malformed answers cannot open a neighboring solution',()=>{
+  const pos=describePosition(solutions(true,103,100).children[2],128)
+  const {inside,...outer}=pos
+  const page=solutions(false,1200,240)
+  for(const invalid of [{index:0},{index:2.5},{index:10001},{fraction:1.1},{stamp:'x'},{gap:-1}]){
+    assert.deepEqual(normalizePosition({...pos,inside:{...inside,...invalid}}),outer)
+  }
+  for (const candidate of [outer,{...pos,ordinal:0},{...pos,ordinal:2},{...pos,heading:'gone'},
+    {...pos,inside:{...inside,index:8}}]) {
+    assert.equal(reopenAnswer(page,{...saved,position:candidate}),undefined)
+  }
+  assert.equal(reopenAnswer(page,{...saved,scrollY:0,position:pos}),undefined)
+  page.children[2].children[2].textContent='重写的另一题'
+  assert.equal(reopenAnswer(page,{...saved,position:pos}),undefined)
+  assert.ok(page.children.slice(1).every(box=>!box.open))
 })
