@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 选中的步号、实际保存的张量和补齐后的分母
+
+[第 411 节普通版](http://127.0.0.1:4319/llm-from-zero/zh-cn/course/04-neural-networks/checkpoints-and-resume#choose-and-resume) · [本地分包版](http://127.0.0.1:4320/llm-from-zero/zh-cn/course/04-neural-networks/checkpoints-and-resume#choose-and-resume) · [第 1608 节两帧练习](http://127.0.0.1:4319/llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#same-two-frames)。网页输入 `b696345c1`。第四编实验包保留原训练器，新增两份 CPU 程序。[运行与双站核验](research/first-edition-review/topic-storage.md)覆盖 15 项故障、620 组补齐计算、两版共 268 个控件状态及本地传输。没有公开部署。
+
+[音频作业](research/reading/leedl-hw4-20261213.md)和[回归作业](research/reading/leedl-hw1-20261213.md)各对照了两版 Notebook 及 27 页讲义。没有重训原始任务。仍按[首版剩余范围](research/first-edition-remaining-20261021.md)推进其他图页、外部习题、内容审校和权利检查。Lab114 的听核与音频分发许可分开，公开使用的权限由用户自行核查。
+
+本轮结束时 C、D 盘余量各约 1.6 GiB。继续开发和局部检查前可复用现有预览与 CPU 环境。后续完整构建先核磁盘余量，避免同时堆积两套新构建及归档。原始快照与已记录证据继续保留。
+
 ## 2026-12-13 七处 CPU 环境修订和两处数学教材导航
 
 [普通版安装示例](http://127.0.0.1:4317/llm-from-zero/zh-cn/labs/faithful-cells#download) · [本地分包版](http://127.0.0.1:4318/llm-from-zero/zh-cn/labs/faithful-cells#download) · [新环境、命令和两站核验](research/first-edition-review/numpy-cpu-setup.md)。网页输入 `611b021a6`，保留 Lab122 第二版原包，另六包已同步依赖或说明及校验值。重新解压运行了七项读者练习。Lab150 通过 29 步短检查，24 个请求中格式合格与整卡正确仍为零。637 项自动测试通过，196 个现用 ZIP 及两站链接、搜索、公式、安装说明已核。本地分包和 748 个地址为预演，未公开。
