@@ -1,10 +1,21 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { compileStyle, parse } from 'vue/compiler-sfc'
 import { chooseKey, replay } from '../docs/.vitepress/theme/utils/scriptState.mjs'
 
 const directory = new URL('../labs/200-script-state/', import.meta.url)
 const { cases, sessions } = JSON.parse(readFileSync(new URL('observed.json',directory)))
+
+test('the dark paper palette is scoped to the example after Vue compiles the selector',()=>{
+  const filename='ScriptState.vue'
+  const raw=readFileSync(new URL('../docs/.vitepress/theme/components/'+filename,import.meta.url),'utf8')
+  const style=parse(raw,{filename}).descriptor.styles[0]
+  const css=compileStyle({filename,id:'data-v-demo',scoped:style.scoped,source:style.content})
+  assert.deepEqual(css.errors,[])
+  assert.match(css.code,/\.dark\s+\.script-state\[data-v-demo\]\s*\{[^}]*--sheet:/)
+  assert.doesNotMatch(css.code,/\.dark\s*\{[^}]*--sheet:/)
+})
 
 test('two keyword structures expose the difference between the stack and a full sort',()=>{
   assert.equal(cases.length,26)

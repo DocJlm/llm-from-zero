@@ -72,7 +72,7 @@ watch([scene, sorted, exampleRank], () => { turn.value = 0 })
   line-height: 1.6;
   color: var(--vp-c-text-1);
 }
-:global(.dark) .script-state { --ink: #8ce6cd; --wash: #193b35; --strike: #ffac93; --sheet: #1d2023; }
+.dark .script-state { --ink: #8ce6cd; --wash: #193b35; --strike: #ffac93; --sheet: #1d2023; }
 .control, .actions, label, .line, .queue { display: flex; align-items: center; flex-wrap: wrap; }
 .control { gap: .1em 1.2em; background: var(--vp-c-bg-soft); padding: .6em 1em; font-size: .9em; }
 label { gap: .5em; min-height: 44px; cursor: pointer; }
@@ -92,7 +92,7 @@ input { width: 1.2em; height: 1.2em; accent-color: var(--ink); }
 .tile.won { border-color: var(--ink); color: var(--ink); background: var(--wash); font-weight: 700; }
 .tile.skipped { text-decoration: line-through 2px; color: var(--strike); }
 .answer { padding: .75em 1em; border-left: 3px solid var(--ink); background: var(--wash); }
-.slot { color: var(--ink); }
+.slot { color: var(--ink); text-wrap: balance; }
 .reply { margin-top: .4em; overflow-wrap: anywhere; font-weight: 600; }
 .actions { gap: .4em 1em; margin-top: 1em; }
 button { min-height: 44px; padding: .45em .9em; color: var(--sheet); background: var(--ink); border-radius: 5px; font-weight: 600; }
