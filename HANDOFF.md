@@ -1,5 +1,7 @@
 # 《零基础入门大模型》换机交接
 
+2026-12-13 [四次翻过 17 编及跨屏续读](research/first-edition-review/course-pass.md)。两版均从课程目录到模型目录、再反向核 180 节课。共 724 次翻页，18 次跨宽度返回，逐页对回 554 页的 20,714 个公式节点。第 1612 至 1615 节另等实验实际就绪再核，保留首次取数差异。[两版翻译作业的 24 组补齐对照](research/reading/leedl-hw5-padding-20261213.md)已复跑。网页输入仍为 `f91971923`。
+
 ## 2026-12-13 第 802 节双语配对与 Lab34 补充包
 
 从[本地普通版](http://127.0.0.1:4313/llm-from-zero/zh-cn/course/08-data-pretraining/data-cleaning-dedup#parallel-cards)或[本地分包版](http://127.0.0.1:4314/llm-from-zero/zh-cn/course/08-data-pretraining/data-cleaning-dedup#parallel-cards)进入，切到“按英文”第三种。六个译文都相同，却有两张卡的校对记录会错配。另核[台大课堂版 111 格与两份留存数据](research/reading/leedl-hw5-split-20261213.md)及[问号、感叹号使两种计数分开的原因](research/reading/leedl-hw5-overlap-20261213.md)。两列分开查命中 49 行，实际完整配对为 42 行。
