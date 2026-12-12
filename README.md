@@ -15,6 +15,7 @@ easy-vibe 是中文讲解方式和网站展现形式的参考。本书的课程�
 | `docs/zh-cn` | 系统课程、模型专题、论文与博客带读、实验说明 |
 | `docs/.vitepress` | VitePress / Vue 网站配置与交互组件 |
 | `labs` | 教学代码、配置和已保存的实验产物 |
+| [`publishing`](publishing/README.md) | 本地分包复核、手动发布说明和地址检查 |
 | `research/manifests` | 来源版本与文件清单 |
 | `research/reading` | 阅读范围、技术笔记、草稿与验收证据 |
 | `research/implementation-log.md` | 制作进度与实际验证范围 |
