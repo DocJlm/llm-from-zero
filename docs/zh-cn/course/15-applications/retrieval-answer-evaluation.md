@@ -10,6 +10,7 @@ prerequisites:
     title: 把检索和有依据的回答接起来
     link: /zh-cn/course/15-applications/retrieval-grounded-answers
 related:
+  - lab-latent-index
   - course-delivering-a-debuggable-assistant
   - course-agent-control-loop
   - course-designing-task-evaluation
@@ -205,6 +206,8 @@ $$
 最后一行没有凭空补两份资料。本章P@6仍除以6，缺少的两个位置没有提供命中；不是改算返回集合内部的3/4。若某个系统定义的是返回集合precision，可以另报3/4，但不要还把它标成相同配方的P@6。
 
 这些分数只讨论记录标签。即使找到一份已经充分回答问题的资料，记录级Recall仍可能小于1；反过来，找到所有相关记录，也不保证回答把它们用对。
+
+有时两种方法在同一题上都命中十篇，前十名却只重合五篇。试着把截取位置从第十名移到第五名，查查哪几篇相关文档会交给下游。[逐题比较两张榜单](/zh-cn/labs/latent-index#same-count)
 
 ### 3.2 第一份相关材料在第二名，会得到多少分
 

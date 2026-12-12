@@ -17,7 +17,7 @@ related: [lab-latent-index, model-bge, course-retrieval-vectors, lab-reading-roo
 sources:
   - title: Deerwester 等，Indexing by Latent Semantic Analysis
     url: https://www.stat.cmu.edu/~cshalizi/350/2008/readings/Deerwester-et-al.pdf
-    version: JASIS 1990 年第 41 卷第 6 期，第 396–399 页及第 405–406 页附录，表 2 和图 1–2
+    version: JASIS 1990 年第 41 卷第 6 期，第 396–404 页及第 405–406 页附录，表 2 和图 1–6
   - title: 作者文献页
     url: https://www.microsoft.com/en-us/research/publication/indexing-by-latent-semantic-analysis/
     version: 题名、作者和发表信息
@@ -100,4 +100,14 @@ $$
 
 </details>
 
-这个演示特意挑选了适合二维展示的题名和词。把它用到自己的资料库，要另留查询和相关性判断，比较不同维数的检索结果。今天的 [BGE 编码器](/zh-cn/models/bge)可以用训练得到的网络处理新句子。两条路线都值得追问，换了计算向量的规则，原来那批资料还能直接拿来比较吗？在[检索向量课](/zh-cn/course/15-applications/retrieval-vectors)里继续。
+## 九篇题名之外，作者怎样做两套评测 {#collections}
+
+打开第 401 页的图 4。横轴是已经找回多少相关文档，纵轴是找到的文档中有多少相关。想象某题有十篇相关文档，按名次读到第五篇相关文档时，召回率达到一半。若此时一共读了八篇，查准率就是 5/8。横轴上同一个位置，可以这样比较两套方法各自要读多少篇。
+
+在 MED 上，作者对 1,033 篇文档和 30 个查询进行比较。论文第 400 页报告的平均查准率，100 维索引约为 0.51，词项匹配约为 0.45。图 5 又把横轴换成了方向数。读图时别把“多找回一些相关文档”和“多用几个方向”当作同一个操作。[原文第 400–402 页](https://www.stat.cmu.edu/~cshalizi/350/2008/readings/Deerwester-et-al.pdf#page=10)
+
+换到 1,460 篇文档的 CISI，作者用前 35 个查询重做比较。两种方法使用同一份 5,135 项词表时，平均查准率都约为 0.11。作者又把潜在语义索引的词表换成 SMART 所用的 5,019 项，两者的结果都约为 0.14。若只报 0.11 和 0.14，读者很容易把词表变化带来的差异也算到检索方法头上。[原文第 403–404 页](https://www.stat.cmu.edu/~cshalizi/350/2008/readings/Deerwester-et-al.pdf#page=13)
+
+本书用自己的词表规则重算了这两套集合的 65 道查询。你可以先[找出两份前十名单换了哪些文档](/zh-cn/labs/latent-index#same-count)，再看方法比较时应该固定哪些条件。
+
+图 1 的演示特意挑选了适合二维展示的题名和词。把它用到自己的资料库，要另留查询和相关性判断，比较不同维数的检索结果。今天的 [BGE 编码器](/zh-cn/models/bge)可以用训练得到的网络处理新句子。两条路线都值得追问，换了计算向量的规则，原来那批资料还能直接拿来比较吗？在[检索向量课](/zh-cn/course/15-applications/retrieval-vectors)里继续。

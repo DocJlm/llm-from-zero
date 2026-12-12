@@ -12,15 +12,22 @@ prerequisites:
   - id: course-lexical-retrieval
     title: 先做一个不用神经网络的检索器
     link: /zh-cn/course/15-applications/lexical-retrieval
-related: [paper-latent-index, course-retrieval-vectors, model-bge, lab-reading-room-retrieval]
+related: [paper-latent-index, course-retrieval-answer-evaluation, course-retrieval-vectors, model-bge, lab-reading-room-retrieval]
 sources:
   - title: Indexing by Latent Semantic Analysis
     url: https://www.stat.cmu.edu/~cshalizi/350/2008/readings/Deerwester-et-al.pdf
-    version: 第 396–399 页九份题名、图 1 的余弦条件、第 405–406 页的分解与重建
+    version: 第 396–399 页九份题名、图 1、第 400–404 页的评测和第 405–406 页的附录
+  - title: 格拉斯哥大学 MED 检索集合
+    url: https://ir.dcs.gla.ac.uk/resources/test_collections/medl/
+    version: 1,033 篇，30 个查询，归档及各文件的 SHA-256 见逐题记录
+  - title: 格拉斯哥大学 CISI 检索集合
+    url: https://ir.dcs.gla.ac.uk/resources/test_collections/cisi/
+    version: 1,460 篇，取编号 1–35 的查询，按原始相关性编号复算
 ---
 
 <script setup>
 import LatentIndex from '../../.vitepress/theme/components/LatentIndex.vue'
+import RankedDocuments from '../../.vitepress/theme/components/RankedDocuments.vue'
 </script>
 
 # 多留一个方向，为什么反而漏掉两篇
@@ -65,6 +72,61 @@ python -X utf8 labs/199-latent-index/replay.py --input my-factors.json
 ~~~
 
 程序还会给出 graph 与 c3 的重建值。把这个数与[附录里一处容易抄错的坐标](/zh-cn/papers/latent-index#appendix-check)对照，看看两位小数的输入能把结果推到哪里。
+
+## 两份榜单都命中十篇，读到的材料相同吗 {#same-count}
+
+换到格拉斯哥大学保存的两套检索资料。先看 MED 第 1 题。两边都取前十名，左边按照原始词频向量的余弦排序，右边先投影到 100 维再按余弦排序。两份榜单的前十名全都有相关标注。
+
+先在左边找到 72 号，看看右边有没有它。再找 169 号，它的名次变了吗？把“查看前几名”改到 5，观察 169 号会归入哪一组。
+
+<RankedDocuments />
+
+<details class="check-question"><summary>第 1 题里，169 号怎么从“两边都有”变成了“投影后新增”？</summary>
+
+它在词频榜排第十，在投影榜排第二。看前十时，两边都有它。只看前五时，词频榜的第十名没有机会交给下游，投影榜的第二名可以交过去。两份前十名单共有 5 个编号，缩到前五后只剩 15 和 513 两个共同编号。缩短名单就会改变这道题可用的材料。
+
+</details>
+
+再试 MED 第 12 题，保留 100 维，取前十名。词频榜有 4 篇命中，投影榜为 0。这道题有 9 篇已标相关文档，投影榜的第一篇相关文档排在第 26 位。前十的记录只能告诉你这十个位置没有命中。要查到第 26 位，需读包内记录里的 `positive_ranks`，它保存全部已标相关文档的名次。
+
+## 从三篇命中到六篇，分母怎样选 {#recall-denominator}
+
+选 CISI 第 11 题，100 维，查看前十名。词频榜有 3 个命中，投影榜有 6 个。投影榜少了 1089 号，又多了 1095、1098、372、1099 四篇。算净变化时，记得扣掉那一篇。
+
+| 问题 | 词频榜 | 100 维投影榜 |
+| --- | ---: | ---: |
+| 十个位置有多少命中，P@10 | 3/10 | 6/10 |
+| 全库这道题的 127 篇已标相关文档中找回多少，Recall@10 | 3/127 | 6/127 |
+| 第一篇相关文档在第几名 | 6 | 1 |
+
+这里把每份榜单与同一份相关性标注对照。没有出现在正例清单里的编号按未命中计。即使找到了同样多的相关文档，读者只看第一条时，体验也可能相差很远。[名次与分母怎样影响检索评测](/zh-cn/course/15-applications/retrieval-answer-evaluation)
+
+下面把每一题的前十命中数相加。MED 每种方法占 $30\times10=300$ 个位置，CISI 占 $35\times10=350$ 个位置。同一文档若对两道题都有用，就有两次命中机会。
+
+| 排序用的向量 | MED 命中数 / 300 | CISI 命中数 / 350 |
+| --- | ---: | ---: |
+| 原词频 | 154 | 70 |
+| 10 维 | 62 | 46 |
+| 20 维 | 79 | 42 |
+| 50 维 | 116 | 54 |
+| 100 维 | 135 | 63 |
+
+在 MED 上从原词频换成 100 维，有 6 题命中数增加，14 题减少，10 题持平。持平的 10 题中，还有 5 题换了命中编号。若要查回答为什么丢掉一条依据，可以先查它的编号是否仍然进了候选，再看它有没有进入生成模型的输入。
+
+## 从下载包复查一题 {#replay-ranking}
+
+下载[两套集合的排名复查包](/labs/latent-index/ranked-documents.zip)。解压后在能看到 `labs` 和 `research` 的目录打开终端。只用 Python 3.10 或更高版本的标准库就能运行下面两条命令。
+
+~~~text
+python -X utf8 labs/199-latent-index/compare_rankings.py --collection MED --query 1 --depth 5
+python -X utf8 labs/199-latent-index/compare_rankings.py --collection CISI --query 11 --dimensions 100
+~~~
+
+输出里的 `kept`、`gained` 和 `lost` 分别列出两边都有、投影后新增和投影后少了的相关编号。完整逐题记录在 `research/reading/lsi-collections-20261212.json`。查 MED 第 12 题的第一个相关名次时，依次找到 `collections`、`MED`、`results`、`100` 和 `records`，在 `query` 为 12 的记录中读 `positive_ranks` 的第一项。
+
+若要从原始资料重算，需要 NumPy。包内 `labs/199-latent-index/RANKINGS.md` 说明怎样从格拉斯哥大学取回原件、核对摘要并查回全部 3,250 个前十位置。[MED 下载页](https://ir.dcs.gla.ac.uk/resources/test_collections/medl/) · [CISI 下载页](https://ir.dcs.gla.ac.uk/resources/test_collections/cisi/)
+
+本次计算把连续英文字母转成小写词，只保留至少在两篇、最多在一半文档里出现的词。原词频和各档投影共用这份词表。余弦保留十二位小数后同分，按文档编号升序。原论文另用了停用词表，还在九个召回水平上比较查准率。回到[论文的两套评测](/zh-cn/papers/latent-index#collections)看作者怎样控制条件。
 
 ## 分给两台机器时，先共享什么
 
