@@ -5,7 +5,7 @@ description: 移动取件码的窗口，重算真实验证集的标注覆盖，�
 kind: lab
 part: 预训练与理解
 order: 400
-hardware: 窗口与结果复核只需 Python 3.10+ 标准库；六组原创训练使用 CPU PyTorch
+hardware: 窗口与结果复核只需 Python 3.10+ 标准库，CPU 训练用 PyTorch 和 NumPy
 sourceChecked: 2026-12-12
 code: labs/198-answer-windows
 prerequisites:
@@ -95,6 +95,6 @@ python -X utf8 labs/198-answer-windows/check_cards.py
 ## 怎样复做和扩展
 
 - **读回。** `check_cards.py --json` 从保存的每个位置分数重新枚举合法配对，也逐步核对训练卡编号、各位置分母、最终权重摘要。另查 36,720 个小型区间，比较窗口枚举与边界公式。
-- **CPU 训练。** 用带 CPU 版 PyTorch 的环境执行 `python labs/198-answer-windows/train_cards.py --seed 11 --layout center --out my-center-11`。换成 `rotate` 时使用另一个输出目录。原六组用 Python 3.13.7、PyTorch 2.9.1+cpu。每个新目录都会留下更新日志、最终权重和两种检查的端点分数。
+- **CPU 训练。** 记录初始权重的摘要需要 PyTorch 和 NumPy。在 64 位 Python 3.13 的独立环境中，先按包内 `START.txt` 安装。已有 CPU 版 PyTorch 时，可用 `python -m pip install numpy==2.3.5` 补齐 NumPy。然后执行 `python labs/198-answer-windows/train_cards.py --seed 11 --layout center --out my-center-11`。换成 `rotate` 时使用另一个输出目录。原六组用 Python 3.13.7、PyTorch 2.9.1+cpu。每个新目录都会留下更新日志、最终权重和两种检查的端点分数。
 - **迁移到预训练模型。** 若研究真实中文问答，先固定中文权重、分词器、数据划分与评价规则。在同一验证集上分别记录标注可见数、合法候选数、最终字符串匹配数和窗口数。训练方案和选点规则确定以后再比较模型。竞赛测试集没有公开答案，提交样例不能用来填入准确率。
 - **多设备设计。** 先保存单设备的每题窗口编号及输出，再按问题分作业，把同一题的多个窗口留在同一组，按问题编号合并。验证所有编号各交一次；准确率用全体答对数除以总题数。比较训练时还要固定有效全局批量、监督量和优化器更新次数。例如，全局一批 25 张卡分到两组时，一组有 13 张，另一组有 12 张。先给两组的平均梯度分别乘以 13/25 和 12/25，再相加，才能让每张卡权重相同。用训练环境运行 `python labs/198-answer-windows/check_batch_weights.py`，可在同一 CPU 上比较整批、两组和四组的梯度。按卡数加权时，本例最大的数值差约为 $5.96\times 10^{-8}$。多设备通信开销需在真机另测。

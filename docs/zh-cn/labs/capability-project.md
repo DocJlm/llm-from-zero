@@ -4,7 +4,7 @@ title: 比较一次能力适配，并保留旧题与原始失败
 description: 从原创记录题、同一CPU基座和六个适配分支，走到恢复、严格评分、旧题四格和固定公开模型的单多GPU研究设计。
 kind: lab
 part: 独立研究实验
-hardware: "CPU 基座与受限适配实验；单 GPU、多 GPU 为扩展设计"
+hardware: "CPU 基座与受限适配使用 PyTorch 和 NumPy，另含单卡与多卡设计"
 order: 136
 prerequisites:
   - id: course-capability-improvement-project
@@ -57,10 +57,14 @@ import ProjectWalk from '../../.vitepress/theme/components/ProjectWalk.vue'
 
 也可单独下载[研究约定](/labs/122-capability-project/contract-v1.json)、[公开执行约定](/labs/122-capability-project/public-pipeline-contract-v1.json)、[综合报告](/labs/122-capability-project/project-report-v1.txt)、[公开运行说明](/labs/122-capability-project/public-research-v2.txt)和[校验值](/labs/122-capability-project/SHA256SUMS.txt)。这些小文件不能替代完整运行包。
 
-数据制作只需Python标准库；CPU推理/训练需要已有Torch环境。参考产物使用Python3.13.7和Torch2.9.1+cpu。先核当前终端的解释器与依赖，不能把包内记录的版本当成自己已安装：
+数据制作只用 Python 标准库。CPU 推理和训练还要计算参数的字节摘要。第二版 ZIP 的 `START.txt` 只提到 Torch，运行时还需要 NumPy。后面的配对练习会逐字节核对第二版原包，请保留这个 ZIP。
+
+下面用 64 位 Python 3.13 举例。请在独立环境内安装 PyTorch 和 NumPy。安装时需要联网。最后一行会做一次和实验相同的张量转数组操作，输出应含 `[0 1 2]`。
 
 ~~~powershell
-python -c "import sys, torch; print(sys.version); print(torch.__version__)"
+python -m pip install numpy==2.3.5
+python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+python -c "import sys, torch, numpy; print(sys.version); print(torch.__version__, numpy.__version__); print(torch.arange(3).numpy())"
 ~~~
 
 公开入口另固定Transformers4.57.3、tokenizers0.22.1及相应Torch2.9.1 CUDA构建。不要为阅读静态结果安装整套GPU环境，也不要把CPU与CUDA构建混成同一个恢复身份。

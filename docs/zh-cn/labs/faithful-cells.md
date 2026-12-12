@@ -54,7 +54,7 @@
     }
   ],
   "code": "labs/150-faithful-cells/README.md",
-  "hardware": "PyTorch与Pillow CPU流程；单至8GPU完整学习设计",
+  "hardware": "CPU 流程用 PyTorch、Pillow 和 NumPy，另含单卡到 8 卡设计",
   "goals": [
     "区分字符、位置、结构和可见证据",
     "核对视觉压缩、四轴位置与草稿确认",
@@ -152,11 +152,19 @@ pending是已经选中、尚未进入已提交输出和KV的下一个词元。�
 
 ## 6. 下载、运行和核对实际结果 {#download}
 
-[下载完整Lab150 CPU实验包](/labs/150-faithful-cells/faithful-cells-complete-cpu-v1.zip)（4009个非张量文件，4,214,926字节）。完整图片、数据、源码与运行记录都在包内；检查点张量由命令重新产生。解压到新目录，进入包含README.md的目录。
+[下载完整Lab150 CPU实验包](/labs/150-faithful-cells/faithful-cells-complete-cpu-v1.zip)（4009 个非张量文件）。完整图片、数据、源码与运行记录都在包内；检查点张量由命令重新产生。解压到新目录，进入包含README.md的目录。
 
 [许可](/labs/150-faithful-cells/LICENSE.md.txt) · [来源](/labs/150-faithful-cells/SOURCES.md.txt) · [校验值](/labs/150-faithful-cells/SHA256SUMS.txt) · [可读文件清单](/labs/150-faithful-cells/asset-map.json) · [交互独立对照](/labs/150-faithful-cells/interactive-reference.json)。
 
-先完成本书Python环境配置，准备PyTorch与Pillow；包内requirements固定了本实验采用的版本。下面不会下载作者权重或调用推理服务。在已准备好的环境里运行完整短流程：
+完整流程用到 PyTorch、Pillow 和 NumPy。检查点程序会把张量转成数组再计算摘要。在独立环境准备 CPU 依赖，安装时需要联网。先装 CPU 版 PyTorch，第二条命令会沿用已匹配的版本。检查输出应包含 `[0 1 2]`。
+
+~~~sh
+python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python -c "import torch, numpy; print(torch.arange(3).numpy())"
+~~~
+
+接着做一次完整的短流程。这一步不会下载作者权重或调用推理服务。
 
 ~~~powershell
 python -B verify-workflow.py --data data-v1 --out workflow-new

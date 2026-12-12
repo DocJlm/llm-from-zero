@@ -40,4 +40,12 @@ CPU固定基座、LoRA冻结、回答标签、完整恢复与三seed逐题推理
 
 ## 检查解压包的有限入口
 
-从解压根目录运行 `python -X utf8 labs/122-capability-project/reader_check_v1.py --output labs/122-capability-project/results/my-reader-check`，在已有兼容Torch环境加载base与lora-17081，各对前8条旧训练题推理，核原ID、字节、停止与概率；16次实际推理、0次优化。它只核解压后的有限连接，不重跑整套1120生成，也不作新能力结论。包内保留labs/121-small-lm-project/model_v1.py作为固定原创依赖。完整来源身份在MANIFEST.json，ZIP外部SHA另附。
+做 CPU 模型检查时，参数摘要会用到 NumPy。原第二版 ZIP 保持不变，另在这里补充 64 位 Python 3.13 独立环境的准备命令。
+
+~~~sh
+python -m pip install numpy==2.3.5
+python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+python -c "import torch, numpy; print(torch.arange(3).numpy())"
+~~~
+
+从解压根目录运行 `python -X utf8 labs/122-capability-project/reader_check_v1.py --output labs/122-capability-project/results/my-reader-check`，在已装好 PyTorch 与 NumPy 的环境加载 base 与 lora-17081，各对前8条旧训练题推理，核原ID、字节、停止与概率；16次实际推理、0次优化。它只核解压后的有限连接，不重跑整套1120生成，也不作新能力结论。包内保留labs/121-small-lm-project/model_v1.py作为固定原创依赖。完整来源身份在MANIFEST.json，ZIP外部SHA另附。

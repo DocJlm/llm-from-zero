@@ -12,7 +12,15 @@ python -X utf8 labs/198-answer-windows/check_cards.py
 
 窗口与标注采用从零计的半开区间，取件卡模型的预测用包含终点的一对位置。`check_cards.py --json` 输出窗口枚举检查数、逐行分母、合法端点对及五问全部答对的卡数。完整训练记录保存在包内 `observed` 目录。六组各更新 400 步，留出 100 张卡，每张卡按两种协议各问五次。两种协议的结果各自计分。
 
-如需从头训练，准备 CPU 版 PyTorch，原实验使用 2.9.1+cpu。训练命令要求一个新目录。
+自行训练时，程序会先给初始权重做字节摘要。这里用到 NumPy。下列命令适用于 64 位 Python 3.13 的独立 CPU 环境。只读保存的结果不需要安装。
+
+~~~sh
+python -m pip install numpy==2.3.5
+python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+python -c "import torch, numpy; print(torch.arange(3).numpy())"
+~~~
+
+最后一行应打印 `[0 1 2]`。训练时指定一个新目录。
 
 ~~~text
 python -X utf8 labs/198-answer-windows/train_cards.py --seed 11 --layout center --out my-center-11

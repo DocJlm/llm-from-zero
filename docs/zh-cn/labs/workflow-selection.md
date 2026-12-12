@@ -41,7 +41,7 @@
     }
   ],
   "code": "labs/139-workflow-selection/README.md",
-  "hardware": "标准库CPU；可选PyTorch CPU诊断；完整CPU至8GPU设计",
+  "hardware": "标准库练习，可选 PyTorch 和 NumPy 做 CPU 诊断，另含 CPU 到 8 卡设计",
   "goals": [
     "把数据、模板、流程与权重分开",
     "冻结开发选择再检查测试结果",
@@ -116,10 +116,11 @@ python -B resource-budget.py --output my-budget
 
 ## 5. 小模型损失与恢复检查
 
-安装匹配平台的CPU依赖后运行：
+工作流模型会在更新前后计算参数摘要。这一步还需要 NumPy。请在独立环境安装包内的 CPU 依赖。安装时需要联网。先检查三个整数能否打印为 `[0 1 2]`，再做模型检查。
 
 ```powershell
 python -m pip install -r requirements-cpu.txt
+python -c "import torch, numpy; print(torch.arange(3).numpy())"
 python -B check-model.py --requests my-requests/requests.jsonl --output my-model-check
 ```
 

@@ -16,7 +16,15 @@ READ按六格行主序用`|`分隔，例如`BETA 07|ALFA 01|GAMA 12|NOVA 34|RIVA
 
 ## 运行已实现的核心
 
-Python环境需要PyTorch与Pillow。现有记录使用torch2.9.1+cpu、Pillow12.3.0；下列命令不会下载模型、数据或字体。所有输出目录必须是新目录，不覆盖已有证据。在本目录中运行：
+完整流程用到 PyTorch、Pillow 和 NumPy。检查点程序会把张量转成数组再计算摘要。在独立环境准备 CPU 依赖，安装时需要联网。先装 CPU 版 PyTorch，第二条命令会沿用已匹配的版本。检查输出应包含 `[0 1 2]`。
+
+~~~sh
+python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python -c "import torch, numpy; print(torch.arange(3).numpy())"
+~~~
+
+从本目录启动下列实验。数据、模型和字体均不需要另外下载。每次运行使用一个新输出目录。
 
 ```powershell
 python -B build-data.py --out data-new

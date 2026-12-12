@@ -56,7 +56,7 @@
     }
   ],
   "code": "labs/140-sparse-blocks/README.md",
-  "hardware": "标准库CPU；可选PyTorch CPU诊断；完整CPU至8GPU设计",
+  "hardware": "标准库练习，可选 PyTorch 和 NumPy 做 CPU 诊断，另含 CPU 到 8 卡设计",
   "goals": [
     "分开命中相关块与完整证据",
     "核对因果预算和CSR往返",
@@ -132,9 +132,11 @@ compact中一部分键和值恰好跨块，当前块占一名额后，仅一个�
 
 ## 6. 可选的PyTorch小模型检查
 
-安装兼容CPU版PyTorch后运行；参考环境使用torch2.9.1。requirements-cpu.txt提供CPU轮子来源，但本包不会自动安装依赖或下载模型。
+索引模型会用参数摘要核对恢复结果。这一步还需要 NumPy。请在独立环境安装包内的 CPU 依赖。安装时需要联网。先检查三个整数能否打印为 `[0 1 2]`，再做模型检查。
 
 ```bash
+python -m pip install -r requirements-cpu.txt
+python -c "import torch, numpy; print(torch.arange(3).numpy())"
 python -B check-model.py --data my-data --output my-model-check
 ```
 

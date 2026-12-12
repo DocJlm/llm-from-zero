@@ -54,7 +54,12 @@ python -X utf8 labs/198-answer-windows/span_windows.py --width 7 --stride 5 --st
 python -X utf8 labs/198-answer-windows/check_cards.py
 末尾加 --json 可读出每行的分母、独立最大值的错误和五次都答对的卡数。
 
-要自行训练，请另用装有 PyTorch 的 CPU 环境。原实验使用 Python 3.13.7、PyTorch 2.9.1+cpu，单进程、单线程。每次指定新目录；seed 可用 11、29、47，layout 可用 center 或 rotate。这里示范一组：
+自行训练要把初始权重转成数组，再计算摘要。请在 64 位 Python 3.13 的独立环境里联网安装 CPU 依赖。
+python -m pip install numpy==2.3.5
+python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+python -c "import torch, numpy; print(torch.arange(3).numpy())"
+
+最后一行应打印 [0 1 2]。原实验使用 Python 3.13.7 和 PyTorch 2.9.1+cpu，单进程、单线程。每次指定新目录。seed 可用 11、29、47，layout 可用 center 或 rotate。先试一组。
 python -X utf8 labs/198-answer-windows/train_cards.py --seed 11 --layout center --out my-center-11
 
 observed 是六次原创训练的逐步日志、最终状态及留出卡逐题分数。课程数据和第三方分词器未包含在本包。许可见 LICENSE.md。

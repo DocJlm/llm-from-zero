@@ -46,7 +46,7 @@
     }
   ],
   "code": "labs/141-av-layout/README.md",
-  "hardware": "标准库CPU；可选PyTorch/Pillow；完整CPU至8GPU设计",
+  "hardware": "标准库练习，模型用 PyTorch 和 NumPy，图像处理可选 Pillow，另含 CPU 到 8 卡设计",
   "goals": [
     "核对参考顺序、编号与潜在行",
     "区分播放时间和去噪进度",
@@ -113,10 +113,11 @@ python -B resource-budget.py --output my-budget
 
 ## 5. 小模型检查的是梯度与恢复 {#gradient-restore}
 
-安装可选CPU依赖后运行：
+小模型要把参数转成数组来核对状态摘要。这一步还需要 NumPy。请在独立环境安装包内的 CPU 依赖。安装时需要联网。先检查三个整数能否打印为 `[0 1 2]`，再做模型检查。
 
 ```bash
 python -m pip install -r requirements-cpu.txt
+python -c "import torch, numpy; print(torch.arange(3).numpy())"
 python -B check-model.py --data my-data --output my-model-check
 ```
 

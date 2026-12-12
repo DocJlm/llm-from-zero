@@ -64,7 +64,15 @@ direct目标为ANSWER、答案、EOS；evidence先给PATH和规范证据列表�
 
 ## 5. 用六条命令重做核心检查
 
-在有CPU版PyTorch的Python环境中进入本目录。生成、数据与协议检查只用标准库；模型和资源检查用PyTorch。以下输出目录应当尚不存在：
+进入本目录。生成、数据与协议检查只用标准库。模型和资源检查要用 PyTorch。缓存和检查点还要靠 NumPy 计算张量摘要。下面用 64 位 Python 3.13 的独立环境举例。只做标准库部分可以跳过安装。
+
+~~~sh
+python -m pip install numpy==2.3.5
+python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+python -c "import torch, numpy; print(torch.arange(3).numpy())"
+~~~
+
+最后一行应打印 `[0 1 2]`。以下命令请给每次运行指定新的输出目录。
 
 ```bash
 python build-data.py --out data-rebuilt
