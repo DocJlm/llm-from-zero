@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+## 2026-12-13 从第 512 步接着练，还能选回第 256 步吗
+
+[普通版练习](http://127.0.0.1:4315/llm-from-zero/zh-cn/labs/index-pool#keep-winner) · [分包版练习](http://127.0.0.1:4316/llm-from-zero/zh-cn/labs/index-pool#keep-winner) · [双进程梯度](http://127.0.0.1:4315/llm-from-zero/zh-cn/labs/glm130b-gradient-shrink#uneven-targets)。核过 [Lab125–135 下载件](first-edition-review/reader-125-135.md)及[三种子续训、选模和网页复查](first-edition-review/gate-restart.md)。旧文件恢复后共核 1,536 次后续更新。新程序把此前的最佳权重也带进下一进程。另修六份实验源码说明中的候选稿链接。
+
+网页输入 `3d27a72fa`，637 项测试通过，现有 196 个实验 ZIP。两站各 554 页、9,511 个标题，725 组搜索相符。预览目录为 `C:/Users/___/AppData/Local/llm-from-zero/previews/gate-restart-20261213`，普通版 `normal`，分包 `pages-Znpm9j`。保留云端运行、公开下载、外链练习和音频分发依据等[首版范围](first-edition-remaining-20261021.md)中的界限。没有公开发布。
+
 ## 2026-12-13 正式发布流程的本地预演
 
 [发布说明](../publishing/README.md)和[手动工作流](../.github/workflows/pages.yml)已备好。普通推送不会触发。正式操作只用于完整验收通过后的公开仓库和正式标签。网页输入仍为 `f91971923`。[本地传输](first-edition-review/pages-transport.md)逐件回读了 6,238 个站点文件和 29 个独立附件，另拿分包预览的 745 个实际地址对回网页包。没有向 GitHub 上传预演包、创建标签、创建 Release 或启用 Pages。后续先按[首版范围](first-edition-remaining-20261021.md)核清资料、许可与最终版本。正式标签要重新分包和验收，不能直接部署本地预演件。
