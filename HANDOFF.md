@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-12 前十榜单逐题复查
+
+从[第 1510 节](http://127.0.0.1:4298/llm-from-zero/zh-cn/course/15-applications/retrieval-answer-evaluation)和[LSI 论文评测](http://127.0.0.1:4298/llm-from-zero/zh-cn/papers/latent-index#collections)可以进入[Lab199 两份榜单](http://127.0.0.1:4298/llm-from-zero/zh-cn/labs/latent-index#same-count)。MED 第 1 题两边都命中 10 篇，只有 5 篇相同。65 个查询、四档维数、十档深度共 2,600 种设置已在普通版和分包逐项核对，下载包另从原标注复查 3,250 个位置。每版分别从新目录取件重算，随后离线重跑，输出与保存记录相同。[核验说明](research/first-edition-review/ranked-documents.md)
+
+网页输入 `a48f2ef3a`，619 项测试通过。两个构建各核 550 页、13,010 处正文链接。普通预览实取 191 个 ZIP，684 次检索的命中集合一致，其中 684 次的前 16 名次序一致。正式公开、原始语音分发依据及未取得的历史作业原件等仍按首版台账处理。
+
+本地预览目录为 `C:/Users/___/AppData/Local/llm-from-zero/previews/ranked-documents-20261212`，分包目录 `pages-5xvBCG`。[本地分包预览](http://127.0.0.1:4299/llm-from-zero/zh-cn/labs/latent-index#same-count)
+
 ## 2026-12-12 九份题名与两组真实检索查询
 
 从第十五编的词法检索、向量检索或 BGE 专题可进入[潜在语义索引带读](http://127.0.0.1:4296/llm-from-zero/zh-cn/papers/latent-index#appendix-check)和[Lab199](http://127.0.0.1:4296/llm-from-zero/zh-cn/labs/latent-index#change-rank)。已核 Datawhale 词向量配图、原论文的坐标差异和 108 个重建单元。另在格拉斯哥大学两套公开集合上计算 65 个查询，用另一种算法核过四档投影与全部前十命中。词表与计分规则的差异详见[数据与结果](research/reading/lsi-collections-20261212.md)。
