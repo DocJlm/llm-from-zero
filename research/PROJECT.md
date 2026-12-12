@@ -1,5 +1,9 @@
 # 执行规格与进度
 
+## 2026-12-13 调试课的作者原稿
+
+核对[五个版本、16 幅图和两版 Python 的断点](reading/p2s-talk2-20261213.md)。课前一天的讲义与十月稿只有四行页头之差。调试器停在赋值行时读到 9，单步后才是 10。此项已核到讲者本人保留的正文，课表中的 CSDN 逐字对照和六组 Hydro 原题仍待取得。
+
 ## 2026-12-13 怎样用一张收据调整报价
 
 从第 1502 节和 Lab29 进入 [MAML 带读](http://127.0.0.1:4309/llm-from-zero/zh-cn/papers/maml#two-receipts)与 [Lab201](http://127.0.0.1:4309/llm-from-zero/zh-cn/labs/meta-step#print-price)。查看适应一步、两步的差异，再用两家留出店核账。已补读[两版 LeeDL 作业、讲义与论文](reading/leedl-hw15-20261212.md)，核 20 组梯度和实际学习率。
