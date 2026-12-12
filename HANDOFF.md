@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-12 从展开的长答案接着读
+
+打开[第十六编的理解与生成课](http://127.0.0.1:4300/llm-from-zero/zh-cn/course/16-multimodal/unified-multimodal)，展开第五题，读到中间的公式后离开。从[我的阅读与收藏](http://127.0.0.1:4300/llm-from-zero/zh-cn/reading)返回时，会重新展开这一题并尽量回到原段。手动收起和指定小节分别处理。已修复滚动后立即离开的进度丢失。[实测与复查入口](research/first-edition-review/answer-return.md)
+
+网页输入 `77eff6f06`，622 项测试通过。普通预览逐一重开 25 页的 61 个长答案。普通版和本地分包合计核 18 次跨屏续读、56 次普通段落返回、18 次键盘搜索跳转。每版各核 550 页、13,010 处正文链接、304 处源码入口，687 组检索的命中集合及前 16 名顺序一致。普通版实取 191 个 ZIP。29 个独立附件使用本地文件预演下载。未上传或公开。原始语音分发依据、六组 Hydro 原题及调试原文、全书冻结复验和正式线上验收仍按[首版台账](research/first-edition-remaining-20261021.md)处理。
+
+本地目录 `C:/Users/___/AppData/Local/llm-from-zero/previews/answer-return-20261212`，含普通版 `normal` 与分包 `pages-GC8VD6`。[本地分包预览](http://127.0.0.1:4301/llm-from-zero/zh-cn/reading)
+
 ## 2026-12-12 前十榜单逐题复查
 
 从[第 1510 节](http://127.0.0.1:4298/llm-from-zero/zh-cn/course/15-applications/retrieval-answer-evaluation)和[LSI 论文评测](http://127.0.0.1:4298/llm-from-zero/zh-cn/papers/latent-index#collections)可以进入[Lab199 两份榜单](http://127.0.0.1:4298/llm-from-zero/zh-cn/labs/latent-index#same-count)。MED 第 1 题两边都命中 10 篇，只有 5 篇相同。65 个查询、四档维数、十档深度共 2,600 种设置已在普通版和分包逐项核对，下载包另从原标注复查 3,250 个位置。每版分别从新目录取件重算，随后离线重跑，输出与保存记录相同。[核验说明](research/first-edition-review/ranked-documents.md)
