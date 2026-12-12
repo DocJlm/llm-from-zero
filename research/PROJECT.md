@@ -1,5 +1,11 @@
 # 执行规格与进度
 
+## 2026-12-13 公式标题、搜索范围与 Pages 文件检查
+
+从[普通版首页](http://127.0.0.1:4311/llm-from-zero/zh-cn/)或[分包版首页](http://127.0.0.1:4312/llm-from-zero/zh-cn/)搜“分母能直接写成128 的平方根”。已恢复 Gemma 练习，修正标题公式重复显示与搜索辅助标签，保留三份原始附件并移除多出的网页。网页输入 `b38d0b4fd`。634 项测试通过。两版各有 554 个目录页面、9,505 个索引小节，719 次检索命中及前 16 项顺序一致。两版共核 80 次键盘跳转。另从本地 gzip 包读回 6,240 个文件并核对摘要。[证据和范围](first-edition-review/search-headings.md)
+
+目录 `C:/Users/___/AppData/Local/llm-from-zero/previews/search-headings-20261213` 下的 `normal` 和 `pages-TnWqc9` 用于本地预演。保留[外链阅读和公开发布待办](first-edition-remaining-20261021.md)。未发布站点或上传附件。
+
 2026-12-13 另补核[第一版 Python 的八幅图与六份版本](reading/p2s-first-edition-20261213.md)，实跑二项概率、399 组中位数、605 组两数求和、成绩编号与临时文件读写。六个原作业 ID 未在这些 Notebook 源文本中出现。
 
 ## 2026-12-13 调试课的作者原稿
