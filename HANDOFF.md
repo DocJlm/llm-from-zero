@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 怎样用一张收据调整报价
+
+从第 1502 节和 Lab29 进入 [MAML 带读](http://127.0.0.1:4309/llm-from-zero/zh-cn/papers/maml#two-receipts)与 [Lab201](http://127.0.0.1:4309/llm-from-zero/zh-cn/labs/meta-step#print-price)。查看适应一步、两步的差异，再用两家留出店核账。已补读[两版 LeeDL 作业、讲义与论文](research/reading/leedl-hw15-20261212.md)，核 20 组梯度和实际学习率。
+
+网页输入 `588239686`，630 项测试通过，普通版和本地分包各 554 页、13,074 处站内链接、308 个源码入口。两版合计 120 组交互和 24 次键盘搜索，两份下载各复算两遍。普通版实取 194 份 ZIP，分包中 29 件附件为本地预演。[双版检查](research/first-edition-review/meta-step.md) · [分包预览](http://127.0.0.1:4310/llm-from-zero/zh-cn/labs/meta-step#new-shops)。预览目录 `C:/Users/___/AppData/Local/llm-from-zero/previews/meta-step-20261212` 含 `normal` 与 `pages-syEABg`。两盘空间有限，下次构建前需重新核算。外链材料、原声再分发、冻结复验及正式发布仍沿[首版台账](research/first-edition-remaining-20261021.md)推进。
+
 ## 2026-12-12 两个答案换了位置，模型会不会跟着改
 
 上一批归档的模 7 错位分析已经接入[原题和演示的两套判分](http://127.0.0.1:4307/llm-from-zero/zh-cn/labs/gpt-early#shifted-labels)。另加[45 组成对练习](http://127.0.0.1:4307/llm-from-zero/zh-cn/labs/gpt-early#mod7-paired)，可从第 1502 节、早期 GPT 专题和 GPT-3 带读进入。试第 13 组，再勾选整对倒序，看第 37、71 号种子的答案。五份原检查点在 CPU 上实测 900 次。应当改答的 360 次配对里有 78 次改选，6 次两边都中。另从分包实际下载的文件重训五次，每次 2,000 步，900 次补充预测的七维分数与原检查点相同。[选题、界面与实测范围](research/first-edition-review/mod7-pairing.md)
