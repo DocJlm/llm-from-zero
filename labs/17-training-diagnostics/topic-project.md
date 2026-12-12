@@ -6,6 +6,8 @@
 python -X utf8 train_topics.py --out full
 python -X utf8 train_topics.py --until 17 --out cut
 python -X utf8 train_topics.py --resume cut/latest.pt --out joined
+python -X utf8 check_selection.py cut
+python -X utf8 check_selection.py joined
 python -X utf8 evaluate_topics.py joined/best.pt
 ```
 
@@ -16,6 +18,12 @@ python -X utf8 evaluate_topics.py joined/best.pt
 **看三种文件。** `history.json` 保存软件与数据身份、48 步实际批次、更新前的该批损失及更新后的验证结果。`best.pt` 保存截至当前按规则选中的模型。`latest.pt` 保存最后一步模型及动量、已完成步数和过去选中的最佳快照。最后一项很重要，打断前的好成绩也有资格参与后半段选择。这个模型没有 Dropout，重排由“固定种子 + 当前轮次”单独生成，步号决定下一批，恢复时不必猜测随机数已经消费了几个。
 
 **先查中断。** 用文本编辑器对照 `full/history.json` 和 `joined/history.json`，样本 ID、损失、验证分和最佳步应逐步相同。检查第 18 步就知道恢复后读的是哪一批；只看终点准确率无法验证中间过程。若给恢复命令传 best.pt，程序会提示需要匹配的 latest.pt。若输出目录已存在，会提示换一个新目录。
+
+**第 11 步的参数还在吗？** 先看 `check_selection.py cut` 的输出。程序重放训练，同时试三种保存方式。入选时立刻写入内存字节流并重载、入选时深复制，两份内容应一直相同。第三种只把 `model.state_dict()` 留到当前步再序列化。其中的张量和模型共用存储，原地更新会把它们一起改掉。[状态字典的返回约定](https://docs.pytorch.org/docs/2.8/generated/torch.nn.Module.html#torch.nn.Module.state_dict)说明了原因。
+
+初次选中三题全对的第 11 步后，继续练到第 17 步，`selected_hits` 和 `delayed_hits` 都是 3，`selected_loss` 和 `delayed_loss` 却分别约为 0.4957 和 0.1232。看 `changed`，59 个可训练数值中有 48 个已改变。另有 3 个固定的输入缩放值，程序也检查它们，但没有把它们计入 59。加 `--trace` 可逐步查看入选步、变化数和最大绝对差。第 13 步只有两题答对，尤其容易看出区别。
+
+`verified` 表示实物对照通过。检查会重算批次、指标、选中模型、最后一步与动量，并核对目录里三个文件的内容。它只读训练和验证数据，不读留出题，也不改运行目录。请在原环境中复核本人生成的文件。换版本后先重新训练，避免把数值或环境变化误报成保存错误。这份检查依赖原始代码和数据可信，不验证文件来自谁。
 
 **再查选模。** 参考运行在第 11 步首次让验证集三题全对，继续到第 48 步仍按事先的规则保留第 11 步。独立评测使用这份权重，六题中五题正确，多数类基线是两题。对照 s2 和 s4，两个意图分别为概念和数学，但编码结果都是 [1,1,0]。这套确定性分类器会给同一输入相同的分数，至少错其中一题。修改表示或调参时另留新测试集，避免拿已经看过的失误反复挑模型。
 

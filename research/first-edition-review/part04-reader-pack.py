@@ -11,9 +11,9 @@ NAMES = {
     "12-torch-basics": ["torch_basics.py"],
     "13-modules-and-training": ["modules_training.py"],
     "15-batches-loss-optimization": ["batches_loss_optimization.py"],
-    "16-validation-checkpoints": ["validation_checkpoints.py"],
+    "16-validation-checkpoints": ["validation_checkpoints.py","padding_check.py"],
     "17-training-diagnostics": ["training_diagnostics.py","precision_bill.py","precision_bill.md","norm_groups.py",
-                                "train_topics.py","evaluate_topics.py","topic_project.py","topic-project.md",
+                                "train_topics.py","evaluate_topics.py","check_selection.py","topic_project.py","topic-project.md",
                                 "topic-validation.json","topic-test.json"],
 }
 ZIP = ROOT / "docs/public/labs/neural-networks/neural-networks-v1.zip"
@@ -29,7 +29,7 @@ START = """# 第四编的五个 CPU 实验
 | 410–411 验证与恢复 | [Lab16](labs/16-validation-checkpoints/README.md) |
 | 412–413 排错和设备 | [Lab17](labs/17-training-diagnostics/README.md) |
 
-要做结业项目，进入 labs/17-training-diagnostics，跟着[训练与独立评测](labs/17-training-diagnostics/topic-project.md)依次运行四条命令。在同一目录运行 python precision_bill.py 与 python precision_bill.py --bf16，对比 59 个参数的分类器；python norm_groups.py 会输出调换同批请求后的两组数值。先查看脚本旁边的说明与数据，再打开自己生成的运行目录。
+要做结业项目，进入 labs/17-training-diagnostics，跟着[训练与独立评测](labs/17-training-diagnostics/topic-project.md)依次运行训练、恢复、权重复核和评测命令。Lab16 另有 [同一段输入换一位同伴](labs/16-validation-checkpoints/README.md#two-frames) 的补齐实验。在同一目录运行 python precision_bill.py 与 python precision_bill.py --bf16，对比 59 个参数的分类器；python norm_groups.py 会输出调换同批请求后的两组数值。先查看脚本旁边的说明与数据，再打开自己生成的运行目录。
 """
 NOTICE = """# 来源与修改
 

@@ -297,16 +297,24 @@ torch.load(..., map_location="cpu", weights_only=True)
 
 把滑杆移到第 10 步，再用右方向键走一步。第 11 步首次让三道验证题全对。移到第 17 步，手边已有两份不同用途的模型：如果现在让别人做留出评测，交付第 11 步的权重；如果现在关机，明天需要继续第 18 步，第 17 步的参数、优化器动量和数据进度就都要保留。恢复包还带着截至停点的最佳权重，否则训练后半段会忘记第 11 步曾经入选。
 
+停在第 17 步，先选“入选时复制”，再选“只留引用”。**两份权重都答对三题，为什么有 48 个参数值不同？** 看交叉熵就能找到线索。第 11 步为 0.4957，第 17 步为 0.1232。猜中的类别一样，给这些类别的分数已经变了。再退到第 13 步，只留引用会让重新读出的权重只答对两题。
+
+程序用 `model.state_dict()` 拿到一个字典。里面的张量可以和模型共用同一块存储。你记下“第 11 步”，优化器仍会往这块存储里写。到第 17 步才把字典存到磁盘，文件里就装着更新后的值。实验里的两种做法可以留下第 11 步的值，一种是当场序列化，另一种是当场用 `copy.deepcopy` 复制，过后再存。已经写好的文件不会随下一次更新而变化。[状态字典的返回约定](https://docs.pytorch.org/docs/2.8/generated/torch.nn.Module.html#torch.nn.Module.state_dict)
+
 [下载第四编实验包](/labs/neural-networks/neural-networks-v1.zip)。解压、进入 `labs/17-training-diagnostics`，用[第 402 节](./torch-tensors)准备的解释器运行，每条命令都单独启动 Python。输出目录名选择尚未使用的名字。
 
 ```text
 python -X utf8 train_topics.py --out full
 python -X utf8 train_topics.py --until 17 --out cut
 python -X utf8 train_topics.py --resume cut/latest.pt --out joined
+python -X utf8 check_selection.py cut
+python -X utf8 check_selection.py joined
 python -X utf8 evaluate_topics.py joined/best.pt
 ```
 
 先比较 `full/history.json` 与 `joined/history.json`。两份记录的第 18 步都读取 t9、t7、t5；一直比到第 48 步，批次、损失和验证结果逐条相同。这里用动量 SGD，每个 epoch 按事先确定的种子重排，给定步号就能重建下一批；模型没有 Dropout。前面六步回归实验里的随机掩码则需要保存随机状态。复现实验时，两种训练器各有自己的恢复条件。
+
+两次 `check_selection.py` 都会重放训练，逐项检查目录里的权重、动量和记录。看到 `verified` 为 `true`，再读 `selected` 和 `last`。前者都是 11，后者分别是 17 和 48。`changed` 的 48 和 49 来自故意只留引用的对照。训练器实际写出的 `best.pt` 用了独立副本。程序不会覆盖你的文件，也不读取留出题。
 
 最后一个进程只拿选中的模型、特征处理程序和固定测试题评分。参考结果是模型答对 5/6。只按训练集多数类猜时，三类刚好打平，按约定统一猜“概念”，答对 2/6。可以打开 `topic-test.json`，把 s2 和 s4 的原文与预测中的 `features` 放在一起看。前者问矩阵的定义，后者请人计算并解释步骤，标签分别为概念和数学，输入向量却同为 `[1,1,0]`。这个确定性网络对两者只能给出同一组分数。这六条是固定的原创示例，若要据此改词表，应另留新题做下一次独立评测。
 

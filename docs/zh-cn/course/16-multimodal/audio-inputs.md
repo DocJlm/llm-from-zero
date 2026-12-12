@@ -1099,6 +1099,33 @@ pooled = selected.sum(axis=0) / valid.sum()
 
 <AudioInputLab mode="masks" />
 
+#### 两帧单独算，和四帧一起算 {#same-two-frames}
+
+一段短录音只有两帧。单独交给模型，得到一个分数。旁边多放一段四帧录音，短录音的内容没改，为什么分数会变？
+
+把上面的算例多算一行。两帧的查询和键都是 1、2，值是 10、20。第一帧得到 17.3106，第二帧的两个分数是 2 和 4，按 softmax 加权后得到 18.8080。两帧平均约为 **18.0593**。现在把短录音末尾的查询、键和值都补两行零。
+
+| 屏蔽补行的键 | 只平均有效输出 | 短录音的结果 |
+| --- | --- | ---: |
+| 否 | 否 | 11.9178 |
+| 是 | 否 | 16.5296 |
+| 否 | 是 | 16.3356 |
+| 是 | 是 | 18.0593 |
+
+先盯第二行。前两帧的输出已经恢复了，补出来的两个查询却各自读到 15。四个数一起平均，就得到 16.5296。第三行只平均前两帧，可这两帧在计算注意力时都给补行分走了一些权重。到了最后一行，两道检查才都通过。
+
+[下载第四编实验包](/labs/neural-networks/neural-networks-v1.zip)，在 `labs/16-validation-checkpoints` 目录运行下面三条命令。输入是手写的三个数一行，程序不用麦克风，也不用下载声音文件。
+
+~~~sh
+python padding_check.py --width 2
+python padding_check.py --width 4
+python padding_check.py --width 11 --pad -20
+~~~
+
+`width` 是补齐后的总行数。看 `alone` 和 `both` 下的 `mean`，三次都应约为 18.0593。程序还把同伴的数值乘以 −2，保持宽度不变。短录音的结果不受影响。这个例子里，变化来自自己多出的补行。
+
+这里使用 [PyTorch MultiheadAttention](https://docs.pytorch.org/docs/2.8/generated/torch.nn.MultiheadAttention.html)。布尔 `key_padding_mask` 以 `True` 表示忽略，所以程序把“有效位置”数组逐项取反后再传入。若[验证时模型已切换到评估模式](/zh-cn/course/04-neural-networks/validation-modes-and-regularization#change-neighbor)，这个步骤仍然需要自己处理。
+
 ### 7.6 给固定模型保留它原本的输入协议
 
 这些算例帮助我们理解mask，却不意味着可以给任何模型随手加一份mask。所核固定Whisper的 `AudioEncoder.forward()` 接收特征张量，没有任意长度的padding mask参数；它还检查卷积后的形状是否与位置嵌入一致。

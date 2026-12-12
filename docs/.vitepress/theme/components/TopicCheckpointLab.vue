@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, useId } from 'vue'
 import history from '../data/topic-checkpoints.json'
+import storage from '../data/topic-storage.json'
 
 const id = useId()
 const step = ref(17)
@@ -8,6 +9,9 @@ const current = computed(() => history[step.value - 1])
 const chosen = computed(() => history.slice(0, step.value).reduce((best, row) =>
   row.hits > best.hits ? row : best))
 const next = computed(() => history[step.value])
+const delayed = ref(false)
+const saved = computed(() => delayed.value ? current.value : chosen.value)
+const changes = computed(() => delayed.value ? storage.trace[step.value - 1].changed : 0)
 </script>
 
 <template>
@@ -29,6 +33,18 @@ const next = computed(() => history[step.value])
       <div><dt>留作评测的权重</dt><dd>第 {{ chosen.step }} 步</dd></div>
       <div><dt>从当前步续训</dt><dd>{{ next ? '第 ' + next.step + ' 步 · ' + next.ids.join('、') : '48 步已走完' }}</dd></div>
     </dl>
+    <section class="compare" aria-label="比较保存方式">
+      <p class="prompt">现在写入文件，拿到的是哪一步？</p>
+      <div class="choices" role="group" aria-label="保存方式">
+        <button type="button" :aria-pressed="!delayed" @click="delayed = false">入选时复制</button>
+        <button type="button" :aria-pressed="delayed" @click="delayed = true">只留引用</button>
+      </div>
+      <div class="readout" aria-live="polite" aria-atomic="true">
+        <p>读回<strong>第 {{ saved.step }} 步</strong>的权重，验证答对 {{ saved.hits }} / 3 题，交叉熵为 {{ saved.loss.toFixed(4) }}。</p>
+        <p>与第 {{ chosen.step }} 步的副本相比，<strong>{{ changes }} / {{ storage.parameters }}</strong> 个参数值有变化。</p>
+        <div class="distance" aria-hidden="true"><span :style="{width: (100 * changes / storage.parameters) + '%'}"></span></div>
+      </div>
+    </section>
   </section>
 </template>
 
@@ -47,6 +63,20 @@ figure { margin: 1em 0 .4em; }
 .series .chosen::after { content: ''; position: absolute; bottom: -5px; left: 0; right: 0; height: 3px; background: var(--selected); }
 figcaption { margin-top: .35em; font-size: .85em; line-height: 1.5; color: var(--vp-c-text-2); }
 input { width: 100%; min-height: 32px; accent-color: var(--ink); }
+.compare { border-top: 1px solid var(--vp-c-divider); margin-top: .65em; padding-top: .85em; }
+.compare p { margin: 0; font-size: .94em; line-height: 1.65; }
+.prompt { font-weight: 600; }
+.choices { display: flex; flex-wrap: wrap; gap: .5em; margin: .75em 0; }
+.choices button { flex: 1 0 auto; min-height: 44px; padding: .4em .6em; border: 1px solid var(--vp-c-divider);
+  border-radius: 6px; font: inherit; line-height: 1.45; color: var(--vp-c-text-1); background: var(--vp-c-bg); }
+.choices button[aria-pressed="true"] { background: var(--ink); color: var(--vp-c-bg); font-weight: 600; border-color: var(--ink); }
+.choices button:hover { border-color: var(--ink); }
+.choices button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.readout { font-variant-numeric: tabular-nums; }
+.readout p + p { margin-top: .4em; }
+.readout strong { color: var(--selected); white-space: nowrap; }
+.distance { margin-top: .6em; height: 6px; border-radius: 3px; background: var(--vp-c-divider); overflow: hidden; }
+.distance span { display: block; height: 100%; background: var(--selected); }
 input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 dl { margin: .6em 0 0; } dl > div { padding: .35em 0; border-top: 1px solid var(--vp-c-divider); }
 dt, dd { margin: 0; } dd { font-weight: 600; overflow-wrap: anywhere; }
