@@ -36,3 +36,13 @@ python -B -X utf8 research/reading/lsi-collections-20261212.py --fetch --out my-
 ~~~
 
 输入齐全后可去掉 `--fetch`。导出时使用新的文件名。[程序](lsi-collections-20261212.py) · [逐题记录及原件身份](lsi-collections-20261212.json)
+
+## 用另一种分解核对
+
+在第二次取得的归档上，另用 NumPy 的直接 SVD 对词×文档矩阵求轴，不经过文档 Gram 矩阵。保留完全相同的词项、词频、查询划分和评测函数，四档投影的 260 份逐题记录逐项相同。另从原始标注按字段读回全部 3,250 个前十位置，查验命中名次与计数。两次运行共用文本解析逻辑和评价定义。这项交叉核对覆盖分解与名次计算，无法恢复当年的预处理环境。[交叉核对程序](lsi-crosscheck-20261212.py) · [逐题变化与两种算法对照](lsi-crosscheck-20261212.json)
+
+复算时可在已有缓存上运行下面的命令。先将上节命令生成的结果放在当前目录，输出目标要使用新文件名。
+
+~~~text
+python -B -X utf8 research/reading/lsi-crosscheck-20261212.py .references/lsa-20261212 my-scores.json --out my-checks.json
+~~~
