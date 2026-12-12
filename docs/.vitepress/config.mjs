@@ -6,6 +6,7 @@ import { checkMathOutput, useStaticMath } from './math-output.mjs'
 import { cacheMathSpans } from './math-lean.mjs'
 import { mermaidFences } from './mermaid-fence.mjs'
 import { tokenizeSearch } from './search-tokenizer.mjs'
+import { headingLabel, renderForSearch, searchHeadingMath } from './search-markdown.mjs'
 import { deferInterFontPreload } from './font-preload.mjs'
 import { bookBuildMemory } from './book-build-memory.mjs'
 
@@ -14,6 +15,8 @@ export default defineConfig({
   title: '零基础入门大模型',
   description: '从第一行 Python 到现代大模型的原理、训练与应用。系统课程、模型专题、论文带读和分档实验。',
   base: '/llm-from-zero/',
+  // Vite copies public assets separately. Markdown attachments are not site routes.
+  srcExclude: ['public/**'],
   cleanUrls: true,
   buildConcurrency: 8,
   vite: { plugins: [bookBuildMemory], build: { license: { fileName: 'notices/dependencies.txt' } } },
@@ -29,13 +32,15 @@ export default defineConfig({
   markdown: { codeCopyButtonTitle: '复制代码', config: md => {
     md.use(katex, { throwOnError: true, trust: false, transformer: checkMathOutput })
     md.use(useStaticMath)
+    md.use(searchHeadingMath)
     md.use(mermaidFences)
     const renderLink = md.renderer.rules.link_open
     md.renderer.rules.link_open = (tokens, index, options, env, renderer) => {
       const token = tokens[index]
       if (token.attrGet('class')?.split(/\s+/).includes('header-anchor')) {
         const label = token.attrGet('aria-label') || ''
-        token.attrSet('aria-label', label.replace(/^Permalink to /, '定位到'))
+        const title = headingLabel(tokens, index)
+        token.attrSet('aria-label', title ? `定位到“${title}”` : label.replace(/^Permalink to /, '定位到'))
       }
       return renderLink ? renderLink(tokens, index, options, env, renderer) : renderer.renderToken(tokens, index, options)
     }
@@ -46,14 +51,7 @@ export default defineConfig({
     sidebar: buildSidebar(),
     outline: { level: [2, 3], label: '这一页' },
     search: { provider: 'local', options: {
-      async _render(source, env, md) {
-        const html = await md.renderAsync(source, env)
-        if (env.frontmatter?.search === false) return ''
-        if (env.frontmatter?.id !== 'navigation-home') return html
-        // LearningHome renders the visible heading in Vue. Its anchor is home-title.
-        const { title, description } = env.frontmatter
-        return md.renderAsync(`# ${title} {#home-title}\n\n${description}`, env)
-      },
+      _render: renderForSearch,
       miniSearch: { options: { tokenize: tokenizeSearch }, searchOptions: { combineWith: 'AND', fuzzy: false, prefix: true } },
       locales: { root: { translations: {
       button: { buttonText: '搜索', buttonAriaLabel: '搜索教程' },

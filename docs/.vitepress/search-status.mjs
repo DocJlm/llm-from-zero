@@ -1,3 +1,10 @@
+// Titles are HTML-escaped for the displayed result. The accessible name is a
+// plain attribute, so decode one layer there only. Keep this function self-contained.
+export function searchLabel(titles, title) {
+  const chars = { '&quot;': '"', '&#39;': "'", '&amp;': '&', '&lt;': '<', '&gt;': '>' }
+  return [...titles, title].join(' > ').replace(/&(?:quot|#39|amp|lt|gt);/g, key => chars[key])
+}
+
 // The pinned VitePress 2.0.0-alpha.16 theme leaves the list blank until its
 // dynamic import resolves. Add status inside the existing focus trap, outside
 // the result list so a status can never be selected as a match.
@@ -7,6 +14,8 @@ export function searchStatus(source) {
   const start = source.indexOf(open)
   const end = source.indexOf(next)
   const template = /<ul\s+ref="resultsEl"/
+  const label = `:aria-label="[...p.titles, p.title].join(' > ')"`
+  if (source.split(label).length !== 2) throw Error('Review the VitePress search result label')
   if (start < 0 || end <= start || !template.test(source) || !source.includes('<style scoped>')) {
     throw Error('Review the VitePress local search dialog before upgrading')
   }
@@ -36,7 +45,8 @@ export function searchStatus(source) {
     } finally {
       if (current()) bookWaiting.value = false
     }`
-  const script = `let bookQuery = 0
+  const script = `const bookResultLabel = ${searchLabel.toString()}
+let bookQuery = 0
 const bookWaiting = ref(false)
 const bookPartError = ref(false)
 const bookSearchError = ref(false)
@@ -89,6 +99,7 @@ const searchIndex = computedAsync(async () => {
   bookPartError.value = false
   bookWaiting.value = false`)
     .replace(query, runQuery)
+    .replace(label, ':aria-label="bookResultLabel(p.titles, p.title)"')
     .replace(template, match => notice + match)
     .replace('<style scoped>', match => match + style)
 }
