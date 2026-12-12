@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 七处 CPU 环境修订和两处数学教材导航
+
+[普通版安装示例](http://127.0.0.1:4317/llm-from-zero/zh-cn/labs/faithful-cells#download) · [本地分包版](http://127.0.0.1:4318/llm-from-zero/zh-cn/labs/faithful-cells#download) · [新环境、命令和两站核验](research/first-edition-review/numpy-cpu-setup.md)。网页输入 `611b021a6`，保留 Lab122 第二版原包，另六包已同步依赖或说明及校验值。重新解压运行了七项读者练习。Lab150 通过 29 步短检查，24 个请求中格式合格与整卡正确仍为零。637 项自动测试通过，196 个现用 ZIP 及两站链接、搜索、公式、安装说明已核。本地分包和 748 个地址为预演，未公开。
+
+[数学教材两章末页](research/reading/math-chapter-ends-20261213.md)对回中英文原件，更正先前关于中文第 465 页的阅读记录。两处 404 未找到对应题文。继续按[首版剩余范围](research/first-edition-remaining-20261021.md)核其他教材、来源、许可和首版质量。Lab114 两段听核与公开分发许可分别记录，后者由用户自行核查。
+
 ## 2026-12-13 从第 512 步接着练，还能选回第 256 步吗
 
 [普通版练习](http://127.0.0.1:4315/llm-from-zero/zh-cn/labs/index-pool#keep-winner) · [分包版练习](http://127.0.0.1:4316/llm-from-zero/zh-cn/labs/index-pool#keep-winner) · [双进程梯度](http://127.0.0.1:4315/llm-from-zero/zh-cn/labs/glm130b-gradient-shrink#uneven-targets)。核过 [Lab125–135 下载件](research/first-edition-review/reader-125-135.md)及[三种子续训、选模和网页复查](research/first-edition-review/gate-restart.md)。旧文件恢复后共核 1,536 次后续更新。新程序把此前的最佳权重也带进下一进程。另修六份实验源码说明中的候选稿链接。
