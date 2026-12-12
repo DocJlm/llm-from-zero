@@ -2,7 +2,7 @@
 
 本实验先用一个伯努利动作，把“权重参与求导”与“权重只作为固定系数”分开。CPU程序只操作标量，没有加载语言模型或产生文本轨迹。完整的小模型训练与异步系统实验在[后续设计](training-design.md)中单独规定。
 
-配套阅读：[GLM-5模型稿](../../research/glm5-primary-v1/model-candidate.md)、[原文带读稿](../../research/glm5-primary-v1/paper-candidate.md)、[PPO裁剪](../../docs/zh-cn/course/11-reinforcement/ppo-clipping.md)。
+配套阅读：[GLM-5 模型专题](../../docs/zh-cn/models/glm5.md)、[原文带读](../../docs/zh-cn/papers/glm5.md)、[PPO裁剪](../../docs/zh-cn/course/11-reinforcement/ppo-clipping.md)。
 
 ## 1. 先预测更新会朝哪个方向
 

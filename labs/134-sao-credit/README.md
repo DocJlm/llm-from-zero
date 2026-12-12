@@ -2,7 +2,7 @@
 
 模型说“查第2个柜子”，工具返回一段文字，模型再决定“打开它”。工具返回的词不是模型采样的动作。若先对整段文本算优势，再把工具词的loss清零，模型动作的优势仍可能已经被这些词影响。
 
-本实验用Python标准库的有理数计算，不加载模型。配套[SAO候选带读](../../research/sao-primary-v1/paper-candidate.md)；论文为Hou、Li、Tang、Dong的[SAO v1](https://arxiv.org/abs/2607.07508v1)，CC BY 4.0。本项目原创例子和程序不复制作者训练实现，也不复现论文模型分数。
+本实验用Python标准库的有理数计算，不加载模型。配套[SAO 带读](../../docs/zh-cn/papers/sao.md)；论文为Hou、Li、Tang、Dong的[SAO v1](https://arxiv.org/abs/2607.07508v1)，CC BY 4.0。本项目原创例子和程序不复制作者训练实现，也不复现论文模型分数。
 
 ## 1. 运行与输出
 

@@ -2,7 +2,7 @@
 
 要在一排书里找答案，可以先给每四本写一张卡片，选中卡片后再翻对应的书。这样需要比较的卡片少了，但卡片可能漏掉一本书里的关键信息。
 
-本实验把“书”换成小向量，分别检查分组、可见位置、缓存续写和学习池化门。配套[GLM候选讲解](../../research/glm53-primary-v1/model-candidate.md)、[配置与缓存伴读](../../research/glm53-pipeline-v1/pipeline-study.md)。这里的卡片、数据与训练器是原创教学实现，没有加载GLM权重。
+本实验把“书”换成小向量，分别检查分组、可见位置、缓存续写和学习池化门。配套[GLM 专题](../../docs/zh-cn/models/glm53.md)、[配置与缓存伴读](../../docs/zh-cn/models/glm53.md#vision-pipeline)。这里的卡片、数据与训练器是原创教学实现，没有加载GLM权重。
 
 ## 1. 同一组的不同通道，可以用不同权重
 
@@ -31,7 +31,9 @@ $$
 
     python -B -X utf8 run.py --out my-selection-run
 
-学习池化门需要PyTorch。Windows/Linux可在独立虚拟环境采用本次使用的CPU版本：
+学习池化门需要 PyTorch 和 NumPy。训练器把张量转成数组，核对数据和抽样的字节摘要。若终端提示缺少 NumPy，请检查安装和运行用的是否为同一个 Python。以下示例用 64 位 Python 3.13，在独立环境安装 CPU 版依赖。安装时需要联网，训练只用本地合成数据。
+
+    python -m pip install numpy==2.3.5
 
     python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
     python -B -X utf8 train.py --out my-training-run
@@ -85,7 +87,7 @@ $$
 
 三个主训练run共3072次更新、49152次查询呈现。恢复核查额外做3次更新、48次查询呈现；梯度核查另有一次反向。因此本批训练脚本总计3076次反向、3075次优化器更新。不是3075次语言模型训练。
 
-保存的.pt文件由本实验生成，恢复时使用weights_only=True。脚本内部核查一步恢复，当前没有单独的--resume命令，也没有声称整段剩余训练已从中断点重跑。单GPU/多GPU与进一步实验见[完整设计](training-design.md)。
+原版 `train.py` 在进程内核查一步恢复。另有[关机前保留哪两份权重](RESTART.md)的补充练习，使用 [restart.py](restart.py) 把第 513 到 1,024 步跑完，核对所有更新和最后选中的权重。单 GPU 和多 GPU 扩展见[完整设计](training-design.md)。
 
 ## 8. 六个核对题
 

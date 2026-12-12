@@ -57,7 +57,7 @@ next_attempts = ceil(target * next_ratio)
 
 [完整实验设计](RESEARCH-DESIGN-V1.md)规定视觉数据、三个采样方案、固定尝试预算、评测与恢复状态。它目前是设计。CPU结果没有证明动态采样能提升 GLM-V，没有复现论文训练速度，也没有给出任何GPU实测费用。
 
-先读[模型制作稿](../../research/glmv-primary-v1/model-candidate.md)了解图像和工具消息，再读[论文制作稿](../../research/glmv-primary-v1/paper-candidate.md)。已有[Lab129](../129-glm45-reward-gradients/README.md)解释奖励如何产生梯度；本实验解释产生梯度之前，哪些组进入训练。
+先读[模型专题](../../docs/zh-cn/models/glmv.md)了解图像和工具消息，再读[论文带读](../../docs/zh-cn/papers/glmv.md)。已有[Lab129](../129-glm45-reward-gradients/README.md)解释奖励如何产生梯度；本实验解释产生梯度之前，哪些组进入训练。
 
 思考题：把 K 从4加到8，q会提高，是不是更省计算？查看输出 `expected_answers_per_useful_group=K/q`。p=1/2 时，4份对应32/7≈4.57份答案/有效组，8份对应1024/127≈8.06。有效组更多不等于每组更便宜，而且真实答案长度还不相同。
 

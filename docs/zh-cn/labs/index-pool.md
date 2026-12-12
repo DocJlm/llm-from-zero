@@ -80,12 +80,14 @@ $$
 
     python -B -X utf8 run.py --out my-selection-run
 
-学习池化门需要PyTorch。Windows/Linux可在独立虚拟环境采用本次使用的CPU版本：
+学习池化门需要 PyTorch 和 NumPy。训练器把张量转成数组，核对数据和抽样的字节摘要。若终端提示缺少 NumPy，请检查安装和运行用的是否为同一个 Python。以下示例用 64 位 Python 3.13，在独立环境安装 CPU 版依赖。安装时需要联网，训练只用本地合成数据。
+
+    python -m pip install numpy==2.3.5
 
     python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
     python -B -X utf8 train.py --out my-training-run
 
-安装来源与其他平台见[PyTorch版本说明](https://pytorch.org/get-started/previous-versions/)。本实验不需要torchvision、torchaudio或GPU。两个命令的输出目录都必须不存在；不要加-O禁用断言。
+安装来源与其他平台见[PyTorch 版本说明](https://pytorch.org/get-started/previous-versions/)。本实验不需要 torchvision、torchaudio 或 GPU。两份输出都要使用新目录。保留 Python 的断言检查。原包的 README 只列出了 PyTorch，请一并安装上面的 NumPy。
 
 选择实验的现成结果在[cpu-run-v1](/labs/133-index-pool/cpu-reference-v1.json)。训练入口会生成全部合成数据、运行三个种子、保存逐步日志和检查点，最后写summary.json；现成结果在[training-run-v1](/labs/133-index-pool/training-summary-v1.json)。
 
@@ -134,7 +136,47 @@ $$
 
 三个主训练run共3072次更新、49152次查询呈现。恢复核查额外做3次更新、48次查询呈现；梯度核查另有一次反向。因此本批训练脚本总计3076次反向、3075次优化器更新。不是3075次语言模型训练。
 
-保存的.pt文件由本实验生成，恢复时使用weights_only=True。脚本内部核查一步恢复，当前没有单独的--resume命令，也没有声称整段剩余训练已从中断点重跑。单GPU/多GPU与进一步实验见[完整设计](/labs/133-index-pool/training-design-v1.txt)。
+原版 `train.py` 在同一进程内只核了一步。下面的补充练习会另起进程，把后半程完整跑完。两者都用 `weights_only=True` 加载本实验生成的文件。单 GPU、多 GPU 的扩展见[完整设计](/labs/133-index-pool/training-design-v1.txt)。
+
+### 停在第 512 步，为什么要多带一份旧权重 {#keep-winner}
+
+假设训练到一半，今晚要关机。你把第 512 步的模型、优化器和抽样进度都存好了。明早接着练，每一批都和没有关机时一样。训练结束，交出去的模型却可能变了。丢的是什么？
+
+拿种子 133 的记录看。每隔 256 步做一次相同的验证，比较分组概率与教师分布的差距，表中数值越小越好。先用手挡住后两行。
+
+| 验证步号 | 验证集平均 KL | 关机前能看到吗 |
+| --- | ---: | --- |
+| 256 | 0.610573 | 能 |
+| 512 | 0.615369 | 能 |
+| 768 | 0.617996 | 不能 |
+| 1,024 | 0.621147 | 不能 |
+
+要**继续更新**，从第 512 步往后走。要**保留此前最好的模型**，得另存第 256 步的权重和当时的验证分数。假如重新开机后只登记新产生的两次验证，最后会选第 768 步。把四次验证放在一起，第 256 步仍然最小。只记得分数，忘了把那份权重留下来，也交不出它。
+
+[下载停机与续训练习包](/labs/gate-restart/gate-restart.zip)。它自带同一份 `train.py`，可以单独使用。解压后进入 `gate-restart` 目录，按本页第 3 节准备环境。如果已经在原实验目录跑过连续训练，也可以直接把练习包里的 `restart.py` 复制到原版 `train.py` 旁边，把下面的 `continuous` 换成已有的训练输出目录，跳过第一条。
+
+```sh
+python -B -X utf8 train.py --out continuous
+python -B -X utf8 restart.py start --seed 133 --out first
+```
+
+第二条执行到第 512 步就退出。打开 `first/record.json`，找到 `best` 和 `step`，核对两个步号。关掉终端，再从同一目录、同一 Python 环境继续。第一条不读取连续训练的答案，第二条才把两次实验放在一起核对。
+
+```sh
+python -B -X utf8 restart.py finish --seed 133 --first first --out last
+python -B -X utf8 restart.py check --seed 133 --first first --last last --reference continuous
+```
+
+`best_step` 给出保留历史时选中的步号。`post_restart_only` 回答只看新候选会怎样。三个种子 133、134、135 的结果都是 256 和 768。复算另两个种子时，三个 `restart.py` 命令一起改种子，每次给前后两段起新目录名。上面的连续训练已经包含三个种子。
+
+<details>
+<summary>第 513 步的日志完全相同，还要比较参数吗？</summary>
+
+要。这份日志记的是更新前的损失、裁剪前的梯度范数、批次摘要、步号和学习率。单独清空 AdamW 的历史，种子 133 的这行日志仍逐项相同，更新后却已有参数相差约 0.001802。动量要到更新时才用上。练习包的 `observed.json` 留了三个种子各自的对照。
+
+反过来，全局随机数状态不同，也不必然说明这个实验抽到了不同批次。这里抽样另有自己的生成器。程序单列 `global_matches_reference`，并检查每段训练没有消耗全局状态。若换用随机丢弃等会消耗另一条随机数流的操作，就要重新验证。可以回到[第 411 节的停点与评测权重](/zh-cn/course/04-neural-networks/checkpoints-and-resume#choose-and-resume)再试一次。
+
+</details>
 
 ## 8. 六个核对题
 

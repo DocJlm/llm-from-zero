@@ -88,7 +88,7 @@ python -B -X utf8 labs/126-glm-blank-infilling/inspect_layout.py --case case-for
 
 上面的 1/12 来自把每个可见位置平均一下。换成四层、每层四个注意力头的小模型，注意力权重会随输入变化。先猜两个问题。第二层还会出现差异吗？差异还会恰好是 1/12 吗？
 
-[下载三个实验共用的补充包](/labs/glm-windows/glm-windows.zip)，在解压后的 `glm-windows` 目录运行下面的命令。第一条只用标准库，第二条需要 CPU 版 PyTorch 和 NumPy。原来的六个词块练习仍可单独做。
+[下载三个实验共用的补充包](/labs/glm-windows/glm-windows.zip)，在解压后的 `glm-windows` 目录运行下面的命令。第一条只用标准库，第二条需要 CPU 版 PyTorch 和 NumPy。原来的六个词块练习仍可单独做。若要核对两个进程分到的有效目标数，见[同一份输入的双进程实验](./glm130b-gradient-shrink#uneven-targets)。
 
 ```sh
 python -B -I -S labs/126-glm-blank-infilling/short_cpu/read_runs.py --seed 17 --window 1

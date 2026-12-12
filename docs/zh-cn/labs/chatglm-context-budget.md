@@ -90,7 +90,7 @@ L层、批量B、已经处理T个token、G组KV、每组宽D、每元素s字节�
 
 给模型八个编号，让它接着写三个。每一步都把已经写出来的编号列在纸上，再圈出真正送进过模型的那几个。最后一行纸上有 11 个编号，圈却只有 10 个。
 
-[下载缓存与补空共用的实验包](/labs/glm-windows/glm-windows.zip)。在解压根目录用第一条命令看已存结果。后两条命令可以用 CPU 版 PyTorch 和 NumPy 重新生成并检查缓存报告。
+[下载缓存与补空共用的实验包](/labs/glm-windows/glm-windows.zip)。在解压根目录用第一条命令看已存结果。后两条命令可以用 CPU 版 PyTorch 和 NumPy 重新生成并检查缓存报告。包中另有[双进程的环境与梯度对照](./glm130b-gradient-shrink#uneven-targets)，这两条缓存命令不需要启动第二个进程。
 
 ```sh
 python -B -I -S labs/126-glm-blank-infilling/short_cpu/read_runs.py

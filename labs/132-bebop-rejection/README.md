@@ -2,7 +2,7 @@
 
 你让一位便宜的助手先写两个字，再请另一位助手检查。检查失败后随便重写，会改变最后文章的分布。本实验用只有两个或三个符号的世界，把接受、拒绝、更正和额外生成的位置全部算清。
 
-配套：[Bebop带读候选稿](../../research/glm-next-primary-v1/paper-candidate.md)、[GLM后续演进候选稿](../../research/glm-next-primary-v1/model-candidate.md)、[投机解码主线](../../docs/zh-cn/course/13-inference-deployment/speculative-decoding.md)。完整训练与设备扩展见[后续设计](training-design.md)。本目录的结果是有限分布和CPU求导实验，没有加载或训练语言模型。
+配套：[Bebop 带读](../../docs/zh-cn/papers/bebop.md)、[GLM 后续演进](../../docs/zh-cn/models/glm51-glm52.md)、[投机解码主线](../../docs/zh-cn/course/13-inference-deployment/speculative-decoding.md)。完整训练与设备扩展见[后续设计](training-design.md)。本目录的结果是有限分布和CPU求导实验，没有加载或训练语言模型。
 
 ## 1. 先把两个助手写成概率表
 

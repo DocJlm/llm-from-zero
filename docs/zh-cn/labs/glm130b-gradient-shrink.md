@@ -136,6 +136,35 @@ python -B -I -S labs/126-glm-blank-infilling/short_cpu/read_runs.py --train my-t
 
 在[后续模型的训练安排](/zh-cn/models/chatglm-glm4#_2-让短对话更好-训练和推理各做了什么)里重新找一次版本名。这里核的是 GLM-130B 的一个梯度操作。要把结论写到另一个版本名下，还得找到那个版本在相同位置执行该操作的说明或源码。同一家族的名称不能替你补上这条证据。
 
+### 两边各算一次平均，为什么合起来会变 {#uneven-targets}
+
+第一个更新窗口有四段补空题。左边的进程负责两段，共 19 个需要预测的目标。右边也是两段，却只有 15 个目标。假设左边每个目标对某个参数的梯度都是 1，右边都是 0。这时应该得到多少？
+
+- 每个目标占一票，结果是 19/34，约 0.559。
+- 两边各占一票，先在左边算出 1，右边算出 0，再平均，结果是 0.5。
+
+先确定要哪一种。这里要和一个进程把四段一起算、再除以 34 的结果对齐。[PyTorch 的分布式数据并行](https://docs.pytorch.org/docs/2.7/generated/torch.nn.parallel.DistributedDataParallel.html)在这份代码里会把两个进程的梯度平均。于是每个进程先把本地损失**求和**，再乘 2/34。设两边梯度之和分别是 $G_0$ 和 $G_1$，最后合并得到
+
+$$
+\frac{1}{2}\left(\frac{2G_0}{34}+\frac{2G_1}{34}\right)
+=\frac{G_0+G_1}{34}.
+$$
+
+如果两边先分别除以 19 和 15，右边每个有效目标得到的权重就比左边更大。即使两个进程收到完全一样的同步结果，仍然可能和整批参照不一致。
+
+想自己核对，先用上面的读取命令查看第一个更新窗口的 `Left/right targets`。再在解压目录的 `research/reading/glm-replicas-20261211.json` 找到第一行结果。比较 `global.max_abs` 和 `local.max_abs`。两项都是与单进程整批梯度相比，取所有参数分量中最大的绝对差。前者约为 4.16 × 10⁻¹⁶，后者约为 0.02325。
+
+要亲自启动两个 CPU 进程，请另用一个支持 Gloo 的独立环境。在 64 位 Windows、Python 3.13.7、PyTorch 2.7.1+cpu、NumPy 2.3.5 上复跑，五种条件各八个窗口的报告与包内记录相同。旧说明中 NumPy 1.26.4 是当时实际导入的版本。[该版本的官方支持范围](https://github.com/numpy/numpy/releases/tag/v1.26.4)到 Python 3.12 为止。用 3.13 复做时，可在新环境里按下面的组合准备。
+
+```sh
+python -m pip install numpy==2.3.5
+python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+python -B -X utf8 labs/126-glm-blank-infilling/short_cpu/two_replicas.py --out my-pair.json
+python -B -I -S labs/126-glm-blank-infilling/short_cpu/read_runs.py --pair my-pair.json --window 1
+```
+
+打开自己的 `my-pair.json` 对照，保留实际差异。实验固定每种条件的初值，比较裁剪前的梯度，一次参数更新也没做。不能把用时当作两张显卡的训练速度。再回到[第 1210 节的微批例子](/zh-cn/course/12-training-systems/data-parallel-training#three-plus-one)，看看把左边的两段拆成两个微批时，哪些分母也要一起变。
+
 ## 4 梯度已经溢出，缩小还能救回来吗
 
 程序另设固定负对照e=10、w=100、目标1，输出1000，损失以FP32计算为499000.5。反向到缩放节点时，FP16梯度已是inf；乘0.1仍为inf。相同标量关系在FP32下，到达节点的梯度是99900，缩后9990。
