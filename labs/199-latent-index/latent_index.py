@@ -43,7 +43,10 @@ def cosines(query, documents):
     denominator = np.linalg.norm(query) * np.linalg.norm(documents, axis=1)
     if np.any(denominator < 1e-12):
         raise ValueError("Zero projection: cosine is undefined")
-    return np.clip((documents @ query) / denominator, -1, 1)
+    scores = np.clip((documents @ query) / denominator, -1, 1)
+    # Remove round-off at the exact endpoints used by the threshold slider.
+    nearest = np.rint(scores)
+    return np.where(np.abs(scores - nearest) < 1e-12, nearest + 0.0, scores)
 
 
 def inspect_rank(matrix, query, left, values, right_t, rank):

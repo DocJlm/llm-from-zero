@@ -10,6 +10,7 @@ prerequisites:
     title: 把资料做成能更新、能追溯的索引
     link: /zh-cn/course/15-applications/traceable-index
 related:
+  - paper-latent-index
   - course-retrieval-vectors
   - course-tokenizers-bpe
   - course-data-provenance
@@ -679,6 +680,8 @@ $$
 ## 6．同分、空查询和没有共同词时，程序应该怎样回答
 
 ### 6.1 先把“没有结果”的原因分开
+
+找“计算机”时，有一份题名只提到“用户界面”。只用共同词找候选，会错过它。另一篇同时提到这两个词的题名，能不能让它们建立联系？可以跟着[九份题名里的间接联系](/zh-cn/papers/latent-index#follow-terms)读一张很小的词频表。
 
 一个空列表可能来自不同环节。若应用只保存一个空数组，我们不知道该补资料、改分析器，还是处理过期请求。
 

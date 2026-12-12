@@ -13,7 +13,7 @@ prerequisites:
   - id: course-retrieval-vectors
     title: 怎样把问题和段落变成可比较的向量
     link: /zh-cn/course/15-applications/retrieval-vectors
-related: [paper-bge-m3, paper-bert, lab-answer-windows, lab-reading-room-retrieval, lab-notice-reranking, course-fusion-and-reranking]
+related: [paper-bge-m3, paper-latent-index, lab-latent-index, paper-bert, lab-answer-windows, lab-reading-room-retrieval, lab-notice-reranking, course-fusion-and-reranking]
 sources:
   - title: BGE-small-zh-v1.5
     url: https://huggingface.co/BAAI/bge-small-zh-v1.5/tree/7999e1d3359715c523056ef9478215996d62a620
@@ -33,6 +33,8 @@ sources:
 ## 把一段话存成一行数
 
 BGE-small-zh-v1.5 是一个中文检索编码器。固定配置有 4 层、8 个注意力头，隐藏宽度 512。句首特殊位置经过各层注意力，带上了同句其他词的信息。把这个位置的 512 个数取出来并做长度归一化，就可以把问题和告示的两个单位向量点乘。若资料库有 $M$ 张告示，先分别存好 $M$ 份表示，新问题只编码一次。随后仍要做向量查找，耗时取决于文档数、索引和候选深度。[中文 small 配置与用法](https://huggingface.co/BAAI/bge-small-zh-v1.5/blob/7999e1d3359715c523056ef9478215996d62a620/README.md) · [从分词到检索向量](/zh-cn/course/15-applications/retrieval-vectors)
+
+在检索的早期工作里，研究者也把文档存成一行数。那一行来自整张词频表的分解。给新问题算坐标时，要用当初建索引的同一组轴。看[九份题名的计算](/zh-cn/papers/latent-index#fold-query)，再[改一次维数](/zh-cn/labs/latent-index#change-rank)，可以体会为什么做比较之前要把两边的表示规则核对清楚。
 
 ## M3 留下三份不同粒度的线索
 

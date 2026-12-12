@@ -15,7 +15,9 @@ def cosine(first, second):
     denom = sqrt(dot(first, first) * dot(second, second))
     if denom < 1e-12:
         raise ValueError("Zero projection")
-    return min(1.0, max(-1.0, dot(first, second) / denom))
+    score = min(1.0, max(-1.0, dot(first, second) / denom))
+    nearest = round(score)
+    return float(nearest) if abs(score - nearest) < 1e-12 else score
 
 
 def compare(actual, expected):

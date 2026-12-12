@@ -10,6 +10,8 @@ prerequisites:
     title: 先做一个不用神经网络的检索器
     link: /zh-cn/course/15-applications/lexical-retrieval
 related:
+  - paper-latent-index
+  - lab-latent-index
   - model-bge
   - paper-bge-m3
   - lab-reading-room-retrieval
@@ -58,6 +60,8 @@ sources:
 一种办法是把问题与资料分别交给经过训练的编码器，得到两串数，再比较它们。训练时见过的关系会影响这些数怎样分布；一对没有相同词项的文字，也可能得到较高分数。这种检索常叫稠密检索。
 
 但把数字8换成80，或者把句子改成“没有记录更新次数”，仍可能得到看起来很接近的表示。检索向量把许多信息压进固定长度的数组，不能保证每个数字、否定词和条件都被完整保存。我们需要弄清它怎样得到、比较的是什么，以及哪些事仍要回到原文检查。
+
+不用先训练神经网络，也能从整份词频表里选几根轴，把题名和问题投影到同一组轴上。试着让检索器多保留一个方向，观察哪两篇资料会落到门槛以下。[改变投影维数](/zh-cn/labs/latent-index#change-rank) · [潜在语义索引的原论文](/zh-cn/papers/latent-index)
 
 代码库里的同一文件常被切成许多片段。要把最相似的片段整理成可以打开的几份文件，见[Codestral Embed 怎样找到该改的文件](/zh-cn/models/codestral-embed)，或在[小票文件检索实验](/zh-cn/labs/code-file-retrieval)里试一次归并。
 

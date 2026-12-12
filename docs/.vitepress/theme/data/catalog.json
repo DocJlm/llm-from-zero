@@ -17217,6 +17217,8 @@
     ],
     "related": [
       "paper-bge-m3",
+      "paper-latent-index",
+      "lab-latent-index",
       "paper-bert",
       "lab-answer-windows",
       "lab-reading-room-retrieval",
@@ -19586,6 +19588,46 @@
     "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/198-answer-windows"
   },
   {
+    "id": "paper-latent-index",
+    "title": "带读潜在语义索引，没写查询词的文档怎么也找到了",
+    "description": "对照 1990 年论文的九份题名，算一次伪文档投影和余弦，再用一个重建单元判断附录中两种印数该取哪一个。",
+    "kind": "paper",
+    "part": "检索与应用",
+    "originalTitle": "Indexing by Latent Semantic Analysis",
+    "originalUrl": "https://www.microsoft.com/en-us/research/publication/indexing-by-latent-semantic-analysis/",
+    "order": 401,
+    "sourceChecked": "2026-12-12T00:00:00.000Z",
+    "code": "labs/199-latent-index/latent_index.py",
+    "prerequisites": [
+      {
+        "id": "course-lexical-retrieval",
+        "title": "先做一个不用神经网络的检索器",
+        "link": "/zh-cn/course/15-applications/lexical-retrieval"
+      }
+    ],
+    "related": [
+      "lab-latent-index",
+      "model-bge",
+      "course-retrieval-vectors",
+      "lab-reading-room-retrieval"
+    ],
+    "sources": [
+      {
+        "title": "Deerwester 等，Indexing by Latent Semantic Analysis",
+        "url": "https://www.stat.cmu.edu/~cshalizi/350/2008/readings/Deerwester-et-al.pdf",
+        "version": "JASIS 1990 年第 41 卷第 6 期，第 396–399 页及第 405–406 页附录，表 2 和图 1–2"
+      },
+      {
+        "title": "作者文献页",
+        "url": "https://www.microsoft.com/en-us/research/publication/indexing-by-latent-semantic-analysis/",
+        "version": "题名、作者和发表信息"
+      }
+    ],
+    "slug": "papers/latent-index",
+    "link": "/zh-cn/papers/latent-index",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/199-latent-index/latent_index.py"
+  },
+  {
     "id": "course-two-layer-representations",
     "title": "两层网络与隐藏表示：一条直线做不到的事",
     "description": "从 XOR 四点证明仿射分类器的限制，推导多层仿射仍可合并，并用可手算的 ReLU 隐藏层展示两层网络怎样重新表示输入。",
@@ -19672,6 +19714,40 @@
     ],
     "slug": "course/04-neural-networks/torch-tensors",
     "link": "/zh-cn/course/04-neural-networks/torch-tensors"
+  },
+  {
+    "id": "lab-latent-index",
+    "title": "多留一个方向，为什么反而漏掉两篇",
+    "description": "用同一张词频表改变保留的维数和余弦门槛，对照九份文档的入选情况、重建误差和原文中的一个小数。",
+    "kind": "lab",
+    "part": "检索与应用",
+    "hardware": "浏览器可操作，Python 3.10+ 标准库可复核，重新分解用 CPU 与 NumPy",
+    "order": 402,
+    "sourceChecked": "2026-12-12T00:00:00.000Z",
+    "code": "labs/199-latent-index",
+    "prerequisites": [
+      {
+        "id": "course-lexical-retrieval",
+        "title": "先做一个不用神经网络的检索器",
+        "link": "/zh-cn/course/15-applications/lexical-retrieval"
+      }
+    ],
+    "related": [
+      "paper-latent-index",
+      "course-retrieval-vectors",
+      "model-bge",
+      "lab-reading-room-retrieval"
+    ],
+    "sources": [
+      {
+        "title": "Indexing by Latent Semantic Analysis",
+        "url": "https://www.stat.cmu.edu/~cshalizi/350/2008/readings/Deerwester-et-al.pdf",
+        "version": "第 396–399 页九份题名、图 1 的余弦条件、第 405–406 页的分解与重建"
+      }
+    ],
+    "slug": "labs/latent-index",
+    "link": "/zh-cn/labs/latent-index",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/199-latent-index"
   },
   {
     "id": "course-torch-autograd",
@@ -26141,6 +26217,7 @@
       }
     ],
     "related": [
+      "paper-latent-index",
       "course-retrieval-vectors",
       "course-tokenizers-bpe",
       "course-data-provenance"
@@ -26199,6 +26276,8 @@
       }
     ],
     "related": [
+      "paper-latent-index",
+      "lab-latent-index",
       "model-bge",
       "paper-bge-m3",
       "lab-reading-room-retrieval",
