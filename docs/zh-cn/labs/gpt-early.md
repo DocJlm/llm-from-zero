@@ -352,6 +352,8 @@ python -B -X utf8 labs/29-gpt-early/mod7/review.py
 
 想复跑训练，再打开包内 `labs/29-gpt-early/mod7/README.md`。里面给出 CPU 环境、选一个种子或全部重跑的命令，以及怎样区分训练任务的新演示和完全没训练过的任务。这个小实验用的是 109,639 个参数的数字预测模型。[GPT-3 原报告](../papers/gpt-3)讨论的自然语言任务需单独看证据。
 
+还有一种程序，用示范求梯度，临时改一次参数，再回答新问题。即使事后恢复原值，刚才答题用的也可能是一份临时参数。先在[打印店报价器](/zh-cn/labs/meta-step#print-price)里看这份参数怎样改变，再读[MAML 的两次更新](/zh-cn/papers/maml#after-example)，对比这里把示范接在查询前的做法。
+
 ## 出错时先检查什么
 
 - 找不到`data/prompt-fixture.json`：确认下载了整个Lab目录，不是只拷走主程序。默认实验必须能追溯提示输入。
