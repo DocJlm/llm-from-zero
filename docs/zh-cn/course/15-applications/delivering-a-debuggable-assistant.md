@@ -152,7 +152,9 @@ labs/96-assistant-delivery/
 
 ### 2.2 先用无模型路径走通
 
-准备Python 3.12或更新版本，将取得的`llm_study_assistant-0.1.0.dev1-py3-none-any.whl`放在一个新目录。下面以PowerShell为例，命令逐条执行；某一步失败就查看该步错误，不继续假设后面已经可用。
+准备 Python 3.12 或更新版本。从本章的 `assistant-workbook.zip` 解压出 `dist` 文件夹，取出其中的 `llm_study_assistant-0.1.0.dev1-py3-none-any.whl`，放进一个新目录。第十六编的安装包也有同名文件，两份文件带的网页不同。如果下载目录里已混在一起，先[按安装文件的摘要辨认](/zh-cn/resources/#lab-package-notices)。
+
+下面以 PowerShell 为例，逐条执行命令。某一步失败就先查看那一步的错误。
 
 ```powershell
 python -m venv .reader-env

@@ -192,6 +192,8 @@ M/S导出`scene.json`、带颜色三角形的`mesh.ply`和独立`collision.json`
 
 读者也可单独下载[原80成员推理资产包](/labs/155-doorway-world/doorway-assets-v1.zip)。它包含观测、原创选点权重、预测和四份场景、导出/回读入口，排除truth和评分器；与上面的含真值评估练习包用途不同。其项目外重渲染已有116文件逐字节一致的记录。
 
+这两份包都附有 `BOOK-LICENSE.txt`。其中提到的 `THIRD_PARTY_NOTICES.md` 可以在[资源页另存](/zh-cn/resources/#lab-package-notices)。核对下载时注意区分资产包和评估包的文件名。
+
 ## 6. 把失败也放回分母
 
 双图联合成功要同时满足以下门：

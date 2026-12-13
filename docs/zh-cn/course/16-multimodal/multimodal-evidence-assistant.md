@@ -1072,7 +1072,7 @@ CUDA测量边界需要同步，否则计到的可能只是提交任务所花的�
 
 ### 8.2 安装程序，创建自己的工作库
 
-解压[Lab114本地安装包](/labs/114-evidence/llm-evidence-assistant-0.1.0.dev2-local.zip)，在解压目录打开PowerShell。安装包带两个课程轮子；其他小型Python依赖由pip取得，不包含模型权重。下面的`.venv-evidence`是为这次应用单独建立的Python环境：
+把 [Lab114 本地安装包](/labs/114-evidence/llm-evidence-assistant-0.1.0.dev2-local.zip)解压到一个新目录，在这里打开 PowerShell。安装时用这个目录里的两个 wheel。第十五编有一份同名的基础包，但网页资源不同，混放时可以[按完整摘要核对](/zh-cn/resources/#lab-package-notices)。其余小型 Python 依赖由 pip 取得，包内没有模型权重。下面的 `.venv-evidence` 是为这次应用单独建立的 Python 环境。
 
 ~~~powershell
 python -m venv .venv-evidence

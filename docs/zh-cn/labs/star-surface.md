@@ -209,6 +209,8 @@ IoU是交集除以并集，MAE是绝对误差平均。只在深度接近的像�
 
 [下载练习代码、诊断数据与证据包](/labs/154-star-surface/star-surface-workflow-v1.zip)，解压后进入154-star-surface目录。包保留两份原创微型推理权重，不含训练检查点及依赖环境；完整成员与省略清单在PACKAGE_MANIFEST.json。入口以本页和RUN_GUIDE为准；包内历史记录按各批制作时点保留。另可查看[运行指南](/labs/154-star-surface/RUN_GUIDE.md.txt)、[原始合同](/labs/154-star-surface/CONTRACT_V1.md.txt)、[当前运行补充](/labs/154-star-surface/AMENDMENTS_03.md.txt)和[资源SHA256](/labs/154-star-surface/SHA256SUMS.txt)。
 
+如果要把里面的资产包单独拿出来看，请同时保留外层的 `PACKAGE_README.md` 和 `BOOK-LICENSE.txt`。后者提到的来源与修改说明可在[资源页另存](/zh-cn/resources/#lab-package-notices)。
+
 准备Python、NumPy、Pillow与PyTorch。本次精确复验的软件组合是Python3.13.7、PyTorch2.9.1+cpu、NumPy2.3.5、Pillow12.3.0。先确认实际环境，再从随包的20对象诊断数据开始：
 
 ```powershell

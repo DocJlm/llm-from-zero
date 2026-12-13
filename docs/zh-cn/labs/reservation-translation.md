@@ -166,6 +166,8 @@ F的12步与5+7全状态一致，共342个张量项，验证0/8。成本必须�
 
 先取[代码、数据与诊断结果包](/labs/156-reservation-translation/translation-source-v1.zip)，解压后打开`RUNNING.md`。包内明确包含训练监督和评分真值；它用于学习、重建与评估。另有[独立PTQ推理包](/labs/156-reservation-translation/ptq-package-v1.zip)，包含两份原模型、四个量化包和16条无真值输入，推理不需要训练器或评分器。只想检查分母可用[规则评分小包](/labs/156-reservation-translation/scorer-package-v2.zip)。
 
+保留完整代码包里的 `BOOK-LICENSE.txt`，其中提到的来源与修改说明可在[资源页另存](/zh-cn/resources/#lab-package-notices)。单独下载量化包或评分包时，先读各自的 `README.md`，再用同目录的 `manifest.json` 核对成员。
+
 第一次可只做标准库评分，不安装深度学习库。从代码包根目录运行：
 
 ```powershell

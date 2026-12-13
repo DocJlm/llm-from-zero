@@ -40,6 +40,8 @@ sources:
 
 下载[本地安装包](/labs/114-evidence/llm-evidence-assistant-0.1.0.dev2-local.zip)，解压到一个新目录，在其中打开PowerShell。需要可用的Python；基础包要求Python 3.12或更新版本，依赖版本由包内约束文件固定。
 
+先确认两个 `.whl` 文件都来自刚解压的目录。基础包和第十五编那一份文件同名，若曾把它们移到一起，可以[查安装文件的 SHA-256](/zh-cn/resources/#lab-package-notices)。包内的 `SHA256SUMS.json` 也列出了本次安装所用文件的摘要。
+
 ~~~powershell
 python -m venv .venv-evidence
 .\.venv-evidence\Scripts\python.exe -m pip install --index-url https://pypi.org/simple -c .\constraints.txt .\llm_study_assistant-0.1.0.dev1-py3-none-any.whl .\llm_evidence_assistant-0.1.0.dev2-py3-none-any.whl

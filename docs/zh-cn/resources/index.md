@@ -41,6 +41,22 @@ const builtSite = import.meta.env.PROD
 
 3. 把算出的 64 个字符与表中该行逐位比较，字母大小写都可以。改文件名不会改变摘要，重新打包却可能改变摘要。若有一位不同，先检查所选文件和版本，再从对应实验页重下原包。核对成功后再解压，按包内说明运行。
 
+### 实验包的来源与许可在哪里？ {#lab-package-notices}
+
+假设你只拿到一份 `shop-count-v1.zip`。先用上面的方法核对摘要，再打开[实验包来源与许可查找表](/notices/experiment-packages.txt)，查这个文件名。表里列出的 `LICENSE.md` 就在解压后的顶层。它说明哪些原创材料采用 MIT 许可。换成 `speech-clock.zip`，还要看 `SOURCE-LICENSE.txt`，因为其中的 LibriSpeech 录音另有来源和许可。
+
+有些实验把说明写在 README、安装说明或内层压缩包里。表中写“查来源记录”的项目，先看列出的文件，再按所用材料追到原件。不要从论文的许可推断代码、权重和语音都能按同一条件使用。
+
+<p>准备离线阅读时，可把<a :href="withBase('/notices/experiment-packages.txt')" download="experiment-packages.txt">查找表</a>、<a :href="withBase('/notices/BOOK-LICENSE.txt')" download="LICENSE.md">全书的 LICENSE.md</a> 和 <a :href="withBase('/notices/THIRD_PARTY_NOTICES.txt')" download="THIRD_PARTY_NOTICES.md">来源与修改说明 THIRD_PARTY_NOTICES.md</a> 一起保存。若包里的 <code>BOOK-LICENSE.txt</code> 提到最后这份说明，解压后却找不到，可以从这里单独取得。保留原 ZIP，把补充说明放到解压后的目录中。</p>
+
+<details class="check-question"><summary>两个安装文件同名，版本号也一样，可以任选一个吗？</summary>
+
+第十五编的学习助手和第十六编的多模态助手都附有 `llm_study_assistant-0.1.0.dev1-py3-none-any.whl`。两份文件的 Python 源码相同，但随包的网页文件和元数据不同。
+
+先看自己在做哪一课。第十五编用 `assistant-workbook.zip` 里 `dist` 目录的那一份。第十六编用多模态安装包里放在一起的两个 wheel。若文件已被移到别处，用上方的哈希命令，把 ZIP 文件名换成这个 wheel 的名字，再与查找表开头对应的 **wheel SHA-256** 逐位比较。别拿内层文件的摘要去对外层 ZIP。
+
+</details>
+
 ## 网站来源与许可 {#site-credits}
 
 本书原创讲解和图示采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。阅读界面的基础样式、进度与书签功能改编自 Datawhale easy-vibe。本书重新编写课程内容，调整了导航、字号和键盘操作。[easy-vibe 来源版本](https://github.com/datawhalechina/easy-vibe/tree/130e9b75b28b524e8cc74e615fd9733a4e2b330d)
