@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 系统资料的媒体清单已合到第 221 批
+
+[阅读与复查步骤](research/reading/systems-media-map-20261213.md)及[待核路径索引](research/reading/systems-media-map-20261213.json)均以 [2,579 项固定媒体表](research/reading/systems-corpus-media-audit.jsonl)为准。第 220 批 15 项和本次补核的 78 项已合入上下文，保留旧阅读状态。正文引用优先组为 `unrecorded_grouped_by_blob.article`，按原始媒体表从 1 起的行号定位。先对照已有增补记录，同一文件在不同教程中的用途分开核查。保留外部原文、配套练习、权利与最终公开验证的缺口。本轮只动研究和交接，未改下方站点输入。
+
 ## 2026-12-13 复核 Zero to SGLang 的固定清单和 KV 练习
 
 [双语入口与缓存记录](research/reading/sglang-routes-20261213.md)核对 144 个路径，重读 31 对章末题，补看两段动画。保留原台账，不将 34 个上游占位页记成实质课文。两套微型模型只做 CPU 缓存机制检查。仅更新研究记录，站点输入仍为 `8cecc8903`，整站检查见 `058f68c89`，后续对照基准为 `graph-paths`。其他阅读和外链范围继续按各项记录追踪，Lab114 录音分发权利由用户自行查看，听核未作公开授权。
