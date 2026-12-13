@@ -1,0 +1,96 @@
+// Build a cumulative prediction from the last full index and the two changed lessons.
+import assert from 'node:assert/strict'
+import { readFileSync,writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { join } from 'node:path'
+import { localPreview } from './local-preview-stamps.mjs'
+
+const [priorDir,work] = process.argv.slice(2)
+const path = name=>new URL(name,import.meta.url)
+const read = name=>JSON.parse(readFileSync(path(name+'.json')))
+const hash = data=>createHash('sha256').update(data).digest('hex')
+const sha = file=>hash(readFileSync(file))
+const git = (...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:16<<20}).trim()
+const prior = read('graph-paths-index')
+assert.deepEqual(localPreview(priorDir),prior.localPreview)
+const old = read('precision-expected')
+const revision = read('boundaries-scan-normal').revision
+const name = 'course/10-finetuning/chat-templates-and-labels'
+const previous = 'course/15-applications/retrieval-answer-evaluation'
+const neighbor = 'course/15-applications/retrieval-grounded-answers'
+const changed = git('diff','--name-only',prior.commit,revision,'--','docs/zh-cn').split('\n')
+assert.deepEqual(changed,[name,previous].map(k=>'docs/zh-cn/'+k+'.md'))
+const catalog = revision=>JSON.parse(git('show',revision+':docs/.vitepress/theme/data/catalog.json'))
+const slugs = catalog(revision).map(r=>r.slug)
+assert.deepEqual(slugs,catalog(prior.commit).map(r=>r.slug))
+assert.equal(git('diff','--name-only',old.revision,revision,'--','docs/zh-cn'),'docs/zh-cn/'+name+'.md')
+const release = read('../../scripts/pages-downloads').release
+function inspect(dir,mode,slug,stamp) {
+  const p='zh-cn/'+slug+'.html'
+  const raw=readFileSync(join(dir,mode,p))
+  if(stamp) assert.equal(hash(raw),stamp.hashes[p])
+  let main=raw.toString().match(/<main\b[^>]*>([\s\S]+?)<\/main>/)[1]
+  const tex=[...main.matchAll(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/g)].map(m=>m[1])
+  assert.equal(tex.length,(main.match(/class="katex"/g)||[]).length)
+  assert.ok(!main.includes('katex-error'))
+  if (stamp){
+    const lab=slug===name?'finetuning-experiments':'application-retrieval'
+    const item=release.find(x=>x.path==='labs/'+lab+'/'+lab+'.zip')
+    assert.equal(sha('docs/public/'+item.path),item.sha256)
+    const local='<a href="/llm-from-zero/'+item.path+'">'
+    const remote='<a href="https://github.com/DocJlm/llm-from-zero/releases/download/first-edition-rehearsal/'+lab+'.zip" target="_blank" rel="noreferrer">'
+    assert.equal(main.split(local).length,mode==='normal'?2:1)
+    assert.equal(main.split(remote).length,mode==='pages'?2:1)
+    main=main.replace(remote,local)
+    if(slug===name){
+      assert.ok(main.includes('id="answer-boundary"')&&main.includes('4361')&&main.includes('2502'))
+      assert.ok(main.includes('href="/llm-from-zero/labs/shift-reload/shift-reload.zip"'))
+    }
+  }
+  return {tex,display:(main.match(/class="katex-display"/g)||[]).length,body:hash(main)}
+}
+const reports=[]
+for (const mode of ['normal','pages']){
+  const ui=read('boundaries-ui-'+mode), scan=read('boundaries-scan-'+mode)
+  const b=ui.build
+  assert.equal(b.revision,revision)
+  assert.equal(scan.revision,revision)
+  assert.equal(scan.basis,prior.commit)
+  assert.equal(b.driver,sha(path('attention-preview.mjs')))
+  assert.equal(scan.driver,sha(path('attention-scan.mjs')))
+  assert.equal(scan.plan,sha(path('boundaries-search-cases.json')))
+  assert.equal(ui.runner,sha(path('boundaries-ui.py')))
+  assert.equal(ui.script,sha(path('boundaries-ui.js')))
+  assert.deepEqual(ui.report.errors,[])
+  const shots=ui.report.results.map(r=>Object.entries(r.shots).map(([s,h])=>{
+    assert.equal(sha(join(work,s)),h)
+    return h
+  }))
+  const data=new Map(slugs.map(k=>[k,inspect(priorDir,mode,k)]))
+  const summary=()=>({
+    pages:slugs.length,urls:slugs.length+1,
+    math:slugs.reduce((n,k)=>n+data.get(k).tex.length,0),
+    display:slugs.reduce((n,k)=>n+data.get(k).display,0),
+    tex:hash(JSON.stringify(slugs.map(k=>[k,data.get(k).tex])))
+  })
+  for(const [k,v] of Object.entries(summary()))assert.equal(prior[mode][k],v)
+  const bodies=[]
+  for (const k of [name,previous,neighbor]){
+    const latest=inspect(work,mode,k,b)
+    if(k!==previous) assert.deepEqual(latest.tex,data.get(k).tex)
+    if(k===name) assert.equal(latest.tex.length,27)
+    bodies.push(latest.body)
+    data.set(k,latest)
+  }
+  for(const [k,v] of Object.entries(summary()))assert.equal(old.expected[k],v)
+  reports.push({expected:{...summary(),sections:scan.sections,headingDigest:scan.headings},
+                bodies,shots,queries:scan.queries,first:scan.first,hitSets:scan.hitSets,first16:scan.first16})
+}
+assert.deepEqual(reports[0],reports[1])
+const log=join(work,'test.log')
+assert.match(readFileSync(log,'utf8'),/# tests 664\s+# suites 0\s+# pass 664\s+# fail 0\s+# cancelled 0\s+# skipped 0/)
+const proof={...reports[0],revision,prior:prior.commit,changed,tests:664,testLog:sha(log),
+  driver:sha(new URL(import.meta.url)),fullRebuild:false,deployable:false,uploaded:false}
+writeFileSync(path('boundaries-expected.json'),JSON.stringify(proof,null,2)+'\n')
+console.log(proof.expected,proof.queries,proof.first)

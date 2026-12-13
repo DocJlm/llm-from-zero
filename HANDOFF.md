@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 第 1002 节的分词边界
+
+网站输入 `f2a33dd43`。[七个例子与浏览器复核](research/first-edition-review/boundaries.md)含 664 项测试、56 组设置、两种规则全书检索。旧整站仍为 graph-paths，新预期和用例用 [boundaries-expected.json](research/first-edition-review/boundaries-expected.json) 和 [boundaries-search-cases.json](research/first-edition-review/boundaries-search-cases.json)，已包含 1510。局部预览位于 C:/Users/___/AppData/Local/llm-from-zero/previews/boundaries-20261213。后续完整重建前复核空间和提交内存。继续按固定清单补核其余图片，未公开。
+
 ## 2026-12-13 微调例题逐行核对
 
 [微调数据比对](research/reading/cookbook-finetuning-20261213.md)逐项核完 1,400 条的划分和 Pythia 编号，找出四处跨问答边界的合并、六条空白问题和评分变量错用。新增媒体补表 24 条。下一步把原创分词边界短例接入第 1002 节，继续核图。原站输入仍为 `4ec728c66`。上游保留本地，未运行外部训练。
