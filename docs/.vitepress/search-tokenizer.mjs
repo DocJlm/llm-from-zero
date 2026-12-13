@@ -30,5 +30,12 @@ export function tokenizeSearch(text, fieldName) {
       }
     }
   }
+  // Keep the old component terms. With AND + prefix search, "1" and "5"
+  // alone also match "0.1" followed elsewhere by "500". Require adjacency.
+  // Dotted versions keep overlapping pairs, so "3.12" still finds "3.12.16".
+  for (const [, run] of normalized.matchAll(/(?:^|\D)(\d+(?:\.\d+)+)/g)) {
+    const groups = run.split('.')
+    for (let i = 1; i < groups.length; i++) tokens.push(groups[i - 1] + '.' + groups[i])
+  }
   return tokens
 }

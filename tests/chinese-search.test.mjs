@@ -77,3 +77,35 @@ test('Chinese body text remains searchable when adjacent to Latin names and numb
   }
   assert.deepEqual(restored.search('GPU纠错'), [])
 })
+
+test('a decimal in a query must occur together even if separate digits match by prefix', () => {
+  const options = { fields: ['title','text'], tokenize: tokenizeSearch,
+    searchOptions: {combineWith:'AND',prefix:true,fuzzy:false,boost:{title:4}} }
+  const index = new MiniSearch(options)
+  index.addAll([
+    {id:'translation',title:'表 2 和表 3 为什么差了 1.5 分',text:'英德开发集和测试集'},
+    {id:'other',title:'重算出来为什么差了 0.1 分',text:'每多 500 个字符扣 1.47 分'},
+    {id:'unrelated',title:'为什么差了 5 分',text:'数字 1 与 5，比例 21.5 和 1.05'}
+  ])
+  const restored = MiniSearch.loadJSON(JSON.stringify(index),
+    {...options,tokenize:Function('return '+tokenizeSearch.toString())()})
+  for (const [query,expected] of [
+    ['为什么差了 1.5 分',['translation']],['为什么差了0.1分',['other']],
+    ['1.05',['unrelated']],['5.1',[]],['1.4',['other']]
+  ]) {
+    assert.deepEqual(index.search(query).map(r=>r.id),expected,query)
+    assert.deepEqual(restored.search(query),index.search(query))
+  }
+})
+
+test('decimal terms supplement existing names, component numbers and dotted version fragments', () => {
+  const portable = Function('return '+tokenizeSearch.toString())()
+  for (const field of ['title','text','titles',undefined]) {
+    assert.deepEqual(portable('1.5B',field),['1','5b','1.5'])
+    assert.deepEqual(portable('v2.6',field),['v2','6','2.6'])
+    assert.deepEqual(portable('3.12.16',field),['3','12','16','3.12','12.16'])
+    assert.deepEqual(portable('1. 5 / 1..5',field),['1','5','1','5'])
+    assert.deepEqual(portable('10.50',field),['10','50','10.50'])
+    assert.ok(portable('得分0.8。',field).includes('0.8'))
+  }
+})
