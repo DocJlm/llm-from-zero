@@ -12,6 +12,7 @@ prerequisites:
     link: /zh-cn/course/15-applications/fusion-and-reranking
 related:
   - course-retrieval-answer-evaluation
+  - lab-graph-paths
   - course-checking-answer-evidence
   - course-testing-robustness
   - course-organizing-prompts
@@ -55,6 +56,8 @@ sources:
 接下来要让生成模型据这些材料回答问题。事情还没结束：模型可能把80当实际次数，也可能答对8却引用错记录，或者写出一个材料没有说明的batch大小。
 
 要把回答交给读者，需要同时留下“送进去了什么”和“回答的每一项依据在哪里”。
+
+引用不止一份资料时，还要检查它们说的是不是同一个对象。在[两门同名课的通知](/zh-cn/labs/graph-paths#broken-link)里，两条记录都能找到原文，中途换了课程编号，教室就找错了。
 
 下载[应用与检索实验包](/labs/application-retrieval/application-retrieval.zip)。Lab91 把提交给分词器的消息、材料登记表、回答原文与逐段引文检查放在同一个运行目录，可以沿引用回到原件。
 

@@ -12,6 +12,7 @@ prerequisites:
     link: /zh-cn/course/15-applications/retrieval-vectors
 related:
   - lab-notice-reranking
+  - lab-graph-paths
   - model-bge
   - paper-bge-m3
   - lab-reading-room-retrieval
@@ -56,6 +57,8 @@ sources:
 这些是不同步骤。把它们逐层保存，才知道一次错误发生在哪里。
 
 一张补办说明如果在第一轮被漏掉，第二轮还有机会找到它吗？可以固定模型输出，只改变候选深度，再核对论文里两种混合方法实际使用的候选池。[阅览室检索实验](/zh-cn/labs/reading-room-retrieval) · [M3 论文里的候选名单](/zh-cn/papers/bge-m3)
+
+再看一个只用八条记录的例子。去[摄影社找教室](/zh-cn/labs/graph-paths#one-hop-more)，按编号接线，允许多走一步。正确的上课通知还在候选里，为什么第一名却变成了报名台所在的大厅？
 
 下载[应用与检索实验包](/labs/application-retrieval/application-retrieval.zip)，先读 Lab90 保存的候选并集和逐对分数。若要重新给查询与段落配对打分，再按 README 准备重排模型。
 

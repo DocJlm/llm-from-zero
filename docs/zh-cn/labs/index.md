@@ -17,6 +17,8 @@ outline: false
 
 学第四编时，可以[下载五个神经网络 CPU 实验](/labs/neural-networks/neural-networks-v1.zip)，从四个点的隐藏表示走到[训练、选权重和独立评测](../course/04-neural-networks/checkpoints-and-resume#choose-and-resume)。
 
+读到第十五编时，试着给[两门同名的入门课](./graph-paths)找教室。切换课程编号和查找步数，看看为什么两张真实的通知也能接出一个错误答案。
+
 运行较大实验前，先到[资源对照](../resources/)把需要保存的参数、梯度、优化器状态和缓存分开计算。
 
 用 [Lab190 的三组离线练习](./mimo-evidence-ledger)从投影形状推出 KV 头数、换一段固定历史重答闭馆时间、复算论文表格的比例。

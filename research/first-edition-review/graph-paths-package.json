@@ -1,0 +1,53 @@
+{
+  "python": "3.13.7",
+  "path": "docs/public/labs/graph-paths/graph-paths.zip",
+  "bytes": 9995,
+  "sha256": "9ff07f3c514ad480e1265b190e39d8badfc8247c753035ace88329815e1c32ac",
+  "members": {
+    "LICENSE.md": "7f084a2ebfc82ff0edd460a626574255b74e0ca8c1bceccec5a2483f76b89021",
+    "THIRD_PARTY_NOTICES.md": "7d1f56f28ec7becad67eda0b5df8006a584ca859478d26d4c454e45156560c19",
+    "labs/202-graph-paths/README.md": "42977f25c96d41f8ce49e6cb12cd38f55cadd7fe765a9c16e007a086fa291e78",
+    "labs/202-graph-paths/cards.json": "b2e28e796bc42863b2b351ab45cb1da1ee585e113ae1c6439f79881878780eac",
+    "labs/202-graph-paths/graph_paths.py": "78eb7b9b6fa94d3fadc657147e7843cc3a49e5e527467be1f5e541a18be9a441",
+    "labs/202-graph-paths/observed.json": "ff4ebf82134c3cd5dc683dff06910b137cd8c73285fb4296024cc5f9b24b187d",
+    "labs/202-graph-paths/test_graph_paths.py": "0e19816a39a5a2e76abb7f091fdc94f53e8a6efe319b98359760fe345ba1d23e"
+  },
+  "commands": [
+    {
+      "line": "python -B -X utf8 labs/202-graph-paths/graph_paths.py",
+      "exit": 0,
+      "stdout": "摄影社的入门课在哪里上课？\n01 → 03 松木教室 2 分 能支持\n01 → 04 青瓦教室 2 分 编号断开\n第一名（含并列） ['松木教室', '青瓦教室']\n只核第一名后可答 松木教室",
+      "stderr": ""
+    },
+    {
+      "line": "python -B -X utf8 labs/202-graph-paths/graph_paths.py --join id --hops 3",
+      "exit": 0,
+      "stdout": "摄影社的入门课在哪里上课？\n01 → 05 → 06 东厅 3 分 关系不符\n01 → 03 松木教室 2 分 能支持\n第一名（含并列） ['东厅']\n只核第一名后可答 资料不足",
+      "stderr": ""
+    },
+    {
+      "line": "python -B -X utf8 labs/202-graph-paths/graph_paths.py --join id --hops 3 --require",
+      "exit": 0,
+      "stdout": "摄影社的入门课在哪里上课？\n01 → 03 松木教室 2 分 能支持\n第一名（含并列） ['松木教室']\n只核第一名后可答 松木教室",
+      "stderr": ""
+    },
+    {
+      "line": "python -B -X utf8 labs/202-graph-paths/graph_paths.py --require --missing",
+      "exit": 0,
+      "stdout": "摄影社的入门课在哪里上课？\n01 → 04 青瓦教室 2 分 编号断开\n第一名（含并列） ['青瓦教室']\n只核第一名后可答 资料不足",
+      "stderr": ""
+    },
+    {
+      "line": "python -B -X utf8 labs/202-graph-paths/graph_paths.py --check",
+      "exit": 0,
+      "stdout": "16 组结果一致",
+      "stderr": ""
+    },
+    {
+      "line": "python -B -X utf8 -m unittest discover -s labs/202-graph-paths",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nOK"
+    }
+  ]
+}
