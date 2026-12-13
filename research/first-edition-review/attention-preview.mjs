@@ -9,7 +9,8 @@ import { planDownloads, redirectDownloads, waitForSitemap } from '../../scripts/
 
 const [kind, work, revision] = process.argv.slice(2)
 const graphPaths = process.argv[5] === '--graph-paths'
-const candidates = process.argv[5] === '--candidates'
+const roles = process.argv[5] === '--roles'
+const candidates = process.argv[5] === '--candidates' || roles
 const boundaries = process.argv[5] === '--boundaries' || candidates
 const precision = process.argv[5] === '--precision' || boundaries
 const selected = precision ? [
@@ -30,6 +31,7 @@ const selected = precision ? [
 ]
 if (boundaries) selected.push('zh-cn/course/10-finetuning/chat-templates-and-labels.md')
 if (candidates) selected.push('zh-cn/course/15-applications/retrieval-vectors.md')
+if (roles) selected.push('zh-cn/models/chatglm-glm4.md')
 if (process.argv[5] === '--decimals') selected.push(
   'zh-cn/papers/gpt62-system-cards.md',
   'zh-cn/models/deepseek-r1.md',
@@ -49,6 +51,7 @@ assert.equal(git('diff','--name-only',revision,'--','docs','scripts','package.js
 if (graphPaths || precision) {
   const inputs = ['docs','scripts',precision ? 'labs/92-rag-evaluation' : 'labs/202-graph-paths']
   if (candidates) inputs.push('labs/89-retrieval-vectors','tests/candidate-batch.test.mjs')
+  if (roles) inputs.push('research/manifests/self-chatglm-20261214.json','tests/glm-role.test.mjs')
   assert.equal(git('diff','--name-only',revision,'--',...inputs),'')
   assert.equal(git('ls-files','--others','--exclude-standard','--',...inputs),'')
 }

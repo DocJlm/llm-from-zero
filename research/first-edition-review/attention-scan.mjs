@@ -15,11 +15,11 @@ const revision = process.argv[3] ?? original
 assert.match(revision,/^[0-9a-f]{40}$/)
 const before = revision===original
 const prefix = process.argv[4] ?? 'attention'
-assert.ok(['attention','graph-paths','precision','boundaries','candidates'].includes(prefix))
+const additions = ['precision','boundaries','candidates','roles']
+assert.ok(['attention','graph-paths',...additions].includes(prefix))
 const graphPaths = prefix==='graph-paths'
-const candidates = prefix==='candidates'
-const boundaries = prefix==='boundaries' || candidates
-const precision = prefix==='precision' || boundaries
+const count = additions.indexOf(prefix) + 1
+const precision = count > 0
 if (graphPaths || precision) assert.ok(!before)
 const file = name => new URL(name+'.json',import.meta.url)
 const read = name => JSON.parse(readFileSync(file(name)))
@@ -87,9 +87,9 @@ console.log('headings',ids.size,'prior',previous.length,'parts',assets.size)
 assert.equal(ids.size,data.documentCount)
 assert.equal(previous.length,old.pages.sections)
 assert.equal(hierarchy(previous),old.pages.headingDigest)
-assert.equal(ids.size,previous.length+(candidates ? 3 : boundaries ? 2 : precision ? 1 : graphPaths ? 13 : 8))
-if (boundaries) {
-  const parent = candidates ? 'boundaries' : 'precision'
+assert.equal(ids.size,previous.length+(precision ? count : graphPaths ? 13 : 8))
+if (count > 1) {
+  const parent = additions[count-2]
   const prior = read(parent+'-search-cases')
   assert.deepEqual(plan.targets.slice(0,-1),prior.targets)
   const latest = plan.targets.at(-1).target
@@ -134,7 +134,7 @@ clean()
 const out = {revision,kind,driver:sha(readFileSync(new URL(import.meta.url))),plan:sha(readFileSync(file(prefix+'-search-cases'))),
   basis:old.commit, inputs:cfg.pages.length,oldSections:previous.length,sections:ids.size,
   headings:hierarchy([...ids.keys()]), raw:sha(raw),packed:sha(packed),parts:assets.size,opened:seen.size,
-  queries:results.length,empty,first:targets.filter(row=>row.rank===1).length,newTargets:targets.slice(candidates ? -3 : boundaries ? -2 : precision ? -1 : graphPaths ? -13 : -8),
+  queries:results.length,empty,first:targets.filter(row=>row.rank===1).length,newTargets:targets.slice(precision ? -count : graphPaths ? -13 : -8),
   hitSets:sha(JSON.stringify(results.map(([query,digest])=>[query,digest]))),
   first16:sha(JSON.stringify(results.map(([query,,top])=>[query,top]))),
   productionBundle:false,htmlRendered:false,uploaded:false}

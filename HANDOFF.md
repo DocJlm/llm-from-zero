@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 ChatGLM 家族角色交互
+
+站点输入 7c5ec9615。[新小节验证](research/first-edition-review/roles.md)包括 673 项测试、两版各五页预览、96 组操作与全书每版 748 个查询。下一次完整构建仍从 graph-paths 看差异，已合并 1002、1507、1510、ChatGLM 家族页，改用 [roles-expected.json](research/first-edition-review/roles-expected.json) 与 [roles-search-cases.json](research/first-edition-review/roles-search-cases.json)。预览在 C:/Users/___/AppData/Local/llm-from-zero/previews/roles-20261214。仍私有。继续 214 起 DeepSeek 配图。
+
 ## 2026-12-14 ChatGLM3 输入核对
 
 [28 幅图、两种模板与三种标记编码](research/reading/self-chatglm-20261214.md)包含 3,729 条实际 CPU 分词与一条超长边界题。原表余 1,842 个路径在七份补表之外。独立分词环境位于 C:/Users/___/AppData/Local/llm-from-zero/tokenizer-4372-20261214。先把自写短例接入 ChatGLM 家族第 5 节，配合第 1002 节。下一批配图从 214 的 DeepSeek-Coder-V2 开始。站点累计预期仍用 candidates，私有。
