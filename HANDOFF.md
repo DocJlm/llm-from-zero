@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 语义检索的五份 Notebook
+
+[语义检索补表](research/reading/cookbook-semantic-20261213.md)按第 221 批原表行号标出 20 幅图。补表从 [cookbook-semantic-20261213.jsonl](research/reading/cookbook-semantic-20261213.jsonl) 起累计，原媒体表和原始阅读状态保持不变。附两种语言的十段正文回放及 NIST 两份平均精度源码的阅读证据。下一步把平均精度的分母与名次变化补到 1510，继续核查其他课程配图。网站仍为原整站版本，私有备份。
+
 ## 2026-12-13 系统资料的媒体清单已合到第 221 批
 
 [阅读与复查步骤](research/reading/systems-media-map-20261213.md)及[待核路径索引](research/reading/systems-media-map-20261213.json)均以 [2,579 项固定媒体表](research/reading/systems-corpus-media-audit.jsonl)为准。第 220 批 15 项和本次补核的 78 项已合入上下文，保留旧阅读状态。正文引用优先组为 `unrecorded_grouped_by_blob.article`，按原始媒体表从 1 起的行号定位。先对照已有增补记录，同一文件在不同教程中的用途分开核查。保留外部原文、配套练习、权利与最终公开验证的缺口。本轮只动研究和交接，未改下方站点输入。
