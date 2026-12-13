@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 Qwen-7B 的适配器入口
+
+[第 01–07 篇与 P-Tuning 对照](research/reading/self-qwen7b-20261214.md)补 582–589。三十份补表共 654 个路径，余 1,452，self-llm 余 321。下一处 Qwen1.5 第 592、593、595、598、600、601 行，先查完整分组与重复项。站点输入 e6b7df786，使用 [weights-expected.json](research/first-edition-review/weights-expected.json)、[weights-search-cases.json](research/first-edition-review/weights-search-cases.json)，基线仍为 graph-paths。普通和分包规则各八页的局部预览在 C:/Users/___/AppData/Local/llm-from-zero/previews/weights-20261214。Lab114 分发依据由用户核看。保持私有，完整首版、全站重建与发布验证均未完成。
+
 ## 2026-12-14 Qwen-Audio 的 148 个位置
 
 [音频编号、有效长度与剪取](research/reading/self-qwen-audio-20261214.md)补 578–580。二十九份补表共 646 个路径，余 1,460，self-llm 余 329。下一处 Qwen 第 582–589 行，581 已映射，接着 Qwen1.5 第 592 行。网站输入 e6b7df786，采用 [weights-expected.json](research/first-edition-review/weights-expected.json)、[weights-search-cases.json](research/first-edition-review/weights-search-cases.json)，整站旧预览仍是 graph-paths。维持私有，Lab114 音频分发依据仍由用户自查。全站重建、完整首版及公开验收未完成。
