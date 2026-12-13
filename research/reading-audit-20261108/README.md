@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [Llama 3 与 3.1 训练笔记和回合边界](../reading/self-llama3-20261214.md)。两本第 9、10、18、22 单元与冻结数据、两代模板逐项对照，另核 24 个不同图片对象及同图引用。
+
 2026-12-14 [Kimi-VL 与 Llama 4 聊天历史](../reading/self-chat-history-20261214.md)。交叉核对十个文件和五幅图。Flask 3.1.0 独立测六种取值组合，另按两份后端的截取表达式演算 19 个历史上限。
 
 2026-12-14 [InternLM、InternLM2、InternLM3 图文核查](../reading/self-internlm-20261214.md)。三组对话、3,729 条标签、随机模型同名适配器与单参数 Trainer 重放。核 279 行原训练表及 40 个不同图片对象。
