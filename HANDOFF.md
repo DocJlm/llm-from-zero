@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 固定 Cookbook 目录图
+
+[第四份图像阅读补表](research/reading/cookbook-figures-20261213.md)补齐 101 个路径。四份补表共 166 个路径，原媒体缺记录项其余 1,940 个。下一步核对剩余 53 处 Notebook 图片附件和两处 HTML 图片输出，1570 音频未听。网站输入 f2a33dd43、验证记录 98b20c535 仍为局部，整站基线 graph-paths，累计预期 boundaries。Lab114 两段听核已有用户反馈，原语音公开分发授权由用户自查，未据此放行。继续私有备份。
+
 ## 2026-12-13 第 1002 节的分词边界
 
 网站输入 `f2a33dd43`。[七个例子与浏览器复核](research/first-edition-review/boundaries.md)含 664 项测试、56 组设置、两种规则全书检索。旧整站仍为 graph-paths，新预期和用例用 [boundaries-expected.json](research/first-edition-review/boundaries-expected.json) 和 [boundaries-search-cases.json](research/first-edition-review/boundaries-search-cases.json)，已包含 1510。局部预览位于 C:/Users/___/AppData/Local/llm-from-zero/previews/boundaries-20261213。后续完整重建前复核空间和提交内存。继续按固定清单补核其余图片，未公开。
