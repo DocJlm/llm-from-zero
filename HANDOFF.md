@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 微调例题逐行核对
+
+[微调数据比对](research/reading/cookbook-finetuning-20261213.md)逐项核完 1,400 条的划分和 Pythia 编号，找出四处跨问答边界的合并、六条空白问题和评分变量错用。新增媒体补表 24 条。下一步把原创分词边界短例接入第 1002 节，继续核图。原站输入仍为 `4ec728c66`。上游保留本地，未运行外部训练。
+
 ## 2026-12-13 Chroma 与高级 RAG 图文复查
 
 [原图、九幅输出与两套评分](research/reading/cookbook-retrieval-20261213.md)已经核对。第 221 批原始媒体表保持冻结。本系列累计使用 [语义检索](research/reading/cookbook-semantic-20261213.jsonl)及[高级检索](research/reading/cookbook-retrieval-20261213.jsonl)两份补表。新检查可用 [cookbook_media.py](research/reading/cookbook_media.py) 的 progress 传两份旧补表和新增路径文件名，按行号排除同组重复。余 2,065 条路径，仍须先对照其他专题。继续处理固定清单内的课文和配套内容，建议接入 llm-cookbook 的微调与中英文配图。仅补研究材料，网站输入仍为 `4ec728c66`。Lab114 分发权由用户自行核查，未授权公开放出录音，仍未发布。
