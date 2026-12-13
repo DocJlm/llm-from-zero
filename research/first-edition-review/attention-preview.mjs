@@ -15,6 +15,11 @@ const selected = [
   "zh-cn/papers/index.md",
   "zh-cn/models/gpt-early.md"
 ]
+if (process.argv[5] === '--decimals') selected.push(
+  'zh-cn/papers/gpt62-system-cards.md',
+  'zh-cn/models/deepseek-r1.md',
+  'zh-cn/labs/practice-audit.md'
+)
 const root = resolve('docs'), outDir = resolve(work, kind)
 const assets = ['favicon.svg', 'labs/transformer-basics/transformer-basics.zip']
 const git = (...args) => execFileSync('git', args, {encoding:'utf8'}).trim()

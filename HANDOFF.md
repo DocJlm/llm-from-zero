@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 Transformer 三版对读与搜索里的小数
+
+最新网站输入 `961e589a2`。[新带读](docs/zh-cn/papers/attention-all-you-need.md)接到 603、606、早期 GPT 与论文目录。[阅读说明](research/reading/attention-versions-20261213.md)列出会议版 11 页和 v7 全 15 页，v1 本次回看四页。共 548 篇正文、七个导航页。11 个交互选项 CPU 对照、Lab27 下载包 26 项检查、修改后整套 651 项通过。小数查询会保留连续数字，修正 1.5 分搜出 0.1 分的错排。
+
+[证据与复核](research/first-edition-review/attention-paper.md)包括五页交互、收藏和续读、修复后八页两种生产预览以及两种模式的全书检索。全书扫描各核 9,525 个标题和 739 条查询，未作全量生产打包。下轮以 code-review 为完整旧站，使用 [attention-search-cases.json](research/first-edition-review/attention-search-cases.json) 和 [attention-expected.json](research/first-edition-review/attention-expected.json) 复核新增标题和公式。先核系统盘、工作盘与可用提交内存。原私有仓库继续备份，Datawhale 缺件、Lab114 分发权、完整首版冻结和上线验证保持原状态。
+
 ## 2026-12-13 下载包的来源和同名安装文件
 
 最新网站输入 `c4df0d0d2`。新增[197 个现用包的来源查找表](docs/public/notices/experiment-packages.txt)和原始许可、来源说明的下载入口。已核 197 个现用包和 20 个历史包的 Git 对象及摘要，保留原 ZIP。三份 wheel 的成员清单与两个同名基础包的不同内容、四个需另存说明的包和八个只定位到来源记录的包见[实际核对](research/first-edition-review/zip-notices.md)。本批不提升原有阅读或授权结论。
