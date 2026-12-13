@@ -5,6 +5,7 @@ import { buildSidebar, sections } from './content.mjs'
 import { checkMathOutput, useStaticMath } from './math-output.mjs'
 import { cacheMathSpans } from './math-lean.mjs'
 import { mermaidFences } from './mermaid-fence.mjs'
+import { markFinalBlankLines, restoreFinalBlankLines } from './final-blank-lines.mjs'
 import { tokenizeSearch } from './search-tokenizer.mjs'
 import { headingLabel, renderForSearch, searchHeadingMath } from './search-markdown.mjs'
 import { deferInterFontPreload } from './font-preload.mjs'
@@ -29,7 +30,8 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#0071e3' }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/llm-from-zero/favicon.svg' }]
   ],
-  markdown: { codeCopyButtonTitle: '复制代码', config: md => {
+  markdown: { codeCopyButtonTitle: '复制代码', codeTransformers: [restoreFinalBlankLines], config: md => {
+    md.use(markFinalBlankLines)
     md.use(katex, { throwOnError: true, trust: false, transformer: checkMathOutput })
     md.use(useStaticMath)
     md.use(searchHeadingMath)

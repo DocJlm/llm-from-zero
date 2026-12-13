@@ -117,7 +117,7 @@ python -X utf8 labs/04-practice-audit/audit.py --target-rate 0
 
 前两条的输入记录数仍为 4，参与统计的记录数变为 2，总体比例分别为 0.9 和 0.5。最后一条的达标次数变为 4，答对比例仍是 0.7。
 
-打开 `audit.py` 的 `build_report`，跟着数据读：
+打开 `audit.py`，在 `build_report` 函数里找到下面几行。它们用到了调用方传入的 `settings` 和文件开头导入的函数。先在原文件中对照阅读，运行时仍用上面的完整命令。
 
 ```python
 records = load_records_jsonl(settings["input"])
@@ -185,14 +185,34 @@ python -X utf8 labs/04-practice-audit/audit.py --input labs/04-practice-audit/da
 
 ### 行号怎样加上去
 
-读取函数使用 `enumerate(handle, start=1)` 为每一行加编号，在 JSON 解析、字段检查和重复编号检查失败时，把这一编号附到错误前面。
+假如你只看到“correct 必须是整数”，在几千行记录里怎么找到它？打开 `labs/04-practice-audit/practice_io.py`，看 `load_records_jsonl`。它在读每一行时就记下行号，出错时把行号连同原因一起交给调用者。
+
+可以先不读文件。把上一份坏数据中的两个 `correct` 值单独取出来，在新文件 `show_line.py` 中运行这个小例子。
 
 ```python
-except (TypeError, ValueError) as error:
-    raise ValueError(f"第 {line_number} 行：{error}") from error
+import json
+
+def check_rows(lines):
+    for line_number, line in enumerate(lines, start=1):
+        try:
+            record = json.loads(line)
+            if type(record["correct"]) is not int:
+                raise TypeError("correct 必须是整数")
+        except (TypeError, ValueError) as error:
+            raise ValueError(f"第 {line_number} 行：{error}") from error
+
+try:
+    check_rows(['{"correct":8}', '{"correct":true}'])
+except ValueError as problem:
+    print(problem)
+    print(type(problem.__cause__).__name__)
 ```
 
-字符串前的 `f` 允许把 `{line_number}`、`{error}` 对应的值放进文字中。`from error` 保留新错误与原错误之间的关系，调试时可以追溯原因。入口只显示便于阅读的最终消息；需要深入定位时可以检查保留的异常链。
+运行 `python show_line.py`，第一行输出 `第 2 行：correct 必须是整数`，第二行输出 `TypeError`。JSON 的 `true` 读入后是 Python 的布尔值 `True`。这里检查它的类型，不把“是”当作答对一道题。
+
+`enumerate` 从 1 开始数行。内层的 `except` 拿到原始错误，字符串前的 `f` 让 Python 把行号和错误填进文字。写上 `from error`，外层就能通过 `__cause__` 找回原始错误。把第二条换成 `'{"correct":}'` 再运行，行号不变，原因会变成 `JSONDecodeError`，这次在读取 JSON 时就失败了。
+
+这个小例子只检查给定字段的类型。下载包里的程序还检查字段是否齐全、范围是否合理、编号是否重复等。
 
 当前版本遇到第一处错误就停止，并不一次列出文件里的所有问题。编码错误或文件打不开时，也未必能提供同样精确的数据行号，不要把每种错误都当成 JSON 标点错误。
 

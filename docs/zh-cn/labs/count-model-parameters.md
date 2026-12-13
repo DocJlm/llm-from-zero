@@ -150,15 +150,31 @@ $$
 
 ## 代码如何对应这张账
 
-打开 `labs/02-model-budget/count_model.py`，先看 `count_parameters`。它返回一个字典，也就是一组“部件名称—参数数目”的对应关系。每一项都能在上面的公式中找到：
+打开 `labs/02-model-budget/count_model.py`，找到 `count_parameters`。它用一个字典把部件名称和参数个数一一对应。先单独数六层中反复出现的三个部件。新建 `count_blocks.py`，复制下面的代码并运行 `python count_blocks.py`。
 
 ```python
-"attention": layers * (3 * d * d + 3 * d + d * d + d),
-"feedforward": layers * (d * m + m + m * d + d),
-"block_layer_norms": layers * 4 * d,
+layers = 6
+d = 512
+m = 2048
+
+parts = {
+    "attention": layers * (3 * d * d + 3 * d + d * d + d),
+    "feedforward": layers * (d * m + m + m * d + d),
+    "block_layer_norms": layers * 4 * d,
+}
+print(parts)
+print(sum(parts.values()))
 ```
 
-代码保留了两次线性变换的展开式，而没有全部压成最短公式。这样更容易核对：漏掉哪一项偏置，就能回到具体模块查找。
+最后一行输出 `18914304`。刚才的报告写着非词嵌入参数共 `18915328`，差了 1,024 个。先猜猜漏掉了哪一项。
+
+<details class="check-question"><summary>为什么差的数正好是宽度的两倍？</summary>
+
+字典里只列了每层反复出现的部件。六层之后还有一次归一化，它只出现一次，保存 512 个缩放量和 512 个平移量。在两句 `print` 前加一行 `parts["final_layer_norm"] = 2 * d`，再运行，和报告就对上了。
+
+现在只把 `layers` 改为 12。前三项都加倍，最后这一项仍是 1,024。若把最后的归一化也乘上层数，就多算了。
+
+</details>
 
 `sum(parts.values())` 将各部件数目相加。`Architecture` 保存配置并检查它是否合法。`describe` 再把参数换算为字节；换算不改变参数个数。
 
