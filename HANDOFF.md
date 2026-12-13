@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 GLM 三组性能与训练资料
+
+[22 幅独立图、10 个重复路径及 31 条去重训练记录](research/reading/self-glm-throughput-20261214.md)包括 295–316 和 332。十三份补表累计 409 个路径，原未登记表还有 1,697 个在外。GLM-4 的合成提示在 .venv-asr 中用固定 BPE 编码，按单序列规则附加两个前缀得到 65 项。下一批从 317 的 GLM-5.2 开始，再跳过已映射的 332。站点预期仍为 roles，仓库继续私有。Lab114 的音频分发许可仍待用户自查。
+
 ## 2026-12-14 GLM-4.1V 图文和短视频
 
 [十五图和视频](research/reading/self-glm-vision-20261214.md)补齐 279–294，已在本地查看 123 帧并完整听音轨，第 129 行普通下载链接可达原文件。用固定分词器核过答案边界。十二份补表累计 377 个路径，余 1,729 个路径在补表外，下一批从 295 的 GLM-4.5-Air 开始。静态图用原检查器，音视频另用 [systems_av_evidence.py](research/reading/systems_av_evidence.py)，后续进度同时附加 self-glm-vision-20261214-video.jsonl 与 self-glm-vision-20261214.jsonl。站点预期 roles，继续私有。
