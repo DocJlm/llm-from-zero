@@ -6,7 +6,7 @@
   "kind": "model",
   "part": "稀疏专家与长上下文",
   "order": 142,
-  "sourceChecked": "2026-10-24",
+  "sourceChecked": "2026-12-14",
   "prerequisites": [
     {
       "id": "course-mixture-of-experts",
@@ -26,6 +26,16 @@
     "model-hunyuan-large"
   ],
   "sources": [
+    {
+      "title": "腾讯 A13B 指令模型配置",
+      "url": "https://huggingface.co/tencent/Hunyuan-A13B-Instruct/blob/290ddb9a56ed23c2c83a1c8081533e58925df952/config.json",
+      "version": "290ddb9，核对 32 层的注意力尺寸、路由专家、共享专家和每次选择数"
+    },
+    {
+      "title": "Datawhale 混元 A13B 教程第 05 课",
+      "url": "https://github.com/datawhalechina/self-llm/tree/e0fe14a35123f5cab6d32cb9e716b571bf0994cf/models/Hunyuan-A13B-Instruct",
+      "version": "e0fe14a，按笔记本第 14、18、20 格复算 LoRA 参数，训练输出为作者保存"
+    },
     {
       "title": "0124固定发布仓库",
       "url": "https://github.com/Tencent-Hunyuan/Tencent-Hunyuan-7B-0124/tree/e79ba85e925e2d6ee7c8ffe4ca3228979af37645",
@@ -60,6 +70,10 @@
 }
 ---
 
+<script setup>
+import ExpertAdapterLab from '../../.vitepress/theme/components/ExpertAdapterLab.vue'
+</script>
+
 # Hunyuan-A13B：专家选得更多，回答也要更长吗
 
 先读[MoE主线](/zh-cn/course/09-modern-architectures/mixture-of-experts)与[因果注意力](/zh-cn/course/06-transformer/causal-attention)。本组互链：[Dense版本](/zh-cn/models/hunyuan-dense)、[A13B专题](/zh-cn/models/hunyuan-a13b)、[原文带读](/zh-cn/papers/hunyuan-a13b)、[Lab146](/zh-cn/labs/mode-boundaries)。
@@ -72,7 +86,7 @@
 
 这与Large的一个共享加16选1不同。A13B报告的总参数约80B，每个词元激活约13B；32层、隐藏宽度4096、32查询头、8KV头，每个专家中间宽3072。更细的专家与更多选中分支改变了派发、加权和通信，不能只把Large的专家总数改成64而保留Top1算法。
 
-本次检查的配置中，64个路由专家和Top8在各层都明确列出。以前二手教程里出现的“64/8”与“16/1”矛盾，可以用这一手范围消解；这不意味着同篇教程的部署命令、Notebook输出和每张截图也已重新验证。
+可以在[这份配置](https://huggingface.co/tencent/Hunyuan-A13B-Instruct/blob/290ddb9a56ed23c2c83a1c8081533e58925df952/config.json)里找三个字段。`num_experts` 给出 64 个候选，`moe_topk` 逐层写了 32 个 8，`num_shared_expert` 逐层写了 32 个 1。最后这个 1 表示有一个共享分支，另选的 8 个仍然来自前面的 64 个候选。
 
 当前A13B指令配置同时给出原生模型类型和远程代码映射。两条入口的源码规则却不同：本次固定的Transformers原生MoE先取TopK，再把选中的概率归一化，只处理被选中的行；旧远程适配器则把每专家容量设成：
 
@@ -131,6 +145,29 @@ $$
 报告还给出FP8、INT8、INT4等部署方向。它使用“lossless”描述部分量化支持，但没有由此证明每个输入输出逐位不变。README的量化表本身就包含分数下降、持平和上升。应区分权重、激活与KV各用什么精度，以及校准数据、内核、卡数和任务分布。
 
 <HeadGeometryLab />
+
+### 一次选八个专家，为什么要给六十五个分支装 LoRA？ {#expert-adapters}
+
+你正准备给 A13B 做一次[低秩微调](/zh-cn/course/10-finetuning/lora-low-rank-updates)。每层只选 8 个专家，再加 1 个共享分支，先按 9 个算。结果比[配套笔记本第 20 格](https://github.com/datawhalechina/self-llm/tree/e0fe14a35123f5cab6d32cb9e716b571bf0994cf/models/Hunyuan-A13B-Instruct)打印的 364,642,304 个可训练参数少了三亿多个。哪里漏了？
+
+把每一格看成一位候选专家。先把秩留在 8，依次选择「一个词元」「两个词元」「整个模型」。实心格表示这次计入的路由专家。图只演示一层的数量，下面的账按 32 层汇总，假设各层都选足且没有丢弃。这里统计不同的参数，同一份参数用两次也只计一次。
+
+<ExpertAdapterLab />
+
+第一个词元选了 8 个，第二个词元完全可能选另一组。训练期间还会遇到新组合。这份方案预先给 64 个候选和 1 个共享分支都装了适配器。即使某次没有一个词元选到第 60 位专家，它的适配器仍在模型里。
+
+要自己算一遍，先查第 14 格的矩阵尺寸和第 18 格的目标层。一个输入宽为 a、输出宽为 b 的线性层，秩为 r 时新增 r × (a + b) 个参数。
+
+- **注意力**每层有四个目标。Q 和 O 都是 4096 进、4096 出。K 和 V 都是 4096 进、1024 出。秩为 8 时，32 层合计 32 × 8 × (2 × 8192 + 2 × 5120) = 6,815,744。
+- **每个前馈分支**有门控、上投影和下投影。三个矩阵的入宽加出宽都是 4096 + 3072。每层各算一个分支，32 层合计 32 × 8 × 3 × 7168 = 5,505,024。这里的门控投影在专家内部，负责从 64 个候选中挑人的路由矩阵没有装 LoRA。
+
+于是，全部新增参数为 6,815,744 + 65 × 5,505,024 = **364,642,304**。若只数一个词元会用到的那部分，就只算到了 56,360,960。上面的切换用的是同一个模型，改变计数范围不会替你省下存放其余适配器的空间。
+
+<details class="check-question"><summary>两个词元恰好选中同一组专家，要把哪个结果乘二？</summary>
+
+如果数不同的参数，哪一项都不用乘二。两个词元共用注意力、共享分支和同一组路由专家。把秩从 8 改成 16，才会让这里的两类新增参数同时翻倍。若关心的是计算量，还需另算每个分支处理了多少个词元。
+
+</details>
 
 ## 6. 沿表格看优势，也保留反例
 
