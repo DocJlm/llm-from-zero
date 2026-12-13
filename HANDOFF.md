@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 ChatGLM3 输入核对
+
+[28 幅图、两种模板与三种标记编码](research/reading/self-chatglm-20261214.md)包含 3,729 条实际 CPU 分词与一条超长边界题。原表余 1,842 个路径在七份补表之外。独立分词环境位于 C:/Users/___/AppData/Local/llm-from-zero/tokenizer-4372-20261214。先把自写短例接入 ChatGLM 家族第 5 节，配合第 1002 节。下一批配图从 214 的 DeepSeek-Coder-V2 开始。站点累计预期仍用 candidates，私有。
+
 ## 2026-12-14 三份对话微调课的配图和版本
 
 [百川、BlueLM、CharacterGLM 图文及两版数据核对](research/reading/self-chat-outputs-20261213.md)完成第 150–184 行中的 32 个新增对象，151、152 仍为原有部分阅读，181 已在前一批按同图对回。三份 Notebook 的开头三项与旧 JSON 一致，固定新版顺序不同，已核 185 行保存的损失表。原媒体表 2,106 个路径中的 236 个已入六份补表，余 1,870 个。下一批从 185 的 ChatGLM 开始，跳过已映射的 205 行，继续沿用 [核查工具](research/reading/systems_media_evidence.py)和六表列表。网站输入 60388b973、记录 59ea06d4b，整站预期 candidates，仍私有。Lab114 分发授权未放行，按用户自查继续其他工作。
