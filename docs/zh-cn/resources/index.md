@@ -47,7 +47,7 @@ const builtSite = import.meta.env.PROD
 
 有些实验把说明写在 README、安装说明或内层压缩包里。表中写“查来源记录”的项目，先看列出的文件，再按所用材料追到原件。不要从论文的许可推断代码、权重和语音都能按同一条件使用。
 
-<p>准备离线阅读时，可把<a :href="withBase('/notices/experiment-packages.txt')" download="experiment-packages.txt">查找表</a>、<a :href="withBase('/notices/BOOK-LICENSE.txt')" download="LICENSE.md">全书的 LICENSE.md</a> 和 <a :href="withBase('/notices/THIRD_PARTY_NOTICES.txt')" download="THIRD_PARTY_NOTICES.md">来源与修改说明 THIRD_PARTY_NOTICES.md</a> 一起保存。若包里的 <code>BOOK-LICENSE.txt</code> 提到最后这份说明，解压后却找不到，可以从这里单独取得。保留原 ZIP，把补充说明放到解压后的目录中。</p>
+<p>准备离线阅读时，可把<a :href="withBase('/notices/experiment-packages.txt')" download="experiment-packages.txt">查找表</a>、<a :href="withBase('/notices/BOOK-LICENSE.txt')" download="LICENSE.md">全书的 LICENSE.md</a> 和 <a :href="withBase('/notices/THIRD_PARTY_NOTICES.txt')" download="THIRD_PARTY_NOTICES.md">来源与修改说明 THIRD_PARTY_NOTICES.md</a> 一起保存。若包里的 <code>BOOK-LICENSE.txt</code> 提到最后这份说明，解压后却找不到，可以从这里单独取得。保留原 ZIP，把补充说明放到解压后的目录中。两份 Markdown 文件保留原始字节，请用 UTF-8 打开。</p>
 
 <details class="check-question"><summary>两个安装文件同名，版本号也一样，可以任选一个吗？</summary>
 

@@ -294,7 +294,9 @@ def present(report):
             inner_names=[k for k in inner["notices"] if PurePosixPath(k).name in PRINCIPAL|{"NOTICE.md"} and ".dist-info/" not in k]
             if inner_names:
                 out.append("    内部说明  "+"、".join(inner_names))
-    return ("\n".join(out)+"\n").encode()
+    # Standalone text/plain may not carry a charset. Browsers on a Chinese
+    # locale otherwise decode this UTF-8 material as GBK. Never alter an original.
+    return ("\n".join(out)+"\n").encode("utf-8-sig")
 
 
 def main():

@@ -7,7 +7,15 @@ import { test } from 'node:test'
 const read = name => readFileSync(new URL('../'+name,import.meta.url))
 const hash = buf => createHash('sha256').update(buf).digest('hex')
 const notice = name => read('docs/public/notices/'+name)
-const index = notice('experiment-packages.txt').toString('utf8')
+const rawIndex = notice('experiment-packages.txt')
+const index = rawIndex.toString('utf8')
+
+test('standalone Chinese lookup opens as UTF-8 without an HTTP charset',()=>{
+  assert.deepEqual([...rawIndex.subarray(0,3)],[0xef,0xbb,0xbf])
+  const content=new TextDecoder('utf-8',{fatal:true}).decode(rawIndex)
+  assert.ok(content.startsWith('《零基础入门大模型》实验下载包来源与许可查找表'))
+  assert.ok(!content.includes('\uFEFF'))
+})
 const [header,...blocks] = index.split('\n◆ ')
 const rebuild = 'Review the ZIP identity and run python scripts/experiment-notices.py --write after npm run catalog'
 
