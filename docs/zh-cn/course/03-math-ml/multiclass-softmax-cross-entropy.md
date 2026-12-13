@@ -22,9 +22,9 @@ sources:
   - title: Datawhale thorough-pytorch — 损失函数
     url: https://github.com/datawhalechina/thorough-pytorch/blob/4fe55664dc6b37dd32d551a96e317a61ba69e83e/source/第三章/3.6%20损失函数.md
     version: 4fe55664dc6b37dd32d551a96e317a61ba69e83e
-  - title: Dive into Deep Learning — Information Theory
-    url: https://en.d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html#cross-entropy
-    version: 1.0.3，第 22.11.5 节正文与代码，已读范围见研究记录
+  - title: Dive into Deep Learning — Cross-Entropy
+    url: https://d2l.ai/chapter_mdl-information-theory/mdl-information-theory.html#cross-entropy
+    version: 原阅读范围为 1.0.3 版第 22.11.5 节正文与代码，2026-12-13 另核新版第 25.1.2.3 节的定义和分解式
   - title: NumPy logaddexp
     url: https://numpy.org/doc/stable/reference/generated/numpy.logaddexp.html
     version: NumPy 2.5，接口正文与示例完整核查，2026-09-19
@@ -75,6 +75,8 @@ $$
 $$
 
 在上例中，实际是数学类 $t=1$，损失为 $-\ln0.25=\ln4\approx1.386294$。不要因为概念概率最高，就拿它的 0.5 评分。
+
+把“数学”写成一行标签 `[0, 1, 0]`。如果按三个标签数值给三项负对数概率加权，第一项和第三项都乘以 0，只剩中间一项。这就解释了为什么上面的式子只用真实类别的概率。回看“对数、熵与交叉熵”一课时，要留意字母的含义。那里的第一个分布给出权重，本章后面用 `q` 表示这行标签，用 `p` 表示模型预测。无论字母怎么取，放在对数里面的都是模型给出的概率。
 
 令 $S=\sum_k e^{z_k}$，则：
 
