@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 换了语句，还是换了说话人
+
+[Lab10 本地普通版](http://127.0.0.1:4323/llm-from-zero/zh-cn/labs/document-splits#new-speaker) · [分包预览](http://127.0.0.1:4324/llm-from-zero/zh-cn/labs/document-splits#new-speaker) · [实验及核验范围](research/first-edition-review/speaker-split.md)。第 312、1608 节双向接入。使用页面输入 `995f67a7d`，两版是本地预览，按清单直接读取部分源文件，目录不能部署。旧 4321 对应早期版本，暗色按钮和包内许可引用已在新版本修正。原始预览及审阅证据都保留。当前磁盘余量偏低，下一次完整构建、归档前先核实际空间。
+
+重新核读 [LeeDL 第二份作业](research/reading/leedl-hw2-20261213.md)、[第三份作业](research/reading/leedl-hw3-20261213.md)和[第九份作业](research/reading/leedl-hw9-20261213.md)。通读记录对应固定中文 Notebook 与已取得的讲义，外部 Colab 三份未取到，Gradescope 题目另列。新对照包含公开语音划分、保存路径、测试增强权重和积分梯度。没有重训原作业。
+
+继续按[首版剩余范围](research/first-edition-remaining-20261021.md)推进。六道 Hydro 原题、其他外部练习、版本与图页范围仍须按证据区分。Lab114 两段听核已有用户反馈，Huihui Desktop 音频公开分发权限由用户自行核查。保留原私有仓库和现有工作流，首版整体验收及公开站验证仍待完成。
+
 ## 2026-12-13 选中的步号、实际保存的张量和补齐后的分母
 
 [第 411 节普通版](http://127.0.0.1:4319/llm-from-zero/zh-cn/course/04-neural-networks/checkpoints-and-resume#choose-and-resume) · [本地分包版](http://127.0.0.1:4320/llm-from-zero/zh-cn/course/04-neural-networks/checkpoints-and-resume#choose-and-resume) · [第 1608 节两帧练习](http://127.0.0.1:4319/llm-from-zero/zh-cn/course/16-multimodal/audio-inputs#same-two-frames)。网页输入 `b696345c1`。第四编实验包保留原训练器，新增两份 CPU 程序。[运行与双站核验](research/first-edition-review/topic-storage.md)覆盖 15 项故障、620 组补齐计算、两版共 268 个控件状态及本地传输。没有公开部署。
