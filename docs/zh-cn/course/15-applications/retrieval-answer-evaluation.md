@@ -23,7 +23,7 @@ related:
 goals:
   - 按查询、允许集合、检索榜、实际输入和原回答定位错误
   - 固定相关性标注、评价单位及权限和版本范围
-  - 手算Recall、RR/MRR与两种增益下的nDCG
+  - 手算 Recall、RR/MRR、AP/MAP 与两种增益下的 nDCG
   - 分开处理无相关项、未标注项、失败请求与无依据回答
   - 设计保留原始记录的oracle、去证据和无答案题对照
 code: labs/92-rag-evaluation/README.md
@@ -33,7 +33,7 @@ sources:
     version: 2008；系统评估、无序集合、有序结果、相关性标注四页文字/练习及引用图已读，不是全书通读
   - title: NIST trec_eval的固定指标与输入实现
     url: https://github.com/usnistgov/trec_eval/tree/ba38899cbd4de0fb699b47f39b64ef1c107e4a5c
-    version: 固定commit；README和五个采用C文件全文已读，未编译或执行工具
+    version: 固定提交。已读 README 和七个采用的 C 文件，含 m_map.c 与 m_map_cut.c，未编译或运行工具
   - title: RAGAs：Automated Evaluation of Retrieval Augmented Generation
     url: https://aclanthology.org/2024.eacl-demo.16/
     version: EACL2024正式九页全文及四表一图已读；未执行原库或模型API
@@ -41,6 +41,10 @@ sources:
     url: https://github.com/datawhalechina/all-in-rag/blob/583a61b09869bc3afc4552289171f6ec188f2c76/code/C6/c6_response_eval_dataset.json
     version: 15问/15保存响应全文复读；仅观察题目单位与评价流程，不把生成答案视为已核领域事实
 ---
+
+<script setup>
+import PrecisionSteps from '../../../.vitepress/theme/components/PrecisionSteps.vue'
+</script>
 
 # 这次错误发生在检索，还是发生在回答
 
@@ -278,6 +282,42 @@ H03则只有两份已判断为不相关的记录。按本章约定，P@3为0，R
 尚未标注的H05不能冒充H03。它先留下待补标签的状态；另算未判断按0贡献的政策对照时，也保留原始null标签。重复ID的H06、宇宙外ID的H07分别拒绝。拒绝记录仍在报告中，不从输入总数里消失。
 
 一次请求若根本没有完成检索，不能用空列表替它伪造一次“已完成但无命中”的运行。先说明运行覆盖和失败数，再说明哪些题适用于哪项指标；这样一张平均表才不会把不同故障揉成同一个0。
+
+### 3.5 第一份都找对了，平均精度为什么还会变 {#average-precision}
+
+你得找齐三份材料才能写完报告。两位同学都先交来 B，一位接着交了无关的 D，另一位把 D 留到第三份。看完前三份，两人都给了你 B 和 A。
+
+| 交来的顺序 | 第一次命中 | 第二次命中 | P@3 | RR@3 |
+| --- | --- | --- | --- | --- |
+| B、D、A、C | 第 1 名 | 第 3 名 | 2/3 | 1 |
+| B、A、D、C | 第 1 名 | 第 2 名 | 2/3 | 1 |
+
+哪位让你更早拿到第二份资料？把手指停在 A 上。第一行读到 A 时，三份里有两份有用。第二行读到 A 时，两份全有用。**每次遇到相关材料，就记下读到这一步的查准率。** D 本身不加分，排在 A 前面却会让 A 那一笔从 2/2 降到 2/3。
+
+把这些数加起来，再除以这道题所有相关材料的数量，就得到这里采用的平均精度（Average Precision，AP）。只查看前 $k$ 名时，后面的相关材料本次贡献为 0，仍然占分母的一份。上面两行的 AP@3 分别为
+
+$$
+\frac{1+2/3+0}{3}=\frac59,\qquad
+\frac{1+2/2+0}{3}=\frac23.
+$$
+
+先在下面把 D 从第 2 名挪到第 3 名，观察 A 那一行的色条。再只看前两名，想想为什么第二张榜的 P@2 能到 1，AP@2 却只有 2/3。
+
+<PrecisionSteps />
+
+恢复 H01 后，前三份是 D、B、A。到 B 时记 1/2，到 A 时记 2/3。C 还在截断线外，因此 AP@3 是 $(1/2+2/3)/3=7/18$。如果除以这次找到的两份，就会得到 7/12，漏掉 C 的代价消失了。
+
+写成公式，令 $R$ 为全部相关项数，$y_i$ 表示第 $i$ 名是否相关，相关记 1，其余记 0。榜单不足 $k$ 项时空位也记 0。对 $R>0$ 的题，
+
+$$
+\operatorname{AP}@k=\frac{1}{R}\sum_{i=1}^{k} y_i\operatorname{P}@i.
+$$
+
+每道题先各算一次 AP，再对同一批适用题目等权平均，得到 MAP（Mean Average Precision）。H02 只有 E 相关，而且第一个就找到了，所以 AP@3 为 1，即便它的 P@3 只有 1/3。与原始 H01 一起算，**MAP@3 为 $(7/18+1)/2=25/36$**。回看 3.3 节，两道题的 P@3 平均只有 1/2，两种平均用到的数不同。
+
+这里沿用前面的完整标注和去重要求。H04 有正例却交来空榜，AP 记 0。H03 没有正例，按本章约定单列，不放进这份 MAP。若没有适用题目，就保留空值。
+
+分母可以对照 [NIST 的截断计分程序](https://github.com/usnistgov/trec_eval/blob/ba38899cbd4de0fb699b47f39b64ef1c107e4a5c/m_map_cut.c#L60-L79)。特别看第 65 和 77 行，正常到达截断点和提前读完榜单都除以全部相关项数。若把分母改成相关项数与 $k$ 中较小的那个，前两名全中时就能得到 1。比较两份成绩单前要先核对这个选择。上面的交互复用了 Lab92 的题目，AP 是本页另算的分数。
 
 ## 4．同样找到两份资料，把更有用的一份放在前面
 
