@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 三份对话微调课的配图和版本
+
+[百川、BlueLM、CharacterGLM 图文及两版数据核对](research/reading/self-chat-outputs-20261213.md)完成第 150–184 行中的 32 个新增对象，151、152 仍为原有部分阅读，181 已在前一批按同图对回。三份 Notebook 的开头三项与旧 JSON 一致，固定新版顺序不同，已核 185 行保存的损失表。原媒体表 2,106 个路径中的 236 个已入六份补表，余 1,870 个。下一批从 185 的 ChatGLM 开始，跳过已映射的 205 行，继续沿用 [核查工具](research/reading/systems_media_evidence.py)和六表列表。网站输入 60388b973、记录 59ea06d4b，整站预期 candidates，仍私有。Lab114 分发授权未放行，按用户自查继续其他工作。
+
 ## 2026-12-13 第 1507 节批内候选
 
 网站输入 60388b973。[候选与梯度的复核](research/first-edition-review/candidates.md)含 669 项测试、两版本地四页预览、96 组操作与每版 747 组全书查询。完整站点基线仍为 graph-paths，目录 C:/Users/___/AppData/Local/llm-from-zero/previews/joined-book-20261213。新预期为 [candidates-expected.json](research/first-edition-review/candidates-expected.json) 及 [搜索用例](research/first-edition-review/candidates-search-cases.json)，已包含 1002、1507、1510。局部目录为同级 candidates-20261213。下一步继续按固定表核 BaiChuan、BlueLM、CharacterGLM 配图和代码。仍未公开。
