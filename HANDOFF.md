@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 第 1507 节批内候选
+
+网站输入 60388b973。[候选与梯度的复核](research/first-edition-review/candidates.md)含 669 项测试、两版本地四页预览、96 组操作与每版 747 组全书查询。完整站点基线仍为 graph-paths，目录 C:/Users/___/AppData/Local/llm-from-zero/previews/joined-book-20261213。新预期为 [candidates-expected.json](research/first-edition-review/candidates-expected.json) 及 [搜索用例](research/first-edition-review/candidates-search-cases.json)，已包含 1002、1507、1510。局部目录为同级 candidates-20261213。下一步继续按固定表核 BaiChuan、BlueLM、CharacterGLM 配图和代码。仍未公开。
+
 ## 2026-12-13 self-llm 的 Atom 与 BGE-M3
 
 [38 个媒体路径、三幅内嵌图与数据划分复算](research/reading/self-atom-bge-20261213.md)已接续前四批，原 2,106 个待记路径中余 1,902 个。可用 [systems_media_evidence.py](research/reading/systems_media_evidence.py)核后续补表，前五表传入 COOKBOOK 加 self-atom-bge-20261213.jsonl。第 1418、1553 行与同图路径已核。下一批从第 150 行 BaiChuan 起，已覆盖的 181、205、438、561–563、831、848 不重复算。优先把第 1507 节的批内负例做成读者可操作的对照。网站输入及许可状态不变，仍私有。

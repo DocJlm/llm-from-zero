@@ -9,7 +9,8 @@ import { planDownloads, redirectDownloads, waitForSitemap } from '../../scripts/
 
 const [kind, work, revision] = process.argv.slice(2)
 const graphPaths = process.argv[5] === '--graph-paths'
-const boundaries = process.argv[5] === '--boundaries'
+const candidates = process.argv[5] === '--candidates'
+const boundaries = process.argv[5] === '--boundaries' || candidates
 const precision = process.argv[5] === '--precision' || boundaries
 const selected = precision ? [
   'zh-cn/course/15-applications/retrieval-answer-evaluation.md',
@@ -28,6 +29,7 @@ const selected = precision ? [
   "zh-cn/models/gpt-early.md"
 ]
 if (boundaries) selected.push('zh-cn/course/10-finetuning/chat-templates-and-labels.md')
+if (candidates) selected.push('zh-cn/course/15-applications/retrieval-vectors.md')
 if (process.argv[5] === '--decimals') selected.push(
   'zh-cn/papers/gpt62-system-cards.md',
   'zh-cn/models/deepseek-r1.md',
@@ -46,6 +48,7 @@ assert.ok(!existsSync(outDir))
 assert.equal(git('diff','--name-only',revision,'--','docs','scripts','package.json','package-lock.json'),'')
 if (graphPaths || precision) {
   const inputs = ['docs','scripts',precision ? 'labs/92-rag-evaluation' : 'labs/202-graph-paths']
+  if (candidates) inputs.push('labs/89-retrieval-vectors','tests/candidate-batch.test.mjs')
   assert.equal(git('diff','--name-only',revision,'--',...inputs),'')
   assert.equal(git('ls-files','--others','--exclude-standard','--',...inputs),'')
 }

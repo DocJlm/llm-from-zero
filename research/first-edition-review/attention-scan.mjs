@@ -15,9 +15,10 @@ const revision = process.argv[3] ?? original
 assert.match(revision,/^[0-9a-f]{40}$/)
 const before = revision===original
 const prefix = process.argv[4] ?? 'attention'
-assert.ok(['attention','graph-paths','precision','boundaries'].includes(prefix))
+assert.ok(['attention','graph-paths','precision','boundaries','candidates'].includes(prefix))
 const graphPaths = prefix==='graph-paths'
-const boundaries = prefix==='boundaries'
+const candidates = prefix==='candidates'
+const boundaries = prefix==='boundaries' || candidates
 const precision = prefix==='precision' || boundaries
 if (graphPaths || precision) assert.ok(!before)
 const file = name => new URL(name+'.json',import.meta.url)
@@ -86,12 +87,13 @@ console.log('headings',ids.size,'prior',previous.length,'parts',assets.size)
 assert.equal(ids.size,data.documentCount)
 assert.equal(previous.length,old.pages.sections)
 assert.equal(hierarchy(previous),old.pages.headingDigest)
-assert.equal(ids.size,previous.length+(boundaries ? 2 : precision ? 1 : graphPaths ? 13 : 8))
+assert.equal(ids.size,previous.length+(candidates ? 3 : boundaries ? 2 : precision ? 1 : graphPaths ? 13 : 8))
 if (boundaries) {
-  const prior = read('precision-search-cases')
+  const parent = candidates ? 'boundaries' : 'precision'
+  const prior = read(parent+'-search-cases')
   assert.deepEqual(plan.targets.slice(0,-1),prior.targets)
   const latest = plan.targets.at(-1).target
-  assert.equal(hierarchy([...ids.keys()].filter(k=>k!==latest)),read('precision-scan-'+kind).headings)
+  assert.equal(hierarchy([...ids.keys()].filter(k=>k!==latest)),read(parent+'-scan-'+kind).headings)
 }
 if (graphPaths) {
   const priorScan = read('attention-scan-'+kind)
@@ -132,7 +134,7 @@ clean()
 const out = {revision,kind,driver:sha(readFileSync(new URL(import.meta.url))),plan:sha(readFileSync(file(prefix+'-search-cases'))),
   basis:old.commit, inputs:cfg.pages.length,oldSections:previous.length,sections:ids.size,
   headings:hierarchy([...ids.keys()]), raw:sha(raw),packed:sha(packed),parts:assets.size,opened:seen.size,
-  queries:results.length,empty,first:targets.filter(row=>row.rank===1).length,newTargets:targets.slice(boundaries ? -2 : precision ? -1 : graphPaths ? -13 : -8),
+  queries:results.length,empty,first:targets.filter(row=>row.rank===1).length,newTargets:targets.slice(candidates ? -3 : boundaries ? -2 : precision ? -1 : graphPaths ? -13 : -8),
   hitSets:sha(JSON.stringify(results.map(([query,digest])=>[query,digest]))),
   first16:sha(JSON.stringify(results.map(([query,,top])=>[query,top]))),
   productionBundle:false,htmlRendered:false,uploaded:false}
