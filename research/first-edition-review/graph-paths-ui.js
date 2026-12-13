@@ -144,6 +144,50 @@ async page => {
       await arrive(hash)
       record.ranks.push(1)
     }
+    record.spacing=[]
+    const settings = page.getByRole('button',{name:'阅读设置',exact:true})
+    const slider = page.locator('#reading-preferences input[type=range]').first()
+    for (const px of [17,22]) {
+      if(px===22){
+        await settings.click()
+        await slider.press('End')
+        await settings.click()
+      }
+      await page.waitForFunction(size=>getComputedStyle(document.querySelector('.path-lab')).fontSize===size+'px',px)
+      await lab.getByRole('button',{name:'还原'}).click()
+      const wrap=await lab.evaluate(el=>{
+        const blocks=[...el.querySelectorAll('.connection span')].map(span=>{
+          const range=document.createRange()
+          range.selectNodeContents(span)
+          return {text:span.textContent.trim(),lines:range.getClientRects().length,
+            within:span.getBoundingClientRect().right<=el.getBoundingClientRect().right+1}
+        })
+        const btns=[...el.querySelectorAll('button')].every(b=>b.getBoundingClientRect().right<=el.getBoundingClientRect().right+1)
+        return {blocks,btns}
+      })
+      check(await fits() && wrap.btns && wrap.blocks.length===12 && wrap.blocks.every(b=>b.lines===1&&b.within),[width,px,wrap])
+      record.spacing.push({px,unbroken:wrap.blocks.length})
+      if(px===22) {
+        await buttons.nth(3).press('Enter')
+        check(await fits()&&await lab.locator('.route[data-path]').count()===3,'large three paths')
+        await toggle(0,true)
+        await toggle(1,true)
+        check(await fits()&&(await lab.locator('.result strong').innerText())==='资料不足','large missing')
+        await lab.getByRole('button',{name:'还原'}).click()
+        if(width===320) {
+          await page.setViewportSize({width,height:1740})
+          const large=kind+'-320-large.png'
+          await lab.evaluate(el=>window.scrollBy({top:el.getBoundingClientRect().top-136,behavior:'instant'}))
+          await page.waitForTimeout(250)
+          await lab.screenshot({path:work+'/'+large,animations:'disabled'})
+          record.saved.push(large)
+          await page.setViewportSize({width,height:900})
+        }
+        await settings.click()
+        await page.getByRole('button',{name:'恢复默认',exact:true}).click()
+        await settings.click()
+      }
+    }
     outcomes.push(record)
   }
   return {outcomes,errors}

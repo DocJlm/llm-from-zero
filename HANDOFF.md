@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 两门同名课与多跳检索
+
+[Lab202](docs/zh-cn/labs/graph-paths.md)从 1508、1509 和实验目录进入。最新网站输入 `9d0eadd91`。共 549 篇正文及七个导航页，198 个现用包。已读[固定 RAG 教程的三张 SVG 与内嵌 300 帧](research/reading/rag-svg-20261213.md)，核算 1,292 个箭头与八组路径分数。图中带省略号的文字、原库和检索实测不在核验范围。
+
+[本批核对记录](research/first-edition-review/graph-paths.md)含 Python 与 SQLite、656 项测试、网页 16 组开关、窄屏与 22 像素字号、四次实际下载。两种模式全书扫描各 9,530 个标题及 744 个查询，五页生产预览没有替代重建。下一批完整重建对照 [graph-paths-search-cases.json](research/first-edition-review/graph-paths-search-cases.json) 与 [graph-paths-expected.json](research/first-edition-review/graph-paths-expected.json)，旧整站仍为 code-review。复查 C、D 空间和可用提交内存后再做大构建。继续核教程和首版清单，保留六组 Hydro 题面及调试原文缺口，Lab114 分发权仍由用户核查。私有备份，未发布。
+
 ## 2026-12-13 Transformer 三版对读与搜索里的小数
 
 最新网站输入 `961e589a2`。[新带读](docs/zh-cn/papers/attention-all-you-need.md)接到 603、606、早期 GPT 与论文目录。[阅读说明](research/reading/attention-versions-20261213.md)列出会议版 11 页和 v7 全 15 页，v1 本次回看四页。共 548 篇正文、七个导航页。11 个交互选项 CPU 对照、Lab27 下载包 26 项检查、修改后整套 651 项通过。小数查询会保留连续数字，修正 1.5 分搜出 0.1 分的错排。

@@ -7,7 +7,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-REVISION = 'f23647a4400c929e6e130f228e292cb50120cf05'
+REVISION = '9d0eadd91e4cd44ad927bdeb150cb0ff943527ae'
 
 
 def read(file):
@@ -48,7 +48,7 @@ def verify(work, kind, port, cli):
         assert r['download']==record['sha256']
     print(result)
     report = dict(build=build,driver=sha(template),result=result)
-    dest = HERE/f'graph-paths-{kind}.json'
+    dest = HERE/f'graph-paths-reflow-{kind}.json'
     dest.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
 
 
