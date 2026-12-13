@@ -98,7 +98,9 @@ Gemma 3n 的两个端点具体是：
 | 每头宽度 | 256 | 256 |
 | 文本上下文上限 | 32768 | 32768 |
 
-官方 E2B 切片还跳过 E4B 的 **第20—24层，按0起始编号**，不是删掉最后五层。PLE 的层轴、对应投影和层号也要一起重排。只缩 FFN 并不能得到完整的官方 E2B 配置。[官方切片配置](https://huggingface.co/google/gemma3n-slicing-configs/blob/cf93a642430e7e6891ca38537b5c8d8dd9ba5a7e/configs.csv)
+打开[官方切片配置](https://huggingface.co/datasets/google/gemma3n-slicing-configs/blob/cf93a642430e7e6891ca38537b5c8d8dd9ba5a7e/configs.csv)，先看 `Main model` 行的层数 35，再找到 `Config for official E2B Model` 行。它的 `Layers Skipped` 列列出 **20、21、22、23、24**（从 0 开始编号）。去掉这五层，35 − 5 = 30，恰好对上这一行的 `# Layers`。如果从末尾删五层，层数也能对上，保留下来的权重却不同。
+
+例如，原来的第 25 层现在排在第 19 层之后，新编号是 20。PLE 的层轴和对应投影也要按同一份保留列表重排。只缩 FFN 还得不到官方 E2B 配置。
 
 Mix-n-Match 允许不同层选择不同宽度，寻找预算内效果较好的组合。公开的配置表给出 PT 模型的 MMLU 结果；它不保证任意组合都好，也不证明一套正在运行的服务可以无代价地切换规模。发布博客当时把动态弹性执行列为后续方向。
 

@@ -18,8 +18,8 @@ sources:
     version: 2025-05-28
     url: https://mistral.ai/news/codestral-embed/
   - title: Code Embeddings 接口文档
-    version: 2026-11-14 快照
-    url: https://docs.mistral.ai/inference/embeddings/code_embeddings
+    version: 2026-11-14 快照，2026-12-13 复核接口文档入口和向量维数
+    url: https://docs.mistral.ai/inference/embeddings/code-embeddings
   - title: 官方代码检索 Notebook
     version: 固定 b37f7eb
     url: https://github.com/mistralai/cookbook/blob/b37f7ebfd08bcc326ad86622585c39648490e9b9/mistral/embeddings/code_embedding.ipynb
@@ -52,7 +52,9 @@ python -B run.py --query count --width 8 --format binary --k 2
 python -B check.py
 ~~~
 
-换成真实编码器时，先固定切块与标签，保存片段编号、文件路径和查询向量，随后只替换编码方式。多卡可以各自编码一部分文件，但同一文件的片段如果分散在不同卡，必须把它们的最高分汇合后再送出文件排名。下载包的 README 说明单卡和分片对照怎么做。
+现在把手写的 8 维或 16 维向量换成真实编码器。以本页资料中的 Codestral Embed 为例，接口文档给出的默认维数是 1536，最大维数是 3072。先数一数返回的向量有几个坐标。假如文件索引按 1536 维建好，查询却返回 3072 维，连第一对向量的点积也算不出来。
+
+做对照时固定问题、片段编号、文件路径和相关性标签。每换一种编码配置，都用这套配置重新编码查询和片段，保存两边的输出，核对维数再排名。多卡可以各自编码一部分文件，但同一文件的片段如果分散在不同卡，必须把它们的最高分汇合后再送出文件排名。下载包的 README 说明单卡和分片对照怎么做。
 
 <details class="check-question"><summary>一份长文件的两个片段分列第一和第二，用户要两份文件，第二份怎么取？</summary>
 

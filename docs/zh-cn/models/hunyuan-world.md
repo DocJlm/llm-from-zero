@@ -117,7 +117,7 @@ WorldMirror 2.0 是其中负责重建的模块，也能独立接受多视图输�
 | WorldPlay，2025年12月，项目亦称World1.5 | 接收动作、检索历史、持续生成视频块 | [WorldPlay带读](/zh-cn/papers/worldplay) |
 | World2.0，2026年4月 | 将全景、导航、关键视图生成、重建与逐场景优化接成流程 | [World2带读](/zh-cn/papers/hunyuan-world2) |
 
-这里用月份概括原始工作，不把产品发布日期与arXiv首次提交日强行视为同一天。版本对应见[World1发布记录](https://github.com/Tencent-Hunyuan/HunyuanWorld-1.0/blob/57fa9f3a79eae1079c279968cdb9d82c75fa7c86/README)、[WorldMirror说明](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/blob/c61300e47ce06db2f02c8e2551aae68be7ae3a0b/README)和[WorldPlay说明](https://github.com/Tencent-Hunyuan/HY-WorldPlay/blob/1588e1336e842b03b0a7860c654ebd7c46bb065e/README)。WorldMirror和WorldPlay后续论文修订还晚于World2.0的首版，不能把修订内容自动倒填为早期系统已经采用的技术。
+这里用月份概括原始工作，不把产品发布日期与arXiv首次提交日强行视为同一天。版本对应见[World1发布记录](https://github.com/Tencent-Hunyuan/HunyuanWorld-1.0/blob/57fa9f3a79eae1079c279968cdb9d82c75fa7c86/README.md)、[WorldMirror说明](https://github.com/Tencent-Hunyuan/HunyuanWorld-Mirror/blob/c61300e47ce06db2f02c8e2551aae68be7ae3a0b/README.md)和[WorldPlay说明](https://github.com/Tencent-Hunyuan/HY-WorldPlay/blob/1588e1336e842b03b0a7860c654ebd7c46bb065e/README.md)。WorldMirror和WorldPlay后续论文修订还晚于World2.0的首版，不能把修订内容自动倒填为早期系统已经采用的技术。
 
 World1.0、2.0主要离线产生可保留的三维表示，1.5主要在线产生视频。这是输出与工作方式的区别，不是“版本越大，实时性就一定越强”的排名。WorldMirror作为重建工具也能用于其他流程，不能只按小数版本号理解这些工作的关系。
 
@@ -244,7 +244,7 @@ $$
 它们表达的信息和承担的任务不同。高斯渲染不错，碰撞网格仍可能缺地板；碰撞网格可用，也不保证材质和新视角正确。分别保存与评分，才能定位错误来自哪一步。
 </details>
 
-依据：[HY-World 2.0 v1 报告](https://arxiv.org/abs/2604.14268v1)、[固定提交的项目说明](https://github.com/Tencent-Hunyuan/HY-World-2.0/blob/df9988efb87bfc0f4947eb3889411cf957478b06/README)、[API 与坐标说明](https://github.com/Tencent-Hunyuan/HY-World-2.0/blob/df9988efb87bfc0f4947eb3889411cf957478b06/DOCUMENTATION)。文中算例是用于解释不变性与资源口径的原创计算，不是完整模型的性能测量。
+依据：[HY-World 2.0 v1 报告](https://arxiv.org/abs/2604.14268v1)、[固定提交的项目说明](https://github.com/Tencent-Hunyuan/HY-World-2.0/blob/df9988efb87bfc0f4947eb3889411cf957478b06/README.md)、[API 与坐标说明](https://github.com/Tencent-Hunyuan/HY-World-2.0/blob/df9988efb87bfc0f4947eb3889411cf957478b06/DOCUMENTATION.md)。文中算例是用于解释不变性与资源口径的原创计算，不是完整模型的性能测量。
 
 继续阅读：[混元世界专题](/zh-cn/models/hunyuan-world)、[World1带读](/zh-cn/papers/hunyuan-world1)、[WorldMirror带读](/zh-cn/papers/worldmirror)、[WorldPlay带读](/zh-cn/papers/worldplay)、[World2带读](/zh-cn/papers/hunyuan-world2)与[门后世界实验](/zh-cn/labs/doorway-world)。还可对照[混元三维](/zh-cn/models/hunyuan-3d)、[视频中的时间证据](/zh-cn/course/16-multimodal/video-time-evidence)和[资源记录](/zh-cn/resources/memory-ledger)。
 

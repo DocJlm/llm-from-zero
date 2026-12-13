@@ -100,8 +100,8 @@ sources:
   - title: DrVideo补充材料
     url: https://openaccess.thecvf.com/content/CVPR2025/supplemental/Ma_DrVideo_Document_Retrieval_CVPR_2025_supplemental.pdf
     version: 正式补充6页图文已读；提示、配置、固定回合消融与失败例
-  - title: DrVideo固定实现
-    url: https://github.com/Upper9527/DrVideo/tree/986d232133e9717a547905d32198f552ce202b5e
+  - title: DrVideo 固定实现（Upper9527/DrVideo 同一提交的公开副本）
+    url: https://github.com/shubhampachori12110095/DrVideo/tree/986d232133e9717a547905d32198f552ce202b5e
     version: 13个采用文件全文1658行；与论文K值、提示和更新方式差异分别记录，未运行原API模型
   - title: Video-MME正式旧版论文
     url: https://openaccess.thecvf.com/content/CVPR2025/papers/Fu_Video-MME_The_First-Ever_Comprehensive_Evaluation_Benchmark_of_Multi-modal_LLMs_in_CVPR_2025_paper.pdf
@@ -1394,7 +1394,9 @@ DrVideo还设置了两个不同职责的语言模型调用：一个判断现有�
 
 检索编号也要与时间单位分开。第24条描述、源视频第24秒、解码后的第24帧，是三个不同的地址。如果描述来自0.5fps采样，第24条不应未经映射就解释成第24秒。条目排序也应按实际时间或明确的整数序号，而不是把字符串“1、10、2”误当成时间顺序。
 
-阅读DrVideo的[固定版实现](https://github.com/Upper9527/DrVideo/blob/986d232133e9717a547905d32198f552ce202b5e/main.py)能看到这种区分为何重要：该版本初选20条，和论文默认5条不同；一处更新追加文字，另一处用字典更新覆盖旧值；上下文按字符串键排序。它的回查函数又把传入数字解释为秒。教学时应把论文方法、发布代码和自己的实现分别说明，不能拼成一条没有实际存在过的“统一流程”。
+打开 DrVideo 的[固定版 main.py](https://github.com/shubhampachori12110095/DrVideo/blob/986d232133e9717a547905d32198f552ce202b5e/main.py)，先找初选条数。这里取 20 条，论文默认取 5 条。再追踪同一编号的两次补读，一处把新文字追加到旧描述后，另一处用字典更新，同名键的旧值会被覆盖。要复查修改前的描述，就得另外保存每轮输入。
+
+还有一个容易漏掉的细节。试着把 `"1"`、`"2"`、`"10"` 当作字符串排序，结果是 `"1"`、`"10"`、`"2"`。这段代码按字符串键组织上下文，回查函数却把传入的数字解释为秒。即使三条描述都找对了，也不能直接把它们在提示里的先后顺序当作事件的时间顺序。
 
 ### 6.9 文档缓存、模型KV和在线状态有什么不同
 

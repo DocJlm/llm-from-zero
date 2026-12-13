@@ -114,7 +114,7 @@ World2的全景模块改为学习透视图到全景的对应，不再直接沿�
 
 报告明确指出此处缺少真实目标作为比较依据。因此，视觉与语义指标领先不能直接变成“隐藏墙面的位置已被测量正确”。这也是为什么本书的原创遮挡实验把观察保持、隐藏分支不确定性、几何和碰撞分别评价。
 
-来源之间还有小差异：论文表4的Director3D Q-Align为2.7，[固定README](https://github.com/Tencent-Hunyuan/HunyuanWorld-1.0/blob/57fa9f3a79eae1079c279968cdb9d82c75fa7c86/README)对应行是3.2。若引用该数字，应标明来源，不能悄悄拼接成一张统一表。
+来源之间还有小差异：论文表4的Director3D Q-Align为2.7，[固定README](https://github.com/Tencent-Hunyuan/HunyuanWorld-1.0/blob/57fa9f3a79eae1079c279968cdb9d82c75fa7c86/README.md)对应行是3.2。若引用该数字，应标明来源，不能悄悄拼接成一张统一表。
 
 ## 8. 六个检查问题
 
