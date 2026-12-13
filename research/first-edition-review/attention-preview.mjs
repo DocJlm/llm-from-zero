@@ -8,7 +8,14 @@ import { build } from 'vitepress'
 import { planDownloads, redirectDownloads, waitForSitemap } from '../../scripts/stage-pages.mjs'
 
 const [kind, work, revision] = process.argv.slice(2)
-const selected = [
+const graphPaths = process.argv[5] === '--graph-paths'
+const selected = graphPaths ? [
+  'zh-cn/labs/graph-paths.md',
+  'zh-cn/labs/index.md',
+  'zh-cn/course/15-applications/fusion-and-reranking.md',
+  'zh-cn/course/15-applications/retrieval-grounded-answers.md',
+  'zh-cn/resources/index.md'
+] : [
   "zh-cn/papers/attention-all-you-need.md",
   "zh-cn/course/06-transformer/multi-head.md",
   "zh-cn/course/06-transformer/decoder-block.md",
@@ -21,13 +28,21 @@ if (process.argv[5] === '--decimals') selected.push(
   'zh-cn/labs/practice-audit.md'
 )
 const root = resolve('docs'), outDir = resolve(work, kind)
-const assets = ['favicon.svg', 'labs/transformer-basics/transformer-basics.zip']
+const assets = graphPaths ? [
+  'favicon.svg','labs/graph-paths/graph-paths.zip','labs/archive-checksums.txt',
+  'notices/experiment-packages.txt','notices/BOOK-LICENSE.txt','notices/THIRD_PARTY_NOTICES.txt'
+] : ['favicon.svg', 'labs/transformer-basics/transformer-basics.zip']
 const git = (...args) => execFileSync('git', args, {encoding:'utf8'}).trim()
 const hash = path => createHash('sha256').update(readFileSync(path)).digest('hex')
 assert.ok(['normal', 'pages'].includes(kind))
 assert.match(revision, /^[0-9a-f]{40}$/)
 assert.ok(!existsSync(outDir))
 assert.equal(git('diff','--name-only',revision,'--','docs','scripts','package.json','package-lock.json'),'')
+if (graphPaths) {
+  const inputs = ['docs','scripts','labs/202-graph-paths']
+  assert.equal(git('diff','--name-only',revision,'--',...inputs),'')
+  assert.equal(git('ls-files','--others','--exclude-standard','--',...inputs),'')
+}
 const spec = JSON.parse(readFileSync('scripts/pages-downloads.json'))
 const { moves, excluded } = planDownloads('first-edition-rehearsal', spec)
 const omitted = new Set(), referred = new Set()
@@ -35,7 +50,7 @@ await build(root, {
   outDir, copyPublicDir:false,
   onAfterConfigResolve(cfg) {
     assert.equal(cfg.site.base, '/llm-from-zero/')
-    assert.equal(cfg.pages.length, 556)
+    assert.equal(cfg.pages.length, graphPaths ? 557 : 556)
     for (const p of cfg.pages) if (!selected.includes(p)) omitted.add(p)
     cfg.pages = cfg.pages.filter(p => selected.includes(p))
     assert.deepEqual([...cfg.pages].sort(), [...selected].sort())

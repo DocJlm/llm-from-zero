@@ -14,6 +14,10 @@ const original = '0355489fdf78bbb67967f7a94a19630906e81055'
 const revision = process.argv[3] ?? original
 assert.match(revision,/^[0-9a-f]{40}$/)
 const before = revision===original
+const prefix = process.argv[4] ?? 'attention'
+assert.ok(prefix==='attention' || prefix==='graph-paths')
+const graphPaths = prefix==='graph-paths'
+if (graphPaths) assert.ok(!before)
 const file = name => new URL(name+'.json',import.meta.url)
 const read = name => JSON.parse(readFileSync(file(name)))
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -28,7 +32,7 @@ const clean = () => {
 clean()
 const cfg = await resolveConfig(resolve('docs'))
 assert.equal(cfg.site.base,'/llm-from-zero/')
-assert.equal(cfg.pages.length,556)
+assert.equal(cfg.pages.length,graphPaths?557:556)
 cfg.buildConcurrency = 2
 cfg.vite.optimizeDeps = {noDiscovery:true,include:[]}
 if (kind==='pages') {
@@ -63,7 +67,11 @@ for (const part of data.parts) {
 }
 const old = read('code-review-index')
 const known = read('code-review-search-cases')
-const plan = read('attention-search-cases')
+const plan = read(prefix+'-search-cases')
+if (graphPaths) {
+  const previous = read('attention-search-cases')
+  assert.deepEqual(plan.targets.slice(0,previous.targets.length),previous.targets)
+}
 assert.equal(plan.baseline,known.baseline)
 assert.deepEqual(plan.targets.slice(0,known.targets.length),known.targets)
 const baseline = JSON.parse(readFileSync(new URL(plan.baseline,import.meta.url)))
@@ -75,7 +83,12 @@ console.log('headings',ids.size,'prior',previous.length,'parts',assets.size)
 assert.equal(ids.size,data.documentCount)
 assert.equal(previous.length,old.pages.sections)
 assert.equal(hierarchy(previous),old.pages.headingDigest)
-assert.equal(ids.size,previous.length+8)
+assert.equal(ids.size,previous.length+(graphPaths?13:8))
+if (graphPaths) {
+  const priorScan = read('attention-scan-'+kind)
+  const latest = new Set(plan.targets.slice(-5).map(t=>t.target))
+  assert.equal(hierarchy([...ids.keys()].filter(k=>!latest.has(k))),priorScan.headings)
+}
 const options = {fields:['title','titles','text'],storeFields:['title','titles'],tokenize:tokenizeSearch,
   searchOptions:{fuzzy:false,prefix:true,combineWith:'AND',boost:{title:4,text:2,titles:1}}}
 const seen = new Set()
@@ -107,12 +120,12 @@ if (before) {
     [['为什么差了 1.5 分',2,'/llm-from-zero/zh-cn/papers/gpt62-system-cards#重算出来为什么差了-0-1-分']])
 } else assert.ok(targets.every(row=>row.rank===1))
 clean()
-const out = {revision,kind,driver:sha(readFileSync(new URL(import.meta.url))),plan:sha(readFileSync(file('attention-search-cases'))),
+const out = {revision,kind,driver:sha(readFileSync(new URL(import.meta.url))),plan:sha(readFileSync(file(prefix+'-search-cases'))),
   basis:old.commit, inputs:cfg.pages.length,oldSections:previous.length,sections:ids.size,
   headings:hierarchy([...ids.keys()]), raw:sha(raw),packed:sha(packed),parts:assets.size,opened:seen.size,
-  queries:results.length,empty,first:targets.filter(row=>row.rank===1).length,newTargets:targets.slice(-8),
+  queries:results.length,empty,first:targets.filter(row=>row.rank===1).length,newTargets:targets.slice(graphPaths?-13:-8),
   hitSets:sha(JSON.stringify(results.map(([query,digest])=>[query,digest]))),
   first16:sha(JSON.stringify(results.map(([query,,top])=>[query,top]))),
   productionBundle:false,htmlRendered:false,uploaded:false}
 console.log(out.queries,out.first,out.hitSets,out.first16)
-writeFileSync(file('attention-scan-'+(before?'before-':'')+kind),JSON.stringify(out,null,2)+'\n')
+writeFileSync(file(prefix+'-scan-'+(before?'before-':'')+kind),JSON.stringify(out,null,2)+'\n')

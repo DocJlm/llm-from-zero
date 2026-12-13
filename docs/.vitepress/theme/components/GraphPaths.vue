@@ -40,8 +40,9 @@ const lead = p => p.score === result.value.candidates[0].score
           <div v-for="(rid,i) in p.rows" :key="rid" class="leg"
                :class="{ gap: i && record[p.rows[i-1]][3]!==record[rid][1] }">
             <span class="ticket">{{ rid }}</span>
-            <span>{{ label(record[rid][1]) }} <span class="edge">{{ record[rid][2] }} →</span>
-              {{ label(record[rid][3]) }}</span>
+            <span class="connection"><span>{{ label(record[rid][1]) }}</span>
+              <span class="edge">{{ record[rid][2] }} →</span>
+              <span class="destination">{{ label(record[rid][3]) }}</span></span>
           </div>
         </div>
         <div class="diagnosis" :class="{ good: p.supported }">
@@ -85,7 +86,12 @@ const lead = p => p.score === result.value.candidates[0].score
 .ticket { flex:none; width:2em; text-align:center; font-weight:650; background:var(--stamp);
   color:var(--pine); border-radius:.25em; position:relative; }
 .gap .ticket { background:var(--tint); color:var(--alert); outline:1px dashed currentColor; }
-.edge { white-space:nowrap; color:var(--vp-c-text-2); }
+.connection { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:.25em; min-width:0; }
+.connection span { white-space:nowrap; }
+.edge { color:var(--vp-c-text-2); }
+@container (max-width:23rem) {
+  .connection { font-size:.94em; }
+}
 .diagnosis { color:var(--alert); font-size:.93em; }
 .diagnosis.good { color:var(--pine); }
 .result { margin:0; background:var(--stamp); border-inline-start:3px solid var(--pine); }
