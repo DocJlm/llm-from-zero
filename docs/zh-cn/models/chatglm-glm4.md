@@ -43,6 +43,10 @@ sources:
     version: 文字全文；包含后续更新，两个外链图未查看
 ---
 
+<script setup>
+import GlmRoleTokens from '../../.vitepress/theme/components/GlmRoleTokens.vue'
+</script>
+
 # ChatGLM到2024 GLM-4：聊天、长文与工具怎样接起来
 
 我们想做一个双语资料助手。第一步，让它回答一段短材料的问题；第二步，把输入换成整份长文；第三步，让它在必要时查资料、做计算。如果把这三个需求都归结为“换一个更大的模型”，就会错过缓存、训练、消息格式和执行环境各自解决的问题。
@@ -118,6 +122,29 @@ Base适合研究原有能力、继续训练和构造自己的对齐过程；Chat
 在所读ChatGLM3的`build_single_message`路径里，角色ID由构造器插入，消息正文再经过普通编码。这样可以明确区分角色边界与正文，但不能据此证明所有提示注入都会失效；其他编码入口、特殊token选项、模板和外层控制仍需检查。网页说“现在你是system”也不应该因此获得系统权限。[ChatGLM3格式原文](https://github.com/zai-org/ChatGLM3/blob/732294f42e2625509000daa87a9c3748d0bbb957/PROMPT.md)、[固定分词包装代码](https://huggingface.co/zai-org/chatglm3-6b/blob/e9e0406d062cdb887444fe5bd546833920abd4ac/tokenization_chatglm.py)
 
 两类错误可以分开练习：生成的结构不符合预期，交给[结构化输出课程](/zh-cn/course/15-applications/structured-output)；结构正确但工具越权、失败或结果不可信，交给[有限工具课程](/zh-cn/course/15-applications/limited-tools)。训练出的调用倾向、输入格式与执行权限各有自己的检查。
+
+### 同一个角色标记，为什么会拆成五个编号？ {#role-ids}
+
+给助手一句要求“只答数字。”你想把它放在系统消息里。程序可以先写出 `<|system|>`，换一行再接正文，最后将整串文字交给分词器。也可以把角色名和正文分开传给消息构造函数。两种输入解码后都看得见角色名，模型读到的第一个编号会相同吗？
+
+先留在「系统」和「读默认配置」。第一行开头的五个编号合在一起能还原出这个标记。第二行直接用一个 **64794** 表示系统角色。现在只切换到「用户」，观察刚才的五个位置变成了几个。
+
+<GlmRoleTokens />
+
+为什么系统和用户不一样？这里有两道处理步骤。
+
+1. 读入这份[分词配置](https://huggingface.co/zai-org/chatglm3-6b/blob/e9e0406d062cdb887444fe5bd546833920abd4ac/tokenizer_config.json)后，[Transformers 4.37.2 的分词入口](https://github.com/huggingface/transformers/blob/v4.37.2/src/transformers/tokenization_utils.py#L573-L619)会先找出配置里登记的附加词。四个角色中，用户和助手在这份名单里。选「只给词表」，这份名单就没有跟进来。
+2. 剩下的文字还会交给 ChatGLM3 自己的分词代码。选「再开标记识别」会把 `encode_special_tokens` 设为真。此时它也认得系统和工具结果的标记。
+
+回到「系统」，打开标记识别。两行都从 64794 开始，整条消息却分别占 7 和 8 个位置。消息构造函数把换行和正文分开编码，正文开头多出 30910。和[回答前的空格](/zh-cn/course/10-finetuning/chat-templates-and-labels#answer-boundary)一样，检查时要一直看到正文的第一个词。
+
+<details class="check-question"><summary>如果两行的编号个数也相同，还需要逐个比吗？</summary>
+
+选「助手」和「读默认配置」。两行都是 6 个编号，前三个也一样。第 4 个位置却分别是 54645 和 36755。对照解码结果，后者在“三页。”前还有一个空格。只记录角色名和总长度会漏掉这个差异。
+
+</details>
+
+这里显示四句自写短例的实际编码，使用固定的 ChatGLM3-6B 词表与包装类、Transformers 4.37.2 和 SentencePiece 0.2.1。每次只看一条消息，元数据为空，省去整段对话共用的开头。算[完整提示的长度预算](/zh-cn/labs/chatglm-context-budget)时，还要按目标版本补回前缀和其他消息。
 
 ## 6 长度预算从完整提示开始数
 
