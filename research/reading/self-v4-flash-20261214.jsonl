@@ -1,0 +1,25 @@
+{"row":244,"path":"models/DeepSeek-V4-Flash/images/01-01.png","role":"训练曲线","note":"四窗横轴都到 200 步，损失先降后在约 2 到 3 之间起伏，梯度仍有尖峰，学习率走到近零，epoch 末点约 0.86。无法从图上读出三位小数的全程平均损失或实际时长。"}
+{"row":245,"path":"models/DeepSeek-V4-Flash/images/02-02.png","role":"文件证据","note":"终端分别给出 46、149G 和索引存在提示。下方只到创建 Python 3.12 环境时的包计划，不能从数量反推每个文件已做内容校验。"}
+{"row":246,"path":"models/DeepSeek-V4-Flash/images/02-03.png","role":"环境探测","note":"PyTorch 2.11.0+cu130 后是 True 和 4。帮助输出筛出多处模型名，同时有启动入口建议。可见四个设备，型号与每卡显存仍待证据。"}
+{"row":247,"path":"models/DeepSeek-V4-Flash/images/02-04.png","role":"预热与请求","note":"先有包扫描警告，后有 DeepGEMM 预热和 TP0 至 TP3 图捕获完成。上下文设置 131072，底部可见 256 个新输入位置、模型信息与生成请求成功，长度上限尚未被打满。"}
+{"row":248,"path":"models/DeepSeek-V4-Flash/images/02-05.png","role":"用量","note":"响应末尾可核 10 个提示加 202 个续写共 212，状态为 stop。输出自称的文件或联网能力在这段请求中没有实际调用证据。"}
+{"row":249,"path":"models/DeepSeek-V4-Flash/images/02-06.png","role":"输出差异","note":"相接的普通和流式结果对模型名的描述不一致，终端只有拼出的文字。不能据内容推断两个接口各自加载了什么权重或流式分块间隔。"}
+{"row":250,"path":"models/DeepSeek-V4-Flash/images/02-07.png","role":"答案核对","note":"两个打印区域分开，答案用补零比较 9.90 与 9.11。单题可以独立验算，不提供一组试题上的通过率。"}
+{"row":251,"path":"models/DeepSeek-V4-Flash/images/02-08.png","role":"工具提议","note":"返回列表里有天气函数名、北京地点参数和序号。没看到天气服务结果和第二次模型请求，尚未走完调用流程。"}
+{"row":252,"path":"models/DeepSeek-V4-Flash/images/03-01.png","role":"拓扑","note":"编译器报 13.0，GPU0 至 GPU2 两两为 NODE，与 GPU3 的三条边为 SYS。图例列出的 NV 类别没有出现在这六条边上。下方显示 46 个文件。"}
+{"row":253,"path":"models/DeepSeek-V4-Flash/images/03-02.png","role":"源码版本","note":"描述行给 SM120 预览标签，下一行完整提交从 f63bfd3d 开始，与第 226 行相合。需要把该源码与另一节的 nightly 镜像分开。"}
+{"row":254,"path":"models/DeepSeek-V4-Flash/images/03-03.png","role":"依赖版本","note":"FlashInfer Python 与 cubin 同为 0.6.14，Torch 是 2.11.0+cu130，TileLang 是 0.1.9。下方同时写着 JIT 缓存未安装和运行时可用。"}
+{"row":255,"path":"models/DeepSeek-V4-Flash/images/03-04.png","role":"构建耗时","note":"可编辑安装提示本地同名目录可能影响导入。准备包花 117 分 32 秒，安装一项仅 4 毫秒，不能把后一行当完整编译时间。"}
+{"row":256,"path":"models/DeepSeek-V4-Flash/images/03-05.png","role":"算子注册","note":"核心与 MoE 扩展均指向动态库，FP4 算子注册为真，能力列表有四个 (12, 0)。检查止于注册和设备枚举，没有数值对照。"}
+{"row":257,"path":"models/DeepSeek-V4-Flash/images/03-06.png","role":"基础服务","note":"日志明示 eager 下停用 CUDA 图并出现标记编号自动初始化警告。路由列表和应用启动完成不能替代对解析结果的单独测试。"}
+{"row":258,"path":"models/DeepSeek-V4-Flash/images/03-07.png","role":"四卡静态值","note":"四张 RTX PRO 6000 各显示 84101/97887 MiB、0% 利用率。下方对应四个 TP 工作进程，各为 84092 MiB，进程栏与卡总占用相差 9 MiB。"}
+{"row":259,"path":"models/DeepSeek-V4-Flash/images/03-08.png","role":"模型查询","note":"模型列表中别名和 max_model_len 131072 都可见。可以核服务设置，未见满长请求或可承受并发的测试。"}
+{"row":260,"path":"models/DeepSeek-V4-Flash/images/03-09.png","role":"请求快照","note":"同一屏前三卡各 100%，第四卡 10%，各卡显存却只相差 4 MiB。屏幕刷新周期为 5 秒，单屏无法确定差异是否持续。"}
+{"row":261,"path":"models/DeepSeek-V4-Flash/images/03-10.png","role":"普通问答","note":"普通脚本打印一句架构概括，没有实际时延或吞吐读数。回答里描述的效率不能当作基准结果。"}
+{"row":262,"path":"models/DeepSeek-V4-Flash/images/03-11.png","role":"流式问答","note":"同屏先显示上一条概括，再运行流式脚本，对模型名的判断前后不同。截图看不到每块到达时间，两个脚本的提问也需分别核对。"}
+{"row":263,"path":"models/DeepSeek-V4-Flash/images/03-12.png","role":"小数题","note":"分区后答案比较了 0.9 和 0.11，结论与图 250 相同。这里未出现关闭标记缺失或截断用例。"}
+{"row":264,"path":"models/DeepSeek-V4-Flash/images/03-13.png","role":"工具参数","note":"工具名与地点参数分行打印，对照图 251 可区分 SDK 对象和字段显示，均没有真实天气值。"}
+{"row":265,"path":"models/DeepSeek-V4-Flash/images/03-14.png","role":"优化启动","note":"新的服务进程列出路由，末行是应用启动完成。当前画面没有三项优化开关的实际值，需另外检查计数器。"}
+{"row":266,"path":"models/DeepSeek-V4-Flash/images/03-15.png","role":"触发请求","note":"流式回答列出四类通用说明，未给出候选或接受数。与图 267 之间缺请求前的计数和同一时段的流量清单。"}
+{"row":267,"path":"models/DeepSeek-V4-Flash/images/03-16.png","role":"草稿计数","note":"读取 total 可得 222 轮、444 个候选、264 个接受，位置 0 与 1 分别 172、92。两个位置的和与接受总数一致，旁边 created 行不参与加总。"}
+{"row":268,"path":"models/DeepSeek-V4-Flash/images/03-17.png","role":"缓存计数","note":"两次首段正文时间分别 18.686、0.470 秒。累计查询 52843 个位置，命中 26112 个位置，缺少每次请求前后的增量，不能据此算第二次单独的命中率。"}
