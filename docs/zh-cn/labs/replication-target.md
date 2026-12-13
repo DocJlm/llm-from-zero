@@ -23,8 +23,8 @@ sources:
     url: https://github.com/microsoft/LoRA/blob/c4593f060e6a368d7bb5af5273b8e42810cdef90/loralib/layers.py
     version: 固定commit；只执行本页列出的Linear条件，上游MIT许可随单独取源保存
   - title: PyTorch历史版本安装说明
-    url: https://pytorch.org/get-started/previous-versions/#v291
-    version: 采用2.9.1 CPU入口；只需要torch，其他环境须记录差异
+    url: https://pytorch.org/get-started/previous-versions/
+    version: 页内查找 v2.9.1，在该版本下选 CPU。本实验只需要 torch，换环境时记录差异
   - title: PyTorch数值准确性
     url: https://docs.pytorch.org/docs/2.9/notes/numerical_accuracy.html
     version: 采用有限精度和运算次序的边界，不承诺跨平台逐位一致

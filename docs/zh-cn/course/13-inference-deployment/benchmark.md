@@ -255,7 +255,7 @@ $$
 
 一个配置若把难请求全拖到超时，只剩容易请求进入延迟表，完成请求的p95可能反而下降。把失败计数放在延迟表旁边，才不会误把这种情况当成改进。
 
-这种区分也对应[SRE对成功延迟和错误延迟的说明](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)：快速报错可能让混合平均值显得更好，HTTP200也未必代表内容正确。
+假设 10 次请求原来都在 1 秒后成功。改版后，9 次在 1 秒后成功，另 1 次在 0.01 秒后报错。混在一起算，平均耗时降到了 0.901 秒。成功请求并没有变快，还少了一次成功。这就是 [Google SRE 手册](https://sre.google/sre-book/monitoring-distributed-systems/#xref_monitoring_golden-signals)把成功请求和失败请求的延迟分开看的原因。即使收到 HTTP 200，也还要检查返回的内容。
 
 ## 4．p50和p95怎样从六个数算出来
 

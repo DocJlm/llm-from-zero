@@ -25,9 +25,9 @@ sources:
   - title: Python math — 指数与对数
     url: https://docs.python.org/3/library/math.html#math.log
     version: Python 3.14 文档，2026-09-19 核查
-  - title: Dive into Deep Learning — Information Theory
-    url: https://en.d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
-    version: 作者教材 1.0.3，第 22.11.1–2、22.11.4–5 节相关定义，2026-09-19 核查
+  - title: Dive into Deep Learning — Entropy, Cross-Entropy, and KL Divergence
+    url: https://d2l.ai/chapter_mdl-information-theory/mdl-information-theory.html
+    version: 原核查为 1.0.3 版第 22.11 节选段（2026-09-19），2026-12-13 复核新版第 25.1.1 节的熵和第 25.1.2 节的 KL 定义
   - title: Datawhale math-for-ai — 概率与统计量
     url: https://github.com/datawhalechina/math-for-ai/blob/8a73d6b3c037981f575b877c77b7c7eda9ea32cc/docs/ch6/ch6_4.md
     version: 8a73d6b3c037981f575b877c77b7c7eda9ea32cc
@@ -175,7 +175,7 @@ $$
 H(p)=-\sum_i p_i\log p_i
 $$
 
-$i$ 遍历类别，$p_i$ 是第 $i$ 类的概率；对数底决定单位。它就是上一章的期望，只是现在要平均的数变成了 $-\log p_i$。[信息论教材中的熵定义](https://en.d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html#entropy)使用同样的结构。
+$i$ 遍历类别，$p_i$ 是第 $i$ 类的概率；对数底决定单位。它就是上一章的期望，只是现在要平均的数变成了 $-\log p_i$。[信息论教材中的熵定义](https://d2l.ai/chapter_mdl-information-theory/mdl-information-theory.html#entropy)使用同样的结构。
 
 如果两类各一半，熵为 1 bit；如果一类必然出现，熵为 0。前一种结果更难在观察前确定，后一种没有这种不确定性。
 
@@ -342,7 +342,7 @@ $$
 H(p,q)=H(p)+D_{\mathrm{KL}}(p\|q)
 $$
 
-对合法的有限离散分布，KL 不小于 0，并在两个分布相同时为 0；如果 $p$ 认为可能的类别被 $q$ 赋值为零，则为正无穷。这些性质说明：固定 $p$ 时，交叉熵的最低值是 $H(p)$，在 $q=p$ 时取得。[KL 的定义与性质](https://en.d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html#kullback-leibler-divergence)与这里的方向一致。
+对有限离散分布，KL 不小于 0。两份分布相同时，KL 为 0。如果 $p$ 认为某一类可能发生，而 $q$ 给这一类的概率为零，KL 就是正无穷。因此，固定 $p$ 时，交叉熵的最低值是 $H(p)$，在 $q=p$ 时取得。[KL 的定义与性质](https://d2l.ai/chapter_mdl-information-theory/mdl-information-theory.html#the-kullbackleibler-divergence)与这里的方向一致。
 
 这个方向不能随意交换。用自然对数时：
 

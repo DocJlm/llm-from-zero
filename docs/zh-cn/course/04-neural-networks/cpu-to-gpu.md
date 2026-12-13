@@ -101,7 +101,7 @@ print("本次实际设备：", device)
 
 CPU 是完整可运行的起点。若指定 CUDA/MPS，却不可用，不要静默改成 CPU 后仍把结果记成 GPU 实验。
 
-带 `+cpu` 的 PyTorch 安装包不包含可用的 CUDA 执行后端；仅改脚本无法改变构建。需要 GPU 环境时，应按 [PyTorch 对应版本的官方安装说明](https://pytorch.org/get-started/previous-versions/#v280) 选择适配包。不要为了这一章去替换已经能运行前面实验的环境；可以保留独立环境及版本记录。MPS 的可用性检测与迁移方式见[官方 MPS 文档](https://docs.pytorch.org/docs/2.8/notes/mps.html)。
+带 `+cpu` 的 PyTorch 安装包不包含 CUDA 执行后端，仅改脚本无法改变构建。如果要试 GPU，保留前面能运行的环境，另建一个环境。在 [PyTorch 历史版本页](https://pytorch.org/get-started/previous-versions/)里搜索本书示例的版本号 `v2.8.0`，核对操作系统、计算平台和命令中的 `torch==2.8.0`。MPS 的可用性检测与迁移方式见[官方 MPS 文档](https://docs.pytorch.org/docs/2.8/notes/mps.html)。
 
 ## to 返回什么
 

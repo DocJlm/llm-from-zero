@@ -34,7 +34,7 @@ sources:
     url: https://docs.pytorch.org/docs/2.8/notes/cuda.html
     version: 2.8，Asynchronous execution及Memory management主体；不将allocator扩展全文记已读
   - title: PyTorch previous versions
-    url: https://pytorch.org/get-started/previous-versions/#v280
+    url: https://pytorch.org/get-started/previous-versions/
     version: 官方2.8.0 wheel安装分组，CUDA12.6示例与CPU索引分别处理
 ---
 
@@ -73,7 +73,7 @@ Lab32的程序先检查CUDA是否可用，再检查设备序号；bf16模式还�
 python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu126
 ```
 
-这条安装命令应在新环境使用，不要往正在复核旧实验的固定CPU环境里混装。所选wheel还必须与GPU及驱动兼容；[官方历史版本页](https://pytorch.org/get-started/previous-versions/#v280)列出了该版本的不同构建。Lab32 README给出Windows/Linux新环境的完整步骤。
+在新环境里执行这条命令，保留复核旧实验用的 CPU 环境。打开[官方历史版本页](https://pytorch.org/get-started/previous-versions/)，查找 `v2.8.0`。同一个版本下有多条安装命令，要核对所选 wheel 与 GPU 及驱动是否兼容。Lab32 的 README 给出了 Windows 和 Linux 新环境的完整步骤。
 
 先以float32跑一个短检查，再考虑混合精度：
 

@@ -19,7 +19,7 @@ goals:
   - 解释转置后的步幅及 view/reshape 的适用条件
 sources:
   - title: PyTorch previous versions — v2.8.0
-    url: https://pytorch.org/get-started/previous-versions/#v280
+    url: https://pytorch.org/get-started/previous-versions/
     version: 2.8.0 安装小节，2026-09-19 核查
   - title: torch.from_numpy
     url: https://docs.pytorch.org/docs/2.8/generated/torch.from_numpy.html
@@ -84,7 +84,7 @@ python -X utf8 -m pip install numpy==2.5.3
 python -X utf8 -m pip install torch==2.8.0
 ```
 
-PyTorch 2.8.0 的 Python 3.12 macOS wheel 提供的是 Apple Silicon 的 arm64 包；这条安装路线不承诺适配 Intel Mac。Windows 这里采用 64 位 x86 Python。遇到 `No matching distribution`，要核对 Python 版本、系统架构和该版本实际提供的 wheel，不能靠反复执行同一条安装命令解决。[官方 2.8.0 安装说明](https://pytorch.org/get-started/previous-versions/#v280)
+PyTorch 2.8.0 的 Python 3.12 macOS wheel 提供的是 Apple Silicon 的 arm64 包；这条安装路线不承诺适配 Intel Mac。Windows 这里采用 64 位 x86 Python。遇到 `No matching distribution`，要核对 Python 版本、系统架构和该版本实际提供的 wheel，不能靠反复执行同一条安装命令解决。打开[官方安装说明](https://pytorch.org/get-started/previous-versions/)，用浏览器的页内查找定位 `v2.8.0`，再看对应系统下的命令。
 
 本实验不需要处理图像、音频的额外包，因而只安装 `torch`。NumPy 2.5.3 要求 Python 至少 3.12；虽然 PyTorch 2.8.0 的包元数据允许更早的 Python，两者组合仍须满足较严格的要求。
 
