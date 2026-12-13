@@ -1,5 +1,9 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-14 OpenELM
+
+[第二十八份补表](reading/self-openelm-20261214.md)累计覆盖 643 个路径，余 1,463。下一处 578。
+
 ## 2026-12-14 第 1401 课
 
 [任务权重与缺测](first-edition-review/weights-review.md)按 e6b7df786 校验。更新为 weights 预期与查询，保留 graph-paths 完整基线。所有分片按网址对齐后词频一致。

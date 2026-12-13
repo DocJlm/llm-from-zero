@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 OpenELM 参数与共享词表
+
+[36 层宽度、适配器合并](research/reading/self-openelm-20261214.md)补 575、576。二十八份补表累计 643 个路径，余 1,463，self-llm 余 332。下一处 Qwen-Audio 578–580。网站输入 e6b7df786，使用 weights 预期和 graph-paths 整站预览基线。维持私有，Lab114 语音分发依据仍由用户自查。
+
 ## 2026-12-14 第 1401 课的权重与名次
 
 网站输入 e6b7df786。[交互与搜索复核](research/first-edition-review/weights-review.md)检查 687 项测试、两版各 8 篇生产渲染、976 组浏览器状态、每版 751 项查询和全部分片词频。下次使用 [weights-expected.json](research/first-edition-review/weights-expected.json) 与 [weights-search-cases.json](research/first-edition-review/weights-search-cases.json)。本地完整旧预览在 C:/Users/___/AppData/Local/llm-from-zero/previews/joined-book-20261213，局部为同级 weights-20261214。媒体补充累计 641，余 1,465。整站重建、完整首版和发布验收仍待完成，维持私有。

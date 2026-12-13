@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [OpenELM 的共享词表与保存](../reading/self-openelm-20261214.md)。核第 1–8 单元、服务和续写截图。逐层形状对上 45,883,392 个可训练标量，另用两组小模型实测合并的影响。
+
 2026-12-14 [MiniMax-M2 的评测分数](../reading/self-minimax-m2-20261214.md)。按两版 EvalScope、BFCL 与 SGLang 的固定包核查子集、权重、命令参数，复算涉及的成绩表。
 
 2026-12-14 [MiniCPM-2B 和长度上限](../reading/self-minicpm-20261214.md)。两套分词路径分别检查末项、模板与 3,729 条训练行，另核六幅图和八份教程及配套代码配置。
