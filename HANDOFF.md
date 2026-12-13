@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 Notebook 里的附件和保存结果
+
+[逐图记录及离线检查](research/reading/cookbook-embedded-20261213.md)补查前一项的 53 份附件和一幅内嵌 HTML 图。73 本 Notebook 的 83 处图片附件、九个 PNG 输出和这幅内嵌图已关联，远端狗图未核、1570 音频未听、动态界面未重放。没有新增目录文件计数。下一批可从 [媒体表](research/reading/systems-corpus-media-audit.jsonl)与[按对象分组的清单](research/reading/systems-media-map-20261213.json)继续核 self-llm 第 127 行起的正文配图，留意 1418、1553 与已有图的重复关系。原表余 1,940 个路径在四份目录补表之外。仍用私有 main，当前局部网站输入、整站预期与 Lab114 许可边界见下方。
+
 ## 2026-12-13 固定 Cookbook 目录图
 
 [第四份图像阅读补表](research/reading/cookbook-figures-20261213.md)补齐 101 个路径。四份补表共 166 个路径，原媒体缺记录项其余 1,940 个。下一步核对剩余 53 处 Notebook 图片附件和两处 HTML 图片输出，1570 音频未听。网站输入 f2a33dd43、验证记录 98b20c535 仍为局部，整站基线 graph-paths，累计预期 boundaries。Lab114 两段听核已有用户反馈，原语音公开分发授权由用户自查，未据此放行。继续私有备份。
