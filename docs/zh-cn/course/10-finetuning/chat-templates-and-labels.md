@@ -30,6 +30,9 @@ sources:
   - title: Qwen3-0.6B tokenizer configuration
     url: https://huggingface.co/Qwen/Qwen3-0.6B/blob/c1899de289a04d12100db370d81485cdf75e47ca/tokenizer_config.json
     version: c1899de；完整模板和CPU分词检查，没有加载模型权重
+  - title: Pythia 70M 分词器
+    url: https://huggingface.co/EleutherAI/pythia-70m/tree/de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852
+    version: 固定提交中的 tokenizer.json，使用 tokenizers 0.22.1 编码七组前缀与回答。
   - title: LIMA
     url: https://arxiv.org/abs/2305.11206v1
     version: 第3节；新EOT的设计，未公开完整逐token监督协议
@@ -37,6 +40,7 @@ sources:
 
 <script setup>
 import ChatLabelsLab from '../../../.vitepress/theme/components/ChatLabelsLab.vue'
+import AnswerBoundaries from '../../../.vitepress/theme/components/AnswerBoundaries.vue'
 </script>
 
 # 一段对话怎样变成训练样本：角色、模板与回答标签
@@ -288,6 +292,37 @@ python labs/53-low-rank-adaptation/verify_boundaries.py --width 3
 把输入换成 `1 8 9 5 4 8 9 6 4`。第一轮标 5 和 4，第二轮标 6 和 4。只剪掉最后一位再运行这份标注函数，第一轮仍能找到结束符，第二轮找不到。四个目标变成两个。全批目标数大于零，不保证每一轮都留下了训练信号。
 
 </details>
+
+### 多一个空格，为什么回答没分了 {#answer-boundary}
+
+刚才我们切掉了结束标记。现在保留全部文字，只改一个空格属于谁。
+
+问题是 `Color?`，回答是 `red`。为了让它们之间留一个空格，你有两种写法。下面用 `␣` 标出真实的空格。前缀指的是模型开始回答前，你已经给它的全部文字。
+
+| 空格给谁 | 前缀 | 回答 | 连起来 |
+| --- | --- | --- | --- |
+| 给前缀 | `Color?␣` | `red` | `Color?␣red` |
+| 给回答 | `Color?` | `␣red` | `Color?␣red` |
+
+两行连起来完全一样。用本节固定的 Pythia 分词器编码，都是三个编号 `6573 32 2502`。把最后一个编号单独还原，会得到 **空格和 red 一起**。
+
+有人这样制作回答标签。先算前缀单独编码占几格，再把完整序列的前几格遮住，剩下的交给模型练习。第一行的前缀单独占三格，空格的编号是 209。整句也只有三格，这时连 2502 都被遮住，模型一次也练不到回答。第二行的前缀只有两格，2502 恰好完整留下。
+
+先点“空格归前缀”，再点“空格归回答”。对照最上面的竖线和下面三枚编号，看看哪一项真的变了。这里直接展示七组预先编码的结果，不添加起始或结束标记。
+
+<AnswerBoundaries />
+
+再试“拼单词”。请模型在 `read` 后补上 `ing`。连着写时，前面的空格和整个 `reading` 共用编号 4361。要是给它计分，连题目里已经给出的词根也一起算了。要是遮住它，词尾也跟着消失。一个编号只有一格标签，没法只给其中三个字母打分。
+
+<details class="check-question"><summary>还有一格在计分，能说明整段回答都留下来了吗？</summary>
+
+选“只剩尾字母”。题目以 `re` 结尾，想让模型补 `do`。合并后，一格装了空格和 `red`，最后一格只装了 `o`。按原来的前缀长度遮住，`d` 就漏了。只统计有效目标数是否大于零，抓不到这个错误。
+
+</details>
+
+处理自己的数据时，可以先做两项检查。用真实生成格式把前缀单独编码，再和完整样本开头的编号逐项比较。接着把第一枚和最后一枚要计分的编号圈出来，检查它们覆盖了哪些文字，结束标记是否符合约定。仅比较编号个数还不够。
+
+如果发现一枚编号跨过边界，先检查模板规定的空格、换行和角色标记。对自定格式，可以把分隔符归属写清楚，再用同一套格式训练和生成。“换行再答”在这组短例中恰好分开了两段。换成已有模型，要遵守它的模板，另用实际样本重查。
 
 ## 一份真实模板：Qwen3的几个细节
 
