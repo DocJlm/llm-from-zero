@@ -4,6 +4,17 @@
 
 先前Lab58已经演示参数更新与恢复；这里要回答的是估计量问题，完整概率分布可以直接给出答案。四路径与固定八轨迹都是已公开的教学输入，不能称为未见测试集上的表现。
 
+## 先做两步的停止练习
+
+进入解压后含 labs 的目录。新例子只用 Python 标准库。运行 `python labs/59-advantage-estimators/episode_stop.py`，先对比 collected 和 replay 的 score，再看 next_prompt。第一题的两个奖励取自 fixture.json 的 boundary 段。动作名称与号码串是另加的教学设置，重复给 EOS 计分用来暴露错误。
+
+- `--cap 1`、`--cap 2` 或 `--cap 3` 指定步数预算，默认 3。
+- `--rule either` 表示结束或达到上限就停。`--rule limit` 只看上限。`--rule past` 等到超过上限才停，默认先展示这个错误。
+- `--separate` 把题号与步骤分成两串，`--all` 列出 18 组。数字是取数顺序的标记，不要求安装模拟器。
+- `python labs/59-advantage-estimators/test_episode_stop.py` 检查全部组合、无效输入以及和原两步奖励的对应关系。
+
+把预算设为 1。正确采集得到一段尚未结束的记录。把它与超限后才停的结果对照，分别看 within_budget 和 exact_end。前者检查步数预算，后者检查动作列表是否恰好止于第一个结束符。相同的 score 不能代替这两项检查。后面的张量实验保留原运行要求。
+
 ## 输入与资源
 
 初始A概率为 `root=1/3, after_A=3/4, after_B=1/4`。第一步选A/B得1/0分，末步AA/AB/BA/BB得3/−1/2/0分，然后真正终止。完整路径概率为1/4、1/12、1/6、1/2；未折扣总回报为4、0、2、0。

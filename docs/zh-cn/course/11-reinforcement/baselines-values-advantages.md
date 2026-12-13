@@ -28,6 +28,9 @@ goals:
   - 用精确枚举区分估计偏差、方差和具体任务的性能
 code: labs/59-advantage-estimators/run_lab.py
 sources:
+  - title: Gymnasium 的时间限制与价值估计
+    url: https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/
+    version: 2026-12-13，核对任务终止、外部截断和尾值的区别。两步号码练习为本书自编。
   - title: Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning
     url: https://link.springer.com/article/10.1007/BF00992696
     version: Williams，1992；baseline与score-function
@@ -38,6 +41,10 @@ sources:
     url: https://github.com/joschu/modular_rl/blob/50cdfdf375e69d86e3db6eb2ad0218ea6aebf371/modular_rl/core.py
     version: 2016-04-27提交；只用于区分优势、价值目标和更新顺序，不作为论文实验代码确认
 ---
+
+<script setup>
+import EpisodeStop from '../../../.vitepress/theme/components/EpisodeStop.vue'
+</script>
 
 # 这次比平常好多少：基线、价值与优势估计
 
@@ -396,6 +403,40 @@ print(advantage.tolist())
 这里没有padding，数组每格都是一个真实动作。语言模型批次若用padding补齐，padding不算动作，不能参与按有效动作平均的损失分母，也不能让残差越过无效位置传播。若按回合平均，分母仍是回合数，padding对应的损失项必须为0。通常还要另给有效动作mask，并在每条回答真正结束的位置设置边界；这一段代码没有替你实现变长token批次。Lab59另外把这两条记录各右补一格0，检查原来的四个有效位置不变、两格padding优势为0，有效动作数仍为4。
 
 在一次工具调用后停下记录，可能是任务已完成，也可能是下一条观察还没取回。对照[动作和观察的边界](/zh-cn/papers/sao#_5-跳过观察-是跳过哪一条边)与[结束和截断的实验](/zh-cn/labs/sao-credit#_3-真正结束与暂时截断)，分别写出最后一步是否还要接未来价值。只看文件到头了，无法替这一步作决定。
+
+### 第一题答完了，下一题为什么也变了 {#stop-once}
+
+把前面两步的奖励放进一个答题程序。第一步写出答案，记 1 分。第二步发出结束符 EOS，再记 2 分，第一题到此结束。假设评分程序有一个缺陷，只要再给它一个结束符，就又付 2 分。负责采集动作的循环能拦住它吗？
+
+先看图里的号码。我们把随机数发生器换成一串看得见的数字。抽一道题要取走一个数，推进一步也要取走一个数。这里的号码只用来追踪取数位置，不决定得分。采集和重放各从同一串数字的开头出发。重放只读已经记下的动作，遇到第一个结束符就停。
+
+- **先到就停**。已结束、已用完步数，满足任意一项就停。
+- **只看上限**。忽略结束符，走满指定步数才停。
+- **超限才停**。仍然忽略结束符，还要等计数超过上限才停。
+
+先保留 3 步上限，看看采集和重放各拿几号题。然后改成“先到就停”。圆圈里的数字是取走的号码，下面的加号才表示得分。
+
+<EpisodeStop />
+
+默认情况下，从 3 号题开始，写答案用掉 8，发结束符用掉 2。重放到这里就停，下一题是 6 号。采集却又用掉 6 和 1，给已经结束的第一题多记了 4 分，下一题也换成了 5 号。
+
+勾选“抽题单独用一串号码”。两边的下一题都是 6 号了，第一题的 7 分和 3 分却还没有对齐。分开抽题能隔离起点变化，计分还得靠正确的停止条件。
+
+::: details 把上限改成 1 步，两边分数相等就够了吗？
+选“先到就停”，双方都只见到答案，尚未见到结束符。可以把 1 分记作这个前缀的已得奖励，不能把它当作一份完整答卷。选“超限才停”，双方都读到了结束符，拿到 3 分，但采集多走了一步。这次完整性通过了，预算检查却失败了。
+:::
+
+解压[第十一编实验包](/labs/reinforcement-experiments/reinforcement-experiments.zip)，进入包含 `labs` 的目录。这部分只用 Python 标准库。第一条重现默认情况，第二条单独抽题，第三条核对全部 18 种设置和边界条件。
+
+~~~sh
+python labs/59-advantage-estimators/episode_stop.py
+python labs/59-advantage-estimators/episode_stop.py --separate
+python labs/59-advantage-estimators/test_episode_stop.py
+~~~
+
+看输出里的 `collected` 和 `replay`，分别找到 `score` 和 `next_prompt`。有时连两边的题目都变了。接着看[一份强化学习作业里的实际重放](./evaluating-reasoning-training#episode-replay)。
+
+回到优势估计。发出了结束符，尾值取零。如果只收集到第一步，下一状态还有价值 0.5。此时第一步的差额是 1 加上 0.9 乘 0.5，再减去 1.5，得到 −0.05。两种情况下，都不能把下一道题的奖励接在这一题后面。
 
 ## 优势乘在策略上，价值目标用来教预测器
 

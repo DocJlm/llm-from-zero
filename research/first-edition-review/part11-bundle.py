@@ -9,6 +9,7 @@ ROOT=HERE.parents[1]
 NAME='reinforcement-experiments'
 PUBLIC=ROOT/'docs/public/labs'/NAME/(NAME+'.zip')
 START="""第十一编的八个实验
+只用 Python 标准库的两步练习可先运行 python labs/59-advantage-estimators/episode_stop.py，操作说明见 Lab59 的 README.md。
 从解压后包含 labs 和 research 的目录运行命令。Lab58–61、65 使用 CPU 版 PyTorch；复核固定环境使用 Python 3.12.10 和 PyTorch 2.8.0+cpu。Lab62–64 的主实验用 Python 标准库即可运行。
 Lab58 策略梯度树；Lab59 优势估计；Lab60 策略散度；Lab61 PPO 裁剪；Lab62 组内相对目标；Lab63 答案验证器；Lab64 测试时选择；Lab65 小模型按奖励训练。
 从最小的策略梯度树开始，可以先运行 python labs/58-policy-gradient-tree/verify_saved.py labs/58-policy-gradient-tree/outputs/cpu-formal-v1
