@@ -15,7 +15,7 @@ const revision = process.argv[3] ?? original
 assert.match(revision,/^[0-9a-f]{40}$/)
 const before = revision===original
 const prefix = process.argv[4] ?? 'attention'
-const additions = ['precision','boundaries','candidates','roles','adapters']
+const additions = ['precision','boundaries','candidates','roles','adapters','optimizer']
 assert.ok(['attention','graph-paths',...additions].includes(prefix))
 const graphPaths = prefix==='graph-paths'
 const count = additions.indexOf(prefix) + 1

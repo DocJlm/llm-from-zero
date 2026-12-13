@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 第 1004 课的优化器与梯度
+
+网站输入 c142e0848。[交互与本地复核](research/first-edition-review/optimizer-review.md)含 682 项测试、两种规则各渲染七篇、192 组浏览器操作和每版 750 次全书查询。下轮采用 [optimizer-expected.json](research/first-edition-review/optimizer-expected.json) 与 [optimizer-search-cases.json](research/first-edition-review/optimizer-search-cases.json)。整站预览基线 graph-paths 仍在 C:/Users/___/AppData/Local/llm-from-zero/previews/joined-book-20261213，局部预览为同级 optimizer-20261214。完整重建、整体验收和公开站验证尚待完成。继续私有，Lab114 分发依据由用户自查。
+
+媒体补图累计 562 个路径，余 1,544 个。下一处第 489 行 LLaMA3，连同 Llama3_1 的 24 个代表路径已按冻结 Git 对象取回，尚未看图。490 与 507 有旧图映射，500–502、504–506 有跨目录复用。不要重复登记已核的 518–519。
+
 ## 2026-12-14 两个对话助手的消息路径
 
 [浏览器历史、服务端消息与图片输入](research/reading/self-chat-history-20261214.md)复核第 479–481 与 518–519 行。二十一份补充记录累计 562 个路径，余 1,544 个，self-llm 余 413 个。下一处 489，接续 LLaMA3 和 Llama3_1，图 518、519 已核。网站输入 c142e0848，1004 两版浏览器与搜索证据另批保存。未公开。
