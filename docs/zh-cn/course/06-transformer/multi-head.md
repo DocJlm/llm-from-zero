@@ -15,6 +15,7 @@ prerequisites:
 related:
   - course-positional-information
   - course-token-embeddings
+  - paper-attention-all-you-need
 goals:
   - 解释每个头怎样从完整输入投影出自己的QKV
   - 复算两个头的权重、输出、拼接与W_O投影
@@ -252,6 +253,8 @@ $$
 还有一项容易漏掉：若实现显式保存全部分数，格子数为 $BHT^2$。固定总宽度增加头数，点积的总乘加量可以接近不变，但分数表数量、归一化和调度成本仍会变化。本实验两个头、三个位置，共保存 18 个分数格子；不能用投影参数一样就推断实际运行时间和峰值内存一样。
 
 原论文的指定翻译消融中，1 头比最佳设置差 0.9 BLEU，而头数继续增加也没有一直改善。这说明头数是需要结合宽度与任务选择的设计量，不是越多越好。[原论文表 3(A)，En-De开发集、无检查点平均](https://arxiv.org/pdf/1706.03762v7)
+
+到[原论文表 3 的交互算例](/zh-cn/papers/attention-all-you-need#head-budget)把八头改成一头，再试试只把键宽减至 16。哪一次会减少权重，哪一次会减少分数格？
 
 ## 运行Lab27，检查拆分有没有改变计算
 

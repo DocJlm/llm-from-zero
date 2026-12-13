@@ -21,6 +21,7 @@ prerequisites:
 related:
   - model-gpt4-to-omni
   - paper-gpt-2018
+  - paper-attention-all-you-need
   - paper-gpt-2
   - paper-gpt-3
   - lab-gpt-early
@@ -65,6 +66,8 @@ sources:
 GPT-2沿用的“zero-shot”主要强调没有任务专门训练。它的翻译、问答实验实际放过示例。GPT-3进一步按示例数量定义zero-shot、one-shot、few-shot，因此读两篇论文时不能只看同一个英文词。[GPT-2 §3.7–3.8](https://cdn.openai.com/better-language-models/language-models.pdf)、[GPT-3 §2](https://arxiv.org/abs/2005.14165v4)
 
 ## 2018：先学续写，再学判断
+
+先在[原始 Transformer 的翻译例子](/zh-cn/papers/attention-all-you-need#three-reads)里找出译文前缀和原文。到了 GPT 的续写任务，只给一条前缀，模型就要预测下一格，不再另设一座编码器读原文。
 
 预训练阶段输入“列表的第一个下标是”，目标可能是后面的token“0”。这个目标直接来自文本，不需要有人另外为每个位置标“正确答案”。
 

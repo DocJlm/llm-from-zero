@@ -18,6 +18,7 @@ prerequisites:
 related:
   - course-causal-attention
   - course-multi-head-attention
+  - paper-attention-all-you-need
   - course-positional-information
   - lab-count-model-parameters
   - model-gpt-early
@@ -52,6 +53,8 @@ sources:
 我们做的是 **decoder-only，也就是只有解码器的自回归语言模型**。每个位置根据已经给出的前缀预测下一个 token。
 
 原始 Transformer 的机器翻译模型还有一个编码器，负责处理源语言句子；其解码器中另有一段注意力，读取编码器输出。这里的任务是接着一个前缀写下去，因此只保留因果自注意力，不加入读取另一条源序列的交叉注意力。名字相近，组成并不完全相同。[原始 Transformer 第3.1节](https://arxiv.org/pdf/1706.03762v7)
+
+要对照两种结构，可以在[原论文图 1 的短句例子](/zh-cn/papers/attention-all-you-need#three-reads)里划去左塔和右塔的交叉注意力。留下的自注意力仍然要挡住未来。
 
 本章选择：可训练绝对位置向量、普通多头因果注意力、Pre-Norm、GELU FFN，以及全部 block 之后的最终 LayerNorm。它们都是前面已经解释过的运算。
 
