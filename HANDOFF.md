@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 Lab58 自己的结果和历史记录
+
+[第 1102 节普通版](http://127.0.0.1:4327/llm-from-zero/zh-cn/course/11-reinforcement/policy-gradients-from-expectations#check-your-run) · [分包预览](http://127.0.0.1:4328/llm-from-zero/zh-cn/course/11-reinforcement/policy-gradients-from-expectations#check-your-run) · [第 1103 节两步练习](http://127.0.0.1:4327/llm-from-zero/zh-cn/course/11-reinforcement/baselines-values-advantages#stop-once)。当前输入 `14bc94076`。与上一批相比，第十一编 ZIP 只更新 START.txt 与 Lab58 README，程序和实验数据维持原字节。Python 3.12.10、3.12.14 各跑六条命令，复核 12 次单字段故障。两种版本都可核自己生成的记录，严格复核原记录和续算须匹配 3.12.10 及 2.8.0+cpu。详见[双版本证据](research/first-edition-review/lab58-version.md)。
+
+两版都只在本地运行，按映射清单提供部分文件，不能上传目录直接部署。原第十一编重放、旧版本报告保留，按各自批次取用。复核时 C、D 盘一度都不足 1 GB。下一次完整构建前先查磁盘余量。继续核未覆盖的课程原件、题面与图页，保留外部授权与正式发布门槛，Lab114 音频权限按用户安排处理。
+
 ## 2026-12-13 第一题答完，为什么下一题也变了
 
 [第 1103 节普通版](http://127.0.0.1:4325/llm-from-zero/zh-cn/course/11-reinforcement/baselines-values-advantages#stop-once) · [分包预览](http://127.0.0.1:4326/llm-from-zero/zh-cn/course/11-reinforcement/baselines-values-advantages#stop-once) · [第 1112 节控制实验](http://127.0.0.1:4325/llm-from-zero/zh-cn/course/11-reinforcement/evaluating-reasoning-training#episode-replay)。输入 `1591b68fd`。第 1102 节加入入口，Lab59 新增两步标准库练习。两版 108 个设置、730 组搜索、197 包与第十一编 26 条命令的结果见[整包复查](research/first-edition-review/episode-stop.md)。分包版的附件通过本地替代响应检查，没有上传。两版目录均不可直接部署。
