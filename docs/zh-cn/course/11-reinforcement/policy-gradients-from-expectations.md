@@ -468,11 +468,20 @@ print("loss对三个logit的梯度：", z.grad.tolist())
 
 实验的三个配方从同一组参数开始：精确枚举期望、固定输入的总回报梯度、固定输入的剩余回报梯度。每个配方使用学习率0.1的SGD，分别做两次更新，没有动量、baseline、KL或clip。每次样本更新前，用该配方的当前参数重新走本轮固定输入表。
 
-在仓库根目录运行：
+从解压后包含 `labs` 的目录开始。在自己的 Python 3.12 环境中，如果还没有安装 PyTorch，可以按[官方 CPU 安装说明](https://pytorch.org/get-started/previous-versions/)安装。下面这条命令适用于 Linux 或 Windows 的 CPU 环境，需要联网。
 
 ```bash
-python -m pip install -r labs/58-policy-gradient-tree/requirements.txt
+python -m pip install -r labs/58-policy-gradient-tree/requirements.txt --index-url https://download.pytorch.org/whl/cpu
+```
+
+### 先复核自己刚跑出的结果 {#check-your-run}
+
+下面三条命令要用同一个 Python。第一条打印版本，第二条写入新目录，第三条检查刚刚写出的报告和三个配方的恢复结果。
+
+```bash
+python -c "import platform, torch; print(platform.python_version(), torch.__version__)"
 python labs/58-policy-gradient-tree/run_lab.py --output-dir labs/58-policy-gradient-tree/outputs/my-run
+python labs/58-policy-gradient-tree/verify_saved.py labs/58-policy-gradient-tree/outputs/my-run
 ```
 
 输出目录必须不存在，避免覆盖前一次记录。完整环境、输入表与排错说明在实验README里。
@@ -508,13 +517,15 @@ $e_j$ 表示只改第j个坐标的方向。对固定样本loss，动作和奖励
 
 为什么不能在差分的两边重新选动作？如果输入位置 $u=0.5$，root概率正好处在0.5附近，参数稍微向两边挪动就可能从AA切换成BA。两个回报分别4和2；除以很小的参数差，会得到很大的数。那是在比较两个不同采样事件，不是在核对同一个固定样本loss的导数。
 
-只复核已保存结果可以运行：
+如果你想复核书中表格对应的原始记录，先看前面打印的版本。`cpu-formal-v1` 保存的是 **Python 3.12.10 和 PyTorch 2.8.0+cpu**。两项都相同，再运行下面这条命令。
 
 ```bash
 python labs/58-policy-gradient-tree/verify_saved.py labs/58-policy-gradient-tree/outputs/cpu-formal-v1
 ```
 
-它会核对来源身份、独立数值计算与恢复结果，不再执行优化器更新。梯度检查通过说明实现与目标一致；目标里的奖励是否真的代表用户需求，仍需要另一类评测。
+例如，在 Python 3.12.14 上运行自己的实验和检查都能通过。用它直接核对书中记录，却会看到 `Software differs from the recorded exact replay`。程序在比较版本时就停下了，这条提示没有给出梯度检验的结果。要检查自己的计算，目录仍选 `my-run`。
+
+上面的复核程序会核对来源身份、独立数值计算与恢复结果，不再执行优化器更新。梯度检查通过说明实现与目标一致；目标里的奖励是否真的代表用户需求，仍需要另一类评测。
 
 ## 排错时先看这些会改变问题的细节
 

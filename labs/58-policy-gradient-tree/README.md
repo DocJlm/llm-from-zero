@@ -20,24 +20,35 @@
 
 ## 运行
 
-使用Python 3.12与PyTorch 2.8系列的环境；正式保存记录为Python3.12.10、PyTorch2.8.0+cpu。若已有兼容PyTorch，无需重复安装。
+自己运行可用 Python 3.12 和 PyTorch 2.8 系列。已有兼容版本时请跳过安装命令。
 
-在仓库根目录运行：
+从解压后包含 `labs` 的目录开始。在自己的 Python 3.12 环境中，如果还没有安装 PyTorch，可以按[官方 CPU 安装说明](https://pytorch.org/get-started/previous-versions/)安装。下面这条命令适用于 Linux 或 Windows 的 CPU 环境，需要联网。
 
 ```bash
-python -m pip install -r labs/58-policy-gradient-tree/requirements.txt
+python -m pip install -r labs/58-policy-gradient-tree/requirements.txt --index-url https://download.pytorch.org/whl/cpu
+```
+
+### 先复核自己刚跑出的结果
+
+下面三条命令要用同一个 Python。第一条打印版本，第二条写入新目录，第三条检查刚刚写出的报告和三个配方的恢复结果。
+
+```bash
+python -c "import platform, torch; print(platform.python_version(), torch.__version__)"
 python labs/58-policy-gradient-tree/run_lab.py --output-dir labs/58-policy-gradient-tree/outputs/my-run
+python labs/58-policy-gradient-tree/verify_saved.py labs/58-policy-gradient-tree/outputs/my-run
 ```
 
 输出目录必须是新目录，程序不会覆盖已有结果。核心运行不访问网络，不调用评分服务，也不需要GPU。
 
 `report.json`包含所有实际轨迹、旧log概率、回报、梯度、参数更新和精确期望回报。每个配方还有一步之后的检查点，以及新进程恢复后完成第二步的记录。
 
-只核对仓库里保存的记录：
+如果你想复核书中表格对应的原始记录，先看前面打印的版本。`cpu-formal-v1` 保存的是 **Python 3.12.10 和 PyTorch 2.8.0+cpu**。两项都相同，再运行下面这条命令。
 
 ```bash
 python labs/58-policy-gradient-tree/verify_saved.py labs/58-policy-gradient-tree/outputs/cpu-formal-v1
 ```
+
+看到 `Software differs from the recorded exact replay` 时，先核对 Python 补丁版本和 PyTorch 版本后缀，再确认路径指向自己的 my-run 还是包中的 cpu-formal-v1。Python 3.12.14 和 3.12.10 在这道检查中会被区分。用原存档的第一步检查点续跑同样要求版本匹配。请保留原报告和版本字段。
 
 这个命令会重算独立oracle和差分，将三份检查点逐项对回各自第1步结果，并核对配方、输入/代码身份、软件与续训输出，不执行优化器更新。要实际重新走完整6步和3次恢复重放，用前面的`run_lab.py`并指定新目录。
 

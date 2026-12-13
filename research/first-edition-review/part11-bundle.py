@@ -12,7 +12,12 @@ START="""第十一编的八个实验
 只用 Python 标准库的两步练习可先运行 python labs/59-advantage-estimators/episode_stop.py，操作说明见 Lab59 的 README.md。
 从解压后包含 labs 和 research 的目录运行命令。Lab58–61、65 使用 CPU 版 PyTorch；复核固定环境使用 Python 3.12.10 和 PyTorch 2.8.0+cpu。Lab62–64 的主实验用 Python 标准库即可运行。
 Lab58 策略梯度树；Lab59 优势估计；Lab60 策略散度；Lab61 PPO 裁剪；Lab62 组内相对目标；Lab63 答案验证器；Lab64 测试时选择；Lab65 小模型按奖励训练。
-从最小的策略梯度树开始，可以先运行 python labs/58-policy-gradient-tree/verify_saved.py labs/58-policy-gradient-tree/outputs/cpu-formal-v1
+从最小的策略梯度树开始。已安装 PyTorch 的读者可按下面三行查看版本、生成自己的记录、检查同一份新记录。my-run 必须是尚不存在的目录。
+python -c "import platform, torch; print(platform.python_version(), torch.__version__)"
+python labs/58-policy-gradient-tree/run_lab.py --output-dir labs/58-policy-gradient-tree/outputs/my-run
+python labs/58-policy-gradient-tree/verify_saved.py labs/58-policy-gradient-tree/outputs/my-run
+只有 Python 3.12.10 与 PyTorch 2.8.0+cpu 同时匹配时，才用以下命令严格核对书中记录。
+python labs/58-policy-gradient-tree/verify_saved.py labs/58-policy-gradient-tree/outputs/cpu-formal-v1
 打开各实验 README.md 可查看重算命令，给新运行指定尚不存在的目录。Lab65 的新运行目录请建在包内，便于检查点和报告按相对路径核验。
 """
 
