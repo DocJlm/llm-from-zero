@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 混元 A13B 交互与局部验证
+
+站点输入 b04728264。[一次选中和全部安装](research/first-edition-review/adapters-review.md)新增三种专家范围与三档秩的对照。677 项测试通过。两版局部重建六篇，合计 72 组浏览器操作，每版全书 749 次查询、83 项定向首位。累计预期改用 [adapters-expected.json](research/first-edition-review/adapters-expected.json) 和 [adapters-search-cases.json](research/first-edition-review/adapters-search-cases.json)。整站基线仍为 graph-paths，预览根目录 C:/Users/___/AppData/Local/llm-from-zero/previews 下的 joined-book-20261213，局部为 expert-budget-20261214。全站重建、综合验收与线上验证尚待完成，保持私有。
+
+补图仍为 499 个路径，余 1,607 个。下一组 self-llm 第 407–422 行 Hunyuan3D-2，四份文字旧账 systems-batch37-self03。16 个图像路径有 6 个 GIF，410、412 无登记引用，含动画须分清查看帧和机器检查。Lab114 已有听核，分发依据由用户自查。
+
 ## 2026-12-14 混元 A13B 与贡献指南
 
 [3,729 对分词、专家预算与 23 个曲线点](research/reading/self-hunyuan-a13b-20261214.md)已复核。十七份补表累计 499 个路径，余 1,607 个，self-llm 余 476 个。接续第 407 行 Hunyuan3D-2，动画要注明实际查看的帧。站点输入仍为 7c5ec9615，预期 roles。仓库私有，Lab114 分发授权由用户自查。
