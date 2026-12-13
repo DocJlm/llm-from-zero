@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 下载包的来源和同名安装文件
+
+最新网站输入 `c4df0d0d2`。新增[197 个现用包的来源查找表](docs/public/notices/experiment-packages.txt)和原始许可、来源说明的下载入口。已核 197 个现用包和 20 个历史包的 Git 对象及摘要，保留原 ZIP。三份 wheel 的成员清单与两个同名基础包的不同内容、四个需另存说明的包和八个只定位到来源记录的包见[实际核对](research/first-edition-review/zip-notices.md)。本批不提升原有阅读或授权结论。
+
+两种局部预览各构建七个改动页，644 项测试通过。修正浏览器将查找表读作 GBK 的问题，键盘跳转和 12 次落盘核过。全站前次输入仍为 `50ef040e1`，本批新增标题 `/llm-from-zero/zh-cn/resources/#lab-package-notices` 已作局部搜索，下一轮全站搜索与导航请沿用 [zip-notices-search-cases.json](research/first-edition-review/zip-notices-search-cases.json) 的新增目标，以 code-review 为旧索引。制作大构建和传输前复查可用空间。保留 Lab114 用户自行核权安排，未公开或部署。
+
 ## 2026-12-13 代码块、模板与事件末尾的空行
 
 最新正文与网站输入 `50ef040e1`。之前七页的小节修订已纳入本次双站重建。[复制与运行检查](research/first-edition-review/code-review.md)覆盖 352 页 1,832 个围栏。修复两处 Qwen3 前缀和 SSE 的末尾空行，Lab02、Lab04 两个示例可独立运行。检查 511 段 Python 的语法，分别执行选定的 18 个用例。核 13 份原始提示、九种事件流、Lab85 的 29 个样例。新旧两版各在普通站和分包站核过复制处理程序。640 项测试通过。
