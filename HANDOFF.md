@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 Chroma 与高级 RAG 图文复查
+
+[原图、九幅输出与两套评分](research/reading/cookbook-retrieval-20261213.md)已经核对。第 221 批原始媒体表保持冻结。本系列累计使用 [语义检索](research/reading/cookbook-semantic-20261213.jsonl)及[高级检索](research/reading/cookbook-retrieval-20261213.jsonl)两份补表。新检查可用 [cookbook_media.py](research/reading/cookbook_media.py) 的 progress 传两份旧补表和新增路径文件名，按行号排除同组重复。余 2,065 条路径，仍须先对照其他专题。继续处理固定清单内的课文和配套内容，建议接入 llm-cookbook 的微调与中英文配图。仅补研究材料，网站输入仍为 `4ec728c66`。Lab114 分发权由用户自行核查，未授权公开放出录音，仍未发布。
+
 ## 2026-12-13 第 1510 节新增平均精度交互
 
 网站输入 `4ec728c66`，两种局部预览与扫描见[复核记录](research/first-edition-review/precision.md)。660 项测试通过。全书检索 9,531 个标题和 745 个查询。预计公式 20,761 个，未用局部页面替代下轮完整站点。上轮整站基准仍是 `graph-paths`，新预期与检索用 [precision-expected.json](research/first-edition-review/precision-expected.json) 和 [precision-search-cases.json](research/first-edition-review/precision-search-cases.json)。局部预览在 C:/Users/___/AppData/Local/llm-from-zero/previews/precision-20261213。继续按下方媒体补表核配图，其他许可、外链和正式验证仍保留。
