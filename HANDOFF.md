@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 混元 3D 转台与响应文件
+
+[十张静图与六张 GIF](research/reading/self-hunyuan3d-20261214.md)已核对，含 1,054 个缩略帧、六种本地 HTTP 对照与补充链接检查。第 410、412 行分别在第 02 课 226、230 行有引用。第 522 行有两处视频链接，686 的 Qwen2 引用位于注释内。十七份补表之后增两份，累计 515 个路径，余 1,591 个，self-llm 余 460 个。接续第 423 行 InternLM。站点输入 b04728264，预期 adapters，仓库私有。Lab114 分发依据由用户自查。
+
 ## 2026-12-14 混元 A13B 交互与局部验证
 
 站点输入 b04728264。[一次选中和全部安装](research/first-edition-review/adapters-review.md)新增三种专家范围与三档秩的对照。677 项测试通过。两版局部重建六篇，合计 72 组浏览器操作，每版全书 749 次查询、83 项定向首位。累计预期改用 [adapters-expected.json](research/first-edition-review/adapters-expected.json) 和 [adapters-search-cases.json](research/first-edition-review/adapters-search-cases.json)。整站基线仍为 graph-paths，预览根目录 C:/Users/___/AppData/Local/llm-from-zero/previews 下的 joined-book-20261213，局部为 expert-budget-20261214。全站重建、综合验收与线上验证尚待完成，保持私有。
