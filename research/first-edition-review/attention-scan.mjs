@@ -15,9 +15,10 @@ const revision = process.argv[3] ?? original
 assert.match(revision,/^[0-9a-f]{40}$/)
 const before = revision===original
 const prefix = process.argv[4] ?? 'attention'
-assert.ok(prefix==='attention' || prefix==='graph-paths')
+assert.ok(['attention','graph-paths','precision'].includes(prefix))
 const graphPaths = prefix==='graph-paths'
-if (graphPaths) assert.ok(!before)
+const precision = prefix==='precision'
+if (graphPaths || precision) assert.ok(!before)
 const file = name => new URL(name+'.json',import.meta.url)
 const read = name => JSON.parse(readFileSync(file(name)))
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -32,7 +33,7 @@ const clean = () => {
 clean()
 const cfg = await resolveConfig(resolve('docs'))
 assert.equal(cfg.site.base,'/llm-from-zero/')
-assert.equal(cfg.pages.length,graphPaths?557:556)
+assert.equal(cfg.pages.length,graphPaths || precision ? 557 : 556)
 cfg.buildConcurrency = 2
 cfg.vite.optimizeDeps = {noDiscovery:true,include:[]}
 if (kind==='pages') {
@@ -65,8 +66,9 @@ for (const part of data.parts) {
   assert.equal(part.fileName,'assets/search/'+sha(contents).slice(0,32)+'.json')
   assert.equal(part.integrity,'sha256-'+createHash('sha256').update(contents).digest('base64'))
 }
-const old = read('code-review-index')
-const known = read('code-review-search-cases')
+const basis = precision ? 'graph-paths' : 'code-review'
+const old = read(basis+'-index')
+const known = read(basis+'-search-cases')
 const plan = read(prefix+'-search-cases')
 if (graphPaths) {
   const previous = read('attention-search-cases')
@@ -83,7 +85,7 @@ console.log('headings',ids.size,'prior',previous.length,'parts',assets.size)
 assert.equal(ids.size,data.documentCount)
 assert.equal(previous.length,old.pages.sections)
 assert.equal(hierarchy(previous),old.pages.headingDigest)
-assert.equal(ids.size,previous.length+(graphPaths?13:8))
+assert.equal(ids.size,previous.length+(precision ? 1 : graphPaths ? 13 : 8))
 if (graphPaths) {
   const priorScan = read('attention-scan-'+kind)
   const latest = new Set(plan.targets.slice(-5).map(t=>t.target))
@@ -123,7 +125,7 @@ clean()
 const out = {revision,kind,driver:sha(readFileSync(new URL(import.meta.url))),plan:sha(readFileSync(file(prefix+'-search-cases'))),
   basis:old.commit, inputs:cfg.pages.length,oldSections:previous.length,sections:ids.size,
   headings:hierarchy([...ids.keys()]), raw:sha(raw),packed:sha(packed),parts:assets.size,opened:seen.size,
-  queries:results.length,empty,first:targets.filter(row=>row.rank===1).length,newTargets:targets.slice(graphPaths?-13:-8),
+  queries:results.length,empty,first:targets.filter(row=>row.rank===1).length,newTargets:targets.slice(precision ? -1 : graphPaths ? -13 : -8),
   hitSets:sha(JSON.stringify(results.map(([query,digest])=>[query,digest]))),
   first16:sha(JSON.stringify(results.map(([query,,top])=>[query,top]))),
   productionBundle:false,htmlRendered:false,uploaded:false}

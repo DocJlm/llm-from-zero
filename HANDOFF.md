@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 第 1510 节新增平均精度交互
+
+网站输入 `4ec728c66`，两种局部预览与扫描见[复核记录](research/first-edition-review/precision.md)。660 项测试通过。全书检索 9,531 个标题和 745 个查询。预计公式 20,761 个，未用局部页面替代下轮完整站点。上轮整站基准仍是 `graph-paths`，新预期与检索用 [precision-expected.json](research/first-edition-review/precision-expected.json) 和 [precision-search-cases.json](research/first-edition-review/precision-search-cases.json)。局部预览在 C:/Users/___/AppData/Local/llm-from-zero/previews/precision-20261213。继续按下方媒体补表核配图，其他许可、外链和正式验证仍保留。
+
 ## 2026-12-13 语义检索的五份 Notebook
 
 [语义检索补表](research/reading/cookbook-semantic-20261213.md)按第 221 批原表行号标出 20 幅图。补表从 [cookbook-semantic-20261213.jsonl](research/reading/cookbook-semantic-20261213.jsonl) 起累计，原媒体表和原始阅读状态保持不变。附两种语言的十段正文回放及 NIST 两份平均精度源码的阅读证据。下一步把平均精度的分母与名次变化补到 1510，继续核查其他课程配图。网站仍为原整站版本，私有备份。

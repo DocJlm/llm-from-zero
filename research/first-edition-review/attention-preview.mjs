@@ -9,7 +9,11 @@ import { planDownloads, redirectDownloads, waitForSitemap } from '../../scripts/
 
 const [kind, work, revision] = process.argv.slice(2)
 const graphPaths = process.argv[5] === '--graph-paths'
-const selected = graphPaths ? [
+const precision = process.argv[5] === '--precision'
+const selected = precision ? [
+  'zh-cn/course/15-applications/retrieval-answer-evaluation.md',
+  'zh-cn/course/15-applications/retrieval-grounded-answers.md'
+] : graphPaths ? [
   'zh-cn/labs/graph-paths.md',
   'zh-cn/labs/index.md',
   'zh-cn/course/15-applications/fusion-and-reranking.md',
@@ -28,7 +32,7 @@ if (process.argv[5] === '--decimals') selected.push(
   'zh-cn/labs/practice-audit.md'
 )
 const root = resolve('docs'), outDir = resolve(work, kind)
-const assets = graphPaths ? [
+const assets = precision ? ['favicon.svg'] : graphPaths ? [
   'favicon.svg','labs/graph-paths/graph-paths.zip','labs/archive-checksums.txt',
   'notices/experiment-packages.txt','notices/BOOK-LICENSE.txt','notices/THIRD_PARTY_NOTICES.txt'
 ] : ['favicon.svg', 'labs/transformer-basics/transformer-basics.zip']
@@ -38,8 +42,8 @@ assert.ok(['normal', 'pages'].includes(kind))
 assert.match(revision, /^[0-9a-f]{40}$/)
 assert.ok(!existsSync(outDir))
 assert.equal(git('diff','--name-only',revision,'--','docs','scripts','package.json','package-lock.json'),'')
-if (graphPaths) {
-  const inputs = ['docs','scripts','labs/202-graph-paths']
+if (graphPaths || precision) {
+  const inputs = ['docs','scripts',precision ? 'labs/92-rag-evaluation' : 'labs/202-graph-paths']
   assert.equal(git('diff','--name-only',revision,'--',...inputs),'')
   assert.equal(git('ls-files','--others','--exclude-standard','--',...inputs),'')
 }
@@ -50,7 +54,7 @@ await build(root, {
   outDir, copyPublicDir:false,
   onAfterConfigResolve(cfg) {
     assert.equal(cfg.site.base, '/llm-from-zero/')
-    assert.equal(cfg.pages.length, graphPaths ? 557 : 556)
+    assert.equal(cfg.pages.length, graphPaths || precision ? 557 : 556)
     for (const p of cfg.pages) if (!selected.includes(p)) omitted.add(p)
     cfg.pages = cfg.pages.filter(p => selected.includes(p))
     assert.deepEqual([...cfg.pages].sort(), [...selected].sort())
