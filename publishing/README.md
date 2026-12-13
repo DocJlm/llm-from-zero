@@ -10,7 +10,9 @@
 
 ## 在本地重复检查
 
-需要 Git 和 Python 3.10 或更高版本。命令在仓库根目录执行。以下用本项目留存的预演目录举例。清单给出了提交号、网页和独立附件的文件树摘要。上游快照、浏览器缓存或用户凭据都不在分包目录中。
+需要 Git 和 Python 3.10 或更高版本。命令在仓库根目录执行。最新一次[197 个读者包的本地传输检查](../research/first-edition-review/lab58-version-transport.md)使用带映射文件的预览目录，复核命令见该记录。
+
+以下命令对应较早的实体分包，须在同一版本的教材输入上执行。check_local.py 的独立命令入口还会严格对照当时的 parallel-pairs-payload.json。清单给出了提交号、网页和独立附件的文件树摘要。上游快照、浏览器缓存或用户凭据都不在分包目录中。
 
 ```powershell
 python -B -X utf8 -m unittest discover -s publishing -v

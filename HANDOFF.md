@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 分包预览的整站传输
+
+[本地检查](research/first-edition-review/lab58-version-transport.md)已把分包版 4328 的映射资源补进临时归档，逐件回读 6,241 个落盘文件与同样数量的 HTTP 地址，另核 29 个独立附件。源输入、普通版 4327 与下方第 1102 节相同。保留原本地预览。临时归档和还原目录随检查退出释放。不能使用预览标签公开。
+
 ## 2026-12-13 Lab58 自己的结果和历史记录
 
 [第 1102 节普通版](http://127.0.0.1:4327/llm-from-zero/zh-cn/course/11-reinforcement/policy-gradients-from-expectations#check-your-run) · [分包预览](http://127.0.0.1:4328/llm-from-zero/zh-cn/course/11-reinforcement/policy-gradients-from-expectations#check-your-run) · [第 1103 节两步练习](http://127.0.0.1:4327/llm-from-zero/zh-cn/course/11-reinforcement/baselines-values-advantages#stop-once)。当前输入 `14bc94076`。与上一批相比，第十一编 ZIP 只更新 START.txt 与 Lab58 README，程序和实验数据维持原字节。Python 3.12.10、3.12.14 各跑六条命令，复核 12 次单字段故障。两种版本都可核自己生成的记录，严格复核原记录和续算须匹配 3.12.10 及 2.8.0+cpu。详见[双版本证据](research/first-edition-review/lab58-version.md)。

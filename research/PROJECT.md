@@ -1,5 +1,9 @@
 # 执行规格与进度
 
+## 2026-12-13 分包预览的整站传输
+
+[现用双站](first-edition-review/lab58-version.md)以 `14bc94076` 为网页输入，端口 4327、4328。两版各核 554 页、9,517 个标题和 731 组搜索。现有 197 个读者 ZIP，其中分包预览保留 168 个、另列附件 29 个。[本地传输](first-edition-review/lab58-version-transport.md)覆盖整站 6,241 个文件与独立附件。未公开、未部署。
+
 ## 2026-12-13 从第 512 步接着练，还能选回第 256 步吗
 
 [普通版练习](http://127.0.0.1:4315/llm-from-zero/zh-cn/labs/index-pool#keep-winner) · [分包版练习](http://127.0.0.1:4316/llm-from-zero/zh-cn/labs/index-pool#keep-winner) · [双进程梯度](http://127.0.0.1:4315/llm-from-zero/zh-cn/labs/glm130b-gradient-shrink#uneven-targets)。核过 [Lab125–135 下载件](first-edition-review/reader-125-135.md)及[三种子续训、选模和网页复查](first-edition-review/gate-restart.md)。旧文件恢复后共核 1,536 次后续更新。新程序把此前的最佳权重也带进下一进程。另修六份实验源码说明中的候选稿链接。

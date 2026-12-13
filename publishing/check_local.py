@@ -45,6 +45,22 @@ def inspect(stage, package, scratch, linter):
     assert consumer.digest(HERE/"prepare.py") == proof["driver"]
     assert consumer.digest(HERE/"site_release.py") == proof["consumer"]
     assert consumer.digest(Path(payload.__file__)) == proof["packer"]
+    local = {key:stage/"release"/key for key in consumer.contract()["release"]}
+    local[proof["package"]] = package/proof["package"]
+    return transfer(proof, local, scratch, linter)
+
+
+def transfer(proof, local, scratch, linter):
+    """Exercise the consumer on loopback. Callers independently check their source inventories."""
+    if not __debug__:
+        raise RuntimeError("enable assertions")
+    assert proof["rehearsal"] and proof["tag"] == "first-edition-rehearsal" and not proof["uploaded"]
+    spec = consumer.contract()
+    tag, name, commit = proof["tag"], proof["package"], proof["commit"]
+    assert name == consumer.archive_name(commit) and local.keys() == spec["release"].keys() | {name}
+    assert consumer.digest(HERE/"site_release.py") == proof["consumer"]
+    assert consumer.digest(Path(payload.__file__)) == proof["packer"]
+    assert local[name].stat().st_size == proof["gzip_bytes"] and consumer.digest(local[name]) == proof["gzip_sha256"]
     try:
         consumer.public_tag(proof["tag"])
     except ValueError:
@@ -56,10 +72,6 @@ def inspect(stage, package, scratch, linter):
     checks = subprocess.run([sys.executable,"-B","-X","utf8","-m","unittest","discover","-s","publishing"],
                             cwd=ROOT, capture_output=True, check=True, text=True)
     assert "Ran 11 tests" in checks.stderr
-    spec = consumer.contract()
-    tag, name, commit = proof["tag"], proof["package"], proof["commit"]
-    local = {key:stage/"release"/key for key in spec["release"]}
-    local[name] = package/name
     records = {k:dict(browser_download_url=consumer.ASSETS+tag+"/"+k, size=f.stat().st_size)
                for k,f in local.items()}
     served = Counter()
