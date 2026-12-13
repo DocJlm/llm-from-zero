@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 DeepSeek-Coder-V2 与 R1 配图核对
+
+[输入切片和奖励表](research/reading/self-deepseek-pairs-20261214.md)补看 30 个图像对象，另记 27 个相同对象路径。八份补表累计 321 个路径，原表仍有 1,785 个路径在补表之外。7B 分词环境 C:/Users/___/AppData/Local/llm-from-zero/tokenizer-4482-20261214。8B 保存的 100 行表只复算统计，未运行训练。下一批配图从第 244 行 DeepSeek-V4-Flash 开始，跳过已记同图。站点预期仍用 roles，保持私有。Lab114 听核已记，音频分发授权由用户自查，仍未放行。
+
 ## 2026-12-14 ChatGLM 家族角色交互
 
 站点输入 7c5ec9615。[新小节验证](research/first-edition-review/roles.md)包括 673 项测试、两版各五页预览、96 组操作与全书每版 748 个查询。下一次完整构建仍从 graph-paths 看差异，已合并 1002、1507、1510、ChatGLM 家族页，改用 [roles-expected.json](research/first-edition-review/roles-expected.json) 与 [roles-search-cases.json](research/first-edition-review/roles-search-cases.json)。预览在 C:/Users/___/AppData/Local/llm-from-zero/previews/roles-20261214。仍私有。继续 214 起 DeepSeek 配图。
