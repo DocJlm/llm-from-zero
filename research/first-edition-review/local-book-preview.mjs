@@ -1,4 +1,4 @@
-// Local review only. Omitted ZIPs are served from the verified checkout. Never deploy these folders.
+// Local review only. Selected files are served from the verified checkout. Never deploy these folders.
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { constants, copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync,
@@ -22,6 +22,11 @@ const read = path => JSON.parse(readFileSync(path,'utf8'))
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const spec = read(join(root,'scripts/pages-downloads.json'))
 const {moves,excluded} = planDownloads(tag,spec)
+
+// Avoid thousands of extra writes in local review builds. Keep media needing byte ranges physical.
+const mime = {png:'image/png',json:'application/json',txt:'text/plain; charset=utf-8',zip:'application/zip'}
+const lazy = path => path.startsWith('labs/') && /\.(png|json|txt)$/.test(path)
+const localRoot = process.env.LOCALAPPDATA && resolve(process.env.LOCALAPPDATA,'llm-from-zero','previews')
 
 function files() {
   const result = new Map()
@@ -72,7 +77,9 @@ async function compile() {
   clean()
   check(!existsSync(stamp) && !existsSync(outDir),'choose a new directory')
   const rel = relative(resolve(root),work)
-  check(rel && !isAbsolute(rel) && rel.startsWith('tmp'+sep),'use a dedicated child of ignored tmp/')
+  const inTmp = rel && !isAbsolute(rel) && rel.startsWith('tmp'+sep)
+  const inCache = localRoot && dirname(work)===localRoot && /^[a-z0-9-]+$/.test(relative(localRoot,work))
+  check(inTmp || inCache,'use a dedicated child of ignored tmp/ or a project preview cache directory')
   mkdirSync(work,{recursive:true})
   check(realpathSync(work)===work,'unexpected directory alias')
   mkdirSync(outDir)
@@ -95,10 +102,17 @@ async function compile() {
   const virtual = []
   let copied = 0
   for(const [path,hash] of recorded) {
-    const bytes = fetchFile(path,hash)
     const dest = join(outDir,path)
     check(!existsSync(dest),'public asset collision: '+path)
     if (kind==='pages' && excluded.has(path)) continue
+    if (lazy(path)) {
+      const file = join(source,path)
+      const stat = lstatSync(file)
+      check(stat.isFile() && realpathSync(file)===file,'unexpected asset: '+path)
+      virtual.push({path,git:hash,bytes:stat.size})
+      continue
+    }
+    const bytes = fetchFile(path,hash)
     if (path.endsWith('.zip') && bytes.length >= (1<<20)) {
       virtual.push({path,git:hash,bytes:bytes.length,sha256:sha(bytes)})
     } else {
@@ -116,7 +130,7 @@ async function compile() {
   const receipt = {commit,kind,tag:kind==='pages'?tag:null,deployable:false,uploaded:false,
     driver:sha(readFileSync(fileURLToPath(import.meta.url))),tree,copied,virtual,
     logical:{files:tree.files+virtual.length,bytes},checkedFiles:recorded.size,
-    publicTree:git('rev-parse',commit+':docs/public')}
+    deferredChecks:virtual.filter(e=>!e.sha256).length,publicTree:git('rev-parse',commit+':docs/public')}
   writeFileSync(stamp,JSON.stringify(receipt,null,2)+'\n',{flag:'wx'})
   console.log({commit,kind,tree,copied,virtual:virtual.length,bytes})
 }
@@ -129,7 +143,8 @@ async function serve() {
   const allowed = files()
   const routes = new Map()
   for (const entry of receipt.virtual) {
-    check(allowed.get(entry.path)===entry.git && entry.path.endsWith('.zip') &&
+    check(allowed.get(entry.path)===entry.git && (lazy(entry.path) ||
+          (entry.path.endsWith('.zip') && /^[0-9a-f]{64}$/.test(entry.sha256))) &&
           !(kind==='pages' && excluded.has(entry.path)),'unavailable asset: '+entry.path)
     routes.set(base+entry.path,entry)
   }
@@ -144,13 +159,13 @@ async function serve() {
         if (!entry) return next()
         try {
           const data = fetchFile(entry.path,entry.git)
-          check(data.length===entry.bytes && sha(data)===entry.sha256,'changed download')
-          res.writeHead(200,{'Content-Type':'application/zip','Content-Length':data.length,
+          check(data.length===entry.bytes && (lazy(entry.path) || sha(data)===entry.sha256),'changed asset')
+          res.writeHead(200,{'Content-Type':mime[entry.path.split('.').pop()],'Content-Length':data.length,
                              'Cache-Control':'no-store'})
           res.end(req.method==='HEAD'?undefined:data)
         } catch {
           res.writeHead(409,{'Content-Type':'text/plain'})
-          res.end('This local preview no longer has the reviewed ZIP.')
+          res.end('This local preview no longer has the reviewed asset.')
         }
       })
     }}]

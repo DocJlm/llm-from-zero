@@ -21,7 +21,8 @@ import speaker_split as lab
 
 def build():
     files = {"speaker-split/README.md":(HOME/"speaker-split.md").read_bytes(),
-             "speaker-split/LICENSE.md":(ROOT/"LICENSE.md").read_bytes()}
+             "speaker-split/LICENSE.md":(ROOT/"LICENSE.md").read_bytes(),
+             "speaker-split/THIRD_PARTY_NOTICES.md":(ROOT/"THIRD_PARTY_NOTICES.md").read_bytes()}
     for file in ("speaker_split.py","test_speaker_split.py"):
         files["speaker-split/"+file] = (HOME/file).read_bytes()
     content = BytesIO()

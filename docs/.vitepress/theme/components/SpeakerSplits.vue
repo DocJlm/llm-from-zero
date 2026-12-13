@@ -65,7 +65,7 @@ const label = clip => `第 ${clip.person} 人，第 ${clip.chapter} 章第 ${cli
   background: var(--vp-c-bg); container-type: inline-size;
   line-height: 1.5; font-variant-numeric: tabular-nums;
 }
-:global(.dark) .voices {
+.dark .voices {
   --ink: #a0e4d5; --light: #153a34; --accent: #ffc69d; --warm: #492d1f;
 }
 .toolbar,.legend,.pair,.shuffle { display: flex; align-items: center; flex-wrap: wrap; }
