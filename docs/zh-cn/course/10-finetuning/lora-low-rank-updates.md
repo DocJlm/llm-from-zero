@@ -40,7 +40,14 @@ sources:
   - title: PEFT 历史 LoRA 实现
     url: https://github.com/huggingface/peft/blob/0769587a3cd80ad2ae508cc06efbf54ddca821b3/src/peft/tuners/lora.py
     version: v0.4.0；所选 target、普通 Linear 与 4bit 分支
+  - title: 同名适配器的矩阵登记
+    url: https://github.com/huggingface/peft/blob/v0.11.1/src/peft/tuners/lora/layer.py#L109
+    version: PEFT 0.11.1 普通线性层，配合两层随机模型做 CPU 更新对照
 ---
+
+<script setup>
+import OptimizerObjects from '../../.vitepress/theme/components/OptimizerObjects.vue'
+</script>
 
 # 只改一小部分参数：LoRA 的低秩增量
 
@@ -204,6 +211,37 @@ $$
 如果 A、B 都从零开始，两式都为零，在这里只有这条乘积路径的情况下，普通梯度更新会停住。LoRA 论文采用随机 A、零 B；具体实现未必使用同一种随机分布。固定版本的 `loralib.Linear` 用 Kaiming 初始化 A、零初始化 B，而 `Embedding` 的零侧不同。检查目标层的代码，比记一句“LoRA 总是这样初始化”可靠。
 
 本实验用固定分数代替随机 A，让每个人能核算同一组数。正式梯度检查还使用非零 B，再让每个连续变量上下扰动 $10^{-6}$，比较中央差分与解析梯度。两种状态加固定 Dropout 状态，共检查 243 个坐标；[下一章的两个量化状态](./qlora-quantized-base)再检查 92 个。单独的标量实现不用张量矩阵乘法，避免仅把同一公式换个函数名执行两遍。
+
+### 矩阵有梯度，为什么执行一步后数值没变？ {#optimizer-objects}
+
+第一步刚结束，你回到笔记本上方，把“给模型装上 LoRA”那一格又运行了一次。参数总数没变，下一步也能算出梯度。可比较更新前后的 B，里面一个数都没动。刚才的推导能解释新 A 的梯度为零，怎么连有梯度的 B 也停了？
+
+先看下面的第 1 层 Q 投影。留意 B 的两行数值，再把「换矩阵，留旧优化器」切换成「换矩阵，重建优化器」。这两次对照用了完全相同的新矩阵、输入和梯度。试着找出变了的那一项。
+
+<OptimizerObjects />
+
+在这个例子里，优化器保存着一组具体的张量对象。重新安装同名适配器后，模型用的 B 换了，先前建好的优化器仍然保存旧 B。反向传播把梯度写到新 B 上，旧优化器执行更新时却找不到它。
+
+用第 1 层 Q 的 B 验算。我们用没有动量、没有权重衰减的 SGD，学习率是 0.01。新 B 的梯度绝对值最大约为 0.00453。把它交给优化器，最大改动就约为 0.01 × 0.00453 = **0.0000453**。保留旧优化器时，这个值是 **0**。再切到「保留原矩阵」，看看已经更新过一步的 B 如何让 A 也获得梯度。
+
+这次 CPU 实验用随机初始化的两层小模型。每层 Q、K、V、O 四个投影各装一对秩为 8 的矩阵，共 16 个矩阵、6,272 个可训练参数。三组的参数个数一样。能把问题定位出来的是下面这项检查。在普通单模型、单优化器的训练循环里，等模型装好、优化器建好后运行它。
+
+~~~python
+registered = {id(p) for group in optimizer.param_groups for p in group["params"]}
+missing = [name for name, p in model.named_parameters()
+           if p.requires_grad and id(p) not in registered]
+print(missing)  # 看哪些可训练张量没交给这个优化器
+~~~
+
+这里的 `id` 用来判断两个变量当前是否指向同一对象。只在同一进程、这些对象都还活着时比较。用多个优化器分工时，需要分别核对各自负责的参数。采用分片训练时，应按框架提供的参数映射核对。
+
+<details class="check-question"><summary>重新创建优化器，上一轮学到的东西也会回来吗？</summary>
+
+不会自动恢复。如果原来的适配器已经被替换，新建优化器只能让它拿到现在的矩阵。要从上次中断的地方继续，先找回对应的权重和训练状态，核对训练步数、参数分组与数据位置。再做一步小检查，比较更新前后的张量。可以回看[参数如何登记到模型里](../04-neural-networks/modules-and-parameters)。
+
+本例固定 PEFT 0.11.1、Transformers 4.47.1 和 PyTorch 2.4.1 的 CPU 版。重复挂载同名适配器时，[这一版的处理逻辑](https://github.com/huggingface/peft/blob/v0.11.1/src/peft/tuners/lora/model.py#L213)会进入已有层，再[按名称写入新矩阵](https://github.com/huggingface/peft/blob/v0.11.1/src/peft/tuners/lora/layer.py#L109)。换版本或挂载方式后，应先核对实际参数对象。
+
+</details>
 
 ## 冻结 W，不是切断这层的反向传播
 
