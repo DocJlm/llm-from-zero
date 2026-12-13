@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 最近十六页已纳入整站重建及传输演练
+
+本轮普通版和 Pages 规则版使用 `8cecc89035dadaa266c9eda73e4eea116319bb71`。[本轮验收与复查步骤](research/first-edition-review/joined-book.md)含两套实际网页、20,750 处公式、9,530 个标题节点、744 次双版检索、每版 13,140 处正文站内链接，以及 198 个现用实验包。分包站在非压缩接收目录实际还原 6,257 个文件并逐项 GET。第一次压缩目录解包空间不足的失败保留，第二次已成功。两个新会议原文地址本轮访问超时，早先保存的 PDF 仍核对一致。临时服务器已随各自检查关闭。
+
+下轮旧整站索引名改为 `graph-paths`，以 [graph-paths-index.json](research/first-edition-review/graph-paths-index.json) 和 [graph-paths-search-cases.json](research/first-edition-review/graph-paths-search-cases.json) 为基准。保留普通版和分包版的本地目录 `C:/Users/___/AppData/Local/llm-from-zero/previews/joined-book-20261213`。本次是预演标签，未公开或部署。仍需继续相关教程及配套材料核查、正式冻结与发布后验证，Lab114 听核与用户自行核权的区别不变。
+
 ## 2026-12-13 两门同名课与多跳检索
 
 [Lab202](docs/zh-cn/labs/graph-paths.md)从 1508、1509 和实验目录进入。最新网站输入 `9d0eadd91`。共 549 篇正文及七个导航页，198 个现用包。已读[固定 RAG 教程的三张 SVG 与内嵌 300 帧](research/reading/rag-svg-20261213.md)，核算 1,292 个箭头与八组路径分数。图中带省略号的文字、原库和检索实测不在核验范围。

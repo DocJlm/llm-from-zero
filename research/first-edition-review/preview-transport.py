@@ -151,24 +151,84 @@ def remaining(port, rows, planned):
     return dict(**tree(other),suffixes=dict(sorted(kinds.items())))
 
 
-def check(work, stem, port, linter):
+class MeasureArchive:
+    """Discard the first gzip stream while computing its exact size and digest."""
+    def __init__(self):
+        self.length = 0
+        self.hash = sha256()
+
+    def open(self, mode):
+        assert mode == "xb" and self.length == 0
+        return self
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def write(self, block):
+        self.hash.update(block)
+        self.length += len(block)
+        return len(block)
+
+    def tell(self):
+        return self.length
+
+
+def check(work, stem, port, linter, split_scratch=False):
     need(__debug__, "Enable Python assertions")
     need(1024 < port < 65536 and re.fullmatch("[a-z0-9-]+",stem), "Invalid preview port or name")
     proof, rows, files, local = inventory(work,stem)
     print("Inventory",proof["site"],flush=True)
-    need(shutil.disk_usage(work).free > 2_600_000_000,"Need space for two gzip files and a temporary site")
-    with TemporaryDirectory(dir=work) as tmp:
+    outer = work
+    receiver = work
+    if split_scratch:
+        receiver = work/"physical"
+        payload.plain(receiver)
+        need(receiver.is_dir() and receiver.resolve(strict=True)==receiver and
+             not (getattr(receiver.stat(),"st_file_attributes",0) & 0x800),
+             "Use a plain, uncompressed directory for the actual consumer")
+        # Keep the first archive on the workspace volume and the consumer on the preview volume.
+        # The normal single-volume checks below remain in force when that mode is selected.
+        outer = ROOT/"tmp"
+        payload.plain(outer)
+        need(outer.resolve(strict=True) == outer and outer.stat().st_dev != work.stat().st_dev,
+             "Split scratch requires two separate volumes")
+        measurement = MeasureArchive()
+        raw_length = payload.pack(files,rows,measurement)
+        free = shutil.disk_usage(outer).free
+        restore_free = shutil.disk_usage(work).free
+        need(free > measurement.length + 300_000_000, "Insufficient workspace archive space")
+        # Reserve at least 800 MB on the receiver volume, plus
+        # a per-entry allowance for cluster rounding and the sparse checkout.
+        restore_pad = 800_000_000 + 8192 * (len(rows) + 200)
+        need(restore_free > measurement.length + proof["site"]["bytes"] + restore_pad,
+             "Insufficient preview space for the downloaded copy and restored site")
+        proof["scratch"] = dict(split=True,archive_free=free,restore_free=restore_free,
+                                archive_reserve=300_000_000,restore_reserve=restore_pad,
+                                measured_bytes=measurement.length,measured_tar=raw_length,
+                                measured_sha256=measurement.hash.hexdigest())
+    else:
+        need(shutil.disk_usage(work).free > 2_600_000_000,"Need space for two gzip files and a temporary site")
+    with TemporaryDirectory(dir=outer) as tmp:
         folder = Path(tmp)
         archive = folder/proof["package"]
         length = payload.pack(files,rows,archive)
         payload.replay(archive,rows,length)
         proof.update(tar_bytes=length,gzip_bytes=archive.stat().st_size,gzip_sha256=digest(archive))
+        if split_scratch:
+            need(length == raw_length and proof["gzip_bytes"] == measurement.length and
+                 proof["gzip_sha256"] == measurement.hash.hexdigest(), "Repacked archive changed")
         write(folder/"receipt.json",proof)
         local[archive.name] = archive
         print("Replay",length,proof["gzip_bytes"],flush=True)
-        need(shutil.disk_usage(work).free > proof["gzip_bytes"]+proof["site"]["bytes"]+800_000_000,
+        if split_scratch:
+            need(shutil.disk_usage(outer).free > 300_000_000, "Workspace headroom changed")
+        pad = restore_pad if split_scratch else 800_000_000
+        need(shutil.disk_usage(work).free > proof["gzip_bytes"]+proof["site"]["bytes"]+pad,
              "Insufficient free space to restore")
-        result = check_local.transfer(proof,local,folder,linter)
+        result = check_local.transfer(proof,local,receiver if split_scratch else folder,linter)
         print("Restored",result["read_back"],flush=True)
         result["reader"] = check_site.probe(folder,port)
         assert not result["reader"]["online"]
@@ -187,6 +247,7 @@ if __name__ == "__main__":
     parser.add_argument("stem")
     parser.add_argument("port",type=int)
     parser.add_argument("actionlint",type=Path)
+    parser.add_argument("--split-scratch",action="store_true")
     a = parser.parse_args()
-    result = check(a.work.resolve(strict=True),a.stem,a.port,a.actionlint.resolve(strict=True))
+    result = check(a.work.resolve(strict=True),a.stem,a.port,a.actionlint.resolve(strict=True),a.split_scratch)
     write(HERE/(a.stem+"-transport.json"),result)

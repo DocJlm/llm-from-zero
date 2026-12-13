@@ -1,5 +1,6 @@
 // Preserve every existing heading and hierarchy. Validate any additions against rendered lesson headings.
 import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
 import { readFileSync,readdirSync,writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -12,7 +13,8 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const hierarchy = headings => sha(JSON.stringify([...headings.keys()].sort().map(k=>[k,headings.get(k)])))
 const base = '/llm-from-zero'
 const lessons = read('../../docs/.vitepress/theme/data/catalog')
-const [folderArg,name,previous] = process.argv.slice(2)
+const [folderArg,name,previous,reference] = process.argv.slice(2)
+assert.ok(!reference || /^[a-z][a-z0-9-]+$/.test(reference))
 assert.ok(folderArg && [name,previous].every(t=>typeof t==='string' && /^[a-z][a-z0-9-]+$/.test(t)))
 const old = read(previous+'-index')
 const known=read(previous+'-search-cases')
@@ -25,6 +27,26 @@ assert.equal(delta.size,newKeys.length)
 const folder=resolve(folderArg)
 import { localPreview } from './local-preview-stamps.mjs'
 const stage=localPreview(folder)
+
+// An expanded edition needs a prior, committed prediction. It cannot be computed
+// from these two builds or used to waive the full previous heading comparison.
+let expected = null
+if (reference) {
+  const key = reference+'-expected'
+  const get = (...args) => execFileSync('git',args,{encoding:'utf8'}).trim()
+  const frozen = execFileSync('git',['show',stage.commit+':research/first-edition-review/'+key+'.json'])
+  assert.ok(frozen.equals(readFileSync(file(key))))
+  const prediction = JSON.parse(frozen)
+  assert.equal(prediction.fullRebuild,false)
+  assert.equal(prediction.prior,old.commit)
+  assert.match(prediction.revision,/^[0-9a-f]{40}$/)
+  const inputs=['docs','labs','scripts','package.json','package-lock.json','preview.config.mjs']
+  assert.equal(get('diff','--name-only',prediction.revision,stage.commit,'--',...inputs),'')
+  const changed=get('diff','--name-only',old.commit,stage.commit,'--','docs/zh-cn').split('\n')
+  assert.deepEqual(changed,prediction.changed)
+  assert.equal(prediction.expected.sections,old.pages.sections+delta.size)
+  expected={sha256:sha(frozen),key,fields:prediction.expected}
+}
 
 async function verify(dir) {
   const chunks=join(dir,'assets/chunks')
@@ -71,8 +93,13 @@ async function verify(dir) {
 const normal=await verify(join(folder,'normal'))
 const pages=await verify(join(folder,'pages'))
 assert.deepEqual({...normal,index:null},{...pages,index:null})
-for(const field of ['pages','urls','math','display','tex'])assert.equal(pages[field],old.pages[field])
+for (const field of ['pages','urls','math','display','tex']) {
+  assert.equal(pages[field],(expected?.fields ?? old.pages)[field],field)
+}
+if (expected) {
+  for (const field of ['sections','headingDigest']) assert.equal(pages[field],expected.fields[field],field)
+}
 const receipt={localPreview:stage,commit:stage.commit,previous:old.commit,driver:sha(readFileSync(new URL(import.meta.url))),
-  prior:sha(readFileSync(file(previous+'-index'))),added:[...delta],normal,pages}
+  prior:sha(readFileSync(file(previous+'-index'))),...(expected ? {expected} : {}),added:[...delta],normal,pages}
 writeFileSync(file(name+'-index'),JSON.stringify(receipt,null,2)+'\n')
 console.log(pages)
