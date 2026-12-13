@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [DeepSeek 7B 与 ERNIE 4.5](../reading/self-deepseek-ernie-20261214.md)。核位宽与适配器参数、逐条重编码、两处历史例句次序和第 22 格两张损失表。ERNIE 快速版解码的空格差异照录。
+
 2026-12-14 [DeepSeek-V4-Flash 图文和静态核算](../reading/self-v4-flash-20261214.md)。五份文件和 25 处引图均已绑定，复算参数、步数与累计计数。两处 H200 图片占位仍无对应对象。
 
 2026-12-14 [两组 DeepSeek 配图及输入边界](../reading/self-deepseek-pairs-20261214.md)。核 26 格 Coder 和 59 格 GRPO 笔记中的指定保存表，复算 100 行奖励分量，用固定 7B 分词器实测三条消息与五种人工续写。

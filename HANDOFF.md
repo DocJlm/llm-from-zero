@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 DeepSeek 7B 与 ERNIE 4.5
+
+[15 条路径、参数口径和两次 3,729 条分词](research/reading/self-deepseek-ernie-20261214.md)对回 269–278 与五个同图路径。十份补表外余 1,745 个路径。下轮从 279 的 GLM-4.1V-Thinking 开始，294 是带音轨视频，引用在普通链接里，不能按静态图片处理。分词器独立依赖在 C:/Users/___/AppData/Local/llm-from-zero 的 tokenizer-4352-20261214 和 tokenizer-4530-20261214，分别配 4372、4482 的 Python 及 protobuf-20261214。站点仍用 roles 预期，私有。
+
 ## 2026-12-14 DeepSeek-V4-Flash 逐层核对
 
 [25 幅图与 255 个 LoRA 位置](research/reading/self-v4-flash-20261214.md)已对回两个固定索引。额外 83 处来自压缩器和索引器，累计计数可还原 222 轮草稿的分布，未在 GPU 上复现。九份图像补表累计 346 个路径，余 1,760 个在补表之外。下一批从 269 的 DeepSeek 开始。站点输入仍为 7c5ec9615，整站预期 roles。仓库继续私有，Lab114 音频公开分发仍待用户自查。
