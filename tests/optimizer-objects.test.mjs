@@ -9,6 +9,14 @@ const hash = name=>createHash('sha256').update(bytes(name)).digest('hex')
 const record = JSON.parse(bytes('docs/.vitepress/theme/data/optimizer-objects.json'))
 const [keep,stale,rebuild] = record.trials
 
+test('第 1004 课从当前目录能解析到实测组件',()=>{
+  const article = new URL('../docs/zh-cn/course/10-finetuning/lora-low-rank-updates.md',import.meta.url)
+  const text = readFileSync(article,'utf8')
+  const path = text.match(/import OptimizerObjects from '([^']+)'/)[1]
+  assert.deepEqual(readFileSync(new URL(path,article)),bytes('docs/.vitepress/theme/components/OptimizerObjects.vue'))
+  assert.ok(text.includes('<OptimizerObjects />'))
+})
+
 test('记录来自同一组可重放的 CPU 程序，换矩阵两组的输入与梯度逐字节一致',()=>{
   assert.equal(record.source,hash('research/reading/self-internlm-20261214-optimizer.py'))
   assert.equal(record.driver,hash('research/first-edition-review/optimizer-objects.py'))

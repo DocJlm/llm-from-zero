@@ -46,7 +46,7 @@ sources:
 ---
 
 <script setup>
-import OptimizerObjects from '../../.vitepress/theme/components/OptimizerObjects.vue'
+import OptimizerObjects from '../../../.vitepress/theme/components/OptimizerObjects.vue'
 </script>
 
 # 只改一小部分参数：LoRA 的低秩增量
