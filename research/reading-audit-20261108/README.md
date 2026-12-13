@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [MiniMax-M2 的评测分数](../reading/self-minimax-m2-20261214.md)。按两版 EvalScope、BFCL 与 SGLang 的固定包核查子集、权重、命令参数，复算涉及的成绩表。
+
 2026-12-14 [MiniCPM-2B 和长度上限](../reading/self-minicpm-20261214.md)。两套分词路径分别检查末项、模板与 3,729 条训练行，另核六幅图和八份教程及配套代码配置。
 
 2026-12-14 [公式识别的开关与重载](../reading/self-minicpmo-lora-20261214.md)。核一篇主文、六份配套代码及三份同图引用，PEFT 0.12.0 下五组随机小模型实测两步更新与重载，另按冻结模板复核回答边界。

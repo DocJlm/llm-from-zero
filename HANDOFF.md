@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 MiniMax-M2 评测口径
+
+[六个子集的三种结果](research/reading/self-minimax-m2-20261214.md)补 568、569、572，回查其余三图。1.1.1 发布包的内置注册只有 BFCL v3，1.2.0 的 v4 报告算法能复算原表。现二十七份补表共 641 个路径，余 1,465，self-llm 余 334。下一处 OpenELM 575、576，然后 Qwen-Audio 578–580。站点输入 c142e0848，optimizer 预期，graph-paths 整站基线。维持私有，Lab114 分发依据仍由用户自查。
+
 ## 2026-12-14 MiniCPM-2B 的长度与分词
 
 [返回切片、快慢分词和训练目标](research/reading/self-minicpm-20261214.md)补 556–560、564。第二十六份补表后累计覆盖 638 个路径，余 1,468，self-llm 余 337。下一处 MiniMax-M2 第 568、569、572 行，接着 OpenELM 和 Qwen-Audio。网站仍以 c142e0848 为输入，使用 optimizer 预期和 graph-paths 整站预览基线。仓库继续私有，Lab114 语音分发依据由用户自查，完整首版与上线验收尚未完成。
