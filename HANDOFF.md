@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 Qwen-Audio 的 148 个位置
+
+[音频编号、有效长度与剪取](research/reading/self-qwen-audio-20261214.md)补 578–580。二十九份补表共 646 个路径，余 1,460，self-llm 余 329。下一处 Qwen 第 582–589 行，581 已映射，接着 Qwen1.5 第 592 行。网站输入 e6b7df786，采用 [weights-expected.json](research/first-edition-review/weights-expected.json)、[weights-search-cases.json](research/first-edition-review/weights-search-cases.json)，整站旧预览仍是 graph-paths。维持私有，Lab114 音频分发依据仍由用户自查。全站重建、完整首版及公开验收未完成。
+
 ## 2026-12-14 OpenELM 参数与共享词表
 
 [36 层宽度、适配器合并](research/reading/self-openelm-20261214.md)补 575、576。二十八份补表累计 643 个路径，余 1,463，self-llm 余 332。下一处 Qwen-Audio 578–580。网站输入 e6b7df786，使用 weights 预期和 graph-paths 整站预览基线。维持私有，Lab114 语音分发依据仍由用户自查。

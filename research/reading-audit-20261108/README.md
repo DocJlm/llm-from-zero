@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [Qwen-Audio 的样音与时间戳](../reading/self-qwen-audio-20261214.md)。核 578–580 和两篇正文的输入分支，实听 5.855 秒样音，实算频谱及时间维变化，网页中另一次上传没有取得原始音频。
+
 2026-12-14 [OpenELM 的共享词表与保存](../reading/self-openelm-20261214.md)。核第 1–8 单元、服务和续写截图。逐层形状对上 45,883,392 个可训练标量，另用两组小模型实测合并的影响。
 
 2026-12-14 [MiniMax-M2 的评测分数](../reading/self-minimax-m2-20261214.md)。按两版 EvalScope、BFCL 与 SGLang 的固定包核查子集、权重、命令参数，复算涉及的成绩表。
