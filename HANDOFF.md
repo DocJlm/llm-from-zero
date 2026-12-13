@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 第一题答完，为什么下一题也变了
+
+[第 1103 节普通版](http://127.0.0.1:4325/llm-from-zero/zh-cn/course/11-reinforcement/baselines-values-advantages#stop-once) · [分包预览](http://127.0.0.1:4326/llm-from-zero/zh-cn/course/11-reinforcement/baselines-values-advantages#stop-once) · [第 1112 节控制实验](http://127.0.0.1:4325/llm-from-zero/zh-cn/course/11-reinforcement/evaluating-reasoning-training#episode-replay)。输入 `1591b68fd`。第 1102 节加入入口，Lab59 新增两步标准库练习。两版 108 个设置、730 组搜索、197 包与第十一编 26 条命令的结果见[整包复查](research/first-edition-review/episode-stop.md)。分包版的附件通过本地替代响应检查，没有上传。两版目录均不可直接部署。
+
+[第十二份强化学习作业](research/reading/leedl-hw12-20261213.md)核两版 98 格、29 页讲义、6 张输出图和两道报告题。用示例策略检查结束后多走、重复给分与次局起点漂移。未复原原作者模型分数。Lab58 历史报告要求 Python 3.12.10，已按严格条件复算。保留原有外部题面、音频许可和首版整体范围。
+
 ## 2026-12-13 换了语句，还是换了说话人
 
 [Lab10 本地普通版](http://127.0.0.1:4323/llm-from-zero/zh-cn/labs/document-splits#new-speaker) · [分包预览](http://127.0.0.1:4324/llm-from-zero/zh-cn/labs/document-splits#new-speaker) · [实验及核验范围](research/first-edition-review/speaker-split.md)。第 312、1608 节双向接入。使用页面输入 `995f67a7d`，两版是本地预览，按清单直接读取部分源文件，目录不能部署。旧 4321 对应早期版本，暗色按钮和包内许可引用已在新版本修正。原始预览及审阅证据都保留。当前磁盘余量偏低，下一次完整构建、归档前先核实际空间。
