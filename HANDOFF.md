@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-13 self-llm 的 Atom 与 BGE-M3
+
+[38 个媒体路径、三幅内嵌图与数据划分复算](research/reading/self-atom-bge-20261213.md)已接续前四批，原 2,106 个待记路径中余 1,902 个。可用 [systems_media_evidence.py](research/reading/systems_media_evidence.py)核后续补表，前五表传入 COOKBOOK 加 self-atom-bge-20261213.jsonl。第 1418、1553 行与同图路径已核。下一批从第 150 行 BaiChuan 起，已覆盖的 181、205、438、561–563、831、848 不重复算。优先把第 1507 节的批内负例做成读者可操作的对照。网站输入及许可状态不变，仍私有。
+
 ## 2026-12-13 Notebook 里的附件和保存结果
 
 [逐图记录及离线检查](research/reading/cookbook-embedded-20261213.md)补查前一项的 53 份附件和一幅内嵌 HTML 图。73 本 Notebook 的 83 处图片附件、九个 PNG 输出和这幅内嵌图已关联，远端狗图未核、1570 音频未听、动态界面未重放。没有新增目录文件计数。下一批可从 [媒体表](research/reading/systems-corpus-media-audit.jsonl)与[按对象分组的清单](research/reading/systems-media-map-20261213.json)继续核 self-llm 第 127 行起的正文配图，留意 1418、1553 与已有图的重复关系。原表余 1,940 个路径在四份目录补表之外。仍用私有 main，当前局部网站输入、整站预期与 Lab114 许可边界见下方。
