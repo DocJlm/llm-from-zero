@@ -9,7 +9,8 @@ import { planDownloads, redirectDownloads, waitForSitemap } from '../../scripts/
 
 const [kind, work, revision] = process.argv.slice(2)
 const graphPaths = process.argv[5] === '--graph-paths'
-const optimizer = process.argv[5] === '--optimizer'
+const weights = process.argv[5] === '--weights'
+const optimizer = process.argv[5] === '--optimizer' || weights
 const adapters = process.argv[5] === '--adapters' || optimizer
 const roles = process.argv[5] === '--roles' || adapters
 const candidates = process.argv[5] === '--candidates' || roles
@@ -36,6 +37,7 @@ if (candidates) selected.push('zh-cn/course/15-applications/retrieval-vectors.md
 if (roles) selected.push('zh-cn/models/chatglm-glm4.md')
 if (adapters) selected.push('zh-cn/models/hunyuan-a13b.md')
 if (optimizer) selected.push('zh-cn/course/10-finetuning/lora-low-rank-updates.md')
+if (weights) selected.push('zh-cn/course/14-evaluation-reliability/designing-task-evaluation.md')
 if (process.argv[5] === '--decimals') selected.push(
   'zh-cn/papers/gpt62-system-cards.md',
   'zh-cn/models/deepseek-r1.md',
@@ -57,6 +59,7 @@ if (graphPaths || precision) {
   if (candidates) inputs.push('labs/89-retrieval-vectors','tests/candidate-batch.test.mjs')
   if (roles) inputs.push('research/manifests/self-chatglm-20261214.json','tests/glm-role.test.mjs')
   if (adapters) inputs.push('research/manifests/self-hunyuan-a13b-20261214.json','tests/expert-adapter.test.mjs')
+  if (weights) inputs.push('tests/task-weights.test.mjs')
   if (optimizer) inputs.push('research/first-edition-review/optimizer-objects.py','tests/optimizer-objects.test.mjs',
     'research/reading/self-internlm-20261214-optimizer.py','research/manifests/self-internlm-20261214.json')
   assert.equal(git('diff','--name-only',revision,'--',...inputs),'')

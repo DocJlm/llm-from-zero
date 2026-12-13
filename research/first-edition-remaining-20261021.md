@@ -1,5 +1,9 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-14 第 1401 课
+
+[任务权重与缺测](first-edition-review/weights-review.md)按 e6b7df786 校验。更新为 weights 预期与查询，保留 graph-paths 完整基线。所有分片按网址对齐后词频一致。
+
 ## 2026-12-14 MiniMax-M2
 
 [第二十七份补表](reading/self-minimax-m2-20261214.md)累计 641 个路径，余 1,465。下一处 575。

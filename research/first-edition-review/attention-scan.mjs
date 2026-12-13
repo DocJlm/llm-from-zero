@@ -7,6 +7,7 @@ import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 import { bookBuildMemory } from '../../docs/.vitepress/book-build-memory.mjs'
 import { makeLoader } from '../../docs/.vitepress/search-reuse.mjs'
+import { openPostings } from '../../docs/.vitepress/search-postings.mjs'
 import { tokenizeSearch } from '../../docs/.vitepress/search-tokenizer.mjs'
 import { planDownloads, redirectDownloads } from '../../scripts/stage-pages.mjs'
 
@@ -15,7 +16,7 @@ const revision = process.argv[3] ?? original
 assert.match(revision,/^[0-9a-f]{40}$/)
 const before = revision===original
 const prefix = process.argv[4] ?? 'attention'
-const additions = ['precision','boundaries','candidates','roles','adapters','optimizer']
+const additions = ['precision','boundaries','candidates','roles','adapters','optimizer','weights']
 assert.ok(['attention','graph-paths',...additions].includes(prefix))
 const graphPaths = prefix==='graph-paths'
 const count = additions.indexOf(prefix) + 1
@@ -69,6 +70,44 @@ for (const part of data.parts) {
   assert.equal(part.integrity,'sha256-'+createHash('sha256').update(contents).digest('base64'))
 }
 const basis = precision ? 'graph-paths' : 'code-review'
+// Include even the shards no query fetched. Map transient MiniSearch IDs to URL order
+// to distinguish a different split from a change to any indexed term or frequency.
+function checkAllParts({parts,...meta}) {
+  const byURL=Object.entries(meta.documentIds).map(([id,url])=>[url,id]).sort(([a],[b])=>a<b?-1:a>b?1:0)
+  const rank=new Map(byURL.map(([,id],i)=>[id,i]))
+  const docs=sha(JSON.stringify(byURL.map(([url,id])=>[url,meta.fieldLength[id],meta.storedFields[id]])))
+  const source=createHash('sha256')
+  const sample=JSON.stringify(openPostings({...meta,rows:[]})())
+  const marker='"index":[]'
+  const pos=sample.lastIndexOf(marker)+marker.length-1
+  assert.ok(pos>=marker.length)
+  source.update(sample.slice(0,pos))
+  let postings=0
+  const terms=new Map()
+  for(const part of parts){
+    const rows=JSON.parse(assets.get(part.fileName))
+    assert.equal(rows.length,part.count)
+    assert.equal([...new Set(rows.map(([term])=>term[0]))].join(''),part.initials)
+    const {index}=openPostings({...meta,rows})()
+    if(terms.size)source.update(',')
+    source.update(JSON.stringify(index).slice(1,-1))
+    for(const [term,fields] of index){
+      assert.ok(!terms.has(term))
+      const mapped=Object.entries(fields).map(([key,freq])=>[key,Object.entries(freq).map(([id,n])=>{
+        assert.ok(rank.has(id))
+        postings++
+        return [rank.get(id),n]
+      }).sort(([a],[b])=>a-b)])
+      terms.set(term,sha(JSON.stringify(mapped)))
+    }
+  }
+  source.update(sample.slice(pos))
+  assert.equal(source.digest('hex'),meta.sourceSHA256)
+  const byTerm=createHash('sha256')
+  for(const key of [...terms.keys()].sort())byTerm.update(JSON.stringify([key,terms.get(key)])+'\n')
+  return {docs,fields:meta.fieldIds,terms:terms.size,postings,frequencies:byTerm.digest('hex')}
+}
+const verifiedIndex=prefix==='weights'?checkAllParts(data):undefined
 const old = read(basis+'-index')
 const known = read(basis+'-search-cases')
 const plan = read(prefix+'-search-cases')
@@ -137,6 +176,6 @@ const out = {revision,kind,driver:sha(readFileSync(new URL(import.meta.url))),pl
   queries:results.length,empty,first:targets.filter(row=>row.rank===1).length,newTargets:targets.slice(precision ? -count : graphPaths ? -13 : -8),
   hitSets:sha(JSON.stringify(results.map(([query,digest])=>[query,digest]))),
   first16:sha(JSON.stringify(results.map(([query,,top])=>[query,top]))),
-  productionBundle:false,htmlRendered:false,uploaded:false}
+  verifiedIndex,productionBundle:false,htmlRendered:false,uploaded:false}
 console.log(out.queries,out.first,out.hitSets,out.first16)
 writeFileSync(file(prefix+'-scan-'+(before?'before-':'')+kind),JSON.stringify(out,null,2)+'\n')

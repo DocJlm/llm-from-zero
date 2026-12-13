@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 第 1401 课的权重与名次
+
+网站输入 e6b7df786。[交互与搜索复核](research/first-edition-review/weights-review.md)检查 687 项测试、两版各 8 篇生产渲染、976 组浏览器状态、每版 751 项查询和全部分片词频。下次使用 [weights-expected.json](research/first-edition-review/weights-expected.json) 与 [weights-search-cases.json](research/first-edition-review/weights-search-cases.json)。本地完整旧预览在 C:/Users/___/AppData/Local/llm-from-zero/previews/joined-book-20261213，局部为同级 weights-20261214。媒体补充累计 641，余 1,465。整站重建、完整首版和发布验收仍待完成，维持私有。
+
 ## 2026-12-14 MiniMax-M2 评测口径
 
 [六个子集的三种结果](research/reading/self-minimax-m2-20261214.md)补 568、569、572，回查其余三图。1.1.1 发布包的内置注册只有 BFCL v3，1.2.0 的 v4 报告算法能复算原表。现二十七份补表共 641 个路径，余 1,465，self-llm 余 334。下一处 OpenELM 575、576，然后 Qwen-Audio 578–580。站点输入 c142e0848，optimizer 预期，graph-paths 整站基线。维持私有，Lab114 分发依据仍由用户自查。
