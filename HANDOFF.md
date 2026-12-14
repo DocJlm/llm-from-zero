@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 第 1107 课两套打分规则与整站复核
+
+[练习、浏览器与整站恢复](research/first-edition-review/fractions.md)对应构建提交 1da3b040c。692 项测试通过，新增交互经局部与全站共核 224 个状态。目录 C:/Users/___/AppData/Local/llm-from-zero/previews/joined-fractions-20261214，两页对照 C:/Users/___/AppData/Local/llm-from-zero/previews/fraction-pair-20261214。这是本地预演，未发布。上次已提交的阅读记录到 Qwen3 后段，接续 SpatialLM。Lab114 语音分发依据由用户核看，首版验收前保持私有。
+
 ## 2026-12-14 Qwen3 后段的评分与断言
 
 [零比例、五块小张量和十八个评分输入](research/reading/self-qwen3-checks-20261214.md)覆盖 797–820 剩余 20 条路径。第四十份补表后累计 841 条，余 1,265，self-llm 余 134。接着从 821 附近的 SpatialLM 和 Step-3.5-Flash 继续。 最近整站基线为 [weights](research/first-edition-review/weights-full.md)，构建提交 c4b23bcb7。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
