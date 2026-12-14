@@ -90,6 +90,8 @@
 
 规则参考与人工负对照先检验评分器：改否定、换主体、小时变天、漏条件、变量改名、空对象、合法JSON但值错等都必须被对应检查发现。5632条参考正对照、16类负对照和3072种槽位/表述往返已经检查；这些是规则对照结果，不是神经模型正确率。
 
+想亲手改一条回答，可以先做[第七条通知的评分练习](#score-controls)。只需 Python 标准库。
+
 ## 2. 怎样避免只是记住模板和编号
 
 先按“主体×动作×极性×对象×条件”组成的内容族划分，再生成不同数字、编号、表达和指令语言。它们改变表面文字，却不改变族身份。这样，同一族的改写不会一份进训练、另一份进测试。
@@ -164,27 +166,76 @@ F的12步与5+7全状态一致，共342个张量项，验证0/8。成本必须�
 
 ## 7. 下载后按哪条路线运行
 
-先取[代码、数据与诊断结果包](/labs/156-reservation-translation/translation-source-v1.zip)，解压后打开`RUNNING.md`。包内明确包含训练监督和评分真值；它用于学习、重建与评估。另有[独立PTQ推理包](/labs/156-reservation-translation/ptq-package-v1.zip)，包含两份原模型、四个量化包和16条无真值输入，推理不需要训练器或评分器。只想检查分母可用[规则评分小包](/labs/156-reservation-translation/scorer-package-v2.zip)。
+### 只用标准库，找出第七条到底错在哪里 {#score-controls}
 
-保留完整代码包里的 `BOOK-LICENSE.txt`，其中提到的来源与修改说明可在[资源页另存](/zh-cn/resources/#lab-package-notices)。单独下载量化包或评分包时，先读各自的 `README.md`，再用同目录的 `manifest.json` 核对成员。
+下载[规则评分小包](/labs/156-reservation-translation/scorer-package-v2.zip)，单独解压。打开能看到 `controls.jsonl` 和 `score_cli.py` 的目录。这里有 8 道题和 7 条手写回答，另有 1 道故意留空。程序按输入题号和指令语言找回答。先猜一个数，如果 7 条回答里的通知文字全都译对，联合通过率最高能是多少？
 
-第一次可只做标准库评分，不安装深度学习库。从代码包根目录运行：
+~~~powershell
+python -B -X utf8 audit_entry.py --inputs inputs.jsonl --truth truth.jsonl --responses controls.jsonl --out scored-controls
+~~~
 
-```powershell
+打开 `scored-controls/summary.json`。语义通过率是 0.875，联合通过率却是 0.75。再打开 `scored-controls/details.jsonl`，一行对应一道题。第 7 行有两个看似矛盾的字段，`semantic_pass` 为真，`constraint_pass` 为假。
+
+在 `inputs.jsonl` 的第 7 行，源通知写的是 11 天，`qty` 也是 11。输出约定只允许翻译 `notice`。在 `controls.jsonl` 的第 7 行，译文保留了 11 天，供程序读取的 `qty` 却变成了 12。如果下一步据此安排提醒，用户看到的通知和系统采用的天数就对不上了。
+
+把下面的程序保存为同目录的 `fix_quantity.py`。它只改那一个数，另写一份文件。外层的一行是一条回答记录，内层的 `response` 又是一段 JSON 文本，所以要读两次。
+
+~~~python
+import json
+from pathlib import Path
+
+lines = Path("controls.jsonl").read_text(encoding="utf-8").splitlines()
+row = json.loads(lines[6])
+answer = json.loads(row["response"])
+if answer["qty"] != 12:
+    raise ValueError("请先检查原包第七条回答")
+answer["qty"] = 11
+row["response"] = json.dumps(answer, ensure_ascii=False, separators=(",", ":"))
+lines[6] = json.dumps(row, ensure_ascii=False)
+with Path("fixed.jsonl").open("x", encoding="utf-8") as out:
+    out.write("\n".join(lines) + "\n")
+~~~
+
+~~~powershell
+python -B -X utf8 fix_quantity.py
+python -B -X utf8 audit_entry.py --inputs inputs.jsonl --truth truth.jsonl --responses fixed.jsonl --out scored-fixed
+~~~
+
+<details class="check-question"><summary>只改一个数字，哪一项分数会提高？</summary>
+
+在 `scored-fixed/summary.json` 中，语义通过率仍是 7/8。格式与字段约束的通过率、联合通过率都从 6/8 升到 7/8。第 8 题仍然缺答。两份文件都只有 7 条回答，分母都要用 8。这里八道题只来自一个语义组，也不能把它们当成八组独立观察来估计区间。
+
+漏交不会缩小分母。如果反过来交了试卷以外的答案，会发生什么？试试[仓库路线的两份试卷](./warehouse-route#two-test-sets)。
+
+</details>
+
+### 只做量化推理，先停一批再继续 {#quantized-reader}
+
+下载[独立 PTQ 推理包](/labs/156-reservation-translation/ptq-package-v1.zip)，另解压到空目录。两个小包都带有 `audit_entry.py` 和 `inputs.jsonl`，用途不同，别合并目录。现在所在的位置应当能看到 `fusion4.qpack` 和 `candidates.jsonl`。推理需要 PyTorch 和 NumPy。各包的 `README.md` 说明范围，`manifest.json` 记录成员校验值。
+
+第一条命令只做一批。看 `my-queue/summary.json` 中的 `completed_rows` 和 `pending_rows`。输入有 16 条，默认一批做 4 条，应该还有 12 条等着处理。第二条命令去掉批数限制，继续写同一队列。
+
+~~~powershell
+python -B -X utf8 audit_entry.py --backend ptq-fusion --model fusion4.qpack --inputs inputs.jsonl --candidates candidates.jsonl --out my-queue --max-batches 1
+python -B -X utf8 audit_entry.py --backend ptq-fusion --model fusion4.qpack --inputs inputs.jsonl --candidates candidates.jsonl --out my-queue
+~~~
+
+再执行一次第二条命令。按文件名顺序打开 `my-queue/invocations` 下的三份记录，`new_rows` 依次为 4、12、0。第三次的 `model_loaded` 为假。打开 `responses.jsonl` 可以查生成内容，这个推理包没有评分真值。上一小节的 8 道题与这里的 16 道题也不配对。
+
+### 用完整代码包把推理与评分接起来 {#score-fusion}
+
+下载[代码、数据与诊断结果包](/labs/156-reservation-translation/translation-source-v1.zip)，解压到第三个目录，从能看到 `RUNNING.md` 和 `runs` 的位置执行。这里有训练监督和评分真值。保留 `BOOK-LICENSE.txt`，来源与修改说明可在[资源页另存](/zh-cn/resources/#lab-package-notices)。也可以只做这条路线。第一条命令用包内的手写对照，后面三条用量化模型、候选和配对的 16 题真值。
+
+~~~powershell
 python -B -X utf8 score_cli.py --inputs scorer-package-v2/inputs.jsonl --truth scorer-package-v2/truth.jsonl --responses scorer-package-v2/controls.jsonl --out scored-controls
-```
-
-这个8条手写对照包应为6/8联合通过、缺失1条，不是模型测试成绩。运行神经模型需要PyTorch和NumPy；使用已有环境或按`RUNNING.md`建立隔离环境。之后用现有短模型检查一批再续跑：
-
-```powershell
 python -B -X utf8 backend_queue_cli.py --backend ptq-fusion --model ptq-v1/fusion/int4/selected.qpack --inputs runs/fusion-eval-v1/inputs.jsonl --candidates runs/fusion-eval-v1/neural-candidates.jsonl --out runs/new-reader-F --max-batches 1
 python -B -X utf8 backend_queue_cli.py --backend ptq-fusion --model ptq-v1/fusion/int4/selected.qpack --inputs runs/fusion-eval-v1/inputs.jsonl --candidates runs/fusion-eval-v1/neural-candidates.jsonl --out runs/new-reader-F
 python -B -X utf8 backend_report_cli.py score --inputs runs/fusion-eval-v1/inputs.jsonl --truth runs/ptq-evaluation-v1/truth.jsonl --responses runs/new-reader-F/responses.jsonl --queue runs/new-reader-F --out runs/new-reader-F/report.json
-```
+~~~
 
-已验过的25成员推理包在项目外先一批、复制部分队列到另一目录后续跑，六种后端各16条输出与项目内逐字一致，完成复开0新推理。路径可以改变，身份和文件内容仍须符合锁定规则。
+对照 `runs/new-reader-F/summary.json` 和 `report.json`。队列完成了 16 条，为什么联合通过数为 0？其中 11 条耗尽生成预算，未形成可交付答案。另 5 条生成到结束符，但评分语法无法识别。16 条都留在分母中。这里能确认的是按这套规则没有一条通过，无法由此判定每句自然语言在语义上都错了。
 
-训练完整计划分别在`plans/cpu-full-v1`、`plans/fusion-full-v2`与`plans/ptq-full-v1`，先查看计划，执行需显式`--execute`。文件名、源码、配置与数据都在包内清单记录；当前完整CPU三seed和GPU尚未运行，缺seed29/43时完整均值为空。不要把12步产物放进完整预算结果目录就改称完成训练。
+训练完整计划放在 `plans/cpu-full-v1`、`plans/fusion-full-v2` 和 `plans/ptq-full-v1`。查看计划不会启动训练，执行需显式加 `--execute`。三种子完整 CPU 训练与 GPU 实验仍属设计。短运行只做了 12 步，不能据此填写完整计划的均值。
 
 | 层级 | 设计预算与步骤 | 必须保留的证据 |
 | --- | --- | --- |

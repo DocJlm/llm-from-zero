@@ -1,0 +1,427 @@
+{
+  "check": "09f3b66449078c3b89a6554d331a5c4921b9e5ae922d3234793e4ce34b06032d",
+  "first": {
+    "script": "b203fbf0486d16ea89d7a55fa603f252c00726416702c4efe2518cde6f95bb65",
+    "python_torch_numpy": "3.13.7 2.9.1+cpu 2.3.5",
+    "packages": {
+      "translation": {
+        "zip": "translation-source-v1.zip",
+        "sha256": "9d3a4de6c9babea50226f3540e4d527bbe84738a2ffabb7c0c3e6e433371e66e",
+        "members": 355,
+        "manifest": "0f73e0e51cea601db2e4e7f97da477f303d47911eca7a82a588b313521da68ac"
+      },
+      "controls": {
+        "zip": "scorer-package-v2.zip",
+        "sha256": "3cad90d150bd1cebbfd94fc7cba3c815c407d6b14c40201aa250dd3b2a908a46",
+        "members": 9,
+        "manifest": "d04c6ca4db0290afd3388f2671cbe30d7c314d9da2323573c97438b1698cd859"
+      },
+      "quantized": {
+        "zip": "ptq-package-v1.zip",
+        "sha256": "42794d108abe109559c3420707d49b1ccd74904a7356f88b18100337b16228f9",
+        "members": 25,
+        "manifest": "c22087efb42c832d8a09e1f27e120433d63317f4fccabc8e786226007feb258e"
+      },
+      "routes": {
+        "zip": "warehouse-source-v2.zip",
+        "sha256": "0c042b9414c55516ffa8c321113569ab8b4868d7064ae0628810e6c7fea5d7d3",
+        "members": 123,
+        "manifest": "0436f8825c33fcf8135cf4762d2993f77b49260f930195f053609725e656a4fc"
+      },
+      "grader": {
+        "zip": "warehouse-score-v2.zip",
+        "sha256": "987c566c7a46220fc6395ddb4e546658a9269b81a0a298cf631737b3bfefd3ba",
+        "members": 7,
+        "manifest": "f3e84bef5b4e23f93546db9ef04fc7a5022315f79de2e1804fe477a8c39b105c"
+      },
+      "actor": {
+        "zip": "warehouse-neural-v2.zip",
+        "sha256": "77253821e5689bc97e5f4af7f8559e5f85fc60f22e1d5d9ce6b8e6d8cc32800d",
+        "members": 13,
+        "manifest": "716692b348ccd6f1f5d448680db84c97b76487ddd7c85748c28b730d2d5d79e0"
+      },
+      "queue": {
+        "zip": "warehouse-prefix-queue-v2.zip",
+        "sha256": "3f3f25bdc7bfc9c8c2d3926930f8e260f5f30a96cbc2300d63db324d49006a36",
+        "members": 16,
+        "manifest": "27dd806ad6484cd0dfc15cefe4d2980b550dfa6aa2a1f16b0c3899d83cf8691c"
+      }
+    },
+    "transfers": {
+      "grader/inputs.jsonl": {
+        "source": "routes/labs/157-warehouse-route/data-v1/diagnostic/test/inputs.jsonl",
+        "sha256": "d36075b1ad5a5ec179f455d414a28a8607bc8d2fde30463f6967d1d7b74f0a69",
+        "rows": 8
+      },
+      "actor/inputs.jsonl": {
+        "source": "routes/labs/157-warehouse-route/data-v1/diagnostic/test/inputs.jsonl",
+        "sha256": "d36075b1ad5a5ec179f455d414a28a8607bc8d2fde30463f6967d1d7b74f0a69",
+        "rows": 8
+      },
+      "queue/inputs.jsonl": {
+        "source": "routes/labs/157-warehouse-route/data-v1/diagnostic/test/inputs.jsonl",
+        "sha256": "d36075b1ad5a5ec179f455d414a28a8607bc8d2fde30463f6967d1d7b74f0a69",
+        "rows": 8
+      },
+      "grader/planner-responses.jsonl": {
+        "source": "routes/labs/157-warehouse-route/baselines-v1/test/planner-responses.jsonl",
+        "sha256": "9c86b99b2c6040fb55d31ffccdcb0b71affed34b90eec803c21747131063e9d1",
+        "rows": 256
+      }
+    },
+    "calls": [
+      {
+        "key": "controls",
+        "command": "audit_entry.py --inputs inputs.jsonl --truth truth.jsonl --responses controls.jsonl --out scored-controls",
+        "bare": true,
+        "exit": 0
+      },
+      {
+        "key": "translation",
+        "command": "score_cli.py --inputs scorer-package-v2/inputs.jsonl --truth scorer-package-v2/truth.jsonl --responses scorer-package-v2/controls.jsonl --out scored-controls",
+        "bare": true,
+        "exit": 0
+      },
+      {
+        "key": "grader",
+        "command": "score_cli.py --inputs inputs.jsonl --responses planner-responses.jsonl --out plan.json",
+        "bare": true,
+        "exit": 0
+      },
+      {
+        "key": "grader",
+        "command": "score_cli.py --inputs inputs.jsonl --responses omitted.jsonl --out omitted.json",
+        "bare": true,
+        "exit": 0
+      },
+      {
+        "key": "grader",
+        "command": "score_cli.py --inputs inputs.jsonl --responses repeated.jsonl --out repeated.json",
+        "bare": true,
+        "exit": 0
+      },
+      {
+        "key": "grader",
+        "command": "score_cli.py --inputs inputs.jsonl --responses reversed.jsonl --out reversed.json",
+        "bare": true,
+        "exit": 0
+      },
+      {
+        "key": "routes",
+        "command": "test_routes.py",
+        "bare": true,
+        "exit": 0
+      },
+      {
+        "key": "routes",
+        "command": "run_plan.py --verify plans/full-cpu-v1.json",
+        "bare": true,
+        "exit": 0
+      },
+      {
+        "key": "quantized",
+        "command": "audit_entry.py --backend ptq-fusion --model fusion4.qpack --inputs inputs.jsonl --candidates candidates.jsonl --out my-queue --max-batches 1",
+        "bare": false,
+        "exit": 0
+      },
+      {
+        "key": "quantized",
+        "command": "audit_entry.py --backend ptq-fusion --model fusion4.qpack --inputs inputs.jsonl --candidates candidates.jsonl --out my-queue",
+        "bare": false,
+        "exit": 0
+      },
+      {
+        "key": "quantized",
+        "command": "audit_entry.py --backend ptq-fusion --model fusion4.qpack --inputs inputs.jsonl --candidates candidates.jsonl --out my-queue",
+        "bare": false,
+        "exit": 0
+      },
+      {
+        "key": "translation",
+        "command": "backend_queue_cli.py --backend ptq-fusion --model ptq-v1/fusion/int4/selected.qpack --inputs runs/fusion-eval-v1/inputs.jsonl --candidates runs/fusion-eval-v1/neural-candidates.jsonl --out runs/new-reader-F --max-batches 1",
+        "bare": false,
+        "exit": 0
+      },
+      {
+        "key": "translation",
+        "command": "backend_queue_cli.py --backend ptq-fusion --model ptq-v1/fusion/int4/selected.qpack --inputs runs/fusion-eval-v1/inputs.jsonl --candidates runs/fusion-eval-v1/neural-candidates.jsonl --out runs/new-reader-F",
+        "bare": false,
+        "exit": 0
+      },
+      {
+        "key": "translation",
+        "command": "backend_report_cli.py score --inputs runs/fusion-eval-v1/inputs.jsonl --truth runs/ptq-evaluation-v1/truth.jsonl --responses runs/new-reader-F/responses.jsonl --queue runs/new-reader-F --out runs/new-reader-F/report.json",
+        "bare": false,
+        "exit": 0
+      },
+      {
+        "key": "actor",
+        "command": "neural_infer.py --model sft.pt --inputs inputs.jsonl --out predictions",
+        "bare": false,
+        "exit": 0
+      },
+      {
+        "key": "actor",
+        "command": "score_cli.py --inputs inputs.jsonl --responses predictions/responses.jsonl --out score.json",
+        "bare": true,
+        "exit": 0
+      },
+      {
+        "key": "queue",
+        "command": "prefix_queue_cli.py --policies policies/manifest.json --inputs inputs.jsonl --out queue --max-events 1",
+        "bare": false,
+        "exit": 0
+      },
+      {
+        "key": "queue",
+        "command": "prefix_queue_cli.py --policies policies/manifest.json --inputs inputs.jsonl --out queue",
+        "bare": false,
+        "exit": 0
+      },
+      {
+        "key": "queue",
+        "command": "prefix_queue_cli.py --policies policies/manifest.json --inputs inputs.jsonl --out queue",
+        "bare": false,
+        "exit": 0
+      },
+      {
+        "key": "queue",
+        "command": "score_cli.py --inputs inputs.jsonl --responses queue/responses.jsonl --out score.json",
+        "bare": true,
+        "exit": 0
+      },
+      {
+        "key": "routes",
+        "command": "neural_train_cli.py --config configs/diagnostic-sft.json --out runs/my-sft --until 5",
+        "bare": false,
+        "exit": 0
+      },
+      {
+        "key": "routes",
+        "command": "neural_train_cli.py --config configs/diagnostic-sft.json --out runs/my-sft --until 12 --resume",
+        "bare": false,
+        "exit": 0
+      },
+      {
+        "key": "routes",
+        "command": "neural_infer.py --model runs/my-sft/model.pt --inputs data-v1/diagnostic/test/inputs.jsonl --out results/my-sft",
+        "bare": false,
+        "exit": 0
+      },
+      {
+        "key": "routes",
+        "command": "score_cli.py --inputs data-v1/diagnostic/test/inputs.jsonl --responses results/my-sft/responses.jsonl --out results/my-score.json",
+        "bare": true,
+        "exit": 0
+      }
+    ],
+    "unchanged": 548
+  },
+  "lesson": {
+    "code": {
+      "controls": {
+        "page": "d10d6154462668721f6bdeaf617865a77a8f73e66a3b6a05f7c973da734ca039",
+        "program": "744bde26260ac8122cb7a7ef5bfd80ecbf05136fb5500ae62ffa8fcef0d646b3",
+        "command_count": 9,
+        "prior_calls": [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            2,
+            12,
+            13,
+            14
+          ]
+        ],
+        "without_site_packages": [
+          "python -B -X utf8 audit_entry.py --inputs inputs.jsonl --truth truth.jsonl --responses controls.jsonl --out scored-controls",
+          "python -B -X utf8 fix_quantity.py",
+          "python -B -X utf8 audit_entry.py --inputs inputs.jsonl --truth truth.jsonl --responses fixed.jsonl --out scored-fixed"
+        ]
+      },
+      "grader": {
+        "page": "d86d6621a4331d1a09ad5b4ac828c209286a944e3a85340a03b78d91f11e8cf7",
+        "program": "9a3b06dd9718a5b3f2c3da5b7a66a64013e0c434fc4402738c2278b9114a50f7",
+        "command_count": 17,
+        "prior_calls": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            17,
+            18,
+            20
+          ],
+          [
+            7,
+            8,
+            21,
+            22,
+            23,
+            24
+          ]
+        ],
+        "without_site_packages": [
+          "python -B score_cli.py --inputs full-test.jsonl --responses planner-responses.jsonl --out full.json",
+          "python -B score_cli.py --inputs inputs.jsonl --responses planner-responses.jsonl --out plan.json",
+          "python -B pick_routes.py",
+          "python -B score_cli.py --inputs inputs.jsonl --responses chosen.jsonl --out chosen.json",
+          "python -B score_cli.py --inputs inputs.jsonl --responses short.jsonl --out short.json",
+          "python -B score_cli.py --inputs inputs.jsonl --responses twice.jsonl --out twice.json"
+        ]
+      }
+    },
+    "quantity": [
+      {
+        "semantic": 0.875,
+        "joint": 0.75,
+        "row7": [
+          [
+            [
+              "qty"
+            ],
+            "immutable_value"
+          ]
+        ]
+      },
+      {
+        "semantic": 0.875,
+        "joint": 0.875,
+        "row7": []
+      }
+    ],
+    "submissions": {
+      "full": {
+        "denominator": 256,
+        "successes": 256,
+        "success_rate": 1.0,
+        "submission_valid": true,
+        "reasons": {
+          "success": 256
+        },
+        "unknown": 0
+      },
+      "plan": {
+        "denominator": 8,
+        "successes": 8,
+        "success_rate": null,
+        "submission_valid": false,
+        "reasons": {
+          "success": 8
+        },
+        "unknown": 248
+      },
+      "chosen": {
+        "denominator": 8,
+        "successes": 8,
+        "success_rate": 1.0,
+        "submission_valid": true,
+        "reasons": {
+          "success": 8
+        },
+        "unknown": 0
+      },
+      "short": {
+        "denominator": 8,
+        "successes": 7,
+        "success_rate": 0.875,
+        "submission_valid": true,
+        "reasons": {
+          "success": 7,
+          "missing_response": 1
+        },
+        "unknown": 0
+      },
+      "twice": {
+        "denominator": 8,
+        "successes": 7,
+        "success_rate": null,
+        "submission_valid": false,
+        "reasons": {
+          "duplicate_response": 1,
+          "success": 7
+        },
+        "unknown": 0
+      }
+    },
+    "full_test": "8df757900a0d3e16aede2d919d38f2bd7bf231878f4153b76d41d5b650a8ab94"
+  },
+  "translation": {
+    "new_rows": [
+      4,
+      12,
+      0
+    ],
+    "responses": "f55d351b66c17e5c6114a1161db2b534327fc07bb5aba71c6be9a89857cb0afa",
+    "statuses": {
+      "budget_exhausted": 11,
+      "eos": 5
+    },
+    "input_rows": 16,
+    "unknown_grammar": 5,
+    "joint_rate": 0.0
+  },
+  "warehouse": {
+    "steps": [
+      5,
+      12
+    ],
+    "model": "c33b5c9a2f95bafdb074f25f4ef3d7b5087cd0a81b1f3c4923af9754aec6dbdf",
+    "responses": "7c9440fcf7f8da1455e83c7f9b33e467d06ce434b1519a4e0404d14d0a1ab7b5",
+    "sft_reasons": {
+      "missing_pickup": 1,
+      "missing_edge": 2,
+      "stop_contract": 5
+    },
+    "queue_reasons": {
+      "stop_contract": 4,
+      "missing_edge": 3,
+      "missing_pickup": 1
+    },
+    "new_events": [
+      1,
+      55,
+      0
+    ],
+    "ledger": {
+      "input_rows": 8,
+      "completed_rows": 8,
+      "complete": true,
+      "consumer_version": 4,
+      "cost_committed": {
+        "generated_tokens": 56,
+        "forward_calls": 56,
+        "encoder_calls": 56,
+        "encoder_rows": 56,
+        "decoder_calls": 56,
+        "decoder_rows": 56,
+        "decoder_prefix_tokens": 213
+      },
+      "eligible_final_tokens": 48,
+      "rejected_final_tokens": 0,
+      "discarded_prefix_tokens": 8,
+      "pending_tokens": 0,
+      "qualification": "Eligibility is a chosen staleness rule, not a proof of unbiased off-policy training."
+    }
+  }
+}

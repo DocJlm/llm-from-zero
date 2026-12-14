@@ -77,6 +77,8 @@
 
 评分按所有注册输入计分母。漏答、异常、缺STOP和超预算都不能被跳过；重复响应或未知身份会让提交总率失效。合法绕行仍可成功，成功率与行动成本分别报告。
 
+[把同一份答卷交给两张试卷](#two-test-sets)，可以直接看到缺答、重复和题号不匹配各怎样记分。
+
 ## 3. 小Transformer究竟看见了什么
 
 模型输入用预先声明的82个符号表示节点、边、起终点、取货顺序和预算。它不看题号或隐藏答案，也不调用搜索器。两层编码器、两层解码器、宽度64、4个注意力头、前馈宽度256，actor共有261003参数；独立critic有260353参数。
@@ -125,16 +127,98 @@ PPO最小化负的裁剪目标，默认概率比范围为0.8–1.2；value损失
 
 ## 7. 运行入口与资源账
 
-先下载[源码、配置与数据包](/labs/157-warehouse-route/warehouse-source-v2.zip)，解压后进入`labs/157-warehouse-route`。数据/评分/精确基线只用Python标准库；神经部分需要PyTorch和NumPy，包内说明列出已验证运行时和所有实际入口。
+### 八题都对，为什么没有总分？ {#two-test-sets}
 
-```powershell
+先下载[源码、配置与数据包](/labs/157-warehouse-route/warehouse-source-v2.zip)，解压后找到 `labs/157-warehouse-route`。下文称这里为主目录。只想用 Python 标准库打分，可以把[独立评分包](/labs/157-warehouse-route/warehouse-score-v2.zip)解压到另一个空目录。它只提供评分程序，需要自己给它试卷和答卷。
+
+从主目录复制三个文件到评分包里，与 `score_cli.py` 放在一起。前两个文件同名，复制第一份时就给它改名，防止被第二份盖掉。
+
+| 从主目录取哪个文件 | 在评分包里的名字 |
+| --- | --- |
+| `data-v1/full/test/inputs.jsonl` | `full-test.jsonl` |
+| `data-v1/diagnostic/test/inputs.jsonl` | `inputs.jsonl` |
+| `baselines-v1/test/planner-responses.jsonl` | `planner-responses.jsonl` |
+
+第一份试卷有 256 道题，第二份从中取了 8 道。答卷由精确规划器生成，覆盖整份大试卷。在评分包里先换试卷，保持答卷不动。
+
+~~~powershell
+python -B score_cli.py --inputs full-test.jsonl --responses planner-responses.jsonl --out full.json
+python -B score_cli.py --inputs inputs.jsonl --responses planner-responses.jsonl --out plan.json
+~~~
+
+打开 `plan.json`。逐题都能找到正确路线，`successes` 是 8。接着看 `unknown_ids`。从 `test-0008` 开始，有 248 个题号没有出现在这张小试卷上。评分器保留逐题结果，同时把 `submission_valid` 记为假，把 `success_rate` 留为 `null`。这能帮你发现选错数据文件的情况。
+
+把下面的程序保存为评分包里的 `pick_routes.py`。它按题号挑选答案，然后分别少交一条、重复交一条。先猜哪一份会有总分。
+
+~~~python
+import json
+from pathlib import Path
+
+def read_rows(name):
+    lines = Path(name).read_text(encoding="utf-8").splitlines()
+    return [json.loads(line) for line in lines]
+
+def save(name, rows):
+    with Path(name).open("x", encoding="utf-8") as out:
+        for row in rows:
+            print(json.dumps(row), file=out)
+
+wanted = {row["id"] for row in read_rows("inputs.jsonl")}
+answers = read_rows("planner-responses.jsonl")
+chosen = [row for row in answers if row["id"] in wanted]
+save("chosen.jsonl", chosen)
+save("short.jsonl", chosen[:-1])
+save("twice.jsonl", chosen + chosen[:1])
+~~~
+
+~~~powershell
+python -B pick_routes.py
+python -B score_cli.py --inputs inputs.jsonl --responses chosen.jsonl --out chosen.json
+python -B score_cli.py --inputs inputs.jsonl --responses short.jsonl --out short.json
+python -B score_cli.py --inputs inputs.jsonl --responses twice.jsonl --out twice.json
+~~~
+
+<details class="check-question"><summary>漏交和重复交，为什么一个有分、一个没分？</summary>
+
+先看 `chosen.json`。8 道题各有一条正确路线，成功率为 1。再看 `short.json`。漏交的题记作 `missing_response`，它仍在分母里，所以是 7/8。最后看 `twice.json`。同一题有两份回答，评分器不替提交者挑一份。即使它们完全相同，整份提交也失效。这里仍能查到另外 7 道题成功，却不能拿 7/8 当总分。
+
+另一个例子是[预约通知里的第七条回答](./reservation-translation#score-controls)。那里的题号对上了，还要检查通知中的数字和供程序读取的数量是否一致。
+
+</details>
+
+### 不训练，比较两份现成的模型输出 {#inference-packages}
+
+把[诊断模型推理包](/labs/157-warehouse-route/warehouse-neural-v2.zip)与[版本队列包](/labs/157-warehouse-route/warehouse-prefix-queue-v2.zip)分别解压到两个空目录。把刚才 8 道题的 `inputs.jsonl` 各复制一份到这两个目录，无需复制规划器的回答。推理需要 PyTorch 和 NumPy。
+
+先进入能看到 `sft.pt` 的目录，计算一个固定模型给出的路线，再评分。
+
+~~~powershell
+python -B neural_infer.py --model sft.pt --inputs inputs.jsonl --out predictions
+python -B score_cli.py --inputs inputs.jsonl --responses predictions/responses.jsonl --out score.json
+~~~
+
+再切换到能看到 `policies` 的队列包目录。先只走一个事件。打开 `queue/summary.json`，此时已生成一个词元，完成的路线仍是 0 条。再去掉事件限制，继续运行。
+
+~~~powershell
+python -B prefix_queue_cli.py --policies policies/manifest.json --inputs inputs.jsonl --out queue --max-events 1
+python -B prefix_queue_cli.py --policies policies/manifest.json --inputs inputs.jsonl --out queue
+python -B score_cli.py --inputs inputs.jsonl --responses queue/responses.jsonl --out score.json
+~~~
+
+两个目录各有自己的 `score.json`。固定模型和版本队列的成功率都是 0/8，却没有出现刚才的 `null`。提交本身符合约定，路线全没走对。展开 `reasons`，固定模型有 5 道题没满足停止规则，队列有 4 道。单看总分会丢掉这一处差别。
+
+### 重新训练并从第 5 步接着跑 {#resume-sft}
+
+回到主目录，确认这里能看到 `test_routes.py` 和 `configs`。前两条命令检查规则和训练计划。后四条运行一次很短的 CPU 训练、推理和评分。首次执行时，`runs/my-sft`、`results/my-sft` 和 `results/my-score.json` 都应当还不存在。
+
+~~~powershell
 python -B test_routes.py
 python -B run_plan.py --verify plans/full-cpu-v1.json
 python -B neural_train_cli.py --config configs/diagnostic-sft.json --out runs/my-sft --until 5
 python -B neural_train_cli.py --config configs/diagnostic-sft.json --out runs/my-sft --until 12 --resume
 python -B neural_infer.py --model runs/my-sft/model.pt --inputs data-v1/diagnostic/test/inputs.jsonl --out results/my-sft
 python -B score_cli.py --inputs data-v1/diagnostic/test/inputs.jsonl --responses results/my-sft/responses.jsonl --out results/my-score.json
-```
+~~~
 
 `--until 5`只提前暂停，总预算仍是配置里的12。源码、数据、配置或初始化变化会拒绝恢复。完整CPU计划是21配置、147条命令：三seed各SFT1000、六个PPO条件各500次策略更新，global32/micro2，每50步验证。目前完整seed一个也没完成，因此完整三seed均值为空；seed17的12步诊断不能抵扣完整seed17。
 
@@ -148,7 +232,7 @@ python -B score_cli.py --inputs data-v1/diagnostic/test/inputs.jsonl --responses
 
 若DDP平均梯度，每rank把本rank损失和乘world size，再除以所有rank和累积微批的有效token总数。不能先按本地token数平均后再平均。FP32参数、梯度、Adam两矩按16B/参数粗算，actor＋critic约8341696字节；激活、轨迹、通信和冻结生成副本另计。它不是已测峰值，也不是硬件费用估计。
 
-还可下载[独立评分包](/labs/157-warehouse-route/warehouse-score-v2.zip)、[三个诊断actor推理包](/labs/157-warehouse-route/warehouse-neural-v2.zip)、[真实版本队列包](/labs/157-warehouse-route/warehouse-prefix-queue-v2.zip)。检查结果分别见[数据清单](/labs/157-warehouse-route/dataset-manifest.json)、[恢复对比](/labs/157-warehouse-route/diagnostic-comparison.json)、[分项报告](/labs/157-warehouse-route/run-report.json)、[完整命令计划](/labs/157-warehouse-route/full-cpu-plan.json)、[虚拟调度](/labs/157-warehouse-route/virtual-schedule.json)、[队列账本](/labs/157-warehouse-route/queue-summary.json)、[分组采样](/labs/157-warehouse-route/group-summary.json)和[行为概率复核](/labs/157-warehouse-route/probability-replay.json)。[下载摘要](/labs/157-warehouse-route/download-manifest-v3.json)用于核文件，不能代替阅读正文与检查结果。
+可以单独核对[数据清单](/labs/157-warehouse-route/dataset-manifest.json)、[恢复对比](/labs/157-warehouse-route/diagnostic-comparison.json)、[分项报告](/labs/157-warehouse-route/run-report.json)、[完整命令计划](/labs/157-warehouse-route/full-cpu-plan.json)、[虚拟调度](/labs/157-warehouse-route/virtual-schedule.json)、[队列账本](/labs/157-warehouse-route/queue-summary.json)、[分组采样](/labs/157-warehouse-route/group-summary.json)和[行为概率复核](/labs/157-warehouse-route/probability-replay.json)。[下载摘要](/labs/157-warehouse-route/download-manifest-v3.json)用于核文件，不能代替阅读正文与检查结果。
 
 ## 8. 自己核一次边界
 
