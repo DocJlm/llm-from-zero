@@ -62,14 +62,14 @@
 
 先读[混元Large专题](/zh-cn/models/hunyuan-large)和[原文带读](/zh-cn/papers/hunyuan-large)。[下载完整实验包](/labs/145-expert-cache/expert-cache-v1.zip)，解压进入`145-expert-cache`目录。也可先看[原始讲解](/labs/145-expert-cache/README.md.txt)、[逐文件SHA](/labs/145-expert-cache/SHA256SUMS.txt)、[代码](/labs/145-expert-cache/model.py.txt)与[冻结成绩](/labs/145-expert-cache/score-v2/results.json)。包内已有结果作为对照，示例命令统一写入新名称。
 
-只有 Python 标准库也能生成数据、核对路由、重算资源与冻结输出的评分。训练和重新生成需要 PyTorch、NumPy。验收环境为 Python 3.13.7、PyTorch 2.9.1 CPU、NumPy 2.3.5；其他组合先运行检查入口。以下命令都在本目录执行，输出目录必须尚不存在。包内已有带版本号的证据目录；先重算到新的目录：
+只有 Python 标准库也能生成数据、核对路由、重算资源与冻结输出的评分。训练和重新生成需要 PyTorch、NumPy。验收环境为 Python 3.13.7、PyTorch 2.9.1 CPU、NumPy 2.3.5；其他组合先运行检查入口。下面的命令都在解压后的 `145-expert-cache` 里执行。第一次运行前，确认这里还没有 `my-run`。第一条命令会创建它。以后带 `my-run/` 的路径放你这次的结果，旁边原有的文件留作对照。重做整套练习时，把所有命令里的 `my-run` 一起改成一个新名字。
 
 ```powershell
-python -B build-data.py --out my-data
-python -B check-data.py --data my-data --out my-data-check
-python -B check-routing.py --out my-routing-check
-python -B check-reference.py --out my-reference-check
-python -B estimate.py --out my-estimate
+python -B build-data.py --out my-run/data-v2
+python -B check-data.py --data my-run/data-v2 --out my-run/data-check
+python -B check-routing.py --out my-run/routing
+python -B check-reference.py --out my-run/reference
+python -B estimate.py --out my-run/estimate
 ```
 
 这些命令不训练模型。`check-reference.py`只核字节编码、目标掩码和参数/缓存算式；世界答案与路由分别由前两种检查负责。
@@ -110,8 +110,8 @@ python -B estimate.py --out my-estimate
 默认4层、每2层共用一个KV来源。每组首层计算键值，组内同时共享键归一化和位置变换；查询归一化逐层独立。这样才能把同一模型的两种存储方式作等价对照：`shared`只保存每组一份，`duplicate`故意给每层复制一份。
 
 ```powershell
-python -B check-cache.py --out my-cache-check
-python -B check-model.py --out my-model-check
+python -B check-cache.py --out my-run/cache
+python -B check-model.py --out my-run/model
 ```
 
 缓存记录模型/配置/词表身份、请求键、mask、长度、各组K/V和每层路由状态。每个新位置只向一个来源追加一次。同组后续层复用本次结果，不能再次追加。
@@ -132,23 +132,41 @@ $$
 
 频率项不求导，概率项求导。`check-model.py`比较λ=0和0.03，确认回答CE相同、路由器梯度改变；控制输入另使四个路由专家都得到非零梯度。两参数组为157664个其他/共享参数、393216个路由专家参数。默认专家学习率乘0.31，属于本实验设置，不能用它解决原报告比值方向的疑点。
 
-短诊断和完整训练分开运行。下面总共只计划6步；`--stop-after 2`是同一6步余弦计划的暂停点，不能改成`--updates 2`后再接另一计划：
+设想训练在第 2 步后中断。怎样知道接下来走的还是同一条路？跑两遍同样的 6 步计划。第一遍一口气走完。第二遍先用 `--stop-after 2` 暂停，再从保存的状态走完余下 4 步。三条命令都写 `--updates 6`，学习率才会按同一条余弦曲线变化。
 
 ```powershell
-python -B train.py --data my-data --updates 6 --batch 2 --save-every 3 --out my-full
-python -B train.py --data my-data --updates 6 --batch 2 --save-every 3 --stop-after 2 --out my-paused
-python -B train.py --data my-data --updates 6 --batch 2 --save-every 3 --resume my-paused/checkpoint.pt --out my-resumed
+python -B train.py --data my-run/data-v2 --updates 6 --batch 2 --save-every 3 --out my-run/train-full-v2
+python -B train.py --data my-run/data-v2 --updates 6 --batch 2 --save-every 3 --stop-after 2 --out my-run/train-paused-v2
+python -B train.py --data my-run/data-v2 --updates 6 --batch 2 --save-every 3 --resume my-run/train-paused-v2/checkpoint.pt --out my-run/train-resumed-v2
 ```
 
-保存模型、优化器、余弦计划参数/步数、各组学习率、数据游标、Python/NumPy/Torch RNG及数据/源码/词表身份。已执行连续6步与2+4恢复，整个状态树和逐步日志精确相同。ZIP序列化文件名不同会改变文件SHA，状态树SHA才用于这个等价检查。恢复校验和只能检测误改，不能认证第三方检查点。
+打开 `my-run/train-resumed-v2/summary.json`。其中 `step` 表示走到了第几步，`optimizer_updates_this_invocation` 表示这次启动又走了几步。先猜三个目录里这两个数各是多少，再对照文件。
+
+<details class="check-question"><summary>为什么恢复记录里同时出现 6 和 4？</summary>
+
+按命令顺序看三次运行。“到达”读 `step`，“新增”读本次更新次数。
+
+| 运行 | 到达 | 新增 |
+| --- | ---: | ---: |
+| 连续 | 6 | 6 |
+| 暂停 | 2 | 2 |
+| 恢复 | 6 | 4 |
+
+三次启动总计做了 12 次更新。两条训练路线各到第 6 步。把左列的 6、2、6 相加会把暂停前的两步再算一遍。把右列的 12 当成一个模型连续训练的步数，又会把对照组也算进去。
+
+[运行摘要](/labs/145-expert-cache/execution-summary-v1.json)里的 `totals_including_failures.updates` 还要大，等于 17。除了上面的 12 次，早期一次运行在写检查点时出错，此前已更新 3 次。读取隔离检查和单独解包检查又各做了 1 次。这个合计用于核算工作量。
+
+</details>
+
+[Lab144 暂停后的请求数](./proof-population#pause-after-one-round)也有同样的区别。只看步数还不够。打开三个目录的 `metrics.jsonl`。把暂停的两行与恢复的四行依次接起来，比较它们与连续训练六行的题号、学习率和损失。还要核对模型、优化器、数据游标和随机数状态。不同的序列化文件名可能改变文件摘要，后面会直接比较状态树。只载入自己生成的检查点。
 
 ## 6. 保存真正生成的内容，让评分独立重算 {#generation-score}
 
 ```powershell
-python -B generate.py --data my-data --checkpoint my-full/checkpoint.pt --out my-generated
-python -B generate.py --data my-data --checkpoint my-full/checkpoint.pt --stop-after 4 --out my-gen-paused
-python -B generate.py --data my-data --checkpoint my-full/checkpoint.pt --resume my-gen-paused/generation.pt --out my-gen-resumed
-python -B evaluate.py --data my-data --samples my-generated/samples.json --out my-score
+python -B generate.py --data my-run/data-v2 --checkpoint my-run/train-full-v2/checkpoint.pt --out my-run/generate-full-v2
+python -B generate.py --data my-run/data-v2 --checkpoint my-run/train-full-v2/checkpoint.pt --stop-after 4 --out my-run/generate-paused-v2
+python -B generate.py --data my-run/data-v2 --checkpoint my-run/train-full-v2/checkpoint.pt --resume my-run/generate-paused-v2/generation.pt --out my-run/generate-resumed-v2
+python -B evaluate.py --data my-run/data-v2 --samples my-run/generate-full-v2/samples.json --out my-run/score
 ```
 
 默认抽取测试集前6题、每题最多8个输出词元，以温度1和固定CPU采样器生成。其缓存保存已消费前缀；最后一个刚输出词元要在下一次前向才进入缓存，长度是“输入长度+输出数量−1”。恢复同时核请求、前缀、已输出token、采样器状态与计数。
@@ -156,16 +174,24 @@ python -B evaluate.py --data my-data --samples my-generated/samples.json --out m
 已完成的短诊断共生成44词元，连续生成与“4词元后保存再恢复”的最终状态树及`samples.json`字节一致。6题正确0题、可解析0题，其中1道无答案题也未答对；每道失败都进入分母。这是第一次测试世界的6种题型，不是全部384道测试题，更不是混元Large成绩。评分重算不导入Torch，也不会生成新答案：
 
 ```powershell
-python -B evaluate.py --data data-v2 --samples generate-full-v2/samples.json --out my-frozen-score
+python -B evaluate.py --data data-v2 --samples generate-full-v2/samples.json --out my-run/frozen-score
 ```
 
-`check-recovery.py`额外核26种错误检查点及真实读取隔离。它需要重新生成本地`.pt`，下载包不附检查点：先用`data-v2`分别生成命名为`train-full-v2`、`train-paused-v2`、`train-resumed-v2`和三个`generate-*-v2`的新运行目录（将包内同名JSON证据复制到别处保存），再传`--root . --out my-recovery-check`。不要覆盖已有证据；更方便的是另建空工作目录，复制源码与数据后运行这些命令。
+### 把两条训练路线和两条生成路线放在一起查 {#compare-runs}
+
+只做了冻结评分的读者可以先跳过这一步。要运行它，先做完第 1 节的数据生成、第 5 节的三次训练和本节的三次生成。检查程序会去 `--root` 指定的目录下找 `data-v2`、三个 `train-*` 和三个 `generate-*` 目录。打开 `my-run/train-full-v2` 应该能看到自己生成的 `checkpoint.pt`。包内那份同名参考目录只提供了日志和摘要。
+
+```powershell
+python -B check-recovery.py --root my-run --out my-run/recovery
+```
+
+打开 `my-run/recovery/results.json`。训练状态树和逐步记录分别看 `training_full_payload_exact`、`training_metrics_exact`。生成状态树和逐字节的输出比较分别看 `generation_full_payload_exact`、`generation_samples_bytes_exact`。四项都应为 `true`。再看程序拒绝的 26 个错误样例，以及 `guarded_generation_reads` 中生成时读过的数据文件。检查本身还会单独做一步训练和一次短生成。模型可以两次生成同样的错误答案。要判断答对了几题，仍然要看 `my-run/score/results.json`。
 
 ## 7. 把完整实验和资源边界写清 {#full-design}
 
-完整方案在 [完整实验设计](#full-design)：三种路由、三种学习率倍率、共享/复制/独立KV架构、三个seed和CPU至8GPU。单进程CPU与单CUDA入口已实现；DDP和专家并行是带损失、通信和恢复合同的扩展设计，目前没有`torchrun`入口。GPU训练和三个seed各1000步未执行，没有相应曲线。
+完整实验分别改变路由规则、专家学习率倍率和键值缓存架构，每种设置用三个随机种子。下面从 CPU 的单进程实验讲到 8 张 GPU 的设计。现有程序可直接运行单进程 CPU 和单卡 CUDA。数据并行与专家并行部分给出损失计算、通信和恢复的设计，尚无 `torchrun` 入口。
 
-默认完整单进程命令为`python -B train.py --data my-data --out my-training`：1000更新、batch32、每100步验证/保存。单GPU在同一命令上显式加`--device cuda --precision bf16`，程序检查支持情况；不支持BF16时选FP32。先完成CPU诊断，再决定是否运行完整训练。
+默认完整单进程命令为`python -B train.py --data my-run/data-v2 --out my-training`：1000更新、batch32、每100步验证/保存。单GPU在同一命令上显式加`--device cuda --precision bf16`，程序检查支持情况；不支持BF16时选FP32。先完成CPU诊断，再决定是否运行完整训练。
 
 FP32参数、梯度、两份Adam动量共8814080字节；当前BF16自动混合精度仍保留FP32参数与优化器状态，没有另加一份FP32主权重。batch32×256位置时，共享/复制K/V分别4/8MiB，单层注意力分数矩阵32MiB。这些是公式项，未包括所有激活、自动求导保存值、临时空间和分配器，不能相加后承诺“总共只需这些内存”。
 
@@ -197,7 +223,7 @@ C：专家倍率1、0.31、`3.225806451612903`如何影响损失和负载。除�
 
 先固定倍率和架构比较三路由，再固定路由比较三倍率，再研究独立KV架构，避免一开始将所有变量同时改变。每100步验证并保存；最终训练状态单独保存。每seed输出原始JSONL、验证CE、梯度范数、各组lr、有效/专家行数。三seed报告均值、标准差和每seed原值。无改善、非有限值或失败停机照实保留，不补画未运行曲线。
 
-单进程命令：`python -B train.py --data my-data --out full-seed145 --seed 145`。改变路由/容量用完整JSON配`--config`，改变倍率用`--expert-multiplier`。现有6步诊断只验证入口和恢复，不是上述完整计划成绩。固定设置下先跑2步暂停时，仍传`--updates 1000 --stop-after 2`；恢复保留1000步计划。
+单进程命令：`python -B train.py --data my-run/data-v2 --out full-seed145 --seed 145`。改变路由/容量用完整JSON配`--config`，改变倍率用`--expert-multiplier`。现有6步诊断只验证入口和恢复，不是上述完整计划成绩。固定设置下先跑2步暂停时，仍传`--updates 1000 --stop-after 2`；恢复保留1000步计划。
 
 ### 5. 保存、生成与包外复算
 
@@ -227,12 +253,11 @@ DDP默认平均各rank梯度；若本地答案目标数不同，直接平均本�
 
 第二阶段才做专家并行：共享专家复制，路由专家按编号分rank；发送有效token及原位置、权重、逆置换索引，all-to-all后执行专家，再逆置换聚合，反向通信相应对应。E=4不足以均分到8卡，8卡实验须明确专家复制组或另设E=8并重新训练，不能虚称8份独立专家。原逐样本容量可以维持；若改为跨rank全局容量是另一实验。KV来源组与专家分区无直接等同关系。
 
-### 8. 验收与研究边界
+### 8. 先确定两次运行在比较什么
 
-必要验收：世界/标签隔离、独立解释器、有限路由与负例、参数公式、真实梯度与辅助项、全前向/增量/共享/复制/恢复一致、错误checkpoint拒绝、生成读取封锁、冻结评分、包外路径和覆盖拒绝。浮点容差与原样失败分开记录。只有实际运行的检查可以写通过。
+如果两次输出不同，先对齐题号、输入词元、专家接收记录和暂停前的样本顺序，再比较缓存与模型状态。检查全序列与分步计算时要列出浮点容差。核对同一条确定性训练路线的恢复时，按[两条路线对照](#compare-runs)逐项比较，保留第一个不同的位置。
 
-本批完成原创CPU短诊断；完整三seed训练、单CUDA、DDP/专家并行保持上述设计，无相应运行成绩。上游Large的Flash、vLLM、TRT存储行为及0.31方向仍未知。此实验没有加载原模型权重、训练原模型或调用生成API。可回到[模型专题](/zh-cn/models/hunyuan-large)和[原文带读](/zh-cn/papers/hunyuan-large)，对照原论文假设与本实验采用的规则。
-
+这里的测量来自本书小模型的 CPU 短运行。完整的三个随机种子、单卡 CUDA 和多卡训练仍是实验设计。回到[模型专题](/zh-cn/models/hunyuan-large)和[原文带读](/zh-cn/papers/hunyuan-large)时，请把本实验的倍率设置、缓存实现同原论文公开的信息分开。原模型在各推理后端怎样存放共享缓存、0.31 的比值方向，仍需各自的来源证据。
 
 交互可用[独立参考](/labs/145-expert-cache/interactive-reference-v1.json)和[计算源码](/labs/145-expert-cache/interactive-calculation.mjs.txt)重算；实际检查范围见[运行摘要](/labs/145-expert-cache/execution-summary-v1.json)。
 

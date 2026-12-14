@@ -1,0 +1,720 @@
+{
+  "validator": "e0fceb4803437f3b99ff6a624204723cab0114b2579808445a72222505f9ec0e",
+  "replay": {
+    "runner": "5d6181c5aa23a9cb97aed9fccf5afee87b4a0cae73be992422c93eade25d22db",
+    "python_torch": "3.13.7 2.9.1+cpu",
+    "runs": {
+      "144-proof-population": [
+        {
+          "label": "g3",
+          "args": [
+            "neural/train.py",
+            "--data",
+            "data-v2",
+            "--stage",
+            "G",
+            "--updates",
+            "3",
+            "--global-batch",
+            "2",
+            "--dev-problems",
+            "2",
+            "--out",
+            "my-g3"
+          ],
+          "exit": 0,
+          "without_site_packages": false,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "v3",
+          "args": [
+            "neural/train.py",
+            "--data",
+            "data-v2",
+            "--stage",
+            "V",
+            "--source",
+            "my-g3/checkpoint.pt",
+            "--corpus",
+            "neural/corpus-v1",
+            "--updates",
+            "3",
+            "--global-batch",
+            "2",
+            "--dev-problems",
+            "1",
+            "--out",
+            "my-v3"
+          ],
+          "exit": 0,
+          "without_site_packages": false,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "f3",
+          "args": [
+            "neural/train.py",
+            "--data",
+            "data-v2",
+            "--stage",
+            "F",
+            "--source",
+            "my-g3/checkpoint.pt",
+            "--verifier",
+            "my-v3/checkpoint.pt",
+            "--corpus",
+            "neural/corpus-f1",
+            "--updates",
+            "3",
+            "--global-batch",
+            "2",
+            "--dev-problems",
+            "1",
+            "--out",
+            "my-f3"
+          ],
+          "exit": 0,
+          "without_site_packages": false,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "patch3",
+          "args": [
+            "neural/train-online-roles.py",
+            "--data",
+            "data-v2",
+            "--stage",
+            "PATCH",
+            "--source",
+            "my-f3/checkpoint.pt",
+            "--corpus",
+            "neural/online-role-data-v2",
+            "--updates",
+            "3",
+            "--global-batch",
+            "2",
+            "--out",
+            "my-patch3"
+          ],
+          "exit": 0,
+          "without_site_packages": false,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "rank3",
+          "args": [
+            "neural/train-online-roles.py",
+            "--data",
+            "data-v2",
+            "--stage",
+            "RANK",
+            "--source",
+            "my-v3/checkpoint.pt",
+            "--corpus",
+            "neural/online-role-data-v2",
+            "--updates",
+            "3",
+            "--global-batch",
+            "2",
+            "--out",
+            "my-rank3"
+          ],
+          "exit": 0,
+          "without_site_packages": false,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "full",
+          "args": [
+            "neural/search-online.py",
+            "--data",
+            "data-v2",
+            "--config",
+            "neural/configs/online-small.json",
+            "--split",
+            "test",
+            "--limit",
+            "2",
+            "--g",
+            "my-g3/checkpoint.pt",
+            "--v",
+            "my-v3/checkpoint.pt",
+            "--f",
+            "my-f3/checkpoint.pt",
+            "--patch",
+            "my-patch3/checkpoint.pt",
+            "--rank",
+            "my-rank3/checkpoint.pt",
+            "--out",
+            "my-full"
+          ],
+          "exit": 0,
+          "without_site_packages": false,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "paused",
+          "args": [
+            "neural/search-online.py",
+            "--data",
+            "data-v2",
+            "--config",
+            "neural/configs/online-small.json",
+            "--split",
+            "test",
+            "--limit",
+            "2",
+            "--g",
+            "my-g3/checkpoint.pt",
+            "--v",
+            "my-v3/checkpoint.pt",
+            "--f",
+            "my-f3/checkpoint.pt",
+            "--patch",
+            "my-patch3/checkpoint.pt",
+            "--rank",
+            "my-rank3/checkpoint.pt",
+            "--stop-after-round",
+            "1",
+            "--out",
+            "my-paused"
+          ],
+          "exit": 0,
+          "without_site_packages": false,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "resumed",
+          "args": [
+            "neural/search-online.py",
+            "--data",
+            "data-v2",
+            "--config",
+            "neural/configs/online-small.json",
+            "--split",
+            "test",
+            "--limit",
+            "2",
+            "--g",
+            "my-g3/checkpoint.pt",
+            "--v",
+            "my-v3/checkpoint.pt",
+            "--f",
+            "my-f3/checkpoint.pt",
+            "--patch",
+            "my-patch3/checkpoint.pt",
+            "--rank",
+            "my-rank3/checkpoint.pt",
+            "--resume",
+            "my-paused/checkpoint.json",
+            "--out",
+            "my-resumed"
+          ],
+          "exit": 0,
+          "without_site_packages": false,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "evaluation",
+          "args": [
+            "neural/evaluate-online.py",
+            "--data",
+            "data-v2",
+            "--run",
+            "my-full",
+            "--out",
+            "my-evaluation"
+          ],
+          "exit": 0,
+          "without_site_packages": false,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "replay",
+          "args": [
+            "neural/search-online.py",
+            "--data",
+            "data-v2",
+            "--config",
+            "neural/configs/online-small.json",
+            "--split",
+            "test",
+            "--limit",
+            "2",
+            "--replay",
+            "my-full/checkpoint.json",
+            "--out",
+            "my-replay"
+          ],
+          "exit": 0,
+          "without_site_packages": false,
+          "overwrite_preserved": null
+        }
+      ],
+      "145-expert-cache": [
+        {
+          "label": "build",
+          "args": [
+            "build-data.py",
+            "--out",
+            "outside-data"
+          ],
+          "exit": 0,
+          "without_site_packages": true,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "data",
+          "args": [
+            "check-data.py",
+            "--data",
+            "outside-data",
+            "--out",
+            "outside-data-check"
+          ],
+          "exit": 0,
+          "without_site_packages": true,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "routing",
+          "args": [
+            "check-routing.py",
+            "--out",
+            "outside-routing"
+          ],
+          "exit": 0,
+          "without_site_packages": true,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "reference",
+          "args": [
+            "check-reference.py",
+            "--out",
+            "outside-reference"
+          ],
+          "exit": 0,
+          "without_site_packages": true,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "estimate",
+          "args": [
+            "estimate.py",
+            "--out",
+            "outside-estimate"
+          ],
+          "exit": 0,
+          "without_site_packages": true,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "frozen-score",
+          "args": [
+            "evaluate.py",
+            "--data",
+            "outside-data",
+            "--samples",
+            "generate-full-v2/samples.json",
+            "--out",
+            "outside-frozen-score"
+          ],
+          "exit": 0,
+          "without_site_packages": true,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "overwrite",
+          "args": [
+            "build-data.py",
+            "--out",
+            "outside-data"
+          ],
+          "exit": 1,
+          "without_site_packages": true,
+          "overwrite_preserved": 6
+        },
+        {
+          "label": "train",
+          "args": [
+            "train.py",
+            "--data",
+            "outside-data",
+            "--out",
+            "outside-train",
+            "--updates",
+            "1",
+            "--batch",
+            "2"
+          ],
+          "exit": 0,
+          "without_site_packages": false,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "generate",
+          "args": [
+            "generate.py",
+            "--data",
+            "outside-data",
+            "--out",
+            "outside-generate",
+            "--checkpoint",
+            "outside-train/checkpoint.pt",
+            "--limit",
+            "2",
+            "--max-new",
+            "2"
+          ],
+          "exit": 0,
+          "without_site_packages": false,
+          "overwrite_preserved": null
+        },
+        {
+          "label": "live-score",
+          "args": [
+            "evaluate.py",
+            "--data",
+            "outside-data",
+            "--samples",
+            "outside-generate/samples.json",
+            "--out",
+            "outside-live-score"
+          ],
+          "exit": 0,
+          "without_site_packages": true,
+          "overwrite_preserved": null
+        }
+      ]
+    }
+  },
+  "results": {
+    "144-proof-population": {
+      "lesson": "24aae864918f0458158d21fcb5ea6842ee96f14e1ca18271fbd9e7772de20abb",
+      "summary": "aeea647d2101492b66701ca02c5dac25b93624a8b23d690dfe1d4c0f75cc6db0",
+      "zip": "f2362c25c995dc1eed38fcc4e6507e6ef8c895aa854c4691d6d58441680d1272",
+      "table_lines": 127,
+      "portable": {
+        "stages": [
+          "G",
+          "V",
+          "F",
+          "PATCH",
+          "RANK"
+        ],
+        "updates_each": 3,
+        "exact_files": 9,
+        "paused_requests": 36,
+        "additional_requests": 30,
+        "roles": {
+          "generate": 8,
+          "verify": 32,
+          "patch": 4,
+          "rewrite": 4,
+          "rank": 18
+        },
+        "tokens": {
+          "input_tokens": 33580,
+          "output_tokens": 867,
+          "transformer_input_tokens": 196058
+        },
+        "rank_tokens": 108,
+        "invalid": 16,
+        "accepted": 0,
+        "false_discovery_rate": null,
+        "replay_model_calls": 0
+      },
+      "lesson_replay": {
+        "script": "12563bc67215bb2b15b11da37ba1c36fe86e656f9b71d123dcc3402e6a27dd4c",
+        "input": "dbc7de8b4e1b40439eba9c4f8b3c662563b3373364dcffe306407d18fccf9741",
+        "unchanged": 121,
+        "new_files": 49,
+        "calls": [
+          {
+            "dest": "my-data",
+            "exit": 0
+          },
+          {
+            "dest": "my-data-check",
+            "exit": 0
+          },
+          {
+            "dest": "my-core-check",
+            "exit": 0
+          },
+          {
+            "dest": "my-search",
+            "exit": 0
+          },
+          {
+            "dest": "my-rule-evaluation",
+            "exit": 0
+          },
+          {
+            "dest": "my-saved-replay",
+            "exit": 0
+          },
+          {
+            "dest": "my-g3",
+            "exit": 0
+          },
+          {
+            "dest": "my-v3",
+            "exit": 0
+          },
+          {
+            "dest": "my-f3",
+            "exit": 0
+          },
+          {
+            "dest": "my-patch3",
+            "exit": 0
+          },
+          {
+            "dest": "my-rank3",
+            "exit": 0
+          },
+          {
+            "dest": "my-full",
+            "exit": 0
+          },
+          {
+            "dest": "my-paused",
+            "exit": 0
+          },
+          {
+            "dest": "my-resumed",
+            "exit": 0
+          },
+          {
+            "dest": "my-evaluation",
+            "exit": 0
+          },
+          {
+            "dest": "my-replay",
+            "exit": 0
+          },
+          {
+            "dest": "my-reference",
+            "exit": 0
+          }
+        ]
+      },
+      "results": {
+        "rules_false_accept": 4,
+        "other_matching_files": {
+          "my-data": 5,
+          "my-data-check": 1,
+          "my-reference": 1,
+          "my-saved-replay": 2,
+          "my-core-check": 5,
+          "my-search": 2,
+          "my-rule-evaluation": 1
+        },
+        "models": {
+          "stages": [
+            "G",
+            "V",
+            "F",
+            "PATCH",
+            "RANK"
+          ],
+          "updates_each": 3,
+          "exact_files": 9,
+          "paused_requests": 36,
+          "additional_requests": 30,
+          "roles": {
+            "generate": 8,
+            "verify": 32,
+            "patch": 4,
+            "rewrite": 4,
+            "rank": 18
+          },
+          "tokens": {
+            "input_tokens": 33580,
+            "output_tokens": 867,
+            "transformer_input_tokens": 196058
+          },
+          "rank_tokens": 108,
+          "invalid": 16,
+          "accepted": 0,
+          "false_discovery_rate": null,
+          "replay_model_calls": 0
+        }
+      }
+    },
+    "145-expert-cache": {
+      "lesson": "bee241599562306a8476e86f1ae13629cb2ffb5891eb1f11d218fa47c89bb71a",
+      "summary": "db502ebe01f94b8d3279e2f1c2b31ea6348eaa6aef05afb349f2152fe5f71dae",
+      "zip": "4535cd825593afe9fa143c5e8f1714ee0f2e57906a1edf4c8627666b9b976c14",
+      "table_lines": 68,
+      "portable": {
+        "identical_files": 11,
+        "updates": 1,
+        "training_equal_except_seconds": true,
+        "overwrite_preserved": 6,
+        "requests": 2,
+        "output_tokens": 4
+      },
+      "lesson_replay": {
+        "script": "481f5c47ffe1d8ee7cedaa528a540be7fc53814027637688fa7047d9f96533f2",
+        "input": "c095515b5936576e0418576f34509fc56a9ab5e965ddedbcee4a3ca202276c72",
+        "unchanged": 62,
+        "new_files": 62,
+        "calls": [
+          {
+            "dest": "my-run/data-v2",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/data-check",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/routing",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/reference",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/estimate",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/cache",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/model",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/train-full-v2",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/train-paused-v2",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/train-resumed-v2",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/generate-full-v2",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/generate-paused-v2",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/generate-resumed-v2",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/score",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/frozen-score",
+            "exit": 0
+          },
+          {
+            "dest": "my-run/recovery",
+            "exit": 0
+          }
+        ]
+      },
+      "results": {
+        "matching_files": {
+          "data-v2": 6,
+          "data-check": 1,
+          "routing": 1,
+          "reference": 1,
+          "estimate": 1,
+          "cache": 2,
+          "model": 1,
+          "score": 1,
+          "frozen-score": 1,
+          "recovery": 1,
+          "train-full-v2": 1,
+          "generate-full-v2": 2,
+          "train-paused-v2": 1,
+          "generate-paused-v2": 2,
+          "train-resumed-v2": 1,
+          "generate-resumed-v2": 2
+        },
+        "train_final_steps": [
+          6,
+          2,
+          6
+        ],
+        "train_new_steps": [
+          6,
+          2,
+          4
+        ],
+        "generation_calls_and_tokens": [
+          [
+            44,
+            44
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            40,
+            44
+          ]
+        ],
+        "training_equal_except_seconds": true,
+        "malformed_refused": 26,
+        "tokens": 44,
+        "correct": 0,
+        "parsed": 0,
+        "requests": 6,
+        "old_work_totals": {
+          "root_forwards": 225,
+          "backwards": 21,
+          "updates": 17
+        },
+        "old_additional_updates": {
+          "train-full-v1": 3,
+          "recovery-check-v1/isolated-training": 1,
+          "portable-training": 1
+        },
+        "old_source": "4e6b85fef8232ebf158b7c71c22cb75b9b46fc326bfaee053b0a3ef38cfb25e2"
+      }
+    }
+  },
+  "projection": {
+    "source": "a732e0ca889cc1098d417a6b0137265741e7550b",
+    "trial_tree": "b047ebbd6cd0d830b5e23b997617dd630dc5943b",
+    "records": {
+      "144-proof-population": {
+        "record": "research/proof-population-online-v1/outside-check.json",
+        "original": "4ad4eefca610d743a032e6a5e8a2ef72dee830c1e5ea94f76b7f2cdc3a65544d",
+        "copy": "40f4c30357657b8a2c1da64200ef197dd210dfdd7427d7dd4ae7427667fbc394",
+        "changed_fields": [
+          "retained_directory"
+        ],
+        "positions": 1
+      },
+      "145-expert-cache": {
+        "record": "research/expert-cache-lab-v1/portability-check.json",
+        "original": "e6b7ec20dcfe295f4e2af9b484afcaaba28b146c8418f2699ca8761be9e3c516",
+        "copy": "33b900ea1175680b598ec4eb1ad4686607c1afca185a85696e38ce5077354d6d",
+        "changed_fields": [
+          "external_directory"
+        ],
+        "positions": 1
+      }
+    }
+  }
+}
