@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 Qwen3 后段的评分与断言
+
+[零比例、五块小张量和十八个评分输入](research/reading/self-qwen3-checks-20261214.md)覆盖 797–820 剩余 20 条路径。第四十份补表后累计 841 条，余 1,265，self-llm 余 134。接着从 821 附近的 SpatialLM 和 Step-3.5-Flash 继续。 最近整站基线为 [weights](research/first-edition-review/weights-full.md)，构建提交 c4b23bcb7。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 Qwen3 两份适配器为何相差十九倍
 
 [配置、索引与两份 Notebook](research/reading/self-qwen3-20261214.md)补 765–796 中 30 个路径。第三十九份补表后累计 821 个路径，余 1,285，self-llm 余 154。下一处 797，811 与 815 同图。 最近整站基线为 [weights](research/first-edition-review/weights-full.md)，构建提交 c4b23bcb7。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。

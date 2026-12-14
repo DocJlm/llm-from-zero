@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [Qwen3 第 09–11 篇](../reading/self-qwen3-checks-20261214.md)补 19 份图像，实查 CPU 小张量和奖励分量。
+
 2026-12-14 [Qwen3 两份打印参数](../reading/self-qwen3-20261214.md)对照两套实际权重索引、训练单元输出与 92 行保存损失。
 
 2026-12-14 [Qwen3.5 的书架号](../reading/self-qwen35-20261214.md)。核对无输出 Notebook 与正文预处理函数，逐项检查答案前缀、截断和有效标签。
