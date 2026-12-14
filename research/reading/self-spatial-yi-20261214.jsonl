@@ -1,0 +1,28 @@
+{"row":821,"path":"models/SpatialLM/images/01.png","role":"结构化空间描述","note":"拼接的室内画面经 MASt3R-SLAM 得点云，点云经过编码和投影后与检测要求一道进入语言模型。右边墙线与彩框能追到中间的 Wall、门窗和 Bbox 字段，门窗还要指明所属的墙。"}
+{"row":824,"path":"models/Step-3.5-Flash/images/01-01.png","role":"两次引擎启动","note":"首行的失败属于进程 10049，新命令之后显示 10638、vLLM 0.15.1、TP 8 和 FP8。新进程已经识别架构，此处还没有完成启动的那一行。"}
+{"row":825,"path":"models/Step-3.5-Flash/images/01-02.png","role":"路由就绪","note":"仍是 10638，这里出现模板预热、8000 端口、应用启动完成和可用路由。列出了聊天和嵌入等路径，不能由这张清单推出各路径都在该模型上测过。"}
+{"row":826,"path":"models/Step-3.5-Flash/images/01-03.jpg","role":"设备口径","note":"八行分别显示 92055 / 97887 MiB，利用率当时均为 0%。这是一个时刻每张卡的总占用，缺少请求负载和随时间的峰值。"}
+{"row":827,"path":"models/Step-3.5-Flash/images/01-04.jpg","role":"进程口径","note":"从 Worker_TP0 到 TP7 各列 92044 MiB。设备行每卡另多 11 MiB，两张表描述的范围不同，不应把两列相加或据差额估 KV。"}
+{"row":828,"path":"models/Step-3.5-Flash/images/02-01.png","role":"SGLang 服务日志","note":"可见池分配、context_len 262144、8000 端口与 GET /model_info 的 200，未看到聊天响应。缓存池的 token 数比单条上下文上限大，不能互换这两个数。"}
+{"row":829,"path":"models/Step-3.5-Flash/images/02-02.png","role":"设备与调度器","note":"设备行每卡 86409 MiB，八个 scheduler_TP 进程各 86400 MiB。与 vLLM 的图分属不同记录，只有占用快照，没有同一工作负载下的吞吐比较。"}
+{"row":832,"path":"models/TransNormerLLM/images/TransNormer-structure.png","role":"数学分支与参数名","note":"下方 GLA 里 Q、K 经过特征映射，U 走旁支；上方 SGLU 画 U 与 V 的汇合。图中的四个量不要求四个同名权重，固定索引只给出一个 qkvu_proj。"}
+{"row":833,"path":"models/TransNormerLLM/images/python-terminal.png","role":"开终端","note":"启动页上方也有 Python 图标，红框在最下方的终端。接着输入的是系统命令，不是把命令交给 Python 内核解释。"}
+{"row":834,"path":"models/TransNormerLLM/images/python-terminal2.png","role":"磁盘位置","note":"提示符前先列系统盘和数据盘，后者挂在 autodl-tmp。图中实例显示一张 4090，不能由空终端的配置估出模型运行峰值。"}
+{"row":835,"path":"models/TransNormerLLM/images/question_to_the_TransNormer.png","role":"问候偏题","note":"上半部切掉输入长度再批量解码，下面问身份却转成英文学习说明并露出结束标记。三片加载完成只定位到权重装载，不能保证模板合适。"}
+{"row":836,"path":"models/TransNormerLLM/images/response.png","role":"响应偏题","note":"第二个操作终端向 6006 发中文问候，返回体有状态 200 和大段偏题文本。可把连通性与是否回应当前问题拆成两个判定。"}
+{"row":837,"path":"models/TransNormerLLM/images/server-ok.png","role":"服务进程","note":"自定义代码提示、三片进度和应用启动成功在同一屏。此处停在监听 6006，真正的请求与回答要到另一张图看。"}
+{"row":838,"path":"models/TransNormerLLM/images/start-jupyter.png","role":"打开笔记本","note":"红框换到笔记本下的 Python 3，旁边仍有两个终端标签。可用它解释切换执行环境后为何应核对内核和已装依赖。"}
+{"row":839,"path":"models/XVERSE/images/1.png","role":"复用环境图","note":"多篇共用 PyTorch 2.1.0、Python 3.10、CUDA 12.1 的选择路径。它描述镜像菜单，运行单元中的实际包版本还要另查。"}
+{"row":840,"path":"models/XVERSE/images/2.png","role":"服务日志","note":"八个分片进度到头后显示进程 80195 启动并监听 6006。这里没有提交问题，不能用进度条的时间当回答延迟。"}
+{"row":841,"path":"models/XVERSE/images/3.png","role":"单次客户端调用","note":"客户端只传 prompt，取 JSON 的 response，问身份后出现自称 XChat 的文字。图中没有传入多轮历史。"}
+{"row":842,"path":"models/XVERSE/images/4.png","role":"封装器输出","note":"加载八片后仍出现弃用提示，输出里列到提醒和闹钟。只展示了生成的承诺，画面里没有安排任务的调用或回执。"}
+{"row":843,"path":"models/XVERSE/images/5.png","role":"网页上的自述","note":"一个用户气泡和一段自我介绍，回答包含自报的知识截止月份。模型生成的日期仍需与训练记录分开，也看不出逐块流式返回的粒度。"}
+{"row":844,"path":"models/XVERSE/images/6.png","role":"多轮显示","note":"终端连续问候、询问身份和能力。最后一轮列出发送消息和查询天气等能力，但前三问互相独立，即使清空历史也可能分别作答。"}
+{"row":845,"path":"models/Yi/images/1.png","role":"监督边界","note":"第一行解码包含三种角色，过滤掉 −100 后第二次解码从 assistant 标记开始，末尾还可见 unk。只看回答正文会漏掉参与损失的这些边界。"}
+{"row":846,"path":"models/Yi/images/2.png","role":"训练汇总","note":"表中第 690 步附近为 1.646300，下方 global_step 为 699、training_loss 约 2.077。最后一次展示的区间值和整个过程的汇总口径不同，图中没有验证集排序。"}
+{"row":847,"path":"models/Yi/images/3.png","role":"完整输出解码","note":"顶部对 outputs[0] 解码，下面同时出现 system、user 和带冒号的 assistant。该输出还包括角色设定和提问，不能把全部文字计作新增答案。"}
+{"row":849,"path":"models/Yi/images/5.png","role":"重复的启动截图","note":"进程 9294 启动前有权重绑定警告，末行监听 6006。文件与 Qwen1.5 第 590 行字节相同，在 Yi 目录再出现也不能算作另一次独立部署证据。"}
+{"row":850,"path":"models/Yi/images/6.png","role":"一次问候","note":"客户端把 prompt 发往本地 6006，仅取 response，结果是一句问候。单元时长涵盖整段调用，图中没有读取返回的 history。"}
+{"row":852,"path":"models/Yi/images/Yi-Web2.png","role":"聊天界面","note":"侧栏把 max_length 停在 512。助手先问候，随后问身份和 NLP 与 LLM 的含义。两个问题都可独立回答，不能据此验证历史是否送入模型。"}
+{"row":853,"path":"models/Yi/images/question_to_the_Yi.png","role":"封装器对照","note":"单元 17 直接把身份问题交给 llm，返回自我介绍。这里还没有显示任何召回片段，可与后面的检索链区分。"}
+{"row":854,"path":"models/Yi/images/search_question_chain.png","role":"检索与直接回答","note":"同一项目问题，上半段给出教程地址和受众，结尾却在转述感谢要求；下半段直接回答表示不认识项目。画面未列召回段落，仍需逐句回查具体功能和受众是否有据。"}
