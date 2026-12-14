@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 Qwen2-VL 的画面、声音和尺寸
+
+[Qwen2-VL 图文与动态材料](research/reading/self-qwen2vl-20261214.md)补 27 条路径，含 Qwen3-VL 重复视频和图、两处重复登录页。三十三份补表共 690 个路径，余 1,416，self-llm 余 285。下一处 Qwen2.5-Coder 第 641 行，654、676、757、760 已映射。保留 [weights 整站基线](research/first-edition-review/weights-full.md)，网站输入 e6b7df786，构建提交 c4b23bcb7。首版尚未完整验收，保持私有。Lab114 声音分发依据仍由用户核看。
+
 ## 2026-12-14 Qwen1.5 输入长度
 
 [测速脚本与训练看板](research/reading/self-qwen15-20261214.md)补看 592、593、595、598、600、601、603–605。三十一份补表累计 663 个路径，余 1,443，self-llm 余 312。下一处 Qwen2-VL 第 606 行，留意与 Qwen3-VL 重复。整站基线为 [weights](research/first-edition-review/weights-full.md)，输入 c4b23bcb7。保持私有，Lab114 分发依据仍由用户核看。
