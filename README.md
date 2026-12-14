@@ -6,7 +6,7 @@
 
 2026 年 12 月 14 日的[本地双站复核](research/first-edition-review/routes.md)覆盖 549 篇内容和 7 个导航页。17 编主线共 180 课，另有 103 篇模型专题、150 篇论文与博客带读、115 个实验页面和 1 篇资源指南。可以从[第一编](docs/zh-cn/course/01-understanding-models/)开始，或沿着 [Qwen3 原文带读](docs/zh-cn/papers/qwen3.md)进入[配套实验](docs/zh-cn/labs/qwen3.md)。
 
-[逐编审校](research/first-edition-review/README.md)记录各版检查范围，[实验包来源与许可查找表](docs/public/notices/experiment-packages.txt)列出配套材料。[系统方向媒体复核](research/reading/systems-media-reconciliation-20261214.md)另列同图映射、局部查看和未听核项目。全书审校、资料核对和发布检查仍在进行，最近的进度见[交接记录](HANDOFF.md)。研究和实验目录也包含在写草稿。
+[逐编审校](research/first-edition-review/README.md)记录各版检查范围，[实验包来源与许可查找表](docs/public/notices/experiment-packages.txt)列出配套材料。[系统方向媒体复核](research/reading/systems-media-reconciliation-20261214.md)另列同图映射、局部查看和未听核项目。[附件与 Notebook 复核](research/reading/systems-supplements-audit-20261214.md)区分正文阅读、文件结构和只核清单的位置。全书审校、资料核对和发布检查仍在进行，最近的进度见[交接记录](HANDOFF.md)。研究和实验目录也包含在写草稿。
 
 easy-vibe 是中文讲解方式和网站展现形式的参考。本书的课程内容、选题和实验按大模型知识体系独立组织。来源、改动和许可见 [来源说明](THIRD_PARTY_NOTICES.md) 与 [许可证](LICENSE.md)。
 

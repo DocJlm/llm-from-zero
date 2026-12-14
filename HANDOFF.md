@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 十一仓库附件与 Notebook 独立复算
+
+[原 6,060 个路径的附件与单元复核](research/reading/systems-supplements-audit-20261214.md)复查 12 份非媒体补表，305 处有不同深度的内容或结构核对，另 67 处只记元数据，未记已读。202 个 Notebook 后缀包含 3 份去重版本及两处格式例外。原 12 个部分媒体中 [两张 RAG 图](research/reading/all-in-rag-native-figures-20261214.md)补过浏览器检查。最近[整站本地复核](research/first-edition-review/routes.md)仍为 0f2391e63，后续仅研究与进度文件。Lab114 听核已收到，声音公开分发依据由用户核看。全书核验、发布和线上检查未完成，保持私有。
+
 ## 2026-12-14 目录空位与模型路由
 
 [目录与路由复核](research/reading/systems-interface-sources-20261214.md)按实际范围记 94 个界面位置。核对 24 段导语和文件路径，重查官方配置。非媒体余 67 个特殊位置。 最近整站基线为 [图检索与整站复核](research/first-edition-review/routes.md)，构建提交 0f2391e63。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。

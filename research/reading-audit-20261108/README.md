@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [十一个仓库的单元与附件](../reading/systems-supplements-audit-20261214.md)核 667 个原全文 Markdown 与全部 202 个 Notebook 后缀，另核 12 份补表，保留两处格式例外和逐字段去重。
+
 2026-12-14 [界面结构与目录复核](../reading/systems-interface-sources-20261214.md)静态解析 94 个位置，逐章核 20 份目录与四份附录。未把前端解析当教程通读。
 
 2026-12-14 [九份锁文件与工程配置](../reading/systems-version-branches-20261214.md)只核条件、入口和行结构。未安装项目依赖或执行容器。
