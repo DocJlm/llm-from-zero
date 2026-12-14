@@ -1,5 +1,9 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-14 从截图版本核对 Ollama 的地址解析
+
+[第 47 份补表](reading/handy-ollama-host-20261214.md)累计 1,003 条，余 1,103 条，下一处第 1034 行。
+
 ## 2026-12-14 self-llm 媒体补表与推理计时
 
 [第 46 份补表](reading/self-amd-ascend-20261214.md)累计 975 条。余 1,131 条涵盖 handy-ollama 134、llm-deploy 96、llm-universe 265、llm-cookbook 1、all-in-rag 399、hello-agents 236。

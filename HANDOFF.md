@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 从截图版本核对 Ollama 的地址解析
+
+[handy-ollama 介绍及安装篇](research/reading/handy-ollama-host-20261214.md)补 28 条，累计 1,003 条，余 1,103，handy-ollama 余 106。下一处 C3 自定义导入，第 1034 行。复跑 Go 检查可在子进程用 OLLAMA_AUDIT_GO 指定 D:/go/go1.27.0.windows-amd64/go/bin/go.exe。 最近整站基线为 [第 1107 课与整站复核](research/first-edition-review/fractions.md)，构建提交 1da3b040c。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 self-llm 媒体补表与推理计时
 
 [AMD 和昇腾](research/reading/self-amd-ascend-20261214.md)补 28 条，原未记录的 self-llm 媒体 807 条已全部有补充记录，去重为 698 份。三处局部遮挡仍按原范围。46 份补表累计 975，余 1,131。接续 handy-ollama 第 1006 行。 最近整站基线为 [第 1107 课与整站复核](research/first-edition-review/fractions.md)，构建提交 1da3b040c。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
