@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [九份锁文件与工程配置](../reading/systems-version-branches-20261214.md)只核条件、入口和行结构。未安装项目依赖或执行容器。
+
 2026-12-14 [检索图与四象限图](../reading/all-in-rag-native-figures-20261214.md)补原 2104、2106 浏览器检查，新增三段嵌图的时序核对。
 
 2026-12-14 [六路插件与同序记录](../reading/systems-conflicting-counts-20261214.md)核引用、重复样本、固定模型文件及许可位置。未计为新增教程通读。
