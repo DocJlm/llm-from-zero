@@ -28,6 +28,9 @@ goals:
   - 设计保留原始记录的oracle、去证据和无答案题对照
 code: labs/92-rag-evaluation/README.md
 sources:
+  - title: Datawhale，llm-cookbook 必修四的向量库、检索与配套讲义
+    url: https://github.com/datawhalechina/llm-cookbook/tree/92440ede735a6c450228cb924a5ee488a6ae6415/content/必修四-LangChain%20Chat%20with%20Your%20Data
+    version: 固定提交 92440ed。对照第四、五章的保存输出、两份归档表和三份中文 PDF 的 21 页，未重新调用检索服务。
   - title: Datawhale，llm-universe 分块方法评估
     url: https://github.com/datawhalechina/llm-universe/blob/77beb748047e8a0d8ff708716606a8e0b132dc45/notebook/C7%20高级%20RAG%20技巧/2.%20数据处理/附分块方法评估.ipynb
     version: 固定提交 77beb74，核对筛选与评分单元，用空正文替身检查页码命中条件。未重建向量库。
@@ -46,6 +49,7 @@ sources:
 ---
 
 <script setup>
+import EvidenceSlots from '../../../.vitepress/theme/components/EvidenceSlots.vue'
 import PrecisionSteps from '../../../.vitepress/theme/components/PrecisionSteps.vue'
 </script>
 
@@ -157,13 +161,34 @@ $$
 
 ### 2.3 同一段文字出现两次，算一份还是两份
 
-假设资料A和A_copy是同一原件的两个副本，B来自另一份原件。若相关记录为A、A_copy、B，返回A和A_copy，记录级覆盖为2/3。
+学习助手只能带两条材料去回答。检索的第一名是实验记录 A，第二名是它的副本 `A_copy`，第三名 D 是一份无关通知。另一份有用的材料 B 连榜都没上。这就是 Lab92 的 H08。
 
-若任务关心不同原件的覆盖，把A和A_copy都映射到G1，B映射到G2，那么只找到了两个相关原件组中的一个，覆盖为1/2。
+按记录数，三条有用的记录 A、`A_copy`、B 找回两条，覆盖是 **2/3**。换个问题，A 和 B 这两份不同的原件找回了几份？两条结果都指向 A，覆盖只有 **1/2**。
 
-两者回答的问题不同，不能把较大的数挑出来当作“真正的召回率”。还要说明截取顺序：先取前k条记录再按组去重，与先对完整排名按组保留首次出现、再取前k组，不一定得到相同列表。本章原创H08算例的组视图采用后一种方式，另保留记录视图。
+把第二名的副本拿掉，空位该怎么用？如果手里只保存了前两条，没法往下找。如果保留了整张榜，就能继续读到第三名。试着把第三名从 D 换成 B，观察哪一行的分数变了。
 
-本实验拒绝一个排名里重复出现相同record_id。不同ID但同组的情况则保留映射、单独比较。不能因为文字一样，就合并不同权限、不同修订或不同来源身份。
+<EvidenceSlots />
+
+对照实验报告时，在 `math_cases` 里找 `H08`，在 `math_policy_variants` 里找 `H08_group_first_then_cutoff`，都看 `k = 2`。它们分别对应选中 D 时的第一行和第三行。中间一行和换成 B 的结果是这里加的对照。
+
+实验用不同的记录编号保存 A 和副本，再用同一个组号 G1 表示它们来自同一原件。同一记录编号在榜上出现两次会被判为输入错误。给两条记录分组前还要核对来源、版本和阅读权限，光看文字相同不够。
+
+#### 先取五条再筛，够不够留下三条 {#filter-order}
+
+有人问第二讲怎样介绍 Figure。Figure 可以先理解成一整张画布。Datawhale 的检索练习保存了两次结果，正好能用来做一道不用写代码的检查题。
+
+第一次直接取五条。按返回顺序，讲次是 **二、一、一、三、二**。如果只在这五条里挑第二讲，最多能留下几条？
+
+<details>
+<summary>对照限定讲次后取回的三条</summary>
+
+旧榜只能留下第一名和第五名，分别来自第二讲 PDF 的第 10 页和第 1 页。另一次查询指定第二讲的文件，再取三条，保存的是第 10、1、4 页。第 4 页根本不在旧榜里。这里用的是翻开 PDF 时从 1 开始数的页数，原记录里的页号从 0 开始。
+
+多拿到一页，有没有多一份答案？把问题具体到“怎样从画布中移去一个子图”。第 10 页给出了 `Figure.delaxes`，第 1 页讲整体结构，补进来的第 4 页讲折线和误差线。三页都来自指定讲次，只有一页写出了这个方法。
+
+这是对保存结果的复核。仅凭这两份榜单，不能推断数据库内部在哪一步执行了筛选。
+
+</details>
 
 #### 找对了页，为什么还答不出来 {#page-hit}
 
@@ -185,6 +210,8 @@ $$
 [借相机的另一个例子](/zh-cn/labs/graph-paths#same-procedure)把两栏拆成卡片。那里每一张都有原文，仍然得检查它们能否连成一条路线。
 
 </details>
+
+还有一种情况，原页就在手里，答案却只画在图上。打开[第三讲的最后一页](https://github.com/datawhalechina/llm-cookbook/blob/92440ede735a6c450228cb924a5ee488a6ae6415/content/必修四-LangChain%20Chat%20with%20Your%20Data/docs/matplotlib/第三回：布局格式定方圆.pdf)，看看散点图旁边的两组直方图放在哪里。人能看到一组在上方，另一组在右侧。可这次归档里，这一页的文字块只有署名和版权信息。沿用这份纯文本索引，即便把这一页排到第一名，模型也看不到图。要让回答有依据，可以把原图交给能读图的模型，或补入经核对的图注，再查它有没有进入实际输入。
 
 ### 2.4 未判断、明确不相关和不存在，是三个状态
 
