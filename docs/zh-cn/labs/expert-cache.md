@@ -142,7 +142,7 @@ python -B train.py --data my-run/data-v2 --updates 6 --batch 2 --save-every 3 --
 
 打开 `my-run/train-resumed-v2/summary.json`。其中 `step` 表示走到了第几步，`optimizer_updates_this_invocation` 表示这次启动又走了几步。先猜三个目录里这两个数各是多少，再对照文件。
 
-<details class="check-question"><summary>为什么恢复记录里同时出现 6 和 4？</summary>
+<details class="check-question compact-numbers"><summary>为什么恢复记录里同时出现 6 和 4？</summary>
 
 按命令顺序看三次运行。“到达”读 `step`，“新增”读本次更新次数。
 
