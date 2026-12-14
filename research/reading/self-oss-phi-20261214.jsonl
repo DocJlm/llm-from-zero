@@ -1,0 +1,22 @@
+{"row":917,"path":"models/gpt-oss/images/1-0.png","role":"加载与输出格式","note":"开头提示当前条件下 MXFP4 退回 BF16，三片加载后客户端把多个通道的内容放在一个字符串里。不能用模型名断定这一次的算子精度或哪段应展示给读者。"}
+{"row":918,"path":"models/gpt-oss/images/1-1.png","role":"终端身份回答","note":"会话栏标注 gpt-oss-20b，生成的回答却用 ChatGPT 自称。终端标签和回答里的名字属于两种信号，应另记实际加载的版本。"}
+{"row":919,"path":"models/gpt-oss/images/1-2.png","role":"单进程引擎","note":"日志将 rank 0 分到几种并行维度，world size 是 1。后面三个分片陆续读完，分片数量不能当作三张卡。"}
+{"row":920,"path":"models/gpt-oss/images/1-3.png","role":"应用启动","note":"三个重排路由、指标入口和进程 33305 的启动完成提示同屏。日期与 919 相差一天，没有请求可以把这两张图对应成一次计时。"}
+{"row":921,"path":"models/gpt-oss/images/3-0.png","role":"安装页","note":"红框圈出面向 Mac M 系列的下载选项，版本 0.3.22。图示步骤与操作系统有关，没有展示其他平台的安装包。"}
+{"row":922,"path":"models/gpt-oss/images/3-1.png","role":"模型获取进度","note":"总计 12.11 GB，已接收 28.5 MB，界面百分比还显示零。下方选项控制登录时启动本地服务，不能据此断言下载完成或服务已经在跑。"}
+{"row":923,"path":"models/gpt-oss/images/3-2.png","role":"自报型号冲突","note":"模型栏是 openai/gpt-oss-20b，回答却自称 GPT-4。管理员提供的加载记录比对话自述更适合核对路由。"}
+{"row":924,"path":"models/gpt-oss/images/3-3.png","role":"本地服务入口","note":"运行开关和 READY 与 1234 回环地址同屏，底部列出模型、聊天、补全和嵌入入口。日志是启动和注册信息，不能证明各端点都已验证。"}
+{"row":925,"path":"models/gpt-oss/images/4-0.png","role":"六个训练面板","note":"损失开始时快速下降，辅助损失仍在 4 附近起伏，学习率有先升后降的拐点。横轴都是 Step，内存格使用 GiB，无法从这些训练曲线读取留出集表现。"}
+{"row":927,"path":"models/gpt-oss/images/4-2.png","role":"翻译样例","note":"红框只露出最终通道的一句英文。上方任务还要求结构化字段，单句看上去通顺不等于满足可解析格式。"}
+{"row":928,"path":"models/gpt-oss/images/4-3.png","role":"合并阶段","note":"先有低精度条件不满足的回退提醒，随后出现 Swift 合并路径和 checkpoint-551-merged。缺少合并前后同输入的逐项输出。"}
+{"row":929,"path":"models/gpt-oss/images/4-4.png","role":"批推理位置","note":"进度条上方的 408 项映射已经完成，下方却是 66 / 408。数据准备与生成完成度在相邻两行，不能共用百分数。"}
+{"row":930,"path":"models/gpt-oss/images/4-5.png","role":"局部英文输出","note":"片段以 leaf 附近的文字开始，在未闭合的括号处结束。没有配对问题、参考或结束原因，无法判断生成是否完整。"}
+{"row":931,"path":"models/gpt-oss/images/5-0.png","role":"偏好训练曲线","note":"横轴最右为第 15 步，chosen 奖励上升后趋平，梯度范数先升后降。同屏没有 rejected 对照，不能仅凭 chosen 读出成对差值。"}
+{"row":932,"path":"models/gpt-oss/images/5-1.png","role":"四卡快照","note":"四个 H20 设备各占用约四万二千 MiB，采样瞬间利用率均为 0%。与训练面板的单一内存指标缺少采样时刻和统计对象的映射。"}
+{"row":934,"path":"models/minicpm5/images/01-vllm-runtime.png","role":"vLLM 请求","note":"初始化一行给出 39.05 秒，随后三个 POST 均为 200。图中没有请求长度或每次往返时间。"}
+{"row":935,"path":"models/minicpm5/images/01-vllm-startup.png","role":"vLLM 缓存","note":"同一引擎号下先出现 0.52 秒权重读取、约 2.14 秒模型加载，后面才出现缓存预算 11.54 GiB、504192 个 token 和引擎初始化。不能把这些耗时全部相加。"}
+{"row":936,"path":"models/minicpm5/images/02-sglang-runtime.png","role":"SGLang 请求","note":"连续两个时间点各有一个运行请求，解码行写 27.50 和 285.11 token/s。两行附近还出现服务就绪信息，不能当作重复稳态压测。"}
+{"row":937,"path":"models/minicpm5/images/02-sglang-startup.png","role":"SGLang 缓存","note":"BF16 缓存列出 251788 个 token，K、V 两边各标 2.88 GB。权重加载 0.95 秒之后还有 47.12 秒的图捕获，应用稍后才启动完成。"}
+{"row":938,"path":"models/phi-3/assets/01-1.png","role":"拼错的请求键","note":"放大正文可见写的是 hisroty，给了空列表。响应讲出故事且状态 200。服务代码读取 history 后没把它加入消息，因此这张图无法验证历史传递。"}
+{"row":939,"path":"models/phi-3/assets/02-1.png","role":"封装器问答","note":"先有词表和注意力后端提醒，再读完两片权重。对中文身份问题返回英文，尾部可见结束标记。可把语言要求和停止标记清理拆开测试。"}
+{"row":940,"path":"models/phi-3/assets/02-2.png","role":"故事的解码结果","note":"故事有标题和多段换行转义，末尾仍带结束标记。与 938 都问故事但输出不同，不能据此断言哪个通道更稳定。"}
