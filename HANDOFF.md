@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 训练表末尾的零与两路专家
+
+[Yuan 和 Index](research/reading/self-yuan-index-20261214.md)补 32 条路径，第四十三份补表后累计 903 条，余 1,203，self-llm 余 72。下一条为 gpt-oss 的 917。 最近整站基线为 [第 1107 课与整站复核](research/first-edition-review/fractions.md)，构建提交 1da3b040c。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 七个名字与六组适配器
 
 [SpatialLM 到 Yi](research/reading/self-spatial-yi-20261214.md)补 28 条静图与 2 条动图，累计 871 个路径，余 1,235，self-llm 余 104。实查 Yi 结构、PEFT 命中与三套对照，接续 Yuan2.0-M32 第 860 行。 最近整站基线为 [第 1107 课与整站复核](research/first-edition-review/fractions.md)，构建提交 1da3b040c。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。

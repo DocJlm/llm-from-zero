@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [Yuan 与 Index 的日志、路由和网页](../reading/self-yuan-index-20261214.md)区分两份笔记本保存输出与两组截图，另做 CPU 行段检查。
+
 2026-12-14 [模型图里的 Q 与代码里的层名](../reading/self-spatial-yi-20261214.md)核对两段动画、六段训练示例与三套元设备注入结果。
 
 2026-12-14 [Qwen3 第 09–11 篇](../reading/self-qwen3-checks-20261214.md)补 19 份图像，实查 CPU 小张量和奖励分量。
