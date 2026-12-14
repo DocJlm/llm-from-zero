@@ -9,6 +9,7 @@ outline: false
 
 <script setup>
 import { withBase } from 'vitepress'
+import LabDownloadCheck from '../../.vitepress/theme/components/LabDownloadCheck.vue'
 const builtSite = import.meta.env.PROD
 </script>
 
@@ -23,6 +24,12 @@ const builtSite = import.meta.env.PROD
 ## 下载的实验包和书里的是同一份吗？ {#check-lab-zip}
 
 在[取件卡实验](/zh-cn/labs/answer-windows)点下载，电脑里会多一个 `answer-windows.zip`。有些较大的实验包从 GitHub 附件下载。无论下载窗口从哪里打开，都可以核对手里的文件。
+
+选中刚下载的 ZIP，或粘贴你已经算好的 SHA-256。下面的工具只读文件字节，不解压、不运行。它也能认出书里附带的 wheel 安装文件。结果说明这份文件与清单中的哪一份相同，不能凭它推断文件的来源或使用许可。
+
+<LabDownloadCheck />
+
+也可以自己算一遍，再对照工具给出的结果。
 
 1. 打开[实验 ZIP 的 SHA-256 校验总表](/labs/archive-checksums.txt)，在浏览器里按 Ctrl+F（Mac 用 Command+F，手机可在浏览器菜单中选“在页面中查找”）找 `answer-windows.zip`。这一行左边的 64 个字符是书里那一份文件的摘要，右边是它的路径。
 2. 打开下载文件所在的文件夹，在这里打开终端。保留 ZIP 原样，按自己的系统执行下面的一条命令。换另一个实验时，把文件名换成你下载的那个。

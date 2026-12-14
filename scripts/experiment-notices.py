@@ -291,6 +291,7 @@ def present(report):
             out.append("  BOOK-LICENSE.txt 提到的 THIRD_PARTY_NOTICES.md 未放在同一目录，可从资源页另存。")
         for inner in r["nested"]:
             out.append("  内嵌文件  "+inner["path"])
+            out.append("    成员 SHA-256  "+inner["sha256"])
             inner_names=[k for k in inner["notices"] if PurePosixPath(k).name in PRINCIPAL|{"NOTICE.md"} and ".dist-info/" not in k]
             if inner_names:
                 out.append("    内部说明  "+"、".join(inner_names))
