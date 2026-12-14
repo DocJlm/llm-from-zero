@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 流式分片和每次请求等多久
+
+[接口、Java 示例与网页](research/reading/handy-ollama-stream-20261214.md)补 26 条，49 份补表累计 1,052，余 1,054。handy-ollama 余 57。第 1079 行起注意五个扩展名为 PNG 的 GIF，另有两个路径共用 SVG。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 权重计数、日志零值和投影名进入三课
 
 [两版整站验证及本地恢复](research/first-edition-review/tables.md)的构建提交为 6966a35fd。三页复测目录 C:/Users/___/AppData/Local/llm-from-zero/previews/three-tables-20261214-svg，整站目录 C:/Users/___/AppData/Local/llm-from-zero/previews/joined-tables-20261214。局部预览第一次漏带训练图，已在脚本补入并重建。696 项测试通过，64 个交互状态，6,257 个文件已还原核读。四张截图的圆角差异逐像素记入联合结果。仍为本地构建。通读、分发许可、首版与线上核验继续，Lab114 声音依据由用户核看。

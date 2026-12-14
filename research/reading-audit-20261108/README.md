@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [流式数据切点与并发用时](../reading/handy-ollama-stream-20261214.md)补 26 条，核对 810 种二分位置、三个虚拟时钟场景与配套工程配置。
+
 2026-12-14 [两个 Qwen1.5 文件头和六个权重窗口](../reading/handy-ollama-import-20261214.md)核对状态键、参数共享、生成设置与 23 张配图。
 
 2026-12-14 [三个地址解析器](../reading/handy-ollama-host-20261214.md)从安装界面找版本，24 组进程级对照。
