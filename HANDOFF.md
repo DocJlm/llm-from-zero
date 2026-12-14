@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 GPU 计时和跟踪分开核对
+
+[七张跟踪表和一张计时表](research/reading/hello-gpu-profile-tables-20261214.md)补 8 个位置。按计时精度复算六组交集，核 31 个配置。非媒体余 355。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 检索按页计数与两次作答
 
 [两张召回表和七份评测附件](research/reading/systems-score-sheets-20261214.md)补 9 个位置。复算 28 格并用空正文做 440 次评分查询。非媒体余 363 个位置待分类。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。

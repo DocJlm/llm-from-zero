@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [GPU 跟踪与计时](../reading/hello-gpu-profile-tables-20261214.md)逐表核 31 行，关联给定实验名与实现名，保留不可用字段。未运行 GPU。
+
 2026-12-14 [按页计分和评测附件](../reading/systems-score-sheets-20261214.md)以 110 为分母复算 28 格。仅将九份附件按实际范围补记，未重跑检索或在线评测。
 
 2026-12-14 [十一仓库的 79 份媒体补表](../reading/systems-media-reconciliation-20261214.md)与原记录和缓存对照，2,106 个位置不重不漏。旧部分项、新局部观察和 372 个非媒体位置各自保留。
