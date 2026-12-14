@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 讲次相同的两个文件和两套切块结果
+
+[CS229 音轨和索引](research/reading/llm-cookbook-cs229-20261214.md)核 16 段本地自动转写、三组表、六份 PDF 重切及 34 个附属文件的限定范围。未人工听核。71 表累计 1,870，余 hello-agents 236。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 三个位置和两类证据
 
 [第一章检索和配图](research/reading/all-in-rag-start-20261214.md)核四段两种顺序、25 个英文图链、三组嵌入动画与 60 个位置。2124、2135、2193 只核局部。70 表累计 1,869，余 hello-agents 236 和 llm-cookbook 1。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
