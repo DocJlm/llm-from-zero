@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [模型时间线与评估](../reading/llm-universe-evaluation-20261214.md)按研究介绍和论文首版区分日期。复算四题选择与 70 种按段划分。
+
 2026-12-14 [文档与 Notebook 对照](../reading/llm-universe-loss-20261214.md)用 Lab08 核三组梯度，跑 1,845 组分块输入，补 18 个媒体对象共 31 个位置。
 
 2026-12-14 [两进程小矩阵与推理图例](../reading/llm-deploy-parallel-20261214.md)实测 FileStore，未将 Gloo 初始化失败当作集合通信验证。59 表余 901。
