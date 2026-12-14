@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 从图的输入形状追到导出文件
+
+[ONNX 两张图与配套模型](research/reading/llm-deploy-export-20261214.md)补 16 项，57 份补表累计 1,170，余 936。另查四份非媒体材料，PT 只做静态检查。llm-deploy 余 1201–1235。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 两套剪枝分数和两种分组
 
 [蒸馏与剪枝图例](research/reading/llm-deploy-pruning-20261214.md)补 26 条，55 份补表累计 1,154，余 952。llm-deploy 接续 1185–1235，1186 为长图，1189 与 1215 是多帧。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。

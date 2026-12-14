@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [小分类器和固定 ONNX 的 CPU 检查](../reading/llm-deploy-export-20261214.md)含三路中间形状、批量边界、张量字节、动态图梯度。四份非媒体另列。
+
 2026-12-14 [四个剪枝对照](../reading/llm-deploy-pruning-20261214.md)分开输入范数与分组，运行 Notebook 的局部张量代码，另核温度与 KL。
 
 2026-12-14 [分块 softmax、量化和缓存](../reading/llm-deploy-tiles-20261214.md)核查图里公式和正文拼接的差别，576 次 CPU 分块对照均与整行相符。
