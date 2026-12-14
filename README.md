@@ -10,6 +10,23 @@
 
 easy-vibe 是中文讲解方式和网站展现形式的参考。本书的课程内容、选题和实验按大模型知识体系独立组织。来源、改动和许可见 [来源说明](THIRD_PARTY_NOTICES.md) 与 [许可证](LICENSE.md)。
 
+## 先试一个只需要 Python 的实验
+
+[第一课](docs/zh-cn/course/01-understanding-models/model-parameters-training.md)里，每盒装几支笔是个待求的数。只知道两条记录，一盒有 2 支，两盒有 4 支。让程序先猜每盒有 0 支，改四次，再问三盒有几支。它会直接答 6 吗？
+
+1. 只需下载[前四个实验的小包](docs/public/labs/first-four-labs/first-four-labs.zip)，约 32 KB。解压后进入能看到 `labs` 文件夹的那一层。
+2. 在这里打开终端。第一个实验使用 Python 3.10 或更新的 Python 3，只用标准库，无需 GPU。若你的系统用 `python3` 启动 Python，把命令开头换成 `python3`。
+3. 输入下面两行。两次都从同一个初始值开始，第二次只多做一次更新。
+
+```sh
+python labs/01-one-parameter/train.py --steps 4 --rate 0.1 --input 3
+python labs/01-one-parameter/train.py --steps 5 --rate 0.1 --input 3
+```
+
+第一次预测 **5.625** 支，第二次是 **5.8125** 支。每盒的估计从 1.875 支变到 1.9375 支，离 2 还差一小段。程序给出的连续数值让我们能看清这段差距。要是把两次结果都四舍五入到整支，这一步的变化就看不见了。
+
+打开[实验讲解](docs/zh-cn/labs/one-parameter.md)对照每一行。还没学过终端，也可以先用纸笔复算。完整仓库包含大量实验结果和制作记录，单做这个练习不用下载整个仓库。
+
 ## 文件在哪里
 
 | 目录 | 内容 |
