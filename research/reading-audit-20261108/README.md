@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [两个 Qwen1.5 文件头和六个权重窗口](../reading/handy-ollama-import-20261214.md)核对状态键、参数共享、生成设置与 23 张配图。
+
 2026-12-14 [三个地址解析器](../reading/handy-ollama-host-20261214.md)从安装界面找版本，24 组进程级对照。
 
 2026-12-14 [计时分母与重复响应](../reading/self-amd-ascend-20261214.md)复算六份屏幕数据并核对昇腾示例，闭合 self-llm 807 条媒体缺口。原文档状态保留。

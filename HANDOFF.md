@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 两个同尺寸文件的权重身份
+
+[自定义导入、模型目录和设备判断](research/reading/handy-ollama-import-20261214.md)补 23 张，48 份补表累计 1,026，余 1,080，handy-ollama 余 83。下一处 1057，记得 1059 和 1060 分别与 1136 和 1138 同图。图 1042 只记风险，不分发。 最近整站基线为 [第 1107 课与整站复核](research/first-edition-review/fractions.md)，构建提交 1da3b040c。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 从截图版本核对 Ollama 的地址解析
 
 [handy-ollama 介绍及安装篇](research/reading/handy-ollama-host-20261214.md)补 28 条，累计 1,003 条，余 1,103，handy-ollama 余 106。下一处 C3 自定义导入，第 1034 行。复跑 Go 检查可在子进程用 OLLAMA_AUDIT_GO 指定 D:/go/go1.27.0.windows-amd64/go/bin/go.exe。 最近整站基线为 [第 1107 课与整站复核](research/first-edition-review/fractions.md)，构建提交 1da3b040c。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
