@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 Qwen3-VL
+
+[视频答复、客户端反例与两版配置](research/reading/self-qwen3vl-20261214.md)核过 724 的画面和音轨，以及 34 张图。三十七份补表累计 787 个路径，余 1,319，self-llm 余 188。接着 Qwen3.5 的第 761–764 行，再到 Qwen3 的 765。整站基线 [weights](research/first-edition-review/weights-full.md) 在 C:/Users/___/AppData/Local/llm-from-zero/previews/joined-weights-20261214，构建提交 c4b23bcb7，网站输入 e6b7df786。Lab114 分发依据仍由用户核看。保持私有，完整首版验收与公开验证未完成。
+
 ## 2026-12-14 Qwen2 的一个词元和二十个位置
 
 [同一问候的三个请求](research/reading/self-qwen2-20261214.md)补看 32 张不同静态图，含别处复用共 37 个路径。三十五份补表累计 752，余 1,354，self-llm 余 223。接着 Qwen3-VL 第 724 行。757 和 760 已映射到 Qwen2-VL。网站输入 e6b7df786，最近整站为 [weights](research/first-edition-review/weights-full.md)，构建提交 c4b23bcb7。Lab114 分发依据由用户核看。完整首版验收前保持私有。
