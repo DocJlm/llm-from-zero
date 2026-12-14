@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 五种字幕文件和十三步格子
+
+[Easy RL 片内对照](research/reading/llm-universe-easyrl-20261214.md)核 372 条字幕、197 幅缩略图及 13 个单独时点，CPU 重跑整轨转写与 13 步格子。未完成人工听核。第 65 表后累计 1,470，余 636。下一组 all-in-rag 有 399 个位置。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 五次同名定义与两套界面
 
 [接口演示与局部重放](research/reading/llm-universe-interfaces-20261214.md)补 36 个位置，64 表累计 1,469，余 637。1412、1547 仅模糊预览，具体内容未核。llm-universe 尚余 1303 视频。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。

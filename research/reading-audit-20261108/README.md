@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [强化学习视频](../reading/llm-universe-easyrl-20261214.md)字幕逐段核同，画面与转写有差异。只计抽帧和自动转写，未认定逐帧或人工听核。
+
 2026-12-14 [五组调用对照](../reading/llm-universe-interfaces-20261214.md)共 20 次本地替身测试。两条敏感画面仅识别外观，不计内容已读。
 
 2026-12-14 [环境选择](../reading/llm-universe-environments-20261214.md)核两份清单与 7 份发行元数据。未安装上游清单或开通云服务。
