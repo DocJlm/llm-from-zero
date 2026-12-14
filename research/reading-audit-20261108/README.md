@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [六路插件与同序记录](../reading/systems-conflicting-counts-20261214.md)核引用、重复样本、固定模型文件及许可位置。未计为新增教程通读。
+
 2026-12-14 [已有附件与空标记](../reading/systems-sidecars-20261214.md)、[像素组](../reading/llm-cookbook-sprite-split-20261214.md)、[问答与交易行](../reading/systems-record-identity-20261214.md)、[标识与序列](../reading/llm-universe-index-ids-20261214.md)、[图文分词边界](../reading/all-in-rag-clip-window-20261214.md)、[工作簿覆盖](../reading/systems-workbook-coverage-20261214.md)覆盖六份补表，共 109 个位置。空标记没有正文，复核附件不计为新增教程通读。
 
 2026-12-14 [步骤分组](../reading/all-in-rag-step-order-20261214.md)两表核到十条原文步骤，离线枚举相邻关系，未启动数据库。
