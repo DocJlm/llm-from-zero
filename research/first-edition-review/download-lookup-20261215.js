@@ -93,22 +93,33 @@ async page => {
       await press('清空')
       await press('选择文件')
       // A clear while the file is still being read must invalidate that pending result.
-      await card.evaluate(async el=>{
-        const input=el.querySelector('input')
+      await card.evaluate(el=>{
         const dt=new DataTransfer()
         const file=new File(['a'],'example.zip')
-        let release
-        const wait=new Promise(resolve=>{release=resolve})
-        file.arrayBuffer=async()=>{await wait; return new Uint8Array([1]).buffer}
+        const subtle=crypto.subtle
+        const original=subtle.digest
+        let release,finish
+        const finished=new Promise(resolve=>{finish=resolve})
+        file.arrayBuffer=()=>new Promise(resolve=>{release=resolve})
+        subtle.digest=async function(...args){
+          try{return await original.apply(this,args)}
+          finally{delete subtle.digest;finish()}
+        }
+        window.releaseLookupRead=async()=>{
+          release(new Uint8Array([1]).buffer)
+          await finished
+          await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+          delete window.releaseLookupRead
+        }
         dt.items.add(file)
-        input.files=dt.files
-        input.dispatchEvent(new Event('change',{bubbles:true}))
-        await new Promise(resolve=>requestAnimationFrame(resolve))
-        ;[...el.querySelectorAll('button')].find(b=>b.textContent==='清空').click()
-        release()
-        await new Promise(resolve=>setTimeout(resolve,90))
+        el.querySelector('.pick').dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:dt}))
       })
+      await card.locator('.hint').filter({hasText:'正在计算'}).waitFor()
+      await press('清空')
+      await card.locator('.hint').waitFor({state:'detached'})
+      await page.evaluate(()=>window.releaseLookupRead())
       need(await identity.count()===0 && !await card.locator('.hint').count(),'stale digest')
+      visit.clearedDuringRead=true
       await control.setInputFiles(inputs.small.path)
       await waitHash(inputs.small.hash)
     }finally{
