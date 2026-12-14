@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 流程图的三道检查
+
+[流程图与共创示例](research/reading/hello-agents-community-20261214.md)重放 12 个 Mermaid 11.13.0 浏览器用例，补 51 个位置，保留敏感区域未核的限制。75 表累计 1,940，余 166。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 重复开窗和旧回答
 
 [小镇事件与资源](research/reading/hello-agents-town-20261214.md)核 12 种回调判断、16 条引用、120 个图块和三段音轨。未跑引擎，未听核。73 表累计 1,889，余 217。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
