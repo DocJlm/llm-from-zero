@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 图检索的两套步骤和三十条混合路径
+
+[图数据两表](research/reading/all-in-rag-step-order-20261214.md)逐行核 5,760 个节点和 6,055 条关系。对照原文两套步骤，分支条件把 32 条可能路径收为 2 条。非媒体余 353。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 GPU 计时和跟踪分开核对
 
 [七张跟踪表和一张计时表](research/reading/hello-gpu-profile-tables-20261214.md)补 8 个位置。按计时精度复算六组交集，核 31 个配置。非媒体余 355。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
