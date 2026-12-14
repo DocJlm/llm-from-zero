@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 本地双站与媒体复核
+
+[首页](README.md)及[审校索引](research/first-edition-review/README.md)已对回当前目录和本地构建记录。549 篇内容与 7 个导航页合计 556。后续阅读批次未改变 6966a35fd 的网站、实验或发布输入。下一组按[媒体范围](research/reading/systems-media-reconciliation-20261214.md)拆分非媒体资料，优先核对教学证据与例题。Lab114 的声音分发依据仍由用户核看，保持私有。
+
 ## 2026-12-14 系统方向 79 表独立复核
 
 [逐行复核](research/reading/systems-media-reconciliation-20261214.md)重算 1,793 个 Git 对象和 324 个 LFS 载荷，64 份阶段清单对应 2,106 个原缺记录的媒体位置。保留 12 个旧部分项及新增的音轨、遮挡限制。下一步分辨 372 个非媒体位置的范围与既有核查。站点基线仍为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。未通过公开前完整验收。

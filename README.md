@@ -4,7 +4,9 @@
 
 **当前处于制作阶段。这个私有仓库用于持续备份进度，尚未完成首版验收。** 仓库公开和 GitHub Pages 上线将在整套内容与网站验收完成后进行。
 
-2026 年 12 月 13 日的[全站本地构建与代码复核](research/first-edition-review/code-review.md)和[前一版分包传输预演](research/first-edition-review/reader-fragments.md)覆盖 547 篇内容和 7 个导航页。内容包括 17 编的 180 篇主线课程、103 篇模型专题、149 篇论文与博客带读、114 个实验页面和 1 篇资源指南。本次另提供[实验包来源与许可查找表](docs/public/notices/experiment-packages.txt)，[七个更新页面的核对范围](research/first-edition-review/zip-notices.md)单独记录。全书审校、资料通读和发布检查仍在进行。当前进度见[交接记录](HANDOFF.md)，各批实际检查范围见[首版逐编审校](research/first-edition-review/README.md)。研究和实验目录也包含在写草稿。
+2026 年 12 月 14 日的[本地双站复核](research/first-edition-review/tables.md)覆盖 549 篇内容和 7 个导航页。17 编主线共 180 课，另有 103 篇模型专题、150 篇论文与博客带读、115 个实验页面和 1 篇资源指南。可以从[第一编](docs/zh-cn/course/01-understanding-models/)开始，或沿着 [Qwen3 原文带读](docs/zh-cn/papers/qwen3.md)进入[配套实验](docs/zh-cn/labs/qwen3.md)。
+
+[逐编审校](research/first-edition-review/README.md)记录各版检查范围，[实验包来源与许可查找表](docs/public/notices/experiment-packages.txt)列出配套材料。[系统方向媒体复核](research/reading/systems-media-reconciliation-20261214.md)另列同图映射、局部查看和未听核项目。全书审校、资料核对和发布检查仍在进行，最近的进度见[交接记录](HANDOFF.md)。研究和实验目录也包含在写草稿。
 
 easy-vibe 是中文讲解方式和网站展现形式的参考。本书的课程内容、选题和实验按大模型知识体系独立组织。来源、改动和许可见 [来源说明](THIRD_PARTY_NOTICES.md) 与 [许可证](LICENSE.md)。
 

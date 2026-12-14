@@ -1,5 +1,9 @@
 # 工程记录
 
+## 2026-12-14 本地双站与媒体复核
+
+[分数比较练习](first-edition-review/fractions.md)和[权重绑定练习](first-edition-review/tables.md)已有局部及全站验证。后者网页输入 6966a35fd，696 项测试通过，普通与分包两版均为 556 页。回环读取 6,257 个恢复文件。构建阶段有大分块提示和内存压力，视口模拟仍有范围限制。[媒体核对](reading/systems-media-reconciliation-20261214.md)重查 64 份阶段清单和 79 份补表，未改早期阅读状态。
+
 ## 2026-09-20：1111完整资源章先备份
 
 - Lab65固定真实训练包已push `1537cbec24d557d126504784a15b2a3ab5cfcd73`，本地远端相同。1111完整候选现完成：11节/6详解/77公式，15产物+12来源身份通过；root全文与采用原段/条件算术审读无实质错误，范围见`reading/rl-resources-course-root-intake.md`。
