@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 Qwen1.5 输入长度
+
+[测速脚本与训练看板](research/reading/self-qwen15-20261214.md)补看 592、593、595、598、600、601、603–605。三十一份补表累计 663 个路径，余 1,443，self-llm 余 312。下一处 Qwen2-VL 第 606 行，留意与 Qwen3-VL 重复。整站基线为 [weights](research/first-edition-review/weights-full.md)，输入 c4b23bcb7。保持私有，Lab114 分发依据仍由用户核看。
+
 ## 2026-12-14 七处交互合入整站
 
 [普通和分包两次完整构建](research/first-edition-review/weights-full.md)的输入为 c4b23bcb7，网站内容仍为 e6b7df786。整站基线改为 weights，保留 [weights-index.json](research/first-edition-review/weights-index.json) 和 [weights-search-cases.json](research/first-edition-review/weights-search-cases.json)。本机预览位于 C:/Users/___/AppData/Local/llm-from-zero/previews/joined-weights-20261214。已做本地传输和 6,257 文件读回，未上传。之后要推进 Qwen1.5 媒体第 592 行等阅读、审校和后续全站验证。Lab114 分发依据由用户核看，首版验收前保持私有。
