@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 检索按页计数与两次作答
+
+[两张召回表和七份评测附件](research/reading/systems-score-sheets-20261214.md)补 9 个位置。复算 28 格并用空正文做 440 次评分查询。非媒体余 363 个位置待分类。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 本地双站与媒体复核
 
 [首页](README.md)及[审校索引](research/first-edition-review/README.md)已对回当前目录和本地构建记录。549 篇内容与 7 个导航页合计 556。后续阅读批次未改变 6966a35fd 的网站、实验或发布输入。下一组按[媒体范围](research/reading/systems-media-reconciliation-20261214.md)拆分非媒体资料，优先核对教学证据与例题。Lab114 的声音分发依据仍由用户核看，保持私有。
