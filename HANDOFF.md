@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 斜率求导与重复尾块
+
+[换一个横坐标核梯度](research/reading/llm-universe-loss-20261214.md)补 31 个位置，60 份表累计 1,236，余 870。llm-universe 余 234，含 1 个视频。固定树未见明确许可，素材不分发。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 两个进程交换分片并对照 Lab74
 
 [逐列拼接和逐项相加](research/reading/llm-deploy-parallel-20261214.md)用 CPU 两进程的 FileStore 交换数组。补 35 条，llm-deploy 原未记的 96 个媒体路径均已补记。59 份补表累计 1,205，余 901，分属 llm-universe 265、all-in-rag 399、hello-agents 236、llm-cookbook 1。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
