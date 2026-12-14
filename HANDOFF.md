@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 Qwen3 两份适配器为何相差十九倍
+
+[配置、索引与两份 Notebook](research/reading/self-qwen3-20261214.md)补 765–796 中 30 个路径。第三十九份补表后累计 821 个路径，余 1,285，self-llm 余 154。下一处 797，811 与 815 同图。 最近整站基线为 [weights](research/first-edition-review/weights-full.md)，构建提交 c4b23bcb7。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 Qwen3.5 的书架号
 
 [四张服务截图和十二组模板检查](research/reading/self-qwen35-20261214.md)补 761–764。三十八份补表累计 791 个路径，余 1,315，self-llm 余 184。接续 Qwen3 第 765 行。最近双版整站与传输基线为 [weights](research/first-edition-review/weights-full.md)，输入 c4b23bcb7，网站输入 e6b7df786，本机目录 C:/Users/___/AppData/Local/llm-from-zero/previews/joined-weights-20261214。Lab114 分发依据由用户核看，首版未完成，保持私有。
