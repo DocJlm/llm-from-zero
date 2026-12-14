@@ -1,6 +1,6 @@
 """Freeze one local stage as a transportable Pages package. Does not publish anything."""
 from argparse import ArgumentParser
-from hashlib import sha256
+from hashlib import sha1, sha256
 from importlib import import_module
 import json
 from pathlib import Path
@@ -24,13 +24,56 @@ def tree(index):
     return dict(files=len(rows),bytes=sum(r[1] for r in rows),sha256=sha256(raw).hexdigest())
 
 
-def make(stage, commit, out, prior=None):
+def public_files(commit):
+    """stage-pages copies the filesystem, including paths ignored by Git."""
+    result = {}
+    raw = subprocess.check_output(["git", "ls-tree", "-rz", commit+":docs/public"], cwd=ROOT)
+    for entry in raw.decode("utf8").rstrip("\0").split("\0"):
+        meta, path = entry.split("\t", 1)
+        mode, kind, blob = meta.split()
+        need(mode in ("100644", "100755") and kind == "blob" and path not in result,
+             "Unexpected public tree entry")
+        result[path] = blob
+    root = ROOT/"docs/public"
+    current = {f.relative_to(root).as_posix() for f in payload.enumerate_files(root)}
+    need(current == result.keys(), "Public directory differs from the selected Git tree")
+    return result
+
+
+def verify_public(commit, stage, pages, release, history):
+    known = public_files(commit)
+    moved = {r["path"]: name for name,r in release.items()}
+    archived = {r["path"] for r in history}
+    omitted = moved.keys() | archived
+    need(omitted <= known.keys() and not omitted.intersection(pages),
+         "Unexpected staged copy of a moved or historical download")
+    for key, expected in known.items():
+        if key in archived:
+            continue
+        if key in moved:
+            file = stage/"release"/moved[key]
+        else:
+            need(key in pages, "Missing public file in stage: "+key)
+            file = stage/"pages"/key
+        # Compare bytes as actually shipped, without applying any Git clean filters.
+        h = sha1(f"blob {file.stat().st_size}\0".encode())
+        with file.open("rb") as stream:
+            for block in iter(lambda: stream.read(1 << 20), b""):
+                h.update(block)
+        need(h.hexdigest() == expected, "Staged public bytes differ from Git: "+key)
+    return dict(tracked=len(known),included=len(known)-len(omitted),
+                release=len(moved),historical=len(archived))
+
+
+def inspect_stage(stage, commit):
+    """Rescan the staged files without creating a tarball or changing the stage."""
     need(__debug__, "Do not disable Python assertions")
     name = archive_name(commit)
     need(git("rev-parse", commit+"^{commit}") == commit, "Unknown source commit")
-    objects = dict(zip(SOURCES,git("rev-parse",*[commit+":"+s for s in SOURCES]).splitlines(),strict=True))
-    need(not git("diff","--name-only",commit,"--",*SOURCES), "Source changed since selected commit")
-    need(not git("ls-files","--others","--exclude-standard","--",*SOURCES), "Untracked build input")
+    inputs = [*SOURCES, "publishing/site_release.py", ".github/workflows/pages.yml"]
+    objects = dict(zip(inputs,git("rev-parse",*[commit+":"+s for s in inputs]).splitlines(),strict=True))
+    need(not git("diff","--name-only",commit,"--",*inputs), "Source changed since selected commit")
+    need(not git("ls-files","--others","--exclude-standard","--",*inputs), "Untracked build input")
     payload.plain(stage)
     payload.plain(stage/"manifest.json")
     manifest = json.loads((stage/"manifest.json").read_bytes())
@@ -47,7 +90,7 @@ def make(stage, commit, out, prior=None):
         size = f.stat().st_size
         if rel.name == ".gitignore":
             safe_name(rel.parent.as_posix())
-            ignored[key] = (size, digest(f))
+            ignored[key] = [size, digest(f)]
             continue
         files[safe_name(key)] = (size, digest(f))
         if key.endswith(".html"):
@@ -61,24 +104,33 @@ def make(stage, commit, out, prior=None):
     history = json.loads((ROOT/"scripts/pages-downloads.json").read_bytes())["history"]
     need(manifest["release"] == expected and manifest["historicalOnly"] == history,
          "Inconsistent staged manifest")
-    trees = dict(pages=tree({**files,**ignored}),release=tree(assets))
+    staged = {**files,**ignored}
+    public = verify_public(commit, stage, staged, spec["release"], history)
+    trees = dict(pages=tree(staged),release=tree(assets))
     need(all(trees["pages"][k] == manifest[k] for k in ("bytes","files")), "Unexpected stage size")
     need(trees["release"]["bytes"] == manifest["releaseBytes"], "Unexpected release size")
     stamp = digest(stage/"manifest.json")
+    inventory = dict(commit=commit, tag=tag, rehearsal=rehearsal, uploaded=False, git_objects=objects, public=public,
+                     manifest_sha256=stamp, trees=trees, site=site, excluded=ignored,
+                     tree_deployed=tree(files), package=name, driver=digest(Path(__file__)),
+                     consumer=digest(ROOT/"publishing/site_release.py"), packer=digest(Path(payload.__file__)))
+    return inventory, files
+
+
+def make(stage, commit, out, prior=None):
+    receipt, files = inspect_stage(stage, commit)
     if prior:
         old = json.loads(prior.read_bytes())
-        need(old["uploaded"] is False and old["commit"] == commit and old["manifest_sha256"] == stamp
-             and old["trees"] == trees, "Different stage than earlier review")
-        need(all(objects[k] == h for k,h in old["git_objects"].items()), "Different source than earlier review")
+        need(old["uploaded"] is False and old["commit"] == commit
+             and old["manifest_sha256"] == receipt["manifest_sha256"] and old["trees"] == receipt["trees"],
+             "Different stage than earlier review")
+        need(all(receipt["git_objects"][k] == h for k,h in old["git_objects"].items()),
+             "Different source than earlier review")
     out.mkdir(exist_ok=False)
-    archive = out/name
-    length = payload.pack(pages,files,archive)
+    archive = out/receipt["package"]
+    length = payload.pack(stage/"pages",files,archive)
     payload.replay(archive,files,length)
-    receipt = dict(commit=commit, tag=tag, rehearsal=rehearsal, uploaded=False, git_objects=objects,
-                   manifest_sha256=stamp, trees=trees, site=site, excluded=ignored,
-                   tree_deployed=tree(files), package=name, tar_bytes=length, gzip_bytes=archive.stat().st_size,
-                   gzip_sha256=digest(archive), driver=digest(Path(__file__)),
-                   consumer=digest(ROOT/"publishing/site_release.py"), packer=digest(Path(payload.__file__)))
+    receipt.update(tar_bytes=length, gzip_bytes=archive.stat().st_size, gzip_sha256=digest(archive))
     (out/"receipt.json").write_bytes((json.dumps(receipt,indent=2)+"\n").encode())
     return receipt
 

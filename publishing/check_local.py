@@ -1,23 +1,23 @@
 """Transfer the already staged release through an ephemeral loopback server. No GitHub writes."""
 from argparse import ArgumentParser
 from collections import Counter
+from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
-from urllib.request import urlopen
 
-from prepare import ROOT, payload, tree
+from prepare import ROOT, inspect_stage, payload, tree
 import site_release as consumer
 
 HERE = Path(__file__).resolve().parent
 WORKFLOW = ROOT/".github/workflows/pages.yml"
-REVIEW = ROOT/"research/first-edition-review"
 
 
 def check_sparse(sparse, site):
@@ -36,17 +36,38 @@ def check_sparse(sparse, site):
     return paths
 
 
-def inspect(stage, package, scratch, linter):
+def local_tag(proof):
+    consumer.need(proof["uploaded"] is False, "Local checks require an unpublished package")
+    if proof["tag"] == "first-edition-rehearsal":
+        consumer.need(proof["rehearsal"] is True, "Rehearsal flag mismatch")
+    else:
+        consumer.public_tag(proof["tag"])
+        consumer.need(proof["rehearsal"] is False, "Final tag marked as a rehearsal")
+
+
+def inspect(stage, package, scratch, linter, reference=None):
+    if not __debug__:
+        raise RuntimeError("enable assertions")
+    payload.plain(package)
+    payload.plain(package/"receipt.json")
     proof = json.loads((package/"receipt.json").read_bytes())
-    assert proof["rehearsal"] and proof["tag"] == "first-edition-rehearsal" and not proof["uploaded"]
-    old = json.loads((REVIEW/"parallel-pairs-payload.json").read_bytes())
-    assert proof["commit"] == old["commit"] and proof["trees"]["pages"] == old["stage_tree"]
-    assert all(proof[k] == old[k] for k in ("tar_bytes","gzip_bytes","gzip_sha256"))
-    assert consumer.digest(HERE/"prepare.py") == proof["driver"]
-    assert consumer.digest(HERE/"site_release.py") == proof["consumer"]
-    assert consumer.digest(Path(payload.__file__)) == proof["packer"]
+    local_tag(proof)
+    current, files = inspect_stage(stage, proof["commit"])
+    for field, expected in current.items():
+        consumer.need(proof[field] == expected, "Stage changed after packaging: "+field)
+    if reference:
+        old = json.loads(reference.read_bytes())
+        pages = old["stage_tree"] if "stage_tree" in old else old["trees"]["pages"]
+        consumer.need(proof["trees"]["pages"] == pages and
+                      all(proof[k] == old[k] for k in ("commit","tar_bytes","gzip_bytes","gzip_sha256")),
+                      "Package differs from the selected reference")
+    archive = package/current["package"]
+    payload.plain(archive)
+    consumer.need(archive.stat().st_size == proof["gzip_bytes"] and
+                  consumer.digest(archive) == proof["gzip_sha256"], "Local archive changed")
+    payload.replay(archive, files, proof["tar_bytes"])
     local = {key:stage/"release"/key for key in consumer.contract()["release"]}
-    local[proof["package"]] = package/proof["package"]
+    local[current["package"]] = archive
     return transfer(proof, local, scratch, linter)
 
 
@@ -54,24 +75,26 @@ def transfer(proof, local, scratch, linter):
     """Exercise the consumer on loopback. Callers independently check their source inventories."""
     if not __debug__:
         raise RuntimeError("enable assertions")
-    assert proof["rehearsal"] and proof["tag"] == "first-edition-rehearsal" and not proof["uploaded"]
+    local_tag(proof)
     spec = consumer.contract()
     tag, name, commit = proof["tag"], proof["package"], proof["commit"]
     assert name == consumer.archive_name(commit) and local.keys() == spec["release"].keys() | {name}
     assert consumer.digest(HERE/"site_release.py") == proof["consumer"]
     assert consumer.digest(Path(payload.__file__)) == proof["packer"]
     assert local[name].stat().st_size == proof["gzip_bytes"] and consumer.digest(local[name]) == proof["gzip_sha256"]
-    try:
-        consumer.public_tag(proof["tag"])
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("A rehearsal must never enter the public workflow")
+    if proof["rehearsal"]:
+        try:
+            consumer.public_tag(tag)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("A rehearsal must never enter the public workflow")
     version = subprocess.check_output([str(linter),"-version"],text=True).splitlines()[0]
     subprocess.run([str(linter),"-no-color",str(WORKFLOW)],check=True)
     checks = subprocess.run([sys.executable,"-B","-X","utf8","-m","unittest","discover","-s","publishing"],
                             cwd=ROOT, capture_output=True, check=True, text=True)
-    assert "Ran 11 tests" in checks.stderr
+    summary = re.search(r"^Ran (\d+) tests? in ", checks.stderr, re.MULTILINE)
+    assert summary and int(summary[1]) > 0 and checks.stderr.strip().endswith("OK"), checks.stderr
     records = {k:dict(browser_download_url=consumer.ASSETS+tag+"/"+k, size=f.stat().st_size)
                for k,f in local.items()}
     served = Counter()
@@ -100,10 +123,14 @@ def transfer(proof, local, scratch, linter):
         def fetch(url,size,out=None):
             prefix = consumer.ASSETS+tag+"/"
             assert url.startswith(prefix) and url[len(prefix):] in local
-            endpoint = f"http://127.0.0.1:{server.server_port}/"+url[len(prefix):]
-            with urlopen(endpoint,timeout=90) as response:
-                assert response.status == 200 and int(response.headers["Content-Length"]) == size
-                return consumer.checksum(response,size,out)
+            conn = HTTPConnection("127.0.0.1",server.server_port,timeout=90)
+            try:
+                conn.request("GET","/"+url[len(prefix):])
+                with conn.getresponse() as response:
+                    assert response.status == 200 and int(response.headers["Content-Length"]) == size
+                    return consumer.checksum(response,size,out)
+            finally:
+                conn.close()
 
         worker = Thread(target=server.serve_forever,daemon=True)
         worker.start()
@@ -119,9 +146,9 @@ def transfer(proof, local, scratch, linter):
                   for f in payload.enumerate_files(directory)}
         assert actual == members
     result = dict(prepared=proof, python=platform.python_version(), lint=dict(version=version,sha256=consumer.digest(linter)),
-                  tests=11, local_http_responses=len(served), transferred=sum(r["size"] for r in records.values()),
+                  tests=int(summary[1]), local_http_responses=len(served), transferred=sum(r["size"] for r in records.values()),
                   read_back=tree(actual), sparse=paths, files={p.name:consumer.digest(p) for p in
-                  [Path(__file__),HERE/"test_site_release.py",WORKFLOW]}, uploaded=False,
+                  [Path(__file__),*sorted(HERE.glob("test*.py")),WORKFLOW]}, uploaded=False,
                   scope="HTTP loopback transport only. Actual Actions, GitHub API responses, public downloads and deployment untested.")
     return result
 
@@ -133,8 +160,15 @@ if __name__ == "__main__":
     parser.add_argument("stage",type=Path)
     parser.add_argument("package",type=Path)
     parser.add_argument("actionlint",type=Path)
+    parser.add_argument("--scratch",type=Path,help="Existing directory for temporary files, defaults to package directory")
+    parser.add_argument("--report",type=Path,help="New output file, defaults to transport.json in the package directory")
+    parser.add_argument("--reference-payload",type=Path,help="Also compare to a previously reviewed payload")
     args = parser.parse_args()
-    result = inspect(args.stage.resolve(strict=True),args.package.resolve(strict=True),ROOT/"tmp",
-                     args.actionlint.resolve(strict=True))
-    (REVIEW/"pages-transport.json").write_bytes((json.dumps(result,indent=2)+"\n").encode())
+    package = args.package.resolve(strict=True)
+    report = args.report or package/"transport.json"
+    consumer.need(not report.exists(), "Choose a new transport report path")
+    result = inspect(args.stage.resolve(strict=True),package,(args.scratch or package).resolve(strict=True),
+                     args.actionlint.resolve(strict=True),args.reference_payload)
+    with report.open("xb") as output:
+        output.write((json.dumps(result,indent=2)+"\n").encode())
     print(result["local_http_responses"],result["transferred"],result["read_back"])

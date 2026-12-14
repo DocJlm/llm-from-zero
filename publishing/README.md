@@ -10,22 +10,43 @@
 
 ## 在本地重复检查
 
-需要 Git 和 Python 3.10 或更高版本。命令在仓库根目录执行。最新一次[197 个读者包的本地传输检查](../research/first-edition-review/lab58-version-transport.md)使用带映射文件的预览目录，复核命令见该记录。
-
-以下命令对应较早的实体分包，须在同一版本的教材输入上执行。check_local.py 的独立命令入口还会严格对照当时的 parallel-pairs-payload.json。清单给出了提交号、网页和独立附件的文件树摘要。上游快照、浏览器缓存或用户凭据都不在分包目录中。
+从仓库根目录运行，使用项目支持的 Node.js、Git、Python 3.10 或更新版本以及 [actionlint](https://github.com/rhysd/actionlint/releases/tag/v1.7.12)。保持 Python 断言开启。以下 PowerShell 示例只用预演标签，生成的目录、包和报告都放在本地应用数据目录下。需要为完整网页、独立附件、打包和临时还原留出空间。每次新建一个工作目录。
 
 ```powershell
-python -B -X utf8 -m unittest discover -s publishing -v
-$stage = Join-Path $env:LOCALAPPDATA 'llm-from-zero/previews/parallel-pairs-20261213/pages-34gfkd'
-python -B -X utf8 publishing/prepare.py $stage --source f91971923425285ee3b05a18aef5c5ad49c5da5b --prior research/first-edition-review/parallel-pairs-stage.json --out tmp/rehearse-transport
-python -B -X utf8 publishing/check_local.py $stage tmp/rehearse-transport (Get-Command actionlint).Source
+$ErrorActionPreference = 'Stop'
+$source = git rev-parse HEAD
+if ($LASTEXITCODE) { throw '无法确定当前提交' }
+$actionlint = (Get-Command actionlint -CommandType Application).Source
+$work = Join-Path $env:LOCALAPPDATA ("llm-from-zero/previews/rehearse-" + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $work | Out-Null
+$package = Join-Path $work 'package'
+$previousReviewDir = $env:LLM_BOOK_REVIEW_DIR
+try {
+    $env:LLM_BOOK_REVIEW_DIR = $work
+    npm.cmd run stage:pages -- first-edition-rehearsal
+    if ($LASTEXITCODE) { throw '分包失败' }
+} finally {
+    $env:LLM_BOOK_REVIEW_DIR = $previousReviewDir
+}
+$dirs = @(Get-ChildItem -LiteralPath $work -Filter 'pages-*' -Directory)
+if ($dirs.Count -ne 1) { throw '需要恰好一份独立分包' }
+$stage = $dirs[0].FullName
+python -B -X utf8 publishing/prepare.py $stage --source $source --out $package
+if ($LASTEXITCODE) { throw '准备压缩包失败' }
+python -B -X utf8 publishing/check_local.py $stage $package $actionlint
+if ($LASTEXITCODE) { throw '本地还原或核对失败' }
 ```
 
-`--out` 使用尚不存在的目录。检查程序不会覆盖旧包。最后一步需要 [actionlint](https://github.com/rhysd/actionlint/releases/tag/v1.7.12)，也可以直接给出程序路径。预演时，还可用 `python -B -X utf8 publishing/check_site.py tmp/rehearse-transport --local-port 4314` 对照同一分包在本地预览中的实际响应。这个特定预演以此前同一套网页与输入为准。改动教材后应当构建新的分包并使用对应的新回执。
+[准备程序](prepare.py)按源提交检查网页、实验和构建输入，还会核对工作流与负责还原的代码。它逐个比对 docs/public 目录与已跟踪清单，核对分发文件的原始字节，检查阅读地址与下载包。临时构建目录中生成的网页和脚本由分包树摘要记录。压缩包用[固定顺序与时间戳](../research/first-edition-review/pages-payload.py)生成。记录在 `$package/receipt.json`。若已有同版本的独立分包记录，在准备时使用 `--prior` 比较。
 
-[准备程序](prepare.py)核对构建输入、路径、站内 ZIP、独立附件和目录中的页面。它读取 [Pages 归档程序](../research/first-edition-review/pages-payload.py)中的确定性打包和回读逻辑，不改网页。生成的 `receipt.json` 仅供本地审校。分包清单不是完成全部验收的证明。
+[本地传输检查](check_local.py)重新读取分包、原始文件和已打好的归档，检查与本次记录是否一致。它通过本机回环地址传输全部独立附件与压缩包，还原到临时目录，再逐个打开文件核对。它还会运行发布测试、工作流检查和稀疏检出模拟。正式格式的标签也能在本地核对，使用这种标签不会创建远端标签、发布 Release 或触发部署。
 
-[本地传输检查](check_local.py)把网页包和独立附件限制在临时回环服务器上，使用与工作流相同的字节校验和还原函数。它逐件重读落盘内容，并模拟稀疏检出后仅保留四个文件的目录。它不登录 GitHub，也不会创建 tag、Release、部署或站点。
+- 临时还原默认在包目录内进行，`--scratch` 可以指定另一个已经存在的目录。
+- 新报告默认写入 `$package/transport.json`。重复检查同一份包时，用 `--report` 指向尚不存在的新文件，保留原报告。
+- 若要和同一提交此前审过的压缩包独立比对，使用 `--reference-payload` 指定原打包记录。会核对提交、网页树、归档长度与 SHA-256。此前 [parallel-pairs 记录](../research/first-edition-review/parallel-pairs-payload.json)只适用于它自己的历史输入。
+- 可另用 `python -B -X utf8 publishing/check_site.py $package --local-port 4314` 比对端口 4314 上已启动的本地分包预览。该命令不负责启动服务器。
+
+上述核对可以识别准备后发生的改动。第一次准备前仍须核实构建来源、审阅网页与材料并保存独立证据。本地结果不证明线上地址和权限已经可用。
 
 ## 首版验收通过后的操作次序
 
