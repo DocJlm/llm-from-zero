@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 权重计数、日志零值和投影名进入三课
+
+[两版整站验证及本地恢复](research/first-edition-review/tables.md)的构建提交为 6966a35fd。三页复测目录 C:/Users/___/AppData/Local/llm-from-zero/previews/three-tables-20261214-svg，整站目录 C:/Users/___/AppData/Local/llm-from-zero/previews/joined-tables-20261214。局部预览第一次漏带训练图，已在脚本补入并重建。696 项测试通过，64 个交互状态，6,257 个文件已还原核读。四张截图的圆角差异逐像素记入联合结果。仍为本地构建。通读、分发许可、首版与线上核验继续，Lab114 声音依据由用户核看。
+
 ## 2026-12-14 两个同尺寸文件的权重身份
 
 [自定义导入、模型目录和设备判断](research/reading/handy-ollama-import-20261214.md)补 23 张，48 份补表累计 1,026，余 1,080，handy-ollama 余 83。下一处 1057，记得 1059 和 1060 分别与 1136 和 1138 同图。图 1042 只记风险，不分发。 最近整站基线为 [第 1107 课与整站复核](research/first-edition-review/fractions.md)，构建提交 1da3b040c。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。

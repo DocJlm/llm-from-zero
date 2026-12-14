@@ -10,7 +10,7 @@ import { planDownloads, redirectDownloads, waitForSitemap } from '../../scripts/
 const [kind, work, revision] = process.argv.slice(2)
 const selected=["zh-cn/course/05-text-language/embedding.md","zh-cn/course/08-data-pretraining/training-stability.md","zh-cn/course/10-finetuning/lora-low-rank-updates.md"]
 const root = resolve('docs'), outDir = resolve(work, kind)
-const assets = ['favicon.svg']
+const assets = ['favicon.svg', 'images/training/stability-updates.svg']
 const git = (...args) => execFileSync('git', args, {encoding:'utf8'}).trim()
 const hash = path => createHash('sha256').update(readFileSync(path)).digest('hex')
 assert.ok(['normal', 'pages'].includes(kind))
