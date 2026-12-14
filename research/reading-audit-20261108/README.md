@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [五组调用对照](../reading/llm-universe-interfaces-20261214.md)共 20 次本地替身测试。两条敏感画面仅识别外观，不计内容已读。
+
 2026-12-14 [环境选择](../reading/llm-universe-environments-20261214.md)核两份清单与 7 份发行元数据。未安装上游清单或开通云服务。
 
 2026-12-14 [两个历史列表试验](../reading/llm-universe-dialogue-20261214.md)用合成输入和内存替身重放界面和问答类。仅按模板位置推算实际重复次数。
