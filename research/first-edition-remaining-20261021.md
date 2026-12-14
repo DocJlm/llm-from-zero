@@ -1,5 +1,9 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-14 从像素副本到向量位置
+
+[已有附件与空标记](reading/systems-sidecars-20261214.md)、[像素组](reading/llm-cookbook-sprite-split-20261214.md)、[问答与交易行](reading/systems-record-identity-20261214.md)、[标识与序列](reading/llm-universe-index-ids-20261214.md)、[图文分词边界](reading/all-in-rag-clip-window-20261214.md)、[工作簿覆盖](reading/systems-workbook-coverage-20261214.md)补 109 个位置，余 244。索引只解码指令与固定布局，分组切分只查重复，未训练模型。
+
 ## 2026-12-14 图检索的两套步骤和三十条混合路径
 
 [第三份非媒体补表](reading/all-in-rag-step-order-20261214.md)核 2 个位置，余 353。保留原文的两套方法，未把路径数解释成回答错误率。

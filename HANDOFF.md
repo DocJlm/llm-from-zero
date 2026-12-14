@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 从像素副本到向量位置
+
+[已有附件与空标记](research/reading/systems-sidecars-20261214.md)、[像素组](research/reading/llm-cookbook-sprite-split-20261214.md)、[问答与交易行](research/reading/systems-record-identity-20261214.md)、[标识与序列](research/reading/llm-universe-index-ids-20261214.md)、[图文分词边界](research/reading/all-in-rag-clip-window-20261214.md)、[工作簿覆盖](research/reading/systems-workbook-coverage-20261214.md)共核 109 个非媒体位置。累计 128 / 372，余 244。另跟踪原部分阅读与受限媒体。第 1204、1510 课和 Lab202 已在 0f2391e63 改动。Lab114 声音分发依据由用户核看，首版尚未公开。
+
 ## 2026-12-14 图检索的两套步骤和三十条混合路径
 
 [图数据两表](research/reading/all-in-rag-step-order-20261214.md)逐行核 5,760 个节点和 6,055 条关系。对照原文两套步骤，分支条件把 32 条可能路径收为 2 条。非媒体余 353。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。

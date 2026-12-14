@@ -1,0 +1,6 @@
+{"row":2389,"path":"data_base/vector_db/chroma/b3e7ca3b-6e21-4022-aa67-a422c6ec8b0b/data_level0.bin","scope":"按固定步长读取每条的尾部标签、首项计数和候选邻接编号，另做边界向量逐字节核对","note":"一千个标签互异。序列 1000 所属标识在第 951 个槽位找到同一份 8,192 字节内容，直接取第 1000 个槽位得不到它。"}
+{"row":2390,"path":"data_base/vector_db/chroma/b3e7ca3b-6e21-4022-aa67-a422c6ec8b0b/header.bin","scope":"按小端定长布局试读百字节头，与数据文件及元数据逐项交叉核对","note":"候选计数为 1,000，记录长度 8,332。132 到 8,324 之间正好容纳 2,048 个四字节数。"}
+{"row":2391,"path":"data_base/vector_db/chroma/b3e7ca3b-6e21-4022-aa67-a422c6ec8b0b/index_metadata.pickle","scope":"用 pickletools 解码三组键值指令并逐条比对，未还原对象","note":"标识到内部标签和反向表逐一互逆，标识到序列号与主表吻合。只有 11 个标签数值恰好等于序列号。"}
+{"row":2392,"path":"data_base/vector_db/chroma/b3e7ca3b-6e21-4022-aa67-a422c6ec8b0b/length.bin","scope":"仅核对象和 4,000 字节总长","note":"长度相当于每槽四字节。未根据文件名认定内容是向量维度、连接数或有效长度。"}
+{"row":2393,"path":"data_base/vector_db/chroma/b3e7ca3b-6e21-4022-aa67-a422c6ec8b0b/link_lists.bin","scope":"依次读取长度前缀并按字节数跨过每段","note":"一千段中 944 段未带后续内容，51 段长 68，五段长 136。加长度前缀共 8,148 字节，恰好走到末尾。"}
+{"row":2394,"path":"data_base/vector_db/chroma/chroma.sqlite3","scope":"内存只读查集合维度、标识、两类段的进度和队列交集，不读取文档正文","note":"主表 1,004 个标识，向量段进度 1,000，队列覆盖 1,000 到 1,004。若把队列长度直接加到索引数上，会重复计入边界那条。"}
