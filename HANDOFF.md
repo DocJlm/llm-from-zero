@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 两个进程交换分片并对照 Lab74
+
+[逐列拼接和逐项相加](research/reading/llm-deploy-parallel-20261214.md)用 CPU 两进程的 FileStore 交换数组。补 35 条，llm-deploy 原未记的 96 个媒体路径均已补记。59 份补表累计 1,205，余 901，分属 llm-universe 265、all-in-rag 399、hello-agents 236、llm-cookbook 1。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 从图的输入形状追到导出文件
 
 [ONNX 两张图与配套模型](research/reading/llm-deploy-export-20261214.md)补 16 项，57 份补表累计 1,170，余 936。另查四份非媒体材料，PT 只做静态检查。llm-deploy 余 1201–1235。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。

@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [两进程小矩阵与推理图例](../reading/llm-deploy-parallel-20261214.md)实测 FileStore，未将 Gloo 初始化失败当作集合通信验证。59 表余 901。
+
 2026-12-14 [小分类器和固定 ONNX 的 CPU 检查](../reading/llm-deploy-export-20261214.md)含三路中间形状、批量边界、张量字节、动态图梯度。四份非媒体另列。
 
 2026-12-14 [四个剪枝对照](../reading/llm-deploy-pruning-20261214.md)分开输入范数与分组，运行 Notebook 的局部张量代码，另核温度与 KL。

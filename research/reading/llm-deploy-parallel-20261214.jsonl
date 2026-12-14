@@ -1,0 +1,34 @@
+{"row":1201,"path":"docs/chapter8/image-1.png","role":"副本通信","note":"四个 Rank 的输入批次不同，内部画着相同的完整网络。图上看不到一次更新用的有效位置数，无法断定局部平均能否等权相加。"}
+{"row":1202,"path":"docs/chapter8/image-10.png","role":"两维分块","note":"两步分别广播两组乘数，再将局部乘积加到已有结果。上半编号 0–3，下半改为 1–4，追踪时宜固定行列坐标，不能据此增添进程。"}
+{"row":1203,"path":"docs/chapter8/image-2.png","role":"两组流水线","note":"0、1 与 2、3 两两分层，虚线表示前后段间传递，底部两组批次各有入口。图中同时存在跨段和副本两个维度。"}
+{"row":1204,"path":"docs/chapter8/image-3.png","role":"填充与排空","note":"四种颜色顺次进入四个阶段。若每格等长且忽略其他开销，从首个输入进入到第四个离开共七格。这里只画了向前的时序。"}
+{"row":1205,"path":"docs/chapter8/image-4.png","role":"切分对象","note":"左边完整副本接不同输入，中间按层号分上下两段，右边每层各留一部分。比较三种图时，先指明中间结果各归谁。"}
+{"row":1206,"path":"docs/chapter8/image-5.png","role":"矩阵下标","note":"图上右乘矩阵右上角与左下角都标了 w10，展开第二列首项也沿用了它。一般矩阵的右上角要独立标 w01，用非对称数值可暴露误读。"}
+{"row":1207,"path":"docs/chapter8/image-6.png","role":"不同列","note":"两个进程持有整个 X 和不同权重列。各得一列，底部写成并排的输出。按常规下标第二列由 w01 与 w11 组成。"}
+{"row":1208,"path":"docs/chapter8/image-7.png","role":"同形部分和","note":"输入按列拆，权重按行拆，两份局部乘积都有完整输出形状。此处需要逐元素求和，上排权重的第二个元素仍要看列号。"}
+{"row":1209,"path":"docs/chapter8/image-8.png","role":"激活前后","note":"上图先行切，GELU 前的两份结果要先求和。后一个线性层分出的 Z0 和 Z1 各占不同列，若需完整 Z 应收集拼接。下图先列后行，可在末端合并同坐标的部分和。"}
+{"row":1210,"path":"docs/chapter8/image-9.png","role":"头与输出投影","note":"各路持有自己的查询、键、值分量，在局部做注意力。由不同输出投影行得到的贡献形状相同，右端再合并。"}
+{"row":1211,"path":"docs/chapter8/image.png","role":"层号对照","note":"每个 Rank 框里都从第一层到第四层，箭头由不同批次指入。数据并行图中逐层重复出现的层号有助于和流水线区分。"}
+{"row":1212,"path":"docs/chapter9/images/async-output.png","role":"处理重叠","note":"上半前向与输出处理首尾相接，下半把上一轮输出处理移到下一轮前向上方。只看重叠面积不能直接算服务吞吐。"}
+{"row":1213,"path":"docs/chapter9/images/beam-search.png","role":"束搜索分支","note":"分叉后 5、2、4、8 标叉，后续 9 至 12 从留下的路径扩展。要等仍引用共同前缀的分支都离开才能回收共享部分。"}
+{"row":1214,"path":"docs/chapter9/images/bentoml_llama3_8b.png","role":"并发与纵轴","note":"三个面板用 10、50、100 个用户，横轴为经过秒数，纵轴是回复 token 每秒且量程不同。不能用折线在画面上的高度直接比较。"}
+{"row":1216,"path":"docs/chapter9/images/chunked-prefill.png","role":"预填分块","note":"R2 至 R4 的绿色块穿插在已有请求的蓝色解码中。左图低负载两对柱几乎一致，8 QPS 处标 12.3 秒与 5.8 秒，指标是平均请求延迟。"}
+{"row":1217,"path":"docs/chapter9/images/continuous-batching.png","role":"连续接入","note":"右表第三行第五格结束后第六格换 S5，第一行第六格结束后第七格换 S6。新请求无需等到原来四行全结束。"}
+{"row":1218,"path":"docs/chapter9/images/distrifusion.png","role":"跨片通信","note":"朴素切块后上下两路独立演化，输出中人物不统一。下方加入异步收集，红色连线跨越不同步次。"}
+{"row":1219,"path":"docs/chapter9/images/distrufuser.png","role":"看清质量代价","note":"中列时延 3.14 秒却出现多个人物和船。右列 4.16 秒，基线 12.3 秒。算术加速和样例中的主体一致性需要分开看。"}
+{"row":1220,"path":"docs/chapter9/images/kv-cache.png","role":"采样与回填","note":"初始上下文一起通过网络后才采样 f，后续再把采样位置送回计算。统计缓存时应标明是采样后还是处理完该位置之后。"}
+{"row":1221,"path":"docs/chapter9/images/kv.png","role":"预填与解码形状","note":"前段有四行查询，后段的一行查询面对五个键，旧四个位置用另一颜色标出。图示简化了比例、掩码和归一化。"}
+{"row":1222,"path":"docs/chapter9/images/latency.png","role":"坐标口径","note":"箭头从 1000 毫秒上引至约 11500，纵轴还标出每用户与输出 token 每秒。缺乏负载与计时定义时不拿它当容量保证。"}
+{"row":1223,"path":"docs/chapter9/images/llm-inference.png","role":"逐步续写","note":"首段一次输入三个词，顶部新词沿折线进入下一段。后两列只画新增输入，不能理解成历史信息已经消失。"}
+{"row":1224,"path":"docs/chapter9/images/lmdeploy.png","role":"接口分层","note":"左栏列出 TurboMind、Triton 等，中栏列不同通信接口，右栏到命令行和网页等客户端。没有定位到关联正文引用，按独立架构图登记。"}
+{"row":1225,"path":"docs/chapter9/images/memory-waste.png","role":"预留与浪费","note":"示意把三个提示位置、两个已生成位置、以后会用到的三格和标为从未使用的 2040 格分开。要知道最终长度，才可回顾哪些预留没有用。"}
+{"row":1226,"path":"docs/chapter9/images/naive_batching.png","role":"固定批次","note":"右侧第三行最早在第五格结束，最后三格空白。四条输入都到第八格才全部结束，图中没有让后来的请求填空。"}
+{"row":1227,"path":"docs/chapter9/images/paging.png","role":"内外碎片","note":"两个请求各有内部留白，中间另画一段外部空隙。当前步箭头指着独立的一格，计数时要单列已处理、新采样和以后才用的格。"}
+{"row":1228,"path":"docs/chapter9/images/parallel-sampling.png","role":"并行采样对照","note":"与第十章 1152 图相似，物理 7 继续共享，物理 1 和 3 的末尾不同。这里重画了文字与箭头，按各自文件核对。"}
+{"row":1229,"path":"docs/chapter9/images/request_batching.png","role":"合批位置","note":"先按在客户端还是服务端合并分支，后者再到动态与连续合批。图中从连续合批指到分页，二者分别解决调度与存储问题。"}
+{"row":1230,"path":"docs/chapter9/images/shared_prefix.png","role":"共同示例前缀","note":"两个翻译请求的说明与三条示例相同，绿色的新词句和蓝色回答不同。真正复用时还要对照模板与分词后的前缀。"}
+{"row":1231,"path":"docs/chapter9/images/speculate.png","role":"草稿直觉","note":"用连接词和专名对比下一位置的预测难度。图上没画目标模型怎样验收草稿，也不能凭词类预知哪一步会被接受。"}
+{"row":1232,"path":"docs/chapter9/images/vllm-benchmark.png","role":"版本对照","note":"0.5.3 与 0.6.0 两个柱图分别标请求每秒和每个输出 token 的毫秒数。2.7 倍与降低 79% 挂在不同纵轴。"}
+{"row":1233,"path":"docs/chapter9/images/vllm-hf.png","role":"补全数与分母","note":"上排每请求一个结果，下排三个并行结果，纵轴均为请求每分钟。相同 GPU 与模型下也要先说数的是请求还是完成的候选。"}
+{"row":1234,"path":"docs/chapter9/images/vllm-output.png","role":"终端示例","note":"提示和生成结果按段输出，包含首都、学习建议和天气问题。顶部输入输出速率是截屏中一段进度，天气回复本身也没有工具回执。"}
+{"row":1235,"path":"docs/chapter9/images/vllm-zmq.png","role":"进程边界","note":"上图把接口与引擎放在同一 Python 进程，下图分为两个进程并画出 ZMQ 双向通信。此处讨论的是请求处理链路。"}
