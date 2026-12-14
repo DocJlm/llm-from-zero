@@ -24,6 +24,25 @@ test('Lab122 fixed answers and companion ZIP match the two independent inspectio
   assert.equal(links.groups.length,40)
 })
 
+test('Lab122 distinguishes the V2 reader revision from the archived source',()=>{
+  const revision = read('research/first-edition-review/lab122-reader-revision-20261214.json')
+  const archived = read(prefix+'audit.json').stage.archive
+  const current = 'labs/122-capability-project/capability-project-v2.zip'
+  const asset = read('scripts/pages-downloads.json').release.filter(r=>r.path===current)
+  assert.equal(links.archive, revision.archive)
+  assert.equal(links.legacy_archive, archived)
+  assert.equal(archived, revision.source)
+  assert.notEqual(revision.source, revision.archive)
+  assert.deepEqual(asset, [{path:current,bytes:bytes('docs/public/'+current).length,sha256:links.archive}])
+  assert.deepEqual([...new Set(pairs.cases.map(r=>r.archive))], [links.archive])
+  const page = bytes('docs/zh-cn/labs/capability-project.md').toString()
+  const guide = bytes('labs/122-capability-project/PAIR_ANSWERS.md').toString()
+  for (const id of [archived, links.archive]) {
+    assert.ok(page.includes(id.slice(0,12)))
+    assert.ok(guide.includes(id))
+  }
+})
+
 test('Lab122 36 comparisons by 3 definitions reproduce the ID sets and output histograms',()=>{
   assert.equal(pairs.cases.length,36)
   for (const c of pairs.cases) {

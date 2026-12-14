@@ -98,11 +98,15 @@ python -X utf8 labs/122-capability-project/reader_check_v1.py --output labs/122-
 
 下载[配对练习补充包](/labs/answer-pairs/answer-pairs.zip)和[补充包校验值](/labs/answer-pairs/SHA256SUMS.txt)。把补充包解压到新目录，进入能看见 `START.txt`、`labs` 和 `research` 的那一层。先读 `labs/122-capability-project/PAIR_ANSWERS.md`，只查结果不需要装训练环境。
 
-要从原记录重算，请把[第二版主包](/labs/122-capability-project/capability-project-v2.zip)的 **ZIP 文件本身** 放在这份 `START.txt` 旁边。这里不需要解压主包。已经做过前面几节的读者可直接使用下载时留下的原压缩包。用 Python 标准库执行下面一行。
+要从逐题记录重算，请把[第二版主包](/labs/122-capability-project/capability-project-v2.zip)的 **ZIP 文件本身** 放在这份 `START.txt` 旁边。已经解压过主包也没关系，找到下载时留下的 ZIP 即可。用 Python 标准库执行下面一行。
 
 ~~~powershell
 python -B -X utf8 labs/122-capability-project/pair_answers.py capability-project-v2.zip
 ~~~
+
+结果里的 `archive` 是程序实际读到的整个文件的摘要。当前下载的是**路径修订版**，摘要以 `c3c4fe4d2b9b` 开头。旧版以 `4eb6e72f5b55` 开头。两版的题目、回答和评分完全相同，修订版隐去了两份运行记录里的本机用户名，并更新了随包说明和清单。
+
+已经有旧主包的读者可以沿用它。新版补充包里的程序会核对两版各自的完整摘要。若旧程序拒绝刚下载的主包，请重新下载上面的配对练习补充包。两份完整摘要都列在补充包的 `START.txt` 中。
 
 默认比较基座与 LoRA-17081 在旧训练复制题上的作答。先在[课堂配对表](/zh-cn/course/17-independent-research/capability-improvement-project#answer-pairs)选一种规则，再对照同名结果中的 `before`、`after` 和 `retention`。
 

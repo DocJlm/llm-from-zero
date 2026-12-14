@@ -1,4 +1,4 @@
-"""Read the fixed Lab 122 V2 ZIP as data only. Pair old questions first, then group phrasings."""
+"""Read either checked Lab 122 V2 archive as data. Keep the actual input digest in the result."""
 import argparse
 from collections import defaultdict
 from hashlib import sha256
@@ -7,7 +7,8 @@ import json
 from zipfile import ZipFile
 from pathlib import Path
 
-ARCHIVE = "4eb6e72f5b5588b44a5985e7f7fafc698d3d2fd3ebc05441e7dc342923e7aacc"
+ARCHIVE = "c3c4fe4d2b9b3e8e73afae5af3d9fc18ea268b7006e0e0c48fbb6cc3a0afb7ba"
+LEGACY_ARCHIVE = "4eb6e72f5b5588b44a5985e7f7fafc698d3d2fd3ebc05441e7dc342923e7aacc"
 ROOT = "labs/122-capability-project/results/"
 MODELS = [f"{kind}-{seed}" for kind in ("full","lora") for seed in (17081,17082,17083)]
 SPLITS = ["train", "validation", "confirmation"]
@@ -79,7 +80,10 @@ def analyze(questions, original, adapted, task):
 
 def compare(archive, model, split, task):
     raw = Path(archive).read_bytes()
-    require(sha256(raw).hexdigest() == ARCHIVE, "expected the original Lab 122 V2 ZIP")
+    actual = sha256(raw).hexdigest()
+    require(actual in (ARCHIVE, LEGACY_ARCHIVE),
+            "Lab 122 V2 主包校验失败。请选择第二版的原始 ZIP 或路径修订版 ZIP，"
+            "不要传入配对补充包或重新压缩的文件。")
     role = f"cpu-old-{split}.jsonl"
     with ZipFile(BytesIO(raw)) as z:
         def rows(relative):
@@ -87,7 +91,7 @@ def compare(archive, model, split, task):
         q = rows("data-stage-v1/prepared/"+role)
         a = rows("generation-stage-v1/scored/base/"+role)
         b = rows("generation-stage-v1/scored/"+model+"/"+role)
-    return dict(archive=ARCHIVE, split=split, task=task, model=model,
+    return dict(archive=actual, split=split, task=task, model=model,
                 **analyze(q,a,b,task))
 
 
