@@ -41,6 +41,14 @@ const builtSite = import.meta.env.PROD
 
 3. 把算出的 64 个字符与表中该行逐位比较，字母大小写都可以。改文件名不会改变摘要，重新打包却可能改变摘要。若有一位不同，先检查所选文件和版本，再从对应实验页重下原包。核对成功后再解压，按包内说明运行。
 
+### 文件名一样，为什么摘要不同？ {#lab-package-revisions}
+
+两位同学各有一份 `capability-project-v2.zip`。一个人的摘要以 `4eb6e72f` 开头，另一个人以 `c3c4fe4d` 开头。先打开[实验包版本对照表](/notices/reader-versions.txt)，搜索文件名，分别对齐完整的 64 个字符。前者是第二版原包，后者是路径修订版。只看开头几个字符还不足以确认文件。
+
+修订版把两份运行记录里的本机用户名改成下划线，题目、权重、作答和评分保持原样。改动哪怕只在日志里，整份 ZIP 的摘要也会变。用[第 1708 节的配对程序](/zh-cn/labs/capability-project)重算时，两份主包都可以用，请选新版补充包里的程序。
+
+另有一种情况。你只下载了[逐题查段练习](/zh-cn/labs/assistant-research)，却在里面看到另一份 ZIP 的摘要。那是制作练习时取材的主包。核对自己的下载时，用校验总表里 `paragraph-coverage.zip` 那一行即可。
+
 ### 实验包的来源与许可在哪里？ {#lab-package-notices}
 
 假设你只拿到一份 `shop-count-v1.zip`。先用上面的方法核对摘要，再打开[实验包来源与许可查找表](/notices/experiment-packages.txt)，查这个文件名。表里列出的 `LICENSE.md` 就在解压后的顶层。它说明哪些原创材料采用 MIT 许可。换成 `speech-clock.zip`，还要看 `SOURCE-LICENSE.txt`，因为其中的 LibriSpeech 录音另有来源和许可。

@@ -19,7 +19,12 @@ test('Lab121 checked inputs, complete archive membership and fixed V3 identity',
   assert.equal(compare.comparison,digest(ev+'compare.py'))
   for (const [name,sha] of Object.entries(compare.inputs)) assert.equal(digest(run+name),sha)
   const stage = json(run+'stage.json')
-  assert.equal(stage.v3,digest('docs/public/labs/121-small-lm-project/small-lm-project-v3.zip'))
+  const v3 = 'labs/121-small-lm-project/small-lm-project-v3.zip'
+  const revision = json('research/first-edition-review/reader-paths-20261214.json').archives[v3]
+  assert.equal(stage.v3,revision.original)
+  assert.equal(revision.reader,digest('docs/public/'+v3))
+  assert.notEqual(revision.reader,stage.v3)
+  for (const name of Object.keys(stage.from_v3)) assert.ok(!revision.edited[lab+name])
   for (const [name,sha] of Object.entries(stage.from_v3)) assert.equal(digest(lab+name),sha)
   const index = json(ev+'bundle.json')
   assert.equal(index.sha256,digest(index.archive))
