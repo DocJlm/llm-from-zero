@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [界面结构与目录复核](../reading/systems-interface-sources-20261214.md)静态解析 94 个位置，逐章核 20 份目录与四份附录。未把前端解析当教程通读。
+
 2026-12-14 [九份锁文件与工程配置](../reading/systems-version-branches-20261214.md)只核条件、入口和行结构。未安装项目依赖或执行容器。
 
 2026-12-14 [检索图与四象限图](../reading/all-in-rag-native-figures-20261214.md)补原 2104、2106 浏览器检查，新增三段嵌图的时序核对。

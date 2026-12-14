@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 目录空位与模型路由
+
+[目录与路由复核](research/reading/systems-interface-sources-20261214.md)按实际范围记 94 个界面位置。核对 24 段导语和文件路径，重查官方配置。非媒体余 67 个特殊位置。 最近整站基线为 [图检索与整站复核](research/first-edition-review/routes.md)，构建提交 0f2391e63。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 锁文件里的版本条件
 
 [版本选择和工程配置](research/reading/systems-version-branches-20261214.md)核 72 个位置，三份锁文件 24 个选择条件各匹配一个版本。非媒体余 161。 最近整站基线为 [图检索与整站复核](research/first-edition-review/routes.md)，构建提交 0f2391e63。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
