@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 借相机、页码命中与同名启动
+
+[整站本地复查](research/first-edition-review/routes.md)绑定提交 0f2391e63。第 1204、1510 课和 Lab202 三处改动进入两份整站构建。699 项测试、758 个查询、256 个交互状态与 6,257 个还原文件通过本轮检查。另在 [第九份非媒体补表](research/reading/systems-workbook-coverage-20261214.md)后累计核到 128 / 372，余 244 个位置，含需区分的教学组件、配置和非正文项。保留原 12 个部分项及媒体受限记录。Lab114 两段语音已由用户听核，公开分发依据由用户另核。未发布。
+
 ## 2026-12-14 从像素副本到向量位置
 
 [已有附件与空标记](research/reading/systems-sidecars-20261214.md)、[像素组](research/reading/llm-cookbook-sprite-split-20261214.md)、[问答与交易行](research/reading/systems-record-identity-20261214.md)、[标识与序列](research/reading/llm-universe-index-ids-20261214.md)、[图文分词边界](research/reading/all-in-rag-clip-window-20261214.md)、[工作簿覆盖](research/reading/systems-workbook-coverage-20261214.md)共核 109 个非媒体位置。累计 128 / 372，余 244。另跟踪原部分阅读与受限媒体。第 1204、1510 课和 Lab202 已在 0f2391e63 改动。Lab114 声音分发依据由用户核看，首版尚未公开。

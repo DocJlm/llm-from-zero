@@ -1,5 +1,9 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-14 借相机、页码命中与同名启动
+
+[两版整站复查](first-edition-review/routes.md)覆盖 0f2391e63 的 556 页、699 项自动测试、758 个查询和分包恢复。未替代实机检查、阅读核对及正式线上验证。
+
 ## 2026-12-14 从像素副本到向量位置
 
 [已有附件与空标记](reading/systems-sidecars-20261214.md)、[像素组](reading/llm-cookbook-sprite-split-20261214.md)、[问答与交易行](reading/systems-record-identity-20261214.md)、[标识与序列](reading/llm-universe-index-ids-20261214.md)、[图文分词边界](reading/all-in-rag-clip-window-20261214.md)、[工作簿覆盖](reading/systems-workbook-coverage-20261214.md)补 109 个位置，余 244。索引只解码指令与固定布局，分组切分只查重复，未训练模型。
