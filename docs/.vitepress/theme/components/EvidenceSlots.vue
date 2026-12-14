@@ -9,7 +9,6 @@ const names = { A: 'A', A_copy: 'A 的副本', B: 'B', D: 'D' }
 
 <template>
   <section class="study slots" aria-label="先截取还是先去重">
-    <strong>只换第三名，能多找到一份依据吗？</strong>
     <div class="choices" role="group" aria-label="选择检索第三名">
       <button type="button" :aria-pressed="third==='D'" @click="third='D'">D · 无关记录</button>
       <button type="button" :aria-pressed="third==='B'" @click="third='B'">B · 另一份依据</button>
@@ -37,9 +36,8 @@ const names = { A: 'A', A_copy: 'A 的副本', B: 'B', D: 'D' }
 <style scoped>
 .slots { --mark:#156655; --hit:#e3f4ed; }
 .dark .slots { --mark:#9ce6cc; --hit:#173e34; }
-.slots > strong { display:block; text-wrap:balance; }
 .choices,.cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45em; }
-.choices { margin:.8em 0 1em; }
+.choices { margin-bottom:1em; }
 .choices button { min-height:2.8em; }
 .choices button[aria-pressed=true] { background:var(--mark); color:var(--vp-c-bg); border-color:var(--mark); }
 .row { display:grid; grid-template-columns:11em 1fr 6em; gap:.5em; align-items:center; padding:.55em 0; border-top:1px solid var(--vp-c-divider); }

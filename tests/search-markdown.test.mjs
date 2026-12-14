@@ -12,6 +12,20 @@ const render = config.themeConfig.search.options._render
 const env = () => ({ relativePath: 'zh-cn/test.md', cleanUrls: true })
 const renderer = () => createMarkdownRenderer(root, config.markdown, config.base)
 
+test('第 1510 课的交互问题在搜索和阅读两种渲染中都有直达标题', async () => {
+  const md = await renderer()
+  const relativePath = 'zh-cn/course/15-applications/retrieval-answer-evaluation.md'
+  const source = readFileSync(join(root, relativePath), 'utf8')
+  const context = () => ({ ...env(), relativePath })
+  for (const html of [await render(source, context(), md), await md.renderAsync(source, context())]) {
+    assert.match(html, /<h4 id="third-result"[^>]*>只换第三名，能多找到一份依据吗？/)
+    assert.equal(html.split('id="third-result"').length, 2)
+    const section = html.split('id="third-result"')[1].split('<h4')[0]
+    assert.ok(section.includes('H08_group_first_then_cutoff'))
+    assert.ok(html.includes('id="filter-order"') && html.includes('id="page-hit"'))
+  }
+})
+
 test('VitePress routes consist of the root and catalog pages, never Markdown attachments', async () => {
   const site = { srcDir: root, userConfig: config }
   await resolvePages(site, true)
