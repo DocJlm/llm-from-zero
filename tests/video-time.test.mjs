@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import crypto from 'node:crypto'
+import { configPath, verifyVideoExport } from '../scripts/verify-video-export.mjs'
 import { fractionNumber, fractionString, normalizeTimeline, sampleTimeline, alignClocks, videoLayout, videoBudget,
   intervalMetric, recallAtK, nmsCounterexample, denominatorScores, strictChoice, accumulatedGradient, recordJson } from '../docs/.vitepress/theme/utils/video-time.mjs'
 
@@ -9,15 +9,44 @@ const data = JSON.parse(fs.readFileSync('docs/.vitepress/theme/data/video-time-e
 const clone = value => structuredClone(value)
 const asQ = n => fractionString(n)
 
-test('teaching export retains ten exact source identities and explicit scope', () => {
-  assert.equal(data.sources.length, 10)
-  for (const source of data.sources) {
-    const b = fs.readFileSync(source.path)
-    assert.equal(b.length, source.bytes)
-    assert.equal(crypto.createHash('sha256').update(b).digest('hex'), source.sha256)
-  }
+test('teaching export binds ten source identities and verifies all available bytes', t => {
+  const status = verifyVideoExport()
+  assert.equal(status.localFiles,9)
+  assert.equal(status.sourceIdentities,10)
+  if (status.configBytesVerified) assert.equal(status.fields,7)
+  else t.diagnostic('Offline check: upstream config identified by the pinned manifest only. To verify the bytes use node scripts/verify-video-export.mjs --fetch.')
   assert.match(data.scope, /not live model/)
   assert.ok(!JSON.stringify(data).includes('D:\\'))
+})
+
+test('only an absent upstream config has a manifest-only mode, and strict checks always require bytes',()=>{
+  const missing = Object.assign(new Error('missing fixture'),{code:'ENOENT'})
+  const load = p=>{
+    if (p===configPath) throw missing
+    return fs.readFileSync(p)
+  }
+  assert.equal(verifyVideoExport({load}).configBytesVerified,false)
+  assert.throws(()=>verifyVideoExport({load,requireOriginal:true}),err=>err===missing)
+  const absentLab = p=>{
+    if (p===data.sources[0].path) throw missing
+    return fs.readFileSync(p)
+  }
+  assert.throws(()=>verifyVideoExport({load:absentLab}),err=>err===missing)
+})
+
+test('bad upstream bytes, access errors and a changed export cannot pass as an offline copy',()=>{
+  const load = p=>p===configPath ? Buffer.alloc(1505) : fs.readFileSync(p)
+  assert.throws(()=>verifyVideoExport({load}),/SHA-256/)
+  const denied=Object.assign(new Error('read failed'),{code:'EACCES'})
+  assert.throws(()=>verifyVideoExport({load:p=>{
+    if (p===configPath) throw denied
+    return fs.readFileSync(p)
+  }}),err=>err===denied)
+  assert.throws(()=>verifyVideoExport({load:p=>{
+    const raw=fs.readFileSync(p)
+    if (p.endsWith('/video-time-examples.json')) raw[0]^=1
+    return raw
+  }}),/SHA-256/)
 })
 
 for (const old of data.timeline.baselines) test(`exact sampler matches saved A ${old.id}, without executing Python`, () => {
