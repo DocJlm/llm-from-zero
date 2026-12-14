@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 两轮对话到达模板前的历史
+
+[对话列表与请求参数](research/reading/llm-universe-dialogue-20261214.md)补 21 条，62 表累计 1,323，余 783。llm-universe 余 147。局部遮挡的范围随观察记录。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 反复筛选四道题与模型日期
 
 [提示筛选与独立评估](research/reading/llm-universe-evaluation-20261214.md)补 66 个位置，61 份表累计 1,302，余 804。llm-universe 尚余 168，含视频与有账户栏的操作截图。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。

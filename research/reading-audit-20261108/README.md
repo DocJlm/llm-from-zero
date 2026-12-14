@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [两个历史列表试验](../reading/llm-universe-dialogue-20261214.md)用合成输入和内存替身重放界面和问答类。仅按模板位置推算实际重复次数。
+
 2026-12-14 [模型时间线与评估](../reading/llm-universe-evaluation-20261214.md)按研究介绍和论文首版区分日期。复算四题选择与 70 种按段划分。
 
 2026-12-14 [文档与 Notebook 对照](../reading/llm-universe-loss-20261214.md)用 Lab08 核三组梯度，跑 1,845 组分块输入，补 18 个媒体对象共 31 个位置。
