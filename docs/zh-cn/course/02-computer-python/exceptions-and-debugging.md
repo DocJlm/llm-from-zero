@@ -21,6 +21,9 @@ goals:
   - 从日志判断空报告出在哪一步，并把诊断信息和报告分别读回
   - 区分计算正确、输入合法与程序没有报错
 sources:
+  - title: Python 函数定义与调用
+    url: https://docs.python.org/3.13/reference/compound_stmts.html#function-definitions
+    version: Python 3.13，定义函数时和调用函数时各做什么
   - title: Python 日志入门与严重级别
     url: https://docs.python.org/3.13/howto/logging.html#basic-logging-tutorial
     version: Python 3.13，基础教程与在消息中加入变量
@@ -297,6 +300,51 @@ assert pages(9) == 3
 `//` 算出能装满几页，`%` 看还有几道。把 8 和 9 连起来查，是为了发现“每次都额外加一页”这样的错误。再把正确函数故意改成只返回 `full`，看看哪条检查能指出最后那一页丢了。测试能不能抓到你担心的错误，比单数有几条测试更有用。
 
 </details>
+
+### 写了两项检查，怎么只运行了一项？ {#missing-test-call}
+
+小林把分页检查拆成两个函数。一个检查刚好装满一页，另一个检查多出一题。他说，自己已经写了两条断言，运行也没报错，应该可以交给同学用了。
+
+新建 `check_calls.py`，把下面的代码完整放进去。先猜终端会打印哪几行，再运行 `python check_calls.py`。
+
+~~~python
+if not __debug__:
+    raise RuntimeError("请用普通模式运行检查")
+
+
+def pages(count):
+    return count // 4
+
+
+def check_full():
+    print("检查整页")
+    assert pages(4) == 1
+
+
+def check_extra():
+    print("检查多出的一题")
+    assert pages(5) == 2, "第五题没地方放"
+
+
+check_full()
+print("检查结束")
+~~~
+
+先别改 `pages`。看输出里有没有“检查多出的一题”。如果没有，该在哪一行补上什么？
+
+<details class="check-question"><summary>让第二条断言真的跑一次</summary>
+
+第一次只打印“检查整页”和“检查结束”。读到 `def check_extra():` 时，Python 记下了这个函数。要执行缩进里的打印和断言，还得调用它。
+
+在文件末尾的 `check_full()` 和 `print("检查结束")` 之间，顶格加一行 `check_extra()`。再运行一次。现在两项检查的名字都会出现，接着报出 `AssertionError: 第五题没地方放`。最后一句没有机会执行。
+
+五道题除以四，能装满一页，还余一道。把 `pages` 里的那一行换成 `return (count + 3) // 4`，保留两次调用。再运行时，三行提示才会依次出现。
+
+为什么加 3？把题数除以 4，余数只可能是 0、1、2、3。余数是 0 时，加 3 还凑不成新的一页。余数是 1、2、3 时，加 3 恰好多算一页。试试 0 题和 8 题，看看有没有多开一页。
+
+</details>
+
+以后看到“检查结束”，先找找这句话前面调用了哪些函数，再问每个函数拿什么输入检查了什么结果。到了[给模型写出的代码打分](/zh-cn/course/14-evaluation-reliability/scoring-text-and-code#_6-代码分数从哪些测试来)时，也要先确认每段代码究竟跑了哪几道题。
 
 ## 让程序停住，看下一行会做什么
 
