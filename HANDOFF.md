@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 Lab94 的标准输出与记录
+
+[197 份输出](research/first-edition-review/lab94-output-links-20261214.md)已按原件和私有副本分别还原 1,837 条消息。核对 1,213 对引用，四类错配各拒绝 197 次。其他研究及维护材料的引用用途仍需分开处理。
+
 ## 2026-12-14 第 206 节到 Lab83
 
 [两处练习](research/first-edition-review/check-calls-20261214.md)已用两个 Python 版本核对。重建目录，705 项测试通过。[入门作业对应的原始起始文件](research/reading/p2s-f22-checks-20261214.md)已逐段核对，仍不能补齐六个课后作业。
