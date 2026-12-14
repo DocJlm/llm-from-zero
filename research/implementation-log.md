@@ -1,5 +1,9 @@
 # 工程记录
 
+## 2026-12-14 实体分包、还原和读者访问
+
+[实体分包与传输](first-edition-review/physical-stage-20261214.md)把 4,101 个静态资源路径逐个对照 Git。站点解开后 803,309,463 字节，普通与实体分包 758 个查询的首 16 项顺序一致。本地检查工具从 1ce84a458 起按本次分包核对，可另给旧版记录和临时目录。
+
 ## 2026-12-14 本地双站与媒体复核
 
 [分数比较练习](first-edition-review/fractions.md)、[权重绑定练习](first-edition-review/tables.md)和[借相机练习](first-edition-review/routes.md)已有局部及全站验证。最近网页输入 0f2391e63，699 项测试通过，普通与分包两版均为 556 页。回环读取 6,257 个恢复文件。构建阶段有大分块提示和内存压力，视口模拟仍有范围限制。[媒体核对](reading/systems-media-reconciliation-20261214.md)重查 64 份阶段清单和 79 份补表，未改早期阅读状态。
