@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [四个剪枝对照](../reading/llm-deploy-pruning-20261214.md)分开输入范数与分组，运行 Notebook 的局部张量代码，另核温度与 KL。
+
 2026-12-14 [分块 softmax、量化和缓存](../reading/llm-deploy-tiles-20261214.md)核查图里公式和正文拼接的差别，576 次 CPU 分块对照均与整行相符。
 
 2026-12-14 [编辑器动图](../reading/handy-ollama-editor-20261214.md)按内容识别 21 张 PNG 和 5 段 GIF。在隔离目录用两个版本各做四次服务端渲染。

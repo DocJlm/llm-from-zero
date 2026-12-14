@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 两套剪枝分数和两种分组
+
+[蒸馏与剪枝图例](research/reading/llm-deploy-pruning-20261214.md)补 26 条，55 份补表累计 1,154，余 952。llm-deploy 接续 1185–1235，1186 为长图，1189 与 1215 是多帧。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 交换分块与量化误差核算
 
 [四个分数的 24 种排列](research/reading/llm-deploy-tiles-20261214.md)和 Lab70、77 对照，补 19 条。第 54 份补表后累计 1,128，余 978。llm-deploy 另 77 条，自 1159 起，素材在 %LOCALAPPDATA%/llm-from-zero/.references 下按仓库名存放。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
