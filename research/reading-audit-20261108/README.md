@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [全书路径与作业材料](../first-edition-review/scope-paths-20261214.md)按 29 份固定版本清单重新比对 4,206 份文字路径、544 个 Notebook 后缀、55 个 PDF 与 211 个习题配套候选。原有两处部分练习补结构核查。未增加通读计数。
+
 2026-12-14 [十一个仓库的单元与附件](../reading/systems-supplements-audit-20261214.md)核 667 个原全文 Markdown 与全部 202 个 Notebook 后缀，另核 12 份补表，保留两处格式例外和逐字段去重。
 
 2026-12-14 [界面结构与目录复核](../reading/systems-interface-sources-20261214.md)静态解析 94 个位置，逐章核 20 份目录与四份附录。未把前端解析当教程通读。
