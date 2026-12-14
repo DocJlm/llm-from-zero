@@ -1,0 +1,25 @@
+{"row":641,"path":"models/Qwen2.5-Coder/images/01-1.png","role":"启动片段","note":"Coder 服务进程在四个权重分片加载完毕后报告应用启动完成，监听 6006。图中没有一条生成请求，也没有权重来源的校验值。"}
+{"row":642,"path":"models/Qwen2.5-Coder/images/01-2.png","role":"终端收到的代码文本","note":"回复用 TensorFlow 读取手写数字，测试集同时用作训练时的验证数据，末段停在绘图标题处。返回体中状态为 200，不能据此认定已运行训练并另做了独立测试。"}
+{"row":643,"path":"models/Qwen2.5-Coder/images/01-3.png","role":"另一条客户端回复","note":"test.py 打印出 PyTorch 的例子，开头给出批大小 64、学习率 0.001、五轮以及归一化。截图在载入数据附近结束，和前图用的框架不同，不能拼接为一次完整实现。"}
+{"row":644,"path":"models/Qwen2.5-Coder/images/02-1.png","role":"封装入口","note":"Notebook 导入 Qwen2_5_Coder，路径含 Coder-7B-Instruct，调用 invoke 询问身份。四块分片载完后产生通用自我介绍。能核到调用方式，不能据此评价代码题表现。"}
+{"row":647,"path":"models/Qwen2.5-Coder/images/03-1.png","role":"手写数字问答页","note":"Coder 页面左侧范围为 0 到 1024，当前 512。右边问手写数字识别，回答显示了安装依赖与示例开头。图中没有训练后的识别样本或错误率。"}
+{"row":648,"path":"models/Qwen2.5-Coder/images/04-1.png","role":"第一条离线生成","note":"单个请求的终端估计输出速度为每秒 49.44 个词元。下面展示 Java 示例的一部分，认证部分标作示意。既没有运行结果，也没有多次计时记录。"}
+{"row":649,"path":"models/Qwen2.5-Coder/images/04-2.png","role":"第二条离线生成","note":"这次仍为单个请求，问手写数字识别，终端估计输出速度为每秒 48.29 个词元。给出的归一化值与 643 不同。不能把两次单题估计合并为全套并发吞吐。"}
+{"row":650,"path":"models/Qwen2.5-Coder/images/04-3.png","role":"接口清单","note":"屏幕上有分词、反分词、模型列表、补全、聊天和嵌入等路由。下方报告端口 8000 启动成功，缺少带具体参数与返回内容的一次调用。"}
+{"row":651,"path":"models/Qwen2.5-Coder/images/04-4.png","role":"在线请求参数","note":"收到关于数列的 C 语言问题。日志里的 stop_token_ids 是空列表，接口返回 200，期间两行生成速率约 49.7 与 49.8。不能把离线代码的三个停止编号归给这次请求。"}
+{"row":653,"path":"models/Qwen2.5-Coder/images/05-2.png","role":"问答数据预览","note":"唯一显示的切分是 train，预览列为 id、input、output，首行是停车相关问题。页面特别提示只展示部分记录，不能从可见行数推断全量，也没有看到独立测试集。"}
+{"row":655,"path":"models/Qwen2.5-Coder/images/05-4.png","role":"映射计数","note":"四个权重分片载入后，Map 到达 4995/4995，跟踪项目名含 Coder 与 Law。这个数与从索引 5 开始、到 5000 之前结束的切片相符。图停在跟踪开始处。"}
+{"row":658,"path":"models/Qwen2.5/images/0-1.png","role":"家族对照表","note":"7B 通用与 Coder 行均写 28 层、28 个查询头和 4 个键值头、不共享嵌入。两行的生成长度栏分别写 8K 与 2K。表中 128K 的上下文列不能替代具体配置的默认长度。"}
+{"row":659,"path":"models/Qwen2.5/images/01-1.png","role":"普通模型加载","note":"终端提示特殊词元加入词表，四个分片载入后应用在 6006 端口启动。图中没有验证这些附加词元的训练情况。"}
+{"row":660,"path":"models/Qwen2.5/images/01-2.png","role":"命令行问候","note":"用本地 POST 发送一条问候，返回中含 response、status 和时间，能看到回答及 200。这个时间点不足以推算首词延迟。"}
+{"row":661,"path":"models/Qwen2.5/images/01-3.png","role":"只取回答字段","note":"客户端把 prompt 序列化后发给服务，打印时仅取 response。和 660 同问，回答措辞有差别。截图不能说明两次的随机参数、种子和服务实例相同。"}
+{"row":662,"path":"models/Qwen2.5/images/02-1.png","role":"旧调用警告","note":"使用 Qwen2_5_LLM 加载本地路径，随后直接用实例调用。着色区域提示改用 invoke，下方仍返回自我介绍。需要把兼容性提醒与实际调用失败分开。"}
+{"row":663,"path":"models/Qwen2.5/images/03-1.png","role":"下载进度","note":"页面显示配置、许可、四个分片、索引和分词文件的下载条，以及 master 版本提醒。03 与 06 两篇共用这一张，进度完成并不锁定提交或证明服务运行。"}
+{"row":664,"path":"models/Qwen2.5/images/03-2.png","role":"两条文本结果","note":"终端处理 2/2，分别回答大语言模型定义和童话创作。合并行估计输出 94.23 tokens/s。它与后文多请求测速表不是同一组输入。"}
+{"row":666,"path":"models/Qwen2.5/images/03-4.png","role":"普通模型聊天请求","note":"日志显示问题是比较两个模型版本，额外停止列表为空。能看到收到请求、加入队列、完成和 200。下方统计回到空闲，不能从一个区间的速率代表所有输入。"}
+{"row":667,"path":"models/Qwen2.5/images/04-1.png","role":"提问单位缺失","note":"问题只写 9.11 和 9.9 谁大，回答自行引入年份并按九月的日期排序。若按十进制数，补零为 9.90 后结论反过来。测试要先说明比较对象。"}
+{"row":671,"path":"models/Qwen2.5/images/06-4.png","role":"界面尚未作答","note":"页面介绍长推理链的实验，输入框用 strawberry 中有几个 r 作占位。空框下方没有步骤、终答或计时，图只证明演示入口。"}
+{"row":675,"path":"models/Qwen2.5/images/07-2.png","role":"数据预览复用","note":"与 653 同 Git 对象。这里的 07 篇也把预览中的首道问题拿去做预测展示。两个模型教程共用预览，不能据此判断训练文件内容完全相同。"}
+{"row":677,"path":"models/Qwen2.5/images/07-4.png","role":"训练启动前段","note":"终端运行 train.py，显示 PyTorch 2.3.0、组件索引和特殊词元提示。底部权重读取才到 0%，图中还没有训练步或损失。"}
+{"row":679,"path":"models/Qwen2.5/images/07-6.png","role":"记录步零","note":"Prediction 窗口标明步数 0、字数 426，红框回答先区分题中两个说法，下方没有同框的 GT 栏。可以对照格式变化，不能把显示字数当词元数。"}
+{"row":680,"path":"models/Qwen2.5/images/07-7.png","role":"记录步一","note":"同一道停车问题，Prediction 步数 1、字数 518，红框首句改为两者无区别，下面新增 GT。记录函数使用轮次来标步，此图不足以判断法律结论正确或普遍能力提高。"}

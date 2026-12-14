@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 Qwen2.5 与 Coder
+
+[三个可见字符与停止判断](research/reading/self-qwen25-20261214.md)补 25 个路径。三十四份补表共 715 个路径，余 1,391，self-llm 余 260。下一处为 Qwen2 的 683、685 等。已推 [weights 双版整站记录](research/first-edition-review/weights-full.md)，构建输入 c4b23bcb7，正文和网站仍为 e6b7df786。首版未完成，保持私有。Lab114 声音分发依据由用户核看。
+
 ## 2026-12-14 Qwen2-VL 的画面、声音和尺寸
 
 [Qwen2-VL 图文与动态材料](research/reading/self-qwen2vl-20261214.md)补 27 条路径，含 Qwen3-VL 重复视频和图、两处重复登录页。三十三份补表共 690 个路径，余 1,416，self-llm 余 285。下一处 Qwen2.5-Coder 第 641 行，654、676、757、760 已映射。保留 [weights 整站基线](research/first-edition-review/weights-full.md)，网站输入 e6b7df786，构建提交 c4b23bcb7。首版尚未完整验收，保持私有。Lab114 声音分发依据仍由用户核看。
