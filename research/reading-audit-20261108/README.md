@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-14 [上下文管理图例](../reading/hello-agents-context-20261214.md)核清单分页和选取差别，重放 160 种详情数量。遮挡账户信息，限定为输入词元。
+
 2026-12-14 [旅行助手的指标条件](../reading/hello-agents-travel-20261214.md)核对 15 个同图对象、请求去重、三层评分逻辑和缺字段统计。
 
 2026-12-14 [共创项目和安装图](../reading/hello-agents-community-20261214.md)核锁定包、前后端的图结构判断和 12 组浏览器结果。
