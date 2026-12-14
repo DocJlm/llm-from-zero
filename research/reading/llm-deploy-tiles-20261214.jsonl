@@ -1,0 +1,19 @@
+{"row":1140,"path":"docs/chapter1/image-1.png","role":"码本开销","note":"十六个权重共用四个中心值，索引打包占 4 B，中心值占 16 B。小矩阵里码本比索引还重，原先 64 B 降到 20 B。"}
+{"row":1141,"path":"docs/chapter1/image-2.png","role":"仿射还原","note":"两位有符号码从 −2 到 1。以 −1 为零点、1.07 作步长时，码 0 还原为 1.07。右下角误差按原值减还原值记。"}
+{"row":1142,"path":"docs/chapter1/image-3.png","role":"单次运算能耗","note":"图脚限定 45 nm、0.9 V。按表中行值，32 位浮点加对 8 位整数加为 30 倍，两者乘法为 18.5 倍。乘法旁标的 16 倍还要核对比较行与舍入。"}
+{"row":1143,"path":"docs/chapter1/image-4.png","role":"负数编码","note":"同样表示 −49，符号加绝对值保留低七位的 49，补码则写作 11001111。最高位为一、其余全零时两种读法不同。"}
+{"row":1144,"path":"docs/chapter1/image-5.png","role":"定点数","note":"第四位后放二进制小数点。00110001 先按补码读成 49，再乘十六分之一得到 3.0625。"}
+{"row":1145,"path":"docs/chapter1/image-6.png","role":"浮点数","note":"0.265625 用规格化有效数 1.0625 和指数 −2 表示。加偏置后指数域为 125，尾数字段只需要点亮对应十六分之一的位。"}
+{"row":1146,"path":"docs/chapter1/image-7.png","role":"两条量化路径","note":"左支在量化后还有训练数据进入微调环节，右支先用校准数据再量化。不能把这两条示意流程套到所有算法。"}
+{"row":1147,"path":"docs/chapter1/image.png","role":"四格类比","note":"像素变粗、挖空局部、缩小和切开分别提示四种压缩思路。尤其低秩分解这一格，切开图片并没有展示两个小矩阵的乘法。"}
+{"row":1148,"path":"docs/chapter10/images/FA_algorithm.png","role":"分块归一化","note":"算法外层取 K、V 块，内层遍历查询。第 11、12 行更新分母和输出都要照顾新旧最大值之差，正好可以检查正文拼接时遗漏的系数。"}
+{"row":1149,"path":"docs/chapter10/images/FA_memory.png","role":"存储层次与循环","note":"左侧容量与带宽要按不同单位看，中间箭头表示从大存储区分块搬入片上，右侧才是 GPT-2 注意力的算子耗时拆分。"}
+{"row":1150,"path":"docs/chapter10/images/HBM_access_is_the_primary_factor_affecting_runtime.png","role":"读写和耗时","note":"表格的浮点操作量增加而 HBM 读写量下降。图注将前后向总时间、只看前向的块大小扫描、另一序列长度的稀疏试验分开。"}
+{"row":1151,"path":"docs/chapter10/images/LLM.drawio.png","role":"解码器连线","note":"Q 和 K 经过旋转位置编码，V 直接送到加权支路。归一化前的旁路线在注意力和前馈后各汇合一次。"}
+{"row":1152,"path":"docs/chapter10/images/Parallel_sampling_example.png","role":"写时复制","note":"两条采样分支的第一个装满的块仍共用物理 7。带三个旧位置的尾块先复制，随后物理 1、3 的最后一个位置写出不同内容。"}
+{"row":1153,"path":"docs/chapter10/images/Redundancy.png","role":"历史重算","note":"从初始到两个生成步，重复的投影与历史输出用色块标出。保留过去的键和值以后，新查询仍要与可见的历史键对照。"}
+{"row":1154,"path":"docs/chapter10/images/block_translation.png","role":"块表映射","note":"顺序写入的位置落到物理块 7、1、3，各填 4、4、1 个位置。块 1 先从三个位置补到四个，才需要下一块。"}
+{"row":1155,"path":"docs/chapter10/images/pagedattention.png","role":"散放的键值","note":"查询 forth 的箭头指向三处分散的块，最后一块只用两格。读有效位置时仍按同一条请求合并，不能让空格参与归一化。"}
+{"row":1156,"path":"docs/chapter10/images/分页.png","role":"分页示意","note":"黄色区域分别落在虚拟空间、页表和物理空间中的不同高度，箭头强调转换关系。类比到缓存要另外指明软件块表。"}
+{"row":1157,"path":"docs/chapter10/images/对比.png","role":"缓存占比","note":"绿色区标的是 token 状态，vLLM 栏旁的 96.3 对应这块。图题虽谈浪费，也需先读图例和纵轴分母，不能把绿色读成浪费比例。"}
+{"row":1158,"path":"docs/chapter10/images/虚拟内存.png","role":"地址转换","note":"CPU 给出虚拟地址，经过 MMU 后指向编号 2 的物理区域。这张图限于地址空间类比，没画注意力核。"}

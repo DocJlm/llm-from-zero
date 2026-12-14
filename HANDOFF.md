@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 交换分块与量化误差核算
+
+[四个分数的 24 种排列](research/reading/llm-deploy-tiles-20261214.md)和 Lab70、77 对照，补 19 条。第 54 份补表后累计 1,128，余 978。llm-deploy 另 77 条，自 1159 起，素材在 %LOCALAPPDATA%/llm-from-zero/.references 下按仓库名存放。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 最后五段编辑器演示与两版渲染
 
 [文档示例与项目代码](research/reading/handy-ollama-editor-20261214.md)补 26 项，handy-ollama 原未记录的 134 个媒体路径均有补记。53 份补表累计 1,109，余 997。接续 llm-deploy 第 1140 行。上游 1042、1101 含疑似凭据，勿复制或验证。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
