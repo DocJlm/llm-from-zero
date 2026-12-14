@@ -1,5 +1,9 @@
 # 执行规格与进度
 
+## 2026-12-14 源码检出与外部快照
+
+[无上游缓存的视频练习](first-edition-review/video-originals-20261214.md)可核十份来源身份并独立检查配置原件。[源码试改](first-edition-review/source-trial-review-20261214.md)用本地临时对象目录核全部路径和选定的实际运行范围。主仓库历史保持原样，未公开。
+
 ## 2026-12-14 实验包修订后的实体预演
 
 [版本表和下载物](first-edition-review/reader-files-20261214.md)已在当前目录按原始输入与路径修订版分列。[本地分包站点](first-edition-review/reader-site-review-20261214.md)以 3831ecf3b 为输入，覆盖 556 页和 198 个现用实验包。与上次分包相比，资源页和 Lab122 操作页的主内容发生变化。改动尚未部署。
