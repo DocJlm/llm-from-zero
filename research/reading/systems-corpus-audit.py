@@ -1,5 +1,8 @@
 """Audit pinned manifests against actual reading ledgers. Does not mark files read."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from reference_url_evidence import url_fields
 import collections
 import hashlib
 import json
@@ -166,7 +169,7 @@ for row in all_rows:
         if target.startswith('data:'):
             continue
         parsed=urllib.parse.urlsplit(target)
-        rec={'repository':row['repository'],'source_path':path,'source_record_kind':row.get('record_kind'),'target':target,'evidence':'lexical image/media tag or static asset import only, not pixel/audio/video review'}
+        rec={'repository':row['repository'],'source_path':path,'source_record_kind':row.get('record_kind'),**url_fields(target=target),'evidence':'lexical image/media tag or static asset import only, not pixel/audio/video review'}
         if parsed.scheme or parsed.netloc:
             rec['scope']='external_media_not_reconciled_to_visual_evidence'
             # Some pinned tutorials spell their own image path as a raw GitHub

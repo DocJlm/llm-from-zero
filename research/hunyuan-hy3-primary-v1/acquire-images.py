@@ -9,5 +9,5 @@ rows=batch(targets)
 for row in rows:
  for k in ['url','final_url']:
   if k in row:
-   parts=urllib.parse.urlsplit(row[k]);row[k+'_query_sha256']=hashlib.sha256(parts.query.encode()).hexdigest();row[k]=urllib.parse.urlunsplit((parts.scheme,parts.netloc,parts.path,'',''))
+   parts=urllib.parse.urlsplit(row[k]);row.setdefault(k+'_query_sha256',hashlib.sha256(parts.query.encode()).hexdigest());row[k]=urllib.parse.urlunsplit((parts.scheme,parts.netloc,parts.path,'',''))
 save('acquisition-images-v1.json',{'scope':'Only adopted benchmark figures, no demonstration videos or linked personal documents','signed_public_URL_queries_retained_only_in_ignored_upstream_source':True,'sources':rows})

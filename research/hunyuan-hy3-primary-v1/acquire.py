@@ -1,4 +1,7 @@
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from reference_url_evidence import url_fields
 import urllib.request,hashlib,json,concurrent.futures,gzip
 R=Path(__file__).resolve().parents[2];D=Path(__file__).resolve().parent;C=R/'.references/hunyuan-hy3-primary-v1'
 def save(name,obj):
@@ -8,8 +11,8 @@ def fetch(pair):
  try:
   with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'llm-from-zero-primary-reading/1.0','Accept-Encoding':'identity'}),timeout=45) as res:data=res.read(20*1024*1024+1);status=res.status;final=res.url;mime=res.headers.get('Content-Type')
   assert len(data)<=20*1024*1024;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
-  return {'path':p.relative_to(R).as_posix(),'url':url,'final_url':final,'status':status,'content_type':mime,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'reading':'not_read'}
- except Exception as e:return {'path':p.relative_to(R).as_posix(),'url':url,'error':str(e),'reading':'fetch_failed'}
+  return {'path':p.relative_to(R).as_posix(),**url_fields(url=url, final_url=final),'status':status,'content_type':mime,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'reading':'not_read'}
+ except Exception as e:return {'path':p.relative_to(R).as_posix(),**url_fields(url=url),'error':type(e).__name__,'reading':'fetch_failed'}
 def batch(targets):
  with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:rows=list(pool.map(fetch,targets))
  for x in rows:print(json.dumps({k:x[k] for k in ['path','status','bytes','error'] if k in x},ensure_ascii=False),flush=True)
