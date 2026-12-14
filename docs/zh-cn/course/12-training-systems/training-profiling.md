@@ -26,6 +26,9 @@ goals:
   - 根据真实证据提出下一项检查，而不是凭算子排名承诺加速
 code: labs/67-training-profiling/run_lab.py
 sources:
+  - title: Datawhale，Hello-GPU 两阶段归约的两次启动
+    url: https://github.com/datawhalechina/hello-gpu/blob/9abf09618682c9c65ad5dfe288ceb9fa06a8e315/code/part2-kernels/chapter9/reduction_hip.hip#L244-L251
+    version: 固定提交 9abf096，核对第九章 HIP 源码的两处同名启动与跟踪汇总。未复测速度。
   - title: Lab67 首次运行报告
     url: https://github.com/DocJlm/llm-from-zero/blob/7e83c77f3e840686424455d7910a3670134ab08d/labs/67-training-profiling/results/reference-v1/report.json
     version: 7e83c77f3，普通计时取自两组 samples_ns，首次 trace 导出失败。
@@ -224,6 +227,19 @@ PyTorch 2.8在建立CPU父子树时会考虑线程、节点归属与区间包含
 CPU表的百分比也有自己的分母：它依赖采集到的self CPU时间总和，并不是我们在外面另外量的墙钟。CPU total存在嵌套，对应的百分比逐行累加可以超过100%；这不表示self CPU百分比也有同样的重复包含关系。[聚合分组与累加](https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/autograd/profiler_util.py#L297-L359)、[avg的分母](https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/autograd/profiler_util.py#L414-L440)、[表格统计](https://github.com/pytorch/pytorch/blob/ba56102387ef21a3b04b357e5b183d48f0afefc7/torch/autograd/profiler_util.py#L999-L1150)。
 
 屏幕只显示前十行时，其余事件依然可能很重要。我们会把完整聚合行保存到JSON，读者可以按名字、shape或阶段继续查；屏幕截出来的排行榜只是一种视图。
+
+### 一个名字能算几次启动 {#count-launches}
+
+把一批数加起来。第一轮让许多工作组分别求和，每组写下一个小计。第二轮把这些小计再加起来，得到总和。两轮都可以调用同一段 GPU 程序，这种在设备上运行的函数叫作核函数。
+
+打开本页资料里的 Hello-GPU 归约源码，看第 245 和 248 行。两处都启动 `local_wave_partial_kernel`。前一处用 `dim3(grid)`，后一处用 `dim3(1)`。在这段写法里，前者按给定的块数分工，后者只用一个块收尾。按名称去重会看见一个名字，沿两阶段分支执行一遍却要启动两次。
+
+<details>
+<summary>计时五遍，跟踪里还包含一次预先校验，该数几次？</summary>
+
+假定校验也完整走一遍这两轮，期间没有预热。只数这个核，计时区间里有 5 × 2 = 10 次启动。把校验也算上，整段跟踪里有 6 × 2 = 12 次。若另有复制或填充缓冲区的事件，整张表的事件数还会增加。这里的次数来自题设。要算一次求和花多久，先在时间线上圈出完整的两轮，再看这个区间的起止时间。
+
+</details>
 
 ## 5. 给阶段起名字，再决定记录哪一步
 

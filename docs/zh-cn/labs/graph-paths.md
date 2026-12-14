@@ -7,13 +7,16 @@ part: 检索与应用
 order: 407
 hardware: 浏览器可直接操作，离线复算用 Python 3.10 或更新版本的标准库，测试用 sqlite3
 code: labs/202-graph-paths
-sourceChecked: 2026-12-13
+sourceChecked: 2026-12-14
 prerequisites:
   - id: course-fusion-and-reranking
     title: 找到候选以后，再检查谁真的相关
     link: /zh-cn/course/15-applications/fusion-and-reranking
 related: [course-traceable-index, course-retrieval-grounded-answers, course-retrieval-answer-evaluation, lab-notice-reranking, model-bge, paper-bge-m3]
 sources:
+  - title: Datawhale，all-in-rag 相邻步骤的匹配条件
+    url: https://github.com/datawhalechina/all-in-rag/blob/583a61b09869bc3afc4552289171f6ec188f2c76/data/C9/cypher/neo4j_import.cypher#L286-L294
+    version: 固定提交 583a61b，核对 286–294 行与两份图数据。借相机的流程和互动由本书另写。
   - title: SQLite，SELECT
     url: https://www.sqlite.org/lang_select.html
     version: 连接与 ON 条件、ORDER BY 的多列排序。离线程序以 SQL 作第二种核对。
@@ -24,6 +27,7 @@ sources:
 
 <script setup>
 import GraphPaths from '../../.vitepress/theme/components/GraphPaths.vue'
+import RouteSteps from '../../.vitepress/theme/components/RouteSteps.vue'
 </script>
 
 # 两门课都叫入门课，怎么找对教室
@@ -81,6 +85,27 @@ import GraphPaths from '../../.vitepress/theme/components/GraphPaths.vue'
 <summary>去掉资料柜和失物处两条记录，能改变摄影社的回答吗？</summary>
 
 按编号、最多三步、不限制末步，保留 03。去掉 07、08 后，仍能从摄影社走到原来两个地点。东厅只剩 06 指向它，从 3 分降到 1 分。松木教室仍得 2 分，成为首位。这次候选路径没变，改变的是计算名次时用到的其它记录。
+
+</details>
+
+## 每一步都有出处，为什么整条路线走不通 {#same-procedure}
+
+上完课，摄影社允许大家借相机。通知 P7 写了两种办法。走自助柜，要先预约，收到柜码才能开柜。走服务台，要先出示证件，签字后由值班员把相机交给你。
+
+有人把两栏拆成六张卡，留下通知编号和步号。检索程序拼出“预约 → 签字 → 开柜取机”。三张卡都来自 P7，步号也是 1、2、3。可走到柜子前，你手里哪来的柜码？
+
+先看图里选中的三张卡。把第二步改成“收取柜码”，再点“还原”，把连线条件改成“还要同一流程”。两种改法都能发现问题，哪一种能让程序以后也拒绝这种拼接？
+
+<RouteSteps />
+
+第一种只改了这一次选中的卡。只看步号时，每一步都能从两张卡里挑一张，一共 2 × 2 × 2 = 8 条路线。第二种改了连接条件。第一步选了哪一列，后两步就只能沿那一列走，留下 2 条。被拦下的 6 条里，每张卡都是真的。
+
+<details>
+<summary>如果两栏都写到第五步，会多出多少条混合路线？</summary>
+
+每多一层，可选路线数都翻倍。只看步号会有 32 条，保留流程编号仍有 2 条，于是有 30 条会中途换列，比三步时多 24 条。
+
+建索引时给每张卡保留通知编号、流程编号、步号和原文位置。接下一步时，先让前两项相同，再找步号恰好多一的卡。若通知明确允许去服务台补领柜码，就把这条有出处的例外单独接上。原文没写时，不能因为两张卡步号相邻就允许换列。
 
 </details>
 
