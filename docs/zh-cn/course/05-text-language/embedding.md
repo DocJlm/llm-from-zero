@@ -29,6 +29,10 @@ sources:
     version: Press与Wolf，EACL2017，§1与§3
 ---
 
+<script setup>
+import TiedTables from '../../../.vitepress/theme/components/TiedTables.vue'
+</script>
+
 # 从 token 编号到向量：Embedding 是怎样查表和学习的
 
 上一章把 `AI AI` 编码为 `[258,257]`。这两个整数能定位词表中的字节片段，但还不能直接拿来表示“AI 比别的词大多少”。
@@ -264,6 +268,28 @@ print("输出形状：", head(embedding(torch.tensor([[1,2]], dtype=torch.long))
 `head.weight.copy_(embedding.weight)` 只复制当时的数值，不等于绑定。之后两份参数可能收到不同梯度并逐渐分开。真正绑定时，两条计算路径的梯度会汇入同一张表。[Press与Wolf，权重绑定分析](https://aclanthology.org/E17-2025.pdf)
 
 共享可以减少参数，也限制了两张表独立变化的自由度。这里没有比较任务质量，不据这个八参数例子宣称绑定一定改善所有模型。
+
+### 两个名字，为什么只算一张表？ {#count-tied-tables}
+
+把刚才的小表做成两份，起初每个格子的值都一样。现在只改输入表的第二行第一格，输出头对应的格子会跟着变吗？先切换两种接法，再把四行小表换成真实模型的尺寸。两根条使用同一刻度，上面按名字累加，下面遇到同一个参数对象只算一次。
+
+<TiedTables />
+
+你可以把下面三行接在刚才的 Python 代码后面。看看哪一行能证明绑定，再把赋值那行换成 `with torch.no_grad(): head.weight.copy_(embedding.weight)`，从头跑一遍。
+
+```python
+print(head.weight is embedding.weight)
+print(sum(t.numel() for t in model.state_dict().values()))
+print(sum(p.numel() for p in model.parameters()))
+```
+
+绑定时得到 `True、16、8`，只复制数值时得到 `False、16、16`。第一行直接检查身份。第二行遍历保存状态时的名字，输入和输出各占一个名字。第三行遍历模型参数，默认去掉重复对象。一般模型的状态字典还可能有不参与训练的缓冲区，不能一律把两个总数之差都归到绑定上。
+
+[Qwen1.5-0.5B 的配置](https://huggingface.co/Qwen/Qwen1.5-0.5B/blob/8f445e3628f3500ee69f24e1303c9f10f5342a39/config.json)给出一个大得多的例子。词表有 151,936 行，每行 1,024 个数。把[这版文件](https://huggingface.co/Qwen/Qwen1.5-0.5B/tree/8f445e3628f3500ee69f24e1303c9f10f5342a39)头部列出的 291 个张量按形状加起来，得到 619,570,176 个数。用 Transformers 4.57.3 按配置建出模型结构，逐个核对名字和形状，再按参数对象计数，只剩 463,987,712 个。差的 155,582,464 正好等于一张表。练习中的第二种接法是特意关掉绑定的对照。
+
+::: details 文件大小和所有张量形状都一样，能认出是哪一版吗？
+还不能。[同系列聊天版](https://huggingface.co/Qwen/Qwen1.5-0.5B-Chat/tree/4d14e384a4b037942bb3f3016665157c8bcb70ea)和上面的底座版文件都长 1,239,173,352 字节，连列出形状和位置的文件头都逐字节相同。分别取第零层 Q 投影开头的 4,096 字节，两段内容却不同。核对版本要追到来源和文件摘要。
+:::
 
 ## padding 行与“永远不更新”之间的距离
 

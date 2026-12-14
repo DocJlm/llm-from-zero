@@ -300,6 +300,31 @@ $$
 
 反向传播要用同一张掩码。做差分时若每次扰动都重新抽掩码，测到的变化混入了随机性，不能再拿它核导数。Lab 固定 seed 和实际掩码，再检查梯度。
 
+### 写了七个目标，为什么只改了两类？ {#matched-projections}
+
+想给 Q、K、V、O 以及前馈网络的门、上行、下行投影都加上低秩分支。你把下面这张名单交给三个模型，三个都能完成包装。要是只检查有没有报错，会漏掉什么？
+
+```python
+targets = ["q_proj", "k_proj", "v_proj", "o_proj",
+           "gate_proj", "up_proj", "down_proj"]
+```
+
+同样取秩 8，在 Transformers 4.57.3 建立的结构上用 PEFT 0.17.1 实际挂接，逐层核对新增的矩阵形状。下表只检查结构和参数数目。
+
+| 模型与权重目录 | 每层命中的种类 | 总共多少处 | 新增可训练参数 |
+| --- | ---: | ---: | ---: |
+| [Phi-3 mini](https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/blob/f39ac1d28e925b323eae81227eaba4464caced4e/model.safetensors.index.json) | 2 | 64 | 4,456,448 |
+| [Yi-6B-Chat](https://huggingface.co/01-ai/Yi-6B-Chat/blob/2dbf63b0cb7bc493c0243502c6e6111a36e3a093/model.safetensors.index.json) | 7 | 224 | 18,153,472 |
+| [MiniCPM5-1B](https://huggingface.co/openbmb/MiniCPM5-1B/blob/ac83f813ba7da263c51a9f3ec37c2072597e54af/model.safetensors.index.json) | 7 | 168 | 5,603,328 |
+
+Phi-3 把 Q、K、V 合在一块 `qkv_proj`，又把门和上行投影合成 `gate_up_proj`。[这一版的匹配规则](https://github.com/huggingface/peft/blob/v0.17.1/src/peft/tuners/tuners_utils.py#L1224-L1261)按完整名称或点号分隔的末段检查名单。于是只剩 `o_proj` 和 `down_proj`。32 层，每层两处。前者输入输出都是 3,072，后者从 8,192 到 3,072。用 32 × 8 × [(3,072 + 3,072) + (8,192 + 3,072)] 可以复算表中第一行。
+
+::: details 如果只写错一个名字，库会不会提醒？
+把 Yi 的 `q_proj` 换成 `q_attn`，其他六项不动。实际仍能包装，但只命中 192 处，剩下 16,056,320 个可训练参数。少了 32 份 Q 投影，每份少 8 × (4,096 + 4,096) 个数。再删掉那六个可用名字，只留 `q_attn`，才会因为一个也没找到而报错。
+
+在开始训练前，逐类列出命中的完整路径、层数、A 和 B 的形状。若要改动融合投影中的一部分，还要先弄清哪些行属于哪一路。直接把整个融合模块加入名单，会让多路都能被更新。
+:::
+
 ## 推理时能合并，但保存时要知道自己保存了什么
 
 关闭 Dropout 后：
