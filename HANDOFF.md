@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 题名、文件标识与页码
+
+[两次问答的题名与检索来源](research/reading/handy-ollama-rag-20261214.md)补 31 个位置，51 份补表累计 1,083，余 1,023。handy-ollama 剩 1079–1104，含五段 GIF。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 流式分片和每次请求等多久
 
 [接口、Java 示例与网页](research/reading/handy-ollama-stream-20261214.md)补 26 条，49 份补表累计 1,052，余 1,054。handy-ollama 余 57。第 1079 行起注意五个扩展名为 PNG 的 GIF，另有两个路径共用 SVG。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
