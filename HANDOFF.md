@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 同一个答案交给两份评分名单
+
+[Phi-4 的奖励、序列化和适配器](research/reading/self-phi4-20261214.md)补 22 条。45 份补表累计 947，余 1,159。self-llm 还剩 28 条，从第 967 行开始。 最近整站基线为 [第 1107 课与整站复核](research/first-edition-review/fractions.md)，构建提交 1da3b040c。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 从适配器计数反查投影
 
 [gpt-oss、MiniCPM5 与 Phi-3](research/reading/self-oss-phi-20261214.md)补 22 条，第 44 份补表后累计 925，余 1,181。self-llm 余 50，下一处 Phi-4 第 942 行。 最近整站基线为 [第 1107 课与整站复核](research/first-edition-review/fractions.md)，构建提交 1da3b040c。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
