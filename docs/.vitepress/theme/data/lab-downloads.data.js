@@ -92,7 +92,7 @@ function load() {
 
   // A file retired as an independent download can still be bundled inside a newer ZIP.
   const family = path => path.replace(/-v\d+\.zip$/, '')
-  for (const {path,sha256:hash,bytes} of JSON.parse(read(planFile)).history) {
+  for (const {path,sha256:hash,bytes,previousSha256} of JSON.parse(read(planFile)).history) {
     const matches = [...active.keys()].filter(p=>family(p)===family(path))
     check(matches.length===1 && bytes<=MAX_FILE_BYTES,path)
     const item = active.get(matches[0])
@@ -104,6 +104,13 @@ function load() {
     } else {
       register(hash,path)
       item.older.push({name,hash})
+    }
+    // Preserve recognition of an older copy without offering its original bytes.
+    // Only the exact digest inside a current package can count as a member.
+    if (previousSha256 !== undefined) {
+      check(typeof previousSha256 === 'string',path)
+      register(previousSha256,path)
+      item.older.push({name,hash:previousSha256})
     }
   }
   return packages

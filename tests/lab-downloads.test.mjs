@@ -56,6 +56,27 @@ test('same name before revision, retired names, and ZIPs also inside a live pack
   assert.equal(alsoBundled,3)
 })
 
+test('original historical ZIPs still direct readers to the same guide after path changes',()=>{
+  const {history}=JSON.parse(read('scripts/pages-downloads.json'))
+  // Pin the four original identities independently of any later rewriting of the plan.
+  const originals = new Map([
+    ['small-lm-project-v1.zip','93b3648a43d508620bdfe7fae33b9530a5ddb67624167e0567f103ec96aeef0c'],
+    ['small-lm-project-v2.zip','a14044348cff400b6103b7d0c926517691134f9800f2a10684e5924fd23b2a86'],
+    ['capability-project-v1.zip','7fa25712941d1df044761f835501ca31dc54ca05c079f3260a017fdaf6ca54fe'],
+    ['warehouse-source-v1.zip','2688138d79b05f80c368404134ab3ede483487ff626ea5f6f71027933eff7637']
+  ])
+  for(const [name,hash] of originals){
+    const row=history.find(r=>r.path.endsWith('/'+name))
+    const before=find(hash,name), after=find(row.sha256,name)
+    assert.equal(row.previousSha256 ?? row.sha256,hash)
+    assert.equal(before.kind,'retired')
+    assert.equal(before.name,name)
+    assert.equal(after.kind,'retired')
+    assert.equal(before.pkg,after.pkg)
+    assert.notEqual(before.pkg.hash,hash)
+  }
+})
+
 test('both same-name wheels have distinct parent packages and installation guides',()=>{
   const header=read('docs/public/notices/experiment-packages.txt').toString().split('◆')[0]
   const matched=[...header.matchAll(/来自 (.+)\r?\n  wheel SHA-256  (\w+)/g)].map(([,name,h])=>{
