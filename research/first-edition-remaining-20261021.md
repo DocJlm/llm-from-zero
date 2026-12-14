@@ -1,5 +1,9 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-14 从下载包重跑分词实验
+
+[第五编八个包内文件与外链身份](first-edition-review/source-labels-roundtrip-20261214.md)核固定样例与逐字解码。保留六个外部作业的访问限制。
+
 ## 2026-12-14 全书路径和作业边界
 
 [双站的正文、先修、相关链接及翻页](first-edition-review/scope-paths-20261214.md)对齐 549 篇内容。Transformer 论文入口的直接下载实际包含 Lab27，独立实验页需中转。保留[外部入口缺口](reading/foundations-external-access.md)、[长 PDF 的图像范围](reading/language-base-pdf-final-scope.md)、[音频分发依据](first-edition-review/huihui-distribution.md)与最终发布前检查。
