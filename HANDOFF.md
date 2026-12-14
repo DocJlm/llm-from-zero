@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-14 工作目录、内核与两份依赖清单
+
+[两份同名依赖文件](research/reading/llm-universe-environments-20261214.md)补 110 个位置，63 表累计 1,433，余 673。llm-universe 余 37，含视频和第二章接口截图。遮挡范围见补表。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
+
 ## 2026-12-14 两轮对话到达模板前的历史
 
 [对话列表与请求参数](research/reading/llm-universe-dialogue-20261214.md)补 21 条，62 表累计 1,323，余 783。llm-universe 余 147。局部遮挡的范围随观察记录。 最近整站基线为 [权重计数与整站复核](research/first-edition-review/tables.md)，构建提交 6966a35fd。Lab114 声音分发依据由用户核看。完整首版验收前保持私有。
