@@ -9,7 +9,8 @@ family: Kimi
 versions:
   - Kimi K3固定技术报告与HF参考实现
   - Kimi K3.1 Pro模型卡与稀疏注意力配置
-sourceChecked: 2026-12-10
+  - Kimi K3.2 Flash 发布说明与子助手案例
+sourceChecked: 2026-12-26
 prerequisites:
   - id: model-kimi-linear
     title: Kimi Linear：关联记忆与混合注意力
@@ -21,11 +22,16 @@ prerequisites:
     title: 残差、归一化与前馈网络
     link: /zh-cn/course/06-transformer/residual-normalization-ffn
 related:
+  - paper-flash-task-time
+  - lab-tool-queues
   - paper-kimi-k3
   - lab-kimi-k3
   - model-deepseek-v3
   - resource-memory-ledger
 sources:
+  - title: Kimi K3.2 Flash
+    url: https://www.kimi.com/news/kimi-k3-2-flash
+    version: 2026-12-25，12 月 26 日增核子助手分工、上下文和已知局限。K3.1 Pro 沿用 12 月 10 日记录。
   - title: Kimi K3固定技术报告
     url: https://github.com/MoonshotAI/Kimi-K3/blob/3cb39dfd32e51c3328e2e4b4af21341247d06c43/k3_tech_report.pdf
     version: 3cb39df；47物理页
@@ -238,6 +244,22 @@ K3.1 Pro 在 K3 上继续做多领域联合强化学习，也调整了注意力�
 </details>
 
 报告成绩时也要写清怎样给分。以模型卡中的 ProgramBench 为例，单项达到 95% 才记 1 分。若两个任务的原始得分分别为 94% 和 96%，按这个门槛汇总是 1/2，直接平均原始得分则是 95%。前一个数字回答“有多少任务过线”，后一个数字回答“各项平均得多少”。本例的两项分数供读者手算。模型卡还列出了各模型所用脚手架及成绩来源。[评测表及方法脚注](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md)
+
+## 让 Pro 分工，Flash 去做什么 {#flash-teams}
+
+一份报告里有二十张图。如果每位同学都能拿到定稿，有人可以查出处，有人核图注，还可以单独派人从原表重算。最后仍然需要一个人检查三份结果是否采用了同一版数据。要是原表还在改，多几个人同时开工只会让返工更难对齐。
+
+[2026 年 12 月 25 日的发布文](https://www.kimi.com/news/kimi-k3-2-flash)把 K3.2 Flash 用在这类频繁、可拆分的步骤上，另列了由 K3.1 Pro 负责规划和审查的协作例子。Flash 的版本号更大，发布方仍把困难任务作为 Pro 的长处。挑选时先拆出子任务，逐项定下交付条件。
+
+发布文标出 100 万词元上下文，支持图片和视频输入。按该文当日的表述，产品正逐步上线，API 与权重另有后续计划。不能把上文 K3.1 Pro 的稀疏层编号或缓存大小移填到 K3.2 Flash。要核算能否本地运行，仍需对应的配置、权重格式和引擎支持。
+
+<details class="check-question"><summary>四个子助手各自最多查三次资料，就能保证全程只用十二次工具吗？</summary>
+
+还要问总助手是否也能查询、重试算不算、超时后能否再开一个子任务。若总预算就是 12 次，应由同一个控制器在派出任务前预留额度，用任务号收回结果。两个助手一起看到“还剩一次”，不代表它们都能使用这一次。对共享文件的修改要另行授权，校对时可让各方只读同一份材料。
+
+</details>
+
+跟着[两个时间读数](../papers/flash-task-time#two-clocks)算一遍实际少等的比例，再试[六步分工实验](../labs/tool-queues#queue-demo)。
 
 ## 练习
 

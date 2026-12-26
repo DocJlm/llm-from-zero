@@ -1,0 +1,147 @@
+{
+  "python": "3.13.7",
+  "path": "docs/public/labs/tool-queues/tool-queues.zip",
+  "bytes": 11665,
+  "sha256": "66a7b9f93bf6216b45db5182944977ae539a72f89080e60e4ec2dcd999665a91",
+  "members": {
+    "LICENSE.md": "7f084a2ebfc82ff0edd460a626574255b74e0ca8c1bceccec5a2483f76b89021",
+    "THIRD_PARTY_NOTICES.md": "7d1f56f28ec7becad67eda0b5df8006a584ca859478d26d4c454e45156560c19",
+    "labs/204-tool-queues/README.md": "bef54530062b0e39ea9a9888f9b11e769c2651a8914e16a12d4abc8e766f0ebd",
+    "labs/204-tool-queues/reference.json": "cbc50e44c6604c90d714b05133ed83c85fcaf371e9de93dbe05f8b9f98b92461",
+    "labs/204-tool-queues/tool_queues.py": "e9f3e0cc41a32116f23e8f3ea87a3b76dbe217034a1cecc30e1e856cb911c4be",
+    "labs/204-tool-queues/test_tool_queues.py": "25e8bc4651ca5940efaa2ad6708f38a885b26f27d03e213b6a5a50ada5563358"
+  },
+  "commands": [
+    {
+      "line": "python -B -X utf8 labs/204-tool-queues/tool_queues.py",
+      "exit": 0,
+      "stdout": "A  工位  1   0 →  2\nB  工位  1   2 →  8\nC  工位  2   2 →  6\nE  工位  2   6 → 11\nD  工位  1   8 → 11\nF  工位  1  11 → 13\n总工作量 22 最长依赖链 13 用时 13 同工位数最短 13",
+      "stderr": ""
+    },
+    {
+      "line": "python -B -X utf8 labs/204-tool-queues/tool_queues.py --priority BDCE",
+      "exit": 0,
+      "stdout": "A  工位  1   0 →  2\nB  工位  1   2 →  8\nD  工位  2   2 →  5\nC  工位  2   5 →  9\nE  工位  1   9 → 14\nF  工位  1  14 → 16\n总工作量 22 最长依赖链 13 用时 16 同工位数最短 13",
+      "stderr": ""
+    },
+    {
+      "line": "python -B -X utf8 labs/204-tool-queues/tool_queues.py --slots 1",
+      "exit": 0,
+      "stdout": "A  工位  1   0 →  2\nB  工位  1   2 →  8\nC  工位  1   8 → 12\nE  工位  1  12 → 17\nD  工位  1  17 → 20\nF  工位  1  20 → 22\n总工作量 22 最长依赖链 13 用时 22 同工位数最短 22",
+      "stderr": ""
+    },
+    {
+      "line": "python -B -X utf8 labs/204-tool-queues/tool_queues.py --slots 10",
+      "exit": 0,
+      "stdout": "A  工位  1   0 →  2\nB  工位  1   2 →  8\nC  工位  2   2 →  6\nD  工位  3   2 →  5\nE  工位  2   6 → 11\nF  工位  1  11 → 13\n总工作量 22 最长依赖链 13 用时 13 同工位数最短 13",
+      "stderr": ""
+    },
+    {
+      "line": "python -B -X utf8 labs/204-tool-queues/tool_queues.py --priority BCDE --recheck 1",
+      "exit": 0,
+      "stdout": "A  工位  1   0 →  2\nB  工位  1   2 →  8\nC  工位  2   2 →  6\nD  工位  2   6 →  9\nE  工位  1   8 →  9\nF  工位  1   9 → 11\n总工作量 18 最长依赖链 10 用时 11 同工位数最短 11",
+      "stderr": ""
+    },
+    {
+      "line": "python -B -X utf8 labs/204-tool-queues/tool_queues.py --check",
+      "exit": 0,
+      "stdout": "108 组时间表与最短用时全部匹配",
+      "stderr": ""
+    },
+    {
+      "line": "python -B -X utf8 -m unittest discover -s labs/204-tool-queues",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.236s\n\nOK"
+    },
+    {
+      "line": "python -B -X utf8 labs/204-tool-queues/tool_queues.py --threads",
+      "exit": 0,
+      "stdout": {
+        "slots": 2,
+        "priority": "BCED",
+        "events_ns": {
+          "A": [
+            1,
+            846100,
+            849000,
+            "ok"
+          ],
+          "C": [
+            2,
+            1095600,
+            1103100,
+            "ok"
+          ],
+          "E": [
+            2,
+            1246500,
+            1248700,
+            "ok"
+          ],
+          "B": [
+            1,
+            1019600,
+            1219500,
+            "ok"
+          ],
+          "D": [
+            1,
+            1300100,
+            1300800,
+            "ok"
+          ],
+          "F": [
+            2,
+            1327700,
+            1329100,
+            "ok"
+          ]
+        },
+        "blocked": [],
+        "conclusion": "校对表 v1，件数合计 11"
+      },
+      "stderr": ""
+    },
+    {
+      "line": "python -B -X utf8 labs/204-tool-queues/tool_queues.py --missing",
+      "exit": 0,
+      "stdout": {
+        "slots": 2,
+        "priority": "BCED",
+        "events_ns": {
+          "A": [
+            1,
+            579700,
+            581900,
+            "ok"
+          ],
+          "C": [
+            2,
+            777500,
+            786100,
+            "missing"
+          ],
+          "D": [
+            2,
+            849700,
+            850800,
+            "ok"
+          ],
+          "B": [
+            1,
+            719900,
+            869000,
+            "ok"
+          ]
+        },
+        "blocked": [
+          "E",
+          "F"
+        ],
+        "conclusion": null
+      },
+      "stderr": ""
+    }
+  ]
+}

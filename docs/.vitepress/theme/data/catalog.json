@@ -2289,9 +2289,10 @@
     "family": "Kimi",
     "versions": [
       "Kimi K3固定技术报告与HF参考实现",
-      "Kimi K3.1 Pro模型卡与稀疏注意力配置"
+      "Kimi K3.1 Pro模型卡与稀疏注意力配置",
+      "Kimi K3.2 Flash 发布说明与子助手案例"
     ],
-    "sourceChecked": "2026-12-10T00:00:00.000Z",
+    "sourceChecked": "2026-12-26T00:00:00.000Z",
     "prerequisites": [
       {
         "id": "model-kimi-linear",
@@ -2310,12 +2311,19 @@
       }
     ],
     "related": [
+      "paper-flash-task-time",
+      "lab-tool-queues",
       "paper-kimi-k3",
       "lab-kimi-k3",
       "model-deepseek-v3",
       "resource-memory-ledger"
     ],
     "sources": [
+      {
+        "title": "Kimi K3.2 Flash",
+        "url": "https://www.kimi.com/news/kimi-k3-2-flash",
+        "version": "2026-12-25，12 月 26 日增核子助手分工、上下文和已知局限。K3.1 Pro 沿用 12 月 10 日记录。"
+      },
       {
         "title": "Kimi K3固定技术报告",
         "url": "https://github.com/MoonshotAI/Kimi-K3/blob/3cb39dfd32e51c3328e2e4b4af21341247d06c43/k3_tech_report.pdf",
@@ -19140,10 +19148,10 @@
     "versions": [
       "DeepSeek-V4-Flash 与 Flash-Base",
       "DeepSeek-V4-Pro 与 Pro-Base",
-      "DeepSeek-V4.1-Flash"
+      "DeepSeek-V4.1-Flash、1017 与 1214"
     ],
     "order": 391,
-    "sourceChecked": "2026-12-11T00:00:00.000Z",
+    "sourceChecked": "2026-12-26T00:00:00.000Z",
     "code": "labs/14-deepseek-mechanisms/shared_history.py",
     "prerequisites": [
       {
@@ -19153,6 +19161,8 @@
       }
     ],
     "related": [
+      "lab-tool-queues",
+      "paper-flash-task-time",
       "model-deepseek-v3",
       "paper-deepseek-v3",
       "course-hybrid-attention",
@@ -19160,6 +19170,16 @@
       "resource-memory-ledger"
     ],
     "sources": [
+      {
+        "title": "DeepSeek-V4.1-Flash-1214",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/README.md",
+        "version": "1589ebaa，12 月 26 日增核模型卡、配置、索引与提示编码。旧版缓存复算沿用 12 月 11 日记录。"
+      },
+      {
+        "title": "DeepSeek-V4.1-Flash-1017",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/model.safetensors.index.json",
+        "version": "08c8657f，分片归属与文件摘要"
+      },
       {
         "title": "DeepSeek-V4 技术报告",
         "version": "arXiv v1，图 3、4 与第 24–25 页",
@@ -20475,6 +20495,57 @@
     "link": "/zh-cn/course/04-neural-networks/optimizers-and-learning-rate"
   },
   {
+    "id": "paper-flash-task-time",
+    "title": "带读两篇 Flash 发布文，十个助手能快十倍吗",
+    "description": "从 Kimi K3.2 Flash 的十个子助手读到 DeepSeek 1214 的并行工具，区分总工作量、等待、通过率和一次演示能支持的结论。",
+    "kind": "paper",
+    "part": "工具调用与任务调度",
+    "order": 410,
+    "originalTitle": "Kimi K3.2 Flash 与 DeepSeek-V4.1-Flash-1214 发布文",
+    "originalUrl": "https://www.kimi.com/news/kimi-k3-2-flash",
+    "sourceChecked": "2026-12-26T00:00:00.000Z",
+    "code": "labs/204-tool-queues/tool_queues.py",
+    "prerequisites": [
+      {
+        "id": "course-agent-control-loop",
+        "title": "多走几步以后，怎样让过程停得下来",
+        "link": "/zh-cn/course/15-applications/agent-control-loop"
+      }
+    ],
+    "related": [
+      "model-kimi-k3",
+      "model-deepseek-shared-history",
+      "lab-tool-queues",
+      "paper-claude56-score-units",
+      "course-comparing-uncertain-scores"
+    ],
+    "sources": [
+      {
+        "title": "Kimi K3.2 Flash 发布文",
+        "url": "https://www.kimi.com/news/kimi-k3-2-flash",
+        "version": "2026-12-25，分工案例、局限与基准表的设置"
+      },
+      {
+        "title": "DeepSeek-V4.1-Flash-1214 发布说明",
+        "url": "https://api-docs.deepseek.com/news/news261214/",
+        "version": "2026-12-14，工具并行与端到端时间图"
+      },
+      {
+        "title": "Dynamic Multithreaded Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/41ba2bd0da08d73b8b211daa43a75be6_dyn_multi_alg.pdf#page=3",
+        "version": "MIT 6.046J，Handout 29，第 3–5 页，工作量、最长依赖链与调度"
+      },
+      {
+        "title": "DeepSeek-V4.1-Flash-1214 模型卡",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/README.md",
+        "version": "1589ebaa，第 47–67 行，成绩、工具框架、耗时和提示编码"
+      }
+    ],
+    "slug": "papers/flash-task-time",
+    "link": "/zh-cn/papers/flash-task-time",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/204-tool-queues/tool_queues.py"
+  },
+  {
     "id": "course-validation-modes-regularization",
     "title": "验证时模型会变吗：train、eval、Dropout 与 BatchNorm",
     "description": "用具体数字区分模块模式和梯度记录，手算 Dropout 缩放与 BatchNorm 两种方差，再检查验证是否改变训练状态。",
@@ -20565,6 +20636,51 @@
     ],
     "slug": "course/04-neural-networks/checkpoints-and-resume",
     "link": "/zh-cn/course/04-neural-networks/checkpoints-and-resume"
+  },
+  {
+    "id": "lab-tool-queues",
+    "title": "六步校对，为什么调个顺序就少等三分钟",
+    "description": "给六项工作排班，分清等资料、等工位和实际执行。再用本地线程查看缺失结果怎样阻止后续操作。",
+    "kind": "lab",
+    "part": "工具调用与任务调度",
+    "order": 411,
+    "hardware": "浏览器可操作。Python 3.10 以上标准库可在 CPU 上复核，单卡和多卡扩展按需选做。",
+    "code": "labs/204-tool-queues",
+    "sourceChecked": "2026-12-26T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-agent-control-loop",
+        "title": "多走几步以后，怎样让过程停得下来",
+        "link": "/zh-cn/course/15-applications/agent-control-loop"
+      }
+    ],
+    "related": [
+      "paper-flash-task-time",
+      "model-deepseek-shared-history",
+      "model-kimi-k3",
+      "course-delivering-a-debuggable-assistant",
+      "course-untrusted-data-and-permissions"
+    ],
+    "sources": [
+      {
+        "title": "Kimi K3.2 Flash 发布文",
+        "url": "https://www.kimi.com/news/kimi-k3-2-flash",
+        "version": "2026-12-25，分工案例、局限与基准表的设置"
+      },
+      {
+        "title": "DeepSeek-V4.1-Flash-1214 发布说明",
+        "url": "https://api-docs.deepseek.com/news/news261214/",
+        "version": "2026-12-14，工具并行与端到端时间图"
+      },
+      {
+        "title": "Dynamic Multithreaded Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/41ba2bd0da08d73b8b211daa43a75be6_dyn_multi_alg.pdf#page=3",
+        "version": "MIT 6.046J，Handout 29，第 3–5 页，工作量、最长依赖链与调度"
+      }
+    ],
+    "slug": "labs/tool-queues",
+    "link": "/zh-cn/labs/tool-queues",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/204-tool-queues"
   },
   {
     "id": "course-debugging-training-loop",
@@ -26996,6 +27112,8 @@
       }
     ],
     "related": [
+      "paper-flash-task-time",
+      "lab-tool-queues",
       "model-glm5",
       "paper-glm5",
       "lab-glm5-async-credit",
@@ -27010,6 +27128,7 @@
     "goals": [
       "区分代码预定流程、作者动作样例和模型选择下一步",
       "按请求、调用、资料版本与观察来源更新已接受状态",
+      "识别可以同时做的任务，区分等待时间与实际调用数",
       "分别记决策、工具尝试、真实执行、重放、重试与时间预算",
       "识别没有新信息的循环，并解释相同动作何时仍有进展",
       "把停止原因、答案机械检查与语义完成分开验证",

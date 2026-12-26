@@ -5,16 +5,22 @@ description: 从七个位置的选块实验读懂局部窗口、全局缓存和�
 kind: model
 part: 长上下文与推理资源
 family: DeepSeek
-versions: ["DeepSeek-V4-Flash 与 Flash-Base", "DeepSeek-V4-Pro 与 Pro-Base", "DeepSeek-V4.1-Flash"]
+versions: ["DeepSeek-V4-Flash 与 Flash-Base", "DeepSeek-V4-Pro 与 Pro-Base", "DeepSeek-V4.1-Flash、1017 与 1214"]
 order: 391
-sourceChecked: 2026-12-11
+sourceChecked: 2026-12-26
 code: labs/14-deepseek-mechanisms/shared_history.py
 prerequisites:
   - id: course-inference-kv-cache
     title: 留下 K/V 以后，哪些计算可以省下来
     link: /zh-cn/course/13-inference-deployment/kv-cache
-related: [model-deepseek-v3, paper-deepseek-v3, course-hybrid-attention, lab-deepseek-mechanisms, resource-memory-ledger]
+related: [lab-tool-queues, paper-flash-task-time, model-deepseek-v3, paper-deepseek-v3, course-hybrid-attention, lab-deepseek-mechanisms, resource-memory-ledger]
 sources:
+  - title: DeepSeek-V4.1-Flash-1214
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/README.md
+    version: 1589ebaa，12 月 26 日增核模型卡、配置、索引与提示编码。旧版缓存复算沿用 12 月 11 日记录。
+  - title: DeepSeek-V4.1-Flash-1017
+    url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/model.safetensors.index.json
+    version: 08c8657f，分片归属与文件摘要
   - title: DeepSeek-V4 技术报告
     version: arXiv v1，图 3、4 与第 24–25 页
     url: https://arxiv.org/pdf/2606.19348v1
@@ -89,5 +95,23 @@ V4.1 报告把语言主干规模记作 552B，并分别给出预填时每词元 
 从五变六时，三个两词元一组的层都完成了新的一组，逐词写入的层也多一条。新增四套，每套 356 字节。再从六变七时只新增一套。
 
 </details>
+
+## 同名的 48 份文件可以沿用吗 {#flash-files}
+
+准备换到 1214 版，硬盘上已经存了 1017 版。两边都有 48 个权重文件，名字从第一份排到第四十八份。只检查文件名就跳过下载，会在哪里出错？
+
+先对照[最初的 V4.1 Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/model.safetensors.index.json)和 [1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/model.safetensors.index.json)。两份索引的字节相同。索引说的是“这个名字的张量在哪个文件里”。发布平台为同名权重文件给出的内容摘要却有 48 处不同。目录没有改，目录指向的内容可以变。
+
+再打开 [1214 的索引](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/model.safetensors.index.json)。键名仍是原来的 96085 个。试找 `vision.blocks.0.norm1.weight`，它从第 1 份移到第 3 份。同一个视觉块里的另外七项也一起移动了。32 个视觉块各有 8 项，合计 256 项换了位置。按块号从零开始数，第 31 块在第 34 份。第一个文件减小了，索引声明的张量总字节数却一直是 510286023000。
+
+<details class="check-question"><summary>只更新这 256 项涉及的文件，其余文件可以照旧用吗？</summary>
+
+从 1017 到 1214，对照平台列出的 48 个同名文件，内容摘要仍然全部不同。即使只看大小，有 15 个长度没变的文件也换了摘要。要续传或复用，先固定目标版本，再按相应内容摘要逐个核对。这里比较的是发布清单和索引，没有读取全部张量数值。
+
+</details>
+
+最后对照[配置](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/config.json)和[推理主文件](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/inference/model.py)。这两份文件在所查三版中各自相同。1214 的[提示编码说明](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/encoding/README.md#L57-L66)却多了一条重要条件。编码后的提示对象随身带着模板符号的边界信息，转成普通字符串就丢掉了。两份日志显示同一句话，还得核对最后送入模型的编号。
+
+[1214 发布文](https://api-docs.deepseek.com/news/news261214/)还提到并行调用工具节省等待。模型缓存、任务排队和文件分片是三本不同的账。接着读[耗时图的横轴](../papers/flash-task-time#read-frontier)，用[排队实验](../labs/tool-queues#queue-demo)试着只改变开工顺序。
 
 [下载选块与字节复算包](/labs/shared-history/shared-history.zip)。解压后在包根目录运行 `python labs/14-deepseek-mechanisms/shared_history.py --visible 5 --blocks 2 --tokens 3`。再加 `--unpin`，可以比较候选规则的影响。
