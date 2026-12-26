@@ -1,0 +1,326 @@
+{
+  "source": "datawhalechina/happy-llm",
+  "revision": "1e0b3a1e6f8936b8ba4bbd0673e8e2227d196c96",
+  "files": {
+    "第八章 大模型强化学习.md": {
+      "sha256": "53e8212b9e1910dcde0d39827006041397f7064424f5d0163a2c82cfab1d2741",
+      "lines": 3165
+    },
+    "requirements.txt": {
+      "sha256": "08ac54fb662c1967b41ee318c10f2c635ea480f8c01e0680ccdc1f19cad8d7b0",
+      "lines": 12
+    },
+    "grpo/README.md": {
+      "sha256": "bc0d5771be7b525faabc42a8ec8dac194537de2caeaa21b3b749fe865d764063",
+      "lines": 63
+    },
+    "grpo/01-demo-sync.py": {
+      "sha256": "62c23d0364539aae880b073e3676e5e3825821271d539304bc50a2a24fe1d36b",
+      "lines": 540
+    },
+    "grpo/02-demo-async.py": {
+      "sha256": "3c0c158a5df427d5ddc4277a5c6db21d079f1ee0393362e5cd7335a2e424de8c",
+      "lines": 617
+    },
+    "opd/README.md": {
+      "sha256": "c388b84a09c5776d4326c35f694ee997570aa87b4ce2dcdfaec0caa9241bcbce",
+      "lines": 63
+    },
+    "opd/01-demo-sync.py": {
+      "sha256": "edd1def7037ec0667487957c309f7e73b1f927e05ed7a318364c2c47ff12ac20",
+      "lines": 403
+    },
+    "opd/02-demo-async.py": {
+      "sha256": "01848a9d02f738b69686f14b3f3d10a84f340a8d6bc1fa2abca11f3c8e47bb56",
+      "lines": 489
+    },
+    "search-r1/README.md": {
+      "sha256": "2f8c93925aaca8055e008a176561069f4fdd9510ac9408b6fe91ed6fcb97fbad",
+      "lines": 51
+    },
+    "search-r1/train.py": {
+      "sha256": "9a4c12223718880051600ec27a2b1fe2786fd9780f57015d43db11caeac51986",
+      "lines": 675
+    },
+    "search-r1/rollout.py": {
+      "sha256": "b015e682fc151841bd2e293ec1a50477614fa6e8ea10dc7364016aca8079b3c8",
+      "lines": 445
+    },
+    "retool/README.md": {
+      "sha256": "fb8d34a338dd3454344725ddac47df382a812afad01179ba106b4b59f287beed",
+      "lines": 50
+    },
+    "retool/train.py": {
+      "sha256": "9e3fe0943fc34ac1d04f0522e1820d7502c1f7d2ec6fb210724465203eb670e9",
+      "lines": 630
+    },
+    "retool/rollout.py": {
+      "sha256": "3aa7c20036636b092004b8b15858e5317779a938bdc331b838f6729e5b1ec747",
+      "lines": 454
+    }
+  },
+  "command_pairs": {
+    "grpo/01-demo-sync.py": {
+      "readme_lines": [
+        30,
+        36
+      ],
+      "chapter_lines": [
+        491,
+        497
+      ],
+      "requested": 4,
+      "token_limit": 2048,
+      "step_example": [
+        1,
+        4,
+        512
+      ],
+      "defaults": {
+        "--batch-size": [
+          4,
+          100
+        ],
+        "--group-size": [
+          4,
+          101
+        ],
+        "--max-tokens": [
+          1024,
+          102
+        ]
+      },
+      "header_example": [
+        4,
+        8,
+        512
+      ],
+      "sites": [
+        [
+          215,
+          "sampling_client.sample"
+        ],
+        [
+          437,
+          "training_client.save_weights_and_get_sampling_client"
+        ],
+        [
+          471,
+          "training_client.forward_backward"
+        ],
+        [
+          477,
+          "training_client.optim_step"
+        ]
+      ]
+    },
+    "grpo/02-demo-async.py": {
+      "readme_lines": [
+        44,
+        50
+      ],
+      "chapter_lines": [
+        503,
+        509
+      ],
+      "requested": 16,
+      "token_limit": 8192,
+      "step_example": [
+        4,
+        4,
+        512
+      ],
+      "defaults": {
+        "--batch-size": [
+          4,
+          108
+        ],
+        "--group-size": [
+          4,
+          114
+        ],
+        "--max-tokens": [
+          1024,
+          120
+        ]
+      },
+      "header_example": [
+        4,
+        8,
+        512
+      ],
+      "sites": [
+        [
+          242,
+          "sampling_client.sample_async"
+        ],
+        [
+          491,
+          "training_client.save_weights_and_get_sampling_client_async"
+        ],
+        [
+          525,
+          "asyncio.gather"
+        ],
+        [
+          547,
+          "training_client.forward_backward_async"
+        ],
+        [
+          553,
+          "training_client.optim_step_async"
+        ]
+      ]
+    },
+    "opd/01-demo-sync.py": {
+      "readme_lines": [
+        28,
+        35
+      ],
+      "chapter_lines": [
+        1012,
+        1019
+      ],
+      "requested": 1,
+      "token_limit": 512,
+      "step_example": [
+        1,
+        1,
+        512
+      ],
+      "defaults": {
+        "--batch-size": [
+          2,
+          55
+        ],
+        "--group-size": [
+          2,
+          56
+        ],
+        "--max-tokens": [
+          512,
+          57
+        ],
+        "--sampler-refresh-steps": [
+          1,
+          70
+        ]
+      },
+      "header_example": [
+        4,
+        4,
+        512
+      ],
+      "sites": [
+        [
+          308,
+          "training_client.save_weights_and_get_sampling_client"
+        ],
+        [
+          327,
+          "student_sampler.sample"
+        ],
+        [
+          356,
+          "training_client.forward_backward"
+        ],
+        [
+          357,
+          "training_client.optim_step"
+        ]
+      ]
+    },
+    "opd/02-demo-async.py": {
+      "readme_lines": [
+        43,
+        50
+      ],
+      "chapter_lines": [
+        1025,
+        1032
+      ],
+      "requested": 8,
+      "token_limit": 4096,
+      "step_example": [
+        4,
+        2,
+        512
+      ],
+      "defaults": {
+        "--batch-size": [
+          2,
+          62
+        ],
+        "--group-size": [
+          2,
+          63
+        ],
+        "--max-tokens": [
+          512,
+          64
+        ],
+        "--sampler-refresh-steps": [
+          1,
+          77
+        ]
+      },
+      "header_example": [
+        4,
+        4,
+        512
+      ],
+      "sites": [
+        [
+          280,
+          "student_sampler.sample_async"
+        ],
+        [
+          294,
+          "asyncio.gather"
+        ],
+        [
+          393,
+          "training_client.save_weights_and_get_sampling_client_async"
+        ],
+        [
+          418,
+          "asyncio.gather"
+        ],
+        [
+          435,
+          "training_client.forward_backward_async"
+        ],
+        [
+          439,
+          "training_client.optim_step_async"
+        ]
+      ]
+    }
+  },
+  "multi_turn": {
+    "search-r1/train.py": {
+      "readme_lines": [
+        29,
+        36
+      ],
+      "branches": 4,
+      "trajectory_call_cap": 2,
+      "total_cap": 8,
+      "worker_parameter": "--search-concurrency",
+      "workers": 3
+    },
+    "retool/train.py": {
+      "readme_lines": [
+        31,
+        37
+      ],
+      "branches": 4,
+      "trajectory_call_cap": 2,
+      "total_cap": 8,
+      "worker_parameter": "--sandbox-workers",
+      "workers": 2
+    }
+  },
+  "program": "ced4e74fba3bd60da777870e77a28186f5834e16cc12c7fdf29026cf348c2aa1",
+  "upstream_executed": false
+}
