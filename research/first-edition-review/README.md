@@ -1,5 +1,7 @@
 # 首版逐编审校
 
+2026-12-27 [实验包内容及新旧版本](package-lookup-20261227-site.md)记录 8c794d7ca 的 560 页分包、搜索、四档下载版本判断及本地按需取回。[原件与重放](package-origins-20261227.md)包含八份包的 24,950 个直接成员、Lab156 前八题和两版客户端的回环对照。另见[上游配套文件](../reading/datawhale-supplements-20261227.md)。
+
 2026-12-27 [一次更新的吞吐和双卡计费](training-clock-20261227-site.md)以私有输入 a17fe6385 检查两份正文、资源指南、Lab67 计时切换、整站分包和四档跳转。配套有[训练脚本第一父版本及合并版本](../reading/nanochat-rates-20261227.md)的速率复算和[七类阅读材料索引](../reading/datawhale-texts-20261227.md)。
 
 2026-12-27 [第 302、1601 课与整站复验](axis-inputs-20261227-site.md)按[原创图实测](axis-inputs-20261227.md)逐格核查。私有输入 5d8c50f7e 的本地分包完成，包含 783 项 Node 与 28 项 Python 测试。另见[固定清单内的 Notebook 和练习](../reading/datawhale-notebooks-20261227.md)及[第十份作业版本对照](../reading/leedl-axis-20261227.md)。
