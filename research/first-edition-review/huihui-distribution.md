@@ -17,6 +17,8 @@
 
 ## 已核到的许可材料
 
+2026-12-26 补核两条容易被误用的问答。[中文社区问题](https://learn.microsoft.com/zh-cn/answers/questions/3906973/windows-huihui)中写出的语音标识与[生成记录](../../labs/114-multimodal-evidence/material-b-v1/speech-generation.json)末段同为 `TTS_MS_ZH-CN_HUIHUI_11.0`。提问场景为软件商用，回答者明确说明自己是社区用户。[另一条 Windows SAPI 问答](https://learn.microsoft.com/en-gb/answers/questions/5884453/licensing-constraints-for-commercial-ai-training-a)涉及训练数据与批量公开音频，答复建议向许可团队核实。这两处均未给出针对本书两份录音在网页、下载包和 Git 历史中公开的授权文本。保留原听核记录，不据此推定允许或禁止，不改变音频和发布状态。
+
 - [Windows 11 预装软件条款](https://www.microsoft.com/content/dam/microsoft/usetm/documents/windows/11/oem-%28pre-installed%29/UseTerms_OEM_Windows_11_English.pdf)第 1 节说明预装软件和随附声音文件的适用范围，也提到某些功能另有条款。没有在所核段落中找到对用 Huihui 新合成的 WAV 放入公开仓库和下载包的明确说明。另在本机 Windows 通用许可文本中检索中英文语音合成名称，未命中，不能单凭关键词缺失推断禁止或允许。
 - [Windows 语音合成接口说明](https://learn.microsoft.com/en-us/uwp/api/windows.media.speechsynthesis.speechsynthesizer)介绍已安装的语音及如何生成音频流。产品能力说明没有解决这两份输出的分发问题。
 - [Azure 产品条款的 TTS 段](https://www.microsoft.com/licensing/terms/en-US/productoffering/MicrosoftAzureServices/MCA)对使用指定付费服务生成的预置神经语音输出有明确条款。这两份文件没有经过该服务。[Microsoft Q&A 上的相关讨论](https://learn.microsoft.com/en-us/answers/questions/326449/using-microsoft-tts-for-commercial-use)也没有提供针对 Huihui Desktop 的正式许可文本。
