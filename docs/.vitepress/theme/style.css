@@ -78,6 +78,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex="0"]:focus
 /* VitePress's 320px body minimum must not exceed a narrow viewport minus a classic scrollbar. */
 @media (max-width: 360px) { body { min-width: 0; } }
 
+/* Keep the focused control and its outline below the fixed navigation.
+   On small screens the section bar can occupy another 48 pixels. */
+.vp-doc :where(a[href], button, summary, input, select, textarea, [tabindex="0"]):focus-visible {
+  scroll-margin-block-start: min(40vh, calc(var(--vp-nav-height, 64px) + 72px));
+}
+@media (min-width: 960px) {
+  .vp-doc :where(a[href], button, summary, input, select, textarea, [tabindex="0"]):focus-visible {
+    scroll-margin-block-start: min(40vh, calc(var(--vp-nav-height, 64px) + 24px));
+  }
+}
+
 /* Six navigation links must fit alongside search at the tablet breakpoint. */
 @media (min-width: 768px) and (max-width: 959px) {
   .VPNavBarMenu .VPNavBarMenuLink.link { padding-left: 6px; padding-right: 6px; }

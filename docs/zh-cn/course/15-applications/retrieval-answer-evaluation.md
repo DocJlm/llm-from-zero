@@ -485,7 +485,7 @@ $$
 
 H09把A移到第一位，在两种配方下都提高了分数，但提高的幅度不同。仅凭列名“nDCG@3”无法复现这一张表，还要知道等级定义、增益、折扣、评价宇宙、排名次序、空值政策和平均集合。
 
-这种差别在一手实现中也存在：[Stanford信息检索教材的有序结果评价页](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)给出指数增益；本章固定版本的[NIST trec_eval nDCG@k实现](https://github.com/usnistgov/trec_eval/blob/ba38899cbd4de0fb699b47f39b64ef1c107e4a5c/m_ndcg_cut.c)采用线性等级增益。这里借源代码核对定义，没有把本章程序宣称为整个trec_eval的兼容实现。
+对照[出版社目录](https://assets.cambridge.org/97805218/65715/toc/9780521865715_toc.pdf#page=2)，纸书第 8.4 节从第 145 页开始。要查 nDCG 的增益，先找这节里的分级相关性，再看公式的分子。[Stanford 信息检索教材的有序结果评价页](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)给出指数增益；本章固定版本的[NIST trec_eval nDCG@k实现](https://github.com/usnistgov/trec_eval/blob/ba38899cbd4de0fb699b47f39b64ef1c107e4a5c/m_ndcg_cut.c)采用线性等级增益。这里借源代码核对定义，没有把本章程序宣称为整个trec_eval的兼容实现。
 
 本章直接保留输入的有序ID，不按标签重新排序实际榜。若导入另一个评测器的run文件，也要核实它真正用哪列排序。例如，这个固定版本trec_eval的相关代码按score降序排列，同score按docno字典序降序；输入文件写着rank=1，并不保证它就是最终第一名。检查这一点比事后为同名指标的分差猜原因更有效。
 
