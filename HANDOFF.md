@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 第 210 课和两份共享的判分程序
+
+[第 204、207、210 课与 Lab06](research/first-edition-review/notebook-order-20261226.md)的站点输入为 6969b673d。已修正从第 210 课下载时附带的旧判分程序。查[全部下载内的代码](research/first-edition-review/package-code-paths-20261226.json)时保留三份明确标明的第一版、固定种子 101 的核验和两处包内数据路径。不要用现用程序批量覆盖这些差异。另有[三份 Notebook 补读](research/reading/p2s-cell-order-20261226.md)，未改变冻结主线的阅读数量或六项外部作业状态。
+
+[本机分包预演](research/first-edition-review/notebook-order-20261226.json)用原有两包和上一份增量重建到 a85cc8497，再临时接八次提交到 208c84fe8。实际取出 7652 个路径，含 204 项实验所需目录。站点和临时 Git 检出均已释放，没有新存整库副本。下一轮可按构建程序的版本映射重建，需要重新生成最后八次修改。未公开。
+
 ## 2026-12-26 轻量工作区与实验目录
 
 [204 个实验入口](research/first-edition-review/lab-directory-20261226.md)以私有输入 0f9e6425c 为准。117 份独立实验页，另有 87 项直接定位到课文。新增映射在 docs/.vitepress/theme/data/course-labs.json，改动这些课内标题时需要复核锚点。第四编三个命令在新解压的临时目录中实际运行。模型、带读和实验目录均保留导读。打包测试时仍用 first-edition-rehearsal，不能发布预演标签。
