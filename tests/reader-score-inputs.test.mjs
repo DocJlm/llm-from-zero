@@ -16,8 +16,18 @@ for(const [page,key,packages] of pages){
     const body=load('docs/zh-cn/labs/'+page+'.md').toString().replaceAll('\r\n','\n')
     const audit=lesson.code[key]
     const programs=[...body.matchAll(/~~~python\n([\s\S]*?)\n~~~/g)]
-    assert.equal(programs.length,1)
+    assert.equal(programs.length,key==='controls'?2:1)
     assert.equal(sha(programs[0][1]+'\n'),audit.program)
+    if(key==='controls'){
+      const example=body.split('{#shared-questions}')[1].split('\n### ')[0]
+      assert.ok(example.includes(programs[1][0]))
+      for(const name of ['controls','quantized']){
+        const folder=first.packages[name].zip.replace(/\.zip$/,'')
+        assert.ok(programs[1][1].includes('lines("'+folder+'")'),folder)
+      }
+      assert.equal(sha(programs[1][1]+'\n'),'f58f9c2e964266c7b737d65b41fffe65059e6cc473ee55ee6e7c35dac1c87fa9')
+      assert.ok(example.includes('`8 16`、`False`、`True`'))
+    }
     const blocks=[...body.matchAll(/~~~powershell\n([\s\S]*?)\n~~~/g)]
     assert.equal(blocks.length,packages.length)
     const verified=[]
