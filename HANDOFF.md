@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 两包重建、站点传输与上传组件
+
+[Git 对象复核](research/first-edition-review/edition-two-packs-20261226.md)把私有原件接到 50a3b62d0，得到本机候选 56e5c9063。前文所需第一份大包在 LOCALAPPDATA 下 llm-from-zero/history-local-f25b6793a/candidate-rrkxgl69/candidate.git/objects/pack，第二份在同一历史目录下 rebuild-ldcwt_a1/objects。两个包都需保留 .idx。检查使用临时硬链接，未改包，源链接数已恢复。rebuild-ldcwt_a1 中的 writer.git 是前序写入端，不能把它当成验收后的独立仓库。另有首次旧值检查未通过的 rebuild-z3gvsmpa，不用于发布。
+
+[隔离构建与回读](research/first-edition-review/edition-two-packs-20261226-check.md)的记录位于 rebuild-ldcwt_a1/preview-uurdpx9s。输入目录、预演站点、网页归档和收件还原目录均已按本次临时目录的生命周期释放。构建使用原有依赖锁和首次补齐的 npm 缓存。确认此前的 558 页、199 份下载与交互，752 个地址及 170 个随页 ZIP 分别由回环地址取回，另有 30 次附件和归档传输。在生成索引里还原 210206 个词条、逐个查 9577 个落点。
+
+本机预演后，私有提交 c968c48ad 已纳入[上传动作更新](research/first-edition-review/action-versions-20261226.md)。通过 API 重新读取该提交的 pages.yml，1964 字节与本地一致，Git 文件标识为 2fb15370a1620ea04717b5b1d8c41d7c426654df。该工作流已单独核 actionlint 和 19 项测试，未进入上述预演版本。下一次发布输入仍须合入后续修改并复核，勿把旧标签或包拿去发布。保持原私有仓库追加备份，未公开。剩余范围含外部阅读原件与正式线上验证，见[当前范围](research/first-edition-remaining-20261021.md)。
+
 ## 2026-12-26 作业来源回查
 
 [七条地址与上传版本](research/reading/source-links-20261226.md)核对两个历史时点的六条作业响应、第七条调试入口和 LeeDL 第十份作业的三次路径变动。GitHub 记录留在 .references/leedl-source-history-20261226。仅在内存里对旧响应副本比较换行，未动原件。教材站点输入和公开状态与下一条一致。旧附件、课堂原件及外部访问的界限见[范围表](research/first-edition-remaining-20261021.md)。
