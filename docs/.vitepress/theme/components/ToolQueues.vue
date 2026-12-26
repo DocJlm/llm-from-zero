@@ -103,7 +103,7 @@ function reset() {
 .q-line b { display: inline-block; width: 1em; color: var(--ink); }
 .rail { height: 100%; position: relative; }
 .axis { color: var(--vp-c-text-2); font-size: clamp(14px, .9em, 19px); }
-.axis .rail span { position: absolute; font-size: .85em; transform: translateX(-50%); }
+.axis .rail span { position: absolute; font-size: .85em; width: max-content; white-space: nowrap; transform: translateX(-50%); }
 .job { height: 2.35em; }
 .job .rail { background: linear-gradient(to right,var(--shade) 1px,transparent 1px) 0 0 / 19.230769% 100%; }
 .job .rail i { position: absolute; top: 25%; height: 50%; }

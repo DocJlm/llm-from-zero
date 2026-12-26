@@ -38,6 +38,9 @@ goals:
   - 读懂ReAct和Reflexion的反馈机制及其实际评价边界
 code: labs/93-agent-control/README.md
 sources:
+  - title: Python 3.13 · Coroutines and Tasks
+    url: https://docs.python.org/3.13/library/asyncio-task.html#asyncio.gather
+    version: 2026-12-26，核对协程调度、返回顺序及例外条件
   - title: ReAct：Synergizing Reasoning and Acting in Language Models
     url: https://arxiv.org/abs/2210.03629v3
     version: 2023-03-10的v3，33页正文/附录全文及全部五图已读；未运行作者实验
@@ -474,6 +477,16 @@ $$
 派出任务前，先检查每项需要的资料版本、允许的操作、工位和剩余额度。几项同时派出时统一预留预算，返回后按各自的调用编号登记结果。并行可以改变谁先返回，不能改变结果属于哪个请求。修改同一份文件的两个操作即使都已获准，也要安排写入顺序或检查版本冲突。
 
 到[六步校对实验](/zh-cn/labs/tool-queues#queue-demo)里让复算提前开工，再读[十个子助手和两只钟](/zh-cn/papers/flash-task-time#two-clocks)。一位助手同时派出几次工具调用，与多位助手各自运行控制循环，所需的预算记录不同。
+
+<details class="check-question"><summary>结果按 B、C 排好了，能看出两件事有没有同时做吗？</summary>
+
+看不出来。假设 B 要六分钟，C 要四分钟。两边一起开始，C 先做好，程序可以把它放回第二格，等 B 做好再把两格一起交给你。若先等 B 做完才让 C 开工，最后的表格顺序仍然一样。想查清楚，要分别记录提交、开始、结束和接纳结果的时刻。
+
+在 Python 里，调用一个用 `async def` 定义的协程函数，会先拿到一个协程对象。先收集这些对象，再用 [asyncio.gather](https://docs.python.org/3.13/library/asyncio-task.html#asyncio.gather) 一起调度，返回值按传入顺序排列。若收集的是尚未启动的协程对象，随后又在循环里一个个等完，后面的工作就还没开始。已经调度的任务则另当别论。能否同时用上多个处理器，还得看实际执行的工作。
+
+再看状态。假如读表工具把“资料缺失”作为普通文字返回，调用过程可能没有抛出异常。程序收到字符串并不代表收到合格的表格。只有在检查资料版本、字段和数值后，才能把它交给复算步骤。
+
+</details>
 
 ## 5．错误以后，下一步可能是修正，也可能是停止
 
