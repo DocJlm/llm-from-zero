@@ -13,6 +13,7 @@ related:
   - course-files-paths-terminal
   - course-model-parameters-training
   - course-python-functions-dictionaries
+  - course-baselines-values-advantages
 goals:
   - 分清文字、数字和布尔值，以及赋值与比较
   - 按程序执行顺序追踪变量的值
@@ -20,6 +21,12 @@ goals:
   - 使用列表、索引和循环统计多条记录
   - 检查空列表、边界数值和输入类型错误
 sources:
+  - title: Python 序列类型的 range 与负步长
+    url: https://docs.python.org/3.13/library/stdtypes.html#ranges
+    version: Python 3.13 文档，2026-12-27 核对负步长和空范围
+  - title: Python 内置函数 reversed
+    url: https://docs.python.org/3.13/library/functions.html#reversed
+    version: Python 3.13 文档，2026-12-27 核对倒序迭代
   - title: Python 教程 — 非正式介绍
     url: https://docs.python.org/3/tutorial/introduction.html
     version: Python 3.14 文档，2026-09-19 核查
@@ -33,6 +40,10 @@ sources:
     url: https://docs.python.org/3/tutorial/errors.html
     version: Python 3.14 文档，2026-09-19 核查
 ---
+
+<script setup>
+import ReverseRecords from '../../../.vitepress/theme/components/ReverseRecords.vue'
+</script>
 
 # 变量、条件与循环：让程序按步骤做事
 
@@ -396,6 +407,35 @@ for index in range(len(records)):
 这里 `index` 是 0—3，用来取元素；显示给人看的次数是 `index + 1`，即 1—4。**取列表元素时用索引，显示序号时才加一。**如果写成 `range(len(records) + 1)`，会多出索引 4，最终越界。
 
 只需要每条的值时，前面的 `for correct in records` 更直接；需要位置时，再选择带索引的写法。
+
+### 怎样从最后一条读到第一条 {#read-backwards}
+
+小林想先看最近一次练习。四条记录的索引是 0、1、2、3。倒着读时，第一个要取的是 `records[3]`，最后一个要取的是 `records[0]`。
+
+```python
+records = [8, 10, 6, 0]
+total = 0
+
+for index in range(len(records) - 1, -1, -1):
+    total = total + records[index]
+    print(index, records[index], total)
+```
+
+先看第一行输出 `3 0 0`。读的是索引 3，答对 0 道，合计还是 0。最后一行是 `0 8 24`。
+
+这里的 `range(3, -1, -1)` 有三个数。从 3 开始，**每次减 1，只在当前数大于停止值 −1 时继续**。所以 0 会被取到，−1 不会。中间的 −1 管在哪里停，最后的 −1 管每次走多远。
+
+保留“四条”，点四次“下一步”。接着换成“停在 0 之前”，预测会少算几道。最后把零分放在最前，仍然停在 0 之前。这次合计能告诉你漏了一条吗？
+
+<ReverseRecords />
+
+::: details 合计都是 24，为什么一边少了一次练习？
+第一次漏的是索引 0 上的 8 道，结果只剩 16。把零分放到索引 0，再漏掉它，合计恰好还是 24。可是程序只读了三条。每次十道题，按读到的记录算会得到 `24 / 30`，完整记录应当是 `24 / 40`。
+
+再试“从长度开始”。四条记录的长度是 4，拿 4 直接当索引，第一步就会报 `IndexError`。换成空列表，`range(0, 0, -1)` 连第一步都不会走。只用空列表测试，查不出这个错误。
+:::
+
+如果只想把现有的索引倒过来，还可以用 `reversed(range(len(records)))`。以后读到[从最后一步往前算分](/zh-cn/course/11-reinforcement/baselines-values-advantages#reverse-advantage)时，还会看到同一种循环。
 
 ## 拼成一份能检查边界的统计程序
 
