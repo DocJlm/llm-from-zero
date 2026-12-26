@@ -1,5 +1,9 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-27 先看访问顺序，再看终值
+
+[两节课与实验复算](first-edition-review/reverse-records-20261227.md)含私有 471f1b8cd 的本地整站核对和随后的触屏修订。最终版要再测 320 像素宽、22 像素字号下连续点按。外部材料已补[13 处笔记画面](reading/p2s-note-images-20261227.md)及[入门课堂的图床对应](reading/leedl-linked-figures-20261227.md)。六组 Hydro 原题、调试同版文章和 LeeDL 课堂第十份 Colab 的缺口不因本次核对而改变。尚未公开。
+
 ## 2026-12-27 三个包的四份报告
 
 [逐项核对](first-edition-review/active-records-20261227-history.md)对应私有输入 82436e37e 和整理版本 3f26219c7。两版各核 4,205 个位置，历史引用仍指向原件。现可用[离线程序](../scripts/verify-records.py)复核。仍需纳入后续提交，按最终统一版本做整站验收。外部练习及同版原件的缺口没有据此减少，尚未公开发布。

@@ -122,4 +122,8 @@ button:enabled:hover { box-shadow: inset 0 0 0 2px var(--vp-c-brand-2); }
   .slot span, .slot small { font-size: .78em; }
   button { font-size: .88em; }
 }
+@container (max-width: 15em) {
+  /* Keep the next button in place as the total grows from one digit to two. */
+  .numbers { display: grid; gap: .15em; }
+}
 </style>
