@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 同分成绩单、两种判分与站点增量
+
+[Lab203、Claude 5.6 带读与两篇模型专题](research/first-edition-review/repeat-trials-20261226.md)已接入第 1405 课。当前读者输入为 2d6b17ef1，另有[具体问题和重大错误的阅读记录](research/reading/astra-graders-20261226.md)。本机重建 558 页，核对 199 个包、站内链接与搜索，检查三档宽度下的控件、阅读进度和收藏。讲解采用文字和交互，不再安排配音。已释放本次完整临时站点。LOCALAPPDATA 下 llm-from-zero/previews/repeat-trials-20261226 保存构建记录、五个内容页、搜索、测试日志和截图。旧的对照目录另存。
+
+[本机增量](research/first-edition-review/edition-trials-20261226.md)接入原件至 a6b3d4942。下文 identity-9wuids20 下的 trials-l2xiwt2s/reader.git 的 edition 分支为 b806fdd0b，借用旧 review.git 的对象。此处验证了新增版本的内容和署名，未将此本机副本独立构建，也没有接入本批验收文档及维护程序。保留前序对象和真实外部阅读缺口，按[范围表](research/first-edition-remaining-20261021.md)继续核对。原私有库仅正常追加，未公开或上线。
+
 ## 2026-12-26 GPT-2 新练习与提交隐私
 
 读者输入最新为 6a88835a7，见[新练习与手机复测](research/first-edition-review/gpt2-sample-units-20261226.md)。完整临时站点测完后已释放。LOCALAPPDATA 下 llm-from-zero/previews/gpt2-reading-table-20261226 保留新版页面、日志、搜索和截图。gpt2-sample-units-20261226 是首轮四列表格的对照，因清理操作被系统策略拒绝，旧的预演目录仍在。不要拿它当最新站点。原件位于受 Git 忽略的 .references/gpt-release-check-20261226 和 .references/claude56-research-20261226。
