@@ -48,6 +48,12 @@ sources:
   - title: Git revisions 的冒号路径
     url: https://git-scm.com/docs/gitrevisions
     version: 2026-12-10，核对 HEAD 与暂存区的文件读取写法。
+  - title: git clone 的历史深度、对象过滤和初始目录
+    url: https://git-scm.com/docs/git-clone
+    version: 2026-12-26，核对 depth、filter 与 sparse 的不同作用。
+  - title: git sparse-checkout 的目录选择
+    url: https://git-scm.com/docs/git-sparse-checkout
+    version: 2026-12-26，核对默认目录模式、set、add、list 和缩小范围时忽略文件的处理。
   - title: Python __main__ 文档
     url: https://docs.python.org/3/library/__main__.html
     version: Python 3.14 文档，2026-09-19 核查
@@ -480,6 +486,62 @@ git status --short
 前者显示当前提交的完整标识，后者说明本地是否还有未提交差异。只写“我用的是最新版”无法让别人复现同一份代码；只记录提交号而忽略自己修改过的文件，同样不够。
 
 许可证也要读。能下载源码不自动等于可以随意再发布；模型权重、数据集、代码可能各有不同条款。这个小项目中的虚构记录方便练习，但不能代表真实学习者数据的授权情况。
+
+## 只取两个实验，为什么还会有别的文件？ {#selected-labs}
+
+你只想改一下第 4 个实验的判分规则。要是只想运行它，直接下载[前四个实验的小包](/labs/first-four-labs/first-four-labs.zip)就够了。若想保留提交号、用 `git diff` 对照自己的改动，可以让 Git 先取一小部分。
+
+下面是选做练习。另开一个终端，进入放项目的**父目录**。把前面练习用的仓库留在原处。确认这里还没有名叫 `llm-labs` 的目录。需要能访问本书仓库，建议用近期版本的 Git。下面的组合用 Git 2.47 验过。
+
+```shell
+git clone --depth 1 --filter=blob:none --sparse --branch main --no-tags https://github.com/DocJlm/llm-from-zero.git llm-labs
+```
+
+现在打开新建的 `llm-labs`。你会看到 README 等顶层文件，却看不到 `labs` 目录。这是三项选择一起起作用的结果。
+
+| 想少取什么 | 选项 | 具体效果 |
+| --- | --- | --- |
+| 早期提交 | `--depth 1` | 先取选定分支最新的一次提交。只加这一项，当前版本里的大文件仍可能全部下载 |
+| 暂时用不到的文件内容 | `--filter=blob:none` | Git 先取提交和目录信息，服务器支持过滤时，等需要文件内容再取 |
+| 工作区里展开的目录 | `--sparse` | 从顶层文件开始，随后自己选目录。顶层文件一旦要显示，也要有相应内容 |
+
+这两种按需操作分别叫**部分克隆**和**稀疏检出**。如果服务器提示忽略过滤条件，实际传输可能大得多。没有网络时，也不能指望第一次打开一个尚未取回的文件。
+
+### 先跑检查器，再增加一个目录
+
+在新建的 `llm-labs` 目录打开终端，先运行下面三行。
+
+```shell
+git sparse-checkout set labs/04-practice-audit
+git sparse-checkout list
+python -B -X utf8 labs/04-practice-audit/audit.py --learner 小林
+```
+
+第二行会列出刚选的目录。第三行读取四条虚构记录，只统计小林的两条。你应该能在 `summary` 里找到 18 道正确、20 道题、正确比例 0.9。`-B` 让 Python 这次运行不写入字节码缓存。
+
+接下来想看看[第一课](../01-understanding-models/model-parameters-training)的训练代码。保留刚才的选择，用 `add` 再加一个目录。
+
+```shell
+git sparse-checkout add labs/01-one-parameter
+git sparse-checkout list
+python -B -X utf8 labs/01-one-parameter/train.py --steps 4 --rate 0.1 --input 3
+git status --short
+```
+
+这次列表里有两个实验目录。训练程序最后一行给出 `1.875000 * 3 = 5.625000`。如果没有改文件，最后一条命令没有输出。这里的 `git sparse-checkout add` 增加的是要展开的目录。前面用的 `git add` 才是把文件内容放进暂存区。
+
+<details class="check-question">
+<summary>目录里又看不到第一个实验了，断网还能把它找回来吗？</summary>
+
+假设刚才两次都跑通了，代码没有改过。此时重新用 `set` 只选第 4 个实验，第 1 个实验会从工作区收起。它的文件内容通常仍在 `.git` 中。只要所需内容都还在，就能离线用同一条 `add` 命令把它重新展开。
+
+对比两种情况。第一次选第 4 个实验之后，训练脚本还没取回来。后来取过它又收起，脚本在文件管理器中同样看不见，Git 却已经存了它。这也解释了为什么**收起目录不一定能收回下载占用的空间**。
+
+这里仅讨论新建的练习副本。换到自己的项目时，先另存要保留的输出、笔记和本地配置。缩小范围时，被忽略的文件也可能随目录一起清除。`git status --short` 通常不列出它们。
+
+</details>
+
+本例用默认的目录选择方式。选中目录会连同子目录一起展开，顶层和通往该目录的各层直属文件也会保留。其他实验可能还会读取共享代码、数据或权重。先看相应 README，再决定要增加哪些目录。这份小副本也缺少完整网站的构建输入。
 
 ## 选做：两边都能数参数，合并后为什么报错
 

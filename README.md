@@ -42,6 +42,10 @@ python labs/01-one-parameter/train.py --steps 5 --rate 0.1 --input 3
 
 上游完整快照位于本地 `.references/`，不提交；来源地址、固定版本与校验值保留在研究清单中。依赖、虚拟环境、站点构建缓存和环境变量文件也不提交。
 
+## 只取少量实验源码
+
+只运行前四个实验可以用上面的小包。想保留 Git 版本信息和本地修改记录，可按[第 208 课的按需检出步骤](docs/zh-cn/course/02-computer-python/git-and-reading-projects.md#selected-labs)先取实验 04，再加实验 01。首次增加目录可能还要联网。下方的网站构建和全库测试需要更多文件，请在具备完整输入的工作区执行。
+
 ## 本地阅读
 
 需要 Node.js 20.19+，或 22.12 及以上版本。在项目根目录运行：

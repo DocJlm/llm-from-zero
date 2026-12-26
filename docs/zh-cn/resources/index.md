@@ -23,6 +23,8 @@ const builtSite = import.meta.env.PROD
 
 ## 下载的实验包和书里的是同一份吗？ {#check-lab-zip}
 
+只做入门练习，可以取[前四个实验的小包](/labs/first-four-labs/first-four-labs.zip)。想用 Git 对照自己的修改，可以跟着[第 208 课按需取两个实验](../course/02-computer-python/git-and-reading-projects#selected-labs)。两种方法都不需要先下载整本书的制作记录。
+
 在[取件卡实验](/zh-cn/labs/answer-windows)点下载，电脑里会多一个 `answer-windows.zip`。有些较大的实验包从 GitHub 附件下载。无论下载窗口从哪里打开，都可以核对手里的文件。
 
 选中刚下载的 ZIP，或粘贴你已经算好的 SHA-256。下面的工具只读文件字节，不解压、不运行。它也能认出书里附带的 wheel 安装文件。结果说明这份文件与清单中的哪一份相同，不能凭它推断文件的来源或使用许可。
