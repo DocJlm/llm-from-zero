@@ -1,5 +1,15 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 作业原件、阅读路径和图像输入
+
+[按固定版本核 Notebook 与练习](research/reading/datawhale-notebooks-20261227.md)从 29 个清单和 1,389 个台账文件查到 544 个 Notebook 路径。517 处有全文登记，11 处按目标版本映射，16 处为占位、维护或平台说明。另按目录或文件名筛出 251 处，重合 31 处。第 72 份部署练习的三个函数另有十组条件检查。没有把这些记录算成新增全文，也没有重跑上游模型。
+
+[第十份作业的公开版本](research/reading/leedl-axis-20261227.md)有三处同课堂文件编号的入口或导出记录，仍不能确认为课堂原版。由固定版警告出发，用本书 Lab97 的原件完成[四组实测](research/first-edition-review/axis-inputs-20261227.md)，在 302 与 1601 课增加跳转和逐格练习。没有打包上游材料。
+
+[分包和浏览器结果](research/first-edition-review/axis-inputs-20261227-site.md)对应私有输入 5d8c50f7e。第一次 4864 MiB 的 Node 堆上限不足，改由本地 BOOK_PREVIEW_HEAP_MIB 指定 5760 后通过。783 项 Node 与 28 项 Python 测试、560 个标题、四档 288 个位置通过。两个构建目录、开发预览与实验安装均已释放。没有上传附件或部署。
+
+下一次读者库从 ec9949134 对应的 89c67a5af 接续。已按字节预查到 5d8c50f7e 的七次提交，需同时纳入后续 972291045 和本次审校记录。留意 START_HERE.md 与测试依赖的 axis-inputs-20261227.json。尚未重建这批提交的读者版历史。继续复查其余教学正文、外部原件、分发范围和最终统一输入，达到首版条件后才公开和线上核验。
+
 ## 2026-12-27 只收起已经备份的重复结果
 
 私有 main 与本地均在 30b17f584 时，从 215 份候选中排除实验输入、保留的参考文件和直接引用项，余下 149 份逐一与 Git 对象、工作区另一份文件核对。按完整路径预演并收起后，测试在 Lab122 报错。它在 [capability-project.test.mjs](tests/capability-project.test.mjs) 中拼接目录与 report.json。已从 HEAD 恢复 labs/122-capability-project/results/generation-stage-v1/scored/report.json 并取消这一条本地规则。以后还要检查拼接路径和实际测试。

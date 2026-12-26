@@ -47,13 +47,16 @@ def build(work,pin):
     tests=run('publish',[sys.executable,'-B','-X','utf8','-m','unittest','discover','-s','publishing'])
     count=int(re.search(r'^Ran (\d+) tests? in ',tests,re.M)[1])
     assert count and tests.strip().endswith('OK')
-    run('bundle',['node','--max-old-space-size=4864','--max-semi-space-size=8',
+    heap=int(os.environ.get('BOOK_PREVIEW_HEAP_MIB','4864'))
+    if not 1024 <= heap <= 11264:
+        raise ValueError('Invalid preview heap size')
+    run('bundle',['node',f'--max-old-space-size={heap}','--max-semi-space-size=8',
                   'scripts/stage-pages.mjs','first-edition-rehearsal'])
     site,=work.glob('pages-*')
     manifest=read(site/'manifest.json')
     assert manifest['tag']=='first-edition-rehearsal' and not manifest['uploaded']
     confirm(pin)
-    record=dict(source=pin,driver=digest(SELF),manifest=digest(site/'manifest.json'),logs=records,
+    record=dict(source=pin,driver=digest(SELF),manifest=digest(site/'manifest.json'),logs=records,heapMiB=heap,
                 tests=total,publishing=count,bytes=manifest['bytes'],assets=len(manifest['release']),uploaded=False)
     write(work/'started.json',record)
     (work/'started.json').replace(work/'build.json')
