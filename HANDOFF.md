@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 私有历史恢复与目录比较
+
+[恢复和逐次回放](research/first-edition-review/history-recovery-20261226.md)固定在 f25b6793a，未含后续提交。原包和恢复副本位于本机 LOCALAPPDATA 下的 llm-from-zero/history-local-f25b6793a。对象、完整父子关系和 1,735 次原始根目录均对上。只在仓库外推算替代内容，未改写原提交，录音未移除。还需核旧摘要引用、资料和分发范围，不能直接公开原历史。
+
 ## 2026-12-26 配图核对
 
 [all-in-rag 的准备步骤](research/reading/all-in-rag-setup-20261226.md)接第 68 表，记录安装位置的变化、截图背景遮盖遗漏和英文准备课的相对路径。未复制上游图。系统媒体补表余 hello-agents 236 个位置、llm-cookbook 1 个位置。
