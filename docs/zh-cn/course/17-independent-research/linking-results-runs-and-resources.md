@@ -395,9 +395,11 @@ print(full["per_device_class"]["GPU-A"]["known_device_seconds"])
 <details>
 <summary>换个顺序，为什么有时能算完，有时会报错？</summary>
 
-只把循环头换成 `for row in reversed(rows):`，先想一想谁会留下。现在最后读到的 GPU-A 记录是 A，程序能算出一个数。把第三个 `print` 改为 `print(resource_summary(short)["per_device_class"]["GPU-A"])`，会看到 240 设备秒，恰好是 A 自己的占用。它无法从 A 这一行推断还有别的尝试。
+第一步，在循环头里，把 `in` 后面的 `rows` 换成 `reversed(rows)`，让程序倒着读。现在最后读到的 GPU-A 记录是 A。第三行输出变成了 `True`，说明短表里能找到 GPU-A。
 
-再恢复原程序，紧接着 `rows = table["segments"]` 插入下面两行。第一行复制外层列表，第二行交换最后两项，原文件不动。
+第二步，在第三个 `print` 里只删掉 `"GPU-A" in`，保留后面的表达式。再运行一次，第三行会列出各类设备的用量。在 GPU-A 那一项里找到 `known_device_seconds`，它的值是 240，恰好是 A 自己的占用。最后一行依然是 480，因为它读的是原表。两次计算都能完成，差别出在交给它们的记录上。
+
+再恢复原程序，在给 `rows` 赋值的那一行下面插入两行。第一行复制外层列表，第二行交换最后两项，原文件不动。
 
 ```python
 rows = rows.copy()

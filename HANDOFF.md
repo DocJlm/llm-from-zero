@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 窄屏操作修订
+
+[首次整站核验](research/first-edition-review/group-records-site-20261226.md)仅对应 7a8241c3e。320 像素下第 1706 课的替换表达式中途换行，已改成分两步只删指定字符。[两个读者包](research/first-edition-review/group-records-20261226.md)按新操作复跑。新文字的页面检查另记。
+
 ## 2026-12-26 同键覆盖与研究记录
 
 [第 204 与 1706 课](research/first-edition-review/group-records-20261226.md)加了两组互链练习。两份 Lab120 下载包分别核 5,040 个排列和四种课文程序，完整包 10 项测试通过。目录与 720 项 Node 测试通过，未改实验包、未用模型。新增页面还需生产构建和读者操作核对。

@@ -144,12 +144,14 @@ def lab(root,filename):
         tests=int(re.search(rb'Ran (\d+) tests',test.stderr).group(1))
     program,swap=blocks(ADVANCED,'allocation-keys')
     reverse=program.replace('for row in rows:', 'for row in reversed(rows):')
-    details=reverse.replace('"GPU-A" in resource_summary(short)["per_device_class"]',
-                           'resource_summary(short)["per_device_class"]["GPU-A"]')
+    details=reverse.replace('"GPU-A" in ', '')
+    assert details!=reverse and reverse.count('"GPU-A" in ')==1
+    abbreviated={'GPU-A':240,'GPU-B':60,'CPU-slot':80}
+    display={k:{'known_device_seconds':v,'complete_for_observed_segments':True} for k,v in abbreviated.items()}
     modified=program.replace('by_kind = {}',swap+'\nby_kind = {}')
     cases=[(program,['7 3','planned-extension','False','480'],False),
            (reverse,['7 3','A','True','480'],False),
-           (details,['7 3','A',"{'known_device_seconds': 240, 'complete_for_observed_segments': True}",'480'],False),
+           (details,['7 3','A',str(display),'480'],False),
            (modified,['7 3','C-next'],True)]
     checks=[demonstration(where,'check_groups.py',code,out,fail) for code,out,fail in cases]
     probe=call(where,['-c',EXHAUSTIVE])
