@@ -9,11 +9,13 @@ outline: false
 
 # 系统课程
 
-第一次来，先读[模型、参数、训练](./01-understanding-models/model-parameters-training)。这一课不用写代码：调整一个数字，就能看见训练和推理的区别。
+三盒有几支笔？在[第一课](./01-understanding-models/model-parameters-training)试一试，不用写代码。
 
-接着进入电脑与 Python。文件、路径、终端这些基本操作会一直用到，遇到错误时也要靠它们判断问题在哪儿。已经会 Python 的读者可以直接挑选需要补充的章节。
+::: details 选课建议与研究路线
 
-每篇开头列出先修知识。读到公式时，先确认每个符号表示什么；运行代码时，先看输入和输出，再改一个条件观察变化。练习的答案放在折叠区，做完以后再打开核对。
+第二编学习电脑与 Python。文件、路径、终端这些基本操作会一直用到，遇到错误时也要靠它们判断问题在哪儿。已经会 Python 的读者可以直接挑选需要补充的章节。
+
+每篇开头列出先修知识。读到公式时，先确认每个符号表示什么。运行代码时，先看输入和输出，再改一个条件观察变化。练习的答案放在折叠区，做完以后再打开核对。
 
 已有一个可运行的学习助手以后，从[写清这次研究要回答什么](./17-independent-research/formulating-research-questions)开始，把问题、比较条件和允许的结论连起来。
 
@@ -34,5 +36,7 @@ outline: false
 继续完成[新材料学习助手研究](./17-independent-research/assistant-research-project)，把材料可用性、回答支持和保存回执分别核清。
 
 最后把三个项目的结果写成[可质疑、可复查的研究报告](./17-independent-research/writing-research-reports)，核清每一句结论的对象、分母与范围。
+
+:::
 
 <ContentDirectory kind="course" />

@@ -1,18 +1,39 @@
+<script>
+// Remember the selection only while navigating in this tab. Never write during SSR.
+let courseFilter = { query: '', part: '' }
+</script>
+
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
+import { courseSections, findCourses } from '../utils/course-directory.mjs'
 import { withBase } from 'vitepress'
 import { data as catalog } from '../data/reader-catalog.data.js'
 const props = defineProps({ kind: { type: String, required: true } })
-const query = ref('')
+const isCourse = computed(() => props.kind === 'course')
+const query = ref(isCourse.value ? courseFilter.query : '')
+const selected = ref(isCourse.value ? courseFilter.part : '')
+const finder = ref(null)
+function clearCourses() {
+  selected.value = ''
+  query.value = ''
+  finder.value?.focus()
+}
+onBeforeUnmount(() => {
+  if (isCourse.value) courseFilter = { query: query.value, part: selected.value }
+})
 const entries = computed(() => catalog.filter(page => page.kind === props.kind))
+const sections = computed(() => courseSections(entries.value))
 const groups = computed(() => {
   const terms = query.value.trim().toLocaleLowerCase()
     .replace(/\barxiv:\s*(?=\d{4}\.\d{4,5}(?:v\d+)?\b)/g, '').split(/\s+/).filter(Boolean)
   const result = new Map()
-  for (const page of entries.value) {
-    const text = [page.title, page.description, page.family, page.part, page.originalTitle, page.originalUrl]
-      .filter(Boolean).join(' ').toLocaleLowerCase()
-    if (!terms.every(term => text.includes(term))) continue
+  const visible = isCourse.value ? findCourses(entries.value, selected.value, query.value) : entries.value
+  for (const page of visible) {
+    if (!isCourse.value) {
+      const text = [page.title, page.description, page.family, page.part, page.originalTitle, page.originalUrl]
+        .filter(Boolean).join(' ').toLocaleLowerCase()
+      if (!terms.every(term => text.includes(term))) continue
+    }
     const part = page.part || '文章'
     if (!result.has(part)) result.set(part, [])
     result.get(part).push(page)
@@ -24,7 +45,20 @@ const count = computed(() => groups.value.reduce((sum, group) => sum + group.pag
 
 <template>
   <div class="content-directory">
-    <div class="directory-filter">
+    <div v-if="isCourse" class="course-filter" role="search" aria-label="筛选系统课程">
+      <label for="course-section">按编选课</label>
+      <select id="course-section" v-model="selected">
+        <option value="">全部 {{ sections.length }} 编</option>
+        <option v-for="section in sections" :key="section.part" :value="section.part">{{ section.label }}</option>
+      </select>
+      <label for="filter-course">课号或关键词</label>
+      <input id="filter-course" ref="finder" v-model="query" type="search" placeholder="试试 1511 或注意力" autocomplete="off" />
+      <div class="course-total">
+        <span role="status" aria-atomic="true">{{ count ? '共 ' + count + ' 课' : '没有匹配的课程' }}</span>
+        <button type="button" :disabled="!selected && !query" @click="clearCourses">清除筛选</button>
+      </div>
+    </div>
+    <div v-else class="directory-filter">
       <label :for="`filter-${kind}`">筛选本目录</label>
       <input :id="`filter-${kind}`" v-model="query" type="search" :placeholder="kind === 'paper' ? '带读主题、原文题名或编号' : '输入主题或关键词'" autocomplete="off" />
       <span role="status">{{ count }} 篇</span>
@@ -33,18 +67,82 @@ const count = computed(() => groups.value.reduce((sum, group) => sum + group.pag
       <h2>{{ group.title }}</h2>
       <ol>
         <li v-for="page in group.pages" :key="page.id">
-          <a class="directory-chapter" :href="withBase(page.link)">{{ page.title }} <span aria-hidden="true">→</span></a>
+          <a class="directory-chapter" :href="withBase(page.link)">
+            <span v-if="isCourse" class="lesson-number">{{ page.order }}</span>
+            <span>{{ page.title }}</span>
+            <span aria-hidden="true">→</span>
+          </a>
           <p>{{ page.description }}</p>
           <small v-if="page.originalTitle && page.originalUrl">原始资料 · <a :href="page.originalUrl" target="_blank" rel="noopener noreferrer">{{ page.originalTitle }}</a></small>
           <small v-if="page.hardware">实验条件：{{ Array.isArray(page.hardware) ? page.hardware.join(' / ') : page.hardware }}</small>
         </li>
       </ol>
     </section>
-    <p v-if="!count" class="directory-empty">没有匹配的文章。可以换一个词，或用顶部搜索查看全文。</p>
+    <p v-if="isCourse && !count" class="directory-empty">{{ selected ? '换一编试试，或选择全部再查。' : '换个关键词，或用顶部搜索查看全文。' }}</p>
+    <p v-else-if="!count" class="directory-empty">没有匹配的文章。可以换一个词，或用顶部搜索查看全文。</p>
   </div>
 </template>
 
 <style scoped>
+.course-filter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 16px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 2px solid var(--vp-c-text-1);
+  font-size: max(16px, .91em);
+}
+.course-filter label { font-weight: 600; grid-row: 1; }
+.course-filter :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--vp-c-text-3);
+  background: var(--vp-c-bg);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--vp-c-text-1);
+}
+.course-filter select { appearance: auto; }
+.course-filter input::placeholder { color: var(--vp-c-text-2); }
+.course-filter :is(input, select, button):focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+.course-total {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+.course-total button { color: var(--vp-c-brand-1); font: inherit; min-height: 44px; }
+.course-total button:disabled { visibility: hidden; }
+.course-filter ~ .directory-group:first-of-type h2 { margin-top: 0 !important; }
+.course-filter ~ .directory-group .directory-chapter {
+  display: grid;
+  grid-template-columns: 4ch 1fr auto;
+  gap: .7em;
+  font-size: 1.1em;
+  line-height: 1.55;
+}
+.lesson-number {
+  color: var(--vp-c-text-2);
+  font-size: .85em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-top: .12em;
+}
+.course-filter ~ .directory-group li p { font-size: max(16px, .94em); }
+@media (max-width: 640px), (min-width: 960px) and (max-width: 1060px) {
+  .course-filter { grid-template-columns: minmax(0, 1fr); }
+  .course-filter label[for="filter-course"] { grid-row: 3; margin-top: 6px; }
+}
+
 .directory-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 18px 0; border-top: 1px solid var(--vp-c-divider); border-bottom: 1px solid var(--vp-c-divider); margin-top: 32px; }
 .directory-filter label { font-size: 14px; font-weight: 600; }
 .directory-filter input { flex: 1; min-width: 160px; border: 1px solid var(--vp-c-divider); border-radius: 6px; padding: 7px 10px; background: var(--vp-c-bg); color: var(--vp-c-text-1); font-size: 15px; }
