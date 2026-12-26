@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 只收起已经备份的重复结果
+
+私有 main 与本地均在 30b17f584 时，从 215 份候选中排除实验输入、保留的参考文件和直接引用项，余下 149 份逐一与 Git 对象、工作区另一份文件核对。按完整路径预演并收起后，测试在 Lab122 报错。它在 [capability-project.test.mjs](tests/capability-project.test.mjs) 中拼接目录与 report.json。已从 HEAD 恢复 labs/122-capability-project/results/generation-stage-v1/scored/report.json 并取消这一条本地规则。以后还要检查拼接路径和实际测试。
+
+最终新增按需检出 148 份，合计 113,542,055 字节。57 种内容都可从 Git 读回，工作区也各有同一内容的副本。累计 17,768 份按需取用，检出规则只在本机。复测目录、779 项 Node、28 项 Python 及 4,205 个归档文件均通过。未删除 Git 历史，未改上游原件或现用下载。下次接整理版时也要带上这次交接。
+
 ## 2026-12-27 从网页素材找到实验和来源
 
 私有 0bb24fdfa 增加[两例与查询入口](docs/zh-cn/resources/index.md#material-evidence)，覆盖 2,311 个网页素材位置，按内容归为 1,980 组。核了 200 个下载包中相同的素材、12 份朗读对照和 29 份既有合成文件。没有新增讲解录音。网页与下载包来源核对方法、程序和回执见[本轮记录](research/first-edition-review/media-lookup-20261227.md)。
