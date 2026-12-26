@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 普通话候选
+
+[生成与交叉识别](research/first-edition-review/chaowen-20261226/README.md)保留来源与七组结果。项目外本机 LOCALAPPDATA 下 llm-from-zero/voice-check-20261226 的 read-d/speech-main.wav 和 read-b/speech-correction.wav 为本轮备选。原实验包、网页、旧听核保持原状。新音频需按新身份复核，不可复用旧版听核。
+
 ## 2026-12-26 第 1401 课的两次除法
 
 [新练习](docs/zh-cn/course/14-evaluation-reliability/designing-task-evaluation.md#same-paper-two-rates)从同一批答卷辨认 3/5 与 3/12。[4fe16d2f7 的整站复查](research/first-edition-review/same-paper-20261226.md)核过新旧 556 页、搜索、窄屏、下载、30 个本机传输响应和 6,258 个还原文件，只有本课正文变化。仍需核其他资料缺口、分发范围和历史处理，未公开。系统课程的媒体位置按下文更正后的原表计数。
