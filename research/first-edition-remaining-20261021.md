@@ -1,5 +1,9 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-27 三个包的四份报告
+
+[逐项核对](first-edition-review/active-records-20261227-history.md)对应私有输入 82436e37e 和整理版本 3f26219c7。两版各核 4,205 个位置，历史引用仍指向原件。现可用[离线程序](../scripts/verify-records.py)复核。仍需纳入后续提交，按最终统一版本做整站验收。外部练习及同版原件的缺口没有据此减少，尚未公开发布。
+
 ## 2026-12-27 读者版的五份清单与评分边界
 
 [零分与空值](first-edition-review/zero-recall-20261227.md)覆盖第 204、504、1510 课，临时分包到 d44075ac5。整理版历史接回维护提交 d90966d6a 时加入 Lab91 和 Lab92 的[五份文件同步](first-edition-review/reader_lab92_chain.md)，得到本机候选 fd090ac3f。新增的常规回归和验收记录需随其后的增量纳入。再核[六章笔记](reading/p2s-expressions-20261227.md)与[第四章流程图](reading/p2s-branches-20261227.md)，外部作业原件仍按现有边界记录。未公开发布。
