@@ -1,5 +1,7 @@
 # 基础组外部入口核查
 
+2026-12-26 又从[固定课表](https://github.com/datawhalechina/learn-python-the-smart-way-v2/blob/9c683d7209e03a55fe6fba55a713c4cbfbd855f3/docs/Schedule/schedule.md)提取六组作业和调试文章，用未登录浏览器按原地址访问。首、末两组作业和调试页显示 403。工具返回列表，外层程序按对象解析失败，保留下来的屏幕输出省略了中间几项。没有把这次当成七项均具独立回执的完整探测，也没有重复尝试绕过访问限制。[第十份作业的 Colab 原件](leedl-vision-20261213.md)再用 Drive 文件元数据核对，原 ID 返回 404。这些结果没有增加通读数。
+
 2026-12-26 另在 GitHub 可搜索到的默认分支逐一核下面六个作业 ID，单次最多取 40 项。六次都只返回[同一版课表](https://github.com/datawhalechina/learn-python-the-smart-way-v2/blob/9c683d7209e03a55fe6fba55a713c4cbfbd855f3/docs/Schedule/schedule.md)。组合查 133146469 和讲者名也只返回该页。查 datawhale_p2s 共 13 个文件，课程仓库五个入口或说明，另外八个属于[已核过的两处学习记录](p2s-assignment-witnesses-20261212.md)。没有新增原题或文章正文。此结果限定于本次检索覆盖的公开文件，不能断定其他位置不存在原件。
 
 2026-12-26 [课表的 29 个版本](p2s-schedule-20261226.md)有 24 份列出相同的六组作业地址。第三章录像链接与第二章重复，课后公告可以按作业号分开。另核第五、六章和调试课的编号变化。未取得作业原文、调试文章或录像内容。
