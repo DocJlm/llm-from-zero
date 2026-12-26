@@ -1,5 +1,7 @@
 # 首版逐编审校
 
+2026-12-27 [模型家族和专用任务的查阅表](approved-models-20261227.md)对照 103 篇专题、29 组代表带读和实验。[命令覆盖、样本顺序与分母](loaded-counts-20261227.md)关联[上游网页和作业](../reading/datawhale-sites-20261227-review.md)。[整站核查](loaded-counts-20261227-site.md)对应私有 6b86facae，包含修正后的 Qwen 配色与站点图标。
+
 2026-12-27 [Qwen4 交互图与词元切分](qwen4-storage-20261227-site.md)对照[三份检查点](../reading/qwen4-shards-20261227.md)和[两代普通词表](../reading/qwen4-vocab-20261227.md)。分包对应 eee546c6b，后续暗色选择器修正已核编译输出、开发站实际颜色及两档键盘操作。
 
 2026-12-27 [实验包内容及新旧版本](package-lookup-20261227-site.md)记录 8c794d7ca 的 560 页分包、搜索、四档下载版本判断及本地按需取回。[原件与重放](package-origins-20261227.md)包含八份包的 24,950 个直接成员、Lab156 前八题和两版客户端的回环对照。另见[上游配套文件](../reading/datawhale-supplements-20261227.md)。

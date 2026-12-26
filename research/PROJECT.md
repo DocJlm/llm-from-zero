@@ -1,5 +1,9 @@
 # 执行规格与进度
 
+## 2026-12-27 模型与研究范围对照
+
+[103 篇专题按家族与专用任务查找](first-edition-review/approved-models-20261227.md)，可从每组代表专题分别打开相关带读和实验。[本次检查](first-edition-review/loaded-counts-20261227-site.md)对应私有源 6b86facae。另有[29 份固定清单里的网页与作业位置](reading/datawhale-sites-20261227-review.md)。路径、笔记、代码实测和发布状态分别核对，保留下面的批准范围和历史记录。
+
 ## 2026-12-26 从第 1511 课走到模型发布文和本地实验
 
 [两条 Flash 资料](reading/flash-branches-20261226.md)和 [Hello-Agents 的调用次序](reading/hello-agents-dispatch-20261226.md)接回[第 1511 课与 Lab204](first-edition-review/tool-queues-20261226.md)。以私有输入 1de342a98 对应的本机候选 a85cc8497 检查 560 页、200 个下载，以及手机宽度正向和桌面宽度反向各 180 课。讲解采用图文和交互，十六份已知讲解录音未在本次网页和下载包中匹配到。记录中的活动下载数、实验页数与实验编号各有不同用途。上游入口限制和正式发布进度见[首版剩余范围](first-edition-remaining-20261021.md)。
