@@ -10,7 +10,8 @@ versions:
   - Claude 3.5 Sonnet 更新版、3.7 Sonnet
   - Claude Opus 4、Sonnet 4
   - Opus 4.1、Haiku 4.5、Sonnet 4.6 的困难子集报告
-sourceChecked: 2026-12-11
+  - Claude Opus 与 Sonnet 的 5.5、5.6 终端评测
+sourceChecked: 2026-12-26
 code: labs/165-repair-submissions/compare_verified.py
 prerequisites:
   - id: course-comparing-uncertain-scores
@@ -22,7 +23,12 @@ related:
   - course-agent-control-loop
   - paper-swe-test-scope
   - lab-repair-submissions
+  - paper-claude56-score-units
+  - lab-repeat-trials
 sources:
+  - title: Claude Opus 5.6 and Sonnet 5.6 System Card
+    url: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=224
+    version: 2026-12-21，第 218、224–225 页。12 月 26 日增核 Terminal-Bench 4.1，前述修复任务按 12 月 11 日记录。
   - title: Claude SWE-Bench performance
     url: https://www.anthropic.com/research/swe-bench-sonnet
     version: Claude 3.5 Sonnet 更新版，工具与分数表
@@ -122,6 +128,20 @@ SWE-bench Verified 给每道题一个代码库、一段问题描述和一个待�
 把第四行里的两组数除完，分别约为 36.6% 和 36.7%。原本看着差了一整道，换成比例后方向都变了。两组题是否一样难，依然没有答案。
 
 交互里的 45 道长题用公开题集的难度标签挑选。预计修复要 1 至 4 小时的有 42 道，超过 4 小时的有 3 道。这是人的估时分类。3.7 排除的那 11 道全落在另两档，没法解释这里少掉的 3 道。光凭同样写着“42”，也不能确认旧系统卡恰好取了前一档。想核对两份困难集，第一件要索取的材料仍是两边的题号。
+
+## 看到 73.0%，怎样找回题号 {#ten-trials}
+
+打开 [Claude 5.6 系统卡第 218 页](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=218)。先把上面 500 道修复题的名单收起来。这一行叫 Terminal-Bench 4.1，考模型在终端里完成任务。每个型号都面对 66 道题，每题做十次。一次任务中可以连续读文件、执行命令和检查结果。
+
+沿着同一行从 5.5 读到 5.6。Opus 从 69.2% 到 73.0%，增加 3.8 个百分点。Sonnet 从 68.8% 到 67.9%，减少 0.9 个百分点。只写“新版本进步了”，会漏掉哪一列？
+
+<details class="check-question"><summary>把 3.8% 乘以 66，能写成多解决了约两三道新题吗？</summary>
+
+把每题的十次成功率加起来，再取两版之差，用显示值近似得到 $66\times0.038=2.508$。这个量可以由很多题各多答对一次累积而来。也可能有些题进步、另一些退步。想找出过去十次都失败、这次至少成功一次的题，还要两版按题号配对的记录。
+
+</details>
+
+再读[第 224 页的运行条件](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=224)。Opus 5.6 的一部分请求曾交给另一个模型处理。跟着[带读区分请求、作答和题目](../papers/claude56-score-units#ten-runs)，再用[七十道题的模拟成绩单](../labs/repeat-trials#move-one)把同样的总分分给不同的题。
 
 ## 亲手重建这张表 {#exercise}
 

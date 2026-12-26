@@ -19297,9 +19297,10 @@
     "versions": [
       "Claude 3.5 Sonnet 更新版、3.7 Sonnet",
       "Claude Opus 4、Sonnet 4",
-      "Opus 4.1、Haiku 4.5、Sonnet 4.6 的困难子集报告"
+      "Opus 4.1、Haiku 4.5、Sonnet 4.6 的困难子集报告",
+      "Claude Opus 与 Sonnet 的 5.5、5.6 终端评测"
     ],
-    "sourceChecked": "2026-12-11T00:00:00.000Z",
+    "sourceChecked": "2026-12-26T00:00:00.000Z",
     "code": "labs/165-repair-submissions/compare_verified.py",
     "prerequisites": [
       {
@@ -19313,9 +19314,16 @@
       "model-devstral",
       "course-agent-control-loop",
       "paper-swe-test-scope",
-      "lab-repair-submissions"
+      "lab-repair-submissions",
+      "paper-claude56-score-units",
+      "lab-repeat-trials"
     ],
     "sources": [
+      {
+        "title": "Claude Opus 5.6 and Sonnet 5.6 System Card",
+        "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=224",
+        "version": "2026-12-21，第 218、224–225 页。12 月 26 日增核 Terminal-Bench 4.1，前述修复任务按 12 月 11 日记录。"
+      },
       {
         "title": "Claude SWE-Bench performance",
         "url": "https://www.anthropic.com/research/swe-bench-sonnet",
@@ -19394,8 +19402,8 @@
   },
   {
     "id": "model-gpt6-factuality",
-    "title": "从 GPT-6 到 GPT-6.2，错得少了还是错得散了",
-    "description": "沿四份系统卡辨认 Astra、Sol、Luna 和对话版本。用两个能手算的分配，解释出错回答占比和错误断言占比为什么能朝相反方向走。",
+    "title": "从 GPT-6 到 GPT-6.3，错得少了还是错得散了",
+    "description": "沿五份系统卡辨认 Astra、Sol、Luna 和对话版本。用两个能手算的分配，解释出错回答占比和错误断言占比为什么能朝相反方向走。",
     "kind": "model",
     "part": "推理模型与系统评测",
     "order": 396,
@@ -19403,9 +19411,10 @@
     "versions": [
       "GPT-6 Astra、Sol 与 Luna，2026 年 9 月及 10 月更新",
       "GPT-6.2 Astra 与 Sol，11 月 17 日",
-      "GPT-6.2 对话版本，11 月 23 日"
+      "GPT-6.2 对话版本，11 月 23 日",
+      "GPT-6.3 Astra，12 月 11 日"
     ],
-    "sourceChecked": "2026-12-11T00:00:00.000Z",
+    "sourceChecked": "2026-12-26T00:00:00.000Z",
     "code": "labs/197-factuality-units/count.py",
     "prerequisites": [
       {
@@ -19419,9 +19428,16 @@
       "course-comparing-uncertain-scores",
       "course-checking-model-judges",
       "paper-gpt62-system-cards",
-      "lab-factuality-units"
+      "lab-factuality-units",
+      "paper-claude56-score-units",
+      "lab-repeat-trials"
     ],
     "sources": [
+      {
+        "title": "GPT-6.3 Astra System Card",
+        "url": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf#page=71",
+        "version": "2026 年 12 月，第 70–72 页与图 19。12 月 26 日增核，前四份沿用 12 月 11 日的核对范围。"
+      },
       {
         "title": "GPT-6 Astra System Card",
         "url": "https://deploymentsafety.openai.com/gpt-6-astra",
@@ -20282,6 +20298,52 @@
     "link": "/zh-cn/course/04-neural-networks/data-and-batches"
   },
   {
+    "id": "paper-claude56-score-units",
+    "title": "带读 Claude 5.6 系统卡，十次作答算几次证据",
+    "description": "从同一页上的两行成绩出发，追到第 224 至 226 页，核对每题重复次数、回退影响范围和标准误。再比较两份官方表格里的相对顺序。",
+    "kind": "paper",
+    "part": "推理模型与系统评测",
+    "order": 408,
+    "originalTitle": "System Card: Claude Opus 5.6 and Sonnet 5.6",
+    "originalUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+    "sourceChecked": "2026-12-26T00:00:00.000Z",
+    "code": "labs/203-repeat-trials/repeat_trials.py",
+    "prerequisites": [
+      {
+        "id": "course-comparing-uncertain-scores",
+        "title": "小幅领先值得相信吗",
+        "link": "/zh-cn/course/14-evaluation-reliability/comparing-uncertain-scores"
+      }
+    ],
+    "related": [
+      "model-claude-repairs",
+      "model-gpt6-factuality",
+      "lab-repeat-trials",
+      "paper-gpt62-system-cards",
+      "course-evaluation-contamination"
+    ],
+    "sources": [
+      {
+        "title": "Claude Opus 5.6 and Sonnet 5.6 System Card",
+        "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+        "version": "2026-12-21，选读第 218 页、224–226 页的 8.5、8.6 节与表中两行。分配示例为原创。"
+      },
+      {
+        "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "version": "2026-12-21，核对发布页中不同列组合下的测试名称与表值"
+      },
+      {
+        "title": "Introducing GPT-6.3 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "version": "2026 年 12 月，发布页开头的成绩表。按同一行找回列标题。"
+      }
+    ],
+    "slug": "papers/claude56-score-units",
+    "link": "/zh-cn/papers/claude56-score-units",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/blob/main/labs/203-repeat-trials/repeat_trials.py"
+  },
+  {
     "id": "course-loss-input-contracts",
     "title": "损失函数：分数、标签与平均分母",
     "description": "将手算交叉熵接到 PyTorch，核对类别索引和软标签、BCEWithLogitsLoss、序列类别维度及有效位置的损失分母。",
@@ -20320,6 +20382,45 @@
     ],
     "slug": "course/04-neural-networks/loss-input-contracts",
     "link": "/zh-cn/course/04-neural-networks/loss-input-contracts"
+  },
+  {
+    "id": "lab-repeat-trials",
+    "title": "700 次作答里，有多少道不同的题",
+    "description": "把 555 次正确结果分给 70 道题，移动一次再算一遍。用同一张成绩单比较按题与按次估计的标准误，并用 Python 核对两端的分配。",
+    "kind": "lab",
+    "part": "推理模型与系统评测",
+    "order": 409,
+    "hardware": "浏览器可操作。普通 CPU 与 Python 3.10 或更新版本的标准库可离线复算。单卡、多卡扩展按预算选做。",
+    "code": "labs/203-repeat-trials",
+    "sourceChecked": "2026-12-26T00:00:00.000Z",
+    "prerequisites": [
+      {
+        "id": "course-comparing-uncertain-scores",
+        "title": "小幅领先值得相信吗",
+        "link": "/zh-cn/course/14-evaluation-reliability/comparing-uncertain-scores"
+      }
+    ],
+    "related": [
+      "paper-claude56-score-units",
+      "model-claude-repairs",
+      "model-gpt6-factuality",
+      "lab-factuality-units"
+    ],
+    "sources": [
+      {
+        "title": "Claude Opus 5.6 and Sonnet 5.6 System Card",
+        "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=225",
+        "version": "2026-12-21，第 8.5 与 8.6 节。采用每题重复十次的情境。下面的分配均为教学构造。"
+      },
+      {
+        "title": "Accounting for Variance in Machine Learning Benchmarks",
+        "url": "https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf",
+        "version": "MLSys 2021，区分数据和模型等随机性来源。下文不复现论文的基准实验。"
+      }
+    ],
+    "slug": "labs/repeat-trials",
+    "link": "/zh-cn/labs/repeat-trials",
+    "codeLink": "https://github.com/DocJlm/llm-from-zero/tree/main/labs/203-repeat-trials"
   },
   {
     "id": "course-optimizers-learning-rate",
@@ -25789,6 +25890,8 @@
       }
     ],
     "related": [
+      "paper-claude56-score-units",
+      "lab-repeat-trials",
       "course-learning-from-failed-experiments",
       "course-designing-controlled-comparisons",
       "course-checking-model-judges",

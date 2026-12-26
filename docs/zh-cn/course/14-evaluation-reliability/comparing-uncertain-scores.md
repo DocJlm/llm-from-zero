@@ -16,6 +16,8 @@ prerequisites:
     title: 适配以后，原来的能力还在吗
     link: /zh-cn/course/10-finetuning/checking-retained-abilities
 related:
+  - paper-claude56-score-units
+  - lab-repeat-trials
   - course-learning-from-failed-experiments
   - course-designing-controlled-comparisons
   - course-checking-model-judges
@@ -683,6 +685,14 @@ $$
 此处也没有要求“第3次A回答”和“第3次B回答”天然共享有利的随机条件。两边真正可靠的对应首先是同一道输入；是否还安排了有效的生成层配对，需要说明实际做法。同一个整数种子经过不同实现、不同采样次数或不同词表，并不保证两份输出的随机变化可以一一对应。
 
 若计划10次只收到8次，应保留另外两项的状态。把8次平均称作“10次的平均”，或不断补抽直到凑够若干正确答案，都会改掉原来的生成过程。第8节会把这种缺失与已经算完的抽样区间分开。
+
+#### 两道题各答十次，先记下题号 {#repeat-unit}
+
+给两道题各画十个格子，每格只放一次生成的判分。先在两行各打五个勾。再把第一行的勾移到第二行的空格里。两次都是二十格里勾了十格，平均分保持在 50%。
+
+如果准备换题，先把每行的十个格子合起来。移动前两行的题分都是 0.5，移动后分别是 0 和 1。以题为独立抽样单位，把两行题分的样本标准差除以 $\sqrt{2}$，得到的均值标准误从 0 变成了 $\sqrt{(0.5^2+0.5^2)/2}=0.5$。只剩下“十次正确”这一个数，就看不到这种变化了。两行数据也远远不够估准新题上的波动。
+
+在 [Lab203 里把两行扩成七十行](/zh-cn/labs/repeat-trials#move-one)，看总分不动时标准误怎样变化。再打开 [Claude 5.6 系统卡的两项测试](/zh-cn/papers/claude56-score-units#ten-runs)，找出作者在哪一项按题分组。
 
 ### 6.3 训练方法的主张，要包含选出这份权重的过程
 
