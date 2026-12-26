@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 两节练习和窄屏校验
+
+最新读者输入为 5413a61bc，[第二编环境课和第五编分词课的复核](research/first-edition-review/animal-prefixes-20261226.md)包含依赖导出、实际分词与小模型前向、60 组版面复测、556 个页面的标题搜索、全站链接、浏览器和本地传输。724 项 Node 测试通过。项目外预演目录为 LOCALAPPDATA 下 llm-from-zero/previews/animal-prefixes-grid-20261226，初版换行对照为同级 animal-prefixes-20261226。基线为下文的 sample-boundary-slider-20261226。课程没有新增语音。
+
+独立历史副本的原始输入仍在 3dbac38fa，尚未包含本批内容。[外部作业和调试正文](research/reading/foundations-external-access.md)按可取得范围记录。旧声历史、增量、完整验收和公开上线继续分开处理。
+
 ## 2026-12-26 独立历史副本和分包验证
 
 固定原私有版本 3dbac38fa。在项目外已有受限备份目录下建立 [1752 版独立候选仓库](research/first-edition-review/history-projection-20261226.md)，本机分支 candidate 的提交为 3512d94d0。完整工作目录为 LOCALAPPDATA 下 llm-from-zero/history-local-f25b6793a/candidate-rrkxgl69，其中 candidate.git 是独立对象库，shipping 为分离的检验目录，reader 为取样目录，reader/node_modules 只是指向既有依赖的连接。保留原备份、摘要对应表与本机副本，未将其推送。旧声音相关文件只从本机候选库省略，原私有历史不变。
