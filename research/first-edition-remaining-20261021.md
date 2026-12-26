@@ -1,5 +1,17 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-26 本轮哪些输入已经核过
+
+以下版本分别给出，避免把不同提交的结果拼成整书公开验收。
+
+| 对象 | 本轮可按文件复查的内容 | 保留范围 |
+| --- | --- | --- |
+| 课程阅读 | [29 份版本清单与 5016 个核对位置](first-edition-review/scope-paths-20261214.md)、[依赖文件和分词作业](first-edition-review/animal-prefixes-20261226.md) | [涉及登录、拒绝访问或失效的原件](reading/foundations-external-access.md)未补记。历史 PDF 的可见边界、配置附件、片段与去重记录分别保留。 |
+| 家族和带读 | [GPT-2 发布与样例核对](reading/gpt2-sample-units-20261226.md)、[GPT-6.3 Astra 和 Claude 5.6 对照](reading/clustered-scores-20261226.md) | 后者为指定表和系统卡节选，未把一项评测推及整个模型，未做商业模型试跑。新资料尚需按相关性接回正式专题。 |
+| 代码与体验 | [读者工具](verify-records/README.md)和[本地还原](first-edition-review/rehearsal-update-20261226.md) | 17 编、180 课和 115 个实验页面有实际入口。资源估计、原始实跑与重复核验各按实验单独记录。 |
+| 公开文件 | [旧录音核查](first-edition-review/rehearsal-update-20261226-recordings.json)、[提交署名](first-edition-review/edition-private-email-20261226-trial.md)、[17 个本机包](first-edition-review/edition-local-packs-20261226.md) | 署名和分批试验基于私有原件至 e7d1a4669，借用前序本机副本。所有分支、原文件、旧下载和备份目录的公开权限没有变动。 |
+| 最终发布 | [GPT-2 改动后的本地站点检查](first-edition-review/gpt2-sample-units-20261226.md)与先前各版分开 | 最终统一的源文件、发布标签、真实 Release 附件、域名、在线链接和读者功能还须验证。没有把本机分包作为公开发布。 |
+
 ## 2026-12-26 题号、分母和交付
 
 [第 1401 课的新例子及复核](first-edition-review/same-paper-20261226.md)用包内 12 份原始记录重算。新旧站点只此一课正文有变化。720 项 Node 测试、19 项发布测试、搜索、窄屏和回读均为本机证据。

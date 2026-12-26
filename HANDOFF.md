@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 GPT-2 新练习与提交隐私
+
+读者输入最新为 6a88835a7，见[新练习与手机复测](research/first-edition-review/gpt2-sample-units-20261226.md)。完整临时站点测完后已释放。LOCALAPPDATA 下 llm-from-zero/previews/gpt2-reading-table-20261226 保留新版页面、日志、搜索和截图。gpt2-sample-units-20261226 是首轮四列表格的对照，因清理操作被系统策略拒绝，旧的预演目录仍在。不要拿它当最新站点。原件位于受 Git 忽略的 .references/gpt-release-check-20261226 和 .references/claude56-research-20261226。
+
+[本机隐私邮箱版](research/first-edition-review/edition-private-email-20261226-trial.md)和[17 批本机打包](research/first-edition-review/edition-local-packs-20261226.md)固定至原件 e7d1a4669，尚未接入新练习及本批维护记录。旧汇总、前序目录和候选对象仍互有依赖。原私有 main 保持正常追加，未改历史、公开或部署。剩余项见[当前范围表](research/first-edition-remaining-20261021.md)，包括外部阅读材料、相关版本更新与最终统一的发布验收。
+
 ## 2026-12-26 单独核对提交联系方式
 
 [邮箱检查及本机分支](research/first-edition-review/edition-private-email-20261226-trial.md)固定原件至 e7d1a4669。上轮增量目录旁的 edition-author-20261226 保存扫描结果。其下 identity-9wuids20/review.git 的 edition 分支为 24f80ba3b，借用下文 receiver.git 的对象。可达提交使用 GitHub 隐私邮箱，作者名、时间、时区与说明保留。未改动原库，不能直接公开工作目录。上一轮站点输入一致，原部署回执不能给新提交放行。
