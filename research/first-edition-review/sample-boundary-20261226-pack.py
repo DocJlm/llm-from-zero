@@ -70,4 +70,11 @@ if __name__=='__main__':
     data = payload()
     assert (LAB/'clips.json').read_bytes() == data['clips.json']
     report = verify(PACK,data)
+    if not sys.argv[1:]:
+        value = report['zip_sha256']
+        notices = (ROOT/'docs/public/notices/experiment-packages.txt').read_text('utf8')
+        checksums = (ROOT/'docs/public/labs/archive-checksums.txt').read_text('utf8').splitlines()
+        assert f'◆ {PACK.name}\n  ZIP SHA-256  {value}\n' in notices
+        assert f"{value}  {PACK.relative_to(ROOT/'docs/public').as_posix()}" in checksums
+        assert {entry.name for entry in PUBLIC.iterdir()} == {PACK.name}
     print(json.dumps(report,ensure_ascii=False,indent=2))
