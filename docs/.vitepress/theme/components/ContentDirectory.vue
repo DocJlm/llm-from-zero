@@ -73,7 +73,7 @@ const count = computed(() => groups.value.reduce((sum, group) => sum + group.pag
     </div>
     <div v-else class="directory-filter">
       <label :for="`filter-${kind}`">筛选本目录</label>
-      <input :id="`filter-${kind}`" v-model="query" type="search" :placeholder="kind === 'paper' ? '带读主题、原文题名或编号' : '输入主题或关键词'" autocomplete="off" />
+      <input :id="`filter-${kind}`" v-model="query" type="search" :placeholder="kind === 'paper' ? '题名或编号' : '输入主题或关键词'" autocomplete="off" />
       <span role="status">{{ count }} 篇</span>
     </div>
     <div v-if="$slots.default" v-show="!query.trim() && !selected" class="directory-guide">
