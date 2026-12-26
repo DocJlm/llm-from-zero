@@ -1,5 +1,7 @@
 # 固定 Datawhale 清单的 Notebook 阅读索引核对
 
+2026-12-27 [从原文件核验阅读范围](../reading/datawhale-texts-20261227.md)沿用本目录的 4,206 个 Markdown 与 RST 路径，另加其他五类文件，核对源码、导出稿与重复记录。另见[Notebook 与练习记录](../reading/datawhale-notebooks-20261227.md)。两次范围有重合，外部题面、缺损图像和每份文件的实际阅读深度另列。
+
 2026-12-26 [easy-vibe 布局与阅读偏好](../reading/easy-vibe-layout-20261226.md)补核 Layout.vue 全部 1054 行及导入清单的缺项。9 个上游文件逐项按固定版本和 SHA-256 校验，映射至本书 8 个文件。其余 8 个上游文件本次只核来源身份。
 
 2026-12-26 [base-llm 插图边界与 ZeRO 两份表](../reading/base-crop-zero-20261226.md)检查 600 页绘图位置，复看 13 页及论文两页。复算 81 格，分清 64 与 1024 个进程两种设定。没有补写图外的内容。
