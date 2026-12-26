@@ -125,6 +125,30 @@ for key, value in record.items():
 
 `items()` 每次提供一对键和值；`key, value` 把这两个内容分别取出来。当前 Python 的字典保留插入顺序，但我们的统计根据字段名读取，不应要求 `correct` 必须排在第几位。[字典的官方教程](https://docs.python.org/3/tutorial/datastructures.html#dictionaries)进一步说明了键值查询和遍历。
 
+### 哪个数字是答对数？ {#field-order}
+
+收到两份记录，先别看打印顺序。试着猜猜最后两行分别会得到什么。
+
+~~~python
+first = {"correct": 8, "question_count": 10}
+second = {"question_count": 10, "correct": 8}
+
+print(first == second)
+print(list(first.values()))
+print(list(second.values()))
+~~~
+
+`values()` 按字典的键顺序提供对应的值。`list(...)` 把它们逐个放进列表。两份记录的键值配对相同，所以第一行是 `True`。后面分别是 `[8, 10]` 和 `[10, 8]`。
+
+如果你把第一个数当答对数、第二个数当题数，第二条就会读成“8 题答对了 10 题”。用字段名取数，两条都能读对。
+
+~~~python
+for row in [first, second]:
+    print(row["correct"] / row["question_count"])
+~~~
+
+两行都是 `0.8`。Python 从 3.7 起保证字典按插入顺序遍历。给已有的键换一个值，位置不变。删掉再加回来，它就到了末尾。[字典的顺序规则](https://docs.python.org/3.13/library/stdtypes.html#mapping-types-dict)解释了这两种操作。以后把一条记录变成模型输入，也要先约定每个位置放哪个字段。
+
 ## 多条记录仍然放进列表
 
 列表中的每个元素，现在是一整个字典：

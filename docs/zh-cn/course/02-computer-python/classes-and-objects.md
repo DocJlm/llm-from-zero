@@ -315,6 +315,38 @@ print(restored.summary()["accuracy"])
 
 这里恢复时明确写了 `"小林"`。如果保存的是空列表，文件本身没有任何姓名，因此无法只靠它判断空记录本属于谁。需要完整保存空记录本身份时，应设计另一份带 `learner` 与 `records` 两个字段的外层结构，并为它写校验；不要从第一条记录猜姓名，因为第一条可能不存在。
 
+### 改完类，原来的记录本会跟着变吗？ {#old-object}
+
+有人给记录本增加了一条提醒，把定义类的代码重新运行了一次。用新建的本子试，提醒变了。拿改动前建好的那本试，却还是老样子。
+
+在一个单独的文件里试下面的代码。这里写了两次 `Reminder`，模拟在同一个 Python 进程中先后运行两个版本。
+
+~~~python
+class Reminder:
+    def message(self):
+        return "核对总题数"
+
+
+old = Reminder()
+
+
+class Reminder:
+    def message(self):
+        return "先核对编号，再核对总题数"
+
+
+new = Reminder()
+print(old.message())
+print(new.message())
+print(type(old) is type(new))
+~~~
+
+第一行仍是“核对总题数”，第二行才有新提醒。最后一行打印 `False`。这里的 `is` 检查两边指的是否为同一个对象，`type(old)` 取出旧实例所属的类。
+
+每次执行[类的定义](https://docs.python.org/3.13/tutorial/classes.html#class-definition-syntax)，Python 都会创建一个类对象。第二次执行后，名字 `Reminder` 指向新类。早先创建的 `old` 仍属于先前的类。两行代码里的类名拼写相同，运行时却已经有两个类对象了。
+
+在[分格运行代码的 Notebook](./notebooks-and-scripts#last-run)里，改了类定义以后，先保留需要的记录，再运行创建实例的步骤。如果只改定义就直接拿旧实例测试，可能一直在试旧方法。
+
 ## 什么时候仍然用函数和字典
 
 一次读取文件、计算报告、退出的程序，原来的函数通常已经很清楚。不断维护每个人的状态，并且需要限制改变方式时，记录本对象更合适。
