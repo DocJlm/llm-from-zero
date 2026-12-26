@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 独立历史副本和分包验证
+
+固定原私有版本 3dbac38fa。在项目外已有受限备份目录下建立 [1752 版独立候选仓库](research/first-edition-review/history-projection-20261226.md)，本机分支 candidate 的提交为 3512d94d0。完整工作目录为 LOCALAPPDATA 下 llm-from-zero/history-local-f25b6793a/candidate-rrkxgl69，其中 candidate.git 是独立对象库，shipping 为分离的检验目录，reader 为取样目录，reader/node_modules 只是指向既有依赖的连接。保留原备份、摘要对应表与本机副本，未将其推送。旧声音相关文件只从本机候选库省略，原私有历史不变。
+
+[独立分包结果](research/first-edition-review/history-projection-20261226-report.md)记录 7450 个实际构建输入、556 页正文与搜索对照、198 个现用包、两端交互和本机还原。首轮缺失的 134 份组件输入与 Windows 长路径复查已纳入脚本。原库的公开历史处理、后续提交增量、剩余维护摘要用途、外部阅读和整体验收仍另外处理。保持私有，未上线。
+
 ## 2026-12-26 声学帧读者页已经去掉讲解
 
 [实操页](docs/zh-cn/labs/audio-frame-ledger.md)与读者包统一为两份程序生成的无语音样本，不再安排听核。a3ddeb527 已按[全站与下载检查](research/first-edition-review/sample-boundary-20261226.md)重新分包，项目外预演目录为 LOCALAPPDATA 下 llm-from-zero/previews/sample-boundary-slider-20261226。以该版为准。旧网页语音已移出当前站点和读者包。Lab114 的逐字核对包独立跑通，原实验目录里的八份 WAV 和 Git 历史仍只在私有范围内。后续要处理这些历史副本、旧维护文件与外部阅读缺口，整书验收前不公开。
