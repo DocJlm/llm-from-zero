@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 无需音频讲解
+
+教材采用文字与交互，停止额外配音和试听。下方超文候选只留[已完成的两项技术试验](research/first-edition-review/chaowen-20261226/README.md)，不作公开素材。Lab184 转用不含人声的实验信号，Lab114 既有识别证据另行保留。过去的试听和版本边界不变。
+
 ## 2026-12-26 普通话候选
 
 [生成与交叉识别](research/first-edition-review/chaowen-20261226/README.md)保留来源与七组结果。项目外本机 LOCALAPPDATA 下 llm-from-zero/voice-check-20261226 的 read-d/speech-main.wav 和 read-b/speech-correction.wav 为本轮备选。原实验包、网页、旧听核保持原状。新音频需按新身份复核，不可复用旧版听核。
