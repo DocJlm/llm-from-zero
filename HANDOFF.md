@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 同三份资料谁领先，以及多语言检索的分母
+
+[第 1510 课](docs/zh-cn/course/15-applications/retrieval-answer-evaluation.md#same-three)新增四份资料、两张榜单和三档计分规则。对照[两个下载包与固定 NIST 程序](research/reading/rank-gain-20261227.md)，从 24 种排列找出一对前三项集合相同、改变增益后胜负互换的次序。另核[18 份题表和 18 份标注](research/reading/rank-gain-20261227-miracl.md)，补到 BGE-M3 论文带读。没有重跑模型。四个出版社章页可确认来源，五个 Stanford 与三个 ACM 入口仍按实录保留访问问题。
+
+[分包检查](research/first-edition-review/rank-gain-20261227-site.md)以作者 42070d9d5 为输入。795 项 Node、28 项发布工具测试、四个宽度下 48 种交互状态通过。通用查询“每种语言等权”中 BGE 排第三，指定 MIRACL 后排第一。临时站、源码检出、编译文件和截图已释放。保留本机 53,060 个按需取回路径。读者提交 fc5651e40 对应原作者 1a202b1ae，此后五次提交已做字节预查，仍需把本次审校记录一起接回，再按[首版余项](research/first-edition-remaining-20261021.md)完成验收。未公开。
+
 ## 2026-12-27 同一串编号的两份标签和两种缓存
 
 [SmolLM3 对照](research/reading/smollm-switches-20261227.md)核指令版两个版本和 Base。只切换模板，示例的 27 格输入完全相同，标为回答的范围从 10 格变成 3 格。新增[第 1002 课的逐格练习](docs/zh-cn/course/10-finetuning/chat-templates-and-labels.md#assistant-span)。[第 1303 课](docs/zh-cn/course/13-inference-deployment/kv-cache.md#four-plus-three)与模型专题对照直接前向、生成配置和动态缓存。实跑的是随机初始化的四层 CPU 模型，没有下载 3B 权重，没有重测模型分数。
