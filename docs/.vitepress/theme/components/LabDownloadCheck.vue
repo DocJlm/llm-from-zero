@@ -2,9 +2,20 @@
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { withBase } from 'vitepress'
 import { data as downloads } from '../data/lab-downloads.data.js'
-import { fileSHA256, identifyDownload, MAX_FILE_BYTES, recordedPath } from '../utils/lab-downloads.mjs'
+import { data as media } from '../data/media-index.data.js'
+import { lookupMaterial } from '../utils/media-index.mjs'
+import MediaSources from './MediaSources.vue'
+import { fileSHA256, MAX_FILE_BYTES, recordedPath } from '../utils/lab-downloads.mjs'
 
 const mode = ref('file')
+const preview = ref('')
+const samples = [
+  ['表格图', 'images/resolution/P1.png'],
+  ['混叠信号', 'labs/104-audio/alias_3k_8k.wav']
+].map(([label, path]) => ({
+  label,
+  hash: Object.keys(media.index).find(hash => media.index[hash].paths.includes(path))
+}))
 const entered = ref('')
 const selected = ref('')
 const running = ref(false)
@@ -21,6 +32,7 @@ const memberLabel = computed(() => {
     ? '第十五编 · 学习助手安装文件' : '第十六编 · 证据笔记安装文件'
 })
 const titles = {
+  media: '匹配网页素材',
   current: '与现用 ZIP 一致',
   original: '匹配路径修订前的原包',
   retired: '匹配历史版本',
@@ -31,11 +43,17 @@ onBeforeUnmount(() => { sequence++ })
 
 function reset() {
   sequence++
+  preview.value = ''
   selected.value = ''
   entered.value = ''
   result.value = null
   warning.value = ''
   running.value = false
+}
+function showSample(item) {
+  reset()
+  preview.value = item.label
+  result.value = lookupMaterial(downloads,media,item.hash)
 }
 function switchMode(next) {
   if (mode.value === next) return
@@ -48,7 +66,7 @@ function clear() {
   nextTick(() => (mode.value === 'hash' ? field : picker).value?.focus())
 }
 function submitHash() {
-  const record = identifyDownload(downloads,entered.value)
+  const record = lookupMaterial(downloads,media,entered.value)
   if (record.kind === 'invalid') {
     warning.value = '请粘贴完整的 64 位 SHA-256，只保留数字和字母 A 到 F。'
     field.value?.focus()
@@ -80,7 +98,7 @@ async function checkFile(files) {
       warning.value = '当前浏览器无法计算摘要。请用下方命令计算，再选择「粘贴摘要」。'
       return
     }
-    result.value = identifyDownload(downloads,hash,file.name)
+    result.value = lookupMaterial(downloads,media,hash,file.name)
   } catch {
     if (current === sequence) warning.value = '没有读完文件。请重新选择，或改用下方命令核对。'
   } finally {
@@ -105,8 +123,8 @@ async function checkFile(files) {
         <path d="M20 36H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h13l9 9v6M19 3v9h9M10 15h4M10 21h8M10 27h5"/>
         <circle cx="26" cy="27" r="7"/><path d="m31 32 4 5"/>
       </svg>
-      <span><strong>{{ selected || '点此选择，或拖入实验包' }}</strong>
-        <small id="zip-privacy">在本机核对，不上传文件。{{ selected ? '可点此重新选择。' : '支持 ZIP 和书中列出的安装文件。' }}</small>
+      <span><strong>{{ selected || '点此选择，或拖入文件' }}</strong>
+        <small id="zip-privacy">在本机核对，不上传文件。{{ selected ? '可点此重新选择。' : '可核对 ZIP、安装文件和网页素材。' }}</small>
       </span>
     </label>
     <form v-else @submit.prevent="submitHash">
@@ -117,12 +135,22 @@ async function checkFile(files) {
       <button type="submit" class="check">核对摘要</button>
     </form>
 
+    <div v-if="mode==='file' && !selected && !running && !warning" class="samples" role="group" aria-label="免下载示例">
+      <span>先看书中示例</span>
+      <button type="button" v-for="item in samples" :key="item.hash"
+        :aria-pressed="preview===item.label" @click="showSample(item)">{{ item.label }}</button>
+    </div>
     <div id="zip-status" role="status" aria-live="polite" aria-atomic="true">
       <div v-if="running" class="hint">正在计算 SHA-256…</div>
       <div v-else-if="warning" class="hint warn">{{ warning }}</div>
       <div v-else-if="result" class="identity" :class="result.kind">
-        <strong class="verdict">{{ memberLabel || titles[result.kind] }}</strong>
-        <div v-if="result.renamed">所选文件名与记录不同。清单中叫 <span class="filename">{{ result.name }}</span>。</div>
+        <strong class="verdict">{{ preview ? '示例 · ' + preview : memberLabel || titles[result.kind] }}</strong>
+        <div v-if="preview">这是教材登记的结果，未读取你的文件。</div>
+        <div v-if="result.kind==='media'">
+          {{ result.bytes }} 字节 · 找到 {{ result.count }} 个网页文件位置
+          <div v-if="result.renamed">文件名有变，内容仍然相同。</div>
+        </div>
+        <div v-else-if="result.renamed">所选文件名与记录不同。清单中叫 <span class="filename">{{ result.name }}</span>。</div>
         <div v-else-if="result.name && !selected && !result.member" class="filename">{{ result.name }}</div>
         <template v-if="result.kind==='member'">
           <div>来自 <b>{{ source.name }}</b></div>
@@ -142,7 +170,8 @@ async function checkFile(files) {
       <div v-if="source && ['unknown','original','retired'].includes(result.kind)" class="digest">
         <b>现用 ZIP 的 SHA-256</b><span>{{ source.hash }}</span>
       </div>
-      <template v-if="source">
+      <MediaSources v-if="result.kind==='media'" :key="result.hash" :material="result" />
+      <template v-else-if="source">
         <a class="guide" :href="withBase(source.lesson.link)">{{ source.lesson.title }}<span aria-hidden="true"> →</span></a>
         <aside v-if="example" class="path-hint" aria-label="解压后的路径说明">
           <strong>报告里的目录和你的不同？</strong>
@@ -218,7 +247,16 @@ textarea {
 .check:hover { background: #044c91; }
 .identity,.hint,.record { margin-top: 16px; }
 .identity { border-left: 3px solid currentColor; padding-left: .8em; color: var(--accent); }
-.identity.current { color: var(--match); }
+.samples { display: flex; flex-wrap: wrap; align-items: center; gap: .25em .55em; margin: .65em 0; }
+.samples span { font-size: .9em; color: var(--vp-c-text-2); }
+.samples button { padding: .25em .75em; border-radius: .45em; background: var(--vp-c-bg-soft); font-size: .92em; }
+.samples button[aria-pressed="true"] { color: var(--vp-c-bg); background: var(--accent); }
+.samples button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@container (max-width: 22em) {
+  .samples span { flex-basis: 100%; }
+  .samples button { flex: 1 0 auto; }
+}
+.identity.current, .identity.media { color: var(--match); }
 .identity.unknown,.identity.retired,.warn { color: var(--caution); }
 :global(.dark .archive-check) { --match: #70ddaf; --caution: #ffb576; }
 .identity div { margin-top: 5px; color: var(--ink); }

@@ -40,7 +40,7 @@ const builtSite = import.meta.env.PROD
 
 在[取件卡实验](/zh-cn/labs/answer-windows)点下载，电脑里会多一个 `answer-windows.zip`。有些较大的实验包从 GitHub 附件下载。无论下载窗口从哪里打开，都可以核对手里的文件。
 
-选中刚下载的 ZIP，或粘贴你已经算好的 SHA-256。下面的工具只读文件字节，不解压、不运行。它也能认出书里附带的 wheel 安装文件。结果说明这份文件与清单中的哪一份相同，不能凭它推断文件的来源或使用许可。
+选中刚下载的 ZIP，或粘贴你已经算好的 SHA-256。下面的工具只读文件字节，不解压、不运行。它也能认出书里附带的 wheel 安装文件和[网页素材](#material-evidence)。结果说明这份文件与清单中的哪一份相同，不能凭它推断文件的来源或使用许可。
 
 <LabDownloadCheck />
 
@@ -62,6 +62,25 @@ const builtSite = import.meta.env.PROD
    ~~~
 
 3. 把算出的 64 个字符与表中该行逐位比较，字母大小写都可以。改文件名不会改变摘要，重新打包却可能改变摘要。若有一位不同，先检查所选文件和版本，再从对应实验页重下原包。核对成功后再解压，按包内说明运行。
+
+### 文件名不同，为什么内容一样？ {#material-evidence}
+
+不下载也能试。选上面工具里的“表格图”，看看一份图能查到几个位置。再把[文档课的第一页](/images/resolution/P1.png)和[证据笔记的第一页](/labs/114-evidence/page-01.png)分别保存。一个叫 `P1.png`，另一个叫 `page-01.png`。看图时，先找到 A2 行。左边的数是 43，右边是 28。两张图都这样，能确定整个文件相同吗？
+
+把其中一张放进[上面的核对工具](#check-lab-zip)。按**文件内容**查，会同时找到这两个位置。两节课用的是同一张练习表。[文档课](../course/16-multimodal/image-resolution-and-documents)让你检查数字读到了哪一格，[证据笔记](../labs/multimodal-evidence-assistant)让你把判断追溯到相应图页。若清点独立图片，这两份只能算一张。若查读者能从几处拿到它，就要保留两个位置。
+
+<details class="check-question">
+<summary>两份声音的摘要相同，能推回原来的频率吗？</summary>
+
+[3 kHz 对照](/labs/104-audio/alias_3k_8k.wav)和[5 kHz 对照](/labs/104-audio/alias_5k_8k.wav)采用同样的初相位和振幅，每秒都取 8,000 个点。在这些取样时刻，两个信号的值相同。保存的两份 WAV 逐字节一致。把文件改个名字再查，仍会得到两个位置。
+
+只给出文件，无法断定该选哪个起点。要回答这个问题，还得看[采样时的设定](../course/16-multimodal/audio-inputs)。这个例子直接比较文件就能验证，无需播放。
+
+</details>
+
+这个工具收录网页单独提供的 PNG、SVG、WAV、FLAC、MP4，以及两类实验数组 RGB 和 F32。它也列出哪些现用 ZIP 在第一层包含与所选素材相同的文件。内层压缩包、转码后的声音和重新导出的图片可能查不到。即使两个文件肉眼看起来一样，也不要据此把它们算作同一份原件。
+
+**查到文件后，再看它是哪类材料。** 例如同是语音实验，朗读选段可对照 [LibriSpeech 署名与转换记录](/labs/clock-asr-samples/CREDITS.txt)和[随附许可说明](/labs/clock-asr-samples/SOURCE-LICENSE.txt)。模型合成的例子另有[声线与生成说明](/labs/generated-speech/CREDITS.txt)。请分别查原始材料、实验改动和用途。
 
 ### 文件名一样，为什么摘要不同？ {#lab-package-revisions}
 
