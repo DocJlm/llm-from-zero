@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 第 1401 课的两次除法
+
+[新练习](docs/zh-cn/course/14-evaluation-reliability/designing-task-evaluation.md#same-paper-two-rates)从同一批答卷辨认 3/5 与 3/12。[4fe16d2f7 的整站复查](research/first-edition-review/same-paper-20261226.md)核过新旧 556 页、搜索、窄屏、下载、30 个本机传输响应和 6,258 个还原文件，只有本课正文变化。仍需核其他资料缺口、分发范围和历史处理，未公开。系统课程的媒体位置按下文更正后的原表计数。
+
 ## 2026-12-26 系统媒体计数更正
 
 [逐行对照](research/reading/systems-media-repeat-20261226.md)确认 12 月 14 日原第 79 表已覆盖 2,106 个原缺记录位置。12 月 26 日六批从原第 68 表另起的核对是复查，280 个位置全部重叠，新增覆盖数为零。它们的 progress.outside 不能用来安排未读任务。保留原有 12 处部分记录、视听范围与独立的非媒体清单。
