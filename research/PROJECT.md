@@ -1,5 +1,9 @@
 # 执行规格与进度
 
+## 2026-12-26 从第 1511 课走到模型发布文和本地实验
+
+[两条 Flash 资料](reading/flash-branches-20261226.md)和 [Hello-Agents 的调用次序](reading/hello-agents-dispatch-20261226.md)接回[第 1511 课与 Lab204](first-edition-review/tool-queues-20261226.md)。以私有输入 1de342a98 对应的本机候选 a85cc8497 检查 560 页、200 个下载，以及手机宽度正向和桌面宽度反向各 180 课。讲解采用图文和交互，十六份已知讲解录音未在本次网页和下载包中匹配到。记录中的活动下载数、实验页数与实验编号各有不同用途。上游入口限制和正式发布进度见[首版剩余范围](first-edition-remaining-20261021.md)。
+
 ## 2026-12-14 源码检出与外部快照
 
 [无上游缓存的视频练习](first-edition-review/video-originals-20261214.md)可核十份来源身份并独立检查配置原件。[源码试改](first-edition-review/source-trial-review-20261214.md)用本地临时对象目录核全部路径和选定的实际运行范围。主仓库历史保持原样，未公开。

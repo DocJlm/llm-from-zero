@@ -1,5 +1,13 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 第 1511 课、Lab204 与修订后的全站检查
+
+私有原件 1de342a98 对应本机预演 a85cc8497。新增 [Kimi 和 DeepSeek 发布文对照](research/reading/flash-branches-20261226.md)、[Hello-Agents 练习核对](research/reading/hello-agents-dispatch-20261226.md)、一篇原文带读和一个实验页。[复查记录与命令](research/first-edition-review/tool-queues-20261226.md)覆盖 560 页、200 份现用下载、手机宽度正向和桌面宽度反向各 180 课。旧讲解不进入教材，不再配音或要求试听。上游原件 .references/flash-branches-20261226 保持忽略。
+
+沿用下一条两个 Git 数据包所在位置。LOCALAPPDATA 下 llm-from-zero/history-local-f25b6793a/rebuild-ldcwt_a1/queues-wqo5mfsu 保留本次 delta.bundle、清单、日志、页面样本与截图。增量文件需要两包组成的 56e5c9063 基础，已另行接收核验。不要叠加第一次界面试验的增量。queues-_0s5a897 对应修订前界面，留有旧版测量和程序。queues-dyoy5ics 在缺少 json 导入时中断。两次正式预演使用的临时检出、站点与传输目录均已释放。本次交接与核查程序的提交晚于预演输入，后续须继续按新提交核对。
+
+正式发布须结合[尚未取得的作业和课堂原件](research/reading/foundations-external-access.md)与[首版范围](research/first-edition-remaining-20261021.md)。未创建公开标签、附件或站点。原私有仓库继续追加备份，勿直接公开含历史文件的分支。
+
 ## 2026-12-26 两包重建、站点传输与上传组件
 
 [Git 对象复核](research/first-edition-review/edition-two-packs-20261226.md)把私有原件接到 50a3b62d0，得到本机候选 56e5c9063。前文所需第一份大包在 LOCALAPPDATA 下 llm-from-zero/history-local-f25b6793a/candidate-rrkxgl69/candidate.git/objects/pack，第二份在同一历史目录下 rebuild-ldcwt_a1/objects。两个包都需保留 .idx。检查使用临时硬链接，未改包，源链接数已恢复。rebuild-ldcwt_a1 中的 writer.git 是前序写入端，不能把它当成验收后的独立仓库。另有首次旧值检查未通过的 rebuild-z3gvsmpa，不用于发布。

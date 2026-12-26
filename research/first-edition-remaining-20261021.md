@@ -6,11 +6,11 @@
 
 | 对象 | 本轮可按文件复查的内容 | 保留范围 |
 | --- | --- | --- |
-| 课程阅读 | [29 份版本清单与 5016 个核对位置](first-edition-review/scope-paths-20261214.md)、[依赖文件和分词作业](first-edition-review/animal-prefixes-20261226.md) | [涉及登录、拒绝访问或失效的原件](reading/foundations-external-access.md)未补记。[按入口和提交核对](reading/source-links-20261226.md)已区分原始上传、课堂链接和验证页面。历史 PDF 的可见边界、配置附件、片段与去重记录分别保留。 |
-| 家族和带读 | [GPT-2 发布与样例核对](reading/gpt2-sample-units-20261226.md)、[GPT-6.3 Astra 和 Claude 5.6 对照](reading/clustered-scores-20261226.md) | 后者为指定表和系统卡节选，未把一项评测推及整个模型，未做商业模型试跑。两份新资料已接回专题、[带读与实验](first-edition-review/repeat-trials-20261226.md)，[自动评分的比较](reading/astra-graders-20261226.md)另保留阅读范围。 |
-| 代码与体验 | [读者工具](verify-records/README.md)和[本地还原](first-edition-review/rehearsal-update-20261226.md) | [本地复核](first-edition-review/repeat-trials-20261226.md)覆盖 17 编、180 课、116 个实验页面和 199 个活动下载。资源估计、原始实跑与重复核验各按实验单独记录。 |
-| 公开文件 | [网页与附件的旧录音核查](first-edition-review/repeat-trials-20261226-recordings.json)、[提交署名](first-edition-review/edition-private-email-20261226-trial.md)、[17 个本机包](first-edition-review/edition-local-packs-20261226.md) | 分批试验基于私有原件至 e7d1a4669，[增量副本](first-edition-review/edition-trials-20261226.md)后另用[两包重建](first-edition-review/edition-two-packs-20261226.md)核到原件 50a3b62d0，1773 次提交，未使用外部对象目录。所有分支、原文件、旧下载和备份目录的公开权限没有变动。 |
-| 最终发布 | [主线站点](first-edition-review/repeat-trials-20261226.md)固定到 2d6b17ef1，[本机候选预演](first-edition-review/edition-two-packs-20261226-check.md)固定到 56e5c9063，[上传步骤修订](first-edition-review/action-versions-20261226.md)稍后进入私有主线 | 最终统一的源文件、发布标签、真实 Release 附件、域名、在线链接和读者功能还须验证。没有把本机分包作为公开发布。 |
+| 课程阅读 | [29 份版本清单与 5016 个核对位置](first-edition-review/scope-paths-20261214.md)、[依赖文件和分词作业](first-edition-review/animal-prefixes-20261226.md)、[Hello-Agents 练习与指定版本实跑](reading/hello-agents-dispatch-20261226.md) | [涉及登录、拒绝访问或失效的原件](reading/foundations-external-access.md)未补记。[按入口和提交核对](reading/source-links-20261226.md)已区分原始上传、课堂链接和验证页面。历史 PDF 的可见边界、配置附件、片段与去重记录分别保留。 |
+| 家族和带读 | [GPT-2 发布与样例核对](reading/gpt2-sample-units-20261226.md)、[GPT-6.3 Astra 和 Claude 5.6 对照](reading/clustered-scores-20261226.md) | 后者为指定表和系统卡节选，未把一项评测推及整个模型，未做商业模型试跑。两份新资料已接回专题、[带读与实验](first-edition-review/repeat-trials-20261226.md)，[自动评分的比较](reading/astra-graders-20261226.md)另保留阅读范围。新增 [Kimi 与 DeepSeek 两条 Flash 资料](reading/flash-branches-20261226.md)，权重只查元数据。 |
+| 代码与体验 | [读者工具](verify-records/README.md)和[本地还原](first-edition-review/rehearsal-update-20261226.md) | [本地复核](first-edition-review/tool-queues-20261226.md)覆盖 17 编、180 课、103 份家族专题、152 篇带读、117 个实验页面、一份资源指南、7 个导航页和 200 个现用下载。两档宽度各翻完 180 课。资源估计、原始实跑与重复核验各按实验单独记录。 |
+| 公开文件 | [网页与附件的十六份录音核查](first-edition-review/tool-queues-20261226-recordings.json)、[提交署名](first-edition-review/edition-private-email-20261226-trial.md)、[17 个本机包](first-edition-review/edition-local-packs-20261226.md) | 分批试验基于私有原件至 e7d1a4669，[增量副本](first-edition-review/edition-trials-20261226.md)后另用[两包重建](first-edition-review/edition-two-packs-20261226.md)核到原件 50a3b62d0，1773 次提交。再用[八次修改的增量](first-edition-review/tool-queues-20261226.json)核至原件 1de342a98，1781 次提交，未使用外部对象目录。所有分支、原文件、旧下载和备份目录的公开权限没有变动。 |
+| 最终发布 | [本机预演](first-edition-review/tool-queues-20261226.md)从 1de342a98 对应的候选 a85cc8497 重建，已包括[上传步骤修订](first-edition-review/action-versions-20261226.md) | 最终统一的源文件、发布标签、真实 Release 附件、域名、在线链接和读者功能还须验证。没有把本机分包作为公开发布。 |
 
 ## 2026-12-26 题号、分母和交付
 
