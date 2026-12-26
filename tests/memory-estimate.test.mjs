@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { estimateMemory, GiB } from '../docs/.vitepress/theme/utils/memory-estimate.mjs'
+import { estimateMemory, GiB, memoryFigure } from '../docs/.vitepress/theme/utils/memory-estimate.mjs'
 
 const bytes = (result, key) => result.rows.find(row => row.key === key)?.bytes ?? 0
 
@@ -77,4 +77,75 @@ test('invalid values and unsupported combinations cannot silently estimate', () 
   assert.throws(() => estimateMemory({ mode: 'full', weightBits: 4 }))
   assert.throws(() => estimateMemory({ mode: 'adapter', zeroStage: 3 }))
   assert.throws(() => estimateMemory({ mode: 'full', masterCopy: 'false' }))
+})
+
+const trillion = { mode: 'full', parametersB: 1000, ranks: 1024, gradientBits: 16,
+  zeroStage: 3, groupParameters: 2 ** 29, deviceGiB: 16 }
+
+test('ZeRO Table 1 grid agrees with an integer ledger before display rounding', () => {
+  for (const parametersB of [7.5, 128, 1000]) {
+    const p = BigInt(parametersB * 1e9)
+    for (const ranks of [1, 4, 16, 64, 256, 1024]) {
+      for (const zeroStage of [1, 2, 3]) {
+        const factor = BigInt(ranks)
+        const copies = [zeroStage === 3 ? 1n : factor, zeroStage >= 2 ? 1n : factor, 1n, 1n, 1n]
+        const sizes = [2n, 2n, 4n, 4n, 4n]
+        const allRanks = sizes.reduce((sum, size, i) => sum + p * size * copies[i], 0n)
+        const result = estimateMemory({ ...trillion, parametersB, ranks, zeroStage })
+        assert.equal(BigInt(result.tensorBytes * ranks), allRanks)
+        assert.equal(result.remainingBytes, 16 * GiB - Number(allRanks) / ranks)
+      }
+    }
+  }
+  assert.equal(estimateMemory({ ...trillion, ranks: 64 }).tensorBytes, 250e9)
+  assert.equal(estimateMemory(trillion).tensorBytes, 15625000000)
+})
+
+test('Full gathered groups coexist with retained shards, independent of rank count', () => {
+  for (const ranks of [64, 1024]) {
+    for (const weightBits of [16, 32]) {
+      const c = { ...trillion, ranks, weightBits }
+      const base = estimateMemory(c)
+      for (const gatherGroups of [1, 2]) {
+        const result = estimateMemory({ ...c, gatherGroups, extraGiB: 0.25 })
+        const added = gatherGroups * (weightBits / 16) * GiB
+        assert.equal(bytes(result, 'gather'), added)
+        assert.equal(result.tensorBytes, base.tensorBytes + added)
+        assert.equal(result.accountedBytes, base.tensorBytes + added + GiB / 4)
+        assert.equal(bytes(result, 'weights'), bytes(base, 'weights'))
+        assert.equal(result.rows.reduce((s, r) => s + r.bytes, 0), result.accountedBytes)
+      }
+    }
+  }
+})
+
+test('16 GB, 16 GiB, and the last byte are different capacity checks', () => {
+  const { deviceGiB, ...config } = trillion
+  const r = estimateMemory({ ...config, gatherGroups: 1, deviceGB: 16 })
+  assert.equal(r.capacityBytes, 16e9)
+  assert.equal(r.remainingBytes, -698741824)
+  const x = estimateMemory({ ...trillion, gatherGroups: 1 })
+  assert.equal(x.remainingBytes, 481127360)
+  assert.equal(estimateMemory({ ...trillion, gatherGroups: 2 }).remainingBytes, -592614464)
+  for (const delta of [-1, 0, 1]) {
+    const exact = estimateMemory({ ...config, deviceGiB: (15625000000 + delta) / GiB })
+    assert.equal(exact.remainingBytes, delta)
+    assert.equal(memoryFigure(Math.abs(delta)), delta ? '小于 0.001' : '0.000')
+  }
+  assert.equal(memoryFigure(15625000000), '14.552')
+  assert.equal(memoryFigure(15625000000, 1e9), '15.625')
+  assert.equal(memoryFigure(GiB / 1000), '0.001')
+})
+
+test('No incompatible groups, duplicate capacity units or oversized groups', () => {
+  for (const bad of [{ mode: 'inference' }, { mode: 'adapter' }, { zeroStage: 2 },
+    { ranks: 1 }, { gatherGroups: 0.5 }, { gatherGroups: 3 }, { gatherGroups: '' },
+    { groupParameters: 12.5 }, { groupParameters: 0 }, { groupParameters: '' },
+    { gatherGroups: 2, groupParameters: 500000000001 }, { deviceGB: 16 }]) {
+    assert.throws(() => estimateMemory({ ...trillion, gatherGroups: 1, ...bad }))
+  }
+  for (const deviceGB of ['', null, 0, Infinity]) assert.throws(() => estimateMemory({ deviceGB }))
+  const inactive = estimateMemory({ ...trillion, groupParameters: '' })
+  assert.equal(bytes(inactive, 'gather'), 0)
+  assert.equal(estimateMemory({ ...trillion, gatherGroups: 2, groupParameters: 5e11 }).tensorBytes, 15625000000 + 2e12)
 })

@@ -12,12 +12,16 @@ related:
   - course-assistant-research-project
   - course-training-memory-lifecycle
   - course-data-parallel-training
+  - course-sharded-training-state
   - lab-beat-preservation
   - lab-star-surface
   - lab-doorway-world
   - lab-reservation-translation
 sourceChecked: 2026-09-19
 sources:
+  - title: ZeRO 第三版的容量表与实验说明
+    url: https://arxiv.org/pdf/1910.02054v3#page=11
+    version: 2026-12-26 复看表 1、第 5.4 节和第 10.1、10.2 节
   - title: Hugging Face — GPU memory usage
     url: https://huggingface.co/docs/transformers/main/en/model_memory_anatomy
     version: main，核查于 2026-09-19
@@ -72,7 +76,7 @@ $$
 
 接着载入“改成 MHA”：这里把 KV 头数从 8 改成了 32。其他条件相同时，缓存变成四倍。这说明两个参数量相近的模型，不一定有相同的长文本显存需求。
 
-最后载入“四卡 ZeRO-3”，再把状态分片改成“不分片”。设备数量没变，每张卡保存的状态却明显变多了。原因在下面的训练账本里。
+最后载入“四卡 ZeRO-3”，再把状态分片改成“不分片”。设备数量没变，每张卡保存的状态却明显变多了。原因在下面的训练账本里。想试试为什么临时多放一组权重就可能超出容量，接着做[万亿参数的分片练习](#zero-buffers)。
 
 ## 推理：权重之外还有缓存
 
@@ -169,6 +173,22 @@ ZeRO 按阶段减少这些重复保存的状态：第一阶段分优化器状态
 | ZeRO-3 | 4 | $(2+2+12)/4$ |
 
 12 GB 包括两个 Adam 矩状态和额外主副本。表中没有把激活或临时聚合也除以四，更没有估算训练速度。张量并行、流水线并行、专家并行有不同的切分对象，需要看具体配置。
+
+### 每卡还要放得下一组权重 {#zero-buffers}
+
+在[上面的计算器](#先动手改几个条件)点“1T · 分到 1024 卡”。先看模型大小一栏的 1000。这里用十亿个参数作单位，一万亿就是一千个十亿。每张卡留下分片，轮到计算某层时，再拿一块单独的空间把这一组权重凑齐。
+
+这个例子让一组恰好有 536870912 个参数，每个占 2 字节。一组就占 $2^{30}$ 字节，正好 1 GiB。依次点三种安排，先不要填写额外预算。
+
+| 这一刻一起占空间的内容 | 已计 GiB | 可用 16 GiB 时 |
+|---|---:|---:|
+| 只算分片 | 14.552 | 剩 1.448 GiB |
+| 聚集一组，保留原分片 | 15.552 | 剩 0.448 GiB |
+| 当前组还在，下一组也取齐 | 16.552 | 超 0.552 GiB |
+
+再选回“聚集一组”，把容量单位改成 **GB**，数字仍填 16。16 GB 只有约 14.901 GiB。此时占用依旧是 15.552 GiB，已经超出约 0.651 GiB。变的是你告诉计算器的空间上限。
+
+[第 1211 课](/zh-cn/course/12-training-systems/sharded-training-state#zero-capacity)把第一行和 [ZeRO 论文表 1](https://arxiv.org/pdf/1910.02054v3#page=11)逐项对上。组大小和 16 GiB 容量是这道练习的假设。真实程序还要查参数是否共享、缓冲区能否复用、哪些梯度或激活同时存在。把同一时刻还要占用的空间填进额外预算，别把已经选中的完整组重复算一遍。
 
 ## 用三个综合项目核一次账
 

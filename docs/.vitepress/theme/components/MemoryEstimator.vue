@@ -1,15 +1,31 @@
 <script setup>
 import { computed, reactive, useId } from 'vue'
-import { estimateMemory, memoryDefaults, toGiB } from '../utils/memory-estimate.mjs'
+import { estimateMemory, memoryDefaults, memoryFigure as gib } from '../utils/memory-estimate.mjs'
 
 const id = useId()
-const form = reactive({ ...memoryDefaults })
+const { deviceGiB, ...initial } = memoryDefaults
+const form = reactive({ ...initial })
+const capacity = reactive({ amount: deviceGiB, unit: 'GiB' })
+const groupOptions = ['只算分片', '聚集一组', '同时放两组']
 const result = computed(() => {
-  try { return { value: estimateMemory(form), error: '' } }
+  try {
+    const key = capacity.unit === 'GB' ? 'deviceGB' : 'deviceGiB'
+    return { value: estimateMemory({ ...form, [key]: capacity.amount }), error: '' }
+  }
   catch (error) { return { value: null, error: error.message } }
 })
 const training = computed(() => form.mode !== 'inference')
-const gib = value => toGiB(value).toLocaleString('zh-CN', { maximumFractionDigits: 3, minimumFractionDigits: 3 })
+const comparison = computed(() => {
+  const r = result.value.value
+  if (!r) return null
+  const gather = r.rows.find(row => row.key === 'gather')?.bytes ?? 0
+  const max = Math.max(r.accountedBytes, r.capacityBytes)
+  const width = v => (v / max * 100) + '%'
+  return {
+    state: width(r.tensorBytes - gather), gather: width(gather),
+    extra: width(r.accountedBytes - r.tensorBytes), edge: width(r.capacityBytes)
+  }
+})
 const modeOptions = [ ['inference', '推理'], ['full', '全参数训练'], ['adapter', 'LoRA / QLoRA'] ]
 const inferenceFields = [
   ['layers', '注意力层数', 1, 1000], ['kvHeads', '每层 KV 头数', 1, 1024],
@@ -18,12 +34,21 @@ const inferenceFields = [
 ]
 function changeMode() {
   form.zeroStage = 0
+  form.gatherGroups = 0
   if (form.mode === 'full' && form.weightBits < 16) form.weightBits = 16
 }
-function reset() { Object.assign(form, memoryDefaults) }
+function reset() {
+  Object.assign(form, initial)
+  Object.assign(capacity, { amount: deviceGiB, unit: 'GiB' })
+}
 function scenario(name) {
   reset()
   if (name === 'mha') form.kvHeads = 32
+  if (name === 'trillion') {
+    Object.assign(form, { mode: 'full', parametersB: 1000, gradientBits: 16,
+      ranks: 1024, zeroStage: 3, groupParameters: 536_870_912 })
+    capacity.amount = 16
+  }
   if (name === 'zero') Object.assign(form, { mode: 'full', parametersB: 1, gradientBits: 16, ranks: 4, zeroStage: 3 })
   if (name === 'lora') Object.assign(form, { mode: 'adapter', weightBits: 4, adapterMillions: 10 })
 }
@@ -40,6 +65,7 @@ function scenario(name) {
       <button type="button" @click="scenario('gqa')">7B · GQA 推理</button>
       <button type="button" @click="scenario('mha')">改成 MHA</button>
       <button type="button" @click="scenario('zero')">1B · 四卡 ZeRO-3</button>
+      <button type="button" @click="scenario('trillion')">1T · 分到 1024 卡</button>
       <button type="button" @click="scenario('lora')">7B · 4 位基座 LoRA</button>
     </div>
     <fieldset>
@@ -52,8 +78,10 @@ function scenario(name) {
           <option v-if="form.mode !== 'full'" :value="8">8 位：理想数据载荷</option>
           <option :value="16">16 位：BF16 / FP16</option><option :value="32">32 位：FP32</option>
         </select></label>
-        <label>单设备可用容量（GiB）<input v-model.number="form.deviceGiB" type="number" min="0.1" max="1000000" step="any" inputmode="decimal" /></label>
+        <label>单设备可用容量（{{ capacity.unit }}）<input v-model.number="capacity.amount" type="number" min="0.1" max="1000000" step="any" inputmode="decimal" /></label>
+        <label>容量单位<select v-model="capacity.unit"><option>GiB</option><option>GB</option></select></label>
       </div>
+      <p class="help">切换单位会保留输入的数字。可分别试试 16 GiB 和 16 GB。</p>
     </fieldset>
     <fieldset v-if="!training">
       <legend>推理时的 KV cache</legend>
@@ -73,10 +101,21 @@ function scenario(name) {
         <label>保存的梯度位数<select v-model.number="form.gradientBits"><option :value="16">16 位</option><option :value="32">32 位</option></select></label>
         <label>优化器状态 / 可训练参数<select v-model.number="form.optimizerBytes"><option :value="8">8 字节：两个 FP32 矩状态</option><option :value="4">4 字节：一个 FP32 状态</option><option :value="0">0 字节：无动量 SGD</option></select></label>
         <label>数据并行进程数（每卡一进程）<input v-model.number="form.ranks" type="number" min="1" max="65536" step="1" inputmode="numeric" /></label>
-        <label>状态分片<select v-model.number="form.zeroStage"><option :value="0">不分片：单卡 / 普通数据并行</option><template v-if="form.mode === 'full'"><option :value="1">ZeRO-1：优化器和主副本</option><option :value="2">ZeRO-2：再分梯度</option><option :value="3">ZeRO-3：再分权重</option></template></select></label>
+        <label>状态分片<select v-model.number="form.zeroStage" @change="form.gatherGroups = 0"><option :value="0">不分片：单卡 / 普通数据并行</option><template v-if="form.mode === 'full'"><option :value="1">ZeRO-1：优化器和主副本</option><option :value="2">ZeRO-2：再分梯度</option><option :value="3">ZeRO-3：再分权重</option></template></select></label>
       </div>
       <label class="checkbox"><input v-model="form.masterCopy" type="checkbox" />为低精度可训练权重另存 FP32 主副本</label>
       <p class="help">是否有主副本、梯度用什么精度，要看训练实现。权重本身为 FP32 时不再重复计主副本。LoRA 模式只计算单卡或普通数据并行。</p>
+    </fieldset>
+    <fieldset v-if="form.mode === 'full' && form.zeroStage === 3" class="group-budget">
+      <legend>分片还在，手边另放多少完整权重？</legend>
+      <div class="scenarios" role="group" aria-label="临时聚集的完整参数组">
+        <button v-for="(label, count) in groupOptions" :key="label" type="button"
+          :aria-pressed="form.gatherGroups === count" @click="form.gatherGroups = count">{{ label }}</button>
+      </div>
+      <label v-if="form.gatherGroups" class="extra-field">每组参数个数（个）
+        <input v-model.number="form.groupParameters" type="number" min="1" max="10000000000000" step="1" inputmode="numeric" />
+      </label>
+      <p class="help">选两组表示当前组还没释放，下一组已取齐。假设两组等大、互不重叠，权重沿用基座精度。额外预算中不要再填这两组。</p>
     </fieldset>
     <label class="extra-field">自行补充的额外预算（GiB）<input v-model.number="form.extraGiB" type="number" min="0" max="1000000" step="any" inputmode="decimal" /></label>
     <p class="help">可填入已测量或另外估算的激活、临时缓冲和运行时空间。默认 0 只表示这些项尚未计入。</p>
@@ -86,8 +125,22 @@ function scenario(name) {
       <div class="result-summary" role="status" aria-live="polite" aria-atomic="true">
         <span>{{ training ? '每进程已计入占用' : '单设备已计入占用' }}</span>
         <strong>{{ gib(result.value.accountedBytes) }} <small>GiB</small></strong>
-        <p v-if="result.value.remainingBytes < 0">已计项目已超出所填容量 {{ gib(-result.value.remainingBytes) }} GiB。</p>
-        <p v-else>尚余 {{ gib(result.value.remainingBytes) }} GiB 容纳未计项目；这不能判定任务一定能运行。</p>
+        <span class="decimal">同一占用按十进制计为 {{ gib(result.value.accountedBytes, 1e9) }} GB</span>
+        <div v-if="comparison" class="capacity-strip" aria-hidden="true">
+          <i class="states" :style="{ width: comparison.state }" />
+          <i class="gather" :style="{ width: comparison.gather }" />
+          <i class="extra" :style="{ width: comparison.extra }" />
+          <i class="mark" :style="{ left: comparison.edge }" />
+        </div>
+        <div class="capacity-key" aria-hidden="true">
+          <span><i class="states" />{{ training ? '驻留状态' : '权重和缓存' }}</span>
+          <span v-if="form.gatherGroups"><i class="gather" />完整组</span>
+          <span v-if="form.extraGiB"><i class="extra" />额外预算</span>
+          <span><i class="limit" />容量</span>
+        </div>
+        <p v-if="result.value.remainingBytes < 0" class="excess">超出容量的部分为 {{ gib(-result.value.remainingBytes) }} GiB。</p>
+        <p v-else-if="result.value.remainingBytes === 0">已计项目刚好占满容量，没有给其他开销留空间。</p>
+        <p v-else>剩余空间为 {{ gib(result.value.remainingBytes) }} GiB，还需核对未计项目。</p>
       </div>
       <div class="accounting" role="list" aria-label="显存逐项账本">
         <div v-for="row in result.value.rows" :key="row.key" class="account-row" role="listitem">
@@ -136,4 +189,33 @@ input[type='number'], select { border: 1px solid var(--vp-c-divider); border-rad
 .error { color: var(--vp-c-danger-1); border: 1px solid currentColor; border-radius: 8px; padding: 12px; }
 input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
 @media (max-width: 540px) { .memory-estimator { padding: 16px; } .field-grid { grid-template-columns: 1fr; } .result-summary strong { font-size: 27px; } }
+.scenarios button[aria-pressed=true] {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  box-shadow: inset 0 -3px var(--vp-c-brand-1);
+}
+.group-budget .scenarios { margin-bottom: 12px; }
+.group-budget button { min-height: 42px; }
+.result-summary { --solid: #08736b; --sheet: #6550b4; --manual: #9d510a; font-variant-numeric: tabular-nums; }
+:global(.dark .memory-estimator .result-summary) { --solid: #65d9c2; --sheet: #c1aeff; --manual: #ffc478; }
+.capacity-strip {
+  position: relative;
+  display: flex;
+  height: .9em;
+  background: var(--vp-c-bg-alt);
+  margin: 1em 0 .75em;
+}
+.capacity-strip i { flex: none; }
+.states { background: var(--solid); }
+.gather { background: repeating-linear-gradient(125deg, var(--sheet) 0 4px, transparent 4px 6px); }
+.extra { background: var(--manual); }
+.mark { position: absolute; top: -.28em; bottom: -.28em; margin-left: -1px; border-left: 2px solid var(--vp-c-text-1); }
+.capacity-key { display: flex; flex-wrap: wrap; gap: .3em 1em; margin-bottom: .7em; font-size: .95em; }
+.capacity-key span { display: inline-flex; align-items: center; gap: .36em; }
+.capacity-key i { display: inline-block; width: 1em; height: .75em; }
+.capacity-key .limit { width: 2px; height: 1em; background: var(--vp-c-text-1); }
+.excess { color: var(--vp-c-danger-1); font-weight: 650; }
+.memory-estimator .account-label { flex-wrap: wrap; gap: .25em .8em; }
+.memory-estimator .result-summary strong { font-size: clamp(19px, 4vw, 32px); overflow-wrap: anywhere; }
 </style>

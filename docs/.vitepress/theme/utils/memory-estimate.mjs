@@ -5,6 +5,7 @@ export const memoryDefaults = Object.freeze({
   mode: 'inference', parametersB: 7, weightBits: 16,
   adapterMillions: 16, adapterBits: 32, gradientBits: 32,
   masterCopy: true, optimizerBytes: 8, zeroStage: 0, ranks: 1,
+  gatherGroups: 0, groupParameters: 16_777_216,
   layers: 32, kvHeads: 8, headDim: 128, sequences: 1,
   context: 4096, kvBits: 16, extraGiB: 0, deviceGiB: 24
 })
@@ -29,7 +30,14 @@ export function estimateMemory(input = {}) {
   const p = numberIn(c.parametersB, '基座参数量', 0.000001, 10000) * 1e9
   const wb = option(Number(c.weightBits), mode === 'full' ? [16, 32] : [4, 8, 16, 32], '权重位数') / 8
   const extra = numberIn(c.extraGiB, '额外预算', 0, 1000000) * GiB
-  const capacity = numberIn(c.deviceGiB, '单设备容量', 0.1, 1000000) * GiB
+  if ('deviceGB' in input && 'deviceGiB' in input) throw new Error('请只选用一种容量单位。')
+  const capacity = 'deviceGB' in input
+    ? numberIn(input.deviceGB, '单设备容量', 0.1, 1000000) * 1e9
+    : numberIn(c.deviceGiB, '单设备容量', 0.1, 1000000) * GiB
+  const groups = numberIn(c.gatherGroups, '同时保留的完整组数', 0, 2, true)
+  if (groups && (mode !== 'full' || Number(c.zeroStage) !== 3 || Number(c.ranks) < 2)) {
+    throw new Error('额外聚集完整参数组需要全参数训练、ZeRO-3 和至少两个进程。')
+  }
   const rows = []
   const add = (key, label, bytes, explanation) => rows.push({ key, label, bytes, explanation })
   const caveats = []
@@ -69,7 +77,14 @@ export function estimateMemory(input = {}) {
     if (c.masterCopy && trainableBytes < 4) {
       add('master', '额外 FP32 主副本', trainable * 4 / optimizerDivisor, '仅在训练实现确实保存独立主副本时计入，随优化器状态分片。')
     }
-    caveats.push('这是每个数据并行进程的理想驻留状态账本，不是训练峰值。未计激活、算子临时张量、通信桶、聚合权重、对齐填充和运行时。')
+    if (groups) {
+      const count = numberIn(c.groupParameters, '每组参数个数', 1, 1e13, true)
+      if (groups * count > p) throw new Error('完整组的参数总数超过模型大小，请减小每组参数个数或组数。')
+      add('gather', '临时聚集的完整权重', groups * count * wb,
+        `${groups} 组 × ${count} 个参数 × ${wb} 字节。本地分片仍保留，完整组单独占空间。`)
+      caveats.push('按所选组与已列模型状态同时存在计算。组之间没有共享参数，聚集前后精度相同。若分片复用缓冲区，需按实际布局重算。')
+    } else if (z === 3) caveats.push('只算各进程的分片，尚未加入临时聚集的完整权重。')
+    caveats.push('这里只算列出的张量。激活、算子临时张量、通信桶、对齐填充和运行时仍需另计，实际峰值取决于它们何时同时存在。')
     caveats.push('ZeRO 的分片不等于张量并行；此处假设均分且不卸载到 CPU/NVMe。单卡预算不能用集群显存简单相加。')
     if (mode === 'adapter') caveats.push('冻结基座仍参与前向和部分反向传播。仅减少可训练参数的状态，不能据此推断训练算量或激活同比例减少。')
   }
@@ -82,3 +97,10 @@ export function estimateMemory(input = {}) {
 }
 
 export const toGiB = bytes => bytes / GiB
+
+// Preserve the sign of the capacity comparison even below the display resolution.
+export function memoryFigure(bytes, divisor = GiB) {
+  const value = bytes / divisor
+  if (value > 0 && value < 0.001) return '小于 0.001'
+  return value.toLocaleString('zh-CN', { maximumFractionDigits: 3, minimumFractionDigits: 3 })
+}
