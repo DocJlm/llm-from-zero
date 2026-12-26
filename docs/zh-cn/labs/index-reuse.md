@@ -170,6 +170,16 @@ python estimate.py --out checks-estimates
 python verify-workflow.py --data data-v1 --out workflow-check
 ```
 
+### 哪一份配置控制这一次运行？ {#fresh-config}
+
+先把当前目录里的 `isolation-v1/generate-spec.json` 当作上一轮的记录，留着不动。上面那条命令指定了本次的输入目录和输出目录。顺着它走三步就能查到这次真正用的文件。
+
+1. 打开 `workflow-check/isolation/generate-spec.json`，找到 `data` 和 `script`。前者应指向刚才指定的 `data-v1`，后者应指向你解压出的 `generate.py`。
+2. 在 `args` 列表里找到 `--checkpoint`。下一项应是本轮 `workflow-check/train-full/checkpoint.pt` 的位置。旧记录和新配置里都可能有完整路径，起点可以不同。
+3. 打开相邻的 `generate-audit.json`，把 `actual_reads` 与 `deliberate_denied_probe` 分开读。前一项应该只涉及清单和公开问题，后一项里的 `answers.jsonl` 是程序特意尝试、被拒绝的读取。
+
+我们在两个新目录里各跑了一次。第二次解压时特意不取旧的训练和生成配置，仍生成了本轮的两份配置。两边各有 12 个请求、96 个输出词元，连续训练与恢复训练的状态一致，两次生成结果文件逐字节相同。这个对照只解释这条检查命令读什么。平时请保留原包，重跑时另选不存在的输出目录。[遇到别的旧路径时怎样查](/zh-cn/resources/#recorded-paths)
+
 这个便携检查默认2步与1+1恢复，随机生成上限8词元，仅用于状态检查；8小于部分合法目标长度，不能拿该分数评价任务能力。若重做六步、128词元诊断：
 
 ```bash

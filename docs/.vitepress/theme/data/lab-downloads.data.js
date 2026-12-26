@@ -9,6 +9,7 @@ const revisionList = 'docs/public/notices/reader-versions.txt'
 const noticeList = 'docs/public/notices/experiment-packages.txt'
 const planFile = 'scripts/pages-downloads.json'
 const catalog = 'docs/.vitepress/theme/data/catalog.json'
+const recordedPaths = 'docs/.vitepress/recorded-paths.json'
 const read = name => readFileSync(resolve(name), 'utf8').replace(/^\uFEFF/, '').replaceAll('\r\n','\n')
 const check = (ok, message) => { if (!ok) throw new Error('Download lookup: ' + message) }
 const validHash = value => /^[0-9a-f]{64}$/.test(value)
@@ -50,6 +51,18 @@ function load() {
     const item = {name:basename(path),hash,lesson,inside:[],older:[]}
     active.set(path,item)
     packages.push(item)
+  }
+
+  const guidance = JSON.parse(read(recordedPaths))
+  check(Array.isArray(guidance), 'expected an array of package examples')
+  for (const {path,hash,member,field,message} of guidance) {
+    const pkg = active.get(path)
+    check(pkg && pkg.hash === hash && !pkg.recordedPath, 'stale or repeated example for ' + path)
+    check(typeof member === 'string' && member.endsWith('.json') && !/[\\:]/.test(member) &&
+      !member.split('/').some(segment => ['', '.', '..'].includes(segment)), 'invalid example path')
+    check(typeof field === 'string' && /^[a-z_]+$/.test(field) &&
+      typeof message === 'string' && message.trim(), 'invalid field or explanation')
+    pkg.recordedPath = { member, field, message }
   }
 
   const [, ...entries] = read(noticeList).split('\n◆ ')
@@ -117,7 +130,7 @@ function load() {
 }
 
 export default {
-  watch: ['./catalog.json','../../../zh-cn/**/*.md','../../../public/labs/archive-checksums.txt',
+  watch: ['./catalog.json','../../recorded-paths.json','../../../zh-cn/**/*.md','../../../public/labs/archive-checksums.txt',
           '../../../public/notices/reader-versions.txt','../../../public/notices/experiment-packages.txt',
           '../../../../scripts/pages-downloads.json'],
   load

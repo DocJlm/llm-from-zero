@@ -25,6 +25,12 @@ export function identifyDownload(packages, value, filename = '') {
   return {kind:'unknown',hash,sameName}
 }
 
+// A familiar filename or a match for an older ZIP cannot identify the layout of the current package.
+export function recordedPath(result) {
+  if (result?.kind !== 'current' || !result.pkg || result.hash !== result.pkg.hash) return null
+  return result.pkg.recordedPath ?? null
+}
+
 export async function fileSHA256(file, subtle = globalThis.crypto?.subtle) {
   if (!subtle?.digest || !file.arrayBuffer || file.size>MAX_FILE_BYTES) return ''
   const bytes = await file.arrayBuffer()

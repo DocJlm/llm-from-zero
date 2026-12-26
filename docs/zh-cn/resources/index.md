@@ -71,6 +71,30 @@ const builtSite = import.meta.env.PROD
 
 另有一种情况。你只下载了[逐题查段练习](/zh-cn/labs/assistant-research)，却在里面看到另一份 ZIP 的摘要。那是制作练习时取材的主包。核对自己的下载时，用校验总表里 `paragraph-coverage.zip` 那一行即可。
 
+### 报告里的目录和我的不同，怎么办？ {#recorded-paths}
+
+你把实验解压到了自己的“练习”文件夹。打开一份 `generate-spec.json`，里面却是另一台电脑上的盘符，连 Python 的位置也对不上。先不要逐个改文件。**先看是谁在什么时候写下这条路径，再找这次运行会读的入口。**
+
+拿 [Lab149 的训练与生成](/zh-cn/labs/index-reuse#fresh-config)试一遍。打开 `149-index-reuse/isolation-v1/generate-spec.json`，找 `data` 和 `script`。它们记录的是当时那次检查给子进程的指令。今天要重做，进入解压出的 `149-index-reuse`，按实验页准备环境，再从 `verify-workflow.py` 启动。程序把这次的位置写到新输出下的 `isolation/generate-spec.json`。两个文件同名，分别属于两次运行。
+
+| 在哪儿看到路径 | 先查什么 | 这次应该怎么做 |
+| --- | --- | --- |
+| 运行记录里的 `argv`、`cwd`、`command` | 当时从哪儿启动、传了什么参数 | 对照实验页的入口，在当前环境选解释器和新输出目录。 |
+| 测试结果里的 `error`、`traceback`、`retained_scratch` | 那个测试本来就要失败吗？ | 先核对预期，再看这次产生的日志。不要照建当时的临时目录。 |
+| 来源记录里的 `path` 或 `_name_or_path` | 指的是包内文件，还是另行取得的代码、模型？ | 先核文件名、版本与摘要。需要另取的材料按实验页的来源和使用条件准备。 |
+| 工作库或检查点里的绑定 | 哪个输入、模型或运行身份和它配套？ | 保留原件。按实验页区分重新开始、只读复查和从同一轮断点继续。 |
+
+再做一个判断。你在 [Lab153 的读文件检查](/zh-cn/labs/beat-preservation)里看到 `worlds.jsonl` 的路径，前面写着 `blocked read`。这能证明训练已经读了答案吗？
+
+<details class="check-question">
+<summary>核对这条记录的方向</summary>
+
+这是一条拒绝读取的测试记录。看见路径只能说明检查触及了这个位置。要判断实际读到什么，还要看允许读取的清单、成功打开的记录和检查覆盖的阶段。可以分别对照 [Lab144 的读取边界](/zh-cn/labs/proof-population)与 [Lab149 的实跑检查](/zh-cn/labs/index-reuse#fresh-config)。
+
+</details>
+
+[Lab122 的两个 CPU 状态](/zh-cn/labs/capability-project#two-reader-states)用旧训练题重放回答，[Lab123 的新工作库](/zh-cn/labs/assistant-research#two-workspaces)用两次独立进程检查同一条记录。前者要找包里保存的状态，后者要创建新的保存位置。改动 ZIP 中的旧路径会改变文件摘要，也可能破坏实验内部的引用。若按说明启动后仍缺文件，先记录执行目录、入口、报错中的文件名和下载版本，再检查解压层级。
+
 ### 实验包的来源与许可在哪里？ {#lab-package-notices}
 
 假设你只拿到一份 `shop-count-v1.zip`。先用上面的方法核对摘要，再打开[实验包来源与许可查找表](/notices/experiment-packages.txt)，查这个文件名。表里列出的 `LICENSE.md` 就在解压后的顶层。它说明哪些原创材料采用 MIT 许可。换成 `speech-clock.zip`，还要看 `SOURCE-LICENSE.txt`，因为其中的 LibriSpeech 录音另有来源和许可。

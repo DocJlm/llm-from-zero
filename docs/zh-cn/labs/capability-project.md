@@ -94,6 +94,12 @@ python -X utf8 labs/122-capability-project/reader_check_v1.py --output labs/122-
 
 报告里有些保持率写成 `null`。先查基座答对几道，再查有几道能保持。基座一道都没答对时，第二个数即使是零，也不能拿零去除以零。
 
+### 重放时到底用了哪两个文件？ {#two-reader-states}
+
+在这次输出的 `report.json` 里找到 `results` 下的 `base` 和 `lora-17081`。各有一个 `checkpoint_sha256`。回到包内 `labs/122-capability-project/results/cpu-stage-v1`，进入同名子目录，查看 `run.json` 中 `checkpoints` 的最后一项。把它的 `path` 接在这个子目录后，再核对那份文件的摘要。这样就能把 16 份回答追到具体的两个状态。
+
+另一个目录 `public-pipeline-checks-v1` 里也有检查点。它们属于公开流程的机制测试。我们在两份解压副本里做了对照，第二份没有带上这 17 个检查点和一批历史输出。两边仍分别完成 16 份重放，两个输出文件的内容逐字节一致。由此能确认上面这条命令没有依赖那 17 个文件。要复查公开流程本身，仍须保留相应的原件。[怎样读历史命令中的旧目录](/zh-cn/resources/#recorded-paths)
+
 ### 3.1 只读保存的答卷，换三种规则核对 {#pair-reader}
 
 下载[配对练习补充包](/labs/answer-pairs/answer-pairs.zip)和[补充包校验值](/labs/answer-pairs/SHA256SUMS.txt)。把补充包解压到新目录，进入能看见 `START.txt`、`labs` 和 `research` 的那一层。先读 `labs/122-capability-project/PAIR_ANSWERS.md`，只查结果不需要装训练环境。

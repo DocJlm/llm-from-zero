@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { withBase } from 'vitepress'
 import { data as downloads } from '../data/lab-downloads.data.js'
-import { fileSHA256, identifyDownload, MAX_FILE_BYTES } from '../utils/lab-downloads.mjs'
+import { fileSHA256, identifyDownload, MAX_FILE_BYTES, recordedPath } from '../utils/lab-downloads.mjs'
 
 const mode = ref('file')
 const entered = ref('')
@@ -12,6 +12,7 @@ const warning = ref('')
 const result = shallowRef(null)
 const picker = ref(null)
 const field = ref(null)
+const example = computed(() => recordedPath(result.value))
 const source = computed(() => result.value?.pkg || result.value?.sameName)
 const memberLabel = computed(() => {
   if (result.value?.kind !== 'member') return ''
@@ -143,6 +144,13 @@ async function checkFile(files) {
       </div>
       <template v-if="source">
         <a class="guide" :href="withBase(source.lesson.link)">{{ source.lesson.title }}<span aria-hidden="true"> →</span></a>
+        <aside v-if="example" class="path-hint" aria-label="解压后的路径说明">
+          <strong>报告里的目录和你的不同？</strong>
+          <div class="member-path">{{ example.member }}</div>
+          <span class="field-name">{{ example.field }}</span>
+          {{ example.message }}
+          <a href="#recorded-paths">怎样分清旧记录和新命令</a>
+        </aside>
         <details :key="result.hash">
           <summary>查来源与许可位置</summary>
           <div v-if="result.member?.notice" class="note">内部说明见 {{ result.member.notice }}。</div>
@@ -221,6 +229,31 @@ textarea {
 .archive-check details { padding: .5em .8em; border-radius: 8px; margin-top: .75em; font-size: .92em; }
 .archive-check summary { line-height: 1.65; padding: .35em 0; }
 .note { font-size: .95em; margin-top: .55em; white-space: pre-wrap; }
+.path-hint {
+  margin-top: .85em;
+  padding: .85em 1em;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 .5em .5em 0;
+  color: var(--ink);
+  background: var(--vp-c-bg-soft);
+  font-size: .95em;
+}
+.path-hint strong, .path-hint a { display: block; }
+.path-hint a { margin-top: .45em; width: fit-content; }
+.member-path, .field-name {
+  font: .9em/1.6 var(--vp-font-family-mono);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.member-path { margin: .45em 0; color: var(--vp-c-text-2); }
+.field-name {
+  background: var(--vp-c-bg);
+  color: var(--accent);
+  border: 1px solid var(--edge);
+  border-radius: .3em;
+  padding: .08em .36em;
+  margin-right: .24em;
+}
 .reset { margin-left: auto; font-size: .91em; min-width: 44px; }
 @container (max-width: 19em) {
   .digest span { max-width: 16.4ch; }

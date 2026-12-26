@@ -64,6 +64,23 @@ python -B -X utf8 labs/123-assistant-research/reader_check_v1.py --output labs/r
 
 输出应有`passed:true`、两条候选与笔记、未审快照、不同写入/观察进程身份；没有model_run。已有输出目录会被拒绝。失败时看对应stdout/stderr和report，不覆盖旧目录来消去失败。
 
+### 换一个工作库，哪些内容应该一样？ {#two-workspaces}
+
+把上面的命令再跑一次，只把末尾输出位置改成另一个新目录。两轮都打开 `report.json`，先看 `pairs` 里 `policy` 为 `atomic` 的那一项，再看 `adjacent`。每次都按相同的取证方式配对。
+
+先猜一猜。如果两轮送进去的文字一样，保存的候选答案摘要也必须一样吗？
+
+<details class="check-question">
+<summary>沿着候选里的一条引用找原因</summary>
+
+先比较 `model_input_sha256`。同一取证方式下，输入内容应该对得上。再分别打开两个输出目录里的 `atomic-control/candidate.raw`。除了陈述与引文，这里还保存了 `packet_sha256`，用来指出本次回答依据的是哪一个证据包。
+
+每次准备证据包都会分配新的 `packet_id`，这个编号也参与计算包摘要。我们在两个新工作库中逐字段核对过，证据包主体只差这个编号，候选中只有绑定的包摘要不同。两种方式下各自的输入、材料对应关系和陈述都相同。若**在同一个工作库重开已经保存的记录**，就要逐字节找回原来的候选，不能用另一个编号替代它。
+
+</details>
+
+历史批次的 `binding.json` 会记录模型和解释器的旧位置。做这里的保存练习时，从新的输出目录开始。[如何区分旧路径和本轮命令](/zh-cn/resources/#recorded-paths)
+
 ## 3 沿着证据链检查一题
 
 先到`prepared-v2/questions.jsonl`找P01-comparison，在`results/retrieval-v1/atomic/P01-comparison`与`adjacent/P01-comparison`比较`selection.json`。两者共享榜单，差异来自选择政策。相邻方式第3组新增3段、256字节；前两组已有6段、949字节，因此两项上限都超过，整组停止。
