@@ -534,6 +534,37 @@ python inference-experiments/labs/81-inference-benchmark/summary.py --run infere
 
 例如第一轮第 4 题收到正常的停止信号，原回答也列出了 $10\times1/4+20\times3/4$，接下来却把第一项写成 5，最后报 20。正确值是 17.5。四轮共 24 次请求，题目只有六道；这些计数刻画的是这批回答，引擎和权重格式也与前面的 vLLM 设计不同。
 
+### 同名的 client.py，为什么摘要不同？ {#record-client-version}
+
+你刚用今天下载的脚本算出了四轮分数。能据此断定，采集时运行的也是今天这套程序吗？
+
+在刚才的父目录把下面的代码存为 `compare_client.py`，运行 `python compare_client.py`。第一步查采集计划登记的客户端，第二步查现用实验包中的同名文件，最后比较两份题表中的六道题。
+
+```python
+import json
+from hashlib import sha256
+from pathlib import Path
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+saved = Path("inference-cpu-record/attempt")
+bundle = Path("inference-experiments")
+plan = read(saved / "plan.json")
+sources = {Path(name.replace("\\", "/")): item
+           for name, item in plan["sources"].items()}
+name = Path("labs/80-model-service/client.py")
+then = sources[name]["sha256"]
+now = sha256((bundle / name).read_bytes()).hexdigest()
+print(then[:12], now[:12], then == now)
+questions = read(bundle / "labs/81-inference-benchmark/cases.json")
+print(read(saved / "cases.json")["cases"] == questions["cases"])
+```
+
+第一行是 `dfd38d34eb64 49a9eb354ff4 False`。这里展示摘要的前十二位，比较时用了完整摘要。第二行是 `True`。计划登记的五个输入里只有客户端变了。题表文件的外层说明有差别，六道题本身相同。
+
+重算汇总只需读已经落盘的结果和评分。重新采集还要看[客户端怎样认定一次传输结束](./model-service#stream-ending)。想核实某题用的开关，可以并排打开 `R01-A-C1/Q01` 下的 `payload.json` 和 `client/request.json`。前者的 `stream` 为假，后者为真。计划里的 `stream_cli_override` 记录了命令行覆盖，实际发出的请求还要求返回用量。
+
 ### 一轮只用十二秒，怎么能排队三十秒 {#queue-area}
 
 打开刚生成的 `my-cpu-summary.json`，找 `R01`。这一轮从开始到收尾约 12.054 秒。把六道题的 `queue_seconds` 加在一起，却有 30.127 秒。哪里多出了十八秒？

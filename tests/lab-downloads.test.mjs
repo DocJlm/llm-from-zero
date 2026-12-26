@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {webcrypto,createHash} from 'node:crypto'
 import loader from '../docs/.vitepress/theme/data/lab-downloads.data.js'
-import {normalizedSHA256,identifyDownload,fileSHA256,MAX_FILE_BYTES} from '../docs/.vitepress/theme/utils/lab-downloads.mjs'
+import {normalizedSHA256,identifyDownload,fileSHA256,MAX_FILE_BYTES,noticeScope} from '../docs/.vitepress/theme/utils/lab-downloads.mjs'
 
 const read = p=>readFileSync(new URL('../'+p,import.meta.url))
 const packs = loader.load()
@@ -28,6 +28,24 @@ test('every current digest leads to a guide actually linking this ZIP',()=>{
   assert.equal(packs.filter(p=>p.notes.some(n=>n.includes('未放在同一目录'))).length,4)
 })
 
+test('show content guidance only for reviewed current bytes, including renamed downloads',()=>{
+  const guidance = packs.filter(p=>noticeScope(find(p.hash,'renamed.zip'))==='source')
+  assert.equal(guidance.length,8)
+  const note = name=>guidance.find(p=>p.name===name).notes.join(' ')
+  assert.match(note('scorer-package-v2.zip'),/truth\.jsonl.*7 条手写回答.*前 8 条/)
+  assert.match(note('ptq-package-v1.zip'),/16 条输入.*不含 truth\.jsonl.*前 8 条/)
+  assert.match(note('inference-cpu-record.zip'),/27 份响应体.*采集时的 client\.py/)
+  assert.match(note('indexpool-v1.zip'),/不含 GLM 权重.*NumPy/)
+  for (const pkg of packs) {
+    const result=find(pkg.hash)
+    assert.equal(noticeScope(result),guidance.includes(pkg)?'source':'package')
+    assert.equal(noticeScope(find('0'.repeat(64),pkg.name)),'comparison')
+    assert.equal(noticeScope({...result,hash:'0'.repeat(64)}),'comparison')
+    for(const member of pkg.inside) assert.equal(noticeScope(find(member.hash)),'member')
+  }
+  assert.equal(noticeScope(find('0'.repeat(64),'other.zip')),null)
+})
+
 test('same name before revision, retired names, and ZIPs also inside a live package',()=>{
   const pathChanges=read('docs/public/notices/reader-versions.txt').toString()
   const revisions=[...pathChanges.matchAll(/路径修订版 +([a-f0-9]{64})\r?\n  原包 +([a-f0-9]{64})/g)]
@@ -36,6 +54,7 @@ test('same name before revision, retired names, and ZIPs also inside a live pack
     const active=byHash.get(now)
     const original=find(old,active.name)
     assert.equal(original.kind,'original')
+    assert.equal(noticeScope(original),'comparison')
     assert.equal(original.renamed,false)
     assert.equal(original.pkg.hash,now)
   }
@@ -50,6 +69,7 @@ test('same name before revision, retired names, and ZIPs also inside a live pack
       assert.ok(packs.some(p=>p.name===item.member.retired))
     }else{
       assert.equal(item.kind,'retired')
+      assert.equal(noticeScope(item),'comparison')
       assert.notEqual(item.name,item.pkg.name)
     }
   }

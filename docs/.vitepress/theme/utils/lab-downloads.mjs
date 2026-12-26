@@ -26,9 +26,19 @@ export function identifyDownload(packages, value, filename = '') {
 }
 
 // A familiar filename or a match for an older ZIP cannot identify the layout of the current package.
+function isCurrent(result) {
+  return result?.kind === 'current' && result.pkg && result.hash === result.pkg.hash
+}
+
 export function recordedPath(result) {
-  if (result?.kind !== 'current' || !result.pkg || result.hash !== result.pkg.hash) return null
-  return result.pkg.recordedPath ?? null
+  return isCurrent(result) ? result.pkg.recordedPath ?? null : null
+}
+
+export function noticeScope(result) {
+  if (isCurrent(result)) return result.pkg.notes[0].startsWith('查来源记录') ? 'source' : 'package'
+  if (result?.kind === 'member') return 'member'
+  if (result?.pkg || result?.sameName) return 'comparison'
+  return null
 }
 
 export async function fileSHA256(file, subtle = globalThis.crypto?.subtle) {

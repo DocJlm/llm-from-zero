@@ -412,7 +412,15 @@ python3.12 -X utf8 labs/80-model-service/client.py \
 
 本章客户端的30秒不是完整请求从头到尾最多30秒。如果不断收到数据，一次次操作都没超时，整个请求仍可能更久。真正需要总截止时间的应用，要在应用层定义整条任务的deadline，并向下游传递取消；还要规定取消后多久仍未确认时怎样记录。不要随手把服务退出等待时间当成单请求生成限额。
 
-同一客户端还可以用本地 llama.cpp 服务核对这三种结束方式。一次 Qwen3 Q8_0 的 CPU 运行中，普通和流式请求都达到了 128 个输出 token 的上限；第三次在第二个非空内容事件后由客户端主动停读，保存为 `client_stopped`。可以对照归档中的 `nonstream`、`stream` 和 `cancel`，检查收到的原始字节。后面的 vLLM 指标需要在对应引擎上另行采集。[CPU 原始问答与服务记录](/labs/inference-cpu-record/inference-cpu-record.zip)
+### 收到了 [DONE]，传输就完整了吗？ {#stream-ending}
+
+先看[CPU 原始问答与服务记录](/labs/inference-cpu-record/inference-cpu-record.zip)。采集时用的是早一版客户端和本地 llama.cpp 服务。一次 Qwen3 Q8_0 运行中，`nonstream` 和 `stream` 都达到了 128 个输出 token 的上限。`cancel` 在第二个非空内容事件后主动停读，记为 `client_stopped`。后面的 vLLM 指标需要在对应引擎上另行采集。
+
+打开 `stream/response.body`，末尾可以找到 `[DONE]`。它告诉你服务发完了这一串事件。再看 `response-headers.json`，这里 HTTP 用分块方式传输，最后还应有一个长度为零的块。客户端保存的是去掉分块包装的正文，所以单看这个文件，找不到那个块也不能判定丢包。
+
+用包里的 27 份正文在本地分别送给两版客户端，正常重放时两版的状态逐一相同。再单独拿出 25 份没有主动停读的流式响应，保留正文和 `[DONE]`，只故意省掉最后的零长度块。旧版仍把 24 份记为正常停止、1 份记为达到长度上限。现用版对这 25 份都报告读取不完整。
+
+这是人为构造的对照。它说明**相同的回答文字可以对应不同的传输状态**。要判断原来那次调用，还要查当时的客户端和运行记录。下一课可以[亲手对比两个版本](./benchmark#record-client-version)。
 
 ## 9．两个人同时问，为什么还需要排队
 

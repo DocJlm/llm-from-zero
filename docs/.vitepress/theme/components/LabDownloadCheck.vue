@@ -5,7 +5,7 @@ import { data as downloads } from '../data/lab-downloads.data.js'
 import { data as media } from '../data/media-index.data.js'
 import { lookupMaterial } from '../utils/media-index.mjs'
 import MediaSources from './MediaSources.vue'
-import { fileSHA256, MAX_FILE_BYTES, recordedPath } from '../utils/lab-downloads.mjs'
+import { fileSHA256, MAX_FILE_BYTES, recordedPath, noticeScope } from '../utils/lab-downloads.mjs'
 
 const mode = ref('file')
 const preview = ref('')
@@ -25,6 +25,7 @@ const picker = ref(null)
 const field = ref(null)
 const example = computed(() => recordedPath(result.value))
 const source = computed(() => result.value?.pkg || result.value?.sameName)
+const scope = computed(() => noticeScope(result.value))
 const memberLabel = computed(() => {
   if (result.value?.kind !== 'member') return ''
   if (!result.value.name.endsWith('.whl')) return '匹配包内文件'
@@ -181,9 +182,12 @@ async function checkFile(files) {
           <a href="#recorded-paths">怎样分清旧记录和新命令</a>
         </aside>
         <details :key="result.hash">
-          <summary>查来源与许可位置</summary>
+          <summary>{{ scope === 'comparison' ? '查看现用包的说明' : '查来源与许可位置' }}</summary>
+          <div v-if="scope === 'comparison'" class="note">以下说明只对应现用的 {{ source.name }}，不能据此确定所查文件的内容和使用范围。</div>
           <div v-if="result.member?.notice" class="note">内部说明见 {{ result.member.notice }}。</div>
+          <div v-if="scope === 'member'" class="note">以下是外层 {{ source.name }} 的说明。</div>
           <div v-for="note in source.notes" :key="note" class="note">{{ note }}</div>
+          <div v-if="scope === 'source'" class="note"><a href="#pack-contents">哪些包带权重，哪些包能重算评分？</a></div>
           <div class="note">请对照原文确认各份材料的使用范围。<a href="#lab-package-notices">来源与补充文件</a></div>
         </details>
       </template>

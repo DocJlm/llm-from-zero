@@ -130,6 +130,21 @@ const builtSite = import.meta.env.PROD
 
 </details>
 
+### 包里有模型权重，还是只有运行记录？ {#pack-contents}
+
+要核对一次回答得了几分，通常只需题目、回答和评分记录。想让模型重新回答，还得找齐权重和运行程序。先看下载包能帮你完成哪一步。
+
+| 想做的事 | 打开哪一份 | 能拿到什么 |
+| --- | --- | --- |
+| 重算四轮问答 | `inference-cpu-record.zip` | 27 份响应体含 24 次计分请求，另有普通、流式、主动停止各一次。没有模型权重。[核对采集时的客户端](/zh-cn/course/13-inference-deployment/benchmark#record-client-version) |
+| 找出翻译中改错的数字 | `scorer-package-v2.zip` | 8 道题的参考答案、7 条手写回答，标准库即可评分。 |
+| 比较量化前后的输出 | `ptq-package-v1.zip` | 本书小模型的两个 PT 文件、四个量化文件和 16 条输入。[前 8 题与评分包重合](/zh-cn/labs/reservation-translation#shared-questions)。 |
+| 给全部 16 条输出评分 | `translation-source-v1.zip` | 给这 16 题配套的参考答案和评分程序。[按完整包运行](/zh-cn/labs/reservation-translation#score-fusion) |
+
+如果只想动手算一遍，`parallel-pairs.zip` 提供六张配对卡片，`meta-step.zip` 用打印店报价练习一次参数更新。这两项都用本书自编数据，无须下载论文所用的模型。
+
+同样叫“完整 CPU 包”，格子图编辑和纸船转向的包保存了程序、生成的画面与评分记录，没有模型检查点。再看 `indexpool-v1.zip`，里面确实有训练权重，来自本书用合成数据训练的小模型，不能拿去启动 GLM 服务。
+
 ## 网站来源与许可 {#site-credits}
 
 本书原创讲解和图示采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。阅读界面的基础样式、进度与书签功能改编自 Datawhale easy-vibe。本书重新编写课程内容，调整了导航、字号和键盘操作。[easy-vibe 来源版本](https://github.com/datawhalechina/easy-vibe/tree/130e9b75b28b524e8cc74e615fd9733a4e2b330d)

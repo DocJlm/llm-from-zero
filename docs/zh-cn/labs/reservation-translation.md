@@ -220,7 +220,32 @@ python -B -X utf8 audit_entry.py --backend ptq-fusion --model fusion4.qpack --in
 python -B -X utf8 audit_entry.py --backend ptq-fusion --model fusion4.qpack --inputs inputs.jsonl --candidates candidates.jsonl --out my-queue
 ~~~
 
-再执行一次第二条命令。按文件名顺序打开 `my-queue/invocations` 下的三份记录，`new_rows` 依次为 4、12、0。第三次的 `model_loaded` 为假。打开 `responses.jsonl` 可以查生成内容，这个推理包没有评分真值。上一小节的 8 道题与这里的 16 道题也不配对。
+再执行一次第二条命令。按文件名顺序打开 `my-queue/invocations` 下的三份记录，`new_rows` 依次为 4、12、0。第三次的 `model_loaded` 为假。打开 `responses.jsonl` 可以查生成内容，这个推理包没有评分真值。
+
+### 两份题表有多少道相同的题？ {#shared-questions}
+
+评分包有 8 题，量化包有 16 题。两份 `inputs.jsonl` 的摘要不同，能把它们加起来算作 24 题吗？
+
+把两个解压目录分别命名为 `scorer-package-v2` 和 `ptq-package-v1`，各自打开后能直接看到 `inputs.jsonl`。把下面的代码存为两个目录旁边的 `compare_inputs.py`，在这里运行 `python compare_inputs.py`。只需要 Python 标准库。
+
+~~~python
+import json
+from pathlib import Path
+
+def lines(folder):
+    return (Path(folder) / "inputs.jsonl").read_bytes().splitlines()
+
+small = lines("scorer-package-v2")
+large = lines("ptq-package-v1")
+print(len(small), len(large))
+print(small == large[:len(small)])
+print([json.loads(row) for row in small] ==
+      [json.loads(row) for row in large[:len(small)]])
+~~~
+
+输出依次是 `8 16`、`False`、`True`。先按原始字节比，连第一行都不同。再把每行读成一条记录，冒号和逗号旁边多出的空格就不算字段内容了。**评分包的 8 道题恰好是量化包的前 8 道。** 两包合起来只见到 16 道不同的题。
+
+第 7 题的 `qty` 错误来自手写对照，不能算在量化模型头上。评分包的 `truth.jsonl` 也只覆盖前 8 题，不能据此给另 8 题打分。两个目录里的 `audit_entry.py` 内容不同，各用各的。要给全部 16 条生成结果评分，接着用下面的完整包。[查看三个包各自带了什么](/zh-cn/resources/#pack-contents)
 
 ### 用完整代码包把推理与评分接起来 {#score-fusion}
 

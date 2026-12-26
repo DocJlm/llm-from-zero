@@ -51,21 +51,32 @@ SOURCE_ONLY={
     "meta-step.zip":("labs/201-meta-step/README.md",),
     "parallel-pairs.zip":("labs/34-data-pipeline/parallel/README.md",),
 }
+# Re-check the contents and TIPS before keeping these descriptions for a replacement ZIP.
+REVIEWED_SOURCE_DIGESTS={
+    "indexpool-v1.zip":"b82b0462c55eabcfa5b024ba2d2d599a20309051006e3cc6977e48f2274983cd",
+    "inference-cpu-record.zip":"f971c9909e1f49d0287fbe35f9b5d20326c3f19aa2f745b654b0e9c0399797d3",
+    "meta-step.zip":"96ffac9ec9c468aa5889f65e463b771df450f0d34ba0f5c2ac8eb42d7d9b14e8",
+    "parallel-pairs.zip":"b0734a95f37bc2e552b6e5493b71966e58052137b9d17811c2d8d601a303500b",
+    "preserve-edits-complete-cpu-v1.zip":"9728510bc7893249ded94f073ab95d4d90af5c12225df3e1f291cebbdb8a627e",
+    "ptq-package-v1.zip":"42794d108abe109559c3420707d49b1ccd74904a7356f88b18100337b16228f9",
+    "scorer-package-v2.zip":"3cad90d150bd1cebbfd94fc7cba3c815c407d6b14c40201aa250dd3b2a908a46",
+    "turning-boat-complete-cpu-v1.zip":"f65726020e4c1be24ba5d71f7618e0c56edc4b8451b95fe0d3411bc1ec711b56",
+}
 ALONGSIDE={"star-surface-workflow-v1.zip","doorway-assets-v1.zip",
            "doorway-evaluation-v1.zip","translation-source-v1.zip"}
 TIPS={
     "two-counter-source-v2.zip":"Lab158。三个内嵌 ZIP 的 LICENSE.md 都提到来源说明。请保留外层的 THIRD_PARTY_NOTICES.md。",
     MULTI:"Lab114。用安装包内同一组的两个 wheel，核对 SHA256SUMS.json。勿与 Lab96 混用。此条只涉及软件安装包。",
     TEXT:"Lab96。用 dist/ 下的 wheel。它和 Lab114 中的基础 wheel 同名，但文件摘要不同。",
-    "indexpool-v1.zip":"Lab133。用 MANIFEST.json 对照原文件与包内路径。小模型计数不代表所引模型的效果。",
-    "preserve-edits-complete-cpu-v1.zip":"Lab151。格子图、指令与评分来自本书。参考项目与复现范围见 SOURCES.md。",
-    "turning-boat-complete-cpu-v1.zip":"Lab152。纸船像素、任务与评分由本书制作，另见 SOURCES.md。",
+    "indexpool-v1.zip":"Lab133。十个 PT 文件保存合成数据和本书小模型的训练结果，不含 GLM 权重。训练需要 PyTorch 和 NumPy。用 MANIFEST.json 对照包内路径和原文件。独立重启练习另见仓库 labs/133-index-pool/RESTART.md。",
+    "preserve-edits-complete-cpu-v1.zip":"Lab151。格子图、指令与评分由本书制作。包内有程序、运行记录和 4,794 张 PNG，没有模型检查点。参考项目与复现范围见 SOURCES.md。",
+    "turning-boat-complete-cpu-v1.zip":"Lab152。纸船像素、任务与评分由本书制作。包内有程序、运行记录、18,748 张 PNG 和 8 份 GIF，没有模型检查点。参考工作见 SOURCES.md。",
     "star-surface-workflow-v1.zip":"Lab154。五个内嵌 ZIP 与源文件一起保存，查外层 BOOK-LICENSE.txt 和 PACKAGE_README.md。",
-    "ptq-package-v1.zip":"Lab156。量化输入包。数据和程序来源说明见仓库 labs/156-reservation-translation/README.md。",
-    "scorer-package-v2.zip":"Lab156。评分包带参考答案。数据和程序来源说明见仓库 labs/156-reservation-translation/README.md。",
-    "inference-cpu-record.zip":"随书 CPU 运行记录。provenance.json 记录 Qwen3-0.6B-GGUF 和 llama.cpp 版本，不含模型权重。",
-    "meta-step.zip":"Lab201。README.md 区分本书的一维回归例子和引用的 MAML 论文。",
-    "parallel-pairs.zip":"Lab34。README.md 中的 CC 声明指向 LeeDL 上游，书中六张卡片和对照程序另行编写。",
+    "ptq-package-v1.zip":"Lab156。量化包有 16 条输入、候选、两个 PT 文件和四个 qpack，不含 truth.jsonl。前 8 条题面与评分包相同。分目录解压，来源见仓库 labs/156-reservation-translation/README.md。",
+    "scorer-package-v2.zip":"Lab156。评分包带 truth.jsonl 和 7 条手写回答，没有模型权重。8 条题面与量化包的前 8 条相同。分目录解压，来源见仓库 labs/156-reservation-translation/README.md。",
+    "inference-cpu-record.zip":"Lab80、81。CPU 运行记录含 27 份响应体，不含模型权重。provenance.json 记录 Qwen3-0.6B-GGUF 和 llama.cpp 版本。attempt/plan.json 登记的是采集时的 client.py，与现用实验包有别。",
+    "meta-step.zip":"Lab201。README.md 说明一维回归例子的来源。印刷报价和程序由本书编写，MAML 论文提供方法背景，包里没有论文的训练数据。",
+    "parallel-pairs.zip":"Lab34。六张卡片和对照程序由本书编写。README.md 中的 CC 声明指向 LeeDL 上游，包内没有附上游课件。",
     "speech-clock.zip":"LibriSpeech 样本另查 SOURCE-LICENSE.txt。Vassil Panayotov，2014，CC BY 4.0。",
     "model-family-experiments.zip":"Lab24 的八份 Qwen3 配置另有 Apache 2.0 原文和来源清单。",
     "dit-gradients.zip":"Lab110 的软件和参考资料另见包内 licenses/，其中有三份不同的原许可。",
@@ -174,6 +185,8 @@ def inspect(name,expected,book,wheels):
         # Older packages stay in their own ledger. Some have since been enclosed
         # by a newer ZIP that carries the notice at the outer root.
         if filename in SOURCE_ONLY:
+            need(REVIEWED_SOURCE_DIGESTS.get(filename)==expected and filename in TIPS,
+                 filename+" review the package contents before reusing its note")
             for key in sorted(paths):
                 if PurePosixPath(key).suffix.lower() not in {
                     ".txt",".md",".py",".json",".log",".jsonl",".csv",".html",".body",".xml",".yaml",".yml"}:
