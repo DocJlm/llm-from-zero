@@ -4,7 +4,7 @@
 
 **当前处于制作阶段。这个私有仓库用于持续备份进度，尚未完成首版验收。** 仓库公开和 GitHub Pages 上线将在整套内容与网站验收完成后进行。
 
-2026 年 12 月 26 日的[本地站点复核](research/first-edition-review/lab-directory-20261226.md)覆盖 553 篇内容和 7 个导航页。17 编主线共 180 课，另有 103 篇模型专题、152 篇论文与博客带读、117 个独立实验页面和 1 篇资源指南。[实验目录](docs/zh-cn/labs/index.md)还收录了 87 个随课实验，合计可按编号查找 204 个实验。可以从[第一编](docs/zh-cn/course/01-understanding-models/)开始，或沿着 [Qwen3 原文带读](docs/zh-cn/papers/qwen3.md)进入[配套实验](docs/zh-cn/labs/qwen3.md)。
+2026 年 12 月 27 日的[读者版构建和下载核对](research/first-edition-review/unified-20261227.md)覆盖 553 篇内容和 7 个导航页。17 编主线共 180 课，另有 103 篇模型专题、152 篇论文与博客带读、117 个独立实验页面和 1 篇资源指南。[实验目录](docs/zh-cn/labs/index.md)还收录了 87 个随课实验，合计可按编号查找 204 个实验。可以从[第一编](docs/zh-cn/course/01-understanding-models/)开始，或沿着 [Qwen3 原文带读](docs/zh-cn/papers/qwen3.md)进入[配套实验](docs/zh-cn/labs/qwen3.md)。
 
 [逐编审校](research/first-edition-review/README.md)记录各版检查范围，[实验包来源与许可查找表](docs/public/notices/experiment-packages.txt)列出配套材料。[系统方向媒体复核](research/reading/systems-media-reconciliation-20261214.md)另列同图映射、局部查看和未听核项目。[附件与 Notebook 复核](research/reading/systems-supplements-audit-20261214.md)区分正文阅读、文件结构和只核清单的位置。全书审校、资料核对和发布检查仍在进行，最近的进度见[交接记录](HANDOFF.md)。研究和实验目录也包含在写草稿。
 
@@ -26,6 +26,16 @@ python labs/01-one-parameter/train.py --steps 5 --rate 0.1 --input 3
 第一次预测 **5.625** 支，第二次是 **5.8125** 支。每盒的估计从 1.875 支变到 1.9375 支，离 2 还差一小段。程序给出的连续数值让我们能看清这段差距。要是把两次结果都四舍五入到整支，这一步的变化就看不见了。
 
 打开[实验讲解](docs/zh-cn/labs/one-parameter.md)对照每一行。还没学过终端，也可以先用纸笔复算。完整仓库包含大量实验结果和制作记录，单做这个练习不用下载整个仓库。
+
+### 下载的文件解压不了，先查什么
+
+如果下载的是名为 `first-four-labs.zip` 的文件，在它所在的文件夹打开终端。下面这条命令只读文件，打印字节数和一串用来比对内容的字符。
+
+```sh
+python -c "from pathlib import Path; import hashlib; b=Path('first-four-labs.zip').read_bytes(); print(len(b), hashlib.sha256(b).hexdigest())"
+```
+
+在[随书校验表](docs/public/labs/archive-checksums.txt)里找 `labs/first-four-labs/first-four-labs.zip` 这一行，对比开头的 64 个字符。小包很容易与整个仓库的 ZIP 混淆，两个文件都有可能解压成功。先确认下载的名称和版本，再看摘要是否一致。
 
 ## 文件在哪里
 
@@ -68,6 +78,16 @@ npm run dev
 ```sh
 node scripts/verify-video-export.mjs --fetch
 ```
+
+### 已经克隆了仓库，怎样核对保存的实验结果
+
+例如第 94 号实验里，同一次工作进程的输出在三处留有记录。要查这三处能否对上，在仓库根目录运行下列命令。需要 Git 和 Python 3.10 或更新版本。
+
+```sh
+python -B -X utf8 scripts/verify-records.py
+```
+
+程序显示检查的提交号和文件数。它读取 Git 中已提交的内容，能在本地已有这些对象的情况下离线检查，不需要把文件全部展开。尚未提交的编辑不在这次检查内。只有实验 ZIP 时请按包内说明操作。详见[为什么有两种校验值](research/first-edition-review/active-records-20261227.md)。
 
 ## 进度备份
 
