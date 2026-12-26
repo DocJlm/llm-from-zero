@@ -19,6 +19,9 @@ goals:
   - 说明局部变量与修改传入对象的区别
   - 将校验、统计和显示分开，并检查空记录与无效字段
 sources:
+  - title: Python 表达式与布尔运算
+    url: https://docs.python.org/3.13/reference/expressions.html#boolean-operations
+    version: Python 3.13，短路求值和返回的操作数
   - title: Python 分数运算
     url: https://docs.python.org/3.13/library/fractions.html
     version: Python 3.13，整数对、十进制字符串和浮点数三种构造方式
@@ -148,6 +151,42 @@ for row in [first, second]:
 ~~~
 
 两行都是 `0.8`。Python 从 3.7 起保证字典按插入顺序遍历。给已有的键换一个值，位置不变。删掉再加回来，它就到了末尾。[字典的顺序规则](https://docs.python.org/3.13/library/stdtypes.html#mapping-types-dict)解释了这两种操作。以后把一条记录变成模型输入，也要先约定每个位置放哪个字段。
+
+### 一道也没答对，为什么屏幕上写着“未填”？ {#zero-or-missing}
+
+小林做了十道题，一道也没答对。小周还没有交练习。老师要知道谁需要讲解错题。假如两人名下都写着“未填”，老师就找不到小林了。
+
+先运行这段只负责显示的代码。为了看清区别，先从记录里取出答对数，存在 `score` 里。
+
+~~~python
+record = {"learner": "小林", "correct": 0}
+score = record.get("correct")
+print(score or "未填")
+~~~
+
+屏幕上会出现 `未填`。这里的 `or` 先看左边。在需要判断真假的地方，数字 0 和 `None` 都算假，所以两者都会让 Python 去取右边的文字。如果左边是 8，Python 就直接把 8 交给 `print`，跳过右边。这种只在有需要时才算下一项的做法叫**短路求值**。
+
+想保留零分，先明确哪种情况要显示“未填”。这张临时名单把没有 `correct` 字段和已经填了 `None` 都当作还没有成绩。把刚才那行打印改成一次明确的判断。
+
+~~~python
+for record in [{"correct": 0}, {}, {"correct": None}, {"correct": 8}]:
+    score = record.get("correct")
+    if score is None:
+        print("未填")
+    else:
+        print(score)
+~~~
+
+预期四行依次是 `0`、`未填`、`未填`、`8`。如果还要分清中间两条，就在取值前检查 `"correct" in record`。后面的正式统计要求每条记录都通过校验，不能把未填的成绩混进去。
+
+<details class="check-question">
+<summary>把 0 改成带引号的 "0"，原来那行代码会显示什么？</summary>
+
+会显示 `0`。这次传给打印的是一段非空文字，判断时算真。去掉引号，才是整数零。两次显示得很像，实际类型可以用 `print(type(score))` 区分。改成字符串会让后面的题数校验失败。
+
+到了[检索评测的四道题](/zh-cn/course/15-applications/retrieval-answer-evaluation#recall-denominator)，你还会同时看到数字零、文字里的零和空值。漏掉一个零，平均分就会变。
+
+</details>
 
 ## 多条记录仍然放进列表
 

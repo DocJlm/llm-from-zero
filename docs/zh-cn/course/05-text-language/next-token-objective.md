@@ -19,6 +19,9 @@ goals:
   - 区分损失mask、因果mask、文档隔离与输入padding
   - 用小计算检查被忽略位置的梯度和一次真实参数更新
 sources:
+  - title: Python 内置函数 zip
+    url: https://docs.python.org/3.13/library/functions.html#zip
+    version: Python 3.13，按较短序列终止和 strict 参数
   - title: Datawhale 消融作业的因果窗口数据集
     url: https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment1-basics/Assignment1_Ablations/SiLU_train.py
     version: 固定提交 3afe8d3，CausalMemmapDataset 及默认 context_length
@@ -85,6 +88,37 @@ for t in range(len(inputs)):
 本章的 `CrossEntropyLoss` 不会替你移动标签。某些更高层模型接口会在内部错位；使用时必须查清合同，否则外面移一次、里面再移一次，就会跳过一个目标。
 
 如果不加BOS而直接用 `[258,65,EOS]` 构造错位数组，那么能训练258→65和65→EOS，却没有训练第一个258的概率。它不一定是程序错误，但目标已不同。本实验采用BOS，使首token也被纳入。
+
+### 少写一个结束标记，为什么程序还能跑？ {#last-target}
+
+先把张量换回普通列表。读到最后一个正文编号 65 时，我们希望模型学会接下来可以结束。下面哪一行打印的配对没有给它这次机会？
+
+~~~python
+sequence = [260, 258, 65, 256]
+inputs = sequence[:-1]
+targets = sequence[1:]
+short_targets = sequence[1:-1]
+
+print(list(zip(inputs, targets)))
+print(list(zip(inputs, short_targets)))
+~~~
+
+`sequence[1:]` 从下标 1 读到最后，包含 256。`sequence[1:-1]` 把最后一个位置当作停止处，停在它之前。第一行末尾有 `(65, 256)`，第二行只剩前两对。`zip` 默认在较短的一边用完时就停止，所以连左边多出的 65 也看不到了。
+
+在 Python 3.10 或更新版本中，可以让 `zip` 检查两边是否同时用完。把这一行加在上面代码的末尾。
+
+~~~python
+print(list(zip(inputs, short_targets, strict=True)))
+~~~
+
+这里预期看到 `ValueError`。外层的 `list` 会尝试取完所有配对，这才让长度差暴露出来。
+
+<details class="check-question">
+<summary>把两边都截短到两项，严格检查就够了吗？</summary>
+
+用 `list(zip(inputs[:2], short_targets, strict=True))` 试试。长度相同，程序能顺利走完，结束标记依旧没被预测。在本节这个**单篇、未补齐**的例子里，还应核对共有 `len(sequence) - 1` 对，第一个输入是 BOS，最后一个目标是 EOS，再逐项核对位置。只有 BOS 和 EOS 的空文档也应当留下一对。
+
+</details>
 
 ## 为什么一个长序列可以变成许多分类题
 

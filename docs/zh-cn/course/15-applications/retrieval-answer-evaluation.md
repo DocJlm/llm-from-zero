@@ -28,6 +28,9 @@ goals:
   - 设计保留原始记录的oracle、去证据和无答案题对照
 code: labs/92-rag-evaluation/README.md
 sources:
+  - title: Python 内置类型的真值判断
+    url: https://docs.python.org/3.13/library/stdtypes.html#truth-value-testing
+    version: Python 3.13，数字零、空值与非空字符串
   - title: Datawhale，llm-cookbook 必修四的向量库、检索与配套讲义
     url: https://github.com/datawhalechina/llm-cookbook/tree/92440ede735a6c450228cb924a5ee488a6ae6415/content/必修四-LangChain%20Chat%20with%20Your%20Data
     version: 固定提交 92440ed。对照第四、五章的保存输出、两份归档表和三份中文 PDF 的 21 页，未重新调用检索服务。
@@ -50,6 +53,7 @@ sources:
 
 <script setup>
 import EvidenceSlots from '../../../.vitepress/theme/components/EvidenceSlots.vue'
+import RecallDenominator from '../../../.vitepress/theme/components/RecallDenominator.vue'
 import PrecisionSteps from '../../../.vitepress/theme/components/PrecisionSteps.vue'
 </script>
 
@@ -335,6 +339,20 @@ H03则只有两份已判断为不相关的记录。按本章约定，P@3为0，R
 尚未标注的H05不能冒充H03。它先留下待补标签的状态；另算未判断按0贡献的政策对照时，也保留原始null标签。重复ID的H06、宇宙外ID的H07分别拒绝。拒绝记录仍在报告中，不从输入总数里消失。
 
 一次请求若根本没有完成检索，不能用空列表替它伪造一次“已完成但无命中”的运行。先说明运行覆盖和失败数，再说明哪些题适用于哪项指标；这样一张平均表才不会把不同故障揉成同一个0。
+
+#### 丢掉一个零，平均分会高多少？ {#recall-denominator}
+
+刚才只算了 H01 和 H02，宏平均是 5/6。现在把 H03 和 H04 一起交给评分程序。H03 没有相关项，召回率没有定义。H04 明明有三份相关材料，却一份也没找回来。**这道得零分的题也要占一份。**
+
+先保留下面四个勾。切换到“只留真值”，看哪一行从算式里消失。再试“空值补零”，这次多算了谁？
+
+<RecallDenominator />
+
+按本节约定，三道有相关项的题等权，结果是 $(2/3+1+0)/3=5/9$。漏掉 H04 后，平均分回到了 $5/6$，比应该报告的值高了 $5/18$，约 **27.8 个百分点**。检索榜单一项都没变。反过来，给 H03 补一个零会把分母改成 4，得到 $5/12$。
+
+只勾 H03 试一遍。按原约定，这时没有一道能计算召回率的题，平均值也应为空。再单独勾 H04，平均值才是 0。若想看 Python 为什么会把它们一起筛掉，回看[零分和未填](/zh-cn/course/02-computer-python/functions-and-dictionaries#zero-or-missing)，或[直接从 Lab92 报告复算](#read-recall-records)。
+
+原报告的 `math_aggregation` 明确只选 H01 和 H02。这里的四题对照另选了范围，没有改写原报告。
 
 ### 3.5 第一份都找对了，平均精度为什么还会变 {#average-precision}
 
@@ -720,14 +738,14 @@ R2缺batch的案例只保留原记录：更新8次，batch未记录。把参考�
 
 本章实验在`labs/92-rag-evaluation`。它使用Python标准库，读取Lab90已经保存的检索输出、Lab91已经保存的资料包与作者响应，再计算本章定义的指标和判读汇总。默认路径不加载模型、分词器或自动裁判，也不需要模型权重目录。
 
-在仓库根目录打开终端，使用Python 3.10或更新版本：
+解压后进入 `application-retrieval`，确认能看到 `labs` 和 `research`。如果你有整份仓库，可以直接从仓库根目录开始。用 Python 3.10 或更新版本运行下面两行。
 
 ```powershell
 python -X utf8 -B -m unittest discover -s labs/92-rag-evaluation -p test_evaluate.py -v
 python -X utf8 -B labs/92-rag-evaluation/evaluate.py --output results/my-run
 ```
 
-第一行运行行为检查；第二行把报告写入本Lab下的新目录`results/my-run`。`-X utf8`让这次Python进程明确采用UTF-8文本模式，`-B`避免产生字节码缓存文件。终端必须位于仓库根目录，否则这两条相对路径找不到文件。
+第一行运行行为检查；第二行把报告写入本Lab下的新目录`results/my-run`。`-X utf8`让这次Python进程明确采用UTF-8文本模式，`-B`避免产生字节码缓存文件。两条命令都从能看见这两个子目录的位置执行。
 
 输出目录已经存在时，程序会拒绝覆盖。换一个新目录名即可保留两次结果，不能先把旧报告删掉再假装它从未存在。项目随书保存的`results/reference-v1`是本次实际离线运行的结果。
 
@@ -820,6 +838,49 @@ C01–C03在k=3时的真实保存读数为：
 这张表在这三道作者题上说明了实际保存的次序差异。它不支持“某通路对所有知识问答更好”的结论。重排榜和最终榜在k=3相同，是因为此处最终返回本来就截取重排前三项；当k=6时，最终榜仍只有三项，不会自动恢复被截掉的记录。
 
 `responses`分别保留机械状态、人工判读是否适用、支持分数、限制说明和任务结论。`controls`只保留24个设计臂的校验结果。`math_cases`与`math_policy_variants`保存十个抽象算例及两种明确命名的政策变体。把这些对象放在同一报告里，目的是让读者追踪各层，而不是把它们当成同一种模型样本求平均。
+
+#### 从报告里分清 0、"0" 和 null {#read-recall-records}
+
+从上面的下载包进入能看见 `labs` 和 `research` 的目录。在这里新建 `read_recall.py`，运行 `python -X utf8 read_recall.py`。这次用的是手算题 `math_cases`。先按题号限定 H01 至 H04，再在每道题中找 `k` 等于 3 的那一行。若想检查自己刚生成的报告，把路径里的 `reference-v1` 换成 `my-run`。
+
+~~~python
+import json
+from fractions import Fraction
+from pathlib import Path
+
+path = Path("labs/92-rag-evaluation/results/reference-v1/report.json")
+report = json.loads(path.read_text(encoding="utf-8"))
+cases = {case["case_id"]: case for case in report["math_cases"]}
+scores = []
+
+for key in ["H01", "H02", "H03", "H04"]:
+    rows = cases[key]["results"]
+    row = next(item for item in rows if item["k"] == 3)
+    recall = row["recall"]
+    value = recall["float"]
+    text = recall["fraction"]
+    print(key, repr(value), repr(text))
+    if value is not None:
+        scores.append(Fraction(text))
+
+print(len(scores), sum(scores) / len(scores) if scores else None)
+~~~
+
+末三行应该是
+
+~~~text
+H03 None None
+H04 0.0 '0'
+3 5/9
+~~~
+
+`repr` 让字符串两边的引号显出来。JSON 的 `null` 读进 Python 会得到 `None`。H04 同一行同时保存了浮点数 `0.0` 和分数字符串 `'0'`。先用数值字段判断有没有成绩，再用分数字符串精确求和。
+
+把条件改为 `if value:`，末行会变成 `2 5/6`。再换成 `if text:`，又得到 `3 5/9`，因为 `'0'` 不是空字符串。后一种写法碰巧保住了零分，数据格式换成数字就会失效。最好把“有分数才算”写成明确的空值判断。
+
+最后的 `if scores` 检查列表里有没有元素。若列表只装了一个零，它仍是非空列表，平均数也能正常算出 0。
+
+这里挑出的四道题都有评分结果，也都计算了 `k=3`。H05 尚缺标注，H10 的报告只算到第一名。不能把它们直接塞进这段循环，或给没找到的行补个零。
 
 ### 7.5 遇到拒绝状态，先修对应对象
 
