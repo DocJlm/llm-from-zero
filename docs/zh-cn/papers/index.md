@@ -9,6 +9,12 @@ outline: false
 
 # 论文与博客带读
 
+一条曲线升高了，是方法更好，还是用了更多数据？先选一篇，找到作者做比较时固定的条件。
+
+<ContentDirectory kind="paper">
+
+::: details 第一次读论文，先查哪几项？
+
 一张曲线往上走，可能说明方法有效，也可能只是模型更大、数据更多或评测条件不同。读论文，就是把这些可能性逐一分清楚。
 
 带读会从作者的问题开始，解释方法和关键公式，再检查基线、图表、消融和附录。能对应到源码的地方会指出具体位置；作者的解释、实验直接支持的结论和仍需验证的推测会分别说明。
@@ -20,6 +26,10 @@ outline: false
 读[TinyStories原文](./tinystories)，沿生成材料、评分、重叠与神经元图，判断每项观察能支持多大的结论。
 
 在 [MiMo-V2.6 图 13](./mimo-v2-6#fixed-prefix)里沿一次学生错答区分固定历史与新续写，再看两张表分别给哪次训练计数和打分。
+
+:::
+
+::: details 训练、奖励与推理
 
 从[原始GLM](./glm)把缺词句子变成输入、标签与位置编号，再检查多层信息路径和论文比较条件。
 
@@ -34,6 +44,10 @@ outline: false
 [GLM-5带读](./glm5)比较重要性权重是否求导，拆开硬mask、PPO和CISPO。
 
 [Bebop带读](./bebop)从残差校正检查接受率目标、条件前缀与熵的适用边界。
+
+:::
+
+::: details 稀疏注意力、声音与视频
 
 [MiniMax‑01带读](./minimax01)从三步状态、分块与信息丢失反例，读到长上下文训练与评测分母。
 
@@ -51,6 +65,10 @@ outline: false
 
 [MaxProof带读](./maxproof)从共同盲点和局部修补，追到候选池、比较括号与最终选择。
 
+:::
+
+::: details 混元系列的报告与源码
+
 [Hunyuan-Large带读](/zh-cn/papers/hunyuan-large)沿来源、归一化、存储和损失的调用链，检查报告与发布实现各自支持什么结论。
 
 [A13B带读](/zh-cn/papers/hunyuan-a13b)把报告版本、训练阶段、模式边界和表格分母逐项对齐。
@@ -63,10 +81,10 @@ outline: false
 
 [OCR1.0](/zh-cn/papers/hunyuan-ocr10)从不同任务奖励入手；[OCR1.5](/zh-cn/papers/hunyuan-ocr15)继续看异常拼写、训练分母和长输出草稿。
 
-
 继续阅读：[混元图像家族](/zh-cn/models/hunyuan-image)、[HunyuanDiT带读](/zh-cn/papers/hunyuan-dit)、[Image 3.0带读](/zh-cn/papers/hunyuan-image30)与[改一格，留住其他格](/zh-cn/labs/preserve-edits)。先备概念见[潜空间生成](/zh-cn/course/16-multimodal/latent-image-generation)、[Diffusion Transformer](/zh-cn/course/16-multimodal/diffusion-transformer)、[flow matching](/zh-cn/course/16-multimodal/flow-matching)与[统一多模态](/zh-cn/course/16-multimodal/unified-multimodal)。
-
 
 继续阅读：[混元视频模型](/zh-cn/models/hunyuan-video)、[HunyuanVideo带读](/zh-cn/papers/hunyuan-video)、[Video 1.5带读](/zh-cn/papers/hunyuan-video15)与[纸船转弯实验](/zh-cn/labs/turning-boat)。先备概念见[视频生成](/zh-cn/course/16-multimodal/video-generation)、[视频时间证据](/zh-cn/course/16-multimodal/video-time-evidence)与[Flow Matching](/zh-cn/course/16-multimodal/flow-matching)。
 
-<ContentDirectory kind="paper" />
+:::
+
+</ContentDirectory>

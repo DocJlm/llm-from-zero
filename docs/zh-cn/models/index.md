@@ -9,6 +9,12 @@ outline: false
 
 # 模型家族专题
 
+想看看模型怎样长大？用 [Pythia 的训练检查点](./pythia)，比较同一句话在不同时刻的预测。
+
+<ContentDirectory kind="model">
+
+::: details 该从哪个家族开始？
+
 同样是语言模型，研究者要解决的问题可能很不一样：有人希望在有限显存里运行，有人关心长文本，有人想观察能力是在训练的哪一步出现的。
 
 读专题时，先看它要回答什么问题，再看架构、数据和训练方法如何配合。参数量只描述了模型的一部分；比较结果还要检查数据量、计算量、后训练方式和评测条件。没有公开的细节会保留为未知。
@@ -35,6 +41,10 @@ outline: false
 
 [gpt-oss](./gpt-oss) 则把低比特权重的问题摆到了眼前：32个数怎样装进17字节，为什么只选4个专家仍要保存全部专家，以及滑动窗口为何不一定减少当前程序的缓存分配。
 
+:::
+
+::: details 从 TinyStories 到 GLM
+
 从[TinyStories](./tinystories)区分模型名称、结构容量与发布文件身份，并把小模型的故事任务放回明确的研究范围。
 
 [ChatGLM到2024 GLM-4](./chatglm-glm4)把双语对话、KV分组、长窗口与工具格式串起来；先认清固定发布版本，再比较资源和评测。
@@ -46,6 +56,10 @@ outline: false
 [GLM-5](./glm5)从长任务的等待、概率与版本记录，连接注意力设计与异步训练。
 
 [GLM 5.1到5.2](./glm51-glm52)把长任务预算、跨层索引和MTP加速接在一起。
+
+:::
+
+::: details 从长文本到声音与视频
 
 [MiniMax‑01](./minimax01)把线性状态、softmax历史缓存与视觉位置预算放在一起，分清长窗口与找对答案。
 
@@ -63,6 +77,10 @@ outline: false
 
 [MiniMax Speech](./minimax-speech)从参考声音和目标内容的隔离，讲到可学习条件、潜在密度和评测取舍。
 
+:::
+
+::: details 混元家族的文字、图片与视频
+
 [混元Large](/zh-cn/models/hunyuan-large)把总参数、路由容量和跨层缓存分别算清，再核对公开源码实际怎样保存历史。
 
 [混元Dense](/zh-cn/models/hunyuan-dense)核对同名版本与显式头维；[A13B](/zh-cn/models/hunyuan-a13b)继续比较64选8、快慢模式与完整参数账。
@@ -75,10 +93,10 @@ outline: false
 
 [混元文字视觉](/zh-cn/models/hunyuan-ocr)把通用看图问答与OCR1.0/1.5分开，追踪字形、空间位置、结构和忠实转写。
 
-
 继续阅读：[混元图像家族](/zh-cn/models/hunyuan-image)、[HunyuanDiT带读](/zh-cn/papers/hunyuan-dit)、[Image 3.0带读](/zh-cn/papers/hunyuan-image30)与[改一格，留住其他格](/zh-cn/labs/preserve-edits)。先备概念见[潜空间生成](/zh-cn/course/16-multimodal/latent-image-generation)、[Diffusion Transformer](/zh-cn/course/16-multimodal/diffusion-transformer)、[flow matching](/zh-cn/course/16-multimodal/flow-matching)与[统一多模态](/zh-cn/course/16-multimodal/unified-multimodal)。
-
 
 继续阅读：[混元视频模型](/zh-cn/models/hunyuan-video)、[HunyuanVideo带读](/zh-cn/papers/hunyuan-video)、[Video 1.5带读](/zh-cn/papers/hunyuan-video15)与[纸船转弯实验](/zh-cn/labs/turning-boat)。先备概念见[视频生成](/zh-cn/course/16-multimodal/video-generation)、[视频时间证据](/zh-cn/course/16-multimodal/video-time-evidence)与[Flow Matching](/zh-cn/course/16-multimodal/flow-matching)。
 
-<ContentDirectory kind="model" />
+:::
+
+</ContentDirectory>

@@ -7,7 +7,17 @@ order: 4
 outline: false
 ---
 
+<script setup>
+import courseLabs from '../../.vitepress/theme/data/course-labs.json'
+</script>
+
 # 实验手册
+
+在 CPU 上[训练一个参数](./one-parameter)，看预测怎样接近正确答案。随课实验的链接会直接带你到课文里的操作位置。
+
+<ContentDirectory kind="lab" :companions="courseLabs">
+
+::: details 先做哪一个实验？
 
 没有 GPU 也可以开始。先[训练一个参数](./one-parameter)，再[数清模型参数](./count-model-parameters)，接着[比较真实模型的训练检查点](./checkpoint-observer)。这三个实验分别回答：训练改了什么、模型有多大、训练过程怎样影响预测。
 
@@ -31,6 +41,10 @@ outline: false
 
 把图像与声音接回学习任务时，继续做[可以回看原件的证据笔记](./multimodal-evidence-assistant)，从安装和逐句审核走到换版、撤权与原保存回执。
 
+:::
+
+::: details 怎样把实验做成一份研究？
+
 准备独立研究时，先用[同一份题表核对平均对象和未决结果](./research-question)，再决定实际模型比较的条件。
 
 用[七条待核句与算术练习](./evidence-reading)完成一份可回查的原文阅读记录。
@@ -50,6 +64,10 @@ outline: false
 用[Lab123新材料助手实验](./assistant-research)回看实际选择记录，在新目录完成有限保存重开，并设计CPU至多GPU研究。
 
 用[Lab124报告练习](./research-reporting)区分数值相符与推论成立，按真实记录修改摘要并补齐数据、模型和系统说明。
+
+:::
+
+::: details 小模型、权重与推理机制
 
 用[Lab125](./tinystories-audit)在CPU上核参数与测量口径，再按完整协议设计单卡和多卡研究。
 
@@ -77,6 +95,10 @@ outline: false
 
 [Lab140：因果选块](./sparse-blocks)用原创修订档案、严格CSR和CPU梯度恢复检查证据完整性。
 
+:::
+
+::: details 音画、推理与多模态
+
 [Lab141：音画条件与布局](./av-layout)用原创小车世界检查素材顺序、时钟、两模态梯度与恢复。
 
 [Lab142：层次音乐实验](./music-hierarchy)用原创动机、训练集RVQ与小模型检查深度因果性和跨窗裁切。
@@ -97,10 +119,10 @@ outline: false
 
 [Lab150](/zh-cn/labs/faithful-cells)用原创像素卡片验证完整CPU训练、草稿确认、状态恢复与独立含失败评分。
 
-
 继续阅读：[混元图像家族](/zh-cn/models/hunyuan-image)、[HunyuanDiT带读](/zh-cn/papers/hunyuan-dit)、[Image 3.0带读](/zh-cn/papers/hunyuan-image30)与[改一格，留住其他格](/zh-cn/labs/preserve-edits)。先备概念见[潜空间生成](/zh-cn/course/16-multimodal/latent-image-generation)、[Diffusion Transformer](/zh-cn/course/16-multimodal/diffusion-transformer)、[flow matching](/zh-cn/course/16-multimodal/flow-matching)与[统一多模态](/zh-cn/course/16-multimodal/unified-multimodal)。
-
 
 继续阅读：[混元视频模型](/zh-cn/models/hunyuan-video)、[HunyuanVideo带读](/zh-cn/papers/hunyuan-video)、[Video 1.5带读](/zh-cn/papers/hunyuan-video15)与[纸船转弯实验](/zh-cn/labs/turning-boat)。先备概念见[视频生成](/zh-cn/course/16-multimodal/video-generation)、[视频时间证据](/zh-cn/course/16-multimodal/video-time-evidence)与[Flow Matching](/zh-cn/course/16-multimodal/flow-matching)。
 
-<ContentDirectory kind="lab" />
+:::
+
+</ContentDirectory>

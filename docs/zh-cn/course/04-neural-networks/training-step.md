@@ -210,6 +210,14 @@ print("正确 MSE：", round(residual.square().mean().item(), 6))
 
 ## 重复一百次，仍然是同一组操作
 
+同一步里为什么有两个损失？先对照 `weight` 和 `bias` 读 `loss`，再对照 `weight_after` 和 `bias_after` 读 `loss_after`。步号从 0 开始。把 `step` 为 0 的更新后参数和 `step` 为 1 的更新前参数放在一起，看看它们能不能对上。
+
+[下载第四编 CPU 实验包](/labs/neural-networks/neural-networks-v1.zip)，按[第 402 课](./torch-tensors)准备环境。解压后，在能看到 `labs` 文件夹的那一层，用已安装 PyTorch 的 Python 运行下面这条命令。
+
+~~~sh
+python -X utf8 labs/13-modules-and-training/modules_training.py
+~~~
+
 每次更新后，要用新参数再做一次前向，建立这一轮的计算图，得到这一轮的梯度。下面的代码可以独立保存并运行，不需要先运行前面的代码块。
 
 ```python

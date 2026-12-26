@@ -142,6 +142,14 @@ $\epsilon$ 是防止分母过小的小正数，本章为 $10^{-8}$，位于平�
 
 ## 运行指定梯度，检查每一步的数值
 
+先不看最终损失。挑一个参数，逐步对照输入的梯度、优化器留下的状态和参数变化量。两个优化器拿到相同的梯度，步子也一定一样大吗？
+
+[下载第四编 CPU 实验包](/labs/neural-networks/neural-networks-v1.zip)，按[第 402 课](./torch-tensors)准备环境。解压后，在能看到 `labs` 文件夹的那一层，用已安装 PyTorch 的 Python 运行下面这条命令。
+
+~~~sh
+python -X utf8 labs/15-batches-loss-optimization/batches_loss_optimization.py
+~~~
+
 以下代码没有拟合数据集，直接给 `.grad` 填入指定梯度，专门观察优化器。实际训练中这一步应由 `loss.backward()` 产生。
 
 ```python
