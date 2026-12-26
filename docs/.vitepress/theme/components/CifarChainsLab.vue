@@ -39,10 +39,10 @@ const difference = computed(() => lesson.display_float_mean_absolute_difference[
   </div>
   <p>样本 {{ slot }} 的起点种子为 {{ cards[0].row.seed }}。最终两张 DDIM 图在 0 到 1 的显示尺度上，取整前每个颜色分量平均相差 {{ difference.toFixed(5) }}，从 PNG 读回后为 {{ differenceFromPNG(snapshots.pixelSums[slot]).toFixed(5) }}。</p>
   <button class="source-toggle" type="button" :aria-expanded="showSources" @click="showSources = !showSources">
-    {{ showSources ? '收起' : '查看' }}当前画面对应的数组
+    {{ showSources ? '收起' : '查看' }}数组位置
   </button>
   <div v-if="showSources" class="snapshots">
-    <p>在每条路线的 <code>slot-0{{ slot }}/states.npz</code> 中找下列数组。右侧列出数组原始字节的 SHA-256 前 12 位，供你定位。</p>
+    <p>每条路线都打开 <code>slot-0{{ slot }}/states.npz</code>。用数组名找数据，再比对原始字节的 SHA-256 前 12 位。</p>
     <dl aria-live="polite">
       <div v-for="card in cards" :key="card.route" class="route-source">
         <dt>{{ card.label }}</dt>
@@ -55,7 +55,7 @@ const difference = computed(() => lesson.display_float_mean_absolute_difference[
         <dd class="digest">{{ card.digest }}</dd>
       </div>
     </dl>
-    <a href="#which-state">怎样在记录中找到这一行？</a>
+    <a href="#which-state">怎样找到对应记录？</a>
   </div>
   <details>
     <summary>查看最终图在五万张训练图中的最近邻</summary>
@@ -77,7 +77,8 @@ const difference = computed(() => lesson.display_float_mean_absolute_difference[
 .controls label{display:grid;gap:.2rem;font-weight:600}
 select{border:1px solid var(--vp-c-divider);border-radius:.25rem;background:var(--vp-c-bg-soft);color:var(--vp-c-text-1);padding:.25rem .5rem}
 .images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1rem 0}
-figure{margin:0}figcaption{display:grid;line-height:1.35;gap:.25rem;margin-bottom:.4rem}
+figure{margin:0;display:flex;flex-direction:column}
+figcaption{flex:1;display:flex;flex-direction:column;justify-content:space-between;line-height:1.35;gap:.25rem;margin-bottom:.4rem}
 figcaption span{font-size:.85rem}
 figure img{display:block;width:100%;max-width:170px;height:auto;aspect-ratio:1;image-rendering:pixelated}
 .source-toggle{font:inherit;color:var(--vp-c-brand-1);font-weight:600;text-align:left;min-height:44px}
@@ -90,6 +91,7 @@ figure img{display:block;width:100%;max-width:170px;height:auto;aspect-ratio:1;i
 .route-source dt{font-weight:600}
 .route-source dd{margin:0}
 .route-source code{margin-right:.45em}
+.route-source dd span{display:inline-block;max-width:100%;text-wrap:balance}
 .digest{font-family:var(--vp-font-family-mono);font-size:.93em;user-select:all}
 @container (min-width: 30em){.route-source{grid-template-columns:minmax(0,1fr) auto}.route-source dt{grid-column:1 / -1}.digest{align-self:end}}
 .scroll{max-width:100%;overflow-x:auto}

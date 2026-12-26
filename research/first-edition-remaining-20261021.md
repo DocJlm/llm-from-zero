@@ -1,5 +1,9 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-27 从同一份下载回到课堂步骤
+
+[24 包指定步骤](first-edition-review/reader-runs-20261227.md)已有对应记录。私有输入 f4b246ed6 的[整站分包](first-edition-review/reader-runs-20261227-site.md)与后续四档版式复测分开记录。正式统一候选需要包括最终版式。[入门课随堂练习](reading/p2s-conditions-20261227.md)有讲义与学员笔记的对应，未据此增加外部作业原题的阅读数，未对外发布。
+
 ## 2026-12-27 原目录和新入口
 
 [制作路径](first-edition-review/relocation-20261226.md)已对回 37 处来源。三份解压对照外再核了[两条入口](first-edition-review/relocation-20261226-reports.md)。[下载页及站内核查](first-edition-review/recorded-paths-20261226.md)对应私有输入 7779a6171，临时目录已释放。24 包有逐项的路径说明和例子，实跑只覆盖所列五条入口。未改写历史记录。仍须将新改动纳入最终统一候选，完成受限外部原件的核验、公开发布及线上检查。
