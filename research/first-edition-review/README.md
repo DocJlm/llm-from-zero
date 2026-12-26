@@ -1,5 +1,7 @@
 # 首版逐编审校
 
+2026-12-27 [两版助手掩码、一次生成的输入位置](smollm-switches-20261227-site.md)对应作者提交 ceb4f79ea。逐格核标签、误删与移位，比较 32 组浏览器状态。配套[两套 Transformers 版本的 CPU 验证](../reading/smollm-switches-20261227.md)。
+
 2026-12-27 [1,844 次提交的读者候选](edition-sync-20261227.md)从作者 1a202b1ae 接至 fc5651e40。已在同一构建上复查导航、模型专题路线、实验包、阅读进度、搜索和本地传输，另核 Git 分段边界。未发布。
 
 2026-12-27 [模型家族和专用任务的查阅表](approved-models-20261227.md)对照 103 篇专题、29 组代表带读和实验。[命令覆盖、样本顺序与分母](loaded-counts-20261227.md)关联[上游网页和作业](../reading/datawhale-sites-20261227-review.md)。[整站核查](loaded-counts-20261227-site.md)对应私有 6b86facae，包含修正后的 Qwen 配色与站点图标。

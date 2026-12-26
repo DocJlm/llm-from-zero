@@ -1,5 +1,9 @@
 # 首版剩余范围：按批准规格核当前入口
 
+## 2026-12-27 SmolLM3 的来源与实际行为
+
+[指令版模板和配置](reading/smollm-switches-20261227.md)复核了 11 个文件位置，区分单独加载生成配置与只从模型配置初始化。[成品页检查](first-edition-review/smollm-switches-20261227-site.md)已核本次四页改动。模型专题中的日期指第三代本次复核范围。其它家族与采用材料仍须按各自原始证据核对版本、许可和使用条件。作者增量已预查至 ceb4f79ea，尚未接回统一读者提交。
+
 ## 2026-12-27 目录与全文范围
 
 [侧栏链接的逐项核对](reading/datawhale-entries-20261227.md)覆盖六个固定站点，另查四个示例的静态入口。[十二份数学材料](reading/datawhale-entries-20261227-math.md)含五幅图与五个自行计算的检查。站外课表、原件和版本差异继续按[外部材料台账](reading/foundations-external-access.md)处理，保留授权范围。读者库增量从作者 1a202b1ae 之后继续。

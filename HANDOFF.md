@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-27 同一串编号的两份标签和两种缓存
+
+[SmolLM3 对照](research/reading/smollm-switches-20261227.md)核指令版两个版本和 Base。只切换模板，示例的 27 格输入完全相同，标为回答的范围从 10 格变成 3 格。新增[第 1002 课的逐格练习](docs/zh-cn/course/10-finetuning/chat-templates-and-labels.md#assistant-span)。[第 1303 课](docs/zh-cn/course/13-inference-deployment/kv-cache.md#four-plus-three)与模型专题对照直接前向、生成配置和动态缓存。实跑的是随机初始化的四层 CPU 模型，没有下载 3B 权重，没有重测模型分数。
+
+[分包检查](research/first-edition-review/smollm-switches-20261227-site.md)对应私有输入 ceb4f79ea。792 项 Node 测试、28 项发布工具测试、560 个完整标题和四档 32 个交互状态通过。临时下载、临时模型、站点和截图已释放。工作区仍按需取回 53,060 个文件。作者 1a202b1ae 对应的读者版 fc5651e40 之后有三次提交已做字节预查，重建时还需包括这一批笔记与回执。继续[首版余项](research/first-edition-remaining-20261021.md)，未公开。
+
 ## 2026-12-27 六份侧栏与十二份数学导读
 
 [十个网页入口](research/reading/datawhale-entries-20261227.md)中六个带课程侧栏，共 187 个目标。22 项旧分类为非教程，其中七个是空文件。[单独补读十二份数学文字及五幅图](research/reading/datawhale-entries-20261227-math.md)，核过最小二乘、分解条件、存储数量、线性近似和一次梯度更新。三个检查程序二次运行均与原回执一致。临时图片已释放，旧台账与上游许可未改。
