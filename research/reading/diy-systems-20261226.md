@@ -31,3 +31,14 @@
 [检查程序](diy-systems-20261226.py)使用项目原有冻结目录和 GitHub 接口取得的旧目录记录。原件放在忽略目录中，未引入上游代码、依赖或凭据。固定清单没有顶层 LICENSE 文件，未将其他作业下的声明扩展至这份材料。另用 [uv 0.9.26 的 Windows wheel](https://pypi.org/project/uv/0.9.26/#files)，包内含 Apache 与 MIT 声明，核整包与 uv.exe 两层摘要。工具参数见 [uv export](https://docs.astral.sh/uv/reference/cli/#uv-export)、[锁定和同步](https://docs.astral.sh/uv/concepts/projects/sync/)与[环境标记](https://packaging.pypa.io/en/stable/markers.html)。本次在项目外的缓存目录独立调用，不安装 uv 到系统。
 
 使用 Python 3.13.7、packaging 23.2、pip 25.3。$cache 是项目外含已核 uv wheel 的目录。首次补齐历史文件时使用 GitHub CLI 和参数 `--fetch`。从项目根目录运行 `python -B -I -X utf8 research/reading/diy-systems-20261226.py $cache` 即会离线重放，并逐字节比较已存结果。
+
+
+## 环境准备好以后，还要核哪两个入口
+
+在[课程固定的测试适配器](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment2-systems/tests/adapters.py)里，八个函数分别写出了需要返回的类、通信时机或优化器接口。此次复读全部函数与注释。每个函数的文档字符串后面只剩显式抛出 NotImplementedError。保留这个行为有教学意义，学生需要接上自己的实现。
+
+在 CPU 环境加载核过标识的原文件，按位置参数的数量给每个函数传入占位参数。实测八次均在预先核过的对应源码行抛出该异常。占位参数只为到达这些未实现的函数体，不是可用的模型或优化器。对四份测试文件另做静态检查，沿相对导入找到十个调用点，其中两种注意力实现各被调用两处，逐参数通信两处，按桶通信三处，分片优化器一处。没有运行这十个测试调用或上游 pytest，不能据此给作业打分。
+
+另一个更早的失败点可能出现在[初始化文件](https://github.com/datawhalechina/diy-llm/blob/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment2-systems/cs336_systems/__init__.py)。项目声明的分发名是 assignment2-system，初始化时却按 cs336-systems 查询版本。为了单独看名字的作用，把已核过的初始化文件放进两个临时目录，确保都能找到模块，使用 Python 的隔离模式和 -S，不加载系统安装包。只手工放置 assignment2-system 的最小分发元数据，得到 PackageNotFoundError。再放一份名为 cs336-systems、版本人为设为 9.8.7 的元数据，初始化便读到了 9.8.7。这个数是本书构造的对照值。没有实际安装这两个分发包，也不推断读者环境是否预装其它同名项目。
+
+[独立复核程序](diy-systems-entry-20261226.py)绑定源文件和测试位置。实跑两遍，输出一致。[逐项结果](../manifests/diy-systems-entry-20261226.json)保留了两次隔离条件、十个调用行和八个异常行。用 Python 3.13.7、PyTorch 2.9.1，执行 `python -I -B -X utf8 research/reading/diy-systems-entry-20261226.py`。原练习清单的 non_tutorial 分类不变，程序的教学作用和检查范围在这里补充。
