@@ -1,0 +1,784 @@
+{
+  "python": "3.13.7",
+  "program": "661b8171c60183ced8c8666f602576c3335d696eb763953d3d47664ddd4d55e7",
+  "cli": {
+    "archive": "7f35bc9dd00ce785326e120944772e13e95873b6f57442b9ec5b31b0f1b4ca43",
+    "example": "fc790b0a17b98e1b38aff3cfe625e67ec6c8d9a3188f1bcf7767f592df27e97e",
+    "audit": [
+      {
+        "arguments": "",
+        "exit": 0,
+        "rate": 0.8,
+        "met": 2
+      },
+      {
+        "arguments": "--target 0.5",
+        "exit": 2,
+        "rate": null,
+        "met": null
+      },
+      {
+        "arguments": "--target-rate 0.9 --target-rate 0.5",
+        "exit": 0,
+        "rate": 0.5,
+        "met": 3
+      },
+      {
+        "arguments": "--target-rate 0.5 --target-rate 0.9",
+        "exit": 0,
+        "rate": 0.9,
+        "met": 1
+      },
+      {
+        "arguments": "--target-rate 1.2 --target-rate 0.5",
+        "exit": 0,
+        "rate": 0.5,
+        "met": 3
+      },
+      {
+        "arguments": "--target-rate 0.5 --target-rate 1.2",
+        "exit": 1,
+        "rate": null,
+        "met": null
+      },
+      {
+        "arguments": "--target-rate xyz --target-rate 0.5",
+        "exit": 2,
+        "rate": null,
+        "met": null
+      },
+      {
+        "arguments": "--target-rate 0.9 --target-rate 0",
+        "exit": 0,
+        "rate": 0.0,
+        "met": 4
+      }
+    ],
+    "demo": [
+      {
+        "arguments": "",
+        "exit": 0,
+        "rate": "0.8",
+        "extra": false
+      },
+      {
+        "arguments": "--target 0.5",
+        "exit": 0,
+        "rate": "0.5",
+        "extra": false
+      },
+      {
+        "arguments": "--target-rate 0.9 --target-rate 0.5",
+        "exit": 0,
+        "rate": "0.5",
+        "extra": false
+      },
+      {
+        "arguments": "--show-config",
+        "exit": 0,
+        "rate": "0.8",
+        "extra": true
+      },
+      {
+        "arguments": "--show-config true",
+        "exit": 2,
+        "rate": null,
+        "extra": false
+      }
+    ]
+  },
+  "loaders": {
+    "torch": "2.9.1+cpu",
+    "rows": [
+      [
+        "t1",
+        1.0,
+        3.0
+      ],
+      [
+        "t2",
+        2.0,
+        5.0
+      ],
+      [
+        "t3",
+        4.0,
+        8.0
+      ],
+      [
+        "t4",
+        5.0,
+        11.0
+      ]
+    ],
+    "events": [
+      {
+        "drop": false,
+        "seen": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          0,
+          1,
+          2
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          0,
+          1,
+          3
+        ],
+        "error": 3,
+        "used": "1",
+        "nominal": "3/4"
+      },
+      {
+        "drop": false,
+        "seen": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          0,
+          2,
+          1
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          0,
+          2,
+          3
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          0,
+          3,
+          1
+        ],
+        "error": 3,
+        "used": "1",
+        "nominal": "3/4"
+      },
+      {
+        "drop": false,
+        "seen": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          0,
+          3,
+          2
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          1,
+          0,
+          2
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          1,
+          0,
+          3
+        ],
+        "error": 3,
+        "used": "1",
+        "nominal": "3/4"
+      },
+      {
+        "drop": false,
+        "seen": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          1,
+          2,
+          0
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          1,
+          2,
+          3
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          1,
+          3,
+          0
+        ],
+        "error": 3,
+        "used": "1",
+        "nominal": "3/4"
+      },
+      {
+        "drop": false,
+        "seen": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          1,
+          3,
+          2
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          2,
+          0,
+          1
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          2,
+          0,
+          3
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          2,
+          1,
+          0
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          2,
+          1,
+          3
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          2,
+          3,
+          0
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          2,
+          3,
+          1,
+          0
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          2,
+          3,
+          1
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          3,
+          0,
+          1
+        ],
+        "error": 3,
+        "used": "1",
+        "nominal": "3/4"
+      },
+      {
+        "drop": false,
+        "seen": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          3,
+          0,
+          2
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          3,
+          1,
+          0
+        ],
+        "error": 3,
+        "used": "1",
+        "nominal": "3/4"
+      },
+      {
+        "drop": false,
+        "seen": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          3,
+          1,
+          2
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          3,
+          2,
+          0
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      },
+      {
+        "drop": false,
+        "seen": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "error": 3,
+        "used": "3/4",
+        "nominal": "3/4"
+      },
+      {
+        "drop": true,
+        "seen": [
+          3,
+          2,
+          1
+        ],
+        "error": 2,
+        "used": "2/3",
+        "nominal": "1/2"
+      }
+    ],
+    "retainedMean": "3/4",
+    "dividedByFour": "9/16",
+    "counts": [
+      {
+        "items": 60000,
+        "drop": false,
+        "batches": 235,
+        "seen": 60000,
+        "last": 96
+      },
+      {
+        "items": 60000,
+        "drop": true,
+        "batches": 234,
+        "seen": 59904,
+        "last": 256
+      },
+      {
+        "items": 10000,
+        "drop": false,
+        "batches": 40,
+        "seen": 10000,
+        "last": 16
+      },
+      {
+        "items": 10000,
+        "drop": true,
+        "batches": 39,
+        "seen": 9984,
+        "last": 256
+      }
+    ],
+    "distributedSampler": [
+      {
+        "samplerDrop": false,
+        "loaderDrop": false,
+        "consumed": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            1,
+            3,
+            0
+          ]
+        ],
+        "total": 8,
+        "count": 6
+      },
+      {
+        "samplerDrop": false,
+        "loaderDrop": true,
+        "consumed": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "total": 3,
+        "count": 4
+      },
+      {
+        "samplerDrop": true,
+        "loaderDrop": false,
+        "consumed": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "total": 3,
+        "count": 4
+      },
+      {
+        "samplerDrop": true,
+        "loaderDrop": true,
+        "consumed": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "total": 3,
+        "count": 4
+      }
+    ],
+    "processes": 1,
+    "updates": 0,
+    "modelDownloads": 0
+  },
+  "snippet": {
+    "program": "7f859e87fb32285c23b70f19a249d426490f206e29a2284106a0e7c3d8aa36ce",
+    "lines": [
+      "3 3 2 0.6666666666666666 0.5",
+      "2 3 3 1.0 0.75"
+    ],
+    "retained": [
+      "3 4 3 0.75 0.75",
+      "2 4 3 0.75 0.75"
+    ]
+  },
+  "temporaryRemoved": true
+}

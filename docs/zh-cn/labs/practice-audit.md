@@ -117,6 +117,32 @@ python -X utf8 labs/04-practice-audit/audit.py --target-rate 0
 
 前两条的输入记录数仍为 4，参与统计的记录数变为 2，总体比例分别为 0.9 和 0.5。最后一条的达标次数变为 4，答对比例仍是 0.7。
 
+### 交换两个门槛，答对的题会变少吗？ {#two-thresholds}
+
+继续在能看到 `labs` 的目录操作。下面两行只交换两个门槛的顺序。先猜哪一行会把小周答对 9 道、共 15 道的记录算成达标。
+
+```shell
+python -X utf8 labs/04-practice-audit/audit.py --target-rate 0.9 --target-rate 0.5
+python -X utf8 labs/04-practice-audit/audit.py --target-rate 0.5 --target-rate 0.9
+```
+
+| 报告字段 | 第一行 | 第二行 |
+| --- | ---: | ---: |
+| 实际门槛 `target_rate` | 0.5 | 0.9 |
+| 达标记录数 `summary.met_count` | 3 | 1 |
+| 答对题数 `summary.total_correct` | 28 | 28 |
+| 答对比例 `summary.accuracy` | 0.7 | 0.7 |
+
+小周这次答对的比例为 0.6，所以只有第一行把它算成达标。另一个变化来自小林的 8/10。两次处理的都是同样四条记录。回到[选项为什么会被覆盖](../course/02-computer-python/command-line-and-config#twice-rate)，可以查到哪一步决定了门槛。
+
+<details class="check-question"><summary>那么，第一个值写错也无所谓吗？</summary>
+
+把第一行开头那个 `0.9` 分别换成 `xyz` 和 `1.2`，第二个值仍用 `0.5`。前者转不成小数，解析器当场报错，退出码是 2。后者可以转成小数，随后被覆盖。检查器核对范围时看到的是 0.5，所以会正常输出报告。
+
+若把 `1.2` 放在最后，检查器就会报告门槛越界，退出码是 1。这里的先后顺序也解释了为什么要保存原始命令。只看成功报告里的 0.5，无法判断前面有没有多写一个值。
+
+</details>
+
 打开 `audit.py`，在 `build_report` 函数里找到下面几行。它们用到了调用方传入的 `settings` 和文件开头导入的函数。先在原文件中对照阅读，运行时仍用上面的完整命令。
 
 ```python

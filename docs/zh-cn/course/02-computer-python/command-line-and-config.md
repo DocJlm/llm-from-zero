@@ -165,6 +165,26 @@ python -X utf8 options_demo.py --show-config true
 
 后面的 `true` 多出来了，并不是开关需要的值。也不要简单写 `type=bool` 来解析文字真假：Python 中非空字符串 `"False"` 的布尔转换仍为真。[argparse 的类型说明](https://docs.python.org/3/library/argparse.html#type)
 
+### 同一个选项写两次，报告会用哪一个？ {#twice-rate}
+
+你复制了昨天的命令，想把达标比例从 0.9 改成 0.5，顺手把新选项加到了末尾。先用上面的小程序试一次。
+
+```shell
+python -X utf8 options_demo.py --target-rate 0.9 --target-rate 0.5
+```
+
+程序显示 `0.5`。想象有一张表，`target_rate` 只占一格。第一次读到选项，往里填 0.9。第二次又填到同一格，最后读到的就是 0.5。这里用的是 [argparse 默认的保存方式](https://docs.python.org/3.13/library/argparse.html#action)。有些程序会把多次输入收集成列表，也有程序会拒绝重复，先看它怎么定义这个选项。
+
+现在试试只写名字的前一半。
+
+```shell
+python -X utf8 options_demo.py --target 0.5
+```
+
+这份小程序也接受。它默认允许[没有歧义的长选项缩写](https://docs.python.org/3.13/library/argparse.html#allow-abbrev)。今天只有 `--target-rate` 以这些字母开头，明天若增加 `--target-count`，同样的命令就有两种解释。后面要用的练习记录检查器在创建解析器时写了 `allow_abbrev=False`，因此要求把选项名写完整。
+
+**保留实验命令时，把旧值替换掉，每个这样的选项只写一次。** 运行后再从输出看实际采用的值。稍后可以在[练习记录检查器里互换两个门槛](../../labs/practice-audit#two-thresholds)，看看哪些报告数字会变。
+
 ## 一组经常一起使用的设置，放进配置文件
 
 如果每次都要指定同一份数据和达标比例，可以保存为 JSON。例如检查器自带的 `configs/default.json` 是：

@@ -244,6 +244,51 @@ if __name__ == "__main__":
 
 还要注意：本例评估期间参数固定。如果训练过程中每批都会更新，那么各批损失来自不同的参数状态；即使按样本加权，它也只是训练过程的一项统计，不能冒充最终模型在整份数据上的损失。要得到后者，应固定最终参数再遍历一次。
 
+### 结果恰好是 0.75，程序就算对了吗？ {#which-three}
+
+给四条记录从零开始编号。第三条 `t3` 的编号是 2，平方误差正好是 0。假设每批三条，丢掉最后不足一批的记录。这次让它排在最后，会发生什么？
+
+| 实际收到的三条 | 没收到的记录 | 误差总和 | 除以实际条数 3 | 误除以原条数 4 |
+| --- | --- | ---: | ---: | ---: |
+| t1、t2、t3 | t4 | 2 | 2/3 | 0.5 |
+| t1、t2、t4 | t3 | 3 | 1 | 0.75 |
+
+第二行的最后一个数看起来完全正确。原因是少加了一个零，误差总和碰巧没变。**拿正确答案核过一次，还要检查哪些编号真的参加了计算。**
+
+把下面的代码保存为 `which_three.py`，在装好 PyTorch 的环境里运行 `python which_three.py`。这里的 `sampler` 直接给出取样顺序，便于重现这两种情况。四个输入输出都是整数，固定预测为题数的两倍。
+
+```python
+import torch
+from torch.utils.data import DataLoader, TensorDataset
+
+x = torch.tensor([1, 2, 4, 5])
+y = torch.tensor([3, 5, 8, 11])
+data = TensorDataset(x, y)
+for order in ([0, 1, 2, 3], [0, 1, 3, 2]):
+    loader = DataLoader(data, batch_size=3, sampler=order,
+                        drop_last=True, num_workers=0)
+    error_sum = 0
+    seen = 0
+    for questions, minutes in loader:
+        error_sum += (2 * questions - minutes).square().sum().item()
+        seen += len(questions)
+    print(order[-1], seen, error_sum, error_sum / seen, error_sum / len(data))
+```
+
+每行先打印留在最后、没被读到的编号，再打印实际条数、误差总和和两种除法的结果。第一行开头是 `3 3 2`，第二行是 `2 3 3`。把 `drop_last` 改成 `False` 后，最后一条也参加了计算。此时第一列只表示排在末尾的编号，后面四项都应是 `4 3 0.75 0.75`。
+
+<details class="check-question"><summary>把四条记录的 24 种顺序各走一遍，能抵消错用分母的影响吗？</summary>
+
+每条记录都有 6 次排在末尾。丢掉一条以后，有 18 次误差和是 2，有 6 次是 3。按实际读到的三条求均值，再把 24 次结果等权平均，得到 0.75。若次次都除以四，平均就成了 0.5625。
+
+这里用到了每种顺序都恰好出现一次，而且模型没变。训练时参数在更新，不能指望多跑几轮就自动修好这个错误。
+
+</details>
+
+换成 60,000 条记录、每批 256 条。保留尾批时，第 235 批只有 96 条。丢掉这一批，实际只读到 $234\times256=59{,}904$ 条。假设每条损失恰好都是 1，实际读到的样本平均损失仍是 1。要是程序最后除以 60,000，就会报出 0.9984。连模型都没动，报告里的损失却变小了。
+
+同样的问题会延伸到多卡训练。等读到[采样器与加载器分别丢掉了谁](../12-training-systems/data-parallel-training#count-presentations)，再试一次按编号核对。
+
 ## 先用 num_workers=0，把错误看清楚
 
 `num_workers` 决定使用多少个额外数据加载进程，0 表示在当前主进程取数据。它不是模型层数，也不是每批的线程数。四条小记录用0足够，错误也容易直接定位。
