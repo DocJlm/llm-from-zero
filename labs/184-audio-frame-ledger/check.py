@@ -30,4 +30,28 @@ with tempfile.TemporaryDirectory() as name:
             dest.writeframes(bytes(2*channels*1680))
         output=subprocess.check_output([sys.executable,'-B',str(Path(__file__).with_name('run.py')),'--wav',str(path)])
         assert json.loads(output)==ledger(1680,16000)
-print(json.dumps(dict(cases=len(checked),pcm16_channels=[1,2],short_inputs_rejected=2)))
+from boundary import catalog, files
+
+a, b = catalog()
+assert (a['samples'], b['samples']) == (15759, 15760)
+assert a['peaks'] == b['peaks'] and len(a['peaks']) == 96
+with tempfile.TemporaryDirectory() as folder:
+    pcm = []
+    for (name, generated), entry, target in zip(files(), (a, b), ((96, 12, 159), (97, 13, 0)), strict=True):
+        bundled = Path(__file__).with_name(name)
+        if bundled.is_file():
+            assert bundled.read_bytes() == generated
+        path = Path(folder) / name
+        path.write_bytes(generated)
+        with wave.open(str(path)) as f:
+            assert (f.getframerate(), f.getnchannels(), f.getsampwidth()) == (16000, 1, 2)
+            assert f.getnframes() == entry['samples']
+            pcm.append(f.readframes(f.getnframes()))
+        output = subprocess.check_output([sys.executable, '-B', str(Path(__file__).with_name('run.py')), '--wav', str(path)])
+        row = json.loads(output)
+        assert (row['frames'], row['audio_positions'], row['unused_tail']) == target
+    assert pcm[1] == pcm[0] + b'\x00\x00'
+    assert any(pcm[0])
+assert json.loads(Path(__file__).with_name('clips.json').read_bytes()) == [a, b]
+print(json.dumps(dict(cases=len(checked),pcm16_channels=[1,2],short_inputs_rejected=2,
+                      matching_prefix_samples=15759,added_sample=0,positions=[12,13])))

@@ -76,7 +76,7 @@ import SpeechClockRun from '../../../.vitepress/theme/components/SpeechClockRun.
 
 把四句话都抄对，却把第三句记到同事名下，普通词错率仍可为零。试着把同一人的词先接起来，再为每个候选人寻找最佳配对。[包裹交接实验](/zh-cn/labs/speaker-assignment) · [Voxtral 3 分人转写评测](/zh-cn/papers/voxtral-3)
 
-同一段录音可以用来问两个问题。它在语言输入里占多少位置，要按完整窗口算；转写错了多少字，则要与参考文字对齐。可以听完更正录音，再对照论文的两种分母。[Phi 语音报告带读](/zh-cn/papers/phi-speech-inputs) · [声学帧实验](/zh-cn/labs/audio-frame-ledger)
+同一段录音可以用来问两个问题。它在语言输入里占多少位置，要按完整窗口算；转写错了多少字，则要与参考文字对齐。可以先给信号补一个零，数一数多出来的帧，再读论文里用不同分母算出的转写错率。[Phi 语音报告带读](/zh-cn/papers/phi-speech-inputs) · [声学帧实验](/zh-cn/labs/audio-frame-ledger)
 
 ## 1. 先确定模型要交出哪一种答案
 

@@ -48,7 +48,7 @@ Phi-4 让 40 个查询头共用 10 组键和值，每头宽 128。合并投影�
 
 遇到带后缀的版本，先问它收什么输入。Phi-4-multimodal-instruct 支持文字、图像和语音；Phi-4-reasoning 用于需要多步推理的文字任务；Phi-4-reasoning-vision-15B 将 SigLIP 2 视觉编码器接到语言骨干上，把图像特征投影到语言模型的嵌入空间。其训练混合包含直接作答和展开推理的样本。读一份评测时，把模型全名、是否给图、给了什么提示和推理预算写在同一行，才能知道具体是在比较谁。[多模态卡](https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/93f923e1a7727d1c4f446756212d9d3e8fcc5d81/README.md) · [推理卡](https://huggingface.co/microsoft/Phi-4-reasoning/blob/1de18ec97600877ce63dbf60c73b998da99f0195/README.md) · [视觉推理卡](https://huggingface.co/microsoft/Phi-4-reasoning-vision-15B/blob/c3e4fac79ddace21976ced56fbf1564b8bd8c89f/README.md)
 
-多模态版接收声音时，语音前端先提取每帧的 80 个特征，再由音频编码器压缩时间轴。一段 13.74 秒的更正录音预留 172 个输入位置，长度和转写准确率可分别核算。[Phi 语音报告带读](/zh-cn/papers/phi-speech-inputs) · [计算音频占位](/zh-cn/labs/audio-frame-ledger)
+多模态版接收声音时，语音前端先提取每帧的 80 个特征，再由音频编码器压缩时间轴。在 16 kHz 下，把一段信号从 15759 点补到 15760 点，刚好多出第 97 帧。预留位置也从 12 个增到 13 个。[Phi 语音报告带读](/zh-cn/papers/phi-speech-inputs) · [计算音频占位](/zh-cn/labs/audio-frame-ledger)
 
 视觉推理版给不同大小的图留出不同数量的图块。报告用一个 5B 变体比较图块上限，读分数时要把模型尺寸和每幅图占用的位置都记下来。[分辨率与数据配比消融](/zh-cn/papers/phi-vision-budget) · [逐行核对图块与掩码](/zh-cn/labs/patch-budget)
 
