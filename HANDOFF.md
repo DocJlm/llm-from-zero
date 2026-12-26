@@ -1,5 +1,11 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 核验工具已经进入本机增量副本
+
+[九次提交的增量回放和读者检查](research/first-edition-review/rehearsal-update-20261226.md)取私有版本至 18314a69d，读者输入仍与 5413a61bc 相同。新工作目录在 LOCALAPPDATA 下 llm-from-zero/history-local-f25b6793a/increment-ci5ly2bl。其中 receiver.git 的 trial 分支为 8741b158b，依赖先前 candidate-rrkxgl69/candidate.git 的对象，不能单独迁移。reader 里 7492 个文件仅供取样，node_modules 为目录连接。render-final 和 package 均为本机预演。新脚本、汇总与本条交接在 18314a69d 之后，未计入该候选。
+
+固定输入下完成其余 28 份实验引用记录的核对、隔离构建、搜索、正文与下载校验、浏览器收藏和进度、已知讲解文件扫描及回环传输。本机试验保留原提交作者字段。原库没有重写历史或变更可见性。还有维护资料的引用与隐私范围、外部阅读原件、正式版本和线上检查待处理。
+
 ## 2026-12-26 核验实验记录的独立入口
 
 [读者命令](research/verify-records/README.md)可在原件或对应路径修订版上核验实验 144、145 和单份记录。原件、修订版、省略、普通缺失与不符各自给出结果。[制作端复查](research/first-edition-review/verify-records-20261226.md)覆盖 1332 份副本和 8 个省略位置，交接文档更新后另行处理。29 个隔离命令行用例已核。检查固定两版，仍需把这批和课程增量放入后续的本地候选版本。原件历史保留，未上线。
