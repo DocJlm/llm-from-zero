@@ -1,5 +1,7 @@
 # 首版逐编审校
 
+2026-12-27 [Qwen4 交互图与词元切分](qwen4-storage-20261227-site.md)对照[三份检查点](../reading/qwen4-shards-20261227.md)和[两代普通词表](../reading/qwen4-vocab-20261227.md)。分包对应 eee546c6b，后续暗色选择器修正已核编译输出、开发站实际颜色及两档键盘操作。
+
 2026-12-27 [实验包内容及新旧版本](package-lookup-20261227-site.md)记录 8c794d7ca 的 560 页分包、搜索、四档下载版本判断及本地按需取回。[原件与重放](package-origins-20261227.md)包含八份包的 24,950 个直接成员、Lab156 前八题和两版客户端的回环对照。另见[上游配套文件](../reading/datawhale-supplements-20261227.md)。
 
 2026-12-27 [一次更新的吞吐和双卡计费](training-clock-20261227-site.md)以私有输入 a17fe6385 检查两份正文、资源指南、Lab67 计时切换、整站分包和四档跳转。配套有[训练脚本第一父版本及合并版本](../reading/nanochat-rates-20261227.md)的速率复算和[七类阅读材料索引](../reading/datawhale-texts-20261227.md)。

@@ -69,7 +69,7 @@ const number = n => n.toLocaleString('en-US')
   margin: 1.5em 0;
   container-type: inline-size;
 }
-:global(.dark) .storage { --base: #76c9ed; --table: #ffae70; }
+.dark .storage { --base: #76c9ed; --table: #ffae70; }
 .head, .legend, .caption, .modes, .units { display: flex; flex-wrap: wrap; align-items: center; }
 .head, .caption { justify-content: space-between; gap: .3em 1em; }
 .head > strong { font-size: 1.1em; }
