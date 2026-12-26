@@ -1,5 +1,9 @@
 # 《零基础入门大模型》换机交接
 
+## 2026-12-26 声学帧读者页已经去掉讲解
+
+[实操页](docs/zh-cn/labs/audio-frame-ledger.md)与读者包统一为两份程序生成的无语音样本，不再安排听核。a3ddeb527 已按[全站与下载检查](research/first-edition-review/sample-boundary-20261226.md)重新分包，项目外预演目录为 LOCALAPPDATA 下 llm-from-zero/previews/sample-boundary-slider-20261226。以该版为准。旧网页语音已移出当前站点和读者包。Lab114 的逐字核对包独立跑通，原实验目录里的八份 WAV 和 Git 历史仍只在私有范围内。后续要处理这些历史副本、旧维护文件与外部阅读缺口，整书验收前不公开。
+
 ## 2026-12-26 分页与环形传递
 
 [原媒体表 1236、1237 的浏览器重放](research/reading/sglang-playback-20261226.md)补了两项实际播放记录，并对照四次取样复算页号。分页图前两轮捕获全部 102 种画面，第三轮有四种未采到。两张动图不新增通读篇数，未运行上游站点。原始抽帧在项目外 LOCALAPPDATA 下 llm-from-zero/sglang-native-ac6ob8tg。

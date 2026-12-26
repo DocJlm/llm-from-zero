@@ -15,7 +15,7 @@ PATTERNS = ('*.zip','*.whl','*.tar.gz','*.tgz','*.tar')
 SUFFIXES = tuple(p[1:] for p in PATTERNS)
 
 
-def main(commit):
+def main(commit, *, expect_ledger=True):
     git = lambda *args: subprocess.check_output(['git',*args],cwd=ROOT)
     rev = git('rev-parse',commit+'^{commit}').decode().strip()
     listing = git('ls-tree','-r','-z',rev)
@@ -81,7 +81,20 @@ def main(commit):
         if found:
             hits.append(dict(blob=obj,archives=sorted(names),members=found))
     assert not skipped, skipped
-    assert any('docs/public/labs/audio-frame-ledger/audio-frame-ledger.zip' in r['archives'] for r in hits)
+    ledger='docs/public/labs/audio-frame-ledger/audio-frame-ledger.zip'
+    assert ledger in tree
+    if expect_ledger:
+        assert any(ledger in r['archives'] for r in hits)
+    else:
+        assert not hits, hits
+        assert not any(name.startswith('docs/') for name in copies)
+        original=read(HERE/'huihui-distribution.json')
+        assert original['review']==digest(LAB/'material-review-v2.json')
+        assert copies=={k:v for k,v in original['direct'].items() if k.startswith('labs/114-')}
+        assert len(copies)==8
+        for name in copies:
+            assert digest(ROOT/name) in wanted
+        assert set(n for n in tree if n.startswith('docs/public/labs/audio-frame-ledger/'))=={ledger}
     textzip='docs/public/labs/evidence-transcripts/evidence-transcripts.zip'
     assert textzip in tree and tree[textzip] in archives
     assert not any(textzip in r['archives'] for r in hits)
