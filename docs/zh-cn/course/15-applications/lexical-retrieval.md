@@ -441,7 +441,13 @@ D2的更新出现三次，于是约为3×0.287682+0.693147=1.556193，仍高于D
 
 这里使用原始TF乘经典IDF，只为逐步建立概念。TF-IDF还有不同的TF变换和向量归一约定，不能看到这个名字就假定所有程序返回同一分数。文档频率通过IDF进入权重，可以把上表的计数代入[IIR的TF-IDF定义](https://nlp.stanford.edu/IR-book/html/htmledition/tf-idf-weighting-1.html)核对。
 
-对照纸书时，可按[剑桥大学出版社目录](https://assets.cambridge.org/97805218/65715/toc/9780521865715_toc.pdf)查找。倒排索引从第 1.2 节第 6 页读起，切词在第 2.2 节内，这一节从第 21 页开始。查上面的算式时，翻到第 6.2 节第 107 页，从词频往下读到 TF-IDF。这里用的是书上印的页码。
+如果上面的教材网页打不开，可按[剑桥大学出版社目录](https://assets.cambridge.org/97805218/65715/toc/9780521865715_toc.pdf)查纸书。出版社的章节页有摘要和页码，全文可能需要访问权限。
+
+| 想核对什么 | 出版社章节 | 纸书位置 |
+| --- | --- | --- |
+| 怎样建立倒排索引 | [第 1 章](https://www.cambridge.org/highereducation/books/introduction-to-information-retrieval/669D108D20F556C5C30957D63B5AB65C/boolean-retrieval/EC56744EC20E2D93329799945F365BBF) | 第 1.2 节，从第 6 页起 |
+| 哪些字符算一个词项 | [第 2 章](https://www.cambridge.org/highereducation/books/introduction-to-information-retrieval/669D108D20F556C5C30957D63B5AB65C/the-term-vocabulary-and-postings-lists/ED26D3C6F7EBDC3E0FB53B160874AB72) | 切词在第 2.2 节内，该节从第 21 页起 |
+| 词频怎样进入 TF-IDF | [第 6 章](https://www.cambridge.org/highereducation/books/introduction-to-information-retrieval/669D108D20F556C5C30957D63B5AB65C/scoring-term-weighting-and-the-vector-space-model/A070D07ACCDBF9934E8B5A4CE38E6258) | 第 6.2 节，从第 107 页起 |
 
 ### 4.3 本章正式使用的IDF
 

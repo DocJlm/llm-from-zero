@@ -11,6 +11,8 @@ prerequisites:
     link: /zh-cn/course/15-applications/retrieval-grounded-answers
 related:
   - lab-latent-index
+  - lab-code-file-retrieval
+  - paper-bge-m3
   - course-delivering-a-debuggable-assistant
   - course-agent-control-loop
   - course-designing-task-evaluation
@@ -42,7 +44,7 @@ sources:
     version: 2008；系统评估、无序集合、有序结果、相关性标注四页文字/练习及引用图已读，不是全书通读
   - title: NIST trec_eval的固定指标与输入实现
     url: https://github.com/usnistgov/trec_eval/tree/ba38899cbd4de0fb699b47f39b64ef1c107e4a5c
-    version: 固定提交。已读 README 和七个采用的 C 文件，含 m_map.c 与 m_map_cut.c，未编译或运行工具
+    version: 10.0-rc3 固定提交。已读 README 和七个采用的 C 文件。2026-12-27 编译并对照 ndcg_cut 的排序、增益和零分母处理
   - title: RAGAs：Automated Evaluation of Retrieval Augmented Generation
     url: https://aclanthology.org/2024.eacl-demo.16/
     version: EACL2024正式九页全文及四表一图已读；未执行原库或模型API
@@ -55,6 +57,7 @@ sources:
 import EvidenceSlots from '../../../.vitepress/theme/components/EvidenceSlots.vue'
 import RecallDenominator from '../../../.vitepress/theme/components/RecallDenominator.vue'
 import PrecisionSteps from '../../../.vitepress/theme/components/PrecisionSteps.vue'
+import RankGain from '../../../.vitepress/theme/components/RankGain.vue'
 </script>
 
 # 这次错误发生在检索，还是发生在回答
@@ -505,7 +508,67 @@ H09把A移到第一位，在两种配方下都提高了分数，但提高的幅�
 
 对照[出版社目录](https://assets.cambridge.org/97805218/65715/toc/9780521865715_toc.pdf#page=2)，纸书第 8.4 节从第 145 页开始。要查 nDCG 的增益，先找这节里的分级相关性，再看公式的分子。[Stanford 信息检索教材的有序结果评价页](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)给出指数增益；本章固定版本的[NIST trec_eval nDCG@k实现](https://github.com/usnistgov/trec_eval/blob/ba38899cbd4de0fb699b47f39b64ef1c107e4a5c/m_ndcg_cut.c)采用线性等级增益。这里借源代码核对定义，没有把本章程序宣称为整个trec_eval的兼容实现。
 
-本章直接保留输入的有序ID，不按标签重新排序实际榜。若导入另一个评测器的run文件，也要核实它真正用哪列排序。例如，这个固定版本trec_eval的相关代码按score降序排列，同score按docno字典序降序；输入文件写着rank=1，并不保证它就是最终第一名。检查这一点比事后为同名指标的分差猜原因更有效。
+如果原站打不开，可以从[出版社第 8 章页面](https://www.cambridge.org/highereducation/books/introduction-to-information-retrieval/669D108D20F556C5C30957D63B5AB65C/evaluation-in-information-retrieval/1DE7AC4EC9996792D8590212D735AF15)核对书名、章节和页码。出版社页面有章节摘要，阅读全文可能需要访问权限。
+
+本章直接使用保存的资料顺序。换用 trec_eval 时，先确认程序到底按哪一列排。我们特意把四行的名次写成 A 第一、B 第二、C 第三、D 第四，分数却分别给 2、1、4、3。实际生效的顺序是 C、D、A、B。再把四项分数都写成 2，试遍 24 种行序，结果都和 D、C、B、A 的计分一致。这个版本[读入时忽略名次列](https://github.com/usnistgov/trec_eval/blob/ba38899cbd4de0fb699b47f39b64ef1c107e4a5c/get_trec_results.c#L23)，[先按分数降序，同分按文档编号的字典序降序](https://github.com/usnistgov/trec_eval/blob/ba38899cbd4de0fb699b47f39b64ef1c107e4a5c/form_res_rels.c#L266-L275)。
+
+### 前三名是同三份资料，谁会赢？ {#same-three}
+
+继续用 H01 的等级，A 能直接回答问题，B 回答一部分，C 提供背景，D 无用。把四份资料重新排两次。这次两边都把 B 放在第四名。
+
+- 甲给出 **C、D、A**。先读到背景，第三份才有直接答案。
+- 乙给出 **D、A、C**。开头白读一份，第二份就有直接答案。
+
+两边的前三名都找到了 A 和 C。你愿不愿意放弃第一份背景，换取直接答案提前一位？
+
+先保留“前 3”，在线性和指数之间切换。每一行列的是**经过位置折扣后**的贡献。比较两张榜时，先看差距出现在哪一行，再看最下面的总分。
+
+<RankGain />
+
+| 增益规则 | 甲的 nDCG@3 | 乙的 nDCG@3 | 领先者 |
+| --- | ---: | ---: | --- |
+| 线性 | 0.525005 | 0.502491 | 甲 |
+| 指数 | 0.479091 | 0.523434 | 乙 |
+
+两边用同一张理想榜，只比较各自的 DCG 就能判断谁领先。C 从第一位退到第三位，收益从 1 降到 0.5，乙少拿了 0.5。A 从第三位升到第二位，位置权重从 0.5 升到约 0.631。乙靠这一步多拿多少，取决于你给 A 的增益。
+
+把 A 的增益写成 $a$，乙减甲就是
+
+$$
+a\left(\frac{1}{\log_2 3}-\frac12\right)-\frac12.
+$$
+
+线性规则下 $a=3$，乙多拿约 0.393，补不回 0.5。指数规则下 $a=7$，乙多拿约 0.917，足以补回来。临界值约为 3.819。这个数只适用于这里的名次和 C 的增益。
+
+<details class="check-question"><summary>把 B 放回第四名一起算，胜负还会换回来吗？</summary>
+
+两边在第四名都加上同一项，差值不变。理想榜的第四名是 D，增益为零，分母也不变。两张榜各自得分都会升高，领先者和领先幅度保持原样。换成只看前两名，第三名的贡献消失，线性和指数规则都改由乙领先。
+
+</details>
+
+<details class="check-question"><summary>只标相关和无关，线性和指数还会选出不同的赢家吗？</summary>
+
+把 A、B、C 都记作 1，D 记作 0。此时 $2^0-1=0$，$2^1-1=1$。对每个位置，两种规则都给出同样的收益。试试“只看相关”，再查[小票检索用的是哪种标签](../../labs/code-file-retrieval#binary-gain)。更大的例子见 [MIRACL 的 18 种语言](../../papers/bge-m3#query-weights)。
+
+</details>
+
+要检查自己有没有把榜单顺序读反，可以直接运行这几行 Python。分母始终从全部四份资料里挑理想前三名。
+
+```python
+from math import log2
+
+def compare(gain, order):
+    def dcg(ids):
+        return sum(gain[key] / log2(i + 2) for i, key in enumerate(ids[:3]))
+    ideal = sorted(gain, key=gain.get, reverse=True)
+    return dcg(order) / dcg(ideal)
+
+for values in ([3, 2, 1, 0], [7, 3, 1, 0]):
+    gain = dict(zip("ABCD", values))
+    print(*(round(compare(gain, order), 6) for order in ("CDAB", "DACB")))
+```
+
+把四份资料的 24 种排列两两配对，共 276 对。用 Lab92 的程序重算，20 对在两种规则下胜负互换。再要求前三份资料相同，就只剩上面这一对。这是刻意找出的反例，不能把 20 除以 276 当成真实系统改名次的概率。
 
 ### 4.5 二元正例、正增益和未判断项，不能共用一条捷径
 
@@ -514,6 +577,8 @@ H10仍有A=3、B=2、C=1、D=0，但把二元“相关”阈值设为2，实际�
 因此，不能写成“二元相关集为空，就把nDCG设为空”。nDCG要检查自己的IDCG。假如整个宇宙只有一项等级1，二元阈值设为2，二元正例集虽为空，理想增益仍为正；该项排第一时，这份等级配方下的nDCG仍是1。是否希望低等级项有收益，应在定义配方时决定，不能在算完后临时改。
 
 H03的所有已标注等级都为0，所以IDCG确实为0。本章把nDCG记为null，并保存zero_ideal_gain原因；不执行0/0，也不把它说成一次满分排序。H04有正增益资料但实际空榜，因此DCG为0、IDCG大于0、nDCG为0。
+
+我们还把四份资料全部标成零，交给上面固定版本的 `trec_eval -m ndcg_cut.3`，它显示 `0.0000`。这会影响平均分。假设另一题得 1，把两题都计入，平均是 0.5。若只对有正理想增益的题求平均，结果是 1，分母只剩一题。报告时要同时交代这条规则和被排除的题数。
 
 H05中的B没有标签。主结果拒绝计算一个看似确定的分数，保留unjudged_labels状态。另一个明确命名的政策对照，可以暂把B的贡献设为0，同时保留它占据的原始位置和原始null标签。这不等于已经证明B无用。
 

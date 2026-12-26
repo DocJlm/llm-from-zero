@@ -39,9 +39,17 @@ import CodeFileRetrievalLab from '../../.vitepress/theme/components/CodeFileRetr
 
 默认设置下，C1、C2、C3 的前八个坐标全为正，得到的字节都是 255。它们同查询的符号有零处不同，按片段编号打破平局。C1、C2 都属于 amount.py，合并后才轮到 units.py。把“看前几个文件”从 1 改成 2，正确文件便进了结果。再换到 16 维，观察 C3 在后八位上怎样和查询相合。“负汉明距离”把不同的位数加上负号，因此越接近零，次序越靠前。[位打包与浮点坐标](/zh-cn/models/codestral-embed)
 
-## 召回相同，为什么还要看名次
+## 召回相同，为什么还要看名次 {#binary-gain}
 
 一个相关文件排第二，取前两份时召回率为 1，NDCG 为 $1/\log_2(3)\approx 0.631$。换成第一名，召回依旧为 1，NDCG 升到 1。现在选“改总价和显示”，人工标签有两份，只给一份文件时，哪怕恰好命中，召回最多也只能到一半。NDCG 的分母用本题在相同截断位置能得到的理想增益，第一名命中时 NDCG@1 可以为 1。[发布图的名次和分母](/zh-cn/papers/codestral-embed)
+
+<details class="check-question"><summary>把增益规则换成指数，为什么这里的分数一个也没变？</summary>
+
+每份文件只有相关和无关两档。把它们写成 1 和 0，分别代入 $2^r-1$，得到的还是 1 和 0。每个名次的贡献不变，理想榜的分母也不变。注意要先把同一文件的片段合并，否则命中两次的 amount.py 会多占一个名次。
+
+拿三个问题、两种维数、两种编码和三个截断位置逐一核算，共 36 组。把已排好的文件序列交给 Lab92，线性和指数两列均与本实验保留八位小数的结果相符。若改用四档相关程度，连[同三份资料的胜负](../course/15-applications/retrieval-answer-evaluation#same-three)都可能反过来。
+
+</details>
 
 ## 在自己的目录重算一遍
 
