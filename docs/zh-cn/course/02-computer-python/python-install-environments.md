@@ -365,6 +365,28 @@ macOS/Linux 把开头替换成 `./.venv/bin/python`。这份输出可能还包�
 
 分享本练习至少带上 `hello.py`、`cow_demo.py`、`requirements.txt` 和 Python 版本说明。`.venv` 里可能包含旧位置的绝对路径，因此移动项目后应按说明重建环境，不把“直接复制环境目录”当作通用迁移办法。
 
+### 项目多用了两个包，清单却一行没变 {#three-environment-records}
+
+你拉取了同学的新代码。上次的清单里有 82 个固定版本，这次打开它，还是 82 个。可新代码明明加了一个处理图片的工具。先别急着重装，找出下面三份记录。
+
+| 想回答的问题 | 该翻哪一份 |
+| --- | --- |
+| 作者说这个项目需要什么？ | 项目声明，例如 `pyproject.toml` 里的 `dependencies` |
+| 上一次导出时，工具列出了什么？ | 导出的 `requirements.txt`，要和当时选定版本的锁文件一起看 |
+| 这个 Python 的环境里登记了哪些包？ | 用这个解释器运行 `-m pip list`，要查某一个再用 `-m pip show 包名` |
+
+拿一份真实的训练作业来对照。第一次，作者直接列了 6 个包。工具把它们依赖的其他包也算进去，导出 82 个固定版本。后来作者加了处理图片的 `torchvision`，再加了跑测试的 `pytest`。项目声明变成 8 个包，锁文件也更新了，旧清单却一直没换。[首次导出](https://github.com/datawhalechina/diy-llm/tree/8eeca0482994b29854ec330083ef89e652722bb2/coursework/Assignment2_System) · [更新后的同一份作业](https://github.com/datawhalechina/diy-llm/tree/3afe8d3883167c1417d796f50c24e1f039f34a01/coursework/assignment2-systems)
+
+<details class="check-question"><summary>加了两个包，为什么重新导出的固定版本多了五个？</summary>
+
+图片工具又带来 Pillow。测试工具又带来 iniconfig 和 pluggy。两步分别多出 2 个和 3 个，合起来是 82 + 2 + 3 = 87。原来已经列出的包不用重复计数。
+
+有些行只在特定操作系统或处理器上适用。清单有 87 行固定版本，不能据此说你的电脑装过 87 个包。
+
+</details>
+
+还有一个容易混淆的地方。作业清单第 3 行写着 `-e .`，要求使用当前目录里的项目。后面还有用来核对下载文件的哈希值。只把项目声明和清单放进一个空目录，用 pip 25.3 离线试算安装步骤，旧清单和新清单都先停在第 3 行。pip 此时需要核对文件，而这个目录没有单个安装文件供它比对。排错时先核对项目指定的工具、命令和文件版本，保留原校验信息。前面只有一行包名和版本的练习可以照常做。[pip 的哈希校验说明](https://pip.pypa.io/en/stable/topics/secure-installs/)
+
 ## 接上上一章：从 Python 读出笔记
 
 在 `llm-study` 新建 `read_notes.py`，放入：
